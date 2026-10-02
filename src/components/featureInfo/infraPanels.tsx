@@ -549,7 +549,7 @@ export function CctvPanel({ props }: { props: Record<string, unknown> }) {
       <Row label="來源" value={info.label} color={info.color} />
       <Row label="方向" value={String(props.RoadDirection ?? "")} />
       <Row label="ID" value={String(props.CCTVID ?? "")} />
-      {streamUrl ? (
+      {streamUrl || imageUrl ? (
         <CctvStreamView
           key={cctvKey}
           streamUrl={streamUrl}

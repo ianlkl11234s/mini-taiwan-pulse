@@ -51,7 +51,8 @@ function decide(streamUrl: string, imageUrl: string | undefined): Decision {
   return {
     blockedReason,
     imgSrc: imageUrl && imageUrl.length > 0 ? imageUrl : streamUrl,
-    iframeBlocked: XFO_BLOCKLIST.includes(host),
+    // 無播放頁網址（如新竹市只有 VideoImageURL）時沒有可內嵌的 iframe 頁
+    iframeBlocked: streamUrl === "" || XFO_BLOCKLIST.includes(host),
     host,
   };
 }
@@ -123,7 +124,7 @@ export function CctvStreamView({ streamUrl, imageUrl, source, accentColor }: Pro
 
   const openLink = (
     <a
-      href={streamUrl}
+      href={streamUrl || imageUrl}
       target="_blank"
       rel="noopener noreferrer"
       style={{
@@ -158,7 +159,7 @@ export function CctvStreamView({ streamUrl, imageUrl, source, accentColor }: Pro
   if (stage === "text") {
     const msg =
       decision.blockedReason ??
-      (decision.iframeBlocked
+      (decision.iframeBlocked && streamUrl
         ? "此攝影機播放頁禁止內嵌，請於新分頁開啟"
         : "無法載入即時畫面，請於新分頁開啟");
     return (
@@ -174,7 +175,7 @@ export function CctvStreamView({ streamUrl, imageUrl, source, accentColor }: Pro
     if (decision.iframeBlocked) {
       return (
         <div style={{ marginTop: 8 }}>
-          {textFallback("此攝影機播放頁禁止內嵌，請於新分頁開啟")}
+          {textFallback(streamUrl ? "此攝影機播放頁禁止內嵌，請於新分頁開啟" : "無法載入即時畫面，請於新分頁開啟")}
           {openLink}
         </div>
       );
