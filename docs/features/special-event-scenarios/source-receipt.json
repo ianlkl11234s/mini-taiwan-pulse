@@ -1,0 +1,57 @@
+{
+  "checkedAt": "2026-10-05",
+  "status": "LOCAL_ONLY_DISPLAY_ONLY",
+  "upstreamContractStatus": "POC_INLINE_ONLY_NOT_PUBLISHED",
+  "baseCommit": "dcd09427",
+  "counts": {
+    "regionalPlaces": 26,
+    "views": 2,
+    "rowsPerView": 6,
+    "stages2025": 41,
+    "stages2026": 18,
+    "observedTracks": 0,
+    "landFeatures": 127
+  },
+  "geometry": {
+    "crs": "WGS84",
+    "axisOrder": "longitude,latitude",
+    "nodes": "manual regional representatives, 0.1 degree coordinates; not observations",
+    "movements": "schematic endpoint connections; not routable or distance-valid"
+  },
+  "land": {
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_land.geojson",
+    "bytes": 138160,
+    "sha256": "9e0729ee253ca7d7a5c4ae9395fb1902264c5377c52e224d13dd85010e2835d9",
+    "license": "Public Domain",
+    "terms": "https://www.naturalearthdata.com/about/terms-of-use/"
+  },
+  "claims": {
+    "source": "src/special-events/cargoData.ts",
+    "rights": "necessary paraphrased facts and citations only; no article/media redistribution",
+    "sourcePublishedAt": [
+      "2025-01-06",
+      "2026-09-28"
+    ],
+    "retrievedAt": "2026-10-05",
+    "calendarSources": [
+      "https://www.formula1.com/en/racing/2025",
+      "https://www.formula1.com/en/racing/2026"
+    ]
+  },
+  "unknowns": {
+    "railTerminal": null,
+    "railTrack": null,
+    "seaExportPort": null,
+    "seaImportPort": null,
+    "vessel": null,
+    "exactArrivalTime": null
+  },
+  "acceptance": {
+    "warehouse": "NOT_CONNECTED",
+    "mainApp": "NOT_CONNECTED",
+    "production": "NOT_DEPLOYED",
+    "tests": "TypeScript passed; 25 tests passed: cargoData 4, cargoTimeline 3, timeline 3, design guard 15",
+    "browser": "verified six rows, map/segment linking, year-specific cursors, playback/reset, All Off, dark/light, responsive layout"
+  },
+  "timeSemantics": "Calendar anchors are separate from cargo observations; display windows are derived, undated stages have no bar, approximate duration is not measured arrival."
+}

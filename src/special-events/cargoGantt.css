@@ -1,0 +1,36 @@
+.cargo-scroll { overflow-x: auto; border: 1px solid var(--border-mid); border-radius: var(--radius-lg); }
+.cargo-chart { min-width: 1000px; }
+.cargo-axis, .cargo-row { display: grid; grid-template-columns: 185px minmax(0, 1fr); }
+.cargo-axis { height: 29px; color: var(--text-muted); font-size: var(--font-sm); background: var(--control-bg); border-bottom: 1px solid var(--border-mid); }
+.cargo-axis > span { padding: var(--space-sm) var(--space-md); }
+.cargo-track { position: relative; margin-right: var(--space-md); }
+.cargo-app .cargo-month { position: absolute; transform: translateX(2px); border: 0; background: transparent; padding: var(--space-xs); color: var(--text-muted); min-height: 22px; }
+.cargo-row { min-height: 69px; border-bottom: 1px solid var(--border-soft); }
+.cargo-row:last-child { border-bottom: 0; }
+.cargo-row-label { display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-sm) var(--space-md); border-right: 1px solid var(--border-soft); background: var(--surface-strong); }
+.cargo-row-label strong { display: block; color: var(--text-strong); font-size: var(--font-base); }
+.cargo-row-label small { display: block; color: var(--text-dim); font-size: var(--font-xs); }
+.cargo-index { font-family: var(--font-data); font-size: var(--font-xl); color: var(--text-dim); }
+.cargo-row-body { min-width: 0; }
+.cargo-lane { height: 46px; }
+.cargo-grid { position: absolute; height: 100%; border-left: 1px solid var(--border-soft); }
+.cargo-app .cargo-bar { position: absolute; top: 20px; min-width: 5px; min-height: 20px; height: 20px; padding: 0 var(--space-xs); border-radius: var(--radius-sm); border: 1px solid var(--cargo-color); background: color-mix(in srgb, var(--cargo-color) 25%, var(--surface-app)); color: var(--text-default); font-size: var(--font-sm); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.cargo-race { --cargo-color: var(--status-live); }
+.cargo-sea { --cargo-color: var(--accent); }
+.cargo-road, .cargo-service { --cargo-color: var(--status-derived); }
+.cargo-storage { --cargo-color: var(--status-warn); }
+.cargo-unknown { --cargo-color: var(--text-dim); }
+.cargo-app .cargo-window { border-style: dashed; background: repeating-linear-gradient(135deg, var(--control-bg) 0, var(--control-bg) 4px, var(--control-border) 4px, var(--control-border) 6px); }
+.cargo-app .cargo-approximate { border-style: dashed; }
+.cargo-app .cargo-report { min-width: 18px; padding: 0; overflow: visible; background: var(--surface-app); color: var(--status-warn); border: 0; font-size: var(--font-lg); }
+.cargo-app .cargo-selected { outline: 2px solid var(--text-strong); outline-offset: 1px; }
+.cargo-cursor { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--status-warn); pointer-events: none; }
+.cargo-cursor > span { position: absolute; width: 4px; height: 4px; top: 1px; left: -2px; border-radius: var(--radius-full); background: var(--status-warn); }
+.cargo-sequence { display: flex; flex-wrap: nowrap; align-items: center; gap: 0; overflow-x: auto; margin: 0 var(--space-md) var(--space-xs) var(--space-xs); padding: 2px 0; min-height: 25px; scrollbar-width: thin; }
+.cargo-sequence > span { display: inline-flex; flex-shrink: 0; align-items: center; }
+.cargo-app .cargo-step { min-height: 20px; height: auto; font-size: var(--font-xs); padding: 1px var(--space-xs); color: var(--text-muted); border-color: var(--border-soft); white-space: nowrap; }
+.cargo-arrow { color: var(--text-dim); padding: 0 3px; }
+.cargo-empty { color: var(--text-dim); font-size: var(--font-sm); }
+
+.cargo-app .cargo-calendar { overflow: visible; padding: 0; }
+.cargo-calendar > span { position: absolute; top: -17px; left: 0; color: var(--status-live); font-size: var(--font-xs); }
