@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>領土格改版：面板版型 A–D</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --app: #0a0a14;
+    --border-soft: rgba(255,255,255,0.06);
+    --border-panel: rgba(255,255,255,0.10);
+    --text-strong: #f3f4f6;
+    --text: #d8dce3;
+    --text-muted: #9ca3af;
+    --text-dim: #6b7280;
+    --accent: #64aaff;
+    --warn: #ff9800;
+    --font-cjk: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+    --font-data: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--app); color: var(--text); font-family: var(--font-cjk); font-size: 13px; line-height: 1.6; padding: 28px 20px 64px; }
+  .wrap { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px; }
+  header h1 { font-size: 22px; color: var(--text-strong); margin: 0 0 8px; font-weight: 600; }
+  header p { margin: 0 0 6px; color: var(--text-muted); max-width: 86ch; }
+  header .pick { margin-top: 12px; color: var(--warn); }
+  code { font-family: var(--font-data); font-size: 12px; }
+  .shared { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px 20px; margin-top: 14px; font-size: 12px; color: var(--text-muted); }
+  .shared b { color: var(--text-strong); font-weight: 600; }
+  .demo { display: inline-block; font-size: 10px; color: var(--warn); border: 1px solid rgba(255,152,0,.45); border-radius: 3px; padding: 0 4px; line-height: 15px; vertical-align: 1px; }
+
+  .variant { display: flex; flex-direction: column; gap: 14px; border-top: 1px solid var(--border-panel); padding-top: 22px; }
+  .variant-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+  .variant-head h2 { margin: 0; font-size: 17px; color: var(--text-strong); font-weight: 600; }
+  .vid { font-family: var(--font-data); font-size: 12px; color: var(--app); background: var(--accent); padding: 1px 7px; border-radius: 3px; font-weight: 700; }
+  .rec { font-size: 11px; color: #22c55e; border: 1px solid rgba(34,197,94,.5); border-radius: 3px; padding: 0 6px; }
+  .spec { font-family: var(--font-data); font-size: 11px; color: var(--text-dim); }
+  .variant-note { margin: 0; color: var(--text-muted); max-width: 90ch; font-size: 13px; }
+  .tri { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .tri > div { background: rgba(255,255,255,.03); border: 1px solid var(--border-soft); border-radius: 6px; padding: 10px 12px; font-size: 12.5px; }
+  .tri h3 { margin: 0 0 4px; font-size: 12px; color: var(--text-strong); font-weight: 600; }
+  .tri ul { margin: 0; padding-left: 16px; color: var(--text-muted); }
+  .tri li { margin: 2px 0; }
+  .cap { font-size: 11px; color: var(--text-dim); margin: 0 0 4px; }
+  .frames { display: flex; flex-direction: column; gap: 18px; }
+  .fwrap { position: relative; overflow: hidden; border-radius: 6px; border: 1px solid var(--border-panel); }
+  .fscale { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+  .row2 { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; }
+  .row2 > div { display: flex; flex-direction: column; }
+  table.cmp { border-collapse: collapse; font-size: 12.5px; width: 100%; }
+  table.cmp th, table.cmp td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--border-soft); vertical-align: top; }
+  table.cmp th { color: var(--text-dim); font-weight: 500; font-size: 11px; }
+  table.cmp td:first-child { font-family: var(--font-data); color: var(--accent); font-weight: 700; }
+  .list { margin: 0; padding-left: 18px; color: var(--text-muted); font-size: 12.5px; }
+
+  /* ───────── 畫面元件（1440×900 原尺寸，外層再縮放）───────── */
+  .F { position: relative; width: 1440px; height: 900px; overflow: hidden; font-family: var(--font-cjk); background-size: 1440px 900px; background-repeat: no-repeat; }
+  .F.m { width: 390px; height: 844px; }
+  .th-dark { --sf: rgba(10,10,20,0.88); --rail: #0a0a14; --ts: #f3f4f6; --td: #d8dce3; --tm: #9ca3af; --tdim: #6b7280; --bs: rgba(255,255,255,0.06); --bp: rgba(255,255,255,0.10); --bm: rgba(255,255,255,0.14); --cbg: rgba(255,255,255,0.06); --cbgh: rgba(255,255,255,0.10); --cbd: rgba(255,255,255,0.12); --ac: #64aaff; --acf: rgba(100,170,255,0.16); --acs: rgba(100,170,255,0.55); --trk: rgba(255,255,255,0.14); --fil: rgba(255,255,255,0.55); --thm: #f3f4f6; --elev: 0 12px 40px rgba(0,0,0,0.45); --live: #22c55e; --err: #ef4444; --none: #4b5563; --hatch: rgba(255,255,255,0.38); --warn: #ff9800; }
+  .th-light { --sf: rgba(255,255,255,0.95); --rail: rgba(255,255,255,0.95); --ts: #111827; --td: #1f2937; --tm: #4b5563; --tdim: #6b7280; --bs: rgba(0,0,0,0.06); --bp: rgba(0,0,0,0.10); --bm: rgba(0,0,0,0.16); --cbg: rgba(0,0,0,0.035); --cbgh: rgba(0,0,0,0.08); --cbd: rgba(0,0,0,0.14); --ac: #0b6fd6; --acf: rgba(11,111,214,0.10); --acs: rgba(11,111,214,0.45); --trk: rgba(0,0,0,0.12); --fil: rgba(0,0,0,0.45); --thm: #111827; --elev: 0 12px 40px rgba(0,0,0,0.18); --live: #15803d; --err: #b42318; --none: #b8bec7; --hatch: rgba(0,0,0,0.38); --warn: #c2410c; }
+  .F svg { display: block; flex-shrink: 0; }
+  .abs { position: absolute; }
+  .pn { position: absolute; background: var(--sf); border: 1px solid var(--bp); border-radius: 8px; box-shadow: var(--elev); color: var(--td); backdrop-filter: blur(14px); }
+  .num { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+
+  /* rail */
+  .rail { position: absolute; left: 0; top: 0; bottom: 0; width: 56px; background: var(--rail); border-right: 1px solid var(--bs); display: flex; flex-direction: column; align-items: center; padding-top: 14px; gap: 8px; color: var(--tm); }
+  .rail i { width: 40px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 8px; position: relative; }
+  .rail i.on { background: var(--cbgh); color: var(--ts); }
+  .rail hr { width: 32px; border: 0; border-top: 1px solid var(--bp); margin: 6px 0; }
+  .rail .dot { position: absolute; top: 3px; right: 5px; width: 12px; height: 12px; border-radius: 50%; background: #ef4444; color: #fff; font-size: 8px; line-height: 12px; text-align: center; font-weight: 700; }
+  /* brand */
+  .brand { position: absolute; left: 72px; top: 12px; color: var(--ts); }
+  .brand b { font-family: var(--font-data); font-size: 20px; letter-spacing: 2.5px; font-weight: 700; display: block; line-height: 30px; text-shadow: 0 1px 3px rgba(0,0,0,.35); }
+  .brand span { font-family: var(--font-data); font-size: 10px; color: var(--tdim); letter-spacing: .5px; }
+  /* toolbar */
+  .tb { position: absolute; right: 17px; top: 22px; height: 30px; display: flex; align-items: center; gap: 4px; padding: 0 6px; border-radius: 7px; background: var(--sf); border: 1px solid var(--bp); box-shadow: var(--elev); color: var(--tm); font-size: 11px; font-weight: 600; }
+  .tb .sg { display: flex; padding: 2px; gap: 2px; border-radius: 5px; background: var(--cbg); border: 1px solid var(--cbd); height: 24px; align-items: center; }
+  .tb .sg span { padding: 0 8px; line-height: 18px; border-radius: 3px; }
+  .tb .sg span.on { background: var(--acf); color: var(--ac); }
+  .tb .ib { height: 24px; min-width: 26px; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 0 5px; border-radius: 4px; color: var(--td); }
+  .tb .ib.cam { border: 1px solid var(--acs); color: var(--ac); background: var(--acf); padding: 0 8px; }
+  .tb .sep { width: 1px; height: 16px; background: var(--bp); margin: 0 3px; }
+  .livedot { width: 6px; height: 6px; border-radius: 50%; background: var(--live); display: inline-block; margin-right: 5px; }
+  /* nav column */
+  .nav { position: absolute; left: 1395px; width: 28px; display: flex; flex-direction: column; background: var(--sf); border: 1px solid var(--bp); border-radius: 6px; color: var(--ts); box-shadow: var(--elev); }
+  .nav i { height: 28px; display: flex; align-items: center; justify-content: center; }
+  .nav i + i { border-top: 1px solid var(--bs); }
+  /* timeline capsule */
+  .tl { position: absolute; left: 72px; top: 800px; width: 270px; height: 36px; border-radius: 9999px; background: var(--sf); border: 1px solid var(--bp); box-shadow: 0 6px 20px rgba(0,0,0,.3); display: flex; align-items: center; gap: 10px; padding: 0 12px 0 5px; }
+  .tl .pl { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--acs); background: var(--acf); color: var(--ac); display: flex; align-items: center; justify-content: center; }
+  .tl b { font-family: var(--font-data); font-size: 15px; color: var(--ts); font-weight: 600; }
+  .tl .ax { flex: 1; height: 2px; background: var(--bm); position: relative; }
+  .tl .ax::after { content: ""; position: absolute; left: 0; top: 0; height: 2px; width: 92%; background: var(--fil); }
+  .tl .ax::before { content: ""; position: absolute; left: 92%; top: -7px; width: 2px; height: 16px; background: var(--ac); }
+  .attrib { position: absolute; right: 6px; bottom: 2px; font-size: 10px; color: var(--td); background: var(--sf); padding: 1px 6px; border-radius: 3px; }
+  .mblogo { position: absolute; left: 60px; bottom: 6px; font-family: system-ui; font-weight: 700; font-size: 15px; color: var(--ts); opacity: .85; }
+  .dock { position: absolute; left: 1102px; top: 60px; width: 280px; height: 776px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; }
+  .dock > .pn { position: relative; left: auto; top: auto; }
+  .dock > .card { flex: 1 1 auto; min-height: 0; }
+  .dock > .card.fit { flex: 0 0 auto; }
+  .dock > .lg { flex-shrink: 0; }
+  .scale { position: relative; flex-shrink: 0; margin-top: 4px; width: 280px; height: 30px; border-radius: 6px; background: var(--sf); border: 1px solid var(--bp); font-family: var(--font-data); font-size: 9.5px; color: var(--tm); padding: 4px 10px; }
+  .scale .bar { position: absolute; left: 10px; bottom: 7px; width: 100px; height: 4px; border: 1px solid var(--tm); border-top: 0; }
+  .scale .r { position: absolute; right: 10px; top: 9px; color: var(--tdim); }
+
+  /* 面板標頭（§5.1 H2） */
+  .hd { padding: 10px 14px; border-bottom: 1px solid var(--bp); display: flex; align-items: flex-start; justify-content: space-between; }
+  .ey { font-size: 9px; color: var(--tdim); letter-spacing: 1.4px; line-height: 1.3; }
+  .ttl { font-size: 13px; font-weight: 700; color: var(--ts); margin-top: 1px; line-height: 1.4; }
+  .x { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; color: var(--tm); margin: -2px -6px 0 0; }
+  .bd { padding: 10px 14px 12px; display: flex; flex-direction: column; gap: 7px; }
+  .lbl { font-size: 10px; color: var(--tm); }
+  .hint { font-size: 9px; color: var(--tdim); }
+  .ctl { display: flex; align-items: center; gap: 8px; }
+  .ctl > .lbl { width: 30px; flex-shrink: 0; }
+  /* 分段（§5.8 控制區版） */
+  .seg { display: flex; flex: 1; padding: 1px; gap: 1px; border: 1px solid var(--cbd); background: var(--cbg); border-radius: 4px; }
+  .seg span { flex: 1; text-align: center; font-size: 10px; padding: 4px 7px; border-radius: 3px; color: var(--tm); line-height: 1.3; white-space: nowrap; }
+  .seg span.on { background: var(--acf); color: var(--ac); font-weight: 600; }
+  .seg span.off { opacity: .4; }
+  /* slider（§5.13 S1） */
+  .sld { display: flex; align-items: center; gap: 8px; }
+  .sld .t { flex: 1; height: 2px; background: var(--trk); position: relative; }
+  .sld .t::before { content: ""; position: absolute; left: 0; top: 0; height: 2px; width: 70%; background: var(--fil); }
+  .sld .t::after { content: ""; position: absolute; left: calc(70% - 5px); top: -4px; width: 10px; height: 10px; border-radius: 50%; background: var(--thm); }
+  .sld .v { font-family: var(--font-data); font-size: 10px; color: var(--tm); width: 28px; text-align: right; }
+  .div { border-top: 1px solid var(--bs); }
+
+  /* A 圖示格 */
+  .igrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .ic { height: 46px; border-radius: 6px; border: 1px solid transparent; background: var(--cbg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--tm); font-size: 10px; line-height: 1; }
+  .ic.on { background: var(--acf); border-color: var(--acs); color: var(--ac); font-weight: 600; }
+  .ic.on svg { color: var(--ac); }
+  .ic svg { color: var(--td); }
+  /* 細項清單 */
+  .sub { display: flex; flex-direction: column; }
+  .sub .h { display: flex; align-items: baseline; gap: 8px; padding-bottom: 6px; }
+  .sub .h b { font-size: 12px; color: var(--ts); }
+  .sub .h span { font-size: 10px; color: var(--tdim); }
+  .it { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 4px; font-size: 11px; color: var(--td); }
+  .it .rd { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--cbd); flex-shrink: 0; }
+  .it.on { background: var(--acf); color: var(--ts); }
+  .it.on .rd { border: 3px solid var(--ac); }
+  .it .u { margin-left: auto; font-size: 9px; color: var(--tdim); }
+  .tag { font-size: 9px; padding: 0 4px; border-radius: 3px; border: 1px solid var(--acs); color: var(--ac); line-height: 14px; font-weight: 600; white-space: nowrap; }
+  .new { font-size: 9px; color: var(--tdim); border: 1px dashed var(--bm); border-radius: 3px; padding: 0 3px; line-height: 13px; }
+  /* 排行 */
+  .rk { display: flex; flex-direction: column; gap: 1px; }
+  .rk .r { display: grid; grid-template-columns: 18px 46px 1fr 22px 16px; align-items: center; gap: 6px; font-size: 11px; line-height: 17px; }
+  .rk .r .n { font-family: var(--font-data); font-size: 9.5px; color: var(--tdim); text-align: right; }
+  .rk .r .bar { height: 4px; border-radius: 2px; background: var(--trk); position: relative; overflow: hidden; }
+  .rk .r .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; }
+  .rk .r .s { font-family: var(--font-data); font-size: 10px; color: var(--ts); text-align: right; }
+  .rk .gap { font-size: 9px; color: var(--tdim); text-align: center; letter-spacing: 3px; line-height: 10px; }
+  /* 等級徽章 */
+  .gb { width: 17px; height: 17px; border-radius: 3px; display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-data); font-size: 10px; font-weight: 700; background: var(--cbg); border: 1px solid var(--cbd); color: var(--ts); flex-shrink: 0; }
+  .gb.none { color: var(--tdim); background: var(--none); border-color: transparent; opacity: .8; }
+  .gb.nc { color: var(--tdim); background: repeating-linear-gradient(135deg, var(--hatch) 0 1px, transparent 1px 4px); }
+
+  /* 領土卡 */
+  .card { position: absolute; left: 1102px; top: 60px; width: 280px; padding: 12px 14px; overflow: hidden; display: flex; flex-direction: column; gap: 9px; }
+  .card .top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .card .nm { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; color: var(--ts); }
+  .card .nm i { width: 9px; height: 9px; border-radius: 50%; background: var(--ac); }
+  .card .nm small { font-weight: 400; font-size: 10px; color: var(--tdim); margin-left: 2px; }
+  .titles { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .tt { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--ts); padding: 2px 7px 2px 5px; border-radius: 9999px; border: 1px solid var(--bm); background: var(--cbg); }
+  .tt svg { color: #e0a82e; }
+  .sec { display: flex; justify-content: space-between; align-items: baseline; font-size: 10px; color: var(--tm); font-weight: 600; padding-top: 2px; }
+  .sec span { font-weight: 400; color: var(--tdim); font-size: 9px; }
+  .g10 { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; }
+  .gc { display: grid; grid-template-columns: 14px 1fr 17px; align-items: center; gap: 6px; padding: 4px 5px; border-radius: 4px; border: 1px solid transparent; }
+  .gc.on { border-color: var(--acs); background: var(--acf); }
+  .gc svg { color: var(--tm); }
+  .gc .k { font-size: 10.5px; color: var(--td); line-height: 1.15; white-space: nowrap; overflow: hidden; }
+  .gc .k small { display: block; font-size: 9px; color: var(--tdim); }
+  .gc .k em { font-style: normal; font-family: var(--font-data); font-size: 9px; color: var(--tdim); margin-left: 3px; }
+  .det { border-top: 1px solid var(--bs); padding-top: 8px; display: flex; flex-direction: column; gap: 3px; }
+  .det .h { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: var(--ts); margin-bottom: 3px; }
+  .det .h .sc { margin-left: auto; font-family: var(--font-data); font-size: 15px; font-weight: 700; }
+  .rw { display: flex; gap: 8px; font-size: 11px; line-height: 1.45; }
+  .rw .k { color: var(--tm); width: 82px; flex-shrink: 0; font-size: 10px; padding-top: 1px; }
+  .rw .v { color: var(--ts); }
+  .src { margin-top: 4px; font-size: 9px; color: var(--tdim); line-height: 1.5; }
+  .meter { height: 4px; border-radius: 2px; background: var(--trk); position: relative; margin: 2px 0 4px; }
+  .meter i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; }
+  .fold { display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--bs); }
+  .fold .f { display: flex; align-items: center; gap: 6px; font-size: 10.5px; color: var(--td); padding: 3px 0; }
+  .fold .f svg { color: var(--tdim); }
+  .fold .f .gb { margin-left: auto; }
+
+  /* 圖例（legendKit 版型） */
+  .lg { position: absolute; left: 1102px; width: 280px; }
+  .lg .hb { display: flex; align-items: center; gap: 6px; padding: 6px 10px; font-size: 10px; color: var(--tm); border-bottom: 1px solid var(--bs); }
+  .lg .in { padding: 8px 12px 10px; display: flex; flex-direction: column; gap: 6px; }
+  .lt { display: flex; align-items: baseline; gap: 6px; }
+  .lt b { font-size: 10px; font-weight: 600; color: var(--ts); }
+  .lt span { font-size: 9px; color: var(--tdim); }
+  .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; }
+  .steps i { height: 10px; display: block; }
+  .steps i:first-child { border-radius: 2px 0 0 2px; } .steps i:last-child { border-radius: 0 2px 2px 0; }
+  .steps em { font-style: normal; font-family: var(--font-data); font-size: 9.5px; color: var(--td); text-align: center; font-weight: 700; padding-top: 2px; }
+  .lrow { display: flex; align-items: center; gap: 6px; font-size: 10px; color: var(--td); }
+  .sq { width: 12px; height: 10px; border-radius: 2px; display: inline-block; flex-shrink: 0; }
+  .sq.none { background: var(--none); }
+  .sq.nc { border: 1px solid var(--bm); background: repeating-linear-gradient(135deg, var(--hatch) 0 1px, transparent 1px 4px); }
+  .lnote { font-size: 9px; color: var(--tdim); }
+
+  /* B 工具條 */
+  .strip { position: absolute; left: 64px; top: 80px; width: 52px; padding: 6px 5px; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .vseg { display: flex; flex-direction: column; width: 40px; padding: 1px; gap: 1px; border: 1px solid var(--cbd); background: var(--cbg); border-radius: 4px; }
+  .vseg span { font-size: 10px; text-align: center; line-height: 20px; border-radius: 3px; color: var(--tm); }
+  .vseg span.on { background: var(--acf); color: var(--ac); font-weight: 600; }
+  .vseg span.off { opacity: .4; }
+  .tool { width: 42px; height: 42px; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--td); font-size: 9px; border: 1px solid transparent; line-height: 1; }
+  .tool span { color: var(--tm); white-space: nowrap; }
+  .tool.on { background: var(--acf); border-color: var(--acs); color: var(--ac); }
+  .tool.on span { color: var(--ac); font-weight: 600; }
+  .slbl { font-size: 8.5px; color: var(--tdim); letter-spacing: 1px; margin-top: 2px; }
+
+  /* C 分頁 */
+  .tabs { display: grid; grid-template-columns: repeat(5, 1fr); border-bottom: 1px solid var(--bp); }
+  .tabs span { text-align: center; font-size: 11px; color: var(--tm); padding: 6px 0 5px; border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+  .tabs span.on { color: var(--ac); border-bottom-color: var(--ac); font-weight: 600; }
+  .lrw { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 6px; font-size: 11px; color: var(--td); border: 1px solid transparent; }
+  .lrw.on { border-color: var(--acs); background: var(--acf); }
+  .lrw .tx { display: flex; flex-direction: column; line-height: 1.35; }
+  .lrw .tx small { font-size: 9px; color: var(--tdim); }
+  .lrw .u { margin-left: auto; font-size: 9px; color: var(--tdim); }
+  .sw { width: 28px; height: 16px; border-radius: 9999px; background: var(--cbd); position: relative; flex-shrink: 0; }
+  .sw::after { content: ""; position: absolute; left: 2px; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--tm); }
+  .sw.on { background: var(--ac); } .sw.on::after { left: 14px; background: #fff; }
+
+  /* D HUD */
+  .hud { position: absolute; left: 72px; top: 714px; padding: 6px; display: flex; gap: 4px; }
+  .slot { width: 62px; height: 60px; border-radius: 6px; border: 1px solid var(--bp); background: var(--cbg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; position: relative; color: var(--td); font-size: 10px; line-height: 1; }
+  .slot span { color: var(--tm); white-space: nowrap; }
+  .slot kbd { position: absolute; left: 4px; top: 3px; font-family: var(--font-data); font-size: 8.5px; color: var(--tdim); }
+  .slot.on { border-color: var(--ac); background: var(--acf); color: var(--ac); box-shadow: inset 0 2px 0 var(--ac); }
+  .slot.on span { color: var(--ac); font-weight: 600; }
+  .fly { position: absolute; width: 250px; }
+  .fly::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 10px; height: 10px; transform: translateX(-50%) rotate(45deg); background: var(--sf); border-right: 1px solid var(--bp); border-bottom: 1px solid var(--bp); }
+
+  /* 手機 */
+  .mtop { position: absolute; left: 0; right: 0; top: 0; height: 126px; background: var(--sf); border-bottom: 1px solid var(--bp); }
+  .mtop .b1 { display: flex; align-items: center; justify-content: space-between; padding: 6px 10px 0; }
+  .mtop .b1 b { font-family: var(--font-data); font-size: 15px; color: var(--ts); letter-spacing: 1.5px; }
+  .mtop .b1 div { display: flex; gap: 14px; color: var(--td); }
+  .mtop .b2 { display: flex; align-items: center; gap: 8px; padding: 12px 10px 0; }
+  .mtop .b2 b { font-family: var(--font-data); font-size: 18px; color: var(--ts); }
+  .mtop .pill { font-size: 11px; color: var(--td); border: 1px solid var(--cbd); border-radius: 9999px; padding: 3px 9px; background: var(--cbg); font-family: var(--font-data); }
+  .mtop .axis { position: absolute; left: 12px; right: 12px; top: 104px; height: 2px; background: var(--bm); }
+  .mtop .axis::after { content: ""; position: absolute; left: 0; width: 92%; height: 2px; background: var(--fil); }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--sf); border-top: 1px solid var(--bp); border-radius: 14px 14px 0 0; box-shadow: 0 -10px 30px rgba(0,0,0,.35); }
+  .grab { width: 36px; height: 4px; border-radius: 2px; background: var(--bm); margin: 7px auto 4px; }
+  .mlg { position: absolute; right: 10px; width: 170px; padding: 7px 9px; display: flex; flex-direction: column; gap: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap" id="root"></div>
+<script>
+const ICONS = {"mountain-snow":"<path d=\"m8 3 4 8 5-5 5 15H2L8 3z\"/><path d=\"M4.14 15.08c2.62-1.57 5.24-1.43 7.86.42 2.74 1.94 5.49 2 8.23.19\"/>","trees":"<path d=\"M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z\"/><path d=\"M7 16v6\"/><path d=\"M13 19v3\"/><path d=\"M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5\"/>","users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>","factory":"<path d=\"M12 16h.01\"/><path d=\"M16 16h.01\"/><path d=\"M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z\"/><path d=\"M8 16h.01\"/>","coins":"<path d=\"M13.744 17.736a6 6 0 1 1-7.48-7.48\"/><path d=\"M15 6h1v4\"/><path d=\"m6.134 14.768.866-.5 2 3.464\"/><circle cx=\"16\" cy=\"8\" r=\"6\"/>","store":"<path d=\"M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5\"/><path d=\"M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244\"/><path d=\"M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05\"/>","train-front":"<path d=\"M8 3.1V7a4 4 0 0 0 8 0V3.1\"/><path d=\"m9 15-1-1\"/><path d=\"m15 15 1-1\"/><path d=\"M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z\"/><path d=\"m8 19-2 3\"/><path d=\"m16 19 2 3\"/>","siren":"<path d=\"M7 18v-6a5 5 0 1 1 10 0v6\"/><path d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\"/><path d=\"M21 12h1\"/><path d=\"M18.5 4.5 18 5\"/><path d=\"M2 12h1\"/><path d=\"M12 2v1\"/><path d=\"m4.929 4.929.707.707\"/><path d=\"M12 12v6\"/>","triangle-alert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>","landmark":"<path d=\"M10 18v-7\"/><path d=\"M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z\"/><path d=\"M14 18v-7\"/><path d=\"M18 18v-7\"/><path d=\"M3 22h18\"/><path d=\"M6 18v-7\"/>","hexagon":"<path d=\"M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z\"/>","crown":"<path d=\"M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z\"/><path d=\"M5 21h14\"/>","x":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","chevron-right":"<path d=\"m9 18 6-6-6-6\"/>","chevron-down":"<path d=\"m6 9 6 6 6-6\"/>","layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","map-pin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>","play":"<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\"/>","activity":"<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/>","layers-2":"<path d=\"M13 13.74a2 2 0 0 1-2 0L2.5 8.87a1 1 0 0 1 0-1.74L11 2.26a2 2 0 0 1 2 0l8.5 4.87a1 1 0 0 1 0 1.74z\"/><path d=\"m20 14.285 1.5.845a1 1 0 0 1 0 1.74L13 21.74a2 2 0 0 1-2 0l-8.5-4.87a1 1 0 0 1 0-1.74l1.5-.845\"/>","flask-conical":"<path d=\"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2\"/><path d=\"M6.453 15h11.094\"/><path d=\"M8.5 2h7\"/>","database":"<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M3 5V19A9 3 0 0 0 21 19V5\"/><path d=\"M3 12A9 3 0 0 0 21 12\"/>","bot":"<path d=\"M12 8V4H8\"/><rect width=\"16\" height=\"12\" x=\"4\" y=\"8\" rx=\"2\"/><path d=\"M2 14h2\"/><path d=\"M20 14h2\"/><path d=\"M15 13v2\"/><path d=\"M9 13v2\"/>","radio":"<path d=\"M16.247 7.761a6 6 0 0 1 0 8.478\"/><path d=\"M19.075 4.933a10 10 0 0 1 0 14.134\"/><path d=\"M4.925 19.067a10 10 0 0 1 0-14.134\"/><path d=\"M7.753 16.239a6 6 0 0 1 0-8.478\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","user":"<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>","book-open":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","columns-2":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M12 3v18\"/>","share-2":"<circle cx=\"18\" cy=\"5\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"19\" r=\"3\"/><line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\"/><line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\"/>","message-square":"<path d=\"M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z\"/>","camera":"<path d=\"M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z\"/><circle cx=\"12\" cy=\"13\" r=\"3\"/>","languages":"<path d=\"m5 8 6 6\"/><path d=\"m4 14 6-6 2-3\"/><path d=\"M2 5h12\"/><path d=\"M7 2h1\"/><path d=\"m22 22-5-10-5 10\"/><path d=\"M14 18h6\"/>","log-in":"<path d=\"m10 17 5-5-5-5\"/><path d=\"M15 12H3\"/><path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4\"/>","compass":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\"/>","plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","minus":"<path d=\"M5 12h14\"/>","locate":"<line x1=\"2\" x2=\"5\" y1=\"12\" y2=\"12\"/><line x1=\"19\" x2=\"22\" y1=\"12\" y2=\"12\"/><line x1=\"12\" x2=\"12\" y1=\"2\" y2=\"5\"/><line x1=\"12\" x2=\"12\" y1=\"19\" y2=\"22\"/><circle cx=\"12\" cy=\"12\" r=\"7\"/>","ruler":"<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\"/><path d=\"m14.5 12.5 2-2\"/><path d=\"m11.5 9.5 2-2\"/><path d=\"m8.5 6.5 2-2\"/><path d=\"m17.5 15.5 2-2\"/>","trending-up":"<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>","sparkles":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/><path d=\"M20 2v4\"/><path d=\"M22 4h-4\"/><circle cx=\"4\" cy=\"20\" r=\"2\"/>","chart-no-axes-column":"<path d=\"M5 21v-6\"/><path d=\"M12 21V3\"/><path d=\"M19 21V9\"/>"};
+const ic = (n, s = 16, w = 2) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${ICONS[n] || ""}</svg>`;
+
+// 健康（綠）色階：與 src/territory/territoryAttributes.ts rampFor('score_response') 同源
+// 暗＝STATISTICS_SEQUENTIAL_SCHEMES.health.darkColors；淡＝health.colors 經 shiftDeeper(0.35)
+const RAMP = { dark: ["#cefaf9", "#8be2e2", "#51cba6", "#28b062", "#059237"], light: ["#d8f0f2", "#97d7cc", "#52b78c", "#1d8f4d", "#006d2c"] };
+const GI = { D: 0, C: 1, B: 2, A: 3, S: 4 };
+
+const CATS = [
+  { id: "terrain", name: "地形", icon: "mountain-snow", desc: "好不好走、好不好守" },
+  { id: "res", name: "資源", icon: "trees", desc: "土地能產出什麼" },
+  { id: "pop", name: "人口", icon: "users", desc: "有多少人、多老" },
+  { id: "ind", name: "產業", icon: "factory", desc: "做什麼生意", tag: "繁榮度" },
+  { id: "land", name: "地價", icon: "coins", desc: "房子多貴", tag: "財力" },
+  { id: "life", name: "生活機能", icon: "store", desc: "日常方不方便", tag: "便利度" },
+  { id: "tr", name: "交通", icon: "train-front", desc: "對外連不連得上" },
+  { id: "resp", name: "應變", icon: "siren", desc: "出事多快有人到", tag: "應變速度" },
+  { id: "dis", name: "災害", icon: "triangle-alert", desc: "這塊地有多危險" },
+  { id: "tour", name: "觀光文化", icon: "landmark", desc: "值不值得來" },
+];
+const SEL = "resp";
+
+// 細項清單（名稱依提案 A 節；「新」＝第一批新增，現在還沒有）
+const RESP_ITEMS = [
+  { n: "應變速度", u: "大類分數 0–100", tag: true },
+  { n: "到最近消防隊距離", u: "公尺" },
+  { n: "到最近警察機關距離", u: "公尺" },
+  { n: "AED 密度", u: "台/km²", nw: true },
+  { n: "到最近急救責任醫院", u: "公尺", nw: true },
+  { n: "防空避難處所", u: "處", nw: true },
+];
+
+// 兩個場景：暗＝鄉鎮・南投縣埔里鎮；淡＝村里・臺北市中正區幸市里（真實值取自 tw_h3_grid_20261127b）
+const SCENES = {
+  town: {
+    bg: "map_town", unit: "鄉鎮", unitN: "368 個鄉鎮", eyebrow: "鄉鎮卡", place: "南投縣 埔里鎮", type: "城鎮型",
+    titles: ["山林之國", "觀光勝地"], county: "南投縣", peer: "鄉鎮",
+    // [分數, 等級]；分數 null＝未涵蓋、0＝沒有。real=true 的分數是真值（等級仍是示意）
+    g: { terrain: [62, "B"], res: [78, "A"], pop: [41, "C"], ind: [38, "C"], land: [59, "B", 1], life: [55, "B", 1], tr: [12, "D"], resp: [22, "D", 1], dis: [null], tour: [81, "A"] },
+    det: [["全台排名", "贏過全台 22% 的鄉鎮"], ["縣市內排名", "贏過南投縣 38% 的鄉鎮"], ["到最近消防隊", "4,643 公尺"], ["到最近警察機關", "2,324 公尺"]],
+    lq: [["農林漁牧業", "7.5", "22"], ["醫療保健及社工", "6.2", "7"], ["住宿及餐飲業", "3.5", "57"]],
+  },
+  vil: {
+    bg: "map_vil", unit: "村里", unitN: "7,973 個村里", eyebrow: "村里卡", place: "臺北市 中正區 幸市里", type: "都會型",
+    titles: ["商業重鎮"], county: "臺北市", peer: "村里",
+    g: { terrain: [35, "C"], res: [0], pop: [84, "A"], ind: [93, "S"], land: [99, "S", 1], life: [98, "S", 1], tr: [88, "A"], resp: [90, "S", 1], dis: [44, "C"], tour: [66, "B"] },
+    det: [["全台排名", "贏過全台 90% 的村里"], ["縣市內排名", "贏過臺北市 74% 的村里"], ["到最近消防隊", "553 公尺"], ["到最近警察機關", "335 公尺"]],
+    lq: [["金融及保險業", "2.6", "108"], ["出版影音資通訊", "2.1", "42"], ["專業科學技術", "2.0", "85"]],
+  },
+};
+// 縣市排行（試算：各鄉鎮「應變速度」依戶籍人口加權平均；不是產品值）
+const RANK_TOP = [["臺北市", 90, "S"], ["嘉義市", 85, "A"], ["新竹市", 83, "A"], ["新北市", 79, "A"], ["高雄市", 77, "A"]];
+const RANK_BOT = [[18, "嘉義縣", 47, "C"], [19, "雲林縣", 46, "C"], [20, "南投縣", 40, "C"], [21, "臺東縣", 40, "C"], [22, "金門縣", 39, "C"]];
+
+const theme = (t) => (t === "dark" ? "th-dark" : "th-light");
+const ramp = (t) => RAMP[t];
+
+/* ───── 共用 chrome ───── */
+function rail() {
+  const items = [["layers", 1], ["layers-2"], ["chart-no-axes-column"], ["flask-conical"], ["map-pin"], ["database"], ["hexagon", 0, 1], ["bot"], ["radio"], ["compass"], ["columns-2"], ["user"]];
+  return `<div class="rail"><i>${ic("activity", 18)}</i>${items.map(([n, d, on]) => `<i class="${on ? "on" : ""}">${ic(n, 18)}${d ? '<span class="dot">!</span>' : ""}</i>`).join("")}<hr><i>${ic("book-open", 18)}</i></div>`;
+}
+const brand = (z) => `<div class="brand"><b>Mini Taiwan Pulse</b><span>${z}</span></div>`;
+const toolbar = () => `<div class="tb"><div class="sg"><span class="on"><i class="livedot"></i>即時</span><span>歷史</span></div><div class="sep"></div><span class="ib">${ic("layers", 14)}</span><span class="ib">${ic("columns-2", 14)}</span><span class="ib">${ic("share-2", 14)}</span><span class="ib">${ic("message-square", 14)} AI</span><span class="ib cam">${ic("camera", 13)} 拍攝模式</span><div class="sep"></div><span class="ib">${ic("languages", 14)}</span><span class="ib">${ic("log-in", 14)} 登入</span></div>`;
+const nav = () => `<div class="nav" style="top:662px">${`<i>${ic("compass", 14)}</i>`}</div><div class="nav" style="top:702px"><i>${ic("plus", 14)}</i><i>${ic("minus", 14)}</i></div><div class="nav" style="top:770px"><i>${ic("locate", 14)}</i></div><div class="nav" style="top:808px"><i>${ic("ruler", 14)}</i></div>`;
+const timeline = (left = 72) => `<div class="tl" style="left:${left}px"><span class="pl">${ic("play", 12)}</span><b>22:16</b><span class="ax"></span></div>`;
+const scale = (s) => `<div class="scale"><span>0 &nbsp; ${s}</span><span class="bar"></span><span class="r">${s === "25 · 50 km" ? "1:1.8M" : "1:86K"}</span></div>`;
+const foot = () => `<div class="mblogo">mapbox</div><div class="attrib">隱私 · © Mapbox © OpenStreetMap Improve this map</div>`;
+const hdr = (ey, t) => `<div class="hd"><div><div class="ey">${ey}</div><div class="ttl">${t}</div></div><span class="x">${ic("x", 14)}</span></div>`;
+const seg = (opts, on, off = []) => `<div class="seg">${opts.map((o) => `<span class="${o === on ? "on" : ""} ${off.includes(o) ? "off" : ""}">${o}</span>`).join("")}</div>`;
+const slider = (lbl = "透明度") => `<div class="ctl"><span class="lbl" style="width:36px">${lbl}</span><div class="sld" style="flex:1"><span class="t"></span><span class="v">70%</span></div></div>`;
+
+function gradeBadge(gv, t, selected) {
+  const [s, g] = gv;
+  if (s === null) return `<span class="gb nc" title="未涵蓋">—</span>`;
+  if (s === 0) return `<span class="gb none">0</span>`;
+  if (selected) {
+    const c = ramp(t)[GI[g]];
+    const dark = GI[g] <= 2;
+    return `<span class="gb" style="background:${c};border-color:transparent;color:${dark ? "#0a0a14" : "#fff"}">${g}</span>`;
+  }
+  return `<span class="gb">${g}</span>`;
+}
+const scoreTxt = (gv) => (gv[0] === null ? "未涵蓋" : gv[0] === 0 ? "沒有" : gv[0]);
+
+/* 細項清單 */
+function subList(t, opt = {}) {
+  const c = CATS.find((x) => x.id === SEL);
+  return `<div class="sub">${opt.noHead ? "" : `<div class="h"><b>${c.name}</b><span>${c.desc}</span></div>`}
+    ${RESP_ITEMS.map((it, i) => `<div class="it ${i === 0 ? "on" : ""}"><span class="rd"></span><span>${it.n}</span>${it.tag ? '<span class="tag">標籤</span>' : ""}${it.nw ? '<span class="new">新</span>' : ""}<span class="u">${it.u}</span></div>`).join("")}</div>`;
+}
+/* 縣市排行 */
+function ranking(t, title = true) {
+  const c = ramp(t);
+  const row = (n, name, s, g) => `<div class="r"><span class="n">${n}</span><span>${name}</span><span class="bar"><i style="width:${s}%;background:${c[GI[g]]}"></i></span><span class="s">${s}</span><span class="gb" style="width:15px;height:15px;font-size:9px">${g}</span></div>`;
+  return `<div class="rk">${title ? `<div class="sec" style="padding:0 0 4px"><span style="color:var(--tm);font-size:10px;font-weight:600">縣市排行 · 應變速度</span><span>試算 · 前五／後五</span></div>` : ""}
+    ${RANK_TOP.map((r, i) => row(i + 1, ...r)).join("")}<div class="gap">· · ·</div>${RANK_BOT.map((r) => row(...r)).join("")}
+    ${title ? "" : '<div class="hint" style="margin-top:4px">點縣市開總覽卡（十大類、稱號、最強與最弱三項）</div>'}</div>`;
+}
+
+/* 領土卡（A／B／C 共用） */
+function card(t, sc) {
+  const S = SCENES[sc];
+  const cat = CATS.find((x) => x.id === SEL);
+  const gv = S.g[SEL];
+  const c = ramp(t)[GI[gv[1]]];
+  return `<div class="pn card">
+    <div class="top"><div><div class="ey">${S.eyebrow}</div><div class="nm" style="margin-top:3px"><i></i>${S.place}<small>${S.type}</small></div></div><span class="x">${ic("x", 14)}</span></div>
+    <div class="titles">${S.titles.map((x) => `<span class="tt">${ic("crown", 12)}${x}</span>`).join("")}<span class="hint">${S.county}稱號</span></div>
+    <div class="sec">十大類<span>全台排名 · 點一類看細項</span></div>
+    <div class="g10">${CATS.map((k) => { const g = S.g[k.id]; return `<div class="gc ${k.id === SEL ? "on" : ""}">${ic(k.icon, 13)}<span class="k">${k.tag || k.name}${k.tag ? `<small>${k.name}</small>` : ""}</span>${gradeBadge(g, t, k.id === SEL)}</div>`; }).join("")}</div>
+    <div class="det"><div class="h">${ic(cat.icon, 14)}${cat.name} · ${cat.tag}<span class="sc" style="color:${c}">${gv[0]}</span>${gradeBadge(gv, t, true)}</div>
+      <div class="meter"><i style="width:${gv[0]}%;background:${c}"></i></div>
+      ${S.det.map(([k, v]) => `<div class="rw"><span class="k">${k}</span><span class="v ${/\d/.test(v) && !/贏過/.test(v) ? "num" : ""}">${v}</span></div>`).join("")}
+      <div class="src">消防隊點位 2026-07 · 警察機關點位 2026-06（直線距離）</div></div>
+    <div class="det"><div class="sec" style="padding:0">特產<span>區位商數，比全台高幾倍</span></div>
+      ${S.lq.map(([n, x, k]) => `<div class="rw"><span class="k" style="width:104px">${n}</span><span class="v"><span class="num">${x}×</span> <span class="hint">${k} 家</span></span></div>`).join("")}
+      <div class="src">公司登記 2026-08 · 只比 5 家以上的大類</div></div>
+  </div>`;
+}
+
+/* 圖例（右下停靠區，legendKit 版型） */
+function legend(t, sc, compact = false) {
+  const S = SCENES[sc];
+  const c = ramp(t);
+  return `<div class="pn lg"><div class="hb">${ic("chevron-down", 12)}圖例</div><div class="in">
+    <div class="lt"><b>應變速度</b><span>應變 · 全台排名</span></div>
+    <div class="steps">${["D", "C", "B", "A", "S"].map((g, i) => `<i style="background:${c[i]};opacity:.9"></i>`).join("")}${["D", "C", "B", "A", "S"].map((g) => `<em>${g}</em>`).join("")}</div>
+    <div class="lrow"><span class="sq none"></span>沒有（0）<span style="width:10px"></span><span class="sq nc"></span>未涵蓋</div>
+    ${compact ? "" : `<div class="lnote">等級在「有值的${S.peer}」之間切；S＝前 10%</div>`}
+    <div class="lrow" style="color:var(--tm)">目前單位：${S.unitN}</div></div></div>`;
+}
+
+function chrome(t, sc) {
+  return rail() + brand(sc === "town" ? "23.68, 120.98 · z7.3 · 仰角 0° · 方位 0°" : "25.045, 121.50 · z11.6 · 仰角 0° · 方位 0°") + toolbar() + nav() + foot();
+}
+const dock = (sc, inner) => `<div class="dock">${inner}${scale(sc === "town" ? "25 · 50 km" : "1 · 2 km")}</div>`;
+const bgStyle = (t, sc) => `background-image:url(assets/${SCENES[sc].bg.replace("map_", "map_" + t + "_")}.jpg)`;
+
+/* ───── 版型 A：圖示格 ───── */
+function leftA(t, sc, state) {
+  const S = SCENES[sc];
+  return `<div class="pn" style="left:64px;top:80px;width:288px;${state === "none" ? "height:704px" : "max-height:704px"};overflow:hidden;display:flex;flex-direction:column">
+    ${hdr("格網", "領土格")}
+    <div class="bd">
+      <div class="ctl"><span class="lbl">單位</span>${seg(["格子", "鄉鎮", "村里"], S.unit)}</div>
+      <div class="ctl"><span class="lbl">排名</span>${seg(["全台", "縣市內", "同類型"], "全台")}</div>
+      <div class="div"></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="lbl">大類</span><span class="hint">點一類，地圖依該類分數上色</span></div>
+      <div class="igrid">${CATS.map((c) => `<div class="ic ${c.id === SEL ? "on" : ""}">${ic(c.icon, 18)}<span>${c.name}</span></div>`).join("")}</div>
+      ${subList(t)}
+      <div class="div"></div>
+      ${slider()}
+      ${state === "none" ? `<div class="div"></div>${ranking(t)}` : `<div class="div"></div><div class="ctl" style="justify-content:space-between"><span class="lbl" style="width:auto">縣市排行</span><span class="hint">取消選取後顯示</span></div>`}
+    </div></div>`;
+}
+function frameA(t, sc, state = "sel") {
+  return `<div class="F ${theme(t)}" style="${bgStyle(t, sc)}">${chrome(t, sc)}${leftA(t, sc, state)}${timeline()}
+    ${dock(sc, (state === "sel" ? card(t, sc) : "") + legend(t, sc))}</div>`;
+}
+
+/* ───── 版型 B：模擬城市工具條 ───── */
+function stripB(t, sc) {
+  const S = SCENES[sc];
+  const u = { 格子: "格", 鄉鎮: "鄉", 村里: "村" }[S.unit];
+  return `<div class="pn strip"><span class="x" style="margin:0 0 2px">${ic("x", 14)}</span>
+    <div class="slbl">單位</div><div class="vseg">${["格", "鄉", "村"].map((x) => `<span class="${x === u ? "on" : ""}">${x}</span>`).join("")}</div>
+    <div class="slbl">排名</div><div class="vseg">${["全", "縣", "類"].map((x) => `<span class="${x === "全" ? "on" : ""}">${x}</span>`).join("")}</div>
+    <div class="div" style="width:36px;margin:4px 0"></div>
+    ${CATS.map((c) => `<div class="tool ${c.id === SEL ? "on" : ""}">${ic(c.icon, 18)}<span>${c.name}</span></div>`).join("")}
+  </div>`;
+}
+function drawerB(t, state) {
+  return `<div class="pn" style="left:124px;top:80px;width:248px;${state === "none" ? "height:704px;overflow:hidden" : ""}">
+    ${hdr("領土格 · 大類", "應變")}
+    <div class="bd"><div class="hint" style="margin-top:-2px">出事多快有人到</div>${subList(t, { noHead: true })}<div class="div"></div>${slider()}
+    ${state === "none" ? `<div class="div"></div>${ranking(t)}` : ""}</div></div>`;
+}
+function frameB(t, sc, state = "sel", drawer = true) {
+  return `<div class="F ${theme(t)}" style="${bgStyle(t, sc)}">${chrome(t, sc)}${stripB(t, sc)}${drawer ? drawerB(t, state) : ""}${timeline()}
+    ${dock(sc, (state === "sel" ? card(t, sc) : "") + legend(t, sc))}</div>`;
+}
+
+/* ───── 版型 C：分頁 ───── */
+function leftC(t, sc, state) {
+  const S = SCENES[sc];
+  const tab = (c) => `<span class="${c.id === SEL ? "on" : ""}">${c.name}</span>`;
+  return `<div class="pn" style="left:64px;top:80px;width:288px;${state === "none" ? "height:704px" : "max-height:704px"};overflow:hidden">
+    ${hdr("格網", "領土格")}
+    <div class="bd">
+      <div class="ctl"><span class="lbl">單位</span>${seg(["格子", "鄉鎮", "村里"], S.unit)}</div>
+      <div class="ctl"><span class="lbl">排名</span>${seg(["全台", "縣市內", "同類型"], "全台")}</div>
+      <div><div class="tabs">${CATS.slice(0, 5).map(tab).join("")}</div><div class="tabs">${CATS.slice(5).map(tab).join("")}</div></div>
+      <div class="hint">出事多快有人到 · 選一項，地圖依它上色</div>
+      <div style="display:flex;flex-direction:column;gap:3px">
+        ${RESP_ITEMS.map((it, i) => `<div class="lrw ${i === 0 ? "on" : ""}"><span class="sw ${i === 0 ? "on" : ""}"></span><span class="tx">${it.n}</span>${it.tag ? '<span class="tag">標籤</span>' : ""}${it.nw ? '<span class="new">新</span>' : ""}<span class="u">${it.u}</span></div>`).join("")}
+      </div>
+      <div class="div"></div>${slider()}
+      ${state === "none" ? `<div class="div"></div>${ranking(t)}` : `<div class="div"></div><div class="ctl" style="justify-content:space-between"><span class="lbl" style="width:auto">縣市排行</span><span class="hint">取消選取後顯示</span></div>`}
+    </div></div>`;
+}
+function frameC(t, sc, state = "sel") {
+  return `<div class="F ${theme(t)}" style="${bgStyle(t, sc)}">${chrome(t, sc)}${leftC(t, sc, state)}${timeline()}
+    ${dock(sc, (state === "sel" ? card(t, sc) : "") + legend(t, sc))}</div>`;
+}
+
+/* ───── 版型 D：遊戲 HUD ───── */
+function leftD(t, sc) {
+  const S = SCENES[sc];
+  return `<div class="pn" style="left:64px;top:80px;width:248px">${hdr("格網", "領土格")}
+    <div class="bd"><div class="ctl"><span class="lbl">單位</span>${seg(["格子", "鄉鎮", "村里"], S.unit)}</div>
+    <div class="ctl"><span class="lbl">排名</span>${seg(["全台", "縣市內", "同類型"], "全台")}</div>${slider()}</div></div>`;
+}
+function hudD(t, fly) {
+  const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"];
+  const idx = CATS.findIndex((c) => c.id === SEL);
+  const slotX = 72 + 6 + idx * 66 + 31;
+  return `<div class="pn hud">${CATS.map((c, i) => `<div class="slot ${c.id === SEL ? "on" : ""}"><kbd>${keys[i]}</kbd>${ic(c.icon, 20)}<span>${c.name}</span></div>`).join("")}</div>
+    ${fly ? `<div class="pn fly" style="left:${slotX - 125}px;bottom:${900 - 714 + 8}px"><div class="bd" style="gap:6px">${subList(t)}</div></div>` : ""}`;
+}
+function radar(t, S, size = 220) {
+  const cx = size / 2, cy = size / 2 + 2, R = size / 2 - 34;
+  const rs = { S: 1, A: 0.8, B: 0.6, C: 0.4, D: 0.2 };
+  const pts = [];
+  const axes = CATS.map((c, i) => {
+    const a = -Math.PI / 2 + (i * 2 * Math.PI) / 10;
+    const g = S.g[c.id];
+    const r = g[0] === null ? null : g[0] === 0 ? 0 : rs[g[1]];
+    const x = cx + Math.cos(a) * R, y = cy + Math.sin(a) * R;
+    if (r !== null) pts.push([cx + Math.cos(a) * R * r, cy + Math.sin(a) * R * r]);
+    const lx = cx + Math.cos(a) * (R + 18), ly = cy + Math.sin(a) * (R + 14);
+    const sel = c.id === SEL;
+    const lbl = `<text x="${lx}" y="${ly + 3}" text-anchor="middle" font-size="9.5" fill="${sel ? "var(--ac)" : "var(--tm)"}" font-weight="${sel ? 700 : 400}">${c.name}</text><text x="${lx}" y="${ly + 14}" text-anchor="middle" font-size="9" font-family="ui-monospace,Menlo,monospace" font-weight="700" fill="${g[0] === null || g[0] === 0 ? "var(--tdim)" : "var(--ts)"}">${g[0] === null ? "—" : g[0] === 0 ? "0" : g[1]}</text>`;
+    return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--bm)" ${g[0] === null ? 'stroke-dasharray="2 3"' : ""}/>${lbl}`;
+  });
+  const ring = (k) => CATS.map((_, i) => { const a = -Math.PI / 2 + (i * 2 * Math.PI) / 10; return `${cx + Math.cos(a) * R * k},${cy + Math.sin(a) * R * k}`; }).join(" ");
+  const col = ramp(t)[3];
+  return `<svg width="${size}" height="${size + 16}" viewBox="0 0 ${size} ${size + 16}" style="margin:0 auto">
+    ${[0.2, 0.4, 0.6, 0.8, 1].map((k) => `<polygon points="${ring(k)}" fill="none" stroke="var(--bs)" stroke-width="${k === 1 ? 1.2 : 1}"/>`).join("")}
+    ${axes.join("")}
+    <polygon points="${pts.map((p) => p.join(",")).join(" ")}" fill="${col}" fill-opacity=".28" stroke="${col}" stroke-width="1.5"/>
+    ${pts.map((p) => `<circle cx="${p[0]}" cy="${p[1]}" r="2.2" fill="${col}"/>`).join("")}</svg>`;
+}
+function cardD(t, sc) {
+  const S = SCENES[sc];
+  const cat = CATS.find((x) => x.id === SEL);
+  const gv = S.g[SEL];
+  const c = ramp(t)[GI[gv[1]]];
+  return `<div class="pn card">
+    <div class="top"><div><div class="ey">${S.eyebrow}</div><div class="nm" style="margin-top:3px"><i></i>${S.place}<small>${S.type}</small></div></div><span class="x">${ic("x", 14)}</span></div>
+    <div class="titles">${S.titles.map((x) => `<span class="tt">${ic("crown", 12)}${x}</span>`).join("")}<span class="hint">${S.county}稱號</span></div>
+    ${radar(t, S, 196)}
+    <div class="titles" style="justify-content:center;gap:10px;margin-top:-6px">${CATS.filter((k) => k.tag).map((k) => { const g = S.g[k.id]; return `<span class="lrow" style="font-size:10px">${k.tag}${gradeBadge(g, t, k.id === SEL)}</span>`; }).join("")}</div>
+    <div class="det"><div class="h">${ic(cat.icon, 14)}${cat.name} · ${cat.tag}<span class="sc" style="color:${c}">${gv[0]}</span>${gradeBadge(gv, t, true)}</div>
+      <div class="meter"><i style="width:${gv[0]}%;background:${c}"></i></div>
+      ${S.det.map(([k, v]) => `<div class="rw"><span class="k">${k}</span><span class="v">${v}</span></div>`).join("")}
+      <div class="src">消防隊點位 2026-07 · 警察機關點位 2026-06（直線距離）</div></div>
+    <div class="det"><div class="sec" style="padding:0">特產<span>區位商數</span></div>
+      ${S.lq.slice(0, 2).map(([n, x, k]) => `<div class="rw"><span class="k" style="width:104px">${n}</span><span class="v"><span class="num">${x}×</span> <span class="hint">${k} 家</span></span></div>`).join("")}</div>
+  </div>`;
+}
+function frameD(t, sc, state = "sel", fly = true) {
+  const right = state === "sel" ? cardD(t, sc)
+    : `<div class="pn card fit"><div class="top"><div><div class="ey">縣市總覽</div><div class="nm" style="margin-top:3px">應變 · 22 縣市</div></div><span class="x">${ic("x", 14)}</span></div>${ranking(t, false)}</div>`;
+  return `<div class="F ${theme(t)}" style="${bgStyle(t, sc)}">${chrome(t, sc)}${leftD(t, sc)}${hudD(t, fly)}${timeline()}${dock(sc, right + legend(t, sc, true))}</div>`;
+}
+
+/* ───── 手機（390×844，暗色、鄉鎮）───── */
+function mTop() {
+  return `<div class="mtop"><div class="b1"><b>MTP</b><div>${ic("message-square", 16)}${ic("camera", 16)}${ic("log-in", 16)}</div></div>
+    <div class="b2"><span class="tl" style="position:static;width:auto;height:auto;border:0;background:none;box-shadow:none;padding:0"><span class="pl">${ic("play", 12)}</span></span><b>22:16</b><span class="pill">60×</span><span class="pill">11/27 · 1 天</span></div><div class="axis"></div></div>`;
+}
+const mBg = (t) => `background-image:url(assets/map_${t}_town.jpg);background-size:1440px 900px;background-position:-525px -10px`;
+function mLegend(t, bottom) {
+  const c = ramp(t);
+  return `<div class="pn mlg" style="bottom:${bottom}px"><div class="lt"><b>應變速度</b><span>鄉鎮</span></div><div class="steps">${c.map((x) => `<i style="background:${x}"></i>`).join("")}${["D", "C", "B", "A", "S"].map((g) => `<em>${g}</em>`).join("")}</div><div class="lrow" style="font-size:9px"><span class="sq none"></span>沒有<span class="sq nc" style="margin-left:6px"></span>未涵蓋</div></div>`;
+}
+function mobile(v, t = "dark") {
+  const S = SCENES.town;
+  let body = "";
+  if (v === "A") {
+    body = `${mLegend(t, 402)}<div class="sheet" style="height:390px"><div class="grab"></div><div class="bd" style="padding-top:2px">
+      <div style="display:flex;justify-content:space-between"><b style="font-size:13px;color:var(--ts)">領土格</b><span class="x">${ic("x", 14)}</span></div>
+      <div class="ctl"><span class="lbl">單位</span>${seg(["格子", "鄉鎮", "村里"], "鄉鎮")}</div>
+      <div class="ctl"><span class="lbl">排名</span>${seg(["全台", "縣市內", "同類型"], "全台")}</div>
+      <div class="igrid">${CATS.map((c) => `<div class="ic ${c.id === SEL ? "on" : ""}" style="height:54px">${ic(c.icon, 18)}<span>${c.name}</span></div>`).join("")}</div>
+      ${subList(t)}</div></div>`;
+  } else if (v === "B") {
+    body = `<div class="pn" style="left:10px;top:136px;padding:4px;display:flex;flex-direction:column;gap:4px"><div class="vseg">${["格", "鄉", "村"].map((x) => `<span class="${x === "鄉" ? "on" : ""}">${x}</span>`).join("")}</div><div class="vseg">${["全", "縣", "類"].map((x) => `<span class="${x === "全" ? "on" : ""}">${x}</span>`).join("")}</div></div>
+      ${mLegend(t, 92)}
+      <div class="pn" style="left:8px;right:8px;bottom:14px;height:66px;display:flex;gap:2px;padding:6px;overflow:hidden">${CATS.map((c) => `<div class="tool ${c.id === SEL ? "on" : ""}" style="width:52px;flex-shrink:0">${ic(c.icon, 18)}<span>${c.name}</span></div>`).join("")}</div>`;
+  } else if (v === "C") {
+    const tab = (c) => `<span class="${c.id === SEL ? "on" : ""}" style="padding:7px 10px 6px">${c.name}</span>`;
+    body = `${mLegend(t, 382)}<div class="sheet" style="height:370px"><div class="grab"></div><div class="bd" style="padding-top:2px">
+      <div style="display:flex;justify-content:space-between"><b style="font-size:13px;color:var(--ts)">領土格</b><span class="x">${ic("x", 14)}</span></div>
+      <div class="ctl"><span class="lbl">單位</span>${seg(["格子", "鄉鎮", "村里"], "鄉鎮")}</div>
+      <div class="ctl"><span class="lbl">排名</span>${seg(["全台", "縣市內", "同類型"], "全台")}</div>
+      <div class="tabs" style="display:flex;overflow:hidden;margin:0 -14px;padding-left:4px">${[...CATS.slice(4), ...CATS.slice(0, 4)].map(tab).join("")}</div>
+      <div style="display:flex;flex-direction:column;gap:3px">${RESP_ITEMS.slice(0, 4).map((it, i) => `<div class="lrw ${i === 0 ? "on" : ""}"><span class="sw ${i === 0 ? "on" : ""}"></span><span class="tx">${it.n}<small>${it.u}</small></span>${it.nw ? '<span class="new" style="margin-left:auto">新</span>' : ""}</div>`).join("")}</div></div></div>`;
+  } else {
+    body = `${mLegend(t, 270)}
+      <div class="sheet" style="height:256px"><div class="grab"></div><div style="padding:0 14px;display:flex;gap:10px;align-items:center">
+        <div style="flex:1"><div class="ey">鄉鎮卡 · 上滑看全部</div><div class="nm" style="font-size:13px;font-weight:700;color:var(--ts);margin-top:2px">${S.place}</div>
+        <div class="titles" style="margin-top:6px">${S.titles.map((x) => `<span class="tt">${ic("crown", 12)}${x}</span>`).join("")}</div>
+        <div style="display:flex;flex-direction:column;gap:3px;margin-top:8px">${CATS.filter((k) => k.tag).map((k) => `<span class="lrow" style="font-size:10.5px;justify-content:space-between">${k.tag}${gradeBadge(S.g[k.id], t, k.id === SEL)}</span>`).join("")}</div></div>
+        <div style="width:150px">${radar(t, S, 150).replace(/font-size="9.5"/g, 'font-size="8"').replace(/font-size="9"/g, 'font-size="7.5"')}</div></div></div>
+      <div class="pn" style="left:0;right:0;bottom:0;height:72px;border-radius:0;display:flex;gap:4px;padding:6px;overflow:hidden">${CATS.map((c, i) => `<div class="slot ${c.id === SEL ? "on" : ""}" style="width:58px;flex-shrink:0">${ic(c.icon, 18)}<span>${c.name}</span></div>`).join("")}</div>`;
+  }
+  return `<div class="F m ${theme(t)}" style="${mBg(t)}">${mTop()}${body}</div>`;
+}
+
+/* ───── 組頁 ───── */
+const scaled = (html, w, h, k, cap) => `<div>${cap ? `<p class="cap">${cap}</p>` : ""}<div class="fwrap" style="width:${w * k}px;height:${h * k}px"><div class="fscale" style="transform:scale(${k})">${html}</div></div></div>`;
+const crop = (html, x, y, w, h, k, cap) => `<div>${cap ? `<p class="cap">${cap}</p>` : ""}<div class="fwrap" style="width:${w * k}px;height:${h * k}px"><div class="fscale" style="transform:scale(${k}) translate(${-x}px,${-y}px)">${html}</div></div></div>`;
+
+const VARIANTS = [
+  {
+    id: "A", name: "圖示格", rec: true, spec: "左面板 288×最高 704（80→784）· 十大類 5×2 圖示格 · 卡片 280×608 · 圖例右下",
+    note: "左面板加高到時間軸上方。上方兩排分段控制（單位、排名），中間十大類圖示排成兩列五欄，一眼看完十類；點一類，下方就換成這類的細項清單。透明度在面板底，沒選格子時再往下長出縣市排行。",
+    pros: ["十類同時看得到，不用捲、不用翻頁", "結構跟現在的面板最接近，改動集中在中段", "圖示＋短名，像《模擬城市》的工具盤，但仍是本站的面板外殼", "手機直接搬進底部面板，版面幾乎不變"],
+    cons: ["面板仍佔左側 288 寬，地圖少一塊", "十個圖示要一眼認得，地形／災害這類要挑好圖示", "細項清單長（產業 19 大類）時要在面板內捲"],
+    spec2: ["要新增一條「圖示格」：>3 個互斥選項、有圖示時用 5 欄格（§5.8 只准 ≤3 個分段）", "面板高度：寫明「底緣停在時間軸上方 16」，其餘照 §5.1", "圖例搬右下照 §5.32，不用新條文"],
+    frames: (k) => scaled(frameA("dark", "town"), 1440, 900, k, "深色 · 鄉鎮 · 已選南投縣埔里鎮") + scaled(frameA("light", "vil"), 1440, 900, k, "淡色 · 村里 · 已選臺北市中正區幸市里"),
+    none: () => crop(frameA("dark", "town", "none"), 56, 72, 310, 720, 0.75, "沒選任何地方時（左面板長出縣市排行）"),
+    mob: "A",
+  },
+  {
+    id: "B", name: "模擬城市工具條", spec: "工具條 52 寬（80→784）· 抽屜 248 寬 · 卡片 280×608 · 圖例右下",
+    note: "面板縮成一條 52 寬的垂直工具條，緊貼 rail 右側：最上面是單位、排名（各三格直排），下面是十大類圖示。點一類才從右邊滑出細項抽屜；收起抽屜時，地圖只被 rail 和工具條遮住。",
+    pros: ["地圖最大：抽屜收起時左側只佔 116 寬", "最像《模擬城市》的工具列，切大類只要一點", "抽屜只在需要細項時出現"],
+    cons: ["rail 和工具條並排成兩條直欄，第一次看會分不清哪條是什麼", "單位、排名縮成「格／鄉／村」「全／縣／類」單字，要靠提示說明", "看細項要多點一下；抽屜開著時和 A 一樣寬"],
+    spec2: ["要新增「垂直工具條＋抽屜」元件，工具條沒有 §5.1 的 H2 標頭，要寫例外", "§5.26 左側面板互斥要改：工具條和抽屜是兩層", "直排分段（單字）是新樣式，要補進 §5.8"],
+    frames: (k) => scaled(frameB("dark", "town"), 1440, 900, k, "深色 · 鄉鎮 · 抽屜開著") + scaled(frameB("light", "vil", "sel", false), 1440, 900, k, "淡色 · 村里 · 抽屜收起（地圖最大）"),
+    none: () => crop(frameB("dark", "town", "none"), 56, 72, 330, 720, 0.75, "沒選任何地方時（排行在抽屜底部）"),
+    mob: "B",
+  },
+  {
+    id: "C", name: "分頁式", spec: "左面板 288×最高 704 · 大類分頁兩排 · 細項用開關列 · 卡片 280×608 · 圖例右下",
+    note: "跟現在的資料面板一樣：頂端兩排文字分頁（每排五類），下面是這一類的細項，每列一個開關。沒有新的圖示語言，看過圖層面板的人馬上會用。",
+    pros: ["學習成本最低，和圖層面板的列長得一樣", "文字分頁不用猜圖示意思", "細項列有空間放單位與「新」標記"],
+    cons: ["比較像資料表，不太有遊戲感", "十類要分兩排，選中的那一排會跳位置", "開關列一次只能開一項，用開關表示單選容易誤會"],
+    spec2: ["要新增「面板內分頁（兩排）」：目前只有手機頂層分頁的寫法", "單選卻用開關，要嘛改成單選圓點，要嘛在規範寫明例外"],
+    frames: (k) => scaled(frameC("dark", "town"), 1440, 900, k, "深色 · 鄉鎮 · 已選南投縣埔里鎮") + scaled(frameC("light", "vil"), 1440, 900, k, "淡色 · 村里 · 已選臺北市中正區幸市里"),
+    none: () => crop(frameC("dark", "town", "none"), 56, 72, 310, 720, 0.75, "沒選任何地方時（左面板長出縣市排行）"),
+    mob: "C",
+  },
+  {
+    id: "D", name: "遊戲 HUD", spec: "左面板 248 寬只放單位／排名／透明度 · 底部 HUD 676×72（y 714→786）· 卡片 280×652＋雷達 · 圖例精簡",
+    note: "左面板只留單位、排名、透明度。十大類做成時間軸上方的一排技能鍵（1–0 數字鍵可切），點了往上彈出細項。右側領土卡拉到最高，最上面是十大類雷達圖，形狀一看就知道這地方強在哪。",
+    pros: ["最有遊戲感：技能列＋雷達圖", "雷達圖讓不同地方的「形狀」可以直接比", "數字鍵 1–0 切大類，鍵盤操作快"],
+    cons: ["HUD 和時間軸擠在左下：時間軸展開（590 寬）與日期面板往上彈時會蓋到 HUD", "細項藏在彈出選單，要多點一下", "手機沒有空間放 HUD＋時間軸＋卡片，三者要搶底部"],
+    spec2: ["要新增「底部 HUD」元件，並改 §5.24：時間軸寬度上限、展開方向、viewportFit 遮擋都要把 HUD 算進去", "§5.25 層級要決定 HUD 與時間軸彈出面板誰在上", "雷達圖是新的卡片圖表，要補規格；卡片變高、圖例改精簡（照 §5.32 LG-9）"],
+    frames: (k) => scaled(frameD("dark", "town"), 1440, 900, k, "深色 · 鄉鎮 · 已選埔里鎮、細項選單開著") + scaled(frameD("light", "vil", "sel", false), 1440, 900, k, "淡色 · 村里 · 已選幸市里"),
+    none: () => crop(frameD("dark", "town", "none", false), 1080, 300, 330, 540, 0.75, "沒選任何地方時（右側換成縣市總覽卡）"),
+    mob: "D",
+  },
+];
+
+function page() {
+  const K = 0.8;
+  const head = `<header><h1>領土格改版：面板版型 A–D</h1>
+    <p>四個版型裝的是同一份內容（站主已拍板的部分），差別只在「十大類怎麼擺」和「地圖讓出多少空間」。每個版型都畫完整桌機畫面（1440×900，這裡縮成八成），深色選鄉鎮、淡色選村里；另附「沒選任何地方時」的樣子和手機版。</p>
+    <p>地圖是本機分支的真實截圖（鄉鎮與村里模式、應變速度、全台排名）；地圖顏色仍是現在的 0–100 五階，圖例改用同一組色號標成 S–D。卡片裡的距離、分數、區位商數是真值；<span class="demo">示意</span>的部分：十大類等級（含等級怎麼切）、稱號、同類型分組、AED 等「新」細項、縣市排行數字（我用鄉鎮人口加權平均試算的）。</p>
+    <p class="pick">挑一個代號（A–D）告訴我，也可以混搭，例如「A 的面板＋D 的雷達卡」。</p>
+    <div class="shared">
+      <div><b>四版都有</b>：單位（格子／鄉鎮／村里）、排名（全台／縣市內／同類型，格子時同類型停用）</div>
+      <div><b>十大類</b>：地形、資源、人口、產業、地價、生活機能、交通、應變、災害、觀光文化</div>
+      <div><b>標籤分數</b>：應變速度（應變）、財力（地價）、便利度（生活機能）、繁榮度（產業，新）</div>
+      <div><b>三態</b>：等級 S–D、灰底「沒有（0）」、斜線「未涵蓋」，徽章與圖例分開畫</div>
+      <div><b>圖例</b>：右下停靠區（標題、S–D 色票、沒有、未涵蓋、目前單位），透明度留在左邊</div>
+      <div><b>領土卡</b>：地名＋縣市稱號（最多 2）、十大類等級、選中大類展開細項與來源行、特產</div>
+    </div></header>`;
+  const secs = VARIANTS.map((v) => `<section class="variant" id="v${v.id}">
+    <div class="variant-head"><span class="vid">${v.id}</span><h2>${v.name}</h2>${v.rec ? '<span class="rec">Fable 推薦</span>' : ""}<span class="spec">${v.spec}</span></div>
+    <p class="variant-note">${v.note}</p>
+    <div class="tri"><div><h3>好處</h3><ul>${v.pros.map((x) => `<li>${x}</li>`).join("")}</ul></div><div><h3>代價</h3><ul>${v.cons.map((x) => `<li>${x}</li>`).join("")}</ul></div><div><h3>對規範的影響</h3><ul>${v.spec2.map((x) => `<li>${x}</li>`).join("")}</ul></div></div>
+    <div class="frames">${v.frames(K)}</div>
+    <div class="row2">${v.none()}${scaled(mobile(v.mob), 390, 844, 0.64, "手機 390×844（深色）")}</div>
+  </section>`).join("");
+  const cmp = `<section class="variant"><div class="variant-head"><h2>四版比較與我的建議</h2></div>
+    <table class="cmp"><tr><th>版型</th><th>地圖讓出</th><th>十類一眼看完</th><th>看細項</th><th>新增規範</th><th>遊戲感</th></tr>
+    <tr><td>A</td><td>左 352</td><td>是</td><td>點一下</td><td>小（圖示格一條）</td><td>中</td></tr>
+    <tr><td>B</td><td>左 116（抽屜開 372）</td><td>是</td><td>點一下＋抽屜</td><td>中（工具條、抽屜、直排分段）</td><td>中高</td></tr>
+    <tr><td>C</td><td>左 352</td><td>分兩排</td><td>點一下</td><td>小（面板內分頁）</td><td>低</td></tr>
+    <tr><td>D</td><td>左 312＋底部 HUD</td><td>是</td><td>點一下＋彈出</td><td>大（HUD、時間軸讓位、雷達圖）</td><td>高</td></tr></table>
+    <p class="variant-note" style="margin-top:10px">我推薦 <b>A</b>，卡片加上 D 的雷達圖（混搭「A＋D 卡」）。A 動到的規範最少、手機最好搬；雷達圖只在卡片裡，不跟時間軸搶位置，但能補上 A 缺的「一眼看出這地方強在哪」。B 地圖最大，但兩條直欄並排容易混淆；D 的底部 HUD 會和時間軸展開互相蓋住。</p>
+    <p class="variant-note"><span class="demo">示意</span> 清單：十大類等級（S≥90、A 70–89、B 50–69、C 30–49、D＜30 只是畫稿用的切法）；地形、資源、人口、產業（繁榮度）、交通、災害、觀光文化的分數；埔里的「災害：未涵蓋」；稱號「山林之國」「觀光勝地」「商業重鎮」；同類型「城鎮型」「都會型」；細項「AED 密度」「到最近急救責任醫院」「防空避難處所」；縣市排行（各鄉鎮應變速度依戶籍人口加權平均，試算）；區位商數是我用公司登記家數試算（只比 5 家以上）。真值：應變速度 22／90、財力 59／99、便利度 55／98、縣市內排名 38%／74%、消防隊與警察機關距離、幸市里資源類三項面積比皆為 0（所以畫成「沒有」）。</p>
+    <p class="variant-note">rail、工具列、時間軸、比例尺是照現站重畫的，不是截圖；面板與卡片的字級、顏色都取自 <code>tokens.css</code>／<code>designTokens.ts</code>。</p></section>`;
+  return head + secs + cmp;
+}
+
+// ?solo=A-dark 只畫一張原尺寸畫面（截圖用）
+const solo = new URLSearchParams(location.search).get("solo");
+if (solo) {
+  document.body.style.padding = "0";
+  const [v, t] = solo.split("-");
+  const sc = t === "dark" ? "town" : "vil";
+  const fn = { A: frameA, B: frameB, C: frameC, D: frameD }[v];
+  document.getElementById("root").outerHTML = fn(t, sc);
+} else {
+  document.getElementById("root").innerHTML = page();
+}
+</script>
+</body>
+</html>
