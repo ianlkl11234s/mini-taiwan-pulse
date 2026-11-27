@@ -255,6 +255,7 @@
   .mtop .axis::after { content: ""; position: absolute; left: 0; width: 92%; height: 2px; background: var(--fil); }
   .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--sf); border-top: 1px solid var(--bp); border-radius: 14px 14px 0 0; box-shadow: 0 -10px 30px rgba(0,0,0,.35); }
   .grab { width: 36px; height: 4px; border-radius: 2px; background: var(--bm); margin: 7px auto 4px; }
+  .dnote { position: absolute; left: 380px; top: 14px; font-size: 10px; line-height: 16px; padding: 2px 8px; border-radius: 4px; color: var(--warn); background: var(--sf); border: 1px solid var(--warn); white-space: nowrap; }
   .mlg { position: absolute; right: 10px; width: 170px; padding: 7px 9px; display: flex; flex-direction: column; gap: 4px; }
 </style>
 </head>
@@ -315,6 +316,11 @@ const SCENES = {
 const RANK_TOP = [["臺北市", 90, "S"], ["嘉義市", 85, "A"], ["新竹市", 83, "A"], ["新北市", 79, "A"], ["高雄市", 77, "A"]];
 const RANK_BOT = [[18, "嘉義縣", 47, "C"], [19, "雲林縣", 46, "C"], [20, "南投縣", 40, "C"], [21, "臺東縣", 40, "C"], [22, "金門縣", 39, "C"]];
 
+// 示意等級：暫用現行地圖的 20 分一級，讓徽章、圖例、地圖顏色對得上（正式切法 P2 決定）
+const gradeOf = (s) => (s >= 80 ? "S" : s >= 60 ? "A" : s >= 40 ? "B" : s >= 20 ? "C" : "D");
+for (const S of Object.values(SCENES)) for (const k in S.g) { const v = S.g[k]; if (v[0]) v[1] = gradeOf(v[0]); }
+for (const r of RANK_TOP) r[2] = gradeOf(r[1]);
+for (const r of RANK_BOT) r[3] = gradeOf(r[2]);
 const theme = (t) => (t === "dark" ? "th-dark" : "th-light");
 const ramp = (t) => RAMP[t];
 
@@ -371,7 +377,7 @@ function card(t, sc) {
     <div class="top"><div><div class="ey">${S.eyebrow}</div><div class="nm" style="margin-top:3px"><i></i>${S.place}<small>${S.type}</small></div></div><span class="x">${ic("x", 14)}</span></div>
     <div class="titles">${S.titles.map((x) => `<span class="tt">${ic("crown", 12)}${x}</span>`).join("")}<span class="hint">${S.county}稱號</span></div>
     <div class="sec">十大類<span>全台排名 · 點一類看細項</span></div>
-    <div class="g10">${CATS.map((k) => { const g = S.g[k.id]; return `<div class="gc ${k.id === SEL ? "on" : ""}">${ic(k.icon, 13)}<span class="k">${k.tag || k.name}${k.tag ? `<small>${k.name}</small>` : ""}</span>${gradeBadge(g, t, k.id === SEL)}</div>`; }).join("")}</div>
+    <div class="g10">${CATS.map((k) => { const g = S.g[k.id]; return `<div class="gc ${k.id === SEL ? "on" : ""}">${ic(k.icon, 13)}<span class="k">${k.tag || k.name}${g[0] ? `<em>${g[0]}</em>` : ""}${k.tag ? `<small>${k.name}</small>` : ""}</span>${gradeBadge(g, t, k.id === SEL)}</div>`; }).join("")}</div>
     <div class="det"><div class="h">${ic(cat.icon, 14)}${cat.name} · ${cat.tag}<span class="sc" style="color:${c}">${gv[0]}</span>${gradeBadge(gv, t, true)}</div>
       <div class="meter"><i style="width:${gv[0]}%;background:${c}"></i></div>
       ${S.det.map(([k, v]) => `<div class="rw"><span class="k">${k}</span><span class="v ${/\d/.test(v) && !/贏過/.test(v) ? "num" : ""}">${v}</span></div>`).join("")}
@@ -390,12 +396,13 @@ function legend(t, sc, compact = false) {
     <div class="lt"><b>應變速度</b><span>應變 · 全台排名</span></div>
     <div class="steps">${["D", "C", "B", "A", "S"].map((g, i) => `<i style="background:${c[i]};opacity:.9"></i>`).join("")}${["D", "C", "B", "A", "S"].map((g) => `<em>${g}</em>`).join("")}</div>
     <div class="lrow"><span class="sq none"></span>沒有（0）<span style="width:10px"></span><span class="sq nc"></span>未涵蓋</div>
-    ${compact ? "" : `<div class="lnote">等級在「有值的${S.peer}」之間切；S＝前 10%</div>`}
+    ${compact ? "" : `<div class="lnote">等級暫用 20 分一級（S≥80）；正式切法 P2 決定</div>`}
     <div class="lrow" style="color:var(--tm)">目前單位：${S.unitN}</div></div></div>`;
 }
 
+const DNOTE = `<div class="dnote">設計稿｜示意：十大類等級、稱號、同類型、「新」細項；試算：特產倍數、縣市排行｜真值：三個分數、縣市內排名、距離</div>`;
 function chrome(t, sc) {
-  return rail() + brand(sc === "town" ? "23.68, 120.98 · z7.3 · 仰角 0° · 方位 0°" : "25.045, 121.50 · z11.6 · 仰角 0° · 方位 0°") + toolbar() + nav() + foot();
+  return DNOTE + rail() + brand(sc === "town" ? "23.68, 120.98 · z7.3 · 仰角 0° · 方位 0°" : "25.045, 121.50 · z11.6 · 仰角 0° · 方位 0°") + toolbar() + nav() + foot();
 }
 const dock = (sc, inner) => `<div class="dock">${inner}${scale(sc === "town" ? "25 · 50 km" : "1 · 2 km")}</div>`;
 const bgStyle = (t, sc) => `background-image:url(assets/${SCENES[sc].bg.replace("map_", "map_" + t + "_")}.jpg)`;
@@ -419,7 +426,7 @@ function leftA(t, sc, state) {
 }
 function frameA(t, sc, state = "sel") {
   return `<div class="F ${theme(t)}" style="${bgStyle(t, sc)}">${chrome(t, sc)}${leftA(t, sc, state)}${timeline()}
-    ${dock(sc, (state === "sel" ? card(t, sc) : "") + legend(t, sc))}</div>`;
+    ${dock(sc, (state === "sel" ? card(t, sc) : "") + legend(t, sc, state === "sel"))}</div>`;
 }
 
 /* ───── 版型 B：模擬城市工具條 ───── */
@@ -441,7 +448,7 @@ function drawerB(t, state) {
 }
 function frameB(t, sc, state = "sel", drawer = true) {
   return `<div class="F ${theme(t)}" style="${bgStyle(t, sc)}">${chrome(t, sc)}${stripB(t, sc)}${drawer ? drawerB(t, state) : ""}${timeline()}
-    ${dock(sc, (state === "sel" ? card(t, sc) : "") + legend(t, sc))}</div>`;
+    ${dock(sc, (state === "sel" ? card(t, sc) : "") + legend(t, sc, state === "sel"))}</div>`;
 }
 
 /* ───── 版型 C：分頁 ───── */
@@ -464,7 +471,7 @@ function leftC(t, sc, state) {
 }
 function frameC(t, sc, state = "sel") {
   return `<div class="F ${theme(t)}" style="${bgStyle(t, sc)}">${chrome(t, sc)}${leftC(t, sc, state)}${timeline()}
-    ${dock(sc, (state === "sel" ? card(t, sc) : "") + legend(t, sc))}</div>`;
+    ${dock(sc, (state === "sel" ? card(t, sc) : "") + legend(t, sc, state === "sel"))}</div>`;
 }
 
 /* ───── 版型 D：遊戲 HUD ───── */
@@ -569,7 +576,7 @@ function mobile(v, t = "dark") {
         <div style="width:150px">${radar(t, S, 150).replace(/font-size="9.5"/g, 'font-size="8"').replace(/font-size="9"/g, 'font-size="7.5"')}</div></div></div>
       <div class="pn" style="left:0;right:0;bottom:0;height:72px;border-radius:0;display:flex;gap:4px;padding:6px;overflow:hidden">${CATS.map((c, i) => `<div class="slot ${c.id === SEL ? "on" : ""}" style="width:58px;flex-shrink:0">${ic(c.icon, 18)}<span>${c.name}</span></div>`).join("")}</div>`;
   }
-  return `<div class="F m ${theme(t)}" style="${mBg(t)}">${mTop()}${body}</div>`;
+  return `<div class="F m ${theme(t)}" style="${mBg(t)}">${mTop()}<div class="dnote" style="left:8px;top:132px">設計稿｜等級、稱號為示意</div>${body}</div>`;
 }
 
 /* ───── 組頁 ───── */
@@ -578,7 +585,7 @@ const crop = (html, x, y, w, h, k, cap) => `<div>${cap ? `<p class="cap">${cap}<
 
 const VARIANTS = [
   {
-    id: "A", name: "圖示格", rec: true, spec: "左面板 288×最高 704（80→784）· 十大類 5×2 圖示格 · 卡片 280×608 · 圖例右下",
+    id: "A", name: "圖示格", rec: true, spec: "左面板 288 寬、最高 704（80→784）· 十大類 5×2 圖示格 · 卡片 280×583（停靠區扣掉圖例與比例尺全給卡片）· 圖例右下",
     note: "左面板加高到時間軸上方。上方兩排分段控制（單位、排名），中間十大類圖示排成兩列五欄，一眼看完十類；點一類，下方就換成這類的細項清單。透明度在面板底，沒選格子時再往下長出縣市排行。",
     pros: ["十類同時看得到，不用捲、不用翻頁", "結構跟現在的面板最接近，改動集中在中段", "圖示＋短名，像《模擬城市》的工具盤，但仍是本站的面板外殼", "手機直接搬進底部面板，版面幾乎不變"],
     cons: ["面板仍佔左側 288 寬，地圖少一塊", "十個圖示要一眼認得，地形／災害這類要挑好圖示", "細項清單長（產業 19 大類）時要在面板內捲"],
@@ -588,7 +595,7 @@ const VARIANTS = [
     mob: "A",
   },
   {
-    id: "B", name: "模擬城市工具條", spec: "工具條 52 寬（80→784）· 抽屜 248 寬 · 卡片 280×608 · 圖例右下",
+    id: "B", name: "模擬城市工具條", spec: "工具條 52×677（80→757）· 抽屜 248 寬 · 卡片 280×583 · 圖例右下",
     note: "面板縮成一條 52 寬的垂直工具條，緊貼 rail 右側：最上面是單位、排名（各三格直排），下面是十大類圖示。點一類才從右邊滑出細項抽屜；收起抽屜時，地圖只被 rail 和工具條遮住。",
     pros: ["地圖最大：抽屜收起時左側只佔 116 寬", "最像《模擬城市》的工具列，切大類只要一點", "抽屜只在需要細項時出現"],
     cons: ["rail 和工具條並排成兩條直欄，第一次看會分不清哪條是什麼", "單位、排名縮成「格／鄉／村」「全／縣／類」單字，要靠提示說明", "看細項要多點一下；抽屜開著時和 A 一樣寬"],
@@ -598,7 +605,7 @@ const VARIANTS = [
     mob: "B",
   },
   {
-    id: "C", name: "分頁式", spec: "左面板 288×最高 704 · 大類分頁兩排 · 細項用開關列 · 卡片 280×608 · 圖例右下",
+    id: "C", name: "分頁式", spec: "左面板 288 寬、最高 704 · 大類分頁兩排 · 細項用開關列 · 卡片 280×583 · 圖例右下",
     note: "跟現在的資料面板一樣：頂端兩排文字分頁（每排五類），下面是這一類的細項，每列一個開關。沒有新的圖示語言，看過圖層面板的人馬上會用。",
     pros: ["學習成本最低，和圖層面板的列長得一樣", "文字分頁不用猜圖示意思", "細項列有空間放單位與「新」標記"],
     cons: ["比較像資料表，不太有遊戲感", "十類要分兩排，選中的那一排會跳位置", "開關列一次只能開一項，用開關表示單選容易誤會"],
@@ -608,11 +615,11 @@ const VARIANTS = [
     mob: "C",
   },
   {
-    id: "D", name: "遊戲 HUD", spec: "左面板 248 寬只放單位／排名／透明度 · 底部 HUD 676×72（y 714→786）· 卡片 280×652＋雷達 · 圖例精簡",
-    note: "左面板只留單位、排名、透明度。十大類做成時間軸上方的一排技能鍵（1–0 數字鍵可切），點了往上彈出細項。右側領土卡拉到最高，最上面是十大類雷達圖，形狀一看就知道這地方強在哪。",
+    id: "D", name: "遊戲 HUD", spec: "左面板 248×156 只放單位／排名／透明度 · 底部 HUD 670×74（y 714→788）· 卡片同樣 280×583，差在雷達圖 · 圖例精簡",
+    note: "左面板只留單位、排名、透明度。十大類做成時間軸上方的一排技能鍵（1–0 數字鍵可切），點了往上彈出細項。右側領土卡和其他版一樣高（停靠區的上限），但最上面換成十大類雷達圖，形狀一看就知道這地方強在哪。",
     pros: ["最有遊戲感：技能列＋雷達圖", "雷達圖讓不同地方的「形狀」可以直接比", "數字鍵 1–0 切大類，鍵盤操作快"],
     cons: ["HUD 和時間軸擠在左下：時間軸展開（590 寬）與日期面板往上彈時會蓋到 HUD", "細項藏在彈出選單，要多點一下", "手機沒有空間放 HUD＋時間軸＋卡片，三者要搶底部"],
-    spec2: ["要新增「底部 HUD」元件，並改 §5.24：時間軸寬度上限、展開方向、viewportFit 遮擋都要把 HUD 算進去", "§5.25 層級要決定 HUD 與時間軸彈出面板誰在上", "雷達圖是新的卡片圖表，要補規格；卡片變高、圖例改精簡（照 §5.32 LG-9）"],
+    spec2: ["要新增「底部 HUD」元件，並改 §5.24：時間軸寬度上限、展開方向、viewportFit 遮擋都要把 HUD 算進去", "§5.25 層級要決定 HUD 與時間軸彈出面板誰在上", "雷達圖是新的卡片圖表，要補規格；卡片高度與其他版相同，仍照 §5.23 上限"],
     frames: (k) => scaled(frameD("dark", "town"), 1440, 900, k, "深色 · 鄉鎮 · 已選埔里鎮、細項選單開著") + scaled(frameD("light", "vil", "sel", false), 1440, 900, k, "淡色 · 村里 · 已選幸市里"),
     none: () => crop(frameD("dark", "town", "none", false), 1080, 300, 330, 540, 0.75, "沒選任何地方時（右側換成縣市總覽卡）"),
     mob: "D",
@@ -623,7 +630,7 @@ function page() {
   const K = 0.8;
   const head = `<header><h1>領土格改版：面板版型 A–D</h1>
     <p>四個版型裝的是同一份內容（站主已拍板的部分），差別只在「十大類怎麼擺」和「地圖讓出多少空間」。每個版型都畫完整桌機畫面（1440×900，這裡縮成八成），深色選鄉鎮、淡色選村里；另附「沒選任何地方時」的樣子和手機版。</p>
-    <p>地圖是本機分支的真實截圖（鄉鎮與村里模式、應變速度、全台排名）；地圖顏色仍是現在的 0–100 五階，圖例改用同一組色號標成 S–D。卡片裡的距離、分數、區位商數是真值；<span class="demo">示意</span>的部分：十大類等級（含等級怎麼切）、稱號、同類型分組、AED 等「新」細項、縣市排行數字（我用鄉鎮人口加權平均試算的）。</p>
+    <p>地圖是本機分支的真實截圖（鄉鎮與村里模式、應變速度、全台排名）；地圖顏色仍是現在的 0–100 五階，圖例改用同一組色號標成 S–D。卡片裡的距離、應變速度／財力／便利度分數、縣市內排名是真值；特產倍數（區位商數）與縣市排行是我用真資料試算的；<span class="demo">示意</span>的部分：十大類等級（暫用現行地圖的 20 分一級，所以徽章、圖例、地圖顏色對得上）、其餘七類分數、稱號、同類型分組、AED 等「新」細項。每張畫面上方也有一行橘色標示。</p>
     <p class="pick">挑一個代號（A–D）告訴我，也可以混搭，例如「A 的面板＋D 的雷達卡」。</p>
     <div class="shared">
       <div><b>四版都有</b>：單位（格子／鄉鎮／村里）、排名（全台／縣市內／同類型，格子時同類型停用）</div>
@@ -647,7 +654,7 @@ function page() {
     <tr><td>C</td><td>左 352</td><td>分兩排</td><td>點一下</td><td>小（面板內分頁）</td><td>低</td></tr>
     <tr><td>D</td><td>左 312＋底部 HUD</td><td>是</td><td>點一下＋彈出</td><td>大（HUD、時間軸讓位、雷達圖）</td><td>高</td></tr></table>
     <p class="variant-note" style="margin-top:10px">我推薦 <b>A</b>，卡片加上 D 的雷達圖（混搭「A＋D 卡」）。A 動到的規範最少、手機最好搬；雷達圖只在卡片裡，不跟時間軸搶位置，但能補上 A 缺的「一眼看出這地方強在哪」。B 地圖最大，但兩條直欄並排容易混淆；D 的底部 HUD 會和時間軸展開互相蓋住。</p>
-    <p class="variant-note"><span class="demo">示意</span> 清單：十大類等級（S≥90、A 70–89、B 50–69、C 30–49、D＜30 只是畫稿用的切法）；地形、資源、人口、產業（繁榮度）、交通、災害、觀光文化的分數；埔里的「災害：未涵蓋」；稱號「山林之國」「觀光勝地」「商業重鎮」；同類型「城鎮型」「都會型」；細項「AED 密度」「到最近急救責任醫院」「防空避難處所」；縣市排行（各鄉鎮應變速度依戶籍人口加權平均，試算）；區位商數是我用公司登記家數試算（只比 5 家以上）。真值：應變速度 22／90、財力 59／99、便利度 55／98、縣市內排名 38%／74%、消防隊與警察機關距離、幸市里資源類三項面積比皆為 0（所以畫成「沒有」）。</p>
+    <p class="variant-note"><span class="demo">示意</span> 清單：十大類等級（暫用現行地圖的 20 分一級：S≥80、A 60–79、B 40–59、C 20–39、D＜20，正式切法 P2 決定）；地形、資源、人口、產業（繁榮度）、交通、災害、觀光文化的分數；埔里的「災害：未涵蓋」；稱號「山林之國」「觀光勝地」「商業重鎮」；同類型「城鎮型」「都會型」；細項「AED 密度」「到最近急救責任醫院」「防空避難處所」；縣市排行（試算：各鄉鎮應變速度依戶籍人口加權平均）；特產倍數（試算：公司登記家數區位商數，只比 5 家以上）。真值：應變速度 22／90、財力 59／99、便利度 55／98、縣市內排名 38%／74%、消防隊與警察機關距離、幸市里資源類三項面積比皆為 0（所以畫成「沒有」）。</p>
     <p class="variant-note">rail、工具列、時間軸、比例尺是照現站重畫的，不是截圖；面板與卡片的字級、顏色都取自 <code>tokens.css</code>／<code>designTokens.ts</code>。</p></section>`;
   return head + secs + cmp;
 }
