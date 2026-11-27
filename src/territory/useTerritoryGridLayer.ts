@@ -1,8 +1,9 @@
 /**
  * 領土格原型：把 tw_h3_grid.pmtiles 鋪在地圖上（灰色六角格底），依面板選的標籤／屬性上色，點格子選取。
+ * 面板切到「鄉鎮／村里」時改畫 tw_h3_admin.pmtiles 對應圖層（面），上色、選取、點選卡片邏輯相同。
  *
- * 生命週期照 useSlopeVectorLayer（styleId＋mapTick 進 deps，換底圖後重建）。
- * 解析度不在前端切：磚本身 z5–8 放 res7、z9–10 res8、z11–12 res9（maxzoom 12 之後 overzoom）。
+ * 生命週期照 useSlopeVectorLayer（styleId＋mapTick＋mode 進 deps，換底圖或換模式後重建）。
+ * 解析度不在前端切：磚本身 z4–7 放 res5、z8 res6、z9–10 res7、z11 res8、z12 res9（maxzoom 12 之後 overzoom）。
  * 點擊取值：queryRenderedFeatures 讀磚內屬性（不需 h3-js）。
  */
 import { useEffect, useMemo, useRef } from "react";
@@ -13,20 +14,43 @@ import { useMapReadyTick } from "../hooks/useMapReadyTick";
 import { SELECTION_RING } from "../styles/designTokens";
 import { hatchImageData, hatchImageId, mapSeamColor } from "../map/mapStyleScale";
 import {
-  TERRITORY_PMTILES_URL, TERRITORY_SOURCE_LAYER, buildColorScale, resolveActiveAttr, fillColorExpr, fillOpacityExpr, gridBase, zoomToRes,
-  type TerritoryAttribute, type TerritoryRes,
+  TERRITORY_PMTILES_URL, TERRITORY_ADMIN_PMTILES_URL, TERRITORY_SOURCE_LAYER, TERRITORY_RESOLUTIONS, buildColorScale, resolveActiveAttr, fillColorExpr, fillOpacityExpr, gridBase,
+  zoomToRes, villageTooFar,
+  type TerritoryAttribute, type TerritoryMode, type TerritoryRes,
 } from "./territoryAttributes";
 import { territoryStore, useTerritory } from "./territoryStore";
 import { useTerritoryAttributes } from "./useTerritoryAttributes";
 import { useTerritoryText } from "./territoryText";
 
 const SOURCE_ID = "territory-h3";
-export const TERRITORY_FILL_LAYER = "territory-h3-fill";
-const LINE_LAYER = "territory-h3-line";
-/** 上色中：沒有該屬性的格子（未涵蓋）疊缺值斜線（spec map-layers F-3：全站缺值一種畫法） */
-const HATCH_LAYER = "territory-h3-missing";
-const SELECTED_LAYER = "territory-h3-selected";
-const LAYERS = [TERRITORY_FILL_LAYER, HATCH_LAYER, LINE_LAYER, SELECTED_LAYER] as const;
+const ADMIN_SOURCE_ID = "territory-admin";
+
+/** 一組圖層（格子／鄉鎮／村里各一組）：fill 上色、hatch 缺值斜線（spec map-layers F-3：全站缺值一種畫法）、line 邊線、selected 選取外框 */
+interface LayerSet {
+  source: string; sourceLayer: string; idProp: string;
+  fill: string; hatch: string; line: string; selected: string;
+  lineWidth: ExpressionSpecification;
+}
+/** 格線：細到 res 帶低縮放端（格子約 4–6 px）也不糊成灰板 */
+const GRID_LINE_WIDTH: ExpressionSpecification = ["interpolate", ["linear"], ["zoom"], 4, 0.2, 7, 0.3, 8, 0.4, 9, 0.25, 11, 0.3, 14, 0.8];
+const SETS: Record<TerritoryMode, LayerSet> = {
+  grid: {
+    source: SOURCE_ID, sourceLayer: TERRITORY_SOURCE_LAYER, idProp: "h3",
+    fill: "territory-h3-fill", hatch: "territory-h3-missing", line: "territory-h3-line", selected: "territory-h3-selected", lineWidth: GRID_LINE_WIDTH,
+  },
+  town: {
+    source: ADMIN_SOURCE_ID, sourceLayer: "town", idProp: "code",
+    fill: "territory-town-fill", hatch: "territory-town-missing", line: "territory-town-line", selected: "territory-town-selected",
+    lineWidth: ["interpolate", ["linear"], ["zoom"], 4, 0.3, 9, 0.7, 14, 1.2],
+  },
+  village: {
+    source: ADMIN_SOURCE_ID, sourceLayer: "village", idProp: "code",
+    fill: "territory-village-fill", hatch: "territory-village-missing", line: "territory-village-line", selected: "territory-village-selected",
+    lineWidth: ["interpolate", ["linear"], ["zoom"], 6, 0.2, 10, 0.4, 14, 1],
+  },
+};
+export const TERRITORY_FILL_LAYER = SETS.grid.fill;
+const layersOf = (ls: LayerSet) => [ls.fill, ls.hatch, ls.line, ls.selected] as const;
 
 function safeIsStyleLoaded(map: MapboxMap): boolean {
   try { return map.isStyleLoaded(); } catch { return false; }
@@ -37,22 +61,21 @@ function firstSymbolLayerId(map: MapboxMap): string | undefined {
 }
 
 function removeAll(map: MapboxMap) {
-  for (const id of [...LAYERS].reverse()) if (map.getLayer(id)) map.removeLayer(id);
-  if (map.getSource(SOURCE_ID)) map.removeSource(SOURCE_ID);
+  for (const ls of Object.values(SETS)) for (const id of [...layersOf(ls)].reverse()) if (map.getLayer(id)) map.removeLayer(id);
+  for (const src of [SOURCE_ID, ADMIN_SOURCE_ID]) if (map.getSource(src)) map.removeSource(src);
 }
 
-/** 格線：細到 res 帶低縮放端（格子約 4–6 px）也不糊成灰板 */
-const LINE_WIDTH: ExpressionSpecification = ["interpolate", ["linear"], ["zoom"], 5, 0.2, 8, 0.35, 9, 0.25, 11, 0.3, 14, 0.8];
+interface PaintInput { activeAttr: TerritoryAttribute | null; opacity: number; isDark: boolean; mode: TerritoryMode }
 
-interface PaintInput { activeAttr: TerritoryAttribute | null; opacity: number; isDark: boolean }
-
-function applyPaint(map: MapboxMap, { activeAttr: attr, opacity, isDark }: PaintInput) {
-  if (!map.getLayer(TERRITORY_FILL_LAYER)) return;
+function applyPaint(map: MapboxMap, { activeAttr: attr, opacity, isDark, mode }: PaintInput) {
+  const ls = SETS[mode];
+  const { fill: FILL, hatch: HATCH_LAYER, line: LINE_LAYER, selected: SELECTED_LAYER } = ls;
+  if (!map.getLayer(FILL)) return;
   const base = gridBase(isDark);
   const scale = attr ? buildColorScale(attr, isDark) : null;
-  const color = attr && scale ? fillColorExpr(attr, scale, isDark) : base.fill;
-  map.setPaintProperty(TERRITORY_FILL_LAYER, "fill-color", color as ExpressionSpecification);
-  map.setPaintProperty(TERRITORY_FILL_LAYER, "fill-opacity", fillOpacityExpr(attr, opacity, isDark) as ExpressionSpecification);
+  const color = attr && scale ? fillColorExpr(attr, scale, isDark, mode) : base.fill;
+  map.setPaintProperty(FILL, "fill-color", color as ExpressionSpecification);
+  map.setPaintProperty(FILL, "fill-opacity", fillOpacityExpr(attr, opacity, isDark) as ExpressionSpecification);
   // 上色中：格縫改底圖色細縫（spec map-layers F-2 分級面），同色相連的格子才看得出一格一格；未涵蓋的灰格維持灰線
   const seamed = attr ? ["case", ["has", attr.key], mapSeamColor(isDark), base.line] : base.line;
   map.setPaintProperty(LINE_LAYER, "line-color", seamed as ExpressionSpecification);
@@ -62,14 +85,15 @@ function applyPaint(map: MapboxMap, { activeAttr: attr, opacity, isDark }: Paint
     const id = hatchImageId("missing", isDark);
     if (!map.hasImage(id)) map.addImage(id, hatchImageData("missing", isDark));
     map.setPaintProperty(HATCH_LAYER, "fill-pattern", id);
-    map.setFilter(HATCH_LAYER, attr ? ["!", ["has", attr.key]] : ["==", ["get", "h3"], "__none__"]);
+    map.setFilter(HATCH_LAYER, attr ? ["!", ["has", attr.key]] : ["==", ["get", ls.idProp], "__none__"]);
     map.setLayoutProperty(HATCH_LAYER, "visibility", attr ? "visible" : "none");
   }
 }
 
-function applySelection(map: MapboxMap, selected: Record<string, unknown> | null) {
-  if (!map.getLayer(SELECTED_LAYER)) return;
-  map.setFilter(SELECTED_LAYER, ["==", ["get", "h3"], selected ? String(selected.h3 ?? "") : ""]);
+function applySelection(map: MapboxMap, selected: Record<string, unknown> | null, mode: TerritoryMode) {
+  const ls = SETS[mode];
+  if (!map.getLayer(ls.selected)) return;
+  map.setFilter(ls.selected, ["==", ["to-string", ["get", ls.idProp]], selected ? String(selected[ls.idProp] ?? "") : ""]);
 }
 
 export function useTerritoryGridLayer(
@@ -77,7 +101,7 @@ export function useTerritoryGridLayer(
   styleId: string,
   isDark: boolean,
 ) {
-  const { open, activeKey, opacity, selected, rankScope } = useTerritory();
+  const { open, activeKey, opacity, selected, rankScope, mode } = useTerritory();
   const { countySuffix } = useTerritoryText();
   const attrs = useTerritoryAttributes(open);
   const mapTick = useMapReadyTick(mapRef, open);
@@ -87,25 +111,30 @@ export function useTerritoryGridLayer(
     return resolveActiveAttr(attrs.data.attributes, activeKey, rankScope, countySuffix);
   }, [attrs, activeKey, rankScope, countySuffix]);
 
-  const paintRef = useRef<PaintInput>({ activeAttr, opacity, isDark });
-  paintRef.current = { activeAttr, opacity, isDark };
+  const paintRef = useRef<PaintInput>({ activeAttr, opacity, isDark, mode });
+  paintRef.current = { activeAttr, opacity, isDark, mode };
 
   // 生命週期：open 才掛 source／layers，關面板即移除
   useEffect(() => {
     let cancelled = false;
     let map: MapboxMap | null = null;
     let retryTimer: ReturnType<typeof setInterval> | null = null;
+    const ls = SETS[mode];
 
     // 圖例解析度：實際讀畫面上渲染出的格子 res（實測 z8.5 已顯示 res8、z10.5 已顯示 res9，floor(zoom) 推算會錯一級）；
     // 讀不到（海上、圖磚未到）才退回縮放推算
     const onZoom = () => {
       if (!map) return;
+      if (mode !== "grid") {
+        territoryStore.setVillageTooFar(mode === "village" && villageTooFar(map.getZoom()));
+        return;
+      }
       let res: TerritoryRes | null = null;
       if (map.getLayer(TERRITORY_FILL_LAYER)) {
         const { width, height } = map.getCanvas().getBoundingClientRect();
         const box: [[number, number], [number, number]] = [[width / 2 - 40, height / 2 - 40], [width / 2 + 40, height / 2 + 40]];
         const r = Number(map.queryRenderedFeatures(box, { layers: [TERRITORY_FILL_LAYER] })[0]?.properties?.res);
-        if (r === 7 || r === 8 || r === 9) res = r;
+        if ((TERRITORY_RESOLUTIONS as readonly number[]).includes(r)) res = r as TerritoryRes;
       }
       territoryStore.setRes(res ?? zoomToRes(map.getZoom()));
       // 跨過解析度切換點：選取格的 res 和畫面不同 → 用點擊經緯度選回新解析度的那一格（卡片值與格子大小跟著換）
@@ -116,8 +145,8 @@ export function useTerritoryGridLayer(
       }
     };
     const onClick = (e: MapMouseEvent) => {
-      if (!map || !map.getLayer(TERRITORY_FILL_LAYER)) return;
-      const hit = map.queryRenderedFeatures(e.point, { layers: [TERRITORY_FILL_LAYER] })[0];
+      if (!map || !map.getLayer(ls.fill)) return;
+      const hit = map.queryRenderedFeatures(e.point, { layers: [ls.fill] })[0];
       territoryStore.select(hit ? { ...(hit.properties ?? {}) } : null, [e.lngLat.lng, e.lngLat.lat]);
     };
     const onEnter = () => { if (map) map.getCanvas().style.cursor = "pointer"; };
@@ -130,41 +159,32 @@ export function useTerritoryGridLayer(
       if (!open) { removeAll(map); return true; }
 
       registerPmtilesSourceTypeOnce();
-      if (!map.getSource(SOURCE_ID)) {
-        map.addSource(SOURCE_ID, { type: PMTILES_SOURCE_TYPE, url: TERRITORY_PMTILES_URL, minzoom: 5, maxzoom: 12 } as never);
+      if (!map.getSource(ls.source)) {
+        map.addSource(ls.source, { type: PMTILES_SOURCE_TYPE, url: mode === "grid" ? TERRITORY_PMTILES_URL : TERRITORY_ADMIN_PMTILES_URL, minzoom: 4, maxzoom: 12 } as never);
       }
       const before = firstSymbolLayerId(map);
       const base = gridBase(paintRef.current.isDark);
-      if (!map.getLayer(TERRITORY_FILL_LAYER)) {
-        map.addLayer({
-          id: TERRITORY_FILL_LAYER, type: "fill", source: SOURCE_ID, "source-layer": TERRITORY_SOURCE_LAYER,
-          paint: { "fill-color": base.fill, "fill-opacity": base.fillOpacity, "fill-antialias": false },
-        }, before);
+      const src = { source: ls.source, "source-layer": ls.sourceLayer } as const;
+      if (!map.getLayer(ls.fill)) {
+        map.addLayer({ id: ls.fill, type: "fill", ...src, paint: { "fill-color": base.fill, "fill-opacity": base.fillOpacity, "fill-antialias": false } }, before);
       }
-      if (!map.getLayer(HATCH_LAYER)) {
+      if (!map.getLayer(ls.hatch)) {
         const hid = hatchImageId("missing", paintRef.current.isDark);
         if (!map.hasImage(hid)) map.addImage(hid, hatchImageData("missing", paintRef.current.isDark));
-        map.addLayer({
-          id: HATCH_LAYER, type: "fill", source: SOURCE_ID, "source-layer": TERRITORY_SOURCE_LAYER,
-          layout: { visibility: "none" },
-          paint: { "fill-pattern": hid, "fill-antialias": false },
-        }, before);
+        map.addLayer({ id: ls.hatch, type: "fill", ...src, layout: { visibility: "none" }, paint: { "fill-pattern": hid, "fill-antialias": false } }, before);
       }
-      if (!map.getLayer(LINE_LAYER)) {
-        map.addLayer({
-          id: LINE_LAYER, type: "line", source: SOURCE_ID, "source-layer": TERRITORY_SOURCE_LAYER,
-          paint: { "line-color": base.line, "line-opacity": base.lineOpacity, "line-width": LINE_WIDTH },
-        }, before);
+      if (!map.getLayer(ls.line)) {
+        map.addLayer({ id: ls.line, type: "line", ...src, paint: { "line-color": base.line, "line-opacity": base.lineOpacity, "line-width": ls.lineWidth } }, before);
       }
-      if (!map.getLayer(SELECTED_LAYER)) {
+      if (!map.getLayer(ls.selected)) {
         map.addLayer({
-          id: SELECTED_LAYER, type: "line", source: SOURCE_ID, "source-layer": TERRITORY_SOURCE_LAYER,
-          filter: ["==", ["get", "h3"], ""],
+          id: ls.selected, type: "line", ...src,
+          filter: ["==", ["to-string", ["get", ls.idProp]], ""],
           paint: { "line-color": SELECTION_RING.dark, "line-width": 2.5, "line-opacity": 1 },
         }, before);
       }
       applyPaint(map, paintRef.current);
-      applySelection(map, territoryStore.getSnapshot().selected);
+      applySelection(map, territoryStore.getSnapshot().selected, mode);
       onZoom();
       return true;
     };
@@ -180,8 +200,8 @@ export function useTerritoryGridLayer(
       bound.on("style.load", onStyleLoad);
       bound.on("idle", onZoom);
       bound.on("click", onClick);
-      bound.on("mouseenter", TERRITORY_FILL_LAYER, onEnter);
-      bound.on("mouseleave", TERRITORY_FILL_LAYER, onLeave);
+      bound.on("mouseenter", ls.fill, onEnter);
+      bound.on("mouseleave", ls.fill, onLeave);
     }
     return () => {
       cancelled = true;
@@ -190,14 +210,14 @@ export function useTerritoryGridLayer(
         bound.off("style.load", onStyleLoad);
         bound.off("idle", onZoom);
         bound.off("click", onClick);
-        bound.off("mouseenter", TERRITORY_FILL_LAYER, onEnter);
-        bound.off("mouseleave", TERRITORY_FILL_LAYER, onLeave);
+        bound.off("mouseenter", ls.fill, onEnter);
+        bound.off("mouseleave", ls.fill, onLeave);
         try { bound.getCanvas().style.cursor = ""; } catch { /* map 可能已銷毀 */ }
         if (!open) return;
         try { removeAll(bound); } catch { /* map 可能已銷毀 */ }
       }
     };
-  }, [mapRef, open, styleId, mapTick]);
+  }, [mapRef, open, styleId, mapTick, mode]);
 
   // 上色／透明度／主題變更：只改 paint
   useEffect(() => {
@@ -205,13 +225,13 @@ export function useTerritoryGridLayer(
     // 不檢查 isStyleLoaded：Mapbox 在任何 source 還在載圖磚時都回 false，會把上色吞掉（實測：點標籤時圖磚載入中→格子不變色）。
     // 圖層還沒建好也沒關係，ensure() 建層時會讀 paintRef 補上。
     if (!map || !open) return;
-    try { applyPaint(map, { activeAttr, opacity, isDark }); } catch { /* style 換到一半：等 style.load 後 ensure 補 */ }
-  }, [mapRef, open, activeAttr, opacity, isDark, mapTick]);
+    try { applyPaint(map, { activeAttr, opacity, isDark, mode }); } catch { /* style 換到一半：等 style.load 後 ensure 補 */ }
+  }, [mapRef, open, activeAttr, opacity, isDark, mapTick, mode]);
 
   // 選取描邊
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !open) return;
-    applySelection(map, selected);
-  }, [mapRef, open, selected, mapTick]);
+    applySelection(map, selected, mode);
+  }, [mapRef, open, selected, mapTick, mode]);
 }

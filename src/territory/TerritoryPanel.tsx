@@ -15,7 +15,8 @@ import { useLocale } from "../state/localeStore";
 import { SCORE_TAGS, TAG_ORDER, useTerritoryText } from "./territoryText";
 import {
   accentFor, availableAtRes, buildColorScale, isScoreKey, META_KEYS, resolveActiveAttr, colorsForBreaks, coverageText, displayUnit, gridBase, isFraction, ZERO_SPLIT_EPS,
-  type TerritoryAttribute, type TerritoryRes,
+  levelNote, levelFormula, levelOf, unavailableReason, TERRITORY_MODES,
+  type TerritoryAttribute, type TerritoryLevel,
 } from "./territoryAttributes";
 import { territoryStore, useTerritory } from "./territoryStore";
 import { useTerritoryAttributes } from "./useTerritoryAttributes";
@@ -41,7 +42,8 @@ function SectionTitle({ title, hint, color, hintColor }: { title: string; hint: 
 export function TerritoryPanel({ isDark, onClose }: { isDark: boolean; onClose: () => void }) {
   const rail = useRailTheme();
   const c = controlPalette(isDark);
-  const { activeKey, opacity, res, rankScope } = useTerritory();
+  const { activeKey, opacity, res: gridRes, rankScope, mode, villageTooFar } = useTerritory();
+  const res: TerritoryLevel = levelOf(mode, gridRes);
   const attrs = useTerritoryAttributes(true);
   const T = useTerritoryText();
 
@@ -71,6 +73,19 @@ export function TerritoryPanel({ isDark, onClose }: { isDark: boolean; onClose: 
           <Hexagon size={14} style={{ flexShrink: 0, marginTop: 2 }} aria-hidden />
           <span>{T.intro}</span>
         </div>
+
+        {/* ── 顯示單位：格子｜鄉鎮｜村里 ── */}
+        <div role="group" aria-label={T.modeLabel} style={{ display: "flex", gap: SPACING.xs, padding: "10px 14px 0" }}>
+          {TERRITORY_MODES.map((m) => (
+            <button key={m} type="button" className="territory-btn" aria-pressed={mode === m} onClick={() => territoryStore.setMode(m)}
+              style={{ ...chipStyle(mode === m, c, isDark ? COLORS.accent : LIGHT.accent), flex: 1, justifyContent: "center", textAlign: "center" }}>
+              {m === "grid" ? T.modeGrid : m === "town" ? T.modeTown : T.modeVillage}
+            </button>
+          ))}
+        </div>
+        {mode === "village" && villageTooFar && (
+          <div role="status" style={{ padding: "6px 14px 0", fontSize: FONT_SIZE.sm, color: c.muted }}>{T.modeVillageZoomIn}</div>
+        )}
 
         {attrs.status === "loading" && <div role="status" style={{ padding: "10px 14px", fontSize: FONT_SIZE.sm, color: c.dim }}>{T.loading}</div>}
         {attrs.status === "error" && <div role="alert" style={{ padding: "10px 14px", fontSize: FONT_SIZE.sm, color: isDark ? COLORS.statusErr : LIGHT.statusErr }}>{T.loadFailed}</div>}
@@ -169,23 +184,24 @@ export function TerritoryPanel({ isDark, onClose }: { isDark: boolean; onClose: 
 
 export const isBizDiv = (a: { key: string }) => a.key.startsWith("biz_div_");
 
-function AttrChip({ attr: a, on, res, c, isDark }: { attr: TerritoryAttribute; on: boolean; res: TerritoryRes; c: ReturnType<typeof controlPalette>; isDark: boolean }) {
+function AttrChip({ attr: a, on, res, c, isDark }: { attr: TerritoryAttribute; on: boolean; res: TerritoryLevel; c: ReturnType<typeof controlPalette>; isDark: boolean }) {
   const T = useTerritoryText();
   const cov = coverageText(a, T.allExcept);
   const here = availableAtRes(a, res);
   return (
     <button type="button" className="territory-btn" aria-pressed={on}
-      title={[a.note, cov ? T.coverageOnly(cov) : null, here ? null : T.zoomOut].filter(Boolean).join("\n") || undefined}
+      title={[levelNote(a, res), levelFormula(a, res), cov ? T.coverageOnly(cov) : null,
+        here ? null : ({ zoomIn: T.zoomIn, zoomOut: T.zoomOut, notAtLevel: T.notAtLevel })[unavailableReason(a, res)]].filter(Boolean).join("\n") || undefined}
       onClick={() => territoryStore.setActiveKey(on ? null : a.key)}
       style={{ ...chipStyle(on, c, accentFor(a, isDark), here ? "solid" : "dashed"), ...(here ? {} : { color: c.dim }) }}>
       {a.kind === "village_value" ? a.label.replace(/（村里值）$/, "") : a.label}
-      {a.kind === "village_value" && <VillageBadge color={c.dim} />}
+      {a.kind === "village_value" && res !== "village" && res !== "town" && <VillageBadge color={c.dim} />}
     </button>
   );
 }
 
 /** 19 個產業大類家數：預設收合成一個子清單，不攤平 */
-function BizDivList({ items, activeKey, res, c, isDark }: { items: TerritoryAttribute[]; activeKey: string | null; res: TerritoryRes; c: ReturnType<typeof controlPalette>; isDark: boolean }) {
+function BizDivList({ items, activeKey, res, c, isDark }: { items: TerritoryAttribute[]; activeKey: string | null; res: TerritoryLevel; c: ReturnType<typeof controlPalette>; isDark: boolean }) {
   const T = useTerritoryText();
   const hasActive = items.some((a) => a.key === activeKey);
   const [open, setOpen] = useState(hasActive);
@@ -221,7 +237,7 @@ export function VillageBadge({ color }: { color: string }) {
   return <span style={{ fontSize: FONT_SIZE.xs, color, border: `1px solid currentColor`, borderRadius: RADIUS.sm, padding: "0 3px", lineHeight: 1.4 }}>{T.villageValue}</span>;
 }
 
-function TerritoryLegend({ attr, isDark, res }: { attr: TerritoryAttribute; isDark: boolean; res: TerritoryRes }) {
+function TerritoryLegend({ attr, isDark, res }: { attr: TerritoryAttribute; isDark: boolean; res: TerritoryLevel }) {
   const { formatNumber } = useLocale();
   const T = useTerritoryText();
   const scale = useMemo(() => buildColorScale(attr, isDark), [attr, isDark]);
@@ -248,7 +264,8 @@ function TerritoryLegend({ attr, isDark, res }: { attr: TerritoryAttribute; isDa
     const stats = attr.stats?.[String(res)];
     const linear = attr.kind === "ratio" || attr.kind === "score";
     if (!availableAtRes(attr, res) || (!linear && !stats)) {
-      body = <LegendNote>{T.legendNoStatsAtRes}</LegendNote>;
+      const reason = unavailableReason(attr, res);
+      body = <LegendNote>{reason === "zoomIn" ? T.legendNoStatsZoomIn : reason === "zoomOut" ? T.legendNoStatsAtRes : T.legendNotAtLevel}</LegendNote>;
     } else if (!breaks || breaks.length === 0) {
       body = <LegendNote>{T.legendNoBreaks}</LegendNote>;
     } else {
@@ -276,9 +293,9 @@ function TerritoryLegend({ attr, isDark, res }: { attr: TerritoryAttribute; isDa
         <LegendRow swatch={<SwatchHatch />}>{T.uncovered}</LegendRow>
       </div>
       <LegendNote>
-        {T.resNote(T.resLabel(res) ?? "")}
+        {T.resNote(T.levelLabel(res))}
         {cov ? `；${T.coverageOnly(cov)}` : ""}
-        {attr.kind === "village_value" ? `；${T.villageValueNote}` : ""}
+        {attr.kind === "village_value" && res !== "village" && res !== "town" ? `；${T.villageValueNote}` : ""}
       </LegendNote>
     </>
   );

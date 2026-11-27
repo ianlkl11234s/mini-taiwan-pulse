@@ -13,11 +13,21 @@ import { categoricalColor, categoricalNeutral } from "../map/mapStyleScale";
 import { TERRITORY_LOADING_LABEL } from "./territoryText";
 
 // 一對資產一起換版（S3／R2 只寫不覆蓋）：資料重產時兩個檔名的日期一起改
-export const TERRITORY_ATTRIBUTES_URL = "./geo/h3_territory/attributes_20261127.json";
-export const TERRITORY_PMTILES_URL = "./geo/h3_territory/tw_h3_grid_20261127.pmtiles";
+export const TERRITORY_ATTRIBUTES_URL = "./geo/h3_territory/attributes_20261127b.json";
+export const TERRITORY_PMTILES_URL = "./geo/h3_territory/tw_h3_grid_20261127b.pmtiles";
+/** 鄉鎮／村里界面（圖層 town、village），和格子 PMTiles 同版一起換 */
+export const TERRITORY_ADMIN_PMTILES_URL = "./geo/h3_territory/tw_h3_admin_20261127b.pmtiles";
 export const TERRITORY_SOURCE_LAYER = "cells";
-export const TERRITORY_RESOLUTIONS = [7, 8, 9] as const;
+export const TERRITORY_RESOLUTIONS = [5, 6, 7, 8, 9] as const;
 export type TerritoryRes = (typeof TERRITORY_RESOLUTIONS)[number];
+
+/** 面板模式：格子（H3 res5–9，隨縮放換大小）／鄉鎮／村里（行政區面） */
+export const TERRITORY_MODES = ["grid", "town", "village"] as const;
+export type TerritoryMode = (typeof TERRITORY_MODES)[number];
+/** 資料級別：格子 res（5–9）或行政區 "town"／"village"；attributes.json 的 levels／stats／level_notes 都用這個字串當鍵 */
+export type TerritoryLevel = TerritoryRes | "town" | "village";
+export const levelOf = (mode: TerritoryMode, res: TerritoryRes): TerritoryLevel => (mode === "grid" ? res : mode);
+const ALL_LEVELS: readonly TerritoryLevel[] = [...TERRITORY_RESOLUTIONS, "town", "village"];
 
 export type AttrKind = "count" | "length" | "ratio" | "median" | "mean" | "distance" | "village_value" | "category" | "score";
 
@@ -41,8 +51,13 @@ export interface TerritoryAttribute {
   coverage?: string | string[];
   rollup?: string;
   min_res?: number;
+  /** 有值的級別（"9"…"5"、"town"、"village"）；有就以它為準，沒有才退回 min_res */
+  levels?: string[];
   formula?: string;
   note?: string;
+  /** 以級別為鍵的白話說明／算式；有對應級別就用它取代 note／formula */
+  level_notes?: Record<string, string>;
+  level_formula?: Record<string, string>;
   stats?: Partial<Record<string, AttrStats>>;
   /** 形狀契約未定：接受字串陣列或 { value|key, label?, count? } 物件陣列 */
   categories?: unknown;
@@ -52,6 +67,7 @@ export interface TerritoryAttributesFile {
   version?: string;
   generated_at?: string;
   cell_counts?: Record<string, number>;
+  admin_counts?: Record<string, number>;
   attributes: TerritoryAttribute[];
 }
 
@@ -162,9 +178,9 @@ export const gridBase = (isDark: boolean) => (isDark ? GRID_BASE.dark : GRID_BAS
 
 export type ColorScale =
   | {
-    type: "steps"; colors: string[]; breaksByRes: Partial<Record<TerritoryRes, number[]>>;
-    /** 該解析度是「0 一階＋非零值對數分級」（零值極多、分位數全是 0 時） */
-    zeroSplitRes: TerritoryRes[];
+    type: "steps"; colors: string[]; breaksByRes: Partial<Record<TerritoryLevel, number[]>>;
+    /** 該級別（格子 res 或 town／village）是「0 一階＋非零值對數分級」（零值極多、分位數全是 0 時） */
+    zeroSplitRes: TerritoryLevel[];
   }
   | { type: "categories"; entries: { value: string; label: string; color: string }[]; otherColor: string };
 
@@ -263,9 +279,9 @@ export function buildColorScale(attr: TerritoryAttribute, isDark: boolean): Colo
     };
   }
   const colors = [...rampFor(attr, isDark)];
-  const breaksByRes: Partial<Record<TerritoryRes, number[]>> = {};
-  const zeroSplitRes: TerritoryRes[] = [];
-  for (const res of TERRITORY_RESOLUTIONS) {
+  const breaksByRes: Partial<Record<TerritoryLevel, number[]>> = {};
+  const zeroSplitRes: TerritoryLevel[] = [];
+  for (const res of ALL_LEVELS) {
     if (attr.kind === "ratio") breaksByRes[res] = LINEAR_5(0, 1);
     else if (attr.kind === "score") breaksByRes[res] = LINEAR_5(0, 100);
     else {
@@ -295,8 +311,8 @@ function stepExpr(key: string, colors: readonly string[], breaks: number[]): Exp
   return expr as ExpressionSpecification;
 }
 
-/** fill-color：有該屬性才上色，缺席維持灰底（未涵蓋）；斷點依格子本身的 res 選 */
-export function fillColorExpr(attr: TerritoryAttribute, scale: ColorScale, isDark: boolean): ExpressionSpecification {
+/** fill-color：有該屬性才上色，缺席維持灰底（未涵蓋）；格子模式斷點依格子本身的 res 選，鄉鎮／村里模式用該級斷點 */
+export function fillColorExpr(attr: TerritoryAttribute, scale: ColorScale, isDark: boolean, mode: TerritoryMode = "grid"): ExpressionSpecification {
   const gray = gridBase(isDark).fill;
   if (scale.type === "categories") {
     const match: unknown[] = ["match", ["to-string", ["get", attr.key]]];
@@ -304,6 +320,11 @@ export function fillColorExpr(attr: TerritoryAttribute, scale: ColorScale, isDar
     match.push(scale.otherColor);
     const colored = scale.entries.length ? match : scale.otherColor;
     return ["case", ["has", attr.key], colored, gray] as unknown as ExpressionSpecification;
+  }
+  if (mode !== "grid") {
+    const breaks = scale.breaksByRes[mode];
+    if (!breaks) return gray as unknown as ExpressionSpecification; // 該級沒 stats：整層灰
+    return ["case", ["has", attr.key], stepExpr(attr.key, scale.colors, breaks), gray] as unknown as ExpressionSpecification;
   }
   const byRes: unknown[] = ["match", ["to-number", ["get", "res"]]];
   let fallback: ExpressionSpecification | null = null;
@@ -314,7 +335,7 @@ export function fillColorExpr(attr: TerritoryAttribute, scale: ColorScale, isDar
     byRes.push(res, e);
     fallback = e;
   }
-  if (!fallback) return gray as unknown as ExpressionSpecification; // 三個解析度都沒 stats：整層灰
+  if (!fallback) return gray as unknown as ExpressionSpecification; // 所有解析度都沒 stats：整層灰
   byRes.push(fallback);
   return ["case", ["has", attr.key], byRes, gray] as unknown as ExpressionSpecification;
 }
@@ -326,13 +347,19 @@ export function fillOpacityExpr(attr: TerritoryAttribute | null, opacity: number
   return ["case", ["has", attr.key], opacity, base] as unknown as ExpressionSpecification;
 }
 
-/** 退路用：此 PMTiles source 實測以 round(zoom) 取磚（z8.5 已是 res8 磚），不是 floor */
+/** 退路用：此 PMTiles source 實測以 round(zoom) 取磚（z8.5 已是 res8 磚），不是 floor。磚分配：res5 z4–7、res6 z8、res7 z9–10、res8 z11、res9 z12 */
 export function zoomToRes(zoom: number): TerritoryRes {
   const z = Math.round(zoom);
-  if (z <= 8) return 7;
-  if (z <= 10) return 8;
+  if (z <= 7) return 5;
+  if (z === 8) return 6;
+  if (z <= 10) return 7;
+  if (z === 11) return 8;
   return 9;
 }
+
+/** 村里界面從 z6 才有磚（round(zoom) < 6 沒資料） */
+export const VILLAGE_MIN_ZOOM = 6;
+export const villageTooFar = (zoom: number): boolean => Math.round(zoom) < VILLAGE_MIN_ZOOM;
 
 // ── 數值顯示 ──────────────────────────────────────────────────────
 
@@ -348,10 +375,39 @@ export function isFraction(attr: TerritoryAttribute): boolean {
   return attr.kind === "ratio" || attr.unit === "0–1";
 }
 
-/** 這個屬性在這個解析度是否有資料（min_res＝最細可用級；更細的級磚內沒有該欄） */
-export function availableAtRes(attr: TerritoryAttribute, res: number): boolean {
+/**
+ * 這個屬性在這個級別（格子 res 數字，或 "town"／"village"）是否有資料。
+ * 有 levels 以它為準；沒有才退回舊契約的 min_res（最細可用級；更細的級磚內沒有該欄），行政區級則看 stats 有沒有該鍵。
+ */
+export function availableAtRes(attr: TerritoryAttribute, level: number | string): boolean {
+  const key = String(level);
+  if (attr.levels) return attr.levels.includes(key);
+  const res = Number(level);
   if (attr.min_res !== undefined && Number.isFinite(res) && res > attr.min_res) return false;
-  return attr.kind === "ratio" || attr.kind === "score" || attr.kind === "category" || !!attr.stats?.[String(res)] || !attr.stats;
+  return attr.kind === "ratio" || attr.kind === "score" || attr.kind === "category" || !!attr.stats?.[key] || !attr.stats;
+}
+
+/**
+ * 不可用的原因，決定提示字：zoomIn＝格子太大（放大看才有）、zoomOut＝格子太細（縮小看才有）、
+ * notAtLevel＝這一級（鄉鎮／村里，或這屬性根本沒有格子級）不提供。
+ */
+export type UnavailableReason = "zoomIn" | "zoomOut" | "notAtLevel";
+export function unavailableReason(attr: TerritoryAttribute, level: number | string): UnavailableReason {
+  if (level === "town" || level === "village") return "notAtLevel";
+  const res = Number(level);
+  const gridLevels = attr.levels
+    ? attr.levels.map(Number).filter((n) => Number.isFinite(n))
+    : attr.min_res !== undefined ? TERRITORY_RESOLUTIONS.filter((r) => r <= attr.min_res!) : [];
+  if (gridLevels.length === 0) return attr.levels ? "notAtLevel" : "zoomOut";
+  return res < Math.min(...gridLevels) ? "zoomIn" : "zoomOut";
+}
+
+/** 屬性在該級別的白話說明與算式（level_notes／level_formula 優先，沒有退回通用的 note／formula） */
+export function levelNote(attr: TerritoryAttribute, level: number | string): string | undefined {
+  return attr.level_notes?.[String(level)] ?? attr.note;
+}
+export function levelFormula(attr: TerritoryAttribute, level: number | string): string | undefined {
+  return attr.level_formula?.[String(level)] ?? attr.formula;
 }
 
 export function formatAttrValue(attr: TerritoryAttribute, raw: unknown, formatNumber: (n: number, o?: Intl.NumberFormatOptions) => string): string | null {

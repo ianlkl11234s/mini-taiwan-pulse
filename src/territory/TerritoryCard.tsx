@@ -9,8 +9,11 @@ import { Row, Title, PopupScroll } from "../components/featureInfo/shared";
 import { DARK_FEATURE, FeatureThemeProvider, LIGHT_FEATURE, useFeatureTheme } from "../components/featureInfo/featureTheme";
 import { COLORS, FONT_CJK, FONT_DATA, FONT_SIZE, FONT_WEIGHT, LIGHT, RADIUS, SURFACE } from "../styles/designTokens";
 import { useLocale } from "../state/localeStore";
-import { SCORE_TAGS, TAG_ORDER, useTerritoryText } from "./territoryText";
-import { accentFor, availableAtRes, coverageText, formatAttrValue, isNeighbourFilled, META_KEYS, scoreFieldFor, type RankScope, type TerritoryAttribute } from "./territoryAttributes";
+import { SCORE_TAGS, TAG_ORDER, beatCaption, eyebrowText, useTerritoryText } from "./territoryText";
+import {
+  accentFor, availableAtRes, coverageText, formatAttrValue, isNeighbourFilled, levelFormula, levelNote, levelOf, META_KEYS, scoreFieldFor, unavailableReason,
+  type RankScope, type TerritoryAttribute, type TerritoryMode, type TerritoryRes,
+} from "./territoryAttributes";
 import { territoryStore, useTerritory } from "./territoryStore";
 import { useTerritoryAttributes } from "./useTerritoryAttributes";
 import "./territory.css";
@@ -21,7 +24,7 @@ const CJK = /[\u3400-\u9fff]/;
 const monoOk = (s: string | null) => s !== null && !CJK.test(s);
 
 export function TerritoryCard({ isDark }: { isDark: boolean }) {
-  const { open, selected, rankScope } = useTerritory();
+  const { open, selected, rankScope, mode } = useTerritory();
   const attrs = useTerritoryAttributes(open);
   const T = useTerritoryText();
   if (!open || !selected) return null;
@@ -45,17 +48,18 @@ export function TerritoryCard({ isDark }: { isDark: boolean }) {
           style={{ position: "absolute", top: 8, right: 8, background: "none", border: "none", color: palette.textDim, cursor: "pointer", padding: 2, display: "flex" }}>
           <X size={14} />
         </button>
-        <CardBody props={selected} attributes={list} isDark={isDark} rankScope={rankScope} />
+        <CardBody props={selected} attributes={list} isDark={isDark} rankScope={rankScope} mode={mode} />
       </div>
     </FeatureThemeProvider>
   );
 }
 
-function CardBody({ props, attributes, isDark, rankScope }: { props: Record<string, unknown>; attributes: TerritoryAttribute[]; isDark: boolean; rankScope: RankScope }) {
+function CardBody({ props, attributes, isDark, rankScope, mode }: { props: Record<string, unknown>; attributes: TerritoryAttribute[]; isDark: boolean; rankScope: RankScope; mode: TerritoryMode }) {
   const t = useFeatureTheme();
   const { formatNumber } = useLocale();
   const T = useTerritoryText();
   const res = Number(props.res);
+  const level = levelOf(mode, res as TerritoryRes);
   const place = [props.county, props.town, props.village].filter(present).map(String).join(" ") || T.uncovered;
   const accent = isDark ? COLORS.accent : LIGHT.accent;
   const neighbourTag = (key: string) => isNeighbourFilled(props, key) ? <SmallTag text={T.fromNeighbour} /> : null;
@@ -76,7 +80,7 @@ function CardBody({ props, attributes, isDark, rankScope }: { props: Record<stri
   return (
     <>
       <div style={{ fontSize: FONT_SIZE.xs, color: t.textDim, letterSpacing: 1.2, marginBottom: 6, flexShrink: 0 }}>
-        {T.cardEyebrow}{T.resLabel(res) ? ` · ${T.resLabel(res)}` : ""}
+        {eyebrowText(T, mode, res)}
       </div>
       <div style={{ paddingRight: 16, flexShrink: 0 }}>
         <Title color={accent}>{place}</Title>
@@ -96,7 +100,7 @@ function CardBody({ props, attributes, isDark, rankScope }: { props: Record<stri
               <AbilityBar key={tag.key} label={T.scoreLabel(tag.key)} value={v !== null && Number.isFinite(v) ? v : null} color={color}
                 tag={neighbourTag(tag.key)}
                 caption={v === null || !Number.isFinite(v) || (rankScope === "county" && !county) ? T.uncovered
-                  : area ? T.beatArea(Math.round(v), area) : T.beatAll(Math.round(v))}
+                  : beatCaption(T, mode, Math.round(v), area)}
                 formatNumber={formatNumber} />
             );
           })}
@@ -109,15 +113,17 @@ function CardBody({ props, attributes, isDark, rankScope }: { props: Record<stri
             <div key={tag} style={{ marginTop: 10 }}>
               <div style={{ fontSize: FONT_SIZE.sm, fontWeight: FONT_WEIGHT.bold, color: t.textStrong, borderBottom: `1px solid ${t.border}`, paddingBottom: 3, marginBottom: 2 }}>{tag}</div>
               {items.filter((a) => !a.key.startsWith("biz_div_")).map((a) => {
-                const here = availableAtRes(a, res);
+                const here = availableAtRes(a, level);
+                const reason = unavailableReason(a, level);
+                const hint = [levelNote(a, level), levelFormula(a, level)].filter(Boolean).join("\n") || undefined;
                 const shown = here ? formatAttrValue(a, props[a.key], formatNumber) : null;
                 return (
                   <div key={a.key} style={{ display: "flex", alignItems: "flex-start" }}>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <Row label={a.kind === "village_value" ? a.label.replace(/（村里值）$/, "") : a.label} value={shown ?? (here ? T.uncovered : T.zoomOut)} color={shown ? undefined : t.textDim} mono={a.kind !== "category" && monoOk(shown)} />
+                      <Row label={a.kind === "village_value" ? a.label.replace(/（村里值）$/, "") : a.label} value={shown ?? (here ? T.uncovered : reason === "zoomIn" ? T.zoomIn : reason === "zoomOut" ? T.zoomOut : T.notAtLevel)} color={shown ? undefined : t.textDim} mono={a.kind !== "category" && monoOk(shown)} title={hint} />
                     </div>
                     {neighbourTag(a.key)}
-                    {a.kind === "village_value" && (
+                    {a.kind === "village_value" && mode === "grid" && (
                       <span style={{ fontSize: FONT_SIZE.xs, color: t.textDim, border: "1px solid currentColor", borderRadius: RADIUS.sm, padding: "0 3px", marginTop: 4, marginLeft: 4, flexShrink: 0 }}>{T.villageValue}</span>
                     )}
                   </div>

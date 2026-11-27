@@ -3,7 +3,7 @@
  * 寫法同 countryStore（useSyncExternalStore，無外部依賴）。
  */
 import { useSyncExternalStore } from "react";
-import type { RankScope, TerritoryRes } from "./territoryAttributes";
+import type { RankScope, TerritoryMode, TerritoryRes } from "./territoryAttributes";
 
 export interface TerritoryState {
   /** 面板開著＝地圖鋪格子；關面板即移除 */
@@ -20,11 +20,15 @@ export interface TerritoryState {
   rankScope: RankScope;
   /** 目前畫面縮放對應的解析度（圖例斷點跟著換） */
   res: TerritoryRes;
+  /** 面板模式：格子／鄉鎮／村里（預設格子） */
+  mode: TerritoryMode;
+  /** 村里模式但縮放太遠（村里界 z6 起才有）：面板提示「放大看村里」 */
+  villageTooFar: boolean;
 }
 
 const DEFAULT_OPACITY = 0.7;
 
-let state: TerritoryState = { open: false, activeKey: null, opacity: DEFAULT_OPACITY, selected: null, selectedLngLat: null, rankScope: "nation", res: 7 };
+let state: TerritoryState = { open: false, activeKey: null, opacity: DEFAULT_OPACITY, selected: null, selectedLngLat: null, rankScope: "nation", res: 5, mode: "grid", villageTooFar: false };
 const listeners = new Set<() => void>();
 
 function set(patch: Partial<TerritoryState>): void {
@@ -52,6 +56,9 @@ export const territoryStore = {
     set({ selected, selectedLngLat: selected ? (lngLat ?? state.selectedLngLat) : null });
   },
   setRes(res: TerritoryRes): void { set({ res }); },
+  /** 換模式：清掉選取（格子、鄉鎮、村里是不同的卡） */
+  setMode(mode: TerritoryMode): void { set({ mode, selected: null, selectedLngLat: null, villageTooFar: false }); },
+  setVillageTooFar(villageTooFar: boolean): void { set({ villageTooFar }); },
 };
 
 export function useTerritory(): TerritoryState {
