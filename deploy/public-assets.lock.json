@@ -3887,8 +3887,8 @@
   },
   {
    "path": "public/geo/h3_territory/tw_h3_admin_20261127b.pmtiles",
-   "bytes": 15027442,
-   "sha256": "10556cbb0a1be761cc61aa0802b9fff9eff090b5010944ab4633439ea7c84d7d",
+   "bytes": 20076846,
+   "sha256": "856b35e9bea07ee40f2f0362e7f7a078155ce575d67c5e78b06d568f0982584b",
    "delivery": "r2",
    "s3_key": "deploy-assets/geo/h3_territory/tw_h3_admin_20261127b.pmtiles"
   },
@@ -3901,8 +3901,8 @@
   },
   {
    "path": "public/geo/h3_territory/tw_h3_grid_20261127b.pmtiles",
-   "bytes": 31315259,
-   "sha256": "f9a619e5a2d58c0583e66bdfc9bd3b45594420123097a7d9e35e4fb1c5ca1287",
+   "bytes": 31315130,
+   "sha256": "2a63454edaddcef6f1292b2a1d2617f1ed2ec72cd136fd87625743ef52535b94",
    "delivery": "r2",
    "s3_key": "deploy-assets/geo/h3_territory/tw_h3_grid_20261127b.pmtiles"
   },
