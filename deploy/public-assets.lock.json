@@ -3879,11 +3879,32 @@
    "s3_key": "deploy-assets/geo/h3_territory/attributes_20261127.json"
   },
   {
+   "path": "public/geo/h3_territory/attributes_20261127b.json",
+   "bytes": 115183,
+   "sha256": "2ab91b125aaecb34c126e0bcea7a5999d5c35168349279cade75556383d8a8fe",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/h3_territory/attributes_20261127b.json"
+  },
+  {
+   "path": "public/geo/h3_territory/tw_h3_admin_20261127b.pmtiles",
+   "bytes": 15027442,
+   "sha256": "10556cbb0a1be761cc61aa0802b9fff9eff090b5010944ab4633439ea7c84d7d",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/h3_territory/tw_h3_admin_20261127b.pmtiles"
+  },
+  {
    "path": "public/geo/h3_territory/tw_h3_grid_20261127.pmtiles",
    "bytes": 54984507,
    "sha256": "e12e1fa0886e35a99257d1875482324ff5470203fe629bbfca746dc28dd7d8ab",
    "delivery": "r2",
    "s3_key": "deploy-assets/geo/h3_territory/tw_h3_grid_20261127.pmtiles"
+  },
+  {
+   "path": "public/geo/h3_territory/tw_h3_grid_20261127b.pmtiles",
+   "bytes": 31315259,
+   "sha256": "f9a619e5a2d58c0583e66bdfc9bd3b45594420123097a7d9e35e4fb1c5ca1287",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/h3_territory/tw_h3_grid_20261127b.pmtiles"
   },
   {
    "path": "public/geo/historical_water_1944_taipei.geojson",
