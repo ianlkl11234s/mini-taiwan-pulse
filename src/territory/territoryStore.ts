@@ -3,7 +3,7 @@
  * 寫法同 countryStore（useSyncExternalStore，無外部依賴）。
  */
 import { useSyncExternalStore } from "react";
-import { scopeAvailable, type RankScope, type TerritoryMode, type TerritoryRes } from "./territoryAttributes";
+import { scopeAvailable, type IndustryView, type RankScope, type TerritoryMode, type TerritoryRes } from "./territoryAttributes";
 
 export interface TerritoryState {
   /** 面板開著＝地圖鋪格子；關面板即移除 */
@@ -18,6 +18,8 @@ export interface TerritoryState {
   selectedLngLat: [number, number] | null;
   /** 四個標籤分數的排名方式：全台（score_*）、縣市內（score_*_cty）、同類型（score_*_typ，只有鄉鎮、村里） */
   rankScope: RankScope;
+  /** 產業組成的地圖看法：特產（預設，站主 2026-11-28）或最多的一類 */
+  industryView: IndustryView;
   /** 面板選中的大類（地形、資源…）：決定下段細項清單與卡片的細項區 */
   group: string;
   /** 目前畫面縮放對應的解析度（圖例斷點跟著換） */
@@ -30,7 +32,7 @@ export interface TerritoryState {
 
 const DEFAULT_OPACITY = 0.7;
 
-let state: TerritoryState = { open: false, activeKey: null, opacity: DEFAULT_OPACITY, selected: null, selectedLngLat: null, rankScope: "nation", group: "應變", res: 5, mode: "grid", villageTooFar: false };
+let state: TerritoryState = { open: false, activeKey: null, opacity: DEFAULT_OPACITY, selected: null, selectedLngLat: null, rankScope: "nation", industryView: "spec", group: "應變", res: 5, mode: "grid", villageTooFar: false };
 const listeners = new Set<() => void>();
 
 function set(patch: Partial<TerritoryState>): void {
@@ -55,6 +57,7 @@ export const territoryStore = {
   /** 換大類：細項清單跟著換；activeKey 給該類的代表項（強度型分數優先），null＝只換清單不改上色 */
   setGroup(group: string, activeKey?: string | null): void { set(activeKey === undefined ? { group } : { group, activeKey }); },
   setOpacity(opacity: number): void { set({ opacity }); },
+  setIndustryView(industryView: IndustryView): void { set({ industryView }); },
   /** lngLat 省略＝沿用原本點擊位置（換解析度選回時用）；selected 為 null 時一併清掉 */
   select(selected: Record<string, unknown> | null, lngLat?: [number, number]): void {
     set({ selected, selectedLngLat: selected ? (lngLat ?? state.selectedLngLat) : null });

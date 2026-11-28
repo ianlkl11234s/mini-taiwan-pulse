@@ -1,20 +1,21 @@
 /**
  * 領土格屬性性質（強度型／組成型／原始量）、大類、三種等級狀態與組成型上色的契約測試。
- * attributes.json 在 gitignored 的 public/ 底下，這裡用 20261128 版的 key／kind／group 清單當 fixture（資料換版時一起更新）。
+ * attributes.json 在 gitignored 的 public/ 底下，這裡用 20261128b 版的 key／kind／group 清單當 fixture（資料換版時一起更新）。
  */
 import { describe, expect, it } from "vitest";
 import {
-  ATTR_NATURE, buildColorScale, dominantResource, fillColorExpr, gradeStateOf, groupItems, groupsWithData, isListed, natureOf, noneExpr, noneFill,
+  ATTR_NATURE, buildColorScale, industryViewAttr, dominantResource, fillColorExpr, gradeStateOf, groupItems, groupsWithData, isListed, natureOf, noneExpr, noneFill,
   normaliseCategories, presentExpr, RESOURCE_COMPOSITION_KEY, uncoveredFilter, withCompositionAttrs, gridBase,
   type AttrKind, type TerritoryAttribute,
 } from "../territoryAttributes";
 
-// [key, kind, group]（attributes_20261128.json）
-const KEYS_20261128: [string, AttrKind, string][] = [
+// [key, kind, group]（attributes_20261128b.json）
+const KEYS_20261128B: [string, AttrKind, string][] = [
   ["station_count", "count", "交通"], ["rail_len_m", "length", "交通"], ["forest_ratio", "ratio", "資源"], ["farm_ratio", "ratio", "資源"],
   ["lake_ratio", "ratio", "資源"], ["company_count", "count", "產業"],
   ...("ABCDEFGHIJKLMNOPQRS".split("").map((c) => [`biz_div_${c}`, "count", "產業"]) as [string, AttrKind, string][]),
-  ["biz_top_div", "category", "產業"], ["sale_unit_price_median", "median", "地價"], ["sale_count", "count", "地價"],
+  ["biz_top_div", "category", "產業"], ["spec_div", "category", "產業"], ["spec_lq", "ratio", "產業"], ["spec_n", "count", "產業"],
+  ["sale_unit_price_median", "median", "地價"], ["sale_count", "count", "地價"],
   ["school_count", "count", "生活機能"], ["medical_count", "count", "生活機能"], ["cvs_count", "count", "生活機能"],
   ["fire_dist_m", "distance", "應變"], ["police_dist_m", "distance", "應變"], ["ghsl_pop_2020", "count", "人口"],
   ["elev_mean_m", "mean", "地形"], ["slope_mean_deg", "mean", "地形"], ["vil_pop_density", "village_value", "人口"],
@@ -29,28 +30,31 @@ const KEYS_20261128: [string, AttrKind, string][] = [
       [`score_${s}_grade`, "category", g], [`score_${s}_cty_grade`, "category", g], [`score_${s}_typ_grade`, "category", g],
     ] as [string, AttrKind, string][];
   })),
-  ["unit_type", "category", "人口"], ["reg_pop", "count", "人口"],
+  ["unit_type", "category", "人口"], ["unit_type_src", "category", "人口"], ["reg_pop", "count", "人口"],
 ];
-const LIST: TerritoryAttribute[] = KEYS_20261128.map(([key, kind, group]) => ({ key, kind, group, label: key, tag: group }));
+const LIST: TerritoryAttribute[] = KEYS_20261128B.map(([key, kind, group]) => ({ key, kind, group, label: key, tag: group }));
 const names = { resource: "土地組成", forest: "森林", farm: "農地", lake: "水域" };
 
 describe("屬性性質：每個列在面板上的屬性都明確登記", () => {
-  it("20261128 版的每個列出屬性都在 ATTR_NATURE（不靠預設規則猜）", () => {
+  it("20261128b 版的每個列出屬性都在 ATTR_NATURE（不靠預設規則猜）", () => {
     const listed = LIST.filter(isListed).map((a) => a.key);
     expect(listed.filter((k) => !(k in ATTR_NATURE))).toEqual([]);
     expect(listed).not.toContain("score_response_cty");
     expect(listed).not.toContain("score_wealth_typ_grade");
     expect(listed).not.toContain("sale_median_src_res");
+    expect(listed).not.toContain("unit_type_src");
   });
   it("強度型只有四個分數標籤；組成型是產業大類、森林農地水域、單位類型；其餘原始量", () => {
     const by = (n: string) => LIST.filter(isListed).filter((a) => natureOf(a) === n).map((a) => a.key).sort();
     expect(by("strength")).toEqual(["score_convenience", "score_prosperity", "score_response", "score_wealth"]);
     expect(by("composition")).toEqual([
-      ...("ABCDEFGHIJKLMNOPQRS".split("").map((c) => `biz_div_${c}`)), "biz_top_div", "farm_ratio", "forest_ratio", "lake_ratio", "unit_type",
+      ...("ABCDEFGHIJKLMNOPQRS".split("").map((c) => `biz_div_${c}`)), "biz_top_div", "farm_ratio", "forest_ratio", "lake_ratio", "spec_div", "unit_type",
     ].sort());
     expect(by("raw")).toContain("elev_mean_m");
     expect(by("raw")).toContain("conv_access");
     expect(by("raw")).toContain("vil_elderly_ratio");
+    expect(by("raw")).toContain("spec_lq");
+    expect(by("raw")).toContain("spec_n");
     expect(natureOf({ key: RESOURCE_COMPOSITION_KEY, kind: "category" })).toBe("composition");
     expect(natureOf({ key: "score_wealth_typ", kind: "score" })).toBe("strength");
   });
@@ -64,7 +68,8 @@ describe("大類", () => {
   it("細項清單：強度型在前、組成代表項其次、原始量最後；組成細項掛在代表項底下", () => {
     const list = withCompositionAttrs(LIST, names);
     const ind = groupItems(list, "產業");
-    expect(ind.main.map((a) => a.key)).toEqual(["score_prosperity", "biz_top_div", "company_count", "prosper_access"]);
+    // 特產（spec_div）是產業組成的另一種看法，不另列
+    expect(ind.main.map((a) => a.key)).toEqual(["score_prosperity", "biz_top_div", "company_count", "spec_lq", "spec_n", "prosper_access"]);
     expect(ind.parts.get("biz_top_div")).toHaveLength(19);
     const res = groupItems(list, "資源");
     expect(res.main.map((a) => a.key)).toEqual([RESOURCE_COMPOSITION_KEY]);
@@ -120,5 +125,34 @@ describe("類別色的排序依級別", () => {
     expect(normaliseCategories(cats, "town").map((c) => c.value)).toEqual(["A", "B"]);
     expect(normaliseCategories(cats, "grid").map((c) => c.value)).toEqual(["B", "A"]);
     expect(normaliseCategories(cats, "town")[0]!.label).toBe("甲");
+  });
+});
+
+describe("產業組成兩種看法：特產（預設）／最多的一類", () => {
+  it("選中產業組成時，特產看法改用 spec_div 上色；其他屬性、或沒有 spec_div 的舊資料維持原欄", () => {
+    expect(industryViewAttr(LIST, "biz_top_div", "spec")).toBe("spec_div");
+    expect(industryViewAttr(LIST, "biz_top_div", "top")).toBe("biz_top_div");
+    expect(industryViewAttr(LIST, "company_count", "spec")).toBe("company_count");
+    expect(industryViewAttr(LIST.filter((a) => a.key !== "spec_div"), "biz_top_div", "spec")).toBe("biz_top_div");
+    expect(industryViewAttr(LIST, null, "spec")).toBeNull();
+  });
+  it("沒有特產（spec_div null）且公司數有值＝「沒有」實心灰，不畫成某一類；公司數也缺＝未涵蓋", () => {
+    const a: TerritoryAttribute = { key: "spec_div", label: "特產", tag: "產業", kind: "category" };
+    expect(noneExpr(a)).toEqual(["all", ["!", ["has", "spec_div"]], ["has", "company_count"]]);
+    expect(uncoveredFilter(a)).toEqual(["all", ["!", ["has", "spec_div"]], ["!", ["all", ["!", ["has", "spec_div"]], ["has", "company_count"]]]]);
+  });
+  it("兩種看法同一套類別色：同一大類顏色相同（依兩欄計數相加排序）", () => {
+    const cats = (rows: [string, number][]) => rows.map(([value, town]) => ({ value, label: `${value}：類${value}`, count: { town } }));
+    const list = withCompositionAttrs([
+      { key: "forest_ratio", label: "森林", tag: "土地", group: "資源", kind: "ratio" },
+      { key: "biz_top_div", label: "最大", tag: "產業", group: "產業", kind: "category", categories: cats([["G", 300], ["C", 50], ["D", 0]]) },
+      { key: "spec_div", label: "特產", tag: "產業", group: "產業", kind: "category", categories: cats([["G", 10], ["C", 60], ["D", 40]]) },
+    ], names);
+    const top = buildColorScale(list.find((a) => a.key === "biz_top_div")!, true, "town");
+    const spec = buildColorScale(list.find((a) => a.key === "spec_div")!, true, "town");
+    if (top.type !== "categories" || spec.type !== "categories") throw new Error("categories expected");
+    expect(top.entries.map((e) => [e.value, e.color])).toEqual(spec.entries.map((e) => [e.value, e.color]));
+    expect(top.entries.map((e) => e.value)).toEqual(["G", "C", "D"]);
+    expect(spec.entries[0]!.label).toBe("類G");
   });
 });

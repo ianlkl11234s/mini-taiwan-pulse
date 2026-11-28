@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
-import { loadTerritoryAttributes, resolveActiveAttr, withCompositionAttrs, RESOURCE_COMPOSITION_KEY, type TerritoryAttributesFile } from "./territoryAttributes";
+import {
+  industryViewAttr, loadTerritoryAttributes, resolveActiveAttr, withCompositionAttrs, INDUSTRY_SPEC_KEY, INDUSTRY_TOP_KEY, RESOURCE_COMPOSITION_KEY,
+  type TerritoryAttributesFile,
+} from "./territoryAttributes";
 import { useTerritory } from "./territoryStore";
 import { useTerritoryText, type TerritoryText } from "./territoryText";
 
@@ -31,7 +34,7 @@ export function useTerritoryAttributes(enabled: boolean): TerritoryAttributesSta
  */
 export function useTerritoryModel(enabled: boolean) {
   const attrs = useTerritoryAttributes(enabled);
-  const { activeKey, rankScope } = useTerritory();
+  const { activeKey, rankScope, industryView } = useTerritory();
   const T = useTerritoryText();
   const list = useMemo(
     () => (attrs.status === "ready"
@@ -39,15 +42,19 @@ export function useTerritoryModel(enabled: boolean) {
       : []),
     [attrs, T],
   );
-  const active = useMemo(
-    () => resolveActiveAttr(list, activeKey, rankScope, T.scopeSuffix, activeKey ? compositionLabel(T, activeKey) ?? T.scoreLabelOf(activeKey) ?? undefined : undefined),
-    [list, activeKey, rankScope, T],
-  );
+  // 產業組成列：依切換換成特產（spec_div）或最多的一類（biz_top_div）上色；面板的選中狀態仍看 activeKey
+  const paintKey = industryViewAttr(list, activeKey, industryView);
+  const active = useMemo(() => {
+    const label = !paintKey ? undefined
+      : paintKey === INDUSTRY_SPEC_KEY || paintKey === INDUSTRY_TOP_KEY ? `${T.compIndustry}・${T.industryView(paintKey === INDUSTRY_SPEC_KEY ? "spec" : "top")}`
+      : compositionLabel(T, paintKey) ?? T.scoreLabelOf(paintKey) ?? undefined;
+    return resolveActiveAttr(list, paintKey, rankScope, T.scopeSuffix, label);
+  }, [list, paintKey, rankScope, T]);
   const groups = attrs.status === "ready" ? attrs.data.groups : undefined;
   return { attrs, list, active, groups };
 }
 
 /** 組成型代表項的介面名（產業組成、土地組成、單位類型） */
 export function compositionLabel(T: TerritoryText, key: string): string | null {
-  return key === "biz_top_div" ? T.compIndustry : key === RESOURCE_COMPOSITION_KEY ? T.compResource : key === "unit_type" ? T.compUnitType : null;
+  return key === INDUSTRY_TOP_KEY ? T.compIndustry : key === RESOURCE_COMPOSITION_KEY ? T.compResource : key === "unit_type" ? T.compUnitType : null;
 }

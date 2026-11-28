@@ -38,6 +38,13 @@ describe("領土格模式切換 store", () => {
     expect(territoryStore.getSnapshot().rankScope).toBe("nation");
   });
 
+  it("產業組成預設看特產，可切到最多的一類", () => {
+    expect(territoryStore.getSnapshot().industryView).toBe("spec");
+    territoryStore.setIndustryView("top");
+    expect(territoryStore.getSnapshot().industryView).toBe("top");
+    territoryStore.setIndustryView("spec");
+  });
+
   it("換大類可同時換上色的屬性", () => {
     territoryStore.setGroup("產業", "score_prosperity");
     expect(territoryStore.getSnapshot()).toMatchObject({ group: "產業", activeKey: "score_prosperity" });
