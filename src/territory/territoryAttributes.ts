@@ -241,7 +241,8 @@ function sharedIndustryPalette(list: readonly TerritoryAttribute[]): TerritoryAt
     }
     merged.set(value, cur);
   }
-  const palette = [...merged.values()];
+  // 計數加總所有級別：配色排序與級別無關，同一大類在格子、鄉鎮、村里都是同一色
+  const palette = [...merged.values()].map((c) => ({ value: c.value, label: c.label, count: Object.values(c.count).reduce((n, x) => n + x, 0) }));
   return list.map((a) => (a === top || a === spec ? { ...a, palette_categories: palette } : a));
 }
 
@@ -517,7 +518,7 @@ export function buildColorScale(attr: TerritoryAttribute, isDark: boolean, level
   const breaksByRes: Partial<Record<TerritoryLevel, number[]>> = {};
   const zeroSplitRes: TerritoryLevel[] = [];
   for (const res of ALL_LEVELS) {
-    if (attr.kind === "ratio") breaksByRes[res] = LINEAR_5(0, 1);
+    if (isFraction(attr) && attr.kind === "ratio") breaksByRes[res] = LINEAR_5(0, 1);
     else if (attr.kind === "score") breaksByRes[res] = LINEAR_5(0, 100);
     else {
       const stats = attr.stats?.[String(res)];
@@ -659,6 +660,8 @@ export function displayUnit(attr: TerritoryAttribute): string {
 
 /** 0–1 的比例（kind ratio，或村里值單位寫 0–1）以百分比顯示 */
 export function isFraction(attr: TerritoryAttribute): boolean {
+  // 倍數（例：特產區位商數，unit「倍（對全台）」）也是 ratio，但不是 0–1 的占比：照原數字＋倍，依分位數切
+  if (attr.kind === "ratio" && /^倍/.test(attr.unit ?? "")) return false;
   return attr.kind === "ratio" || attr.unit === "0–1";
 }
 

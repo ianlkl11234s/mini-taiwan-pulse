@@ -88,7 +88,7 @@ function TerritoryLegend({ attr, isDark, level }: { attr: TerritoryAttribute; is
   } else {
     const breaks = scale.breaksByRes[level];
     const stats = attr.stats?.[String(level)];
-    const linear = attr.kind === "ratio";
+    const linear = attr.kind === "ratio" && fraction;
     if (!linear && !stats) {
       body = <LegendNote>{T.legendNoStatsAtRes}</LegendNote>;
     } else if (!breaks || breaks.length === 0) {

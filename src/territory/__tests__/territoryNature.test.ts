@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from "vitest";
 import {
-  ATTR_NATURE, buildColorScale, industryViewAttr, dominantResource, fillColorExpr, gradeStateOf, groupItems, groupsWithData, isListed, natureOf, noneExpr, noneFill,
+  ATTR_NATURE, buildColorScale, formatAttrValue, industryViewAttr, isFraction, dominantResource, fillColorExpr, gradeStateOf, groupItems, groupsWithData, isListed, natureOf, noneExpr, noneFill,
   normaliseCategories, presentExpr, RESOURCE_COMPOSITION_KEY, uncoveredFilter, withCompositionAttrs, gridBase,
   type AttrKind, type TerritoryAttribute,
 } from "../territoryAttributes";
@@ -154,5 +154,18 @@ describe("產業組成兩種看法：特產（預設）／最多的一類", () =
     expect(top.entries.map((e) => [e.value, e.color])).toEqual(spec.entries.map((e) => [e.value, e.color]));
     expect(top.entries.map((e) => e.value)).toEqual(["G", "C", "D"]);
     expect(spec.entries[0]!.label).toBe("類G");
+  });
+});
+
+describe("特產倍數（spec_lq）不是 0–1 占比", () => {
+  it("unit 倍的 ratio：不換成百分比、依分位數切而不是 0–1 等距", () => {
+    const lq: TerritoryAttribute = { key: "spec_lq", label: "特產的區位商數", tag: "產業", kind: "ratio", unit: "倍（對全台）",
+      stats: { town: { min: 1.01, max: 30, p20: 1.5, p40: 2, p60: 3, p80: 5 } } };
+    expect(isFraction(lq)).toBe(false);
+    expect(formatAttrValue(lq, 2.56, (n, o) => n.toFixed(o?.maximumFractionDigits ?? 0))).toBe("2.56 倍");
+    const s = buildColorScale(lq, true, "town");
+    if (s.type !== "steps") throw new Error("steps expected");
+    expect(s.breaksByRes.town).toEqual([1.5, 2, 3, 5]);
+    expect(isFraction({ ...lq, unit: "" })).toBe(true);
   });
 });
