@@ -13,10 +13,10 @@ import { categoricalColor, categoricalNeutral } from "../map/mapStyleScale";
 import { TERRITORY_LOADING_LABEL } from "./territoryText";
 
 // 一對資產一起換版（S3／R2 只寫不覆蓋）：資料重產時兩個檔名的日期一起改
-export const TERRITORY_ATTRIBUTES_URL = "./geo/h3_territory/attributes_20261128.json";
-export const TERRITORY_PMTILES_URL = "./geo/h3_territory/tw_h3_grid_20261128.pmtiles";
+export const TERRITORY_ATTRIBUTES_URL = "./geo/h3_territory/attributes_20261128b.json";
+export const TERRITORY_PMTILES_URL = "./geo/h3_territory/tw_h3_grid_20261128b.pmtiles";
 /** 鄉鎮／村里界面（圖層 town、village），和格子 PMTiles 同版一起換 */
-export const TERRITORY_ADMIN_PMTILES_URL = "./geo/h3_territory/tw_h3_admin_20261128.pmtiles";
+export const TERRITORY_ADMIN_PMTILES_URL = "./geo/h3_territory/tw_h3_admin_20261128b.pmtiles";
 export const TERRITORY_SOURCE_LAYER = "cells";
 export const TERRITORY_RESOLUTIONS = [5, 6, 7, 8, 9] as const;
 export type TerritoryRes = (typeof TERRITORY_RESOLUTIONS)[number];
@@ -74,6 +74,8 @@ export interface TerritoryAttribute {
   stats?: Partial<Record<string, AttrStats>>;
   /** 形狀契約未定：接受字串陣列或 { value|key, label?, count? } 物件陣列 */
   categories?: unknown;
+  /** 前端補的：配色排序用的類別計數（產業兩種地圖共用一套顏色時，合併兩欄計數；沒有就用 categories） */
+  palette_categories?: unknown;
   grades?: AttrGrades;
 }
 
@@ -132,6 +134,7 @@ export const ATTR_NATURE: Readonly<Record<string, AttrNature>> = {
   farm_ratio: "composition",
   lake_ratio: "composition",
   biz_top_div: "composition",
+  spec_div: "composition",
   unit_type: "composition",
   ...Object.fromEntries(BIZ_DIV_KEYS.map((k) => [k, "composition" as const])),
   station_count: "raw",
@@ -154,10 +157,12 @@ export const ATTR_NATURE: Readonly<Record<string, AttrNature>> = {
   slope_mean_deg: "raw",
   conv_access: "raw",
   prosper_access: "raw",
+  spec_lq: "raw",
+  spec_n: "raw",
 };
 
 /** 不是屬性、是其他欄位的說明（例：房價中位數取自哪個解析度），面板與卡片不列 */
-export const META_KEYS: ReadonlySet<string> = new Set(["sale_median_src_res"]);
+export const META_KEYS: ReadonlySet<string> = new Set(["sale_median_src_res", "unit_type_src"]);
 /** 面板／卡片列不列：排名變體（_cty、_typ）、等級欄（_grade）與說明欄由主屬性代表 */
 export const isListed = (a: { key: string }): boolean => !META_KEYS.has(a.key) && !/(_cty|_typ|_grade)$/.test(a.key);
 
@@ -182,6 +187,20 @@ export const compositionOfPart = (key: string) => COMPOSITIONS.find((c) => c.par
 const INDUSTRY_COUNT_KEY = "company_count";
 
 /**
+ * 產業組成的地圖有兩種上色（站主 2026-11-28：兩種都做來比，預設特產）：
+ *   spec＝特產（spec_div：≥5 家且 LQ>1 的最高者；null＝沒有特產）、top＝最多的一類（biz_top_div）。
+ * 面板上仍是「產業組成」一列（代表項 biz_top_div），底下切換；spec_div 本身不另列。
+ */
+export type IndustryView = "spec" | "top";
+export const INDUSTRY_VIEWS: readonly IndustryView[] = ["spec", "top"];
+export const INDUSTRY_TOP_KEY = "biz_top_div";
+export const INDUSTRY_SPEC_KEY = "spec_div";
+/** 特產的倍數與家數：卡片併成一句「特產：…」，不再各列一行 */
+export const SPEC_DETAIL_KEYS: readonly string[] = ["spec_lq", "spec_n"];
+/** 面板主清單不列的組成「另一種看法」（由代表項底下的切換決定） */
+const COMPOSITION_ALT_VIEWS: ReadonlySet<string> = new Set([INDUSTRY_SPEC_KEY]);
+
+/**
  * 補上虛擬的資源組成屬性（沿用森林面積比的級別、涵蓋、來源）。
  * names：顯示名與三類名稱（介面語系，由呼叫端給）。
  */
@@ -189,16 +208,41 @@ export function withCompositionAttrs(
   list: readonly TerritoryAttribute[],
   names: { resource: string; forest: string; farm: string; lake: string },
 ): TerritoryAttribute[] {
-  const forest = list.find((a) => a.key === "forest_ratio");
-  if (!forest || list.some((a) => a.key === RESOURCE_COMPOSITION_KEY)) return [...list];
+  const withPalette = sharedIndustryPalette(list);
+  const forest = withPalette.find((a) => a.key === "forest_ratio");
+  if (!forest || withPalette.some((a) => a.key === RESOURCE_COMPOSITION_KEY)) return withPalette;
   const resource: TerritoryAttribute = {
     key: RESOURCE_COMPOSITION_KEY, label: names.resource, tag: forest.tag, group: groupOf(forest), kind: "category",
     levels: forest.levels, min_res: forest.min_res, coverage: forest.coverage,
     categories: [{ value: "forest_ratio", label: names.forest }, { value: "farm_ratio", label: names.farm }, { value: "lake_ratio", label: names.lake }],
   };
-  const out = [...list];
+  const out = [...withPalette];
   out.splice(out.indexOf(forest), 0, resource);
   return out;
+}
+
+/**
+ * 產業兩種地圖（最多的一類／特產）用同一套類別色：配色排序改用兩欄計數相加（各級別分開加），
+ * 同一大類在兩張圖、圖例、卡片比例條上都是同一個顏色。類別色盤只有 8 色（mapStyleScale C-5），排不進前 8 的歸「其他」。
+ */
+function sharedIndustryPalette(list: readonly TerritoryAttribute[]): TerritoryAttribute[] {
+  const top = list.find((a) => a.key === INDUSTRY_TOP_KEY);
+  const spec = list.find((a) => a.key === INDUSTRY_SPEC_KEY);
+  if (!top || !spec || !Array.isArray(top.categories) || !Array.isArray(spec.categories)) return [...list];
+  const merged = new Map<string, { value: string; label: unknown; count: Record<string, number> }>();
+  for (const raw of [...(top.categories as unknown[]), ...(spec.categories as unknown[])]) {
+    if (!raw || typeof raw !== "object") continue;
+    const o = raw as { value?: unknown; label?: unknown; count?: unknown };
+    if (o.value === undefined || o.value === null) continue;
+    const value = String(o.value);
+    const cur = merged.get(value) ?? { value, label: o.label ?? value, count: {} };
+    if (o.count && typeof o.count === "object") {
+      for (const [k, n] of Object.entries(o.count as Record<string, unknown>)) cur.count[k] = (cur.count[k] ?? 0) + (Number(n) || 0);
+    }
+    merged.set(value, cur);
+  }
+  const palette = [...merged.values()];
+  return list.map((a) => (a === top || a === spec ? { ...a, palette_categories: palette } : a));
 }
 
 // ── 色系 ──────────────────────────────────────────────────────────
@@ -281,6 +325,12 @@ export function resolveActiveAttr(
   const variant = list.find((a) => a.key === field);
   const suffix = typeof scopeSuffix === "function" ? scopeSuffix(scope) : scopeSuffix;
   return { ...(variant ?? base), key: field, label: `${base.label}${suffix}`, grades: variant?.grades ?? base.grades };
+}
+
+/** 產業組成列被選中時，地圖實際上色的欄位：特產看法且有 spec_div 才換，否則維持最多的一類 */
+export function industryViewAttr(list: readonly TerritoryAttribute[], activeKey: string | null, view: IndustryView): string | null {
+  if (activeKey !== INDUSTRY_TOP_KEY || view !== "spec") return activeKey;
+  return list.some((a) => a.key === INDUSTRY_SPEC_KEY) ? INDUSTRY_SPEC_KEY : activeKey;
 }
 
 const GROUP_SCHEME: Record<string, SchemeId> = {
@@ -452,7 +502,10 @@ const MAX_CATEGORY_COLORS = 8;
 
 export function buildColorScale(attr: TerritoryAttribute, isDark: boolean, level: CategoryLevel = "grid"): ColorScale {
   if (attr.kind === "category") {
-    const cats = normaliseCategories(attr.categories, level).filter((c, _, all) => all.every((x) => x.count === 0) || c.count > 0).slice(0, MAX_CATEGORY_COLORS);
+    const labels = new Map(normaliseCategories(attr.categories, level).map((c) => [c.value, c.label] as const));
+    const cats = normaliseCategories(attr.palette_categories ?? attr.categories, level)
+      .filter((c, _, all) => all.every((x) => x.count === 0) || c.count > 0).slice(0, MAX_CATEGORY_COLORS)
+      .map((c) => ({ ...c, label: labels.get(c.value) ?? c.label }));
     return {
       type: "categories",
       entries: cats.map((c, i) => ({ value: c.value, label: c.label, color: categoricalColor(i, isDark) })),
@@ -524,7 +577,8 @@ export function presentExpr(attr: TerritoryAttribute): Expr {
 /** 「沒有」條件（原始值確實是 0，畫實心灰）：分數看等級欄 none、產業組成看公司數有值、資源組成三類皆 0；其他屬性的 0 本身就是有值 */
 export function noneExpr(attr: TerritoryAttribute): Expr | null {
   if (natureOf(attr) === "strength") return ["==", ["get", gradeFieldFor(attr.key)], "none"];
-  if (attr.key === "biz_top_div") return ["all", ["!", ["has", attr.key]], ["has", INDUSTRY_COUNT_KEY]];
+  // 產業組成兩種看法：公司數有值（含 0）但沒有最大類／沒有特產＝「沒有」，畫實心灰；公司數也缺＝未涵蓋
+  if (attr.key === INDUSTRY_TOP_KEY || attr.key === INDUSTRY_SPEC_KEY) return ["all", ["!", ["has", attr.key]], ["has", INDUSTRY_COUNT_KEY]];
   if (attr.key === RESOURCE_COMPOSITION_KEY) return ["all", ["has", RESOURCE_PARTS[0]], ["==", dominantResourceExpr(), RESOURCE_NONE]];
   return null;
 }
@@ -691,7 +745,7 @@ const NATURE_RANK: Record<AttrNature, number> = { strength: 0, composition: 1, r
  * 組成細項（產業 19 大類家數、森林／農地／水域面積比）不在主清單，掛在代表項底下（parts）。
  */
 export function groupItems(list: readonly TerritoryAttribute[], group: string): { main: TerritoryAttribute[]; parts: Map<string, TerritoryAttribute[]> } {
-  const inGroup = list.filter((a) => isListed(a) && groupOf(a) === group);
+  const inGroup = list.filter((a) => isListed(a) && groupOf(a) === group && !COMPOSITION_ALT_VIEWS.has(a.key));
   const parts = new Map<string, TerritoryAttribute[]>();
   const main: TerritoryAttribute[] = [];
   for (const a of inGroup) {
