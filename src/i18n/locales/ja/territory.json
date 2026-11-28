@@ -103,8 +103,18 @@
   "territory.unitType.town": "町",
   "territory.unitType.rural": "農村",
   "territory.unitType.mountain": "山地",
-  "territory.unitTypeNote": "人口密度と平均標高で分類",
+  "territory.unitTypeNote": "人口密度と、人が住む場所の平均標高で分類",
   "territory.fromNeighbourAt": "周辺の値（{label}）",
   "territory.radarLabel": "4 つのスコアのレーダーチャート",
-  "territory.bizShare": "{count} 社 · {pct}"
+  "territory.bizShare": "{count} 社 · {pct}",
+  "territory.industryView.spec": "特産",
+  "territory.industryView.top": "最多の業種",
+  "territory.industryViewLabel": "地図の表示",
+  "territory.legendNoneSpec": "特産なし",
+  "territory.legendSpecClass": "色＝特産：地元に 5 社以上あり全国平均より比率が高い業種のうち、倍率が最も高いもの",
+  "territory.specLabel": "特産",
+  "territory.specLine": "{name}、全国平均の {lq} 倍（{n} 社）",
+  "territory.specNote": "条件：地元に 5 社以上、比率が全国平均より高い。会社登記 1 件を 1 社と数え、売上ではありません",
+  "territory.specNone": "特産なし（5 社以上かつ全国平均より高い業種がない）",
+  "territory.unitTypeArea": "人口データがないため、区域全体の平均標高で判定"
 }

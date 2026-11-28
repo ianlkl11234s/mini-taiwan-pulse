@@ -103,8 +103,18 @@
   "territory.unitType.town": "Town",
   "territory.unitType.rural": "Rural",
   "territory.unitType.mountain": "Mountain",
-  "territory.unitTypeNote": "Typed by population density and mean elevation",
+  "territory.unitTypeNote": "Classified by population density and the average elevation of where people live",
   "territory.fromNeighbourAt": "From surrounding area ({label})",
   "territory.radarLabel": "Radar chart of four scores",
-  "territory.bizShare": "{count} · {pct}"
+  "territory.bizShare": "{count} · {pct}",
+  "territory.industryView.spec": "Specialty",
+  "territory.industryView.top": "Largest",
+  "territory.industryViewLabel": "Map shows",
+  "territory.legendNoneSpec": "No specialty",
+  "territory.legendSpecClass": "Color = specialty: among sectors with at least 5 companies and a higher share than the national average, the most concentrated one",
+  "territory.specLabel": "Specialty",
+  "territory.specLine": "{name}, {lq}× the national average ({n} companies)",
+  "territory.specNote": "Threshold: at least 5 companies here and a share above the national average; each registered company counts once, not revenue",
+  "territory.specNone": "No specialty (no sector has 5+ companies and a share above the national average)",
+  "territory.unitTypeArea": "No population data; classified by the area's average elevation"
 }

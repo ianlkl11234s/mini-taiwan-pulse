@@ -103,8 +103,18 @@
   "territory.unitType.town": "城鎮",
   "territory.unitType.rural": "鄉村",
   "territory.unitType.mountain": "山地",
-  "territory.unitTypeNote": "依人口密度與平均高程分型",
+  "territory.unitTypeNote": "依人口密度與有人住的地方的平均高度分型",
   "territory.fromNeighbourAt": "取自周邊（{label}）",
   "territory.radarLabel": "四項分數雷達圖",
-  "territory.bizShare": "{count} 家 · {pct}"
+  "territory.bizShare": "{count} 家 · {pct}",
+  "territory.industryView.spec": "特產",
+  "territory.industryView.top": "最多的一類",
+  "territory.industryViewLabel": "地圖看",
+  "territory.legendNoneSpec": "沒有特產",
+  "territory.legendSpecClass": "顏色＝特產：本地至少 5 家、比例高於全台平均的大類中，倍數最高的一類",
+  "territory.specLabel": "特產",
+  "territory.specLine": "{name}，是全台平均的 {lq} 倍（{n} 家）",
+  "territory.specNote": "門檻：本地至少 5 家、比例高於全台平均；公司登記一家算一家，不代表營收",
+  "territory.specNone": "沒有特產（沒有任何一類達 5 家且高於全台平均）",
+  "territory.unitTypeArea": "無人口資料，以全區平均高度判斷"
 }

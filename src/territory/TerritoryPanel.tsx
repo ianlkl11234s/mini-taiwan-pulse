@@ -17,9 +17,9 @@ import { Slider } from "../components/controls/Slider";
 import { COLORS, FONT_CJK, FONT_SIZE, FONT_WEIGHT, LIGHT, SPACING } from "../styles/designTokens";
 import { useTerritoryText } from "./territoryText";
 import {
-  availableAtRes, coverageText, displayUnit, groupItems, groupsWithData, isScoreKey, levelFormula, levelNote, levelOf, natureOf,
+  availableAtRes, coverageText, displayUnit, groupItems, groupsWithData, INDUSTRY_SPEC_KEY, INDUSTRY_TOP_KEY, INDUSTRY_VIEWS, isScoreKey, levelFormula, levelNote, levelOf, natureOf,
   RANK_SCOPES, scopeAvailable, TERRITORY_MODES, unavailableReason,
-  type RankScope, type ScoreKey, type TerritoryAttribute, type TerritoryLevel,
+  type IndustryView, type RankScope, type ScoreKey, type TerritoryAttribute, type TerritoryLevel,
 } from "./territoryAttributes";
 import { territoryStore, useTerritory } from "./territoryStore";
 import { compositionLabel, useTerritoryModel } from "./useTerritoryAttributes";
@@ -32,7 +32,7 @@ const GROUP_ICONS: Record<string, LucideIcon> = {
 
 export function TerritoryPanel({ isDark, onClose }: { isDark: boolean; onClose: () => void }) {
   const rail = useRailTheme();
-  const { activeKey, opacity, res: gridRes, rankScope, mode, villageTooFar, group } = useTerritory();
+  const { activeKey, opacity, res: gridRes, rankScope, mode, villageTooFar, group, industryView } = useTerritory();
   const level: TerritoryLevel = levelOf(mode, gridRes);
   const { attrs, list, groups: fileGroups } = useTerritoryModel(true);
   const T = useTerritoryText();
@@ -100,6 +100,16 @@ export function TerritoryPanel({ isDark, onClose }: { isDark: boolean; onClose: 
                 {items.main.map((a) => (
                   <div key={a.key}>
                     <ItemRow attr={a} label={label(a)} on={activeKey === a.key} level={level} rankScope={rankScope} />
+                    {/* 產業組成選中時：地圖看「特產／最多的一類」（spec §5.8 分段控制；沒有特產欄的舊資料不出現） */}
+                    {a.key === INDUSTRY_TOP_KEY && activeKey === a.key && list.some((x) => x.key === INDUSTRY_SPEC_KEY) && (
+                      <div className="territory-seg" style={{ display: "flex", alignItems: "center", gap: SPACING.sm, padding: "4px 0 2px 22px" }}>
+                        <span style={{ flexShrink: 0, fontSize: FONT_SIZE.sm, color: muted }}>{T.industryViewLabel}</span>
+                        <div style={{ flex: 1, minWidth: 0 }}>
+                          <ControlSegmented label={T.industryViewLabel} value={industryView} onChange={(v) => territoryStore.setIndustryView(v as IndustryView)}
+                            options={INDUSTRY_VIEWS.map((v) => ({ value: v, label: T.industryView(v) }))} />
+                        </div>
+                      </div>
+                    )}
                     {items.parts.get(a.key) && (
                       <PartsList parts={items.parts.get(a.key)!} activeKey={activeKey} level={level} rankScope={rankScope} />
                     )}

@@ -11,7 +11,7 @@ import { FONT_WEIGHT } from "../styles/designTokens";
 import { useLocale } from "../state/localeStore";
 import { useTerritoryText } from "./territoryText";
 import {
-  availableAtRes, buildColorScale, colorsForBreaks, coverageText, displayUnit, gradeThresholds, GRADES, isFraction, levelOf, natureOf,
+  availableAtRes, buildColorScale, colorsForBreaks, coverageText, displayUnit, gradeThresholds, GRADES, INDUSTRY_SPEC_KEY, INDUSTRY_TOP_KEY, isFraction, levelOf, natureOf,
   noneFill, RESOURCE_COMPOSITION_KEY, TERRITORY_RESOLUTIONS, unavailableReason, ZERO_SPLIT_EPS,
   type TerritoryAttribute, type TerritoryLevel,
 } from "./territoryAttributes";
@@ -74,7 +74,7 @@ function TerritoryLegend({ attr, isDark, level }: { attr: TerritoryAttribute; is
     );
   } else if (scale.type === "categories") {
     const label = (value: string, fallback: string) => (attr.key === "unit_type" ? T.unitType(value) ?? fallback : fallback);
-    const noneLabel = attr.key === "biz_top_div" ? T.legendNoneIndustry : attr.key === RESOURCE_COMPOSITION_KEY ? T.legendNoneResource : null;
+    const noneLabel = attr.key === INDUSTRY_TOP_KEY ? T.legendNoneIndustry : attr.key === INDUSTRY_SPEC_KEY ? T.legendNoneSpec : attr.key === RESOURCE_COMPOSITION_KEY ? T.legendNoneResource : null;
     const total = Array.isArray(attr.categories) ? attr.categories.length : 0;
     body = (
       <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
@@ -82,7 +82,7 @@ function TerritoryLegend({ attr, isDark, level }: { attr: TerritoryAttribute; is
         {total > scale.entries.length && <LegendRow swatch={<SwatchSquare color={scale.otherColor} />}>{T.legendOther}</LegendRow>}
         {noneLabel && <LegendRow swatch={<SwatchSquare color={noneFill(isDark)} />}>{noneLabel}</LegendRow>}
         {hatchRow}
-        <LegendNote>{T.legendTopClass}{attr.key === RESOURCE_COMPOSITION_KEY ? `；${T.resourceOverlap}` : attr.key === "unit_type" ? `；${T.unitTypeNote}` : ""}</LegendNote>
+        <LegendNote>{attr.key === INDUSTRY_SPEC_KEY ? T.legendSpecClass : T.legendTopClass}{attr.key === RESOURCE_COMPOSITION_KEY ? `；${T.resourceOverlap}` : attr.key === "unit_type" ? `；${T.unitTypeNote}` : ""}</LegendNote>
       </div>
     );
   } else {

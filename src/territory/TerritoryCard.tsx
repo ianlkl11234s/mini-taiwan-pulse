@@ -13,7 +13,8 @@ import { useLocale } from "../state/localeStore";
 import { SCORE_TAGS, beatCaption, eyebrowText, useTerritoryText, type TerritoryText } from "./territoryText";
 import {
   availableAtRes, borrowedFromRes, buildColorScale, dominantResource, formatAttrValue, gradeColor, gradeStateOf, gradeThresholds, groupItems,
-  groupsWithData, isScoreKey, levelFormula, levelNote, levelOf, natureOf, noneFill, RESOURCE_COMPOSITION_KEY, scoreFieldFor, unavailableReason,
+  groupsWithData, INDUSTRY_SPEC_KEY, isScoreKey, levelFormula, levelNote, levelOf, natureOf, noneFill, RESOURCE_COMPOSITION_KEY, scoreFieldFor, SPEC_DETAIL_KEYS,
+  unavailableReason,
   type GradeState, type RankScope, type ScoreKey, type TerritoryAttribute, type TerritoryLevel, type TerritoryMode, type TerritoryRes,
 } from "./territoryAttributes";
 import { territoryStore, useTerritory } from "./territoryStore";
@@ -82,7 +83,7 @@ function CardBody({ props, isDark }: { props: Record<string, unknown>; isDark: b
       <div style={{ paddingRight: 16, flexShrink: 0, display: "flex", alignItems: "center", gap: 6 }}>
         <div style={{ flex: 1, minWidth: 0 }}><Title color={accent}>{place}</Title></div>
         {unitType && (
-          <span title={T.unitTypeNote} style={{ flexShrink: 0, fontSize: FONT_SIZE.xs, color: t.textMuted, border: `1px solid ${t.border}`, borderRadius: RADIUS.sm, padding: "1px 5px", marginBottom: 4 }}>{unitType}</span>
+          <span title={props.unit_type_src === "area" ? `${T.unitTypeNote}；${T.unitTypeArea}` : T.unitTypeNote} style={{ flexShrink: 0, fontSize: FONT_SIZE.xs, color: t.textMuted, border: `1px solid ${t.border}`, borderRadius: RADIUS.sm, padding: "1px 5px", marginBottom: 4 }}>{unitType}</span>
         )}
       </div>
       <div className="layer-sidebar-scroll" style={{ flex: 1, minHeight: 0, overflowY: "auto", overscrollBehavior: "contain" }}>
@@ -227,7 +228,7 @@ function GroupDetail({ group, list, props, level, mode, rankScope, isDark, forma
       <div style={{ fontSize: FONT_SIZE.sm, fontWeight: FONT_WEIGHT.bold, color: t.textStrong, borderBottom: `1px solid ${t.border}`, paddingBottom: 3, marginBottom: 2 }}>
         {T.groupName(group)}<span style={{ fontWeight: FONT_WEIGHT.regular, color: t.textDim, marginLeft: 6, fontSize: FONT_SIZE.xs }}>{T.groupDesc(group)}</span>
       </div>
-      {main.map((a) => {
+      {main.filter((a) => !SPEC_DETAIL_KEYS.includes(a.key)).map((a) => {
         const nature = natureOf(a);
         if (nature === "strength" && isScoreKey(a.key)) {
           const field = scoreFieldFor(a.key, rankScope);
@@ -242,7 +243,8 @@ function GroupDetail({ group, list, props, level, mode, rankScope, isDark, forma
           );
         }
         if (nature === "composition") {
-          return <CompositionBlock key={a.key} attr={a} parts={parts.get(a.key) ?? []} props={props} level={level} isDark={isDark} formatNumber={formatNumber} />;
+          return <CompositionBlock key={a.key} attr={a} parts={parts.get(a.key) ?? []} props={props} level={level} isDark={isDark} formatNumber={formatNumber}
+            specAttr={a.key === "biz_top_div" ? list.find((x) => x.key === INDUSTRY_SPEC_KEY) ?? null : null} />;
         }
         return <ValueRow key={a.key} attr={a} props={props} level={level} mode={mode} formatNumber={formatNumber} />;
       })}
@@ -287,8 +289,10 @@ function ValueRow({ attr: a, props, level, mode, formatNumber }: {
  *   土地組成＝森林、農地、水域各一條比例條（三者可能重疊，合計可超過 100%，不能堆疊）；
  *   單位類型＝一列文字。
  */
-function CompositionBlock({ attr, parts, props, level, isDark, formatNumber }: {
+function CompositionBlock({ attr, parts, props, level, isDark, formatNumber, specAttr }: {
   attr: TerritoryAttribute; parts: TerritoryAttribute[]; props: Record<string, unknown>; level: TerritoryLevel; isDark: boolean;
+  /** 有特產欄（spec_div）時：產業組成底下加一句特產 */
+  specAttr: TerritoryAttribute | null;
   formatNumber: (n: number, o?: Intl.NumberFormatOptions) => string;
 }) {
   const t = useFeatureTheme();
@@ -303,7 +307,12 @@ function CompositionBlock({ attr, parts, props, level, isDark, formatNumber }: {
 
   if (attr.key === "unit_type") {
     const name = T.unitType(props.unit_type);
-    return head(name ?? T.uncovered, !name);
+    return (
+      <>
+        {head(name ?? T.uncovered, !name)}
+        {name && props.unit_type_src === "area" && <SmallNote text={T.unitTypeArea} />}
+      </>
+    );
   }
 
   if (attr.key === RESOURCE_COMPOSITION_KEY) {
@@ -336,6 +345,7 @@ function CompositionBlock({ attr, parts, props, level, isDark, formatNumber }: {
   const rest = sorted.slice(5);
   const restSum = rest.reduce((n, x) => n + x.v, 0);
   const pct = (v: number) => `${formatNumber((v / total) * 100, { maximumFractionDigits: 1 })}%`;
+  const specLevelOk = specAttr !== null && availableAtRes(specAttr, level);
   const catLabel = (code: string, fallback: string) => {
     const cats = Array.isArray(attr.categories) ? (attr.categories as { value?: unknown; label?: unknown }[]) : [];
     return String(cats.find((c) => String(c.value) === code)?.label ?? fallback);
@@ -352,6 +362,28 @@ function CompositionBlock({ attr, parts, props, level, isDark, formatNumber }: {
         <LegendLikeRow key={x.code} color={colorOf(x.code)} name={catLabel(x.code, x.p.label.replace(/家數$/, ""))} value={T.bizShare(formatNumber(x.v), pct(x.v))} />
       ))}
       {rest.length > 0 && <LegendLikeRow color={scale.type === "categories" ? scale.otherColor : t.textDim} name={T.bizOther(rest.length)} value={T.bizShare(formatNumber(restSum), pct(restSum))} />}
+      {specLevelOk && <SpecialtyLine props={props} catLabel={catLabel} formatNumber={formatNumber} />}
+    </div>
+  );
+}
+
+/** 特產一句：「特產：○○業，是全台平均的 X.XX 倍（N 家）」＋門檻小字；沒有特產照實寫，不畫成某一類 */
+function SpecialtyLine({ props, catLabel, formatNumber }: {
+  props: Record<string, unknown>; catLabel: (code: string, fallback: string) => string;
+  formatNumber: (n: number, o?: Intl.NumberFormatOptions) => string;
+}) {
+  const t = useFeatureTheme();
+  const T = useTerritoryText();
+  const code = present(props[INDUSTRY_SPEC_KEY]) ? String(props[INDUSTRY_SPEC_KEY]) : null;
+  const lq = Number(props.spec_lq);
+  const n = Number(props.spec_n);
+  const value = code && Number.isFinite(lq) && Number.isFinite(n)
+    ? T.specLine(catLabel(code, code), formatNumber(lq, { minimumFractionDigits: 2, maximumFractionDigits: 2 }), formatNumber(n))
+    : T.specNone;
+  return (
+    <div style={{ marginTop: 6 }}>
+      <Row label={T.specLabel} value={value} color={code ? undefined : t.textDim} />
+      <SmallNote text={T.specNote} />
     </div>
   );
 }
