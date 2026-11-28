@@ -1,4 +1,4 @@
-/* 領土格原型：按鈕 hover／focus（spec §5.7：focus-visible 2px accent 外框） */
+/* 領土格：按鈕 hover／focus（spec §5.7：focus-visible 2px accent 外框） */
 .territory-btn { transition: background 0.12s, border-color 0.12s; }
 .territory-btn:disabled { opacity: var(--control-disabled-opacity); cursor: not-allowed; }
 .territory-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
@@ -6,3 +6,47 @@
 @media (prefers-reduced-motion: reduce) {
   .territory-btn, .territory-bar-fill { transition: none; }
 }
+
+/* 面板（版型 A）：顏色走 .lpc-theme／.lpc-theme--light 的語意別名，暗淡兩套共用一份規則 */
+.territory-seg .lpc-seg { display: flex; width: 100%; }
+.territory-seg .lpc-seg button { flex: 1; }
+.territory-seg .lpc-seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* 大類圖示格：4 欄，有資料的大類才出現 */
+.territory-igrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-xs); }
+.territory-ic {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  height: 48px; padding: 0 2px;
+  border: 1px solid var(--control-border); border-radius: var(--radius-md);
+  background: var(--control-bg); color: var(--lpc-text);
+  font: var(--font-weight-regular) var(--font-sm) / 1.2 var(--font-cjk);
+  cursor: pointer;
+}
+.territory-ic:hover:not([aria-pressed="true"]) { background: var(--control-bg-hover); }
+.territory-ic[aria-pressed="true"] { background: var(--accent-faint); border-color: var(--accent); color: var(--accent); font-weight: var(--font-weight-semibold); }
+
+/* 細項清單：單選列（圓點＋名稱＋小標＋單位） */
+.territory-it {
+  display: flex; align-items: flex-start; gap: var(--space-sm); width: 100%;
+  padding: 5px 6px; border: 1px solid transparent; border-radius: var(--radius-md);
+  background: transparent; color: var(--lpc-text); text-align: left;
+  font: var(--font-weight-regular) var(--font-base) / 1.35 var(--font-cjk);
+  cursor: pointer;
+}
+.territory-it:hover:not([aria-pressed="true"]) { background: var(--control-bg-hover); }
+.territory-it[aria-pressed="true"] { background: var(--accent-faint); border-color: var(--accent); color: var(--lpc-strong); font-weight: var(--font-weight-semibold); }
+.territory-it[data-off="true"] { color: var(--lpc-muted); }
+.territory-it:focus-visible, .territory-ic:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.territory-rd {
+  flex-shrink: 0; width: 10px; height: 10px; margin-top: 3px;
+  border: 1px solid var(--lpc-muted); border-radius: var(--radius-full);
+}
+.territory-it[aria-pressed="true"] .territory-rd { border-color: var(--accent); background: radial-gradient(circle, var(--accent) 0 3px, transparent 3.5px); }
+.territory-it[data-off="true"] .territory-rd { border-style: dashed; }
+.territory-sub { font-size: var(--font-sm); font-weight: var(--font-weight-regular); color: var(--lpc-muted); display: block; margin-top: 1px; }
+.territory-tag {
+  flex-shrink: 0; margin-top: 1px; padding: 0 4px;
+  border: 1px solid currentColor; border-radius: var(--radius-sm);
+  font-size: var(--font-xs); font-weight: var(--font-weight-regular); line-height: 1.5; color: var(--lpc-muted);
+}
+.territory-unit { margin-left: auto; flex-shrink: 0; font-size: var(--font-sm); font-weight: var(--font-weight-regular); color: var(--lpc-muted); }
