@@ -229,20 +229,23 @@ function sharedIndustryPalette(list: readonly TerritoryAttribute[]): TerritoryAt
   const top = list.find((a) => a.key === INDUSTRY_TOP_KEY);
   const spec = list.find((a) => a.key === INDUSTRY_SPEC_KEY);
   if (!top || !spec || !Array.isArray(top.categories) || !Array.isArray(spec.categories)) return [...list];
-  const merged = new Map<string, { value: string; label: unknown; count: Record<string, number> }>();
-  for (const raw of [...(top.categories as unknown[]), ...(spec.categories as unknown[])]) {
-    if (!raw || typeof raw !== "object") continue;
-    const o = raw as { value?: unknown; label?: unknown; count?: unknown };
-    if (o.value === undefined || o.value === null) continue;
-    const value = String(o.value);
-    const cur = merged.get(value) ?? { value, label: o.label ?? value, count: {} };
-    if (o.count && typeof o.count === "object") {
-      for (const [k, n] of Object.entries(o.count as Record<string, unknown>)) cur.count[k] = (cur.count[k] ?? 0) + (Number(n) || 0);
+  // 每一欄、每一級各自換成占比再相加：配色排序與級別無關（同一大類在格子、鄉鎮、村里同色），
+  // 也不會被格子數最多的 res9 主導（只看原始計數時，麥寮的電力、埔里的農林都排不進前 8）
+  const score = new Map<string, { value: string; label: unknown; count: number }>();
+  for (const attr of [top, spec]) {
+    const cats = (attr.categories as unknown[]).filter((c): c is { value: unknown; label?: unknown; count?: unknown } => !!c && typeof c === "object" && (c as { value?: unknown }).value != null);
+    const totals: Record<string, number> = {};
+    for (const c of cats) if (c.count && typeof c.count === "object") for (const [k, n] of Object.entries(c.count as Record<string, unknown>)) totals[k] = (totals[k] ?? 0) + (Number(n) || 0);
+    for (const c of cats) {
+      const value = String(c.value);
+      const cur = score.get(value) ?? { value, label: c.label ?? value, count: 0 };
+      if (c.count && typeof c.count === "object") {
+        for (const [k, n] of Object.entries(c.count as Record<string, unknown>)) if (totals[k]) cur.count += (Number(n) || 0) / totals[k]!;
+      }
+      score.set(value, cur);
     }
-    merged.set(value, cur);
   }
-  // 計數加總所有級別：配色排序與級別無關，同一大類在格子、鄉鎮、村里都是同一色
-  const palette = [...merged.values()].map((c) => ({ value: c.value, label: c.label, count: Object.values(c.count).reduce((n, x) => n + x, 0) }));
+  const palette = [...score.values()];
   return list.map((a) => (a === top || a === spec ? { ...a, palette_categories: palette } : a));
 }
 
