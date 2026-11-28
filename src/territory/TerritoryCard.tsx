@@ -100,7 +100,7 @@ function CardBody({ props, isDark }: { props: Record<string, unknown>; isDark: b
 interface RadarAxis { key: ScoreKey; label: string; state: GradeState }
 
 const RADAR_W = 252;
-const RADAR_H = 178;
+const RADAR_H = 200;
 const RADAR_R = 58;
 
 /**
@@ -155,7 +155,7 @@ function Radar({ axes, isDark, T }: { axes: RadarAxis[]; isDark: boolean; T: Ter
             <text x={x} y={y + dy - 1} textAnchor={anchor} fontSize={FONT_SIZE.sm} fill={t.textMuted} fontFamily={FONT_CJK}>{ax.label}</text>
             <text x={x} y={y + dy + 11} textAnchor={anchor} fontSize={FONT_SIZE.sm} fontWeight={FONT_WEIGHT.bold}
               fill={ax.state.state === "grade" ? t.textStrong : t.textDim} fontFamily={ax.state.state === "grade" ? FONT_DATA : FONT_CJK}>
-              {ax.state.state === "grade" ? `${ax.state.grade} ${Math.round(ax.state.score)}` : stateText(ax.state, T)}
+              {stateText(ax.state, T)}
             </text>
           </g>
         );
@@ -164,8 +164,11 @@ function Radar({ axes, isDark, T }: { axes: RadarAxis[]; isDark: boolean; T: Ter
   );
 }
 
+/** 分數顯示到 0.1（attributes.json 輸出就是四捨五入到 0.1），不再四捨五入成整數 */
+const fmtScore = (v: number) => String(Math.round(v * 10) / 10);
+
 function stateText(s: GradeState, T: TerritoryText): string {
-  return s.state === "grade" ? `${s.grade} ${Math.round(s.score)}` : s.state === "none" ? T.gradeNone : T.uncovered;
+  return s.state === "grade" ? `${s.grade} ${fmtScore(s.score)}` : s.state === "none" ? T.gradeNone : T.uncovered;
 }
 
 /** 等級徽章：等級大字（等級色底）＋小字分數；沒有＝實心灰；未涵蓋＝斜線底「—」 */
@@ -174,7 +177,7 @@ function GradeBadge({ axis, isDark, T, borrowed }: { axis: RadarAxis; isDark: bo
   const s = axis.state;
   const box: CSSProperties = {
     height: 26, borderRadius: RADIUS.md, display: "flex", alignItems: "center", justifyContent: "center",
-    fontFamily: FONT_DATA, fontSize: FONT_SIZE.lg, fontWeight: FONT_WEIGHT.bold, border: `1px solid ${t.border}`,
+    fontFamily: FONT_DATA, fontSize: FONT_SIZE.lg, fontWeight: FONT_WEIGHT.bold, borderWidth: 1, borderStyle: "solid", borderColor: t.border,
   };
   let face: ReactNode;
   if (s.state === "grade") {
@@ -190,7 +193,7 @@ function GradeBadge({ axis, isDark, T, borrowed }: { axis: RadarAxis; isDark: bo
       <div style={{ fontSize: FONT_SIZE.xs, color: t.textMuted, marginBottom: 2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{axis.label}</div>
       {face}
       <div style={{ fontSize: FONT_SIZE.xs, marginTop: 2, color: t.textDim, fontFamily: s.state === "grade" ? FONT_DATA : FONT_CJK, fontVariantNumeric: "tabular-nums" }}>
-        {s.state === "grade" ? Math.round(s.score) : s.state === "none" ? "0" : T.uncovered}{borrowed !== null ? "*" : ""}
+        {s.state === "grade" ? fmtScore(s.score) : s.state === "none" ? "0" : T.uncovered}{borrowed !== null ? "*" : ""}
       </div>
     </div>
   );
@@ -228,7 +231,7 @@ function GroupDetail({ group, list, props, level, mode, rankScope, isDark, forma
         if (nature === "strength" && isScoreKey(a.key)) {
           const field = scoreFieldFor(a.key, rankScope);
           const s = gradeStateOf(props, field);
-          const caption = s.state === "grade" && !(rankScope !== "nation" && !area) ? beatCaption(T, mode, Math.round(s.score), area) : stateText(s, T);
+          const caption = s.state === "grade" && !(rankScope !== "nation" && !area) ? beatCaption(T, mode, Math.floor(s.score), area) : stateText(s, T);
           const borrowed = borrowedFromRes(props, field);
           return (
             <div key={a.key}>

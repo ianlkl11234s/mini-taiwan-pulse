@@ -5,6 +5,7 @@
 import { useMemo } from "react";
 import type { RankScope, ScoreKey, TerritoryMode } from "./territoryAttributes";
 import { useLocale, type LocaleSnapshot } from "../state/localeStore";
+import type { StaticMessageKey } from "../i18n/keys";
 
 export function territoryText(t: LocaleSnapshot["t"]) {
   return {
@@ -17,8 +18,8 @@ export function territoryText(t: LocaleSnapshot["t"]) {
     groupLabel: t("territory.groupLabel"),
     groupHint: t("territory.groupHint"),
     /** 大類名稱：資料的中文大類名 → 介面語系；對不到（新大類）就顯示資料原名 */
-    groupName: (group: string) => (GROUP_IDS[group] ? t(`territory.group.${GROUP_IDS[group]}` as never) : group),
-    groupDesc: (group: string) => (GROUP_IDS[group] ? t(`territory.groupDesc.${GROUP_IDS[group]}` as never) : ""),
+    groupName: (group: string) => (GROUP_KEYS[group] ? t(GROUP_KEYS[group].name) : group),
+    groupDesc: (group: string) => (GROUP_KEYS[group] ? t(GROUP_KEYS[group].desc) : ""),
     opacity: t("territory.opacity"),
     uncovered: t("territory.uncovered"),
     gradeNone: t("territory.grade.none"),
@@ -146,9 +147,16 @@ const SCORE_TEXT_KEYS = {
   score_prosperity: { label: "territory.score.prosperity.label", blurb: "territory.score.prosperity.blurb" },
 } as const;
 
-/** 資料的中文大類名 → 介面字 key 片段（territory.group.<id>） */
-const GROUP_IDS: Record<string, string> = {
-  地形: "terrain", 資源: "resource", 人口: "population", 產業: "industry", 地價: "land", 生活機能: "life", 交通: "transport", 應變: "response",
+/** 資料的中文大類名 → 介面字 key（寫全名，localeParity 才找得到有人用） */
+const GROUP_KEYS: Record<string, { name: StaticMessageKey; desc: StaticMessageKey }> = {
+  地形: { name: "territory.group.terrain", desc: "territory.groupDesc.terrain" },
+  資源: { name: "territory.group.resource", desc: "territory.groupDesc.resource" },
+  人口: { name: "territory.group.population", desc: "territory.groupDesc.population" },
+  產業: { name: "territory.group.industry", desc: "territory.groupDesc.industry" },
+  地價: { name: "territory.group.land", desc: "territory.groupDesc.land" },
+  生活機能: { name: "territory.group.life", desc: "territory.groupDesc.life" },
+  交通: { name: "territory.group.transport", desc: "territory.groupDesc.transport" },
+  應變: { name: "territory.group.response", desc: "territory.groupDesc.response" },
 };
 
 /** 領土格屬性載入的 loadingRegistry 標籤（同其他 loader 用中文） */
