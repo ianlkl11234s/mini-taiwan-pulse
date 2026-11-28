@@ -3797,8 +3797,8 @@ export default function App() {
           pointerEvents: "none",
         }}
       >
-        {/* 領土卡（原型）：與停靠 popup 同欄、排在它上方 */}
-        <div style={{ pointerEvents: "auto", display: "flex", flexDirection: "column", flexShrink: 1, minHeight: 0, maxHeight: "100%" }}>
+        {/* 領土卡（原型）：與停靠 popup 同欄、排在它上方。矮視窗時卡片先縮（自己內捲），圖例（flexShrink 8）保住，否則圖例會被擠到 0 高 */}
+        <div style={{ pointerEvents: "auto", display: "flex", flexDirection: "column", flexShrink: 50, minHeight: 0, maxHeight: "100%" }}>
           <TerritoryCard isDark={isDarkTheme} />
         </div>
         {privateUiFeatureInfo && (

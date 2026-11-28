@@ -99,9 +99,10 @@ function CardBody({ props, isDark }: { props: Record<string, unknown>; isDark: b
 // ── 雷達圖（SVG 自畫，不加套件）────────────────────────────────────
 interface RadarAxis { key: ScoreKey; label: string; state: GradeState }
 
-const RADAR_W = 252;
+// 寬度留給左右兩軸的標籤（英文「Not covered」約 62px，252 寬時右軸被裁）
+const RADAR_W = 272;
 const RADAR_H = 200;
-const RADAR_R = 58;
+const RADAR_R = 56;
 
 /**
  * 4 軸雷達：半徑＝分數／100；環線畫在等級分界（15／40／70／90）與 100。
@@ -147,7 +148,7 @@ function Radar({ axes, isDark, T }: { axes: RadarAxis[]; isDark: boolean; T: Ter
         return <circle key={ax.key} cx={p[0]} cy={p[1]} r={3} fill={fill} stroke={color} strokeWidth={1} />;
       })}
       {axes.map((ax, i) => {
-        const [x, y] = at(i, RADAR_R + 14);
+        const [x, y] = at(i, RADAR_R + 12);
         const anchor = Math.abs(x - cx) < 1 ? "middle" : x > cx ? "start" : "end";
         const dy = y < cy - 1 ? -8 : y > cy + 1 ? 8 : 0;
         return (
