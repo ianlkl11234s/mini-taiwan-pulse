@@ -14,6 +14,7 @@ import { useOverlayParams } from "../layers/layerParamsAccess";
 import { PUBLIC_LIFE_COLORS } from "../data/publicLifePalette";
 import { useAnalysisLegend } from "../research/analysisLegendStore";
 import { AnalysisLegendSection } from "../research/AnalysisLegendSection";
+import { TerritoryLegendSection, useHasTerritoryLegend } from "../territory/TerritoryLegend";
 import { legendKeys } from "../data/legendGroups";
 import { activeRightCountry, useCompareSelector } from "../state/compareStore";
 import { useCountry } from "../state/countryStore";
@@ -610,6 +611,9 @@ export const LegendPanel = memo(function LegendPanel({
   const hasAnalysisLegend = analysisLegend.entries.length > 0;
   // 分析結果剛出現時自動展開一次，否則圖例從 Agent 面板搬過來後會被預設收合藏住。
   useEffect(() => { if (hasAnalysisLegend) setExpanded(true); }, [hasAnalysisLegend]);
+  // 領土格（左側面板，不是圖層）上色中：圖例同樣排在最上面一組，出現時自動展開一次
+  const hasTerritoryLegend = useHasTerritoryLegend() && !embedded;
+  useEffect(() => { if (hasTerritoryLegend) setExpanded(true); }, [hasTerritoryLegend]);
 
   // 國家包（B1 P5a）載入後 LEGEND_REGISTRY 原地多了該國圖例：訂閱版本號，載完重新 render
   useCountryPackVersion();
@@ -621,7 +625,7 @@ export const LegendPanel = memo(function LegendPanel({
   const isRightEntry = (entry: LegendEntry) => splitSides && legendKeys(entry.id).some((k) => visibility[k] && isRightSideKey(k, rightCountry));
   const rightActive = splitSides ? active.filter(isRightEntry) : [];
   const leftActive = splitSides ? active.filter((entry) => !isRightEntry(entry)) : active;
-  if (active.length === 0 && !hasAnalysisLegend) return null;
+  if (active.length === 0 && !hasAnalysisLegend && !hasTerritoryLegend) return null;
   const renderEntry = (entry: LegendEntry) => (
     // LG-14：面圖層的色票畫「目前透明度 × 底圖陸地色」的合成色（查不到透明度的圖層維持原色票）。
     <LegendFillOpacityCtx.Provider key={entry.id} value={legendFillOpacity(legendKeys(entry.id), visibility, isDarkTheme, overlayParams) ?? null}>
@@ -688,6 +692,7 @@ export const LegendPanel = memo(function LegendPanel({
       {expanded && (
         <div className="layer-sidebar-scroll" style={{ padding: "0 10px 8px", display: "flex", flexDirection: "column", gap: 10, minHeight: 0, overflowY: "auto" }}>
           <AnalysisLegendSection entries={analysisLegend.entries} compact={analysisLegend.compact} isDark={isDarkTheme} />
+          {hasTerritoryLegend && <TerritoryLegendSection isDark={isDarkTheme} />}
           {splitSides && leftActive.length > 0 && sideHeading("compare.sideLeft", leftCountry)}
           {leftActive.map(renderEntry)}
           {rightActive.length > 0 && rightCountry && sideHeading("compare.sideRight", rightCountry)}
