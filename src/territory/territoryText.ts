@@ -3,33 +3,56 @@
  * 屬性名稱、tag、單位、來源來自 attributes.json（資料內容），維持中文，不在這裡翻。
  */
 import { useMemo } from "react";
-import type { TerritoryMode } from "./territoryAttributes";
+import type { RankScope, ScoreKey, TerritoryMode } from "./territoryAttributes";
 import { useLocale, type LocaleSnapshot } from "../state/localeStore";
 
 export function territoryText(t: LocaleSnapshot["t"]) {
   return {
     rail: t("territory.rail"),
-    panelEyebrow: t("territory.panelEyebrow"),
+    /** 面板眉標隨模式換字（鄉鎮／村里模式不寫「格子」） */
+    panelEyebrow: (mode: TerritoryMode) => t(mode === "town" ? "territory.panelEyebrow.town" : mode === "village" ? "territory.panelEyebrow.village" : "territory.panelEyebrow.grid"),
     panelTitle: t("territory.panelTitle"),
-    intro: t("territory.intro"),
-    tagSection: t("territory.tagSection"),
-    tagHint: t("territory.tagHint"),
-    attrSection: t("territory.attrSection"),
-    attrHint: t("territory.attrHint"),
-    clearColor: t("territory.clearColor"),
+    unitLabel: t("territory.unitLabel"),
+    rankLabel: t("territory.rankLabel"),
+    groupLabel: t("territory.groupLabel"),
+    groupHint: t("territory.groupHint"),
+    /** 大類名稱：資料的中文大類名 → 介面語系；對不到（新大類）就顯示資料原名 */
+    groupName: (group: string) => (GROUP_IDS[group] ? t(`territory.group.${GROUP_IDS[group]}` as never) : group),
+    groupDesc: (group: string) => (GROUP_IDS[group] ? t(`territory.groupDesc.${GROUP_IDS[group]}` as never) : ""),
     opacity: t("territory.opacity"),
     uncovered: t("territory.uncovered"),
-    legendGrayBase: t("territory.legendGrayBase"),
+    gradeNone: t("territory.grade.none"),
+    gradeAria: (label: string, state: string) => t("territory.gradeAria", { label, state }),
     legendOther: t("territory.legendOther"),
     legendLowHigh: t("territory.legendLowHigh"),
     legendLowHighDistance: t("territory.legendLowHighDistance"),
-    legendScore: t("territory.legendScore"),
+    legendGradeRule: (th: { S: number; A: number; B: number; C: number }) =>
+      t("territory.legendGradeRule", { s: th.S, a: th.A, b: th.B, c: th.C, s1: th.S - 1, a1: th.A - 1, b1: th.B - 1 }),
+    legendNone: t("territory.legendNone"),
+    legendNoneIndustry: t("territory.legendNoneIndustry"),
+    legendNoneResource: t("territory.legendNoneResource"),
+    legendTopClass: t("territory.legendTopClass"),
     legendNoBreaks: t("territory.legendNoBreaks"),
     legendNoStatsAtRes: t("territory.legendNoStatsAtRes"),
     legendNoStatsZoomIn: t("territory.legendNoStatsZoomIn"),
     legendNotAtLevel: t("territory.legendNotAtLevel"),
     legendZeroSplit: t("territory.legendZeroSplit"),
     legendMeters: t("territory.legendMeters"),
+    compIndustry: t("territory.comp.industry"),
+    compResource: t("territory.comp.resource"),
+    compUnitType: t("territory.comp.unitType"),
+    compForest: t("territory.comp.forest"),
+    compFarm: t("territory.comp.farm"),
+    compLake: t("territory.comp.lake"),
+    compParts: (n: number) => t("territory.compParts", { n }),
+    compBadge: t("territory.compBadge"),
+    resourceOverlap: t("territory.resourceOverlap"),
+    unitType: (v: unknown): string | null =>
+      v === "urban" ? t("territory.unitType.urban") : v === "town" ? t("territory.unitType.town")
+        : v === "rural" ? t("territory.unitType.rural") : v === "mountain" ? t("territory.unitType.mountain") : null,
+    unitTypeNote: t("territory.unitTypeNote"),
+    radarLabel: t("territory.radarLabel"),
+    bizShare: (count: string, pct: string) => t("territory.bizShare", { count, pct }),
     loading: t("territory.loading"),
     loadFailed: t("territory.loadFailed"),
     resNote: (label: string) => t("territory.resNote", { label }),
@@ -43,8 +66,6 @@ export function territoryText(t: LocaleSnapshot["t"]) {
     modeTown: t("territory.mode.town"),
     modeVillage: t("territory.mode.village"),
     modeVillageZoomIn: t("territory.mode.villageZoomIn"),
-    bizGroup: (n: number) => t("territory.bizGroup", { n }),
-    bizRow: t("territory.bizRow"),
     bizOther: (n: number) => t("territory.bizOther", { n }),
     bizNone: t("territory.bizNone"),
     villageValue: t("territory.villageValue"),
@@ -61,10 +82,14 @@ export function territoryText(t: LocaleSnapshot["t"]) {
     beatAreaVillage: (n: number, area: string) => t("territory.beatAreaVillage", { n, area }),
     rankNation: t("territory.rankNation"),
     rankCounty: t("territory.rankCounty"),
+    rankType: t("territory.rankType"),
+    rankTypeHint: t("territory.rankTypeHint"),
     rankScopeLabel: t("territory.rankScopeLabel"),
-    countySuffix: t("territory.countySuffix"),
-    /** res9 房價中位數本格成交不足、取自所屬 res8 格 */
-    fromNeighbour: t("territory.fromNeighbour"),
+    scopeName: (scope: RankScope) => t(scope === "county" ? "territory.rankCounty" : scope === "type" ? "territory.rankType" : "territory.rankNation"),
+    /** 分數標題後綴：全台不加、縣市內「（縣市內）」、同類型「（同類型）」 */
+    scopeSuffix: (scope: RankScope) => (scope === "county" ? t("territory.scopeSuffix.county") : scope === "type" ? t("territory.scopeSuffix.type") : ""),
+    /** 財力／房價本格成交不足、取自周邊較大的格子（label＝那一級的格子大小） */
+    fromNeighbourAt: (label: string) => t("territory.fromNeighbourAt", { label }),
     /** 解析度白話（H3 平均邊長：res5 約 10 km、res6 約 3.5 km、res7 約 1.2 km、res8 約 460 m、res9 約 170 m，站主拍板 res9 叫「約 200 公尺格」） */
     resLabel: (res: number): string | null =>
       res === 5 ? t("territory.res.5") : res === 6 ? t("territory.res.6") : res === 7 ? t("territory.res.7")
@@ -75,6 +100,9 @@ export function territoryText(t: LocaleSnapshot["t"]) {
     scoreLabel: (key: ScoreKey) => t(SCORE_TEXT_KEYS[key].label),
     scoreBlurb: (key: ScoreKey, county: boolean) =>
       t(county && key === "score_wealth" ? "territory.score.wealth.blurbCounty" : SCORE_TEXT_KEYS[key].blurb),
+    /** 分數標籤的介面名（全台那欄的 key 或 _cty／_typ 變體都可） */
+    scoreLabelOf: (key: string) => (SCORE_TEXT_KEYS as Record<string, { label: string }>)[key.replace(/_(cty|typ)$/, "")]
+      ? t((SCORE_TEXT_KEYS as Record<string, { label: string }>)[key.replace(/_(cty|typ)$/, "")]!.label as never) : null,
   };
 }
 function levelResLabel(t: LocaleSnapshot["t"], res: number): string {
@@ -103,22 +131,25 @@ export function useTerritoryText(): TerritoryText {
   return useMemo(() => territoryText(t), [t]);
 }
 
-/** 三個標籤（站主拍板名稱；不叫治安） */
+/** 四個標籤（站主拍板名稱；不叫治安）；順序＝雷達軸順序 */
 export const SCORE_TAGS = [
   { key: "score_response" },
   { key: "score_wealth" },
   { key: "score_convenience" },
-] as const;
-export type ScoreKey = (typeof SCORE_TAGS)[number]["key"];
+  { key: "score_prosperity" },
+] as const satisfies readonly { key: ScoreKey }[];
 
 const SCORE_TEXT_KEYS = {
   score_response: { label: "territory.score.response.label", blurb: "territory.score.response.blurb" },
   score_wealth: { label: "territory.score.wealth.label", blurb: "territory.score.wealth.blurb" },
   score_convenience: { label: "territory.score.convenience.label", blurb: "territory.score.convenience.blurb" },
+  score_prosperity: { label: "territory.score.prosperity.label", blurb: "territory.score.prosperity.blurb" },
 } as const;
 
-/** 屬性區的 tag 顯示順序（契約的 tag 列舉，資料值；「標籤」由上方三顆大按鈕處理，不在屬性區重列） */
-export const TAG_ORDER = ["交通", "生活機能", "應變", "房價", "產業", "土地", "人口", "地形"] as const;
+/** 資料的中文大類名 → 介面字 key 片段（territory.group.<id>） */
+const GROUP_IDS: Record<string, string> = {
+  地形: "terrain", 資源: "resource", 人口: "population", 產業: "industry", 地價: "land", 生活機能: "life", 交通: "transport", 應變: "response",
+};
 
 /** 領土格屬性載入的 loadingRegistry 標籤（同其他 loader 用中文） */
 export const TERRITORY_LOADING_LABEL = "領土格屬性";

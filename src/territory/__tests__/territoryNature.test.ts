@@ -1,0 +1,124 @@
+/**
+ * 領土格屬性性質（強度型／組成型／原始量）、大類、三種等級狀態與組成型上色的契約測試。
+ * attributes.json 在 gitignored 的 public/ 底下，這裡用 20261128 版的 key／kind／group 清單當 fixture（資料換版時一起更新）。
+ */
+import { describe, expect, it } from "vitest";
+import {
+  ATTR_NATURE, buildColorScale, dominantResource, fillColorExpr, gradeStateOf, groupItems, groupsWithData, isListed, natureOf, noneExpr, noneFill,
+  normaliseCategories, presentExpr, RESOURCE_COMPOSITION_KEY, uncoveredFilter, withCompositionAttrs, gridBase,
+  type AttrKind, type TerritoryAttribute,
+} from "../territoryAttributes";
+
+// [key, kind, group]（attributes_20261128.json）
+const KEYS_20261128: [string, AttrKind, string][] = [
+  ["station_count", "count", "交通"], ["rail_len_m", "length", "交通"], ["forest_ratio", "ratio", "資源"], ["farm_ratio", "ratio", "資源"],
+  ["lake_ratio", "ratio", "資源"], ["company_count", "count", "產業"],
+  ...("ABCDEFGHIJKLMNOPQRS".split("").map((c) => [`biz_div_${c}`, "count", "產業"]) as [string, AttrKind, string][]),
+  ["biz_top_div", "category", "產業"], ["sale_unit_price_median", "median", "地價"], ["sale_count", "count", "地價"],
+  ["school_count", "count", "生活機能"], ["medical_count", "count", "生活機能"], ["cvs_count", "count", "生活機能"],
+  ["fire_dist_m", "distance", "應變"], ["police_dist_m", "distance", "應變"], ["ghsl_pop_2020", "count", "人口"],
+  ["elev_mean_m", "mean", "地形"], ["slope_mean_deg", "mean", "地形"], ["vil_pop_density", "village_value", "人口"],
+  ["vil_elderly_ratio", "village_value", "人口"], ["aed_dist_m", "distance", "應變"], ["er_hospital_dist_m", "distance", "應變"],
+  ["conv_access", "weighted_sum", "生活機能"], ["prosper_access", "weighted_sum", "產業"],
+  ["score_response", "score", "應變"], ["score_wealth", "score", "地價"], ["sale_median_src_res", "category", "地價"],
+  ["score_convenience", "score", "生活機能"], ["score_prosperity", "score", "產業"],
+  ...(["response", "wealth", "convenience", "prosperity"].flatMap((s) => {
+    const g = { response: "應變", wealth: "地價", convenience: "生活機能", prosperity: "產業" }[s]!;
+    return [
+      [`score_${s}_cty`, "score", g], [`score_${s}_typ`, "score", g],
+      [`score_${s}_grade`, "category", g], [`score_${s}_cty_grade`, "category", g], [`score_${s}_typ_grade`, "category", g],
+    ] as [string, AttrKind, string][];
+  })),
+  ["unit_type", "category", "人口"], ["reg_pop", "count", "人口"],
+];
+const LIST: TerritoryAttribute[] = KEYS_20261128.map(([key, kind, group]) => ({ key, kind, group, label: key, tag: group }));
+const names = { resource: "土地組成", forest: "森林", farm: "農地", lake: "水域" };
+
+describe("屬性性質：每個列在面板上的屬性都明確登記", () => {
+  it("20261128 版的每個列出屬性都在 ATTR_NATURE（不靠預設規則猜）", () => {
+    const listed = LIST.filter(isListed).map((a) => a.key);
+    expect(listed.filter((k) => !(k in ATTR_NATURE))).toEqual([]);
+    expect(listed).not.toContain("score_response_cty");
+    expect(listed).not.toContain("score_wealth_typ_grade");
+    expect(listed).not.toContain("sale_median_src_res");
+  });
+  it("強度型只有四個分數標籤；組成型是產業大類、森林農地水域、單位類型；其餘原始量", () => {
+    const by = (n: string) => LIST.filter(isListed).filter((a) => natureOf(a) === n).map((a) => a.key).sort();
+    expect(by("strength")).toEqual(["score_convenience", "score_prosperity", "score_response", "score_wealth"]);
+    expect(by("composition")).toEqual([
+      ...("ABCDEFGHIJKLMNOPQRS".split("").map((c) => `biz_div_${c}`)), "biz_top_div", "farm_ratio", "forest_ratio", "lake_ratio", "unit_type",
+    ].sort());
+    expect(by("raw")).toContain("elev_mean_m");
+    expect(by("raw")).toContain("conv_access");
+    expect(by("raw")).toContain("vil_elderly_ratio");
+    expect(natureOf({ key: RESOURCE_COMPOSITION_KEY, kind: "category" })).toBe("composition");
+    expect(natureOf({ key: "score_wealth_typ", kind: "score" })).toBe("strength");
+  });
+});
+
+describe("大類", () => {
+  it("只列有屬性的大類（8 類，依檔案 groups 順序；災害、觀光文化沒有資料不出現）", () => {
+    const order = ["地形", "資源", "人口", "產業", "地價", "生活機能", "交通", "應變", "災害", "觀光文化"];
+    expect(groupsWithData(LIST, order)).toEqual(["地形", "資源", "人口", "產業", "地價", "生活機能", "交通", "應變"]);
+  });
+  it("細項清單：強度型在前、組成代表項其次、原始量最後；組成細項掛在代表項底下", () => {
+    const list = withCompositionAttrs(LIST, names);
+    const ind = groupItems(list, "產業");
+    expect(ind.main.map((a) => a.key)).toEqual(["score_prosperity", "biz_top_div", "company_count", "prosper_access"]);
+    expect(ind.parts.get("biz_top_div")).toHaveLength(19);
+    const res = groupItems(list, "資源");
+    expect(res.main.map((a) => a.key)).toEqual([RESOURCE_COMPOSITION_KEY]);
+    expect(res.parts.get(RESOURCE_COMPOSITION_KEY)?.map((a) => a.key)).toEqual(["forest_ratio", "farm_ratio", "lake_ratio"]);
+    expect(groupItems(list, "人口").main.map((a) => a.key)).toEqual(["unit_type", "ghsl_pop_2020", "vil_pop_density", "vil_elderly_ratio", "reg_pop"]);
+  });
+});
+
+describe("等級三種狀態：S–D／沒有／未涵蓋", () => {
+  it("有分數＝等級（以等級欄為準）；分數缺席且等級欄 none＝沒有；兩者都缺＝未涵蓋（不當 D 或 0）", () => {
+    expect(gradeStateOf({ score_convenience: 80.9, score_convenience_grade: "A" }, "score_convenience")).toEqual({ state: "grade", grade: "A", score: 80.9 });
+    expect(gradeStateOf({ score_convenience: 14.99 }, "score_convenience")).toEqual({ state: "grade", grade: "D", score: 14.99 });
+    expect(gradeStateOf({ score_prosperity_grade: "none" }, "score_prosperity")).toEqual({ state: "none" });
+    expect(gradeStateOf({}, "score_wealth")).toEqual({ state: "uncovered" });
+    // 阿里山鄉（鄉鎮）：財力未涵蓋；同類型應變 43.6 → B
+    const alishan = { score_response_typ: 43.6, score_response_typ_grade: "B" };
+    expect(gradeStateOf(alishan, "score_wealth_typ").state).toBe("uncovered");
+    expect(gradeStateOf(alishan, "score_response_typ")).toMatchObject({ grade: "B" });
+  });
+  it("地圖：分數的「沒有」看等級欄 none、畫實心灰；未涵蓋斜線排除「沒有」", () => {
+    const a: TerritoryAttribute = { key: "score_convenience_typ", label: "便利度", tag: "標籤", kind: "score" };
+    expect(noneExpr(a)).toEqual(["==", ["get", "score_convenience_typ_grade"], "none"]);
+    expect(uncoveredFilter(a)).toEqual(["all", ["!", ["has", "score_convenience_typ"]], ["!", ["==", ["get", "score_convenience_typ_grade"], "none"]]]);
+    const expr = fillColorExpr(a, buildColorScale(a, true), true, "town") as unknown as unknown[];
+    expect(expr[0]).toBe("case");
+    expect(expr[1]).toEqual(presentExpr(a));
+    expect(expr[4]).toBe(noneFill(true));
+    expect(expr[5]).toBe(gridBase(true).fill);
+  });
+  it("產業組成的「沒有」＝公司數有值但沒有最大大類", () => {
+    const a: TerritoryAttribute = { key: "biz_top_div", label: "最大產業大類", tag: "產業", kind: "category" };
+    expect(noneExpr(a)).toEqual(["all", ["!", ["has", "biz_top_div"]], ["has", "company_count"]]);
+  });
+});
+
+describe("資源組成（森林、農地、水域取最大）", () => {
+  it("三者取最大；皆 0＝none；森林欄缺席＝未涵蓋（三比例可能重疊，合計可超過 1）", () => {
+    expect(dominantResource({ forest_ratio: 0.6, farm_ratio: 0.7, lake_ratio: 0 })).toBe("farm_ratio");
+    expect(dominantResource({ forest_ratio: 0.9, farm_ratio: 0.9, lake_ratio: 0.1 })).toBe("forest_ratio");
+    expect(dominantResource({ forest_ratio: 0, farm_ratio: 0, lake_ratio: 0.2 })).toBe("lake_ratio");
+    expect(dominantResource({ forest_ratio: 0, farm_ratio: 0, lake_ratio: 0 })).toBe("none");
+    expect(dominantResource({})).toBeNull();
+  });
+  it("虛擬屬性沿用森林面積比的級別與涵蓋，插在森林面積比前面", () => {
+    const list = withCompositionAttrs([{ key: "forest_ratio", label: "森林", tag: "土地", group: "資源", kind: "ratio", levels: ["9", "town"], coverage: "DEM 範圍" }], names);
+    expect(list[0]).toMatchObject({ key: RESOURCE_COMPOSITION_KEY, label: "土地組成", group: "資源", levels: ["9", "town"], coverage: "DEM 範圍" });
+  });
+});
+
+describe("類別色的排序依級別", () => {
+  it("鄉鎮用 town 計數、格子模式加總各 res", () => {
+    const cats = [{ value: "A", label: "A：甲", count: { "9": 1, "8": 1, town: 50 } }, { value: "B", label: "乙", count: { "9": 100, town: 2 } }];
+    expect(normaliseCategories(cats, "town").map((c) => c.value)).toEqual(["A", "B"]);
+    expect(normaliseCategories(cats, "grid").map((c) => c.value)).toEqual(["B", "A"]);
+    expect(normaliseCategories(cats, "town")[0]!.label).toBe("甲");
+  });
+});

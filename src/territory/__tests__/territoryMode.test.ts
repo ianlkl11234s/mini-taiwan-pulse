@@ -25,6 +25,26 @@ describe("領土格模式切換 store", () => {
     expect(territoryStore.getSnapshot().rankScope).toBe("county");
     territoryStore.setRankScope("nation");
   });
+
+  it("同類型只有鄉鎮、村里：格子模式選不到，切回格子時改回全台", () => {
+    territoryStore.setRankScope("type");
+    expect(territoryStore.getSnapshot().rankScope).toBe("nation");
+    territoryStore.setMode("town");
+    territoryStore.setRankScope("type");
+    expect(territoryStore.getSnapshot().rankScope).toBe("type");
+    territoryStore.setMode("village");
+    expect(territoryStore.getSnapshot().rankScope).toBe("type");
+    territoryStore.setMode("grid");
+    expect(territoryStore.getSnapshot().rankScope).toBe("nation");
+  });
+
+  it("換大類可同時換上色的屬性", () => {
+    territoryStore.setGroup("產業", "score_prosperity");
+    expect(territoryStore.getSnapshot()).toMatchObject({ group: "產業", activeKey: "score_prosperity" });
+    territoryStore.setGroup("應變");
+    expect(territoryStore.getSnapshot()).toMatchObject({ group: "應變", activeKey: "score_prosperity" });
+    territoryStore.setActiveKey(null);
+  });
 });
 
 describe("卡片眉標與排名文字", () => {

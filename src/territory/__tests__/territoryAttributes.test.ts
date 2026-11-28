@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  availableAtRes, buildColorScale, coverageText, fillColorExpr, fillOpacityExpr, gridBase, isNeighbourFilled, levelNote, quantileBreaks,
+  availableAtRes, borrowedFromRes, buildColorScale, coverageText, fillColorExpr, fillOpacityExpr, gridBase, isNeighbourFilled, levelNote, quantileBreaks,
   resolveActiveAttr, scoreFieldFor, unavailableReason, villageTooFar, zeroSplitBreaks, zoomToRes, ZERO_SPLIT_EPS, type TerritoryAttribute,
 } from "../territoryAttributes";
 
@@ -32,12 +32,19 @@ describe("領土格色階斷點", () => {
     expect(zeroSplitBreaks({ min: 0, max: 10, p20: 0, p40: 1, p60: 3, p80: 6 }, "count")).toBeNull();
   });
 
-  it("比例 0–1、分數 0–100 用等距五階", () => {
+  it("比例 0–1 用等距五階；分數（強度型）依 grades 切 S–D（15／40／70／90），不用 20 分一級", () => {
     const r = buildColorScale(attr({ kind: "ratio" }), true);
-    const s = buildColorScale(attr({ kind: "score" }), true);
-    if (r.type !== "steps" || s.type !== "steps") throw new Error("steps expected");
+    const s = buildColorScale(attr({ key: "score_response", kind: "score" }), true);
+    if (r.type !== "steps" || s.type !== "grades") throw new Error("steps/grades expected");
     expect(r.breaksByRes[9]).toEqual([0.2, 0.4, 0.6, 0.8]);
-    expect(s.breaksByRes[7]).toEqual([20, 40, 60, 80]);
+    expect(s.breaks).toEqual([15, 40, 70, 90]);
+    const custom = buildColorScale(attr({ key: "score_wealth", kind: "score", grades: { column: "score_wealth_grade", thresholds: { S: 95, A: 75, B: 50, C: 20, D: 0 } } }), true);
+    if (custom.type !== "grades") throw new Error("grades expected");
+    expect(custom.breaks).toEqual([20, 50, 75, 95]);
+  });
+
+  it("原始量分界取兩位有效數字（好讀）", () => {
+    expect(quantileBreaks({ min: 0, max: 5000, p20: 123.4, p40: 456.7, p60: 1234.5, p80: 2345.6 })).toEqual([120, 460, 1200, 2300]);
   });
 });
 
@@ -67,9 +74,11 @@ describe("全台／縣市內排名切換", () => {
     attr({ key: "farm_ratio", label: "農地面積比", tag: "土地", kind: "ratio" }),
   ];
 
-  it("分數欄名：縣市內加 _cty，一般屬性不變", () => {
+  it("分數欄名：縣市內加 _cty、同類型加 _typ，一般屬性不變；繁榮度同樣適用", () => {
     expect(scoreFieldFor("score_wealth", "nation")).toBe("score_wealth");
     expect(scoreFieldFor("score_wealth", "county")).toBe("score_wealth_cty");
+    expect(scoreFieldFor("score_prosperity", "type")).toBe("score_prosperity_typ");
+    expect(scoreFieldFor("score_response_cty", "type")).toBe("score_response_typ");
     expect(scoreFieldFor("farm_ratio", "county")).toBe("farm_ratio");
   });
 
@@ -82,15 +91,21 @@ describe("全台／縣市內排名切換", () => {
 });
 
 describe("房價取自周邊（sale_median_src_res）", () => {
-  it("只有 res9 且 src_res=8 時，財力與房價中位數加小標", () => {
-    const filled = { res: 9, sale_median_src_res: 8 };
+  it("來源解析度比本格小（往上借）時，財力與房價中位數加小標，並回傳借自哪一級", () => {
+    const filled = { res: 9, sale_median_src_res: 8, score_wealth: 50, score_wealth_cty: 40, sale_unit_price_median: 30 };
     expect(isNeighbourFilled(filled, "score_wealth")).toBe(true);
     expect(isNeighbourFilled(filled, "score_wealth_cty")).toBe(true);
     expect(isNeighbourFilled(filled, "sale_unit_price_median")).toBe(true);
     expect(isNeighbourFilled(filled, "sale_count")).toBe(false);
-    expect(isNeighbourFilled({ res: 9, sale_median_src_res: 9 }, "score_wealth")).toBe(false);
-    expect(isNeighbourFilled({ res: 8, sale_median_src_res: 8 }, "score_wealth")).toBe(false);
-    expect(isNeighbourFilled({ res: 9 }, "score_wealth")).toBe(false);
+    expect(borrowedFromRes({ res: 9, sale_median_src_res: 7, score_wealth: 1 }, "score_wealth")).toBe(7);
+    expect(borrowedFromRes({ res: 8, sale_median_src_res: 7, score_wealth: 1 }, "score_wealth")).toBe(7);
+    expect(isNeighbourFilled({ res: 9, sale_median_src_res: 9, score_wealth: 1 }, "score_wealth")).toBe(false);
+    expect(isNeighbourFilled({ res: 8, sale_median_src_res: 8, score_wealth: 1 }, "score_wealth")).toBe(false);
+    expect(isNeighbourFilled({ res: 9, score_wealth: 1 }, "score_wealth")).toBe(false);
+    // 鄉鎮／村里沒有 res 也沒有借值欄
+    expect(isNeighbourFilled({ level: "town", score_wealth: 1 }, "score_wealth")).toBe(false);
+    // 值本身缺席（未涵蓋）不標借值
+    expect(isNeighbourFilled({ res: 9, sale_median_src_res: 8 }, "score_wealth")).toBe(false);
   });
 });
 

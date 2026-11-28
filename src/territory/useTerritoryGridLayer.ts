@@ -6,7 +6,7 @@
  * 解析度不在前端切：磚本身 z4–7 放 res5、z8 res6、z9–10 res7、z11 res8、z12 res9（maxzoom 12 之後 overzoom）。
  * 點擊取值：queryRenderedFeatures 讀磚內屬性（不需 h3-js）。
  */
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useRef } from "react";
 import type { Map as MapboxMap, MapMouseEvent, ExpressionSpecification } from "mapbox-gl";
 import { registerPmtilesSourceTypeOnce } from "../map/pmtilesSourceType";
 import { PMTILES_SOURCE_TYPE } from "../map/pmtilesConstants";
@@ -14,13 +14,12 @@ import { useMapReadyTick } from "../hooks/useMapReadyTick";
 import { SELECTION_RING } from "../styles/designTokens";
 import { hatchImageData, hatchImageId, mapSeamColor } from "../map/mapStyleScale";
 import {
-  TERRITORY_PMTILES_URL, TERRITORY_ADMIN_PMTILES_URL, TERRITORY_SOURCE_LAYER, TERRITORY_RESOLUTIONS, buildColorScale, resolveActiveAttr, fillColorExpr, fillOpacityExpr, gridBase,
-  zoomToRes, villageTooFar,
+  TERRITORY_PMTILES_URL, TERRITORY_ADMIN_PMTILES_URL, TERRITORY_SOURCE_LAYER, TERRITORY_RESOLUTIONS, buildColorScale, fillColorExpr, fillOpacityExpr, gridBase,
+  availableAtRes, noneExpr, presentExpr, uncoveredFilter, zoomToRes, villageTooFar,
   type TerritoryAttribute, type TerritoryMode, type TerritoryRes,
 } from "./territoryAttributes";
 import { territoryStore, useTerritory } from "./territoryStore";
-import { useTerritoryAttributes } from "./useTerritoryAttributes";
-import { useTerritoryText } from "./territoryText";
+import { useTerritoryModel } from "./useTerritoryAttributes";
 
 const SOURCE_ID = "territory-h3";
 const ADMIN_SOURCE_ID = "territory-admin";
@@ -67,25 +66,35 @@ function removeAll(map: MapboxMap) {
 
 interface PaintInput { activeAttr: TerritoryAttribute | null; opacity: number; isDark: boolean; mode: TerritoryMode }
 
-function applyPaint(map: MapboxMap, { activeAttr: attr, opacity, isDark, mode }: PaintInput) {
+/** 這一級根本不提供的屬性（例：單位類型在格子模式）不畫斜線冒充「未涵蓋」，整層維持灰底，圖例另說明 */
+function paintableAt(attr: TerritoryAttribute | null, mode: TerritoryMode): TerritoryAttribute | null {
+  if (!attr) return null;
+  if (mode !== "grid") return availableAtRes(attr, mode) ? attr : null;
+  return TERRITORY_RESOLUTIONS.some((r) => availableAtRes(attr, r)) ? attr : null;
+}
+
+function applyPaint(map: MapboxMap, { activeAttr, opacity, isDark, mode }: PaintInput) {
+  const attr = paintableAt(activeAttr, mode);
   const ls = SETS[mode];
   const { fill: FILL, hatch: HATCH_LAYER, line: LINE_LAYER, selected: SELECTED_LAYER } = ls;
   if (!map.getLayer(FILL)) return;
   const base = gridBase(isDark);
-  const scale = attr ? buildColorScale(attr, isDark) : null;
+  const scale = attr ? buildColorScale(attr, isDark, mode === "grid" ? "grid" : mode) : null;
   const color = attr && scale ? fillColorExpr(attr, scale, isDark, mode) : base.fill;
   map.setPaintProperty(FILL, "fill-color", color as ExpressionSpecification);
   map.setPaintProperty(FILL, "fill-opacity", fillOpacityExpr(attr, opacity, isDark) as ExpressionSpecification);
   // 上色中：格縫改底圖色細縫（spec map-layers F-2 分級面），同色相連的格子才看得出一格一格；未涵蓋的灰格維持灰線
-  const seamed = attr ? ["case", ["has", attr.key], mapSeamColor(isDark), base.line] : base.line;
+  const none = attr ? noneExpr(attr) : null;
+  const filled = attr ? (none ? ["any", presentExpr(attr), none] : presentExpr(attr)) : null;
+  const seamed = filled ? ["case", filled, mapSeamColor(isDark), base.line] : base.line;
   map.setPaintProperty(LINE_LAYER, "line-color", seamed as ExpressionSpecification);
-  map.setPaintProperty(LINE_LAYER, "line-opacity", attr ? ["case", ["has", attr.key], 0.55, base.lineOpacity] as ExpressionSpecification : base.lineOpacity);
+  map.setPaintProperty(LINE_LAYER, "line-opacity", filled ? ["case", filled, 0.55, base.lineOpacity] as ExpressionSpecification : base.lineOpacity);
   map.setPaintProperty(SELECTED_LAYER, "line-color", isDark ? SELECTION_RING.dark : SELECTION_RING.light);
   if (map.getLayer(HATCH_LAYER)) {
     const id = hatchImageId("missing", isDark);
     if (!map.hasImage(id)) map.addImage(id, hatchImageData("missing", isDark));
     map.setPaintProperty(HATCH_LAYER, "fill-pattern", id);
-    map.setFilter(HATCH_LAYER, attr ? ["!", ["has", attr.key]] : ["==", ["get", ls.idProp], "__none__"]);
+    map.setFilter(HATCH_LAYER, attr ? uncoveredFilter(attr) : ["==", ["get", ls.idProp], "__none__"]);
     map.setLayoutProperty(HATCH_LAYER, "visibility", attr ? "visible" : "none");
   }
 }
@@ -101,15 +110,9 @@ export function useTerritoryGridLayer(
   styleId: string,
   isDark: boolean,
 ) {
-  const { open, activeKey, opacity, selected, rankScope, mode } = useTerritory();
-  const { countySuffix } = useTerritoryText();
-  const attrs = useTerritoryAttributes(open);
+  const { open, opacity, selected, mode } = useTerritory();
+  const { active: activeAttr } = useTerritoryModel(open);
   const mapTick = useMapReadyTick(mapRef, open);
-
-  const activeAttr = useMemo(() => {
-    if (attrs.status !== "ready" || !activeKey) return null;
-    return resolveActiveAttr(attrs.data.attributes, activeKey, rankScope, countySuffix);
-  }, [attrs, activeKey, rankScope, countySuffix]);
 
   const paintRef = useRef<PaintInput>({ activeAttr, opacity, isDark, mode });
   paintRef.current = { activeAttr, opacity, isDark, mode };

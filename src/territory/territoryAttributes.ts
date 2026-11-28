@@ -29,7 +29,7 @@ export type TerritoryLevel = TerritoryRes | "town" | "village";
 export const levelOf = (mode: TerritoryMode, res: TerritoryRes): TerritoryLevel => (mode === "grid" ? res : mode);
 const ALL_LEVELS: readonly TerritoryLevel[] = [...TERRITORY_RESOLUTIONS, "town", "village"];
 
-export type AttrKind = "count" | "length" | "ratio" | "median" | "mean" | "distance" | "village_value" | "category" | "score";
+export type AttrKind = "count" | "length" | "ratio" | "median" | "mean" | "distance" | "village_value" | "category" | "score" | "weighted_sum";
 
 export interface AttrStats {
   non_null?: number;
@@ -39,13 +39,25 @@ export interface AttrStats {
   [percentile: `p${number}`]: number | undefined;
 }
 
+/** 分數類的等級規則（attributes.json grades）：S≥90、A≥70、B≥40、C≥15、D≥0；原始值確實是 0＝none，分數 null＝未涵蓋 */
+export interface AttrGrades {
+  column: string;
+  thresholds: Partial<Record<Grade, number>>;
+  text?: Record<string, string>;
+  rule?: string;
+}
+
 export interface TerritoryAttribute {
   key: string;
   label: string;
   tag: string;
+  /** 大類（地形、資源、人口、產業、地價、生活機能、交通、應變…）；舊契約沒有時由 tag 推 */
+  group?: string;
   kind: AttrKind;
   unit?: string;
   source?: string;
+  /** 給人看的來源一句話（機關＋資料名＋時間）；有就用它，不再從 source 拆內部檔名 */
+  source_label?: string;
   source_date?: string;
   /** "全台"、縣市陣列，或一句說明文字（例 DEM 範圍） */
   coverage?: string | string[];
@@ -55,12 +67,14 @@ export interface TerritoryAttribute {
   levels?: string[];
   formula?: string;
   note?: string;
+  method?: string;
   /** 以級別為鍵的白話說明／算式；有對應級別就用它取代 note／formula */
   level_notes?: Record<string, string>;
   level_formula?: Record<string, string>;
   stats?: Partial<Record<string, AttrStats>>;
   /** 形狀契約未定：接受字串陣列或 { value|key, label?, count? } 物件陣列 */
   categories?: unknown;
+  grades?: AttrGrades;
 }
 
 export interface TerritoryAttributesFile {
@@ -68,6 +82,8 @@ export interface TerritoryAttributesFile {
   generated_at?: string;
   cell_counts?: Record<string, number>;
   admin_counts?: Record<string, number>;
+  /** 大類順序（含尚無資料的大類；面板只列有屬性的） */
+  groups?: string[];
   attributes: TerritoryAttribute[];
 }
 
@@ -90,6 +106,101 @@ export function loadTerritoryAttributes(): Promise<TerritoryAttributesFile> {
   return attributesPromise;
 }
 
+// ── 大類（group）──────────────────────────────────────────────────
+/** 契約 groups 的預設順序（attributes.json 有 groups 時以檔案為準）；面板只列「有屬性」的大類，災害、觀光文化尚無資料不出現 */
+export const GROUP_ORDER = ["地形", "資源", "人口", "產業", "地價", "生活機能", "交通", "應變", "災害", "觀光文化"] as const;
+/** 舊契約只有 tag：tag → 大類 */
+const TAG_TO_GROUP: Record<string, string> = { 土地: "資源", 房價: "地價" };
+export const groupOf = (a: Pick<TerritoryAttribute, "group" | "tag">): string => a.group ?? TAG_TO_GROUP[a.tag] ?? a.tag;
+
+// ── 屬性性質：強度型／組成型／原始量 ─────────────────────────────────
+/**
+ * strength＝數值越高越強（四個分數標籤）：才有 S–D 等級、雷達軸、連續色階上色。
+ * composition＝佔比、沒有高低（產業大類、森林農地水域、鄉鎮村里類型）：不給等級、不上雷達；地圖用「最多的那一類」上類別色。
+ * raw＝數值原始量（高程、坡度、家數、站數、距離…）：顯示原始值，不排名。
+ */
+export type AttrNature = "strength" | "composition" | "raw";
+
+const BIZ_DIV_KEYS = "ABCDEFGHIJKLMNOPQRS".split("").map((c) => `biz_div_${c}`);
+/** 每個（列在面板上的）屬性屬於哪一種：明確列表，新屬性要在這裡登記（測試鎖住） */
+export const ATTR_NATURE: Readonly<Record<string, AttrNature>> = {
+  score_response: "strength",
+  score_wealth: "strength",
+  score_convenience: "strength",
+  score_prosperity: "strength",
+  forest_ratio: "composition",
+  farm_ratio: "composition",
+  lake_ratio: "composition",
+  biz_top_div: "composition",
+  unit_type: "composition",
+  ...Object.fromEntries(BIZ_DIV_KEYS.map((k) => [k, "composition" as const])),
+  station_count: "raw",
+  rail_len_m: "raw",
+  company_count: "raw",
+  sale_unit_price_median: "raw",
+  sale_count: "raw",
+  school_count: "raw",
+  medical_count: "raw",
+  cvs_count: "raw",
+  fire_dist_m: "raw",
+  police_dist_m: "raw",
+  aed_dist_m: "raw",
+  er_hospital_dist_m: "raw",
+  ghsl_pop_2020: "raw",
+  reg_pop: "raw",
+  vil_pop_density: "raw",
+  vil_elderly_ratio: "raw",
+  elev_mean_m: "raw",
+  slope_mean_deg: "raw",
+  conv_access: "raw",
+  prosper_access: "raw",
+};
+
+/** 不是屬性、是其他欄位的說明（例：房價中位數取自哪個解析度），面板與卡片不列 */
+export const META_KEYS: ReadonlySet<string> = new Set(["sale_median_src_res"]);
+/** 面板／卡片列不列：排名變體（_cty、_typ）、等級欄（_grade）與說明欄由主屬性代表 */
+export const isListed = (a: { key: string }): boolean => !META_KEYS.has(a.key) && !/(_cty|_typ|_grade)$/.test(a.key);
+
+export function natureOf(a: Pick<TerritoryAttribute, "key" | "kind">): AttrNature {
+  if (a.key === RESOURCE_COMPOSITION_KEY) return "composition";
+  return ATTR_NATURE[baseScoreKey(a.key)] ?? (a.kind === "score" ? "strength" : "raw");
+}
+
+// ── 組成型 ────────────────────────────────────────────────────────
+/** 資源組成（森林、農地、水域取最大）沒有現成欄位：前端用表達式算，key 是虛擬的 */
+export const RESOURCE_COMPOSITION_KEY = "comp:resource";
+export const RESOURCE_PARTS = ["forest_ratio", "farm_ratio", "lake_ratio"] as const;
+export const RESOURCE_NONE = "none";
+/** 組成型在面板上的代表項（點了地圖依「最多的那一類」上色）與它的組成細項 */
+export const COMPOSITIONS: readonly { key: string; group: string; parts: readonly string[] }[] = [
+  { key: "biz_top_div", group: "產業", parts: BIZ_DIV_KEYS },
+  { key: RESOURCE_COMPOSITION_KEY, group: "資源", parts: RESOURCE_PARTS },
+  { key: "unit_type", group: "人口", parts: [] },
+];
+export const compositionOfPart = (key: string) => COMPOSITIONS.find((c) => c.parts.includes(key)) ?? null;
+/** 產業組成的「沒有」：該格公司數 0（biz_top_div 缺席但 company_count 有值） */
+const INDUSTRY_COUNT_KEY = "company_count";
+
+/**
+ * 補上虛擬的資源組成屬性（沿用森林面積比的級別、涵蓋、來源）。
+ * names：顯示名與三類名稱（介面語系，由呼叫端給）。
+ */
+export function withCompositionAttrs(
+  list: readonly TerritoryAttribute[],
+  names: { resource: string; forest: string; farm: string; lake: string },
+): TerritoryAttribute[] {
+  const forest = list.find((a) => a.key === "forest_ratio");
+  if (!forest || list.some((a) => a.key === RESOURCE_COMPOSITION_KEY)) return [...list];
+  const resource: TerritoryAttribute = {
+    key: RESOURCE_COMPOSITION_KEY, label: names.resource, tag: forest.tag, group: groupOf(forest), kind: "category",
+    levels: forest.levels, min_res: forest.min_res, coverage: forest.coverage,
+    categories: [{ value: "forest_ratio", label: names.forest }, { value: "farm_ratio", label: names.farm }, { value: "lake_ratio", label: names.lake }],
+  };
+  const out = [...list];
+  out.splice(out.indexOf(forest), 0, resource);
+  return out;
+}
+
 // ── 色系 ──────────────────────────────────────────────────────────
 // 單色系 5 階（ColorBrewer），沿用統計圖層已調好暗底版的 STATISTICS_SEQUENTIAL_SCHEMES，不另造色號（spec §3.16 資料色）。
 type SchemeId = keyof typeof STATISTICS_SEQUENTIAL_SCHEMES;
@@ -98,28 +209,67 @@ const SCORE_SCHEME: Record<string, SchemeId> = {
   score_response: "health", // 綠：救得到
   score_wealth: "housing", // 橘金：財力
   score_convenience: "education", // 紫：便利
+  score_prosperity: "utilities", // 青藍：繁榮
 };
 
-// ── 排名方式（全台／縣市內）────────────────────────────────────────
-export type RankScope = "nation" | "county";
-const CTY_SUFFIX = "_cty";
-const baseScoreKey = (key: string) => key.endsWith(CTY_SUFFIX) ? key.slice(0, -CTY_SUFFIX.length) : key;
+// ── 排名方式（全台／縣市內／同類型）──────────────────────────────────
+export type RankScope = "nation" | "county" | "type";
+export const RANK_SCOPES: readonly RankScope[] = ["nation", "county", "type"];
+const SCOPE_SUFFIX: Record<RankScope, string> = { nation: "", county: "_cty", type: "_typ" };
+/** 「同類型」只有鄉鎮、村里級有（依 unit_type 互比） */
+export const scopeAvailable = (scope: RankScope, mode: TerritoryMode) => scope !== "type" || mode !== "grid";
+export const baseScoreKey = (key: string) => key.replace(/_(cty|typ)$/, "");
 export const isScoreKey = (key: string) => baseScoreKey(key) in SCORE_SCHEME;
-/** 標籤分數在該排名方式下的磚內欄名（縣市內＝score_*_cty） */
-export const scoreFieldFor = (key: string, scope: RankScope) => scope === "county" && isScoreKey(key) ? `${key}${CTY_SUFFIX}` : key;
+/** 四個分數標籤（雷達軸順序：應變→財力→便利→繁榮） */
+export const SCORE_KEYS = ["score_response", "score_wealth", "score_convenience", "score_prosperity"] as const;
+export type ScoreKey = (typeof SCORE_KEYS)[number];
+/** 標籤分數在該排名方式下的磚內欄名（縣市內＝score_*_cty、同類型＝score_*_typ） */
+export const scoreFieldFor = (key: string, scope: RankScope) => isScoreKey(key) ? `${baseScoreKey(key)}${SCOPE_SUFFIX[scope]}` : key;
+/** 分數欄對應的等級欄（attributes.json grades.column 的命名規則：<分數欄>_grade） */
+export const gradeFieldFor = (scoreField: string) => `${scoreField}_grade`;
 
-/** 財力與房價中位數：res9 且 sale_median_src_res=8 時，值取自所屬 res8 格（周邊約 500 公尺），卡片要加小標 */
-const NEIGHBOUR_FILLED_KEYS: ReadonlySet<string> = new Set(["score_wealth", "score_wealth_cty", "sale_unit_price_median"]);
-export function isNeighbourFilled(props: Record<string, unknown>, key: string): boolean {
-  return Number(props.res) === 9 && Number(props.sale_median_src_res) === 8 && NEIGHBOUR_FILLED_KEYS.has(key);
+// ── 等級 ──────────────────────────────────────────────────────────
+export const GRADES = ["S", "A", "B", "C", "D"] as const;
+export type Grade = (typeof GRADES)[number];
+const DEFAULT_THRESHOLDS: Record<Grade, number> = { S: 90, A: 70, B: 40, C: 15, D: 0 };
+export function gradeThresholds(attr?: Pick<TerritoryAttribute, "grades"> | null): Record<Grade, number> {
+  return { ...DEFAULT_THRESHOLDS, ...(attr?.grades?.thresholds ?? {}) } as Record<Grade, number>;
+}
+/** 由低到高的分界（D|C|B|A|S）：step 表達式與圖例共用 */
+export const gradeBreaks = (th: Record<Grade, number>) => [th.C, th.B, th.A, th.S];
+export function gradeOfScore(score: number, th: Record<Grade, number>): Grade {
+  return score >= th.S ? "S" : score >= th.A ? "A" : score >= th.B ? "B" : score >= th.C ? "C" : "D";
 }
 
-/** 不是屬性、是其他欄位的說明（例：房價中位數取自哪個解析度），面板與卡片不列 */
-export const META_KEYS: ReadonlySet<string> = new Set(["sale_median_src_res"]);
+/** 一格（或鄉鎮、村里）在某分數欄的等級狀態：有分數＝S–D；分數缺席但等級欄寫 none＝沒有（原始值 0）；兩者都缺＝未涵蓋 */
+export type GradeState =
+  | { state: "grade"; grade: Grade; score: number }
+  | { state: "none" }
+  | { state: "uncovered" };
+export function gradeStateOf(props: Record<string, unknown>, scoreField: string, th: Record<Grade, number> = DEFAULT_THRESHOLDS): GradeState {
+  const raw = props[scoreField];
+  const score = raw === undefined || raw === null || raw === "" ? NaN : Number(raw);
+  const g = props[gradeFieldFor(scoreField)];
+  if (Number.isFinite(score)) {
+    const grade = (GRADES as readonly string[]).includes(String(g)) ? (String(g) as Grade) : gradeOfScore(score, th);
+    return { state: "grade", grade, score };
+  }
+  return g === "none" ? { state: "none" } : { state: "uncovered" };
+}
 
-/** 目前上色的屬性：縣市內排名時標籤分數換成 *_cty 欄（attributes.json 有就用它，沒有就沿用全台那筆的說明）、標題加「（縣市內）」 */
+/** 財力與房價中位數：格子級本格成交不足時往上借值（sale_median_src_res 比本格 res 小），卡片要加小標並寫出借自哪一級；鄉鎮、村里不借 */
+const NEIGHBOUR_FILLED_KEYS: ReadonlySet<string> = new Set(["score_wealth", "score_wealth_cty", "sale_unit_price_median"]);
+export function borrowedFromRes(props: Record<string, unknown>, key: string): number | null {
+  const res = Number(props.res);
+  const src = Number(props.sale_median_src_res);
+  if (!NEIGHBOUR_FILLED_KEYS.has(key) || !Number.isFinite(res) || !Number.isFinite(src) || props[key] === undefined || props[key] === null) return null;
+  return src < res ? src : null;
+}
+export const isNeighbourFilled = (props: Record<string, unknown>, key: string): boolean => borrowedFromRes(props, key) !== null;
+
+/** 目前上色的屬性：標籤分數依排名方式換成 *_cty／*_typ 欄（attributes.json 有就用它，沒有就沿用全台那筆的說明）、標題加後綴 */
 export function resolveActiveAttr(
-  list: readonly TerritoryAttribute[], activeKey: string | null, scope: RankScope, countySuffix: string,
+  list: readonly TerritoryAttribute[], activeKey: string | null, scope: RankScope, scopeSuffix: string | ((scope: RankScope) => string),
   /** 標籤分數的顯示名（介面語系）；省略＝用 attributes.json 的 label */
   scoreLabel?: string,
 ): TerritoryAttribute | null {
@@ -128,24 +278,28 @@ export function resolveActiveAttr(
   const base = found && scoreLabel ? { ...found, label: scoreLabel } : found;
   const field = scoreFieldFor(activeKey, scope);
   if (!base || field === activeKey) return base;
-  const cty = list.find((a) => a.key === field);
-  return { ...(cty ?? base), key: field, label: `${base.label}${countySuffix}` };
+  const variant = list.find((a) => a.key === field);
+  const suffix = typeof scopeSuffix === "function" ? scopeSuffix(scope) : scopeSuffix;
+  return { ...(variant ?? base), key: field, label: `${base.label}${suffix}`, grades: variant?.grades ?? base.grades };
 }
 
-const TAG_SCHEME: Record<string, SchemeId> = {
+const GROUP_SCHEME: Record<string, SchemeId> = {
   交通: "transport",
   生活機能: "education",
   應變: "health",
-  房價: "housing",
+  地價: "housing",
   產業: "livestock",
-  土地: "agriculture",
+  資源: "agriculture",
   人口: "population",
   地形: "forestry",
-  標籤: "fallback",
 };
 
+function schemeOf(attr: { key: string; tag: string; group?: string }) {
+  return STATISTICS_SEQUENTIAL_SCHEMES[SCORE_SCHEME[baseScoreKey(attr.key)] ?? GROUP_SCHEME[groupOf(attr)] ?? "fallback"];
+}
+
 export function rampFor(attr: TerritoryAttribute, isDark: boolean): readonly string[] {
-  const scheme = STATISTICS_SEQUENTIAL_SCHEMES[SCORE_SCHEME[baseScoreKey(attr.key)] ?? TAG_SCHEME[attr.tag] ?? "fallback"];
+  const scheme = schemeOf(attr);
   return isDark ? scheme.darkColors : shiftDeeper(scheme.colors);
 }
 
@@ -161,10 +315,16 @@ function mixHex(a: string, b: string, t: number): string {
 }
 
 /** 選中按鈕／能力條用的代表色（色階第 4 階，夠飽和又不沉進底圖） */
-export function accentFor(attr: TerritoryAttribute | { key: string; tag: string }, isDark: boolean): string {
-  const scheme = STATISTICS_SEQUENTIAL_SCHEMES[SCORE_SCHEME[baseScoreKey(attr.key)] ?? TAG_SCHEME[attr.tag] ?? "fallback"];
+export function accentFor(attr: { key: string; tag: string; group?: string }, isDark: boolean): string {
+  const scheme = schemeOf(attr);
   const colors: readonly string[] = isDark ? scheme.darkColors : scheme.colors;
   return colors[Math.min(3, colors.length - 1)]!;
+}
+
+/** 等級色（D→S 由淺到深，同地圖色階）；徽章與雷達點用 */
+export function gradeColor(scoreKey: string, grade: Grade, isDark: boolean): string {
+  const ramp = rampFor({ key: baseScoreKey(scoreKey), label: "", tag: "標籤", kind: "score" }, isDark);
+  return ramp[GRADES.length - 1 - GRADES.indexOf(grade)]!;
 }
 
 /** 灰格底（未上色、或該格沒有該屬性＝未涵蓋）：深淺底圖各一組，細邊＋低透明度 */
@@ -173,6 +333,9 @@ export const GRID_BASE = {
   light: { fill: "#6b7280", fillOpacity: 0.06, line: "#4b5563", lineOpacity: 0.3 },
 } as const;
 export const gridBase = (isDark: boolean) => (isDark ? GRID_BASE.dark : GRID_BASE.light);
+/** 「沒有」（原始值確實是 0：3 公里內沒有設施、1 公里內沒有公司、沒有登記公司）：實心灰，和未涵蓋的斜線、未上色的淡灰底分開 */
+export const NONE_FILL = { dark: "#525a66", light: "#a3aab5" } as const;
+export const noneFill = (isDark: boolean) => (isDark ? NONE_FILL.dark : NONE_FILL.light);
 
 // ── 斷點 ──────────────────────────────────────────────────────────
 
@@ -182,6 +345,8 @@ export type ColorScale =
     /** 該級別（格子 res 或 town／village）是「0 一階＋非零值對數分級」（零值極多、分位數全是 0 時） */
     zeroSplitRes: TerritoryLevel[];
   }
+  /** 強度型：依 grades.thresholds 切 S–D 五級（colors 由 D 到 S） */
+  | { type: "grades"; colors: string[]; breaks: number[] }
   | { type: "categories"; entries: { value: string; label: string; color: string }[]; otherColor: string };
 
 function percentileEntries(stats: AttrStats): [number, number][] {
@@ -198,6 +363,12 @@ function strictlyAscending(values: number[]): number[] {
   return out;
 }
 
+/** 好讀的分界：取兩位有效數字（1,234→1,200、0.374→0.37），圖例與地圖用同一組 */
+export function niceBreak(v: number): number {
+  if (v === 0 || !Number.isFinite(v)) return v;
+  return Number(v.toPrecision(2));
+}
+
 /**
  * 分位數斷點（個數／長度／距離／中位數／村里值）。
  * 理想：stats 有 p20/p40/p60/p80 → 直接用。契約目前只保證 min/p50/p95/max →
@@ -205,7 +376,7 @@ function strictlyAscending(values: number[]): number[] {
  */
 export function quantileBreaks(stats: AttrStats | undefined): number[] {
   if (!stats) return [];
-  return insideRange(rawQuantileBreaks(stats), stats.min, stats.max);
+  return insideRange(strictlyAscending(rawQuantileBreaks(stats).map(niceBreak)), stats.min, stats.max);
 }
 
 /** 零值極多時第一個斷點（「>0」）；個數類直接用 1 */
@@ -248,7 +419,11 @@ function rawQuantileBreaks(stats: AttrStats): number[] {
 
 const LINEAR_5 = (lo: number, hi: number) => [1, 2, 3, 4].map((i) => lo + ((hi - lo) * i) / 5);
 
-function normaliseCategories(raw: unknown): { value: string; label: string; count: number }[] {
+/** 類別的計數級別：格子模式各 res 共用一組顏色（加總格子各級），鄉鎮／村里用該級 */
+export type CategoryLevel = TerritoryLevel | "grid";
+const GRID_LEVEL_KEYS = TERRITORY_RESOLUTIONS.map(String);
+
+export function normaliseCategories(raw: unknown, level: CategoryLevel = "grid"): { value: string; label: string; count: number }[] {
   if (!Array.isArray(raw)) return [];
   const out: { value: string; label: string; count: number }[] = [];
   for (const item of raw) {
@@ -257,21 +432,27 @@ function normaliseCategories(raw: unknown): { value: string; label: string; coun
       const o = item as Record<string, unknown>;
       const value = o.value ?? o.key ?? o.code ?? o.label;
       if (value === undefined || value === null) continue;
-      // count 可能是數字或 {"9":n,"8":n,"7":n}（契約 v0）：物件取最細一級排序
+      // count 可能是數字或 {"9":n,…,"town":n}：物件依目前級別取（格子模式加總各 res）
       const rawCount = o.count ?? o.n ?? 0;
-      const count = rawCount && typeof rawCount === "object"
-        ? Number((rawCount as Record<string, unknown>)["9"] ?? Object.values(rawCount as Record<string, unknown>)[0] ?? 0)
-        : Number(rawCount);
-      out.push({ value: String(value), label: String(o.label ?? o.name ?? value), count: Number.isFinite(count) ? count : 0 });
+      let count: number;
+      if (rawCount && typeof rawCount === "object") {
+        const byLevel = rawCount as Record<string, unknown>;
+        count = level === "grid"
+          ? GRID_LEVEL_KEYS.reduce((n, k) => n + (Number(byLevel[k]) || 0), 0)
+          : Number(byLevel[String(level)] ?? 0);
+      } else count = Number(rawCount);
+      out.push({ value: String(value), label: String(o.label ?? o.name ?? value).replace(/^[A-Za-z]+：/, ""), count: Number.isFinite(count) ? count : 0 });
     }
   }
   // 有 count 就由多到少排，取前 8 色；沒 count 保留檔案順序
   return out.some((c) => c.count > 0) ? [...out].sort((a, b) => b.count - a.count) : out;
 }
 
-export function buildColorScale(attr: TerritoryAttribute, isDark: boolean): ColorScale {
+const MAX_CATEGORY_COLORS = 8;
+
+export function buildColorScale(attr: TerritoryAttribute, isDark: boolean, level: CategoryLevel = "grid"): ColorScale {
   if (attr.kind === "category") {
-    const cats = normaliseCategories(attr.categories).slice(0, 8);
+    const cats = normaliseCategories(attr.categories, level).filter((c, _, all) => all.every((x) => x.count === 0) || c.count > 0).slice(0, MAX_CATEGORY_COLORS);
     return {
       type: "categories",
       entries: cats.map((c, i) => ({ value: c.value, label: c.label, color: categoricalColor(i, isDark) })),
@@ -279,6 +460,7 @@ export function buildColorScale(attr: TerritoryAttribute, isDark: boolean): Colo
     };
   }
   const colors = [...rampFor(attr, isDark)];
+  if (natureOf(attr) === "strength") return { type: "grades", colors, breaks: gradeBreaks(gradeThresholds(attr)) };
   const breaksByRes: Partial<Record<TerritoryLevel, number[]>> = {};
   const zeroSplitRes: TerritoryLevel[] = [];
   for (const res of ALL_LEVELS) {
@@ -311,20 +493,70 @@ function stepExpr(key: string, colors: readonly string[], breaks: number[]): Exp
   return expr as ExpressionSpecification;
 }
 
-/** fill-color：有該屬性才上色，缺席維持灰底（未涵蓋）；格子模式斷點依格子本身的 res 選，鄉鎮／村里模式用該級斷點 */
+// ── 三種狀態：有值／沒有（0）／未涵蓋 ────────────────────────────────
+type Expr = unknown;
+const num = (k: string) => ["to-number", ["get", k]];
+
+/** 資源組成：森林、農地、水域三者取最大（同值依此順序）；三者皆 0＝none（三類都沒有）。三比例可能重疊，合計可超過 1 */
+export function dominantResourceExpr(): Expr {
+  const [f, fa, l] = RESOURCE_PARTS.map(num);
+  return ["case",
+    ["all", [">=", f, fa], [">=", f, l], [">", f, 0]], "forest_ratio",
+    ["all", [">=", fa, l], [">", fa, 0]], "farm_ratio",
+    [">", l, 0], "lake_ratio",
+    RESOURCE_NONE];
+}
+/** 卡片用：同 dominantResourceExpr 的 JS 版；未涵蓋回 null */
+export function dominantResource(props: Record<string, unknown>): string | null {
+  const v = RESOURCE_PARTS.map((k) => (props[k] === undefined || props[k] === null ? NaN : Number(props[k])));
+  if (!Number.isFinite(v[0]!)) return null;
+  const [f, fa, l] = v.map((x) => (Number.isFinite(x) ? x : 0)) as [number, number, number];
+  if (f >= fa && f >= l && f > 0) return "forest_ratio";
+  if (fa >= l && fa > 0) return "farm_ratio";
+  if (l > 0) return "lake_ratio";
+  return RESOURCE_NONE;
+}
+
+/** 「有值」條件（上色）：一般＝該欄存在；資源組成看森林面積比 */
+export function presentExpr(attr: TerritoryAttribute): Expr {
+  return attr.key === RESOURCE_COMPOSITION_KEY ? ["has", RESOURCE_PARTS[0]] : ["has", attr.key];
+}
+/** 「沒有」條件（原始值確實是 0，畫實心灰）：分數看等級欄 none、產業組成看公司數有值、資源組成三類皆 0；其他屬性的 0 本身就是有值 */
+export function noneExpr(attr: TerritoryAttribute): Expr | null {
+  if (natureOf(attr) === "strength") return ["==", ["get", gradeFieldFor(attr.key)], "none"];
+  if (attr.key === "biz_top_div") return ["all", ["!", ["has", attr.key]], ["has", INDUSTRY_COUNT_KEY]];
+  if (attr.key === RESOURCE_COMPOSITION_KEY) return ["all", ["has", RESOURCE_PARTS[0]], ["==", dominantResourceExpr(), RESOURCE_NONE]];
+  return null;
+}
+/** 缺值斜線（未涵蓋）的 filter：不是有值、也不是「沒有」 */
+export function uncoveredFilter(attr: TerritoryAttribute): ExpressionSpecification {
+  const none = noneExpr(attr);
+  return (none ? ["all", ["!", presentExpr(attr)], ["!", none]] : ["!", presentExpr(attr)]) as ExpressionSpecification;
+}
+
+function wrapStates(attr: TerritoryAttribute, colored: Expr, isDark: boolean): ExpressionSpecification {
+  const none = noneExpr(attr);
+  const gray = gridBase(isDark).fill;
+  // 資源組成的「三類都沒有」：dominant 表達式本身回 none → match 落到 noneFill，不必另外判斷
+  return (none ? ["case", presentExpr(attr), colored, none, noneFill(isDark), gray] : ["case", presentExpr(attr), colored, gray]) as ExpressionSpecification;
+}
+
+/** fill-color：有值上色、沒有（0）實心灰、缺席維持灰底（未涵蓋，另有斜線層）；格子模式斷點依格子本身的 res 選，鄉鎮／村里模式用該級斷點 */
 export function fillColorExpr(attr: TerritoryAttribute, scale: ColorScale, isDark: boolean, mode: TerritoryMode = "grid"): ExpressionSpecification {
   const gray = gridBase(isDark).fill;
   if (scale.type === "categories") {
-    const match: unknown[] = ["match", ["to-string", ["get", attr.key]]];
+    const value = attr.key === RESOURCE_COMPOSITION_KEY ? dominantResourceExpr() : ["to-string", ["get", attr.key]];
+    const match: unknown[] = ["match", value];
     for (const e of scale.entries) match.push(e.value, e.color);
+    if (attr.key === RESOURCE_COMPOSITION_KEY) match.push(RESOURCE_NONE, noneFill(isDark));
     match.push(scale.otherColor);
-    const colored = scale.entries.length ? match : scale.otherColor;
-    return ["case", ["has", attr.key], colored, gray] as unknown as ExpressionSpecification;
+    return wrapStates(attr, scale.entries.length ? match : scale.otherColor, isDark);
   }
+  if (scale.type === "grades") return wrapStates(attr, stepExpr(attr.key, scale.colors, scale.breaks), isDark);
   if (mode !== "grid") {
     const breaks = scale.breaksByRes[mode];
     if (!breaks) return gray as unknown as ExpressionSpecification; // 該級沒 stats：整層灰
-    return ["case", ["has", attr.key], stepExpr(attr.key, scale.colors, breaks), gray] as unknown as ExpressionSpecification;
+    return wrapStates(attr, stepExpr(attr.key, scale.colors, breaks), isDark);
   }
   const byRes: unknown[] = ["match", ["to-number", ["get", "res"]]];
   let fallback: ExpressionSpecification | null = null;
@@ -337,14 +569,15 @@ export function fillColorExpr(attr: TerritoryAttribute, scale: ColorScale, isDar
   }
   if (!fallback) return gray as unknown as ExpressionSpecification; // 所有解析度都沒 stats：整層灰
   byRes.push(fallback);
-  return ["case", ["has", attr.key], byRes, gray] as unknown as ExpressionSpecification;
+  return wrapStates(attr, byRes, isDark);
 }
 
-/** fill-opacity：有值＝滑桿值（各階一致，圖例色塊即地圖實色；最淺一階不再調淡，免得和灰底／未涵蓋混淆）；未涵蓋＝灰底透明度 */
+/** fill-opacity：有值與「沒有」＝滑桿值（各階一致，圖例色塊即地圖實色）；未涵蓋＝灰底透明度 */
 export function fillOpacityExpr(attr: TerritoryAttribute | null, opacity: number, isDark: boolean): ExpressionSpecification | number {
   const base = gridBase(isDark).fillOpacity;
   if (!attr) return base;
-  return ["case", ["has", attr.key], opacity, base] as unknown as ExpressionSpecification;
+  const none = noneExpr(attr);
+  return ["case", none ? ["any", presentExpr(attr), none] : presentExpr(attr), opacity, base] as unknown as ExpressionSpecification;
 }
 
 /** 退路用：此 PMTiles source 實測以 round(zoom) 取磚（z8.5 已是 res8 磚），不是 floor。磚分配：res5 z4–7、res6 z8、res7 z9–10、res8 z11、res9 z12 */
@@ -442,4 +675,31 @@ export function coverageText(attr: TerritoryAttribute, allExcept: (list: string)
     return missing.length ? allExcept(missing.join("、")) : null;
   }
   return cov.join("、");
+}
+
+// ── 面板分組 ──────────────────────────────────────────────────────
+
+/** 有屬性的大類（依檔案 groups 順序，沒有就用 GROUP_ORDER）；沒有資料的大類不出現（spec §1 不放沒有功能的按鈕） */
+export function groupsWithData(list: readonly TerritoryAttribute[], order: readonly string[] = GROUP_ORDER): string[] {
+  const has = new Set(list.filter(isListed).map(groupOf));
+  return [...order, ...[...has].filter((g) => !order.includes(g))].filter((g) => has.has(g));
+}
+
+const NATURE_RANK: Record<AttrNature, number> = { strength: 0, composition: 1, raw: 2 };
+/**
+ * 某大類在面板上列的項目：強度型 → 組成型代表項 → 原始量（同性質維持檔案順序）。
+ * 組成細項（產業 19 大類家數、森林／農地／水域面積比）不在主清單，掛在代表項底下（parts）。
+ */
+export function groupItems(list: readonly TerritoryAttribute[], group: string): { main: TerritoryAttribute[]; parts: Map<string, TerritoryAttribute[]> } {
+  const inGroup = list.filter((a) => isListed(a) && groupOf(a) === group);
+  const parts = new Map<string, TerritoryAttribute[]>();
+  const main: TerritoryAttribute[] = [];
+  for (const a of inGroup) {
+    const comp = compositionOfPart(a.key);
+    if (comp && inGroup.some((x) => x.key === comp.key)) {
+      parts.set(comp.key, [...(parts.get(comp.key) ?? []), a]);
+    } else main.push(a);
+  }
+  main.sort((x, y) => NATURE_RANK[natureOf(x)] - NATURE_RANK[natureOf(y)]);
+  return { main, parts };
 }
