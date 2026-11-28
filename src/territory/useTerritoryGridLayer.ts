@@ -197,7 +197,15 @@ export function useTerritoryGridLayer(
     if (!map || !safeIsStyleLoaded(map as MapboxMap)) retryTimer = setInterval(retry, 200);
 
     // 換底圖：setStyle 晚於本 effect 重跑時，style.load 後再補一次（同 useSlopeVectorLayer）
-    const onStyleLoad = () => { if (!cancelled) setTimeout(retry, 0); };
+    // style.load 當下 isStyleLoaded 常因圖磚載入中回 false：補一次不成就改輪詢，否則換底圖後格子整層消失（淡色底圖實測）
+    const onStyleLoad = () => {
+      if (cancelled) return;
+      setTimeout(() => {
+        if (cancelled) return;
+        retry();
+        if (!retryTimer && !(mapRef.current && mapRef.current.getLayer(ls.fill))) retryTimer = setInterval(retry, 200);
+      }, 0);
+    };
     const bound = map as MapboxMap | null;
     if (bound && open) {
       bound.on("style.load", onStyleLoad);
