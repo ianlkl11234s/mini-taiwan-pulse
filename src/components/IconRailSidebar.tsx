@@ -33,7 +33,7 @@ import { LAYER_PANELS, resolveLayerPanel, type LayerPanelId } from "./sidebar/la
 import { countryStore, useCountry, type CountryFlyMode } from "../state/countryStore";
 import type { CountryCode } from "../constants/countries";
 import { railPalette, RailThemeContext, useRailTheme } from "./sidebar/railTheme";
-import { maxHeightAboveLongTermBar } from "./longTermBar/longTermBarLayout";
+import { LONG_TERM_BAR_RESERVE_VAR, maxHeightAboveLongTermBar } from "./longTermBar/longTermBarLayout";
 import { TerritoryPanel } from "../territory/TerritoryPanel";
 import { territoryStore } from "../territory/territoryStore";
 
@@ -104,6 +104,11 @@ type PanelId = LayerPanelId | "locations" | "datasource" | "territory";
 
 const RAIL_WIDTH = 56;
 const PANEL_WIDTH = 288;
+/**
+ * 領土格面板（版型 A）貼滿左側可用高度：底緣停在左下時間軸上方 16（時間軸底距 mapBottomInset＋收合高度約 40），
+ * 長期時間條出現時再讓到它上緣；內容在面板內捲動。
+ */
+const TERRITORY_PANEL_HEIGHT = `calc(100vh - ${LAYOUT.leftDockTop}px - max(${LAYOUT.mapBottomInset + 56}px, var(${LONG_TERM_BAR_RESERVE_VAR}, 0px)))`;
 
 export function IconRailSidebar({
   visibility, lockedKeys, expandedLayer, viewMode, displayMode,
@@ -436,7 +441,8 @@ export function IconRailSidebar({
               left: RAIL_WIDTH + 8,
               top: LAYOUT.leftDockTop,
               width: compactLayers ? MONITOR_SPLIT_DOCK.layersWidth : PANEL_WIDTH,
-              maxHeight: compactLayers ? `${MONITOR_SPLIT_DOCK.layersMaxVh * 100}vh` : maxHeightAboveLongTermBar("70vh"),
+              maxHeight: compactLayers ? `${MONITOR_SPLIT_DOCK.layersMaxVh * 100}vh` : activePanel === "territory" ? TERRITORY_PANEL_HEIGHT : maxHeightAboveLongTermBar("70vh"),
+              height: !compactLayers && activePanel === "territory" ? TERRITORY_PANEL_HEIGHT : undefined,
               background: BG_PANEL,
               border: `1px solid ${PANEL_BORDER}`,
               boxShadow: ELEVATION.lg,

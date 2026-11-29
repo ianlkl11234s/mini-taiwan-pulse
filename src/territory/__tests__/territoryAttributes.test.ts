@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  buildColorScale, coverageText, fillColorExpr, fillOpacityExpr, gridBase, isNeighbourFilled, quantileBreaks,
-  resolveActiveAttr, scoreFieldFor, zeroSplitBreaks, ZERO_SPLIT_EPS, type TerritoryAttribute,
+  availableAtRes, borrowedFromRes, buildColorScale, coverageText, fillColorExpr, fillOpacityExpr, gridBase, isNeighbourFilled, levelNote, quantileBreaks,
+  resolveActiveAttr, scoreFieldFor, unavailableReason, villageTooFar, zeroSplitBreaks, zoomToRes, ZERO_SPLIT_EPS, type TerritoryAttribute,
 } from "../territoryAttributes";
 
 const attr = (over: Partial<TerritoryAttribute>): TerritoryAttribute => ({ key: "k", label: "屬性", tag: "交通", kind: "count", ...over });
@@ -32,12 +32,19 @@ describe("領土格色階斷點", () => {
     expect(zeroSplitBreaks({ min: 0, max: 10, p20: 0, p40: 1, p60: 3, p80: 6 }, "count")).toBeNull();
   });
 
-  it("比例 0–1、分數 0–100 用等距五階", () => {
+  it("比例 0–1 用等距五階；分數（強度型）依 grades 切 S–D（15／40／70／90），不用 20 分一級", () => {
     const r = buildColorScale(attr({ kind: "ratio" }), true);
-    const s = buildColorScale(attr({ kind: "score" }), true);
-    if (r.type !== "steps" || s.type !== "steps") throw new Error("steps expected");
+    const s = buildColorScale(attr({ key: "score_response", kind: "score" }), true);
+    if (r.type !== "steps" || s.type !== "grades") throw new Error("steps/grades expected");
     expect(r.breaksByRes[9]).toEqual([0.2, 0.4, 0.6, 0.8]);
-    expect(s.breaksByRes[7]).toEqual([20, 40, 60, 80]);
+    expect(s.breaks).toEqual([15, 40, 70, 90]);
+    const custom = buildColorScale(attr({ key: "score_wealth", kind: "score", grades: { column: "score_wealth_grade", thresholds: { S: 95, A: 75, B: 50, C: 20, D: 0 } } }), true);
+    if (custom.type !== "grades") throw new Error("grades expected");
+    expect(custom.breaks).toEqual([20, 50, 75, 95]);
+  });
+
+  it("原始量分界取兩位有效數字（好讀）", () => {
+    expect(quantileBreaks({ min: 0, max: 5000, p20: 123.4, p40: 456.7, p60: 1234.5, p80: 2345.6 })).toEqual([120, 460, 1200, 2300]);
   });
 });
 
@@ -67,9 +74,11 @@ describe("全台／縣市內排名切換", () => {
     attr({ key: "farm_ratio", label: "農地面積比", tag: "土地", kind: "ratio" }),
   ];
 
-  it("分數欄名：縣市內加 _cty，一般屬性不變", () => {
+  it("分數欄名：縣市內加 _cty、同類型加 _typ，一般屬性不變；繁榮度同樣適用", () => {
     expect(scoreFieldFor("score_wealth", "nation")).toBe("score_wealth");
     expect(scoreFieldFor("score_wealth", "county")).toBe("score_wealth_cty");
+    expect(scoreFieldFor("score_prosperity", "type")).toBe("score_prosperity_typ");
+    expect(scoreFieldFor("score_response_cty", "type")).toBe("score_response_typ");
     expect(scoreFieldFor("farm_ratio", "county")).toBe("farm_ratio");
   });
 
@@ -82,15 +91,21 @@ describe("全台／縣市內排名切換", () => {
 });
 
 describe("房價取自周邊（sale_median_src_res）", () => {
-  it("只有 res9 且 src_res=8 時，財力與房價中位數加小標", () => {
-    const filled = { res: 9, sale_median_src_res: 8 };
+  it("來源解析度比本格小（往上借）時，財力與房價中位數加小標，並回傳借自哪一級", () => {
+    const filled = { res: 9, sale_median_src_res: 8, score_wealth: 50, score_wealth_cty: 40, sale_unit_price_median: 30 };
     expect(isNeighbourFilled(filled, "score_wealth")).toBe(true);
     expect(isNeighbourFilled(filled, "score_wealth_cty")).toBe(true);
     expect(isNeighbourFilled(filled, "sale_unit_price_median")).toBe(true);
     expect(isNeighbourFilled(filled, "sale_count")).toBe(false);
-    expect(isNeighbourFilled({ res: 9, sale_median_src_res: 9 }, "score_wealth")).toBe(false);
-    expect(isNeighbourFilled({ res: 8, sale_median_src_res: 8 }, "score_wealth")).toBe(false);
-    expect(isNeighbourFilled({ res: 9 }, "score_wealth")).toBe(false);
+    expect(borrowedFromRes({ res: 9, sale_median_src_res: 7, score_wealth: 1 }, "score_wealth")).toBe(7);
+    expect(borrowedFromRes({ res: 8, sale_median_src_res: 7, score_wealth: 1 }, "score_wealth")).toBe(7);
+    expect(isNeighbourFilled({ res: 9, sale_median_src_res: 9, score_wealth: 1 }, "score_wealth")).toBe(false);
+    expect(isNeighbourFilled({ res: 8, sale_median_src_res: 8, score_wealth: 1 }, "score_wealth")).toBe(false);
+    expect(isNeighbourFilled({ res: 9, score_wealth: 1 }, "score_wealth")).toBe(false);
+    // 鄉鎮／村里沒有 res 也沒有借值欄
+    expect(isNeighbourFilled({ level: "town", score_wealth: 1 }, "score_wealth")).toBe(false);
+    // 值本身缺席（未涵蓋）不標借值
+    expect(isNeighbourFilled({ res: 9, sale_median_src_res: 8 }, "score_wealth")).toBe(false);
   });
 });
 
@@ -101,5 +116,67 @@ describe("涵蓋範圍白話", () => {
     expect(coverageText(attr({ coverage: ["臺北市", "新北市"] }), allExcept)).toBe("臺北市、新北市");
     const most = ["臺北市", "新北市", "桃園市", "臺中市", "臺南市", "高雄市", "基隆市", "新竹市", "嘉義市", "新竹縣", "苗栗縣", "彰化縣", "南投縣", "雲林縣", "嘉義縣", "屏東縣", "宜蘭縣", "花蓮縣", "臺東縣", "澎湖縣"];
     expect(coverageText(attr({ coverage: most }), allExcept)).toBe("全台（不含金門縣、連江縣）");
+  });
+});
+
+describe("縮放對應解析度（res5 z4–7、res6 z8、res7 z9–10、res8 z11、res9 z12）", () => {
+  it("以 round(zoom) 分配", () => {
+    expect([4, 6.4, 7.4].map(zoomToRes)).toEqual([5, 5, 5]);
+    expect([7.6, 8, 8.4].map(zoomToRes)).toEqual([6, 6, 6]);
+    expect([8.6, 9, 10.4].map(zoomToRes)).toEqual([7, 7, 7]);
+    expect([10.6, 11, 11.4].map(zoomToRes)).toEqual([8, 8, 8]);
+    expect([11.6, 12, 15].map(zoomToRes)).toEqual([9, 9, 9]);
+  });
+  it("村里界 z6 起才有", () => {
+    expect(villageTooFar(5.4)).toBe(true);
+    expect(villageTooFar(5.5)).toBe(false);
+  });
+});
+
+describe("屬性可用級別（levels 優先、退回 min_res）", () => {
+  it("有 levels 以它為準，接受 town／village", () => {
+    const a = attr({ kind: "count", levels: ["9", "8", "7", "town"], min_res: 5 });
+    expect(availableAtRes(a, 9)).toBe(true);
+    expect(availableAtRes(a, 6)).toBe(false);
+    expect(availableAtRes(a, "town")).toBe(true);
+    expect(availableAtRes(a, "village")).toBe(false);
+  });
+  it("沒有 levels 時退回 min_res（更細的級不可用）", () => {
+    const a = attr({ kind: "count", min_res: 8 });
+    expect(availableAtRes(a, 8)).toBe(true);
+    expect(availableAtRes(a, 9)).toBe(false);
+  });
+  it("不可用原因：格子太大→放大、太細→縮小、行政區或沒有格子級→此級不提供", () => {
+    const a = attr({ levels: ["9", "8", "7"] });
+    expect(unavailableReason(a, 5)).toBe("zoomIn");
+    expect(unavailableReason(a, 6)).toBe("zoomIn");
+    expect(unavailableReason(attr({ levels: ["6", "5"] }), 9)).toBe("zoomOut");
+    expect(unavailableReason(a, "town")).toBe("notAtLevel");
+    expect(unavailableReason(attr({ levels: ["town", "village"] }), 8)).toBe("notAtLevel");
+  });
+  it("level_notes 對應級別優先，否則退回 note", () => {
+    const a = attr({ note: "通用", level_notes: { town: "鄉鎮版" } });
+    expect(levelNote(a, "town")).toBe("鄉鎮版");
+    expect(levelNote(a, 9)).toBe("通用");
+  });
+});
+
+describe("鄉鎮／村里的色階", () => {
+  it("斷點來自 stats[town]／stats[village]；fill 不用格子 res 分段", () => {
+    const a = attr({ kind: "count", stats: { town: { min: 0, max: 100, p20: 5, p40: 10, p60: 20, p80: 50 }, "9": { min: 0, max: 9, p20: 1, p40: 2, p60: 3, p80: 4 } } });
+    const scale = buildColorScale(a, true);
+    if (scale.type !== "steps") throw new Error("steps expected");
+    expect(scale.breaksByRes.town).toEqual([5, 10, 20, 50]);
+    expect(scale.breaksByRes.village).toBeUndefined();
+    const expr = fillColorExpr(a, scale, true, "town") as unknown as unknown[];
+    expect(expr[0]).toBe("case");
+    expect(JSON.stringify(expr)).not.toContain('"res"');
+    expect(fillColorExpr(a, scale, true, "village")).toBe(gridBase(true).fill);
+  });
+  it("res5／res6 的斷點也建出來", () => {
+    const a = attr({ kind: "count", stats: { "5": { min: 1, max: 90, p20: 3, p40: 5, p60: 9, p80: 30 } } });
+    const scale = buildColorScale(a, true);
+    if (scale.type !== "steps") throw new Error("steps expected");
+    expect(scale.breaksByRes[5]).toEqual([3, 5, 9, 30]);
   });
 });
