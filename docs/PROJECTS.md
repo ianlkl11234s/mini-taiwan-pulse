@@ -19,7 +19,9 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 
 **2026-11-30 現況**：正式站 v2.50.0（`pulse-facts prod` 確認）。develop 只領先一個功能 PR：#1277 選舉活動改讀站主私人檔，**下一次發版後要緊接著做 OWD-4 收尾**（重建 pulse-host coral-private → 站主目視 → 最後才撤 RPC，見下表「mini #1277」列）。
 
-**收集器異常（11-27 起，VM 巡檢 11-29 報告）**：台電 3 支（`power_taipower`、`nuclear_radiation`、`lightning_events`）逾時，水利署 5 支（`river_water_level`、`groundwater_level`、`water_reservoir`、`water_reservoir_daily_ops`、`wra_drought_alert`）回應不是 JSON，對應 `live.*` 表停寫；要 SSH pulse-host 看原始回應，見 BACKLOG COL-SRC-1。
+**收集器異常（11-27 起，VM 巡檢 11-29 報告）**：台電 3 支（`power_taipower`、`nuclear_radiation`、`lightning_events`）逾時，水利署 5 支（`river_water_level`、`groundwater_level`、`water_reservoir`、`water_reservoir_daily_ops`、`wra_drought_alert`）回應不是 JSON，對應 `live.*` 表停寫；要 SSH pulse-host 看原始回應，見 BACKLOG COL-PWR-WRA-1。
+
+**空品微型感測器觀測時間停在 09-01**（週巡檢 `docs/audit/weekly/2026-W49.md` R2）：`live.micro_sensor_readings` 每天仍寫約 28 MB，但 observed_at 都是 2026-09-01，正式站可能把舊讀值當即時顯示；見 BACKLOG COL-MICRO-1。
 
 **國道車速手動抓取停在 11-26**（FWY-2 排程還沒排）：見下表。
 
@@ -65,7 +67,7 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 - 2026 選舉：投票日 11-28 已過；活動地圖最終版轉站主私人檔（OWD-4，#1277 待發版）；開票結果隨 v2.50.0 上線，12-04 後中選會公告再複驗。
 - 高公局補接：六個靜態圖層與加油站國道欄位隨 v2.47.0 上線（正式站目視 FWY-4 未做）；車速回放前端 FWY-1、排程 FWY-2 未做。
 - 國際新聞：7 天完整載入與月檔隨 v2.46.0 上線；每月回看掛法 GNEWS-6 等站主。
-- 收集器：台電與水利署來源 11-27 起失敗（COL-SRC-1）。
+- 收集器：台電與水利署來源 11-27 起失敗（COL-PWR-WRA-1）；微型感測器觀測時間停在 09-01（COL-MICRO-1）。
 
 ## 進行中與待拍板
 
@@ -121,7 +123,7 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 | 資料保留期限（Supabase／R2／collector 最長 6 個月） | 🟡 | 底線:期限 | 使用者 2026-11-07 拍板；gp #208／#212 mig 505–510 已於 **11-07 晚套用**（510 drop 20 張冷存表，約少 3.77 GiB；冷存檔在 S3 `supabase-export/`） | 清理首跑 11-12 已驗（5 晚無失敗），iot_wra 約 11-14 追平；第 2 群約 21＋22 張表（WA-3）；DB-1 晚間補表大小 | BACKLOG WA-3；ADR-0026 | 2026-11-08 |
 | R2 獨有資料補回 S3 | 🟡 | 底線:備份 | warehouse packages 約 6 GB、pulse-staging `_detect` 約 1.09 GB、`sim/v1` 只在 R2；補傳進行中 | ST-2：補完後在產生流程尾端加上傳 S3；ADR-1 補正 ADR-0026；還原演練 BKP-1（Supabase 還原到新專案，需使用者操作）、BKP-2（pulse-host 從零重建）、BKP-3（`auth.users` 進 S3 備份） | BACKLOG ST-2／ADR-1／BKP-1～3 | 2026-11-10 |
 | 站主資料改存法（owner-data） | 🟡 | 底線:授權 | 第 1 批畜牧（v2.28.0）、第 2 批能源與石化（v2.29.0）上線並經使用者驗收；mig 514／515 撤 14 支 RPC | OWD-4 第 3 批（EA、Coillte、water1944；選舉活動 11-28 後）；SR-1 撤 static RPC（~11-20，原 11-15 未做）、SR-2 | `../.gis-agent-system/projects/2026-10-zeabur-migration/owner-only-storage-plan.md`；BACKLOG F 群 | 2026-11-08 |
-| 開發系統與告警整併 | 🔵 | 北極星:開發系統 | 健檢完成（自動化清單 A1–A15）；11-09 branch protection、hook 修復；11-10：入口文件檢查（#997）、開場落後提示（#1003）、required `ci-ok`、7 repo Dependabot alerts、四個守門排程（#999）、pulse-data／MCP 補 CI、sql-lint L3（gp #238）、開場瘦身第一輪（52.9K→31.3K 字，模擬值） | ALERT-1 剩 aisstream／VM 接告警；CI-8 Dependabot 已回讀（analytics 0、gis-platform 1 low），`dependabot.yml` 待決；DEV-4 瘦身剩項；DEV-5 個人全域 CLAUDE.md 待決；DEV-8～12、CI-6（CHANGELOG 凍結檢查 mini #1192 與 merge:develop 工具 #1195 已於 11-24 合 develop）、MCP-3；ASSET-1 215 檔補進 lock；SQLL-2 文件補寫 L3；DISK-1 package-cache 整併 | BACKLOG G 群 | 2026-11-10 |
+| 開發系統與告警整併 | 🔵 | 北極星:開發系統 | 健檢完成（自動化清單 A1–A15）；11-09 branch protection、hook 修復；11-10：入口文件檢查（#997）、開場落後提示（#1003）、required `ci-ok`、7 repo Dependabot alerts、四個守門排程（#999）、pulse-data／MCP 補 CI、sql-lint L3（gp #238）、開場瘦身第一輪（52.9K→31.3K 字，模擬值） | ALERT-1 剩 aisstream／VM 接告警；CI-8 Dependabot 已回讀（analytics 0、gis-platform 1 low），`dependabot.yml` 待決；DEV-4 瘦身剩項；DEV-5 個人全域 CLAUDE.md 待決；DEV-8、DEV-10～12（cwd 警告 hook 已於 11-30 關閉）、CI-6（CHANGELOG 凍結檢查 mini #1192 與 merge:develop 工具 #1195 已於 11-24 合 develop）、MCP-3；ASSET-1 215 檔補進 lock；SQLL-2 文件補寫 L3；DISK-1 package-cache 整併 | BACKLOG G 群 | 2026-11-10 |
 | 任務看板試行 | 🔵 | 北極星:開發系統 | 私人 repo `pulse-board`＋GitHub Project 已建，領票指令 `~/.local/bin/ticket`；試行期 BACKLOG 仍是待辦正本，票上寫 BACKLOG ID | 試行一段時間再決定是否取代（2026-11-24 看板已有 117 張票，多為國家盤點票）；`ticket` 與看板狀態欄未同步見 BOARD-2 | BACKLOG BOARD-1／BOARD-2 | 2026-11-24 |
 | 資料來源追蹤一條龍（ADR-0018／0024） | 🟡 | 底線:資料正確 | 2026-11-19 步驟 1／2／3／5 上線：誤報修正與快照修復（pulse-data #126）、清單改比對我方基準 `_detect/baseline/`（#127；重發 11-18 清單：需要更新 0、待確認 200）、87 份補 runner（#128）、collector 執行收據（gp mig 558 已套正式 DB、collectors #210 已部署 pulse-host、pulse-data #129）；R2 舊紀錄金鑰已清。偵測維持雲端 routine＋HiCloud VM（不搬 Oracle） | 11-23 首輪確認（見有期限的事）→ 步驟 4 試點候選清單給站主挑（5–10 份可退版資料）→ 4b 靜態檔／Supabase 退版設計稿；後續 SRCT-1～4 | `../.gis-agent-system/projects/2026-11-18-source-tracking-phase2/PLAN.md`、`../.gis-agent-system/decisions/0024-source-tracking-and-change-log.md` | 2026-11-20 |
 
