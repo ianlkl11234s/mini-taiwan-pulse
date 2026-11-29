@@ -11,7 +11,8 @@ import { FONT_WEIGHT } from "../styles/designTokens";
 import { useLocale } from "../state/localeStore";
 import { useTerritoryText } from "./territoryText";
 import {
-  availableAtRes, buildColorScale, colorsForBreaks, coverageText, displayUnit, gradeThresholds, GRADES, INDUSTRY_SPEC_KEY, INDUSTRY_TOP_KEY, isFraction, levelOf, natureOf,
+  availableAtRes, buildColorScale, colorsForBreaks, coverageText, displayUnit, gradeThresholds, GRADES, INDUSTRY_SPEC_KEY, INDUSTRY_TOP_KEY, isFraction, isMeters, levelOf, linearFraction, natureOf,
+  territoryLang,
   noneFill, RESOURCE_COMPOSITION_KEY, TERRITORY_RESOLUTIONS, unavailableReason, ZERO_SPLIT_EPS,
   type TerritoryAttribute, type TerritoryLevel,
 } from "./territoryAttributes";
@@ -25,31 +26,35 @@ export function useHasTerritoryLegend(): boolean {
 }
 
 export function TerritoryLegendSection({ isDark }: { isDark: boolean }) {
-  const { open, opacity, mode, res, gridSize } = useTerritory();
+  const { open, opacity, mode, res, gridSize, selected } = useTerritory();
   const { active } = useTerritoryModel(open);
   if (!open || !active) return null;
   return (
     <LegendFillOpacityCtx.Provider value={opacity}>
       <div>
-        <TerritoryLegend attr={active} isDark={isDark} level={levelOf(mode, res)} fixed={mode === "grid" && gridSize !== "auto"} />
+        <TerritoryLegend attr={active} isDark={isDark} level={levelOf(mode, res)} fixed={mode === "grid" && gridSize !== "auto"} cardOpen={selected !== null} />
       </div>
     </LegendFillOpacityCtx.Provider>
   );
 }
 
-function TerritoryLegend({ attr, isDark, level, fixed }: { attr: TerritoryAttribute; isDark: boolean; level: TerritoryLevel; fixed: boolean }) {
-  const { formatNumber } = useLocale();
+/** cardOpen：領土卡開著時圖例高度有上限（App 40%），註記縮短（不列涵蓋範圍長句，卡片的未涵蓋狀態已標示），全文才放得下（TERR-4） */
+function TerritoryLegend({ attr, isDark, level, fixed, cardOpen }: { attr: TerritoryAttribute; isDark: boolean; level: TerritoryLevel; fixed: boolean; cardOpen: boolean }) {
+  const { formatNumber, active: locale } = useLocale();
+  const lang = territoryLang(locale);
   const T = useTerritoryText();
   const isGridLevel = typeof level === "number";
   const scale = useMemo(() => buildColorScale(attr, isDark, isGridLevel ? "grid" : level), [attr, isDark, isGridLevel, level]);
   const cov = coverageText(attr, T.allExcept);
   const fraction = isFraction(attr);
-  const unit = displayUnit(attr);
+  const unit = displayUnit(attr, lang);
+  const meters = isMeters(attr);
   const nature = natureOf(attr);
   const fmt = (v: number): string => {
     if (v === ZERO_SPLIT_EPS) return ">0";
-    if (fraction) return `${formatNumber(v * 100, { maximumFractionDigits: 0 })}%`;
-    if (unit === "公尺" && Math.abs(v) >= 1000) return `${formatNumber(v / 1000, { maximumFractionDigits: 1 })}k`;
+    // 原始量的面積比用分位數分界，常小於 1%：小數位跟著數量級走
+    if (fraction) { const pct = Math.abs(v * 100); return `${formatNumber(v * 100, { maximumFractionDigits: pct === 0 || pct >= 10 ? 0 : pct >= 1 ? 1 : 2 })}%`; }
+    if (meters && Math.abs(v) >= 1000) return `${formatNumber(v / 1000, { maximumFractionDigits: 1 })}k`;
     const abs = Math.abs(v);
     return formatNumber(v, { maximumFractionDigits: abs >= 10 ? 0 : abs >= 1 ? 1 : 2 });
   };
@@ -63,18 +68,22 @@ function TerritoryLegend({ attr, isDark, level, fixed }: { attr: TerritoryAttrib
     body = <LegendNote>{fixed && reason !== "notAtLevel" ? T.gridSizeNotProvided : reason === "zoomIn" ? T.legendNoStatsZoomIn : reason === "zoomOut" ? T.legendNoStatsAtRes : T.legendNotAtLevel}</LegendNote>;
   } else if (scale.type === "grades") {
     const th = gradeThresholds(attr);
+    // 「沒有」（原始值 0）只有資料宣告了 none 等級才列（應變、財力、土地安穩度沒有 none）
+    const hasNone = !attr.grades?.text || "none" in attr.grades.text;
     body = (
       <>
         <SwatchSteps colors={scale.colors} breaks={[...GRADES].reverse()} />
         <LegendNote style={{ marginTop: 3 }}>{T.legendGradeRule(th)}</LegendNote>
         <div style={{ display: "flex", flexDirection: "column", gap: 3, marginTop: 4 }}>
-          <LegendRow swatch={<SwatchSquare color={noneFill(isDark)} />}>{T.legendNone}</LegendRow>
+          {hasNone && <LegendRow swatch={<SwatchSquare color={noneFill(isDark)} />}>{T.legendNone}</LegendRow>}
           {hatchRow}
         </div>
+        {attr.key.startsWith("score_stability") && <LegendNote style={{ marginTop: 3 }}>{T.stabilityScope}</LegendNote>}
       </>
     );
   } else if (scale.type === "categories") {
-    const label = (value: string, fallback: string) => (attr.key === "unit_type" ? T.unitType(value) ?? fallback : fallback);
+    const label = (value: string, fallback: string) => (attr.kind === "flag" ? (value === "1" ? T.flagYes : T.flagNo)
+      : attr.key === "unit_type" ? T.unitType(value) ?? fallback : fallback);
     const noneLabel = attr.key === INDUSTRY_TOP_KEY ? T.legendNoneIndustry : attr.key === INDUSTRY_SPEC_KEY ? T.legendNoneSpec : attr.key === RESOURCE_COMPOSITION_KEY ? T.legendNoneResource : null;
     const total = Array.isArray(attr.categories) ? attr.categories.length : 0;
     body = (
@@ -85,13 +94,13 @@ function TerritoryLegend({ attr, isDark, level, fixed }: { attr: TerritoryAttrib
         {!scale.groups && total > scale.entries.length && <LegendRow swatch={<SwatchSquare color={scale.otherColor} />}>{T.legendOther}</LegendRow>}
         {noneLabel && <LegendRow swatch={<SwatchSquare color={noneFill(isDark)} />}>{noneLabel}</LegendRow>}
         {hatchRow}
-        <LegendNote>{attr.key === INDUSTRY_SPEC_KEY ? T.legendSpecClass : T.legendTopClass}{scale.groups ? `；${T.legendIndustryGroups}` : ""}{attr.key === RESOURCE_COMPOSITION_KEY ? `；${T.resourceOverlap}` : attr.key === "unit_type" ? `；${T.unitTypeNote}` : ""}</LegendNote>
+        {attr.kind !== "flag" && <LegendNote>{attr.key === INDUSTRY_SPEC_KEY ? T.legendSpecClass : T.legendTopClass}{scale.groups ? `；${T.legendIndustryGroups}` : ""}{attr.key === RESOURCE_COMPOSITION_KEY ? `；${T.resourceOverlap}` : attr.key === "unit_type" ? `；${T.unitTypeNote}` : ""}</LegendNote>}
       </div>
     );
   } else {
     const breaks = scale.breaksByRes[level];
     const stats = attr.stats?.[String(level)];
-    const linear = attr.kind === "ratio" && fraction;
+    const linear = linearFraction(attr);
     if (!linear && !stats) {
       body = <LegendNote>{T.legendNoStatsAtRes}</LegendNote>;
     } else if (!breaks || breaks.length === 0) {
@@ -113,12 +122,12 @@ function TerritoryLegend({ attr, isDark, level, fixed }: { attr: TerritoryAttrib
   }
   return (
     <>
-      <LegendTitle zh={<>{attr.label}{unit && nature === "raw" ? <span style={{ fontWeight: FONT_WEIGHT.regular }}>（{unit === "公尺" ? T.legendMeters : unit}）</span> : null}</>} />
+      <LegendTitle zh={<>{attr.label}{unit && nature === "raw" ? <span style={{ fontWeight: FONT_WEIGHT.regular }}>（{meters ? T.legendMeters : unit}）</span> : null}</>} />
       {body}
       <LegendNote>
         {T.resNote(T.levelLabel(level))}
         {fixed ? `；${T.gridSizeFixedLegend}` : ""}
-        {cov ? `；${T.coverageOnly(cov)}` : ""}
+        {cov && !cardOpen ? `；${T.coverageOnly(cov)}` : ""}
         {attr.kind === "village_value" && isGridLevel ? `；${T.villageValueNote}` : ""}
       </LegendNote>
     </>

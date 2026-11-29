@@ -143,5 +143,16 @@
   "territory.gridSize.loadingGeom": "領土格格子形狀",
   "territory.gridSize.loadingColumn": "領土格屬性欄",
   "territory.gridSize.loadingCell": "領土格格子屬性",
-  "territory.gridSize.notAtSize": "這個格子大小沒有資料"
+  "territory.gridSize.notAtSize": "這個格子大小沒有資料",
+  "territory.flag.yes": "是",
+  "territory.flag.no": "否",
+  "territory.score.tourism.label": "觀光魅力",
+  "territory.score.tourism.blurb": "3 公里內的景點、文化資產、旅宿、露營區，越近算越多",
+  "territory.score.stability.label": "土地安穩度",
+  "territory.score.stability.blurb": "越高越安穩；只看崩塌、土石流、淹水潛勢，不含地震、土壤液化、活動斷層",
+  "territory.score.stability.scope": "只看崩塌、土石流、淹水潛勢，不含地震、土壤液化、活動斷層",
+  "territory.group.hazard": "災害",
+  "territory.group.tourism": "觀光文化",
+  "territory.groupDesc.hazard": "崩塌、土石流、淹水潛勢",
+  "territory.groupDesc.tourism": "景點、古蹟、旅宿、寺廟教會"
 }
