@@ -61,7 +61,7 @@
 - FB-139：analytics `urban_zoning/01_fetch_official.py` 仍帶 `--insecure`（2026-11-30 查 origin/master）；先測新北站憑證是否已正常，正常就拿掉。
 - CI-10 第 (3) 點：唯讀確認 IAM 使用者 `pulse-r2-sync` 只能讀 `deploy-assets/`。
 - CI-8：站主決定要不要 `dependabot.yml` 後，加檔約 10 分鐘。
-- PII-5：站主清空垃圾桶（1 分鐘，Claude 不代清）；THL-1 的泰國原始檔抽驗要先做完。
+- PII-5：站主清空垃圾桶（1 分鐘，Claude 不代清）；THL-1 的泰國原始檔抽驗要先做完。⚠️ 2026-11-30 夜間整理把 48 個 worktree 搬進 `~/.Trash/worktrees-20261130/`，獨有檔比對（`GIS/_worktree-backups/2026-11-30/trash_unique_files.tsv`）看過之前不要清空垃圾桶；只想清個資時，只刪 PII-5 列出的資料夾。
 - G016、SB-1：站主在 AWS／Supabase 後台各點一次（停用舊金鑰、刪不用的 project），G016 可以併 SEC-6。
 - 不到 30 分鐘但影響大、須站主拍板的：SEC-14 輪換寫死的資料庫憑證（與 SEC-6、SEC-13 同一次）。
 
