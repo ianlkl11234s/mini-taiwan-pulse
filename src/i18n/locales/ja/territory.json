@@ -142,5 +142,6 @@
   "territory.gridSize.loadingIds": "テリトリーグリッドのセル一覧",
   "territory.gridSize.loadingGeom": "テリトリーグリッドのセル形状",
   "territory.gridSize.loadingColumn": "テリトリーグリッドの属性",
-  "territory.gridSize.loadingCell": "テリトリーグリッドのセル属性"
+  "territory.gridSize.loadingCell": "テリトリーグリッドのセル属性",
+  "territory.gridSize.notAtSize": "このセルサイズにはデータなし"
 }

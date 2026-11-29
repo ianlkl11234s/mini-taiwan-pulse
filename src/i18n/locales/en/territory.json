@@ -142,5 +142,6 @@
   "territory.gridSize.loadingIds": "Territory grid cell list",
   "territory.gridSize.loadingGeom": "Territory grid cell shapes",
   "territory.gridSize.loadingColumn": "Territory grid attribute",
-  "territory.gridSize.loadingCell": "Territory grid cell attributes"
+  "territory.gridSize.loadingCell": "Territory grid cell attributes",
+  "territory.gridSize.notAtSize": "Not available at this cell size"
 }

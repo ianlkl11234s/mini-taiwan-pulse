@@ -142,5 +142,6 @@
   "territory.gridSize.loadingIds": "領土格格子清單",
   "territory.gridSize.loadingGeom": "領土格格子形狀",
   "territory.gridSize.loadingColumn": "領土格屬性欄",
-  "territory.gridSize.loadingCell": "領土格格子屬性"
+  "territory.gridSize.loadingCell": "領土格格子屬性",
+  "territory.gridSize.notAtSize": "這個格子大小沒有資料"
 }

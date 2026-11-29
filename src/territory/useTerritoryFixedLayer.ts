@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import type { GeoJSONSource, Map as MapboxMap, MapMouseEvent } from "mapbox-gl";
 import { cellToBoundary, latLngToCell } from "h3-js";
 import { createTerritoryCellsLayer, TERRITORY_CELLS_LAYER_ID, type TerritoryCellsCustomLayer } from "../map/territoryCellsCustomLayer";
-import { mapSeamColor } from "../map/mapStyleScale";
+import { MISSING_HATCH, mapSeamColor } from "../map/mapStyleScale";
 import { SELECTION_RING } from "../styles/designTokens";
 import { availableAtRes, buildColorScale, gridBase, type TerritoryAttribute, type TerritoryRes } from "./territoryAttributes";
 import { loadColpackColumn, loadColpackHeader, loadColpackIds, colpackTimings, findCell, type ColpackHeader, type DecodedColumn } from "./territoryColpack";
@@ -22,7 +22,7 @@ import { useTerritoryText } from "./territoryText";
 const SELECTED_SOURCE = "territory-h3-fixed-selected";
 const SELECTED_LAYER = "territory-h3-fixed-selected";
 
-/** 量測（回報用）：最近一次各段毫秒；window.__territoryFixedTimings 可讀 */
+/** 量測（回報用）：最近一次各段毫秒 */
 export const fixedTimings: Record<string, number> = {};
 
 // ── 幾何：每級算一次（Worker），模組層快取 ─────────────────────────
@@ -110,7 +110,8 @@ export function useTerritoryFixedLayer(
     const layer = createTerritoryCellsLayer(() => {
       const { opacity: op, isDark: dark } = styleRef.current;
       const b = gridBase(dark);
-      return { opacity: op, baseOpacity: b.fillOpacity, seamColor: mapSeamColor(dark), seamOpacity: 0.55, lineColor: b.line, lineOpacity: b.lineOpacity };
+      const hatch = MISSING_HATCH.rgb[dark ? "dark" : "light"].map((v) => v / 255) as [number, number, number];
+      return { opacity: op, baseOpacity: b.fillOpacity, seamColor: mapSeamColor(dark), seamOpacity: 0.55, lineColor: b.line, lineOpacity: b.lineOpacity, hatchRgb: hatch, hatchAlpha: MISSING_HATCH.alpha };
     });
     layerRef.current = layer;
     const add = () => {
@@ -176,7 +177,6 @@ export function useTerritoryFixedLayer(
       layer.setColors(perVertex);
       fixedTimings.uploadColorMs = layer.timings.uploadColorMs ?? 0;
       fixedTimings.paintTotalMs = performance.now() - t0;
-      (window as unknown as { __territoryFixedTimings?: Record<string, number> }).__territoryFixedTimings = { ...fixedTimings, ...colpackTimings, renderMs: layer.timings.renderMs ?? 0 };
     })().catch((err) => console.warn("[territory] 固定格子大小上色失敗：", err));
     return () => { cancelled = true; };
   }, [activeAttr, isDark, fixedRes, paintTick]);

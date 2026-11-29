@@ -8970,6 +8970,7 @@ export type GeneratedStaticKey =
   | "territory.gridSize.loadingHeader"
   | "territory.gridSize.loadingIds"
   | "territory.gridSize.mobileHint"
+  | "territory.gridSize.notAtSize"
   | "territory.gridSize.notProvided"
   | "territory.gridSize.r5"
   | "territory.gridSize.r6"

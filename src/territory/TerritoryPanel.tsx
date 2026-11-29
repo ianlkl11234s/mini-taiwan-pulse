@@ -174,12 +174,15 @@ function ItemRow({ attr: a, label, on, level, rankScope, indent = false }: {
   attr: TerritoryAttribute; label: string; on: boolean; level: TerritoryLevel; rankScope: RankScope; indent?: boolean;
 }) {
   const T = useTerritoryText();
+  const { mode, gridSize } = useTerritory();
   const nature = natureOf(a);
   const here = availableAtRes(a, level);
   const cov = coverageText(a, T.allExcept);
   const reason = here ? null : unavailableReason(a, level);
-  const title = [levelNote(a, level), levelFormula(a, level), cov ? T.coverageOnly(cov) : null,
-    reason ? ({ zoomIn: T.zoomIn, zoomOut: T.zoomOut, notAtLevel: T.notAtLevel })[reason] : null].filter(Boolean).join("\n") || undefined;
+  // 固定格子大小時，「請放大／縮小」不成立：改說這個大小沒有
+  const reasonText = !reason ? null : mode === "grid" && gridSize !== "auto" && reason !== "notAtLevel" ? T.gridSizeNotAtSize
+    : ({ zoomIn: T.zoomIn, zoomOut: T.zoomOut, notAtLevel: T.notAtLevel })[reason];
+  const title = [levelNote(a, level), levelFormula(a, level), cov ? T.coverageOnly(cov) : null, reasonText].filter(Boolean).join("\n") || undefined;
   const unit = nature === "raw" ? displayUnit(a) : "";
   return (
     <button type="button" aria-pressed={on} className="territory-it" data-off={!here}
@@ -188,7 +191,7 @@ function ItemRow({ attr: a, label, on, level, rankScope, indent = false }: {
       <span style={{ flex: 1, minWidth: 0 }}>
         {label}
         {nature === "strength" && isScoreKey(a.key) && <span className="territory-sub">{T.scoreBlurb(a.key as ScoreKey, rankScope === "county")}</span>}
-        {reason && <span className="territory-sub">{({ zoomIn: T.zoomIn, zoomOut: T.zoomOut, notAtLevel: T.notAtLevel })[reason]}</span>}
+        {reasonText && <span className="territory-sub">{reasonText}</span>}
       </span>
       {nature === "composition" && !indent && <span className="territory-tag">{T.compBadge}</span>}
       {a.kind === "village_value" && typeof level === "number" && <span className="territory-tag">{T.villageValue}</span>}

@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { cellValue, COLPACK_MAGIC, decodeColumn, findCell, parseColpackHeader, rangeHeader, type ColpackHeader } from "../territoryColpack";
-import { cellColors, columnsFor, hexToRgb, paintCell } from "../territoryFixedPaint";
+import { cellColors, columnsFor, hexToRgb, paintCell, PLAIN_ALPHA } from "../territoryFixedPaint";
 import { buildCellGeometry, expandCellColors } from "../territoryGeom";
 import { buildColorScale, gridBase, noneFill, type TerritoryAttribute } from "../territoryAttributes";
 import type { DecodedColumn } from "../territoryColpack";
@@ -147,9 +147,9 @@ describe("固定格子大小的上色", () => {
     expect(below.state).toBe("value");
     expect(at.state === "value" && below.state === "value" && at.color !== below.color).toBe(true);
   });
-  it("沒有上色屬性（或這一級不提供）：全部淡灰底、A＝0", () => {
+  it("沒有上色屬性（或這一級不提供）：全部淡灰底、不加斜線（A＝PLAIN_ALPHA，不是未涵蓋的 0）", () => {
     const rgba = cellColors(null, false, 9, {}, 2);
-    expect(Array.from(rgba)).toEqual([...hexToRgb(gridBase(false).fill), 0, ...hexToRgb(gridBase(false).fill), 0]);
+    expect(Array.from(rgba)).toEqual([...hexToRgb(gridBase(false).fill), PLAIN_ALPHA, ...hexToRgb(gridBase(false).fill), PLAIN_ALPHA]);
   });
 });
 

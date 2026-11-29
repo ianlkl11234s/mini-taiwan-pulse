@@ -12,7 +12,7 @@ import { useLocale } from "../state/localeStore";
 import { useTerritoryText } from "./territoryText";
 import {
   availableAtRes, buildColorScale, colorsForBreaks, coverageText, displayUnit, gradeThresholds, GRADES, INDUSTRY_SPEC_KEY, INDUSTRY_TOP_KEY, isFraction, levelOf, natureOf,
-  gridBase, noneFill, RESOURCE_COMPOSITION_KEY, TERRITORY_RESOLUTIONS, unavailableReason, ZERO_SPLIT_EPS,
+  noneFill, RESOURCE_COMPOSITION_KEY, TERRITORY_RESOLUTIONS, unavailableReason, ZERO_SPLIT_EPS,
   type TerritoryAttribute, type TerritoryLevel,
 } from "./territoryAttributes";
 import { useTerritory } from "./territoryStore";
@@ -54,16 +54,13 @@ function TerritoryLegend({ attr, isDark, level, fixed }: { attr: TerritoryAttrib
     return formatNumber(v, { maximumFractionDigits: abs >= 10 ? 0 : abs >= 1 ? 1 : 2 });
   };
   const hereAtAll = isGridLevel ? TERRITORY_RESOLUTIONS.some((r) => availableAtRes(attr, r)) : availableAtRes(attr, level);
-  // 固定格子大小（WebGL）畫不出斜線：未涵蓋＝極淡灰底＋灰細框，圖例照實畫
-  const base = gridBase(isDark);
-  const hatchRow = fixed
-    ? <LegendRow swatch={<SwatchSquare color={hexAlpha(base.fill, base.fillOpacity * 2)} opacity={1} stroke={hexAlpha(base.line, base.lineOpacity * 2)} />}>{T.uncovered}</LegendRow>
-    : <LegendRow swatch={<SwatchHatch />}>{T.uncovered}</LegendRow>;
+  // 固定格子大小（WebGL）也在片段著色器畫同一種斜線，圖例沿用
+  const hatchRow = <LegendRow swatch={<SwatchHatch />}>{T.uncovered}</LegendRow>;
 
   let body: ReactNode;
   if (!hereAtAll || !availableAtRes(attr, level)) {
     const reason = unavailableReason(attr, level);
-    body = <LegendNote>{fixed ? T.gridSizeNotProvided : reason === "zoomIn" ? T.legendNoStatsZoomIn : reason === "zoomOut" ? T.legendNoStatsAtRes : T.legendNotAtLevel}</LegendNote>;
+    body = <LegendNote>{fixed && reason !== "notAtLevel" ? T.gridSizeNotProvided : reason === "zoomIn" ? T.legendNoStatsZoomIn : reason === "zoomOut" ? T.legendNoStatsAtRes : T.legendNotAtLevel}</LegendNote>;
   } else if (scale.type === "grades") {
     const th = gradeThresholds(attr);
     body = (
@@ -126,10 +123,4 @@ function TerritoryLegend({ attr, isDark, level, fixed }: { attr: TerritoryAttrib
       </LegendNote>
     </>
   );
-}
-
-/** #rrggbb＋透明度 → rgba()（圖例色塊照地圖實際的淡灰底畫；×2 是讓 10px 色塊看得出來，地圖上是整片同色） */
-function hexAlpha(hex: string, a: number): string {
-  const h = hex.replace("#", "");
-  return `rgba(${parseInt(h.slice(0, 2), 16)}, ${parseInt(h.slice(2, 4), 16)}, ${parseInt(h.slice(4, 6), 16)}, ${Math.min(1, a)})`;
 }

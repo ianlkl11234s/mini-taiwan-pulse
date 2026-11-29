@@ -88,6 +88,7 @@ export function territoryText(t: LocaleSnapshot["t"]) {
     gridSizeMobileHint: t("territory.gridSize.mobileHint"),
     gridSizeFixedLegend: t("territory.gridSize.fixedLegend"),
     gridSizeNotProvided: t("territory.gridSize.notProvided"),
+    gridSizeNotAtSize: t("territory.gridSize.notAtSize"),
     fixedLoadingHeader: t("territory.gridSize.loadingHeader"),
     fixedLoadingIds: t("territory.gridSize.loadingIds"),
     fixedLoadingGeom: t("territory.gridSize.loadingGeom"),

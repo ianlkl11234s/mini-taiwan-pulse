@@ -4,7 +4,8 @@
  *     自動模式的等級欄由上游用 0.1 精度切，兩邊用同一欄才一致。等級 none＝「沒有」（實心灰）。
  *   - 組成型：產業 19 類→8 組色、資源三者取最大；產業「沒有」＝公司數有值但沒有大類／特產。
  *   - 原始量：該級分界（breaksByRes[res]）step；f32 值與分界比較前分界先 fround，落在分界上的格子不差一階。
- * 輸出每格 RGBA：RGB＝填色；A＝255 有值或「沒有」（透明度跟滑桿）、0 未涵蓋（淡灰底＋細框）。
+ * 輸出每格 RGBA：RGB＝填色；A＝255 有值或「沒有」（透明度跟滑桿）、0 未涵蓋（淡灰底＋斜線）、
+ * PLAIN_ALPHA（128）＝沒有上色屬性或這一級不提供（只有淡灰底，不畫斜線冒充未涵蓋，同自動模式）。
  */
 import {
   GRADES, RESOURCE_COMPOSITION_KEY, RESOURCE_PARTS, colorsForBreaks, dominantResource, gradeFieldFor, gridBase, natureOf, noneFill,
@@ -14,6 +15,8 @@ import {
 import { cellValue, type DecodedColumn } from "./territoryColpack";
 
 const INDUSTRY_COUNT_KEY = "company_count";
+/** 未上色灰底（不加斜線）的 A 值 */
+export const PLAIN_ALPHA = 128;
 
 /** 這個屬性上色要讀哪些欄（全部要在該級欄位包裡，否則該級不提供） */
 export function columnsFor(attr: TerritoryAttribute): string[] {
@@ -83,7 +86,7 @@ export function paintCell(
 
 /**
  * 逐格上色：cols 要含 columnsFor(attr) 的每一欄；回傳 n×4 的 RGBA（A：255 有值／沒有、0 未涵蓋）。
- * paint 為 null（沒選屬性、或這一級不提供）＝全部淡灰底，同自動模式 attr null。
+ * paint 為 null（沒選屬性、或這一級不提供）＝全部淡灰底、不加斜線，同自動模式 attr null。
  */
 export function cellColors(
   paint: { attr: TerritoryAttribute; scale: ColorScale } | null, isDark: boolean, res: TerritoryRes,
@@ -94,7 +97,7 @@ export function cellColors(
   const rgb = (hex: string) => { let c = rgbCache.get(hex); if (!c) { c = hexToRgb(hex); rgbCache.set(hex, c); } return c; };
   const base = rgb(gridBase(isDark).fill);
   if (!paint) {
-    for (let j = 0; j < n; j++) { out[j * 4] = base[0]; out[j * 4 + 1] = base[1]; out[j * 4 + 2] = base[2]; }
+    for (let j = 0; j < n; j++) { out[j * 4] = base[0]; out[j * 4 + 1] = base[1]; out[j * 4 + 2] = base[2]; out[j * 4 + 3] = PLAIN_ALPHA; }
     return out;
   }
   const { attr, scale } = paint;
