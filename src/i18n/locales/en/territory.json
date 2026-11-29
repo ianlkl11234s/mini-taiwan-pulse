@@ -116,5 +116,15 @@
   "territory.specLine": "{name}, {lq}× the national average ({n} companies)",
   "territory.specNote": "Threshold: at least 5 companies here and a share above the national average; each registered company counts once, not revenue",
   "territory.specNone": "No specialty (no sector has 5+ companies and a share above the national average)",
-  "territory.unitTypeArea": "No population data; classified by the area's average elevation"
+  "territory.unitTypeArea": "No population data; classified by the area's average elevation",
+  "territory.industryGroup.primary": "Primary & mining",
+  "territory.industryGroup.manufacturing": "Manufacturing",
+  "territory.industryGroup.utilities": "Energy & water",
+  "territory.industryGroup.construction": "Construction & real estate",
+  "territory.industryGroup.commerce": "Commerce",
+  "territory.industryGroup.leisure": "Tourism & leisure",
+  "territory.industryGroup.knowledge": "Knowledge services",
+  "territory.industryGroup.public": "Public & social",
+  "territory.industryWithGroup": "{name} ({group})",
+  "territory.legendIndustryGroups": "The 19 industry sections are colored in 8 groups; the card shows the exact section"
 }

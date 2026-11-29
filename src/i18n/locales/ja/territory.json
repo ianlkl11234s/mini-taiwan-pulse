@@ -116,5 +116,15 @@
   "territory.specLine": "{name}、全国平均の {lq} 倍（{n} 社）",
   "territory.specNote": "条件：地元に 5 社以上、比率が全国平均より高い。会社登記 1 件を 1 社と数え、売上ではありません",
   "territory.specNone": "特産なし（5 社以上かつ全国平均より高い業種がない）",
-  "territory.unitTypeArea": "人口データがないため、区域全体の平均標高で判定"
+  "territory.unitTypeArea": "人口データがないため、区域全体の平均標高で判定",
+  "territory.industryGroup.primary": "農林水産・鉱業",
+  "territory.industryGroup.manufacturing": "製造",
+  "territory.industryGroup.utilities": "エネルギー・水道",
+  "territory.industryGroup.construction": "建設・不動産",
+  "territory.industryGroup.commerce": "商業",
+  "territory.industryGroup.leisure": "観光・レジャー",
+  "territory.industryGroup.knowledge": "知識サービス",
+  "territory.industryGroup.public": "公共・社会福祉",
+  "territory.industryWithGroup": "{name}（{group}）",
+  "territory.legendIndustryGroups": "19 の業種大分類を 8 グループで色分け。カードには正確な大分類を表示"
 }

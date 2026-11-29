@@ -78,11 +78,13 @@ function TerritoryLegend({ attr, isDark, level }: { attr: TerritoryAttribute; is
     const total = Array.isArray(attr.categories) ? attr.categories.length : 0;
     body = (
       <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
-        {scale.entries.map((e) => <LegendRow key={e.value} swatch={<SwatchSquare color={e.color} />}>{label(e.value, e.label)}</LegendRow>)}
-        {total > scale.entries.length && <LegendRow swatch={<SwatchSquare color={scale.otherColor} />}>{T.legendOther}</LegendRow>}
+        {scale.groups
+          ? scale.groups.map((g) => <LegendRow key={g.id} swatch={<SwatchSquare color={g.color} />}>{T.industryGroup(g.id)}</LegendRow>)
+          : scale.entries.map((e) => <LegendRow key={e.value} swatch={<SwatchSquare color={e.color} />}>{label(e.value, e.label)}</LegendRow>)}
+        {!scale.groups && total > scale.entries.length && <LegendRow swatch={<SwatchSquare color={scale.otherColor} />}>{T.legendOther}</LegendRow>}
         {noneLabel && <LegendRow swatch={<SwatchSquare color={noneFill(isDark)} />}>{noneLabel}</LegendRow>}
         {hatchRow}
-        <LegendNote>{attr.key === INDUSTRY_SPEC_KEY ? T.legendSpecClass : T.legendTopClass}{attr.key === RESOURCE_COMPOSITION_KEY ? `；${T.resourceOverlap}` : attr.key === "unit_type" ? `；${T.unitTypeNote}` : ""}</LegendNote>
+        <LegendNote>{attr.key === INDUSTRY_SPEC_KEY ? T.legendSpecClass : T.legendTopClass}{scale.groups ? `；${T.legendIndustryGroups}` : ""}{attr.key === RESOURCE_COMPOSITION_KEY ? `；${T.resourceOverlap}` : attr.key === "unit_type" ? `；${T.unitTypeNote}` : ""}</LegendNote>
       </div>
     );
   } else {

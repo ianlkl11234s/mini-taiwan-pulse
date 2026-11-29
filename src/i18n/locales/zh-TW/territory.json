@@ -116,5 +116,15 @@
   "territory.specLine": "{name}，是全台平均的 {lq} 倍（{n} 家）",
   "territory.specNote": "門檻：本地至少 5 家、比例高於全台平均；公司登記一家算一家，不代表營收",
   "territory.specNone": "沒有特產（沒有任何一類達 5 家且高於全台平均）",
-  "territory.unitTypeArea": "無人口資料，以全區平均高度判斷"
+  "territory.unitTypeArea": "無人口資料，以全區平均高度判斷",
+  "territory.industryGroup.primary": "農林漁牧礦",
+  "territory.industryGroup.manufacturing": "製造",
+  "territory.industryGroup.utilities": "能源與水務",
+  "territory.industryGroup.construction": "營建與不動產",
+  "territory.industryGroup.commerce": "商業",
+  "territory.industryGroup.leisure": "觀光休閒",
+  "territory.industryGroup.knowledge": "知識服務",
+  "territory.industryGroup.public": "公共與社福",
+  "territory.industryWithGroup": "{name}（{group}）",
+  "territory.legendIndustryGroups": "19 個行業大類併成 8 組上色；卡片寫精確大類"
 }

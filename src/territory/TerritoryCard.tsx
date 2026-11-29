@@ -12,7 +12,7 @@ import { COLORS, FONT_CJK, FONT_DATA, FONT_SIZE, FONT_WEIGHT, LIGHT, RADIUS, SUR
 import { useLocale } from "../state/localeStore";
 import { SCORE_TAGS, beatCaption, eyebrowText, useTerritoryText, type TerritoryText } from "./territoryText";
 import {
-  availableAtRes, borrowedFromRes, buildColorScale, dominantResource, formatAttrValue, gradeColor, gradeStateOf, gradeThresholds, groupItems,
+  availableAtRes, borrowedFromRes, buildColorScale, industryGroupOf, dominantResource, formatAttrValue, gradeColor, gradeStateOf, gradeThresholds, groupItems,
   groupsWithData, INDUSTRY_SPEC_KEY, isScoreKey, levelFormula, levelNote, levelOf, natureOf, noneFill, RESOURCE_COMPOSITION_KEY, scoreFieldFor, SPEC_DETAIL_KEYS,
   unavailableReason,
   type GradeState, type RankScope, type ScoreKey, type TerritoryAttribute, type TerritoryLevel, type TerritoryMode, type TerritoryRes,
@@ -353,19 +353,25 @@ function CompositionBlock({ attr, parts, props, level, isDark, formatNumber, spe
     const cats = Array.isArray(attr.categories) ? (attr.categories as { value?: unknown; label?: unknown }[]) : [];
     return String(cats.find((c) => String(c.value) === code)?.label ?? fallback);
   };
+  /** 精確大類＋組名：「出版影音及資通訊業（知識服務）」 */
+  const catWithGroup = (code: string, fallback: string) => {
+    const g = industryGroupOf(code);
+    return g ? T.industryWithGroup(catLabel(code, fallback), T.industryGroup(g)) : catLabel(code, fallback);
+  };
   return (
     <div style={{ padding: "3px 0" }}>
-      {head(catLabel(top[0]!.code, top[0]!.p.label))}
+      {head(catWithGroup(top[0]!.code, top[0]!.p.label))}
       <div role="img" aria-label={top.map((x) => `${catLabel(x.code, x.p.label)} ${pct(x.v)}`).join("、")}
         style={{ display: "flex", height: 8, borderRadius: RADIUS.pill, overflow: "hidden", background: t.bgStrong, margin: "3px 0 4px" }}>
         {top.map((x) => <span key={x.code} style={{ width: `${(x.v / total) * 100}%`, background: colorOf(x.code) }} />)}
-        {restSum > 0 && <span style={{ width: `${(restSum / total) * 100}%`, background: scale.type === "categories" ? scale.otherColor : t.textDim }} />}
+        {rest.map((x) => <span key={x.code} style={{ width: `${(x.v / total) * 100}%`, background: colorOf(x.code) }} />)}
       </div>
       {top.map((x) => (
         <LegendLikeRow key={x.code} color={colorOf(x.code)} name={catLabel(x.code, x.p.label.replace(/家數$/, ""))} value={T.bizShare(formatNumber(x.v), pct(x.v))} />
       ))}
-      {rest.length > 0 && <LegendLikeRow color={scale.type === "categories" ? scale.otherColor : t.textDim} name={T.bizOther(rest.length)} value={T.bizShare(formatNumber(restSum), pct(restSum))} />}
-      {specLevelOk && <SpecialtyLine props={props} catLabel={catLabel} formatNumber={formatNumber} />}
+      {/* 其他 N 類：比例條已各畫各的組色，這一列不放色塊（灰色只給「沒有」與「未涵蓋」） */}
+      {rest.length > 0 && <LegendLikeRow color="transparent" name={T.bizOther(rest.length)} value={T.bizShare(formatNumber(restSum), pct(restSum))} />}
+      {specLevelOk && <SpecialtyLine props={props} catLabel={catWithGroup} formatNumber={formatNumber} />}
     </div>
   );
 }
