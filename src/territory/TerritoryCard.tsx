@@ -1,7 +1,7 @@
 /**
  * 「領土卡」（版型 D 的雷達卡）：點一格／鄉鎮／村里後停靠在右下（同 FeatureInfoPanel 位置與 B 版外殼，spec §5.2），
  * 高度吃滿右下停靠區（扣掉圖例與比例尺）。
- *   頂端：地名（鄉鎮／村里加類型徽章）→ 四軸雷達（跟著排名範圍）→ 四個等級徽章 → 選中大類的細項與組成比例條 → 來源行。
+ *   頂端：地名（鄉鎮／村里加類型徽章）→ 六軸雷達（跟著排名範圍）→ 六個等級徽章（3×2）→ 選中大類的細項與組成比例條 → 來源行。
  * 值是點擊當下的磚內屬性快照（territoryStore.selected）。三種狀態分開畫：S–D、沒有（原始值 0，灰）、未涵蓋（斜線，不當 D 或 0）。
  */
 import { useMemo, type CSSProperties, type ReactNode } from "react";
@@ -10,11 +10,11 @@ import { Row, Title } from "../components/featureInfo/shared";
 import { DARK_FEATURE, FeatureThemeProvider, LIGHT_FEATURE, useFeatureTheme } from "../components/featureInfo/featureTheme";
 import { COLORS, FONT_CJK, FONT_DATA, FONT_SIZE, FONT_WEIGHT, LIGHT, RADIUS, SURFACE } from "../styles/designTokens";
 import { useLocale } from "../state/localeStore";
-import { SCORE_TAGS, beatCaption, eyebrowText, useTerritoryText, type TerritoryText } from "./territoryText";
+import { beatCaption, eyebrowText, useTerritoryText, type TerritoryText } from "./territoryText";
 import {
-  availableAtRes, borrowedFromRes, buildColorScale, industryGroupOf, dominantResource, formatAttrValue, gradeColor, gradeStateOf, gradeThresholds, groupItems,
-  groupsWithData, INDUSTRY_SPEC_KEY, isScoreKey, levelFormula, levelNote, levelOf, natureOf, noneFill, RESOURCE_COMPOSITION_KEY, scoreFieldFor, SPEC_DETAIL_KEYS,
-  unavailableReason,
+  attrShortName, availableAtRes, borrowedFromRes, buildColorScale, industryGroupOf, dominantResource, formatAttrValue, gradeColor, gradeStateOf, gradeThresholds, groupItems,
+  groupsWithData, INDUSTRY_SPEC_KEY, SCORE_KEYS, isScoreKey, levelFormula, levelNote, levelOf, natureOf, noneFill, RESOURCE_COMPOSITION_KEY, scoreFieldFor, SPEC_DETAIL_KEYS,
+  territoryLang, unavailableReason,
   type GradeState, type RankScope, type ScoreKey, type TerritoryAttribute, type TerritoryLevel, type TerritoryMode, type TerritoryRes,
 } from "./territoryAttributes";
 import { territoryStore, useTerritory } from "./territoryStore";
@@ -70,7 +70,8 @@ function CardBody({ props, isDark }: { props: Record<string, unknown>; isDark: b
   const groups = useMemo(() => groupsWithData(list, fileGroups), [list, fileGroups]);
   const current = groups.includes(group) ? group : groups[0] ?? group;
 
-  const axes: RadarAxis[] = SCORE_TAGS.map(({ key }) => {
+  // 六個標籤（站主拍板名稱；不叫治安），順序＝雷達軸順序
+  const axes: RadarAxis[] = SCORE_KEYS.map((key) => {
     const field = scoreFieldFor(key, rankScope);
     return { key, label: T.scoreLabel(key), state: gradeStateOf(props, field, gradeThresholds(byKey.get(field) ?? byKey.get(key))) };
   });
@@ -89,7 +90,8 @@ function CardBody({ props, isDark }: { props: Record<string, unknown>; isDark: b
       {/* 雷達與等級徽章固定在卡片上半（不隨細項捲走）；矮視窗時雷達由 CSS 縮小（territory.css） */}
       <div style={{ flexShrink: 0 }}>
         <Radar axes={axes} isDark={isDark} T={T} />
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 4, marginTop: 2 }}>
+        {/* 六個徽章排 3×2（卡片內寬約 252px，一列三個標籤才不會被截） */}
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "4px 6px", marginTop: 2 }}>
           {axes.map((ax) => <GradeBadge key={ax.key} axis={ax} isDark={isDark} T={T} borrowed={ax.key === "score_wealth" ? borrowedFromRes(props, scoreFieldFor(ax.key, rankScope)) : null} />)}
         </div>
       </div>
@@ -109,7 +111,8 @@ const RADAR_H = 200;
 const RADAR_R = 56;
 
 /**
- * 4 軸雷達：半徑＝分數／100；環線畫在等級分界（15／40／70／90）與 100。
+ * 6 軸雷達：半徑＝分數／100；環線畫在等級分界（15／40／70／90）與 100。
+ * 軸標籤估寬超過該側可用寬度時在空白處折成兩行（英文），不讓 viewBox 邊緣裁掉。
  * 未涵蓋的軸畫虛線、不畫點，也不把形狀縮到中心（只連相鄰兩軸都有值的那幾塊扇形）；沒有（原始值 0）畫在中心的灰點。
  */
 function Radar({ axes, isDark, T }: { axes: RadarAxis[]; isDark: boolean; T: TerritoryText }) {
@@ -154,11 +157,17 @@ function Radar({ axes, isDark, T }: { axes: RadarAxis[]; isDark: boolean; T: Ter
       {axes.map((ax, i) => {
         const [x, y] = at(i, RADAR_R + 12);
         const anchor = Math.abs(x - cx) < 1 ? "middle" : x > cx ? "start" : "end";
-        const dy = y < cy - 1 ? -8 : y > cy + 1 ? 8 : 0;
+        const room = anchor === "middle" ? RADAR_W : anchor === "start" ? RADAR_W - x : x;
+        const lines = labelLines(ax.label, room - 2, FONT_SIZE.sm);
+        // 上半的軸往上長（多一行就整組上移 11），下半的往下長
+        const up = y < cy - 1;
+        const dy = (up ? -8 - (lines.length - 1) * 11 : y > cy + 1 ? 8 : 0);
         return (
           <g key={ax.key}>
-            <text x={x} y={y + dy - 1} textAnchor={anchor} fontSize={FONT_SIZE.sm} fill={t.textMuted} fontFamily={FONT_CJK}>{ax.label}</text>
-            <text x={x} y={y + dy + 11} textAnchor={anchor} fontSize={FONT_SIZE.sm} fontWeight={FONT_WEIGHT.bold}
+            <text x={x} y={y + dy - 1} textAnchor={anchor} fontSize={FONT_SIZE.sm} fill={t.textMuted} fontFamily={FONT_CJK}>
+              {lines.map((ln, k) => <tspan key={k} x={x} dy={k === 0 ? 0 : 11}>{ln}</tspan>)}
+            </text>
+            <text x={x} y={y + dy + 11 + (lines.length - 1) * 11} textAnchor={anchor} fontSize={FONT_SIZE.sm} fontWeight={FONT_WEIGHT.bold}
               fill={ax.state.state === "grade" ? t.textStrong : t.textDim} fontFamily={ax.state.state === "grade" ? FONT_DATA : FONT_CJK}>
               {stateText(ax.state, T)}
             </text>
@@ -169,6 +178,15 @@ function Radar({ axes, isDark, T }: { axes: RadarAxis[]; isDark: boolean; T: Ter
   );
 }
 
+/** 估字寬（中日文一字＝字級、其他約 0.58 字級）；超過可用寬度就在最接近中間的空白折兩行 */
+function labelLines(label: string, room: number, size: number): string[] {
+  const width = (s: string) => [...s].reduce((w, ch) => w + (/[^\x00-\x7f]/.test(ch) ? size : size * 0.58), 0);
+  if (width(label) <= room || !label.includes(" ")) return [label];
+  const mid = label.length / 2;
+  const cut = [...label.matchAll(/ /g)].map((m) => m.index!).sort((a, b) => Math.abs(a - mid) - Math.abs(b - mid))[0]!;
+  return [label.slice(0, cut), label.slice(cut + 1)];
+}
+
 /** 分數顯示到 0.1（attributes.json 輸出就是四捨五入到 0.1），不再四捨五入成整數 */
 const fmtScore = (v: number) => String(Math.round(v * 10) / 10);
 
@@ -176,30 +194,32 @@ function stateText(s: GradeState, T: TerritoryText): string {
   return s.state === "grade" ? `${s.grade} ${fmtScore(s.score)}` : s.state === "none" ? T.gradeNone : T.uncovered;
 }
 
-/** 等級徽章：等級大字（等級色底）＋小字分數；沒有＝實心灰；未涵蓋＝斜線底「—」 */
+/**
+ * 等級徽章（六個排 3×2）：等級大字＋分數小字同一格（等級色底）；沒有＝實心灰；未涵蓋＝斜線底「—」。
+ * 分數寫在格內、不另起一行，兩列徽章少佔約 30px，留給下方細項（1440×900 卡片與圖例同時開著時）。
+ */
 function GradeBadge({ axis, isDark, T, borrowed }: { axis: RadarAxis; isDark: boolean; T: TerritoryText; borrowed: number | null }) {
   const t = useFeatureTheme();
   const s = axis.state;
   const box: CSSProperties = {
-    height: 26, borderRadius: RADIUS.md, display: "flex", alignItems: "center", justifyContent: "center",
+    height: 24, borderRadius: RADIUS.md, display: "flex", alignItems: "baseline", justifyContent: "center", gap: 4, paddingTop: 3,
     fontFamily: FONT_DATA, fontSize: FONT_SIZE.lg, fontWeight: FONT_WEIGHT.bold, borderWidth: 1, borderStyle: "solid", borderColor: t.border,
   };
+  const scoreText: CSSProperties = { fontSize: FONT_SIZE.xs, fontWeight: FONT_WEIGHT.regular, fontVariantNumeric: "tabular-nums" };
+  const star = borrowed !== null ? "*" : "";
   let face: ReactNode;
   if (s.state === "grade") {
     const bg = gradeColor(axis.key, s.grade, isDark);
-    face = <div style={{ ...box, background: bg, borderColor: "transparent", color: readableOn(bg) }}>{s.grade}</div>;
+    face = <div style={{ ...box, background: bg, borderColor: "transparent", color: readableOn(bg) }}>{s.grade}<span style={scoreText}>{fmtScore(s.score)}{star}</span></div>;
   } else if (s.state === "none") {
     face = <div style={{ ...box, background: noneFill(isDark), borderColor: "transparent", color: isDark ? COLORS.textStrong : LIGHT.textStrong, fontFamily: FONT_CJK, fontSize: FONT_SIZE.sm }}>{T.gradeNone}</div>;
   } else {
-    face = <div style={{ ...box, color: t.textDim, backgroundImage: `repeating-linear-gradient(135deg, transparent 0 4px, ${t.border} 4px 5px)` }}>—</div>;
+    face = <div title={T.uncovered} style={{ ...box, color: t.textDim, backgroundImage: `repeating-linear-gradient(135deg, transparent 0 4px, ${t.border} 4px 5px)` }}>—</div>;
   }
   return (
     <div aria-label={T.gradeAria(axis.label, stateText(s, T))} title={borrowed !== null ? T.fromNeighbourAt(T.resLabel(borrowed) ?? "") : undefined} style={{ textAlign: "center", minWidth: 0 }}>
       <div style={{ fontSize: FONT_SIZE.xs, color: t.textMuted, marginBottom: 2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{axis.label}</div>
       {face}
-      <div style={{ fontSize: FONT_SIZE.xs, marginTop: 2, color: t.textDim, fontFamily: s.state === "grade" ? FONT_DATA : FONT_CJK, fontVariantNumeric: "tabular-nums" }}>
-        {s.state === "grade" ? fmtScore(s.score) : s.state === "none" ? "0" : T.uncovered}{borrowed !== null ? "*" : ""}
-      </div>
     </div>
   );
 }
@@ -220,6 +240,7 @@ function GroupDetail({ group, list, props, level, mode, rankScope, isDark, forma
 }) {
   const t = useFeatureTheme();
   const T = useTerritoryText();
+  const lang = territoryLang(useLocale().active);
   const { main, parts } = useMemo(() => groupItems(list, group), [list, group]);
   const sources = groupSources([...main, ...[...parts.values()].flat()]);
   const county = present(props.county) ? String(props.county) : null;
@@ -236,18 +257,26 @@ function GroupDetail({ group, list, props, level, mode, rankScope, isDark, forma
         if (nature === "strength" && isScoreKey(a.key)) {
           const field = scoreFieldFor(a.key, rankScope);
           const s = gradeStateOf(props, field);
-          const caption = s.state === "grade" && !(rankScope !== "nation" && !area) ? beatCaption(T, mode, Math.floor(s.score), area) : stateText(s, T);
+          // 土地安穩度：風險相同者同分在最高（大量 100 分），而且算法可能改成只在有風險的格子間排名，
+          // 「贏過 N%」不成立 → 只寫等級與分數，不假設分數＝百分位
+          const beat = a.key !== "score_stability";
+          const caption = beat && s.state === "grade" && !(rankScope !== "nation" && !area) ? beatCaption(T, mode, Math.floor(s.score), area) : stateText(s, T);
           const borrowed = borrowedFromRes(props, field);
           return (
             <div key={a.key}>
               <Row label={T.scoreLabel(a.key as ScoreKey)} value={caption} color={s.state === "grade" ? undefined : t.textDim} title={[levelNote(a, level), levelFormula(a, level)].filter(Boolean).join("\n") || undefined} />
               {borrowed !== null && <SmallNote text={T.fromNeighbourAt(T.resLabel(borrowed) ?? "")} />}
+              {a.key === "score_stability" && <SmallNote text={T.stabilityScope} />}
             </div>
           );
         }
         if (nature === "composition") {
           return <CompositionBlock key={a.key} attr={a} parts={parts.get(a.key) ?? []} props={props} level={level} isDark={isDark} formatNumber={formatNumber}
             specAttr={a.key === "biz_top_div" ? list.find((x) => x.key === INDUSTRY_SPEC_KEY) ?? null : null} />;
+        }
+        if (nature === "flag" && availableAtRes(a, level) && Number(props[a.key]) === 1 && present(props[a.key])) {
+          // 旗標成立：直接寫成一句（例「近十年崩塌面積擴大」），不寫「…：是」
+          return <FlagLine key={a.key} text={attrShortName(a, lang)} isDark={isDark} />;
         }
         return <ValueRow key={a.key} attr={a} props={props} level={level} mode={mode} formatNumber={formatNumber} />;
       })}
@@ -266,16 +295,17 @@ function ValueRow({ attr: a, props, level, mode, formatNumber }: {
 }) {
   const t = useFeatureTheme();
   const T = useTerritoryText();
+  const lang = territoryLang(useLocale().active);
   const here = availableAtRes(a, level);
   const reason = unavailableReason(a, level);
   const hint = [levelNote(a, level), levelFormula(a, level)].filter(Boolean).join("\n") || undefined;
-  const shown = here ? formatAttrValue(a, props[a.key], formatNumber) : null;
+  const shown = here ? formatAttrValue(a, props[a.key], formatNumber, { lang, yes: T.flagYes, no: T.flagNo }) : null;
   const borrowed = borrowedFromRes(props, a.key);
   return (
     <div>
       <div style={{ display: "flex", alignItems: "flex-start" }}>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <Row label={a.kind === "village_value" ? a.label.replace(/（村里值）$/, "") : a.label}
+          <Row label={attrShortName(a, lang)}
             value={shown ?? (here ? T.uncovered : reason === "zoomIn" ? T.zoomIn : reason === "zoomOut" ? T.zoomOut : T.notAtLevel)}
             color={shown ? undefined : t.textDim} mono={monoOk(shown)} title={hint} />
         </div>
@@ -300,6 +330,7 @@ function CompositionBlock({ attr, parts, props, level, isDark, formatNumber, spe
 }) {
   const t = useFeatureTheme();
   const T = useTerritoryText();
+  const lang = territoryLang(useLocale().active);
   const label = compositionLabel(T, attr.key) ?? attr.label;
   const scale = useMemo(() => buildColorScale(attr, isDark, typeof level === "number" ? "grid" : level), [attr, isDark, level]);
   const colorOf = (value: string) => (scale.type === "categories" ? scale.entries.find((e) => e.value === value)?.color ?? scale.otherColor : t.textDim);
@@ -349,7 +380,10 @@ function CompositionBlock({ attr, parts, props, level, isDark, formatNumber, spe
   const restSum = rest.reduce((n, x) => n + x.v, 0);
   const pct = (v: number) => `${formatNumber((v / total) * 100, { maximumFractionDigits: 1 })}%`;
   const specLevelOk = specAttr !== null && availableAtRes(specAttr, level);
+  // 大類名：英日文取該類家數欄的 name_en／name_ja 去掉「firms／の会社数」（categories 只有中文 label）
   const catLabel = (code: string, fallback: string) => {
+    const part = parts.find((p) => p.key === `biz_div_${code}`);
+    if (lang !== "zh-TW" && part) return attrShortName(part, lang);
     const cats = Array.isArray(attr.categories) ? (attr.categories as { value?: unknown; label?: unknown }[]) : [];
     return String(cats.find((c) => String(c.value) === code)?.label ?? fallback);
   };
@@ -367,7 +401,7 @@ function CompositionBlock({ attr, parts, props, level, isDark, formatNumber, spe
         {rest.map((x) => <span key={x.code} style={{ width: `${(x.v / total) * 100}%`, background: colorOf(x.code) }} />)}
       </div>
       {top.map((x) => (
-        <LegendLikeRow key={x.code} color={colorOf(x.code)} name={catLabel(x.code, x.p.label.replace(/家數$/, ""))} value={T.bizShare(formatNumber(x.v), pct(x.v))} />
+        <LegendLikeRow key={x.code} color={colorOf(x.code)} name={catLabel(x.code, attrShortName(x.p, lang))} value={T.bizShare(formatNumber(x.v), pct(x.v))} />
       ))}
       {/* 其他 N 類：比例條已各畫各的組色，這一列不放色塊（灰色只給「沒有」與「未涵蓋」） */}
       {rest.length > 0 && <LegendLikeRow color="transparent" name={T.bizOther(rest.length)} value={T.bizShare(formatNumber(restSum), pct(restSum))} />}
@@ -393,6 +427,17 @@ function SpecialtyLine({ props, catLabel, formatNumber }: {
     <div style={{ marginTop: 6 }}>
       <Row label={T.specLabel} value={value} color={code ? undefined : t.textDim} />
       <SmallNote text={T.specNote} />
+    </div>
+  );
+}
+
+/** 旗標成立的一句（警示色小點＋文字） */
+function FlagLine({ text, isDark }: { text: string; isDark: boolean }) {
+  const t = useFeatureTheme();
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: FONT_SIZE.sm, padding: "4px 0", color: t.textStrong }}>
+      <span aria-hidden style={{ width: 8, height: 8, borderRadius: RADIUS.full, background: isDark ? COLORS.statusWarn : LIGHT.statusWarn, flexShrink: 0 }} />
+      <span>{text}</span>
     </div>
   );
 }

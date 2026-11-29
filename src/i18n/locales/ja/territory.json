@@ -143,5 +143,16 @@
   "territory.gridSize.loadingGeom": "テリトリーグリッドのセル形状",
   "territory.gridSize.loadingColumn": "テリトリーグリッドの属性",
   "territory.gridSize.loadingCell": "テリトリーグリッドのセル属性",
-  "territory.gridSize.notAtSize": "このセルサイズにはデータなし"
+  "territory.gridSize.notAtSize": "このセルサイズにはデータなし",
+  "territory.flag.yes": "はい",
+  "territory.flag.no": "いいえ",
+  "territory.score.tourism.label": "観光魅力",
+  "territory.score.tourism.blurb": "3 km 以内の観光地・文化財・宿泊施設・キャンプ場。近いほど高く数える",
+  "territory.score.stability.label": "土地の安定度",
+  "territory.score.stability.blurb": "高いほど安定。崩壊・土石流・浸水の潜在範囲だけを見る（地震・液状化・活断層は含まない）",
+  "territory.score.stability.scope": "崩壊・土石流・浸水の潜在範囲だけを見る。地震・液状化・活断層は含まない",
+  "territory.group.hazard": "災害",
+  "territory.group.tourism": "観光文化",
+  "territory.groupDesc.hazard": "崩壊・土石流・浸水の潜在範囲",
+  "territory.groupDesc.tourism": "観光地・文化財・宿泊・寺院・教会"
 }

@@ -1,6 +1,6 @@
 /**
  * 領土格的介面字：正本在 `src/i18n/locales/<語系>/territory.json`（中文是正本），這裡只把 t() 包成好用的物件。
- * 屬性名稱、tag、單位、來源來自 attributes.json（資料內容），維持中文，不在這裡翻。
+ * 屬性名稱與單位來自 attributes.json（中文 label／unit，英日文 name_en／unit_en…，見 attrName、displayUnit）；來源、說明維持資料原文。
  */
 import { useMemo } from "react";
 import type { IndustryGroupId, RankScope, ScoreKey, TerritoryMode } from "./territoryAttributes";
@@ -67,6 +67,10 @@ export function territoryText(t: LocaleSnapshot["t"]) {
         : v === "rural" ? t("territory.unitType.rural") : v === "mountain" ? t("territory.unitType.mountain") : null,
     unitTypeNote: t("territory.unitTypeNote"),
     radarLabel: t("territory.radarLabel"),
+    flagYes: t("territory.flag.yes"),
+    flagNo: t("territory.flag.no"),
+    /** 土地安穩度只看哪些災害（面板說明、卡片、圖例都要寫） */
+    stabilityScope: t("territory.score.stability.scope"),
     bizShare: (count: string, pct: string) => t("territory.bizShare", { count, pct }),
     loading: t("territory.loading"),
     loadFailed: t("territory.loadFailed"),
@@ -159,20 +163,14 @@ export function useTerritoryText(): TerritoryText {
   return useMemo(() => territoryText(t), [t]);
 }
 
-/** 四個標籤（站主拍板名稱；不叫治安）；順序＝雷達軸順序 */
-export const SCORE_TAGS = [
-  { key: "score_response" },
-  { key: "score_wealth" },
-  { key: "score_convenience" },
-  { key: "score_prosperity" },
-] as const satisfies readonly { key: ScoreKey }[];
-
 const SCORE_TEXT_KEYS = {
   score_response: { label: "territory.score.response.label", blurb: "territory.score.response.blurb" },
   score_wealth: { label: "territory.score.wealth.label", blurb: "territory.score.wealth.blurb" },
   score_convenience: { label: "territory.score.convenience.label", blurb: "territory.score.convenience.blurb" },
   score_prosperity: { label: "territory.score.prosperity.label", blurb: "territory.score.prosperity.blurb" },
-} as const;
+  score_tourism: { label: "territory.score.tourism.label", blurb: "territory.score.tourism.blurb" },
+  score_stability: { label: "territory.score.stability.label", blurb: "territory.score.stability.blurb" },
+} as const satisfies Record<ScoreKey, { label: StaticMessageKey; blurb: StaticMessageKey }>;
 
 /** 資料的中文大類名 → 介面字 key（寫全名，localeParity 才找得到有人用） */
 const GROUP_KEYS: Record<string, { name: StaticMessageKey; desc: StaticMessageKey }> = {
@@ -184,6 +182,8 @@ const GROUP_KEYS: Record<string, { name: StaticMessageKey; desc: StaticMessageKe
   生活機能: { name: "territory.group.life", desc: "territory.groupDesc.life" },
   交通: { name: "territory.group.transport", desc: "territory.groupDesc.transport" },
   應變: { name: "territory.group.response", desc: "territory.groupDesc.response" },
+  災害: { name: "territory.group.hazard", desc: "territory.groupDesc.hazard" },
+  觀光文化: { name: "territory.group.tourism", desc: "territory.groupDesc.tourism" },
 };
 
 /** 格子大小選項 → 介面字 key（寫全名，localeParity 才找得到有人用） */
