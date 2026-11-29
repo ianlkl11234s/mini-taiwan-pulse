@@ -1422,7 +1422,7 @@ export default function App() {
   // 領土格原型（proto/h3-territory）：面板開著才鋪格子；左側面板寫 territoryStore，這裡只接地圖
   useTerritoryGridLayer(mapRef, mapStyleId, isDarkTheme);
   // 領土卡與停靠 popup 互斥：後開的關掉前一個。同一次點擊兩邊都開（點到格子上方的點位）時保留 popup：點位是更具體的目標
-  const { selected: territorySelected, open: territoryOpen } = useTerritory();
+  const { selected: territorySelected, open: territoryOpen, activeKey: territoryActiveKey } = useTerritory();
   const exclusivePrevRef = useRef<{ fi: unknown; ts: unknown }>({ fi: null, ts: null });
   useEffect(() => {
     const prev = exclusivePrevRef.current;
@@ -3797,8 +3797,8 @@ export default function App() {
           pointerEvents: "none",
         }}
       >
-        {/* 領土卡（原型）：與停靠 popup 同欄、排在它上方 */}
-        <div style={{ pointerEvents: "auto", display: "flex", flexDirection: "column", flexShrink: 1, minHeight: 0, maxHeight: "100%" }}>
+        {/* 領土卡（原型）：與停靠 popup 同欄、排在它上方。矮視窗時卡片先縮（自己內捲），圖例（flexShrink 8）保住，否則圖例會被擠到 0 高 */}
+        <div style={{ pointerEvents: "auto", display: "flex", flexDirection: "column", flexShrink: 50, minHeight: 0, maxHeight: "100%" }}>
           <TerritoryCard isDark={isDarkTheme} />
         </div>
         {privateUiFeatureInfo && (
@@ -3833,10 +3833,11 @@ export default function App() {
             <JmaKosaPanel isDark={isDarkTheme} />
           </div>
         )}
-        <div style={{ pointerEvents: "auto", display: "flex", flexDirection: "column", minHeight: 0, flexShrink: 8 }}>
+        {/* 領土卡開著時圖例最多占停靠欄 40%（超出在圖例內捲），卡片才不會被長圖例擠扁、雷達留得住 */}
+        <div style={{ pointerEvents: "auto", display: "flex", flexDirection: "column", minHeight: 0, flexShrink: 8, maxHeight: territoryOpen && territorySelected ? "40%" : undefined }}>
           {/* AR-21：不再傳 visibility —— LegendPanel 自己訂閱 layerVisibilityStore，
               App 因無關狀態重繪時 memo 可整個跳過本面板 */}
-          {(Object.values(layerVisibility).some(Boolean) || hasAnalysisLegend) && (
+          {(Object.values(layerVisibility).some(Boolean) || hasAnalysisLegend || (territoryOpen && territoryActiveKey !== null)) && (
             <Suspense fallback={<span role="status">圖例載入中…</span>}>
               {/* LG-9：停靠 popup 開著時圖例轉精簡（只留標題與色票） */}
               <LegendPanel isDarkTheme={isDarkTheme} compact={!!privateUiFeatureInfo} />
