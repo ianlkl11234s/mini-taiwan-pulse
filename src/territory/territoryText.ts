@@ -3,7 +3,7 @@
  * 屬性名稱、tag、單位、來源來自 attributes.json（資料內容），維持中文，不在這裡翻。
  */
 import { useMemo } from "react";
-import type { RankScope, ScoreKey, TerritoryMode } from "./territoryAttributes";
+import type { IndustryGroupId, RankScope, ScoreKey, TerritoryMode } from "./territoryAttributes";
 import { useLocale, type LocaleSnapshot } from "../state/localeStore";
 import type { StaticMessageKey } from "../i18n/keys";
 
@@ -47,6 +47,11 @@ export function territoryText(t: LocaleSnapshot["t"]) {
     specLabel: t("territory.specLabel"),
     specLine: (name: string, lq: string, n: string) => t("territory.specLine", { name, lq, n }),
     specNote: t("territory.specNote"),
+    /** 產業 8 組的組名（19 大類併組上色） */
+    industryGroup: (id: IndustryGroupId) => t(INDUSTRY_GROUP_KEYS[id]),
+    /** 「出版影音及資通訊業（知識服務）」 */
+    industryWithGroup: (name: string, group: string) => t("territory.industryWithGroup", { name, group }),
+    legendIndustryGroups: t("territory.legendIndustryGroups"),
     specNone: t("territory.specNone"),
     unitTypeArea: t("territory.unitTypeArea"),
     compResource: t("territory.comp.resource"),
@@ -76,6 +81,19 @@ export function territoryText(t: LocaleSnapshot["t"]) {
     modeTown: t("territory.mode.town"),
     modeVillage: t("territory.mode.village"),
     modeVillageZoomIn: t("territory.mode.villageZoomIn"),
+    gridSizeLabel: t("territory.gridSize.label"),
+    /** 格子大小選項：自動或 res5–9 對應的邊長 */
+    gridSizeOption: (v: "auto" | number) => t(GRID_SIZE_KEYS[String(v)] ?? "territory.gridSize.auto"),
+    gridSizeFixedHint: t("territory.gridSize.fixedHint"),
+    gridSizeMobileHint: t("territory.gridSize.mobileHint"),
+    gridSizeFixedLegend: t("territory.gridSize.fixedLegend"),
+    gridSizeNotProvided: t("territory.gridSize.notProvided"),
+    gridSizeNotAtSize: t("territory.gridSize.notAtSize"),
+    fixedLoadingHeader: t("territory.gridSize.loadingHeader"),
+    fixedLoadingIds: t("territory.gridSize.loadingIds"),
+    fixedLoadingGeom: t("territory.gridSize.loadingGeom"),
+    fixedLoadingColumn: t("territory.gridSize.loadingColumn"),
+    fixedLoadingCell: t("territory.gridSize.loadingCell"),
     bizOther: (n: number) => t("territory.bizOther", { n }),
     bizNone: t("territory.bizNone"),
     villageValue: t("territory.villageValue"),
@@ -166,6 +184,28 @@ const GROUP_KEYS: Record<string, { name: StaticMessageKey; desc: StaticMessageKe
   生活機能: { name: "territory.group.life", desc: "territory.groupDesc.life" },
   交通: { name: "territory.group.transport", desc: "territory.groupDesc.transport" },
   應變: { name: "territory.group.response", desc: "territory.groupDesc.response" },
+};
+
+/** 格子大小選項 → 介面字 key（寫全名，localeParity 才找得到有人用） */
+const GRID_SIZE_KEYS: Record<string, StaticMessageKey> = {
+  auto: "territory.gridSize.auto",
+  "5": "territory.gridSize.r5",
+  "6": "territory.gridSize.r6",
+  "7": "territory.gridSize.r7",
+  "8": "territory.gridSize.r8",
+  "9": "territory.gridSize.r9",
+};
+
+/** 產業組 id → 介面字 key（寫全名，localeParity 才找得到有人用） */
+const INDUSTRY_GROUP_KEYS: Record<IndustryGroupId, StaticMessageKey> = {
+  primary: "territory.industryGroup.primary",
+  manufacturing: "territory.industryGroup.manufacturing",
+  utilities: "territory.industryGroup.utilities",
+  construction: "territory.industryGroup.construction",
+  commerce: "territory.industryGroup.commerce",
+  leisure: "territory.industryGroup.leisure",
+  knowledge: "territory.industryGroup.knowledge",
+  public: "territory.industryGroup.public",
 };
 
 /** 領土格屬性載入的 loadingRegistry 標籤（同其他 loader 用中文） */

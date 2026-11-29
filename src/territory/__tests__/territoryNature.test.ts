@@ -4,10 +4,13 @@
  */
 import { describe, expect, it } from "vitest";
 import {
-  ATTR_NATURE, buildColorScale, formatAttrValue, industryViewAttr, isFraction, dominantResource, fillColorExpr, gradeStateOf, groupItems, groupsWithData, isListed, natureOf, noneExpr, noneFill,
+  ATTR_NATURE, buildColorScale, INDUSTRY_GROUPS, industryGroupOf, formatAttrValue, industryViewAttr, isFraction, dominantResource, fillColorExpr, gradeStateOf, groupItems, groupsWithData, isListed, natureOf, noneExpr, noneFill,
   normaliseCategories, presentExpr, RESOURCE_COMPOSITION_KEY, uncoveredFilter, withCompositionAttrs, gridBase,
   type AttrKind, type TerritoryAttribute,
 } from "../territoryAttributes";
+import { categoricalColor, categoricalNeutral } from "../../map/mapStyleScale";
+
+const INDUSTRY_CODES = "ABCDEFGHIJKLMNOPQRS".split("");
 
 // [key, kind, group]（attributes_20261128b.json）
 const KEYS_20261128B: [string, AttrKind, string][] = [
@@ -141,19 +144,53 @@ describe("產業組成兩種看法：特產（預設）／最多的一類", () =
     expect(noneExpr(a)).toEqual(["all", ["!", ["has", "spec_div"]], ["has", "company_count"]]);
     expect(uncoveredFilter(a)).toEqual(["all", ["!", ["has", "spec_div"]], ["!", ["all", ["!", ["has", "spec_div"]], ["has", "company_count"]]]]);
   });
-  it("兩種看法同一套類別色：同一大類顏色相同（依兩欄計數相加排序）", () => {
+  it("兩種看法同一套組色：19 大類併成 8 組，同一大類兩張圖同色，沒有「其他」", () => {
     const cats = (rows: [string, number][]) => rows.map(([value, town]) => ({ value, label: `${value}：類${value}`, count: { town } }));
     const list = withCompositionAttrs([
       { key: "forest_ratio", label: "森林", tag: "土地", group: "資源", kind: "ratio" },
       { key: "biz_top_div", label: "最大", tag: "產業", group: "產業", kind: "category", categories: cats([["G", 300], ["C", 50], ["D", 0]]) },
-      { key: "spec_div", label: "特產", tag: "產業", group: "產業", kind: "category", categories: cats([["G", 10], ["C", 60], ["D", 40]]) },
+      { key: "spec_div", label: "特產", tag: "產業", group: "產業", kind: "category", categories: cats([["G", 10], ["J", 60], ["D", 40]]) },
     ], names);
-    const top = buildColorScale(list.find((a) => a.key === "biz_top_div")!, true, "town");
-    const spec = buildColorScale(list.find((a) => a.key === "spec_div")!, true, "town");
-    if (top.type !== "categories" || spec.type !== "categories") throw new Error("categories expected");
-    expect(top.entries.map((e) => [e.value, e.color])).toEqual(spec.entries.map((e) => [e.value, e.color]));
-    expect(top.entries.map((e) => e.value)).toEqual(["G", "C", "D"]);
-    expect(spec.entries[0]!.label).toBe("類G");
+    for (const isDark of [true, false]) {
+      const top = buildColorScale(list.find((a) => a.key === "biz_top_div")!, isDark, "town");
+      const spec = buildColorScale(list.find((a) => a.key === "spec_div")!, isDark, "town");
+      if (top.type !== "categories" || spec.type !== "categories") throw new Error("categories expected");
+      // 19 類全部有顏色（計數 0 或資料沒列的類別也有），兩種看法完全一致
+      expect(top.entries.map((e) => e.value).sort()).toEqual(INDUSTRY_CODES);
+      expect(top.entries.map((e) => [e.value, e.color])).toEqual(spec.entries.map((e) => [e.value, e.color]));
+      // 圖例列 8 組，依規範類別色順序；同組同色、不同組不同色
+      expect(top.groups?.map((g) => g.id)).toEqual(INDUSTRY_GROUPS.map((g) => g.id));
+      expect(top.groups?.map((g) => g.color)).toEqual(INDUSTRY_GROUPS.map((_, i) => categoricalColor(i, isDark)));
+      const colorOf = (code: string) => top.entries.find((e) => e.value === code)!.color;
+      expect(colorOf("J")).toBe(colorOf("N"));
+      expect(colorOf("A")).not.toBe(colorOf("C"));
+      // 組色不用灰：灰只給「沒有」（noneFill）與斜線「未涵蓋」
+      for (const e of top.entries) expect([categoricalNeutral(isDark), noneFill(isDark)]).not.toContain(e.color);
+      expect(spec.entries.find((e) => e.value === "J")!.label).toBe("類J");
+    }
+  });
+  it("地圖 match 對 19 類都給組色，對不到才落到 fallback", () => {
+    const a: TerritoryAttribute = { key: "spec_div", label: "特產", tag: "產業", kind: "category", categories: [] };
+    const scale = buildColorScale(a, true, "town");
+    const flat = JSON.stringify(fillColorExpr(a, scale, true, "town"));
+    for (const code of INDUSTRY_CODES) expect(flat).toContain(`"${code}"`);
+  });
+});
+
+describe("產業 8 組對照（站主 2026-11-29）", () => {
+  it("19 個大類 A–S 每一類恰好屬於一組，共 8 組", () => {
+    const all = INDUSTRY_GROUPS.flatMap((g) => [...g.codes]);
+    expect(INDUSTRY_GROUPS).toHaveLength(8);
+    expect([...all].sort()).toEqual(INDUSTRY_CODES);
+    expect(new Set(all).size).toBe(19);
+    for (const c of INDUSTRY_CODES) expect(industryGroupOf(c)).not.toBeNull();
+    expect(industryGroupOf("Z")).toBeNull();
+  });
+  it("分組內容照站主拍板", () => {
+    expect(Object.fromEntries(INDUSTRY_GROUPS.map((g) => [g.id, [...g.codes]]))).toEqual({
+      primary: ["A", "B"], manufacturing: ["C"], utilities: ["D", "E"], construction: ["F", "L"],
+      commerce: ["G", "H"], leisure: ["I", "R"], knowledge: ["J", "K", "M", "N"], public: ["O", "P", "Q", "S"],
+    });
   });
 });
 

@@ -25,19 +25,19 @@ export function useHasTerritoryLegend(): boolean {
 }
 
 export function TerritoryLegendSection({ isDark }: { isDark: boolean }) {
-  const { open, opacity, mode, res } = useTerritory();
+  const { open, opacity, mode, res, gridSize } = useTerritory();
   const { active } = useTerritoryModel(open);
   if (!open || !active) return null;
   return (
     <LegendFillOpacityCtx.Provider value={opacity}>
       <div>
-        <TerritoryLegend attr={active} isDark={isDark} level={levelOf(mode, res)} />
+        <TerritoryLegend attr={active} isDark={isDark} level={levelOf(mode, res)} fixed={mode === "grid" && gridSize !== "auto"} />
       </div>
     </LegendFillOpacityCtx.Provider>
   );
 }
 
-function TerritoryLegend({ attr, isDark, level }: { attr: TerritoryAttribute; isDark: boolean; level: TerritoryLevel }) {
+function TerritoryLegend({ attr, isDark, level, fixed }: { attr: TerritoryAttribute; isDark: boolean; level: TerritoryLevel; fixed: boolean }) {
   const { formatNumber } = useLocale();
   const T = useTerritoryText();
   const isGridLevel = typeof level === "number";
@@ -54,12 +54,13 @@ function TerritoryLegend({ attr, isDark, level }: { attr: TerritoryAttribute; is
     return formatNumber(v, { maximumFractionDigits: abs >= 10 ? 0 : abs >= 1 ? 1 : 2 });
   };
   const hereAtAll = isGridLevel ? TERRITORY_RESOLUTIONS.some((r) => availableAtRes(attr, r)) : availableAtRes(attr, level);
+  // 固定格子大小（WebGL）也在片段著色器畫同一種斜線，圖例沿用
   const hatchRow = <LegendRow swatch={<SwatchHatch />}>{T.uncovered}</LegendRow>;
 
   let body: ReactNode;
   if (!hereAtAll || !availableAtRes(attr, level)) {
     const reason = unavailableReason(attr, level);
-    body = <LegendNote>{reason === "zoomIn" ? T.legendNoStatsZoomIn : reason === "zoomOut" ? T.legendNoStatsAtRes : T.legendNotAtLevel}</LegendNote>;
+    body = <LegendNote>{fixed && reason !== "notAtLevel" ? T.gridSizeNotProvided : reason === "zoomIn" ? T.legendNoStatsZoomIn : reason === "zoomOut" ? T.legendNoStatsAtRes : T.legendNotAtLevel}</LegendNote>;
   } else if (scale.type === "grades") {
     const th = gradeThresholds(attr);
     body = (
@@ -78,11 +79,13 @@ function TerritoryLegend({ attr, isDark, level }: { attr: TerritoryAttribute; is
     const total = Array.isArray(attr.categories) ? attr.categories.length : 0;
     body = (
       <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
-        {scale.entries.map((e) => <LegendRow key={e.value} swatch={<SwatchSquare color={e.color} />}>{label(e.value, e.label)}</LegendRow>)}
-        {total > scale.entries.length && <LegendRow swatch={<SwatchSquare color={scale.otherColor} />}>{T.legendOther}</LegendRow>}
+        {scale.groups
+          ? scale.groups.map((g) => <LegendRow key={g.id} swatch={<SwatchSquare color={g.color} />}>{T.industryGroup(g.id)}</LegendRow>)
+          : scale.entries.map((e) => <LegendRow key={e.value} swatch={<SwatchSquare color={e.color} />}>{label(e.value, e.label)}</LegendRow>)}
+        {!scale.groups && total > scale.entries.length && <LegendRow swatch={<SwatchSquare color={scale.otherColor} />}>{T.legendOther}</LegendRow>}
         {noneLabel && <LegendRow swatch={<SwatchSquare color={noneFill(isDark)} />}>{noneLabel}</LegendRow>}
         {hatchRow}
-        <LegendNote>{attr.key === INDUSTRY_SPEC_KEY ? T.legendSpecClass : T.legendTopClass}{attr.key === RESOURCE_COMPOSITION_KEY ? `；${T.resourceOverlap}` : attr.key === "unit_type" ? `；${T.unitTypeNote}` : ""}</LegendNote>
+        <LegendNote>{attr.key === INDUSTRY_SPEC_KEY ? T.legendSpecClass : T.legendTopClass}{scale.groups ? `；${T.legendIndustryGroups}` : ""}{attr.key === RESOURCE_COMPOSITION_KEY ? `；${T.resourceOverlap}` : attr.key === "unit_type" ? `；${T.unitTypeNote}` : ""}</LegendNote>
       </div>
     );
   } else {
@@ -114,6 +117,7 @@ function TerritoryLegend({ attr, isDark, level }: { attr: TerritoryAttribute; is
       {body}
       <LegendNote>
         {T.resNote(T.levelLabel(level))}
+        {fixed ? `；${T.gridSizeFixedLegend}` : ""}
         {cov ? `；${T.coverageOnly(cov)}` : ""}
         {attr.kind === "village_value" && isGridLevel ? `；${T.villageValueNote}` : ""}
       </LegendNote>

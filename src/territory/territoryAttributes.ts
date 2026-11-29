@@ -74,8 +74,6 @@ export interface TerritoryAttribute {
   stats?: Partial<Record<string, AttrStats>>;
   /** 形狀契約未定：接受字串陣列或 { value|key, label?, count? } 物件陣列 */
   categories?: unknown;
-  /** 前端補的：配色排序用的類別計數（產業兩種地圖共用一套顏色時，合併兩欄計數；沒有就用 categories） */
-  palette_categories?: unknown;
   grades?: AttrGrades;
 }
 
@@ -208,46 +206,41 @@ export function withCompositionAttrs(
   list: readonly TerritoryAttribute[],
   names: { resource: string; forest: string; farm: string; lake: string },
 ): TerritoryAttribute[] {
-  const withPalette = sharedIndustryPalette(list);
-  const forest = withPalette.find((a) => a.key === "forest_ratio");
-  if (!forest || withPalette.some((a) => a.key === RESOURCE_COMPOSITION_KEY)) return withPalette;
+  const forest = list.find((a) => a.key === "forest_ratio");
+  if (!forest || list.some((a) => a.key === RESOURCE_COMPOSITION_KEY)) return [...list];
   const resource: TerritoryAttribute = {
     key: RESOURCE_COMPOSITION_KEY, label: names.resource, tag: forest.tag, group: groupOf(forest), kind: "category",
     levels: forest.levels, min_res: forest.min_res, coverage: forest.coverage,
     categories: [{ value: "forest_ratio", label: names.forest }, { value: "farm_ratio", label: names.farm }, { value: "lake_ratio", label: names.lake }],
   };
-  const out = [...withPalette];
+  const out = [...list];
   out.splice(out.indexOf(forest), 0, resource);
   return out;
 }
 
 /**
- * 產業兩種地圖（最多的一類／特產）用同一套類別色：配色排序改用兩欄計數相加（各級別分開加），
- * 同一大類在兩張圖、圖例、卡片比例條上都是同一個顏色。類別色盤只有 8 色（mapStyleScale C-5），排不進前 8 的歸「其他」。
+ * 產業上色：19 個行業大類（A–S）併成 8 組，每組一個類別色（站主 2026-11-29 選乙）。
+ * 類別色盤只有 8 色（mapStyleScale C-5），併組後不再有「其他」；灰色只留給「沒有」與斜線「未涵蓋」。
+ * 兩種地圖（特產／最多的一類）、圖例、卡片比例條都用同一套組色；卡片文字仍寫精確大類。
  */
-function sharedIndustryPalette(list: readonly TerritoryAttribute[]): TerritoryAttribute[] {
-  const top = list.find((a) => a.key === INDUSTRY_TOP_KEY);
-  const spec = list.find((a) => a.key === INDUSTRY_SPEC_KEY);
-  if (!top || !spec || !Array.isArray(top.categories) || !Array.isArray(spec.categories)) return [...list];
-  // 每一欄、每一級各自換成占比再相加：配色排序與級別無關（同一大類在格子、鄉鎮、村里同色），
-  // 也不會被格子數最多的 res9 主導（只看原始計數時，麥寮的電力、埔里的農林都排不進前 8）
-  const score = new Map<string, { value: string; label: unknown; count: number }>();
-  for (const attr of [top, spec]) {
-    const cats = (attr.categories as unknown[]).filter((c): c is { value: unknown; label?: unknown; count?: unknown } => !!c && typeof c === "object" && (c as { value?: unknown }).value != null);
-    const totals: Record<string, number> = {};
-    for (const c of cats) if (c.count && typeof c.count === "object") for (const [k, n] of Object.entries(c.count as Record<string, unknown>)) totals[k] = (totals[k] ?? 0) + (Number(n) || 0);
-    for (const c of cats) {
-      const value = String(c.value);
-      const cur = score.get(value) ?? { value, label: c.label ?? value, count: 0 };
-      if (c.count && typeof c.count === "object") {
-        for (const [k, n] of Object.entries(c.count as Record<string, unknown>)) if (totals[k]) cur.count += (Number(n) || 0) / totals[k]!;
-      }
-      score.set(value, cur);
-    }
-  }
-  const palette = [...score.values()];
-  return list.map((a) => (a === top || a === spec ? { ...a, palette_categories: palette } : a));
-}
+export const INDUSTRY_GROUPS = [
+  { id: "primary", codes: ["A", "B"] },          // 農林漁牧礦
+  { id: "manufacturing", codes: ["C"] },        // 製造
+  { id: "utilities", codes: ["D", "E"] },       // 能源與水務
+  { id: "construction", codes: ["F", "L"] },    // 營建與不動產
+  { id: "commerce", codes: ["G", "H"] },        // 商業
+  { id: "leisure", codes: ["I", "R"] },         // 觀光休閒
+  { id: "knowledge", codes: ["J", "K", "M", "N"] }, // 知識服務
+  { id: "public", codes: ["O", "P", "Q", "S"] },    // 公共與社福
+] as const;
+export type IndustryGroupId = (typeof INDUSTRY_GROUPS)[number]["id"];
+const INDUSTRY_GROUP_INDEX: ReadonlyMap<string, number> = new Map(INDUSTRY_GROUPS.flatMap((g, i) => g.codes.map((c) => [c, i] as const)));
+/** 大類代碼（A–S）→ 所屬組；不在 19 類內回 null */
+export const industryGroupOf = (code: string): IndustryGroupId | null => {
+  const i = INDUSTRY_GROUP_INDEX.get(code);
+  return i === undefined ? null : INDUSTRY_GROUPS[i]!.id;
+};
+const isIndustryAttr = (key: string) => key === INDUSTRY_TOP_KEY || key === INDUSTRY_SPEC_KEY;
 
 // ── 色系 ──────────────────────────────────────────────────────────
 // 單色系 5 階（ColorBrewer），沿用統計圖層已調好暗底版的 STATISTICS_SEQUENTIAL_SCHEMES，不另造色號（spec §3.16 資料色）。
@@ -401,7 +394,11 @@ export type ColorScale =
   }
   /** 強度型：依 grades.thresholds 切 S–D 五級（colors 由 D 到 S） */
   | { type: "grades"; colors: string[]; breaks: number[] }
-  | { type: "categories"; entries: { value: string; label: string; color: string }[]; otherColor: string };
+  | {
+      type: "categories"; entries: { value: string; label: string; color: string }[]; otherColor: string;
+      /** 產業：19 類併成 8 組上色時，圖例改列組（entries 仍是 19 類各自的組色，給地圖與卡片用） */
+      groups?: { id: IndustryGroupId; color: string }[];
+    };
 
 function percentileEntries(stats: AttrStats): [number, number][] {
   return Object.entries(stats)
@@ -505,9 +502,18 @@ export function normaliseCategories(raw: unknown, level: CategoryLevel = "grid")
 const MAX_CATEGORY_COLORS = 8;
 
 export function buildColorScale(attr: TerritoryAttribute, isDark: boolean, level: CategoryLevel = "grid"): ColorScale {
+  if (attr.kind === "category" && isIndustryAttr(attr.key)) {
+    const labels = new Map(normaliseCategories(attr.categories, level).map((c) => [c.value, c.label] as const));
+    return {
+      type: "categories",
+      entries: INDUSTRY_GROUPS.flatMap((g, i) => g.codes.map((code) => ({ value: code, label: labels.get(code) ?? code, color: categoricalColor(i, isDark) }))),
+      otherColor: categoricalNeutral(isDark),
+      groups: INDUSTRY_GROUPS.map((g, i) => ({ id: g.id, color: categoricalColor(i, isDark) })),
+    };
+  }
   if (attr.kind === "category") {
     const labels = new Map(normaliseCategories(attr.categories, level).map((c) => [c.value, c.label] as const));
-    const cats = normaliseCategories(attr.palette_categories ?? attr.categories, level)
+    const cats = normaliseCategories(attr.categories, level)
       .filter((c, _, all) => all.every((x) => x.count === 0) || c.count > 0).slice(0, MAX_CATEGORY_COLORS)
       .map((c) => ({ ...c, label: labels.get(c.value) ?? c.label }));
     return {
