@@ -3833,8 +3833,9 @@ export default function App() {
             <JmaKosaPanel isDark={isDarkTheme} />
           </div>
         )}
-        {/* 領土卡開著時圖例最多占停靠欄 40%（超出在圖例內捲），卡片才不會被長圖例擠扁、雷達留得住 */}
-        <div style={{ pointerEvents: "auto", display: "flex", flexDirection: "column", minHeight: 0, flexShrink: 8, maxHeight: territoryOpen && territorySelected ? "40%" : undefined }}>
+        {/* 領土卡開著時圖例最多占停靠欄 40%（超出在圖例內捲），卡片才不會被長圖例擠扁、雷達留得住；
+            40% 以內圖例不跟卡片一起縮（flexShrink 0，TERR-4：原本兩者同縮，圖例最後一行被切），由卡片細項內捲吸收 */}
+        <div style={{ pointerEvents: "auto", display: "flex", flexDirection: "column", minHeight: 0, flexShrink: territoryOpen && territorySelected ? 0 : 8, maxHeight: territoryOpen && territorySelected ? "40%" : undefined }}>
           {/* AR-21：不再傳 visibility —— LegendPanel 自己訂閱 layerVisibilityStore，
               App 因無關狀態重繪時 memo 可整個跳過本面板 */}
           {(Object.values(layerVisibility).some(Boolean) || hasAnalysisLegend || (territoryOpen && territoryActiveKey !== null)) && (

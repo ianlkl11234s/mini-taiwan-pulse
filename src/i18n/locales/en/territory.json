@@ -143,5 +143,16 @@
   "territory.gridSize.loadingGeom": "Territory grid cell shapes",
   "territory.gridSize.loadingColumn": "Territory grid attribute",
   "territory.gridSize.loadingCell": "Territory grid cell attributes",
-  "territory.gridSize.notAtSize": "Not available at this cell size"
+  "territory.gridSize.notAtSize": "Not available at this cell size",
+  "territory.flag.yes": "Yes",
+  "territory.flag.no": "No",
+  "territory.score.tourism.label": "Tourism",
+  "territory.score.tourism.blurb": "Attractions, heritage sites, lodgings and campsites within 3 km; closer counts more",
+  "territory.score.stability.label": "Stability",
+  "territory.score.stability.blurb": "Higher is more stable. Landslide, debris-flow and flood potential only; excludes earthquakes, liquefaction and active faults",
+  "territory.score.stability.scope": "Landslide, debris-flow and flood potential only; excludes earthquakes, soil liquefaction and active faults",
+  "territory.group.hazard": "Hazards",
+  "territory.group.tourism": "Tourism",
+  "territory.groupDesc.hazard": "Landslide, debris-flow and flood potential",
+  "territory.groupDesc.tourism": "Attractions, heritage, lodgings, temples and churches"
 }

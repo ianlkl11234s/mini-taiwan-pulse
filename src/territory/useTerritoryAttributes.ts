@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import {
-  industryViewAttr, loadTerritoryAttributes, resolveActiveAttr, withCompositionAttrs, INDUSTRY_SPEC_KEY, INDUSTRY_TOP_KEY, RESOURCE_COMPOSITION_KEY,
-  type TerritoryAttributesFile,
+  attrName, industryViewAttr, loadTerritoryAttributes, territoryLang, resolveActiveAttr, withCompositionAttrs, INDUSTRY_SPEC_KEY, INDUSTRY_TOP_KEY, RESOURCE_COMPOSITION_KEY,
+  type TerritoryAttribute, type TerritoryAttributesFile, type TerritoryLang,
 } from "./territoryAttributes";
 import { useTerritory } from "./territoryStore";
 import { useTerritoryText, type TerritoryText } from "./territoryText";
+import { useLocale } from "../state/localeStore";
 
 export type TerritoryAttributesState =
   | { status: "idle" | "loading" }
@@ -36,6 +37,7 @@ export function useTerritoryModel(enabled: boolean) {
   const attrs = useTerritoryAttributes(enabled);
   const { activeKey, rankScope, industryView } = useTerritory();
   const T = useTerritoryText();
+  const lang = territoryLang(useLocale().active);
   const list = useMemo(
     () => (attrs.status === "ready"
       ? withCompositionAttrs(attrs.data.attributes, { resource: T.compResource, forest: T.compForest, farm: T.compFarm, lake: T.compLake })
@@ -47,11 +49,18 @@ export function useTerritoryModel(enabled: boolean) {
   const active = useMemo(() => {
     const label = !paintKey ? undefined
       : paintKey === INDUSTRY_SPEC_KEY || paintKey === INDUSTRY_TOP_KEY ? `${T.compIndustry}・${T.industryView(paintKey === INDUSTRY_SPEC_KEY ? "spec" : "top")}`
-      : compositionLabel(T, paintKey) ?? T.scoreLabelOf(paintKey) ?? undefined;
+      : compositionLabel(T, paintKey) ?? T.scoreLabelOf(paintKey) ?? nameOf(list, paintKey, lang);
     return resolveActiveAttr(list, paintKey, rankScope, T.scopeSuffix, label);
-  }, [list, paintKey, rankScope, T]);
+  }, [list, paintKey, rankScope, T, lang]);
   const groups = attrs.status === "ready" ? attrs.data.groups : undefined;
   return { attrs, list, active, groups };
+}
+
+/** 一般屬性的介面語系名（英日文讀 name_en／name_ja；中文維持 label，回 undefined 不覆寫） */
+function nameOf(list: readonly TerritoryAttribute[], key: string, lang: TerritoryLang): string | undefined {
+  if (lang === "zh-TW") return undefined;
+  const a = list.find((x) => x.key === key);
+  return a ? attrName(a, lang) : undefined;
 }
 
 /** 組成型代表項的介面名（產業組成、土地組成、單位類型） */
