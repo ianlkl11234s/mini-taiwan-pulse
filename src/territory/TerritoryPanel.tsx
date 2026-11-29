@@ -18,12 +18,16 @@ import { COLORS, FONT_CJK, FONT_SIZE, FONT_WEIGHT, LIGHT, SPACING } from "../sty
 import { useTerritoryText } from "./territoryText";
 import {
   availableAtRes, coverageText, displayUnit, groupItems, groupsWithData, INDUSTRY_SPEC_KEY, INDUSTRY_TOP_KEY, INDUSTRY_VIEWS, isScoreKey, levelFormula, levelNote, levelOf, natureOf,
-  RANK_SCOPES, scopeAvailable, TERRITORY_MODES, unavailableReason,
+  RANK_SCOPES, scopeAvailable, TERRITORY_MODES, TERRITORY_RESOLUTIONS, unavailableReason,
   type IndustryView, type RankScope, type ScoreKey, type TerritoryAttribute, type TerritoryLevel,
 } from "./territoryAttributes";
-import { territoryStore, useTerritory } from "./territoryStore";
+import { territoryStore, useTerritory, type GridSize } from "./territoryStore";
+import { useIsMobile } from "../hooks/useIsMobile";
 import { compositionLabel, useTerritoryModel } from "./useTerritoryAttributes";
 import "./territory.css";
+
+/** 手機版最細只到 res8（500 公尺）：res9 全台 39 萬格對手機記憶體與 GPU 太重 */
+const MOBILE_MAX_RES = 8;
 
 /** 大類圖示（lucide）：資料的中文大類名 → 圖示；新大類沒有對應時用六角形 */
 const GROUP_ICONS: Record<string, LucideIcon> = {
@@ -32,7 +36,8 @@ const GROUP_ICONS: Record<string, LucideIcon> = {
 
 export function TerritoryPanel({ isDark, onClose }: { isDark: boolean; onClose: () => void }) {
   const rail = useRailTheme();
-  const { activeKey, opacity, res: gridRes, rankScope, mode, villageTooFar, group, industryView } = useTerritory();
+  const { activeKey, opacity, res: gridRes, rankScope, mode, villageTooFar, group, industryView, gridSize } = useTerritory();
+  const { isMobile } = useIsMobile();
   const level: TerritoryLevel = levelOf(mode, gridRes);
   const { attrs, list, groups: fileGroups } = useTerritoryModel(true);
   const T = useTerritoryText();
@@ -58,6 +63,24 @@ export function TerritoryPanel({ isDark, onClose }: { isDark: boolean; onClose: 
           <ControlSegmented label={T.modeLabel} value={mode} onChange={(v) => territoryStore.setMode(v as typeof mode)}
             options={TERRITORY_MODES.map((m) => ({ value: m, label: m === "grid" ? T.modeGrid : m === "town" ? T.modeTown : T.modeVillage }))} />
         </ControlRow>
+        {mode === "grid" && (
+          <>
+            <ControlRow label={T.gridSizeLabel} color={muted}>
+              <select className="lpc-select" aria-label={T.gridSizeLabel} value={String(gridSize)} style={{ width: "100%" }}
+                onChange={(e) => territoryStore.setGridSize((e.target.value === "auto" ? "auto" : Number(e.target.value)) as GridSize)}>
+                <option value="auto">{T.gridSizeOption("auto")}</option>
+                {[...TERRITORY_RESOLUTIONS].map((r) => (
+                  <option key={r} value={r} disabled={isMobile && r > MOBILE_MAX_RES}>{T.gridSizeOption(r)}</option>
+                ))}
+              </select>
+            </ControlRow>
+            {(gridSize !== "auto" || isMobile) && (
+              <div className="lpc-note" style={{ fontSize: FONT_SIZE.xs, color: dim, marginTop: -4, paddingLeft: 40 }}>
+                {[gridSize !== "auto" ? T.gridSizeFixedHint : null, isMobile ? T.gridSizeMobileHint : null].filter(Boolean).join("；")}
+              </div>
+            )}
+          </>
+        )}
         {mode === "village" && villageTooFar && (
           <div role="status" style={{ fontSize: FONT_SIZE.sm, color: muted, marginTop: -4 }}>{T.modeVillageZoomIn}</div>
         )}
@@ -151,12 +174,15 @@ function ItemRow({ attr: a, label, on, level, rankScope, indent = false }: {
   attr: TerritoryAttribute; label: string; on: boolean; level: TerritoryLevel; rankScope: RankScope; indent?: boolean;
 }) {
   const T = useTerritoryText();
+  const { mode, gridSize } = useTerritory();
   const nature = natureOf(a);
   const here = availableAtRes(a, level);
   const cov = coverageText(a, T.allExcept);
   const reason = here ? null : unavailableReason(a, level);
-  const title = [levelNote(a, level), levelFormula(a, level), cov ? T.coverageOnly(cov) : null,
-    reason ? ({ zoomIn: T.zoomIn, zoomOut: T.zoomOut, notAtLevel: T.notAtLevel })[reason] : null].filter(Boolean).join("\n") || undefined;
+  // 固定格子大小時，「請放大／縮小」不成立：改說這個大小沒有
+  const reasonText = !reason ? null : mode === "grid" && gridSize !== "auto" && reason !== "notAtLevel" ? T.gridSizeNotAtSize
+    : ({ zoomIn: T.zoomIn, zoomOut: T.zoomOut, notAtLevel: T.notAtLevel })[reason];
+  const title = [levelNote(a, level), levelFormula(a, level), cov ? T.coverageOnly(cov) : null, reasonText].filter(Boolean).join("\n") || undefined;
   const unit = nature === "raw" ? displayUnit(a) : "";
   return (
     <button type="button" aria-pressed={on} className="territory-it" data-off={!here}
@@ -165,7 +191,7 @@ function ItemRow({ attr: a, label, on, level, rankScope, indent = false }: {
       <span style={{ flex: 1, minWidth: 0 }}>
         {label}
         {nature === "strength" && isScoreKey(a.key) && <span className="territory-sub">{T.scoreBlurb(a.key as ScoreKey, rankScope === "county")}</span>}
-        {reason && <span className="territory-sub">{({ zoomIn: T.zoomIn, zoomOut: T.zoomOut, notAtLevel: T.notAtLevel })[reason]}</span>}
+        {reasonText && <span className="territory-sub">{reasonText}</span>}
       </span>
       {nature === "composition" && !indent && <span className="territory-tag">{T.compBadge}</span>}
       {a.kind === "village_value" && typeof level === "number" && <span className="territory-tag">{T.villageValue}</span>}
