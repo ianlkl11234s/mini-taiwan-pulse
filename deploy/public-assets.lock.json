@@ -3893,6 +3893,41 @@
    "s3_key": "deploy-assets/geo/h3_territory/tw_h3_admin_20261128b.pmtiles"
   },
   {
+   "path": "public/geo/h3_territory/tw_h3_cols_r5_20261128b.bin",
+   "bytes": 52000,
+   "sha256": "0e2e1fa14e9372bc6a19b11c0bcda58a1b61e9fcbba20e8b57eec22de6263951",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/h3_territory/tw_h3_cols_r5_20261128b.bin"
+  },
+  {
+   "path": "public/geo/h3_territory/tw_h3_cols_r6_20261128b.bin",
+   "bytes": 261792,
+   "sha256": "d16e382e0f30745a1683a9c207a68c17731f94ba4f8b3c980c9e6c833e8ece42",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/h3_territory/tw_h3_cols_r6_20261128b.bin"
+  },
+  {
+   "path": "public/geo/h3_territory/tw_h3_cols_r7_20261128b.bin",
+   "bytes": 1694960,
+   "sha256": "3203222142cf9cf31a35733a4eaa9e541c0f810bfd72086549d43b0a47fe3e49",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/h3_territory/tw_h3_cols_r7_20261128b.bin"
+  },
+  {
+   "path": "public/geo/h3_territory/tw_h3_cols_r8_20261128b.bin",
+   "bytes": 11354808,
+   "sha256": "77825b4ee0fa5a8f21c0b7961cf069ee66f73ecd9921cecbe1559ef5b2e8cda0",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/h3_territory/tw_h3_cols_r8_20261128b.bin"
+  },
+  {
+   "path": "public/geo/h3_territory/tw_h3_cols_r9_20261128b.bin",
+   "bytes": 76673728,
+   "sha256": "1cbf7f8b2344f0f76514bfe29856f2f68d9eb542bb8331c9ca8a5b1a21b48b81",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/h3_territory/tw_h3_cols_r9_20261128b.bin"
+  },
+  {
    "path": "public/geo/h3_territory/tw_h3_grid_20261127.pmtiles",
    "bytes": 54984507,
    "sha256": "e12e1fa0886e35a99257d1875482324ff5470203fe629bbfca746dc28dd7d8ab",
