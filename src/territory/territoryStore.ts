@@ -28,11 +28,15 @@ export interface TerritoryState {
   mode: TerritoryMode;
   /** 村里模式但縮放太遠（村里界 z6 起才有）：面板提示「放大看村里」 */
   villageTooFar: boolean;
+  /** 格子大小：auto＝跟縮放（PMTiles 磚）；固定 res＝不管縮放都畫那一級（欄位包＋WebGL，站主 2026-11-29） */
+  gridSize: GridSize;
 }
+
+export type GridSize = "auto" | TerritoryRes;
 
 const DEFAULT_OPACITY = 0.7;
 
-let state: TerritoryState = { open: false, activeKey: null, opacity: DEFAULT_OPACITY, selected: null, selectedLngLat: null, rankScope: "nation", industryView: "spec", group: "應變", res: 5, mode: "grid", villageTooFar: false };
+let state: TerritoryState = { open: false, activeKey: null, opacity: DEFAULT_OPACITY, selected: null, selectedLngLat: null, rankScope: "nation", industryView: "spec", group: "應變", res: 5, mode: "grid", villageTooFar: false, gridSize: "auto" };
 const listeners = new Set<() => void>();
 
 function set(patch: Partial<TerritoryState>): void {
@@ -68,6 +72,10 @@ export const territoryStore = {
     set({ mode, selected: null, selectedLngLat: null, villageTooFar: false, rankScope: scopeAvailable(state.rankScope, mode) ? state.rankScope : "nation" });
   },
   setVillageTooFar(villageTooFar: boolean): void { set({ villageTooFar }); },
+  /** 換格子大小：清掉選取（不同大小是不同格）；固定時 res 直接是那一級（圖例分界、面板反灰跟著換），auto 由地圖 hook 依畫面補回 */
+  setGridSize(gridSize: GridSize): void {
+    set(gridSize === "auto" ? { gridSize, selected: null, selectedLngLat: null } : { gridSize, res: gridSize, selected: null, selectedLngLat: null });
+  },
 };
 
 export function useTerritory(): TerritoryState {
