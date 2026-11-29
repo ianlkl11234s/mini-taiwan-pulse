@@ -32,8 +32,8 @@ describe("領土格色階斷點", () => {
     expect(zeroSplitBreaks({ min: 0, max: 10, p20: 0, p40: 1, p60: 3, p80: 6 }, "count")).toBeNull();
   });
 
-  it("比例 0–1 用等距五階；分數（強度型）依 grades 切 S–D（15／40／70／90），不用 20 分一級", () => {
-    const r = buildColorScale(attr({ kind: "ratio" }), true);
+  it("組成細項的比例 0–1 用等距五階；分數（強度型）依 grades 切 S–D（15／40／70／90），不用 20 分一級", () => {
+    const r = buildColorScale(attr({ key: "forest_ratio", kind: "ratio" }), true);
     const s = buildColorScale(attr({ key: "score_response", kind: "score" }), true);
     if (r.type !== "steps" || s.type !== "grades") throw new Error("steps/grades expected");
     expect(r.breaksByRes[9]).toEqual([0.2, 0.4, 0.6, 0.8]);
@@ -51,13 +51,13 @@ describe("領土格色階斷點", () => {
 describe("缺值不上色", () => {
   it("格子沒有該欄位 → 灰底顏色與灰底透明度，不當成 0", () => {
     for (const isDark of [true, false]) {
-      const a = attr({ kind: "ratio" });
+      const a = attr({ key: "forest_ratio", kind: "ratio" });
       const expr = fillColorExpr(a, buildColorScale(a, isDark), isDark) as unknown as unknown[];
       expect(expr[0]).toBe("case");
-      expect(expr[1]).toEqual(["has", "k"]);
+      expect(expr[1]).toEqual(["has", "forest_ratio"]);
       expect(expr[3]).toBe(gridBase(isDark).fill);
       const op = fillOpacityExpr(a, 0.7, isDark) as unknown as unknown[];
-      expect(op).toEqual(["case", ["has", "k"], 0.7, gridBase(isDark).fillOpacity]);
+      expect(op).toEqual(["case", ["has", "forest_ratio"], 0.7, gridBase(isDark).fillOpacity]);
     }
   });
 

@@ -14,7 +14,7 @@ export const COLPACK_MAGIC = "H3COL1\0\0";
 export const COLPACK_HEAD_BYTES = 16384;
 const PREFIX_BYTES = 12;
 
-export const colpackUrl = (res: TerritoryRes) => `./geo/h3_territory/tw_h3_cols_r${res}_20261128b.bin`;
+export const colpackUrl = (res: TerritoryRes) => `./geo/h3_territory/tw_h3_cols_r${res}_20261130.bin`;
 
 export interface ColpackBlock { offset: number; length: number }
 export interface ColpackColumn extends ColpackBlock {
