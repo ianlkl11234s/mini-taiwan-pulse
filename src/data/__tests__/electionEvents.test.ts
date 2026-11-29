@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 
 vi.mock("../../lib/supabase", () => ({ supabase: { rpc: vi.fn() } }));
 
-import { isMissingRpc, normalizeElectionEvents } from "../electionEventsLoader";
+import { normalizeElectionEvents } from "../electionEventsLoader";
 import {
   electionClaimantKey,
   electionEventSpan,
@@ -71,10 +71,10 @@ describe("2026 選舉活動 loader", () => {
     expect(normalizeElectionEvents(null).fc.features).toEqual([]);
   });
 
-  it("無權限走 isAccessDenied；函式不存在走 isMissingRpc", () => {
+  it("無權限（含私人檔 401／403）走 isAccessDenied", () => {
     expect(isAccessDenied({ code: "42501", message: "permission denied for function" })).toBe(true);
-    expect(isMissingRpc({ code: "PGRST202", message: "Could not find the function public.get_election_events_2026" })).toBe(true);
-    expect(isMissingRpc({ code: "42501" })).toBe(false);
+    expect(isAccessDenied({ status: 401 })).toBe(true);
+    expect(isAccessDenied({ status: 403 })).toBe(true);
   });
 });
 

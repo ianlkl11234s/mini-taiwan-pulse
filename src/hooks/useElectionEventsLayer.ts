@@ -7,7 +7,6 @@ import { isAccessDenied } from "../lib/layerGates";
 import { registerOwnerGateReset } from "../lib/ownerGateRevoke";
 import {
   fetchElectionEvents,
-  isMissingRpc,
   setElectionEventsMeta,
   type ElectionEventsData,
 } from "../data/electionEventsLoader";
@@ -71,7 +70,6 @@ const TIME_THROTTLE_MS = 500;
 
 let cache: ElectionEventsData | null = null;
 let inflight: Promise<ElectionEventsData> | null = null;
-let missingRpcLogged = false;
 /** 撤權時遞增：撤權前發出、撤權後才回來的請求不得寫回 cache */
 let generation = 0;
 
@@ -262,11 +260,6 @@ export function useElectionEventsLayer(
       .then((d) => { if (!cancelled) setData(d); })
       .catch((err: unknown) => {
         if (cancelled || isAccessDenied(err)) return;
-        if (isMissingRpc(err)) {
-          if (!missingRpcLogged) console.info("[ElectionEvents] get_election_events_2026 尚未部署，圖層暫無資料");
-          missingRpcLogged = true;
-          return;
-        }
         console.warn("[ElectionEvents] load failed:", err);
       });
     return () => { cancelled = true; };
