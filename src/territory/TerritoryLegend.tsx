@@ -12,7 +12,7 @@ import { useLocale } from "../state/localeStore";
 import { useTerritoryText } from "./territoryText";
 import {
   availableAtRes, buildColorScale, colorsForBreaks, coverageText, displayUnit, gradeThresholds, GRADES, INDUSTRY_SPEC_KEY, INDUSTRY_TOP_KEY, isFraction, levelOf, natureOf,
-  noneFill, RESOURCE_COMPOSITION_KEY, TERRITORY_RESOLUTIONS, unavailableReason, ZERO_SPLIT_EPS,
+  gridBase, noneFill, RESOURCE_COMPOSITION_KEY, TERRITORY_RESOLUTIONS, unavailableReason, ZERO_SPLIT_EPS,
   type TerritoryAttribute, type TerritoryLevel,
 } from "./territoryAttributes";
 import { useTerritory } from "./territoryStore";
@@ -25,19 +25,19 @@ export function useHasTerritoryLegend(): boolean {
 }
 
 export function TerritoryLegendSection({ isDark }: { isDark: boolean }) {
-  const { open, opacity, mode, res } = useTerritory();
+  const { open, opacity, mode, res, gridSize } = useTerritory();
   const { active } = useTerritoryModel(open);
   if (!open || !active) return null;
   return (
     <LegendFillOpacityCtx.Provider value={opacity}>
       <div>
-        <TerritoryLegend attr={active} isDark={isDark} level={levelOf(mode, res)} />
+        <TerritoryLegend attr={active} isDark={isDark} level={levelOf(mode, res)} fixed={mode === "grid" && gridSize !== "auto"} />
       </div>
     </LegendFillOpacityCtx.Provider>
   );
 }
 
-function TerritoryLegend({ attr, isDark, level }: { attr: TerritoryAttribute; isDark: boolean; level: TerritoryLevel }) {
+function TerritoryLegend({ attr, isDark, level, fixed }: { attr: TerritoryAttribute; isDark: boolean; level: TerritoryLevel; fixed: boolean }) {
   const { formatNumber } = useLocale();
   const T = useTerritoryText();
   const isGridLevel = typeof level === "number";
@@ -54,12 +54,16 @@ function TerritoryLegend({ attr, isDark, level }: { attr: TerritoryAttribute; is
     return formatNumber(v, { maximumFractionDigits: abs >= 10 ? 0 : abs >= 1 ? 1 : 2 });
   };
   const hereAtAll = isGridLevel ? TERRITORY_RESOLUTIONS.some((r) => availableAtRes(attr, r)) : availableAtRes(attr, level);
-  const hatchRow = <LegendRow swatch={<SwatchHatch />}>{T.uncovered}</LegendRow>;
+  // 固定格子大小（WebGL）畫不出斜線：未涵蓋＝極淡灰底＋灰細框，圖例照實畫
+  const base = gridBase(isDark);
+  const hatchRow = fixed
+    ? <LegendRow swatch={<SwatchSquare color={hexAlpha(base.fill, base.fillOpacity * 2)} opacity={1} stroke={hexAlpha(base.line, base.lineOpacity * 2)} />}>{T.uncovered}</LegendRow>
+    : <LegendRow swatch={<SwatchHatch />}>{T.uncovered}</LegendRow>;
 
   let body: ReactNode;
   if (!hereAtAll || !availableAtRes(attr, level)) {
     const reason = unavailableReason(attr, level);
-    body = <LegendNote>{reason === "zoomIn" ? T.legendNoStatsZoomIn : reason === "zoomOut" ? T.legendNoStatsAtRes : T.legendNotAtLevel}</LegendNote>;
+    body = <LegendNote>{fixed ? T.gridSizeNotProvided : reason === "zoomIn" ? T.legendNoStatsZoomIn : reason === "zoomOut" ? T.legendNoStatsAtRes : T.legendNotAtLevel}</LegendNote>;
   } else if (scale.type === "grades") {
     const th = gradeThresholds(attr);
     body = (
@@ -116,9 +120,16 @@ function TerritoryLegend({ attr, isDark, level }: { attr: TerritoryAttribute; is
       {body}
       <LegendNote>
         {T.resNote(T.levelLabel(level))}
+        {fixed ? `；${T.gridSizeFixedLegend}` : ""}
         {cov ? `；${T.coverageOnly(cov)}` : ""}
         {attr.kind === "village_value" && isGridLevel ? `；${T.villageValueNote}` : ""}
       </LegendNote>
     </>
   );
+}
+
+/** #rrggbb＋透明度 → rgba()（圖例色塊照地圖實際的淡灰底畫；×2 是讓 10px 色塊看得出來，地圖上是整片同色） */
+function hexAlpha(hex: string, a: number): string {
+  const h = hex.replace("#", "");
+  return `rgba(${parseInt(h.slice(0, 2), 16)}, ${parseInt(h.slice(2, 4), 16)}, ${parseInt(h.slice(4, 6), 16)}, ${Math.min(1, a)})`;
 }

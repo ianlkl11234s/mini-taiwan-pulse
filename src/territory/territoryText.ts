@@ -81,6 +81,18 @@ export function territoryText(t: LocaleSnapshot["t"]) {
     modeTown: t("territory.mode.town"),
     modeVillage: t("territory.mode.village"),
     modeVillageZoomIn: t("territory.mode.villageZoomIn"),
+    gridSizeLabel: t("territory.gridSize.label"),
+    /** 格子大小選項：自動或 res5–9 對應的邊長 */
+    gridSizeOption: (v: "auto" | number) => t(GRID_SIZE_KEYS[String(v)] ?? "territory.gridSize.auto"),
+    gridSizeFixedHint: t("territory.gridSize.fixedHint"),
+    gridSizeMobileHint: t("territory.gridSize.mobileHint"),
+    gridSizeFixedLegend: t("territory.gridSize.fixedLegend"),
+    gridSizeNotProvided: t("territory.gridSize.notProvided"),
+    fixedLoadingHeader: t("territory.gridSize.loadingHeader"),
+    fixedLoadingIds: t("territory.gridSize.loadingIds"),
+    fixedLoadingGeom: t("territory.gridSize.loadingGeom"),
+    fixedLoadingColumn: t("territory.gridSize.loadingColumn"),
+    fixedLoadingCell: t("territory.gridSize.loadingCell"),
     bizOther: (n: number) => t("territory.bizOther", { n }),
     bizNone: t("territory.bizNone"),
     villageValue: t("territory.villageValue"),
@@ -171,6 +183,16 @@ const GROUP_KEYS: Record<string, { name: StaticMessageKey; desc: StaticMessageKe
   生活機能: { name: "territory.group.life", desc: "territory.groupDesc.life" },
   交通: { name: "territory.group.transport", desc: "territory.groupDesc.transport" },
   應變: { name: "territory.group.response", desc: "territory.groupDesc.response" },
+};
+
+/** 格子大小選項 → 介面字 key（寫全名，localeParity 才找得到有人用） */
+const GRID_SIZE_KEYS: Record<string, StaticMessageKey> = {
+  auto: "territory.gridSize.auto",
+  "5": "territory.gridSize.r5",
+  "6": "territory.gridSize.r6",
+  "7": "territory.gridSize.r7",
+  "8": "territory.gridSize.r8",
+  "9": "territory.gridSize.r9",
 };
 
 /** 產業組 id → 介面字 key（寫全名，localeParity 才找得到有人用） */

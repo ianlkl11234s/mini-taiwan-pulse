@@ -126,5 +126,21 @@
   "territory.industryGroup.knowledge": "知識サービス",
   "territory.industryGroup.public": "公共・社会福祉",
   "territory.industryWithGroup": "{name}（{group}）",
-  "territory.legendIndustryGroups": "19 の業種大分類を 8 グループで色分け。カードには正確な大分類を表示"
+  "territory.legendIndustryGroups": "19 の業種大分類を 8 グループで色分け。カードには正確な大分類を表示",
+  "territory.gridSize.label": "サイズ",
+  "territory.gridSize.auto": "自動（ズーム連動）",
+  "territory.gridSize.r5": "10 km",
+  "territory.gridSize.r6": "3.5 km",
+  "territory.gridSize.r7": "1.4 km",
+  "territory.gridSize.r8": "500 m",
+  "territory.gridSize.r9": "200 m",
+  "territory.gridSize.fixedHint": "固定サイズ：ズームに関係なくこのサイズの全セルを表示",
+  "territory.gridSize.mobileHint": "スマートフォンでは最小 500 m",
+  "territory.gridSize.fixedLegend": "セルサイズ固定",
+  "territory.gridSize.notProvided": "このセルサイズにはデータがありません。別のサイズか自動に戻してください",
+  "territory.gridSize.loadingHeader": "テリトリーグリッド列パック",
+  "territory.gridSize.loadingIds": "テリトリーグリッドのセル一覧",
+  "territory.gridSize.loadingGeom": "テリトリーグリッドのセル形状",
+  "territory.gridSize.loadingColumn": "テリトリーグリッドの属性",
+  "territory.gridSize.loadingCell": "テリトリーグリッドのセル属性"
 }
