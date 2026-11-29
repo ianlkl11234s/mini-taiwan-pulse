@@ -50,3 +50,9 @@
   font-size: var(--font-xs); font-weight: var(--font-weight-regular); line-height: 1.5; color: var(--lpc-muted);
 }
 .territory-unit { margin-left: auto; flex-shrink: 0; font-size: var(--font-sm); font-weight: var(--font-weight-regular); color: var(--lpc-muted); }
+
+/* 領土卡雷達：固定在卡片上半；視窗矮於 820px 才縮小（900 高的視窗維持原尺寸）；
+   矮於 700px 收起雷達（同樣的等級與分數在下方四個徽章），把高度留給細項 */
+.territory-radar { display: block; max-height: 200px; }
+@media (max-height: 820px) { .territory-radar { max-height: 150px; } }
+@media (max-height: 700px) { .territory-radar { display: none; } }

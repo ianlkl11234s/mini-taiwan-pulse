@@ -86,11 +86,14 @@ function CardBody({ props, isDark }: { props: Record<string, unknown>; isDark: b
           <span title={props.unit_type_src === "area" ? `${T.unitTypeNote}；${T.unitTypeArea}` : T.unitTypeNote} style={{ flexShrink: 0, fontSize: FONT_SIZE.xs, color: t.textMuted, border: `1px solid ${t.border}`, borderRadius: RADIUS.sm, padding: "1px 5px", marginBottom: 4 }}>{unitType}</span>
         )}
       </div>
-      <div className="layer-sidebar-scroll" style={{ flex: 1, minHeight: 0, overflowY: "auto", overscrollBehavior: "contain" }}>
+      {/* 雷達與等級徽章固定在卡片上半（不隨細項捲走）；矮視窗時雷達由 CSS 縮小（territory.css） */}
+      <div style={{ flexShrink: 0 }}>
         <Radar axes={axes} isDark={isDark} T={T} />
         <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 4, marginTop: 2 }}>
           {axes.map((ax) => <GradeBadge key={ax.key} axis={ax} isDark={isDark} T={T} borrowed={ax.key === "score_wealth" ? borrowedFromRes(props, scoreFieldFor(ax.key, rankScope)) : null} />)}
         </div>
+      </div>
+      <div className="layer-sidebar-scroll" style={{ flex: 1, minHeight: 0, overflowY: "auto", overscrollBehavior: "contain" }}>
         <GroupDetail group={current} list={list} props={props} level={level} mode={mode} rankScope={rankScope} isDark={isDark} formatNumber={formatNumber} />
       </div>
     </>
@@ -134,7 +137,7 @@ function Radar({ axes, isDark, T }: { axes: RadarAxis[]; isDark: boolean; T: Ter
   }
   const summary = axes.map((ax) => `${ax.label} ${stateText(ax.state, T)}`).join("、");
   return (
-    <svg role="img" aria-label={`${T.radarLabel}：${summary}`} width="100%" viewBox={`0 0 ${RADAR_W} ${RADAR_H}`} style={{ display: "block", maxWidth: RADAR_W, margin: "0 auto" }}>
+    <svg className="territory-radar" role="img" aria-label={`${T.radarLabel}：${summary}`} width="100%" viewBox={`0 0 ${RADAR_W} ${RADAR_H}`} style={{ maxWidth: RADAR_W, margin: "0 auto" }}>
       {rings.map((k) => <polygon key={k} points={ringPts(k)} fill="none" stroke={k === 100 ? t.border : t.borderSoft} strokeWidth={1} />)}
       {axes.map((ax, i) => {
         const [x, y] = at(i, RADAR_R);
