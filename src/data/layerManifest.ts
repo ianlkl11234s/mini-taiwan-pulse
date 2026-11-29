@@ -776,7 +776,7 @@ const STATIC_LAYER_MANIFEST = {
     topics: ["情勢", "新聞", "事件"],
   },
 
-  // 🗳 政治：2026 選舉活動（owner-only RPC get_election_events_2026；gis-platform mig 494 登記 gated_layers）
+  // 🗳 政治：2026 選舉活動（owner-data 私人檔 election-events-2026，2026-11-29 起；gis-platform mig 494 登記 gated_layers）
   electionEvents2026: {
     key: "electionEvents2026",
     country: "TW", section: { theme: "政治 Politics", group: "選舉" },
@@ -787,7 +787,7 @@ const STATIC_LAYER_MANIFEST = {
     upstream: {
       status: "catalog_missing",
       datasets: [],
-      processing: "taipei-gis-analytics pipelines/analysis/election_events_2026（研究原型）：整合政黨行程、候選人公開貼文、中央社、警政署集會申請等來源，去重後定位（地址／地標／路口；沒有確切地點的記在聚落、鄉鎮市區或縣市代表點，gis-platform mig 514），寫入 Supabase intel schema；前端只經 owner-only RPC 讀取。",
+      processing: "taipei-gis-analytics pipelines/analysis/election_events_2026（研究原型）：整合政黨行程、候選人公開貼文、中央社、警政署集會申請等來源，去重後定位（地址／地標／路口；沒有確切地點的記在聚落、鄉鎮市區或縣市代表點，gis-platform mig 514），寫入 Supabase intel schema；投票日後把最終版匯出成站主私人檔，前端只經 owner-data 私人檔讀取。",
       note: "研究原型；站主限定。收錄公開預告或報導過的活動，不是全部；各陣營、各縣市來源完整度不同，不可比較活動量。不進 embed／分析倉庫／MCP。",
     },
     dataClass: "C",
