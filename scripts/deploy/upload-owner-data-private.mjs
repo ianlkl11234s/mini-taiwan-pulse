@@ -8,6 +8,13 @@
  * 2026-11-23 起只有「bucket 裡還沒有」的資產才需要本機檔：每項先 HeadObject，已存在＝present（只核對大小）；
  * 不存在才要求資料夾裡有該檔、local_validation.json（{assets:{<filename>:{size,sha256}}}）有該列，
  * 且本機 bytes 的 size／sha256 與 OWNER_DATA_ASSETS 一致，才上傳。不存在又沒有本機檔＝missing，非 0 結束。
+ *
+ * 選項：
+ *   --only <product 或 filename 前綴>[,…]  只處理被選中的資產（可重複給；沒給＝全量，維持原行為）。
+ *                                           未選中的不檢查也不算 missing；被選中的仍須 size／sha256 與 OWNER_DATA_ASSETS 一致。
+ *                                           token 沒對到任何資產＝錯誤（防打錯字而靜默什麼都沒做）。
+ *   --dry-run                              不連網、不讀本機檔、不上傳：只印被選中資產的 key 與大小。
+ * 例：node scripts/deploy/upload-owner-data-private.mjs <repo>/owner-data.local --only vn-wdpca
  */
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
@@ -20,6 +27,31 @@ const region = 'ap-southeast-2';
 const prefix = 'private-research/owner-data';
 
 export const ownerDataKey = (asset) => `${prefix}/${asset.sha256}/${asset.filename}`;
+
+/** 純函式：解析 argv（不含 node 與腳本路徑）。 */
+export function parseOwnerUploadArgs(args) {
+  const out = { root: null, only: [], dryRun: false };
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i];
+    if (a === '--dry-run') out.dryRun = true;
+    else if (a === '--only' || a.startsWith('--only=')) {
+      const v = a === '--only' ? args[++i] : a.slice('--only='.length);
+      if (!v || v.startsWith('--')) throw new Error('--only needs a value (product or filename prefix, comma-separated)');
+      out.only.push(...v.split(',').map((t) => t.trim()).filter(Boolean));
+    } else if (a.startsWith('--')) throw new Error(`Unknown option: ${a}`);
+    else if (out.root === null) out.root = a;
+    else throw new Error(`Unexpected argument: ${a}`);
+  }
+  return out;
+}
+
+/** 純函式：依 --only tokens 篩資產（product 完全相等或 filename 前綴）；tokens 為空＝全部。有 token 沒對到任何資產就丟錯。 */
+export function selectOwnerDataAssets(assets, only) {
+  if (!only || only.length === 0) return assets;
+  const unmatched = only.filter((t) => !assets.some((a) => a.product === t || a.filename.startsWith(t)));
+  if (unmatched.length) throw new Error(`--only matched no asset: ${unmatched.join(', ')}`);
+  return assets.filter((a) => only.some((t) => a.product === t || a.filename.startsWith(t)));
+}
 
 /**
  * 純函式：決定每項資產怎麼處理。
@@ -50,7 +82,14 @@ export function planOwnerDataUpload(assets, existing, validation, local) {
 }
 
 async function main() {
-  const root = process.argv[2];
+  const { root, only, dryRun } = parseOwnerUploadArgs(process.argv.slice(2));
+  // Single source of truth: OWNER_DATA_ASSETS in the sidecar.
+  const allAssets = Object.entries(OWNER_DATA_ASSETS).map(([product, a]) => ({ product, filename: a.filename, size: a.size, sha256: a.sha256 }));
+  const assets = selectOwnerDataAssets(allAssets, only);
+  if (dryRun) {
+    console.log(JSON.stringify({ dryRun: true, selected: assets.length, of: allAssets.length, assets: assets.map((a) => ({ product: a.product, key: ownerDataKey(a), size: a.size })) }, null, 2));
+    return;
+  }
   if (!root) throw new Error('Pass the verified local owner data directory (owner-data.local)');
   const client = new S3Client({ region, credentials: { accessKeyId: process.env.S3_ACCESS_KEY, secretAccessKey: process.env.S3_SECRET_KEY } });
 
@@ -73,8 +112,6 @@ async function main() {
   const ownerEnforced = ownership.OwnershipControls?.Rules?.some(rule => rule.ObjectOwnership === 'BucketOwnerEnforced');
   const privateAcl = ownerEnforced ? {} : { ACL: 'private' };
 
-  // Single source of truth: OWNER_DATA_ASSETS in the sidecar.
-  const assets = Object.entries(OWNER_DATA_ASSETS).map(([product, a]) => ({ product, filename: a.filename, size: a.size, sha256: a.sha256 }));
   const existing = new Map();
   for (const a of assets) {
     try {

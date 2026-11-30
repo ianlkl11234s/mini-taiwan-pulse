@@ -1,6 +1,6 @@
 /** owner-data 上傳計畫（scripts/deploy/upload-owner-data-private.mjs 的純函式）：bucket 已有的不需要本機檔。 */
 import { describe, expect, it } from "vitest";
-import { ownerDataKey, planOwnerDataUpload } from "../../../scripts/deploy/upload-owner-data-private.mjs";
+import { ownerDataKey, parseOwnerUploadArgs, planOwnerDataUpload, selectOwnerDataAssets } from "../../../scripts/deploy/upload-owner-data-private.mjs";
 
 const sha = (c: string) => c.repeat(64);
 const A = { product: "a", filename: "a.json", size: 10, sha256: sha("a") };
@@ -36,5 +36,34 @@ describe("planOwnerDataUpload", () => {
   it("bucket 物件大小和契約不符＝錯誤；契約本身無效＝錯誤", () => {
     expect(planOwnerDataUpload([A], new Map([[ownerDataKey(A), 11]]), null, new Map()).errors).toHaveLength(1);
     expect(planOwnerDataUpload([{ ...A, sha256: "x" }], new Map(), null, new Map()).errors).toHaveLength(1);
+  });
+});
+
+describe("--only / --dry-run", () => {
+  it("parseOwnerUploadArgs：root、--only（逗號與重複、= 形式）、--dry-run；未知選項與缺值丟錯", () => {
+    expect(parseOwnerUploadArgs(["dir"])).toEqual({ root: "dir", only: [], dryRun: false });
+    expect(parseOwnerUploadArgs(["dir", "--only", "a,b", "--only=c", "--dry-run"])).toEqual({ root: "dir", only: ["a", "b", "c"], dryRun: true });
+    expect(parseOwnerUploadArgs(["--dry-run", "--only", "a"]).root).toBeNull();
+    expect(() => parseOwnerUploadArgs(["--only"])).toThrow();
+    expect(() => parseOwnerUploadArgs(["--only", "--dry-run"])).toThrow();
+    expect(() => parseOwnerUploadArgs(["--bogus"])).toThrow(/Unknown option/);
+    expect(() => parseOwnerUploadArgs(["a", "b"])).toThrow(/Unexpected/);
+  });
+
+  it("selectOwnerDataAssets：沒給＝全部；product 相等或 filename 前綴；沒對到的 token 丟錯", () => {
+    expect(selectOwnerDataAssets([A, B, C], [])).toEqual([A, B, C]);
+    expect(selectOwnerDataAssets([A, B, C], ["a", "c.pm"]).map((x) => x.product)).toEqual(["a", "c"]);
+    expect(selectOwnerDataAssets([A, B, C], ["b.json"]).map((x) => x.product)).toEqual(["b"]);
+    expect(() => selectOwnerDataAssets([A, B, C], ["a", "zzz"])).toThrow(/zzz/);
+  });
+
+  it("只選一項時，未選中的缺檔不算 missing；被選中的仍要核對", () => {
+    const sel = selectOwnerDataAssets([A, B, C], ["b"]);
+    const local = new Map([["b.json.gz", { size: 20, sha256: sha("b") }]]);
+    const ok = planOwnerDataUpload(sel, new Map(), validation, local);
+    expect(ok.missing).toEqual([]);
+    expect(ok.upload.map((x) => x.product)).toEqual(["b"]);
+    expect(planOwnerDataUpload(sel, new Map(), validation, new Map([["b.json.gz", { size: 20, sha256: sha("d") }]])).errors).toHaveLength(1);
+    expect(planOwnerDataUpload(selectOwnerDataAssets([A, B, C], ["c"]), new Map(), null, new Map()).missing.map((x) => x.product)).toEqual(["c"]);
   });
 });
