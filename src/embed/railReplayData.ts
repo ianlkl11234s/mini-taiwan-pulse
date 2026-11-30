@@ -55,19 +55,6 @@ const RAIL_GEOMETRY_DIR = "/embed-rail";
 export const RAIL_MANIFEST_URL = `${RAIL_GEOMETRY_DIR}/rail-manifest.json`;
 
 /**
- * 過渡期安全網：雜湊化之前的固定檔名。manifest 或雜湊 bundle 任一抓不到就退回它。
- *
- * 為什麼**兩種失敗都要退**：部署是 `aws s3 sync` 一次上傳兩檔，順序不保證，
- * 而 `rail-manifest.json` 字典序排在 `rail_slim.*` 前面（`-` 0x2D < `_` 0x5F），
- * 很可能 manifest 先落地 → 短暫的窗內讀者拿到新 manifest 但 bundle 還沒到（404）。
- *
- * TODO(EM-16 收尾)：上線一輪、確認正式站 network 面板抓的是雜湊檔名之後，
- *   把這條與 `fetchRailGeometry()` 的 fallback 分支一起移除，並從 S3 刪掉舊的固定檔名檔。
- *   移除前提是「S3 上那份固定檔名檔不再被任何人讀」—— 它已凍結不再更新（產生器只寫雜湊檔名）。
- */
-export const RAIL_GEOMETRY_LEGACY_URL = `${RAIL_GEOMETRY_DIR}/rail_slim.json.gz`;
-
-/**
  * 只接受產生器那個形狀的檔名 —— manifest 是外部檔案，直接把字串串進 URL 等於讓它
  * 決定要打哪裡（`../` traversal / 跨網域）。純函式，方便單測。
  * @returns bundle 的完整路徑；manifest 缺欄位／格式不對 → null（呼叫端據此降級）
@@ -136,17 +123,15 @@ interface RailSlimBundle {
 }
 
 /**
- * manifest → 雜湊 bundle，任一步失敗就退回固定檔名（理由見 `RAIL_GEOMETRY_LEGACY_URL`）。
+ * manifest → 雜湊 bundle；任一步失敗回 null（舊固定檔名 fallback 已於 EM-30 移除）。
  * 全程沿用「絕不 throw、失敗回 null 讓呼叫端靜默略過該層」——
  * `fetchMaybeGzipJson` 本身已把所有例外吃掉，這裡只做路徑選擇。
  */
 export async function fetchRailGeometry(): Promise<RailSlimBundle | null> {
   const url = parseRailManifest(await fetchMaybeGzipJson<unknown>(RAIL_MANIFEST_URL));
-  if (url) {
-    const bundle = await fetchMaybeGzipJson<RailSlimBundle>(url);
-    if (bundle?.systems) return bundle;
-  }
-  return await fetchMaybeGzipJson<RailSlimBundle>(RAIL_GEOMETRY_LEGACY_URL);
+  if (!url) return null;
+  const bundle = await fetchMaybeGzipJson<RailSlimBundle>(url);
+  return bundle?.systems ? bundle : null;
 }
 
 /**
