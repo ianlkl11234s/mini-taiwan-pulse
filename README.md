@@ -99,7 +99,7 @@ research-gateway（跑在 pulse-host；正式站 Worker 把 /api/research/v1/ �
 
 **倉庫**：DuckDB + 版本化 GeoParquet，正本在 R2，由 `taipei-gis-analytics` 的 manifest 自動建置；新圖層只要有 manifest 並能入倉庫，就是 L2 可分析。
 
-**工具**（預設 `PULSE_TOOLSET=core` 共 22 個，分五類）：
+**工具**（預設 `PULSE_TOOLSET=core` 共 24 個，分五類）：
 
 | 類別 | 做什麼 |
 |---|---|
