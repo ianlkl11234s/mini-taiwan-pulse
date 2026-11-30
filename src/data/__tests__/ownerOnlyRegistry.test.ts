@@ -21,7 +21,7 @@ const PINNED = [
   // 電力 · 廠
   "facPrimary", "facPlanned", "facHistorical", "facSecondary", "facOsmSupplement", "powerGenerationUnit", "powerPlantGlow",
   "aviationRestrictedGlow",
-  "busCrowdingSim", "electionEvents2026",
+  "busCrowdingSim",
   // 已從 sidebar 下架但 API 敏感（無 LayerDef、無介面）
   "facOffshore", "osmPowerPlantsStatic", "powerPlants",
   // 日本水資源
