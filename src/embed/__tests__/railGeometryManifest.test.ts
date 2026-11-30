@@ -15,7 +15,6 @@ import {
   parseRailManifest,
   fetchRailGeometry,
   RAIL_MANIFEST_URL,
-  RAIL_GEOMETRY_LEGACY_URL,
 } from "../railReplayData";
 
 const HASHED = "rail_slim.4e0dc14093.json.gz";
@@ -53,10 +52,9 @@ describe("parseRailManifest", () => {
   });
 });
 
-// ── fetchRailGeometry 的降級 ───────────────────────────────────────────────
+// ── fetchRailGeometry 失敗路徑 ───────────────────────────────────────────────
 
 const BUNDLE_BODY = { systems: { tra: { tracks: {}, stationProgress: {} } } };
-const LEGACY_BODY = { systems: { thsr: { tracks: {}, stationProgress: {} } } };
 
 /** fetchMaybeGzipJson 只用到 `ok` 與 `arrayBuffer()`；非 gzip（無 magic byte）走純文字分支。 */
 function jsonRes(obj: unknown) {
@@ -77,7 +75,7 @@ function stubFetch(routes: Record<string, unknown>): ReturnType<typeof vi.fn> {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("fetchRailGeometry", () => {
-  it("正常路徑：manifest → 雜湊檔名，且完全不碰舊的固定檔名", async () => {
+  it("正常路徑：manifest → 雜湊檔名", async () => {
     const fetchMock = stubFetch({
       [RAIL_MANIFEST_URL]: jsonRes({ bundle: HASHED }),
       [HASHED_URL]: jsonRes(BUNDLE_BODY),
@@ -86,69 +84,44 @@ describe("fetchRailGeometry", () => {
     expect(await fetchRailGeometry()).toEqual(BUNDLE_BODY);
     const called = fetchMock.mock.calls.map((c) => c[0]);
     expect(called).toEqual([RAIL_MANIFEST_URL, HASHED_URL]);
-    expect(called).not.toContain(RAIL_GEOMETRY_LEGACY_URL);
   });
 
-  it("manifest 404（尚未部署過的環境）→ 退回固定檔名", async () => {
-    const fetchMock = stubFetch({ [RAIL_GEOMETRY_LEGACY_URL]: jsonRes(LEGACY_BODY) });
-    expect(await fetchRailGeometry()).toEqual(LEGACY_BODY);
-    expect(fetchMock.mock.calls.map((c) => c[0])).toEqual([
-      RAIL_MANIFEST_URL,
-      RAIL_GEOMETRY_LEGACY_URL,
-    ]);
+  it("manifest 404 → null，不再打舊固定檔名", async () => {
+    const fetchMock = stubFetch({});
+    expect(await fetchRailGeometry()).toBeNull();
+    expect(fetchMock.mock.calls.map((c) => c[0])).toEqual([RAIL_MANIFEST_URL]);
   });
 
-  it("manifest 格式壞掉 → 退回固定檔名（不去打亂七八糟的 URL）", async () => {
-    const fetchMock = stubFetch({
-      [RAIL_MANIFEST_URL]: jsonRes({ bundle: "../../evil.json.gz" }),
-      [RAIL_GEOMETRY_LEGACY_URL]: jsonRes(LEGACY_BODY),
-    });
-    expect(await fetchRailGeometry()).toEqual(LEGACY_BODY);
-    expect(fetchMock.mock.calls.map((c) => c[0])).toEqual([
-      RAIL_MANIFEST_URL,
-      RAIL_GEOMETRY_LEGACY_URL,
-    ]);
+  it("manifest 格式壞掉 → null（不去打亂七八糟的 URL）", async () => {
+    const fetchMock = stubFetch({ [RAIL_MANIFEST_URL]: jsonRes({ bundle: "../../evil.json.gz" }) });
+    expect(await fetchRailGeometry()).toBeNull();
+    expect(fetchMock.mock.calls.map((c) => c[0])).toEqual([RAIL_MANIFEST_URL]);
   });
 
-  it("manifest 是壞 JSON → 退回固定檔名", async () => {
+  it("manifest 是壞 JSON → null", async () => {
     vi.stubGlobal(
       "fetch",
       vi.fn(async (url: string) =>
         url === RAIL_MANIFEST_URL
           ? { ok: true, arrayBuffer: async () => new TextEncoder().encode("{ not json").buffer }
-          : url === RAIL_GEOMETRY_LEGACY_URL
-            ? jsonRes(LEGACY_BODY)
-            : notFound,
+          : notFound,
       ),
     );
-    expect(await fetchRailGeometry()).toEqual(LEGACY_BODY);
+    expect(await fetchRailGeometry()).toBeNull();
   });
 
-  it("manifest 有、雜湊 bundle 還沒到（部署競態）→ 退回固定檔名", async () => {
-    const fetchMock = stubFetch({
-      [RAIL_MANIFEST_URL]: jsonRes({ bundle: HASHED }),
-      [RAIL_GEOMETRY_LEGACY_URL]: jsonRes(LEGACY_BODY),
-    });
-    expect(await fetchRailGeometry()).toEqual(LEGACY_BODY);
-    expect(fetchMock.mock.calls.map((c) => c[0])).toEqual([
-      RAIL_MANIFEST_URL,
-      HASHED_URL,
-      RAIL_GEOMETRY_LEGACY_URL,
-    ]);
+  it("manifest 有、雜湊 bundle 抓不到 → null", async () => {
+    const fetchMock = stubFetch({ [RAIL_MANIFEST_URL]: jsonRes({ bundle: HASHED }) });
+    expect(await fetchRailGeometry()).toBeNull();
+    expect(fetchMock.mock.calls.map((c) => c[0])).toEqual([RAIL_MANIFEST_URL, HASHED_URL]);
   });
 
-  it("bundle 抓到但沒有 systems（壞檔）→ 也算失敗，退回固定檔名", async () => {
+  it("bundle 抓到但沒有 systems（壞檔）→ 也算失敗，null", async () => {
     stubFetch({
       [RAIL_MANIFEST_URL]: jsonRes({ bundle: HASHED }),
       [HASHED_URL]: jsonRes({ metadata: {} }),
-      [RAIL_GEOMETRY_LEGACY_URL]: jsonRes(LEGACY_BODY),
     });
-    expect(await fetchRailGeometry()).toEqual(LEGACY_BODY);
-  });
-
-  it("兩條路都失敗 → null（呼叫端靜默略過該層），不 throw", async () => {
-    stubFetch({});
-    await expect(fetchRailGeometry()).resolves.toBeNull();
+    expect(await fetchRailGeometry()).toBeNull();
   });
 
   it("網路整個炸掉（fetch reject）→ null，不 throw", async () => {
