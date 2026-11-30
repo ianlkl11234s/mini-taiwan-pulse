@@ -8,6 +8,7 @@ import { useFeatureTheme } from "./featureTheme";
 import { useLocale } from "../../state/localeStore";
 import { enumLabel } from "../../i18n/dataText";
 import { placeName } from "../../i18n/placeText";
+import { microSensorSourceLabelKey } from "../../data/microSensorsLoader";
 
 /** 允許負值的數值解析（shared 的 numOrNull 把負數當無效，溫度不適用） */
 function finiteOrNull(v: unknown): number | null {
@@ -64,16 +65,24 @@ export function AqiStationPanel({ props }: { props: Record<string, unknown> }) {
 
 export function MicroSensorPanel({ props }: { props: Record<string, unknown> }) {
   const t = useFeatureTheme();
-  const { t: tr } = useLocale();
+  const { t: tr, formatDateTime } = useLocale();
   const pm25 = numOrNull(props.pm25);
   // 標題色點對齊面板主數值（PM2.5），故固定用 colorPm25，不隨圖層顯示模式跑
   const color = String(props.colorPm25 ?? "#707070");
   const temperature = Number(props.temperature);
   const tempStr = Number.isFinite(temperature) && temperature > -100 ? `${temperature.toFixed(1)} °C` : "";
-  const observedAt = String(props.observedAt ?? "");
+  // observed_at 是 timestamptz（RPC 回 UTC）：依使用者語系格式化成台灣時間（formatDateTime 固定 Asia/Taipei）
+  const observedMs = Date.parse(String(props.observedAt ?? ""));
+  const observedStr = Number.isFinite(observedMs)
+    ? formatDateTime(new Date(observedMs), {
+        year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false,
+      })
+    : "";
+  const source = String(props.source ?? "");
+  const sourceKey = microSensorSourceLabelKey(source);
   // site_name 是 RPC 升級後才有的欄位 → 空字串/未定義時 fallback deviceId
   const siteName = String(props.siteName ?? "").trim();
-  const title = siteName || String(props.deviceId ?? "LASS Device");
+  const title = siteName || String(props.deviceId ?? "Micro Sensor");
   return (
     <>
       <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 6 }}>
@@ -99,14 +108,14 @@ export function MicroSensorPanel({ props }: { props: Record<string, unknown> }) 
         <span style={{ fontSize: FONT_SIZE.sm, color: t.textDefault }}>PM2.5 µg/m³</span>
       </div>
       {/* 標題被站名佔走時，device_id 改用一列補回，避免資訊遺失 */}
-      <Row field="source" value={String(props.source ?? "")} />
+      <Row field="source" value={sourceKey ? tr(sourceKey) : source} />
       <Row label={tr("popup.air.device")} value={String(props.app ?? "")} />
       <Row label={tr("popup.air.area")} value={String(props.area ?? "")} />
       <Row label="PM10" value={formatNum(numOrNull(props.pm10), "µg/m³")} mono />
       <Row label="PM1" value={formatNum(numOrNull(props.pm1), "µg/m³")} />
       <Row label={tr("popup.air.temperature")} value={tempStr} />
       <Row field="humidity" value={formatNum(numOrNull(props.humidity), "%")} />
-      <Row field="observedAt" value={observedAt ? observedAt.slice(0, 16).replace("T", " ") : ""} />
+      <Row field="observedAt" value={observedStr} />
     </>
   );
 }

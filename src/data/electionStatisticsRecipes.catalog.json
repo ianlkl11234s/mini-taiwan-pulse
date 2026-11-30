@@ -3,7 +3,7 @@
   "scope": "production_r2",
   "family": "election",
   "generated_from": {
-    "recipes": "election-statistics-recipes.json",
+    "recipes": "handoff_2026.json",
     "bundles": "taipei-gis-analytics data/processed/socioeconomic/<dataset_id>/releases/<release_id>.json"
   },
   "release_selector": {
@@ -3095,9 +3095,15 @@
       "boundary_version": "COUNTY_MOI_1140318",
       "unit": "類別碼",
       "aggregation": "source_defined",
-      "default_release_id": "2022-mayor-top-party-county-v1-73f9e3f91855",
+      "default_release_id": "2026-mayor-top-party-county-v1-72eaa0d3050b",
       "dimensions": [],
       "release_options": [
+        {
+          "release_id": "2026-mayor-top-party-county-v1-72eaa0d3050b",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {}
+        },
         {
           "release_id": "2022-mayor-top-party-county-v1-73f9e3f91855",
           "period_start": "2022-11-26",
@@ -3133,7 +3139,8 @@
         "by_dimension": null,
         "dimension_notes": null,
         "notes": [
-          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致"
+          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致",
+          "2026 年縣市長、議員為中選會開票當晚計票資訊，非正式公告（正式公告預定 2026-12-04），之後以選舉資料庫 votedata.zip 複驗；議員為區域選區，不含平地／山地原住民選區"
         ],
         "categories": [
           {
@@ -3178,10 +3185,10 @@
       "location_semantics": "投開票所所在村里（依中選會投開票所對到現行村里界彙總）；鄉鎮、縣市為全部投開票所加總",
       "disclosure": "中選會選舉資料庫 2014／2018／2022 直轄市長及縣市長選舉，依投開票所彙總到村里、鄉鎮、縣市。以候選人所屬政黨歸類，無黨籍（含未經政黨推薦）另列；2022 嘉義市長為 2022-12-18 重行選舉。",
       "publisher": "中央選舉委員會",
-      "license": "政府資料開放授權條款-第1版（OGDL-1.0）；出處：中央選舉委員會選舉資料庫",
-      "source_landing_url": "https://data.cec.gov.tw/",
-      "source_download_url": "https://data.cec.gov.tw/%E9%81%B8%E8%88%89%E8%B3%87%E6%96%99%E5%BA%AB/votedata.zip",
-      "source_title": "中選會選舉資料庫（votedata.zip）"
+      "license": "中選會 115 年選舉計票資訊查詢網站（網站未載明授權條款）；非正式公告",
+      "source_landing_url": "https://vote.cec.gov.tw/home/zh-TW/",
+      "source_download_url": "https://vote.cec.gov.tw/home/assets/all.zip",
+      "source_title": "115年選舉計票資訊查詢網站（各投開票所結果下載 all.zip）"
     },
     {
       "layer_key": "statsElectionMayorTopPartyTownship",
@@ -3201,9 +3208,15 @@
       "boundary_version": "TOWN_MOI_1140318",
       "unit": "類別碼",
       "aggregation": "source_defined",
-      "default_release_id": "2022-mayor-top-party-township-v1-af8fd7d79ab7",
+      "default_release_id": "2026-mayor-top-party-township-v1-446060f76a4b",
       "dimensions": [],
       "release_options": [
+        {
+          "release_id": "2026-mayor-top-party-township-v1-446060f76a4b",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {}
+        },
         {
           "release_id": "2022-mayor-top-party-township-v1-af8fd7d79ab7",
           "period_start": "2022-11-26",
@@ -3239,7 +3252,8 @@
         "by_dimension": null,
         "dimension_notes": null,
         "notes": [
-          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致"
+          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致",
+          "2026 年縣市長、議員為中選會開票當晚計票資訊，非正式公告（正式公告預定 2026-12-04），之後以選舉資料庫 votedata.zip 複驗；議員為區域選區，不含平地／山地原住民選區"
         ],
         "categories": [
           {
@@ -3284,10 +3298,10 @@
       "location_semantics": "投開票所所在村里（依中選會投開票所對到現行村里界彙總）；鄉鎮、縣市為全部投開票所加總",
       "disclosure": "中選會選舉資料庫 2014／2018／2022 直轄市長及縣市長選舉，依投開票所彙總到村里、鄉鎮、縣市。以候選人所屬政黨歸類，無黨籍（含未經政黨推薦）另列；2022 嘉義市長為 2022-12-18 重行選舉。",
       "publisher": "中央選舉委員會",
-      "license": "政府資料開放授權條款-第1版（OGDL-1.0）；出處：中央選舉委員會選舉資料庫",
-      "source_landing_url": "https://data.cec.gov.tw/",
-      "source_download_url": "https://data.cec.gov.tw/%E9%81%B8%E8%88%89%E8%B3%87%E6%96%99%E5%BA%AB/votedata.zip",
-      "source_title": "中選會選舉資料庫（votedata.zip）"
+      "license": "中選會 115 年選舉計票資訊查詢網站（網站未載明授權條款）；非正式公告",
+      "source_landing_url": "https://vote.cec.gov.tw/home/zh-TW/",
+      "source_download_url": "https://vote.cec.gov.tw/home/assets/all.zip",
+      "source_title": "115年選舉計票資訊查詢網站（各投開票所結果下載 all.zip）"
     },
     {
       "layer_key": "statsElectionMayorTopPartyVillage",
@@ -3307,9 +3321,15 @@
       "boundary_version": "VILLAGE_NLSC_1150817",
       "unit": "類別碼",
       "aggregation": "source_defined",
-      "default_release_id": "2022-mayor-top-party-village-v1-dbba18b13505",
+      "default_release_id": "2026-mayor-top-party-village-v1-82d25dbb5438",
       "dimensions": [],
       "release_options": [
+        {
+          "release_id": "2026-mayor-top-party-village-v1-82d25dbb5438",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {}
+        },
         {
           "release_id": "2022-mayor-top-party-village-v1-dbba18b13505",
           "period_start": "2022-11-26",
@@ -3347,7 +3367,8 @@
         "notes": [
           "舊屆里界可能已變，對不上現行村里者顯示無資料（不是 0）",
           "中選會合併計票（連江縣等數村合併一所，A 開頭代碼）不分配到組成村，組成村顯示無資料",
-          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致"
+          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致",
+          "2026 年縣市長、議員為中選會開票當晚計票資訊，非正式公告（正式公告預定 2026-12-04），之後以選舉資料庫 votedata.zip 複驗；議員為區域選區，不含平地／山地原住民選區"
         ],
         "categories": [
           {
@@ -3395,10 +3416,10 @@
       "location_semantics": "投開票所所在村里（依中選會投開票所對到現行村里界彙總）；鄉鎮、縣市為全部投開票所加總",
       "disclosure": "中選會選舉資料庫 2014／2018／2022 直轄市長及縣市長選舉，依投開票所彙總到村里、鄉鎮、縣市。以候選人所屬政黨歸類，無黨籍（含未經政黨推薦）另列；2022 嘉義市長為 2022-12-18 重行選舉。",
       "publisher": "中央選舉委員會",
-      "license": "政府資料開放授權條款-第1版（OGDL-1.0）；出處：中央選舉委員會選舉資料庫",
-      "source_landing_url": "https://data.cec.gov.tw/",
-      "source_download_url": "https://data.cec.gov.tw/%E9%81%B8%E8%88%89%E8%B3%87%E6%96%99%E5%BA%AB/votedata.zip",
-      "source_title": "中選會選舉資料庫（votedata.zip）"
+      "license": "中選會 115 年選舉計票資訊查詢網站（網站未載明授權條款）；非正式公告",
+      "source_landing_url": "https://vote.cec.gov.tw/home/zh-TW/",
+      "source_download_url": "https://vote.cec.gov.tw/home/assets/all.zip",
+      "source_title": "115年選舉計票資訊查詢網站（各投開票所結果下載 all.zip）"
     },
     {
       "layer_key": "statsElectionMayorKmtMinusDppCounty",
@@ -3418,9 +3439,15 @@
       "boundary_version": "COUNTY_MOI_1140318",
       "unit": "百分點",
       "aggregation": "ratio",
-      "default_release_id": "2022-mayor-kmt-minus-dpp-pp-county-v1-c830b7e57c9a",
+      "default_release_id": "2026-mayor-kmt-minus-dpp-pp-county-v1-3f67929a4ec5",
       "dimensions": [],
       "release_options": [
+        {
+          "release_id": "2026-mayor-kmt-minus-dpp-pp-county-v1-3f67929a4ec5",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {}
+        },
         {
           "release_id": "2022-mayor-kmt-minus-dpp-pp-county-v1-c830b7e57c9a",
           "period_start": "2022-11-26",
@@ -3457,7 +3484,8 @@
         "by_dimension": null,
         "dimension_notes": null,
         "notes": [
-          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致"
+          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致",
+          "2026 年縣市長、議員為中選會開票當晚計票資訊，非正式公告（正式公告預定 2026-12-04），之後以選舉資料庫 votedata.zip 複驗；議員為區域選區，不含平地／山地原住民選區"
         ],
         "palette": "partisan"
       },
@@ -3471,10 +3499,10 @@
       "location_semantics": "投開票所所在村里（依中選會投開票所對到現行村里界彙總）；鄉鎮、縣市為全部投開票所加總",
       "disclosure": "中選會選舉資料庫 2014／2018／2022 直轄市長及縣市長選舉，依投開票所彙總到村里、鄉鎮、縣市。以候選人所屬政黨歸類，無黨籍（含未經政黨推薦）另列；2022 嘉義市長為 2022-12-18 重行選舉。",
       "publisher": "中央選舉委員會",
-      "license": "政府資料開放授權條款-第1版（OGDL-1.0）；出處：中央選舉委員會選舉資料庫",
-      "source_landing_url": "https://data.cec.gov.tw/",
-      "source_download_url": "https://data.cec.gov.tw/%E9%81%B8%E8%88%89%E8%B3%87%E6%96%99%E5%BA%AB/votedata.zip",
-      "source_title": "中選會選舉資料庫（votedata.zip）"
+      "license": "中選會 115 年選舉計票資訊查詢網站（網站未載明授權條款）；非正式公告",
+      "source_landing_url": "https://vote.cec.gov.tw/home/zh-TW/",
+      "source_download_url": "https://vote.cec.gov.tw/home/assets/all.zip",
+      "source_title": "115年選舉計票資訊查詢網站（各投開票所結果下載 all.zip）"
     },
     {
       "layer_key": "statsElectionMayorKmtMinusDppTownship",
@@ -3494,9 +3522,15 @@
       "boundary_version": "TOWN_MOI_1140318",
       "unit": "百分點",
       "aggregation": "ratio",
-      "default_release_id": "2022-mayor-kmt-minus-dpp-pp-township-v1-86caf7a31115",
+      "default_release_id": "2026-mayor-kmt-minus-dpp-pp-township-v1-151bdb49255f",
       "dimensions": [],
       "release_options": [
+        {
+          "release_id": "2026-mayor-kmt-minus-dpp-pp-township-v1-151bdb49255f",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {}
+        },
         {
           "release_id": "2022-mayor-kmt-minus-dpp-pp-township-v1-86caf7a31115",
           "period_start": "2022-11-26",
@@ -3533,7 +3567,8 @@
         "by_dimension": null,
         "dimension_notes": null,
         "notes": [
-          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致"
+          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致",
+          "2026 年縣市長、議員為中選會開票當晚計票資訊，非正式公告（正式公告預定 2026-12-04），之後以選舉資料庫 votedata.zip 複驗；議員為區域選區，不含平地／山地原住民選區"
         ],
         "palette": "partisan"
       },
@@ -3547,10 +3582,10 @@
       "location_semantics": "投開票所所在村里（依中選會投開票所對到現行村里界彙總）；鄉鎮、縣市為全部投開票所加總",
       "disclosure": "中選會選舉資料庫 2014／2018／2022 直轄市長及縣市長選舉，依投開票所彙總到村里、鄉鎮、縣市。以候選人所屬政黨歸類，無黨籍（含未經政黨推薦）另列；2022 嘉義市長為 2022-12-18 重行選舉。",
       "publisher": "中央選舉委員會",
-      "license": "政府資料開放授權條款-第1版（OGDL-1.0）；出處：中央選舉委員會選舉資料庫",
-      "source_landing_url": "https://data.cec.gov.tw/",
-      "source_download_url": "https://data.cec.gov.tw/%E9%81%B8%E8%88%89%E8%B3%87%E6%96%99%E5%BA%AB/votedata.zip",
-      "source_title": "中選會選舉資料庫（votedata.zip）"
+      "license": "中選會 115 年選舉計票資訊查詢網站（網站未載明授權條款）；非正式公告",
+      "source_landing_url": "https://vote.cec.gov.tw/home/zh-TW/",
+      "source_download_url": "https://vote.cec.gov.tw/home/assets/all.zip",
+      "source_title": "115年選舉計票資訊查詢網站（各投開票所結果下載 all.zip）"
     },
     {
       "layer_key": "statsElectionMayorKmtMinusDppVillage",
@@ -3570,9 +3605,15 @@
       "boundary_version": "VILLAGE_NLSC_1150817",
       "unit": "百分點",
       "aggregation": "ratio",
-      "default_release_id": "2022-mayor-kmt-minus-dpp-pp-village-v1-442cd8eb0331",
+      "default_release_id": "2026-mayor-kmt-minus-dpp-pp-village-v1-6fa96aea4b8f",
       "dimensions": [],
       "release_options": [
+        {
+          "release_id": "2026-mayor-kmt-minus-dpp-pp-village-v1-6fa96aea4b8f",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {}
+        },
         {
           "release_id": "2022-mayor-kmt-minus-dpp-pp-village-v1-442cd8eb0331",
           "period_start": "2022-11-26",
@@ -3611,7 +3652,8 @@
         "notes": [
           "舊屆里界可能已變，對不上現行村里者顯示無資料（不是 0）",
           "中選會合併計票（連江縣等數村合併一所，A 開頭代碼）不分配到組成村，組成村顯示無資料",
-          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致"
+          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致",
+          "2026 年縣市長、議員為中選會開票當晚計票資訊，非正式公告（正式公告預定 2026-12-04），之後以選舉資料庫 votedata.zip 複驗；議員為區域選區，不含平地／山地原住民選區"
         ],
         "palette": "partisan"
       },
@@ -3627,10 +3669,10 @@
       "location_semantics": "投開票所所在村里（依中選會投開票所對到現行村里界彙總）；鄉鎮、縣市為全部投開票所加總",
       "disclosure": "中選會選舉資料庫 2014／2018／2022 直轄市長及縣市長選舉，依投開票所彙總到村里、鄉鎮、縣市。以候選人所屬政黨歸類，無黨籍（含未經政黨推薦）另列；2022 嘉義市長為 2022-12-18 重行選舉。",
       "publisher": "中央選舉委員會",
-      "license": "政府資料開放授權條款-第1版（OGDL-1.0）；出處：中央選舉委員會選舉資料庫",
-      "source_landing_url": "https://data.cec.gov.tw/",
-      "source_download_url": "https://data.cec.gov.tw/%E9%81%B8%E8%88%89%E8%B3%87%E6%96%99%E5%BA%AB/votedata.zip",
-      "source_title": "中選會選舉資料庫（votedata.zip）"
+      "license": "中選會 115 年選舉計票資訊查詢網站（網站未載明授權條款）；非正式公告",
+      "source_landing_url": "https://vote.cec.gov.tw/home/zh-TW/",
+      "source_download_url": "https://vote.cec.gov.tw/home/assets/all.zip",
+      "source_title": "115年選舉計票資訊查詢網站（各投開票所結果下載 all.zip）"
     },
     {
       "layer_key": "statsElectionMayorVoteShareCounty",
@@ -3650,7 +3692,7 @@
       "boundary_version": "COUNTY_MOI_1140318",
       "unit": "%",
       "aggregation": "ratio",
-      "default_release_id": "2022-mayor-vote-share-county-v1-dde756728ce1",
+      "default_release_id": "2026-mayor-vote-share-county-v1-e8b1ef90bd65",
       "dimensions": [
         {
           "key": "party",
@@ -3685,6 +3727,46 @@
         }
       ],
       "release_options": [
+        {
+          "release_id": "2026-mayor-vote-share-county-v1-e8b1ef90bd65",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {
+            "party": "dpp"
+          }
+        },
+        {
+          "release_id": "2026-mayor-vote-share-county-v1-e8b1ef90bd65",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {
+            "party": "ind"
+          }
+        },
+        {
+          "release_id": "2026-mayor-vote-share-county-v1-e8b1ef90bd65",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {
+            "party": "kmt"
+          }
+        },
+        {
+          "release_id": "2026-mayor-vote-share-county-v1-e8b1ef90bd65",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {
+            "party": "other"
+          }
+        },
+        {
+          "release_id": "2026-mayor-vote-share-county-v1-e8b1ef90bd65",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {
+            "party": "tpp"
+          }
+        },
         {
           "release_id": "2022-mayor-vote-share-county-v1-dde756728ce1",
           "period_start": "2022-11-26",
@@ -3813,7 +3895,8 @@
         "by_dimension": null,
         "dimension_notes": null,
         "notes": [
-          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致"
+          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致",
+          "2026 年縣市長、議員為中選會開票當晚計票資訊，非正式公告（正式公告預定 2026-12-04），之後以選舉資料庫 votedata.zip 複驗；議員為區域選區，不含平地／山地原住民選區"
         ],
         "party_dimension": "party"
       },
@@ -3827,10 +3910,10 @@
       "location_semantics": "投開票所所在村里（依中選會投開票所對到現行村里界彙總）；鄉鎮、縣市為全部投開票所加總",
       "disclosure": "中選會選舉資料庫 2014／2018／2022 直轄市長及縣市長選舉，依投開票所彙總到村里、鄉鎮、縣市。以候選人所屬政黨歸類，無黨籍（含未經政黨推薦）另列；2022 嘉義市長為 2022-12-18 重行選舉。",
       "publisher": "中央選舉委員會",
-      "license": "政府資料開放授權條款-第1版（OGDL-1.0）；出處：中央選舉委員會選舉資料庫",
-      "source_landing_url": "https://data.cec.gov.tw/",
-      "source_download_url": "https://data.cec.gov.tw/%E9%81%B8%E8%88%89%E8%B3%87%E6%96%99%E5%BA%AB/votedata.zip",
-      "source_title": "中選會選舉資料庫（votedata.zip）"
+      "license": "中選會 115 年選舉計票資訊查詢網站（網站未載明授權條款）；非正式公告",
+      "source_landing_url": "https://vote.cec.gov.tw/home/zh-TW/",
+      "source_download_url": "https://vote.cec.gov.tw/home/assets/all.zip",
+      "source_title": "115年選舉計票資訊查詢網站（各投開票所結果下載 all.zip）"
     },
     {
       "layer_key": "statsElectionMayorVoteShareTownship",
@@ -3850,7 +3933,7 @@
       "boundary_version": "TOWN_MOI_1140318",
       "unit": "%",
       "aggregation": "ratio",
-      "default_release_id": "2022-mayor-vote-share-township-v1-81302ea6a32d",
+      "default_release_id": "2026-mayor-vote-share-township-v1-2b55e1e41da9",
       "dimensions": [
         {
           "key": "party",
@@ -3885,6 +3968,46 @@
         }
       ],
       "release_options": [
+        {
+          "release_id": "2026-mayor-vote-share-township-v1-2b55e1e41da9",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {
+            "party": "dpp"
+          }
+        },
+        {
+          "release_id": "2026-mayor-vote-share-township-v1-2b55e1e41da9",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {
+            "party": "ind"
+          }
+        },
+        {
+          "release_id": "2026-mayor-vote-share-township-v1-2b55e1e41da9",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {
+            "party": "kmt"
+          }
+        },
+        {
+          "release_id": "2026-mayor-vote-share-township-v1-2b55e1e41da9",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {
+            "party": "other"
+          }
+        },
+        {
+          "release_id": "2026-mayor-vote-share-township-v1-2b55e1e41da9",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {
+            "party": "tpp"
+          }
+        },
         {
           "release_id": "2022-mayor-vote-share-township-v1-81302ea6a32d",
           "period_start": "2022-11-26",
@@ -4013,7 +4136,8 @@
         "by_dimension": null,
         "dimension_notes": null,
         "notes": [
-          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致"
+          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致",
+          "2026 年縣市長、議員為中選會開票當晚計票資訊，非正式公告（正式公告預定 2026-12-04），之後以選舉資料庫 votedata.zip 複驗；議員為區域選區，不含平地／山地原住民選區"
         ],
         "party_dimension": "party"
       },
@@ -4027,10 +4151,10 @@
       "location_semantics": "投開票所所在村里（依中選會投開票所對到現行村里界彙總）；鄉鎮、縣市為全部投開票所加總",
       "disclosure": "中選會選舉資料庫 2014／2018／2022 直轄市長及縣市長選舉，依投開票所彙總到村里、鄉鎮、縣市。以候選人所屬政黨歸類，無黨籍（含未經政黨推薦）另列；2022 嘉義市長為 2022-12-18 重行選舉。",
       "publisher": "中央選舉委員會",
-      "license": "政府資料開放授權條款-第1版（OGDL-1.0）；出處：中央選舉委員會選舉資料庫",
-      "source_landing_url": "https://data.cec.gov.tw/",
-      "source_download_url": "https://data.cec.gov.tw/%E9%81%B8%E8%88%89%E8%B3%87%E6%96%99%E5%BA%AB/votedata.zip",
-      "source_title": "中選會選舉資料庫（votedata.zip）"
+      "license": "中選會 115 年選舉計票資訊查詢網站（網站未載明授權條款）；非正式公告",
+      "source_landing_url": "https://vote.cec.gov.tw/home/zh-TW/",
+      "source_download_url": "https://vote.cec.gov.tw/home/assets/all.zip",
+      "source_title": "115年選舉計票資訊查詢網站（各投開票所結果下載 all.zip）"
     },
     {
       "layer_key": "statsElectionMayorVoteShareVillage",
@@ -4050,7 +4174,7 @@
       "boundary_version": "VILLAGE_NLSC_1150817",
       "unit": "%",
       "aggregation": "ratio",
-      "default_release_id": "2022-mayor-vote-share-village-v1-7aa4e2de8507",
+      "default_release_id": "2026-mayor-vote-share-village-v1-c0f03d428306",
       "dimensions": [
         {
           "key": "party",
@@ -4085,6 +4209,46 @@
         }
       ],
       "release_options": [
+        {
+          "release_id": "2026-mayor-vote-share-village-v1-c0f03d428306",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {
+            "party": "dpp"
+          }
+        },
+        {
+          "release_id": "2026-mayor-vote-share-village-v1-c0f03d428306",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {
+            "party": "ind"
+          }
+        },
+        {
+          "release_id": "2026-mayor-vote-share-village-v1-c0f03d428306",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {
+            "party": "kmt"
+          }
+        },
+        {
+          "release_id": "2026-mayor-vote-share-village-v1-c0f03d428306",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {
+            "party": "other"
+          }
+        },
+        {
+          "release_id": "2026-mayor-vote-share-village-v1-c0f03d428306",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {
+            "party": "tpp"
+          }
+        },
         {
           "release_id": "2022-mayor-vote-share-village-v1-7aa4e2de8507",
           "period_start": "2022-11-26",
@@ -4215,7 +4379,8 @@
         "notes": [
           "舊屆里界可能已變，對不上現行村里者顯示無資料（不是 0）",
           "中選會合併計票（連江縣等數村合併一所，A 開頭代碼）不分配到組成村，組成村顯示無資料",
-          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致"
+          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致",
+          "2026 年縣市長、議員為中選會開票當晚計票資訊，非正式公告（正式公告預定 2026-12-04），之後以選舉資料庫 votedata.zip 複驗；議員為區域選區，不含平地／山地原住民選區"
         ],
         "party_dimension": "party"
       },
@@ -4231,10 +4396,10 @@
       "location_semantics": "投開票所所在村里（依中選會投開票所對到現行村里界彙總）；鄉鎮、縣市為全部投開票所加總",
       "disclosure": "中選會選舉資料庫 2014／2018／2022 直轄市長及縣市長選舉，依投開票所彙總到村里、鄉鎮、縣市。以候選人所屬政黨歸類，無黨籍（含未經政黨推薦）另列；2022 嘉義市長為 2022-12-18 重行選舉。",
       "publisher": "中央選舉委員會",
-      "license": "政府資料開放授權條款-第1版（OGDL-1.0）；出處：中央選舉委員會選舉資料庫",
-      "source_landing_url": "https://data.cec.gov.tw/",
-      "source_download_url": "https://data.cec.gov.tw/%E9%81%B8%E8%88%89%E8%B3%87%E6%96%99%E5%BA%AB/votedata.zip",
-      "source_title": "中選會選舉資料庫（votedata.zip）"
+      "license": "中選會 115 年選舉計票資訊查詢網站（網站未載明授權條款）；非正式公告",
+      "source_landing_url": "https://vote.cec.gov.tw/home/zh-TW/",
+      "source_download_url": "https://vote.cec.gov.tw/home/assets/all.zip",
+      "source_title": "115年選舉計票資訊查詢網站（各投開票所結果下載 all.zip）"
     },
     {
       "layer_key": "statsElectionMayorTurnoutCounty",
@@ -4254,9 +4419,15 @@
       "boundary_version": "COUNTY_MOI_1140318",
       "unit": "%",
       "aggregation": "ratio",
-      "default_release_id": "2022-mayor-turnout-county-v1-c98a8812f524",
+      "default_release_id": "2026-mayor-turnout-county-v1-fd3535dee5e5",
       "dimensions": [],
       "release_options": [
+        {
+          "release_id": "2026-mayor-turnout-county-v1-fd3535dee5e5",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {}
+        },
         {
           "release_id": "2022-mayor-turnout-county-v1-c98a8812f524",
           "period_start": "2022-11-26",
@@ -4279,8 +4450,8 @@
       "legend": {
         "method": "fixed_breaks",
         "breaks": [
-          59,
-          60,
+          63,
+          64,
           65,
           67
         ],
@@ -4291,7 +4462,8 @@
         "by_dimension": null,
         "dimension_notes": null,
         "notes": [
-          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致"
+          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致",
+          "2026 年縣市長、議員為中選會開票當晚計票資訊，非正式公告（正式公告預定 2026-12-04），之後以選舉資料庫 votedata.zip 複驗；議員為區域選區，不含平地／山地原住民選區"
         ]
       },
       "status_labels": {},
@@ -4304,10 +4476,10 @@
       "location_semantics": "投開票所所在村里（依中選會投開票所對到現行村里界彙總）；鄉鎮、縣市為全部投開票所加總",
       "disclosure": "中選會選舉資料庫 2014／2018／2022 直轄市長及縣市長選舉，依投開票所彙總到村里、鄉鎮、縣市。以候選人所屬政黨歸類，無黨籍（含未經政黨推薦）另列；2022 嘉義市長為 2022-12-18 重行選舉。",
       "publisher": "中央選舉委員會",
-      "license": "政府資料開放授權條款-第1版（OGDL-1.0）；出處：中央選舉委員會選舉資料庫",
-      "source_landing_url": "https://data.cec.gov.tw/",
-      "source_download_url": "https://data.cec.gov.tw/%E9%81%B8%E8%88%89%E8%B3%87%E6%96%99%E5%BA%AB/votedata.zip",
-      "source_title": "中選會選舉資料庫（votedata.zip）"
+      "license": "中選會 115 年選舉計票資訊查詢網站（網站未載明授權條款）；非正式公告",
+      "source_landing_url": "https://vote.cec.gov.tw/home/zh-TW/",
+      "source_download_url": "https://vote.cec.gov.tw/home/assets/all.zip",
+      "source_title": "115年選舉計票資訊查詢網站（各投開票所結果下載 all.zip）"
     },
     {
       "layer_key": "statsElectionMayorTurnoutTownship",
@@ -4327,9 +4499,15 @@
       "boundary_version": "TOWN_MOI_1140318",
       "unit": "%",
       "aggregation": "ratio",
-      "default_release_id": "2022-mayor-turnout-township-v1-2abeee807600",
+      "default_release_id": "2026-mayor-turnout-township-v1-4cffdce65b0a",
       "dimensions": [],
       "release_options": [
+        {
+          "release_id": "2026-mayor-turnout-township-v1-4cffdce65b0a",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {}
+        },
         {
           "release_id": "2022-mayor-turnout-township-v1-2abeee807600",
           "period_start": "2022-11-26",
@@ -4352,9 +4530,9 @@
       "legend": {
         "method": "fixed_breaks",
         "breaks": [
-          58,
           63,
-          67,
+          65,
+          68,
           71
         ],
         "direction": "ascending",
@@ -4364,7 +4542,8 @@
         "by_dimension": null,
         "dimension_notes": null,
         "notes": [
-          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致"
+          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致",
+          "2026 年縣市長、議員為中選會開票當晚計票資訊，非正式公告（正式公告預定 2026-12-04），之後以選舉資料庫 votedata.zip 複驗；議員為區域選區，不含平地／山地原住民選區"
         ]
       },
       "status_labels": {},
@@ -4377,10 +4556,10 @@
       "location_semantics": "投開票所所在村里（依中選會投開票所對到現行村里界彙總）；鄉鎮、縣市為全部投開票所加總",
       "disclosure": "中選會選舉資料庫 2014／2018／2022 直轄市長及縣市長選舉，依投開票所彙總到村里、鄉鎮、縣市。以候選人所屬政黨歸類，無黨籍（含未經政黨推薦）另列；2022 嘉義市長為 2022-12-18 重行選舉。",
       "publisher": "中央選舉委員會",
-      "license": "政府資料開放授權條款-第1版（OGDL-1.0）；出處：中央選舉委員會選舉資料庫",
-      "source_landing_url": "https://data.cec.gov.tw/",
-      "source_download_url": "https://data.cec.gov.tw/%E9%81%B8%E8%88%89%E8%B3%87%E6%96%99%E5%BA%AB/votedata.zip",
-      "source_title": "中選會選舉資料庫（votedata.zip）"
+      "license": "中選會 115 年選舉計票資訊查詢網站（網站未載明授權條款）；非正式公告",
+      "source_landing_url": "https://vote.cec.gov.tw/home/zh-TW/",
+      "source_download_url": "https://vote.cec.gov.tw/home/assets/all.zip",
+      "source_title": "115年選舉計票資訊查詢網站（各投開票所結果下載 all.zip）"
     },
     {
       "layer_key": "statsElectionMayorTurnoutVillage",
@@ -4400,9 +4579,15 @@
       "boundary_version": "VILLAGE_NLSC_1150817",
       "unit": "%",
       "aggregation": "ratio",
-      "default_release_id": "2022-mayor-turnout-village-v1-ccde3d5b5fc0",
+      "default_release_id": "2026-mayor-turnout-village-v1-5b48907892c9",
       "dimensions": [],
       "release_options": [
+        {
+          "release_id": "2026-mayor-turnout-village-v1-5b48907892c9",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {}
+        },
         {
           "release_id": "2022-mayor-turnout-village-v1-ccde3d5b5fc0",
           "period_start": "2022-11-26",
@@ -4425,10 +4610,10 @@
       "legend": {
         "method": "fixed_breaks",
         "breaks": [
-          57,
-          61,
-          66,
-          70
+          62,
+          65,
+          68,
+          72
         ],
         "direction": "ascending",
         "scale_note": null,
@@ -4439,7 +4624,8 @@
         "notes": [
           "舊屆里界可能已變，對不上現行村里者顯示無資料（不是 0）",
           "中選會合併計票（連江縣等數村合併一所，A 開頭代碼）不分配到組成村，組成村顯示無資料",
-          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致"
+          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致",
+          "2026 年縣市長、議員為中選會開票當晚計票資訊，非正式公告（正式公告預定 2026-12-04），之後以選舉資料庫 votedata.zip 複驗；議員為區域選區，不含平地／山地原住民選區"
         ]
       },
       "status_labels": {
@@ -4454,10 +4640,10 @@
       "location_semantics": "投開票所所在村里（依中選會投開票所對到現行村里界彙總）；鄉鎮、縣市為全部投開票所加總",
       "disclosure": "中選會選舉資料庫 2014／2018／2022 直轄市長及縣市長選舉，依投開票所彙總到村里、鄉鎮、縣市。以候選人所屬政黨歸類，無黨籍（含未經政黨推薦）另列；2022 嘉義市長為 2022-12-18 重行選舉。",
       "publisher": "中央選舉委員會",
-      "license": "政府資料開放授權條款-第1版（OGDL-1.0）；出處：中央選舉委員會選舉資料庫",
-      "source_landing_url": "https://data.cec.gov.tw/",
-      "source_download_url": "https://data.cec.gov.tw/%E9%81%B8%E8%88%89%E8%B3%87%E6%96%99%E5%BA%AB/votedata.zip",
-      "source_title": "中選會選舉資料庫（votedata.zip）"
+      "license": "中選會 115 年選舉計票資訊查詢網站（網站未載明授權條款）；非正式公告",
+      "source_landing_url": "https://vote.cec.gov.tw/home/zh-TW/",
+      "source_download_url": "https://vote.cec.gov.tw/home/assets/all.zip",
+      "source_title": "115年選舉計票資訊查詢網站（各投開票所結果下載 all.zip）"
     },
     {
       "layer_key": "statsElectionMayorValidVotesCounty",
@@ -4477,9 +4663,15 @@
       "boundary_version": "COUNTY_MOI_1140318",
       "unit": "票",
       "aggregation": "sum",
-      "default_release_id": "2022-mayor-valid-votes-county-v1-c5acb875f56a",
+      "default_release_id": "2026-mayor-valid-votes-county-v1-0d22b811aa9d",
       "dimensions": [],
       "release_options": [
+        {
+          "release_id": "2026-mayor-valid-votes-county-v1-0d22b811aa9d",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {}
+        },
         {
           "release_id": "2022-mayor-valid-votes-county-v1-c5acb875f56a",
           "period_start": "2022-11-26",
@@ -4502,10 +4694,10 @@
       "legend": {
         "method": "fixed_breaks",
         "breaks": [
-          120000,
-          240000,
+          140000,
+          250000,
           340000,
-          1000000
+          1100000
         ],
         "direction": "ascending",
         "scale_note": null,
@@ -4514,7 +4706,8 @@
         "by_dimension": null,
         "dimension_notes": null,
         "notes": [
-          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致"
+          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致",
+          "2026 年縣市長、議員為中選會開票當晚計票資訊，非正式公告（正式公告預定 2026-12-04），之後以選舉資料庫 votedata.zip 複驗；議員為區域選區，不含平地／山地原住民選區"
         ]
       },
       "status_labels": {},
@@ -4527,10 +4720,10 @@
       "location_semantics": "投開票所所在村里（依中選會投開票所對到現行村里界彙總）；鄉鎮、縣市為全部投開票所加總",
       "disclosure": "中選會選舉資料庫 2014／2018／2022 直轄市長及縣市長選舉，依投開票所彙總到村里、鄉鎮、縣市。以候選人所屬政黨歸類，無黨籍（含未經政黨推薦）另列；2022 嘉義市長為 2022-12-18 重行選舉。",
       "publisher": "中央選舉委員會",
-      "license": "政府資料開放授權條款-第1版（OGDL-1.0）；出處：中央選舉委員會選舉資料庫",
-      "source_landing_url": "https://data.cec.gov.tw/",
-      "source_download_url": "https://data.cec.gov.tw/%E9%81%B8%E8%88%89%E8%B3%87%E6%96%99%E5%BA%AB/votedata.zip",
-      "source_title": "中選會選舉資料庫（votedata.zip）"
+      "license": "中選會 115 年選舉計票資訊查詢網站（網站未載明授權條款）；非正式公告",
+      "source_landing_url": "https://vote.cec.gov.tw/home/zh-TW/",
+      "source_download_url": "https://vote.cec.gov.tw/home/assets/all.zip",
+      "source_title": "115年選舉計票資訊查詢網站（各投開票所結果下載 all.zip）"
     },
     {
       "layer_key": "statsElectionMayorValidVotesTownship",
@@ -4550,9 +4743,15 @@
       "boundary_version": "TOWN_MOI_1140318",
       "unit": "票",
       "aggregation": "sum",
-      "default_release_id": "2022-mayor-valid-votes-township-v1-4faa9ac07c40",
+      "default_release_id": "2026-mayor-valid-votes-township-v1-ba998f7115c5",
       "dimensions": [],
       "release_options": [
+        {
+          "release_id": "2026-mayor-valid-votes-township-v1-ba998f7115c5",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {}
+        },
         {
           "release_id": "2022-mayor-valid-votes-township-v1-4faa9ac07c40",
           "period_start": "2022-11-26",
@@ -4575,10 +4774,10 @@
       "legend": {
         "method": "fixed_breaks",
         "breaks": [
-          6300,
+          6200,
           12000,
-          21000,
-          45000
+          22000,
+          49000
         ],
         "direction": "ascending",
         "scale_note": null,
@@ -4587,7 +4786,8 @@
         "by_dimension": null,
         "dimension_notes": null,
         "notes": [
-          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致"
+          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致",
+          "2026 年縣市長、議員為中選會開票當晚計票資訊，非正式公告（正式公告預定 2026-12-04），之後以選舉資料庫 votedata.zip 複驗；議員為區域選區，不含平地／山地原住民選區"
         ]
       },
       "status_labels": {},
@@ -4600,10 +4800,10 @@
       "location_semantics": "投開票所所在村里（依中選會投開票所對到現行村里界彙總）；鄉鎮、縣市為全部投開票所加總",
       "disclosure": "中選會選舉資料庫 2014／2018／2022 直轄市長及縣市長選舉，依投開票所彙總到村里、鄉鎮、縣市。以候選人所屬政黨歸類，無黨籍（含未經政黨推薦）另列；2022 嘉義市長為 2022-12-18 重行選舉。",
       "publisher": "中央選舉委員會",
-      "license": "政府資料開放授權條款-第1版（OGDL-1.0）；出處：中央選舉委員會選舉資料庫",
-      "source_landing_url": "https://data.cec.gov.tw/",
-      "source_download_url": "https://data.cec.gov.tw/%E9%81%B8%E8%88%89%E8%B3%87%E6%96%99%E5%BA%AB/votedata.zip",
-      "source_title": "中選會選舉資料庫（votedata.zip）"
+      "license": "中選會 115 年選舉計票資訊查詢網站（網站未載明授權條款）；非正式公告",
+      "source_landing_url": "https://vote.cec.gov.tw/home/zh-TW/",
+      "source_download_url": "https://vote.cec.gov.tw/home/assets/all.zip",
+      "source_title": "115年選舉計票資訊查詢網站（各投開票所結果下載 all.zip）"
     },
     {
       "layer_key": "statsElectionMayorValidVotesVillage",
@@ -4623,9 +4823,15 @@
       "boundary_version": "VILLAGE_NLSC_1150817",
       "unit": "票",
       "aggregation": "sum",
-      "default_release_id": "2022-mayor-valid-votes-village-v1-a71a098566e2",
+      "default_release_id": "2026-mayor-valid-votes-village-v1-9b10319b129e",
       "dimensions": [],
       "release_options": [
+        {
+          "release_id": "2026-mayor-valid-votes-village-v1-9b10319b129e",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {}
+        },
         {
           "release_id": "2022-mayor-valid-votes-village-v1-a71a098566e2",
           "period_start": "2022-11-26",
@@ -4649,9 +4855,9 @@
         "method": "fixed_breaks",
         "breaks": [
           570,
-          930,
-          1400,
-          2300
+          950,
+          1600,
+          2500
         ],
         "direction": "ascending",
         "scale_note": null,
@@ -4662,7 +4868,8 @@
         "notes": [
           "舊屆里界可能已變，對不上現行村里者顯示無資料（不是 0）",
           "中選會合併計票（連江縣等數村合併一所，A 開頭代碼）不分配到組成村，組成村顯示無資料",
-          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致"
+          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致",
+          "2026 年縣市長、議員為中選會開票當晚計票資訊，非正式公告（正式公告預定 2026-12-04），之後以選舉資料庫 votedata.zip 複驗；議員為區域選區，不含平地／山地原住民選區"
         ]
       },
       "status_labels": {
@@ -4677,10 +4884,10 @@
       "location_semantics": "投開票所所在村里（依中選會投開票所對到現行村里界彙總）；鄉鎮、縣市為全部投開票所加總",
       "disclosure": "中選會選舉資料庫 2014／2018／2022 直轄市長及縣市長選舉，依投開票所彙總到村里、鄉鎮、縣市。以候選人所屬政黨歸類，無黨籍（含未經政黨推薦）另列；2022 嘉義市長為 2022-12-18 重行選舉。",
       "publisher": "中央選舉委員會",
-      "license": "政府資料開放授權條款-第1版（OGDL-1.0）；出處：中央選舉委員會選舉資料庫",
-      "source_landing_url": "https://data.cec.gov.tw/",
-      "source_download_url": "https://data.cec.gov.tw/%E9%81%B8%E8%88%89%E8%B3%87%E6%96%99%E5%BA%AB/votedata.zip",
-      "source_title": "中選會選舉資料庫（votedata.zip）"
+      "license": "中選會 115 年選舉計票資訊查詢網站（網站未載明授權條款）；非正式公告",
+      "source_landing_url": "https://vote.cec.gov.tw/home/zh-TW/",
+      "source_download_url": "https://vote.cec.gov.tw/home/assets/all.zip",
+      "source_title": "115年選舉計票資訊查詢網站（各投開票所結果下載 all.zip）"
     },
     {
       "layer_key": "statsElectionCouncilorPartyTopPartyCounty",
@@ -4700,9 +4907,15 @@
       "boundary_version": "COUNTY_MOI_1140318",
       "unit": "類別碼",
       "aggregation": "source_defined",
-      "default_release_id": "2022-councilor-party-top-party-county-v1-5289aa970be5",
+      "default_release_id": "2026-councilor-party-top-party-county-v1-4625f4c56c2e",
       "dimensions": [],
       "release_options": [
+        {
+          "release_id": "2026-councilor-party-top-party-county-v1-4625f4c56c2e",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {}
+        },
         {
           "release_id": "2022-councilor-party-top-party-county-v1-5289aa970be5",
           "period_start": "2022-11-26",
@@ -4738,7 +4951,8 @@
         "by_dimension": null,
         "dimension_notes": null,
         "notes": [
-          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致"
+          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致",
+          "2026 年縣市長、議員為中選會開票當晚計票資訊，非正式公告（正式公告預定 2026-12-04），之後以選舉資料庫 votedata.zip 複驗；議員為區域選區，不含平地／山地原住民選區"
         ],
         "categories": [
           {
@@ -4783,10 +4997,10 @@
       "location_semantics": "投開票所所在村里（依中選會投開票所對到現行村里界彙總）；鄉鎮、縣市為全部投開票所加總",
       "disclosure": "中選會選舉資料庫 2014／2018／2022 直轄市議員及縣市議員區域選舉（不含平地／山地原住民選區），同一村里內各候選人得票依所屬政黨合計。選舉人數不含原住民選舉人。",
       "publisher": "中央選舉委員會",
-      "license": "政府資料開放授權條款-第1版（OGDL-1.0）；出處：中央選舉委員會選舉資料庫",
-      "source_landing_url": "https://data.cec.gov.tw/",
-      "source_download_url": "https://data.cec.gov.tw/%E9%81%B8%E8%88%89%E8%B3%87%E6%96%99%E5%BA%AB/votedata.zip",
-      "source_title": "中選會選舉資料庫（votedata.zip）"
+      "license": "中選會 115 年選舉計票資訊查詢網站（網站未載明授權條款）；非正式公告",
+      "source_landing_url": "https://vote.cec.gov.tw/home/zh-TW/",
+      "source_download_url": "https://vote.cec.gov.tw/home/assets/all.zip",
+      "source_title": "115年選舉計票資訊查詢網站（各投開票所結果下載 all.zip）"
     },
     {
       "layer_key": "statsElectionCouncilorPartyTopPartyTownship",
@@ -4806,9 +5020,15 @@
       "boundary_version": "TOWN_MOI_1140318",
       "unit": "類別碼",
       "aggregation": "source_defined",
-      "default_release_id": "2022-councilor-party-top-party-township-v1-3d5b563f42a6",
+      "default_release_id": "2026-councilor-party-top-party-township-v1-948855988e17",
       "dimensions": [],
       "release_options": [
+        {
+          "release_id": "2026-councilor-party-top-party-township-v1-948855988e17",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {}
+        },
         {
           "release_id": "2022-councilor-party-top-party-township-v1-3d5b563f42a6",
           "period_start": "2022-11-26",
@@ -4844,7 +5064,8 @@
         "by_dimension": null,
         "dimension_notes": null,
         "notes": [
-          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致"
+          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致",
+          "2026 年縣市長、議員為中選會開票當晚計票資訊，非正式公告（正式公告預定 2026-12-04），之後以選舉資料庫 votedata.zip 複驗；議員為區域選區，不含平地／山地原住民選區"
         ],
         "categories": [
           {
@@ -4889,10 +5110,10 @@
       "location_semantics": "投開票所所在村里（依中選會投開票所對到現行村里界彙總）；鄉鎮、縣市為全部投開票所加總",
       "disclosure": "中選會選舉資料庫 2014／2018／2022 直轄市議員及縣市議員區域選舉（不含平地／山地原住民選區），同一村里內各候選人得票依所屬政黨合計。選舉人數不含原住民選舉人。",
       "publisher": "中央選舉委員會",
-      "license": "政府資料開放授權條款-第1版（OGDL-1.0）；出處：中央選舉委員會選舉資料庫",
-      "source_landing_url": "https://data.cec.gov.tw/",
-      "source_download_url": "https://data.cec.gov.tw/%E9%81%B8%E8%88%89%E8%B3%87%E6%96%99%E5%BA%AB/votedata.zip",
-      "source_title": "中選會選舉資料庫（votedata.zip）"
+      "license": "中選會 115 年選舉計票資訊查詢網站（網站未載明授權條款）；非正式公告",
+      "source_landing_url": "https://vote.cec.gov.tw/home/zh-TW/",
+      "source_download_url": "https://vote.cec.gov.tw/home/assets/all.zip",
+      "source_title": "115年選舉計票資訊查詢網站（各投開票所結果下載 all.zip）"
     },
     {
       "layer_key": "statsElectionCouncilorPartyTopPartyVillage",
@@ -4912,9 +5133,15 @@
       "boundary_version": "VILLAGE_NLSC_1150817",
       "unit": "類別碼",
       "aggregation": "source_defined",
-      "default_release_id": "2022-councilor-party-top-party-village-v1-997709836c11",
+      "default_release_id": "2026-councilor-party-top-party-village-v1-192c96a7c17e",
       "dimensions": [],
       "release_options": [
+        {
+          "release_id": "2026-councilor-party-top-party-village-v1-192c96a7c17e",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {}
+        },
         {
           "release_id": "2022-councilor-party-top-party-village-v1-997709836c11",
           "period_start": "2022-11-26",
@@ -4952,7 +5179,8 @@
         "notes": [
           "舊屆里界可能已變，對不上現行村里者顯示無資料（不是 0）",
           "中選會合併計票（連江縣等數村合併一所，A 開頭代碼）不分配到組成村，組成村顯示無資料",
-          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致"
+          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致",
+          "2026 年縣市長、議員為中選會開票當晚計票資訊，非正式公告（正式公告預定 2026-12-04），之後以選舉資料庫 votedata.zip 複驗；議員為區域選區，不含平地／山地原住民選區"
         ],
         "categories": [
           {
@@ -5000,10 +5228,10 @@
       "location_semantics": "投開票所所在村里（依中選會投開票所對到現行村里界彙總）；鄉鎮、縣市為全部投開票所加總",
       "disclosure": "中選會選舉資料庫 2014／2018／2022 直轄市議員及縣市議員區域選舉（不含平地／山地原住民選區），同一村里內各候選人得票依所屬政黨合計。選舉人數不含原住民選舉人。",
       "publisher": "中央選舉委員會",
-      "license": "政府資料開放授權條款-第1版（OGDL-1.0）；出處：中央選舉委員會選舉資料庫",
-      "source_landing_url": "https://data.cec.gov.tw/",
-      "source_download_url": "https://data.cec.gov.tw/%E9%81%B8%E8%88%89%E8%B3%87%E6%96%99%E5%BA%AB/votedata.zip",
-      "source_title": "中選會選舉資料庫（votedata.zip）"
+      "license": "中選會 115 年選舉計票資訊查詢網站（網站未載明授權條款）；非正式公告",
+      "source_landing_url": "https://vote.cec.gov.tw/home/zh-TW/",
+      "source_download_url": "https://vote.cec.gov.tw/home/assets/all.zip",
+      "source_title": "115年選舉計票資訊查詢網站（各投開票所結果下載 all.zip）"
     },
     {
       "layer_key": "statsElectionCouncilorPartyKmtMinusDppCounty",
@@ -5023,9 +5251,15 @@
       "boundary_version": "COUNTY_MOI_1140318",
       "unit": "百分點",
       "aggregation": "ratio",
-      "default_release_id": "2022-councilor-party-kmt-minus-dpp-pp-county-v1-2a97bf985fd7",
+      "default_release_id": "2026-councilor-party-kmt-minus-dpp-pp-county-v1-12a756c75fc3",
       "dimensions": [],
       "release_options": [
+        {
+          "release_id": "2026-councilor-party-kmt-minus-dpp-pp-county-v1-12a756c75fc3",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {}
+        },
         {
           "release_id": "2022-councilor-party-kmt-minus-dpp-pp-county-v1-2a97bf985fd7",
           "period_start": "2022-11-26",
@@ -5062,7 +5296,8 @@
         "by_dimension": null,
         "dimension_notes": null,
         "notes": [
-          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致"
+          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致",
+          "2026 年縣市長、議員為中選會開票當晚計票資訊，非正式公告（正式公告預定 2026-12-04），之後以選舉資料庫 votedata.zip 複驗；議員為區域選區，不含平地／山地原住民選區"
         ],
         "palette": "partisan"
       },
@@ -5076,10 +5311,10 @@
       "location_semantics": "投開票所所在村里（依中選會投開票所對到現行村里界彙總）；鄉鎮、縣市為全部投開票所加總",
       "disclosure": "中選會選舉資料庫 2014／2018／2022 直轄市議員及縣市議員區域選舉（不含平地／山地原住民選區），同一村里內各候選人得票依所屬政黨合計。選舉人數不含原住民選舉人。",
       "publisher": "中央選舉委員會",
-      "license": "政府資料開放授權條款-第1版（OGDL-1.0）；出處：中央選舉委員會選舉資料庫",
-      "source_landing_url": "https://data.cec.gov.tw/",
-      "source_download_url": "https://data.cec.gov.tw/%E9%81%B8%E8%88%89%E8%B3%87%E6%96%99%E5%BA%AB/votedata.zip",
-      "source_title": "中選會選舉資料庫（votedata.zip）"
+      "license": "中選會 115 年選舉計票資訊查詢網站（網站未載明授權條款）；非正式公告",
+      "source_landing_url": "https://vote.cec.gov.tw/home/zh-TW/",
+      "source_download_url": "https://vote.cec.gov.tw/home/assets/all.zip",
+      "source_title": "115年選舉計票資訊查詢網站（各投開票所結果下載 all.zip）"
     },
     {
       "layer_key": "statsElectionCouncilorPartyKmtMinusDppTownship",
@@ -5099,9 +5334,15 @@
       "boundary_version": "TOWN_MOI_1140318",
       "unit": "百分點",
       "aggregation": "ratio",
-      "default_release_id": "2022-councilor-party-kmt-minus-dpp-pp-township-v1-0be28c8e1bbe",
+      "default_release_id": "2026-councilor-party-kmt-minus-dpp-pp-township-v1-ac14bd7bf1e6",
       "dimensions": [],
       "release_options": [
+        {
+          "release_id": "2026-councilor-party-kmt-minus-dpp-pp-township-v1-ac14bd7bf1e6",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {}
+        },
         {
           "release_id": "2022-councilor-party-kmt-minus-dpp-pp-township-v1-0be28c8e1bbe",
           "period_start": "2022-11-26",
@@ -5138,7 +5379,8 @@
         "by_dimension": null,
         "dimension_notes": null,
         "notes": [
-          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致"
+          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致",
+          "2026 年縣市長、議員為中選會開票當晚計票資訊，非正式公告（正式公告預定 2026-12-04），之後以選舉資料庫 votedata.zip 複驗；議員為區域選區，不含平地／山地原住民選區"
         ],
         "palette": "partisan"
       },
@@ -5152,10 +5394,10 @@
       "location_semantics": "投開票所所在村里（依中選會投開票所對到現行村里界彙總）；鄉鎮、縣市為全部投開票所加總",
       "disclosure": "中選會選舉資料庫 2014／2018／2022 直轄市議員及縣市議員區域選舉（不含平地／山地原住民選區），同一村里內各候選人得票依所屬政黨合計。選舉人數不含原住民選舉人。",
       "publisher": "中央選舉委員會",
-      "license": "政府資料開放授權條款-第1版（OGDL-1.0）；出處：中央選舉委員會選舉資料庫",
-      "source_landing_url": "https://data.cec.gov.tw/",
-      "source_download_url": "https://data.cec.gov.tw/%E9%81%B8%E8%88%89%E8%B3%87%E6%96%99%E5%BA%AB/votedata.zip",
-      "source_title": "中選會選舉資料庫（votedata.zip）"
+      "license": "中選會 115 年選舉計票資訊查詢網站（網站未載明授權條款）；非正式公告",
+      "source_landing_url": "https://vote.cec.gov.tw/home/zh-TW/",
+      "source_download_url": "https://vote.cec.gov.tw/home/assets/all.zip",
+      "source_title": "115年選舉計票資訊查詢網站（各投開票所結果下載 all.zip）"
     },
     {
       "layer_key": "statsElectionCouncilorPartyKmtMinusDppVillage",
@@ -5175,9 +5417,15 @@
       "boundary_version": "VILLAGE_NLSC_1150817",
       "unit": "百分點",
       "aggregation": "ratio",
-      "default_release_id": "2022-councilor-party-kmt-minus-dpp-pp-village-v1-604f5dc91ed1",
+      "default_release_id": "2026-councilor-party-kmt-minus-dpp-pp-village-v1-b560e1b53a9f",
       "dimensions": [],
       "release_options": [
+        {
+          "release_id": "2026-councilor-party-kmt-minus-dpp-pp-village-v1-b560e1b53a9f",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {}
+        },
         {
           "release_id": "2022-councilor-party-kmt-minus-dpp-pp-village-v1-604f5dc91ed1",
           "period_start": "2022-11-26",
@@ -5216,7 +5464,8 @@
         "notes": [
           "舊屆里界可能已變，對不上現行村里者顯示無資料（不是 0）",
           "中選會合併計票（連江縣等數村合併一所，A 開頭代碼）不分配到組成村，組成村顯示無資料",
-          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致"
+          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致",
+          "2026 年縣市長、議員為中選會開票當晚計票資訊，非正式公告（正式公告預定 2026-12-04），之後以選舉資料庫 votedata.zip 複驗；議員為區域選區，不含平地／山地原住民選區"
         ],
         "palette": "partisan"
       },
@@ -5232,10 +5481,10 @@
       "location_semantics": "投開票所所在村里（依中選會投開票所對到現行村里界彙總）；鄉鎮、縣市為全部投開票所加總",
       "disclosure": "中選會選舉資料庫 2014／2018／2022 直轄市議員及縣市議員區域選舉（不含平地／山地原住民選區），同一村里內各候選人得票依所屬政黨合計。選舉人數不含原住民選舉人。",
       "publisher": "中央選舉委員會",
-      "license": "政府資料開放授權條款-第1版（OGDL-1.0）；出處：中央選舉委員會選舉資料庫",
-      "source_landing_url": "https://data.cec.gov.tw/",
-      "source_download_url": "https://data.cec.gov.tw/%E9%81%B8%E8%88%89%E8%B3%87%E6%96%99%E5%BA%AB/votedata.zip",
-      "source_title": "中選會選舉資料庫（votedata.zip）"
+      "license": "中選會 115 年選舉計票資訊查詢網站（網站未載明授權條款）；非正式公告",
+      "source_landing_url": "https://vote.cec.gov.tw/home/zh-TW/",
+      "source_download_url": "https://vote.cec.gov.tw/home/assets/all.zip",
+      "source_title": "115年選舉計票資訊查詢網站（各投開票所結果下載 all.zip）"
     },
     {
       "layer_key": "statsElectionCouncilorPartyVoteShareCounty",
@@ -5255,7 +5504,7 @@
       "boundary_version": "COUNTY_MOI_1140318",
       "unit": "%",
       "aggregation": "ratio",
-      "default_release_id": "2022-councilor-party-vote-share-county-v1-ee1897f67b46",
+      "default_release_id": "2026-councilor-party-vote-share-county-v1-df845af8ffaa",
       "dimensions": [
         {
           "key": "party",
@@ -5290,6 +5539,54 @@
         }
       ],
       "release_options": [
+        {
+          "release_id": "2026-councilor-party-vote-share-county-v1-df845af8ffaa",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {
+            "party": "dpp"
+          }
+        },
+        {
+          "release_id": "2026-councilor-party-vote-share-county-v1-df845af8ffaa",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {
+            "party": "ind"
+          }
+        },
+        {
+          "release_id": "2026-councilor-party-vote-share-county-v1-df845af8ffaa",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {
+            "party": "kmt"
+          }
+        },
+        {
+          "release_id": "2026-councilor-party-vote-share-county-v1-df845af8ffaa",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {
+            "party": "npp"
+          }
+        },
+        {
+          "release_id": "2026-councilor-party-vote-share-county-v1-df845af8ffaa",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {
+            "party": "other"
+          }
+        },
+        {
+          "release_id": "2026-councilor-party-vote-share-county-v1-df845af8ffaa",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {
+            "party": "tpp"
+          }
+        },
         {
           "release_id": "2022-councilor-party-vote-share-county-v1-ee1897f67b46",
           "period_start": "2022-11-26",
@@ -5426,7 +5723,8 @@
         "by_dimension": null,
         "dimension_notes": null,
         "notes": [
-          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致"
+          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致",
+          "2026 年縣市長、議員為中選會開票當晚計票資訊，非正式公告（正式公告預定 2026-12-04），之後以選舉資料庫 votedata.zip 複驗；議員為區域選區，不含平地／山地原住民選區"
         ],
         "party_dimension": "party"
       },
@@ -5440,10 +5738,10 @@
       "location_semantics": "投開票所所在村里（依中選會投開票所對到現行村里界彙總）；鄉鎮、縣市為全部投開票所加總",
       "disclosure": "中選會選舉資料庫 2014／2018／2022 直轄市議員及縣市議員區域選舉（不含平地／山地原住民選區），同一村里內各候選人得票依所屬政黨合計。選舉人數不含原住民選舉人。",
       "publisher": "中央選舉委員會",
-      "license": "政府資料開放授權條款-第1版（OGDL-1.0）；出處：中央選舉委員會選舉資料庫",
-      "source_landing_url": "https://data.cec.gov.tw/",
-      "source_download_url": "https://data.cec.gov.tw/%E9%81%B8%E8%88%89%E8%B3%87%E6%96%99%E5%BA%AB/votedata.zip",
-      "source_title": "中選會選舉資料庫（votedata.zip）"
+      "license": "中選會 115 年選舉計票資訊查詢網站（網站未載明授權條款）；非正式公告",
+      "source_landing_url": "https://vote.cec.gov.tw/home/zh-TW/",
+      "source_download_url": "https://vote.cec.gov.tw/home/assets/all.zip",
+      "source_title": "115年選舉計票資訊查詢網站（各投開票所結果下載 all.zip）"
     },
     {
       "layer_key": "statsElectionCouncilorPartyVoteShareTownship",
@@ -5463,7 +5761,7 @@
       "boundary_version": "TOWN_MOI_1140318",
       "unit": "%",
       "aggregation": "ratio",
-      "default_release_id": "2022-councilor-party-vote-share-township-v1-ba51e4762df0",
+      "default_release_id": "2026-councilor-party-vote-share-township-v1-e8ea2938bae8",
       "dimensions": [
         {
           "key": "party",
@@ -5498,6 +5796,54 @@
         }
       ],
       "release_options": [
+        {
+          "release_id": "2026-councilor-party-vote-share-township-v1-e8ea2938bae8",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {
+            "party": "dpp"
+          }
+        },
+        {
+          "release_id": "2026-councilor-party-vote-share-township-v1-e8ea2938bae8",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {
+            "party": "ind"
+          }
+        },
+        {
+          "release_id": "2026-councilor-party-vote-share-township-v1-e8ea2938bae8",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {
+            "party": "kmt"
+          }
+        },
+        {
+          "release_id": "2026-councilor-party-vote-share-township-v1-e8ea2938bae8",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {
+            "party": "npp"
+          }
+        },
+        {
+          "release_id": "2026-councilor-party-vote-share-township-v1-e8ea2938bae8",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {
+            "party": "other"
+          }
+        },
+        {
+          "release_id": "2026-councilor-party-vote-share-township-v1-e8ea2938bae8",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {
+            "party": "tpp"
+          }
+        },
         {
           "release_id": "2022-councilor-party-vote-share-township-v1-ba51e4762df0",
           "period_start": "2022-11-26",
@@ -5634,7 +5980,8 @@
         "by_dimension": null,
         "dimension_notes": null,
         "notes": [
-          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致"
+          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致",
+          "2026 年縣市長、議員為中選會開票當晚計票資訊，非正式公告（正式公告預定 2026-12-04），之後以選舉資料庫 votedata.zip 複驗；議員為區域選區，不含平地／山地原住民選區"
         ],
         "party_dimension": "party"
       },
@@ -5648,10 +5995,10 @@
       "location_semantics": "投開票所所在村里（依中選會投開票所對到現行村里界彙總）；鄉鎮、縣市為全部投開票所加總",
       "disclosure": "中選會選舉資料庫 2014／2018／2022 直轄市議員及縣市議員區域選舉（不含平地／山地原住民選區），同一村里內各候選人得票依所屬政黨合計。選舉人數不含原住民選舉人。",
       "publisher": "中央選舉委員會",
-      "license": "政府資料開放授權條款-第1版（OGDL-1.0）；出處：中央選舉委員會選舉資料庫",
-      "source_landing_url": "https://data.cec.gov.tw/",
-      "source_download_url": "https://data.cec.gov.tw/%E9%81%B8%E8%88%89%E8%B3%87%E6%96%99%E5%BA%AB/votedata.zip",
-      "source_title": "中選會選舉資料庫（votedata.zip）"
+      "license": "中選會 115 年選舉計票資訊查詢網站（網站未載明授權條款）；非正式公告",
+      "source_landing_url": "https://vote.cec.gov.tw/home/zh-TW/",
+      "source_download_url": "https://vote.cec.gov.tw/home/assets/all.zip",
+      "source_title": "115年選舉計票資訊查詢網站（各投開票所結果下載 all.zip）"
     },
     {
       "layer_key": "statsElectionCouncilorPartyVoteShareVillage",
@@ -5671,7 +6018,7 @@
       "boundary_version": "VILLAGE_NLSC_1150817",
       "unit": "%",
       "aggregation": "ratio",
-      "default_release_id": "2022-councilor-party-vote-share-village-v1-fb81622cd88c",
+      "default_release_id": "2026-councilor-party-vote-share-village-v1-f08cb207a7d5",
       "dimensions": [
         {
           "key": "party",
@@ -5706,6 +6053,54 @@
         }
       ],
       "release_options": [
+        {
+          "release_id": "2026-councilor-party-vote-share-village-v1-f08cb207a7d5",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {
+            "party": "dpp"
+          }
+        },
+        {
+          "release_id": "2026-councilor-party-vote-share-village-v1-f08cb207a7d5",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {
+            "party": "ind"
+          }
+        },
+        {
+          "release_id": "2026-councilor-party-vote-share-village-v1-f08cb207a7d5",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {
+            "party": "kmt"
+          }
+        },
+        {
+          "release_id": "2026-councilor-party-vote-share-village-v1-f08cb207a7d5",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {
+            "party": "npp"
+          }
+        },
+        {
+          "release_id": "2026-councilor-party-vote-share-village-v1-f08cb207a7d5",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {
+            "party": "other"
+          }
+        },
+        {
+          "release_id": "2026-councilor-party-vote-share-village-v1-f08cb207a7d5",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {
+            "party": "tpp"
+          }
+        },
         {
           "release_id": "2022-councilor-party-vote-share-village-v1-fb81622cd88c",
           "period_start": "2022-11-26",
@@ -5844,7 +6239,8 @@
         "notes": [
           "舊屆里界可能已變，對不上現行村里者顯示無資料（不是 0）",
           "中選會合併計票（連江縣等數村合併一所，A 開頭代碼）不分配到組成村，組成村顯示無資料",
-          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致"
+          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致",
+          "2026 年縣市長、議員為中選會開票當晚計票資訊，非正式公告（正式公告預定 2026-12-04），之後以選舉資料庫 votedata.zip 複驗；議員為區域選區，不含平地／山地原住民選區"
         ],
         "party_dimension": "party"
       },
@@ -5860,10 +6256,10 @@
       "location_semantics": "投開票所所在村里（依中選會投開票所對到現行村里界彙總）；鄉鎮、縣市為全部投開票所加總",
       "disclosure": "中選會選舉資料庫 2014／2018／2022 直轄市議員及縣市議員區域選舉（不含平地／山地原住民選區），同一村里內各候選人得票依所屬政黨合計。選舉人數不含原住民選舉人。",
       "publisher": "中央選舉委員會",
-      "license": "政府資料開放授權條款-第1版（OGDL-1.0）；出處：中央選舉委員會選舉資料庫",
-      "source_landing_url": "https://data.cec.gov.tw/",
-      "source_download_url": "https://data.cec.gov.tw/%E9%81%B8%E8%88%89%E8%B3%87%E6%96%99%E5%BA%AB/votedata.zip",
-      "source_title": "中選會選舉資料庫（votedata.zip）"
+      "license": "中選會 115 年選舉計票資訊查詢網站（網站未載明授權條款）；非正式公告",
+      "source_landing_url": "https://vote.cec.gov.tw/home/zh-TW/",
+      "source_download_url": "https://vote.cec.gov.tw/home/assets/all.zip",
+      "source_title": "115年選舉計票資訊查詢網站（各投開票所結果下載 all.zip）"
     },
     {
       "layer_key": "statsElectionCouncilorPartyTurnoutCounty",
@@ -5883,9 +6279,15 @@
       "boundary_version": "COUNTY_MOI_1140318",
       "unit": "%",
       "aggregation": "ratio",
-      "default_release_id": "2022-councilor-party-turnout-county-v1-ec80449d59f4",
+      "default_release_id": "2026-councilor-party-turnout-county-v1-570121fdc3f0",
       "dimensions": [],
       "release_options": [
+        {
+          "release_id": "2026-councilor-party-turnout-county-v1-570121fdc3f0",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {}
+        },
         {
           "release_id": "2022-councilor-party-turnout-county-v1-ec80449d59f4",
           "period_start": "2022-11-26",
@@ -5908,9 +6310,9 @@
       "legend": {
         "method": "fixed_breaks",
         "breaks": [
-          59,
-          60,
+          63,
           64,
+          65,
           67
         ],
         "direction": "ascending",
@@ -5920,7 +6322,8 @@
         "by_dimension": null,
         "dimension_notes": null,
         "notes": [
-          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致"
+          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致",
+          "2026 年縣市長、議員為中選會開票當晚計票資訊，非正式公告（正式公告預定 2026-12-04），之後以選舉資料庫 votedata.zip 複驗；議員為區域選區，不含平地／山地原住民選區"
         ]
       },
       "status_labels": {},
@@ -5933,10 +6336,10 @@
       "location_semantics": "投開票所所在村里（依中選會投開票所對到現行村里界彙總）；鄉鎮、縣市為全部投開票所加總",
       "disclosure": "中選會選舉資料庫 2014／2018／2022 直轄市議員及縣市議員區域選舉（不含平地／山地原住民選區），同一村里內各候選人得票依所屬政黨合計。選舉人數不含原住民選舉人。",
       "publisher": "中央選舉委員會",
-      "license": "政府資料開放授權條款-第1版（OGDL-1.0）；出處：中央選舉委員會選舉資料庫",
-      "source_landing_url": "https://data.cec.gov.tw/",
-      "source_download_url": "https://data.cec.gov.tw/%E9%81%B8%E8%88%89%E8%B3%87%E6%96%99%E5%BA%AB/votedata.zip",
-      "source_title": "中選會選舉資料庫（votedata.zip）"
+      "license": "中選會 115 年選舉計票資訊查詢網站（網站未載明授權條款）；非正式公告",
+      "source_landing_url": "https://vote.cec.gov.tw/home/zh-TW/",
+      "source_download_url": "https://vote.cec.gov.tw/home/assets/all.zip",
+      "source_title": "115年選舉計票資訊查詢網站（各投開票所結果下載 all.zip）"
     },
     {
       "layer_key": "statsElectionCouncilorPartyTurnoutTownship",
@@ -5956,9 +6359,15 @@
       "boundary_version": "TOWN_MOI_1140318",
       "unit": "%",
       "aggregation": "ratio",
-      "default_release_id": "2022-councilor-party-turnout-township-v1-74686ae9e0f7",
+      "default_release_id": "2026-councilor-party-turnout-township-v1-1f59b806f4d4",
       "dimensions": [],
       "release_options": [
+        {
+          "release_id": "2026-councilor-party-turnout-township-v1-1f59b806f4d4",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {}
+        },
         {
           "release_id": "2022-councilor-party-turnout-township-v1-74686ae9e0f7",
           "period_start": "2022-11-26",
@@ -5981,8 +6390,8 @@
       "legend": {
         "method": "fixed_breaks",
         "breaks": [
-          59,
           63,
+          65,
           67,
           70
         ],
@@ -5993,7 +6402,8 @@
         "by_dimension": null,
         "dimension_notes": null,
         "notes": [
-          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致"
+          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致",
+          "2026 年縣市長、議員為中選會開票當晚計票資訊，非正式公告（正式公告預定 2026-12-04），之後以選舉資料庫 votedata.zip 複驗；議員為區域選區，不含平地／山地原住民選區"
         ]
       },
       "status_labels": {},
@@ -6006,10 +6416,10 @@
       "location_semantics": "投開票所所在村里（依中選會投開票所對到現行村里界彙總）；鄉鎮、縣市為全部投開票所加總",
       "disclosure": "中選會選舉資料庫 2014／2018／2022 直轄市議員及縣市議員區域選舉（不含平地／山地原住民選區），同一村里內各候選人得票依所屬政黨合計。選舉人數不含原住民選舉人。",
       "publisher": "中央選舉委員會",
-      "license": "政府資料開放授權條款-第1版（OGDL-1.0）；出處：中央選舉委員會選舉資料庫",
-      "source_landing_url": "https://data.cec.gov.tw/",
-      "source_download_url": "https://data.cec.gov.tw/%E9%81%B8%E8%88%89%E8%B3%87%E6%96%99%E5%BA%AB/votedata.zip",
-      "source_title": "中選會選舉資料庫（votedata.zip）"
+      "license": "中選會 115 年選舉計票資訊查詢網站（網站未載明授權條款）；非正式公告",
+      "source_landing_url": "https://vote.cec.gov.tw/home/zh-TW/",
+      "source_download_url": "https://vote.cec.gov.tw/home/assets/all.zip",
+      "source_title": "115年選舉計票資訊查詢網站（各投開票所結果下載 all.zip）"
     },
     {
       "layer_key": "statsElectionCouncilorPartyTurnoutVillage",
@@ -6029,9 +6439,15 @@
       "boundary_version": "VILLAGE_NLSC_1150817",
       "unit": "%",
       "aggregation": "ratio",
-      "default_release_id": "2022-councilor-party-turnout-village-v1-74d888a44f70",
+      "default_release_id": "2026-councilor-party-turnout-village-v1-92b33fc2a7b3",
       "dimensions": [],
       "release_options": [
+        {
+          "release_id": "2026-councilor-party-turnout-village-v1-92b33fc2a7b3",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {}
+        },
         {
           "release_id": "2022-councilor-party-turnout-village-v1-74d888a44f70",
           "period_start": "2022-11-26",
@@ -6054,10 +6470,10 @@
       "legend": {
         "method": "fixed_breaks",
         "breaks": [
-          57,
           62,
-          66,
-          70
+          65,
+          67,
+          71
         ],
         "direction": "ascending",
         "scale_note": null,
@@ -6068,7 +6484,8 @@
         "notes": [
           "舊屆里界可能已變，對不上現行村里者顯示無資料（不是 0）",
           "中選會合併計票（連江縣等數村合併一所，A 開頭代碼）不分配到組成村，組成村顯示無資料",
-          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致"
+          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致",
+          "2026 年縣市長、議員為中選會開票當晚計票資訊，非正式公告（正式公告預定 2026-12-04），之後以選舉資料庫 votedata.zip 複驗；議員為區域選區，不含平地／山地原住民選區"
         ]
       },
       "status_labels": {
@@ -6083,10 +6500,10 @@
       "location_semantics": "投開票所所在村里（依中選會投開票所對到現行村里界彙總）；鄉鎮、縣市為全部投開票所加總",
       "disclosure": "中選會選舉資料庫 2014／2018／2022 直轄市議員及縣市議員區域選舉（不含平地／山地原住民選區），同一村里內各候選人得票依所屬政黨合計。選舉人數不含原住民選舉人。",
       "publisher": "中央選舉委員會",
-      "license": "政府資料開放授權條款-第1版（OGDL-1.0）；出處：中央選舉委員會選舉資料庫",
-      "source_landing_url": "https://data.cec.gov.tw/",
-      "source_download_url": "https://data.cec.gov.tw/%E9%81%B8%E8%88%89%E8%B3%87%E6%96%99%E5%BA%AB/votedata.zip",
-      "source_title": "中選會選舉資料庫（votedata.zip）"
+      "license": "中選會 115 年選舉計票資訊查詢網站（網站未載明授權條款）；非正式公告",
+      "source_landing_url": "https://vote.cec.gov.tw/home/zh-TW/",
+      "source_download_url": "https://vote.cec.gov.tw/home/assets/all.zip",
+      "source_title": "115年選舉計票資訊查詢網站（各投開票所結果下載 all.zip）"
     },
     {
       "layer_key": "statsElectionCouncilorPartyValidVotesCounty",
@@ -6106,9 +6523,15 @@
       "boundary_version": "COUNTY_MOI_1140318",
       "unit": "票",
       "aggregation": "sum",
-      "default_release_id": "2022-councilor-party-valid-votes-county-v1-e80e135bf0be",
+      "default_release_id": "2026-councilor-party-valid-votes-county-v1-cf2c6aa86e6b",
       "dimensions": [],
       "release_options": [
+        {
+          "release_id": "2026-councilor-party-valid-votes-county-v1-cf2c6aa86e6b",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {}
+        },
         {
           "release_id": "2022-councilor-party-valid-votes-county-v1-e80e135bf0be",
           "period_start": "2022-11-26",
@@ -6131,10 +6554,10 @@
       "legend": {
         "method": "fixed_breaks",
         "breaks": [
-          110000,
-          230000,
+          120000,
+          240000,
           330000,
-          1000000
+          1100000
         ],
         "direction": "ascending",
         "scale_note": null,
@@ -6143,7 +6566,8 @@
         "by_dimension": null,
         "dimension_notes": null,
         "notes": [
-          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致"
+          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致",
+          "2026 年縣市長、議員為中選會開票當晚計票資訊，非正式公告（正式公告預定 2026-12-04），之後以選舉資料庫 votedata.zip 複驗；議員為區域選區，不含平地／山地原住民選區"
         ]
       },
       "status_labels": {},
@@ -6156,10 +6580,10 @@
       "location_semantics": "投開票所所在村里（依中選會投開票所對到現行村里界彙總）；鄉鎮、縣市為全部投開票所加總",
       "disclosure": "中選會選舉資料庫 2014／2018／2022 直轄市議員及縣市議員區域選舉（不含平地／山地原住民選區），同一村里內各候選人得票依所屬政黨合計。選舉人數不含原住民選舉人。",
       "publisher": "中央選舉委員會",
-      "license": "政府資料開放授權條款-第1版（OGDL-1.0）；出處：中央選舉委員會選舉資料庫",
-      "source_landing_url": "https://data.cec.gov.tw/",
-      "source_download_url": "https://data.cec.gov.tw/%E9%81%B8%E8%88%89%E8%B3%87%E6%96%99%E5%BA%AB/votedata.zip",
-      "source_title": "中選會選舉資料庫（votedata.zip）"
+      "license": "中選會 115 年選舉計票資訊查詢網站（網站未載明授權條款）；非正式公告",
+      "source_landing_url": "https://vote.cec.gov.tw/home/zh-TW/",
+      "source_download_url": "https://vote.cec.gov.tw/home/assets/all.zip",
+      "source_title": "115年選舉計票資訊查詢網站（各投開票所結果下載 all.zip）"
     },
     {
       "layer_key": "statsElectionCouncilorPartyValidVotesTownship",
@@ -6179,9 +6603,15 @@
       "boundary_version": "TOWN_MOI_1140318",
       "unit": "票",
       "aggregation": "sum",
-      "default_release_id": "2022-councilor-party-valid-votes-township-v1-49bd72398816",
+      "default_release_id": "2026-councilor-party-valid-votes-township-v1-76323da01d4b",
       "dimensions": [],
       "release_options": [
+        {
+          "release_id": "2026-councilor-party-valid-votes-township-v1-76323da01d4b",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {}
+        },
         {
           "release_id": "2022-councilor-party-valid-votes-township-v1-49bd72398816",
           "period_start": "2022-11-26",
@@ -6204,10 +6634,10 @@
       "legend": {
         "method": "fixed_breaks",
         "breaks": [
-          5100,
+          4900,
           12000,
-          21000,
-          43000
+          22000,
+          48000
         ],
         "direction": "ascending",
         "scale_note": null,
@@ -6216,7 +6646,8 @@
         "by_dimension": null,
         "dimension_notes": null,
         "notes": [
-          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致"
+          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致",
+          "2026 年縣市長、議員為中選會開票當晚計票資訊，非正式公告（正式公告預定 2026-12-04），之後以選舉資料庫 votedata.zip 複驗；議員為區域選區，不含平地／山地原住民選區"
         ]
       },
       "status_labels": {},
@@ -6229,10 +6660,10 @@
       "location_semantics": "投開票所所在村里（依中選會投開票所對到現行村里界彙總）；鄉鎮、縣市為全部投開票所加總",
       "disclosure": "中選會選舉資料庫 2014／2018／2022 直轄市議員及縣市議員區域選舉（不含平地／山地原住民選區），同一村里內各候選人得票依所屬政黨合計。選舉人數不含原住民選舉人。",
       "publisher": "中央選舉委員會",
-      "license": "政府資料開放授權條款-第1版（OGDL-1.0）；出處：中央選舉委員會選舉資料庫",
-      "source_landing_url": "https://data.cec.gov.tw/",
-      "source_download_url": "https://data.cec.gov.tw/%E9%81%B8%E8%88%89%E8%B3%87%E6%96%99%E5%BA%AB/votedata.zip",
-      "source_title": "中選會選舉資料庫（votedata.zip）"
+      "license": "中選會 115 年選舉計票資訊查詢網站（網站未載明授權條款）；非正式公告",
+      "source_landing_url": "https://vote.cec.gov.tw/home/zh-TW/",
+      "source_download_url": "https://vote.cec.gov.tw/home/assets/all.zip",
+      "source_title": "115年選舉計票資訊查詢網站（各投開票所結果下載 all.zip）"
     },
     {
       "layer_key": "statsElectionCouncilorPartyValidVotesVillage",
@@ -6252,9 +6683,15 @@
       "boundary_version": "VILLAGE_NLSC_1150817",
       "unit": "票",
       "aggregation": "sum",
-      "default_release_id": "2022-councilor-party-valid-votes-village-v1-6b3514dff345",
+      "default_release_id": "2026-councilor-party-valid-votes-village-v1-bf3e01c76a71",
       "dimensions": [],
       "release_options": [
+        {
+          "release_id": "2026-councilor-party-valid-votes-village-v1-bf3e01c76a71",
+          "period_start": "2026-11-28",
+          "period_end": "2026-11-28",
+          "dimensions": {}
+        },
         {
           "release_id": "2022-councilor-party-valid-votes-village-v1-6b3514dff345",
           "period_start": "2022-11-26",
@@ -6277,10 +6714,10 @@
       "legend": {
         "method": "fixed_breaks",
         "breaks": [
-          550,
-          910,
-          1400,
-          2200
+          530,
+          920,
+          1500,
+          2500
         ],
         "direction": "ascending",
         "scale_note": null,
@@ -6291,7 +6728,8 @@
         "notes": [
           "舊屆里界可能已變，對不上現行村里者顯示無資料（不是 0）",
           "中選會合併計票（連江縣等數村合併一所，A 開頭代碼）不分配到組成村，組成村顯示無資料",
-          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致"
+          "村里界一律用現行 VILLAGE_NLSC_1150817；鄉鎮／縣市由全部投開票所加總，與中選會彙總列一致",
+          "2026 年縣市長、議員為中選會開票當晚計票資訊，非正式公告（正式公告預定 2026-12-04），之後以選舉資料庫 votedata.zip 複驗；議員為區域選區，不含平地／山地原住民選區"
         ]
       },
       "status_labels": {
@@ -6306,10 +6744,10 @@
       "location_semantics": "投開票所所在村里（依中選會投開票所對到現行村里界彙總）；鄉鎮、縣市為全部投開票所加總",
       "disclosure": "中選會選舉資料庫 2014／2018／2022 直轄市議員及縣市議員區域選舉（不含平地／山地原住民選區），同一村里內各候選人得票依所屬政黨合計。選舉人數不含原住民選舉人。",
       "publisher": "中央選舉委員會",
-      "license": "政府資料開放授權條款-第1版（OGDL-1.0）；出處：中央選舉委員會選舉資料庫",
-      "source_landing_url": "https://data.cec.gov.tw/",
-      "source_download_url": "https://data.cec.gov.tw/%E9%81%B8%E8%88%89%E8%B3%87%E6%96%99%E5%BA%AB/votedata.zip",
-      "source_title": "中選會選舉資料庫（votedata.zip）"
+      "license": "中選會 115 年選舉計票資訊查詢網站（網站未載明授權條款）；非正式公告",
+      "source_landing_url": "https://vote.cec.gov.tw/home/zh-TW/",
+      "source_download_url": "https://vote.cec.gov.tw/home/assets/all.zip",
+      "source_title": "115年選舉計票資訊查詢網站（各投開票所結果下載 all.zip）"
     },
     {
       "layer_key": "statsElectionReferendumAgreeRateCounty",

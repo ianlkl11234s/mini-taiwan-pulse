@@ -4,7 +4,7 @@ import { LAYER_MANIFEST } from "../../../data/layerManifest";
 import { GB_STATISTICS_TAB_THEMES, KR_STATISTICS_TAB_THEMES, CA_STATISTICS_TAB_THEMES, IE_STATISTICS_TAB_THEMES, STATISTICS_TAB_CHOROPLETH_LAYER_KEYS, STATISTICS_TAB_THEMES, withoutStatisticsLayers } from "../layerCatalog";
 import { MAIN_THEMES, getThemeLayerKeys } from "../../IconRailSidebar";
 import { MOBILE_LAYER_PANELS, MOBILE_STATISTICS_ALL_OFF_KEYS } from "../../LayerSidebar";
-import { FRANCE_THEMES, JAPAN_THEMES, LAYER_PANELS, SIMULATION_THEMES, UK_THEMES, KOREA_THEMES, CANADA_THEMES, IRELAND_THEMES, PHILIPPINES_THEMES, VIETNAM_THEMES, THAILAND_THEMES, INDONESIA_THEMES, UNITED_STATES_THEMES, CHINA_THEMES, WORLD_THEMES, resolveLayerPanel, STATISTICS_MACRO_GROUPS, GB_STATISTICS_MACRO_GROUPS, KR_STATISTICS_MACRO_GROUPS, CA_STATISTICS_MACRO_GROUPS, IE_STATISTICS_MACRO_GROUPS } from "../layerPanels";
+import { FRANCE_THEMES, JAPAN_THEMES, LAYER_PANELS, SIMULATION_THEMES, UK_THEMES, KOREA_THEMES, CANADA_THEMES, IRELAND_THEMES, PHILIPPINES_THEMES, VIETNAM_THEMES, THAILAND_THEMES, INDONESIA_THEMES, UNITED_STATES_THEMES, PUERTO_RICO_THEMES, GUAM_THEMES, CHINA_THEMES, WORLD_THEMES, resolveLayerPanel, STATISTICS_MACRO_GROUPS, GB_STATISTICS_MACRO_GROUPS, KR_STATISTICS_MACRO_GROUPS, CA_STATISTICS_MACRO_GROUPS, IE_STATISTICS_MACRO_GROUPS } from "../layerPanels";
 import { THEMES, TW_STATISTICS_CATALOG_THEMES } from "../layerCatalog";
 import { EDUCATION_METRIC_KEYS, MARINE_STATISTICS_THEME_TITLE, TW_STATISTICS_PLACEMENT, TW_STATISTICS_THEME_TITLES } from "../../../data/statisticsTabThemes";
 import { STATISTICS_RENDER_KEYS } from "../../../data/regionalStatisticsRecipes";
@@ -36,8 +36,8 @@ const EXPECTED_THEME_STRUCTURE = [
   { title: "文化與藝文 Culture & Arts", groups: ["街頭藝人"] },
   { title: "政府與開放資料 Government & Open Data", groups: ["開放資料完整度（Day 18 NULL）"] },
   { title: "工作與所得 Work & Income", groups: ["戶籍村里／申報戶", "實際工作所在地", "居住地人力資源調查", "臺北市 12 區（月）"] },
-  { title: "住宅與不動產 Housing & Property", groups: ["住宅存量與使用", "不動產總市值", "臺北市 12 區（月）", "國有資產", "國營事業資產", "行政執行拍賣"] },
-  { title: "財稅與消費 Fiscal & Consumption", groups: ["地方財政", "所得", "營業與消費", "普查", "金融", "公司登記動態", "普查（鄉鎮）", "金融服務可及性"] },
+  { title: "住宅與不動產 Housing & Property", groups: ["住宅存量與使用", "不動產總市值", "臺北市 12 區（月）", "實價登錄（買賣）", "國有資產", "國營事業資產", "行政執行拍賣"] },
+  { title: "財稅與消費 Fiscal & Consumption", groups: ["地方財政", "所得", "營業與消費", "普查", "金融", "公司登記動態", "普查（鄉鎮）", "公司登記與產業", "金融服務可及性"] },
   { title: "公共運輸 Public Transport", groups: ["建置量", "使用與營運", "自行車（臺北市，民國 110 年）", "航空運輸", "運輸補助"] },
   { title: "道路與車輛 Roads & Vehicles", groups: ["車輛登記存量", "道路安全與監測", "駕照與停車"] },
   { title: "交通用地 Transport Land", groups: ["交通用地"] },
@@ -177,7 +177,7 @@ describe("Layers 與 Statistics 分頁", () => {
     // 愛爾蘭統計的完整目錄主題（人口統計／社經統計）同樣只有統計面。
     const ieStatisticsDataTitles = new Set(THEMES.filter(theme => theme.country === "IE" && theme.groups.every(group => group.layers.every(layer => IE_KEYS.has(layer.key)))).map(theme => theme.title));
     const nonStatisticsTitles = THEMES.filter(theme => !(theme.country === "TW" ? statisticsDataTitles : theme.country === "KR" ? krStatisticsDataTitles : theme.country === "CA" ? caStatisticsDataTitles : theme.country === "IE" ? ieStatisticsDataTitles : gbStatisticsDataTitles).has(theme.title)).map(theme => theme.title).sort();
-    expect([...MAIN_THEMES, ...WORLD_THEMES, ...JAPAN_THEMES, ...FRANCE_THEMES, ...UK_THEMES, ...KOREA_THEMES, ...CANADA_THEMES, ...IRELAND_THEMES, ...PHILIPPINES_THEMES, ...VIETNAM_THEMES, ...THAILAND_THEMES, ...INDONESIA_THEMES, ...UNITED_STATES_THEMES, ...CHINA_THEMES, ...SIMULATION_THEMES].map(theme => theme.title).sort()).toEqual(nonStatisticsTitles);
+    expect([...MAIN_THEMES, ...WORLD_THEMES, ...JAPAN_THEMES, ...FRANCE_THEMES, ...UK_THEMES, ...KOREA_THEMES, ...CANADA_THEMES, ...IRELAND_THEMES, ...PHILIPPINES_THEMES, ...VIETNAM_THEMES, ...THAILAND_THEMES, ...INDONESIA_THEMES, ...UNITED_STATES_THEMES, ...PUERTO_RICO_THEMES, ...GUAM_THEMES, ...CHINA_THEMES, ...SIMULATION_THEMES].map(theme => theme.title).sort()).toEqual(nonStatisticsTitles);
     expect(new Set(MOBILE_STATISTICS_ALL_OFF_KEYS)).toEqual(new Set([...STATISTICS_RENDER_KEYS, ...getThemeLayerKeys(STATISTICS_TAB_THEMES), ...getThemeLayerKeys(GB_STATISTICS_TAB_THEMES), ...getThemeLayerKeys(KR_STATISTICS_TAB_THEMES), ...getThemeLayerKeys(CA_STATISTICS_TAB_THEMES), ...getThemeLayerKeys(IE_STATISTICS_TAB_THEMES)]));
   });
 
@@ -232,8 +232,6 @@ describe("Layers 與 Statistics 分頁", () => {
     expect(resolveLayerPanel("statistics", "TH").covered).toBe(false);
     // 印尼第 0–4 波同樣沒有統計
     expect(resolveLayerPanel("statistics", "ID").covered).toBe(false);
-    // 美國第 0–1 波同樣沒有統計
-    expect(resolveLayerPanel("statistics", "US").covered).toBe(false);
     // 中國第 0–1 波（站主限定）同樣沒有統計
     expect(resolveLayerPanel("statistics", "CN").covered).toBe(false);
     const ie = resolveLayerPanel("statistics", "IE");

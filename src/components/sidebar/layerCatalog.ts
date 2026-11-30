@@ -33,10 +33,11 @@ import { GB_STATISTICS_DATA_THEME_TITLES, GB_STATISTICS_TAB_THEME_TITLES, KR_STA
 // ── Color Config ──
 
 import {
-  LAYER_MANIFEST,
+  LAYER_MANIFEST, composeLayerLabel,
   type ManifestKey, type LayerManifestEntry, type LayerName, type LayerCountry,
 } from "../../data/layerManifest";
 import { layerColorTable, layerGatedKeys } from "../../data/layerLookup";
+import { layerIndexRow } from "../../data/layerIndex";
 
 /**
  * 手寫色票殘量 —— **AR-22 Phase 2 完成後為空**（348/348 全部由 layerManifest 派生）。
@@ -181,6 +182,14 @@ function fromManifest(key: ManifestKey): LayerDef {
   // 顯式標成 LayerManifestEntry：LAYER_MANIFEST 走 `satisfies`，逐筆型別只含
   // 該筆真的寫了的欄位 —— 直接讀 m.gated 會被 TS 判成不存在。這裡要的是
   // 「介面上宣告過的選填欄位」語意，widen 到介面才對。
+  // B1 P5a：國家包的圖層（manifest 還沒有、索引有）讀索引 —— 國家包延後載入，模組載入時 manifest 沒有這筆。
+  // 欄位口徑與 manifest 相同（name／label／expandable；manifest 沒有任何 entry 寫 gated 欄位，索引的 gated 來自 OWNER_ONLY，不在這裡用）。
+  const row = (LAYER_MANIFEST as Partial<Record<string, LayerManifestEntry>>)[key] ? undefined : layerIndexRow(key);
+  if (row) {
+    const def: LayerDef = { key, name: row.name, label: composeLayerLabel(row.name) };
+    if (row.expandable !== undefined) def.expandable = row.expandable;
+    return def;
+  }
   const m: LayerManifestEntry = LAYER_MANIFEST[key];
   // orphan（section: null）沒有 LayerDef 可派生 —— 連 label 都不存在（型別是 never）。
   // 走到這裡代表有人把 orphan key 寫進了 THEMES，那是接線錯誤不是資料錯誤，
@@ -505,6 +514,20 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     "運動休閒",
     "農業",
   ],
+  PR: [
+    // 波多黎各（2026-11-25 第 0–1 波；title 沿用台灣主題中文短名，比照印尼）
+    "底圖",
+    "人口社經",
+    "交通",
+    "能源",
+  ],
+  GU: [
+    // 關島（2026-11-25 第 0–1 波；title 沿用台灣主題中文短名，比照印尼）
+    "底圖",
+    "人口社經",
+    "交通",
+    "能源",
+  ],
   US: [
     // 美國（2026-11-25 第 0–1 波；title 沿用台灣主題中文短名，比照印尼）
     "底圖",
@@ -512,7 +535,7 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     "交通",
     "能源",
   ],
-  GB: [
+   GB: [
     // 英國（2026-10-29 英國第 0b 波；title 沿用台灣主題中文短名，與日本同名不衝突）
     "底圖",
     // 第 3 波：災害（海岸侵蝕）、水資源（河川、測站、防洪設施）
@@ -943,6 +966,8 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("freewayTrafficSigns"),
           fromManifest("freewayHundredMeterStakes"),
           fromManifest("freewayInterchanges"),
+          fromManifest("freewaySpecialSections"), // 國道靜態批（2026-11-24）
+          fromManifest("freewayRoadsideDevices"),
           fromManifest("provincialRoadMonitored"),
           fromManifest("provincialRoadEmergencyBays"),
           fromManifest("traLevelCrossings"),
@@ -1181,6 +1206,11 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("insuranceInstitutions"),
           fromManifest("postOfficeFxCounters"),
         ],
+      },
+      {
+        // 站主限定的研究資料（2026-11-24）
+        title: "設施研究 Site Study",
+        layers: [fromManifest("siteStudyM"), fromManifest("siteStudyMRanges"), fromManifest("siteStudyMParcels"), fromManifest("siteStudyMPast")],
       },
     ],
   },
@@ -2369,6 +2399,10 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("ecoNetworkZones"),
           fromManifest("forestWildlife"),
           fromManifest("freewayEcoSensitive"),
+          fromManifest("freewayRoadkill"), // 國道靜態批（2026-11-24）
+          fromManifest("freewayEcoFacilities"),
+          fromManifest("freewayEcoSurveyFlora"),
+          fromManifest("freewayEcoSurveyFauna"),
         ],
       },
       {
@@ -4121,6 +4155,82 @@ const THEME_CATALOG: ThemeDef[] = [
   },
 
   // ───────────────────────────────────────────────────────────────
+  // 🇵🇷 波多黎各（2026-11-25 第 0–1 波：行政邊界、人口、交通、能源；群組比照印尼）
+  // ───────────────────────────────────────────────────────────────
+  {
+    title: "底圖",
+    country: "PR",
+    defaultCollapsed: true,
+    groups: [{ title: "行政邊界", layers: [fromManifest("prAdminBoundaries")] }],
+  },
+  {
+    title: "人口社經",
+    country: "PR",
+    defaultCollapsed: true,
+    groups: [{ title: "人口分布", layers: [fromManifest("prPopulation")] }],
+  },
+  {
+    title: "交通",
+    country: "PR",
+    defaultCollapsed: true,
+    groups: [
+      { title: "場站", layers: [fromManifest("prTransitStops")] },
+      { title: "樞紐節點", layers: [fromManifest("prTransportHubs")] },
+      { title: "路網", layers: [fromManifest("prMajorRoads")] },
+    ],
+  },
+  {
+    title: "能源",
+    country: "PR",
+    defaultCollapsed: true,
+    groups: [
+      { title: "電力 · 廠", layers: [fromManifest("prPowerPlants")] },
+      { title: "電力 · 電網", layers: [fromManifest("prPowerGrid")] },
+      { title: "再生能源", layers: [fromManifest("prRenewables")] },
+      { title: "石化 · 加油站", layers: [fromManifest("prFuelStations")] },
+      { title: "石化 · 油氣", layers: [fromManifest("prPetroleum")] },
+    ],
+  },
+
+  // ───────────────────────────────────────────────────────────────
+  // 🇬🇺 關島（2026-11-25 第 0–1 波：行政邊界、人口、交通、能源；群組比照印尼）
+  // ───────────────────────────────────────────────────────────────
+  {
+    title: "底圖",
+    country: "GU",
+    defaultCollapsed: true,
+    groups: [{ title: "行政邊界", layers: [fromManifest("guAdminBoundaries")] }],
+  },
+  {
+    title: "人口社經",
+    country: "GU",
+    defaultCollapsed: true,
+    groups: [{ title: "人口分布", layers: [fromManifest("guPopulation")] }],
+  },
+  {
+    title: "交通",
+    country: "GU",
+    defaultCollapsed: true,
+    groups: [
+      { title: "場站", layers: [fromManifest("guTransitStops")] },
+      { title: "樞紐節點", layers: [fromManifest("guTransportHubs")] },
+      { title: "路網", layers: [fromManifest("guMajorRoads")] },
+    ],
+  },
+  {
+    title: "能源",
+    country: "GU",
+    defaultCollapsed: true,
+    groups: [
+      { title: "電力 · 廠", layers: [fromManifest("guPowerPlants")] },
+      { title: "電力 · 電網", layers: [fromManifest("guPowerGrid")] },
+      { title: "再生能源", layers: [fromManifest("guRenewables")] },
+      { title: "石化 · 加油站", layers: [fromManifest("guFuelStations")] },
+      { title: "石化 · 油氣", layers: [fromManifest("guPetroleum")] },
+    ],
+  },
+
+  // ───────────────────────────────────────────────────────────────
   // 🇻🇳 越南（2026-11-13 第 0–1 波：行政邊界、人口、交通、能源、環境監測站、安江示範；群組比照菲律賓）
   // ───────────────────────────────────────────────────────────────
   {
@@ -4799,13 +4909,6 @@ const THEME_MACRO_GROUPS: Readonly<Record<ThemeScope, Readonly<Record<string, La
     "運動休閒": "publicLife",
     "農業": "environment",
   },
-  US: {
-    // 美國主題 title＝台灣主題中文短名，大分類同台灣對應主題（比照印尼）。
-    "底圖": "baseline",
-    "人口社經": "city",
-    "交通": "city",
-    "能源": "environment",
-  },
   ID: {
     // 印尼主題 title＝台灣主題中文短名，大分類同台灣對應主題（比照泰國）。
     "底圖": "baseline",
@@ -4826,6 +4929,27 @@ const THEME_MACRO_GROUPS: Readonly<Record<ThemeScope, Readonly<Record<string, La
     "環境氣候": "environment",
     "運動休閒": "publicLife",
     "農業": "environment",
+  },
+  PR: {
+    // 波多黎各：大分類同印尼
+    "底圖": "baseline",
+    "人口社經": "city",
+    "交通": "city",
+    "能源": "environment",
+  },
+  US: {
+    // 美國主題 title＝台灣主題中文短名，大分類同台灣對應主題（比照印尼）。
+    "底圖": "baseline",
+    "人口社經": "city",
+    "交通": "city",
+    "能源": "environment",
+  },
+  GU: {
+    // 關島：大分類同印尼
+    "底圖": "baseline",
+    "人口社經": "city",
+    "交通": "city",
+    "能源": "environment",
   },
   CN: {
     // 中國主題 title＝台灣主題中文短名，大分類同台灣對應主題（比照菲律賓）。
@@ -5149,13 +5273,6 @@ const THEME_NAMES: Readonly<Record<ThemeScope, Readonly<Record<string, ThemeName
     "運動休閒": { zh: "運動休閒", sub: "Sports & Leisure" },
     "農業": { zh: "農業", sub: "Agriculture" },
   },
-  US: {
-    // 美國主題副標用英文（比照印尼）
-    "底圖": { zh: "底圖", sub: "Base Map" },
-    "人口社經": { zh: "人口社經", sub: "People" },
-    "交通": { zh: "交通", sub: "Transport" },
-    "能源": { zh: "能源", sub: "Energy" },
-  },
   ID: {
     // 印尼主題副標用英文（比照泰國）
     "底圖": { zh: "底圖", sub: "Base Map" },
@@ -5176,6 +5293,25 @@ const THEME_NAMES: Readonly<Record<ThemeScope, Readonly<Record<string, ThemeName
     "環境氣候": { zh: "環境氣候", sub: "Environment" },
     "運動休閒": { zh: "運動休閒", sub: "Sports & Leisure" },
     "農業": { zh: "農業", sub: "Agriculture" },
+  },
+  PR: {
+    "底圖": { zh: "底圖", sub: "Base Map" },
+    "人口社經": { zh: "人口社經", sub: "People" },
+    "交通": { zh: "交通", sub: "Transport" },
+    "能源": { zh: "能源", sub: "Energy" },
+  },
+  US: {
+    // 美國主題副標用英文（比照印尼）
+    "底圖": { zh: "底圖", sub: "Base Map" },
+    "人口社經": { zh: "人口社經", sub: "People" },
+    "交通": { zh: "交通", sub: "Transport" },
+    "能源": { zh: "能源", sub: "Energy" },
+  },
+  GU: {
+    "底圖": { zh: "底圖", sub: "Base Map" },
+    "人口社經": { zh: "人口社經", sub: "People" },
+    "交通": { zh: "交通", sub: "Transport" },
+    "能源": { zh: "能源", sub: "Energy" },
   },
   CN: {
     // 中國主題副標用英文（比照菲律賓）

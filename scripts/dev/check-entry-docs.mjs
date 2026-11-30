@@ -7,7 +7,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join, normalize, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { checkDocNumbers, LAYER_STATUS_CSV, LAYER_STATUS_SUMMARY, TOOL_COUNT_PATH, TOOL_COUNT_REQUIRED_IN } from "./check-doc-numbers.mjs";
+import { checkDocNumbers, README_PATH, LAYER_STATUS_CSV, LAYER_STATUS_SUMMARY, TOOL_COUNT_PATH, TOOL_COUNT_REQUIRED_IN } from "./check-doc-numbers.mjs";
 
 export const PROJECTS_PATH = "docs/PROJECTS.md";
 export const BACKLOG_PATH = ".claude/memory/BACKLOG.md";
@@ -278,7 +278,7 @@ function loadDocNumberInputs(root) {
   if (existsSync(join(root, "docs"))) walk("docs");
   for (const p of TOOL_COUNT_REQUIRED_IN) if (!(p in docs)) { const t = readIf(p); if (t != null) docs[p] = t; }
   const tc = readIf(TOOL_COUNT_PATH);
-  return { layerStatusSummary: readIf(LAYER_STATUS_SUMMARY), layerStatusCsv: readIf(LAYER_STATUS_CSV), toolCount: tc ? JSON.parse(tc) : null, docs };
+  return { layerStatusSummary: readIf(LAYER_STATUS_SUMMARY), layerStatusCsv: readIf(LAYER_STATUS_CSV), toolCount: tc ? JSON.parse(tc) : null, docs, readme: readIf(README_PATH) };
 }
 
 function main() {
