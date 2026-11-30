@@ -1,11 +1,13 @@
 // Legend sub-components (environmentWeatherLegends) — moved verbatim out of LegendPanel.tsx; registry wiring stays in LegendPanel.tsx (LEGEND_REGISTRY).
+import { useEffect, useState } from "react";
 import { MOVING_POINT } from "../../map/mapStyleScale";
 import { LegendNote, LegendRow, LegendTitle, SwatchDot, SwatchSquare, useLegendTheme } from "./legendKit";
-import { RADIUS, FONT_SIZE } from "../../styles/designTokens";
+import { RADIUS, FONT_SIZE, COLORS, LIGHT } from "../../styles/designTokens";
 import { type LayerVisibility } from "../../types";
 import { paramBool, useLayerParams } from "../../layers/layerParamsAccess";
 import { TEMPERATURE_GRID_BANDS } from "../../data/temperatureGridTypes";
 import { resolveMicroSensorMode, MICRO_SENSOR_NO_DATA_COLOR } from "../../data/microSensorTypes";
+import { fetchMicroSensorSources, microSensorSourceLabelKey, microSensorSourceState, type MicroSensorSourceInfo } from "../../data/microSensorsLoader";
 import { resolveUrbanHeatMode, urbanHeatLegendGradient, urbanHeatStopPercent } from "../../data/urbanHeatTypes";
 import { WASTE_STATUS_COLORS, WASTE_FACILITY_COLORS, WASTE_FACILITY_LABELS } from "../../data/wasteLoader";
 import { h3RampGradient } from "../../map/demographicsLayerFactory";
@@ -313,13 +315,60 @@ const MICRO_NOTE_KEYS: Record<string, MessageKey> = {
   "0": "legend.environment.microNote0", "1": "legend.environment.microNote1", "2": "legend.environment.microNote2",
 };
 
+const MICRO_SOURCES_REFRESH_MS = 5 * 60_000; // 與圖層 refetch 同頻（loader 5 分鐘快取）
+
+/** 各來源最新上游時間（get_micro_sensor_sources）；RPC 不存在或失敗時為空陣列＝不顯示提示 */
+function useMicroSensorSources(): MicroSensorSourceInfo[] {
+  const [sources, setSources] = useState<MicroSensorSourceInfo[]>([]);
+  useEffect(() => {
+    let cancelled = false;
+    const load = () => { void fetchMicroSensorSources().then((list) => { if (!cancelled) setSources(list); }); };
+    load();
+    const id = window.setInterval(load, MICRO_SOURCES_REFRESH_MS);
+    return () => { cancelled = true; window.clearInterval(id); };
+  }, []);
+  return sources;
+}
+
+/** 來源停更／延遲提示：最新上游時間超過 1 小時的來源（地圖上沒有它的點）各一行，不寫死日期 */
+function MicroSensorSourceNotices() {
+  const t = useLegendTheme();
+  const i18n = useLocale();
+  const sources = useMicroSensorSources();
+  const nowMs = Date.now();
+  const rows = sources.flatMap((s) => {
+    if (s.latestObservedMs == null) return [];
+    const state = microSensorSourceState(s.latestObservedMs, nowMs);
+    if (state === "live") return [];
+    const labelKey = microSensorSourceLabelKey(s.source);
+    const source = labelKey ? i18n.t(labelKey) : s.source;
+    const at = new Date(s.latestObservedMs);
+    const text = state === "stopped"
+      ? i18n.t("legend.environment.microSourceStopped", { source, date: i18n.formatDateTime(at, { year: "numeric", month: "2-digit", day: "2-digit" }) })
+      : i18n.t("legend.environment.microSourceDelayed", { source, time: i18n.formatDateTime(at, { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }) });
+    const color = state === "stopped"
+      ? (t.isDark ? COLORS.statusErr : LIGHT.statusErr)
+      : (t.isDark ? COLORS.statusWarn : LIGHT.statusWarn);
+    return [{ key: s.source, text, color }];
+  });
+  if (rows.length === 0) return null;
+  return (
+    <div role="status" style={{ display: "flex", flexDirection: "column", gap: 1, marginBottom: 3 }}>
+      {rows.map((r) => (
+        <div key={r.key} style={{ fontSize: FONT_SIZE.xs, fontWeight: 600, color: r.color, lineHeight: 1.4 }}>{r.text}</div>
+      ))}
+    </div>
+  );
+}
+
 export function MicroSensorLegend({ modeIdx = 0 }: { modeIdx?: number }) {
   const t = useLegendTheme();
   const i18n = useLocale();
   const mode = resolveMicroSensorMode(modeIdx);
   return (
     <div>
-      <LegendTitle zh={i18n.t("legend.environment.microTitle")} en="LASS AirBox" />
+      <LegendTitle zh={i18n.t("legend.environment.microTitle")} en="Micro Sensors" />
+      <MicroSensorSourceNotices />
       <div style={{ fontSize: FONT_SIZE.xs, color: t.textMuted, marginBottom: 3 }}>{MICRO_NOTE_KEYS[mode.value] ? i18n.t(MICRO_NOTE_KEYS[mode.value]!) : mode.note}</div>
       <div style={{ display: "flex", flexDirection: "column", gap: 1 }}>
         {mode.legend.map((band) => (

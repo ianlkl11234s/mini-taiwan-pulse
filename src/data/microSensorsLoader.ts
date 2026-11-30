@@ -1,8 +1,9 @@
 /**
- * microSensorsLoader — LASS AirBox / 環境部微感測 IoT
+ * microSensorsLoader — 微型感測器：LASS AirBox（source='lass_airbox'）＋臺中市（source='taichung'）
  *
- * MVP：只提供「最新快照」RPC。一次回 ~500 筆。
- * 未來加 hourly pre-aggregate 後會另外包裝 replay 版本。
+ * - get_micro_sensors_latest：每裝置最新一筆，只回最近 1 小時內有觀測的點（gis-platform mig 573）。
+ * - get_micro_sensor_sources：每個來源的最新上游觀測時間（mig 573），圖例據此顯示「來源停更」。
+ *   migration 未套時函式不存在 → 回空陣列、不顯示提示，圖層照常。
  */
 
 import { supabase } from "../lib/supabase";
@@ -14,6 +15,7 @@ import {
   microSensorHumidityColor,
 } from "./microSensorTypes";
 import type { MicroSensor } from "../types";
+import type { MessageKey } from "../i18n/keys";
 
 interface RawRow {
   device_id: string;
@@ -53,7 +55,7 @@ function toSensor(r: RawRow): MicroSensor {
 async function fetchMicroSensorsLatestUncached(): Promise<MicroSensor[]> {
   const { data, error } = await withLoading(
     "micro-sensors:latest",
-    "LASS 微型感測器",
+    "微型感測器",
     supabase.rpc("get_micro_sensors_latest"),
   );
   if (error) throw new Error(`get_micro_sensors_latest: ${error.message}`);
@@ -96,4 +98,82 @@ export function buildMicroSensorsGeoJSON(sensors: MicroSensor[]): GeoJSON.Featur
       },
     })),
   };
+}
+
+// ── 來源新鮮度（圖例「來源停更」提示）────────────────────────────────
+
+/** 已知來源 → 顯示名 i18n key（popup「來源」列與圖例提示共用）；未知來源顯示原值 */
+export const MICRO_SENSOR_SOURCE_LABEL_KEYS = {
+  lass_airbox: "popup.air.sourceLass",
+  taichung: "popup.air.sourceTaichung",
+} as const satisfies Record<string, MessageKey>;
+
+export function microSensorSourceLabelKey(source: string): MessageKey | null {
+  return (MICRO_SENSOR_SOURCE_LABEL_KEYS as Record<string, MessageKey>)[source] ?? null;
+}
+
+export interface MicroSensorSourceInfo {
+  source: string;
+  /** 上游資料最新觀測時間（ms）；null＝還沒有收據，不判斷 */
+  latestObservedMs: number | null;
+}
+
+/**
+ * live：最新觀測在 1 小時內（與主 RPC 的時間窗相同，地圖上看得到這個來源的點）
+ * delayed：超過 1 小時、未滿 7 天（地圖上暫時沒有它的點）
+ * stopped：超過 7 天（design-system 狀態字「停更」門檻）
+ */
+export type MicroSensorSourceState = "live" | "delayed" | "stopped";
+
+export const MICRO_SENSOR_FRESH_WINDOW_MS = 60 * 60_000;
+const STOPPED_AFTER_MS = 7 * 24 * 60 * 60_000;
+
+export function microSensorSourceState(latestObservedMs: number, nowMs: number): MicroSensorSourceState {
+  const age = nowMs - latestObservedMs;
+  if (age <= MICRO_SENSOR_FRESH_WINDOW_MS) return "live";
+  return age > STOPPED_AFTER_MS ? "stopped" : "delayed";
+}
+
+interface RawSourceRow {
+  source: string;
+  latest_observed_at: string | null;
+}
+
+/** 函式尚未部署（migration 573 未套）：PostgREST 回 PGRST202／404 */
+function isMissingRpc(err: unknown): boolean {
+  const v = err as { code?: unknown; status?: unknown; message?: unknown } | null;
+  return String(v?.code ?? "") === "PGRST202" || v?.status === 404
+    || /could not find the function/i.test(String(v?.message ?? ""));
+}
+
+export function normalizeMicroSensorSources(rows: unknown): MicroSensorSourceInfo[] {
+  if (!Array.isArray(rows)) return [];
+  return (rows as RawSourceRow[])
+    .filter((r) => r && typeof r.source === "string")
+    .map((r) => {
+      const ms = r.latest_observed_at ? Date.parse(r.latest_observed_at) : NaN;
+      return { source: r.source, latestObservedMs: Number.isFinite(ms) ? ms : null };
+    });
+}
+
+async function fetchMicroSensorSourcesUncached(): Promise<MicroSensorSourceInfo[]> {
+  const { data, error } = await withLoading(
+    "micro-sensors:sources",
+    "微型感測來源狀態",
+    Promise.resolve(supabase.rpc("get_micro_sensor_sources")).then((res) =>
+      res.error && isMissingRpc(res.error) ? { data: [] as unknown[], error: null } : res,
+    ),
+  );
+  if (error) throw new Error(`get_micro_sensor_sources: ${error.message}`);
+  return normalizeMicroSensorSources(data);
+}
+
+const fetchMicroSensorSourcesCached = cachedOnce(fetchMicroSensorSourcesUncached, 5 * 60_000);
+
+/** 各來源最新上游時間。5min TTL；失敗回空陣列（只少提示，不影響圖層） */
+export function fetchMicroSensorSources(): Promise<MicroSensorSourceInfo[]> {
+  return fetchMicroSensorSourcesCached().catch((err) => {
+    console.warn("[microSensors] sources failed", err);
+    return [];
+  });
 }

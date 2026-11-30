@@ -8658,12 +8658,12 @@ const STATIC_LAYER_MANIFEST = {
     dataClass: "D",
     source: {
       kind: "custom",
-      note: "useMicroSensorsLayer：Supabase RPC get_micro_sensors_latest（5 分鐘 refetch，對齊 LASS collector）→ 自建 source aqi-micro-src + 1 layer（aqi-micro-circle；2026-10-02 R5 取消聚合，456 點直接顯示）—— 非 OVERLAY_REGISTRY",
+      note: "useMicroSensorsLayer：Supabase RPC get_micro_sensors_latest（只回最近 1 小時有觀測的點；5 分鐘 refetch）→ 自建 source aqi-micro-src + 1 layer（aqi-micro-circle；2026-10-02 R5 取消聚合）—— 非 OVERLAY_REGISTRY；圖例另讀 get_micro_sensor_sources 顯示來源停更（gis-platform mig 573）",
     },
     legend: "aqiMicroSensors",
     popup: "microSensor",
     params: { count: 2, kinds: ["select", "slider"] },
-    description: "LASS 民間微型感測器即時 PM2.5 / 溫度 / 濕度（約 500 點，可聚合）",
+    description: "微型感測器即時 PM2.5 / 溫度 / 濕度：LASS 民間 AirBox（2026-09 起上游停更）＋臺中市政府約 1,160 點",
     topics: ["環境", "空品", "公民科學"],
   },
 
