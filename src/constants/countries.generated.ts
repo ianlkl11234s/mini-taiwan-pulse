@@ -1,12 +1,12 @@
 // ⚠️ 自動產生，請勿手改：PULSE_DATA_ROOT=<pulse-data> npx tsx scripts/countries/gen-countries.ts
 // 正本：pulse-data countries/countries.json（網站與 MCP 共用；陣列順序是語意，判國先比國家順序、再比框順序）
-// source-sha256: cc68a1aab77acad2adaf543793233340780c4bba6ee8dd9ffb410147c3e10924
-// payload-sha256: 915d79c93e1c9facfe68a046d32c9ead66cc5199500471b2e0896e03fca27094
+// source-sha256: 0123d81107899318dc997ed83bf6ae5139bd4426870d9ee20cd6474ab571109c
+// payload-sha256: 88d286da637e96cba04d24afe90e1334645d15af239374f24027318cf00c781a
 
-export type CountryCode = "TW" | "JP" | "FR" | "GB" | "KR" | "CA" | "IE" | "PH" | "VN" | "TH" | "ID" | "CN" | "PR" | "GU";
+export type CountryCode = "TW" | "JP" | "FR" | "GB" | "KR" | "CA" | "IE" | "PH" | "VN" | "TH" | "ID" | "CN" | "PR" | "GU" | "US";
 
 /** 國名 i18n 鍵（common.json 的 country.*）；寫成字面值，i18n 的「沒人用的 key」檢查才找得到。 */
-export const COUNTRY_LABEL_KEYS = { TW: "country.TW", JP: "country.JP", FR: "country.FR", GB: "country.GB", KR: "country.KR", CA: "country.CA", IE: "country.IE", PH: "country.PH", VN: "country.VN", TH: "country.TH", ID: "country.ID", CN: "country.CN", PR: "country.PR", GU: "country.GU" } as const;
+export const COUNTRY_LABEL_KEYS = { TW: "country.TW", JP: "country.JP", FR: "country.FR", GB: "country.GB", KR: "country.KR", CA: "country.CA", IE: "country.IE", PH: "country.PH", VN: "country.VN", TH: "country.TH", ID: "country.ID", CN: "country.CN", PR: "country.PR", GU: "country.GU", US: "country.US" } as const;
 
 export interface GeneratedCountry {
   code: CountryCode;
@@ -388,6 +388,32 @@ export const GENERATED_COUNTRIES: readonly GeneratedCountry[] =
     "camera": {"center":[144.79,13.44],"zoom":9.6,"pitch":0,"bearing":0},
     "bboxes": [
       [144.6,13.22,144.98,13.66]
+    ]
+  },
+  {
+    "code": "US",
+    "chip": "US",
+    "timeZone": "America/New_York",
+    "timeZones": ["America/New_York","America/Chicago","America/Denver","America/Phoenix","America/Los_Angeles","America/Anchorage","Pacific/Honolulu"],
+    "camera": {"center":[-98.5,39.5],"zoom":3.4,"pitch":0,"bearing":0},
+    "bboxes": [
+      [-124.8,32.53,-66.9,49.39],
+      [-114.82,31.33,-106.6,32.53],
+      [-106.62,31,-93.5,32.53],
+      [-104.6,29.55,-93.5,31],
+      [-101.4,28,-93.5,29.55],
+      [-99.5,26.4,-96.9,28],
+      [-98.3,25.83,-96.9,26.4],
+      [-105.6,29.8,-104.6,31],
+      [-104.4,28.95,-102.75,29.55],
+      [-100.05,27.3,-99.5,28],
+      [-99,26.05,-98.3,26.4],
+      [-93.5,28.8,-78.5,32.53],
+      [-87.7,24.4,-79.8,28.8],
+      [-179.2,51.1,-129.9,71.5],
+      [172.4,51.2,180,53.1],
+      [-160.6,18.85,-154.7,22.3],
+      [-178.4,23,-161.5,28.5]
     ]
   }
 ]

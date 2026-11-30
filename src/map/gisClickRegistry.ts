@@ -275,6 +275,19 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   countrySlot("VN", 1), // 越南國家包（src/countries/vn/）
   countrySlot("TH", 1), // 泰國國家包（src/countries/th/）
   countrySlot("ID", 1), // 印尼國家包（src/countries/id/）
+  // 美國（2026-11-25 第 0–1 波）：點、線在前，面（人口、行政界）最後
+  { layers: ["us-stations-circle"], type: "usStations" },
+  { layers: ["us-hubs-circle"], type: "usTransportHubs" },
+  { layers: ["us-power-plants-circle"], type: "usPowerPlants" },
+  { layers: ["us-oil-gas-facilities-circle", "us-oil-gas-wells-circle", "us-oil-gas-pipelines-line"], type: "usOilGas" },
+  { layers: ["us-state-wells-circle"], type: "usStateWells" },
+  { layers: ["us-wind-turbines-circle", "us-solar-circle", "us-solar-fill"], type: "usRenewables" },
+  { layers: ["us-fuel-stations-circle"], type: "usFuelStations" },
+  { layers: ["us-rail-lines-line"], type: "usRailLines" },
+  { layers: ["us-highways-line"], type: "usHighways" },
+  { layers: ["us-power-substations-circle", "us-power-lines-line"], type: "usPowerGrid" },
+  { layers: ["us-population-tract-fill", "us-population-county-fill", "us-population-state-fill"], type: "usPopulation" },
+  { layers: ["us-admin-county-fill", "us-admin-state-fill"], type: "usAdminBoundaries" },
   // 美國屬地（2026-11-25 波多黎各、關島第 0–1 波）：點、線在前，人口面、行政界最後
   { layers: ["pr-transit-stops-circle"], type: "prTransitStops" },
   { layers: ["pr-transport-hubs-circle"], type: "prTransportHubs" },

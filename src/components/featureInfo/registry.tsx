@@ -1,4 +1,7 @@
 import { extensibleRecord } from "../../countries/slots";
+import { US_DATA_PANELS, UsAdminBoundariesPanel, UsPopulationPanel } from "./usPanels";
+import { US_DATA_SPECS } from "../../data/usDataLayers";
+import type { UsDataKey } from "../../data/usDataKeys";
 import { UST_AREA_PANELS, UST_DATA_PANELS } from "./ustPanels";
 import { UST_DATA_SPECS } from "../../data/ustDataLayers";
 import type { UstDataKey } from "../../data/ustDataKeys";
@@ -178,7 +181,11 @@ export interface PanelProps {
  */
 /** popup 元件登記簿；國家包載入後原地併入（B1 P5a，`src/countries/<cc>/panels.tsx`）。 */
 const UST_HEADER_LABELS = Object.fromEntries(UST_DATA_SPECS.map((s) => [s.key, `${s.title.fallback.zh} ${s.title.fallback.en}`])) as Record<UstDataKey, string>;
+const US_HEADER_LABELS = Object.fromEntries(US_DATA_SPECS.map((s) => [s.key, `${s.title.fallback.zh} ${s.title.fallback.en}`])) as Record<UsDataKey, string>;
 export const PANEL_REGISTRY: Partial<Record<FeatureInfo["layerType"], FC<PanelProps>>> = extensibleRecord("featurePanels", {
+  usAdminBoundaries: UsAdminBoundariesPanel,
+  usPopulation: UsPopulationPanel,
+  ...US_DATA_PANELS,
   ...UST_AREA_PANELS,
   ...UST_DATA_PANELS,
   submarineCable: SubmarineCablePanel,
@@ -623,6 +630,9 @@ export const PANEL_REGISTRY: Partial<Record<FeatureInfo["layerType"], FC<PanelPr
 
 /** popup 標題登記簿；國家包的 popup 類型在包載入後併入（型別上先排除，見 `PackPopupType`）。 */
 export const HEADER_LABELS = extensibleRecord("featureHeaderLabels", {
+  usAdminBoundaries: "行政邊界 Administrative Boundaries",
+  usPopulation: "人口密度 Population Density",
+  ...US_HEADER_LABELS,
   prAdminBoundaries: "行政邊界 Administrative Boundaries",
   guAdminBoundaries: "行政邊界 Administrative Boundaries",
   prPopulation: "人口密度 Population Density",

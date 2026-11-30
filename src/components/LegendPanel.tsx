@@ -1,4 +1,6 @@
 import { countrySlot, slottedList } from "../countries/slots";
+import { US_DATA_KEYS } from "../data/usDataKeys";
+import { UsAdminBoundariesLegend, UsDataLegend, UsPopulationLegend } from "./legend/usLegends";
 import { UST_DATA_KEYS } from "../data/ustDataKeys";
 import { UstAdminBoundariesLegend, UstDataLegend, UstPopulationLegend } from "./legend/ustLegends";
 import { COMPARISON_ENABLED_RECIPES } from "../data/comparisonStatisticsRecipes";
@@ -314,6 +316,9 @@ export const LEGEND_REGISTRY: LegendEntry[] = slottedList<LegendEntry>("legends"
   countrySlot("VN", 1), // 越南國家包（src/countries/vn/）
   countrySlot("TH", 1), // 泰國國家包（src/countries/th/）
   countrySlot("ID", 1), // 印尼國家包（src/countries/id/）
+  { id: "usAdminBoundaries", render: () => <UsAdminBoundariesLegend /> },
+  { id: "usPopulation", render: () => <UsPopulationLegend /> },
+  ...US_DATA_KEYS.map((key) => ({ id: key, render: () => <UsDataLegend layerKey={key} /> })),
   // 美國屬地（2026-11-25 波多黎各、關島第 0–1 波）
   { id: "prAdminBoundaries", render: () => <UstAdminBoundariesLegend cc="pr" /> },
   { id: "prPopulation", render: () => <UstPopulationLegend cc="pr" /> },

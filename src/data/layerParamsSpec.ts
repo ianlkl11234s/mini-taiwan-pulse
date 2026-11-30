@@ -1,4 +1,5 @@
 import { extensibleRecord, onRecordExtended, setRecordOrder } from "../countries/slots";
+import { US_ADMIN_LEVELS, US_DATA_SPECS, US_POP_LEVELS } from "./usDataLayers";
 import { UST_ADMIN_DEFAULT, UST_ADMIN_LEVELS, UST_DATA_SPECS, UST_POP_LEVELS, ustCatOptions } from "./ustDataLayers";
 import { layerIndexRow } from "./layerIndex";
 import type { PackLayerKey } from "../countries/packKeys";
@@ -1187,6 +1188,34 @@ const WELFARE_PRECISION_ENCODE = WELFARE_PRECISION_MODES.map((m) => m.value);
  * ⚠️ 陣列順序 = 控件在面板上的顯示順序，也是黃金快照比對的順序。
  */
 const STATIC_LAYER_PARAMS_SPEC = {
+  // 美國第 0–1 波（2026-11-25）：行政邊界州／郡、人口州／郡／普查區；預設 state（國家全覽 z3 有圖磚）
+  usAdminBoundaries: [
+    opacitySlider("usAdminBoundariesOpacity", 0.85),
+    {
+      kind: "select", category: "data", name: "usAdminBoundariesLevel", label: "行政層級", default: "state",
+      options: US_ADMIN_LEVELS.map((x) => ({ label: x.label, value: x.value })),
+      out: "usAdminBoundariesLevelIdx", encode: US_ADMIN_LEVELS.map((x) => x.value),
+    },
+  ],
+  usPopulation: [
+    {
+      kind: "select", category: "data", name: "usPopulationLevel", label: "行政層級", default: "state",
+      options: US_POP_LEVELS.map((x) => ({ label: x.label, value: x.value })),
+      out: "usPopulationLevelIdx", encode: US_POP_LEVELS.map((x) => x.value),
+    },
+    opacitySlider("usPopulationOpacity", 0.7),
+  ],
+  // 美國規格驅動 9 層：類別多選（順序＝規格 cats＋「其他」＝bitmask；defaultCats 者預設部分勾選）；≥1 萬點加熱區顏色
+  ...Object.fromEntries(US_DATA_SPECS.map((spec) => {
+    const hasPoint = spec.parts.some((p) => p.geom === "point");
+    const pointOnly = spec.parts.every((p) => p.geom === "point");
+    return [spec.key, [
+      categoryMultiSelect(spec.key, ustCatOptions(spec), spec.defaultCats ? serializeMultiSelectValues([...spec.defaultCats]) : undefined),
+      ...(spec.heat ? [heatmapPalette(spec.key)] : []),
+      opacitySlider(`${spec.key}Opacity`, spec.opacity ?? (pointOnly ? densePointOpacity(spec.count) : 0.85)),
+      ...(hasPoint ? [scaleSlider(`${spec.key}Scale`, 1)] : []),
+    ]];
+  })),
   // 美國屬地（2026-11-25 波多黎各、關島第 0–1 波）：選項順序＝ UST_ADMIN_LEVELS／UST_POP_LEVELS；行政邊界預設 PR 市、GU 村，人口預設第一層
   ...Object.fromEntries((["pr", "gu"] as const).flatMap((cc) => [
     [`${cc}AdminBoundaries`, [

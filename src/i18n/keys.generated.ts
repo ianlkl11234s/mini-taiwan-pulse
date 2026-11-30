@@ -271,6 +271,7 @@ export type GeneratedStaticKey =
   | "country.PR"
   | "country.TH"
   | "country.TW"
+  | "country.US"
   | "country.VN"
   | "country.menuAria"
   | "country.pin"
