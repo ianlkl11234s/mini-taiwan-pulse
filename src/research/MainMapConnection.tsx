@@ -34,6 +34,8 @@ import { describeLayers } from "./layerExploration";
 import { describeLayer, discoverLayers, findPlaces } from "./discovery";
 import { applyLayerControl, describeLayerControls, SMALL_MULTIPLES_CONTROL, validateLayerControl } from "./layerControls";
 import { statisticsSmallMultiplesStore } from "../state/statisticsSmallMultiplesStore";
+import { statisticsDisplayModeStore } from "../state/statisticsDisplayModeStore";
+import { isStatisticsChoropleth } from "../data/statisticsLayerRegistry";
 import { resolveOfflineLocation } from "./addressLookup";
 import { describeDataset, ensureDataset, ensureStatisticsResearchDatasets, searchDatasets } from "./researchDatasets";
 import { describeDatasetLayerStatistics, summarizeDatasetLayer } from "./datasetLayerStatistics";
@@ -449,6 +451,11 @@ export function MainMapConnection(props: Props) {
       // B1: check the slider's side layers before anything changes (only historical maps and statistics layers have sides).
       if (compareChange?.mode === "slider" && [...(compareChange.left ?? []), ...(compareChange.right ?? [])].some(key => !(key in labels) || locked.has(key) || !isCompareSupported(key))) throw new Error("COMPARE_SIDE_UNSUPPORTED_LAYER");
       if (compareChange?.mode === "countries" && !isCountriesCompare(compareStore.getSnapshot()) && !patch?.right?.country) throw new Error("COMPARE_NOT_ACTIVE");
+      // A slider with a statistics layer on each side needs two statistics layers on at once: the default
+      // "single" display mode would switch the first one off, so switch to "overlap" (same as the panel option).
+      if (compareChange?.mode === "slider" && [...(compareChange.left ?? []), ...(compareChange.right ?? [])].filter(isStatisticsChoropleth).length >= 2 && statisticsDisplayModeStore.getSnapshot().mode !== "overlap") {
+        statisticsDisplayModeStore.setMode("overlap", layerVisibilityStore.getAll());
+      }
       // Only an explicit `pulse_set_layers`-style command (this render's own patch carrying
       // `layers`) may pop the Layers rail open. Presenting analysis results (patch.results,
       // patch.framing/camera) or a resync/report replay (no patch at all) must never surface it.
