@@ -1,6 +1,6 @@
 # Status
 
-**最後更新**：2026-11-30 進度文件整理（無發版；develop 領先 master 只有 #1277）。最近一次發版：2026-11-29 v2.50.0（領土格 10 大類與 6 軸雷達、2026 選舉開票結果）。
+**最後更新**：2026-11-30 大掃除後續（無發版；develop 領先 master：#1277、#1284 選舉公開、#1285 Day 12 文章、#1286／#1287 檢查腳本、#1288 微型感測器、文件 PR）。最近一次發版：2026-11-29 v2.50.0（領土格 10 大類與 6 軸雷達、2026 選舉開票結果）。
 
 > 本檔只留**最近一次發版**的 checkpoint；發下一版時整段換掉，舊段移到 `docs/archive/<日期>/STATUS-history.md`。最近的歷史：[`docs/archive/2026-11-30/STATUS-history.md`](../../docs/archive/2026-11-30/STATUS-history.md)（11-17～11-29，v2.38.0～v2.49.0）、[`docs/archive/2026-11-08/STATUS-history.md`](../../docs/archive/2026-11-08/STATUS-history.md)（10-28～11-16，含 v2.37.1）、[`docs/archive/2026-10-27/STATUS-history.md`](../../docs/archive/2026-10-27/STATUS-history.md)。
 > 現況入口是 [`docs/PROJECTS.md`](../../docs/PROJECTS.md)；單一任務看 [`BACKLOG.md`](./BACKLOG.md) 對應主題群。
@@ -18,8 +18,9 @@
 | 項目 | 現況 |
 |---|---|
 | 正式站 | `pulse-facts prod`（2026-11-30 00:16）：正式站 `main-*.js` 為 2.50.0，與 origin/master 一致。 |
-| develop 領先 master | #1277 選舉活動改讀站主私人檔（11-29 合 develop `dbd93e8c`，`pulse-facts sha` 確認不在 master、無 tag）＋文件 #1278、#1280。下一次發版後緊接 OWD-4 收尾：重建 pulse-host coral-private → 站主目視 → 才撤 RPC（PROJECTS「有期限的事」）。 |
-| 收集器 | 11-27 起台電 3 支、水利署 5 支連續失敗（COL-PWR-WRA-1）；微型感測器觀測時間停在 09-01（COL-MICRO-1）；來源：VM 巡檢 11-29 與週巡檢 2026-W49。 |
+| develop 領先 master | #1277＋#1284（選舉活動改公開；mig 572 已套、公開檔已上 S3／R2，不需重建 coral-private）＋#1285（Day 12 文章）＋#1286／#1287（README 數字檢查、週巡檢讀國家包）＋#1288（「微型感測器」改名、停更提示、台灣時間）＋文件 PR。發版後：非站主身分驗選舉 1,542 點再撤舊 RPC（OWD-4）；目視微型感測器停更提示。 |
+| 收集器 | 台電 3 支、水利署 5 支因 pulse-host IP 被擋，11-30 搬到 HiCloud VM（data-collectors #235／#236；pulse-host 8 個開關關閉），12-01 驗證（COL-PWR-WRA-1）。微型感測器：上游 LASS 09-01 起停更、無法回補；#238 守門部署 059308f、#239 臺中收集器部署 1848907（約 1,155 點）、mig 573 已套（RPC 只回 1 小時內觀測，10.9 ms）、S3 規則已加；12-07 起每週確認 LASS（COL-MICRO-1）。 |
 | 其他 | 國道車速手動抓取停在 11-26（FWY-2）；全球事件月檔排程有在跑（11 月檔更新於台北 11-29 04:30）。 |
 
+- 大掃除後續追蹤表：`.gis-agent-system/projects/2026-11-30-overnight-cleanup/FOLLOWUP.md`；未做的流程提案併在 BACKLOG FLOW-1。
 - 接手：從 origin/develop 開分支；進度文件用 `git show origin/develop:<path>` 讀。
