@@ -2726,6 +2726,7 @@ export type GeneratedStaticKey =
   | "legend.urban.canopyResolutionUnknown"
   | "legend.urban.canopyTitle"
   | "legend.urban.cappedTiles"
+  | "legend.urban.coverageNote"
   | "legend.urban.coveragePartial"
   | "legend.urban.coverageSource"
   | "legend.urban.diffAppeared"
