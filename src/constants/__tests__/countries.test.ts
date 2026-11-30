@@ -352,7 +352,7 @@ describe("countries", () => {
 
   // 挪威第 0 波（2026-12-01）：本土歸挪威；瑞典、芬蘭、俄羅斯邊境與 Svalbard、Jan Mayen 不在 NO
   it.each([
-    ["Oslo", 10.75, 59.91], ["Bergen", 5.32, 60.39], ["Stavanger", 5.73, 58.97], ["Kristiansand", 7.99, 58.15],
+    ["Oslo", 10.75, 59.91], ["Bergen", 5.32, 60.39], ["Stavanger", 5.73, 58.97], ["Kristiansand", 7.99, 58.15], ["Mandal", 7.46, 58.03], ["Lindesnes", 7.047, 57.983],
     ["Trondheim", 10.4, 63.43], ["Bodø", 14.4, 67.28], ["Narvik", 17.43, 68.44], ["Tromsø", 18.96, 69.65],
     ["Hammerfest", 23.68, 70.66], ["Karasjok", 25.5, 69.47], ["Kirkenes", 30.05, 69.73], ["Vardø", 31.11, 70.37], ["Halden", 11.39, 59.12],
   ] as const)("%s 屬於挪威", (_name, lng, lat) => {
@@ -360,7 +360,7 @@ describe("countries", () => {
   });
   it.each([
     ["Stockholm", 18.07, 59.33], ["Karlstad", 13.5, 59.38], ["Strömstad", 11.17, 58.94], ["Östersund", 14.64, 63.18], ["Kiruna", 20.22, 67.86],
-    ["Kilpisjärvi（芬蘭）", 20.8, 69.05], ["Utsjoki（芬蘭）", 27.03, 69.9], ["Nikel（俄羅斯）", 30.22, 69.41], ["Longyearbyen（Svalbard）", 15.63, 78.22],
+    ["Kilpisjärvi（芬蘭）", 20.8, 69.05], ["Utsjoki（芬蘭）", 27.03, 69.9], ["Nikel（俄羅斯）", 30.22, 69.41], ["Longyearbyen（Svalbard）", 15.63, 78.22], ["Hirtshals（丹麥）", 9.96, 57.59], ["Skagen（丹麥）", 10.59, 57.72],
   ] as const)("%s 不屬於挪威", (_name, lng, lat) => {
     expect(countryForPoint(lng, lat)).not.toBe("NO");
   });
