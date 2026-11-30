@@ -1,4 +1,5 @@
 import type { PackLayerKey, PackPopupType } from "../countries/packKeys";
+import type { UstAreaKey, UstDataKey } from '../data/ustDataKeys';
 import type { JpLayerKey } from "../countries/jp/keys";
 import type { IdLayerKey } from "../countries/id/keys";
 import type { VnLayerKey } from "../countries/vn/keys";
@@ -485,6 +486,7 @@ export type ExpandableLayerKey =
   | CnDataKey | CnRasterKey
   | CaWaveKey
   // 國家包的圖層（是否可展開由 manifest 的 expandable 決定）
+  | UstAreaKey | UstDataKey
   | PackLayerKey;
 
 /** 渲染模式：3D（Three.js 含高度）或 2D（Mapbox 原生平面） */
@@ -1084,6 +1086,7 @@ export interface FeatureInfo {
     // 與 Agent 協作：暫時分析結果（MainMapConnection 點擊 → 停靠面板；非 manifest 圖層）
     | "analysisResult"
     // 搬進國家包的 popup 類型（各國 popupTypes.ts，codemod 產生）
+    | UstAreaKey | UstDataKey
     | PackPopupType;
   properties: Record<string, unknown>;
   /** 點擊位置 (lng, lat)，給「選中光暈」用 */
@@ -1092,7 +1095,7 @@ export interface FeatureInfo {
 
 // ── 圖層控制 ──
 
-export interface LayerVisibility extends Record<KrDataKey | IeDataKey | PhDataKey | PhRasterKey | VnDataKey | VnRasterKey | ThDataKey | ThRasterKey | IdDataKey | IdRasterKey | CnDataKey | CnRasterKey | CaWaveKey | ComparisonStatisticsLayerKey | LaborStatisticsLayerKey | EnvironmentStatisticsLayerKey | DemographicsStatisticsLayerKey | AddictionStatisticsLayerKey | LandslideStatisticsLayerKey | AtlasStatisticsLayerKey | GbLayerKey | IeLayerKey | KrLayerKey | CaLayerKey | ThLayerKey | PhLayerKey | VnLayerKey | IdLayerKey | JpLayerKey, boolean> {
+export interface LayerVisibility extends Record<UstAreaKey | UstDataKey | KrDataKey | IeDataKey | PhDataKey | PhRasterKey | VnDataKey | VnRasterKey | ThDataKey | ThRasterKey | IdDataKey | IdRasterKey | CnDataKey | CnRasterKey | CaWaveKey | ComparisonStatisticsLayerKey | LaborStatisticsLayerKey | EnvironmentStatisticsLayerKey | DemographicsStatisticsLayerKey | AddictionStatisticsLayerKey | LandslideStatisticsLayerKey | AtlasStatisticsLayerKey | GbLayerKey | IeLayerKey | KrLayerKey | CaLayerKey | ThLayerKey | PhLayerKey | VnLayerKey | IdLayerKey | JpLayerKey, boolean> {
   statsWasteRecyclingRate: boolean;
   statsEducationCountyInstitutionCount: boolean;
   statsEducationCountyTeacherCount: boolean;

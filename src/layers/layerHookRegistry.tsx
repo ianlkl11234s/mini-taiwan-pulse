@@ -59,6 +59,7 @@ import {
 } from "./hosts/hazardHosts";
 import { BridgeResilienceHost, BssBridgeHost } from "./hosts/bridgeHosts";
 import { BusCrowdingSimHost } from "./hosts/busCrowdingSimHost";
+import { GuAdminHost, GuPopulationHost, PrAdminHost, PrPopulationHost, UST_DATA_HOSTS } from "./hosts/ustHosts";
 import { TransitReachGridHost, TransitReachPlaybackHost } from "./hosts/transitReachHosts";
 import { HistoricalMapSinicaHost } from "./hosts/historicalMapHosts";
 import { CountyMigrationFlowsHost } from "./hosts/countyMigrationHosts";
@@ -260,6 +261,12 @@ export const LAYER_HOOK_REGISTRY: readonly LayerHookEntry[] = slottedList<LayerH
   countrySlot("IE", 1), // 愛爾蘭國家包（src/countries/ie/）
   countrySlot("PH", 1), // 菲律賓國家包（src/countries/ph/）
   countrySlot("ID", 1), // 印尼國家包（src/countries/id/）
+  // 美國屬地（2026-11-25 波多黎各、關島第 0–1 波）：行政邊界、人口、規格驅動 8×2 層
+  { id: "usePrAdminLayers", keys: ["prAdminBoundaries"], Host: PrAdminHost },
+  { id: "usePrPopulationLayers", keys: ["prPopulation"], Host: PrPopulationHost },
+  { id: "useGuAdminLayers", keys: ["guAdminBoundaries"], Host: GuAdminHost },
+  { id: "useGuPopulationLayers", keys: ["guPopulation"], Host: GuPopulationHost },
+  ...Object.entries(UST_DATA_HOSTS).map(([key, Host]) => ({ id: `use${key[0]!.toUpperCase()}${key.slice(1)}Layer`, keys: [key as keyof typeof UST_DATA_HOSTS], Host })),
   countrySlot("TH", 1), // 泰國國家包（src/countries/th/）
   countrySlot("VN", 1), // 越南國家包（src/countries/vn/）
   countrySlot("PH", 2), // 菲律賓國家包（src/countries/ph/）
