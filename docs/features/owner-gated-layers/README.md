@@ -21,7 +21,7 @@
 - 釘死清單測試 `src/data/__tests__/ownerOnlyRegistry.test.ts`：manifest 標記與 `GATED_LAYERS` 都必須等於表內的 key（2026-11-06 古地圖改公開，59→58；之後陸續加入，完整清單以該測試為準）；
   少一個標記（＝私人圖層對外開放）或多一個都會紅。新增站主限定圖層時三處一起改：manifest topics、該測試、gis-platform `public.gated_layers`。
   **改回公開**同樣三處反向：拿掉 `OWNER_ONLY`、測試移除 key、gated_layers 刪列（只改前端的話，`get_layer_gates()` 回來的 full 列仍會把非站主鎖住）；hook 若 `registerOwnerGateReset` 一併拿掉。前例：古地圖（見下表）。
-- DB `public.gated_layers`：mig 276（34 列）＋494（electionEvents2026）＋499（gbPollutionInventoryEngland）＋512（ieCoillteRecreation、ieCoillteForestRoads，愛爾蘭 Coillte 條款不得轉供；2026-11-08 已套用＋匯入）＋**500**（補前端獨有的 22 個 key 與 allenCoralAtlas，共 23 列，`rpc_name` NULL、`required_tier='owner'`、`lock_type='full'`）。
+- DB `public.gated_layers`：mig 276（34 列）＋494（electionEvents2026；**2026-11-30 改公開**，mig 572 刪列，套用前正式站仍對非站主上鎖）＋499（gbPollutionInventoryEngland）＋512（ieCoillteRecreation、ieCoillteForestRoads，愛爾蘭 Coillte 條款不得轉供；2026-11-08 已套用＋匯入）＋**500**（補前端獨有的 22 個 key 與 allenCoralAtlas，共 23 列，`rpc_name` NULL、`required_tier='owner'`、`lock_type='full'`）。
   另 **555**（2026-11-16）：`fire119Live`（`get_fire119_live`）、`pbsRoadEventsLive`（`get_pbs_road_events_live`）兩列，即時 119 案件與警廣即時路況；前端 hook 每分鐘重抓、撤權時 `registerOwnerGateReset` 清快取並移除 source。
   DB 另有 `info_medical_ltc`（member tier，mig 281）不屬站主限定，不在前端名單。
 - 舊的 manifest 第三套名單（`OWNER_ONLY` 標記執行時沒人讀）與 `OWNER_ONLY_THEME_TITLES` 已併入／移除。
@@ -34,6 +34,7 @@
 |---|---|---|
 | 圖層面板列（含 jpWater、土壤液化、BSS、allenCoralAtlas 等私人 Range API 層） | 鎖頭 | 鎖頭（不變） |
 | 主題「歷史底圖」（古地圖） | 非站主整個主題隱藏 | **2026-11-06 改為公開**：不在名單、所有人可開、地名提示卡所有人都會出現；DB 列待 gis-platform migration 刪除（mig 500 補進的那一列），刪之前正式站仍依 DB 對非站主上鎖 |
+| 2026 選舉活動（electionEvents2026） | 站主限定（RPC → 2026-11-29 #1277 改 owner-data 私人檔） | **2026-11-30 改為公開**（站主決定）：拿掉 `OWNER_ONLY`、釘死清單移除、hook 拿掉 `registerOwnerGateReset`；資料改讀公開 lock 資產 `geo/election_events_2026_20261128.geojson`（私人檔內容拿掉 `source_count`、`first_seen_at`），owner-data 白名單兩份刪列；DB 列由 gis-platform mig 572 刪除 |
 | 模擬面板（busCrowdingSim、bridgeResilienceTwinCity） | 非站主濾掉 | 列出鎖頭列（`resolveLayerPanel` 不再分站主） |
 | 面板搜尋（圖層、資料來源） | 上鎖層不出結果 | 照常列出並帶鎖頭（`searchLayers(…, { excludeLocked: false })`）；Agent 工具 `catalogTools` 仍用預設 fail-closed |
 | facOffshore／osmPowerPlantsStatic／powerPlants | 無介面 | 不變：沒有 LayerDef，只擋程式化開啟 |
@@ -49,7 +50,7 @@
 
 1. **關層**：已上鎖但仍開著的 key 一律經 `handleBulkSetVisibility(keys, false)` 關掉（popup、展開面板一併清；URL 與場景由 visibility 派生，不會再帶）。
 2. **清快取**：這次「有→無」權限的 key（`newlyLockedKeys`）交給 `runOwnerGateResets`，各模組用 `registerOwnerGateReset(keys, reset)` 註冊：
-   gbEa、選舉活動、畜牧、石化（只清 owner-gated 那份，加油站不動）、`energyLoader` 的 owner-gated `cachedOnce`（電廠 L1–L6、OSM 電網、化石設施、機組出力）與 `useEnergyPoiLayer` 暫存。
+   gbEa、畜牧、石化（只清 owner-gated 那份，加油站不動）、`energyLoader` 的 owner-gated `cachedOnce`（電廠 L1–L6、OSM 電網、化石設施、機組出力）與 `useEnergyPoiLayer` 暫存。
    module cache 都帶 generation：撤權前發出、撤權後才回來的請求不寫回。
 3. **清 Mapbox**：`MapView` 註冊的清除把 registry 中被撤權的 GeoJSON overlay source `setData(空)`；
    source／layer 殼保留（`addAllOverlays` 建立、feed 靠 `getSource` 找它，直接移除會讓重新授權後開層空白或破壞 z-order），layer 由 visible=false 隱藏。
@@ -79,6 +80,8 @@
   - 舊 RPC 12 支待前端發布到 master、站主驗收後撤除（gis-platform PENDING migration）。
 - 越南 WDPCA 保護區（2026-11-17）：`vn-wdpca-raster`＝`vn_wdpca_raster.pmtiles`（PNG raster 圖磚 z5–12，WDPCA 條款禁再散布與可下載地圖，站主 W6-1 選 A＋B）。`VnWdpcaHost` 以 `useOwnerPmtilesSource` 取私人來源後交給 `useVnRasterLayer`（raster＋`private`），沒驗證就不掛 source、不退回公開 `./world/`。
   - 待辦：`upload-owner-data-private.mjs` 上傳、主機重建 coral-private、gis-platform `public.gated_layers` 補 `vnWdpca`（migration 須拍板）。
+- 設施研究 M（2026-11-24，四層）：`study-m-sites`、`study-m-ranges`、`study-m-parcels`、`study-m-past` 四支 GeoJSON（頂層另帶 `meta.legend`），對應圖層 `siteStudyM`、`siteStudyMRanges`、`siteStudyMParcels`、`siteStudyMPast`，四層共用同一份 loader／hook／host／圖例／popup（`src/data/siteStudyMLoader.ts`、`src/hooks/useSiteStudyMLayer.ts`，資料檔對照在 `siteStudyMTypes.ts`）。類別名稱、顏色、筆數與 popup 文字全部讀檔案，程式不寫類別值；換資料只要重新匯出、上傳並更新兩份 assets 常數的 size／sha256，不用改圖例或 popup。
+  - 待辦：`upload-owner-data-private.mjs` 上傳四支、主機重建 coral-private、gis-platform `public.gated_layers` 補四個 key（migration 須拍板；未補前前端仍以靜態名單鎖定）、pulse-data `_display_only.yaml` 登記四個 key。
 
 ### 已知限制
 

@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { GATED_LAYERS } from "../../components/sidebar/layerCatalog";
 import { LAYER_MANIFEST } from "../layerManifest";
+import { loadAllPacks } from "../../countries/packs";
+
+// 全部圖層（含延後載入的國家包，B1 P5a）一起驗
+await loadAllPacks();
 
 // 站主限定名單的唯一來源＝manifest topics "OWNER_ONLY"；GATED_LAYERS 由它派生（layerCatalog.ts）。
 // 這是安全清單：下面釘死完整 key，少一個標記（＝私人圖層對外開放）或多一個都要紅，
@@ -17,7 +21,7 @@ const PINNED = [
   // 電力 · 廠
   "facPrimary", "facPlanned", "facHistorical", "facSecondary", "facOsmSupplement", "powerGenerationUnit", "powerPlantGlow",
   "aviationRestrictedGlow",
-  "busCrowdingSim", "electionEvents2026",
+  "busCrowdingSim",
   // 已從 sidebar 下架但 API 敏感（無 LayerDef、無介面）
   "facOffshore", "osmPowerPlantsStatic", "powerPlants",
   // 日本水資源
@@ -39,6 +43,8 @@ const PINNED = [
   "fire119Live", "pbsRoadEventsLive",
   // 英國列車重播測試圖層（站主 2026-11-23「先做成一個測試 layer」；只有 2026-11-21 一天，owner-data 私人檔；gis-platform gated_layers migration 待套用）
   "gbRailReplay",
+  // 設施研究 M（站主 2026-11-24 決定站主限定；owner-data 私人檔）
+  "siteStudyM", "siteStudyMRanges", "siteStudyMParcels", "siteStudyMPast",
   // 中國第 0–1 波 9 層（使用者 2026-11-10 決定站主限定；私人 owner-data 圖磚）
   "cnAdminBoundaries", "cnPopulation", "cnPopulationGrid", "cnBusStops", "cnTransportHubs", "cnMajorRoads",
   "cnPowerPlants", "cnPowerGrid", "cnPipelines",

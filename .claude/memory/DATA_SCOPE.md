@@ -808,8 +808,8 @@ bus 系 **3 天**（08-05~08-07）。
   驗收線 p95<30 / max<100，可當 gate）
 - `Content-Encoding` **刻意不設**，前端讀 magic byte（`0x1f 0x8b`）判斷解壓
 - ✅ `public/embed-rail/` 已由 `.gitignore:141` 涵蓋（隨 #118 進 master）→ 純本機產物，不進 git
-- 舊固定檔 `rail_slim.json.gz`（366,717 B）**本機與 S3 都刻意留著**當降級後路 / 回滾前提；
-  移除是 BACKLOG **EM-30**（觀察數日後連同前端 fallback 一起拆）
+- 舊固定檔 `rail_slim.json.gz`（366,717 B）：前端 fallback 已於 EM-30 移除（正式站 `/embed-rail/rail_slim.json.gz` 早已 404）；
+  S3／R2 的 `embed-rail/rail_slim.json.gz` 待發版上線後再刪
 
 ## Business Registry 202608 / Factory 202606（2026-08-19 production staging）
 

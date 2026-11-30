@@ -9,7 +9,21 @@
 import type { L3, PhCat, PhCatGetter, PhField, PhLayerSpec, PhNote } from "./intlLayerShared";
 import type { UstAreaKey, UstDataKey } from "./ustDataKeys";
 import type { LayerSourceInfo } from "./layerSourceInfo";
-import { cat, l3, point, POLY, propGetter, PT, str } from "./idWavesLayers";
+import type { PhPart } from "./intlLayerShared";
+import { PH_CAT_OTHER_ID } from "./intlLayerShared";
+
+// 規格小工具（B1 P5b 後印尼的同名工具搬進 src/countries/id/，中央模組不能 import 國家包，所以這裡自備）
+const l3 = (zh: string, en: string, ja: string): L3 => ({ zh, en, ja });
+const str = (v: unknown) => (v == null ? "" : String(v));
+const propGetter = (prop: string): PhCatGetter => ({ expr: ["to-string", ["coalesce", ["get", prop], ""]], js: (p) => str(p[prop]) });
+const PT = ["==", ["geometry-type"], "Point"] as unknown[];
+const POLY = ["==", ["geometry-type"], "Polygon"] as unknown[];
+const cat = (id: string, values: readonly string[], color: string, zh: string, en: string, ja: string, extra: Partial<PhCat> = {}): PhCat =>
+  ({ id, values, color, label: l3(zh, en, ja), ...extra });
+const point = (id: string, sourceLayer: string, minzoom: number, c: PhCatGetter, extra: Partial<PhPart> = {}): PhPart => ({ id, sourceLayer, geom: "point", minzoom, cat: c, ...extra });
+/** 類別多選選項（zh 標籤；layerParamsSpec 用）。 */
+export const ustCatOptions = (spec: PhLayerSpec<string>): { value: string; label: string }[] =>
+  [...spec.cats.map((c) => ({ value: c.id, label: c.label.zh })), ...(spec.otherLabel ? [{ value: PH_CAT_OTHER_ID, label: spec.otherLabel.zh }] : [])];
 
 export type { L3 } from "./intlLayerShared";
 export { pickL3, phText } from "./intlLayerShared";

@@ -190,6 +190,11 @@ A1 能抓到**動態表**斷更，半動態／靜態資料的過期只能靠 F2 
 7. **README 的「可開關圖層／主題」以 production `THEMES` 為準**，不是 manifest 裡
    `section !== null` 的筆數。manifest 可保留 release-gated 或 DEV-only recipes，這些是可驗證的
    registry entry，但不是正式站 sidebar toggle。總 key數、production toggle 與 orphan 必須分開報。
+8. **讀 manifest 一律經 `scripts/audit/weekly/fullManifest.ts` 的 `loadFullManifest()`**（2026-11-30，AUDIT-1）。
+   B1 P5 把 10 國圖層搬進延後載入的國家包，靜態 `import { LAYER_MANIFEST }` 只有 1,599 key，載入後才是 2,219；
+   漏載會讓 D1 總數偏低、A5 把 `public/world/` 國家包資產（115 檔 2.8 GB）判成孤兒、A3 少驗國家包 URL。
+   helper 在國家包沒全部載入時直接丟錯，不回傳少算的結果。國家包會 import `import.meta.glob`，所以收集器要用
+   `vite-node` 跑，不能用 `tsx`（run_all.sh 的 layers 與 docs 都已是 vite-node）。新增讀 manifest 的收集器照做。
 
 ## 主動更新時機
 
