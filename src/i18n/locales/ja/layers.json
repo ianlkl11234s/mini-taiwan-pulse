@@ -816,7 +816,7 @@
   "layer.urbanHeat": "都市ヒートアイランド",
   "layer.aqiImagery": "大気質カラーマップ",
   "layer.aqiStations": "大気質測定局",
-  "layer.aqiMicroSensors": "LASS マイクロセンサー",
+  "layer.aqiMicroSensors": "マイクロセンサー",
   "layer.officialNoiseMonitoring": "公的騒音測定局",
   "layer.noiseCaptureGrid": "市民参加グリッド",
   "layer.noiseControlZones": "騒音規制区域",
