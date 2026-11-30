@@ -120,7 +120,7 @@ const HYDRO_TYPE: Record<string, L3> = {
 const HYDRO_CATS: readonly PhCat[] = [
   cat("K", ["K", "PK", "P"], BLUE, "水力電廠（含抽蓄）", "Hydropower plant (incl. pumped storage)", "水力発電所（揚水含む）", { parts: ["no-hydropower-plants-circle"] }),
   cat("KS", ["KS"], CYAN, "小型水力（1–10 MW）", "Small hydro (1–10 MW)", "小水力（1–10 MW）", { parts: ["no-hydropower-plants-circle"] }),
-  cat("Mini", ["Mini", "Mikro"], TEAL, "迷你、微型水力（<1 MW）", "Mini / micro hydro (<1 MW)", "ミニ・マイクロ水力（<1 MW）", { parts: ["no-hydropower-plants-circle"] }),
+  cat("Mini", ["Mini", "Mikro"], TEAL, "迷你、微型水力（<1 MW，z6 起）", "Mini / micro hydro (<1 MW, from z6)", "ミニ・マイクロ水力（<1 MW、z6 以上）", { parts: ["no-hydropower-plants-circle"] }),
   cat("reservoir", ["reservoir"], VIOLET, "調節水庫（z5 起）", "Regulated reservoir (from z5)", "調整池（z5 以上）", { parts: ["no-hydropower-reservoirs-fill"] }),
 ];
 const MW_BANDS: PhSizeBands = {
@@ -389,7 +389,7 @@ export const NO_DATA_SPECS: readonly NoLayerSpec[] = [
     key: "noHydropower", file: "no_hydropower.pmtiles", sourceId: "no-hydropower", srcMinzoom: 3, srcMaxzoom: 14, color: "#2d82ff", count: 3_439,
     parts: [
       { id: "no-hydropower-reservoirs-fill", sourceLayer: "reservoirs", geom: "fill", minzoom: 5, cat: constGetter("reservoir"), fillOpacity: 0.6 },
-      point("no-hydropower-plants-circle", "plants", 3, propGetter("plant_type"), { size: MW_BANDS }),
+      point("no-hydropower-plants-circle", "plants", 3, propGetter("plant_type"), { size: MW_BANDS, filter: ["any", ["!", ["in", ["get", "plant_type"], ["literal", ["Mini", "Mikro"]]]], [">=", ["zoom"], 6]] }),
     ],
     cats: HYDRO_CATS, sizeLegend: [MW_BANDS],
     title: { props: ["name"], fallback: l3("水力電廠", "Hydropower plant", "水力発電所") },
@@ -455,7 +455,7 @@ export const NO_DATA_SPECS: readonly NoLayerSpec[] = [
   {
     key: "noPetroleum", file: "no_petroleum.pmtiles", sourceId: "no-petroleum", srcMinzoom: 3, srcMaxzoom: 13, color: "#ffa41b", count: 1_002,
     parts: [
-      { id: "no-petroleum-fields-fill", sourceLayer: "fields", geom: "fill", minzoom: 3, cat: propGetter("hc_type"), fillOpacity: 0.45 },
+      { id: "no-petroleum-fields-fill", sourceLayer: "fields", geom: "fill", minzoom: 3, cat: propGetter("hc_type"), fillOpacity: 0.45, lowZoomHalo: { maxzoom: 7 } },
       { id: "no-petroleum-pipelines-line", sourceLayer: "pipelines", geom: "line", minzoom: 3, cat: propGetter("medium"), filter: ["==", ["get", "phase"], "IN SERVICE"] },
       point("no-petroleum-facilities-circle", "facilities", 5, constGetter("facility"), { small: true }),
     ],
@@ -563,7 +563,7 @@ export const NO_DATA_SPECS: readonly NoLayerSpec[] = [
   },
   {
     key: "noGlaciers", file: "no_glaciers.pmtiles", sourceId: "no-glaciers", srcMinzoom: 4, srcMaxzoom: 13, color: "#00daff", count: 6_743,
-    parts: [{ id: "no-glaciers-fill", sourceLayer: "glaciers", geom: "fill", minzoom: 4, cat: constGetter("glacier"), fillOpacity: 0.75, lowZoomHalo: { maxzoom: 7 } }],
+    parts: [{ id: "no-glaciers-fill", sourceLayer: "glaciers", geom: "fill", minzoom: 4, cat: constGetter("glacier"), fillOpacity: 0.75 }],
     cats: GLACIER_CATS,
     title: { props: ["name"], fallback: l3("冰河", "Glacier", "氷河") },
     fields: [
@@ -630,7 +630,7 @@ export const NO_DATA_SPECS: readonly NoLayerSpec[] = [
   },
   {
     key: "noQuickClay", file: "no_quick_clay.pmtiles", sourceId: "no-quick-clay", srcMinzoom: 6, srcMaxzoom: 14, color: "#d749c7", count: 4_743,
-    parts: [{ id: "no-quick-clay-fill", sourceLayer: "zones", geom: "fill", minzoom: 6, cat: propGetter("hazard_class"), fillOpacity: 0.55, lowZoomHalo: { maxzoom: 9 } }],
+    parts: [{ id: "no-quick-clay-fill", sourceLayer: "zones", geom: "fill", minzoom: 6, cat: propGetter("hazard_class"), fillOpacity: 0.55 }],
     cats: QC_CATS,
     title: { props: ["name"], fallback: l3("快黏土危險區", "Quick-clay hazard zone", "クイッククレイ危険区域") },
     fields: [
