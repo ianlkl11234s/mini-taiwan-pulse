@@ -1971,7 +1971,7 @@ temperatureGrid,溫度網格 Temperature Grid,TW,臺灣圖層,環境氣候 Envir
 urbanHeat,都市熱島 Urban Heat,TW,臺灣圖層,都市分析 Urban Analysis,pmtiles,verified,urban_heat_lst,,,,,,yes,none,,missing,,,warehouse_SKIPPED_DISPLAY_ONLY,,,,地表溫度熱島強度（Landsat 熱紅外暖季合成，raster 切片）
 aqiImagery,空氣品質色階 AQI Raster,TW,臺灣圖層,環境氣候 Environment,custom,verified,air_quality,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,環境部空氣品質內插色階圖（全台面狀 AQI，隨時間軸播放）
 aqiStations,空氣品質測站 AQI Station,TW,臺灣圖層,環境氣候 Environment,custom,verified,air_quality,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,環境部空品測站即時 AQI（點擊看該站六項污染物讀值）
-aqiMicroSensors,LASS 微型感測 Micro Sensor,TW,臺灣圖層,環境氣候 Environment,custom,verified,air_quality,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,LASS 民間微型感測器即時 PM2.5 / 溫度 / 濕度（約 500 點，可聚合）
+aqiMicroSensors,微型感測器 Micro Sensors,TW,臺灣圖層,環境氣候 Environment,custom,verified,air_quality,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,LASS 民間微型感測器即時 PM2.5 / 溫度 / 濕度（約 500 點，可聚合）
 officialNoiseMonitoring,官方噪音測站 Official Monitoring,TW,臺灣圖層,環境氣候 Environment,geojson,verified,official_noise_monitoring,,ds_environment_official_noise_monitoring,POINT,2026-08-27,national,yes,spatial,warehouse+browser,warehouse,unknown,,,,,,官方站點最近可用視窗內的實際回報樣本 LAeq；非完整連續月均值，無已驗 dB 站仍保留
 noiseCaptureGrid,公民格網（NoiseCapture）,TW,臺灣圖層,環境氣候 Environment,pmtiles,verified,noise_capture_grid,,ds_environment_noise_capture_grid,POLYGON,2026-08-27,2 counties,yes,spatial,warehouse,warehouse,unknown,,,,,,NoiseCapture／Noise-Planet rolling-365 公民科學格網；高度稀疏且 provisional，留白不代表安靜或 0 dB
 noiseControlZones,噪音管制區 Control Zones,TW,臺灣圖層,環境氣候 Environment,pmtiles,verified,noise_control_zones,,ds_environment_noise_control_zones,MULTIPOLYGON,2026-08-27,1 counties,yes,spatial,warehouse,warehouse,official,,,,,,臺中 v1 第一至第四類法定噪音管制區；類別不是實測聲音大小

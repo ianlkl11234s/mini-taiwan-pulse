@@ -12,5 +12,7 @@
   "popup.air.meters": "{value} m",
   "popup.air.canopyNote": "Meta / WRI global canopy height tile (the R channel is the height in meters)",
   "popup.air.jpCanopyHeight": "Japan canopy height",
-  "popup.air.jpCanopyNote": "{source} estimate; {coverage}; resolution {resolution}; image dates vary by location"
+  "popup.air.jpCanopyNote": "{source} estimate; {coverage}; resolution {resolution}; image dates vary by location",
+  "popup.air.sourceLass": "LASS AirBox",
+  "popup.air.sourceTaichung": "Taichung City EPB"
 }

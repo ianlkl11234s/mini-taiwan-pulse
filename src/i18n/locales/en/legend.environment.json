@@ -72,7 +72,7 @@
   "legend.environment.humMoist": "70–80% (moist)",
   "legend.environment.humDamp": "80–90% (damp)",
   "legend.environment.humVeryDamp": "≥ 90% (very humid)",
-  "legend.environment.microFoot": "LASS AirBox / Ministry of Environment micro sensors · latest 15-minute snapshot",
+  "legend.environment.microFoot": "LASS AirBox / Taichung City micro sensors · latest reading within the past hour",
   "legend.environment.urbanHeatHeader": "{label} ({unit})",
   "legend.environment.urbanLabel0": "Heat island intensity ΔT",
   "legend.environment.urbanLabel1": "Absolute land surface temperature",
@@ -201,5 +201,7 @@
   "legend.environment.nightLightsDark": "Dark",
   "legend.environment.nightLightsBright": "Bright",
   "legend.environment.nightLightsNote": "VIIRS composites of 2012 / 2016: for viewing only, not measurement, and not hourly lights; Black Marble includes blue land surface. About 500 m at best; looks coarse beyond z8. The amber-to-warm-white colours are an illustrative ramp by brightness; the satellite measures brightness only, not lamp colour, so they do not show actual lamp types.",
-  "legend.environment.nightLightsAttribution": "We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS)."
+  "legend.environment.nightLightsAttribution": "We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS).",
+  "legend.environment.microSourceStopped": "{source}: source stopped updating (latest {date})",
+  "legend.environment.microSourceDelayed": "{source}: source delayed (latest {time})"
 }

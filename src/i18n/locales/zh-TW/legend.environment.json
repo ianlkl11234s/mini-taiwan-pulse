@@ -72,7 +72,7 @@
   "legend.environment.humMoist": "70–80%（濕潤）",
   "legend.environment.humDamp": "80–90%（潮濕）",
   "legend.environment.humVeryDamp": "≥ 90%（極濕）",
-  "legend.environment.microFoot": "LASS AirBox / 環境部微感測 · 最新 15 分鐘快照",
+  "legend.environment.microFoot": "LASS AirBox / 臺中市微型感測 · 最近 1 小時內的最新讀值",
   "legend.environment.urbanHeatHeader": "{label}（{unit}）",
   "legend.environment.urbanLabel0": "熱島強度 ΔT",
   "legend.environment.urbanLabel1": "絕對地表溫度",
@@ -201,5 +201,7 @@
   "legend.environment.nightLightsDark": "暗",
   "legend.environment.nightLightsBright": "亮",
   "legend.environment.nightLightsNote": "VIIRS 衛星 2012／2016 年合成影像：只能看、不能量化，也不是逐時開燈；Black Marble 含藍色地表。最細約 500 m，放大到 z8 以上會變粗。琥珀到暖白是依亮度上的示意色，衛星只量亮度、看不出燈的顏色，不代表各地實際燈種。",
-  "legend.environment.nightLightsAttribution": "We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS)."
+  "legend.environment.nightLightsAttribution": "We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS).",
+  "legend.environment.microSourceStopped": "{source} 來源停更（最新 {date}）",
+  "legend.environment.microSourceDelayed": "{source} 來源延遲（最新 {time}）"
 }
