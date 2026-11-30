@@ -29,7 +29,7 @@ done
 COLLECTORS=(
   "supabase|bash|scripts/audit/weekly/collect_supabase.sh|1"
   "upstream|bash|scripts/audit/weekly/probe_upstream.sh|1"
-  "layers|tsx|scripts/audit/weekly/probe_layers.ts|1"
+  "layers|vite-node|scripts/audit/weekly/probe_layers.ts|1"
   "production|bash|scripts/audit/weekly/probe_production.sh|1"
   "runtime|tsx|scripts/audit/weekly/probe_runtime.ts|1"
   "storage|bash|scripts/audit/weekly/collect_storage.sh|1"
@@ -53,7 +53,7 @@ for entry in "${COLLECTORS[@]}"; do
 
   echo ">>  $name ..."
   t0=$(date +%s)
-  # check_docs 會 import THEMES → localeStore 的 import.meta.glob，tsx 不支援，改用 vite-node
+  # check_docs／probe_layers 會 import THEMES／國家包 → localeStore 的 import.meta.glob，tsx 不支援，改用 vite-node
   case "$runner" in
     tsx) npx tsx "$script" ;;
     vite-node) NODE_ENV=production npx vite-node "$script" ;;
