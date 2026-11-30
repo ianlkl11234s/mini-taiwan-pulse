@@ -12,7 +12,7 @@ import { ID_DATA_KEYS } from "../countries/id/keys";
 import { CN_DATA_KEYS } from "../countries/cn/keys";
 import { UST_AREA_KEYS, UST_DATA_KEYS } from "../data/ustDataKeys";
 import { US_DATA_KEYS } from "../data/usDataKeys";
-import { NO_DATA_KEYS } from "../data/noDataKeys";
+import { NO_DATA_KEYS } from "../countries/no/keys";
 import { CA_WAVE_KEYS } from "../countries/ca/keys";
 import { G53_SELF_FOOTER_KEYS } from "../data/atlasLayerTypes";
 import { useEffect, useRef, type CSSProperties } from "react";

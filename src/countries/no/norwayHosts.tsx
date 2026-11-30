@@ -1,10 +1,10 @@
 // 挪威 Layer Host（2026-12-01 第 0、1、3–7 波）。比照 hosts/unitedStatesHosts.tsx：一個 key 一個 Host，全部重用 usePhDataLayer。
 
 import { usePhDataLayer } from "../../hooks/intlPhSpecLayers";
-import { NO_SPEC_BY_KEY } from "../../data/noDataLayers";
-import type { NoDataKey } from "../../data/noDataKeys";
-import { bumpHostRender, type LayerHostComponent } from "../layerHostDeps";
-import { useKeyOverlayParams } from "../layerParamsAccess";
+import { NO_SPEC_BY_KEY } from "./noDataLayers";
+import type { NoDataKey } from "./keys";
+import { bumpHostRender, type LayerHostComponent } from "../../layers/layerHostDeps";
+import { useKeyOverlayParams } from "../../layers/layerParamsAccess";
 
 /** 規格驅動層（規格見 data/noDataLayers.ts），預設透明度取 spec.opacity。 */
 function makeNoDataHost(key: NoDataKey): LayerHostComponent {

@@ -1,9 +1,9 @@
 // 挪威圖層 popup（2026-12-01 第 0、1、3–7 波）。規格 SSOT 在 data/noDataLayers.ts；25 層全部重用 makePhPanel。
 // 來源與授權由 panel 自掛 SourceFooter（FOOTER_SELF_MANAGED）。空值列由 Row 自動隱藏，不寫 0。
 import type { FC } from "react";
-import { makePhPanel } from "./intlSpecPanel";
-import { NO_DATA_SPECS } from "../../data/noDataLayers";
-import type { NoDataKey } from "../../data/noDataKeys";
+import { makePhPanel } from "../../components/featureInfo/intlSpecPanel";
+import { NO_DATA_SPECS } from "./noDataLayers";
+import type { NoDataKey } from "./keys";
 
 type P = { props: Record<string, unknown> };
 

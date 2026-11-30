@@ -175,6 +175,18 @@ export const COUNTRY_PACK_CONFIG: Record<string, CountryPackConfig> = {
     rename: { "src/data/idDataKeys.ts": "keys.ts" },
     keyType: "IdLayerKey",
   },
+  NO: {
+    dir: "no",
+    nameZh: "挪威",
+    dedicated: [
+      /^src\/data\/no[A-Z][A-Za-z0-9]*\.ts$/,
+      /^src\/components\/legend\/no[A-Z][A-Za-z]*\.tsx$/,
+      /^src\/components\/featureInfo\/no[A-Z][A-Za-z]*\.tsx$/,
+      /^src\/layers\/hosts\/norwayHosts\.tsx$/,
+    ],
+    rename: { "src/data/noDataKeys.ts": "keys.ts" },
+    keyType: "NoDataKey",
+  },
   JP: {
     dir: "jp",
     nameZh: "日本",

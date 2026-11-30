@@ -4,13 +4,13 @@
  * 資料、處理、授權原句見 taipei-gis-analytics `docs/topic-research/norway_opendata/waves/PLAN.md` 與各 `_manifest.json`。
  * 類別色取共用類別色盤 C-5（`MAP_CATEGORICAL`），中性灰＝其他、未知。
  */
-import { PH_CAT_OTHER_ID } from "./intlLayerShared";
-import type { L3, PhCat, PhCatGetter, PhField, PhLayerSpec, PhNote, PhPart, PhSizeBands } from "./intlLayerShared";
-import type { NoDataKey } from "./noDataKeys";
-import type { LayerSourceInfo } from "./layerSourceInfo";
+import { PH_CAT_OTHER_ID } from "../../data/intlLayerShared";
+import type { L3, PhCat, PhCatGetter, PhField, PhLayerSpec, PhNote, PhPart, PhSizeBands } from "../../data/intlLayerShared";
+import type { NoDataKey } from "./keys";
+import type { LayerSourceInfo } from "../../data/layerSourceInfo";
 
-export type { L3 } from "./intlLayerShared";
-export { pickL3, phText } from "./intlLayerShared";
+export type { L3 } from "../../data/intlLayerShared";
+export { pickL3, phText } from "../../data/intlLayerShared";
 
 export interface NoLayerSpec extends PhLayerSpec<NoDataKey> {
   /** 類別多選的預設選取（類別 id）；省略＝全選 */

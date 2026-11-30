@@ -1,6 +1,6 @@
+import type { NoDataKey } from "../countries/no/keys";
 import type { PackLayerKey, PackPopupType } from "../countries/packKeys";
 import type { UsDataKey } from '../data/usDataKeys';
-import type { NoDataKey } from '../data/noDataKeys';
 import type { UstAreaKey, UstDataKey } from '../data/ustDataKeys';
 import type { JpLayerKey } from "../countries/jp/keys";
 import type { IdLayerKey } from "../countries/id/keys";
@@ -490,7 +490,6 @@ export type ExpandableLayerKey =
   // 國家包的圖層（是否可展開由 manifest 的 expandable 決定）
   | UstAreaKey | UstDataKey
   | "usAdminBoundaries" | "usPopulation" | UsDataKey
-  | NoDataKey
   | PackLayerKey;
 
 /** 渲染模式：3D（Three.js 含高度）或 2D（Mapbox 原生平面） */
@@ -1092,7 +1091,6 @@ export interface FeatureInfo {
     // 搬進國家包的 popup 類型（各國 popupTypes.ts，codemod 產生）
     | UstAreaKey | UstDataKey
     | "usAdminBoundaries" | "usPopulation" | UsDataKey
-    | NoDataKey
     | PackPopupType;
   properties: Record<string, unknown>;
   /** 點擊位置 (lng, lat)，給「選中光暈」用 */

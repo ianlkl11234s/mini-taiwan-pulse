@@ -61,7 +61,6 @@ import { BridgeResilienceHost, BssBridgeHost } from "./hosts/bridgeHosts";
 import { BusCrowdingSimHost } from "./hosts/busCrowdingSimHost";
 import { GuAdminHost, GuPopulationHost, PrAdminHost, PrPopulationHost, UST_DATA_HOSTS } from "./hosts/ustHosts";
 import { UsAdminHost, UsPopulationHost, UsStationsHost, UsRailLinesHost, UsHighwaysHost, UsTransportHubsHost, UsPowerPlantsHost, UsPowerGridHost, UsRenewablesHost, UsOilGasHost, UsStateWellsHost, UsFuelStationsHost } from "./hosts/unitedStatesHosts";
-import { NoAdminBoundariesHost, NoPopulationHost, NoMajorRoadsHost, NoRailwaysHost, NoTransitStopsHost, NoAirportsHost, NoHydropowerHost, NoPowerGridHost, NoWindPowerHost, NoPetroleumHost, NoFuelChargingHost, NoSchoolsHost, NoHealthFacilitiesHost, NoProtectedAreasHost, NoGlaciersHost, NoLandslideEventsHost, NoMountainHutsHost, NoContaminatedSitesHost, NoQuickClayHost, NoHydroStationsHost, NoDamsHost, NoWastewaterPlantsHost, NoAquacultureHost, NoKindergartensHost, NoSheltersHost } from "./hosts/norwayHosts";
 import { TransitReachGridHost, TransitReachPlaybackHost } from "./hosts/transitReachHosts";
 import { HistoricalMapSinicaHost } from "./hosts/historicalMapHosts";
 import { CountyMigrationFlowsHost } from "./hosts/countyMigrationHosts";
@@ -276,32 +275,7 @@ export const LAYER_HOOK_REGISTRY: readonly LayerHookEntry[] = slottedList<LayerH
   { id: "useUsOilGasLayer", keys: ["usOilGas"], Host: UsOilGasHost },
   { id: "useUsStateWellsLayer", keys: ["usStateWells"], Host: UsStateWellsHost },
   { id: "useUsFuelStationsLayer", keys: ["usFuelStations"], Host: UsFuelStationsHost },
-  // 挪威（2026-12-01 第 0、1、3–7 波，25 層規格驅動）
-  { id: "useNoAdminBoundariesLayer", keys: ["noAdminBoundaries"], Host: NoAdminBoundariesHost },
-  { id: "useNoPopulationLayer", keys: ["noPopulation"], Host: NoPopulationHost },
-  { id: "useNoMajorRoadsLayer", keys: ["noMajorRoads"], Host: NoMajorRoadsHost },
-  { id: "useNoRailwaysLayer", keys: ["noRailways"], Host: NoRailwaysHost },
-  { id: "useNoTransitStopsLayer", keys: ["noTransitStops"], Host: NoTransitStopsHost },
-  { id: "useNoAirportsLayer", keys: ["noAirports"], Host: NoAirportsHost },
-  { id: "useNoHydropowerLayer", keys: ["noHydropower"], Host: NoHydropowerHost },
-  { id: "useNoPowerGridLayer", keys: ["noPowerGrid"], Host: NoPowerGridHost },
-  { id: "useNoWindPowerLayer", keys: ["noWindPower"], Host: NoWindPowerHost },
-  { id: "useNoPetroleumLayer", keys: ["noPetroleum"], Host: NoPetroleumHost },
-  { id: "useNoFuelChargingLayer", keys: ["noFuelCharging"], Host: NoFuelChargingHost },
-  { id: "useNoSchoolsLayer", keys: ["noSchools"], Host: NoSchoolsHost },
-  { id: "useNoHealthFacilitiesLayer", keys: ["noHealthFacilities"], Host: NoHealthFacilitiesHost },
-  { id: "useNoProtectedAreasLayer", keys: ["noProtectedAreas"], Host: NoProtectedAreasHost },
-  { id: "useNoGlaciersLayer", keys: ["noGlaciers"], Host: NoGlaciersHost },
-  { id: "useNoLandslideEventsLayer", keys: ["noLandslideEvents"], Host: NoLandslideEventsHost },
-  { id: "useNoMountainHutsLayer", keys: ["noMountainHuts"], Host: NoMountainHutsHost },
-  { id: "useNoContaminatedSitesLayer", keys: ["noContaminatedSites"], Host: NoContaminatedSitesHost },
-  { id: "useNoQuickClayLayer", keys: ["noQuickClay"], Host: NoQuickClayHost },
-  { id: "useNoHydroStationsLayer", keys: ["noHydroStations"], Host: NoHydroStationsHost },
-  { id: "useNoDamsLayer", keys: ["noDams"], Host: NoDamsHost },
-  { id: "useNoWastewaterPlantsLayer", keys: ["noWastewaterPlants"], Host: NoWastewaterPlantsHost },
-  { id: "useNoAquacultureLayer", keys: ["noAquaculture"], Host: NoAquacultureHost },
-  { id: "useNoKindergartensLayer", keys: ["noKindergartens"], Host: NoKindergartensHost },
-  { id: "useNoSheltersLayer", keys: ["noShelters"], Host: NoSheltersHost },
+  countrySlot("NO", 1), // 挪威國家包（src/countries/no/）
   // 美國屬地（2026-11-25 波多黎各、關島第 0–1 波）：行政邊界、人口、規格驅動 8×2 層
   { id: "usePrAdminLayers", keys: ["prAdminBoundaries"], Host: PrAdminHost },
   { id: "usePrPopulationLayers", keys: ["prPopulation"], Host: PrPopulationHost },

@@ -1,6 +1,5 @@
 import { extensibleRecord, onRecordExtended, setRecordOrder } from "../countries/slots";
 import { US_ADMIN_LEVELS, US_DATA_SPECS, US_POP_LEVELS } from "./usDataLayers";
-import { NO_DATA_SPECS, noCatOptions } from "./noDataLayers";
 import { UST_ADMIN_DEFAULT, UST_ADMIN_LEVELS, UST_DATA_SPECS, UST_POP_LEVELS, ustCatOptions } from "./ustDataLayers";
 import { layerIndexRow } from "./layerIndex";
 import type { PackLayerKey } from "../countries/packKeys";
@@ -1206,17 +1205,6 @@ const STATIC_LAYER_PARAMS_SPEC = {
     },
     opacitySlider("usPopulationOpacity", 0.7),
   ],
-  // 挪威 25 層（2026-12-01）：全部規格驅動，同美國：類別多選＋（≥1 萬點）熱區顏色＋透明度＋（有點）大小
-  ...Object.fromEntries(NO_DATA_SPECS.map((spec) => {
-    const hasPoint = spec.parts.some((p) => p.geom === "point");
-    const pointOnly = spec.parts.every((p) => p.geom === "point");
-    return [spec.key, [
-      categoryMultiSelect(spec.key, noCatOptions(spec), spec.defaultCats ? serializeMultiSelectValues([...spec.defaultCats]) : undefined),
-      ...(spec.heat ? [heatmapPalette(spec.key)] : []),
-      opacitySlider(`${spec.key}Opacity`, spec.opacity ?? (pointOnly ? densePointOpacity(spec.count) : 0.85)),
-      ...(hasPoint ? [scaleSlider(`${spec.key}Scale`, 1)] : []),
-    ]];
-  })),
   // 美國規格驅動 9 層：類別多選（順序＝規格 cats＋「其他」＝bitmask；defaultCats 者預設部分勾選）；≥1 萬點加熱區顏色
   ...Object.fromEntries(US_DATA_SPECS.map((spec) => {
     const hasPoint = spec.parts.some((p) => p.geom === "point");

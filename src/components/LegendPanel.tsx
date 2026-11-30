@@ -1,7 +1,5 @@
 import { countrySlot, slottedList } from "../countries/slots";
 import { US_DATA_KEYS } from "../data/usDataKeys";
-import { NO_DATA_KEYS } from "../data/noDataKeys";
-import { NoDataLegend } from "./legend/noLegends";
 import { UsAdminBoundariesLegend, UsDataLegend, UsPopulationLegend } from "./legend/usLegends";
 import { UST_DATA_KEYS } from "../data/ustDataKeys";
 import { UstAdminBoundariesLegend, UstDataLegend, UstPopulationLegend } from "./legend/ustLegends";
@@ -321,8 +319,7 @@ export const LEGEND_REGISTRY: LegendEntry[] = slottedList<LegendEntry>("legends"
   { id: "usAdminBoundaries", render: () => <UsAdminBoundariesLegend /> },
   { id: "usPopulation", render: () => <UsPopulationLegend /> },
   ...US_DATA_KEYS.map((key) => ({ id: key, render: () => <UsDataLegend layerKey={key} /> })),
-  // 挪威（2026-12-01 第 0、1、3–7 波，25 層規格驅動）
-  ...NO_DATA_KEYS.map((key) => ({ id: key, render: () => <NoDataLegend layerKey={key} /> })),
+  countrySlot("NO", 1), // 挪威國家包（src/countries/no/）
   // 美國屬地（2026-11-25 波多黎各、關島第 0–1 波）
   { id: "prAdminBoundaries", render: () => <UstAdminBoundariesLegend cc="pr" /> },
   { id: "prPopulation", render: () => <UstPopulationLegend cc="pr" /> },
