@@ -1,12 +1,13 @@
-import { fetchOwnerJson } from "../lib/ownerData";
+import { withLoading } from "../lib/loadingRegistry";
 import { electionCampKey, electionEventSpan } from "./electionEventsTypes";
 
 /**
- * 2026 選舉活動 owner-only 載入器（見 docs/features/owner-gated-layers）。
+ * 2026 選舉活動載入器（公開，2026-11-30 站主決定開放）。
  *
- * 2026-11-29 起讀 owner-data 私人檔 election-events-2026（投票日後最終版，原 RPC get_election_events_2026() 的輸出）：
+ * 讀公開靜態檔 ELECTION_EVENTS_URL（投票日後最終版，截至 2026-11-28；lock 資產，R2 site/ 供應）：
  *   { type: "FeatureCollection", meta: { total, mapped, loaded_at }, features: [Point…] }
- * 非 owner 前端 toggle 已擋（不會呼叫本檔）；401／403 由 hook 的 isAccessDenied 靜默。
+ * 形狀同原 RPC get_election_events_2026() 的輸出，但公開檔拿掉前端用不到的 source_count 與內部收錄時間 first_seen_at。
+ * 資料不會再變（每日更新已於投票日後結束），所以不走 Supabase（ADR-0026）。
  *
  * properties 原樣保留（含 location_precision、point_role、settlement_name（mig 515，只有聚落代表點有值、其餘 null））。
  * 載入時衍生三個屬性給 paint／filter 用：
@@ -56,8 +57,18 @@ export function normalizeElectionEvents(raw: unknown): ElectionEventsData {
   };
 }
 
+/** 公開靜態檔（deploy/public-assets.lock.json 登記；換資料要換檔名，不覆寫） */
+export const ELECTION_EVENTS_URL = "./geo/election_events_2026_20261128.geojson";
+
 export async function fetchElectionEvents(): Promise<ElectionEventsData> {
-  const raw = await fetchOwnerJson<unknown>("election-events-2026", "election:events2026", "2026 選舉活動");
+  const raw = await withLoading(
+    "election:events2026",
+    "2026 選舉活動",
+    fetch(ELECTION_EVENTS_URL).then((res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json() as Promise<unknown>;
+    }),
+  );
   return normalizeElectionEvents(raw);
 }
 
