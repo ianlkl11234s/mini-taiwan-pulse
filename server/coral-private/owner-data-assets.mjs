@@ -115,6 +115,4 @@ export const OWNER_DATA_ASSETS = Object.freeze({
   "study-m-ranges": Object.freeze({ filename: "study_m_ranges.geojson", size: 405911, sha256: "c37f90dca928284fe4dd1208cf0478482a0c6464f85a0bd89c98cd85b810410b" }),
   "study-m-parcels": Object.freeze({ filename: "study_m_parcels.geojson", size: 985416, sha256: "b5e4ba8cac547932d22f7146b6f2d98e6e8fb0f798022967a82a92357c6cdaa0" }),
   "study-m-past": Object.freeze({ filename: "study_m_past.geojson", size: 181978, sha256: "e48542337cacb21f53945af2155faee4a37fcaba4e63d47cc28cfd064d0ca967" }),
-  // ── 2026 選舉活動（2026-11-29，投票日後最終版；public.get_election_events_2026() 的輸出：FeatureCollection，1,542 個點、meta.total 1,748）──
-  "election-events-2026": Object.freeze({ filename: "election_events_2026.json", size: 1362258, sha256: "933c38fc67c39c954c4005b557a9a98310a0417b57a154eefe74e5b17899a7de" }),
 });

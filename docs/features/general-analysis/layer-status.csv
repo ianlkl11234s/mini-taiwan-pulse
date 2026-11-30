@@ -1361,7 +1361,7 @@ statsWasteCounty,垃圾清運車輛數,TW,統計,環境與資源 Environment & R
 statsRecyclingCounty,資源回收車輛數,TW,統計,環境與資源 Environment & Resources,custom,verified,waste_vehicles_county,,,,2025-01-01,,yes,statistics,warehouse,statistics,,,,,,,依縣市與資料期別呈現原始統計值；與既有GIS圖層獨立開關
 cctv,道路攝影機 CCTV,TW,臺灣圖層,交通 Move,geojson,verified,cctv,,ds_transportation_cctv,POINT,2026-07-07,19 counties,yes,spatial,warehouse+browser,warehouse,unknown,,,,,,全台道路監視器點位（含即時影像連結）
 newsEvents,新聞事件 News Events,TW,臺灣圖層,情勢 Situation,supabase,verified,layer2_polygon news_events,,ds_intel_digest_news_events,POINT,2026-09-26,national,yes,spatial,warehouse+browser,warehouse,official,,,,,,新聞事件地理標定（分類著色 + 嚴重度篩選 + 時間漣漪）
-electionEvents2026,2026 選舉活動 2026 Election Events,TW,臺灣圖層,政治 Politics,supabase,catalog_missing,,,,,,,yes,none,,missing,,,upstream_catalog_missing,,,,研究中；站主限定。2026 地方選舉（投票日 11/28）各陣營公開預告或報導過的造勢、掃街、座談等活動。色＝陣營、大小＝規模；相對時間軸時間，已過的活動變淡，未來的照常顯示。有外環＝只知道在某聚落／鄉鎮市區／縣市的代表點，不是活動地點；同一代表點 2 場以上合成一個標場次數的圖
+electionEvents2026,2026 選舉活動 2026 Election Events,TW,臺灣圖層,政治 Politics,supabase,catalog_missing,,,,,,,yes,none,,missing,,,upstream_catalog_missing,,,,研究中。2026 地方選舉（投票日 11/28）各陣營公開預告或報導過的造勢、掃街、座談等活動。色＝陣營、大小＝規模；相對時間軸時間，已過的活動變淡，未來的照常顯示。有外環＝只知道在某聚落／鄉鎮市區／縣市的代表點，不是活動地點；同一代表點 2 場以上合成一個標場次數的圖
 siteStudyM,設施研究 M Site Study M,TW,臺灣圖層,基礎建設 Infrastructure,supabase,catalog_missing,,,,,,,yes,none,,display_only,,,upstream_catalog_missing,,,,站主限定的研究資料。
 siteStudyMRanges,設施研究 M・範圍 Site Study M · Ranges,TW,臺灣圖層,基礎建設 Infrastructure,supabase,catalog_missing,,,,,,,yes,none,,display_only,,,upstream_catalog_missing,,,,站主限定的研究資料。
 siteStudyMParcels,設施研究 M・地塊 Site Study M · Parcels,TW,臺灣圖層,基礎建設 Infrastructure,supabase,catalog_missing,,,,,,,yes,none,,display_only,,,upstream_catalog_missing,,,,站主限定的研究資料。

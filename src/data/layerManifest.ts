@@ -776,7 +776,7 @@ const STATIC_LAYER_MANIFEST = {
     topics: ["情勢", "新聞", "事件"],
   },
 
-  // 🗳 政治：2026 選舉活動（owner-data 私人檔 election-events-2026，2026-11-29 起；gis-platform mig 494 登記 gated_layers）
+  // 🗳 政治：2026 選舉活動（公開靜態檔 geo/election_events_2026_20261128.geojson，2026-11-30 站主決定開放；gis-platform mig 572 刪 gated_layers 列）
   electionEvents2026: {
     key: "electionEvents2026",
     country: "TW", section: { theme: "政治 Politics", group: "選舉" },
@@ -787,8 +787,8 @@ const STATIC_LAYER_MANIFEST = {
     upstream: {
       status: "catalog_missing",
       datasets: [],
-      processing: "taipei-gis-analytics pipelines/analysis/election_events_2026（研究原型）：整合政黨行程、候選人公開貼文、中央社、警政署集會申請等來源，去重後定位（地址／地標／路口；沒有確切地點的記在聚落、鄉鎮市區或縣市代表點，gis-platform mig 514），寫入 Supabase intel schema；投票日後把最終版匯出成站主私人檔，前端只經 owner-data 私人檔讀取。",
-      note: "研究原型；站主限定。收錄公開預告或報導過的活動，不是全部；各陣營、各縣市來源完整度不同，不可比較活動量。不進 embed／分析倉庫／MCP。",
+      processing: "taipei-gis-analytics pipelines/analysis/election_events_2026（研究原型）：整合政黨行程、候選人公開貼文、中央社、警政署集會申請等來源，去重後定位（地址／地標／路口；沒有確切地點的記在聚落、鄉鎮市區或縣市代表點，gis-platform mig 514），寫入 Supabase intel schema；投票日後把最終版（截至 2026-11-28）匯出成公開靜態檔，前端一次載入。",
+      note: "研究原型。收錄公開預告或報導過的活動，不是全部；各陣營、各縣市來源完整度不同，不可比較活動量。不進 embed／分析倉庫／MCP。",
     },
     dataClass: "C",
     source: {
@@ -799,8 +799,8 @@ const STATIC_LAYER_MANIFEST = {
     legend: "electionEvents2026",
     popup: "electionEvents2026",
     params: { count: 5, kinds: ["multiSelect", "slider", "slider", "select", "select"] },
-    description: "研究中；站主限定。2026 地方選舉（投票日 11/28）各陣營公開預告或報導過的造勢、掃街、座談等活動。色＝陣營、大小＝規模；相對時間軸時間，已過的活動變淡，未來的照常顯示。有外環＝只知道在某聚落／鄉鎮市區／縣市的代表點，不是活動地點；同一代表點 2 場以上合成一個標場次數的圖示；同一確切地點 2 場以上拉遠時也合成（實心分色圓），拉近到 z13 起展開成各場自己的點。",
-    topics: ["政治", "選舉", "活動", "研究中", "OWNER_ONLY"],
+    description: "研究中。2026 地方選舉（投票日 11/28）各陣營公開預告或報導過的造勢、掃街、座談等活動。色＝陣營、大小＝規模；相對時間軸時間，已過的活動變淡，未來的照常顯示。有外環＝只知道在某聚落／鄉鎮市區／縣市的代表點，不是活動地點；同一代表點 2 場以上合成一個標場次數的圖示；同一確切地點 2 場以上拉遠時也合成（實心分色圓），拉近到 z13 起展開成各場自己的點。",
+    topics: ["政治", "選舉", "活動", "研究中"],
   },
 
   // 設施研究 M 四層（站主限定研究資料；owner-data 私人檔，類別、圖例與 popup 文字都在檔內）
