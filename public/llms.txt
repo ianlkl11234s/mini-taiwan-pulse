@@ -55,7 +55,7 @@
 - [30 天地圖挑戰 Day 22：地圖投影：用日晷與方位等距投影看桃園機場的航線](https://mini-taiwan-pulse.itsmigu.com/blog/mapchallenge-2026-day22-projections/)：30 天地圖挑戰 Day 22（Projections）文章。
 - [30 天地圖挑戰 Day 23：店名裡的味道：肉燥飯、魯肉飯與各地小吃分布](https://mini-taiwan-pulse.itsmigu.com/blog/mapchallenge-2026-day23-taste/)：30 天地圖挑戰 Day 23（Senses: Taste）文章。
 - [30 天地圖挑戰 Day 11：城市聲景地圖：用資料推估雙北的聲源活動](https://mini-taiwan-pulse.itsmigu.com/blog/mapchallenge-2026-day11-city-soundscape/)：30 天地圖挑戰 Day 11（Senses: Sound）文章。
-- [30 天地圖挑戰 Day 12：選舉活動地圖：1,748 場造勢與掃街的時間與地點](https://mini-taiwan-pulse.itsmigu.com/blog/mapchallenge-2026-day12-election-events/)：30 天地圖挑戰 Day 12（Power）文章。
+- [30 天地圖挑戰 Day 12：選舉活動地圖：1,748 場造勢與掃街的時間地點](https://mini-taiwan-pulse.itsmigu.com/blog/mapchallenge-2026-day12-election-events/)：30 天地圖挑戰 Day 12（Power）文章。
 
 ## 程式碼與文件
 
