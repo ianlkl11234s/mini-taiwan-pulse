@@ -5775,7 +5775,7 @@ const STATIC_LAYER_MANIFEST = {
     topics: ["治安", "交通事故", "即時"],
   },
 
-  // G36（2026-10-31）：警政署 A1／A2 逐案清冊彙整的全國事故點位；與 trafficAccidentYearly（177136 年度檔 A1）口徑不同，見 docs/features/g36-safety-accidents/README.md
+  // G36（2026-10-31）：警政署 A1／A2 逐案清冊彙整的全國事故點位；2026-12-01 改用 177136 全年檔重做（補齊 10 月缺口與 11-18 後），見 docs/features/tw-accidents-2026/README.md
   trafficAccidents2025: {
     key: "trafficAccidents2025",
     country: "TW", section: { theme: "執法治安 Law & Order", group: "交通事故" },
@@ -5785,16 +5785,39 @@ const STATIC_LAYER_MANIFEST = {
     icon: CarFront,
     upstream: {
       status: "verified",
-      datasets: [{ datasetId: "traffic_accident", confidence: "HIGH" }],
-      processing: "analytics traffic_accident_by_incident.geojson（警政署每月 A1／A2 清冊，以事故去重）321,536 點，剔除 2 點座標在台灣外；mini scripts/preprocess/build-g36-safety-public.py 瘦身切 PMTiles（z12 起全點，以下抽稀只供熱區）",
-      note: "資料期間 2025-01-01～2025-11-17；A3（僅財損）無座標未納入",
+      datasets: [{ datasetId: "npa_accident_incidents_2025", confidence: "HIGH" }],
+      processing: "analytics npa_accident_incidents_2025（警政署 177136「114 年傷亡道路交通事故資料」A1＋A2 十二個月，以事故去重）403,050 點，剔除 4 點座標在台灣外 → 403,046；mini scripts/preprocess/build-g36-safety-public.py accidents2025 瘦身切 PMTiles（z12 起全點，以下抽稀只供熱區）",
+      note: "資料期間 2025-01-01～2025-12-31（12 個月完整）；A3（僅財損）無座標未納入。2026-12-01 前的舊版（12197 月檔，只到 11-17）已被取代",
     },
     dataClass: "B",
-    source: { kind: "pmtiles", sourceId: "traffic-accidents-2025", url: "./geo/traffic_accidents_2025.pmtiles", sourceLayer: "traffic_accidents_2025", minzoom: 5, maxzoom: 12 },
+    source: { kind: "pmtiles", sourceId: "traffic-accidents-2025", url: "./geo/traffic_accidents_2025_v2.pmtiles", sourceLayer: "traffic_accidents_2025", minzoom: 5, maxzoom: 12 },
     legend: "trafficAccidents2025",
     popup: "trafficAccidents2025",
     params: { count: 4, kinds: ["multiSelect", "multiSelect", "slider", "slider"] },
-    description: "2025 年 1 月 1 日～11 月 17 日全國 A1（24 小時內死亡）與 A2（受傷）交通事故 32 萬件，可依嚴重度與主要肇因篩選；A3 僅財損未納入",
+    description: "2025 年全年（1 月 1 日～12 月 31 日）全國 A1（24 小時內死亡）與 A2（受傷）交通事故 40 萬件，可依嚴重度與主要肇因篩選；A3 僅財損未納入",
+    topics: ["治安", "交通事故", "傷亡", "道路安全"],
+  },
+
+  // 2026-12-01：115 年（2026）A1／A2；警政署 57023＋57024 滾動檔，資料期間照實標，見 docs/features/tw-accidents-2026/README.md
+  trafficAccidents2026: {
+    key: "trafficAccidents2026",
+    country: "TW", section: { theme: "執法治安 Law & Order", group: "交通事故" },
+    ...layerName({ zh: "A1／A2 交通事故", alt: "A1/A2 Crashes", qualifier: "2026" }),
+    expandable: true,
+    color: TRAFFIC_ACCIDENT_CLASS_OPTIONS[1].color,
+    icon: CarFront,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "npa_accident_incidents_2026", confidence: "HIGH" }],
+      processing: "analytics npa_accident_incidents_2026（警政署 57023 A1 JSON＋57024 A2 月檔 ZIP，以事故去重）320,103 點，剔除 12 點座標在台灣外 → 320,091（A1 1,293、A2 318,798）；mini scripts/preprocess/build-g36-safety-public.py accidents2026 瘦身切 PMTiles（z12 起全點，以下抽稀只供熱區）",
+      note: "資料期間：A1 2026-01-01～11-23、A2 2026-01-01～11-02（來源月檔 11 月只有前兩天；10 月 A2 只有 26 個警察機關、件數偏少約 2 成）；不補不截。A3（僅財損）無座標未納入。來源是滾動檔，2027 年會被覆蓋成 116 年，原始檔已另存",
+    },
+    dataClass: "B",
+    source: { kind: "pmtiles", sourceId: "traffic-accidents-2026", url: "./geo/traffic_accidents_2026_v1.pmtiles", sourceLayer: "traffic_accidents_2026", minzoom: 5, maxzoom: 12 },
+    legend: "trafficAccidents2026",
+    popup: "trafficAccidents2026",
+    params: { count: 4, kinds: ["multiSelect", "multiSelect", "slider", "slider"] },
+    description: "2026 年（115 年）全國 A1（24 小時內死亡）與 A2（受傷）交通事故 32 萬件：A1 到 11 月 23 日、A2 到 11 月 2 日，10 月件數偏少約 2 成；可依嚴重度與主要肇因篩選；A3 僅財損未納入",
     topics: ["治安", "交通事故", "傷亡", "道路安全"],
   },
 

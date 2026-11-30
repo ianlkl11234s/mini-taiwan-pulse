@@ -4168,6 +4168,20 @@
    "s3_key": "deploy-assets/geo/taxi_stand.geojson"
   },
   {
+   "path": "public/geo/traffic_accidents_2025_v2.pmtiles",
+   "bytes": 24892912,
+   "sha256": "503a30b70eed784b75cff889a2e4feec71b6b45a8ca458b99bdab75c20ca79b5",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/traffic_accidents_2025_v2.pmtiles"
+  },
+  {
+   "path": "public/geo/traffic_accidents_2026_v1.pmtiles",
+   "bytes": 22464061,
+   "sha256": "a36a2e31f1f8fca8e93e3c72e7633711036139f48111e13840aa59fce5a61b90",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/traffic_accidents_2026_v1.pmtiles"
+  },
+  {
    "path": "public/geo/triangulation_points_moi.geojson",
    "bytes": 2111799,
    "sha256": "7868998646c39146b2a372414a019f6a955ae7c2bfa5efcb535bb5addc70beba",
