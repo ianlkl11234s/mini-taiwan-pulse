@@ -24,13 +24,13 @@
 | VN | 47 | 43 | 0 | 0 | 4 | 0 | 91.5% |
 | TH | 58 | 54 | 0 | 0 | 4 | 0 | 93.1% |
 | ID | 53 | 0 | 0 | 0 | 0 | 53 | 0.0% |
-| PR | 10 | 0 | 0 | 0 | 0 | 10 | 0.0% |
-| GU | 10 | 0 | 0 | 0 | 0 | 10 | 0.0% |
+| PR | 10 | 10 | 0 | 0 | 0 | 0 | 100.0% |
+| GU | 10 | 10 | 0 | 0 | 0 | 0 | 100.0% |
 | CN | 24 | 0 | 0 | 0 | 24 | 0 | 0.0% |
 | WORLD | 24 | 5 | 0 | 1 | 0 | 18 | 20.8% |
 | SIM | 37 | 0 | 0 | 0 | 16 | 21 | 0.0% |
 
-- 合計：入倉 1704/2239（warehouse 862、statistics 842）；DISPLAY_ONLY 74；外部圖磚等無上游 12；未入倉（在只減不增基準）449
+- 合計：入倉 1724/2239（warehouse 882、statistics 842）；DISPLAY_ONLY 74；外部圖磚等無上游 12；未入倉（在只減不增基準）429
 - `warehouse`：登記條目有 warehouse 區塊；`statistics`：dataset 在 stats_observations；`no_upstream`：registry/_no_upstream.yaml；`display_only`：registry/_display_only.yaml（附解鎖條件）；`missing`：registry/_warehouse_baseline.yaml（AG-13 基準）
 - WORLD＝跨國圖層，SIM＝模擬面板圖層。國別取 manifest `country`（未寫＝TW）。
 
