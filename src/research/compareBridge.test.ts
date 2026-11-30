@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { BridgeClient } from "./bridgeClient";
-import { compareContext, isRightScene, planRightScene, type RightMapReading } from "./compareBridge";
+import { compareContext, isCompareScene, isRightScene, planRightScene, sliderSides, type RightMapReading } from "./compareBridge";
 
 const reading: RightMapReading = {
   camera: { center: [-0.12, 51.5], zoom: 9.4 },
@@ -97,7 +97,8 @@ describe("MainMapConnection wiring (G2-3)", () => {
     const block = source.slice(source.indexOf('case "map_context": {'), source.indexOf('case "search_layers":'));
     expect(block).toContain("liveVisible.filter(key => shownOnLeft(key, true))");
     expect(block).toContain("const compare = compareContext(compareStore.getSnapshot(), rightReading)");
-    expect(block).toMatch(/visibleSummary,\s*\/\/[^\n]*\n\s*compare \}/);
+    expect(block).toMatch(/visibleSummary,\s*\/\/[^\n]*\n\s*compare,/);
+    expect(block).toContain("smallMultiples: (() =>");
   });
   it("right-side work is planned from this command's patch only, and fails loudly when not side by side", () => {
     expect(source).toContain("planRightScene(patch?.right, previous.current?.right,");
@@ -105,5 +106,40 @@ describe("MainMapConnection wiring (G2-3)", () => {
   });
   it("a captured (manual) scene carries right only after the gateway sent one", () => {
     expect(source).toContain('...(previous.current && "right" in previous.current ? { right: captureRight() } : {})');
+  });
+});
+
+describe("compare scene (B1)", () => {
+  it("accepts slider and countries settings and null; rejects mixed or bad fields", () => {
+    expect(isCompareScene(null)).toBe(true);
+    expect(isCompareScene({ mode: "slider" })).toBe(true);
+    expect(isCompareScene({ mode: "slider", split: 0.4, left: ["populationTownship"], right: ["historicalJp1904"] })).toBe(true);
+    expect(isCompareScene({ mode: "slider", split: 1.2 })).toBe(false);
+    expect(isCompareScene({ mode: "slider", left: ["a"], right: ["a"] })).toBe(false);
+    expect(isCompareScene({ mode: "slider", left: ["bad-key"] })).toBe(false);
+    expect(isCompareScene({ mode: "slider", scaleLocked: true })).toBe(false);
+    expect(isCompareScene({ mode: "countries", scaleLocked: false, timeAlign: "local" })).toBe(true);
+    expect(isCompareScene({ mode: "countries", timeAlign: "utc" })).toBe(false);
+    expect(isCompareScene({ mode: "countries", split: 0.5 })).toBe(false);
+    expect(isCompareScene({ mode: "years" })).toBe(false);
+  });
+  it("slider sides replace the whole table", () => {
+    expect(sliderSides({ left: ["a"], right: ["b", "c"] })).toEqual({ a: "left", b: "right", c: "right" });
+    expect(sliderSides({})).toEqual({});
+  });
+  it("map_context reports slider split/sides and countries timeAlign when the store gives them", () => {
+    expect(compareContext({ enabled: true, mode: "slider", rightCountry: null, scaleLocked: true, split: 0.333, sides: { a: "left", b: "right" } }, null))
+      .toEqual({ mode: "slider", split: 0.33, left: ["a"], right: ["b"] });
+    expect(compareContext({ enabled: true, mode: "countries", rightCountry: "JP", scaleLocked: true, timeAlign: "local" }, null))
+      .toEqual({ mode: "countries", scaleLocked: true, timeAlign: "local", right: { country: "JP", status: "map_not_ready" } });
+  });
+});
+
+describe("MainMapConnection wiring (B1/B2)", () => {
+  const source = readFileSync("src/research/MainMapConnection.tsx", "utf8");
+  it("compare and small multiples are applied only from this command's patch", () => {
+    expect(source).toContain("const compareChange = patch?.compare;");
+    expect(source).toContain("if (scene.layerControl.controlId === SMALL_MULTIPLES_CONTROL) scene = { ...scene, layerControl: previous.current?.layerControl };");
+    expect(source).toContain('throw new Error("COMPARE_SIDE_UNSUPPORTED_LAYER")');
   });
 });
