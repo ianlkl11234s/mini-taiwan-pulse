@@ -106,7 +106,7 @@ export function useMicroSensorsLayer(
           const src = map.getSource(SOURCE_ID) as GeoJSONSource | undefined;
           if (src) {
             src.setData(buildMicroSensorsGeoJSON(list));
-            keepLoadingUntilMapIdle(map, "aqi-micro-render", "LASS 渲染中", SOURCE_ID);
+            keepLoadingUntilMapIdle(map, "aqi-micro-render", "微型感測渲染中", SOURCE_ID);
           }
         }
       } catch (err) {
@@ -142,7 +142,7 @@ export function useMicroSensorsLayer(
         const src = m.getSource(SOURCE_ID) as GeoJSONSource | undefined;
         if (src) {
           src.setData(buildMicroSensorsGeoJSON(dataRef.current));
-          keepLoadingUntilMapIdle(m, "aqi-micro-render", "LASS 渲染中", SOURCE_ID);
+          keepLoadingUntilMapIdle(m, "aqi-micro-render", "微型感測渲染中", SOURCE_ID);
         }
       }
     };
