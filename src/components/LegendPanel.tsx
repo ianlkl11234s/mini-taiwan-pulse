@@ -319,6 +319,7 @@ export const LEGEND_REGISTRY: LegendEntry[] = slottedList<LegendEntry>("legends"
   { id: "usAdminBoundaries", render: () => <UsAdminBoundariesLegend /> },
   { id: "usPopulation", render: () => <UsPopulationLegend /> },
   ...US_DATA_KEYS.map((key) => ({ id: key, render: () => <UsDataLegend layerKey={key} /> })),
+  countrySlot("NO", 1), // 挪威國家包（src/countries/no/）
   // 美國屬地（2026-11-25 波多黎各、關島第 0–1 波）
   { id: "prAdminBoundaries", render: () => <UstAdminBoundariesLegend cc="pr" /> },
   { id: "prPopulation", render: () => <UstPopulationLegend cc="pr" /> },

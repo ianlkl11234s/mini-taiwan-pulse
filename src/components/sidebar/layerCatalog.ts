@@ -528,6 +528,21 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     "交通",
     "能源",
   ],
+  NO: [
+    // 挪威（2026-12-01 第 0、1、3–7 波；title 沿用台灣主題中文短名，比照泰國、印尼）
+    "底圖",
+    "人口社經",
+    "交通",
+    "能源",
+    "教育",
+    "醫療",
+    "災害",
+    "水資源",
+    "自然保育",
+    "環境氣候",
+    "海洋",
+    "運動休閒",
+  ],
   US: [
     // 美國（2026-11-25 第 0–1 波；title 沿用台灣主題中文短名，比照印尼）
     "底圖",
@@ -4155,6 +4170,119 @@ const THEME_CATALOG: ThemeDef[] = [
   },
 
   // ───────────────────────────────────────────────────────────────
+  // 🇳🇴 挪威（2026-12-01 第 0、1、3–7 波，25 層；本土 15 郡、357 市鎮，Svalbard、Jan Mayen 不含）
+  // ───────────────────────────────────────────────────────────────
+  {
+    title: "底圖",
+    country: "NO",
+    defaultCollapsed: true,
+    groups: [
+      { title: "行政邊界", layers: [fromManifest("noAdminBoundaries")] },
+    ],
+  },
+  {
+    title: "人口社經",
+    country: "NO",
+    defaultCollapsed: true,
+    groups: [
+      { title: "人口分布", layers: [fromManifest("noPopulation")] },
+    ],
+  },
+  {
+    title: "交通",
+    country: "NO",
+    defaultCollapsed: true,
+    groups: [
+      { title: "場站", layers: [fromManifest("noTransitStops")] },
+      { title: "機場與港口", layers: [fromManifest("noAirports")] },
+      { title: "鐵路", layers: [fromManifest("noRailways")] },
+      { title: "公路", layers: [fromManifest("noMajorRoads")] },
+    ],
+  },
+  {
+    title: "能源",
+    country: "NO",
+    defaultCollapsed: true,
+    groups: [
+      { title: "電力 · 廠", layers: [fromManifest("noHydropower")] },
+      { title: "電網", layers: [fromManifest("noPowerGrid")] },
+      { title: "再生能源", layers: [fromManifest("noWindPower")] },
+      { title: "石化 · 油氣", layers: [fromManifest("noPetroleum")] },
+      { title: "加油站", layers: [fromManifest("noFuelCharging")] },
+    ],
+  },
+  {
+    title: "教育",
+    country: "NO",
+    defaultCollapsed: true,
+    groups: [
+      { title: "學校", layers: [fromManifest("noSchools")] },
+      { title: "幼兒教育", layers: [fromManifest("noKindergartens")] },
+    ],
+  },
+  {
+    title: "醫療",
+    country: "NO",
+    defaultCollapsed: true,
+    groups: [
+      { title: "醫療院所", layers: [fromManifest("noHealthFacilities")] },
+    ],
+  },
+  {
+    title: "災害",
+    country: "NO",
+    defaultCollapsed: true,
+    groups: [
+      { title: "崩塌", layers: [fromManifest("noLandslideEvents")] },
+      { title: "地質災害", layers: [fromManifest("noQuickClay")] },
+      { title: "避難設施", layers: [fromManifest("noShelters")] },
+    ],
+  },
+  {
+    title: "水資源",
+    country: "NO",
+    defaultCollapsed: true,
+    groups: [
+      { title: "水利設施", layers: [fromManifest("noDams")] },
+      { title: "水文測站", layers: [fromManifest("noHydroStations")] },
+      { title: "水質與污水", layers: [fromManifest("noWastewaterPlants")] },
+    ],
+  },
+  {
+    title: "自然保育",
+    country: "NO",
+    defaultCollapsed: true,
+    groups: [
+      { title: "保護區", layers: [fromManifest("noProtectedAreas")] },
+    ],
+  },
+  {
+    title: "環境氣候",
+    country: "NO",
+    defaultCollapsed: true,
+    groups: [
+      { title: "永凍土與冰川", layers: [fromManifest("noGlaciers")] },
+      { title: "土壤地下水", layers: [fromManifest("noContaminatedSites")] },
+    ],
+  },
+  {
+    title: "海洋",
+    country: "NO",
+    defaultCollapsed: true,
+    groups: [
+      { title: "水產養殖", layers: [fromManifest("noAquaculture")] },
+    ],
+  },
+  {
+    title: "運動休閒",
+    country: "NO",
+    defaultCollapsed: true,
+    groups: [
+      { title: "營地與山屋", layers: [fromManifest("noMountainHuts")] },
+    ],
+  },
+
+  // ───────────────────────────────────────────────────────────────
   // 🇵🇷 波多黎各（2026-11-25 第 0–1 波：行政邊界、人口、交通、能源；群組比照印尼）
   // ───────────────────────────────────────────────────────────────
   {
@@ -4937,6 +5065,21 @@ const THEME_MACRO_GROUPS: Readonly<Record<ThemeScope, Readonly<Record<string, La
     "交通": "city",
     "能源": "environment",
   },
+  NO: {
+    // 挪威主題 title＝台灣主題中文短名，大分類同台灣對應主題（比照泰國）。
+    "底圖": "baseline",
+    "人口社經": "city",
+    "交通": "city",
+    "能源": "environment",
+    "教育": "publicLife",
+    "醫療": "safety",
+    "災害": "safety",
+    "水資源": "environment",
+    "自然保育": "environment",
+    "環境氣候": "environment",
+    "海洋": "environment",
+    "運動休閒": "publicLife",
+  },
   US: {
     // 美國主題 title＝台灣主題中文短名，大分類同台灣對應主題（比照印尼）。
     "底圖": "baseline",
@@ -5299,6 +5442,21 @@ const THEME_NAMES: Readonly<Record<ThemeScope, Readonly<Record<string, ThemeName
     "人口社經": { zh: "人口社經", sub: "People" },
     "交通": { zh: "交通", sub: "Transport" },
     "能源": { zh: "能源", sub: "Energy" },
+  },
+  NO: {
+    // 挪威主題副標用英文（比照泰國）
+    "底圖": { zh: "底圖", sub: "Base Map" },
+    "人口社經": { zh: "人口社經", sub: "People" },
+    "交通": { zh: "交通", sub: "Transport" },
+    "能源": { zh: "能源", sub: "Energy" },
+    "教育": { zh: "教育", sub: "Education" },
+    "醫療": { zh: "醫療", sub: "Medical" },
+    "災害": { zh: "災害", sub: "Hazard" },
+    "水資源": { zh: "水資源", sub: "Water" },
+    "自然保育": { zh: "自然保育", sub: "Conservation" },
+    "環境氣候": { zh: "環境氣候", sub: "Environment" },
+    "海洋": { zh: "海洋", sub: "Marine" },
+    "運動休閒": { zh: "運動休閒", sub: "Sports & Leisure" },
   },
   US: {
     // 美國主題副標用英文（比照印尼）

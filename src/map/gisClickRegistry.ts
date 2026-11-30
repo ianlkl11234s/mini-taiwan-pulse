@@ -288,6 +288,7 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   { layers: ["us-power-substations-circle", "us-power-lines-line"], type: "usPowerGrid" },
   { layers: ["us-population-tract-fill", "us-population-county-fill", "us-population-state-fill"], type: "usPopulation" },
   { layers: ["us-admin-county-fill", "us-admin-state-fill"], type: "usAdminBoundaries" },
+  countrySlot("NO", 1), // 挪威國家包（src/countries/no/）
   // 美國屬地（2026-11-25 波多黎各、關島第 0–1 波）：點、線在前，人口面、行政界最後
   { layers: ["pr-transit-stops-circle"], type: "prTransitStops" },
   { layers: ["pr-transport-hubs-circle"], type: "prTransportHubs" },

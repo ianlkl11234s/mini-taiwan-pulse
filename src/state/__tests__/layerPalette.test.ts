@@ -128,7 +128,8 @@ describe("R7 顏色解析器", () => {
     // 2026-11-24 +2 國道靜態批：路殺紀錄（10.7 萬點）、植物生態調查（3 萬點）
     // 2026-11-24 +1 國道動物生態調查（8.5 萬點）
     // 2026-11-25 +1 美國第 1 波：風機與大型太陽能（≥1 萬點）
-    expect(HEATMAP_PALETTE_KEYS).toHaveLength(162);
+    // 2026-12-01 +3 挪威：公共運輸站點、山崩事件、土壤污染地（≥1 萬點）
+    expect(HEATMAP_PALETTE_KEYS).toHaveLength(165);
     for (const key of HEATMAP_PALETTE_KEYS) {
       const spec = getParamsSpec(key)!.find((s) => s.kind === "palette" && s.role === "heatmap")!;
       const theme = layerHeatmapTheme(key);
