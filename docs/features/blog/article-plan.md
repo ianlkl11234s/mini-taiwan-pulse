@@ -67,7 +67,7 @@
 | 9 | Urban-rural | mapchallenge-2026-day09-urban-rural | analysis | 已合併（#1101） | 2026-11-09 | 圖層隨 v2.34.0 上線 |
 | 10 | Prompting only | mapchallenge-2026-day10-prompting-only | making | 已合併（#1101） | 2026-11-10 | 成果是 tw-gis-map-kit Plugin；示範地圖無公開網址，圖用 GitHub 頁 |
 | 11 | Senses: Sound | mapchallenge-2026-day11-city-soundscape | analysis | 已合併（#1222） | 2026-11-11 | 站主 11-24 決定先發實驗紀錄版：圖用研究階段截圖、文中寫明尚未上線；聲景圖層上線後補正式站截圖與位置 |
-| 12 | Power | mapchallenge-2026-day12-election-events | analysis | PR 待合（#PRNUM） | 2026-11-12 | 2026-11-30 圖層改公開（#1284）；數字用最終版（截至 11-28，1,748 場）重算；截圖用本機 dev 公開版畫面 |
+| 12 | Power | mapchallenge-2026-day12-election-events | analysis | PR 待合（#1285） | 2026-11-12 | 2026-11-30 圖層改公開（#1284）；數字用最終版（截至 11-28，1,748 場）重算；截圖用本機 dev 公開版畫面 |
 | 13 | Interactions | mapchallenge-2026-day13-interactions | making | 已合併（#1101） | 2026-11-13 | 左右比較、多年份並排隨 v2.36.0 上線 |
 | 14 | Borgesian map | — | — | — | — | 2026-11-17 同步結果中沒有對應貼文 |
 | 15 | Inside out | — | — | — | — | 2026-11-17 同步結果中沒有對應貼文 |
