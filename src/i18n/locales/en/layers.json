@@ -773,7 +773,7 @@
   "layer.urbanHeat": "Urban Heat Island",
   "layer.aqiImagery": "Air Quality (AQI) Raster",
   "layer.aqiStations": "Air Quality Monitoring Stations",
-  "layer.aqiMicroSensors": "LASS Air Quality Micro-Sensors",
+  "layer.aqiMicroSensors": "Micro Sensors",
   "layer.officialNoiseMonitoring": "Official Noise Monitoring Stations",
   "layer.noiseControlZones": "Noise Control Zones",
   "layer.aviationNoiseZones": "Villages in Statutory Aviation Noise Zones",

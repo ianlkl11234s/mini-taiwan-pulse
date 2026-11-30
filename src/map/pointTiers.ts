@@ -424,7 +424,7 @@ export const HOOK_POINT_TIERS: Partial<Record<keyof LayerVisibility, PointTierOr
   jpWaterSupplyFacilities: "M", // 上水道相關設施（2010） · src/countries/jp/useJpWaterLayers.ts
   marineObservationCwa: "M", // CWA 海洋觀測站 CWA Marine · src/hooks/useMarineObservationLayer.ts
   marineObservationIsohe: "M", // ISOHE 港區海氣象 ISOHE Port · src/hooks/useMarineObservationLayer.ts
-  aqiMicroSensors: "B", // LASS 微型感測 Micro Sensor · src/hooks/useMicroSensorsLayer.ts
+  aqiMicroSensors: "B", // 微型感測器 Micro Sensors · src/hooks/useMicroSensorsLayer.ts
   powerPoles: "M", // 電桿 Power Poles (2.96M) · src/hooks/usePowerPolesLayer.ts
   rail: "L", // 鐵道列車（R6 段 3 立體效果關的平面點；2026-10-10 升 L） Rail · src/map/flatMovingLayers.ts
   rainGauge: "B", // 資料驅動半徑，2026-09-29 拍板 · 即時雨量 Rain Gauge · src/hooks/useRainGaugeLayer.ts
