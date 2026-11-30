@@ -171,7 +171,6 @@
 | SEC-12 | 底線:資安 | P3 | waiting_external | anon 對 `net.http_*` 的執行權限收不回（由 supabase_admin 授權）。 | 需 Supabase 後台或支援處理；低優先。2026-11-09 第一批（gis-platform #227）時確認。 | anon 無法執行 `net.http_*`，或 Supabase 回覆無法收回並記錄接受理由。 |
 | SEC-13 | 底線:資安 | P3 | blocked | 是否輪換資料庫密碼：2026-11-24 有 worker 為了連正式庫自寫腳本讀環境設定檔取連線字串，繞過 secret-guard。目前**沒有外洩證據**（依主 agent 敘述，未獨立查證）。 | Blocked：owner decision（見 PROJECTS 待決）。若輪換，與 SEC-6 的 DB 直連憑證一起換最省事。 | 站主決定輪換或維持；決定寫進本列結案。 |
 | SEC-14 | 底線:資安 | P1 | blocked | 私有 repo 有一處寫死的資料庫憑證，待站主輪換；細節見站主本機掃描報告。來源：docs/audit/weekly/2026-W49.md（R3） | 〔2026-11-30 站主決定：先記著、之後再換；程式端已改成缺連線設定就報錯，不再內建預設值〕Blocked：等站主排時間輪換（可與 SEC-6／SEC-13 一起換）；要同步更新的位置見站主本機掃描報告。 | 憑證已輪換或站主決定不換；程式不再寫死憑證。 |
-| SEC-15 | 底線:資安 | P2 | ready | 資安掃描 🟡 五項：站主確認公開 repo 的環境變數範本沒有真值；安裝 gitleaks 掃 7 個 repo 的 git 歷史；開 GitHub secret scanning；workflows 加頂層 `permissions: contents: read`。來源：docs/audit/weekly/2026-W49.md | 〔結果 2026-11-30：範本已由站主跑判斷腳本確認，疑似那行是範本，誤報〕First action：其餘三項由主 agent 逐 repo 開 PR（加 permissions 一個 repo 約 5 分鐘）。 | 範本確認無真值；7 repo 歷史掃描有結果；secret scanning 已開；workflows 都有頂層 permissions。 |
 | HERMES-2 | 待討論 | P3 | blocked | Hermes 已退役（HERMES-1），`gis_monitor_hermes` 角色要不要 drop。 | Blocked（owner decision）：權限已於 mig 536 收回（回滾在 gis-platform `scripts/rollback_536...` 第 3 段）；角色本身保留或 drop 待使用者決定。collectors `operations.md` L26／L82「待確認」改「已退役」。 | 使用者決定後角色已 drop 或記錄保留理由。 |
 | FB-065 | 底線:授權 | P2 | ready | 〔historical-flight-trails〕個別資料合約與公開展示授權（license unverified） | 原檔：[historical-flight-trails](../../docs/archive/2026-11-09/features/historical-flight-trails/backlog.md)。依據：license_status=unverified；BACKLOG 無對應；已公開上線，授權未確認 | 原檔所寫的驗收條件；未寫則完成後附 PR／正式站證據。 |
 | FB-139 | 底線:資安 | P2 | ready | 〔urban-zoning〕UZ-2 新北官方站 TLS 憑證，排程不再用 --insecure | 原檔：[urban-zoning](../../docs/archive/2026-11-09/features/urban-zoning/backlog.md)。依據：未見紀錄 | 原檔所寫的驗收條件；未寫則完成後附 PR／正式站證據。 |
@@ -261,9 +260,9 @@
 | DEV-4 | 北極星:開發系統 | P2 | in_progress | 開場瘦身（自動化 A15）。 | Zeabur 刪除後停用 zeabur plugin；刪 `~/.claude-migu/skills` 的 docx／pdf／pptx／xlsx 手動副本；ctx-handoff 已有 PROJECTS／BACKLOG 正本的段落改成指標。 **2026-11-10 第一輪完成**：開場注入約 52.9K→31.3K 字（模擬值）；ctx-handoff 加注入上限、MEMORY.md 重整、GIS 根 `AGENTS.md` 與 `CLAUDE.md` 拆成兩個實體檔（之後各自維護）。進行中：GIS 專案排除公司全域 CLAUDE.md、停用 document-skills plugin。待做：Zeabur plugin 等使用者刪完 Zeabur 專案後停用。 | 開場注入量下降並記錄前後數字。 |
 | DEV-5 | 北極星:開發系統 | P3 | blocked | 個人全域 `~/.claude-migu/CLAUDE.md` 的「強制分流規則」「模型指派」與 GIS 根 CLAUDE.md 不一致。 | 2026-11-09 已改 GIS 根 CLAUDE.md（worker 上限 1–2、現況入口改 PROJECTS／BACKLOG）與各 repo 過時指引。剩個人全域檔是使用者自己的指示，Claude 不自行改。Blocker：owner decision（要不要刪「>3 工具強制分流」與 sonnet 指派段）。 | 各層 CLAUDE.md 不再互相矛盾。 |
 | CI-6 | 北極星:開發系統 | P2 | ready | CI 輸出 skipped 測試數並設上限（ratchet，自動化 A10）。 | mini ci.yml 加小腳本與基準檔。 | skip 數超過基準時 CI 紅燈。 |
-| AUDIT-1 | 北極星:開發系統 | P2 | ready | 週巡檢收集器沒載入國家包（`loadAllPacks()`），圖層總數算成靜態 1,599（實際 2,219）、A5 把 `world/` 115 檔 2.8 GB 誤報為孤兒、A3 覆蓋不足。來源：docs/audit/weekly/2026-W49.md（🟡1） | First action：收集器改先載國家包再計數，並把這個陷阱寫進 weekly-audit skill。 | 下次週巡檢 D1 總數與正式站一致、`world/` 不再誤報。 |
 | AUDIT-2 | 北極星:開發系統 | P3 | ready | 週巡檢探針與 storage 收集器的三個毛病：`probe_production.sh` 樣本是舊資產且 `cf-cache-status` 讀不到；S3 listing 逾時、rclone 403；A1 逾時表的查詢沒有上界。來源：docs/audit/weekly/2026-W49.md（🟡2、3、9） | First action：樣本換現行 lock 資產、修 header 讀取；S3／R2 列舉改分頁或有界；A1 改有界查詢。 | 下次週巡檢這三項不再出現逾時或誤報。 |
 | AUDIT-3 | 北極星:開發系統 | P3 | ready | 週巡檢 F2 讀本機 analytics 舊 clone（本機落後 394、髒檔 133），結果不可靠。來源：docs/audit/weekly/2026-W49.md（🟡8） | First action：F2 改讀 pulse-data 來源偵測結果或 origin 版 catalog。 | F2 不再依賴本機 clone 狀態。 |
+| FLOW-1 | 北極星:開發系統 | P2 | blocked | 2026-11-30 大掃除提出的流程改進待站主看內容：P1 收集器斷更告警（站主 11-30 確認 Telegram 有收到 → 要補「通知變成行動」，並讓巡檢看觀測時間而非只看寫入時間，COL-MICRO-1 就是漏在這裡）；P2 全域規則「不允許每天要人手動跑」；P3 SessionStart 自動 ff 乾淨主 checkout；P4 wt-triage 唯讀腳本；P5 wrap-up 查證記憶裡的「待發版／#NNNN」；P7 草稿 PR 每月清單併進 repo-sweep；11-27 三組提案只做建議範圍；secret-guard 補擋「另寫設定讓程式自己讀 env」的繞法（11-30 worker 截圖時發生，未讀值）。細節：.gis-agent-system/projects/2026-11-30-overnight-cleanup/REPORT.md 第四節＋FOLLOWUP.md | Blocked on owner decision：每項先給站主看 diff 摘要再套用（改 hook、全域 CLAUDE.md、skill 屬紅線） | 站主逐項拍板，採用的已套用並驗證 hook 有載入 |
 | MCP-3 | 北極星:開發系統 | P3 | ready | 文件寫明倉庫組裝固定用 `/opt/homebrew/bin/python3.14`＋duckdb 1.5.3。 | 本機 `python3` 的 duckdb 2.0 與倉庫檔格式不相容；寫進 pulse-data 組裝說明與 runbook。 | 組裝文件有版本說明。 |
 | FB-098 | 北極星:開發系統 | P3 | ready | 〔layer-manifest〕LM-HOOK-1 7 個 hybrid keys 掛載契約盲區 | 原檔：[layer-manifest](../../docs/archive/2026-11-09/features/layer-manifest/backlog.md)。依據：未見 PR | 原檔所寫的驗收條件；未寫則完成後附 PR／正式站證據。 |
 | FB-100 | 北極星:開發系統 | P3 | ready | 〔layer-manifest〕LM-YEAR-1 PENALTY_YEAR_MAX 調高時 golden 漂移 | 原檔：[layer-manifest](../../docs/archive/2026-11-09/features/layer-manifest/backlog.md)。依據：條件觸發；與 R5-2 汙染裁處預設年份相關；2027 年資料出現時觸發 | 原檔所寫的驗收條件；未寫則完成後附 PR／正式站證據。 |
@@ -1410,6 +1409,11 @@
 - **REG-2**：pulse-data #80 合併（Day 6 四層、water1944 兩筆新條目；WMTS 五層加進 `_no_upstream.yaml`），`check_layer_coverage.py --from-checkout` 0 缺口。
 - **TA-1**：analytics #323 合併（三市可及性＋cloud_run，已合入 master、未 rebase），分支與 worktree 已清。
 - **TWL-12**：6 題全部拍板並完成——第 2–5 題（自然保育主題、基礎建設拆組、發光測試層站主限定、農村再生社區）mini #910 隨 v2.28.0 上線；第 1 題甲案統一統計分類 mini #912（develop，待下次發版）、MCP #100（已部署 analysis-prod/mcp `025a69f`）、analytics #328；第 6 題統計比較維持不開。稽核 parser 後續見 STAT-SYNC-1。
+
+## 已關閉（2026-11-30 大掃除後續）
+
+- **SEC-15**：環境變數範本為誤報（11-30 站主跑檢查確認）；workflows 最小權限 pulse-data #163、gis-platform #265、data-collectors #237、mcp #121 已合併（mini 本來就有）；gitleaks 掃 6 個核心 repo＋63 個應用 repo，公開 repo 無有效祕密（結果只在站主本機）；公開 repo 已開 secret scanning＋push protection，私有 repo 個人帳號不提供。
+- **AUDIT-1**：mini #1287 合併，週巡檢載入國家包（圖層 1,599→2,219，`world/` 孤兒 2.80→0.13 GB）；剩餘真孤兒見 ASSET-2。
 
 ## 舊段落來源索引（2026-11-08 前依稽核日期分段時的段落說明）
 
