@@ -70,6 +70,7 @@
   "panel.simulation.short": "Simulation",
   "panel.close": "Close {title}",
   "rail.datasource": "Data sources",
+  "rail.locations": "Locations",
   "rail.intel": "Live intel",
   "rail.satellite": "Satellite intel",
   "rail.monitor": "Monitor mode",
