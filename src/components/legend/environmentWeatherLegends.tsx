@@ -299,7 +299,7 @@ export function AqiLegend() {
   );
 }
 
-// LASS 微型感測：三模式共用同一份圖例框，依當前顯示模式換色階列
+// 微型感測器：三模式共用同一份圖例框，依當前顯示模式換色階列
 // （色票 SSOT = data/microSensorTypes.ts，與 loader 預烤進 properties 的顏色同源；
 //  溫度模式直接吃 TEMPERATURE_GRID_BANDS，與溫度網格 2D 跨圖層一致）。
 const MICRO_HUMIDITY_KEYS: Record<string, MessageKey> = {

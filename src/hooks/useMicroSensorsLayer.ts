@@ -1,5 +1,5 @@
 /**
- * useMicroSensorsLayer — LASS 微型感測器
+ * useMicroSensorsLayer — 微型感測器（LASS AirBox＋臺中市）
  *
  * 不聚合：~456 點全部直出，樣式照 R2 點樣式（pointRadius M × sizeScale + pointStrokePaint）。
  *

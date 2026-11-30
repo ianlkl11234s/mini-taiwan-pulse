@@ -8647,7 +8647,7 @@ const STATIC_LAYER_MANIFEST = {
   aqiMicroSensors: {
     key: "aqiMicroSensors",
     country: "TW", section: { theme: "環境氣候 Environment", group: "空品" },
-    ...layerName({ zh: "LASS 微型感測", alt: "Micro Sensor" }),
+    ...layerName({ zh: "微型感測器", alt: "Micro Sensors" }),
     expandable: true,
     color: "#7e57c2",
     icon: Activity,
