@@ -5,11 +5,13 @@
 // 型別與解析在 ./layerSourceInfo.ts。
 import { UST_SOURCE_INFO } from "./ustDataLayers";
 import { US_SOURCE_INFO } from "./usDataLayers";
+import { NO_SOURCE_INFO } from "./noDataLayers";
 import type { LayerSourceInfo, SourceText } from "./layerSourceInfo";
 import { extensibleRecord } from "../countries/slots";
 
 export const LAYER_SOURCE_INFO_DATA: Record<string, LayerSourceInfo> = extensibleRecord("layerSourceInfo", {
   ...US_SOURCE_INFO,
+  ...NO_SOURCE_INFO,
   ...UST_SOURCE_INFO,
   a1AccidentRealtime: { org: "內政部警政署（NPA）", license: "政府資料開放授權 OGDL-Taiwan-1.0", url: "https://data.gov.tw/dataset/12197", from: "catalog" },
   accessibleParkFacilities: { org: "OpenStreetMap contributors", license: "ODbL 1.0", url: "https://www.openstreetmap.org/copyright", attribution: ["© OpenStreetMap contributors"], from: "legend" },

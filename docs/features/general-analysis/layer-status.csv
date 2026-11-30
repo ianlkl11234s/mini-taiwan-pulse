@@ -2248,5 +2248,30 @@ usRailLines,鐵路網 Rail Network,US,美國,交通,custom,verified,us_rail_line
 usHighways,國家公路系統 National Highway System,US,美國,交通,custom,verified,us_highways,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"美國國家公路系統 482,407 段（FHWA NHS 2025-08 版；州際公路、快速道路、主要幹道；含 AADT）"
 usStateWells,州油氣井 State Oil & Gas Wells,US,美國,能源,custom,verified,us_state_wells,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"美國 18 州主管機關油氣井 2,216,726 口（州子層；其他州未涵蓋）"
 usFuelStations,加油站 Gas Stations,US,美國,能源,custom,verified,us_fuel_stations,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"美國加油站 170,712 處（Overture Places，非官方；z6 起）"
+noAdminBoundaries,行政區界 Administrative Boundaries,NO,挪威,底圖,custom,verified,no_admin_boundaries,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,挪威行政區界（本土 15 郡、357 市鎮；Kartverket 2026）
+noPopulation,人口密度 Population Density,NO,挪威,人口社經,custom,verified,no_population,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"挪威市鎮人口與人口密度（SSB 07459，2026-01-01；357 市鎮合計 5,627,400）"
+noMajorRoads,主要道路 Major Roads,NO,挪威,交通,custom,verified,no_major_roads,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"挪威主要道路 20,982 段（Kartverket N500：歐洲公路、國道、郡道；含汽車渡輪航線）"
+noRailways,鐵路網 Railway Network,NO,挪威,交通,custom,verified,no_railways,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"挪威鐵路網 8,172 段（Bane NOR；營運中、停駛、博物館鐵道、規劃）＋車站 844 處"
+noTransitStops,公共運輸站點 Public Transport Stops,NO,挪威,交通,custom,verified,no_transit_stops,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"挪威公共運輸站點 55,169 處（Entur 全國站點登記 NSR；轉乘樞紐 861、一般站點 54,308）"
+noAirports,機場 Airports,NO,挪威,交通,custom,verified,no_airports,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,挪威 Avinor 國營機場 42 座（Svalbard 不含）
+noHydropower,水力電廠與水庫 Hydropower Plants & Reservoirs,NO,挪威,能源,custom,verified,no_hydropower,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"挪威運轉中水力電廠 1,894 座（依規模分色、容量分級大小）＋調節水庫 1,545 處"
+noPowerGrid,輸電網 Power Grid,NO,挪威,能源,custom,verified,no_power_grid,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"挪威輸電網 4,707 段（輸電網、區域網、海底電纜）＋變電所 1,194 處"
+noWindPower,風電 Wind Power,NO,挪威,能源,custom,verified,no_wind_power,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"挪威運轉中陸上風場 63 座、風機 1,384 座、核准範圍 75 處"
+noPetroleum,海上油氣 Offshore Petroleum,NO,挪威,能源,custom,verified,no_petroleum,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,挪威大陸棚油氣田 141 處、海上固定設施 784 處、油氣管線（營運中）
+noFuelCharging,加油站與充電站 Fuel & EV Charging Stations,NO,挪威,能源,custom,verified,no_fuel_charging,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"挪威加油站 2,377 處、電動車充電站 2,897 處（OpenStreetMap，非官方；z6 起）"
+noSchools,中小學 Schools,NO,挪威,教育,custom,verified,no_schools,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"挪威學校 3,723 所（國中小 3,128、高中 595；Udir 學校名冊）"
+noHealthFacilities,醫院與專科醫療 Hospitals & Specialist Care,NO,挪威,醫療,custom,verified,no_health_facilities,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,挪威專科醫院、精神醫療院區 599 處（歐盟 GISCO 醫療設施 2026）
+noProtectedAreas,自然保護區 Protected Areas,NO,挪威,自然保育,custom,verified,no_protected_areas,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"挪威自然保護區 3,483 處（國家公園 41）＋Ramsar 濕地 54 處"
+noGlaciers,冰河 Glaciers,NO,挪威,環境氣候,custom,verified,no_glaciers,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"挪威冰河 6,743 條（NVE 冰河圖集，2018–2019 Sentinel-2 輪廓）"
+noLandslideEvents,山崩與雪崩事件 Landslide & Avalanche Events,NO,挪威,災害,custom,verified,no_landslide_events,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"挪威山崩事件 18,337 筆（NVE 全國資料庫：雪崩、落石、土石流、快黏土滑動等）"
+noMountainHuts,山屋 Mountain Huts,NO,挪威,運動休閒,custom,verified,no_mountain_huts,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,挪威山屋 957 處（有人管理山屋 215、無人避難小屋 742；OpenStreetMap，非官方）
+noContaminatedSites,土壤污染地 Contaminated Sites,NO,挪威,環境氣候,custom,verified,no_contaminated_sites,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"挪威土壤污染登記 15,655 處（依影響程度分色；預設只開不可接受與輕度污染）"
+noQuickClay,快黏土危險區 Quick-Clay Hazard Zones,NO,挪威,災害,custom,verified,no_quick_clay,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"挪威快黏土危險區 4,743 處（NVE；依危險度高、中、低分色）"
+noHydroStations,水文測站 Hydrological Stations,NO,挪威,水資源,custom,verified,no_hydro_stations,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"挪威水文測站 9,971 處（NVE；使用中 3,976、已停用 5,995）"
+noDams,水壩 Dams,NO,挪威,水資源,custom,verified,no_dams,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"挪威運轉中水壩 4,141 座（NVE；依功能分色）"
+noWastewaterPlants,污水處理廠 Wastewater Treatment Plants,NO,挪威,水資源,custom,verified,no_wastewater_plants,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"挪威運轉中污水處理廠 2,955 座（依處理原理分色）"
+noAquaculture,養殖場址 Aquaculture Sites,NO,挪威,海洋,custom,verified,no_aquaculture,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"挪威養殖場址 8,671 處（使用中 1,785）＋鮭鱒生產區 13 處"
+noKindergartens,幼兒園 Kindergartens,NO,挪威,教育,custom,verified,no_kindergartens,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"挪威幼兒園 4,602 處（Udir；公立 2,373、私立 2,218）"
+noShelters,公共防空避難所 Public Shelters,NO,挪威,災害,custom,verified,no_shelters,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,挪威公共防空避難所 555 處（DSB；依容納人數分級大小）
 usAdminBoundaries,行政區界 Administrative Boundaries,US,美國,底圖,custom,verified,us_admin_boundaries,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"美國行政區界（51 州、3,144 郡；Census CB 2025）"
 usPopulation,人口密度 Population Density（ACS 2020–2024）,US,美國,人口社經,custom,verified,us_population,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,美國人口與人口密度（ACS 2020–2024 5 年估計；州、郡、普查區三層級）
