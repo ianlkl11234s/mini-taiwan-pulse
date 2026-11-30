@@ -1,0 +1,10 @@
+import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+const src = readFileSync(new URL("./score.js", import.meta.url), "utf8").replace(/^\/\/.*$/mg, "");
+const code = `(${src.trim()})(${JSON.stringify({ focus: [], all: [], labelTopN: 0 })})`;
+const out = JSON.parse(JSON.parse(execFileSync("agent-browser", ["--session", "a2", "eval", code], { encoding: "utf8" })));
+console.log(out.occluders.map(o => `${o.l},${o.t}-${o.r},${o.b} ${o.cls}`).join("\n"));
+const draw = `(() => { document.querySelectorAll('.a2dbg').forEach(e=>e.remove()); const b=window.__map.getContainer().getBoundingClientRect(); for (const o of ${JSON.stringify(out.occluders)}) { const d=document.createElement('div'); d.className='a2dbg'; Object.assign(d.style,{position:'fixed',left:(b.left+o.l)+'px',top:(b.top+o.t)+'px',width:(o.r-o.l)+'px',height:(o.b-o.t)+'px',outline:'2px solid magenta',pointerEvents:'none',zIndex:99999}); document.body.appendChild(d);} return 'ok'; })()`;
+execFileSync("agent-browser", ["--session", "a2", "eval", draw]);
+execFileSync("agent-browser", ["--session", "a2", "screenshot", process.argv[2]]);
+execFileSync("agent-browser", ["--session", "a2", "eval", "document.querySelectorAll('.a2dbg').forEach(e=>e.remove())"]);
