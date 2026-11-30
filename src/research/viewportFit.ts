@@ -71,6 +71,11 @@ function isFullMapSurface(element: Element, rect: ViewportRect, viewport: Viewpo
     && rect.bottom - rect.top >= viewport.bottom - viewport.top - MIN_EDGE_SPACE_PX;
 }
 
+/** Only a flyout docked beside the rail is stretched to the map's left edge; the bottom-right legend keeps its own rect. */
+export function sidebarOccluderRect(rect: ViewportRect): ViewportRect {
+  return rect.left <= EDGE_ATTACH_PX ? { ...rect, left: 0 } : rect;
+}
+
 /**
  * Finds edge-docked UI only. Popups in the middle deliberately do not alter a bounds overview.
  * The selector list covers stable research UI; explicit registration covers the existing
@@ -86,9 +91,11 @@ function overlayRects(host: HTMLElement, containerRect: DOMRect, viewport: Viewp
   for (const element of candidates) {
     if (!visible(element)) continue;
     const local = localRect(element.getBoundingClientRect(), containerRect);
-    // `.layer-sidebar-scroll` is inside the 56px rail; reserve from the map's left edge,
-    // not from the flyout's x-position, so its whole parent panel is treated as one occluder.
-    const rect = local && element.matches(".layer-sidebar-scroll") ? { ...local, left: 0 } : local;
+    // A `.layer-sidebar-scroll` docked beside the 56px rail is a left flyout: reserve from the map's left
+    // edge, not from the flyout's x-position, so its whole parent panel is one occluder. The class is also
+    // used by the bottom-right legend (LegendPanel) -- that one is a corner card and must keep its own
+    // rect; stretching it to left:0 made it a full-width bottom strip and cut the safe height.
+    const rect = local && element.matches(".layer-sidebar-scroll") ? sidebarOccluderRect(local) : local;
     if (!rect || isFullMapSurface(element, rect, viewport)) continue;
     const touchesEdge = rect.left <= EDGE_ATTACH_PX || rect.top <= EDGE_ATTACH_PX
       || viewport.right - rect.right <= EDGE_ATTACH_PX || viewport.bottom - rect.bottom <= EDGE_ATTACH_PX;
