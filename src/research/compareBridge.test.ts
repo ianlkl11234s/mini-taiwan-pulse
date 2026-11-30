@@ -143,5 +143,7 @@ describe("MainMapConnection wiring (B1/B2)", () => {
     expect(source).toContain('throw new Error("COMPARE_SIDE_UNSUPPORTED_LAYER")');
     // two statistics layers on opposite sides need the overlap display mode (single mode would switch one off)
     expect(source).toContain('statisticsDisplayModeStore.setMode("overlap", layerVisibilityStore.getAll())');
+    // only the small-multiples control is re-applied when re-sent; other controls keep the "changed only" rule
+    expect(source).toContain("patch?.layerControl?.controlId === SMALL_MULTIPLES_CONTROL");
   });
 });

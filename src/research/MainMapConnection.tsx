@@ -438,8 +438,9 @@ export function MainMapConnection(props: Props) {
       if (scene.layerControl.controlId === SMALL_MULTIPLES_CONTROL) scene = { ...scene, layerControl: previous.current?.layerControl };
       else try { validateLayerControl(scene.layerControl, locked); } catch { scene = { ...scene, layerControl: previous.current?.layerControl }; }
     }
-    // A command re-sending the same small-multiples control (e.g. reopening after the user closed it) still applies.
-    const controlChanged = !!scene.layerControl && (!!patch?.layerControl || JSON.stringify(scene.layerControl) !== JSON.stringify(previous.current?.layerControl ?? null));
+    // A command re-sending the same small-multiples control (e.g. reopening after the user closed it) still applies;
+    // every other control keeps the old rule (apply only when it differs from the previous scene).
+    const controlChanged = !!scene.layerControl && ((patch?.layerControl?.controlId === SMALL_MULTIPLES_CONTROL) || JSON.stringify(scene.layerControl) !== JSON.stringify(previous.current?.layerControl ?? null));
     const compareChange = patch?.compare;
     let movement: Promise<boolean> = Promise.resolve(true);
     let rightMap: MapboxMap | null = null;
@@ -453,7 +454,8 @@ export function MainMapConnection(props: Props) {
       if (compareChange?.mode === "countries" && !isCountriesCompare(compareStore.getSnapshot()) && !patch?.right?.country) throw new Error("COMPARE_NOT_ACTIVE");
       // A slider with a statistics layer on each side needs two statistics layers on at once: the default
       // "single" display mode would switch the first one off, so switch to "overlap" (same as the panel option).
-      if (compareChange?.mode === "slider" && [...(compareChange.left ?? []), ...(compareChange.right ?? [])].filter(isStatisticsChoropleth).length >= 2 && statisticsDisplayModeStore.getSnapshot().mode !== "overlap") {
+      // Count every statistics layer that will be on (already-open ones too), not only the ones given a side.
+      if (compareChange?.mode === "slider" && (compareChange.left?.length || compareChange.right?.length) && Object.entries({ ...layerVisibilityStore.getAll(), ...(scene.layers ?? {}) }).filter(([key, on]) => on === true && isStatisticsChoropleth(key)).length >= 2 && statisticsDisplayModeStore.getSnapshot().mode !== "overlap") {
         statisticsDisplayModeStore.setMode("overlap", layerVisibilityStore.getAll());
       }
       // Only an explicit `pulse_set_layers`-style command (this render's own patch carrying

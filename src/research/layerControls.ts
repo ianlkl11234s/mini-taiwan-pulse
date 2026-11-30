@@ -59,9 +59,11 @@ function validateSmallMultiples(request: LayerControlRequest, locked: ReadonlySe
   if (locked.has(request.layerKey)) fail("LAYER_DENIED");
   if (!isStatisticsRenderLayer(request.layerKey)) fail("SMALL_MULTIPLES_NOT_STATISTICS");
   const state = smallMultiplesState(request.layerKey);
-  if (!equal(state.value, request.expectedValue)) fail("LAYER_CONTROL_EXPECTED_VALUE_MISMATCH");
   const value = request.value;
   if (!Array.isArray(value) || new Set(value).size !== value.length) fail("LAYER_CONTROL_VALUE_INVALID");
+  // Already showing exactly what was asked (e.g. the same command rendered again): nothing to check against.
+  const already = equal(state.value, [...value].sort());
+  if (!already && !equal(state.value, request.expectedValue)) fail("LAYER_CONTROL_EXPECTED_VALUE_MISMATCH");
   if (value.length === 0) return [];
   if (state.status === "not_loaded") fail("LAYER_CONTROL_OPTIONS_NOT_READY");
   if (state.status === "unsupported") fail("SMALL_MULTIPLES_UNSUPPORTED");
