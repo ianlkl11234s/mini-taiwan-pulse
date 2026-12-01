@@ -222,6 +222,8 @@
   "research.session.disconnectUnconfirmed": "Couldn't confirm the disconnect. Please try again.",
   "research.session.reconnecting": "Agent disconnected. Preparing a new connection…",
   "research.activity.log": "Agent activity log",
+  "research.activity.expand": "Expand Agent activity",
+  "research.activity.collapse": "Collapse Agent activity",
   "research.activity.latest": "Latest action",
   "research.activity.previous": "Previous actions",
   "research.session.staleRebuilding": "This tab's connection has expired. Preparing a new one…"

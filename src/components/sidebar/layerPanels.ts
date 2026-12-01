@@ -88,8 +88,17 @@ export const VIETNAM_THEMES = withoutStatisticsLayers(scopeThemes("VN"));
 export const THAILAND_THEMES = withoutStatisticsLayers(scopeThemes("TH"));
 /** 印尼（2026-11-23 第 0–4 波）：底圖、人口、交通、能源、災害、水資源、保育林、景點；統計不涵蓋。 */
 export const INDONESIA_THEMES = withoutStatisticsLayers(scopeThemes("ID"));
+/** 美國（2026-11-25 第 0–1 波）：底圖、人口、交通、能源；統計不涵蓋。 */
+export const UNITED_STATES_THEMES = withoutStatisticsLayers(scopeThemes("US"));
+/** 挪威（2026-12-01 第 0、1、3–7 波）：25 層；統計不涵蓋。 */
+export const NORWAY_THEMES = withoutStatisticsLayers(scopeThemes("NO"));
+/** 愛沙尼亞（2026-12-01 第 0、1、3–9 波）：統計不涵蓋。 */
+export const ESTONIA_THEMES = withoutStatisticsLayers(scopeThemes("EE"));
 /** 中國（2026-11-13 第 0–1 波，站主限定）：底圖、人口、交通、能源；統計不涵蓋。 */
 export const CHINA_THEMES = withoutStatisticsLayers(scopeThemes("CN"));
+/** 波多黎各、關島（2026-11-25 第 0–1 波）：底圖、人口、交通、能源；統計不涵蓋。 */
+export const PUERTO_RICO_THEMES = withoutStatisticsLayers(scopeThemes("PR"));
+export const GUAM_THEMES = withoutStatisticsLayers(scopeThemes("GU"));
 
 /** 台灣：沿用全站大分類（`THEME_MACRO_GROUPS`，同時決定 THEMES 排序）。 */
 const TAIWAN_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(MAIN_THEMES);
@@ -159,8 +168,16 @@ export const VIETNAM_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(VIETNAM
 export const THAILAND_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(THAILAND_THEMES);
 /** 印尼：沿用全站大分類。 */
 export const INDONESIA_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(INDONESIA_THEMES);
+/** 美國：沿用全站大分類。 */
+export const UNITED_STATES_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(UNITED_STATES_THEMES);
+/** 挪威：沿用全站大分類。 */
+export const NORWAY_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(NORWAY_THEMES);
+/** 愛沙尼亞：沿用全站大分類。 */
+export const ESTONIA_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(ESTONIA_THEMES);
 /** 中國：沿用全站大分類。 */
 export const CHINA_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(CHINA_THEMES);
+export const PUERTO_RICO_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(PUERTO_RICO_THEMES);
+export const GUAM_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(GUAM_THEMES);
 
 /** 英國：沿用全站大分類。 */
 export const UK_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(UK_THEMES);
@@ -181,7 +198,12 @@ const COUNTRY_LAYER_THEMES: Record<CountryCode, { themes: ThemeDef[]; macroGroup
   VN: { themes: VIETNAM_THEMES, macroGroups: VIETNAM_MACRO_GROUPS },
   TH: { themes: THAILAND_THEMES, macroGroups: THAILAND_MACRO_GROUPS },
   ID: { themes: INDONESIA_THEMES, macroGroups: INDONESIA_MACRO_GROUPS },
+  US: { themes: UNITED_STATES_THEMES, macroGroups: UNITED_STATES_MACRO_GROUPS },
+  NO: { themes: NORWAY_THEMES, macroGroups: NORWAY_MACRO_GROUPS },
+  EE: { themes: ESTONIA_THEMES, macroGroups: ESTONIA_MACRO_GROUPS },
   CN: { themes: CHINA_THEMES, macroGroups: CHINA_MACRO_GROUPS },
+  PR: { themes: PUERTO_RICO_THEMES, macroGroups: PUERTO_RICO_MACRO_GROUPS },
+  GU: { themes: GUAM_THEMES, macroGroups: GUAM_MACRO_GROUPS },
 };
 
 /** 某國在「圖層」入口的主題樹。 */
