@@ -411,8 +411,6 @@ export type GeneratedStaticKey =
   | "globe.closeCard"
   | "globe.collapse"
   | "globe.collapseAria"
-  | "globe.dismiss"
-  | "globe.dismissRemember"
   | "globe.edgeAria"
   | "globe.edgeRow"
   | "globe.highlights"

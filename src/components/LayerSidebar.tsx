@@ -5,7 +5,7 @@ import { LAYER_COLORS, THEMES } from "./sidebar/layerCatalog";
 import { SURFACE, FONT_CJK, RADIUS, FONT_SIZE } from "../styles/designTokens";
 import { isStatisticsRenderLayer } from "../data/regionalStatisticsRecipes";
 // 與桌機 IconRailSidebar 共用同一套面板元件與四個入口定義（layer-panel-unify P7）
-import { LayersPanel } from "./sidebar/LayersPanel";
+import { GlobeOverviewToggleInline, LayersPanel } from "./sidebar/LayersPanel";
 import { LAYER_PANELS, resolveLayerPanel, STATISTICS_ALL_OFF_KEYS, type LayerPanelId } from "./sidebar/layerPanels";
 import { countryStore, useCountry, type CountryFlyMode } from "../state/countryStore";
 import type { CountryCode } from "../constants/countries";
@@ -267,24 +267,31 @@ function SidebarContent({
           return <button key={entry.id} type="button" role="tab" aria-selected={active} onClick={() => setTab(entry.id)} style={{ flex: 1, minWidth: 0, border: "none", borderRadius: RADIUS.lg, padding: "6px 4px", cursor: "pointer", background: active ? ROW_ACTIVE : "transparent", color: active ? TEXT_STRONG : DIM, fontSize: FONT_SIZE.md, fontWeight: 700, fontFamily: FONT_CJK }}>{t(`panel.${entry.id}.short`)}</button>;
         })}
       </div>
-      {onMemberToggle && (
-        <button
-          type="button"
-          onClick={onMemberToggle}
-          style={{
-            display: "flex", alignItems: "center", gap: 6, margin: "0 12px 6px", padding: "6px 8px",
-            border: "none", borderRadius: RADIUS.lg, cursor: "pointer",
-            background: memberActive ? ALLOFF_BG : "transparent",
-            color: TEXT_STRONG, fontSize: FONT_SIZE.md, fontFamily: FONT_CJK,
-          }}
-        >
-          <User size={14} /> {t("sidebar.mine")}
-        </button>
+      {/* 手機：「我的」與地球總覽開關同一行（§5.47：底部面板半開放不下國家選單列下方那一列）；開關只在圖層分頁 */}
+      {(onMemberToggle || (isMobile && panel.id === "layers")) && (
+        <div style={{ display: "flex", alignItems: "center", gap: 8, margin: "0 12px 6px" }}>
+          {onMemberToggle && (
+            <button
+              type="button"
+              onClick={onMemberToggle}
+              style={{
+                display: "flex", alignItems: "center", gap: 6, padding: "6px 8px", flex: isMobile && panel.id === "layers" ? "0 0 auto" : 1,
+                border: "none", borderRadius: RADIUS.lg, cursor: "pointer",
+                background: memberActive ? ALLOFF_BG : "transparent",
+                color: TEXT_STRONG, fontSize: FONT_SIZE.md, fontFamily: FONT_CJK,
+              }}
+            >
+              <User size={14} /> {t("sidebar.mine")}
+            </button>
+          )}
+          {isMobile && panel.id === "layers" && <GlobeOverviewToggleInline />}
+        </div>
       )}
       <LayersPanel
         // 切國家要 remount：主題收合狀態只在掛載時讀 defaultCollapsed
         key={`${panel.id}:${panel.countryScoped ? country : ""}`}
         panelId={panel.id}
+        globeToggleInline={isMobile}
         availablePanelIds={panelIds}
         country={country}
         covered={panel.covered}

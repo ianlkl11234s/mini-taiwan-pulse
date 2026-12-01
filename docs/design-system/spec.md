@@ -1181,7 +1181,7 @@
 - **禁止**：用 7 個 Badge 拼；把星期換算成「每週 N 次」取代格子；popup 內畫圖例色塊（§5.2）。
 - **實作**：`src/components/featureInfo/WeekdayGrid.tsx`；使用處 `src/components/featureInfo/krEcoWastePanels.tsx`（`KrWasteDisposalRulesPanel`）。
 
-### 5.47 地球總覽（2026-12-01，第一、二階段）
+### 5.47 地球總覽（2026-12-01，第一～三階段＋關閉方式定案）
 
 站主 2026-12-01 看過設計稿（樣式 3「上色＋小國圓點」）同意。拉遠到看見整個地球時，一眼看出「哪些國家有資料、多寡」。
 
@@ -1191,16 +1191,24 @@
 - **圖層順序**：插在「第一個資料圖層」與「第一個底圖地名」中較前者之前（`globeBeforeId`；底圖＝source `composite`／`mapbox`／`mapbox-dem`），只蓋底圖的面與線，不擋資料圖層也不攔點擊；之後加進來的資料圖層若插到下面，`styledata` 後把總覽搬回去。換底圖後在 `style.load`／`idle` 重掛。
 - **小國圓點**：國土範圍（`bboxes` 面積和）< 4 平方度的國家（目前關島、波多黎各）在 `camera.center` 另加 5px 圓點（同色 0.72、1px 描邊：暗 `textStrong`／淡白）。
 - **國碼標籤**：每國一個 Mapbox Marker，錨點 `camera.center`；內容＝國碼（600）＋圖層數（`textMuted`），`FONT_DATA` `FONT_SIZE.sm`、padding `1px 5px`、`SURFACE.strong` 底、1px `BORDER.strong`、`RADIUS.md`（淡色用 `--light-*`）。國土範圍 < 10 平方度的國家（台灣、關島、波多黎各）標籤放錨點右側 8px，不把整個國家或圓點蓋住；其他置中（南韓、愛爾蘭等右移會壓到日本、英國的標籤）。地球投影時，和畫面中心角距 > **60°**（`GLOBE_EDGE_MAX_ANGLE`，含背面）的國家不標國碼（國土照樣上色），改列在下方邊緣列；平面投影（衛星底圖）不判斷、全標。Marker 根元素 `pointer-events: none !important`（Mapbox 會寫 inline `auto`），只有標籤本體可點（藏起來的是 `visibility: hidden`，不攔點擊）。手機標籤只標國碼、不標圖層數。
-- **說明列**：畫面上方中央膠囊（top `60px ＋ --top-bar-shift`、`RADIUS.pill`、`SURFACE.strong`＋1px `BORDER.panel`＋`blur(12px)`、padding `4px 12px`、`FONT_SIZE.sm`）：「N 國有資料」（600；N＝這位使用者看得到、圖層數 > 0 的國家數）＋四級圖例（12×8 色塊＋`FONT_DATA` 區間）＋「個圖層」。只說明、不可點（`pointer-events: none`），層級 `Z_INDEX.mapOverlay`。1280×720 不與右上工具列、品牌列重疊。手機不畫說明列，只畫上色與標籤。文案 `globe.withData`、`globe.layersUnit`（三語）。
+- **說明列**：畫面上方中央膠囊（top `60px ＋ --top-bar-shift`、`RADIUS.pill`、`SURFACE.strong`＋1px `BORDER.panel`＋`blur(12px)`、padding `4px 4px 4px 12px`、`FONT_SIZE.sm`）：「N 國有資料」（600；N＝這位使用者看得到、圖層數 > 0 的國家數）＋四級圖例（12×8 色塊＋`FONT_DATA` 區間）＋「個圖層」＋右側文字按鈕「收起」（見下方「關閉與重新打開」）。列本身不吃點擊（`pointer-events: none`），只有「收起」在列顯示時可點；層級 `Z_INDEX.mapOverlay`。1280×720 不與右上工具列、品牌列重疊。**無障礙**：`role="status"` 放在「N 國有資料」標題文字上，不放整列（列裡有按鈕，status 區不該含互動元件）；列隱藏時 `aria-hidden`、「收起」`tabIndex=-1`。文案 `globe.withData`、`globe.layersUnit`（三語）。
 - **淡入淡出**：上色、外框、圓點走 paint transition 250ms；標籤與說明列 CSS opacity 200ms；`prefers-reduced-motion` 時 0ms。
 - **國界資料**：devDependency `world-atlas` 的 `countries-50m.json`（Natural Earth，公有領域），`scripts/countries/gen-globe-shapes.ts` 只取國家清單裡的國家，產生 `src/map/globeCountryShapes.generated.json`（座標 2 位小數；1 位會讓環自我相交、半透明上色出現疊色斜線；約 467KB、gzip 約 137KB）。總覽第一次出現時才 `import()`，登記 loadingRegistry。國碼對照 `NATURAL_EARTH_IDS`（`src/map/__tests__/globeShapesCodegen.ts`）：新國家沒填 tsc 紅，id 錯或產生檔過期測試紅。
 - **點國家（第二階段）**：總覽顯示中點有資料的國家（國土、小國圓點、標籤）開國家卡；點空白或卡片關閉鈕關卡。**資料圖層命中優先**：`useMapInteraction` 的 click 只有在立體物件、`GIS_LAYERS`（`gisClickQuery` 順序）、raster／氣候讀值都沒接手時才呼叫 `unclaimedClickRef`，總覽在那裡用 `globeCountryAt(map, point)`（只查總覽自己的圖層，小國圓點優先）認國家。標籤在 `pointerdown` 記下國碼（1 秒內有效），因為地圖 click 的 `originalEvent.target` 是畫布容器、認不出標籤。資料 popup 打開、總覽收起時國家卡關閉。**標籤避讓（第三輪）**：地圖停穩（`moveend`）後量一次標籤的螢幕矩形，貪婪法依圖層數由多到少放（開著國家卡的國家最先），和已放的重疊（含 2px 間距）就不畫（國土照畫），桌機列進邊緣列；純函式 `resolveLabelCollisions`。手機同規則（被擠掉的靠卡片底部 chip 排找）。被點的國家外框改 `textStrong`（淡色 `LIGHT.textStrong`）2px（小國圓點描邊 2.5px）。不自動切國家。
 - **國家卡（桌機）**：位置與外殼同 §5.42 提示卡（`.country-hint`：top `88px ＋ --top-bar-shift`、`right` 跟著 Monitor split 讓位、`Z_INDEX.toolbar`），寬 290px；§5.42 提示卡（例：開著卻看不到的圖層）同時出現時，國家卡排到它下面 8px（監看兄弟元素與提示卡尺寸）。由上而下：①`CountryChip`＋國名＋關閉鈕（24×24 `X`）；②「N 個圖層 · M 個主題」（N 同 §5.41 圖層數；M＝主題樹裡這位使用者至少看得到 1 層的主題數）；③前 6 個主題 chip（依層數多到少，同數維持主題樹順序；主題名＋`FONT_DATA` 層數，`RADIUS.pill`、1px `border-soft`）；④「代表圖層」最多 3 列：圖層名＋「打開」（C2 一般按鈕）＝切到該國（`countryStore.set`＋飛國家預設鏡頭，同選單選國家）＋確保國家包＋開該層＋圖層面板跳到該國（`pulse:explore-layers`）；⑤C2 主要按鈕「切換到{國名}」（同選單選國家；已是目前國家時文字改「看{國名}的圖層」，只飛預設鏡頭）＋一般按鈕「釘選／取消釘選」（`pinnedCountries`，已滿 3 國時灰掉，tooltip 沿用 `country.pinFull`）。代表圖層清單 `src/constants/countryHighlights.ts`（站主指定；沒列的國家自動取最大主題在主題樹順序的前 3 層）。國家預設鏡頭看不到的代表圖層（只有某城市、或縮放門檻較高）項目帶選填 `camera`，「打開」改飛到那裡：zoom＝該層最小顯示縮放＋0.5，center＝局部資料取 `layerCoverage` 範圍框中心、全國資料取資料密集處（PMTiles 檔頭 center，實測太稀就換）；測試擋 zoom 必須大於國家預設、center 必須在該國 `bboxes` 內；測試擋 key 存在、屬於該國、非站主限定、非暫緩上線，非站主略過看不到的層。內容組裝純函式 `map/globeCountryCardModel.ts`。
 - **邊緣列（桌機）**：下方中央膠囊（bottom 24px、`RADIUS.pill`、`SURFACE.strong`＋`BORDER.panel`＋`blur(12px)`、`Z_INDEX.mapOverlay`），前綴「這一面看不清楚的國家」＋角距 > 60° 或在背面的有資料國家 chip（`CountryChip`＋國名）；最寬 `min(560px, 100vw − 720px)`，放不下橫向捲動；全部看得清楚時整列不畫。點 chip＝`flyTo` 該國 `camera.center`、縮放維持目前（最多 2.8，不越過門檻收起總覽）＋開國家卡。1280×720 不與左下時間軸列、右下導覽欄重疊（實測：列 x 360–920，時間軸到 x 327、導覽欄從 x 1234）。
-- **手機（第二階段）**：上色、圓點照常；標籤只標國碼；沒有上方說明列、沒有邊緣列。點國家→國家卡從底部升起（`position: fixed`、左右 10px、bottom `--mobile-sheet-inset ＋ 57px`，讓出版權列與墊高的 Mapbox logo，同手機比例尺；最高 60vh 內捲），內容同桌機；卡片底部多一排全部有資料國家 chip（橫向捲動、目前那顆 `textStrong` 外框、自動捲入視野），點 chip 轉過去並換卡。底部「圖層與搜尋」面板展開時國家卡關閉。
-- **選單入口**：國家選單底部固定一列「在地球上看全部國家」（見 §5.41）送出 `pulse:globe-overview`，總覽收到後 `flyTo` 縮放 1.6、緯度 20、經度沿用目前、傾斜與旋轉歸零；不換國家。
-- **文案**（三語，`globe.*`）：`cardSummary`、`highlights`、`open`、`switchTo`、`viewLayers`、`pin`／`unpin`、`closeCard`、`edgeRow`、`edgeAria`、`allCountries`、`seeAll`。
-- **實作**：`src/components/GlobeOverview.tsx`＋`globeOverview.css`、`src/hooks/useGlobeOverview.ts`、`src/map/{globeOverviewModel.ts,globeOverviewLayers.ts,globeCountryCardModel.ts}`、`src/constants/countryHighlights.ts`、`src/components/sidebar/countryLayerCounts.ts`、`useMapInteraction` 的 `unclaimedClickRef`；掛在 `App.tsx` 視野提示卡旁。
+- **手機（第二階段）**：上色、圓點照常；標籤只標國碼；沒有邊緣列。說明列精簡成「N 國有資料」＋「收起」（不放圖例），放在時間列下方（top `124px ＋ --top-bar-shift`，不壓時間刻度）。點國家→國家卡從底部升起（`position: fixed`、左右 10px、bottom `--mobile-sheet-inset ＋ 57px`，讓出版權列與墊高的 Mapbox logo，同手機比例尺；最高 60vh 內捲），內容同桌機；卡片底部多一排全部有資料國家 chip（橫向捲動、目前那顆 `textStrong` 外框、自動捲入視野），點 chip 轉過去並換卡。底部「圖層與搜尋」面板展開時國家卡關閉。
+- **選單入口**：國家選單搜尋框下固定一列「在地球上看全部國家」（見 §5.41）送出 `pulse:globe-overview`，總覽收到後**把「各國資料總覽」開關打開**，再 `flyTo` 縮放 1.6、緯度 20、經度沿用目前、傾斜與旋轉歸零；不換國家。
+- **關閉與重新打開（2026-12-01 站主從四個試用案選定）**：
+  - **開關列**：「圖層」面板（各國圖層那個入口，不是世界面板）國家選單列正下方、搜尋框之上一列「各國資料總覽」開關，外觀同一般圖層列（`ListRow`：`Globe2` 14px，開時 `TEXT_STRONG`、關時 `DIM`＋§5.10 列開關），預設開。每個國家的面板都有，不屬於任何國家；**不受「全部關閉」影響**（全部關閉只關該國資料圖層）。
+  - **說明列「收起」**：有文字的按鈕（不是只有 ×，站主找不到小 ×）：`RADIUS.pill`、1px `BORDER.panel`、透明底、padding `2px 10px`、hover `control-bg-hover`；按了＝把同一個開關關掉。`aria-label`／`title`「收起各國資料總覽（可在圖層面板重新打開）」。
+  - **狀態**：記在 localStorage（`pulse.globeOverview.toggleOff`＝"1" 表示關），重新整理後維持；關掉後拉遠不出現，從開關或選單入口打開就恢復。
+  - **縮放 ≥ 3 的提示**：開關開著但目前縮放 ≥ 3（總覽本來就不顯示）時，開關列名稱下方小字「拉遠到地球尺度時顯示」（`FONT_SIZE.sm` `DIM`）；不自動移動鏡頭。
+  - **世界圖層**：開著世界面板的全球圖層（地震、風場、海流…）時**照樣出現**，由使用者自己收起；不做自動隱藏（站主比較過「世界圖層開著就不出現」的甲案，不採用）。
+  - **手機**：底部面板半開只有約 180px（`MobileBottomSheet` half），國家選單列下方放不下；開關改放在面板上方「我的」那一行右側（`GlobeOverviewToggleInline`：`Globe2`＋「各國資料總覽」＋列開關，同一個狀態），半開不捲動就看得到；小字提示改放 `title`。
+  - 文案 `globe.toggleRow`、`toggleAria`、`toggleHint`、`collapse`、`collapseAria`（三語）；狀態 `src/map/globeOverviewToggle.ts`。
+- **文案**（三語，`globe.*`）：`cardSummary`、`highlights`、`open`、`switchTo`、`viewLayers`、`pin`／`unpin`、`closeCard`、`edgeRow`、`edgeAria`、`allCountries`、`seeAll`、`toggleRow`、`toggleAria`、`toggleHint`、`collapse`、`collapseAria`。
+- **實作**：`src/components/GlobeOverview.tsx`＋`globeOverview.css`、`src/hooks/useGlobeOverview.ts`、`src/map/{globeOverviewModel.ts,globeOverviewLayers.ts,globeCountryCardModel.ts,globeOverviewToggle.ts}`、`src/constants/countryHighlights.ts`、`src/components/sidebar/countryLayerCounts.ts`、`useMapInteraction` 的 `unclaimedClickRef`；掛在 `App.tsx` 視野提示卡旁。
 
 ## 6. 文案規則
 

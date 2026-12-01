@@ -16,8 +16,8 @@ import { PanelHeader as SharedPanelHeader } from "./PanelHeader";
 import { StatisticsModeControl } from "./StatisticsModeControl";
 import { MedicalStatisticsGroupControls } from "./MedicalStatisticsGroupControls";
 import { ExpandedControls } from "./ExpandedControls";
-import { LayerRow, ListRow } from "./LayerRow";
-import { GLOBE_DISMISS_MODE, setGlobeOverviewToggle, useGlobeDismissState } from "../../map/globeOverviewDismiss";
+import { LayerRow, ListRow, RailToggle } from "./LayerRow";
+import { setGlobeOverviewOn, useGlobeOverviewToggle } from "../../map/globeOverviewToggle";
 import { PinnedOpenLayers } from "./PinnedOpenLayers";
 import { groupPinnedOpenLayers } from "./pinnedOpenGroups";
 import { MacroGroupLabel, SubGroupLabel, ThemeBanner } from "./ThemeBanner";
@@ -29,24 +29,41 @@ import { useAllCountryPacks } from "../../countries/packs";
 export { LAYER_ICONS };
 
 /**
- * 地球總覽關閉方式試用版（丙：世界面板最上方；丁：圖層面板國家選單列下方）的「各國資料總覽」開關列，外觀同一般圖層列。
- * `withHint`（丁）：開著但目前不在地球尺度時，列下方小字「拉遠到地球尺度時顯示」（不移動鏡頭）。
+ * 地球總覽（§5.47）「各國資料總覽」開關列：圖層面板國家選單列下方，外觀同一般圖層列；不屬於任何國家、不受「全部關閉」影響。
+ * 開著但目前不在地球尺度時，列下方小字「拉遠到地球尺度時顯示」（不移動鏡頭）。
  */
-function GlobeOverviewToggleRow({ withHint = false }: { withHint?: boolean }) {
+function GlobeOverviewToggleRow() {
   const { DIM, TEXT_STRONG } = useRailTheme();
   const { t } = useLocale();
-  const { toggleOn, globeScale } = useGlobeDismissState();
-  const flip = () => setGlobeOverviewToggle(!toggleOn);
+  const { on, globeScale } = useGlobeOverviewToggle();
+  const flip = () => setGlobeOverviewOn(!on);
   return (
     <ListRow
       label={t("globe.toggleRow")}
       ariaLabel={t("globe.toggleAria")}
-      icon={<Globe2 size={14} color={toggleOn ? TEXT_STRONG : DIM} style={{ flexShrink: 0 }} aria-hidden />}
-      sub={withHint && toggleOn && !globeScale ? t("globe.toggleHint") : undefined}
-      active={toggleOn}
+      icon={<Globe2 size={14} color={on ? TEXT_STRONG : DIM} style={{ flexShrink: 0 }} aria-hidden />}
+      sub={on && !globeScale ? t("globe.toggleHint") : undefined}
+      active={on}
       onClick={flip}
-      toggle={{ on: toggleOn, onChange: flip, label: t("globe.toggleAria") }}
+      toggle={{ on, onChange: flip, label: t("globe.toggleAria") }}
     />
+  );
+}
+
+/**
+ * 手機版（§5.47）：底部面板半開只有約 180px，國家選單列下方放不下，改放在「我的」那一行右側的精簡開關
+ * （同一個狀態；省略小字提示，改放 title）。
+ */
+export function GlobeOverviewToggleInline() {
+  const { DIM, TEXT_STRONG } = useRailTheme();
+  const { t } = useLocale();
+  const { on, globeScale } = useGlobeOverviewToggle();
+  return (
+    <span title={on && !globeScale ? t("globe.toggleHint") : undefined} style={{ display: "inline-flex", alignItems: "center", gap: 6, marginLeft: "auto", fontSize: FONT_SIZE.md, color: on ? TEXT_STRONG : DIM, fontFamily: FONT_CJK, whiteSpace: "nowrap" }}>
+      <Globe2 size={14} aria-hidden />
+      <span aria-hidden>{t("globe.toggleRow")}</span>
+      <RailToggle on={on} onChange={() => setGlobeOverviewOn(!on)} label={t("globe.toggleAria")} />
+    </span>
   );
 }
 
@@ -93,6 +110,8 @@ export interface LayersPanelProps {
   onClose?: () => void;
   /** 本面板是哪個入口；給了且有 `onSearchInPanel` 才會顯示「其他面板還有 N 筆」 */
   panelId?: LayerPanelId;
+  /** 手機：地球總覽開關不在國家選單列下方，由外層放在「我的」那一行（`GlobeOverviewToggleInline`） */
+  globeToggleInline?: boolean;
   /** 目前看得到的入口；「其他面板還有 N 筆」只算這些。未給＝全部。 */
   availablePanelIds?: readonly LayerPanelId[];
   /** 切到另一個入口並帶入關鍵字（P9）；`country` 有值時同時切國家主體（不飛鏡頭） */
@@ -118,7 +137,7 @@ export function LayersPanel({
   onAllOff, onBulkSetVisibility, onClose,
   favoriteKeys, onToggleFavorite, allOffKeys,
   statisticsModeControl = false,
-  panelId, availablePanelIds, onSearchInPanel,
+  panelId, availablePanelIds, onSearchInPanel, globeToggleInline = false,
   country = DEFAULT_COUNTRY, onCountrySelect, covered = true,
 }: LayersPanelProps) {
   const { ALLOFF_BG, ALLOFF_BORDER, INACTIVE_TEXT, SEARCH_BG, DIM, TEXT_STRONG, COLOR_SCHEME } = useRailTheme();
@@ -201,14 +220,9 @@ export function LayersPanel({
     });
   };
 
-  // 地球總覽關閉方式試用版丙（go=c）：世界面板最上方一列「各國資料總覽」開關；「全部關閉」也關掉它
-  const globeToggleRow = panelId === "world" && GLOBE_DISMISS_MODE === "c";
-  const baseAllOff = allOffKeys && onBulkSetVisibility
+  const allOff = allOffKeys && onBulkSetVisibility
     ? () => onBulkSetVisibility(allOffKeys, false)
     : onAllOff;
-  const allOff = baseAllOff && globeToggleRow
-    ? () => { baseAllOff(); setGlobeOverviewToggle(false); }
-    : baseAllOff;
 
   return (
     <>
@@ -259,8 +273,8 @@ export function LayersPanel({
           </button>
         </div>
       )}
-      {/* 地球總覽關閉方式試用版丁（go=d）：圖層面板國家選單列正下方，不屬於任何國家、不受「全部關閉」影響 */}
-      {panelId === "layers" && GLOBE_DISMISS_MODE === "d" && <div style={{ paddingBottom: 4 }}><GlobeOverviewToggleRow withHint /></div>}
+      {/* 地球總覽開關（§5.47）：圖層面板國家選單列正下方；手機改放在「我的」那一行（globeToggleInline） */}
+      {panelId === "layers" && !globeToggleInline && <div style={{ paddingBottom: 4 }}><GlobeOverviewToggleRow /></div>}
       {/* Search Bar（仿 Locations，主題感知）*/}
       <div style={{ padding: "0 12px 4px" }}>
         <div
@@ -302,7 +316,6 @@ export function LayersPanel({
           padding: "0 0 8px",
         }}
       >
-        {globeToggleRow && !q && <GlobeOverviewToggleRow />}
         {q ? (
           <>
             {searchResults.length === 0 ? (

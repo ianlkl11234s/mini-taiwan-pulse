@@ -258,8 +258,6 @@
   "globe.edgeAria": "轉到{country}",
   "globe.allCountries": "有資料的國家",
   "globe.seeAll": "在地球上看全部國家",
-  "globe.dismiss": "收起地球總覽（重新整理前不再自動出現）",
-  "globe.dismissRemember": "收起地球總覽（之後都不再自動出現）",
   "globe.toggleRow": "各國資料總覽",
   "globe.toggleAria": "拉遠時顯示各國資料總覽",
   "globe.collapse": "收起",

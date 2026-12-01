@@ -13,17 +13,7 @@ import {
   type GlobeCountry,
 } from "../map/globeOverviewModel";
 import { globeCountryAt } from "../map/globeOverviewLayers";
-import {
-  GLOBE_DISMISS_MODE,
-  GLOBE_FORCE_END_ZOOM,
-  dismissGlobeOverview,
-  endGlobeOverviewForce,
-  globeOverviewAllowed,
-  onGlobeOverviewRequested,
-  setGlobeOverviewToggle,
-  setGlobeScale,
-  useGlobeDismissState,
-} from "../map/globeOverviewDismiss";
+import { setGlobeOverviewOn, setGlobeScale, useGlobeOverviewToggle } from "../map/globeOverviewToggle";
 import { globeCardModel } from "../map/globeCountryCardModel";
 import type { HighlightCamera } from "../constants/countryHighlights";
 import { countryDef, type CountryCode } from "../constants/countries";
@@ -213,7 +203,6 @@ function GlobeCountryCard({
 export function GlobeOverview({
   map,
   enabled,
-  worldLayerOn,
   isPrivateView,
   isDarkTheme,
   isMobile,
@@ -227,8 +216,6 @@ export function GlobeOverview({
 }: {
   map: MapboxMap | null;
   enabled: boolean;
-  /** 世界面板有圖層開著（關閉方式試用版甲：開著時不自動出現） */
-  worldLayerOn: boolean;
   isPrivateView: () => boolean;
   isDarkTheme: boolean;
   isMobile: boolean;
@@ -247,11 +234,10 @@ export function GlobeOverview({
   const [selected, setSelected] = useState<CountryCode | null>(null);
   // 標籤按下時記下國碼與時間：地圖 click 的 target 是畫布容器，認不出標籤，只能靠這個（過 1 秒就不算）
   const labelPressRef = useRef<{ code: CountryCode; at: number } | null>(null);
-  // 關閉方式三案試用版（網址 go=a|b|c，見 globeOverviewDismiss.ts）；沒帶 go 時恆為 true
-  const dismissState = useGlobeDismissState();
-  const allowed = globeOverviewAllowed(GLOBE_DISMISS_MODE, dismissState, worldLayerOn);
+  // 「各國資料總覽」開關（圖層面板那一列＋說明列「收起」，§5.47）；關掉就不出現
+  const { on: toggleOn } = useGlobeOverviewToggle();
   const { shown, countries, edge } = useGlobeOverview({
-    map, enabled: enabled && allowed, isPrivateView, isDark: isDarkTheme, selected, compactLabels: isMobile,
+    map, enabled: enabled && toggleOn, isPrivateView, isDark: isDarkTheme, selected, compactLabels: isMobile,
     onLabelPress: (code) => { labelPressRef.current = { code, at: Date.now() }; },
   });
   const selectedValid = selected && shown && countries.some((c) => c.code === selected) ? selected : null;
@@ -280,34 +266,20 @@ export function GlobeOverview({
     };
   }, [map, shown, countries, unclaimedClickRef]);
 
-  // 國家選單底部「在地球上看全部國家」：拉遠到總覽（經度沿用、緯度 20），不換國家
+  // 國家選單「在地球上看全部國家」：打開開關、拉遠到總覽（經度沿用、緯度 20），不換國家
   useEffect(() => {
     if (!map) return;
     const onRequest = () => {
-      onGlobeOverviewRequested();
-      forceArmedRef.current = false;
+      setGlobeOverviewOn(true);
       map.flyTo({ center: [map.getCenter().lng, GLOBE_OVERVIEW_LAT], zoom: GLOBE_OVERVIEW_ZOOM, pitch: 0, bearing: 0, speed: 1.2 });
     };
     window.addEventListener(GLOBE_OVERVIEW_REQUEST_EVENT, onRequest);
     return () => window.removeEventListener(GLOBE_OVERVIEW_REQUEST_EVENT, onRequest);
   }, [map]);
 
-  // 甲：選單叫出的強制出現，等真的拉遠（< 3）之後再拉近到 ≥ 3.2 才結束（飛過去的途中縮放還很大，不能一開始就結束）
-  const forceArmedRef = useRef(false);
+  // 開關列要知道現在是不是地球尺度（≥ 3 時提示「拉遠到地球尺度時顯示」）
   useEffect(() => {
-    if (!map || GLOBE_DISMISS_MODE !== "a" || !dismissState.forced) return;
-    const onZoom = () => {
-      const z = map.getZoom();
-      if (z < GLOBE_FORCE_END_ZOOM - 0.2) forceArmedRef.current = true;
-      else if (forceArmedRef.current && z >= GLOBE_FORCE_END_ZOOM) endGlobeOverviewForce();
-    };
-    map.on("zoom", onZoom);
-    return () => { map.off("zoom", onZoom); };
-  }, [map, dismissState.forced]);
-
-  // 丁：圖層面板開關列要知道現在是不是地球尺度（≥ 3 時提示「拉遠到地球尺度時顯示」）
-  useEffect(() => {
-    if (!map || GLOBE_DISMISS_MODE !== "d") return;
+    if (!map) return;
     const onZoom = () => setGlobeScale(map.getZoom() < GLOBE_OVERVIEW_MAX_ZOOM);
     onZoom();
     map.on("zoom", onZoom);
@@ -323,14 +295,12 @@ export function GlobeOverview({
   if (!map || countries.length === 0) return null;
   const accent = isDarkTheme ? COLORS.accent : LIGHT.accent;
   const chipColor = isDarkTheme ? COLORS.textStrong : LIGHT.textStrong;
-  const canDismiss = GLOBE_DISMISS_MODE === "a" || GLOBE_DISMISS_MODE === "b";
-  const hasBarButton = canDismiss || GLOBE_DISMISS_MODE === "d";
   const edgeCountries = edge.filter((code) => countries.some((c) => c.code === code));
   return (
     <>
-      {(!isMobile || hasBarButton) && (
-        <div
-          className={`globe-ov-bar${shown ? " is-visible" : ""}${isDarkTheme ? "" : " globe-ov-bar--light"}${isMobile ? " globe-ov-bar--mobile" : ""}${hasBarButton ? " globe-ov-bar--dismissable" : ""}`}
+      {/* 說明列：標題文字是 role="status"（列裡有按鈕，不把整列當 status）；手機只放標題＋「收起」，在時間列下方 */}
+      <div
+          className={`globe-ov-bar${shown ? " is-visible" : ""}${isDarkTheme ? "" : " globe-ov-bar--light"}${isMobile ? " globe-ov-bar--mobile" : ""}`}
           style={{ top: isMobile ? "calc(124px + var(--top-bar-shift, 0px))" : "calc(60px + var(--top-bar-shift, 0px))" }}
           aria-hidden={!shown}
         >
@@ -342,32 +312,17 @@ export function GlobeOverview({
             </span>
           ))}
           {!isMobile && <span className="globe-ov-bar__unit">{t("globe.layersUnit")}</span>}
-          {GLOBE_DISMISS_MODE === "d" && (
-            <button
-              type="button"
-              className="globe-ov-bar__collapse"
-              onClick={() => setGlobeOverviewToggle(false)}
-              tabIndex={shown ? 0 : -1}
-              aria-label={t("globe.collapseAria")}
-              title={t("globe.collapseAria")}
-            >
-              {t("globe.collapse")}
-            </button>
-          )}
-          {canDismiss && (
-            <button
-              type="button"
-              className="globe-ov-bar__close"
-              onClick={dismissGlobeOverview}
-              tabIndex={shown ? 0 : -1}
-              aria-label={t(GLOBE_DISMISS_MODE === "b" ? "globe.dismissRemember" : "globe.dismiss")}
-              title={t(GLOBE_DISMISS_MODE === "b" ? "globe.dismissRemember" : "globe.dismiss")}
-            >
-              <X size={14} aria-hidden />
-            </button>
-          )}
+          <button
+            type="button"
+            className="globe-ov-bar__collapse"
+            onClick={() => setGlobeOverviewOn(false)}
+            tabIndex={shown ? 0 : -1}
+            aria-label={t("globe.collapseAria")}
+            title={t("globe.collapseAria")}
+          >
+            {t("globe.collapse")}
+          </button>
         </div>
-      )}
       {!isMobile && shown && edgeCountries.length > 0 && (
         <nav className={`globe-ov-edge${isDarkTheme ? "" : " globe-ov-edge--light"}`} aria-label={t("globe.edgeRow")} data-testid="globe-edge-row">
           <span className="globe-ov-edge__title">{t("globe.edgeRow")}</span>
