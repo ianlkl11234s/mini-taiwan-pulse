@@ -260,6 +260,7 @@ export type GeneratedStaticKey =
   | "contextMenu.thisLocation"
   | "country.CA"
   | "country.CN"
+  | "country.EE"
   | "country.FR"
   | "country.GB"
   | "country.GU"

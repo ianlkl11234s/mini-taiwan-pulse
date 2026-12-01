@@ -2273,5 +2273,47 @@ noWastewaterPlants,污水處理廠 Wastewater Treatment Plants,NO,挪威,水資�
 noAquaculture,養殖場址 Aquaculture Sites,NO,挪威,海洋,custom,verified,no_aquaculture,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"挪威養殖場址 8,671 處（使用中 1,785）＋鮭鱒生產區 13 處"
 noKindergartens,幼兒園 Kindergartens,NO,挪威,教育,custom,verified,no_kindergartens,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"挪威幼兒園 4,602 處（Udir；公立 2,373、私立 2,218）"
 noShelters,公共防空避難所 Public Shelters,NO,挪威,災害,custom,verified,no_shelters,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,挪威公共防空避難所 555 處（DSB；依容納人數分級大小）
+eeAdminBoundaries,行政區界 Administrative Boundaries,EE,愛沙尼亞,底圖,custom,verified,ee_admin_boundaries,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"愛沙尼亞Maa- ja Ruumiamet EHAK 行政區界（2026-12）：縣 15、地方政府 78、村鎮 4,707；Toila 已於 2025-11-28 併入 Jõhvi"
+eeBuildings,建物 Buildings,EE,愛沙尼亞,底圖,custom,verified,ee_buildings,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"愛沙尼亞ETAK 建物輪廓 845,000 棟（住宅公共、附屬生產、施工中；地基、廢墟不收）；只在 z13 以上顯示"
+eeCadastre,地籍 Cadastral Parcels,EE,愛沙尼亞,底圖,custom,verified,ee_cadastre,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"愛沙尼亞Maa- ja Ruumiamet 地籍 779,492 筆（現行地號），依主要用途分色；只在 z13 以上顯示"
+eePopulation,人口密度 Population Density,EE,愛沙尼亞,人口社經,custom,verified,ee_population,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,愛沙尼亞Statistikaamet 表 RV0291U（2026-01-01 人口），78 地方政府合計＝全國值；級距依愛沙尼亞分布，與其他國家不可直接比色
+eeMainRoads,國家公路 National Roads,EE,愛沙尼亞,交通,custom,verified,ee_main_roads,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"愛沙尼亞ETAK 國家公路 82,924 段（主要幹道、基本公路、次要公路、匝道）；市區街道、私人道路、林道不含"
+eeRailways,鐵路與車站 Railways & Stations,EE,愛沙尼亞,交通,custom,verified,ee_railways,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"愛沙尼亞ETAK 鐵路 3,853 段（含塔林電車、纜車）＋Huvipunktid 火車站 240 點（上下行月台各一點，站名 120 個）"
+eeRailBaltica,Rail Baltica 規劃路廊 Rail Baltica Planned Corridor,EE,愛沙尼亞,交通,custom,verified,ee_rail_baltica,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,愛沙尼亞Rail Baltica 縣級空間規劃路廊 30 面（Harju、Rapla、Pärnu）：只是規劃用地，不是已建路線
+eeBusStops,公車站 Bus Stops,EE,愛沙尼亞,交通,custom,verified,ee_bus_stops,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"愛沙尼亞Huvipunktid 公車站 16,388、巴士總站 20；站牌 z9 起，低縮放以熱區呈現"
+eeBridges,橋梁 Bridges,EE,愛沙尼亞,交通,custom,verified,ee_bridges,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"愛沙尼亞Huvipunktid 橋梁 2,620 座（以點表示）；z8 起"
+eeParking,停車場 Parking,EE,愛沙尼亞,交通,custom,verified,ee_parking,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"愛沙尼亞Huvipunktid 停車場 1,533 處；z9 起"
+eePortsAirports,港口與機場 Ports & Airports,EE,愛沙尼亞,交通,custom,verified,ee_ports_airports,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,愛沙尼亞Huvipunktid 機場 40（舊機場、停用預設不開）、渡輪碼頭 26、港口 266；小型港 z8 起
+eeTrafficAccidents,交通事故 Traffic Accidents,EE,愛沙尼亞,交通,custom,verified,ee_traffic_accidents,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"愛沙尼亞Transpordiamet 受傷事故 22,794 件（2011 年起；原始 24,028 件中 1,222 件無座標未畫）；z9 起畫點、低縮放熱區"
+eeSchools,學校與幼兒園 Schools & Kindergartens,EE,愛沙尼亞,教育,custom,verified,ee_schools,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"愛沙尼亞Huvipunktid 教育機構 2,878 處；才藝學校預設不開；托育（lastehoid）與成人進修業者不收（多為私人住址）；z7 起"
+eeHospitals,醫院與救護站 Hospitals & Ambulance Stations,EE,愛沙尼亞,醫療,custom,verified,ee_hospitals,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,愛沙尼亞Huvipunktid 醫院 90 處（依 Terviseamet 醫院網分級）＋救護站 62 處；家醫診所不含
+eeSocialCare,社福服務據點 Social Care Services,EE,愛沙尼亞,社福長照,custom,verified,ee_social_care,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"愛沙尼亞Huvipunktid 社福服務據點 1,026 處（Sotsiaalkindlustusamet 營業登記；同一機構多項服務各一點）；寄養家庭不收、地址不輸出；z8 起"
+eePowerLines,電力線 Power Lines,EE,愛沙尼亞,能源,custom,verified,ee_power_lines,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"愛沙尼亞ETAK 架空電力線 15,992 段（330、110、35 kV 輸電與 6–20 kV 配電）；地下電纜不含；配電線與電壓未標者 z8 起"
+eeFuelStations,加油站與快充站 Fuel & Fast Charging Stations,EE,愛沙尼亞,能源,custom,verified,ee_fuel_stations,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,愛沙尼亞Huvipunktid 加油站 497、瓦斯加氣站 80、快充站 465（官方興趣點，非完整充電樁名冊）
+eeWindTurbines,風機 Wind Turbines,EE,愛沙尼亞,能源,custom,verified,ee_wind_turbines,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,愛沙尼亞Huvipunktid 構造物「電力風機」246 座（地形圖測繪，不是發電許可名冊；容量未知）
+eeOffshoreWind,離岸風電申請區 Offshore Wind Applications,EE,愛沙尼亞,能源,custom,verified,ee_offshore_wind,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,愛沙尼亞TTJA 離岸風電建築許可申請區 16 處（申請中，非已核准或已建）
+eeDams,水壩與堰 Dams & Weirs,EE,愛沙尼亞,水資源,custom,verified,ee_dams,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"愛沙尼亞EELIS 水壩、堰 1,203 座（多為小型堰，落差中位數不到 1 m）"
+eeWaterIntakes,取水口 Water Intakes,EE,愛沙尼亞,水資源,custom,verified,ee_water_intakes,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"愛沙尼亞EELIS 取水口 2,973 處（地下水 2,802、地表水 166、海水 5）；z8 起"
+eeWastewaterPlants,污水處理廠 Wastewater Treatment Plants,EE,愛沙尼亞,水資源,custom,verified,ee_wastewater_plants,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"愛沙尼亞EELIS 污水處理廠 1,022 座（使用中 1,011）"
+eeFloodZones,洪水風險區 Flood Risk Areas,EE,愛沙尼亞,災害,custom,verified,ee_flood_zones,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,愛沙尼亞Keskkonnaamet 依 EU 洪水指令劃定的重大洪水風險區 44 處（2024 版）
+eeShelters,公共避難處 Public Shelters,EE,愛沙尼亞,災害,custom,verified,ee_shelters,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,愛沙尼亞Huvipunktid 公共避難處（avalik varjumiskoht）303 處（Päästeamet）；z7 起
+eeSpringsKarst,泉與喀斯特 Springs & Karst,EE,愛沙尼亞,環境氣候,custom,verified,ee_springs_karst,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"愛沙尼亞EELIS 泉 1,953 處、喀斯特區與地形 952 處；喀斯特是地表塌陷與地下水易受污染的指標，不是崩塌潛勢圖"
+eeGroundwaterProtection,地下水保護程度 Groundwater Protection,EE,愛沙尼亞,環境氣候,custom,verified,ee_groundwater_protection,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"愛沙尼亞Maa- ja Ruumiamet 地下水受保護程度圖（1:400,000）2,206 面：表層地質越薄、越容易被地表污染；z8 起填色"
+eeWasteFacilities,廢棄物設施 Waste Facilities,EE,愛沙尼亞,環境氣候,custom,verified,ee_waste_facilities,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"愛沙尼亞Huvipunktid 資源回收站 173 處＋Keskkonnaamet KOTKAS 有效廢棄物處理許可場址 1,254 處"
+eeContaminatedSites,殘留污染場址 Contaminated Sites,EE,愛沙尼亞,環境氣候,custom,verified,ee_contaminated_sites,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,愛沙尼亞EELIS 殘留污染（jääkreostus）場址 269 處，分類依來源原文；多數已部分或全部整治，看 popup 狀態
+eeRescueStations,消防救援隊 Rescue Stations,EE,愛沙尼亞,執法治安,custom,verified,ee_rescue_stations,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,愛沙尼亞Huvipunktid 消防救援隊 187 處（Päästeamet 國家隊 71、志願隊 116）
+eePoliceBorder,警察與邊防 Police & Border Guard,EE,愛沙尼亞,執法治安,custom,verified,ee_police_border,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,愛沙尼亞Huvipunktid 警察據點 100 處＋邊防站 53 處（Politsei- ja Piirivalveamet）
+eeSports,運動場館 Sports Facilities,EE,愛沙尼亞,運動休閒,custom,verified,ee_sports,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"愛沙尼亞Huvipunktid 運動場館 1,447 處（Eesti Spordiregister）；z8 起"
+eeBathingSites,游泳地點 Bathing Sites,EE,愛沙尼亞,觀光,custom,verified,ee_bathing_sites,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,愛沙尼亞Huvipunktid 游泳地點 375 處（備註含 Terviseamet 最近一次水質採樣日期與結果原文）
+eeHikingTrails,步道 Hiking Trails,EE,愛沙尼亞,觀光,custom,verified,ee_hiking_trails,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,愛沙尼亞Huvipunktid 步道路線 243 條（RMK 健行與自然步道 197、自行車道 15、保護區步道 31）
+eeRmkVisitor,森林遊憩設施 Forest Recreation Sites,EE,愛沙尼亞,觀光,custom,verified,ee_rmk_visitor,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,愛沙尼亞Huvipunktid：RMK（國家林業局）森林遊憩設施 724 處＋環境局保護區設施 20 處；z8 起
+eeAccommodation,住宿 Accommodation,EE,愛沙尼亞,觀光,custom,verified,ee_accommodation,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"愛沙尼亞Huvipunktid 住宿 1,424 處（營業登記）；地址不輸出（多為私人住宅）；z8 起"
+eeCulture,文化設施 Cultural Facilities,EE,愛沙尼亞,文化,custom,verified,ee_culture,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,愛沙尼亞Huvipunktid 博物館 292、劇院 49、音樂廳 6、電影院 43、圖書館 629、文化與青少年中心 675
+eeMonuments,文化紀念物 Cultural Monuments,EE,愛沙尼亞,文化,custom,verified,ee_monuments,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"愛沙尼亞Muinsuskaitseamet 文化紀念物登記 12,509 筆（考古 6,091、建築 4,981…）；面與點並存；z8 起"
+eeChurchesCemeteries,教堂與墓園 Churches & Cemeteries,EE,愛沙尼亞,宗教,custom,verified,ee_churches_cemeteries,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,愛沙尼亞Huvipunktid 教堂 559 處、墓園 506 處；z8 起
+eePostAtm,郵局與提款機 Post Offices & ATMs,EE,愛沙尼亞,基礎建設,custom,verified,ee_post_atm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"愛沙尼亞Huvipunktid 郵局與包裹櫃 1,319 處、提款機 738 台（Swedbank、SEB、LHV、Luminor）；z9 起"
+eeProtectedAreas,自然保護區 Protected Areas,EE,愛沙尼亞,自然保育,custom,verified,ee_protected_areas,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,愛沙尼亞EELIS 保護區 839 處（國家公園 6、自然保護區 243、景觀保護區 150、受保護公園 318 等）；Natura 2000、物種棲地（限閱）不含
+eeKeyHabitats,森林關鍵棲地 Woodland Key Habitats,EE,愛沙尼亞,自然保育,custom,verified,ee_key_habitats,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"愛沙尼亞EELIS 森林關鍵棲地（vääriselupaik）17,480 處：多為小面積，z9 起；只是調查登記，不是法定保護區"
+eeMires,沼澤 Mires,EE,愛沙尼亞,自然保育,custom,verified,ee_mires,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"愛沙尼亞EELIS 沼澤調查 11,514 處（2009–2012 年為主）：依整體評價 A–D 分色；調查員姓名不輸出"
 usAdminBoundaries,行政區界 Administrative Boundaries,US,美國,底圖,custom,verified,us_admin_boundaries,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"美國行政區界（51 州、3,144 郡；Census CB 2025）"
 usPopulation,人口密度 Population Density（ACS 2020–2024）,US,美國,人口社經,custom,verified,us_population,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,美國人口與人口密度（ACS 2020–2024 5 年估計；州、郡、普查區三層級）

@@ -276,6 +276,7 @@ export const LAYER_HOOK_REGISTRY: readonly LayerHookEntry[] = slottedList<LayerH
   { id: "useUsStateWellsLayer", keys: ["usStateWells"], Host: UsStateWellsHost },
   { id: "useUsFuelStationsLayer", keys: ["usFuelStations"], Host: UsFuelStationsHost },
   countrySlot("NO", 1), // 挪威國家包（src/countries/no/）
+  countrySlot("EE", 1), // 愛沙尼亞國家包（src/countries/ee/）
   // 美國屬地（2026-11-25 波多黎各、關島第 0–1 波）：行政邊界、人口、規格驅動 8×2 層
   { id: "usePrAdminLayers", keys: ["prAdminBoundaries"], Host: PrAdminHost },
   { id: "usePrPopulationLayers", keys: ["prPopulation"], Host: PrPopulationHost },
