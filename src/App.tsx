@@ -58,6 +58,7 @@ import {
 import { useBusIntercityLayer } from "./hooks/useBusIntercityLayer";
 import { useTouristShuttleLayer } from "./hooks/useTouristShuttleLayer";
 import { useLayerVisibility } from "./hooks/useLayerVisibility";
+import { panelLayerKeys } from "./components/sidebar/layerPanels";
 import { layerVisibilityStore } from "./state/layerVisibilityStore";
 import { isStatisticsChoropleth, type StatisticsChoroplethKey } from "./data/statisticsLayerRegistry";
 import { shouldClearFeatureInfoForLayerClick, type LayerClickIntent } from "./lib/statisticsPopupSelection";
@@ -2101,6 +2102,11 @@ export default function App() {
     },
     [setLayerVisibility, layerVisibilityRef, setFeatureInfo, setExpandedLayer],
   );
+  // 地球總覽關閉方式試用版甲（go=a）：世界面板有圖層開著時不自動出現
+  const worldLayerOn = useMemo(
+    () => [...panelLayerKeys("world")].some((key) => layerVisibility[key as keyof LayerVisibility]),
+    [layerVisibility],
+  );
   // 地球總覽國家卡（§5.47）：「切換到 X」同國家選單選國家（切主體＋飛預設鏡頭）；「打開」再確保國家包、開圖層、圖層面板跳到該國
   const handleGlobeSwitchCountry = useCallback((code: CountryCode) => {
     countryStore.set(code);
@@ -3905,6 +3911,7 @@ export default function App() {
       <GlobeOverview
         map={mapPrepared ? mapRef.current : null}
         enabled={!captureMode && !compareEnabled && !countryAb}
+        worldLayerOn={worldLayerOn}
         isPrivateView={isPrivateViewForOverlays}
         isDarkTheme={isDarkTheme}
         isMobile={isMobile}

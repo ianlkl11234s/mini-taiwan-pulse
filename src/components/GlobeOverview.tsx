@@ -12,6 +12,15 @@ import {
   type GlobeCountry,
 } from "../map/globeOverviewModel";
 import { globeCountryAt } from "../map/globeOverviewLayers";
+import {
+  GLOBE_DISMISS_MODE,
+  GLOBE_FORCE_END_ZOOM,
+  dismissGlobeOverview,
+  endGlobeOverviewForce,
+  globeOverviewAllowed,
+  onGlobeOverviewRequested,
+  useGlobeDismissState,
+} from "../map/globeOverviewDismiss";
 import { globeCardModel } from "../map/globeCountryCardModel";
 import type { HighlightCamera } from "../constants/countryHighlights";
 import { countryDef, type CountryCode } from "../constants/countries";
@@ -201,6 +210,7 @@ function GlobeCountryCard({
 export function GlobeOverview({
   map,
   enabled,
+  worldLayerOn,
   isPrivateView,
   isDarkTheme,
   isMobile,
@@ -214,6 +224,8 @@ export function GlobeOverview({
 }: {
   map: MapboxMap | null;
   enabled: boolean;
+  /** 世界面板有圖層開著（關閉方式試用版甲：開著時不自動出現） */
+  worldLayerOn: boolean;
   isPrivateView: () => boolean;
   isDarkTheme: boolean;
   isMobile: boolean;
@@ -232,8 +244,11 @@ export function GlobeOverview({
   const [selected, setSelected] = useState<CountryCode | null>(null);
   // 標籤按下時記下國碼與時間：地圖 click 的 target 是畫布容器，認不出標籤，只能靠這個（過 1 秒就不算）
   const labelPressRef = useRef<{ code: CountryCode; at: number } | null>(null);
+  // 關閉方式三案試用版（網址 go=a|b|c，見 globeOverviewDismiss.ts）；沒帶 go 時恆為 true
+  const dismissState = useGlobeDismissState();
+  const allowed = globeOverviewAllowed(GLOBE_DISMISS_MODE, dismissState, worldLayerOn);
   const { shown, countries, edge } = useGlobeOverview({
-    map, enabled, isPrivateView, isDark: isDarkTheme, selected, compactLabels: isMobile,
+    map, enabled: enabled && allowed, isPrivateView, isDark: isDarkTheme, selected, compactLabels: isMobile,
     onLabelPress: (code) => { labelPressRef.current = { code, at: Date.now() }; },
   });
   const selectedValid = selected && shown && countries.some((c) => c.code === selected) ? selected : null;
@@ -266,11 +281,26 @@ export function GlobeOverview({
   useEffect(() => {
     if (!map) return;
     const onRequest = () => {
+      onGlobeOverviewRequested();
+      forceArmedRef.current = false;
       map.flyTo({ center: [map.getCenter().lng, GLOBE_OVERVIEW_LAT], zoom: GLOBE_OVERVIEW_ZOOM, pitch: 0, bearing: 0, speed: 1.2 });
     };
     window.addEventListener(GLOBE_OVERVIEW_REQUEST_EVENT, onRequest);
     return () => window.removeEventListener(GLOBE_OVERVIEW_REQUEST_EVENT, onRequest);
   }, [map]);
+
+  // 甲：選單叫出的強制出現，等真的拉遠（< 3）之後再拉近到 ≥ 3.2 才結束（飛過去的途中縮放還很大，不能一開始就結束）
+  const forceArmedRef = useRef(false);
+  useEffect(() => {
+    if (!map || GLOBE_DISMISS_MODE !== "a" || !dismissState.forced) return;
+    const onZoom = () => {
+      const z = map.getZoom();
+      if (z < GLOBE_FORCE_END_ZOOM - 0.2) forceArmedRef.current = true;
+      else if (forceArmedRef.current && z >= GLOBE_FORCE_END_ZOOM) endGlobeOverviewForce();
+    };
+    map.on("zoom", onZoom);
+    return () => { map.off("zoom", onZoom); };
+  }, [map, dismissState.forced]);
 
   const rotateTo = (code: CountryCode) => {
     if (!map) return;
@@ -281,24 +311,36 @@ export function GlobeOverview({
   if (!map || countries.length === 0) return null;
   const accent = isDarkTheme ? COLORS.accent : LIGHT.accent;
   const chipColor = isDarkTheme ? COLORS.textStrong : LIGHT.textStrong;
+  const canDismiss = GLOBE_DISMISS_MODE === "a" || GLOBE_DISMISS_MODE === "b";
   const edgeCountries = edge.filter((code) => countries.some((c) => c.code === code));
   return (
     <>
-      {!isMobile && (
+      {(!isMobile || canDismiss) && (
         <div
-          className={`globe-ov-bar${shown ? " is-visible" : ""}${isDarkTheme ? "" : " globe-ov-bar--light"}`}
-          style={{ top: "calc(60px + var(--top-bar-shift, 0px))" }}
-          role="status"
+          className={`globe-ov-bar${shown ? " is-visible" : ""}${isDarkTheme ? "" : " globe-ov-bar--light"}${isMobile ? " globe-ov-bar--mobile" : ""}${canDismiss ? " globe-ov-bar--dismissable" : ""}`}
+          style={{ top: isMobile ? "calc(124px + var(--top-bar-shift, 0px))" : "calc(60px + var(--top-bar-shift, 0px))" }}
           aria-hidden={!shown}
         >
-          <span className="globe-ov-bar__title">{t("globe.withData", { count: countries.length })}</span>
-          {TIER_LABELS.map((label, tier) => (
+          <span className="globe-ov-bar__title" role="status">{t("globe.withData", { count: countries.length })}</span>
+          {!isMobile && TIER_LABELS.map((label, tier) => (
             <span key={label} className="globe-ov-bar__tier">
               <span className="globe-ov-bar__swatch" style={{ background: accent, opacity: GLOBE_TIER_FILL_OPACITY[tier] }} />
               {label}
             </span>
           ))}
-          <span className="globe-ov-bar__unit">{t("globe.layersUnit")}</span>
+          {!isMobile && <span className="globe-ov-bar__unit">{t("globe.layersUnit")}</span>}
+          {canDismiss && (
+            <button
+              type="button"
+              className="globe-ov-bar__close"
+              onClick={dismissGlobeOverview}
+              tabIndex={shown ? 0 : -1}
+              aria-label={t(GLOBE_DISMISS_MODE === "b" ? "globe.dismissRemember" : "globe.dismiss")}
+              title={t(GLOBE_DISMISS_MODE === "b" ? "globe.dismissRemember" : "globe.dismiss")}
+            >
+              <X size={14} aria-hidden />
+            </button>
+          )}
         </div>
       )}
       {!isMobile && shown && edgeCountries.length > 0 && (

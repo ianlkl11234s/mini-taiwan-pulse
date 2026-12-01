@@ -101,6 +101,35 @@
 .globe-ov-bar__unit {
   color: var(--text-muted);
 }
+/* 關閉方式試用版（go=a／b）：說明列右側關閉鈕；列本身不吃點擊，只有按鈕吃（出現時） */
+.globe-ov-bar--dismissable {
+  padding-right: 4px;
+}
+.globe-ov-bar__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-left: calc(var(--space-md) * -0.5);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.globe-ov-bar.is-visible .globe-ov-bar__close {
+  pointer-events: auto;
+}
+.globe-ov-bar__close:hover { background: var(--control-bg-hover); color: var(--text-strong); }
+.globe-ov-bar__close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.globe-ov-bar--light .globe-ov-bar__close { color: var(--light-text-muted); }
+.globe-ov-bar--light .globe-ov-bar__close:hover { background: var(--light-control-bg-hover); color: var(--light-text-strong); }
+/* 手機只放「N 國有資料」＋關閉鈕（不放圖例），在時間列下方 */
+.globe-ov-bar--mobile {
+  padding-left: 10px;
+}
 
 /* 國家卡（第二階段）：外殼沿用 §5.42 提示卡（.country-hint），桌機右上、寬 290 */
 .globe-ov-card {

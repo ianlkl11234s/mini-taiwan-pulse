@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ChevronRight, Search, Star } from "lucide-react";
+import { ChevronRight, Globe2, Search, Star } from "lucide-react";
 import { FONT_CJK, FONT_DATA, FONT_SIZE, RADIUS } from "../../styles/designTokens";
 import type { DisplayMode, ExpandableLayerKey, LayerVisibility, ViewMode } from "../../types";
 import { searchLayers } from "../../lib/layerSearch";
@@ -16,7 +16,8 @@ import { PanelHeader as SharedPanelHeader } from "./PanelHeader";
 import { StatisticsModeControl } from "./StatisticsModeControl";
 import { MedicalStatisticsGroupControls } from "./MedicalStatisticsGroupControls";
 import { ExpandedControls } from "./ExpandedControls";
-import { LayerRow } from "./LayerRow";
+import { LayerRow, ListRow } from "./LayerRow";
+import { GLOBE_DISMISS_MODE, setGlobeOverviewToggle, useGlobeDismissState } from "../../map/globeOverviewDismiss";
 import { PinnedOpenLayers } from "./PinnedOpenLayers";
 import { groupPinnedOpenLayers } from "./pinnedOpenGroups";
 import { MacroGroupLabel, SubGroupLabel, ThemeBanner } from "./ThemeBanner";
@@ -178,9 +179,15 @@ export function LayersPanel({
     });
   };
 
-  const allOff = allOffKeys && onBulkSetVisibility
+  // 地球總覽關閉方式試用版丙（go=c）：世界面板最上方一列「各國資料總覽」開關；「全部關閉」也關掉它
+  const globeToggleRow = panelId === "world" && GLOBE_DISMISS_MODE === "c";
+  const globeToggleOn = useGlobeDismissState().toggleOn;
+  const baseAllOff = allOffKeys && onBulkSetVisibility
     ? () => onBulkSetVisibility(allOffKeys, false)
     : onAllOff;
+  const allOff = baseAllOff && globeToggleRow
+    ? () => { baseAllOff(); setGlobeOverviewToggle(false); }
+    : baseAllOff;
 
   return (
     <>
@@ -272,6 +279,16 @@ export function LayersPanel({
           padding: "0 0 8px",
         }}
       >
+        {globeToggleRow && !q && (
+          <ListRow
+            label={t("globe.toggleRow")}
+            ariaLabel={t("globe.toggleAria")}
+            icon={<Globe2 size={14} color={globeToggleOn ? TEXT_STRONG : DIM} style={{ flexShrink: 0 }} aria-hidden />}
+            active={globeToggleOn}
+            onClick={() => setGlobeOverviewToggle(!globeToggleOn)}
+            toggle={{ on: globeToggleOn, onChange: () => setGlobeOverviewToggle(!globeToggleOn), label: t("globe.toggleAria") }}
+          />
+        )}
         {q ? (
           <>
             {searchResults.length === 0 ? (
