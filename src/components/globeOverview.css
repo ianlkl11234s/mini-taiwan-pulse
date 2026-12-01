@@ -160,12 +160,12 @@
   font-weight: var(--font-weight-semibold);
 }
 .country-hint__btn:disabled { cursor: not-allowed; opacity: 0.5; }
-/* 手機：從底部升起，在「圖層與搜尋」把手之上 */
+/* 手機：從底部升起，在「圖層與搜尋」把手之上；再讓出版權列與墊高的 Mapbox logo（同手機比例尺 +57px，§5.38 法遵不可蓋住） */
 .globe-ov-card--mobile {
   position: fixed;
   left: 10px;
   right: 10px;
-  bottom: calc(var(--mobile-sheet-inset, 36px) + 8px);
+  bottom: calc(var(--mobile-sheet-inset, 36px) + 57px);
   width: auto;
   max-width: none;
   max-height: 60vh;
