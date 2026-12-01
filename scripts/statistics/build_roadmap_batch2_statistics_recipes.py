@@ -15,6 +15,9 @@ Families (one output JSON each, atlas recipe schema in src/data/atlasStatisticsT
                工商普查鄉鎮 3；docs/topic-research/tw_layer_ext_20261120/b4/r2/b4-recipes.json，23 recipes；tab_theme 併入既有統計主題）
   twAdminRollup 村里／鄉鎮公司登記與實價登錄彙總（公司家數、每千人家數、地方特色產業〔類別〕、房屋買賣單價中位數、成交筆數，2 層級 × 5 指標＝10 recipes；
                docs/topic-research/tw_h3_grid/stat_bundles/admin-rollup-recipes.json，公司 tab_theme＝財稅與消費、不動產併入「住宅與不動產」）
+  twGapfill    領土格缺口補資料（統計軌，2026-12-01）：國土利用現況調查 168851（公園綠地廣場面積／每人面積、一級用地面積 3 層）、
+               健保第五、六類身心障礙者 26770／26771（人數、每千人 2 層）、NCC 行動通信基地臺執照數 41256（1 層），共 6 recipes；
+               docs/handoff/tw-gapfill-statistics-recipes.json；tab_theme 分別併入「環境與資源」「醫療與長照」
   twExtB5      台灣圖層延伸 B5 縣市間遷徙（由縣市 OD 加總：淨遷入人數／率、遷入、遷出，4 recipes；
                docs/topic-research/tw_layer_ext_20261120/b5/r2/b5-recipes.json；併入「人口與教育」的「遷徙」；淨遷入用 diverging）
 
@@ -571,6 +574,59 @@ for _lv, _sfx in (("village", "Village"), ("township", "Township")):
         ar_re(f"stats{_sfx}SaleCount", _lv, "adminSaleCount", "房屋買賣成交筆數", 0, [AR_RE_ZERO], disclosure=_d["salecount"]),
     ]
 
+# ── 領土格缺口補資料（2026-12-01）：國土利用 168851、健保身障 26770／26771、NCC 基地臺 41256（鄉鎮）─────────────────
+GF_LU_SRC = "出典：內政部國土測繪中心 111-112 年（data.gov.tw 168851）與 113-114 年（178038）國土利用現況調查成果鄉鎮市區統計資料（108 年版分類）；政府資料開放授權條款-第1版。"
+GF_LU_SCOPE = "兩個調查期：111–112 年與 113–114 年（各為單一期，不是即時；分類與欄位相同）；公園綠地廣場是土地利用現況分類，不等於都市計畫公園用地，也不代表開放時間或可近用程度。"
+GF_LU_RATIO = "每人面積＝公園綠地廣場面積 ÷ 調查最後一年 12 月底戶籍人口（111–112 年調查用 112 年底、113–114 年調查用 114 年底）；戶籍人口不含觀光與通勤人口，遊客多或常住人口少的鄉鎮偏高；分子為兩年調查、分母為年底，期別相近但不同。"
+GF_LU_CLASS = "一級用地由 93 個 3 級用地加總；水利含海面，沿海鄉鎮的水利面積包含近岸海域；遊憩含公園綠地廣場、文化設施、遊樂與體育場所。"
+GF_NHI_SRC = "出典：衛生福利部中央健康保險署 全民健康保險第五類（低收入戶）／第六類（地區人口）身心障礙者人數統計資料（data.gov.tw 26770、26771）；政府資料開放授權條款-第1版。"
+GF_NHI_SCOPE = "只含健保第五類（低收入戶）與第六類（地區人口）身分的身心障礙者，不含受僱、公教等其他投保類別，不是全部身心障礙者；104-12 至 115-06 每半年一期。"
+GF_NHI_ZERO = "來源只列人數大於 0 的列：全期出現過的鄉鎮某期沒列視為 0 人（最淺一級）；新竹市東區、北區、香山區與嘉義市東區、西區來源只有市級資料，標無資料（斜線），不攤分。"
+GF_NHI_AGE = "年齡組別各期寫法不同（104-12 期 70 歲以上合併、106-06 至 108-12 期 80 歲以上合併），所以只提供各期一致的「全部年齡」與「65 歲以上」。"
+GF_NHI_BAD = "113-06 期第六類有 14 筆人數欄資料損毀，受影響鄉鎮該期受影響的年齡組標無資料。"
+GF_NHI_RATE = "每千人＝人數 ÷ 同年 12 月底全部戶籍人口 × 1,000，只有 12 月期（107-12 起）；分母是全部戶籍人口，不是 65 歲以上人口，也不是投保人口。"
+GF_NHI_MISSING = {"missing": "無資料（新竹市、嘉義市來源只有市級資料，或該期資料損毀、缺同期人口；不是 0）"}
+GF_NCC_SRC = "出典：國家通訊傳播委員會 行動通信業務基地臺統計數（區分鄉鎮，data.gov.tw 41256）；政府資料開放授權條款-第1版。"
+GF_NCC_SCOPE = "基地臺執照數（一張執照一座基地臺），不是涵蓋率、訊號品質或用戶數；只收各年 12 月 31 日與最新期（115 年 10 月 31 日），從 108-12 起。"
+GF_NCC_BREAK = "口徑斷點：107-12-31 起原 3G 基地臺改列為「4G 一般型基地臺」併入 4G；113 年起 3G 陸續拆除；114-12-31 起 4G 不再含「4G 一般型基地臺」（全國 4G 114-11 為 71,388、114-12 為 58,905），114-12 以後的 4G 不可與之前直接比較增減。"
+GF_NCC_5G = "5G 自 109-12 起；來源沒列的鄉鎮標為來源未列（斜線），不補 0。109-12 的 4G 來源同鄉鎮有兩列、拆分原因未說明，不使用（該期只收 5G）。"
+GF_NCC_MISSING = {"missing": "來源未列（可能尚無該類基地臺，也可能未涵蓋；不是 0）"}
+GF_LU_DATA = "國土利用統計 Land Use Statistics"
+GF_NHI_DATA = "疾病與健康統計 Disease & Health Statistics"
+GF_NCC_DATA = "通訊基礎設施統計 Telecom Infrastructure Statistics"
+GF_TAB_ENV = "環境與資源 Environment & Resources"
+GF_TAB_HEALTH = "醫療與長照 Health & Care"
+GF_LU_CLASSES = ["農業", "森林", "交通", "水利", "建築", "公共", "遊憩", "礦鹽", "其他"]
+
+
+def gf(key, group, group_label, option, sub, digits, notes, theme_dir, data_theme, tab_theme, visual, **extra):
+    return dict(key=key, group=group, group_label=group_label, option_label=option, subgroup=sub, visual=visual, digits=digits, notes=notes,
+                theme_dir=theme_dir, data_theme=data_theme, tab_theme=tab_theme, **extra)
+
+
+def gf_lu(key, group, group_label, option, digits, notes, **extra):
+    return gf(key, group, group_label, option, "國土利用現況", digits, [GF_LU_SRC, GF_LU_SCOPE, *notes], "environment", GF_LU_DATA, GF_TAB_ENV, "forestry",
+              location_semantics="土地所在鄉鎮市區（國土利用現況調查，111–112、113–114 年）", source_title="國土利用現況調查成果鄉鎮市區統計資料（108 年版分類，111-112 年 data.gov.tw 168851、113-114 年 178038）", **extra)
+
+
+def gf_nhi(key, option, digits, notes, **extra):
+    return gf(key, "nhiDisabled", "健保第五、六類身心障礙者", option, "身心障礙（健保第五、六類）", digits, [GF_NHI_SRC, GF_NHI_SCOPE, GF_NHI_ZERO, GF_NHI_AGE, *notes, GF_NHI_BAD],
+              "poi", GF_NHI_DATA, GF_TAB_HEALTH, "health", status=GF_NHI_MISSING, zero_note="0＝來源該期沒列（全期出現過的鄉鎮），不是無資料。",
+              defaults={"insurance_category": "第五、六類合計", "age_group": "全部年齡"}, dim_labels={"insurance_category": "保險類別", "age_group": "年齡組"}, location_semantics="被保險人身心障礙者所屬鄉鎮市區（健保署統計；來源未說明依戶籍或投保地）",
+              source_title="全民健康保險第五類（低收入戶）／第六類（地區人口）身心障礙者人數統計資料（data.gov.tw 26770、26771）", **extra)
+
+
+TW_GAPFILL_LAYERS = [
+    gf_lu("statsParkGreenspaceAreaTownship", "parkGreenspace", "公園綠地廣場", "面積", 1, [], defaults={}, disclosure="公園綠地廣場是土地利用分類（含廣場），不等於都市計畫公園用地。"),
+    gf_lu("statsParkGreenspacePerResidentTownship", "parkGreenspace", "公園綠地廣場", "每人面積", 1, [GF_LU_RATIO], defaults={}, disclosure="面積 ÷ 調查最後一年 12 月底戶籍人口（112、114 年底）；不含觀光與通勤人口。"),
+    gf_lu("statsLandUseClassAreaTownship", "landUseClass", "國土利用一級用地", "面積", 0, [GF_LU_CLASS], defaults={"land_use_class": "農業"}, dim_values=GF_LU_CLASSES, dim_labels={"land_use_class": "用地類別"}, disclosure="9 個一級用地由 93 類加總；水利含海面。"),
+    gf_nhi("statsNhiDisabledInsuredTownship", "人數", 0, [], disclosure="只含健保第五、六類身分，不是全部身障者。新竹市、嘉義市只有市級資料，標無資料。"),
+    gf_nhi("statsNhiDisabledInsuredPer1000Township", "每千人", 1, [GF_NHI_RATE], disclosure="每千人＝人數 ÷ 同年 12 月底全部戶籍人口。只含健保第五、六類身分，不是全部身障者。"),
+    gf("statsMobileBaseStationLicencesTownship", "mobileBaseStation", "行動通信基地臺執照數", "執照數", "行動通信基地臺", 0, [GF_NCC_SRC, GF_NCC_SCOPE, GF_NCC_BREAK, GF_NCC_5G],
+       "infrastructure", GF_NCC_DATA, GF_TAB_ENV, "utilities", status=GF_NCC_MISSING, defaults={"generation": "4G"}, dim_labels={"generation": "類別"},
+       disclosure="執照數，不是涵蓋率。114-12-31 起 4G 不含「4G 一般型基地臺」，不可與之前比較。", location_semantics="基地臺執照所載鄉鎮市區", source_title="行動通信業務基地臺統計數（區分鄉鎮，data.gov.tw 41256）"),
+]
+
 FAMILIES: dict[str, dict] = {
     "financeAccess": {
         "file": "financeAccessStatisticsRecipes",
@@ -654,6 +710,15 @@ FAMILIES: dict[str, dict] = {
         "tab_theme": AR_TAB_CO,
         "observation_policy": {"observed_zero": "status observed and value 0 (the area is covered and has no company or no sale in the period)", "missing": "value null; Kinmen and Lienchiang not covered, no resident population, fewer than 30 companies or 10 sales; no zero fill", "not_applicable": "not used", "suppressed": "not used"},
         "layers": TW_ADMIN_ROLLUP_LAYERS,
+    },
+    "twGapfill": {
+        "file": "twGapfillStatisticsRecipes",
+        "handoff": "docs/handoff/tw-gapfill-statistics-recipes.json",
+        "theme_dir": None,  # 各層 theme_dir（environment／poi／infrastructure）
+        "data_theme": GF_LU_DATA,
+        "tab_theme": GF_TAB_ENV,
+        "observation_policy": {"observed_zero": "status observed and value 0 (land use: the source lists 0; health insurance: the source lists only rows above 0, so a township that appears in some period and is unlisted in another is 0)", "missing": "value null; never listed in any period, city-level rows only, damaged cells, no same-period denominator, or the base-station table does not list the township; no zero fill", "not_applicable": "not used", "suppressed": "not used"},
+        "layers": TW_GAPFILL_LAYERS,
     },
     "culture": {
         "file": "cultureStatisticsRecipes",

@@ -4,16 +4,16 @@
 > 依據 [ADR-0014](../../../../.gis-agent-system/decisions/0014-pulse-analysis-warehouse.md)：L1 可操作、L2 可分析、L3 位置精度（屬性，不是關卡）。
 > L2 欄來自倉庫 catalog（`catalog.json 2026-11-21，倉庫 20261119T011401Z`；TH／ID／US／PR／GU／NO／EE／NL／CH／LU 與高公局六層取自倉庫 `20261201T080321Z`）；入倉狀態欄來自 pulse-data 登記簿（ADR-0023 成員清單 SSOT），兩者口徑不同時以入倉狀態為準。
 
-- 圖層總數：**2442**；L1 可操作：**2442/2442**
-- L2 倉庫可分析（spatial＋statistics＋attribute）：**1901/2442**（77.8%）
+- 圖層總數：**2448**；L1 可操作：**2448/2448**
+- L2 倉庫可分析（spatial＋statistics＋attribute）：**1901/2448**（77.7%）
 - 共用混合幾何表但缺逐層 rowFilter（不計入上列）：30
-- 只有舊瀏覽器 reader：6；尚不可分析：497
+- 只有舊瀏覽器 reader：6；尚不可分析：503
 
 ## 各國入倉狀態（AG-14；以 pulse-data 登記簿為準）
 
 | 國別 | 圖層數 | warehouse | statistics | no_upstream | display_only | missing | 入倉率 |
 |---|---|---|---|---|---|---|---|
-| TW | 1408 | 505 | 714 | 6 | 10 | 173 | 87.7% |
+| TW | 1414 | 505 | 720 | 6 | 10 | 173 | 87.8% |
 | JP | 106 | 24 | 0 | 5 | 1 | 76 | 22.6% |
 | FR | 1 | 0 | 0 | 0 | 0 | 1 | 0.0% |
 | GB | 91 | 6 | 22 | 0 | 1 | 62 | 30.8% |
@@ -36,7 +36,7 @@
 | WORLD | 24 | 5 | 0 | 1 | 0 | 18 | 20.8% |
 | SIM | 37 | 0 | 0 | 0 | 16 | 21 | 0.0% |
 
-- 合計：入倉 1973/2442（warehouse 1131、statistics 842）；DISPLAY_ONLY 80；外部圖磚等無上游 12；未入倉（在只減不增基準）377
+- 合計：入倉 1979/2448（warehouse 1131、statistics 848）；DISPLAY_ONLY 80；外部圖磚等無上游 12；未入倉（在只減不增基準）377
 - `warehouse`：登記條目有 warehouse 區塊；`statistics`：dataset 在 stats_observations；`no_upstream`：registry/_no_upstream.yaml；`display_only`：registry/_display_only.yaml（附解鎖條件）；`missing`：registry/_warehouse_baseline.yaml（AG-13 基準）
 - WORLD＝跨國圖層，SIM＝模擬面板圖層。國別取 manifest `country`（未寫＝TW）。
 
@@ -64,7 +64,7 @@
 | 瑞士 | 39 | 39 | 0 | 0 | 0 | 0 | 0 |
 | 盧森堡 | 46 | 46 | 0 | 0 | 0 | 0 | 0 |
 | 中國 | 24 | 0 | 0 | 0 | 0 | 24 | 0 |
-| 統計 | 880 | 0 | 822 | 3 | 0 | 55 | 0 |
+| 統計 | 886 | 0 | 822 | 3 | 0 | 61 | 0 |
 | 世界 | 24 | 5 | 0 | 0 | 1 | 18 | 0 |
 | 模擬 | 37 | 0 | 0 | 0 | 0 | 37 | 0 |
 
@@ -72,7 +72,7 @@
 
 | 原因 | 圖層數 |
 |---|---|
-| dataset_not_in_warehouse | 317 |
+| dataset_not_in_warehouse | 323 |
 | upstream_catalog_missing | 84 |
 | unfiltered_shared_table | 30 |
 | derived_layer | 19 |

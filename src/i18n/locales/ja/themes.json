@@ -578,5 +578,10 @@
   "theme.自行車": "自転車",
   "theme.航道": "航路",
   "theme.轄區": "管轄区域",
-  "theme.公共 Wi-Fi Public Wi-Fi": "公共 Wi-Fi"
+  "theme.公共 Wi-Fi Public Wi-Fi": "公共 Wi-Fi",
+  "theme.國土利用現況": "土地利用現況",
+  "theme.國土利用統計 Land Use Statistics": "土地利用統計",
+  "theme.身心障礙（健保第五、六類）": "障害（健保第5・6類）",
+  "theme.行動通信基地臺": "携帯電話基地局",
+  "theme.通訊基礎設施統計 Telecom Infrastructure Statistics": "通信インフラ統計"
 }
