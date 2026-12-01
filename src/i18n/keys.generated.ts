@@ -269,6 +269,7 @@ export type GeneratedStaticKey =
   | "country.IE"
   | "country.JP"
   | "country.KR"
+  | "country.LU"
   | "country.NL"
   | "country.NO"
   | "country.PH"

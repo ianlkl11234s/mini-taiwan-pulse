@@ -19,6 +19,7 @@ import type { NoDataKey } from "./no/keys";
 import type { EeDataKey } from "./ee/keys";
 import type { NlDataKey } from "./nl/keys";
 import type { ChDataKey } from "./ch/keys";
+import type { LuDataKey } from "./lu/keys";
 export type PackLayerKey =
   | never
   | CnLayerKey
@@ -34,7 +35,8 @@ export type PackLayerKey =
   | NoDataKey
   | EeDataKey
   | NlDataKey
-  | ChDataKey;
+  | ChDataKey
+  | LuDataKey;
 
 import type { CnPopupType } from "./cn/popupTypes";
 import type { GbPopupType } from "./gb/popupTypes";
@@ -50,6 +52,7 @@ import type { NoPopupType } from "./no/popupTypes";
 import type { EePopupType } from "./ee/popupTypes";
 import type { NlPopupType } from "./nl/popupTypes";
 import type { ChPopupType } from "./ch/popupTypes";
+import type { LuPopupType } from "./lu/popupTypes";
 export type PackPopupType =
   | never
   | CnPopupType
@@ -65,4 +68,5 @@ export type PackPopupType =
   | NoPopupType
   | EePopupType
   | NlPopupType
-  | ChPopupType;
+  | ChPopupType
+  | LuPopupType;
