@@ -97,20 +97,18 @@ const NON_ACCIDENT_TITLE_RE = /救護|動態控制/;
 
 /**
  * 是否為「事故」類事件（純函式）。
- * - TDX EventType 3 ＝ 事故，直接算。
- * - EventType 1（壅塞/事故）、4／6／8（其他）、無類別：只有標題／描述／其他位置文字含「事故」「車禍」才算；
- *   純壅塞、道路障礙不算。
- * - 標題含「救護」（臺南「緊急救護」等）或「動態控制」（壅塞動態控制）一律不算，連類別 3 也不例外：
+ * - 只看文字：標題或描述含「事故」「車禍」才算。TDX EventType 3 在來源標「事故」，但實測多半是壅塞、車多、
+ *   壅塞事件，所以類別 3 本身不算（站主決定 2026-12-01）。
+ * - 標題含「救護」（臺南「緊急救護」等）或「動態控制」（壅塞動態控制）一律不算：
  *   救護案件在站主限定層，公開層不凸顯（站主決定 2026-11-17）。
  * - EventType 2／5／7（施工、災害、活動／管制）一律不算，即使文字提到事故。
  */
 export function isAccidentEvent(
-  e: Pick<RoadEvent, "event_type" | "title" | "description" | "location_other">,
+  e: Pick<RoadEvent, "event_type" | "title" | "description">,
 ): boolean {
   if (NON_ACCIDENT_TITLE_RE.test(e.title ?? "")) return false;
-  if (e.event_type === 3) return true;
   if (e.event_type != null && NON_ACCIDENT_TYPES.has(e.event_type)) return false;
-  return ACCIDENT_TEXT_RE.test(`${e.title ?? ""} ${e.description ?? ""} ${e.location_other ?? ""}`);
+  return ACCIDENT_TEXT_RE.test(`${e.title ?? ""} ${e.description ?? ""}`);
 }
 
 /**
