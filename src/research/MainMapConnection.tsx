@@ -23,6 +23,7 @@ import { countryStore } from "../state/countryStore";
 import { compareStore, isCompareSupported, isCountriesCompare, shownOnLeft, shownOnRight } from "../state/compareStore";
 import { compareRightMap } from "../map/compareRightMap";
 import type { CountryCode } from "../constants/countries";
+import { forceStatsOverlapForCompare, watchCompareForStatsRestore } from "./compareStatsPref";
 import { compareContext, planRightScene, sliderSides, type RightMapReading, type RightScene } from "./compareBridge";
 import { ResearchConnection } from "./ResearchConnection";
 import { StudyController } from "./StudyController";
@@ -157,6 +158,7 @@ export function scheduleAnalysisResultStyleRestore(
 export function MainMapConnection(props: Props) {
   // Agent 配對後的工具（找圖層、描述圖層、分析）要看得到全部國家的圖層（B1 P5a）
   useEffect(() => { void loadAllPacks().catch(() => undefined); }, []);
+  useEffect(() => watchCompareForStatsRestore(), []);
   const i18n = useLocale();
   const { t } = i18n;
   const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
@@ -494,7 +496,7 @@ export function MainMapConnection(props: Props) {
       // "single" display mode would switch the first one off, so switch to "overlap" (same as the panel option).
       // Count every statistics layer that will be on (already-open ones too), not only the ones given a side.
       if (compareChange?.mode === "slider" && (compareChange.left?.length || compareChange.right?.length) && Object.entries({ ...layerVisibilityStore.getAll(), ...(scene.layers ?? {}) }).filter(([key, on]) => on === true && isStatisticsChoropleth(key)).length >= 2 && statisticsDisplayModeStore.getSnapshot().mode !== "overlap") {
-        statisticsDisplayModeStore.setMode("overlap", layerVisibilityStore.getAll());
+        forceStatsOverlapForCompare(); // 記下原偏好，比較關掉時還原
       }
       // Only an explicit `pulse_set_layers`-style command (this render's own patch carrying
       // `layers`) may pop the Layers rail open. Presenting analysis results (patch.results,
