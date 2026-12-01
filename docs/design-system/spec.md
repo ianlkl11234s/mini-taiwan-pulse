@@ -44,6 +44,7 @@
 | 地圖視野在他國時的提示 | §5.42 |
 | 開著的圖層在目前畫面看不到（放大／前往資料範圍） | §5.42.1 |
 | popup 裡「一週哪幾天」的規則（清運日、開放日） | §5.46 |
+| 拉遠看整個地球時的國家上色與國碼標籤 | §5.47 |
 
 ## 1. 原則
 
@@ -1187,7 +1188,7 @@
 - **國土上色**：單一強調色（暗 `COLORS.accent`／淡 `LIGHT.accent`），依圖層數分四級不透明度（`GLOBE_TIER_MIN` 1／20／60／200 → `GLOBE_TIER_FILL_OPACITY` 0.22／0.38／0.55／0.72），同色 0.8px 細外框（不透明度 0.85）。圖層數用國家選單同一支 `sidebar/countryLayerCounts`（口徑見 §5.41），圖層數 0 的國家不上色、不標；站主限定國家對非站主不上色、不標。國界照 Natural Earth 現行畫法：台灣、中國大陸、波多黎各、關島各自一個面，海外領地跟著母國（例：法屬圭亞那、荷屬加勒比、阿拉斯加與夏威夷），不畫爭議海域。
 - **圖層順序**：插在「第一個資料圖層」與「第一個底圖地名」中較前者之前（`globeBeforeId`；底圖＝source `composite`／`mapbox`／`mapbox-dem`），只蓋底圖的面與線，不擋資料圖層也不攔點擊；之後加進來的資料圖層若插到下面，`styledata` 後把總覽搬回去。換底圖後在 `style.load`／`idle` 重掛。
 - **小國圓點**：國土範圍（`bboxes` 面積和）< 4 平方度的國家（目前關島、波多黎各）在 `camera.center` 另加 5px 圓點（同色 0.72、1px 描邊：暗 `textStrong`／淡白）。
-- **國碼標籤**：每國一個 Mapbox Marker，錨點 `camera.center`；內容＝國碼（600）＋圖層數（`textMuted`），`FONT_DATA` `FONT_SIZE.sm`、padding `1px 5px`、`SURFACE.strong` 底、1px `BORDER.strong`、`RADIUS.md`（淡色用 `--light-*`）。國土範圍 < 30 平方度的國家（台灣、南韓、荷蘭、愛沙尼亞、愛爾蘭、關島、波多黎各）標籤放錨點右側 8px，不把整個國家蓋住；大國放正中。地球背面（和畫面中心角距 > 85°）不顯示。標籤 `pointer-events: none !important`（Mapbox 會在 Marker 根元素寫 inline `auto`）。
+- **國碼標籤**：每國一個 Mapbox Marker，錨點 `camera.center`；內容＝國碼（600）＋圖層數（`textMuted`），`FONT_DATA` `FONT_SIZE.sm`、padding `1px 5px`、`SURFACE.strong` 底、1px `BORDER.strong`、`RADIUS.md`（淡色用 `--light-*`）。國土範圍 < 10 平方度的國家（台灣、關島、波多黎各）標籤放錨點右側 8px，不把整個國家或圓點蓋住；其他置中（南韓、愛爾蘭等右移會壓到日本、英國的標籤）。地球投影時，背面（和畫面中心角距 > 85°）的標籤不顯示；平面投影（衛星底圖）不判斷。標籤 `pointer-events: none !important`（Mapbox 會在 Marker 根元素寫 inline `auto`）。
 - **說明列**：畫面上方中央膠囊（top `60px ＋ --top-bar-shift`、`RADIUS.pill`、`SURFACE.strong`＋1px `BORDER.panel`＋`blur(12px)`、padding `4px 12px`、`FONT_SIZE.sm`）：「N 國有資料」（600；N＝這位使用者看得到、圖層數 > 0 的國家數）＋四級圖例（12×8 色塊＋`FONT_DATA` 區間）＋「個圖層」。只說明、不可點（`pointer-events: none`），層級 `Z_INDEX.mapOverlay`。1280×720 不與右上工具列、品牌列重疊。手機不畫說明列，只畫上色與標籤。文案 `globe.withData`、`globe.layersUnit`（三語）。
 - **淡入淡出**：上色、外框、圓點走 paint transition 250ms；標籤與說明列 CSS opacity 200ms；`prefers-reduced-motion` 時 0ms。
 - **國界資料**：devDependency `world-atlas` 的 `countries-50m.json`（Natural Earth，公有領域），`scripts/countries/gen-globe-shapes.ts` 只取國家清單裡的國家，產生 `src/map/globeCountryShapes.generated.json`（座標 2 位小數；1 位會讓環自我相交、半透明上色出現疊色斜線；約 467KB、gzip 約 137KB）。總覽第一次出現時才 `import()`，登記 loadingRegistry。國碼對照 `NATURAL_EARTH_IDS`（`src/map/__tests__/globeShapesCodegen.ts`）：新國家沒填 tsc 紅，id 錯或產生檔過期測試紅。

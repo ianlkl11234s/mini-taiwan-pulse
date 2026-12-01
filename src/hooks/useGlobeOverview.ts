@@ -157,17 +157,22 @@ export function useGlobeOverview({
       return { marker, inner };
     });
     // 地球背面的標籤藏起來（class 不走 transition，轉地球時立刻藏）
+    // 只在地球投影時判斷（衛星底圖是平面投影，沒有背面）
     const updateSides = () => {
       const c = map.getCenter();
-      created.forEach(({ inner }, i) => inner.classList.toggle("is-far-side", !isOnNearSide([c.lng, c.lat], countries[i]!.center)));
+      let globe = true;
+      try { globe = map.getProjection().name === "globe"; } catch { /* 樣式重載中：當作地球 */ }
+      created.forEach(({ inner }, i) => inner.classList.toggle("is-far-side", globe && !isOnNearSide([c.lng, c.lat], countries[i]!.center)));
     };
     updateSides();
     map.on("move", updateSides);
+    map.on("style.load", updateSides);
     // 下一幀才加 class，CSS transition 才會淡入
     const frame = reduced ? 0 : requestAnimationFrame(() => created.forEach(({ inner }) => inner.classList.add("is-visible")));
     return () => {
       if (frame) cancelAnimationFrame(frame);
       map.off("move", updateSides);
+      map.off("style.load", updateSides);
       // 淡出後才拿掉（減少動態時立刻拿掉）
       created.forEach(({ inner }) => inner.classList.remove("is-visible"));
       const remove = () => created.forEach(({ marker }) => marker.remove());

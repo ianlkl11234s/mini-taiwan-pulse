@@ -33,12 +33,10 @@ describe("小國判定", () => {
 });
 
 describe("標籤位置", () => {
-  it("中小國標籤放右側，大國放正中", () => {
+  it("台灣與小國標籤放右側，其他置中", () => {
     const list = globeCountries(COUNTRIES, true, countryLayerCounts(COUNTRIES.map((c) => c.code), true));
     const side = list.filter((c) => c.labelSide).map((c) => c.code).sort();
-    expect(side).toEqual(expect.arrayContaining(["TW", "GU", "PR", "NL", "EE", "IE", "KR"]));
-    expect(side).not.toContain("US");
-    expect(side).not.toContain("JP");
+    expect(side).toEqual(["GU", "PR", "TW"]);
   });
 });
 

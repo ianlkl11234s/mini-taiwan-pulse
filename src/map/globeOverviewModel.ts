@@ -36,8 +36,11 @@ export function isSmallCountry(country: Pick<CountryDef, "bboxes">): boolean {
   return bboxesArea(country.bboxes) < GLOBE_SMALL_COUNTRY_MAX_AREA;
 }
 
-/** 國土範圍小於這個值（平方度）的國家，標籤放在錨點右側而不是正中，才不會把整個國家蓋掉（台灣 8.5、南韓 21、荷蘭／愛沙尼亞／愛爾蘭約 17–18）。 */
-export const GLOBE_SIDE_LABEL_MAX_AREA = 30;
+/**
+ * 國土範圍小於這個值（平方度）的國家，標籤放在錨點右側而不是正中，才不會把整個國家或小國圓點蓋掉（台灣 8.5、波多黎各 1.6、關島 0.17）。
+ * 南韓、荷蘭、愛沙尼亞、愛爾蘭（17–21）仍置中：右移會壓到鄰國標籤（日本、英國，2026-12-01 實測）。
+ */
+export const GLOBE_SIDE_LABEL_MAX_AREA = 10;
 
 export interface GlobeCountry {
   code: CountryCode;
