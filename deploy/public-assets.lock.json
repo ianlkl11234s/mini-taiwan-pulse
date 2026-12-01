@@ -9924,8 +9924,8 @@
   },
   {
    "path": "public/world/lu_flood_zones.pmtiles",
-   "bytes": 345069,
-   "sha256": "355310eee64c2e6ad41d42dab690706cf1ab441de3697545f2aec856be248e4e",
+   "bytes": 77017,
+   "sha256": "01e34472637d2c2cc2846383a936f909a0a6ea1f3d8e36336e3385e95b769ba5",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/lu_flood_zones.pmtiles"
   },

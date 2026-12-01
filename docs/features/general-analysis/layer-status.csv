@@ -2421,7 +2421,7 @@ luWatersheds,流域與子流域 Watersheds,LU,盧森堡,水資源,custom,verifie
 luDrinkingWater,飲用水蓄水池 Drinking-water Reservoirs,LU,盧森堡,水資源,custom,verified,lu_drinking_water,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡AGE 飲用水蓄水池 753 處
 luRiverBarriers,河川橫向構造物 River Barriers,LU,盧森堡,水資源,custom,verified,lu_river_barriers,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡AGE 2021 河川橫向構造物盤點 655 處；z9 起
 luWaterProtection,飲用水保護區 Drinking-water Protection Zones,LU,盧森堡,環境氣候,custom,verified,lu_water_protection,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡AGE 飲用水保護區：已公告 455 面、公告中 71 面
-luFloodZones,1995 年洪水範圍 1995 Flood Extent,LU,盧森堡,災害,custom,verified,lu_flood_zones,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡AGE 1995 年 Alzette 洪水實際淹水範圍 74 面；z8 起
+luFloodZones,1995 年 Alzette 洪水實際範圍 1995 Alzette Flood Extent,LU,盧森堡,災害,custom,verified,lu_flood_zones,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡AGE 1995 年 Alzette 洪水實際淹水範圍 74 面；z8 起
 luEarthquakes,地震 Earthquakes,LU,盧森堡,災害,custom,verified,lu_earthquakes,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡EMSC 目錄以盧森堡外框查詢 20 筆（2000 年起），包含德法邊境事件；另有 Géoportail 地震監測站 13 處
 luMines,礦區與採石場 Mines & Quarries,LU,盧森堡,災害,custom,verified,lu_mines,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡地質局：地下採礦區 33 面、營運中採石場 11 處、南部 Minette 鐵礦區 1 面；舊礦坑可能有地層下陷風險
 luRadon,室內氡氣 Indoor Radon,LU,盧森堡,環境氣候,custom,verified,lu_radon,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡衛生部 2022 年量測（2023 圖），以合併前的 102 個市鎮為單位，與現行 100 市鎮不完全對齊

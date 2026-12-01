@@ -584,14 +584,14 @@ export const LU_DATA_SPECS: readonly LuLayerSpec[] = [
     key: "luFloodZones", file: "lu_flood_zones.pmtiles", sourceId: "lu-flood-zones", srcMinzoom: 8, srcMaxzoom: 14, color: "#2d82ff", count: 74,
     parts: [fill("lu-flood-hist1995-fill", "hist1995", 8, constGetter("hist1995"))],
     cats: FLOOD_CATS,
-    title: { props: ["event"], fallback: l3("1995 年洪水範圍", "1995 flood extent", "1995 年洪水範囲") },
+    title: { props: ["event"], fallback: l3("1995 年 Alzette 洪水實際範圍", "1995 Alzette flood extent", "1995 年 Alzette 洪水の実績範囲") },
     fields: [...CM_FIELDS],
     legendNotes: [
       l3("AGE 1995 年 Alzette 洪水實際淹水範圍 74 面；z8 起", "AGE observed extent of the 1995 Alzette flood: 74 polygons; from z8", "AGE 1995 年 Alzette 洪水の実績浸水範囲 74 面。z8 以上"),
-      l3("百年與極端洪水潛勢圖尚未上線：本輪抓到的是 _DW 子集（全國合計僅約 0.4 km²），不是完整洪氾區；完整版約 65 萬面，待另做", "100-year and extreme flood hazard maps are not shown yet: the collection fetched this round is a _DW subset (about 0.4 km² nationwide), not the full flood zone; the full version (~650,000 polygons) is pending", "100 年・極端洪水の想定図は未掲載：今回取得したのは _DW サブセット（全国で約 0.4 km²）で完全な浸水想定区域ではない。完全版（約 65 万面）は後日"),
+      l3("百年與極端洪水潛勢區未收：Géoportail 的 _DW 版全國僅約 0.4 km²，是片段、不是完整潛勢區；完整版約 65 萬面，待另做", "100-year and extreme flood hazard zones are not included: the Géoportail _DW version covers only about 0.4 km² nationwide (fragments, not the full hazard zone); the full version (~650,000 polygons) is pending", "100 年・極端洪水の想定区域は未収録：Géoportail の _DW 版は全国で約 0.4 km² の断片で完全な想定区域ではない。完全版（約 65 万面）は後日"),
     ],
     popupNotes: [NEAREST], sourceOrg: `${GP} — AGE`, sourceUrl: GP_URL,
-    license: CC0_L, fetchedAt: LU_FETCHED_AT, opacity: 0.6, loading: loading("1995 年洪水範圍", "1995 flood extent", "1995 年洪水範囲"),
+    license: CC0_L, fetchedAt: LU_FETCHED_AT, opacity: 0.6, loading: loading("1995 年 Alzette 洪水實際範圍", "1995 Alzette flood extent", "1995 年 Alzette 洪水の実績範囲"),
   },
   {
     key: "luEarthquakes", file: "lu_earthquakes.pmtiles", sourceId: "lu-earthquakes", srcMinzoom: 5, srcMaxzoom: 14, color: "#d749c7", count: 33,
