@@ -617,14 +617,14 @@ def gf_nhi(key, option, digits, notes, **extra):
 
 
 TW_GAPFILL_LAYERS = [
-    gf_lu("statsParkGreenspaceAreaTownship", "parkGreenspace", "公園綠地廣場", "面積", 1, [], defaults={}),
-    gf_lu("statsParkGreenspacePerResidentTownship", "parkGreenspace", "公園綠地廣場", "每人面積", 1, [GF_LU_RATIO], defaults={}),
-    gf_lu("statsLandUseClassAreaTownship", "landUseClass", "國土利用一級用地", "面積", 0, [GF_LU_CLASS], defaults={"land_use_class": "農業"}, dim_values=GF_LU_CLASSES, dim_labels={"land_use_class": "用地類別"}),
-    gf_nhi("statsNhiDisabledInsuredTownship", "人數", 0, []),
-    gf_nhi("statsNhiDisabledInsuredPer1000Township", "每千人", 1, [GF_NHI_RATE]),
+    gf_lu("statsParkGreenspaceAreaTownship", "parkGreenspace", "公園綠地廣場", "面積", 1, [], defaults={}, disclosure="公園綠地廣場是土地利用分類（含廣場），不等於都市計畫公園用地。"),
+    gf_lu("statsParkGreenspacePerResidentTownship", "parkGreenspace", "公園綠地廣場", "每人面積", 1, [GF_LU_RATIO], defaults={}, disclosure="面積 ÷ 調查最後一年 12 月底戶籍人口（112、114 年底）；不含觀光與通勤人口。"),
+    gf_lu("statsLandUseClassAreaTownship", "landUseClass", "國土利用一級用地", "面積", 0, [GF_LU_CLASS], defaults={"land_use_class": "農業"}, dim_values=GF_LU_CLASSES, dim_labels={"land_use_class": "用地類別"}, disclosure="9 個一級用地由 93 類加總；水利含海面。"),
+    gf_nhi("statsNhiDisabledInsuredTownship", "人數", 0, [], disclosure="只含健保第五、六類身分，不是全部身障者。新竹市、嘉義市只有市級資料，標無資料。"),
+    gf_nhi("statsNhiDisabledInsuredPer1000Township", "每千人", 1, [GF_NHI_RATE], disclosure="每千人＝人數 ÷ 同年 12 月底全部戶籍人口。只含健保第五、六類身分，不是全部身障者。"),
     gf("statsMobileBaseStationLicencesTownship", "mobileBaseStation", "行動通信基地臺執照數", "執照數", "行動通信基地臺", 0, [GF_NCC_SRC, GF_NCC_SCOPE, GF_NCC_BREAK, GF_NCC_5G],
        "infrastructure", GF_NCC_DATA, GF_TAB_ENV, "utilities", status=GF_NCC_MISSING, defaults={"generation": "4G"}, dim_labels={"generation": "類別"},
-       location_semantics="基地臺執照所載鄉鎮市區", source_title="行動通信業務基地臺統計數（區分鄉鎮，data.gov.tw 41256）"),
+       disclosure="執照數，不是涵蓋率。114-12-31 起 4G 不含「4G 一般型基地臺」，不可與之前比較。", location_semantics="基地臺執照所載鄉鎮市區", source_title="行動通信業務基地臺統計數（區分鄉鎮，data.gov.tw 41256）"),
 ]
 
 FAMILIES: dict[str, dict] = {

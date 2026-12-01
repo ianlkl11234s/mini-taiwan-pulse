@@ -86,7 +86,7 @@
       },
       "derived": false,
       "location_semantics": "土地所在鄉鎮市區（國土利用現況調查，111–112、113–114 年）",
-      "disclosure": "直接取「公園綠地廣場（070200）」用地面積，單位公頃；來源 0 為實際值（如金門烏坵鄉）。內政部國土測繪中心「國土利用現況調查成果鄉鎮市區統計資料（108 年版土地利用分級分類系統，3 級分類）」兩期：111-112 年調查（data.gov.tw 168851，2026-12-01 下載）與 113-114 年調查（178038，2026-12-01 下載），兩期分類版本與欄位相同。各期是單一調查期（不是即時）；來源界線 111-112 年為 112 年 8 月版、113-114 年為 115 年 1 月版，與地圖參考界線（114 年 3 月版）的鄉鎮名稱 368 筆全部對上，面積不重分配、不宣稱界線相同。公園綠地廣場是土地利用現況的分類，不等於都市計畫公園用地，也不代表開放時間或可近用程度。",
+      "disclosure": "公園綠地廣場是土地利用分類（含廣場），不等於都市計畫公園用地。",
       "publisher": "內政部國土測繪中心",
       "license": "政府資料開放授權條款-第1版",
       "source_landing_url": "https://data.gov.tw/dataset/178038",
@@ -154,7 +154,7 @@
       },
       "derived": true,
       "location_semantics": "土地所在鄉鎮市區（國土利用現況調查，111–112、113–114 年）",
-      "disclosure": "每人面積＝公園綠地廣場面積（公頃）× 10,000 ÷ 同鄉鎮調查最後一年 12 月底戶籍人口（111–112 年調查用 112 年 12 月底、113–114 年調查用 114 年 12 月底；內政部戶政司）。分子為兩年調查、分母為年底戶籍人口，期別相近但不同；戶籍人口不含觀光與通勤人口，遊客多或常住人口少的鄉鎮每人面積會偏高。內政部國土測繪中心「國土利用現況調查成果鄉鎮市區統計資料（108 年版土地利用分級分類系統，3 級分類）」兩期：111-112 年調查（data.gov.tw 168851，2026-12-01 下載）與 113-114 年調查（178038，2026-12-01 下載），兩期分類版本與欄位相同。各期是單一調查期（不是即時）；來源界線 111-112 年為 112 年 8 月版、113-114 年為 115 年 1 月版，與地圖參考界線（114 年 3 月版）的鄉鎮名稱 368 筆全部對上，面積不重分配、不宣稱界線相同。",
+      "disclosure": "面積 ÷ 調查最後一年 12 月底戶籍人口（112、114 年底）；不含觀光與通勤人口。",
       "publisher": "內政部國土測繪中心",
       "license": "政府資料開放授權條款-第1版",
       "source_landing_url": "https://data.gov.tw/dataset/178038",
@@ -471,7 +471,7 @@
       },
       "derived": false,
       "location_semantics": "土地所在鄉鎮市區（國土利用現況調查，111–112、113–114 年）",
-      "disclosure": "把來源 93 個 3 級用地欄依代碼前兩碼加總成 9 個一級用地（農業、森林、交通、水利、建築、公共、遊憩、礦鹽、其他）。水利含海面（040600），所以沿海鄉鎮的水利面積包含近岸海域；遊憩含公園綠地廣場、文化設施、遊樂與體育場所。內政部國土測繪中心「國土利用現況調查成果鄉鎮市區統計資料（108 年版土地利用分級分類系統，3 級分類）」兩期：111-112 年調查（data.gov.tw 168851，2026-12-01 下載）與 113-114 年調查（178038，2026-12-01 下載），兩期分類版本與欄位相同。各期是單一調查期（不是即時）；來源界線 111-112 年為 112 年 8 月版、113-114 年為 115 年 1 月版，與地圖參考界線（114 年 3 月版）的鄉鎮名稱 368 筆全部對上，面積不重分配、不宣稱界線相同。",
+      "disclosure": "9 個一級用地由 93 類加總；水利含海面。",
       "publisher": "內政部國土測繪中心",
       "license": "政府資料開放授權條款-第1版",
       "source_landing_url": "https://data.gov.tw/dataset/178038",
@@ -496,7 +496,7 @@
       "boundary_version": "TOWN_MOI_1140318",
       "unit": "人",
       "aggregation": "sum",
-      "default_release_id": "2026-06-nhi_disabled_insured_count-436d0bde3ae6",
+      "default_release_id": "2026-06-nhi_disabled_insured_count-abea9509bbc9",
       "dimensions": [
         {
           "key": "age_group",
@@ -535,7 +535,7 @@
       ],
       "release_options": [
         {
-          "release_id": "2015-12-nhi_disabled_insured_count-cdc2821ca660",
+          "release_id": "2015-12-nhi_disabled_insured_count-5b6b59258a3d",
           "period_start": "2015-12-31",
           "period_end": "2015-12-31",
           "dimensions": {
@@ -544,7 +544,7 @@
           }
         },
         {
-          "release_id": "2015-12-nhi_disabled_insured_count-cdc2821ca660",
+          "release_id": "2015-12-nhi_disabled_insured_count-5b6b59258a3d",
           "period_start": "2015-12-31",
           "period_end": "2015-12-31",
           "dimensions": {
@@ -553,7 +553,7 @@
           }
         },
         {
-          "release_id": "2015-12-nhi_disabled_insured_count-cdc2821ca660",
+          "release_id": "2015-12-nhi_disabled_insured_count-5b6b59258a3d",
           "period_start": "2015-12-31",
           "period_end": "2015-12-31",
           "dimensions": {
@@ -562,7 +562,7 @@
           }
         },
         {
-          "release_id": "2015-12-nhi_disabled_insured_count-cdc2821ca660",
+          "release_id": "2015-12-nhi_disabled_insured_count-5b6b59258a3d",
           "period_start": "2015-12-31",
           "period_end": "2015-12-31",
           "dimensions": {
@@ -571,7 +571,7 @@
           }
         },
         {
-          "release_id": "2015-12-nhi_disabled_insured_count-cdc2821ca660",
+          "release_id": "2015-12-nhi_disabled_insured_count-5b6b59258a3d",
           "period_start": "2015-12-31",
           "period_end": "2015-12-31",
           "dimensions": {
@@ -580,7 +580,7 @@
           }
         },
         {
-          "release_id": "2015-12-nhi_disabled_insured_count-cdc2821ca660",
+          "release_id": "2015-12-nhi_disabled_insured_count-5b6b59258a3d",
           "period_start": "2015-12-31",
           "period_end": "2015-12-31",
           "dimensions": {
@@ -589,7 +589,7 @@
           }
         },
         {
-          "release_id": "2016-06-nhi_disabled_insured_count-aea2ed78f2f6",
+          "release_id": "2016-06-nhi_disabled_insured_count-004c9fca6ec3",
           "period_start": "2016-06-30",
           "period_end": "2016-06-30",
           "dimensions": {
@@ -598,7 +598,7 @@
           }
         },
         {
-          "release_id": "2016-06-nhi_disabled_insured_count-aea2ed78f2f6",
+          "release_id": "2016-06-nhi_disabled_insured_count-004c9fca6ec3",
           "period_start": "2016-06-30",
           "period_end": "2016-06-30",
           "dimensions": {
@@ -607,7 +607,7 @@
           }
         },
         {
-          "release_id": "2016-06-nhi_disabled_insured_count-aea2ed78f2f6",
+          "release_id": "2016-06-nhi_disabled_insured_count-004c9fca6ec3",
           "period_start": "2016-06-30",
           "period_end": "2016-06-30",
           "dimensions": {
@@ -616,7 +616,7 @@
           }
         },
         {
-          "release_id": "2016-06-nhi_disabled_insured_count-aea2ed78f2f6",
+          "release_id": "2016-06-nhi_disabled_insured_count-004c9fca6ec3",
           "period_start": "2016-06-30",
           "period_end": "2016-06-30",
           "dimensions": {
@@ -625,7 +625,7 @@
           }
         },
         {
-          "release_id": "2016-06-nhi_disabled_insured_count-aea2ed78f2f6",
+          "release_id": "2016-06-nhi_disabled_insured_count-004c9fca6ec3",
           "period_start": "2016-06-30",
           "period_end": "2016-06-30",
           "dimensions": {
@@ -634,7 +634,7 @@
           }
         },
         {
-          "release_id": "2016-06-nhi_disabled_insured_count-aea2ed78f2f6",
+          "release_id": "2016-06-nhi_disabled_insured_count-004c9fca6ec3",
           "period_start": "2016-06-30",
           "period_end": "2016-06-30",
           "dimensions": {
@@ -643,7 +643,7 @@
           }
         },
         {
-          "release_id": "2016-12-nhi_disabled_insured_count-07ae256d8536",
+          "release_id": "2016-12-nhi_disabled_insured_count-25a5ff003076",
           "period_start": "2016-12-31",
           "period_end": "2016-12-31",
           "dimensions": {
@@ -652,7 +652,7 @@
           }
         },
         {
-          "release_id": "2016-12-nhi_disabled_insured_count-07ae256d8536",
+          "release_id": "2016-12-nhi_disabled_insured_count-25a5ff003076",
           "period_start": "2016-12-31",
           "period_end": "2016-12-31",
           "dimensions": {
@@ -661,7 +661,7 @@
           }
         },
         {
-          "release_id": "2016-12-nhi_disabled_insured_count-07ae256d8536",
+          "release_id": "2016-12-nhi_disabled_insured_count-25a5ff003076",
           "period_start": "2016-12-31",
           "period_end": "2016-12-31",
           "dimensions": {
@@ -670,7 +670,7 @@
           }
         },
         {
-          "release_id": "2016-12-nhi_disabled_insured_count-07ae256d8536",
+          "release_id": "2016-12-nhi_disabled_insured_count-25a5ff003076",
           "period_start": "2016-12-31",
           "period_end": "2016-12-31",
           "dimensions": {
@@ -679,7 +679,7 @@
           }
         },
         {
-          "release_id": "2016-12-nhi_disabled_insured_count-07ae256d8536",
+          "release_id": "2016-12-nhi_disabled_insured_count-25a5ff003076",
           "period_start": "2016-12-31",
           "period_end": "2016-12-31",
           "dimensions": {
@@ -688,7 +688,7 @@
           }
         },
         {
-          "release_id": "2016-12-nhi_disabled_insured_count-07ae256d8536",
+          "release_id": "2016-12-nhi_disabled_insured_count-25a5ff003076",
           "period_start": "2016-12-31",
           "period_end": "2016-12-31",
           "dimensions": {
@@ -697,7 +697,7 @@
           }
         },
         {
-          "release_id": "2017-06-nhi_disabled_insured_count-681411c68fd2",
+          "release_id": "2017-06-nhi_disabled_insured_count-b28494052a0c",
           "period_start": "2017-06-30",
           "period_end": "2017-06-30",
           "dimensions": {
@@ -706,7 +706,7 @@
           }
         },
         {
-          "release_id": "2017-06-nhi_disabled_insured_count-681411c68fd2",
+          "release_id": "2017-06-nhi_disabled_insured_count-b28494052a0c",
           "period_start": "2017-06-30",
           "period_end": "2017-06-30",
           "dimensions": {
@@ -715,7 +715,7 @@
           }
         },
         {
-          "release_id": "2017-06-nhi_disabled_insured_count-681411c68fd2",
+          "release_id": "2017-06-nhi_disabled_insured_count-b28494052a0c",
           "period_start": "2017-06-30",
           "period_end": "2017-06-30",
           "dimensions": {
@@ -724,7 +724,7 @@
           }
         },
         {
-          "release_id": "2017-06-nhi_disabled_insured_count-681411c68fd2",
+          "release_id": "2017-06-nhi_disabled_insured_count-b28494052a0c",
           "period_start": "2017-06-30",
           "period_end": "2017-06-30",
           "dimensions": {
@@ -733,7 +733,7 @@
           }
         },
         {
-          "release_id": "2017-06-nhi_disabled_insured_count-681411c68fd2",
+          "release_id": "2017-06-nhi_disabled_insured_count-b28494052a0c",
           "period_start": "2017-06-30",
           "period_end": "2017-06-30",
           "dimensions": {
@@ -742,7 +742,7 @@
           }
         },
         {
-          "release_id": "2017-06-nhi_disabled_insured_count-681411c68fd2",
+          "release_id": "2017-06-nhi_disabled_insured_count-b28494052a0c",
           "period_start": "2017-06-30",
           "period_end": "2017-06-30",
           "dimensions": {
@@ -751,7 +751,7 @@
           }
         },
         {
-          "release_id": "2017-12-nhi_disabled_insured_count-f8d0dbe911b7",
+          "release_id": "2017-12-nhi_disabled_insured_count-11b3f35832ec",
           "period_start": "2017-12-31",
           "period_end": "2017-12-31",
           "dimensions": {
@@ -760,7 +760,7 @@
           }
         },
         {
-          "release_id": "2017-12-nhi_disabled_insured_count-f8d0dbe911b7",
+          "release_id": "2017-12-nhi_disabled_insured_count-11b3f35832ec",
           "period_start": "2017-12-31",
           "period_end": "2017-12-31",
           "dimensions": {
@@ -769,7 +769,7 @@
           }
         },
         {
-          "release_id": "2017-12-nhi_disabled_insured_count-f8d0dbe911b7",
+          "release_id": "2017-12-nhi_disabled_insured_count-11b3f35832ec",
           "period_start": "2017-12-31",
           "period_end": "2017-12-31",
           "dimensions": {
@@ -778,7 +778,7 @@
           }
         },
         {
-          "release_id": "2017-12-nhi_disabled_insured_count-f8d0dbe911b7",
+          "release_id": "2017-12-nhi_disabled_insured_count-11b3f35832ec",
           "period_start": "2017-12-31",
           "period_end": "2017-12-31",
           "dimensions": {
@@ -787,7 +787,7 @@
           }
         },
         {
-          "release_id": "2017-12-nhi_disabled_insured_count-f8d0dbe911b7",
+          "release_id": "2017-12-nhi_disabled_insured_count-11b3f35832ec",
           "period_start": "2017-12-31",
           "period_end": "2017-12-31",
           "dimensions": {
@@ -796,7 +796,7 @@
           }
         },
         {
-          "release_id": "2017-12-nhi_disabled_insured_count-f8d0dbe911b7",
+          "release_id": "2017-12-nhi_disabled_insured_count-11b3f35832ec",
           "period_start": "2017-12-31",
           "period_end": "2017-12-31",
           "dimensions": {
@@ -805,7 +805,7 @@
           }
         },
         {
-          "release_id": "2018-06-nhi_disabled_insured_count-bbd51768d28d",
+          "release_id": "2018-06-nhi_disabled_insured_count-7b7fcffa058d",
           "period_start": "2018-06-30",
           "period_end": "2018-06-30",
           "dimensions": {
@@ -814,7 +814,7 @@
           }
         },
         {
-          "release_id": "2018-06-nhi_disabled_insured_count-bbd51768d28d",
+          "release_id": "2018-06-nhi_disabled_insured_count-7b7fcffa058d",
           "period_start": "2018-06-30",
           "period_end": "2018-06-30",
           "dimensions": {
@@ -823,7 +823,7 @@
           }
         },
         {
-          "release_id": "2018-06-nhi_disabled_insured_count-bbd51768d28d",
+          "release_id": "2018-06-nhi_disabled_insured_count-7b7fcffa058d",
           "period_start": "2018-06-30",
           "period_end": "2018-06-30",
           "dimensions": {
@@ -832,7 +832,7 @@
           }
         },
         {
-          "release_id": "2018-06-nhi_disabled_insured_count-bbd51768d28d",
+          "release_id": "2018-06-nhi_disabled_insured_count-7b7fcffa058d",
           "period_start": "2018-06-30",
           "period_end": "2018-06-30",
           "dimensions": {
@@ -841,7 +841,7 @@
           }
         },
         {
-          "release_id": "2018-06-nhi_disabled_insured_count-bbd51768d28d",
+          "release_id": "2018-06-nhi_disabled_insured_count-7b7fcffa058d",
           "period_start": "2018-06-30",
           "period_end": "2018-06-30",
           "dimensions": {
@@ -850,7 +850,7 @@
           }
         },
         {
-          "release_id": "2018-06-nhi_disabled_insured_count-bbd51768d28d",
+          "release_id": "2018-06-nhi_disabled_insured_count-7b7fcffa058d",
           "period_start": "2018-06-30",
           "period_end": "2018-06-30",
           "dimensions": {
@@ -859,7 +859,7 @@
           }
         },
         {
-          "release_id": "2018-12-nhi_disabled_insured_count-d64f78cc9838",
+          "release_id": "2018-12-nhi_disabled_insured_count-159a1382ff92",
           "period_start": "2018-12-31",
           "period_end": "2018-12-31",
           "dimensions": {
@@ -868,7 +868,7 @@
           }
         },
         {
-          "release_id": "2018-12-nhi_disabled_insured_count-d64f78cc9838",
+          "release_id": "2018-12-nhi_disabled_insured_count-159a1382ff92",
           "period_start": "2018-12-31",
           "period_end": "2018-12-31",
           "dimensions": {
@@ -877,7 +877,7 @@
           }
         },
         {
-          "release_id": "2018-12-nhi_disabled_insured_count-d64f78cc9838",
+          "release_id": "2018-12-nhi_disabled_insured_count-159a1382ff92",
           "period_start": "2018-12-31",
           "period_end": "2018-12-31",
           "dimensions": {
@@ -886,7 +886,7 @@
           }
         },
         {
-          "release_id": "2018-12-nhi_disabled_insured_count-d64f78cc9838",
+          "release_id": "2018-12-nhi_disabled_insured_count-159a1382ff92",
           "period_start": "2018-12-31",
           "period_end": "2018-12-31",
           "dimensions": {
@@ -895,7 +895,7 @@
           }
         },
         {
-          "release_id": "2018-12-nhi_disabled_insured_count-d64f78cc9838",
+          "release_id": "2018-12-nhi_disabled_insured_count-159a1382ff92",
           "period_start": "2018-12-31",
           "period_end": "2018-12-31",
           "dimensions": {
@@ -904,7 +904,7 @@
           }
         },
         {
-          "release_id": "2018-12-nhi_disabled_insured_count-d64f78cc9838",
+          "release_id": "2018-12-nhi_disabled_insured_count-159a1382ff92",
           "period_start": "2018-12-31",
           "period_end": "2018-12-31",
           "dimensions": {
@@ -913,7 +913,7 @@
           }
         },
         {
-          "release_id": "2019-06-nhi_disabled_insured_count-4c877058cbe0",
+          "release_id": "2019-06-nhi_disabled_insured_count-0d6e57c0ce59",
           "period_start": "2019-06-30",
           "period_end": "2019-06-30",
           "dimensions": {
@@ -922,7 +922,7 @@
           }
         },
         {
-          "release_id": "2019-06-nhi_disabled_insured_count-4c877058cbe0",
+          "release_id": "2019-06-nhi_disabled_insured_count-0d6e57c0ce59",
           "period_start": "2019-06-30",
           "period_end": "2019-06-30",
           "dimensions": {
@@ -931,7 +931,7 @@
           }
         },
         {
-          "release_id": "2019-06-nhi_disabled_insured_count-4c877058cbe0",
+          "release_id": "2019-06-nhi_disabled_insured_count-0d6e57c0ce59",
           "period_start": "2019-06-30",
           "period_end": "2019-06-30",
           "dimensions": {
@@ -940,7 +940,7 @@
           }
         },
         {
-          "release_id": "2019-06-nhi_disabled_insured_count-4c877058cbe0",
+          "release_id": "2019-06-nhi_disabled_insured_count-0d6e57c0ce59",
           "period_start": "2019-06-30",
           "period_end": "2019-06-30",
           "dimensions": {
@@ -949,7 +949,7 @@
           }
         },
         {
-          "release_id": "2019-06-nhi_disabled_insured_count-4c877058cbe0",
+          "release_id": "2019-06-nhi_disabled_insured_count-0d6e57c0ce59",
           "period_start": "2019-06-30",
           "period_end": "2019-06-30",
           "dimensions": {
@@ -958,7 +958,7 @@
           }
         },
         {
-          "release_id": "2019-06-nhi_disabled_insured_count-4c877058cbe0",
+          "release_id": "2019-06-nhi_disabled_insured_count-0d6e57c0ce59",
           "period_start": "2019-06-30",
           "period_end": "2019-06-30",
           "dimensions": {
@@ -967,7 +967,7 @@
           }
         },
         {
-          "release_id": "2019-12-nhi_disabled_insured_count-66d8f0b91712",
+          "release_id": "2019-12-nhi_disabled_insured_count-44167ad233eb",
           "period_start": "2019-12-31",
           "period_end": "2019-12-31",
           "dimensions": {
@@ -976,7 +976,7 @@
           }
         },
         {
-          "release_id": "2019-12-nhi_disabled_insured_count-66d8f0b91712",
+          "release_id": "2019-12-nhi_disabled_insured_count-44167ad233eb",
           "period_start": "2019-12-31",
           "period_end": "2019-12-31",
           "dimensions": {
@@ -985,7 +985,7 @@
           }
         },
         {
-          "release_id": "2019-12-nhi_disabled_insured_count-66d8f0b91712",
+          "release_id": "2019-12-nhi_disabled_insured_count-44167ad233eb",
           "period_start": "2019-12-31",
           "period_end": "2019-12-31",
           "dimensions": {
@@ -994,7 +994,7 @@
           }
         },
         {
-          "release_id": "2019-12-nhi_disabled_insured_count-66d8f0b91712",
+          "release_id": "2019-12-nhi_disabled_insured_count-44167ad233eb",
           "period_start": "2019-12-31",
           "period_end": "2019-12-31",
           "dimensions": {
@@ -1003,7 +1003,7 @@
           }
         },
         {
-          "release_id": "2019-12-nhi_disabled_insured_count-66d8f0b91712",
+          "release_id": "2019-12-nhi_disabled_insured_count-44167ad233eb",
           "period_start": "2019-12-31",
           "period_end": "2019-12-31",
           "dimensions": {
@@ -1012,7 +1012,7 @@
           }
         },
         {
-          "release_id": "2019-12-nhi_disabled_insured_count-66d8f0b91712",
+          "release_id": "2019-12-nhi_disabled_insured_count-44167ad233eb",
           "period_start": "2019-12-31",
           "period_end": "2019-12-31",
           "dimensions": {
@@ -1021,7 +1021,7 @@
           }
         },
         {
-          "release_id": "2020-06-nhi_disabled_insured_count-1d15dbc1ef3a",
+          "release_id": "2020-06-nhi_disabled_insured_count-9ec60b10f95c",
           "period_start": "2020-06-30",
           "period_end": "2020-06-30",
           "dimensions": {
@@ -1030,7 +1030,7 @@
           }
         },
         {
-          "release_id": "2020-06-nhi_disabled_insured_count-1d15dbc1ef3a",
+          "release_id": "2020-06-nhi_disabled_insured_count-9ec60b10f95c",
           "period_start": "2020-06-30",
           "period_end": "2020-06-30",
           "dimensions": {
@@ -1039,7 +1039,7 @@
           }
         },
         {
-          "release_id": "2020-06-nhi_disabled_insured_count-1d15dbc1ef3a",
+          "release_id": "2020-06-nhi_disabled_insured_count-9ec60b10f95c",
           "period_start": "2020-06-30",
           "period_end": "2020-06-30",
           "dimensions": {
@@ -1048,7 +1048,7 @@
           }
         },
         {
-          "release_id": "2020-06-nhi_disabled_insured_count-1d15dbc1ef3a",
+          "release_id": "2020-06-nhi_disabled_insured_count-9ec60b10f95c",
           "period_start": "2020-06-30",
           "period_end": "2020-06-30",
           "dimensions": {
@@ -1057,7 +1057,7 @@
           }
         },
         {
-          "release_id": "2020-06-nhi_disabled_insured_count-1d15dbc1ef3a",
+          "release_id": "2020-06-nhi_disabled_insured_count-9ec60b10f95c",
           "period_start": "2020-06-30",
           "period_end": "2020-06-30",
           "dimensions": {
@@ -1066,7 +1066,7 @@
           }
         },
         {
-          "release_id": "2020-06-nhi_disabled_insured_count-1d15dbc1ef3a",
+          "release_id": "2020-06-nhi_disabled_insured_count-9ec60b10f95c",
           "period_start": "2020-06-30",
           "period_end": "2020-06-30",
           "dimensions": {
@@ -1075,7 +1075,7 @@
           }
         },
         {
-          "release_id": "2020-12-nhi_disabled_insured_count-30a7565caaf2",
+          "release_id": "2020-12-nhi_disabled_insured_count-98f4657466c7",
           "period_start": "2020-12-31",
           "period_end": "2020-12-31",
           "dimensions": {
@@ -1084,7 +1084,7 @@
           }
         },
         {
-          "release_id": "2020-12-nhi_disabled_insured_count-30a7565caaf2",
+          "release_id": "2020-12-nhi_disabled_insured_count-98f4657466c7",
           "period_start": "2020-12-31",
           "period_end": "2020-12-31",
           "dimensions": {
@@ -1093,7 +1093,7 @@
           }
         },
         {
-          "release_id": "2020-12-nhi_disabled_insured_count-30a7565caaf2",
+          "release_id": "2020-12-nhi_disabled_insured_count-98f4657466c7",
           "period_start": "2020-12-31",
           "period_end": "2020-12-31",
           "dimensions": {
@@ -1102,7 +1102,7 @@
           }
         },
         {
-          "release_id": "2020-12-nhi_disabled_insured_count-30a7565caaf2",
+          "release_id": "2020-12-nhi_disabled_insured_count-98f4657466c7",
           "period_start": "2020-12-31",
           "period_end": "2020-12-31",
           "dimensions": {
@@ -1111,7 +1111,7 @@
           }
         },
         {
-          "release_id": "2020-12-nhi_disabled_insured_count-30a7565caaf2",
+          "release_id": "2020-12-nhi_disabled_insured_count-98f4657466c7",
           "period_start": "2020-12-31",
           "period_end": "2020-12-31",
           "dimensions": {
@@ -1120,7 +1120,7 @@
           }
         },
         {
-          "release_id": "2020-12-nhi_disabled_insured_count-30a7565caaf2",
+          "release_id": "2020-12-nhi_disabled_insured_count-98f4657466c7",
           "period_start": "2020-12-31",
           "period_end": "2020-12-31",
           "dimensions": {
@@ -1129,7 +1129,7 @@
           }
         },
         {
-          "release_id": "2021-06-nhi_disabled_insured_count-6e812c1434a6",
+          "release_id": "2021-06-nhi_disabled_insured_count-45000f56fe79",
           "period_start": "2021-06-30",
           "period_end": "2021-06-30",
           "dimensions": {
@@ -1138,7 +1138,7 @@
           }
         },
         {
-          "release_id": "2021-06-nhi_disabled_insured_count-6e812c1434a6",
+          "release_id": "2021-06-nhi_disabled_insured_count-45000f56fe79",
           "period_start": "2021-06-30",
           "period_end": "2021-06-30",
           "dimensions": {
@@ -1147,7 +1147,7 @@
           }
         },
         {
-          "release_id": "2021-06-nhi_disabled_insured_count-6e812c1434a6",
+          "release_id": "2021-06-nhi_disabled_insured_count-45000f56fe79",
           "period_start": "2021-06-30",
           "period_end": "2021-06-30",
           "dimensions": {
@@ -1156,7 +1156,7 @@
           }
         },
         {
-          "release_id": "2021-06-nhi_disabled_insured_count-6e812c1434a6",
+          "release_id": "2021-06-nhi_disabled_insured_count-45000f56fe79",
           "period_start": "2021-06-30",
           "period_end": "2021-06-30",
           "dimensions": {
@@ -1165,7 +1165,7 @@
           }
         },
         {
-          "release_id": "2021-06-nhi_disabled_insured_count-6e812c1434a6",
+          "release_id": "2021-06-nhi_disabled_insured_count-45000f56fe79",
           "period_start": "2021-06-30",
           "period_end": "2021-06-30",
           "dimensions": {
@@ -1174,7 +1174,7 @@
           }
         },
         {
-          "release_id": "2021-06-nhi_disabled_insured_count-6e812c1434a6",
+          "release_id": "2021-06-nhi_disabled_insured_count-45000f56fe79",
           "period_start": "2021-06-30",
           "period_end": "2021-06-30",
           "dimensions": {
@@ -1183,7 +1183,7 @@
           }
         },
         {
-          "release_id": "2021-12-nhi_disabled_insured_count-7d205dbde27d",
+          "release_id": "2021-12-nhi_disabled_insured_count-f8ced33744a6",
           "period_start": "2021-12-31",
           "period_end": "2021-12-31",
           "dimensions": {
@@ -1192,7 +1192,7 @@
           }
         },
         {
-          "release_id": "2021-12-nhi_disabled_insured_count-7d205dbde27d",
+          "release_id": "2021-12-nhi_disabled_insured_count-f8ced33744a6",
           "period_start": "2021-12-31",
           "period_end": "2021-12-31",
           "dimensions": {
@@ -1201,7 +1201,7 @@
           }
         },
         {
-          "release_id": "2021-12-nhi_disabled_insured_count-7d205dbde27d",
+          "release_id": "2021-12-nhi_disabled_insured_count-f8ced33744a6",
           "period_start": "2021-12-31",
           "period_end": "2021-12-31",
           "dimensions": {
@@ -1210,7 +1210,7 @@
           }
         },
         {
-          "release_id": "2021-12-nhi_disabled_insured_count-7d205dbde27d",
+          "release_id": "2021-12-nhi_disabled_insured_count-f8ced33744a6",
           "period_start": "2021-12-31",
           "period_end": "2021-12-31",
           "dimensions": {
@@ -1219,7 +1219,7 @@
           }
         },
         {
-          "release_id": "2021-12-nhi_disabled_insured_count-7d205dbde27d",
+          "release_id": "2021-12-nhi_disabled_insured_count-f8ced33744a6",
           "period_start": "2021-12-31",
           "period_end": "2021-12-31",
           "dimensions": {
@@ -1228,7 +1228,7 @@
           }
         },
         {
-          "release_id": "2021-12-nhi_disabled_insured_count-7d205dbde27d",
+          "release_id": "2021-12-nhi_disabled_insured_count-f8ced33744a6",
           "period_start": "2021-12-31",
           "period_end": "2021-12-31",
           "dimensions": {
@@ -1237,7 +1237,7 @@
           }
         },
         {
-          "release_id": "2022-06-nhi_disabled_insured_count-932d08b2f94f",
+          "release_id": "2022-06-nhi_disabled_insured_count-7119d39fbdc2",
           "period_start": "2022-06-30",
           "period_end": "2022-06-30",
           "dimensions": {
@@ -1246,7 +1246,7 @@
           }
         },
         {
-          "release_id": "2022-06-nhi_disabled_insured_count-932d08b2f94f",
+          "release_id": "2022-06-nhi_disabled_insured_count-7119d39fbdc2",
           "period_start": "2022-06-30",
           "period_end": "2022-06-30",
           "dimensions": {
@@ -1255,7 +1255,7 @@
           }
         },
         {
-          "release_id": "2022-06-nhi_disabled_insured_count-932d08b2f94f",
+          "release_id": "2022-06-nhi_disabled_insured_count-7119d39fbdc2",
           "period_start": "2022-06-30",
           "period_end": "2022-06-30",
           "dimensions": {
@@ -1264,7 +1264,7 @@
           }
         },
         {
-          "release_id": "2022-06-nhi_disabled_insured_count-932d08b2f94f",
+          "release_id": "2022-06-nhi_disabled_insured_count-7119d39fbdc2",
           "period_start": "2022-06-30",
           "period_end": "2022-06-30",
           "dimensions": {
@@ -1273,7 +1273,7 @@
           }
         },
         {
-          "release_id": "2022-06-nhi_disabled_insured_count-932d08b2f94f",
+          "release_id": "2022-06-nhi_disabled_insured_count-7119d39fbdc2",
           "period_start": "2022-06-30",
           "period_end": "2022-06-30",
           "dimensions": {
@@ -1282,7 +1282,7 @@
           }
         },
         {
-          "release_id": "2022-06-nhi_disabled_insured_count-932d08b2f94f",
+          "release_id": "2022-06-nhi_disabled_insured_count-7119d39fbdc2",
           "period_start": "2022-06-30",
           "period_end": "2022-06-30",
           "dimensions": {
@@ -1291,7 +1291,7 @@
           }
         },
         {
-          "release_id": "2022-12-nhi_disabled_insured_count-1e217e365746",
+          "release_id": "2022-12-nhi_disabled_insured_count-183340029cef",
           "period_start": "2022-12-31",
           "period_end": "2022-12-31",
           "dimensions": {
@@ -1300,7 +1300,7 @@
           }
         },
         {
-          "release_id": "2022-12-nhi_disabled_insured_count-1e217e365746",
+          "release_id": "2022-12-nhi_disabled_insured_count-183340029cef",
           "period_start": "2022-12-31",
           "period_end": "2022-12-31",
           "dimensions": {
@@ -1309,7 +1309,7 @@
           }
         },
         {
-          "release_id": "2022-12-nhi_disabled_insured_count-1e217e365746",
+          "release_id": "2022-12-nhi_disabled_insured_count-183340029cef",
           "period_start": "2022-12-31",
           "period_end": "2022-12-31",
           "dimensions": {
@@ -1318,7 +1318,7 @@
           }
         },
         {
-          "release_id": "2022-12-nhi_disabled_insured_count-1e217e365746",
+          "release_id": "2022-12-nhi_disabled_insured_count-183340029cef",
           "period_start": "2022-12-31",
           "period_end": "2022-12-31",
           "dimensions": {
@@ -1327,7 +1327,7 @@
           }
         },
         {
-          "release_id": "2022-12-nhi_disabled_insured_count-1e217e365746",
+          "release_id": "2022-12-nhi_disabled_insured_count-183340029cef",
           "period_start": "2022-12-31",
           "period_end": "2022-12-31",
           "dimensions": {
@@ -1336,7 +1336,7 @@
           }
         },
         {
-          "release_id": "2022-12-nhi_disabled_insured_count-1e217e365746",
+          "release_id": "2022-12-nhi_disabled_insured_count-183340029cef",
           "period_start": "2022-12-31",
           "period_end": "2022-12-31",
           "dimensions": {
@@ -1345,7 +1345,7 @@
           }
         },
         {
-          "release_id": "2023-06-nhi_disabled_insured_count-8afbe8447be3",
+          "release_id": "2023-06-nhi_disabled_insured_count-8bbc5335277f",
           "period_start": "2023-06-30",
           "period_end": "2023-06-30",
           "dimensions": {
@@ -1354,7 +1354,7 @@
           }
         },
         {
-          "release_id": "2023-06-nhi_disabled_insured_count-8afbe8447be3",
+          "release_id": "2023-06-nhi_disabled_insured_count-8bbc5335277f",
           "period_start": "2023-06-30",
           "period_end": "2023-06-30",
           "dimensions": {
@@ -1363,7 +1363,7 @@
           }
         },
         {
-          "release_id": "2023-06-nhi_disabled_insured_count-8afbe8447be3",
+          "release_id": "2023-06-nhi_disabled_insured_count-8bbc5335277f",
           "period_start": "2023-06-30",
           "period_end": "2023-06-30",
           "dimensions": {
@@ -1372,7 +1372,7 @@
           }
         },
         {
-          "release_id": "2023-06-nhi_disabled_insured_count-8afbe8447be3",
+          "release_id": "2023-06-nhi_disabled_insured_count-8bbc5335277f",
           "period_start": "2023-06-30",
           "period_end": "2023-06-30",
           "dimensions": {
@@ -1381,7 +1381,7 @@
           }
         },
         {
-          "release_id": "2023-06-nhi_disabled_insured_count-8afbe8447be3",
+          "release_id": "2023-06-nhi_disabled_insured_count-8bbc5335277f",
           "period_start": "2023-06-30",
           "period_end": "2023-06-30",
           "dimensions": {
@@ -1390,7 +1390,7 @@
           }
         },
         {
-          "release_id": "2023-06-nhi_disabled_insured_count-8afbe8447be3",
+          "release_id": "2023-06-nhi_disabled_insured_count-8bbc5335277f",
           "period_start": "2023-06-30",
           "period_end": "2023-06-30",
           "dimensions": {
@@ -1399,7 +1399,7 @@
           }
         },
         {
-          "release_id": "2023-12-nhi_disabled_insured_count-2729cc34d239",
+          "release_id": "2023-12-nhi_disabled_insured_count-caca2029bb9a",
           "period_start": "2023-12-31",
           "period_end": "2023-12-31",
           "dimensions": {
@@ -1408,7 +1408,7 @@
           }
         },
         {
-          "release_id": "2023-12-nhi_disabled_insured_count-2729cc34d239",
+          "release_id": "2023-12-nhi_disabled_insured_count-caca2029bb9a",
           "period_start": "2023-12-31",
           "period_end": "2023-12-31",
           "dimensions": {
@@ -1417,7 +1417,7 @@
           }
         },
         {
-          "release_id": "2023-12-nhi_disabled_insured_count-2729cc34d239",
+          "release_id": "2023-12-nhi_disabled_insured_count-caca2029bb9a",
           "period_start": "2023-12-31",
           "period_end": "2023-12-31",
           "dimensions": {
@@ -1426,7 +1426,7 @@
           }
         },
         {
-          "release_id": "2023-12-nhi_disabled_insured_count-2729cc34d239",
+          "release_id": "2023-12-nhi_disabled_insured_count-caca2029bb9a",
           "period_start": "2023-12-31",
           "period_end": "2023-12-31",
           "dimensions": {
@@ -1435,7 +1435,7 @@
           }
         },
         {
-          "release_id": "2023-12-nhi_disabled_insured_count-2729cc34d239",
+          "release_id": "2023-12-nhi_disabled_insured_count-caca2029bb9a",
           "period_start": "2023-12-31",
           "period_end": "2023-12-31",
           "dimensions": {
@@ -1444,7 +1444,7 @@
           }
         },
         {
-          "release_id": "2023-12-nhi_disabled_insured_count-2729cc34d239",
+          "release_id": "2023-12-nhi_disabled_insured_count-caca2029bb9a",
           "period_start": "2023-12-31",
           "period_end": "2023-12-31",
           "dimensions": {
@@ -1453,7 +1453,7 @@
           }
         },
         {
-          "release_id": "2024-06-nhi_disabled_insured_count-1d38e9abf6bc",
+          "release_id": "2024-06-nhi_disabled_insured_count-cbd953edf6b7",
           "period_start": "2024-06-30",
           "period_end": "2024-06-30",
           "dimensions": {
@@ -1462,7 +1462,7 @@
           }
         },
         {
-          "release_id": "2024-06-nhi_disabled_insured_count-1d38e9abf6bc",
+          "release_id": "2024-06-nhi_disabled_insured_count-cbd953edf6b7",
           "period_start": "2024-06-30",
           "period_end": "2024-06-30",
           "dimensions": {
@@ -1471,7 +1471,7 @@
           }
         },
         {
-          "release_id": "2024-06-nhi_disabled_insured_count-1d38e9abf6bc",
+          "release_id": "2024-06-nhi_disabled_insured_count-cbd953edf6b7",
           "period_start": "2024-06-30",
           "period_end": "2024-06-30",
           "dimensions": {
@@ -1480,7 +1480,7 @@
           }
         },
         {
-          "release_id": "2024-06-nhi_disabled_insured_count-1d38e9abf6bc",
+          "release_id": "2024-06-nhi_disabled_insured_count-cbd953edf6b7",
           "period_start": "2024-06-30",
           "period_end": "2024-06-30",
           "dimensions": {
@@ -1489,7 +1489,7 @@
           }
         },
         {
-          "release_id": "2024-06-nhi_disabled_insured_count-1d38e9abf6bc",
+          "release_id": "2024-06-nhi_disabled_insured_count-cbd953edf6b7",
           "period_start": "2024-06-30",
           "period_end": "2024-06-30",
           "dimensions": {
@@ -1498,7 +1498,7 @@
           }
         },
         {
-          "release_id": "2024-06-nhi_disabled_insured_count-1d38e9abf6bc",
+          "release_id": "2024-06-nhi_disabled_insured_count-cbd953edf6b7",
           "period_start": "2024-06-30",
           "period_end": "2024-06-30",
           "dimensions": {
@@ -1507,7 +1507,7 @@
           }
         },
         {
-          "release_id": "2024-12-nhi_disabled_insured_count-f24dbc8f0270",
+          "release_id": "2024-12-nhi_disabled_insured_count-20d12a1a16dd",
           "period_start": "2024-12-31",
           "period_end": "2024-12-31",
           "dimensions": {
@@ -1516,7 +1516,7 @@
           }
         },
         {
-          "release_id": "2024-12-nhi_disabled_insured_count-f24dbc8f0270",
+          "release_id": "2024-12-nhi_disabled_insured_count-20d12a1a16dd",
           "period_start": "2024-12-31",
           "period_end": "2024-12-31",
           "dimensions": {
@@ -1525,7 +1525,7 @@
           }
         },
         {
-          "release_id": "2024-12-nhi_disabled_insured_count-f24dbc8f0270",
+          "release_id": "2024-12-nhi_disabled_insured_count-20d12a1a16dd",
           "period_start": "2024-12-31",
           "period_end": "2024-12-31",
           "dimensions": {
@@ -1534,7 +1534,7 @@
           }
         },
         {
-          "release_id": "2024-12-nhi_disabled_insured_count-f24dbc8f0270",
+          "release_id": "2024-12-nhi_disabled_insured_count-20d12a1a16dd",
           "period_start": "2024-12-31",
           "period_end": "2024-12-31",
           "dimensions": {
@@ -1543,7 +1543,7 @@
           }
         },
         {
-          "release_id": "2024-12-nhi_disabled_insured_count-f24dbc8f0270",
+          "release_id": "2024-12-nhi_disabled_insured_count-20d12a1a16dd",
           "period_start": "2024-12-31",
           "period_end": "2024-12-31",
           "dimensions": {
@@ -1552,7 +1552,7 @@
           }
         },
         {
-          "release_id": "2024-12-nhi_disabled_insured_count-f24dbc8f0270",
+          "release_id": "2024-12-nhi_disabled_insured_count-20d12a1a16dd",
           "period_start": "2024-12-31",
           "period_end": "2024-12-31",
           "dimensions": {
@@ -1561,7 +1561,7 @@
           }
         },
         {
-          "release_id": "2025-06-nhi_disabled_insured_count-ed200517588a",
+          "release_id": "2025-06-nhi_disabled_insured_count-57db22e08c30",
           "period_start": "2025-06-30",
           "period_end": "2025-06-30",
           "dimensions": {
@@ -1570,7 +1570,7 @@
           }
         },
         {
-          "release_id": "2025-06-nhi_disabled_insured_count-ed200517588a",
+          "release_id": "2025-06-nhi_disabled_insured_count-57db22e08c30",
           "period_start": "2025-06-30",
           "period_end": "2025-06-30",
           "dimensions": {
@@ -1579,7 +1579,7 @@
           }
         },
         {
-          "release_id": "2025-06-nhi_disabled_insured_count-ed200517588a",
+          "release_id": "2025-06-nhi_disabled_insured_count-57db22e08c30",
           "period_start": "2025-06-30",
           "period_end": "2025-06-30",
           "dimensions": {
@@ -1588,7 +1588,7 @@
           }
         },
         {
-          "release_id": "2025-06-nhi_disabled_insured_count-ed200517588a",
+          "release_id": "2025-06-nhi_disabled_insured_count-57db22e08c30",
           "period_start": "2025-06-30",
           "period_end": "2025-06-30",
           "dimensions": {
@@ -1597,7 +1597,7 @@
           }
         },
         {
-          "release_id": "2025-06-nhi_disabled_insured_count-ed200517588a",
+          "release_id": "2025-06-nhi_disabled_insured_count-57db22e08c30",
           "period_start": "2025-06-30",
           "period_end": "2025-06-30",
           "dimensions": {
@@ -1606,7 +1606,7 @@
           }
         },
         {
-          "release_id": "2025-06-nhi_disabled_insured_count-ed200517588a",
+          "release_id": "2025-06-nhi_disabled_insured_count-57db22e08c30",
           "period_start": "2025-06-30",
           "period_end": "2025-06-30",
           "dimensions": {
@@ -1615,7 +1615,7 @@
           }
         },
         {
-          "release_id": "2025-12-nhi_disabled_insured_count-32a4c267428a",
+          "release_id": "2025-12-nhi_disabled_insured_count-62da9cda1800",
           "period_start": "2025-12-31",
           "period_end": "2025-12-31",
           "dimensions": {
@@ -1624,7 +1624,7 @@
           }
         },
         {
-          "release_id": "2025-12-nhi_disabled_insured_count-32a4c267428a",
+          "release_id": "2025-12-nhi_disabled_insured_count-62da9cda1800",
           "period_start": "2025-12-31",
           "period_end": "2025-12-31",
           "dimensions": {
@@ -1633,7 +1633,7 @@
           }
         },
         {
-          "release_id": "2025-12-nhi_disabled_insured_count-32a4c267428a",
+          "release_id": "2025-12-nhi_disabled_insured_count-62da9cda1800",
           "period_start": "2025-12-31",
           "period_end": "2025-12-31",
           "dimensions": {
@@ -1642,7 +1642,7 @@
           }
         },
         {
-          "release_id": "2025-12-nhi_disabled_insured_count-32a4c267428a",
+          "release_id": "2025-12-nhi_disabled_insured_count-62da9cda1800",
           "period_start": "2025-12-31",
           "period_end": "2025-12-31",
           "dimensions": {
@@ -1651,7 +1651,7 @@
           }
         },
         {
-          "release_id": "2025-12-nhi_disabled_insured_count-32a4c267428a",
+          "release_id": "2025-12-nhi_disabled_insured_count-62da9cda1800",
           "period_start": "2025-12-31",
           "period_end": "2025-12-31",
           "dimensions": {
@@ -1660,7 +1660,7 @@
           }
         },
         {
-          "release_id": "2025-12-nhi_disabled_insured_count-32a4c267428a",
+          "release_id": "2025-12-nhi_disabled_insured_count-62da9cda1800",
           "period_start": "2025-12-31",
           "period_end": "2025-12-31",
           "dimensions": {
@@ -1669,7 +1669,7 @@
           }
         },
         {
-          "release_id": "2026-06-nhi_disabled_insured_count-436d0bde3ae6",
+          "release_id": "2026-06-nhi_disabled_insured_count-abea9509bbc9",
           "period_start": "2026-06-30",
           "period_end": "2026-06-30",
           "dimensions": {
@@ -1678,7 +1678,7 @@
           }
         },
         {
-          "release_id": "2026-06-nhi_disabled_insured_count-436d0bde3ae6",
+          "release_id": "2026-06-nhi_disabled_insured_count-abea9509bbc9",
           "period_start": "2026-06-30",
           "period_end": "2026-06-30",
           "dimensions": {
@@ -1687,7 +1687,7 @@
           }
         },
         {
-          "release_id": "2026-06-nhi_disabled_insured_count-436d0bde3ae6",
+          "release_id": "2026-06-nhi_disabled_insured_count-abea9509bbc9",
           "period_start": "2026-06-30",
           "period_end": "2026-06-30",
           "dimensions": {
@@ -1696,7 +1696,7 @@
           }
         },
         {
-          "release_id": "2026-06-nhi_disabled_insured_count-436d0bde3ae6",
+          "release_id": "2026-06-nhi_disabled_insured_count-abea9509bbc9",
           "period_start": "2026-06-30",
           "period_end": "2026-06-30",
           "dimensions": {
@@ -1705,7 +1705,7 @@
           }
         },
         {
-          "release_id": "2026-06-nhi_disabled_insured_count-436d0bde3ae6",
+          "release_id": "2026-06-nhi_disabled_insured_count-abea9509bbc9",
           "period_start": "2026-06-30",
           "period_end": "2026-06-30",
           "dimensions": {
@@ -1714,7 +1714,7 @@
           }
         },
         {
-          "release_id": "2026-06-nhi_disabled_insured_count-436d0bde3ae6",
+          "release_id": "2026-06-nhi_disabled_insured_count-abea9509bbc9",
           "period_start": "2026-06-30",
           "period_end": "2026-06-30",
           "dimensions": {
@@ -1800,7 +1800,7 @@
       },
       "derived": false,
       "location_semantics": "被保險人身心障礙者所屬鄉鎮市區（健保署統計；來源未說明依戶籍或投保地）",
-      "disclosure": "衛生福利部中央健康保險署「全民健康保險第五類（低收入戶）被保險人身心障礙者人數統計資料」（data.gov.tw 26770）與「第六類（地區人口）保險對象身心障礙者人數統計資料」（26771），104-12 至 115-06 每半年一期。只含健保第五類與第六類身分，不含受僱、公教等其他投保類別，所以不是全部身心障礙者人數，也不是身心障礙證明持有人口。鄉鎮以名稱對照行政區（368 筆全數對上）。來源只列人數大於 0 的列：全期都出現過的鄉鎮，某期沒列視為 0 人；新竹市東區、北區、香山區與嘉義市東區、西區來源只有市級資料（沒有區別），全期標為無資料，不攤分、不補 0。年齡組別寫法逐期不同（104-12 期 70 歲以上合併、106-06 至 108-12 期 80 歲以上合併），所以只提供各期一致的「全部年齡」與「65 歲以上」。113-06 期第六類有 14 筆人數欄資料損毀，受影響鄉鎮該期受影響的年齡組標為無資料。",
+      "disclosure": "只含健保第五、六類身分，不是全部身障者。新竹市、嘉義市只有市級資料，標無資料。",
       "publisher": "衛生福利部中央健康保險署",
       "license": "政府資料開放授權條款-第1版",
       "source_landing_url": "https://data.gov.tw/dataset/26771",
@@ -1825,7 +1825,7 @@
       "boundary_version": "TOWN_MOI_1140318",
       "unit": "人/千人",
       "aggregation": "ratio",
-      "default_release_id": "2025-12-nhi_disabled_insured_per_1000-90e183704286",
+      "default_release_id": "2025-12-nhi_disabled_insured_per_1000-fb80b9d5477e",
       "dimensions": [
         {
           "key": "age_group",
@@ -1864,7 +1864,7 @@
       ],
       "release_options": [
         {
-          "release_id": "2018-12-nhi_disabled_insured_per_1000-a62af649243f",
+          "release_id": "2018-12-nhi_disabled_insured_per_1000-6e3f3540265e",
           "period_start": "2018-12-31",
           "period_end": "2018-12-31",
           "dimensions": {
@@ -1873,7 +1873,7 @@
           }
         },
         {
-          "release_id": "2018-12-nhi_disabled_insured_per_1000-a62af649243f",
+          "release_id": "2018-12-nhi_disabled_insured_per_1000-6e3f3540265e",
           "period_start": "2018-12-31",
           "period_end": "2018-12-31",
           "dimensions": {
@@ -1882,7 +1882,7 @@
           }
         },
         {
-          "release_id": "2018-12-nhi_disabled_insured_per_1000-a62af649243f",
+          "release_id": "2018-12-nhi_disabled_insured_per_1000-6e3f3540265e",
           "period_start": "2018-12-31",
           "period_end": "2018-12-31",
           "dimensions": {
@@ -1891,7 +1891,7 @@
           }
         },
         {
-          "release_id": "2018-12-nhi_disabled_insured_per_1000-a62af649243f",
+          "release_id": "2018-12-nhi_disabled_insured_per_1000-6e3f3540265e",
           "period_start": "2018-12-31",
           "period_end": "2018-12-31",
           "dimensions": {
@@ -1900,7 +1900,7 @@
           }
         },
         {
-          "release_id": "2018-12-nhi_disabled_insured_per_1000-a62af649243f",
+          "release_id": "2018-12-nhi_disabled_insured_per_1000-6e3f3540265e",
           "period_start": "2018-12-31",
           "period_end": "2018-12-31",
           "dimensions": {
@@ -1909,7 +1909,7 @@
           }
         },
         {
-          "release_id": "2018-12-nhi_disabled_insured_per_1000-a62af649243f",
+          "release_id": "2018-12-nhi_disabled_insured_per_1000-6e3f3540265e",
           "period_start": "2018-12-31",
           "period_end": "2018-12-31",
           "dimensions": {
@@ -1918,7 +1918,7 @@
           }
         },
         {
-          "release_id": "2019-12-nhi_disabled_insured_per_1000-4885e61ed0dc",
+          "release_id": "2019-12-nhi_disabled_insured_per_1000-64667644e8e9",
           "period_start": "2019-12-31",
           "period_end": "2019-12-31",
           "dimensions": {
@@ -1927,7 +1927,7 @@
           }
         },
         {
-          "release_id": "2019-12-nhi_disabled_insured_per_1000-4885e61ed0dc",
+          "release_id": "2019-12-nhi_disabled_insured_per_1000-64667644e8e9",
           "period_start": "2019-12-31",
           "period_end": "2019-12-31",
           "dimensions": {
@@ -1936,7 +1936,7 @@
           }
         },
         {
-          "release_id": "2019-12-nhi_disabled_insured_per_1000-4885e61ed0dc",
+          "release_id": "2019-12-nhi_disabled_insured_per_1000-64667644e8e9",
           "period_start": "2019-12-31",
           "period_end": "2019-12-31",
           "dimensions": {
@@ -1945,7 +1945,7 @@
           }
         },
         {
-          "release_id": "2019-12-nhi_disabled_insured_per_1000-4885e61ed0dc",
+          "release_id": "2019-12-nhi_disabled_insured_per_1000-64667644e8e9",
           "period_start": "2019-12-31",
           "period_end": "2019-12-31",
           "dimensions": {
@@ -1954,7 +1954,7 @@
           }
         },
         {
-          "release_id": "2019-12-nhi_disabled_insured_per_1000-4885e61ed0dc",
+          "release_id": "2019-12-nhi_disabled_insured_per_1000-64667644e8e9",
           "period_start": "2019-12-31",
           "period_end": "2019-12-31",
           "dimensions": {
@@ -1963,7 +1963,7 @@
           }
         },
         {
-          "release_id": "2019-12-nhi_disabled_insured_per_1000-4885e61ed0dc",
+          "release_id": "2019-12-nhi_disabled_insured_per_1000-64667644e8e9",
           "period_start": "2019-12-31",
           "period_end": "2019-12-31",
           "dimensions": {
@@ -1972,7 +1972,7 @@
           }
         },
         {
-          "release_id": "2020-12-nhi_disabled_insured_per_1000-b53c4287961d",
+          "release_id": "2020-12-nhi_disabled_insured_per_1000-af505a1c9317",
           "period_start": "2020-12-31",
           "period_end": "2020-12-31",
           "dimensions": {
@@ -1981,7 +1981,7 @@
           }
         },
         {
-          "release_id": "2020-12-nhi_disabled_insured_per_1000-b53c4287961d",
+          "release_id": "2020-12-nhi_disabled_insured_per_1000-af505a1c9317",
           "period_start": "2020-12-31",
           "period_end": "2020-12-31",
           "dimensions": {
@@ -1990,7 +1990,7 @@
           }
         },
         {
-          "release_id": "2020-12-nhi_disabled_insured_per_1000-b53c4287961d",
+          "release_id": "2020-12-nhi_disabled_insured_per_1000-af505a1c9317",
           "period_start": "2020-12-31",
           "period_end": "2020-12-31",
           "dimensions": {
@@ -1999,7 +1999,7 @@
           }
         },
         {
-          "release_id": "2020-12-nhi_disabled_insured_per_1000-b53c4287961d",
+          "release_id": "2020-12-nhi_disabled_insured_per_1000-af505a1c9317",
           "period_start": "2020-12-31",
           "period_end": "2020-12-31",
           "dimensions": {
@@ -2008,7 +2008,7 @@
           }
         },
         {
-          "release_id": "2020-12-nhi_disabled_insured_per_1000-b53c4287961d",
+          "release_id": "2020-12-nhi_disabled_insured_per_1000-af505a1c9317",
           "period_start": "2020-12-31",
           "period_end": "2020-12-31",
           "dimensions": {
@@ -2017,7 +2017,7 @@
           }
         },
         {
-          "release_id": "2020-12-nhi_disabled_insured_per_1000-b53c4287961d",
+          "release_id": "2020-12-nhi_disabled_insured_per_1000-af505a1c9317",
           "period_start": "2020-12-31",
           "period_end": "2020-12-31",
           "dimensions": {
@@ -2026,7 +2026,7 @@
           }
         },
         {
-          "release_id": "2021-12-nhi_disabled_insured_per_1000-fe481deb50f6",
+          "release_id": "2021-12-nhi_disabled_insured_per_1000-464ee253216d",
           "period_start": "2021-12-31",
           "period_end": "2021-12-31",
           "dimensions": {
@@ -2035,7 +2035,7 @@
           }
         },
         {
-          "release_id": "2021-12-nhi_disabled_insured_per_1000-fe481deb50f6",
+          "release_id": "2021-12-nhi_disabled_insured_per_1000-464ee253216d",
           "period_start": "2021-12-31",
           "period_end": "2021-12-31",
           "dimensions": {
@@ -2044,7 +2044,7 @@
           }
         },
         {
-          "release_id": "2021-12-nhi_disabled_insured_per_1000-fe481deb50f6",
+          "release_id": "2021-12-nhi_disabled_insured_per_1000-464ee253216d",
           "period_start": "2021-12-31",
           "period_end": "2021-12-31",
           "dimensions": {
@@ -2053,7 +2053,7 @@
           }
         },
         {
-          "release_id": "2021-12-nhi_disabled_insured_per_1000-fe481deb50f6",
+          "release_id": "2021-12-nhi_disabled_insured_per_1000-464ee253216d",
           "period_start": "2021-12-31",
           "period_end": "2021-12-31",
           "dimensions": {
@@ -2062,7 +2062,7 @@
           }
         },
         {
-          "release_id": "2021-12-nhi_disabled_insured_per_1000-fe481deb50f6",
+          "release_id": "2021-12-nhi_disabled_insured_per_1000-464ee253216d",
           "period_start": "2021-12-31",
           "period_end": "2021-12-31",
           "dimensions": {
@@ -2071,7 +2071,7 @@
           }
         },
         {
-          "release_id": "2021-12-nhi_disabled_insured_per_1000-fe481deb50f6",
+          "release_id": "2021-12-nhi_disabled_insured_per_1000-464ee253216d",
           "period_start": "2021-12-31",
           "period_end": "2021-12-31",
           "dimensions": {
@@ -2080,7 +2080,7 @@
           }
         },
         {
-          "release_id": "2022-12-nhi_disabled_insured_per_1000-489ee09fcbc5",
+          "release_id": "2022-12-nhi_disabled_insured_per_1000-d105391af645",
           "period_start": "2022-12-31",
           "period_end": "2022-12-31",
           "dimensions": {
@@ -2089,7 +2089,7 @@
           }
         },
         {
-          "release_id": "2022-12-nhi_disabled_insured_per_1000-489ee09fcbc5",
+          "release_id": "2022-12-nhi_disabled_insured_per_1000-d105391af645",
           "period_start": "2022-12-31",
           "period_end": "2022-12-31",
           "dimensions": {
@@ -2098,7 +2098,7 @@
           }
         },
         {
-          "release_id": "2022-12-nhi_disabled_insured_per_1000-489ee09fcbc5",
+          "release_id": "2022-12-nhi_disabled_insured_per_1000-d105391af645",
           "period_start": "2022-12-31",
           "period_end": "2022-12-31",
           "dimensions": {
@@ -2107,7 +2107,7 @@
           }
         },
         {
-          "release_id": "2022-12-nhi_disabled_insured_per_1000-489ee09fcbc5",
+          "release_id": "2022-12-nhi_disabled_insured_per_1000-d105391af645",
           "period_start": "2022-12-31",
           "period_end": "2022-12-31",
           "dimensions": {
@@ -2116,7 +2116,7 @@
           }
         },
         {
-          "release_id": "2022-12-nhi_disabled_insured_per_1000-489ee09fcbc5",
+          "release_id": "2022-12-nhi_disabled_insured_per_1000-d105391af645",
           "period_start": "2022-12-31",
           "period_end": "2022-12-31",
           "dimensions": {
@@ -2125,7 +2125,7 @@
           }
         },
         {
-          "release_id": "2022-12-nhi_disabled_insured_per_1000-489ee09fcbc5",
+          "release_id": "2022-12-nhi_disabled_insured_per_1000-d105391af645",
           "period_start": "2022-12-31",
           "period_end": "2022-12-31",
           "dimensions": {
@@ -2134,7 +2134,7 @@
           }
         },
         {
-          "release_id": "2023-12-nhi_disabled_insured_per_1000-f871c539ca8a",
+          "release_id": "2023-12-nhi_disabled_insured_per_1000-120e93a8bb14",
           "period_start": "2023-12-31",
           "period_end": "2023-12-31",
           "dimensions": {
@@ -2143,7 +2143,7 @@
           }
         },
         {
-          "release_id": "2023-12-nhi_disabled_insured_per_1000-f871c539ca8a",
+          "release_id": "2023-12-nhi_disabled_insured_per_1000-120e93a8bb14",
           "period_start": "2023-12-31",
           "period_end": "2023-12-31",
           "dimensions": {
@@ -2152,7 +2152,7 @@
           }
         },
         {
-          "release_id": "2023-12-nhi_disabled_insured_per_1000-f871c539ca8a",
+          "release_id": "2023-12-nhi_disabled_insured_per_1000-120e93a8bb14",
           "period_start": "2023-12-31",
           "period_end": "2023-12-31",
           "dimensions": {
@@ -2161,7 +2161,7 @@
           }
         },
         {
-          "release_id": "2023-12-nhi_disabled_insured_per_1000-f871c539ca8a",
+          "release_id": "2023-12-nhi_disabled_insured_per_1000-120e93a8bb14",
           "period_start": "2023-12-31",
           "period_end": "2023-12-31",
           "dimensions": {
@@ -2170,7 +2170,7 @@
           }
         },
         {
-          "release_id": "2023-12-nhi_disabled_insured_per_1000-f871c539ca8a",
+          "release_id": "2023-12-nhi_disabled_insured_per_1000-120e93a8bb14",
           "period_start": "2023-12-31",
           "period_end": "2023-12-31",
           "dimensions": {
@@ -2179,7 +2179,7 @@
           }
         },
         {
-          "release_id": "2023-12-nhi_disabled_insured_per_1000-f871c539ca8a",
+          "release_id": "2023-12-nhi_disabled_insured_per_1000-120e93a8bb14",
           "period_start": "2023-12-31",
           "period_end": "2023-12-31",
           "dimensions": {
@@ -2188,7 +2188,7 @@
           }
         },
         {
-          "release_id": "2024-12-nhi_disabled_insured_per_1000-04c8eb27d117",
+          "release_id": "2024-12-nhi_disabled_insured_per_1000-56ce6476ffa1",
           "period_start": "2024-12-31",
           "period_end": "2024-12-31",
           "dimensions": {
@@ -2197,7 +2197,7 @@
           }
         },
         {
-          "release_id": "2024-12-nhi_disabled_insured_per_1000-04c8eb27d117",
+          "release_id": "2024-12-nhi_disabled_insured_per_1000-56ce6476ffa1",
           "period_start": "2024-12-31",
           "period_end": "2024-12-31",
           "dimensions": {
@@ -2206,7 +2206,7 @@
           }
         },
         {
-          "release_id": "2024-12-nhi_disabled_insured_per_1000-04c8eb27d117",
+          "release_id": "2024-12-nhi_disabled_insured_per_1000-56ce6476ffa1",
           "period_start": "2024-12-31",
           "period_end": "2024-12-31",
           "dimensions": {
@@ -2215,7 +2215,7 @@
           }
         },
         {
-          "release_id": "2024-12-nhi_disabled_insured_per_1000-04c8eb27d117",
+          "release_id": "2024-12-nhi_disabled_insured_per_1000-56ce6476ffa1",
           "period_start": "2024-12-31",
           "period_end": "2024-12-31",
           "dimensions": {
@@ -2224,7 +2224,7 @@
           }
         },
         {
-          "release_id": "2024-12-nhi_disabled_insured_per_1000-04c8eb27d117",
+          "release_id": "2024-12-nhi_disabled_insured_per_1000-56ce6476ffa1",
           "period_start": "2024-12-31",
           "period_end": "2024-12-31",
           "dimensions": {
@@ -2233,7 +2233,7 @@
           }
         },
         {
-          "release_id": "2024-12-nhi_disabled_insured_per_1000-04c8eb27d117",
+          "release_id": "2024-12-nhi_disabled_insured_per_1000-56ce6476ffa1",
           "period_start": "2024-12-31",
           "period_end": "2024-12-31",
           "dimensions": {
@@ -2242,7 +2242,7 @@
           }
         },
         {
-          "release_id": "2025-12-nhi_disabled_insured_per_1000-90e183704286",
+          "release_id": "2025-12-nhi_disabled_insured_per_1000-fb80b9d5477e",
           "period_start": "2025-12-31",
           "period_end": "2025-12-31",
           "dimensions": {
@@ -2251,7 +2251,7 @@
           }
         },
         {
-          "release_id": "2025-12-nhi_disabled_insured_per_1000-90e183704286",
+          "release_id": "2025-12-nhi_disabled_insured_per_1000-fb80b9d5477e",
           "period_start": "2025-12-31",
           "period_end": "2025-12-31",
           "dimensions": {
@@ -2260,7 +2260,7 @@
           }
         },
         {
-          "release_id": "2025-12-nhi_disabled_insured_per_1000-90e183704286",
+          "release_id": "2025-12-nhi_disabled_insured_per_1000-fb80b9d5477e",
           "period_start": "2025-12-31",
           "period_end": "2025-12-31",
           "dimensions": {
@@ -2269,7 +2269,7 @@
           }
         },
         {
-          "release_id": "2025-12-nhi_disabled_insured_per_1000-90e183704286",
+          "release_id": "2025-12-nhi_disabled_insured_per_1000-fb80b9d5477e",
           "period_start": "2025-12-31",
           "period_end": "2025-12-31",
           "dimensions": {
@@ -2278,7 +2278,7 @@
           }
         },
         {
-          "release_id": "2025-12-nhi_disabled_insured_per_1000-90e183704286",
+          "release_id": "2025-12-nhi_disabled_insured_per_1000-fb80b9d5477e",
           "period_start": "2025-12-31",
           "period_end": "2025-12-31",
           "dimensions": {
@@ -2287,7 +2287,7 @@
           }
         },
         {
-          "release_id": "2025-12-nhi_disabled_insured_per_1000-90e183704286",
+          "release_id": "2025-12-nhi_disabled_insured_per_1000-fb80b9d5477e",
           "period_start": "2025-12-31",
           "period_end": "2025-12-31",
           "dimensions": {
@@ -2374,7 +2374,7 @@
       },
       "derived": true,
       "location_semantics": "被保險人身心障礙者所屬鄉鎮市區（健保署統計；來源未說明依戶籍或投保地）",
-      "disclosure": "每千人＝健保第五、六類身分的身心障礙者人數 ÷ 同年 12 月底全部戶籍人口（內政部戶政司）× 1,000，只有 12 月期（107-12 起，更早的年底沒有同期鄉鎮人口）。分母是全部戶籍人口，不是 65 歲以上人口，也不是健保投保人口，所以「65 歲以上」組別是 65 歲以上身障人數除以全部人口。比率不加總。衛生福利部中央健康保險署「全民健康保險第五類（低收入戶）被保險人身心障礙者人數統計資料」（data.gov.tw 26770）與「第六類（地區人口）保險對象身心障礙者人數統計資料」（26771），104-12 至 115-06 每半年一期。只含健保第五類與第六類身分，不含受僱、公教等其他投保類別，所以不是全部身心障礙者人數，也不是身心障礙證明持有人口。鄉鎮以名稱對照行政區（368 筆全數對上）。來源只列人數大於 0 的列：全期都出現過的鄉鎮，某期沒列視為 0 人；新竹市東區、北區、香山區與嘉義市東區、西區來源只有市級資料（沒有區別），全期標為無資料，不攤分、不補 0。年齡組別寫法逐期不同（104-12 期 70 歲以上合併、106-06 至 108-12 期 80 歲以上合併），所以只提供各期一致的「全部年齡」與「65 歲以上」。113-06 期第六類有 14 筆人數欄資料損毀，受影響鄉鎮該期受影響的年齡組標為無資料。",
+      "disclosure": "每千人＝人數 ÷ 同年 12 月底全部戶籍人口。只含健保第五、六類身分，不是全部身障者。",
       "publisher": "衛生福利部中央健康保險署",
       "license": "政府資料開放授權條款-第1版",
       "source_landing_url": "https://data.gov.tw/dataset/26771",
@@ -2399,7 +2399,7 @@
       "boundary_version": "TOWN_MOI_1140318",
       "unit": "張",
       "aggregation": "sum",
-      "default_release_id": "2026-10-mobile_base_station_licences-f594a032d24b",
+      "default_release_id": "2026-10-mobile_base_station_licences-8803aa5269c4",
       "dimensions": [
         {
           "key": "generation",
@@ -2419,7 +2419,7 @@
       ],
       "release_options": [
         {
-          "release_id": "2019-12-mobile_base_station_licences-c35e65cbd429",
+          "release_id": "2019-12-mobile_base_station_licences-e1480637fa62",
           "period_start": "2019-12-31",
           "period_end": "2019-12-31",
           "dimensions": {
@@ -2427,7 +2427,7 @@
           }
         },
         {
-          "release_id": "2020-12-mobile_base_station_licences-80782f715e85",
+          "release_id": "2020-12-mobile_base_station_licences-eb423ead978d",
           "period_start": "2020-12-31",
           "period_end": "2020-12-31",
           "dimensions": {
@@ -2435,7 +2435,7 @@
           }
         },
         {
-          "release_id": "2021-12-mobile_base_station_licences-8b670db731fa",
+          "release_id": "2021-12-mobile_base_station_licences-63f3c77438f3",
           "period_start": "2021-12-31",
           "period_end": "2021-12-31",
           "dimensions": {
@@ -2443,7 +2443,7 @@
           }
         },
         {
-          "release_id": "2021-12-mobile_base_station_licences-8b670db731fa",
+          "release_id": "2021-12-mobile_base_station_licences-63f3c77438f3",
           "period_start": "2021-12-31",
           "period_end": "2021-12-31",
           "dimensions": {
@@ -2451,7 +2451,7 @@
           }
         },
         {
-          "release_id": "2022-12-mobile_base_station_licences-5d26a51c8994",
+          "release_id": "2022-12-mobile_base_station_licences-db4709935594",
           "period_start": "2022-12-31",
           "period_end": "2022-12-31",
           "dimensions": {
@@ -2459,7 +2459,7 @@
           }
         },
         {
-          "release_id": "2022-12-mobile_base_station_licences-5d26a51c8994",
+          "release_id": "2022-12-mobile_base_station_licences-db4709935594",
           "period_start": "2022-12-31",
           "period_end": "2022-12-31",
           "dimensions": {
@@ -2467,7 +2467,7 @@
           }
         },
         {
-          "release_id": "2023-12-mobile_base_station_licences-0771f9f7a49a",
+          "release_id": "2023-12-mobile_base_station_licences-9cc67e739409",
           "period_start": "2023-12-31",
           "period_end": "2023-12-31",
           "dimensions": {
@@ -2475,7 +2475,7 @@
           }
         },
         {
-          "release_id": "2023-12-mobile_base_station_licences-0771f9f7a49a",
+          "release_id": "2023-12-mobile_base_station_licences-9cc67e739409",
           "period_start": "2023-12-31",
           "period_end": "2023-12-31",
           "dimensions": {
@@ -2483,7 +2483,7 @@
           }
         },
         {
-          "release_id": "2024-12-mobile_base_station_licences-3832a86e5690",
+          "release_id": "2024-12-mobile_base_station_licences-8b5332ef2e1b",
           "period_start": "2024-12-31",
           "period_end": "2024-12-31",
           "dimensions": {
@@ -2491,7 +2491,7 @@
           }
         },
         {
-          "release_id": "2024-12-mobile_base_station_licences-3832a86e5690",
+          "release_id": "2024-12-mobile_base_station_licences-8b5332ef2e1b",
           "period_start": "2024-12-31",
           "period_end": "2024-12-31",
           "dimensions": {
@@ -2499,7 +2499,7 @@
           }
         },
         {
-          "release_id": "2025-12-mobile_base_station_licences-9c98ad4e4ffe",
+          "release_id": "2025-12-mobile_base_station_licences-684067f8f0b8",
           "period_start": "2025-12-31",
           "period_end": "2025-12-31",
           "dimensions": {
@@ -2507,7 +2507,7 @@
           }
         },
         {
-          "release_id": "2025-12-mobile_base_station_licences-9c98ad4e4ffe",
+          "release_id": "2025-12-mobile_base_station_licences-684067f8f0b8",
           "period_start": "2025-12-31",
           "period_end": "2025-12-31",
           "dimensions": {
@@ -2515,7 +2515,7 @@
           }
         },
         {
-          "release_id": "2026-10-mobile_base_station_licences-f594a032d24b",
+          "release_id": "2026-10-mobile_base_station_licences-8803aa5269c4",
           "period_start": "2026-10-31",
           "period_end": "2026-10-31",
           "dimensions": {
@@ -2523,7 +2523,7 @@
           }
         },
         {
-          "release_id": "2026-10-mobile_base_station_licences-f594a032d24b",
+          "release_id": "2026-10-mobile_base_station_licences-8803aa5269c4",
           "period_start": "2026-10-31",
           "period_end": "2026-10-31",
           "dimensions": {
@@ -2571,7 +2571,7 @@
       },
       "derived": false,
       "location_semantics": "基地臺執照所載鄉鎮市區",
-      "disclosure": "國家通訊傳播委員會「行動通信業務基地臺統計數（區分鄉鎮）」（data.gov.tw 41256，2026-12-01 下載）的基地臺執照數：一張執照對應一座基地臺，不是涵蓋率、訊號品質或用戶數。只收各年 12 月 31 日期與最新期（115 年 10 月 31 日），從 108-12 起（更早的年底期鄉鎮欄位有截斷，且 3G 改列 4G 前口徑不同）。口徑斷點：107-12-31 起原 3G 基地臺改列為「4G 一般型基地臺」併入 4G，所以 108-12 起的 4G 含這類基地臺；113 年起業者陸續拆除 3G，4G 數量下降；114-12-31 起 4G 不再含「4G 一般型基地臺」（全國 4G 由 114-11 的 71,388 降為 114-12 的 58,905），114-12 以後的 4G 不可與之前直接比較增減。5G 自 109-12 起有資料，來源沒列的鄉鎮標為無資料（可能尚無 5G，也可能來源未列），不補 0。109-12 的 4G 來源同鄉鎮有兩列、拆分原因未說明，不使用（該期只收 5G）。",
+      "disclosure": "執照數，不是涵蓋率。114-12-31 起 4G 不含「4G 一般型基地臺」，不可與之前比較。",
       "publisher": "國家通訊傳播委員會",
       "license": "政府資料開放授權條款-第1版",
       "source_landing_url": "https://data.gov.tw/dataset/41256",

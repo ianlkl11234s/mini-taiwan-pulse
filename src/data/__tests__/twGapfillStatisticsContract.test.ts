@@ -31,6 +31,13 @@ describe("領土格缺口補資料統計：recipe 契約", () => {
     }
   });
 
+  it("popup 的資料限制（disclosure）只留 1–2 句關鍵口徑，完整說明在圖例說明", () => {
+    for (const r of recipes) {
+      expect(r.disclosure.length, r.layer_key).toBeLessThanOrEqual(90);
+      expect(r.legend.notes?.length ?? 0, r.layer_key).toBeGreaterThan(1);
+    }
+  });
+
   it("名稱照實際算的東西寫：公園綠地廣場不簡稱、健保只含第五、六類、基地臺是執照數", () => {
     const park = [byKey.get("statsParkGreenspaceAreaTownship")!, byKey.get("statsParkGreenspacePerResidentTownship")!];
     for (const r of park) {
@@ -40,18 +47,21 @@ describe("領土格缺口補資料統計：recipe 契約", () => {
     const nhi = [byKey.get("statsNhiDisabledInsuredTownship")!, byKey.get("statsNhiDisabledInsuredPer1000Township")!];
     for (const r of nhi) {
       expect(r.label).toContain("健保第五、六類身分的身心障礙者");
-      expect(r.disclosure).toContain("不含受僱、公教等其他投保類別");
-      expect(r.disclosure).toContain("不是全部身心障礙者");
+      expect(r.disclosure).toContain("只含健保第五、六類身分");
+      expect(r.disclosure).toContain("不是全部身障者");
+      expect(r.legend.notes?.join("")).toContain("不是全部身心障礙者");
       expect(r.legend.notes?.join("")).toContain("不含受僱、公教等其他投保類別");
     }
     const ncc = byKey.get("statsMobileBaseStationLicencesTownship")!;
     expect(ncc.label).toBe("行動通信基地臺執照數");
     expect(ncc.disclosure).toContain("不是涵蓋率");
+    expect(ncc.legend.notes?.join("")).toContain("不是涵蓋率");
   });
 
   it("每人公園綠地廣場面積寫明分母期別（兩期各自為 112、114 年 12 月底戶籍人口）", () => {
     const r = byKey.get("statsParkGreenspacePerResidentTownship")!;
-    for (const text of [r.disclosure, r.legend.notes?.join("") ?? ""]) {
+    expect(r.disclosure).toContain("112、114 年底");
+    for (const text of [r.legend.notes?.join("") ?? ""]) {
       expect(text).toContain("112 年");
       expect(text).toContain("114 年");
       expect(text).toContain("12 月底戶籍人口");
@@ -76,10 +86,10 @@ describe("領土格缺口補資料統計：recipe 契約", () => {
     for (const text of [notes, r.disclosure]) {
       expect(text).toContain("114-12-31");
       expect(text).toContain("4G 一般型基地臺");
-      expect(text).toContain("71,388");
-      expect(text).toContain("58,905");
     }
-    expect(r.disclosure).toContain("107-12-31");
+    expect(notes).toContain("71,388");
+    expect(notes).toContain("58,905");
+    expect(notes).toContain("107-12-31");
     const ends = [...new Set(r.release_options.map((o) => o.period_end))].sort();
     expect(ends).toEqual(["2019-12-31", "2020-12-31", "2021-12-31", "2022-12-31", "2023-12-31", "2024-12-31", "2025-12-31", "2026-10-31"]);
     expect(r.release_options.every((o) => o.period_start === o.period_end)).toBe(true);
@@ -103,7 +113,7 @@ describe("領土格缺口補資料統計：recipe 契約", () => {
       expect(r.status_labels.missing).toContain("不是 0");
       expect(r.legend.notes?.join("")).toContain("新竹市東區、北區、香山區與嘉義市東區、西區");
     }
-    expect(rate.disclosure).toContain("分母是全部戶籍人口");
+    expect(rate.disclosure).toContain("全部戶籍人口");
   });
 
   it("國土利用一級用地：9 類維度、預設農業", () => {
