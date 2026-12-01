@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import type { Map as MapboxMap } from "mapbox-gl";
-import { framingFitsViewportFromContext, offsetCameraToSafeRect, refineViewportCameraFromContext, resolveViewportCameraFromContext, viewportContextFromRects, type ResearchFraming } from "../viewportFit";
+import { framingFitsViewportFromContext, offsetCameraToSafeRect, railScrollRect, refineViewportCameraFromContext, resolveViewportCameraFromContext, viewportContextFromRects, type ResearchFraming } from "../viewportFit";
 
 const framing: ResearchFraming = { bounds: [118, 21.5, 123, 26.5], padding: 24, maxZoom: 9 };
 
@@ -169,4 +169,18 @@ it("does not inset for small corner panels even when their edge strips would ove
   // Corner cards may cover part of the fitted result; they no longer shrink the safe rectangle.
   expect(context.safe.top).toBe(16);
   expect(context.safe.right - context.safe.left).toBeGreaterThan(700);
+});
+
+describe("research viewport fit: shared scroll class (D4)", () => {
+  const viewport = { left: 0, top: 0, right: 1280, bottom: 720 };
+  it("stretches the left rail flyout scroll area to the map's left edge", () => {
+    expect(railScrollRect({ left: 65, top: 199, right: 351, bottom: 583 }, viewport)).toEqual({ left: 0, top: 199, right: 351, bottom: 583 });
+  });
+  it("keeps the bottom-right analysis legend card as a corner card, not a full-width bottom strip", () => {
+    const legend = { left: 1023, top: 480, right: 1221, bottom: 655 };
+    expect(railScrollRect(legend, viewport)).toEqual(legend);
+    // Measured at 1280x720 right after the first choropleth: stretching the legend shrank the safe bottom 604 -> 464.
+    const base = [{ left: 0, top: 0, right: 56, bottom: 720 }, { left: 64, top: 80, right: 352, bottom: 584 }, { left: 72, top: 620, right: 342, bottom: 656 }, { left: 962, top: 100, right: 1262, bottom: 321 }, { left: 0, top: 199, right: 351, bottom: 583 }];
+    expect(viewportContextFromRects(1280, 720, [...base, railScrollRect(legend, viewport)]).safe).toEqual(viewportContextFromRects(1280, 720, base).safe);
+  });
 });

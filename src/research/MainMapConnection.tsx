@@ -63,6 +63,7 @@ import { AnalysisCardDraftSection } from "./AnalysisCardDraftSection";
 import { summarizeVisibleLayers, SUMMARY_LOADED_WAIT_MS as SUMMARY_WAIT_CAP, summarizeWhenLoaded, viewportBounds, type VisibleSummaryMap } from "./visibleSummary";
 import { restoreWarehouseResults } from "./warehouseResultRestore";
 import { parseAnalysisCardDraft, type AnalysisCardDraft } from "./analysisCardDraft";
+import { sceneFailureFor, sceneFailureFromError, type SceneFailure } from "./sceneFailure";
 import { loadAllPacks } from "../countries/packs";
 
 /** 事件發生當下取目前語系翻譯（非 React 回呼用）。只用在畫面狀態文字；送給 Agent 的內容不經過這裡。 */
@@ -315,6 +316,8 @@ export function MainMapConnection(props: Props) {
   const applying = useRef(false);
   const previous = useRef<Scene | null>(null);
   const generation = useRef(0);
+  /** D4: why the last scene command did not reach "ready" (map_context.sceneFailure), so the Agent gets a concrete reason instead of a bare SCENE_ERROR. */
+  const sceneFailureRef = useRef<SceneFailure | null>(null);
   const capture = useCallback((): Scene => {
     // Result switches must preserve the rendered camera, including Agent fitBounds
     // movements that have not propagated into the application's bridge snapshot.
@@ -357,7 +360,7 @@ export function MainMapConnection(props: Props) {
     previous.current = scene;
     controller.current.manual(scene);
   }, [capture, planAnalysisResults]);
-  const render = useCallback(async (requestedScene: Scene, revision: number, patch?: Partial<Scene>): Promise<"ready" | "error"> => {
+  const renderScene = useCallback(async (requestedScene: Scene, revision: number, patch?: Partial<Scene>): Promise<"ready" | "error"> => {
     let scene = requestedScene;
     const run = ++generation.current;
     // P3: the tab attaches at load, so a command or the first snapshot can arrive before App
@@ -554,7 +557,12 @@ export function MainMapConnection(props: Props) {
       resultReadback = readAnalysisResultPresentation(map, presentedAnalysisRef.current, resultCollectionRef.current);
       rightReady = readRight();
     }
-    const matches = cameraReady && renderReady === "ready" && resultReadback.ready && rightMoved && rightReady && layerPlan.rejected.length === 0 && Object.entries(scene.layers ?? {}).every(([key, on]) => visible.has(key) === on);
+    const layerMismatch = Object.entries(scene.layers ?? {}).filter(([key, on]) => visible.has(key) !== on).map(([key]) => key);
+    const matches = cameraReady && renderReady === "ready" && resultReadback.ready && rightMoved && rightReady && layerPlan.rejected.length === 0 && layerMismatch.length === 0;
+    sceneFailureRef.current = matches ? null : sceneFailureFor(revision, {
+      followPaused: !followingRef.current, cameraReady, resultsReady: resultReadback.ready, rightReady: rightMoved && rightReady,
+      rejectedLayers: layerPlan.rejected, mismatchedLayers: layerMismatch,
+    });
     const resultMessage = resultReadback.featureCount > 0 ? tr("research.msg.highlighted", { count: resultReadback.featureCount }) : patch?.results === null ? tr("research.msg.resultsCleared") : null;
     setMessage(matches ? `r${revision} ${resultMessage ?? tr("research.msg.synced")}` : layerPlan.rejected.length ? tr("research.msg.skippedLayers", { layers: layerPlan.rejected.join(tr("researchResult.sep.comma")) }) : tr("research.msg.conflict"));
     setActivity({ phase: matches ? "ready" : "error", title: matches ? resultMessage ? tr("research.msg.presentedTitle") : tr("research.msg.mapUpdatedTitle") : !cameraReady && !followingRef.current ? tr("research.msg.keptViewTitle") : tr("research.msg.notFinishedTitle"), detail: matches && resultMessage ? resultMessage : !cameraReady && !followingRef.current ? tr("research.msg.followPausedDetail") : undefined });
@@ -564,6 +572,10 @@ export function MainMapConnection(props: Props) {
     }
     return matches ? "ready" : "error";
   }, []);
+  const render = useCallback(async (requestedScene: Scene, revision: number, patch?: Partial<Scene>): Promise<"ready" | "error"> => {
+    try { return await renderScene(requestedScene, revision, patch); }
+    catch (error) { sceneFailureRef.current = sceneFailureFromError(revision, error); throw error; }
+  }, [renderScene]);
   const connect = useCallback((context: BridgeConnectionContext | null) => {
     setEvidence([]);
     connectionRef.current = context; expiredWarehouseIds.current = new Set();
@@ -646,6 +658,8 @@ export function MainMapConnection(props: Props) {
           // country: the panel's current country subject ("TW"/"JP"/"FR"), not derived from the camera centre.
           result = { observedAt: new Date().toISOString(), country: countryStore.getSnapshot(), tilesSettled: liveMap.isStyleLoaded(), camera: live.bridge.getCamera(), viewport: resolveViewportContext(liveMap), time: live.timeline?.getContext() ?? null, following: followingRef.current, selection: live.selection ?? null, selectionSource: live.selection ? "feature" : null, visibleLayerKeys: liveVisible.slice(0, 100), totalVisible: liveVisible.length, truncated: liveVisible.length > 100, loading: loadingRegistry.snapshot().slice(0, 20).map(task => task.label), totalLoading: loadingRegistry.snapshot().length, loadingTruncated: loadingRegistry.snapshot().length > 20, dataReadiness: "not_inferred_from_visibility", resultPresentation: readAnalysisResultPresentation(liveMap, presentedAnalysisRef.current, resultCollectionRef.current),
             framingCheck: readFramingCheck(liveMap),
+            // D4: the last scene command's failure reason (null once a later command succeeded).
+            sceneFailure: sceneFailureRef.current,
             // AG-1: rendered-viewport digest; counts drawn features only (SPEC-prod-connect §2.7).
             bounds: viewportBounds(liveMap as unknown as VisibleSummaryMap), visibleSummary,
             // G2-3：並排時右圖的鏡頭、範圍、摘要與結果；不在並排也回 mode，讓 MCP 知道這個網頁支援 side 指令

@@ -76,6 +76,17 @@ function isFullMapSurface(element: Element, rect: ViewportRect, viewport: Viewpo
  * The selector list covers stable research UI; explicit registration covers the existing
  * Icon Rail and timeline without treating arbitrary positioned children as panels.
  */
+/**
+ * `.layer-sidebar-scroll` inside the left 56px rail flyout: reserve from the map's left edge, not from
+ * the flyout's x-position, so its whole parent panel is treated as one occluder. Other panels reuse the
+ * same scroll class (the bottom-right analysis legend card): stretching those to x=0 turned a corner
+ * card into a full-width bottom strip, shrank the safe rect by ~140px the moment the legend appeared
+ * (after the camera was already fitted) and made the first choropleth fail its framing readback (D4).
+ */
+export function railScrollRect(rect: ViewportRect, viewport: ViewportRect): ViewportRect {
+  return rect.left < (viewport.left + viewport.right) / 2 ? { ...rect, left: 0 } : rect;
+}
+
 function overlayRects(host: HTMLElement, containerRect: DOMRect, viewport: ViewportRect): ViewportRect[] {
   if (typeof window === "undefined") return [];
   const candidates = new Set<Element>();
@@ -86,9 +97,7 @@ function overlayRects(host: HTMLElement, containerRect: DOMRect, viewport: Viewp
   for (const element of candidates) {
     if (!visible(element)) continue;
     const local = localRect(element.getBoundingClientRect(), containerRect);
-    // `.layer-sidebar-scroll` is inside the 56px rail; reserve from the map's left edge,
-    // not from the flyout's x-position, so its whole parent panel is treated as one occluder.
-    const rect = local && element.matches(".layer-sidebar-scroll") ? { ...local, left: 0 } : local;
+    const rect = local && element.matches(".layer-sidebar-scroll") ? railScrollRect(local, viewport) : local;
     if (!rect || isFullMapSurface(element, rect, viewport)) continue;
     const touchesEdge = rect.left <= EDGE_ATTACH_PX || rect.top <= EDGE_ATTACH_PX
       || viewport.right - rect.right <= EDGE_ATTACH_PX || viewport.bottom - rect.bottom <= EDGE_ATTACH_PX;
