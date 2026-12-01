@@ -3,7 +3,7 @@
  * 屬性名稱與單位來自 attributes.json（中文 label／unit，英日文 name_en／unit_en…，見 attrName、displayUnit）；來源、說明維持資料原文。
  */
 import { useMemo } from "react";
-import type { IndustryGroupId, RankScope, ScoreKey, TerritoryMode } from "./territoryAttributes";
+import type { IndustryGroupId, RankScope, ScoreKey, StateFamilyId, TerritoryMode } from "./territoryAttributes";
 import { useLocale, type LocaleSnapshot } from "../state/localeStore";
 import type { StaticMessageKey } from "../i18n/keys";
 
@@ -102,6 +102,24 @@ export function territoryText(t: LocaleSnapshot["t"]) {
     bizNone: t("territory.bizNone"),
     villageValue: t("territory.villageValue"),
     villageValueNote: t("territory.villageValueNote"),
+    /** 鄉鎮值（狀態大類）：格子、村里卡的小標；電力在新竹市、嘉義市各區改「全市的值」 */
+    townValue: t("territory.townValue"),
+    cityValue: t("territory.cityValue"),
+    townValueNote: t("territory.townValueNote"),
+    cityValueNote: t("territory.cityValueNote"),
+    stateParts: (n: number) => t("territory.stateParts", { n }),
+    legendDivergingZero: t("territory.legendDivergingZero"),
+    legendDivergingCenter: (c: string) => t("territory.legendDivergingCenter", { c }),
+    legendNeutral: t("territory.legendNeutral"),
+    legendFewerBetter: t("territory.legendFewerBetter"),
+    legendFixedBreaks: t("territory.legendFixedBreaks"),
+    statePriceFromCounty: t("territory.statePriceFromCounty"),
+    stateRentFromCounty: t("territory.stateRentFromCounty"),
+    statePowerLocUncertain: t("territory.statePowerLocUncertain"),
+    stateGradeLabel: t("territory.stateGradeLabel"),
+    stateGradeLine: (grade: string, score: string, beat: string) => t("territory.stateGradeLine", { grade, score, beat }),
+    /** 狀態大類各家族的來源行（英日文用；中文用資料的 source_label） */
+    stateSource: (id: StateFamilyId) => t(STATE_SOURCE_KEYS[id]),
     cardEyebrow: t("territory.cardEyebrow"),
     cardEyebrowTown: t("territory.cardEyebrowTown"),
     cardEyebrowVillage: t("territory.cardEyebrowVillage"),
@@ -184,6 +202,16 @@ const GROUP_KEYS: Record<string, { name: StaticMessageKey; desc: StaticMessageKe
   應變: { name: "territory.group.response", desc: "territory.groupDesc.response" },
   災害: { name: "territory.group.hazard", desc: "territory.groupDesc.hazard" },
   觀光文化: { name: "territory.group.tourism", desc: "territory.groupDesc.tourism" },
+  狀態: { name: "territory.group.state", desc: "territory.groupDesc.state" },
+};
+
+/** 狀態家族 → 來源行 key（寫全名，localeParity 才找得到有人用） */
+const STATE_SOURCE_KEYS: Record<StateFamilyId, StaticMessageKey> = {
+  population: "territory.stateSource.population",
+  housing: "territory.stateSource.housing",
+  jobs: "territory.stateSource.jobs",
+  shelter: "territory.stateSource.shelter",
+  power: "territory.stateSource.power",
 };
 
 /** 格子大小選項 → 介面字 key（寫全名，localeParity 才找得到有人用） */
