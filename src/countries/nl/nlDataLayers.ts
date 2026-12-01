@@ -620,7 +620,7 @@ export const NL_DATA_SPECS: readonly NlLayerSpec[] = [
     parts: [point("nl-earthquakes-circle", "events", 5, mapGetter("event_type", { "induced or triggered event": "induced or triggered event", earthquake: "earthquake" }), {
       size: { prop: "magnitude", title: l3("規模", "Magnitude", "マグニチュード"), bands: [{ min: -9, radius: 2.5, label: "<1.5" }, { min: 1.5, radius: 4, label: "1.5–2.5" }, { min: 2.5, radius: 6, label: "2.5–3.5" }, { min: 3.5, radius: 9, label: "≥3.5" }] },
     })],
-    cats: QUAKE_CATS, defaultCats: ["induced or triggered event", "earthquake"],
+    cats: QUAKE_CATS, defaultCats: ["induced", "earthquake"],
     title: { props: ["place"], fallback: l3("地震事件", "Seismic event", "地震イベント") },
     fields: [
       { prop: "time", label: l3("時間（UTC）", "Time (UTC)", "時刻（UTC）"), kind: "code" },
