@@ -22,7 +22,8 @@ export interface GlobalEventStory {
   severity: number | null;
   first: string | null;
   last: string | null;
-  anchor: { coordinates: [number, number]; name: string | null; kind: string | null; votes: number };
+  /** sourceKind／researchStatus：popup 照單點寫法說明位置精度（城市／國家代表點不是確認的發生地）。 */
+  anchor: { coordinates: [number, number]; name: string | null; kind: string | null; sourceKind: string | null; researchStatus: string | null; votes: number };
 }
 
 export interface GlobalEventStoryIndex {
@@ -147,7 +148,8 @@ export function buildGlobalEventStories(rows: readonly GlobalEventPoint[], links
       title: firstRow.titleZhTw,
       category: [...categories.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0] ?? null,
       severity, first: firstRow.validFrom, last: lastRow.validFrom,
-      anchor: { coordinates: best!.row.coordinates, name: best!.row.placeName, kind: best!.row.locationKind, votes: best!.votes },
+      anchor: { coordinates: best!.row.coordinates, name: best!.row.placeName, kind: best!.row.locationKind,
+        sourceKind: best!.row.sourceKind ?? null, researchStatus: best!.row.researchStatus ?? null, votes: best!.votes },
     });
     for (const eventId of members) storyOf.set(eventId, storyId);
   }

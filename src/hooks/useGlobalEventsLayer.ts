@@ -288,6 +288,7 @@ export function useGlobalEventsLayer(
   taiwanOnly = false,
   isDarkTheme = true,
   showNoise = false,
+  storiesOnly = false,
 ) {
   const mapTick = useMapReadyTick(mapRef, visible);
   const allEventsRef = useRef<GlobalEventRecord[]>([]);
@@ -307,6 +308,8 @@ export function useGlobalEventsLayer(
   const displayedRowsRef = useRef<GlobalEventPoint[]>([]);
   /** 「同一故事」：連結（null＝RPC 不存在或失敗）、目前畫面的故事索引、展開中的故事。 */
   const linksRef = useRef<GlobalEventCandidateLink[] | null>(null);
+  /** 每接受一次新的連結回應就 +1：故事快取以它為準（條數相同、內容不同也要重算）。 */
+  const linksGenerationRef = useRef(0);
   const storyIndexRef = useRef<GlobalEventStoryIndex>({ stories: new Map(), storyOf: new Map() });
   const storyCacheRef = useRef<{ key: string; index: GlobalEventStoryIndex } | null>(null);
   const expandedStoriesRef = useRef(new Set<string>());
@@ -424,7 +427,7 @@ export function useGlobalEventsLayer(
       displayedRowsRef.current = [...events];
       // 「同一故事」：只用目前畫面上的（已篩選）事件與兩端都在的連結；同一批事件與連結只算一次。
       const links = linksRef.current;
-      const storyKey = `${links?.length ?? "none"}|${events.map((event) => `${event.eventId}@${event.versionId}`).join("|")}`;
+      const storyKey = `${links ? linksGenerationRef.current : "none"}|${events.map((event) => `${event.eventId}@${event.versionId}`).join("|")}`;
       if (storyCacheRef.current?.key !== storyKey) {
         storyCacheRef.current = { key: storyKey, index: links ? buildGlobalEventStories(events, links) : { stories: new Map(), storyOf: new Map() } };
       }
@@ -439,7 +442,9 @@ export function useGlobalEventsLayer(
         const storyId = index.storyOf.get(eventId);
         return !!storyId && shownIds.has(storyId) && !expandedStoriesRef.current.has(storyId);
       };
-      const pointEvents = events.filter((event) => !isCollapsed(event.eventId));
+      // 「只看同一故事」：沒歸到畫出來的故事的零散點都藏起來（連結取不到時不藏，其他事件照常顯示）。
+      const inShownStory = (eventId: string) => shownIds.has(index.storyOf.get(eventId) ?? "");
+      const pointEvents = events.filter((event) => !isCollapsed(event.eventId) && (!storiesOnly || !links || inShownStory(event.eventId)));
       const layout = layoutGlobalEventPoints(pointEvents, expandedGroupsRef.current);
       const collection = layout.points;
       for (const feature of collection.features) {
@@ -548,6 +553,7 @@ export function useGlobalEventsLayer(
         allEventsRef.current = [];
         candidatesRef.current = [];
         linksRef.current = null;
+        linksGenerationRef.current += 1;
         expandedStoriesRef.current.clear();
         globalEventStoriesStore.set({ status: includeAI ? "loading" : "idle" });
         signatureRef.current = "";
@@ -579,6 +585,7 @@ export function useGlobalEventsLayer(
         // 同一視窗的背景刷新失敗時保留上一批連結。
         if (storyLinks.status === "fulfilled") {
           linksRef.current = storyLinks.value?.links ?? null;
+          linksGenerationRef.current += 1;
           globalEventStoriesStore.set({ status: !includeAI ? "idle" : linksRef.current ? "ready" : "unavailable" });
         } else if (!linksRef.current) {
           globalEventStoriesStore.set({ status: "unavailable" });
@@ -612,9 +619,7 @@ export function useGlobalEventsLayer(
       // 判斷是否向前跨過 display_from；不可在 fetch 完成時重設成新 cursor。
       const resolvedFrom = transitionFromTime ?? previousTimeRef.current ?? timeStore.getTime();
       if (!bounds) return;
-      // 跟隨時間軸往回 days 天；RPC 視窗上限 31 天（選 30 天時，時間軸視窗較早的幾天可能少掉回看）。
-      const timelineStart = Math.max(Date.parse(bounds.start) - days * 86_400_000, Date.parse(bounds.end) - 31 * 86_400_000);
-      loadSituation(view === "timeline" ? { ...bounds, start: new Date(timelineStart).toISOString() } : bounds, false, resolvedFrom);
+      loadSituation(view === "timeline" ? { ...bounds, start: new Date(Date.parse(bounds.start) - days * 86_400_000).toISOString() } : bounds, false, resolvedFrom);
     };
 
     // 跨日 scrub 常常連續觸發多次 window 變化（拖曳游標經過好幾天），trailing debounce
@@ -712,7 +717,7 @@ export function useGlobalEventsLayer(
       stopPulse(map);
       setLayerVisibility(map, false);
     };
-  }, [mapRef, mapTick, startPulse, stopPulse, timeMode, view, visible, applyPaint, includeAI, days, category, minSeverity, taiwanOnly, showNoise]);
+  }, [mapRef, mapTick, startPulse, stopPulse, timeMode, view, visible, applyPaint, includeAI, days, category, minSeverity, taiwanOnly, showNoise, storiesOnly]);
 
   useEffect(() => {
     const map = mapRef.current;

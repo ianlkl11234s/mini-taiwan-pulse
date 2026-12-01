@@ -280,6 +280,9 @@ function GlobalEventStoryPanel({ storyId }: { storyId: string }) {
       <Row label={i18n.t("popup.globalClimate.storyDomains")} value={i18n.t("popup.globalClimate.storyDomainsValue", { n: story.domains })} />
       <Row label={i18n.t("popup.globalClimate.storyCountries")} value={i18n.t("popup.globalClimate.storyCountriesValue", { n: story.countries })} />
       <Row label={i18n.t("popup.globalClimate.storyAnchor")} value={i18n.t("popup.globalClimate.storyAnchorValue", { place: story.anchor.name ?? "—", n: story.anchor.votes })} />
+      <Row label={i18n.t("popup.globalClimate.locationSemantics")} value={globalEventLocationLabel({
+        location_kind: story.anchor.kind, source_kind: story.anchor.sourceKind, research_status: story.anchor.researchStatus,
+      }, i18n.t)} />
       <Row label={i18n.t("popup.globalClimate.storyPeriod")} value={`${fmtGlobalEventTime(story.first, i18n)} – ${fmtGlobalEventTime(story.last, i18n)}`} />
       <Row label={i18n.t("popup.globalClimate.storyCategory")} value={globalEventCategoryText(story.category, i18n)} />
       <div style={{ marginTop: 8 }}>

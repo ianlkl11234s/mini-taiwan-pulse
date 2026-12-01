@@ -305,6 +305,34 @@ describe("useGlobalEventsLayer timeline", () => {
     expect(lastOf(other.sources.get("global-events-current")!).features).toHaveLength(3);
   });
 
+  it("只看同一故事：零散點藏起來；週期刷新換了連結（條數相同）會重算故事", async () => {
+    vi.spyOn(Date, "now").mockReturnValue(Date.parse("2026-09-03T10:30:00Z"));
+    let refresh: (() => void) | undefined;
+    vi.spyOn(globalThis, "setInterval").mockImplementation(((fn: () => void) => {
+      refresh = fn;
+      return 1 as unknown as ReturnType<typeof setInterval>;
+    }) as unknown as typeof setInterval);
+    loader.window.mockResolvedValue([]);
+    const candidate = (id: string, lng: number) => parseGlobalEventCandidate({ candidate_id: id, observed_at: "2026-09-02T00:00:00Z",
+      observation_sha256: `${id}-v`, available_at: "2026-09-02T00:00:00Z", geometry: { type: "Point", coordinates: [lng, 20] },
+      location_kind: "city_center", assessment_status: "assessed", decision: "keep_core", category: "disaster", severity: 2 });
+    loader.candidates.mockResolvedValue({ rows: [candidate("cand_a", 10), candidate("cand_b", 11), candidate("cand_c", 30)], totalCandidates: 3 });
+    loader.links.mockResolvedValueOnce({ links: [["cand_a", "cand_b", 0.9]], totalLinks: 1, pages: 1 })
+      .mockResolvedValueOnce({ links: [["cand_b", "cand_c", 0.9]], totalLinks: 1, pages: 1 });
+    const state = createMap();
+    useGlobalEventsLayer({ current: state.map } as RefObject<MapboxMap | null>, true, 0.9, "replay", "recent7d", true, null, true, 7, "all", 0,
+      false, true, false, true);
+    await flush();
+    const lastOf = (id: string) => { const calls = vi.mocked(state.sources.get(id)!.setData).mock.calls; return calls[calls.length - 1]![0] as GeoJSON.FeatureCollection; };
+    expect(lastOf("global-events-current").features).toHaveLength(0);
+    const storyId = [...globalEventStoriesStore.getSnapshot().stories.keys()][0]!;
+    globalEventStoriesStore.toggle(storyId, true);
+    expect(lastOf("global-events-current").features.map((f) => f.properties!.event_id).sort()).toEqual(["candidate:cand_a", "candidate:cand_b"]);
+    refresh?.();
+    await flush();
+    expect([...globalEventStoriesStore.getSnapshot().stories.values()].map((story) => story.memberIds)).toEqual([["candidate:cand_b", "candidate:cand_c"]]);
+  });
+
   it("theme switch only updates cluster-label halo without reloading or rewriting sources", async () => {
     loader.current.mockResolvedValue([point()]);
     const state = createMap();
