@@ -1,9 +1,14 @@
 # Status
 
-**最後更新**：2026-12-01 v2.51.0 發版（美國／挪威／愛沙尼亞／波多黎各與關島圖層、AI 地圖助理升級、選舉活動公開）；同日部署 research gateway（f7134e8，#279／#281）與 collector（cdb2391，#253 地震時區）。最近一次發版：2026-12-01 v2.51.0。
+**最後更新**：2026-12-01 v2.52.0 發版（荷蘭／瑞士／盧森堡圖層、國家選單搜尋與依洲分組、國際新聞「同一故事」圈；分析倉庫 20261201T080321Z，AI 可查 329 層）。最近一次發版：2026-12-01 v2.52.0（前一版 v2.51.0 同日）。
 
 > 本檔只留**最近一次發版**的 checkpoint；發下一版時整段換掉，舊段移到 `docs/archive/<日期>/STATUS-history.md`。最近的歷史：[`docs/archive/2026-11-30/STATUS-history.md`](../../docs/archive/2026-11-30/STATUS-history.md)（11-17～11-29，v2.38.0～v2.49.0）、[`docs/archive/2026-11-08/STATUS-history.md`](../../docs/archive/2026-11-08/STATUS-history.md)（10-28～11-16，含 v2.37.1）、[`docs/archive/2026-10-27/STATUS-history.md`](../../docs/archive/2026-10-27/STATUS-history.md)。
 > 現況入口是 [`docs/PROJECTS.md`](../../docs/PROJECTS.md)；單一任務看 [`BACKLOG.md`](./BACKLOG.md) 對應主題群。
+
+## 2026-12-01：v2.52.0（發布 PR 待合併）
+
+- 範圍：develop 領先 master 的全部（#1318 荷蘭 38 層、#1327 瑞士 39 層、#1330 盧森堡 46 層、#1329 國家選單搜尋與依洲分組、#1321 同一故事圈、#1320 北市都計／崩塌小修、#1331 layer-status 329 層可分析）；站主 2026-12-01 同意整包發布。
+- 分析倉庫 12-01 已組裝 20261201T080321Z。合併、tag、Release 後以 `pulse-facts prod` 確認正式站 2.52.0。
 
 ## 2026-12-01：v2.51.0（已發布）
 
