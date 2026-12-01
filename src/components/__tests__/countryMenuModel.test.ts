@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { COUNTRIES } from "../../constants/countries";
-import { REGION_ORDER, countVisibleLayers, filterCountries, groupByRegion, matchesCountry } from "../sidebar/countryMenuModel";
+import { REGION_ORDER, countVisibleLayers, filterCountries, groupByRegion, matchesCountry, placeCountryPopover } from "../sidebar/countryMenuModel";
 import { countryLayerKeys } from "../sidebar/layerPanels";
 import { GATED_LAYERS } from "../sidebar/layerCatalog";
 
@@ -47,14 +47,14 @@ describe("搜尋比對", () => {
 describe("依洲分組", () => {
   it("組順序固定、空組不畫、組內維持原順序", () => {
     const list = [
-      { code: "A", region: "americas" as const },
-      { code: "B", region: "asia_pacific" as const },
-      { code: "C", region: "americas" as const },
-      { code: "D", region: "asia_pacific" as const },
+      { code: "A", region: "north_america" as const },
+      { code: "B", region: "east_asia" as const },
+      { code: "C", region: "north_america" as const },
+      { code: "D", region: "east_asia" as const },
     ];
     expect(groupByRegion(list).map((g) => [g.region, g.countries.map((c) => c.code)])).toEqual([
-      ["asia_pacific", ["B", "D"]],
-      ["americas", ["A", "C"]],
+      ["east_asia", ["B", "D"]],
+      ["north_america", ["A", "C"]],
     ]);
   });
   it("真實國家清單：每國都在某一組、組順序符合 REGION_ORDER、台灣在第一組第一個", () => {
@@ -63,5 +63,27 @@ describe("依洲分組", () => {
     const order = groups.map((g) => REGION_ORDER.indexOf(g.region));
     expect(order).toEqual([...order].sort((a, b) => a - b));
     expect(groups[0]?.countries[0]?.code).toBe("TW");
+  });
+});
+
+describe("彈出層位置（不被面板裁切、不超出視窗底部）", () => {
+  const row = (top: number, bottom: number) => ({ left: 65, right: 351, top, bottom });
+  it("下方空間夠：往下長，高度上限 520，左右內縮 12 對齊整列", () => {
+    const p = placeCountryPopover(row(128, 166), 900);
+    expect(p).toEqual({ left: 77, width: 262, top: 172, maxHeight: 520 });
+  });
+  it("視窗矮：高度不超出視窗底部（與面板高度無關）", () => {
+    const p = placeCountryPopover(row(128, 166), 600);
+    expect(p.top).toBe(172);
+    expect(172 + p.maxHeight).toBeLessThanOrEqual(600);
+  });
+  it("手機底部面板（下方只剩一點、上方寬裕）：往上長，只給 bottom", () => {
+    const p = placeCountryPopover(row(598, 636), 844);
+    expect(p.top).toBeUndefined();
+    expect(p.bottom).toBe(844 - 598 + 6);
+    expect(p.maxHeight).toBe(520);
+  });
+  it("上下都窄：取較寬裕那邊，高度有下限", () => {
+    expect(placeCountryPopover(row(60, 100), 250).maxHeight).toBe(160);
   });
 });

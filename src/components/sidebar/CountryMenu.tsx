@@ -1,4 +1,5 @@
-import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
+import { createPortal } from "react-dom";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { ChevronDown, Pin, PinOff, Search } from "lucide-react";
 import { ELEVATION, FONT_CJK, FONT_DATA, FONT_SIZE, LIGHT, RADIUS, SURFACE, Z_INDEX } from "../../styles/designTokens";
 import { chipOutline } from "../intel/intelTokens";
@@ -8,7 +9,7 @@ import { useLocale } from "../../state/localeStore";
 import { useRailTheme } from "./railTheme";
 import { GATED_LAYERS } from "./layerCatalog";
 import { countryLayerKeys } from "./layerPanels";
-import { REGION_LABEL_KEYS, countVisibleLayers, filterCountries, groupByRegion } from "./countryMenuModel";
+import { REGION_LABEL_KEYS, countVisibleLayers, filterCountries, groupByRegion, placeCountryPopover, type PopoverPlacement } from "./countryMenuModel";
 
 /** 兩字國碼 chip（spec §5.41：沿用 §5.21 `chipOutline`，不另立公式）。 */
 export function CountryChip({ code, color }: { code: CountryCode; color: string }) {
@@ -55,7 +56,8 @@ export function CountryMenu({ country, onSelect, trailing }: { country: CountryC
   const isOwner = useViewerIsOwner();
   const [query, setQuery] = useState("");
   const [activeCode, setActiveCode] = useState<CountryCode | null>(null);
-  const [maxHeight, setMaxHeight] = useState(520);
+  const [place, setPlace] = useState<PopoverPlacement | null>(null);
+  const popoverRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const idBase = useId();
   const itemId = (code: CountryCode) => `${idBase}-${code}`;
@@ -74,20 +76,40 @@ export function CountryMenu({ country, onSelect, trailing }: { country: CountryC
   );
   const effectiveActive = activeCode && visibleOrder.includes(activeCode) ? activeCode : searching ? (visibleOrder[0] ?? null) : null;
 
+  // 彈出層用 portal＋fixed 掛在 body：面板（overflow: hidden）很短時才不會把它下半部裁掉（spec §5.41）。位置依選單列的視窗座標算，視窗縮放或祖先捲動時重算。
+  useLayoutEffect(() => {
+    if (!open) {
+      setPlace(null);
+      return;
+    }
+    const update = (e?: Event) => {
+      if (e && popoverRef.current?.contains(e.target as Node)) return; // 清單自己的捲動不用重算
+      const rect = containerRef.current?.getBoundingClientRect();
+      if (!rect) return;
+      const next = placeCountryPopover(rect, window.innerHeight);
+      setPlace((prev) => (prev && prev.left === next.left && prev.width === next.width && prev.top === next.top && prev.bottom === next.bottom && prev.maxHeight === next.maxHeight ? prev : next));
+    };
+    update();
+    window.addEventListener("resize", update);
+    window.addEventListener("scroll", update, true);
+    return () => {
+      window.removeEventListener("resize", update);
+      window.removeEventListener("scroll", update, true);
+    };
+  }, [open]);
+
   useEffect(() => {
     if (!open) return;
     const onPointerDown = (e: MouseEvent) => {
-      if (!containerRef.current?.contains(e.target as Node)) setOpen(false);
+      const target = e.target as Node;
+      if (!containerRef.current?.contains(target) && !popoverRef.current?.contains(target)) setOpen(false);
     };
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
-    // 開啟：搜尋框取得焦點、清掉上次的搜尋；高度不超出視窗底部
+    // 開啟：清掉上次的搜尋（搜尋框的 focus 在位置算好、彈出層掛上之後，見下一個 effect）
     setQuery("");
     setActiveCode(null);
-    const rect = containerRef.current?.getBoundingClientRect();
-    if (rect) setMaxHeight(Math.max(160, Math.min(520, window.innerHeight - rect.bottom - 18)));
-    inputRef.current?.focus({ preventScroll: true });
     document.addEventListener("mousedown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
     return () => {
@@ -95,6 +117,11 @@ export function CountryMenu({ country, onSelect, trailing }: { country: CountryC
       document.removeEventListener("keydown", onKeyDown);
     };
   }, [open]);
+
+  const placed = place !== null;
+  useEffect(() => {
+    if (placed) inputRef.current?.focus({ preventScroll: true });
+  }, [placed]);
 
   useEffect(() => {
     if (open && effectiveActive) document.getElementById(itemId(effectiveActive))?.scrollIntoView({ block: "nearest" });
@@ -264,18 +291,21 @@ export function CountryMenu({ country, onSelect, trailing }: { country: CountryC
       </button>
       {trailing}
       </div>
-      {open && (
+      {open && place && createPortal(
         <div
+          ref={popoverRef}
           onKeyDown={onMenuKeyDown}
           style={{
-            position: "absolute",
-            top: "calc(100% + 6px)",
-            left: 12,
-            right: 12,
-            zIndex: Z_INDEX.popover,
+            position: "fixed",
+            top: place.top,
+            bottom: place.bottom,
+            left: place.left,
+            width: place.width,
+            // 手機底部面板（MobileBottomSheet，z 40）會蓋住 popover 層，往上長時彈出層下緣在面板範圍內；用 modal 層並靠 portal 掛在 body 的 DOM 順序排在面板之上
+            zIndex: Z_INDEX.modal,
             display: "flex",
             flexDirection: "column",
-            maxHeight,
+            maxHeight: place.maxHeight,
             // 不透明底：面板本身半透明，彈出層再疊半透明會讓下方「全部關閉」、搜尋框的字透出來
             background: COLOR_SCHEME === "dark" ? SURFACE.app : LIGHT.surfaceSolid,
             border: `1px solid ${PANEL_BORDER}`,
@@ -321,7 +351,8 @@ export function CountryMenu({ country, onSelect, trailing }: { country: CountryC
               ))
             )}
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </div>
   );

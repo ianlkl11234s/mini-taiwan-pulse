@@ -5,15 +5,24 @@
 import type { CountryRegion } from "../../constants/countries";
 
 /** 分組順序（空的組不畫）。 */
-export const REGION_ORDER: readonly CountryRegion[] = ["asia_pacific", "europe", "americas", "africa", "middle_east"];
+export const REGION_ORDER: readonly CountryRegion[] = [
+  "east_asia", "southeast_asia", "south_asia", "oceania", "western_europe", "northern_europe", "southern_europe", "eastern_europe", "north_america", "latin_america_caribbean", "middle_east", "africa",
+];
 
 /** 組名 i18n 鍵（寫成字面值，i18n 的「沒人用的 key」檢查才找得到）。 */
 export const REGION_LABEL_KEYS = {
-  asia_pacific: "country.region.asia_pacific",
-  europe: "country.region.europe",
-  americas: "country.region.americas",
-  africa: "country.region.africa",
+  east_asia: "country.region.east_asia",
+  southeast_asia: "country.region.southeast_asia",
+  south_asia: "country.region.south_asia",
+  oceania: "country.region.oceania",
+  western_europe: "country.region.western_europe",
+  northern_europe: "country.region.northern_europe",
+  southern_europe: "country.region.southern_europe",
+  eastern_europe: "country.region.eastern_europe",
+  north_america: "country.region.north_america",
+  latin_america_caribbean: "country.region.latin_america_caribbean",
   middle_east: "country.region.middle_east",
+  africa: "country.region.africa",
 } as const satisfies Record<CountryRegion, string>;
 
 /**
@@ -55,4 +64,31 @@ export interface RegionGroup<T> {
 /** 依洲分組：組順序固定為 `REGION_ORDER`，空組不出現，組內維持輸入順序（＝`COUNTRIES` 原順序）。 */
 export function groupByRegion<T extends { region: CountryRegion }>(countries: readonly T[]): RegionGroup<T>[] {
   return REGION_ORDER.map((region) => ({ region, countries: countries.filter((country) => country.region === region) })).filter((group) => group.countries.length > 0);
+}
+
+export interface PopoverPlacement {
+  left: number;
+  width: number;
+  /** 往下長：距視窗上緣；往上長（下方空間不夠、上方較多）：只給 bottom（距視窗下緣） */
+  top?: number;
+  bottom?: number;
+  maxHeight: number;
+}
+
+/**
+ * 國家選單彈出層的位置（`position: fixed`，透過 portal 掛在 body，不被面板的 overflow 裁掉）。
+ * `rect`＝選單那一列（含左右 padding）的視窗座標；左右各內縮 `inset` 對齊整列。
+ * 預設往下長，高度上限＝min(cap, 視窗底部以上的可用高度)；下方不足 `flipBelow` 且上方更寬裕時改往上長（手機底部面板）。
+ */
+export function placeCountryPopover(
+  rect: { left: number; right: number; top: number; bottom: number },
+  viewportHeight: number,
+  { inset = 12, gap = 6, margin = 12, cap = 520, floor = 160, flipBelow = 300 } = {},
+): PopoverPlacement {
+  const below = viewportHeight - rect.bottom - gap - margin;
+  const above = rect.top - gap - margin;
+  const flipUp = below < flipBelow && above > below;
+  const room = flipUp ? above : below;
+  const base = { left: rect.left + inset, width: Math.max(0, rect.right - rect.left - inset * 2), maxHeight: Math.max(floor, Math.min(cap, room)) };
+  return flipUp ? { ...base, bottom: viewportHeight - rect.top + gap } : { ...base, top: rect.bottom + gap };
 }
