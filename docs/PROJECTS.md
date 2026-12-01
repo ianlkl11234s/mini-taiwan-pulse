@@ -1,7 +1,7 @@
 # 專案追蹤總表
 
 > **現況入口（單一入口）**：開場先讀本檔上半部（現在最該注意＋進行中／待拍板），需要細節再查 BACKLOG 對應主題群。一列一專案，只放指標，不重抄細節。
-> 最後盤點：2026-11-30 下午大掃除後續（台電／水利署搬 VM、微型感測器停更處理與臺中來源上線、mig 572／573 已套、workflow 權限與 README 數字檢查合併；develop 領先 master 見 STATUS）。前一次：2026-11-30 上午進度文件整理。
+> 最後盤點：2026-12-01 v2.51.0 發版（美國、挪威、愛沙尼亞、波多黎各與關島圖層，AI 地圖助理升級；research gateway f7134e8 與 collector cdb2391 同日部署）。前一次：2026-11-30 下午大掃除後續。
 > 自動檢查：`npm run check:entry-docs`（規則與標記寫法見 [memory README](../.claude/memory/README.md)「入口文件自動檢查」）；期限過了要寫〔結果 YYYY-MM-DD：…〕或刪列（過期只警告、不讓 CI 紅；開場 hook 會提醒）。
 
 與其他文件的分工（mini-taiwan-pulse 是整個 Pulse 生態系的總 PM）：
