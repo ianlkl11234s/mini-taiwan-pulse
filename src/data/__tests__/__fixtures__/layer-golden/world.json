@@ -65,6 +65,7 @@
     "globalEvent": {
       "layers": [
         "global-events-current-circle",
+        "global-events-story-circle",
         "global-events-relations-line"
       ],
       "type": "globalEvent"
@@ -2118,6 +2119,11 @@
       },
       {
         "label": "包含 AI 判為雜訊的報導",
+        "type": "toggle",
+        "value": false
+      },
+      {
+        "label": "只看同一故事",
         "type": "toggle",
         "value": false
       },
