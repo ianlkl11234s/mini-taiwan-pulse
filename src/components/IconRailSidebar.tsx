@@ -350,7 +350,7 @@ export function IconRailSidebar({
           icon={MapPin}
           active={activePanel === "locations"}
           onClick={() => togglePanel("locations")}
-          tooltip="Locations"
+          tooltip={t("rail.locations")}
         />
 
         {/* 資料來源（Phase K：收進側邊欄，取代右下浮動 ⓘ 抽屜） */}
@@ -728,7 +728,7 @@ function LocationsPanel({
   const searching = search.trim().length > 0;
   return (
     <>
-      <RailPanelHeader title="Locations" onClose={onClose} />
+      <RailPanelHeader title={t("rail.locations")} onClose={onClose} />
 
       {/* Search Bar */}
       <div style={{ padding: "8px 12px" }}>

@@ -186,6 +186,16 @@ export function jmaCoverageGate(cov: JmaCoverage | undefined, tSec: number, nowS
   return "ok";
 }
 
+/**
+ * RV27-3：瀏覽器時鐘比伺服器快時，t 會晚於伺服器的 coverage_to，歷史 RPC 查不到資料。
+ * 把送給 RPC 的 t 限制在 coverage_to 以內；季節類、coverage 取不到或 t 沒超過時原樣回傳。
+ */
+export function jmaClampToCoverageTo(key: JmaTimedKey, cov: JmaCoverage | undefined, tSec: number): number {
+  if (SEASONAL.has(key)) return tSec; // 季節類以日期為鍵，不用時刻限制
+  const toMs = cov?.toIso ? Date.parse(cov.toIso) : NaN;
+  return Number.isFinite(toMs) && tSec * 1000 > toMs ? toMs / 1000 : tSec;
+}
+
 // ── 時間桶請求 ──────────────────────────────────────────────────────
 export interface JmaTimeRequest {
   key: JmaTimedKey;

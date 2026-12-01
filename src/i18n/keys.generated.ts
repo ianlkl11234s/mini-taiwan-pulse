@@ -8240,6 +8240,7 @@ export type GeneratedStaticKey =
   | "rail.blog"
   | "rail.datasource"
   | "rail.intel"
+  | "rail.locations"
   | "rail.monitor"
   | "rail.satellite"
   | "research.activity.aggregateArea.detail"
