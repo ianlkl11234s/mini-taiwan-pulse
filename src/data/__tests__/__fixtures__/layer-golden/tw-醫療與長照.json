@@ -1,5 +1,5 @@
 {
-  "count": 67,
+  "count": 69,
   "gisLayers": {},
   "overlays": {},
   "params": {
@@ -3346,6 +3346,95 @@
         "statusText": "尚未載入",
         "type": "linkedSelect",
         "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsNhiDisabledInsuredPer1000Township": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "人數",
+            "value": "statsNhiDisabledInsuredTownship"
+          },
+          {
+            "label": "每千人",
+            "value": "statsNhiDisabledInsuredPer1000Township"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsNhiDisabledInsuredPer1000Township"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsNhiDisabledInsuredTownship": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "人數",
+            "value": "statsNhiDisabledInsuredTownship"
+          },
+          {
+            "label": "每千人",
+            "value": "statsNhiDisabledInsuredPer1000Township"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsNhiDisabledInsuredTownship"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          },
+          {
+            "label": "點密度",
+            "value": "dots"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
       },
       {
         "label": "透明度 0.55",
