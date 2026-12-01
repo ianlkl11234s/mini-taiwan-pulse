@@ -302,6 +302,7 @@ public/urban/swc_special_zones_115.pmtiles
 public/urban/swc_special_zones_115_points.pmtiles
 public/urban/tree_pits_taipei_points.pmtiles
 public/urban/urban_zoning_newtaipei_points.pmtiles
+public/urban/urban_zoning_taipei_20261201.pmtiles
 public/urban/urban_zoning_taipei_points_20261201.pmtiles
 public/water_resources/lakes_ponds_osm_points.pmtiles
 public/welfare/child_services_national.geojson
