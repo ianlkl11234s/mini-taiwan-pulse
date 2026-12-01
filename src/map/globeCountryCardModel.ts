@@ -4,7 +4,7 @@
  * 主題數＝這位使用者至少看得到 1 層的主題。代表圖層另外排除暫緩上線（RELEASE_HOLD）。
  */
 import type { CountryCode } from "../constants/countries";
-import { COUNTRY_HIGHLIGHTS } from "../constants/countryHighlights";
+import { COUNTRY_HIGHLIGHTS, type HighlightCamera } from "../constants/countryHighlights";
 import type { LayerVisibility } from "../types";
 import { GATED_LAYERS, RELEASE_HOLD_LAYERS, type LayerDef, type ThemeDef } from "../components/sidebar/layerCatalog";
 import { countryLayerKeys, countryLayerThemes } from "../components/sidebar/layerPanels";
@@ -22,6 +22,12 @@ export interface GlobeCardTheme {
   count: number;
 }
 
+export interface GlobeCardHighlight {
+  layer: LayerDef;
+  /** 按「打開」飛到這裡；沒有就飛國家預設鏡頭 */
+  camera?: HighlightCamera;
+}
+
 export interface GlobeCardModel {
   code: CountryCode;
   layerCount: number;
@@ -29,7 +35,7 @@ export interface GlobeCardModel {
   /** 依層數多到少（同數維持主題樹順序），最多 6 個 */
   topThemes: GlobeCardTheme[];
   /** 代表圖層，最多 3 層 */
-  highlights: LayerDef[];
+  highlights: GlobeCardHighlight[];
 }
 
 const canSee = (key: LayerKey, isOwner: boolean) => isOwner || !GATED_LAYERS.has(key);
@@ -49,19 +55,22 @@ function themeLayers(theme: ThemeDef, isOwner: boolean): LayerDef[] {
 }
 
 /** 代表圖層：先用站主指定清單（略過這位使用者看不到的），沒指定時取最大主題的前 3 層。 */
-export function globeCardHighlights(code: CountryCode, isOwner: boolean, themes: readonly ThemeDef[] = countryLayerThemes(code)): LayerDef[] {
+export function globeCardHighlights(code: CountryCode, isOwner: boolean, themes: readonly ThemeDef[] = countryLayerThemes(code)): GlobeCardHighlight[] {
   const defs = new Map<LayerKey, LayerDef>();
   for (const theme of themes) for (const group of theme.groups) for (const layer of group.layers) if (!defs.has(layer.key)) defs.set(layer.key, layer);
   const listed = COUNTRY_HIGHLIGHTS[code];
   if (listed) {
-    return listed.filter((key) => defs.has(key) && canFeature(key, isOwner)).map((key) => defs.get(key)!).slice(0, GLOBE_CARD_MAX_HIGHLIGHTS);
+    return listed
+      .filter(({ key }) => defs.has(key) && canFeature(key, isOwner))
+      .map(({ key, camera }) => (camera ? { layer: defs.get(key)!, camera } : { layer: defs.get(key)! }))
+      .slice(0, GLOBE_CARD_MAX_HIGHLIGHTS);
   }
   let best: LayerDef[] = [];
   for (const theme of themes) {
     const layers = themeLayers(theme, isOwner).filter((layer) => canFeature(layer.key, isOwner));
     if (layers.length > best.length) best = layers;
   }
-  return best.slice(0, GLOBE_CARD_MAX_HIGHLIGHTS);
+  return best.slice(0, GLOBE_CARD_MAX_HIGHLIGHTS).map((layer) => ({ layer }));
 }
 
 export function globeCardModel(code: CountryCode, isOwner: boolean): GlobeCardModel {

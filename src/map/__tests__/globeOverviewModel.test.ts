@@ -4,6 +4,8 @@ import { countryLayerCounts } from "../../components/sidebar/countryLayerCounts"
 import {
   GLOBE_EDGE_MAX_ANGLE, GLOBE_OVERVIEW_MAX_ZOOM, isLabelFacing, globeEdgeCountries, GLOBE_TIER_FILL_OPACITY, GLOBE_TIER_MIN, globeBeforeId, globeCountries, globeLayersInOrder, globeOverviewVisible, globeTier, isSmallCountry,
   type GlobeCountry,
+  type GlobeLabelBox,
+  resolveLabelCollisions,
 } from "../globeOverviewModel";
 
 describe("地球總覽門檻（spec §5.47）", () => {
@@ -102,5 +104,30 @@ describe("邊緣規則（§5.47 第二階段，60°）", () => {
   });
   it("平面投影（衛星底圖）沒有邊緣：回空清單", () => {
     expect(globeEdgeCountries([c("US", [-98, 39])], [120, 25], false)).toEqual([]);
+  });
+});
+
+describe("標籤避讓（第三輪）", () => {
+  const box = (code: string, x: number, y: number, count: number, width = 40, height = 18) =>
+    ({ code, x, y, width, height, count }) as GlobeLabelBox;
+  it("重疊時圖層數少的被擠掉，不重疊的都留", () => {
+    const r = resolveLabelCollisions([box("NL", 100, 100, 38), box("GB", 120, 105, 67), box("FR", 300, 300, 1)]);
+    expect(r.shown).toEqual(["GB", "FR"]);
+    expect(r.crowded).toEqual(["NL"]);
+  });
+  it("連鎖：被擠掉的不再擋別人", () => {
+    // GB 擋 NL，NL 本來會擋 CH，但 NL 沒放，所以 CH 留著
+    const r = resolveLabelCollisions([box("GB", 100, 100, 67), box("NL", 130, 100, 38), box("CH", 165, 100, 39)]);
+    expect(r.crowded).toEqual(["NL"]);
+    expect(r.shown.sort()).toEqual(["CH", "GB"]);
+  });
+  it("開著卡片的國家優先保留", () => {
+    const r = resolveLabelCollisions([box("GB", 100, 100, 67), box("IE", 110, 100, 72), box("NL", 115, 100, 38)], "NL" as never);
+    expect(r.shown).toEqual(["NL"]);
+    expect(r.crowded.sort()).toEqual(["GB", "IE"]);
+  });
+  it("間距小於 2px 也算重疊；同數依國碼", () => {
+    expect(resolveLabelCollisions([box("B", 0, 0, 5), box("A", 41, 0, 5)]).crowded).toEqual(["B"]);
+    expect(resolveLabelCollisions([box("B", 0, 0, 5), box("A", 43, 0, 5)]).crowded).toEqual([]);
   });
 });

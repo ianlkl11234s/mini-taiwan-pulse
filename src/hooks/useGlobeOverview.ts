@@ -10,7 +10,7 @@ import mapboxgl, { type Map as MapboxMap } from "mapbox-gl";
 import { useViewerIsOwner, useVisibleCountries } from "../state/countryStore";
 import { countryLayerCounts } from "../components/sidebar/countryLayerCounts";
 import type { CountryCode } from "../constants/countries";
-import { GLOBE_OVERVIEW_MAX_ZOOM, GLOBE_OVERVIEW_SETTLE_MS, globeCountries, globeEdgeCountries, globeOverviewVisible, type GlobeCountry } from "../map/globeOverviewModel";
+import { GLOBE_OVERVIEW_MAX_ZOOM, GLOBE_OVERVIEW_SETTLE_MS, globeCountries, globeEdgeCountries, globeOverviewVisible, resolveLabelCollisions, type GlobeCountry } from "../map/globeOverviewModel";
 import { applyGlobePaint, ensureGlobeLayers, globeLayersPresent, keepGlobeLayersBelowData, removeGlobeLayers, type GlobeShapes } from "../map/globeOverviewLayers";
 import { createViewportSettleWatcher } from "./useViewportCountry";
 import { isResearchMotionActive, prefersReducedMotion } from "../research/researchMotion";
@@ -93,6 +93,10 @@ export function useGlobeOverview({
   const [shown, setShown] = useState(false);
   const [shapes, setShapes] = useState<GlobeShapes | null>(null);
   const [edge, setEdge] = useState<CountryCode[]>([]);
+  const selectedRef = useRef(selected);
+  selectedRef.current = selected;
+  /** 標籤避讓重算（開卡換國家時要讓被選的國家優先） */
+  const recrowdRef = useRef<(() => void) | null>(null);
   const onLabelPressRef = useRef(onLabelPress);
   onLabelPressRef.current = onLabelPress;
   const isPrivateViewRef = useRef(isPrivateView);
@@ -181,27 +185,52 @@ export function useGlobeOverview({
     });
     // 邊緣（> 60°）與背面的標籤藏起來（class 不走 transition，轉地球時立刻藏），清單交給下方「這一面看不清楚的國家」列。
     // 只在地球投影時判斷（衛星底圖是平面投影，沒有背面）。清單內容變了才 setState。
+    // 標籤互相重疊時（第三輪）：地圖停穩（moveend）後算一次，圖層數少的藏起來（`is-crowded`）並一起列進邊緣列。
     let lastEdge = "";
+    let farSide = new Set<CountryCode>();
+    let crowded = new Set<CountryCode>();
+    const publish = () => {
+      const list = countries.map((c) => c.code).filter((code) => farSide.has(code) || crowded.has(code));
+      const key = list.join(",");
+      if (key !== lastEdge) {
+        lastEdge = key;
+        setEdge(list);
+      }
+    };
     const updateSides = () => {
       const c = map.getCenter();
       let globe = true;
       try { globe = map.getProjection().name === "globe"; } catch { /* 樣式重載中：當作地球 */ }
-      const hidden = new Set(globeEdgeCountries(countries, [c.lng, c.lat], globe));
-      created.forEach(({ inner }, i) => inner.classList.toggle("is-far-side", hidden.has(countries[i]!.code)));
-      const key = [...hidden].join(",");
-      if (key !== lastEdge) {
-        lastEdge = key;
-        setEdge([...hidden]);
-      }
+      farSide = new Set(globeEdgeCountries(countries, [c.lng, c.lat], globe));
+      created.forEach(({ inner }, i) => inner.classList.toggle("is-far-side", farSide.has(countries[i]!.code)));
+      publish();
     };
+    const updateCrowding = () => {
+      const boxes = created.flatMap(({ inner }, i) => {
+        const country = countries[i]!;
+        if (farSide.has(country.code)) return [];
+        const r = inner.getBoundingClientRect();
+        return [{ code: country.code, x: r.left, y: r.top, width: r.width, height: r.height, count: country.count }];
+      });
+      crowded = new Set(resolveLabelCollisions(boxes, selectedRef.current).crowded);
+      created.forEach(({ inner }, i) => inner.classList.toggle("is-crowded", crowded.has(countries[i]!.code)));
+      publish();
+    };
+    recrowdRef.current = updateCrowding;
     updateSides();
     map.on("move", updateSides);
+    map.on("moveend", updateCrowding);
     map.on("style.load", updateSides);
-    // 下一幀才加 class，CSS transition 才會淡入
-    const frame = reduced ? 0 : requestAnimationFrame(() => created.forEach(({ inner }) => inner.classList.add("is-visible")));
+    // 下一幀才加 class，CSS transition 才會淡入；同一幀 Marker 已定位，可以量標籤矩形
+    const frame = requestAnimationFrame(() => {
+      updateCrowding();
+      if (!reduced) created.forEach(({ inner }) => inner.classList.add("is-visible"));
+    });
     return () => {
-      if (frame) cancelAnimationFrame(frame);
+      cancelAnimationFrame(frame);
+      recrowdRef.current = null;
       map.off("move", updateSides);
+      map.off("moveend", updateCrowding);
       map.off("style.load", updateSides);
       setEdge((prev) => (prev.length ? [] : prev));
       // 淡出後才拿掉（減少動態時立刻拿掉）
@@ -211,6 +240,8 @@ export function useGlobeOverview({
       else setTimeout(remove, GLOBE_LABEL_FADE_MS);
     };
   }, [map, shapes, shown, countries, isDark, compactLabels]);
+
+  useEffect(() => { recrowdRef.current?.(); }, [selected]);
 
   return { shown: shown && shapes !== null, countries, edge };
 }

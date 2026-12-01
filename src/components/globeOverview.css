@@ -41,8 +41,9 @@
 .globe-ov-label.is-visible {
   opacity: 1;
 }
-/* 地球背面：不透出來（不走淡入淡出） */
-.globe-ov-label.is-far-side {
+/* 地球邊緣與背面、和其他標籤重疊被擠掉的：不透出來（不走淡入淡出） */
+.globe-ov-label.is-far-side,
+.globe-ov-label.is-crowded {
   visibility: hidden;
 }
 

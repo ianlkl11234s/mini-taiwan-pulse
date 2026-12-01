@@ -150,3 +150,33 @@ export function requestGlobeOverview(): void {
 export function edgeFlyZoom(currentZoom: number): number {
   return Math.min(currentZoom, GLOBE_OVERVIEW_MAX_ZOOM - 0.2);
 }
+
+/** 標籤避讓（第三輪）：一個標籤在螢幕上的矩形（左上角＋寬高，px）與圖層數。 */
+export interface GlobeLabelBox {
+  code: CountryCode;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  count: number;
+}
+
+/** 兩個標籤矩形之間至少留的間距（px），貼著也算重疊 */
+export const GLOBE_LABEL_GAP = 2;
+
+/**
+ * 標籤互相重疊時的取捨（貪婪法）：開著國家卡的國家先放，其餘依圖層數由多到少（同數依國碼）；
+ * 和已放的矩形重疊（含 `GLOBE_LABEL_GAP`）就不放。被擠掉的國家國土照樣上色，桌機列進邊緣列。
+ */
+export function resolveLabelCollisions(boxes: readonly GlobeLabelBox[], selected: CountryCode | null = null): { shown: CountryCode[]; crowded: CountryCode[] } {
+  const order = [...boxes].sort((a, b) => Number(b.code === selected) - Number(a.code === selected) || b.count - a.count || a.code.localeCompare(b.code));
+  const placed: GlobeLabelBox[] = [];
+  const crowded: CountryCode[] = [];
+  const hit = (a: GlobeLabelBox, b: GlobeLabelBox) =>
+    a.x < b.x + b.width + GLOBE_LABEL_GAP && b.x < a.x + a.width + GLOBE_LABEL_GAP && a.y < b.y + b.height + GLOBE_LABEL_GAP && b.y < a.y + a.height + GLOBE_LABEL_GAP;
+  for (const box of order) {
+    if (placed.some((p) => hit(p, box))) crowded.push(box.code);
+    else placed.push(box);
+  }
+  return { shown: placed.map((b) => b.code), crowded };
+}

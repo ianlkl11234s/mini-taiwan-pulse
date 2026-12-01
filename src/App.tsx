@@ -162,6 +162,7 @@ import { LoadingStatus } from "./components/LoadingStatus";
 import { CountryViewportHint } from "./components/CountryViewportHint";
 import { useViewportCountry } from "./hooks/useViewportCountry";
 import { GlobeOverview } from "./components/GlobeOverview";
+import type { HighlightCamera } from "./constants/countryHighlights";
 import { useLayerVisibilityHint } from "./hooks/useLayerVisibilityHint";
 import { LoadingScreen } from "./components/LoadingScreen";
 import { BOOT_TIMING, setBootAttr, type BootPhase } from "./components/boot/bootSequence";
@@ -2105,8 +2106,14 @@ export default function App() {
     countryStore.set(code);
     handleCountryFly(code, "default");
   }, [handleCountryFly]);
-  const handleGlobeOpenLayer = useCallback((code: CountryCode, key: keyof LayerVisibility) => {
-    handleGlobeSwitchCountry(code);
+  // 代表圖層帶 camera（國家預設鏡頭看不到的層）時飛到那裡，否則同「切換到 X」
+  const handleGlobeOpenLayer = useCallback((code: CountryCode, key: keyof LayerVisibility, camera?: HighlightCamera) => {
+    if (camera) {
+      countryStore.set(code);
+      mapRef.current?.flyTo({ center: [camera.center[0], camera.center[1]], zoom: camera.zoom, pitch: 0, bearing: 0, speed: 1.0 });
+    } else {
+      handleGlobeSwitchCountry(code);
+    }
     void ensureCountryPacks([code]).catch(() => undefined).then(() => {
       handleBulkSetVisibility([key], true);
       requestLayerExploration([key]);

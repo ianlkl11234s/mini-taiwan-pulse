@@ -13,6 +13,7 @@ import {
 } from "../map/globeOverviewModel";
 import { globeCountryAt } from "../map/globeOverviewLayers";
 import { globeCardModel } from "../map/globeCountryCardModel";
+import type { HighlightCamera } from "../constants/countryHighlights";
 import { countryDef, type CountryCode } from "../constants/countries";
 import { MAX_PINNED, pinnedCountries, usePinnedCountries, useViewerIsOwner } from "../state/countryStore";
 import { useLocale } from "../state/localeStore";
@@ -90,7 +91,7 @@ function GlobeCountryCard({
   onClose: () => void;
   onPick: (code: CountryCode) => void;
   onSwitch: (code: CountryCode) => void;
-  onOpenLayer: (code: CountryCode, key: keyof LayerVisibility) => void;
+  onOpenLayer: (code: CountryCode, key: keyof LayerVisibility, camera?: HighlightCamera) => void;
 }) {
   const i18n = useLocale();
   const { t } = i18n;
@@ -141,12 +142,12 @@ function GlobeCountryCard({
         <div className="country-hint__section">
           <p className="globe-ov-card__label">{t("globe.highlights")}</p>
           <ul className="country-hint__rows">
-            {model.highlights.map((layer) => {
+            {model.highlights.map(({ layer, camera }) => {
               const layerName = localizeLayerName(layer.key, layer.name, i18n).primary;
               return (
                 <li key={layer.key} className="country-hint__row">
                   <span className="country-hint__row-text country-hint__name">{layerName}</span>
-                  <button type="button" className="country-hint__btn" onClick={() => onOpenLayer(code, layer.key)} aria-label={t("globe.openAria", { country: name, layer: layerName })}>
+                  <button type="button" className="country-hint__btn" onClick={() => onOpenLayer(code, layer.key, camera)} aria-label={t("globe.openAria", { country: name, layer: layerName })}>
                     {t("globe.open")}
                   </button>
                 </li>
@@ -225,7 +226,7 @@ export function GlobeOverview({
   unclaimedClickRef: MutableRefObject<((e: MapMouseEvent) => void) | null>;
   rightOffset: string;
   onSwitchCountry: (code: CountryCode) => void;
-  onOpenLayer: (code: CountryCode, key: keyof LayerVisibility) => void;
+  onOpenLayer: (code: CountryCode, key: keyof LayerVisibility, camera?: HighlightCamera) => void;
 }) {
   const { t } = useLocale();
   const [selected, setSelected] = useState<CountryCode | null>(null);
