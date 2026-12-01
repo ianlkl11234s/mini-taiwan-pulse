@@ -1,5 +1,5 @@
 {
-  "count": 124,
+  "count": 125,
   "gisLayers": {
     "krAdminBoundaries": {
       "layers": [
@@ -122,6 +122,12 @@
         "kr-fishing-grounds-fill"
       ],
       "type": "krFishingGrounds"
+    },
+    "krForestOsm": {
+      "layers": [
+        "kr-forest-osm-fill"
+      ],
+      "type": "krForestOsm"
     },
     "krFuelStations": {
       "layers": [
@@ -1813,6 +1819,45 @@
         "step": 0.05,
         "value": 0.7,
         "valueText": "0.70"
+      }
+    ],
+    "krForestOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "森林（landuse=forest）",
+            "value": "forest"
+          },
+          {
+            "label": "林地（natural=wood）",
+            "value": "wood"
+          },
+          {
+            "label": "兩種標籤都有",
+            "value": "both"
+          },
+          {
+            "label": "其他",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "forest",
+          "wood",
+          "both",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
       }
     ],
     "krFuelStations": [

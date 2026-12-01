@@ -4,6 +4,7 @@ import type { GisLayerEntry } from "../../map/gisClickRegistry";
 import { KR_ECO_CLICK_LAYER_IDS, KR_WASTE_CLICK_LAYER_IDS } from "./krEcoWasteTypes";
 import { KR_SKI_FILL_CLICKS, KR_SKI_LINE_CLICKS } from "./krSkiLayers";
 import { KR_SKIMAP_CLICKS } from "./krSkimapOwner";
+import { KR_FOREST_CLICKS } from "./krForestOsm";
 
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("KR", n)。 */
 export const KR_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry[]>> = {
@@ -88,6 +89,7 @@ export const KR_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   // 南韓人口 H3 格：覆蓋全國的面，排在南韓點線 entry 之前會搶走設施點擊 → 放面層段
   { layers: ["kr-population-h3-fill"], type: "krPopulationH3" },
   { layers: ["kr-school-districts-fill"], type: "krSchoolDistricts" },
+  ...KR_FOREST_CLICKS, // OSM 森林面鋪滿山區：排在南韓其他面之後
   ],
   // <codemod:append KR_PACK_CLICK_SLOTS>
 };

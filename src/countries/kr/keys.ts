@@ -37,6 +37,7 @@ export const KR_LAYER_KEYS = [
   "krFestivals",
   "krFireStations",
   "krFishingGrounds",
+  "krForestOsm",
   "krFuelStations",
   "krHeritage",
   "krHospitalsPharmacies",

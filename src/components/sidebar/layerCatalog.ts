@@ -2928,7 +2928,7 @@ const THEME_CATALOG: ThemeDef[] = [
     title: "林業",
     country: "JP",
     defaultCollapsed: true,
-    groups: [{ title: "分區", layers: [fromManifest("jpNationalForests"), fromManifest("jpCanopyHeight")] }],
+    groups: [{ title: "分區", layers: [fromManifest("jpNationalForests"), fromManifest("jpCanopyHeight"), fromManifest("jpForestOsm")] }],
   },
 
   // ───────────────────────────────────────────────────────────────
@@ -3155,7 +3155,7 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       // KRH-1 C117：生態自然圖（全國等級面，z10 起）
-      { title: "分區", layers: [fromManifest("krNationalParks"), fromManifest("krEcologyNaturalness")] },
+      { title: "分區", layers: [fromManifest("krNationalParks"), fromManifest("krEcologyNaturalness"), fromManifest("krForestOsm")] },
       { title: "點位", layers: [fromManifest("krNpLocationSigns")] },
       { title: "線", layers: [fromManifest("krNpTrails")] },
     ],

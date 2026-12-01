@@ -7,6 +7,7 @@ import { KrEcologyNaturalnessPanel, KrWasteDisposalRulesPanel } from "./krEcoWas
 import { KR_DATA_PANELS, KrAdminBoundariesPanel, KrAirportsPanel, KrBusStopsPanel, KrFuelStationsPanel, KrNationalRoadsPanel, KrOilGasPanel, KrPortsPanel, KrPowerLinesPanel, KrPowerPlantsPanel, KrPowerTowersPanel, KrRailLinesPanel, KrRailStationsPanel, KrRenewablesPanel, KrSubstationsPanel } from "./krPanels";
 import { KR_SKI_PANELS } from "./krSkiLayers";
 import { KR_SKIMAP_PANELS } from "./krSkimapOwner";
+import { KR_FOREST_PANELS } from "./krForestOsm";
 
 export const KR_PACK_PANELS = {
   krAdminBoundaries: KrAdminBoundariesPanel,
@@ -28,5 +29,6 @@ export const KR_PACK_PANELS = {
   krOilGas: KrOilGasPanel,
   ...KR_SKI_PANELS,
   ...KR_SKIMAP_PANELS,
+  ...KR_FOREST_PANELS,
   // <codemod:append KR_PACK_PANELS>
 } satisfies Partial<Record<KrPopupType, FC<PanelProps>>>;

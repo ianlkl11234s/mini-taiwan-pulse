@@ -9083,6 +9083,13 @@
    "s3_key": "deploy-assets/world/jp_expressways.pmtiles"
   },
   {
+   "path": "public/world/jp_forest_osm.pmtiles",
+   "bytes": 142625855,
+   "sha256": "c9744180804f0fc340678faad5aee29a0bd6185ad0834241851659adbcfa89b9",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/jp_forest_osm.pmtiles"
+  },
+  {
    "path": "public/world/jp_inland_flood_areas.pmtiles",
    "bytes": 15061714,
    "sha256": "21eb77d38c59125bf43ea78b8a40f78a828323bc9816c79d3cbcc20eeb0ef344",
@@ -9564,6 +9571,13 @@
    "sha256": "b6bd12d7241448f0c68dcbb095a1f3ab240ff7c7bdbb73d7de54b119ab6b167b",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/kr_fishing_grounds.pmtiles"
+  },
+  {
+   "path": "public/world/kr_forest_osm.pmtiles",
+   "bytes": 35528962,
+   "sha256": "78e0eaeb93bebdc453b785585f5d81a917955c6792b784eee42551928c6eb0e8",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/kr_forest_osm.pmtiles"
   },
   {
    "path": "public/world/kr_fuel_stations.pmtiles",

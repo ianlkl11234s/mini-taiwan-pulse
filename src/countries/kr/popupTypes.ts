@@ -70,4 +70,5 @@ export type KrPopupType =
   | "krSkiAreas"
   | "krSkiLifts"
   | "krSkiRuns"
-  | "krSkiAreasSkimap";
+  | "krSkiAreasSkimap"
+  | "krForestOsm";

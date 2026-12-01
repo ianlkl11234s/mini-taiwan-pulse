@@ -7,6 +7,7 @@ import { densePointOpacity } from "../../map/mapStyleScale";
 import { KR_DATA_SPECS } from "./krDataLayers";
 import { KR_SKI_PARAMS } from "./krSkiSpecs";
 import { KR_SKIMAP_PARAMS } from "./krSkimapOwnerSpecs";
+import { KR_FOREST_PARAMS } from "./krForestOsmSpecs";
 
 const KR_OPT_RAIL_NETWORK: KrOpt = [["korail_only", "KORAIL 幹線車站"], ["urban_only", "都市鐵道車站"], ["both", "KORAIL 與都市鐵道共站"]];
 
@@ -63,5 +64,6 @@ export const KR_PACK_PARAMS = {
   krOilGas: [krMulti("krOilGasCatMask", "設施類別", KR_OPT_OIL_GAS), krMulti("krOilGasPipeMask", "管線物質", KR_OPT_PIPELINE), opacitySlider("krOilGasOpacity", 0.6)],
   ...KR_SKI_PARAMS,
   ...KR_SKIMAP_PARAMS,
+  ...KR_FOREST_PARAMS,
   // <codemod:append KR_PACK_PARAMS>
 } satisfies Partial<Record<KrLayerKey, LayerParamSpec[]>>;

@@ -122,5 +122,6 @@
   "layer.krSkiAreas": "Ski Areas (OSM) (South Korea)",
   "layer.krSkiRuns": "Ski Runs (OSM) (South Korea)",
   "layer.krSkiLifts": "Ski Lifts & Aerialways (OSM) (South Korea)",
-  "layer.krSkiAreasSkimap": "Ski Areas (Skimap.org, owner only) (South Korea)"
+  "layer.krSkiAreasSkimap": "Ski Areas (Skimap.org, owner only) (South Korea)",
+  "layer.krForestOsm": "Forest – OSM (South Korea)"
 }

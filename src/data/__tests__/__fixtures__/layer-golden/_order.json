@@ -1373,6 +1373,7 @@
     "publicLifeOsmCoverage",
     "krPopulationH3",
     "krSchoolDistricts",
+    "krForestOsm",
     "navNotice#2",
     "nationalParks",
     "indigenousRegions",
@@ -1382,6 +1383,7 @@
     "slopelandSwcAct",
     "fire119Live#2",
     "agricultureField",
+    "jpForestOsm",
     "jpWaterSupplyAreas"
   ],
   "overlays": [

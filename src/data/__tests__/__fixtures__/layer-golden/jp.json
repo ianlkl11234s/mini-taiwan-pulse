@@ -1,5 +1,5 @@
 {
-  "count": 110,
+  "count": 111,
   "gisLayers": {
     "jmaAmedas": {
       "layers": [
@@ -180,6 +180,12 @@
         "jp-expressways-line"
       ],
       "type": "jpExpressways"
+    },
+    "jpForestOsm": {
+      "layers": [
+        "jp-forest-osm-fill"
+      ],
+      "type": "jpForestOsm"
     },
     "jpInlandFloodAreas": {
       "layers": [
@@ -6497,6 +6503,45 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
+      }
+    ],
+    "jpForestOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "森林（landuse=forest）",
+            "value": "forest"
+          },
+          {
+            "label": "林地（natural=wood）",
+            "value": "wood"
+          },
+          {
+            "label": "兩種標籤都有",
+            "value": "both"
+          },
+          {
+            "label": "其他",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "forest",
+          "wood",
+          "both",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
       }
     ],
     "jpGsiHillshade": [

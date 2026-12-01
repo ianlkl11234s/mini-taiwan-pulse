@@ -3,6 +3,7 @@
 import type { GisLayerEntry } from "../../map/gisClickRegistry";
 import { JP_SKI_FILL_CLICKS, JP_SKI_LINE_CLICKS } from "./jpSkiLayers";
 import { JP_SKIMAP_CLICKS } from "./jpSkimapOwner";
+import { JP_FOREST_CLICKS } from "./jpForestOsm";
 
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("JP", n)。 */
 export const JP_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry[]>> = {
@@ -119,6 +120,7 @@ export const JP_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   { layers: ["jp-building-height-grid-fill", "jp-building-height-fill", "jp-building-height-extrusion"], type: "jpBuildingHeight" },
   ],
   9: [
+  ...JP_FOREST_CLICKS, // OSM 森林面鋪滿山區：排在所有日本點線面之後
   // Transparent supply areas are intentionally the final click candidate across the map,
   // so a coverage polygon never intercepts any detailed point, line, or other fill.
   { layers: ["jp-water-jpWaterSupplyAreas"], type: "jpWaterSupplyAreas" },

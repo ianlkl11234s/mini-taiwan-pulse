@@ -51,6 +51,7 @@ export const JP_LAYER_KEYS = [
   "jpDid",
   "jpEvacuationSites",
   "jpExpressways",
+  "jpForestOsm",
   "jpGsiHillshade",
   "jpGsiRelief",
   "jpHistoricalFlightTrails",

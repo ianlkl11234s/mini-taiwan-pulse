@@ -2455,3 +2455,5 @@ krSkiRuns,滑雪道 Ski Runs (OSM),KR,南韓,運動休閒,custom,verified,kr_ski
 krSkiLifts,纜車與索道 Ski Lifts & Aerialways (OSM),KR,南韓,運動休閒,custom,verified,kr_ski_lifts_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,OSM 纜車與索道 149 條，含觀光纜車與登山鋼索鐵道，不限雪場（沒有所屬雪場者多為觀光線）
 jpSkiAreasSkimap,"滑雪場（Skimap.org，站主限定） Ski Areas (Skimap.org, owner only)",JP,日本,運動休閒,custom,catalog_missing,,,,,,,yes,none,,display_only,,,upstream_catalog_missing,,,,日本只有 Skimap.org 收錄、OSM 沒畫範圍的雪場 248 處（點位，多為廢棄）；條款未授權散布，僅站主檢視
 krSkiAreasSkimap,"滑雪場（Skimap.org，站主限定） Ski Areas (Skimap.org, owner only)",KR,南韓,運動休閒,custom,catalog_missing,,,,,,,yes,none,,display_only,,,upstream_catalog_missing,,,,南韓只有 Skimap.org 收錄、OSM 沒畫範圍的雪場 5 處（點位，多為廢棄）；條款未授權散布，僅站主檢視
+jpForestOsm,森林分布（OSM） Forest (OSM),JP,日本,林業,custom,verified,jp_forest_osm,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"日本 OSM 畫成森林的面 340,059 塊（OSM 2026-11-30）；OSM 沒畫不等於沒有森林"
+krForestOsm,森林分布（OSM） Forest (OSM),KR,南韓,林業,custom,verified,kr_forest_osm,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"南韓 OSM 畫成森林的面 51,755 塊（OSM 2026-10-30）；OSM 沒畫不等於沒有森林"

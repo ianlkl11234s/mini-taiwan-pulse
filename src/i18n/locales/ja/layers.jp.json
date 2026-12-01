@@ -108,5 +108,6 @@
   "layer.jpSkiAreas": "スキー場範囲（OSM）",
   "layer.jpSkiRuns": "スキーコース（OSM）",
   "layer.jpSkiLifts": "リフト・索道（OSM）",
-  "layer.jpSkiAreasSkimap": "スキー場（Skimap.org、管理者限定）"
+  "layer.jpSkiAreasSkimap": "スキー場（Skimap.org、管理者限定）",
+  "layer.jpForestOsm": "森林分布（OSM）"
 }

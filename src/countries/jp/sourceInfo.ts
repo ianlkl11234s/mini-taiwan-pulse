@@ -4,6 +4,7 @@ import type { JpLayerKey } from "./keys";
 import type { LayerSourceInfo } from "../../data/layerSourceInfo";
 import { JP_SKI_SOURCE_INFO } from "./jpSkiLayers";
 import { JP_SKIMAP_SOURCE_INFO } from "./jpSkimapOwner";
+import { JP_FOREST_SOURCE_INFO } from "./jpForestOsm";
 
 export const JP_PACK_SOURCE_INFO = {
   jmaAmedas: { org: { key: "popup.jma.footerOrg", vars: { org: "気象庁" } }, license: "公共データ利用規約（第1.0版）", url: "https://www.jma.go.jp/bosai/", attribution: [{ "zh-TW": "每 10 分鐘更新；時間為日本時間。出典：気象庁（公共データ利用規約1.0）", en: "Updated every 10 minutes; times are Japan time.Source: Japan Meteorological Agency (Public Data License 1.0)", ja: "10分ごとに更新。時刻は日本時間です。出典：気象庁（公共データ利用規約1.0）" }, { key: "legend.jma.attribution" }], from: "popup" },
@@ -64,5 +65,6 @@ export const JP_PACK_SOURCE_INFO = {
   jpZoningUseDistricts: { org: "国土交通省", license: "CC BY 4.0 / PDL1.0", url: "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A55-2024.html", asOf: "令和6年度版（2025-11）", attribution: ["出典：国土数値情報（都市計画決定情報）（国土交通省）を加工して作成"], from: "popup" },
   ...JP_SKI_SOURCE_INFO,
   ...JP_SKIMAP_SOURCE_INFO,
+  ...JP_FOREST_SOURCE_INFO,
   // <codemod:append JP_PACK_SOURCE_INFO>
 } satisfies Partial<Record<JpLayerKey, LayerSourceInfo>>;

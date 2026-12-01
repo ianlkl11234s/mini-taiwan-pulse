@@ -85,4 +85,5 @@ export type JpPopupType =
   | "jpSkiAreas"
   | "jpSkiLifts"
   | "jpSkiRuns"
-  | "jpSkiAreasSkimap";
+  | "jpSkiAreasSkimap"
+  | "jpForestOsm";
