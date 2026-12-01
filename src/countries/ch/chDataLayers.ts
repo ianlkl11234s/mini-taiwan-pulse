@@ -182,8 +182,8 @@ const SEISMIC_CATS: readonly PhCat[] = [
   cat("Z1a", ["Z1a"], "#fde68a", "地震分區 Z1a（最低）", "Seismic zone Z1a (lowest)", "地震区分 Z1a（最低）", { parts: ["ch-seismic-zones-fill"] }),
   cat("Z1b", ["Z1b"], AMBER, "地震分區 Z1b", "Seismic zone Z1b", "地震区分 Z1b", { parts: ["ch-seismic-zones-fill"] }),
   cat("Z2", ["Z2"], ORANGE, "地震分區 Z2", "Seismic zone Z2", "地震区分 Z2", { parts: ["ch-seismic-zones-fill"] }),
-  cat("Z3a", ["Z3a"], MAGENTA, "地震分區 Z3a", "Seismic zone Z3a", "地震区分 Z3a", { parts: ["ch-seismic-zones-fill"] }),
-  cat("Z3b", ["Z3b"], "#be123c", "地震分區 Z3b（最高，Valais）", "Seismic zone Z3b (highest, Valais)", "地震区分 Z3b（最高、Valais）", { parts: ["ch-seismic-zones-fill"] }),
+  cat("Z3a", ["Z3a"], "#dc2626", "地震分區 Z3a", "Seismic zone Z3a", "地震区分 Z3a", { parts: ["ch-seismic-zones-fill"] }),
+  cat("Z3b", ["Z3b"], "#991b1b", "地震分區 Z3b（最高，Valais）", "Seismic zone Z3b (highest, Valais)", "地震区分 Z3b（最高、Valais）", { parts: ["ch-seismic-zones-fill"] }),
   cat("A", ["A"], TEAL, "地盤 A（岩盤，z9 起）", "Ground class A (rock, from z9)", "地盤 A（岩盤、z9 以上）", { parts: ["ch-seismic-ground-fill"] }),
   cat("B", ["B"], CYAN, "地盤 B", "Ground class B", "地盤 B", { parts: ["ch-seismic-ground-fill"] }),
   cat("C", ["C"], BLUE, "地盤 C", "Ground class C", "地盤 C", { parts: ["ch-seismic-ground-fill"] }),
@@ -589,7 +589,7 @@ export const CH_DATA_SPECS: readonly ChLayerSpec[] = [
     ],
     legendNotes: [l3("SIA 261 建築耐震分區 5 區（Valais 最高）；z9 起加畫 BAFU 地盤分類 A–F 44,861 面（只涵蓋建成區與谷地）", "SIA 261 seismic zones (5; highest in Valais); from z9 adds BAFU ground classes A–F (44,861 polygons, built-up areas and valleys only)", "SIA 261 耐震区分 5 区分（Valais が最高）。z9 以上で BAFU 地盤種別 A–F 44,861 面（市街地と谷部のみ）")],
     popupNotes: [], sourceOrg: "BAFU — Erdbebenzonen SIA 261; Baugrundklassen", sourceUrl: GEOADMIN_URL,
-    license: OGD_OPEN_L, fetchedAt: CH_FETCHED_AT, opacity: 0.55, loading: loading("地震分區", "seismic zones", "地震区分"),
+    license: OGD_OPEN_L, fetchedAt: CH_FETCHED_AT, opacity: 0.4, loading: loading("地震分區", "seismic zones", "地震区分"),
   },
   {
     key: "chHazardIndication", file: "ch_hazard_indication.pmtiles", sourceId: "ch-hazard-indication", srcMinzoom: 8, srcMaxzoom: 13, color: "#ef4614", count: 97_831,
@@ -599,7 +599,7 @@ export const CH_DATA_SPECS: readonly ChLayerSpec[] = [
     fields: [...GD_FIELDS],
     legendNotes: [l3("BAFU SilvaProtect-CH 全國一致的模擬危險範圍 97,831 面（落石、崩塌、土石流、雪崩、河岸）；這是提示圖，不是各州法定危險圖；z8 起", "BAFU SilvaProtect-CH nationally consistent modelled hazard areas: 97,831 polygons (rockfall, landslide, debris flow, avalanche, bank erosion); an indication map, not the cantonal legal hazard maps; from z8", "BAFU SilvaProtect-CH 全国一律のモデル危険範囲 97,831 面（落石・崩壊・土石流・雪崩・河岸）。参考図であり各州の法定ハザードマップではない。z8 以上")],
     popupNotes: [], sourceOrg: "Bundesamt für Umwelt BAFU — SilvaProtect-CH", sourceUrl: GEOADMIN_URL,
-    license: OGD_OPEN_L, fetchedAt: CH_FETCHED_AT, opacity: 0.6, loading: loading("危險提示圖", "hazard indication", "危険表示図"),
+    license: OGD_OPEN_L, fetchedAt: CH_FETCHED_AT, opacity: 0.45, loading: loading("危險提示圖", "hazard indication", "危険表示図"),
   },
   {
     key: "chAvalancheAccidents", file: "ch_avalanche_accidents.pmtiles", sourceId: "ch-avalanche-accidents", srcMinzoom: 6, srcMaxzoom: 14, color: "#00daff", count: 4_863,

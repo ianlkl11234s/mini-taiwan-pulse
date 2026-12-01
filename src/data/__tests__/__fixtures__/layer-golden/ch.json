@@ -916,13 +916,13 @@
         ]
       },
       {
-        "label": "透明度 0.60",
+        "label": "透明度 0.45",
         "max": 1,
         "min": 0.1,
         "name": "透明度",
         "step": 0.05,
-        "value": 0.6,
-        "valueText": "0.60"
+        "value": 0.45,
+        "valueText": "0.45"
       }
     ],
     "chHydroStations": [
@@ -1639,13 +1639,13 @@
         ]
       },
       {
-        "label": "透明度 0.55",
+        "label": "透明度 0.40",
         "max": 1,
         "min": 0.1,
         "name": "透明度",
         "step": 0.05,
-        "value": 0.55,
-        "valueText": "0.55"
+        "value": 0.4,
+        "valueText": "0.40"
       }
     ],
     "chThermalNetworks": [
