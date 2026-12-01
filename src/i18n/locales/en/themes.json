@@ -441,5 +441,13 @@
   "theme.鐵路": "Railways",
   "theme.電廠": "Power Plants",
   "theme.電網": "Power Grid",
-  "theme.水文測站": "Hydrological Stations"
+  "theme.水文測站": "Hydrological Stations",
+  "theme.充電站": "EV Charging",
+  "theme.工業污染源": "Industrial Sources",
+  "theme.油氣": "Oil & Gas",
+  "theme.漁業": "Fisheries",
+  "theme.發電": "Power Generation",
+  "theme.自行車": "Cycling",
+  "theme.航道": "Waterways",
+  "theme.轄區": "Jurisdictions"
 }
