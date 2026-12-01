@@ -30,6 +30,7 @@ import { StudyController } from "./StudyController";
 import { visibleResultIds, type BridgeConnectionContext, type ResultCollection, type Scene, type StudyState, type BrowserQuery } from "./bridgeClient";
 import { applyMainMapLayers, captureLayerOverrides, planMainMapLayers } from "./mainMapLayers";
 import { QueryResponder, type QueryHandler } from "./QueryResponder";
+import { clearOwnerLiveSnapshots, readOwnerLiveRows } from "./ownerLiveRows";
 import { loadingRegistry } from "../lib/loadingRegistry";
 import { describeLayers } from "./layerExploration";
 import { describeLayer, discoverLayers, findPlaces } from "./discovery";
@@ -93,7 +94,7 @@ const MAP_CONTEXT_WAIT_MS = 10_000;
 const MAP_CONTEXT_TOTAL_BUDGET_MS = 12_000;
 /** G2-3: opening side-by-side builds the right map (a new Mapbox load); a right-side command waits this long for it. */
 const RIGHT_MAP_WAIT_MS = 12_000;
-export const EXPLORATION_OPERATIONS = new Set<BrowserQuery["operation"]>(["describe_layer_statistics", "summarize_layer", "list_layer_capabilities", "search_layer_records", "search_layers", "describe_layer", "layer_details", "layer_controls", "map_context", "find_places", "geocode_address", "route_distance", "walking_isochrone", "time_context", "search_datasets", "describe_dataset", "query_records", "plan_data_access", "materialize_data", "import_warehouse_result", "analysis_card_draft", ...ANALYSIS_OPERATIONS]);
+export const EXPLORATION_OPERATIONS = new Set<BrowserQuery["operation"]>(["read_owner_live", "describe_layer_statistics", "summarize_layer", "list_layer_capabilities", "search_layer_records", "search_layers", "describe_layer", "layer_details", "layer_controls", "map_context", "find_places", "geocode_address", "route_distance", "walking_isochrone", "time_context", "search_datasets", "describe_dataset", "query_records", "plan_data_access", "materialize_data", "import_warehouse_result", "analysis_card_draft", ...ANALYSIS_OPERATIONS]);
 
 /** 顯示用的活動卡文案（不送回 Agent）：依介面語系翻譯。 */
 export function completedActivityForOperation(operation: string, data: Record<string, unknown>, i18n: LocaleSnapshot = localeStore.getSnapshot()): Activity {
@@ -652,7 +653,7 @@ export function MainMapConnection(props: Props) {
   }, [render]);
   const connect = useCallback((context: BridgeConnectionContext | null) => {
     setEvidence([]);
-    connectionRef.current = context; expiredWarehouseIds.current = new Set();
+    connectionRef.current = context; expiredWarehouseIds.current = new Set(); clearOwnerLiveSnapshots();
     controller.current?.stop(); responder.current?.stop(); analysis.current?.clear(); clearAnalysisPresentation(false); analysis.current = context ? new ResearchAnalysisSession(() => latest.current.locked) : null; networkProvider.current = context ? new ValhallaNetworkProvider({ requester: (operation, args) => context.client.networkProvider(context.studyId, context.tabId, operation, args) }) : null; locationLookup.current?.abort("SESSION_REVOKED"); locationLookup.current = null; ++generation.current; ++connectionEpoch.current; previous.current = null; sidePanelCollapsedRef.current = false; setActivity(null);
     if (latest.current.map) cancelResearchMotion(latest.current.map);
     controller.current = context ? new StudyController(context, renderReportingFailure, () => { setMessage(tr("research.msg.actionFailedMessage")); setActivity({ phase: "error", title: tr("research.msg.actionFailedTitle"), detail: tr("research.msg.actionFailedDetail") }); }) : null;
@@ -682,6 +683,8 @@ export function MainMapConnection(props: Props) {
           }
           break;
         }
+        // ADR-0028 B 軌：站主限定即時圖層由本分頁以站主 session 代取（非站主回 OWNER_ONLY，不降級 anon）
+        case "read_owner_live": result = await readOwnerLiveRows(request.args, { locked: () => latest.current.locked }); break;
         case "list_layer_capabilities": result = listLayerCapabilities(request.args, current.locked); break;
         case "search_layer_records": {
           const layerKey = String(request.args.layerKey ?? "");
