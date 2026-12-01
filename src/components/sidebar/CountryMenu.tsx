@@ -6,9 +6,8 @@ import { countryDef, type CountryCode } from "../../constants/countries";
 import { MAX_PINNED, pinnedCountries, useVisibleCountries, usePinnedCountries, useViewerIsOwner, type CountryFlyMode } from "../../state/countryStore";
 import { useLocale } from "../../state/localeStore";
 import { useRailTheme } from "./railTheme";
-import { GATED_LAYERS } from "./layerCatalog";
-import { countryLayerKeys } from "./layerPanels";
-import { REGION_LABEL_KEYS, countVisibleLayers, filterCountries, groupByRegion } from "./countryMenuModel";
+import { REGION_LABEL_KEYS, filterCountries, groupByRegion } from "./countryMenuModel";
+import { countryLayerCounts } from "./countryLayerCounts";
 
 /** 兩字國碼 chip（spec §5.41：沿用 §5.21 `chipOutline`，不另立公式）。 */
 export function CountryChip({ code, color }: { code: CountryCode; color: string }) {
@@ -59,9 +58,9 @@ export function CountryMenu({ country, onSelect, trailing }: { country: CountryC
   const inputRef = useRef<HTMLInputElement>(null);
   const idBase = useId();
   const itemId = (code: CountryCode) => `${idBase}-${code}`;
-  // 圖層數：圖層入口主題樹的 key（不含統計／世界／模擬），非站主不計站主限定；只讀靜態主題樹，不載入國家包
+  // 圖層數：圖層入口主題樹的 key（不含統計／世界／模擬），非站主不計站主限定；只讀靜態主題樹，不載入國家包（與地球總覽 §5.47 共用 countryLayerCounts）
   const layerCounts = useMemo(
-    () => Object.fromEntries(countries.map(({ code }) => [code, countVisibleLayers(countryLayerKeys(code), GATED_LAYERS, isOwner)])) as Record<CountryCode, number>,
+    () => countryLayerCounts(countries.map(({ code }) => code), isOwner) as Record<CountryCode, number>,
     [countries, isOwner],
   );
   const searching = query.trim() !== "";

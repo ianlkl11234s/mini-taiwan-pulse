@@ -1,0 +1,100 @@
+/**
+ * 地球總覽（spec §5.47，2026-12-01 第一階段）的純邏輯：出現門檻、四級分級、小國判定、看得到的國家清單、圖層順序。
+ * 不碰 React、不碰 Mapbox 實例；接線在 `hooks/useGlobeOverview.ts`，地圖圖層在 `map/globeOverviewLayers.ts`。
+ */
+import type { CountryBbox, CountryCode, CountryDef } from "../constants/countries";
+
+/**
+ * 縮放 < 這個值才出現，≥ 就消失。必須小於所有國家預設鏡頭的縮放（最小是美國／中國 3.4、加拿大 3.5），
+ * 從國家選單選國家才不會掉進總覽（`globeOverviewModel.test` 釘住）。
+ */
+export const GLOBE_OVERVIEW_MAX_ZOOM = 3.0;
+/** 地圖停穩多久才出現（同 §5.42 視野提示卡；從選單飛到遠方國家途中會拉遠，不可閃一下）。 */
+export const GLOBE_OVERVIEW_SETTLE_MS = 600;
+
+/** 四級的下限（圖層數）：1–19／20–59／60–199／200+。 */
+export const GLOBE_TIER_MIN = [1, 20, 60, 200] as const;
+/** 四級國土上色的不透明度（單一強調色，越多越實）。 */
+export const GLOBE_TIER_FILL_OPACITY = [0.22, 0.38, 0.55, 0.72] as const;
+export type GlobeTier = 0 | 1 | 2 | 3;
+
+/** 國土範圍（bboxes 面積和，平方度）小於這個值＝小國，投影後看不到，在 `camera.center` 另加圓點（例：關島 0.17、波多黎各 1.6；台灣 8.5 不算）。 */
+export const GLOBE_SMALL_COUNTRY_MAX_AREA = 4;
+
+/** 圖層數 → 分級；0 或負數（不上色、不標）回 null。 */
+export function globeTier(count: number): GlobeTier | null {
+  if (!(count >= GLOBE_TIER_MIN[0])) return null;
+  for (let tier = GLOBE_TIER_MIN.length - 1; tier >= 0; tier--) if (count >= GLOBE_TIER_MIN[tier]!) return tier as GlobeTier;
+  return null;
+}
+
+export function bboxesArea(bboxes: readonly CountryBbox[]): number {
+  return bboxes.reduce((sum, [west, south, east, north]) => sum + Math.max(0, east - west) * Math.max(0, north - south), 0);
+}
+
+export function isSmallCountry(country: Pick<CountryDef, "bboxes">): boolean {
+  return bboxesArea(country.bboxes) < GLOBE_SMALL_COUNTRY_MAX_AREA;
+}
+
+export interface GlobeCountry {
+  code: CountryCode;
+  count: number;
+  tier: GlobeTier;
+  small: boolean;
+  /** 標籤與小國圓點的錨點（國家預設鏡頭中心） */
+  center: [number, number];
+}
+
+/**
+ * 地球上要畫的國家：這位使用者看得到（非站主不含 `ownerOnly`）、圖層數 > 0。順序同國家清單。
+ * `counts` 用 `sidebar/countryLayerCounts`（和國家選單同一支）。
+ */
+export function globeCountries(countries: readonly CountryDef[], isOwner: boolean, counts: Partial<Record<CountryCode, number>>): GlobeCountry[] {
+  const out: GlobeCountry[] = [];
+  for (const country of countries) {
+    if (country.ownerOnly && !isOwner) continue;
+    const count = counts[country.code] ?? 0;
+    const tier = globeTier(count);
+    if (tier === null) continue;
+    out.push({ code: country.code, count, tier, small: isSmallCountry(country), center: country.camera.center });
+  }
+  return out;
+}
+
+/** 這一刻該不該顯示：縮放在門檻下、沒被抑制（拍攝模式、私人畫面、並排比較、Agent 移鏡頭）。 */
+export function globeOverviewVisible(zoom: number, suppressed: boolean): boolean {
+  return !suppressed && zoom < GLOBE_OVERVIEW_MAX_ZOOM;
+}
+
+/** 底圖（Mapbox 樣式本身）的 source；其他 source 都是網站加上去的資料圖層。 */
+export const BASEMAP_SOURCES: ReadonlySet<string> = new Set(["composite", "mapbox", "mapbox-dem"]);
+
+export interface StyleLayerLike {
+  id: string;
+  type: string;
+  source?: unknown;
+}
+
+/**
+ * 國土上色要插在誰前面：「第一個資料圖層」與「第一個底圖 symbol（地名）」中較前者——
+ * 只蓋底圖的面與線，不蓋資料圖層也不蓋地名。都沒有時回 undefined（放最上面）。`ownIds` 是總覽自己的圖層，略過。
+ */
+export function globeBeforeId(layers: readonly StyleLayerLike[], ownIds: ReadonlySet<string>): string | undefined {
+  for (const layer of layers) {
+    if (ownIds.has(layer.id)) continue;
+    if (layer.type === "background" || layer.type === "sky") continue;
+    const source = typeof layer.source === "string" ? layer.source : undefined;
+    const isBasemap = source !== undefined && BASEMAP_SOURCES.has(source);
+    if (!isBasemap || layer.type === "symbol") return layer.id;
+  }
+  return undefined;
+}
+
+/** 總覽自己的圖層是不是都已經在 `beforeId` 前面（不用搬）。 */
+export function globeLayersInOrder(layers: readonly StyleLayerLike[], ownIds: readonly string[], beforeId: string | undefined): boolean {
+  if (beforeId === undefined) return true;
+  const index = new Map(layers.map((layer, i) => [layer.id, i]));
+  const before = index.get(beforeId);
+  if (before === undefined) return true;
+  return ownIds.every((id) => (index.get(id) ?? -1) < before);
+}

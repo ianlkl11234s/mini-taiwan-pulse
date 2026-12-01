@@ -396,6 +396,8 @@ export type GeneratedStaticKey =
   | "dataSources.upstreamPeriod"
   | "embed.mapUnavailable"
   | "embed.openInSite"
+  | "globe.layersUnit"
+  | "globe.withData"
   | "intel.card.confidence"
   | "intel.card.copy"
   | "intel.card.gisRelevance"

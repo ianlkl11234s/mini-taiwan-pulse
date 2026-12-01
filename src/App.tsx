@@ -161,6 +161,7 @@ const LegendPanel = lazy(() => import("./components/LegendPanel").then(({ Legend
 import { LoadingStatus } from "./components/LoadingStatus";
 import { CountryViewportHint } from "./components/CountryViewportHint";
 import { useViewportCountry } from "./hooks/useViewportCountry";
+import { GlobeOverview } from "./components/GlobeOverview";
 import { useLayerVisibilityHint } from "./hooks/useLayerVisibilityHint";
 import { LoadingScreen } from "./components/LoadingScreen";
 import { BOOT_TIMING, setBootAttr, type BootPhase } from "./components/boot/bootSequence";
@@ -2463,6 +2464,8 @@ export default function App() {
   const measureSlotRef = useRef<HTMLDivElement | null>(null);
   const measuring = useSyncExternalStore(measure.subscribe, () => measure.getSnapshot().active, () => measure.getSnapshot().active);
   useMeasureFloatPlacement(measureFloatRef, measureSlotRef, measuring && !isMobile && !captureMode);
+  // 私人畫面判斷（地球總覽用，ref 在判斷當下讀；穩定參照，不讓子元件重綁）
+  const isPrivateViewForOverlays = useCallback(() => privateViewRef.current, []);
   // 視野提示（§5.42）：手機、拍攝模式、AI 對話框或 Agent 活動卡開著時停用；私人畫面判斷時讀 ref
   const viewportHint = useViewportCountry({
     map: mapPrepared ? mapRef.current : null,
@@ -3879,6 +3882,14 @@ export default function App() {
           playing={timeline.playing || eqReplayPlaying || historicalPlaying}
           rightOffset={topRightOffset}
         />
+      {/* ── 地球總覽（§5.47）：縮放 < 3 停穩後國土依圖層數上色＋國碼標籤；拍攝模式、並排比較（含手機兩國切換）、私人畫面不出現 ── */}
+      <GlobeOverview
+        map={mapPrepared ? mapRef.current : null}
+        enabled={!captureMode && !compareEnabled && !countryAb}
+        isPrivateView={isPrivateViewForOverlays}
+        isDarkTheme={isDarkTheme}
+        showBar={!isMobile}
+      />
       {/* ── 視野提示（§5.42）：視野停在他國時提示切換國家主體（不自動切換）＋開著卻看不到的圖層（§5.42.1）；手機不做 ── */}
       {(viewportHint.target || layerHint.rows.length > 0 || historicalLabelTip || compareTip) && (
         <CountryViewportHint

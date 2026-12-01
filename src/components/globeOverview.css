@@ -1,0 +1,100 @@
+/* 地球總覽（design-system §5.47）：國碼標籤（Mapbox Marker）與上方說明列。 */
+
+/* Marker 外層：Mapbox 會寫 inline pointer-events:auto，這裡必須 !important 蓋掉，標籤才不會攔資料圖層的點擊 */
+.globe-ov-marker {
+  pointer-events: none !important;
+}
+
+.globe-ov-label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 1px 5px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-strong);
+  color: var(--text-strong);
+  font: var(--font-sm) / 1.4 var(--font-data);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s ease-out;
+}
+.globe-ov-label b {
+  font-weight: var(--font-weight-bold);
+}
+.globe-ov-label span {
+  color: var(--text-muted);
+}
+.globe-ov-label.is-light {
+  border-color: var(--light-border-strong);
+  background: var(--light-surface-strong);
+  color: var(--light-text-strong);
+}
+.globe-ov-label.is-light span {
+  color: var(--light-text-muted);
+}
+.globe-ov-label.is-visible {
+  opacity: 1;
+}
+
+/* 上方中央說明列：「N 國有資料」＋四級圖例；只說明，不可點 */
+.globe-ov-bar {
+  position: absolute;
+  left: 50%;
+  z-index: var(--z-map-overlay);
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: 4px 12px;
+  border: 1px solid var(--border-panel);
+  border-radius: var(--radius-pill);
+  background: var(--surface-strong);
+  box-shadow: var(--elevation-sm);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--text-strong);
+  font: var(--font-sm) / 1.5 var(--font-cjk);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.2s ease-out;
+}
+.globe-ov-bar.is-visible {
+  opacity: 1;
+}
+.globe-ov-bar--light {
+  border-color: var(--light-border);
+  background: var(--light-surface-strong);
+  box-shadow: var(--light-elevation-lg);
+  color: var(--light-text-strong);
+}
+.globe-ov-bar__title {
+  font-weight: var(--font-weight-semibold);
+}
+.globe-ov-bar__tier {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-muted);
+  font-family: var(--font-data);
+}
+.globe-ov-bar--light .globe-ov-bar__tier,
+.globe-ov-bar--light .globe-ov-bar__unit {
+  color: var(--light-text-muted);
+}
+.globe-ov-bar__swatch {
+  width: 12px;
+  height: 8px;
+  border-radius: var(--radius-sm);
+}
+.globe-ov-bar__unit {
+  color: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .globe-ov-label,
+  .globe-ov-bar {
+    transition: none;
+  }
+}

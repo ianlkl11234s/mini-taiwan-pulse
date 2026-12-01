@@ -232,5 +232,7 @@
   "addressSearch.attribution.panelNote": "每個縣市只用一種來源，不混用；座標僅供參考。",
   "mobileSheet.label": "圖層與搜尋",
   "mobileSheet.collapse": "收起圖層與搜尋",
-  "mobileSheet.expand": "展開圖層與搜尋"
+  "mobileSheet.expand": "展開圖層與搜尋",
+  "globe.withData": "{count} 國有資料",
+  "globe.layersUnit": "個圖層"
 }
