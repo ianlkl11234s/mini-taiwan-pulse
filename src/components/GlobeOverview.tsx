@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type MutableRefObject, type RefObject } from "react";
 import type { Map as MapboxMap, MapMouseEvent } from "mapbox-gl";
 import { X } from "lucide-react";
 import { useGlobeOverview } from "../hooks/useGlobeOverview";
@@ -32,6 +32,41 @@ const TIER_LABELS = GLOBE_TIER_MIN.map((min, i) => {
 
 /** 標籤按下到地圖 click 之間的最長間隔（ms），超過就不當成點標籤 */
 const LABEL_PRESS_MS = 1000;
+
+/**
+ * 右上同位置的 §5.42 提示卡（例：「開著卻看不到的圖層」）也在時，國家卡排到它下面 8px，不疊在一起。
+ * 提示卡是同一層的兄弟元素：監看父層子元素增減＋提示卡尺寸變化，回傳 top（px）；沒有提示卡回 null。
+ */
+function useHintClearance(cardRef: RefObject<HTMLElement | null>, active: boolean): number | null {
+  const [top, setTop] = useState<number | null>(null);
+  useLayoutEffect(() => {
+    const card = cardRef.current;
+    const parent = card?.parentElement;
+    if (!active || !card || !parent) return;
+    const resize = new ResizeObserver(() => measure());
+    let watched: Element[] = [];
+    function measure() {
+      const hints = [...parent!.children].filter((el) => el !== card && el.classList.contains("country-hint"));
+      if (hints.some((h) => !watched.includes(h)) || watched.some((h) => !hints.includes(h))) {
+        resize.disconnect();
+        hints.forEach((h) => resize.observe(h));
+        watched = hints;
+      }
+      const parentTop = parent!.getBoundingClientRect().top;
+      const bottom = Math.max(...hints.map((h) => h.getBoundingClientRect().bottom - parentTop), -Infinity);
+      setTop(Number.isFinite(bottom) ? Math.round(bottom + HINT_GAP) : null);
+    }
+    const mutation = new MutationObserver(measure);
+    mutation.observe(parent, { childList: true });
+    measure();
+    return () => {
+      mutation.disconnect();
+      resize.disconnect();
+    };
+  }, [cardRef, active]);
+  return top;
+}
+const HINT_GAP = 8;
 
 /** 國家卡：桌機右上（§5.42 提示卡的位置與外觀），手機從底部升起（圖層與搜尋把手之上），底部多一排有資料國家 chip。 */
 function GlobeCountryCard({
@@ -69,6 +104,8 @@ function GlobeCountryCard({
   const pinDisabled = !isPinned && pinned.length >= MAX_PINNED;
   const chipColor = isDark ? COLORS.textStrong : LIGHT.textStrong;
   const chipsRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLElement>(null);
+  const belowHint = useHintClearance(cardRef, !isMobile);
   // 手機：換國家時把目前那顆 chip 捲進畫面
   useEffect(() => {
     chipsRef.current?.querySelector<HTMLElement>("[aria-current='true']")?.scrollIntoView?.({ block: "nearest", inline: "center" });
@@ -76,8 +113,9 @@ function GlobeCountryCard({
 
   return (
     <section
+      ref={cardRef}
       className={`country-hint globe-ov-card${isDark ? "" : " country-hint--light"}${isMobile ? " globe-ov-card--mobile" : ""}`}
-      style={isMobile ? undefined : { top: "calc(88px + var(--top-bar-shift, 0px))", right: rightOffset }}
+      style={isMobile ? undefined : { top: belowHint ?? "calc(88px + var(--top-bar-shift, 0px))", right: rightOffset }}
       aria-label={t("globe.cardAria", { country: name })}
       data-testid="globe-country-card"
     >
