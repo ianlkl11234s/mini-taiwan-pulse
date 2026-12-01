@@ -1,14 +1,14 @@
 // ⚠️ 自動產生，請勿手改：PULSE_DATA_ROOT=<pulse-data> npx tsx scripts/countries/gen-countries.ts
 // 正本：pulse-data countries/countries.json（網站與 MCP 共用；陣列順序是語意，判國先比國家順序、再比框順序）
-// source-sha256: fbcdafd5f6ebf3044ddfc5d13b0ef64773c556c4a97261ffca8643f1f78ecaa6
-// payload-sha256: f56594c147d0c305876cd1726705993c2b739f368eec16e6ea7cb4236e053dde
+// source-sha256: 1deae84836e5e50e4bee70fc836a1335d3af4ea5d20776e778dd3475bc3f74f4
+// payload-sha256: 000b41be8e8f9b10af467c5b10a4666cc7011374c64caa257c597a45eead9478
 
 export type CountryCode = "TW" | "JP" | "FR" | "GB" | "KR" | "CA" | "IE" | "PH" | "VN" | "TH" | "ID" | "CN" | "PR" | "GU" | "US" | "NO" | "EE" | "NL" | "CH" | "LU";
 
 /** 國名 i18n 鍵（common.json 的 country.*）；寫成字面值，i18n 的「沒人用的 key」檢查才找得到。 */
 export const COUNTRY_LABEL_KEYS = { TW: "country.TW", JP: "country.JP", FR: "country.FR", GB: "country.GB", KR: "country.KR", CA: "country.CA", IE: "country.IE", PH: "country.PH", VN: "country.VN", TH: "country.TH", ID: "country.ID", CN: "country.CN", PR: "country.PR", GU: "country.GU", US: "country.US", NO: "country.NO", EE: "country.EE", NL: "country.NL", CH: "country.CH", LU: "country.LU" } as const;
 
-export type CountryRegion = "asia_pacific" | "europe" | "americas" | "africa" | "middle_east";
+export type CountryRegion = "east_asia" | "southeast_asia" | "south_asia" | "oceania" | "western_europe" | "northern_europe" | "southern_europe" | "eastern_europe" | "north_america" | "latin_america_caribbean" | "middle_east" | "africa";
 
 export interface GeneratedCountry {
   code: CountryCode;
@@ -29,7 +29,7 @@ export const GENERATED_COUNTRIES: readonly GeneratedCountry[] =
   {
     "code": "TW",
     "name": {"zh":"台灣","en":"Taiwan","local":"臺灣"},
-    "region": "asia_pacific",
+    "region": "east_asia",
     "chip": "TW",
     "timeZone": "Asia/Taipei",
     "camera": {"center":[120.3795,23.6081],"zoom":6.9,"pitch":0,"bearing":0},
@@ -48,7 +48,7 @@ export const GENERATED_COUNTRIES: readonly GeneratedCountry[] =
   {
     "code": "JP",
     "name": {"zh":"日本","en":"Japan","local":"日本"},
-    "region": "asia_pacific",
+    "region": "east_asia",
     "chip": "JP",
     "timeZone": "Asia/Tokyo",
     "camera": {"center":[137.5,37.5],"zoom":4.7,"pitch":0,"bearing":0},
@@ -65,7 +65,7 @@ export const GENERATED_COUNTRIES: readonly GeneratedCountry[] =
   {
     "code": "FR",
     "name": {"zh":"法國","en":"France","local":"France"},
-    "region": "europe",
+    "region": "western_europe",
     "chip": "FR",
     "timeZone": "Europe/Paris",
     "camera": {"center":[2.6,46.4],"zoom":4.9,"pitch":0,"bearing":0},
@@ -93,7 +93,7 @@ export const GENERATED_COUNTRIES: readonly GeneratedCountry[] =
   {
     "code": "GB",
     "name": {"zh":"英國","en":"United Kingdom","local":"United Kingdom"},
-    "region": "europe",
+    "region": "western_europe",
     "chip": "GB",
     "timeZone": "Europe/London",
     "camera": {"center":[-2.5,54.5],"zoom":4.8,"pitch":0,"bearing":0},
@@ -121,7 +121,7 @@ export const GENERATED_COUNTRIES: readonly GeneratedCountry[] =
   {
     "code": "KR",
     "name": {"zh":"南韓","en":"South Korea","local":"대한민국"},
-    "region": "asia_pacific",
+    "region": "east_asia",
     "chip": "KR",
     "timeZone": "Asia/Seoul",
     "camera": {"center":[127.8,36.3],"zoom":6.3,"pitch":0,"bearing":0},
@@ -149,7 +149,7 @@ export const GENERATED_COUNTRIES: readonly GeneratedCountry[] =
   {
     "code": "CA",
     "name": {"zh":"加拿大","en":"Canada","local":"Canada"},
-    "region": "americas",
+    "region": "north_america",
     "chip": "CA",
     "timeZone": "America/Toronto",
     "timeZones": ["America/St_Johns","America/Halifax","America/Toronto","America/Winnipeg","America/Edmonton","America/Vancouver"],
@@ -177,7 +177,7 @@ export const GENERATED_COUNTRIES: readonly GeneratedCountry[] =
   {
     "code": "IE",
     "name": {"zh":"愛爾蘭","en":"Ireland","local":"Éire"},
-    "region": "europe",
+    "region": "western_europe",
     "chip": "IE",
     "timeZone": "Europe/Dublin",
     "camera": {"center":[-8,53.4],"zoom":6,"pitch":0,"bearing":0},
@@ -197,7 +197,7 @@ export const GENERATED_COUNTRIES: readonly GeneratedCountry[] =
   {
     "code": "PH",
     "name": {"zh":"菲律賓","en":"Philippines","local":"Pilipinas"},
-    "region": "asia_pacific",
+    "region": "southeast_asia",
     "chip": "PH",
     "timeZone": "Asia/Manila",
     "camera": {"center":[121.8,12.8],"zoom":5,"pitch":0,"bearing":0},
@@ -216,7 +216,7 @@ export const GENERATED_COUNTRIES: readonly GeneratedCountry[] =
   {
     "code": "VN",
     "name": {"zh":"越南","en":"Vietnam","local":"Việt Nam"},
-    "region": "asia_pacific",
+    "region": "southeast_asia",
     "chip": "VN",
     "timeZone": "Asia/Ho_Chi_Minh",
     "camera": {"center":[106,16],"zoom":5,"pitch":0,"bearing":0},
@@ -241,7 +241,7 @@ export const GENERATED_COUNTRIES: readonly GeneratedCountry[] =
   {
     "code": "TH",
     "name": {"zh":"泰國","en":"Thailand","local":"ประเทศไทย"},
-    "region": "asia_pacific",
+    "region": "southeast_asia",
     "chip": "TH",
     "timeZone": "Asia/Bangkok",
     "camera": {"center":[101,13.2],"zoom":5,"pitch":0,"bearing":0},
@@ -303,7 +303,7 @@ export const GENERATED_COUNTRIES: readonly GeneratedCountry[] =
   {
     "code": "ID",
     "name": {"zh":"印尼","en":"Indonesia","local":"Indonesia"},
-    "region": "asia_pacific",
+    "region": "southeast_asia",
     "chip": "ID",
     "timeZone": "Asia/Jakarta",
     "timeZones": ["Asia/Jakarta","Asia/Makassar","Asia/Jayapura"],
@@ -340,7 +340,7 @@ export const GENERATED_COUNTRIES: readonly GeneratedCountry[] =
   {
     "code": "CN",
     "name": {"zh":"中國大陸","en":"Mainland China","local":"中国"},
-    "region": "asia_pacific",
+    "region": "east_asia",
     "chip": "CN",
     "timeZone": "Asia/Shanghai",
     "ownerOnly": true,
@@ -402,7 +402,7 @@ export const GENERATED_COUNTRIES: readonly GeneratedCountry[] =
   {
     "code": "PR",
     "name": {"zh":"波多黎各","en":"Puerto Rico","local":"Puerto Rico"},
-    "region": "americas",
+    "region": "latin_america_caribbean",
     "chip": "PR",
     "timeZone": "America/Puerto_Rico",
     "camera": {"center":[-66.45,18.2],"zoom":8.2,"pitch":0,"bearing":0},
@@ -415,7 +415,7 @@ export const GENERATED_COUNTRIES: readonly GeneratedCountry[] =
   {
     "code": "GU",
     "name": {"zh":"關島","en":"Guam","local":"Guåhan"},
-    "region": "asia_pacific",
+    "region": "oceania",
     "chip": "GU",
     "timeZone": "Pacific/Guam",
     "camera": {"center":[144.79,13.44],"zoom":9.6,"pitch":0,"bearing":0},
@@ -426,7 +426,7 @@ export const GENERATED_COUNTRIES: readonly GeneratedCountry[] =
   {
     "code": "US",
     "name": {"zh":"美國","en":"United States","local":"United States"},
-    "region": "americas",
+    "region": "north_america",
     "chip": "US",
     "timeZone": "America/New_York",
     "timeZones": ["America/New_York","America/Chicago","America/Denver","America/Phoenix","America/Los_Angeles","America/Anchorage","Pacific/Honolulu"],
@@ -454,7 +454,7 @@ export const GENERATED_COUNTRIES: readonly GeneratedCountry[] =
   {
     "code": "NO",
     "name": {"zh":"挪威","en":"Norway","local":"Norge"},
-    "region": "europe",
+    "region": "northern_europe",
     "chip": "NO",
     "timeZone": "Europe/Oslo",
     "camera": {"center":[15,65],"zoom":4,"pitch":0,"bearing":0},
@@ -509,7 +509,7 @@ export const GENERATED_COUNTRIES: readonly GeneratedCountry[] =
   {
     "code": "EE",
     "name": {"zh":"愛沙尼亞","en":"Estonia","local":"Eesti"},
-    "region": "europe",
+    "region": "northern_europe",
     "chip": "EE",
     "timeZone": "Europe/Tallinn",
     "camera": {"center":[25,58.65],"zoom":6.3,"pitch":0,"bearing":0},
@@ -560,7 +560,7 @@ export const GENERATED_COUNTRIES: readonly GeneratedCountry[] =
   {
     "code": "NL",
     "name": {"zh":"荷蘭","en":"Netherlands","local":"Nederland"},
-    "region": "europe",
+    "region": "western_europe",
     "chip": "NL",
     "timeZone": "Europe/Amsterdam",
     "camera": {"center":[5.3,52.2],"zoom":6.6,"pitch":0,"bearing":0},
@@ -641,7 +641,7 @@ export const GENERATED_COUNTRIES: readonly GeneratedCountry[] =
   {
     "code": "CH",
     "name": {"zh":"瑞士","en":"Switzerland","local":"Schweiz"},
-    "region": "europe",
+    "region": "western_europe",
     "chip": "CH",
     "timeZone": "Europe/Zurich",
     "camera": {"center":[8.23,46.8],"zoom":6.9,"pitch":0,"bearing":0},
@@ -792,7 +792,7 @@ export const GENERATED_COUNTRIES: readonly GeneratedCountry[] =
   {
     "code": "LU",
     "name": {"zh":"盧森堡","en":"Luxembourg","local":"Lëtzebuerg"},
-    "region": "europe",
+    "region": "western_europe",
     "chip": "LU",
     "timeZone": "Europe/Luxembourg",
     "camera": {"center":[6.13,49.78],"zoom":8.6,"pitch":0,"bearing":0},
