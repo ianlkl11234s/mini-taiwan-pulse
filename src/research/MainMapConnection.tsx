@@ -9,7 +9,7 @@ import { describeLayerStatistics, searchLayerRecords, summarizeLayer, type Layer
 import { listLayerCapabilities } from "./layerCapabilities";
 import { framingFitsViewport, refineViewportCamera, resolveViewportCamera, resolveViewportContext } from "./viewportFit";
 import type { TimelineAdapter } from "./timelineControl";
-import { explorationLayerKeys, requestLayerExploration } from "./explorationNavigation";
+import { collapseSidePanelForAgent, explorationLayerKeys, requestLayerExploration } from "./explorationNavigation";
 import { createPortal } from "react-dom";
 import { ResearchActivity } from "./ResearchActivityCard";
 import { activityForOperation, appendActivity, type Activity } from "./researchActivity";
@@ -20,10 +20,11 @@ import type { MapBridge } from "../chat/types";
 import { layerVisibilityStore } from "../state/layerVisibilityStore";
 import { layerParamsStore } from "../state/layerParamsStore";
 import { countryStore } from "../state/countryStore";
-import { compareStore, isCountriesCompare, shownOnLeft, shownOnRight } from "../state/compareStore";
+import { compareStore, isCompareSupported, isCountriesCompare, shownOnLeft, shownOnRight } from "../state/compareStore";
 import { compareRightMap } from "../map/compareRightMap";
 import type { CountryCode } from "../constants/countries";
-import { compareContext, planRightScene, type RightMapReading, type RightScene } from "./compareBridge";
+import { forceStatsOverlapForCompare, watchCompareForStatsRestore } from "./compareStatsPref";
+import { compareContext, planRightScene, sliderSides, type RightMapReading, type RightScene } from "./compareBridge";
 import { ResearchConnection } from "./ResearchConnection";
 import { StudyController } from "./StudyController";
 import { visibleResultIds, type BridgeConnectionContext, type ResultCollection, type Scene, type StudyState, type BrowserQuery } from "./bridgeClient";
@@ -32,12 +33,15 @@ import { QueryResponder, type QueryHandler } from "./QueryResponder";
 import { loadingRegistry } from "../lib/loadingRegistry";
 import { describeLayers } from "./layerExploration";
 import { describeLayer, discoverLayers, findPlaces } from "./discovery";
-import { applyLayerControl, describeLayerControls, validateLayerControl } from "./layerControls";
+import { applyLayerControl, describeLayerControls, SMALL_MULTIPLES_CONTROL, validateLayerControl } from "./layerControls";
+import { statisticsSmallMultiplesStore } from "../state/statisticsSmallMultiplesStore";
+import { statisticsDisplayModeStore } from "../state/statisticsDisplayModeStore";
+import { isStatisticsChoropleth } from "../data/statisticsLayerRegistry";
 import { resolveOfflineLocation } from "./addressLookup";
 import { describeDataset, ensureDataset, ensureStatisticsResearchDatasets, searchDatasets } from "./researchDatasets";
 import { describeDatasetLayerStatistics, summarizeDatasetLayer } from "./datasetLayerStatistics";
 import { RESULT_COLLECTION_LIMITS, ResearchAnalysisSession, presentationMetrics, type AnalysisQueryOperation } from "./researchAnalysisSession";
-import { boundsOfPositions, buildFramingCheck } from "./framingCheck";
+import { boundsOfPositions, buildFramingCheck, type FramingRank } from "./framingCheck";
 import type { QueryRecordsInput } from "./queryExecutor";
 import { isStyleReady, waitForLayoutFrame, waitForMapStyle, waitForSceneRender, waitForValue } from "./sceneReadiness";
 import { analysisFeatureTarget, analysisResultHoverLayerIds, analysisResultInteractiveLayerIds, analysisResultSlotIndex, analysisResultStackKind, analysisSelectionOf, clearAnalysisHover, describeAnalysisResults, setAnalysisHover, setAnalysisResultPeriod, setAnalysisSelection, type AnalysisSelection, FEATURE_ID_PROPERTY, installAnalysisResults, readAnalysisResultPresentation, removeAnalysisResults, setAnalysisOpacity, warehouseDatasetsSourceLabel, type AnalysisResultOpacity, type AnalysisResultPresentation } from "./analysisResultOverlay";
@@ -63,7 +67,10 @@ import { AnalysisCardDraftSection } from "./AnalysisCardDraftSection";
 import { summarizeVisibleLayers, SUMMARY_LOADED_WAIT_MS as SUMMARY_WAIT_CAP, summarizeWhenLoaded, viewportBounds, type VisibleSummaryMap } from "./visibleSummary";
 import { restoreWarehouseResults } from "./warehouseResultRestore";
 import { parseAnalysisCardDraft, type AnalysisCardDraft } from "./analysisCardDraft";
+import { sceneFailureFor, sceneFailureFromError, type SceneFailure } from "./sceneFailure";
 import { loadAllPacks } from "../countries/packs";
+
+const FRAMING_SAMPLE = 1500;
 
 /** 事件發生當下取目前語系翻譯（非 React 回呼用）。只用在畫面狀態文字；送給 Agent 的內容不經過這裡。 */
 const tr: LocaleSnapshot["t"] = (key, vars) => localeStore.getSnapshot().t(key, vars);
@@ -151,6 +158,7 @@ export function scheduleAnalysisResultStyleRestore(
 export function MainMapConnection(props: Props) {
   // Agent 配對後的工具（找圖層、描述圖層、分析）要看得到全部國家的圖層（B1 P5a）
   useEffect(() => { void loadAllPacks().catch(() => undefined); }, []);
+  useEffect(() => watchCompareForStatsRestore(), []);
   const i18n = useLocale();
   const { t } = i18n;
   const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
@@ -245,13 +253,37 @@ export function MainMapConnection(props: Props) {
       // Loop instead of push(...spread): a result near the 400k-vertex cap overflows the call stack (review F024).
       try { for (const position of presentationMetrics(result.rows, result.geometry.type as Parameters<typeof presentationMetrics>[1]).positions as [number, number][]) positions.push(position); } catch { /* unsupported geometry: skip */ }
     }
+    const context = resolveViewportContext(map);
     return buildFramingCheck({
       project: lngLat => map.project(lngLat),
-      safe: resolveViewportContext(map).safe,
+      safe: context.safe,
       bounds: presentedIds.size ? boundsOfPositions(positions) : null,
       outlineOnlyResultIds: analysisOutlineOnlyRef.current,
       legendCount: getAnalysisLegendSnapshot().entries.length,
+      ...(presentedIds.size ? { rank: readFramingRank(map, context, presentedIds, positions) } : {}),
     });
+  };
+  /** Labelled top N of the first proportional result (rows carry `_label_rank`) plus the labels Mapbox really drew. */
+  const readFramingRank = (map: MapboxMap, context: ReturnType<typeof resolveViewportContext>, presentedIds: ReadonlySet<string>, positions: readonly [number, number][]): FramingRank => {
+    const base = { overlays: context.overlays, viewport: context.viewport };
+    const sampled: [number, number][] = positions.length > FRAMING_SAMPLE ? positions.filter((_, index) => index % Math.ceil(positions.length / FRAMING_SAMPLE) === 0) : [...positions];
+    const styled = presentedAnalysisRef.current.find(result => result.resultStyle?.kind === "proportional");
+    const style = styled?.resultStyle;
+    const source = styled ? availableResultRowsRef.current.find(result => result.resultId === styled.resultId && presentedIds.has(result.resultId)) : undefined;
+    if (!style || style.kind !== "proportional" || !source || !(style.labelTopN > 0)) return { topN: 0, ranked: [], placedRanks: [], allPositions: sampled, ...base };
+    const ranked: { rank: number; lngLat: [number, number] }[] = [];
+    for (const row of source.rows) {
+      const rank = row[style.labelRankProperty];
+      const coordinates = (row.geometry as { type?: string; coordinates?: unknown } | undefined)?.coordinates;
+      if (typeof rank === "number" && rank <= style.labelTopN && Array.isArray(coordinates) && typeof coordinates[0] === "number" && typeof coordinates[1] === "number") ranked.push({ rank, lngLat: [coordinates[0], coordinates[1]] });
+    }
+    const labelLayers = (map.getStyle()?.layers ?? []).map(layer => layer.id).filter(id => id.startsWith("research-analysis-result-proportional-label-"));
+    const placedRanks = new Set<number>();
+    if (labelLayers.length) for (const feature of map.queryRenderedFeatures({ layers: labelLayers })) {
+      const rank = feature.properties?.[style.labelRankProperty];
+      if (typeof rank === "number") placedRanks.add(rank);
+    }
+    return { topN: style.labelTopN, ranked, placedRanks, allPositions: sampled, ...base };
   };
   const planAnalysisResults = useCallback((previousResults: ResultCollection | null, results: ResultCollection | null | undefined, presentable: readonly PresentableResult[]): ResultCollection | null => {
     analysisActivationsRef.current = nextAnalysisActivations(previousResults, results, analysisActivationsRef.current);
@@ -315,6 +347,10 @@ export function MainMapConnection(props: Props) {
   const applying = useRef(false);
   const previous = useRef<Scene | null>(null);
   const generation = useRef(0);
+  /** D4: why the last scene command did not reach "ready" (map_context.sceneFailure), so the Agent gets a concrete reason instead of a bare SCENE_ERROR. */
+  const sceneFailureRef = useRef<SceneFailure | null>(null);
+  /** True once the AI has collapsed the left flyout during this connection (reset by connect). */
+  const sidePanelCollapsedRef = useRef(false);
   const capture = useCallback((): Scene => {
     // Result switches must preserve the rendered camera, including Agent fitBounds
     // movements that have not propagated into the application's bridge snapshot.
@@ -431,22 +467,44 @@ export function MainMapConnection(props: Props) {
     // A layerControl inherited from the stored scene that no longer validates (e.g. it was the
     // failing part of an earlier command) is skipped instead of failing every later command.
     if (!patch?.layerControl && scene.layerControl && JSON.stringify(scene.layerControl) !== JSON.stringify(previous.current?.layerControl ?? null)) {
-      try { validateLayerControl(scene.layerControl, locked); } catch { scene = { ...scene, layerControl: previous.current?.layerControl }; }
+      // B2: the small-multiples window is only opened by a command that carries it, never replayed from the stored scene on reload.
+      if (scene.layerControl.controlId === SMALL_MULTIPLES_CONTROL) scene = { ...scene, layerControl: previous.current?.layerControl };
+      else try { validateLayerControl(scene.layerControl, locked); } catch { scene = { ...scene, layerControl: previous.current?.layerControl }; }
     }
+    // A command re-sending the same small-multiples control (e.g. reopening after the user closed it) still applies;
+    // every other control keeps the old rule (apply only when it differs from the previous scene).
+    const controlChanged = !!scene.layerControl && ((patch?.layerControl?.controlId === SMALL_MULTIPLES_CONTROL) || JSON.stringify(scene.layerControl) !== JSON.stringify(previous.current?.layerControl ?? null));
+    const compareChange = patch?.compare;
     let movement: Promise<boolean> = Promise.resolve(true);
     let rightMap: MapboxMap | null = null;
     let rightMovement: Promise<boolean> = Promise.resolve(true);
     setActivity({ phase: "presenting", title: tr("research.msg.syncingTitle") });
     applying.current = true;
     try {
-      if (scene.layerControl && JSON.stringify(scene.layerControl) !== JSON.stringify(previous.current?.layerControl ?? null)) validateLayerControl(scene.layerControl, locked);
+      // First map-moving command of this connection: free the left flyout's width BEFORE any framing
+      // is measured (viewportFit counts that flyout as an occluder). Once per connection.
+      if (!sidePanelCollapsedRef.current && followingRef.current && (patch?.camera || patch?.framing || patch?.results || patch?.right?.results)) {
+        sidePanelCollapsedRef.current = true;
+        await collapseSidePanelForAgent(waitForLayoutFrame);
+        if (run !== generation.current) return "error";
+      }
+      if (controlChanged) validateLayerControl(scene.layerControl!, locked);
+      // B1: check the slider's side layers before anything changes (only historical maps and statistics layers have sides).
+      if (compareChange?.mode === "slider" && [...(compareChange.left ?? []), ...(compareChange.right ?? [])].some(key => !(key in labels) || locked.has(key) || !isCompareSupported(key))) throw new Error("COMPARE_SIDE_UNSUPPORTED_LAYER");
+      if (compareChange?.mode === "countries" && !isCountriesCompare(compareStore.getSnapshot()) && !patch?.right?.country) throw new Error("COMPARE_NOT_ACTIVE");
+      // A slider with a statistics layer on each side needs two statistics layers on at once: the default
+      // "single" display mode would switch the first one off, so switch to "overlap" (same as the panel option).
+      // Count every statistics layer that will be on (already-open ones too), not only the ones given a side.
+      if (compareChange?.mode === "slider" && (compareChange.left?.length || compareChange.right?.length) && Object.entries({ ...layerVisibilityStore.getAll(), ...(scene.layers ?? {}) }).filter(([key, on]) => on === true && isStatisticsChoropleth(key)).length >= 2 && statisticsDisplayModeStore.getSnapshot().mode !== "overlap") {
+        forceStatsOverlapForCompare(); // 記下原偏好，比較關掉時還原
+      }
       // Only an explicit `pulse_set_layers`-style command (this render's own patch carrying
       // `layers`) may pop the Layers rail open. Presenting analysis results (patch.results,
       // patch.framing/camera) or a resync/report replay (no patch at all) must never surface it.
       const newlyEnabled = explorationLayerKeys(scene.layers, previous.current?.layers, patch?.layers);
       applyMainMapLayers(scene.layers ?? {}, new Set(Object.keys(labels)), locked, bridge);
-      if (newlyEnabled.length) requestLayerExploration(newlyEnabled);
-      if (scene.layerControl && JSON.stringify(scene.layerControl) !== JSON.stringify(previous.current?.layerControl ?? null)) await applyLayerControl(scene.layerControl, locked);
+      if (newlyEnabled.length && !sidePanelCollapsedRef.current) requestLayerExploration(newlyEnabled);
+      if (controlChanged) await applyLayerControl(scene.layerControl!, locked);
       if (scene.timeline && patch?.timeline) {
         if (!latest.current.timeline) throw new Error("TIMELINE_UNAVAILABLE");
         await latest.current.timeline.apply(scene.timeline);
@@ -512,6 +570,24 @@ export function MainMapConnection(props: Props) {
           rightMovement = moveResearchCamera(rightMap, "framing" in rightPlan.move ? resolveViewportCamera(rightMap, rightPlan.move.framing) : rightPlan.move.camera);
         }
       }
+      // B1: comparison mode (only when this command's patch carries `compare`; see compareBridge.ts).
+      if (compareChange === null) {
+        if (compareStore.getSnapshot().enabled) compareStore.setEnabled(false);
+        installRightResults(null, null);
+        pinResults(scene.results, null);
+      } else if (compareChange?.mode === "slider") {
+        const wasCountries = isCountriesCompare(compareStore.getSnapshot());
+        compareStore.open("slider");
+        if (compareChange.split !== undefined) compareStore.setSplit(compareChange.split);
+        if (compareChange.left || compareChange.right) compareStore.setSides(sliderSides(compareChange));
+        if (wasCountries) { installRightResults(null, null); pinResults(scene.results, null); }
+        const after = compareStore.getSnapshot();
+        if (!after.enabled || after.mode !== "slider") throw new Error("COMPARE_READBACK_MISMATCH");
+      } else if (compareChange?.mode === "countries") {
+        if (!isCountriesCompare(compareStore.getSnapshot())) throw new Error("COMPARE_NOT_ACTIVE");
+        if (compareChange.scaleLocked !== undefined) compareStore.setScaleLocked(compareChange.scaleLocked);
+        if (compareChange.timeAlign) compareStore.setTimeAlign(compareChange.timeAlign);
+      }
       if (cameraChanged && followingRef.current) {
         // Measure after panel selection and activity card have committed to layout.
         await waitForLayoutFrame();
@@ -554,7 +630,12 @@ export function MainMapConnection(props: Props) {
       resultReadback = readAnalysisResultPresentation(map, presentedAnalysisRef.current, resultCollectionRef.current);
       rightReady = readRight();
     }
-    const matches = cameraReady && renderReady === "ready" && resultReadback.ready && rightMoved && rightReady && layerPlan.rejected.length === 0 && Object.entries(scene.layers ?? {}).every(([key, on]) => visible.has(key) === on);
+    const layerMismatch = Object.entries(scene.layers ?? {}).filter(([key, on]) => visible.has(key) !== on).map(([key]) => key);
+    const matches = cameraReady && renderReady === "ready" && resultReadback.ready && rightMoved && rightReady && layerPlan.rejected.length === 0 && layerMismatch.length === 0;
+    sceneFailureRef.current = matches ? null : sceneFailureFor(revision, {
+      followPaused: !followingRef.current, cameraReady, resultsReady: resultReadback.ready, rightReady: rightMoved && rightReady,
+      rejectedLayers: layerPlan.rejected, mismatchedLayers: layerMismatch,
+    });
     const resultMessage = resultReadback.featureCount > 0 ? tr("research.msg.highlighted", { count: resultReadback.featureCount }) : patch?.results === null ? tr("research.msg.resultsCleared") : null;
     setMessage(matches ? `r${revision} ${resultMessage ?? tr("research.msg.synced")}` : layerPlan.rejected.length ? tr("research.msg.skippedLayers", { layers: layerPlan.rejected.join(tr("researchResult.sep.comma")) }) : tr("research.msg.conflict"));
     setActivity({ phase: matches ? "ready" : "error", title: matches ? resultMessage ? tr("research.msg.presentedTitle") : tr("research.msg.mapUpdatedTitle") : !cameraReady && !followingRef.current ? tr("research.msg.keptViewTitle") : tr("research.msg.notFinishedTitle"), detail: matches && resultMessage ? resultMessage : !cameraReady && !followingRef.current ? tr("research.msg.followPausedDetail") : undefined });
@@ -564,12 +645,17 @@ export function MainMapConnection(props: Props) {
     }
     return matches ? "ready" : "error";
   }, []);
+  /** D4: render() plus the reason a thrown render error ends up in map_context.sceneFailure. */
+  const renderReportingFailure = useCallback(async (requestedScene: Scene, revision: number, patch?: Partial<Scene>): Promise<"ready" | "error"> => {
+    try { return await render(requestedScene, revision, patch); }
+    catch (error) { sceneFailureRef.current = sceneFailureFromError(revision, error); throw error; }
+  }, [render]);
   const connect = useCallback((context: BridgeConnectionContext | null) => {
     setEvidence([]);
     connectionRef.current = context; expiredWarehouseIds.current = new Set();
-    controller.current?.stop(); responder.current?.stop(); analysis.current?.clear(); clearAnalysisPresentation(false); analysis.current = context ? new ResearchAnalysisSession(() => latest.current.locked) : null; networkProvider.current = context ? new ValhallaNetworkProvider({ requester: (operation, args) => context.client.networkProvider(context.studyId, context.tabId, operation, args) }) : null; locationLookup.current?.abort("SESSION_REVOKED"); locationLookup.current = null; ++generation.current; ++connectionEpoch.current; previous.current = null; setActivity(null);
+    controller.current?.stop(); responder.current?.stop(); analysis.current?.clear(); clearAnalysisPresentation(false); analysis.current = context ? new ResearchAnalysisSession(() => latest.current.locked) : null; networkProvider.current = context ? new ValhallaNetworkProvider({ requester: (operation, args) => context.client.networkProvider(context.studyId, context.tabId, operation, args) }) : null; locationLookup.current?.abort("SESSION_REVOKED"); locationLookup.current = null; ++generation.current; ++connectionEpoch.current; previous.current = null; sidePanelCollapsedRef.current = false; setActivity(null);
     if (latest.current.map) cancelResearchMotion(latest.current.map);
-    controller.current = context ? new StudyController(context, render, () => { setMessage(tr("research.msg.actionFailedMessage")); setActivity({ phase: "error", title: tr("research.msg.actionFailedTitle"), detail: tr("research.msg.actionFailedDetail") }); }) : null;
+    controller.current = context ? new StudyController(context, renderReportingFailure, () => { setMessage(tr("research.msg.actionFailedMessage")); setActivity({ phase: "error", title: tr("research.msg.actionFailedTitle"), detail: tr("research.msg.actionFailedDetail") }); }) : null;
     responder.current = context ? new QueryResponder(context, async (request: BrowserQuery) => {
       const epoch = connectionEpoch.current;
       if (!EXPLORATION_OPERATIONS.has(request.operation)) throw new Error("MAP_EXPLORATION_OPERATION_UNSUPPORTED");
@@ -646,10 +732,14 @@ export function MainMapConnection(props: Props) {
           // country: the panel's current country subject ("TW"/"JP"/"FR"), not derived from the camera centre.
           result = { observedAt: new Date().toISOString(), country: countryStore.getSnapshot(), tilesSettled: liveMap.isStyleLoaded(), camera: live.bridge.getCamera(), viewport: resolveViewportContext(liveMap), time: live.timeline?.getContext() ?? null, following: followingRef.current, selection: live.selection ?? null, selectionSource: live.selection ? "feature" : null, visibleLayerKeys: liveVisible.slice(0, 100), totalVisible: liveVisible.length, truncated: liveVisible.length > 100, loading: loadingRegistry.snapshot().slice(0, 20).map(task => task.label), totalLoading: loadingRegistry.snapshot().length, loadingTruncated: loadingRegistry.snapshot().length > 20, dataReadiness: "not_inferred_from_visibility", resultPresentation: readAnalysisResultPresentation(liveMap, presentedAnalysisRef.current, resultCollectionRef.current),
             framingCheck: readFramingCheck(liveMap),
+            // D4: the last scene command's failure reason (null once a later command succeeded).
+            sceneFailure: sceneFailureRef.current,
             // AG-1: rendered-viewport digest; counts drawn features only (SPEC-prod-connect §2.7).
             bounds: viewportBounds(liveMap as unknown as VisibleSummaryMap), visibleSummary,
             // G2-3：並排時右圖的鏡頭、範圍、摘要與結果；不在並排也回 mode，讓 MCP 知道這個網頁支援 side 指令
-            compare };
+            compare,
+            // B2: statistics small multiples (多年份並排); always present on pages that take compare/small-multiples commands.
+            smallMultiples: (() => { const key = statisticsSmallMultiplesStore.get(); return key ? { layerKey: key, layerLabel: labelFor(key), years: [...(statisticsSmallMultiplesStore.getYears() ?? [])] } : null; })() };
           break;
         }
         case "search_layers": result = discoverLayers(String(request.args.query ?? ""), Number(request.args.offset ?? 0), Number(request.args.limit ?? 20), discoveryContext); break;
@@ -753,7 +843,7 @@ export function MainMapConnection(props: Props) {
       setMessage(health.state === "recovered" ? tr("research.msg.recoveredMessage") : tr("research.msg.withCode", { title: messages[health.state].title, code: health.code }));
       setActivity(messages[health.state]);
     }) : null;
-  }, [clearAnalysisPresentation, render]);
+  }, [clearAnalysisPresentation, renderReportingFailure]);
   const disconnect = useCallback(() => { setEvidence([]); setCardDraft(null); connect(null); }, [connect]);
   const receive = useCallback((state: StudyState) => { if (state.paused) setActivity({ phase: "complete", title: tr("research.msg.pausedTitle"), detail: tr("research.msg.pausedDetail") }); controller.current?.receive(state); }, []);
   const changeFollowing = (value: boolean) => {
@@ -1055,7 +1145,7 @@ export function MainMapConnection(props: Props) {
   const panelOpen = props.embedded || open;
   const showToggle = props.showToggle ?? !props.embedded;
   return <div hidden={props.uiHidden} className={`main-map-agent${props.embedded ? " main-map-agent--embedded" : ""}${showToggle ? "" : " main-map-agent--persistent"}${props.isDarkTheme === false ? " main-map-agent--light" : ""}`}>
-    {props.map && createPortal(<div className={`research-activity-position${props.isDarkTheme === false ? " research-activity-position--light" : ""}`} style={activityCardVisible(activity, props.uiHidden) ? undefined : { display: "none" }}><ResearchActivity activity={activity} history={activityHistory.slice(1)} /></div>, props.map.getContainer())}
+    {props.map && createPortal(<div className={`research-activity-position${props.isDarkTheme === false ? " research-activity-position--light" : ""}`} style={activityCardVisible(activity, props.uiHidden) ? undefined : { display: "none" }}><ResearchActivity activity={activity} history={activityHistory.slice(1)} compactWhenIdle={!!resultCollection?.items.length || !!rightCollection?.items.length} /></div>, props.map.getContainer())}
     {showToggle && <button className="main-map-agent-toggle" onClick={() => setOpen(value => !value)} aria-expanded={open}>{t("research.panel.toggle")}</button>}
     <div className="main-map-agent-panel" data-viewport-occluder="research-agent" hidden={!panelOpen}>
       {!props.embedded && <PanelHeader className="main-map-agent-heading" eyebrow={t("research.panel.eyebrow")} title={t("research.panel.title")} onClose={() => setOpen(false)} borderColor="var(--agent-border)" mutedColor="var(--agent-muted)" textColor="var(--agent-text)" />}

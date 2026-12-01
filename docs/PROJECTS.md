@@ -42,6 +42,7 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 | 2026-12-01 | 確認台電 3 支、水利署 5 支搬 HiCloud VM 後正常（11-30 11:4x 切換）：07:00 VM 健康報告與 07:45 系統巡檢沒有這 8 支紅燈；對應 live.* 表（power_system_status、river_water_level 等）最新時間在 1 小時內；pulse-host 沒有再報這 8 支失敗 | Claude | COL-PWR-WRA-1 |
 | 2026-12-07 | LASS 微型感測是否恢復（COL-MICRO-1）：pulse-host log 的 air_quality_microsensors 是否仍印「上游凍結」；`get_micro_sensor_sources()` 的 lass_airbox 最新時間是否前進；順便試民生公共物聯網 colife STA 是否不再回 500。恢復 → 把停更提示自動消失這件事在正式站確認；仍停 → 再排一週，連續 4 週沒恢復就問站主是否下架 LASS 來源 | Claude | BACKLOG COL-MICRO-1 |
 | 2026-12-01 前 | 使用者取消 Zeabur 專用主機續約 〔2026-11-23：Zeabur 帳號專案數 0（CLI 確認，ZB-1）；仍有一台專用主機 agent_test（Akamai 東京，運行中），不是 pulse-host；取消前先確認沒有別的東西在用它〕 〔結果 2026-11-30：站主已取消〕 | 使用者 | — |
+| 2026-12-02 | GNEWS-10 語意連結上線第一天：pulse-host 日報有「全球事件語意連結」列且不是 STALE；`docker logs` 每輪有 `semantic links +N`、沒有 traceback；S3 `global_events/archives/semantic_links/` 每輪一檔。11-30 16:32Z 第一輪已確認：DB +49 條、S3 1 檔、狀態檔 640 KB（collectors #250 `f29f617`）。之後做回補最近 7 天與 mini 故事圈 | Claude | GNEWS-10 |
 | 2026-12-03 前 | SEC-6 金鑰輪換（22 把換、9 項刪；Claude 前置 C1–C8） 〔2026-11-30 站主：先不動，期限取消〕 | 使用者＋Claude | SEC-6 |
 | 2026-12-03（原 11-26；DB 未補驗） | 補驗國際新聞收集器 collectors #230（2026-11-24 部署）的效果：pulse-host 的 Cloudflare 登入過期，當下沒查到。登入恢復後唯讀查候選表近 24 小時筆數、被拒單筆是否以 pending＋原因寫入、GDELT 游標是否前進（約 6～7 輪追平）、日報是否不再標 global_events 疑似停止 〔2026-11-30：仍未補驗資料庫（候選表筆數、pending＋原因、GDELT 游標都要連 pulse-host 或正式庫唯讀查）。旁證：VM 巡檢 11-26 報告寫 global_events 停寫與日報旗標「自行恢復、原因未查」，11-27～29 報告未再出現 global_events〕 | Claude＋使用者（先登入 Cloudflare） | GNEWS-3 |
 | 2026-12-03（原「下次發版後」；v2.46.0 已於 11-25 發布，目視未記錄） | Day 2、11、19–23 文章（#1222）上正式站後：開 7 篇文章頁與總覽頁目視；Day 23 國外三層發版後補正式站截圖（文中已寫「上線後補上」）；Day 11 聲景圖層上線後補正式站截圖與位置 | Claude | — |
@@ -67,7 +68,7 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 - 全台 H3 領土格：v2.47.0 首版到 v2.50.0 的 10 大類＋6 軸雷達；下一步 TERR-1 第二批類別。
 - 2026 選舉：投票日 11-28 已過；活動地圖最終版轉站主私人檔（OWD-4，#1277 待發版）；開票結果隨 v2.50.0 上線，12-04 後中選會公告再複驗。
 - 高公局補接：六個靜態圖層與加油站國道欄位隨 v2.47.0 上線（正式站目視 FWY-4（見 VIS-PACK-1） 未做）；車速回放前端 FWY-1、排程 FWY-2 未做。
-- 國際新聞：7 天完整載入與月檔隨 v2.46.0 上線；每月回看掛法 GNEWS-6 等站主。
+- 國際新聞：7 天完整載入與月檔隨 v2.46.0 上線；站主 11-30 拍板每月回看掛在時間範圍選單（GNEWS-6 甲，待做）；關聯改用語意版、故事合成圈圈（GNEWS-10，進行中）。
 - 收集器：台電與水利署來源 11-27 起失敗（COL-PWR-WRA-1）；微型感測器觀測時間停在 09-01（COL-MICRO-1）。
 
 ## 進行中與待拍板
@@ -76,7 +77,6 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 
 | 專案 | 狀態 | Tier | 做到哪 | 下一步 | 正本 | 最後進展 |
 |---|---|---|---|---|---|---|
-| 待決：國際新聞每月回看掛在哪 | 🔵 | 北極星:好用 | **要決定什麼**：2026-09、10、11 月檔已在公開空間，介面要把「每月回看」掛在哪。**不決定會怎樣**：月檔每天白產、使用者看不到，7 天以外的歷史只能逐頁查資料庫 | 甲 時間範圍選單加「每月回看」（推薦：只加不減，不動現有操作）／乙 取代 7 天模式（動到既有用法）／丙 另開一層（多一個圖層與圖例）。**可以回**：「GNEWS-6 甲」 | BACKLOG GNEWS-6 | 2026-11-24 |
 | 待決：D1 站上 AI 的技術路線 | 🔵 | 北極星:AI | **要決定什麼**：站主 11-23 定了範圍（3–4 個參數化工具、自備金鑰、先只開站主），但沒寫明走哪條技術路線、服務放哪台。**不決定會怎樣**：SAI-1 無法開工，做了也不能上正式站 | 甲（D1-a，推薦）確認走伺服器查詢服務，先在本機量記憶體與磁碟再選主機（只動本機與文件，worker 寫新 ADR 草稿）／乙 直接放 pulse-host（不多花錢，但跟收集器、Valhalla 搶 4GB 記憶體）／丙 另開一台（較穩，每月多主機費，價錢未查證）／丁 改走 MCP App 或瀏覽器 DuckDB-WASM（工作量較大）。**可以回**：「D1-a」。細節 `~/Downloads/pulse-30h-plan/ai-vision-features.md` §4 | BACKLOG SAI-1；[`features/site-ai-warehouse/DESIGN.md`](./features/site-ai-warehouse/DESIGN.md) | 2026-11-24 |
 | 地址搜尋：站主版門牌上傳 | 🔵 | 北極星:好用 | 第一階段 #1149（v2.43.0）、門牌公開版 #1161（develop，366 分片已在 S3）；上傳腳本 `--only`／`--dry-run` 已合 develop（#1298） | 上傳工具透傳 `--only` → dry-run 清單給站主看 → 上傳 → 站主登入主機重建 coral-private | BACKLOG GUI-3；`../.gis-agent-system/projects/2026-11-20-pulse-gap-fixes/address-stage2-DESIGN.md` | 2026-11-30 |
 | 發版 | 🔵 | 北極星:好用 | 正式站 v2.50.0（2026-11-29；2026-11-30 `pulse-facts prod` 確認）；develop 領先 master 只有 #1277（選舉活動改讀私人檔，`dbd93e8c`）與文件 PR | 站主拍板發版時機；發版後緊接 OWD-4 收尾（見「有期限的事」mini #1277 列） | BACKLOG REL-NEXT | 2026-11-30 |
@@ -91,7 +91,7 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 | 2026 地方選舉活動地圖（electionEvents2026） | 🟡 | 北極星:好用 | 站主限定圖層隨 v2.21.0 上線；投票日 11-28 已過：活動補到開票之夜共 1,748 場（analytics #482、#485），最終版 1,542 點已上私人 bucket；網站改讀私人檔 mini #1277 已合 develop（11-29，未發版）；開票結果另隨 v2.50.0（#1273）上線 | OWD-4 收尾：發版後重建 coral-private、站主目視、再撤 RPC、補 S3 正本；12-04 後開票結果複驗；Day 12 文章待站主決定 | `../taipei-gis-analytics/docs/topic-research/election_events_2026/`；BACKLOG OWD-4 | 2026-11-29 |
 | Live wall 影片失效自動切換 | 🔵 | 北極星:好用 | YouTube「無法播放」格子會卡住 | 先審 onError 切換設計 | — | 2026-10-16 |
 | Google OAuth 品牌驗證 | 🔵 | 底線:資安 | 10-23～24 以「發現的問題有誤」送人工審查 | 等 Google 回覆；被退再考慮 Supabase 自訂網域（付費） | 個人記憶 ctx-handoff（OAuth 段） | 2026-10-24 |
-| 國際新聞（全球情勢圖層） | 🟡 | 北極星:好用 | mini #1186 已合 develop（merge `ea47edc3`）：全球情勢圖層新增「可能同一件事」虛線、點選高亮、圖例顯示資料落後時數、關聯線預設開，已隨 v2.45.0 發布；站主 2026-11-23 決定重點是地圖事件點＋把可能相關的連起來，**不做每日簡報**。2026-11-24：AI 初判停擺根因是供應商內容審查拒絕單筆候選（非餘額或金鑰），collectors #228／#229／#230 已合並部署；人物／組織欄位（gis-platform mig 565 已套、mini #1216 AI 未判讀狀態）完成。**11-24 下午～晚**：7 天完整載入 #1224、月檔產檔 #1225／#1238、網站同步排除月檔 #1242 已隨 v2.46.0 發布；gis-platform #258（567）、#259（568）已合並並依紀錄套正式庫；collectors #232 已合並部署，月檔排程每天 04:30，2026-09／10／11 月檔已在公開空間 | 補驗 #230 部署後資料庫筆數與游標（GNEWS-3，卡在 pulse-host Cloudflare 登入過期）；GNEWS-2（見 EXT-WATCH）（566）合併已確認、套用與旗標未查證；D2–D7 待決見 GNEWS-1；7 天完整載入目視 GNEWS-4（見 VIS-PACK-1）；新視窗 RPC 冷快取與全表掃描 GNEWS-5；每月回看掛法 GNEWS-6（待拍板）；連線計算與圖例雜訊口徑 GNEWS-8；S3 月檔到期站主 11-30 決定永久保存（已關閉） | BACKLOG GNEWS-1／EXT-WATCH／GNEWS-3／VIS-PACK-1／GNEWS-5／GNEWS-6／GNEWS-8 | 2026-11-24 |
+| 國際新聞（全球情勢圖層） | 🟡 | 北極星:好用 | mini #1186 已合 develop（merge `ea47edc3`）：全球情勢圖層新增「可能同一件事」虛線、點選高亮、圖例顯示資料落後時數、關聯線預設開，已隨 v2.45.0 發布；站主 2026-11-23 決定重點是地圖事件點＋把可能相關的連起來，**不做每日簡報**。2026-11-24：AI 初判停擺根因是供應商內容審查拒絕單筆候選（非餘額或金鑰），collectors #228／#229／#230 已合並部署；人物／組織欄位（gis-platform mig 565 已套、mini #1216 AI 未判讀狀態）完成。**11-24 下午～晚**：7 天完整載入 #1224、月檔產檔 #1225／#1238、網站同步排除月檔 #1242 已隨 v2.46.0 發布；gis-platform #258（567）、#259（568）已合並並依紀錄套正式庫；collectors #232 已合並部署，月檔排程每天 04:30，2026-09／10／11 月檔已在公開空間 | 語意版關聯＋故事圈圈 GNEWS-10（進行中）；補驗 #230 部署後資料庫筆數與游標（GNEWS-3，卡在 pulse-host Cloudflare 登入過期）；GNEWS-2（見 EXT-WATCH）（566）合併已確認、套用與旗標未查證；7 天完整載入目視 GNEWS-4（見 VIS-PACK-1）；新視窗 RPC 冷快取與全表掃描 GNEWS-5；每月回看接到時間範圍選單 GNEWS-6（11-30 拍板甲）；連線計算與圖例雜訊口徑 GNEWS-8；S3 月檔到期站主 11-30 決定永久保存（已關閉） | BACKLOG EXT-WATCH／GNEWS-3／VIS-PACK-1／GNEWS-5／GNEWS-6／GNEWS-8 | 2026-11-30 |
 | 主站 CSP 改 enforcing | 🔵 | 底線:資安 | 主站仍 Report-Only（11-08 實測，server=cloudflare），/privacy 已 enforcing | BC-4b（見 EXT-WATCH）：搬 Cloudflare 後實作位置改在 Worker／`_headers`；allowlist 補 gsi.go.jp、jma.go.jp、gis.sinica.edu.tw、NRCan 等，收集違規後再切 | BACKLOG EXT-WATCH | 2026-11-08 |
 
 ### AI 與分析
