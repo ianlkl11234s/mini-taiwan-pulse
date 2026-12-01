@@ -227,5 +227,9 @@
   "enum.statGroup.每千人公司家數": "Registered companies per 1,000 residents",
   "enum.statGroup.地方特色產業": "Local specialty industry",
   "enum.statGroup.房屋買賣單價中位數": "Median home sale price per m²",
-  "enum.statGroup.房屋買賣成交筆數": "Home sale transactions"
+  "enum.statGroup.房屋買賣成交筆數": "Home sale transactions",
+  "enum.statGroup.公園綠地廣場": "Parks, green space and plazas",
+  "enum.statGroup.國土利用一級用地": "Land use by primary class",
+  "enum.statGroup.健保第五、六類身心障礙者": "NHI Category 5 and 6 people with disabilities",
+  "enum.statGroup.行動通信基地臺執照數": "Mobile base station licences"
 }

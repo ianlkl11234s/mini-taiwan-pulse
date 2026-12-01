@@ -104,5 +104,8 @@
   "enum.statLocationBasis.公司登記營業地址 geocode 後所在的村里（不是營運地點）": "登録営業所住所のジオコード後の所在村里（実際の営業地ではない）",
   "enum.statLocationBasis.公司登記營業地址 geocode 後所在的鄉鎮市區（不是營運地點）": "登録営業所住所のジオコード後の所在郷鎮市区（実際の営業地ではない）",
   "enum.statLocationBasis.房屋座落地址 geocode 後所在的村里": "物件所在地住所のジオコード後の所在村里",
-  "enum.statLocationBasis.房屋座落地址 geocode 後所在的鄉鎮市區": "物件所在地住所のジオコード後の所在郷鎮市区"
+  "enum.statLocationBasis.房屋座落地址 geocode 後所在的鄉鎮市區": "物件所在地住所のジオコード後の所在郷鎮市区",
+  "enum.statLocationBasis.土地所在鄉鎮市區（國土利用現況調查，111–112 年）": "土地の所在する郷鎮市区（土地利用現況調査、2022～2023年）",
+  "enum.statLocationBasis.被保險人身心障礙者所屬鄉鎮市區（健保署統計；來源未說明依戶籍或投保地）": "障害のある被保険者の所属する郷鎮市区（健保署統計。戸籍地か加入地かは出典に明記なし）",
+  "enum.statLocationBasis.基地臺執照所載鄉鎮市區": "基地局免許に記載された郷鎮市区"
 }

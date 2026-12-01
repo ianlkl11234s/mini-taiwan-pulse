@@ -449,5 +449,10 @@
   "theme.發電": "Power Generation",
   "theme.自行車": "Cycling",
   "theme.航道": "Waterways",
-  "theme.轄區": "Jurisdictions"
+  "theme.轄區": "Jurisdictions",
+  "theme.國土利用現況": "Land use survey",
+  "theme.國土利用統計 Land Use Statistics": "Land use statistics",
+  "theme.身心障礙（健保第五、六類）": "Disability (NHI Categories 5 and 6)",
+  "theme.行動通信基地臺": "Mobile base stations",
+  "theme.通訊基礎設施統計 Telecom Infrastructure Statistics": "Telecom infrastructure statistics"
 }
