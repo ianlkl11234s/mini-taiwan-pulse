@@ -40,7 +40,7 @@ import { resolveOfflineLocation } from "./addressLookup";
 import { describeDataset, ensureDataset, ensureStatisticsResearchDatasets, searchDatasets } from "./researchDatasets";
 import { describeDatasetLayerStatistics, summarizeDatasetLayer } from "./datasetLayerStatistics";
 import { RESULT_COLLECTION_LIMITS, ResearchAnalysisSession, presentationMetrics, type AnalysisQueryOperation } from "./researchAnalysisSession";
-import { boundsOfPositions, buildFramingCheck } from "./framingCheck";
+import { boundsOfPositions, buildFramingCheck, type FramingRank } from "./framingCheck";
 import type { QueryRecordsInput } from "./queryExecutor";
 import { isStyleReady, waitForLayoutFrame, waitForMapStyle, waitForSceneRender, waitForValue } from "./sceneReadiness";
 import { analysisFeatureTarget, analysisResultHoverLayerIds, analysisResultInteractiveLayerIds, analysisResultSlotIndex, analysisResultStackKind, analysisSelectionOf, clearAnalysisHover, describeAnalysisResults, setAnalysisHover, setAnalysisResultPeriod, setAnalysisSelection, type AnalysisSelection, FEATURE_ID_PROPERTY, installAnalysisResults, readAnalysisResultPresentation, removeAnalysisResults, setAnalysisOpacity, warehouseDatasetsSourceLabel, type AnalysisResultOpacity, type AnalysisResultPresentation } from "./analysisResultOverlay";
@@ -67,6 +67,8 @@ import { summarizeVisibleLayers, SUMMARY_LOADED_WAIT_MS as SUMMARY_WAIT_CAP, sum
 import { restoreWarehouseResults } from "./warehouseResultRestore";
 import { parseAnalysisCardDraft, type AnalysisCardDraft } from "./analysisCardDraft";
 import { loadAllPacks } from "../countries/packs";
+
+const FRAMING_SAMPLE = 1500;
 
 /** 事件發生當下取目前語系翻譯（非 React 回呼用）。只用在畫面狀態文字；送給 Agent 的內容不經過這裡。 */
 const tr: LocaleSnapshot["t"] = (key, vars) => localeStore.getSnapshot().t(key, vars);
@@ -248,13 +250,37 @@ export function MainMapConnection(props: Props) {
       // Loop instead of push(...spread): a result near the 400k-vertex cap overflows the call stack (review F024).
       try { for (const position of presentationMetrics(result.rows, result.geometry.type as Parameters<typeof presentationMetrics>[1]).positions as [number, number][]) positions.push(position); } catch { /* unsupported geometry: skip */ }
     }
+    const context = resolveViewportContext(map);
     return buildFramingCheck({
       project: lngLat => map.project(lngLat),
-      safe: resolveViewportContext(map).safe,
+      safe: context.safe,
       bounds: presentedIds.size ? boundsOfPositions(positions) : null,
       outlineOnlyResultIds: analysisOutlineOnlyRef.current,
       legendCount: getAnalysisLegendSnapshot().entries.length,
+      ...(presentedIds.size ? { rank: readFramingRank(map, context, presentedIds, positions) } : {}),
     });
+  };
+  /** Labelled top N of the first proportional result (rows carry `_label_rank`) plus the labels Mapbox really drew. */
+  const readFramingRank = (map: MapboxMap, context: ReturnType<typeof resolveViewportContext>, presentedIds: ReadonlySet<string>, positions: readonly [number, number][]): FramingRank => {
+    const base = { overlays: context.overlays, viewport: context.viewport };
+    const sampled: [number, number][] = positions.length > FRAMING_SAMPLE ? positions.filter((_, index) => index % Math.ceil(positions.length / FRAMING_SAMPLE) === 0) : [...positions];
+    const styled = presentedAnalysisRef.current.find(result => result.resultStyle?.kind === "proportional");
+    const style = styled?.resultStyle;
+    const source = styled ? availableResultRowsRef.current.find(result => result.resultId === styled.resultId && presentedIds.has(result.resultId)) : undefined;
+    if (!style || style.kind !== "proportional" || !source || !(style.labelTopN > 0)) return { topN: 0, ranked: [], placedRanks: [], allPositions: sampled, ...base };
+    const ranked: { rank: number; lngLat: [number, number] }[] = [];
+    for (const row of source.rows) {
+      const rank = row[style.labelRankProperty];
+      const coordinates = (row.geometry as { type?: string; coordinates?: unknown } | undefined)?.coordinates;
+      if (typeof rank === "number" && rank <= style.labelTopN && Array.isArray(coordinates) && typeof coordinates[0] === "number" && typeof coordinates[1] === "number") ranked.push({ rank, lngLat: [coordinates[0], coordinates[1]] });
+    }
+    const labelLayers = (map.getStyle()?.layers ?? []).map(layer => layer.id).filter(id => id.startsWith("research-analysis-result-proportional-label-"));
+    const placedRanks = new Set<number>();
+    if (labelLayers.length) for (const feature of map.queryRenderedFeatures({ layers: labelLayers })) {
+      const rank = feature.properties?.[style.labelRankProperty];
+      if (typeof rank === "number") placedRanks.add(rank);
+    }
+    return { topN: style.labelTopN, ranked, placedRanks, allPositions: sampled, ...base };
   };
   const planAnalysisResults = useCallback((previousResults: ResultCollection | null, results: ResultCollection | null | undefined, presentable: readonly PresentableResult[]): ResultCollection | null => {
     analysisActivationsRef.current = nextAnalysisActivations(previousResults, results, analysisActivationsRef.current);
