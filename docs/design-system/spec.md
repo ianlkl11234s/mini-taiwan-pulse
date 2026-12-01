@@ -1,4 +1,4 @@
-最後更新：2026-11-24（§5.41 國家選單新增釘選 chip 列與各國記住鏡頭）；2026-11-23（§5.44 量測條改浮在品牌列下方；右上浮動元件依品牌列換行高度 `--top-bar-shift` 往下讓）；2026-11-03（新增 §5.43 地圖導航控制 N-1；§5.17 T2 例外）；2026-10-31（§5.42.1 視野提示卡新增「圖層看不到」段）；2026-10-28（新增 §5.41 國家選單、§5.42 視野提示卡；rail 改為四個入口，日本併入圖層入口）
+最後更新：2026-12-01（§5.41 國家選單新增搜尋、依洲分組、圖層數與限高可捲）；2026-11-24（§5.41 國家選單新增釘選 chip 列與各國記住鏡頭）；2026-11-23（§5.44 量測條改浮在品牌列下方；右上浮動元件依品牌列換行高度 `--top-bar-shift` 往下讓）；2026-11-03（新增 §5.43 地圖導航控制 N-1；§5.17 T2 例外）；2026-10-31（§5.42.1 視野提示卡新增「圖層看不到」段）；2026-10-28（新增 §5.41 國家選單、§5.42 視野提示卡；rail 改為四個入口，日本併入圖層入口）
 
 # Mini Taiwan Pulse — Design System
 
@@ -1011,6 +1011,7 @@
 - **觸發列**：外觀同「全部關閉」按鈕（`ALLOFF_BG` 底、`1px ALLOFF_BORDER`、`RADIUS.lg`、padding `5px 8px`）；內容＝國碼 chip → 國名（12px 600 `TEXT_STRONG`、單行省略）→ `ChevronDown` 12px `DIM`。`aria-haspopup="menu"`，`aria-label`／`title`「切換國家（目前：{國名}）」。
 - **國碼 chip**：兩字國碼（不用國旗 emoji），沿用 §5.21 `chipOutline(color)`（10px `FONT_DATA` 600、padding `2px 5px`、圓角 3），不新增徽章公式；未選中用 `INACTIVE_TEXT`，選單中選中項用 `TEXT_STRONG`。
 - **彈出層**：沿用 §5.19 popover（top `100% + 6px`、左右對齊整列（含「全部關閉」）、底**不透明**（暗 `SURFACE.app`／淡 `LIGHT.surfaceSolid`；彈出層疊在半透明面板上，半透明底會讓下方按鈕與搜尋框的字透出）、`1px PANEL_BORDER`、`RADIUS.xl`、`ELEVATION.lg`、padding 4、`Z_INDEX.popover`）；選項 `role="menuitemradio"`，chip＋國名，選中 `ROW_ACTIVE` 底＋600 字、hover `ROW_HOVER`；點外部或 Esc 關閉。
+- **搜尋、分洲、圖層數、限高（2026-12-01）**：彈出層由上而下＝搜尋框（固定在頂部、不跟著捲；外觀沿用圖層面板搜尋框：`SEARCH_BG` 底、`RADIUS.lg`、padding `6px 8px`、`Search` 13px `DIM`、輸入 `FONT_SIZE.md`；開選單自動 focus、placeholder「搜尋國家」，每次開啟清空）＋可捲清單。彈出層 `maxHeight = min(520px, 視窗底部以上的可用高度)`（下限 160），清單 `overflow-y: auto`。**搜尋**比對目前語系國名、英文名、當地名、兩字國碼，不分大小寫；搜尋中不分組、直接列結果（原順序）；無結果顯示一行「找不到符合的國家」（`DIM`）。**分組**（沒搜尋時）：組順序 `asia_pacific → europe → americas → africa → middle_east`，空組不畫，組內維持 `COUNTRIES` 原順序；組頭一列小字（`FONT_SIZE.sm` 600 `DIM`，左組名、右「N 國」`FONT_DATA`，`aria-hidden`，組容器 `role="group"` 帶組名 `aria-label`）。`region` 欄位來自正本 `countries.json`（必填），產生檔一併帶出 `name`（中英當地名，只供搜尋）。**圖層數**：每國列最右（圖釘左邊）一個數字（`FONT_DATA`、`FONT_SIZE.sm`、`DIM`，`title`「N 個圖層」）；口徑＝該國圖層入口主題樹的圖層 key 去重，不含統計、世界、模擬，非站主不計站主限定（`GATED_LAYERS`）圖層；只讀靜態主題樹，不載入國家包（`countryMenuModel.countVisibleLayers`）。**鍵盤**：焦點留在搜尋框，↑↓ 在可見項目間循環（以 `aria-activedescendant` 指向目前項，`ROW_HOVER` 底，自動捲入視野），Enter 選取、Esc 關閉；搜尋有結果時預設第一筆為目前項。搜尋框是 `role="searchbox"`（放在 `role="menu"` 清單**外面**，避免 menu 內含文字輸入）；清單維持 `menu`／`menuitemradio`／`menuitemcheckbox`，項目 `tabIndex=-1`（走訪靠搜尋框，不增加 Tab 停靠點）。純邏輯 `sidebar/countryMenuModel.ts`。
 - **鏡頭**：只有在選單選國家（或統計未涵蓋時按「切回台灣」）才 flyTo 該國預設鏡頭（點釘選 chip 例外，飛記住的鏡頭）（台灣＝全台總覽，同 `cameraPresets` 的 overview；開站預設鏡頭仍是台北）；網址 `c=`、Agent 開他國圖層、搜尋提示切國家都**不飛**。
 - **網址**：非台灣時帶 `c=<小寫國碼>`；開站初始國家＝`c=` → 網址相機中心所屬國 →（網址沒有相機時）第一個國家圖層所屬國 → 台灣，不存 localStorage。
 - **釘選 chip 列（G1-a，2026-11-24）**：觸發列**上方**一排釘選 chip（沒有釘選時整列不出現）；最多 3 國，依釘選順序（gap 4）；目前國家那顆＝`CountryChip`＋國名（`FONT_SIZE.base`、單行省略、吃剩餘寬度），其餘只顯示 `CountryChip`（國名放 `title`／`aria-label`，避免窄面板把「United Kingdom」截成「Unite…」），padding `4px 6px`、`1px ALLOFF_BORDER`、`RADIUS.lg`；目前國家 `ROW_ACTIVE` 底＋`TEXT_STRONG` 邊與 600 字，`aria-pressed`。列 `role="group"`。手機分頁下同一個元件、同位置。點 chip＝`countryStore.set` ＋ 飛到**該國上次的鏡頭**（沒記錄才用國家預設鏡頭）。站主限定國家對非站主不列（釘過也不列）。
@@ -1019,7 +1020,7 @@
 - **其他釘選國家已開的圖層（G1-b，2026-11-24）**：圖層入口面板**底部**（主題樹捲動區之外、`flexShrink: 0`）一個摺疊區，只列「釘選、不是目前國家、目前開著」的圖層；沒有時整區不畫，搜尋中不畫，站主限定國家對非站主不列，WORLD／SIM 不列。外觀＝`BANNER_BG` 底、上緣 1px `BORDER`；標題列 chevron＋標題 `FONT_SIZE.md` 600＋圖層總數（`FONT_DATA` `FONT_SIZE.sm` `DIM`）；置底（`position: sticky; bottom: 0`，手機整頁捲動時也貼在面板底），底有 `blur(8px)`；展開內容最高 `min(200px, 22vh)` 內捲。依釘選順序分組：組頭＝`CountryChip`＋國名（`FONT_SIZE.base` 600，點了切國家並飛記住的鏡頭，同釘選 chip）＋右側「全部關閉」小按鈕（`1px ALLOFF_BORDER`、`RADIUS.lg`、`FONT_SIZE.sm`）；列＝共用 `LayerRow`（不可展開，點整列或開關都是關掉該層）。展開狀態存 localStorage `pulse.pinnedOpenExpanded.v1`，預設收合。面板「全部關閉」語意不變（只關目前國家）。實作：`sidebar/PinnedOpenLayers.tsx`、分組邏輯 `sidebar/pinnedOpenGroups.ts`。
 - **未涵蓋**：統計只有台灣。他國時統計入口不畫主題樹，改顯示「{國名}目前沒有統計資料」（12px `DIM`）＋「切回台灣」按鈕（外觀同「全部關閉」）；國家選單、全部關閉、單一／可重疊仍保留。
 - **禁止**：自動依視野切國家（只提示，見 §5.42）；在 rail 為單一國家另開入口。
-- **實作**：`src/components/sidebar/CountryMenu.tsx`、`sidebar/layerPanels.ts` `resolveLayerPanel`、`state/countryStore.ts`（`pinnedCountries`、`countryCameraMemory`）。
+- **實作**：`src/components/sidebar/CountryMenu.tsx`、`sidebar/countryMenuModel.ts`、`sidebar/layerPanels.ts` `resolveLayerPanel`、`state/countryStore.ts`（`pinnedCountries`、`countryCameraMemory`）。
 
 ### 5.42 視野提示卡（2026-10-28 國家主體化）
 
