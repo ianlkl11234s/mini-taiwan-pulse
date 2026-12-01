@@ -434,5 +434,12 @@
   "theme.公司登記與產業": "Company registrations and industry",
   "theme.實價登錄（買賣）": "Actual-price registration (sales)",
   "theme.不動產交易統計 Real Estate Transactions": "Real Estate Transactions",
-  "theme.財稅與消費統計 Fiscal & Consumption Statistics": "Fiscal & Consumption Statistics"
+  "theme.財稅與消費統計 Fiscal & Consumption Statistics": "Fiscal & Consumption Statistics",
+  "theme.公路": "Roads",
+  "theme.加油站": "Gas Stations",
+  "theme.機場與港口": "Airports & Ports",
+  "theme.鐵路": "Railways",
+  "theme.電廠": "Power Plants",
+  "theme.電網": "Power Grid",
+  "theme.水文測站": "Hydrological Stations"
 }

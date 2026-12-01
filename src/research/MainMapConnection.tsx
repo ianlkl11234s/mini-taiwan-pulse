@@ -20,10 +20,10 @@ import type { MapBridge } from "../chat/types";
 import { layerVisibilityStore } from "../state/layerVisibilityStore";
 import { layerParamsStore } from "../state/layerParamsStore";
 import { countryStore } from "../state/countryStore";
-import { compareStore, isCountriesCompare, shownOnLeft, shownOnRight } from "../state/compareStore";
+import { compareStore, isCompareSupported, isCountriesCompare, shownOnLeft, shownOnRight } from "../state/compareStore";
 import { compareRightMap } from "../map/compareRightMap";
 import type { CountryCode } from "../constants/countries";
-import { compareContext, planRightScene, type RightMapReading, type RightScene } from "./compareBridge";
+import { compareContext, planRightScene, sliderSides, type RightMapReading, type RightScene } from "./compareBridge";
 import { ResearchConnection } from "./ResearchConnection";
 import { StudyController } from "./StudyController";
 import { visibleResultIds, type BridgeConnectionContext, type ResultCollection, type Scene, type StudyState, type BrowserQuery } from "./bridgeClient";
@@ -32,7 +32,10 @@ import { QueryResponder, type QueryHandler } from "./QueryResponder";
 import { loadingRegistry } from "../lib/loadingRegistry";
 import { describeLayers } from "./layerExploration";
 import { describeLayer, discoverLayers, findPlaces } from "./discovery";
-import { applyLayerControl, describeLayerControls, validateLayerControl } from "./layerControls";
+import { applyLayerControl, describeLayerControls, SMALL_MULTIPLES_CONTROL, validateLayerControl } from "./layerControls";
+import { statisticsSmallMultiplesStore } from "../state/statisticsSmallMultiplesStore";
+import { statisticsDisplayModeStore } from "../state/statisticsDisplayModeStore";
+import { isStatisticsChoropleth } from "../data/statisticsLayerRegistry";
 import { resolveOfflineLocation } from "./addressLookup";
 import { describeDataset, ensureDataset, ensureStatisticsResearchDatasets, searchDatasets } from "./researchDatasets";
 import { describeDatasetLayerStatistics, summarizeDatasetLayer } from "./datasetLayerStatistics";
@@ -459,8 +462,14 @@ export function MainMapConnection(props: Props) {
     // A layerControl inherited from the stored scene that no longer validates (e.g. it was the
     // failing part of an earlier command) is skipped instead of failing every later command.
     if (!patch?.layerControl && scene.layerControl && JSON.stringify(scene.layerControl) !== JSON.stringify(previous.current?.layerControl ?? null)) {
-      try { validateLayerControl(scene.layerControl, locked); } catch { scene = { ...scene, layerControl: previous.current?.layerControl }; }
+      // B2: the small-multiples window is only opened by a command that carries it, never replayed from the stored scene on reload.
+      if (scene.layerControl.controlId === SMALL_MULTIPLES_CONTROL) scene = { ...scene, layerControl: previous.current?.layerControl };
+      else try { validateLayerControl(scene.layerControl, locked); } catch { scene = { ...scene, layerControl: previous.current?.layerControl }; }
     }
+    // A command re-sending the same small-multiples control (e.g. reopening after the user closed it) still applies;
+    // every other control keeps the old rule (apply only when it differs from the previous scene).
+    const controlChanged = !!scene.layerControl && ((patch?.layerControl?.controlId === SMALL_MULTIPLES_CONTROL) || JSON.stringify(scene.layerControl) !== JSON.stringify(previous.current?.layerControl ?? null));
+    const compareChange = patch?.compare;
     let movement: Promise<boolean> = Promise.resolve(true);
     let rightMap: MapboxMap | null = null;
     let rightMovement: Promise<boolean> = Promise.resolve(true);
@@ -474,15 +483,23 @@ export function MainMapConnection(props: Props) {
         await collapseSidePanelForAgent(waitForLayoutFrame);
         if (run !== generation.current) return "error";
       }
-      if (scene.layerControl && JSON.stringify(scene.layerControl) !== JSON.stringify(previous.current?.layerControl ?? null)) validateLayerControl(scene.layerControl, locked);
+      if (controlChanged) validateLayerControl(scene.layerControl!, locked);
+      // B1: check the slider's side layers before anything changes (only historical maps and statistics layers have sides).
+      if (compareChange?.mode === "slider" && [...(compareChange.left ?? []), ...(compareChange.right ?? [])].some(key => !(key in labels) || locked.has(key) || !isCompareSupported(key))) throw new Error("COMPARE_SIDE_UNSUPPORTED_LAYER");
+      if (compareChange?.mode === "countries" && !isCountriesCompare(compareStore.getSnapshot()) && !patch?.right?.country) throw new Error("COMPARE_NOT_ACTIVE");
+      // A slider with a statistics layer on each side needs two statistics layers on at once: the default
+      // "single" display mode would switch the first one off, so switch to "overlap" (same as the panel option).
+      // Count every statistics layer that will be on (already-open ones too), not only the ones given a side.
+      if (compareChange?.mode === "slider" && (compareChange.left?.length || compareChange.right?.length) && Object.entries({ ...layerVisibilityStore.getAll(), ...(scene.layers ?? {}) }).filter(([key, on]) => on === true && isStatisticsChoropleth(key)).length >= 2 && statisticsDisplayModeStore.getSnapshot().mode !== "overlap") {
+        statisticsDisplayModeStore.setMode("overlap", layerVisibilityStore.getAll());
+      }
       // Only an explicit `pulse_set_layers`-style command (this render's own patch carrying
       // `layers`) may pop the Layers rail open. Presenting analysis results (patch.results,
       // patch.framing/camera) or a resync/report replay (no patch at all) must never surface it.
       const newlyEnabled = explorationLayerKeys(scene.layers, previous.current?.layers, patch?.layers);
       applyMainMapLayers(scene.layers ?? {}, new Set(Object.keys(labels)), locked, bridge);
-      // After the AI has collapsed the flyout for this connection, it never pops it back open.
       if (newlyEnabled.length && !sidePanelCollapsedRef.current) requestLayerExploration(newlyEnabled);
-      if (scene.layerControl && JSON.stringify(scene.layerControl) !== JSON.stringify(previous.current?.layerControl ?? null)) await applyLayerControl(scene.layerControl, locked);
+      if (controlChanged) await applyLayerControl(scene.layerControl!, locked);
       if (scene.timeline && patch?.timeline) {
         if (!latest.current.timeline) throw new Error("TIMELINE_UNAVAILABLE");
         await latest.current.timeline.apply(scene.timeline);
@@ -547,6 +564,24 @@ export function MainMapConnection(props: Props) {
           if (run !== generation.current) return "error";
           rightMovement = moveResearchCamera(rightMap, "framing" in rightPlan.move ? resolveViewportCamera(rightMap, rightPlan.move.framing) : rightPlan.move.camera);
         }
+      }
+      // B1: comparison mode (only when this command's patch carries `compare`; see compareBridge.ts).
+      if (compareChange === null) {
+        if (compareStore.getSnapshot().enabled) compareStore.setEnabled(false);
+        installRightResults(null, null);
+        pinResults(scene.results, null);
+      } else if (compareChange?.mode === "slider") {
+        const wasCountries = isCountriesCompare(compareStore.getSnapshot());
+        compareStore.open("slider");
+        if (compareChange.split !== undefined) compareStore.setSplit(compareChange.split);
+        if (compareChange.left || compareChange.right) compareStore.setSides(sliderSides(compareChange));
+        if (wasCountries) { installRightResults(null, null); pinResults(scene.results, null); }
+        const after = compareStore.getSnapshot();
+        if (!after.enabled || after.mode !== "slider") throw new Error("COMPARE_READBACK_MISMATCH");
+      } else if (compareChange?.mode === "countries") {
+        if (!isCountriesCompare(compareStore.getSnapshot())) throw new Error("COMPARE_NOT_ACTIVE");
+        if (compareChange.scaleLocked !== undefined) compareStore.setScaleLocked(compareChange.scaleLocked);
+        if (compareChange.timeAlign) compareStore.setTimeAlign(compareChange.timeAlign);
       }
       if (cameraChanged && followingRef.current) {
         // Measure after panel selection and activity card have committed to layout.
@@ -685,7 +720,9 @@ export function MainMapConnection(props: Props) {
             // AG-1: rendered-viewport digest; counts drawn features only (SPEC-prod-connect §2.7).
             bounds: viewportBounds(liveMap as unknown as VisibleSummaryMap), visibleSummary,
             // G2-3：並排時右圖的鏡頭、範圍、摘要與結果；不在並排也回 mode，讓 MCP 知道這個網頁支援 side 指令
-            compare };
+            compare,
+            // B2: statistics small multiples (多年份並排); always present on pages that take compare/small-multiples commands.
+            smallMultiples: (() => { const key = statisticsSmallMultiplesStore.get(); return key ? { layerKey: key, layerLabel: labelFor(key), years: [...(statisticsSmallMultiplesStore.getYears() ?? [])] } : null; })() };
           break;
         }
         case "search_layers": result = discoverLayers(String(request.args.query ?? ""), Number(request.args.offset ?? 0), Number(request.args.limit ?? 20), discoveryContext); break;
