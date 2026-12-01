@@ -4461,7 +4461,7 @@ const STATIC_LAYER_MANIFEST = {
       note: "1,160 點（座標 100%）；1,090 筆帶核定床數/公私別/立案日期，另 70 筆只有骨幹基本欄",
     },
     dataClass: "A",
-    source: { kind: "geojson", sourceId: "welfare-elderly-homes", url: "./welfare/elderly_care_homes_national.geojson" },
+    source: { kind: "geojson", sourceId: "welfare-elderly-homes", url: "./welfare/elderly_care_homes_national_v2.geojson" },
     legend: "welfareNursingHomes",
     popup: "welfareElderlyHomes",
     params: { count: 4, kinds: ["multiSelect", "select", "slider", "slider"] },

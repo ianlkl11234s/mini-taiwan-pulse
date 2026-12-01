@@ -11158,7 +11158,7 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
   // 老人住宿機構：attr_type 公私別分色 ＋ 半徑隨核定床數（最大 602 → sqrt ≈ 24.5）。
   {
     id: "welfareElderlyHomes",
-    sourceUrl: "./welfare/elderly_care_homes_national.geojson",
+    sourceUrl: "./welfare/elderly_care_homes_national_v2.geojson",
     sourceId: "welfare-elderly-homes",
     rebuildOnParamChange: ["circle"],
     layers: [

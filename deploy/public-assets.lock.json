@@ -6535,11 +6535,11 @@
    "s3_key": "deploy-assets/welfare/disability_facilities_national.geojson"
   },
   {
-   "path": "public/welfare/elderly_care_homes_national.geojson",
+   "path": "public/welfare/elderly_care_homes_national_v2.geojson",
    "bytes": 850383,
    "sha256": "45c412fe86d9b145e8228c56eeaf38ba227657d2300078419da189b0fbac1b1e",
    "delivery": "r2",
-   "s3_key": "deploy-assets/welfare/elderly_care_homes_national.geojson"
+   "s3_key": "deploy-assets/welfare/elderly_care_homes_national_v2.geojson"
   },
   {
    "path": "public/welfare/ltc_institutions_national.geojson",

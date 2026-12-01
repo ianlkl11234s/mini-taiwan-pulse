@@ -311,7 +311,7 @@ public/welfare/childcare_centers_national.geojson
 public/welfare/county_welfare_points_v1.pmtiles
 public/welfare/cultural_health_stations.geojson
 public/welfare/disability_facilities_national.geojson
-public/welfare/elderly_care_homes_national.geojson
+public/welfare/elderly_care_homes_national_v2.geojson
 public/welfare/ltc_institutions_national.geojson
 public/welfare/mental_health_facilities_national.geojson
 public/welfare/nursing_homes_national.geojson
