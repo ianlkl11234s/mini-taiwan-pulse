@@ -86,6 +86,11 @@ describe("accident emphasis", () => {
     // 救護類不算事故（站主限定層才凸顯）
     expect(isAccidentEvent(event({ event_type: 8, description: "緊急救護處理中" }))).toBe(false);
     expect(isAccidentEvent(event({ event_type: 1, title: "緊急救護" }))).toBe(false);
+    for (const t of [1, 3, null]) {
+      expect(isAccidentEvent(event({ event_type: t, title: "緊急救護" }))).toBe(false);
+      expect(isAccidentEvent(event({ event_type: t, title: "動態控制壅塞_成功路(重陽路→文德路)" }))).toBe(false);
+      expect(isAccidentEvent(event({ event_type: t, title: "交通事故" }))).toBe(true);
+    }
     expect(isAccidentEvent(event({ event_type: null, title: "機車車禍" }))).toBe(true);
     expect(isAccidentEvent(event({ event_type: null }))).toBe(false);
     // 施工／災害／活動管制即使文字提到事故也不算
