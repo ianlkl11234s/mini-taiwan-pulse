@@ -9,7 +9,7 @@ import { describeLayerStatistics, searchLayerRecords, summarizeLayer, type Layer
 import { listLayerCapabilities } from "./layerCapabilities";
 import { framingFitsViewport, refineViewportCamera, resolveViewportCamera, resolveViewportContext } from "./viewportFit";
 import type { TimelineAdapter } from "./timelineControl";
-import { explorationLayerKeys, requestLayerExploration } from "./explorationNavigation";
+import { collapseSidePanelForAgent, explorationLayerKeys, requestLayerExploration } from "./explorationNavigation";
 import { createPortal } from "react-dom";
 import { ResearchActivity } from "./ResearchActivityCard";
 import { activityForOperation, appendActivity, type Activity } from "./researchActivity";
@@ -315,6 +315,8 @@ export function MainMapConnection(props: Props) {
   const applying = useRef(false);
   const previous = useRef<Scene | null>(null);
   const generation = useRef(0);
+  /** True once the AI has collapsed the left flyout during this connection (reset by connect). */
+  const sidePanelCollapsedRef = useRef(false);
   const capture = useCallback((): Scene => {
     // Result switches must preserve the rendered camera, including Agent fitBounds
     // movements that have not propagated into the application's bridge snapshot.
@@ -439,13 +441,21 @@ export function MainMapConnection(props: Props) {
     setActivity({ phase: "presenting", title: tr("research.msg.syncingTitle") });
     applying.current = true;
     try {
+      // First map-moving command of this connection: free the left flyout's width BEFORE any framing
+      // is measured (viewportFit counts that flyout as an occluder). Once per connection.
+      if (!sidePanelCollapsedRef.current && followingRef.current && (patch?.camera || patch?.framing || patch?.results || patch?.right?.results)) {
+        sidePanelCollapsedRef.current = true;
+        await collapseSidePanelForAgent(waitForLayoutFrame);
+        if (run !== generation.current) return "error";
+      }
       if (scene.layerControl && JSON.stringify(scene.layerControl) !== JSON.stringify(previous.current?.layerControl ?? null)) validateLayerControl(scene.layerControl, locked);
       // Only an explicit `pulse_set_layers`-style command (this render's own patch carrying
       // `layers`) may pop the Layers rail open. Presenting analysis results (patch.results,
       // patch.framing/camera) or a resync/report replay (no patch at all) must never surface it.
       const newlyEnabled = explorationLayerKeys(scene.layers, previous.current?.layers, patch?.layers);
       applyMainMapLayers(scene.layers ?? {}, new Set(Object.keys(labels)), locked, bridge);
-      if (newlyEnabled.length) requestLayerExploration(newlyEnabled);
+      // After the AI has collapsed the flyout for this connection, it never pops it back open.
+      if (newlyEnabled.length && !sidePanelCollapsedRef.current) requestLayerExploration(newlyEnabled);
       if (scene.layerControl && JSON.stringify(scene.layerControl) !== JSON.stringify(previous.current?.layerControl ?? null)) await applyLayerControl(scene.layerControl, locked);
       if (scene.timeline && patch?.timeline) {
         if (!latest.current.timeline) throw new Error("TIMELINE_UNAVAILABLE");
@@ -567,7 +577,7 @@ export function MainMapConnection(props: Props) {
   const connect = useCallback((context: BridgeConnectionContext | null) => {
     setEvidence([]);
     connectionRef.current = context; expiredWarehouseIds.current = new Set();
-    controller.current?.stop(); responder.current?.stop(); analysis.current?.clear(); clearAnalysisPresentation(false); analysis.current = context ? new ResearchAnalysisSession(() => latest.current.locked) : null; networkProvider.current = context ? new ValhallaNetworkProvider({ requester: (operation, args) => context.client.networkProvider(context.studyId, context.tabId, operation, args) }) : null; locationLookup.current?.abort("SESSION_REVOKED"); locationLookup.current = null; ++generation.current; ++connectionEpoch.current; previous.current = null; setActivity(null);
+    controller.current?.stop(); responder.current?.stop(); analysis.current?.clear(); clearAnalysisPresentation(false); analysis.current = context ? new ResearchAnalysisSession(() => latest.current.locked) : null; networkProvider.current = context ? new ValhallaNetworkProvider({ requester: (operation, args) => context.client.networkProvider(context.studyId, context.tabId, operation, args) }) : null; locationLookup.current?.abort("SESSION_REVOKED"); locationLookup.current = null; ++generation.current; ++connectionEpoch.current; previous.current = null; sidePanelCollapsedRef.current = false; setActivity(null);
     if (latest.current.map) cancelResearchMotion(latest.current.map);
     controller.current = context ? new StudyController(context, render, () => { setMessage(tr("research.msg.actionFailedMessage")); setActivity({ phase: "error", title: tr("research.msg.actionFailedTitle"), detail: tr("research.msg.actionFailedDetail") }); }) : null;
     responder.current = context ? new QueryResponder(context, async (request: BrowserQuery) => {
@@ -1055,7 +1065,7 @@ export function MainMapConnection(props: Props) {
   const panelOpen = props.embedded || open;
   const showToggle = props.showToggle ?? !props.embedded;
   return <div hidden={props.uiHidden} className={`main-map-agent${props.embedded ? " main-map-agent--embedded" : ""}${showToggle ? "" : " main-map-agent--persistent"}${props.isDarkTheme === false ? " main-map-agent--light" : ""}`}>
-    {props.map && createPortal(<div className={`research-activity-position${props.isDarkTheme === false ? " research-activity-position--light" : ""}`} style={activityCardVisible(activity, props.uiHidden) ? undefined : { display: "none" }}><ResearchActivity activity={activity} history={activityHistory.slice(1)} /></div>, props.map.getContainer())}
+    {props.map && createPortal(<div className={`research-activity-position${props.isDarkTheme === false ? " research-activity-position--light" : ""}`} style={activityCardVisible(activity, props.uiHidden) ? undefined : { display: "none" }}><ResearchActivity activity={activity} history={activityHistory.slice(1)} compactWhenIdle={!!resultCollection?.items.length || !!rightCollection?.items.length} /></div>, props.map.getContainer())}
     {showToggle && <button className="main-map-agent-toggle" onClick={() => setOpen(value => !value)} aria-expanded={open}>{t("research.panel.toggle")}</button>}
     <div className="main-map-agent-panel" data-viewport-occluder="research-agent" hidden={!panelOpen}>
       {!props.embedded && <PanelHeader className="main-map-agent-heading" eyebrow={t("research.panel.eyebrow")} title={t("research.panel.title")} onClose={() => setOpen(false)} borderColor="var(--agent-border)" mutedColor="var(--agent-muted)" textColor="var(--agent-text)" />}
