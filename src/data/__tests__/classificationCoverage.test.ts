@@ -183,7 +183,7 @@ const CASES: Case[] = [
   // ── 崩塌：大規模崩塌潛勢區／影響範圍 risk 分色（漏值會落成中性灰）；省道歷史災情走 PMTiles，
   //    category_group 的完整性改由 scripts/preprocess/build-landslide-public.py 遇未知 category_sub 即中止守住。──
   { file: "hazards/landslide_dod_areas.geojson", field: "risk", covered: [...DOD_RISK_VALUES], ssot: "src/data/landslideTypes.ts DOD_RISK_OPTIONS" },
-  { file: "hazards/landslide_dod_impact.geojson", field: "risk", covered: [...DOD_RISK_VALUES], ssot: "src/data/landslideTypes.ts DOD_RISK_OPTIONS" },
+  { file: "hazards/landslide_dod_impact_20261201.geojson", field: "risk", covered: [...DOD_RISK_VALUES], ssot: "src/data/landslideTypes.ts DOD_RISK_OPTIONS" },
   // ── atlas 批次 2026-10：分色欄完整性（部落族別、海龜物種的「其他」刻意落灰，不列）。PMTiles 層由前處理產出，不在此守。──
   { file: "indigenous_rural/indigenous_isolation_risk_areas.geojson", field: "cause_combo", covered: optionValues(ISOLATION_CAUSE_OPTIONS), ssot: "src/data/atlasLayerTypes.ts ISOLATION_CAUSE_OPTIONS" },
   { file: "marine/beach_water_quality.geojson", field: "latest_water_level_code", covered: optionValues(BEACH_LEVEL_OPTIONS), ssot: "src/data/atlasLayerTypes.ts BEACH_LEVEL_OPTIONS" },

@@ -4561,6 +4561,13 @@
    "s3_key": "deploy-assets/hazards/landslide_dod_impact.geojson"
   },
   {
+   "path": "public/hazards/landslide_dod_impact_20261201.geojson",
+   "bytes": 1714145,
+   "sha256": "ecb8c1ad381eb86c7dfb832d0a7bbba82962b214631f964a990c36f73ea5e2ca",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/hazards/landslide_dod_impact_20261201.geojson"
+  },
+  {
    "path": "public/hazards/landslide_event_catalog_093_114.pmtiles",
    "bytes": 39275952,
    "sha256": "8438781fcb4ba76235630d59e9a46c7c842b4675f4f4bb0fec1f4e3fe9649fd5",
@@ -6458,11 +6465,25 @@
    "s3_key": "deploy-assets/urban/urban_zoning_newtaipei_points.pmtiles"
   },
   {
+   "path": "public/urban/urban_zoning_taipei_20261201.pmtiles",
+   "bytes": 3398374,
+   "sha256": "89de177a97a14ea541534bb1f97c759460e9a96346149904c6599b83678a9207",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/urban/urban_zoning_taipei_20261201.pmtiles"
+  },
+  {
    "path": "public/urban/urban_zoning_taipei_points.pmtiles",
    "bytes": 1270817,
    "sha256": "552913705580a76649a6fc8df9e57784022390d3e8f336d296d17c5958f1cd25",
    "delivery": "r2",
    "s3_key": "deploy-assets/urban/urban_zoning_taipei_points.pmtiles"
+  },
+  {
+   "path": "public/urban/urban_zoning_taipei_points_20261201.pmtiles",
+   "bytes": 1265383,
+   "sha256": "b948248c22540af07230613026594fec3eec49d55d6bf47dd8d53f4f33064676",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/urban/urban_zoning_taipei_points_20261201.pmtiles"
   },
   {
    "path": "public/water_resources/lakes_ponds_osm_points.pmtiles",

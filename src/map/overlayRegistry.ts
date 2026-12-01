@@ -762,7 +762,7 @@ const HARM_REDUCTION_OVERLAYS: OverlayConfig[] = [
 const LANDSLIDE_OVERLAYS: OverlayConfig[] = [
   {
     id: "landslideDodImpact",
-    sourceUrl: "./hazards/landslide_dod_impact.geojson",
+    sourceUrl: "./hazards/landslide_dod_impact_20261201.geojson",
     sourceId: "landslide-dod-impact",
     attribution: "農業部農村發展及水土保持署 大規模崩塌影響範圍（111–115 年版）· 政府資料開放授權條款第1版",
     rebuildOnParamChange: ["fill", "outline"],
@@ -5986,7 +5986,7 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
   // 連動 ×0.6；line-width z10 0.3px → z15 1px 內插（zoom 只在最外層 interpolate）。
   {
     id: "urbanZoningTaipei",
-    sourceUrl: "./urban/urban_zoning_taipei.pmtiles",
+    sourceUrl: "./urban/urban_zoning_taipei_20261201.pmtiles",
     sourceId: "urban-zoning-taipei",
     pmtiles: { sourceLayer: "urban_zoning_taipei", minzoom: 6, maxzoom: 15 },
     rebuildOnParamChange: ["fill", "line"],

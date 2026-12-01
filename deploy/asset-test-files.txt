@@ -182,7 +182,7 @@ public/hazards/land_subsidence_stations.geojson
 public/hazards/landslide_annual_swcb_2025_20261120.pmtiles
 public/hazards/landslide_annual_swcb_2025_20261120_points.pmtiles
 public/hazards/landslide_dod_areas.geojson
-public/hazards/landslide_dod_impact.geojson
+public/hazards/landslide_dod_impact_20261201.geojson
 public/hazards/landslide_event_catalog_093_114.pmtiles
 public/hazards/landslide_event_catalog_093_114_points.pmtiles
 public/hazards/major_occupational_accidents.geojson
@@ -302,7 +302,7 @@ public/urban/swc_special_zones_115.pmtiles
 public/urban/swc_special_zones_115_points.pmtiles
 public/urban/tree_pits_taipei_points.pmtiles
 public/urban/urban_zoning_newtaipei_points.pmtiles
-public/urban/urban_zoning_taipei_points.pmtiles
+public/urban/urban_zoning_taipei_points_20261201.pmtiles
 public/water_resources/lakes_ponds_osm_points.pmtiles
 public/welfare/child_services_national.geojson
 public/welfare/childcare_centers_national.geojson
