@@ -55,7 +55,7 @@ export function ensureGlobeLayers(map: MapboxMap, shapes: GlobeShapes, state: Gl
   const before = globeBeforeId(styleLayers(map), OWN_IDS);
   const common = { maxzoom: GLOBE_OVERVIEW_MAX_ZOOM } as const;
   FILL_IDS.forEach((id) => {
-    if (!map.getLayer(id)) map.addLayer({ id, type: "fill", source: GLOBE_SHAPES_SOURCE, ...common, filter: codesFilter([]) as never, paint: { "fill-opacity": 0, "fill-antialias": true } }, before);
+    if (!map.getLayer(id)) map.addLayer({ id, type: "fill", source: GLOBE_SHAPES_SOURCE, ...common, filter: codesFilter([]) as never, paint: { "fill-opacity": 0, "fill-antialias": false } }, before);
   });
   if (!map.getLayer(LINE_ID)) map.addLayer({ id: LINE_ID, type: "line", source: GLOBE_SHAPES_SOURCE, ...common, filter: codesFilter([]) as never, paint: { "line-opacity": 0, "line-width": OUTLINE_WIDTH } }, before);
   if (!map.getLayer(DOT_ID)) map.addLayer({ id: DOT_ID, type: "circle", source: GLOBE_DOTS_SOURCE, ...common, paint: { "circle-opacity": 0, "circle-stroke-opacity": 0, "circle-radius": DOT_RADIUS, "circle-stroke-width": 1, "circle-pitch-alignment": "map" } }, before);

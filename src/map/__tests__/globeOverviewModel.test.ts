@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { COUNTRIES, visibleCountries } from "../../constants/countries";
 import { countryLayerCounts } from "../../components/sidebar/countryLayerCounts";
 import {
-  GLOBE_OVERVIEW_MAX_ZOOM, GLOBE_TIER_FILL_OPACITY, GLOBE_TIER_MIN, globeBeforeId, globeCountries, globeLayersInOrder, globeOverviewVisible, globeTier, isSmallCountry,
+  GLOBE_OVERVIEW_MAX_ZOOM, isOnNearSide, GLOBE_TIER_FILL_OPACITY, GLOBE_TIER_MIN, globeBeforeId, globeCountries, globeLayersInOrder, globeOverviewVisible, globeTier, isSmallCountry,
 } from "../globeOverviewModel";
 
 describe("地球總覽門檻（spec §5.47）", () => {
@@ -29,6 +29,16 @@ describe("分級", () => {
 describe("小國判定", () => {
   it("關島、波多黎各是小國；其他國家（含台灣）不是", () => {
     expect(COUNTRIES.filter(isSmallCountry).map((c) => c.code).sort()).toEqual(["GU", "PR"]);
+  });
+});
+
+describe("標籤位置", () => {
+  it("中小國標籤放右側，大國放正中", () => {
+    const list = globeCountries(COUNTRIES, true, countryLayerCounts(COUNTRIES.map((c) => c.code), true));
+    const side = list.filter((c) => c.labelSide).map((c) => c.code).sort();
+    expect(side).toEqual(expect.arrayContaining(["TW", "GU", "PR", "NL", "EE", "IE", "KR"]));
+    expect(side).not.toContain("US");
+    expect(side).not.toContain("JP");
   });
 });
 
@@ -74,5 +84,15 @@ describe("圖層順序", () => {
     expect(globeBeforeId(layers, own)).toBe("data-a");
     expect(globeLayersInOrder(layers, ["globe-fill"], "data-a")).toBe(false);
     expect(globeLayersInOrder([layers[0]!, layers[2]!, layers[1]!], ["globe-fill"], "data-a")).toBe(true);
+  });
+});
+
+describe("地球背面", () => {
+  it("看美洲時台灣、日本在背面；看亞洲時台灣在正面", () => {
+    expect(isOnNearSide([-95, 38], [120.38, 23.61])).toBe(false);
+    expect(isOnNearSide([-95, 38], [137.5, 37.5])).toBe(false);
+    expect(isOnNearSide([100, 25], [120.38, 23.61])).toBe(true);
+    // 經度跨 ±180 也算對
+    expect(isOnNearSide([179, 10], [-179, 10])).toBe(true);
   });
 });

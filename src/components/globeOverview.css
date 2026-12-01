@@ -36,6 +36,10 @@
 .globe-ov-label.is-visible {
   opacity: 1;
 }
+/* 地球背面：不透出來（不走淡入淡出） */
+.globe-ov-label.is-far-side {
+  visibility: hidden;
+}
 
 /* 上方中央說明列：「N 國有資料」＋四級圖例；只說明，不可點 */
 .globe-ov-bar {

@@ -36,11 +36,16 @@ export function isSmallCountry(country: Pick<CountryDef, "bboxes">): boolean {
   return bboxesArea(country.bboxes) < GLOBE_SMALL_COUNTRY_MAX_AREA;
 }
 
+/** 國土範圍小於這個值（平方度）的國家，標籤放在錨點右側而不是正中，才不會把整個國家蓋掉（台灣 8.5、南韓 21、荷蘭／愛沙尼亞／愛爾蘭約 17–18）。 */
+export const GLOBE_SIDE_LABEL_MAX_AREA = 30;
+
 export interface GlobeCountry {
   code: CountryCode;
   count: number;
   tier: GlobeTier;
   small: boolean;
+  /** 標籤放錨點右側（中小國）或正中（大國） */
+  labelSide: boolean;
   /** 標籤與小國圓點的錨點（國家預設鏡頭中心） */
   center: [number, number];
 }
@@ -56,7 +61,7 @@ export function globeCountries(countries: readonly CountryDef[], isOwner: boolea
     const count = counts[country.code] ?? 0;
     const tier = globeTier(count);
     if (tier === null) continue;
-    out.push({ code: country.code, count, tier, small: isSmallCountry(country), center: country.camera.center });
+    out.push({ code: country.code, count, tier, small: isSmallCountry(country), labelSide: bboxesArea(country.bboxes) < GLOBE_SIDE_LABEL_MAX_AREA, center: country.camera.center });
   }
   return out;
 }
@@ -97,4 +102,21 @@ export function globeLayersInOrder(layers: readonly StyleLayerLike[], ownIds: re
   const before = index.get(beforeId);
   if (before === undefined) return true;
   return ownIds.every((id) => (index.get(id) ?? -1) < before);
+}
+
+/**
+ * 標籤在地球背面就藏起來：錨點和畫面中心的球面角距超過這個值（度）。Mapbox Marker 自己也會藏背面，
+ * 但只在移動後的淡出計時器才判斷，剛掛上去的那一刻會半透明透出來（2026-12-01 實測），所以這裡再擋一次。
+ */
+export const GLOBE_LABEL_MAX_ANGLE = 85;
+
+/** 兩點球面角距（度）。 */
+export function angularDistance(a: readonly [number, number], b: readonly [number, number]): number {
+  const rad = Math.PI / 180;
+  const cos = Math.sin(a[1] * rad) * Math.sin(b[1] * rad) + Math.cos(a[1] * rad) * Math.cos(b[1] * rad) * Math.cos((a[0] - b[0]) * rad);
+  return Math.acos(Math.min(1, Math.max(-1, cos))) / rad;
+}
+
+export function isOnNearSide(center: readonly [number, number], point: readonly [number, number]): boolean {
+  return angularDistance(center, point) <= GLOBE_LABEL_MAX_ANGLE;
 }

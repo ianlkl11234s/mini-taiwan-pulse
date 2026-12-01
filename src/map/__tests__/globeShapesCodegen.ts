@@ -10,8 +10,8 @@ import type { CountryCode } from "../../constants/countries.generated";
 
 export const GLOBE_SHAPES_PATH = "src/map/globeCountryShapes.generated.json";
 export const WORLD_ATLAS_FILE = "world-atlas/countries-50m.json";
-/** 小數位數：1 位≈11km（z3 時 1px≈20km，看不出差別；台灣、關島、波多黎各仍成形）。 */
-export const PRECISION = 1;
+/** 小數位數：2 位≈1km。1 位（≈11km）只有 66KB gzip，但四捨五入會讓環自我相交，半透明上色在美國等大國內部出現疊色斜線（2026-12-01 實測），所以用 2 位（約 137KB gzip）。 */
+export const PRECISION = 2;
 
 /**
  * 兩字國碼 → Natural Earth 數字 id（＝ISO 3166-1 numeric，world-atlas 的 geometry.id）。

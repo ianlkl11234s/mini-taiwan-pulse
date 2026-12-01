@@ -9,7 +9,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import mapboxgl, { type Map as MapboxMap } from "mapbox-gl";
 import { useViewerIsOwner, useVisibleCountries } from "../state/countryStore";
 import { countryLayerCounts } from "../components/sidebar/countryLayerCounts";
-import { GLOBE_OVERVIEW_MAX_ZOOM, GLOBE_OVERVIEW_SETTLE_MS, globeCountries, globeOverviewVisible, type GlobeCountry } from "../map/globeOverviewModel";
+import { GLOBE_OVERVIEW_MAX_ZOOM, GLOBE_OVERVIEW_SETTLE_MS, globeCountries, globeOverviewVisible, isOnNearSide, type GlobeCountry } from "../map/globeOverviewModel";
 import { applyGlobePaint, ensureGlobeLayers, keepGlobeLayersBelowData, removeGlobeLayers, type GlobeShapes } from "../map/globeOverviewLayers";
 import { createViewportSettleWatcher } from "./useViewportCountry";
 import { isResearchMotionActive, prefersReducedMotion } from "../research/researchMotion";
@@ -18,8 +18,11 @@ import { withLoading } from "../lib/loadingRegistry";
 /** 標籤與說明列淡入淡出的時間（與 globeOverview.css 的 transition 同值）。 */
 export const GLOBE_LABEL_FADE_MS = 200;
 
+/** 中小國標籤和錨點的水平間距（px） */
+const LABEL_SIDE_GAP = 8;
+
 let shapesPromise: Promise<GlobeShapes> | null = null;
-/** 國土形狀第一次要出現時才載入（約 66KB gzip），之後共用。 */
+/** 國土形狀第一次要出現時才載入（約 140KB gzip），之後共用。 */
 function loadGlobeShapes(): Promise<GlobeShapes> {
   shapesPromise ??= withLoading(
     "globe-overview:shapes",
@@ -146,13 +149,21 @@ export function useGlobeOverview({
       const { root, inner } = labelElement(country);
       if (!isDark) inner.classList.add("is-light");
       if (reduced) inner.classList.add("is-visible");
-      const marker = new mapboxgl.Marker({ element: root, anchor: "center" }).setLngLat(country.center).addTo(map);
+      const marker = new mapboxgl.Marker({ element: root, ...(country.labelSide ? { anchor: "left" as const, offset: [LABEL_SIDE_GAP, 0] as [number, number] } : { anchor: "center" as const }) }).setLngLat(country.center).addTo(map);
       return { marker, inner };
     });
+    // 地球背面的標籤藏起來（class 不走 transition，轉地球時立刻藏）
+    const updateSides = () => {
+      const c = map.getCenter();
+      created.forEach(({ inner }, i) => inner.classList.toggle("is-far-side", !isOnNearSide([c.lng, c.lat], countries[i]!.center)));
+    };
+    updateSides();
+    map.on("move", updateSides);
     // 下一幀才加 class，CSS transition 才會淡入
     const frame = reduced ? 0 : requestAnimationFrame(() => created.forEach(({ inner }) => inner.classList.add("is-visible")));
     return () => {
       if (frame) cancelAnimationFrame(frame);
+      map.off("move", updateSides);
       // 淡出後才拿掉（減少動態時立刻拿掉）
       created.forEach(({ inner }) => inner.classList.remove("is-visible"));
       const remove = () => created.forEach(({ marker }) => marker.remove());
