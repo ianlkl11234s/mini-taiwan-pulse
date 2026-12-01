@@ -3963,6 +3963,13 @@
    "s3_key": "deploy-assets/geo/internet_exchange_points.geojson"
   },
   {
+   "path": "public/geo/itaiwan_hotspots_5962.pmtiles",
+   "bytes": 8842885,
+   "sha256": "c2bc3544920e3c8d6987f868c85bdb62f36c806ef6bb826adc2c1682c20d7918",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/itaiwan_hotspots_5962.pmtiles"
+  },
+  {
    "path": "public/geo/landing_stations.geojson",
    "bytes": 60304,
    "sha256": "ec6646f1ab45623c6f5dd0b074582f806572a7223934bed172ff06221da35927",
@@ -6529,8 +6536,8 @@
   },
   {
    "path": "public/welfare/elderly_care_homes_national.geojson",
-   "bytes": 753998,
-   "sha256": "0b7ce3243c8a0d735c978bff05b0a5031e8f702a31691ca2c32d9816715a120f",
+   "bytes": 850383,
+   "sha256": "45c412fe86d9b145e8228c56eeaf38ba227657d2300078419da189b0fbac1b1e",
    "delivery": "r2",
    "s3_key": "deploy-assets/welfare/elderly_care_homes_national.geojson"
   },

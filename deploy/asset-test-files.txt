@@ -116,6 +116,7 @@ public/geo/freeway_special_sections_20261124.pmtiles
 public/geo/freeway_traffic_signs_v2.pmtiles
 public/geo/historical_water_1944_taipei.geojson
 public/geo/internet_exchange_points.geojson
+public/geo/itaiwan_hotspots_5962.pmtiles
 public/geo/landing_stations.geojson
 public/geo/lighthouse.geojson
 public/geo/medical_aed_v2.pmtiles
