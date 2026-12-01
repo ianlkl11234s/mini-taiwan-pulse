@@ -1,0 +1,2097 @@
+{
+  "count": 38,
+  "gisLayers": {
+    "nlAdminBoundaries": {
+      "layers": [
+        "nl-admin-wijk-line",
+        "nl-admin-gemeente-line",
+        "nl-admin-provincie-line",
+        "nl-admin-country-line"
+      ],
+      "type": "nlAdminBoundaries"
+    },
+    "nlAdminBoundaries#2": {
+      "layers": [
+        "nl-admin-provincie-fill",
+        "nl-admin-gemeente-fill",
+        "nl-admin-wijk-fill"
+      ],
+      "type": "nlAdminBoundaries"
+    },
+    "nlBathingSites": {
+      "layers": [
+        "nl-bathing-circle"
+      ],
+      "type": "nlBathingSites"
+    },
+    "nlCemeteries": {
+      "layers": [
+        "nl-cemeteries-circle"
+      ],
+      "type": "nlCemeteries"
+    },
+    "nlCoastline": {
+      "layers": [
+        "nl-coastline-line"
+      ],
+      "type": "nlCoastline"
+    },
+    "nlCyclingNetwork": {
+      "layers": [
+        "nl-cycling-network-line"
+      ],
+      "type": "nlCyclingNetwork"
+    },
+    "nlEarthquakes": {
+      "layers": [
+        "nl-earthquakes-circle"
+      ],
+      "type": "nlEarthquakes"
+    },
+    "nlEvCharging": {
+      "layers": [
+        "nl-ev-charging-circle"
+      ],
+      "type": "nlEvCharging"
+    },
+    "nlFireStations": {
+      "layers": [
+        "nl-fire-circle",
+        "nl-fire-pt-circle"
+      ],
+      "type": "nlFireStations"
+    },
+    "nlFisheriesMeasures": {
+      "layers": [
+        "nl-fisheries-line"
+      ],
+      "type": "nlFisheriesMeasures"
+    },
+    "nlFisheriesMeasures#2": {
+      "layers": [
+        "nl-fisheries-fill"
+      ],
+      "type": "nlFisheriesMeasures"
+    },
+    "nlFuelStations": {
+      "layers": [
+        "nl-fuel-circle",
+        "nl-fuel-pt-circle"
+      ],
+      "type": "nlFuelStations"
+    },
+    "nlGroundwaterWells": {
+      "layers": [
+        "nl-groundwater-wells-circle"
+      ],
+      "type": "nlGroundwaterWells"
+    },
+    "nlHospitals": {
+      "layers": [
+        "nl-hospitals-circle"
+      ],
+      "type": "nlHospitals"
+    },
+    "nlIndustrialFacilities": {
+      "layers": [
+        "nl-industrial-circle"
+      ],
+      "type": "nlIndustrialFacilities"
+    },
+    "nlMainRoads": {
+      "layers": [
+        "nl-main-roads-prov-line",
+        "nl-main-roads-rijk-line"
+      ],
+      "type": "nlMainRoads"
+    },
+    "nlMonuments": {
+      "layers": [
+        "nl-monuments-circle"
+      ],
+      "type": "nlMonuments"
+    },
+    "nlMuseums": {
+      "layers": [
+        "nl-museums-circle"
+      ],
+      "type": "nlMuseums"
+    },
+    "nlNationalParks": {
+      "layers": [
+        "nl-national-parks-fill"
+      ],
+      "type": "nlNationalParks"
+    },
+    "nlNatura2000": {
+      "layers": [
+        "nl-natura2000-fill"
+      ],
+      "type": "nlNatura2000"
+    },
+    "nlOilGas": {
+      "layers": [
+        "nl-oil-gas-circle"
+      ],
+      "type": "nlOilGas"
+    },
+    "nlPoliceStations": {
+      "layers": [
+        "nl-police-circle",
+        "nl-police-pt-circle"
+      ],
+      "type": "nlPoliceStations"
+    },
+    "nlPopulation": {
+      "layers": [
+        "nl-population-fill"
+      ],
+      "type": "nlPopulation"
+    },
+    "nlPortsAirports": {
+      "layers": [
+        "nl-airports-fill",
+        "nl-ports-fill"
+      ],
+      "type": "nlPortsAirports"
+    },
+    "nlPostAtm": {
+      "layers": [
+        "nl-post-circle",
+        "nl-atm-circle",
+        "nl-bank-circle"
+      ],
+      "type": "nlPostAtm"
+    },
+    "nlPowerGrid": {
+      "layers": [
+        "nl-power-grid-line",
+        "nl-power-grid-cable-line",
+        "nl-power-substations-circle",
+        "nl-power-substations-pt-circle"
+      ],
+      "type": "nlPowerGrid"
+    },
+    "nlPowerPlants": {
+      "layers": [
+        "nl-power-plants-circle",
+        "nl-power-plants-pt-circle"
+      ],
+      "type": "nlPowerPlants"
+    },
+    "nlPrimaryDikes": {
+      "layers": [
+        "nl-primary-dikes-line"
+      ],
+      "type": "nlPrimaryDikes"
+    },
+    "nlPumpingStations": {
+      "layers": [
+        "nl-pumping-stations-circle"
+      ],
+      "type": "nlPumpingStations"
+    },
+    "nlRailways": {
+      "layers": [
+        "nl-railways-line",
+        "nl-railways-stations-circle"
+      ],
+      "type": "nlRailways"
+    },
+    "nlRamsarWetlands": {
+      "layers": [
+        "nl-ramsar-fill"
+      ],
+      "type": "nlRamsarWetlands"
+    },
+    "nlRoadStructures": {
+      "layers": [
+        "nl-road-structures-fill"
+      ],
+      "type": "nlRoadStructures"
+    },
+    "nlSafetyRegions": {
+      "layers": [
+        "nl-safety-regions-line",
+        "nl-arrondissement-line"
+      ],
+      "type": "nlSafetyRegions"
+    },
+    "nlSafetyRegions#2": {
+      "layers": [
+        "nl-safety-regions-fill"
+      ],
+      "type": "nlSafetyRegions"
+    },
+    "nlShellfishPlots": {
+      "layers": [
+        "nl-shellfish-fill"
+      ],
+      "type": "nlShellfishPlots"
+    },
+    "nlTrafficAccidents": {
+      "layers": [
+        "nl-traffic-accidents-circle"
+      ],
+      "type": "nlTrafficAccidents"
+    },
+    "nlTransitStops": {
+      "layers": [
+        "nl-transit-stops-circle"
+      ],
+      "type": "nlTransitStops"
+    },
+    "nlWastewaterPlants": {
+      "layers": [
+        "nl-wastewater-circle"
+      ],
+      "type": "nlWastewaterPlants"
+    },
+    "nlWaterBoards": {
+      "layers": [
+        "nl-water-boards-line"
+      ],
+      "type": "nlWaterBoards"
+    },
+    "nlWaterBoards#2": {
+      "layers": [
+        "nl-water-boards-fill"
+      ],
+      "type": "nlWaterBoards"
+    },
+    "nlWaterways": {
+      "layers": [
+        "nl-waterways-line"
+      ],
+      "type": "nlWaterways"
+    },
+    "nlWindTurbines": {
+      "layers": [
+        "nl-wind-turbines-circle"
+      ],
+      "type": "nlWindTurbines"
+    }
+  },
+  "overlays": {},
+  "params": {
+    "nlAdminBoundaries": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "國界",
+            "value": "country"
+          },
+          {
+            "label": "省界（12）",
+            "value": "provincie"
+          },
+          {
+            "label": "市鎮界（342，z5 起）",
+            "value": "gemeente"
+          },
+          {
+            "label": "區界（wijk 3,423，z9 起）",
+            "value": "wijk"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "country",
+          "provincie",
+          "gemeente",
+          "wijk"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "nlBathingSites": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "官方游泳水域",
+            "value": "bathing"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "bathing"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "nlCemeteries": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "墓園",
+            "value": "cemetery"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "cemetery"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "nlCoastline": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "基準海岸線（Basiskustlijn）",
+            "value": "bkl"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "bkl"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "nlCyclingNetwork": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "自行車節點網路線段",
+            "value": "network"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "network"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "nlEarthquakes": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "誘發地震（天然氣開採等）",
+            "value": "induced"
+          },
+          {
+            "label": "天然地震",
+            "value": "earthquake"
+          },
+          {
+            "label": "爆炸、採石、音爆等",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "earthquake"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "nlEvCharging": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "快充（≥50 kW）",
+            "value": "fast"
+          },
+          {
+            "label": "一般充電（AC ≤22 kW）",
+            "value": "ac"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "fast",
+          "ac"
+        ]
+      },
+      {
+        "defaultValue": "YlOrBr",
+        "label": "熱區顏色",
+        "options": [
+          {
+            "label": "岩漿",
+            "value": "magma"
+          },
+          {
+            "label": "翠綠",
+            "value": "viridis"
+          },
+          {
+            "label": "黃橙褐",
+            "value": "YlOrBr"
+          },
+          {
+            "label": "紫藍綠",
+            "value": "PuBuGn"
+          },
+          {
+            "label": "酒紅",
+            "value": "Burg"
+          },
+          {
+            "label": "流速",
+            "value": "speed"
+          },
+          {
+            "label": "巴特洛",
+            "value": "batlow"
+          },
+          {
+            "label": "藍紫",
+            "value": "BuPu"
+          },
+          {
+            "label": "畢爾包",
+            "value": "bilbao"
+          },
+          {
+            "label": "黃綠藍",
+            "value": "YlGnBu"
+          },
+          {
+            "label": "阿克頓",
+            "value": "acton"
+          },
+          {
+            "label": "東京",
+            "value": "tokyo"
+          },
+          {
+            "label": "火箭",
+            "value": "rocket"
+          },
+          {
+            "label": "紫藍",
+            "value": "PuBu"
+          },
+          {
+            "label": "圖爾庫",
+            "value": "turku"
+          },
+          {
+            "label": "色盲友善",
+            "value": "cividis"
+          },
+          {
+            "label": "奧斯陸",
+            "value": "oslo"
+          }
+        ],
+        "role": "heatmap",
+        "type": "palette",
+        "value": "YlOrBr"
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "nlFireStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "消防站",
+            "value": "fire"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "fire"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "nlFisheriesMeasures": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "北海漁業管制區",
+            "value": "measure"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "measure"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      }
+    ],
+    "nlFuelStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "加油站",
+            "value": "fuel"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "fuel"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "nlGroundwaterWells": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "水位監測",
+            "value": "stand"
+          },
+          {
+            "label": "水質監測",
+            "value": "kwaliteit"
+          },
+          {
+            "label": "抽水、消防井、未知",
+            "value": "other"
+          },
+          {
+            "label": "已拆除",
+            "value": "removed"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "stand",
+          "kwaliteit",
+          "other"
+        ]
+      },
+      {
+        "defaultValue": "viridis",
+        "label": "熱區顏色",
+        "options": [
+          {
+            "label": "岩漿",
+            "value": "magma"
+          },
+          {
+            "label": "翠綠",
+            "value": "viridis"
+          },
+          {
+            "label": "黃橙褐",
+            "value": "YlOrBr"
+          },
+          {
+            "label": "紫藍綠",
+            "value": "PuBuGn"
+          },
+          {
+            "label": "酒紅",
+            "value": "Burg"
+          },
+          {
+            "label": "流速",
+            "value": "speed"
+          },
+          {
+            "label": "巴特洛",
+            "value": "batlow"
+          },
+          {
+            "label": "藍紫",
+            "value": "BuPu"
+          },
+          {
+            "label": "畢爾包",
+            "value": "bilbao"
+          },
+          {
+            "label": "黃綠藍",
+            "value": "YlGnBu"
+          },
+          {
+            "label": "阿克頓",
+            "value": "acton"
+          },
+          {
+            "label": "東京",
+            "value": "tokyo"
+          },
+          {
+            "label": "火箭",
+            "value": "rocket"
+          },
+          {
+            "label": "紫藍",
+            "value": "PuBu"
+          },
+          {
+            "label": "圖爾庫",
+            "value": "turku"
+          },
+          {
+            "label": "色盲友善",
+            "value": "cividis"
+          },
+          {
+            "label": "奧斯陸",
+            "value": "oslo"
+          }
+        ],
+        "role": "heatmap",
+        "type": "palette",
+        "value": "viridis"
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "nlHospitals": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "大學醫學中心",
+            "value": "academic"
+          },
+          {
+            "label": "綜合醫院",
+            "value": "general"
+          },
+          {
+            "label": "兒童醫院",
+            "value": "children"
+          },
+          {
+            "label": "門診分院（buitenpolikliniek）",
+            "value": "outpatient"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "academic",
+          "general",
+          "children",
+          "outpatient"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "nlIndustrialFacilities": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "工業設施",
+            "value": "facility"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "facility"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "nlMainRoads": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "國道（Rijkswaterstaat 管）",
+            "value": "R"
+          },
+          {
+            "label": "省道（z6 起）",
+            "value": "P"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "R",
+          "P"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "nlMonuments": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "住宅",
+            "value": "Woningen"
+          },
+          {
+            "label": "宗教建物",
+            "value": "Religieuze"
+          },
+          {
+            "label": "農莊、風車、作坊",
+            "value": "Boerderijen"
+          },
+          {
+            "label": "公共、行政建物",
+            "value": "Bestuur"
+          },
+          {
+            "label": "防禦工事、軍事",
+            "value": "Verdedigingswerken"
+          },
+          {
+            "label": "城堡、莊園、公園",
+            "value": "Kastelen"
+          },
+          {
+            "label": "考古",
+            "value": "Archeologie"
+          },
+          {
+            "label": "其他",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "Woningen",
+          "Religieuze",
+          "Boerderijen",
+          "Bestuur",
+          "Verdedigingswerken",
+          "Kastelen",
+          "Archeologie",
+          "other"
+        ]
+      },
+      {
+        "defaultValue": "acton",
+        "label": "熱區顏色",
+        "options": [
+          {
+            "label": "岩漿",
+            "value": "magma"
+          },
+          {
+            "label": "翠綠",
+            "value": "viridis"
+          },
+          {
+            "label": "黃橙褐",
+            "value": "YlOrBr"
+          },
+          {
+            "label": "紫藍綠",
+            "value": "PuBuGn"
+          },
+          {
+            "label": "酒紅",
+            "value": "Burg"
+          },
+          {
+            "label": "流速",
+            "value": "speed"
+          },
+          {
+            "label": "巴特洛",
+            "value": "batlow"
+          },
+          {
+            "label": "藍紫",
+            "value": "BuPu"
+          },
+          {
+            "label": "畢爾包",
+            "value": "bilbao"
+          },
+          {
+            "label": "黃綠藍",
+            "value": "YlGnBu"
+          },
+          {
+            "label": "阿克頓",
+            "value": "acton"
+          },
+          {
+            "label": "東京",
+            "value": "tokyo"
+          },
+          {
+            "label": "火箭",
+            "value": "rocket"
+          },
+          {
+            "label": "紫藍",
+            "value": "PuBu"
+          },
+          {
+            "label": "圖爾庫",
+            "value": "turku"
+          },
+          {
+            "label": "色盲友善",
+            "value": "cividis"
+          },
+          {
+            "label": "奧斯陸",
+            "value": "oslo"
+          }
+        ],
+        "role": "heatmap",
+        "type": "palette",
+        "value": "acton"
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "nlMuseums": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "博物館",
+            "value": "museum"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "museum"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "nlNationalParks": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "國家公園",
+            "value": "park"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "park"
+        ]
+      },
+      {
+        "label": "透明度 0.50",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.5,
+        "valueText": "0.50"
+      }
+    ],
+    "nlNatura2000": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "鳥類＋棲地指令",
+            "value": "both"
+          },
+          {
+            "label": "棲地指令（HR）",
+            "value": "hr"
+          },
+          {
+            "label": "鳥類指令（VR）",
+            "value": "vr"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "both",
+          "hr",
+          "vr"
+        ]
+      },
+      {
+        "label": "透明度 0.50",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.5,
+        "valueText": "0.50"
+      }
+    ],
+    "nlOilGas": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "使用中",
+            "value": "USE"
+          },
+          {
+            "label": "停用（未拆）",
+            "value": "NUS"
+          },
+          {
+            "label": "已除役",
+            "value": "ABN"
+          },
+          {
+            "label": "已移除",
+            "value": "REM"
+          },
+          {
+            "label": "狀態未標",
+            "value": "unk"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "USE",
+          "NUS",
+          "unk"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "nlPoliceStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "警察局",
+            "value": "police"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "police"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "nlPopulation": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "<150 人／km²",
+            "value": "d0"
+          },
+          {
+            "label": "150–300",
+            "value": "d1"
+          },
+          {
+            "label": "300–600",
+            "value": "d2"
+          },
+          {
+            "label": "600–1,000",
+            "value": "d3"
+          },
+          {
+            "label": "1,000–2,000",
+            "value": "d4"
+          },
+          {
+            "label": "≥2,000",
+            "value": "d5"
+          },
+          {
+            "label": "未涵蓋（不是 0）",
+            "value": "nodata"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "d0",
+          "d1",
+          "d2",
+          "d3",
+          "d4",
+          "d5",
+          "nodata"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "nlPortsAirports": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "機場、飛行場（含軍用）",
+            "value": "airport"
+          },
+          {
+            "label": "港區（含遊艇港，z8 起）",
+            "value": "port"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "airport",
+          "port"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      }
+    ],
+    "nlPostAtm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "郵局（z9 起）",
+            "value": "post"
+          },
+          {
+            "label": "ATM（z10 起）",
+            "value": "atm"
+          },
+          {
+            "label": "銀行（z10 起）",
+            "value": "bank"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "post",
+          "atm",
+          "bank"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "nlPowerGrid": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "380／220 kV 輸電線",
+            "value": "hv"
+          },
+          {
+            "label": "150／110 kV 輸電線",
+            "value": "mv"
+          },
+          {
+            "label": "其他電壓、未標",
+            "value": "lv"
+          },
+          {
+            "label": "變電所（z9 起）",
+            "value": "substation"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "hv",
+          "mv",
+          "lv",
+          "substation"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "nlPowerPlants": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "太陽能",
+            "value": "solar"
+          },
+          {
+            "label": "風力",
+            "value": "wind"
+          },
+          {
+            "label": "燃氣、燃油、燃煤",
+            "value": "gas"
+          },
+          {
+            "label": "生質、沼氣、廢棄物",
+            "value": "biomass"
+          },
+          {
+            "label": "核能",
+            "value": "nuclear"
+          },
+          {
+            "label": "其他、未標",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "solar",
+          "wind",
+          "gas",
+          "biomass",
+          "nuclear",
+          "other"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "nlPrimaryDikes": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "最嚴（≥1/30,000 年）",
+            "value": "high"
+          },
+          {
+            "label": "1/3,000–1/10,000 年",
+            "value": "mid"
+          },
+          {
+            "label": "≤1/1,000 年",
+            "value": "low"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "nlPumpingStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "排水（afvoeren）",
+            "value": "Afvoeren"
+          },
+          {
+            "label": "低區抽排（onderbemalen）",
+            "value": "Onderbemalen"
+          },
+          {
+            "label": "引水、排引兩用",
+            "value": "Aanvoeren"
+          },
+          {
+            "label": "沖洗、緊急、未知",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "Afvoeren",
+          "Onderbemalen",
+          "Aanvoeren",
+          "other"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "nlRailways": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "鐵路線（ProRail）",
+            "value": "line"
+          },
+          {
+            "label": "車站（z6 起）",
+            "value": "station"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "line",
+          "station"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "nlRamsarWetlands": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "Ramsar 國際重要濕地",
+            "value": "ramsar"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "ramsar"
+        ]
+      },
+      {
+        "label": "透明度 0.50",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.5,
+        "valueText": "0.50"
+      }
+    ],
+    "nlRoadStructures": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "橋（含活動橋、人行橋）",
+            "value": "brug"
+          },
+          {
+            "label": "高架橋",
+            "value": "viaduct"
+          },
+          {
+            "label": "隧道、渡槽、地下道",
+            "value": "tunnel"
+          },
+          {
+            "label": "水工（船閘、堰、擋潮閘、抽水站）",
+            "value": "sluis"
+          },
+          {
+            "label": "生態廊道（ecoduct）",
+            "value": "eco"
+          },
+          {
+            "label": "其他（涵洞、碼頭設施等）",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "brug",
+          "viaduct",
+          "tunnel",
+          "sluis",
+          "eco",
+          "other"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      }
+    ],
+    "nlSafetyRegions": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "安全區（veiligheidsregio，消防、醫療救護、災防）",
+            "value": "vr"
+          },
+          {
+            "label": "法院轄區（arrondissement）",
+            "value": "arr"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "vr",
+          "arr"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "nlShellfishPlots": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "淡菜養殖地塊",
+            "value": "MSL"
+          },
+          {
+            "label": "牡蠣養殖地塊",
+            "value": "OTR"
+          },
+          {
+            "label": "暫養（verwater）地塊",
+            "value": "VWR"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "MSL",
+          "OTR",
+          "VWR"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "nlTrafficAccidents": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "死亡",
+            "value": "Dodelijk"
+          },
+          {
+            "label": "受傷",
+            "value": "Letsel"
+          },
+          {
+            "label": "只有財損（UMS）",
+            "value": "UMS"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "Dodelijk",
+          "Letsel"
+        ]
+      },
+      {
+        "defaultValue": "YlOrBr",
+        "label": "熱區顏色",
+        "options": [
+          {
+            "label": "岩漿",
+            "value": "magma"
+          },
+          {
+            "label": "翠綠",
+            "value": "viridis"
+          },
+          {
+            "label": "黃橙褐",
+            "value": "YlOrBr"
+          },
+          {
+            "label": "紫藍綠",
+            "value": "PuBuGn"
+          },
+          {
+            "label": "酒紅",
+            "value": "Burg"
+          },
+          {
+            "label": "流速",
+            "value": "speed"
+          },
+          {
+            "label": "巴特洛",
+            "value": "batlow"
+          },
+          {
+            "label": "藍紫",
+            "value": "BuPu"
+          },
+          {
+            "label": "畢爾包",
+            "value": "bilbao"
+          },
+          {
+            "label": "黃綠藍",
+            "value": "YlGnBu"
+          },
+          {
+            "label": "阿克頓",
+            "value": "acton"
+          },
+          {
+            "label": "東京",
+            "value": "tokyo"
+          },
+          {
+            "label": "火箭",
+            "value": "rocket"
+          },
+          {
+            "label": "紫藍",
+            "value": "PuBu"
+          },
+          {
+            "label": "圖爾庫",
+            "value": "turku"
+          },
+          {
+            "label": "色盲友善",
+            "value": "cividis"
+          },
+          {
+            "label": "奧斯陸",
+            "value": "oslo"
+          }
+        ],
+        "role": "heatmap",
+        "type": "palette",
+        "value": "YlOrBr"
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "nlTransitStops": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "地鐵站",
+            "value": "metro"
+          },
+          {
+            "label": "電車站",
+            "value": "tram"
+          },
+          {
+            "label": "渡輪碼頭",
+            "value": "ferry"
+          },
+          {
+            "label": "公車站",
+            "value": "bus"
+          },
+          {
+            "label": "其他（含火車月台）",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "metro",
+          "tram",
+          "ferry",
+          "bus",
+          "other"
+        ]
+      },
+      {
+        "defaultValue": "BuPu",
+        "label": "熱區顏色",
+        "options": [
+          {
+            "label": "岩漿",
+            "value": "magma"
+          },
+          {
+            "label": "翠綠",
+            "value": "viridis"
+          },
+          {
+            "label": "黃橙褐",
+            "value": "YlOrBr"
+          },
+          {
+            "label": "紫藍綠",
+            "value": "PuBuGn"
+          },
+          {
+            "label": "酒紅",
+            "value": "Burg"
+          },
+          {
+            "label": "流速",
+            "value": "speed"
+          },
+          {
+            "label": "巴特洛",
+            "value": "batlow"
+          },
+          {
+            "label": "藍紫",
+            "value": "BuPu"
+          },
+          {
+            "label": "畢爾包",
+            "value": "bilbao"
+          },
+          {
+            "label": "黃綠藍",
+            "value": "YlGnBu"
+          },
+          {
+            "label": "阿克頓",
+            "value": "acton"
+          },
+          {
+            "label": "東京",
+            "value": "tokyo"
+          },
+          {
+            "label": "火箭",
+            "value": "rocket"
+          },
+          {
+            "label": "紫藍",
+            "value": "PuBu"
+          },
+          {
+            "label": "圖爾庫",
+            "value": "turku"
+          },
+          {
+            "label": "色盲友善",
+            "value": "cividis"
+          },
+          {
+            "label": "奧斯陸",
+            "value": "oslo"
+          }
+        ],
+        "role": "heatmap",
+        "type": "palette",
+        "value": "BuPu"
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "nlWastewaterPlants": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "污水處理廠",
+            "value": "plant"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "plant"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "nlWaterBoards": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "水利會轄區（waterschap）",
+            "value": "board"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "board"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      }
+    ],
+    "nlWaterways": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "航道（NWB vaarwegen）",
+            "value": "waterway"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "waterway"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "nlWindTurbines": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "陸上風機",
+            "value": "land"
+          },
+          {
+            "label": "內陸水域風機（IJsselmeer 等）",
+            "value": "binnenwater"
+          },
+          {
+            "label": "離岸風機（北海）",
+            "value": "zee"
+          },
+          {
+            "label": "位置類型未標",
+            "value": "unk"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "land",
+          "binnenwater",
+          "zee",
+          "unk"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ]
+  }
+}
