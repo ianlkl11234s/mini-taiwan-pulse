@@ -543,6 +543,26 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     "海洋",
     "運動休閒",
   ],
+  EE: [
+    // 愛沙尼亞（2026-12-01 第 0、1、3–9 波；title 沿用台灣主題中文短名，比照挪威）
+    "底圖",
+    "人口社經",
+    "交通",
+    "教育",
+    "醫療",
+    "社福長照",
+    "能源",
+    "水資源",
+    "災害",
+    "環境氣候",
+    "執法治安",
+    "運動休閒",
+    "觀光",
+    "文化",
+    "宗教",
+    "基礎建設",
+    "自然保育",
+  ],
   US: [
     // 美國（2026-11-25 第 0–1 波；title 沿用台灣主題中文短名，比照印尼）
     "底圖",
@@ -4283,6 +4303,165 @@ const THEME_CATALOG: ThemeDef[] = [
   },
 
   // ───────────────────────────────────────────────────────────────
+  // 🇪🇪 愛沙尼亞（2026-12-01 第 0、1、3–9 波，42 層；15 縣、78 地方政府）
+  // ───────────────────────────────────────────────────────────────
+  {
+    title: "底圖",
+    country: "EE",
+    defaultCollapsed: true,
+    groups: [
+      { title: "行政邊界", layers: [fromManifest("eeAdminBoundaries")] },
+      { title: "建成環境", layers: [fromManifest("eeBuildings"), fromManifest("eeCadastre")] },
+    ],
+  },
+  {
+    title: "人口社經",
+    country: "EE",
+    defaultCollapsed: true,
+    groups: [
+      { title: "人口分布", layers: [fromManifest("eePopulation")] },
+    ],
+  },
+  {
+    title: "交通",
+    country: "EE",
+    defaultCollapsed: true,
+    groups: [
+      { title: "公路", layers: [fromManifest("eeMainRoads")] },
+      { title: "鐵路", layers: [fromManifest("eeRailways"), fromManifest("eeRailBaltica")] },
+      { title: "公車", layers: [fromManifest("eeBusStops")] },
+      { title: "橋梁", layers: [fromManifest("eeBridges")] },
+      { title: "停車", layers: [fromManifest("eeParking")] },
+      { title: "機場與港口", layers: [fromManifest("eePortsAirports")] },
+      { title: "交通事故", layers: [fromManifest("eeTrafficAccidents")] },
+    ],
+  },
+  {
+    title: "教育",
+    country: "EE",
+    defaultCollapsed: true,
+    groups: [
+      { title: "學校", layers: [fromManifest("eeSchools")] },
+    ],
+  },
+  {
+    title: "醫療",
+    country: "EE",
+    defaultCollapsed: true,
+    groups: [
+      { title: "醫療院所", layers: [fromManifest("eeHospitals")] },
+    ],
+  },
+  {
+    title: "社福長照",
+    country: "EE",
+    defaultCollapsed: true,
+    groups: [
+      { title: "長照與托育", layers: [fromManifest("eeSocialCare")] },
+    ],
+  },
+  {
+    title: "能源",
+    country: "EE",
+    defaultCollapsed: true,
+    groups: [
+      { title: "電網", layers: [fromManifest("eePowerLines")] },
+      { title: "加油站", layers: [fromManifest("eeFuelStations")] },
+      { title: "再生能源", layers: [fromManifest("eeWindTurbines"), fromManifest("eeOffshoreWind")] },
+    ],
+  },
+  {
+    title: "水資源",
+    country: "EE",
+    defaultCollapsed: true,
+    groups: [
+      { title: "水利設施", layers: [fromManifest("eeDams")] },
+      { title: "自來水", layers: [fromManifest("eeWaterIntakes")] },
+      { title: "水質與污水", layers: [fromManifest("eeWastewaterPlants")] },
+    ],
+  },
+  {
+    title: "災害",
+    country: "EE",
+    defaultCollapsed: true,
+    groups: [
+      { title: "淹水", layers: [fromManifest("eeFloodZones")] },
+      { title: "避難設施", layers: [fromManifest("eeShelters")] },
+    ],
+  },
+  {
+    title: "環境氣候",
+    country: "EE",
+    defaultCollapsed: true,
+    groups: [
+      { title: "土壤地下水", layers: [fromManifest("eeSpringsKarst"), fromManifest("eeGroundwaterProtection"), fromManifest("eeContaminatedSites")] },
+      { title: "廢棄物", layers: [fromManifest("eeWasteFacilities")] },
+    ],
+  },
+  {
+    title: "執法治安",
+    country: "EE",
+    defaultCollapsed: true,
+    groups: [
+      { title: "消防", layers: [fromManifest("eeRescueStations")] },
+      { title: "警政", layers: [fromManifest("eePoliceBorder")] },
+    ],
+  },
+  {
+    title: "運動休閒",
+    country: "EE",
+    defaultCollapsed: true,
+    groups: [
+      { title: "運動場館", layers: [fromManifest("eeSports")] },
+    ],
+  },
+  {
+    title: "觀光",
+    country: "EE",
+    defaultCollapsed: true,
+    groups: [
+      { title: "玩・自然", layers: [fromManifest("eeBathingSites"), fromManifest("eeHikingTrails")] },
+      { title: "營地與山屋", layers: [fromManifest("eeRmkVisitor")] },
+      { title: "住宿", layers: [fromManifest("eeAccommodation")] },
+    ],
+  },
+  {
+    title: "文化",
+    country: "EE",
+    defaultCollapsed: true,
+    groups: [
+      { title: "文化設施", layers: [fromManifest("eeCulture")] },
+      { title: "文化資產", layers: [fromManifest("eeMonuments")] },
+    ],
+  },
+  {
+    title: "宗教",
+    country: "EE",
+    defaultCollapsed: true,
+    groups: [
+      { title: "點位", layers: [fromManifest("eeChurchesCemeteries")] },
+    ],
+  },
+  {
+    title: "基礎建設",
+    country: "EE",
+    defaultCollapsed: true,
+    groups: [
+      { title: "郵政與便民", layers: [fromManifest("eePostAtm")] },
+    ],
+  },
+  {
+    title: "自然保育",
+    country: "EE",
+    defaultCollapsed: true,
+    groups: [
+      { title: "保護區", layers: [fromManifest("eeProtectedAreas")] },
+      { title: "關鍵棲地", layers: [fromManifest("eeKeyHabitats")] },
+      { title: "濕地", layers: [fromManifest("eeMires")] },
+    ],
+  },
+
+  // ───────────────────────────────────────────────────────────────
   // 🇵🇷 波多黎各（2026-11-25 第 0–1 波：行政邊界、人口、交通、能源；群組比照印尼）
   // ───────────────────────────────────────────────────────────────
   {
@@ -5065,6 +5244,26 @@ const THEME_MACRO_GROUPS: Readonly<Record<ThemeScope, Readonly<Record<string, La
     "交通": "city",
     "能源": "environment",
   },
+  EE: {
+    // 愛沙尼亞主題 title＝台灣主題中文短名，大分類同泰國對應主題。
+    "底圖": "baseline",
+    "人口社經": "city",
+    "交通": "city",
+    "教育": "publicLife",
+    "醫療": "safety",
+    "社福長照": "publicLife",
+    "能源": "environment",
+    "水資源": "environment",
+    "災害": "safety",
+    "環境氣候": "environment",
+    "執法治安": "safety",
+    "運動休閒": "publicLife",
+    "觀光": "publicLife",
+    "文化": "publicLife",
+    "宗教": "publicLife",
+    "基礎建設": "publicLife",
+    "自然保育": "environment",
+  },
   NO: {
     // 挪威主題 title＝台灣主題中文短名，大分類同台灣對應主題（比照泰國）。
     "底圖": "baseline",
@@ -5442,6 +5641,26 @@ const THEME_NAMES: Readonly<Record<ThemeScope, Readonly<Record<string, ThemeName
     "人口社經": { zh: "人口社經", sub: "People" },
     "交通": { zh: "交通", sub: "Transport" },
     "能源": { zh: "能源", sub: "Energy" },
+  },
+  EE: {
+    // 愛沙尼亞主題副標用英文（比照泰國、挪威）
+    "底圖": { zh: "底圖", sub: "Base Map" },
+    "人口社經": { zh: "人口社經", sub: "People" },
+    "交通": { zh: "交通", sub: "Transport" },
+    "教育": { zh: "教育", sub: "Education" },
+    "醫療": { zh: "醫療", sub: "Medical" },
+    "社福長照": { zh: "社福長照", sub: "Welfare" },
+    "能源": { zh: "能源", sub: "Energy" },
+    "水資源": { zh: "水資源", sub: "Water" },
+    "災害": { zh: "災害", sub: "Hazard" },
+    "環境氣候": { zh: "環境氣候", sub: "Environment" },
+    "執法治安": { zh: "執法治安", sub: "Law & Order" },
+    "運動休閒": { zh: "運動休閒", sub: "Sports & Leisure" },
+    "觀光": { zh: "觀光", sub: "Tourism" },
+    "文化": { zh: "文化", sub: "Culture" },
+    "宗教": { zh: "宗教", sub: "Religion" },
+    "基礎建設": { zh: "基礎建設", sub: "Infrastructure" },
+    "自然保育": { zh: "自然保育", sub: "Conservation" },
   },
   NO: {
     // 挪威主題副標用英文（比照泰國）

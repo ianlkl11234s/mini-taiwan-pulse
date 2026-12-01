@@ -16,6 +16,7 @@ import type { VnLayerKey } from "./vn/keys";
 import type { IdLayerKey } from "./id/keys";
 import type { JpLayerKey } from "./jp/keys";
 import type { NoDataKey } from "./no/keys";
+import type { EeDataKey } from "./ee/keys";
 export type PackLayerKey =
   | never
   | CnLayerKey
@@ -28,7 +29,8 @@ export type PackLayerKey =
   | VnLayerKey
   | IdLayerKey
   | JpLayerKey
-  | NoDataKey;
+  | NoDataKey
+  | EeDataKey;
 
 import type { CnPopupType } from "./cn/popupTypes";
 import type { GbPopupType } from "./gb/popupTypes";
@@ -41,6 +43,7 @@ import type { VnPopupType } from "./vn/popupTypes";
 import type { IdPopupType } from "./id/popupTypes";
 import type { JpPopupType } from "./jp/popupTypes";
 import type { NoPopupType } from "./no/popupTypes";
+import type { EePopupType } from "./ee/popupTypes";
 export type PackPopupType =
   | never
   | CnPopupType
@@ -53,4 +56,5 @@ export type PackPopupType =
   | VnPopupType
   | IdPopupType
   | JpPopupType
-  | NoPopupType;
+  | NoPopupType
+  | EePopupType;

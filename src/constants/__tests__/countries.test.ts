@@ -350,6 +350,21 @@ describe("countries", () => {
     expect(countryForPoint(lng, lat)).toBe("US");
   });
 
+  // 愛沙尼亞第 0 波（2026-12-01）：本土與島嶼歸愛沙尼亞；Narva 對岸 Ivangorod、Valga 對面 Valka、Pechory、Helsinki 不在 EE
+  it.each([
+    ["Tallinn", 24.75, 59.44], ["Tartu", 26.72, 58.38], ["Pärnu", 24.5, 58.39], ["Narva", 28.19, 59.38], ["Kohtla-Järve", 27.27, 59.4],
+    ["Viljandi", 25.59, 58.36], ["Valga", 26.05, 57.78], ["Võru", 27.0, 57.83], ["Kuressaare", 22.48, 58.25], ["Kärdla", 22.75, 59.0],
+    ["Haapsalu", 23.54, 58.94], ["Ruhnu", 23.26, 57.8], ["Prangli", 24.98, 59.62], ["Narva-Jõesuu", 28.04, 59.46],
+  ] as const)("%s 屬於愛沙尼亞", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).toBe("EE");
+  });
+  it.each([
+    ["Ivangorod（俄羅斯）", 28.22, 59.37], ["Valka（拉脫維亞）", 26.02, 57.77], ["Pechory（俄羅斯）", 27.61, 57.81], ["Helsinki（芬蘭）", 24.94, 60.17],
+    ["Riga（拉脫維亞）", 24.11, 56.95], ["Ainaži（拉脫維亞）", 24.36, 57.86], ["Pskov（俄羅斯）", 28.33, 57.82],
+  ] as const)("%s 不屬於愛沙尼亞", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).not.toBe("EE");
+  });
+
   // 挪威第 0 波（2026-12-01）：本土歸挪威；瑞典、芬蘭、俄羅斯邊境與 Svalbard、Jan Mayen 不在 NO
   it.each([
     ["Oslo", 10.75, 59.91], ["Bergen", 5.32, 60.39], ["Stavanger", 5.73, 58.97], ["Kristiansand", 7.99, 58.15], ["Mandal", 7.46, 58.03], ["Lindesnes", 7.047, 57.983],

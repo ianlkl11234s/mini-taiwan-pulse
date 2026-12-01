@@ -4,10 +4,10 @@
 > 依據 [ADR-0014](../../../../.gis-agent-system/decisions/0014-pulse-analysis-warehouse.md)：L1 可操作、L2 可分析、L3 位置精度（屬性，不是關卡）。
 > L2 欄來自倉庫 catalog（`catalog.json 2026-11-21，倉庫 20261119T011401Z`）；入倉狀態欄來自 pulse-data 登記簿（ADR-0023 成員清單 SSOT），兩者口徑不同時以入倉狀態為準。
 
-- 圖層總數：**2276**；L1 可操作：**2276/2276**
-- L2 倉庫可分析（spatial＋statistics＋attribute）：**1572/2276**（69.1%）
+- 圖層總數：**2318**；L1 可操作：**2318/2318**
+- L2 倉庫可分析（spatial＋statistics＋attribute）：**1572/2318**（67.8%）
 - 共用混合幾何表但缺逐層 rowFilter（不計入上列）：30
-- 只有舊瀏覽器 reader：6；尚不可分析：660
+- 只有舊瀏覽器 reader：6；尚不可分析：702
 
 ## 各國入倉狀態（AG-14；以 pulse-data 登記簿為準）
 
@@ -28,11 +28,12 @@
 | GU | 10 | 10 | 0 | 0 | 0 | 0 | 100.0% |
 | US | 12 | 12 | 0 | 0 | 0 | 0 | 100.0% |
 | NO | 25 | 25 | 0 | 0 | 0 | 0 | 100.0% |
+| EE | 42 | 42 | 0 | 0 | 0 | 0 | 100.0% |
 | CN | 24 | 0 | 0 | 0 | 24 | 0 | 0.0% |
 | WORLD | 24 | 5 | 0 | 1 | 0 | 18 | 20.8% |
 | SIM | 37 | 0 | 0 | 0 | 16 | 21 | 0.0% |
 
-- 合計：入倉 1761/2276（warehouse 919、statistics 842）；DISPLAY_ONLY 74；外部圖磚等無上游 12；未入倉（在只減不增基準）429
+- 合計：入倉 1803/2318（warehouse 961、statistics 842）；DISPLAY_ONLY 74；外部圖磚等無上游 12；未入倉（在只減不增基準）429
 - `warehouse`：登記條目有 warehouse 區塊；`statistics`：dataset 在 stats_observations；`no_upstream`：registry/_no_upstream.yaml；`display_only`：registry/_display_only.yaml（附解鎖條件）；`missing`：registry/_warehouse_baseline.yaml（AG-13 基準）
 - WORLD＝跨國圖層，SIM＝模擬面板圖層。國別取 manifest `country`（未寫＝TW）。
 
@@ -55,6 +56,7 @@
 | 關島 | 10 | 0 | 0 | 0 | 0 | 10 | 0 |
 | 美國 | 12 | 0 | 0 | 0 | 0 | 12 | 0 |
 | 挪威 | 25 | 0 | 0 | 0 | 0 | 25 | 0 |
+| 愛沙尼亞 | 42 | 0 | 0 | 0 | 0 | 42 | 0 |
 | 中國 | 24 | 0 | 0 | 0 | 0 | 24 | 0 |
 | 統計 | 880 | 0 | 822 | 3 | 0 | 55 | 0 |
 | 世界 | 24 | 5 | 0 | 0 | 1 | 18 | 0 |
@@ -64,7 +66,7 @@
 
 | 原因 | 圖層數 |
 |---|---|
-| dataset_not_in_warehouse | 481 |
+| dataset_not_in_warehouse | 523 |
 | upstream_catalog_missing | 84 |
 | unfiltered_shared_table | 30 |
 | derived_layer | 19 |

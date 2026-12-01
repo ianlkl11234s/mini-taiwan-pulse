@@ -6878,6 +6878,300 @@
    "s3_key": "deploy-assets/world/ca_wind_turbines.pmtiles"
   },
   {
+   "path": "public/world/ee_accommodation.pmtiles",
+   "bytes": 1261347,
+   "sha256": "b02219705fa492d83fb0ef50a135561849af77ffa0b1e7094ca6c187e8729993",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_accommodation.pmtiles"
+  },
+  {
+   "path": "public/world/ee_admin_boundaries.pmtiles",
+   "bytes": 10902157,
+   "sha256": "744167c086846c434dde955b6f303c36136d5e045c085bc7bbb5cae6466fd1f4",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_admin_boundaries.pmtiles"
+  },
+  {
+   "path": "public/world/ee_bathing_sites.pmtiles",
+   "bytes": 607099,
+   "sha256": "0b2067932002424e9043f534076e2771decc5fa6ff3b375be111c246f11c2f42",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_bathing_sites.pmtiles"
+  },
+  {
+   "path": "public/world/ee_bridges.pmtiles",
+   "bytes": 1604788,
+   "sha256": "aa4135fda515f16176ea243e1bd09ad502ddb898417e0ff876fd8c98cfb5b357",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_bridges.pmtiles"
+  },
+  {
+   "path": "public/world/ee_buildings.pmtiles",
+   "bytes": 27048118,
+   "sha256": "a047b6a13dd9e467801beef8b7018d541deaf58d70ef1ef089623221c41ca72a",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_buildings.pmtiles"
+  },
+  {
+   "path": "public/world/ee_bus_stops.pmtiles",
+   "bytes": 4577550,
+   "sha256": "6b1d3c4bd0d5fd6c2ae04424b82a81ea01cf17a54e8fb2cf9df7af905c20495d",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_bus_stops.pmtiles"
+  },
+  {
+   "path": "public/world/ee_cadastre.pmtiles",
+   "bytes": 117898181,
+   "sha256": "d97a769733f654a99414b6d4c4d0ec0005c5f7da661e13f27b76ad470711362c",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_cadastre.pmtiles"
+  },
+  {
+   "path": "public/world/ee_churches_cemeteries.pmtiles",
+   "bytes": 1098844,
+   "sha256": "0f68c1c153de41ad3bbc3e7ead5855eca667f906263784270ae2174f388ea1d7",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_churches_cemeteries.pmtiles"
+  },
+  {
+   "path": "public/world/ee_contaminated_sites.pmtiles",
+   "bytes": 606074,
+   "sha256": "d77df4a00f85f9834a919a412becd7bccb90af4744571e0b520c64ba775b596f",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_contaminated_sites.pmtiles"
+  },
+  {
+   "path": "public/world/ee_culture.pmtiles",
+   "bytes": 1708592,
+   "sha256": "bbb3fafc2031d77870571abebf85130e40deb173e709bb010bf438afcc98be96",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_culture.pmtiles"
+  },
+  {
+   "path": "public/world/ee_dams.pmtiles",
+   "bytes": 1161785,
+   "sha256": "f1826f0299a82307fa386c7c1dd8a0103dbb34ea85b9b6b43ae094fb8558b40a",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_dams.pmtiles"
+  },
+  {
+   "path": "public/world/ee_flood_zones.pmtiles",
+   "bytes": 228375,
+   "sha256": "7caf3393d283881840007bb1bba83e53a933deee003f5b7b365fdef46e47a1c3",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_flood_zones.pmtiles"
+  },
+  {
+   "path": "public/world/ee_fuel_stations.pmtiles",
+   "bytes": 842045,
+   "sha256": "12c0b3d6c07dbb2786e04c4b4f7331e04be8590a1a8f26b24840d0c22018ee22",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_fuel_stations.pmtiles"
+  },
+  {
+   "path": "public/world/ee_groundwater_protection.pmtiles",
+   "bytes": 2950325,
+   "sha256": "7ad6e6e4d87a8c4c7ed8eb46e7df57f0d91c96bc3ba294d309149850bc1e55a3",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_groundwater_protection.pmtiles"
+  },
+  {
+   "path": "public/world/ee_hiking_trails.pmtiles",
+   "bytes": 1880798,
+   "sha256": "5947bc00c5feb51454391d7a4b6990525b411c5c3b148877ecae03974cb99cd4",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_hiking_trails.pmtiles"
+  },
+  {
+   "path": "public/world/ee_hospitals.pmtiles",
+   "bytes": 229311,
+   "sha256": "a6b1143303bbf514ff69de002303cfcde4ae7ec1257620f7e168bde83848918e",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_hospitals.pmtiles"
+  },
+  {
+   "path": "public/world/ee_key_habitats.pmtiles",
+   "bytes": 9662294,
+   "sha256": "d9bda7a32b9f979707b2b13fa135d76e7faa533947604ab589781ade2b80f81e",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_key_habitats.pmtiles"
+  },
+  {
+   "path": "public/world/ee_main_roads.pmtiles",
+   "bytes": 9090311,
+   "sha256": "f1dda79799b234ced494ab71530290efbbe393886b56854a743fed05485d7129",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_main_roads.pmtiles"
+  },
+  {
+   "path": "public/world/ee_mires.pmtiles",
+   "bytes": 11843562,
+   "sha256": "791dfaa1b8f1238df71577acba4cd2e4719600f79a78885585d01b3591a4442c",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_mires.pmtiles"
+  },
+  {
+   "path": "public/world/ee_monuments.pmtiles",
+   "bytes": 4154064,
+   "sha256": "2384a693963e6ae238177aa28bbb8e93245a38005edacfd3c647b290bfe49051",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_monuments.pmtiles"
+  },
+  {
+   "path": "public/world/ee_offshore_wind.pmtiles",
+   "bytes": 74608,
+   "sha256": "2256e8afc459106e25e0201e3db5a569983a589224700420ee4ac6364351e5b5",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_offshore_wind.pmtiles"
+  },
+  {
+   "path": "public/world/ee_parking.pmtiles",
+   "bytes": 1223853,
+   "sha256": "a7a9dfddd2f1bbc1cc1091c56d97bd98692aa6ba7ce6dd865f5073b969ff9412",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_parking.pmtiles"
+  },
+  {
+   "path": "public/world/ee_police_border.pmtiles",
+   "bytes": 208891,
+   "sha256": "e5e76e212c74d281717fbedf25453419864adc9821059037a8944b1e4b6c5b06",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_police_border.pmtiles"
+  },
+  {
+   "path": "public/world/ee_population.pmtiles",
+   "bytes": 954744,
+   "sha256": "30e8445864c9c8bcf456bba3343fe1d8f9496d45dded289fa7399a240afa4801",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_population.pmtiles"
+  },
+  {
+   "path": "public/world/ee_ports_airports.pmtiles",
+   "bytes": 473111,
+   "sha256": "64d79ea963a218e9b670f6c45f37dc1fc67af8d0485ac8b6dd73f3d3210af4d7",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_ports_airports.pmtiles"
+  },
+  {
+   "path": "public/world/ee_post_atm.pmtiles",
+   "bytes": 1059356,
+   "sha256": "225e01b7800668b3748a24b5fdabf246fc1d4d8d43a8705d97dbe36c2b87b6c4",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_post_atm.pmtiles"
+  },
+  {
+   "path": "public/world/ee_power_lines.pmtiles",
+   "bytes": 3847184,
+   "sha256": "d01ce4cf566b2650691d48061ab06c2f737a27f018fe826f65d647513545d0fe",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_power_lines.pmtiles"
+  },
+  {
+   "path": "public/world/ee_protected_areas.pmtiles",
+   "bytes": 2562441,
+   "sha256": "b9c5a83782fb84fd346774452146f6dcf943f080a245eb782c61595931cc3a75",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_protected_areas.pmtiles"
+  },
+  {
+   "path": "public/world/ee_rail_baltica.pmtiles",
+   "bytes": 97302,
+   "sha256": "ec2bb430dc5ea228fc64668a8879ce4baa4902b9011c375a649a644624600425",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_rail_baltica.pmtiles"
+  },
+  {
+   "path": "public/world/ee_railways.pmtiles",
+   "bytes": 736609,
+   "sha256": "09490a190798b6d36978c66a36d3ed59a62997c38be12ff2a44094ea62fe351d",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_railways.pmtiles"
+  },
+  {
+   "path": "public/world/ee_rescue_stations.pmtiles",
+   "bytes": 372005,
+   "sha256": "22dd282e3b86585153fb7c0341010b5a4ce4e260569872d95a5a8f5133a65492",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_rescue_stations.pmtiles"
+  },
+  {
+   "path": "public/world/ee_rmk_visitor.pmtiles",
+   "bytes": 676943,
+   "sha256": "e7953cbe9547ead156864c1b1814ad5b4e731869659d960ada2f43147f222b65",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_rmk_visitor.pmtiles"
+  },
+  {
+   "path": "public/world/ee_schools.pmtiles",
+   "bytes": 2043403,
+   "sha256": "754a1834cca6fe13041df55dc08842d8136c578004bb2cbf4563788836e5121a",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_schools.pmtiles"
+  },
+  {
+   "path": "public/world/ee_shelters.pmtiles",
+   "bytes": 344391,
+   "sha256": "40b973e105b08be0df67cce0d5e3d61fcc6e98a3a329499ff8c8fb016132dbc5",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_shelters.pmtiles"
+  },
+  {
+   "path": "public/world/ee_social_care.pmtiles",
+   "bytes": 755302,
+   "sha256": "bc7cc10291be0468a16c64429a115733cb74cd3a21473ddccc4cd68c7680348d",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_social_care.pmtiles"
+  },
+  {
+   "path": "public/world/ee_sports.pmtiles",
+   "bytes": 1805571,
+   "sha256": "f855c6d0de7500eb152a6908fd3b0ddc6162ca6ffbcc48c6e4346b7256778030",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_sports.pmtiles"
+  },
+  {
+   "path": "public/world/ee_springs_karst.pmtiles",
+   "bytes": 1083503,
+   "sha256": "3ec81ca0c5d00e51cd7832956cb63a5968b9fe21f14f04b1b6d9e176edd66d0f",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_springs_karst.pmtiles"
+  },
+  {
+   "path": "public/world/ee_traffic_accidents.pmtiles",
+   "bytes": 9812406,
+   "sha256": "396e00ba1c19e9f850b2742e2f76ede7e5c68dde4090c330058f78ec481e563e",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_traffic_accidents.pmtiles"
+  },
+  {
+   "path": "public/world/ee_waste_facilities.pmtiles",
+   "bytes": 1498529,
+   "sha256": "fe9bc90b4f1d9c239616ba3056c28aa7931fb26b80b5124f7811bc548cf5503f",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_waste_facilities.pmtiles"
+  },
+  {
+   "path": "public/world/ee_wastewater_plants.pmtiles",
+   "bytes": 1085465,
+   "sha256": "1642bfdb66e0e5bb785bd629feec32a5a4a03508354908140653671a10af255b",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_wastewater_plants.pmtiles"
+  },
+  {
+   "path": "public/world/ee_water_intakes.pmtiles",
+   "bytes": 1773041,
+   "sha256": "f516598ba23e39ecfce8adbc7b17e18bd9399db89cf02d71e915424c29feeae9",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_water_intakes.pmtiles"
+  },
+  {
+   "path": "public/world/ee_wind_turbines.pmtiles",
+   "bytes": 141205,
+   "sha256": "be5bf62b2bc60bed2603ef328cf236779faf8cebdccfc45a6aaf0917379abef4",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_wind_turbines.pmtiles"
+  },
+  {
    "path": "public/world/gb_admin_lad.pmtiles",
    "bytes": 6161446,
    "sha256": "21caab5c23c5006ec31ffa6fa320f04977ecc09d292cae74f46a778d86523025",

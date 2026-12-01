@@ -1,12 +1,12 @@
 // ⚠️ 自動產生，請勿手改：PULSE_DATA_ROOT=<pulse-data> npx tsx scripts/countries/gen-countries.ts
 // 正本：pulse-data countries/countries.json（網站與 MCP 共用；陣列順序是語意，判國先比國家順序、再比框順序）
-// source-sha256: 123bb19565625b5166dd0ad973e186e81f6bf201725cbc072b9c8749adfa4ad3
-// payload-sha256: 5d4f3865359bfd87d3619111be8e166f818838d99d53df26303bca9fd814afcb
+// source-sha256: 66fd8f8e871db3f175feac24ba742f23c0e8fa9b6447278b5662f597d4e6cf39
+// payload-sha256: d2417c206863369c4040e4b07dc578cdc3a43076f1765520cffccbac9610f81e
 
-export type CountryCode = "TW" | "JP" | "FR" | "GB" | "KR" | "CA" | "IE" | "PH" | "VN" | "TH" | "ID" | "CN" | "PR" | "GU" | "US" | "NO";
+export type CountryCode = "TW" | "JP" | "FR" | "GB" | "KR" | "CA" | "IE" | "PH" | "VN" | "TH" | "ID" | "CN" | "PR" | "GU" | "US" | "NO" | "EE";
 
 /** 國名 i18n 鍵（common.json 的 country.*）；寫成字面值，i18n 的「沒人用的 key」檢查才找得到。 */
-export const COUNTRY_LABEL_KEYS = { TW: "country.TW", JP: "country.JP", FR: "country.FR", GB: "country.GB", KR: "country.KR", CA: "country.CA", IE: "country.IE", PH: "country.PH", VN: "country.VN", TH: "country.TH", ID: "country.ID", CN: "country.CN", PR: "country.PR", GU: "country.GU", US: "country.US", NO: "country.NO" } as const;
+export const COUNTRY_LABEL_KEYS = { TW: "country.TW", JP: "country.JP", FR: "country.FR", GB: "country.GB", KR: "country.KR", CA: "country.CA", IE: "country.IE", PH: "country.PH", VN: "country.VN", TH: "country.TH", ID: "country.ID", CN: "country.CN", PR: "country.PR", GU: "country.GU", US: "country.US", NO: "country.NO", EE: "country.EE" } as const;
 
 export interface GeneratedCountry {
   code: CountryCode;
@@ -467,6 +467,55 @@ export const GENERATED_COUNTRIES: readonly GeneratedCountry[] =
       [12.531,67.563,12.731,67.763],
       [11.637,59.136,11.737,59.236],
       [11.495,59.018,11.595,59.118]
+    ]
+  },
+  {
+    "code": "EE",
+    "chip": "EE",
+    "timeZone": "Europe/Tallinn",
+    "camera": {"center":[25,58.65],"zoom":6.3,"pitch":0,"bearing":0},
+    "bboxes": [
+      [23.56,58.08,27.4,59.58],
+      [21.82,58.16,23.56,59.18],
+      [26.18,57.7,27.46,58.38],
+      [23.72,59.04,27.74,59.66],
+      [25.8,57.86,27.62,58.08],
+      [26.26,57.64,27.36,57.7],
+      [25.56,57.94,27.52,58.18],
+      [23.64,58,24.86,58.08],
+      [21.7,57.8,22.54,58.34],
+      [23.06,59.16,27.84,59.4],
+      [26.36,57.58,26.8,57.64],
+      [27.06,57.56,27.32,57.64],
+      [23.08,59.36,28.1,59.44],
+      [26.06,57.76,27.48,58.24],
+      [21.74,59,27.7,59.04],
+      [23.66,57.96,24.7,58],
+      [25.44,58,27.56,58.1],
+      [26.02,57.84,27.72,57.9],
+      [23.62,58.02,24.98,58.08],
+      [23.06,59.32,28,59.36],
+      [26.48,57.54,26.6,57.58],
+      [25.32,58.04,25.44,58.08],
+      [26.9,57.62,27.38,57.64],
+      [23.7,57.92,24.48,57.96],
+      [21.8,59.1,27.8,59.16],
+      [26.3,57.6,26.82,57.64],
+      [26.04,57.82,27.64,58],
+      [22.34,59.26,27.88,59.32],
+      [23.12,57.48,23.28,57.82],
+      [27.2,57.54,27.32,57.56],
+      [27.02,57.6,27.36,57.62],
+      [26.22,57.66,26.26,57.7],
+      [26.16,57.72,27.48,57.76],
+      [26.04,57.78,27.5,57.82],
+      [26.02,57.84,27.76,57.88],
+      [25.48,57.98,25.56,58],
+      [23.58,58.06,25.06,58.08],
+      [28.18,59.367,28.2,59.387],
+      [26.042,57.772,26.052,57.782],
+      [28.035,59.455,28.045,59.465],
+      [28.13,59.348,28.15,59.368]
     ]
   }
 ]
