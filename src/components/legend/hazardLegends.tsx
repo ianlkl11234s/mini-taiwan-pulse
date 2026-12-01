@@ -19,8 +19,9 @@ import { COLORS, RADIUS, FONT_SIZE } from "../../styles/designTokens";
 import { type LayerVisibility } from "../../types";
 import { ALERT_GROUPS, ALERT_GROUP_KEYS } from "../../data/disasterAlertTypes";
 import { NEWS_CATEGORIES } from "../../data/newsEventTypes";
-import { GLOBAL_EVENT_CATEGORIES, GLOBAL_EVENT_RELATION_COLOR, GLOBAL_EVENT_SEVERITIES, GLOBAL_EVENT_STORY_LINK_COLOR } from "../../data/globalEventsTypes";
+import { GLOBAL_EVENT_CATEGORIES, GLOBAL_EVENT_RELATION_COLOR, GLOBAL_EVENT_SEVERITIES, GLOBAL_EVENT_STORY_COLOR } from "../../data/globalEventsTypes";
 import { globalEventsViewStore } from "../../state/globalEventsViewStore";
+import { globalEventStoriesStore } from "../../state/globalEventStoriesStore";
 import { CWA_INTENSITY_BANDS } from "../../data/earthquakeReplayTypes";
 import { FIRE_STATION_CATS, FIRE_HYDRANT_CATS, FIRE_EVENT_CATS, FIRE_ISOCHRONE_BANDS } from "../../data/fireTypes";
 import { MOUNTAIN_RESCUE_CAUSES } from "../../data/mountainSafetyTypes";
@@ -638,6 +639,22 @@ function GlobalEventsStatus() {
   );
 }
 
+/** 「同一故事」圈：琥珀色空心圈色票＋說明；連結 RPC 不存在或失敗時改說暫時無法取得。 */
+function GlobalEventsStoryLegend() {
+  const t = useLegendTheme();
+  const i18n = useLocale();
+  const stories = useSyncExternalStore(globalEventStoriesStore.subscribe, globalEventStoriesStore.getSnapshot, globalEventStoriesStore.getSnapshot);
+  const ring = t.isDark ? GLOBAL_EVENT_STORY_COLOR.dark : GLOBAL_EVENT_STORY_COLOR.light;
+  return (
+    <>
+      <LegendRow swatch={<SwatchDot color="transparent" opacity={1} stroke={ring} strokeWidth={2} />}>
+        {i18n.t(stories.status === "unavailable" ? "legend.hazard.globalStoryUnavailable" : "legend.hazard.globalStory")}
+      </LegendRow>
+      {stories.status === "unavailable" ? null : <LegendNote style={{ marginTop: 2, lineHeight: 1.35 }}>{i18n.t("legend.hazard.globalStoryNote")}</LegendNote>}
+    </>
+  );
+}
+
 export function GlobalEventsLegend() {
   const t = useLegendTheme();
   const i18n = useLocale();
@@ -666,7 +683,7 @@ export function GlobalEventsLegend() {
         <br />{i18n.t("legend.hazard.globalOutline")}
       </LegendNote>
       <LegendRow swatch={<SwatchLine color={GLOBAL_EVENT_RELATION_COLOR} width={1.5} />}>{i18n.t("legend.hazard.globalLineAssoc")}</LegendRow>
-      <LegendRow swatch={<SwatchLine color={GLOBAL_EVENT_STORY_LINK_COLOR} width={1.5} dash={[2, 2]} />}>{i18n.t("legend.hazard.globalLineStory")}</LegendRow>
+      <GlobalEventsStoryLegend />
       <div style={{ display: "flex", gap: 9, marginTop: 4, fontSize: FONT_SIZE.xs, color: t.textDim }}>
         <span><span style={{ color: "#facc15" }}>○</span> {i18n.t("legend.hazard.globalNew")}</span>
         <span><span style={{ color: "#38bdf8" }}>○</span> {i18n.t("legend.hazard.globalUpdated")}</span>

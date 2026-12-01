@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef } from "react";
 import type { CircleLayer, GeoJSONSource, Map as MapboxMap, MapMouseEvent } from "mapbox-gl";
 import {
+  fetchGlobalEventCandidateLinksWindow,
   fetchGlobalEventsCurrent,
   fetchGlobalEventsWindow,
   fetchGlobalEventCandidatesWindow,
@@ -9,17 +10,24 @@ import {
   type GlobalEventPoint,
   type GlobalEventTransitionKind,
   type GlobalEventCandidate,
+  type GlobalEventCandidateLink,
   type GlobalEventRecord,
 } from "../data/globalEventsLoader";
 import {
-  GLOBAL_EVENT_CATEGORY_COLOR_EXPR, GLOBAL_EVENT_STORY_LINK_COLOR,
+  GLOBAL_EVENT_CATEGORY_COLOR_EXPR, GLOBAL_EVENT_STORY_COLOR,
 } from "../data/globalEventsTypes";
+import {
+  buildGlobalEventStories, globalEventStoryLabelPlacement, globalEventStoryRadius,
+  globalEventStoryRingImage, globalEventStoryShortTitle, packGlobalEventStoryCircles, reservedRadiusForPoints,
+  visibleGlobalEventStories, type GlobalEventStoryIndex,
+} from "../data/globalEventStories";
+import { globalEventStoriesStore } from "../state/globalEventStoriesStore";
 import { keepLoadingUntilMapIdle } from "../lib/loadingRegistry";
 import { timeStore } from "../state/timeStore";
 import type { TimeMode } from "../types";
 import { useMapReadyTick } from "./useMapReadyTick";
 import { hookLineLayout, hookLineOpacity, hookLinePaint, hookLineWidth } from "../map/lineFillSpec";
-import { GLOBAL_EVENT_ICON_RADIUS, GLOBAL_EVENT_LABEL_MIN_ZOOM, GLOBAL_EVENT_STORY_LIST_MAX, filterGlobalEvents, firstPointFeatureByEvent, globalEventShortLabel, globalEventRelations, globalEventStoryLinks, layoutGlobalEventPoints, recentGlobalEventWindow, selectGlobalEventsOverview, type GlobalEventsView } from "../data/globalEventsPresentation";
+import { GLOBAL_EVENT_ICON_RADIUS, GLOBAL_EVENT_LABEL_MIN_ZOOM, filterGlobalEvents, firstPointFeatureByEvent, globalEventShortLabel, globalEventRelations, layoutGlobalEventPoints, recentGlobalEventWindow, selectGlobalEventsOverview, type GlobalEventsView } from "../data/globalEventsPresentation";
 import { globalEventsViewStore } from "../state/globalEventsViewStore";
 import { startThrottledRaf } from "../utils/throttledRaf";
 import { badgeLabelLayout, labelHaloPaint, poiLabelLayout } from "../map/mapStyleScale";
@@ -29,15 +37,17 @@ export const GLOBAL_EVENTS_LAYER_ID = "global-events-current-circle";
 export const GLOBAL_EVENTS_PULSE_LAYER_ID = "global-events-current-pulse";
 export const GLOBAL_EVENTS_RELATIONS_LAYER_ID = "global-events-relations-line";
 export const GLOBAL_EVENTS_CLUSTER_LAYER_ID = "global-events-clusters-circle";
-/** 「可能同一件事」虛線：不同報導標題相近（不代表移動、因果或先後）。 */
-export const GLOBAL_EVENTS_STORY_LINKS_LAYER_ID = "global-events-story-links-line";
+/** 「同一故事」圈（語意連結的連通分量，gis-platform 580）；成員點收進圈裡。 */
+export const GLOBAL_EVENTS_STORY_LAYER_ID = "global-events-story-circle";
+const STORY_CENTER_LAYER_ID = "global-events-story-center";
 const RELATIONS_SOURCE_ID = "global-events-relations";
-const STORY_LINKS_SOURCE_ID = "global-events-story-links";
+const STORY_SOURCE_ID = "global-events-stories";
 const CONNECTORS_SOURCE_ID = "global-events-connectors";
 const CLUSTERS_SOURCE_ID = "global-events-clusters";
 const CONNECTORS_LAYER_ID = "global-events-connectors-line";
 const CLUSTER_LABEL_LAYER_ID = "global-events-clusters-label";
 const POINT_IMAGE_ID = "global-events-point-sdf";
+const STORY_CENTER_SCALE = 4.5 / GLOBAL_EVENT_ICON_RADIUS;
 
 const EMPTY: GeoJSON.FeatureCollection<GeoJSON.Point> = {
   type: "FeatureCollection",
@@ -109,9 +119,23 @@ function ensurePointImage(map: MapboxMap): void {
   if (!map.hasImage(POINT_IMAGE_ID)) map.addImage(POINT_IMAGE_ID, globalEventPointImage(), { sdf: true, pixelRatio: 2 });
 }
 
+function storyImageId(radius: number, dark: boolean, selected: boolean): string {
+  return `global-events-story-ring-${dark ? "d" : "l"}-${radius}${selected ? "-sel" : ""}`;
+}
+
+/** 每個用到的半徑各一張圈圖（描邊寬度固定，不能用一張圖縮放）。 */
+function ensureStoryImages(map: MapboxMap, radii: Iterable<number>, dark: boolean): void {
+  for (const radius of radii) {
+    const plain = storyImageId(radius, dark, false);
+    if (!map.hasImage(plain)) map.addImage(plain, globalEventStoryRingImage(radius, dark ? GLOBAL_EVENT_STORY_COLOR.dark : GLOBAL_EVENT_STORY_COLOR.light, 2, 0.18), { pixelRatio: 2 });
+    const selected = storyImageId(radius, dark, true);
+    if (!map.hasImage(selected)) map.addImage(selected, globalEventStoryRingImage(radius, dark ? GLOBAL_EVENT_STORY_COLOR.selectedDark : GLOBAL_EVENT_STORY_COLOR.selectedLight, 3.5, 0.24), { pixelRatio: 2 });
+  }
+}
+
 function ensureLayers(map: MapboxMap, isDarkTheme: boolean): void {
   ensurePointImage(map);
-  for (const id of [RELATIONS_SOURCE_ID, STORY_LINKS_SOURCE_ID, CONNECTORS_SOURCE_ID, CLUSTERS_SOURCE_ID]) {
+  for (const id of [RELATIONS_SOURCE_ID, STORY_SOURCE_ID, CONNECTORS_SOURCE_ID, CLUSTERS_SOURCE_ID]) {
     if (!map.getSource(id)) map.addSource(id, { type: "geojson", data: EMPTY });
   }
   if (!map.getLayer(GLOBAL_EVENTS_RELATIONS_LAYER_ID)) map.addLayer({
@@ -119,17 +143,42 @@ function ensureLayers(map: MapboxMap, isDarkTheme: boolean): void {
     layout: hookLineLayout("globalEvents", GLOBAL_EVENTS_RELATIONS_LAYER_ID),
     paint: hookLinePaint("globalEvents", GLOBAL_EVENTS_RELATIONS_LAYER_ID, { "line-color": "#94a3b8", "line-width": 1, "line-opacity": 0.22 }, { "line-color": "#94a3b8", "line-width": 1, "line-opacity": 0.22 }),
   });
-  if (!map.getLayer(GLOBAL_EVENTS_STORY_LINKS_LAYER_ID)) map.addLayer({
-    id: GLOBAL_EVENTS_STORY_LINKS_LAYER_ID, type: "line", source: STORY_LINKS_SOURCE_ID,
-    layout: hookLineLayout("globalEvents", GLOBAL_EVENTS_STORY_LINKS_LAYER_ID),
-    paint: hookLinePaint("globalEvents", GLOBAL_EVENTS_STORY_LINKS_LAYER_ID,
-      { "line-color": GLOBAL_EVENT_STORY_LINK_COLOR, "line-width": 1.5, "line-opacity": 0.35, "line-dasharray": [2, 2] },
-      { "line-color": GLOBAL_EVENT_STORY_LINK_COLOR, "line-width": 1.5, "line-opacity": 0.35, "line-dasharray": [2, 2] }),
-  });
   if (!map.getLayer(CONNECTORS_LAYER_ID)) map.addLayer({
     // Keep legacy IDs, but render only the actual shared location, never an offset line endpoint.
     id: CONNECTORS_LAYER_ID, type: "circle", source: CONNECTORS_SOURCE_ID,
     paint: { "circle-color": "#94a3b8", "circle-radius": 2, "circle-opacity": 0.5 },
+  });
+  // 故事圈在點的下面：圈內（非成員）的點仍點得到；數字圈在點上面，所以也蓋在圈上。
+  if (!map.getLayer(GLOBAL_EVENTS_STORY_LAYER_ID)) map.addLayer({
+    id: GLOBAL_EVENTS_STORY_LAYER_ID, type: "symbol", source: STORY_SOURCE_ID,
+    layout: {
+      "icon-image": ["get", "story_image"],
+      "icon-offset": ["get", "icon_offset"],
+      "icon-allow-overlap": true, "icon-ignore-placement": true, "icon-padding": 0,
+      "icon-pitch-alignment": "viewport", "icon-rotation-alignment": "viewport",
+      // 20 則以上的故事全球縮放就出標籤，其餘 z3 起；文字互撞自動隱藏，圈永遠保留。
+      "text-field": ["step", ["zoom"], ["case", [">=", ["get", "story_size"], 20], ["get", "story_label"], ""], 3, ["get", "story_label"]],
+      "text-optional": true,
+      ...poiLabelLayout(),
+      "text-max-width": 12,
+      "text-anchor": ["get", "text_anchor"],
+      "text-offset": ["get", "text_offset"],
+      "text-font": ["DIN Pro Medium", "Arial Unicode MS Regular"],
+      "symbol-sort-key": ["-", 0, ["get", "story_size"]],
+    },
+    paint: { "text-color": isDarkTheme ? "#fde68a" : "#78350f", ...labelHaloPaint(isDarkTheme) },
+  });
+  if (!map.getLayer(STORY_CENTER_LAYER_ID)) map.addLayer({
+    // 圈中心一顆分類色小點（故事裡最多的分類）：成員收起來時仍看得出是哪類事件；展開後不畫。
+    id: STORY_CENTER_LAYER_ID, type: "symbol", source: STORY_SOURCE_ID,
+    filter: ["!", ["get", "expanded"]],
+    layout: {
+      "icon-image": POINT_IMAGE_ID, "icon-size": STORY_CENTER_SCALE,
+      "icon-offset": ["get", "center_offset"],
+      "icon-allow-overlap": true, "icon-ignore-placement": true,
+      "icon-pitch-alignment": "viewport", "icon-rotation-alignment": "viewport",
+    },
+    paint: { "icon-color": GLOBAL_EVENT_CATEGORY_COLOR_EXPR, "icon-halo-color": "#0f172a", "icon-halo-width": 1 },
   });
   if (!map.getSource(SOURCE_ID)) {
     map.addSource(SOURCE_ID, { type: "geojson", data: EMPTY });
@@ -212,7 +261,7 @@ function ensureLayers(map: MapboxMap, isDarkTheme: boolean): void {
 function setLayerVisibility(map: MapboxMap, visible: boolean): void {
   const value = visible ? "visible" : "none";
   for (const id of [GLOBAL_EVENTS_LAYER_ID, GLOBAL_EVENTS_PULSE_LAYER_ID, GLOBAL_EVENTS_RELATIONS_LAYER_ID,
-    GLOBAL_EVENTS_STORY_LINKS_LAYER_ID, CONNECTORS_LAYER_ID, GLOBAL_EVENTS_CLUSTER_LAYER_ID, CLUSTER_LABEL_LAYER_ID]) {
+    GLOBAL_EVENTS_STORY_LAYER_ID, STORY_CENTER_LAYER_ID, CONNECTORS_LAYER_ID, GLOBAL_EVENTS_CLUSTER_LAYER_ID, CLUSTER_LABEL_LAYER_ID]) {
     if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", value);
   }
 }
@@ -256,13 +305,16 @@ export function useGlobalEventsLayer(
   const selectedRef = useRef(selectedEventId);
   selectedRef.current = selectedEventId;
   const displayedRowsRef = useRef<GlobalEventPoint[]>([]);
-  /** eventId → 可能同一件事的其他 eventId；feed() 每次重算，applyPaint 讀它做點選加亮。 */
-  const storyNeighboursRef = useRef(new Map<string, Set<string>>());
+  /** 「同一故事」：連結（null＝RPC 不存在或失敗）、目前畫面的故事索引、展開中的故事。 */
+  const linksRef = useRef<GlobalEventCandidateLink[] | null>(null);
+  const storyIndexRef = useRef<GlobalEventStoryIndex>({ stories: new Map(), storyOf: new Map() });
+  const storyCacheRef = useRef<{ key: string; index: GlobalEventStoryIndex } | null>(null);
+  const expandedStoriesRef = useRef(new Set<string>());
+  /** 圈避讓用的整數縮放；縮放跨過整數時重排（低縮放的 2 則故事門檻也在這時切換）。 */
+  const layoutZoomRef = useRef<number | null>(null);
   const expandedGroupsRef = useRef(new Set<string>());
   /** 精簡 RPC 在伺服器端藏掉的雜訊候選數（走舊 RPC 時為 0，雜訊在前端過濾並自己計數）。 */
   const serverNoiseRef = useRef(0);
-  /** 同一批事件只算一次「可能同一件事」（7 天全量約 0.7 秒）；展開群聚、pulse 轉場不重算。 */
-  const storyCacheRef = useRef<{ key: string; story: ReturnType<typeof globalEventStoryLinks> } | null>(null);
   const fedFeaturesRef = useRef<Map<string, { properties: Record<string, unknown>; coords: [number, number] }>>(new Map());
   opacityRef.current = opacity;
   themeRef.current = isDarkTheme;
@@ -270,8 +322,10 @@ export function useGlobalEventsLayer(
   const applyPaint = useCallback((map: MapboxMap) => {
     const safeOpacity = Math.max(0, Math.min(1, opacityRef.current));
     const selected = selectedRef.current ?? "";
-    // 點選後：自己與「可能同一件事」的事件加亮，其餘變淡；沒選時一律原樣。
-    const related = selected && relationsRef.current ? [...(storyNeighboursRef.current.get(selected) ?? [])] : [];
+    // 點選故事圈或故事成員後：同一故事的成員加亮，其餘變淡；沒選或不屬於故事時一律原樣。
+    const index = storyIndexRef.current;
+    const selectedStory = selected ? index.stories.get(selected) ?? index.stories.get(index.storyOf.get(selected) ?? "") : undefined;
+    const related = selectedStory ? selectedStory.memberIds.filter((id) => id !== selected) : [];
     const isRelated = ["in", ["get", "event_id"], ["literal", related]];
     if (map.getLayer(GLOBAL_EVENTS_LAYER_ID)) {
       const labelHalo = labelHaloPaint(themeRef.current);
@@ -285,15 +339,16 @@ export function useGlobalEventsLayer(
       map.setPaintProperty(GLOBAL_EVENTS_LAYER_ID, "icon-halo-color", ["case", ["==", ["get", "event_id"], selected], "#facc15",
         isRelated, "#fbbf24", ["==", ["get", "research_status"], "ai_assessed"], "#e2e8f0", "#0f172a"]);
     }
-    if (map.getLayer(GLOBAL_EVENTS_STORY_LINKS_LAYER_ID)) {
-      const touchesSelected = ["any", ["==", ["get", "event_id"], selected], ["==", ["get", "related_event_id"], selected]];
-      map.setLayoutProperty(GLOBAL_EVENTS_STORY_LINKS_LAYER_ID, "visibility", relationsRef.current ? "visible" : "none");
-      map.setPaintProperty(GLOBAL_EVENTS_STORY_LINKS_LAYER_ID, "line-opacity", hookLineOpacity("globalEvents", GLOBAL_EVENTS_STORY_LINKS_LAYER_ID,
-        selected ? ["case", touchesSelected, safeOpacity * 0.95, safeOpacity * 0.06] : safeOpacity * 0.35,
-        ["case", ["==", ["get", "event_id"], ""], 0.95, 0.35]));
-      map.setPaintProperty(GLOBAL_EVENTS_STORY_LINKS_LAYER_ID, "line-width", hookLineWidth("globalEvents", GLOBAL_EVENTS_STORY_LINKS_LAYER_ID,
-        selected ? ["case", touchesSelected, 2.5, 1.5] : 1.5, ["case", ["==", ["get", "event_id"], ""], 2.5, 1.5]));
+    if (map.getLayer(GLOBAL_EVENTS_STORY_LAYER_ID)) {
+      const dark = themeRef.current;
+      map.setLayoutProperty(GLOBAL_EVENTS_STORY_LAYER_ID, "icon-image", selectedStory
+        ? ["case", ["==", ["get", "story_id"], selectedStory.storyId], ["get", "story_image_sel"], ["get", "story_image"]] : ["get", "story_image"]);
+      map.setPaintProperty(GLOBAL_EVENTS_STORY_LAYER_ID, "icon-opacity", safeOpacity);
+      map.setPaintProperty(GLOBAL_EVENTS_STORY_LAYER_ID, "text-opacity", safeOpacity);
+      map.setPaintProperty(GLOBAL_EVENTS_STORY_LAYER_ID, "text-color", dark ? "#fde68a" : "#78350f");
+      map.setPaintProperty(GLOBAL_EVENTS_STORY_LAYER_ID, "text-halo-color", labelHaloPaint(dark)["text-halo-color"]);
     }
+    if (map.getLayer(STORY_CENTER_LAYER_ID)) map.setPaintProperty(STORY_CENTER_LAYER_ID, "icon-opacity", safeOpacity);
     if (map.getLayer(GLOBAL_EVENTS_RELATIONS_LAYER_ID)) {
       map.setLayoutProperty(GLOBAL_EVENTS_RELATIONS_LAYER_ID, "visibility", relationsRef.current ? "visible" : "none");
       map.setPaintProperty(GLOBAL_EVENTS_RELATIONS_LAYER_ID, "line-opacity", hookLineOpacity("globalEvents", GLOBAL_EVENTS_RELATIONS_LAYER_ID, ["case", ["==", ["get", "event_id"], selected], safeOpacity * 0.9, safeOpacity * 0.22], ["case", ["==", ["get", "event_id"], ""], 0.9, 0.22]));
@@ -367,32 +422,65 @@ export function useGlobalEventsLayer(
 
     const feed = (events: readonly GlobalEventPoint[], transitions = new Map<string, GlobalEventTransitionKind>()) => {
       displayedRowsRef.current = [...events];
-      const layout = layoutGlobalEventPoints(events, expandedGroupsRef.current);
+      // 「同一故事」：只用目前畫面上的（已篩選）事件與兩端都在的連結；同一批事件與連結只算一次。
+      const links = linksRef.current;
+      const storyKey = `${links?.length ?? "none"}|${events.map((event) => `${event.eventId}@${event.versionId}`).join("|")}`;
+      if (storyCacheRef.current?.key !== storyKey) {
+        storyCacheRef.current = { key: storyKey, index: links ? buildGlobalEventStories(events, links) : { stories: new Map(), storyOf: new Map() } };
+      }
+      const index = storyCacheRef.current.index;
+      storyIndexRef.current = index;
+      for (const storyId of [...expandedStoriesRef.current]) if (!index.stories.has(storyId)) expandedStoriesRef.current.delete(storyId);
+      const zoom = map.getZoom();
+      const shown = visibleGlobalEventStories(index, zoom);
+      const shownIds = new Set(shown.map((story) => story.storyId));
+      // 收進圈裡的成員：畫出來的故事、且沒展開。低縮放沒畫的 2 則故事，成員維持一般點。
+      const isCollapsed = (eventId: string) => {
+        const storyId = index.storyOf.get(eventId);
+        return !!storyId && shownIds.has(storyId) && !expandedStoriesRef.current.has(storyId);
+      };
+      const pointEvents = events.filter((event) => !isCollapsed(event.eventId));
+      const layout = layoutGlobalEventPoints(pointEvents, expandedGroupsRef.current);
       const collection = layout.points;
-      const storyKey = events.map((event) => `${event.eventId}@${event.versionId}`).join("|");
-      if (storyCacheRef.current?.key !== storyKey) storyCacheRef.current = { key: storyKey, story: globalEventStoryLinks(events) };
-      const story = storyCacheRef.current.story;
-      storyNeighboursRef.current = story.neighbours;
       for (const feature of collection.features) {
         if (!feature.properties) continue;
         const eventId = String(feature.properties.event_id);
         feature.properties.transition_kind = transitions.get(eventId) ?? null;
-        const related = story.related.get(eventId) ?? [];
-        feature.properties.story_link_count = related.length;
-        // popup 清單只帶前幾則（標題＋id），其餘寫「還有 N 則」；大型事件會有上百則。
-        feature.properties.story_links = JSON.stringify(related.slice(0, GLOBAL_EVENT_STORY_LIST_MAX).map((item) => ({ id: item.eventId, title: item.title })));
-        const entities = story.entityLinks.get(eventId);
-        feature.properties.entity_link_count = entities?.size ?? 0;
-        feature.properties.entity_names = JSON.stringify([...new Set([...(entities?.values() ?? [])].flat())].slice(0, 6));
+        feature.properties.story_id = index.storyOf.get(eventId) ?? "";
         feature.properties.label_short = globalEventShortLabel(String(feature.properties.title_zh_tw ?? ""));
       }
+      // 圈的避讓：代表地點上原本還畫著的點／數字圈先保留位置；以整數縮放計算，跨整數縮放時重排（見 onZoom）。
+      const pointsAt = new Map<string, number>();
+      for (const event of pointEvents) {
+        const key = event.coordinates.map((value) => value.toFixed(6)).join(",");
+        pointsAt.set(key, (pointsAt.get(key) ?? 0) + 1);
+      }
+      const reservedAt = new Map([...pointsAt].map(([key, count]) => [key, reservedRadiusForPoints(count)] as const));
+      layoutZoomRef.current = Math.floor(zoom);
+      const offsets = packGlobalEventStoryCircles(shown, layoutZoomRef.current, reservedAt);
+      const dark = themeRef.current;
+      ensureStoryImages(map, new Set(shown.map((story) => globalEventStoryRadius(story.size))), dark);
+      const storyFeatures: GeoJSON.Feature<GeoJSON.Point>[] = shown.map((story) => {
+        const radius = globalEventStoryRadius(story.size);
+        const [ox, oy] = offsets.get(story.storyId) ?? [0, 0];
+        return { type: "Feature", geometry: { type: "Point", coordinates: story.anchor.coordinates }, properties: {
+          // event_id＝storyId：點圈後 featureInfo 的 event_id 讓 applyPaint 知道選了哪個故事
+          event_id: story.storyId, story_id: story.storyId, story_size: story.size, category: story.category,
+          title_zh_tw: story.title, expanded: expandedStoriesRef.current.has(story.storyId),
+          story_image: storyImageId(radius, dark, false), story_image_sel: storyImageId(radius, dark, true),
+          icon_offset: [ox, oy], center_offset: [ox / STORY_CENTER_SCALE, oy / STORY_CENTER_SCALE],
+          story_label: `${globalEventStoryShortTitle(story.title)} · ${story.size}`,
+          ...globalEventStoryLabelPlacement(ox, oy, radius),
+        } };
+      });
+      globalEventStoriesStore.set({ stories: index.stories, expanded: new Set(expandedStoriesRef.current) });
       fedFeaturesRef.current = firstPointFeatureByEvent(collection.features as GeoJSON.Feature<GeoJSON.Geometry, Record<string, unknown>>[]);
       const source = map.getSource(SOURCE_ID) as GeoJSONSource | undefined;
       source?.setData(collection);
       (map.getSource(CONNECTORS_SOURCE_ID) as GeoJSONSource | undefined)?.setData(layout.anchors);
       (map.getSource(CLUSTERS_SOURCE_ID) as GeoJSONSource | undefined)?.setData(layout.clusters);
-      (map.getSource(RELATIONS_SOURCE_ID) as GeoJSONSource | undefined)?.setData(globalEventRelations(events));
-      (map.getSource(STORY_LINKS_SOURCE_ID) as GeoJSONSource | undefined)?.setData(story.lines);
+      (map.getSource(RELATIONS_SOURCE_ID) as GeoJSONSource | undefined)?.setData(globalEventRelations(pointEvents));
+      (map.getSource(STORY_SOURCE_ID) as GeoJSONSource | undefined)?.setData({ type: "FeatureCollection", features: storyFeatures });
       applyPaint(map);
       startPulse(map, transitions);
     };
@@ -459,6 +547,9 @@ export function useGlobalEventsLayer(
         // 舊資料已經不代表這個 window，清空並顯示 loading。
         allEventsRef.current = [];
         candidatesRef.current = [];
+        linksRef.current = null;
+        expandedStoriesRef.current.clear();
+        globalEventStoriesStore.set({ status: includeAI ? "loading" : "idle" });
         signatureRef.current = "";
         listSignatureRef.current = "";
         feed([]);
@@ -480,8 +571,18 @@ export function useGlobalEventsLayer(
               message: `AI 初判載入中 ${loadedCandidates.toLocaleString()}/${totalCandidates.toLocaleString()} 件…` });
           },
         }) : Promise.resolve({ rows: [], totalCandidates: 0, partial: false, continuation: null, noiseCandidates: null }),
-      ]).then(([published, candidates]) => {
+        // 「同一故事」語意連結（580）與候選平行讀；只有 AI 初判才有連結。
+        includeAI ? fetchGlobalEventCandidateLinksWindow(bounds.start, bounds.end, candidateAbort.signal) : Promise.resolve(null),
+      ]).then(([published, candidates, storyLinks]) => {
         if (cancelled || request !== requestRef.current) return;
+        // 連結 RPC 不存在（null）或讀取失敗：不畫圈、圖例說明暫時無法取得，地圖其他部分照常。
+        // 同一視窗的背景刷新失敗時保留上一批連結。
+        if (storyLinks.status === "fulfilled") {
+          linksRef.current = storyLinks.value?.links ?? null;
+          globalEventStoriesStore.set({ status: !includeAI ? "idle" : linksRef.current ? "ready" : "unavailable" });
+        } else if (!linksRef.current) {
+          globalEventStoriesStore.set({ status: "unavailable" });
+        }
         const errors = [published, candidates].filter((result) => result.status === "rejected");
         const status = errors.length === 2 ? "error" : errors.length ? "partial" : "ready";
         const message = errors.length ? `${published.status === "rejected" ? "研究事件" : "AI 初判"}資料載入失敗，並非零件。`
@@ -511,7 +612,9 @@ export function useGlobalEventsLayer(
       // 判斷是否向前跨過 display_from；不可在 fetch 完成時重設成新 cursor。
       const resolvedFrom = transitionFromTime ?? previousTimeRef.current ?? timeStore.getTime();
       if (!bounds) return;
-      loadSituation(view === "timeline" ? { ...bounds, start: new Date(Date.parse(bounds.start) - days * 86_400_000).toISOString() } : bounds, false, resolvedFrom);
+      // 跟隨時間軸往回 days 天；RPC 視窗上限 31 天（選 30 天時，時間軸視窗較早的幾天可能少掉回看）。
+      const timelineStart = Math.max(Date.parse(bounds.start) - days * 86_400_000, Date.parse(bounds.end) - 31 * 86_400_000);
+      loadSituation(view === "timeline" ? { ...bounds, start: new Date(timelineStart).toISOString() } : bounds, false, resolvedFrom);
     };
 
     // 跨日 scrub 常常連續觸發多次 window 變化（拖曳游標經過好幾天），trailing debounce
@@ -552,6 +655,9 @@ export function useGlobalEventsLayer(
     };
     map.on("click", onClick);
     globalEventsViewStore.setSelectHandler((entry) => {
+      // 收在故事圈裡的成員：先展開該故事，成員點才畫得出來（popup 才換得過去）。
+      const storyId = storyIndexRef.current.storyOf.get(entry.eventId);
+      if (storyId) expandedStoriesRef.current.add(storyId);
       // 與 popup／選取標記（featureLookup）同一個地點：取 fed 的第一個 feature
       const coordinates = fedFeaturesRef.current.get(entry.eventId)?.coords
         ?? displayedRowsRef.current.find((row) => row.eventId === entry.eventId)?.coordinates;
@@ -561,6 +667,15 @@ export function useGlobalEventsLayer(
       feed(displayedRowsRef.current);
     });
     globalEventsViewStore.setFeatureLookup((eventId) => fedFeaturesRef.current.get(eventId) ?? null);
+    globalEventStoriesStore.setToggleHandler((storyId, expand) => {
+      if (expand) expandedStoriesRef.current.add(storyId); else expandedStoriesRef.current.delete(storyId);
+      feed(displayedRowsRef.current);
+    });
+    // 縮放跨過整數時重排圈的避讓（也切換低縮放「只畫 3 則以上」的門檻）。
+    const onZoom = () => {
+      if (Math.floor(map.getZoom()) !== layoutZoomRef.current) feed(displayedRowsRef.current);
+    };
+    map.on("zoomend", onZoom);
 
     let refreshTimer: ReturnType<typeof setInterval> | undefined;
     if (view === "recent7d") {
@@ -588,6 +703,9 @@ export function useGlobalEventsLayer(
       clearInterval(refreshTimer);
       globalEventsViewStore.setSelectHandler(null);
       globalEventsViewStore.setFeatureLookup(null);
+      globalEventStoriesStore.setToggleHandler(null);
+      globalEventStoriesStore.reset();
+      map.off("zoomend", onZoom);
       // 圖層關閉／unmount：清空共用 store，避免 IntelPanel 之後重新開啟時
       // 先閃一下上一輪的殘留 entries／status。
       globalEventsViewStore.set({ entries: [], status: "idle", message: null, windowLabel: "最近七天", noiseHidden: 0 });

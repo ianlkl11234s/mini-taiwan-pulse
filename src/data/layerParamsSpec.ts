@@ -2110,8 +2110,9 @@ const STATIC_LAYER_PARAMS_SPEC = {
       out: "globalEventsMinSeverity", encodeNumeric: true,
     },
     {
+      // 30 天：候選與「同一故事」連結 RPC 的視窗上限都是 31 天（gis-platform 567／580）。
       kind: "select", name: "globalEventsDays", label: "過去", default: "1",
-      options: [{ label: "1 天", value: "1" }, { label: "3 天", value: "3" }, { label: "7 天", value: "7" }],
+      options: [{ label: "1 天", value: "1" }, { label: "3 天", value: "3" }, { label: "7 天", value: "7" }, { label: "30 天", value: "30" }],
       out: "globalEventsDays", encodeNumeric: true,
     },
     { kind: "select", name: "globalEventsView", label: "時間範圍", default: "recent7d", options: [
