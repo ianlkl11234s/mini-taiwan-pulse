@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { MercatorCoordinate } from "mapbox-gl";
+import { toMercatorGround } from "../utils/coordinates";
 import type { FrameBudget, FrameHead, FrameTrail, TrackFrame } from "../gfw-v4-bench/types";
 
 export interface GfwV4ViewBounds {
@@ -166,7 +166,7 @@ export class GfwV4TrackScene {
     const palette = this.isDark ? DARK_COLORS : LIGHT_COLORS;
     const headScale = 2.8 / (512 * 2 ** zoom);
     visible.heads.forEach((head, index) => {
-      const position = MercatorCoordinate.fromLngLat([head.lon, head.lat], 0);
+      const position = toMercatorGround(head.lat, head.lon);
       const scale = headScale * (1 + Math.min(3, Math.sqrt(head.members.length) - 1) * 0.35);
       this.matrix.makeScale(scale, scale, scale);
       this.matrix.setPosition(position.x, position.y, position.z);
@@ -189,7 +189,7 @@ export class GfwV4TrackScene {
       for (let index = 0; index < trail.coordinates.length - 1 && vertex + 1 < maxVertices; index++) {
         const pair = [trail.coordinates[index]!, trail.coordinates[index + 1]!] as const;
         for (const [lon, lat] of pair) {
-          const point = MercatorCoordinate.fromLngLat([lon, lat], 0);
+          const point = toMercatorGround(lat, lon);
           const offset = vertex * 3;
           this.trailPositions[offset] = point.x;
           this.trailPositions[offset + 1] = point.y;
@@ -228,7 +228,7 @@ export class GfwV4TrackScene {
     const colors = [palette.fishing, palette.cargo, palette.passenger, palette.carrier, palette.other, palette.unknown] as const;
     const headScale = 2.8 / (512 * 2 ** zoom);
     for (let index = 0; index < headCount; index++) {
-      const position = MercatorCoordinate.fromLngLat([frame.points[index * 2]!, frame.points[index * 2 + 1]!], 0);
+      const position = toMercatorGround(frame.points[index * 2 + 1]!, frame.points[index * 2]!);
       const members = frame.memberCounts?.[index] ?? 1;
       const scale = headScale * (1 + Math.min(3, Math.sqrt(members) - 1) * 0.35);
       this.matrix.makeScale(scale, scale, scale);
@@ -252,7 +252,7 @@ export class GfwV4TrackScene {
       for (let index = 0; index < segmentCount; index += 1) {
         const color = colors[frame.segmentBuckets[index]!] ?? palette.mixed;
         for (let endpoint = 0; endpoint < 2; endpoint += 1) {
-          const offset = (index * 4) + endpoint * 2; const point = MercatorCoordinate.fromLngLat([frame.segments[offset]!, frame.segments[offset + 1]!], 0); const vertex = index * 2 + endpoint; const out = vertex * 3; const colorOut = vertex * 4;
+          const offset = (index * 4) + endpoint * 2; const point = toMercatorGround(frame.segments[offset + 1]!, frame.segments[offset]!); const vertex = index * 2 + endpoint; const out = vertex * 3; const colorOut = vertex * 4;
           this.trailPositions[out] = point.x; this.trailPositions[out + 1] = point.y; this.trailPositions[out + 2] = point.z;
           this.trailColors[colorOut] = Math.round(color.r * 255); this.trailColors[colorOut + 1] = Math.round(color.g * 255); this.trailColors[colorOut + 2] = Math.round(color.b * 255); this.trailColors[colorOut + 3] = frame.segmentAlphas?.[index] ?? 255;
         }

@@ -32,6 +32,7 @@
   "legend.urban.unvalued": "未估值（非市場建物）",
   "legend.urban.nightNote": "樓層越高光越亮 · 橘白交錯 · 建議搭深色底圖",
   "legend.urban.valueNote": "房+地合計市值（土地價已含在實價單價內）· 全台市場合計 ≈ 204 兆 · z13+ 才可逐棟看",
+  "legend.urban.coverageNote": "建物輪廓取自 GlobalBuildingAtlas，OSM 稀疏區（如中永和）涵蓋不足，空白處不代表沒有建物",
   "legend.urban.propertyValueAttribution": "© GlobalBuildingAtlas (TUM) · Zhu et al. 2025 · CC BY-NC 4.0 + 內政部實價登錄",
   "legend.urban.adminTitle": "不動產總市值 · {level}",
   "legend.urban.adminMissing": "來源缺值（不是 0）",

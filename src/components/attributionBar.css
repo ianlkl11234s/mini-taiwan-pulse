@@ -42,6 +42,14 @@
   bottom: var(--mobile-sheet-inset, 0px);
 }
 
+/* ── 桌機左側 icon 欄（IconRailSidebar RAIL_WIDTH 56px）蓋在地圖上，Mapbox logo 往右讓到欄外，避免只露出一半 ──
+ * 手機（<768px）沒有 icon 欄，維持貼左。 */
+@media (min-width: 768px) {
+  .pulse-map .mapboxgl-ctrl-bottom-left {
+    left: 56px;
+  }
+}
+
 /* ── 收合列：內建版權列（只剩底圖）＋左側 host 同一行 ── */
 .pulse-map .mapboxgl-ctrl-bottom-right .mapboxgl-ctrl.mapboxgl-ctrl-attrib,
 .pulse-map .mapboxgl-ctrl-bottom-right .mapboxgl-ctrl.pulse-attrib-host {

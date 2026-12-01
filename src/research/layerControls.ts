@@ -4,6 +4,18 @@ import { buildParamControls, visibleControlSpecs, type ParamControl } from "../s
 import { ensureLinkedSelects, linkedSelectSnapshot, type LinkedSelectStatus } from "../state/linkedSelect";
 import { layerParamsStore } from "../state/layerParamsStore";
 import { paletteById } from "../map/palettes";
+import { isStatisticsRenderLayer } from "../data/regionalStatisticsRecipes";
+import { regionalStatisticsStore } from "../state/regionalStatisticsStore";
+import { smallMultiplesPlan, SMALL_MULTIPLES_MAX } from "../data/statisticsSmallMultiples";
+import { statisticsSmallMultiplesStore } from "../state/statisticsSmallMultiplesStore";
+
+/**
+ * B2（2026-12-01）：統計圖層的「多年份並排」以一個**虛擬控制項**給 AI 助手開關，走既有的 `layerControl` 場景欄位
+ * （gateway 不用改）。值＝要並排的年份字串陣列（1～4 個，取自 options）；`[]`＝關閉。讀回＝目前開著的年份。
+ * 只有這次指令的 patch 帶了它才套用（`MainMapConnection`），場景裡沿用下來的不會在重整後自己把視窗彈出來。
+ */
+export const SMALL_MULTIPLES_CONTROL = "smallMultiples";
+export type SmallMultiplesStatus = "ready" | "not_loaded" | "unsupported";
 
 export type LayerControlValue = number | boolean | string | string[];
 export type LayerControlRequest = { layerKey: string; controlId: string; value: LayerControlValue; expectedValue: LayerControlValue };
@@ -18,7 +30,47 @@ type ControlDescription = {
    * 改了上游，下游選項會重算——要再讀一次。status 不是 "ready" 時 set 會回 LAYER_CONTROL_OPTIONS_NOT_READY。
    */
   linked?: { status: LinkedSelectStatus; dependsOn: readonly string[]; error: string | null };
+  /** 多年份並排（虛擬控制項）才有：ready＝可開；not_loaded＝圖層還沒打開或資料還沒載入；unsupported＝層級不支援或不足 2 年 */
+  smallMultiples?: { status: SmallMultiplesStatus; max: number };
 };
+
+function smallMultiplesState(layerKey: string): { status: SmallMultiplesStatus; years: { year: string; sameSpan: boolean }[]; value: string[] } {
+  const snapshot = regionalStatisticsStore.getSnapshot(layerKey);
+  const value = statisticsSmallMultiplesStore.get() === layerKey ? [...(statisticsSmallMultiplesStore.getYears() ?? [])] : [];
+  if (!snapshot.selection || !snapshot.release || !snapshot.releases.length) return { status: "not_loaded", years: [], value };
+  let plan: ReturnType<typeof smallMultiplesPlan> = null;
+  try { plan = isStatisticsRenderLayer(layerKey) ? smallMultiplesPlan(layerKey, snapshot) : null; } catch { plan = null; }
+  if (!plan) return { status: "unsupported", years: [], value };
+  return { status: "ready", years: plan.periods.map(period => ({ year: period.year, sameSpan: period.sameSpan })), value };
+}
+
+function describeSmallMultiples(layerKey: string): ControlDescription {
+  const state = smallMultiplesState(layerKey);
+  return {
+    controlId: SMALL_MULTIPLES_CONTROL, label: "多年份並排", kind: "multiSelect", value: state.value, slider: null,
+    options: state.years.map(item => ({ label: item.sameSpan ? item.year : `${item.year}（期別跨度不同）`, value: item.year, disabled: false })),
+    hidden: state.status !== "ready", showWhen: null, sharedGroup: null, cascade: [],
+    smallMultiples: { status: state.status, max: SMALL_MULTIPLES_MAX },
+  };
+}
+
+function validateSmallMultiples(request: LayerControlRequest, locked: ReadonlySet<string>): string[] {
+  if (!Object.prototype.hasOwnProperty.call(LAYER_MANIFEST, request.layerKey)) fail("LAYER_UNKNOWN");
+  if (locked.has(request.layerKey)) fail("LAYER_DENIED");
+  if (!isStatisticsRenderLayer(request.layerKey)) fail("SMALL_MULTIPLES_NOT_STATISTICS");
+  const state = smallMultiplesState(request.layerKey);
+  const value = request.value;
+  if (!Array.isArray(value) || new Set(value).size !== value.length) fail("LAYER_CONTROL_VALUE_INVALID");
+  // Already showing exactly what was asked (e.g. the same command rendered again): nothing to check against.
+  const already = equal(state.value, [...value].sort());
+  if (!already && !equal(state.value, request.expectedValue)) fail("LAYER_CONTROL_EXPECTED_VALUE_MISMATCH");
+  if (value.length === 0) return [];
+  if (state.status === "not_loaded") fail("LAYER_CONTROL_OPTIONS_NOT_READY");
+  if (state.status === "unsupported") fail("SMALL_MULTIPLES_UNSUPPORTED");
+  if (value.length > SMALL_MULTIPLES_MAX) fail("SMALL_MULTIPLES_TOO_MANY");
+  if (value.some(year => !state.years.some(item => item.year === year))) fail("SMALL_MULTIPLES_YEAR_UNAVAILABLE");
+  return [...value].sort();
+}
 
 function fail(code: string): never { throw new Error(code); }
 function equal(a: LayerControlValue, b: LayerControlValue): boolean {
@@ -31,7 +83,8 @@ function describe(layerKey: string, locked: ReadonlySet<string>): { controls: Co
   if (!Object.prototype.hasOwnProperty.call(LAYER_MANIFEST, layerKey)) fail("LAYER_UNKNOWN");
   if (locked.has(layerKey)) fail("LAYER_DENIED");
   const spec = getParamsSpec(layerKey);
-  if (!spec) return { controls: [], actual: new Map() };
+  const extra = isStatisticsRenderLayer(layerKey) ? [describeSmallMultiples(layerKey)] : [];
+  if (!spec) return { controls: extra, actual: new Map() };
   // 連動選單的選項要等 provider 載入；describe 順手觸發（重複呼叫無副作用）
   if (spec.some(item => item.kind === "linkedSelect")) ensureLinkedSelects(layerKey);
   // buildParamControls intentionally omits names; visibleControlSpecs has identical ordering (incl. linked-select visibility).
@@ -40,7 +93,7 @@ function describe(layerKey: string, locked: ReadonlySet<string>): { controls: Co
   (buildParamControls(layerKey) ?? []).forEach((control, index) => actual.set(visible[index]!.name, control));
   return {
     actual,
-    controls: spec.map(item => {
+    controls: spec.map((item): ControlDescription => {
       const control = actual.get(item.name);
       const controlKind = kind(control, item);
       const rawControl = control as any;
@@ -59,7 +112,7 @@ function describe(layerKey: string, locked: ReadonlySet<string>): { controls: Co
         hidden: !control, showWhen: item.showWhen ?? null, sharedGroup: item.sharedGroup ?? null, cascade: item.cascade ?? [],
         ...(linked && item.kind === "linkedSelect" ? { linked: { status: linked.status, dependsOn: item.dependsOn, error: linked.error ?? null } } : {}),
       };
-    }),
+    }).concat(extra),
   };
 }
 
@@ -99,6 +152,7 @@ function validatedControl(request: LayerControlRequest, locked: ReadonlySet<stri
 }
 
 export function validateLayerControl(request: LayerControlRequest, locked: ReadonlySet<string>): void {
+  if (request.controlId === SMALL_MULTIPLES_CONTROL) { void validateSmallMultiples(request, locked); return; }
   void validatedControl(request, locked);
 }
 
@@ -107,6 +161,14 @@ export function validateLayerControl(request: LayerControlRequest, locked: Reado
  * 呼叫端 await；provider 拒絕（值已不在選項內、目標沒有同期別）一律回 LAYER_CONTROL_VALUE_INVALID。
  */
 export function applyLayerControl(request: LayerControlRequest, locked: ReadonlySet<string>): LayerControlValue | Promise<LayerControlValue> {
+  if (request.controlId === SMALL_MULTIPLES_CONTROL) {
+    const years = validateSmallMultiples(request, locked);
+    if (!years.length) { if (statisticsSmallMultiplesStore.get() === request.layerKey) statisticsSmallMultiplesStore.close(); }
+    else statisticsSmallMultiplesStore.open(request.layerKey, years);
+    const readback = smallMultiplesState(request.layerKey).value;
+    if (!equal(readback, years)) fail("LAYER_CONTROL_READBACK_MISMATCH");
+    return readback;
+  }
   const control = validatedControl(request, locked);
   if (control.type === "linkedSelect") {
     let result: void | Promise<void>;

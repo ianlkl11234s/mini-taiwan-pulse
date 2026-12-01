@@ -1,4 +1,5 @@
 import { LazyMainMapConnection } from "./research/LazyMainMapConnection";
+import { StatisticsSmallMultiplesHost } from "./components/statistics/StatisticsSmallMultiples";
 import { createRequestToken } from "./lib/requestToken";
 import { globalEventsViewStore } from "./state/globalEventsViewStore";
 import { useAnalysisLegend } from "./research/analysisLegendStore";
@@ -2726,6 +2727,8 @@ export default function App() {
           <CompareDivider isDarkTheme={isDarkTheme} captureMode={captureMode} />
         </>
       )}
+      {/* 統計「多年份並排」視窗：App 層掛載（AI 助手開窗時圖層面板可能是收起的）；portal 到 body */}
+      <StatisticsSmallMultiplesHost isDark={isDarkTheme} />
       {agentEnabled && <LazyMainMapConnection
         bridge={chatBridge}
         map={mapPrepared ? mapRef.current : null}

@@ -30,13 +30,13 @@
 
 | 項目 | 數量 | 來源 |
 |---|---:|---|
-| manifest 登記的 layer key | 1242（資料路徑 A 181／B 125／C 64／D 872） | `LAYER_MANIFEST` |
-| 側欄主題 | 80 個，分 6 大分類 | `THEMES` + `LAYER_MACRO_GROUPS` |
-| 側欄圖層開關（不重複 key） | 1234 | `THEMES` 內的圖層 |
-| 站主限定圖層 | 54 | `GATED_LAYERS` |
-| Agent 倉庫可分析（L2） | 954／1174（2026-10-12 產生） | [`layer-status-summary.md`](docs/features/general-analysis/layer-status-summary.md)（腳本產生） |
+| manifest 登記的 layer key | 2318（資料路徑 A 233／B 176／C 74／D 1835；含 12 個延後載入的國家包 687 key） | `LAYER_MANIFEST` |
+| 側欄主題 | 271 個，分 6 大分類 | `THEMES` + `LAYER_MACRO_GROUPS` |
+| 側欄圖層開關（不重複 key） | 2012 | `THEMES` 內的圖層 |
+| 站主限定圖層 | 94 | `GATED_LAYERS` |
+| Agent 倉庫可分析（L2） | 1572／2318（倉庫 catalog 2026-11-21） | [`layer-status-summary.md`](docs/features/general-analysis/layer-status-summary.md)（腳本產生） |
 
-六大分類（主題數／圖層開關數）：基準 2／19、移動與城市 15／300、公共生活 19／426、安全與治理 10／146、環境與資源 30／317、情報 4／26。
+六大分類（主題數／圖層開關數）：基準 12／83、移動與城市 59／677、公共生活 75／361、安全與治理 41／239、環境與資源 79／556、情報 5／96。
 側欄目錄的登記不等於正式站全部可見：統計比較由 build flag `VITE_STATISTICS_COMPARISONS_ENABLED` 控制，站主限定圖層對一般訪客顯示鎖頭、不下載資料。
 
 ### 主站各區
@@ -99,7 +99,7 @@ research-gateway（跑在 pulse-host；正式站 Worker 把 /api/research/v1/ �
 
 **倉庫**：DuckDB + 版本化 GeoParquet，正本在 R2，由 `taipei-gis-analytics` 的 manifest 自動建置；新圖層只要有 manifest 並能入倉庫，就是 L2 可分析。
 
-**工具**（預設 `PULSE_TOOLSET=core` 共 22 個，分五類）：
+**工具**（預設 `PULSE_TOOLSET=core` 共 24 個，分五類）：
 
 | 類別 | 做什麼 |
 |---|---|
@@ -215,11 +215,11 @@ npx tsc -b                # 型別檢查（commit 前必跑，禁用 --noEmit）
 ```
 mini-taiwan-pulse/
 ├── src/
-│   ├── data/          *Loader.ts（88 個）＋ layerManifest / layerParamsSpec
+│   ├── data/          *Loader.ts（96 個）＋ layerManifest / layerParamsSpec
 │   ├── hooks/         use*Layer.ts 圖層 hook
 │   ├── layers/        layerHookRegistry —— 圖層掛載總表
-│   ├── map/           Mapbox 容器、overlayRegistry、gisClickRegistry、*CustomLayer.ts（19 個）、樣式分階
-│   ├── three/         Three.js 場景（20 個 *Scene.ts）
+│   ├── map/           Mapbox 容器、overlayRegistry、gisClickRegistry、*CustomLayer.ts（22 個）、樣式分階
+│   ├── three/         Three.js 場景（21 個 *Scene.ts）
 │   ├── components/    側欄、時間軸、圖例、popup、監看模式（intel/monitor）
 │   ├── research/      Agent 面板與地圖執行端
 │   ├── card/ embed/   分析卡、嵌入版

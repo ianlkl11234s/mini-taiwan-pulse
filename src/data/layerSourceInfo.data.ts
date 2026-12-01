@@ -3,10 +3,14 @@
 // 「來源機關／授權」（from: "catalog"，與 metadata.data_catalog 同一解析規則）一次產生，之後手動維護。
 // 字串值是原文；{ key } 是既有 i18n key；{ "zh-TW", en, ja } 是三語各自的原文。
 // 型別與解析在 ./layerSourceInfo.ts。
+import { UST_SOURCE_INFO } from "./ustDataLayers";
+import { US_SOURCE_INFO } from "./usDataLayers";
 import type { LayerSourceInfo, SourceText } from "./layerSourceInfo";
 import { extensibleRecord } from "../countries/slots";
 
 export const LAYER_SOURCE_INFO_DATA: Record<string, LayerSourceInfo> = extensibleRecord("layerSourceInfo", {
+  ...US_SOURCE_INFO,
+  ...UST_SOURCE_INFO,
   a1AccidentRealtime: { org: "內政部警政署（NPA）", license: "政府資料開放授權 OGDL-Taiwan-1.0", url: "https://data.gov.tw/dataset/12197", from: "catalog" },
   accessibleParkFacilities: { org: "OpenStreetMap contributors", license: "ODbL 1.0", url: "https://www.openstreetmap.org/copyright", attribution: ["© OpenStreetMap contributors"], from: "legend" },
   activeFaults: { org: "中央氣象署（CWA）、經濟部地質調查及礦業管理中心（GSMMA）", license: "政府資料開放授權 OGDL-Taiwan-1.0", url: "https://opendata.cwa.gov.tw/fileapi/v1/opendataapi/E-A0073-001", from: "catalog" },
@@ -24,7 +28,7 @@ export const LAYER_SOURCE_INFO_DATA: Record<string, LayerSourceInfo> = extensibl
   anfrWirelessSites: { org: "Agence nationale des fréquences (ANFR)", license: "Licence Ouverte / Open Licence 2.0", url: "https://data.anfr.fr/d4c/api/records/2.0/search/", from: "catalog" },
   animalAdoption: { org: "農業部", license: "政府資料開放授權條款第 1 版", url: "https://data.moa.gov.tw/Service/OpenData/TransService.aspx?UnitId=QcbUEzN6E6DL&IsTransData=1", from: "catalog" },
   antivenomHospitals: { org: { "zh-TW": "衛生福利部疾病管制署", en: { key: "enum.atlasOrg.cdc" }, ja: { key: "enum.atlasOrg.cdc" } }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/24468", asOf: "2024-12-30", from: "popup" },
-  aqiMicroSensors: { org: "環境部（MOENV）+ LASS AirBox 社群", license: "政府資料開放授權 OGDL-Taiwan-1.0 / LASS 為社群開放", url: "https://data.moenv.gov.tw/dataset/detail/AQX_P_07", from: "catalog" },
+  aqiMicroSensors: { org: "LASS AirBox 社群 + 臺中市政府環境保護局", license: "LASS 為社群開放 / 臺中市：政府資料開放授權條款-第1版", url: "https://data.gov.tw/dataset/152428", attributionUrl: "https://pm25.lass-net.org/", notes: [{ "zh-TW": "臺中市微型感測（data.gov.tw 152428）只有 PM2.5、溫度、濕度，座標精度約 100 公尺；地圖只顯示最近 1 小時內有讀值的感測器", en: "Taichung City micro sensors (data.gov.tw 152428) report PM2.5, temperature and humidity only, with coordinates rounded to about 100 m; the map shows only sensors with a reading in the past hour", ja: "台中市マイクロセンサー（data.gov.tw 152428）は PM2.5・気温・湿度のみで、座標の精度は約 100 m。地図には直近 1 時間以内に値がある機器のみ表示" }], from: "catalog" },
   aqiStations: { org: "環境部（MOENV）+ LASS AirBox 社群", license: "政府資料開放授權 OGDL-Taiwan-1.0 / LASS 為社群開放", url: "https://data.moenv.gov.tw/dataset/detail/AQX_P_07", from: "catalog" },
   aquacultureCageNet: { org: "農業部漁業署", license: "政府資料開放授權條款-第1版", url: "https://data.gov.tw/dataset/127504", from: "catalog" },
   aquaculturePonds: { org: "OpenStreetMap（群眾標註），Overpass API", license: "ODbL 1.0 · © OpenStreetMap contributors", from: "catalog" },

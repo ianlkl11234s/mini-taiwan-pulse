@@ -275,6 +275,42 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   countrySlot("VN", 1), // 越南國家包（src/countries/vn/）
   countrySlot("TH", 1), // 泰國國家包（src/countries/th/）
   countrySlot("ID", 1), // 印尼國家包（src/countries/id/）
+  // 美國（2026-11-25 第 0–1 波）：點、線在前，面（人口、行政界）最後
+  { layers: ["us-stations-circle"], type: "usStations" },
+  { layers: ["us-hubs-circle"], type: "usTransportHubs" },
+  { layers: ["us-power-plants-circle"], type: "usPowerPlants" },
+  { layers: ["us-oil-gas-facilities-circle", "us-oil-gas-wells-circle", "us-oil-gas-pipelines-line"], type: "usOilGas" },
+  { layers: ["us-state-wells-circle"], type: "usStateWells" },
+  { layers: ["us-wind-turbines-circle", "us-solar-circle", "us-solar-fill"], type: "usRenewables" },
+  { layers: ["us-fuel-stations-circle"], type: "usFuelStations" },
+  { layers: ["us-rail-lines-line"], type: "usRailLines" },
+  { layers: ["us-highways-line"], type: "usHighways" },
+  { layers: ["us-power-substations-circle", "us-power-lines-line"], type: "usPowerGrid" },
+  { layers: ["us-population-tract-fill", "us-population-county-fill", "us-population-state-fill"], type: "usPopulation" },
+  { layers: ["us-admin-county-fill", "us-admin-state-fill"], type: "usAdminBoundaries" },
+  countrySlot("NO", 1), // 挪威國家包（src/countries/no/）
+  countrySlot("EE", 1), // 愛沙尼亞國家包（src/countries/ee/）
+  // 美國屬地（2026-11-25 波多黎各、關島第 0–1 波）：點、線在前，人口面、行政界最後
+  { layers: ["pr-transit-stops-circle"], type: "prTransitStops" },
+  { layers: ["pr-transport-hubs-circle"], type: "prTransportHubs" },
+  { layers: ["pr-power-plants-circle", "pr-power-plants-fill"], type: "prPowerPlants" },
+  { layers: ["pr-renewables-circle", "pr-renewables-fill"], type: "prRenewables" },
+  { layers: ["pr-fuel-stations-circle"], type: "prFuelStations" },
+  { layers: ["pr-petroleum-circle"], type: "prPetroleum" },
+  { layers: ["pr-power-substations-circle", "pr-power-lines-line", "pr-power-substations-fill"], type: "prPowerGrid" },
+  { layers: ["pr-major-roads-line"], type: "prMajorRoads" },
+  { layers: ["pr-population-barrio-fill", "pr-population-municipio-fill"], type: "prPopulation" },
+  { layers: ["pr-admin-barrio-fill", "pr-admin-municipio-fill", "pr-admin-territory-fill"], type: "prAdminBoundaries" },
+  { layers: ["gu-transit-stops-circle"], type: "guTransitStops" },
+  { layers: ["gu-transport-hubs-circle"], type: "guTransportHubs" },
+  { layers: ["gu-power-plants-circle", "gu-power-plants-fill"], type: "guPowerPlants" },
+  { layers: ["gu-renewables-circle", "gu-renewables-fill"], type: "guRenewables" },
+  { layers: ["gu-fuel-stations-circle"], type: "guFuelStations" },
+  { layers: ["gu-petroleum-circle", "gu-petroleum-pipelines-line", "gu-petroleum-fill"], type: "guPetroleum" },
+  { layers: ["gu-power-substations-circle", "gu-power-lines-line", "gu-power-lines-ug-line", "gu-power-substations-fill"], type: "guPowerGrid" },
+  { layers: ["gu-major-roads-line"], type: "guMajorRoads" },
+  { layers: ["gu-population-blockgroup-fill", "gu-population-village-fill"], type: "guPopulation" },
+  { layers: ["gu-admin-village-fill", "gu-admin-territory-fill"], type: "guAdminBoundaries" },
   countrySlot("VN", 2), // 越南國家包（src/countries/vn/）
   countrySlot("CN", 1), // 中國國家包（src/countries/cn/）
   countrySlot("JP", 7), // 日本國家包（src/countries/jp/）

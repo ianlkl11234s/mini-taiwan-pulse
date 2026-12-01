@@ -66,6 +66,10 @@ import { statisticsManifestParams } from "./statisticsParamsSpec";
 //    而且 tsc 不會叫）。所以 manifest 的 color 欄寫 `RELIGION_LAYER_COLORS.religionTemples`。
 
 import type { LucideIcon } from "lucide-react";
+import { US_DATA_SPECS } from "./usDataLayers";
+import type { UsDataKey } from "./usDataKeys";
+import { UST_DATA_SPECS, UST_NAME, type UstCc } from "./ustDataLayers";
+import type { UstAreaKey, UstDataKey } from "./ustDataKeys";
 import { Video, Radio, Network, LandPlot, TrainFront, TrainTrack, Factory, Church, Landmark, HeartHandshake, Sparkles, Camera, Cross, Briefcase, Flower, Grid3x3, Building2, CalendarDays, Theater, Library, Truck, Droplet, Flame, Timer, FlaskConical, Radiation, LayoutGrid, ShieldCheck, Trash2, PlaneTakeoff, Cable, Store, Mail, PackageCheck, Users, BookOpen, ShoppingBasket, Toilet, GraduationCap, Activity, Trees, Droplets, ThermometerSun, Mountain, Castle, PartyPopper, FerrisWheel, Tent, BedDouble, UtensilsCrossed, School, University, Accessibility, Map, Shapes, Baby, BarChart3, Shield, TreePine, Sprout, Ruler, Hammer, MapPin, Signal, Waves, Route, Footprints, PawPrint, Coins, Hospital, Stethoscope, Pill, HeartPulse, Clock, AlertCircle, ShieldAlert, AlertTriangle, Crosshair, Hexagon, Gavel, Scale, Lock, MapPinned, Search, Anchor, Bike, Tornado, Wind, Cloud, Lightbulb, CloudRain, Rewind, CloudLightning, Atom, Satellite, CloudSun, Thermometer, Moon, Sunset, MessageSquareWarning, CircleDot, Car, Biohazard, TreePalm, TreeDeciduous, Flower2, GitBranch, Dam, Gauge, Container, Brush, Recycle, Shirt, Battery, ShoppingCart, Warehouse, Fish, Layers, Plane, Ban, Bus, RailSymbol, Ship, Receipt, Coffee, SquareParking, CircleParking, Zap, Power, Spline, TowerControl, Fuel, PlugZap, Sun, Bed, Radar, Volume2, Syringe, TestTube, ShieldPlus, Wine, MonitorSmartphone, Handshake, CigaretteOff, Package, House, CarFront, Siren, Construction, Leaf, Milestone, Shovel, Signpost, TrafficCone, Turtle, TrendingDown, BrickWall, Ticket, HousePlus, CreditCard, TrendingUp, Umbrella, Languages, Vote, Mailbox, Motorbike, ScanSearch, RadioTower, ArrowLeftRight } from "lucide-react";
 import type { LayerVisibility, FeatureInfo } from "../types";
 import type { UpstreamRef } from "./upstreamRegistry";
@@ -545,7 +549,196 @@ function twMarineHeatAssets(prefix: string, first: number, last: number): string
   return out;
 }
 
+// ══════════════════════════════════════════════════════════════
+// 🇵🇷🇬🇺 美國屬地（2026-11-25 波多黎各、關島第 0–1 波）：行政邊界、人口＋規格驅動 8×2 層；兩地同一份規格（data/ustDataLayers.ts）
+// ══════════════════════════════════════════════════════════════
+const UST_DATA_ENTRY_META: Record<string, { theme: string; group: string; zh: string; alt: string; icon: LucideIcon; topics: string[]; processing: string; note: string; desc: Record<UstCc, string> }> = {
+  TransitStops: { theme: "交通", group: "場站", zh: "大眾運輸站點", alt: "Transit Stops", icon: Bus, topics: ["交通", "公車", "捷運", "渡輪", "GTFS"],
+    processing: "NTAD National Transit Map Stops（bbox）→ mode 依 GTFS stop_type；行政區判定；PMTiles stops z7–14", note: "公有領域；GTFS 彙整，非即時",
+    desc: { pr: "波多黎各大眾運輸站點 5,550 處（National Transit Map；Tren Urbano 16、渡輪 6）", gu: "關島 GRTA 公車站 124 處（National Transit Map 靜態 GTFS）" } },
+  TransportHubs: { theme: "交通", group: "樞紐節點", zh: "機場與港口", alt: "Airports & Ports", icon: Plane, topics: ["交通", "機場", "港口", "FAA"],
+    processing: "FAA NASR（NTAD Aviation Facilities）＋USACE 主要港口（PR）／GovGuamGIS Ng911 地標（GU）；PMTiles hubs z6–14", note: "FAA／USACE 公有領域；GovGuamGIS 授權未明示",
+    desc: { pr: "波多黎各機場 17、直升機場 27、主要港口 3（FAA、USACE）", gu: "關島機場 3、港口 2、遊艇港 3、下水坡道 7、直升機場 1（FAA、GovGuamGIS）" } },
+  MajorRoads: { theme: "交通", group: "路網", zh: "主要道路", alt: "Major Roads", icon: Route, topics: ["交通", "道路", "公路"],
+    processing: "PR：FHWA NHS（STFIPS=72）功能分類＋OSM Tren Urbano；GU：TIGER/Line 2026 S1200；PMTiles roads z6–13", note: "公有領域（Tren Urbano ODbL）",
+    desc: { pr: "波多黎各國道系統 9,598 段（FHWA，含交通量）＋Tren Urbano 捷運線", gu: "關島主要道路 347 段（Census TIGER/Line 2026）" } },
+  PowerPlants: { theme: "能源", group: "電力 · 廠", zh: "電廠", alt: "Power Plants", icon: Factory, topics: ["能源", "電廠", "發電", "HIFLD"],
+    processing: "HIFLD 存檔 Power Plants（bbox）；燃料依 EIA 主燃料代碼；GU 另以 Overture 補缺（<1 km 去重）；PMTiles plants z6–14", note: "HIFLD 存檔 CC BY 4.0（2025-08 後不更新）；容量缺值不補 0",
+    desc: { pr: "波多黎各電廠 48 座（HIFLD 存檔；依燃料分色）", gu: "關島電廠 18 處（HIFLD 存檔 12＋Overture 補 6）" } },
+  PowerGrid: { theme: "能源", group: "電力 · 電網", zh: "輸電線與變電所", alt: "Power Lines & Substations", icon: Zap, topics: ["能源", "電網", "輸電線", "變電所"],
+    processing: "PR：HIFLD 存檔輸電線＋OSM 變電所；GU：GovGuamGIS GPA 架空線、地下電纜、變電所（FOUO 照明層不收）；PMTiles lines／substations z6–14", note: "PR 逐列 CC BY 4.0／ODbL；GU 授權未明示",
+    desc: { pr: "波多黎各輸電線 268 段（HIFLD 存檔）、變電所 551 處（OSM）", gu: "關島電力局輸配電線 4,256 段、變電所 53 處（GovGuamGIS）" } },
+  Renewables: { theme: "能源", group: "再生能源", zh: "風機與太陽能", alt: "Wind Turbines & Solar", icon: Sun, topics: ["能源", "再生能源", "風電", "太陽能", "USWTDB"],
+    processing: "USGS USWTDB 風機＋OSM（PR）／Overture（GU）太陽能；PMTiles generators z6–14", note: "USWTDB 公有領域；OSM／Overture 非官方",
+    desc: { pr: "波多黎各風機 63 座、太陽能發電場 48 處", gu: "關島太陽能 83 處、風機 1 座" } },
+  FuelStations: { theme: "能源", group: "石化 · 加油站", zh: "加油站", alt: "Fuel Stations", icon: Fuel, topics: ["能源", "加油站"],
+    processing: "PR：Geofabrik OSM amenity=fuel；GU：Overture places gas_station；PMTiles stations z7–14", note: "非官方（OSM ODbL／Overture CDLA）",
+    desc: { pr: "波多黎各加油站 919 處（OSM，依品牌分色）", gu: "關島加油站 46 處（Overture）" } },
+  Petroleum: { theme: "能源", group: "石化 · 油氣", zh: "油氣設施", alt: "Oil & Gas Facilities", icon: Droplet, topics: ["能源", "油氣", "儲運站", "儲槽", "管線"],
+    processing: "HIFLD 存檔油品儲運站；GU 另加 Overture 儲槽、管線；PMTiles facilities／pipelines z6–14", note: "HIFLD 存檔 CC BY 4.0；OSM 儲槽內容物多未標",
+    desc: { pr: "波多黎各油品儲運站 4 處（HIFLD 存檔；聯邦名冊未列煉油廠、LNG）", gu: "關島油品儲運站 1、儲槽 150、管線 48（HIFLD、OSM）" } },
+};
+const UST_DATA_MANIFEST_ENTRIES = Object.fromEntries(UST_DATA_SPECS.map((spec) => {
+  const cc = spec.key.slice(0, 2) as UstCc;
+  const m = UST_DATA_ENTRY_META[spec.key.slice(2)]!;
+  const hasPoint = spec.parts.some((x) => x.geom === "point");
+  const layers = [...new Set(spec.parts.map((x) => x.sourceLayer))].join("／");
+  const kinds = ["multiSelect", "slider", ...(hasPoint ? ["slider"] : [])] as ("multiSelect" | "slider")[];
+  return [spec.key, {
+    key: spec.key,
+    country: cc.toUpperCase() as "PR" | "GU", section: { theme: m.theme, group: m.group },
+    ...layerName({ zh: m.zh, alt: m.alt }),
+    expandable: true,
+    color: spec.color,
+    icon: m.icon,
+    upstream: { status: "verified", datasets: [{ datasetId: spec.file.replace(/\.pmtiles$/, ""), confidence: "HIGH" }], processing: m.processing, note: m.note },
+    dataClass: "D",
+    source: { kind: "custom", note: `usePhDataLayer（美國屬地規格）自建 mapbox-pmtiles source；source-layer=${layers}`, staticAssets: [`./world/${spec.file}`] },
+    legend: spec.key,
+    popup: spec.key,
+    params: { count: kinds.length, kinds },
+    description: m.desc[cc],
+    topics: [UST_NAME[cc].zh, ...m.topics],
+  }];
+})) as Record<UstDataKey, LayerManifestEntry>;
+const ustArea = (cc: UstCc, kind: "admin" | "population"): LayerManifestEntry => {
+  const admin = kind === "admin";
+  const key = `${cc}${admin ? "AdminBoundaries" : "Population"}` as UstAreaKey;
+  const pr = cc === "pr";
+  return {
+    key,
+    country: cc.toUpperCase() as "PR" | "GU", section: admin ? { theme: "底圖", group: "行政邊界" } : { theme: "人口社經", group: "人口分布" },
+    ...layerName(admin ? { zh: "行政區界", alt: "Administrative Boundaries" } : { zh: "人口密度", alt: "Population Density", qualifier: pr ? "ACS 2020–2024" : "2020 普查" }),
+    expandable: true,
+    color: admin ? "#9ca3af" : "#f59e0b",
+    icon: admin ? Map : Users,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: `${cc}_${admin ? "admin_boundaries" : "population"}`, confidence: "HIGH" }],
+      processing: admin
+        ? (pr ? "Census Cartographic Boundary 2024 500k（state／county／cousub，STATEFP=72）→ territory、78 municipio、901 barrio；PMTiles z5–13" : "Census Cartographic Boundary 2024 500k（STATEFP=66）→ territory、19 village；PMTiles z6–14")
+        : (pr ? "ACS 2020–2024 五年 B01003（table-based summary file）接 CB 2024 市、區 → 密度（陸地面積）；全島 3,234,309 對帳一致；PMTiles z5–13" : "GovGuamGIS 2020 Census 區塊群表接 CB 2024 區塊群，加總到 19 村 → 密度；9 個區塊群來源表空白標未涵蓋；PMTiles z6–14"),
+      note: admin ? "公有領域；不畫海域主張線" : (pr ? "公有領域；五年估計含誤差範圍" : "GovGuamGIS 授權未明示；7 村總數偏低（來源表空白）"),
+    },
+    dataClass: "D",
+    source: { kind: "custom", note: `useUst${admin ? "Admin" : "Population"}Layers 自建 mapbox-pmtiles source（select 擇一層級）`, staticAssets: [`./world/${cc}_${admin ? "admin_boundaries" : "population"}.pmtiles`] },
+    legend: key,
+    popup: key,
+    params: { count: 2, kinds: admin ? ["slider", "select"] : ["select", "slider"] },
+    description: admin
+      ? (pr ? "波多黎各行政區界（屬地、78 市、901 區；Census 製圖邊界 2024）" : "關島行政區界（島界、19 村；Census 製圖邊界 2024）")
+      : (pr ? "波多黎各人口密度（ACS 2020–2024 五年估計；市、區兩層級）" : "關島人口密度（2020 普查；村、區塊群兩層級）"),
+    topics: [UST_NAME[cc].zh, admin ? "行政區" : "人口", admin ? "邊界" : "人口密度", "Census"],
+  };
+};
+const UST_AREA_MANIFEST_ENTRIES: Record<UstAreaKey, LayerManifestEntry> = {
+  prAdminBoundaries: ustArea("pr", "admin"), prPopulation: ustArea("pr", "population"),
+  guAdminBoundaries: ustArea("gu", "admin"), guPopulation: ustArea("gu", "population"),
+};
+
+/** 美國第 1 波 9 層（2026-11-25）：規格在 usDataLayers.ts，本表只放側欄分類、名稱、上游說明。 */
+const US_DATA_ENTRY_META: Record<UsDataKey, { theme: string; group: string; zh: string; alt: string; icon: LucideIcon; dataset: string; description: string; topics: string[]; processing: string; note: string }> = {
+  usStations: { theme: "交通", group: "場站", zh: "大眾運輸站", alt: "Transit Stops", icon: Bus, dataset: "us_stations", topics: ["美國", "交通", "公車站", "地鐵", "Amtrak", "GTFS"],
+    description: "美國大眾運輸站 582,087 處（BTS National Transit Map 各業者 GTFS 彙整＋Amtrak 1,022 站；公車站 z9 起）", processing: "NTM Stops CSV（location_type 0／1）＋NTAD Amtrak Stations；郡面空間判定；PMTiles stops z5–11（z5–8 只留軌道、渡輪、Amtrak）", note: "NTM CC BY 3.0 US／Amtrak 公有領域；未上傳 GTFS 的業者未涵蓋" },
+  usRailLines: { theme: "交通", group: "鐵路", zh: "鐵路網", alt: "Rail Network", icon: TrainTrack, dataset: "us_rail_lines", topics: ["美國", "交通", "鐵路", "FRA", "NARN"],
+    description: "美國鐵路網 235,645 段（FRA North American Rail Network；幹線、支線、調車場、停駛線）", processing: "NTAD NARN Lines 只收 COUNTRY=US、50 州＋DC；州郡取來源欄位；PMTiles rail z3–12（z3–6 只畫幹線）", note: "公有領域；STFIPS 填州縮寫的 57 段丟棄" },
+  usHighways: { theme: "交通", group: "公路", zh: "國家公路系統", alt: "National Highway System", icon: Route, dataset: "us_highways", topics: ["美國", "交通", "公路", "州際公路", "NHS", "FHWA", "AADT"],
+    description: "美國國家公路系統 482,407 段（FHWA NHS 2025-08 版；州際公路、快速道路、主要幹道；含 AADT）", processing: "NTAD NHS GeoJSON；州郡取來源 STFIPS／CTFIPS；PMTiles roads z3–12（z3–5 只畫州際）", note: "公有領域；AADT 為各州回報年份；0／負值視為缺值" },
+  usTransportHubs: { theme: "交通", group: "機場與港口", zh: "機場與港口", alt: "Airports & Ports", icon: Plane, dataset: "us_transport_hubs", topics: ["美國", "交通", "機場", "港口", "FAA", "USACE"],
+    description: "美國營運中航空設施 18,947 處（FAA NASR；商業客運 505）＋USACE 主要港口 145", processing: "NTAD Aviation Facilities（ARPT_STATUS=O）＋USACE Principal Ports 面轉代表點；PMTiles hubs z3–10", note: "公有領域；私用設施預設不開；不輸出電話欄" },
+  usPowerPlants: { theme: "能源", group: "電廠", zh: "電廠", alt: "Power Plants", icon: Factory, dataset: "us_power_plants", topics: ["美國", "能源", "電廠", "EIA-860"],
+    description: "美國運轉中電廠 14,325 座（EIA-860 2025；依最大容量能源分色、容量分級大小）", processing: "EIA-860 2025 Plant＋Generator（Operable）彙總到電廠；郡面空間判定；PMTiles plants z3–10", note: "公有領域；≥1 MW；退役與規劃中機組不含" },
+  usPowerGrid: { theme: "能源", group: "電網", zh: "輸電網", alt: "Transmission Lines", icon: Cable, dataset: "us_power_grid", topics: ["美國", "能源", "輸電線", "變電所", "HIFLD", "OSM"],
+    description: "美國輸電線 94,339 段（HIFLD 存檔 2025-08；依電壓分色）＋變電所 73,586 處（OSM，z7 起）", processing: "SeerAI HIFLD 存檔 GeoParquet＋Overture base/infrastructure class=substation；郡面空間判定；PMTiles lines z3–11（z3–6 只畫 ≥220 kV 與直流）、substations z7–12", note: "輸電線 CC BY 4.0（HIFLD 存檔，不再更新）；變電所 ODbL（OSM，非官方）" },
+  usRenewables: { theme: "能源", group: "再生能源", zh: "風機與大型太陽能", alt: "Wind Turbines & Utility Solar", icon: Wind, dataset: "us_renewables", topics: ["美國", "能源", "風機", "太陽能", "USWTDB", "USPVDB"],
+    description: "美國風機 77,649 座（USWTDB v9.1）＋大型地面型太陽能 6,611 處（USPVDB v4.0，z8 起畫範圍）", processing: "USWTDB CSV、USPVDB GeoJSON；郡面空間判定；PMTiles turbines z4–10／solar_points z3–10／solar z8–13", note: "公有領域；屋頂型太陽能不含" },
+  usOilGas: { theme: "能源", group: "石化 · 油氣", zh: "油氣設施與管線", alt: "Oil & Gas Infrastructure", icon: Flame, dataset: "us_oil_gas", topics: ["美國", "能源", "煉油廠", "天然氣", "管線", "外海", "BOEM", "HIFLD"],
+    description: "美國煉油廠 132、天然氣處理廠 478、LNG 站 8、外海平台 1,303、外海井 56,495、管線 49,165 段", processing: "HIFLD 存檔（EIA 層）＋BOEM／BSEE MMC_Layers 0–2；外海標 offshore 保留；PMTiles facilities z3–10／wells z6–10／pipelines z3–11", note: "逐列：HIFLD 存檔 CC BY 4.0／BOEM 聯邦作品；陸域油氣井見「州油氣井」（18 州）" },
+  usStateWells: { theme: "能源", group: "石化 · 油氣", zh: "州油氣井", alt: "State Oil & Gas Wells", icon: Flame, dataset: "us_state_wells", topics: ["美國", "能源", "油氣井", "州"],
+    description: "美國 18 州主管機關油氣井 2,216,726 口（州子層；其他州未涵蓋）", processing: "各州 ArcGIS 井位服務逐州下載（筆數對帳）；狀態依州原文關鍵字歸類；郡面空間判定、跨州誤落點丟棄；PMTiles wells z6–12", note: "授權未明示（各州）；不收井名與地主名" },
+  usFuelStations: { theme: "能源", group: "加油站", zh: "加油站", alt: "Gas Stations", icon: Fuel, dataset: "us_fuel_stations", topics: ["美國", "能源", "加油站", "Overture"],
+    description: "美國加油站 170,712 處（Overture Places，非官方；z6 起）", processing: "Overture places gas_station／fueling_station／truck_gas_station；郡面空間判定；PMTiles stations z6–12", note: "CDLA-Permissive-2.0；非官方" },
+};
+const US_DATA_MANIFEST_ENTRIES = Object.fromEntries(US_DATA_SPECS.map((spec) => {
+  const m = US_DATA_ENTRY_META[spec.key];
+  const hasPoint = spec.parts.some((x) => x.geom === "point");
+  const layers = [...new Set(spec.parts.map((x) => x.sourceLayer))].join("／");
+  const kinds = ["multiSelect", ...(spec.heat ? ["palette"] : []), "slider", ...(hasPoint ? ["slider"] : [])] as ("multiSelect" | "palette" | "slider")[];
+  return [spec.key, {
+    key: spec.key,
+    country: "US", section: { theme: m.theme, group: m.group },
+    ...layerName({ zh: m.zh, alt: m.alt }),
+    expandable: true,
+    color: spec.color,
+    icon: m.icon,
+    upstream: { status: "verified", datasets: [{ datasetId: m.dataset, confidence: "HIGH" }], processing: m.processing, note: m.note },
+    dataClass: "D",
+    source: { kind: "custom", note: `usePhDataLayer（美國規格）自建 mapbox-pmtiles source；source-layer=${layers}`, staticAssets: [`./world/${spec.file}`] },
+    legend: spec.key,
+    popup: spec.key,
+    params: { count: kinds.length, kinds },
+    description: m.description,
+    topics: m.topics,
+  }];
+})) as Record<UsDataKey, LayerManifestEntry>;
+
 const STATIC_LAYER_MANIFEST = {
+  ...US_DATA_MANIFEST_ENTRIES,
+  // ══════════════════════════════════════════════════════════════
+  // 🇺🇸 美國 United States（2026-11-25 第 0–1 波：C001 行政邊界、C023 人口；其餘 9 層由 US_DATA_MANIFEST_ENTRIES 派生）
+  // ══════════════════════════════════════════════════════════════
+  usAdminBoundaries: {
+    key: "usAdminBoundaries",
+    country: "US", section: { theme: "底圖", group: "行政邊界" },
+    ...layerName({ zh: "行政區界", alt: "Administrative Boundaries" }),
+    expandable: true,
+    color: "#9ca3af",
+    icon: Map,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "us_admin_boundaries", confidence: "HIGH" }],
+      processing: "Census Cartographic Boundary 2025（1:500,000）州 51（50 州＋DC）、郡 3,144，排除屬地；PMTiles nation z1–8／state z2–10／county z4–12／state_labels z2–8",
+      note: "公有領域；屬地（PR、GU、VI、AS、MP、UM）另列；康乃狄克州郡級單位為 9 個規劃區",
+    },
+    dataClass: "D",
+    source: {
+      kind: "custom",
+      note: "useUsAdminLayers 自建 mapbox-pmtiles source；source-layer=state／county（select 擇一）",
+      staticAssets: ["./world/us_admin_boundaries.pmtiles"],
+    },
+    legend: "usAdminBoundaries",
+    popup: "usAdminBoundaries",
+    params: { count: 2, kinds: ["slider", "select"] },
+    description: "美國行政區界（51 州、3,144 郡；Census CB 2025）",
+    topics: ["美國", "行政區", "邊界", "州", "郡", "Census"],
+  },
+  usPopulation: {
+    key: "usPopulation",
+    country: "US", section: { theme: "人口社經", group: "人口分布" },
+    ...layerName({ zh: "人口密度", alt: "Population Density", qualifier: "ACS 2020–2024" }),
+    expandable: true,
+    color: "#f59e0b",
+    icon: Users,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "us_population", confidence: "HIGH" }],
+      processing: "ACS 2024 5 年 table-based summary file B01003 依 GEOID 接 CB 2025 州／郡、CB 2024 普查區；密度＝人口 ÷ ALAND；州加總 334,922,499 與全國值一致；PMTiles state z2–9／county z3–11／tract z7–12",
+      note: "公有領域；抽樣估計（含 90% 誤差界）；14 個普查區無 ACS 列、25 個全水域，畫灰「未涵蓋」",
+    },
+    dataClass: "D",
+    source: {
+      kind: "custom",
+      note: "useUsPopulationLayers 自建 mapbox-pmtiles source；source-layer=state／county／tract（select 擇一）",
+      staticAssets: ["./world/us_population.pmtiles"],
+    },
+    legend: "usPopulation",
+    popup: "usPopulation",
+    params: { count: 2, kinds: ["select", "slider"] },
+    description: "美國人口與人口密度（ACS 2020–2024 5 年估計；州、郡、普查區三層級）",
+    topics: ["美國", "人口", "人口密度", "ACS", "Census"],
+  },
+  ...UST_DATA_MANIFEST_ENTRIES,
+  ...UST_AREA_MANIFEST_ENTRIES,
   ...COMPARISON_MANIFEST_ENTRIES,
   ...AGRI_STATISTICS_MANIFEST_ENTRIES,
   ...SOCIAL_STATISTICS_MANIFEST_ENTRIES,
@@ -776,7 +969,7 @@ const STATIC_LAYER_MANIFEST = {
     topics: ["情勢", "新聞", "事件"],
   },
 
-  // 🗳 政治：2026 選舉活動（owner-only RPC get_election_events_2026；gis-platform mig 494 登記 gated_layers）
+  // 🗳 政治：2026 選舉活動（公開靜態檔 geo/election_events_2026_20261128.geojson，2026-11-30 站主決定開放；gis-platform mig 572 刪 gated_layers 列）
   electionEvents2026: {
     key: "electionEvents2026",
     country: "TW", section: { theme: "政治 Politics", group: "選舉" },
@@ -787,8 +980,8 @@ const STATIC_LAYER_MANIFEST = {
     upstream: {
       status: "catalog_missing",
       datasets: [],
-      processing: "taipei-gis-analytics pipelines/analysis/election_events_2026（研究原型）：整合政黨行程、候選人公開貼文、中央社、警政署集會申請等來源，去重後定位（地址／地標／路口；沒有確切地點的記在聚落、鄉鎮市區或縣市代表點，gis-platform mig 514），寫入 Supabase intel schema；前端只經 owner-only RPC 讀取。",
-      note: "研究原型；站主限定。收錄公開預告或報導過的活動，不是全部；各陣營、各縣市來源完整度不同，不可比較活動量。不進 embed／分析倉庫／MCP。",
+      processing: "taipei-gis-analytics pipelines/analysis/election_events_2026（研究原型）：整合政黨行程、候選人公開貼文、中央社、警政署集會申請等來源，去重後定位（地址／地標／路口；沒有確切地點的記在聚落、鄉鎮市區或縣市代表點，gis-platform mig 514），寫入 Supabase intel schema；投票日後把最終版（截至 2026-11-28）匯出成公開靜態檔，前端一次載入。",
+      note: "研究原型。收錄公開預告或報導過的活動，不是全部；各陣營、各縣市來源完整度不同，不可比較活動量。不進 embed／分析倉庫／MCP。",
     },
     dataClass: "C",
     source: {
@@ -799,8 +992,8 @@ const STATIC_LAYER_MANIFEST = {
     legend: "electionEvents2026",
     popup: "electionEvents2026",
     params: { count: 5, kinds: ["multiSelect", "slider", "slider", "select", "select"] },
-    description: "研究中；站主限定。2026 地方選舉（投票日 11/28）各陣營公開預告或報導過的造勢、掃街、座談等活動。色＝陣營、大小＝規模；相對時間軸時間，已過的活動變淡，未來的照常顯示。有外環＝只知道在某聚落／鄉鎮市區／縣市的代表點，不是活動地點；同一代表點 2 場以上合成一個標場次數的圖示；同一確切地點 2 場以上拉遠時也合成（實心分色圓），拉近到 z13 起展開成各場自己的點。",
-    topics: ["政治", "選舉", "活動", "研究中", "OWNER_ONLY"],
+    description: "研究中。2026 地方選舉（投票日 11/28）各陣營公開預告或報導過的造勢、掃街、座談等活動。色＝陣營、大小＝規模；相對時間軸時間，已過的活動變淡，未來的照常顯示。有外環＝只知道在某聚落／鄉鎮市區／縣市的代表點，不是活動地點；同一代表點 2 場以上合成一個標場次數的圖示；同一確切地點 2 場以上拉遠時也合成（實心分色圓），拉近到 z13 起展開成各場自己的點。",
+    topics: ["政治", "選舉", "活動", "研究中"],
   },
 
   // 設施研究 M 四層（站主限定研究資料；owner-data 私人檔，類別、圖例與 popup 文字都在檔內）
@@ -8463,7 +8656,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: null,
     popup: "weatherStation",
     params: { count: 2, kinds: ["slider", "slider"] },
-    description: "中央氣象署地面氣象測站點位（點擊看該站即時觀測）",
+    description: "中央氣象署地面氣象測站點位（點擊看站點屬性；即時觀測尚未接入）",
     topics: ["環境", "氣象", "測站"],
   },
 
@@ -8647,7 +8840,7 @@ const STATIC_LAYER_MANIFEST = {
   aqiMicroSensors: {
     key: "aqiMicroSensors",
     country: "TW", section: { theme: "環境氣候 Environment", group: "空品" },
-    ...layerName({ zh: "LASS 微型感測", alt: "Micro Sensor" }),
+    ...layerName({ zh: "微型感測器", alt: "Micro Sensors" }),
     expandable: true,
     color: "#7e57c2",
     icon: Activity,
@@ -8658,12 +8851,12 @@ const STATIC_LAYER_MANIFEST = {
     dataClass: "D",
     source: {
       kind: "custom",
-      note: "useMicroSensorsLayer：Supabase RPC get_micro_sensors_latest（5 分鐘 refetch，對齊 LASS collector）→ 自建 source aqi-micro-src + 1 layer（aqi-micro-circle；2026-10-02 R5 取消聚合，456 點直接顯示）—— 非 OVERLAY_REGISTRY",
+      note: "useMicroSensorsLayer：Supabase RPC get_micro_sensors_latest（只回最近 1 小時有觀測的點；5 分鐘 refetch）→ 自建 source aqi-micro-src + 1 layer（aqi-micro-circle；2026-10-02 R5 取消聚合）—— 非 OVERLAY_REGISTRY；圖例另讀 get_micro_sensor_sources 顯示來源停更（gis-platform mig 573）",
     },
     legend: "aqiMicroSensors",
     popup: "microSensor",
     params: { count: 2, kinds: ["select", "slider"] },
-    description: "LASS 民間微型感測器即時 PM2.5 / 溫度 / 濕度（約 500 點，可聚合）",
+    description: "微型感測器即時 PM2.5 / 溫度 / 濕度：LASS 民間 AirBox（2026-09 起上游停更）＋臺中市政府約 1,160 點",
     topics: ["環境", "空品", "公民科學"],
   },
 

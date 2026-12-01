@@ -33,6 +33,13 @@ Agent session API（`Authorization: Research <credential>`）：
 - **寫**：scene／patch 多一個 `right`：`{country?,camera?,framing?,results?}` 或 `null`（關並排）。gateway 淺層合併、整個取代，所以 MCP 每次送完整物件；網頁只在該次 patch 帶 `right` 時處理右圖，`country` 不同於目前右國＝打開並排／換國（右圖重建），拿不到右圖時指令回 error、不會改做在左圖。網頁 manual scene 只在 gateway 已送過 `right` 後才帶回 `right`（舊 gateway 不認得這個 key）。
 - 圖層開關與 layerControl 不分側：右國圖層本來就畫在右圖。實作 `src/research/compareBridge.ts`；MCP 端 `src/research/compareSide.ts`；gateway `relay-service.mjs` `validatePatch`。
 
+## 站主限定即時圖層代取 `read_owner_live`（ADR-0028，2026-12-01）
+
+- **請求**（query operation）：`{ layer: "fire119Live"|"pbsRoadEventsLive", sinceMinutes: 60–360, fields: [白名單子集], offset, snapshotId? }`；`offset>0` 必須帶 `snapshotId`。欄位白名單三端相同（gateway `OWNER_LIVE_LAYERS`、網頁 `src/research/ownerLiveRows.ts`、MCP `src/warehouse/ownerLiveRead.ts`），不含 `location_text`、`units`、`hospital`、目的地座標、`status_history`。
+- **回應**：`{ layer, sinceMinutes, snapshotId, fields, offset, nextOffset|null, total, truncated, generatedAt, blocks }`；`blocks` 是列（純量陣列，順序同 `fields`）的分組，每組 ≤100 列，整段 ≤256 KiB。第一段（沒帶 `snapshotId`）分頁以站主 session 呼叫 RPC 一次、存 2 分鐘快照；之後各段從快照切。
+- **錯誤碼**（分頁回）：`OWNER_ONLY`（lockedKeys 含該層或 RPC 42501）、`OWNER_LIVE_SNAPSHOT_EXPIRED`、`OWNER_LIVE_RPC_MISSING`、`OWNER_LIVE_UPSTREAM`、`OWNER_LIVE_INPUT`。
+- gateway 核對該段回答的是待處理請求，MCP 讀走後立即刪除列資料（未領取 60 秒後刪）。舊網頁不認得這個操作時，wait envelope 驗證失敗、通道重試到該查詢逾期（約 30 秒），MCP 回逾時。
+
 ## Phase B 原始契約（歷史，部分端點已移除）
 
 Browser owner API:

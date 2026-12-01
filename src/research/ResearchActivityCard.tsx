@@ -20,14 +20,21 @@ export function useLingeringFlag(flag: boolean, lingerMs: number): boolean {
   return flag || shown;
 }
 
-export function ResearchActivity({ activity, history = [] }: { activity: Activity | null; history?: readonly Activity[] }) {
+/** 有結果上圖時，卡片縮成小標籤（點開展開）；結果出現／消失時展開狀態歸零。錯誤一律完整顯示。 */
+export function ResearchActivity({ activity, history = [], compactWhenIdle = false }: { activity: Activity | null; history?: readonly Activity[]; compactWhenIdle?: boolean }) {
   const busy = isActivityBusy(activity);
   const glowOn = useLingeringFlag(busy, GLOW_LINGER_MS);
   const { t } = useLocale();
+  const [expanded, setExpanded] = useState(false);
+  useEffect(() => { setExpanded(false); }, [compactWhenIdle]);
   if (!activity) return null;
+  const compact = compactWhenIdle && !expanded && activity.phase !== "error";
   return <>
     <div className={`research-activity__viewport-glow${glowOn ? " research-activity__viewport-glow--on" : ""}`} aria-hidden="true" />
-    <aside className={`research-activity research-activity--${activity.phase}`} aria-label={t("research.activity.log")}>
+    {compact ? <button type="button" className={`research-activity research-activity--chip research-activity--${activity.phase}`} aria-label={t("research.activity.expand")} aria-expanded={false} onClick={() => setExpanded(true)}>
+      <span className="research-activity__dot" aria-hidden="true" />
+      <span className="research-activity__chip-title">{activity.title}</span>
+    </button> : <aside className={`research-activity research-activity--${activity.phase}`} aria-label={t("research.activity.log")}>
       <div className="research-activity__header" role="status" aria-live="polite" aria-atomic="true" aria-busy={busy || undefined}>
         <span className="research-activity__dot" aria-hidden="true" />
         <div>
@@ -42,6 +49,7 @@ export function ResearchActivity({ activity, history = [] }: { activity: Activit
           {entry.detail && <small>{entry.detail}</small>}
         </li>)}
       </ol>}
-    </aside>
+      {compactWhenIdle && activity.phase !== "error" && <button type="button" className="research-activity__collapse" aria-label={t("research.activity.collapse")} onClick={() => setExpanded(false)}>−</button>}
+    </aside>}
   </>;
 }
