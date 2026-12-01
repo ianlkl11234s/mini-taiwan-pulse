@@ -75,6 +75,15 @@ export const CATEGORY_FILTERS_B: Record<string, CategoryFilterDef | readonly Cat
       ],
     },
   ],
+  // 通訊缺口補資料（2026-12-01）：值與 atlasLayerTypes 的 ITAIWAN_VENUE_OPTIONS 同序
+  itaiwanHotspots: {
+    property: "venue_type",
+    label: "場所別",
+    options: [
+      { value: "洽公場所", zh: "洽公場所" }, { value: "文教館所", zh: "文教館所" }, { value: "大眾運輸節點", zh: "大眾運輸節點" },
+      { value: "旅遊景點", zh: "旅遊景點" }, { value: "公立醫院", zh: "公立醫院" }, { value: "其他", zh: "其他" },
+    ],
+  },
   npSpeciesSites: {
     property: "park",
     label: "園區",

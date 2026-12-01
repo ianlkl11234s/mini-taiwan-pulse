@@ -113,6 +113,7 @@ export const ATLAS_LAYER_COLORS = {
   airportHeightSurfaces: "#38bdf8",
   landOfficeJurisdiction: "#e2e8f0",
   npSpeciesSites: "#14b8a6",
+  itaiwanHotspots: "#2563eb", // 通訊缺口補資料（2026-12-01）
   // 台灣圖層延伸 B7（2026-11-21）
   hakkaLivingSchools: "#f59e0b",
   sandGravelPlants: "#a8a29e",

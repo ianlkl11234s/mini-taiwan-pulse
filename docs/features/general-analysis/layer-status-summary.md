@@ -2,18 +2,18 @@
 
 > 由 `scripts/research/build-layer-status.mjs` 產生，請勿手改；逐層明細見 [layer-status.csv](./layer-status.csv)。
 > 依據 [ADR-0014](../../../../.gis-agent-system/decisions/0014-pulse-analysis-warehouse.md)：L1 可操作、L2 可分析、L3 位置精度（屬性，不是關卡）。
-> L2 欄來自倉庫 catalog（`catalog.json 2026-11-21，倉庫 20261119T011401Z`）；入倉狀態欄來自 pulse-data 登記簿（ADR-0023 成員清單 SSOT），兩者口徑不同時以入倉狀態為準。
+> L2 欄來自倉庫 catalog（`catalog.json 2026-11-21，倉庫 20261119T011401Z`；TH／ID／US／PR／GU／NO／EE／NL／CH／LU 與高公局六層取自倉庫 `20261201T080321Z`）；入倉狀態欄來自 pulse-data 登記簿（ADR-0023 成員清單 SSOT），兩者口徑不同時以入倉狀態為準。
 
-- 圖層總數：**2441**；L1 可操作：**2441/2441**
-- L2 倉庫可分析（spatial＋statistics＋attribute）：**1572/2441**（64.4%）
+- 圖層總數：**2448**；L1 可操作：**2448/2448**
+- L2 倉庫可分析（spatial＋statistics＋attribute）：**1901/2448**（77.7%）
 - 共用混合幾何表但缺逐層 rowFilter（不計入上列）：30
-- 只有舊瀏覽器 reader：6；尚不可分析：825
+- 只有舊瀏覽器 reader：6；尚不可分析：503
 
 ## 各國入倉狀態（AG-14；以 pulse-data 登記簿為準）
 
 | 國別 | 圖層數 | warehouse | statistics | no_upstream | display_only | missing | 入倉率 |
 |---|---|---|---|---|---|---|---|
-| TW | 1407 | 505 | 714 | 6 | 10 | 172 | 87.8% |
+| TW | 1414 | 505 | 720 | 6 | 10 | 173 | 87.8% |
 | JP | 106 | 24 | 0 | 5 | 1 | 76 | 22.6% |
 | FR | 1 | 0 | 0 | 0 | 0 | 1 | 0.0% |
 | GB | 91 | 6 | 22 | 0 | 1 | 62 | 30.8% |
@@ -23,7 +23,7 @@
 | PH | 63 | 55 | 0 | 0 | 8 | 0 | 87.3% |
 | VN | 47 | 43 | 0 | 0 | 4 | 0 | 91.5% |
 | TH | 58 | 54 | 0 | 0 | 4 | 0 | 93.1% |
-| ID | 53 | 0 | 0 | 0 | 0 | 53 | 0.0% |
+| ID | 53 | 47 | 0 | 0 | 6 | 0 | 88.7% |
 | PR | 10 | 10 | 0 | 0 | 0 | 0 | 100.0% |
 | GU | 10 | 10 | 0 | 0 | 0 | 0 | 100.0% |
 | US | 12 | 12 | 0 | 0 | 0 | 0 | 100.0% |
@@ -36,7 +36,7 @@
 | WORLD | 24 | 5 | 0 | 1 | 0 | 18 | 20.8% |
 | SIM | 37 | 0 | 0 | 0 | 16 | 21 | 0.0% |
 
-- 合計：入倉 1926/2441（warehouse 1084、statistics 842）；DISPLAY_ONLY 74；外部圖磚等無上游 12；未入倉（在只減不增基準）429
+- 合計：入倉 1979/2448（warehouse 1131、statistics 848）；DISPLAY_ONLY 80；外部圖磚等無上游 12；未入倉（在只減不增基準）377
 - `warehouse`：登記條目有 warehouse 區塊；`statistics`：dataset 在 stats_observations；`no_upstream`：registry/_no_upstream.yaml；`display_only`：registry/_display_only.yaml（附解鎖條件）；`missing`：registry/_warehouse_baseline.yaml（AG-13 基準）
 - WORLD＝跨國圖層，SIM＝模擬面板圖層。國別取 manifest `country`（未寫＝TW）。
 
@@ -44,7 +44,7 @@
 
 | 面板 | 圖層數 | spatial | statistics | attribute | browser_reader | none | display_only |
 |---|---|---|---|---|---|---|---|
-| 臺灣圖層 | 655 | 389 | 87 | 4 | 5 | 166 | 4 |
+| 臺灣圖層 | 655 | 395 | 87 | 4 | 5 | 160 | 4 |
 | 日本 | 106 | 16 | 0 | 2 | 0 | 87 | 1 |
 | 法國 | 1 | 0 | 0 | 0 | 0 | 1 | 0 |
 | 英國 | 69 | 6 | 0 | 0 | 0 | 63 | 0 |
@@ -53,18 +53,18 @@
 | 愛爾蘭 | 74 | 70 | 0 | 0 | 0 | 4 | 0 |
 | 菲律賓 | 63 | 55 | 0 | 0 | 0 | 8 | 0 |
 | 越南 | 47 | 43 | 0 | 0 | 0 | 4 | 0 |
-| 泰國 | 58 | 0 | 0 | 0 | 0 | 58 | 0 |
-| 印尼 | 53 | 0 | 0 | 0 | 0 | 53 | 0 |
-| 波多黎各 | 10 | 0 | 0 | 0 | 0 | 10 | 0 |
-| 關島 | 10 | 0 | 0 | 0 | 0 | 10 | 0 |
-| 美國 | 12 | 0 | 0 | 0 | 0 | 12 | 0 |
-| 挪威 | 25 | 0 | 0 | 0 | 0 | 25 | 0 |
-| 愛沙尼亞 | 42 | 0 | 0 | 0 | 0 | 42 | 0 |
-| 荷蘭 | 38 | 0 | 0 | 0 | 0 | 38 | 0 |
-| 瑞士 | 39 | 0 | 0 | 0 | 0 | 39 | 0 |
-| 盧森堡 | 46 | 0 | 0 | 0 | 0 | 46 | 0 |
+| 泰國 | 58 | 54 | 0 | 0 | 0 | 4 | 0 |
+| 印尼 | 53 | 47 | 0 | 0 | 0 | 6 | 0 |
+| 波多黎各 | 10 | 10 | 0 | 0 | 0 | 0 | 0 |
+| 關島 | 10 | 10 | 0 | 0 | 0 | 0 | 0 |
+| 美國 | 12 | 12 | 0 | 0 | 0 | 0 | 0 |
+| 挪威 | 25 | 25 | 0 | 0 | 0 | 0 | 0 |
+| 愛沙尼亞 | 42 | 42 | 0 | 0 | 0 | 0 | 0 |
+| 荷蘭 | 38 | 38 | 0 | 0 | 0 | 0 | 0 |
+| 瑞士 | 39 | 39 | 0 | 0 | 0 | 0 | 0 |
+| 盧森堡 | 46 | 46 | 0 | 0 | 0 | 0 | 0 |
 | 中國 | 24 | 0 | 0 | 0 | 0 | 24 | 0 |
-| 統計 | 880 | 0 | 822 | 3 | 0 | 55 | 0 |
+| 統計 | 886 | 0 | 822 | 3 | 0 | 61 | 0 |
 | 世界 | 24 | 5 | 0 | 0 | 1 | 18 | 0 |
 | 模擬 | 37 | 0 | 0 | 0 | 0 | 37 | 0 |
 
@@ -72,7 +72,7 @@
 
 | 原因 | 圖層數 |
 |---|---|
-| dataset_not_in_warehouse | 646 |
+| dataset_not_in_warehouse | 323 |
 | upstream_catalog_missing | 84 |
 | unfiltered_shared_table | 30 |
 | derived_layer | 19 |
@@ -142,10 +142,10 @@
 
 | precision_class | 圖層數 |
 |---|---|
-| unknown | 316 |
-| official | 227 |
+| unknown | 538 |
+| official | 333 |
 | address_geocode | 103 |
-| google_geocode | 23 |
+| google_geocode | 24 |
 | address_geocode+official | 7 |
 | unknown+official | 3 |
 | village_centroid | 3 |
@@ -155,13 +155,13 @@
 
 | 涵蓋 | 圖層數 |
 |---|---|
-| unknown | 298 |
+| unknown | 621 |
 | national | 210 |
 | 19 counties | 40 |
+| 17 counties | 19 |
 | 18 counties | 17 |
-| 17 counties | 16 |
 | 2 counties | 15 |
 | 13 counties | 13 |
-| 14 counties | 10 |
+| 14 counties | 11 |
 
 「N counties」代表區域性資料集：跨地比較時，未涵蓋的縣市應標「未涵蓋」而非 0（引擎的 nearby_profile 已自動處理）。

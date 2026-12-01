@@ -1479,5 +1479,12 @@
   "layer.guPowerGrid": "送電線・変電所（グアム）",
   "layer.guRenewables": "風車・太陽光（グアム）",
   "layer.guFuelStations": "ガソリンスタンド（グアム）",
-  "layer.guPetroleum": "石油・ガス施設（グアム）"
+  "layer.guPetroleum": "石油・ガス施設（グアム）",
+  "layer.itaiwanHotspots": "iTaiwan 公共 Wi-Fi スポット",
+  "layer.statsParkGreenspaceAreaTownship": "公園・緑地・広場の面積（郷鎮）",
+  "layer.statsParkGreenspacePerResidentTownship": "住民1人あたり公園・緑地・広場面積（郷鎮）",
+  "layer.statsLandUseClassAreaTownship": "土地利用の大分類別面積（郷鎮）",
+  "layer.statsNhiDisabledInsuredTownship": "健保第5・6類の障害者数（郷鎮）",
+  "layer.statsNhiDisabledInsuredPer1000Township": "健保第5・6類の障害者数・人口千人あたり（郷鎮）",
+  "layer.statsMobileBaseStationLicencesTownship": "携帯電話基地局の免許数（郷鎮）"
 }

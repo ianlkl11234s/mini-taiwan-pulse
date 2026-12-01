@@ -11,7 +11,7 @@ import { FONT_WEIGHT } from "../styles/designTokens";
 import { useLocale } from "../state/localeStore";
 import { useTerritoryText } from "./territoryText";
 import {
-  availableAtRes, buildColorScale, colorsForBreaks, coverageText, displayUnit, gradeThresholds, GRADES, INDUSTRY_SPEC_KEY, INDUSTRY_TOP_KEY, isFraction, isMeters, levelOf, linearFraction, natureOf,
+  availableAtRes, buildColorScale, isTownValue, colorsForBreaks, coverageText, displayUnit, gradeThresholds, GRADES, INDUSTRY_SPEC_KEY, INDUSTRY_TOP_KEY, isFraction, isMeters, levelOf, linearFraction, natureOf,
   territoryLang,
   noneFill, RESOURCE_COMPOSITION_KEY, TERRITORY_RESOLUTIONS, unavailableReason, ZERO_SPLIT_EPS,
   type TerritoryAttribute, type TerritoryLevel,
@@ -53,7 +53,12 @@ function TerritoryLegend({ attr, isDark, level, fixed, cardOpen }: { attr: Terri
   const fmt = (v: number): string => {
     if (v === ZERO_SPLIT_EPS) return ">0";
     // 原始量的面積比用分位數分界，常小於 1%：小數位跟著數量級走
-    if (fraction) { const pct = Math.abs(v * 100); return `${formatNumber(v * 100, { maximumFractionDigits: pct === 0 || pct >= 10 ? 0 : pct >= 1 ? 1 : 2 })}%`; }
+    if (fraction) {
+      const pct = Math.abs(v * 100);
+      const text = `${formatNumber(v * 100, { maximumFractionDigits: pct === 0 || pct >= 10 ? 0 : pct >= 1 ? 1 : 2 })}%`;
+      // 雙向（人口增減）：正值帶 +，和卡片一致
+      return attr.scale === "diverging" && v > 0 ? `+${text}` : text;
+    }
     if (meters && Math.abs(v) >= 1000) return `${formatNumber(v / 1000, { maximumFractionDigits: 1 })}k`;
     const abs = Math.abs(v);
     return formatNumber(v, { maximumFractionDigits: abs >= 10 ? 0 : abs >= 1 ? 1 : 2 });
@@ -105,6 +110,26 @@ function TerritoryLegend({ attr, isDark, level, fixed, cardOpen }: { attr: Terri
       body = <LegendNote>{T.legendNoStatsAtRes}</LegendNote>;
     } else if (!breaks || breaks.length === 0) {
       body = <LegendNote>{T.legendNoBreaks}</LegendNote>;
+    } else if (scale.fixed) {
+      // 固定級距：刻度＝實際門檻，兩端是這一級的最小／最大值（落在門檻外側才列）
+      const lo = stats?.min !== undefined && stats.min < breaks[0]! ? stats.min : undefined;
+      const hi = stats?.max !== undefined && stats.max > breaks[breaks.length - 1]! ? stats.max : undefined;
+      const labels = lo !== undefined && hi !== undefined ? [lo, ...breaks, hi].map(fmt) : breaks.map(fmt);
+      const dir = scale.fixed.diverging
+        ? (scale.fixed.center === 0 ? T.legendDivergingZero : T.legendDivergingCenter(fmt(scale.fixed.center ?? 0)))
+        : attr.kind === "distance" ? T.legendLowHighDistance : T.legendLowHigh;
+      body = (
+        <>
+          <SwatchSteps colors={scale.colors} breaks={labels} />
+          <LegendNote style={{ marginTop: 3 }}>
+            {dir}
+            {attr.higher_is === "neutral" ? `；${T.legendNeutral}` : ""}
+            {attr.higher_is === "worse" && attr.graded === true ? `；${T.legendFewerBetter}` : ""}
+            {`；${T.legendFixedBreaks}`}
+          </LegendNote>
+          <div style={{ marginTop: 4 }}>{hatchRow}</div>
+        </>
+      );
     } else {
       const lo = linear ? 0 : stats?.min;
       const hi = linear ? 1 : stats?.max;
@@ -129,6 +154,7 @@ function TerritoryLegend({ attr, isDark, level, fixed, cardOpen }: { attr: Terri
         {fixed ? `；${T.gridSizeFixedLegend}` : ""}
         {cov && !cardOpen ? `；${T.coverageOnly(cov)}` : ""}
         {attr.kind === "village_value" && isGridLevel ? `；${T.villageValueNote}` : ""}
+        {isTownValue(attr) && level !== "town" ? `；${T.townValueNote}` : ""}
       </LegendNote>
     </>
   );

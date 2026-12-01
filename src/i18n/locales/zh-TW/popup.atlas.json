@@ -491,5 +491,9 @@
   "popup.atlas.fwyCount": "數量",
   "popup.atlas.fwyColocated": "此位置共 {n} 筆紀錄（這裡只顯示第一筆）",
   "popup.atlas.fwyFaunaBlurred": "保育類物種，位置已模糊至約 1 公里格子（格子中心，非實際位置）",
-  "popup.atlas.fwyFaunaExact": "位置為調查座標"
+  "popup.atlas.fwyFaunaExact": "位置為調查座標",
+  "popup.atlas.itVenue": "場所別",
+  "popup.atlas.itAgency": "提供機關",
+  "popup.atlas.itMinistry": "主管機關",
+  "popup.atlas.itCaution": "2025-11 版現況名單，無開設／停用日期；同一場所可能有多筆登記，不代表目前一定可連線"
 }

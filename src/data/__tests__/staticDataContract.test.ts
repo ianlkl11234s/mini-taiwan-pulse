@@ -327,7 +327,7 @@ const FIELD_CONTRACTS: Record<string, FieldContract[]> = {
     { field: "beds_postpartum", type: "string", minCoverage: 0.9 },
     { field: "beds_infant", type: "string", minCoverage: 0.9 },
   ],
-  "welfare/elderly_care_homes_national.geojson": [
+  "welfare/elderly_care_homes_national_v2.geojson": [
     { field: "uid", type: "string" },
     { field: "name", type: "string" },
     { field: "coord_precision", type: "string" },

@@ -184,6 +184,7 @@ export type ExpandableLayerKey =
   | "mountainMobileImprovement" // 台灣圖層延伸 B2（2026-11-20）
   | "ecoLabelHotels" // 台灣圖層延伸 B2（2026-11-20）
   | "namrBuoys" | "towingYards" | "swcOutdoorClassrooms" | "swcEcoCheckZones" | "airportHeightSurfaces" | "landOfficeJurisdiction" | "npSpeciesSites" // 台灣圖層延伸 B3（2026-11-20）
+  | "itaiwanHotspots" // 通訊缺口補資料（2026-12-01）
   | "hakkaLivingSchools" | "sandGravelPlants" | "countyWelfarePoints" | "evMotorcycleCharging" | "countyStreetlights" // 台灣圖層延伸 B7（2026-11-21）
   | "freewaySpecialSections" | "freewayRoadsideDevices" | "freewayRoadkill" | "freewayEcoFacilities" | "freewayEcoSurveyFlora" // 國道靜態批（2026-11-24）
   | "freewayEcoSurveyFauna" // 國道靜態批（2026-11-24）：保育類位置已模糊至 1 km 方格
@@ -976,6 +977,7 @@ export interface FeatureInfo {
     | "airportHeightSurfaces"
     | "landOfficeJurisdiction"
     | "npSpeciesSites"
+    | "itaiwanHotspots"
     | "hakkaLivingSchools"
     | "sandGravelPlants"
     | "countyWelfarePoints"
@@ -1581,6 +1583,8 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   landOfficeJurisdiction: boolean;
   /** 台灣圖層延伸 B3 國家公園物種調查點位：國家公園署 73252，144,228 點 */
   npSpeciesSites: boolean;
+  /** 通訊缺口補資料（2026-12-01）iTaiwan 公共 Wi-Fi 熱點：data.gov.tw 5962，14,719 筆登記 */
+  itaiwanHotspots: boolean;
   /** 台灣圖層延伸 B7（2026-11-21）客語生活學校：客委會 162475，715 校上圖（另 107 校未定位） */
   hakkaLivingSchools: boolean;
   /** 台灣圖層延伸 B7 砂石碎解洗選場：地調礦業中心 32708，243 處上圖（另 85 筆未定位） */

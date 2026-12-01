@@ -18,20 +18,20 @@
   ]
  },
  "summary": {
-  "layerKeys": 2441,
-  "overlayConfigs": 589,
-  "runtimeSublayers": 1152,
+  "layerKeys": 2448,
+  "overlayConfigs": 590,
+  "runtimeSublayers": 1155,
   "byResolution": {
-   "runtime": 483,
+   "runtime": 484,
    "static-scan": 347,
    "unresolved": 645,
-   "shared-renderer": 966
+   "shared-renderer": 972
   },
   "byGeometry": {
-   "point": 676,
-   "heatmap": 249,
+   "point": 677,
+   "heatmap": 250,
    "line": 394,
-   "polygon": 1327,
+   "polygon": 1333,
    "raster": 84,
    "label": 63,
    "3d": 30,
@@ -43,15 +43,15 @@
    "無 hook／factory（App 掛載或尚無實作）": 612,
    "Three.js／WebGL CustomLayer": 11
   },
-  "legendEntries": 2190,
+  "legendEntries": 2197,
   "legendTypes": {
    "square-swatch": 259,
    "svg-icon": 115,
    "dot-swatch": 523,
-   "gradient+dot-swatch": 91,
+   "gradient+dot-swatch": 92,
    "dot-swatch+hatch(missing)": 3,
    "dot-swatch+square-swatch+hatch(missing)": 2,
-   "square-swatch+hatch(missing)": 972,
+   "square-swatch+hatch(missing)": 978,
    "gradient+size+dot-swatch": 5,
    "hatch(missing)": 3,
    "size+dot-swatch+svg-icon": 2,
@@ -77,10 +77,10 @@
    "gradient+size+dot-swatch+square-swatch+line-swatch": 1
   },
   "legendResolution": {
-   "ssr": 1183,
-   "static": 1007
+   "ssr": 1184,
+   "static": 1013
   },
-  "legendsWithIssues": 165,
+  "legendsWithIssues": 166,
   "ironRules": {
    "missingOpacity": [
     "activeFaults",
@@ -110,7 +110,7 @@
  "stats": {
   "distributions": {
    "circle-radius@z10": {
-    "n": 407,
+    "n": 408,
     "min": 1.75,
     "p25": 4.5,
     "median": 4.5,
@@ -129,17 +129,17 @@
     "dataDrivenCounted": 45,
     "notSet": 0,
     "unresolved": 20,
-    "decorationExcluded": 192
+    "decorationExcluded": 193
    },
    "circle-radius@z14": {
-    "n": 407,
+    "n": 408,
     "min": 2.6,
     "p25": 4.5,
     "median": 4.5,
     "p75": 6,
     "max": 114.014,
     "mostCommon": [
-     "4.5×212",
+     "4.5×213",
      "3×44",
      "6×42",
      "6.5×23",
@@ -151,10 +151,10 @@
     "dataDrivenCounted": 45,
     "notSet": 0,
     "unresolved": 20,
-    "decorationExcluded": 192
+    "decorationExcluded": 193
    },
    "circle-stroke-width@z14": {
-    "n": 427,
+    "n": 428,
     "min": 0,
     "p25": 1,
     "median": 1,
@@ -162,7 +162,7 @@
     "max": 2.2,
     "mostCommon": [
      "1×298",
-     "1.2×86",
+     "1.2×87",
      "1.4×10",
      "1.5×5",
      "1.3×4",
@@ -173,10 +173,10 @@
     "dataDrivenCounted": 38,
     "notSet": 0,
     "unresolved": 0,
-    "decorationExcluded": 192
+    "decorationExcluded": 193
    },
    "circle-opacity": {
-    "n": 423,
+    "n": 424,
     "min": 0,
     "p25": 0.75,
     "median": 0.85,
@@ -186,7 +186,7 @@
      "0.85×134",
      "0.8×86",
      "0.9×65",
-     "0.75×48",
+     "0.75×49",
      "0.45×15",
      "0.6×14",
      "0.54×7",
@@ -195,7 +195,7 @@
     "dataDrivenCounted": 44,
     "notSet": 0,
     "unresolved": 4,
-    "decorationExcluded": 192
+    "decorationExcluded": 193
    },
    "line-width@z10": {
     "n": 179,
@@ -301,14 +301,14 @@
     "decorationExcluded": 0
    },
    "heatmap-radius@z14": {
-    "n": 82,
+    "n": 83,
     "min": 20,
     "p25": 20,
     "median": 20,
     "p75": 20,
     "max": 20,
     "mostCommon": [
-     "20×82"
+     "20×83"
     ],
     "dataDrivenCounted": 0,
     "notSet": 0,
@@ -515,27 +515,27 @@
    "text-halo-width": []
   },
   "circleStroke": {
-   "隨底圖切換": 423,
+   "隨底圖切換": 424,
    "資料驅動": 2,
    "固定 #c2410c": 1,
    "無描邊（未設或寬 0）": 1
   },
   "circleStrokeThemePairs": {
    "暗 #e5e7eb → 淡 #ffffff": 300,
-   "暗 #0f172a → 淡 #ffffff": 89,
+   "暗 #0f172a → 淡 #ffffff": 90,
    "暗 #f8fafc → 淡 #0f172a": 1,
    "暗 #ffffff → 淡 #1a1a2e": 1,
    "暗 #0d1117 → 淡 #ffffff": 1,
    "暗 #e5e7eb → 淡 #475569": 1
   },
   "decorationSublayers": {
-   "count": 224,
+   "count": 225,
    "byType": {
-    "circle": 192,
+    "circle": 193,
     "line": 31,
     "fill": 1
    },
-   "keys": 190
+   "keys": 191
   },
   "lineDash": [
    "debrisFlowPotential/outline=[4,3]",
@@ -560,15 +560,15 @@
    "cap=(預設 butt) join=round": 2
   },
   "themeDiff": {
-   "sublayersWithDiff": 866,
-   "of": 1152,
+   "sublayersWithDiff": 868,
+   "of": 1155,
    "byProperty": {
-    "circle-stroke-color": 423,
+    "circle-stroke-color": 424,
     "circle-stroke-opacity": 333,
-    "circle-color": 266,
+    "circle-color": 267,
     "line-color": 155,
     "fill-opacity": 90,
-    "heatmap-color": 78,
+    "heatmap-color": 79,
     "text-color": 64,
     "text-halo-color": 64,
     "fill-color": 45,
@@ -580,10 +580,10 @@
    }
   },
   "colorEncoding": {
-   "circle:categorical": 323,
+   "circle:categorical": 325,
    "circle:constant": 266,
    "line:constant": 141,
-   "heatmap:sequential": 82,
+   "heatmap:sequential": 83,
    "fill:categorical": 77,
    "line:categorical": 64,
    "symbol:constant": 64,
@@ -663,7 +663,7 @@
    ],
    "themeDiff": "細縫顏色與透明度、斜線顏色隨底圖切換（F-2／F-3）"
   },
-  "statisticsLayers": 966
+  "statisticsLayers": 972
  },
  "legends": [
   {"id":"accessibleParkFacilities","members":["accessibleParkFacilities"],"components":["AccessibleParkLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"gradient+dot-swatch","features":{"dot":4,"square":0,"line":0,"dashed":0,"gradient":1,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9],"swatchSizes":["10x10●"],"swatchColorCount":11,"paintComparable":true,"issues":["圖層主色暗／淡不同，但圖例輸出完全相同"]},
@@ -1202,6 +1202,7 @@
   {"id":"iotWraStructure","members":["iotWraStructure"],"components":["IotStructureLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":5,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":5,"paintComparable":false},
   {"id":"iowStructureMonitoring","members":["iowStructureMonitoring"],"components":["AtlasLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":2,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":2,"paintComparable":true,"issues":["圖層主色暗／淡不同，但圖例輸出完全相同"]},
   {"id":"isobath","members":["isobath"],"components":["IsobathLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"square-swatch","features":{"dot":0,"square":12,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["12x10"],"swatchColorCount":12,"paintComparable":true},
+  {"id":"itaiwanHotspots","members":["itaiwanHotspots"],"components":["ItaiwanHotspotsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"gradient+dot-swatch","features":{"dot":6,"square":0,"line":0,"dashed":0,"gradient":1,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":13,"paintComparable":true,"issues":["圖層主色暗／淡不同，但圖例輸出完全相同"]},
   {"id":"jmaAmedas","members":["jmaAmedas"],"components":["JmaAmedasLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"gradient+dot-swatch","features":{"dot":2,"square":0,"line":0,"dashed":0,"gradient":1,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":true},
   {"id":"jmaAnaRainDays","members":["jmaAnaRainDays"],"components":["JmaImageryLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"gradient+square-swatch","features":{"dot":0,"square":5,"line":0,"dashed":0,"gradient":4,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":false},
   {"id":"jmaAnaRiskInundHours","members":["jmaAnaRiskInundHours"],"components":["JmaImageryLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"gradient+square-swatch","features":{"dot":0,"square":5,"line":0,"dashed":0,"gradient":4,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":false},
@@ -2477,6 +2478,7 @@
   {"id":"statsLaborVillageIncomeMedian","members":["statsLaborVillageIncomeMedian"],"components":["StatisticsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"square-swatch+hatch(missing)","features":{"dot":0,"square":2,"line":0,"dashed":0,"gradient":0,"hatch":5,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":false},
   {"id":"statsLandslideAreaCounty","members":["statsLandslideAreaCounty"],"components":["StatisticsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"square-swatch+hatch(missing)","features":{"dot":0,"square":2,"line":0,"dashed":0,"gradient":0,"hatch":5,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":false},
   {"id":"statsLandslideCountCounty","members":["statsLandslideCountCounty"],"components":["StatisticsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"square-swatch+hatch(missing)","features":{"dot":0,"square":2,"line":0,"dashed":0,"gradient":0,"hatch":5,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":false},
+  {"id":"statsLandUseClassAreaTownship","members":["statsLandUseClassAreaTownship"],"components":["StatisticsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"square-swatch+hatch(missing)","features":{"dot":0,"square":2,"line":0,"dashed":0,"gradient":0,"hatch":5,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":false},
   {"id":"statsLifeInsurerAgencyOffices","members":["statsLifeInsurerAgencyOffices"],"components":["StatisticsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"square-swatch+hatch(missing)","features":{"dot":0,"square":2,"line":0,"dashed":0,"gradient":0,"hatch":5,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":false},
   {"id":"statsLifeInsurerBranches","members":["statsLifeInsurerBranches"],"components":["StatisticsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"square-swatch+hatch(missing)","features":{"dot":0,"square":2,"line":0,"dashed":0,"gradient":0,"hatch":5,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":false},
   {"id":"statsLivestockBuildingAreaTownship","members":["statsLivestockBuildingAreaTownship"],"components":["StatisticsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"square-swatch+hatch(missing)","features":{"dot":0,"square":2,"line":0,"dashed":0,"gradient":0,"hatch":5,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":false},
@@ -2488,6 +2490,7 @@
   {"id":"statsMarineDebrisFishingGearTonnesCounty","members":["statsMarineDebrisFishingGearTonnesCounty"],"components":["StatisticsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"square-swatch+hatch(missing)","features":{"dot":0,"square":2,"line":0,"dashed":0,"gradient":0,"hatch":5,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":false},
   {"id":"statsMaritimeSubsidyCounty","members":["statsMaritimeSubsidyCounty"],"components":["StatisticsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"square-swatch+hatch(missing)","features":{"dot":0,"square":2,"line":0,"dashed":0,"gradient":0,"hatch":5,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":false},
   {"id":"statsMixedForestAreaTownship","members":["statsMixedForestAreaTownship"],"components":["StatisticsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"square-swatch+hatch(missing)","features":{"dot":0,"square":2,"line":0,"dashed":0,"gradient":0,"hatch":5,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":false},
+  {"id":"statsMobileBaseStationLicencesTownship","members":["statsMobileBaseStationLicencesTownship"],"components":["StatisticsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"square-swatch+hatch(missing)","features":{"dot":0,"square":2,"line":0,"dashed":0,"gradient":0,"hatch":5,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":false},
   {"id":"statsMojAuctionItems","members":["statsMojAuctionItems"],"components":["StatisticsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"square-swatch+hatch(missing)","features":{"dot":0,"square":2,"line":0,"dashed":0,"gradient":0,"hatch":5,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":false},
   {"id":"statsMojAuctionItemsByCategory","members":["statsMojAuctionItemsByCategory"],"components":["StatisticsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"square-swatch+hatch(missing)","features":{"dot":0,"square":2,"line":0,"dashed":0,"gradient":0,"hatch":5,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":false},
   {"id":"statsMojAuctionItemsTown","members":["statsMojAuctionItemsTown"],"components":["StatisticsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"square-swatch+hatch(missing)","features":{"dot":0,"square":2,"line":0,"dashed":0,"gradient":0,"hatch":5,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":false},
@@ -2519,6 +2522,8 @@
   {"id":"statsNeedleVendingMachinesPer100kCounty","members":["statsNeedleVendingMachinesPer100kCounty"],"components":["StatisticsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"square-swatch+hatch(missing)","features":{"dot":0,"square":2,"line":0,"dashed":0,"gradient":0,"hatch":5,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":false},
   {"id":"statsNeedleVendingMachinesPer100kTownship","members":["statsNeedleVendingMachinesPer100kTownship"],"components":["StatisticsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"square-swatch+hatch(missing)","features":{"dot":0,"square":2,"line":0,"dashed":0,"gradient":0,"hatch":5,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":false},
   {"id":"statsNeedleVendingMachinesTownship","members":["statsNeedleVendingMachinesTownship"],"components":["StatisticsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"square-swatch+hatch(missing)","features":{"dot":0,"square":2,"line":0,"dashed":0,"gradient":0,"hatch":5,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":false},
+  {"id":"statsNhiDisabledInsuredPer1000Township","members":["statsNhiDisabledInsuredPer1000Township"],"components":["StatisticsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"square-swatch+hatch(missing)","features":{"dot":0,"square":2,"line":0,"dashed":0,"gradient":0,"hatch":5,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":false},
+  {"id":"statsNhiDisabledInsuredTownship","members":["statsNhiDisabledInsuredTownship"],"components":["StatisticsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"square-swatch+hatch(missing)","features":{"dot":0,"square":2,"line":0,"dashed":0,"gradient":0,"hatch":5,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":false},
   {"id":"statsNhiUninsuredShareCounty","members":["statsNhiUninsuredShareCounty"],"components":["StatisticsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"square-swatch+hatch(missing)","features":{"dot":0,"square":2,"line":0,"dashed":0,"gradient":0,"hatch":5,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":false},
   {"id":"statsNhiUninsuredShareTownship","members":["statsNhiUninsuredShareTownship"],"components":["StatisticsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"square-swatch+hatch(missing)","features":{"dot":0,"square":2,"line":0,"dashed":0,"gradient":0,"hatch":5,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":false},
   {"id":"statsNrcShareElementaryTownship","members":["statsNrcShareElementaryTownship"],"components":["StatisticsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"square-swatch+hatch(missing)","features":{"dot":0,"square":2,"line":0,"dashed":0,"gradient":0,"hatch":5,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":false},
@@ -2535,6 +2540,8 @@
   {"id":"statsOpenDataThemesWithCoords","members":["statsOpenDataThemesWithCoords"],"components":["StatisticsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"square-swatch+hatch(missing)","features":{"dot":0,"square":2,"line":0,"dashed":0,"gradient":0,"hatch":5,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":false},
   {"id":"statsOrchardAreaTownship","members":["statsOrchardAreaTownship"],"components":["StatisticsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"square-swatch+hatch(missing)","features":{"dot":0,"square":2,"line":0,"dashed":0,"gradient":0,"hatch":5,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":false},
   {"id":"statsPaddyLandAreaTownship","members":["statsPaddyLandAreaTownship"],"components":["StatisticsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"square-swatch+hatch(missing)","features":{"dot":0,"square":2,"line":0,"dashed":0,"gradient":0,"hatch":5,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":false},
+  {"id":"statsParkGreenspaceAreaTownship","members":["statsParkGreenspaceAreaTownship"],"components":["StatisticsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"square-swatch+hatch(missing)","features":{"dot":0,"square":2,"line":0,"dashed":0,"gradient":0,"hatch":5,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":false},
+  {"id":"statsParkGreenspacePerResidentTownship","members":["statsParkGreenspacePerResidentTownship"],"components":["StatisticsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"square-swatch+hatch(missing)","features":{"dot":0,"square":2,"line":0,"dashed":0,"gradient":0,"hatch":5,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":false},
   {"id":"statsPastureAreaTownship","members":["statsPastureAreaTownship"],"components":["StatisticsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"square-swatch+hatch(missing)","features":{"dot":0,"square":2,"line":0,"dashed":0,"gradient":0,"hatch":5,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":false},
   {"id":"statsPigWaterCounty","members":["statsPigWaterCounty"],"components":["StatisticsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"square-swatch+hatch(missing)","features":{"dot":0,"square":2,"line":0,"dashed":0,"gradient":0,"hatch":5,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":false},
   {"id":"statsPortLandAreaTownship","members":["statsPortLandAreaTownship"],"components":["StatisticsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"square-swatch+hatch(missing)","features":{"dot":0,"square":2,"line":0,"dashed":0,"gradient":0,"hatch":5,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":false},
@@ -3490,6 +3497,7 @@
   "iowStructureMonitoring": {"label":"水利結構監測站 IoW Structure Monitoring","theme":"水資源 Water","dataClass":"A","color":"#4338ca","legend":"iowStructureMonitoring","legendType":"dot-swatch","popup":"iowStructureMonitoring","params":{"opacity":{"name":"iowStructureMonitoringOpacity","default":0.85,"min":0.1,"max":1},"size":{"name":"iowStructureMonitoringScale","default":1,"min":0.3,"max":3},"controls":3},"resolution":"runtime","evidence":[],"sublayers":[{"suffix":"glow","type":"circle","role":"decoration","geometry":"point","render":"circle","values":{"circle-radius":{"z10":11.057,"z14":12.6},"circle-opacity":0,"circle-blur":0.8},"colors":{"circle-color":{"kind":"categorical","count":3,"dark":["#4338ca","#0891b2","#94a3b8"]}}},{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":6.143,"z14":7},"circle-stroke-width":{"z10":1.029,"z14":1.2},"circle-opacity":0.85,"circle-stroke-opacity":0.85},"colors":{"circle-color":{"kind":"categorical","count":3,"dark":["#6c71ff","#0891b2","#94a3b8"],"lightDiffers":true,"light":["#4338ca","#0891b2","#94a3b8"]},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#0f172a"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-color","circle-stroke-color"]},{"suffix":"label","type":"symbol","role":"main","geometry":"label","render":"text","minzoom":14,"values":{"text-size":{"z10":10,"z14":12},"text-opacity":0.85,"text-halo-width":1.25,"text-font":["DIN Pro Medium","Arial Unicode MS Regular"],"text-allow-overlap":false},"colors":{"text-color":{"kind":"constant","count":1,"dark":["#f8fafc"],"lightDiffers":true,"light":["#0f172a"]},"text-halo-color":{"kind":"constant","count":1,"dark":["#0f172a"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["text-color","text-halo-color"]}],"geometry":["label","point"],"render":["circle","text"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "islandPowerGrid": {"label":null,"theme":null,"dataClass":"C","color":"#a78bfa","legend":"offshoreWindZones","legendType":"dot-swatch+square-swatch","popup":"islandPowerFacility","params":{"opacity":{"name":"islandPowerGridOpacity","default":0.9,"min":0.1,"max":1},"size":{"name":"islandPowerGridSize","default":1,"min":0.3,"max":3},"controls":3},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"core","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":4.5,"z14":4.5},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":0.9,"circle-stroke-opacity":0.45},"colors":{"circle-color":{"kind":"categorical","count":6},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-stroke-color","circle-stroke-opacity"]}],"geometry":["point"],"render":["circle"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "isobath": {"label":"海底等深線 Isobath","theme":"底圖 Base Map","dataClass":"B","color":"#0a4272","legend":"isobath","legendType":"square-swatch","popup":["isobathLine","isobathBand"],"params":{"opacity":{"name":"isobathOpacity","default":0.85,"min":0,"max":1},"controls":4},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"fill","type":"fill","role":"main","geometry":"polygon","render":"fill","values":{"fill-opacity":0.5},"colors":{"fill-color":{"kind":"categorical","count":12}},"themeDiff":["fill-opacity"]},{"suffix":"line","type":"line","role":"main","geometry":"line","render":"line","values":{"line-width":{"z10":1.05,"z14":1.933},"line-opacity":0.85},"colors":{"line-color":{"kind":"categorical","count":11,"lightDiffers":true}},"themeDiff":["line-color"]}],"geometry":["line","polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
+  "itaiwanHotspots": {"label":"iTaiwan 公共 Wi-Fi 熱點 iTaiwan Public Wi-Fi Hotspots","theme":"通訊 Telecom","dataClass":"B","color":"#2563eb","legend":"itaiwanHotspots","legendType":"gradient+dot-swatch","popup":"itaiwanHotspots","params":{"opacity":{"name":"itaiwanHotspotsOpacity","default":0.75,"min":0.1,"max":1},"size":{"name":"itaiwanHotspotsScale","default":1,"min":0.3,"max":3},"controls":4},"resolution":"runtime","evidence":[],"sublayers":[{"suffix":"heatmap","type":"heatmap","role":"main","geometry":"heatmap","render":"heatmap","maxzoom":10.01,"values":{"heatmap-radius":{"z10":12,"z14":20},"heatmap-opacity":0.8,"heatmap-intensity":0.6,"heatmap-weight":1},"colors":{"heatmap-color":{"kind":"sequential","count":7,"lightDiffers":true}},"themeDiff":["heatmap-color"]},{"suffix":"glow","type":"circle","role":"decoration","geometry":"point","render":"circle","minzoom":10,"values":{"circle-radius":{"z10":6.814,"z14":8.1},"circle-opacity":0,"circle-blur":0.8},"colors":{"circle-color":{"kind":"categorical","count":6}}},{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","minzoom":10,"values":{"circle-radius":{"z10":3.786,"z14":4.5},"circle-stroke-width":{"z10":1.029,"z14":1.2},"circle-opacity":0.75,"circle-stroke-opacity":0.75},"colors":{"circle-color":{"kind":"categorical","count":6,"lightDiffers":true},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#0f172a"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-color","circle-stroke-color"]}],"geometry":["heatmap","point"],"render":["circle","heatmap"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "jmaAmedas": {"label":"AMeDAS 即時觀測 アメダス","theme":"環境氣候","dataClass":"C","color":"#0ea5e9","legend":"jmaAmedas","legendType":"gradient+dot-swatch","popup":"jmaAmedas","params":{"opacity":{"name":"jmaAmedasOpacity","default":0.9,"min":0.1,"max":1},"size":{"name":"jmaAmedasScale","default":1,"min":0.3,"max":3},"controls":3},"resolution":"runtime","evidence":["src/countries/jp/overlays.ts"],"sublayers":[{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","minzoom":4,"maxzoom":22,"values":{"circle-radius":{"z10":4.5,"z14":4.5},"circle-stroke-width":{"z10":{"min":1,"max":1.6},"z14":{"min":1,"max":1.6}},"circle-opacity":{"min":0,"max":0.9},"circle-stroke-opacity":0.8},"colors":{"circle-color":{"kind":"categorical","count":7},"circle-stroke-color":{"kind":"categorical","count":2,"dark":["#94a3b8","#0a0a14"],"lightDiffers":true,"light":["#94a3b8","#ffffff"]}},"themeDiff":["circle-stroke-color","circle-stroke-opacity"]}],"geometry":["point"],"render":["circle"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "jmaAnaRainDays": {"label":"雨日數（當月） 雨日数（当月）","theme":"環境氣候","dataClass":"D","color":"#0d9488","legend":"jmaAnaRainDays","legendType":"gradient+square-swatch","popup":null,"params":{"opacity":{"name":"jmaAnaRainDaysOpacity","default":0.7,"min":0.3,"max":1},"controls":1},"hooks":["useJmaImageryLayer"],"siblings":["jmaAnaRiskInundHours","jmaAnaRiskLandHours","jmaAnaSnowDays","jmaAnaSnowFirst","jmaHimawari","jmaRadar","jmaRasrf","jmaRiskInund","jmaRiskLand","jmaSeaIce","jmaSnowDepth","jmaSst","jmaUvIndex"],"resolution":"unresolved","unresolvedReason":"找不到 paint 字面值（src/countries/jp/useJmaImageryLayer.ts, src/map/jmaImageryLayer.ts, src/hooks/useTimeStoreTime.ts, src/hooks/useMapReadyTick.ts）","evidence":["src/countries/jp/useJmaImageryLayer.ts","src/map/jmaImageryLayer.ts","src/hooks/useTimeStoreTime.ts","src/hooks/useMapReadyTick.ts"],"geometry":["raster"],"render":["raster"],"ironRules":{"opacity":true,"legend":true,"popup":false}},
   "jmaAnaRiskInundHours": {"label":"浸水警戒時數（當月） 浸水キキクル警戒時間","theme":"災害","dataClass":"D","color":"#6d28d9","legend":"jmaAnaRiskInundHours","legendType":"gradient+square-swatch","popup":null,"params":{"opacity":{"name":"jmaAnaRiskInundHoursOpacity","default":0.7,"min":0.3,"max":1},"controls":1},"hooks":["useJmaImageryLayer"],"siblings":["jmaAnaRainDays","jmaAnaRiskLandHours","jmaAnaSnowDays","jmaAnaSnowFirst","jmaHimawari","jmaRadar","jmaRasrf","jmaRiskInund","jmaRiskLand","jmaSeaIce","jmaSnowDepth","jmaSst","jmaUvIndex"],"resolution":"unresolved","unresolvedReason":"找不到 paint 字面值（src/countries/jp/useJmaImageryLayer.ts, src/map/jmaImageryLayer.ts, src/hooks/useTimeStoreTime.ts, src/hooks/useMapReadyTick.ts）","evidence":["src/countries/jp/useJmaImageryLayer.ts","src/map/jmaImageryLayer.ts","src/hooks/useTimeStoreTime.ts","src/hooks/useMapReadyTick.ts"],"geometry":["raster"],"render":["raster"],"ironRules":{"opacity":true,"legend":true,"popup":false}},
@@ -4866,6 +4874,7 @@
   "statsLaborCountyUnemployment": {"label":"失業者","theme":"工作與所得 Work & Income","dataClass":"D","color":"#fd8d3c","legend":"statsLaborCountyUnemployment","legendType":"square-swatch+hatch(missing)","popup":"regionalStatistic","params":{"opacity":{"name":"statsLaborCountyUnemploymentOpacity","default":0.55,"min":0.1,"max":1},"controls":5},"resolution":"shared-renderer","evidence":["src/map/regionalStatisticsMap.ts"],"statistics":{"classes":5,"breaks":4,"diverging":false,"level":"county"},"geometry":["polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "statsLaborCountyUnemploymentRate": {"label":"失業率","theme":"工作與所得 Work & Income","dataClass":"D","color":"#fd8d3c","legend":"statsLaborCountyUnemploymentRate","legendType":"square-swatch+hatch(missing)","popup":"regionalStatistic","params":{"opacity":{"name":"statsLaborCountyUnemploymentRateOpacity","default":0.55,"min":0.1,"max":1},"controls":4},"resolution":"shared-renderer","evidence":["src/map/regionalStatisticsMap.ts"],"statistics":{"classes":5,"breaks":4,"diverging":false,"level":"county"},"geometry":["polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "statsLaborVillageIncomeMedian": {"label":"綜合所得中位數","theme":"工作與所得 Work & Income","dataClass":"D","color":"#8d8778","legend":"statsLaborVillageIncomeMedian","legendType":"square-swatch+hatch(missing)","popup":"regionalStatistic","params":{"opacity":{"name":"statsLaborVillageIncomeMedianOpacity","default":0.55,"min":0.1,"max":1},"controls":4},"resolution":"shared-renderer","evidence":["src/map/regionalStatisticsMap.ts"],"statistics":{"classes":8,"breaks":7,"diverging":false,"level":"village"},"geometry":["polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
+  "statsLandUseClassAreaTownship": {"label":"國土利用一級用地面積（鄉鎮）","theme":"環境與資源 Environment & Resources","dataClass":"D","color":"#74c476","legend":"statsLandUseClassAreaTownship","legendType":"square-swatch+hatch(missing)","popup":"regionalStatistic","params":{"opacity":{"name":"statsLandUseClassAreaTownshipOpacity","default":0.55,"min":0.1,"max":1},"controls":4},"resolution":"shared-renderer","evidence":["src/map/regionalStatisticsMap.ts"],"statistics":{"classes":5,"breaks":4,"diverging":false,"level":"township"},"geometry":["polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "statsLandslideAreaCounty": {"label":"崩塌面積（縣市）","theme":"崩塌與水土保持 Landslides & Soil Conservation","dataClass":"D","color":"#8c96c6","legend":"statsLandslideAreaCounty","legendType":"square-swatch+hatch(missing)","popup":"regionalStatistic","params":{"opacity":{"name":"statsLandslideAreaCountyOpacity","default":0.55,"min":0.1,"max":1},"controls":4},"resolution":"shared-renderer","evidence":["src/map/regionalStatisticsMap.ts"],"statistics":{"classes":6,"breaks":5,"diverging":false,"level":"county"},"geometry":["polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "statsLandslideCountCounty": {"label":"崩塌筆數（縣市）","theme":"崩塌與水土保持 Landslides & Soil Conservation","dataClass":"D","color":"#8c96c6","legend":"statsLandslideCountCounty","legendType":"square-swatch+hatch(missing)","popup":"regionalStatistic","params":{"opacity":{"name":"statsLandslideCountCountyOpacity","default":0.55,"min":0.1,"max":1},"controls":4},"resolution":"shared-renderer","evidence":["src/map/regionalStatisticsMap.ts"],"statistics":{"classes":6,"breaks":5,"diverging":false,"level":"county"},"geometry":["polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "statsLifeInsurerAgencyOffices": {"label":"壽險業通訊處家數（縣市）","theme":"財稅與消費 Fiscal & Consumption","dataClass":"D","color":"#2a9d8f","legend":"statsLifeInsurerAgencyOffices","legendType":"square-swatch+hatch(missing)","popup":"regionalStatistic","params":{"opacity":{"name":"statsLifeInsurerAgencyOfficesOpacity","default":0.55,"min":0.1,"max":1},"controls":4},"resolution":"shared-renderer","evidence":["src/map/regionalStatisticsMap.ts"],"statistics":{"classes":5,"breaks":4,"diverging":false,"level":"county"},"geometry":["polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
@@ -4879,6 +4888,7 @@
   "statsMarineDebrisFishingGearTonnesCounty": {"label":"廢漁具漁網清理量（縣市）","theme":"海洋統計 Marine Statistics","dataClass":"D","color":"#74a9cf","legend":"statsMarineDebrisFishingGearTonnesCounty","legendType":"square-swatch+hatch(missing)","popup":"regionalStatistic","params":{"opacity":{"name":"statsMarineDebrisFishingGearTonnesCountyOpacity","default":0.55,"min":0.1,"max":1},"controls":3},"resolution":"shared-renderer","evidence":["src/map/regionalStatisticsMap.ts"],"statistics":{"classes":5,"breaks":4,"diverging":false,"level":"county"},"geometry":["polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "statsMaritimeSubsidyCounty": {"label":"航港局獎補助金額（受補助對象所在地）","theme":"公共運輸 Public Transport","dataClass":"D","color":"#6baed6","legend":"statsMaritimeSubsidyCounty","legendType":"square-swatch+hatch(missing)","popup":"regionalStatistic","params":{"opacity":{"name":"statsMaritimeSubsidyCountyOpacity","default":0.55,"min":0.1,"max":1},"controls":5},"resolution":"shared-renderer","evidence":["src/map/regionalStatisticsMap.ts"],"statistics":{"classes":5,"breaks":4,"diverging":false,"level":"county"},"geometry":["polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "statsMixedForestAreaTownship": {"label":"混合林用地面積","theme":"農林漁牧 Agriculture, Forestry & Fisheries","dataClass":"D","color":"#74c476","legend":"statsMixedForestAreaTownship","legendType":"square-swatch+hatch(missing)","popup":"regionalStatistic","params":{"opacity":{"name":"statsMixedForestAreaTownshipOpacity","default":0.55,"min":0.1,"max":1},"controls":5},"resolution":"shared-renderer","evidence":["src/map/regionalStatisticsMap.ts"],"statistics":{"classes":5,"breaks":4,"diverging":false,"level":"township"},"geometry":["polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
+  "statsMobileBaseStationLicencesTownship": {"label":"行動通信基地臺執照數（鄉鎮）","theme":"環境與資源 Environment & Resources","dataClass":"D","color":"#7bccc4","legend":"statsMobileBaseStationLicencesTownship","legendType":"square-swatch+hatch(missing)","popup":"regionalStatistic","params":{"opacity":{"name":"statsMobileBaseStationLicencesTownshipOpacity","default":0.55,"min":0.1,"max":1},"controls":3},"resolution":"shared-renderer","evidence":["src/map/regionalStatisticsMap.ts"],"statistics":{"classes":5,"breaks":4,"diverging":false,"level":"township"},"geometry":["polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "statsMojAuctionItems": {"label":"行政執行署已拍定不動產標的數（縣市）","theme":"住宅與不動產 Housing & Property","dataClass":"D","color":"#fd8d3c","legend":"statsMojAuctionItems","legendType":"square-swatch+hatch(missing)","popup":"regionalStatistic","params":{"opacity":{"name":"statsMojAuctionItemsOpacity","default":0.55,"min":0.1,"max":1},"controls":4},"resolution":"shared-renderer","evidence":["src/map/regionalStatisticsMap.ts"],"statistics":{"classes":5,"breaks":4,"diverging":false,"level":"county"},"geometry":["polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "statsMojAuctionItemsByCategory": {"label":"行政執行署已拍定不動產標的數（依拍賣類別）（縣市）","theme":"住宅與不動產 Housing & Property","dataClass":"D","color":"#fd8d3c","legend":"statsMojAuctionItemsByCategory","legendType":"square-swatch+hatch(missing)","popup":"regionalStatistic","params":{"opacity":{"name":"statsMojAuctionItemsByCategoryOpacity","default":0.55,"min":0.1,"max":1},"controls":5},"resolution":"shared-renderer","evidence":["src/map/regionalStatisticsMap.ts"],"statistics":{"classes":5,"breaks":4,"diverging":false,"level":"county"},"geometry":["polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "statsMojAuctionItemsTown": {"label":"行政執行署已拍定不動產標的數（鄉鎮）","theme":"住宅與不動產 Housing & Property","dataClass":"D","color":"#fd8d3c","legend":"statsMojAuctionItemsTown","legendType":"square-swatch+hatch(missing)","popup":"regionalStatistic","params":{"opacity":{"name":"statsMojAuctionItemsTownOpacity","default":0.55,"min":0.1,"max":1},"controls":4},"resolution":"shared-renderer","evidence":["src/map/regionalStatisticsMap.ts"],"statistics":{"classes":5,"breaks":4,"diverging":false,"level":"township"},"geometry":["polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
@@ -4910,6 +4920,8 @@
   "statsNeedleVendingMachinesPer100kCounty": {"label":"清潔針具自動服務機每 10 萬人（縣市）","theme":"成癮與減害 Addiction & Harm Reduction","dataClass":"D","color":"#66c2a4","legend":"statsNeedleVendingMachinesPer100kCounty","legendType":"square-swatch+hatch(missing)","popup":"regionalStatistic","params":{"opacity":{"name":"statsNeedleVendingMachinesPer100kCountyOpacity","default":0.55,"min":0.1,"max":1},"controls":3},"resolution":"shared-renderer","evidence":["src/map/regionalStatisticsMap.ts"],"statistics":{"classes":5,"breaks":4,"diverging":false,"level":"county"},"geometry":["polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "statsNeedleVendingMachinesPer100kTownship": {"label":"清潔針具自動服務機每 10 萬人（鄉鎮市區）","theme":"成癮與減害 Addiction & Harm Reduction","dataClass":"D","color":"#66c2a4","legend":"statsNeedleVendingMachinesPer100kTownship","legendType":"square-swatch+hatch(missing)","popup":"regionalStatistic","params":{"opacity":{"name":"statsNeedleVendingMachinesPer100kTownshipOpacity","default":0.55,"min":0.1,"max":1},"controls":3},"resolution":"shared-renderer","evidence":["src/map/regionalStatisticsMap.ts"],"statistics":{"classes":5,"breaks":4,"diverging":false,"level":"township"},"geometry":["polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "statsNeedleVendingMachinesTownship": {"label":"清潔針具自動服務機據點數（鄉鎮市區）","theme":"成癮與減害 Addiction & Harm Reduction","dataClass":"D","color":"#66c2a4","legend":"statsNeedleVendingMachinesTownship","legendType":"square-swatch+hatch(missing)","popup":"regionalStatistic","params":{"opacity":{"name":"statsNeedleVendingMachinesTownshipOpacity","default":0.55,"min":0.1,"max":1},"controls":4},"resolution":"shared-renderer","evidence":["src/map/regionalStatisticsMap.ts"],"statistics":{"classes":5,"breaks":4,"diverging":false,"level":"township"},"geometry":["polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
+  "statsNhiDisabledInsuredPer1000Township": {"label":"健保第五、六類身分的身心障礙者每千人（鄉鎮）","theme":"醫療與長照 Health & Care","dataClass":"D","color":"#66c2a4","legend":"statsNhiDisabledInsuredPer1000Township","legendType":"square-swatch+hatch(missing)","popup":"regionalStatistic","params":{"opacity":{"name":"statsNhiDisabledInsuredPer1000TownshipOpacity","default":0.55,"min":0.1,"max":1},"controls":5},"resolution":"shared-renderer","evidence":["src/map/regionalStatisticsMap.ts"],"statistics":{"classes":5,"breaks":4,"diverging":false,"level":"township"},"geometry":["polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
+  "statsNhiDisabledInsuredTownship": {"label":"健保第五、六類身分的身心障礙者人數（鄉鎮）","theme":"醫療與長照 Health & Care","dataClass":"D","color":"#66c2a4","legend":"statsNhiDisabledInsuredTownship","legendType":"square-swatch+hatch(missing)","popup":"regionalStatistic","params":{"opacity":{"name":"statsNhiDisabledInsuredTownshipOpacity","default":0.55,"min":0.1,"max":1},"controls":6},"resolution":"shared-renderer","evidence":["src/map/regionalStatisticsMap.ts"],"statistics":{"classes":5,"breaks":4,"diverging":false,"level":"township"},"geometry":["polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "statsNhiUninsuredShareCounty": {"label":"未參加健保比（縣市）","theme":"醫療與長照 Health & Care","dataClass":"D","color":"#66c2a4","legend":"statsNhiUninsuredShareCounty","legendType":"square-swatch+hatch(missing)","popup":"regionalStatistic","params":{"opacity":{"name":"statsNhiUninsuredShareCountyOpacity","default":0.55,"min":0.1,"max":1},"controls":3},"resolution":"shared-renderer","evidence":["src/map/regionalStatisticsMap.ts"],"statistics":{"classes":5,"breaks":4,"diverging":false,"level":"county"},"geometry":["polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "statsNhiUninsuredShareTownship": {"label":"未參加健保比（鄉鎮）","theme":"醫療與長照 Health & Care","dataClass":"D","color":"#66c2a4","legend":"statsNhiUninsuredShareTownship","legendType":"square-swatch+hatch(missing)","popup":"regionalStatistic","params":{"opacity":{"name":"statsNhiUninsuredShareTownshipOpacity","default":0.55,"min":0.1,"max":1},"controls":3},"resolution":"shared-renderer","evidence":["src/map/regionalStatisticsMap.ts"],"statistics":{"classes":5,"breaks":4,"diverging":false,"level":"township"},"geometry":["polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "statsNrcShareElementaryTownship": {"label":"新住民子女占國小學生比（鄉鎮）","theme":"人口與教育 Population & Education","dataClass":"D","color":"#9e9ac8","legend":"statsNrcShareElementaryTownship","legendType":"square-swatch+hatch(missing)","popup":"regionalStatistic","params":{"opacity":{"name":"statsNrcShareElementaryTownshipOpacity","default":0.55,"min":0.1,"max":1},"controls":3},"resolution":"shared-renderer","evidence":["src/map/regionalStatisticsMap.ts"],"statistics":{"classes":5,"breaks":4,"diverging":false,"level":"township"},"geometry":["polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
@@ -4926,6 +4938,8 @@
   "statsOpenDataThemesWithCoords": {"label":"有座標資料的主題數（縣市）","theme":"政府與開放資料 Government & Open Data","dataClass":"D","color":"#7bccc4","legend":"statsOpenDataThemesWithCoords","legendType":"square-swatch+hatch(missing)","popup":"regionalStatistic","params":{"opacity":{"name":"statsOpenDataThemesWithCoordsOpacity","default":0.55,"min":0.1,"max":1},"controls":3},"resolution":"shared-renderer","evidence":["src/map/regionalStatisticsMap.ts"],"statistics":{"classes":5,"breaks":4,"diverging":false,"level":"county"},"geometry":["polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "statsOrchardAreaTownship": {"label":"果園用地面積","theme":"農林漁牧 Agriculture, Forestry & Fisheries","dataClass":"D","color":"#78c679","legend":"statsOrchardAreaTownship","legendType":"square-swatch+hatch(missing)","popup":"regionalStatistic","params":{"opacity":{"name":"statsOrchardAreaTownshipOpacity","default":0.55,"min":0.1,"max":1},"controls":5},"resolution":"shared-renderer","evidence":["src/map/regionalStatisticsMap.ts"],"statistics":{"classes":5,"breaks":4,"diverging":false,"level":"township"},"geometry":["polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "statsPaddyLandAreaTownship": {"label":"水田用地面積","theme":"農林漁牧 Agriculture, Forestry & Fisheries","dataClass":"D","color":"#78c679","legend":"statsPaddyLandAreaTownship","legendType":"square-swatch+hatch(missing)","popup":"regionalStatistic","params":{"opacity":{"name":"statsPaddyLandAreaTownshipOpacity","default":0.55,"min":0.1,"max":1},"controls":5},"resolution":"shared-renderer","evidence":["src/map/regionalStatisticsMap.ts"],"statistics":{"classes":5,"breaks":4,"diverging":false,"level":"township"},"geometry":["polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
+  "statsParkGreenspaceAreaTownship": {"label":"公園綠地廣場面積（鄉鎮）","theme":"環境與資源 Environment & Resources","dataClass":"D","color":"#74c476","legend":"statsParkGreenspaceAreaTownship","legendType":"square-swatch+hatch(missing)","popup":"regionalStatistic","params":{"opacity":{"name":"statsParkGreenspaceAreaTownshipOpacity","default":0.55,"min":0.1,"max":1},"controls":4},"resolution":"shared-renderer","evidence":["src/map/regionalStatisticsMap.ts"],"statistics":{"classes":5,"breaks":4,"diverging":false,"level":"township"},"geometry":["polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
+  "statsParkGreenspacePerResidentTownship": {"label":"每人公園綠地廣場面積（鄉鎮）","theme":"環境與資源 Environment & Resources","dataClass":"D","color":"#74c476","legend":"statsParkGreenspacePerResidentTownship","legendType":"square-swatch+hatch(missing)","popup":"regionalStatistic","params":{"opacity":{"name":"statsParkGreenspacePerResidentTownshipOpacity","default":0.55,"min":0.1,"max":1},"controls":3},"resolution":"shared-renderer","evidence":["src/map/regionalStatisticsMap.ts"],"statistics":{"classes":5,"breaks":4,"diverging":false,"level":"township"},"geometry":["polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "statsPastureAreaTownship": {"label":"牧場用地面積","theme":"農林漁牧 Agriculture, Forestry & Fisheries","dataClass":"D","color":"#fe9929","legend":"statsPastureAreaTownship","legendType":"square-swatch+hatch(missing)","popup":"regionalStatistic","params":{"opacity":{"name":"statsPastureAreaTownshipOpacity","default":0.55,"min":0.1,"max":1},"controls":5},"resolution":"shared-renderer","evidence":["src/map/regionalStatisticsMap.ts"],"statistics":{"classes":5,"breaks":4,"diverging":false,"level":"township"},"geometry":["polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "statsPigWaterCounty": {"label":"養豬用水量（歷史統計）","theme":"環境與資源 Environment & Resources","dataClass":"D","color":"#7bccc4","legend":"statsPigWaterCounty","legendType":"square-swatch+hatch(missing)","popup":"regionalStatistic","params":{"opacity":{"name":"statsPigWaterCountyOpacity","default":0.55,"min":0.1,"max":1},"controls":3},"resolution":"shared-renderer","evidence":["src/map/regionalStatisticsMap.ts"],"statistics":{"classes":5,"breaks":4,"diverging":false,"level":"county"},"geometry":["polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "statsPortLandAreaTownship": {"label":"港口用地面積","theme":"交通用地 Transport Land","dataClass":"D","color":"#6baed6","legend":"statsPortLandAreaTownship","legendType":"square-swatch+hatch(missing)","popup":"regionalStatistic","params":{"opacity":{"name":"statsPortLandAreaTownshipOpacity","default":0.55,"min":0.1,"max":1},"controls":5},"resolution":"shared-renderer","evidence":["src/map/regionalStatisticsMap.ts"],"statistics":{"classes":5,"breaks":4,"diverging":false,"level":"township"},"geometry":["polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},

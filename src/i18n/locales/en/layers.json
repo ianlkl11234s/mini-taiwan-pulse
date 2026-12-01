@@ -1479,5 +1479,12 @@
   "layer.guPowerGrid": "Power Lines & Substations (Guam)",
   "layer.guRenewables": "Wind Turbines & Solar (Guam)",
   "layer.guFuelStations": "Fuel Stations (Guam)",
-  "layer.guPetroleum": "Oil & Gas Facilities (Guam)"
+  "layer.guPetroleum": "Oil & Gas Facilities (Guam)",
+  "layer.itaiwanHotspots": "iTaiwan Public Wi-Fi Hotspots",
+  "layer.statsParkGreenspaceAreaTownship": "Park, green space and plaza area (township)",
+  "layer.statsParkGreenspacePerResidentTownship": "Park, green space and plaza area per resident (township)",
+  "layer.statsLandUseClassAreaTownship": "Land use area by primary class (township)",
+  "layer.statsNhiDisabledInsuredTownship": "People with disabilities in NHI Categories 5 and 6 (township)",
+  "layer.statsNhiDisabledInsuredPer1000Township": "People with disabilities in NHI Categories 5 and 6 per 1,000 residents (township)",
+  "layer.statsMobileBaseStationLicencesTownship": "Mobile base station licences (township)"
 }

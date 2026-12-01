@@ -92,6 +92,8 @@ const REGISTRY_DENSE: readonly (readonly [string, number, number, string | null]
   ["placeNames", 36_431, 7, "placeNamesOpacity"],
   // G53 批 1（2026-11-09）
   ["freewayHundredMeterStakes", 10_082, 5, "freewayHundredMeterStakesOpacity"],
+  // 通訊缺口補資料（2026-12-01）
+  ["itaiwanHotspots", 14_719, 4, "itaiwanHotspotsOpacity"],
   // 國道靜態批（2026-11-24）
   ["freewayRoadkill", 107_156, 11, "freewayRoadkillOpacity"],
   ["freewayEcoSurveyFlora", 30_746, 11, "freewayEcoSurveyFloraOpacity"],
