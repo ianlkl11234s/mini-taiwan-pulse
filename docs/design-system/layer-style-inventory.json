@@ -18,18 +18,18 @@
   ]
  },
  "summary": {
-  "layerKeys": 2441,
-  "overlayConfigs": 589,
-  "runtimeSublayers": 1152,
+  "layerKeys": 2442,
+  "overlayConfigs": 590,
+  "runtimeSublayers": 1155,
   "byResolution": {
-   "runtime": 483,
+   "runtime": 484,
    "static-scan": 347,
    "unresolved": 645,
    "shared-renderer": 966
   },
   "byGeometry": {
-   "point": 676,
-   "heatmap": 249,
+   "point": 677,
+   "heatmap": 250,
    "line": 394,
    "polygon": 1327,
    "raster": 84,
@@ -43,12 +43,12 @@
    "無 hook／factory（App 掛載或尚無實作）": 612,
    "Three.js／WebGL CustomLayer": 11
   },
-  "legendEntries": 2190,
+  "legendEntries": 2191,
   "legendTypes": {
    "square-swatch": 259,
    "svg-icon": 115,
    "dot-swatch": 523,
-   "gradient+dot-swatch": 91,
+   "gradient+dot-swatch": 92,
    "dot-swatch+hatch(missing)": 3,
    "dot-swatch+square-swatch+hatch(missing)": 2,
    "square-swatch+hatch(missing)": 972,
@@ -77,10 +77,10 @@
    "gradient+size+dot-swatch+square-swatch+line-swatch": 1
   },
   "legendResolution": {
-   "ssr": 1183,
+   "ssr": 1184,
    "static": 1007
   },
-  "legendsWithIssues": 165,
+  "legendsWithIssues": 166,
   "ironRules": {
    "missingOpacity": [
     "activeFaults",
@@ -110,7 +110,7 @@
  "stats": {
   "distributions": {
    "circle-radius@z10": {
-    "n": 407,
+    "n": 408,
     "min": 1.75,
     "p25": 4.5,
     "median": 4.5,
@@ -129,17 +129,17 @@
     "dataDrivenCounted": 45,
     "notSet": 0,
     "unresolved": 20,
-    "decorationExcluded": 192
+    "decorationExcluded": 193
    },
    "circle-radius@z14": {
-    "n": 407,
+    "n": 408,
     "min": 2.6,
     "p25": 4.5,
     "median": 4.5,
     "p75": 6,
     "max": 114.014,
     "mostCommon": [
-     "4.5×212",
+     "4.5×213",
      "3×44",
      "6×42",
      "6.5×23",
@@ -151,10 +151,10 @@
     "dataDrivenCounted": 45,
     "notSet": 0,
     "unresolved": 20,
-    "decorationExcluded": 192
+    "decorationExcluded": 193
    },
    "circle-stroke-width@z14": {
-    "n": 427,
+    "n": 428,
     "min": 0,
     "p25": 1,
     "median": 1,
@@ -162,7 +162,7 @@
     "max": 2.2,
     "mostCommon": [
      "1×298",
-     "1.2×86",
+     "1.2×87",
      "1.4×10",
      "1.5×5",
      "1.3×4",
@@ -173,10 +173,10 @@
     "dataDrivenCounted": 38,
     "notSet": 0,
     "unresolved": 0,
-    "decorationExcluded": 192
+    "decorationExcluded": 193
    },
    "circle-opacity": {
-    "n": 423,
+    "n": 424,
     "min": 0,
     "p25": 0.75,
     "median": 0.85,
@@ -186,7 +186,7 @@
      "0.85×134",
      "0.8×86",
      "0.9×65",
-     "0.75×48",
+     "0.75×49",
      "0.45×15",
      "0.6×14",
      "0.54×7",
@@ -195,7 +195,7 @@
     "dataDrivenCounted": 44,
     "notSet": 0,
     "unresolved": 4,
-    "decorationExcluded": 192
+    "decorationExcluded": 193
    },
    "line-width@z10": {
     "n": 179,
@@ -301,14 +301,14 @@
     "decorationExcluded": 0
    },
    "heatmap-radius@z14": {
-    "n": 82,
+    "n": 83,
     "min": 20,
     "p25": 20,
     "median": 20,
     "p75": 20,
     "max": 20,
     "mostCommon": [
-     "20×82"
+     "20×83"
     ],
     "dataDrivenCounted": 0,
     "notSet": 0,
@@ -515,27 +515,27 @@
    "text-halo-width": []
   },
   "circleStroke": {
-   "隨底圖切換": 423,
+   "隨底圖切換": 424,
    "資料驅動": 2,
    "固定 #c2410c": 1,
    "無描邊（未設或寬 0）": 1
   },
   "circleStrokeThemePairs": {
    "暗 #e5e7eb → 淡 #ffffff": 300,
-   "暗 #0f172a → 淡 #ffffff": 89,
+   "暗 #0f172a → 淡 #ffffff": 90,
    "暗 #f8fafc → 淡 #0f172a": 1,
    "暗 #ffffff → 淡 #1a1a2e": 1,
    "暗 #0d1117 → 淡 #ffffff": 1,
    "暗 #e5e7eb → 淡 #475569": 1
   },
   "decorationSublayers": {
-   "count": 224,
+   "count": 225,
    "byType": {
-    "circle": 192,
+    "circle": 193,
     "line": 31,
     "fill": 1
    },
-   "keys": 190
+   "keys": 191
   },
   "lineDash": [
    "debrisFlowPotential/outline=[4,3]",
@@ -560,15 +560,15 @@
    "cap=(預設 butt) join=round": 2
   },
   "themeDiff": {
-   "sublayersWithDiff": 866,
-   "of": 1152,
+   "sublayersWithDiff": 868,
+   "of": 1155,
    "byProperty": {
-    "circle-stroke-color": 423,
+    "circle-stroke-color": 424,
     "circle-stroke-opacity": 333,
-    "circle-color": 266,
+    "circle-color": 267,
     "line-color": 155,
     "fill-opacity": 90,
-    "heatmap-color": 78,
+    "heatmap-color": 79,
     "text-color": 64,
     "text-halo-color": 64,
     "fill-color": 45,
@@ -580,10 +580,10 @@
    }
   },
   "colorEncoding": {
-   "circle:categorical": 323,
+   "circle:categorical": 325,
    "circle:constant": 266,
    "line:constant": 141,
-   "heatmap:sequential": 82,
+   "heatmap:sequential": 83,
    "fill:categorical": 77,
    "line:categorical": 64,
    "symbol:constant": 64,
@@ -1202,6 +1202,7 @@
   {"id":"iotWraStructure","members":["iotWraStructure"],"components":["IotStructureLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":5,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":5,"paintComparable":false},
   {"id":"iowStructureMonitoring","members":["iowStructureMonitoring"],"components":["AtlasLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":2,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":2,"paintComparable":true,"issues":["圖層主色暗／淡不同，但圖例輸出完全相同"]},
   {"id":"isobath","members":["isobath"],"components":["IsobathLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"square-swatch","features":{"dot":0,"square":12,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["12x10"],"swatchColorCount":12,"paintComparable":true},
+  {"id":"itaiwanHotspots","members":["itaiwanHotspots"],"components":["ItaiwanHotspotsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"gradient+dot-swatch","features":{"dot":6,"square":0,"line":0,"dashed":0,"gradient":1,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":13,"paintComparable":true,"issues":["圖層主色暗／淡不同，但圖例輸出完全相同"]},
   {"id":"jmaAmedas","members":["jmaAmedas"],"components":["JmaAmedasLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"gradient+dot-swatch","features":{"dot":2,"square":0,"line":0,"dashed":0,"gradient":1,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":true},
   {"id":"jmaAnaRainDays","members":["jmaAnaRainDays"],"components":["JmaImageryLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"gradient+square-swatch","features":{"dot":0,"square":5,"line":0,"dashed":0,"gradient":4,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":false},
   {"id":"jmaAnaRiskInundHours","members":["jmaAnaRiskInundHours"],"components":["JmaImageryLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"gradient+square-swatch","features":{"dot":0,"square":5,"line":0,"dashed":0,"gradient":4,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":false},
@@ -3490,6 +3491,7 @@
   "iowStructureMonitoring": {"label":"水利結構監測站 IoW Structure Monitoring","theme":"水資源 Water","dataClass":"A","color":"#4338ca","legend":"iowStructureMonitoring","legendType":"dot-swatch","popup":"iowStructureMonitoring","params":{"opacity":{"name":"iowStructureMonitoringOpacity","default":0.85,"min":0.1,"max":1},"size":{"name":"iowStructureMonitoringScale","default":1,"min":0.3,"max":3},"controls":3},"resolution":"runtime","evidence":[],"sublayers":[{"suffix":"glow","type":"circle","role":"decoration","geometry":"point","render":"circle","values":{"circle-radius":{"z10":11.057,"z14":12.6},"circle-opacity":0,"circle-blur":0.8},"colors":{"circle-color":{"kind":"categorical","count":3,"dark":["#4338ca","#0891b2","#94a3b8"]}}},{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":6.143,"z14":7},"circle-stroke-width":{"z10":1.029,"z14":1.2},"circle-opacity":0.85,"circle-stroke-opacity":0.85},"colors":{"circle-color":{"kind":"categorical","count":3,"dark":["#6c71ff","#0891b2","#94a3b8"],"lightDiffers":true,"light":["#4338ca","#0891b2","#94a3b8"]},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#0f172a"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-color","circle-stroke-color"]},{"suffix":"label","type":"symbol","role":"main","geometry":"label","render":"text","minzoom":14,"values":{"text-size":{"z10":10,"z14":12},"text-opacity":0.85,"text-halo-width":1.25,"text-font":["DIN Pro Medium","Arial Unicode MS Regular"],"text-allow-overlap":false},"colors":{"text-color":{"kind":"constant","count":1,"dark":["#f8fafc"],"lightDiffers":true,"light":["#0f172a"]},"text-halo-color":{"kind":"constant","count":1,"dark":["#0f172a"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["text-color","text-halo-color"]}],"geometry":["label","point"],"render":["circle","text"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "islandPowerGrid": {"label":null,"theme":null,"dataClass":"C","color":"#a78bfa","legend":"offshoreWindZones","legendType":"dot-swatch+square-swatch","popup":"islandPowerFacility","params":{"opacity":{"name":"islandPowerGridOpacity","default":0.9,"min":0.1,"max":1},"size":{"name":"islandPowerGridSize","default":1,"min":0.3,"max":3},"controls":3},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"core","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":4.5,"z14":4.5},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":0.9,"circle-stroke-opacity":0.45},"colors":{"circle-color":{"kind":"categorical","count":6},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-stroke-color","circle-stroke-opacity"]}],"geometry":["point"],"render":["circle"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "isobath": {"label":"海底等深線 Isobath","theme":"底圖 Base Map","dataClass":"B","color":"#0a4272","legend":"isobath","legendType":"square-swatch","popup":["isobathLine","isobathBand"],"params":{"opacity":{"name":"isobathOpacity","default":0.85,"min":0,"max":1},"controls":4},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"fill","type":"fill","role":"main","geometry":"polygon","render":"fill","values":{"fill-opacity":0.5},"colors":{"fill-color":{"kind":"categorical","count":12}},"themeDiff":["fill-opacity"]},{"suffix":"line","type":"line","role":"main","geometry":"line","render":"line","values":{"line-width":{"z10":1.05,"z14":1.933},"line-opacity":0.85},"colors":{"line-color":{"kind":"categorical","count":11,"lightDiffers":true}},"themeDiff":["line-color"]}],"geometry":["line","polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
+  "itaiwanHotspots": {"label":"iTaiwan 公共 Wi-Fi 熱點 iTaiwan Public Wi-Fi Hotspots","theme":"通訊 Telecom","dataClass":"B","color":"#2563eb","legend":"itaiwanHotspots","legendType":"gradient+dot-swatch","popup":"itaiwanHotspots","params":{"opacity":{"name":"itaiwanHotspotsOpacity","default":0.75,"min":0.1,"max":1},"size":{"name":"itaiwanHotspotsScale","default":1,"min":0.3,"max":3},"controls":4},"resolution":"runtime","evidence":[],"sublayers":[{"suffix":"heatmap","type":"heatmap","role":"main","geometry":"heatmap","render":"heatmap","maxzoom":10.01,"values":{"heatmap-radius":{"z10":12,"z14":20},"heatmap-opacity":0.8,"heatmap-intensity":0.6,"heatmap-weight":1},"colors":{"heatmap-color":{"kind":"sequential","count":7,"lightDiffers":true}},"themeDiff":["heatmap-color"]},{"suffix":"glow","type":"circle","role":"decoration","geometry":"point","render":"circle","minzoom":10,"values":{"circle-radius":{"z10":6.814,"z14":8.1},"circle-opacity":0,"circle-blur":0.8},"colors":{"circle-color":{"kind":"categorical","count":6}}},{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","minzoom":10,"values":{"circle-radius":{"z10":3.786,"z14":4.5},"circle-stroke-width":{"z10":1.029,"z14":1.2},"circle-opacity":0.75,"circle-stroke-opacity":0.75},"colors":{"circle-color":{"kind":"categorical","count":6,"lightDiffers":true},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#0f172a"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-color","circle-stroke-color"]}],"geometry":["heatmap","point"],"render":["circle","heatmap"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "jmaAmedas": {"label":"AMeDAS 即時觀測 アメダス","theme":"環境氣候","dataClass":"C","color":"#0ea5e9","legend":"jmaAmedas","legendType":"gradient+dot-swatch","popup":"jmaAmedas","params":{"opacity":{"name":"jmaAmedasOpacity","default":0.9,"min":0.1,"max":1},"size":{"name":"jmaAmedasScale","default":1,"min":0.3,"max":3},"controls":3},"resolution":"runtime","evidence":["src/countries/jp/overlays.ts"],"sublayers":[{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","minzoom":4,"maxzoom":22,"values":{"circle-radius":{"z10":4.5,"z14":4.5},"circle-stroke-width":{"z10":{"min":1,"max":1.6},"z14":{"min":1,"max":1.6}},"circle-opacity":{"min":0,"max":0.9},"circle-stroke-opacity":0.8},"colors":{"circle-color":{"kind":"categorical","count":7},"circle-stroke-color":{"kind":"categorical","count":2,"dark":["#94a3b8","#0a0a14"],"lightDiffers":true,"light":["#94a3b8","#ffffff"]}},"themeDiff":["circle-stroke-color","circle-stroke-opacity"]}],"geometry":["point"],"render":["circle"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "jmaAnaRainDays": {"label":"雨日數（當月） 雨日数（当月）","theme":"環境氣候","dataClass":"D","color":"#0d9488","legend":"jmaAnaRainDays","legendType":"gradient+square-swatch","popup":null,"params":{"opacity":{"name":"jmaAnaRainDaysOpacity","default":0.7,"min":0.3,"max":1},"controls":1},"hooks":["useJmaImageryLayer"],"siblings":["jmaAnaRiskInundHours","jmaAnaRiskLandHours","jmaAnaSnowDays","jmaAnaSnowFirst","jmaHimawari","jmaRadar","jmaRasrf","jmaRiskInund","jmaRiskLand","jmaSeaIce","jmaSnowDepth","jmaSst","jmaUvIndex"],"resolution":"unresolved","unresolvedReason":"找不到 paint 字面值（src/countries/jp/useJmaImageryLayer.ts, src/map/jmaImageryLayer.ts, src/hooks/useTimeStoreTime.ts, src/hooks/useMapReadyTick.ts）","evidence":["src/countries/jp/useJmaImageryLayer.ts","src/map/jmaImageryLayer.ts","src/hooks/useTimeStoreTime.ts","src/hooks/useMapReadyTick.ts"],"geometry":["raster"],"render":["raster"],"ironRules":{"opacity":true,"legend":true,"popup":false}},
   "jmaAnaRiskInundHours": {"label":"浸水警戒時數（當月） 浸水キキクル警戒時間","theme":"災害","dataClass":"D","color":"#6d28d9","legend":"jmaAnaRiskInundHours","legendType":"gradient+square-swatch","popup":null,"params":{"opacity":{"name":"jmaAnaRiskInundHoursOpacity","default":0.7,"min":0.3,"max":1},"controls":1},"hooks":["useJmaImageryLayer"],"siblings":["jmaAnaRainDays","jmaAnaRiskLandHours","jmaAnaSnowDays","jmaAnaSnowFirst","jmaHimawari","jmaRadar","jmaRasrf","jmaRiskInund","jmaRiskLand","jmaSeaIce","jmaSnowDepth","jmaSst","jmaUvIndex"],"resolution":"unresolved","unresolvedReason":"找不到 paint 字面值（src/countries/jp/useJmaImageryLayer.ts, src/map/jmaImageryLayer.ts, src/hooks/useTimeStoreTime.ts, src/hooks/useMapReadyTick.ts）","evidence":["src/countries/jp/useJmaImageryLayer.ts","src/map/jmaImageryLayer.ts","src/hooks/useTimeStoreTime.ts","src/hooks/useMapReadyTick.ts"],"geometry":["raster"],"render":["raster"],"ironRules":{"opacity":true,"legend":true,"popup":false}},
