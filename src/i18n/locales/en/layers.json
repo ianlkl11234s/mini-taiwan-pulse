@@ -1479,5 +1479,6 @@
   "layer.guPowerGrid": "Power Lines & Substations (Guam)",
   "layer.guRenewables": "Wind Turbines & Solar (Guam)",
   "layer.guFuelStations": "Fuel Stations (Guam)",
-  "layer.guPetroleum": "Oil & Gas Facilities (Guam)"
+  "layer.guPetroleum": "Oil & Gas Facilities (Guam)",
+  "layer.itaiwanHotspots": "iTaiwan Public Wi-Fi Hotspots"
 }

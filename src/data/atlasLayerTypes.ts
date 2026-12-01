@@ -615,6 +615,8 @@ export const G53_SELF_FOOTER_KEYS = [
   "forestAlishanRail", "mountainMobileImprovement", "ecoLabelHotels",
   // 台灣圖層延伸 B3（2026-11-20）
   "namrBuoys", "towingYards", "swcOutdoorClassrooms", "swcEcoCheckZones", "airportHeightSurfaces", "landOfficeJurisdiction", "npSpeciesSites",
+  // 通訊缺口補資料（2026-12-01）
+  "itaiwanHotspots",
   // 台灣圖層延伸 B7（2026-11-21）
   "hakkaLivingSchools", "sandGravelPlants", "countyWelfarePoints", "evMotorcycleCharging", "countyStreetlights",
   // 國道靜態批（2026-11-24）
@@ -886,6 +888,15 @@ export const NP_PARK_OPTIONS: readonly AtlasOption[] = [
   { value: "太魯閣國家公園", label: "太魯閣國家公園", color: "#14b8a6" },
   { value: "高雄都會公園", label: "高雄都會公園", color: "#d946ef" },
 ];
+/** iTaiwan 公共 Wi-Fi 熱點場所別（上游 venue_type；來源欄名 Administration 實為場所別）。「其他」最多（約 46%），用中性灰藍。 */
+export const ITAIWAN_VENUE_OPTIONS: readonly AtlasOption[] = [
+  { value: "洽公場所", label: "洽公場所", color: "#2563eb" },
+  { value: "文教館所", label: "文教館所", color: "#8b5cf6" },
+  { value: "大眾運輸節點", label: "大眾運輸節點", color: "#f59e0b" },
+  { value: "旅遊景點", label: "旅遊景點", color: "#16a34a" },
+  { value: "公立醫院", label: "公立醫院", color: "#ef4444" },
+  { value: "其他", label: "其他", color: "#94a3b8" },
+];
 /** 座標模糊（上游 coord_obscured）：all／some 要在 popup 註明 */
 export const NP_OBSCURED_LABELS: Readonly<Record<string, string>> = { none: "未模糊處理", some: "部分紀錄經模糊處理", all: "全部紀錄經模糊處理" };
 /** 環保標章旅館等級：金／銀／銅用同色相序列（綠，越深等級越高），不用金屬色 */
@@ -1031,7 +1042,7 @@ export const FREEWAY_FAUNA_PROTECTED_LEVELS = ["I", "II", "III"] as const;
 export const FREEWAY_STATIC_POINTS_FROM_ZOOM = 11;
 /** 路邊設備預設只開 CMS（序列化多選值；spec 與測試共用）。 */
 export const FREEWAY_ROADSIDE_DEFAULT_KINDS = ["cms"] as const;
-export const G53_ORGS = { cdc: "衛生福利部疾病管制署", nlma: "內政部國土管理署", ncc: "國家通訊傳播委員會", tra: "國營臺灣鐵路股份有限公司", nfa: "內政部消防署", moda: "數位發展部", caa: "交通部民用航空局", npa: "內政部警政署", gsmb: "經濟部地質調查及礦業管理中心", countyGov: "各縣市政府", countyEpa: "各縣市環保局" } as const;
+export const G53_ORGS = { cdc: "衛生福利部疾病管制署", nlma: "內政部國土管理署", ncc: "國家通訊傳播委員會", tra: "國營臺灣鐵路股份有限公司", nfa: "內政部消防署", moda: "數位發展部", caa: "交通部民用航空局", npa: "內政部警政署", gsmb: "經濟部地質調查及礦業管理中心", countyGov: "各縣市政府", countyEpa: "各縣市環保局", ndc: "國家發展委員會" } as const;
 
 export const ATLAS_NOTES = {
   // 國道靜態批（2026-11-24）
@@ -1054,6 +1065,7 @@ export const ATLAS_NOTES = {
   swcEcoCheckZones: "109 年度水土保持工程第一級生態檢核區域 2,173 面。面積合計約 221 萬公頃（約台灣陸域六成），不是法定分區公告，也沒有年度或等級欄；拉遠時以代表點呈現，放大到 8 級起畫範圍。88 面落在鄉鎮界外（海域、東沙），縣市鄉鎮留空。",
   airportHeightSurfaces: "民航局機場周邊禁限建（限高）管制面 95 面，涵蓋桃園、松山、臺東、恆春、金門、綠島、蘭嶼 7 個機場。高雄國際機場來源只有 CAD 折線、沒有面，未涵蓋；其他民航機場來源未提供，也未涵蓋。面是「查詢範圍」，不是公告原圖；來源未標座標系統。各面互相重疊，透明度預設偏低。機場禁止施放有礙飛航安全物體範圍（45701）只有線與點，未上圖；與「無人機紅區／黃區」的飛行規則不同。",
   landOfficeJurisdiction: "內政部國土測繪中心地政事務所轄區 110 面，機關名稱與代碼補自地政司名冊。顏色只用來區分，沒有其他意義。8 面在「機關便民據點」的地政事務所點位找不到對應（高雄仁武、路竹、美濃、楠梓、新興、金門縣地政局、連江縣地政局、基隆市地政事務所）。轄區文字有 7 處與現行鄉鎮名不同。",
+  itaiwanHotspots: "國家發展委員會 iTaiwan 公共區域免費無線上網熱點 14,719 筆登記（來源 14,727 列，刪 8 列整列重複；座標全部有效）。一個點是一筆登記，不是一支 AP：同一場所常有多筆（相異座標 13,168 個），也不代表目前仍可連線——來源是 2025-11 版現況名單，沒有開設或停用日期。「場所別」是來源的 Administration 欄（其實不是行政機關）：其他約 46%、洽公場所 36%。拉遠畫密度熱區，放大到 10 級起畫熱點。",
   npSpeciesSites: "內政部國家公園署國家公園及都會公園物種調查（111、112 年釋出）：1,451,504 筆紀錄合併為 144,228 個調查點位（同園區同座標一點），點開看紀錄數與物種數；「已調查到的位置」不等於物種分布範圍。座標不確定度與模糊處理依來源：2,304 點全部紀錄、17 點部分紀錄的座標經模糊處理，不可當精確位置。台灣範圍外 4,776 列（含台江黑面琵鷺遷徙軌跡與疑似誤值）未上圖。調查者與鑑定者姓名不收。",
   forestAlishanRail: "農業部林業及自然保育署林業及文資處的阿里山林業鐵路車站（22 站）加上阿里山林業鐵路車站 SHP（38128）中沒有車站代號的 5 個點位（奮起湖、阿里山、竹崎監工區，車庫園區，水山），共 27 點。里程與海拔補自 38128：沼平、對高岳、祝山為支線，里程自支線起點起算，不可與本線里程比較；第一分道與第二分道座標相同（來源如此）；水山的性質未查證。",
   mountainMobileImprovement: "數位發展部改善山區行動通訊站點：以前瞻計畫 109–112 年名單（148 點上圖）為主，併入 173234 清單中離 160533 任一點 1 公里以上的 9 點（該 9 點無業者與年度資訊）；2 點座標疑似有誤（落在臺灣海峽）未上圖。名稱含「N 站」者是沿線多個座標之一。光暈只是示意，來源沒有基地台位置與涵蓋半徑，不代表實測訊號範圍；覆蓋旗標空白是未知，不是無訊號。",

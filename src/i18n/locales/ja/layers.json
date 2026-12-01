@@ -1479,5 +1479,6 @@
   "layer.guPowerGrid": "送電線・変電所（グアム）",
   "layer.guRenewables": "風車・太陽光（グアム）",
   "layer.guFuelStations": "ガソリンスタンド（グアム）",
-  "layer.guPetroleum": "石油・ガス施設（グアム）"
+  "layer.guPetroleum": "石油・ガス施設（グアム）",
+  "layer.itaiwanHotspots": "iTaiwan 公共 Wi-Fi スポット"
 }

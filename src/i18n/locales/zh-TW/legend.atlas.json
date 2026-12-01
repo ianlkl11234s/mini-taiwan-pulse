@@ -78,5 +78,6 @@
   "legend.atlas.fwyRkY2016": "2016–2021",
   "legend.atlas.fwyRkY2009": "2009–2015",
   "legend.atlas.fwyRkAll": "全部（2009–2026）",
-  "legend.atlas.fwyRoadkillPeriod": "目前顯示：{period}；資料涵蓋 2009–2026，year 缺值的 38 筆只在「全部」顯示"
+  "legend.atlas.fwyRoadkillPeriod": "目前顯示：{period}；資料涵蓋 2009–2026，year 缺值的 38 筆只在「全部」顯示",
+  "legend.atlas.itSubtitle": "14,719 筆登記（2025-11 版）；一點是一筆登記，不是 AP 數"
 }

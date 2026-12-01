@@ -65,6 +65,7 @@ export const LOCALE_FILE_INDEX: Readonly<Record<string, readonly string[]>> = {
   "enum.atlasInsuranceType": ["enums.atlas"],
   "enum.atlasInterchange": ["enums.atlas"],
   "enum.atlasIsolation": ["enums.atlas"],
+  "enum.atlasItaiwanVenue": ["enums.atlas"],
   "enum.atlasLandChange": ["enums.atlas"],
   "enum.atlasLandslideEventType": ["enums.atlas"],
   "enum.atlasMailboxService": ["enums.atlas"],

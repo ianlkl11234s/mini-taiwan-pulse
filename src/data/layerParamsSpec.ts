@@ -4865,6 +4865,10 @@ const STATIC_LAYER_PARAMS_SPEC = {
     opacitySlider("npSpeciesSitesOpacity", densePointOpacity(144_228)), scaleSlider("npSpeciesSitesScale", 1),
   ],
   // 台灣圖層延伸 B7（2026-11-21）
+  itaiwanHotspots: [
+    heatmapPalette("itaiwanHotspots"),
+    opacitySlider("itaiwanHotspotsOpacity", densePointOpacity(14_719)), scaleSlider("itaiwanHotspotsScale", 1),
+  ],
   hakkaLivingSchools: [opacitySlider("hakkaLivingSchoolsOpacity", 0.9), scaleSlider("hakkaLivingSchoolsScale", 1)],
   sandGravelPlants: [opacitySlider("sandGravelPlantsOpacity", 0.9), scaleSlider("sandGravelPlantsScale", 1)],
   countyWelfarePoints: [opacitySlider("countyWelfarePointsOpacity", 0.9), scaleSlider("countyWelfarePointsScale", 1)],

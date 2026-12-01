@@ -491,5 +491,9 @@
   "popup.atlas.fwyCount": "個体数",
   "popup.atlas.fwyColocated": "この位置に {n} 件の記録があります（最初の 1 件のみ表示）",
   "popup.atlas.fwyFaunaBlurred": "保護対象種：位置を約 1 km の区画に秘匿しています（区画の中心で、実際の位置ではありません）",
-  "popup.atlas.fwyFaunaExact": "位置は調査地点の座標です"
+  "popup.atlas.fwyFaunaExact": "位置は調査地点の座標です",
+  "popup.atlas.itVenue": "場所別",
+  "popup.atlas.itAgency": "提供機関",
+  "popup.atlas.itMinistry": "主管機関",
+  "popup.atlas.itCaution": "2025年11月版の現況名簿で、開設日・停止日はありません。同じ場所に複数の登録があり得ます。現在も使えることを保証しません"
 }

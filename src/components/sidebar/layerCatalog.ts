@@ -2285,6 +2285,13 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("mountainMobileImprovement"),
         ],
       },
+      {
+        // 通訊缺口補資料（2026-12-01）
+        title: "公共 Wi-Fi Public Wi-Fi",
+        layers: [
+          fromManifest("itaiwanHotspots"),
+        ],
+      },
     ],
   },
 
