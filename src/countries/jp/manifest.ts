@@ -25,6 +25,7 @@ import { layerName } from "../../data/layerManifest";
 import { JP_NATURE_R2_LAYER_COLORS } from "./jpNatureR2Colors";
 import { Accessibility, Activity, AlertTriangle, Baby, BedDouble, Building2, Bus, CalendarDays, Castle, Church, CloudLightning, CloudRain, Container, Cross, Dam, Droplet, Droplets, Flower2, Grid3x3, HeartHandshake, Hospital, Landmark, LandPlot, Leaf, type LucideIcon, Map, MapPin, MapPinned, Milestone, Mountain, PawPrint, Pill, Plane, PlaneTakeoff, Radar, RailSymbol, Route, Satellite, School, Shield, ShieldCheck, Snowflake, Stethoscope, Sun, Thermometer, ThermometerSun, TrainFront, TreePine, Users, Waves, Wind } from "lucide-react";
 import { JP_SKI_MANIFEST } from "./jpSkiLayers";
+import { JP_SKIMAP_MANIFEST } from "./jpSkimapOwner";
 
 type JpFacilityManifestKey = typeof JP_MEDICAL_CATEGORIES[number]["key"];
 
@@ -1635,5 +1636,6 @@ export const JP_PACK_MANIFEST = {
   },
   // 滑雪（2026-12-01，OSM 經 OpenSkiMap 整理）
   ...JP_SKI_MANIFEST,
+  ...JP_SKIMAP_MANIFEST,
   // <codemod:append JP_PACK_MANIFEST>
 } satisfies Record<Exclude<JpLayerKey, "jpAccommodationDensity" | "jpTrafficAccidents2025">, LayerManifestEntry>;

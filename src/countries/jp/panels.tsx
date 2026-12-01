@@ -12,6 +12,7 @@ import { JmaAutumnLeavesPanel, JmaRainySeasonPanel, JmaSakuraPanel, JmaSnowcapPa
 import { JpMedicalAreasPanel, JpMedicalCarePanel, JpMedicalFacilitiesPanel } from "./jpMedicalPanels";
 import { JpDidPanel, JpNationalParksMoePanel, JpNaturalParkAreas2015Panel, JpWildlifeProtectionMoePanel } from "./jpNatureR2Panels";
 import { JP_SKI_PANELS } from "./jpSkiLayers";
+import { JP_SKIMAP_PANELS } from "./jpSkimapOwner";
 
 export const JP_PACK_PANELS = {
   jpHistoricalFlightTrails: HistoricalFlightTrailPanel,
@@ -97,5 +98,6 @@ export const JP_PACK_PANELS = {
   jpMarineEbsaCoastal: JpTourismPanel,
   jpBuildingHeight: JpBuildingHeightPanel,
   ...JP_SKI_PANELS,
+  ...JP_SKIMAP_PANELS,
   // <codemod:append JP_PACK_PANELS>
 } satisfies Partial<Record<JpPopupType, FC<PanelProps>>>;

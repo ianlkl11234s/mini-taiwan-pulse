@@ -107,5 +107,6 @@
   "layer.jpTrafficAccidents2025": "Injury Crashes",
   "layer.jpSkiAreas": "Ski Areas (OSM)",
   "layer.jpSkiRuns": "Ski Runs (OSM)",
-  "layer.jpSkiLifts": "Ski Lifts & Aerialways (OSM)"
+  "layer.jpSkiLifts": "Ski Lifts & Aerialways (OSM)",
+  "layer.jpSkiAreasSkimap": "Ski Areas (Skimap.org, owner only)"
 }

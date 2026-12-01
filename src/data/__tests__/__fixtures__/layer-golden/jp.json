@@ -1,5 +1,5 @@
 {
-  "count": 109,
+  "count": 110,
   "gisLayers": {
     "jmaAmedas": {
       "layers": [
@@ -398,6 +398,12 @@
         "jp-ski-areas-fill"
       ],
       "type": "jpSkiAreas"
+    },
+    "jpSkiAreasSkimap": {
+      "layers": [
+        "jp-ski-skimap-circle"
+      ],
+      "type": "jpSkiAreasSkimap"
     },
     "jpSkiLifts": {
       "layers": [
@@ -9091,6 +9097,54 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "jpSkiAreasSkimap": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "營運中",
+            "value": "operating"
+          },
+          {
+            "label": "廢棄",
+            "value": "abandoned"
+          },
+          {
+            "label": "停業",
+            "value": "disused"
+          },
+          {
+            "label": "狀態未標示",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "operating",
+          "abandoned",
+          "disused",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
       },
       {
         "label": "大小 1.0",

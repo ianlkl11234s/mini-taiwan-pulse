@@ -84,4 +84,5 @@ export type JpPopupType =
   | "jpZoningUseDistricts"
   | "jpSkiAreas"
   | "jpSkiLifts"
-  | "jpSkiRuns";
+  | "jpSkiRuns"
+  | "jpSkiAreasSkimap";

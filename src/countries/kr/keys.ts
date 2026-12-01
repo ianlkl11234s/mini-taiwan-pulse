@@ -76,6 +76,7 @@ export const KR_LAYER_KEYS = [
   "krSeoulSubwayCongestion",
   "krSeoulZoning",
   "krSkiAreas",
+  "krSkiAreasSkimap",
   "krSkiLifts",
   "krSkiRuns",
   "krSlaughterhouses",

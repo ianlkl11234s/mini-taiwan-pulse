@@ -86,6 +86,7 @@ export const JP_LAYER_KEYS = [
   "jpReligionWikidata",
   "jpSchools",
   "jpSkiAreas",
+  "jpSkiAreasSkimap",
   "jpSkiLifts",
   "jpSkiRuns",
   "jpStations",

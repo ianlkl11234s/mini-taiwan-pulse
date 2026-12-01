@@ -20,6 +20,7 @@ import { gridPalette, heatmapPalette, opacitySlider, scaleSlider } from "../../d
 import { densePointOpacity, RASTER } from "../../map/mapStyleScale";
 import { JP_DID_DEFAULT_YEAR, JP_DID_YEARS } from "./jpNatureR2Types";
 import { JP_SKI_PARAMS } from "./jpSkiSpecs";
+import { JP_SKIMAP_PARAMS } from "./jpSkimapOwnerSpecs";
 
 /** 福祉類別 select：全部 → 該層色組 → 中分類單選（順序須與 jpWelfareFilter 一致）。 */
 function jpWelfareSelectOptions(major: JpWelfareMajor): { value: string; label: string }[] {
@@ -410,5 +411,6 @@ export const JP_PACK_PARAMS = {
   ],
   jmaRiskFlood: [opacitySlider("jmaRiskFloodOpacity", JMA_FLOOD_OPACITY)],
   ...JP_SKI_PARAMS,
+  ...JP_SKIMAP_PARAMS,
   // <codemod:append JP_PACK_PARAMS>
 } satisfies Partial<Record<JpLayerKey, LayerParamSpec[]>>;

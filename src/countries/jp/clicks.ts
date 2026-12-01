@@ -2,6 +2,7 @@
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
 import type { GisLayerEntry } from "../../map/gisClickRegistry";
 import { JP_SKI_FILL_CLICKS, JP_SKI_LINE_CLICKS } from "./jpSkiLayers";
+import { JP_SKIMAP_CLICKS } from "./jpSkimapOwner";
 
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("JP", n)。 */
 export const JP_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry[]>> = {
@@ -83,6 +84,7 @@ export const JP_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   { layers: ["jp-water-jpWaterLakes"], type: "jpWaterLakes" },
   ],
   4: [
+  ...JP_SKIMAP_CLICKS, // 站主限定 Skimap.org 雪場點
   ...JP_SKI_LINE_CLICKS, // 滑雪點、線
   ...JP_SKI_FILL_CLICKS, // 滑雪場範圍面：小面，排在自然公園等大面之前（雪場多在國立公園內）
   // 日本 Japan 面層：小面 → 大面，排在**所有點層之後**（車站 / 宗教三源 / 學校 / 鐵道線）。

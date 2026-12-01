@@ -2813,7 +2813,7 @@ const THEME_CATALOG: ThemeDef[] = [
     title: "運動休閒",
     country: "JP",
     defaultCollapsed: true,
-    groups: [{ title: "滑雪 Ski", layers: [fromManifest("jpSkiAreas"), fromManifest("jpSkiRuns"), fromManifest("jpSkiLifts")] }],
+    groups: [{ title: "滑雪 Ski", layers: [fromManifest("jpSkiAreas"), fromManifest("jpSkiRuns"), fromManifest("jpSkiLifts"), fromManifest("jpSkiAreasSkimap")] }],
   },
   {
     title: "觀光",
@@ -3040,7 +3040,7 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "運動場館", layers: [fromManifest("krSportsFacilities")] },
       { title: "公園 Parks", layers: [fromManifest("krUrbanParks")] },
-      { title: "滑雪 Ski", layers: [fromManifest("krSkiAreas"), fromManifest("krSkiRuns"), fromManifest("krSkiLifts")] },
+      { title: "滑雪 Ski", layers: [fromManifest("krSkiAreas"), fromManifest("krSkiRuns"), fromManifest("krSkiLifts"), fromManifest("krSkiAreasSkimap")] },
     ],
   },
   {

@@ -2,6 +2,7 @@
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
 import type { JpPopupType } from "./popupTypes";
 import { JP_SKI_HEADER_LABELS } from "./jpSkiLayers";
+import { JP_SKIMAP_HEADER_LABELS } from "./jpSkimapOwner";
 
 export const JP_PACK_HEADER_LABELS = {
   jpWaterLakes: "湖沼 湖沼（2005）",
@@ -87,5 +88,6 @@ export const JP_PACK_HEADER_LABELS = {
   jpRamsarSites: "拉姆薩濕地名冊衍生點 ラムサール条約湿地名簿の派生点",
   jpMarineEbsaCoastal: "沿岸生態重要海域 沿岸EBSA（2015）",
   ...JP_SKI_HEADER_LABELS,
+  ...JP_SKIMAP_HEADER_LABELS,
   // <codemod:append JP_PACK_HEADER_LABELS>
 } satisfies Record<JpPopupType, string>;

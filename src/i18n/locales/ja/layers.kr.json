@@ -121,5 +121,6 @@
   "layer.statsKrTrafficAccidentsPer10kSgg": "人口1万人あたり交通事故件数（基礎自治体）",
   "layer.krSkiAreas": "スキー場範囲（OSM）（韓国）",
   "layer.krSkiRuns": "スキーコース（OSM）（韓国）",
-  "layer.krSkiLifts": "リフト・索道（OSM）（韓国）"
+  "layer.krSkiLifts": "リフト・索道（OSM）（韓国）",
+  "layer.krSkiAreasSkimap": "スキー場（Skimap.org、管理者限定）（韓国）"
 }

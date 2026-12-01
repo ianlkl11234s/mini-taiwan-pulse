@@ -121,5 +121,6 @@
   "layer.statsKrTrafficAccidentsPer10kSgg": "Road traffic accidents per 10,000 residents (municipal level)",
   "layer.krSkiAreas": "Ski Areas (OSM) (South Korea)",
   "layer.krSkiRuns": "Ski Runs (OSM) (South Korea)",
-  "layer.krSkiLifts": "Ski Lifts & Aerialways (OSM) (South Korea)"
+  "layer.krSkiLifts": "Ski Lifts & Aerialways (OSM) (South Korea)",
+  "layer.krSkiAreasSkimap": "Ski Areas (Skimap.org, owner only) (South Korea)"
 }

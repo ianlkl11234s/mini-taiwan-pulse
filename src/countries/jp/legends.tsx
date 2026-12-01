@@ -10,10 +10,12 @@ import { GibsSnowCoverLegend, JmaAmedasLegend, JmaImageryLegend, JmaKosaLegend, 
 import { JmaAutumnLeavesLegend, JmaLightningLegend, JmaRainySeasonLegend, JmaSakuraLegend, JmaSnowcapLegend, JmaWbgtLegend } from "./jmaPointLegends";
 import { JpDidLegend, JpNationalParksMoeLegend, JpNaturalParkAreas2015Legend, JpWildlifeProtectionMoeLegend } from "./jpNatureR2Legends";
 import { JP_SKI_LEGENDS } from "./jpSkiLayers";
+import { JP_SKIMAP_LEGENDS } from "./jpSkimapOwner";
 
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("JP", n)。 */
 export const JP_PACK_LEGEND_SLOTS: Readonly<Record<number, readonly LegendEntry[]>> = {
   1: [
+  ...JP_SKIMAP_LEGENDS,
   ...JP_SKI_LEGENDS,
   { id: "jpReligion", render: ({ visibility }) => <JpReligionLegend visibility={visibility} /> },
   { id: "jpStations", render: ({ overlayParams }) => <JpStationsLegend modeIdx={overlayParams.jpStationsColorModeIdx ?? 0} /> },

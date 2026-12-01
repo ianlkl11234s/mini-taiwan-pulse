@@ -107,5 +107,6 @@
   "layer.jpTrafficAccidents2025": "人身事故",
   "layer.jpSkiAreas": "スキー場範囲（OSM）",
   "layer.jpSkiRuns": "スキーコース（OSM）",
-  "layer.jpSkiLifts": "リフト・索道（OSM）"
+  "layer.jpSkiLifts": "リフト・索道（OSM）",
+  "layer.jpSkiAreasSkimap": "スキー場（Skimap.org、管理者限定）"
 }

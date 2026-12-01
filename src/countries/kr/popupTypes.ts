@@ -69,4 +69,5 @@ export type KrPopupType =
   | "krWaterQualityStations"
   | "krSkiAreas"
   | "krSkiLifts"
-  | "krSkiRuns";
+  | "krSkiRuns"
+  | "krSkiAreasSkimap";
