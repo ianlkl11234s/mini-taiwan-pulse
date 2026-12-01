@@ -13,7 +13,7 @@ export const GENERATED_PATH = "src/constants/countries.generated.ts";
 export const BEGIN = "// countries-json:begin";
 export const END = "// countries-json:end";
 /** 洲別（pulse-data countries.json 的 region 允許值；順序＝國家選單分組順序）。 */
-export const REGIONS = ["asia_pacific", "europe", "americas", "africa", "middle_east"] as const;
+export const REGIONS = ["east_asia", "southeast_asia", "south_asia", "oceania", "western_europe", "northern_europe", "southern_europe", "eastern_europe", "north_america", "latin_america_caribbean", "middle_east", "africa"] as const;
 
 interface SourceCountry {
   code: string;
