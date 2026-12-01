@@ -284,7 +284,6 @@ describe("countries", () => {
     ["蒙斯", 3.95, 50.45],
     ["圖爾奈", 3.39, 50.6],
     ["伊珀爾", 2.88, 50.85],
-    ["盧森堡", 6.13, 49.61],
     ["薩爾布呂肯", 7.0, 49.23],
     ["弗萊堡", 7.85, 47.99],
     ["卡爾斯魯厄", 8.4, 49.0],
@@ -375,6 +374,20 @@ describe("countries", () => {
     ["Lörrach（德國）", 7.66, 47.61], ["Büsingen（德國飛地）", 8.69, 47.697], ["Campione d'Italia（義大利飛地）", 8.97, 45.97],
   ] as const)("%s 不屬於瑞士", (_name, lng, lat) => {
     expect(countryForPoint(lng, lat)).not.toBe("CH");
+  });
+
+  // 盧森堡第 0 波（2026-12-01）：判國框 74 個、格網涵蓋 99.41%；邊境城鎮也要判成 LU，對岸德、法、比城鎮不判成 LU
+  it.each([
+    ["Luxembourg", 6.13, 49.61], ["Esch-sur-Alzette", 5.98, 49.495], ["Schengen", 6.365, 49.47], ["Wasserbillig", 6.5, 49.715],
+    ["Echternach", 6.42, 49.81], ["Clervaux", 6.03, 50.055], ["Vianden", 6.205, 49.935], ["Huldange", 6.015, 50.163],
+    ["Differdange", 5.89, 49.525], ["Remich", 6.367, 49.545], ["Ettelbruck", 6.1, 49.85],
+  ] as const)("%s 屬於盧森堡", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).toBe("LU");
+  });
+  it.each([
+    ["Perl（德國）", 6.383, 49.473], ["Trier（德國）", 6.64, 49.75], ["Thionville（法國）", 6.17, 49.36], ["Arlon（比利時）", 5.815, 49.683], ["Ouren（比利時）", 6.135, 50.14],
+  ] as const)("%s 不屬於盧森堡", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).not.toBe("LU");
   });
 
   // 荷蘭第 0 波（2026-12-01）：歐洲本土與 Wadden 群島歸荷蘭；比利時、德國邊境城鎮不在 NL（Baarle-Hertog 比利時飛地是已知限制，不測）
