@@ -491,5 +491,9 @@
   "popup.atlas.fwyCount": "Count",
   "popup.atlas.fwyColocated": "{n} records at this position (only the first is shown)",
   "popup.atlas.fwyFaunaBlurred": "Protected species: position blurred to a cell of about 1 km (cell center, not the actual position)",
-  "popup.atlas.fwyFaunaExact": "Position is the survey coordinate"
+  "popup.atlas.fwyFaunaExact": "Position is the survey coordinate",
+  "popup.atlas.itVenue": "Venue type",
+  "popup.atlas.itAgency": "Providing agency",
+  "popup.atlas.itMinistry": "Supervising ministry",
+  "popup.atlas.itCaution": "2025-11 snapshot with no opening or closing dates; one site can have several registrations, and it does not guarantee the hotspot works today"
 }

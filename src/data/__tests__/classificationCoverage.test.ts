@@ -93,7 +93,7 @@ const CASES: Case[] = [
   },
   {
     // ⚠️ attr_type 上游有 5 種寫法（含帶字面換行的「公設\n民營」），前端 fold 成 3 群
-    file: "welfare/elderly_care_homes_national.geojson",
+    file: "welfare/elderly_care_homes_national_v2.geojson",
     field: "attr_type",
     covered: ELDERLY_ATTR_GROUPS.flatMap((g) => g.raw),
     ssot: "src/data/welfareTypes.ts ELDERLY_ATTR_GROUPS[].raw",

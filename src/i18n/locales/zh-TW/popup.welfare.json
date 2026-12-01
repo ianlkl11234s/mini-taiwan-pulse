@@ -55,5 +55,11 @@
   "popup.welfare.orgNoteB": "登記組織",
   "popup.welfare.orgNoteC": "不是服務設施，地址多為",
   "popup.welfare.orgNoteD": "辦公室／立案地",
-  "popup.welfare.orgNoteE": "，\n        服務往往在別處發生 —— 不可當服務可近性指標。"
+  "popup.welfare.orgNoteE": "，\n        服務往往在別處發生 —— 不可當服務可近性指標。",
+  "popup.welfare.elderlyResidents": "實際收容人數（{asOf}）",
+  "popup.welfare.elderlyResidentsCount": "{count} 人",
+  "popup.welfare.elderlyResidentsNotCovered": "未涵蓋",
+  "popup.welfare.elderlyOccupancy": "入住率",
+  "popup.welfare.elderlyOccupancyValue": "{pct}%（{residents} / {beds}）",
+  "popup.welfare.elderlyOccupancyNote": "ⓘ 收容人數與床位同取自 {asOf} 名冊；未載入名冊的機構不顯示。收容數可能高於核定床位。"
 }

@@ -99,6 +99,36 @@ export function WelfareNursingHomePanel({ props }: { props: Record<string, unkno
 }
 
 /**
+ * 實際收容人數與入住率（8572 名冊，截至 residents_as_of）。
+ * 🔴 key 不存在＝名冊沒對上，顯示「未涵蓋」，不可當 0。入住率分母用同名冊的 roster_beds
+ *    （與收容人數同資料期），不用 beds_approved（另一個資料期）；roster_beds 為 0 不算入住率。
+ */
+function ElderlyResidentsRows({ props }: { props: Record<string, unknown> }) {
+  const { t: tr, formatNumber } = useLocale();
+  const asOf = str(props.residents_as_of).slice(0, 7);
+  const residents = "actual_residents" in props ? Number(props.actual_residents) : NaN;
+  const beds = "roster_beds" in props ? Number(props.roster_beds) : NaN;
+  if (!Number.isFinite(residents)) {
+    return <Row label={tr("popup.welfare.elderlyResidents", { asOf: "2026-06" })} value={tr("popup.welfare.elderlyResidentsNotCovered")} />;
+  }
+  const hasRatio = Number.isFinite(beds) && beds > 0;
+  return (
+    <>
+      <Row label={tr("popup.welfare.elderlyResidents", { asOf })} value={tr("popup.welfare.elderlyResidentsCount", { count: formatNumber(residents) })} />
+      {hasRatio ? (
+        <>
+          <Row
+            label={tr("popup.welfare.elderlyOccupancy")}
+            value={tr("popup.welfare.elderlyOccupancyValue", { pct: Math.round((residents / beds) * 100), residents: formatNumber(residents), beds: formatNumber(beds) })}
+          />
+          <Note>{tr("popup.welfare.elderlyOccupancyNote", { asOf })}</Note>
+        </>
+      ) : null}
+    </>
+  );
+}
+
+/**
  * 老人住宿機構（1,160）：attr_type 公私別分色，半徑隨核定床數。
  * ⚠️ `beds_approved` 是字串；70 筆整組 key 不存在（只有骨幹基本欄）。
  */
@@ -117,6 +147,7 @@ export function WelfareElderlyHomePanel({ props }: { props: Record<string, unkno
         label={tr("popup.welfare.approvedBeds")}
         value={hasBeds && Number.isFinite(beds) ? tr("popup.welfare.bedsCount", { count: formatNumber(beds) }) : tr("popup.welfare.notProvided")}
       />
+      <ElderlyResidentsRows props={props} />
       {str(props.target) ? <Row label={tr("popup.welfare.target")} value={str(props.target)} /> : null}
       {str(props.licensed_at) ? <Row label={tr("popup.welfare.licensedAt")} value={str(props.licensed_at)} /> : null}
       {str(props.sub_code) ? <Row label={tr("popup.welfare.instCategory")} value={welfareSubCodeLabel(str(props.sub_code))} /> : null}

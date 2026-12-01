@@ -78,5 +78,6 @@
   "legend.atlas.fwyRkY2016": "2016–2021",
   "legend.atlas.fwyRkY2009": "2009–2015",
   "legend.atlas.fwyRkAll": "All (2009–2026)",
-  "legend.atlas.fwyRoadkillPeriod": "Showing: {period}; data cover 2009–2026, and the 38 records without a year appear only under \"All\""
+  "legend.atlas.fwyRoadkillPeriod": "Showing: {period}; data cover 2009–2026, and the 38 records without a year appear only under \"All\"",
+  "legend.atlas.itSubtitle": "14,719 registrations (2025-11 version); one point is one registration, not one access point"
 }

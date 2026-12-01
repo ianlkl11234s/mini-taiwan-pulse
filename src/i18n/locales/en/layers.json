@@ -1480,6 +1480,7 @@
   "layer.guRenewables": "Wind Turbines & Solar (Guam)",
   "layer.guFuelStations": "Fuel Stations (Guam)",
   "layer.guPetroleum": "Oil & Gas Facilities (Guam)",
+  "layer.itaiwanHotspots": "iTaiwan Public Wi-Fi Hotspots",
   "layer.statsParkGreenspaceAreaTownship": "Park, green space and plaza area (township)",
   "layer.statsParkGreenspacePerResidentTownship": "Park, green space and plaza area per resident (township)",
   "layer.statsLandUseClassAreaTownship": "Land use area by primary class (township)",

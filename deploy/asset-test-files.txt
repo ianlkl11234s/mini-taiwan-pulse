@@ -116,6 +116,7 @@ public/geo/freeway_special_sections_20261124.pmtiles
 public/geo/freeway_traffic_signs_v2.pmtiles
 public/geo/historical_water_1944_taipei.geojson
 public/geo/internet_exchange_points.geojson
+public/geo/itaiwan_hotspots_5962.pmtiles
 public/geo/landing_stations.geojson
 public/geo/lighthouse.geojson
 public/geo/medical_aed_v2.pmtiles
@@ -310,7 +311,7 @@ public/welfare/childcare_centers_national.geojson
 public/welfare/county_welfare_points_v1.pmtiles
 public/welfare/cultural_health_stations.geojson
 public/welfare/disability_facilities_national.geojson
-public/welfare/elderly_care_homes_national.geojson
+public/welfare/elderly_care_homes_national_v2.geojson
 public/welfare/ltc_institutions_national.geojson
 public/welfare/mental_health_facilities_national.geojson
 public/welfare/nursing_homes_national.geojson

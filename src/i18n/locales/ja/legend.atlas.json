@@ -78,5 +78,6 @@
   "legend.atlas.fwyRkY2016": "2016–2021",
   "legend.atlas.fwyRkY2009": "2009–2015",
   "legend.atlas.fwyRkAll": "全期間（2009–2026）",
-  "legend.atlas.fwyRoadkillPeriod": "表示中：{period}。データは 2009–2026 を含み、年が空の 38 件は「全期間」でのみ表示します"
+  "legend.atlas.fwyRoadkillPeriod": "表示中：{period}。データは 2009–2026 を含み、年が空の 38 件は「全期間」でのみ表示します",
+  "legend.atlas.itSubtitle": "14,719 件の登録（2025年11月版）。1 点は 1 件の登録で、AP 数ではありません"
 }
