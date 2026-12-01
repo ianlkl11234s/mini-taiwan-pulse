@@ -72,6 +72,11 @@ export const countryViewer = {
   },
 };
 
+/** 目前是不是站主（國家選單的圖層數不計站主限定圖層用）。 */
+export function useViewerIsOwner(): boolean {
+  return useSyncExternalStore(countryViewer.subscribe, countryViewer.getSnapshot, countryViewer.getSnapshot);
+}
+
 /** 目前身分看得到的國家（國家選單、面板跨國搜尋用）。 */
 export function useVisibleCountries(): readonly CountryDef[] {
   const isOwner = useSyncExternalStore(countryViewer.subscribe, countryViewer.getSnapshot, countryViewer.getSnapshot);

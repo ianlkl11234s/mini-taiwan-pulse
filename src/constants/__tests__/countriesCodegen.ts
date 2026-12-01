@@ -12,9 +12,13 @@ import { resolve } from "node:path";
 export const GENERATED_PATH = "src/constants/countries.generated.ts";
 export const BEGIN = "// countries-json:begin";
 export const END = "// countries-json:end";
+/** 洲別（pulse-data countries.json 的 region 允許值；順序＝國家選單分組順序）。 */
+export const REGIONS = ["asia_pacific", "europe", "americas", "africa", "middle_east"] as const;
 
 interface SourceCountry {
   code: string;
+  name: { zh: string; en: string; local: string };
+  region: string;
   chip: string;
   timeZone: string;
   timeZones?: string[];
@@ -29,6 +33,8 @@ const sha256 = (text: string | Buffer) => createHash("sha256").update(text).dige
 export function webProjection(source: { countries: SourceCountry[] }) {
   return source.countries.map((country) => ({
     code: country.code,
+    name: country.name,
+    region: country.region,
     chip: country.chip,
     timeZone: country.timeZone,
     ...(country.timeZones ? { timeZones: country.timeZones } : {}),
@@ -63,8 +69,13 @@ export function renderCountriesModule(sourceText: string): string {
     "/** 國名 i18n 鍵（common.json 的 country.*）；寫成字面值，i18n 的「沒人用的 key」檢查才找得到。 */",
     `export const COUNTRY_LABEL_KEYS = { ${source.countries.map((country) => `${country.code}: ${JSON.stringify(`country.${country.code}`)}`).join(", ")} } as const;`,
     "",
+    `export type CountryRegion = ${REGIONS.map((region) => JSON.stringify(region)).join(" | ")};`,
+    "",
     "export interface GeneratedCountry {",
     "  code: CountryCode;",
+    "  /** 國名（搜尋用：中文、英文、當地語言）；顯示用 i18n 的 country.* */",
+    "  name: { zh: string; en: string; local: string };",
+    "  region: CountryRegion;",
     "  chip: string;",
     "  timeZone: string;",
     "  timeZones?: readonly string[];",
