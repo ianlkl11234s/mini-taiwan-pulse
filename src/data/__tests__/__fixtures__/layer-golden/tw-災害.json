@@ -2835,7 +2835,7 @@
         "outline"
       ],
       "sourceId": "landslide-dod-impact",
-      "sourceUrl": "./hazards/landslide_dod_impact.geojson"
+      "sourceUrl": "./hazards/landslide_dod_impact_20261201.geojson"
     },
     "landslideDodImpact#2": {
       "dynamicData": null,
@@ -2913,7 +2913,7 @@
         "circle-point"
       ],
       "sourceId": "landslide-dod-impact-points",
-      "sourceUrl": "./hazards/landslide_dod_impact.geojson"
+      "sourceUrl": "./hazards/landslide_dod_impact_20261201.geojson"
     },
     "landslideEventCatalog": {
       "dynamicData": null,
