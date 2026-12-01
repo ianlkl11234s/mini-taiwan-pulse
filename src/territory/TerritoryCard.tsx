@@ -4,11 +4,11 @@
  *   頂端：地名（鄉鎮／村里加類型徽章）→ 六軸雷達（跟著排名範圍）→ 六個等級徽章（3×2）→ 選中大類的細項與組成比例條 → 來源行。
  * 值是點擊當下的磚內屬性快照（territoryStore.selected）。三種狀態分開畫：S–D、沒有（原始值 0，灰）、未涵蓋（斜線，不當 D 或 0）。
  */
-import { useMemo, type CSSProperties, type ReactNode } from "react";
-import { X } from "lucide-react";
+import { useId, useMemo, useState, type CSSProperties, type ReactNode } from "react";
+import { ChevronRight, X } from "lucide-react";
 import { Row, Title } from "../components/featureInfo/shared";
 import { DARK_FEATURE, FeatureThemeProvider, LIGHT_FEATURE, useFeatureTheme } from "../components/featureInfo/featureTheme";
-import { COLORS, FONT_CJK, FONT_DATA, FONT_SIZE, FONT_WEIGHT, LIGHT, RADIUS, SURFACE } from "../styles/designTokens";
+import { COLORS, FONT_CJK, FONT_DATA, FONT_SIZE, FONT_WEIGHT, LIGHT, RADIUS, SPACING, SURFACE } from "../styles/designTokens";
 import { useLocale } from "../state/localeStore";
 import { beatCaption, eyebrowText, useTerritoryText, type TerritoryText } from "./territoryText";
 import {
@@ -236,7 +236,8 @@ function readableOn(hex: string): string {
 
 /**
  * 一個狀態主屬性（人口增減、30 坪房子、在地工作量、室內避難收容量、發電÷用電）：
- *   主值（鄉鎮值／全市的值小標）→ 等級（只有 graded 者；排名在鄉鎮層算，所以「贏過 N% 的鄉鎮」）→ 輔助數字 → 來源層級／位置未確認提示 → 說明文字。
+ *   主值（鄉鎮值／全市的值小標）→ 等級（只有 graded 者；排名在鄉鎮層算，所以「贏過 N% 的鄉鎮」）→ 輔助數字 → 來源層級／位置未確認提示 → 「說明」收合鈕。
+ * 卡片先給數字：說明文字（formula）預設收合，點了才展開；一行短提示（年數越少等級越高、借縣市值、位置未確認）常駐。
  * 主值 null＝未涵蓋，不畫等級；沒有等級的屬性（在地工作量、發電÷用電）不出等級列。
  */
 function StateBlock({ attr: a, parts, props, level, mode, rankScope, area, isDark, formatNumber }: {
@@ -270,7 +271,11 @@ function StateBlock({ attr: a, parts, props, level, mode, rankScope, area, isDar
         ? (Number(props[p.key]) === 1 && present(props[p.key]) ? <SmallNote key={p.key} text={T.statePowerLocUncertain} warnColor={isDark ? COLORS.statusWarn : LIGHT.statusWarn} /> : null)
         : <AuxRow key={p.key} attr={p} props={props} level={level} formatNumber={formatNumber} lang={lang} />))}
       {notes.map((n) => <SmallNote key={n} text={n} />)}
-      {formula && <div style={{ fontSize: FONT_SIZE.xs, color: t.textDim, lineHeight: 1.4, marginTop: 3 }}>{formula}</div>}
+      {formula && (
+        <CardDisclosure label={T.stateExplain} ariaLabel={T.stateExplainAria(attrShortName(a, lang))}>
+          <div style={{ fontSize: FONT_SIZE.xs, color: t.textDim, lineHeight: 1.4 }}>{formula}</div>
+        </CardDisclosure>
+      )}
     </div>
   );
 }
@@ -284,7 +289,7 @@ function AuxRow({ attr: a, props, level, formatNumber, lang }: {
   const T = useTerritoryText();
   const shown = availableAtRes(a, level) ? formatAttrValue(a, props[a.key], formatNumber, { lang, yes: T.flagYes, no: T.flagNo }) : null;
   return (
-    <div title={attrHint(a, level, lang)} style={{ display: "flex", gap: 6, fontSize: FONT_SIZE.xs, padding: "1px 0 1px 10px" }}>
+    <div title={attrHint(a, level, lang)} style={{ display: "flex", gap: SPACING.sm, fontSize: FONT_SIZE.xs, lineHeight: 1.35, padding: `0 0 0 ${SPACING.md}px` }}>
       <span style={{ flex: 1, minWidth: 0, color: t.textMuted }}>{attrShortName(a, lang)}</span>
       <span style={{ color: shown ? t.textStrong : t.textDim, fontFamily: monoOk(shown) ? FONT_DATA : FONT_CJK, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{shown ?? T.uncovered}</span>
     </div>
@@ -342,7 +347,8 @@ function GroupDetail({ group, list, props, level, mode, rankScope, isDark, forma
         }
         return <ValueRow key={a.key} attr={a} props={props} level={level} mode={mode} formatNumber={formatNumber} />;
       })}
-      {sources.length > 0 && (
+      {sources.length > 0 && group === STATE_GROUP && <StateSources sources={sources} />}
+      {sources.length > 0 && group !== STATE_GROUP && (
         <div style={{ fontSize: FONT_SIZE.xs, color: t.textDim, marginTop: 6, lineHeight: 1.4, borderTop: `1px solid ${t.borderSoft}`, paddingTop: 5 }}>
           {sources.join("；")}
         </div>
@@ -553,6 +559,43 @@ function groupSources(items: TerritoryAttribute[], lang: TerritoryLang, T: Terri
     if (src) out.add(a.source_date ? `${src} · ${a.source_date}` : src);
   }
   return [...out];
+}
+
+const STATE_GROUP = "狀態";
+
+/** 狀態組的來源行：五個家族的來源串起來太長 → 一行摘要（單位名）＋展開才列年度細節；其他組維持原本整段 */
+export function StateSources({ sources, defaultOpen }: { sources: string[]; defaultOpen?: boolean }) {
+  const t = useFeatureTheme();
+  const T = useTerritoryText();
+  return (
+    <div style={{ marginTop: SPACING.sm, borderTop: `1px solid ${t.borderSoft}`, paddingTop: SPACING.xxs }}>
+      <CardDisclosure label={T.stateSourceSummary} defaultOpen={defaultOpen}>
+        <div style={{ fontSize: FONT_SIZE.xs, color: t.textDim, lineHeight: 1.4 }}>{sources.join("；")}</div>
+      </CardDisclosure>
+    </div>
+  );
+}
+
+/**
+ * 卡片內的收合鈕：沿用面板「輔助數字（n）」的箭頭文字鈕（territory-btn、ChevronRight 轉 90°）；
+ * 預設收合、不記憶；aria-expanded／aria-controls 讓鍵盤與讀屏可用。defaultOpen 供測試與特例。
+ */
+export function CardDisclosure({ label, ariaLabel, defaultOpen = false, children }: {
+  label: string; ariaLabel?: string; defaultOpen?: boolean; children: ReactNode;
+}) {
+  const t = useFeatureTheme();
+  const [open, setOpen] = useState(defaultOpen);
+  const id = useId();
+  return (
+    <div>
+      <button type="button" className="territory-btn" aria-expanded={open} aria-controls={id} aria-label={ariaLabel} onClick={() => setOpen((v) => !v)}
+        style={{ display: "inline-flex", alignItems: "baseline", gap: SPACING.xs, padding: `${SPACING.xxs}px 0`, border: "none", background: "transparent", color: t.textDim, cursor: "pointer", fontFamily: FONT_CJK, fontSize: FONT_SIZE.xs, lineHeight: 1.4, textAlign: "left" }}>
+        <ChevronRight size={10} style={{ transform: open ? "rotate(90deg)" : undefined, transition: "transform 0.15s", flexShrink: 0 }} aria-hidden />
+        <span>{label}</span>
+      </button>
+      <div id={id} hidden={!open}>{open && children}</div>
+    </div>
+  );
 }
 
 /** 數值旁的小標（村里值、鄉鎮值、全市的值） */
