@@ -44,7 +44,7 @@ it.skipIf(!cdn || !geometryDir)("loads all 216 selectors through the real hash-v
       selectors += 1;
       const obs = result.values.observations;
       expect(result.features).toHaveLength(368);
-      expect(new Set(obs.map((o) => o.areaCode ?? (o as { area_code?: string }).area_code)).size).toBe(368);
+      expect(new Set(obs.map((o) => o.area_code)).size).toBe(368);
       // 缺值一律 missing 且 value 為 null，不補 0
       expect(obs.every((o) => o.status === "observed" || (o.status === "missing" && o.value === null))).toBe(true);
       const observed = obs.filter((o) => o.status === "observed").length;
