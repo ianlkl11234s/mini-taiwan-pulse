@@ -1158,19 +1158,19 @@ const STATIC_LAYER_MANIFEST = {
     upstream: {
       status: "verified",
       datasets: [{ datasetId: "urban_zoning_taipei", confidence: "HIGH" }],
-      note: "臺北市都市計畫土地使用分區 15,518 面（data.taipei SHP，docs/data-catalog/urban_composite/urban_zoning_taipei.md）",
+      note: "臺北市都市計畫土地使用分區 15,514 面（data.taipei SHP，docs/data-catalog/urban_composite/urban_zoning_taipei.md）",
     },
     dataClass: "B",
     source: [
       {
       kind: "pmtiles",
       sourceId: "urban-zoning-taipei",
-      url: "./urban/urban_zoning_taipei.pmtiles",
+      url: "./urban/urban_zoning_taipei_20261201.pmtiles",
       sourceLayer: "urban_zoning_taipei",
       minzoom: 6,
       maxzoom: 15,
     },
-      { kind: "pmtiles", sourceId: "urban-zoning-taipei-points", url: "./urban/urban_zoning_taipei_points.pmtiles", sourceLayer: "urban_zoning_taipei_points", minzoom: 4, maxzoom: 10 },
+      { kind: "pmtiles", sourceId: "urban-zoning-taipei-points", url: "./urban/urban_zoning_taipei_points_20261201.pmtiles", sourceLayer: "urban_zoning_taipei_points", minzoom: 4, maxzoom: 10 },
     ],
     legend: "urbanZoning",
     popup: "urbanZoningTaipei",
@@ -7445,8 +7445,8 @@ const STATIC_LAYER_MANIFEST = {
     color: LANDSLIDE_LAYER_COLORS.landslideDodImpact, icon: House,
     upstream: { status: "verified", datasets: [{ datasetId: "landslide_dod_impact", confidence: "HIGH" }], note: "農業部農村發展及水土保持署大規模崩塌影響範圍 111–115 年版（data.gov.tw 159098 等 5 筆）；322 面。" },
     dataClass: "A", source: [
-      { kind: "geojson", sourceId: "landslide-dod-impact", url: "./hazards/landslide_dod_impact.geojson" },
-      { kind: "geojson", sourceId: "landslide-dod-impact-points", url: "./hazards/landslide_dod_impact.geojson" },
+      { kind: "geojson", sourceId: "landslide-dod-impact", url: "./hazards/landslide_dod_impact_20261201.geojson" },
+      { kind: "geojson", sourceId: "landslide-dod-impact-points", url: "./hazards/landslide_dod_impact_20261201.geojson" },
     ],
     legend: "landslideDodImpact", popup: "landslideDodImpact", params: { count: 4, kinds: ["select", "select", "slider", "slider"] },
     description: "大規模崩塌影響範圍（與潛勢區共用年度版本選單；點開看保全戶數）",

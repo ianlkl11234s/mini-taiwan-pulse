@@ -510,7 +510,7 @@ const FIELD_CONTRACTS: Record<string, FieldContract[]> = {
     { field: "risk", type: "string" },
     { field: "dwelling_count", type: "number", nullable: true },
   ],
-  "hazards/landslide_dod_impact.geojson": [
+  "hazards/landslide_dod_impact_20261201.geojson": [
     { field: "year_roc", type: "number" },
     { field: "risk", type: "string" },
     { field: "total_res", type: "number", nullable: true },
