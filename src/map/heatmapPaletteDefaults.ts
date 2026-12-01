@@ -67,6 +67,8 @@ export const HEATMAP_PALETTE_OVERRIDES: Readonly<Record<string, PaletteId>> = {
   thKindergartens: "PuBuGn",
   // 愛沙尼亞：交通事故與公車站同為「交通」主題，錯開（2026-12-01）
   eeTrafficAccidents: "YlOrBr",
+  // 荷蘭：交通事故與公車站同為「交通」主題，錯開（2026-12-01）
+  nlTrafficAccidents: "YlOrBr",
   // 印尼：橋梁與地名同為大點層，錯開（2026-11-23）
   idPlaceNames: "PuBuGn",
   // 英國（使用者點名）
