@@ -199,6 +199,13 @@ export const COUNTRY_PACK_CONFIG: Record<string, CountryPackConfig> = {
     rename: { "src/data/eeDataKeys.ts": "keys.ts" },
     keyType: "EeDataKey",
   },
+  NL: {
+    dir: "nl",
+    nameZh: "荷蘭",
+    dedicated: [],
+    rename: {},
+    keyType: "NlDataKey",
+  },
   JP: {
     dir: "jp",
     nameZh: "日本",
