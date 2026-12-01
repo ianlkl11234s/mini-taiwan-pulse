@@ -16,6 +16,22 @@ export function requestLayerExploration(layerKeys?: string[]): void {
   window.dispatchEvent(new CustomEvent("pulse:explore-layers", { detail: Array.isArray(layerKeys) ? { layerKeys: layerKeys.filter(key => typeof key === "string") } : {} }));
 }
 
+export const COLLAPSE_SIDE_PANEL_EVENT = "pulse:collapse-side-panel";
+const SIDE_PANEL_SELECTOR = "[data-viewport-occluder='sidebar-panel']";
+
+/**
+ * Asks the Icon Rail to close its left flyout so an AI-driven map move gets the whole canvas, then
+ * waits (bounded) until the flyout has left the DOM. viewportFit treats that flyout as an occluder,
+ * so measuring the safe rect before it is gone would still reserve its width.
+ */
+export async function collapseSidePanelForAgent(waitFrame: () => Promise<boolean>): Promise<void> {
+  if (typeof window === "undefined") return;
+  window.dispatchEvent(new CustomEvent(COLLAPSE_SIDE_PANEL_EVENT));
+  for (let attempt = 0; attempt < 4 && document.querySelector(SIDE_PANEL_SELECTOR); attempt++) {
+    if (!await waitFrame()) break;
+  }
+}
+
 /**
  * Layer keys that should surface the Layers rail panel: only when *this* scene update's patch
  * explicitly carried a `layers` instruction (an Agent-issued `pulse_set_layers`-style command).
