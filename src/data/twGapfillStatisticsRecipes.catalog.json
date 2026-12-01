@@ -44,7 +44,7 @@
       "boundary_version": "TOWN_MOI_1140318",
       "unit": "公頃",
       "aggregation": "sum",
-      "default_release_id": "2022-2023-park_green_space_plaza_area_hectare-aa0214462582",
+      "default_release_id": "2024-2025-park_green_space_plaza_area_hectare-beba99f26be9",
       "dimensions": [],
       "release_options": [
         {
@@ -52,14 +52,20 @@
           "period_start": "2022-01-01",
           "period_end": "2023-12-31",
           "dimensions": {}
+        },
+        {
+          "release_id": "2024-2025-park_green_space_plaza_area_hectare-beba99f26be9",
+          "period_start": "2024-01-01",
+          "period_end": "2025-12-31",
+          "dimensions": {}
         }
       ],
       "legend": {
         "method": "fixed_breaks",
         "breaks": [
           1,
-          9,
-          21,
+          10,
+          22,
           49
         ],
         "direction": "ascending",
@@ -67,8 +73,8 @@
         "zero_note": "0 自成最淺一級（該區為 0，不是無資料）。",
         "display_note": null,
         "notes": [
-          "出典：內政部國土測繪中心 111-112 年國土利用現況調查成果鄉鎮市區統計資料（108 年版分類，data.gov.tw 168851）；政府資料開放授權條款-第1版。",
-          "調查期 111–112 年（單一期，不是即時）；公園綠地廣場是土地利用現況分類，不等於都市計畫公園用地，也不代表開放時間或可近用程度。"
+          "出典：內政部國土測繪中心 111-112 年（data.gov.tw 168851）與 113-114 年（178038）國土利用現況調查成果鄉鎮市區統計資料（108 年版分類）；政府資料開放授權條款-第1版。",
+          "兩個調查期：111–112 年與 113–114 年（各為單一期，不是即時；分類與欄位相同）；公園綠地廣場是土地利用現況分類，不等於都市計畫公園用地，也不代表開放時間或可近用程度。"
         ],
         "by_dimension": null,
         "dimension_notes": null
@@ -79,13 +85,13 @@
         "maximumFractionDigits": 1
       },
       "derived": false,
-      "location_semantics": "土地所在鄉鎮市區（國土利用現況調查，111–112 年）",
-      "disclosure": "直接取「公園綠地廣場（070200）」用地面積，單位公頃；來源 0 為實際值（如金門烏坵鄉）。內政部國土測繪中心「111-112 年國土利用現況調查成果鄉鎮市區統計資料（108 年版土地利用分級分類系統，3 級分類）」（data.gov.tw 168851，2026-12-01 下載）。調查期 111–112 年（單一期，不是即時）；來源以 112 年 8 月版鄉鎮市區界線統計，與地圖參考界線（114 年 3 月版）的鄉鎮名稱 368 筆全部對上，面積不重分配、不宣稱界線相同。公園綠地廣場是土地利用現況的分類，不等於都市計畫公園用地，也不代表開放時間或可近用程度。",
+      "location_semantics": "土地所在鄉鎮市區（國土利用現況調查，111–112、113–114 年）",
+      "disclosure": "直接取「公園綠地廣場（070200）」用地面積，單位公頃；來源 0 為實際值（如金門烏坵鄉）。內政部國土測繪中心「國土利用現況調查成果鄉鎮市區統計資料（108 年版土地利用分級分類系統，3 級分類）」兩期：111-112 年調查（data.gov.tw 168851，2026-12-01 下載）與 113-114 年調查（178038，2026-12-01 下載），兩期分類版本與欄位相同。各期是單一調查期（不是即時）；來源界線 111-112 年為 112 年 8 月版、113-114 年為 115 年 1 月版，與地圖參考界線（114 年 3 月版）的鄉鎮名稱 368 筆全部對上，面積不重分配、不宣稱界線相同。公園綠地廣場是土地利用現況的分類，不等於都市計畫公園用地，也不代表開放時間或可近用程度。",
       "publisher": "內政部國土測繪中心",
       "license": "政府資料開放授權條款-第1版",
-      "source_landing_url": "https://data.gov.tw/dataset/168851",
-      "source_download_url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/E377E03D-DF29-43A9-B76B-29A0A0ECE1B3/resource/7FA6F468-7AEF-4788-9425-DE168F969B5E/download",
-      "source_title": "111-112 年國土利用現況調查成果鄉鎮市區統計資料（108 年版分類，data.gov.tw 168851）"
+      "source_landing_url": "https://data.gov.tw/dataset/178038",
+      "source_download_url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/334BB88C-6861-48CE-A028-8B6392CBBC79/resource/E334C46A-B7B1-4CC4-AF29-942A185A14DB/download",
+      "source_title": "國土利用現況調查成果鄉鎮市區統計資料（108 年版分類，111-112 年 data.gov.tw 168851、113-114 年 178038）"
     },
     {
       "layer_key": "statsParkGreenspacePerResidentTownship",
@@ -105,7 +111,7 @@
       "boundary_version": "TOWN_MOI_1140318",
       "unit": "㎡/人",
       "aggregation": "ratio",
-      "default_release_id": "2022-2023-park_green_space_plaza_m2_per_resident-a7904d149658",
+      "default_release_id": "2024-2025-park_green_space_plaza_m2_per_resident-cc1c390d2949",
       "dimensions": [],
       "release_options": [
         {
@@ -113,24 +119,30 @@
           "period_start": "2022-01-01",
           "period_end": "2023-12-31",
           "dimensions": {}
+        },
+        {
+          "release_id": "2024-2025-park_green_space_plaza_m2_per_resident-cc1c390d2949",
+          "period_start": "2024-01-01",
+          "period_end": "2025-12-31",
+          "dimensions": {}
         }
       ],
       "legend": {
         "method": "fixed_breaks",
         "breaks": [
-          3,
-          4.9,
-          8.2,
-          13
+          3.1,
+          5.2,
+          8,
+          14
         ],
         "direction": "ascending",
         "scale_note": null,
         "zero_note": "最淺色含 0（該區為 0，不是無資料）。",
         "display_note": null,
         "notes": [
-          "出典：內政部國土測繪中心 111-112 年國土利用現況調查成果鄉鎮市區統計資料（108 年版分類，data.gov.tw 168851）；政府資料開放授權條款-第1版。",
-          "調查期 111–112 年（單一期，不是即時）；公園綠地廣場是土地利用現況分類，不等於都市計畫公園用地，也不代表開放時間或可近用程度。",
-          "每人面積＝公園綠地廣場面積 ÷ 112 年 12 月底戶籍人口；戶籍人口不含觀光與通勤人口，遊客多或常住人口少的鄉鎮偏高；分子為 111–112 年調查、分母為 112 年底，期別相近但不同。"
+          "出典：內政部國土測繪中心 111-112 年（data.gov.tw 168851）與 113-114 年（178038）國土利用現況調查成果鄉鎮市區統計資料（108 年版分類）；政府資料開放授權條款-第1版。",
+          "兩個調查期：111–112 年與 113–114 年（各為單一期，不是即時；分類與欄位相同）；公園綠地廣場是土地利用現況分類，不等於都市計畫公園用地，也不代表開放時間或可近用程度。",
+          "每人面積＝公園綠地廣場面積 ÷ 調查最後一年 12 月底戶籍人口（111–112 年調查用 112 年底、113–114 年調查用 114 年底）；戶籍人口不含觀光與通勤人口，遊客多或常住人口少的鄉鎮偏高；分子為兩年調查、分母為年底，期別相近但不同。"
         ],
         "by_dimension": null,
         "dimension_notes": null
@@ -141,13 +153,13 @@
         "maximumFractionDigits": 1
       },
       "derived": true,
-      "location_semantics": "土地所在鄉鎮市區（國土利用現況調查，111–112 年）",
-      "disclosure": "每人面積＝公園綠地廣場面積（公頃）× 10,000 ÷ 同鄉鎮 112 年 12 月底戶籍人口（內政部戶政司）。分子為 111–112 年調查、分母為 112 年 12 月底戶籍人口，期別相近但不同；戶籍人口不含觀光與通勤人口，遊客多或常住人口少的鄉鎮每人面積會偏高。內政部國土測繪中心「111-112 年國土利用現況調查成果鄉鎮市區統計資料（108 年版土地利用分級分類系統，3 級分類）」（data.gov.tw 168851，2026-12-01 下載）。調查期 111–112 年（單一期，不是即時）；來源以 112 年 8 月版鄉鎮市區界線統計，與地圖參考界線（114 年 3 月版）的鄉鎮名稱 368 筆全部對上，面積不重分配、不宣稱界線相同。",
+      "location_semantics": "土地所在鄉鎮市區（國土利用現況調查，111–112、113–114 年）",
+      "disclosure": "每人面積＝公園綠地廣場面積（公頃）× 10,000 ÷ 同鄉鎮調查最後一年 12 月底戶籍人口（111–112 年調查用 112 年 12 月底、113–114 年調查用 114 年 12 月底；內政部戶政司）。分子為兩年調查、分母為年底戶籍人口，期別相近但不同；戶籍人口不含觀光與通勤人口，遊客多或常住人口少的鄉鎮每人面積會偏高。內政部國土測繪中心「國土利用現況調查成果鄉鎮市區統計資料（108 年版土地利用分級分類系統，3 級分類）」兩期：111-112 年調查（data.gov.tw 168851，2026-12-01 下載）與 113-114 年調查（178038，2026-12-01 下載），兩期分類版本與欄位相同。各期是單一調查期（不是即時）；來源界線 111-112 年為 112 年 8 月版、113-114 年為 115 年 1 月版，與地圖參考界線（114 年 3 月版）的鄉鎮名稱 368 筆全部對上，面積不重分配、不宣稱界線相同。",
       "publisher": "內政部國土測繪中心",
       "license": "政府資料開放授權條款-第1版",
-      "source_landing_url": "https://data.gov.tw/dataset/168851",
-      "source_download_url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/E377E03D-DF29-43A9-B76B-29A0A0ECE1B3/resource/7FA6F468-7AEF-4788-9425-DE168F969B5E/download",
-      "source_title": "111-112 年國土利用現況調查成果鄉鎮市區統計資料（108 年版分類，data.gov.tw 168851）"
+      "source_landing_url": "https://data.gov.tw/dataset/178038",
+      "source_download_url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/334BB88C-6861-48CE-A028-8B6392CBBC79/resource/E334C46A-B7B1-4CC4-AF29-942A185A14DB/download",
+      "source_title": "國土利用現況調查成果鄉鎮市區統計資料（108 年版分類，111-112 年 data.gov.tw 168851、113-114 年 178038）"
     },
     {
       "layer_key": "statsLandUseClassAreaTownship",
@@ -167,7 +179,7 @@
       "boundary_version": "TOWN_MOI_1140318",
       "unit": "公頃",
       "aggregation": "sum",
-      "default_release_id": "2022-2023-land_use_class_area_hectare-4d8bda756dca",
+      "default_release_id": "2024-2025-land_use_class_area_hectare-cabd7ffeb066",
       "dimensions": [
         {
           "key": "用地類別",
@@ -285,58 +297,130 @@
           "dimensions": {
             "用地類別": "遊憩"
           }
+        },
+        {
+          "release_id": "2024-2025-land_use_class_area_hectare-cabd7ffeb066",
+          "period_start": "2024-01-01",
+          "period_end": "2025-12-31",
+          "dimensions": {
+            "用地類別": "交通"
+          }
+        },
+        {
+          "release_id": "2024-2025-land_use_class_area_hectare-cabd7ffeb066",
+          "period_start": "2024-01-01",
+          "period_end": "2025-12-31",
+          "dimensions": {
+            "用地類別": "公共"
+          }
+        },
+        {
+          "release_id": "2024-2025-land_use_class_area_hectare-cabd7ffeb066",
+          "period_start": "2024-01-01",
+          "period_end": "2025-12-31",
+          "dimensions": {
+            "用地類別": "其他"
+          }
+        },
+        {
+          "release_id": "2024-2025-land_use_class_area_hectare-cabd7ffeb066",
+          "period_start": "2024-01-01",
+          "period_end": "2025-12-31",
+          "dimensions": {
+            "用地類別": "建築"
+          }
+        },
+        {
+          "release_id": "2024-2025-land_use_class_area_hectare-cabd7ffeb066",
+          "period_start": "2024-01-01",
+          "period_end": "2025-12-31",
+          "dimensions": {
+            "用地類別": "森林"
+          }
+        },
+        {
+          "release_id": "2024-2025-land_use_class_area_hectare-cabd7ffeb066",
+          "period_start": "2024-01-01",
+          "period_end": "2025-12-31",
+          "dimensions": {
+            "用地類別": "水利"
+          }
+        },
+        {
+          "release_id": "2024-2025-land_use_class_area_hectare-cabd7ffeb066",
+          "period_start": "2024-01-01",
+          "period_end": "2025-12-31",
+          "dimensions": {
+            "用地類別": "礦鹽"
+          }
+        },
+        {
+          "release_id": "2024-2025-land_use_class_area_hectare-cabd7ffeb066",
+          "period_start": "2024-01-01",
+          "period_end": "2025-12-31",
+          "dimensions": {
+            "用地類別": "農業"
+          }
+        },
+        {
+          "release_id": "2024-2025-land_use_class_area_hectare-cabd7ffeb066",
+          "period_start": "2024-01-01",
+          "period_end": "2025-12-31",
+          "dimensions": {
+            "用地類別": "遊憩"
+          }
         }
       ],
       "legend": {
         "method": "fixed_breaks",
         "breaks": [
-          410,
-          1100,
-          2000,
-          3400
+          1,
+          530,
+          1400,
+          2900
         ],
         "direction": "ascending",
         "scale_note": null,
-        "zero_note": "最淺色含 0（該區為 0，不是無資料）。",
+        "zero_note": "0 自成最淺一級（該區為 0，不是無資料）。",
         "display_note": null,
         "notes": [
-          "出典：內政部國土測繪中心 111-112 年國土利用現況調查成果鄉鎮市區統計資料（108 年版分類，data.gov.tw 168851）；政府資料開放授權條款-第1版。",
-          "調查期 111–112 年（單一期，不是即時）；公園綠地廣場是土地利用現況分類，不等於都市計畫公園用地，也不代表開放時間或可近用程度。",
+          "出典：內政部國土測繪中心 111-112 年（data.gov.tw 168851）與 113-114 年（178038）國土利用現況調查成果鄉鎮市區統計資料（108 年版分類）；政府資料開放授權條款-第1版。",
+          "兩個調查期：111–112 年與 113–114 年（各為單一期，不是即時；分類與欄位相同）；公園綠地廣場是土地利用現況分類，不等於都市計畫公園用地，也不代表開放時間或可近用程度。",
           "一級用地由 93 個 3 級用地加總；水利含海面，沿海鄉鎮的水利面積包含近岸海域；遊憩含公園綠地廣場、文化設施、遊樂與體育場所。"
         ],
         "by_dimension": {
           "交通": {
             "breaks": [
-              170,
+              180,
               260,
               360,
-              480
+              490
             ],
             "direction": "ascending"
           },
           "公共": {
             "breaks": [
               26,
-              54,
-              99,
-              180
+              56,
+              100,
+              190
             ],
             "direction": "ascending"
           },
           "其他": {
             "breaks": [
-              130,
+              140,
               250,
-              360,
-              590
+              380,
+              610
             ],
             "direction": "ascending"
           },
           "建築": {
             "breaks": [
-              190,
+              180,
               330,
-              540,
+              550,
               820
             ],
             "direction": "ascending"
@@ -344,35 +428,36 @@
           "森林": {
             "breaks": [
               1,
-              120,
-              930,
+              110,
+              900,
               4300
             ],
             "direction": "ascending"
           },
           "水利": {
             "breaks": [
-              98,
+              100,
               220,
-              400,
-              740
+              380,
+              720
             ],
             "direction": "ascending"
           },
           "礦鹽": {
             "breaks": [
               1,
+              2,
               4,
-              12
+              13
             ],
             "direction": "ascending"
           },
           "遊憩": {
             "breaks": [
               1,
-              19,
+              20,
               47,
-              96
+              99
             ],
             "direction": "ascending"
           }
@@ -385,13 +470,13 @@
         "maximumFractionDigits": 0
       },
       "derived": false,
-      "location_semantics": "土地所在鄉鎮市區（國土利用現況調查，111–112 年）",
-      "disclosure": "把來源 93 個 3 級用地欄依代碼前兩碼加總成 9 個一級用地（農業、森林、交通、水利、建築、公共、遊憩、礦鹽、其他）。水利含海面（040600），所以沿海鄉鎮的水利面積包含近岸海域；遊憩含公園綠地廣場、文化設施、遊樂與體育場所。內政部國土測繪中心「111-112 年國土利用現況調查成果鄉鎮市區統計資料（108 年版土地利用分級分類系統，3 級分類）」（data.gov.tw 168851，2026-12-01 下載）。調查期 111–112 年（單一期，不是即時）；來源以 112 年 8 月版鄉鎮市區界線統計，與地圖參考界線（114 年 3 月版）的鄉鎮名稱 368 筆全部對上，面積不重分配、不宣稱界線相同。",
+      "location_semantics": "土地所在鄉鎮市區（國土利用現況調查，111–112、113–114 年）",
+      "disclosure": "把來源 93 個 3 級用地欄依代碼前兩碼加總成 9 個一級用地（農業、森林、交通、水利、建築、公共、遊憩、礦鹽、其他）。水利含海面（040600），所以沿海鄉鎮的水利面積包含近岸海域；遊憩含公園綠地廣場、文化設施、遊樂與體育場所。內政部國土測繪中心「國土利用現況調查成果鄉鎮市區統計資料（108 年版土地利用分級分類系統，3 級分類）」兩期：111-112 年調查（data.gov.tw 168851，2026-12-01 下載）與 113-114 年調查（178038，2026-12-01 下載），兩期分類版本與欄位相同。各期是單一調查期（不是即時）；來源界線 111-112 年為 112 年 8 月版、113-114 年為 115 年 1 月版，與地圖參考界線（114 年 3 月版）的鄉鎮名稱 368 筆全部對上，面積不重分配、不宣稱界線相同。",
       "publisher": "內政部國土測繪中心",
       "license": "政府資料開放授權條款-第1版",
-      "source_landing_url": "https://data.gov.tw/dataset/168851",
-      "source_download_url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/E377E03D-DF29-43A9-B76B-29A0A0ECE1B3/resource/7FA6F468-7AEF-4788-9425-DE168F969B5E/download",
-      "source_title": "111-112 年國土利用現況調查成果鄉鎮市區統計資料（108 年版分類，data.gov.tw 168851）"
+      "source_landing_url": "https://data.gov.tw/dataset/178038",
+      "source_download_url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/334BB88C-6861-48CE-A028-8B6392CBBC79/resource/E334C46A-B7B1-4CC4-AF29-942A185A14DB/download",
+      "source_title": "國土利用現況調查成果鄉鎮市區統計資料（108 年版分類，111-112 年 data.gov.tw 168851、113-114 年 178038）"
     },
     {
       "layer_key": "statsNhiDisabledInsuredTownship",

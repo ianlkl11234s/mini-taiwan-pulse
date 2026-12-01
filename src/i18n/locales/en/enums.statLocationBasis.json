@@ -105,7 +105,7 @@
   "enum.statLocationBasis.公司登記營業地址 geocode 後所在的鄉鎮市區（不是營運地點）": "Township/district where the registered business address geocodes (not the operating site)",
   "enum.statLocationBasis.房屋座落地址 geocode 後所在的村里": "Village where the property address geocodes",
   "enum.statLocationBasis.房屋座落地址 geocode 後所在的鄉鎮市區": "Township/district where the property address geocodes",
-  "enum.statLocationBasis.土地所在鄉鎮市區（國土利用現況調查，111–112 年）": "Township or district where the land is located (land use survey, 2022–2023)",
+  "enum.statLocationBasis.土地所在鄉鎮市區（國土利用現況調查，111–112、113–114 年）": "Township or district where the land is located (land use survey, 2022–2023 and 2024–2025)",
   "enum.statLocationBasis.被保險人身心障礙者所屬鄉鎮市區（健保署統計；來源未說明依戶籍或投保地）": "Township or district of the insured person with a disability (NHI statistics; the source does not say whether this follows household registration or enrolment location)",
   "enum.statLocationBasis.基地臺執照所載鄉鎮市區": "Township or district stated on the base station licence"
 }

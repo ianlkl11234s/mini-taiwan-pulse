@@ -31,7 +31,7 @@ function stubCdn(base: string, dir: string, geometries: string) {
   clearRegionalStatisticsCdnCache(); statisticsGeometryCache.clear();
 }
 
-it.skipIf(!cdn || !geometryDir)("loads all 205 selectors through the real hash-validating loader (368 townships each, missing is null)", async () => {
+it.skipIf(!cdn || !geometryDir)("loads all 216 selectors through the real hash-validating loader (368 townships each, missing is null)", async () => {
   stubCdn("https://gapfill-delivery.test", cdn!, geometryDir!);
   let selectors = 0;
   const facts: Record<string, { observed: number; missing: number }> = {};
@@ -52,10 +52,10 @@ it.skipIf(!cdn || !geometryDir)("loads all 205 selectors through the real hash-v
       f.observed += observed; f.missing += obs.length - observed; facts[recipe.layer_key] = f;
     }
   }
-  expect(selectors).toBe(205);
+  expect(selectors).toBe(216);
   expect(facts).toEqual({
-    statsParkGreenspaceAreaTownship: { observed: 368, missing: 0 }, statsParkGreenspacePerResidentTownship: { observed: 368, missing: 0 },
-    statsLandUseClassAreaTownship: { observed: 3312, missing: 0 },
+    statsParkGreenspaceAreaTownship: { observed: 736, missing: 0 }, statsParkGreenspacePerResidentTownship: { observed: 736, missing: 0 },
+    statsLandUseClassAreaTownship: { observed: 6624, missing: 0 },
     statsNhiDisabledInsuredTownship: { observed: 47874, missing: 702 }, statsNhiDisabledInsuredPer1000Township: { observed: 17400, missing: 264 },
     statsMobileBaseStationLicencesTownship: { observed: 5103, missing: 49 },
   });

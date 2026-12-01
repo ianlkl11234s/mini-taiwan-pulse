@@ -49,10 +49,14 @@ describe("領土格缺口補資料統計：recipe 契約", () => {
     expect(ncc.disclosure).toContain("不是涵蓋率");
   });
 
-  it("每人公園綠地廣場面積寫明分母期別（112 年 12 月底戶籍人口）", () => {
+  it("每人公園綠地廣場面積寫明分母期別（兩期各自為 112、114 年 12 月底戶籍人口）", () => {
     const r = byKey.get("statsParkGreenspacePerResidentTownship")!;
-    expect(r.disclosure).toContain("112 年 12 月底戶籍人口");
-    expect(r.legend.notes?.join("")).toContain("112 年 12 月底戶籍人口");
+    for (const text of [r.disclosure, r.legend.notes?.join("") ?? ""]) {
+      expect(text).toContain("112 年");
+      expect(text).toContain("114 年");
+      expect(text).toContain("12 月底戶籍人口");
+    }
+    expect(r.release_options.map((o) => o.period_end).sort()).toEqual(["2023-12-31", "2025-12-31"]);
     expect(r.unit).toBe("㎡/人");
     expect(r.derived).toBe(true);
   });
