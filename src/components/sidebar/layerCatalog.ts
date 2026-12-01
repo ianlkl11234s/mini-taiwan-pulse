@@ -563,6 +563,24 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     "基礎建設",
     "自然保育",
   ],
+  NL: [
+    // 荷蘭（2026-12-01 第 0–13 波；title 沿用台灣主題中文短名，比照愛沙尼亞）
+    "底圖",
+    "人口社經",
+    "交通",
+    "醫療",
+    "能源",
+    "水資源",
+    "災害",
+    "環境氣候",
+    "執法治安",
+    "觀光",
+    "海洋",
+    "文化",
+    "宗教",
+    "基礎建設",
+    "自然保育",
+  ],
   US: [
     // 美國（2026-11-25 第 0–1 波；title 沿用台灣主題中文短名，比照印尼）
     "底圖",
@@ -4462,6 +4480,149 @@ const THEME_CATALOG: ThemeDef[] = [
   },
 
   // ───────────────────────────────────────────────────────────────
+  // 🇳🇱 荷蘭（2026-12-01 第 0–13 波，38 層；12 省、342 市鎮）
+  // ───────────────────────────────────────────────────────────────
+  {
+    title: "底圖",
+    country: "NL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "行政邊界", layers: [fromManifest("nlAdminBoundaries")] },
+    ],
+  },
+  {
+    title: "人口社經",
+    country: "NL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "人口分布", layers: [fromManifest("nlPopulation")] },
+    ],
+  },
+  {
+    title: "交通",
+    country: "NL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "公車", layers: [fromManifest("nlTransitStops")] },
+      { title: "機場與港口", layers: [fromManifest("nlPortsAirports")] },
+      { title: "公路", layers: [fromManifest("nlMainRoads")] },
+      { title: "鐵路", layers: [fromManifest("nlRailways")] },
+      { title: "交通事故", layers: [fromManifest("nlTrafficAccidents")] },
+      { title: "橋梁", layers: [fromManifest("nlRoadStructures")] },
+      { title: "自行車", layers: [fromManifest("nlCyclingNetwork")] },
+      { title: "航道", layers: [fromManifest("nlWaterways")] },
+    ],
+  },
+  {
+    title: "醫療",
+    country: "NL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "醫療院所", layers: [fromManifest("nlHospitals")] },
+    ],
+  },
+  {
+    title: "能源",
+    country: "NL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "發電", layers: [fromManifest("nlPowerPlants")] },
+      { title: "電網", layers: [fromManifest("nlPowerGrid")] },
+      { title: "再生能源", layers: [fromManifest("nlWindTurbines")] },
+      { title: "充電站", layers: [fromManifest("nlEvCharging")] },
+      { title: "加油站", layers: [fromManifest("nlFuelStations")] },
+      { title: "油氣", layers: [fromManifest("nlOilGas")] },
+    ],
+  },
+  {
+    title: "水資源",
+    country: "NL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "水利設施", layers: [fromManifest("nlWaterBoards"), fromManifest("nlPrimaryDikes"), fromManifest("nlPumpingStations")] },
+      { title: "水質與污水", layers: [fromManifest("nlWastewaterPlants")] },
+    ],
+  },
+  {
+    title: "災害",
+    country: "NL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "地震", layers: [fromManifest("nlEarthquakes")] },
+    ],
+  },
+  {
+    title: "環境氣候",
+    country: "NL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "土壤地下水", layers: [fromManifest("nlGroundwaterWells")] },
+      { title: "工業污染源", layers: [fromManifest("nlIndustrialFacilities")] },
+    ],
+  },
+  {
+    title: "執法治安",
+    country: "NL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "消防", layers: [fromManifest("nlFireStations")] },
+      { title: "警政", layers: [fromManifest("nlPoliceStations")] },
+      { title: "轄區", layers: [fromManifest("nlSafetyRegions")] },
+    ],
+  },
+  {
+    title: "觀光",
+    country: "NL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "玩・自然", layers: [fromManifest("nlBathingSites")] },
+    ],
+  },
+  {
+    title: "海洋",
+    country: "NL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "漁業", layers: [fromManifest("nlFisheriesMeasures"), fromManifest("nlShellfishPlots")] },
+      { title: "海岸", layers: [fromManifest("nlCoastline")] },
+    ],
+  },
+  {
+    title: "文化",
+    country: "NL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "文化設施", layers: [fromManifest("nlMuseums")] },
+      { title: "文化資產", layers: [fromManifest("nlMonuments")] },
+    ],
+  },
+  {
+    title: "宗教",
+    country: "NL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "點位", layers: [fromManifest("nlCemeteries")] },
+    ],
+  },
+  {
+    title: "基礎建設",
+    country: "NL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "郵政與便民", layers: [fromManifest("nlPostAtm")] },
+    ],
+  },
+  {
+    title: "自然保育",
+    country: "NL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "保護區", layers: [fromManifest("nlNatura2000"), fromManifest("nlNationalParks")] },
+      { title: "濕地", layers: [fromManifest("nlRamsarWetlands")] },
+    ],
+  },
+
+  // ───────────────────────────────────────────────────────────────
   // 🇵🇷 波多黎各（2026-11-25 第 0–1 波：行政邊界、人口、交通、能源；群組比照印尼）
   // ───────────────────────────────────────────────────────────────
   {
@@ -5244,6 +5405,24 @@ const THEME_MACRO_GROUPS: Readonly<Record<ThemeScope, Readonly<Record<string, La
     "交通": "city",
     "能源": "environment",
   },
+  NL: {
+    // 荷蘭主題 title＝台灣主題中文短名，大分類同愛沙尼亞。
+    "底圖": "baseline",
+    "人口社經": "city",
+    "交通": "city",
+    "醫療": "safety",
+    "能源": "environment",
+    "水資源": "environment",
+    "災害": "safety",
+    "環境氣候": "environment",
+    "執法治安": "safety",
+    "觀光": "publicLife",
+    "海洋": "environment",
+    "文化": "publicLife",
+    "宗教": "publicLife",
+    "基礎建設": "publicLife",
+    "自然保育": "environment",
+  },
   EE: {
     // 愛沙尼亞主題 title＝台灣主題中文短名，大分類同泰國對應主題。
     "底圖": "baseline",
@@ -5641,6 +5820,24 @@ const THEME_NAMES: Readonly<Record<ThemeScope, Readonly<Record<string, ThemeName
     "人口社經": { zh: "人口社經", sub: "People" },
     "交通": { zh: "交通", sub: "Transport" },
     "能源": { zh: "能源", sub: "Energy" },
+  },
+  NL: {
+    // 荷蘭主題副標用英文（比照愛沙尼亞）
+    "底圖": { zh: "底圖", sub: "Base Map" },
+    "人口社經": { zh: "人口社經", sub: "People" },
+    "交通": { zh: "交通", sub: "Transport" },
+    "醫療": { zh: "醫療", sub: "Medical" },
+    "能源": { zh: "能源", sub: "Energy" },
+    "水資源": { zh: "水資源", sub: "Water" },
+    "災害": { zh: "災害", sub: "Hazard" },
+    "環境氣候": { zh: "環境氣候", sub: "Environment" },
+    "執法治安": { zh: "執法治安", sub: "Law & Order" },
+    "觀光": { zh: "觀光", sub: "Tourism" },
+    "海洋": { zh: "海洋", sub: "Ocean" },
+    "文化": { zh: "文化", sub: "Culture" },
+    "宗教": { zh: "宗教", sub: "Religion" },
+    "基礎建設": { zh: "基礎建設", sub: "Infrastructure" },
+    "自然保育": { zh: "自然保育", sub: "Conservation" },
   },
   EE: {
     // 愛沙尼亞主題副標用英文（比照泰國、挪威）
