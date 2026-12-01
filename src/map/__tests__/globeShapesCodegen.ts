@@ -36,6 +36,7 @@ export const NATURAL_EARTH_IDS = {
   NO: "578",
   EE: "233",
   NL: "528",
+  CH: "756",
 } as const satisfies Record<CountryCode, string>;
 
 type Arc = [number, number][];
@@ -109,7 +110,8 @@ function orient(ring: [number, number][], counterClockwise: boolean): [number, n
 }
 
 /** 某國的多邊形（外環＋洞），已簡化；整國都簡化掉時回空陣列。 */
-export function countryPolygons(topology: Topology, neId: string): number[][][][] | null {
+export function countryPolygons(topology: Topology, neId: string | undefined): number[][][][] | null {
+  if (!neId) return null; // 沒有 id 的 geometry（例：北賽普勒斯）不可被 undefined 比中
   const geometry = topology.objects.countries?.geometries.find((g) => g.id === neId);
   if (!geometry?.arcs) return null;
   const arcs = decodeArcs(topology);

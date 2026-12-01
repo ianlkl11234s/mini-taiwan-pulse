@@ -22,19 +22,19 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { basename, dirname, join, relative, resolve } from "node:path";
 
 const SRC = resolve(__dirname, "../..");
-const CC = ["kr", "jp", "gb", "ca", "ie", "ph", "vn", "th", "cn", "fr", "id", "us", "no", "ee", "nl"] as const;
+const CC = ["kr", "jp", "gb", "ca", "ie", "ph", "vn", "th", "cn", "fr", "id", "us", "no", "ee", "nl", "ch"] as const;
 type Cc = (typeof CC)[number];
 
 const HOST_COUNTRY: Readonly<Record<string, Cc>> = {
   koreaHosts: "kr", japanHosts: "jp", ukHosts: "gb", canadaHosts: "ca", irelandHosts: "ie",
-  philippinesHosts: "ph", vietnamHosts: "vn", thailandHosts: "th", chinaHosts: "cn", franceHosts: "fr", indonesiaHosts: "id", unitedStatesHosts: "us", norwayHosts: "no", estoniaHosts: "ee", netherlandsHosts: "nl",
+  philippinesHosts: "ph", vietnamHosts: "vn", thailandHosts: "th", chinaHosts: "cn", franceHosts: "fr", indonesiaHosts: "id", unitedStatesHosts: "us", norwayHosts: "no", estoniaHosts: "ee", netherlandsHosts: "nl", switzerlandHosts: "ch",
 };
 
 /** 檔案（相對 src）所屬國家；不是國家模組回 null。 */
 export function countryOf(relPath: string): Cc | null {
   const stem = basename(relPath).split(".")[0]!;
   if (relPath.startsWith("layers/hosts/") && HOST_COUNTRY[stem]) return HOST_COUNTRY[stem]!;
-  const m = /^(?:use)?(kr|jp|gb|ca|ie|ph|vn|th|cn|fr|id|us|no|ee|nl)(?:[A-Z])/i.exec(stem);
+  const m = /^(?:use)?(kr|jp|gb|ca|ie|ph|vn|th|cn|fr|id|us|no|ee|nl|ch)(?:[A-Z])/i.exec(stem);
   if (!m) return null;
   // 前綴必須是小寫（kr…）或 use 後的大寫首字（useKr…），避免把 `cache…`、`phase…` 誤判
   const hasUse = stem.startsWith("use");

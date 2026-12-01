@@ -97,6 +97,7 @@ export const GlobalEventsHost: LayerHostComponent = ({ deps }) => {
     (p.globalEventsTaiwanOnly ?? 0) === 1,
     deps.isDarkTheme,
     (p.globalEventsShowNoise ?? 0) === 1,
+    (p.globalEventsStoriesOnly ?? 0) === 1,
   );
   return null;
 };
