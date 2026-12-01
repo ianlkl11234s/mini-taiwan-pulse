@@ -182,7 +182,7 @@
       "default_release_id": "2024-2025-land_use_class_area_hectare-cabd7ffeb066",
       "dimensions": [
         {
-          "key": "用地類別",
+          "key": "land_use_class",
           "label": "用地類別",
           "default": "農業",
           "options": [
@@ -231,7 +231,7 @@
           "period_start": "2022-01-01",
           "period_end": "2023-12-31",
           "dimensions": {
-            "用地類別": "交通"
+            "land_use_class": "交通"
           }
         },
         {
@@ -239,7 +239,7 @@
           "period_start": "2022-01-01",
           "period_end": "2023-12-31",
           "dimensions": {
-            "用地類別": "公共"
+            "land_use_class": "公共"
           }
         },
         {
@@ -247,7 +247,7 @@
           "period_start": "2022-01-01",
           "period_end": "2023-12-31",
           "dimensions": {
-            "用地類別": "其他"
+            "land_use_class": "其他"
           }
         },
         {
@@ -255,7 +255,7 @@
           "period_start": "2022-01-01",
           "period_end": "2023-12-31",
           "dimensions": {
-            "用地類別": "建築"
+            "land_use_class": "建築"
           }
         },
         {
@@ -263,7 +263,7 @@
           "period_start": "2022-01-01",
           "period_end": "2023-12-31",
           "dimensions": {
-            "用地類別": "森林"
+            "land_use_class": "森林"
           }
         },
         {
@@ -271,7 +271,7 @@
           "period_start": "2022-01-01",
           "period_end": "2023-12-31",
           "dimensions": {
-            "用地類別": "水利"
+            "land_use_class": "水利"
           }
         },
         {
@@ -279,7 +279,7 @@
           "period_start": "2022-01-01",
           "period_end": "2023-12-31",
           "dimensions": {
-            "用地類別": "礦鹽"
+            "land_use_class": "礦鹽"
           }
         },
         {
@@ -287,7 +287,7 @@
           "period_start": "2022-01-01",
           "period_end": "2023-12-31",
           "dimensions": {
-            "用地類別": "農業"
+            "land_use_class": "農業"
           }
         },
         {
@@ -295,7 +295,7 @@
           "period_start": "2022-01-01",
           "period_end": "2023-12-31",
           "dimensions": {
-            "用地類別": "遊憩"
+            "land_use_class": "遊憩"
           }
         },
         {
@@ -303,7 +303,7 @@
           "period_start": "2024-01-01",
           "period_end": "2025-12-31",
           "dimensions": {
-            "用地類別": "交通"
+            "land_use_class": "交通"
           }
         },
         {
@@ -311,7 +311,7 @@
           "period_start": "2024-01-01",
           "period_end": "2025-12-31",
           "dimensions": {
-            "用地類別": "公共"
+            "land_use_class": "公共"
           }
         },
         {
@@ -319,7 +319,7 @@
           "period_start": "2024-01-01",
           "period_end": "2025-12-31",
           "dimensions": {
-            "用地類別": "其他"
+            "land_use_class": "其他"
           }
         },
         {
@@ -327,7 +327,7 @@
           "period_start": "2024-01-01",
           "period_end": "2025-12-31",
           "dimensions": {
-            "用地類別": "建築"
+            "land_use_class": "建築"
           }
         },
         {
@@ -335,7 +335,7 @@
           "period_start": "2024-01-01",
           "period_end": "2025-12-31",
           "dimensions": {
-            "用地類別": "森林"
+            "land_use_class": "森林"
           }
         },
         {
@@ -343,7 +343,7 @@
           "period_start": "2024-01-01",
           "period_end": "2025-12-31",
           "dimensions": {
-            "用地類別": "水利"
+            "land_use_class": "水利"
           }
         },
         {
@@ -351,7 +351,7 @@
           "period_start": "2024-01-01",
           "period_end": "2025-12-31",
           "dimensions": {
-            "用地類別": "礦鹽"
+            "land_use_class": "礦鹽"
           }
         },
         {
@@ -359,7 +359,7 @@
           "period_start": "2024-01-01",
           "period_end": "2025-12-31",
           "dimensions": {
-            "用地類別": "農業"
+            "land_use_class": "農業"
           }
         },
         {
@@ -367,7 +367,7 @@
           "period_start": "2024-01-01",
           "period_end": "2025-12-31",
           "dimensions": {
-            "用地類別": "遊憩"
+            "land_use_class": "遊憩"
           }
         }
       ],
@@ -499,7 +499,22 @@
       "default_release_id": "2026-06-nhi_disabled_insured_count-436d0bde3ae6",
       "dimensions": [
         {
-          "key": "保險類別",
+          "key": "age_group",
+          "label": "年齡組",
+          "default": "全部年齡",
+          "options": [
+            {
+              "value": "全部年齡",
+              "label": "全部年齡"
+            },
+            {
+              "value": "65 歲以上",
+              "label": "65 歲以上"
+            }
+          ]
+        },
+        {
+          "key": "insurance_category",
           "label": "保險類別",
           "default": "第五、六類合計",
           "options": [
@@ -516,21 +531,6 @@
               "label": "第六類（地區人口）"
             }
           ]
-        },
-        {
-          "key": "年齡組",
-          "label": "年齡組",
-          "default": "全部年齡",
-          "options": [
-            {
-              "value": "全部年齡",
-              "label": "全部年齡"
-            },
-            {
-              "value": "65 歲以上",
-              "label": "65 歲以上"
-            }
-          ]
         }
       ],
       "release_options": [
@@ -539,8 +539,8 @@
           "period_start": "2015-12-31",
           "period_end": "2015-12-31",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -548,8 +548,8 @@
           "period_start": "2015-12-31",
           "period_end": "2015-12-31",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "全部年齡"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -557,8 +557,8 @@
           "period_start": "2015-12-31",
           "period_end": "2015-12-31",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -566,8 +566,8 @@
           "period_start": "2015-12-31",
           "period_end": "2015-12-31",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -575,8 +575,8 @@
           "period_start": "2015-12-31",
           "period_end": "2015-12-31",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "65 歲以上"
+            "age_group": "全部年齡",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -584,8 +584,8 @@
           "period_start": "2015-12-31",
           "period_end": "2015-12-31",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -593,8 +593,8 @@
           "period_start": "2016-06-30",
           "period_end": "2016-06-30",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -602,8 +602,8 @@
           "period_start": "2016-06-30",
           "period_end": "2016-06-30",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "全部年齡"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -611,8 +611,8 @@
           "period_start": "2016-06-30",
           "period_end": "2016-06-30",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -620,8 +620,8 @@
           "period_start": "2016-06-30",
           "period_end": "2016-06-30",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -629,8 +629,8 @@
           "period_start": "2016-06-30",
           "period_end": "2016-06-30",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "65 歲以上"
+            "age_group": "全部年齡",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -638,8 +638,8 @@
           "period_start": "2016-06-30",
           "period_end": "2016-06-30",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -647,8 +647,8 @@
           "period_start": "2016-12-31",
           "period_end": "2016-12-31",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -656,8 +656,8 @@
           "period_start": "2016-12-31",
           "period_end": "2016-12-31",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "全部年齡"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -665,8 +665,8 @@
           "period_start": "2016-12-31",
           "period_end": "2016-12-31",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -674,8 +674,8 @@
           "period_start": "2016-12-31",
           "period_end": "2016-12-31",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -683,8 +683,8 @@
           "period_start": "2016-12-31",
           "period_end": "2016-12-31",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "65 歲以上"
+            "age_group": "全部年齡",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -692,8 +692,8 @@
           "period_start": "2016-12-31",
           "period_end": "2016-12-31",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -701,8 +701,8 @@
           "period_start": "2017-06-30",
           "period_end": "2017-06-30",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -710,8 +710,8 @@
           "period_start": "2017-06-30",
           "period_end": "2017-06-30",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "全部年齡"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -719,8 +719,8 @@
           "period_start": "2017-06-30",
           "period_end": "2017-06-30",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -728,8 +728,8 @@
           "period_start": "2017-06-30",
           "period_end": "2017-06-30",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -737,8 +737,8 @@
           "period_start": "2017-06-30",
           "period_end": "2017-06-30",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "65 歲以上"
+            "age_group": "全部年齡",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -746,8 +746,8 @@
           "period_start": "2017-06-30",
           "period_end": "2017-06-30",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -755,8 +755,8 @@
           "period_start": "2017-12-31",
           "period_end": "2017-12-31",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -764,8 +764,8 @@
           "period_start": "2017-12-31",
           "period_end": "2017-12-31",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "全部年齡"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -773,8 +773,8 @@
           "period_start": "2017-12-31",
           "period_end": "2017-12-31",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -782,8 +782,8 @@
           "period_start": "2017-12-31",
           "period_end": "2017-12-31",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -791,8 +791,8 @@
           "period_start": "2017-12-31",
           "period_end": "2017-12-31",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "65 歲以上"
+            "age_group": "全部年齡",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -800,8 +800,8 @@
           "period_start": "2017-12-31",
           "period_end": "2017-12-31",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -809,8 +809,8 @@
           "period_start": "2018-06-30",
           "period_end": "2018-06-30",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -818,8 +818,8 @@
           "period_start": "2018-06-30",
           "period_end": "2018-06-30",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "全部年齡"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -827,8 +827,8 @@
           "period_start": "2018-06-30",
           "period_end": "2018-06-30",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -836,8 +836,8 @@
           "period_start": "2018-06-30",
           "period_end": "2018-06-30",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -845,8 +845,8 @@
           "period_start": "2018-06-30",
           "period_end": "2018-06-30",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "65 歲以上"
+            "age_group": "全部年齡",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -854,8 +854,8 @@
           "period_start": "2018-06-30",
           "period_end": "2018-06-30",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -863,8 +863,8 @@
           "period_start": "2018-12-31",
           "period_end": "2018-12-31",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -872,8 +872,8 @@
           "period_start": "2018-12-31",
           "period_end": "2018-12-31",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "全部年齡"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -881,8 +881,8 @@
           "period_start": "2018-12-31",
           "period_end": "2018-12-31",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -890,8 +890,8 @@
           "period_start": "2018-12-31",
           "period_end": "2018-12-31",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -899,8 +899,8 @@
           "period_start": "2018-12-31",
           "period_end": "2018-12-31",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "65 歲以上"
+            "age_group": "全部年齡",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -908,8 +908,8 @@
           "period_start": "2018-12-31",
           "period_end": "2018-12-31",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -917,8 +917,8 @@
           "period_start": "2019-06-30",
           "period_end": "2019-06-30",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -926,8 +926,8 @@
           "period_start": "2019-06-30",
           "period_end": "2019-06-30",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "全部年齡"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -935,8 +935,8 @@
           "period_start": "2019-06-30",
           "period_end": "2019-06-30",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -944,8 +944,8 @@
           "period_start": "2019-06-30",
           "period_end": "2019-06-30",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -953,8 +953,8 @@
           "period_start": "2019-06-30",
           "period_end": "2019-06-30",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "65 歲以上"
+            "age_group": "全部年齡",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -962,8 +962,8 @@
           "period_start": "2019-06-30",
           "period_end": "2019-06-30",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -971,8 +971,8 @@
           "period_start": "2019-12-31",
           "period_end": "2019-12-31",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -980,8 +980,8 @@
           "period_start": "2019-12-31",
           "period_end": "2019-12-31",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "全部年齡"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -989,8 +989,8 @@
           "period_start": "2019-12-31",
           "period_end": "2019-12-31",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -998,8 +998,8 @@
           "period_start": "2019-12-31",
           "period_end": "2019-12-31",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -1007,8 +1007,8 @@
           "period_start": "2019-12-31",
           "period_end": "2019-12-31",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "65 歲以上"
+            "age_group": "全部年齡",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -1016,8 +1016,8 @@
           "period_start": "2019-12-31",
           "period_end": "2019-12-31",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -1025,8 +1025,8 @@
           "period_start": "2020-06-30",
           "period_end": "2020-06-30",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -1034,8 +1034,8 @@
           "period_start": "2020-06-30",
           "period_end": "2020-06-30",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "全部年齡"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -1043,8 +1043,8 @@
           "period_start": "2020-06-30",
           "period_end": "2020-06-30",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -1052,8 +1052,8 @@
           "period_start": "2020-06-30",
           "period_end": "2020-06-30",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -1061,8 +1061,8 @@
           "period_start": "2020-06-30",
           "period_end": "2020-06-30",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "65 歲以上"
+            "age_group": "全部年齡",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -1070,8 +1070,8 @@
           "period_start": "2020-06-30",
           "period_end": "2020-06-30",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -1079,8 +1079,8 @@
           "period_start": "2020-12-31",
           "period_end": "2020-12-31",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -1088,8 +1088,8 @@
           "period_start": "2020-12-31",
           "period_end": "2020-12-31",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "全部年齡"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -1097,8 +1097,8 @@
           "period_start": "2020-12-31",
           "period_end": "2020-12-31",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -1106,8 +1106,8 @@
           "period_start": "2020-12-31",
           "period_end": "2020-12-31",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -1115,8 +1115,8 @@
           "period_start": "2020-12-31",
           "period_end": "2020-12-31",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "65 歲以上"
+            "age_group": "全部年齡",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -1124,8 +1124,8 @@
           "period_start": "2020-12-31",
           "period_end": "2020-12-31",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -1133,8 +1133,8 @@
           "period_start": "2021-06-30",
           "period_end": "2021-06-30",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -1142,8 +1142,8 @@
           "period_start": "2021-06-30",
           "period_end": "2021-06-30",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "全部年齡"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -1151,8 +1151,8 @@
           "period_start": "2021-06-30",
           "period_end": "2021-06-30",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -1160,8 +1160,8 @@
           "period_start": "2021-06-30",
           "period_end": "2021-06-30",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -1169,8 +1169,8 @@
           "period_start": "2021-06-30",
           "period_end": "2021-06-30",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "65 歲以上"
+            "age_group": "全部年齡",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -1178,8 +1178,8 @@
           "period_start": "2021-06-30",
           "period_end": "2021-06-30",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -1187,8 +1187,8 @@
           "period_start": "2021-12-31",
           "period_end": "2021-12-31",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -1196,8 +1196,8 @@
           "period_start": "2021-12-31",
           "period_end": "2021-12-31",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "全部年齡"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -1205,8 +1205,8 @@
           "period_start": "2021-12-31",
           "period_end": "2021-12-31",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -1214,8 +1214,8 @@
           "period_start": "2021-12-31",
           "period_end": "2021-12-31",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -1223,8 +1223,8 @@
           "period_start": "2021-12-31",
           "period_end": "2021-12-31",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "65 歲以上"
+            "age_group": "全部年齡",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -1232,8 +1232,8 @@
           "period_start": "2021-12-31",
           "period_end": "2021-12-31",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -1241,8 +1241,8 @@
           "period_start": "2022-06-30",
           "period_end": "2022-06-30",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -1250,8 +1250,8 @@
           "period_start": "2022-06-30",
           "period_end": "2022-06-30",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "全部年齡"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -1259,8 +1259,8 @@
           "period_start": "2022-06-30",
           "period_end": "2022-06-30",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -1268,8 +1268,8 @@
           "period_start": "2022-06-30",
           "period_end": "2022-06-30",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -1277,8 +1277,8 @@
           "period_start": "2022-06-30",
           "period_end": "2022-06-30",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "65 歲以上"
+            "age_group": "全部年齡",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -1286,8 +1286,8 @@
           "period_start": "2022-06-30",
           "period_end": "2022-06-30",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -1295,8 +1295,8 @@
           "period_start": "2022-12-31",
           "period_end": "2022-12-31",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -1304,8 +1304,8 @@
           "period_start": "2022-12-31",
           "period_end": "2022-12-31",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "全部年齡"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -1313,8 +1313,8 @@
           "period_start": "2022-12-31",
           "period_end": "2022-12-31",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -1322,8 +1322,8 @@
           "period_start": "2022-12-31",
           "period_end": "2022-12-31",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -1331,8 +1331,8 @@
           "period_start": "2022-12-31",
           "period_end": "2022-12-31",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "65 歲以上"
+            "age_group": "全部年齡",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -1340,8 +1340,8 @@
           "period_start": "2022-12-31",
           "period_end": "2022-12-31",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -1349,8 +1349,8 @@
           "period_start": "2023-06-30",
           "period_end": "2023-06-30",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -1358,8 +1358,8 @@
           "period_start": "2023-06-30",
           "period_end": "2023-06-30",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "全部年齡"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -1367,8 +1367,8 @@
           "period_start": "2023-06-30",
           "period_end": "2023-06-30",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -1376,8 +1376,8 @@
           "period_start": "2023-06-30",
           "period_end": "2023-06-30",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -1385,8 +1385,8 @@
           "period_start": "2023-06-30",
           "period_end": "2023-06-30",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "65 歲以上"
+            "age_group": "全部年齡",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -1394,8 +1394,8 @@
           "period_start": "2023-06-30",
           "period_end": "2023-06-30",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -1403,8 +1403,8 @@
           "period_start": "2023-12-31",
           "period_end": "2023-12-31",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -1412,8 +1412,8 @@
           "period_start": "2023-12-31",
           "period_end": "2023-12-31",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "全部年齡"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -1421,8 +1421,8 @@
           "period_start": "2023-12-31",
           "period_end": "2023-12-31",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -1430,8 +1430,8 @@
           "period_start": "2023-12-31",
           "period_end": "2023-12-31",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -1439,8 +1439,8 @@
           "period_start": "2023-12-31",
           "period_end": "2023-12-31",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "65 歲以上"
+            "age_group": "全部年齡",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -1448,8 +1448,8 @@
           "period_start": "2023-12-31",
           "period_end": "2023-12-31",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -1457,8 +1457,8 @@
           "period_start": "2024-06-30",
           "period_end": "2024-06-30",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -1466,8 +1466,8 @@
           "period_start": "2024-06-30",
           "period_end": "2024-06-30",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "全部年齡"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -1475,8 +1475,8 @@
           "period_start": "2024-06-30",
           "period_end": "2024-06-30",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -1484,8 +1484,8 @@
           "period_start": "2024-06-30",
           "period_end": "2024-06-30",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -1493,8 +1493,8 @@
           "period_start": "2024-06-30",
           "period_end": "2024-06-30",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "65 歲以上"
+            "age_group": "全部年齡",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -1502,8 +1502,8 @@
           "period_start": "2024-06-30",
           "period_end": "2024-06-30",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -1511,8 +1511,8 @@
           "period_start": "2024-12-31",
           "period_end": "2024-12-31",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -1520,8 +1520,8 @@
           "period_start": "2024-12-31",
           "period_end": "2024-12-31",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "全部年齡"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -1529,8 +1529,8 @@
           "period_start": "2024-12-31",
           "period_end": "2024-12-31",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -1538,8 +1538,8 @@
           "period_start": "2024-12-31",
           "period_end": "2024-12-31",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -1547,8 +1547,8 @@
           "period_start": "2024-12-31",
           "period_end": "2024-12-31",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "65 歲以上"
+            "age_group": "全部年齡",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -1556,8 +1556,8 @@
           "period_start": "2024-12-31",
           "period_end": "2024-12-31",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -1565,8 +1565,8 @@
           "period_start": "2025-06-30",
           "period_end": "2025-06-30",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -1574,8 +1574,8 @@
           "period_start": "2025-06-30",
           "period_end": "2025-06-30",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "全部年齡"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -1583,8 +1583,8 @@
           "period_start": "2025-06-30",
           "period_end": "2025-06-30",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -1592,8 +1592,8 @@
           "period_start": "2025-06-30",
           "period_end": "2025-06-30",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -1601,8 +1601,8 @@
           "period_start": "2025-06-30",
           "period_end": "2025-06-30",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "65 歲以上"
+            "age_group": "全部年齡",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -1610,8 +1610,8 @@
           "period_start": "2025-06-30",
           "period_end": "2025-06-30",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -1619,8 +1619,8 @@
           "period_start": "2025-12-31",
           "period_end": "2025-12-31",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -1628,8 +1628,8 @@
           "period_start": "2025-12-31",
           "period_end": "2025-12-31",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "全部年齡"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -1637,8 +1637,8 @@
           "period_start": "2025-12-31",
           "period_end": "2025-12-31",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -1646,8 +1646,8 @@
           "period_start": "2025-12-31",
           "period_end": "2025-12-31",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -1655,8 +1655,8 @@
           "period_start": "2025-12-31",
           "period_end": "2025-12-31",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "65 歲以上"
+            "age_group": "全部年齡",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -1664,8 +1664,8 @@
           "period_start": "2025-12-31",
           "period_end": "2025-12-31",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -1673,8 +1673,8 @@
           "period_start": "2026-06-30",
           "period_end": "2026-06-30",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -1682,8 +1682,8 @@
           "period_start": "2026-06-30",
           "period_end": "2026-06-30",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "全部年齡"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -1691,8 +1691,8 @@
           "period_start": "2026-06-30",
           "period_end": "2026-06-30",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -1700,8 +1700,8 @@
           "period_start": "2026-06-30",
           "period_end": "2026-06-30",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -1709,8 +1709,8 @@
           "period_start": "2026-06-30",
           "period_end": "2026-06-30",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "65 歲以上"
+            "age_group": "全部年齡",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -1718,8 +1718,8 @@
           "period_start": "2026-06-30",
           "period_end": "2026-06-30",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第六類（地區人口）"
           }
         }
       ],
@@ -1743,7 +1743,7 @@
           "113-06 期第六類有 14 筆人數欄資料損毀，受影響鄉鎮該期受影響的年齡組標無資料。"
         ],
         "by_dimension": {
-          "第五、六類合計|65 歲以上": {
+          "65 歲以上|第五、六類合計": {
             "breaks": [
               89,
               150,
@@ -1752,7 +1752,7 @@
             ],
             "direction": "ascending"
           },
-          "第五類（低收入戶）|65 歲以上": {
+          "65 歲以上|第五類（低收入戶）": {
             "breaks": [
               1,
               23,
@@ -1761,16 +1761,7 @@
             ],
             "direction": "ascending"
           },
-          "第五類（低收入戶）|全部年齡": {
-            "breaks": [
-              71,
-              120,
-              190,
-              330
-            ],
-            "direction": "ascending"
-          },
-          "第六類（地區人口）|65 歲以上": {
+          "65 歲以上|第六類（地區人口）": {
             "breaks": [
               66,
               120,
@@ -1779,7 +1770,16 @@
             ],
             "direction": "ascending"
           },
-          "第六類（地區人口）|全部年齡": {
+          "全部年齡|第五類（低收入戶）": {
+            "breaks": [
+              71,
+              120,
+              190,
+              330
+            ],
+            "direction": "ascending"
+          },
+          "全部年齡|第六類（地區人口）": {
             "breaks": [
               150,
               290,
@@ -1828,7 +1828,22 @@
       "default_release_id": "2025-12-nhi_disabled_insured_per_1000-90e183704286",
       "dimensions": [
         {
-          "key": "保險類別",
+          "key": "age_group",
+          "label": "年齡組",
+          "default": "全部年齡",
+          "options": [
+            {
+              "value": "全部年齡",
+              "label": "全部年齡"
+            },
+            {
+              "value": "65 歲以上",
+              "label": "65 歲以上"
+            }
+          ]
+        },
+        {
+          "key": "insurance_category",
           "label": "保險類別",
           "default": "第五、六類合計",
           "options": [
@@ -1845,21 +1860,6 @@
               "label": "第六類（地區人口）"
             }
           ]
-        },
-        {
-          "key": "年齡組",
-          "label": "年齡組",
-          "default": "全部年齡",
-          "options": [
-            {
-              "value": "全部年齡",
-              "label": "全部年齡"
-            },
-            {
-              "value": "65 歲以上",
-              "label": "65 歲以上"
-            }
-          ]
         }
       ],
       "release_options": [
@@ -1868,8 +1868,8 @@
           "period_start": "2018-12-31",
           "period_end": "2018-12-31",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -1877,8 +1877,8 @@
           "period_start": "2018-12-31",
           "period_end": "2018-12-31",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "全部年齡"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -1886,8 +1886,8 @@
           "period_start": "2018-12-31",
           "period_end": "2018-12-31",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -1895,8 +1895,8 @@
           "period_start": "2018-12-31",
           "period_end": "2018-12-31",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -1904,8 +1904,8 @@
           "period_start": "2018-12-31",
           "period_end": "2018-12-31",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "65 歲以上"
+            "age_group": "全部年齡",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -1913,8 +1913,8 @@
           "period_start": "2018-12-31",
           "period_end": "2018-12-31",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -1922,8 +1922,8 @@
           "period_start": "2019-12-31",
           "period_end": "2019-12-31",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -1931,8 +1931,8 @@
           "period_start": "2019-12-31",
           "period_end": "2019-12-31",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "全部年齡"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -1940,8 +1940,8 @@
           "period_start": "2019-12-31",
           "period_end": "2019-12-31",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -1949,8 +1949,8 @@
           "period_start": "2019-12-31",
           "period_end": "2019-12-31",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -1958,8 +1958,8 @@
           "period_start": "2019-12-31",
           "period_end": "2019-12-31",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "65 歲以上"
+            "age_group": "全部年齡",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -1967,8 +1967,8 @@
           "period_start": "2019-12-31",
           "period_end": "2019-12-31",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -1976,8 +1976,8 @@
           "period_start": "2020-12-31",
           "period_end": "2020-12-31",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -1985,8 +1985,8 @@
           "period_start": "2020-12-31",
           "period_end": "2020-12-31",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "全部年齡"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -1994,8 +1994,8 @@
           "period_start": "2020-12-31",
           "period_end": "2020-12-31",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -2003,8 +2003,8 @@
           "period_start": "2020-12-31",
           "period_end": "2020-12-31",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -2012,8 +2012,8 @@
           "period_start": "2020-12-31",
           "period_end": "2020-12-31",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "65 歲以上"
+            "age_group": "全部年齡",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -2021,8 +2021,8 @@
           "period_start": "2020-12-31",
           "period_end": "2020-12-31",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -2030,8 +2030,8 @@
           "period_start": "2021-12-31",
           "period_end": "2021-12-31",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -2039,8 +2039,8 @@
           "period_start": "2021-12-31",
           "period_end": "2021-12-31",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "全部年齡"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -2048,8 +2048,8 @@
           "period_start": "2021-12-31",
           "period_end": "2021-12-31",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -2057,8 +2057,8 @@
           "period_start": "2021-12-31",
           "period_end": "2021-12-31",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -2066,8 +2066,8 @@
           "period_start": "2021-12-31",
           "period_end": "2021-12-31",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "65 歲以上"
+            "age_group": "全部年齡",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -2075,8 +2075,8 @@
           "period_start": "2021-12-31",
           "period_end": "2021-12-31",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -2084,8 +2084,8 @@
           "period_start": "2022-12-31",
           "period_end": "2022-12-31",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -2093,8 +2093,8 @@
           "period_start": "2022-12-31",
           "period_end": "2022-12-31",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "全部年齡"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -2102,8 +2102,8 @@
           "period_start": "2022-12-31",
           "period_end": "2022-12-31",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -2111,8 +2111,8 @@
           "period_start": "2022-12-31",
           "period_end": "2022-12-31",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -2120,8 +2120,8 @@
           "period_start": "2022-12-31",
           "period_end": "2022-12-31",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "65 歲以上"
+            "age_group": "全部年齡",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -2129,8 +2129,8 @@
           "period_start": "2022-12-31",
           "period_end": "2022-12-31",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -2138,8 +2138,8 @@
           "period_start": "2023-12-31",
           "period_end": "2023-12-31",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -2147,8 +2147,8 @@
           "period_start": "2023-12-31",
           "period_end": "2023-12-31",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "全部年齡"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -2156,8 +2156,8 @@
           "period_start": "2023-12-31",
           "period_end": "2023-12-31",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -2165,8 +2165,8 @@
           "period_start": "2023-12-31",
           "period_end": "2023-12-31",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -2174,8 +2174,8 @@
           "period_start": "2023-12-31",
           "period_end": "2023-12-31",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "65 歲以上"
+            "age_group": "全部年齡",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -2183,8 +2183,8 @@
           "period_start": "2023-12-31",
           "period_end": "2023-12-31",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -2192,8 +2192,8 @@
           "period_start": "2024-12-31",
           "period_end": "2024-12-31",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -2201,8 +2201,8 @@
           "period_start": "2024-12-31",
           "period_end": "2024-12-31",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "全部年齡"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -2210,8 +2210,8 @@
           "period_start": "2024-12-31",
           "period_end": "2024-12-31",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -2219,8 +2219,8 @@
           "period_start": "2024-12-31",
           "period_end": "2024-12-31",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -2228,8 +2228,8 @@
           "period_start": "2024-12-31",
           "period_end": "2024-12-31",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "65 歲以上"
+            "age_group": "全部年齡",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -2237,8 +2237,8 @@
           "period_start": "2024-12-31",
           "period_end": "2024-12-31",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -2246,8 +2246,8 @@
           "period_start": "2025-12-31",
           "period_end": "2025-12-31",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -2255,8 +2255,8 @@
           "period_start": "2025-12-31",
           "period_end": "2025-12-31",
           "dimensions": {
-            "保險類別": "第五、六類合計",
-            "年齡組": "全部年齡"
+            "age_group": "65 歲以上",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -2264,8 +2264,8 @@
           "period_start": "2025-12-31",
           "period_end": "2025-12-31",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "65 歲以上"
+            "age_group": "65 歲以上",
+            "insurance_category": "第六類（地區人口）"
           }
         },
         {
@@ -2273,8 +2273,8 @@
           "period_start": "2025-12-31",
           "period_end": "2025-12-31",
           "dimensions": {
-            "保險類別": "第五類（低收入戶）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第五、六類合計"
           }
         },
         {
@@ -2282,8 +2282,8 @@
           "period_start": "2025-12-31",
           "period_end": "2025-12-31",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "65 歲以上"
+            "age_group": "全部年齡",
+            "insurance_category": "第五類（低收入戶）"
           }
         },
         {
@@ -2291,8 +2291,8 @@
           "period_start": "2025-12-31",
           "period_end": "2025-12-31",
           "dimensions": {
-            "保險類別": "第六類（地區人口）",
-            "年齡組": "全部年齡"
+            "age_group": "全部年齡",
+            "insurance_category": "第六類（地區人口）"
           }
         }
       ],
@@ -2317,7 +2317,7 @@
           "113-06 期第六類有 14 筆人數欄資料損毀，受影響鄉鎮該期受影響的年齡組標無資料。"
         ],
         "by_dimension": {
-          "第五、六類合計|65 歲以上": {
+          "65 歲以上|第五、六類合計": {
             "breaks": [
               5.7,
               7,
@@ -2326,7 +2326,7 @@
             ],
             "direction": "ascending"
           },
-          "第五類（低收入戶）|65 歲以上": {
+          "65 歲以上|第五類（低收入戶）": {
             "breaks": [
               0.76,
               1.1,
@@ -2335,16 +2335,7 @@
             ],
             "direction": "ascending"
           },
-          "第五類（低收入戶）|全部年齡": {
-            "breaks": [
-              2.9,
-              4.2,
-              5.5,
-              8.5
-            ],
-            "direction": "ascending"
-          },
-          "第六類（地區人口）|65 歲以上": {
+          "65 歲以上|第六類（地區人口）": {
             "breaks": [
               4.4,
               5.8,
@@ -2353,7 +2344,16 @@
             ],
             "direction": "ascending"
           },
-          "第六類（地區人口）|全部年齡": {
+          "全部年齡|第五類（低收入戶）": {
+            "breaks": [
+              2.9,
+              4.2,
+              5.5,
+              8.5
+            ],
+            "direction": "ascending"
+          },
+          "全部年齡|第六類（地區人口）": {
             "breaks": [
               11,
               13,
@@ -2402,7 +2402,7 @@
       "default_release_id": "2026-10-mobile_base_station_licences-f594a032d24b",
       "dimensions": [
         {
-          "key": "類別",
+          "key": "generation",
           "label": "類別",
           "default": "4G",
           "options": [
@@ -2423,7 +2423,7 @@
           "period_start": "2019-12-31",
           "period_end": "2019-12-31",
           "dimensions": {
-            "類別": "4G"
+            "generation": "4G"
           }
         },
         {
@@ -2431,7 +2431,7 @@
           "period_start": "2020-12-31",
           "period_end": "2020-12-31",
           "dimensions": {
-            "類別": "5G"
+            "generation": "5G"
           }
         },
         {
@@ -2439,7 +2439,7 @@
           "period_start": "2021-12-31",
           "period_end": "2021-12-31",
           "dimensions": {
-            "類別": "4G"
+            "generation": "4G"
           }
         },
         {
@@ -2447,7 +2447,7 @@
           "period_start": "2021-12-31",
           "period_end": "2021-12-31",
           "dimensions": {
-            "類別": "5G"
+            "generation": "5G"
           }
         },
         {
@@ -2455,7 +2455,7 @@
           "period_start": "2022-12-31",
           "period_end": "2022-12-31",
           "dimensions": {
-            "類別": "4G"
+            "generation": "4G"
           }
         },
         {
@@ -2463,7 +2463,7 @@
           "period_start": "2022-12-31",
           "period_end": "2022-12-31",
           "dimensions": {
-            "類別": "5G"
+            "generation": "5G"
           }
         },
         {
@@ -2471,7 +2471,7 @@
           "period_start": "2023-12-31",
           "period_end": "2023-12-31",
           "dimensions": {
-            "類別": "4G"
+            "generation": "4G"
           }
         },
         {
@@ -2479,7 +2479,7 @@
           "period_start": "2023-12-31",
           "period_end": "2023-12-31",
           "dimensions": {
-            "類別": "5G"
+            "generation": "5G"
           }
         },
         {
@@ -2487,7 +2487,7 @@
           "period_start": "2024-12-31",
           "period_end": "2024-12-31",
           "dimensions": {
-            "類別": "4G"
+            "generation": "4G"
           }
         },
         {
@@ -2495,7 +2495,7 @@
           "period_start": "2024-12-31",
           "period_end": "2024-12-31",
           "dimensions": {
-            "類別": "5G"
+            "generation": "5G"
           }
         },
         {
@@ -2503,7 +2503,7 @@
           "period_start": "2025-12-31",
           "period_end": "2025-12-31",
           "dimensions": {
-            "類別": "4G"
+            "generation": "4G"
           }
         },
         {
@@ -2511,7 +2511,7 @@
           "period_start": "2025-12-31",
           "period_end": "2025-12-31",
           "dimensions": {
-            "類別": "5G"
+            "generation": "5G"
           }
         },
         {
@@ -2519,7 +2519,7 @@
           "period_start": "2026-10-31",
           "period_end": "2026-10-31",
           "dimensions": {
-            "類別": "4G"
+            "generation": "4G"
           }
         },
         {
@@ -2527,7 +2527,7 @@
           "period_start": "2026-10-31",
           "period_end": "2026-10-31",
           "dimensions": {
-            "類別": "5G"
+            "generation": "5G"
           }
         }
       ],

@@ -612,18 +612,18 @@ def gf_lu(key, group, group_label, option, digits, notes, **extra):
 def gf_nhi(key, option, digits, notes, **extra):
     return gf(key, "nhiDisabled", "健保第五、六類身心障礙者", option, "身心障礙（健保第五、六類）", digits, [GF_NHI_SRC, GF_NHI_SCOPE, GF_NHI_ZERO, GF_NHI_AGE, *notes, GF_NHI_BAD],
               "poi", GF_NHI_DATA, GF_TAB_HEALTH, "health", status=GF_NHI_MISSING, zero_note="0＝來源該期沒列（全期出現過的鄉鎮），不是無資料。",
-              defaults={"保險類別": "第五、六類合計", "年齡組": "全部年齡"}, location_semantics="被保險人身心障礙者所屬鄉鎮市區（健保署統計；來源未說明依戶籍或投保地）",
+              defaults={"insurance_category": "第五、六類合計", "age_group": "全部年齡"}, dim_labels={"insurance_category": "保險類別", "age_group": "年齡組"}, location_semantics="被保險人身心障礙者所屬鄉鎮市區（健保署統計；來源未說明依戶籍或投保地）",
               source_title="全民健康保險第五類（低收入戶）／第六類（地區人口）身心障礙者人數統計資料（data.gov.tw 26770、26771）", **extra)
 
 
 TW_GAPFILL_LAYERS = [
     gf_lu("statsParkGreenspaceAreaTownship", "parkGreenspace", "公園綠地廣場", "面積", 1, [], defaults={}),
     gf_lu("statsParkGreenspacePerResidentTownship", "parkGreenspace", "公園綠地廣場", "每人面積", 1, [GF_LU_RATIO], defaults={}),
-    gf_lu("statsLandUseClassAreaTownship", "landUseClass", "國土利用一級用地", "面積", 0, [GF_LU_CLASS], defaults={"用地類別": "農業"}, dim_values=GF_LU_CLASSES, dim_labels={"用地類別": "用地類別"}),
+    gf_lu("statsLandUseClassAreaTownship", "landUseClass", "國土利用一級用地", "面積", 0, [GF_LU_CLASS], defaults={"land_use_class": "農業"}, dim_values=GF_LU_CLASSES, dim_labels={"land_use_class": "用地類別"}),
     gf_nhi("statsNhiDisabledInsuredTownship", "人數", 0, []),
     gf_nhi("statsNhiDisabledInsuredPer1000Township", "每千人", 1, [GF_NHI_RATE]),
     gf("statsMobileBaseStationLicencesTownship", "mobileBaseStation", "行動通信基地臺執照數", "執照數", "行動通信基地臺", 0, [GF_NCC_SRC, GF_NCC_SCOPE, GF_NCC_BREAK, GF_NCC_5G],
-       "infrastructure", GF_NCC_DATA, GF_TAB_ENV, "utilities", status=GF_NCC_MISSING, defaults={"類別": "4G"}, dim_labels={"類別": "類別"},
+       "infrastructure", GF_NCC_DATA, GF_TAB_ENV, "utilities", status=GF_NCC_MISSING, defaults={"generation": "4G"}, dim_labels={"generation": "類別"},
        location_semantics="基地臺執照所載鄉鎮市區", source_title="行動通信業務基地臺統計數（區分鄉鎮，data.gov.tw 41256）"),
 ]
 

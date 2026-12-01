@@ -84,9 +84,9 @@ describe("領土格缺口補資料統計：recipe 契約", () => {
     expect(ends).toEqual(["2019-12-31", "2020-12-31", "2021-12-31", "2022-12-31", "2023-12-31", "2024-12-31", "2025-12-31", "2026-10-31"]);
     expect(r.release_options.every((o) => o.period_start === o.period_end)).toBe(true);
     // 109-12 的 4G 來源同鄉鎮有兩列，只收 5G
-    const dec2020 = r.release_options.filter((o) => o.period_end === "2020-12-31").map((o) => o.dimensions["類別"]);
+    const dec2020 = r.release_options.filter((o) => o.period_end === "2020-12-31").map((o) => o.dimensions["generation"]);
     expect(dec2020).toEqual(["5G"]);
-    expect(r.dimensions.map((d) => d.key)).toEqual(["類別"]);
+    expect(r.dimensions.map((d) => d.key)).toEqual(["generation"]);
     expect(r.status_labels.missing).toContain("不是 0");
   });
 
@@ -95,8 +95,8 @@ describe("領土格缺口補資料統計：recipe 契約", () => {
     const rate = byKey.get("statsNhiDisabledInsuredPer1000Township")!;
     expect(new Set(count.release_options.map((o) => o.period_end)).size).toBe(22);
     expect(count.release_options).toHaveLength(22 * 6);
-    expect(count.dimensions.map((d) => d.key).sort()).toEqual(["保險類別", "年齡組"]);
-    expect(count.dimensions.find((d) => d.key === "年齡組")!.options.map((o) => o.value)).toEqual(["全部年齡", "65 歲以上"]);
+    expect(count.dimensions.map((d) => d.key).sort()).toEqual(["age_group", "insurance_category"]);
+    expect(count.dimensions.find((d) => d.key === "age_group")!.options.map((o) => o.value)).toEqual(["全部年齡", "65 歲以上"]);
     const ends = [...new Set(rate.release_options.map((o) => o.period_end))].sort();
     expect(ends).toEqual(["2018-12-31", "2019-12-31", "2020-12-31", "2021-12-31", "2022-12-31", "2023-12-31", "2024-12-31", "2025-12-31"]);
     for (const r of [count, rate]) {
@@ -109,7 +109,7 @@ describe("領土格缺口補資料統計：recipe 契約", () => {
   it("國土利用一級用地：9 類維度、預設農業", () => {
     const r = byKey.get("statsLandUseClassAreaTownship")!;
     const dim = r.dimensions[0]!;
-    expect(dim.key).toBe("用地類別");
+    expect(dim.key).toBe("land_use_class");
     expect(dim.options.map((o) => o.value)).toEqual(["農業", "森林", "交通", "水利", "建築", "公共", "遊憩", "礦鹽", "其他"]);
     expect(dim.default).toBe("農業");
     expect(r.disclosure).toContain("水利含海面");
