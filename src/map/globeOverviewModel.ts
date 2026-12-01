@@ -180,3 +180,35 @@ export function resolveLabelCollisions(boxes: readonly GlobeLabelBox[], selected
   }
   return { shown: placed.map((b) => b.code), crowded };
 }
+
+/**
+ * 點擊優先順序（§5.47）：「整個畫面到處都能讀值」的圖層——沒有具體圖徵、點哪裡都回一個格點／像素值（風場、海流、
+ * 熱島與樹冠高度 raster、海洋熱浪月幀、可及性 h3 播放層）。地球總覽顯示中點在有資料的國家上，國家卡優先於這些圖層；
+ * 有具體圖徵的資料圖層（地震點等，`GIS_LAYERS` 與立體物件、國道模擬車）仍優先於國家卡。新增同類讀值圖層要加進來。
+ */
+export const FIELD_SAMPLE_LAYERS = [
+  "windField",
+  "oceanCurrents",
+  "urbanHeat",
+  "canopyHeight",
+  "jpCanopyHeight",
+  "twMarineHeatwaves",
+  "twCoralBleachingHeatStress",
+  "transitReachPlayback",
+  "transitAccessPlayback",
+] as const;
+
+export type FieldSampleLayer = (typeof FIELD_SAMPLE_LAYERS)[number];
+
+/** 有沒有任何「全畫面讀值」圖層開著。 */
+export function fieldSampleLayerOn(vis: Partial<Record<FieldSampleLayer, boolean>> | null | undefined): boolean {
+  return !!vis && FIELD_SAMPLE_LAYERS.some((key) => vis[key]);
+}
+
+/**
+ * 具體圖徵沒命中之後、讀值圖層接手之前：地球總覽要不要先把這次點擊當成「點國家」。
+ * 只有讀值圖層開著才需要搶（沒開時總覽本來就從 unclaimed 路徑拿到點擊）；總覽沒顯示或沒點到有資料的國家就讓給讀值。
+ */
+export function globeClaimsFieldClick(fieldOn: boolean, overviewShown: boolean, hitDataCountry: boolean): boolean {
+  return fieldOn && overviewShown && hitDataCountry;
+}

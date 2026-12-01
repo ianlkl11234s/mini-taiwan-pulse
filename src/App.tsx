@@ -1131,7 +1131,7 @@ export default function App() {
     playingRef, layerVisibilityRef,
   });
 
-  const { tooltipInfo, setTooltipInfo, trainTooltipInfo, busTooltipInfo, wasteScheduleTooltipInfo, realEstateTooltipInfo, featureInfo, setFeatureInfo, bindEvents, invalidateFeatureRequest, unclaimedClickRef } =
+  const { tooltipInfo, setTooltipInfo, trainTooltipInfo, busTooltipInfo, wasteScheduleTooltipInfo, realEstateTooltipInfo, featureInfo, setFeatureInfo, bindEvents, invalidateFeatureRequest, unclaimedClickRef, globeCountryPeekRef } =
     useMapInteraction(mapRef, flightSceneRef, flightsRef, timeRef, railSceneRef, busSceneRef, shipSceneRef, layerVisibilityRef, reservoirSceneRef, wasteScheduleSceneRef, touristShuttleSceneRef, busIntercitySceneRef, wasteTruckSceneRef);
 
   // Allen auth changes first remove the private source in its host. This derived state also
@@ -3912,6 +3912,7 @@ export default function App() {
         featureInfoOpen={featureInfo !== null}
         hideCard={isMobile && mobileSheetExpanded}
         unclaimedClickRef={unclaimedClickRef}
+        globeCountryPeekRef={globeCountryPeekRef}
         rightOffset={topRightOffset}
         onSwitchCountry={handleGlobeSwitchCountry}
         onOpenLayer={handleGlobeOpenLayer}

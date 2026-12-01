@@ -210,6 +210,7 @@ export function GlobeOverview({
   featureInfoOpen,
   hideCard,
   unclaimedClickRef,
+  globeCountryPeekRef,
   rightOffset,
   onSwitchCountry,
   onOpenLayer,
@@ -226,6 +227,8 @@ export function GlobeOverview({
   /** 手機 bottom sheet 展開：國家卡收起 */
   hideCard: boolean;
   unclaimedClickRef: MutableRefObject<((e: MapMouseEvent) => void) | null>;
+  /** 總覽顯示中：點擊落在哪個有資料的國家（不消耗標籤按下記錄），讓點擊流程在全畫面讀值圖層之前先開國家卡 */
+  globeCountryPeekRef: MutableRefObject<((e: MapMouseEvent) => string | null) | null>;
   rightOffset: string;
   onSwitchCountry: (code: CountryCode) => void;
   onOpenLayer: (code: CountryCode, key: keyof LayerVisibility, camera?: HighlightCamera) => void;
@@ -247,24 +250,31 @@ export function GlobeOverview({
   useEffect(() => { if (featureInfoOpen) setSelected(null); }, [featureInfoOpen]);
   useEffect(() => { if (hideCard) setSelected(null); }, [hideCard]);
 
-  // 地圖點擊（沒有資料圖層接手時）：點到國家開卡，點空白關卡
+  // 地圖點擊（沒有資料圖層接手時）：點到國家開卡，點空白關卡。
+  // 全畫面讀值圖層（風場、海流…）開著時，點擊流程先用 peek 問「點到有資料的國家嗎」，是就走 handler 開卡（§5.47 點擊優先順序）。
   useEffect(() => {
     if (!map || !shown) return;
     const codes = new Set(countries.map((c) => c.code));
-    const handler = (e: MapMouseEvent) => {
+    const codeAt = (e: MapMouseEvent): CountryCode | null => {
       const press = labelPressRef.current;
-      labelPressRef.current = null;
       let code = press && Date.now() - press.at < LABEL_PRESS_MS ? press.code : null;
       if (!code) {
         try { code = globeCountryAt(map, e.point); } catch { code = null; }
       }
-      setSelected(code && codes.has(code) ? code : null);
+      return code && codes.has(code) ? code : null;
+    };
+    const handler = (e: MapMouseEvent) => {
+      const code = codeAt(e);
+      labelPressRef.current = null;
+      setSelected(code);
     };
     unclaimedClickRef.current = handler;
+    globeCountryPeekRef.current = codeAt;
     return () => {
       if (unclaimedClickRef.current === handler) unclaimedClickRef.current = null;
+      if (globeCountryPeekRef.current === codeAt) globeCountryPeekRef.current = null;
     };
-  }, [map, shown, countries, unclaimedClickRef]);
+  }, [map, shown, countries, unclaimedClickRef, globeCountryPeekRef]);
 
   // 國家選單「在地球上看全部國家」：打開開關、拉遠到總覽（經度沿用、緯度 20），不換國家
   useEffect(() => {

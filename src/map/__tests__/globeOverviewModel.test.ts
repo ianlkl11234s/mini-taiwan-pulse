@@ -6,6 +6,9 @@ import {
   type GlobeCountry,
   type GlobeLabelBox,
   resolveLabelCollisions,
+  FIELD_SAMPLE_LAYERS,
+  fieldSampleLayerOn,
+  globeClaimsFieldClick,
 } from "../globeOverviewModel";
 
 describe("地球總覽門檻（spec §5.47）", () => {
@@ -129,5 +132,27 @@ describe("標籤避讓（第三輪）", () => {
   it("間距小於 2px 也算重疊；同數依國碼", () => {
     expect(resolveLabelCollisions([box("B", 0, 0, 5), box("A", 41, 0, 5)]).crowded).toEqual(["B"]);
     expect(resolveLabelCollisions([box("B", 0, 0, 5), box("A", 43, 0, 5)]).crowded).toEqual([]);
+  });
+});
+
+describe("點擊優先順序：國家卡 vs 全畫面讀值圖層", () => {
+  it("清單內任一讀值圖層開著才算", () => {
+    expect(fieldSampleLayerOn(null)).toBe(false);
+    expect(fieldSampleLayerOn({})).toBe(false);
+    expect(fieldSampleLayerOn({ windField: true })).toBe(true);
+    expect(fieldSampleLayerOn({ oceanCurrents: true })).toBe(true);
+    expect(fieldSampleLayerOn({ urbanHeat: false, canopyHeight: true })).toBe(true);
+  });
+  it("清單收風場、海流與其他格點／像素讀值圖層，不收有具體圖徵的圖層", () => {
+    expect(FIELD_SAMPLE_LAYERS).toContain("windField");
+    expect(FIELD_SAMPLE_LAYERS).toContain("oceanCurrents");
+    expect(FIELD_SAMPLE_LAYERS).not.toContain("earthquakesGlobal" as never);
+    expect(FIELD_SAMPLE_LAYERS).not.toContain("freewayTdcsSim" as never);
+  });
+  it("總覽顯示中點到有資料的國家才搶；海上或沒資料的國家、總覽沒顯示都讓給讀值", () => {
+    expect(globeClaimsFieldClick(true, true, true)).toBe(true);
+    expect(globeClaimsFieldClick(true, true, false)).toBe(false);
+    expect(globeClaimsFieldClick(true, false, true)).toBe(false);
+    expect(globeClaimsFieldClick(false, true, true)).toBe(false);
   });
 });
