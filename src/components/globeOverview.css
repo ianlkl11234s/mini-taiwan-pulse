@@ -1,8 +1,13 @@
 /* 地球總覽（design-system §5.47）：國碼標籤（Mapbox Marker）與上方說明列。 */
 
-/* Marker 外層：Mapbox 會寫 inline pointer-events:auto，這裡必須 !important 蓋掉，標籤才不會攔資料圖層的點擊 */
+/* Marker 外層：Mapbox 會寫 inline pointer-events:auto，這裡 !important 蓋掉；只有標籤本身可點（第二階段），
+   藏起來的標籤（邊緣、背面）是 visibility:hidden，不會攔點擊。按下時記國碼，地圖 click 沒被資料圖層接手才開卡。 */
 .globe-ov-marker {
   pointer-events: none !important;
+}
+.globe-ov-label {
+  pointer-events: auto;
+  cursor: pointer;
 }
 
 .globe-ov-label {
@@ -94,6 +99,155 @@
 }
 .globe-ov-bar__unit {
   color: var(--text-muted);
+}
+
+/* 國家卡（第二階段）：外殼沿用 §5.42 提示卡（.country-hint），桌機右上、寬 290 */
+.globe-ov-card {
+  width: 290px;
+  max-width: min(290px, calc(100vw - 32px));
+}
+.globe-ov-card .country-hint__section {
+  margin-top: var(--space-md);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--ch-border);
+}
+.globe-ov-card__name {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--font-lg);
+}
+.globe-ov-card__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--ch-muted);
+  cursor: pointer;
+}
+.globe-ov-card__close:hover { background: var(--ch-control-bg-hover); color: var(--ch-strong); }
+.globe-ov-card__close:focus-visible { outline: 2px solid var(--ch-accent); outline-offset: 2px; }
+.globe-ov-card__themes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: var(--space-sm) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.globe-ov-card__theme {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 1px 6px;
+  border: 1px solid var(--ch-soft);
+  border-radius: var(--radius-pill);
+  color: var(--ch-strong);
+  font-size: var(--font-sm);
+}
+.globe-ov-card__count {
+  color: var(--ch-muted);
+  font-family: var(--font-data);
+}
+.globe-ov-card__label {
+  margin: 0;
+  color: var(--ch-muted);
+  font-size: var(--font-sm);
+  font-weight: var(--font-weight-semibold);
+}
+.country-hint__btn:disabled { cursor: not-allowed; opacity: 0.5; }
+/* 手機：從底部升起，在「圖層與搜尋」把手之上 */
+.globe-ov-card--mobile {
+  position: fixed;
+  left: 10px;
+  right: 10px;
+  bottom: calc(var(--mobile-sheet-inset, 36px) + 8px);
+  width: auto;
+  max-width: none;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+.globe-ov-card__chips {
+  display: flex;
+  gap: 6px;
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--ch-border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+/* 國家 chip 按鈕（邊緣列、手機卡片底部） */
+.globe-ov-chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px 3px 4px;
+  border: 1px solid var(--ch-control-border, var(--control-border));
+  border-radius: var(--radius-pill);
+  background: var(--ch-control-bg, var(--control-bg));
+  color: var(--ch-strong, var(--text-strong));
+  font: var(--font-sm) / 1.3 var(--font-cjk);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.globe-ov-chip:hover { background: var(--ch-control-bg-hover, var(--control-bg-hover)); }
+.globe-ov-chip:focus-visible { outline: 2px solid var(--ch-accent, var(--accent)); outline-offset: 1px; }
+.globe-ov-chip.is-current { border-color: var(--ch-strong); }
+
+/* 下方中央「這一面看不清楚的國家」列（桌機）：放不下就橫向捲動 */
+.globe-ov-edge {
+  --ch-strong: var(--text-strong);
+  --ch-control-bg: var(--control-bg);
+  --ch-control-bg-hover: var(--control-bg-hover);
+  --ch-control-border: var(--control-border);
+  --ch-accent: var(--accent);
+  position: absolute;
+  bottom: var(--globe-edge-bottom, 24px);
+  left: 50%;
+  z-index: var(--z-map-overlay);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  box-sizing: border-box;
+  max-width: var(--globe-edge-max-width, min(560px, calc(100vw - 720px)));
+  padding: 4px 6px 4px 12px;
+  border: 1px solid var(--border-panel);
+  border-radius: var(--radius-pill);
+  background: var(--surface-strong);
+  box-shadow: var(--elevation-sm);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--text-muted);
+  font: var(--font-sm) / 1.5 var(--font-cjk);
+  transform: translateX(-50%);
+}
+.globe-ov-edge--light {
+  --ch-strong: var(--light-text-strong);
+  --ch-control-bg: var(--light-control-bg);
+  --ch-control-bg-hover: var(--light-control-bg-hover);
+  --ch-control-border: var(--light-control-border);
+  --ch-accent: var(--light-accent);
+  border-color: var(--light-border);
+  background: var(--light-surface-strong);
+  box-shadow: var(--light-elevation-lg);
+  color: var(--light-text-muted);
+}
+.globe-ov-edge__title {
+  flex: none;
+  white-space: nowrap;
+}
+.globe-ov-edge__list {
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -14,8 +14,8 @@ export const GLOBE_OVERVIEW_SETTLE_MS = 600;
 
 /** 四級的下限（圖層數）：1–19／20–59／60–199／200+。 */
 export const GLOBE_TIER_MIN = [1, 20, 60, 200] as const;
-/** 四級國土上色的不透明度（單一強調色，越多越實）。 */
-export const GLOBE_TIER_FILL_OPACITY = [0.22, 0.38, 0.55, 0.72] as const;
+/** 四級國土上色的不透明度（單一強調色，越多越實）。第二階段拉開級距（原 0.22／0.38／0.55／0.72 深淺底圖都難一眼分出四級）。 */
+export const GLOBE_TIER_FILL_OPACITY = [0.18, 0.38, 0.62, 0.9] as const;
 export type GlobeTier = 0 | 1 | 2 | 3;
 
 /** 國土範圍（bboxes 面積和，平方度）小於這個值＝小國，投影後看不到，在 `camera.center` 另加圓點（例：關島 0.17、波多黎各 1.6；台灣 8.5 不算）。 */
@@ -108,10 +108,11 @@ export function globeLayersInOrder(layers: readonly StyleLayerLike[], ownIds: re
 }
 
 /**
- * 標籤在地球背面就藏起來：錨點和畫面中心的球面角距超過這個值（度）。Mapbox Marker 自己也會藏背面，
- * 但只在移動後的淡出計時器才判斷，剛掛上去的那一刻會半透明透出來（2026-12-01 實測），所以這裡再擋一次。
+ * 邊緣規則（第二階段）：國家錨點和畫面中心的球面角距超過這個值（度）就不標國碼（國土照樣上色），
+ * 改列在畫面下方「這一面看不清楚的國家」列。地球邊緣的國家被壓扁、標籤會疊在一起；背面（> 90°）也一併歸到這裡。
+ * Mapbox Marker 自己藏背面要等移動後的計時器，剛掛上那一刻會透出來，所以由這條規則統一擋。
  */
-export const GLOBE_LABEL_MAX_ANGLE = 85;
+export const GLOBE_EDGE_MAX_ANGLE = 60;
 
 /** 兩點球面角距（度）。 */
 export function angularDistance(a: readonly [number, number], b: readonly [number, number]): number {
@@ -120,6 +121,32 @@ export function angularDistance(a: readonly [number, number], b: readonly [numbe
   return Math.acos(Math.min(1, Math.max(-1, cos))) / rad;
 }
 
-export function isOnNearSide(center: readonly [number, number], point: readonly [number, number]): boolean {
-  return angularDistance(center, point) <= GLOBE_LABEL_MAX_ANGLE;
+/** 這個國家在目前這一面看得清楚（角距 ≤ 60°），可以標國碼。 */
+export function isLabelFacing(center: readonly [number, number], point: readonly [number, number]): boolean {
+  return angularDistance(center, point) <= GLOBE_EDGE_MAX_ANGLE;
+}
+
+/**
+ * 「這一面看不清楚的國家」：角距超過 60° 或在背面的有資料國家（依傳入順序）。
+ * 只在地球投影成立；平面投影（衛星底圖）沒有邊緣與背面，回空清單、標籤全標。
+ */
+export function globeEdgeCountries(countries: readonly GlobeCountry[], center: readonly [number, number], isGlobe: boolean): CountryCode[] {
+  if (!isGlobe) return [];
+  return countries.filter((c) => !isLabelFacing(center, c.center)).map((c) => c.code);
+}
+
+/** 國家選單底部「在地球上看全部國家」（§5.41）送出的事件；`GlobeOverview` 收到後拉遠到地球總覽。 */
+export const GLOBE_OVERVIEW_REQUEST_EVENT = "pulse:globe-overview";
+/** 拉遠後的縮放與緯度：經度沿用目前畫面（不換國家，只把地球轉正）。 */
+export const GLOBE_OVERVIEW_ZOOM = 1.6;
+export const GLOBE_OVERVIEW_LAT = 20;
+
+export function requestGlobeOverview(): void {
+  if (typeof window === "undefined") return;
+  window.dispatchEvent(new CustomEvent(GLOBE_OVERVIEW_REQUEST_EVENT));
+}
+
+/** 邊緣列點國家：轉到該國中心，縮放維持目前（不超過總覽門檻，免得一轉就收起總覽）。 */
+export function edgeFlyZoom(currentZoom: number): number {
+  return Math.min(currentZoom, GLOBE_OVERVIEW_MAX_ZOOM - 0.2);
 }

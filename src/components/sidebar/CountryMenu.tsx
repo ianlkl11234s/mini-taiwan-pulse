@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
-import { ChevronDown, Pin, PinOff, Search } from "lucide-react";
+import { ChevronDown, Globe2, Pin, PinOff, Search } from "lucide-react";
 import { ELEVATION, FONT_CJK, FONT_DATA, FONT_SIZE, LIGHT, RADIUS, SURFACE, Z_INDEX } from "../../styles/designTokens";
 import { chipOutline } from "../intel/intelTokens";
 import { countryDef, type CountryCode } from "../../constants/countries";
@@ -8,6 +8,7 @@ import { useLocale } from "../../state/localeStore";
 import { useRailTheme } from "./railTheme";
 import { REGION_LABEL_KEYS, filterCountries, groupByRegion } from "./countryMenuModel";
 import { countryLayerCounts } from "./countryLayerCounts";
+import { requestGlobeOverview } from "../../map/globeOverviewModel";
 
 /** 兩字國碼 chip（spec §5.41：沿用 §5.21 `chipOutline`，不另立公式）。 */
 export function CountryChip({ code, color }: { code: CountryCode; color: string }) {
@@ -320,6 +321,33 @@ export function CountryMenu({ country, onSelect, trailing }: { country: CountryC
               ))
             )}
           </div>
+          {/* 底部固定一列（不跟著捲、搜尋中也在）：拉遠到地球總覽（spec §5.41／§5.47），不換國家 */}
+          <button
+            type="button"
+            onClick={() => { setOpen(false); requestGlobeOverview(); }}
+            onMouseEnter={(e) => { e.currentTarget.style.background = ROW_HOVER; }}
+            onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; }}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 8,
+              flexShrink: 0,
+              marginTop: 4,
+              padding: "7px 8px",
+              border: "none",
+              borderTop: `1px solid ${PANEL_BORDER}`,
+              borderRadius: 0,
+              background: "transparent",
+              color: TEXT_STRONG,
+              fontSize: FONT_SIZE.md,
+              fontFamily: FONT_CJK,
+              cursor: "pointer",
+              textAlign: "left",
+            }}
+          >
+            <Globe2 size={14} color={DIM} aria-hidden />
+            <span>{t("globe.seeAll")}</span>
+          </button>
         </div>
       )}
     </div>

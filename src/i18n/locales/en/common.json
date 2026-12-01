@@ -235,5 +235,19 @@
   "mobileSheet.collapse": "Collapse layers and search",
   "mobileSheet.expand": "Expand layers and search",
   "globe.withData": "{count} countries with data",
-  "globe.layersUnit": "layers"
+  "globe.layersUnit": "layers",
+  "globe.cardAria": "{country} overview",
+  "globe.cardSummary": "{layers} layers · {themes} themes",
+  "globe.highlights": "Highlights",
+  "globe.open": "Open",
+  "globe.openAria": "Switch to {country} and open “{layer}”",
+  "globe.switchTo": "Switch to {country}",
+  "globe.viewLayers": "View {country} layers",
+  "globe.pin": "Pin",
+  "globe.unpin": "Unpin",
+  "globe.closeCard": "Close country card",
+  "globe.edgeRow": "Hard to see from this side",
+  "globe.edgeAria": "Rotate to {country}",
+  "globe.allCountries": "Countries with data",
+  "globe.seeAll": "See all countries on the globe"
 }

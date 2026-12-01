@@ -235,5 +235,19 @@
   "mobileSheet.collapse": "レイヤーと検索を閉じる",
   "mobileSheet.expand": "レイヤーと検索を開く",
   "globe.withData": "{count} か国にデータあり",
-  "globe.layersUnit": "レイヤー"
+  "globe.layersUnit": "レイヤー",
+  "globe.cardAria": "{country}の概要",
+  "globe.cardSummary": "{layers} レイヤー · {themes} テーマ",
+  "globe.highlights": "代表レイヤー",
+  "globe.open": "表示",
+  "globe.openAria": "{country}に切り替えて「{layer}」を表示",
+  "globe.switchTo": "{country}に切り替え",
+  "globe.viewLayers": "{country}のレイヤーを見る",
+  "globe.pin": "ピン留め",
+  "globe.unpin": "ピン留め解除",
+  "globe.closeCard": "国カードを閉じる",
+  "globe.edgeRow": "この面から見えにくい国",
+  "globe.edgeAria": "{country}へ回す",
+  "globe.allCountries": "データのある国",
+  "globe.seeAll": "地球ですべての国を見る"
 }

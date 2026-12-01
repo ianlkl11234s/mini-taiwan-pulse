@@ -1,8 +1,27 @@
-import type { Map as MapboxMap } from "mapbox-gl";
+import { useEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
+import type { Map as MapboxMap, MapMouseEvent } from "mapbox-gl";
+import { X } from "lucide-react";
 import { useGlobeOverview } from "../hooks/useGlobeOverview";
-import { GLOBE_TIER_FILL_OPACITY, GLOBE_TIER_MIN } from "../map/globeOverviewModel";
+import {
+  GLOBE_OVERVIEW_LAT,
+  GLOBE_OVERVIEW_REQUEST_EVENT,
+  GLOBE_OVERVIEW_ZOOM,
+  GLOBE_TIER_FILL_OPACITY,
+  GLOBE_TIER_MIN,
+  edgeFlyZoom,
+  type GlobeCountry,
+} from "../map/globeOverviewModel";
+import { globeCountryAt } from "../map/globeOverviewLayers";
+import { globeCardModel } from "../map/globeCountryCardModel";
+import { countryDef, type CountryCode } from "../constants/countries";
+import { MAX_PINNED, pinnedCountries, usePinnedCountries, useViewerIsOwner } from "../state/countryStore";
 import { useLocale } from "../state/localeStore";
+import { localizeLayerName } from "../i18n/layerText";
+import { localizeThemeTitle } from "./sidebar/sectionText";
+import { CountryChip } from "./sidebar/CountryMenu";
+import type { LayerVisibility } from "../types";
 import { COLORS, LIGHT } from "../styles/designTokens";
+import "./countryViewportHint.css";
 import "./globeOverview.css";
 
 /** 圖例四級的文字：1–19／20–59／60–199／200+ */
@@ -11,43 +30,265 @@ const TIER_LABELS = GLOBE_TIER_MIN.map((min, i) => {
   return next === undefined ? `${min}+` : `${min}–${next - 1}`;
 });
 
+/** 標籤按下到地圖 click 之間的最長間隔（ms），超過就不當成點標籤 */
+const LABEL_PRESS_MS = 1000;
+
+/** 國家卡：桌機右上（§5.42 提示卡的位置與外觀），手機從底部升起（圖層與搜尋把手之上），底部多一排有資料國家 chip。 */
+function GlobeCountryCard({
+  code,
+  current,
+  countries,
+  isDark,
+  isMobile,
+  rightOffset,
+  onClose,
+  onPick,
+  onSwitch,
+  onOpenLayer,
+}: {
+  code: CountryCode;
+  current: CountryCode;
+  countries: readonly GlobeCountry[];
+  isDark: boolean;
+  isMobile: boolean;
+  rightOffset: string;
+  onClose: () => void;
+  onPick: (code: CountryCode) => void;
+  onSwitch: (code: CountryCode) => void;
+  onOpenLayer: (code: CountryCode, key: keyof LayerVisibility) => void;
+}) {
+  const i18n = useLocale();
+  const { t } = i18n;
+  const isOwner = useViewerIsOwner();
+  const pinnedAll = usePinnedCountries();
+  const accessible = useMemo(() => countries.map((c) => c.code), [countries]);
+  const pinned = pinnedAll.filter((c) => accessible.includes(c));
+  const model = useMemo(() => globeCardModel(code, isOwner), [code, isOwner]);
+  const name = t(countryDef(code).labelKey);
+  const isPinned = pinned.includes(code);
+  const pinDisabled = !isPinned && pinned.length >= MAX_PINNED;
+  const chipColor = isDark ? COLORS.textStrong : LIGHT.textStrong;
+  const chipsRef = useRef<HTMLDivElement>(null);
+  // 手機：換國家時把目前那顆 chip 捲進畫面
+  useEffect(() => {
+    chipsRef.current?.querySelector<HTMLElement>("[aria-current='true']")?.scrollIntoView?.({ block: "nearest", inline: "center" });
+  }, [code]);
+
+  return (
+    <section
+      className={`country-hint globe-ov-card${isDark ? "" : " country-hint--light"}${isMobile ? " globe-ov-card--mobile" : ""}`}
+      style={isMobile ? undefined : { top: "calc(88px + var(--top-bar-shift, 0px))", right: rightOffset }}
+      aria-label={t("globe.cardAria", { country: name })}
+      data-testid="globe-country-card"
+    >
+      <div className="country-hint__head">
+        <CountryChip code={code} color={chipColor} />
+        <h2 className="country-hint__title globe-ov-card__name">{name}</h2>
+        <button type="button" className="globe-ov-card__close" onClick={onClose} aria-label={t("globe.closeCard")} title={t("globe.closeCard")}>
+          <X size={14} aria-hidden />
+        </button>
+      </div>
+      <p className="country-hint__detail">{t("globe.cardSummary", { layers: model.layerCount, themes: model.themeCount })}</p>
+      {model.topThemes.length > 0 && (
+        <ul className="globe-ov-card__themes">
+          {model.topThemes.map(({ theme, count }) => (
+            <li key={theme.title} className="globe-ov-card__theme">
+              {localizeThemeTitle(theme, i18n).primary}
+              <span className="globe-ov-card__count">{count}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {model.highlights.length > 0 && (
+        <div className="country-hint__section">
+          <p className="globe-ov-card__label">{t("globe.highlights")}</p>
+          <ul className="country-hint__rows">
+            {model.highlights.map((layer) => {
+              const layerName = localizeLayerName(layer.key, layer.name, i18n).primary;
+              return (
+                <li key={layer.key} className="country-hint__row">
+                  <span className="country-hint__row-text country-hint__name">{layerName}</span>
+                  <button type="button" className="country-hint__btn" onClick={() => onOpenLayer(code, layer.key)} aria-label={t("globe.openAria", { country: name, layer: layerName })}>
+                    {t("globe.open")}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
+      <div className="country-hint__actions">
+        <button type="button" className="country-hint__btn country-hint__btn--primary" onClick={() => onSwitch(code)}>
+          {code === current ? t("globe.viewLayers", { country: name }) : t("globe.switchTo", { country: name })}
+        </button>
+        <button
+          type="button"
+          className="country-hint__btn"
+          disabled={pinDisabled}
+          aria-pressed={isPinned}
+          title={pinDisabled ? t("country.pinFull", { max: MAX_PINNED }) : isPinned ? t("country.unpin", { country: name }) : t("country.pin", { country: name })}
+          onClick={() => pinnedCountries.toggle(code, accessible)}
+        >
+          {isPinned ? t("globe.unpin") : t("globe.pin")}
+        </button>
+      </div>
+      {isMobile && (
+        <div ref={chipsRef} className="globe-ov-card__chips" role="group" aria-label={t("globe.allCountries")}>
+          {countries.map((c) => (
+            <button
+              key={c.code}
+              type="button"
+              className={`globe-ov-chip${c.code === code ? " is-current" : ""}`}
+              aria-current={c.code === code}
+              aria-label={t("globe.edgeAria", { country: t(countryDef(c.code).labelKey) })}
+              onClick={() => onPick(c.code)}
+            >
+              <CountryChip code={c.code} color={chipColor} />
+              <span>{t(countryDef(c.code).labelKey)}</span>
+            </button>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
 /**
- * 地球總覽（design-system §5.47，第一階段）：縮放 < 3 時國土依圖層數上色＋國碼標籤，上方中央一條「N 國有資料」說明列。
- * 狀態都在 `useGlobeOverview`（縮放不讓 App 重繪）；App 只決定 `enabled`（拍攝模式、並排比較時 false）。
- * `showBar=false`（手機）只畫地圖上的上色與標籤。
+ * 地球總覽（design-system §5.47）：縮放 < 3 時國土依圖層數上色＋國碼標籤，上方中央一條「N 國有資料」說明列（桌機）。
+ * 第二階段：點國家（國土、小國圓點、標籤）開國家卡；資料圖層命中優先（`unclaimedClickRef` 只在沒有圖層接手時呼叫）。
+ * 邊緣（> 60°）與背面的國家列在下方「這一面看不清楚的國家」（桌機）；點了轉過去並開卡。
+ * 狀態都在 `useGlobeOverview` 與本元件（縮放不讓 App 重繪）；App 只給開關與切國家／開圖層的動作。
  */
 export function GlobeOverview({
   map,
   enabled,
   isPrivateView,
   isDarkTheme,
-  showBar,
+  isMobile,
+  current,
+  featureInfoOpen,
+  hideCard,
+  unclaimedClickRef,
+  rightOffset,
+  onSwitchCountry,
+  onOpenLayer,
 }: {
   map: MapboxMap | null;
   enabled: boolean;
   isPrivateView: () => boolean;
   isDarkTheme: boolean;
-  showBar: boolean;
+  isMobile: boolean;
+  /** 目前的國家主體 */
+  current: CountryCode;
+  /** 資料圖層 popup 開著：國家卡讓位關閉 */
+  featureInfoOpen: boolean;
+  /** 手機 bottom sheet 展開：國家卡收起 */
+  hideCard: boolean;
+  unclaimedClickRef: MutableRefObject<((e: MapMouseEvent) => void) | null>;
+  rightOffset: string;
+  onSwitchCountry: (code: CountryCode) => void;
+  onOpenLayer: (code: CountryCode, key: keyof LayerVisibility) => void;
 }) {
   const { t } = useLocale();
-  const { shown, countries } = useGlobeOverview({ map, enabled, isPrivateView, isDark: isDarkTheme });
-  if (!map || !showBar || countries.length === 0) return null;
+  const [selected, setSelected] = useState<CountryCode | null>(null);
+  // 標籤按下時記下國碼與時間：地圖 click 的 target 是畫布容器，認不出標籤，只能靠這個（過 1 秒就不算）
+  const labelPressRef = useRef<{ code: CountryCode; at: number } | null>(null);
+  const { shown, countries, edge } = useGlobeOverview({
+    map, enabled, isPrivateView, isDark: isDarkTheme, selected, compactLabels: isMobile,
+    onLabelPress: (code) => { labelPressRef.current = { code, at: Date.now() }; },
+  });
+  const selectedValid = selected && shown && countries.some((c) => c.code === selected) ? selected : null;
+
+  // 總覽收起或資料 popup 打開：國家卡關閉
+  useEffect(() => { if (!shown) setSelected(null); }, [shown]);
+  useEffect(() => { if (featureInfoOpen) setSelected(null); }, [featureInfoOpen]);
+  useEffect(() => { if (hideCard) setSelected(null); }, [hideCard]);
+
+  // 地圖點擊（沒有資料圖層接手時）：點到國家開卡，點空白關卡
+  useEffect(() => {
+    if (!map || !shown) return;
+    const codes = new Set(countries.map((c) => c.code));
+    const handler = (e: MapMouseEvent) => {
+      const press = labelPressRef.current;
+      labelPressRef.current = null;
+      let code = press && Date.now() - press.at < LABEL_PRESS_MS ? press.code : null;
+      if (!code) {
+        try { code = globeCountryAt(map, e.point); } catch { code = null; }
+      }
+      setSelected(code && codes.has(code) ? code : null);
+    };
+    unclaimedClickRef.current = handler;
+    return () => {
+      if (unclaimedClickRef.current === handler) unclaimedClickRef.current = null;
+    };
+  }, [map, shown, countries, unclaimedClickRef]);
+
+  // 國家選單底部「在地球上看全部國家」：拉遠到總覽（經度沿用、緯度 20），不換國家
+  useEffect(() => {
+    if (!map) return;
+    const onRequest = () => {
+      map.flyTo({ center: [map.getCenter().lng, GLOBE_OVERVIEW_LAT], zoom: GLOBE_OVERVIEW_ZOOM, pitch: 0, bearing: 0, speed: 1.2 });
+    };
+    window.addEventListener(GLOBE_OVERVIEW_REQUEST_EVENT, onRequest);
+    return () => window.removeEventListener(GLOBE_OVERVIEW_REQUEST_EVENT, onRequest);
+  }, [map]);
+
+  const rotateTo = (code: CountryCode) => {
+    if (!map) return;
+    map.flyTo({ center: countryDef(code).camera.center, zoom: edgeFlyZoom(map.getZoom()), speed: 1.2 });
+    setSelected(code);
+  };
+
+  if (!map || countries.length === 0) return null;
   const accent = isDarkTheme ? COLORS.accent : LIGHT.accent;
+  const chipColor = isDarkTheme ? COLORS.textStrong : LIGHT.textStrong;
+  const edgeCountries = edge.filter((code) => countries.some((c) => c.code === code));
   return (
-    <div
-      className={`globe-ov-bar${shown ? " is-visible" : ""}${isDarkTheme ? "" : " globe-ov-bar--light"}`}
-      style={{ top: "calc(60px + var(--top-bar-shift, 0px))" }}
-      role="status"
-      aria-hidden={!shown}
-    >
-      <span className="globe-ov-bar__title">{t("globe.withData", { count: countries.length })}</span>
-      {TIER_LABELS.map((label, tier) => (
-        <span key={label} className="globe-ov-bar__tier">
-          <span className="globe-ov-bar__swatch" style={{ background: accent, opacity: GLOBE_TIER_FILL_OPACITY[tier] }} />
-          {label}
-        </span>
-      ))}
-      <span className="globe-ov-bar__unit">{t("globe.layersUnit")}</span>
-    </div>
+    <>
+      {!isMobile && (
+        <div
+          className={`globe-ov-bar${shown ? " is-visible" : ""}${isDarkTheme ? "" : " globe-ov-bar--light"}`}
+          style={{ top: "calc(60px + var(--top-bar-shift, 0px))" }}
+          role="status"
+          aria-hidden={!shown}
+        >
+          <span className="globe-ov-bar__title">{t("globe.withData", { count: countries.length })}</span>
+          {TIER_LABELS.map((label, tier) => (
+            <span key={label} className="globe-ov-bar__tier">
+              <span className="globe-ov-bar__swatch" style={{ background: accent, opacity: GLOBE_TIER_FILL_OPACITY[tier] }} />
+              {label}
+            </span>
+          ))}
+          <span className="globe-ov-bar__unit">{t("globe.layersUnit")}</span>
+        </div>
+      )}
+      {!isMobile && shown && edgeCountries.length > 0 && (
+        <nav className={`globe-ov-edge${isDarkTheme ? "" : " globe-ov-edge--light"}`} aria-label={t("globe.edgeRow")} data-testid="globe-edge-row">
+          <span className="globe-ov-edge__title">{t("globe.edgeRow")}</span>
+          <div className="globe-ov-edge__list">
+            {edgeCountries.map((code) => (
+              <button key={code} type="button" className="globe-ov-chip" onClick={() => rotateTo(code)} aria-label={t("globe.edgeAria", { country: t(countryDef(code).labelKey) })}>
+                <CountryChip code={code} color={chipColor} />
+                <span>{t(countryDef(code).labelKey)}</span>
+              </button>
+            ))}
+          </div>
+        </nav>
+      )}
+      {selectedValid && !hideCard && (
+        <GlobeCountryCard
+          code={selectedValid}
+          current={current}
+          countries={countries}
+          isDark={isDarkTheme}
+          isMobile={isMobile}
+          rightOffset={rightOffset}
+          onClose={() => setSelected(null)}
+          onPick={rotateTo}
+          onSwitch={onSwitchCountry}
+          onOpenLayer={onOpenLayer}
+        />
+      )}
+    </>
   );
 }

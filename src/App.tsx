@@ -89,7 +89,7 @@ import { DEFAULT_CAMERA, getPresetById } from "./map/cameraPresets";
 import { DEFAULT_COUNTRY, countryDef, type CountryCode } from "./constants/countries";
 import { countryForMapCenter } from "./lib/localClock";
 import { countryCameraMemory, countryStore, resolveInitialCountry, useCountry, useOwnerOnlyCountryGuard, usePinnedCountries, useVisibleCountries, type CountryFlyMode } from "./state/countryStore";
-import { countryForLayerKeys } from "./research/explorationNavigation";
+import { countryForLayerKeys, requestLayerExploration } from "./research/explorationNavigation";
 // filterByTimeWindow removed — airspace shows all flights, isFlightActive handles visibility
 import { LocationJump } from "./components/AirportSelector";
 import { LazyDataSourcePanel } from "./components/sidebar/LazyDataSourcePanel";
@@ -1130,7 +1130,7 @@ export default function App() {
     playingRef, layerVisibilityRef,
   });
 
-  const { tooltipInfo, setTooltipInfo, trainTooltipInfo, busTooltipInfo, wasteScheduleTooltipInfo, realEstateTooltipInfo, featureInfo, setFeatureInfo, bindEvents, invalidateFeatureRequest } =
+  const { tooltipInfo, setTooltipInfo, trainTooltipInfo, busTooltipInfo, wasteScheduleTooltipInfo, realEstateTooltipInfo, featureInfo, setFeatureInfo, bindEvents, invalidateFeatureRequest, unclaimedClickRef } =
     useMapInteraction(mapRef, flightSceneRef, flightsRef, timeRef, railSceneRef, busSceneRef, shipSceneRef, layerVisibilityRef, reservoirSceneRef, wasteScheduleSceneRef, touristShuttleSceneRef, busIntercitySceneRef, wasteTruckSceneRef);
 
   // Allen auth changes first remove the private source in its host. This derived state also
@@ -2100,6 +2100,18 @@ export default function App() {
     },
     [setLayerVisibility, layerVisibilityRef, setFeatureInfo, setExpandedLayer],
   );
+  // 地球總覽國家卡（§5.47）：「切換到 X」同國家選單選國家（切主體＋飛預設鏡頭）；「打開」再確保國家包、開圖層、圖層面板跳到該國
+  const handleGlobeSwitchCountry = useCallback((code: CountryCode) => {
+    countryStore.set(code);
+    handleCountryFly(code, "default");
+  }, [handleCountryFly]);
+  const handleGlobeOpenLayer = useCallback((code: CountryCode, key: keyof LayerVisibility) => {
+    handleGlobeSwitchCountry(code);
+    void ensureCountryPacks([code]).catch(() => undefined).then(() => {
+      handleBulkSetVisibility([key], true);
+      requestLayerExploration([key]);
+    });
+  }, [handleGlobeSwitchCountry, handleBulkSetVisibility]);
 
   // 撤權（登出／失去站主權限／後台改鎖，review F088）：lockedKeys 是唯一訊號（lib/ownerGateRevoke）。
   // 已上鎖仍開著的圖層一律關掉（popup、展開面板一併清；URL／場景由 visibility 派生）；
@@ -3888,7 +3900,14 @@ export default function App() {
         enabled={!captureMode && !compareEnabled && !countryAb}
         isPrivateView={isPrivateViewForOverlays}
         isDarkTheme={isDarkTheme}
-        showBar={!isMobile}
+        isMobile={isMobile}
+        current={country}
+        featureInfoOpen={featureInfo !== null}
+        hideCard={isMobile && mobileSheetExpanded}
+        unclaimedClickRef={unclaimedClickRef}
+        rightOffset={topRightOffset}
+        onSwitchCountry={handleGlobeSwitchCountry}
+        onOpenLayer={handleGlobeOpenLayer}
       />
       {/* ── 視野提示（§5.42）：視野停在他國時提示切換國家主體（不自動切換）＋開著卻看不到的圖層（§5.42.1）；手機不做 ── */}
       {(viewportHint.target || layerHint.rows.length > 0 || historicalLabelTip || compareTip) && (

@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { COUNTRIES, visibleCountries } from "../../constants/countries";
 import { countryLayerCounts } from "../../components/sidebar/countryLayerCounts";
 import {
-  GLOBE_OVERVIEW_MAX_ZOOM, isOnNearSide, GLOBE_TIER_FILL_OPACITY, GLOBE_TIER_MIN, globeBeforeId, globeCountries, globeLayersInOrder, globeOverviewVisible, globeTier, isSmallCountry,
+  GLOBE_EDGE_MAX_ANGLE, GLOBE_OVERVIEW_MAX_ZOOM, isLabelFacing, globeEdgeCountries, GLOBE_TIER_FILL_OPACITY, GLOBE_TIER_MIN, globeBeforeId, globeCountries, globeLayersInOrder, globeOverviewVisible, globeTier, isSmallCountry,
+  type GlobeCountry,
 } from "../globeOverviewModel";
 
 describe("地球總覽門檻（spec §5.47）", () => {
@@ -85,12 +86,21 @@ describe("圖層順序", () => {
   });
 });
 
-describe("地球背面", () => {
-  it("看美洲時台灣、日本在背面；看亞洲時台灣在正面", () => {
-    expect(isOnNearSide([-95, 38], [120.38, 23.61])).toBe(false);
-    expect(isOnNearSide([-95, 38], [137.5, 37.5])).toBe(false);
-    expect(isOnNearSide([100, 25], [120.38, 23.61])).toBe(true);
+describe("邊緣規則（§5.47 第二階段，60°）", () => {
+  const c = (code: string, center: [number, number]) => ({ code, center }) as unknown as GlobeCountry;
+  it("門檻是 60°，等於門檻仍算看得清楚", () => {
+    expect(GLOBE_EDGE_MAX_ANGLE).toBe(60);
+    expect(isLabelFacing([0, 0], [60, 0])).toBe(true);
+    expect(isLabelFacing([0, 0], [60.5, 0])).toBe(false);
     // 經度跨 ±180 也算對
-    expect(isOnNearSide([179, 10], [-179, 10])).toBe(true);
+    expect(isLabelFacing([179, 10], [-179, 10])).toBe(true);
+  });
+  it("看亞洲時日本標得出來，美國、英國進邊緣列；背面也算", () => {
+    const list = [c("JP", [137.5, 37.5]), c("US", [-98, 39]), c("GB", [-2, 54]), c("TW", [120.38, 23.61])];
+    expect(globeEdgeCountries(list, [120, 25], true)).toEqual(["US", "GB"]);
+    expect(globeEdgeCountries(list, [-95, 38], true)).toEqual(["JP", "GB", "TW"]);
+  });
+  it("平面投影（衛星底圖）沒有邊緣：回空清單", () => {
+    expect(globeEdgeCountries([c("US", [-98, 39])], [120, 25], false)).toEqual([]);
   });
 });

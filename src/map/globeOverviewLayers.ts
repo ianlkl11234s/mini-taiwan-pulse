@@ -13,13 +13,17 @@ export const GLOBE_SHAPES_SOURCE = "globe-overview-shapes";
 export const GLOBE_DOTS_SOURCE = "globe-overview-dots";
 const FILL_IDS = GLOBE_TIER_FILL_OPACITY.map((_, tier) => `globe-overview-fill-${tier}`);
 const LINE_ID = "globe-overview-line";
+const SELECTED_ID = "globe-overview-selected";
 const DOT_ID = "globe-overview-dot";
-export const GLOBE_LAYER_IDS: readonly string[] = [...FILL_IDS, LINE_ID, DOT_ID];
+export const GLOBE_LAYER_IDS: readonly string[] = [...FILL_IDS, LINE_ID, SELECTED_ID, DOT_ID];
 const OWN_IDS: ReadonlySet<string> = new Set(GLOBE_LAYER_IDS);
 
 /** 外框與圓點描邊的不透明度、線寬、圓點半徑（固定值，不隨縮放；總覽只在 z<3 出現）。 */
 const OUTLINE_OPACITY = 0.85;
 const OUTLINE_WIDTH = 0.8;
+/** 點開國家卡的那一國：外框加粗、改用最強文字色（第二階段） */
+const SELECTED_WIDTH = 2;
+const SELECTED_DOT_STROKE = 2.5;
 const DOT_RADIUS = 5;
 const DOT_FILL_OPACITY = 0.72;
 const FADE_MS = 250;
@@ -31,6 +35,8 @@ export interface GlobePaintState {
   isDark: boolean;
   shown: boolean;
   reducedMotion: boolean;
+  /** 國家卡打開中的國家（外框加粗）；沒有為 null */
+  selected?: CountryCode | null;
 }
 
 const accent = (isDark: boolean) => (isDark ? COLORS.accent : LIGHT.accent);
@@ -58,13 +64,14 @@ export function ensureGlobeLayers(map: MapboxMap, shapes: GlobeShapes, state: Gl
     if (!map.getLayer(id)) map.addLayer({ id, type: "fill", source: GLOBE_SHAPES_SOURCE, ...common, filter: codesFilter([]) as never, paint: { "fill-opacity": 0, "fill-antialias": false } }, before);
   });
   if (!map.getLayer(LINE_ID)) map.addLayer({ id: LINE_ID, type: "line", source: GLOBE_SHAPES_SOURCE, ...common, filter: codesFilter([]) as never, paint: { "line-opacity": 0, "line-width": OUTLINE_WIDTH } }, before);
+  if (!map.getLayer(SELECTED_ID)) map.addLayer({ id: SELECTED_ID, type: "line", source: GLOBE_SHAPES_SOURCE, ...common, filter: codesFilter([]) as never, paint: { "line-opacity": 0, "line-width": SELECTED_WIDTH } }, before);
   if (!map.getLayer(DOT_ID)) map.addLayer({ id: DOT_ID, type: "circle", source: GLOBE_DOTS_SOURCE, ...common, paint: { "circle-opacity": 0, "circle-stroke-opacity": 0, "circle-radius": DOT_RADIUS, "circle-stroke-width": 1, "circle-pitch-alignment": "map" } }, before);
   applyGlobePaint(map, state);
   return true;
 }
 
 /** 套用國家清單、配色、顯示與否（顯示切換走 paint transition 淡入淡出；減少動態時 0ms）。 */
-export function applyGlobePaint(map: MapboxMap, { countries, isDark, shown, reducedMotion }: GlobePaintState): void {
+export function applyGlobePaint(map: MapboxMap, { countries, isDark, shown, reducedMotion, selected = null }: GlobePaintState): void {
   if (!map.getLayer(LINE_ID)) return;
   const transition = { duration: reducedMotion ? 0 : FADE_MS, delay: 0 };
   const color = accent(isDark);
@@ -78,9 +85,19 @@ export function applyGlobePaint(map: MapboxMap, { countries, isDark, shown, redu
   map.setPaintProperty(LINE_ID, "line-color", color);
   map.setPaintProperty(LINE_ID, "line-opacity-transition", transition);
   map.setPaintProperty(LINE_ID, "line-opacity", shown ? OUTLINE_OPACITY : 0);
+  const strong = isDark ? COLORS.textStrong : LIGHT.textStrong;
+  const selectedCodes = selected && countries.some((c) => c.code === selected) ? [selected] : [];
+  if (map.getLayer(SELECTED_ID)) {
+    map.setFilter(SELECTED_ID, codesFilter(selectedCodes) as never);
+    map.setPaintProperty(SELECTED_ID, "line-color", strong);
+    map.setPaintProperty(SELECTED_ID, "line-opacity", shown ? 1 : 0);
+  }
   (map.getSource(GLOBE_DOTS_SOURCE) as GeoJSONSource | undefined)?.setData(dotsData(countries));
   map.setPaintProperty(DOT_ID, "circle-color", color);
-  map.setPaintProperty(DOT_ID, "circle-stroke-color", isDark ? COLORS.textStrong : LIGHT.surfaceSolid);
+  map.setPaintProperty(DOT_ID, "circle-stroke-color", selectedCodes.length
+    ? ["case", ["==", ["get", "code"], selectedCodes[0]!], strong, isDark ? COLORS.textStrong : LIGHT.surfaceSolid]
+    : isDark ? COLORS.textStrong : LIGHT.surfaceSolid);
+  map.setPaintProperty(DOT_ID, "circle-stroke-width", selectedCodes.length ? ["case", ["==", ["get", "code"], selectedCodes[0]!], SELECTED_DOT_STROKE, 1] : 1);
   map.setPaintProperty(DOT_ID, "circle-opacity-transition", transition);
   map.setPaintProperty(DOT_ID, "circle-stroke-opacity-transition", transition);
   map.setPaintProperty(DOT_ID, "circle-opacity", shown ? DOT_FILL_OPACITY : 0);

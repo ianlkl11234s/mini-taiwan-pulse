@@ -9,7 +9,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import mapboxgl, { type Map as MapboxMap } from "mapbox-gl";
 import { useViewerIsOwner, useVisibleCountries } from "../state/countryStore";
 import { countryLayerCounts } from "../components/sidebar/countryLayerCounts";
-import { GLOBE_OVERVIEW_MAX_ZOOM, GLOBE_OVERVIEW_SETTLE_MS, globeCountries, globeOverviewVisible, isOnNearSide, type GlobeCountry } from "../map/globeOverviewModel";
+import type { CountryCode } from "../constants/countries";
+import { GLOBE_OVERVIEW_MAX_ZOOM, GLOBE_OVERVIEW_SETTLE_MS, globeCountries, globeEdgeCountries, globeOverviewVisible, type GlobeCountry } from "../map/globeOverviewModel";
 import { applyGlobePaint, ensureGlobeLayers, globeLayersPresent, keepGlobeLayersBelowData, removeGlobeLayers, type GlobeShapes } from "../map/globeOverviewLayers";
 import { createViewportSettleWatcher } from "./useViewportCountry";
 import { isResearchMotionActive, prefersReducedMotion } from "../research/researchMotion";
@@ -38,17 +39,24 @@ function loadGlobeShapes(): Promise<GlobeShapes> {
   return shapesPromise;
 }
 
-/** 標籤 DOM：外層給 Marker 定位（Mapbox 會寫 opacity／pointer-events，地球背面自動隱藏），淡入淡出做在內層。 */
-function labelElement(country: GlobeCountry): { root: HTMLDivElement; inner: HTMLSpanElement } {
+/**
+ * 標籤 DOM：外層給 Marker 定位（Mapbox 會寫 opacity／pointer-events，地球背面自動隱藏），淡入淡出做在內層。
+ * 標籤可以點（第二階段）：按下時記下國碼（`onLabelPress`），之後地圖 click 沒被資料圖層接手才開卡（資料圖層命中仍優先）。
+ * 地圖 click 的 originalEvent.target 是畫布容器、不是標籤（2026-12-01 實測），所以不能靠 target 認國家。
+ * `compact`（手機）只標國碼，不標圖層數。
+ */
+function labelElement(country: GlobeCountry, compact: boolean): { root: HTMLDivElement; inner: HTMLSpanElement } {
   const root = document.createElement("div");
   root.className = "globe-ov-marker";
+  root.dataset.code = country.code;
   const inner = document.createElement("span");
   inner.className = "globe-ov-label";
   const code = document.createElement("b");
   code.textContent = country.code;
   const count = document.createElement("span");
   count.textContent = String(country.count);
-  inner.append(code, count);
+  inner.append(code);
+  if (!compact) inner.append(count);
   root.append(inner);
   return { root, inner };
 }
@@ -58,21 +66,35 @@ export function useGlobeOverview({
   enabled,
   isPrivateView,
   isDark,
+  selected = null,
+  compactLabels = false,
+  onLabelPress,
 }: {
   map: MapboxMap | null;
   /** false＝拍攝模式或並排比較中：不出現 */
   enabled: boolean;
   isPrivateView: () => boolean;
   isDark: boolean;
-}): { shown: boolean; countries: GlobeCountry[] } {
+  /** 國家卡打開中的國家（外框加粗） */
+  selected?: CountryCode | null;
+  /** 手機：標籤只標國碼 */
+  compactLabels?: boolean;
+  /** 標籤被按下（pointerdown）：呼叫端記下國碼，等地圖 click 確認沒被資料圖層接手 */
+  onLabelPress?: (code: CountryCode) => void;
+}): { shown: boolean; countries: GlobeCountry[]; edge: CountryCode[] } {
   const isOwner = useViewerIsOwner();
   const visible = useVisibleCountries();
+  // `useVisibleCountries` 每次重繪都回新陣列：用國碼串當 key，否則標籤 effect 每次重繪都重掛（第二階段加了 setEdge 會變無限迴圈）
+  const visibleKey = visible.map((c) => c.code).join(",");
   const countries = useMemo(
     () => globeCountries(visible, isOwner, countryLayerCounts(visible.map((c) => c.code), isOwner)),
-    [visible, isOwner],
+    [visibleKey, isOwner],
   );
   const [shown, setShown] = useState(false);
   const [shapes, setShapes] = useState<GlobeShapes | null>(null);
+  const [edge, setEdge] = useState<CountryCode[]>([]);
+  const onLabelPressRef = useRef(onLabelPress);
+  onLabelPressRef.current = onLabelPress;
   const isPrivateViewRef = useRef(isPrivateView);
   isPrivateViewRef.current = isPrivateView;
 
@@ -111,8 +133,8 @@ export function useGlobeOverview({
   }, [shown, shapes]);
 
   // 地圖圖層：掛上後一直留著（隱藏＝不透明度 0、maxzoom 3 以上不畫），換底圖重掛
-  const paintRef = useRef({ countries, isDark, shown, reducedMotion: false });
-  paintRef.current = { countries, isDark, shown, reducedMotion: prefersReducedMotion() };
+  const paintRef = useRef({ countries, isDark, shown, reducedMotion: false, selected });
+  paintRef.current = { countries, isDark, shown, reducedMotion: prefersReducedMotion(), selected };
   useEffect(() => {
     if (!map || !shapes) return;
     const ensure = () => { try { ensureGlobeLayers(map, shapes, paintRef.current); } catch { /* 樣式重載中：下一次 idle 再掛 */ } };
@@ -143,26 +165,34 @@ export function useGlobeOverview({
       applyGlobePaint(map, paintRef.current);
       if (shown) keepGlobeLayersBelowData(map);
     } catch { /* 樣式重載中：style.load 會重掛 */ }
-  }, [map, shapes, countries, isDark, shown]);
+  }, [map, shapes, countries, isDark, shown, selected]);
 
   // 國碼標籤（Marker）：只在總覽出現時存在；地球背面由 Mapbox 自動隱藏
   useEffect(() => {
     if (!map || !shapes || !shown) return;
     const reduced = prefersReducedMotion();
     const created = countries.map((country) => {
-      const { root, inner } = labelElement(country);
+      const { root, inner } = labelElement(country, compactLabels);
+      inner.addEventListener("pointerdown", () => onLabelPressRef.current?.(country.code));
       if (!isDark) inner.classList.add("is-light");
       if (reduced) inner.classList.add("is-visible");
       const marker = new mapboxgl.Marker({ element: root, ...(country.labelSide ? { anchor: "left" as const, offset: [LABEL_SIDE_GAP, 0] as [number, number] } : { anchor: "center" as const }) }).setLngLat(country.center).addTo(map);
       return { marker, inner };
     });
-    // 地球背面的標籤藏起來（class 不走 transition，轉地球時立刻藏）
-    // 只在地球投影時判斷（衛星底圖是平面投影，沒有背面）
+    // 邊緣（> 60°）與背面的標籤藏起來（class 不走 transition，轉地球時立刻藏），清單交給下方「這一面看不清楚的國家」列。
+    // 只在地球投影時判斷（衛星底圖是平面投影，沒有背面）。清單內容變了才 setState。
+    let lastEdge = "";
     const updateSides = () => {
       const c = map.getCenter();
       let globe = true;
       try { globe = map.getProjection().name === "globe"; } catch { /* 樣式重載中：當作地球 */ }
-      created.forEach(({ inner }, i) => inner.classList.toggle("is-far-side", globe && !isOnNearSide([c.lng, c.lat], countries[i]!.center)));
+      const hidden = new Set(globeEdgeCountries(countries, [c.lng, c.lat], globe));
+      created.forEach(({ inner }, i) => inner.classList.toggle("is-far-side", hidden.has(countries[i]!.code)));
+      const key = [...hidden].join(",");
+      if (key !== lastEdge) {
+        lastEdge = key;
+        setEdge([...hidden]);
+      }
     };
     updateSides();
     map.on("move", updateSides);
@@ -173,13 +203,14 @@ export function useGlobeOverview({
       if (frame) cancelAnimationFrame(frame);
       map.off("move", updateSides);
       map.off("style.load", updateSides);
+      setEdge((prev) => (prev.length ? [] : prev));
       // 淡出後才拿掉（減少動態時立刻拿掉）
       created.forEach(({ inner }) => inner.classList.remove("is-visible"));
       const remove = () => created.forEach(({ marker }) => marker.remove());
       if (reduced) remove();
       else setTimeout(remove, GLOBE_LABEL_FADE_MS);
     };
-  }, [map, shapes, shown, countries, isDark]);
+  }, [map, shapes, shown, countries, isDark, compactLabels]);
 
-  return { shown: shown && shapes !== null, countries };
+  return { shown: shown && shapes !== null, countries, edge };
 }

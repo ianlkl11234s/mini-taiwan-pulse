@@ -235,5 +235,19 @@
   "mobileSheet.collapse": "收起圖層與搜尋",
   "mobileSheet.expand": "展開圖層與搜尋",
   "globe.withData": "{count} 國有資料",
-  "globe.layersUnit": "個圖層"
+  "globe.layersUnit": "個圖層",
+  "globe.cardAria": "{country}概況",
+  "globe.cardSummary": "{layers} 個圖層 · {themes} 個主題",
+  "globe.highlights": "代表圖層",
+  "globe.open": "打開",
+  "globe.openAria": "切換到{country}並打開「{layer}」",
+  "globe.switchTo": "切換到{country}",
+  "globe.viewLayers": "看{country}的圖層",
+  "globe.pin": "釘選",
+  "globe.unpin": "取消釘選",
+  "globe.closeCard": "關閉國家卡",
+  "globe.edgeRow": "這一面看不清楚的國家",
+  "globe.edgeAria": "轉到{country}",
+  "globe.allCountries": "有資料的國家",
+  "globe.seeAll": "在地球上看全部國家"
 }

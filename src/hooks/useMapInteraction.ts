@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { Map as MapboxMap, MapLayerMouseEvent } from "mapbox-gl";
+import type { Map as MapboxMap, MapLayerMouseEvent, MapMouseEvent } from "mapbox-gl";
 import type { Flight, RailTrain, BusVehicle, FeatureInfo, LayerVisibility, RealEstateTooltipInfo } from "../types";
 import { gisHitCandidates, gisHitProperties } from "../map/gisClickQuery";
 import { requireH3 } from "../map/h3Runtime";
@@ -121,6 +121,8 @@ export function useMapInteraction(
   /** 另一個點擊擁有者（例如分析結果面板）接手了這次點擊：作廢 raster／GFW 等仍在路上的非同步 probe，
    *  免得它們晚回來把面板蓋掉。以 ref 保存，呼叫端拿到的是穩定 identity。 */
   const invalidateFeatureRequestRef = useRef(() => { ++featureRequestRef.current; });
+  /** 沒有任何圖層接手的點擊（地球總覽 §5.47 用來點國家）：資料圖層、立體物件、raster／氣候讀值都沒命中才呼叫。 */
+  const unclaimedClickRef = useRef<((e: MapMouseEvent) => void) | null>(null);
 
   const bindEvents = (map: MapboxMap) => {
     if (clickBoundRef.current) return;
@@ -475,7 +477,7 @@ export function useMapInteraction(
           }
         }
         const sampleClimateFallback = (lng: number, lat: number) => {
-          if (!vis?.windField && !vis?.oceanCurrents) { setFeatureInfo(null); return; }
+          if (!vis?.windField && !vis?.oceanCurrents) { setFeatureInfo(null); unclaimedClickRef.current?.(e); return; }
           void sampleClimateFields(
             { wind: !!vis.windField, currents: !!vis.oceanCurrents },
             lng, lat,
@@ -490,6 +492,7 @@ export function useMapInteraction(
               sessionTracker.log("feature_click", { layerType: "climateField" });
             } else {
               setFeatureInfo(null);
+              unclaimedClickRef.current?.(e);
             }
           });
         };
@@ -655,5 +658,6 @@ export function useMapInteraction(
     selectedFlightId, setSelectedFlightId,
     bindEvents,
     invalidateFeatureRequest: invalidateFeatureRequestRef.current,
+    unclaimedClickRef,
   };
 }
