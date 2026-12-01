@@ -35,7 +35,7 @@ const LU_DATA_ENTRY_META: Record<LuDataKey, { theme: string; group: string; zh: 
   luDrinkingWater: { theme: "水資源", group: "自來水", zh: "飲用水蓄水池", alt: "Drinking-water Reservoirs", icon: Droplet, topics: ["盧森堡", "自來水", "蓄水池", "配水池"] },
   luRiverBarriers: { theme: "水資源", group: "水利設施", zh: "河川橫向構造物", alt: "River Barriers", icon: Droplets, topics: ["盧森堡", "堰", "攔河", "魚道"] },
   luWaterProtection: { theme: "環境氣候", group: "土壤地下水", zh: "飲用水保護區", alt: "Drinking-water Protection Zones", icon: Droplet, topics: ["盧森堡", "水源保護區", "地下水"] },
-  luFloodZones: { theme: "災害", group: "淹水", zh: "洪氾區", alt: "Flood Zones", icon: Waves, topics: ["盧森堡", "淹水", "洪水", "洪氾區", "Mosel"] },
+  luFloodZones: { theme: "災害", group: "淹水", zh: "1995 年洪水範圍", alt: "1995 Flood Extent", icon: Waves, topics: ["盧森堡", "淹水", "洪水", "洪氾區", "Mosel"] },
   luEarthquakes: { theme: "災害", group: "地震", zh: "地震", alt: "Earthquakes", icon: Activity, topics: ["盧森堡", "地震", "EMSC"] },
   luMines: { theme: "災害", group: "地層下陷", zh: "礦區與採石場", alt: "Mines & Quarries", icon: Mountain, topics: ["盧森堡", "礦坑", "採石場", "Minette", "地層下陷"] },
   luRadon: { theme: "環境氣候", group: "環境污染", zh: "室內氡氣", alt: "Indoor Radon", icon: Radiation, topics: ["盧森堡", "氡氣", "輻射", "室內空氣"] },

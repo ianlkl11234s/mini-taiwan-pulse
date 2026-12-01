@@ -81,8 +81,6 @@
     },
     "luFloodZones": {
       "layers": [
-        "lu-flood-hqext-fill",
-        "lu-flood-hq100-fill",
         "lu-flood-hist1995-fill"
       ],
       "type": "luFloodZones"
@@ -758,41 +756,13 @@
         "label": "類別",
         "options": [
           {
-            "label": "百年洪水 水深 0–50 cm",
-            "value": "d1"
-          },
-          {
-            "label": "百年洪水 50–100 cm",
-            "value": "d2"
-          },
-          {
-            "label": "百年洪水 100–200 cm",
-            "value": "d3"
-          },
-          {
-            "label": "百年洪水 200–400 cm",
-            "value": "d4"
-          },
-          {
-            "label": "百年洪水 >400 cm",
-            "value": "d5"
-          },
-          {
-            "label": "極端洪水範圍（HQextrem，各水深合併）",
-            "value": "ext"
-          },
-          {
             "label": "1995 年 Alzette 洪水實際範圍",
             "value": "hist1995"
           }
         ],
         "type": "multiSelect",
         "value": [
-          "d1",
-          "d2",
-          "d3",
-          "d4",
-          "d5"
+          "hist1995"
         ]
       },
       {

@@ -140,13 +140,7 @@ const QUAKE_CATS: readonly PhCat[] = [
   idc("station", CYAN, "地震監測站", "Seismic station", "地震観測点", { parts: ["lu-seismic-stations-circle"] }),
 ];
 const FLOOD_CATS: readonly PhCat[] = [
-  idc("d1", "#93c5fd", "百年洪水 水深 0–50 cm", "100-year flood, depth 0–50 cm", "100 年洪水 水深 0–50 cm", { parts: ["lu-flood-hq100-fill"] }),
-  idc("d2", "#60a5fa", "百年洪水 50–100 cm", "100-year flood, 50–100 cm", "100 年洪水 50–100 cm", { parts: ["lu-flood-hq100-fill"] }),
-  idc("d3", BLUE, "百年洪水 100–200 cm", "100-year flood, 100–200 cm", "100 年洪水 100–200 cm", { parts: ["lu-flood-hq100-fill"] }),
-  idc("d4", "#1d4ed8", "百年洪水 200–400 cm", "100-year flood, 200–400 cm", "100 年洪水 200–400 cm", { parts: ["lu-flood-hq100-fill"] }),
-  idc("d5", "#1e3a8a", "百年洪水 >400 cm", "100-year flood, >400 cm", "100 年洪水 >400 cm", { parts: ["lu-flood-hq100-fill"] }),
-  idc("ext", CYAN, "極端洪水範圍（HQextrem，各水深合併）", "Extreme flood extent (HQextreme, all depths)", "極端洪水の範囲（HQextreme、全水深）", { parts: ["lu-flood-hqext-fill"] }),
-  idc("hist1995", MAGENTA, "1995 年 Alzette 洪水實際範圍", "1995 Alzette flood, observed extent", "1995 年 Alzette 洪水の実績範囲", { parts: ["lu-flood-hist1995-fill"] }),
+  idc("hist1995", BLUE, "1995 年 Alzette 洪水實際範圍", "1995 Alzette flood, observed extent", "1995 年 Alzette 洪水の実績範囲"),
 ];
 const RADON_CATS: readonly PhCat[] = [
   idc("r0", "#fde68a", "<100 Bq/m³", "<100 Bq/m³", "<100 Bq/m³"),
@@ -587,25 +581,17 @@ export const LU_DATA_SPECS: readonly LuLayerSpec[] = [
   },
   // ───────── 災害 ─────────
   {
-    key: "luFloodZones", file: "lu_flood_zones.pmtiles", sourceId: "lu-flood-zones", srcMinzoom: 8, srcMaxzoom: 14, color: "#2d82ff", count: 4_734,
-    parts: [
-      fill("lu-flood-hqext-fill", "hqextreme", 8, constGetter("ext"), { fillOpacity: 0.5 }),
-      fill("lu-flood-hq100-fill", "hq100", 8, mapGetter("class", { "1": "d1", "2": "d2", "3": "d3", "4": "d4", "5": "d5" })),
-      fill("lu-flood-hist1995-fill", "hist1995", 8, constGetter("hist1995"), { fillOpacity: 0.5 }),
-    ],
-    cats: FLOOD_CATS, defaultCats: ["d1", "d2", "d3", "d4", "d5"],
-    title: { props: ["river"], fallback: l3("洪氾區", "Flood zone", "浸水想定区域") },
-    fields: [
-      { prop: "depth_class", label: l3("水深級距", "Depth class", "水深区分") },
-      { prop: "event", label: l3("事件", "Event", "事象") },
-      ...CM_FIELDS,
-    ],
+    key: "luFloodZones", file: "lu_flood_zones.pmtiles", sourceId: "lu-flood-zones", srcMinzoom: 8, srcMaxzoom: 14, color: "#2d82ff", count: 74,
+    parts: [fill("lu-flood-hist1995-fill", "hist1995", 8, constGetter("hist1995"))],
+    cats: FLOOD_CATS,
+    title: { props: ["event"], fallback: l3("1995 年洪水範圍", "1995 flood extent", "1995 年洪水範囲") },
+    fields: [...CM_FIELDS],
     legendNotes: [
-      l3("AGE 洪氾圖（2025-04 版）：百年洪水 3,535 面、極端洪水 1,125 面，依水深分級；另附 1995 年 Alzette 洪水實際範圍 74 面。預設只開百年洪水", "AGE flood maps (2025-04): 3,535 polygons for the 100-year flood and 1,125 for the extreme flood, by depth class, plus the observed 1995 Alzette flood (74 polygons). Only the 100-year flood is on by default", "AGE 洪水ハザードマップ（2025-04 版）：100 年洪水 3,535 面・極端洪水 1,125 面（水深別）、1995 年 Alzette 洪水の実績範囲 74 面。初期表示は 100 年洪水のみ"),
-      l3("Mosel 是國界河，市鎮歸屬多取最近者", "The Moselle is a border river, so communes are mostly assigned by nearest polygon", "Mosel は国境河川のため、コミューンは多くが最寄りで割り当て"),
+      l3("AGE 1995 年 Alzette 洪水實際淹水範圍 74 面；z8 起", "AGE observed extent of the 1995 Alzette flood: 74 polygons; from z8", "AGE 1995 年 Alzette 洪水の実績浸水範囲 74 面。z8 以上"),
+      l3("百年與極端洪水潛勢圖尚未上線：本輪抓到的是 _DW 子集（全國合計僅約 0.4 km²），不是完整洪氾區；完整版約 65 萬面，待另做", "100-year and extreme flood hazard maps are not shown yet: the collection fetched this round is a _DW subset (about 0.4 km² nationwide), not the full flood zone; the full version (~650,000 polygons) is pending", "100 年・極端洪水の想定図は未掲載：今回取得したのは _DW サブセット（全国で約 0.4 km²）で完全な浸水想定区域ではない。完全版（約 65 万面）は後日"),
     ],
-    popupNotes: [NEAREST], sourceOrg: `${GP} — AGE (cartes des zones inondables)`, sourceUrl: GP_URL,
-    license: CC0_L, fetchedAt: LU_FETCHED_AT, opacity: 0.6, loading: loading("洪氾區", "flood zones", "浸水想定区域"),
+    popupNotes: [NEAREST], sourceOrg: `${GP} — AGE`, sourceUrl: GP_URL,
+    license: CC0_L, fetchedAt: LU_FETCHED_AT, opacity: 0.6, loading: loading("1995 年洪水範圍", "1995 flood extent", "1995 年洪水範囲"),
   },
   {
     key: "luEarthquakes", file: "lu_earthquakes.pmtiles", sourceId: "lu-earthquakes", srcMinzoom: 5, srcMaxzoom: 14, color: "#d749c7", count: 33,

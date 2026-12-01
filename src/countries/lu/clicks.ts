@@ -45,7 +45,7 @@ export const LU_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   { layers: ["lu-wind-restrictions-fill"], type: "luWindRestrictions" },
   { layers: ["lu-watersheds-fill"], type: "luWatersheds" },
   { layers: ["lu-water-protection-fill", "lu-water-protection-pending-fill"], type: "luWaterProtection" },
-  { layers: ["lu-flood-hqext-fill", "lu-flood-hq100-fill", "lu-flood-hist1995-fill"], type: "luFloodZones" },
+  { layers: ["lu-flood-hist1995-fill"], type: "luFloodZones" },
   { layers: ["lu-mines-minette-fill", "lu-mines-underground-fill"], type: "luMines" },
   { layers: ["lu-radon-fill"], type: "luRadon" },
   { layers: ["lu-waste-old-dumps-fill"], type: "luWasteFacilities" },
