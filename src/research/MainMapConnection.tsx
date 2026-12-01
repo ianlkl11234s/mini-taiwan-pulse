@@ -360,7 +360,7 @@ export function MainMapConnection(props: Props) {
     previous.current = scene;
     controller.current.manual(scene);
   }, [capture, planAnalysisResults]);
-  const renderScene = useCallback(async (requestedScene: Scene, revision: number, patch?: Partial<Scene>): Promise<"ready" | "error"> => {
+  const render = useCallback(async (requestedScene: Scene, revision: number, patch?: Partial<Scene>): Promise<"ready" | "error"> => {
     let scene = requestedScene;
     const run = ++generation.current;
     // P3: the tab attaches at load, so a command or the first snapshot can arrive before App
@@ -572,16 +572,17 @@ export function MainMapConnection(props: Props) {
     }
     return matches ? "ready" : "error";
   }, []);
-  const render = useCallback(async (requestedScene: Scene, revision: number, patch?: Partial<Scene>): Promise<"ready" | "error"> => {
-    try { return await renderScene(requestedScene, revision, patch); }
+  /** D4: render() plus the reason a thrown render error ends up in map_context.sceneFailure. */
+  const renderReportingFailure = useCallback(async (requestedScene: Scene, revision: number, patch?: Partial<Scene>): Promise<"ready" | "error"> => {
+    try { return await render(requestedScene, revision, patch); }
     catch (error) { sceneFailureRef.current = sceneFailureFromError(revision, error); throw error; }
-  }, [renderScene]);
+  }, [render]);
   const connect = useCallback((context: BridgeConnectionContext | null) => {
     setEvidence([]);
     connectionRef.current = context; expiredWarehouseIds.current = new Set();
     controller.current?.stop(); responder.current?.stop(); analysis.current?.clear(); clearAnalysisPresentation(false); analysis.current = context ? new ResearchAnalysisSession(() => latest.current.locked) : null; networkProvider.current = context ? new ValhallaNetworkProvider({ requester: (operation, args) => context.client.networkProvider(context.studyId, context.tabId, operation, args) }) : null; locationLookup.current?.abort("SESSION_REVOKED"); locationLookup.current = null; ++generation.current; ++connectionEpoch.current; previous.current = null; setActivity(null);
     if (latest.current.map) cancelResearchMotion(latest.current.map);
-    controller.current = context ? new StudyController(context, render, () => { setMessage(tr("research.msg.actionFailedMessage")); setActivity({ phase: "error", title: tr("research.msg.actionFailedTitle"), detail: tr("research.msg.actionFailedDetail") }); }) : null;
+    controller.current = context ? new StudyController(context, renderReportingFailure, () => { setMessage(tr("research.msg.actionFailedMessage")); setActivity({ phase: "error", title: tr("research.msg.actionFailedTitle"), detail: tr("research.msg.actionFailedDetail") }); }) : null;
     responder.current = context ? new QueryResponder(context, async (request: BrowserQuery) => {
       const epoch = connectionEpoch.current;
       if (!EXPLORATION_OPERATIONS.has(request.operation)) throw new Error("MAP_EXPLORATION_OPERATION_UNSUPPORTED");
@@ -767,7 +768,7 @@ export function MainMapConnection(props: Props) {
       setMessage(health.state === "recovered" ? tr("research.msg.recoveredMessage") : tr("research.msg.withCode", { title: messages[health.state].title, code: health.code }));
       setActivity(messages[health.state]);
     }) : null;
-  }, [clearAnalysisPresentation, render]);
+  }, [clearAnalysisPresentation, renderReportingFailure]);
   const disconnect = useCallback(() => { setEvidence([]); setCardDraft(null); connect(null); }, [connect]);
   const receive = useCallback((state: StudyState) => { if (state.paused) setActivity({ phase: "complete", title: tr("research.msg.pausedTitle"), detail: tr("research.msg.pausedDetail") }); controller.current?.receive(state); }, []);
   const changeFollowing = (value: boolean) => {
