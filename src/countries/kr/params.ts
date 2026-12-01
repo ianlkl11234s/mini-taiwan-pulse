@@ -5,6 +5,7 @@ import type { LayerParamSpec } from "../../data/layerParamsSpec";
 import { heatmapPalette, krCatFilterSpecs, krMulti, type KrOpt, opacitySlider, scaleSlider } from "../../data/layerParamsSpec";
 import { densePointOpacity } from "../../map/mapStyleScale";
 import { KR_DATA_SPECS } from "./krDataLayers";
+import { KR_SKI_PARAMS } from "./krSkiSpecs";
 
 const KR_OPT_RAIL_NETWORK: KrOpt = [["korail_only", "KORAIL 幹線車站"], ["urban_only", "都市鐵道車站"], ["both", "KORAIL 與都市鐵道共站"]];
 
@@ -59,5 +60,6 @@ export const KR_PACK_PARAMS = {
   krSubstations: [krMulti("krSubstationsCatMask", "電壓等級", KR_OPT_VOLTAGE), opacitySlider("krSubstationsOpacity", densePointOpacity(1_199)), scaleSlider("krSubstationsScale", 1)],
   krPowerTowers: [opacitySlider("krPowerTowersOpacity", densePointOpacity(42_252)), scaleSlider("krPowerTowersScale", 1)],
   krOilGas: [krMulti("krOilGasCatMask", "設施類別", KR_OPT_OIL_GAS), krMulti("krOilGasPipeMask", "管線物質", KR_OPT_PIPELINE), opacitySlider("krOilGasOpacity", 0.6)],
+  ...KR_SKI_PARAMS,
   // <codemod:append KR_PACK_PARAMS>
 } satisfies Partial<Record<KrLayerKey, LayerParamSpec[]>>;

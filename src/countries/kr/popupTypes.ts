@@ -66,4 +66,7 @@ export type KrPopupType =
   | "krUrbanParks"
   | "krWasteDisposalRules"
   | "krWaterLevelStations"
-  | "krWaterQualityStations";
+  | "krWaterQualityStations"
+  | "krSkiAreas"
+  | "krSkiLifts"
+  | "krSkiRuns";

@@ -286,6 +286,7 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     "社福長照",
     "宗教",
     "觀光",
+    "運動休閒",
     "醫療",
     "災害",
     "執法治安",
@@ -2809,6 +2810,12 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [{ title: "點位", layers: [fromManifest("jpReligionGsi"), fromManifest("jpReligionOsm"), fromManifest("jpReligionWikidata")] }],
   },
   {
+    title: "運動休閒",
+    country: "JP",
+    defaultCollapsed: true,
+    groups: [{ title: "滑雪 Ski", layers: [fromManifest("jpSkiAreas"), fromManifest("jpSkiRuns"), fromManifest("jpSkiLifts")] }],
+  },
+  {
     title: "觀光",
     country: "JP",
     defaultCollapsed: true,
@@ -3033,6 +3040,7 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "運動場館", layers: [fromManifest("krSportsFacilities")] },
       { title: "公園 Parks", layers: [fromManifest("krUrbanParks")] },
+      { title: "滑雪 Ski", layers: [fromManifest("krSkiAreas"), fromManifest("krSkiRuns"), fromManifest("krSkiLifts")] },
     ],
   },
   {
@@ -5564,6 +5572,7 @@ const THEME_MACRO_GROUPS: Readonly<Record<ThemeScope, Readonly<Record<string, La
     "社福長照": "publicLife",
     "宗教": "publicLife",
     "觀光": "publicLife",
+    "運動休閒": "publicLife",
     "醫療": "safety",
     "災害": "safety",
     "執法治安": "safety",
@@ -6015,6 +6024,7 @@ const THEME_NAMES: Readonly<Record<ThemeScope, Readonly<Record<string, ThemeName
     "社福長照": { zh: "社福長照", sub: "社会福祉・介護" },
     "宗教": { zh: "宗教", sub: "宗教" },
     "觀光": { zh: "觀光", sub: "観光" },
+    "運動休閒": { zh: "運動休閒", sub: "スポーツ・レジャー" },
     "醫療": { zh: "醫療", sub: "医療" },
     "災害": { zh: "災害", sub: "災害" },
     "執法治安": { zh: "執法治安", sub: "警察・治安" },

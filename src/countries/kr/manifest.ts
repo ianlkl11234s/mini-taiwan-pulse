@@ -8,6 +8,7 @@ import { repPointDense, repPointLayer } from "../../data/repPointLayers";
 import { type KrDataKey } from "./keys";
 import { KR_DATA_SPECS } from "./krDataLayers";
 import { Activity, AlertTriangle, Anchor, BedDouble, Bike, Bus, Cable, Castle, Dam, Droplet, Droplets, Factory, Fish, Flame, Flower, Footprints, Fuel, Gauge, GitBranch, Grid3x3, Hospital, Landmark, Library, type LucideIcon, Map, MapPin, PackageCheck, PartyPopper, PawPrint, PlaneTakeoff, Radio, Route, School, Shield, ShieldAlert, ShieldCheck, Shirt, Siren, Sprout, SquareParking, Sun, Tent, Theater, TrainFront, TrainTrack, Trash2, TreeDeciduous, TreePine, Trees, Users, Video, Volume2, Waves, Zap } from "lucide-react";
+import { KR_SKI_MANIFEST } from "./krSkiLayers";
 
 /** 南韓第 3–5 波 18 層（規格 SSOT 在 krDataLayers.ts；位置比照台灣同類主題與群組）。 */
 const KR_DATA_ENTRY_META: Record<KrDataKey, { theme: string; group: string; zh: string; alt: string; icon: LucideIcon; dataset: string; description: string; topics: string[]; processing: string; note: string }> = {
@@ -579,5 +580,7 @@ export const KR_PACK_MANIFEST = {
     description: "南韓油氣設施與管線（OpenStreetMap 補缺，覆蓋稀疏）",
     topics: ["南韓", "油氣", "煉油", "LNG", "管線", "能源", "OSM"],
   },
+  // 滑雪（2026-12-01，OSM 經 OpenSkiMap 整理）
+  ...KR_SKI_MANIFEST,
   // <codemod:append KR_PACK_MANIFEST>
 } satisfies Record<Exclude<KrLayerKey, "statsKrAgeOldShareSgg" | "statsKrAgeOldShareSido" | "statsKrAgeWorkingShareSgg" | "statsKrAgeWorkingShareSido" | "statsKrAgeYoungShareSgg" | "statsKrAgeYoungShareSido" | "statsKrAgingIndexSgg" | "statsKrAgingIndexSido" | "statsKrDwellingsSgg" | "statsKrDwellingsSido" | "statsKrEmployeesSgg" | "statsKrEmployeesSido" | "statsKrEstablishmentsSgg" | "statsKrEstablishmentsSido" | "statsKrFireDamageSgg" | "statsKrFireDamageSido" | "statsKrFireDeathsSgg" | "statsKrFireDeathsSido" | "statsKrFireIncidentsPer10kSgg" | "statsKrFireIncidentsPer10kSido" | "statsKrFireIncidentsSgg" | "statsKrFireIncidentsSido" | "statsKrFireInjuriesSgg" | "statsKrFireInjuriesSido" | "statsKrHouseholdSizeSgg" | "statsKrHouseholdsSgg" | "statsKrHouseholdsSido" | "statsKrMeanAgeSgg" | "statsKrMeanAgeSido" | "statsKrPopulationDensitySgg" | "statsKrPopulationDensitySido" | "statsKrPopulationFemaleSgg" | "statsKrPopulationFemaleSido" | "statsKrPopulationMaleSgg" | "statsKrPopulationMaleSido" | "statsKrPopulationSgg" | "statsKrPopulationSido" | "statsKrSeoulDayNightRatioSgg" | "statsKrSeoulLivingPopDaySgg" | "statsKrSeoulLivingPopNightSgg" | "statsKrSeoulLivingPopSgg" | "statsKrSexRatioSgg" | "statsKrSexRatioSido" | "statsKrTrafficAccidentsPer10kSgg" | "statsKrTrafficAccidentsPer10kSido" | "statsKrTrafficAccidentsSgg" | "statsKrTrafficAccidentsSido" | "statsKrTrafficDeathsSgg" | "statsKrTrafficDeathsSido" | "statsKrTrafficInjuriesSgg" | "statsKrTrafficInjuriesSido" | "statsKrTrafficSeriousInjuriesSgg" | "statsKrTrafficSeriousInjuriesSido">, LayerManifestEntry>;

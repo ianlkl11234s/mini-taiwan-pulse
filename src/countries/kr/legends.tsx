@@ -5,10 +5,12 @@ import { KrAdminBoundariesLegend } from "../../components/legend/urbanFormLegend
 import { KR_DATA_KEYS } from "./keys";
 import { KrEcologyNaturalnessLegend, KrWasteDisposalRulesLegend } from "./krEcoWasteLegends";
 import { KrAirportsLegend, KrBusStopsLegend, KrDataLegend, KrFuelStationsLegend, KrNationalRoadsLegend, KrOilGasLegend, KrPortsLegend, KrPowerLinesLegend, KrPowerPlantsLegend, KrPowerTowersLegend, KrRailLinesLegend, KrRailStationsLegend, KrRenewablesLegend, KrSubstationsLegend } from "./krLegends";
+import { KR_SKI_LEGENDS } from "./krSkiLayers";
 
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("KR", n)。 */
 export const KR_PACK_LEGEND_SLOTS: Readonly<Record<number, readonly LegendEntry[]>> = {
   1: [
+  ...KR_SKI_LEGENDS,
   { id: "krAdminBoundaries", render: () => <KrAdminBoundariesLegend /> },
   { id: "krEcologyNaturalness", render: () => <KrEcologyNaturalnessLegend /> },
   { id: "krWasteDisposalRules", render: () => <KrWasteDisposalRulesLegend /> },

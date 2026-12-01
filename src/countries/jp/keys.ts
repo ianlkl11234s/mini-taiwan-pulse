@@ -85,6 +85,9 @@ export const JP_LAYER_KEYS = [
   "jpReligionOsm",
   "jpReligionWikidata",
   "jpSchools",
+  "jpSkiAreas",
+  "jpSkiLifts",
+  "jpSkiRuns",
   "jpStations",
   "jpTrafficAccidents2025",
   "jpWaterAgriculturalPonds",
@@ -112,3 +115,7 @@ export const JP_LAYER_KEYS = [
   "jpZoningUseDistricts",
 ] as const;
 export type JpLayerKey = (typeof JP_LAYER_KEYS)[number];
+
+/** 滑雪圖層 key（2026-12-01，規格在 data/skiLayerShared.ts、國家檔 jpSkiLayers.tsx）。 */
+export const JP_SKI_KEYS = ["jpSkiAreas", "jpSkiLifts", "jpSkiRuns"] as const;
+export type JpSkiKey = (typeof JP_SKI_KEYS)[number];

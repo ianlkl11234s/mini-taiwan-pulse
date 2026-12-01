@@ -1,5 +1,5 @@
 {
-  "count": 106,
+  "count": 109,
   "gisLayers": {
     "jmaAmedas": {
       "layers": [
@@ -385,6 +385,33 @@
         "jp-schools-circle"
       ],
       "type": "jpSchools"
+    },
+    "jpSkiAreas": {
+      "layers": [
+        "jp-ski-areas-circle"
+      ],
+      "type": "jpSkiAreas"
+    },
+    "jpSkiAreas#2": {
+      "layers": [
+        "jp-ski-areas-line",
+        "jp-ski-areas-fill"
+      ],
+      "type": "jpSkiAreas"
+    },
+    "jpSkiLifts": {
+      "layers": [
+        "jp-ski-lifts-line",
+        "jp-ski-lifts-closed-line"
+      ],
+      "type": "jpSkiLifts"
+    },
+    "jpSkiRuns": {
+      "layers": [
+        "jp-ski-runs-line",
+        "jp-ski-runs-unknown-line"
+      ],
+      "type": "jpSkiRuns"
     },
     "jpStations": {
       "layers": [
@@ -9025,6 +9052,157 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "jpSkiAreas": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "營運中",
+            "value": "operating"
+          },
+          {
+            "label": "停業（disused）",
+            "value": "disused"
+          },
+          {
+            "label": "廢棄（abandoned）",
+            "value": "abandoned"
+          },
+          {
+            "label": "狀態未標示",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "operating",
+          "disused",
+          "abandoned",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "jpSkiLifts": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "箱型纜車、空中纜車",
+            "value": "aerial"
+          },
+          {
+            "label": "吊椅",
+            "value": "chair"
+          },
+          {
+            "label": "拖牽式（T 型、繩索等）",
+            "value": "surface"
+          },
+          {
+            "label": "魔毯",
+            "value": "carpet"
+          },
+          {
+            "label": "鋼索鐵道",
+            "value": "funicular"
+          },
+          {
+            "label": "其他類型",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "aerial",
+          "chair",
+          "surface",
+          "carpet",
+          "funicular",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      }
+    ],
+    "jpSkiRuns": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "初級（綠）",
+            "value": "easy"
+          },
+          {
+            "label": "中級（紅）",
+            "value": "intermediate"
+          },
+          {
+            "label": "上級（現場標黑色，地圖畫淺灰）",
+            "value": "advanced"
+          },
+          {
+            "label": "自由滑行（非整備，橘）",
+            "value": "freeride"
+          },
+          {
+            "label": "未標難度（虛線）",
+            "value": "unknown"
+          },
+          {
+            "label": "越野滑雪道",
+            "value": "nordic"
+          },
+          {
+            "label": "雪橇、雪地健行等",
+            "value": "other_use"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "easy",
+          "intermediate",
+          "advanced",
+          "freeride",
+          "unknown",
+          "nordic",
+          "other_use"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
       }
     ],
     "jpStations": [

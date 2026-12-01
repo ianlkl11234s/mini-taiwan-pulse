@@ -1,6 +1,7 @@
 // 日本國家包：clicks.ts（B1 P5a；由 scripts/layers/move-country-pack.ts 從中央登記簿搬來，之後就在這裡維護）。
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
 import type { GisLayerEntry } from "../../map/gisClickRegistry";
+import { JP_SKI_FILL_CLICKS, JP_SKI_LINE_CLICKS } from "./jpSkiLayers";
 
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("JP", n)。 */
 export const JP_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry[]>> = {
@@ -82,6 +83,8 @@ export const JP_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   { layers: ["jp-water-jpWaterLakes"], type: "jpWaterLakes" },
   ],
   4: [
+  ...JP_SKI_LINE_CLICKS, // 滑雪點、線
+  ...JP_SKI_FILL_CLICKS, // 滑雪場範圍面：小面，排在自然公園等大面之前（雪場多在國立公園內）
   // 日本 Japan 面層：小面 → 大面，排在**所有點層之後**（車站 / 宗教三源 / 學校 / 鐵道線）。
   // ⚠️ 縣界 fill 覆蓋全日本且 tab 開啟時預設開，若排在點層之前會吃掉所有點擊
   // → 車站與宗教點永遠開不出 popup。機場 footprint 也是面，同理排點層後。

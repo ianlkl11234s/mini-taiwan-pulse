@@ -2,6 +2,7 @@
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
 import type { GisLayerEntry } from "../../map/gisClickRegistry";
 import { KR_ECO_CLICK_LAYER_IDS, KR_WASTE_CLICK_LAYER_IDS } from "./krEcoWasteTypes";
+import { KR_SKI_FILL_CLICKS, KR_SKI_LINE_CLICKS } from "./krSkiLayers";
 
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("KR", n)。 */
 export const KR_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry[]>> = {
@@ -60,6 +61,7 @@ export const KR_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   { layers: ["kr-oil-gas-pts-facility-circle", "kr-oil-gas-pts-pipeline-circle", "kr-oil-gas-point", "kr-oil-gas-pipelines-line", "kr-oil-gas-line", "kr-oil-gas-fill"], type: "krOilGas" },
   ],
   2: [
+  ...KR_SKI_LINE_CLICKS, // 滑雪點、線（面在本國面層段）
   { layers: ["kr-bus-stops-circle"], type: "krBusStops" },
   { layers: ["kr-power-towers-circle"], type: "krPowerTowers" },
   { layers: ["kr-power-lines-line", "kr-power-cables-line"], type: "krPowerLines" },
@@ -77,6 +79,7 @@ export const KR_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   { layers: [...KR_WASTE_CLICK_LAYER_IDS], type: "krWasteDisposalRules" },
   { layers: [...KR_ECO_CLICK_LAYER_IDS], type: "krEcologyNaturalness" },
   // 南韓：三層級一次只開一層
+  ...KR_SKI_FILL_CLICKS, // 滑雪場範圍面：小面，排在行政界大面之前
   { layers: ["kr-admin-emd-fill", "kr-admin-sgg-fill", "kr-admin-sido-fill"], type: "krAdminBoundaries" },
   ],
   3: [
