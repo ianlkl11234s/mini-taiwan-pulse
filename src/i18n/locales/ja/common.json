@@ -75,6 +75,7 @@
   "panel.simulation.short": "シミュ",
   "panel.close": "{title}を閉じる",
   "rail.datasource": "データソース",
+  "rail.locations": "地点検索",
   "rail.intel": "リアルタイム情報",
   "rail.satellite": "衛星情報",
   "rail.monitor": "モニターモード",

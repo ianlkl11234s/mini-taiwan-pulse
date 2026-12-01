@@ -32,6 +32,7 @@
   "legend.urban.unvalued": "評価なし（非市場建物）",
   "legend.urban.nightNote": "階数が高いほど明るい · オレンジと白が交錯 · ダーク背景地図推奨",
   "legend.urban.valueNote": "建物＋土地の時価合計（土地価格は実取引単価に含む）· 台湾全体の市場合計 ≈ 204兆台湾ドル · 建物単位はz13以上",
+  "legend.urban.coverageNote": "建物形状は GlobalBuildingAtlas 由来で、OSM が疎な地域（例：中和・永和）では網羅が不十分です。空白は建物なしを意味しません",
   "legend.urban.propertyValueAttribution": "© GlobalBuildingAtlas (TUM) · Zhu et al. 2025 · CC BY-NC 4.0 + 内政部 実価登録",
   "legend.urban.adminTitle": "不動産時価総額 · {level}",
   "legend.urban.adminMissing": "ソース欠損（0ではない）",

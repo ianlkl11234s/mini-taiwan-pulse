@@ -11,7 +11,7 @@ import {
   jmaMinuteBucketIso, jmaPhenologyCode, jmaRainyPhase, jmaSignedDays,
 } from "../jmaPointTypes";
 import {
-  amedasProps, buildJmaRainySnapshot, buildPhenologyFC, daysPastNormal, jmaCoverageGate, jmaTimeRequest,
+  amedasProps, buildJmaRainySnapshot, buildPhenologyFC, daysPastNormal, jmaClampToCoverageTo, jmaCoverageGate, jmaTimeRequest,
   parseJmaCoverage, seasonalLabel, snowcapProps, wbgtProps,
 } from "../../countries/jp/jmaLiveLoaders";
 import { jmaRainyColorExpr, jmaRainyFilter, jmaRainyRegionForCode } from "../../countries/jp/useJmaRainySeasonLayer";
@@ -82,6 +82,13 @@ describe("涵蓋檢查（未涵蓋 ≠ 沒有）", () => {
 
   it("coverage 取不到時不擋（交給 RPC 回 0 列）", () => {
     expect(jmaCoverageGate(undefined, ts("2020-01-01T00:00:00Z"), now)).toBe("ok");
+  });
+
+  it("RV27-3：t 晚於 coverage_to（時鐘偏快）時限制在 coverage_to；其他情況原樣", () => {
+    expect(jmaClampToCoverageTo("jmaAmedas", cov, ts("2026-10-15T18:30:00Z"))).toBe(ts(cov?.toIso as string));
+    expect(jmaClampToCoverageTo("jmaAmedas", cov, ts("2026-10-12T05:00:00Z"))).toBe(ts("2026-10-12T05:00:00Z"));
+    expect(jmaClampToCoverageTo("jmaAmedas", undefined, 123)).toBe(123);
+    expect(jmaClampToCoverageTo("jmaSakura", cov, ts("2099-01-01T00:00:00Z"))).toBe(ts("2099-01-01T00:00:00Z"));
   });
 });
 

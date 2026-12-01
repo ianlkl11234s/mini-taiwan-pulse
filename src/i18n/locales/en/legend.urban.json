@@ -32,6 +32,7 @@
   "legend.urban.unvalued": "Not valued (non-market building)",
   "legend.urban.nightNote": "Higher floors glow brighter · orange and white mix · best on a dark basemap",
   "legend.urban.valueNote": "Building + land market value (land is already included in the transaction unit price) · island-wide market total ≈ NT$204 trillion · per-building view from z13",
+  "legend.urban.coverageNote": "Footprints come from GlobalBuildingAtlas; coverage is incomplete where OSM is sparse (e.g. Zhonghe/Yonghe) — blank areas do not mean no buildings",
   "legend.urban.propertyValueAttribution": "© GlobalBuildingAtlas (TUM) · Zhu et al. 2025 · CC BY-NC 4.0 + Ministry of the Interior actual price registration",
   "legend.urban.adminTitle": "Total property market value · {level}",
   "legend.urban.adminMissing": "Missing in source (not 0)",

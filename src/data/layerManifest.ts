@@ -8656,7 +8656,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: null,
     popup: "weatherStation",
     params: { count: 2, kinds: ["slider", "slider"] },
-    description: "中央氣象署地面氣象測站點位（點擊看該站即時觀測）",
+    description: "中央氣象署地面氣象測站點位（點擊看站點屬性；即時觀測尚未接入）",
     topics: ["環境", "氣象", "測站"],
   },
 
