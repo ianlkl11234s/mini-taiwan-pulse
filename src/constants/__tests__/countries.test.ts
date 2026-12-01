@@ -365,6 +365,21 @@ describe("countries", () => {
     expect(countryForPoint(lng, lat)).not.toBe("EE");
   });
 
+  // 荷蘭第 0 波（2026-12-01）：歐洲本土與 Wadden 群島歸荷蘭；比利時、德國邊境城鎮不在 NL（Baarle-Hertog 比利時飛地是已知限制，不測）
+  it.each([
+    ["Amsterdam", 4.9, 52.37], ["Rotterdam", 4.48, 51.92], ["Den Haag", 4.31, 52.08], ["Groningen", 6.57, 53.22], ["Maastricht", 5.69, 50.85],
+    ["Vaals", 6.02, 50.77], ["Kerkrade", 6.06, 50.87], ["Cadzand", 3.41, 51.37], ["Nieuweschans", 7.209, 53.182], ["Texel", 4.8, 53.05],
+    ["Schiermonnikoog", 6.2, 53.48], ["Baarle-Nassau", 4.93, 51.44], ["Eijsden", 5.72, 50.78], ["Hulst", 4.05, 51.28],
+  ] as const)("%s 屬於荷蘭", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).toBe("NL");
+  });
+  it.each([
+    ["Antwerpen（比利時）", 4.4, 51.22], ["Aachen（德國）", 6.08, 50.78], ["Emden（德國）", 7.21, 53.37], ["Knokke（比利時）", 3.29, 51.35],
+    ["Liège（比利時）", 5.57, 50.63], ["Gronau（德國）", 7.04, 52.21], ["Borkum（德國）", 6.68, 53.59],
+  ] as const)("%s 不屬於荷蘭", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).not.toBe("NL");
+  });
+
   // 挪威第 0 波（2026-12-01）：本土歸挪威；瑞典、芬蘭、俄羅斯邊境與 Svalbard、Jan Mayen 不在 NO
   it.each([
     ["Oslo", 10.75, 59.91], ["Bergen", 5.32, 60.39], ["Stavanger", 5.73, 58.97], ["Kristiansand", 7.99, 58.15], ["Mandal", 7.46, 58.03], ["Lindesnes", 7.047, 57.983],

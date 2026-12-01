@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
 import * as THREE from "three";
 import type { TrackFrame } from "../gfw-v4-bench/types";
+import mapboxgl from "mapbox-gl";
+import { setMercatorEngine } from "../utils/coordinates";
 import { cullGfwV4Frame, GfwV4TrackScene } from "./GfwV4TrackScene";
+
+setMercatorEngine(mapboxgl.MercatorCoordinate);
 
 describe("GfwV4TrackScene viewport culling", () => {
   it("keeps complete same-coordinate members and only visible geometry", () => {

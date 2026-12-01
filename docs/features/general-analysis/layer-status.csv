@@ -2317,3 +2317,41 @@ eeKeyHabitats,森林關鍵棲地 Woodland Key Habitats,EE,愛沙尼亞,自然保
 eeMires,沼澤 Mires,EE,愛沙尼亞,自然保育,custom,verified,ee_mires,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"愛沙尼亞EELIS 沼澤調查 11,514 處（2009–2012 年為主）：依整體評價 A–D 分色；調查員姓名不輸出"
 usAdminBoundaries,行政區界 Administrative Boundaries,US,美國,底圖,custom,verified,us_admin_boundaries,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"美國行政區界（51 州、3,144 郡；Census CB 2025）"
 usPopulation,人口密度 Population Density（ACS 2020–2024）,US,美國,人口社經,custom,verified,us_population,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,美國人口與人口密度（ACS 2020–2024 5 年估計；州、郡、普查區三層級）
+nlAdminBoundaries,行政區界 Administrative Boundaries,NL,荷蘭,底圖,custom,verified,nl_admin_boundaries,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"荷蘭CBS Gebiedsindelingen 2026：省 12、市鎮 342（陸域面）；區（wijk）用 2025 版 3,423 個"
+nlBathingSites,游泳水域 Bathing Sites,NL,荷蘭,觀光,custom,verified,nl_bathing_sites,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,荷蘭省與國管水域的官方游泳地點 739 處（歐盟游泳水指令登記）
+nlCemeteries,墓園 Cemeteries,NL,荷蘭,宗教,custom,verified,nl_cemeteries,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"荷蘭RCE 地景圖集「荷蘭墓園」4,285 處；z9 起；攝影者姓名不輸出"
+nlCoastline,基準海岸線 Basic Coastline,NL,荷蘭,海洋,custom,verified,nl_coastline,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,荷蘭Rijkswaterstaat 基準海岸線 18 段：法定的沙灘海岸線位置，海岸後退超過此線就補沙
+nlCyclingNetwork,自行車路網 Cycle Network,NL,荷蘭,交通,custom,verified,nl_cycling_network,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"荷蘭Rijkswaterstaat 自行車資產（fietsareaal）節點網路線段 19,099 段；節點編號點位無開放向量；z8 起"
+nlEarthquakes,地震 Earthquakes,NL,荷蘭,災害,custom,verified,nl_earthquakes,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"荷蘭KNMI 地震目錄 5,514 筆（1911 起），Groningen 天然氣田一帶以誘發地震為主；爆炸、採石、音爆預設不開；點大小＝規模"
+nlEvCharging,充電站 EV Charging,NL,荷蘭,能源,custom,verified,nl_ev_charging,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"荷蘭NDW 公共充電點（AFIR 開放資料）75,409 處（一地點一點）；z10 起畫點、低縮放熱區；地址不輸出"
+nlFireStations,消防站 Fire Stations,NL,荷蘭,執法治安,custom,verified,nl_fire_stations,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"荷蘭OpenStreetMap amenity=fire_station 1,014 處；NIPV 官方消防站名冊沒有下載管道"
+nlFisheriesMeasures,北海漁業管制區 North Sea Fisheries Measures,NL,荷蘭,海洋,custom,verified,nl_fisheries_measures,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,荷蘭RVO 北海漁業管制區 32 面（禁漁、限網具等）
+nlFuelStations,加油站 Fuel Stations,NL,荷蘭,能源,custom,verified,nl_fuel_stations,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"荷蘭OpenStreetMap amenity=fuel 4,060 處；無官方全國名冊"
+nlGroundwaterWells,地下水監測井 Groundwater Monitoring Wells,NL,荷蘭,環境氣候,custom,verified,nl_groundwater_wells,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"荷蘭BRO 地下水監測井（GMW）98,629 口（含已拆除，預設不開）；z11 起畫點、低縮放熱區；所有權人不輸出"
+nlHospitals,醫院 Hospitals,NL,荷蘭,醫療,custom,verified,nl_hospitals,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,荷蘭歐盟 GISCO 醫療設施（荷蘭）醫院院區 250 處（含門診分院）；急診、病床數來源未填，不顯示
+nlIndustrialFacilities,工業設施 Industrial Facilities,NL,荷蘭,環境氣候,custom,verified,nl_industrial_facilities,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,荷蘭Rijkswaterstaat 生產與工業設施（INSPIRE PF）445 處；z8 起；個人商號名稱不顯示
+nlMainRoads,國道與省道 National & Provincial Roads,NL,荷蘭,交通,custom,verified,nl_main_roads,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"荷蘭Rijkswaterstaat 全國道路檔（NWB）國道 20,447 段、省道 71,573 段；市道與水利會道路不含"
+nlMonuments,國定古蹟 National Monuments,NL,荷蘭,文化,custom,verified,nl_monuments,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"荷蘭RCE 國定古蹟（rijksmonument）63,118 筆；z11 起畫點、低縮放熱區"
+nlMuseums,博物館 Museums,NL,荷蘭,文化,custom,verified,nl_museums,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,荷蘭RCE「荷蘭博物館」名冊 629 館
+nlNationalParks,國家公園 National Parks,NL,荷蘭,自然保育,custom,verified,nl_national_parks,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,荷蘭RVO 國家公園 21 處
+nlNatura2000,Natura 2000 保護區 Natura 2000,NL,荷蘭,自然保育,custom,verified,nl_natura2000,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,荷蘭RVO Natura 2000 保護區 162 處、209 塊面（含 Waddenzee、北海海域）
+nlOilGas,油氣設施 Oil & Gas Facilities,NL,荷蘭,能源,custom,verified,nl_oil_gas,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,荷蘭NLOG（TNO）油氣與地熱設施 655 處，含北海平台；已除役、已移除預設不開
+nlPoliceStations,警察局 Police Stations,NL,荷蘭,執法治安,custom,verified,nl_police_stations,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,荷蘭OpenStreetMap amenity=police 463 處；警方官方 API 從本機連線被拒（403），先用 OSM
+nlPopulation,人口密度 Population Density,NL,荷蘭,人口社經,custom,verified,nl_population,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"荷蘭CBS 表 86358NED（Kerncijfers wijken en buurten 2026，2026-01-01 人口），342 市鎮合計 18,130,208＝全國值；級距依荷蘭分布，與其他國家不可直接比色"
+nlPortsAirports,機場與港區 Airports & Ports,NL,荷蘭,交通,custom,verified,nl_ports_airports,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"荷蘭Kadaster TOP10NL 運輸網：機場面 26、港區面 2,130（未分級，含小碼頭）"
+nlPostAtm,"郵局、ATM 與銀行 Post, ATMs & Banks",NL,荷蘭,基礎建設,custom,verified,nl_post_atm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"荷蘭OpenStreetMap 郵局 483、ATM 4,853、銀行 496（只取點）；PostNL 代辦點多標在商店，覆蓋率依 OSM"
+nlPowerGrid,電網 Power Grid,NL,荷蘭,能源,custom,verified,nl_power_grid,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"荷蘭OpenStreetMap 輸電線與電纜 20,276 段（虛線＝地下、海底電纜）、變電所 6,173 處（z9 起）；TenneT 官方網路圖不開放"
+nlPowerPlants,發電廠 Power Plants,NL,荷蘭,能源,custom,verified,nl_power_plants,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,荷蘭OpenStreetMap power=plant 872 處（含太陽能場、生質、燃氣、Borssele 核電廠）；官方電廠點位找不到開放資料
+nlPrimaryDikes,主要堤防 Primary Flood Defences,NL,荷蘭,水資源,custom,verified,nl_primary_dikes,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,荷蘭Rijkswaterstaat 主要水防設施（NBPW）堤段 237 段；依水法規定的每年淹水機率分色，不是實際淹水潛勢
+nlPumpingStations,抽水站 Pumping Stations,NL,荷蘭,水資源,custom,verified,nl_pumping_stations,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"荷蘭水利會資產（IMWA）抽水站 8,563 座；z8 起"
+nlRailways,鐵路與車站 Railways & Stations,NL,荷蘭,交通,custom,verified,nl_railways,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,荷蘭ProRail 路線中心線 612 段、車站 419 處（含 ProRail 登記的跨境對接站，落在國外的不畫）
+nlRamsarWetlands,Ramsar 濕地 Ramsar Wetlands,NL,荷蘭,自然保育,custom,verified,nl_ramsar_wetlands,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,荷蘭RVO Ramsar 濕地 43 處、537 塊面
+nlRoadStructures,國管橋梁與隧道 National Bridges & Tunnels,NL,荷蘭,交通,custom,verified,nl_road_structures,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"荷蘭Rijkswaterstaat 地理資產登記（GRAR）橋、高架橋、隧道、水工等 57,583 面，以國道與國有航道沿線為主（部分由市、省、水利會管理）；z11 起"
+nlSafetyRegions,安全區與法院轄區 Safety Regions & Court Districts,NL,荷蘭,執法治安,custom,verified,nl_safety_regions,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,荷蘭CBS 區域劃分 2025：安全區 25、法院轄區 11（虛線）
+nlShellfishPlots,貝類養殖地塊 Shellfish Culture Plots,NL,荷蘭,海洋,custom,verified,nl_shellfish_plots,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"荷蘭RVO 貝類（淡菜、牡蠣）養殖租用地塊 1,477 塊，多在 Oosterschelde 與 Waddenzee；z8 起"
+nlTrafficAccidents,交通事故 Traffic Accidents,NL,荷蘭,交通,custom,verified,nl_traffic_accidents,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"荷蘭Rijkswaterstaat BRON 2024 年事故 126,380 件（死亡、受傷、只有財損）；財損預設不開；z10 起畫點、低縮放熱區"
+nlTransitStops,大眾運輸站 Public Transport Stops,NL,荷蘭,交通,custom,verified,nl_transit_stops,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"荷蘭NDOV Loket 全國站點庫（CHB）營運中站點 23,421 處（一站一點，座標＝各月台平均）；z9 起畫點、低縮放熱區；火車站看「鐵路與車站」"
+nlWastewaterPlants,污水處理廠 Wastewater Treatment Plants,NL,荷蘭,水資源,custom,verified,nl_wastewater_plants,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,荷蘭Rijkswaterstaat 依歐盟都市污水指令 2022 年報告的處理廠 323 座，點大小＝設計容量
+nlWaterBoards,水利會轄區 Water Boards,NL,荷蘭,水資源,custom,verified,nl_water_boards,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,荷蘭Het Waterschapshuis 水利會轄區 21 個：荷蘭治水、堤防與水質由水利會（民選機關）負責，與市鎮、省分開
+nlWaterways,航道 Waterways,NL,荷蘭,交通,custom,verified,nl_waterways,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"荷蘭Rijkswaterstaat 全國航道檔 4,825 段"
+nlWindTurbines,風機 Wind Turbines,NL,荷蘭,能源,custom,verified,nl_wind_turbines,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"荷蘭RIVM 環境地圖集風機（2026-01-01 版）4,263 座，含北海離岸風場；比利時、德國境內的不畫"
