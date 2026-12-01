@@ -581,7 +581,7 @@ export const LU_DATA_SPECS: readonly LuLayerSpec[] = [
   },
   // ───────── 災害 ─────────
   {
-    key: "luFloodZones", file: "lu_flood_zones.pmtiles", sourceId: "lu-flood-zones", srcMinzoom: 8, srcMaxzoom: 14, color: "#2d82ff", count: 74,
+    key: "luFloodZones", file: "lu_flood_1995.pmtiles", sourceId: "lu-flood-zones", srcMinzoom: 8, srcMaxzoom: 14, color: "#2d82ff", count: 74,
     parts: [fill("lu-flood-hist1995-fill", "hist1995", 8, constGetter("hist1995"))],
     cats: FLOOD_CATS,
     title: { props: ["event"], fallback: l3("1995 年 Alzette 洪水實際範圍", "1995 Alzette flood extent", "1995 年 Alzette 洪水の実績範囲") },
