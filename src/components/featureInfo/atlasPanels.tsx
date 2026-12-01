@@ -23,7 +23,7 @@ import {
   LAND_CHANGE_CLASS_OPTIONS, LAND_CHANGE_YEARS,
   SWC_ZONE_TYPE_OPTIONS,
   ALISHAN_RAIL_KIND_OPTIONS, ALISHAN_BRANCH_STATIONS, alishanRailKind, mountainMobileColor, mountainMobileGroupKey, ECO_HOTEL_LEVEL_OPTIONS,
-  NAMR_BUOY_KIND_OPTIONS, AIRPORT_SURFACE_OPTIONS, NP_PARK_OPTIONS,
+  NAMR_BUOY_KIND_OPTIONS, AIRPORT_SURFACE_OPTIONS, NP_PARK_OPTIONS, ITAIWAN_VENUE_OPTIONS,
   HAKKA_SCHOOL_KIND_OPTIONS, SAND_GRAVEL_REG_OPTIONS, WELFARE_POINT_KIND_OPTIONS, EV_MOTO_KIND_OPTIONS, STREETLIGHT_LED_OPTIONS, STREETLIGHT_LED_UNKNOWN_COLOR,
   FREEWAY_SPECIAL_KIND_OPTIONS, FREEWAY_ROADSIDE_KIND_OPTIONS, FREEWAY_ROADKILL_GROUP_OPTIONS, FREEWAY_ECO_FACILITY_OPTIONS, FREEWAY_FAUNA_GROUP_OPTIONS,
   optionColor, type AtlasLayerKey,
@@ -1546,6 +1546,21 @@ function NpSpeciesSitePanel({ props }: Props) {
   </>;
 }
 
+/** 通訊缺口補資料：iTaiwan 公共 Wi-Fi 熱點；一點是一筆登記，來源無開設／停用日期。 */
+function ItaiwanHotspotPanel({ props }: Props) {
+  const i18n = useLocale();
+  const { t } = i18n;
+  const color = optionColor(ITAIWAN_VENUE_OPTIONS, props.venue_type);
+  return <>
+    <Title color={color}>{str(props.name)}</Title>
+    <Row label={t("popup.atlas.itVenue")} value={enumOf("atlasItaiwanVenue", props.venue_type, str(props.venue_type), i18n)} color={color} />
+    <Row field="address" value={str(props.address)} />
+    <Row label={t("popup.atlas.itAgency")} value={str(props.agency)} />
+    <Row label={t("popup.atlas.itMinistry")} value={str(props.ministry)} />
+    <Row field="caution" value={t("popup.atlas.itCaution")} />
+  </>;
+}
+
 /** 縣市＋鄉鎮（上游 county／township 兩欄；英日文依 placeName 轉寫）。 */
 const countyTownship = (p: Record<string, unknown>, i18n: LocaleSnapshot) => {
   const county = str(p.county);
@@ -1960,6 +1975,7 @@ const G53_SOURCES: Record<G53Key, { org: keyof typeof ATLAS_ORGS; dataset: (prop
   airportHeightSurfaces: { org: "caa", dataset: () => "35876" },
   landOfficeJurisdiction: { org: "nlsc", dataset: () => "13045" },
   npSpeciesSites: { org: "nps", dataset: () => "73252" },
+  itaiwanHotspots: { org: "ndc", dataset: () => "5962" },
   hakkaLivingSchools: { org: "hakka", dataset: () => "162475" },
   sandGravelPlants: { org: "gsmb", dataset: () => "32708" },
   countyWelfarePoints: { org: "countyGov", dataset: (p) => (p.source_nid != null ? String(p.source_nid) : "") },
@@ -2018,6 +2034,7 @@ export const ATLAS_PANELS: Record<AtlasLayerKey, FC<Props>> = {
   airportHeightSurfaces: withG53Footer("airportHeightSurfaces", AirportHeightSurfacePanel),
   landOfficeJurisdiction: withG53Footer("landOfficeJurisdiction", LandOfficeJurisdictionPanel),
   npSpeciesSites: withG53Footer("npSpeciesSites", NpSpeciesSitePanel),
+  itaiwanHotspots: withG53Footer("itaiwanHotspots", ItaiwanHotspotPanel),
   hakkaLivingSchools: withG53Footer("hakkaLivingSchools", HakkaLivingSchoolPanel),
   sandGravelPlants: withG53Footer("sandGravelPlants", SandGravelPlantPanel),
   countyWelfarePoints: withG53Footer("countyWelfarePoints", CountyWelfarePointPanel),
@@ -2139,6 +2156,7 @@ export const ATLAS_HEADER_LABELS: Record<AtlasLayerKey, string> = {
   airportHeightSurfaces: manifestZh("airportHeightSurfaces"),
   landOfficeJurisdiction: manifestZh("landOfficeJurisdiction"),
   npSpeciesSites: manifestZh("npSpeciesSites"),
+  itaiwanHotspots: manifestZh("itaiwanHotspots"),
   hakkaLivingSchools: manifestZh("hakkaLivingSchools"),
   sandGravelPlants: manifestZh("sandGravelPlants"),
   countyWelfarePoints: manifestZh("countyWelfarePoints"),

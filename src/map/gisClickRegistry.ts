@@ -597,6 +597,7 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   { layers: ["airport-height-surfaces-fill", "airport-height-surfaces-outline"], type: "airportHeightSurfaces" },
   { layers: ["land-office-jurisdiction-fill"], type: "landOfficeJurisdiction" },
   { layers: ["np-species-sites-circle", "np-species-sites-glow"], type: "npSpeciesSites" },
+  { layers: ["itaiwan-hotspots-circle", "itaiwan-hotspots-glow"], type: "itaiwanHotspots" },
   // 台灣圖層延伸 B7（2026-11-21）：縣市未涵蓋斜線面不可點
   { layers: ["hakka-living-schools-circle", "hakka-living-schools-glow"], type: "hakkaLivingSchools" },
   { layers: ["sand-gravel-plants-circle", "sand-gravel-plants-glow"], type: "sandGravelPlants" },
