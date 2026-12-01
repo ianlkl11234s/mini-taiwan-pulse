@@ -96,6 +96,8 @@ export const NORWAY_THEMES = withoutStatisticsLayers(scopeThemes("NO"));
 export const ESTONIA_THEMES = withoutStatisticsLayers(scopeThemes("EE"));
 /** 荷蘭（2026-12-01 第 0–13 波）：統計不涵蓋。 */
 export const NETHERLANDS_THEMES = withoutStatisticsLayers(scopeThemes("NL"));
+/** 瑞士（2026-12-01 第 0–5、11 波）：統計不涵蓋。 */
+export const SWITZERLAND_THEMES = withoutStatisticsLayers(scopeThemes("CH"));
 /** 中國（2026-11-13 第 0–1 波，站主限定）：底圖、人口、交通、能源；統計不涵蓋。 */
 export const CHINA_THEMES = withoutStatisticsLayers(scopeThemes("CN"));
 /** 波多黎各、關島（2026-11-25 第 0–1 波）：底圖、人口、交通、能源；統計不涵蓋。 */
@@ -178,6 +180,8 @@ export const NORWAY_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(NORWAY_T
 export const ESTONIA_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(ESTONIA_THEMES);
 /** 荷蘭：沿用全站大分類。 */
 export const NETHERLANDS_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(NETHERLANDS_THEMES);
+/** 瑞士：沿用全站大分類。 */
+export const SWITZERLAND_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(SWITZERLAND_THEMES);
 /** 中國：沿用全站大分類。 */
 export const CHINA_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(CHINA_THEMES);
 export const PUERTO_RICO_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(PUERTO_RICO_THEMES);
@@ -206,6 +210,7 @@ const COUNTRY_LAYER_THEMES: Record<CountryCode, { themes: ThemeDef[]; macroGroup
   NO: { themes: NORWAY_THEMES, macroGroups: NORWAY_MACRO_GROUPS },
   EE: { themes: ESTONIA_THEMES, macroGroups: ESTONIA_MACRO_GROUPS },
   NL: { themes: NETHERLANDS_THEMES, macroGroups: NETHERLANDS_MACRO_GROUPS },
+  CH: { themes: SWITZERLAND_THEMES, macroGroups: SWITZERLAND_MACRO_GROUPS },
   CN: { themes: CHINA_THEMES, macroGroups: CHINA_MACRO_GROUPS },
   PR: { themes: PUERTO_RICO_THEMES, macroGroups: PUERTO_RICO_MACRO_GROUPS },
   GU: { themes: GUAM_THEMES, macroGroups: GUAM_MACRO_GROUPS },

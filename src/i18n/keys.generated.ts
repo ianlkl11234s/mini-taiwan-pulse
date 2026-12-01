@@ -259,6 +259,7 @@ export type GeneratedStaticKey =
   | "contextMenu.share"
   | "contextMenu.thisLocation"
   | "country.CA"
+  | "country.CH"
   | "country.CN"
   | "country.EE"
   | "country.FR"
