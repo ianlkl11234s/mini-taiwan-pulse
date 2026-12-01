@@ -1262,6 +1262,9 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("postMailboxes"),
           fromManifest("govServiceOffices"),
           fromManifest("landOfficeJurisdiction"), // 台灣圖層延伸 B3（2026-11-20）
+          fromManifest("laborInsuranceOffices"), // 菸害空間、空杯回收、便民據點（2026-12-01）
+          fromManifest("employmentServiceSites"),
+          fromManifest("taxOffices"),
           fromManifest("communityCenters"),
           fromManifest("convenienceStores"),
           fromManifest("retailMarkets"),
@@ -1704,6 +1707,7 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("wdMixed"),
           fromManifest("wdRecyclingContainer"),
           fromManifest("wdBattery"),
+          fromManifest("cupRecyclePoints"), // 菸害空間、空杯回收、便民據點（2026-12-01）
         ],
       },
       {
@@ -1754,6 +1758,8 @@ const THEME_CATALOG: ThemeDef[] = [
           // 第二批（依系統鏈：治療 → 預防／減害 → 社會復歸；酒駕事故放「執法治安 › 交通事故」）
           fromManifest("harmReductionAlcohol"),
           fromManifest("harmReductionSmokingCessation"),
+          fromManifest("smokeFreePlaces"), // 菸害空間（2026-12-01）
+          fromManifest("designatedSmokingAreas"),
           fromManifest("harmReductionInternetAddiction"),
           fromManifest("harmReductionPrep"),
           fromManifest("harmReductionCondomOutlets"),
