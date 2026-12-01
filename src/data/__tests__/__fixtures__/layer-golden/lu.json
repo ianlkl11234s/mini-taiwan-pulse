@@ -1,0 +1,2069 @@
+{
+  "count": 46,
+  "gisLayers": {
+    "luAdminBoundaries": {
+      "layers": [
+        "lu-admin-canton-fill",
+        "lu-admin-commune-fill"
+      ],
+      "type": "luAdminBoundaries"
+    },
+    "luAirports": {
+      "layers": [
+        "lu-airports-poly-circle",
+        "lu-airports-pt-circle"
+      ],
+      "type": "luAirports"
+    },
+    "luBathingWater": {
+      "layers": [
+        "lu-bathing-water-circle"
+      ],
+      "type": "luBathingWater"
+    },
+    "luBuildings": {
+      "layers": [
+        "lu-buildings-fill"
+      ],
+      "type": "luBuildings"
+    },
+    "luBusinessZones": {
+      "layers": [
+        "lu-business-planned-fill",
+        "lu-business-reclass-fill"
+      ],
+      "type": "luBusinessZones"
+    },
+    "luCemeteries": {
+      "layers": [
+        "lu-cemeteries-osm-circle",
+        "lu-cemeteries-forest-circle"
+      ],
+      "type": "luCemeteries"
+    },
+    "luDrinkingFountains": {
+      "layers": [
+        "lu-drinking-fountains-circle"
+      ],
+      "type": "luDrinkingFountains"
+    },
+    "luDrinkingWater": {
+      "layers": [
+        "lu-drinking-water-circle"
+      ],
+      "type": "luDrinkingWater"
+    },
+    "luEarthquakes": {
+      "layers": [
+        "lu-earthquakes-circle",
+        "lu-seismic-stations-circle"
+      ],
+      "type": "luEarthquakes"
+    },
+    "luEcoConnectivity": {
+      "layers": [
+        "lu-eco-connectivity-line"
+      ],
+      "type": "luEcoConnectivity"
+    },
+    "luEvCharging": {
+      "layers": [
+        "lu-ev-ac-circle",
+        "lu-ev-dc-circle"
+      ],
+      "type": "luEvCharging"
+    },
+    "luFireStations": {
+      "layers": [
+        "lu-fire-stations-circle"
+      ],
+      "type": "luFireStations"
+    },
+    "luFloodZones": {
+      "layers": [
+        "lu-flood-hqext-fill",
+        "lu-flood-hq100-fill",
+        "lu-flood-hist1995-fill"
+      ],
+      "type": "luFloodZones"
+    },
+    "luFuelStations": {
+      "layers": [
+        "lu-fuel-pt-circle",
+        "lu-fuel-poly-circle"
+      ],
+      "type": "luFuelStations"
+    },
+    "luGasPipelines": {
+      "layers": [
+        "lu-gas-pipelines-line",
+        "lu-gas-tanks-circle"
+      ],
+      "type": "luGasPipelines"
+    },
+    "luHikingTrails": {
+      "layers": [
+        "lu-hiking-trails-line"
+      ],
+      "type": "luHikingTrails"
+    },
+    "luIndustrialIed": {
+      "layers": [
+        "lu-industrial-ied-circle"
+      ],
+      "type": "luIndustrialIed"
+    },
+    "luMines": {
+      "layers": [
+        "lu-mines-quarries-circle"
+      ],
+      "type": "luMines"
+    },
+    "luMines#2": {
+      "layers": [
+        "lu-mines-minette-fill",
+        "lu-mines-underground-fill"
+      ],
+      "type": "luMines"
+    },
+    "luMobileBaseStations": {
+      "layers": [
+        "lu-mobile-base-stations-circle"
+      ],
+      "type": "luMobileBaseStations"
+    },
+    "luNatura2000": {
+      "layers": [
+        "lu-natura-habitats-fill",
+        "lu-natura-birds-fill"
+      ],
+      "type": "luNatura2000"
+    },
+    "luParkRide": {
+      "layers": [
+        "lu-park-ride-circle"
+      ],
+      "type": "luParkRide"
+    },
+    "luPopulation": {
+      "layers": [
+        "lu-population-fill"
+      ],
+      "type": "luPopulation"
+    },
+    "luPostalPoints": {
+      "layers": [
+        "lu-postal-points-circle"
+      ],
+      "type": "luPostalPoints"
+    },
+    "luPowerGrid": {
+      "layers": [
+        "lu-power-grid-line",
+        "lu-power-grid-stations-circle"
+      ],
+      "type": "luPowerGrid"
+    },
+    "luPowerPlants": {
+      "layers": [
+        "lu-power-plants-circle"
+      ],
+      "type": "luPowerPlants"
+    },
+    "luPublicForests": {
+      "layers": [
+        "lu-public-forests-fill"
+      ],
+      "type": "luPublicForests"
+    },
+    "luRadon": {
+      "layers": [
+        "lu-radon-fill"
+      ],
+      "type": "luRadon"
+    },
+    "luRailways": {
+      "layers": [
+        "lu-railways-line",
+        "lu-railways-stations-circle"
+      ],
+      "type": "luRailways"
+    },
+    "luRamsar": {
+      "layers": [
+        "lu-ramsar-fill"
+      ],
+      "type": "luRamsar"
+    },
+    "luRemarkableTrees": {
+      "layers": [
+        "lu-remarkable-trees-circle"
+      ],
+      "type": "luRemarkableTrees"
+    },
+    "luRenewables": {
+      "layers": [
+        "lu-renewables-circle"
+      ],
+      "type": "luRenewables"
+    },
+    "luRiverBarriers": {
+      "layers": [
+        "lu-river-barriers-circle"
+      ],
+      "type": "luRiverBarriers"
+    },
+    "luRoadAccidents": {
+      "layers": [
+        "lu-road-accidents-circle"
+      ],
+      "type": "luRoadAccidents"
+    },
+    "luSpeedCameras": {
+      "layers": [
+        "lu-speed-section-line",
+        "lu-speed-fixed-circle"
+      ],
+      "type": "luSpeedCameras"
+    },
+    "luTourism": {
+      "layers": [
+        "lu-tourism-camping-circle",
+        "lu-tourism-hotels-circle",
+        "lu-tourism-offices-circle"
+      ],
+      "type": "luTourism"
+    },
+    "luTransitStops": {
+      "layers": [
+        "lu-transit-stops-circle"
+      ],
+      "type": "luTransitStops"
+    },
+    "luUasZones": {
+      "layers": [
+        "lu-uas-low-fill",
+        "lu-uas-high-fill"
+      ],
+      "type": "luUasZones"
+    },
+    "luVineyards": {
+      "layers": [
+        "lu-vineyards-fill"
+      ],
+      "type": "luVineyards"
+    },
+    "luWasteFacilities": {
+      "layers": [
+        "lu-waste-recycling-circle",
+        "lu-waste-inert-circle",
+        "lu-waste-nonhaz-circle"
+      ],
+      "type": "luWasteFacilities"
+    },
+    "luWasteFacilities#2": {
+      "layers": [
+        "lu-waste-old-dumps-fill"
+      ],
+      "type": "luWasteFacilities"
+    },
+    "luWastewaterPlants": {
+      "layers": [
+        "lu-wastewater-circle"
+      ],
+      "type": "luWastewaterPlants"
+    },
+    "luWaterLevelStations": {
+      "layers": [
+        "lu-water-level-circle"
+      ],
+      "type": "luWaterLevelStations"
+    },
+    "luWaterProtection": {
+      "layers": [
+        "lu-water-protection-fill",
+        "lu-water-protection-pending-fill"
+      ],
+      "type": "luWaterProtection"
+    },
+    "luWatersheds": {
+      "layers": [
+        "lu-watersheds-fill"
+      ],
+      "type": "luWatersheds"
+    },
+    "luWeatherStations": {
+      "layers": [
+        "lu-weather-stations-circle"
+      ],
+      "type": "luWeatherStations"
+    },
+    "luWindRestrictions": {
+      "layers": [
+        "lu-wind-restrictions-fill"
+      ],
+      "type": "luWindRestrictions"
+    },
+    "luZoning": {
+      "layers": [
+        "lu-zoning-fill"
+      ],
+      "type": "luZoning"
+    }
+  },
+  "overlays": {},
+  "params": {
+    "luAdminBoundaries": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "國界",
+            "value": "country"
+          },
+          {
+            "label": "區界（Canton 12）",
+            "value": "canton"
+          },
+          {
+            "label": "舊行政區界（District 3，z6 起）",
+            "value": "district"
+          },
+          {
+            "label": "市鎮界（Commune 100，z7 起）",
+            "value": "commune"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "country",
+          "canton",
+          "district",
+          "commune"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "luAirports": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "機場（含 Findel 國際機場）",
+            "value": "aerodrome"
+          },
+          {
+            "label": "直升機坪",
+            "value": "helipad"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "aerodrome",
+          "helipad"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "luBathingWater": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "官方浴場水域",
+            "value": "site"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "site"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "luBuildings": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "建物輪廓",
+            "value": "building"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "building"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      }
+    ],
+    "luBusinessZones": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "國家計畫新設、擴充的經濟活動區",
+            "value": "planned"
+          },
+          {
+            "label": "要改劃為其他用途的經濟活動區",
+            "value": "reclass"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "planned",
+          "reclass"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      }
+    ],
+    "luCemeteries": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "墓園（OSM，z10 起）",
+            "value": "osm"
+          },
+          {
+            "label": "森林墓園（ANF）",
+            "value": "forest"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "osm",
+          "forest"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "luDrinkingFountains": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "公共飲水台",
+            "value": "fountain"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "fountain"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "luDrinkingWater": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "飲用水蓄水池",
+            "value": "reservoir"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "reservoir"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "luEarthquakes": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "地震",
+            "value": "earthquake"
+          },
+          {
+            "label": "礦場爆破",
+            "value": "mine"
+          },
+          {
+            "label": "岩爆（推定）",
+            "value": "rockburst"
+          },
+          {
+            "label": "地震監測站",
+            "value": "station"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "earthquake",
+          "mine",
+          "rockburst",
+          "station"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "luEcoConnectivity": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "核心棲地",
+            "value": "Kernlebensraum"
+          },
+          {
+            "label": "踏腳石棲地",
+            "value": "Trittstein"
+          },
+          {
+            "label": "連通段",
+            "value": "Verbindungsstrecke"
+          },
+          {
+            "label": "受限段",
+            "value": "Restriktionsstrecke"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "Kernlebensraum",
+          "Trittstein",
+          "Verbindungsstrecke",
+          "Restriktionsstrecke"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "luEvCharging": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "交流充電站（z9 起）",
+            "value": "ac"
+          },
+          {
+            "label": "直流快充站",
+            "value": "dc"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "ac",
+          "dc"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "luFireStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "北區",
+            "value": "NORD"
+          },
+          {
+            "label": "東區",
+            "value": "EST"
+          },
+          {
+            "label": "中區",
+            "value": "CENTRE"
+          },
+          {
+            "label": "南區",
+            "value": "SUD"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "NORD",
+          "EST",
+          "CENTRE",
+          "SUD"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "luFloodZones": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "百年洪水 水深 0–50 cm",
+            "value": "d1"
+          },
+          {
+            "label": "百年洪水 50–100 cm",
+            "value": "d2"
+          },
+          {
+            "label": "百年洪水 100–200 cm",
+            "value": "d3"
+          },
+          {
+            "label": "百年洪水 200–400 cm",
+            "value": "d4"
+          },
+          {
+            "label": "百年洪水 >400 cm",
+            "value": "d5"
+          },
+          {
+            "label": "極端洪水範圍（HQextrem，各水深合併）",
+            "value": "ext"
+          },
+          {
+            "label": "1995 年 Alzette 洪水實際範圍",
+            "value": "hist1995"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "d1",
+          "d2",
+          "d3",
+          "d4",
+          "d5"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      }
+    ],
+    "luFuelStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "加油站",
+            "value": "fuel"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "fuel"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "luGasPipelines": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "油氣化學管線",
+            "value": "pipeline"
+          },
+          {
+            "label": "儲槽（z9 起）",
+            "value": "tank"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "pipeline",
+          "tank"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "luHikingTrails": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "健行步道",
+            "value": "trail"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "trail"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "luIndustrialIed": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "IED 工業排放許可設施",
+            "value": "ied"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "ied"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "luMines": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "地下礦坑",
+            "value": "MINE"
+          },
+          {
+            "label": "地下採石場",
+            "value": "CARR"
+          },
+          {
+            "label": "營運中露天採石場",
+            "value": "quarry"
+          },
+          {
+            "label": "Minette 鐵礦區範圍",
+            "value": "minette"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "MINE",
+          "CARR",
+          "quarry",
+          "minette"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "luMobileBaseStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "行動通訊基地台",
+            "value": "station"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "station"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "luNatura2000": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "棲地保護區（ZSC，Habitats 指令）",
+            "value": "habitats"
+          },
+          {
+            "label": "鳥類保護區（ZPS，Birds 指令）",
+            "value": "birds"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "habitats",
+          "birds"
+        ]
+      },
+      {
+        "label": "透明度 0.40",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.4,
+        "valueText": "0.40"
+      }
+    ],
+    "luParkRide": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "P+R 轉乘停車場",
+            "value": "pr"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "pr"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "luPopulation": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "0 人（格內無人居住）",
+            "value": "p0"
+          },
+          {
+            "label": "1–49 人",
+            "value": "p1"
+          },
+          {
+            "label": "50–249",
+            "value": "p2"
+          },
+          {
+            "label": "250–999",
+            "value": "p3"
+          },
+          {
+            "label": "1,000–2,499",
+            "value": "p4"
+          },
+          {
+            "label": "≥2,500",
+            "value": "p5"
+          },
+          {
+            "label": "未涵蓋（不是 0）",
+            "value": "nodata"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "p0",
+          "p1",
+          "p2",
+          "p3",
+          "p4",
+          "p5",
+          "nodata"
+        ]
+      },
+      {
+        "label": "透明度 0.65",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.65,
+        "valueText": "0.65"
+      }
+    ],
+    "luPostalPoints": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "有人員的郵政據點",
+            "value": "counter"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "counter"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "luPowerGrid": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "輸電線",
+            "value": "line"
+          },
+          {
+            "label": "變電站、電塔設施（z8 起）",
+            "value": "station"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "line",
+          "station"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "luPowerPlants": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "抽蓄水力（Vianden）",
+            "value": "Hydro Pumped Storage"
+          },
+          {
+            "label": "天然氣",
+            "value": "Fossil Gas"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "Hydro Pumped Storage",
+          "Fossil Gas"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "luPublicForests": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "市鎮有林",
+            "value": "Commune"
+          },
+          {
+            "label": "國有林",
+            "value": "Domaine"
+          },
+          {
+            "label": "公法人林",
+            "value": "Etablissement public"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "Commune",
+          "Domaine",
+          "Etablissement public"
+        ]
+      },
+      {
+        "label": "透明度 0.50",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.5,
+        "valueText": "0.50"
+      }
+    ],
+    "luRadon": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "<100 Bq/m³",
+            "value": "r0"
+          },
+          {
+            "label": "100–149",
+            "value": "r1"
+          },
+          {
+            "label": "150–299",
+            "value": "r2"
+          },
+          {
+            "label": "≥300（歐盟參考值）",
+            "value": "r3"
+          },
+          {
+            "label": "無量測（不是 0）",
+            "value": "nodata"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "r0",
+          "r1",
+          "r2",
+          "r3",
+          "nodata"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      }
+    ],
+    "luRailways": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "鐵路路線",
+            "value": "line"
+          },
+          {
+            "label": "CFL 車站",
+            "value": "station"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "line",
+          "station"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "luRamsar": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "Ramsar 國際重要濕地",
+            "value": "ramsar"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "ramsar"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      }
+    ],
+    "luRemarkableTrees": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "受保護名木",
+            "value": "tree"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "tree"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "luRenewables": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "運轉中風機",
+            "value": "existant"
+          },
+          {
+            "label": "已核准、未建",
+            "value": "autorisé"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "existant",
+          "autorisé"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "luRiverBarriers": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "河川橫向構造物（堰、跌水、固床工）",
+            "value": "barrier"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "barrier"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "luRoadAccidents": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "涉及機車",
+            "value": "moto"
+          },
+          {
+            "label": "其他車輛",
+            "value": "vehicle"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "moto",
+          "vehicle"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "luSpeedCameras": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "固定測速照相",
+            "value": "fixed"
+          },
+          {
+            "label": "區間測速路段",
+            "value": "section"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "fixed",
+          "section"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "luTourism": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "露營區",
+            "value": "camping"
+          },
+          {
+            "label": "旅館",
+            "value": "hotel"
+          },
+          {
+            "label": "遊客服務中心",
+            "value": "office"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "camping",
+          "hotel",
+          "office"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "luTransitStops": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "火車站",
+            "value": "rail"
+          },
+          {
+            "label": "電車站（Luxtram）",
+            "value": "tram"
+          },
+          {
+            "label": "公車站",
+            "value": "bus"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "rail",
+          "tram",
+          "bus"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "luUasZones": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "限制 0–50 m",
+            "value": "0to50m"
+          },
+          {
+            "label": "限制 50–120 m",
+            "value": "50to120m"
+          },
+          {
+            "label": "限制 0–120 m（全高度）",
+            "value": "0to120m"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "0to50m",
+          "50to120m",
+          "0to120m"
+        ]
+      },
+      {
+        "label": "透明度 0.45",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.45,
+        "valueText": "0.45"
+      }
+    ],
+    "luVineyards": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "葡萄園地塊",
+            "value": "vineyard"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "vineyard"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      }
+    ],
+    "luWasteFacilities": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "回收中心（固定）",
+            "value": "fixe"
+          },
+          {
+            "label": "回收中心（巡迴）",
+            "value": "mobile"
+          },
+          {
+            "label": "惰性廢棄物掩埋場",
+            "value": "inert"
+          },
+          {
+            "label": "一般廢棄物掩埋場",
+            "value": "nonhaz"
+          },
+          {
+            "label": "舊大型掩埋場（已封場）",
+            "value": "old_dump"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "fixe",
+          "mobile",
+          "inert",
+          "nonhaz",
+          "old_dump"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "luWastewaterPlants": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "生物處理廠",
+            "value": "B"
+          },
+          {
+            "label": "機械處理廠",
+            "value": "M"
+          },
+          {
+            "label": "移動式處理設備",
+            "value": "STEP mobile"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "B",
+          "M",
+          "STEP mobile"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "luWaterLevelStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "運作中",
+            "value": "En service"
+          },
+          {
+            "label": "停用",
+            "value": "Hors service"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "En service"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "luWaterProtection": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "第 I 區（緊鄰取水點）",
+            "value": "ZI"
+          },
+          {
+            "label": "第 II 區",
+            "value": "ZII"
+          },
+          {
+            "label": "第 II 區 V1（喀斯特、快速入滲）",
+            "value": "ZII-V1"
+          },
+          {
+            "label": "第 III 區（外圍）",
+            "value": "ZIII"
+          },
+          {
+            "label": "公告程序中",
+            "value": "pending"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "ZI",
+          "ZII",
+          "ZII-V1",
+          "ZIII",
+          "pending"
+        ]
+      },
+      {
+        "label": "透明度 0.50",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.5,
+        "valueText": "0.50"
+      }
+    ],
+    "luWatersheds": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "Alzette 流域",
+            "value": "Alzette"
+          },
+          {
+            "label": "Mosel 流域",
+            "value": "Mosel"
+          },
+          {
+            "label": "Sauer 上游",
+            "value": "obere Sauer"
+          },
+          {
+            "label": "Sauer 下游",
+            "value": "untere Sauer"
+          },
+          {
+            "label": "Wiltz 流域",
+            "value": "Wiltz"
+          },
+          {
+            "label": "Our 流域",
+            "value": "Our"
+          },
+          {
+            "label": "Chiers 流域",
+            "value": "Chiers"
+          },
+          {
+            "label": "Gaybach、Prüm（邊境小流域）",
+            "value": "small"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "Alzette",
+          "Mosel",
+          "obere Sauer",
+          "untere Sauer",
+          "Wiltz",
+          "Our",
+          "Chiers",
+          "small"
+        ]
+      },
+      {
+        "label": "透明度 0.45",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.45,
+        "valueText": "0.45"
+      }
+    ],
+    "luWeatherStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "ASTA 農業氣象站",
+            "value": "asta"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "asta"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "luWindRestrictions": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "風機高度限制區（航空、雷達）",
+            "value": "limitation"
+          },
+          {
+            "label": "需個案分析區",
+            "value": "analysis"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "limitation",
+          "analysis"
+        ]
+      },
+      {
+        "label": "透明度 0.30",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.3,
+        "valueText": "0.30"
+      }
+    ],
+    "luZoning": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "住宅區（HAB）",
+            "value": "hab"
+          },
+          {
+            "label": "混合使用區（MIX：都市、核心、村落、鄉村）",
+            "value": "mix"
+          },
+          {
+            "label": "經濟活動區、商業區（ECO、COM）",
+            "value": "eco"
+          },
+          {
+            "label": "公共設施區（BEP）",
+            "value": "bep"
+          },
+          {
+            "label": "綠地、公園、庭園、休閒區",
+            "value": "green"
+          },
+          {
+            "label": "農業、葡萄園、園藝區",
+            "value": "agr"
+          },
+          {
+            "label": "森林區（FOR）",
+            "value": "for"
+          },
+          {
+            "label": "特殊用途（車站、機場、軍事、港口、國家級特定區）",
+            "value": "spec"
+          },
+          {
+            "label": "其他分區代碼",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "hab",
+          "mix",
+          "eco",
+          "bep",
+          "green",
+          "agr",
+          "for",
+          "spec",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ]
+  }
+}

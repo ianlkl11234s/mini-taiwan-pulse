@@ -2394,3 +2394,49 @@ chAmphibianSites,兩棲類產卵地 Amphibian Breeding Sites,CH,瑞士,自然保
 chDryMeadows,乾草原與乾牧場 Dry Meadows & Pastures,CH,瑞士,自然保育,custom,verified,ch_dry_meadows,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"瑞士BAFU 國家級乾草原與乾牧場清冊（2025 修訂）9,809 面（同一物件可分多塊）；z8 起"
 chLandscapesBln,國家級景觀（BLN） Landscapes of National Importance (BLN),CH,瑞士,自然保育,custom,verified,ch_landscapes_bln,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,瑞士BAFU 聯邦景觀與自然紀念物清冊（BLN）174 面
 chRamsar,Ramsar 濕地 Ramsar Wetlands,CH,瑞士,自然保育,custom,verified,ch_ramsar,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,瑞士BAFU Ramsar 濕地 21 面
+luAdminBoundaries,行政區界 Administrative Boundaries,LU,盧森堡,底圖,custom,verified,lu_admin_boundaries,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡ACT 行政界 2026-11-05：Canton 12、舊 District 3（2015 起已無行政功能）、Commune 100；人口取 Géoportail 2596（STATEC，年份未標），2023 年後合併的 5 個市鎮對不到、留空
+luPopulation,1 km 人口格網 Population Grid (1 km),LU,盧森堡,人口社經,custom,verified,lu_population,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"盧森堡STATEC 1 km 人口格網 2,795 格（Géoportail 2514，年份未標，推定 2021 普查）；0 是來源寫的無人居住格，不是缺資料"
+luBuildings,建物輪廓 Building Footprints,LU,盧森堡,底圖,custom,verified,lu_buildings,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"盧森堡ACT BD-L-GeoBase 建物 230,353 面（2026-10-01 版）；來源只有輪廓、沒有用途與樓層；z13 起才畫"
+luZoning,土地使用分區（PAG） Land-use Zoning (PAG),LU,盧森堡,底圖,custom,verified,lu_zoning,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"盧森堡各市鎮 PAG（一般土地利用計畫，2011 制）全國彙整 46,085 面；只收已改採 2011 制的市鎮；z10 起才畫"
+luBusinessZones,經濟活動區規劃 Business Zone Plan (PSZAE),LU,盧森堡,工商登記,custom,verified,lu_business_zones,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡經濟部 PSZAE 部門計畫（2021 規章）：新設與擴充 36 面、改劃 7 面
+luTransitStops,大眾運輸站 Public Transport Stops,LU,盧森堡,交通,custom,verified,lu_transit_stops,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"盧森堡全國 GTFS（2026-11-25～12-31 時刻表版）有班次的站 2,622 處；全國大眾運輸免費；境外 183 站不畫；z9 起"
+luRailways,鐵路與車站 Railways & Stations,LU,盧森堡,交通,custom,verified,lu_railways,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"盧森堡ACT INSPIRE 鐵路路段 3,545 段（含調車線）＋ CFL 車站 68 處"
+luAirports,機場與直升機坪 Airports & Helipads,LU,盧森堡,交通,custom,verified,lu_airports,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡OpenStreetMap aeroway：機場 3、直升機坪 30（面取代表點）
+luParkRide,P+R 轉乘停車場 Park + Ride,LU,盧森堡,交通,custom,verified,lu_park_ride,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡Géoportail P+R 停車場 78 處（境外的不畫）
+luUasZones,無人機地理區 UAS Geographical Zones,LU,盧森堡,交通,custom,verified,lu_uas_zones,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡民航局無人機地理區：低空（0–50 m）32 面、高空（50–120 m）33 面；飛行前以官方 App 為準
+luRoadAccidents,致命交通事故 Fatal Road Accidents,LU,盧森堡,交通,custom,verified,lu_road_accidents,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡Géoportail 致命交通事故 2018–2024 逐年 7 層合併，168 件（點位為官方公布位置）
+luSpeedCameras,測速照相 Speed Cameras,LU,盧森堡,交通,custom,verified,lu_speed_cameras,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡警方公布的固定測速 33 處、區間測速 6 段
+luPowerPlants,大型發電機組 Power Plants,LU,盧森堡,能源,custom,verified,lu_power_plants,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡JRC 歐洲電廠資料庫（2019）盧森堡境內機組 12 部：Vianden 抽蓄 11 部、Esch-sur-Alzette 燃氣 1 部；小型風電與光電不在此表
+luPowerGrid,電網 Power Grid,LU,盧森堡,能源,custom,verified,lu_power_grid,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡ACT BD-L-TC 的 INSPIRE 電力網：線段 773、設施點 98；來源未附電壓
+luRenewables,風機 Wind Turbines,LU,盧森堡,能源,custom,verified,lu_renewables,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡能源部風機清冊 118 座：運轉中 75、已核准 43
+luWindRestrictions,風機限制區 Wind Turbine Restriction Zones,LU,盧森堡,能源,custom,verified,lu_wind_restrictions,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡民航局 13 個風機航空與雷達限制、分析區（Géoportail 3210–3222），範圍重疊；邊界外延到鄰國的部分照來源畫
+luGasPipelines,油氣管線與儲槽 Oil & Gas Pipelines,LU,盧森堡,能源,custom,verified,lu_gas_pipelines,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡ACT BD-L-TC 的 INSPIRE 油氣化學網：管線 219 段、儲槽 206 處；來源未附口徑與介質
+luFuelStations,加油站 Fuel Stations,LU,盧森堡,能源,custom,verified,lu_fuel_stations,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡OpenStreetMap amenity=fuel：點 154、面 97（取代表點）
+luEvCharging,電動車充電站 EV Charging,LU,盧森堡,能源,custom,verified,lu_ev_charging,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡Géoportail 公共充電站快照（2026-12-01）：交流 772、直流 128；上游為 Chargy 等營運商，數字會每天變
+luFireStations,消防救護站 Fire & Rescue Centres,LU,盧森堡,執法治安,custom,verified,lu_fire_stations,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡CGDIS 消防救護站 92 處，依四個救援區上色；電話與門牌不輸出
+luBathingWater,浴場水域 Bathing Sites,LU,盧森堡,觀光,custom,verified,lu_bathing_water,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡AGE 官方浴場水域 15 處（多在 Haute-Sûre 水庫）；12 月抓取時全為非開放季，水質狀態不顯示
+luWastewaterPlants,污水處理廠 Wastewater Treatment Plants,LU,盧森堡,水資源,custom,verified,lu_wastewater_plants,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡AGE 污水處理廠 160 處：生物 128、機械 31、移動式 1
+luWaterLevelStations,河川水位站 Water-level Stations,LU,盧森堡,水資源,custom,verified,lu_water_level_stations,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡AGE 河川水位站 51 處（運作中 49、停用 2）；即時水位本輪未接
+luWatersheds,流域與子流域 Watersheds,LU,盧森堡,水資源,custom,verified,lu_watersheds,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"盧森堡AGE 子流域 1,159 面（境外 441 面不畫），依主流域上色"
+luDrinkingWater,飲用水蓄水池 Drinking-water Reservoirs,LU,盧森堡,水資源,custom,verified,lu_drinking_water,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡AGE 飲用水蓄水池 753 處
+luRiverBarriers,河川橫向構造物 River Barriers,LU,盧森堡,水資源,custom,verified,lu_river_barriers,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡AGE 2021 河川橫向構造物盤點 655 處；z9 起
+luWaterProtection,飲用水保護區 Drinking-water Protection Zones,LU,盧森堡,環境氣候,custom,verified,lu_water_protection,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡AGE 飲用水保護區：已公告 455 面、公告中 71 面
+luFloodZones,洪氾區 Flood Zones,LU,盧森堡,災害,custom,verified,lu_flood_zones,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"盧森堡AGE 洪氾圖（2025-04 版）：百年洪水 3,535 面、極端洪水 1,125 面，依水深分級；另附 1995 年 Alzette 洪水實際範圍 74 面。預設只開百年洪水"
+luEarthquakes,地震 Earthquakes,LU,盧森堡,災害,custom,verified,lu_earthquakes,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡EMSC 目錄以盧森堡外框查詢 20 筆（2000 年起），包含德法邊境事件；另有 Géoportail 地震監測站 13 處
+luMines,礦區與採石場 Mines & Quarries,LU,盧森堡,災害,custom,verified,lu_mines,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡地質局：地下採礦區 33 面、營運中採石場 11 處、南部 Minette 鐵礦區 1 面；舊礦坑可能有地層下陷風險
+luRadon,室內氡氣 Indoor Radon,LU,盧森堡,環境氣候,custom,verified,lu_radon,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡衛生部 2022 年量測（2023 圖），以合併前的 102 個市鎮為單位，與現行 100 市鎮不完全對齊
+luWasteFacilities,廢棄物設施 Waste Facilities,LU,盧森堡,廢棄物,custom,verified,lu_waste_facilities,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡環境署：回收中心 26、惰性廢棄物掩埋場 15、一般廢棄物掩埋場 1、舊大型掩埋場 29 面；經營者與門牌不輸出
+luWeatherStations,農業氣象站 Agrometeorological Stations,LU,盧森堡,環境氣候,custom,verified,lu_weather_stations,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡農業技術署（ASTA）農業氣象站 34 處；MeteoLux 機場站與即時觀測本輪未接
+luIndustrialIed,IED 工業設施 IED Industrial Installations,LU,盧森堡,環境氣候,custom,verified,lu_industrial_ied,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡環境署 IED（工業排放指令）許可設施 55 處：鋼鐵、燃燒、化學、廢棄物處理等
+luVineyards,葡萄園 Vineyards,LU,盧森堡,農業,custom,verified,lu_vineyards,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"盧森堡葡萄酒研究所（IVV）葡萄園地塊 5,335 面，集中在 Mosel 河谷 15 個市鎮；z10 起"
+luPublicForests,公有林 Public Forests,LU,盧森堡,自然保育,custom,verified,lu_public_forests,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡自然與森林署（ANF）公有林 197 面
+luNatura2000,Natura 2000 Natura 2000,LU,盧森堡,自然保育,custom,verified,lu_natura2000,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡環境部 Natura 2000：棲地保護區 49 處（116 面）、鳥類保護區 18 處（44 面），兩者有重疊
+luRamsar,Ramsar 濕地 Ramsar Sites,LU,盧森堡,自然保育,custom,verified,lu_ramsar,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡SIG-GR 大區域 Ramsar 濕地（2022）境內 2 處：Haute-Sûre 與 Our 河谷
+luEcoConnectivity,河川生態連通 River Ecological Connectivity,LU,盧森堡,自然保育,custom,verified,lu_eco_connectivity,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"盧森堡AGE 2021 河川生態連通概念的功能元素 1,337 段"
+luRemarkableTrees,受保護名木 Remarkable Trees,LU,盧森堡,自然保育,custom,verified,lu_remarkable_trees,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡ANF 受保護名木 238 株，學名照來源
+luHikingTrails,健行步道 Hiking Trails,LU,盧森堡,觀光,custom,verified,lu_hiking_trails,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡Géoportail 全國步道 956 條（含國家、地方、主題步道與連絡線）
+luTourism,"露營區、旅館與遊客中心 Campsites, Hotels & Tourist Offices",LU,盧森堡,觀光,custom,verified,lu_tourism,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡Visit Luxembourg：露營區 59、旅館 110、遊客服務中心 34；email、電話、聯絡人、門牌不輸出
+luCemeteries,墓園 Cemeteries,LU,盧森堡,殯葬,custom,verified,lu_cemeteries,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡OpenStreetMap 墓園 427 處（面取代表點）＋ ANF 森林墓園 35 處
+luPostalPoints,郵政據點 Postal Points,LU,盧森堡,基礎建設,custom,verified,lu_postal_points,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡ILR 郵政服務據點（有人員、可收發信件與包裹）200 處
+luMobileBaseStations,行動通訊基地台 Mobile Base Stations,LU,盧森堡,基礎建設,custom,verified,lu_mobile_base_stations,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"盧森堡環境部電波地籍：核准的行動通訊基地台 1,312 處；地籍段號與地址不輸出；z9 起"
+luDrinkingFountains,公共飲水台 Drinking Fountains,LU,盧森堡,基礎建設,custom,verified,lu_drinking_fountains,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,盧森堡Géoportail 公共飲水台 126 處（各市鎮自行登錄，涵蓋 41 個市鎮）
