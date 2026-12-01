@@ -51,7 +51,7 @@ const harness = vi.hoisted(() => {
   };
 });
 
-const loader = vi.hoisted(() => ({ current: vi.fn(), window: vi.fn(), candidates: vi.fn() }));
+const loader = vi.hoisted(() => ({ current: vi.fn(), window: vi.fn(), candidates: vi.fn(), links: vi.fn() }));
 const loading = vi.hoisted(() => ({ idle: vi.fn() }));
 const clock = vi.hoisted(() => ({ current: Date.parse("2026-09-03T10:30:00Z") / 1000 }));
 
@@ -67,6 +67,7 @@ vi.mock("../../data/globalEventsLoader", async (importOriginal) => ({
   fetchGlobalEventsCurrent: loader.current,
   fetchGlobalEventsWindow: loader.window,
   fetchGlobalEventCandidatesWindow: loader.candidates,
+  fetchGlobalEventCandidateLinksWindow: loader.links,
 }));
 vi.mock("../../lib/loadingRegistry", () => ({ keepLoadingUntilMapIdle: loading.idle }));
 vi.mock("../../state/timeStore", () => ({
@@ -82,6 +83,7 @@ import { globalEventLocationLabel } from "../../components/featureInfo/globalCli
 import { parseGlobalEventCandidate } from "../../data/globalEventsLoader";
 import { badgeLabelLayout, labelHaloPaint } from "../../map/mapStyleScale";
 import { globalEventsViewStore } from "../../state/globalEventsViewStore";
+import { globalEventStoriesStore } from "../../state/globalEventStoriesStore";
 import {
   GLOBAL_EVENTS_LAYER_ID,
   GLOBAL_EVENTS_PULSE_LAYER_ID,
@@ -147,6 +149,7 @@ function createMap() {
     unproject: vi.fn(([lng, lat]: [number, number]) => ({ lng, lat })),
     queryRenderedFeatures: vi.fn(() => []),
     easeTo: vi.fn(),
+    getZoom: vi.fn(() => 5),
   } as unknown as MapboxMap;
   return { map, sources, layers, handlers, images };
 }
@@ -171,6 +174,7 @@ describe("useGlobalEventsLayer timeline", () => {
     vi.stubGlobal("requestAnimationFrame", vi.fn(() => 1));
     vi.stubGlobal("cancelAnimationFrame", vi.fn());
     loader.candidates.mockResolvedValue({ rows: [], totalCandidates: 0 });
+    loader.links.mockResolvedValue({ links: [], totalLinks: 0, pages: 1 });
   });
 
   afterEach(() => {
@@ -178,6 +182,7 @@ describe("useGlobalEventsLayer timeline", () => {
     loader.current.mockReset();
     loader.window.mockReset();
     loader.candidates.mockReset();
+    loader.links.mockReset();
     loading.idle.mockReset();
     clock.current = Date.parse("2026-09-03T10:30:00Z") / 1000;
     vi.unstubAllGlobals();
@@ -267,6 +272,65 @@ describe("useGlobalEventsLayer timeline", () => {
     expect(state.images.has("global-events-point-sdf")).toBe(true);
     expect(state.map.setPaintProperty).toHaveBeenCalledWith(GLOBAL_EVENTS_LAYER_ID, "icon-opacity", 0.4);
     expect(state.map.setLayoutProperty).toHaveBeenCalledWith("global-events-relations-line", "visibility", "none");
+  });
+
+  it("同一故事：成員收進圈、可展開與收回；連結 RPC 不存在時不畫圈且圖例標示無法取得", async () => {
+    vi.spyOn(Date, "now").mockReturnValue(Date.parse("2026-09-03T10:30:00Z"));
+    loader.window.mockResolvedValue([]);
+    const candidate = (id: string, lng: number) => parseGlobalEventCandidate({ candidate_id: id, observed_at: "2026-09-02T00:00:00Z",
+      observation_sha256: `${id}-v`, available_at: "2026-09-02T00:00:00Z", geometry: { type: "Point", coordinates: [lng, 20] },
+      location_kind: "city_center", assessment_status: "assessed", decision: "keep_core", category: "disaster", severity: 2 });
+    loader.candidates.mockResolvedValue({ rows: [candidate("cand_a", 10), candidate("cand_b", 11), candidate("cand_c", 30)], totalCandidates: 3 });
+    loader.links.mockResolvedValue({ links: [["cand_a", "cand_b", 0.9]], totalLinks: 1, pages: 1 });
+    const state = createMap();
+    useGlobalEventsLayer({ current: state.map } as RefObject<MapboxMap | null>, true, 0.9, "replay", "recent7d", true, null, true, 7, "all", 0);
+    await flush();
+    const lastOf = (source: { setData: ReturnType<typeof vi.fn> }) => { const calls = vi.mocked(source.setData).mock.calls; return calls[calls.length - 1]![0] as GeoJSON.FeatureCollection; };
+    const lastData = (id: string) => lastOf(state.sources.get(id)!);
+    expect(lastData("global-events-stories").features.map((f) => f.properties!.story_size)).toEqual([2]);
+    expect(lastData("global-events-current").features.map((f) => f.properties!.event_id)).toEqual(["candidate:cand_c"]);
+    expect(globalEventStoriesStore.getSnapshot().status).toBe("ready");
+    const storyId = [...globalEventStoriesStore.getSnapshot().stories.keys()][0]!;
+    globalEventStoriesStore.toggle(storyId, true);
+    expect(lastData("global-events-current").features.map((f) => f.properties!.event_id).sort()).toEqual(["candidate:cand_a", "candidate:cand_b", "candidate:cand_c"]);
+    globalEventStoriesStore.toggle(storyId, false);
+    expect(lastData("global-events-current").features).toHaveLength(1);
+    harness.reset();
+    loader.links.mockResolvedValue({ links: null, totalLinks: 0, pages: 0 });
+    const other = createMap();
+    useGlobalEventsLayer({ current: other.map } as RefObject<MapboxMap | null>, true, 0.9, "replay", "recent7d", true, null, true, 7, "all", 0);
+    await flush();
+    expect(globalEventStoriesStore.getSnapshot().status).toBe("unavailable");
+    expect(lastOf(other.sources.get("global-events-stories")!).features).toEqual([]);
+    expect(lastOf(other.sources.get("global-events-current")!).features).toHaveLength(3);
+  });
+
+  it("只看同一故事：零散點藏起來；週期刷新換了連結（條數相同）會重算故事", async () => {
+    vi.spyOn(Date, "now").mockReturnValue(Date.parse("2026-09-03T10:30:00Z"));
+    let refresh: (() => void) | undefined;
+    vi.spyOn(globalThis, "setInterval").mockImplementation(((fn: () => void) => {
+      refresh = fn;
+      return 1 as unknown as ReturnType<typeof setInterval>;
+    }) as unknown as typeof setInterval);
+    loader.window.mockResolvedValue([]);
+    const candidate = (id: string, lng: number) => parseGlobalEventCandidate({ candidate_id: id, observed_at: "2026-09-02T00:00:00Z",
+      observation_sha256: `${id}-v`, available_at: "2026-09-02T00:00:00Z", geometry: { type: "Point", coordinates: [lng, 20] },
+      location_kind: "city_center", assessment_status: "assessed", decision: "keep_core", category: "disaster", severity: 2 });
+    loader.candidates.mockResolvedValue({ rows: [candidate("cand_a", 10), candidate("cand_b", 11), candidate("cand_c", 30)], totalCandidates: 3 });
+    loader.links.mockResolvedValueOnce({ links: [["cand_a", "cand_b", 0.9]], totalLinks: 1, pages: 1 })
+      .mockResolvedValueOnce({ links: [["cand_b", "cand_c", 0.9]], totalLinks: 1, pages: 1 });
+    const state = createMap();
+    useGlobalEventsLayer({ current: state.map } as RefObject<MapboxMap | null>, true, 0.9, "replay", "recent7d", true, null, true, 7, "all", 0,
+      false, true, false, true);
+    await flush();
+    const lastOf = (id: string) => { const calls = vi.mocked(state.sources.get(id)!.setData).mock.calls; return calls[calls.length - 1]![0] as GeoJSON.FeatureCollection; };
+    expect(lastOf("global-events-current").features).toHaveLength(0);
+    const storyId = [...globalEventStoriesStore.getSnapshot().stories.keys()][0]!;
+    globalEventStoriesStore.toggle(storyId, true);
+    expect(lastOf("global-events-current").features.map((f) => f.properties!.event_id).sort()).toEqual(["candidate:cand_a", "candidate:cand_b"]);
+    refresh?.();
+    await flush();
+    expect([...globalEventStoriesStore.getSnapshot().stories.values()].map((story) => story.memberIds)).toEqual([["candidate:cand_b", "candidate:cand_c"]]);
   });
 
   it("theme switch only updates cluster-label halo without reloading or rewriting sources", async () => {
