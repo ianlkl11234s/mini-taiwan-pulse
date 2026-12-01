@@ -5,10 +5,12 @@
 > 本檔只留**最近一次發版**的 checkpoint；發下一版時整段換掉，舊段移到 `docs/archive/<日期>/STATUS-history.md`。最近的歷史：[`docs/archive/2026-11-30/STATUS-history.md`](../../docs/archive/2026-11-30/STATUS-history.md)（11-17～11-29，v2.38.0～v2.49.0）、[`docs/archive/2026-11-08/STATUS-history.md`](../../docs/archive/2026-11-08/STATUS-history.md)（10-28～11-16，含 v2.37.1）、[`docs/archive/2026-10-27/STATUS-history.md`](../../docs/archive/2026-10-27/STATUS-history.md)。
 > 現況入口是 [`docs/PROJECTS.md`](../../docs/PROJECTS.md)；單一任務看 [`BACKLOG.md`](./BACKLOG.md) 對應主題群。
 
-## 2026-12-01：v2.51.0（發布中）
+## 2026-12-01：v2.51.0（已發布）
 
 - 範圍：develop 領先 master 的全部（#1245、#1246、#1309／#1310、#1312 新國家；#1277／#1284／#1285 選舉活動公開與 Day 12；#1288 微型感測器；AI：#1303、#1307、#1308、#1311、#1314、#1316；路況事故判斷 #1315、#1319；小修 #1304、#1305、#1299）。
-- 發版後：OWD-4 收尾（非站主確認選舉活動 1,542 點 → 套 gis-platform #264 撤 RPC，需站主確認）。
+- master 4f0501b、tag v2.51.0、GitHub Release；`pulse-facts prod` 確認正式站 2.51.0。不含之後合進 develop 的 #1318 荷蘭。
+- 同日部署：research gateway f7134e8（#279 比較設定、#281 站主限定即時層分段代取）、collector cdb2391（#253 地震時區）；正式 MCP 更新到 2826be0（核心 27 支）。
+- 發版後：選舉活動未登入可見（公開檔 1,542 點）；剩套 gis-platform #264 撤 RPC（站主確認）。
 
 ## 2026-11-29：v2.50.0（已發布）
 
