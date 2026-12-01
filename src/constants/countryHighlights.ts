@@ -23,7 +23,7 @@ export interface CountryHighlight {
 const at = (lng: number, lat: number, zoom: number): HighlightCamera => ({ center: [lng, lat], zoom });
 
 export const COUNTRY_HIGHLIGHTS: Readonly<Partial<Record<CountryCode, readonly CountryHighlight[]>>> = {
-  TW: [{ key: "busLive" }, { key: "tourHotSprings" }, { key: "indigenousTribes" }],
+  TW: [{ key: "busLive", camera: at(121.52, 25.045, 13) }, { key: "tourHotSprings" }, { key: "indigenousTribes" }],
   JP: [{ key: "jmaVolcanoes" }, { key: "jmaSnowDepth" }, { key: "jmaWarnings" }],
   // 首爾：layerCoverage seoul 框中心；z10 起
   KR: [{ key: "krSeoulSubwayCongestion", camera: at(126.975, 37.565, 10.5) }, { key: "krEmergencyBells" }, { key: "krSafeDeliveryBoxes" }],
