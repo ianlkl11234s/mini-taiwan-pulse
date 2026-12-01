@@ -261,5 +261,8 @@
   "globe.dismiss": "Hide the globe overview (until you reload)",
   "globe.dismissRemember": "Hide the globe overview (stays hidden)",
   "globe.toggleRow": "Country data overview",
-  "globe.toggleAria": "Show the country data overview when zoomed out"
+  "globe.toggleAria": "Show the country data overview when zoomed out",
+  "globe.collapse": "Hide",
+  "globe.collapseAria": "Hide the country data overview (turn it back on in the Layers panel)",
+  "globe.toggleHint": "Shows when zoomed out to the globe"
 }

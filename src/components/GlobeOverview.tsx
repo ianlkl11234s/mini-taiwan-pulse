@@ -4,6 +4,7 @@ import { X } from "lucide-react";
 import { useGlobeOverview } from "../hooks/useGlobeOverview";
 import {
   GLOBE_OVERVIEW_LAT,
+  GLOBE_OVERVIEW_MAX_ZOOM,
   GLOBE_OVERVIEW_REQUEST_EVENT,
   GLOBE_OVERVIEW_ZOOM,
   GLOBE_TIER_FILL_OPACITY,
@@ -19,6 +20,8 @@ import {
   endGlobeOverviewForce,
   globeOverviewAllowed,
   onGlobeOverviewRequested,
+  setGlobeOverviewToggle,
+  setGlobeScale,
   useGlobeDismissState,
 } from "../map/globeOverviewDismiss";
 import { globeCardModel } from "../map/globeCountryCardModel";
@@ -302,6 +305,15 @@ export function GlobeOverview({
     return () => { map.off("zoom", onZoom); };
   }, [map, dismissState.forced]);
 
+  // 丁：圖層面板開關列要知道現在是不是地球尺度（≥ 3 時提示「拉遠到地球尺度時顯示」）
+  useEffect(() => {
+    if (!map || GLOBE_DISMISS_MODE !== "d") return;
+    const onZoom = () => setGlobeScale(map.getZoom() < GLOBE_OVERVIEW_MAX_ZOOM);
+    onZoom();
+    map.on("zoom", onZoom);
+    return () => { map.off("zoom", onZoom); };
+  }, [map]);
+
   const rotateTo = (code: CountryCode) => {
     if (!map) return;
     map.flyTo({ center: countryDef(code).camera.center, zoom: edgeFlyZoom(map.getZoom()), speed: 1.2 });
@@ -312,12 +324,13 @@ export function GlobeOverview({
   const accent = isDarkTheme ? COLORS.accent : LIGHT.accent;
   const chipColor = isDarkTheme ? COLORS.textStrong : LIGHT.textStrong;
   const canDismiss = GLOBE_DISMISS_MODE === "a" || GLOBE_DISMISS_MODE === "b";
+  const hasBarButton = canDismiss || GLOBE_DISMISS_MODE === "d";
   const edgeCountries = edge.filter((code) => countries.some((c) => c.code === code));
   return (
     <>
-      {(!isMobile || canDismiss) && (
+      {(!isMobile || hasBarButton) && (
         <div
-          className={`globe-ov-bar${shown ? " is-visible" : ""}${isDarkTheme ? "" : " globe-ov-bar--light"}${isMobile ? " globe-ov-bar--mobile" : ""}${canDismiss ? " globe-ov-bar--dismissable" : ""}`}
+          className={`globe-ov-bar${shown ? " is-visible" : ""}${isDarkTheme ? "" : " globe-ov-bar--light"}${isMobile ? " globe-ov-bar--mobile" : ""}${hasBarButton ? " globe-ov-bar--dismissable" : ""}`}
           style={{ top: isMobile ? "calc(124px + var(--top-bar-shift, 0px))" : "calc(60px + var(--top-bar-shift, 0px))" }}
           aria-hidden={!shown}
         >
@@ -329,6 +342,18 @@ export function GlobeOverview({
             </span>
           ))}
           {!isMobile && <span className="globe-ov-bar__unit">{t("globe.layersUnit")}</span>}
+          {GLOBE_DISMISS_MODE === "d" && (
+            <button
+              type="button"
+              className="globe-ov-bar__collapse"
+              onClick={() => setGlobeOverviewToggle(false)}
+              tabIndex={shown ? 0 : -1}
+              aria-label={t("globe.collapseAria")}
+              title={t("globe.collapseAria")}
+            >
+              {t("globe.collapse")}
+            </button>
+          )}
           {canDismiss && (
             <button
               type="button"

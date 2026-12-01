@@ -261,5 +261,8 @@
   "globe.dismiss": "地球の概要を閉じる（再読み込みまで自動表示しない）",
   "globe.dismissRemember": "地球の概要を閉じる（今後は自動表示しない）",
   "globe.toggleRow": "各国データ概要",
-  "globe.toggleAria": "縮小時に各国データ概要を表示"
+  "globe.toggleAria": "縮小時に各国データ概要を表示",
+  "globe.collapse": "閉じる",
+  "globe.collapseAria": "各国データ概要を閉じる（レイヤーパネルで再表示）",
+  "globe.toggleHint": "地球全体まで縮小すると表示"
 }

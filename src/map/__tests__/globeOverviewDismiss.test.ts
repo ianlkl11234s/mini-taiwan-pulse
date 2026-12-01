@@ -2,12 +2,13 @@ import { describe, expect, it } from "vitest";
 import { globeOverviewAllowed, parseGlobeDismissMode } from "../globeOverviewDismiss";
 
 // 地球總覽關閉方式三案試用版：選定一案後連同本檔一起整理
-const base = { dismissed: false, forced: false, toggleOn: true };
+const base = { dismissed: false, forced: false, toggleOn: true, globeScale: true };
 
 describe("網址 go= 解析", () => {
-  it("只認 a／b／c，其他當沒帶", () => {
+  it("只認 a／b／c／d，其他當沒帶", () => {
     expect(parseGlobeDismissMode("?go=a")).toBe("a");
     expect(parseGlobeDismissMode("?v=1&go=c")).toBe("c");
+    expect(parseGlobeDismissMode("?go=d")).toBe("d");
     expect(parseGlobeDismissMode("?go=x")).toBeNull();
     expect(parseGlobeDismissMode("")).toBeNull();
   });
@@ -30,5 +31,9 @@ describe("允不允許出現", () => {
   it("丙：只看世界面板開關", () => {
     expect(globeOverviewAllowed("c", base, true)).toBe(true);
     expect(globeOverviewAllowed("c", { ...base, toggleOn: false }, false)).toBe(false);
+  });
+  it("丁：只看圖層面板開關，世界圖層開著照樣出現", () => {
+    expect(globeOverviewAllowed("d", base, true)).toBe(true);
+    expect(globeOverviewAllowed("d", { ...base, toggleOn: false }, false)).toBe(false);
   });
 });

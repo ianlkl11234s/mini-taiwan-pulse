@@ -261,5 +261,8 @@
   "globe.dismiss": "收起地球總覽（重新整理前不再自動出現）",
   "globe.dismissRemember": "收起地球總覽（之後都不再自動出現）",
   "globe.toggleRow": "各國資料總覽",
-  "globe.toggleAria": "拉遠時顯示各國資料總覽"
+  "globe.toggleAria": "拉遠時顯示各國資料總覽",
+  "globe.collapse": "收起",
+  "globe.collapseAria": "收起各國資料總覽（可在圖層面板重新打開）",
+  "globe.toggleHint": "拉遠到地球尺度時顯示"
 }

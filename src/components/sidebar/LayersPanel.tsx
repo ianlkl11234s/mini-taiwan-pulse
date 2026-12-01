@@ -28,6 +28,28 @@ import { useAllCountryPacks } from "../../countries/packs";
 
 export { LAYER_ICONS };
 
+/**
+ * 地球總覽關閉方式試用版（丙：世界面板最上方；丁：圖層面板國家選單列下方）的「各國資料總覽」開關列，外觀同一般圖層列。
+ * `withHint`（丁）：開著但目前不在地球尺度時，列下方小字「拉遠到地球尺度時顯示」（不移動鏡頭）。
+ */
+function GlobeOverviewToggleRow({ withHint = false }: { withHint?: boolean }) {
+  const { DIM, TEXT_STRONG } = useRailTheme();
+  const { t } = useLocale();
+  const { toggleOn, globeScale } = useGlobeDismissState();
+  const flip = () => setGlobeOverviewToggle(!toggleOn);
+  return (
+    <ListRow
+      label={t("globe.toggleRow")}
+      ariaLabel={t("globe.toggleAria")}
+      icon={<Globe2 size={14} color={toggleOn ? TEXT_STRONG : DIM} style={{ flexShrink: 0 }} aria-hidden />}
+      sub={withHint && toggleOn && !globeScale ? t("globe.toggleHint") : undefined}
+      active={toggleOn}
+      onClick={flip}
+      toggle={{ on: toggleOn, onChange: flip, label: t("globe.toggleAria") }}
+    />
+  );
+}
+
 /** 「其他面板還有 N 筆」：翻譯字串裡以標記占位，把數字換回等寬字 span（維持原樣式）。 */
 const COUNT_MARK = "\u0001";
 function otherPanelHitText(text: string, count: number) {
@@ -181,7 +203,6 @@ export function LayersPanel({
 
   // 地球總覽關閉方式試用版丙（go=c）：世界面板最上方一列「各國資料總覽」開關；「全部關閉」也關掉它
   const globeToggleRow = panelId === "world" && GLOBE_DISMISS_MODE === "c";
-  const globeToggleOn = useGlobeDismissState().toggleOn;
   const baseAllOff = allOffKeys && onBulkSetVisibility
     ? () => onBulkSetVisibility(allOffKeys, false)
     : onAllOff;
@@ -238,6 +259,8 @@ export function LayersPanel({
           </button>
         </div>
       )}
+      {/* 地球總覽關閉方式試用版丁（go=d）：圖層面板國家選單列正下方，不屬於任何國家、不受「全部關閉」影響 */}
+      {panelId === "layers" && GLOBE_DISMISS_MODE === "d" && <div style={{ paddingBottom: 4 }}><GlobeOverviewToggleRow withHint /></div>}
       {/* Search Bar（仿 Locations，主題感知）*/}
       <div style={{ padding: "0 12px 4px" }}>
         <div
@@ -279,16 +302,7 @@ export function LayersPanel({
           padding: "0 0 8px",
         }}
       >
-        {globeToggleRow && !q && (
-          <ListRow
-            label={t("globe.toggleRow")}
-            ariaLabel={t("globe.toggleAria")}
-            icon={<Globe2 size={14} color={globeToggleOn ? TEXT_STRONG : DIM} style={{ flexShrink: 0 }} aria-hidden />}
-            active={globeToggleOn}
-            onClick={() => setGlobeOverviewToggle(!globeToggleOn)}
-            toggle={{ on: globeToggleOn, onChange: () => setGlobeOverviewToggle(!globeToggleOn), label: t("globe.toggleAria") }}
-          />
-        )}
+        {globeToggleRow && !q && <GlobeOverviewToggleRow />}
         {q ? (
           <>
             {searchResults.length === 0 ? (
