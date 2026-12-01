@@ -176,5 +176,8 @@
   "territory.stateSource.housing": "内政部 実価登録（2024年10月～2026年3月）＋財政部 総合所得税統計（2023年度）",
   "territory.stateSource.jobs": "主計総処 2021年工業・サービス業センサス＋戸籍人口（2021年末）",
   "territory.stateSource.shelter": "内政部消防署 避難収容施設（2025年12月）＋戸籍人口（2025年末）",
-  "territory.stateSource.power": "台湾電力 郷鎮別電力使用量（2025年）＋台湾電力 リアルタイム発電（2026年6月5日～11月30日）＋エネルギー署 2025年発電量"
+  "territory.stateSource.power": "台湾電力 郷鎮別電力使用量（2025年）＋台湾電力 リアルタイム発電（2026年6月5日～11月30日）＋エネルギー署 2025年発電量",
+  "territory.stateExplain": "説明",
+  "territory.stateExplainAria": "{name}：算出方法と注意点",
+  "territory.stateSourceSummary": "出典：戸政司、実価登録、財政部、主計総処、消防署、台湾電力、エネルギー署"
 }

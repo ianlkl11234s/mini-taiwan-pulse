@@ -176,5 +176,8 @@
   "territory.stateSource.housing": "內政部 實價登錄（2024-10～2026-03）＋財政部 綜所稅所得（112 年度）",
   "territory.stateSource.jobs": "主計總處 110 年工業及服務業普查＋戶籍人口（2021 年底）",
   "territory.stateSource.shelter": "內政部消防署 避難收容處所（2025-12）＋戶籍人口（2025 年底）",
-  "territory.stateSource.power": "台電 鄉鎮用電（2025）＋台電即時機組發電（2026-06-05～2026-11-30）＋能源署 2025 年發電量"
+  "territory.stateSource.power": "台電 鄉鎮用電（2025）＋台電即時機組發電（2026-06-05～2026-11-30）＋能源署 2025 年發電量",
+  "territory.stateExplain": "說明",
+  "territory.stateExplainAria": "{name}：計算方式與限制",
+  "territory.stateSourceSummary": "資料來源：戶政司、實價登錄、財政部、主計總處、消防署、台電、能源署"
 }

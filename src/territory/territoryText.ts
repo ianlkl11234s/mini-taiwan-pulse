@@ -120,6 +120,10 @@ export function territoryText(t: LocaleSnapshot["t"]) {
     stateGradeLine: (grade: string, score: string, beat: string) => t("territory.stateGradeLine", { grade, score, beat }),
     /** 狀態大類各家族的來源行（英日文用；中文用資料的 source_label） */
     stateSource: (id: StateFamilyId) => t(STATE_SOURCE_KEYS[id]),
+    /** 狀態組收合鈕：說明（formula）與來源行摘要 */
+    stateExplain: t("territory.stateExplain"),
+    stateExplainAria: (name: string) => t("territory.stateExplainAria", { name }),
+    stateSourceSummary: t("territory.stateSourceSummary"),
     cardEyebrow: t("territory.cardEyebrow"),
     cardEyebrowTown: t("territory.cardEyebrowTown"),
     cardEyebrowVillage: t("territory.cardEyebrowVillage"),
