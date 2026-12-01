@@ -1,0 +1,1963 @@
+{
+  "count": 39,
+  "gisLayers": {
+    "chAdminBoundaries": {
+      "layers": [
+        "ch-admin-kanton-fill",
+        "ch-admin-gemeinde-fill"
+      ],
+      "type": "chAdminBoundaries"
+    },
+    "chAirQualityStations": {
+      "layers": [
+        "ch-air-quality-stations-circle"
+      ],
+      "type": "chAirQualityStations"
+    },
+    "chAirports": {
+      "layers": [
+        "ch-airports-circle"
+      ],
+      "type": "chAirports"
+    },
+    "chAmphibianSites": {
+      "layers": [
+        "ch-amphibian-migration-circle"
+      ],
+      "type": "chAmphibianSites"
+    },
+    "chAmphibianSites#2": {
+      "layers": [
+        "ch-amphibian-breeding-fill"
+      ],
+      "type": "chAmphibianSites"
+    },
+    "chAvalancheAccidents": {
+      "layers": [
+        "ch-avalanche-accidents-circle"
+      ],
+      "type": "chAvalancheAccidents"
+    },
+    "chBathingWater": {
+      "layers": [
+        "ch-bathing-water-circle"
+      ],
+      "type": "chBathingWater"
+    },
+    "chContaminatedSites": {
+      "layers": [
+        "ch-contaminated-sites-circle"
+      ],
+      "type": "chContaminatedSites"
+    },
+    "chContaminatedSites#2": {
+      "layers": [
+        "ch-contaminated-sites-fill"
+      ],
+      "type": "chContaminatedSites"
+    },
+    "chDams": {
+      "layers": [
+        "ch-dams-circle"
+      ],
+      "type": "chDams"
+    },
+    "chDryMeadows": {
+      "layers": [
+        "ch-dry-meadows-fill"
+      ],
+      "type": "chDryMeadows"
+    },
+    "chEarthquakes": {
+      "layers": [
+        "ch-earthquakes-circle"
+      ],
+      "type": "chEarthquakes"
+    },
+    "chFloodplains": {
+      "layers": [
+        "ch-floodplains-fill"
+      ],
+      "type": "chFloodplains"
+    },
+    "chFuelStations": {
+      "layers": [
+        "ch-fuel-pt-circle",
+        "ch-fuel-circle"
+      ],
+      "type": "chFuelStations"
+    },
+    "chGasPipelines": {
+      "layers": [
+        "ch-gas-pipelines-line"
+      ],
+      "type": "chGasPipelines"
+    },
+    "chGlaciers": {
+      "layers": [
+        "ch-glaciers-fill"
+      ],
+      "type": "chGlaciers"
+    },
+    "chGroundwaterProtection": {
+      "layers": [
+        "ch-gw-s3-fill",
+        "ch-gw-s2-fill",
+        "ch-gw-s1-fill",
+        "ch-gw-areal-fill"
+      ],
+      "type": "chGroundwaterProtection"
+    },
+    "chHazardIndication": {
+      "layers": [
+        "ch-hazard-indication-fill"
+      ],
+      "type": "chHazardIndication"
+    },
+    "chHydroStations": {
+      "layers": [
+        "ch-hydro-stations-circle"
+      ],
+      "type": "chHydroStations"
+    },
+    "chImisStations": {
+      "layers": [
+        "ch-imis-stations-circle"
+      ],
+      "type": "chImisStations"
+    },
+    "chIncinerators": {
+      "layers": [
+        "ch-incinerators-circle"
+      ],
+      "type": "chIncinerators"
+    },
+    "chLandscapesBln": {
+      "layers": [
+        "ch-bln-fill"
+      ],
+      "type": "chLandscapesBln"
+    },
+    "chMainRoads": {
+      "layers": [
+        "ch-main-roads-haupt-line",
+        "ch-main-roads-national-line"
+      ],
+      "type": "chMainRoads"
+    },
+    "chMajorAccident": {
+      "layers": [
+        "ch-major-accident-fill"
+      ],
+      "type": "chMajorAccident"
+    },
+    "chMoors": {
+      "layers": [
+        "ch-fens-fill",
+        "ch-raised-bogs-fill"
+      ],
+      "type": "chMoors"
+    },
+    "chNuclear": {
+      "layers": [
+        "ch-nuclear-plants-circle"
+      ],
+      "type": "chNuclear"
+    },
+    "chNuclear#2": {
+      "layers": [
+        "ch-nuclear-zones-fill"
+      ],
+      "type": "chNuclear"
+    },
+    "chParks": {
+      "layers": [
+        "ch-parks-fill"
+      ],
+      "type": "chParks"
+    },
+    "chPopulation": {
+      "layers": [
+        "ch-population-fill"
+      ],
+      "type": "chPopulation"
+    },
+    "chPowerGrid": {
+      "layers": [
+        "ch-power-grid-line",
+        "ch-power-grid-cable-line",
+        "ch-power-grid-stations-circle"
+      ],
+      "type": "chPowerGrid"
+    },
+    "chPowerPlants": {
+      "layers": [
+        "ch-power-plants-hydro-circle",
+        "ch-power-plants-circle"
+      ],
+      "type": "chPowerPlants"
+    },
+    "chRailways": {
+      "layers": [
+        "ch-railways-line",
+        "ch-railways-nodes-circle"
+      ],
+      "type": "chRailways"
+    },
+    "chRamsar": {
+      "layers": [
+        "ch-ramsar-fill"
+      ],
+      "type": "chRamsar"
+    },
+    "chRenewables": {
+      "layers": [
+        "ch-renewables-circle"
+      ],
+      "type": "chRenewables"
+    },
+    "chRivers": {
+      "layers": [
+        "ch-rivers-line",
+        "ch-rivers-underground-line"
+      ],
+      "type": "chRivers"
+    },
+    "chRivers#2": {
+      "layers": [
+        "ch-lakes-fill"
+      ],
+      "type": "chRivers"
+    },
+    "chSeismicZones": {
+      "layers": [
+        "ch-seismic-zones-fill",
+        "ch-seismic-ground-fill"
+      ],
+      "type": "chSeismicZones"
+    },
+    "chThermalNetworks": {
+      "layers": [
+        "ch-thermal-networks-circle"
+      ],
+      "type": "chThermalNetworks"
+    },
+    "chTransitStops": {
+      "layers": [
+        "ch-transit-stops-circle"
+      ],
+      "type": "chTransitStops"
+    },
+    "chWastewaterPlants": {
+      "layers": [
+        "ch-wastewater-circle"
+      ],
+      "type": "chWastewaterPlants"
+    },
+    "chWaterFacilities": {
+      "layers": [
+        "ch-water-pt-circle",
+        "ch-water-poly-circle"
+      ],
+      "type": "chWaterFacilities"
+    },
+    "chWeatherStations": {
+      "layers": [
+        "ch-weather-stations-circle"
+      ],
+      "type": "chWeatherStations"
+    },
+    "chWildlifeReserves": {
+      "layers": [
+        "ch-hunting-ban-fill",
+        "ch-bird-reserves-fill"
+      ],
+      "type": "chWildlifeReserves"
+    }
+  },
+  "overlays": {},
+  "params": {
+    "chAdminBoundaries": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "國界",
+            "value": "country"
+          },
+          {
+            "label": "州界（26）",
+            "value": "kanton"
+          },
+          {
+            "label": "區界（Bezirk 135，z7 起）",
+            "value": "bezirk"
+          },
+          {
+            "label": "市鎮界（2,110，z6 起）",
+            "value": "gemeinde"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "country",
+          "kanton",
+          "bezirk",
+          "gemeinde"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "chAirQualityStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "NABEL 國家空品站",
+            "value": "station"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "station"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "chAirports": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "公共機場",
+            "value": "public"
+          },
+          {
+            "label": "軍用、軍民合用",
+            "value": "military"
+          },
+          {
+            "label": "私人機場、水上機場",
+            "value": "airfield"
+          },
+          {
+            "label": "直升機場",
+            "value": "heliport"
+          },
+          {
+            "label": "其他",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "public",
+          "military",
+          "airfield",
+          "heliport",
+          "other"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "chAmphibianSites": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "A 區：產卵水域",
+            "value": "A"
+          },
+          {
+            "label": "B 區：緩衝與陸域棲地",
+            "value": "B"
+          },
+          {
+            "label": "其他",
+            "value": "other"
+          },
+          {
+            "label": "遷徙路線點（Wanderobjekte）",
+            "value": "migration"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "A",
+          "B",
+          "other",
+          "migration"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "chAvalancheAccidents": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "登山健行（tour）",
+            "value": "tour"
+          },
+          {
+            "label": "滑雪場外（off-piste）",
+            "value": "offpiste"
+          },
+          {
+            "label": "交通路線",
+            "value": "corridor"
+          },
+          {
+            "label": "建物",
+            "value": "building"
+          },
+          {
+            "label": "其他、複合",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "tour",
+          "offpiste",
+          "corridor",
+          "building",
+          "other"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "chBathingWater": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "第 1 級（最佳）",
+            "value": "q1"
+          },
+          {
+            "label": "第 2 級",
+            "value": "q2"
+          },
+          {
+            "label": "第 3 級",
+            "value": "q3"
+          },
+          {
+            "label": "第 4 級（最差）",
+            "value": "q4"
+          },
+          {
+            "label": "未評定",
+            "value": "q0"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "q1",
+          "q2",
+          "q3",
+          "q4",
+          "q0"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "chContaminatedSites": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "需整治（sanierungsbedürftig）",
+            "value": "remediation"
+          },
+          {
+            "label": "需監測（überwachungsbedürftig）",
+            "value": "monitoring"
+          },
+          {
+            "label": "需調查、尚未判定",
+            "value": "investigation"
+          },
+          {
+            "label": "已登記，無需處理",
+            "value": "no_effect"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "remediation",
+          "monitoring",
+          "investigation",
+          "no_effect"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "chDams": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "水力發電",
+            "value": "hydro"
+          },
+          {
+            "label": "防洪",
+            "value": "flood"
+          },
+          {
+            "label": "其他（遊憩、供水等）",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "hydro",
+          "flood",
+          "other"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "chDryMeadows": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "乾草原、乾牧場（TWW）",
+            "value": "tww"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "tww"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "chEarthquakes": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "天然地震",
+            "value": "earthquake"
+          },
+          {
+            "label": "誘發地震",
+            "value": "induced"
+          },
+          {
+            "label": "爆破、採石",
+            "value": "blast"
+          },
+          {
+            "label": "其他（山崩、音爆、隕石等）",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "earthquake",
+          "induced"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "chFloodplains": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "河川沿岸",
+            "value": "t3"
+          },
+          {
+            "label": "冰河前緣",
+            "value": "t1"
+          },
+          {
+            "label": "高山沖積平原",
+            "value": "t2"
+          },
+          {
+            "label": "三角洲",
+            "value": "t4"
+          },
+          {
+            "label": "湖岸",
+            "value": "t5"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "t3",
+          "t1",
+          "t2",
+          "t4",
+          "t5"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      }
+    ],
+    "chFuelStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "加油站",
+            "value": "fuel"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "fuel"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "chGasPipelines": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "高壓天然氣、石油管線",
+            "value": "pipeline"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "pipeline"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "chGlaciers": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "冰河（2016 前後）",
+            "value": "glacier"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "glacier"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      }
+    ],
+    "chGroundwaterProtection": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "S1 水井周邊（最嚴）",
+            "value": "S1"
+          },
+          {
+            "label": "S2 近保護區",
+            "value": "S2"
+          },
+          {
+            "label": "S3 遠保護區",
+            "value": "S3"
+          },
+          {
+            "label": "地下水保護預定地（Areal）",
+            "value": "Areal"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "S1",
+          "S2",
+          "S3",
+          "Areal"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      }
+    ],
+    "chHazardIndication": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "落石",
+            "value": "rockfall"
+          },
+          {
+            "label": "淺層崩塌",
+            "value": "shallow_landslide"
+          },
+          {
+            "label": "土石流",
+            "value": "debris_flow"
+          },
+          {
+            "label": "雪崩",
+            "value": "avalanche"
+          },
+          {
+            "label": "河岸侵蝕、溢淹（Übersarung）",
+            "value": "bank_erosion"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "rockfall",
+          "shallow_landslide",
+          "debris_flow",
+          "avalanche",
+          "bank_erosion"
+        ]
+      },
+      {
+        "label": "透明度 0.45",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.45,
+        "valueText": "0.45"
+      }
+    ],
+    "chHydroStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "水質測站（NAWA 等）",
+            "value": "water_quality"
+          },
+          {
+            "label": "水溫測站",
+            "value": "temperature"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "water_quality",
+          "temperature"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "chImisStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "雪況站（平坦地）",
+            "value": "SNOW_FLAT"
+          },
+          {
+            "label": "風站",
+            "value": "WIND"
+          },
+          {
+            "label": "雪況站（坡地）",
+            "value": "SNOW_SLOPE"
+          },
+          {
+            "label": "吹雪量測（FlowCapt）",
+            "value": "FLOWCAPT"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "SNOW_FLAT",
+          "WIND",
+          "SNOW_SLOPE",
+          "FLOWCAPT"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "chIncinerators": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "垃圾焚化廠",
+            "value": "plant"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "plant"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "chLandscapesBln": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "國家級景觀與自然紀念物（BLN）",
+            "value": "bln"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "bln"
+        ]
+      },
+      {
+        "label": "透明度 0.40",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.4,
+        "valueText": "0.40"
+      }
+    ],
+    "chMainRoads": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "國道（Nationalstrassen）",
+            "value": "national"
+          },
+          {
+            "label": "主要道路（Hauptstrassen，z6 起）",
+            "value": "haupt"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "national",
+          "haupt"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "chMajorAccident": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "高壓輸氣管線諮詢帶",
+            "value": "pipeline"
+          },
+          {
+            "label": "鐵路危險品運輸諮詢帶",
+            "value": "rail"
+          },
+          {
+            "label": "民航機場",
+            "value": "airport"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "pipeline",
+          "rail",
+          "airport"
+        ]
+      },
+      {
+        "label": "透明度 0.50",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.5,
+        "valueText": "0.50"
+      }
+    ],
+    "chMoors": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "高位沼澤（Hochmoor）",
+            "value": "raised_bog"
+          },
+          {
+            "label": "低位沼澤（Flachmoor）",
+            "value": "fen"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "raised_bog",
+          "fen"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "chNuclear": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "核電廠（運轉中）",
+            "value": "Operation"
+          },
+          {
+            "label": "核電廠（除役中）",
+            "value": "Decommissioning"
+          },
+          {
+            "label": "緊急計畫區 1（約 3–5 km）",
+            "value": "Zone_1"
+          },
+          {
+            "label": "緊急計畫區 2（約 20 km）",
+            "value": "Zone_2"
+          },
+          {
+            "label": "PSI／ZWILAG 研究與中期貯存區",
+            "value": "Zone_PSI_ZWILAG"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "Operation",
+          "Decommissioning",
+          "Zone_1",
+          "Zone_2",
+          "Zone_PSI_ZWILAG"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "chParks": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "瑞士國家公園",
+            "value": "Schweizerischer Nationalpark"
+          },
+          {
+            "label": "區域自然公園",
+            "value": "Regionaler Naturpark"
+          },
+          {
+            "label": "自然體驗公園",
+            "value": "Naturerlebnispark"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "Schweizerischer Nationalpark",
+          "Regionaler Naturpark",
+          "Naturerlebnispark"
+        ]
+      },
+      {
+        "label": "透明度 0.45",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.45,
+        "valueText": "0.45"
+      }
+    ],
+    "chPopulation": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "<50 人／km²",
+            "value": "d0"
+          },
+          {
+            "label": "50–100",
+            "value": "d1"
+          },
+          {
+            "label": "100–250",
+            "value": "d2"
+          },
+          {
+            "label": "250–500",
+            "value": "d3"
+          },
+          {
+            "label": "500–1,500",
+            "value": "d4"
+          },
+          {
+            "label": "≥1,500",
+            "value": "d5"
+          },
+          {
+            "label": "未涵蓋（不是 0）",
+            "value": "nodata"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "d0",
+          "d1",
+          "d2",
+          "d3",
+          "d4",
+          "d5",
+          "nodata"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "chPowerGrid": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "220–380 kV",
+            "value": "ehv"
+          },
+          {
+            "label": "110–150 kV",
+            "value": "hv"
+          },
+          {
+            "label": "36–66 kV",
+            "value": "mv"
+          },
+          {
+            "label": "其他電壓（Andere）",
+            "value": "unk"
+          },
+          {
+            "label": "變電所、開閉所（z8 起）",
+            "value": "station"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "ehv",
+          "hv",
+          "mv",
+          "unk",
+          "station"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "chPowerPlants": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "水力（WASTA 水電統計）",
+            "value": "hydro_wasta"
+          },
+          {
+            "label": "太陽光電",
+            "value": "Photovoltaic"
+          },
+          {
+            "label": "風力",
+            "value": "Wind energy"
+          },
+          {
+            "label": "生質、垃圾",
+            "value": "Biomass"
+          },
+          {
+            "label": "天然氣",
+            "value": "Natural gas"
+          },
+          {
+            "label": "核能",
+            "value": "Nuclear energy"
+          },
+          {
+            "label": "水力（HKN 登記，與 WASTA 部分重疊）",
+            "value": "Hydroelectric power"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "hydro_wasta",
+          "Photovoltaic",
+          "Wind energy",
+          "Biomass",
+          "Natural gas",
+          "Nuclear energy"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "chRailways": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "標準軌",
+            "value": "standard"
+          },
+          {
+            "label": "米軌（含三軌）",
+            "value": "metre"
+          },
+          {
+            "label": "其他軌距",
+            "value": "other"
+          },
+          {
+            "label": "營運點（車站、分岔，z10 起）",
+            "value": "node"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "standard",
+          "metre",
+          "other",
+          "node"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "chRamsar": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "Ramsar 國際重要濕地",
+            "value": "ramsar"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "ramsar"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      }
+    ],
+    "chRenewables": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "風機",
+            "value": "wind"
+          },
+          {
+            "label": "高山大型光電（Solarexpress）",
+            "value": "alpine_pv"
+          },
+          {
+            "label": "生質氣設施",
+            "value": "biogas"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "wind",
+          "alpine_pv",
+          "biogas"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "chRivers": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "河川",
+            "value": "Fluss"
+          },
+          {
+            "label": "地下、暗渠段（虛線，z8 起）",
+            "value": "Fluss_U"
+          },
+          {
+            "label": "湖中流路軸線",
+            "value": "Seeachse"
+          },
+          {
+            "label": "湖泊",
+            "value": "See"
+          },
+          {
+            "label": "水庫",
+            "value": "Stausee"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "Fluss",
+          "Fluss_U",
+          "See",
+          "Stausee"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "chSeismicZones": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "地震分區 Z1a（最低）",
+            "value": "Z1a"
+          },
+          {
+            "label": "地震分區 Z1b",
+            "value": "Z1b"
+          },
+          {
+            "label": "地震分區 Z2",
+            "value": "Z2"
+          },
+          {
+            "label": "地震分區 Z3a",
+            "value": "Z3a"
+          },
+          {
+            "label": "地震分區 Z3b（最高，Valais）",
+            "value": "Z3b"
+          },
+          {
+            "label": "地盤 A（岩盤，z9 起）",
+            "value": "A"
+          },
+          {
+            "label": "地盤 B",
+            "value": "B"
+          },
+          {
+            "label": "地盤 C",
+            "value": "C"
+          },
+          {
+            "label": "地盤 D",
+            "value": "D"
+          },
+          {
+            "label": "地盤 E",
+            "value": "E"
+          },
+          {
+            "label": "地盤 F（軟弱、需個別評估）",
+            "value": "F"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "Z1a",
+          "Z1b",
+          "Z2",
+          "Z3a",
+          "Z3b",
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ]
+      },
+      {
+        "label": "透明度 0.40",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.4,
+        "valueText": "0.40"
+      }
+    ],
+    "chThermalNetworks": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "區域供熱網（一網一點）",
+            "value": "network"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "network"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "chTransitStops": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "火車站",
+            "value": "train"
+          },
+          {
+            "label": "電車、地鐵站",
+            "value": "tram"
+          },
+          {
+            "label": "船站",
+            "value": "ship"
+          },
+          {
+            "label": "纜車、索道、齒軌",
+            "value": "cableway"
+          },
+          {
+            "label": "公車站",
+            "value": "bus"
+          },
+          {
+            "label": "其他",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "train",
+          "tram",
+          "ship",
+          "cableway",
+          "bus",
+          "other"
+        ]
+      },
+      {
+        "defaultValue": "BuPu",
+        "label": "熱區顏色",
+        "options": [
+          {
+            "label": "岩漿",
+            "value": "magma"
+          },
+          {
+            "label": "翠綠",
+            "value": "viridis"
+          },
+          {
+            "label": "黃橙褐",
+            "value": "YlOrBr"
+          },
+          {
+            "label": "紫藍綠",
+            "value": "PuBuGn"
+          },
+          {
+            "label": "酒紅",
+            "value": "Burg"
+          },
+          {
+            "label": "流速",
+            "value": "speed"
+          },
+          {
+            "label": "巴特洛",
+            "value": "batlow"
+          },
+          {
+            "label": "藍紫",
+            "value": "BuPu"
+          },
+          {
+            "label": "畢爾包",
+            "value": "bilbao"
+          },
+          {
+            "label": "黃綠藍",
+            "value": "YlGnBu"
+          },
+          {
+            "label": "阿克頓",
+            "value": "acton"
+          },
+          {
+            "label": "東京",
+            "value": "tokyo"
+          },
+          {
+            "label": "火箭",
+            "value": "rocket"
+          },
+          {
+            "label": "紫藍",
+            "value": "PuBu"
+          },
+          {
+            "label": "圖爾庫",
+            "value": "turku"
+          },
+          {
+            "label": "色盲友善",
+            "value": "cividis"
+          },
+          {
+            "label": "奧斯陸",
+            "value": "oslo"
+          }
+        ],
+        "role": "heatmap",
+        "type": "palette",
+        "value": "BuPu"
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "chWastewaterPlants": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "污水處理廠",
+            "value": "plant"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "plant"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "chWaterFacilities": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "配水池（加蓋）",
+            "value": "reservoir_covered"
+          },
+          {
+            "label": "淨水廠",
+            "value": "water_works"
+          },
+          {
+            "label": "抽水站",
+            "value": "pumping_station"
+          },
+          {
+            "label": "水塔",
+            "value": "water_tower"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "reservoir_covered",
+          "water_works",
+          "pumping_station",
+          "water_tower"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "chWeatherStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "SwissMetNet 自動氣象站",
+            "value": "station"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "station"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "chWildlifeReserves": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "聯邦狩獵禁區（114）",
+            "value": "hunting_ban"
+          },
+          {
+            "label": "水鳥與候鳥保護區（106）",
+            "value": "bird_reserve"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "hunting_ban",
+          "bird_reserve"
+        ]
+      },
+      {
+        "label": "透明度 0.50",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.5,
+        "valueText": "0.50"
+      }
+    ]
+  }
+}

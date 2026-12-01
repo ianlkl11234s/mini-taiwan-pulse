@@ -224,7 +224,8 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   // 全球氣候 GLOBAL CLIMATE
   { layers: ["earthquakes-global-circle"], type: "earthquakeGlobal" },
   // 🌍 世界 WORLD
-  { layers: ["global-events-current-circle", "global-events-relations-line"], type: "globalEvent" },
+  // 「同一故事」圈畫在點下面：點蓋在圈上時先開點的 popup（queryRenderedFeatures 依繪製順序）。
+  { layers: ["global-events-current-circle", "global-events-story-circle", "global-events-relations-line"], type: "globalEvent" },
   { layers: ["global-maritime-aisstream-circle"], type: "aisstreamVessel" },
   { layers: ["global-maritime-gfw-circle"], type: "gfwVesselPresence" },
   // grid hook 會把 alpha dominant 的 H 或 H+1 複製到專用 hit source；此處只查它，
@@ -291,6 +292,7 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   countrySlot("NO", 1), // 挪威國家包（src/countries/no/）
   countrySlot("EE", 1), // 愛沙尼亞國家包（src/countries/ee/）
   countrySlot("NL", 1), // 荷蘭國家包（src/countries/nl/）
+  countrySlot("CH", 1), // 瑞士國家包（src/countries/ch/）
   // 美國屬地（2026-11-25 波多黎各、關島第 0–1 波）：點、線在前，人口面、行政界最後
   { layers: ["pr-transit-stops-circle"], type: "prTransitStops" },
   { layers: ["pr-transport-hubs-circle"], type: "prTransportHubs" },
