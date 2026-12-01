@@ -7,7 +7,7 @@
  */
 import { useMemo, useState, type ReactNode } from "react";
 import {
-  Mountain, Trees, Users, Factory, Coins, Store, TrainFront, Siren, TriangleAlert, Landmark, Hexagon, ChevronRight, type LucideIcon,
+  Mountain, Trees, Users, Factory, Coins, Store, TrainFront, Siren, TriangleAlert, Landmark, Gauge, Hexagon, ChevronRight, type LucideIcon,
 } from "lucide-react";
 import { PanelHeader } from "../components/sidebar/PanelHeader";
 import { ControlSegmented } from "../components/sidebar/LayerParamControls";
@@ -18,7 +18,7 @@ import { COLORS, FONT_CJK, FONT_SIZE, FONT_WEIGHT, LIGHT, SPACING } from "../sty
 import { useTerritoryText } from "./territoryText";
 import { useLocale } from "../state/localeStore";
 import {
-  attrShortName, availableAtRes, coverageText, displayUnit, territoryLang, groupItems, groupsWithData, INDUSTRY_SPEC_KEY, INDUSTRY_TOP_KEY, INDUSTRY_VIEWS, isScoreKey, levelFormula, levelNote, levelOf, natureOf,
+  attrHint, attrShortName, availableAtRes, coverageText, displayUnit, territoryLang, groupItems, groupsWithData, INDUSTRY_SPEC_KEY, INDUSTRY_TOP_KEY, INDUSTRY_VIEWS, isScoreKey, isStateMain, isTownValue, levelOf, natureOf,
   RANK_SCOPES, scopeAvailable, TERRITORY_MODES, TERRITORY_RESOLUTIONS, unavailableReason,
   type IndustryView, type RankScope, type ScoreKey, type TerritoryAttribute, type TerritoryLevel,
 } from "./territoryAttributes";
@@ -33,7 +33,7 @@ const MOBILE_MAX_RES = 8;
 /** 大類圖示（lucide）：資料的中文大類名 → 圖示；新大類沒有對應時用六角形 */
 const GROUP_ICONS: Record<string, LucideIcon> = {
   地形: Mountain, 資源: Trees, 人口: Users, 產業: Factory, 地價: Coins, 生活機能: Store, 交通: TrainFront, 應變: Siren,
-  災害: TriangleAlert, 觀光文化: Landmark,
+  災害: TriangleAlert, 觀光文化: Landmark, 狀態: Gauge,
 };
 
 export function TerritoryPanel({ isDark, onClose }: { isDark: boolean; onClose: () => void }) {
@@ -137,7 +137,7 @@ export function TerritoryPanel({ isDark, onClose }: { isDark: boolean; onClose: 
                       </div>
                     )}
                     {items.parts.get(a.key) && (
-                      <PartsList parts={items.parts.get(a.key)!} activeKey={activeKey} level={level} rankScope={rankScope} />
+                      <PartsList parentKey={a.key} parts={items.parts.get(a.key)!} activeKey={activeKey} level={level} rankScope={rankScope} />
                     )}
                   </div>
                 ))}
@@ -186,7 +186,7 @@ function ItemRow({ attr: a, label, on, level, rankScope, indent = false }: {
   // 固定格子大小時，「請放大／縮小」不成立：改說這個大小沒有
   const reasonText = !reason ? null : mode === "grid" && gridSize !== "auto" && reason !== "notAtLevel" ? T.gridSizeNotAtSize
     : ({ zoomIn: T.zoomIn, zoomOut: T.zoomOut, notAtLevel: T.notAtLevel })[reason];
-  const title = [levelNote(a, level), levelFormula(a, level), cov ? T.coverageOnly(cov) : null, reasonText].filter(Boolean).join("\n") || undefined;
+  const title = [attrHint(a, level, lang), cov ? T.coverageOnly(cov) : null, reasonText].filter(Boolean).join("\n") || undefined;
   const unit = nature === "raw" ? displayUnit(a, lang) : "";
   return (
     <button type="button" aria-pressed={on} className="territory-it" data-off={!here}
@@ -199,13 +199,14 @@ function ItemRow({ attr: a, label, on, level, rankScope, indent = false }: {
       </span>
       {nature === "composition" && !indent && <span className="territory-tag">{T.compBadge}</span>}
       {a.kind === "village_value" && typeof level === "number" && <span className="territory-tag">{T.villageValue}</span>}
+      {isTownValue(a) && level !== "town" && here && <span className="territory-tag">{T.townValue}</span>}
       {unit && <span className="territory-unit">{unit}</span>}
     </button>
   );
 }
 
 /** 組成細項（產業 19 大類家數、森林／農地／水域面積比）：預設收合，選到其中一項時展開 */
-function PartsList({ parts, activeKey, level, rankScope }: { parts: TerritoryAttribute[]; activeKey: string | null; level: TerritoryLevel; rankScope: RankScope }) {
+function PartsList({ parentKey, parts, activeKey, level, rankScope }: { parentKey: string; parts: TerritoryAttribute[]; activeKey: string | null; level: TerritoryLevel; rankScope: RankScope }) {
   const T = useTerritoryText();
   const lang = territoryLang(useLocale().active);
   const hasActive = parts.some((a) => a.key === activeKey);
@@ -216,7 +217,7 @@ function PartsList({ parts, activeKey, level, rankScope }: { parts: TerritoryAtt
       <button type="button" className="territory-btn" aria-expanded={shown} onClick={() => setOpen((v) => !v)}
         style={{ display: "inline-flex", alignItems: "center", gap: 4, padding: "3px 0 3px 22px", border: "none", background: "transparent", color: "var(--lpc-muted)", cursor: "pointer", fontFamily: FONT_CJK, fontSize: FONT_SIZE.sm }}>
         <ChevronRight size={10} style={{ transform: shown ? "rotate(90deg)" : undefined, transition: "transform 0.15s" }} aria-hidden />
-        {T.compParts(parts.length)}
+        {isStateMain(parentKey) ? T.stateParts(parts.length) : T.compParts(parts.length)}
       </button>
       {shown && parts.map((a) => (
         <ItemRow key={a.key} attr={a} label={attrShortName(a, lang)} on={activeKey === a.key} level={level} rankScope={rankScope} indent />
