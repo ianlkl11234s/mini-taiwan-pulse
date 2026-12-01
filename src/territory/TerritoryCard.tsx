@@ -265,7 +265,8 @@ function StateBlock({ attr: a, parts, props, level, mode, rankScope, area, isDar
         <Row label={T.stateGradeLabel} value={T.stateGradeLine(grade.grade, fmtScore(grade.score), beatCaption(T, "town", Math.floor(grade.score), rankScope === "nation" ? null : area))} />
       )}
       {hasValue && a.key === "st_pir_std" && a.higher_is === "worse" && <SmallNote text={T.legendFewerBetter} />}
-      {hasValue && parts.map((p) => (p.kind === "flag"
+      {/* 輔助數字不跟主值走：主值未涵蓋時（金門的發電÷用電）用電量仍有值，各列自己寫值或未涵蓋 */}
+      {here && parts.map((p) => (p.kind === "flag"
         ? (Number(props[p.key]) === 1 && present(props[p.key]) ? <SmallNote key={p.key} text={T.statePowerLocUncertain} warnColor={isDark ? COLORS.statusWarn : LIGHT.statusWarn} /> : null)
         : <AuxRow key={p.key} attr={p} props={props} level={level} formatNumber={formatNumber} lang={lang} />))}
       {notes.map((n) => <SmallNote key={n} text={n} />)}
@@ -563,10 +564,10 @@ function SmallTag({ text, title }: { text: string; title?: string }) {
 /** 列下方的小字（取自周邊、重疊說明）；warn＝提示（位置未確認的電廠），前面加警示色小點 */
 function SmallNote({ text, warnColor }: { text: string; warnColor?: string }) {
   const t = useFeatureTheme();
-  const warn = warnColor !== undefined;
+  if (warnColor === undefined) return <div style={{ fontSize: FONT_SIZE.xs, color: t.textDim, padding: "0 0 3px 64px", lineHeight: 1.35 }}>{text}</div>;
   return (
-    <div style={{ fontSize: FONT_SIZE.xs, color: warn ? t.textMuted : t.textDim, padding: "0 0 3px 64px", lineHeight: 1.35, display: "flex", alignItems: "baseline", gap: 5 }}>
-      {warn && <span aria-hidden style={{ width: 6, height: 6, borderRadius: RADIUS.full, background: warnColor, flexShrink: 0 }} />}
+    <div style={{ fontSize: FONT_SIZE.xs, color: t.textMuted, padding: "0 0 3px 64px", lineHeight: 1.35, display: "flex", alignItems: "baseline", gap: 5 }}>
+      <span aria-hidden style={{ width: 6, height: 6, borderRadius: RADIUS.full, background: warnColor, flexShrink: 0 }} />
       <span>{text}</span>
     </div>
   );

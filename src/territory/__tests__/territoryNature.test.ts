@@ -428,6 +428,10 @@ describe("20261201 狀態大類：鄉鎮值、固定級距、方向相反的等�
     expect(formatAttrValue(st("st_power_gen", { unit: "萬度" }), 50000, fmt, { lang: "ja" })).toBe("5.0 億kWh");
     expect(formatAttrValue(st("st_natural_inc_permille", { unit: "‰" }), 3.21, fmt)).toBe("+3.2‰");
     for (const a of mains) expect(formatAttrValue(a, null, fmt)).toBeNull();
+    // 英文金額不寫成「1234 10,000 TWD」
+    expect(formatAttrValue(st("st_prod_per_worker", { unit: "萬元", unit_en: "10,000 TWD" }), 1234, fmt, { lang: "en" })).toBe("NT$12M");
+    expect(formatAttrValue(st("st_prod_per_worker", { unit: "萬元", unit_ja: "万台湾ドル" }), 1234, fmt, { lang: "ja" })).toBe("1234 万台湾ドル");
+    expect(formatAttrValue(st("st_income_median_kntd", { unit: "千元", unit_en: "thousand TWD" }), 623, fmt, { lang: "en" })).toBe("NT$623k");
     // 百分比不再掛「比例／share」單位
     expect(displayUnit(pop, "en")).toBe("");
     expect(displayUnit(pop)).toBe("");

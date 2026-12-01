@@ -970,6 +970,9 @@ export function formatStateValue(attr: TerritoryAttribute, v: number, fmt: (n: n
     return lang === "en" ? `${num}×` : `${num} ${u || "倍"}`;
   }
   if (unit === "萬度") { const text = formatEnergy(v, fmt, lang); return SIGNED_STATE_KEYS.has(attr.key) ? signed(v, text) : text; }
+  // 金額：英文的「10,000 TWD／thousand TWD」不能直接接在數字後，換算成 NT$…M／k
+  if (unit === "萬元" && lang === "en") return `NT$${fmt(v / 100, { maximumFractionDigits: Math.abs(v) >= 1000 ? 0 : 1 })}M`;
+  if (unit === "千元" && lang === "en") return `NT$${fmt(v, { maximumFractionDigits: 0 })}k`;
   if (unit === "年" || unit === "人／百人") return withUnit(fmt(v, { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
   if (unit === "‰") return signed(v, `${fmt(v, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}${lang === "zh-TW" ? "‰" : ` ${u}`}`);
   return null;
