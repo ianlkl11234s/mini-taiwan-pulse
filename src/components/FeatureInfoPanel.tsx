@@ -16,6 +16,7 @@ import { NO_DATA_KEYS } from "../countries/no/keys";
 import { EE_DATA_KEYS } from "../countries/ee/keys";
 import { NL_DATA_KEYS } from "../countries/nl/keys";
 import { CH_DATA_KEYS } from "../countries/ch/keys";
+import { LU_DATA_KEYS } from "../countries/lu/keys";
 import { CA_WAVE_KEYS } from "../countries/ca/keys";
 import { G53_SELF_FOOTER_KEYS } from "../data/atlasLayerTypes";
 import { useEffect, useRef, type CSSProperties } from "react";
@@ -55,6 +56,7 @@ const FOOTER_SELF_MANAGED_LAYER_TYPES = new Set<string>([
   ...EE_DATA_KEYS,
   ...NL_DATA_KEYS,
   ...CH_DATA_KEYS,
+  ...LU_DATA_KEYS,
   "usAdminBoundaries",
   "usPopulation",
   ...UST_AREA_KEYS, // 美國屬地：ustPanels 自掛 SourceFooter
