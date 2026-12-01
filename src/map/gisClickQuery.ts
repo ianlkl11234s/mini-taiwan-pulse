@@ -16,6 +16,7 @@ import { jpWaterSelectionIdentity } from "../data/jpWaterTypes";
 import { BRIDGE_RESILIENCE_LAYER_IDS } from "../data/bridgeResilienceTypes";
 import { isDrawn as isBusCrowdingDrawn } from "../data/busCrowdingSimTypes";
 import { lineUsesStencilPass, orderHitsByVisibleTop } from "./translucentLineHitOrder";
+import { isPhPartId, PH_HIT_PART_PROP } from "../data/phHitParts";
 
 type GisClickType = FeatureInfo["layerType"];
 
@@ -148,6 +149,8 @@ export function gisHitProperties(
   }
   // 加拿大：同一 key 有多個 tile layer（機場／港口、軌道／車站、油氣 6 類…），popup 依命中的 source-layer 選欄位規格。
   if (f.layer?.id?.startsWith("ca-") && f.sourceLayer) properties = { ...properties, _ca_source_layer: f.sourceLayer };
+  // 國際規格圖層：記下命中的子圖層，popup 分類只看它（phCatOf）
+  if (isPhPartId(f.layer?.id)) properties = { ...properties, [PH_HIT_PART_PROP]: f.layer!.id };
   const waterIdentity = jpWaterSelectionIdentity(type, properties.source_id);
   if (waterIdentity) {
     properties = {
