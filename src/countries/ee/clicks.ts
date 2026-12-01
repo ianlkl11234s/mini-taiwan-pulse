@@ -1,0 +1,58 @@
+// 愛沙尼亞國家包：clicks.ts（2026-12-01；比照挪威國家包）。
+// ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
+import type { GisLayerEntry } from "../../map/gisClickRegistry";
+
+/** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("EE", n)。 */
+export const EE_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry[]>> = {
+  1: [
+  // 愛沙尼亞（2026-12-01，42 層）：點、線在前，面（小面→建物→地籍→人口→行政界）最後
+  { layers: ["ee-admin-asustusyksus-line", "ee-admin-omavalitsus-line", "ee-admin-maakond-line", "ee-admin-country-line"], type: "eeAdminBoundaries" },
+  { layers: ["ee-main-roads-line"], type: "eeMainRoads" },
+  { layers: ["ee-railways-line", "ee-railways-stations-circle"], type: "eeRailways" },
+  { layers: ["ee-bus-terminals-circle", "ee-bus-stops-circle"], type: "eeBusStops" },
+  { layers: ["ee-bridges-circle"], type: "eeBridges" },
+  { layers: ["ee-parking-circle"], type: "eeParking" },
+  { layers: ["ee-airfields-circle", "ee-ferry-circle", "ee-ports-circle"], type: "eePortsAirports" },
+  { layers: ["ee-traffic-accidents-circle"], type: "eeTrafficAccidents" },
+  { layers: ["ee-schools-circle"], type: "eeSchools" },
+  { layers: ["ee-hospitals-circle", "ee-ambulance-circle"], type: "eeHospitals" },
+  { layers: ["ee-social-care-circle"], type: "eeSocialCare" },
+  { layers: ["ee-power-lines-line"], type: "eePowerLines" },
+  { layers: ["ee-fuel-circle", "ee-gas-circle", "ee-charging-circle"], type: "eeFuelStations" },
+  { layers: ["ee-wind-turbines-circle"], type: "eeWindTurbines" },
+  { layers: ["ee-dams-circle"], type: "eeDams" },
+  { layers: ["ee-water-intakes-circle"], type: "eeWaterIntakes" },
+  { layers: ["ee-wastewater-circle"], type: "eeWastewaterPlants" },
+  { layers: ["ee-shelters-circle"], type: "eeShelters" },
+  { layers: ["ee-karst-circle", "ee-springs-circle"], type: "eeSpringsKarst" },
+  { layers: ["ee-groundwater-line"], type: "eeGroundwaterProtection" },
+  { layers: ["ee-recycling-circle", "ee-waste-facilities-circle"], type: "eeWasteFacilities" },
+  { layers: ["ee-contaminated-circle"], type: "eeContaminatedSites" },
+  { layers: ["ee-rescue-circle"], type: "eeRescueStations" },
+  { layers: ["ee-police-circle", "ee-border-guard-circle"], type: "eePoliceBorder" },
+  { layers: ["ee-sports-stadiums-circle", "ee-sports-pools-circle", "ee-sports-halls-circle"], type: "eeSports" },
+  { layers: ["ee-bathing-circle"], type: "eeBathingSites" },
+  { layers: ["ee-trails-rmk-line", "ee-trails-kea-line", "ee-trails-bike-line"], type: "eeHikingTrails" },
+  { layers: ["ee-rmk-visitor-circle", "ee-kea-visitor-circle"], type: "eeRmkVisitor" },
+  { layers: ["ee-accommodation-circle"], type: "eeAccommodation" },
+  { layers: ["ee-culture-museums-circle", "ee-culture-theatres-circle", "ee-culture-concert-circle", "ee-culture-cinemas-circle", "ee-culture-libraries-circle", "ee-culture-centres-circle"], type: "eeCulture" },
+  { layers: ["ee-monuments-circle"], type: "eeMonuments" },
+  { layers: ["ee-churches-circle", "ee-cemeteries-circle"], type: "eeChurchesCemeteries" },
+  { layers: ["ee-post-circle", "ee-atm-circle"], type: "eePostAtm" },
+  { layers: ["ee-buildings-fill"], type: "eeBuildings" },
+  { layers: ["ee-rail-baltica-fill"], type: "eeRailBaltica" },
+  { layers: ["ee-offshore-wind-fill"], type: "eeOffshoreWind" },
+  { layers: ["ee-flood-risk-fill"], type: "eeFloodZones" },
+  { layers: ["ee-karst-fill"], type: "eeSpringsKarst" },
+  { layers: ["ee-groundwater-fill"], type: "eeGroundwaterProtection" },
+  { layers: ["ee-contaminated-fill"], type: "eeContaminatedSites" },
+  { layers: ["ee-monuments-fill"], type: "eeMonuments" },
+  { layers: ["ee-protected-fill"], type: "eeProtectedAreas" },
+  { layers: ["ee-key-habitats-fill"], type: "eeKeyHabitats" },
+  { layers: ["ee-mires-fill"], type: "eeMires" },
+  { layers: ["ee-cadastre-fill"], type: "eeCadastre" },
+  { layers: ["ee-population-fill"], type: "eePopulation" },
+  { layers: ["ee-admin-asustusyksus-fill", "ee-admin-omavalitsus-fill", "ee-admin-maakond-fill"], type: "eeAdminBoundaries" },
+  ],
+  // <codemod:append EE_PACK_CLICK_SLOTS>
+};
