@@ -65,6 +65,7 @@
     "globalEvent": {
       "layers": [
         "global-events-current-circle",
+        "global-events-story-circle",
         "global-events-relations-line"
       ],
       "type": "globalEvent"
@@ -2081,6 +2082,10 @@
           {
             "label": "7 天",
             "value": "7"
+          },
+          {
+            "label": "30 天",
+            "value": "30"
           }
         ],
         "type": "select",
