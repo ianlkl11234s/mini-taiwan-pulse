@@ -10,7 +10,7 @@ import mapboxgl, { type Map as MapboxMap } from "mapbox-gl";
 import { useViewerIsOwner, useVisibleCountries } from "../state/countryStore";
 import { countryLayerCounts } from "../components/sidebar/countryLayerCounts";
 import { GLOBE_OVERVIEW_MAX_ZOOM, GLOBE_OVERVIEW_SETTLE_MS, globeCountries, globeOverviewVisible, isOnNearSide, type GlobeCountry } from "../map/globeOverviewModel";
-import { applyGlobePaint, ensureGlobeLayers, keepGlobeLayersBelowData, removeGlobeLayers, type GlobeShapes } from "../map/globeOverviewLayers";
+import { applyGlobePaint, ensureGlobeLayers, globeLayersPresent, keepGlobeLayersBelowData, removeGlobeLayers, type GlobeShapes } from "../map/globeOverviewLayers";
 import { createViewportSettleWatcher } from "./useViewportCountry";
 import { isResearchMotionActive, prefersReducedMotion } from "../research/researchMotion";
 import { withLoading } from "../lib/loadingRegistry";
@@ -115,7 +115,9 @@ export function useGlobeOverview({
   paintRef.current = { countries, isDark, shown, reducedMotion: prefersReducedMotion() };
   useEffect(() => {
     if (!map || !shapes) return;
-    const ensure = () => { ensureGlobeLayers(map, shapes, paintRef.current); };
+    const ensure = () => { try { ensureGlobeLayers(map, shapes, paintRef.current); } catch { /* 樣式重載中：下一次 idle 再掛 */ } };
+    // 形狀載完那一刻樣式可能還沒好（isStyleLoaded 為 false，style.load 早就發過）：idle 時補掛，掛好後就不再動
+    const ensureIfMissing = () => { if (!globeLayersPresent(map)) ensure(); };
     let orderTimer: ReturnType<typeof setTimeout> | undefined;
     const onStyleData = () => {
       if (!paintRef.current.shown) return;
@@ -124,10 +126,12 @@ export function useGlobeOverview({
     };
     ensure();
     map.on("style.load", ensure);
+    map.on("idle", ensureIfMissing);
     map.on("styledata", onStyleData);
     return () => {
       if (orderTimer) clearTimeout(orderTimer);
       map.off("style.load", ensure);
+      map.off("idle", ensureIfMissing);
       map.off("styledata", onStyleData);
       removeGlobeLayers(map);
     };

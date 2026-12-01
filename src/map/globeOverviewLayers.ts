@@ -96,6 +96,10 @@ export function keepGlobeLayersBelowData(map: MapboxMap): void {
   for (const id of GLOBE_LAYER_IDS) if (map.getLayer(id)) map.moveLayer(id, before);
 }
 
+export function globeLayersPresent(map: MapboxMap): boolean {
+  try { return GLOBE_LAYER_IDS.every((id) => map.getLayer(id)); } catch { return false; }
+}
+
 export function removeGlobeLayers(map: MapboxMap): void {
   try {
     for (const id of [...GLOBE_LAYER_IDS].reverse()) if (map.getLayer(id)) map.removeLayer(id);

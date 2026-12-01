@@ -98,6 +98,16 @@ function simplifyRing(ring: [number, number][]): [number, number][] | null {
   return out.length >= 4 ? out : null;
 }
 
+function signedArea(ring: [number, number][]): number {
+  let sum = 0;
+  for (let i = 0; i < ring.length - 1; i++) sum += ring[i]![0] * ring[i + 1]![1] - ring[i + 1]![0] * ring[i]![1];
+  return sum / 2;
+}
+
+function orient(ring: [number, number][], counterClockwise: boolean): [number, number][] {
+  return (signedArea(ring) > 0) === counterClockwise ? ring : [...ring].reverse();
+}
+
 /** 某國的多邊形（外環＋洞），已簡化；整國都簡化掉時回空陣列。 */
 export function countryPolygons(topology: Topology, neId: string): number[][][][] | null {
   const geometry = topology.objects.countries?.geometries.find((g) => g.id === neId);
@@ -108,7 +118,8 @@ export function countryPolygons(topology: Topology, neId: string): number[][][][
   for (const polygon of polygons) {
     const [outer, ...holes] = polygon.map((ring) => simplifyRing(ringFrom(ring, arcs)));
     if (!outer) continue; // 外環太小：整塊（小島）丟掉，小國另有圓點
-    out.push([outer, ...holes.filter((h): h is [number, number][] => h !== null)]);
+    // world-atlas 是 d3 慣例（外環順時針）；改成 GeoJSON RFC 7946（外環逆時針、洞順時針）
+    out.push([orient(outer, true), ...holes.filter((h): h is [number, number][] => h !== null).map((h) => orient(h, false))]);
   }
   return out;
 }

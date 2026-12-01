@@ -1033,7 +1033,7 @@
 | 規則 | 值 |
 |---|---|
 | 判斷時機 | `moveend` 後停穩 600ms（中途又移動就重算）；啟用當下地圖若停著立刻判斷一次 |
-| zoom 門檻 | zoom < 4.5 不判斷（看東亞、全歐時不跳），卡片收起 |
+| zoom 門檻 | zoom < 4.5 不判斷（看東亞、全歐時不跳），卡片收起；地球總覽（§5.47）只在 zoom < 3.0 出現，兩者的縮放區間不重疊 |
 | 出現條件 | 視野中心在他國矩形（`constants/countries.ts` 的 `bboxes`，來自 pulse-data 國家清單正本）、該國≠目前國家、該國可用圖層數 > 0（扣上鎖與 release-hold） |
 | 不判斷 | 拍攝模式、私人畫面、Agent 移動鏡頭的那一段 |
 | 隱藏 | AI 對話框（fixed top 88、right 14）或 Agent 活動卡（top 100、right 18）出現時整個停用，避免重疊 |
@@ -1177,6 +1177,23 @@
 - **淡色底圖**：沒有格用 `LIGHT.fillSubtle`、字 `LIGHT.textDim`（`useFeatureTheme()` 讀，不自行判斷）。
 - **禁止**：用 7 個 Badge 拼；把星期換算成「每週 N 次」取代格子；popup 內畫圖例色塊（§5.2）。
 - **實作**：`src/components/featureInfo/WeekdayGrid.tsx`；使用處 `src/components/featureInfo/krEcoWastePanels.tsx`（`KrWasteDisposalRulesPanel`）。
+
+### 5.47 地球總覽（2026-12-01，第一階段）
+
+站主 2026-12-01 看過設計稿（樣式 3「上色＋小國圓點」）同意。拉遠到看見整個地球時，一眼看出「哪些國家有資料、多寡」。
+
+- **出現條件**：地圖停穩 600ms（同 §5.42 的 `createViewportSettleWatcher`）後縮放 < **3.0**（`GLOBE_OVERVIEW_MAX_ZOOM`）才出現；縮放一到 ≥ 3.0 立刻收起。門檻必須小於所有國家預設鏡頭的縮放（最小：美國、中國 3.4，加拿大 3.5），從國家選單選國家不會掉進總覽（`globeOverviewModel.test` 釘住）；用「停穩」是因為 `flyTo` 飛遠方國家途中會拉遠，不可閃一下。和 §5.42 視野提示卡（zoom ≥ 4.5 才判斷）的縮放區間不重疊。
+- **不出現**：拍攝模式、私人畫面（判斷當下讀 ref）、左右比較與兩國並排（`cmp=1`／`cmp=2`，含手機兩國切換）、Agent 移動鏡頭的那一段（Agent 飛完停在 z<3 時，等下一次手動移動才出現）。開站預設鏡頭不變。
+- **國土上色**：單一強調色（暗 `COLORS.accent`／淡 `LIGHT.accent`），依圖層數分四級不透明度（`GLOBE_TIER_MIN` 1／20／60／200 → `GLOBE_TIER_FILL_OPACITY` 0.22／0.38／0.55／0.72），同色 0.8px 細外框（不透明度 0.85）。圖層數用國家選單同一支 `sidebar/countryLayerCounts`（口徑見 §5.41），圖層數 0 的國家不上色、不標；站主限定國家對非站主不上色、不標。國界照 Natural Earth 現行畫法：台灣、中國大陸、波多黎各、關島各自一個面，海外領地跟著母國（例：法屬圭亞那、荷屬加勒比、阿拉斯加與夏威夷），不畫爭議海域。
+- **圖層順序**：插在「第一個資料圖層」與「第一個底圖地名」中較前者之前（`globeBeforeId`；底圖＝source `composite`／`mapbox`／`mapbox-dem`），只蓋底圖的面與線，不擋資料圖層也不攔點擊；之後加進來的資料圖層若插到下面，`styledata` 後把總覽搬回去。換底圖後在 `style.load`／`idle` 重掛。
+- **小國圓點**：國土範圍（`bboxes` 面積和）< 4 平方度的國家（目前關島、波多黎各）在 `camera.center` 另加 5px 圓點（同色 0.72、1px 描邊：暗 `textStrong`／淡白）。
+- **國碼標籤**：每國一個 Mapbox Marker，錨點 `camera.center`；內容＝國碼（600）＋圖層數（`textMuted`），`FONT_DATA` `FONT_SIZE.sm`、padding `1px 5px`、`SURFACE.strong` 底、1px `BORDER.strong`、`RADIUS.md`（淡色用 `--light-*`）。國土範圍 < 30 平方度的國家（台灣、南韓、荷蘭、愛沙尼亞、愛爾蘭、關島、波多黎各）標籤放錨點右側 8px，不把整個國家蓋住；大國放正中。地球背面（和畫面中心角距 > 85°）不顯示。標籤 `pointer-events: none !important`（Mapbox 會在 Marker 根元素寫 inline `auto`）。
+- **說明列**：畫面上方中央膠囊（top `60px ＋ --top-bar-shift`、`RADIUS.pill`、`SURFACE.strong`＋1px `BORDER.panel`＋`blur(12px)`、padding `4px 12px`、`FONT_SIZE.sm`）：「N 國有資料」（600；N＝這位使用者看得到、圖層數 > 0 的國家數）＋四級圖例（12×8 色塊＋`FONT_DATA` 區間）＋「個圖層」。只說明、不可點（`pointer-events: none`），層級 `Z_INDEX.mapOverlay`。1280×720 不與右上工具列、品牌列重疊。手機不畫說明列，只畫上色與標籤。文案 `globe.withData`、`globe.layersUnit`（三語）。
+- **淡入淡出**：上色、外框、圓點走 paint transition 250ms；標籤與說明列 CSS opacity 200ms；`prefers-reduced-motion` 時 0ms。
+- **國界資料**：devDependency `world-atlas` 的 `countries-50m.json`（Natural Earth，公有領域），`scripts/countries/gen-globe-shapes.ts` 只取國家清單裡的國家，產生 `src/map/globeCountryShapes.generated.json`（座標 2 位小數；1 位會讓環自我相交、半透明上色出現疊色斜線；約 467KB、gzip 約 137KB）。總覽第一次出現時才 `import()`，登記 loadingRegistry。國碼對照 `NATURAL_EARTH_IDS`（`src/map/__tests__/globeShapesCodegen.ts`）：新國家沒填 tsc 紅，id 錯或產生檔過期測試紅。
+- **命中判定介面**（第二階段點擊用）：`globeCountryAt(map, point)` 只查總覽自己的圖層，小國圓點優先；總覽隱藏時圖層仍在（不透明度 0），呼叫端只在顯示中呼叫。
+- **第一階段不做**：點擊國家、簡介卡、背面國家列、選單入口、手機專屬版面。
+- **實作**：`src/components/GlobeOverview.tsx`＋`globeOverview.css`、`src/hooks/useGlobeOverview.ts`、`src/map/{globeOverviewModel.ts,globeOverviewLayers.ts}`、`src/components/sidebar/countryLayerCounts.ts`；掛在 `App.tsx` 視野提示卡旁。
 
 ## 6. 文案規則
 
