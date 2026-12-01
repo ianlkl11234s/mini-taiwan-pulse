@@ -1585,7 +1585,7 @@ function SmokeFreePlacePanel({ props }: Props) {
   const color = optionColor(SMOKE_FREE_VENUE_OPTIONS, props.venue_category);
   return <>
     <Title color={color}>{str(props.name)}</Title>
-    <Row label={t("popup.atlas.tbVenueCategory")} value={enumOf("atlasSmokeVenue", props.venue_category, props.venue_category, i18n)} color={color} />
+    <Row label={t("popup.atlas.tbVenueCategory")} value={enumOf("atlasSmokeVenue", props.venue_category, SMOKE_FREE_VENUE_OPTIONS.find((o) => o.value === props.venue_category)?.label ?? props.venue_category, i18n)} color={color} />
     <Row label={t("popup.atlas.tbVenueRaw")} value={str(props.venue_raw)} />
     <Row label={t("popup.atlas.tbSourceCounty")} value={placeName(str(props.source_county), i18n)} />
     <Row field="district" value={placeName(str(props.district), i18n)} />
@@ -1604,7 +1604,7 @@ function DesignatedSmokingAreaPanel({ props }: Props) {
   const color = optionColor(SMOKING_AREA_KIND_OPTIONS, props.kind);
   return <>
     <Title color={color}>{str(props.name)}</Title>
-    <Row field="type" value={enumOf("atlasSmokingAreaKind", props.kind, props.kind, i18n)} color={color} />
+    <Row field="type" value={enumOf("atlasSmokingAreaKind", props.kind, SMOKING_AREA_KIND_OPTIONS.find((o) => o.value === props.kind)?.label ?? props.kind, i18n)} color={color} />
     <Row field="district" value={placeName(str(props.district), i18n)} />
     <Row field="address" value={str(props.address)} />
     <Row field="openingHours" value={str(props.hours)} />
