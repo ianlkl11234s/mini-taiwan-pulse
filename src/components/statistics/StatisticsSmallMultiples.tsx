@@ -13,14 +13,14 @@ import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent as R
 import { createPortal } from 'react-dom';
 import { Check, MapPinned, X } from 'lucide-react';
 import { loadRegionalStatistics, type StatisticsRecipe } from '../../data/regionalStatisticsLoader';
-import { statisticsBaseKey, statisticsRenderRecipe, type StatisticsRenderKey } from '../../data/regionalStatisticsRecipes';
+import { isStatisticsRenderLayer, statisticsBaseKey, statisticsRenderRecipe, type StatisticsRenderKey } from '../../data/regionalStatisticsRecipes';
 import {
   categoryLabelOf, compareArrangement, defaultComparison, periodNote, isUncoveredStatus, smallMultipleFill, smallMultiplesPlan, toggleComparison, SMALL_MULTIPLES_MAX,
   type PeriodPhrase, type SmallMultiplesPlan,
 } from '../../data/statisticsSmallMultiples';
 import type { PreparedBoundary, PreparedShape } from '../../map/smallMultiplesGeometry';
 import { regionalStatisticsStore } from '../../state/regionalStatisticsStore';
-import { statisticsSmallMultiplesStore, useSmallMultiplesOpenKey } from '../../state/statisticsSmallMultiplesStore';
+import { statisticsSmallMultiplesStore, useSmallMultiplesOpenKey, useSmallMultiplesYears } from '../../state/statisticsSmallMultiplesStore';
 import { layerParamsStore } from '../../state/layerParamsStore';
 import { statisticsPresentationMode } from '../../state/statisticsPresentationStore';
 import { statisticsPresentationOptions } from '../../data/statisticsPresentation';
@@ -103,10 +103,11 @@ function formatNumber(value: number, format: { locale?: string; maximumFractionD
   return text;
 }
 
-export function StatisticsSmallMultiplesHost({ layerKey, isDark }: { layerKey: StatisticsRenderKey; isDark: boolean }) {
+/** App 層掛一個（不依附圖層面板：AI 助手開窗時面板可能是收起的）。換層＝重新掛載視窗。 */
+export function StatisticsSmallMultiplesHost({ isDark }: { isDark: boolean }) {
   const openKey = useSmallMultiplesOpenKey();
-  if (openKey !== layerKey || typeof document === 'undefined') return null;
-  return createPortal(<SmallMultiplesDialog layerKey={layerKey} isDark={isDark} />, document.body);
+  if (!openKey || !isStatisticsRenderLayer(openKey) || typeof document === 'undefined') return null;
+  return createPortal(<SmallMultiplesDialog key={openKey} layerKey={openKey} isDark={isDark} />, document.body);
 }
 
 interface LegendModel {
@@ -164,7 +165,13 @@ function SmallMultiplesDialog({ layerKey, isDark }: { layerKey: StatisticsRender
   const baseKeyText: string = baseKey;
   const legend = useMemo<LegendModel>(() => legendModel(baseKeyText, recipe, i18n), [baseKeyText, recipe, i18n]);
 
-  const [selected, setSelected] = useState<number[]>(() => defaultComparison(periods.length));
+  // 勾選存在 store（年份字串），AI 助手可指定並讀回；還沒定（null）＝套預設勾選並寫回 store
+  const storedYears = useSmallMultiplesYears();
+  const selected = useMemo<number[]>(() => storedYears
+    ? periods.flatMap((period, index) => storedYears.includes(period.year) ? [index] : [])
+    : defaultComparison(periods.length), [storedYears, periods]);
+  const setSelected = useCallback((next: number[]) => statisticsSmallMultiplesStore.setYears(layerKey, next.map(index => periods[index]!.year)), [layerKey, periods]);
+  useEffect(() => { if (storedYears === null && periods.length) setSelected(defaultComparison(periods.length)); }, [storedYears, periods, setSelected]);
   const [limitHint, setLimitHint] = useState(false);
   useEffect(() => {
     if (!limitHint) return;

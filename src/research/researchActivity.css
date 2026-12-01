@@ -41,3 +41,11 @@
   --status-err: var(--light-status-err);
   --elevation-lg: var(--light-elevation-lg);
 }
+
+/* 有結果上圖時縮成小標籤，點開展開完整卡片（避免占右側空間）。 */
+.research-activity--chip { display: inline-flex; align-items: center; gap: 8px; width: auto; max-width: min(240px, calc(100vw - 80px)); padding: 6px 12px; cursor: pointer; text-align: left; }
+.research-activity--chip .research-activity__dot { margin-top: 0; }
+.research-activity__chip-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--font-base); font-weight: var(--font-weight-semibold); }
+.research-activity { position: relative; }
+.research-activity__collapse { position: absolute; top: 6px; right: 8px; width: 24px; height: 24px; padding: 0; border: 0; border-radius: var(--radius-full); color: var(--text-dim); background: transparent; font: var(--font-md)/1 var(--font-cjk); cursor: pointer; }
+.research-activity__collapse:hover { color: var(--text-strong); }

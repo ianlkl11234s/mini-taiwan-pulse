@@ -25,7 +25,7 @@ import type { PlaceSearchHit } from "../lib/placeSearch";
 import type { LayerSearchResult } from "../lib/layerSearch";
 import { UnifiedSearchResults, usePlaceSearchIndex } from "./sidebar/UnifiedSearchResults";
 import { LazyDataSourcePanel } from "./sidebar/LazyDataSourcePanel";
-import { panelForExplorationLayers, type ExplorationPanel } from "../research/explorationNavigation";
+import { COLLAPSE_SIDE_PANEL_EVENT, panelForExplorationLayers, type ExplorationPanel } from "../research/explorationNavigation";
 // 圖層面板共用外殼（layer-panel-unify A 段）：四個入口與手機底部面板用同一套元件
 import { useLocale } from "../state/localeStore";
 import { LayersPanel, RailPanelHeader } from "./sidebar/LayersPanel";
@@ -180,6 +180,13 @@ export function IconRailSidebar({
     return () => window.removeEventListener("pulse:explore-layers", onExplore);
   }, [memberActive, onMemberToggle, intelActive, onIntelToggle, satelliteActive, onSatelliteToggle, agentActive, onAgentToggle]);
 
+
+  // AI 動地圖時收起左側 flyout（只收不開；使用者之後自己開）。
+  useEffect(() => {
+    const onCollapse = () => setActivePanel(null);
+    window.addEventListener(COLLAPSE_SIDE_PANEL_EVENT, onCollapse);
+    return () => window.removeEventListener(COLLAPSE_SIDE_PANEL_EVENT, onCollapse);
+  }, []);
 
   const panelOpen = activePanel !== null;
 

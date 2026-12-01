@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { boundsOfPositions, buildFramingCheck, safeCoverageOf } from "../framingCheck";
+import { boundsOfPositions, buildFramingCheck, occludedShareOf, safeCoverageOf, topLabelsPlacedOf, type FramingRank } from "../framingCheck";
 
 const safe = { left: 100, top: 0, right: 500, bottom: 400 };
 // 1 degree = 100 px, origin (0,0) at screen (0, 400): x = lng*100, y = 400 - lat*100
@@ -28,5 +28,33 @@ describe("boundsOfPositions / buildFramingCheck", () => {
   });
   it("assembles the contract shape", () => {
     expect(buildFramingCheck({ project, safe, bounds: null, outlineOnlyResultIds: ["a"], legendCount: 2 })).toEqual({ safeCoverage: null, outlineOnlyResultIds: ["a"], legendCount: 2 });
+  });
+});
+
+describe("topLabelsPlaced / occludedShare", () => {
+  const viewport = { left: 0, top: 0, right: 600, bottom: 400 };
+  // ranks 1..4 at x = 150, 250, 350, 450 (lng 1.5..4.5), rank 4 sits under a legend card
+  const ranked = [1, 2, 3, 4].map(rank => ({ rank, lngLat: [rank + 0.5, 2] as const }));
+  const legend = { left: 400, top: 100, right: 600, bottom: 400 };
+  const base: FramingRank = { topN: 4, ranked, placedRanks: [1, 2, 3, 4], allPositions: [], overlays: [legend], viewport };
+
+  it("counts a label only when Mapbox drew it and it is on the map, not under a panel", () => {
+    expect(topLabelsPlacedOf(project, base)).toBe(0.75); // rank 4 is under the legend
+    expect(topLabelsPlacedOf(project, { ...base, placedRanks: [1, 2] })).toBe(0.5); // 3 was culled by label collision
+    expect(topLabelsPlacedOf(project, { ...base, overlays: [], placedRanks: [] })).toBe(0);
+  });
+  it("is null without a labelled ranking", () => expect(topLabelsPlacedOf(project, { ...base, topN: 0 })).toBeNull());
+  it("occludedShare: share of ranked points under a panel; off-screen points are not counted", () => {
+    expect(occludedShareOf(project, base)).toBe(0.25);
+    expect(occludedShareOf(project, { ...base, ranked: [...ranked, { rank: 2, lngLat: [50, 50] as const }] })).toBeCloseTo(0.2, 2);
+  });
+  it("falls back to all drawn positions when there is no ranking, null when nothing is drawn", () => {
+    expect(occludedShareOf(project, { ...base, topN: 0, ranked: [], allPositions: [[1, 2], [4.5, 2]] })).toBe(0.5);
+    expect(occludedShareOf(project, { ...base, topN: 0, ranked: [], allPositions: [] })).toBeNull();
+  });
+  it("buildFramingCheck adds both fields only when rank info is passed", () => {
+    const withRank = buildFramingCheck({ project, safe, bounds: null, outlineOnlyResultIds: [], legendCount: 0, rank: base });
+    expect(withRank).toMatchObject({ topLabelsPlaced: 0.75, occludedShare: 0.25 });
+    expect(buildFramingCheck({ project, safe, bounds: null, outlineOnlyResultIds: [], legendCount: 0 })).not.toHaveProperty("topLabelsPlaced");
   });
 });
