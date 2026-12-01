@@ -309,6 +309,9 @@ export function BuildingsGbaLegend({ modeIdx = 0 }: { modeIdx?: number }) {
           {i18n.t("legend.urban.valueNote")}
         </LegendNote>
       )}
+      <LegendNote style={{ marginTop: 4, lineHeight: 1.4 }}>
+        {i18n.t("legend.urban.coverageNote")}
+      </LegendNote>
     </div>
   );
 }
