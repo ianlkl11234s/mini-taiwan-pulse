@@ -12,10 +12,10 @@ import { COLORS, FONT_CJK, FONT_DATA, FONT_SIZE, FONT_WEIGHT, LIGHT, RADIUS, SUR
 import { useLocale } from "../state/localeStore";
 import { beatCaption, eyebrowText, useTerritoryText, type TerritoryText } from "./territoryText";
 import {
-  attrShortName, availableAtRes, borrowedFromRes, buildColorScale, industryGroupOf, dominantResource, formatAttrValue, gradeColor, gradeStateOf, gradeThresholds, groupItems,
+  attrFormula, attrHint, attrShortName, availableAtRes, borrowedFromRes, buildColorScale, isStateMain, stateFamilyOf, stateScoreField, townValueTag, industryGroupOf, dominantResource, formatAttrValue, gradeColor, gradeStateOf, gradeThresholds, groupItems,
   groupsWithData, INDUSTRY_SPEC_KEY, SCORE_KEYS, isScoreKey, levelFormula, levelNote, levelOf, natureOf, noneFill, RESOURCE_COMPOSITION_KEY, scoreFieldFor, SPEC_DETAIL_KEYS,
   territoryLang, unavailableReason,
-  type GradeState, type RankScope, type ScoreKey, type TerritoryAttribute, type TerritoryLevel, type TerritoryMode, type TerritoryRes,
+  type GradeState, type TerritoryLang, type RankScope, type ScoreKey, type TerritoryAttribute, type TerritoryLevel, type TerritoryMode, type TerritoryRes,
 } from "./territoryAttributes";
 import { territoryStore, useTerritory } from "./territoryStore";
 import { compositionLabel, useTerritoryModel } from "./useTerritoryAttributes";
@@ -232,6 +232,64 @@ function readableOn(hex: string): string {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.55 ? LIGHT.textStrong : COLORS.textStrong;
 }
 
+// ── 狀態大類：主值＋等級＋輔助數字＋說明 ─────────────────────────────
+
+/**
+ * 一個狀態主屬性（人口增減、30 坪房子、在地工作量、室內避難收容量、發電÷用電）：
+ *   主值（鄉鎮值／全市的值小標）→ 等級（只有 graded 者；排名在鄉鎮層算，所以「贏過 N% 的鄉鎮」）→ 輔助數字 → 來源層級／位置未確認提示 → 說明文字。
+ * 主值 null＝未涵蓋，不畫等級；沒有等級的屬性（在地工作量、發電÷用電）不出等級列。
+ */
+function StateBlock({ attr: a, parts, props, level, mode, rankScope, area, isDark, formatNumber }: {
+  attr: TerritoryAttribute; isDark: boolean; parts: TerritoryAttribute[]; props: Record<string, unknown>; level: TerritoryLevel; mode: TerritoryMode; rankScope: RankScope;
+  /** 縣市內／同類型排名時的範圍名（沒有就寫全台） */
+  area: string | null;
+  formatNumber: (n: number, o?: Intl.NumberFormatOptions) => string;
+}) {
+  const t = useFeatureTheme();
+  const T = useTerritoryText();
+  const lang = territoryLang(useLocale().active);
+  const here = availableAtRes(a, level);
+  const hasValue = here && present(props[a.key]);
+  const field = hasValue ? stateScoreField(a, rankScope) : null;
+  const grade = field ? gradeStateOf(props, field) : null;
+  const formula = attrFormula(a, lang);
+  const notes: string[] = [];
+  if (hasValue && a.key === "st_pir_std") {
+    if (props.st_pir_price_src === "county") notes.push(T.statePriceFromCounty);
+    if (props.st_rent_src === "county") notes.push(T.stateRentFromCounty);
+  }
+  return (
+    <div style={{ padding: "3px 0 5px", borderBottom: `1px solid ${t.borderSoft}` }}>
+      <ValueRow attr={a} props={props} level={level} mode={mode} formatNumber={formatNumber} />
+      {grade && grade.state === "grade" && (rankScope === "nation" || area) && (
+        <Row label={T.stateGradeLabel} value={T.stateGradeLine(grade.grade, fmtScore(grade.score), beatCaption(T, "town", Math.floor(grade.score), rankScope === "nation" ? null : area))} />
+      )}
+      {hasValue && a.key === "st_pir_std" && a.higher_is === "worse" && <SmallNote text={T.legendFewerBetter} />}
+      {hasValue && parts.map((p) => (p.kind === "flag"
+        ? (Number(props[p.key]) === 1 && present(props[p.key]) ? <SmallNote key={p.key} text={T.statePowerLocUncertain} warnColor={isDark ? COLORS.statusWarn : LIGHT.statusWarn} /> : null)
+        : <AuxRow key={p.key} attr={p} props={props} level={level} formatNumber={formatNumber} lang={lang} />))}
+      {notes.map((n) => <SmallNote key={n} text={n} />)}
+      {formula && <div style={{ fontSize: FONT_SIZE.xs, color: t.textDim, lineHeight: 1.4, marginTop: 3 }}>{formula}</div>}
+    </div>
+  );
+}
+
+/** 輔助數字一列：比主值小一級的字，縮排；null＝未涵蓋 */
+function AuxRow({ attr: a, props, level, formatNumber, lang }: {
+  attr: TerritoryAttribute; props: Record<string, unknown>; level: TerritoryLevel; lang: TerritoryLang;
+  formatNumber: (n: number, o?: Intl.NumberFormatOptions) => string;
+}) {
+  const t = useFeatureTheme();
+  const T = useTerritoryText();
+  const shown = availableAtRes(a, level) ? formatAttrValue(a, props[a.key], formatNumber, { lang, yes: T.flagYes, no: T.flagNo }) : null;
+  return (
+    <div title={attrHint(a, level, lang)} style={{ display: "flex", gap: 6, fontSize: FONT_SIZE.xs, padding: "1px 0 1px 10px" }}>
+      <span style={{ flex: 1, minWidth: 0, color: t.textMuted }}>{attrShortName(a, lang)}</span>
+      <span style={{ color: shown ? t.textStrong : t.textDim, fontFamily: monoOk(shown) ? FONT_DATA : FONT_CJK, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{shown ?? T.uncovered}</span>
+    </div>
+  );
+}
+
 // ── 選中大類的細項 ────────────────────────────────────────────────
 
 function GroupDetail({ group, list, props, level, mode, rankScope, isDark, formatNumber }: {
@@ -242,7 +300,7 @@ function GroupDetail({ group, list, props, level, mode, rankScope, isDark, forma
   const T = useTerritoryText();
   const lang = territoryLang(useLocale().active);
   const { main, parts } = useMemo(() => groupItems(list, group), [list, group]);
-  const sources = groupSources([...main, ...[...parts.values()].flat()]);
+  const sources = groupSources([...main, ...[...parts.values()].flat()], lang, T);
   const county = present(props.county) ? String(props.county) : null;
   const unitTypeName = T.unitType(props.unit_type);
   const area = rankScope === "county" ? county : rankScope === "type" ? (unitTypeName ? `${T.rankType}（${unitTypeName}）` : null) : null;
@@ -269,6 +327,9 @@ function GroupDetail({ group, list, props, level, mode, rankScope, isDark, forma
               {a.key === "score_stability" && <SmallNote text={T.stabilityScope} />}
             </div>
           );
+        }
+        if (isStateMain(a.key)) {
+          return <StateBlock key={a.key} attr={a} parts={parts.get(a.key) ?? []} props={props} level={level} mode={mode} rankScope={rankScope} area={area} isDark={isDark} formatNumber={formatNumber} />;
         }
         if (nature === "composition") {
           return <CompositionBlock key={a.key} attr={a} parts={parts.get(a.key) ?? []} props={props} level={level} isDark={isDark} formatNumber={formatNumber}
@@ -298,9 +359,10 @@ function ValueRow({ attr: a, props, level, mode, formatNumber }: {
   const lang = territoryLang(useLocale().active);
   const here = availableAtRes(a, level);
   const reason = unavailableReason(a, level);
-  const hint = [levelNote(a, level), levelFormula(a, level)].filter(Boolean).join("\n") || undefined;
+  const hint = attrHint(a, level, lang);
   const shown = here ? formatAttrValue(a, props[a.key], formatNumber, { lang, yes: T.flagYes, no: T.flagNo }) : null;
   const borrowed = borrowedFromRes(props, a.key);
+  const tag = shown ? townValueTag(a, mode, props) : null;
   return (
     <div>
       <div style={{ display: "flex", alignItems: "flex-start" }}>
@@ -310,6 +372,7 @@ function ValueRow({ attr: a, props, level, mode, formatNumber }: {
             color={shown ? undefined : t.textDim} mono={monoOk(shown)} title={hint} />
         </div>
         {a.kind === "village_value" && mode === "grid" && <SmallTag text={T.villageValue} />}
+        {tag && <SmallTag text={tag === "city" ? T.cityValue : T.townValue} title={tag === "city" ? T.cityValueNote : T.townValueNote} />}
       </div>
       {borrowed !== null && <SmallNote text={T.fromNeighbourAt(T.resLabel(borrowed) ?? "")} />}
     </div>
@@ -477,9 +540,12 @@ function humanSource(raw: string): string {
   if (m) s = m[1]!;
   return s.replace(/（[^）]*_[^）]*）/g, "").replace(INTERNAL_ID, "").replace(/\s{2,}/g, " ").replace(/^[，、；\s]+|[，、；\s]+$/g, "").trim();
 }
-function groupSources(items: TerritoryAttribute[]): string[] {
+function groupSources(items: TerritoryAttribute[], lang: TerritoryLang, T: TerritoryText): string[] {
   const out = new Set<string>();
   for (const a of items) {
+    // 狀態大類：英日文介面用介面字的來源行（source_label 只有中文）
+    const fam = lang !== "zh-TW" ? stateFamilyOf(a.key) : null;
+    if (fam) { out.add(T.stateSource(fam.id)); continue; }
     if (a.source_label) { out.add(a.source_label); continue; }
     if (!a.source || /^同/.test(a.source.trim())) continue;
     const src = humanSource(a.source);
@@ -488,14 +554,20 @@ function groupSources(items: TerritoryAttribute[]): string[] {
   return [...out];
 }
 
-/** 數值旁的小標（村里值） */
-function SmallTag({ text }: { text: string }) {
+/** 數值旁的小標（村里值、鄉鎮值、全市的值） */
+function SmallTag({ text, title }: { text: string; title?: string }) {
   const t = useFeatureTheme();
-  return <span style={{ fontSize: FONT_SIZE.xs, color: t.textDim, border: "1px solid currentColor", borderRadius: RADIUS.sm, padding: "0 3px", marginTop: 4, marginLeft: 4, flexShrink: 0, whiteSpace: "nowrap" }}>{text}</span>;
+  return <span title={title} style={{ fontSize: FONT_SIZE.xs, color: t.textDim, border: "1px solid currentColor", borderRadius: RADIUS.sm, padding: "0 3px", marginTop: 4, marginLeft: 4, flexShrink: 0, whiteSpace: "nowrap" }}>{text}</span>;
 }
 
-/** 列下方的小字（取自周邊、重疊說明） */
-function SmallNote({ text }: { text: string }) {
+/** 列下方的小字（取自周邊、重疊說明）；warn＝提示（位置未確認的電廠），前面加警示色小點 */
+function SmallNote({ text, warnColor }: { text: string; warnColor?: string }) {
   const t = useFeatureTheme();
-  return <div style={{ fontSize: FONT_SIZE.xs, color: t.textDim, padding: "0 0 3px 64px", lineHeight: 1.35 }}>{text}</div>;
+  const warn = warnColor !== undefined;
+  return (
+    <div style={{ fontSize: FONT_SIZE.xs, color: warn ? t.textMuted : t.textDim, padding: "0 0 3px 64px", lineHeight: 1.35, display: "flex", alignItems: "baseline", gap: 5 }}>
+      {warn && <span aria-hidden style={{ width: 6, height: 6, borderRadius: RADIUS.full, background: warnColor, flexShrink: 0 }} />}
+      <span>{text}</span>
+    </div>
+  );
 }
