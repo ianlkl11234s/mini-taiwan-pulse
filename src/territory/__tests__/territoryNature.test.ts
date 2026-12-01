@@ -1,19 +1,21 @@
 /**
  * 領土格屬性性質（強度型／組成型／原始量）、大類、三種等級狀態與組成型上色的契約測試。
- * attributes.json 在 gitignored 的 public/ 底下，這裡用 20261130 版的 key／kind／group 清單當 fixture（資料換版時一起更新）。
+ * attributes.json 在 gitignored 的 public/ 底下，這裡用 20261201 版的 key／kind／group 清單當 fixture（資料換版時一起更新）。
  */
 import { describe, expect, it } from "vitest";
 import {
   ATTR_NATURE, attrShortName, buildColorScale, displayUnit, isScoreKey, SCORE_KEYS, INDUSTRY_GROUPS, industryGroupOf, formatAttrValue, industryViewAttr, isFraction, dominantResource, fillColorExpr, gradeStateOf, groupItems, groupsWithData, isListed, natureOf, noneExpr, noneFill,
   normaliseCategories, presentExpr, RESOURCE_COMPOSITION_KEY, uncoveredFilter, withCompositionAttrs, gridBase,
+  availableAtRes, isTownValue, stateScoreField, townValueTag, unavailableReason,
   type AttrKind, type TerritoryAttribute,
 } from "../territoryAttributes";
 import { categoricalColor, categoricalNeutral } from "../../map/mapStyleScale";
+import { paintCell } from "../territoryFixedPaint";
 
 const INDUSTRY_CODES = "ABCDEFGHIJKLMNOPQRS".split("");
 
-// [key, kind, group]（attributes_20261130.json 全部 108 個屬性，依檔案順序；由檔案產生，資料換版時重產）
-const KEYS_20261130: [string, AttrKind, string][] = [
+// [key, kind, group]（attributes_20261201.json 全部 148 個屬性，依檔案順序；由檔案產生，資料換版時重產）
+const KEYS_20261201: [string, AttrKind, string][] = [
   ["station_count", "count", "交通"], ["rail_len_m", "length", "交通"], ["forest_ratio", "ratio", "資源"], ["farm_ratio", "ratio", "資源"],
   ["lake_ratio", "ratio", "資源"], ["company_count", "count", "產業"], ["biz_div_A", "count", "產業"], ["biz_div_B", "count", "產業"],
   ["biz_div_C", "count", "產業"], ["biz_div_D", "count", "產業"], ["biz_div_E", "count", "產業"], ["biz_div_F", "count", "產業"],
@@ -41,12 +43,22 @@ const KEYS_20261130: [string, AttrKind, string][] = [
   ["score_wealth_cty_grade", "category", "地價"], ["score_convenience_cty_grade", "category", "生活機能"], ["score_prosperity_cty_grade", "category", "產業"], ["score_tourism_cty_grade", "category", "觀光文化"],
   ["score_stability_cty_grade", "category", "災害"], ["score_response_typ_grade", "category", "應變"], ["score_wealth_typ_grade", "category", "地價"], ["score_convenience_typ_grade", "category", "生活機能"],
   ["score_prosperity_typ_grade", "category", "產業"], ["score_tourism_typ_grade", "category", "觀光文化"], ["score_stability_typ_grade", "category", "災害"], ["reg_pop", "count", "人口"],
+  ["st_pop_growth", "town_value", "狀態"], ["st_natural_inc_permille", "town_value", "狀態"], ["st_social_inc_permille", "town_value", "狀態"], ["st_aging_index", "town_value", "狀態"],
+  ["st_pir_std", "town_value", "狀態"], ["st_rent_income_ratio", "town_value", "狀態"], ["st_income_median_kntd", "town_value", "狀態"], ["st_pir_price_src", "category", "狀態"],
+  ["st_rent_src", "category", "狀態"], ["st_jobs_ratio", "town_value", "狀態"], ["st_prod_per_worker", "town_value", "狀態"], ["st_persons_engaged", "town_value", "狀態"],
+  ["st_shelter_indoor_per100", "town_value", "狀態"], ["st_shelter_outdoor_per100", "town_value", "狀態"], ["st_shelter_unlabeled_share", "town_value", "狀態"], ["st_shelter_n", "town_value", "狀態"],
+  ["st_power_ratio", "town_value", "狀態"], ["st_power_net", "town_value", "狀態"], ["st_power_gen", "town_value", "狀態"], ["st_power_cons", "town_value", "狀態"],
+  ["st_power_loc_uncertain", "flag", "狀態"], ["st_power_ratio_src", "category", "狀態"], ["st_pop_growth_score", "score", "狀態"], ["st_pop_growth_score_cty", "score", "狀態"],
+  ["st_pop_growth_score_typ", "score", "狀態"], ["st_pir_std_score", "score", "狀態"], ["st_pir_std_score_cty", "score", "狀態"], ["st_pir_std_score_typ", "score", "狀態"],
+  ["st_shelter_indoor_per100_score", "score", "狀態"], ["st_shelter_indoor_per100_score_cty", "score", "狀態"], ["st_shelter_indoor_per100_score_typ", "score", "狀態"], ["st_pop_growth_score_grade", "category", "狀態"],
+  ["st_pop_growth_score_cty_grade", "category", "狀態"], ["st_pop_growth_score_typ_grade", "category", "狀態"], ["st_pir_std_score_grade", "category", "狀態"], ["st_pir_std_score_cty_grade", "category", "狀態"],
+  ["st_pir_std_score_typ_grade", "category", "狀態"], ["st_shelter_indoor_per100_score_grade", "category", "狀態"], ["st_shelter_indoor_per100_score_cty_grade", "category", "狀態"], ["st_shelter_indoor_per100_score_typ_grade", "category", "狀態"],
 ];
-const LIST: TerritoryAttribute[] = KEYS_20261130.map(([key, kind, group]) => ({ key, kind, group, label: key, tag: group }));
+const LIST: TerritoryAttribute[] = KEYS_20261201.map(([key, kind, group]) => ({ key, kind, group, label: key, tag: group }));
 const names = { resource: "土地組成", forest: "森林", farm: "農地", lake: "水域" };
 
 describe("屬性性質：每個列在面板上的屬性都明確登記", () => {
-  it("20261130 版的每個列出屬性都在 ATTR_NATURE（不靠預設規則猜），ATTR_NATURE 也沒有檔案裡不存在的 key", () => {
+  it("20261201 版的每個列出屬性都在 ATTR_NATURE（不靠預設規則猜），ATTR_NATURE 也沒有檔案裡不存在的 key", () => {
     const listed = LIST.filter(isListed).map((a) => a.key);
     expect(listed.filter((k) => !(k in ATTR_NATURE))).toEqual([]);
     expect(Object.keys(ATTR_NATURE).filter((k) => !listed.includes(k))).toEqual([]);
@@ -58,7 +70,7 @@ describe("屬性性質：每個列在面板上的屬性都明確登記", () => {
   it("強度型是六個分數標籤；組成型是產業大類、森林農地水域、單位類型；旗標只有崩塌擴大；其餘原始量", () => {
     const by = (n: string) => LIST.filter(isListed).filter((a) => natureOf(a) === n).map((a) => a.key).sort();
     expect(by("strength")).toEqual(["score_convenience", "score_prosperity", "score_response", "score_stability", "score_tourism", "score_wealth"]);
-    expect(by("flag")).toEqual(["landslide_growing"]);
+    expect(by("flag")).toEqual(["landslide_growing", "st_power_loc_uncertain"]);
     for (const k of ["tour_attraction_count", "tour_heritage_count", "tour_lodging_count", "tour_camp_count", "temple_count", "church_count", "tour_access",
       "landslide_hist_ratio", "landslide_114_ratio", "debris_flow_ratio", "flood650_ratio", "flood350_ratio", "fish_ratio", "protected_ratio",
       "accident_count", "accident_per_km2", "fin_count", "fin_access", "edu_count", "edu_access", "factory_count", "factory_access"]) expect(by("raw")).toContain(k);
@@ -76,8 +88,8 @@ describe("屬性性質：每個列在面板上的屬性都明確登記", () => {
 });
 
 describe("大類", () => {
-  it("10 個大類都有屬性（依檔案 groups 順序）", () => {
-    const order = ["地形", "資源", "人口", "產業", "地價", "生活機能", "交通", "應變", "災害", "觀光文化"];
+  it("11 個大類都有屬性（依檔案 groups 順序，狀態在最後）", () => {
+    const order = ["地形", "資源", "人口", "產業", "地價", "生活機能", "交通", "應變", "災害", "觀光文化", "狀態"];
     expect(groupsWithData(LIST, order)).toEqual(order);
   });
   it("災害：安穩度在前，其餘依檔案順序（旗標跟著崩塌比）", () => {
@@ -300,5 +312,124 @@ describe("六個分數標籤", () => {
   it("土地安穩度沒有「沒有」等級：分數缺席＝未涵蓋（澎湖金門連江、蘭嶼綠島小琉球）", () => {
     expect(gradeStateOf({}, "score_stability")).toEqual({ state: "uncovered" });
     expect(gradeStateOf({ score_stability: 16.7, score_stability_grade: "C" }, "score_stability")).toEqual({ state: "grade", grade: "C", score: 16.7 });
+  });
+});
+
+describe("20261201 狀態大類：鄉鎮值、固定級距、方向相反的等級", () => {
+  const fmt = (n: number, o?: Intl.NumberFormatOptions) => n.toFixed(o?.maximumFractionDigits ?? 0);
+  const LV = ["9", "8", "7", "town", "village"];
+  const st = (key: string, extra: Partial<TerritoryAttribute>): TerritoryAttribute =>
+    ({ key, label: key, tag: "狀態", group: "狀態", kind: "town_value", value_level: "town", levels: LV, ...extra });
+  const pop = st("st_pop_growth", { unit: "比例（0.05＝+5%）", unit_en: "share (0.05 = +5%)", format: "percent", scale: "diverging", center: 0, higher_is: "better",
+    breaks: [-0.1, -0.06, -0.03, 0.03, 0.06, 0.1], graded: true, score_keys: ["st_pop_growth_score", "st_pop_growth_score_cty", "st_pop_growth_score_typ"] });
+  const pir = st("st_pir_std", { unit: "年", unit_en: "years", format: "number", scale: "sequential", higher_is: "worse", breaks: [6, 9, 12, 15, 20, 30], graded: true,
+    score_keys: ["st_pir_std_score", "st_pir_std_score_cty", "st_pir_std_score_typ"] });
+  const jobs = st("st_jobs_ratio", { unit: "倍", unit_en: "×", format: "number", scale: "diverging", center: 1, higher_is: "neutral", breaks: [0.35, 0.7, 1.0, 1.5], graded: false });
+  const shelter = st("st_shelter_indoor_per100", { unit: "人／百人", format: "number", scale: "sequential", higher_is: "better", breaks: [2, 5, 10, 20, 40], graded: true,
+    score_keys: ["st_shelter_indoor_per100_score", "st_shelter_indoor_per100_score_cty", "st_shelter_indoor_per100_score_typ"] });
+  const power = st("st_power_ratio", { unit: "倍", unit_en: "×", format: "number", scale: "diverging", center: 1, higher_is: "neutral", breaks: [0.01, 0.1, 0.5, 1.0, 2.0, 10.0], graded: false });
+  const mains = [pop, pir, jobs, shelter, power];
+
+  it("面板：五個主屬性依檔案順序；輔助數字掛在主屬性底下；分數、等級、來源層級不列", () => {
+    const g = groupItems(LIST, "狀態");
+    expect(g.main.map((a) => a.key)).toEqual(["st_pop_growth", "st_pir_std", "st_jobs_ratio", "st_shelter_indoor_per100", "st_power_ratio"]);
+    expect(g.parts.get("st_pop_growth")?.map((a) => a.key)).toEqual(["st_natural_inc_permille", "st_social_inc_permille", "st_aging_index"]);
+    expect(g.parts.get("st_power_ratio")?.map((a) => a.key)).toEqual(["st_power_net", "st_power_gen", "st_power_cons", "st_power_loc_uncertain"]);
+    const listed = LIST.filter(isListed).map((a) => a.key);
+    for (const k of ["st_pop_growth_score", "st_pir_std_score_cty", "st_pir_std_score_grade", "st_pir_price_src", "st_rent_src", "st_power_ratio_src"]) expect(listed).not.toContain(k);
+    // 不上雷達：六軸不變、狀態分數不是標籤分數
+    expect(SCORE_KEYS).toHaveLength(6);
+    expect(isScoreKey("st_pop_growth_score")).toBe(false);
+  });
+
+  it("鄉鎮值小標看 value_level 不看 kind；格子、村里標「鄉鎮值」、鄉鎮卡不標；電力在新竹市、嘉義市各區三種卡都標「全市的值」", () => {
+    expect(isTownValue({ value_level: "town" })).toBe(true);
+    expect(isTownValue({})).toBe(false);
+    // 分數欄 kind＝score，但也是鄉鎮值
+    expect(townValueTag({ key: "st_pop_growth_score", value_level: "town" }, "grid", {})).toBe("town");
+    expect(townValueTag(pop, "grid", {})).toBe("town");
+    expect(townValueTag(pop, "village", {})).toBe("town");
+    expect(townValueTag(pop, "town", {})).toBeNull();
+    const city = { st_power_ratio_src: "city" };
+    expect(townValueTag(power, "town", city)).toBe("city");
+    expect(townValueTag(power, "grid", city)).toBe("city");
+    expect(townValueTag({ key: "st_power_net", value_level: "town" }, "village", city)).toBe("city");
+    expect(townValueTag(pop, "grid", city)).toBe("town");
+    expect(townValueTag({ key: "vil_pop_density" }, "grid", {})).toBeNull();
+  });
+
+  it("res9／8／7＋鄉鎮＋村里才有；res6／5 同 vil_* 提示放大", () => {
+    expect(availableAtRes(pop, 9)).toBe(true);
+    expect(availableAtRes(pop, "village")).toBe(true);
+    expect(availableAtRes(pop, 6)).toBe(false);
+    expect(unavailableReason(pop, 5)).toBe("zoomIn");
+  });
+
+  it("固定級距：色數剛好 breaks+1（地圖表達式、固定格子、圖例共用），各級同一組切點、不用分位數", () => {
+    for (const a of mains) for (const isDark of [true, false]) {
+      const s = buildColorScale(a, isDark, "town");
+      if (s.type !== "steps") throw new Error("steps expected");
+      expect(s.fixed).toBeDefined();
+      expect(s.colors).toHaveLength(a.breaks!.length + 1);
+      expect(new Set(s.colors).size).toBe(s.colors.length);
+      for (const lv of [9, 8, 7, "town", "village"] as const) expect(s.breaksByRes[lv]).toEqual(a.breaks);
+      expect(s.breaksByRes[6]).toBeUndefined();
+      // step 表達式每一階都有色（不會取到 undefined）
+      const expr = JSON.stringify(fillColorExpr(a, s, isDark, "town"));
+      expect(expr).not.toContain("null");
+      // 固定格子逐格上色：落在切點上歸上一級
+      expect(paintCell(a, s, isDark, 9, (k) => (k === a.key ? a.breaks![0]! : null))).toEqual({ state: "value", color: s.colors[1] });
+      expect(paintCell(a, s, isDark, 9, () => null)).toEqual({ state: "uncovered" });
+    }
+  });
+
+  it("雙向：依中心拆兩半；人口增減 −3%～+3% 那一級跨過 0；工作量 3｜2 級、發電÷用電 4｜3 級", () => {
+    const p = buildColorScale(pop, true, "town");
+    const j = buildColorScale(jobs, true, "town");
+    const w = buildColorScale(power, false, "town");
+    if (p.type !== "steps" || j.type !== "steps" || w.type !== "steps") throw new Error("steps expected");
+    expect(p.fixed).toEqual({ diverging: true, center: 0 });
+    expect(pir && buildColorScale(pir, true, "town")).toMatchObject({ fixed: { diverging: false } });
+    // 兩端是 PuOr 最深的棕與紫；工作量與人口增減同一組端點色
+    expect(j.colors[0]).toBe(p.colors[0]);
+    expect(j.colors[4]).toBe(p.colors[6]);
+    // 中心兩側最淺：工作量 0.7–1 與 1–1.5 是兩側最淺色，不是同一色
+    expect(j.colors[2]).not.toBe(j.colors[3]);
+    expect(w.colors).toHaveLength(7);
+  });
+
+  it("等級：只有 graded 的有分數欄（全台／縣市內／同類型）；30 坪房子年數少＝S（布袋 S、臺北信義 D）", () => {
+    expect(stateScoreField(pir, "nation")).toBe("st_pir_std_score");
+    expect(stateScoreField(pir, "county")).toBe("st_pir_std_score_cty");
+    expect(stateScoreField(shelter, "type")).toBe("st_shelter_indoor_per100_score_typ");
+    expect(stateScoreField(jobs, "nation")).toBeNull();
+    expect(stateScoreField(power, "county")).toBeNull();
+    expect(gradeStateOf({ st_pir_std: 4.18, st_pir_std_score: 100, st_pir_std_score_grade: "S" }, "st_pir_std_score")).toMatchObject({ grade: "S" });
+    expect(gradeStateOf({ st_pir_std: 38.61, st_pir_std_score: 0, st_pir_std_score_grade: "D" }, "st_pir_std_score")).toMatchObject({ grade: "D" });
+    // 主值 null＝分數 null：未涵蓋，不是 D
+    expect(gradeStateOf({}, "st_shelter_indoor_per100_score")).toEqual({ state: "uncovered" });
+  });
+
+  it("數字格式：增減帶正負號百分比、年與每百人 1 位小數、倍數 <1 百分比 ≥1 N 倍、電量億度／萬度；null 不顯示 0", () => {
+    expect(formatAttrValue(pop, -0.0983, fmt)).toBe("-9.8%");
+    expect(formatAttrValue(pop, 0.0309, fmt)).toBe("+3.1%");
+    expect(formatAttrValue(pir, 38.61, fmt)).toBe("38.6 年");
+    expect(formatAttrValue(pir, 4.18, fmt, { lang: "en" })).toBe("4.2 years");
+    expect(formatAttrValue(shelter, 1.23, fmt)).toBe("1.2 人／百人");
+    expect(formatAttrValue(power, 28.6755, fmt)).toBe("29 倍");
+    expect(formatAttrValue(jobs, 1.563, fmt)).toBe("1.6 倍");
+    expect(formatAttrValue(jobs, 1.563, fmt, { lang: "en" })).toBe("1.6×");
+    expect(formatAttrValue(jobs, 0.467, fmt)).toBe("47%");
+    expect(formatAttrValue(power, 0, fmt)).toBe("0%");
+    const net = st("st_power_net", { unit: "萬度" });
+    expect(formatAttrValue(net, 3502187.1, fmt)).toBe("+350 億度");
+    expect(formatAttrValue(net, -990.1, fmt)).toBe("-990 萬度");
+    expect(formatAttrValue(net, -154687.5, fmt, { lang: "en" })).toBe("-1547 GWh");
+    expect(formatAttrValue(st("st_power_gen", { unit: "萬度" }), 50000, fmt, { lang: "ja" })).toBe("5.0 億kWh");
+    expect(formatAttrValue(st("st_natural_inc_permille", { unit: "‰" }), 3.21, fmt)).toBe("+3.2‰");
+    for (const a of mains) expect(formatAttrValue(a, null, fmt)).toBeNull();
+    // 百分比不再掛「比例／share」單位
+    expect(displayUnit(pop, "en")).toBe("");
+    expect(displayUnit(pop)).toBe("");
   });
 });
