@@ -581,6 +581,19 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     "基礎建設",
     "自然保育",
   ],
+  CH: [
+    // 瑞士（2026-12-01 第 0–5、11 波；title 沿用台灣主題中文短名，比照荷蘭）
+    "底圖",
+    "人口社經",
+    "交通",
+    "能源",
+    "水資源",
+    "災害",
+    "環境氣候",
+    "廢棄物",
+    "觀光",
+    "自然保育",
+  ],
   US: [
     // 美國（2026-11-25 第 0–1 波；title 沿用台灣主題中文短名，比照印尼）
     "底圖",
@@ -4623,6 +4636,109 @@ const THEME_CATALOG: ThemeDef[] = [
   },
 
   // ───────────────────────────────────────────────────────────────
+  // 🇨🇭 瑞士（2026-12-01 第 0–5、11 波，39 層；26 州、2,110 市鎮）
+  // ───────────────────────────────────────────────────────────────
+  {
+    title: "底圖",
+    country: "CH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "行政邊界", layers: [fromManifest("chAdminBoundaries")] },
+    ],
+  },
+  {
+    title: "人口社經",
+    country: "CH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "人口分布", layers: [fromManifest("chPopulation")] },
+    ],
+  },
+  {
+    title: "交通",
+    country: "CH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "公車", layers: [fromManifest("chTransitStops")] },
+      { title: "鐵路", layers: [fromManifest("chRailways")] },
+      { title: "公路", layers: [fromManifest("chMainRoads")] },
+      { title: "機場與港口", layers: [fromManifest("chAirports")] },
+    ],
+  },
+  {
+    title: "能源",
+    country: "CH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "發電", layers: [fromManifest("chPowerPlants"), fromManifest("chThermalNetworks")] },
+      { title: "電網", layers: [fromManifest("chPowerGrid")] },
+      { title: "再生能源", layers: [fromManifest("chRenewables")] },
+      { title: "油氣", layers: [fromManifest("chGasPipelines")] },
+      { title: "加油站", layers: [fromManifest("chFuelStations")] },
+    ],
+  },
+  {
+    title: "水資源",
+    country: "CH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "河川", layers: [fromManifest("chRivers")] },
+      { title: "水文測站", layers: [fromManifest("chHydroStations")] },
+      { title: "水利設施", layers: [fromManifest("chDams")] },
+      { title: "自來水", layers: [fromManifest("chWaterFacilities")] },
+      { title: "水質與污水", layers: [fromManifest("chWastewaterPlants")] },
+    ],
+  },
+  {
+    title: "災害",
+    country: "CH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "地震", layers: [fromManifest("chEarthquakes"), fromManifest("chSeismicZones")] },
+      { title: "崩塌", layers: [fromManifest("chHazardIndication")] },
+      { title: "積雪", layers: [fromManifest("chAvalancheAccidents"), fromManifest("chImisStations")] },
+      { title: "核安", layers: [fromManifest("chNuclear")] },
+      { title: "管線與儲槽", layers: [fromManifest("chMajorAccident")] },
+    ],
+  },
+  {
+    title: "環境氣候",
+    country: "CH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "永凍土與冰川", layers: [fromManifest("chGlaciers")] },
+      { title: "土壤地下水", layers: [fromManifest("chGroundwaterProtection"), fromManifest("chContaminatedSites")] },
+      { title: "氣象站", layers: [fromManifest("chWeatherStations")] },
+      { title: "空氣品質", layers: [fromManifest("chAirQualityStations")] },
+    ],
+  },
+  {
+    title: "廢棄物",
+    country: "CH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "處理設施", layers: [fromManifest("chIncinerators")] },
+    ],
+  },
+  {
+    title: "觀光",
+    country: "CH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "玩・自然", layers: [fromManifest("chBathingWater")] },
+    ],
+  },
+  {
+    title: "自然保育",
+    country: "CH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "保護區", layers: [fromManifest("chParks"), fromManifest("chWildlifeReserves"), fromManifest("chAmphibianSites"), fromManifest("chDryMeadows"), fromManifest("chLandscapesBln")] },
+      { title: "濕地", layers: [fromManifest("chFloodplains"), fromManifest("chMoors"), fromManifest("chRamsar")] },
+    ],
+  },
+
+  // ───────────────────────────────────────────────────────────────
   // 🇵🇷 波多黎各（2026-11-25 第 0–1 波：行政邊界、人口、交通、能源；群組比照印尼）
   // ───────────────────────────────────────────────────────────────
   {
@@ -5423,6 +5539,19 @@ const THEME_MACRO_GROUPS: Readonly<Record<ThemeScope, Readonly<Record<string, La
     "基礎建設": "publicLife",
     "自然保育": "environment",
   },
+  CH: {
+    // 瑞士主題 title＝台灣主題中文短名，大分類同荷蘭。
+    "底圖": "baseline",
+    "人口社經": "city",
+    "交通": "city",
+    "能源": "environment",
+    "水資源": "environment",
+    "災害": "safety",
+    "環境氣候": "environment",
+    "廢棄物": "environment",
+    "觀光": "publicLife",
+    "自然保育": "environment",
+  },
   EE: {
     // 愛沙尼亞主題 title＝台灣主題中文短名，大分類同泰國對應主題。
     "底圖": "baseline",
@@ -5837,6 +5966,19 @@ const THEME_NAMES: Readonly<Record<ThemeScope, Readonly<Record<string, ThemeName
     "文化": { zh: "文化", sub: "Culture" },
     "宗教": { zh: "宗教", sub: "Religion" },
     "基礎建設": { zh: "基礎建設", sub: "Infrastructure" },
+    "自然保育": { zh: "自然保育", sub: "Conservation" },
+  },
+  CH: {
+    // 瑞士主題副標用英文（比照荷蘭）
+    "底圖": { zh: "底圖", sub: "Base Map" },
+    "人口社經": { zh: "人口社經", sub: "People" },
+    "交通": { zh: "交通", sub: "Transport" },
+    "能源": { zh: "能源", sub: "Energy" },
+    "水資源": { zh: "水資源", sub: "Water" },
+    "災害": { zh: "災害", sub: "Hazard" },
+    "環境氣候": { zh: "環境氣候", sub: "Environment" },
+    "廢棄物": { zh: "廢棄物", sub: "Waste" },
+    "觀光": { zh: "觀光", sub: "Tourism" },
     "自然保育": { zh: "自然保育", sub: "Conservation" },
   },
   EE: {

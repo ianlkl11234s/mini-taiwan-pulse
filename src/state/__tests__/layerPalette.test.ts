@@ -130,7 +130,8 @@ describe("R7 顏色解析器", () => {
     // 2026-11-25 +1 美國第 1 波：風機與大型太陽能（≥1 萬點）
     // 2026-12-01 +3 挪威：公共運輸站點、山崩事件、土壤污染地（≥1 萬點）
     // 2026-12-01 +5 荷蘭：大眾運輸站、交通事故、充電站、地下水監測井、國定古蹟（≥1 萬點）
-    expect(HEATMAP_PALETTE_KEYS).toHaveLength(172);
+    // 2026-12-01 +1 瑞士：大眾運輸站（≥1 萬點）
+    expect(HEATMAP_PALETTE_KEYS).toHaveLength(173);
     for (const key of HEATMAP_PALETTE_KEYS) {
       const spec = getParamsSpec(key)!.find((s) => s.kind === "palette" && s.role === "heatmap")!;
       const theme = layerHeatmapTheme(key);

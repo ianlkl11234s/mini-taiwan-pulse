@@ -2355,3 +2355,42 @@ nlWastewaterPlants,污水處理廠 Wastewater Treatment Plants,NL,荷蘭,水資�
 nlWaterBoards,水利會轄區 Water Boards,NL,荷蘭,水資源,custom,verified,nl_water_boards,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,荷蘭Het Waterschapshuis 水利會轄區 21 個：荷蘭治水、堤防與水質由水利會（民選機關）負責，與市鎮、省分開
 nlWaterways,航道 Waterways,NL,荷蘭,交通,custom,verified,nl_waterways,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"荷蘭Rijkswaterstaat 全國航道檔 4,825 段"
 nlWindTurbines,風機 Wind Turbines,NL,荷蘭,能源,custom,verified,nl_wind_turbines,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"荷蘭RIVM 環境地圖集風機（2026-01-01 版）4,263 座，含北海離岸風場；比利時、德國境內的不畫"
+chAdminBoundaries,行政區界 Administrative Boundaries,CH,瑞士,底圖,custom,verified,ch_admin_boundaries,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"瑞士swisstopo swissBOUNDARIES3D 2026-01：州 26、區 135、市鎮 2,110；湖面州域與共管地（Kommunanz）不屬任何市鎮"
+chPopulation,人口密度 Population Density,CH,瑞士,人口社經,custom,verified,ch_population,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"瑞士swissBOUNDARIES3D 2026-01 隨附的市鎮人口（源自 BFS STATPOP），2,110 市鎮合計 9,051,029；面積含湖面，湖邊市鎮密度偏低；級距依瑞士分布，與其他國家不可直接比色"
+chTransitStops,大眾運輸站 Public Transport Stops,CH,瑞士,交通,custom,verified,ch_transit_stops,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"瑞士BAV 站點庫（Didok）旅客站點 27,259 處：公車、火車、電車、船、纜車都在；z9 起畫點、低縮放熱區；境外 71 處不畫"
+chRailways,鐵路 Railways,CH,瑞士,交通,custom,verified,ch_railways,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"瑞士BAV 鐵路網：路段 3,486 段、營運點 3,250 處（含車站與分岔）"
+chMainRoads,國道與主要道路 National & Main Roads,CH,瑞士,交通,custom,verified,ch_main_roads,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,瑞士ASTRA 國道軸線 166 段、主要道路 135 段（路線級，非逐車道）
+chAirports,機場與直升機場 Airports & Heliports,CH,瑞士,交通,custom,verified,ch_airports,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,瑞士BAZL 民用與軍用機場、直升機場 86 處（境外 1 處不畫）
+chPowerPlants,發電廠 Power Plants,CH,瑞士,能源,custom,verified,ch_power_plants,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"瑞士BFE 發電登記（HKN）≥1 MW 796 處＋WASTA 水電統計 724 座；HKN 共 345,190 筆多為住宅屋頂光電，<1 MW 與門牌、建物編號不輸出"
+chPowerGrid,電網 Power Grid,CH,瑞士,能源,custom,verified,ch_power_grid,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"瑞士ESTI／BFE >36 kV 電氣設施：線路 12,417 段（虛線＝地下電纜）、變電所與開閉所 888 處（z8 起）；含鐵路專用電網"
+chRenewables,"風機、高山光電與生質氣 Wind, Alpine Solar & Biogas",CH,瑞士,能源,custom,verified,ch_renewables,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,瑞士BFE：風機 60 支、高山大型光電（Solarexpress，含規劃中）29 處、生質氣設施 153 處；生質氣營運者多為農戶姓名，不輸出
+chGasPipelines,高壓輸氣管線 High-pressure Pipelines,CH,瑞士,能源,custom,verified,ch_gas_pipelines,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"瑞士BFE 管線法監管的高壓管線 1,719 段（>5 bar）"
+chThermalNetworks,區域供熱網 District Heating Networks,CH,瑞士,能源,custom,verified,ch_thermal_networks,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"瑞士BFE 熱網登記 1,671 網（代表位置，一網一點）；聯絡人、電話、email 不輸出；點大小＝年供熱量"
+chFuelStations,加油站 Fuel Stations,CH,瑞士,能源,custom,verified,ch_fuel_stations,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"瑞士OpenStreetMap amenity=fuel 3,806 處（點 2,785＋面 1,021）；瑞士沒有官方全國加油站名冊；z9 起"
+chEarthquakes,地震 Earthquakes,CH,瑞士,災害,custom,verified,ch_earthquakes,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"瑞士SED 瑞士地震目錄 1975 起 M≥2.0、震央在瑞士境內 3,789 筆（鄰國 2,503 筆不畫）；爆破、採石等預設不開；點大小＝規模"
+chSeismicZones,地震分區與地盤 Seismic Zones & Ground Classes,CH,瑞士,災害,custom,verified,ch_seismic_zones,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"瑞士SIA 261 建築耐震分區 5 區（Valais 最高）；z9 起加畫 BAFU 地盤分類 A–F 44,861 面（只涵蓋建成區與谷地）"
+chHazardIndication,山區危險提示圖 Natural Hazard Indication,CH,瑞士,災害,custom,verified,ch_hazard_indication,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"瑞士BAFU SilvaProtect-CH 全國一致的模擬危險範圍 97,831 面（落石、崩塌、土石流、雪崩、河岸）；這是提示圖，不是各州法定危險圖；z8 起"
+chAvalancheAccidents,雪崩事故 Avalanche Accidents,CH,瑞士,災害,custom,verified,ch_avalanche_accidents,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"瑞士SLF 1970/71 冬季起的雪崩事故 4,863 件（起始區座標，境外 5 件不畫）；點大小＝死亡人數；無當事人資料"
+chImisStations,雪況與風測站 Snow & Wind Stations,CH,瑞士,災害,custom,verified,ch_imis_stations,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,瑞士SLF IMIS 自動測站 205 站（站點位置；即時量測值未接）
+chGlaciers,冰河 Glaciers,CH,瑞士,環境氣候,custom,verified,ch_glaciers,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"瑞士GLAMOS 瑞士冰河清冊 SGI2016（release 2020）1,400 條外框，航照 2013–2018"
+chNuclear,核電廠與緊急計畫區 Nuclear Plants & Emergency Zones,CH,瑞士,災害,custom,verified,ch_nuclear,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,瑞士BFE 核電廠 4 座（Mühleberg 除役中）＋ENSI 緊急計畫區 7 面
+chMajorAccident,重大事故法規範圍 Major-accident Zones,CH,瑞士,災害,custom,verified,ch_major_accident,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,瑞士重大事故法規（StFV）聯邦管轄設施：高壓管線、鐵路危險品運輸諮詢帶與民航機場 29 面；化工廠等州管設施不含
+chRivers,河川與湖泊 Rivers & Lakes,CH,瑞士,水資源,custom,verified,ch_rivers,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"瑞士swisstopo swissTLMRegio 2026（1:250,000 級）：河川 31,831 段、湖泊與水庫 3,957 面；全國單層，不判市鎮"
+chHydroStations,水文測站 Hydrological Stations,CH,瑞士,水資源,custom,verified,ch_hydro_stations,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"瑞士BAFU 水體狀態測站：水質 2,610 站、水溫 78 站（境外 293 站不畫）"
+chDams,水壩 Dams,CH,瑞士,水資源,custom,verified,ch_dams,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,瑞士BFE 聯邦監督水壩 225 座；點大小＝壩高
+chGroundwaterProtection,地下水保護區 Groundwater Protection Zones,CH,瑞士,環境氣候,custom,verified,ch_groundwater_protection,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"瑞士geodienste.ch 跨州彙整的地下水保護區 S1 10,807、S2 7,935、S3 6,872 面與預定地 121 面（23 州有發布）；z9 起"
+chWaterFacilities,水務設施 Water Facilities,CH,瑞士,水資源,custom,verified,ch_water_facilities,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"瑞士OpenStreetMap 淨水廠、配水池、抽水站、水塔 1,460 處（點 547＋面 913）；瑞士沒有全國官方水務設施點位；z9 起"
+chWastewaterPlants,污水處理廠 Wastewater Treatment Plants,CH,瑞士,水資源,custom,verified,ch_wastewater_plants,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,瑞士BAFU 污水處理廠（ARA）854 座；接管人口多為 2005 年登記值；地址、電話不輸出；點大小＝設計容量
+chIncinerators,垃圾焚化廠 Waste Incineration Plants,CH,瑞士,廢棄物,custom,verified,ch_incinerators,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,瑞士BFE 垃圾焚化廠（KVA）30 座，含 2024 年處理量與發電量
+chContaminatedSites,污染場址 Contaminated Sites,CH,瑞士,環境氣候,custom,verified,ch_contaminated_sites,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"瑞士geodienste.ch 跨州彙整的污染場址名冊（KbS）34,448 筆（23 州）；聯邦設施（鐵路、機場、軍方）不含；地籍與 EGRID 編號不輸出；z9 起"
+chWeatherStations,氣象站 Weather Stations,CH,瑞士,環境氣候,custom,verified,ch_weather_stations,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,瑞士MeteoSwiss SwissMetNet 自動站 158 站（站點位置；即時觀測未接）
+chAirQualityStations,空品測站 Air-quality Stations,CH,瑞士,環境氣候,custom,verified,ch_air_quality_stations,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,瑞士BAFU 國家空品監測網（NABEL）16 站；州級測站未收
+chBathingWater,游泳水域 Bathing Sites,CH,瑞士,觀光,custom,verified,ch_bathing_water,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,瑞士BAFU BAQUA 浴場水質 214 處；等級為來源代碼 1–4（1 最佳），評定季多為 2025，部分較舊
+chParks,國家公園與自然公園 National & Nature Parks,CH,瑞士,自然保育,custom,verified,ch_parks,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,瑞士BAFU 國家級公園 20 處：瑞士國家公園 1、區域自然公園 17、自然體驗公園 2（外框）
+chWildlifeReserves,狩獵禁區與鳥類保護區 Hunting Ban Areas & Bird Reserves,CH,瑞士,自然保育,custom,verified,ch_wildlife_reserves,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,瑞士BAFU 聯邦狩獵禁區 114 面、具國際與國家重要性的水鳥與候鳥保護區 106 面
+chFloodplains,河灘地 Floodplains,CH,瑞士,自然保育,custom,verified,ch_floodplains,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,瑞士BAFU 國家級河灘地（Auengebiete）清冊 326 面；附錄 2 待定 27 處未收
+chMoors,高位與低位沼澤 Raised Bogs & Fens,CH,瑞士,自然保育,custom,verified,ch_moors,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"瑞士BAFU 國家級沼澤清冊（2025 修訂）：高位沼澤 3,584 面、低位沼澤 1,371 面；z7 起"
+chAmphibianSites,兩棲類產卵地 Amphibian Breeding Sites,CH,瑞士,自然保育,custom,verified,ch_amphibian_sites,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"瑞士BAFU 國家級兩棲類產卵地清冊（2025 修訂）：產卵地 1,520 面（A／B 區）、遷徙點 96 處；z8 起"
+chDryMeadows,乾草原與乾牧場 Dry Meadows & Pastures,CH,瑞士,自然保育,custom,verified,ch_dry_meadows,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"瑞士BAFU 國家級乾草原與乾牧場清冊（2025 修訂）9,809 面（同一物件可分多塊）；z8 起"
+chLandscapesBln,國家級景觀（BLN） Landscapes of National Importance (BLN),CH,瑞士,自然保育,custom,verified,ch_landscapes_bln,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,瑞士BAFU 聯邦景觀與自然紀念物清冊（BLN）174 面
+chRamsar,Ramsar 濕地 Ramsar Wetlands,CH,瑞士,自然保育,custom,verified,ch_ramsar,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,瑞士BAFU Ramsar 濕地 21 面

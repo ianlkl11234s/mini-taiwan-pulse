@@ -18,6 +18,7 @@ import type { JpLayerKey } from "./jp/keys";
 import type { NoDataKey } from "./no/keys";
 import type { EeDataKey } from "./ee/keys";
 import type { NlDataKey } from "./nl/keys";
+import type { ChDataKey } from "./ch/keys";
 export type PackLayerKey =
   | never
   | CnLayerKey
@@ -32,7 +33,8 @@ export type PackLayerKey =
   | JpLayerKey
   | NoDataKey
   | EeDataKey
-  | NlDataKey;
+  | NlDataKey
+  | ChDataKey;
 
 import type { CnPopupType } from "./cn/popupTypes";
 import type { GbPopupType } from "./gb/popupTypes";
@@ -47,6 +49,7 @@ import type { JpPopupType } from "./jp/popupTypes";
 import type { NoPopupType } from "./no/popupTypes";
 import type { EePopupType } from "./ee/popupTypes";
 import type { NlPopupType } from "./nl/popupTypes";
+import type { ChPopupType } from "./ch/popupTypes";
 export type PackPopupType =
   | never
   | CnPopupType
@@ -61,4 +64,5 @@ export type PackPopupType =
   | JpPopupType
   | NoPopupType
   | EePopupType
-  | NlPopupType;
+  | NlPopupType
+  | ChPopupType;

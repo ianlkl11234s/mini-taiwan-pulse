@@ -206,6 +206,13 @@ export const COUNTRY_PACK_CONFIG: Record<string, CountryPackConfig> = {
     rename: {},
     keyType: "NlDataKey",
   },
+  CH: {
+    dir: "ch",
+    nameZh: "瑞士",
+    dedicated: [],
+    rename: {},
+    keyType: "ChDataKey",
+  },
   JP: {
     dir: "jp",
     nameZh: "日本",
