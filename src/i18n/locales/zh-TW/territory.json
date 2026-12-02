@@ -179,5 +179,9 @@
   "territory.stateSource.power": "台電 鄉鎮用電（2025）＋台電即時機組發電（2026-06-05～2026-11-30）＋能源署 2025 年發電量",
   "territory.stateExplain": "說明",
   "territory.stateExplainAria": "{name}：計算方式與限制",
-  "territory.stateSourceSummary": "資料來源：戶政司、實價登錄、財政部、主計總處、消防署、台電、能源署"
+  "territory.stateSourceSummary": "資料來源：戶政司、實價登錄、財政部、主計總處、消防署、台電、能源署",
+  "territory.zoomInOrTown": "此縮放沒有資料，請放大，或切到鄉鎮檢視",
+  "territory.legendNoStatsZoomInOrTown": "此屬性在這個縮放沒有資料，請放大地圖（格子變小），或切到鄉鎮檢視",
+  "territory.gridSize.notAtSizeOrTown": "這個格子大小沒有資料，可切到鄉鎮檢視",
+  "territory.gridSize.notProvidedOrTown": "這個格子大小沒有這項資料，換一個大小、改回自動，或切到鄉鎮檢視"
 }
