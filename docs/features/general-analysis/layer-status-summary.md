@@ -2,18 +2,18 @@
 
 > 由 `scripts/research/build-layer-status.mjs` 產生，請勿手改；逐層明細見 [layer-status.csv](./layer-status.csv)。
 > 依據 [ADR-0014](../../../../.gis-agent-system/decisions/0014-pulse-analysis-warehouse.md)：L1 可操作、L2 可分析、L3 位置精度（屬性，不是關卡）。
-> L2 欄來自倉庫 catalog（`catalog.json 2026-11-21，倉庫 20261119T011401Z`；TH／ID／US／PR／GU／NO／EE／NL／CH／LU 與高公局六層取自倉庫 `20261201T080321Z`）；入倉狀態欄來自 pulse-data 登記簿（ADR-0023 成員清單 SSOT），兩者口徑不同時以入倉狀態為準。
+> L2 欄來自倉庫 catalog（`catalog.json 2026-11-21，倉庫 20261119T011401Z`；TH／ID／US／PR／GU／NO／EE／NL／CH／LU 與高公局六層取自倉庫 `20261201T080321Z`；雨水下水道取自 `20261202T142051Z`）；入倉狀態欄來自 pulse-data 登記簿（ADR-0023 成員清單 SSOT），兩者口徑不同時以入倉狀態為準。
 
 - 圖層總數：**2468**；L1 可操作：**2468/2468**
-- L2 倉庫可分析（spatial＋statistics＋attribute）：**1909/2468**（77.4%）
+- L2 倉庫可分析（spatial＋statistics＋attribute）：**1910/2468**（77.4%）
 - 共用混合幾何表但缺逐層 rowFilter（不計入上列）：30
-- 只有舊瀏覽器 reader：6；尚不可分析：514
+- 只有舊瀏覽器 reader：6；尚不可分析：513
 
 ## 各國入倉狀態（AG-14；以 pulse-data 登記簿為準）
 
 | 國別 | 圖層數 | warehouse | statistics | no_upstream | display_only | missing | 入倉率 |
 |---|---|---|---|---|---|---|---|
-| TW | 1424 | 513 | 720 | 6 | 10 | 175 | 87.8% |
+| TW | 1424 | 514 | 720 | 6 | 10 | 174 | 87.8% |
 | JP | 111 | 27 | 0 | 5 | 3 | 76 | 24.3% |
 | FR | 1 | 0 | 0 | 0 | 0 | 1 | 0.0% |
 | GB | 91 | 6 | 22 | 0 | 1 | 62 | 30.8% |
@@ -36,7 +36,7 @@
 | WORLD | 24 | 5 | 0 | 1 | 0 | 18 | 20.8% |
 | SIM | 37 | 0 | 0 | 0 | 16 | 21 | 0.0% |
 
-- 合計：入倉 1993/2467（warehouse 1145、statistics 848）；DISPLAY_ONLY 84；外部圖磚等無上游 12；未入倉（在只減不增基準）377；未登記 1
+- 合計：入倉 1994/2468（warehouse 1146、statistics 848）；DISPLAY_ONLY 84；外部圖磚等無上游 12；未入倉（在只減不增基準）377；未登記 1
 - `warehouse`：登記條目有 warehouse 區塊；`statistics`：dataset 在 stats_observations；`no_upstream`：registry/_no_upstream.yaml；`display_only`：registry/_display_only.yaml（附解鎖條件）；`missing`：registry/_warehouse_baseline.yaml（AG-13 基準）
 - WORLD＝跨國圖層，SIM＝模擬面板圖層。國別取 manifest `country`（未寫＝TW）。
 
