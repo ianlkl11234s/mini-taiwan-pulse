@@ -58,7 +58,7 @@
   "longTerm.intraday.help": "One bar per day. Click a bar to open that day (0–24 h); drag or use arrow keys to pick a time (Shift = 1 hour); ▶ plays from the current time and stops at the day's last slot; “Back to days” returns. Dashed outline = provisional; hatching = no data, not zero.",
   "longTerm.intraday.chartLabel": "{layer} daily value bars",
   "longTerm.intraday.trackLabel": "Time of day on {date}",
-  "longTerm.intraday.monthTick": "{year}-{month}",
+  "longTerm.intraday.monthTick": "Month {month}",
   "longTerm.intraday.perBar": "1 bar = 1 day",
   "longTerm.intraday.hourAxis": "h",
   "longTerm.intraday.dayMissing": "{date}: no data",
