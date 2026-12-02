@@ -68,11 +68,11 @@ function jamOpacity(opacity: number): ExpressionSpecification {
     0,
   ] as unknown as ExpressionSpecification;
 }
-/** 門架車流量圓：面積 ∝ 5 分鐘車數（全部車種尖峰約 300～600 輛） */
+/** 門架車流量圓：面積 ∝ 5 分鐘車數（全部車種尖峰約 300～600 輛；大型車只有幾十輛，另給最小半徑） */
 function gantryRadius(scale: number): ExpressionSpecification {
   return ["interpolate", ["linear"], ["zoom"],
-    6, ["*", 0.18 * scale, ["sqrt", ["max", LV, 0]]],
-    12, ["*", 0.5 * scale, ["sqrt", ["max", LV, 0]]],
+    6, ["max", 1.5, ["*", 0.3 * scale, ["sqrt", ["max", LV, 0]]]],
+    12, ["max", 2.5, ["*", 0.9 * scale, ["sqrt", ["max", LV, 0]]]],
   ] as unknown as ExpressionSpecification;
 }
 

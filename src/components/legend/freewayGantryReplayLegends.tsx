@@ -56,25 +56,31 @@ function DatePicker({ index, selected }: { index: FreewayGantryIndex; selected: 
     height: 20, minWidth: 0, padding: 0, borderRadius: RADIUS.sm, fontFamily: FONT_DATA, fontSize: FONT_SIZE.xs,
     fontVariantNumeric: "tabular-nums" as const, position: "relative" as const,
     cursor: state && state !== "missing" ? "pointer" : "default",
-    color: isSel ? theme.textStrong : !state ? "transparent" : state === "missing" ? theme.textDim : theme.textDefault,
+    color: isSel ? theme.textStrong : !state ? theme.textDim : state === "missing" ? theme.textMuted : theme.textDefault,
     background: isSel ? (theme.isDark ? COLORS.accentFaint : LIGHT.accentFaint) : state === "missing" ? theme.hatch : state ? theme.bgSubtle : "transparent",
     border: `1px ${state === "provisional" ? "dashed" : "solid"} ${isSel ? accent : state === "provisional" ? accent : "transparent"}`,
     textDecoration: state === "missing" ? "line-through" : undefined,
-    opacity: state === "missing" ? 0.6 : 1,
+    opacity: state ? 1 : 0.35,
   });
   return <div style={{ marginTop: 6 }}>
     {months.map((ym) => {
       const [y, m] = ym.split("-").map(Number) as [number, number];
       const first = new Date(Date.UTC(y, m - 1, 1));
       const days = new Date(Date.UTC(y, m, 0)).getUTCDate();
-      const lead = first.getUTCDay();
+      // 只畫有涵蓋日的週（範圍外的整週不佔高度）
+      const cells: (string | null)[] = [
+        ...Array.from({ length: first.getUTCDay() }, () => null),
+        ...Array.from({ length: days }, (_, i) => `${ym}-${String(i + 1).padStart(2, "0")}`),
+      ];
+      const weeks: (string | null)[][] = [];
+      for (let i = 0; i < cells.length; i += 7) weeks.push(cells.slice(i, i + 7));
+      const shown = weeks.filter((w) => w.some((d) => d && byDate.has(d))).flat();
       return <div key={ym} style={{ marginBottom: 6 }}>
         <div style={{ fontSize: FONT_SIZE.xs, color: theme.textMuted, marginBottom: 2 }}>{monthFmt.format(first)}</div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: 2 }}>
           {heads.map((h, i) => <div key={`h${i}`} style={{ textAlign: "center", fontSize: FONT_SIZE.xs, color: theme.textDim }}>{h}</div>)}
-          {Array.from({ length: lead }, (_, i) => <div key={`l${i}`} />)}
-          {Array.from({ length: days }, (_, i) => {
-            const date = `${ym}-${String(i + 1).padStart(2, "0")}`;
+          {shown.map((date, i) => {
+            if (!date) return <div key={`e${i}`} />;
             const state = byDate.get(date);
             const isSel = date === selected;
             const clickable = state === "data" || state === "provisional";
@@ -83,7 +89,7 @@ function DatePicker({ index, selected }: { index: FreewayGantryIndex; selected: 
             return <button
               key={date} type="button" disabled={!clickable} title={title} aria-label={title ?? date} aria-pressed={isSel}
               onClick={() => clickable && jumpToDate(index, date)} style={cellStyle(state, isSel)}
-            >{i + 1}</button>;
+            >{Number(date.slice(8))}</button>;
           })}
         </div>
       </div>;
