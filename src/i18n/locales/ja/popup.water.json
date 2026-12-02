@@ -27,6 +27,7 @@
   "popup.water.dataTime": "データ時刻",
   "popup.water.abnormal": "異常",
   "popup.water.levelUnit": "m 水位",
+  "popup.water.delta24h": "24時間の変化",
   "popup.water.trend24h": "24時間の推移",
   "popup.water.trendLoadFailed": "24時間の推移を読み込めませんでした",
   "popup.water.alertHint": "ⓘ 警戒水位データ（3段階警戒）は上流のシード完了後に追加予定",
