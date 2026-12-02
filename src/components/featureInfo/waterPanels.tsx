@@ -4,7 +4,7 @@ import { FONT_DATA, RADIUS, FONT_SIZE } from "../../styles/designTokens";
 import { fetchFloodSensorTimeseries } from "../../data/floodSensorLoader";
 import { FLOOD_HAZARD_SOURCE } from "../../data/floodScenarios";
 import { fetchRiverLevelTimeseries } from "../../data/riverLevelLoader";
-import { fetchGroundwaterTimeseries } from "../../data/groundwaterLoader";
+import { fetchGroundwaterTimeseries, formatGroundwaterDelta24h } from "../../data/groundwaterLoader";
 import { fetchRainGaugeTimeseries } from "../../data/rainGaugeLoader";
 import { fetchIotWraTimeseries } from "../../data/iotWraRiverLoader";
 import { BRIDGE_TABLE_URL } from "../../data/bridgeRainThresholds";
@@ -345,6 +345,7 @@ export function GroundwaterPanel({ props }: { props: Record<string, unknown> }) 
         </span>
         <span style={{ fontSize: FONT_SIZE.sm, color: t.textDefault }}>{i18n.t("popup.water.groundwaterUnit")}</span>
       </div>
+      <Row label={i18n.t("popup.water.delta24h")} value={formatGroundwaterDelta24h(props.delta_24h)} mono />
       {obs && <Row field="observedAt" value={formatTaiwanMinute(obs)} />}
 
       <div style={{ marginTop: 8, fontSize: FONT_SIZE.xs, color: t.textMuted, letterSpacing: 0.5 }}>

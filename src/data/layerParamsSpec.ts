@@ -4882,6 +4882,13 @@ const STATIC_LAYER_PARAMS_SPEC = {
     heatmapPalette("npSpeciesSites"),
     opacitySlider("npSpeciesSitesOpacity", densePointOpacity(144_228)), scaleSlider("npSpeciesSitesScale", 1),
   ],
+  // 菸害空間、空杯回收、便民據點（2026-12-01）
+  smokeFreePlaces: [opacitySlider("smokeFreePlacesOpacity", 0.5)],
+  designatedSmokingAreas: [opacitySlider("designatedSmokingAreasOpacity", densePointOpacity(267)), scaleSlider("designatedSmokingAreasScale", 1)],
+  cupRecyclePoints: [opacitySlider("cupRecyclePointsOpacity", densePointOpacity(1_392)), scaleSlider("cupRecyclePointsScale", 1)],
+  laborInsuranceOffices: [opacitySlider("laborInsuranceOfficesOpacity", densePointOpacity(24)), scaleSlider("laborInsuranceOfficesScale", 1)],
+  employmentServiceSites: [opacitySlider("employmentServiceSitesOpacity", densePointOpacity(385)), scaleSlider("employmentServiceSitesScale", 1)],
+  taxOffices: [opacitySlider("taxOfficesOpacity", densePointOpacity(160)), scaleSlider("taxOfficesScale", 1)],
   // 台灣圖層延伸 B7（2026-11-21）
   itaiwanHotspots: [
     heatmapPalette("itaiwanHotspots"),

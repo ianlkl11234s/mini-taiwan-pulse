@@ -6,6 +6,13 @@
 #
 # 檔案內容 = RPC 的 JSON 輸出「原樣」（前端 loader 的 transform / popup / legend 不變）。
 # 需要環境變數：SUPABASE_DB_URL（psql 直連）
+#
+# 2026-12（BACKLOG SR-1）：gis-platform 要撤 6 支舊靜態層 RPC（retire_static_layer_rpcs），
+#   本腳本不得再呼叫其中三支，改成直接讀底層表（SQL 照抄函式本體，輸出逐字等價）：
+#     get_council_districts_2026  → 群組 @council_districts（reference.council_districts_2026）
+#     get_waste_schedule_day      → 群組 @waste_schedule（spatial.waste_schedule_day_agg）
+#     get_reservoir_watershed_rivers → 群組 @reservoir_rivers（reference.reservoir_watershed × public.river_lines）
+#   輸出檔名與 JSON 結構不變，前端不用動。
 # 用法：
 #   bash scripts/export/export-static-rpc-snapshots.sh            # 全跑（含下方參數化群組）
 #   bash scripts/export/export-static-rpc-snapshots.sh get_osm_substations get_osm_power_lines  # 只跑指定
@@ -59,13 +66,12 @@ RPCS=(
   "get_waste_disposal_points:table"
   "get_waste_cleaning_squads:table"
   # ── 2026-11 不會變的公開資料改走 CDN（ADR-0026；舊 RPC 待發布後撤，見 gis-platform PENDING）──
-  "get_council_districts_2026:jsonb"
   "get_fire_event_years:table"
 )
 
 # 參數化群組（"@名稱"）：每個參數值各一檔，前端用完整路徑樣板讀
 # （`/static-rpc/<rpc>_<參數>.json`，deploy/cloudflare/site_manifest.py 才認得出引用）。
-PARAM_GROUPS=(polling fire waste_schedule reservoir_rivers land_subsidence h3_demographics)
+PARAM_GROUPS=(council_districts polling fire waste_schedule reservoir_rivers land_subsidence h3_demographics)
 
 # 垃圾車表定的 8 區分組（必須與 src/types/index.ts WASTE_GROUP_CITIES 一致；
 # src/data/__tests__/staticRpcExports.test.ts 會比對）
@@ -129,6 +135,26 @@ q_list () {  # 單欄查詢 → 一行一值
 
 run_group () {
   case "$1" in
+    council_districts)
+      # 議員選區（原 RPC get_council_districts_2026，將撤除；SQL 照抄函式本體）
+      run_sql "get_council_districts_2026" "SELECT jsonb_build_object(
+        'type', 'FeatureCollection',
+        'meta', jsonb_build_object(
+          'count', (SELECT count(*) FROM reference.council_districts_2026),
+          'loaded_at', (SELECT max(loaded_at) FROM reference.council_districts_2026),
+          'source', '中選會 A0046 公告（縣市議員選舉區），依 village_boundary_20260626 自建'),
+        'features', COALESCE((
+          SELECT jsonb_agg(jsonb_build_object(
+            'type', 'Feature',
+            'geometry', ST_AsGeoJSON(d.geom, 5)::jsonb,
+            'properties', jsonb_build_object(
+              'county', d.county, 'district_no', d.district_no, 'district_name', d.district_name,
+              'seats', d.seats, 'member_units', d.member_units,
+              'is_indigenous', d.is_indigenous, 'indigenous_type', d.indigenous_type,
+              'caveat', d.caveat, 'basis', d.basis, 'source_url', d.source_url, 'area_km2', d.area_km2)
+          ) ORDER BY d.county, d.district_no) FROM reference.council_districts_2026 d), '[]'::jsonb)
+      );"
+      ;;
     polling)
       # 2024 投開票所：RPC get_polling_stations_2024 一次最多 5000 筆，直接讀表（欄位同 RPC，
       # 只收有站址座標者）。欄式 cols/rows 省體積；熱區（原 get_polling_stations_2024_heat）由同一份算。
@@ -160,13 +186,31 @@ run_group () {
         for entry in "${WASTE_GROUPS[@]}"; do
           group="${entry%%:*}"; cities="${entry#*:}"
           run_sql "get_waste_schedule_day_${dow}_${group}" \
-            "SELECT coalesce(jsonb_agg(r),'[]'::jsonb) FROM public.get_waste_schedule_day(string_to_array('$cities', ','), $dow) r;"
+            "SELECT coalesce(jsonb_agg(to_jsonb(r)),'[]'::jsonb) FROM (
+               SELECT a.city, a.route_id, a.route_name, a.vehicle_type, a.schedule_inferred, a.stops
+               FROM spatial.waste_schedule_day_agg a
+               WHERE a.dow = $dow AND a.city = ANY(string_to_array('$cities', ','))
+               ORDER BY a.city, a.route_id) r;"
         done
       done
       ;;
     reservoir_rivers)
       for id in $(q_list "SELECT DISTINCT compare_id FROM reference.reservoir_watershed WHERE compare_id IS NOT NULL ORDER BY 1;"); do
-        run_sql "get_reservoir_watershed_rivers_$id" "SELECT public.get_reservoir_watershed_rivers($id);"
+        run_sql "get_reservoir_watershed_rivers_$id" "WITH w AS (
+            SELECT geom FROM reference.reservoir_watershed WHERE compare_id = $id LIMIT 1
+          ), clipped AS (
+            SELECT ST_Intersection(rl.geom, w.geom) AS geom_raw, rl.river_name, rl.river_code
+            FROM w JOIN public.river_lines rl ON ST_Intersects(rl.geom, w.geom)
+          ), filtered AS (
+            SELECT ST_SimplifyPreserveTopology(ST_CollectionExtract(geom_raw, 2), 0.0005) AS geom, river_name, river_code
+            FROM clipped WHERE geom_raw IS NOT NULL AND NOT ST_IsEmpty(geom_raw)
+          )
+          SELECT jsonb_build_object('type', 'FeatureCollection', 'features', COALESCE(jsonb_agg(feat), '[]'::jsonb))
+          FROM (
+            SELECT jsonb_build_object('type', 'Feature', 'geometry', ST_AsGeoJSON(geom)::jsonb,
+              'properties', jsonb_build_object('river_name', NULLIF(river_name, ''), 'river_code', NULLIF(river_code, ''))) AS feat
+            FROM filtered WHERE geom IS NOT NULL AND NOT ST_IsEmpty(geom)
+          ) s;"
       done
       ;;
     land_subsidence)
