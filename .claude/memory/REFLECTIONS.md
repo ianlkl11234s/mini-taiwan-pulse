@@ -2473,3 +2473,20 @@ DATA_SCOPE（12 assets＋coverage＋privacy boundary）／PRINCIPLES（wrap-up v
 ### Memory output
 
 - `docs/PROJECTS.md` 領土格列；`BACKLOG.md` TERR-1 改為狀態問題、TERR-5 補第六輪、新增 TERR-11（#1340、本次）。
+
+## 2026-12-01～02 日韓滑雪三層＋OSM 森林
+
+### What happened
+
+- 站主要日韓滑雪資料（OSM／OpenSkiMap）。上線滑雪場範圍、滑雪道、纜車（JP 504／4,737／2,445、KR 18／204／149）與 OSM 森林全國版（DISPLAY_ONLY）；只來自 Skimap.org 的雪場（JP 248、KR 5）依站主要求做成站主限定（私有 S3 owner-data）。analytics #520、mini #1347、pulse-data #183、gis-platform #283（mig 583），隨 v2.53.0 發布；平台文件補 analytics docs/api-platforms/openskimap、geofabrik。
+
+### Lessons
+
+- 整合型開放資料（OpenSkiMap）要逐筆看 sources 欄：OSM 部分是 ODbL，Skimap.org 部分條款寫未經許可不得散布，混在同一個檔裡；授權依來源拆層，不依下載站判斷。
+- worker 交的純圖磚預覽（手寫配色、無底圖）不算驗收：在網站裡把新層和同主題常一起開的層同時打開才看出森林 natural=wood 青色與雪場撞色。
+- 交給站主 ! 執行的 psql 腳本，連線變數名要照該 repo 設定檔（gis-platform 用 DATABASE_POOL_URL），空值就停；這次第一次執行連到本機 socket 失敗（未寫入）。
+- 長任務中途撞到每週額度，先 commit wip 再 SendMessage 原 worker 接續，沒有重做。
+
+### Memory output
+
+- `STATUS.md` v2.53.0 發版後一行改為 583 已套、coral-private 已重建（原寫未套，與 BACKLOG 第 8 批矛盾）。
