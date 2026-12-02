@@ -145,6 +145,7 @@ public/geo/service_area_polygon.geojson
 public/geo/station_points.geojson
 public/geo/station_polygons.geojson
 public/geo/submarine_cables.geojson
+public/geo/taichung_a3_accidents_2026_v1.pmtiles
 public/geo/taxi_stand.geojson
 public/geo/traffic_accidents_2025_v2.pmtiles
 public/geo/traffic_accidents_2026_v1.pmtiles

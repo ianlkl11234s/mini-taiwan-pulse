@@ -4,8 +4,8 @@
 > 依據 [ADR-0014](../../../../.gis-agent-system/decisions/0014-pulse-analysis-warehouse.md)：L1 可操作、L2 可分析、L3 位置精度（屬性，不是關卡）。
 > L2 欄來自倉庫 catalog（`catalog.json 2026-11-21，倉庫 20261119T011401Z`；TH／ID／US／PR／GU／NO／EE／NL／CH／LU 與高公局六層取自倉庫 `20261201T080321Z`）；入倉狀態欄來自 pulse-data 登記簿（ADR-0023 成員清單 SSOT），兩者口徑不同時以入倉狀態為準。
 
-- 圖層總數：**2465**；L1 可操作：**2465/2465**
-- L2 倉庫可分析（spatial＋statistics＋attribute）：**1908/2465**（77.4%）
+- 圖層總數：**2466**；L1 可操作：**2466/2466**
+- L2 倉庫可分析（spatial＋statistics＋attribute）：**1909/2466**（77.4%）
 - 共用混合幾何表但缺逐層 rowFilter（不計入上列）：30
 - 只有舊瀏覽器 reader：6；尚不可分析：513
 
@@ -13,7 +13,7 @@
 
 | 國別 | 圖層數 | warehouse | statistics | no_upstream | display_only | missing | 入倉率 |
 |---|---|---|---|---|---|---|---|
-| TW | 1421 | 512 | 720 | 6 | 10 | 173 | 87.8% |
+| TW | 1422 | 513 | 720 | 6 | 10 | 173 | 87.8% |
 | JP | 111 | 27 | 0 | 5 | 3 | 76 | 24.3% |
 | FR | 1 | 0 | 0 | 0 | 0 | 1 | 0.0% |
 | GB | 91 | 6 | 22 | 0 | 1 | 62 | 30.8% |
@@ -36,7 +36,7 @@
 | WORLD | 24 | 5 | 0 | 1 | 0 | 18 | 20.8% |
 | SIM | 37 | 0 | 0 | 0 | 16 | 21 | 0.0% |
 
-- 合計：入倉 1992/2465（warehouse 1144、statistics 848）；DISPLAY_ONLY 84；外部圖磚等無上游 12；未入倉（在只減不增基準）377
+- 合計：入倉 1993/2466（warehouse 1145、statistics 848）；DISPLAY_ONLY 84；外部圖磚等無上游 12；未入倉（在只減不增基準）377
 - `warehouse`：登記條目有 warehouse 區塊；`statistics`：dataset 在 stats_observations；`no_upstream`：registry/_no_upstream.yaml；`display_only`：registry/_display_only.yaml（附解鎖條件）；`missing`：registry/_warehouse_baseline.yaml（AG-13 基準）
 - WORLD＝跨國圖層，SIM＝模擬面板圖層。國別取 manifest `country`（未寫＝TW）。
 
@@ -44,7 +44,7 @@
 
 | 面板 | 圖層數 | spatial | statistics | attribute | browser_reader | none | display_only |
 |---|---|---|---|---|---|---|---|
-| 臺灣圖層 | 656 | 396 | 87 | 4 | 5 | 160 | 4 |
+| 臺灣圖層 | 657 | 397 | 87 | 4 | 5 | 160 | 4 |
 | 日本 | 111 | 16 | 0 | 2 | 0 | 92 | 1 |
 | 法國 | 1 | 0 | 0 | 0 | 0 | 1 | 0 |
 | 英國 | 69 | 6 | 0 | 0 | 0 | 63 | 0 |

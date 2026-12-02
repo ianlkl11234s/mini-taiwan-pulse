@@ -99,6 +99,7 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   { layers: ["harm-reduction-dui-crashes-circle", "harm-reduction-dui-crashes-glow"], type: "harmReductionDuiCrashes" },
   { layers: ["traffic-accidents-2025-circle", "traffic-accidents-2025-glow"], type: "trafficAccidents2025" },
   { layers: ["traffic-accidents-2026-circle", "traffic-accidents-2026-glow"], type: "trafficAccidents2026" },
+  { layers: ["traffic-accidents-taichung-a3-circle", "traffic-accidents-taichung-a3-glow"], type: "trafficAccidentsTaichungA3" },
   { layers: ["jp-traffic-accidents-2025-circle", "jp-traffic-accidents-2025-glow"], type: "jpTrafficAccidents2025" },
   { layers: ["disaster-resource-sites-circle", "disaster-resource-sites-glow"], type: "disasterResourceSites" },
   { layers: ["tsunami-sirens-circle", "tsunami-sirens-glow"], type: "tsunamiSirens" },

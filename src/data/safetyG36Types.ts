@@ -68,6 +68,27 @@ export function trafficAccidentFilter(
   ];
 }
 
+// ── 臺中市 115 年 A3（僅財損）交通事故（trafficAccidentsTaichungA3）──────
+// 圖例分 5 類＝當事者車種（官方當事者區分大類併組：大型車＝大客車、大貨車、聯結車、曳引車；沒填歸「其他」）。
+export const TAICHUNG_A3_VEHICLE_OPTIONS = [
+  { value: "小客車", label: "小客車", color: "#0ea5e9", count: 33_126 },
+  { value: "機車", label: "機車", color: "#14b8a6", count: 9_421 },
+  { value: "小貨車", label: "小貨車", color: "#a78bfa", count: 5_113 },
+  { value: "大型車", label: "大型車（大客車、大貨車、聯結車）", color: "#e879f9", count: 2_543 },
+  { value: "其他", label: "其他或未填", color: "#94a3b8", count: 1_876 },
+] as const;
+export const TAICHUNG_A3_VEHICLE_VALUES = valuesOf(TAICHUNG_A3_VEHICLE_OPTIONS);
+export const TAICHUNG_A3_TOTAL = 52_079;
+export const TAICHUNG_A3_PERIOD = "2026-01-01～2026-09-30（僅臺中市）";
+export const TAICHUNG_A3_SOURCE = {
+  source_org: "臺中市政府警察局（115 年各月交通事故資料）",
+  source_url: "https://data.gov.tw/dataset/179120",
+  license: OGDL_TW,
+  fetched_at: "2026-12-02",
+} as const;
+export const taichungA3Filter = (mask = allMultiSelectBitmask(TAICHUNG_A3_VEHICLE_VALUES)) =>
+  multiSelectFilter("veh_g", mask, TAICHUNG_A3_VEHICLE_VALUES);
+
 // ── 消防栓全國（fireHydrants）來源 ───────────────────────────────────
 export const FIRE_HYDRANT_SOURCES = {
   taipei_water: { org: "臺北自來水事業處（data.gov.tw 128639）", url: "https://data.gov.tw/dataset/128639", fetched: "2026-05-16", license: OGDL_TW },

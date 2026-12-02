@@ -1493,5 +1493,6 @@
   "layer.cupRecyclePoints": "空きカップ回収拠点",
   "layer.laborInsuranceOffices": "労働保険局事務所",
   "layer.employmentServiceSites": "就業サービス拠点",
-  "layer.taxOffices": "税務機関"
+  "layer.taxOffices": "税務機関",
+  "layer.trafficAccidentsTaichungA3": "台中 A3 物損事故"
 }

@@ -1493,5 +1493,6 @@
   "layer.cupRecyclePoints": "Beverage Cup Recycling Points",
   "layer.laborInsuranceOffices": "Bureau of Labor Insurance Offices",
   "layer.employmentServiceSites": "Employment Service Sites",
-  "layer.taxOffices": "Tax Offices"
+  "layer.taxOffices": "Tax Offices",
+  "layer.trafficAccidentsTaichungA3": "Taichung A3 Crashes"
 }

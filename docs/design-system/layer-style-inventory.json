@@ -18,18 +18,18 @@
   ]
  },
  "summary": {
-  "layerKeys": 2465,
-  "overlayConfigs": 598,
-  "runtimeSublayers": 1172,
+  "layerKeys": 2466,
+  "overlayConfigs": 599,
+  "runtimeSublayers": 1175,
   "byResolution": {
-   "runtime": 491,
+   "runtime": 492,
    "static-scan": 347,
    "unresolved": 655,
    "shared-renderer": 972
   },
   "byGeometry": {
-   "point": 684,
-   "heatmap": 251,
+   "point": 685,
+   "heatmap": 252,
    "line": 395,
    "polygon": 1334,
    "raster": 84,
@@ -43,12 +43,12 @@
    "無 hook／factory（App 掛載或尚無實作）": 622,
    "Three.js／WebGL CustomLayer": 11
   },
-  "legendEntries": 2214,
+  "legendEntries": 2215,
   "legendTypes": {
    "square-swatch": 261,
    "svg-icon": 118,
    "dot-swatch": 533,
-   "gradient+dot-swatch": 93,
+   "gradient+dot-swatch": 94,
    "dot-swatch+hatch(missing)": 3,
    "dot-swatch+square-swatch+hatch(missing)": 2,
    "square-swatch+hatch(missing)": 978,
@@ -77,10 +77,10 @@
    "gradient+size+dot-swatch+square-swatch+line-swatch": 1
   },
   "legendResolution": {
-   "ssr": 1200,
+   "ssr": 1201,
    "static": 1014
   },
-  "legendsWithIssues": 168,
+  "legendsWithIssues": 169,
   "ironRules": {
    "missingOpacity": [
     "activeFaults",
@@ -110,7 +110,7 @@
  "stats": {
   "distributions": {
    "circle-radius@z10": {
-    "n": 416,
+    "n": 417,
     "min": 1.75,
     "p25": 4.5,
     "median": 4.5,
@@ -118,7 +118,7 @@
     "max": 15.3,
     "mostCommon": [
      "4.5×212",
-     "3×45",
+     "3×46",
      "5.143×38",
      "6.5×16",
      "6.857×15",
@@ -129,10 +129,10 @@
     "dataDrivenCounted": 45,
     "notSet": 0,
     "unresolved": 20,
-    "decorationExcluded": 199
+    "decorationExcluded": 200
    },
    "circle-radius@z14": {
-    "n": 416,
+    "n": 417,
     "min": 2.6,
     "p25": 4.5,
     "median": 4.5,
@@ -140,7 +140,7 @@
     "max": 114.014,
     "mostCommon": [
      "4.5×215",
-     "3×45",
+     "3×46",
      "6×43",
      "6.5×23",
      "8×15",
@@ -151,17 +151,17 @@
     "dataDrivenCounted": 45,
     "notSet": 0,
     "unresolved": 20,
-    "decorationExcluded": 199
+    "decorationExcluded": 200
    },
    "circle-stroke-width@z14": {
-    "n": 436,
+    "n": 437,
     "min": 0,
     "p25": 1,
     "median": 1,
     "p75": 1.2,
     "max": 2.2,
     "mostCommon": [
-     "1×301",
+     "1×302",
      "1.2×92",
      "1.4×10",
      "1.5×5",
@@ -173,10 +173,10 @@
     "dataDrivenCounted": 38,
     "notSet": 0,
     "unresolved": 0,
-    "decorationExcluded": 199
+    "decorationExcluded": 200
    },
    "circle-opacity": {
-    "n": 432,
+    "n": 433,
     "min": 0,
     "p25": 0.75,
     "median": 0.85,
@@ -186,7 +186,7 @@
      "0.85×138",
      "0.8×89",
      "0.9×65",
-     "0.75×49",
+     "0.75×50",
      "0.45×15",
      "0.6×15",
      "0.54×7",
@@ -195,7 +195,7 @@
     "dataDrivenCounted": 44,
     "notSet": 0,
     "unresolved": 4,
-    "decorationExcluded": 199
+    "decorationExcluded": 200
    },
    "line-width@z10": {
     "n": 180,
@@ -301,14 +301,14 @@
     "decorationExcluded": 0
    },
    "heatmap-radius@z14": {
-    "n": 84,
+    "n": 85,
     "min": 20,
     "p25": 20,
     "median": 20,
     "p75": 20,
     "max": 20,
     "mostCommon": [
-     "20×84"
+     "20×85"
     ],
     "dataDrivenCounted": 0,
     "notSet": 0,
@@ -537,13 +537,13 @@
    "text-halo-width": []
   },
   "circleStroke": {
-   "隨底圖切換": 432,
+   "隨底圖切換": 433,
    "資料驅動": 2,
    "固定 #c2410c": 1,
    "無描邊（未設或寬 0）": 1
   },
   "circleStrokeThemePairs": {
-   "暗 #e5e7eb → 淡 #ffffff": 303,
+   "暗 #e5e7eb → 淡 #ffffff": 304,
    "暗 #0f172a → 淡 #ffffff": 95,
    "暗 #f8fafc → 淡 #0f172a": 1,
    "暗 #ffffff → 淡 #1a1a2e": 1,
@@ -551,13 +551,13 @@
    "暗 #e5e7eb → 淡 #475569": 1
   },
   "decorationSublayers": {
-   "count": 231,
+   "count": 232,
    "byType": {
-    "circle": 199,
+    "circle": 200,
     "line": 31,
     "fill": 1
    },
-   "keys": 197
+   "keys": 198
   },
   "lineDash": [
    "debrisFlowPotential/outline=[4,3]",
@@ -582,15 +582,15 @@
    "cap=(預設 butt) join=round": 2
   },
   "themeDiff": {
-   "sublayersWithDiff": 878,
-   "of": 1172,
+   "sublayersWithDiff": 880,
+   "of": 1175,
    "byProperty": {
-    "circle-stroke-color": 432,
-    "circle-stroke-opacity": 336,
+    "circle-stroke-color": 433,
+    "circle-stroke-opacity": 337,
     "circle-color": 270,
     "line-color": 156,
     "fill-opacity": 90,
-    "heatmap-color": 80,
+    "heatmap-color": 81,
     "text-color": 64,
     "text-halo-color": 64,
     "fill-color": 45,
@@ -602,10 +602,10 @@
    }
   },
   "colorEncoding": {
-   "circle:categorical": 335,
+   "circle:categorical": 337,
    "circle:constant": 270,
    "line:constant": 142,
-   "heatmap:sequential": 84,
+   "heatmap:sequential": 85,
    "fill:categorical": 78,
    "line:categorical": 64,
    "symbol:constant": 64,
@@ -2797,6 +2797,7 @@
   {"id":"toxicChemicalFacilities","members":["toxicChemicalFacilities"],"components":["AtlasLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":1,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":1,"paintComparable":true,"issues":["圖層主色暗／淡不同，但圖例輸出完全相同"]},
   {"id":"trafficAccidents2025","members":["trafficAccidents2025"],"components":["TrafficAccidents2025Legend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"gradient+dot-swatch","features":{"dot":2,"square":0,"line":0,"dashed":0,"gradient":1,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":9,"paintComparable":true,"issues":["圖層主色暗／淡不同，但圖例輸出完全相同"]},
   {"id":"trafficAccidents2026","members":["trafficAccidents2026"],"components":["TrafficAccidents2026Legend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"gradient+dot-swatch","features":{"dot":2,"square":0,"line":0,"dashed":0,"gradient":1,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":9,"paintComparable":true,"issues":["圖層主色暗／淡不同，但圖例輸出完全相同"]},
+  {"id":"trafficAccidentsTaichungA3","members":["trafficAccidentsTaichungA3"],"components":["TaichungA3Legend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"gradient+dot-swatch","features":{"dot":5,"square":0,"line":0,"dashed":0,"gradient":1,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":12,"paintComparable":true,"issues":["圖層主色暗／淡不同，但圖例輸出完全相同"]},
   {"id":"traLevelCrossings","members":["traLevelCrossings"],"components":["TraLevelCrossingsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":6,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":6,"paintComparable":true},
   {"id":"transitAccessGrid","members":["transitAccessGrid"],"components":["TransitAccessGridLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"square-swatch+hatch(missing)","features":{"dot":0,"square":10,"line":0,"dashed":0,"gradient":0,"hatch":6,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":false},
   {"id":"transitAccessPlayback","members":["transitAccessPlayback"],"components":["TransitAccessPlaybackLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"dot-swatch+square-swatch+hatch(missing)","features":{"dot":1,"square":2,"line":0,"dashed":0,"gradient":0,"hatch":3,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":2,"paintComparable":false},
@@ -5225,6 +5226,7 @@
   "trafficAccidentYearly": {"label":"A1 死亡事故 Fatal Accident","theme":"執法治安 Law & Order","dataClass":"A","color":"#fb7185","legend":"policeStation","legendType":"gradient+size+dot-swatch+square-swatch+line-swatch","popup":"trafficAccidentYearly","params":{"opacity":{"name":"trafficAccidentYearlyOpacity","default":0.8,"min":0.1,"max":1},"size":{"name":"trafficAccidentYearlyScale","default":1,"min":0.3,"max":3},"controls":2},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":4.5,"z14":4.5},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":0.8,"circle-stroke-opacity":0.45},"colors":{"circle-color":{"kind":"constant","count":1,"dark":["#fb7185"]},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-stroke-color","circle-stroke-opacity"]}],"geometry":["point"],"render":["circle"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "trafficAccidents2025": {"label":"A1／A2 交通事故 A1/A2 Crashes（2025）","theme":"執法治安 Law & Order","dataClass":"B","color":"#f97316","legend":"trafficAccidents2025","legendType":"gradient+dot-swatch","popup":"trafficAccidents2025","params":{"opacity":{"name":"trafficAccidents2025Opacity","default":0.6,"min":0.1,"max":1},"size":{"name":"trafficAccidents2025Scale","default":1,"min":0.3,"max":3},"controls":4},"resolution":"runtime","evidence":[],"sublayers":[{"suffix":"heatmap","type":"heatmap","role":"main","geometry":"heatmap","render":"heatmap","maxzoom":12.01,"values":{"heatmap-radius":{"z10":12,"z14":20},"heatmap-opacity":0.8,"heatmap-intensity":0.3,"heatmap-weight":1},"colors":{"heatmap-color":{"kind":"sequential","count":7,"lightDiffers":true}},"themeDiff":["heatmap-color"]},{"suffix":"glow","type":"circle","role":"decoration","geometry":"point","render":"circle","minzoom":12,"values":{"circle-radius":{"z10":7.457,"z14":9},"circle-opacity":0,"circle-blur":0.8},"colors":{"circle-color":{"kind":"categorical","count":3,"dark":["#dc2626","#f97316","#94a3b8"]}}},{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","minzoom":12,"values":{"circle-radius":{"z10":3,"z14":3},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":0.6,"circle-stroke-opacity":0.45},"colors":{"circle-color":{"kind":"categorical","count":3,"dark":["#ff8578","#ffa87b","#94a3b8"],"lightDiffers":true,"light":["#dc2626","#f97316","#94a3b8"]},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-color","circle-stroke-color","circle-stroke-opacity"]}],"geometry":["heatmap","point"],"render":["circle","heatmap"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "trafficAccidents2026": {"label":"A1／A2 交通事故 A1/A2 Crashes（2026）","theme":"執法治安 Law & Order","dataClass":"B","color":"#f97316","legend":"trafficAccidents2026","legendType":"gradient+dot-swatch","popup":"trafficAccidents2026","params":{"opacity":{"name":"trafficAccidents2026Opacity","default":0.6,"min":0.1,"max":1},"size":{"name":"trafficAccidents2026Scale","default":1,"min":0.3,"max":3},"controls":4},"resolution":"runtime","evidence":[],"sublayers":[{"suffix":"heatmap","type":"heatmap","role":"main","geometry":"heatmap","render":"heatmap","maxzoom":12.01,"values":{"heatmap-radius":{"z10":12,"z14":20},"heatmap-opacity":0.8,"heatmap-intensity":0.3,"heatmap-weight":1},"colors":{"heatmap-color":{"kind":"sequential","count":7,"lightDiffers":true}},"themeDiff":["heatmap-color"]},{"suffix":"glow","type":"circle","role":"decoration","geometry":"point","render":"circle","minzoom":12,"values":{"circle-radius":{"z10":7.457,"z14":9},"circle-opacity":0,"circle-blur":0.8},"colors":{"circle-color":{"kind":"categorical","count":3,"dark":["#dc2626","#f97316","#94a3b8"]}}},{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","minzoom":12,"values":{"circle-radius":{"z10":3,"z14":3},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":0.6,"circle-stroke-opacity":0.45},"colors":{"circle-color":{"kind":"categorical","count":3,"dark":["#ff8578","#ffa87b","#94a3b8"],"lightDiffers":true,"light":["#dc2626","#f97316","#94a3b8"]},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-color","circle-stroke-color","circle-stroke-opacity"]}],"geometry":["heatmap","point"],"render":["circle","heatmap"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
+  "trafficAccidentsTaichungA3": {"label":"臺中 A3 財損事故 Taichung A3 Crashes（2026）","theme":"執法治安 Law & Order","dataClass":"B","color":"#0ea5e9","legend":"trafficAccidentsTaichungA3","legendType":"gradient+dot-swatch","popup":"trafficAccidentsTaichungA3","params":{"opacity":{"name":"trafficAccidentsTaichungA3Opacity","default":0.75,"min":0.1,"max":1},"size":{"name":"trafficAccidentsTaichungA3Scale","default":1,"min":0.3,"max":3},"controls":3},"resolution":"runtime","evidence":[],"sublayers":[{"suffix":"heatmap","type":"heatmap","role":"main","geometry":"heatmap","render":"heatmap","maxzoom":10.01,"values":{"heatmap-radius":{"z10":12,"z14":20},"heatmap-opacity":0.8,"heatmap-intensity":0.2,"heatmap-weight":1},"colors":{"heatmap-color":{"kind":"sequential","count":7,"lightDiffers":true}},"themeDiff":["heatmap-color"]},{"suffix":"glow","type":"circle","role":"decoration","geometry":"point","render":"circle","minzoom":10,"values":{"circle-radius":{"z10":7.457,"z14":9},"circle-opacity":0,"circle-blur":0.8},"colors":{"circle-color":{"kind":"categorical","count":5}}},{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","minzoom":10,"values":{"circle-radius":{"z10":3,"z14":3},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":0.75,"circle-stroke-opacity":0.45},"colors":{"circle-color":{"kind":"categorical","count":5},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-stroke-color","circle-stroke-opacity"]}],"geometry":["heatmap","point"],"render":["circle","heatmap"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "transitAccessGrid": {"label":"網格大眾運輸可及性（推估・情境推演）","theme":"雙北大眾運輸可及性","dataClass":"D","color":"#35b779","legend":"transitAccessGrid","legendType":"square-swatch+hatch(missing)","popup":"transitAccessGrid","params":{"opacity":{"name":"transitAccessGridOpacity","default":0.8,"min":0.1,"max":1},"controls":13},"hooks":["useTransitAccessGridLayer"],"siblings":[],"resolution":"static-scan","scope":"hook","evidence":["src/hooks/useTransitAccessGridLayer.ts"],"staticValues":{"fill-color":["non-literal @src/hooks/useTransitAccessGridLayer.ts"],"fill-opacity":["non-literal @src/hooks/useTransitAccessGridLayer.ts"],"line-color":["non-literal @src/hooks/useTransitAccessGridLayer.ts"],"line-width":[{"z10":0.5,"z14":0.5}]},"geometry":["line","polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "transitAccessPlayback": {"label":"單一起點大眾運輸擴張（推估・情境推演）","theme":"雙北大眾運輸可及性","dataClass":"D","color":"#35b779","legend":"transitAccessPlayback","legendType":"dot-swatch+square-swatch+hatch(missing)","popup":"transitAccessPlayback","params":{"opacity":{"name":"transitAccessPlaybackOpacity","default":1,"min":0.1,"max":1},"controls":6},"hooks":["useTransitAccessPlaybackLayer"],"siblings":[],"resolution":"static-scan","scope":"hook","evidence":["src/hooks/useTransitAccessPlaybackLayer.ts"],"staticValues":{"circle-color":[{"kind":"constant"}],"circle-radius":[{"z10":6,"z14":6}],"circle-stroke-color":[{"kind":"constant"}],"circle-stroke-width":[{"z10":2,"z14":2}]},"threeFiles":["src/map/transitReachCustomLayer.ts"],"geometry":["3d","point"],"render":["circle","three/custom"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "transitAlerts": {"label":"交通阻斷 Transit Alerts","theme":"災害 Hazard","dataClass":"D","color":"#f97316","legend":"lifelineAlerts","legendType":"dot-swatch+square-swatch","popup":"disasterAlert","params":{"opacity":{"name":"daOpacity","default":1,"min":0,"max":1},"controls":2},"hooks":["useDisasterAlertLayer"],"siblings":["floodAlerts","lifelineAlerts","safetyAlerts","weatherAlerts"],"resolution":"static-scan","scope":"hook","evidence":["src/hooks/useDisasterAlertLayer.ts","src/map/lineFillSpec.ts","src/map/mapStyleScale.ts"],"staticValues":{"circle-blur":[0.6],"circle-blur-transition":["non-literal @src/hooks/useDisasterAlertLayer.ts"],"circle-color":[{"kind":"expression"},{"kind":"constant"}],"circle-color-transition":["non-literal @src/hooks/useDisasterAlertLayer.ts"],"circle-opacity":[0.85],"circle-radius":["non-literal @src/hooks/useDisasterAlertLayer.ts","non-literal @src/hooks/useDisasterAlertLayer.ts"],"circle-radius-transition":["non-literal @src/hooks/useDisasterAlertLayer.ts"],"circle-stroke-color":[{"kind":"expression"},"non-literal @src/map/mapStyleScale.ts","non-literal @src/map/mapStyleScale.ts"],"circle-stroke-color-transition":["non-literal @src/hooks/useDisasterAlertLayer.ts"],"circle-stroke-opacity":[0,"non-literal @src/map/mapStyleScale.ts","non-literal @src/map/mapStyleScale.ts"],"circle-stroke-opacity-transition":["non-literal @src/hooks/useDisasterAlertLayer.ts"],"circle-stroke-width":[{"z10":2.5,"z14":2.5},"non-literal @src/map/mapStyleScale.ts","non-literal @src/map/mapStyleScale.ts"],"circle-stroke-width-transition":["non-literal @src/hooks/useDisasterAlertLayer.ts"],"fill-color":[{"kind":"expression"},{"kind":"expression"}],"fill-opacity":["non-literal @src/hooks/useDisasterAlertLayer.ts","non-literal @src/hooks/useDisasterAlertLayer.ts","non-literal @src/map/lineFillSpec.ts","non-literal @src/map/lineFillSpec.ts","non-literal @src/map/lineFillSpec.ts"],"heatmap-color":["non-literal @src/map/mapStyleScale.ts"],"heatmap-intensity":["non-literal @src/map/mapStyleScale.ts"],"heatmap-opacity":["non-literal @src/map/mapStyleScale.ts"],"heatmap-radius":["non-literal @src/map/mapStyleScale.ts"],"heatmap-weight":["non-literal @src/map/mapStyleScale.ts"],"line-cap":["unresolved:\"round\"","unresolved:\"butt\""],"line-color":[{"kind":"expression"},{"kind":"expression"},"non-literal @src/map/mapStyleScale.ts"],"line-dasharray":["non-literal @src/map/lineFillSpec.ts","non-literal @src/map/lineFillSpec.ts","non-literal @src/map/lineFillSpec.ts"],"line-join":["unresolved:\"round\"","unresolved:\"miter\""],"line-opacity":[0.9,0.9,"non-literal @src/map/lineFillSpec.ts","non-literal @src/map/lineFillSpec.ts","non-literal @src/map/mapStyleScale.ts"],"line-width":[{"z10":1.5,"z14":1.5},{"z10":1.5,"z14":1.5},"non-literal @src/map/lineFillSpec.ts","non-literal @src/map/lineFillSpec.ts","non-literal @src/map/mapStyleScale.ts"],"text-allow-overlap":[0,1],"text-halo-color":["non-literal @src/map/mapStyleScale.ts"],"text-halo-width":["non-literal @src/map/mapStyleScale.ts"],"text-ignore-placement":[1],"text-size":["non-literal @src/map/mapStyleScale.ts","non-literal @src/map/mapStyleScale.ts"]},"geometry":["line","point","polygon"],"render":["circle","fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
