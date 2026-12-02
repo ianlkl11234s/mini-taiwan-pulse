@@ -2164,6 +2164,7 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("iotWraRiver"),
           fromManifest("iotWraStructure"),
           fromManifest("taipeiSewer"),
+          fromManifest("stormDrainage"), // G29 方向 C／TWL-5（2026-12-02）：雨水下水道管網，管寬依真實管徑（Day 14 1:1 地圖）
           fromManifest("taipeiEvacuate"),
           fromManifest("taipeiPumb"),
         ],

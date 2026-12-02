@@ -2491,6 +2491,11 @@ const STATIC_LAYER_PARAMS_SPEC = {
     opacitySlider("floodSensorOpacity", 1.0),
   ],
   floodSensorIsochrone: [opacitySlider("floodSensorIsochroneOpacity", 0.55)],
+  stormDrainage: [
+    // 只放大「拉遠時的最小寬度／人孔最小半徑」；拉近後的真實尺寸（1:1）不受影響
+    { kind: "slider", name: "stormDrainageMinScale", labelPrefix: "大小", digits: 1, default: 1.0, min: 0.5, max: 3, step: 0.1 },
+    opacitySlider("stormDrainageOpacity", 0.9),
+  ],
   taipeiSewer: [
     { kind: "slider", name: "taipeiSewerScale", labelPrefix: "大小", digits: 2, default: 1.0, min: 0.5, max: 3, step: 0.1 },
     opacitySlider("taipeiSewerOpacity", 0.85),

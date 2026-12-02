@@ -10059,6 +10059,38 @@ const STATIC_LAYER_MANIFEST = {
     topics: ["水資源", "下水道", "台北", "即時"],
   },
 
+  stormDrainage: {
+    key: "stormDrainage",
+    country: "TW", section: { theme: "水資源 Water", group: "點位" },
+    ...layerName({ zh: "雨水下水道（真實管徑）", alt: "Storm Drains (1:1)" }),
+    expandable: true,
+    color: "#22d3ee",
+    icon: Spline,
+    upstream: {
+      status: "verified",
+      datasets: [
+        { datasetId: "storm_drainage_pipes", confidence: "HIGH" },
+        { datasetId: "storm_drainage_manholes", confidence: "HIGH" },
+      ],
+      processing: "analytics water_resources/storm_drainage_pipes/01_build.py：2026-12-02 重打 data.gov.tw 145829／25914／52453（管線 31,434 段）＋128497／25924／52454（人孔 32,817 個）；桃園用 2024-06 第二個 resource。寬度 w_m（圓管直徑、箱涵寬）與 wd＝w_m÷cos(緯度) 供 1:1 畫線；PMTiles z6–16，人孔 z14 起、不含北市虛人孔。",
+      note: "只涵蓋臺北市、桃園市、嘉義市。桃園圓管直徑由『管徑寬度 0.1 占位＋管徑高度』推定；管徑缺 927 段畫虛線。人孔孔蓋大小只有嘉義市有來源值，其他以 0.6 m 假設。北市日期欄是建檔日、不是鋪設日。",
+    },
+    dataClass: "B",
+    source: {
+      kind: "pmtiles",
+      sourceId: "storm-drainage",
+      url: "./geo/storm_drainage_20261202.pmtiles",
+      sourceLayer: "storm_drainage",
+      minzoom: 6,
+      maxzoom: 16,
+    },
+    legend: "stormDrainage",
+    popup: "stormDrainage",
+    params: { count: 2, kinds: ["slider", "slider"] },
+    description: "臺北市、桃園市、嘉義市雨水下水道管線與人孔：拉到最近時，地圖上的管寬就是地底真實管徑（1:1）；拉遠保留最小寬度、依管徑分粗細。",
+    topics: ["水資源", "下水道", "雨水下水道", "排水", "管線", "人孔", "台北", "桃園", "嘉義"],
+  },
+
   taipeiEvacuate: {
     key: "taipeiEvacuate",
     country: "TW", section: { theme: "水資源 Water", group: "點位" },
