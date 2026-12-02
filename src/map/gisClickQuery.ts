@@ -182,5 +182,19 @@ export function gisHitProperties(
       .map(item => String(item.properties?.feature_id ?? item.id ?? "")));
     properties = { ...properties, _colocated_n: ids.size };
   }
+  // 就業服務據點、稅務機關：同址多據點共用座標（不做 jitter）；併入點擊處全部不重複的據點，popup 列出同址其他據點
+  if ((type === "employmentServiceSites" || type === "taxOffices") && g?.type === "Point") {
+    const origin = g.coordinates;
+    const idKey = type === "taxOffices" ? "office_id" : "site_id";
+    const sameSite = new Map<string, Record<string, unknown>>();
+    for (const item of features) {
+      if (item.geometry.type !== "Point"
+        || Math.abs(item.geometry.coordinates[0]! - origin[0]!) >= 1e-7
+        || Math.abs(item.geometry.coordinates[1]! - origin[1]!) >= 1e-7) continue;
+      const p = item.properties ?? {};
+      sameSite.set(String(p[idKey] ?? p.name ?? ""), p);
+    }
+    if (sameSite.size > 1) properties = { ...properties, _colocated: [...sameSite.values()] };
+  }
   return { properties, coords, cellId };
 }

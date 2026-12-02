@@ -16,7 +16,7 @@ import {
   ATM_INSTITUTION_OPTIONS, BRANCH_CATEGORY_OPTIONS, FINANCE_ACCESS_ORGS, SECURITIES_TYPE_OPTIONS, INSURANCE_TYPE_OPTIONS,
   DIALECT_LEGEND_OPTIONS, HAKKA_ACCENT_OPTIONS, TOUR_SERVICE_SITE_OPTIONS, VISITOR_STEPS, G35_ORGS,
   FREEWAY_SPECIAL_KIND_OPTIONS, FREEWAY_ROADSIDE_KIND_OPTIONS, FREEWAY_ROADKILL_GROUP_OPTIONS, FREEWAY_ECO_FACILITY_OPTIONS, FREEWAY_FAUNA_GROUP_OPTIONS, FREEWAY_ROADKILL_PERIOD_OPTIONS,
-  MAILBOX_SERVICE_OPTIONS, BROADCAST_KIND_OPTIONS, WRA_CCTV_KIND_OPTIONS, TRA_CROSSING_TYPE_OPTIONS, IOCEAN_GROUP_OPTIONS, FISHING_TYPE_OPTIONS, FIREWORKS_KIND_OPTIONS, ALISHAN_RAIL_KIND_OPTIONS, MOUNTAIN_MOBILE_GROUP_OPTIONS, ECO_HOTEL_LEVEL_OPTIONS, NAMR_BUOY_KIND_OPTIONS, AIRPORT_SURFACE_OPTIONS, NP_PARK_OPTIONS, ITAIWAN_VENUE_OPTIONS, HAKKA_SCHOOL_KIND_OPTIONS, SAND_GRAVEL_REG_OPTIONS, WELFARE_POINT_KIND_OPTIONS, EV_MOTO_KIND_OPTIONS, STREETLIGHT_LED_OPTIONS, STREETLIGHT_LED_UNKNOWN_COLOR, STREETLIGHT_GRID_STEPS, VIO_KIND_OPTIONS, VIO_ZONE_PALETTE, VEG_DATASET_OPTIONS, VEG_CLASS_OPTIONS, FOREST_TYPE_OPTIONS, TEDS_VIEW_OPTIONS, TEDS_POLLUTANT_OPTIONS, TEDS_DENSITY_STEPS,
+  MAILBOX_SERVICE_OPTIONS, BROADCAST_KIND_OPTIONS, WRA_CCTV_KIND_OPTIONS, TRA_CROSSING_TYPE_OPTIONS, IOCEAN_GROUP_OPTIONS, FISHING_TYPE_OPTIONS, FIREWORKS_KIND_OPTIONS, ALISHAN_RAIL_KIND_OPTIONS, MOUNTAIN_MOBILE_GROUP_OPTIONS, ECO_HOTEL_LEVEL_OPTIONS, NAMR_BUOY_KIND_OPTIONS, AIRPORT_SURFACE_OPTIONS, NP_PARK_OPTIONS, ITAIWAN_VENUE_OPTIONS, SMOKE_FREE_VENUE_OPTIONS, SMOKING_AREA_KIND_OPTIONS, EMPLOYMENT_SITE_KIND_OPTIONS, TAX_GROUP_OPTIONS, HAKKA_SCHOOL_KIND_OPTIONS, SAND_GRAVEL_REG_OPTIONS, WELFARE_POINT_KIND_OPTIONS, EV_MOTO_KIND_OPTIONS, STREETLIGHT_LED_OPTIONS, STREETLIGHT_LED_UNKNOWN_COLOR, STREETLIGHT_GRID_STEPS, VIO_KIND_OPTIONS, VIO_ZONE_PALETTE, VEG_DATASET_OPTIONS, VEG_CLASS_OPTIONS, FOREST_TYPE_OPTIONS, TEDS_VIEW_OPTIONS, TEDS_POLLUTANT_OPTIONS, TEDS_DENSITY_STEPS,
   POLLUTION_ZONE_GROUP_OPTIONS, POLLUTION_ZONE_RELEASED_COLOR, LANDSLIDE_EVENT_TYPE_OPTIONS,
   G53_ORGS,
   DEBRIS_RISK_OPTIONS,
@@ -173,6 +173,36 @@ function ItaiwanHotspotsLegend() {
   return <AtlasLegend layer="itaiwanHotspots" en="iTaiwan Public Wi-Fi Hotspots" subtitle={t("legend.atlas.itSubtitle")} source={src("ndc", ["5962"])} domain="atlasItaiwanVenue" rows={ITAIWAN_VENUE_OPTIONS} dense />;
 }
 
+/** 菸害空間、空杯回收、便民據點（2026-12-01）。副標照實寫涵蓋缺口（北市完整、縣市端不齊；其餘各層的縣市範圍）。 */
+function SmokeFreePlacesLegend() {
+  const { t } = useLocale();
+  return <AtlasLegend layer="smokeFreePlaces" en="Smoke-Free Places" subtitle={t("legend.atlas.sfSubtitle")} source={src("taipeiHealth", ["179014"], true)} domain="atlasSmokeVenue" rows={SMOKE_FREE_VENUE_OPTIONS} />;
+}
+
+function DesignatedSmokingAreasLegend() {
+  const { t } = useLocale();
+  return <AtlasLegend layer="designatedSmokingAreas" en="Designated Smoking Areas" subtitle={t("legend.atlas.dsSubtitle")} source={src("taipeiHealth", ["177504"])} domain="atlasSmokingAreaKind" rows={SMOKING_AREA_KIND_OPTIONS} />;
+}
+
+function CupRecyclePointsLegend() {
+  const { t } = useLocale();
+  return <AtlasLegend layer="cupRecyclePoints" en="Beverage Cup Recycling Points" subtitle={t("legend.atlas.cpSubtitle")} source={src("taipeiEpa", ["178764"])} rows={single("cupRecyclePoints", "legend.atlas.cpRow")} />;
+}
+
+function LaborInsuranceOfficesLegend() {
+  return <AtlasLegend layer="laborInsuranceOffices" en="Bureau of Labor Insurance Offices" source={src("bli", ["6061"])} rows={single("laborInsuranceOffices", "legend.atlas.liRow")} />;
+}
+
+function EmploymentServiceSitesLegend() {
+  const { t } = useLocale();
+  return <AtlasLegend layer="employmentServiceSites" en="Employment Service Sites" subtitle={t("legend.atlas.esSubtitle")} source={src("wda", ["24562"])} domain="atlasEmploymentSiteKind" rows={EMPLOYMENT_SITE_KIND_OPTIONS} />;
+}
+
+function TaxOfficesLegend() {
+  const { t } = useLocale();
+  return <AtlasLegend layer="taxOffices" en="Tax Offices" subtitle={t("legend.atlas.txSubtitle")} source={src("nta", ["38110"], true)} domain="atlasTaxGroup" rows={TAX_GROUP_OPTIONS} />;
+}
+
 /** 台灣圖層延伸 B7：未涵蓋縣市斜線列（缺值畫法同統計圖層，F-3）。 */
 const UNCOVERED_ROW: Row = { labelKey: "legend.atlas.b7Uncovered", color: ATLAS_OTHER_COLOR, hatch: true, swatch: "square" };
 
@@ -303,6 +333,12 @@ export const ATLAS_LEGENDS: Record<AtlasLayerKey, () => ReactNode> = {
   landOfficeJurisdiction: () => <LandOfficeJurisdictionLegend />,
   npSpeciesSites: () => <NpSpeciesSitesLegend />,
   itaiwanHotspots: () => <ItaiwanHotspotsLegend />,
+  smokeFreePlaces: () => <SmokeFreePlacesLegend />,
+  designatedSmokingAreas: () => <DesignatedSmokingAreasLegend />,
+  cupRecyclePoints: () => <CupRecyclePointsLegend />,
+  laborInsuranceOffices: () => <LaborInsuranceOfficesLegend />,
+  employmentServiceSites: () => <EmploymentServiceSitesLegend />,
+  taxOffices: () => <TaxOfficesLegend />,
   hakkaLivingSchools: () => <HakkaLivingSchoolsLegend />,
   sandGravelPlants: () => <SandGravelPlantsLegend />,
   countyWelfarePoints: () => <CountyWelfarePointsLegend />,
