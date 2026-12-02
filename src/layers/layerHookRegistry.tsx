@@ -73,7 +73,7 @@ import {
 import { EarthquakesGlobalHost, TyphoonTracksHost, TyphoonAgencyForecastsHost, WorldTrashDebrisHost, GlobalEventsHost, WindFieldHost, OceanCurrentsHost, DustForecastHost, DisasterAlertHost, PlaActivityHost, VesselWatchHost } from "./hosts/climateHosts";
 import { GlobalMaritimeHost, GfwDarkVesselsHost, GfwFishingEffortHost, GfwHourlyGridHost, GfwHourlyTracksHost } from "./hosts/globalMaritimeHosts";
 import {
-  SatellitesHost, RoadEventsHost, FireEventsHost, FireLatestHost,
+  SatellitesHost, RoadEventsHost, RoadExcavationHost, FireEventsHost, FireLatestHost,
   WasteCleaningSquadHost, FreewayHost, RoadCongestionHost,
   FuneralDensityHost, TemperatureGridHost,
 } from "./hosts/miscHosts";
@@ -331,6 +331,7 @@ export const LAYER_HOOK_REGISTRY: readonly LayerHookEntry[] = slottedList<LayerH
 
   // ── 路況 / 火災 / 清潔隊（L1230-1261）──
   { id: "useRoadEventsLayer", keys: ["roadEvents"], Host: RoadEventsHost },
+  { id: "useRoadExcavationLayer", keys: ["roadExcavation"], Host: RoadExcavationHost },
   { id: "useFireEventsLayer", keys: ["fireEvents"], Host: FireEventsHost },
   { id: "useFireLatestLayer", keys: ["fireLatest"], Host: FireLatestHost },
   { id: "useWasteCleaningSquadLayer", keys: ["wasteCleaningSquads"], Host: WasteCleaningSquadHost },

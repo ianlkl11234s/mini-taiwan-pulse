@@ -120,6 +120,7 @@ import {
 import { MAPCHALLENGE_DAY09_DEFAULT_METRIC, MAPCHALLENGE_DAY09_METRIC_ENCODE, MAPCHALLENGE_DAY09_METRIC_OPTIONS } from "./mapchallengeDay09Types";
 import { MAPCHALLENGE_DAY04_DEFAULT_FACILITY, MAPCHALLENGE_DAY04_FACILITIES, MAPCHALLENGE_DAY04_FACILITY_KEYS, MAPCHALLENGE_DAY04_HOTSPOT_CLASSES } from "./mapchallengeDay04Types";
 import { DISASTER_RESOURCE_HOLDER_OPTIONS, FIRING_AGENCY_OPTIONS, NUCLEAR_EPZ_KIND_OPTIONS, TRAFFIC_ACCIDENT_CAUSE_OPTIONS, TRAFFIC_ACCIDENT_CLASS_OPTIONS, TRAFFIC_ACCIDENT_TOTAL, TRAFFIC_ACCIDENT_2026_CLASS_OPTIONS, TRAFFIC_ACCIDENT_2026_TOTAL, TAICHUNG_A3_VEHICLE_OPTIONS, TAICHUNG_A3_TOTAL } from "./safetyG36Types";
+import { COUNTY_IDS, PIPE_GROUP_IDS, PIPE_GROUP_LABEL, STATUS_DEFAULT_IDS, STATUS_IDS, STATUS_LABEL } from "./roadExcavationTypes";
 import {
   ACCESSIBILITY_STATUS_OPTIONS, ACCESSIBLE_FACILITY_TYPE_OPTIONS,
   BICYCLE_SUPPORT_SERVICE_OPTIONS, DISASTER_SHELTER_TYPE_OPTIONS,
@@ -4129,6 +4130,24 @@ const STATIC_LAYER_PARAMS_SPEC = {
     {
       kind: "slider", name: "reOpacity", labelPrefix: "透明度", digits: 2,
       default: 1.0, min: 0, max: 1, step: 0.05, out: null,
+    },
+  ],
+  roadExcavation: [
+    opacitySlider("roadExcavationOpacity", 0.85),
+    scaleSlider("roadExcavationScale", 1),
+    {
+      // 選項是靜態資料：列全部 22 縣市（沒有「只列目前資料有的縣市」的機制）；全選不加篩選
+      kind: "multiSelect", name: "roadExcavationCounty", label: "縣市", default: MULTI_SELECT_ALL, category: "data",
+      options: COUNTY_IDS.map((value) => ({ label: value, value })), out: "roadExcavationCountyMask",
+    },
+    {
+      kind: "multiSelect", name: "roadExcavationPipe", label: "管線類別", default: MULTI_SELECT_ALL, category: "data",
+      options: PIPE_GROUP_IDS.map((value) => ({ label: PIPE_GROUP_LABEL[value], value })), out: "roadExcavationPipeMask",
+    },
+    {
+      // 預設只顯示今日施工中＋核准期間內（尚未開工預設不顯示）
+      kind: "multiSelect", name: "roadExcavationStatus", label: "施工狀態", default: serializeMultiSelectValues([...STATUS_DEFAULT_IDS]), category: "data",
+      options: STATUS_IDS.map((value) => ({ label: STATUS_LABEL[value], value })), out: "roadExcavationStatusMask",
     },
   ],
   plaActivity: [

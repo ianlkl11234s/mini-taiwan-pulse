@@ -1091,6 +1091,7 @@
     "dengueCluster",
     "navNotice",
     "roadEvent",
+    "roadExcavation",
     "aqiStation",
     "microSensor",
     "waterFacility",

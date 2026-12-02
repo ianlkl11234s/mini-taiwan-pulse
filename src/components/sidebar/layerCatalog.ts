@@ -1032,6 +1032,7 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("freewayCongestion"),
           fromManifest("roadCongestion"),
           fromManifest("roadEvents"),
+          fromManifest("roadExcavation"),
           fromManifest("pbsRoadEventsLive"),
         ],
       },

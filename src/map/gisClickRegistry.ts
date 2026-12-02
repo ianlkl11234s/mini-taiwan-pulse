@@ -460,6 +460,8 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   { layers: ["tw-dengue-cluster-fill", "tw-dengue-cluster-center"], type: "dengueCluster" },
   { layers: ["tw-nav-notices-point", "tw-nav-notices-line"], type: "navNotice" },
   { layers: ["roadEvents-fill", "roadEvents-line", "roadEvents-point"], type: "roadEvent" },
+  // 道路挖掘施工：點與代表點優先，其次線，最後面（first-hit-wins）
+  { layers: ["road-excavation-point", "road-excavation-rep", "road-excavation-line", "road-excavation-dash", "road-excavation-fill"], type: "roadExcavation" },
   { layers: ["aqi-stations-circle", "aqi-stations-glow"], type: "aqiStation" },
   { layers: ["aqi-micro-circle"], type: "microSensor" },
   { layers: ["water-facilities-core", "water-facilities-glow"], type: "waterFacility" },

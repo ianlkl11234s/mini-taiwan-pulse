@@ -278,6 +278,7 @@ export type ExpandableLayerKey =
   | "transitAlerts"
   | "safetyAlerts"
   | "roadEvents"
+  | "roadExcavation"
   | "roadCongestion"
   | "busLive"
   | "waterBasins"
@@ -865,7 +866,7 @@ export interface FeatureInfo {
     | "fire119Live" | "pbsRoadEventsLive"
     | "dengueCluster" | "navNotice" | "tideSwellAlert"
     | "aisstreamVessel" | "gfwVesselPresence" | "gfwHourlyGrid" | "gfwHourlyTrack" | "gfwFishingEffort" | "gfwDarkVessel"
-    | "roadEvent" | "roadCongestion" | "freewayCongestion"
+    | "roadEvent" | "roadExcavation" | "roadCongestion" | "freewayCongestion"
     | "provincialRoad" | "highway" | "cyclingRoute" | "railRoutes"
     | "fireEvent" | "fireStation" | "fireHydrant" | "fireIsochrone"
     | "livestockFarm" | "livestockSlaughter" | "livestockFeed" | "livestockMarket"
@@ -1660,6 +1661,7 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   transitAlerts: boolean;
   safetyAlerts: boolean;
   roadEvents: boolean;    // TDX 即時路況（live_freeway/highway/city + event_city 預告）
+  roadExcavation: boolean; // 道路挖掘施工（許可型：核准期間、管線種類、施工範圍面；get_road_excavation_day）
   roadCongestion: boolean; // 省道路況 v1（TDX live_highway；PMTiles 幾何 + feature-state 染色）
   cwaCloudImagery: boolean;
   cwaRadarImagery: boolean;
