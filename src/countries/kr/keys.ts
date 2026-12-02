@@ -37,6 +37,7 @@ export const KR_LAYER_KEYS = [
   "krFestivals",
   "krFireStations",
   "krFishingGrounds",
+  "krForestOsm",
   "krFuelStations",
   "krHeritage",
   "krHospitalsPharmacies",
@@ -75,6 +76,10 @@ export const KR_LAYER_KEYS = [
   "krSeniorCenters",
   "krSeoulSubwayCongestion",
   "krSeoulZoning",
+  "krSkiAreas",
+  "krSkiAreasSkimap",
+  "krSkiLifts",
+  "krSkiRuns",
   "krSlaughterhouses",
   "krSluiceGates",
   "krSpeedCameras",
@@ -142,3 +147,7 @@ export const KR_LAYER_KEYS = [
   "statsKrTrafficSeriousInjuriesSido",
 ] as const;
 export type KrLayerKey = (typeof KR_LAYER_KEYS)[number];
+
+/** 滑雪圖層 key（2026-12-01，規格在 data/skiLayerShared.ts、國家檔 krSkiLayers.tsx）。 */
+export const KR_SKI_KEYS = ["krSkiAreas", "krSkiLifts", "krSkiRuns"] as const;
+export type KrSkiKey = (typeof KR_SKI_KEYS)[number];

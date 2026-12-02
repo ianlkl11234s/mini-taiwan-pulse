@@ -9097,6 +9097,13 @@
    "s3_key": "deploy-assets/world/jp_expressways.pmtiles"
   },
   {
+   "path": "public/world/jp_forest_osm.pmtiles",
+   "bytes": 142625855,
+   "sha256": "c9744180804f0fc340678faad5aee29a0bd6185ad0834241851659adbcfa89b9",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/jp_forest_osm.pmtiles"
+  },
+  {
    "path": "public/world/jp_inland_flood_areas.pmtiles",
    "bytes": 15061714,
    "sha256": "21eb77d38c59125bf43ea78b8a40f78a828323bc9816c79d3cbcc20eeb0ef344",
@@ -9249,6 +9256,27 @@
    "sha256": "a23f1ffb008de5d47436ba7d42119362b643887abd69dd751a3f66c8b5603687",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/jp_schools_lt2.pmtiles"
+  },
+  {
+   "path": "public/world/jp_ski_areas_osm.pmtiles",
+   "bytes": 2542099,
+   "sha256": "79fdcca032b153670c8c8314637b12cfe2a1a809df099a25dd57a680c149a7ec",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/jp_ski_areas_osm.pmtiles"
+  },
+  {
+   "path": "public/world/jp_ski_lifts_osm.pmtiles",
+   "bytes": 1980061,
+   "sha256": "6676b57c573cecbfbc9cfb718f695eee1fa019b66d1aa93a19f491f72f2ba513",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/jp_ski_lifts_osm.pmtiles"
+  },
+  {
+   "path": "public/world/jp_ski_runs_osm.pmtiles",
+   "bytes": 2834490,
+   "sha256": "26d34a470f12abfe4b890fba8d7e9d1b74b0f972c5064916e0b7be7e72d47b5a",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/jp_ski_runs_osm.pmtiles"
   },
   {
    "path": "public/world/jp_stations.geojson",
@@ -9559,6 +9587,13 @@
    "s3_key": "deploy-assets/world/kr_fishing_grounds.pmtiles"
   },
   {
+   "path": "public/world/kr_forest_osm.pmtiles",
+   "bytes": 35528962,
+   "sha256": "78e0eaeb93bebdc453b785585f5d81a917955c6792b784eee42551928c6eb0e8",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/kr_forest_osm.pmtiles"
+  },
+  {
    "path": "public/world/kr_fuel_stations.pmtiles",
    "bytes": 4088593,
    "sha256": "873b2d6633b6c82a3cca8a71b86155b3edb585c88d163bb73af00dfcdd3ee471",
@@ -9844,6 +9879,27 @@
    "sha256": "f33301b6c1251cecfa97bfaae5096a67a694c0e14c43f6c852b41ca89b0242f1",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/kr_seoul_subway_congestion.pmtiles"
+  },
+  {
+   "path": "public/world/kr_ski_areas_osm.pmtiles",
+   "bytes": 106005,
+   "sha256": "b60a6414c1dcce6c0c4c84cb81ca0737127d2ce41f59407907a37815b8d78f3b",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/kr_ski_areas_osm.pmtiles"
+  },
+  {
+   "path": "public/world/kr_ski_lifts_osm.pmtiles",
+   "bytes": 172866,
+   "sha256": "9edbf9c055cbfcc2a043795cbc3b9b7ba401c6fe235c5fb9c7da553cfdefb26e",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/kr_ski_lifts_osm.pmtiles"
+  },
+  {
+   "path": "public/world/kr_ski_runs_osm.pmtiles",
+   "bytes": 157535,
+   "sha256": "bbb7edfa42cbd87dcaff53fe7fbae8dd22f5cb55ea5e2027b54b5e646ad5a006",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/kr_ski_runs_osm.pmtiles"
   },
   {
    "path": "public/world/kr_slaughterhouses.pmtiles",

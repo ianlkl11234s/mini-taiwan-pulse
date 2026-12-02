@@ -3,6 +3,8 @@
 // 並同步 src/data/ownerDataAssets.ts（測試逐一比對）。sha256 改變＝內容定址的新物件，舊版本仍留在 bucket 可回滾。
 export const OWNER_DATA_ASSETS = Object.freeze({
   // 畜禽飼養場 13,087 筆（public.get_livestock_farms() 的輸出，2026-11-08 匯出）
+  "jp-ski-areas-skimap": Object.freeze({ filename: "jp_ski_areas_skimap.geojson", size: 63133, sha256: "f554feea47639dd2351826a2a1b9bcc58cc8befd63a7a2423afb0323767ede68" }),
+  "kr-ski-areas-skimap": Object.freeze({ filename: "kr_ski_areas_skimap.geojson", size: 1162, sha256: "6959bc93cda49bd663f8f7dd8e30193ca33aef2aa477e193fecc4c3e8890ea4e" }),
   "livestock-farms": Object.freeze({ filename: "livestock_farms.geojson", size: 4170582, sha256: "74e140009fc62521a0cc86dc65be73c6158b25d47b8fb52f80a220e59878bf81" }),
   // 屠宰場 185 筆（public.get_livestock_slaughterhouses() 的輸出，2026-11-08 匯出）
   "livestock-slaughterhouses": Object.freeze({ filename: "slaughterhouses.geojson", size: 50103, sha256: "56a52c7cfcfcca29214e6eb88a20bcff71938259d3337359baf5608633aafafe" }),
