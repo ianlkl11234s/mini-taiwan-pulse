@@ -12456,10 +12456,10 @@ const STATIC_LAYER_MANIFEST = {
     color: FREEWAY_GANTRY_COLOR,
     icon: Gauge,
     upstream: {
-      status: "catalog_missing",
-      datasets: [],
+      status: "verified",
+      datasets: [{ datasetId: "freeway_gantry_replay", confidence: "HIGH" }],
       processing: "交通部高速公路局「交通資料庫」TDCS M05A（門架間各車種中位數車速＋車數）、M03A（門架各車種通過量），5 分鐘；taipei-gis-analytics pipelines/transportation/freeway_gantry_replay 每日一包（最近約 3–4 天為初步數字）。線形：OpenStreetMap（© OpenStreetMap contributors）沿國道與匝道拓樸；門架座標：高公局國道計費門架座標及里程牌價表（data.gov.tw 21165）",
-      note: "尚未入分析倉庫：站主 2026-12-02 選「每小時×門架對（車種放欄位）、只收定稿日」進倉，analytics 匯出與 pulse-data registry 由另一個工作處理（登記前維持 catalog_missing）。M05A＝data.gov.tw 37757、M03A＝37751。",
+      note: "分析倉庫：pulse-data registry freeway_gantry_replay（表 ds_transportation_freeway_gantry_replay，每小時×門架對、車種成欄、只收定稿日、每 30 天重發；2026-12-02 發包）。地圖用的 5 分鐘每日包在 R2 freeway-gantry/v1/。M05A＝data.gov.tw 37757、M03A＝37751。",
     },
     dataClass: "D",
     source: {
