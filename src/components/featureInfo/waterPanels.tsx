@@ -14,7 +14,7 @@ import { useLocale } from "../../state/localeStore";
 import { enumLabel } from "../../i18n/dataText";
 import { placeName, placeTown } from "../../i18n/placeText";
 import { useFeatureTheme } from "./featureTheme";
-import { STORM_DRAIN_COLORS } from "../../map/stormDrainageStyle";
+import { STORM_DATE_KIND, STORM_DRAIN_COLORS, STORM_SHAPE, STORM_SHAPE_SRC_2021 } from "../../map/stormDrainageStyle";
 import type { MessageKey } from "../../i18n/keys";
 import { RESERVOIR_ALERT_LEGEND, reservoirAlertCss, reservoirFlatAlert } from "../../map/r6FlatEncodings";
 
@@ -1105,14 +1105,14 @@ export function WaterCanalsPanel({ props }: { props: Record<string, unknown> }) 
  * 尺寸與埋深缺值顯示「未提供」（不當 0）；日期欄語意依市不同（北市建檔、桃園設置、嘉義市埋設）。
  */
 const STORM_SHAPE_KEY: Record<string, MessageKey> = {
-  圓管: "popup.water.stormShapeRound",
-  箱涵: "popup.water.stormShapeBox",
-  明溝: "popup.water.stormShapeDitch",
+  [STORM_SHAPE.round]: "popup.water.stormShapeRound",
+  [STORM_SHAPE.box]: "popup.water.stormShapeBox",
+  [STORM_SHAPE.ditch]: "popup.water.stormShapeDitch",
 };
 const STORM_DATE_KEY: Record<string, MessageKey> = {
-  建檔: "popup.water.stormDateBuilt",
-  設置: "popup.water.stormDateSet",
-  埋設: "popup.water.stormDateBuried",
+  [STORM_DATE_KIND.built]: "popup.water.stormDateBuilt",
+  [STORM_DATE_KIND.set]: "popup.water.stormDateSet",
+  [STORM_DATE_KIND.buried]: "popup.water.stormDateBuried",
 };
 
 function stormNum(v: unknown): number | null {
@@ -1174,14 +1174,14 @@ export function StormDrainagePanel({ props }: { props: Record<string, unknown> }
   const shapeLabel = shape && STORM_SHAPE_KEY[shape] ? i18n.t(STORM_SHAPE_KEY[shape]) : shape;
   const size = w === null
     ? na
-    : shape === "圓管"
+    : shape === STORM_SHAPE.round
       ? i18n.t("popup.water.stormRound", { d: fmt(w) })
       : h !== null ? i18n.t("popup.water.stormBox", { w: fmt(w), h: fmt(h) }) : i18n.t("popup.water.stormBoxW", { w: fmt(w) });
   const formText = stormStr(props.form) || shapeLabel;
   const form = !formText
     ? ""
     : props.shape_src === "inferred" ? i18n.t("popup.water.stormInferred", { shape: formText })
-      : props.shape_src === "2021版" ? i18n.t("popup.water.stormFrom2021", { shape: formText })
+      : props.shape_src === STORM_SHAPE_SRC_2021 ? i18n.t("popup.water.stormFrom2021", { shape: formText })
         : formText;
   const dmin = stormNum(props.dep_min);
   const dmax = stormNum(props.dep_max);

@@ -36,3 +36,9 @@ export function stormDrainTrueSize(prop: "wd" | "dd", minPx: number | unknown[],
   }
   return ["interpolate", ["exponential", 2], ["zoom"], ...stops];
 }
+
+/** 圖磚屬性的原文值（pipeline 輸出中文代碼；popup 依此對應翻譯 key）。 */
+export const STORM_SHAPE = { round: "圓管", box: "箱涵", ditch: "明溝" } as const;
+export const STORM_DATE_KIND = { built: "建檔", set: "設置", buried: "埋設" } as const;
+/** shape_src：形狀與尺寸來自 2021 版桃園資料（以管線編號補回） */
+export const STORM_SHAPE_SRC_2021 = "2021版";
