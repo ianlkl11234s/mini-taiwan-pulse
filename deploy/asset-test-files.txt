@@ -177,7 +177,7 @@ public/harm_reduction/needle_points.geojson
 public/harm_reduction/offender_aftercare_offices.geojson
 public/harm_reduction/prep_service_sites.geojson
 public/harm_reduction/smoke_free_places_areas_20261201.pmtiles
-public/harm_reduction/smoke_free_places_points_20261203.pmtiles
+public/harm_reduction/smoke_free_places_points_20261204.pmtiles
 public/harm_reduction/smoking_cessation_providers.geojson
 public/harm_reduction/therapeutic_communities.geojson
 public/hazards/debris_flow_catchments_115.pmtiles
