@@ -55,7 +55,8 @@ export function FreewayGantryReplayPanel({ props }: { props: Record<string, unkn
   if (typeof props.gantry === "string") {
     const g = day?.gantryIndex.get(props.gantry);
     const vol = day && g !== undefined ? readGantryVolume(day, g, v, s) : null;
-    const ic = [props.to_ic, props.from_ic].every((x) => typeof x === "string") ? `${String(props.to_ic)}→${String(props.from_ic)}` : "";
+    // from_ic＝上游交流道、to_ic＝行車方向的下一個（北上 0.5K：基隆→基隆端）
+    const ic = [props.from_ic, props.to_ic].every((x) => typeof x === "string") ? `${String(props.from_ic)}→${String(props.to_ic)}` : "";
     return <div>
       <Title color={FREEWAY_GANTRY_VOLUME_COLOR}>{`${road} ${dir} ${t("popup.freewayGantry.gantry")}`.trim()}</Title>
       {!day && <Row label={t("popup.freewayGantry.gantryVolume")} value={t("popup.freewayGantry.noDay")} />}
