@@ -239,6 +239,14 @@
 | CAC002-1 | 北極星:好用 | P3 | blocked | 加拿大 C002 海域（HOLD）。 | Blocked on owner decision：二選一——(甲) 使用者本人填 Marine Regions 下載表單；(乙) 改走 VLIZ GeoServer WFS（免填表，可取 EEZ）。等使用者決定用哪條。來源：analytics `canada_opendata/waves/PLAN.md` §4–5。 | 取得檔案並上線，或註明放棄原因。 |
 | FB-058 | 北極星:視覺 | P3 | ready | 〔global-climate〕GC-9a 海溫＋波浪上圖（使用者 9-29 決定要做；需先查 CMEMS 授權、NaN 遮罩、深度） | 原檔：[global-climate](../../docs/archive/2026-11-09/features/global-climate/backlog.md)。依據：#456 只是 docs；src 無 cmems_sst；先過授權（底線:授權） 〔併入 FB-057：等壓線噴流海溫波浪上圖，與 GC-9a 同屬 global-climate 擴充〕 | 原檔所寫的驗收條件；未寫則完成後附 PR／正式站證據。 |
 | FB-074 | 底線:資料正確 | P2 | ready | 〔jma-live-layers〕JMA-8 海冰色票改官方圖例（12 月） | 原檔：[jma-live-layers](../../docs/archive/2026-11-09/features/jma-live-layers/backlog.md)。依據：觸發 12 月 | 原檔所寫的驗收條件；未寫則完成後附 PR／正式站證據。 |
+| GLOBE-1 | 底線:資料正確 | P2 | ready | 地球總覽（mini #1341，已合 develop、未發版）補實測：(1) 開海流時點台灣應出簡介卡；(2) 開全球地震＋風場時點地震點應出地震資訊；(3) 私人畫面與 AI 移動鏡頭時總覽不出現；(4) 真機開著風場時點國碼標籤（測試用瀏覽器按放相隔超過 1 秒會被當成點空白）。 | 2026-12-01 實測時電腦過載跳過，目前只有純函式測試與程式邏輯。First action：下次發版前在 develop 本機站各點一次並截圖。 | 四項都有瀏覽器實測紀錄；有問題另開列。 |
+| GLOBE-2 | 北極星:開發系統 | P2 | ready | 新國家落地檢查清單加三項：地球總覽國界形狀（`scripts/countries/gen-globe-shapes.ts` 的 `NATURAL_EARTH_IDS` 加該國編號並重產）、pulse-data `countries.json` 的 `region`（12 個值）、`src/constants/countryHighlights.ts` 代表圖層（看不到的要帶鏡頭）。 | 不加的話下一個國家上線時地球上沒有它（瑞士、盧森堡這次都是事後補）。First action：寫進 analytics skill `country-landing.md` 與 `new-country-wiring`（CW-1）範圍。 | 檢查清單有這三項；下一個新國家上線時地球總覽有上色與代表圖層。 |
+| GLOBE-3 | 北極星:好用 | P3 | ready | 地球總覽簡介卡的代表圖層在英文／日文介面顯示中文名（例如日本的火山警戒、解析積雪深）：現有翻譯回退行為，缺譯名。 | First action：列出 `countryHighlights.ts` 所有圖層在 en／ja 缺的名稱並補上。 | en、ja 介面的簡介卡代表圖層都是該語系名稱。 |
+| GLOBE-4 | 北極星:AI | P3 | ready | AI（MCP）把鏡頭飛到縮放 <3 後，地球總覽要等使用者下一次手動移動地圖才出現。 | First action：查 `useGlobeOverview` 的觸發事件為何漏掉程式移動鏡頭的結束事件；注意規格原本要求「AI 移動鏡頭途中不出現」，只修停下來之後。 | AI 飛遠停穩後總覽自動出現；途中仍不出現。 |
+| GLOBE-5 | 北極星:好用 | P3 | ready | 地球總覽手機兩個小問題：(1) 點 chip 轉國家時，國家落在簡介卡後面一部分；(2) 展開底部面板時簡介卡關閉，收回面板後不會回來。 | First action：(1) 轉國家時把鏡頭中心往上偏移卡片高度的一半；(2) 記住被面板關掉的國家，收回時還原。 | 手機兩項都修正並有截圖。 |
+| GLOBE-6 | 待討論 | P3 | blocked | 地球總覽的海外領地跟著母國上色（阿拉斯加、夏威夷、法屬圭亞那、荷屬加勒比），實際上那些地方不一定有資料。 | Blocker：owner decision：維持現狀，或把領地從母國切開（切開後算不算有資料要另定）。 | 站主有決定並照做。 |
+| CMP-1 | 北極星:好用 | P3 | ready | 跨國圖層對照表接進網站（11-23 清單 C1，站主當時說要做，一直沒進待辦）：依 analytics 各國 `layer-mapping/concepts.csv` 的概念編號，讓使用者看到「台灣的 X 在日本對應哪一層」。 | First action：出設計稿（放在哪、怎麼從地球總覽簡介卡或比較模式進入）給站主看。換國家時圖層跟著換、外國圖層搜尋等 CMP-1 做完再開列。 | 設計稿經站主同意並上線。 |
+| CMP-2 | 北極星:好用 | P3 | ready | 國家涵蓋矩陣（國家 × 主題，11-23 清單 C2）：一眼看哪國有哪類資料。2026-12-01 設計稿已算過一版資料（https://claude.ai/artifact/DDagV7WaCpTosAH7ed7UqY）。 | First action：決定放在地球總覽（例如說明列的入口）或獨立頁面，出設計稿給站主看。 | 設計稿經站主同意並上線。 |
 
 ## I. Agent／MCP 分析
 
