@@ -4,16 +4,16 @@
 > 依據 [ADR-0014](../../../../.gis-agent-system/decisions/0014-pulse-analysis-warehouse.md)：L1 可操作、L2 可分析、L3 位置精度（屬性，不是關卡）。
 > L2 欄來自倉庫 catalog（`catalog.json 2026-11-21，倉庫 20261119T011401Z`；TH／ID／US／PR／GU／NO／EE／NL／CH／LU 與高公局六層取自倉庫 `20261201T080321Z`）；入倉狀態欄來自 pulse-data 登記簿（ADR-0023 成員清單 SSOT），兩者口徑不同時以入倉狀態為準。
 
-- 圖層總數：**2466**；L1 可操作：**2466/2466**
-- L2 倉庫可分析（spatial＋statistics＋attribute）：**1909/2466**（77.4%）
+- 圖層總數：**2467**；L1 可操作：**2467/2467**
+- L2 倉庫可分析（spatial＋statistics＋attribute）：**1909/2467**（77.4%）
 - 共用混合幾何表但缺逐層 rowFilter（不計入上列）：30
-- 只有舊瀏覽器 reader：6；尚不可分析：513
+- 只有舊瀏覽器 reader：6；尚不可分析：514
 
 ## 各國入倉狀態（AG-14；以 pulse-data 登記簿為準）
 
 | 國別 | 圖層數 | warehouse | statistics | no_upstream | display_only | missing | 入倉率 |
 |---|---|---|---|---|---|---|---|
-| TW | 1422 | 513 | 720 | 6 | 10 | 173 | 87.8% |
+| TW | 1423 | 513 | 720 | 6 | 10 | 174 | 87.8% |
 | JP | 111 | 27 | 0 | 5 | 3 | 76 | 24.3% |
 | FR | 1 | 0 | 0 | 0 | 0 | 1 | 0.0% |
 | GB | 91 | 6 | 22 | 0 | 1 | 62 | 30.8% |
