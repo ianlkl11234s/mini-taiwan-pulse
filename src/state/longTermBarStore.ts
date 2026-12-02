@@ -7,11 +7,14 @@
  * - 播放：逐期跳、不漸變；1× 每期 1 秒；播到最後一期停住，在最後一期按播放從頭開始。
  * - 「最後打開」：模組層訂閱 layerVisibilityStore（一直掛著，不受即時／歷史模式切換影響），
  *   決定時間條與即時時間軸誰在前。
+ * - 可展開成當天（STANDARD.md §5，只有宣告 `intraday` 的每日數值圖層會用到）：
+ *   `expanded` 記哪幾層展開中；當天的時刻（格子索引）放在另一組訂閱（slot），
+ *   播放時每格只通知時刻的訂閱者，時間條外框與 App 不跟著每格重繪。
  */
 import { useSyncExternalStore } from "react";
 import { layerVisibilityStore } from "./layerVisibilityStore";
 import { LIVE_TIMELINE_KEYS, LONG_TERM_BAR_KEYS, longTermSpecOf } from "../data/longTermLayers";
-import { LONG_TERM_DEFAULT_SPEED, LONG_TERM_MS_PER_PERIOD_AT_1X, longTermPeriods, type LongTermPeriod, type LongTermPlaySpeed } from "../lib/longTermTime";
+import { LONG_TERM_DEFAULT_SPEED, LONG_TERM_MS_PER_PERIOD_AT_1X, intradayMsPerSlot, longTermPeriods, type LongTermPeriod, type LongTermPlaySpeed } from "../lib/longTermTime";
 
 export type LongTermRange = readonly [number, number];
 
@@ -24,9 +27,11 @@ export interface LongTermBarState {
   openedAt: Readonly<Record<string, number>>;
   /** 使用者點 chip 指定的時間軸；null＝依最後打開的圖層 */
   pinned: "longTerm" | "live" | null;
+  /** 可展開成當天：展開中的圖層（沒寫＝每日長條） */
+  expanded: Readonly<Record<string, boolean>>;
 }
 
-let state: LongTermBarState = { selection: {}, playing: false, speed: LONG_TERM_DEFAULT_SPEED, openedAt: {}, pinned: null };
+let state: LongTermBarState = { selection: {}, playing: false, speed: LONG_TERM_DEFAULT_SPEED, openedAt: {}, pinned: null, expanded: {} };
 const listeners = new Set<() => void>();
 function emit(next: LongTermBarState) {
   state = next;
@@ -52,8 +57,37 @@ export function selectionOf(s: LongTermBarState, key: string): LongTermRange {
   return [last, last];
 }
 
+// ── 當天時刻（可展開成當天；與主狀態分開訂閱） ──
+/** 各層當天的格子索引；沒寫／null＝「這天最後一個有資料的格子」（由圖層自己解讀） */
+const slots = new Map<string, number | null>();
+const slotListeners = new Set<() => void>();
+function emitSlot(key: string, slot: number | null) {
+  if (slots.get(key) === slot) return;
+  slots.set(key, slot);
+  slotListeners.forEach((fn) => fn());
+}
+export function getLongTermSlot(key: string): number | null {
+  return slots.get(key) ?? null;
+}
+export function subscribeLongTermSlot(fn: () => void): () => void {
+  slotListeners.add(fn);
+  return () => { slotListeners.delete(fn); };
+}
+/** 只訂閱某層的當天時刻 */
+export function useLongTermSlot(key: string): number | null {
+  const get = () => getLongTermSlot(key);
+  return useSyncExternalStore(subscribeLongTermSlot, get, get);
+}
+
+/** 這層是否有明確選過期別（可展開成當天的圖層，沒選過時由圖層決定「最新一天」） */
+export function hasLongTermSelection(s: LongTermBarState, key: string): boolean {
+  return !!s.selection[key];
+}
+
 // ── 播放 ──
 let playingKey: string | null = null;
+/** 展開成當天播放時的參數；null＝逐期播放 */
+let intradayPlay: { slotMinutes: number; lastSlot: number } | null = null;
 let timer: ReturnType<typeof setInterval> | null = null;
 function stopTimer() {
   if (timer) clearInterval(timer);
@@ -63,6 +97,18 @@ function startTimer() {
   stopTimer();
   const key = playingKey;
   if (!key) return;
+  if (intradayPlay) {
+    const { slotMinutes, lastSlot } = intradayPlay;
+    timer = setInterval(() => {
+      const next = Math.min((getLongTermSlot(key) ?? 0) + 1, lastSlot);
+      emitSlot(key, next);
+      if (next >= lastSlot) {
+        stopTimer(); playingKey = null; intradayPlay = null;
+        emit({ ...state, playing: false });
+      }
+    }, intradayMsPerSlot(slotMinutes, state.speed));
+    return;
+  }
   timer = setInterval(() => {
     const n = periodsOf(key).length;
     const [cur] = selectionOf(state, key);
@@ -71,6 +117,9 @@ function startTimer() {
     emit({ ...state, selection: { ...state.selection, [key]: [next, next] }, playing: done ? false : state.playing });
     if (done) { stopTimer(); playingKey = null; }
   }, LONG_TERM_MS_PER_PERIOD_AT_1X / state.speed);
+}
+function stopPlaying() {
+  stopTimer(); playingKey = null; intradayPlay = null;
 }
 
 export const longTermBarStore = {
@@ -86,7 +135,7 @@ export const longTermBarStore = {
     const b = Math.max(0, Math.min(n - 1, Math.max(range[0], range[1])));
     const cur = selectionOf(state, key);
     if (!state.playing && cur[0] === a && cur[1] === b) return;
-    stopTimer(); playingKey = null;
+    stopPlaying();
     emit({ ...state, playing: false, selection: { ...state.selection, [key]: [a, b] } });
   },
   selectLatest(key: string) {
@@ -99,12 +148,48 @@ export const longTermBarStore = {
     if (n < 2) return;
     const [a] = selectionOf(state, key);
     const startAt = a >= n - 1 ? 0 : a;
+    stopPlaying();
     playingKey = key;
     emit({ ...state, playing: true, selection: { ...state.selection, [key]: [startAt, startAt] } });
     startTimer();
   },
+  /** 可展開成當天：展開某一天（停止播放）；slot null＝那天最後一個有資料的格子 */
+  expandDay(key: string, period: number, slot: number | null = null) {
+    const n = periodsOf(key).length;
+    const i = Math.max(0, Math.min(n - 1, period));
+    stopPlaying();
+    emitSlot(key, slot);
+    emit({ ...state, playing: false, selection: { ...state.selection, [key]: [i, i] }, expanded: { ...state.expanded, [key]: true } });
+  },
+  /** 回每日長條（保留選的那天與時刻，地圖不跳） */
+  collapseDay(key: string) {
+    stopPlaying();
+    if (!state.expanded[key] && !state.playing) return;
+    const expanded = { ...state.expanded };
+    delete expanded[key];
+    emit({ ...state, playing: false, expanded });
+  },
+  /** 拖動或鍵盤選當天時刻（停止播放） */
+  setSlot(key: string, slot: number) {
+    if (state.playing) { stopPlaying(); emit({ ...state, playing: false }); }
+    emitSlot(key, slot);
+  },
+  /**
+   * 展開成當天時播放：從目前時刻逐格跳，播到 lastSlot（當天最後一個有資料的格子）停住，不跳到隔天；
+   * 已在最後一格則從 0 開始。1× 每秒 30 分鐘（intradayMsPerSlot）。
+   */
+  playIntraday(key: string, slotMinutes: number, lastSlot: number) {
+    if (lastSlot < 1) return;
+    const cur = getLongTermSlot(key);
+    stopPlaying();
+    emitSlot(key, cur == null || cur >= lastSlot ? 0 : cur);
+    playingKey = key;
+    intradayPlay = { slotMinutes, lastSlot };
+    emit({ ...state, playing: true });
+    startTimer();
+  },
   pause() {
-    stopTimer(); playingKey = null;
+    stopPlaying();
     if (state.playing) emit({ ...state, playing: false });
   },
   setSpeed(speed: LongTermPlaySpeed) {
@@ -113,13 +198,14 @@ export const longTermBarStore = {
     if (state.playing) startTimer();
   },
   pin(which: "longTerm" | "live") {
-    if (which === "live") { stopTimer(); playingKey = null; }
+    if (which === "live") stopPlaying();
     emit({ ...state, pinned: which, playing: which === "live" ? false : state.playing });
   },
   /** 測試用 */
   reset() {
-    stopTimer(); playingKey = null; seq = 0; prevOn = null; trackingPaused = false;
-    emit({ selection: {}, playing: false, speed: LONG_TERM_DEFAULT_SPEED, openedAt: {}, pinned: null });
+    stopPlaying(); seq = 0; prevOn = null; trackingPaused = false;
+    slots.clear();
+    emit({ selection: {}, playing: false, speed: LONG_TERM_DEFAULT_SPEED, openedAt: {}, pinned: null, expanded: {} });
   },
 };
 
