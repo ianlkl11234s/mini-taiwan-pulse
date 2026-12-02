@@ -81,7 +81,8 @@ const FIRE_HYDRANTS_OPACITY_DEFAULT = densePointOpacity(211_530);
  * （較高者保留，不讓點比原本更早出現）。熱區畫在這個縮放以下。
  */
 const DENSE_FROM = {
-  trafficAccidents2025: densePointsFromZoom(321_534, 5),
+  trafficAccidents2025: densePointsFromZoom(403_046, 5),
+  trafficAccidents2026: densePointsFromZoom(320_091, 5),
   jpTrafficAccidents2025: densePointsFromZoom(287_020, 5),
   pollutionPenaltyGeneral: densePointsFromZoom(248_556, 5),
   npSpeciesSites: densePointsFromZoom(144_228), // 台灣圖層延伸 B3（2026-11-20）
@@ -718,7 +719,8 @@ const PUBLIC_LIFE_OVERLAYS: OverlayConfig[] = [
 /** 減害服務：官方名冊 GeoJSON＋酒駕事故 PMTiles（git 管理），共用公共生活點層 helper；attribution 必須明傳（helper 預設是 OSM）。 */
 /** G36（2026-10-31）消防、民防、情勢與交通事故：點層共用公共生活點層 helper（attribution 明傳），射擊公告區為面。 */
 const G36_SAFETY_OVERLAYS: OverlayConfig[] = [
-  publicLifePointOverlay("trafficAccidents2025", "./geo/traffic_accidents_2025.pmtiles", "traffic-accidents-2025", g36ColorExpression("cat", TRAFFIC_ACCIDENT_CLASS_OPTIONS), { sourceLayer: "traffic_accidents_2025", minzoom: 5, maxzoom: 12 }, "內政部警政署 A1／A2 類道路交通事故資料（2025-01-01～11-17）· 政府資料開放授權條款第1版", [2, 5], { filter: (p) => trafficAccidentFilter(p?.trafficAccidents2025ClassMask, p?.trafficAccidents2025CauseMask), dense: { pointsFromZoom: DENSE_FROM.trafficAccidents2025, intensity: 0.3 }, sortKey: ["match", ["get", "cat"], "A1", 1, 0] }),
+  publicLifePointOverlay("trafficAccidents2025", "./geo/traffic_accidents_2025_v2.pmtiles", "traffic-accidents-2025", g36ColorExpression("cat", TRAFFIC_ACCIDENT_CLASS_OPTIONS), { sourceLayer: "traffic_accidents_2025", minzoom: 5, maxzoom: 12 }, "內政部警政署 114 年傷亡道路交通事故資料（2025-01-01～12-31）· 政府資料開放授權條款第1版", [2, 5], { filter: (p) => trafficAccidentFilter(p?.trafficAccidents2025ClassMask, p?.trafficAccidents2025CauseMask), dense: { pointsFromZoom: DENSE_FROM.trafficAccidents2025, intensity: 0.3 }, sortKey: ["match", ["get", "cat"], "A1", 1, 0] }),
+  publicLifePointOverlay("trafficAccidents2026", "./geo/traffic_accidents_2026_v1.pmtiles", "traffic-accidents-2026", g36ColorExpression("cat", TRAFFIC_ACCIDENT_CLASS_OPTIONS), { sourceLayer: "traffic_accidents_2026", minzoom: 5, maxzoom: 12 }, "內政部警政署即時交通事故資料 A1／A2（2026-01-01～11-02；A1 到 11-23）· 政府資料開放授權條款第1版", [2, 5], { filter: (p) => trafficAccidentFilter(p?.trafficAccidents2026ClassMask, p?.trafficAccidents2026CauseMask), dense: { pointsFromZoom: DENSE_FROM.trafficAccidents2026, intensity: 0.3 }, sortKey: ["match", ["get", "cat"], "A1", 1, 0] }),
   publicLifePointOverlay("jpTrafficAccidents2025", "./world/jp_traffic_accidents_2025.pmtiles", "jp-traffic-accidents-2025", g36ColorExpression("sev", JP_TRAFFIC_ACCIDENT_SEVERITY_OPTIONS), { sourceLayer: "jp_traffic_accidents_2025", minzoom: 5, maxzoom: 12 }, "出典：警察庁ウェブサイト（交通事故統計情報のオープンデータ 2025）を加工して作成 · 公共データ利用規約第1.0版", [2, 5], { filter: (p) => jpTrafficAccidentFilter(p?.jpTrafficAccidents2025SeverityMask, p?.jpTrafficAccidents2025TypeMask), dense: { pointsFromZoom: DENSE_FROM.jpTrafficAccidents2025, intensity: 1 }, sortKey: ["match", ["get", "sev"], "fatal", 1, 0] }),
   publicLifePointOverlay("disasterResourceSites", "./geo/disaster_resource_sites.geojson", "disaster-resource-sites", g36ColorExpression("holder", DISASTER_RESOURCE_HOLDER_OPTIONS), undefined, "內政部消防署 救災資源資料庫（data.gov.tw 77862）· 政府資料開放授權條款第1版", undefined, { labelMinzoom: 15, filter: (p) => disasterResourceHolderFilter(p?.disasterResourceSitesHolderMask) }),
   publicLifePointOverlay("tsunamiSirens", "./hazards/tsunami_sirens.geojson", "tsunami-sirens", TSUNAMI_SIREN_COLOR, undefined, "內政部警政署 全國海嘯警報臺（data.gov.tw 34102）· 政府資料開放授權條款第1版", [3.5, 7], { labelMinzoom: 12 }),

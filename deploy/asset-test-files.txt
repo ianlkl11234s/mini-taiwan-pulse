@@ -144,6 +144,8 @@ public/geo/station_points.geojson
 public/geo/station_polygons.geojson
 public/geo/submarine_cables.geojson
 public/geo/taxi_stand.geojson
+public/geo/traffic_accidents_2025_v2.pmtiles
+public/geo/traffic_accidents_2026_v1.pmtiles
 public/geo/triangulation_points_moi.geojson
 public/geo/vehicle_inspection_jurisdictions_1150421.pmtiles
 public/geo/vehicle_inspection_offices_1150421.pmtiles

@@ -1,5 +1,5 @@
 {
-  "count": 22,
+  "count": 23,
   "gisLayers": {
     "a1AccidentRealtime": {
       "layers": [
@@ -135,6 +135,13 @@
         "traffic-accidents-2025-glow"
       ],
       "type": "trafficAccidents2025"
+    },
+    "trafficAccidents2026": {
+      "layers": [
+        "traffic-accidents-2026-circle",
+        "traffic-accidents-2026-glow"
+      ],
+      "type": "trafficAccidents2026"
     },
     "womenChildWarning": {
       "layers": [
@@ -5138,7 +5145,322 @@
         "circle"
       ],
       "sourceId": "traffic-accidents-2025",
-      "sourceUrl": "./geo/traffic_accidents_2025.pmtiles"
+      "sourceUrl": "./geo/traffic_accidents_2025_v2.pmtiles"
+    },
+    "trafficAccidents2026": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "trafficAccidents2026",
+      "layers": [
+        {
+          "filter": [
+            "all",
+            [
+              "has",
+              "cat"
+            ],
+            [
+              "has",
+              "cause"
+            ]
+          ],
+          "layout": null,
+          "maxzoom": 12.01,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "heatmap-color": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "heatmap-density"
+                ],
+                0,
+                "rgba(142,42,129,0.00)",
+                0.05,
+                "rgba(142,42,129,0.11)",
+                0.15,
+                "rgba(186,56,120,0.33)",
+                0.3,
+                "rgba(226,77,102,0.66)",
+                0.45,
+                "rgba(248,116,92,0.99)",
+                0.6,
+                "rgba(254,160,109,1.00)",
+                0.8,
+                "rgba(254,201,141,1.00)",
+                1,
+                "rgba(252,240,178,1.00)"
+              ],
+              "heatmap-intensity": [
+                "interpolate",
+                [
+                  "exponential",
+                  2
+                ],
+                [
+                  "zoom"
+                ],
+                4,
+                0.001171875,
+                12,
+                0.3
+              ],
+              "heatmap-opacity": 0.8,
+              "heatmap-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                4,
+                6,
+                10,
+                12,
+                14,
+                20
+              ],
+              "heatmap-weight": 1
+            },
+            "light": {
+              "heatmap-color": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "heatmap-density"
+                ],
+                0,
+                "rgba(249,121,93,0.00)",
+                0.05,
+                "rgba(249,121,93,0.11)",
+                0.15,
+                "rgba(233,85,97,0.33)",
+                0.3,
+                "rgba(202,62,114,0.66)",
+                0.45,
+                "rgba(164,49,126,0.99)",
+                0.6,
+                "rgba(126,36,130,1.00)",
+                0.8,
+                "rgba(90,22,126,1.00)",
+                1,
+                "rgba(55,16,108,1.00)"
+              ],
+              "heatmap-intensity": [
+                "interpolate",
+                [
+                  "exponential",
+                  2
+                ],
+                [
+                  "zoom"
+                ],
+                4,
+                0.001171875,
+                12,
+                0.3
+              ],
+              "heatmap-opacity": 0.8,
+              "heatmap-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                4,
+                6,
+                10,
+                12,
+                14,
+                20
+              ],
+              "heatmap-weight": 1
+            }
+          },
+          "suffix": "heatmap",
+          "type": "heatmap"
+        },
+        {
+          "filter": [
+            "all",
+            [
+              "has",
+              "cat"
+            ],
+            [
+              "has",
+              "cause"
+            ]
+          ],
+          "layout": {
+            "circle-sort-key": [
+              "match",
+              [
+                "get",
+                "cat"
+              ],
+              "A1",
+              1,
+              0
+            ]
+          },
+          "minzoom": 12,
+          "paint": {
+            "dark": {
+              "circle-blur": 0.8,
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "cat"
+                ],
+                "A1",
+                "#dc2626",
+                "A2",
+                "#f97316",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1,
+                5,
+                3.6,
+                12,
+                9
+              ]
+            },
+            "light": {
+              "circle-blur": 0.8,
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "cat"
+                ],
+                "A1",
+                "#dc2626",
+                "A2",
+                "#f97316",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1,
+                5,
+                3.6,
+                12,
+                9
+              ]
+            }
+          },
+          "suffix": "glow",
+          "type": "circle"
+        },
+        {
+          "filter": [
+            "all",
+            [
+              "has",
+              "cat"
+            ],
+            [
+              "has",
+              "cause"
+            ]
+          ],
+          "layout": {
+            "circle-sort-key": [
+              "match",
+              [
+                "get",
+                "cat"
+              ],
+              "A1",
+              1,
+              0
+            ]
+          },
+          "minzoom": 12,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "cat"
+                ],
+                "A1",
+                "#ff8578",
+                "A2",
+                "#ffa87b",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.6,
+              "circle-radius": 3,
+              "circle-stroke-color": "#e5e7eb",
+              "circle-stroke-opacity": 0.45,
+              "circle-stroke-width": 1
+            },
+            "light": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "cat"
+                ],
+                "A1",
+                "#dc2626",
+                "A2",
+                "#f97316",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.6,
+              "circle-radius": 3,
+              "circle-stroke-color": "#ffffff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": 1
+            }
+          },
+          "suffix": "circle",
+          "type": "circle"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 12,
+        "minzoom": 5,
+        "sourceLayer": "traffic_accidents_2026"
+      },
+      "rebuildOnParamChange": [
+        "heatmap",
+        "glow",
+        "circle"
+      ],
+      "sourceId": "traffic-accidents-2026",
+      "sourceUrl": "./geo/traffic_accidents_2026_v1.pmtiles"
     },
     "womenChildWarning": {
       "dynamicData": null,
@@ -6064,6 +6386,102 @@
       }
     ],
     "trafficAccidents2025": [
+      {
+        "label": "事故類別",
+        "options": [
+          {
+            "label": "A1 類（24 小時內死亡）",
+            "value": "A1"
+          },
+          {
+            "label": "A2 類（受傷或 24 小時後死亡）",
+            "value": "A2"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "A1",
+          "A2"
+        ]
+      },
+      {
+        "label": "主要肇因",
+        "options": [
+          {
+            "label": "駕駛者",
+            "value": "駕駛者"
+          },
+          {
+            "label": "其他",
+            "value": "其他"
+          },
+          {
+            "label": "無（車輛駕駛者因素）",
+            "value": "無(車輛駕駛者因素)"
+          },
+          {
+            "label": "非駕駛者",
+            "value": "非駕駛者"
+          },
+          {
+            "label": "機件",
+            "value": "機件"
+          },
+          {
+            "label": "燈光",
+            "value": "燈光"
+          },
+          {
+            "label": "裝載",
+            "value": "裝載"
+          },
+          {
+            "label": "無（非車輛駕駛人因素）",
+            "value": "無(非車輛駕駛人因素)"
+          },
+          {
+            "label": "無（物或動物）",
+            "value": "無(物或動物)"
+          },
+          {
+            "label": "交通管制（設施）",
+            "value": "交通管制(設施)"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "駕駛者",
+          "其他",
+          "無(車輛駕駛者因素)",
+          "非駕駛者",
+          "機件",
+          "燈光",
+          "裝載",
+          "無(非車輛駕駛人因素)",
+          "無(物或動物)",
+          "交通管制(設施)"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "trafficAccidents2026": [
       {
         "label": "事故類別",
         "options": [
