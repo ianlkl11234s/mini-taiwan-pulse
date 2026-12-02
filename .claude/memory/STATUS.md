@@ -1,14 +1,20 @@
 # Status
 
-**最後更新**：2026-12-01 v2.52.0 發版（荷蘭／瑞士／盧森堡圖層、國家選單搜尋與依洲分組、國際新聞「同一故事」圈；分析倉庫 20261201T080321Z，AI 可查 329 層）。最近一次發版：2026-12-01 v2.52.0（前一版 v2.51.0 同日）。
+**最後更新**：2026-12-02 v2.53.0 發版（地球總覽、2026 交通事故、日韓滑雪與台灣新圖層）。最近一次發版：2026-12-02 v2.53.0（前一版 v2.52.0 於 12-01）。
 
 > 本檔只留**最近一次發版**的 checkpoint；發下一版時整段換掉，舊段移到 `docs/archive/<日期>/STATUS-history.md`。最近的歷史：[`docs/archive/2026-11-30/STATUS-history.md`](../../docs/archive/2026-11-30/STATUS-history.md)（11-17～11-29，v2.38.0～v2.49.0）、[`docs/archive/2026-11-08/STATUS-history.md`](../../docs/archive/2026-11-08/STATUS-history.md)（10-28～11-16，含 v2.37.1）、[`docs/archive/2026-10-27/STATUS-history.md`](../../docs/archive/2026-10-27/STATUS-history.md)。
 > 現況入口是 [`docs/PROJECTS.md`](../../docs/PROJECTS.md)；單一任務看 [`BACKLOG.md`](./BACKLOG.md) 對應主題群。
 
-## 2026-12-01：v2.52.0（發布 PR 待合併）
+## 2026-12-02：v2.53.0（已發布）
+
+- 範圍：develop 領先 master 的全部（#1341 地球總覽；#1302 2026 A1／A2 事故與 2025 重做、#1348 臺中 A3；#1347 日韓滑雪與森林；#1339 菸害空間等六層；#1334 Wi-Fi 熱點與老人收容；#1336 鄉鎮統計 6 層；#1337／#1343 領土格狀態大類；#1352 小修；#1349／#1350／#1351 記帳、孤兒資產移出 lock、快照匯出改讀表）；站主 2026-12-02「連最近上 dev 的一起」發布。
+- 發版前 site-sync dry-run：待上傳 0、S3 缺檔 0；三個事故 PMTiles 在 R2 皆 200。
+- 發版後：站主重建 coral-private（GUI-3 站主版門牌、日韓 Skimap 站主限定雪場）；gis-platform #283（mig 583，Skimap 兩列 gated_layers）未套；ASSET-2 刪 42 個孤兒檔（另取同意）；VIS-PACK-1 目視。
+
+## 2026-12-01：v2.52.0（已發布）
 
 - 範圍：develop 領先 master 的全部（#1318 荷蘭 38 層、#1327 瑞士 39 層、#1330 盧森堡 46 層、#1329 國家選單搜尋與依洲分組、#1321 同一故事圈、#1320 北市都計／崩塌小修、#1331 layer-status 329 層可分析）；站主 2026-12-01 同意整包發布。
-- 分析倉庫 12-01 已組裝 20261201T080321Z。合併、tag、Release 後以 `pulse-facts prod` 確認正式站 2.52.0。
+- 分析倉庫 12-01 已組裝 20261201T080321Z（1129 表）並上 R2；MCP #136 已合並重建 analysis-prod（11 國各一題實測通過）；舊版 20261122 留一週（WH-ARCH-1，12-08）。整國落地檢討 skill 已合 analytics #512（`pulse-layer-release/references/country-landing.md`）。後續：CW-1、LS-GEN-1、MC-7、EU-VIS-1、LU-FLOOD-1。master dff3584a、tag v2.52.0、GitHub Release 已建；`pulse-facts prod` 確認正式站 2.52.0（main-DRLdAMhn.js）。
 
 ## 2026-12-01：v2.51.0（已發布）
 

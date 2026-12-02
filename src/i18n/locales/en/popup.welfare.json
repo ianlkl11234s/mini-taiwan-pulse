@@ -55,5 +55,11 @@
   "popup.welfare.orgNoteB": "registered organizations",
   "popup.welfare.orgNoteC": ", not service facilities; addresses are mostly ",
   "popup.welfare.orgNoteD": "offices or registered addresses",
-  "popup.welfare.orgNoteE": ". Services often take place elsewhere, so do not use this as a service-accessibility indicator."
+  "popup.welfare.orgNoteE": ". Services often take place elsewhere, so do not use this as a service-accessibility indicator.",
+  "popup.welfare.elderlyResidents": "Residents in care ({asOf})",
+  "popup.welfare.elderlyResidentsCount": "{count} residents",
+  "popup.welfare.elderlyResidentsNotCovered": "Not covered",
+  "popup.welfare.elderlyOccupancy": "Occupancy",
+  "popup.welfare.elderlyOccupancyValue": "{pct}% ({residents} / {beds})",
+  "popup.welfare.elderlyOccupancyNote": "ⓘ Residents and beds come from the same {asOf} roster; facilities not in the roster show nothing. Residents can exceed approved beds."
 }

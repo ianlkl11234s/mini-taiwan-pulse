@@ -100,6 +100,7 @@
   "popupHeader.transitReachGrid": "Grid Transit Reach (Scenario)",
   "popupHeader.transitReachPlayback": "Arrival Time from One Station (Scenario)",
   "popupHeader.trafficAccidents2025": "Traffic Accidents",
+  "popupHeader.trafficAccidents2026": "Traffic Accidents",
   "popupHeader.disasterResourceSites": "Disaster Resource Sites",
   "popupHeader.tsunamiSirens": "Tsunami Sirens",
   "popupHeader.nuclearEpzEvacuation": "Nuclear EPZ Assembly & Shelters",
@@ -139,5 +140,6 @@
   "popupHeader.mapchallengeDay23TasteForeign": "Foreign Cuisine Words in Shop Names",
   "popupHeader.mapchallengeDay23TasteKr": "Tastes in Korean restaurant names",
   "popupHeader.mapchallengeDay23TasteGb": "Tastes in UK food business names",
-  "popupHeader.mapchallengeDay23TasteJp": "Tastes in Japanese restaurant names (OSM)"
+  "popupHeader.mapchallengeDay23TasteJp": "Tastes in Japanese restaurant names (OSM)",
+  "popupHeader.trafficAccidentsTaichungA3": "Taichung A3 Crash"
 }

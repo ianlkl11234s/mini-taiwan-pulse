@@ -75,6 +75,60 @@ export const CATEGORY_FILTERS_B: Record<string, CategoryFilterDef | readonly Cat
       ],
     },
   ],
+  // 菸害空間、空杯回收、便民據點（2026-12-01）：值與 atlasLayerTypes 的對應 OPTIONS 同序
+  smokeFreePlaces: [
+    {
+      property: "venue_category",
+      label: "場所類別",
+      options: [
+        { value: "park", zh: "公園綠地與步道" }, { value: "retail", zh: "超商與咖啡廳" }, { value: "transit", zh: "交通場站" },
+        { value: "school", zh: "學校周邊" }, { value: "venue", zh: "文化運動場館" }, { value: "religious", zh: "宗教場所" },
+        { value: "medical_social", zh: "醫療與社福" }, { value: "other", zh: "其他" },
+      ],
+    },
+    {
+      id: "County", property: "source_county", label: "來源縣市",
+      options: [{ value: "臺北市", zh: "臺北市" }, { value: "新北市", zh: "新北市" }, { value: "基隆市", zh: "基隆市" }, { value: "桃園市", zh: "桃園市" }, { value: "新竹市", zh: "新竹市" }, { value: "新竹縣", zh: "新竹縣" }, { value: "苗栗縣", zh: "苗栗縣" }, { value: "臺中市", zh: "臺中市" }, { value: "彰化縣", zh: "彰化縣" }, { value: "南投縣", zh: "南投縣" }, { value: "雲林縣", zh: "雲林縣" }, { value: "嘉義市", zh: "嘉義市" }, { value: "嘉義縣", zh: "嘉義縣" }, { value: "臺南市", zh: "臺南市" }, { value: "高雄市", zh: "高雄市" }, { value: "屏東縣", zh: "屏東縣" }, { value: "宜蘭縣", zh: "宜蘭縣" }, { value: "花蓮縣", zh: "花蓮縣" }, { value: "臺東縣", zh: "臺東縣" }, { value: "澎湖縣", zh: "澎湖縣" }, { value: "金門縣", zh: "金門縣" }, { value: "連江縣", zh: "連江縣" }],
+    },
+  ],
+  designatedSmokingAreas: {
+    property: "kind",
+    label: "型式",
+    options: [
+      { value: "outdoor_open", zh: "戶外開放式" }, { value: "outdoor_negative_pressure", zh: "戶外負壓式" }, { value: "indoor_room", zh: "室內吸菸室" },
+    ],
+  },
+  employmentServiceSites: {
+    property: "site_kind",
+    label: "據點類型",
+    options: [
+      { value: "分署", zh: "分署" }, { value: "就業中心", zh: "就業中心" }, { value: "就業服務站", zh: "就業服務站" },
+      { value: "就業服務台", zh: "就業服務台" }, { value: "其他據點", zh: "其他據點" },
+    ],
+  },
+  taxOffices: [
+    {
+      property: "authority_group",
+      label: "機關體系",
+      options: [{ value: "國稅局", zh: "國稅局" }, { value: "地方稅務機關", zh: "地方稅務機關" }],
+    },
+    {
+      id: "Level", property: "office_level", label: "機關層級",
+      options: [
+        { value: "總局", zh: "總局" }, { value: "分局／分處", zh: "分局／分處" }, { value: "稽徵所", zh: "稽徵所" },
+        { value: "服務處", zh: "服務處" }, { value: "其他", zh: "其他" },
+      ],
+    },
+  ],
+  // 通訊缺口補資料（2026-12-01）：值與 atlasLayerTypes 的 ITAIWAN_VENUE_OPTIONS 同序
+  itaiwanHotspots: {
+    property: "venue_type",
+    label: "場所別",
+    options: [
+      { value: "洽公場所", zh: "洽公場所" }, { value: "文教館所", zh: "文教館所" }, { value: "大眾運輸節點", zh: "大眾運輸節點" },
+      { value: "旅遊景點", zh: "旅遊景點" }, { value: "公立醫院", zh: "公立醫院" }, { value: "其他", zh: "其他" },
+    ],
+  },
   npSpeciesSites: {
     property: "park",
     label: "園區",

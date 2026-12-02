@@ -98,6 +98,8 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   // 酒駕事故 3.7 萬點（PMTiles）：排在減害據點之後，避免同位置時搶走服務據點的 popup
   { layers: ["harm-reduction-dui-crashes-circle", "harm-reduction-dui-crashes-glow"], type: "harmReductionDuiCrashes" },
   { layers: ["traffic-accidents-2025-circle", "traffic-accidents-2025-glow"], type: "trafficAccidents2025" },
+  { layers: ["traffic-accidents-2026-circle", "traffic-accidents-2026-glow"], type: "trafficAccidents2026" },
+  { layers: ["traffic-accidents-taichung-a3-circle", "traffic-accidents-taichung-a3-glow"], type: "trafficAccidentsTaichungA3" },
   { layers: ["jp-traffic-accidents-2025-circle", "jp-traffic-accidents-2025-glow"], type: "jpTrafficAccidents2025" },
   { layers: ["disaster-resource-sites-circle", "disaster-resource-sites-glow"], type: "disasterResourceSites" },
   { layers: ["tsunami-sirens-circle", "tsunami-sirens-glow"], type: "tsunamiSirens" },
@@ -597,6 +599,14 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   { layers: ["airport-height-surfaces-fill", "airport-height-surfaces-outline"], type: "airportHeightSurfaces" },
   { layers: ["land-office-jurisdiction-fill"], type: "landOfficeJurisdiction" },
   { layers: ["np-species-sites-circle", "np-species-sites-glow"], type: "npSpeciesSites" },
+  { layers: ["itaiwan-hotspots-circle", "itaiwan-hotspots-glow"], type: "itaiwanHotspots" },
+  // 菸害空間、空杯回收、便民據點（2026-12-01）
+  { layers: ["smoke-free-places-fill", "smoke-free-places-outline"], type: "smokeFreePlaces" },
+  { layers: ["designated-smoking-areas-circle", "designated-smoking-areas-glow"], type: "designatedSmokingAreas" },
+  { layers: ["cup-recycle-points-circle", "cup-recycle-points-glow"], type: "cupRecyclePoints" },
+  { layers: ["labor-insurance-offices-circle", "labor-insurance-offices-glow"], type: "laborInsuranceOffices" },
+  { layers: ["employment-service-sites-circle", "employment-service-sites-glow"], type: "employmentServiceSites" },
+  { layers: ["tax-offices-circle", "tax-offices-glow"], type: "taxOffices" },
   // 台灣圖層延伸 B7（2026-11-21）：縣市未涵蓋斜線面不可點
   { layers: ["hakka-living-schools-circle", "hakka-living-schools-glow"], type: "hakkaLivingSchools" },
   { layers: ["sand-gravel-plants-circle", "sand-gravel-plants-glow"], type: "sandGravelPlants" },

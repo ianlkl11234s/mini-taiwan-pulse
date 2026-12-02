@@ -119,7 +119,7 @@ import {
 } from "./mapchallengeDay08Types";
 import { MAPCHALLENGE_DAY09_DEFAULT_METRIC, MAPCHALLENGE_DAY09_METRIC_ENCODE, MAPCHALLENGE_DAY09_METRIC_OPTIONS } from "./mapchallengeDay09Types";
 import { MAPCHALLENGE_DAY04_DEFAULT_FACILITY, MAPCHALLENGE_DAY04_FACILITIES, MAPCHALLENGE_DAY04_FACILITY_KEYS, MAPCHALLENGE_DAY04_HOTSPOT_CLASSES } from "./mapchallengeDay04Types";
-import { DISASTER_RESOURCE_HOLDER_OPTIONS, FIRING_AGENCY_OPTIONS, NUCLEAR_EPZ_KIND_OPTIONS, TRAFFIC_ACCIDENT_CAUSE_OPTIONS, TRAFFIC_ACCIDENT_CLASS_OPTIONS, TRAFFIC_ACCIDENT_TOTAL } from "./safetyG36Types";
+import { DISASTER_RESOURCE_HOLDER_OPTIONS, FIRING_AGENCY_OPTIONS, NUCLEAR_EPZ_KIND_OPTIONS, TRAFFIC_ACCIDENT_CAUSE_OPTIONS, TRAFFIC_ACCIDENT_CLASS_OPTIONS, TRAFFIC_ACCIDENT_TOTAL, TRAFFIC_ACCIDENT_2026_CLASS_OPTIONS, TRAFFIC_ACCIDENT_2026_TOTAL, TAICHUNG_A3_VEHICLE_OPTIONS, TAICHUNG_A3_TOTAL } from "./safetyG36Types";
 import {
   ACCESSIBILITY_STATUS_OPTIONS, ACCESSIBLE_FACILITY_TYPE_OPTIONS,
   BICYCLE_SUPPORT_SERVICE_OPTIONS, DISASTER_SHELTER_TYPE_OPTIONS,
@@ -2848,6 +2848,24 @@ const STATIC_LAYER_PARAMS_SPEC = {
     },
     opacitySlider("trafficAccidents2025Opacity", densePointOpacity(TRAFFIC_ACCIDENT_TOTAL)), scaleSlider("trafficAccidents2025Scale", 1),
   ],
+  trafficAccidents2026: [
+    {
+      kind: "multiSelect", name: "trafficAccidents2026Class", label: "事故類別", default: MULTI_SELECT_ALL,
+      options: toParamOptions(TRAFFIC_ACCIDENT_2026_CLASS_OPTIONS), out: "trafficAccidents2026ClassMask",
+    },
+    {
+      kind: "multiSelect", name: "trafficAccidents2026Cause", label: "主要肇因", default: MULTI_SELECT_ALL,
+      options: toParamOptions(TRAFFIC_ACCIDENT_CAUSE_OPTIONS), out: "trafficAccidents2026CauseMask",
+    },
+    opacitySlider("trafficAccidents2026Opacity", densePointOpacity(TRAFFIC_ACCIDENT_2026_TOTAL)), scaleSlider("trafficAccidents2026Scale", 1),
+  ],
+  trafficAccidentsTaichungA3: [
+    {
+      kind: "multiSelect", name: "trafficAccidentsTaichungA3Vehicle", label: "當事者車種", default: MULTI_SELECT_ALL,
+      options: toParamOptions(TAICHUNG_A3_VEHICLE_OPTIONS), out: "trafficAccidentsTaichungA3VehicleMask",
+    },
+    opacitySlider("trafficAccidentsTaichungA3Opacity", densePointOpacity(TAICHUNG_A3_TOTAL)), scaleSlider("trafficAccidentsTaichungA3Scale", 1),
+  ],
   investigationBureau: [
     scaleSlider("investigationBureauScale", 1),
     opacitySlider("investigationBureauOpacity", 0.9),
@@ -4864,7 +4882,18 @@ const STATIC_LAYER_PARAMS_SPEC = {
     heatmapPalette("npSpeciesSites"),
     opacitySlider("npSpeciesSitesOpacity", densePointOpacity(144_228)), scaleSlider("npSpeciesSitesScale", 1),
   ],
+  // 菸害空間、空杯回收、便民據點（2026-12-01）
+  smokeFreePlaces: [opacitySlider("smokeFreePlacesOpacity", 0.5)],
+  designatedSmokingAreas: [opacitySlider("designatedSmokingAreasOpacity", densePointOpacity(267)), scaleSlider("designatedSmokingAreasScale", 1)],
+  cupRecyclePoints: [opacitySlider("cupRecyclePointsOpacity", densePointOpacity(1_392)), scaleSlider("cupRecyclePointsScale", 1)],
+  laborInsuranceOffices: [opacitySlider("laborInsuranceOfficesOpacity", densePointOpacity(24)), scaleSlider("laborInsuranceOfficesScale", 1)],
+  employmentServiceSites: [opacitySlider("employmentServiceSitesOpacity", densePointOpacity(385)), scaleSlider("employmentServiceSitesScale", 1)],
+  taxOffices: [opacitySlider("taxOfficesOpacity", densePointOpacity(160)), scaleSlider("taxOfficesScale", 1)],
   // 台灣圖層延伸 B7（2026-11-21）
+  itaiwanHotspots: [
+    heatmapPalette("itaiwanHotspots"),
+    opacitySlider("itaiwanHotspotsOpacity", densePointOpacity(14_719)), scaleSlider("itaiwanHotspotsScale", 1),
+  ],
   hakkaLivingSchools: [opacitySlider("hakkaLivingSchoolsOpacity", 0.9), scaleSlider("hakkaLivingSchoolsScale", 1)],
   sandGravelPlants: [opacitySlider("sandGravelPlantsOpacity", 0.9), scaleSlider("sandGravelPlantsScale", 1)],
   countyWelfarePoints: [opacitySlider("countyWelfarePointsOpacity", 0.9), scaleSlider("countyWelfarePointsScale", 1)],

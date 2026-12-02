@@ -102,5 +102,14 @@
   "popup.policeJustice.noticePeriod": "公告期間",
   "popup.policeJustice.dailyWindow": "每日時段（原文）",
   "popup.policeJustice.firingHeight": "高度",
-  "popup.policeJustice.firingNote": "公告範圍與期間，非即時狀態；本層資料皆為過去公告"
+  "popup.policeJustice.firingNote": "公告範圍與期間，非即時狀態；本層資料皆為過去公告",
+  "popup.policeJustice.taichungA3Title": "臺中 A3 財損事故",
+  "popup.policeJustice.taichungA3District": "行政區",
+  "popup.policeJustice.taichungA3Weather": "天候",
+  "popup.policeJustice.taichungA3RoadClass": "道路類別",
+  "popup.policeJustice.taichungA3Type": "事故類型",
+  "popup.policeJustice.taichungA3Vehicle": "當事車種",
+  "popup.policeJustice.taichungA3HitRun": "肇事逃逸",
+  "popup.policeJustice.taichungA3Undecoded": "{code}（未解碼）",
+  "popup.policeJustice.taichungA3Note": "資料期間 {period}；A3 為僅財損事故，無死傷；欄位多半未填，空白不顯示"
 }

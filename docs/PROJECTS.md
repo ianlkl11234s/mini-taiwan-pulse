@@ -1,7 +1,7 @@
 # 專案追蹤總表
 
 > **現況入口（單一入口）**：開場先讀本檔上半部（現在最該注意＋進行中／待拍板），需要細節再查 BACKLOG 對應主題群。一列一專案，只放指標，不重抄細節。
-> 最後盤點：2026-12-01 v2.52.0 發版（荷蘭、瑞士、盧森堡圖層，國家選單搜尋與依洲分組，國際新聞「同一故事」圈；分析倉庫 12-01 已組裝 20261201T080321Z，AI 可查 329 層）。前一次：2026-12-01 v2.51.0 發版（美國、挪威、愛沙尼亞、波多黎各與關島圖層，AI 地圖助理升級）。
+> 最後盤點：2026-12-02 v2.53.0 發版（地球總覽、2026 交通事故、日韓滑雪與台灣新圖層；領土格「狀態」大類、鄉鎮統計 6 層）。前一次：2026-12-01 v2.52.0 發版（荷蘭、瑞士、盧森堡圖層，國家選單搜尋與依洲分組）。
 > 自動檢查：`npm run check:entry-docs`（規則與標記寫法見 [memory README](../.claude/memory/README.md)「入口文件自動檢查」）；期限過了要寫〔結果 YYYY-MM-DD：…〕或刪列（過期只警告、不讓 CI 紅；開場 hook 會提醒）。
 
 與其他文件的分工（mini-taiwan-pulse 是整個 Pulse 生態系的總 PM）：
@@ -23,7 +23,7 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 
 **空品微型感測器觀測時間停在 09-01**（週巡檢 `docs/audit/weekly/2026-W49.md` R2）：`live.micro_sensor_readings` 每天仍寫約 28 MB，但 observed_at 都是 2026-09-01，正式站可能把舊讀值當即時顯示；見 BACKLOG COL-MICRO-1。
 
-**國道車速手動抓取停在 11-26**（FWY-2 排程還沒排）：見下表。
+**國道車速手動抓取已補到 12-01**（FWY-2 排程另開 session 做）：見下表。
 
 **個資**：正式站止血已完成（PII-1 已關閉，v2.37.1 正式站目視通過）；剩 PII-2 刪舊檔（需站主執行或授權；PII-4、PII-5 已併入 PII-2，BACKLOG D 群）。
 
@@ -33,16 +33,18 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 
 | 期限 | 事項 | 誰 | BACKLOG |
 |---|---|---|---|
+| 下次發版前（日期未定） | 地球總覽補實測四項（開海流點台灣、地震＋風場點地震點、私人畫面與 AI 移鏡頭時不出現、真機開風場點國碼標籤）；mini #1341 已合 develop | 主 agent／站主 | GLOBE-1 |
 | 2026-11-23 | 巡檢放行後第一次排程（台北 07:45）：(1) 全程在當天 worktree 跑、用 `patrol-merge-report` 自己合併報告，VM 主 checkout 停在 master 且乾淨；(2) 有待站主決定時 Telegram 有發；(3) 帳本的 pr_open 有重查（#211、#221 不再寫等審）；(4) HiCloud VM 03:21 歸檔把 `correctional_daily_snapshot/2026/11/07` 另存並清掉；(5) S3 指紋那則照預期再「新」一次。11-22 已完成：pulse-host 更新到 collectors `2fb26dcb`（#209／#219／#221／#222，不含 #220）、gp mig 559 已套正式庫且測試通過、3 個慢查詢已對出（船舶軌跡，站主決定不動）；(6) 日報與巡檢的 fire119 歸檔誤報消失。站主決定先不實測 18 個換底圖沒把握的圖層（清查表 gis-agent-system `reports/code-review/2026-11-22/AUDIT-style-reload.md`）。待站主：WHDB-2 舊版本到期規則是否存在；急診即時上游停更見 ERH-1 〔結果 2026-11-23：(3)(4)(5) 確認、(6) 巡檢側確認，日報側待 pulse-host 更新後隔日消失；(1)(2) 需看 delegate-box 的 cron.log，待站主或 VM session 回報〕 〔結果 2026-11-24：(1) delegate-box cron.log 11-21～11-24 每天 07:45 送出（session 皆 idle），11-23、11-24 報告 PR #84／#87 由 `patrol-merge-report` 自行合併；(2) Telegram 是否有發未查〕 | Claude＋使用者 | system-patrol |
 | 2026-11-25 早上 | 確認 04:30 的全球事件月檔排程第一次自動執行成功（collectors #232，旗標 2026-11-24 已開）：pulse-host 日報出現「全球事件月檔」列、保留範圍 2026-06～2026-11、`curl -sI https://data.itsmigu.com/site/static-rpc/get_global_event_month_202611.json` 的 Last-Modified 比 11-24 14:07 GMT 更新。排程旗標與 pulse-host 版本（`5590fac`）本次未讀回，也一併看 〔結果 2026-11-30：公開網址部分達成——`pulse-facts url` 查得 `get_global_event_month_202610.json` 更新於 2026-11-25 20:30 GMT（台北 11-26 04:30）、`202611.json` 更新於 2026-11-28 20:30 GMT（台北 11-29 04:30），都晚於 11-24 14:07 GMT，表示 04:30 排程有自動重寫；`202609.json` 停在 11-24 15:13 GMT。11-25 那一次是否成功沒有單獨證據。未查：日報「全球事件月檔」列、保留範圍 2026-06～11、排程旗標與 pulse-host 版本讀回（要 pulse-host）；11 月定版與 12 月檔見 12-04 列〕 | Claude | GNEWS-6 |
 | 2026-11-30（原 11-17，live 開關尚未開） | SND-2：核對 pulse-host 02:40 產出的 11-16 聲景每日檔與 log，沒問題就開 `SOUND_ATLAS_LIVE_ENABLED`＋`SOUND_ATLAS_AVIATION_LIVE_ENABLED` 試跑一天；步驟與現況見 `.gis-agent-system/projects/2026-11-11-city-sound-atlas/PLAN.md` W7 列。開關由站主在聲景 session 視窗確認 〔2026-11-23：每日 dry-run 02:40 正常（11-23 耗時 91 秒）；LIVE／AVIATION_LIVE 兩開關仍關，尚未試跑，等站主在聲景視窗確認〕 | Claude＋使用者 | SND-2 |
-| 2026-12-01 18:10 後（台北） | 舊 static layer RPC：11-30 18:10 記基準 6 支 calls 全 0，再查一次仍 0 就取號開撤除 migration PR（站主 11-30 已同意） | 主 agent | SR-1 |
+| 2026-12-04 | 舊 static layer RPC：12-02 複查 6 支 calls 仍 0；先合 mini 匯出腳本改直接讀表的 PR，再取號開撤除 migration PR（站主 11-30 已同意） | 主 agent | SR-1 |
 | 2026-11-30（原 11-23，本機保留 7 天，首次歸檔要等到 11-30） | HiCloud VM `/opt/tw-live-snapshots` 03:27 首次歸檔：`/var/log/tw-live-snapshots/archive.log` 有成功、S3 有 `cdc_dengue_cluster/archives/`、`motcmpb_nav_notices/archives/`；之後把 pulse-data 三個 B8 登記的 S3 欄位由 unverified 改 exists 〔2026-11-23：03:27 cron 有跑，但本機保留 7 天，兩個目錄只有 11-22、23 → 「無到期日期」，S3 尚無歸檔；第一個歸檔預計 11-30 03:27（11-22 的資料）。日報 cdc_dengue_cluster「從未歸檔」為誤報，等 gis-data-collectors #225 合併〕 〔2026-11-24 補：#225 已合併並部署 pulse-host `c85c788`，日報側不再報從未歸檔〕 | Claude | TWL-18 |
-| 2026-11-30（原 11-28；手動抓取停在 11-26） | 國道車速每日抓取還沒排程，站主已定排好前每天手動跑 `update.py`（上次 11-26；11-27 沒跑）。隔了幾天就用 `--days <天數>` 補；來源只留 35 天、過期永久缺。每次跑完把本列日期往後改一天，直到 FWY-2 排好 〔2026-11-30 查：analytics 主 checkout `output/freeway_gantry_replay/days/` 最新日檔是 `20261126`（11-26 11:43 寫入），11-27～29 都沒跑；FWY-6 寫的 `freeway-gantry-replay` worktree 已不存在。下次跑 `python3 update.py --days 5` 補 11-26～11-30；來源只留 35 天，11-27 的資料約 2027-01-01 前要補回，否則永久缺〕 | Claude | FWY-2 |
+| 2026-12-03（手動抓取已補到 12-01） | 國道車速每日抓取還沒排程，排好前每天手動跑 `update.py`（2026-12-02 補到 12-01，42 天、0 缺日；12-01 不完整，下次跑補）。隔了幾天用 `--days <天數>`；來源只留 35 天。站主 12-02 定：做成 data-collectors 收集器放 HiCloud VM，另開 session 依 `.gis-agent-system/projects/2026-12-02-freeway-layers/PLAN.md` 執行 | Claude | FWY-2 |
 | 2026-12-01 | 確認台電 3 支、水利署 5 支搬 HiCloud VM 後正常（11-30 11:4x 切換）：07:00 VM 健康報告與 07:45 系統巡檢沒有這 8 支紅燈；對應 live.* 表（power_system_status、river_water_level 等）最新時間在 1 小時內；pulse-host 沒有再報這 8 支失敗 | Claude | COL-PWR-WRA-1 |
 | 2026-12-07 | LASS 微型感測是否恢復（COL-MICRO-1）：pulse-host log 的 air_quality_microsensors 是否仍印「上游凍結」；`get_micro_sensor_sources()` 的 lass_airbox 最新時間是否前進；順便試民生公共物聯網 colife STA 是否不再回 500。恢復 → 把停更提示自動消失這件事在正式站確認；仍停 → 再排一週，連續 4 週沒恢復就問站主是否下架 LASS 來源 | Claude | BACKLOG COL-MICRO-1 |
 | 2026-12-01 前 | 使用者取消 Zeabur 專用主機續約 〔2026-11-23：Zeabur 帳號專案數 0（CLI 確認，ZB-1）；仍有一台專用主機 agent_test（Akamai 東京，運行中），不是 pulse-host；取消前先確認沒有別的東西在用它〕 〔結果 2026-11-30：站主已取消〕 | 使用者 | — |
 | 2026-12-02 | GNEWS-10 語意連結上線第一天：pulse-host 日報有「全球事件語意連結」列且不是 STALE；`docker logs` 每輪有 `semantic links +N`、沒有 traceback；S3 `global_events/archives/semantic_links/` 每輪一檔。11-30 16:32Z 第一輪已確認：DB +49 條、S3 1 檔、狀態檔 640 KB（collectors #250 `f29f617`）。12-01 03:07Z 已回補最近 7 天 28,985 條（表內共 33,458；S3 8 檔；collectors #254 腳本未合併）。**12-02 15:45Z（台北 23:45）後**用 `scripts/backfill_global_event_links.py` 再補跑一次，補上新候選連到 11-30 15:45Z 以前候選的缺口（冪等；容器 /tmp 向量若已消失需重算約 $0.05） | Claude | GNEWS-10 |
+| 2026-12-02 | 空品測站年均重跑：環境部 API 每日額度重置後，跑 analytics worktree `gapfill-points-20261201` 的 `pipelines/environment/air_station_annual/01_download.py`（28202 月值）；仍被限流就再排一天，不換 key 繞限流 | Claude | TERR-7 |
 | 2026-12-03 前 | SEC-6 金鑰輪換（22 把換、9 項刪；Claude 前置 C1–C8） 〔2026-11-30 站主：先不動，期限取消〕 | 使用者＋Claude | SEC-6 |
 | 2026-12-03（原 11-26；DB 未補驗） | 補驗國際新聞收集器 collectors #230（2026-11-24 部署）的效果：pulse-host 的 Cloudflare 登入過期，當下沒查到。登入恢復後唯讀查候選表近 24 小時筆數、被拒單筆是否以 pending＋原因寫入、GDELT 游標是否前進（約 6～7 輪追平）、日報是否不再標 global_events 疑似停止 〔2026-11-30：仍未補驗資料庫（候選表筆數、pending＋原因、GDELT 游標都要連 pulse-host 或正式庫唯讀查）。旁證：VM 巡檢 11-26 報告寫 global_events 停寫與日報旗標「自行恢復、原因未查」，11-27～29 報告未再出現 global_events〕 | Claude＋使用者（先登入 Cloudflare） | GNEWS-3 |
 | 2026-12-03（原「下次發版後」；v2.46.0 已於 11-25 發布，目視未記錄） | Day 2、11、19–23 文章（#1222）上正式站後：開 7 篇文章頁與總覽頁目視；Day 23 國外三層發版後補正式站截圖（文中已寫「上線後補上」）；Day 11 聲景圖層上線後補正式站截圖與位置 | Claude | — |
@@ -50,9 +52,10 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 | 2026-12-04 前後 | 確認 11 月檔在月底滿 3 天後被定版（不再標未完結；標記欄位名稱看 collectors #232 說明，本次未查證）、12 月檔開始產出（公開空間 `get_global_event_month_202612.json` 回 200） | Claude | GNEWS-6 |
 | 2026-12-04 後 | 2026 選舉開票結果複驗：中選會正式公告後下載 votedata.zip，與已上線的計票資訊（村里／鄉鎮／縣市 30 個 release）比對，有差異就重產；步驟在 analytics `docs/topic-research/election_events_2026/results-2026.md`「12-04 之後要做的複驗」，順序 01→05→02；圖例「非正式公告」字樣複驗後再拿掉 | Claude | — |
 | 2026-12-08 | 落雷快照流失（DS-01）：站主 2026-11-30 決定改期到這天再評估；要不要批准把落雷收集間隔改成每分鐘（`LIGHTNING_EVENTS_INTERVAL=1`，收集器已在 pulse-host） | 使用者拍板 | DS-01 |
+| 2026-12-08 | 新版分析倉庫 20261201T080321Z 用滿一週無問題 → 問站主舊版 20261122T050929Z（R2 約 10 GB）要不要用 warehouse-archive 搬 S3、本機 runtime/warehouse-store-20261201（約 11 GB）要不要清 | Claude＋使用者 | WH-ARCH-1 |
 | 2026-12-10 | S3 用量回看：日報 136 GB、週增 +101% 是含舊版本（`warehouse-archive` 約 56.8 GiB、`r2-mirror` 約 8 GiB）；舊版本 30 天過期後應回到約 95 GiB；`r2-mirror` 用途未查 | Claude | ST-3 |
 | 2026-12-01（v2.51.0 已發） | OWD-4 改公開收尾（站主 11-30 決定改公開）：同一版發布 #1277＋#1284（圖層改讀公開檔 geo/election_events_2026_20261128.geojson，11-30 已上 S3／R2 並核對大小）＋#1285（Day 12 文章，文中寫「已公開」）；gis-platform mig 572 已於 11-30 12:1x 套用（gated_layers 該列 1→0，#264 已合 main）；發版後在正式站以非站主開圖層確認可見、點數 1,542；再套 gis-platform #264 的 election_events_drop_rpc.PENDING.sql 撤 RPC。三者同版發布就不需重建 coral-private、也不用補 owner-data S3 正本；舊分支 chore/owner-data-election-rpc-drop 已被 #264 取代。私人 bucket 那份 933c38fc… 要不要刪由站主決定 〔結果 2026-12-01：v2.51.0 已含 #1277／#1284／#1285；正式站未登入開圖層可見，公開檔 1,542 點（截圖 `~/Desktop/Pulse圖片/2026-12-01_v2.51.0發布/`）；剩撤 RPC 待站主確認〕 | Claude＋使用者 | OWD-4 |
-| 下一次發版（站主拍板時機） | 〔結果 2026-12-01：v2.51.0 已發布（master 4f0501b、tag v2.51.0；`pulse-facts prod` 確認）〕v2.52.0（站主 2026-12-01 同意整包發布）：荷蘭 38、瑞士 39、盧森堡 46 層、國家選單搜尋、同一故事圈；發布 PR 合併後以 `pulse-facts prod` 確認 | Claude＋使用者 | REL-NEXT |
+| 下一次發版（站主拍板時機） | 〔結果 2026-12-01：v2.51.0 已發布（master 4f0501b、tag v2.51.0；`pulse-facts prod` 確認）〕〔結果 2026-12-01：v2.52.0 已發布（master dff3584、tag v2.52.0；`pulse-facts prod` 確認）〕荷蘭 38、瑞士 39、盧森堡 46 層、國家選單搜尋、同一故事圈 | Claude＋使用者 | REL-NEXT |
 | 抽驗前不要清空垃圾桶 | 泰國原始檔（analytics worktree `th-wave0-1` 的 `data/raw` 約 1.4 GB）要先抽驗 S3 `analytics-raw/` 有完整副本，確認後才可清空垃圾桶 | 使用者 | RAWARC-1 |
 | 2027-01 | Supabase 還原到新專案演練（BKP-1）：會產生費用，要使用者在 Supabase 後台操作；站主 2026-11-30 決定延到 2027-01 | 使用者 | BKP-1 |
 | 2027-03 初 | 確認 2026-09 月檔從公開空間移除（公開網址回 404）、S3 正本仍在、沒有被 mini 每日同步補回（#1242 已排除月檔）；GNEWS-9 站主 11-30 決定 S3 月檔永久保存，S3 不設到期 | Claude | — |
@@ -65,7 +68,7 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 **本週進行中**（2026-11-24～11-30）
 
 - 發版：v2.45.0（11-24）、v2.46.0（11-25）、v2.47.0（11-27）、v2.48.0／v2.49.0／v2.50.0（11-29）都已發布，範圍見 CHANGELOG 與 STATUS。
-- 全台 H3 領土格：v2.47.0 首版到 v2.50.0 的 10 大類＋6 軸雷達；下一步 TERR-1 第二批類別。
+- 全台 H3 領土格：v2.50.0 的 10 大類＋6 軸雷達已上線；「狀態」大類五題（資料 20261201）已合 develop、未發版；下一步 TERR-1 下一批狀態問題。
 - 2026 選舉：投票日 11-28 已過；活動地圖最終版轉站主私人檔（OWD-4，#1277 待發版）；開票結果隨 v2.50.0 上線，12-04 後中選會公告再複驗。
 - 高公局補接：六個靜態圖層與加油站國道欄位隨 v2.47.0 上線（正式站目視 FWY-4（見 VIS-PACK-1） 未做）；車速回放前端 FWY-1、排程 FWY-2 未做。
 - 國際新聞：7 天完整載入與月檔隨 v2.46.0 上線；每月回看掛時間範圍選單（GNEWS-6 甲，待做）；語意版「同一故事」圈已合 develop 待發版，收集器每小時寫連結（GNEWS-10）。
@@ -79,8 +82,8 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 |---|---|---|---|---|---|---|
 | 待決：D1 站上 AI 的技術路線 | 🔵 | 北極星:AI | **要決定什麼**：站主 11-23 定了範圍（3–4 個參數化工具、自備金鑰、先只開站主），但沒寫明走哪條技術路線、服務放哪台。**不決定會怎樣**：SAI-1 無法開工，做了也不能上正式站 | 甲（D1-a，推薦）確認走伺服器查詢服務，先在本機量記憶體與磁碟再選主機（只動本機與文件，worker 寫新 ADR 草稿）／乙 直接放 pulse-host（不多花錢，但跟收集器、Valhalla 搶 4GB 記憶體）／丙 另開一台（較穩，每月多主機費，價錢未查證）／丁 改走 MCP App 或瀏覽器 DuckDB-WASM（工作量較大）。**可以回**：「D1-a」。細節 `~/Downloads/pulse-30h-plan/ai-vision-features.md` §4 | BACKLOG SAI-1；[`features/site-ai-warehouse/DESIGN.md`](./features/site-ai-warehouse/DESIGN.md) | 2026-11-24 |
 | 地址搜尋：站主版門牌上傳 | 🔵 | 北極星:好用 | 第一階段 #1149（v2.43.0）、門牌公開版 #1161（develop，366 分片已在 S3）；上傳腳本 `--only`／`--dry-run` 已合 develop（#1298） | 上傳工具透傳 `--only` → dry-run 清單給站主看 → 上傳 → 站主登入主機重建 coral-private | BACKLOG GUI-3；`../.gis-agent-system/projects/2026-11-20-pulse-gap-fixes/address-stage2-DESIGN.md` | 2026-11-30 |
-| 發版 | 🔵 | 北極星:好用 | 正式站將是 v2.52.0（2026-12-01，發布 PR 合併後以 `pulse-facts prod` 確認；v2.51.0 為前版）：荷蘭、瑞士、盧森堡共 123 層、國家選單搜尋與依洲分組、國際新聞「同一故事」圈、北市都計／崩塌小修；分析倉庫 12-01 已組裝 20261201T080321Z（329 層可分析） | 下一版時機站主拍板 | BACKLOG REL-NEXT | 2026-12-01 |
-| 全台 H3 領土格 | 🟡 | 北極星:好用 | v2.50.0 10 大類＋6 軸雷達（#1274、analytics #486）；v2.47.0 首版；v2.48.0 改版（res6／5 大格、格子／鄉鎮／村里、全台／縣市內／同類型、四標籤 S–D＋雷達卡、繁榮度、特產）；v2.49.0 格子大小可固定（全台 200 公尺，欄位包 H3COL1）、產業 8 組配色（mini #1259、#1265、#1268、#1269；analytics #472、#477、#481） | TERR-1 第二批新類別（步道、圖書館、市場、漁港、機場、長照、火災、斷層等）；TERR-2 小島 DEM、TERR-5 文件、TERR-6 Mapbox 標誌 | BACKLOG TERR-1、TERR-2、TERR-5、TERR-6；`../.gis-agent-system/projects/2026-11-27-h3-territory-grid/` | 2026-11-29 |
+| 發版 | 🔵 | 北極星:好用 | 正式站 v2.52.0（2026-12-01；`pulse-facts prod` 確認；v2.51.0 為前版）：荷蘭、瑞士、盧森堡共 123 層、國家選單搜尋與依洲分組、國際新聞「同一故事」圈、北市都計／崩塌小修；分析倉庫 12-01 已組裝 20261201T080321Z（329 層可分析） | 下一版時機站主拍板 | BACKLOG REL-NEXT | 2026-12-01 |
+| 全台 H3 領土格 | 🟡 | 北極星:好用 | v2.50.0 10 大類＋6 軸雷達（#1274、analytics #486）；v2.47.0 首版；v2.48.0 改版（res6／5 大格、格子／鄉鎮／村里、全台／縣市內／同類型、四標籤 S–D＋雷達卡、繁榮度、特產）；v2.49.0 格子大小可固定（全台 200 公尺，欄位包 H3COL1）、產業 8 組配色（mini #1259、#1265、#1268、#1269；analytics #472、#477、#481） ；**2026-12-01「狀態」大類五題已合 develop、未發版**（人口增減、30 坪房子要幾年所得、在地工作量、室內避難收容量、本地發電÷本地用電；算在鄉鎮、格子與村里顯示鄉鎮值；資料 20261201 已在 R2；mini #1337、analytics #516；拉遠到大格 res6／5 刻意沒有值，站主 12-02 選只改提示「請放大，或切到鄉鎮檢視」#1343） | TERR-1 下一批狀態問題（老人照顧量能、公共運輸服務、健康、糧食等）；TERR-11 狀態卡畫面待修；TERR-2 小島 DEM；缺口資料線 TERR-7～10 | BACKLOG TERR-1、TERR-2、TERR-7～TERR-11；`../.gis-agent-system/projects/2026-11-27-h3-territory-grid/`（state-questions、gap-sources 20261201） | 2026-12-02 |
 | 長期時間條 | 🟡 | 北極星:好用 | 1a #1121、1b #1127 已隨 v2.43.0 發布（站主 11-20 拍板，標準見 `features/longterm-time/STANDARD.md`） | LTT-1 查證共機架次、全球事件涵蓋期間 | BACKLOG LTT-1；[`features/longterm-time/STANDARD.md`](./features/longterm-time/STANDARD.md) | 2026-11-21 |
 | 缺口修補（gap-fixes） | 🟡 | 北極星:好用 | 2026-11-20 晚～11-21 跨夜任務已回寫（PR 皆已隨 v2.43.0 發布） | 見 `../.gis-agent-system/projects/2026-11-20-pulse-gap-fixes/HANDOFF.md` | 同左 | 2026-11-21 |
 
@@ -141,9 +144,9 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 
 | 專案 | 狀態 | Tier | 做到哪 | 下一步 | 正本 | 最後進展 |
 |---|---|---|---|---|---|---|
-| 高公局開放資料補接 | 🟡 | 北極星:好用 | 六個靜態圖層 #1244、加油站國道欄位 #1256 已隨 v2.47.0 發布（正式站目視 FWY-4（見 VIS-PACK-1） 未做）；車速回放資料包與更新程式已備妥（analytics #468，2026-10-21 起） | 車速回放前端圖層；每日抓取排程（步驟草案給站主看）；排好前手動跑更新（停在 11-26，見有期限的事）；倉庫重組等站主 | BACKLOG FWY-1～FWY-3；`../taipei-gis-analytics/pipelines/transportation/freeway_gantry_replay/README.md` | 2026-11-30 |
+| 高公局開放資料補接 | 🟡 | 北極星:好用 | 六個靜態圖層 #1244、加油站國道欄位 #1256 已隨 v2.47.0 發布（正式站目視 FWY-4（見 VIS-PACK-1） 未做）；車速回放資料包與更新程式已備妥（analytics #468，2026-10-21 起） | 車速回放前端圖層；每日抓取排程（步驟草案給站主看）；排好前手動跑更新（停在 11-26，見有期限的事）；倉庫重組等站主 | BACKLOG FWY-1～FWY-2；`../taipei-gis-analytics/pipelines/transportation/freeway_gantry_replay/README.md` | 2026-11-30 |
 | 古地圖（臺灣百年歷史地圖） | 🟡 | 底線:授權 | 11-06 改公開（v2.26.0）；#882 拆成歷史底圖 6 層隨 v2.27.0 上線（85 張，CC BY-NC）；11-12 正式站目視通過（v2.36.1） | 主站 CSP enforcing 時補 gis.sinica.edu.tw；授權信：**使用者 2026-11-08 決定暫不寄，不要再催**（研究成果搬進 git 已於 11-09 完成） | `src/data/historicalMapSinica.ts` | 2026-11-10 |
-| 30 天地圖挑戰（#30DayMapChallenge） | 🟡 | 內容:挑戰日 | Day 4–6、Day 8 圖層已公開；Day 7、Day 8 獨立站（mapchallenge-mrt／mapchallenge-utopia.itsmigu.com）；部落格總覽頁與 Day 3–7 文章已上線；Day 8 圖層隨 v2.32.0（河濱口徑）、Day 8 文章 #957、Day 9 城鄉圖層 #972（下拉切 10 指標，素材 analytics docs/topic-research/mapchallenge_2026_day09_urban_rural/）已分別隨 v2.33.0／v2.34.0 發布；所有文章文末有資料來源（#959）；analytics #330 已合；Day 21 OSM（雙北＋基隆道路畫進 OSM 的年份）圖層 #1147 已隨 v2.43.0 發布（上游 analytics #429、pulse-data #146；PMTiles 已上傳 S3 並同步 R2），動畫在 map-atelier `osm-growth-v1` | 發版後正式站目視 Day 8 文章與 Day 9 圖層（圖例、popup、指標切換）、Day 21 OSM 圖層（年份拉桿、只看當年新增、popup）；HIST-4 Day 6 正式站重拍；主站分享網址記方案與步速（#1142 已隨 v2.43.0 發布）；GBA-1 | CHANGELOG v2.23.0～v2.32.0；`src/blog/mapChallenge.ts`；`docs/features/blog/article-plan.md` | 2026-11-09 |
+| 30 天地圖挑戰（#30DayMapChallenge） | 🟡 | 內容:挑戰日 | Day 4–6、Day 8 圖層已公開；Day 7、Day 8 獨立站（mapchallenge-mrt／mapchallenge-utopia.itsmigu.com）；部落格總覽頁與 Day 3–7 文章已上線；Day 8 圖層隨 v2.32.0（河濱口徑）、Day 8 文章 #957、Day 9 城鄉圖層 #972（下拉切 10 指標，素材 analytics docs/topic-research/mapchallenge_2026_day09_urban_rural/）已分別隨 v2.33.0／v2.34.0 發布；所有文章文末有資料來源（#959）；analytics #330 已合；Day 21 OSM（雙北＋基隆道路畫進 OSM 的年份）圖層 #1147 已隨 v2.43.0 發布（上游 analytics #429、pulse-data #146；PMTiles 已上傳 S3 並同步 R2），動畫在 map-atelier `osm-growth-v1` | 發版後正式站目視 Day 8 文章與 Day 9 圖層（圖例、popup、指標切換）、Day 21 OSM 圖層（年份拉桿、只看當年新增、popup）；HIST-4 Day 6 正式站重拍；主站分享網址記方案與步速（#1142 已隨 v2.43.0 發布） | CHANGELOG v2.23.0～v2.32.0；`src/blog/mapChallenge.ts`；`docs/features/blog/article-plan.md` | 2026-11-09 |
 | G27 臺北市局處公務統計 | 🟡 | 北極星:好用 | 部分隨 v2.13.0 上線 | BLOG-V（見 VIS-PACK-1） 目視；PDF 獨有表 | candidates/G27；BACKLOG VIS-PACK-1 | 2026-10-24 |
 | G32 熱島與高溫曝露 | 🟡 | 北極星:好用 | queued；涼適點、熱傷害排進 TWL-5 第二批 | TWL-5 災害暴露組（使用者說晚點再處理） | candidates/G32；BACKLOG TWL-5 | 2026-10-29 |
 
@@ -195,8 +198,8 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 
 | 專案 | 狀態 | Tier | 做到哪 | 下一步 | 正本 | 最後進展 |
 |---|---|---|---|---|---|---|
-| 新聞地點證據 shadow 面板（POC） | ⏸️ 保留 | 待討論 | draft：mini #427、gp #128（migration 須重編號）、collectors #117；mini #425 已於 10-17 合併 | 使用者決定全部留存（2026-11-08）；要重啟再看 CL-3 | BACKLOG CL-3 | 2026-10-03 |
-| 國際媒體台灣情資 feed（GDELT，POC） | ⏸️ 保留 | 待討論 | draft：mini #426、gp #127、collectors #116 | 同上 | BACKLOG CL-3 | 2026-10-03 |
+| 新聞地點證據 shadow 面板（POC） | ⏸️ 保留 | 待討論 | draft：mini #427、gp #128（migration 須重編號）、collectors #117；mini #425 已於 10-17 合併 | 站主 2026-12-01 改決定：mini PR 已關、想法移候選池（gp／collectors draft 仍開） | 候選池 `../.gis-agent-system/roadmap/candidates/_pool/backlog-ideas-20261130.md` | 2026-10-03 |
+| 國際媒體台灣情資 feed（GDELT，POC） | ⏸️ 保留 | 待討論 | draft：mini #426、gp #127、collectors #116 | 同上 | 候選池（同上） | 2026-10-03 |
 | Monitor 可拖曳版面 | ⏸️ 保留 | 待討論 | 本機分支 feat/monitor-grid-layout、feat/monitor-widgets-batch1 已於 10-18 依使用者「2甲」刪除，bundle 備份在 `GIS/_worktree-backups/2026-10-18/` | 要重啟時從 bundle 還原 | BACKLOG 已關閉 G015（實驗留在 bundle）<!-- entry-docs-ignore closed-id: 刻意註明已關閉、實驗留在備份 --> | 2026-10-18 |
 | gis-platform portal（Next.js 個人管理介面） | ⏸️ 停用 | 待討論 | 9 月後未更新；main 上 build／lint 失敗、CI 不建置、原部署在 Zeabur；Dependabot 漏洞已清到剩 1 個 low（gp #239） | 使用者 11-10 決定標記停用、不要移除；不修建置、不封存 | `../gis-platform/` portal 目錄 | 2026-11-10 |
 | 情報牆（mini-taiwan-intel） | ⏸️ | 待討論 | 資安稽核 C1 完成（mig 477、站主登入才可寫） | W30 計畫 §3、§6 待拍板項；W2：「否決關聯」改標 rejected | `../.gis-agent-system/projects/2026-W30-intel-wall/` | 2026-10-17 |

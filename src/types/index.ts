@@ -184,6 +184,8 @@ export type ExpandableLayerKey =
   | "mountainMobileImprovement" // 台灣圖層延伸 B2（2026-11-20）
   | "ecoLabelHotels" // 台灣圖層延伸 B2（2026-11-20）
   | "namrBuoys" | "towingYards" | "swcOutdoorClassrooms" | "swcEcoCheckZones" | "airportHeightSurfaces" | "landOfficeJurisdiction" | "npSpeciesSites" // 台灣圖層延伸 B3（2026-11-20）
+  | "itaiwanHotspots" // 通訊缺口補資料（2026-12-01）
+  | "smokeFreePlaces" | "designatedSmokingAreas" | "cupRecyclePoints" | "laborInsuranceOffices" | "employmentServiceSites" | "taxOffices" // 菸害空間、空杯回收、便民據點（2026-12-01）
   | "hakkaLivingSchools" | "sandGravelPlants" | "countyWelfarePoints" | "evMotorcycleCharging" | "countyStreetlights" // 台灣圖層延伸 B7（2026-11-21）
   | "freewaySpecialSections" | "freewayRoadsideDevices" | "freewayRoadkill" | "freewayEcoFacilities" | "freewayEcoSurveyFlora" // 國道靜態批（2026-11-24）
   | "freewayEcoSurveyFauna" // 國道靜態批（2026-11-24）：保育類位置已模糊至 1 km 方格
@@ -449,6 +451,8 @@ export type ExpandableLayerKey =
   | "theftTaoyuan" | "trafficAccidentYearly" | "accidentTaipei"
   | "a1AccidentRealtime"
   | "trafficAccidents2025"
+  | "trafficAccidents2026"
+  | "trafficAccidentsTaichungA3"
   | "investigationBureau" | "antiCorruptionOffice" | "immigrationOffice" | "coastGuardStation"
   | "civilDefenseShelter"
   | "tsunamiSirens"
@@ -976,6 +980,13 @@ export interface FeatureInfo {
     | "airportHeightSurfaces"
     | "landOfficeJurisdiction"
     | "npSpeciesSites"
+    | "itaiwanHotspots"
+    | "smokeFreePlaces"
+    | "designatedSmokingAreas"
+    | "cupRecyclePoints"
+    | "laborInsuranceOffices"
+    | "employmentServiceSites"
+    | "taxOffices"
     | "hakkaLivingSchools"
     | "sandGravelPlants"
     | "countyWelfarePoints"
@@ -1028,7 +1039,7 @@ export interface FeatureInfo {
     | "a1AccidentRealtime"
     | "investigationBureau" | "antiCorruptionOffice" | "immigrationOffice" | "coastGuardStation"
     | "civilDefenseShelter"
-    | "tsunamiSirens" | "nuclearEpzEvacuation" | "trafficAccidents2025" | "disasterResourceSites" | "firingNoticeAreas"
+    | "tsunamiSirens" | "nuclearEpzEvacuation" | "trafficAccidents2025" | "trafficAccidents2026" | "trafficAccidentsTaichungA3" | "disasterResourceSites" | "firingNoticeAreas"
     // 環境污染（PMTiles：設施 × 介質 × 嚴重度 / 裁處事件時間軸 / 污染場址）
     | "pollutionFacility" | "pollutionPenalty" | "pollutionSite"
     // 噪音／聲響（觀測、公民科學、法定區、裁處、設備清單六種獨立語意）
@@ -1581,6 +1592,20 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   landOfficeJurisdiction: boolean;
   /** 台灣圖層延伸 B3 國家公園物種調查點位：國家公園署 73252，144,228 點 */
   npSpeciesSites: boolean;
+  /** 通訊缺口補資料（2026-12-01）iTaiwan 公共 Wi-Fi 熱點：data.gov.tw 5962，14,719 筆登記 */
+  itaiwanHotspots: boolean;
+  /** 菸害空間、空杯回收、便民據點（2026-12-01）禁菸場所：北市衛生局 KML＋縣市端名單（涵蓋不齊） */
+  smokeFreePlaces: boolean;
+  /** 指定吸菸區（臺北市衛生局 177504，267 處） */
+  designatedSmokingAreas: boolean;
+  /** 空杯回收點（臺北市環保局 178764，1,392 處） */
+  cupRecyclePoints: boolean;
+  /** 勞保局辦事處（勞保局 6061，24 處） */
+  laborInsuranceOffices: boolean;
+  /** 就業服務據點（勞動力發展署 24562，385 處） */
+  employmentServiceSites: boolean;
+  /** 稅務機關（國稅局五局＋7 縣市地方稅務機關，160 處） */
+  taxOffices: boolean;
   /** 台灣圖層延伸 B7（2026-11-21）客語生活學校：客委會 162475，715 校上圖（另 107 校未定位） */
   hakkaLivingSchools: boolean;
   /** 台灣圖層延伸 B7 砂石碎解洗選場：地調礦業中心 32708，243 處上圖（另 85 筆未定位） */
@@ -1982,7 +2007,9 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   trafficAccidentYearly: boolean;     // 1,600 A1 死亡事故年度累積（114 年靜態）
   accidentTaipei: boolean;            // 22,918 北市事故點（A1+A2 多年累積）
   a1AccidentRealtime: boolean;        // realtime.traffic_accidents_a1 每 12h（rpc_a1_by_bbox）
-  trafficAccidents2025: boolean;     // G36 2025 A1／A2 事故 321,534 點（PMTiles）
+  trafficAccidents2025: boolean;     // G36 2025 A1／A2 事故 403,046 點（PMTiles，177136 全年檔）
+  trafficAccidents2026: boolean;     // 2026（115 年）A1／A2 事故 320,091 點（PMTiles，A1 到 11/23、A2 到 11/02）
+  trafficAccidentsTaichungA3: boolean;     // 臺中市 115 年 1–9 月 A3（僅財損）事故 52,079 點（PMTiles，僅臺中）
   investigationBureau: boolean;       // 29 調查局所屬
   antiCorruptionOffice: boolean;      // 66 廉政署（central/local）
   immigrationOffice: boolean;         // 25 移民署服務站

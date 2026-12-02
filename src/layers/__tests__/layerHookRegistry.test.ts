@@ -167,7 +167,7 @@ const NO_HOOK_LEDGER = new Set<string>([
   "funeralFacilities", "funeralOperators", "govServiceOffices", "iPostBoxes",
   "immigrationOffice", "internetExchangePoints", "anfrWirelessSites", "osmCommunicationSites", "ripeAtlasProbes", "ooklaMobilePerformance", "ooklaFixedPerformance",
   "ooklaMobileTaiwan", "ooklaFixedTaiwan", "investigationBureau", "landingStations", "livestockFeed",
-  "disasterResourceSites", "emergencyHospitals", "firingNoticeAreas", "livestockMarket", "nuclearEpzEvacuation", "trafficAccidents2025", "jpTrafficAccidents2025", "tsunamiSirens", "medHospital", "mountainHuts", "mountainRescueIncidents", "parksTaipei",
+  "disasterResourceSites", "emergencyHospitals", "firingNoticeAreas", "livestockMarket", "nuclearEpzEvacuation", "trafficAccidents2025", "trafficAccidents2026", "trafficAccidentsTaichungA3", "jpTrafficAccidents2025", "tsunamiSirens", "medHospital", "mountainHuts", "mountainRescueIncidents", "parksTaipei",
   "performingVenues", "policeStation", "postOffices", "prosecutorsOffice",
   "protectedTreesNational", "publicLibraries", "publicToilets", "religionAncestralHalls",
   "religionChurches", "religionFoundations", "religionOtherWorship", "religionTop100",
@@ -235,6 +235,8 @@ const NO_HOOK_LEDGER = new Set<string>([
   "fireworksSites", // G53 批 2／3（2026-11-10）：atlas overlay，無 hook
   "mountainMobileImprovement", "ecoLabelHotels", // 台灣圖層延伸 B2（2026-11-20）：atlas overlay，無 hook
   "namrBuoys", "towingYards", "swcOutdoorClassrooms", "swcEcoCheckZones", "airportHeightSurfaces", "landOfficeJurisdiction", "npSpeciesSites", // 台灣圖層延伸 B3（2026-11-20）：atlas overlay，無 hook
+  "itaiwanHotspots", // 通訊缺口補資料（2026-12-01）：atlas overlay，無 hook
+  "smokeFreePlaces", "designatedSmokingAreas", "cupRecyclePoints", "laborInsuranceOffices", "employmentServiceSites", "taxOffices", // 菸害空間、空杯回收、便民據點（2026-12-01）：atlas overlay，無 hook
   "hakkaLivingSchools", "sandGravelPlants", "countyWelfarePoints", "evMotorcycleCharging", "countyStreetlights", // 台灣圖層延伸 B7（2026-11-21）：atlas overlay，無 hook
   "vehicleInspectionOffices", // G53 批 2／3（2026-11-10）：atlas overlay，無 hook
   // 文化幣藝文消費點 G23：純 OVERLAY_REGISTRY 靜態 GeoJSON，無 React data hook。

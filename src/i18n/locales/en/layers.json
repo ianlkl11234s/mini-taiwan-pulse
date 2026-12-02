@@ -1238,6 +1238,7 @@
   "layer.marineWildlifeAreas": "Marine Wildlife Habitat & Protected Areas",
   "layer.marineEcologicalMonitoringSites": "Marine Ecosystem Survey Sites",
   "layer.trafficAccidents2025": "A1/A2 Traffic Accidents",
+  "layer.trafficAccidents2026": "A1/A2 Traffic Accidents",
   "layer.exclusiveFisheryRightAreas": "Exclusive Fishery Right Areas",
   "layer.toxicChemicalFacilities": "Toxic Chemical Operating Sites",
   "layer.majorOccupationalAccidents": "Major Occupational Accidents",
@@ -1479,5 +1480,19 @@
   "layer.guPowerGrid": "Power Lines & Substations (Guam)",
   "layer.guRenewables": "Wind Turbines & Solar (Guam)",
   "layer.guFuelStations": "Fuel Stations (Guam)",
-  "layer.guPetroleum": "Oil & Gas Facilities (Guam)"
+  "layer.guPetroleum": "Oil & Gas Facilities (Guam)",
+  "layer.itaiwanHotspots": "iTaiwan Public Wi-Fi Hotspots",
+  "layer.statsParkGreenspaceAreaTownship": "Park, green space and plaza area (township)",
+  "layer.statsParkGreenspacePerResidentTownship": "Park, green space and plaza area per resident (township)",
+  "layer.statsLandUseClassAreaTownship": "Land use area by primary class (township)",
+  "layer.statsNhiDisabledInsuredTownship": "People with disabilities in NHI Categories 5 and 6 (township)",
+  "layer.statsNhiDisabledInsuredPer1000Township": "People with disabilities in NHI Categories 5 and 6 per 1,000 residents (township)",
+  "layer.statsMobileBaseStationLicencesTownship": "Mobile base station licences (township)",
+  "layer.smokeFreePlaces": "Smoke-Free Places",
+  "layer.designatedSmokingAreas": "Designated Smoking Areas",
+  "layer.cupRecyclePoints": "Beverage Cup Recycling Points",
+  "layer.laborInsuranceOffices": "Bureau of Labor Insurance Offices",
+  "layer.employmentServiceSites": "Employment Service Sites",
+  "layer.taxOffices": "Tax Offices",
+  "layer.trafficAccidentsTaichungA3": "Taichung A3 Crashes"
 }

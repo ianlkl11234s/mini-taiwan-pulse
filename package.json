@@ -1,7 +1,7 @@
 {
   "name": "mini-taiwan-pulse",
   "private": true,
-  "version": "2.52.0",
+  "version": "2.53.0",
   "type": "module",
   "packageManager": "npm@11.4.2",
   "scripts": {
@@ -89,7 +89,8 @@
     "typescript": "~5.7.0",
     "vite": "^6.1.0",
     "vite-node": "^3.2.4",
-    "vitest": "^4.1.12"
+    "vitest": "^4.1.12",
+    "world-atlas": "^2.0.2"
   },
   "overrides": {
     "minimatch": "^11.0.1"
