@@ -122,5 +122,13 @@
   "legend.water.gbNationEngland": "イングランド",
   "legend.water.gbNationWales": "ウェールズ",
   "legend.water.gbNationScotland": "スコットランド",
-  "legend.water.gbNationNi": "北アイルランド"
+  "legend.water.gbNationNi": "北アイルランド",
+  "legend.water.stormPipe": "管路（線幅＝実際の管径）",
+  "legend.water.stormPipeUnknown": "管径不明",
+  "legend.water.stormManhole": "マンホール（街区まで拡大で表示）",
+  "legend.water.stormFarWidth": "縮小時の最小線幅（管径別）",
+  "legend.water.stormScaleNote": "最大まで拡大すると、地図上の管幅は地下の実際の管径と同じ（1:1。円管は直径、ボックスカルバートは幅）。",
+  "legend.water.stormManholeNote": "蓋の大きさ：嘉義市は出典の値、台北・桃園は値がないため一般的な 0.6 m と仮定。",
+  "legend.water.stormCoverage": "台北市・桃園市・嘉義市のみ。その他の県市は対象外。",
+  "legend.water.stormMultiCellNote": "多連の管・カルバート（約 1,000 区間）は出典の幅をそのまま描画し連数は掛けない。出典の幅が 1 連分の可能性があり、実際の総幅はより広いことがある。"
 }

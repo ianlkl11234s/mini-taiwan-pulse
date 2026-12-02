@@ -490,6 +490,7 @@ export const LAYER_SOURCE_INFO_DATA: Record<string, LayerSourceInfo> = extensibl
   wasteTruck: { org: "臺北市環保局、新北市環保局", license: "政府資料開放授權 OGDL-Taiwan-1.0", url: "https://data.ntpc.gov.tw/datasets?category=%E7%92%B0%E4%BF%9D", from: "catalog" },
   water1944Taipei: { org: { "zh-TW": "中研院人社中心 GIS 專題中心", en: { key: "enum.atlasOrg.sinicaGis" }, ja: { key: "enum.atlasOrg.sinicaGis" } }, license: { key: "legend.atlas.licenseSinicaCcByNc" }, from: "legend" },
   waterBasins: { org: "水利署地理資訊中心 GIC", license: "政府資料開放授權條款 1.0", url: "https://gic.wra.gov.tw/gis/gic/API/Google/DownLoad.aspx?fname=BASIN&filetype=SHP", from: "catalog" },
+  stormDrainage: { org: "臺北市政府工務局水利工程處、桃園市政府水務局、嘉義市政府", license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/145829", asOf: "2026-12-02", from: "popup" },
   waterCanals: { org: "宜蘭農田水利管理處 ArcGIS Portal", license: "政府公開資料（ArcGIS Portal 公開分享）", url: "https://portal.iaila.nat.gov.tw/portal/sharing/rest/content/items/66df76dbfad04cddb51bc78f6bd70bd5/data", from: "catalog" },
   waterEffluentLive: { org: { key: "popup.environmentLayer.srcEffluent" }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/35105", from: "popup" },
   waterFacilities: { org: "OpenStreetMap", license: "ODbL 1.0", url: "https://overpass-api.de/api/interpreter", from: "catalog" },

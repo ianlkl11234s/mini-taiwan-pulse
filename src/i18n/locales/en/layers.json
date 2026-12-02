@@ -1494,5 +1494,6 @@
   "layer.laborInsuranceOffices": "Bureau of Labor Insurance Offices",
   "layer.employmentServiceSites": "Employment Service Sites",
   "layer.taxOffices": "Tax Offices",
-  "layer.trafficAccidentsTaichungA3": "Taichung A3 Crashes"
+  "layer.trafficAccidentsTaichungA3": "Taichung A3 Crashes",
+  "layer.stormDrainage": "Storm Drains (true pipe size)"
 }

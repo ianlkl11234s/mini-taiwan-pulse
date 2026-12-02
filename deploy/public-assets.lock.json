@@ -4154,6 +4154,13 @@
    "s3_key": "deploy-assets/geo/station_polygons.geojson"
   },
   {
+   "path": "public/geo/storm_drainage_20261202.pmtiles",
+   "bytes": 11821434,
+   "sha256": "5f743d60601423180abb59f90cc09e60cd99be038c24a4a65770e70f00f56250",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/storm_drainage_20261202.pmtiles"
+  },
+  {
    "path": "public/geo/submarine_cables.geojson",
    "bytes": 117160,
    "sha256": "763f7e1a4f108a2d36c9e4b2e3adcdb1926bf422afc2b64bfb07dfb7398b1e44",
