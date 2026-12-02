@@ -14,6 +14,7 @@ import {
 } from "../../state/longTermBarStore";
 import type { DailyIntradayAdapter } from "./adapters";
 import { layerDisplayName, periodLabel } from "./longTermText";
+import { useChartTooltip } from "../ChartHoverTooltip";
 import "./longTermBar.css";
 
 const BARS_H = 80;
@@ -268,6 +269,7 @@ function IntradayTrack({ layerKey, intraday, detail, isToday, slot, color, isDar
   const hatchId = `lti-thatch-${useId().replace(/:/g, "")}`;
   const dragging = useRef(false);
   const [hover, setHover] = useState<number | null>(null);
+  const tip = useChartTooltip();
   const text = isDark ? COLORS.textDefault : LIGHT.textDefault;
   const strong = isDark ? COLORS.textStrong : LIGHT.textStrong;
   const dim = isDark ? COLORS.textDim : LIGHT.textDim;
@@ -324,6 +326,13 @@ function IntradayTrack({ layerKey, intraday, detail, isToday, slot, color, isDar
     const x0 = (xAt(seg.from) + sw / 2).toFixed(1), x1 = (xAt(seg.to) + sw / 2).toFixed(1), y0 = (PAD.t + ih).toFixed(1);
     return { area: `M${x0},${y0}L${pts.join("L")}L${x1},${y0}Z`, line: `M${pts.join("L")}` };
   };
+  const showTip = (s: number, clientX: number, clientY: number) => {
+    const v = s <= end ? valueAt(s) : null;
+    tip.show(clientX, clientY, {
+      title: hm(s * m),
+      rows: [v == null ? { value: s <= end ? t("longTerm.intraday.slotNoData", { time: "" }).trim() : "—" } : { dot: color, value: adapter.slotValueText(v, i18n) }],
+    });
+  };
   const slotText = (s: number) => {
     const v = valueAt(s);
     if (s > end) return hm(s * m);
@@ -346,14 +355,19 @@ function IntradayTrack({ layerKey, intraday, detail, isToday, slot, color, isDar
   const hx = hover == null ? 0 : xAt(hover) + sw / 2;
 
   return (
-    <div ref={wrapRef} style={{ width: "100%", position: "relative" }}>
+    <div ref={wrapRef} style={{ width: "100%" }}>
       <svg width={w} height={chartH} role="slider" tabIndex={0} className="ltb-focus"
         aria-label={t("longTerm.intraday.trackLabel", { date: dateText })} aria-valuemin={0} aria-valuemax={N - 1} aria-valuenow={slot}
         aria-valuetext={slotText(slot)} onKeyDown={onKey}
         style={{ display: "block", userSelect: "none", touchAction: "none", cursor: "ew-resize" }}
         onPointerDown={(e) => { dragging.current = true; e.currentTarget.setPointerCapture(e.pointerId); onPointer(e); }}
-        onPointerMove={(e) => { setHover(slotAt(e.clientX, e.currentTarget)); if (dragging.current) onPointer(e); }}
-        onPointerLeave={() => setHover(null)}
+        onPointerMove={(e) => {
+          const s = slotAt(e.clientX, e.currentTarget);
+          setHover(s);
+          showTip(s, e.clientX, e.clientY);
+          if (dragging.current) onPointer(e);
+        }}
+        onPointerLeave={() => { setHover(null); tip.hide(); }}
         onPointerUp={() => { dragging.current = false; }}
         onPointerCancel={() => { dragging.current = false; }}>
         <defs>
@@ -393,18 +407,11 @@ function IntradayTrack({ layerKey, intraday, detail, isToday, slot, color, isDar
           );
         })}
         <text x={PAD.l - 5} y={chartH - 3} fill={dim} fontSize={FONT_SIZE.xs} textAnchor="end">{t("longTerm.intraday.hourAxis")}</text>
-        {hover != null && hover !== slot && <line x1={hx} x2={hx} y1={PAD.t} y2={PAD.t + ih} stroke={strong} strokeOpacity={0.5} strokeDasharray="2 2" pointerEvents="none" />}
         {hover != null && hv != null && <circle cx={hx} cy={yAt(hv)} r={3} fill={strong} pointerEvents="none" />}
         <line x1={cx} x2={cx} y1={PAD.t - 3} y2={PAD.t + ih + 3} stroke={color} strokeWidth={2} />
         <circle cx={cx} cy={valueAt(slot) != null ? yAt(valueAt(slot)!) : PAD.t + ih / 2} r={5} fill={color} stroke={strong} strokeWidth={1} />
       </svg>
-      {hover != null && (
-        <div role="tooltip" style={{
-          position: "absolute", top: 0, left: Math.max(0, Math.min(w - 160, hx + 8)), pointerEvents: "none", whiteSpace: "nowrap",
-          fontSize: FONT_SIZE.sm, fontFamily: FONT_DATA, color: strong, padding: "1px 6px", borderRadius: RADIUS.sm,
-          background: isDark ? CONTROL.bg : LIGHT.controlBg, border: `1px solid ${axis}`,
-        }}>{slotText(hover)}</div>
-      )}
+      {tip.node}
     </div>
   );
 }
