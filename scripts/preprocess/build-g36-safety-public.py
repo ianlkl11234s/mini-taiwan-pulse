@@ -2,8 +2,11 @@
 """G36 消防、民防、情勢與交通事故圖層：原始檔 → public/ 靜態資產（2026-10-31）。
 
 子命令（可只跑其中幾個）：
-  accidents   analytics environment/traffic_accident/traffic_accident_by_incident.geojson
-              → public/geo/traffic_accidents_2025.pmtiles（gitignored，走 S3 deploy-assets geo/ 鏡像）
+  accidents2025  analytics transportation/npa_accident_incidents_2025/traffic_accident_by_incident_2025.geojson（177136 全年檔）
+              → public/geo/traffic_accidents_2025_v2.pmtiles（gitignored，走 S3 deploy-assets geo/ 鏡像）
+              （v1 traffic_accidents_2025.pmtiles 是 2025-12 從 12197 月檔做的，只到 2025-11-17，保留不覆寫）
+  accidents2026  analytics transportation/npa_accident_incidents_2026/traffic_accident_by_incident_2026.geojson（57023＋57024）
+              → public/geo/traffic_accidents_2026_v1.pmtiles（同上；來源是滾動檔，重做時用 v2、v3…新檔名，不覆寫）
   hydrants    analytics fire/hydrants/hydrants.csv（臺北自來水事業處＋高雄市消防局，既有 69,839 點）
               ＋台水 data.gov.tw 44642 prot7.zip（19 縣市；種類編碼 0–5 依資料資源說明轉中文型式）→ public/geo/fire_hydrants_national_v2.pmtiles（gitignored）
   tsunami     data.gov.tw 34102 → public/hazards/tsunami_sirens.geojson
@@ -26,7 +29,7 @@ TWD97 換算用 ogr2ogr（本機沒有 pyproj）：台水的澎湖用 TM2 119 �
 
 用法：
   python3 scripts/preprocess/build-g36-safety-public.py --raw <下載目錄> \
-      --analytics ../taipei-gis-analytics/data/processed accidents hydrants tsunami nuclear resources firing
+      --analytics ../taipei-gis-analytics/data/processed accidents2025 accidents2026 hydrants tsunami nuclear resources firing
 需要 tippecanoe、tippecanoe-decode、ogr2ogr 在 PATH。
 """
 from __future__ import annotations
@@ -80,14 +83,15 @@ def twd97_to_wgs84(rows: list[tuple[str, float, float]], epsg: int) -> dict[str,
             return {r["k"]: (float(r["X"]), float(r["Y"])) for r in csv.DictReader(fh)}
 
 
-def tippecanoe_points(features: list[dict], out: Path, layer: str, zmin: int, zmax: int, base_zoom: int) -> None:
+def tippecanoe_points(features: list[dict], out: Path, layer: str, zmin: int, zmax: int, base_zoom: int, max_tile_bytes: int | None = None) -> None:
     """點 PMTiles：base_zoom 以上保留全部點（之後逐 zoom 稽核），以下只給熱區用、允許抽稀。"""
     with tempfile.TemporaryDirectory() as tmp:
         mid = Path(tmp) / f"{layer}.geojson"
         write_collection(mid, features)
         out.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(["tippecanoe", "-o", str(out), "--force", "-l", layer, "-Z", str(zmin), "-z", str(zmax),
-                        "-B", str(base_zoom), "-r1", "--drop-densest-as-needed", "--quiet", str(mid)], check=True)
+                        "-B", str(base_zoom), "-r1", "--drop-densest-as-needed", "--quiet",
+                        *(["-M", str(max_tile_bytes)] if max_tile_bytes else []), str(mid)], check=True)
     audit_full_zoom(out, len(features), base_zoom, zmax)
     print(f"  {out.relative_to(ROOT)} {out.stat().st_size:,} B")
 
@@ -109,8 +113,8 @@ def audit_full_zoom(pmtiles: Path, expected: int, zmin: int, zmax: int) -> None:
 VEHICLES = ["機車", "小客車", "小貨車", "大客車", "大貨車", "曳引車", "半聯結車", "全聯結車", "特種車", "慢車", "人", "軍車", "其他"]
 
 
-def build_accidents(analytics: Path, _raw: Path) -> None:
-    src = analytics / "environment/traffic_accident/traffic_accident_by_incident.geojson"
+def build_accidents(analytics: Path, year: int, out_name: str) -> None:
+    src = analytics / f"transportation/npa_accident_incidents_{year}/traffic_accident_by_incident_{year}.geojson"
     data = json.loads(src.read_text(encoding="utf-8"))
     features, dropped = [], []
     counts = collections.Counter()
@@ -131,8 +135,17 @@ def build_accidents(analytics: Path, _raw: Path) -> None:
             "dead": p["death_count"], "inj": p["injury_count"], "parties": p["party_count"],
             "cause": p["cause_main"], "cause_sub": p["cause_sub"], "unit": p["police_station"], "veh": veh,
         }))
-    print(f"[accidents] {counts} 共 {len(features)}；座標在台灣外框外剔除 {len(dropped)}：{dropped}")
-    tippecanoe_points(features, ROOT / "public/geo/traffic_accidents_2025.pmtiles", "traffic_accidents_2025", 5, 12, 12)
+    print(f"[accidents{year}] {counts} 共 {len(features)}；座標在台灣外框外剔除 {len(dropped)}：{dropped}")
+    # 2025 全年檔 40 萬點，市中心 z12 單磚會超過預設 500 KB 上限而被 drop-densest 丟點 → 放寬到 700 KB，稽核逐點確認
+    tippecanoe_points(features, ROOT / "public/geo" / out_name, f"traffic_accidents_{year}", 5, 12, 12, max_tile_bytes=700_000)
+
+
+def build_accidents_2025(analytics: Path, _raw: Path) -> None:
+    build_accidents(analytics, 2025, "traffic_accidents_2025_v2.pmtiles")
+
+
+def build_accidents_2026(analytics: Path, _raw: Path) -> None:
+    build_accidents(analytics, 2026, "traffic_accidents_2026_v1.pmtiles")
 
 
 # ── 2. 消防栓全國（既有臺北水處／高雄消防局＋台水 19 縣市）────────────────
@@ -454,7 +467,7 @@ def build_firing(_analytics: Path, raw: Path) -> None:
     write_collection(ROOT / "public/marine/firing_notice_areas.geojson", feats)
 
 
-BUILDERS = {"accidents": build_accidents, "hydrants": build_hydrants, "tsunami": build_tsunami,
+BUILDERS = {"accidents2025": build_accidents_2025, "accidents2026": build_accidents_2026, "hydrants": build_hydrants, "tsunami": build_tsunami,
             "nuclear": build_nuclear, "resources": build_resources, "firing": build_firing}
 
 if __name__ == "__main__":

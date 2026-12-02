@@ -960,6 +960,8 @@ export type GeneratedStaticKey =
   | "legend.civic.toiletTitle"
   | "legend.civic.trafficAccidents2025Note"
   | "legend.civic.trafficAccidents2025Period"
+  | "legend.civic.trafficAccidents2026Note"
+  | "legend.civic.trafficAccidents2026Period"
   | "legend.civic.tsunamiSirensNote"
   | "legend.civic.tsunamiSirensRow"
   | "legend.civic.welfarePointsNote"
