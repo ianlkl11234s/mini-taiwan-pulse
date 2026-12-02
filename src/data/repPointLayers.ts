@@ -93,7 +93,7 @@ export const REP_POINT_LAYERS: readonly RepPointLayer[] = [
   // 台灣圖層延伸 B3（2026-11-20）：一級生態檢核區面積合計約台灣陸域六成 → 拉遠代表點、面 z8 起；預設面
   R({ key: "swcEcoCheckZones", sourceId: "swc-eco-check-zones", file: "hazards/swc_eco_check_zones_159097_points.pmtiles", sourceLayer: "swc_eco_check_zones_points", count: 2_173, def: "polygon" }),
   // 菸害空間（2026-12-01）：點檔 6,673 點（北市面取代表點、線取中點＋縣市候選），預設點；面檔只有臺北市
-  R({ key: "smokeFreePlaces", sourceId: "smoke-free-places", file: "harm_reduction/smoke_free_places_points_20261202.pmtiles", sourceLayer: "smoke_free_places", count: 6_673, def: "point", maxzoom: 14 }),
+  R({ key: "smokeFreePlaces", sourceId: "smoke-free-places", file: "harm_reduction/smoke_free_places_points_20261203.pmtiles", sourceLayer: "smoke_free_places", count: 6_673, def: "point", maxzoom: 14 }),
   // ── 台灣：GeoJSON registry 圖層（前端算代表點；小而零散／保護區類預設點，大範圍面預設面） ──
   G({ key: "importantWetlands", sourceId: "important-wetlands", count: 89, def: "point" }),
   G({ key: "importantWetlandZones", sourceId: "important-wetland-zones", count: 578, def: "polygon" }),
