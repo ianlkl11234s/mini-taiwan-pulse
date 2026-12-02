@@ -16,8 +16,8 @@ const st = (t: L3) => ({ "zh-TW": t.zh, en: t.en, ja: t.ja });
 const COUNTRY = { JP: l3("日本", "Japan", "日本"), KR: l3("南韓", "South Korea", "韓国") } as const;
 const OSM_DATE = { JP: "2026-11-30", KR: "2026-10-30" } as const;
 const FOREST = "#0c9743";
-const WOOD = "#00b6a6";
-const BOTH = "#7fbf3f";
+const WOOD = "#4d9e3a";
+const BOTH = "#a3c94a";
 
 export function osmForestSpec<K extends string>(cc: ForestCountry, key: K, count: number): PhLayerSpec<K> {
   const low = cc.toLowerCase();
