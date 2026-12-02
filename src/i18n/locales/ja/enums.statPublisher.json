@@ -31,5 +31,8 @@
   "enum.statPublisher.Mini Taiwan Pulse 整理（政府開放資料平台目錄）": "Mini Taiwan Pulse 編集（政府オープンデータポータル目録）",
   "enum.statPublisher.台灣電力股份有限公司": "台湾電力会社",
   "enum.statPublisher.經濟部商業發展署（GCIS）": "経済部商業発展署（GCIS）",
-  "enum.statPublisher.內政部地政司（實價登錄）；地址 geocode 用 TGOS": "内政部地政司（実価登録）；住所のジオコードは TGOS"
+  "enum.statPublisher.內政部地政司（實價登錄）；地址 geocode 用 TGOS": "内政部地政司（実価登録）；住所のジオコードは TGOS",
+  "enum.statPublisher.內政部國土測繪中心": "内政部国土測量センター",
+  "enum.statPublisher.衛生福利部中央健康保險署": "衛生福利部中央健康保険署",
+  "enum.statPublisher.國家通訊傳播委員會": "国家通信放送委員会"
 }

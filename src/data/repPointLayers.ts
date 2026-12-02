@@ -63,7 +63,7 @@ export const REP_POINT_LAYERS: readonly RepPointLayer[] = [
   R({ key: "aquacultureWaterUnion", sourceId: "aquaculture-water-satellite-union", file: "fishery/aquaculture_water_sat_union_points.pmtiles", sourceLayer: "aquaculture_water_satellite_union_points", count: 6870, def: "point" }),
   R({ key: "aquacultureIntegrated", sourceId: "aquaculture-integrated", file: "fishery/aquaculture_integrated_points.pmtiles", sourceLayer: "aquaculture_integrated_points", count: 20212, def: "point", heatIntensity: 0.3 }),
   R({ key: "treePitsTaipei", sourceId: "tree-pits-taipei", file: "urban/tree_pits_taipei_points.pmtiles", sourceLayer: "tree_pits_taipei_points", count: 56720, def: "point", heatIntensity: 0.03 }),
-  R({ key: "urbanZoningTaipei", sourceId: "urban-zoning-taipei", file: "urban/urban_zoning_taipei_points.pmtiles", sourceLayer: "urban_zoning_taipei_points", count: 15518, def: "polygon", heatIntensity: 0.12 }),
+  R({ key: "urbanZoningTaipei", sourceId: "urban-zoning-taipei", file: "urban/urban_zoning_taipei_points_20261201.pmtiles", sourceLayer: "urban_zoning_taipei_points", count: 15514, def: "polygon", heatIntensity: 0.12 }),
   R({ key: "urbanZoningNewTaipei", sourceId: "urban-zoning-newtaipei", file: "urban/urban_zoning_newtaipei_points.pmtiles", sourceLayer: "urban_zoning_newtaipei_points", count: 34190, def: "polygon", heatIntensity: 0.06 }),
   R({ key: "nonUrbanZoning", sourceId: "non-urban-zoning", file: "urban/non_urban_zoning_points.pmtiles", sourceLayer: "non_urban_zoning_points", count: 68220, def: "polygon" }),
   R({ key: "ecoNetworkZones", sourceId: "eco-network-zones", file: "agriculture/eco_network_zones_points.pmtiles", sourceLayer: "eco_network_zones_points", count: 12, def: "polygon" }),

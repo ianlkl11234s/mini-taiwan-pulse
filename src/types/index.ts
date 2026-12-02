@@ -1,4 +1,11 @@
+import type { NoDataKey } from "../countries/no/keys";
+import type { EeDataKey } from "../countries/ee/keys";
+import type { NlDataKey } from "../countries/nl/keys";
+import type { ChDataKey } from "../countries/ch/keys";
+import type { LuDataKey } from "../countries/lu/keys";
 import type { PackLayerKey, PackPopupType } from "../countries/packKeys";
+import type { UsDataKey } from '../data/usDataKeys';
+import type { UstAreaKey, UstDataKey } from '../data/ustDataKeys';
 import type { JpLayerKey } from "../countries/jp/keys";
 import type { IdLayerKey } from "../countries/id/keys";
 import type { VnLayerKey } from "../countries/vn/keys";
@@ -177,6 +184,7 @@ export type ExpandableLayerKey =
   | "mountainMobileImprovement" // 台灣圖層延伸 B2（2026-11-20）
   | "ecoLabelHotels" // 台灣圖層延伸 B2（2026-11-20）
   | "namrBuoys" | "towingYards" | "swcOutdoorClassrooms" | "swcEcoCheckZones" | "airportHeightSurfaces" | "landOfficeJurisdiction" | "npSpeciesSites" // 台灣圖層延伸 B3（2026-11-20）
+  | "itaiwanHotspots" // 通訊缺口補資料（2026-12-01）
   | "hakkaLivingSchools" | "sandGravelPlants" | "countyWelfarePoints" | "evMotorcycleCharging" | "countyStreetlights" // 台灣圖層延伸 B7（2026-11-21）
   | "freewaySpecialSections" | "freewayRoadsideDevices" | "freewayRoadkill" | "freewayEcoFacilities" | "freewayEcoSurveyFlora" // 國道靜態批（2026-11-24）
   | "freewayEcoSurveyFauna" // 國道靜態批（2026-11-24）：保育類位置已模糊至 1 km 方格
@@ -486,6 +494,8 @@ export type ExpandableLayerKey =
   | CnDataKey | CnRasterKey
   | CaWaveKey
   // 國家包的圖層（是否可展開由 manifest 的 expandable 決定）
+  | UstAreaKey | UstDataKey
+  | "usAdminBoundaries" | "usPopulation" | UsDataKey
   | PackLayerKey;
 
 /** 渲染模式：3D（Three.js 含高度）或 2D（Mapbox 原生平面） */
@@ -968,6 +978,7 @@ export interface FeatureInfo {
     | "airportHeightSurfaces"
     | "landOfficeJurisdiction"
     | "npSpeciesSites"
+    | "itaiwanHotspots"
     | "hakkaLivingSchools"
     | "sandGravelPlants"
     | "countyWelfarePoints"
@@ -1085,6 +1096,8 @@ export interface FeatureInfo {
     // 與 Agent 協作：暫時分析結果（MainMapConnection 點擊 → 停靠面板；非 manifest 圖層）
     | "analysisResult"
     // 搬進國家包的 popup 類型（各國 popupTypes.ts，codemod 產生）
+    | UstAreaKey | UstDataKey
+    | "usAdminBoundaries" | "usPopulation" | UsDataKey
     | PackPopupType;
   properties: Record<string, unknown>;
   /** 點擊位置 (lng, lat)，給「選中光暈」用 */
@@ -1093,7 +1106,9 @@ export interface FeatureInfo {
 
 // ── 圖層控制 ──
 
-export interface LayerVisibility extends Record<KrDataKey | IeDataKey | PhDataKey | PhRasterKey | VnDataKey | VnRasterKey | ThDataKey | ThRasterKey | IdDataKey | IdRasterKey | CnDataKey | CnRasterKey | CaWaveKey | ComparisonStatisticsLayerKey | LaborStatisticsLayerKey | EnvironmentStatisticsLayerKey | DemographicsStatisticsLayerKey | AddictionStatisticsLayerKey | LandslideStatisticsLayerKey | AtlasStatisticsLayerKey | GbLayerKey | IeLayerKey | KrLayerKey | CaLayerKey | ThLayerKey | PhLayerKey | VnLayerKey | IdLayerKey | JpLayerKey, boolean> {
+export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKey | NlDataKey | ChDataKey | LuDataKey | UstAreaKey | UstDataKey | KrDataKey | IeDataKey | PhDataKey | PhRasterKey | VnDataKey | VnRasterKey | ThDataKey | ThRasterKey | IdDataKey | IdRasterKey | CnDataKey | CnRasterKey | CaWaveKey | ComparisonStatisticsLayerKey | LaborStatisticsLayerKey | EnvironmentStatisticsLayerKey | DemographicsStatisticsLayerKey | AddictionStatisticsLayerKey | LandslideStatisticsLayerKey | AtlasStatisticsLayerKey | GbLayerKey | IeLayerKey | KrLayerKey | CaLayerKey | ThLayerKey | PhLayerKey | VnLayerKey | IdLayerKey | JpLayerKey, boolean> {
+  usAdminBoundaries: boolean;
+  usPopulation: boolean;
   statsWasteRecyclingRate: boolean;
   statsEducationCountyInstitutionCount: boolean;
   statsEducationCountyTeacherCount: boolean;
@@ -1569,6 +1584,8 @@ export interface LayerVisibility extends Record<KrDataKey | IeDataKey | PhDataKe
   landOfficeJurisdiction: boolean;
   /** 台灣圖層延伸 B3 國家公園物種調查點位：國家公園署 73252，144,228 點 */
   npSpeciesSites: boolean;
+  /** 通訊缺口補資料（2026-12-01）iTaiwan 公共 Wi-Fi 熱點：data.gov.tw 5962，14,719 筆登記 */
+  itaiwanHotspots: boolean;
   /** 台灣圖層延伸 B7（2026-11-21）客語生活學校：客委會 162475，715 校上圖（另 107 校未定位） */
   hakkaLivingSchools: boolean;
   /** 台灣圖層延伸 B7 砂石碎解洗選場：地調礦業中心 32708，243 處上圖（另 85 筆未定位） */

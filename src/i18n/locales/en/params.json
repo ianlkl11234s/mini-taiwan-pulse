@@ -407,6 +407,7 @@
   "param.關聯線（非移動或因果）": "Related-event links (not movement or cause)",
   "param.包含 AI 初判／待判斷": "Include AI preliminary / pending",
   "param.僅顯示臺灣相關（直接／間接）": "Taiwan-related only (direct / indirect)",
+  "param.只看同一故事": "Same stories only",
   "param.包含 AI 判為雜訊的報導": "Include reports AI marked as noise",
   "param.拖尾": "Trail",
   "param.30 分鐘": "30 minutes",
@@ -3219,5 +3220,11 @@
   "param.BWP 分區 F（共 6 區，名稱見 popup）": "BWP sub-area F (6 in total; names in popup)",
   "param.近 1 年（2025–2026）": "Last 1 year (2025–2026)",
   "param.近 5 年（2022–2026）": "Last 5 years (2022–2026)",
-  "param.全部（2009–2026）": "All (2009–2026)"
+  "param.全部（2009–2026）": "All (2009–2026)",
+  "param.屬地界（Territory）": "Territory",
+  "param.市（Municipio，78）": "Municipio (78)",
+  "param.區（Barrio，901）": "Barrio (901)",
+  "param.島界（Territory）": "Territory",
+  "param.村（Village，19）": "Village (19)",
+  "param.普查區塊群（Block Group，218）": "Census block group (218)"
 }

@@ -272,26 +272,10 @@ describe("countries", () => {
     ["平壤", 125.75, 39.02],
     ["開城", 126.55, 37.97],
     ["海州", 125.72, 38.04],
-    ["西雅圖", -122.33, 47.61],
-    ["貝靈漢", -122.48, 48.75],
-    ["朱諾（阿拉斯加）", -134.42, 58.3],
-    ["安克拉治", -149.9, 61.22],
-    ["Ketchikan", -131.65, 55.34],
-    ["底特律", -83.05, 42.33],
-    ["水牛城", -78.88, 42.89],
-    ["羅徹斯特（紐約州）", -77.61, 43.16],
-    ["Watertown（紐約州）", -75.91, 43.97],
-    ["Plattsburgh", -73.45, 44.7],
-    ["Houlton（緬因）", -67.84, 46.13],
-    ["Marquette（密西根）", -87.4, 46.55],
-    ["明尼亞波利斯", -93.27, 44.98],
     ["努克（格陵蘭）", -51.72, 64.18],
     ["Thule（格陵蘭）", -68.7, 76.53],
     ["聖皮耶（法屬）", -56.18, 46.78],
     ["黃岐半島", 119.9, 26.33],
-    ["日內瓦", 6.14, 46.2],
-    ["洛桑", 6.63, 46.52],
-    ["巴塞爾", 7.59, 47.56],
     ["杜林", 7.68, 45.07],
     ["安道爾", 1.52, 42.51],
     ["巴塞隆納", 2.17, 41.39],
@@ -300,7 +284,6 @@ describe("countries", () => {
     ["蒙斯", 3.95, 50.45],
     ["圖爾奈", 3.39, 50.6],
     ["伊珀爾", 2.88, 50.85],
-    ["盧森堡", 6.13, 49.61],
     ["薩爾布呂肯", 7.0, 49.23],
     ["弗萊堡", 7.85, 47.99],
     ["卡爾斯魯厄", 8.4, 49.0],
@@ -332,6 +315,109 @@ describe("countries", () => {
     ["太平洋", 150, 20],
   ] as const)("%s 不屬於任何國家（鄰國或爭議海域）", (_name, lng, lat) => {
     expect(countryForPoint(lng, lat)).toBeUndefined();
+  });
+
+  // 美國第 0 波（2026-11-25）：50 州＋DC 歸美國（本土、阿拉斯加含阿留申西段、夏威夷含西北群島分框）；屬地不在 US
+  it.each([
+    ["西雅圖", -122.33, 47.61],
+    ["貝靈漢", -122.48, 48.75],
+    ["朱諾（阿拉斯加）", -134.42, 58.3],
+    ["安克拉治", -149.9, 61.22],
+    ["Ketchikan", -131.65, 55.34],
+    ["底特律", -83.05, 42.33],
+    ["水牛城", -78.88, 42.89],
+    ["羅徹斯特（紐約州）", -77.61, 43.16],
+    ["Watertown（紐約州）", -75.91, 43.97],
+    ["Plattsburgh", -73.45, 44.7],
+    ["Houlton（緬因）", -67.84, 46.13],
+    ["Marquette（密西根）", -87.4, 46.55],
+    ["明尼亞波利斯", -93.27, 44.98],
+    ["Honolulu（夏威夷）", -157.86, 21.31],
+    ["Hilo（夏威夷大島）", -155.09, 19.72],
+    ["Utqiagvik（阿拉斯加北端）", -156.79, 71.29],
+    ["Adak（阿留申）", -176.66, 51.88],
+    ["Key West（佛州）", -81.78, 24.56],
+    ["Brownsville（德州）", -97.5, 25.9],
+    ["El Paso（德州）", -106.49, 31.76],
+    ["Big Bend（德州）", -103.25, 29.25],
+    ["San Diego", -117.16, 32.72],
+    ["Washington, DC", -77.04, 38.9],
+  ] as const)("%s 屬於美國", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).toBe("US");
+  });
+
+  // 愛沙尼亞第 0 波（2026-12-01）：本土與島嶼歸愛沙尼亞；Narva 對岸 Ivangorod、Valga 對面 Valka、Pechory、Helsinki 不在 EE
+  it.each([
+    ["Tallinn", 24.75, 59.44], ["Tartu", 26.72, 58.38], ["Pärnu", 24.5, 58.39], ["Narva", 28.19, 59.38], ["Kohtla-Järve", 27.27, 59.4],
+    ["Viljandi", 25.59, 58.36], ["Valga", 26.05, 57.78], ["Võru", 27.0, 57.83], ["Kuressaare", 22.48, 58.25], ["Kärdla", 22.75, 59.0],
+    ["Haapsalu", 23.54, 58.94], ["Ruhnu", 23.26, 57.8], ["Prangli", 24.98, 59.62], ["Narva-Jõesuu", 28.04, 59.46],
+  ] as const)("%s 屬於愛沙尼亞", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).toBe("EE");
+  });
+  it.each([
+    ["Ivangorod（俄羅斯）", 28.22, 59.37], ["Valka（拉脫維亞）", 26.02, 57.77], ["Pechory（俄羅斯）", 27.61, 57.81], ["Helsinki（芬蘭）", 24.94, 60.17],
+    ["Riga（拉脫維亞）", 24.11, 56.95], ["Ainaži（拉脫維亞）", 24.36, 57.86], ["Pskov（俄羅斯）", 28.33, 57.82],
+  ] as const)("%s 不屬於愛沙尼亞", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).not.toBe("EE");
+  });
+
+  // 瑞士第 0 波（2026-12-01）：本土各州歸瑞士；判國框面積涵蓋 96.8%，法國邊境 12 個市鎮（Chancy 等）因法國先比對而判成 FR，是已知限制不測
+  it.each([
+    ["Zürich", 8.54, 47.37], ["Genève", 6.14, 46.2], ["Basel", 7.59, 47.56], ["Bern", 7.45, 46.95], ["Lausanne", 6.63, 46.52],
+    ["Lugano", 8.95, 46.0], ["St. Gallen", 9.37, 47.42], ["Chur", 9.53, 46.85], ["Sion", 7.36, 46.23], ["Zermatt", 7.75, 46.02],
+    ["Schaffhausen", 8.63, 47.7], ["Kreuzlingen", 9.17, 47.65], ["Chiasso", 9.03, 45.84], ["Scuol", 10.3, 46.8],
+  ] as const)("%s 屬於瑞士", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).toBe("CH");
+  });
+  it.each([
+    ["Annemasse（法國）", 6.24, 46.19], ["Konstanz（德國）", 9.17, 47.67], ["Como（義大利）", 9.08, 45.81], ["Vaduz（列支敦斯登）", 9.52, 47.14],
+    ["Lörrach（德國）", 7.66, 47.61], ["Büsingen（德國飛地）", 8.69, 47.697], ["Campione d'Italia（義大利飛地）", 8.97, 45.97],
+  ] as const)("%s 不屬於瑞士", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).not.toBe("CH");
+  });
+
+  // 盧森堡第 0 波（2026-12-01）：判國框 74 個、格網涵蓋 99.41%；邊境城鎮也要判成 LU，對岸德、法、比城鎮不判成 LU
+  it.each([
+    ["Luxembourg", 6.13, 49.61], ["Esch-sur-Alzette", 5.98, 49.495], ["Schengen", 6.365, 49.47], ["Wasserbillig", 6.5, 49.715],
+    ["Echternach", 6.42, 49.81], ["Clervaux", 6.03, 50.055], ["Vianden", 6.205, 49.935], ["Huldange", 6.015, 50.163],
+    ["Differdange", 5.89, 49.525], ["Remich", 6.367, 49.545], ["Ettelbruck", 6.1, 49.85],
+  ] as const)("%s 屬於盧森堡", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).toBe("LU");
+  });
+  it.each([
+    ["Perl（德國）", 6.383, 49.473], ["Trier（德國）", 6.64, 49.75], ["Thionville（法國）", 6.17, 49.36], ["Arlon（比利時）", 5.815, 49.683], ["Ouren（比利時）", 6.135, 50.14],
+  ] as const)("%s 不屬於盧森堡", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).not.toBe("LU");
+  });
+
+  // 荷蘭第 0 波（2026-12-01）：歐洲本土與 Wadden 群島歸荷蘭；比利時、德國邊境城鎮不在 NL（Baarle-Hertog 比利時飛地是已知限制，不測）
+  it.each([
+    ["Amsterdam", 4.9, 52.37], ["Rotterdam", 4.48, 51.92], ["Den Haag", 4.31, 52.08], ["Groningen", 6.57, 53.22], ["Maastricht", 5.69, 50.85],
+    ["Vaals", 6.02, 50.77], ["Kerkrade", 6.06, 50.87], ["Cadzand", 3.41, 51.37], ["Nieuweschans", 7.209, 53.182], ["Texel", 4.8, 53.05],
+    ["Schiermonnikoog", 6.2, 53.48], ["Baarle-Nassau", 4.93, 51.44], ["Eijsden", 5.72, 50.78], ["Hulst", 4.05, 51.28],
+  ] as const)("%s 屬於荷蘭", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).toBe("NL");
+  });
+  it.each([
+    ["Antwerpen（比利時）", 4.4, 51.22], ["Aachen（德國）", 6.08, 50.78], ["Emden（德國）", 7.21, 53.37], ["Knokke（比利時）", 3.29, 51.35],
+    ["Liège（比利時）", 5.57, 50.63], ["Gronau（德國）", 7.04, 52.21], ["Borkum（德國）", 6.68, 53.59],
+  ] as const)("%s 不屬於荷蘭", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).not.toBe("NL");
+  });
+
+  // 挪威第 0 波（2026-12-01）：本土歸挪威；瑞典、芬蘭、俄羅斯邊境與 Svalbard、Jan Mayen 不在 NO
+  it.each([
+    ["Oslo", 10.75, 59.91], ["Bergen", 5.32, 60.39], ["Stavanger", 5.73, 58.97], ["Kristiansand", 7.99, 58.15], ["Mandal", 7.46, 58.03], ["Lindesnes", 7.047, 57.983],
+    ["Trondheim", 10.4, 63.43], ["Bodø", 14.4, 67.28], ["Narvik", 17.43, 68.44], ["Tromsø", 18.96, 69.65],
+    ["Hammerfest", 23.68, 70.66], ["Karasjok", 25.5, 69.47], ["Kirkenes", 30.05, 69.73], ["Vardø", 31.11, 70.37], ["Halden", 11.39, 59.12],
+  ] as const)("%s 屬於挪威", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).toBe("NO");
+  });
+  it.each([
+    ["Stockholm", 18.07, 59.33], ["Karlstad", 13.5, 59.38], ["Strömstad", 11.17, 58.94], ["Östersund", 14.64, 63.18], ["Kiruna", 20.22, 67.86],
+    ["Kilpisjärvi（芬蘭）", 20.8, 69.05], ["Utsjoki（芬蘭）", 27.03, 69.9], ["Nikel（俄羅斯）", 30.22, 69.41], ["Longyearbyen（Svalbard）", 15.63, 78.22], ["Hirtshals（丹麥）", 9.96, 57.59], ["Skagen（丹麥）", 10.59, 57.72],
+  ] as const)("%s 不屬於挪威", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).not.toBe("NO");
   });
 
   // 越南外框內、但中國第 0–1 波後有歸屬的點：海南判中國、太平島依實際管轄判台灣（都不可判成越南）

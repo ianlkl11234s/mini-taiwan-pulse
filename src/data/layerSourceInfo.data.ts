@@ -3,10 +3,14 @@
 // 「來源機關／授權」（from: "catalog"，與 metadata.data_catalog 同一解析規則）一次產生，之後手動維護。
 // 字串值是原文；{ key } 是既有 i18n key；{ "zh-TW", en, ja } 是三語各自的原文。
 // 型別與解析在 ./layerSourceInfo.ts。
+import { UST_SOURCE_INFO } from "./ustDataLayers";
+import { US_SOURCE_INFO } from "./usDataLayers";
 import type { LayerSourceInfo, SourceText } from "./layerSourceInfo";
 import { extensibleRecord } from "../countries/slots";
 
 export const LAYER_SOURCE_INFO_DATA: Record<string, LayerSourceInfo> = extensibleRecord("layerSourceInfo", {
+  ...US_SOURCE_INFO,
+  ...UST_SOURCE_INFO,
   a1AccidentRealtime: { org: "內政部警政署（NPA）", license: "政府資料開放授權 OGDL-Taiwan-1.0", url: "https://data.gov.tw/dataset/12197", from: "catalog" },
   accessibleParkFacilities: { org: "OpenStreetMap contributors", license: "ODbL 1.0", url: "https://www.openstreetmap.org/copyright", attribution: ["© OpenStreetMap contributors"], from: "legend" },
   activeFaults: { org: "中央氣象署（CWA）、經濟部地質調查及礦業管理中心（GSMMA）", license: "政府資料開放授權 OGDL-Taiwan-1.0", url: "https://opendata.cwa.gov.tw/fileapi/v1/opendataapi/E-A0073-001", from: "catalog" },
@@ -295,6 +299,7 @@ export const LAYER_SOURCE_INFO_DATA: Record<string, LayerSourceInfo> = extensibl
   noiseEnforcementEvents: { org: "環境部環境資料開放平臺", license: "政府資料開放授權條款", from: "catalog" },
   nonUrbanZoning: { org: "內政部國土管理署（NLMA）", license: "政府資料開放授權條款第 1 版（OGDL-Taiwan-1.0）", url: "https://data.gov.tw/dataset/169538", from: "catalog" },
   npSpeciesSites: { org: { "zh-TW": "內政部國家公園署", en: { key: "enum.atlasOrg.nps" }, ja: { key: "enum.atlasOrg.nps" } }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/73252", asOf: "2025-12-30", from: "popup" },
+  itaiwanHotspots: { org: { "zh-TW": "國家發展委員會", en: { key: "enum.atlasOrg.ndc" }, ja: { key: "enum.atlasOrg.ndc" } }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/5962", asOf: "2025-11-06", from: "popup" },
   nuclearRadiation: { org: "台灣電力公司", license: "政府資料開放授權條款（OGDL-Taiwan-1.0）", url: "https://service.taipower.com.tw/data/opendata/apply/file/d525001/001.csv", from: "catalog" },
   nuscGammaRadiation: { org: { key: "popup.environmentLayer.srcNusc" }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/119233", from: "popup" },
   oceanCurrents: { org: "Copernicus Marine Service / Mercator Ocean International", license: "Copernicus 開放，需註冊帳號", url: "https://data.marine.copernicus.eu/", from: "catalog" },
@@ -598,6 +603,7 @@ export const LAYER_NOTES_DATA: Record<string, SourceText[]> = extensibleRecord("
   mountainMobileImprovement: [{ key: "dataSources.noteWithLabel", vars: { label: { key: "popup.field.caution" }, text: { key: "popup.atlas.mmIllustrative" } } }],
   namrBuoys: [{ key: "dataSources.noteWithLabel", vars: { label: { key: "popup.field.caution" }, text: { key: "popup.atlas.nbNoValues" } } }, { "zh-TW": "data.gov.tw 171315", en: "data.gov.tw 171315", ja: "data.gov.tw 171315" }, { "zh-TW": "「最後資料日期」是來源在 2026-02-03 的值，鼻頭角、萬里桐已停止", en: "The \"last data date\" is the value on 2026-02-03; Bitou Cape and Wanli Tong have ended", ja: "「最後のデータ日」は 2026-02-03 時点の値で、鼻頭角と万里桐は停止しています" }],
   npSpeciesSites: [{ key: "dataSources.noteWithLabel", vars: { label: { key: "popup.field.caution" }, text: { key: "popup.atlas.npSiteUnit" } } }],
+  itaiwanHotspots: [{ key: "dataSources.noteWithLabel", vars: { label: { key: "popup.field.caution" }, text: { key: "popup.atlas.itCaution" } } }],
   nuscGammaRadiation: [{ key: "dataSources.noteWithLabel", vars: { label: { key: "popup.field.updated" }, text: { key: "popup.environmentLayer.nuscUpdated" } } }],
   officialBridgesHsinchu: [{ key: "dataSources.noteWithLabel", vars: { label: { key: "popup.field.dataLimits" }, text: { key: "popup.networkStructures.hcLimits" } } }],
   osmBridgeCarriers: [{ key: "dataSources.noteWithLabel", vars: { label: { key: "popup.field.caution" }, text: { key: "popup.networkStructures.carrierCaution" } } }],

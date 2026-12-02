@@ -29,7 +29,7 @@ CURL_TIMEOUT=20
 SAMPLE_ASSETS=(
   "/geo/provincial_road.geojson"
   "/geo/cctv.geojson"
-  "/urban/urban_zoning_taipei.pmtiles"
+  "/urban/urban_zoning_taipei_20261201.pmtiles"
   "/religion/temples.pmtiles"
   "/education/schools.geojson"
   "/welfare/nursing_homes_national.geojson"

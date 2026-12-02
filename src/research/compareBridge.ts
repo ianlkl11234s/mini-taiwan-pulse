@@ -11,6 +11,13 @@
  *   `right: null`＝關掉並排；`right.country`＝打開並排並指定右國；`camera`／`framing` 移動右圖；`results` 畫在右圖。
  *   網頁只在**這一次指令的 patch 帶了 `right`** 時處理右圖（場景裡沿用下來的 `right` 不會重開已被使用者關掉的並排）。
  * - 圖層開關不分側：右國圖層本來就自動畫在右圖（`compareCountrySides.ts`），所以不需要 `right.layers`。
+ *
+ * B1（2026-12-01）：場景再多一個 `compare`（`CompareScene`，需要新版 gateway），同樣只在**這次 patch 帶了**才處理：
+ * - `{ mode: "slider", split?, left?, right? }`＝打開（或調整）同地點拉桿；`left`／`right` 是放在該側的圖層，
+ *   兩份清單一起取代全部側別（沒列到的支援圖層＝兩側）。只有古地圖與統計圖層可以分側，其他回 `COMPARE_SIDE_UNSUPPORTED_LAYER`。
+ * - `{ mode: "countries", scaleLocked?, timeAlign? }`＝調整兩國並排的設定；打開並排仍用 `right.country`（同一個 patch 可一起帶）。
+ * - `null`＝關閉比較（任何模式；`right: null` 也一樣，舊 gateway 用那個）。
+ * - 讀：`map_context.compare` 拉桿補 `split／left／right`，並排補 `timeAlign`。
  */
 import type { ResultCollection, ViewportFraming } from "./bridgeClient";
 
@@ -40,8 +47,39 @@ export function isRightScene(value: unknown, isFraming: (value: unknown) => bool
     && (value.results === undefined || isResults(value.results));
 }
 
+export type CompareScene =
+  | { mode: "slider"; split?: number; left?: string[]; right?: string[] }
+  | { mode: "countries"; scaleLocked?: boolean; timeAlign?: "instant" | "local" };
+
+const LAYER_KEY = /^[A-Za-z][A-Za-z0-9_]{0,79}$/;
+const isKeyList = (value: unknown): value is string[] => Array.isArray(value) && value.length <= 20 && new Set(value).size === value.length
+  && value.every(key => typeof key === "string" && LAYER_KEY.test(key) && !["__proto__", "constructor", "prototype"].includes(key));
+
+/** `compare` 的形狀檢查（與 gateway `validatePatch` 同規則） */
+export function isCompareScene(value: unknown): value is CompareScene | null {
+  if (value === null) return true;
+  if (!isObject(value)) return false;
+  if (value.mode === "slider") {
+    return Object.keys(value).every(key => ["mode", "split", "left", "right"].includes(key))
+      && (value.split === undefined || typeof value.split === "number" && Number.isFinite(value.split) && value.split >= 0.05 && value.split <= 0.95)
+      && (value.left === undefined || isKeyList(value.left)) && (value.right === undefined || isKeyList(value.right))
+      && !(value.left as string[] | undefined ?? []).some(key => (value.right as string[] | undefined ?? []).includes(key));
+  }
+  if (value.mode === "countries") {
+    return Object.keys(value).every(key => ["mode", "scaleLocked", "timeAlign"].includes(key))
+      && (value.scaleLocked === undefined || typeof value.scaleLocked === "boolean")
+      && (value.timeAlign === undefined || value.timeAlign === "instant" || value.timeAlign === "local");
+  }
+  return false;
+}
+
+/** 拉桿的側別表：`left`／`right` 清單取代全部側別（沒列到＝兩側） */
+export function sliderSides(scene: { left?: string[]; right?: string[] }): Record<string, "left" | "right"> {
+  return Object.fromEntries([...(scene.left ?? []).map(key => [key, "left"] as const), ...(scene.right ?? []).map(key => [key, "right"] as const)]);
+}
+
 /** 比較狀態（`compareStore` 的子集），保持純函式好測 */
-export type CompareSnapshot = { enabled: boolean; mode: "slider" | "countries"; rightCountry: string | null; scaleLocked: boolean };
+export type CompareSnapshot = { enabled: boolean; mode: "slider" | "countries"; rightCountry: string | null; scaleLocked: boolean; split?: number; sides?: Readonly<Record<string, string>>; timeAlign?: "instant" | "local" };
 
 /** 右圖讀得到的東西（MainMapConnection 從右圖實例組好傳進來） */
 export type RightMapReading = {
@@ -54,8 +92,8 @@ export type RightMapReading = {
 
 export type CompareContext =
   | { mode: "off" }
-  | { mode: "slider" }
-  | { mode: "countries"; scaleLocked: boolean; right: ({ country: string } & RightMapReading) | { country: string; status: "map_not_ready" } };
+  | { mode: "slider"; split?: number; left?: string[]; right?: string[] }
+  | { mode: "countries"; scaleLocked: boolean; timeAlign?: "instant" | "local"; right: ({ country: string } & RightMapReading) | { country: string; status: "map_not_ready" } };
 
 /**
  * `map_context.compare`。`countriesActive`＝App 真的掛了右圖（桌機並排）；手機 A／B 或右圖還沒建好時，
@@ -63,9 +101,13 @@ export type CompareContext =
  */
 export function compareContext(snapshot: CompareSnapshot, right: RightMapReading | null): CompareContext {
   if (!snapshot.enabled) return { mode: "off" };
-  if (snapshot.mode === "slider") return { mode: "slider" };
+  if (snapshot.mode === "slider") {
+    if (snapshot.split === undefined) return { mode: "slider" };
+    const sides = Object.entries(snapshot.sides ?? {});
+    return { mode: "slider", split: Math.round(snapshot.split * 100) / 100, left: sides.filter(([, side]) => side === "left").map(([key]) => key), right: sides.filter(([, side]) => side === "right").map(([key]) => key) };
+  }
   if (!snapshot.rightCountry) return { mode: "off" };
-  return { mode: "countries", scaleLocked: snapshot.scaleLocked, right: right ? { country: snapshot.rightCountry, ...right } : { country: snapshot.rightCountry, status: "map_not_ready" } };
+  return { mode: "countries", scaleLocked: snapshot.scaleLocked, ...(snapshot.timeAlign ? { timeAlign: snapshot.timeAlign } : {}), right: right ? { country: snapshot.rightCountry, ...right } : { country: snapshot.rightCountry, status: "map_not_ready" } };
 }
 
 /** 這次 patch 對右圖要做什麼（全部只看 patch 帶的 `right` 與上一個場景的 `right`） */

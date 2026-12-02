@@ -21,6 +21,7 @@ export const PRESENTATION_OVERRIDES: Readonly<Record<string, PresentationOverrid
   // 敏感指標不給點密度（2026-11-12 審查決定）：區內隨機點容易被看成個案或死亡地點。
   // 一般財產／暴力犯罪（竊盜、詐欺、強盜、搶奪等）與組織犯罪保留。
   statsHivCasesTownship: { hide: ['dots'] }, // 傳染病個案：HIV
+  statsNhiDisabledInsuredTownship: { hide: ['dots'] }, // 健保第五、六類身障人數（含低收入戶身分）：隨機點易被讀成個人所在
   statsHealthTbNewCasesTownship: { hide: ['dots'] }, // 傳染病個案：結核病新案
   statsCrimeSexualAssaultCasesTownship: { hide: ['dots'] }, // 性侵害：強制性交
   statsCrimeDrugCasesTownship: { hide: ['dots'] }, // 毒品案件（使用者 2026-11-12 決定）：點易被讀成查獲地點

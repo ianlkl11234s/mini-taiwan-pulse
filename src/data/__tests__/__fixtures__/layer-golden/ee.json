@@ -1,0 +1,2319 @@
+{
+  "count": 42,
+  "gisLayers": {
+    "eeAccommodation": {
+      "layers": [
+        "ee-accommodation-circle"
+      ],
+      "type": "eeAccommodation"
+    },
+    "eeAdminBoundaries": {
+      "layers": [
+        "ee-admin-asustusyksus-line",
+        "ee-admin-omavalitsus-line",
+        "ee-admin-maakond-line",
+        "ee-admin-country-line"
+      ],
+      "type": "eeAdminBoundaries"
+    },
+    "eeAdminBoundaries#2": {
+      "layers": [
+        "ee-admin-asustusyksus-fill",
+        "ee-admin-omavalitsus-fill",
+        "ee-admin-maakond-fill"
+      ],
+      "type": "eeAdminBoundaries"
+    },
+    "eeBathingSites": {
+      "layers": [
+        "ee-bathing-circle"
+      ],
+      "type": "eeBathingSites"
+    },
+    "eeBridges": {
+      "layers": [
+        "ee-bridges-circle"
+      ],
+      "type": "eeBridges"
+    },
+    "eeBuildings": {
+      "layers": [
+        "ee-buildings-fill"
+      ],
+      "type": "eeBuildings"
+    },
+    "eeBusStops": {
+      "layers": [
+        "ee-bus-terminals-circle",
+        "ee-bus-stops-circle"
+      ],
+      "type": "eeBusStops"
+    },
+    "eeCadastre": {
+      "layers": [
+        "ee-cadastre-fill"
+      ],
+      "type": "eeCadastre"
+    },
+    "eeChurchesCemeteries": {
+      "layers": [
+        "ee-churches-circle",
+        "ee-cemeteries-circle"
+      ],
+      "type": "eeChurchesCemeteries"
+    },
+    "eeContaminatedSites": {
+      "layers": [
+        "ee-contaminated-circle"
+      ],
+      "type": "eeContaminatedSites"
+    },
+    "eeContaminatedSites#2": {
+      "layers": [
+        "ee-contaminated-fill"
+      ],
+      "type": "eeContaminatedSites"
+    },
+    "eeCulture": {
+      "layers": [
+        "ee-culture-museums-circle",
+        "ee-culture-theatres-circle",
+        "ee-culture-concert-circle",
+        "ee-culture-cinemas-circle",
+        "ee-culture-libraries-circle",
+        "ee-culture-centres-circle"
+      ],
+      "type": "eeCulture"
+    },
+    "eeDams": {
+      "layers": [
+        "ee-dams-circle"
+      ],
+      "type": "eeDams"
+    },
+    "eeFloodZones": {
+      "layers": [
+        "ee-flood-risk-fill"
+      ],
+      "type": "eeFloodZones"
+    },
+    "eeFuelStations": {
+      "layers": [
+        "ee-fuel-circle",
+        "ee-gas-circle",
+        "ee-charging-circle"
+      ],
+      "type": "eeFuelStations"
+    },
+    "eeGroundwaterProtection": {
+      "layers": [
+        "ee-groundwater-line"
+      ],
+      "type": "eeGroundwaterProtection"
+    },
+    "eeGroundwaterProtection#2": {
+      "layers": [
+        "ee-groundwater-fill"
+      ],
+      "type": "eeGroundwaterProtection"
+    },
+    "eeHikingTrails": {
+      "layers": [
+        "ee-trails-rmk-line",
+        "ee-trails-kea-line",
+        "ee-trails-bike-line"
+      ],
+      "type": "eeHikingTrails"
+    },
+    "eeHospitals": {
+      "layers": [
+        "ee-hospitals-circle",
+        "ee-ambulance-circle"
+      ],
+      "type": "eeHospitals"
+    },
+    "eeKeyHabitats": {
+      "layers": [
+        "ee-key-habitats-fill"
+      ],
+      "type": "eeKeyHabitats"
+    },
+    "eeMainRoads": {
+      "layers": [
+        "ee-main-roads-line"
+      ],
+      "type": "eeMainRoads"
+    },
+    "eeMires": {
+      "layers": [
+        "ee-mires-fill"
+      ],
+      "type": "eeMires"
+    },
+    "eeMonuments": {
+      "layers": [
+        "ee-monuments-circle"
+      ],
+      "type": "eeMonuments"
+    },
+    "eeMonuments#2": {
+      "layers": [
+        "ee-monuments-fill"
+      ],
+      "type": "eeMonuments"
+    },
+    "eeOffshoreWind": {
+      "layers": [
+        "ee-offshore-wind-fill"
+      ],
+      "type": "eeOffshoreWind"
+    },
+    "eeParking": {
+      "layers": [
+        "ee-parking-circle"
+      ],
+      "type": "eeParking"
+    },
+    "eePoliceBorder": {
+      "layers": [
+        "ee-police-circle",
+        "ee-border-guard-circle"
+      ],
+      "type": "eePoliceBorder"
+    },
+    "eePopulation": {
+      "layers": [
+        "ee-population-fill"
+      ],
+      "type": "eePopulation"
+    },
+    "eePortsAirports": {
+      "layers": [
+        "ee-airfields-circle",
+        "ee-ferry-circle",
+        "ee-ports-circle"
+      ],
+      "type": "eePortsAirports"
+    },
+    "eePostAtm": {
+      "layers": [
+        "ee-post-circle",
+        "ee-atm-circle"
+      ],
+      "type": "eePostAtm"
+    },
+    "eePowerLines": {
+      "layers": [
+        "ee-power-lines-line"
+      ],
+      "type": "eePowerLines"
+    },
+    "eeProtectedAreas": {
+      "layers": [
+        "ee-protected-fill"
+      ],
+      "type": "eeProtectedAreas"
+    },
+    "eeRailBaltica": {
+      "layers": [
+        "ee-rail-baltica-fill"
+      ],
+      "type": "eeRailBaltica"
+    },
+    "eeRailways": {
+      "layers": [
+        "ee-railways-line",
+        "ee-railways-stations-circle"
+      ],
+      "type": "eeRailways"
+    },
+    "eeRescueStations": {
+      "layers": [
+        "ee-rescue-circle"
+      ],
+      "type": "eeRescueStations"
+    },
+    "eeRmkVisitor": {
+      "layers": [
+        "ee-rmk-visitor-circle",
+        "ee-kea-visitor-circle"
+      ],
+      "type": "eeRmkVisitor"
+    },
+    "eeSchools": {
+      "layers": [
+        "ee-schools-circle"
+      ],
+      "type": "eeSchools"
+    },
+    "eeShelters": {
+      "layers": [
+        "ee-shelters-circle"
+      ],
+      "type": "eeShelters"
+    },
+    "eeSocialCare": {
+      "layers": [
+        "ee-social-care-circle"
+      ],
+      "type": "eeSocialCare"
+    },
+    "eeSports": {
+      "layers": [
+        "ee-sports-stadiums-circle",
+        "ee-sports-pools-circle",
+        "ee-sports-halls-circle"
+      ],
+      "type": "eeSports"
+    },
+    "eeSpringsKarst": {
+      "layers": [
+        "ee-karst-circle",
+        "ee-springs-circle"
+      ],
+      "type": "eeSpringsKarst"
+    },
+    "eeSpringsKarst#2": {
+      "layers": [
+        "ee-karst-fill"
+      ],
+      "type": "eeSpringsKarst"
+    },
+    "eeTrafficAccidents": {
+      "layers": [
+        "ee-traffic-accidents-circle"
+      ],
+      "type": "eeTrafficAccidents"
+    },
+    "eeWasteFacilities": {
+      "layers": [
+        "ee-recycling-circle",
+        "ee-waste-facilities-circle"
+      ],
+      "type": "eeWasteFacilities"
+    },
+    "eeWastewaterPlants": {
+      "layers": [
+        "ee-wastewater-circle"
+      ],
+      "type": "eeWastewaterPlants"
+    },
+    "eeWaterIntakes": {
+      "layers": [
+        "ee-water-intakes-circle"
+      ],
+      "type": "eeWaterIntakes"
+    },
+    "eeWindTurbines": {
+      "layers": [
+        "ee-wind-turbines-circle"
+      ],
+      "type": "eeWindTurbines"
+    }
+  },
+  "overlays": {},
+  "params": {
+    "eeAccommodation": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "旅館、汽車旅館、青旅（221）",
+            "value": "hotel"
+          },
+          {
+            "label": "民宿、出租公寓（378）",
+            "value": "guest"
+          },
+          {
+            "label": "度假屋、度假村（825）",
+            "value": "holiday"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "hotel",
+          "guest",
+          "holiday"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "eeAdminBoundaries": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "國界",
+            "value": "country"
+          },
+          {
+            "label": "縣界（15）",
+            "value": "maakond"
+          },
+          {
+            "label": "地方政府界（78，z5 起）",
+            "value": "omavalitsus"
+          },
+          {
+            "label": "村鎮界（4,707，z9 起）",
+            "value": "asustusyksus"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "country",
+          "maakond",
+          "omavalitsus",
+          "asustusyksus"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "eeBathingSites": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "官方監測浴場（3）",
+            "value": "ametlik supluskoht"
+          },
+          {
+            "label": "游泳地點（226）",
+            "value": "supluskoht"
+          },
+          {
+            "label": "公共水域（146）",
+            "value": "avalik veekogu"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "ametlik supluskoht",
+          "supluskoht",
+          "avalik veekogu"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "eeBridges": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "橋梁（2,620；有名稱 1,007）",
+            "value": "sild"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "sild"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "eeBuildings": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "住宅、公共建物（317,692）",
+            "value": "10"
+          },
+          {
+            "label": "附屬、生產建物（525,591）",
+            "value": "20"
+          },
+          {
+            "label": "施工中（1,717）",
+            "value": "50"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "10",
+          "20",
+          "50"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "eeBusStops": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "巴士總站（20，z6 起）",
+            "value": "bussijaam"
+          },
+          {
+            "label": "公車站（16,388，z9 起）",
+            "value": "bussipeatus"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "bussijaam",
+          "bussipeatus"
+        ]
+      },
+      {
+        "defaultValue": "BuPu",
+        "label": "熱區顏色",
+        "options": [
+          {
+            "label": "岩漿",
+            "value": "magma"
+          },
+          {
+            "label": "翠綠",
+            "value": "viridis"
+          },
+          {
+            "label": "黃橙褐",
+            "value": "YlOrBr"
+          },
+          {
+            "label": "紫藍綠",
+            "value": "PuBuGn"
+          },
+          {
+            "label": "酒紅",
+            "value": "Burg"
+          },
+          {
+            "label": "流速",
+            "value": "speed"
+          },
+          {
+            "label": "巴特洛",
+            "value": "batlow"
+          },
+          {
+            "label": "藍紫",
+            "value": "BuPu"
+          },
+          {
+            "label": "畢爾包",
+            "value": "bilbao"
+          },
+          {
+            "label": "黃綠藍",
+            "value": "YlGnBu"
+          },
+          {
+            "label": "阿克頓",
+            "value": "acton"
+          },
+          {
+            "label": "東京",
+            "value": "tokyo"
+          },
+          {
+            "label": "火箭",
+            "value": "rocket"
+          },
+          {
+            "label": "紫藍",
+            "value": "PuBu"
+          },
+          {
+            "label": "圖爾庫",
+            "value": "turku"
+          },
+          {
+            "label": "色盲友善",
+            "value": "cividis"
+          },
+          {
+            "label": "奧斯陸",
+            "value": "oslo"
+          }
+        ],
+        "role": "heatmap",
+        "type": "palette",
+        "value": "BuPu"
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "eeCadastre": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "農林地（334,036）",
+            "value": "agri"
+          },
+          {
+            "label": "住宅地（286,299）",
+            "value": "res"
+          },
+          {
+            "label": "商業用地（13,723）",
+            "value": "com"
+          },
+          {
+            "label": "生產、礦業、廢棄物（35,710）",
+            "value": "prod"
+          },
+          {
+            "label": "交通用地（73,468）",
+            "value": "trans"
+          },
+          {
+            "label": "公共、社會用地（18,247）",
+            "value": "pub"
+          },
+          {
+            "label": "保護地、水域（4,005）",
+            "value": "nat"
+          },
+          {
+            "label": "國防用地（1,739）",
+            "value": "def"
+          },
+          {
+            "label": "未指定用途（12,265）",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "agri",
+          "res",
+          "com",
+          "prod",
+          "trans",
+          "pub",
+          "nat",
+          "def",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "eeChurchesCemeteries": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "教堂（559）",
+            "value": "kirik"
+          },
+          {
+            "label": "墓園（506）",
+            "value": "kalmistu"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "kirik",
+          "kalmistu"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "eeContaminatedSites": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "第 1–2 類（22）",
+            "value": "c12"
+          },
+          {
+            "label": "第 3 類（45）",
+            "value": "c3"
+          },
+          {
+            "label": "第 4–5 類（110）",
+            "value": "c45"
+          },
+          {
+            "label": "評估為無危害（43）",
+            "value": "safe"
+          },
+          {
+            "label": "未分類（49）",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "c12",
+          "c3",
+          "c45",
+          "safe",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "eeCulture": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "博物館（292）",
+            "value": "museum"
+          },
+          {
+            "label": "劇院、音樂廳（55）",
+            "value": "stage"
+          },
+          {
+            "label": "電影院（43）",
+            "value": "cinema"
+          },
+          {
+            "label": "圖書館（629，z8 起）",
+            "value": "library"
+          },
+          {
+            "label": "文化中心、青少年中心（675，z8 起）",
+            "value": "centre"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "museum",
+          "stage",
+          "cinema",
+          "library",
+          "centre"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "eeDams": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "有水力發電（28）",
+            "value": "hydro"
+          },
+          {
+            "label": "有魚道（96）",
+            "value": "fishpass"
+          },
+          {
+            "label": "其他水壩、堰（1,079）",
+            "value": "dam"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "hydro",
+          "fishpass",
+          "dam"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "eeFloodZones": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "海岸洪水（35）",
+            "value": "coastal"
+          },
+          {
+            "label": "河川、降雨融雪洪水（9）",
+            "value": "inland"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "coastal",
+          "inland"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "eeFuelStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "加油站（497）",
+            "value": "tankla"
+          },
+          {
+            "label": "瓦斯加氣站（80）",
+            "value": "gaasitankla"
+          },
+          {
+            "label": "電動車快充站（465，z8 起）",
+            "value": "laadimispunkt"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "tankla",
+          "gaasitankla",
+          "laadimispunkt"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "eeGroundwaterProtection": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "無保護（744）",
+            "value": "1"
+          },
+          {
+            "label": "弱保護（721）",
+            "value": "2"
+          },
+          {
+            "label": "中度保護（498）",
+            "value": "3"
+          },
+          {
+            "label": "相對受保護（219）",
+            "value": "4"
+          },
+          {
+            "label": "受保護（24）",
+            "value": "5"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "eeHikingTrails": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "RMK 健行、自然步道（197）",
+            "value": "rmk"
+          },
+          {
+            "label": "保護區步道（環境局，31）",
+            "value": "kea"
+          },
+          {
+            "label": "RMK 自行車道（15）",
+            "value": "bike"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "rmk",
+          "kea",
+          "bike"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "eeHospitals": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "區域醫院（21）",
+            "value": "regional"
+          },
+          {
+            "label": "中央醫院（23）",
+            "value": "central"
+          },
+          {
+            "label": "一般醫院（24）",
+            "value": "general"
+          },
+          {
+            "label": "其他、復健醫院（22）",
+            "value": "other"
+          },
+          {
+            "label": "救護站（62，z7 起）",
+            "value": "ambulance"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "regional",
+          "central",
+          "general",
+          "other",
+          "ambulance"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "eeKeyHabitats": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "森林關鍵棲地（17,017）",
+            "value": "vep"
+          },
+          {
+            "label": "已簽保護契約（463）",
+            "value": "contract"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "vep",
+          "contract"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "eeMainRoads": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "主要幹道（Põhimaantee）",
+            "value": "10"
+          },
+          {
+            "label": "基本公路（Tugimaantee）",
+            "value": "20"
+          },
+          {
+            "label": "次要公路（Kõrvalmaantee，z8 起）",
+            "value": "30"
+          },
+          {
+            "label": "匝道、連絡道（z8 起）",
+            "value": "40"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "10",
+          "20",
+          "30",
+          "40"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "eeMires": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "整體評價 A（優，428）",
+            "value": "A"
+          },
+          {
+            "label": "B（良，2,863）",
+            "value": "B"
+          },
+          {
+            "label": "C（普通，5,019）",
+            "value": "C"
+          },
+          {
+            "label": "D（受損，3,173）",
+            "value": "D"
+          },
+          {
+            "label": "未評（31）",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "eeMonuments": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "考古遺址（6,091）",
+            "value": "arch"
+          },
+          {
+            "label": "建築古蹟（4,981）",
+            "value": "building"
+          },
+          {
+            "label": "歷史紀念物（759）",
+            "value": "history"
+          },
+          {
+            "label": "自然聖地（556）",
+            "value": "sacred"
+          },
+          {
+            "label": "藝術古蹟（80）",
+            "value": "art"
+          },
+          {
+            "label": "古蹟保護區（12）",
+            "value": "zone"
+          },
+          {
+            "label": "類別未標（30）",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "arch",
+          "building",
+          "history",
+          "sacred",
+          "art",
+          "zone",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "eeOffshoreWind": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "建築許可審查中（10）",
+            "value": "permit"
+          },
+          {
+            "label": "已提出申請（6）",
+            "value": "applied"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "permit",
+          "applied"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "eeParking": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "公路休息停車場（262）",
+            "value": "road"
+          },
+          {
+            "label": "地方政府停車場（285）",
+            "value": "municipal"
+          },
+          {
+            "label": "其他停車場（986）",
+            "value": "parkla"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "road",
+          "municipal",
+          "parkla"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "eePoliceBorder": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "本部、警察局（5）",
+            "value": "hq"
+          },
+          {
+            "label": "警察分局、服務處（36）",
+            "value": "station"
+          },
+          {
+            "label": "社區警察（45）",
+            "value": "constable"
+          },
+          {
+            "label": "拘留所、監獄（14）",
+            "value": "detention"
+          },
+          {
+            "label": "邊境檢查站（45）",
+            "value": "border"
+          },
+          {
+            "label": "邊防哨所（8）",
+            "value": "kordon"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "hq",
+          "station",
+          "constable",
+          "detention",
+          "border",
+          "kordon"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "eePopulation": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "<7 人／km²",
+            "value": "d0"
+          },
+          {
+            "label": "7–10",
+            "value": "d1"
+          },
+          {
+            "label": "10–20",
+            "value": "d2"
+          },
+          {
+            "label": "20–100",
+            "value": "d3"
+          },
+          {
+            "label": "100–500",
+            "value": "d4"
+          },
+          {
+            "label": "≥500",
+            "value": "d5"
+          },
+          {
+            "label": "未涵蓋（不是 0）",
+            "value": "nodata"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "d0",
+          "d1",
+          "d2",
+          "d3",
+          "d4",
+          "d5",
+          "nodata"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "eePortsAirports": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "國家、軍用機場（8）",
+            "value": "air_state"
+          },
+          {
+            "label": "私人、草地跑道機場（14）",
+            "value": "air_other"
+          },
+          {
+            "label": "舊機場、停用（18）",
+            "value": "air_former"
+          },
+          {
+            "label": "渡輪碼頭（26）",
+            "value": "ferry"
+          },
+          {
+            "label": "港口（48）",
+            "value": "port"
+          },
+          {
+            "label": "小型港、非正式港（218，z8 起）",
+            "value": "small"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "air_state",
+          "air_other",
+          "ferry",
+          "port",
+          "small"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "eePostAtm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "郵局、郵務點（51）",
+            "value": "office"
+          },
+          {
+            "label": "包裹櫃（1,268）",
+            "value": "locker"
+          },
+          {
+            "label": "提款機（738）",
+            "value": "atm"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "office",
+          "locker",
+          "atm"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "eePowerLines": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "330 kV",
+            "value": "330"
+          },
+          {
+            "label": "110 kV",
+            "value": "110"
+          },
+          {
+            "label": "35 kV",
+            "value": "35"
+          },
+          {
+            "label": "6–20 kV 配電線（z8 起）",
+            "value": "mv"
+          },
+          {
+            "label": "電壓未標（z8 起）",
+            "value": "unknown"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "330",
+          "110",
+          "35",
+          "mv",
+          "unknown"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "eeProtectedAreas": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "國家公園（6）",
+            "value": "KRP"
+          },
+          {
+            "label": "自然保護區（243）",
+            "value": "KLKA"
+          },
+          {
+            "label": "景觀保護區（150）",
+            "value": "KMKA"
+          },
+          {
+            "label": "受保護公園（318）",
+            "value": "KP"
+          },
+          {
+            "label": "舊制保護物（122）",
+            "value": "old"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "KRP",
+          "KLKA",
+          "KMKA",
+          "KP",
+          "old"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "eeRailBaltica": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "Rail Baltica 路廊（11）",
+            "value": "corridor"
+          },
+          {
+            "label": "立體交叉、連絡道用地（19）",
+            "value": "access"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "corridor",
+          "access"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "eeRailways": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "主線（Põhitee）",
+            "value": "Põhitee"
+          },
+          {
+            "label": "支線、站場線（Harutee）",
+            "value": "Harutee"
+          },
+          {
+            "label": "側線、其他",
+            "value": "Kõrvaltee"
+          },
+          {
+            "label": "電車、纜車",
+            "value": "tram"
+          },
+          {
+            "label": "火車站（z6 起）",
+            "value": "station"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "Põhitee",
+          "Harutee",
+          "Kõrvaltee",
+          "tram",
+          "station"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "eeRescueStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "國家消防救援隊（71）",
+            "value": "riiklik"
+          },
+          {
+            "label": "志願消防隊（116）",
+            "value": "vabatahtlik"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "riiklik",
+          "vabatahtlik"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "eeRmkVisitor": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "遊客中心（17）",
+            "value": "centre"
+          },
+          {
+            "label": "森林小屋（48）",
+            "value": "hut"
+          },
+          {
+            "label": "營火、露營、休憩點（344）",
+            "value": "camp"
+          },
+          {
+            "label": "觀景塔、平台（59）",
+            "value": "tower"
+          },
+          {
+            "label": "步道起點（207）",
+            "value": "trail"
+          },
+          {
+            "label": "解說牌、其他（69）",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "centre",
+          "hut",
+          "camp",
+          "tower",
+          "trail",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "eeSchools": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "中小學、高中（802）",
+            "value": "school"
+          },
+          {
+            "label": "幼兒園（740）",
+            "value": "preschool"
+          },
+          {
+            "label": "大學、應用科學大學（202）",
+            "value": "higher"
+          },
+          {
+            "label": "職業學校（121）",
+            "value": "vocational"
+          },
+          {
+            "label": "才藝學校（1,000）",
+            "value": "hobby"
+          },
+          {
+            "label": "分校（13）",
+            "value": "branch"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "school",
+          "preschool",
+          "higher",
+          "vocational",
+          "branch"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "eeShelters": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "公共避難處（303）",
+            "value": "shelter"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "shelter"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "eeSocialCare": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "一般照護（多為長者，249）",
+            "value": "üldhooldusteenus"
+          },
+          {
+            "label": "身心障礙特殊照護（458）",
+            "value": "erihoolekandeteenus"
+          },
+          {
+            "label": "復健服務（272）",
+            "value": "rehabilitatsiooniteenus"
+          },
+          {
+            "label": "重度照護兒童托育（47）",
+            "value": "lapsehoiuteenus"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "üldhooldusteenus",
+          "erihoolekandeteenus",
+          "rehabilitatsiooniteenus",
+          "lapsehoiuteenus"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "eeSports": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "體育館、運動室（902）",
+            "value": "hall"
+          },
+          {
+            "label": "運動場（241）",
+            "value": "stadium"
+          },
+          {
+            "label": "游泳池（304）",
+            "value": "pool"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "hall",
+          "stadium",
+          "pool"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "eeSpringsKarst": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "泉（1,953，z8 起）",
+            "value": "spring"
+          },
+          {
+            "label": "喀斯特區（139）",
+            "value": "karst_area"
+          },
+          {
+            "label": "喀斯特地形、溶蝕湖（813）",
+            "value": "karst_form"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "spring",
+          "karst_area",
+          "karst_form"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "eeTrafficAccidents": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "有人死亡（877）",
+            "value": "fatal"
+          },
+          {
+            "label": "行人事故",
+            "value": "ped"
+          },
+          {
+            "label": "碰撞",
+            "value": "collision"
+          },
+          {
+            "label": "單車事故",
+            "value": "single"
+          },
+          {
+            "label": "其他、不明",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "fatal",
+          "ped",
+          "collision",
+          "single",
+          "other"
+        ]
+      },
+      {
+        "defaultValue": "YlOrBr",
+        "label": "熱區顏色",
+        "options": [
+          {
+            "label": "岩漿",
+            "value": "magma"
+          },
+          {
+            "label": "翠綠",
+            "value": "viridis"
+          },
+          {
+            "label": "黃橙褐",
+            "value": "YlOrBr"
+          },
+          {
+            "label": "紫藍綠",
+            "value": "PuBuGn"
+          },
+          {
+            "label": "酒紅",
+            "value": "Burg"
+          },
+          {
+            "label": "流速",
+            "value": "speed"
+          },
+          {
+            "label": "巴特洛",
+            "value": "batlow"
+          },
+          {
+            "label": "藍紫",
+            "value": "BuPu"
+          },
+          {
+            "label": "畢爾包",
+            "value": "bilbao"
+          },
+          {
+            "label": "黃綠藍",
+            "value": "YlGnBu"
+          },
+          {
+            "label": "阿克頓",
+            "value": "acton"
+          },
+          {
+            "label": "東京",
+            "value": "tokyo"
+          },
+          {
+            "label": "火箭",
+            "value": "rocket"
+          },
+          {
+            "label": "紫藍",
+            "value": "PuBu"
+          },
+          {
+            "label": "圖爾庫",
+            "value": "turku"
+          },
+          {
+            "label": "色盲友善",
+            "value": "cividis"
+          },
+          {
+            "label": "奧斯陸",
+            "value": "oslo"
+          }
+        ],
+        "role": "heatmap",
+        "type": "palette",
+        "value": "YlOrBr"
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "eeWasteFacilities": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "資源回收站（173）",
+            "value": "jäätmejaam"
+          },
+          {
+            "label": "廢棄物處理許可場址（1,254，z8 起）",
+            "value": "facility"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "jäätmejaam",
+          "facility"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "eeWastewaterPlants": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "市鎮污水廠（476）",
+            "value": "Linnaline"
+          },
+          {
+            "label": "工業污水廠（327）",
+            "value": "Tootmisettevõte"
+          },
+          {
+            "label": "社區小型污水廠（185）",
+            "value": "Omaette majadegrupp"
+          },
+          {
+            "label": "未分類（34）",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "Linnaline",
+          "Tootmisettevõte",
+          "Omaette majadegrupp",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "eeWaterIntakes": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "地下水取水（2,802）",
+            "value": "Põhjaveehaare"
+          },
+          {
+            "label": "地表水取水（166）",
+            "value": "Pinnaveehaare"
+          },
+          {
+            "label": "海水取水（5）",
+            "value": "Mereveehaare"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "Põhjaveehaare",
+          "Pinnaveehaare",
+          "Mereveehaare"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "eeWindTurbines": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "陸上風機（246）",
+            "value": "turbine"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "turbine"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ]
+  }
+}

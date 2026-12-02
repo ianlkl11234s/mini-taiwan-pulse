@@ -1,4 +1,6 @@
 import { extensibleRecord, onRecordExtended, setRecordOrder } from "../countries/slots";
+import { US_ADMIN_LEVELS, US_DATA_SPECS, US_POP_LEVELS } from "./usDataLayers";
+import { UST_ADMIN_DEFAULT, UST_ADMIN_LEVELS, UST_DATA_SPECS, UST_POP_LEVELS, ustCatOptions } from "./ustDataLayers";
 import { layerIndexRow } from "./layerIndex";
 import type { PackLayerKey } from "../countries/packKeys";
 import { HISTORICAL_MAP_GROUPS, historicalMapEraOptionZh } from './historicalMapSinica';
@@ -626,7 +628,7 @@ const CATEGORY_BY_LABEL: Readonly<Record<string, ParamControlCategory>> = {
     "指標", "品項 全部", "類別", "年份", "定位精度", "位置精度", "狀態", "類型", "型別", "介質", "縣市", "最低嚴重度",
     "登記", "方向 全部", "航線範圍 全部", "品質", "營業狀態", "服務型態", "共同登記 ≥", "行業中類", "資本額分位",
     "設立年下限", "設立年上限", "製造業", "上市櫃", "有商標", "地址不一致", "聚焦行業中類", "回溯", "主題", "研究區域",
-    "分類", "過去", "時間範圍", "拖尾", "其他", "關聯線（非移動或因果）", "包含 AI 初判／待判斷", "僅顯示臺灣相關（直接／間接）", "包含 AI 判為雜訊的報導",
+    "分類", "過去", "時間範圍", "拖尾", "其他", "關聯線（非移動或因果）", "包含 AI 初判／待判斷", "僅顯示臺灣相關（直接／間接）", "包含 AI 判為雜訊的報導", "只看同一故事",
     "漁船", "貨輪", "客輪", "運搬船", "未知", "承載類型", "比對狀態", "交通類別", "交通模式", "權重",
     "顯示受影響村里（先點選一座橋；再點村里看目的地視角）", "顯示替代路線（代表性起訖對）", "關渡＋淡江同時中斷", "設施類型",
     "資料源", "即時水位", "預測水位 (12-19h)", "累計流量", "閘門", "堤防安全", "河床沖刷", "揚塵", "信心", "確認", "漁電共生",
@@ -1186,6 +1188,63 @@ const WELFARE_PRECISION_ENCODE = WELFARE_PRECISION_MODES.map((m) => m.value);
  * ⚠️ 陣列順序 = 控件在面板上的顯示順序，也是黃金快照比對的順序。
  */
 const STATIC_LAYER_PARAMS_SPEC = {
+  // 美國第 0–1 波（2026-11-25）：行政邊界州／郡、人口州／郡／普查區；預設 state（國家全覽 z3 有圖磚）
+  usAdminBoundaries: [
+    opacitySlider("usAdminBoundariesOpacity", 0.85),
+    {
+      kind: "select", category: "data", name: "usAdminBoundariesLevel", label: "行政層級", default: "state",
+      options: US_ADMIN_LEVELS.map((x) => ({ label: x.label, value: x.value })),
+      out: "usAdminBoundariesLevelIdx", encode: US_ADMIN_LEVELS.map((x) => x.value),
+    },
+  ],
+  usPopulation: [
+    {
+      kind: "select", category: "data", name: "usPopulationLevel", label: "行政層級", default: "state",
+      options: US_POP_LEVELS.map((x) => ({ label: x.label, value: x.value })),
+      out: "usPopulationLevelIdx", encode: US_POP_LEVELS.map((x) => x.value),
+    },
+    opacitySlider("usPopulationOpacity", 0.7),
+  ],
+  // 美國規格驅動 9 層：類別多選（順序＝規格 cats＋「其他」＝bitmask；defaultCats 者預設部分勾選）；≥1 萬點加熱區顏色
+  ...Object.fromEntries(US_DATA_SPECS.map((spec) => {
+    const hasPoint = spec.parts.some((p) => p.geom === "point");
+    const pointOnly = spec.parts.every((p) => p.geom === "point");
+    return [spec.key, [
+      categoryMultiSelect(spec.key, ustCatOptions(spec), spec.defaultCats ? serializeMultiSelectValues([...spec.defaultCats]) : undefined),
+      ...(spec.heat ? [heatmapPalette(spec.key)] : []),
+      opacitySlider(`${spec.key}Opacity`, spec.opacity ?? (pointOnly ? densePointOpacity(spec.count) : 0.85)),
+      ...(hasPoint ? [scaleSlider(`${spec.key}Scale`, 1)] : []),
+    ]];
+  })),
+  // 美國屬地（2026-11-25 波多黎各、關島第 0–1 波）：選項順序＝ UST_ADMIN_LEVELS／UST_POP_LEVELS；行政邊界預設 PR 市、GU 村，人口預設第一層
+  ...Object.fromEntries((["pr", "gu"] as const).flatMap((cc) => [
+    [`${cc}AdminBoundaries`, [
+      opacitySlider(`${cc}AdminBoundariesOpacity`, 0.85),
+      {
+        kind: "select" as const, category: "data" as const, name: `${cc}AdminBoundariesLevel`, label: "行政層級", default: UST_ADMIN_DEFAULT[cc],
+        options: UST_ADMIN_LEVELS[cc].map((x) => ({ label: x.label, value: x.value })),
+        out: `${cc}AdminBoundariesLevelIdx`, encode: UST_ADMIN_LEVELS[cc].map((x) => x.value),
+      },
+    ]],
+    [`${cc}Population`, [
+      {
+        kind: "select" as const, category: "data" as const, name: `${cc}PopulationLevel`, label: "行政層級", default: UST_POP_LEVELS[cc][0]!.value,
+        options: UST_POP_LEVELS[cc].map((x) => ({ label: x.label, value: x.value })),
+        out: `${cc}PopulationLevelIdx`, encode: UST_POP_LEVELS[cc].map((x) => x.value),
+      },
+      opacitySlider(`${cc}PopulationOpacity`, 0.7),
+    ]],
+  ])),
+  // 美國屬地規格驅動 8×2 層：類別多選（順序＝規格 cats＋「其他」＝bitmask）
+  ...Object.fromEntries(UST_DATA_SPECS.map((spec) => {
+    const hasPoint = spec.parts.some((p) => p.geom === "point");
+    const pointOnly = spec.parts.every((p) => p.geom === "point");
+    return [spec.key, [
+      categoryMultiSelect(spec.key, ustCatOptions(spec)),
+      opacitySlider(`${spec.key}Opacity`, spec.opacity ?? (pointOnly ? densePointOpacity(spec.count) : 0.85)),
+      ...(hasPoint ? [scaleSlider(`${spec.key}Scale`, 1)] : []),
+    ]];
+  })),
   ...Object.fromEntries(COMPARISON_STATISTICS_KEYS.map(key => [key, [opacitySlider(`${key}Opacity`, 0.55)]])) as Record<ComparisonStatisticsLayerKey, ReturnType<typeof opacitySlider>[]>,
   // 環境統計 37 層同 comparison：dynamic renderer 只吃共通透明度；期別／細項由 recipe exact whitelist 提供。
   ...Object.fromEntries(ENVIRONMENT_ENABLED_STATISTICS_KEYS.map(key => [key, [opacitySlider(`${key}Opacity`, 0.55)]])) as Record<EnvironmentStatisticsLayerKey, ReturnType<typeof opacitySlider>[]>,
@@ -2063,6 +2122,8 @@ const STATIC_LAYER_PARAMS_SPEC = {
     { kind: "toggle", name: "globalEventsTaiwanOnly", label: "僅顯示臺灣相關（直接／間接）", default: false },
     // 站主 11-23（D4）：地圖預設不畫 AI 判為雜訊的報導，打開這個開關才畫；INTEL 列表不受影響。
     { kind: "toggle", name: "globalEventsShowNoise", label: "包含 AI 判為雜訊的報導", default: false },
+    // 站主 12-01（GNEWS-10）：只畫「同一故事」圈，沒歸到故事的零散點藏起來；縮放門檻照舊。
+    { kind: "toggle", name: "globalEventsStoriesOnly", label: "只看同一故事", default: false },
   ],
   aisstreamVessels: [
     { kind: "slider", name: "aisstreamVesselsOpacity", labelPrefix: "透明度", digits: 2, default: 0.9, min: 0, max: 1, step: 0.05 },
@@ -4815,6 +4876,10 @@ const STATIC_LAYER_PARAMS_SPEC = {
     opacitySlider("npSpeciesSitesOpacity", densePointOpacity(144_228)), scaleSlider("npSpeciesSitesScale", 1),
   ],
   // 台灣圖層延伸 B7（2026-11-21）
+  itaiwanHotspots: [
+    heatmapPalette("itaiwanHotspots"),
+    opacitySlider("itaiwanHotspotsOpacity", densePointOpacity(14_719)), scaleSlider("itaiwanHotspotsScale", 1),
+  ],
   hakkaLivingSchools: [opacitySlider("hakkaLivingSchoolsOpacity", 0.9), scaleSlider("hakkaLivingSchoolsScale", 1)],
   sandGravelPlants: [opacitySlider("sandGravelPlantsOpacity", 0.9), scaleSlider("sandGravelPlantsScale", 1)],
   countyWelfarePoints: [opacitySlider("countyWelfarePointsOpacity", 0.9), scaleSlider("countyWelfarePointsScale", 1)],

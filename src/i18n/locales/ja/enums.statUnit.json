@@ -129,5 +129,8 @@
   "enum.statUnit.類": "テーマ",
   "enum.statUnit.度／戶／月": "kWh／戸／月",
   "enum.statUnit.家/千人": "社/千人",
-  "enum.statUnit.元/㎡": "台湾ドル/㎡"
+  "enum.statUnit.元/㎡": "台湾ドル/㎡",
+  "enum.statUnit.㎡/人": "㎡／人",
+  "enum.statUnit.人/千人": "人／千人",
+  "enum.statUnit.張": "件"
 }

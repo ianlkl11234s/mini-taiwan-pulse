@@ -129,5 +129,8 @@
   "enum.statUnit.類": "themes",
   "enum.statUnit.度／戶／月": "kWh per customer per month",
   "enum.statUnit.家/千人": "companies per 1,000 residents",
-  "enum.statUnit.元/㎡": "NT$ per m²"
+  "enum.statUnit.元/㎡": "NT$ per m²",
+  "enum.statUnit.㎡/人": "㎡ per person",
+  "enum.statUnit.人/千人": "people per 1,000",
+  "enum.statUnit.張": "licences"
 }

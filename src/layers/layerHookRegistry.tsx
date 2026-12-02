@@ -59,6 +59,8 @@ import {
 } from "./hosts/hazardHosts";
 import { BridgeResilienceHost, BssBridgeHost } from "./hosts/bridgeHosts";
 import { BusCrowdingSimHost } from "./hosts/busCrowdingSimHost";
+import { GuAdminHost, GuPopulationHost, PrAdminHost, PrPopulationHost, UST_DATA_HOSTS } from "./hosts/ustHosts";
+import { UsAdminHost, UsPopulationHost, UsStationsHost, UsRailLinesHost, UsHighwaysHost, UsTransportHubsHost, UsPowerPlantsHost, UsPowerGridHost, UsRenewablesHost, UsOilGasHost, UsStateWellsHost, UsFuelStationsHost } from "./hosts/unitedStatesHosts";
 import { TransitReachGridHost, TransitReachPlaybackHost } from "./hosts/transitReachHosts";
 import { HistoricalMapSinicaHost } from "./hosts/historicalMapHosts";
 import { CountyMigrationFlowsHost } from "./hosts/countyMigrationHosts";
@@ -260,6 +262,30 @@ export const LAYER_HOOK_REGISTRY: readonly LayerHookEntry[] = slottedList<LayerH
   countrySlot("IE", 1), // 愛爾蘭國家包（src/countries/ie/）
   countrySlot("PH", 1), // 菲律賓國家包（src/countries/ph/）
   countrySlot("ID", 1), // 印尼國家包（src/countries/id/）
+  // 美國（2026-11-25 第 0–1 波：行政邊界、人口、交通 4 層、能源 5 層）
+  { id: "useUsAdminLayers", keys: ["usAdminBoundaries"], Host: UsAdminHost },
+  { id: "useUsPopulationLayers", keys: ["usPopulation"], Host: UsPopulationHost },
+  { id: "useUsStationsLayer", keys: ["usStations"], Host: UsStationsHost },
+  { id: "useUsRailLinesLayer", keys: ["usRailLines"], Host: UsRailLinesHost },
+  { id: "useUsHighwaysLayer", keys: ["usHighways"], Host: UsHighwaysHost },
+  { id: "useUsTransportHubsLayer", keys: ["usTransportHubs"], Host: UsTransportHubsHost },
+  { id: "useUsPowerPlantsLayer", keys: ["usPowerPlants"], Host: UsPowerPlantsHost },
+  { id: "useUsPowerGridLayer", keys: ["usPowerGrid"], Host: UsPowerGridHost },
+  { id: "useUsRenewablesLayer", keys: ["usRenewables"], Host: UsRenewablesHost },
+  { id: "useUsOilGasLayer", keys: ["usOilGas"], Host: UsOilGasHost },
+  { id: "useUsStateWellsLayer", keys: ["usStateWells"], Host: UsStateWellsHost },
+  { id: "useUsFuelStationsLayer", keys: ["usFuelStations"], Host: UsFuelStationsHost },
+  countrySlot("NO", 1), // 挪威國家包（src/countries/no/）
+  countrySlot("EE", 1), // 愛沙尼亞國家包（src/countries/ee/）
+  countrySlot("NL", 1), // 荷蘭國家包（src/countries/nl/）
+  countrySlot("CH", 1), // 瑞士國家包（src/countries/ch/）
+  countrySlot("LU", 1), // 盧森堡國家包（src/countries/lu/）
+  // 美國屬地（2026-11-25 波多黎各、關島第 0–1 波）：行政邊界、人口、規格驅動 8×2 層
+  { id: "usePrAdminLayers", keys: ["prAdminBoundaries"], Host: PrAdminHost },
+  { id: "usePrPopulationLayers", keys: ["prPopulation"], Host: PrPopulationHost },
+  { id: "useGuAdminLayers", keys: ["guAdminBoundaries"], Host: GuAdminHost },
+  { id: "useGuPopulationLayers", keys: ["guPopulation"], Host: GuPopulationHost },
+  ...Object.entries(UST_DATA_HOSTS).map(([key, Host]) => ({ id: `use${key[0]!.toUpperCase()}${key.slice(1)}Layer`, keys: [key as keyof typeof UST_DATA_HOSTS], Host })),
   countrySlot("TH", 1), // 泰國國家包（src/countries/th/）
   countrySlot("VN", 1), // 越南國家包（src/countries/vn/）
   countrySlot("PH", 2), // 菲律賓國家包（src/countries/ph/）

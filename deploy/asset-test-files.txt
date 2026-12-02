@@ -116,6 +116,7 @@ public/geo/freeway_special_sections_20261124.pmtiles
 public/geo/freeway_traffic_signs_v2.pmtiles
 public/geo/historical_water_1944_taipei.geojson
 public/geo/internet_exchange_points.geojson
+public/geo/itaiwan_hotspots_5962.pmtiles
 public/geo/landing_stations.geojson
 public/geo/lighthouse.geojson
 public/geo/medical_aed_v2.pmtiles
@@ -182,7 +183,7 @@ public/hazards/land_subsidence_stations.geojson
 public/hazards/landslide_annual_swcb_2025_20261120.pmtiles
 public/hazards/landslide_annual_swcb_2025_20261120_points.pmtiles
 public/hazards/landslide_dod_areas.geojson
-public/hazards/landslide_dod_impact.geojson
+public/hazards/landslide_dod_impact_20261201.geojson
 public/hazards/landslide_event_catalog_093_114.pmtiles
 public/hazards/landslide_event_catalog_093_114_points.pmtiles
 public/hazards/major_occupational_accidents.geojson
@@ -302,14 +303,15 @@ public/urban/swc_special_zones_115.pmtiles
 public/urban/swc_special_zones_115_points.pmtiles
 public/urban/tree_pits_taipei_points.pmtiles
 public/urban/urban_zoning_newtaipei_points.pmtiles
-public/urban/urban_zoning_taipei_points.pmtiles
+public/urban/urban_zoning_taipei_20261201.pmtiles
+public/urban/urban_zoning_taipei_points_20261201.pmtiles
 public/water_resources/lakes_ponds_osm_points.pmtiles
 public/welfare/child_services_national.geojson
 public/welfare/childcare_centers_national.geojson
 public/welfare/county_welfare_points_v1.pmtiles
 public/welfare/cultural_health_stations.geojson
 public/welfare/disability_facilities_national.geojson
-public/welfare/elderly_care_homes_national.geojson
+public/welfare/elderly_care_homes_national_v2.geojson
 public/welfare/ltc_institutions_national.geojson
 public/welfare/mental_health_facilities_national.geojson
 public/welfare/nursing_homes_national.geojson
