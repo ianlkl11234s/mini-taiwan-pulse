@@ -15,7 +15,7 @@
   "legend.freewayGantry.speedTitle": "Speed between gantries (km/h)",
   "legend.freewayGantry.noSpeed": "No speed (no vehicles or no data in this slot)",
   "legend.freewayGantry.volumeTitle": "Gantry volume (bigger = more vehicles)",
-  "legend.freewayGantry.volumeNote": "Circle area = vehicles passing the gantry in these 5 minutes",
+  "legend.freewayGantry.volumeNote": "Bigger circle = more vehicles passing the gantry in these 5 minutes (very low counts keep a minimum size)",
   "legend.freewayGantry.more": "Notes",
   "legend.freewayGantry.jamNote": "Segments under 60 km/h are drawn thicker so jams stay visible at national zoom; slots with fewer than 3 vehicles are faded (speeds unreliable late at night).",
   "legend.freewayGantry.allNote": "\"All vehicles\" speed is the volume-weighted mean of each vehicle class's median, not the median of all vehicles.",

@@ -15,7 +15,7 @@
   "legend.freewayGantry.speedTitle": "門架間車速（km/h）",
   "legend.freewayGantry.noSpeed": "沒有車速（沒車通過或該時段沒資料）",
   "legend.freewayGantry.volumeTitle": "門架通過量（圓越大車越多）",
-  "legend.freewayGantry.volumeNote": "圓的面積＝這 5 分鐘通過門架的車數",
+  "legend.freewayGantry.volumeNote": "圓越大＝這 5 分鐘通過門架的車越多（車很少時仍畫最小圓）",
   "legend.freewayGantry.more": "說明",
   "legend.freewayGantry.jamNote": "低於 60 km/h 的段畫得較粗，全國視角也看得出塞車；車數少於 3 輛的時段線變淡（深夜車速可信度低）。",
   "legend.freewayGantry.allNote": "「全部車種」的車速是各車種中位數依車數加權的平均，不是全部車的中位數。",
