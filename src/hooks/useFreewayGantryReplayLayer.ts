@@ -6,7 +6,7 @@ import { freewayGantryCurrentSlot, freewayGantryEffectiveDate } from "../data/fr
 import {
   FREEWAY_GANTRY_DEFAULT_KINDS, FREEWAY_GANTRY_JAM_KMH, FREEWAY_GANTRY_LOW_VOLUME, FREEWAY_GANTRY_NODATA_COLOR,
   FREEWAY_GANTRY_SPEED_BREAKS, FREEWAY_GANTRY_SPEED_COLORS, FREEWAY_GANTRY_VOLUME_COLOR,
-  readGantryVolume, readPairVolume, readSpeed,
+  freewayGantryPairInfo, readGantryVolume, readPairVolume, readSpeed,
   type FreewayGantryDay, type FreewayGantryIndex, type FreewayGantryMode, type FreewayGantryVehicle,
 } from "../data/freewayGantryReplayTypes";
 import { keepLoadingUntilMapIdle } from "../lib/loadingRegistry";
@@ -241,7 +241,7 @@ export function useFreewayGantryReplayLayer(
         if (cancelled) return;
         indexRef.current = index;
         networkRef.current = { pairs, gantries };
-        if (isMain) setFreewayGantryState({ index });
+        if (isMain) setFreewayGantryState({ index, pairs: freewayGantryPairInfo(pairs) });
         const map = mapRef.current;
         if (map) ensureLayers(map);
         const sync = () => {

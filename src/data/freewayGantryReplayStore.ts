@@ -2,7 +2,7 @@
  * 國道車速回放：主地圖那一側的載入狀態（圖例的日期選單、popup 讀數字用）。
  * 寫入端只有 useFreewayGantryReplayLayer（左側／主地圖）；讀取端用 useSyncExternalStore。
  */
-import type { FreewayGantryDay, FreewayGantryIndex } from "./freewayGantryReplayTypes";
+import type { FreewayGantryDay, FreewayGantryIndex, FreewayGantryPairInfo } from "./freewayGantryReplayTypes";
 
 export type FreewayGantryStatus =
   | { state: "idle" }
@@ -16,9 +16,11 @@ interface Snapshot {
   status: FreewayGantryStatus;
   index: FreewayGantryIndex | null;
   day: FreewayGantryDay | null;
+  /** 路網門架對（kind、線形長度）：展開成當天算塞車曲線用 */
+  pairs: ReadonlyMap<string, FreewayGantryPairInfo> | null;
 }
 
-let snap: Snapshot = { status: { state: "idle" }, index: null, day: null };
+let snap: Snapshot = { status: { state: "idle" }, index: null, day: null, pairs: null };
 const listeners = new Set<() => void>();
 
 export function freewayGantrySnapshot(): Snapshot {

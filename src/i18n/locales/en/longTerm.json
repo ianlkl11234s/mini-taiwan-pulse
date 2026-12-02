@@ -65,5 +65,6 @@
   "longTerm.intraday.dayMostlyMissing": "{date}: more than half the slots have no data; value not shown",
   "longTerm.intraday.dayNoValue": "{date}: data available, no daily value yet (click to open)",
   "longTerm.intraday.partialNote": "{pct}% of slots missing; value is low",
-  "longTerm.intraday.slotsMissing": "{from}–{to}: no data"
+  "longTerm.intraday.slotsMissing": "{from}–{to}: no data",
+  "longTerm.intraday.slotNoData": "{time} no data"
 }

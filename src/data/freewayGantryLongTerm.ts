@@ -5,15 +5,19 @@
  * - 沒選過日期＝index 裡最新一天（今天常常還沒有檔，不用期別軸的最後一格）。
  * - 時刻沒指定＝那天最後一個有資料的格子。
  * - 每日數值讀 index `days[].congested_km_h`，前端不自己算；沒有這欄畫斜線。
+ * - 展開成當天的曲線（每 5 分鐘塞車公里數）由已載入的日檔算，同口徑（freewayGantryCongestedKmBySlot）。
  */
 import { useSyncExternalStore } from "react";
-import { FREEWAY_GANTRY_REPLAY_KEY, freewayGantryDateStates, type FreewayGantryDay, type FreewayGantryIndex } from "./freewayGantryReplayTypes";
+import {
+  FREEWAY_GANTRY_REPLAY_KEY, freewayGantryCongestedKmBySlot, freewayGantryDateStates,
+  type FreewayGantryDay, type FreewayGantryIndex, type FreewayGantryPairInfo,
+} from "./freewayGantryReplayTypes";
 import { freewayGantrySnapshot, requestFreewayGantryReload, subscribeFreewayGantry } from "./freewayGantryReplayStore";
 import {
   getLongTermSlot, hasLongTermSelection, longTermBarStore, periodsOf, selectionOf, useLongTermBarState, useLongTermSlot,
   type LongTermBarState,
 } from "../state/longTermBarStore";
-import type { IntradayDayInfo, IntradayDays } from "./longTermIntraday";
+import type { IntradayDayInfo, IntradayDays, IntradayDetail } from "./longTermIntraday";
 
 const KEY = FREEWAY_GANTRY_REPLAY_KEY;
 
@@ -74,26 +78,28 @@ export function useFreewayGantryDays(): IntradayDays {
   return useSyncExternalStore(subscribeFreewayGantry, daysSnapshot, daysSnapshot);
 }
 
-function detailSnapshot(): FreewayGantryDay | null {
-  const s = freewayGantrySnapshot();
-  return s.status.state === "ready" && s.day && s.status.date === s.day.date ? s.day : null;
+const detailCache = new WeakMap<FreewayGantryDay, { pairs: ReadonlyMap<string, FreewayGantryPairInfo> | null; detail: IntradayDetail }>();
+function detailOf(day: FreewayGantryDay, pairs: ReadonlyMap<string, FreewayGantryPairInfo> | null): IntradayDetail {
+  const hit = detailCache.get(day);
+  if (hit && hit.pairs === pairs) return hit.detail;
+  let last = -1;
+  for (let i = day.slotHasData.length - 1; i >= 0; i--) if (day.slotHasData[i]) { last = i; break; }
+  const detail: IntradayDetail = {
+    date: day.date, slotHasData: day.slotHasData, lastSlot: last,
+    series: pairs ? freewayGantryCongestedKmBySlot(day, pairs) : null,
+  };
+  detailCache.set(day, { pairs, detail });
+  return detail;
 }
 
-/** 時間條展開成當天：目前載入的那天（缺時段、最後一格） */
-export function useFreewayGantryDetail(): { date: string; slotHasData: Uint8Array; lastSlot: number } | null {
-  const day = useSyncExternalStore(subscribeFreewayGantry, detailSnapshot, detailSnapshot);
-  return day ? detailOf(day) : null;
+function detailSnapshot(): IntradayDetail | null {
+  const s = freewayGantrySnapshot();
+  return s.status.state === "ready" && s.day && s.status.date === s.day.date ? detailOf(s.day, s.pairs) : null;
 }
-const detailCache = new WeakMap<FreewayGantryDay, { date: string; slotHasData: Uint8Array; lastSlot: number }>();
-function detailOf(day: FreewayGantryDay) {
-  let d = detailCache.get(day);
-  if (!d) {
-    let last = -1;
-    for (let i = day.slotHasData.length - 1; i >= 0; i--) if (day.slotHasData[i]) { last = i; break; }
-    d = { date: day.date, slotHasData: day.slotHasData, lastSlot: last };
-    detailCache.set(day, d);
-  }
-  return d;
+
+/** 時間條展開成當天：目前載入的那天（缺時段、最後一格、每 5 分鐘塞車公里數） */
+export function useFreewayGantryDetail(): IntradayDetail | null {
+  return useSyncExternalStore(subscribeFreewayGantry, detailSnapshot, detailSnapshot);
 }
 
 /** 說明框、圖例：目前的日期與格子（日期跟著時間條；格子跟著當天時刻） */

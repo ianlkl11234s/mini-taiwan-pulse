@@ -84,6 +84,8 @@ export function DailyIntradayBar({ layerKey, spec, intraday, adapter, isDark }: 
   const canPlay = expanded && lastSlot >= 1;
   const playTitle = !expanded ? t("longTerm.intraday.playNeedsDay") : st.playing ? t("longTerm.bar.pause") : t("longTerm.intraday.play");
   const help = t("longTerm.intraday.help");
+  const rawSlotValue = dayDetail?.series?.[slot];
+  const slotValue = rawSlotValue != null && Number.isFinite(rawSlotValue) ? rawSlotValue : null;
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: SPACING.xxs, fontFamily: FONT_CJK, ["--ltb-accent" as string]: accent }}>
@@ -113,6 +115,7 @@ export function DailyIntradayBar({ layerKey, spec, intraday, adapter, isDark }: 
             <>
               <span style={{ ...num, color: strong }}>{expanded ? `${dateText} ${hm(slot * intraday.slotMinutes)}` : dateText}</span>
               {"　"}
+              {expanded && slotValue != null && <span style={{ ...num, color: strong }}>{adapter.slotValueText(slotValue, i18n)}</span>}
               {!expanded && (info?.value != null
                 ? <span style={{ ...num, color: strong }}>{adapter.valueText(info.value, i18n)}</span>
                 : <span>{t("longTerm.intraday.noValue")}</span>)}
@@ -130,7 +133,7 @@ export function DailyIntradayBar({ layerKey, spec, intraday, adapter, isDark }: 
       </div>
       {expanded
         ? <IntradayTrack layerKey={layerKey} intraday={intraday} detail={dayDetail} isToday={date === days.latestDate && !!dayDetail && dayDetail.lastSlot < N - 1}
-            slot={slot} color={color} isDark={isDark} dateText={dateText} />
+            slot={slot} color={color} isDark={isDark} dateText={dateText} adapter={adapter} />
         : <DailyChart layerKey={layerKey} spec={spec} periods={periods} days={days} selected={dayIdx} slotsPerDay={N}
             color={color} isDark={isDark} adapter={adapter} ariaLabel={t("longTerm.intraday.chartLabel", { layer: name })} />}
     </div>
@@ -255,23 +258,27 @@ function DailyChart({ layerKey, periods, days, selected, slotsPerDay, color, isD
   );
 }
 
-function IntradayTrack({ layerKey, intraday, detail, isToday, slot, color, isDark, dateText }: {
+function IntradayTrack({ layerKey, intraday, detail, isToday, slot, color, isDark, dateText, adapter }: {
   layerKey: string; intraday: LongTermIntraday; detail: IntradayDetail | null; isToday: boolean; slot: number;
-  color: string; isDark: boolean; dateText: string;
+  color: string; isDark: boolean; dateText: string; adapter: DailyIntradayAdapter;
 }) {
-  const { t } = useLocale();
+  const i18n = useLocale();
+  const { t, formatNumber } = i18n;
   const [wrapRef, w] = useWidth();
   const hatchId = `lti-thatch-${useId().replace(/:/g, "")}`;
   const dragging = useRef(false);
+  const [hover, setHover] = useState<number | null>(null);
   const text = isDark ? COLORS.textDefault : LIGHT.textDefault;
+  const strong = isDark ? COLORS.textStrong : LIGHT.textStrong;
   const dim = isDark ? COLORS.textDim : LIGHT.textDim;
+  const grid = isDark ? BORDER.soft : LIGHT.borderSoft;
   const axis = isDark ? BORDER.strong : LIGHT.borderStrong;
   const hatch = isDark ? WHITE_ALPHA[40] : LIGHT.borderStrong;
   const base = isDark ? CONTROL.bg : LIGHT.controlBg;
 
   const N = intraday.slotsPerDay;
   const m = intraday.slotMinutes;
-  const ih = BARS_H - 30;
+  const ih = BARS_H - 10;
   const chartH = PAD.t + ih + PAD.b;
   const iw = w - PAD.l - PAD.r;
   const sw = iw / N;
@@ -282,9 +289,9 @@ function IntradayTrack({ layerKey, intraday, detail, isToday, slot, color, isDar
   };
   // 缺時段：連續的缺格合成一段；今天最後一格之後是「還沒發生」，留白不畫斜線
   const last = detail ? detail.lastSlot : -1;
+  const end = detail ? (isToday ? last : N - 1) : -1;
   const runs: { from: number; to: number }[] = [];
   if (detail) {
-    const end = isToday ? last : N - 1;
     let s0 = -1;
     for (let s = 0; s <= end; s++) {
       const miss = !detail.slotHasData[s];
@@ -292,6 +299,37 @@ function IntradayTrack({ layerKey, intraday, detail, isToday, slot, color, isDar
       if ((!miss || s === end) && s0 >= 0) { runs.push({ from: s0, to: miss ? s : s - 1 }); s0 = -1; }
     }
   }
+  // 當天曲線：缺格（NaN）斷開，不畫成 0；未來時段不畫
+  const series = detail?.series ?? null;
+  const valueAt = (s: number) => {
+    const v = series?.[s];
+    return v != null && Number.isFinite(v) ? v : null;
+  };
+  let maxS = 0;
+  for (let s = 0; s <= end; s++) maxS = Math.max(maxS, valueAt(s) ?? 0);
+  const maxY = niceMax(maxS);
+  const yAt = (v: number) => PAD.t + ih - (v / maxY) * ih;
+  const segments: { from: number; to: number }[] = [];
+  if (series) {
+    let s0 = -1;
+    for (let s = 0; s <= end + 1; s++) {
+      const ok = s <= end && valueAt(s) != null;
+      if (ok && s0 < 0) s0 = s;
+      if (!ok && s0 >= 0) { segments.push({ from: s0, to: s - 1 }); s0 = -1; }
+    }
+  }
+  const areaPath = (seg: { from: number; to: number }) => {
+    const pts: string[] = [];
+    for (let s = seg.from; s <= seg.to; s++) pts.push(`${(xAt(s) + sw / 2).toFixed(1)},${yAt(valueAt(s) ?? 0).toFixed(1)}`);
+    const x0 = (xAt(seg.from) + sw / 2).toFixed(1), x1 = (xAt(seg.to) + sw / 2).toFixed(1), y0 = (PAD.t + ih).toFixed(1);
+    return { area: `M${x0},${y0}L${pts.join("L")}L${x1},${y0}Z`, line: `M${pts.join("L")}` };
+  };
+  const slotText = (s: number) => {
+    const v = valueAt(s);
+    if (s > end) return hm(s * m);
+    return v == null ? t("longTerm.intraday.slotNoData", { time: hm(s * m) }) : `${hm(s * m)} ${adapter.slotValueText(v, i18n)}`;
+  };
+
   const onPointer = (e: PointerEvent<SVGSVGElement>) => longTermBarStore.setSlot(layerKey, slotAt(e.clientX, e.currentTarget));
   const onKey = (e: KeyboardEvent<SVGSVGElement>) => {
     const step = e.shiftKey ? Math.round(60 / m) : 1;
@@ -304,15 +342,18 @@ function IntradayTrack({ layerKey, intraday, detail, isToday, slot, color, isDar
   };
   const hours = Array.from({ length: 9 }, (_, i) => i * 3);
   const cx = xAt(slot) + sw / 2;
+  const hv = hover == null ? null : valueAt(hover);
+  const hx = hover == null ? 0 : xAt(hover) + sw / 2;
 
   return (
-    <div ref={wrapRef} style={{ width: "100%" }}>
+    <div ref={wrapRef} style={{ width: "100%", position: "relative" }}>
       <svg width={w} height={chartH} role="slider" tabIndex={0} className="ltb-focus"
         aria-label={t("longTerm.intraday.trackLabel", { date: dateText })} aria-valuemin={0} aria-valuemax={N - 1} aria-valuenow={slot}
-        aria-valuetext={hm(slot * m)} onKeyDown={onKey}
+        aria-valuetext={slotText(slot)} onKeyDown={onKey}
         style={{ display: "block", userSelect: "none", touchAction: "none", cursor: "ew-resize" }}
         onPointerDown={(e) => { dragging.current = true; e.currentTarget.setPointerCapture(e.pointerId); onPointer(e); }}
-        onPointerMove={(e) => { if (dragging.current) onPointer(e); }}
+        onPointerMove={(e) => { setHover(slotAt(e.clientX, e.currentTarget)); if (dragging.current) onPointer(e); }}
+        onPointerLeave={() => setHover(null)}
         onPointerUp={() => { dragging.current = false; }}
         onPointerCancel={() => { dragging.current = false; }}>
         <defs>
@@ -321,7 +362,22 @@ function IntradayTrack({ layerKey, intraday, detail, isToday, slot, color, isDar
           </pattern>
         </defs>
         <rect x={PAD.l} y={PAD.t} width={iw} height={ih} fill={base} rx={RADIUS.sm} />
-        {detail && <rect x={PAD.l} y={PAD.t} width={Math.max(0, xAt((isToday ? last : N - 1) + 1) - PAD.l)} height={ih} fill={color} fillOpacity={0.18} rx={RADIUS.sm} />}
+        {series && [maxY / 2, maxY].map((v) => (
+          <g key={v}>
+            <line x1={PAD.l} x2={w - PAD.r} y1={yAt(v)} y2={yAt(v)} stroke={grid} />
+            <text x={PAD.l - 5} y={yAt(v) + 3.5} fill={dim} fontSize={FONT_SIZE.xs} textAnchor="end" fontFamily={FONT_DATA}>{formatNumber(v)}</text>
+          </g>
+        ))}
+        {series && <text x={PAD.l - 5} y={PAD.t + ih + 3.5} fill={dim} fontSize={FONT_SIZE.xs} textAnchor="end" fontFamily={FONT_DATA}>0</text>}
+        {segments.map((seg) => {
+          const d = areaPath(seg);
+          return (
+            <g key={seg.from} pointerEvents="none">
+              <path d={d.area} fill={color} fillOpacity={0.35} />
+              <path d={d.line} fill="none" stroke={color} strokeWidth={1.5} strokeLinejoin="round" />
+            </g>
+          );
+        })}
         {runs.map((r) => (
           <rect key={r.from} x={xAt(r.from)} y={PAD.t} width={(r.to - r.from + 1) * sw} height={ih} fill={`url(#${hatchId})`}>
             <title>{t("longTerm.intraday.slotsMissing", { from: hm(r.from * m), to: hm((r.to + 1) * m) })}</title>
@@ -336,10 +392,19 @@ function IntradayTrack({ layerKey, intraday, detail, isToday, slot, color, isDar
             </g>
           );
         })}
+        <text x={PAD.l - 5} y={chartH - 3} fill={dim} fontSize={FONT_SIZE.xs} textAnchor="end">{t("longTerm.intraday.hourAxis")}</text>
+        {hover != null && hover !== slot && <line x1={hx} x2={hx} y1={PAD.t} y2={PAD.t + ih} stroke={strong} strokeOpacity={0.5} strokeDasharray="2 2" pointerEvents="none" />}
+        {hover != null && hv != null && <circle cx={hx} cy={yAt(hv)} r={3} fill={strong} pointerEvents="none" />}
         <line x1={cx} x2={cx} y1={PAD.t - 3} y2={PAD.t + ih + 3} stroke={color} strokeWidth={2} />
-        <circle cx={cx} cy={PAD.t + ih / 2} r={5} fill={color} stroke={isDark ? COLORS.textStrong : LIGHT.textStrong} strokeWidth={1} />
-        <text x={PAD.l - 5} y={PAD.t + ih / 2 + 3.5} fill={dim} fontSize={FONT_SIZE.xs} textAnchor="end">{t("longTerm.intraday.hourAxis")}</text>
+        <circle cx={cx} cy={valueAt(slot) != null ? yAt(valueAt(slot)!) : PAD.t + ih / 2} r={5} fill={color} stroke={strong} strokeWidth={1} />
       </svg>
+      {hover != null && (
+        <div role="tooltip" style={{
+          position: "absolute", top: 0, left: Math.max(0, Math.min(w - 160, hx + 8)), pointerEvents: "none", whiteSpace: "nowrap",
+          fontSize: FONT_SIZE.sm, fontFamily: FONT_DATA, color: strong, padding: "1px 6px", borderRadius: RADIUS.sm,
+          background: isDark ? CONTROL.bg : LIGHT.controlBg, border: `1px solid ${axis}`,
+        }}>{slotText(hover)}</div>
+      )}
     </div>
   );
 }

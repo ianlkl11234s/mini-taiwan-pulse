@@ -140,6 +140,52 @@ export interface FreewayGantryDay {
   slotHasData: Uint8Array;
 }
 
+/** 塞車門檻（km/h，不含）：和 index `days[].congested_km_h` 同口徑（analytics frontend-contract.md） */
+export const FREEWAY_GANTRY_CONGESTED_KMH = 40;
+
+/** 門架對的線形資訊（路網檔 properties：pair、kind、length_m） */
+export interface FreewayGantryPairInfo { kind: string; lengthM: number | null }
+
+export function freewayGantryPairInfo(pairs: GeoJSON.FeatureCollection): Map<string, FreewayGantryPairInfo> {
+  const out = new Map<string, FreewayGantryPairInfo>();
+  for (const f of pairs.features) {
+    const p = f.properties ?? {};
+    if (p.pair == null) continue;
+    const len = Number(p.length_m);
+    out.set(String(p.pair), { kind: String(p.kind ?? ""), lengthM: p.length_m != null && Number.isFinite(len) && len > 0 ? len : null });
+  }
+  return out;
+}
+
+/**
+ * 當天每 5 分鐘的全國塞車長度（公里）：Σ「全部車種」車速 < 40 km/h 的門架對線形長度，排除 `kind=cross`
+ * （轉接線形和主線重疊）。和每日 `congested_km_h` 同口徑：每日值 ＝ Σ 本序列 × 5/60。
+ * 車速 255（沒資料）不算塞車；找不到線形長度的門架對不算；整個時段沒資料（slotHasData=0）回 NaN（不可畫成 0）。
+ * 這是唯一允許前端算的塞車量：日檔已在記憶體，只為展開成當天畫曲線（STANDARD.md §5）。
+ */
+export function freewayGantryCongestedKmBySlot(
+  day: Pick<FreewayGantryDay, "slots" | "vehicles" | "pairs" | "speed" | "slotHasData">,
+  pairInfo: ReadonlyMap<string, FreewayGantryPairInfo>,
+): Float64Array {
+  const T = day.slots;
+  const out = new Float64Array(T).fill(Number.NaN);
+  const v = day.vehicles.indexOf("all");
+  if (v < 0) return out;
+  for (let t = 0; t < T; t++) if (day.slotHasData[t]) out[t] = 0;
+  const V = day.vehicles.length;
+  for (let p = 0; p < day.pairs.length; p++) {
+    const info = pairInfo.get(day.pairs[p]!);
+    if (!info || info.kind === "cross" || info.lengthM == null) continue;
+    const km = info.lengthM / 1000;
+    const base = (p * V + v) * T;
+    for (let t = 0; t < T; t++) {
+      const s = day.speed[base + t]!;
+      if (s !== SPEED_MISSING && s < FREEWAY_GANTRY_CONGESTED_KMH && !Number.isNaN(out[t]!)) out[t]! += km;
+    }
+  }
+  return out;
+}
+
 /** 讀某一格：缺值回 null（255／65535 不當 0） */
 export function readSpeed(day: FreewayGantryDay, p: number, v: number, slot: number): number | null {
   const x = day.speed[(p * day.vehicles.length + v) * day.slots + slot];

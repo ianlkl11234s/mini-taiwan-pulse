@@ -65,5 +65,6 @@
   "longTerm.intraday.dayMostlyMissing": "{date}：超過一半時段沒有資料，不畫數值",
   "longTerm.intraday.dayNoValue": "{date}：有資料，尚無每日數值（點一下可展開）",
   "longTerm.intraday.partialNote": "本日缺 {pct}% 時段，數值偏低",
-  "longTerm.intraday.slotsMissing": "{from}–{to} 沒有資料"
+  "longTerm.intraday.slotsMissing": "{from}–{to} 沒有資料",
+  "longTerm.intraday.slotNoData": "{time} 沒有資料"
 }

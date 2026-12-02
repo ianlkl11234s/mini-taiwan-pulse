@@ -15,5 +15,6 @@
   "legend.freewayGantry.source": "資料：交通部高速公路局「交通資料庫」；線形 © OpenStreetMap contributors",
   "legend.freewayGantry.useTimebar": "日期與時刻用下方時間條選：點一天展開成那天，再拖動或播放。",
   "legend.freewayGantry.barTitle": "國道塞車量・每日",
-  "legend.freewayGantry.barValue": "{n} 公里·小時"
+  "legend.freewayGantry.barValue": "{n} 公里·小時",
+  "legend.freewayGantry.slotValue": "約 {n} 公里塞車"
 }

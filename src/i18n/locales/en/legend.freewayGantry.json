@@ -15,5 +15,6 @@
   "legend.freewayGantry.source": "Data: Freeway Bureau, MOTC \"Traffic Database\"; geometry © OpenStreetMap contributors",
   "legend.freewayGantry.useTimebar": "Pick the date and time on the timebar below: click a day to open it, then drag or play.",
   "legend.freewayGantry.barTitle": "Freeway congestion · daily",
-  "legend.freewayGantry.barValue": "{n} km·h"
+  "legend.freewayGantry.barValue": "{n} km·h",
+  "legend.freewayGantry.slotValue": "about {n} km congested"
 }

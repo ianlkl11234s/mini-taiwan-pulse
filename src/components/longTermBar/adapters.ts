@@ -27,6 +27,8 @@ export interface DailyIntradayAdapter {
   title: (t: LocaleSnapshot["t"]) => string;
   /** 每日數值文字，例「1,234 公里·小時」 */
   valueText: (v: number, i18n: LocaleSnapshot) => string;
+  /** 展開成當天：單一時段的數值文字（曲線 tooltip、標題列） */
+  slotValueText: (v: number, i18n: LocaleSnapshot) => string;
   /** 「最新一天」：選 index 最新一天（不是期別軸的今天） */
   selectLatest: () => void;
   retry: () => void;
@@ -42,6 +44,7 @@ export const LONG_TERM_ADAPTERS: Readonly<Record<string, LongTermAdapter>> = {
     useDetail: useFreewayGantryDetail,
     title: (t) => t("legend.freewayGantry.barTitle"),
     valueText: (v, i18n) => i18n.t("legend.freewayGantry.barValue", { n: i18n.formatNumber(Math.round(v)) }),
+    slotValueText: (v, i18n) => i18n.t("legend.freewayGantry.slotValue", { n: i18n.formatNumber(Math.round(v)) }),
     selectLatest: selectFreewayGantryLatest,
     retry: retryFreewayGantry,
   },

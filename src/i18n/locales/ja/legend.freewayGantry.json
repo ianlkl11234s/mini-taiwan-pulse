@@ -15,5 +15,6 @@
   "legend.freewayGantry.source": "データ：交通部高速公路局「交通資料庫」；線形 © OpenStreetMap contributors",
   "legend.freewayGantry.useTimebar": "日付と時刻は下のタイムバーで選びます。日をクリックするとその日の 24 時間に切り替わり、ドラッグや再生ができます。",
   "legend.freewayGantry.barTitle": "高速道路の渋滞量・日別",
-  "legend.freewayGantry.barValue": "{n} km・時"
+  "legend.freewayGantry.barValue": "{n} km・時",
+  "legend.freewayGantry.slotValue": "渋滞 約 {n} km"
 }

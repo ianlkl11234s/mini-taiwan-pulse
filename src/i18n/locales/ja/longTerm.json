@@ -65,5 +65,6 @@
   "longTerm.intraday.dayMostlyMissing": "{date}：半分以上のコマにデータがないため値を表示しません",
   "longTerm.intraday.dayNoValue": "{date}：データはあるが日別の値はまだありません（クリックで開けます）",
   "longTerm.intraday.partialNote": "この日は {pct}% のコマが欠測のため値が低めです",
-  "longTerm.intraday.slotsMissing": "{from}–{to} データなし"
+  "longTerm.intraday.slotsMissing": "{from}–{to} データなし",
+  "longTerm.intraday.slotNoData": "{time} データなし"
 }

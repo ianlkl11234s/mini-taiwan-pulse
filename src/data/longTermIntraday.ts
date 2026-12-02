@@ -28,6 +28,8 @@ export interface IntradayDetail {
   slotHasData: Uint8Array;
   /** 最後一個有資料的格子；全天沒有為 -1 */
   lastSlot: number;
+  /** 各格的數值（展開成當天的曲線）；NaN＝該格沒資料；還算不出來（例如路網未載入）為 null */
+  series: Float64Array | null;
 }
 
 /** 缺格比例門檻（STANDARD.md §5 缺值畫法） */
