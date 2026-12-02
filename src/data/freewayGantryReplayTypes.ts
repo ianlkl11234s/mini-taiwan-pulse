@@ -79,6 +79,13 @@ export interface FreewayGantryIndexDay {
   meta: string;
   bin: string;
   slots_missing?: number;
+  /**
+   * 每日數值（時間條長條高度，STANDARD.md §5）：全部車種車速 < 40 km/h 的時段 × 門架對線形長度 × 5/60 加總，
+   * 單位公里·小時。由上游 pipeline 產生，前端不自己算；舊 index 沒有這欄＝長條畫斜線「尚無每日數值」。
+   */
+  congested_km_h?: number | null;
+  /** 對照用：全部車種車速 < 40 km/h 的「門架對×5 分鐘」格數 */
+  congested_pair_slots?: number | null;
 }
 
 export interface FreewayGantryIndex {
@@ -129,6 +136,8 @@ export interface FreewayGantryDay {
   gantryVolume: Uint16Array;
   /** 最後一個有車速資料的時段（今天的包只到抓取當下）；全天沒有為 -1 */
   lastSlotWithData: number;
+  /** 各時段有沒有資料（任一門架對任一車種的車量不是 65535）；1＝有。時間條畫缺時段斜線用 */
+  slotHasData: Uint8Array;
 }
 
 /** 讀某一格：缺值回 null（255／65535 不當 0） */
@@ -146,7 +155,7 @@ export function readGantryVolume(day: FreewayGantryDay, g: number, v: number, sl
 }
 
 /**
- * 日期選單用：涵蓋範圍內每一天的狀態。
+ * 時間條用：涵蓋範圍內每一天的狀態。
  * `data`＝有檔；`provisional`＝有檔、初步數字；`missing`＝範圍內沒有檔（來源缺檔或列在 missing_dates）。
  */
 export type FreewayGantryDateState = "data" | "provisional" | "missing";

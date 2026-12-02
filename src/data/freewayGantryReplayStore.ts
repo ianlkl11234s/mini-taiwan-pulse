@@ -30,6 +30,21 @@ export function subscribeFreewayGantry(cb: () => void): () => void {
   return () => { listeners.delete(cb); };
 }
 
+/** 時間條「重試」：圖層 hook 訂閱這個計數，變了就重新讀 index */
+let reloadToken = 0;
+const reloadListeners = new Set<() => void>();
+export function requestFreewayGantryReload(): void {
+  reloadToken++;
+  for (const cb of reloadListeners) cb();
+}
+export function freewayGantryReloadToken(): number {
+  return reloadToken;
+}
+export function subscribeFreewayGantryReload(cb: () => void): () => void {
+  reloadListeners.add(cb);
+  return () => { reloadListeners.delete(cb); };
+}
+
 export function setFreewayGantryState(patch: Partial<Snapshot>): void {
   snap = { ...snap, ...patch };
   for (const cb of listeners) cb();

@@ -1,16 +1,15 @@
 /**
  * 國道車速回放（FWY-1）說明框：點一段門架對（或車流量模式的門架圓）。
- * 數字跟著時間軸走（節流訂閱 timeStore＋當日資料 store），先放數字；推算說明與線形限制收合在「說明」。
+ * 數字跟著長期時間條走（選的那天＋當天時刻，STANDARD.md §5），先放數字；推算說明與線形限制收合在「說明」。
  * 缺值（255／65535）不當 0：車速缺就寫「沒有車速」，推算時間不顯示。
  */
 import { useSyncExternalStore } from "react";
 import { useLocale } from "../../state/localeStore";
-import { timeStore } from "../../state/timeStore";
-import { zonedSecondsOfDay } from "../../lib/zonedTime";
 import { oneOfParam, paramStr, useLayerParams } from "../../layers/layerParamsAccess";
 import { freewayGantrySnapshot, subscribeFreewayGantry } from "../../data/freewayGantryReplayStore";
+import { useFreewayGantryMoment } from "../../data/freewayGantryLongTerm";
 import {
-  FREEWAY_GANTRY_REPLAY_KEY, FREEWAY_GANTRY_VEHICLES, FREEWAY_GANTRY_VOLUME_COLOR, SLOT_SECONDS,
+  FREEWAY_GANTRY_REPLAY_KEY, FREEWAY_GANTRY_VEHICLES, FREEWAY_GANTRY_VOLUME_COLOR,
   type FreewayGantryVehicle,
   estimatedMinutes, readGantryVolume, readPairVolume, readSpeed, speedColor,
 } from "../../data/freewayGantryReplayTypes";
@@ -24,9 +23,6 @@ const VT_KEYS = {
   "41": "popup.freewayGantry.vt.41", "42": "popup.freewayGantry.vt.42", "5": "popup.freewayGantry.vt.5",
 } as const satisfies Record<FreewayGantryVehicle, string>;
 
-const subscribeSlot = (cb: () => void) => timeStore.subscribeThrottled(500, cb);
-const getSlot = () => Math.floor(zonedSecondsOfDay(timeStore.getTime() * 1000) / SLOT_SECONDS);
-
 function slotLabel(date: string, slot: number): string {
   const hm = (m: number) => `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
   return `${date.slice(5).replace("-", "/")} ${hm(slot * 5)}–${hm(slot * 5 + 5)}`;
@@ -36,10 +32,10 @@ export function FreewayGantryReplayPanel({ props }: { props: Record<string, unkn
   const theme = useFeatureTheme();
   const { t, locale } = useLocale();
   const snap = useSyncExternalStore(subscribeFreewayGantry, freewayGantrySnapshot, freewayGantrySnapshot);
-  const slot = useSyncExternalStore(subscribeSlot, getSlot, getSlot);
   const K = FREEWAY_GANTRY_REPLAY_KEY;
   const vehicle = oneOfParam(paramStr(useLayerParams(K), K, "freewayGantryReplayVehicle"), FREEWAY_GANTRY_VEHICLES, "all");
   const day = snap.day && snap.status.state === "ready" && snap.status.date === snap.day.date ? snap.day : null;
+  const { slot } = useFreewayGantryMoment(day);
   const v = day ? Math.max(0, day.vehicles.indexOf(vehicle)) : 0;
   const s = day ? Math.max(0, Math.min(day.slots - 1, slot)) : 0;
   const dir = props.dir === "N" || props.dir === "S" ? t(props.dir === "N" ? "popup.freewayGantry.direction.N" : "popup.freewayGantry.direction.S") : "";

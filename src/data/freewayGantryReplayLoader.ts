@@ -8,7 +8,7 @@
  */
 import { withLoading } from "../lib/loadingRegistry";
 import {
-  DEFAULT_FREEWAY_GANTRY_ROOT, FREEWAY_GANTRY_DAY_SCHEMA, FREEWAY_GANTRY_INDEX_SCHEMA, SPEED_MISSING,
+  DEFAULT_FREEWAY_GANTRY_ROOT, FREEWAY_GANTRY_DAY_SCHEMA, FREEWAY_GANTRY_INDEX_SCHEMA, SPEED_MISSING, VOLUME_MISSING,
   type FreewayGantryArraySpec, type FreewayGantryDay, type FreewayGantryDayMeta, type FreewayGantryIndex,
 } from "./freewayGantryReplayTypes";
 
@@ -114,6 +114,11 @@ export function decodeFreewayGantryDay(meta: FreewayGantryDayMeta, buf: ArrayBuf
       }
     }
   }
+  const pairVolume = new Uint16Array(buf, pv.offset, pv.length);
+  const slotHasData = new Uint8Array(T);
+  for (let i = 0; i < pairVolume.length; i++) {
+    if (pairVolume[i] !== VOLUME_MISSING) slotHasData[i % T] = 1;
+  }
   return {
     date: meta.date,
     provisional: !!meta.provisional,
@@ -124,9 +129,10 @@ export function decodeFreewayGantryDay(meta: FreewayGantryDayMeta, buf: ArrayBuf
     pairIndex: new Map(meta.pairs.map((id, i) => [id, i] as const)),
     gantryIndex: new Map(meta.gantries.map((id, i) => [id, i] as const)),
     speed,
-    pairVolume: new Uint16Array(buf, pv.offset, pv.length),
+    pairVolume,
     gantryVolume: new Uint16Array(buf, gv.offset, gv.length),
     lastSlotWithData,
+    slotHasData,
   };
 }
 

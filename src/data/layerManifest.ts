@@ -12448,9 +12448,8 @@ const STATIC_LAYER_MANIFEST = {
 
   freewayGantryReplay: {
     key: "freewayGantryReplay",
-    // FWY-1：資料 2026-10-21 起每日一包、持續累積（>30 天），但「一天 288 個 5 分鐘時段 × 每段」不屬於長期時間條五類
-    // （STANDARD.md §1；每日數值是一天一個數），也要靠即時時間軸逐 5 分鐘回放 → 暫不登記 longTerm，跟全站時間軸，
-    // 日期由圖例的日期選單經 timelineJumpBridge 切換。歸類待站主決定（PR 說明）。
+    // FWY-1：長期時間條「每日數值＋可展開成當天」（STANDARD.md §5，站主 2026-12-02 拍板）：
+    // 時間條每天一根（全國塞車公里·小時），點某天展開成那天 0–24 時（5 分鐘一格）逐格回放；不跟即時時間軸。
     country: "TW", section: { theme: "交通 Move", group: "即時監控" },
     ...layerName({ zh: "國道車速回放", alt: "Freeway Speed Replay" }),
     expandable: true,
@@ -12460,7 +12459,7 @@ const STATIC_LAYER_MANIFEST = {
       status: "catalog_missing",
       datasets: [],
       processing: "交通部高速公路局「交通資料庫」TDCS M05A（門架間各車種中位數車速＋車數）、M03A（門架各車種通過量），5 分鐘；taipei-gis-analytics pipelines/transportation/freeway_gantry_replay 每日一包（最近約 3–4 天為初步數字）。線形：OpenStreetMap（© OpenStreetMap contributors）沿國道與匝道拓樸；門架座標：高公局國道計費門架座標及里程牌價表（data.gov.tw 21165）",
-      note: "DISPLAY_ONLY（尚未入分析倉庫）；data-catalog／pulse-data registry 登記由 analytics registry-spec.yaml 統一接（尚未登記，故 catalog_missing）。M05A＝data.gov.tw 37757、M03A＝37751。",
+      note: "尚未入分析倉庫：站主 2026-12-02 選「每小時×門架對（車種放欄位）、只收定稿日」進倉，analytics 匯出與 pulse-data registry 由另一個工作處理（登記前維持 catalog_missing）。M05A＝data.gov.tw 37757、M03A＝37751。",
     },
     dataClass: "D",
     source: {
@@ -12472,6 +12471,30 @@ const STATIC_LAYER_MANIFEST = {
     params: { count: 5, kinds: ["slider", "slider", "select", "select", "toggle"] },
     description: "國道 ETC 門架間每 5 分鐘車速回放（綠→紅），可切車種、看門架車流量；點一段看車速、車流與推算的通過時間。資料：交通部高速公路局「交通資料庫」；線形 © OpenStreetMap contributors。",
     topics: ["交通", "國道", "車速", "壅塞", "時間軸"],
+    longTerm: {
+      kind: "dailyValue",
+      // 回補起點 2026-10-21（analytics README）；每日更新
+      coverage: { start: "2026-10-21", end: "ongoing" },
+      granularity: "day",
+      data: {
+        form: "series",
+        file: "https://data.itsmigu.com/freeway-gantry/v1/index.json",
+        intraday: {
+          index: "https://data.itsmigu.com/freeway-gantry/v1/index.json",
+          dayFile: "days/<YYYYMMDD>.<hash>.json＋.bin.gz（實際檔名讀 index days[].meta／bin）",
+          slotMinutes: 5,
+          slotsPerDay: 288,
+          slotAnchor: "start",
+          timeZone: "Asia/Taipei",
+          provisionalField: "days[].provisional",
+          valueField: "days[].congested_km_h",
+          note: "車速 255、車量 65535＝該格沒資料（不是 0）；車速缺＋車量 0＝沒車通過。最近約 3 天為即時版（初步數字），資料日 +3 天清晨由官方更新版整天覆蓋。",
+        },
+        note: "每日數值＝全部車種車速 < 40 km/h 的時段 × 門架對線形長度 × 5/60 加總（公里·小時），由 analytics pipeline 寫進 index days[].congested_km_h；前端不自己算，沒有這欄畫斜線。",
+      },
+      summable: true,
+      breaks: [],
+    },
   },
 
   freewayTdcsSim: {

@@ -1,25 +1,27 @@
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
 import type { CircleLayer, ExpressionSpecification, GeoJSONSource, LineLayer, Map as MapboxMap } from "mapbox-gl";
 import { fetchFreewayGantryDay, fetchFreewayGantryIndex, fetchFreewayGantryNetwork } from "../data/freewayGantryReplayLoader";
-import { setFreewayGantryState } from "../data/freewayGantryReplayStore";
+import { freewayGantryReloadToken, setFreewayGantryState, subscribeFreewayGantryReload } from "../data/freewayGantryReplayStore";
+import { freewayGantryCurrentSlot, freewayGantryEffectiveDate } from "../data/freewayGantryLongTerm";
 import {
   FREEWAY_GANTRY_DEFAULT_KINDS, FREEWAY_GANTRY_JAM_KMH, FREEWAY_GANTRY_LOW_VOLUME, FREEWAY_GANTRY_NODATA_COLOR,
-  FREEWAY_GANTRY_SPEED_BREAKS, FREEWAY_GANTRY_SPEED_COLORS, FREEWAY_GANTRY_VOLUME_COLOR, SLOT_SECONDS,
+  FREEWAY_GANTRY_SPEED_BREAKS, FREEWAY_GANTRY_SPEED_COLORS, FREEWAY_GANTRY_VOLUME_COLOR,
   readGantryVolume, readPairVolume, readSpeed,
   type FreewayGantryDay, type FreewayGantryIndex, type FreewayGantryMode, type FreewayGantryVehicle,
 } from "../data/freewayGantryReplayTypes";
 import { keepLoadingUntilMapIdle } from "../lib/loadingRegistry";
-import { zonedSecondsOfDay } from "../lib/zonedTime";
 import { useSideClock } from "../state/sideClock";
+import { longTermBarStore, subscribeLongTermSlot } from "../state/longTermBarStore";
 import { useMapReadyTick } from "./useMapReadyTick";
 
 /**
- * 國道車速回放（FWY-1）：ETC 門架間 5 分鐘車速，跟全站時間軸（timeStore／本側時鐘）。
+ * 國道車速回放（FWY-1）：ETC 門架間 5 分鐘車速，跟長期時間條（STANDARD.md §5「可展開成當天」），不讀 timeStore。
  *
  * - 幾何：路網 GeoJSON 一次載入（門架對線形、門架點），`promoteId` 分別是 `pair`／`gantry`；
  *   每天只把當日 meta `pairs[]` 有的線放進 source（契約 §5：不可把路網檔整包畫出來）。
  * - 染色：Mapbox feature-state（比照 useRoadCongestionLayer），時段換了才寫差異；時間不進 React deps。
- * - 只載入時間軸那天的檔（subscribeDate）；那天沒有檔＝noData（圖例提示並給「跳到最新一天」）。
+ * - 日期＝時間條選的那天（沒選過＝index 最新一天）；時刻＝當天時刻（沒指定＝那天最後一個有資料的格子）。
+ *   只載入那天的檔；兩者都用 store 訂閱，不經 React 重繪。
  * - 全國視角：車速 < 60 的段另畫一層加寬、畫在最上面，塞車段才不會被順暢段蓋掉；N／S 兩向用 line-offset 分開。
  */
 
@@ -76,11 +78,6 @@ function gantryRadius(scale: number): ExpressionSpecification {
   ] as unknown as ExpressionSpecification;
 }
 
-function slotAt(t: number, day: FreewayGantryDay): number {
-  const slot = Math.floor(zonedSecondsOfDay(t * 1000) / SLOT_SECONDS);
-  return Math.max(0, Math.min(day.slots - 1, slot));
-}
-
 export interface FreewayGantryReplayOptions {
   opacity: number;
   width: number;
@@ -95,8 +92,9 @@ export function useFreewayGantryReplayLayer(
   opts: FreewayGantryReplayOptions,
 ) {
   const mapTick = useMapReadyTick(mapRef, visible);
-  const clock = useSideClock();
-  const isMain = clock.side === "left";
+  // 左右比較時只有左側（主地圖）寫 store；時間兩側共用長期時間條
+  const isMain = useSideClock().side === "left";
+  const reloadToken = useSyncExternalStore(subscribeFreewayGantryReload, freewayGantryReloadToken, freewayGantryReloadToken);
 
   const indexRef = useRef<FreewayGantryIndex | null>(null);
   const networkRef = useRef<{ pairs: GeoJSON.FeatureCollection; gantries: GeoJSON.FeatureCollection } | null>(null);
@@ -150,12 +148,12 @@ export function useFreewayGantryReplayLayer(
   }, []);
 
   /** 把當日、當下時段、所選車種的值寫進 feature-state（只寫差異） */
-  const flush = useCallback((map: MapboxMap, t: number, force: boolean) => {
+  const flush = useCallback((map: MapboxMap, force: boolean) => {
     const day = dayRef.current;
     if (!day || !map.getSource(SRC_PAIRS)) return;
     const o = optsRef.current;
     const v = Math.max(0, day.vehicles.indexOf(o.vehicle));
-    const slot = slotAt(t, day);
+    const slot = freewayGantryCurrentSlot(day);
     const key = `${day.date}|${slot}|${v}`;
     if (!force && key === lastKeyRef.current) return;
     lastKeyRef.current = key;
@@ -220,16 +218,16 @@ export function useFreewayGantryReplayLayer(
       const map = mapRef.current;
       if (map && visibleRef.current && ensureLayers(map)) {
         applyGeometry(map);
-        flush(map, clock.getTime(), true);
+        flush(map, true);
       }
     }).catch((err: unknown) => {
       if (wantDateRef.current !== date) return;
       console.warn("[FreewayGantryReplay] day load failed", err);
       if (isMain) setFreewayGantryState({ status: { state: "error", message: err instanceof Error ? err.message : String(err) } });
     });
-  }, [applyGeometry, clock, ensureLayers, flush, isMain, mapRef]);
+  }, [applyGeometry, ensureLayers, flush, isMain, mapRef]);
 
-  // ── 開圖層：index → 路網 → 訂閱日期 ──
+  // ── 開圖層：index → 路網 → 訂閱時間條選的日期 ──
   useEffect(() => {
     if (!visible) return;
     let cancelled = false;
@@ -246,8 +244,13 @@ export function useFreewayGantryReplayLayer(
         if (isMain) setFreewayGantryState({ index });
         const map = mapRef.current;
         if (map) ensureLayers(map);
-        loadDate(clock.getDateKey());
-        unsub = clock.subscribeDate((d) => { if (d) loadDate(d); });
+        const sync = () => {
+          const d = freewayGantryEffectiveDate(longTermBarStore.getSnapshot(), index);
+          if (d && d !== wantDateRef.current) loadDate(d);
+        };
+        wantDateRef.current = "";
+        sync();
+        unsub = longTermBarStore.subscribe(sync);
       })
       .catch((err: unknown) => {
         if (cancelled) return;
@@ -255,7 +258,7 @@ export function useFreewayGantryReplayLayer(
         if (isMain) setFreewayGantryState({ status: { state: "error", message: err instanceof Error ? err.message : String(err) } });
       });
     return () => { cancelled = true; unsub?.(); };
-  }, [visible, clock, ensureLayers, isMain, loadDate, mapRef, mapTick]);
+  }, [visible, ensureLayers, isMain, loadDate, mapRef, mapTick, reloadToken]);
 
   // ── 可見性＋時段訂閱 ──
   useEffect(() => {
@@ -268,12 +271,11 @@ export function useFreewayGantryReplayLayer(
     if (!ensureLayers(map)) return;
     if (dayRef.current) {
       applyGeometry(map);
-      flush(map, clock.getTime(), true);
+      flush(map, true);
     }
-    const tick = (t: number) => { const m = mapRef.current; if (m) flush(m, t, false); };
-    // 資料 5 分鐘粒度，500ms 節流足夠
-    return clock.subscribeThrottled(500, tick);
-  }, [visible, applyGeometry, clock, ensureLayers, flush, mapRef, mapTick]);
+    // 當天時刻變了（拖動、播放）才寫差異
+    return subscribeLongTermSlot(() => { const m = mapRef.current; if (m) flush(m, false); });
+  }, [visible, applyGeometry, ensureLayers, flush, mapRef, mapTick]);
 
   // ── 顯示方式、車種、透明度、線寬、轉接路段 ──
   useEffect(() => {
@@ -290,13 +292,13 @@ export function useFreewayGantryReplayLayer(
     map.setPaintProperty(LAYER_GANTRY, "circle-radius", gantryRadius(opts.width));
     map.setPaintProperty(LAYER_GANTRY, "circle-opacity", ["case", [">", LV, 0], 0.45 * opts.opacity, 0] as unknown as ExpressionSpecification);
     map.setPaintProperty(LAYER_GANTRY, "circle-stroke-opacity", opts.opacity);
-    if (dayRef.current) flush(map, clock.getTime(), true);
-  }, [visible, opts.mode, opts.vehicle, opts.opacity, opts.width, clock, flush, mapRef, mapTick]);
+    if (dayRef.current) flush(map, true);
+  }, [visible, opts.mode, opts.vehicle, opts.opacity, opts.width, flush, mapRef, mapTick]);
 
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !visible || !dayRef.current || !map.getSource(SRC_PAIRS)) return;
     applyGeometry(map);
-    flush(map, clock.getTime(), true);
-  }, [opts.showCross, visible, applyGeometry, clock, flush, mapRef, mapTick]);
+    flush(map, true);
+  }, [opts.showCross, visible, applyGeometry, flush, mapRef, mapTick]);
 }
