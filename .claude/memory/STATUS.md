@@ -9,7 +9,7 @@
 
 - 範圍：develop 領先 master 的全部（#1341 地球總覽；#1302 2026 A1／A2 事故與 2025 重做、#1348 臺中 A3；#1347 日韓滑雪與森林；#1339 菸害空間等六層；#1334 Wi-Fi 熱點與老人收容；#1336 鄉鎮統計 6 層；#1337／#1343 領土格狀態大類；#1352 小修；#1349／#1350／#1351 記帳、孤兒資產移出 lock、快照匯出改讀表）；站主 2026-12-02「連最近上 dev 的一起」發布。
 - 發版前 site-sync dry-run：待上傳 0、S3 缺檔 0；三個事故 PMTiles 在 R2 皆 200。
-- 發版後：站主重建 coral-private（GUI-3 站主版門牌、日韓 Skimap 站主限定雪場）；gis-platform #283（mig 583，Skimap 兩列 gated_layers）未套；ASSET-2 刪 42 個孤兒檔（另取同意）；VIS-PACK-1 目視。
+- 發版後：coral-private 已於 12-02 14:12 重建（GUI-3 站主版門牌、日韓 Skimap 站主限定雪場；healthy、0 重啟，容器內 owner-data-assets 含 2 筆 skimap）；gis-platform #283（mig 583，Skimap 兩列 gated_layers）已合 main（`4d8ad878`，CI 綠），正式庫兩列已在（12-02 套用時 INSERT 0 0）；ASSET-2 刪 42 個孤兒檔（另取同意）；VIS-PACK-1 目視。
 
 ## 2026-12-01：v2.52.0（已發布）
 
