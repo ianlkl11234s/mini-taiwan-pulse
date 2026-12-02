@@ -79,5 +79,12 @@
   "legend.atlas.fwyRkY2009": "2009–2015",
   "legend.atlas.fwyRkAll": "All (2009–2026)",
   "legend.atlas.fwyRoadkillPeriod": "Showing: {period}; data cover 2009–2026, and the 38 records without a year appear only under \"All\"",
-  "legend.atlas.itSubtitle": "14,719 registrations (2025-11 version); one point is one registration, not one access point"
+  "legend.atlas.itSubtitle": "14,719 registrations (2025-11 version); one point is one registration, not one access point",
+  "legend.atlas.sfSubtitle": "Taipei is a complete list; other counties only include published lists, coverage is incomplete and counts will change; areas exist for Taipei only (shown when the style is set to area)",
+  "legend.atlas.dsSubtitle": "Taipei only; the opposite of smoke-free places",
+  "legend.atlas.cpSubtitle": "Taipei only; empty beverage cups, not a general recycling point",
+  "legend.atlas.cpRow": "Cup recycling point",
+  "legend.atlas.liRow": "Labor Insurance office",
+  "legend.atlas.esSubtitle": "385 sites; sites at one address share a coordinate, open the popup to see the others",
+  "legend.atlas.txSubtitle": "Local tax agencies are listed for only 7 counties and cities (Taipei, New Taipei, Taoyuan, Taichung, Tainan, Kaohsiung, Hsinchu County)"
 }
