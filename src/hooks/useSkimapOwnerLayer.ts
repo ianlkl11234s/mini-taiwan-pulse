@@ -88,6 +88,5 @@ export function useSkimapOwnerLayer(
     mount();
     map.on("style.load", mount);
     return () => { map.off("style.load", mount); };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mapRef, visible, mapTick, dataTick, opacity, scale, isDark, filterSig, sourceId, layerId]);
 }
