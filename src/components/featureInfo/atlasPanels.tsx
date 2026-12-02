@@ -1564,7 +1564,9 @@ function ItaiwanHotspotPanel({ props }: Props) {
 
 /** 菸害空間、空杯回收、便民據點：座標由地址推估者（非來源座標）一律標示。 */
 const estimatedPosition = (precision: unknown, t: LocaleSnapshot["t"]): string =>
-  precision === "geocoded_door" ? t("popup.atlas.tbEstDoor") : precision === "geocoded_road_interp" ? t("popup.atlas.tbEstRoad") : "";
+  precision === "geocoded_door" ? t("popup.atlas.tbEstDoor") : precision === "geocoded_road_interp" ? t("popup.atlas.tbEstRoad")
+    : precision === "geocoded_google_rooftop" ? t("popup.atlas.tbEstGoogleDoor") : precision === "geocoded_google_interpolated" ? t("popup.atlas.tbEstGoogleInterp")
+    : precision === "geocoded_google_intersection" ? t("popup.atlas.tbEstGoogleIntersection") : "";
 
 /** 同址多據點共用座標（不做 jitter）：gisHitProperties 併入 `_colocated`，這裡列出同址的其他據點。 */
 function ColocatedRows({ props, idKey, kindOf }: { props: Record<string, unknown>; idKey: string; kindOf: (row: Record<string, unknown>) => string }) {

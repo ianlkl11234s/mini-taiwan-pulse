@@ -1419,7 +1419,7 @@ smokeFreePlaces,禁菸場所 Smoke-Free Places,TW,臺灣圖層,醫療 Medical,pm
 designatedSmokingAreas,指定吸菸區 Designated Smoking Areas,TW,臺灣圖層,醫療 Medical,pmtiles,verified,designated_smoking_areas,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,臺北市公告的指定吸菸區 267 處（戶外開放式、戶外負壓式、室內吸菸室）；只有臺北市。
 cupRecyclePoints,空杯回收點 Beverage Cup Recycling Points,TW,臺灣圖層,廢棄物 Waste,pmtiles,verified,cup_recycle_points,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"臺北市飲料店與超商的飲料空杯回收點 1,392 處（191 個品牌）；只有臺北市。"
 laborInsuranceOffices,勞保局辦事處 Bureau of Labor Insurance Offices,TW,臺灣圖層,基礎建設 Infrastructure,pmtiles,verified,labor_insurance_offices,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,勞動部勞工保險局辦事處 24 處（含金門、馬祖），附櫃台與電話服務時間。
-employmentServiceSites,就業服務據點 Employment Service Sites,TW,臺灣圖層,基礎建設 Infrastructure,pmtiles,verified,employment_service_sites,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,勞動部勞動力發展署就業服務據點 385 處（分署、就業中心、就業服務站、服務台等）。
+employmentServiceSites,就業服務據點 Employment Service Sites,TW,臺灣圖層,基礎建設 Infrastructure,pmtiles,verified,employment_service_sites,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,勞動部勞動力發展署就業服務據點 387 處（分署、就業中心、就業服務站、服務台等）。
 taxOffices,稅務機關 Tax Offices,TW,臺灣圖層,基礎建設 Infrastructure,pmtiles,verified,tax_offices,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,國稅局（五局）與臺北、新北、桃園、臺中、臺南、高雄、新竹縣地方稅務機關共 160 處；其他縣市沒有地方稅務機關名冊。
 ecoLabelHotels,環保標章旅館 Eco-label Hotels,TW,臺灣圖層,環境氣候 Environment,pmtiles,verified,eco_label_hotels,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,環境部環保標章旅館 283 家（金級 50、銀級 94、銅級 139），含等級、核發與到期日。
 namrBuoys,國海院浮標站位 NAMR Buoy Stations,TW,臺灣圖層,海洋 Marine,pmtiles,verified,namr_buoys,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,國家海洋研究院 9 座浮標站位（資料浮標 8、加馬輻射錨碇 1；僅站位，無觀測值），其中 5 座與氣象署資料浮標同址。
