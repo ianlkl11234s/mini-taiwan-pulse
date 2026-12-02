@@ -1487,5 +1487,6 @@
   "layer.statsLandUseClassAreaTownship": "土地利用の大分類別面積（郷鎮）",
   "layer.statsNhiDisabledInsuredTownship": "健保第5・6類の障害者数（郷鎮）",
   "layer.statsNhiDisabledInsuredPer1000Township": "健保第5・6類の障害者数・人口千人あたり（郷鎮）",
-  "layer.statsMobileBaseStationLicencesTownship": "携帯電話基地局の免許数（郷鎮）"
+  "layer.statsMobileBaseStationLicencesTownship": "携帯電話基地局の免許数（郷鎮）",
+  "layer.freewayGantryReplay": "国道速度リプレイ"
 }

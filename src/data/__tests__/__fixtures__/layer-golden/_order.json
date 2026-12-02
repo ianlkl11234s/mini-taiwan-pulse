@@ -42,6 +42,7 @@
     "visitorCentres",
     "roadCongestion",
     "freewayCongestion",
+    "freewayGantryReplay",
     "submarineCable",
     "landingStation",
     "internetExchangePoint",

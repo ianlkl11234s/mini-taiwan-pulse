@@ -97,6 +97,7 @@ import { BUS_CROWDING_REPRESENTATIVE_COLOR } from "./busCrowdingSimTypes";
 import { BUS_CROWDING_SIM_ASSETS } from "./busCrowdingSimAssets";
 import { TRANSIT_REACH_COLOR } from "./transitReachTypes";
 import { FREEWAY_TDCS_SIM_COLOR } from "./freewayTdcsSimTypes";
+import { FREEWAY_GANTRY_COLOR } from "./freewayGantryReplayTypes";
 import { TRANSIT_ACCESS_COLOR } from "./transitAccessTypes";
 import { MAPCHALLENGE_DAY04_COLOR } from "./mapchallengeDay04Types";
 import { MAPCHALLENGE_DAY05_COLOR } from "./mapchallengeDay05Types";
@@ -12362,6 +12363,34 @@ const STATIC_LAYER_MANIFEST = {
     params: { count: 2, kinds: ["slider", "slider"] },
     description: "國道路段壅塞等級（依時間軸逐快照染色）",
     topics: ["交通", "即時", "壅塞", "國道"],
+  },
+
+  freewayGantryReplay: {
+    key: "freewayGantryReplay",
+    // FWY-1：資料 2026-10-21 起每日一包、持續累積（>30 天），但「一天 288 個 5 分鐘時段 × 每段」不屬於長期時間條五類
+    // （STANDARD.md §1；每日數值是一天一個數），也要靠即時時間軸逐 5 分鐘回放 → 暫不登記 longTerm，跟全站時間軸，
+    // 日期由圖例的日期選單經 timelineJumpBridge 切換。歸類待站主決定（PR 說明）。
+    country: "TW", section: { theme: "交通 Move", group: "即時監控" },
+    ...layerName({ zh: "國道車速回放", alt: "Freeway Speed Replay" }),
+    expandable: true,
+    color: FREEWAY_GANTRY_COLOR,
+    icon: Gauge,
+    upstream: {
+      status: "catalog_missing",
+      datasets: [],
+      processing: "交通部高速公路局「交通資料庫」TDCS M05A（門架間各車種中位數車速＋車數）、M03A（門架各車種通過量），5 分鐘；taipei-gis-analytics pipelines/transportation/freeway_gantry_replay 每日一包（最近約 3–4 天為初步數字）。線形：OpenStreetMap（© OpenStreetMap contributors）沿國道與匝道拓樸；門架座標：高公局國道計費門架座標及里程牌價表（data.gov.tw 21165）",
+      note: "DISPLAY_ONLY（尚未入分析倉庫）；data-catalog／pulse-data registry 登記由 analytics registry-spec.yaml 統一接（尚未登記，故 catalog_missing）。M05A＝data.gov.tw 37757、M03A＝37751。",
+    },
+    dataClass: "D",
+    source: {
+      kind: "custom",
+      note: "useFreewayGantryReplayLayer 自建 geojson source（無 OVERLAY_REGISTRY entry）：讀 R2 data.itsmigu.com/freeway-gantry/v1/index.json → network/pairs.<hash>.geojson、gantries.<hash>.geojson（一次）→ 時間軸那天的 days/<YYYYMMDD>.<hash>.json＋.bin.gz（約 1.5 MB，DecompressionStream 解壓）；feature-state 染色，promoteId pair／gantry。DEV 可用 VITE_FREEWAY_GANTRY_BASE 覆寫。契約：analytics freeway_gantry_replay/frontend-contract.md",
+    },
+    legend: "freewayGantryReplay",
+    popup: "freewayGantryReplay",
+    params: { count: 5, kinds: ["slider", "slider", "select", "select", "toggle"] },
+    description: "國道 ETC 門架間每 5 分鐘車速回放（綠→紅），可切車種、看門架車流量；點一段看車速、車流與推算的通過時間。資料：交通部高速公路局「交通資料庫」；線形 © OpenStreetMap contributors。",
+    topics: ["交通", "國道", "車速", "壅塞", "時間軸"],
   },
 
   freewayTdcsSim: {

@@ -1487,5 +1487,6 @@
   "layer.statsLandUseClassAreaTownship": "Land use area by primary class (township)",
   "layer.statsNhiDisabledInsuredTownship": "People with disabilities in NHI Categories 5 and 6 (township)",
   "layer.statsNhiDisabledInsuredPer1000Township": "People with disabilities in NHI Categories 5 and 6 per 1,000 residents (township)",
-  "layer.statsMobileBaseStationLicencesTownship": "Mobile base station licences (township)"
+  "layer.statsMobileBaseStationLicencesTownship": "Mobile base station licences (township)",
+  "layer.freewayGantryReplay": "Freeway Speed Replay"
 }
