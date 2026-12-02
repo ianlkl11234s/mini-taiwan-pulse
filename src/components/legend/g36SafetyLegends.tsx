@@ -7,7 +7,7 @@ import { LegendNote, LegendRow, LegendTitle, SwatchDot, SwatchLine } from "./leg
 import { DenseHeatmapLegendRow } from "./legendShared";
 import {
   DISASTER_RESOURCE_HOLDER_OPTIONS, FIRING_AGENCY_OPTIONS, NUCLEAR_EPZ_KIND_OPTIONS, TRAFFIC_ACCIDENT_CLASS_OPTIONS,
-  TRAFFIC_ACCIDENT_2026_CLASS_OPTIONS, TRAFFIC_ACCIDENT_2026_PERIOD, TRAFFIC_ACCIDENT_PERIOD, TSUNAMI_SIREN_COLOR,
+  TAICHUNG_A3_PERIOD, TAICHUNG_A3_VEHICLE_OPTIONS, TRAFFIC_ACCIDENT_2026_CLASS_OPTIONS, TRAFFIC_ACCIDENT_2026_PERIOD, TRAFFIC_ACCIDENT_PERIOD, TSUNAMI_SIREN_COLOR,
 } from "../../data/safetyG36Types";
 
 function CountRows({ domain, options }: { domain: string; options: readonly { value: string; label: string; color: string; count: number }[] }) {
@@ -41,6 +41,19 @@ export function TrafficAccidents2026Legend() {
     <LegendNote>
       {i18n.t("legend.civic.trafficAccidents2026Period", { period: TRAFFIC_ACCIDENT_2026_PERIOD })}<br />
       {i18n.t("legend.civic.trafficAccidents2026Note")}
+    </LegendNote>
+  </div>;
+}
+
+export function TaichungA3Legend() {
+  const i18n = useLocale();
+  return <div>
+    <LegendTitle zh={localizeLayerName("trafficAccidentsTaichungA3", LAYER_MANIFEST.trafficAccidentsTaichungA3.name, i18n).primary} en="Taichung A3 Property-Damage Crashes" />
+    <CountRows domain="taichungA3Vehicle" options={TAICHUNG_A3_VEHICLE_OPTIONS} />
+    <DenseHeatmapLegendRow layers={["trafficAccidentsTaichungA3"]} />
+    <LegendNote>
+      {i18n.t("legend.civic.taichungA3Period", { period: TAICHUNG_A3_PERIOD })}<br />
+      {i18n.t("legend.civic.taichungA3Note")}
     </LegendNote>
   </div>;
 }

@@ -7,6 +7,8 @@
               （v1 traffic_accidents_2025.pmtiles 是 2025-12 從 12197 月檔做的，只到 2025-11-17，保留不覆寫）
   accidents2026  analytics transportation/npa_accident_incidents_2026/traffic_accident_by_incident_2026.geojson（57023＋57024）
               → public/geo/traffic_accidents_2026_v1.pmtiles（同上；來源是滾動檔，重做時用 v2、v3…新檔名，不覆寫）
+  taichunga3  analytics transportation/taichung_a3_accident_2026/taichung_a3_by_incident_2026.geojson（臺中 115 年 1–9 月 A3）
+              → public/geo/taichung_a3_accidents_2026_v1.pmtiles（gitignored；來源月檔會續發布，重做用 v2、v3…新檔名）
   hydrants    analytics fire/hydrants/hydrants.csv（臺北自來水事業處＋高雄市消防局，既有 69,839 點）
               ＋台水 data.gov.tw 44642 prot7.zip（19 縣市；種類編碼 0–5 依資料資源說明轉中文型式）→ public/geo/fire_hydrants_national_v2.pmtiles（gitignored）
   tsunami     data.gov.tw 34102 → public/hazards/tsunami_sirens.geojson
@@ -146,6 +148,21 @@ def build_accidents_2025(analytics: Path, _raw: Path) -> None:
 
 def build_accidents_2026(analytics: Path, _raw: Path) -> None:
     build_accidents(analytics, 2026, "traffic_accidents_2026_v1.pmtiles")
+
+
+def build_taichung_a3(analytics: Path, _raw: Path) -> None:
+    src = analytics / "transportation/taichung_a3_accident_2026/taichung_a3_by_incident_2026.geojson"
+    data = json.loads(src.read_text(encoding="utf-8"))
+    keep = ("date", "time", "dist", "wx", "wx_c", "road", "road_c", "type", "type_c", "cause", "cause_c", "veh", "veh_c", "veh_g", "hit_run")
+    features = []
+    for i, feat in enumerate(data["features"]):
+        lng, lat = feat["geometry"]["coordinates"]
+        if not in_taiwan(lng, lat):
+            raise SystemExit(f"臺中 A3 座標在台灣外：{lng},{lat}")
+        props = {k: feat["properties"][k] for k in keep if feat["properties"].get(k) not in (None, "")}
+        features.append(point(lng, lat, {"id": i, **props}))
+    print(f"[taichunga3] 共 {len(features)}")
+    tippecanoe_points(features, ROOT / "public/geo/taichung_a3_accidents_2026_v1.pmtiles", "taichung_a3_accidents", 5, 12, 12)
 
 
 # ── 2. 消防栓全國（既有臺北水處／高雄消防局＋台水 19 縣市）────────────────
@@ -467,7 +484,7 @@ def build_firing(_analytics: Path, raw: Path) -> None:
     write_collection(ROOT / "public/marine/firing_notice_areas.geojson", feats)
 
 
-BUILDERS = {"accidents2025": build_accidents_2025, "accidents2026": build_accidents_2026, "hydrants": build_hydrants, "tsunami": build_tsunami,
+BUILDERS = {"accidents2025": build_accidents_2025, "accidents2026": build_accidents_2026, "taichunga3": build_taichung_a3, "hydrants": build_hydrants, "tsunami": build_tsunami,
             "nuclear": build_nuclear, "resources": build_resources, "firing": build_firing}
 
 if __name__ == "__main__":

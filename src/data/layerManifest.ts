@@ -10,7 +10,7 @@ import { COMPARISON_ENABLED_RECIPES, type ComparisonStatisticsLayerKey } from '.
 import { CORAL_REEF_COLOR } from "./coralReefTypes";
 import { ELECTION_LAYER_COLOR } from "./electionEventsTypes";
 import { JP_TRAFFIC_ACCIDENT_SEVERITY_OPTIONS } from "./jpTrafficAccidentsTypes";
-import { DISASTER_RESOURCE_HOLDER_OPTIONS, FIRING_AGENCY_OPTIONS, NUCLEAR_EPZ_KIND_OPTIONS, TRAFFIC_ACCIDENT_CLASS_OPTIONS, TSUNAMI_SIREN_COLOR } from "./safetyG36Types";
+import { DISASTER_RESOURCE_HOLDER_OPTIONS, FIRING_AGENCY_OPTIONS, NUCLEAR_EPZ_KIND_OPTIONS, TAICHUNG_A3_VEHICLE_OPTIONS, TRAFFIC_ACCIDENT_CLASS_OPTIONS, TSUNAMI_SIREN_COLOR } from "./safetyG36Types";
 import { WASTE_FACILITY_COLORS } from "./wasteFacilityColors";
 import { AGRI_ENABLED_STATISTICS_RECIPES, type AgriStatisticsLayerKey } from "./agriStatisticsRecipes";
 import { SOCIAL_ENABLED_STATISTICS_RECIPES, type SocialStatisticsLayerKey } from "./socialStatisticsRecipes";
@@ -6021,6 +6021,29 @@ const STATIC_LAYER_MANIFEST = {
     params: { count: 4, kinds: ["multiSelect", "multiSelect", "slider", "slider"] },
     description: "2026 年（115 年）全國 A1（24 小時內死亡）與 A2（受傷）交通事故 32 萬件：A1 到 11 月 23 日、A2 到 11 月 2 日，10 月件數偏少約 2 成；可依嚴重度與主要肇因篩選；A3 僅財損未納入",
     topics: ["治安", "交通事故", "傷亡", "道路安全"],
+  },
+
+  // 2026-12-02：臺中市警察局 115 年 1–9 月 A3（僅財損）事故；全國 A1／A2 檔沒有 A3，全國 A3 只有地址，所以這是唯一有座標的來源且只有臺中市。見 docs/features/tw-accidents-taichung-a3/README.md
+  trafficAccidentsTaichungA3: {
+    key: "trafficAccidentsTaichungA3",
+    country: "TW", section: { theme: "執法治安 Law & Order", group: "交通事故" },
+    ...layerName({ zh: "臺中 A3 財損事故", alt: "Taichung A3 Crashes", qualifier: "2026" }),
+    expandable: true,
+    color: TAICHUNG_A3_VEHICLE_OPTIONS[0].color,
+    icon: CarFront,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "taichung_a3_accident_2026", confidence: "HIGH" }],
+      processing: "analytics taichung_a3_accident_2026（臺中市警察局 115 年 1–9 月月檔，事故類別代碼 3＝A3；代碼依官方代碼表轉寫）52,082 列，剔除 3 點座標在臺中外 → 52,079；mini scripts/preprocess/build-g36-safety-public.py taichunga3 切 PMTiles（z12 起全點，以下抽稀只供熱區）",
+      note: "僅臺中市、2026-01～09（10 月檔尚未發布）；事故類別代碼 4 每月約 300 筆，官方代碼表未定義，未納入；A3 多數欄位沒填（道路類別約 11%、事故類型約 73% 有值），空白不補；不含機關電話與個人屬性欄",
+    },
+    dataClass: "B",
+    source: { kind: "pmtiles", sourceId: "traffic-accidents-taichung-a3", url: "./geo/taichung_a3_accidents_2026_v1.pmtiles", sourceLayer: "taichung_a3_accidents", minzoom: 5, maxzoom: 12 },
+    legend: "trafficAccidentsTaichungA3",
+    popup: "trafficAccidentsTaichungA3",
+    params: { count: 3, kinds: ["multiSelect", "slider", "slider"] },
+    description: "臺中市 2026 年 1～9 月 A3（僅財損）交通事故 5.2 萬件，可依當事者車種篩選。僅臺中市，其他縣市沒有座標資料；事故類別代碼 4（每月約 300 筆）官方代碼表未定義，未納入",
+    topics: ["治安", "交通事故", "財損", "臺中"],
   },
 
   investigationBureau: {

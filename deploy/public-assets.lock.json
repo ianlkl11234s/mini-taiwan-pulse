@@ -4224,6 +4224,13 @@
    "s3_key": "deploy-assets/geo/submarine_cables.geojson"
   },
   {
+   "path": "public/geo/taichung_a3_accidents_2026_v1.pmtiles",
+   "bytes": 4487669,
+   "sha256": "632721798e06a700803d518184484b2c4d5a28e23cce1f80fb6ccc4ca9fb23af",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/taichung_a3_accidents_2026_v1.pmtiles"
+  },
+  {
    "path": "public/geo/taxi_stand.geojson",
    "bytes": 60283,
    "sha256": "ac4b83e60768754276e142d3c0b41626ed50ec41a58581edf7d64bd340c5c532",

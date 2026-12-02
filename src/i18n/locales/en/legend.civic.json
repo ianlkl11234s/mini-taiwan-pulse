@@ -263,5 +263,7 @@
   "legend.civic.gbOsmTileZoom": "Shown from zoom {z}",
   "legend.civic.gbOsmNations": "England {e} / Scotland {s} / Wales {w} / Northern Ireland {ni}",
   "legend.civic.gbPfNote": "Post offices include in-store counters; courts and libraries are separate layers",
-  "legend.civic.govServiceHroNote": "Household registration branches: 158 branch offices under household registration offices (Department of Household Registration, 7437). Positions are estimated from addresses; 143 are shown and 15 could not be located. Main offices still follow the original agency list."
+  "legend.civic.govServiceHroNote": "Household registration branches: 158 branch offices under household registration offices (Department of Household Registration, 7437). Positions are estimated from addresses; 143 are shown and 15 could not be located. Main offices still follow the original agency list.",
+  "legend.civic.taichungA3Period": "Period {period} (Taichung Police monthly files; A3 = property damage only)",
+  "legend.civic.taichungA3Note": "Taichung City only; other counties have no coordinate data. Accident category code 4 (about 300 a month) is not defined in the official code table and is not included. Many A3 fields are blank and are left blank."
 }

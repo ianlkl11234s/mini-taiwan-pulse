@@ -1962,6 +1962,7 @@ const THEME_CATALOG: ThemeDef[] = [
         layers: [
           fromManifest("trafficAccidents2026"),
           fromManifest("trafficAccidents2025"),
+          fromManifest("trafficAccidentsTaichungA3"),
           fromManifest("trafficAccidentYearly"),
           fromManifest("accidentTaipei"),
           fromManifest("a1AccidentRealtime"),
