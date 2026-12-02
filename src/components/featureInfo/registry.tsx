@@ -92,6 +92,7 @@ import { CouncilDistrictPanel, ElectionEventPanel, PollingStationPanel } from ".
 import { SiteStudyMPanel } from "./siteStudyPanels";
 import { Fire119LivePanel, PbsRoadEventsLivePanel } from "./liveIncidentsPanels";
 import { DengueClusterPanel, NavNoticePanel, TideSwellAlertPanel } from "./twLivePanels";
+import { RoadExcavationPanel } from "./roadExcavationPanels";
 import { LivestockFarmPanel, LivestockSlaughterPanel, LivestockFeedPanel, LivestockMarketPanel } from "./livestockPanels";
 import {
   AquaculturePondsPanel, AquacultureZonePanel, AquacultureCageNetPanel,
@@ -285,6 +286,7 @@ export const PANEL_REGISTRY: Partial<Record<FeatureInfo["layerType"], FC<PanelPr
   gfwFishingEffort: GfwFishingEffortPanel,
   gfwDarkVessel: GfwDarkVesselPanel,
   roadEvent: RoadEventPanel,
+  roadExcavation: RoadExcavationPanel,
   roadCongestion: RoadCongestionPanel,
   freewayCongestion: FreewayCongestionPanel,
   provincialRoad: ProvincialRoadPanel,
@@ -737,6 +739,7 @@ export const HEADER_LABELS = extensibleRecord("featureHeaderLabels", {
   // ⚠️ 不可寫成「海巡」—— 本層含中國海事局（HAIXUN）與台灣海巡署兩種完全不同的船
   vesselWatch: "特殊船舶",
   roadEvent: "即時路況",
+  roadExcavation: "道路挖掘施工",
   roadCongestion: "省道路況",
   freewayCongestion: "國道壅塞",
   provincialRoad: "省道",
