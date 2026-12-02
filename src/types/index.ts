@@ -471,6 +471,7 @@ export type ExpandableLayerKey =
   // 🌍 世界 World
   | "worldTrashDebris"
   | "coralReefDistribution"
+  | "worldSkiAreas" | "worldSkiRuns" | "worldSkiLifts"
   | "allenCoralAtlas"
   | "soilLiquefactionPotential" | "weakSoilClay0To5" | "weakSoilSand0To5" | "weakSoilClay5To10" | "weakSoilSand5To10" | "weakSoilClay10To20" | "weakSoilSand10To20" | "liquefactionMonitoringSites"
   | "bssNationalBridgePreview" | "bssNationalBridgePointsPreview" | "bridgeResilienceTwinCity" | "busCrowdingSim" | "transitReachGrid" | "transitReachPlayback" | "transitAccessGrid" | "transitAccessPlayback" | "freewayTdcsSim"
@@ -1053,6 +1054,7 @@ export interface FeatureInfo {
     // 🌍 世界 World（Outerview 全球垃圾殘骸點）
     | "worldTrashDebris"
     | "coralReefDistribution"
+    | "worldSkiAreas" | "worldSkiRuns" | "worldSkiLifts"
     | "allenCoralAtlas"
     // 🌍 世界 World（日本宗教設施三個獨立來源）
     | "jpWaterFloodHazard"
@@ -2033,6 +2035,7 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   pollutionSite: boolean;       // 污染場址（EMS_S_07；8,253；S4 確認污染）
   // ── 🌍 世界 WORLD ──
   worldTrashDebris: boolean;    // 全球垃圾殘骸（Outerview，~25k Point，region+id；點密度反映 Mapillary 街景覆蓋，CC-BY-4.0）
+  worldSkiAreas: boolean; worldSkiRuns: boolean; worldSkiLifts: boolean; // 全球滑雪三層（OSM 經 OpenSkiMap；DISPLAY_ONLY）
   coralReefDistribution: boolean; // 全球暖水珊瑚礁歷史基線（v4.1；DEV 本地研究；非健康／白化）
   allenCoralAtlas: boolean; // Allen Coral Atlas 淺海棲地／礁體地形（私人研究；非健康／物種）
   osmBridgeCarriers: boolean;

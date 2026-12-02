@@ -70,7 +70,7 @@ import { US_DATA_SPECS } from "./usDataLayers";
 import type { UsDataKey } from "./usDataKeys";
 import { UST_DATA_SPECS, UST_NAME, type UstCc } from "./ustDataLayers";
 import type { UstAreaKey, UstDataKey } from "./ustDataKeys";
-import { Cigarette, Wifi, Video, Radio, Network, LandPlot, TrainFront, TrainTrack, Factory, Church, Landmark, HeartHandshake, Sparkles, Camera, Cross, Briefcase, Flower, Grid3x3, Building2, CalendarDays, Theater, Library, Truck, Droplet, Flame, Timer, FlaskConical, Radiation, LayoutGrid, ShieldCheck, Trash2, PlaneTakeoff, Cable, Store, Mail, PackageCheck, Users, BookOpen, ShoppingBasket, Toilet, GraduationCap, Activity, Trees, Droplets, ThermometerSun, Mountain, Castle, PartyPopper, FerrisWheel, Tent, BedDouble, UtensilsCrossed, School, University, Accessibility, Map, Shapes, Baby, BarChart3, Shield, TreePine, Sprout, Ruler, Hammer, MapPin, Signal, Waves, Route, Footprints, PawPrint, Coins, Hospital, Stethoscope, Pill, HeartPulse, Clock, AlertCircle, ShieldAlert, AlertTriangle, Crosshair, Hexagon, Gavel, Scale, Lock, MapPinned, Search, Anchor, Bike, Tornado, Wind, Cloud, Lightbulb, CloudRain, Rewind, CloudLightning, Atom, Satellite, CloudSun, Thermometer, Moon, Sunset, MessageSquareWarning, CircleDot, Car, Biohazard, TreePalm, TreeDeciduous, Flower2, GitBranch, Dam, Gauge, Container, Brush, Recycle, Shirt, Battery, ShoppingCart, Warehouse, Fish, Layers, Plane, Ban, Bus, RailSymbol, Ship, Receipt, Coffee, SquareParking, CircleParking, Zap, Power, Spline, TowerControl, Fuel, PlugZap, Sun, Bed, Radar, Volume2, Syringe, TestTube, ShieldPlus, Wine, MonitorSmartphone, Handshake, CigaretteOff, Package, House, CarFront, Siren, Construction, Leaf, Milestone, Shovel, Signpost, TrafficCone, Turtle, TrendingDown, BrickWall, Ticket, HousePlus, CreditCard, TrendingUp, Umbrella, Languages, Vote, Mailbox, Motorbike, ScanSearch, RadioTower, ArrowLeftRight } from "lucide-react";
+import { Cigarette, Wifi, Video, Radio, Network, LandPlot, TrainFront, TrainTrack, Factory, Church, Landmark, HeartHandshake, Sparkles, Camera, Cross, Briefcase, Flower, Grid3x3, Building2, CalendarDays, Theater, Library, Truck, Droplet, Flame, Timer, FlaskConical, Radiation, LayoutGrid, ShieldCheck, Trash2, PlaneTakeoff, Cable, Store, Mail, PackageCheck, Users, BookOpen, ShoppingBasket, Toilet, GraduationCap, Activity, Trees, Droplets, ThermometerSun, Mountain, Castle, PartyPopper, FerrisWheel, Tent, BedDouble, UtensilsCrossed, School, University, Accessibility, Map, Shapes, Baby, BarChart3, Shield, TreePine, Sprout, Ruler, Hammer, MapPin, Signal, Waves, Route, Footprints, PawPrint, Coins, Hospital, Stethoscope, Pill, HeartPulse, Clock, AlertCircle, ShieldAlert, AlertTriangle, Crosshair, Hexagon, Gavel, Scale, Lock, MapPinned, Search, Anchor, Bike, Tornado, Wind, Cloud, Lightbulb, CloudRain, Rewind, CloudLightning, Atom, Satellite, CloudSun, Thermometer, Moon, Sunset, MessageSquareWarning, CircleDot, Car, Biohazard, TreePalm, TreeDeciduous, Flower2, GitBranch, Dam, Gauge, Container, Brush, Recycle, Shirt, Battery, ShoppingCart, Warehouse, Fish, Layers, Plane, Ban, Bus, RailSymbol, Ship, Receipt, Coffee, SquareParking, CircleParking, Zap, Power, Spline, TowerControl, Fuel, PlugZap, Sun, Bed, Radar, Volume2, Syringe, TestTube, ShieldPlus, Wine, MonitorSmartphone, Handshake, CigaretteOff, Package, House, CarFront, Siren, Construction, Leaf, Milestone, Shovel, Signpost, TrafficCone, Turtle, TrendingDown, BrickWall, Ticket, HousePlus, CreditCard, TrendingUp, Umbrella, Languages, Vote, Mailbox, Motorbike, ScanSearch, RadioTower, ArrowLeftRight, MountainSnow, Snowflake, CableCar } from "lucide-react";
 import type { LayerVisibility, FeatureInfo } from "../types";
 import type { UpstreamRef } from "./upstreamRegistry";
 import type { StatisticsLevel } from "./regionalStatisticsLoader";
@@ -2290,6 +2290,84 @@ const STATIC_LAYER_MANIFEST = {
     params: { count: 2, kinds: ["palette", "slider"] },
     description: "Outerview 全球垃圾殘骸 ~25k 點（⚠️ 點密度是街景覆蓋度，不是垃圾分佈）",
     topics: ["世界", "環境", "垃圾"],
+  },
+
+  worldSkiAreas: {
+    key: "worldSkiAreas",
+    country: "WORLD", section: { theme: "全球環境 Global Environment", group: "雪地休閒 Winter Recreation" },
+    ...layerName({ zh: "全球滑雪場", alt: "World Ski Areas" }),
+    expandable: true,
+    color: "#00daff",
+    icon: MountainSnow,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "world_ski_areas", confidence: "MED" }],
+      processing: "OpenSkiMap ski_areas 只收 OSM 來源；名稱用 OSM 原始 tag（Overpass）；面 z4–14、代表點 z0–9、無面的點與 OpenSkiMap 推得的點 z0–14；analytics pipelines/recreation/ski_openskimap/04_build_world.py",
+      note: "ODbL 1.0；© OpenStreetMap contributors，經 OpenSkiMap 整理。DISPLAY_ONLY：與日韓滑雪層範圍重疊，不入分析倉庫以免重複計數。",
+    },
+    dataClass: "D",
+    source: {
+      kind: "custom",
+      note: "規格引擎（src/data/worldSkiSpecs.ts＋layers/hosts/worldSkiHosts.tsx）自建 mapbox-pmtiles source；未走 OVERLAY_REGISTRY",
+      staticAssets: ["./world/world_ski_areas.pmtiles"],
+    },
+    legend: "worldSkiAreas",
+    popup: "worldSkiAreas",
+    params: { count: 3, kinds: ['multiSelect', 'slider', 'slider'] },
+    description: "全球滑雪場（OSM 經 OpenSkiMap 整理）：範圍面與點；另以淡色小點標出 OpenSkiMap 由雪道推得、無名稱的點（未確認為雪場）",
+    topics: ["世界", "滑雪", "滑雪場", "雪場", "OSM", "OpenSkiMap"],
+  },
+
+  worldSkiRuns: {
+    key: "worldSkiRuns",
+    country: "WORLD", section: { theme: "全球環境 Global Environment", group: "雪地休閒 Winter Recreation" },
+    ...layerName({ zh: "全球滑雪道", alt: "World Ski Runs" }),
+    expandable: true,
+    color: "#3b82f6",
+    icon: Snowflake,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "world_ski_runs", confidence: "MED" }],
+      processing: "OpenSkiMap runs 只收線；難度為正規化分類（不分國家慣例）；z7–14；analytics pipelines/recreation/ski_openskimap/04_build_world.py",
+      note: "ODbL 1.0；© OpenStreetMap contributors，經 OpenSkiMap 整理。DISPLAY_ONLY：與日韓滑雪層範圍重疊，不入分析倉庫以免重複計數。",
+    },
+    dataClass: "D",
+    source: {
+      kind: "custom",
+      note: "規格引擎（src/data/worldSkiSpecs.ts＋layers/hosts/worldSkiHosts.tsx）自建 mapbox-pmtiles source；未走 OVERLAY_REGISTRY",
+      staticAssets: ["./world/world_ski_runs.pmtiles"],
+    },
+    legend: "worldSkiRuns",
+    popup: "worldSkiRuns",
+    params: { count: 2, kinds: ['multiSelect', 'slider'] },
+    description: "全球滑雪道（OSM 經 OpenSkiMap 整理），依難度分類上色；z7 起顯示",
+    topics: ["世界", "滑雪", "雪道", "滑雪道", "OSM", "OpenSkiMap"],
+  },
+
+  worldSkiLifts: {
+    key: "worldSkiLifts",
+    country: "WORLD", section: { theme: "全球環境 Global Environment", group: "雪地休閒 Winter Recreation" },
+    ...layerName({ zh: "全球纜車與索道", alt: "World Ski Lifts & Aerialways" }),
+    expandable: true,
+    color: "#ffa41b",
+    icon: CableCar,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "world_ski_lifts", confidence: "MED" }],
+      processing: "OpenSkiMap lifts（OSM aerialway／funicular，含觀光線）；停用、廢棄畫虛線；z6–14；analytics pipelines/recreation/ski_openskimap/04_build_world.py",
+      note: "ODbL 1.0；© OpenStreetMap contributors，經 OpenSkiMap 整理。DISPLAY_ONLY：與日韓滑雪層範圍重疊，不入分析倉庫以免重複計數。",
+    },
+    dataClass: "D",
+    source: {
+      kind: "custom",
+      note: "規格引擎（src/data/worldSkiSpecs.ts＋layers/hosts/worldSkiHosts.tsx）自建 mapbox-pmtiles source；未走 OVERLAY_REGISTRY",
+      staticAssets: ["./world/world_ski_lifts.pmtiles"],
+    },
+    legend: "worldSkiLifts",
+    popup: "worldSkiLifts",
+    params: { count: 2, kinds: ['multiSelect', 'slider'] },
+    description: "全球纜車與索道（OSM 經 OpenSkiMap 整理），依類型分色；z6 起顯示",
+    topics: ["世界", "滑雪", "纜車", "吊椅", "索道", "OSM", "OpenSkiMap"],
   },
 
   coralReefDistribution: {
