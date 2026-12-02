@@ -92,6 +92,35 @@ export interface LongTermSeries {
   todayRpc?: string;
   /** 有「每站每日」檔時填；沒有就只畫圖，地圖標「顯示的是現在」 */
   perStationFile?: LongTermAssetPattern;
+  /**
+   * 可展開成當天（STANDARD.md §5）：每天另有固定格長的細時段檔。只用在每日數值；
+   * 沒寫＝現有行為完全不變（點一根只跳到那天）。
+   */
+  intraday?: LongTermIntraday;
+  note: string;
+}
+
+/**
+ * 每日數值「可展開成當天」的宣告（STANDARD.md §5，站主 2026-12-02 拍板）。
+ * 時間條每天一根；點某天後同一條時間條換成那天 0–24 時刻度（可拖、▶ 播放），再按一次回每日長條。
+ */
+export interface LongTermIntraday {
+  /** 每日檔清單（哪幾天有檔、哪幾天初步、每天的數值）；前端只從這裡找檔、不自己拼檔名 */
+  index: LongTermAssetPattern;
+  /** 每日檔的說明（人讀；實際檔名讀 index） */
+  dayFile: string;
+  /** 一格幾分鐘 */
+  slotMinutes: 5 | 10 | 15 | 30 | 60;
+  /** 一天幾格（= 1440 ÷ slotMinutes） */
+  slotsPerDay: number;
+  /** 格子時間是區間開頭還是結尾 */
+  slotAnchor: "start" | "end";
+  /** 「一天」怎麼切 */
+  timeZone: "Asia/Taipei";
+  /** index 裡標「初步數字」的欄位（之後會被定稿覆蓋） */
+  provisionalField: string;
+  /** index 裡每天數值的欄位（長條高度；前端不自己算） */
+  valueField: string;
   note: string;
 }
 

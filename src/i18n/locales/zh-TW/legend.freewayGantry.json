@@ -1,0 +1,20 @@
+{
+  "legend.freewayGantry.title": "國道車速回放",
+  "legend.freewayGantry.loading": "載入 {date} 的資料…（每天約 1.5 MB）",
+  "legend.freewayGantry.loadError": "資料載入失敗：{message}",
+  "legend.freewayGantry.provisional": "初步數字",
+  "legend.freewayGantry.provisionalNote": "最近幾天是即時版的初步數字，約 3 天後官方會以歸戶資料修正，數字可能改變。",
+  "legend.freewayGantry.speedTitle": "門架間車速（km/h）",
+  "legend.freewayGantry.noSpeed": "沒有車速（沒車通過或該時段沒資料）",
+  "legend.freewayGantry.volumeTitle": "門架通過量（圓越大車越多）",
+  "legend.freewayGantry.volumeNote": "圓越大＝這 5 分鐘通過門架的車越多（車很少時仍畫最小圓）",
+  "legend.freewayGantry.more": "說明",
+  "legend.freewayGantry.jamNote": "低於 60 km/h 的段畫得較粗，全國視角也看得出塞車；車數少於 3 輛的時段線變淡（深夜車速可信度低）。",
+  "legend.freewayGantry.allNote": "「全部車種」的車速是各車種中位數依車數加權的平均，不是全部車的中位數。",
+  "legend.freewayGantry.crossNote": "經系統交流道換國道的轉接段預設不畫（會和主線重疊），可在圖層設定打開。",
+  "legend.freewayGantry.source": "資料：交通部高速公路局「交通資料庫」；線形 © OpenStreetMap contributors",
+  "legend.freewayGantry.useTimebar": "日期與時刻用下方時間條選：點一天展開成那天，再拖動或播放。",
+  "legend.freewayGantry.barTitle": "國道塞車量・每日",
+  "legend.freewayGantry.barValue": "{n} 公里·小時",
+  "legend.freewayGantry.slotValue": "約 {n} 公里塞車"
+}

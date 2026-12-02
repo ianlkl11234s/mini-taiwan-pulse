@@ -1030,6 +1030,7 @@ const THEME_CATALOG: ThemeDef[] = [
         title: "即時監控",
         layers: [
           fromManifest("freewayCongestion"),
+          fromManifest("freewayGantryReplay"),
           fromManifest("roadCongestion"),
           fromManifest("roadEvents"),
           fromManifest("pbsRoadEventsLive"),

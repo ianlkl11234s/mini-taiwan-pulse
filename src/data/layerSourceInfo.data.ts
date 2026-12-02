@@ -383,6 +383,7 @@ export const LAYER_SOURCE_INFO_DATA: Record<string, LayerSourceInfo> = extensibl
   riverRpiSegments: { org: { key: "popup.environmentLayer.srcRpiSegments", vars: { attribution: "© OpenStreetMap contributors (ODbL)" } }, license: { key: "popup.environmentLayer.licenseOdbl", vars: { license: { key: "popup.environmentLayer.licenseGov" } } }, url: "https://data.gov.tw/dataset/6078", from: "popup" },
   riverRpiStations: { org: { key: "popup.environmentLayer.srcRiverStations" }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/6078", from: "popup" },
   riversideTreesTaipei: { org: "台北市政府工務局水利工程處 — 河濱生態喬木調查", license: "授權未明示", from: "catalog" },
+  freewayGantryReplay: { org: "交通部高速公路局「交通資料庫」", license: "政府資料開放授權條款－第 1 版", url: "https://tisvcloud.freeway.gov.tw/history/TDCS/", attribution: ["© OpenStreetMap contributors"], notes: ["線形：OpenStreetMap（ODbL 1.0）；門架座標：高公局國道計費門架座標及里程牌價表"], from: "legend" },
   roadCongestion: { org: "公路局（THB）+ 各縣市府，由 TDX 統一介接", license: "OGDL-Taiwan-1.0", url: "https://1968.freeway.gov.tw/", from: "catalog" },
   roadEvents: { org: "高速公路局 / 公路局 / 各縣市道管中心 → 交通部 TDX", license: "政府資料開放授權條款 1.0（OGDL-Taiwan-1.0）", url: "https://tdx.transportdata.tw/api-service/swagger", from: "catalog" },
   safetyAlerts: { org: "國家災害防救科技中心（NCDR, National Science and Technology Center for Disaster Reduction）", license: "政府公開告警訊息（CAP-TW）", url: "https://alerts.ncdr.nat.gov.tw/JSONAtomFeeds.ashx", from: "catalog" },
