@@ -2806,6 +2806,13 @@
    "s3_key": "deploy-assets/civic_facilities/county_streetlights_v1.pmtiles"
   },
   {
+   "path": "public/civic_facilities/employment_service_sites_20261202.pmtiles",
+   "bytes": 585084,
+   "sha256": "f115fde8d584aa34aeb165d4dd4117611b7fc662cb4e506d1164556d68b11096",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/civic_facilities/employment_service_sites_20261202.pmtiles"
+  },
+  {
    "path": "public/civic_facilities/gov_service_offices_national.geojson",
    "bytes": 145656,
    "sha256": "a66a88cd844fb98a97680dc5b95a124caa4dc84a7aed78dd986757eef9c8d28a",
@@ -2827,6 +2834,13 @@
    "s3_key": "deploy-assets/civic_facilities/ibox_national.geojson"
   },
   {
+   "path": "public/civic_facilities/labor_insurance_offices_20260625.pmtiles",
+   "bytes": 48803,
+   "sha256": "319199ace997bc38bf72642a8fe40fb29c058979a6f2a78e9a3fbdefb8e12b9c",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/civic_facilities/labor_insurance_offices_20260625.pmtiles"
+  },
+  {
    "path": "public/civic_facilities/land_office_jurisdiction_13045.pmtiles",
    "bytes": 5517390,
    "sha256": "2fa27cc4823e0b5f36a07a10c1ef7ce2dd21f7f9e900b200e439b0c6b75f4a43",
@@ -2846,6 +2860,13 @@
    "sha256": "ee8b89fc042fa891a0924f5d069dbed45591ad64eef8daecb9a1d6ffa1684770",
    "delivery": "r2",
    "s3_key": "deploy-assets/civic_facilities/post_offices_national.geojson"
+  },
+  {
+   "path": "public/civic_facilities/tax_offices_20261201.pmtiles",
+   "bytes": 248555,
+   "sha256": "210d7e6808d3820859a2046bc3e2a733d6d43f75b829dc5dbae026f24dec0804",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/civic_facilities/tax_offices_20261201.pmtiles"
   },
   {
    "path": "public/civic_facilities/towing_yards_v2.pmtiles",
@@ -3000,6 +3021,13 @@
    "sha256": "d17515936bc357ce3602473c2768ebd2e1647d39f8660c8e32133dbbb661bb51",
    "delivery": "r2",
    "s3_key": "deploy-assets/environment/aviation_noise_zones.geojson"
+  },
+  {
+   "path": "public/environment/cup_recycle_points_20261126.pmtiles",
+   "bytes": 597587,
+   "sha256": "da5d7704b59ed86e505391516632a7afecda1bddb6fef50a1be69866affd2031",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/environment/cup_recycle_points_20261126.pmtiles"
   },
   {
    "path": "public/environment/dioxin_stations.geojson",
@@ -4316,6 +4344,13 @@
    "s3_key": "deploy-assets/harm_reduction/condom_outlets.geojson"
   },
   {
+   "path": "public/harm_reduction/designated_smoking_areas_20261124.pmtiles",
+   "bytes": 207538,
+   "sha256": "95c9ea079d9b644d82a4d96cf883f60b9f31300fa564033a2b052093b54710e6",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/harm_reduction/designated_smoking_areas_20261124.pmtiles"
+  },
+  {
    "path": "public/harm_reduction/drug_prevention_centers.geojson",
    "bytes": 13915,
    "sha256": "c4badb4d867c44478b4ae59dd96196ff08604f8dfaa9abbb35537e80e26062e7",
@@ -4384,6 +4419,20 @@
    "sha256": "2e5220dce83b168cea09a97bbceb301a3f7a344867f05b56acf10d35c65fc862",
    "delivery": "r2",
    "s3_key": "deploy-assets/harm_reduction/prep_service_sites.geojson"
+  },
+  {
+   "path": "public/harm_reduction/smoke_free_places_areas_20261201.pmtiles",
+   "bytes": 1286561,
+   "sha256": "bec7558f536013a16e7b06fd7a6832c048f45b81f9b672bb4debc3070cf28975",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/harm_reduction/smoke_free_places_areas_20261201.pmtiles"
+  },
+  {
+   "path": "public/harm_reduction/smoke_free_places_points_20261203.pmtiles",
+   "bytes": 3297970,
+   "sha256": "a390bd11aef8b8fb7e4f2e8720b9645e2c1930abfed408346c408705254e4149",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/harm_reduction/smoke_free_places_points_20261203.pmtiles"
   },
   {
    "path": "public/harm_reduction/smoking_cessation_providers.geojson",

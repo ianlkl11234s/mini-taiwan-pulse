@@ -8,12 +8,15 @@ public/business_registry/industrial_park_comparison_20260818_points.pmtiles
 public/civic_facilities/community_centers_national.geojson
 public/civic_facilities/county_streetlights_grid_v1.pmtiles
 public/civic_facilities/county_streetlights_v1.pmtiles
+public/civic_facilities/employment_service_sites_20261202.pmtiles
 public/civic_facilities/gov_service_offices_national.geojson
 public/civic_facilities/household_registration_offices_7437_v2.pmtiles
 public/civic_facilities/ibox_national.geojson
+public/civic_facilities/labor_insurance_offices_20260625.pmtiles
 public/civic_facilities/land_office_jurisdiction_13045.pmtiles
 public/civic_facilities/post_mailboxes_1150428.pmtiles
 public/civic_facilities/post_offices_national.geojson
+public/civic_facilities/tax_offices_20261201.pmtiles
 public/civic_facilities/towing_yards_v2.pmtiles
 public/civic_facilities/welfare_centers_national.geojson
 public/coverage/airport_height_surfaces_35876.pmtiles
@@ -34,6 +37,7 @@ public/energy/battery_swap_stations.geojson
 public/energy/ev_motorcycle_charging_v1.pmtiles
 public/energy/renewable_permits_national.pmtiles
 public/environment/aviation_noise_zones.geojson
+public/environment/cup_recycle_points_20261126.pmtiles
 public/environment/dioxin_stations.geojson
 public/environment/drinking_water_protection_zones.geojson
 public/environment/eco_label_hotels_145035.pmtiles
@@ -161,6 +165,7 @@ public/geo/wra_iow_structure_monitoring.geojson
 public/harm_reduction/alcohol_treatment_facilities.geojson
 public/harm_reduction/anti_drug_pharmacies.geojson
 public/harm_reduction/condom_outlets.geojson
+public/harm_reduction/designated_smoking_areas_20261124.pmtiles
 public/harm_reduction/drug_prevention_centers.geojson
 public/harm_reduction/drug_treatment_facilities.geojson
 public/harm_reduction/dui_crash_points_lt2.pmtiles
@@ -170,6 +175,8 @@ public/harm_reduction/internet_addiction_services.geojson
 public/harm_reduction/needle_points.geojson
 public/harm_reduction/offender_aftercare_offices.geojson
 public/harm_reduction/prep_service_sites.geojson
+public/harm_reduction/smoke_free_places_areas_20261201.pmtiles
+public/harm_reduction/smoke_free_places_points_20261203.pmtiles
 public/harm_reduction/smoking_cessation_providers.geojson
 public/harm_reduction/therapeutic_communities.geojson
 public/hazards/debris_flow_catchments_115.pmtiles

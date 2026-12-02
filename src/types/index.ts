@@ -185,6 +185,7 @@ export type ExpandableLayerKey =
   | "ecoLabelHotels" // 台灣圖層延伸 B2（2026-11-20）
   | "namrBuoys" | "towingYards" | "swcOutdoorClassrooms" | "swcEcoCheckZones" | "airportHeightSurfaces" | "landOfficeJurisdiction" | "npSpeciesSites" // 台灣圖層延伸 B3（2026-11-20）
   | "itaiwanHotspots" // 通訊缺口補資料（2026-12-01）
+  | "smokeFreePlaces" | "designatedSmokingAreas" | "cupRecyclePoints" | "laborInsuranceOffices" | "employmentServiceSites" | "taxOffices" // 菸害空間、空杯回收、便民據點（2026-12-01）
   | "hakkaLivingSchools" | "sandGravelPlants" | "countyWelfarePoints" | "evMotorcycleCharging" | "countyStreetlights" // 台灣圖層延伸 B7（2026-11-21）
   | "freewaySpecialSections" | "freewayRoadsideDevices" | "freewayRoadkill" | "freewayEcoFacilities" | "freewayEcoSurveyFlora" // 國道靜態批（2026-11-24）
   | "freewayEcoSurveyFauna" // 國道靜態批（2026-11-24）：保育類位置已模糊至 1 km 方格
@@ -979,6 +980,12 @@ export interface FeatureInfo {
     | "landOfficeJurisdiction"
     | "npSpeciesSites"
     | "itaiwanHotspots"
+    | "smokeFreePlaces"
+    | "designatedSmokingAreas"
+    | "cupRecyclePoints"
+    | "laborInsuranceOffices"
+    | "employmentServiceSites"
+    | "taxOffices"
     | "hakkaLivingSchools"
     | "sandGravelPlants"
     | "countyWelfarePoints"
@@ -1586,6 +1593,18 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   npSpeciesSites: boolean;
   /** 通訊缺口補資料（2026-12-01）iTaiwan 公共 Wi-Fi 熱點：data.gov.tw 5962，14,719 筆登記 */
   itaiwanHotspots: boolean;
+  /** 菸害空間、空杯回收、便民據點（2026-12-01）禁菸場所：北市衛生局 KML＋縣市端名單（涵蓋不齊） */
+  smokeFreePlaces: boolean;
+  /** 指定吸菸區（臺北市衛生局 177504，267 處） */
+  designatedSmokingAreas: boolean;
+  /** 空杯回收點（臺北市環保局 178764，1,392 處） */
+  cupRecyclePoints: boolean;
+  /** 勞保局辦事處（勞保局 6061，24 處） */
+  laborInsuranceOffices: boolean;
+  /** 就業服務據點（勞動力發展署 24562，385 處） */
+  employmentServiceSites: boolean;
+  /** 稅務機關（國稅局五局＋7 縣市地方稅務機關，160 處） */
+  taxOffices: boolean;
   /** 台灣圖層延伸 B7（2026-11-21）客語生活學校：客委會 162475，715 校上圖（另 107 校未定位） */
   hakkaLivingSchools: boolean;
   /** 台灣圖層延伸 B7 砂石碎解洗選場：地調礦業中心 32708，243 處上圖（另 85 筆未定位） */

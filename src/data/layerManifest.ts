@@ -70,7 +70,7 @@ import { US_DATA_SPECS } from "./usDataLayers";
 import type { UsDataKey } from "./usDataKeys";
 import { UST_DATA_SPECS, UST_NAME, type UstCc } from "./ustDataLayers";
 import type { UstAreaKey, UstDataKey } from "./ustDataKeys";
-import { Wifi, Video, Radio, Network, LandPlot, TrainFront, TrainTrack, Factory, Church, Landmark, HeartHandshake, Sparkles, Camera, Cross, Briefcase, Flower, Grid3x3, Building2, CalendarDays, Theater, Library, Truck, Droplet, Flame, Timer, FlaskConical, Radiation, LayoutGrid, ShieldCheck, Trash2, PlaneTakeoff, Cable, Store, Mail, PackageCheck, Users, BookOpen, ShoppingBasket, Toilet, GraduationCap, Activity, Trees, Droplets, ThermometerSun, Mountain, Castle, PartyPopper, FerrisWheel, Tent, BedDouble, UtensilsCrossed, School, University, Accessibility, Map, Shapes, Baby, BarChart3, Shield, TreePine, Sprout, Ruler, Hammer, MapPin, Signal, Waves, Route, Footprints, PawPrint, Coins, Hospital, Stethoscope, Pill, HeartPulse, Clock, AlertCircle, ShieldAlert, AlertTriangle, Crosshair, Hexagon, Gavel, Scale, Lock, MapPinned, Search, Anchor, Bike, Tornado, Wind, Cloud, Lightbulb, CloudRain, Rewind, CloudLightning, Atom, Satellite, CloudSun, Thermometer, Moon, Sunset, MessageSquareWarning, CircleDot, Car, Biohazard, TreePalm, TreeDeciduous, Flower2, GitBranch, Dam, Gauge, Container, Brush, Recycle, Shirt, Battery, ShoppingCart, Warehouse, Fish, Layers, Plane, Ban, Bus, RailSymbol, Ship, Receipt, Coffee, SquareParking, CircleParking, Zap, Power, Spline, TowerControl, Fuel, PlugZap, Sun, Bed, Radar, Volume2, Syringe, TestTube, ShieldPlus, Wine, MonitorSmartphone, Handshake, CigaretteOff, Package, House, CarFront, Siren, Construction, Leaf, Milestone, Shovel, Signpost, TrafficCone, Turtle, TrendingDown, BrickWall, Ticket, HousePlus, CreditCard, TrendingUp, Umbrella, Languages, Vote, Mailbox, Motorbike, ScanSearch, RadioTower, ArrowLeftRight } from "lucide-react";
+import { Cigarette, Wifi, Video, Radio, Network, LandPlot, TrainFront, TrainTrack, Factory, Church, Landmark, HeartHandshake, Sparkles, Camera, Cross, Briefcase, Flower, Grid3x3, Building2, CalendarDays, Theater, Library, Truck, Droplet, Flame, Timer, FlaskConical, Radiation, LayoutGrid, ShieldCheck, Trash2, PlaneTakeoff, Cable, Store, Mail, PackageCheck, Users, BookOpen, ShoppingBasket, Toilet, GraduationCap, Activity, Trees, Droplets, ThermometerSun, Mountain, Castle, PartyPopper, FerrisWheel, Tent, BedDouble, UtensilsCrossed, School, University, Accessibility, Map, Shapes, Baby, BarChart3, Shield, TreePine, Sprout, Ruler, Hammer, MapPin, Signal, Waves, Route, Footprints, PawPrint, Coins, Hospital, Stethoscope, Pill, HeartPulse, Clock, AlertCircle, ShieldAlert, AlertTriangle, Crosshair, Hexagon, Gavel, Scale, Lock, MapPinned, Search, Anchor, Bike, Tornado, Wind, Cloud, Lightbulb, CloudRain, Rewind, CloudLightning, Atom, Satellite, CloudSun, Thermometer, Moon, Sunset, MessageSquareWarning, CircleDot, Car, Biohazard, TreePalm, TreeDeciduous, Flower2, GitBranch, Dam, Gauge, Container, Brush, Recycle, Shirt, Battery, ShoppingCart, Warehouse, Fish, Layers, Plane, Ban, Bus, RailSymbol, Ship, Receipt, Coffee, SquareParking, CircleParking, Zap, Power, Spline, TowerControl, Fuel, PlugZap, Sun, Bed, Radar, Volume2, Syringe, TestTube, ShieldPlus, Wine, MonitorSmartphone, Handshake, CigaretteOff, Package, House, CarFront, Siren, Construction, Leaf, Milestone, Shovel, Signpost, TrafficCone, Turtle, TrendingDown, BrickWall, Ticket, HousePlus, CreditCard, TrendingUp, Umbrella, Languages, Vote, Mailbox, Motorbike, ScanSearch, RadioTower, ArrowLeftRight } from "lucide-react";
 import type { LayerVisibility, FeatureInfo } from "../types";
 import type { UpstreamRef } from "./upstreamRegistry";
 import type { StatisticsLevel } from "./regionalStatisticsLoader";
@@ -1874,6 +1874,64 @@ const STATIC_LAYER_MANIFEST = {
     legend: "itaiwanHotspots", popup: "itaiwanHotspots", params: { count: 4, kinds: ["multiSelect", "palette", "slider", "slider"] },
     description: "國發會 iTaiwan 公共區域免費無線上網熱點 14,719 筆登記（洽公場所、文教館所、大眾運輸節點、旅遊景點、公立醫院等；拉遠為熱區）。",
     topics: ["通訊", "Wi-Fi", "iTaiwan", "公共場所", "國發會"],
+  },
+  // ── 菸害空間、空杯回收、便民據點（2026-12-01）──
+  smokeFreePlaces: {
+    key: "smokeFreePlaces", country: "TW", section: { theme: "醫療 Medical", group: "減害服務 Harm Reduction" }, ...layerName({ zh: "禁菸場所", alt: "Smoke-Free Places" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.smokeFreePlaces, icon: CigaretteOff,
+    upstream: { status: "verified", datasets: [{ datasetId: "smoke_free_places", confidence: "MED" }], processing: "analytics poi/smoke_free_places：臺北市衛生局 179014 KML 5,353 筆（原生點 3,507、面 1,692 取代表點、線 154 取中點）＋縣市端候選（國健署 31163 全國公園綠地與臺南、花蓮、嘉義市、彰化、新北自有名單，離線、TGOS 門牌級與 Google 重查定位後上圖）；點檔 smoke_free_places_points 6,673 點，面檔 smoke_free_places_areas 只有臺北市（1,692 面部件＋159 線部件）", note: "縣市端涵蓋不齊、筆數待定（目前 ROAD_POLICY=none，路段與路口描述不上圖）；北市 KML 資料來源有 595 筆『尚待確認』；位置由地址推估者 popup 標示。" },
+    dataClass: "B", source: [
+      { kind: "pmtiles", sourceId: "smoke-free-places", url: "./harm_reduction/smoke_free_places_areas_20261201.pmtiles", sourceLayer: "smoke_free_places_areas", minzoom: 8, maxzoom: 15 },
+      { kind: "pmtiles", sourceId: "smoke-free-places-points", url: "./harm_reduction/smoke_free_places_points_20261203.pmtiles", sourceLayer: "smoke_free_places", minzoom: 4, maxzoom: 14 },
+    ],
+    legend: "smokeFreePlaces", popup: "smokeFreePlaces", params: { count: 5, kinds: ["select", "multiSelect", "multiSelect", "slider", "slider"] },
+    description: "禁菸場所（公園綠地、超商與咖啡廳、交通場站、學校周邊等）：臺北市衛生局完整名單加縣市端已公開名單，縣市端涵蓋不齊；只有臺北市有面，可切換點／面。",
+    topics: ["菸害防制", "禁菸", "公共空間", "衛生局", "國健署"],
+  },
+  designatedSmokingAreas: {
+    key: "designatedSmokingAreas", country: "TW", section: { theme: "醫療 Medical", group: "減害服務 Harm Reduction" }, ...layerName({ zh: "指定吸菸區", alt: "Designated Smoking Areas" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.designatedSmokingAreas, icon: Cigarette,
+    upstream: { status: "verified", datasets: [{ datasetId: "designated_smoking_areas", confidence: "HIGH" }], processing: "analytics poi/designated_smoking_areas：臺北市衛生局 177504（2026-11-24）267 處；不收照片連結、管理單位電話", note: "只有臺北市；位置資訊僅供參考，實際以現場公告及標示為準。與禁菸場所意思相反，另列一層。" },
+    dataClass: "B", source: { kind: "pmtiles", sourceId: "designated-smoking-areas", url: "./harm_reduction/designated_smoking_areas_20261124.pmtiles", sourceLayer: "designated_smoking_areas", minzoom: 4, maxzoom: 14 },
+    legend: "designatedSmokingAreas", popup: "designatedSmokingAreas", params: { count: 3, kinds: ["multiSelect", "slider", "slider"] },
+    description: "臺北市公告的指定吸菸區 267 處（戶外開放式、戶外負壓式、室內吸菸室）；只有臺北市。",
+    topics: ["菸害防制", "吸菸區", "臺北市", "衛生局"],
+  },
+  cupRecyclePoints: {
+    key: "cupRecyclePoints", country: "TW", section: { theme: "廢棄物 Waste", group: "投放點" }, ...layerName({ zh: "空杯回收點", alt: "Beverage Cup Recycling Points" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.cupRecyclePoints, icon: Coffee,
+    upstream: { status: "verified", datasets: [{ datasetId: "cup_recycle_points", confidence: "HIGH" }], processing: "analytics waste_management/cup_recycle_points：臺北市環保局 178764（2026-11-26）1,392 點、191 品牌；手機號碼與公司名稱欄不收", note: "只有臺北市；2 筆來源地址縣市誤寫、座標在基隆；是飲料空杯回收，不是一般資源回收點。" },
+    dataClass: "B", source: { kind: "pmtiles", sourceId: "cup-recycle-points", url: "./environment/cup_recycle_points_20261126.pmtiles", sourceLayer: "cup_recycle_points", minzoom: 4, maxzoom: 14 },
+    legend: "cupRecyclePoints", popup: "cupRecyclePoints", params: { count: 2, kinds: ["slider", "slider"] },
+    description: "臺北市飲料店與超商的飲料空杯回收點 1,392 處（191 個品牌）；只有臺北市。",
+    topics: ["資源回收", "空杯", "飲料杯", "臺北市", "環保局"],
+  },
+  laborInsuranceOffices: {
+    key: "laborInsuranceOffices", country: "TW", section: { theme: "基礎建設 Infrastructure", group: "郵政與便民 Postal & Services" }, ...layerName({ zh: "勞保局辦事處", alt: "Bureau of Labor Insurance Offices" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.laborInsuranceOffices, icon: ShieldCheck,
+    upstream: { status: "verified", datasets: [{ datasetId: "labor_insurance_offices", confidence: "HIGH" }], processing: "analytics civic_facilities/labor_insurance_offices：勞保局 6061（2026-06-25）24 處，含金門、馬祖", note: "櫃台與電話服務時間照來源，不代表當日是否營業。" },
+    dataClass: "B", source: { kind: "pmtiles", sourceId: "labor-insurance-offices", url: "./civic_facilities/labor_insurance_offices_20260625.pmtiles", sourceLayer: "labor_insurance_offices", minzoom: 4, maxzoom: 14 },
+    legend: "laborInsuranceOffices", popup: "laborInsuranceOffices", params: { count: 2, kinds: ["slider", "slider"] },
+    description: "勞動部勞工保險局辦事處 24 處（含金門、馬祖），附櫃台與電話服務時間。",
+    topics: ["勞保", "勞工保險局", "便民據點", "勞動部"],
+  },
+  employmentServiceSites: {
+    key: "employmentServiceSites", country: "TW", section: { theme: "基礎建設 Infrastructure", group: "郵政與便民 Postal & Services" }, ...layerName({ zh: "就業服務據點", alt: "Employment Service Sites" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.employmentServiceSites, icon: Briefcase,
+    upstream: { status: "verified", datasets: [{ datasetId: "employment_service_sites", confidence: "HIGH" }], processing: "analytics civic_facilities/employment_service_sites：勞發署 24562（115 年 10 月版）397 列，387 點上圖（341 門牌、44 路段內插、2 Google 門牌）、10 列無座標未上圖", note: "同址多據點共用座標、不做 jitter（6 組地址重複），popup 列出同址其他據點。" },
+    dataClass: "B", source: { kind: "pmtiles", sourceId: "employment-service-sites", url: "./civic_facilities/employment_service_sites_20261202.pmtiles", sourceLayer: "employment_service_sites", minzoom: 4, maxzoom: 14 },
+    legend: "employmentServiceSites", popup: "employmentServiceSites", params: { count: 3, kinds: ["multiSelect", "slider", "slider"] },
+    description: "勞動部勞動力發展署就業服務據點 387 處（分署、就業中心、就業服務站、服務台等）。",
+    topics: ["就業服務", "勞發署", "就業中心", "便民據點"],
+  },
+  taxOffices: {
+    key: "taxOffices", country: "TW", section: { theme: "基礎建設 Infrastructure", group: "郵政與便民 Postal & Services" }, ...layerName({ zh: "稅務機關", alt: "Tax Offices" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.taxOffices, icon: Receipt,
+    upstream: { status: "verified", datasets: [{ datasetId: "tax_offices", confidence: "MED" }], processing: "analytics civic_facilities/tax_offices：國稅局五局 94 處（38110/29219/30106/29248/29006）＋7 縣市地方稅務機關 66 處（北市 121966、新北 123103、桃園 43232、臺中 83964、臺南 79980、高雄 43894、新竹縣 109272）；160 點（來源座標 16、門牌 114、路段內插 30）", note: "地方稅務機關只有 7 縣市有開放名冊；臺南 9 個設在地政事務所、區公所、監理站的稅務櫃臺不重複收；總處與分處同址者共用座標；行動電話、電子信箱不收。" },
+    dataClass: "B", source: { kind: "pmtiles", sourceId: "tax-offices", url: "./civic_facilities/tax_offices_20261201.pmtiles", sourceLayer: "tax_offices", minzoom: 4, maxzoom: 14 },
+    legend: "taxOffices", popup: "taxOffices", params: { count: 4, kinds: ["multiSelect", "multiSelect", "slider", "slider"] },
+    description: "國稅局（五局）與臺北、新北、桃園、臺中、臺南、高雄、新竹縣地方稅務機關共 160 處；其他縣市沒有地方稅務機關名冊。",
+    topics: ["稅務", "國稅局", "稅捐稽徵處", "報稅", "便民據點"],
   },
   // ── 台灣圖層延伸 B7（2026-11-21）──
   hakkaLivingSchools: {
