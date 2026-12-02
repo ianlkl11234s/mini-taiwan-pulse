@@ -1488,5 +1488,12 @@
   "layer.statsNhiDisabledInsuredTownship": "健保第5・6類の障害者数（郷鎮）",
   "layer.statsNhiDisabledInsuredPer1000Township": "健保第5・6類の障害者数・人口千人あたり（郷鎮）",
   "layer.statsMobileBaseStationLicencesTownship": "携帯電話基地局の免許数（郷鎮）",
+  "layer.smokeFreePlaces": "禁煙場所",
+  "layer.designatedSmokingAreas": "指定喫煙区域",
+  "layer.cupRecyclePoints": "空きカップ回収拠点",
+  "layer.laborInsuranceOffices": "労働保険局事務所",
+  "layer.employmentServiceSites": "就業サービス拠点",
+  "layer.taxOffices": "税務機関",
+  "layer.trafficAccidentsTaichungA3": "台中 A3 物損事故",
   "layer.freewayGantryReplay": "国道速度リプレイ"
 }

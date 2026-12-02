@@ -51,6 +51,8 @@
   "legend.transport.roadCongBusy": "車多",
   "legend.transport.roadCongSlow": "略壅",
   "legend.transport.roadCongJam": "壅塞",
+  "legend.transport.roadCongShown": "顯示快照：{time}",
+  "legend.transport.roadCongShownLatest": "顯示快照：{time}（最新可得，晚於此的資料尚未更新）",
   "legend.transport.roadCongNote": "v1 僅省道 highway",
   "legend.transport.cctvTitle": "道路攝影機",
   "legend.transport.cctvCity": "市區道路 City（含未分類）",

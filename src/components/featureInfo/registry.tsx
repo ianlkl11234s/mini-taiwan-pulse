@@ -110,7 +110,7 @@ import {
   HeritagePanel, EventsPanel, FactoriesPanel,
   AmusementParksPanel, CampingPanel, HotelsPanel, RestaurantsPanel,
 } from "./tourismPanels";
-import { DisasterResourceSitesPanel, FiringNoticeAreasPanel, NuclearEpzEvacuationPanel, TrafficAccidents2025Panel, TrafficAccidents2026Panel, TsunamiSirensPanel } from "./g36SafetyPanels";
+import { DisasterResourceSitesPanel, FiringNoticeAreasPanel, NuclearEpzEvacuationPanel, TrafficAccidents2025Panel, TrafficAccidents2026Panel, TaichungA3Panel, TsunamiSirensPanel } from "./g36SafetyPanels";
 import { JpTrafficAccidents2025Panel } from "./jpSafetyPanels";
 import { MedicalPOIPanel, MedicalIsochronePanel, EmergencyHospitalPanel, EmergencyHospitalLevelPanel } from "./medicalPanels";
 import { ParkingOnstreetPanel, ParkingOffstreetPanel } from "./parkingPanels";
@@ -513,6 +513,7 @@ export const PANEL_REGISTRY: Partial<Record<FeatureInfo["layerType"], FC<PanelPr
   a1AccidentRealtime: A1AccidentRealtimePanel,
   trafficAccidents2025: TrafficAccidents2025Panel,
   trafficAccidents2026: TrafficAccidents2026Panel,
+  trafficAccidentsTaichungA3: TaichungA3Panel,
   jpTrafficAccidents2025: JpTrafficAccidents2025Panel,
   disasterResourceSites: DisasterResourceSitesPanel,
   tsunamiSirens: TsunamiSirensPanel,
@@ -1029,6 +1030,7 @@ export const HEADER_LABELS = extensibleRecord("featureHeaderLabels", {
   a1AccidentRealtime: "A1 即時事故",
   trafficAccidents2025: "交通事故",
   trafficAccidents2026: "交通事故",
+  trafficAccidentsTaichungA3: "臺中 A3 財損事故",
   jpTrafficAccidents2025: "人身交通事故 人身事故",
   disasterResourceSites: "救災資源據點",
   tsunamiSirens: "海嘯警報臺",
