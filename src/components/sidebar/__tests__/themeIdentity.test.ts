@@ -98,8 +98,8 @@ describe("主題身分 (country, title)：不同國家同名主題各自解析",
 });
 
 describe("既有國家主題照舊解析（重構不改畫面）", () => {
-  it("日本 15 個主題全屬 JP，順序依大分類（底圖在前）", () => {
-    expect(JAPAN_THEMES).toHaveLength(15);
+  it("日本 16 個主題全屬 JP，順序依大分類（底圖在前）", () => {
+    expect(JAPAN_THEMES).toHaveLength(16);
     expect(JAPAN_THEMES.every((theme) => theme.country === "JP")).toBe(true);
     expect(JAPAN_THEMES.map((theme) => theme.title).slice(0, 3)).toEqual(["底圖", "交通", "人口社經"]);
     expect(countryLayerThemes("JP")).toBe(JAPAN_THEMES);
