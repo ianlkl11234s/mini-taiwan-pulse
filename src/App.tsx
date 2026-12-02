@@ -89,7 +89,7 @@ import { DEFAULT_CAMERA, getPresetById } from "./map/cameraPresets";
 import { DEFAULT_COUNTRY, countryDef, type CountryCode } from "./constants/countries";
 import { countryForMapCenter } from "./lib/localClock";
 import { countryCameraMemory, countryStore, resolveInitialCountry, useCountry, useOwnerOnlyCountryGuard, usePinnedCountries, useVisibleCountries, type CountryFlyMode } from "./state/countryStore";
-import { countryForLayerKeys } from "./research/explorationNavigation";
+import { countryForLayerKeys, requestLayerExploration } from "./research/explorationNavigation";
 // filterByTimeWindow removed — airspace shows all flights, isFlightActive handles visibility
 import { LocationJump } from "./components/AirportSelector";
 import { LazyDataSourcePanel } from "./components/sidebar/LazyDataSourcePanel";
@@ -161,6 +161,8 @@ const LegendPanel = lazy(() => import("./components/LegendPanel").then(({ Legend
 import { LoadingStatus } from "./components/LoadingStatus";
 import { CountryViewportHint } from "./components/CountryViewportHint";
 import { useViewportCountry } from "./hooks/useViewportCountry";
+import { GlobeOverview } from "./components/GlobeOverview";
+import type { HighlightCamera } from "./constants/countryHighlights";
 import { useLayerVisibilityHint } from "./hooks/useLayerVisibilityHint";
 import { LoadingScreen } from "./components/LoadingScreen";
 import { BOOT_TIMING, setBootAttr, type BootPhase } from "./components/boot/bootSequence";
@@ -1129,7 +1131,7 @@ export default function App() {
     playingRef, layerVisibilityRef,
   });
 
-  const { tooltipInfo, setTooltipInfo, trainTooltipInfo, busTooltipInfo, wasteScheduleTooltipInfo, realEstateTooltipInfo, featureInfo, setFeatureInfo, bindEvents, invalidateFeatureRequest } =
+  const { tooltipInfo, setTooltipInfo, trainTooltipInfo, busTooltipInfo, wasteScheduleTooltipInfo, realEstateTooltipInfo, featureInfo, setFeatureInfo, bindEvents, invalidateFeatureRequest, unclaimedClickRef, globeCountryPeekRef } =
     useMapInteraction(mapRef, flightSceneRef, flightsRef, timeRef, railSceneRef, busSceneRef, shipSceneRef, layerVisibilityRef, reservoirSceneRef, wasteScheduleSceneRef, touristShuttleSceneRef, busIntercitySceneRef, wasteTruckSceneRef);
 
   // Allen auth changes first remove the private source in its host. This derived state also
@@ -2099,6 +2101,24 @@ export default function App() {
     },
     [setLayerVisibility, layerVisibilityRef, setFeatureInfo, setExpandedLayer],
   );
+  // 地球總覽國家卡（§5.47）：「切換到 X」同國家選單選國家（切主體＋飛預設鏡頭）；「打開」再確保國家包、開圖層、圖層面板跳到該國
+  const handleGlobeSwitchCountry = useCallback((code: CountryCode) => {
+    countryStore.set(code);
+    handleCountryFly(code, "default");
+  }, [handleCountryFly]);
+  // 代表圖層帶 camera（國家預設鏡頭看不到的層）時飛到那裡，否則同「切換到 X」
+  const handleGlobeOpenLayer = useCallback((code: CountryCode, key: keyof LayerVisibility, camera?: HighlightCamera) => {
+    if (camera) {
+      countryStore.set(code);
+      mapRef.current?.flyTo({ center: [camera.center[0], camera.center[1]], zoom: camera.zoom, pitch: 0, bearing: 0, speed: 1.0 });
+    } else {
+      handleGlobeSwitchCountry(code);
+    }
+    void ensureCountryPacks([code]).catch(() => undefined).then(() => {
+      handleBulkSetVisibility([key], true);
+      requestLayerExploration([key]);
+    });
+  }, [handleGlobeSwitchCountry, handleBulkSetVisibility]);
 
   // 撤權（登出／失去站主權限／後台改鎖，review F088）：lockedKeys 是唯一訊號（lib/ownerGateRevoke）。
   // 已上鎖仍開著的圖層一律關掉（popup、展開面板一併清；URL／場景由 visibility 派生）；
@@ -2463,6 +2483,8 @@ export default function App() {
   const measureSlotRef = useRef<HTMLDivElement | null>(null);
   const measuring = useSyncExternalStore(measure.subscribe, () => measure.getSnapshot().active, () => measure.getSnapshot().active);
   useMeasureFloatPlacement(measureFloatRef, measureSlotRef, measuring && !isMobile && !captureMode);
+  // 私人畫面判斷（地球總覽用，ref 在判斷當下讀；穩定參照，不讓子元件重綁）
+  const isPrivateViewForOverlays = useCallback(() => privateViewRef.current, []);
   // 視野提示（§5.42）：手機、拍攝模式、AI 對話框或 Agent 活動卡開著時停用；私人畫面判斷時讀 ref
   const viewportHint = useViewportCountry({
     map: mapPrepared ? mapRef.current : null,
@@ -3879,6 +3901,22 @@ export default function App() {
           playing={timeline.playing || eqReplayPlaying || historicalPlaying}
           rightOffset={topRightOffset}
         />
+      {/* ── 地球總覽（§5.47）：縮放 < 3 停穩後國土依圖層數上色＋國碼標籤；拍攝模式、並排比較（含手機兩國切換）、私人畫面不出現 ── */}
+      <GlobeOverview
+        map={mapPrepared ? mapRef.current : null}
+        enabled={!captureMode && !compareEnabled && !countryAb}
+        isPrivateView={isPrivateViewForOverlays}
+        isDarkTheme={isDarkTheme}
+        isMobile={isMobile}
+        current={country}
+        featureInfoOpen={featureInfo !== null}
+        hideCard={isMobile && mobileSheetExpanded}
+        unclaimedClickRef={unclaimedClickRef}
+        globeCountryPeekRef={globeCountryPeekRef}
+        rightOffset={topRightOffset}
+        onSwitchCountry={handleGlobeSwitchCountry}
+        onOpenLayer={handleGlobeOpenLayer}
+      />
       {/* ── 視野提示（§5.42）：視野停在他國時提示切換國家主體（不自動切換）＋開著卻看不到的圖層（§5.42.1）；手機不做 ── */}
       {(viewportHint.target || layerHint.rows.length > 0 || historicalLabelTip || compareTip) && (
         <CountryViewportHint

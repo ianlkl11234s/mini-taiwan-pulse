@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { Map as MapboxMap, MapLayerMouseEvent } from "mapbox-gl";
+import type { Map as MapboxMap, MapLayerMouseEvent, MapMouseEvent } from "mapbox-gl";
 import type { Flight, RailTrain, BusVehicle, FeatureInfo, LayerVisibility, RealEstateTooltipInfo } from "../types";
 import { gisHitCandidates, gisHitProperties } from "../map/gisClickQuery";
 import { requireH3 } from "../map/h3Runtime";
@@ -27,6 +27,7 @@ import { beginGfwV4TrackPick } from "../data/gfwV4TrackPicking";
 import { bridgeResilienceOrigin } from "../data/bridgeResilienceStore";
 import { selectBridgeResilienceOrigin } from "../state/bridgeResilienceDestinationRetry";
 import { BRIDGE_RESILIENCE_LAYER_IDS } from "../data/bridgeResilienceTypes";
+import { fieldSampleLayerOn, globeClaimsFieldClick } from "../map/globeOverviewModel";
 
 interface TooltipInfo {
   flight: Flight;
@@ -121,6 +122,10 @@ export function useMapInteraction(
   /** 另一個點擊擁有者（例如分析結果面板）接手了這次點擊：作廢 raster／GFW 等仍在路上的非同步 probe，
    *  免得它們晚回來把面板蓋掉。以 ref 保存，呼叫端拿到的是穩定 identity。 */
   const invalidateFeatureRequestRef = useRef(() => { ++featureRequestRef.current; });
+  /** 沒有任何圖層接手的點擊（地球總覽 §5.47 用來點國家）：資料圖層、立體物件、raster／氣候讀值都沒命中才呼叫。 */
+  const unclaimedClickRef = useRef<((e: MapMouseEvent) => void) | null>(null);
+  /** 地球總覽顯示中才有值：這次點擊落在哪個「有資料的國家」（不消耗標籤按下記錄）；用來在全畫面讀值圖層之前先開國家卡（§5.47 點擊優先順序）。 */
+  const globeCountryPeekRef = useRef<((e: MapMouseEvent) => string | null) | null>(null);
 
   const bindEvents = (map: MapboxMap) => {
     if (clickBoundRef.current) return;
@@ -436,6 +441,27 @@ export function useMapInteraction(
           bridgeResilienceOrigin.clear();
           found = true;
         }
+        // 國道逐車模擬是自訂 WebGL 圖層（不能 queryRenderedFeatures）：沒命中向量 feature 時找畫面上最近的車（10 px 內）。
+        if (!found && vis?.freewayTdcsSim) {
+          const picked = pickFreewayTdcsCar(map, e.point.x, e.point.y);
+          if (picked) {
+            setFeatureInfo({ layerType: "freewayTdcsSim", properties: picked, coords: [e.lngLat.lng, e.lngLat.lat] });
+            sessionTracker.log("feature_click", { layerType: "freewayTdcsSim" });
+            found = true;
+          }
+        }
+        // 地球總覽（§5.47 點擊優先順序）：具體圖徵都沒命中、又開著「全畫面讀值」圖層（風場、海流…，FIELD_SAMPLE_LAYERS）時，
+        // 點在有資料的國家上先開國家卡（讀值圖層點哪裡都有值，會把點擊整碗端走）；海上或沒資料的國家照舊讀值。
+        if (!found) {
+          const fieldOn = fieldSampleLayerOn(vis);
+          const peek = globeCountryPeekRef.current;
+          const code = fieldOn && peek ? peek(e) : null;
+          if (globeClaimsFieldClick(fieldOn, peek !== null, code !== null)) {
+            setFeatureInfo(null);
+            unclaimedClickRef.current?.(e);
+            found = true;
+          }
+        }
         // 交通可及性播放層是自訂 WebGL 圖層（不能 queryRenderedFeatures）：沒命中向量 feature 時以 h3 查格讀到達時間。
         if (!found && vis?.transitReachPlayback) {
           let picked: Record<string, unknown> | null = null;
@@ -443,15 +469,6 @@ export function useMapInteraction(
           if (picked) {
             setFeatureInfo({ layerType: "transitReachPlayback", properties: picked, coords: [e.lngLat.lng, e.lngLat.lat] });
             sessionTracker.log("feature_click", { layerType: "transitReachPlayback" });
-            found = true;
-          }
-        }
-        // 國道逐車模擬是自訂 WebGL 圖層（不能 queryRenderedFeatures）：沒命中向量 feature 時找畫面上最近的車（10 px 內）。
-        if (!found && vis?.freewayTdcsSim) {
-          const picked = pickFreewayTdcsCar(map, e.point.x, e.point.y);
-          if (picked) {
-            setFeatureInfo({ layerType: "freewayTdcsSim", properties: picked, coords: [e.lngLat.lng, e.lngLat.lat] });
-            sessionTracker.log("feature_click", { layerType: "freewayTdcsSim" });
             found = true;
           }
         }
@@ -475,7 +492,7 @@ export function useMapInteraction(
           }
         }
         const sampleClimateFallback = (lng: number, lat: number) => {
-          if (!vis?.windField && !vis?.oceanCurrents) { setFeatureInfo(null); return; }
+          if (!vis?.windField && !vis?.oceanCurrents) { setFeatureInfo(null); unclaimedClickRef.current?.(e); return; }
           void sampleClimateFields(
             { wind: !!vis.windField, currents: !!vis.oceanCurrents },
             lng, lat,
@@ -490,6 +507,7 @@ export function useMapInteraction(
               sessionTracker.log("feature_click", { layerType: "climateField" });
             } else {
               setFeatureInfo(null);
+              unclaimedClickRef.current?.(e);
             }
           });
         };
@@ -655,5 +673,7 @@ export function useMapInteraction(
     selectedFlightId, setSelectedFlightId,
     bindEvents,
     invalidateFeatureRequest: invalidateFeatureRequestRef.current,
+    unclaimedClickRef,
+    globeCountryPeekRef,
   };
 }

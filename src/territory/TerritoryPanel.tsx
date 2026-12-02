@@ -19,7 +19,7 @@ import { useTerritoryText } from "./territoryText";
 import { useLocale } from "../state/localeStore";
 import {
   attrHint, attrShortName, availableAtRes, coverageText, displayUnit, territoryLang, groupItems, groupsWithData, INDUSTRY_SPEC_KEY, INDUSTRY_TOP_KEY, INDUSTRY_VIEWS, isScoreKey, isStateMain, isTownValue, levelOf, natureOf,
-  RANK_SCOPES, scopeAvailable, TERRITORY_MODES, TERRITORY_RESOLUTIONS, unavailableReason,
+  RANK_SCOPES, scopeAvailable, TERRITORY_MODES, TERRITORY_RESOLUTIONS, zoomHint,
   type IndustryView, type RankScope, type ScoreKey, type TerritoryAttribute, type TerritoryLevel,
 } from "./territoryAttributes";
 import { territoryStore, useTerritory, type GridSize } from "./territoryStore";
@@ -182,10 +182,12 @@ function ItemRow({ attr: a, label, on, level, rankScope, indent = false }: {
   const nature = natureOf(a);
   const here = availableAtRes(a, level);
   const cov = coverageText(a, T.allExcept);
-  const reason = here ? null : unavailableReason(a, level);
-  // 固定格子大小時，「請放大／縮小」不成立：改說這個大小沒有
-  const reasonText = !reason ? null : mode === "grid" && gridSize !== "auto" && reason !== "notAtLevel" ? T.gridSizeNotAtSize
-    : ({ zoomIn: T.zoomIn, zoomOut: T.zoomOut, notAtLevel: T.notAtLevel })[reason];
+  // 固定格子大小時，「請放大／縮小」不成立：改說這個大小沒有；有鄉鎮級的屬性再帶「或切到鄉鎮檢視」
+  const hint = here ? null : zoomHint(a, level, mode === "grid" && gridSize !== "auto");
+  const reasonText = !hint ? null : ({
+    zoomIn: T.zoomIn, zoomInOrTown: T.zoomInOrTown, zoomOut: T.zoomOut,
+    fixed: T.gridSizeNotAtSize, fixedOrTown: T.gridSizeNotAtSizeOrTown, notAtLevel: T.notAtLevel,
+  })[hint];
   const title = [attrHint(a, level, lang), cov ? T.coverageOnly(cov) : null, reasonText].filter(Boolean).join("\n") || undefined;
   const unit = nature === "raw" ? displayUnit(a, lang) : "";
   return (
