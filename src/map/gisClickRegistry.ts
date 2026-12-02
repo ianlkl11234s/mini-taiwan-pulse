@@ -44,7 +44,7 @@ import { GFW_HOURLY_GRID_CLICK_LAYERS } from "../hooks/useGfwHourlyGridLayer";
 import { GFW_HOURLY_TRACKS_CLICK_LAYERS } from "../hooks/useGfwHourlyTracksLayer";
 import { GFW_V4_TRACK_CLICK_LAYERS } from "../hooks/useGfwV4TracksLayer";
 import { GFW_FISHING_EFFORT_CLICK_LAYERS } from "../hooks/useGfwFishingEffortLayer";
-import { WORLD_SKI_FILL_CLICKS, WORLD_SKI_LINE_CLICKS } from "../layers/hosts/worldSkiHosts";
+import { WORLD_SKI_FILL_CLICKS, WORLD_SKI_LINE_CLICKS } from "../data/worldSkiSpecs";
 import { MARINE_OBSERVATION_CLICK_LAYERS } from "../hooks/useMarineObservationLayer";
 
 export type GisLayerEntry = { layers: string[]; type: FeatureInfo["layerType"] };

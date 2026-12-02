@@ -7,6 +7,7 @@
  * 難度分類是 OpenSkiMap 正規化後的 easy／intermediate／advanced／freeride／nordic，不分國家慣例（顏色慣例各國不同）。
  */
 import type { PhLayerSpec, PhPart } from "./intlLayerShared";
+import type { GisLayerEntry } from "../map/gisClickRegistry";
 import {
   AREA_STATUS_MAP, AMBER, BLUE, CYAN, DIFFICULTY_MAP, GREY, LENGTH, LIFT_TYPE_MAP, MAGENTA, ODBL, OSM_ID, OSM_ORG, OSM_URL,
   RUN_BLACK, RUN_BLUE, RUN_GREEN, RUN_ORANGE, SKI_AREA_FIELD, SKI_FETCHED_AT, TEAL, USES_MAP, VIOLET, cat, l3, propGetter, skiSourceInfo,
@@ -16,7 +17,7 @@ export const WORLD_SKI_KEYS = ["worldSkiAreas", "worldSkiRuns", "worldSkiLifts"]
 export type WorldSkiKey = (typeof WORLD_SKI_KEYS)[number];
 
 /** 筆數（analytics data/processed/recreation/world/ski_*\/_manifest.json 的 feature_count）。areas＝面＋沒有面的 OSM 點＋generated 點。 */
-export const WORLD_SKI_COUNTS = { areasPolygon: 0, areasPointOnly: 0, areasGenerated: 0, runs: 0, lifts: 0 };
+export const WORLD_SKI_COUNTS = { areasPolygon: 3338, areasPointOnly: 1456, areasGenerated: 5189, runs: 217862, lifts: 33414 };
 
 const GENERATED = "#8aa4c8";
 const fmt = (n: number) => n.toLocaleString();
@@ -163,3 +164,11 @@ function build(): PhLayerSpec<WorldSkiKey>[] {
 export const WORLD_SKI_SPECS = build();
 
 export const WORLD_SKI_SOURCE_INFO = skiSourceInfo(WORLD_SKI_SPECS);
+
+/** 點擊：點、線在前；雪場範圍面排在大範圍面層之前。 */
+export const WORLD_SKI_LINE_CLICKS: GisLayerEntry[] = [
+  { layers: ["world-ski-areas-circle", "world-ski-areas-pts-circle", "world-ski-areas-gen-circle"], type: "worldSkiAreas" },
+  { layers: ["world-ski-lifts-line", "world-ski-lifts-closed-line"], type: "worldSkiLifts" },
+  { layers: ["world-ski-runs-line", "world-ski-runs-unknown-line"], type: "worldSkiRuns" },
+];
+export const WORLD_SKI_FILL_CLICKS: GisLayerEntry[] = [{ layers: ["world-ski-areas-line", "world-ski-areas-fill"], type: "worldSkiAreas" }];
