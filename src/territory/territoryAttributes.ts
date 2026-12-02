@@ -8,15 +8,16 @@
  */
 import type { ExpressionSpecification } from "mapbox-gl";
 import { withLoading } from "../lib/loadingRegistry";
-import { STATISTICS_SEQUENTIAL_SCHEMES } from "../data/statisticsVisuals";
+import { STATISTICS_SEQUENTIAL_SCHEMES, statisticsVisualColors } from "../data/statisticsVisuals";
+import { resampleRamp } from "../map/palettes";
 import { categoricalColor, categoricalNeutral } from "../map/mapStyleScale";
 import { TERRITORY_LOADING_LABEL } from "./territoryText";
 
 // 一對資產一起換版（S3／R2 只寫不覆蓋）：資料重產時兩個檔名的日期一起改
-export const TERRITORY_ATTRIBUTES_URL = "./geo/h3_territory/attributes_20261130.json";
-export const TERRITORY_PMTILES_URL = "./geo/h3_territory/tw_h3_grid_20261130.pmtiles";
+export const TERRITORY_ATTRIBUTES_URL = "./geo/h3_territory/attributes_20261201.json";
+export const TERRITORY_PMTILES_URL = "./geo/h3_territory/tw_h3_grid_20261201.pmtiles";
 /** 鄉鎮／村里界面（圖層 town、village），和格子 PMTiles 同版一起換 */
-export const TERRITORY_ADMIN_PMTILES_URL = "./geo/h3_territory/tw_h3_admin_20261130.pmtiles";
+export const TERRITORY_ADMIN_PMTILES_URL = "./geo/h3_territory/tw_h3_admin_20261201.pmtiles";
 export const TERRITORY_SOURCE_LAYER = "cells";
 export const TERRITORY_RESOLUTIONS = [5, 6, 7, 8, 9] as const;
 export type TerritoryRes = (typeof TERRITORY_RESOLUTIONS)[number];
@@ -30,7 +31,7 @@ export const levelOf = (mode: TerritoryMode, res: TerritoryRes): TerritoryLevel 
 const ALL_LEVELS: readonly TerritoryLevel[] = [...TERRITORY_RESOLUTIONS, "town", "village"];
 
 /** flag＝0／1 旗標（是／否，地圖兩色類別）；density＝每平方公里件數（原始量，整數分界） */
-export type AttrKind = "count" | "length" | "ratio" | "median" | "mean" | "distance" | "village_value" | "category" | "score" | "weighted_sum" | "flag" | "density";
+export type AttrKind = "count" | "length" | "ratio" | "median" | "mean" | "distance" | "village_value" | "town_value" | "category" | "score" | "weighted_sum" | "flag" | "density";
 
 export interface AttrStats {
   non_null?: number;
@@ -81,6 +82,26 @@ export interface TerritoryAttribute {
   name_ja?: string;
   unit_en?: string;
   unit_ja?: string;
+  /** 說明文字（formula）的英日文 */
+  formula_en?: string;
+  formula_ja?: string;
+  /**
+   * "town"＝鄉鎮值（20261201 狀態大類）：格子與村里顯示所在鄉鎮的值。數值欄 kind＝town_value，
+   * 分數、等級、類別、旗標維持原 kind，所以判斷鄉鎮值一律看這欄，不看 kind。
+   */
+  value_level?: string;
+  /** 固定級距（n 個切點 → n+1 級；第一級 < breaks[0]、最後一級 ≥ breaks[n-1]）：有就不用分位數 */
+  breaks?: number[];
+  scale?: "sequential" | "diverging";
+  /** 雙向色階的中心（語意分界） */
+  center?: number;
+  higher_is?: "better" | "worse" | "neutral";
+  /** percent＝0–1 比例，顯示 ×100 加 %；number＝照原數字 */
+  format?: "percent" | "number";
+  /** 有 S–D 等級（true）；false／缺＝沒有等級，卡片不出等級格 */
+  graded?: boolean | null;
+  /** 有等級者的分數欄：[全台, 縣市內, 同類型] */
+  score_keys?: string[];
 }
 
 export interface TerritoryAttributesFile {
@@ -116,10 +137,47 @@ export function loadTerritoryAttributes(): Promise<TerritoryAttributesFile> {
 
 // ── 大類（group）──────────────────────────────────────────────────
 /** 契約 groups 的預設順序（attributes.json 有 groups 時以檔案為準）；面板只列「有屬性」的大類 */
-export const GROUP_ORDER = ["地形", "資源", "人口", "產業", "地價", "生活機能", "交通", "應變", "災害", "觀光文化"] as const;
+export const GROUP_ORDER = ["地形", "資源", "人口", "產業", "地價", "生活機能", "交通", "應變", "災害", "觀光文化", "狀態"] as const;
 /** 舊契約只有 tag：tag → 大類 */
 const TAG_TO_GROUP: Record<string, string> = { 土地: "資源", 房價: "地價" };
 export const groupOf = (a: Pick<TerritoryAttribute, "group" | "tag">): string => a.group ?? TAG_TO_GROUP[a.tag] ?? a.tag;
+
+// ── 狀態大類（20261201）：五個主屬性，各帶輔助數字 ─────────────────────
+/**
+ * 主屬性 → 輔助數字（面板收在主屬性底下、卡片寫在主值下方，同組成型的「代表項＋細項」）。
+ * 資料沒有主／輔的連結欄（月租金÷月所得也有 breaks），所以明確列表；scheme＝輔助數字分位數上色用的單色系。
+ */
+export const STATE_FAMILIES = [
+  { key: "st_pop_growth", id: "population", scheme: "population", aux: ["st_natural_inc_permille", "st_social_inc_permille", "st_aging_index"] },
+  { key: "st_pir_std", id: "housing", scheme: "housing", aux: ["st_rent_income_ratio", "st_income_median_kntd"] },
+  { key: "st_jobs_ratio", id: "jobs", scheme: "labor", aux: ["st_prod_per_worker", "st_persons_engaged"] },
+  { key: "st_shelter_indoor_per100", id: "shelter", scheme: "health", aux: ["st_shelter_outdoor_per100", "st_shelter_unlabeled_share", "st_shelter_n"] },
+  { key: "st_power_ratio", id: "power", scheme: "utilities", aux: ["st_power_net", "st_power_gen", "st_power_cons", "st_power_loc_uncertain"] },
+] as const;
+export type StateFamilyId = (typeof STATE_FAMILIES)[number]["id"];
+function STATE_FAMILIES_KEYS(): string[] { return STATE_FAMILIES.flatMap((f) => [f.key, ...f.aux]); }
+/** 這個 key 屬於哪個狀態家族（主屬性或輔助數字）；不是狀態大類回 null */
+export const stateFamilyOf = (key: string) => STATE_FAMILIES.find((f) => f.key === key || (f.aux as readonly string[]).includes(key)) ?? null;
+export const isStateMain = (key: string) => STATE_FAMILIES.some((f) => f.key === key);
+/** 電力家族在新竹市、嘉義市各區是全市合計÷全市用電（st_power_ratio_src＝city） */
+const POWER_CITY_KEYS: ReadonlySet<string> = new Set(["st_power_ratio", "st_power_net", "st_power_gen", "st_power_cons"]);
+
+/** 鄉鎮值：看 value_level，不看 kind（分數、等級、類別、旗標維持原 kind） */
+export const isTownValue = (a: Pick<TerritoryAttribute, "value_level">): boolean => a.value_level === "town";
+/**
+ * 值旁的小標：town＝鄉鎮值（格子、村里卡；鄉鎮卡是本身的值不標）；city＝全市的值（電力在新竹市、嘉義市各區，三種卡都標）；null＝不標。
+ */
+export function townValueTag(a: Pick<TerritoryAttribute, "key" | "value_level">, mode: TerritoryMode, props: Record<string, unknown>): "town" | "city" | null {
+  if (!isTownValue(a)) return null;
+  if (POWER_CITY_KEYS.has(a.key) && props.st_power_ratio_src === "city") return "city";
+  return mode === "town" ? null : "town";
+}
+/** 主屬性在該排名方式下的分數欄（score_keys：[全台, 縣市內, 同類型]）；沒有等級（graded 不是 true）回 null */
+export function stateScoreField(a: Pick<TerritoryAttribute, "graded" | "score_keys">, scope: RankScope): string | null {
+  if (a.graded !== true || !a.score_keys?.length) return null;
+  const i = RANK_SCOPES.indexOf(scope);
+  return a.score_keys[i] ?? null;
+}
 
 // ── 屬性性質：強度型／組成型／原始量 ─────────────────────────────────
 /**
@@ -192,12 +250,19 @@ export const ATTR_NATURE: Readonly<Record<string, AttrNature>> = {
   factory_count: "raw",
   factory_access: "raw",
   landslide_growing: "flag",
+  // 20261201 狀態大類：主屬性與輔助數字都是原始量（主屬性用固定級距上色，有等級者另讀 score_keys），位置未確認是旗標
+  ...Object.fromEntries(
+    STATE_FAMILIES_KEYS().map((k) => [k, (k === "st_power_loc_uncertain" ? "flag" : "raw") as AttrNature]),
+  ),
 };
 
-/** 不是屬性、是其他欄位的說明（例：房價中位數取自哪個解析度），面板與卡片不列 */
-export const META_KEYS: ReadonlySet<string> = new Set(["sale_median_src_res", "unit_type_src"]);
-/** 面板／卡片列不列：排名變體（_cty、_typ）、等級欄（_grade）與說明欄由主屬性代表 */
-export const isListed = (a: { key: string }): boolean => !META_KEYS.has(a.key) && !/(_cty|_typ|_grade)$/.test(a.key);
+/** 不是屬性、是其他欄位的說明（例：房價中位數取自哪個解析度、狀態大類的來源層級），面板與卡片不列；卡片另寫成小字 */
+export const META_KEYS: ReadonlySet<string> = new Set(["sale_median_src_res", "unit_type_src", "st_pir_price_src", "st_rent_src", "st_power_ratio_src"]);
+/**
+ * 面板／卡片列不列：排名變體（_cty、_typ）、等級欄（_grade）與說明欄由主屬性代表；
+ * 狀態大類的排名分數（st_*_score）由主屬性的等級列代表（分數 key 不是 score_ 開頭）。
+ */
+export const isListed = (a: { key: string }): boolean => !META_KEYS.has(a.key) && !/(_cty|_typ|_grade|_score)$/.test(a.key);
 
 export function natureOf(a: Pick<TerritoryAttribute, "key" | "kind">): AttrNature {
   if (a.key === RESOURCE_COMPOSITION_KEY) return "composition";
@@ -216,6 +281,8 @@ export const COMPOSITIONS: readonly { key: string; group: string; parts: readonl
   { key: "unit_type", group: "人口", parts: [] },
 ];
 export const compositionOfPart = (key: string) => COMPOSITIONS.find((c) => c.parts.includes(key)) ?? null;
+/** 面板上掛在哪個代表項底下：組成細項 → 組成代表項；狀態輔助數字 → 狀態主屬性 */
+const parentOf = (key: string): string | null => compositionOfPart(key)?.key ?? STATE_FAMILIES.find((f) => (f.aux as readonly string[]).includes(key))?.key ?? null;
 /** 產業組成的「沒有」：該格公司數 0（biz_top_div 缺席但 company_count 有值） */
 const INDUSTRY_COUNT_KEY = "company_count";
 
@@ -381,10 +448,11 @@ const GROUP_SCHEME: Record<string, SchemeId> = {
   地形: "forestry",
   災害: "security", // 紅：比例越高潛勢越大
   觀光文化: "environment",
+  狀態: "labor",
 };
 
 function schemeOf(attr: { key: string; tag: string; group?: string }) {
-  return STATISTICS_SEQUENTIAL_SCHEMES[SCORE_SCHEME[baseScoreKey(attr.key)] ?? GROUP_SCHEME[groupOf(attr)] ?? "fallback"];
+  return STATISTICS_SEQUENTIAL_SCHEMES[SCORE_SCHEME[baseScoreKey(attr.key)] ?? stateFamilyOf(attr.key)?.scheme ?? GROUP_SCHEME[groupOf(attr)] ?? "fallback"];
 }
 
 export function rampFor(attr: TerritoryAttribute, isDark: boolean): readonly string[] {
@@ -433,6 +501,8 @@ export type ColorScale =
     type: "steps"; colors: string[]; breaksByRes: Partial<Record<TerritoryLevel, number[]>>;
     /** 該級別（格子 res 或 town／village）是「0 一階＋非零值對數分級」（零值極多、分位數全是 0 時） */
     zeroSplitRes: TerritoryLevel[];
+    /** 固定級距（attributes.json breaks，各級同一組）：colors 長度剛好 breaks+1；diverging 有 center */
+    fixed?: { diverging: boolean; center?: number };
   }
   /** 強度型：依 grades.thresholds 切 S–D 五級（colors 由 D 到 S） */
   | { type: "grades"; colors: string[]; breaks: number[] }
@@ -576,6 +646,7 @@ export function buildColorScale(attr: TerritoryAttribute, isDark: boolean, level
       otherColor: categoricalNeutral(isDark),
     };
   }
+  if (attr.breaks && attr.breaks.length > 0 && attr.kind !== "score") return fixedBreaksScale(attr, attr.breaks, isDark);
   const colors = [...rampFor(attr, isDark)];
   if (natureOf(attr) === "strength") return { type: "grades", colors, breaks: gradeBreaks(gradeThresholds(attr)) };
   const breaksByRes: Partial<Record<TerritoryLevel, number[]>> = {};
@@ -592,6 +663,40 @@ export function buildColorScale(attr: TerritoryAttribute, isDark: boolean, level
     }
   }
   return { type: "steps", colors, breaksByRes, zeroSplitRes };
+}
+
+/**
+ * 固定級距（狀態大類主屬性、月租金÷月所得）：不用分位數，各級同一組切點；色數剛好 breaks+1（step 表達式、固定格子逐格上色、圖例三處共用）。
+ *   sequential：該屬性的單色系重新取樣成 n+1 階。
+ *   diverging：PuOr（棕橘＝低於中心、紫＝高於中心，同統計圖層雙向規則），依 center 拆兩半各自取樣，
+ *     中心兩側級數不對稱（在地工作量 3｜2、發電÷用電 4｜3）也不偏；跨過中心的那一級（人口增減 −3%～+3%）取兩側最淺色的中間。
+ */
+function fixedBreaksScale(attr: TerritoryAttribute, rawBreaks: readonly number[], isDark: boolean): ColorScale {
+  const breaks = strictlyAscending([...rawBreaks]);
+  const n = breaks.length + 1;
+  const diverging = attr.scale === "diverging" && typeof attr.center === "number";
+  let colors: string[];
+  if (diverging) {
+    const center = attr.center!;
+    // 取 6 色 PuOr（對稱切點 → 原樣回傳）：[棕深, 棕, 棕淺, 紫淺, 紫, 紫深]
+    const puor = statisticsVisualColors("", "", [-2, -1, 0, 1, 2], "diverging", { isDark });
+    const low = puor.slice(0, 3);
+    const high = puor.slice(3);
+    // 第 i 級的範圍：[breaks[i-1], breaks[i])
+    const lowCount = breaks.filter((b) => b <= center).length; // 上界 ≤ center 的級數
+    const highCount = breaks.filter((b) => b >= center).length; // 下界 ≥ center 的級數
+    const straddle = n - lowCount - highCount; // 0 或 1：跨過中心的一級
+    const lowColors = lowCount > 0 ? resampleRamp(low, Math.max(2, lowCount)).slice(0, lowCount) : [];
+    const highColors = highCount > 0 ? resampleRamp(high, Math.max(2, highCount)).slice(-highCount) : [];
+    if (lowCount === 1) lowColors[0] = low[1]!;
+    if (highCount === 1) highColors[0] = high[1]!;
+    colors = [...lowColors, ...(straddle > 0 ? [mixHex(low[2]!, high[0]!, 0.5)] : []), ...highColors];
+  } else {
+    colors = resampleRamp(rampFor(attr, isDark), n);
+  }
+  const breaksByRes: Partial<Record<TerritoryLevel, number[]>> = {};
+  for (const level of ALL_LEVELS) if (availableAtRes(attr, level)) breaksByRes[level] = breaks;
+  return { type: "steps", colors, breaksByRes, zeroSplitRes: [], fixed: { diverging, center: diverging ? attr.center : undefined } };
 }
 
 /** 斷點 n 個 → 用色 n+1 階；從 5 階中平均取，保留最淺與最深 */
@@ -726,7 +831,7 @@ export function attrName(attr: TerritoryAttribute, lang: TerritoryLang = "zh-TW"
 }
 /** 列在清單裡的短名：村里值拿掉「（村里值）」尾巴（旁邊另有小標）；產業 19 大類拿掉「家數」 */
 export function attrShortName(attr: TerritoryAttribute, lang: TerritoryLang = "zh-TW"): string {
-  const name = attrName(attr, lang).replace(/\s*[（(](?:村里值|village value|里単位の値)[）)]$/, "");
+  const name = attrName(attr, lang).replace(/\s*[（(](?:村里值|village value|里単位の値|鄉鎮值|township value|郷鎮単位の値)[）)]$/i, "");
   return /^biz_div_/.test(attr.key) ? name.replace(/(?:家數|\s+firms|の会社数)$/, "") : name;
 }
 
@@ -737,6 +842,8 @@ export const isMeters = (attr: TerritoryAttribute): boolean => (attr.unit ?? "")
 export function displayUnit(attr: TerritoryAttribute, lang: TerritoryLang = "zh-TW"): string {
   const raw = lang === "en" ? attr.unit_en ?? attr.unit : lang === "ja" ? attr.unit_ja ?? attr.unit : attr.unit;
   const u = (raw ?? "").replace(/\s*[（(].*$/, "").trim();
+  // format percent（0–1 比例）顯示成百分比，單位欄的「比例／share／比率」不當單位
+  if (attr.format === "percent") return "";
   if (!u || u === "0–1" || u === "0–100" || u === "%" || u === "比例") return "";
   if (lang !== "zh-TW") return u;
   return u === "m" ? "公尺" : u === "km" ? "公里" : u;
@@ -752,7 +859,7 @@ export const linearFraction = (attr: TerritoryAttribute): boolean => isFraction(
 export function isFraction(attr: TerritoryAttribute): boolean {
   // 倍數（例：特產區位商數，unit「倍（對全台）」）也是 ratio，但不是 0–1 的占比：照原數字＋倍，依分位數切
   if (attr.kind === "ratio" && /^倍/.test(attr.unit ?? "")) return false;
-  return attr.kind === "ratio" || attr.unit === "0–1";
+  return attr.kind === "ratio" || attr.unit === "0–1" || attr.format === "percent";
 }
 
 /**
@@ -782,6 +889,34 @@ export function unavailableReason(attr: TerritoryAttribute, level: number | stri
   return res < Math.min(...gridLevels) ? "zoomIn" : "zoomOut";
 }
 
+/**
+ * 格子級沒有資料時面板列與圖例的提示種類：放大才有（zoomIn）、或固定格子大小沒有（fixed）時，
+ * 屬性若有鄉鎮級（levels 含 "town"，例：狀態大類、村里值）就帶出路「或切到鄉鎮檢視」（…OrTown）。
+ */
+export type ZoomHint = "zoomIn" | "zoomInOrTown" | "zoomOut" | "fixed" | "fixedOrTown" | "notAtLevel";
+export function zoomHint(attr: TerritoryAttribute, level: number | string, fixedSize: boolean): ZoomHint {
+  const reason = unavailableReason(attr, level);
+  if (reason === "notAtLevel") return "notAtLevel";
+  const town = attr.levels?.includes("town") ?? false;
+  if (fixedSize) return town ? "fixedOrTown" : "fixed";
+  if (reason === "zoomIn") return town ? "zoomInOrTown" : "zoomIn";
+  return "zoomOut";
+}
+
+/**
+ * 介面語系的說明（面板 title、卡片提示）：英日文有 formula_en／formula_ja 就只用它（level_notes 只有中文）；
+ * 中文照舊 levelNote＋levelFormula。
+ */
+export function attrHint(attr: TerritoryAttribute, level: number | string, lang: TerritoryLang): string | undefined {
+  const translated = lang === "en" ? attr.formula_en : lang === "ja" ? attr.formula_ja : undefined;
+  if (translated) return translated;
+  return [levelNote(attr, level), levelFormula(attr, level)].filter(Boolean).join("\n") || undefined;
+}
+/** 卡片說明文字（狀態大類）：formula 依語系 */
+export function attrFormula(attr: TerritoryAttribute, lang: TerritoryLang): string | undefined {
+  return (lang === "en" ? attr.formula_en : lang === "ja" ? attr.formula_ja : undefined) ?? attr.formula;
+}
+
 /** 屬性在該級別的白話說明與算式（level_notes／level_formula 優先，沒有退回通用的 note／formula） */
 export function levelNote(attr: TerritoryAttribute, level: number | string): string | undefined {
   return attr.level_notes?.[String(level)] ?? attr.note;
@@ -800,6 +935,10 @@ export function formatAttrValue(
   const v = Number(raw);
   if (!Number.isFinite(v)) return String(raw);
   if (attr.kind === "flag") return v === 1 ? opts.yes ?? "1" : v === 0 ? opts.no ?? "0" : String(raw);
+  if (isTownValue(attr)) {
+    const state = formatStateValue(attr, v, formatNumber, opts.lang ?? "zh-TW");
+    if (state !== null) return state;
+  }
   if (isFraction(attr)) return `${formatNumber(v * 100, { maximumFractionDigits: v !== 0 && Math.abs(v) < 0.01 ? 2 : 1 })}%`;
   const lang = opts.lang ?? "zh-TW";
   const unit = displayUnit(attr, lang);
@@ -808,6 +947,49 @@ export function formatAttrValue(
   const digits = attr.kind === "score" || (attr.kind === "count" && Number.isInteger(v)) ? 0 : abs >= 100 ? 0 : abs >= 10 ? 1 : 2;
   const num = formatNumber(v, { maximumFractionDigits: digits });
   return unit ? `${num} ${unit}` : num;
+}
+
+/** 帶正負號的狀態值（增減率、淨輸出）：雙向百分比、‰、淨輸出 */
+const SIGNED_STATE_KEYS: ReadonlySet<string> = new Set(["st_power_net"]);
+const signed = (v: number, text: string) => (v > 0 ? `+${text}` : text);
+/** 電量單位（原始值是萬度）：中文億度／萬度、日文億kWh／万kWh、英文 GWh／MWh（1 萬度＝10 MWh＝0.01 GWh） */
+function formatEnergy(v: number, fmt: (n: number, o?: Intl.NumberFormatOptions) => string, lang: TerritoryLang): string {
+  const abs = Math.abs(v);
+  if (lang === "en") {
+    const gwh = v / 100;
+    if (Math.abs(gwh) >= 1) return `${fmt(gwh, { maximumFractionDigits: Math.abs(gwh) >= 100 ? 0 : 1 })} GWh`;
+    return `${fmt(v * 10, { maximumFractionDigits: 0 })} MWh`;
+  }
+  const [yi, wan] = lang === "ja" ? ["億kWh", "万kWh"] : ["億度", "萬度"];
+  if (abs >= 10000) return `${fmt(v / 10000, { maximumFractionDigits: abs >= 1_000_000 ? 0 : 1 })} ${yi}`;
+  return `${fmt(v, { maximumFractionDigits: 0 })} ${wan}`;
+}
+/**
+ * 狀態大類（鄉鎮值）的數字格式；回 null＝照一般規則。判斷用資料的中文 unit 與 format（不受語系影響）：
+ *   比例（format percent）→ 百分比（雙向者帶正負號）；年 → 1 位小數；每百人 → 1 位小數；
+ *   倍 → <1 顯示百分比、≥1 顯示「N 倍」；萬度 → 億度／萬度；‰ → 1 位小數帶正負號。
+ */
+export function formatStateValue(attr: TerritoryAttribute, v: number, fmt: (n: number, o?: Intl.NumberFormatOptions) => string, lang: TerritoryLang): string | null {
+  const unit = (attr.unit ?? "").trim();
+  const u = displayUnit(attr, lang);
+  const withUnit = (num: string) => (u ? `${num} ${u}` : num);
+  if (attr.format === "percent") {
+    const pct = Math.abs(v * 100);
+    const text = `${fmt(v * 100, { maximumFractionDigits: pct !== 0 && pct < 1 ? 2 : 1 })}%`;
+    return attr.scale === "diverging" ? signed(v, text) : text;
+  }
+  if (unit === "倍") {
+    if (v < 1) { const pct = v * 100; return `${fmt(pct, { maximumFractionDigits: pct === 0 ? 0 : pct < 1 ? 2 : pct < 10 ? 1 : 0 })}%`; }
+    const num = fmt(v, { maximumFractionDigits: v >= 10 ? 0 : 1 });
+    return lang === "en" ? `${num}×` : `${num} ${u || "倍"}`;
+  }
+  if (unit === "萬度") { const text = formatEnergy(v, fmt, lang); return SIGNED_STATE_KEYS.has(attr.key) ? signed(v, text) : text; }
+  // 金額：英文的「10,000 TWD／thousand TWD」不能直接接在數字後，換算成 NT$…M／k
+  if (unit === "萬元" && lang === "en") return `NT$${fmt(v / 100, { maximumFractionDigits: Math.abs(v) >= 1000 ? 0 : 1 })}M`;
+  if (unit === "千元" && lang === "en") return `NT$${fmt(v, { maximumFractionDigits: 0 })}k`;
+  if (unit === "年" || unit === "人／百人") return withUnit(fmt(v, { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
+  if (unit === "‰") return signed(v, `${fmt(v, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}${lang === "zh-TW" ? "‰" : ` ${u}`}`);
+  return null;
 }
 
 export function categoryLabel(attr: TerritoryAttribute, raw: unknown): string {
@@ -848,9 +1030,9 @@ export function groupItems(list: readonly TerritoryAttribute[], group: string): 
   const parts = new Map<string, TerritoryAttribute[]>();
   const main: TerritoryAttribute[] = [];
   for (const a of inGroup) {
-    const comp = compositionOfPart(a.key);
-    if (comp && inGroup.some((x) => x.key === comp.key)) {
-      parts.set(comp.key, [...(parts.get(comp.key) ?? []), a]);
+    const parent = parentOf(a.key);
+    if (parent && inGroup.some((x) => x.key === parent)) {
+      parts.set(parent, [...(parts.get(parent) ?? []), a]);
     } else main.push(a);
   }
   main.sort((x, y) => NATURE_RANK[natureOf(x)] - NATURE_RANK[natureOf(y)]);

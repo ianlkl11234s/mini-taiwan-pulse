@@ -451,6 +451,7 @@ export type ExpandableLayerKey =
   | "theftTaoyuan" | "trafficAccidentYearly" | "accidentTaipei"
   | "a1AccidentRealtime"
   | "trafficAccidents2025"
+  | "trafficAccidents2026"
   | "investigationBureau" | "antiCorruptionOffice" | "immigrationOffice" | "coastGuardStation"
   | "civilDefenseShelter"
   | "tsunamiSirens"
@@ -1037,7 +1038,7 @@ export interface FeatureInfo {
     | "a1AccidentRealtime"
     | "investigationBureau" | "antiCorruptionOffice" | "immigrationOffice" | "coastGuardStation"
     | "civilDefenseShelter"
-    | "tsunamiSirens" | "nuclearEpzEvacuation" | "trafficAccidents2025" | "disasterResourceSites" | "firingNoticeAreas"
+    | "tsunamiSirens" | "nuclearEpzEvacuation" | "trafficAccidents2025" | "trafficAccidents2026" | "disasterResourceSites" | "firingNoticeAreas"
     // 環境污染（PMTiles：設施 × 介質 × 嚴重度 / 裁處事件時間軸 / 污染場址）
     | "pollutionFacility" | "pollutionPenalty" | "pollutionSite"
     // 噪音／聲響（觀測、公民科學、法定區、裁處、設備清單六種獨立語意）
@@ -2005,7 +2006,8 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   trafficAccidentYearly: boolean;     // 1,600 A1 死亡事故年度累積（114 年靜態）
   accidentTaipei: boolean;            // 22,918 北市事故點（A1+A2 多年累積）
   a1AccidentRealtime: boolean;        // realtime.traffic_accidents_a1 每 12h（rpc_a1_by_bbox）
-  trafficAccidents2025: boolean;     // G36 2025 A1／A2 事故 321,534 點（PMTiles）
+  trafficAccidents2025: boolean;     // G36 2025 A1／A2 事故 403,046 點（PMTiles，177136 全年檔）
+  trafficAccidents2026: boolean;     // 2026（115 年）A1／A2 事故 320,091 點（PMTiles，A1 到 11/23、A2 到 11/02）
   investigationBureau: boolean;       // 29 調查局所屬
   antiCorruptionOffice: boolean;      // 66 廉政署（central/local）
   immigrationOffice: boolean;         // 25 移民署服務站

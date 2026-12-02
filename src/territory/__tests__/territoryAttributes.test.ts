@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   availableAtRes, borrowedFromRes, buildColorScale, coverageText, fillColorExpr, fillOpacityExpr, gridBase, isNeighbourFilled, levelNote, quantileBreaks,
-  resolveActiveAttr, scoreFieldFor, unavailableReason, villageTooFar, zeroSplitBreaks, zoomToRes, ZERO_SPLIT_EPS, type TerritoryAttribute,
+  resolveActiveAttr, scoreFieldFor, unavailableReason, villageTooFar, zeroSplitBreaks, zoomHint, zoomToRes, ZERO_SPLIT_EPS, type TerritoryAttribute,
 } from "../territoryAttributes";
 
 const attr = (over: Partial<TerritoryAttribute>): TerritoryAttribute => ({ key: "k", label: "屬性", tag: "交通", kind: "count", ...over });
@@ -153,6 +153,17 @@ describe("屬性可用級別（levels 優先、退回 min_res）", () => {
     expect(unavailableReason(attr({ levels: ["6", "5"] }), 9)).toBe("zoomOut");
     expect(unavailableReason(a, "town")).toBe("notAtLevel");
     expect(unavailableReason(attr({ levels: ["town", "village"] }), 8)).toBe("notAtLevel");
+  });
+  it("沒資料提示：有鄉鎮級（狀態、村里值）時帶「或切到鄉鎮檢視」，固定大小同理；沒有鄉鎮級維持原句", () => {
+    const state = attr({ kind: "town_value", levels: ["9", "8", "7", "town", "village"], min_res: 7 });
+    expect(zoomHint(state, 6, false)).toBe("zoomInOrTown");
+    expect(zoomHint(state, 5, false)).toBe("zoomInOrTown");
+    expect(zoomHint(state, 6, true)).toBe("fixedOrTown");
+    const gridOnly = attr({ levels: ["9", "8", "7"] });
+    expect(zoomHint(gridOnly, 6, false)).toBe("zoomIn");
+    expect(zoomHint(gridOnly, 6, true)).toBe("fixed");
+    expect(zoomHint(attr({ levels: ["6", "5"] }), 9, false)).toBe("zoomOut");
+    expect(zoomHint(attr({ levels: ["town", "village"] }), 8, false)).toBe("notAtLevel");
   });
   it("level_notes 對應級別優先，否則退回 note", () => {
     const a = attr({ note: "通用", level_notes: { town: "鄉鎮版" } });

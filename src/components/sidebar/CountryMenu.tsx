@@ -1,14 +1,15 @@
-import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
-import { ChevronDown, Pin, PinOff, Search } from "lucide-react";
+import { createPortal } from "react-dom";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
+import { ChevronDown, Globe2, Pin, PinOff, Search } from "lucide-react";
 import { ELEVATION, FONT_CJK, FONT_DATA, FONT_SIZE, LIGHT, RADIUS, SURFACE, Z_INDEX } from "../../styles/designTokens";
 import { chipOutline } from "../intel/intelTokens";
 import { countryDef, type CountryCode } from "../../constants/countries";
 import { MAX_PINNED, pinnedCountries, useVisibleCountries, usePinnedCountries, useViewerIsOwner, type CountryFlyMode } from "../../state/countryStore";
 import { useLocale } from "../../state/localeStore";
 import { useRailTheme } from "./railTheme";
-import { GATED_LAYERS } from "./layerCatalog";
-import { countryLayerKeys } from "./layerPanels";
-import { REGION_LABEL_KEYS, countVisibleLayers, filterCountries, groupByRegion } from "./countryMenuModel";
+import { COUNTRY_POPOVER_FIXED_ROWS, REGION_LABEL_KEYS, filterCountries, groupByRegion, placeCountryPopover, type PopoverPlacement } from "./countryMenuModel";
+import { countryLayerCounts } from "./countryLayerCounts";
+import { requestGlobeOverview } from "../../map/globeOverviewModel";
 
 /** 兩字國碼 chip（spec §5.41：沿用 §5.21 `chipOutline`，不另立公式）。 */
 export function CountryChip({ code, color }: { code: CountryCode; color: string }) {
@@ -55,13 +56,14 @@ export function CountryMenu({ country, onSelect, trailing }: { country: CountryC
   const isOwner = useViewerIsOwner();
   const [query, setQuery] = useState("");
   const [activeCode, setActiveCode] = useState<CountryCode | null>(null);
-  const [maxHeight, setMaxHeight] = useState(520);
+  const [place, setPlace] = useState<PopoverPlacement | null>(null);
+  const popoverRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const idBase = useId();
   const itemId = (code: CountryCode) => `${idBase}-${code}`;
-  // 圖層數：圖層入口主題樹的 key（不含統計／世界／模擬），非站主不計站主限定；只讀靜態主題樹，不載入國家包
+  // 圖層數：圖層入口主題樹的 key（不含統計／世界／模擬），非站主不計站主限定；只讀靜態主題樹，不載入國家包（與地球總覽 §5.47 共用 countryLayerCounts）
   const layerCounts = useMemo(
-    () => Object.fromEntries(countries.map(({ code }) => [code, countVisibleLayers(countryLayerKeys(code), GATED_LAYERS, isOwner)])) as Record<CountryCode, number>,
+    () => countryLayerCounts(countries.map(({ code }) => code), isOwner) as Record<CountryCode, number>,
     [countries, isOwner],
   );
   const searching = query.trim() !== "";
@@ -74,20 +76,40 @@ export function CountryMenu({ country, onSelect, trailing }: { country: CountryC
   );
   const effectiveActive = activeCode && visibleOrder.includes(activeCode) ? activeCode : searching ? (visibleOrder[0] ?? null) : null;
 
+  // 彈出層用 portal＋fixed 掛在 body：面板（overflow: hidden）很短時才不會把它下半部裁掉（spec §5.41）。位置依選單列的視窗座標算，視窗縮放或祖先捲動時重算。
+  useLayoutEffect(() => {
+    if (!open) {
+      setPlace(null);
+      return;
+    }
+    const update = (e?: Event) => {
+      if (e && popoverRef.current?.contains(e.target as Node)) return; // 清單自己的捲動不用重算
+      const rect = containerRef.current?.getBoundingClientRect();
+      if (!rect) return;
+      const next = placeCountryPopover(rect, window.innerHeight, { fixedRows: COUNTRY_POPOVER_FIXED_ROWS });
+      setPlace((prev) => (prev && prev.left === next.left && prev.width === next.width && prev.top === next.top && prev.bottom === next.bottom && prev.maxHeight === next.maxHeight ? prev : next));
+    };
+    update();
+    window.addEventListener("resize", update);
+    window.addEventListener("scroll", update, true);
+    return () => {
+      window.removeEventListener("resize", update);
+      window.removeEventListener("scroll", update, true);
+    };
+  }, [open]);
+
   useEffect(() => {
     if (!open) return;
     const onPointerDown = (e: MouseEvent) => {
-      if (!containerRef.current?.contains(e.target as Node)) setOpen(false);
+      const target = e.target as Node;
+      if (!containerRef.current?.contains(target) && !popoverRef.current?.contains(target)) setOpen(false);
     };
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
-    // 開啟：搜尋框取得焦點、清掉上次的搜尋；高度不超出視窗底部
+    // 開啟：清掉上次的搜尋（搜尋框的 focus 在位置算好、彈出層掛上之後，見下一個 effect）
     setQuery("");
     setActiveCode(null);
-    const rect = containerRef.current?.getBoundingClientRect();
-    if (rect) setMaxHeight(Math.max(160, Math.min(520, window.innerHeight - rect.bottom - 18)));
-    inputRef.current?.focus({ preventScroll: true });
     document.addEventListener("mousedown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
     return () => {
@@ -95,6 +117,11 @@ export function CountryMenu({ country, onSelect, trailing }: { country: CountryC
       document.removeEventListener("keydown", onKeyDown);
     };
   }, [open]);
+
+  const placed = place !== null;
+  useEffect(() => {
+    if (placed) inputRef.current?.focus({ preventScroll: true });
+  }, [placed]);
 
   useEffect(() => {
     if (open && effectiveActive) document.getElementById(itemId(effectiveActive))?.scrollIntoView({ block: "nearest" });
@@ -264,18 +291,21 @@ export function CountryMenu({ country, onSelect, trailing }: { country: CountryC
       </button>
       {trailing}
       </div>
-      {open && (
+      {open && place && createPortal(
         <div
+          ref={popoverRef}
           onKeyDown={onMenuKeyDown}
           style={{
-            position: "absolute",
-            top: "calc(100% + 6px)",
-            left: 12,
-            right: 12,
-            zIndex: Z_INDEX.popover,
+            position: "fixed",
+            top: place.top,
+            bottom: place.bottom,
+            left: place.left,
+            width: place.width,
+            // 手機底部面板（MobileBottomSheet，z 40）會蓋住 popover 層，往上長時彈出層下緣在面板範圍內；用 modal 層並靠 portal 掛在 body 的 DOM 順序排在面板之上
+            zIndex: Z_INDEX.modal,
             display: "flex",
             flexDirection: "column",
-            maxHeight,
+            maxHeight: place.maxHeight,
             // 不透明底：面板本身半透明，彈出層再疊半透明會讓下方「全部關閉」、搜尋框的字透出來
             background: COLOR_SCHEME === "dark" ? SURFACE.app : LIGHT.surfaceSolid,
             border: `1px solid ${PANEL_BORDER}`,
@@ -302,6 +332,34 @@ export function CountryMenu({ country, onSelect, trailing }: { country: CountryC
               style={{ flex: 1, minWidth: 0, background: "transparent", border: "none", outline: "none", color: TEXT_STRONG, fontSize: FONT_SIZE.md, fontFamily: FONT_CJK }}
             />
           </div>
+          {/* 搜尋框正下方固定一列（不跟著捲、搜尋中也在）：拉遠到地球總覽（spec §5.41／§5.47），不換國家。
+              放頂部而非底部：短面板時底部那列常被擠到看不到（2026-12-01 站主回饋）。高度算進 placeCountryPopover 的 fixedRows */}
+          <button
+            type="button"
+            onClick={() => { setOpen(false); requestGlobeOverview(); }}
+            onMouseEnter={(e) => { e.currentTarget.style.background = ROW_HOVER; }}
+            onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; }}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 8,
+              flexShrink: 0,
+              marginBottom: 4,
+              padding: "7px 8px",
+              border: "none",
+              borderBottom: `1px solid ${PANEL_BORDER}`,
+              borderRadius: 0,
+              background: "transparent",
+              color: TEXT_STRONG,
+              fontSize: FONT_SIZE.md,
+              fontFamily: FONT_CJK,
+              cursor: "pointer",
+              textAlign: "left",
+            }}
+          >
+            <Globe2 size={14} color={DIM} aria-hidden />
+            <span>{t("globe.seeAll")}</span>
+          </button>
           <div id={`${idBase}-menu`} role="menu" aria-label={t("country.menuAria", { country: countryName })} style={{ flex: 1, minHeight: 0, overflowY: "auto" }}>
             {searching ? (
               results.length === 0 ? (
@@ -321,7 +379,8 @@ export function CountryMenu({ country, onSelect, trailing }: { country: CountryC
               ))
             )}
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </div>
   );
