@@ -588,6 +588,9 @@
   "layer.civilDefenseShelter": "防空避難施設",
   "layer.worldTrashDebris": "ごみ・漂流物の観測",
   "layer.coralReefDistribution": "サンゴ礁の過去の分布",
+  "layer.worldSkiAreas": "世界のスキー場",
+  "layer.worldSkiRuns": "世界のスキーコース",
+  "layer.worldSkiLifts": "世界のリフト・索道",
   "layer.allenCoralAtlas": "サンゴ礁の生息地分類",
   "layer.globalEvents": "世界の重大事件",
   "layer.aisstreamVessels": "AISStream 船舶",
@@ -1494,5 +1497,7 @@
   "layer.laborInsuranceOffices": "労働保険局事務所",
   "layer.employmentServiceSites": "就業サービス拠点",
   "layer.taxOffices": "税務機関",
-  "layer.trafficAccidentsTaichungA3": "台中 A3 物損事故"
+  "layer.trafficAccidentsTaichungA3": "台中 A3 物損事故",
+  "layer.freewayGantryReplay": "国道速度リプレイ",
+  "layer.stormDrainage": "雨水下水道（実寸の管径）"
 }

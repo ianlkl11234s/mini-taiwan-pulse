@@ -1021,6 +1021,9 @@
   "layer.civilDefenseShelter": "Air-Raid Shelters",
   "layer.worldTrashDebris": "Trash and Debris Observations",
   "layer.coralReefDistribution": "Historical Coral Reef Distribution",
+  "layer.worldSkiAreas": "World Ski Areas",
+  "layer.worldSkiRuns": "World Ski Runs",
+  "layer.worldSkiLifts": "World Ski Lifts & Aerialways",
   "layer.allenCoralAtlas": "Coral Reef Habitat Classification (Allen Coral Atlas)",
   "layer.globalEvents": "Global Major Events",
   "layer.aisstreamVessels": "AISStream Vessels",
@@ -1494,5 +1497,7 @@
   "layer.laborInsuranceOffices": "Bureau of Labor Insurance Offices",
   "layer.employmentServiceSites": "Employment Service Sites",
   "layer.taxOffices": "Tax Offices",
-  "layer.trafficAccidentsTaichungA3": "Taichung A3 Crashes"
+  "layer.trafficAccidentsTaichungA3": "Taichung A3 Crashes",
+  "layer.freewayGantryReplay": "Freeway Speed Replay",
+  "layer.stormDrainage": "Storm Drains (true pipe size)"
 }

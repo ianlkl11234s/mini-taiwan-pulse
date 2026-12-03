@@ -66,6 +66,7 @@ export const POINT_TIERS: Partial<Record<keyof LayerVisibility, PointTierOrBubbl
   mapchallengeDay23TasteGb: "B", // 30 天地圖挑戰 Day 23 英國店名裡的味道（半徑依六角格家數＝泡泡）
   mapchallengeDay23TasteJp: "B", // 30 天地圖挑戰 Day 23 日本店名裡的味道（半徑依六角格家數＝泡泡）
   mapchallengeDay19Penalties: "B", // 30 天地圖挑戰 Day 19 異味裁罰設施（505 處，半徑依裁罰件數＝泡泡）
+  stormDrainage: "B", // 雨水下水道人孔：半徑＝孔蓋真實尺寸（1:1）
   antiCorruptionOffice: "B", // 廉政署 AAC
   coastGuardStation: "B", // 海巡 Coast Guard
   commonRegistrationAddresses: "B", // 共同登記地址 Shared Address
