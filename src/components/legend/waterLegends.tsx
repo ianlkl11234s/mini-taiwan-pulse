@@ -1,5 +1,6 @@
 // Legend sub-components (waterLegends) — moved verbatim out of LegendPanel.tsx; registry wiring stays in LegendPanel.tsx (LEGEND_REGISTRY).
 import { THEMED_PAINT_COLORS } from "../../map/layerPaintColors";
+import { STORM_DRAIN_COLORS, STORM_DRAIN_MIN_PX } from "../../map/stormDrainageStyle";
 import { LegendNote, LegendRow, LegendSizeRow, LegendTitle, SwatchDot, SwatchLine, SwatchSquare, useLegendTheme } from "./legendKit";
 import { RADIUS, FONT_SIZE } from "../../styles/designTokens";
 import { JP_WATER_FACILITY_CATEGORIES, JP_WATER_LAYER_CONTRACT } from "../../data/jpWaterTypes";
@@ -132,6 +133,36 @@ export function WaterCanalLegend({ isDark = true }: { isDark?: boolean }) {
           </div>
         ))}
       </div>
+    </div>
+  );
+}
+
+// ── 雨水下水道（真實管徑）：線寬分階逐列對齊 STORM_DRAIN_MIN_PX（圖例放大 1+1.5×px，色票最小 2px 會吃掉細階差）──
+
+const STORM_DRAIN_SIZE_LABELS = ["< 0.6 m", "0.6–1 m", "1–2 m", "2–3 m", "≥ 3 m"];
+
+export function StormDrainageLegend({ isDark = true }: { isDark?: boolean }) {
+  const t = useLegendTheme();
+  const i18n = useLocale();
+  const tone = isDark ? "dark" : "light";
+  return (
+    <div>
+      <LegendTitle zh={layerTitle("stormDrainage", i18n)} en="Storm Drains" />
+      <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+        <LegendRow swatch={<SwatchLine width={2} color={STORM_DRAIN_COLORS.pipe[tone]} />}>{i18n.t("legend.water.stormPipe")}</LegendRow>
+        <LegendRow swatch={<SwatchLine width={1} dash={[2, 2]} color={STORM_DRAIN_COLORS.unknown[tone]} />}>{i18n.t("legend.water.stormPipeUnknown")}</LegendRow>
+        <LegendRow swatch={<SwatchDot color={STORM_DRAIN_COLORS.manhole[tone]} stroke={STORM_DRAIN_COLORS.pipe[tone]} />}>{i18n.t("legend.water.stormManhole")}</LegendRow>
+      </div>
+      <div style={{ fontSize: FONT_SIZE.xs, color: t.textDim, marginTop: 6 }}>{i18n.t("legend.water.stormFarWidth")}</div>
+      <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+        {STORM_DRAIN_MIN_PX.map(([, px], i) => (
+          <LegendRow key={STORM_DRAIN_SIZE_LABELS[i]} swatch={<SwatchLine width={1 + px * 1.5} color={STORM_DRAIN_COLORS.pipe[tone]} />}>{STORM_DRAIN_SIZE_LABELS[i]}</LegendRow>
+        ))}
+      </div>
+      <LegendNote style={{ marginTop: 4, lineHeight: 1.4 }}>{i18n.t("legend.water.stormScaleNote")}</LegendNote>
+      <LegendNote style={{ lineHeight: 1.4 }}>{i18n.t("legend.water.stormMultiCellNote")}</LegendNote>
+      <LegendNote style={{ lineHeight: 1.4 }}>{i18n.t("legend.water.stormManholeNote")}</LegendNote>
+      <LegendNote style={{ lineHeight: 1.4 }}>{i18n.t("legend.water.stormCoverage")}</LegendNote>
     </div>
   );
 }

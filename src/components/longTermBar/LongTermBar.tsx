@@ -11,6 +11,7 @@ import { LONG_TERM_HEATMAP_MIN_MONTHS, LONG_TERM_PLAY_SPEEDS, longTermUsesHeatma
 import { longTermBarStore, periodsOf, useLongTermBarState, selectionOf } from "../../state/longTermBarStore";
 import { LONG_TERM_ADAPTERS, type EventSeriesAdapter } from "./adapters";
 import { EventCountChart } from "./EventCountChart";
+import { DailyIntradayBar } from "./DailyIntradayBar";
 import "./longTermBar.css";
 import { granularityText, layerDisplayName, rangeLabel, yearAxisLabel } from "./longTermText";
 
@@ -21,10 +22,15 @@ export function LongTermBar({ layerKey, isDark }: { layerKey: string; isDark: bo
   const spec = longTermSpecOf(layerKey);
   const adapter = LONG_TERM_ADAPTERS[layerKey];
   if (!spec || !adapter) return null;
-  // 依類別分派：其他類別（大量事件、每日數值、分期統計、分期快照）之後在這裡接
+  // 依類別分派：其他類別（大量事件、分期統計、分期快照、沒宣告 intraday 的每日數值）之後在這裡接
   switch (spec.kind) {
     case "event":
-      return <EventBar layerKey={layerKey} spec={spec} adapter={adapter} isDark={isDark} />;
+      return adapter.kind === "event" ? <EventBar layerKey={layerKey} spec={spec} adapter={adapter} isDark={isDark} /> : null;
+    case "dailyValue":
+      // 可展開成當天（STANDARD.md §5）：只有宣告 intraday 的每日數值
+      return spec.data.intraday && adapter.kind === "dailyIntraday"
+        ? <DailyIntradayBar layerKey={layerKey} spec={spec} intraday={spec.data.intraday} adapter={adapter} isDark={isDark} />
+        : null;
     default:
       return null;
   }

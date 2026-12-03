@@ -158,6 +158,8 @@ export const LINE_TIERS: Readonly<Record<string, LineTierSpec>> = {
   "villageBoundary": { width: "thin", opacity: "standard" }, // 村里界 Village
   "waterBasins/line": { width: "thin", opacity: "reference" }, // 流域 Basin
   "waterCanals/core": { width: "thin", opacity: "reference" }, // 灌排渠道 Canal
+  "stormDrainage/core": { width: "keep", opacity: "keep" }, // 雨水下水道：線寬＝真實管徑（1:1），透明度由圖層滑桿
+  "stormDrainage/unknown": { width: "keep", opacity: "keep" }, // 雨水下水道 管徑未提供（虛線，固定細線）
   "waterLevees/core": { width: "thin", opacity: "keep" }, // 堤防 Levee
   "waterRivers/core": { width: "thin", opacity: "standard" }, // 河川 River
 };
