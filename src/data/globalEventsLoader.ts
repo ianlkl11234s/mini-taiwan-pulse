@@ -351,6 +351,70 @@ export function fetchGlobalEventCandidatesWindow(start: string, end: string, sig
   const key = `${start}|${end}`;
   return signal ? fetchGlobalEventCandidatesWindowUncached(key, signal, options) : candidateWindowCached(`${key}|${options.includeNoise ? 1 : 0}`);
 }
+/** 語意連結一條：[candidate_id a, candidate_id b, cosine]（a<b，無向）。 */
+export type GlobalEventCandidateLink = readonly [string, string, number];
+export interface GlobalEventCandidateLinksWindow {
+  /** null＝連結 RPC 不存在（gis-platform 580 未套用）：不畫「同一故事」，其餘照常。 */
+  links: GlobalEventCandidateLink[] | null;
+  totalLinks: number;
+  pages: number;
+}
+const LINKS_RPC = "get_global_event_candidate_links_window";
+const LINKS_PAGE_SIZE = 20_000;
+/** 31 天約 4 萬條（2 頁）；預算放寬到 10 頁，超過就停（寧可少邊，不無限分頁）。 */
+const LINKS_PAGE_BUDGET = 10;
+const LINKS_MAX_WINDOW_MS = 31 * 86_400_000;
+const CANDIDATE_ID = /^cand_[a-f0-9]{24}$/;
+
+/**
+ * 「同一故事」語意連結（gis-platform 580，links-v1）：依 (a,b) 分頁讀完整個視窗。
+ * 與候選 RPC 平行呼叫；前端只用兩端都已載入的邊。視窗超過 31 天（RPC 上限）時取結束前 31 天。
+ */
+async function fetchGlobalEventCandidateLinksUncached(cacheKey: string, signal?: AbortSignal): Promise<GlobalEventCandidateLinksWindow> {
+  if (!supabaseConfigured) throw new Error("Global Events Supabase is not configured");
+  const [requestedStart, requestedEnd] = cacheKey.split("|");
+  const windowEnd = new Date(Math.min(Date.parse(requestedEnd ?? ""), Date.now()));
+  const windowStart = new Date(Math.max(Date.parse(requestedStart ?? ""), windowEnd.getTime() - LINKS_MAX_WINDOW_MS));
+  if (!Number.isFinite(windowStart.getTime()) || !Number.isFinite(windowEnd.getTime()) || windowStart >= windowEnd) {
+    return { links: [], totalLinks: 0, pages: 0 };
+  }
+  const links: GlobalEventCandidateLink[] = [];
+  let after: { a: string; b: string } | null = null;
+  let totalLinks = 0;
+  for (let pages = 0; ;) {
+    abortIfNeeded(signal);
+    const query = supabase.rpc(LINKS_RPC, { p_window_start: windowStart.toISOString(), p_window_end: windowEnd.toISOString(),
+      p_limit_links: LINKS_PAGE_SIZE, p_after_a: after?.a ?? null, p_after_b: after?.b ?? null });
+    const { data, error } = await withLoading(`global-events:links:${cacheKey}:${pages}`, "全球情勢 同一故事", signal ? query.abortSignal(signal) : query);
+    if (error && pages === 0 && isMissingFunction(error)) return { links: null, totalLinks: 0, pages: 0 };
+    if (error) throw new Error(`Supabase ${LINKS_RPC}: ${error.message}`);
+    if (!data || typeof data !== "object" || Array.isArray(data) || (data as JsonObject).format !== "links-v1" || !Array.isArray((data as JsonObject).rows)) {
+      throw new Error("Global Events links envelope is invalid");
+    }
+    const envelope = data as JsonObject;
+    for (const row of envelope.rows as unknown[]) {
+      if (!Array.isArray(row) || row.length < 3) continue;
+      const [a, b, cosine] = row as unknown[];
+      if (typeof a === "string" && typeof b === "string" && CANDIDATE_ID.test(a) && CANDIDATE_ID.test(b) && a !== b
+        && typeof cosine === "number" && Number.isFinite(cosine)) links.push([a, b, cosine]);
+    }
+    pages += 1;
+    totalLinks = Math.max(totalLinks, Number(envelope.total_links ?? 0));
+    if (envelope.has_more !== true) return { links, totalLinks, pages };
+    const next = envelope.next_after as JsonObject | null | undefined;
+    const nextA = typeof next?.a === "string" ? next.a : null;
+    const nextB = typeof next?.b === "string" ? next.b : null;
+    if (!nextA || !nextB || (after && `${nextA}\t${nextB}` <= `${after.a}\t${after.b}`)) throw new Error("Global Events links pagination did not advance");
+    if (pages >= LINKS_PAGE_BUDGET) throw new Error(`Global Events links exceed ${LINKS_PAGE_BUDGET} pages`);
+    after = { a: nextA, b: nextB };
+  }
+}
+const linksWindowCached = cachedByKey((key: string) => fetchGlobalEventCandidateLinksUncached(key), 5 * 60_000, 8);
+export function fetchGlobalEventCandidateLinksWindow(start: string, end: string, signal?: AbortSignal): Promise<GlobalEventCandidateLinksWindow> {
+  const key = `${start}|${end}`;
+  return signal ? fetchGlobalEventCandidateLinksUncached(key, signal) : linksWindowCached(key);
+}
+
 export function selectGlobalSituationEntries(
   published: readonly GlobalEventRecord[], candidates: readonly GlobalEventCandidate[], asOfSeconds: number,
 ): GlobalSituationEntry[] {

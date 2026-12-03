@@ -222,6 +222,15 @@ export const compareStore = {
     if (side === "both") delete sides[key]; else sides[key] = side;
     commit({ ...state, sides });
   },
+  /** 一次取代全部側別（AI 助手指定拉桿左右圖層用；沒列到＝兩側）；不支援的圖層略過 */
+  setSides(next: Readonly<Record<string, CompareSide>>) {
+    const sides: Record<string, CompareSide> = {};
+    for (const [key, side] of Object.entries(next)) {
+      if (isCompareSupported(key) && (side === "left" || side === "right")) sides[key] = side;
+    }
+    if (JSON.stringify(sides) === JSON.stringify(state.sides)) return;
+    commit({ ...state, sides });
+  },
   /** 一次套用（分享網址還原用）；非法值略過 */
   hydrate(next: {
     enabled?: boolean; split?: number; sides?: Readonly<Record<string, CompareSide>>;

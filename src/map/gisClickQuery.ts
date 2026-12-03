@@ -16,7 +16,7 @@ import { jpWaterSelectionIdentity } from "../data/jpWaterTypes";
 import { BRIDGE_RESILIENCE_LAYER_IDS } from "../data/bridgeResilienceTypes";
 import { isDrawn as isBusCrowdingDrawn } from "../data/busCrowdingSimTypes";
 import { lineUsesStencilPass, orderHitsByVisibleTop } from "./translucentLineHitOrder";
-import { isPhPartId, PH_HIT_PART_PROP } from "../data/phHitParts";
+import { isPhPartId, PH_HIT_PART_PROP } from "../data/intlHitParts";
 
 type GisClickType = FeatureInfo["layerType"];
 
@@ -92,6 +92,18 @@ export function* gisHitCandidates(map: MapboxMap, point: Point): Generator<GisHi
       // 優先回答超載比例最高的那條（與 line-sort-key 讓高值畫在上面一致）。
       features = queried.filter((feature) => isBusCrowdingDrawn(feature.properties?.ov, feature.properties?.t))
         .sort((a, b) => Number(b.properties?.ov ?? -1) - Number(a.properties?.ov ?? -1));
+    }
+    if (type === "freewayCmsReplay") {
+      // 國道看板：路況與施工層對其他類別畫半徑 0，但零半徑圈仍會落進容錯框 → 只留真的畫出來的（state.k＝7）；
+      // 主線與高架看板幾乎重疊，取離游標最近的那塊。
+      features = queried
+        .filter((f) => f.layer?.id !== "freeway-cms-event" || (f.state as { k?: number } | undefined)?.k === 7)
+        .map((f) => {
+          const c = f.geometry.type === "Point" ? map.project(f.geometry.coordinates as [number, number]) : point;
+          return { f, d: Math.hypot(c.x - point.x, c.y - point.y) };
+        })
+        .sort((a, b) => a.d - b.d)
+        .map((x) => x.f);
     }
     if (type === "busCrowdingSimVehicle") {
       // 車點疊在一起時回答負載分級最高的那台（與 circle／symbol-sort-key 讓高級畫在上面一致）。
@@ -184,6 +196,20 @@ export function gisHitProperties(
         && Math.abs(item.geometry.coordinates[1]! - origin[1]!) < 1e-7)
       .map(item => String(item.properties?.feature_id ?? item.id ?? "")));
     properties = { ...properties, _colocated_n: ids.size };
+  }
+  // 就業服務據點、稅務機關：同址多據點共用座標（不做 jitter）；併入點擊處全部不重複的據點，popup 列出同址其他據點
+  if ((type === "employmentServiceSites" || type === "taxOffices") && g?.type === "Point") {
+    const origin = g.coordinates;
+    const idKey = type === "taxOffices" ? "office_id" : "site_id";
+    const sameSite = new Map<string, Record<string, unknown>>();
+    for (const item of features) {
+      if (item.geometry.type !== "Point"
+        || Math.abs(item.geometry.coordinates[0]! - origin[0]!) >= 1e-7
+        || Math.abs(item.geometry.coordinates[1]! - origin[1]!) >= 1e-7) continue;
+      const p = item.properties ?? {};
+      sameSite.set(String(p[idKey] ?? p.name ?? ""), p);
+    }
+    if (sameSite.size > 1) properties = { ...properties, _colocated: [...sameSite.values()] };
   }
   return { properties, coords, cellId };
 }

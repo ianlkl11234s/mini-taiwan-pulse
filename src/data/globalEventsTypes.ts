@@ -10,9 +10,10 @@ export const GLOBAL_EVENT_CATEGORIES = [
   { value: "other", label: "其他", color: "#94a3b8" },
 ] as const;
 
-/** 同一則報導的多國地點（實線）與「可能同一件事」（虛線）；兩者都不代表移動或因果。 */
+/** 同一則報導的多國地點（實線）；不代表移動或因果。 */
 export const GLOBAL_EVENT_RELATION_COLOR = "#94a3b8";
-export const GLOBAL_EVENT_STORY_LINK_COLOR = "#fbbf24";
+/** 「同一故事」圈的描邊（沿用原「可能同一件事」虛線的琥珀色；淡底換深琥珀維持對比）。選取時換亮黃。 */
+export const GLOBAL_EVENT_STORY_COLOR = { dark: "#fbbf24", light: "#b45309", selectedDark: "#facc15", selectedLight: "#92400e" } as const;
 
 export const GLOBAL_EVENT_SEVERITIES = [
   { value: 0, label: "一般", radius: 4 },

@@ -113,6 +113,10 @@ export const ATLAS_LAYER_COLORS = {
   airportHeightSurfaces: "#38bdf8",
   landOfficeJurisdiction: "#e2e8f0",
   npSpeciesSites: "#14b8a6",
+  itaiwanHotspots: "#2563eb", // 通訊缺口補資料（2026-12-01）
+  // 菸害空間、空杯回收、便民據點（2026-12-01）：色取 C-5 類別色盤（map-layers §3.9）
+  smokeFreePlaces: "#0c9743", designatedSmokingAreas: "#ffa41b", cupRecyclePoints: "#00b6a6",
+  laborInsuranceOffices: "#2d82ff", employmentServiceSites: "#0c9743", taxOffices: "#ffa41b",
   // 台灣圖層延伸 B7（2026-11-21）
   hakkaLivingSchools: "#f59e0b",
   sandGravelPlants: "#a8a29e",

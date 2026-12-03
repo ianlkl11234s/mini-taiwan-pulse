@@ -102,5 +102,14 @@
   "popup.policeJustice.noticePeriod": "公告期間",
   "popup.policeJustice.dailyWindow": "毎日の時間帯（原文）",
   "popup.policeJustice.firingHeight": "高度",
-  "popup.policeJustice.firingNote": "公告された範囲と期間で、リアルタイムの状況ではありません。本レイヤーはすべて過去の公告"
+  "popup.policeJustice.firingNote": "公告された範囲と期間で、リアルタイムの状況ではありません。本レイヤーはすべて過去の公告",
+  "popup.policeJustice.taichungA3Title": "台中 A3 物損事故",
+  "popup.policeJustice.taichungA3District": "区",
+  "popup.policeJustice.taichungA3Weather": "天候",
+  "popup.policeJustice.taichungA3RoadClass": "道路類別",
+  "popup.policeJustice.taichungA3Type": "事故類型",
+  "popup.policeJustice.taichungA3Vehicle": "当事者の車種",
+  "popup.policeJustice.taichungA3HitRun": "ひき逃げ",
+  "popup.policeJustice.taichungA3Undecoded": "{code}（未解読）",
+  "popup.policeJustice.taichungA3Note": "データ期間 {period}；A3 は物損のみで死傷なし。未記入の項目が多く、空欄は表示しません。コード解読後の値は公式コード表どおり中国語で表示"
 }

@@ -6,7 +6,7 @@
  * URL 還原、Agent bridge 等多條路徑打開，沒有單一開啟 handler。
  * 因此 App 只觀察「剛由關變開」的面板，用本函式算出其他該關掉的面板，再呼叫既有的關閉 setter。
  */
-export const LEFT_PANEL_KEYS = ["agent", "earthquakeReplay", "intel", "satellite", "member"] as const;
+export const LEFT_PANEL_KEYS = ["agent", "earthquakeReplay", "intel", "satellite", "member", "cmsCorridor"] as const;
 
 export type LeftPanelKey = (typeof LEFT_PANEL_KEYS)[number];
 export type LeftPanelState = Record<LeftPanelKey, boolean>;

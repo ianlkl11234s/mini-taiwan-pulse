@@ -1,9 +1,33 @@
 # Status
 
-**最後更新**：2026-11-30 大掃除後續（無發版；develop 領先 master：#1277、#1284 選舉公開、#1285 Day 12 文章、#1286／#1287 檢查腳本、#1288 微型感測器、文件 PR）。最近一次發版：2026-11-29 v2.50.0（領土格 10 大類與 6 軸雷達、2026 選舉開票結果）。
+**最後更新**：2026-12-03 v2.54.0 發版（國道車速回放、雨水下水道真實管徑、全球滑雪三層、禁菸場所補點、30 天地圖挑戰 Day 24／25／27 筆記）。最近一次發版：2026-12-03 v2.54.0（前一版 v2.53.0 於 12-02）。
 
 > 本檔只留**最近一次發版**的 checkpoint；發下一版時整段換掉，舊段移到 `docs/archive/<日期>/STATUS-history.md`。最近的歷史：[`docs/archive/2026-11-30/STATUS-history.md`](../../docs/archive/2026-11-30/STATUS-history.md)（11-17～11-29，v2.38.0～v2.49.0）、[`docs/archive/2026-11-08/STATUS-history.md`](../../docs/archive/2026-11-08/STATUS-history.md)（10-28～11-16，含 v2.37.1）、[`docs/archive/2026-10-27/STATUS-history.md`](../../docs/archive/2026-10-27/STATUS-history.md)。
 > 現況入口是 [`docs/PROJECTS.md`](../../docs/PROJECTS.md)；單一任務看 [`BACKLOG.md`](./BACKLOG.md) 對應主題群。
+
+## 2026-12-03：v2.54.0（已發布）
+
+- 範圍：develop 領先 master 的全部（#1354 國道車速回放；#1361 雨水下水道真實管徑；#1365 全球滑雪三層；#1360 禁菸場所補定位 69 點；#1366 30 天地圖挑戰 Day 24／25／27 筆記；記憶 #1353／#1357／#1358／#1362／#1363／#1367／#1368／#1369）；站主 2026-12-03「連同上面的其他部分一起發」。
+- 發版前 site-sync：dry-run 待上傳 1 檔（禁菸 `smoke_free_places_points_20261204.pmtiles`），execute 後 R2 讀回 200、3,331,735 bytes 與 S3 一致；S3 缺檔 0、錯誤 0。
+- 發版後：正式站目視全球滑雪三層、國道車速回放（FWY-1）、雨水下水道、禁菸場所與三篇筆記；之後 BACKLOG WORLD-SKI-1（併掉日韓公開三層）、WORLD-SKI-2。筆記待確認：Day 25 的 321 km²、Day 27 防災資訊網 API 使用條款。
+
+## 2026-12-02：v2.53.0（已發布）
+
+- 範圍：develop 領先 master 的全部（#1341 地球總覽；#1302 2026 A1／A2 事故與 2025 重做、#1348 臺中 A3；#1347 日韓滑雪與森林；#1339 菸害空間等六層；#1334 Wi-Fi 熱點與老人收容；#1336 鄉鎮統計 6 層；#1337／#1343 領土格狀態大類；#1352 小修；#1349／#1350／#1351 記帳、孤兒資產移出 lock、快照匯出改讀表）；站主 2026-12-02「連最近上 dev 的一起」發布。
+- 發版前 site-sync dry-run：待上傳 0、S3 缺檔 0；三個事故 PMTiles 在 R2 皆 200。
+- 發版後：coral-private 已於 12-02 14:12 重建（GUI-3 站主版門牌、日韓 Skimap 站主限定雪場；healthy、0 重啟，容器內 owner-data-assets 含 2 筆 skimap）；gis-platform #283（mig 583，Skimap 兩列 gated_layers）已合 main（`4d8ad878`，CI 綠），正式庫兩列已在（12-02 套用時 INSERT 0 0）；ASSET-2 刪 42 個孤兒檔（另取同意）；VIS-PACK-1 目視。
+
+## 2026-12-01：v2.52.0（已發布）
+
+- 範圍：develop 領先 master 的全部（#1318 荷蘭 38 層、#1327 瑞士 39 層、#1330 盧森堡 46 層、#1329 國家選單搜尋與依洲分組、#1321 同一故事圈、#1320 北市都計／崩塌小修、#1331 layer-status 329 層可分析）；站主 2026-12-01 同意整包發布。
+- 分析倉庫 12-01 已組裝 20261201T080321Z（1129 表）並上 R2；MCP #136 已合並重建 analysis-prod（11 國各一題實測通過）；舊版 20261122 留一週（WH-ARCH-1，12-08）。整國落地檢討 skill 已合 analytics #512（`pulse-layer-release/references/country-landing.md`）。後續：CW-1、LS-GEN-1、MC-7、EU-VIS-1、LU-FLOOD-1。master dff3584a、tag v2.52.0、GitHub Release 已建；`pulse-facts prod` 確認正式站 2.52.0（main-DRLdAMhn.js）。
+
+## 2026-12-01：v2.51.0（已發布）
+
+- 範圍：develop 領先 master 的全部（#1245、#1246、#1309／#1310、#1312 新國家；#1277／#1284／#1285 選舉活動公開與 Day 12；#1288 微型感測器；AI：#1303、#1307、#1308、#1311、#1314、#1316；路況事故判斷 #1315、#1319；小修 #1304、#1305、#1299）。
+- master 4f0501b、tag v2.51.0、GitHub Release；`pulse-facts prod` 確認正式站 2.51.0。不含之後合進 develop 的 #1318 荷蘭。
+- 同日部署：research gateway f7134e8（#279 比較設定、#281 站主限定即時層分段代取）、collector cdb2391（#253 地震時區）；正式 MCP 更新到 2826be0（核心 27 支）。
+- 發版後：選舉活動未登入可見（公開檔 1,542 點）；剩套 gis-platform #264 撤 RPC（站主確認）。
 
 ## 2026-11-29：v2.50.0（已發布）
 

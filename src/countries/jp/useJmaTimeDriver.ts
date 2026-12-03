@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useSideClock } from "../../state/sideClock";
 import {
-  fetchJmaTimeCoverage, getJmaLiveStatus, jmaCoverageGate, jmaHumanError, jmaTimeRequest, setJmaLiveStatus,
+  fetchJmaTimeCoverage, getJmaLiveStatus, jmaClampToCoverageTo, jmaCoverageGate, jmaHumanError, jmaTimeRequest, setJmaLiveStatus,
   type JmaTimeRequest, type JmaTimedKey, type JmaTimedResult,
 } from "./jmaLiveLoaders";
 
@@ -86,7 +86,8 @@ export function useJmaTimeDriver<T>(opts: {
             setJmaLiveStatus(key, { state: "uncovered", uncovered: gate, mode: "history", asOf: req.at ?? undefined, coverageFrom: layerCov?.fromIso ?? null, loadedAt: Date.now(), rows: 0 });
             return;
           }
-          load(req, mySeq);
+          const clampedT = jmaClampToCoverageTo(key, layerCov, tSec);
+          load(clampedT === tSec ? req : jmaTimeRequest(key, clampedT, nowSec), mySeq);
         });
     };
 

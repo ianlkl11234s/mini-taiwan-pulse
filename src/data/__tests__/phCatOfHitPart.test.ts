@@ -3,7 +3,7 @@ import type { MapboxGeoJSONFeature } from "mapbox-gl";
 import { phCatOf, type PhLayerSpec } from "../intlLayerShared";
 import { US_DATA_SPECS } from "../usDataLayers";
 import { gisHitProperties } from "../../map/gisClickQuery";
-import { registerPhPartIds } from "../phHitParts";
+import { registerPhPartIds } from "../intlHitParts";
 
 // Codex review #1246 r4684163586：同一規格裡固定類別的子圖層（油氣井 well、太陽能 solar）不可搶走別的子圖層的 popup 分類
 const spec = (key: string) => US_DATA_SPECS.find((s) => s.key === key) as PhLayerSpec<string>;

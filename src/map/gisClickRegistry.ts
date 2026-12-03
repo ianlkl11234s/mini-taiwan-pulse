@@ -44,6 +44,7 @@ import { GFW_HOURLY_GRID_CLICK_LAYERS } from "../hooks/useGfwHourlyGridLayer";
 import { GFW_HOURLY_TRACKS_CLICK_LAYERS } from "../hooks/useGfwHourlyTracksLayer";
 import { GFW_V4_TRACK_CLICK_LAYERS } from "../hooks/useGfwV4TracksLayer";
 import { GFW_FISHING_EFFORT_CLICK_LAYERS } from "../hooks/useGfwFishingEffortLayer";
+import { WORLD_SKI_FILL_CLICKS, WORLD_SKI_LINE_CLICKS } from "../data/worldSkiSpecs";
 import { MARINE_OBSERVATION_CLICK_LAYERS } from "../hooks/useMarineObservationLayer";
 
 export type GisLayerEntry = { layers: string[]; type: FeatureInfo["layerType"] };
@@ -98,6 +99,8 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   // 酒駕事故 3.7 萬點（PMTiles）：排在減害據點之後，避免同位置時搶走服務據點的 popup
   { layers: ["harm-reduction-dui-crashes-circle", "harm-reduction-dui-crashes-glow"], type: "harmReductionDuiCrashes" },
   { layers: ["traffic-accidents-2025-circle", "traffic-accidents-2025-glow"], type: "trafficAccidents2025" },
+  { layers: ["traffic-accidents-2026-circle", "traffic-accidents-2026-glow"], type: "trafficAccidents2026" },
+  { layers: ["traffic-accidents-taichung-a3-circle", "traffic-accidents-taichung-a3-glow"], type: "trafficAccidentsTaichungA3" },
   { layers: ["jp-traffic-accidents-2025-circle", "jp-traffic-accidents-2025-glow"], type: "jpTrafficAccidents2025" },
   { layers: ["disaster-resource-sites-circle", "disaster-resource-sites-glow"], type: "disasterResourceSites" },
   { layers: ["tsunami-sirens-circle", "tsunami-sirens-glow"], type: "tsunamiSirens" },
@@ -115,6 +118,11 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   //    兩層地理上不重疊（國道 vs 省道），先後順序對彼此無影響；
   //    收 `-hit` 而非 `-line`／`-glow` —— glow 帶 level!=0 filter，無資料路段點不到。
   { layers: ["freewayCongestion-hit"], type: "freewayCongestion" },
+  // 國道看板文字回放（FWY-5）：「路況與施工」上層＋全部看板底層。排在國道車速回放前面（站主 2026-12-03）：
+  //   看板點在點擊容錯範圍內就先出看板；沒點到看板（或只命中沒畫出來的零半徑圈）才往下輪到車速線。
+  { layers: ["freeway-cms-event", "freeway-cms-dot"], type: "freewayCmsReplay" },
+  // 國道車速回放（FWY-1）：門架圓（車流量模式才顯示）排在線前面；線收透明加寬命中層 `-hit`。
+  { layers: ["freeway-gantry-volume", "freeway-gantry-hit"], type: "freewayGantryReplay" },
   { layers: ["submarine-cables-line", "submarine-cables-glow"], type: "submarineCable" },
   { layers: ["landing-stations-circle", "landing-stations-glow"], type: "landingStation" },
   { layers: ["internet-exchange-points-circle", "internet-exchange-points-glow"], type: "internetExchangePoint" },
@@ -224,7 +232,8 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   // 全球氣候 GLOBAL CLIMATE
   { layers: ["earthquakes-global-circle"], type: "earthquakeGlobal" },
   // 🌍 世界 WORLD
-  { layers: ["global-events-current-circle", "global-events-relations-line"], type: "globalEvent" },
+  // 「同一故事」圈畫在點下面：點蓋在圈上時先開點的 popup（queryRenderedFeatures 依繪製順序）。
+  { layers: ["global-events-current-circle", "global-events-story-circle", "global-events-relations-line"], type: "globalEvent" },
   { layers: ["global-maritime-aisstream-circle"], type: "aisstreamVessel" },
   { layers: ["global-maritime-gfw-circle"], type: "gfwVesselPresence" },
   // grid hook 會把 alpha dominant 的 H 或 H+1 複製到專用 hit source；此處只查它，
@@ -234,8 +243,10 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   { layers: [...GFW_V4_TRACK_CLICK_LAYERS, ...GFW_HOURLY_TRACKS_CLICK_LAYERS], type: "gfwHourlyTrack" },
   { layers: ["gfw-dark-vessels-circle"], type: "gfwDarkVessel" },
   { layers: ["world-trash-debris-circle"], type: "worldTrashDebris" },
+  ...WORLD_SKI_LINE_CLICKS,
   // 大面積 polygon 排在點層後，避免吃掉同位置的事件／船舶 popup。
   { layers: ["coral-reef-distribution-fill", "coral-reef-distribution-line"], type: "coralReefDistribution" },
+  ...WORLD_SKI_FILL_CLICKS,
   countrySlot("JP", 2), // 日本國家包（src/countries/jp/）
   // 土壤液化監測站（owner-only 11 點）：點層，排在面層之前。
   { layers: ["soil-liquefaction-monitoring-sites-circle"], type: "liquefactionMonitoringSites" },
@@ -290,6 +301,9 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   { layers: ["us-admin-county-fill", "us-admin-state-fill"], type: "usAdminBoundaries" },
   countrySlot("NO", 1), // 挪威國家包（src/countries/no/）
   countrySlot("EE", 1), // 愛沙尼亞國家包（src/countries/ee/）
+  countrySlot("NL", 1), // 荷蘭國家包（src/countries/nl/）
+  countrySlot("CH", 1), // 瑞士國家包（src/countries/ch/）
+  countrySlot("LU", 1), // 盧森堡國家包（src/countries/lu/）
   // 美國屬地（2026-11-25 波多黎各、關島第 0–1 波）：點、線在前，人口面、行政界最後
   { layers: ["pr-transit-stops-circle"], type: "prTransitStops" },
   { layers: ["pr-transport-hubs-circle"], type: "prTransportHubs" },
@@ -593,6 +607,14 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   { layers: ["airport-height-surfaces-fill", "airport-height-surfaces-outline"], type: "airportHeightSurfaces" },
   { layers: ["land-office-jurisdiction-fill"], type: "landOfficeJurisdiction" },
   { layers: ["np-species-sites-circle", "np-species-sites-glow"], type: "npSpeciesSites" },
+  { layers: ["itaiwan-hotspots-circle", "itaiwan-hotspots-glow"], type: "itaiwanHotspots" },
+  // 菸害空間、空杯回收、便民據點（2026-12-01）
+  { layers: ["smoke-free-places-fill", "smoke-free-places-outline"], type: "smokeFreePlaces" },
+  { layers: ["designated-smoking-areas-circle", "designated-smoking-areas-glow"], type: "designatedSmokingAreas" },
+  { layers: ["cup-recycle-points-circle", "cup-recycle-points-glow"], type: "cupRecyclePoints" },
+  { layers: ["labor-insurance-offices-circle", "labor-insurance-offices-glow"], type: "laborInsuranceOffices" },
+  { layers: ["employment-service-sites-circle", "employment-service-sites-glow"], type: "employmentServiceSites" },
+  { layers: ["tax-offices-circle", "tax-offices-glow"], type: "taxOffices" },
   // 台灣圖層延伸 B7（2026-11-21）：縣市未涵蓋斜線面不可點
   { layers: ["hakka-living-schools-circle", "hakka-living-schools-glow"], type: "hakkaLivingSchools" },
   { layers: ["sand-gravel-plants-circle", "sand-gravel-plants-glow"], type: "sandGravelPlants" },
@@ -641,6 +663,8 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   { layers: ["rail-routes-line"], type: "railRoutes" },
   // 💧 水資源 線 / 面 5 層 —— 線層在前（±5px bbox 已夠命中細線，不必收 glow），
   //    面層依覆蓋面積由小到大排後，保護區流域級最大故置末。
+  // 雨水下水道：人孔（z15+）在前，管線在後；管徑未提供的虛線也收
+  { layers: ["storm-drainage-manhole", "storm-drainage-core", "storm-drainage-unknown"], type: "stormDrainage" },
   { layers: ["water-canals-core"], type: "waterCanals" },
   { layers: ["water-levees-core"], type: "waterLevees" },
   // 河川只收**面層**：同 layer key 的線層 water_rivers.geojson（2,015 筆）

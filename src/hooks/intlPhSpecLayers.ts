@@ -11,7 +11,7 @@ import { selectedMultiSelectValues } from "../data/multiSelectMapbox";
 import { useHeatmapStyleSignature } from "../state/layerPalette";
 import { PH_CAT_OTHER_ID, phCatOptionIds, phText, type PhLayerSpec, type PhPart } from "../data/intlLayerShared";
 import { gbAllOf, gbHeatmapBuild, useGbPmtilesLayers, type LayerBuild, type SourceSpec } from "./intlPmtilesLayers";
-import { registerPhPartIds } from "../data/phHitParts";
+import { registerPhPartIds } from "../data/intlHitParts";
 
 export type Expr = unknown[];
 /** 全關時的永假 filter（不移除 layer，換底圖重掛也一致）。 */

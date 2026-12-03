@@ -7,7 +7,7 @@
 import { selectedMultiSelectValues } from "./multiSelectMapbox";
 import { paletteRamp, resampleRamp } from "../map/palettes";
 import { NOISE_CAPTURE_COLOR_EXPR } from "./noiseTypes";
-import { PH_HIT_PART_PROP } from "./phHitParts";
+import { PH_HIT_PART_PROP } from "./intlHitParts";
 
 export interface L3 { zh: string; en: string; ja: string }
 export function pickL3(text: L3, locale: string): string {

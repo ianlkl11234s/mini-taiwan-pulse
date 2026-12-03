@@ -443,7 +443,7 @@ registerLinkedSelectProvider(STATISTICS_VARIANT_PROVIDER, {
     }
     if (!switched) {
       if (!stillCurrent) { notifyVariant(group.key); return; }
-      variantErrors.set(group.key, regionalStatisticsStore.getSnapshot(to).error ?? '此類型沒有相同期別的資料，請先調整年份。');
+      variantErrors.set(group.key, regionalStatisticsStore.getSnapshot(to).error ?? '此類型沒有目前期別的資料，請先把年份改成此類型有資料的期別再切換。');
       notifyVariant(group.key);
       throw new Error(LINKED_SELECT_VALUE_INVALID);
     }

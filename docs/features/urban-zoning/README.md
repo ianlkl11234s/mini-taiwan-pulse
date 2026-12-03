@@ -17,7 +17,7 @@
 
 | 名稱（layer key） | 類型 | 資料源 | 狀態 |
 |---|---|---|---|
-| urbanZoningTaipei | polygon (PMTiles z6-15) | `public/urban/urban_zoning_taipei.pmtiles`（15,518，S3 管理） | ✅ |
+| urbanZoningTaipei | polygon (PMTiles z6-15) | `public/urban/urban_zoning_taipei_20261201.pmtiles`（15,514，S3 管理） | ✅ |
 | urbanZoningNewTaipei | polygon (PMTiles z6-15) | `public/urban/urban_zoning_newtaipei.pmtiles`（34,190，S3 管理） | ✅ |
 | nonUrbanZoning | polygon (PMTiles z5-14) | `public/urban/non_urban_zoning.pmtiles`（68,220 / 37.5MB，S3 管理） | ✅ |
 

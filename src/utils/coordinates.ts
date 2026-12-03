@@ -98,6 +98,15 @@ export function toMercator(
 }
 
 /**
+ * 地面（海拔 0）的 Mercator 座標，不套用 altOffset／altExaggeration（飛行高度設定不該影響地面圖層）。
+ * 與 toMercator 相同，x 手動計算以支援展開經度；僅經過注入的引擎，主站與嵌入版皆可用。
+ */
+export function toMercatorGround(lat: number, lng: number): { x: number; y: number; z: number } {
+  const mc = requireEngine().fromLngLat([0, lat], 0);
+  return { x: (lng + 180) / 360, y: mc.y, z: mc.z };
+}
+
+/**
  * 取得某個 MercatorCoordinate 位置 1 公尺對應的 scale
  * 用於將公尺單位轉為 Mercator 單位
  */

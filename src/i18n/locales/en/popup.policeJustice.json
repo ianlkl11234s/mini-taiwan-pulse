@@ -102,5 +102,14 @@
   "popup.policeJustice.noticePeriod": "Notice period",
   "popup.policeJustice.dailyWindow": "Daily window (as published)",
   "popup.policeJustice.firingHeight": "Altitude",
-  "popup.policeJustice.firingNote": "Published notice area and period, not real-time status; all notices in this layer are past"
+  "popup.policeJustice.firingNote": "Published notice area and period, not real-time status; all notices in this layer are past",
+  "popup.policeJustice.taichungA3Title": "Taichung A3 Property-Damage Crash",
+  "popup.policeJustice.taichungA3District": "District",
+  "popup.policeJustice.taichungA3Weather": "Weather",
+  "popup.policeJustice.taichungA3RoadClass": "Road class",
+  "popup.policeJustice.taichungA3Type": "Crash type",
+  "popup.policeJustice.taichungA3Vehicle": "Vehicle",
+  "popup.policeJustice.taichungA3HitRun": "Hit and run",
+  "popup.policeJustice.taichungA3Undecoded": "{code} (not decoded)",
+  "popup.policeJustice.taichungA3Note": "Period {period}; A3 = property damage only, no casualties; many fields are blank and hidden when empty. Decoded values are shown in Chinese as in the official code table"
 }

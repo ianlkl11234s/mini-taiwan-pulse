@@ -55,5 +55,11 @@
   "popup.welfare.orgNoteB": "登録団体",
   "popup.welfare.orgNoteC": "であり、サービス施設ではありません。住所の多くは",
   "popup.welfare.orgNoteD": "事務所／登録地",
-  "popup.welfare.orgNoteE": "です。サービスは別の場所で行われることが多く、サービスへのアクセス指標としては使えません。"
+  "popup.welfare.orgNoteE": "です。サービスは別の場所で行われることが多く、サービスへのアクセス指標としては使えません。",
+  "popup.welfare.elderlyResidents": "実入所者数（{asOf}）",
+  "popup.welfare.elderlyResidentsCount": "{count}人",
+  "popup.welfare.elderlyResidentsNotCovered": "対象外",
+  "popup.welfare.elderlyOccupancy": "入所率",
+  "popup.welfare.elderlyOccupancyValue": "{pct}%（{residents} / {beds}）",
+  "popup.welfare.elderlyOccupancyNote": "ⓘ 入所者数と床数は同じ{asOf}時点の名簿によります。名簿にない施設は表示しません。入所者数が認可床数を上回ることがあります。"
 }

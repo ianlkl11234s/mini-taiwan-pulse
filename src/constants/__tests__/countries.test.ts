@@ -276,9 +276,6 @@ describe("countries", () => {
     ["Thule（格陵蘭）", -68.7, 76.53],
     ["聖皮耶（法屬）", -56.18, 46.78],
     ["黃岐半島", 119.9, 26.33],
-    ["日內瓦", 6.14, 46.2],
-    ["洛桑", 6.63, 46.52],
-    ["巴塞爾", 7.59, 47.56],
     ["杜林", 7.68, 45.07],
     ["安道爾", 1.52, 42.51],
     ["巴塞隆納", 2.17, 41.39],
@@ -287,7 +284,6 @@ describe("countries", () => {
     ["蒙斯", 3.95, 50.45],
     ["圖爾奈", 3.39, 50.6],
     ["伊珀爾", 2.88, 50.85],
-    ["盧森堡", 6.13, 49.61],
     ["薩爾布呂肯", 7.0, 49.23],
     ["弗萊堡", 7.85, 47.99],
     ["卡爾斯魯厄", 8.4, 49.0],
@@ -363,6 +359,50 @@ describe("countries", () => {
     ["Riga（拉脫維亞）", 24.11, 56.95], ["Ainaži（拉脫維亞）", 24.36, 57.86], ["Pskov（俄羅斯）", 28.33, 57.82],
   ] as const)("%s 不屬於愛沙尼亞", (_name, lng, lat) => {
     expect(countryForPoint(lng, lat)).not.toBe("EE");
+  });
+
+  // 瑞士第 0 波（2026-12-01）：本土各州歸瑞士；判國框面積涵蓋 96.8%，法國邊境 12 個市鎮（Chancy 等）因法國先比對而判成 FR，是已知限制不測
+  it.each([
+    ["Zürich", 8.54, 47.37], ["Genève", 6.14, 46.2], ["Basel", 7.59, 47.56], ["Bern", 7.45, 46.95], ["Lausanne", 6.63, 46.52],
+    ["Lugano", 8.95, 46.0], ["St. Gallen", 9.37, 47.42], ["Chur", 9.53, 46.85], ["Sion", 7.36, 46.23], ["Zermatt", 7.75, 46.02],
+    ["Schaffhausen", 8.63, 47.7], ["Kreuzlingen", 9.17, 47.65], ["Chiasso", 9.03, 45.84], ["Scuol", 10.3, 46.8],
+  ] as const)("%s 屬於瑞士", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).toBe("CH");
+  });
+  it.each([
+    ["Annemasse（法國）", 6.24, 46.19], ["Konstanz（德國）", 9.17, 47.67], ["Como（義大利）", 9.08, 45.81], ["Vaduz（列支敦斯登）", 9.52, 47.14],
+    ["Lörrach（德國）", 7.66, 47.61], ["Büsingen（德國飛地）", 8.69, 47.697], ["Campione d'Italia（義大利飛地）", 8.97, 45.97],
+  ] as const)("%s 不屬於瑞士", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).not.toBe("CH");
+  });
+
+  // 盧森堡第 0 波（2026-12-01）：判國框 74 個、格網涵蓋 99.41%；邊境城鎮也要判成 LU，對岸德、法、比城鎮不判成 LU
+  it.each([
+    ["Luxembourg", 6.13, 49.61], ["Esch-sur-Alzette", 5.98, 49.495], ["Schengen", 6.365, 49.47], ["Wasserbillig", 6.5, 49.715],
+    ["Echternach", 6.42, 49.81], ["Clervaux", 6.03, 50.055], ["Vianden", 6.205, 49.935], ["Huldange", 6.015, 50.163],
+    ["Differdange", 5.89, 49.525], ["Remich", 6.367, 49.545], ["Ettelbruck", 6.1, 49.85],
+  ] as const)("%s 屬於盧森堡", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).toBe("LU");
+  });
+  it.each([
+    ["Perl（德國）", 6.383, 49.473], ["Trier（德國）", 6.64, 49.75], ["Thionville（法國）", 6.17, 49.36], ["Arlon（比利時）", 5.815, 49.683], ["Ouren（比利時）", 6.135, 50.14],
+  ] as const)("%s 不屬於盧森堡", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).not.toBe("LU");
+  });
+
+  // 荷蘭第 0 波（2026-12-01）：歐洲本土與 Wadden 群島歸荷蘭；比利時、德國邊境城鎮不在 NL（Baarle-Hertog 比利時飛地是已知限制，不測）
+  it.each([
+    ["Amsterdam", 4.9, 52.37], ["Rotterdam", 4.48, 51.92], ["Den Haag", 4.31, 52.08], ["Groningen", 6.57, 53.22], ["Maastricht", 5.69, 50.85],
+    ["Vaals", 6.02, 50.77], ["Kerkrade", 6.06, 50.87], ["Cadzand", 3.41, 51.37], ["Nieuweschans", 7.209, 53.182], ["Texel", 4.8, 53.05],
+    ["Schiermonnikoog", 6.2, 53.48], ["Baarle-Nassau", 4.93, 51.44], ["Eijsden", 5.72, 50.78], ["Hulst", 4.05, 51.28],
+  ] as const)("%s 屬於荷蘭", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).toBe("NL");
+  });
+  it.each([
+    ["Antwerpen（比利時）", 4.4, 51.22], ["Aachen（德國）", 6.08, 50.78], ["Emden（德國）", 7.21, 53.37], ["Knokke（比利時）", 3.29, 51.35],
+    ["Liège（比利時）", 5.57, 50.63], ["Gronau（德國）", 7.04, 52.21], ["Borkum（德國）", 6.68, 53.59],
+  ] as const)("%s 不屬於荷蘭", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).not.toBe("NL");
   });
 
   // 挪威第 0 波（2026-12-01）：本土歸挪威；瑞典、芬蘭、俄羅斯邊境與 Svalbard、Jan Mayen 不在 NO
