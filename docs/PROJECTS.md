@@ -1,7 +1,7 @@
 # 專案追蹤總表
 
 > **現況入口（單一入口）**：開場先讀本檔上半部（現在最該注意＋進行中／待拍板），需要細節再查 BACKLOG 對應主題群。一列一專案，只放指標，不重抄細節。
-> 最後盤點：2026-12-03 台灣圖層收尾（禁菸補點 #1360、事故表重發、道路挖掘 VM 部署）。前次：2026-12-02 v2.53.0 發版（地球總覽、2026 交通事故、日韓滑雪與台灣新圖層；領土格「狀態」大類、鄉鎮統計 6 層）。前一次：2026-12-01 v2.52.0 發版（荷蘭、瑞士、盧森堡圖層，國家選單搜尋與依洲分組）。
+> 最後盤點：2026-12-03 v2.54.0 發版（國道車速回放、雨水下水道真實管徑、全球滑雪三層、禁菸場所補點、30 天地圖挑戰 Day 24／25／27 筆記）。前次：2026-12-02 v2.53.0 發版（地球總覽、2026 交通事故、日韓滑雪與台灣新圖層；領土格「狀態」大類、鄉鎮統計 6 層）。
 > 自動檢查：`npm run check:entry-docs`（規則與標記寫法見 [memory README](../.claude/memory/README.md)「入口文件自動檢查」）；期限過了要寫〔結果 YYYY-MM-DD：…〕或刪列（過期只警告、不讓 CI 紅；開場 hook 會提醒）。
 
 與其他文件的分工（mini-taiwan-pulse 是整個 Pulse 生態系的總 PM）：
@@ -71,7 +71,7 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 - 發版：v2.45.0（11-24）、v2.46.0（11-25）、v2.47.0（11-27）、v2.48.0／v2.49.0／v2.50.0（11-29）都已發布，範圍見 CHANGELOG 與 STATUS。
 - 全台 H3 領土格：v2.50.0 的 10 大類＋6 軸雷達已上線；「狀態」大類五題（資料 20261201）已合 develop、未發版；下一步 TERR-1 下一批狀態問題。
 - 2026 選舉：投票日 11-28 已過；活動地圖最終版轉站主私人檔（OWD-4，#1277 待發版）；開票結果隨 v2.50.0 上線，12-04 後中選會公告再複驗。
-- 高公局補接：六個靜態圖層與加油站國道欄位隨 v2.47.0 上線（正式站目視 FWY-4（見 VIS-PACK-1） 未做）；車速回放 FWY-1 已合 develop（#1354，未發版）、排程 FWY-2 已部署驗收中。
+- 高公局補接：六個靜態圖層與加油站國道欄位隨 v2.47.0 上線（正式站目視 FWY-4（見 VIS-PACK-1） 未做）；車速回放 FWY-1 隨 v2.54.0 發布（#1354）、排程 FWY-2 已部署驗收中。
 - 國際新聞：7 天完整載入與月檔隨 v2.46.0 上線；每月回看掛時間範圍選單（GNEWS-6 甲，待做）；語意版「同一故事」圈已合 develop 待發版，收集器每小時寫連結（GNEWS-10）。
 - 收集器：台電與水利署來源 11-27 起失敗（COL-PWR-WRA-1）；微型感測器觀測時間停在 09-01（COL-MICRO-1）。
 
@@ -146,7 +146,7 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 |---|---|---|---|---|---|---|
 | 高公局開放資料補接 | 🟡 | 北極星:好用 | 六個靜態圖層 #1244、加油站國道欄位 #1256 已隨 v2.47.0 發布（正式站目視 FWY-4（見 VIS-PACK-1） 未做）；車速回放資料包與更新程式已備妥（analytics #468，2026-10-21 起） | 車速回放前端圖層；每日抓取排程（步驟草案給站主看）；排好前手動跑更新（停在 11-26，見有期限的事）；倉庫重組等站主 | BACKLOG FWY-1～FWY-2；`../taipei-gis-analytics/pipelines/transportation/freeway_gantry_replay/README.md` | 2026-11-30 |
 | 古地圖（臺灣百年歷史地圖） | 🟡 | 底線:授權 | 11-06 改公開（v2.26.0）；#882 拆成歷史底圖 6 層隨 v2.27.0 上線（85 張，CC BY-NC）；11-12 正式站目視通過（v2.36.1） | 主站 CSP enforcing 時補 gis.sinica.edu.tw；授權信：**使用者 2026-11-08 決定暫不寄，不要再催**（研究成果搬進 git 已於 11-09 完成） | `src/data/historicalMapSinica.ts` | 2026-11-10 |
-| 30 天地圖挑戰（#30DayMapChallenge） | 🟡 | 內容:挑戰日 | Day 4–6、Day 8 圖層已公開；Day 7、Day 8 獨立站（mapchallenge-mrt／mapchallenge-utopia.itsmigu.com）；部落格總覽頁與 Day 3–7 文章已上線；Day 8 圖層隨 v2.32.0（河濱口徑）、Day 8 文章 #957、Day 9 城鄉圖層 #972（下拉切 10 指標，素材 analytics docs/topic-research/mapchallenge_2026_day09_urban_rural/）已分別隨 v2.33.0／v2.34.0 發布；所有文章文末有資料來源（#959）；analytics #330 已合；Day 21 OSM（雙北＋基隆道路畫進 OSM 的年份）圖層 #1147 已隨 v2.43.0 發布（上游 analytics #429、pulse-data #146；PMTiles 已上傳 S3 並同步 R2），動畫在 map-atelier `osm-growth-v1`；Day 24（交通可及性）、25（公共運輸時間地形圖）、27（渲染流程＋精華影片）文章 #1366（12-03 已合 develop，未發版） | 發版後正式站驗收 Day 24／25／27 三篇；Day 25 的 321 km²、Day 27 防災資訊網 API 條款仍〔待確認〕；發版後正式站目視 Day 8 文章與 Day 9 圖層（圖例、popup、指標切換）、Day 21 OSM 圖層（年份拉桿、只看當年新增、popup）；HIST-4 Day 6 正式站重拍；主站分享網址記方案與步速（#1142 已隨 v2.43.0 發布） | CHANGELOG v2.23.0～v2.32.0；`src/blog/mapChallenge.ts`；`docs/features/blog/article-plan.md` | 2026-12-03 |
+| 30 天地圖挑戰（#30DayMapChallenge） | 🟡 | 內容:挑戰日 | Day 4–6、Day 8 圖層已公開；Day 7、Day 8 獨立站（mapchallenge-mrt／mapchallenge-utopia.itsmigu.com）；部落格總覽頁與 Day 3–7 文章已上線；Day 8 圖層隨 v2.32.0（河濱口徑）、Day 8 文章 #957、Day 9 城鄉圖層 #972（下拉切 10 指標，素材 analytics docs/topic-research/mapchallenge_2026_day09_urban_rural/）已分別隨 v2.33.0／v2.34.0 發布；所有文章文末有資料來源（#959）；analytics #330 已合；Day 21 OSM（雙北＋基隆道路畫進 OSM 的年份）圖層 #1147 已隨 v2.43.0 發布（上游 analytics #429、pulse-data #146；PMTiles 已上傳 S3 並同步 R2），動畫在 map-atelier `osm-growth-v1`；Day 24（交通可及性）、25（公共運輸時間地形圖）、27（渲染流程＋精華影片）文章 #1366（隨 v2.54.0 發布） | 發版後正式站驗收 Day 24／25／27 三篇；Day 25 的 321 km²、Day 27 防災資訊網 API 條款仍〔待確認〕；發版後正式站目視 Day 8 文章與 Day 9 圖層（圖例、popup、指標切換）、Day 21 OSM 圖層（年份拉桿、只看當年新增、popup）；HIST-4 Day 6 正式站重拍；主站分享網址記方案與步速（#1142 已隨 v2.43.0 發布） | CHANGELOG v2.23.0～v2.32.0；`src/blog/mapChallenge.ts`；`docs/features/blog/article-plan.md` | 2026-12-03 |
 | G27 臺北市局處公務統計 | 🟡 | 北極星:好用 | 部分隨 v2.13.0 上線 | BLOG-V（見 VIS-PACK-1） 目視；PDF 獨有表 | candidates/G27；BACKLOG VIS-PACK-1 | 2026-10-24 |
 | G32 熱島與高溫曝露 | 🟡 | 北極星:好用 | queued；涼適點、熱傷害排進 TWL-5 第二批 | TWL-5 災害暴露組（使用者說晚點再處理） | candidates/G32；BACKLOG TWL-5 | 2026-10-29 |
 
