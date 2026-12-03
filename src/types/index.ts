@@ -279,6 +279,7 @@ export type ExpandableLayerKey =
   | "safetyAlerts"
   | "roadEvents"
   | "roadCongestion"
+  | "freewayGantryReplay"
   | "busLive"
   | "waterBasins"
   | "waterRivers"
@@ -301,6 +302,7 @@ export type ExpandableLayerKey =
   | "floodSensor"
   | "floodSensorIsochrone"
   | "taipeiSewer"
+  | "stormDrainage"
   | "taipeiEvacuate"
   | "taipeiPumb"
   | "precipRaster"
@@ -866,7 +868,7 @@ export interface FeatureInfo {
     | "fire119Live" | "pbsRoadEventsLive"
     | "dengueCluster" | "navNotice" | "tideSwellAlert"
     | "aisstreamVessel" | "gfwVesselPresence" | "gfwHourlyGrid" | "gfwHourlyTrack" | "gfwFishingEffort" | "gfwDarkVessel"
-    | "roadEvent" | "roadCongestion" | "freewayCongestion"
+    | "roadEvent" | "roadCongestion" | "freewayCongestion" | "freewayGantryReplay"
     | "provincialRoad" | "highway" | "cyclingRoute" | "railRoutes"
     | "fireEvent" | "fireStation" | "fireHydrant" | "fireIsochrone"
     | "livestockFarm" | "livestockSlaughter" | "livestockFeed" | "livestockMarket"
@@ -925,6 +927,7 @@ export interface FeatureInfo {
     | "waterProtectionZones"
     | "floodSensor" | "floodSensorIsochrone"
     | "taipeiSewer" | "taipeiEvacuate" | "taipeiPumb"
+    | "stormDrainage"
     | "wasteFacility" | "wasteDisposalPoint" | "wasteCleaningSquad"
     // 靜態全台 73,060 清運點位
     | "wasteStopsStatic"
@@ -1662,6 +1665,8 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   transitAlerts: boolean;
   safetyAlerts: boolean;
   roadEvents: boolean;    // TDX 即時路況（live_freeway/highway/city + event_city 預告）
+  /** 國道車速回放（FWY-1）：ETC 門架間 5 分鐘車速＋門架車流量，每日一包、跟時間軸 */
+  freewayGantryReplay: boolean;
   roadCongestion: boolean; // 省道路況 v1（TDX live_highway；PMTiles 幾何 + feature-state 染色）
   cwaCloudImagery: boolean;
   cwaRadarImagery: boolean;
@@ -1720,6 +1725,7 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   floodSensor: boolean;          // USWG 都市淹水感測器（即時 depth_cm，1999 站）
   floodSensorIsochrone: boolean; // 雙北 USWG 3-min 步行等時圈（PMTiles，依站即時 depth 著色）
   taipeiSewer: boolean;          // 北市雨水下水道水位 233 站（10min，wic.gov.taipei）
+  stormDrainage: boolean;        // 雨水下水道管線＋人孔（北、桃、嘉義市；依真實管徑畫，靜態 PMTiles）
   taipeiEvacuate: boolean;       // 北市疏散門 35 站（10min，gate state）
   taipeiPumb: boolean;           // 北市抽水站 97 站（10min，含 risk_ratio 警戒）
   precipRaster: boolean;         // 水利署 IoT 累積雨量柵格 PNG（1/3/6/24h dropdown）

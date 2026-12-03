@@ -97,6 +97,7 @@ import { BUS_CROWDING_REPRESENTATIVE_COLOR } from "./busCrowdingSimTypes";
 import { BUS_CROWDING_SIM_ASSETS } from "./busCrowdingSimAssets";
 import { TRANSIT_REACH_COLOR } from "./transitReachTypes";
 import { FREEWAY_TDCS_SIM_COLOR } from "./freewayTdcsSimTypes";
+import { FREEWAY_GANTRY_COLOR } from "./freewayGantryReplayTypes";
 import { TRANSIT_ACCESS_COLOR } from "./transitAccessTypes";
 import { MAPCHALLENGE_DAY04_COLOR } from "./mapchallengeDay04Types";
 import { MAPCHALLENGE_DAY05_COLOR } from "./mapchallengeDay05Types";
@@ -10136,6 +10137,38 @@ const STATIC_LAYER_MANIFEST = {
     topics: ["水資源", "下水道", "台北", "即時"],
   },
 
+  stormDrainage: {
+    key: "stormDrainage",
+    country: "TW", section: { theme: "水資源 Water", group: "點位" },
+    ...layerName({ zh: "雨水下水道（真實管徑）", alt: "Storm Drains (1:1)" }),
+    expandable: true,
+    color: "#22d3ee",
+    icon: Spline,
+    upstream: {
+      status: "verified",
+      datasets: [
+        { datasetId: "storm_drainage_pipes", confidence: "HIGH" },
+        { datasetId: "storm_drainage_manholes", confidence: "HIGH" },
+      ],
+      processing: "analytics water_resources/storm_drainage_pipes/01_build.py：2026-12-02 重打 data.gov.tw 145829／25914／52453（管線 31,434 段）＋128497／25924／52454（人孔 32,817 個）；桃園用 2024-06 第二個 resource。寬度 w_m（圓管直徑、箱涵寬）與 wd＝w_m÷cos(緯度) 供 1:1 畫線；PMTiles z6–16，人孔 z14 起、不含北市虛人孔。",
+      note: "只涵蓋臺北市、桃園市、嘉義市。桃園圓管直徑由『管徑寬度 0.1 占位＋管徑高度』推定；管徑缺 927 段畫虛線。人孔孔蓋大小只有嘉義市有來源值，其他以 0.6 m 假設。北市日期欄是建檔日、不是鋪設日。",
+    },
+    dataClass: "B",
+    source: {
+      kind: "pmtiles",
+      sourceId: "storm-drainage",
+      url: "./geo/storm_drainage_20261202.pmtiles",
+      sourceLayer: "storm_drainage",
+      minzoom: 6,
+      maxzoom: 16,
+    },
+    legend: "stormDrainage",
+    popup: "stormDrainage",
+    params: { count: 2, kinds: ["slider", "slider"] },
+    description: "臺北市、桃園市、嘉義市雨水下水道管線與人孔：拉到最近時，地圖上的管寬就是地底真實管徑（1:1）；拉遠保留最小寬度、依管徑分粗細。",
+    topics: ["水資源", "下水道", "雨水下水道", "排水", "管線", "人孔", "台北", "桃園", "嘉義"],
+  },
+
   taipeiEvacuate: {
     key: "taipeiEvacuate",
     country: "TW", section: { theme: "水資源 Water", group: "點位" },
@@ -12521,6 +12554,57 @@ const STATIC_LAYER_MANIFEST = {
     params: { count: 2, kinds: ["slider", "slider"] },
     description: "國道路段壅塞等級（依時間軸逐快照染色）",
     topics: ["交通", "即時", "壅塞", "國道"],
+  },
+
+  freewayGantryReplay: {
+    key: "freewayGantryReplay",
+    // FWY-1：長期時間條「每日數值＋可展開成當天」（STANDARD.md §5，站主 2026-12-02 拍板）：
+    // 時間條每天一根（全國塞車公里·小時），點某天展開成那天 0–24 時（5 分鐘一格）逐格回放；不跟即時時間軸。
+    country: "TW", section: { theme: "交通 Move", group: "即時監控" },
+    ...layerName({ zh: "國道車速回放", alt: "Freeway Speed Replay" }),
+    expandable: true,
+    color: FREEWAY_GANTRY_COLOR,
+    icon: Gauge,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "freeway_gantry_replay", confidence: "HIGH" }],
+      processing: "交通部高速公路局「交通資料庫」TDCS M05A（門架間各車種中位數車速＋車數）、M03A（門架各車種通過量），5 分鐘；taipei-gis-analytics pipelines/transportation/freeway_gantry_replay 每日一包（最近約 3–4 天為初步數字）。線形：OpenStreetMap（© OpenStreetMap contributors）沿國道與匝道拓樸；門架座標：高公局國道計費門架座標及里程牌價表（data.gov.tw 21165）",
+      note: "分析倉庫：pulse-data registry freeway_gantry_replay（表 ds_transportation_freeway_gantry_replay，每小時×門架對、車種成欄、只收定稿日、每 30 天重發；2026-12-02 發包）。地圖用的 5 分鐘每日包在 R2 freeway-gantry/v1/。M05A＝data.gov.tw 37757、M03A＝37751。",
+    },
+    dataClass: "D",
+    source: {
+      kind: "custom",
+      note: "useFreewayGantryReplayLayer 自建 geojson source（無 OVERLAY_REGISTRY entry）：讀 R2 data.itsmigu.com/freeway-gantry/v1/index.json → network/pairs.<hash>.geojson、gantries.<hash>.geojson（一次）→ 時間軸那天的 days/<YYYYMMDD>.<hash>.json＋.bin.gz（約 1.5 MB，DecompressionStream 解壓）；feature-state 染色，promoteId pair／gantry。DEV 可用 VITE_FREEWAY_GANTRY_BASE 覆寫。契約：analytics freeway_gantry_replay/frontend-contract.md",
+    },
+    legend: "freewayGantryReplay",
+    popup: "freewayGantryReplay",
+    params: { count: 5, kinds: ["slider", "slider", "select", "select", "toggle"] },
+    description: "國道 ETC 門架間每 5 分鐘車速回放（綠→紅），可切車種、看門架車流量；點一段看車速、車流與推算的通過時間。資料：交通部高速公路局「交通資料庫」；線形 © OpenStreetMap contributors。",
+    topics: ["交通", "國道", "車速", "壅塞", "時間軸"],
+    longTerm: {
+      kind: "dailyValue",
+      // 回補起點 2026-10-21（analytics README）；每日更新
+      coverage: { start: "2026-10-21", end: "ongoing" },
+      granularity: "day",
+      data: {
+        form: "series",
+        file: "https://data.itsmigu.com/freeway-gantry/v1/index.json",
+        intraday: {
+          index: "https://data.itsmigu.com/freeway-gantry/v1/index.json",
+          dayFile: "days/<YYYYMMDD>.<hash>.json＋.bin.gz（實際檔名讀 index days[].meta／bin）",
+          slotMinutes: 5,
+          slotsPerDay: 288,
+          slotAnchor: "start",
+          timeZone: "Asia/Taipei",
+          provisionalField: "days[].provisional",
+          valueField: "days[].congested_km_h",
+          note: "車速 255、車量 65535＝該格沒資料（不是 0）；車速缺＋車量 0＝沒車通過。最近約 3 天為即時版（初步數字），資料日 +3 天清晨由官方更新版整天覆蓋。",
+        },
+        note: "每日數值＝全部車種車速 < 40 km/h 的時段 × 門架對線形長度 × 5/60 加總（公里·小時），由 analytics pipeline 寫進 index days[].congested_km_h；前端不自己算，沒有這欄畫斜線。",
+      },
+      summable: true,
+      breaks: [],
+    },
   },
 
   freewayTdcsSim: {

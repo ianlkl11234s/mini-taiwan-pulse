@@ -32,7 +32,7 @@ import {
   RiverLevelPanel, GroundwaterPanel, FloodSensorPanel, RainGaugePanel, BridgeRainPanel,
   WaterReservoirPolyPanel, LakesPondsPanel, WaterFloodHazardPanel,
   IotWraRiverPanel, IotWraStructurePanel,
-  WaterBasinsPanel, WaterRiversPanel, WaterLeveesPanel, WaterCanalsPanel,
+  WaterBasinsPanel, WaterRiversPanel, WaterLeveesPanel, WaterCanalsPanel, StormDrainagePanel,
   WaterProtectionZonesPanel,
 } from "./waterPanels";
 import { TaipeiSewerPanel, TaipeiPumbPanel, TaipeiEvacuatePanel } from "./taipeiWicPanels";
@@ -44,6 +44,7 @@ import {
   RoadCongestionPanel, FreewayCongestionPanel,
   ProvincialRoadPanel, HighwayPanel, CyclingRoutePanel,
 } from "./roadPanels";
+import { FreewayGantryReplayPanel } from "./freewayGantryReplayPanels";
 import { AqiStationPanel, MicroSensorPanel, TemperatureGridPanel, RasterProbePanel } from "./airPanels";
 import {
   WasteFacilityPanel, WasteDisposalPointPanel, WasteCleaningSquadPanel, WasteStopsStaticPanel,
@@ -288,6 +289,7 @@ export const PANEL_REGISTRY: Partial<Record<FeatureInfo["layerType"], FC<PanelPr
   roadEvent: RoadEventPanel,
   roadCongestion: RoadCongestionPanel,
   freewayCongestion: FreewayCongestionPanel,
+  freewayGantryReplay: FreewayGantryReplayPanel,
   provincialRoad: ProvincialRoadPanel,
   highway: HighwayPanel,
   cyclingRoute: CyclingRoutePanel,
@@ -314,6 +316,7 @@ export const PANEL_REGISTRY: Partial<Record<FeatureInfo["layerType"], FC<PanelPr
   waterRivers: WaterRiversPanel,
   waterLevees: WaterLeveesPanel,
   waterCanals: WaterCanalsPanel,
+  stormDrainage: StormDrainagePanel,
   waterProtectionZones: WaterProtectionZonesPanel,
   floodSensor: FloodSensorPanel,
   floodSensorIsochrone: FloodSensorPanel,
@@ -741,6 +744,7 @@ export const HEADER_LABELS = extensibleRecord("featureHeaderLabels", {
   roadEvent: "即時路況",
   roadCongestion: "省道路況",
   freewayCongestion: "國道壅塞",
+  freewayGantryReplay: "國道車速回放",
   provincialRoad: "省道",
   highway: "國道",
   cyclingRoute: "自行車道",
@@ -766,6 +770,7 @@ export const HEADER_LABELS = extensibleRecord("featureHeaderLabels", {
   waterRivers: "河川",
   waterLevees: "堤防 / 護岸",
   waterCanals: "灌排渠道",
+  stormDrainage: "雨水下水道",
   waterProtectionZones: "自來水保護區與地下水管制",
   floodSensor: "都市淹水感測器",
   floodSensorIsochrone: "淹水 3 分步行圈",

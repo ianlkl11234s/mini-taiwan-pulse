@@ -65,6 +65,7 @@ import {
 } from "./busCrowdingSimTypes";
 import { MICRO_SENSOR_MODES } from "./microSensorTypes";
 import { FREEWAY_TDCS_COLOR_MODES, FREEWAY_TDCS_COLOR_MODE_LABELS, FREEWAY_TDCS_VT_NAMES, FREEWAY_TDCS_VT_VALUES } from "./freewayTdcsSimTypes";
+import { FREEWAY_GANTRY_MODES, FREEWAY_GANTRY_MODE_LABELS, FREEWAY_GANTRY_VEHICLES, FREEWAY_GANTRY_VEHICLE_LABELS } from "./freewayGantryReplayTypes";
 import {
   TRANSIT_REACH_CLOCK_ID, TRANSIT_REACH_GRID_METRICS, TRANSIT_REACH_GRID_METRIC_LABELS, TRANSIT_REACH_GRID_VIEWS, TRANSIT_REACH_GRID_VIEW_LABELS,
   TRANSIT_REACH_MODES, TRANSIT_REACH_MODE_LABELS, TRANSIT_REACH_ORIGIN_PROVIDER, TRANSIT_REACH_RANGES, TRANSIT_REACH_RANGE_LABELS,
@@ -1813,6 +1814,19 @@ const STATIC_LAYER_PARAMS_SPEC = {
     { kind: "slider", name: "freewayTdcsSimWidth", labelPrefix: "線寬", labelSuffix: " px", digits: 1, default: 2, min: 0.5, max: 6, step: 0.5 },
     scaleSlider("freewayTdcsSimSize", 1),
   ],
+  freewayGantryReplay: [
+    opacitySlider("freewayGantryReplayOpacity", 0.9),
+    { kind: "slider", name: "freewayGantryReplayWidth", labelPrefix: "線寬", digits: 1, default: 1, min: 0.5, max: 3, step: 0.1 },
+    {
+      kind: "select", category: "data", name: "freewayGantryReplayMode", label: "顯示", default: "speed",
+      options: FREEWAY_GANTRY_MODES.map((value) => ({ value, label: FREEWAY_GANTRY_MODE_LABELS[value] })), out: null,
+    },
+    {
+      kind: "select", category: "data", name: "freewayGantryReplayVehicle", label: "車種", default: "all",
+      options: FREEWAY_GANTRY_VEHICLES.map((value) => ({ value, label: FREEWAY_GANTRY_VEHICLE_LABELS[value] })), out: null,
+    },
+    { kind: "toggle", category: "data", name: "freewayGantryReplayCross", label: "顯示系統交流道轉接段", default: false, out: null },
+  ],
   roadCongestion: [
     { kind: "slider", name: "roadCongestionWidth", labelPrefix: "寬度", digits: 1, default: 1, min: 0.3, max: 3, step: 0.1 },
     opacitySlider("roadCongestionOpacity", 0.85),
@@ -2489,6 +2503,11 @@ const STATIC_LAYER_PARAMS_SPEC = {
     opacitySlider("floodSensorOpacity", 1.0),
   ],
   floodSensorIsochrone: [opacitySlider("floodSensorIsochroneOpacity", 0.55)],
+  stormDrainage: [
+    // 只放大「拉遠時的最小寬度／人孔最小半徑」；拉近後的真實尺寸（1:1）不受影響
+    { kind: "slider", name: "stormDrainageMinScale", labelPrefix: "大小", digits: 1, default: 1.0, min: 0.5, max: 3, step: 0.1 },
+    opacitySlider("stormDrainageOpacity", 0.9),
+  ],
   taipeiSewer: [
     { kind: "slider", name: "taipeiSewerScale", labelPrefix: "大小", digits: 2, default: 1.0, min: 0.5, max: 3, step: 0.1 },
     opacitySlider("taipeiSewerOpacity", 0.85),
