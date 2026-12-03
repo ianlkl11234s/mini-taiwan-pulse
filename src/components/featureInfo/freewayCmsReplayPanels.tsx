@@ -62,7 +62,7 @@ export function FreewayCmsReplayPanel({ props }: { props: Record<string, unknown
   const curRef = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
     const list = listRef.current, cur = curRef.current;
-    if (list && cur) list.scrollTop = cur.offsetTop - list.offsetTop - list.clientHeight / 2 + cur.clientHeight / 2;
+    if (list && cur) list.scrollTop = cur.offsetTop - list.clientHeight / 2 + cur.clientHeight / 2;
   }, [id, slot]);
 
   const road = board?.road ?? (typeof props.road === "string" ? props.road : "");

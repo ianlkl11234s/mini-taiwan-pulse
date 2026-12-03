@@ -52,7 +52,7 @@ function radius(size: number): ExpressionSpecification {
   ] as unknown as ExpressionSpecification;
 }
 function eventRadius(size: number): ExpressionSpecification {
-  return ["interpolate", ["linear"], ["zoom"], 6, 3.2 * size, 9, 4.2 * size, 12, 6 * size, 15, 8.5 * size] as unknown as ExpressionSpecification;
+  return ["interpolate", ["linear"], ["zoom"], 6, 2.4 * size, 9, 3.6 * size, 12, 6 * size, 15, 8.5 * size] as unknown as ExpressionSpecification;
 }
 function dotOpacity(opacity: number): ExpressionSpecification {
   return ["case", HOLLOW, 0, ["==", K, CMS_KIND.notice], 0.7 * opacity, opacity] as unknown as ExpressionSpecification;

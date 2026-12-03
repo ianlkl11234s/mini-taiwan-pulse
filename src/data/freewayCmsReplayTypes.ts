@@ -70,7 +70,7 @@ export const CMS_LED = {
   bg: "#06060a",
   frame: "#24262c",
   /** 點陣感：每格一個圓孔，孔外壓暗 */
-  dotMask: "radial-gradient(circle, rgba(6,6,10,0) 42%, rgba(6,6,10,0.78) 78%)",
+  dotMask: "radial-gradient(circle, rgba(6,6,10,0) 42%, rgba(6,6,10,0.55) 80%)",
 } as const;
 
 export function cmsKindName(code: number): CmsKindName {
