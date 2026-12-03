@@ -2522,3 +2522,21 @@ DATA_SCOPE（12 assets＋coverage＋privacy boundary）／PRINCIPLES（wrap-up v
 ### Memory output
 
 - `docs/PROJECTS.md` 30 天地圖挑戰列。
+
+## 2026-11-30～12-03 台灣圖層：菸害、便民據點、115 年事故、道路挖掘
+
+### What happened
+
+- 盤點後分三批：批 1 菸害與便民據點、批 2 115 年事故與臺中 A3（皆隨 v2.53.0 上線）、批 3 道路挖掘（Supabase 37 天＋HiCloud VM 每 30 分鐘，12-03 部署；前端 #1359 等 12-04 確認後合併）。12-03 另補禁菸 69 點（#1360）、事故兩表移除 monthly_completeness 列並重發包。計畫書 `.gis-agent-system/projects/2026-12-01-tw-layers-tobacco-civic/`。
+
+### Lessons
+
+- 站主要求決策題寫清楚（每題先說要決定什麼、白話背景、不決定會怎樣、選項標推薦、可回哪句、每次全列）；照做後回覆變快。題目背後的事實（例如程序何時結束）要先有第一手證據，錯了要主動更正並重問。
+- 測試結果與 commit 不要用 `pytest … | tail && git commit` 串接：管線吃掉 pytest 的失敗碼，測試紅也照樣 commit（12-03 因此多了一組 commit＋revert）。
+- 主 checkout 落後時，發包改用 origin/master 新 worktree＋hardlink gitignored 資料檔，先核 sha256 與 manifest 一致再發，不加 `--allow-stale`。
+- 小 VM 部署：先量 25 分鐘可用記憶體曲線、峰值實測（55～69 MB），再把 MemoryMax 與跳過門檻依實測收緊／放寬，比照設計書門檻硬套更實際。
+
+### Memory output
+
+- BACKLOG TWL-19、PROJECTS 有期限的事 12-04、INCIDENTS 12-03、STATUS 待發版。
+
