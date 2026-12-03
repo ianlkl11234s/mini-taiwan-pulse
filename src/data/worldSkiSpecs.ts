@@ -20,6 +20,8 @@ export type WorldSkiKey = (typeof WORLD_SKI_KEYS)[number];
 export const WORLD_SKI_COUNTS = { areasPolygon: 3338, areasPointOnly: 1456, areasGenerated: 5189, runs: 217862, lifts: 33414 };
 
 const GENERATED = "#8aa4c8";
+/** 越野雪道不用 CYAN：與營運中雪場點同色，z7 起兩者疊在一起分不開（2026-12-03 截圖檢查） */
+const NORDIC = "#bef264";
 const fmt = (n: number) => n.toLocaleString();
 const loading = (zh: string, en: string, ja: string) => l3(`全球${zh}載入中`, `Loading world ${en}`, `世界の${ja}を読み込み中`);
 
@@ -94,7 +96,7 @@ function build(): PhLayerSpec<WorldSkiKey>[] {
       cat("advanced", ["advanced"], RUN_BLACK, "上級（現場多標黑色，地圖畫淺灰）", "Advanced (usually black on site; light grey on map)", "上級（現地は黒が多い、地図は薄い灰色）"),
       cat("freeride", ["freeride"], RUN_ORANGE, "自由滑行（非整備，橘）", "Freeride / ungroomed (orange)", "フリーライド（非圧雪、橙）"),
       cat("unknown", ["unknown"], GREY, "未標難度（虛線）", "Difficulty not tagged (dashed)", "難易度未記載（破線）"),
-      cat("nordic", ["nordic"], CYAN, "越野滑雪道", "Nordic trail", "クロスカントリーコース"),
+      cat("nordic", ["nordic"], NORDIC, "越野滑雪道", "Nordic trail", "クロスカントリーコース"),
       cat("other_use", ["other_use"], VIOLET, "雪橇、雪地健行等", "Sled, snow hike, etc.", "そり・スノーハイクなど"),
     ],
     dashLabel: null,
@@ -162,6 +164,8 @@ function build(): PhLayerSpec<WorldSkiKey>[] {
 }
 
 export const WORLD_SKI_SPECS = build();
+/** 雪場點預設縮小：z7 起拉近時點會蓋住底下的雪道線 */
+export const WORLD_SKI_SCALE_DEFAULT = 0.7;
 
 export const WORLD_SKI_SOURCE_INFO = skiSourceInfo(WORLD_SKI_SPECS);
 

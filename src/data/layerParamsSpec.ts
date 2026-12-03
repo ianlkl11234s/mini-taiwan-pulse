@@ -57,7 +57,7 @@ import {
 } from "./urbanOpenSpaceTypes";
 import { CULTURAL_FACILITY_TYPES, CULTURAL_MUSEUM_TYPES } from "./cultureTypes";
 import { URBAN_FORM_GRID_MODES } from "./urbanFormGridTypes";
-import { WORLD_SKI_SPECS, type WorldSkiKey } from "./worldSkiSpecs";
+import { WORLD_SKI_SCALE_DEFAULT, WORLD_SKI_SPECS, type WorldSkiKey } from "./worldSkiSpecs";
 import { skiCatOptions } from "./skiLayerShared";
 import {
   BUS_CROWDING_SCENARIOS, BUS_CROWDING_SCENARIO_LABELS, BUS_CROWDING_SIM_CLOCK_ID, BUS_CROWDING_DEFAULT_VERSION, BUS_CROWDING_VERSIONS, BUS_CROWDING_VERSION_LABELS,
@@ -1194,7 +1194,7 @@ function worldSkiParams(): Record<WorldSkiKey, LayerParamSpec[]> {
   return Object.fromEntries(WORLD_SKI_SPECS.map((spec) => [spec.key, [
     categoryMultiSelect(spec.key, skiCatOptions(spec)),
     opacitySlider(`${spec.key}Opacity`, spec.opacity ?? 0.85),
-    ...(spec.parts.some((p) => p.geom === "point") ? [scaleSlider(`${spec.key}Scale`, 1)] : []),
+    ...(spec.parts.some((p) => p.geom === "point") ? [scaleSlider(`${spec.key}Scale`, WORLD_SKI_SCALE_DEFAULT)] : []),
   ]])) as Record<WorldSkiKey, LayerParamSpec[]>;
 }
 

@@ -2,7 +2,7 @@
 // 世界圖層，不放國家包；與日韓滑雪層（jpSki*／krSki*）範圍重疊，倉庫標 DISPLAY_ONLY。
 import type { FC } from "react";
 import type { PhLayerSpec } from "../../data/intlLayerShared";
-import { WORLD_SKI_SPECS, type WorldSkiKey } from "../../data/worldSkiSpecs";
+import { WORLD_SKI_SCALE_DEFAULT, WORLD_SKI_SPECS, type WorldSkiKey } from "../../data/worldSkiSpecs";
 import { PhSpecLegend } from "../../components/legend/intlSpecLegend";
 import { makePhPanel } from "../../components/featureInfo/intlSpecPanel";
 import { usePhDataLayer } from "../../hooks/intlPhSpecLayers";
@@ -26,7 +26,7 @@ function makeHost(key: WorldSkiKey): LayerHostComponent {
   const Host: LayerHostComponent = ({ deps }) => {
     bumpHostRender(hookId);
     const p = useKeyOverlayParams(key);
-    usePhDataLayer(deps.mapRef, spec, deps.layerVisibility[key], p[`${key}Opacity`] ?? spec.opacity ?? 0.85, p[`${key}Scale`] ?? 1, deps.isDarkTheme, p[`${key}CategoryMask`]);
+    usePhDataLayer(deps.mapRef, spec, deps.layerVisibility[key], p[`${key}Opacity`] ?? spec.opacity ?? 0.85, p[`${key}Scale`] ?? WORLD_SKI_SCALE_DEFAULT, deps.isDarkTheme, p[`${key}CategoryMask`]);
     return null;
   };
   return Host;

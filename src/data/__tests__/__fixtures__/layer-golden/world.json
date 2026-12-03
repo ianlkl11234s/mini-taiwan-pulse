@@ -2568,13 +2568,13 @@
         "valueText": "0.85"
       },
       {
-        "label": "大小 1.0",
+        "label": "大小 0.7",
         "max": 3,
         "min": 0.3,
         "name": "大小",
         "step": 0.1,
-        "value": 1,
-        "valueText": "1.0"
+        "value": 0.7,
+        "valueText": "0.7"
       }
     ],
     "worldSkiLifts": [
