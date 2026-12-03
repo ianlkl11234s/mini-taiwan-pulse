@@ -23,6 +23,8 @@ import { useMapReadyTick } from "./useMapReadyTick";
  */
 
 const SRC = "freeway-cms-boards";
+/** 國道車速回放的線（useFreewayGantryReplayLayer），只用來判斷要不要把看板層移到上面 */
+const GANTRY_LINE_LAYER = "freeway-gantry-line";
 const LAYER_DOT = "freeway-cms-dot";
 const LAYER_EVENT = "freeway-cms-event";
 export const FREEWAY_CMS_HIT_LAYERS = [LAYER_EVENT, LAYER_DOT] as const;
@@ -51,8 +53,10 @@ function radius(size: number): ExpressionSpecification {
     6, ["*", 2.2 * size, f], 9, ["*", 3.2 * size, f], 12, ["*", 5 * size, f], 15, ["*", 7.5 * size, f],
   ] as unknown as ExpressionSpecification;
 }
+/** 只有路況與施工畫出來；其他類別半徑 0，透明的大圈才不會搶走點擊 */
 function eventRadius(size: number): ExpressionSpecification {
-  return ["interpolate", ["linear"], ["zoom"], 6, 2.4 * size, 9, 3.6 * size, 12, 6 * size, 15, 8.5 * size] as unknown as ExpressionSpecification;
+  const r = (v: number) => ["case", ["==", K, CMS_KIND.event], v * size, 0];
+  return ["interpolate", ["linear"], ["zoom"], 6, r(2.4), 9, r(3.6), 12, r(6), 15, r(8.5)] as unknown as ExpressionSpecification;
 }
 function dotOpacity(opacity: number): ExpressionSpecification {
   return ["case", HOLLOW, 0, ["==", K, CMS_KIND.notice], 0.7 * opacity, opacity] as unknown as ExpressionSpecification;
@@ -222,7 +226,17 @@ export function useFreewayCmsReplayLayer(
       applyGeometry(map);
       flush(map, true);
     }
-    return subscribeLongTermSlot(() => { const m = mapRef.current; if (m) flush(m, false); });
+    // 國道車速回放的線比看板層晚加時會蓋住看板點：車速線一出現就把看板層移到它上面（每次加入只移一次）
+    let raised = false;
+    const onStyle = () => {
+      const has = !!map.getLayer(GANTRY_LINE_LAYER);
+      if (has && !raised) { raised = true; for (const id of ALL_LAYERS) if (map.getLayer(id)) map.moveLayer(id); }
+      else if (!has) raised = false;
+    };
+    onStyle();
+    map.on("styledata", onStyle);
+    const unsubSlot = subscribeLongTermSlot(() => { const m = mapRef.current; if (m) flush(m, false); });
+    return () => { map.off("styledata", onStyle); unsubSlot(); };
   }, [visible, applyGeometry, ensureLayers, flush, mapRef, mapTick]);
 
   // ── 透明度、大小 ──
