@@ -120,6 +120,8 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   { layers: ["freewayCongestion-hit"], type: "freewayCongestion" },
   // 國道車速回放（FWY-1）：門架圓（車流量模式才顯示）排在線前面；線收透明加寬命中層 `-hit`。
   { layers: ["freeway-gantry-volume", "freeway-gantry-hit"], type: "freewayGantryReplay" },
+  // 國道看板文字回放（FWY-5）：「路況與施工」上層（較大）＋全部看板底層；排在國道車速線前面（點比線小，同開時先點到看板）。
+  { layers: ["freeway-cms-event", "freeway-cms-dot"], type: "freewayCmsReplay" },
   { layers: ["submarine-cables-line", "submarine-cables-glow"], type: "submarineCable" },
   { layers: ["landing-stations-circle", "landing-stations-glow"], type: "landingStation" },
   { layers: ["internet-exchange-points-circle", "internet-exchange-points-glow"], type: "internetExchangePoint" },

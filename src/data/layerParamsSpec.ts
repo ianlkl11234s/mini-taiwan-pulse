@@ -1827,6 +1827,10 @@ const STATIC_LAYER_PARAMS_SPEC = {
     },
     { kind: "toggle", category: "data", name: "freewayGantryReplayCross", label: "顯示系統交流道轉接段", default: false, out: null },
   ],
+  freewayCmsReplay: [
+    opacitySlider("freewayCmsReplayOpacity", 0.95),
+    scaleSlider("freewayCmsReplaySize", 1),
+  ],
   roadCongestion: [
     { kind: "slider", name: "roadCongestionWidth", labelPrefix: "寬度", digits: 1, default: 1, min: 0.3, max: 3, step: 0.1 },
     opacitySlider("roadCongestionOpacity", 0.85),
