@@ -8,9 +8,9 @@ import { CMS_KIND_COLORS, CMS_LED, CMS_LED_COLUMNS, cmsCharWidth, cmsLedLines, t
 import { COLORS, FONT_CJK, FONT_SIZE, FONT_WEIGHT, RADIUS } from "../../styles/designTokens";
 
 const SIZES = {
-  lg: { font: FONT_SIZE.xl, cell: 9, pad: 8, frame: 4, glow: 5, mask: true },
-  // 小看板字只有 14px，點陣遮罩會把筆畫切碎，只留微光
-  sm: { font: FONT_SIZE.md, cell: 6, pad: 4, frame: 2, glow: 2, mask: false },
+  lg: { font: FONT_SIZE.xl, cell: 9, pad: 8, frame: 4, mask: true },
+  // 小看板字只有 14px，點陣遮罩會把筆畫切碎：只留深底與類別色
+  sm: { font: FONT_SIZE.md, cell: 6, pad: 4, frame: 2, mask: false },
 } as const;
 
 /** 沒有文字時板面上的說明（空白、故障、沒有快照） */
@@ -32,14 +32,14 @@ export function CmsLedBoard({ cell, size, emptyLabel }: { cell: CmsCell; size: "
             {Array.from(line).map((ch, j) => (
               <span key={j} style={{
                 width: cmsCharWidth(ch) * z.cell, flexShrink: 0, textAlign: "center", whiteSpace: "pre",
-                fontFamily: FONT_CJK, fontSize: z.font, fontWeight: FONT_WEIGHT.bold, lineHeight: 1.2,
-                color, textShadow: `0 0 ${z.glow}px ${color}`,
+                fontFamily: FONT_CJK, fontSize: z.font, fontWeight: FONT_WEIGHT.regular, lineHeight: 1.2,
+                color,
               }}>{ch}</span>
             ))}
           </div>
         ))}
       {lines.length > 0 && <span style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>{cell.text}</span>}
-      {z.mask && <div aria-hidden style={{ position: "absolute", inset: 0, background: CMS_LED.dotMask, backgroundSize: "3px 3px", pointerEvents: "none", borderRadius: RADIUS.sm }} />}
+      {z.mask && <div aria-hidden style={{ position: "absolute", inset: 0, background: CMS_LED.dotMask, backgroundSize: "2px 2px", pointerEvents: "none", borderRadius: RADIUS.sm }} />}
     </div>
   );
 }
