@@ -2658,6 +2658,14 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("allenCoralAtlas"),
         ],
       },
+      {
+        title: "雪地休閒 Winter Recreation",
+        layers: [
+          fromManifest("worldSkiAreas"),
+          fromManifest("worldSkiRuns"),
+          fromManifest("worldSkiLifts"),
+        ],
+      },
     ],
   },
 

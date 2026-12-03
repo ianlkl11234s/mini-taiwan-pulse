@@ -167,6 +167,7 @@ import {
 } from "./harmReductionPanels";
 import { HighwayDisasterPanel, LandslideAnnualPanel, LandslideDodAreaPanel, LandslideDodImpactPanel } from "./landslidePanels";
 import { ATLAS_HEADER_LABELS, ATLAS_PANELS } from "./atlasPanels";
+import { WORLD_SKI_HEADER_LABELS, WORLD_SKI_PANELS } from "../../layers/hosts/worldSkiHosts";
 import { AccessibleParkFacilitiesPanel, PublicLifeOsmPanel, DisasterShelterPanel, NationalParkPanel, PublicLifeOsmCoveragePanel } from "./publicLifePanels";
 
 export interface PanelProps {
@@ -428,6 +429,7 @@ export const PANEL_REGISTRY: Partial<Record<FeatureInfo["layerType"], FC<PanelPr
   temperatureGrid: TemperatureGridPanel,
   worldTrashDebris: WorldTrashDebrisPanel,
   coralReefDistribution: CoralReefPanel,
+  ...WORLD_SKI_PANELS,
   allenCoralAtlas: AllenCoralAtlasPanel,
   // 土壤液化 owner-only（6 個弱層共用一個 panel 工廠，依圖層決定深度）
   soilLiquefactionPotential: SoilLiquefactionPotentialPanel,
@@ -946,6 +948,7 @@ export const HEADER_LABELS = extensibleRecord("featureHeaderLabels", {
   temperatureGrid: "溫度網格",
   worldTrashDebris: "垃圾與殘骸觀測 Trash & Debris Observations",
   coralReefDistribution: "珊瑚礁歷史分布 Historical Coral Reefs",
+  ...WORLD_SKI_HEADER_LABELS,
   allenCoralAtlas: "珊瑚礁棲地分類 Allen Coral Atlas（私人研究）",
   aisstreamVessel: "AISStream 船舶",
   gfwVesselPresence: "GFW 舊版每日船舶（歷史）",

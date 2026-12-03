@@ -238,6 +238,8 @@
 | GLOBE-6 | 待討論 | P3 | blocked | 地球總覽的海外領地跟著母國上色（阿拉斯加、夏威夷、法屬圭亞那、荷屬加勒比），實際上那些地方不一定有資料。 | Blocker：owner decision：維持現狀，或把領地從母國切開（切開後算不算有資料要另定）。 | 站主有決定並照做。 |
 | CMP-1 | 北極星:好用 | P3 | ready | 跨國圖層對照表接進網站（11-23 清單 C1，站主當時說要做，一直沒進待辦）：依 analytics 各國 `layer-mapping/concepts.csv` 的概念編號，讓使用者看到「台灣的 X 在日本對應哪一層」。 | First action：出設計稿（放在哪、怎麼從地球總覽簡介卡或比較模式進入）給站主看。換國家時圖層跟著換、外國圖層搜尋等 CMP-1 做完再開列。 | 設計稿經站主同意並上線。 |
 | CMP-2 | 北極星:好用 | P3 | ready | 國家涵蓋矩陣（國家 × 主題，11-23 清單 C2）：一眼看哪國有哪類資料。2026-12-01 設計稿已算過一版資料（https://claude.ai/artifact/DDagV7WaCpTosAH7ed7UqY）。 | First action：決定放在地球總覽（例如說明列的入口）或獨立頁面，出設計稿給站主看。 | 設計稿經站主同意並上線。 |
+| WORLD-SKI-1 | 北極星:效率 | P3 | blocked | 把日韓公開滑雪三層（jpSkiAreas／jpSkiRuns／jpSkiLifts、krSki*）併進全球滑雪層（worldSkiAreas／worldSkiRuns／worldSkiLifts）；日韓 Skimap.org 站主限定層（jpSkiAreasSkimap、krSkiAreasSkimap）保留。2026-12-02 站主選「甲」：這次先並存，之後另開 PR 併掉。 | Blocker：全球層上線（PR 合併並發版）。Next step：移除日韓公開三層與其 registry、倉庫條目（pulse-data jp_／kr_ski_*，已入倉要先評估倉庫表的下架）。 | 切到日本不重複畫雪場、雪道、纜車；倉庫計數不重複（全球層為 DISPLAY_ONLY，日韓倉庫表移除或改由全球層分國碼入倉後不雙算）。 |
+| WORLD-SKI-2 | 北極星:視覺 | P3 | ready | 日本放大到 z9 以上時，全球（及日韓）滑雪層的初級雪道綠色（#22c55e）和 jpForestOsm 森林面的綠色是否撞色，待實測（2026-12-03 截圖只拍到 z6，未驗 z9+）。 | First action：開 jpForestOsm＋worldSkiRuns 在長野（約 137.8E／36.7N）z9／z11 截圖；撞色就把初級雪道色或森林色其中一個調開。 | 兩層同開時 z9 以上初級雪道線在森林面上看得出來。 |
 
 ## I. Agent／MCP 分析
 

@@ -1,4 +1,5 @@
 import { countrySlot, slottedList } from "../countries/slots";
+import { WORLD_SKI_HOSTS } from "./hosts/worldSkiHosts";
 import { CoralReefDistributionHost } from "./hosts/coralReefHost";
 import { HistoricalFlightTrailsHost } from "./hosts/historicalFlightHosts";
 import { AllenCoralAtlasHost } from "./hosts/allenCoralHost";
@@ -400,4 +401,5 @@ export const LAYER_HOOK_REGISTRY: readonly LayerHookEntry[] = slottedList<LayerH
   { id: "useMapchallengeDay19PotentialLayer", keys: ["mapchallengeDay19Potential"], Host: MapchallengeDay19PotentialHost },
   // 台灣圖層延伸 B5：縣市間遷徙流向（geojson 弧線＋端點，年份與統計底色連動）
   { id: "useCountyMigrationFlowsLayer", keys: ["twCountyMigrationFlows"], Host: CountyMigrationFlowsHost },
+  ...WORLD_SKI_HOSTS,
 ]);

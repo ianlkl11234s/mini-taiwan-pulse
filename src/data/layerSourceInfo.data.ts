@@ -7,6 +7,7 @@ import { UST_SOURCE_INFO } from "./ustDataLayers";
 import { US_SOURCE_INFO } from "./usDataLayers";
 import type { LayerSourceInfo, SourceText } from "./layerSourceInfo";
 import { extensibleRecord } from "../countries/slots";
+import { WORLD_SKI_SOURCE_INFO } from "./worldSkiSpecs";
 
 export const LAYER_SOURCE_INFO_DATA: Record<string, LayerSourceInfo> = extensibleRecord("layerSourceInfo", {
   ...US_SOURCE_INFO,
@@ -527,6 +528,7 @@ export const LAYER_SOURCE_INFO_DATA: Record<string, LayerSourceInfo> = extensibl
   wfTransfer: { org: "桃園市、高雄市、台北市、環境部、新北市、台中市、嘉義縣、台南市等", license: "OGDL-Taiwan-1.0", url: "https://data.gov.tw/dataset/76756", from: "catalog" },
   wildlifeProtectedAreas: { org: { "zh-TW": "農業部林業及自然保育署", en: { key: "enum.atlasOrg.forestry" }, ja: { key: "enum.atlasOrg.forestry" } }, license: { key: "popup.environmentLayer.licenseGov" }, from: "legend" },
   windField: { org: "NOAA NCEP / US National Weather Service", license: "Public Domain（美國政府著作）", url: "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.${CYCLE}/atmos", from: "catalog" },
+  ...WORLD_SKI_SOURCE_INFO,
   worldTrashDebris: { org: "Outerview（outerview.ai，一人商業新創，HF 組織僅 1 位成員）", license: "CC BY 4.0（署名 Outerview）", url: "https://huggingface.co/datasets/Outerview/global-trash-and-debris-index", from: "catalog" },
   wraCentralDrainage: { org: { "zh-TW": "經濟部水利署", en: { key: "enum.atlasOrg.wra" }, ja: { key: "enum.atlasOrg.wra" } }, license: { key: "popup.environmentLayer.licenseGov" }, from: "legend" },
   wraDisasterCctv: { org: { "zh-TW": "經濟部水利署", en: { key: "enum.atlasOrg.wra" }, ja: { key: "enum.atlasOrg.wra" } }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/36687", asOf: "2026-11-09", from: "popup" },

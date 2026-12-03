@@ -57,6 +57,8 @@ import {
 } from "./urbanOpenSpaceTypes";
 import { CULTURAL_FACILITY_TYPES, CULTURAL_MUSEUM_TYPES } from "./cultureTypes";
 import { URBAN_FORM_GRID_MODES } from "./urbanFormGridTypes";
+import { WORLD_SKI_SCALE_DEFAULT, WORLD_SKI_SPECS, type WorldSkiKey } from "./worldSkiSpecs";
+import { skiCatOptions } from "./skiLayerShared";
 import {
   BUS_CROWDING_SCENARIOS, BUS_CROWDING_SCENARIO_LABELS, BUS_CROWDING_SIM_CLOCK_ID, BUS_CROWDING_DEFAULT_VERSION, BUS_CROWDING_VERSIONS, BUS_CROWDING_VERSION_LABELS,
   BUS_CROWDING_VIEWS, BUS_CROWDING_VIEW_LABELS,
@@ -1188,6 +1190,15 @@ const WELFARE_PRECISION_ENCODE = WELFARE_PRECISION_MODES.map((m) => m.value);
  *
  * ⚠️ 陣列順序 = 控件在面板上的顯示順序，也是黃金快照比對的順序。
  */
+/** 全球滑雪三層（規格在 worldSkiSpecs.ts；本檔才有滑桿工廠，所以在這裡組參數）。 */
+function worldSkiParams(): Record<WorldSkiKey, LayerParamSpec[]> {
+  return Object.fromEntries(WORLD_SKI_SPECS.map((spec) => [spec.key, [
+    categoryMultiSelect(spec.key, skiCatOptions(spec)),
+    opacitySlider(`${spec.key}Opacity`, spec.opacity ?? 0.85),
+    ...(spec.parts.some((p) => p.geom === "point") ? [scaleSlider(`${spec.key}Scale`, WORLD_SKI_SCALE_DEFAULT)] : []),
+  ]])) as Record<WorldSkiKey, LayerParamSpec[]>;
+}
+
 const STATIC_LAYER_PARAMS_SPEC = {
   // 美國第 0–1 波（2026-11-25）：行政邊界州／郡、人口州／郡／普查區；預設 state（國家全覽 z3 有圖磚）
   usAdminBoundaries: [
@@ -2095,6 +2106,7 @@ const STATIC_LAYER_PARAMS_SPEC = {
     heatmapPalette("worldTrashDebris"),
     { kind: "slider", name: "worldTrashDebrisOpacity", labelPrefix: "透明度", digits: 2, default: densePointOpacity(25_000), min: 0, max: 1, step: 0.05 },
   ],
+  ...worldSkiParams(),
   coralReefDistribution: [
     { kind: "slider", name: "coralReefDistributionOpacity", labelPrefix: "透明度", digits: 2, default: 0.55, min: 0, max: 1, step: 0.05 },
   ],
