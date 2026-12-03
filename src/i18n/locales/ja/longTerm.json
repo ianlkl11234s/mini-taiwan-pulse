@@ -48,7 +48,7 @@
   "longTerm.chip.bar": "{layer}・長期タイムバー",
   "longTerm.chip.live": "{layer}・リアルタイム時間軸",
   "longTerm.chip.liveGeneric": "リアルタイム時間軸",
-  "longTerm.intraday.play": "この日を再生（5 分刻み）",
+  "longTerm.intraday.play": "この日を再生（{minutes} 分刻み）",
   "longTerm.intraday.playNeedsDay": "日をクリックして開いてから再生できます",
   "longTerm.intraday.speedTitle": "1 秒あたり {minutes} 分",
   "longTerm.intraday.noValue": "日別の値はまだありません",
