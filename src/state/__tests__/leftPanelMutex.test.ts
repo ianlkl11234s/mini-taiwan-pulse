@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { leftPanelsToClose, type LeftPanelState } from "../leftPanelMutex";
 
-const closed: LeftPanelState = { agent: false, earthquakeReplay: false, intel: false, satellite: false, member: false };
+const closed: LeftPanelState = { agent: false, earthquakeReplay: false, intel: false, satellite: false, member: false, cmsCorridor: false };
 const state = (open: Partial<LeftPanelState>): LeftPanelState => ({ ...closed, ...open });
 
 describe("leftPanelsToClose（Z1 左側面板一次只開一個）", () => {

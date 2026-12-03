@@ -17,43 +17,43 @@ export type SkiCountry = "JP" | "KR";
 export interface SkiKeys<K extends string> { areas: K; runs: K; lifts: K }
 export interface SkiCounts { areas: number; runs: number; lifts: number }
 
-const l3 = (zh: string, en: string, ja: string): L3 => ({ zh, en, ja });
-const str = (v: unknown) => (v == null ? "" : String(v));
-const propGetter = (prop: string): PhCatGetter => ({ expr: ["to-string", ["coalesce", ["get", prop], ""]], js: (p) => str(p[prop]) });
-const cat = (id: string, values: readonly string[], color: string, zh: string, en: string, ja: string, extra: Partial<PhCat> = {}): PhCat =>
+export const l3 = (zh: string, en: string, ja: string): L3 => ({ zh, en, ja });
+export const str = (v: unknown) => (v == null ? "" : String(v));
+export const propGetter = (prop: string): PhCatGetter => ({ expr: ["to-string", ["coalesce", ["get", prop], ""]], js: (p) => str(p[prop]) });
+export const cat = (id: string, values: readonly string[], color: string, zh: string, en: string, ja: string, extra: Partial<PhCat> = {}): PhCat =>
   ({ id, values, color, label: l3(zh, en, ja), ...extra });
 
 export const SKI_FETCHED_AT = "2026-12-01";
-const OSM_ORG = "© OpenStreetMap contributors（經 OpenSkiMap 整理，建置 2026-12-01）";
-const OSM_URL = "https://openskimap.org";
-const ODBL = l3("ODbL 1.0（© OpenStreetMap contributors）", "ODbL 1.0 (© OpenStreetMap contributors)", "ODbL 1.0（© OpenStreetMap contributors）");
+export const OSM_ORG = "© OpenStreetMap contributors（經 OpenSkiMap 整理，建置 2026-12-01）";
+export const OSM_URL = "https://openskimap.org";
+export const ODBL = l3("ODbL 1.0（© OpenStreetMap contributors）", "ODbL 1.0 (© OpenStreetMap contributors)", "ODbL 1.0（© OpenStreetMap contributors）");
 
 const COUNTRY = { JP: l3("日本", "Japan", "日本"), KR: l3("南韓", "South Korea", "韓国") } as const;
 const loading = (cc: SkiCountry, zh: string, en: string, ja: string) =>
   l3(`${COUNTRY[cc].zh}${zh}載入中`, `Loading ${COUNTRY[cc].en} ${en}`, `${COUNTRY[cc].ja}の${ja}を読み込み中`);
 
 // 色：雪場狀態與纜車類型取共用類別色盤 C-5（暗底版）；雪道照現場慣例色
-const [BLUE, , CYAN, AMBER, MAGENTA, TEAL, , VIOLET] = ["#2d82ff", "#ef4614", "#00daff", "#ffa41b", "#d749c7", "#00b6a6", "#0c9743", "#978fff"] as const;
-const GREY = "#94a3b8";
-const RUN_GREEN = "#22c55e";
-const RUN_RED = "#ef4444";
-const RUN_BLUE = "#3b82f6";
+export const [BLUE, , CYAN, AMBER, MAGENTA, TEAL, , VIOLET] = ["#2d82ff", "#ef4614", "#00daff", "#ffa41b", "#d749c7", "#00b6a6", "#0c9743", "#978fff"] as const;
+export const GREY = "#94a3b8";
+export const RUN_GREEN = "#22c55e";
+export const RUN_RED = "#ef4444";
+export const RUN_BLUE = "#3b82f6";
 /** 現場的「黑色」雪道：深色底圖看不見，改畫淺灰 */
-const RUN_BLACK = "#e5e7eb";
-const RUN_ORANGE = "#f97316";
+export const RUN_BLACK = "#e5e7eb";
+export const RUN_ORANGE = "#f97316";
 
 export const AREA_STATUS_MAP: Readonly<Record<string, L3>> = {
   operating: l3("營運中", "Operating", "営業中"), disused: l3("停業", "Disused", "休業"), abandoned: l3("廢棄", "Abandoned", "廃止"),
   unknown: l3("未標示", "Not tagged", "未記載"),
 };
-const LIFT_TYPE_MAP: Readonly<Record<string, L3>> = {
+export const LIFT_TYPE_MAP: Readonly<Record<string, L3>> = {
   gondola: l3("箱型纜車", "Gondola", "ゴンドラ"), cable_car: l3("空中纜車（往復式）", "Aerial tramway", "ロープウェイ"),
   mixed_lift: l3("吊椅箱型混合", "Mixed chair/gondola", "チェアゴンドラ併用"), chair_lift: l3("吊椅", "Chairlift", "チェアリフト"),
   "t-bar": l3("T 型拖牽", "T-bar", "Tバーリフト"), "j-bar": l3("J 型拖牽", "J-bar", "Jバーリフト"), platter: l3("圓盤拖牽", "Platter lift", "プラッターリフト"),
   drag_lift: l3("拖牽索道", "Drag lift", "ドラッグリフト"), rope_tow: l3("繩索拖牽", "Rope tow", "ロープトウ"),
   magic_carpet: l3("魔毯", "Magic carpet", "スノーエスカレーター"), funicular: l3("鋼索鐵道", "Funicular", "ケーブルカー"),
 };
-const DIFFICULTY_MAP: Readonly<Record<string, L3>> = {
+export const DIFFICULTY_MAP: Readonly<Record<string, L3>> = {
   novice: l3("入門（novice）", "Novice", "入門"), easy: l3("初級（easy）", "Easy", "初級"), intermediate: l3("中級（intermediate）", "Intermediate", "中級"),
   advanced: l3("上級（advanced）", "Advanced", "上級"), expert: l3("極上級（expert）", "Expert", "エキスパート"),
   freeride: l3("自由滑行（freeride）", "Freeride", "フリーライド"), extreme: l3("極限（extreme）", "Extreme", "エクストリーム"),
@@ -64,9 +64,9 @@ export const USES_MAP: Readonly<Record<string, L3>> = {
   hike: l3("雪地健行", "Hike", "スノーハイク"), skitour: l3("登山滑雪", "Ski touring", "山スキー"), playground: l3("雪地遊戲區", "Playground", "雪遊び"),
   ice_skate: l3("溜冰", "Ice skating", "スケート"),
 };
-const OSM_ID: PhField = { prop: "osm_id", label: l3("OSM 編號", "OSM ID", "OSM ID"), kind: "code" };
-const SKI_AREA_FIELD: PhField = { prop: "ski_area", label: l3("所屬雪場", "Ski area", "所属スキー場") };
-const LENGTH: PhField = { prop: "length_m", label: l3("長度", "Length", "長さ"), kind: "num", unit: "m", digits: 0 };
+export const OSM_ID: PhField = { prop: "osm_id", label: l3("OSM 編號", "OSM ID", "OSM ID"), kind: "code" };
+export const SKI_AREA_FIELD: PhField = { prop: "ski_area", label: l3("所屬雪場", "Ski area", "所属スキー場") };
+export const LENGTH: PhField = { prop: "length_m", label: l3("長度", "Length", "長さ"), kind: "num", unit: "m", digits: 0 };
 
 /** 一國的三個滑雪規格（雪場、雪道、纜車）。 */
 export function skiSpecs<K extends string>(cc: SkiCountry, keys: SkiKeys<K>, counts: SkiCounts): PhLayerSpec<K>[] {

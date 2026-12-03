@@ -57,12 +57,15 @@ import {
 } from "./urbanOpenSpaceTypes";
 import { CULTURAL_FACILITY_TYPES, CULTURAL_MUSEUM_TYPES } from "./cultureTypes";
 import { URBAN_FORM_GRID_MODES } from "./urbanFormGridTypes";
+import { WORLD_SKI_SCALE_DEFAULT, WORLD_SKI_SPECS, type WorldSkiKey } from "./worldSkiSpecs";
+import { skiCatOptions } from "./skiLayerShared";
 import {
   BUS_CROWDING_SCENARIOS, BUS_CROWDING_SCENARIO_LABELS, BUS_CROWDING_SIM_CLOCK_ID, BUS_CROWDING_DEFAULT_VERSION, BUS_CROWDING_VERSIONS, BUS_CROWDING_VERSION_LABELS,
   BUS_CROWDING_VIEWS, BUS_CROWDING_VIEW_LABELS,
 } from "./busCrowdingSimTypes";
 import { MICRO_SENSOR_MODES } from "./microSensorTypes";
 import { FREEWAY_TDCS_COLOR_MODES, FREEWAY_TDCS_COLOR_MODE_LABELS, FREEWAY_TDCS_VT_NAMES, FREEWAY_TDCS_VT_VALUES } from "./freewayTdcsSimTypes";
+import { FREEWAY_GANTRY_MODES, FREEWAY_GANTRY_MODE_LABELS, FREEWAY_GANTRY_VEHICLES, FREEWAY_GANTRY_VEHICLE_LABELS } from "./freewayGantryReplayTypes";
 import {
   TRANSIT_REACH_CLOCK_ID, TRANSIT_REACH_GRID_METRICS, TRANSIT_REACH_GRID_METRIC_LABELS, TRANSIT_REACH_GRID_VIEWS, TRANSIT_REACH_GRID_VIEW_LABELS,
   TRANSIT_REACH_MODES, TRANSIT_REACH_MODE_LABELS, TRANSIT_REACH_ORIGIN_PROVIDER, TRANSIT_REACH_RANGES, TRANSIT_REACH_RANGE_LABELS,
@@ -1188,6 +1191,15 @@ const WELFARE_PRECISION_ENCODE = WELFARE_PRECISION_MODES.map((m) => m.value);
  *
  * ⚠️ 陣列順序 = 控件在面板上的顯示順序，也是黃金快照比對的順序。
  */
+/** 全球滑雪三層（規格在 worldSkiSpecs.ts；本檔才有滑桿工廠，所以在這裡組參數）。 */
+function worldSkiParams(): Record<WorldSkiKey, LayerParamSpec[]> {
+  return Object.fromEntries(WORLD_SKI_SPECS.map((spec) => [spec.key, [
+    categoryMultiSelect(spec.key, skiCatOptions(spec)),
+    opacitySlider(`${spec.key}Opacity`, spec.opacity ?? 0.85),
+    ...(spec.parts.some((p) => p.geom === "point") ? [scaleSlider(`${spec.key}Scale`, WORLD_SKI_SCALE_DEFAULT)] : []),
+  ]])) as Record<WorldSkiKey, LayerParamSpec[]>;
+}
+
 const STATIC_LAYER_PARAMS_SPEC = {
   // 美國第 0–1 波（2026-11-25）：行政邊界州／郡、人口州／郡／普查區；預設 state（國家全覽 z3 有圖磚）
   usAdminBoundaries: [
@@ -1803,6 +1815,23 @@ const STATIC_LAYER_PARAMS_SPEC = {
     { kind: "slider", name: "freewayTdcsSimWidth", labelPrefix: "線寬", labelSuffix: " px", digits: 1, default: 2, min: 0.5, max: 6, step: 0.5 },
     scaleSlider("freewayTdcsSimSize", 1),
   ],
+  freewayGantryReplay: [
+    opacitySlider("freewayGantryReplayOpacity", 0.9),
+    { kind: "slider", name: "freewayGantryReplayWidth", labelPrefix: "線寬", digits: 1, default: 1, min: 0.5, max: 3, step: 0.1 },
+    {
+      kind: "select", category: "data", name: "freewayGantryReplayMode", label: "顯示", default: "speed",
+      options: FREEWAY_GANTRY_MODES.map((value) => ({ value, label: FREEWAY_GANTRY_MODE_LABELS[value] })), out: null,
+    },
+    {
+      kind: "select", category: "data", name: "freewayGantryReplayVehicle", label: "車種", default: "all",
+      options: FREEWAY_GANTRY_VEHICLES.map((value) => ({ value, label: FREEWAY_GANTRY_VEHICLE_LABELS[value] })), out: null,
+    },
+    { kind: "toggle", category: "data", name: "freewayGantryReplayCross", label: "顯示系統交流道轉接段", default: false, out: null },
+  ],
+  freewayCmsReplay: [
+    opacitySlider("freewayCmsReplayOpacity", 0.95),
+    scaleSlider("freewayCmsReplaySize", 1),
+  ],
   roadCongestion: [
     { kind: "slider", name: "roadCongestionWidth", labelPrefix: "寬度", digits: 1, default: 1, min: 0.3, max: 3, step: 0.1 },
     opacitySlider("roadCongestionOpacity", 0.85),
@@ -2082,6 +2111,7 @@ const STATIC_LAYER_PARAMS_SPEC = {
     heatmapPalette("worldTrashDebris"),
     { kind: "slider", name: "worldTrashDebrisOpacity", labelPrefix: "透明度", digits: 2, default: densePointOpacity(25_000), min: 0, max: 1, step: 0.05 },
   ],
+  ...worldSkiParams(),
   coralReefDistribution: [
     { kind: "slider", name: "coralReefDistributionOpacity", labelPrefix: "透明度", digits: 2, default: 0.55, min: 0, max: 1, step: 0.05 },
   ],
@@ -2478,6 +2508,11 @@ const STATIC_LAYER_PARAMS_SPEC = {
     opacitySlider("floodSensorOpacity", 1.0),
   ],
   floodSensorIsochrone: [opacitySlider("floodSensorIsochroneOpacity", 0.55)],
+  stormDrainage: [
+    // 只放大「拉遠時的最小寬度／人孔最小半徑」；拉近後的真實尺寸（1:1）不受影響
+    { kind: "slider", name: "stormDrainageMinScale", labelPrefix: "大小", digits: 1, default: 1.0, min: 0.5, max: 3, step: 0.1 },
+    opacitySlider("stormDrainageOpacity", 0.9),
+  ],
   taipeiSewer: [
     { kind: "slider", name: "taipeiSewerScale", labelPrefix: "大小", digits: 2, default: 1.0, min: 0.5, max: 3, step: 0.1 },
     opacitySlider("taipeiSewerOpacity", 0.85),

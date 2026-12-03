@@ -141,5 +141,7 @@
   "popupHeader.mapchallengeDay23TasteKr": "Tastes in Korean restaurant names",
   "popupHeader.mapchallengeDay23TasteGb": "Tastes in UK food business names",
   "popupHeader.mapchallengeDay23TasteJp": "Tastes in Japanese restaurant names (OSM)",
-  "popupHeader.trafficAccidentsTaichungA3": "Taichung A3 Crash"
+  "popupHeader.trafficAccidentsTaichungA3": "Taichung A3 Crash",
+  "popupHeader.freewayGantryReplay": "Freeway Speed Replay",
+  "popupHeader.freewayCmsReplay": "Freeway Message Signs Replay"
 }

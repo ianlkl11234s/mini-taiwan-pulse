@@ -280,6 +280,8 @@ export type ExpandableLayerKey =
   | "roadEvents"
   | "roadExcavation"
   | "roadCongestion"
+  | "freewayGantryReplay"
+  | "freewayCmsReplay"
   | "busLive"
   | "waterBasins"
   | "waterRivers"
@@ -302,6 +304,7 @@ export type ExpandableLayerKey =
   | "floodSensor"
   | "floodSensorIsochrone"
   | "taipeiSewer"
+  | "stormDrainage"
   | "taipeiEvacuate"
   | "taipeiPumb"
   | "precipRaster"
@@ -472,6 +475,7 @@ export type ExpandableLayerKey =
   // 🌍 世界 World
   | "worldTrashDebris"
   | "coralReefDistribution"
+  | "worldSkiAreas" | "worldSkiRuns" | "worldSkiLifts"
   | "allenCoralAtlas"
   | "soilLiquefactionPotential" | "weakSoilClay0To5" | "weakSoilSand0To5" | "weakSoilClay5To10" | "weakSoilSand5To10" | "weakSoilClay10To20" | "weakSoilSand10To20" | "liquefactionMonitoringSites"
   | "bssNationalBridgePreview" | "bssNationalBridgePointsPreview" | "bridgeResilienceTwinCity" | "busCrowdingSim" | "transitReachGrid" | "transitReachPlayback" | "transitAccessGrid" | "transitAccessPlayback" | "freewayTdcsSim"
@@ -866,7 +870,7 @@ export interface FeatureInfo {
     | "fire119Live" | "pbsRoadEventsLive"
     | "dengueCluster" | "navNotice" | "tideSwellAlert"
     | "aisstreamVessel" | "gfwVesselPresence" | "gfwHourlyGrid" | "gfwHourlyTrack" | "gfwFishingEffort" | "gfwDarkVessel"
-    | "roadEvent" | "roadExcavation" | "roadCongestion" | "freewayCongestion"
+    | "roadEvent" | "roadExcavation" | "roadCongestion" | "freewayCongestion" | "freewayGantryReplay" | "freewayCmsReplay"
     | "provincialRoad" | "highway" | "cyclingRoute" | "railRoutes"
     | "fireEvent" | "fireStation" | "fireHydrant" | "fireIsochrone"
     | "livestockFarm" | "livestockSlaughter" | "livestockFeed" | "livestockMarket"
@@ -925,6 +929,7 @@ export interface FeatureInfo {
     | "waterProtectionZones"
     | "floodSensor" | "floodSensorIsochrone"
     | "taipeiSewer" | "taipeiEvacuate" | "taipeiPumb"
+    | "stormDrainage"
     | "wasteFacility" | "wasteDisposalPoint" | "wasteCleaningSquad"
     // 靜態全台 73,060 清運點位
     | "wasteStopsStatic"
@@ -1054,6 +1059,7 @@ export interface FeatureInfo {
     // 🌍 世界 World（Outerview 全球垃圾殘骸點）
     | "worldTrashDebris"
     | "coralReefDistribution"
+    | "worldSkiAreas" | "worldSkiRuns" | "worldSkiLifts"
     | "allenCoralAtlas"
     // 🌍 世界 World（日本宗教設施三個獨立來源）
     | "jpWaterFloodHazard"
@@ -1662,6 +1668,10 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   safetyAlerts: boolean;
   roadEvents: boolean;    // TDX 即時路況（live_freeway/highway/city + event_city 預告）
   roadExcavation: boolean; // 道路挖掘施工（許可型：核准期間、管線種類、施工範圍面；get_road_excavation_day）
+  /** 國道車速回放（FWY-1）：ETC 門架間 5 分鐘車速＋門架車流量，每日一包、跟時間軸 */
+  freewayGantryReplay: boolean;
+  /** 國道看板文字回放（FWY-5）：CMS 看板每 10 分鐘快照的訊息類別＋文字，每日一包、跟長期時間條 */
+  freewayCmsReplay: boolean;
   roadCongestion: boolean; // 省道路況 v1（TDX live_highway；PMTiles 幾何 + feature-state 染色）
   cwaCloudImagery: boolean;
   cwaRadarImagery: boolean;
@@ -1720,6 +1730,7 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   floodSensor: boolean;          // USWG 都市淹水感測器（即時 depth_cm，1999 站）
   floodSensorIsochrone: boolean; // 雙北 USWG 3-min 步行等時圈（PMTiles，依站即時 depth 著色）
   taipeiSewer: boolean;          // 北市雨水下水道水位 233 站（10min，wic.gov.taipei）
+  stormDrainage: boolean;        // 雨水下水道管線＋人孔（北、桃、嘉義市；依真實管徑畫，靜態 PMTiles）
   taipeiEvacuate: boolean;       // 北市疏散門 35 站（10min，gate state）
   taipeiPumb: boolean;           // 北市抽水站 97 站（10min，含 risk_ratio 警戒）
   precipRaster: boolean;         // 水利署 IoT 累積雨量柵格 PNG（1/3/6/24h dropdown）
@@ -2035,6 +2046,7 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   pollutionSite: boolean;       // 污染場址（EMS_S_07；8,253；S4 確認污染）
   // ── 🌍 世界 WORLD ──
   worldTrashDebris: boolean;    // 全球垃圾殘骸（Outerview，~25k Point，region+id；點密度反映 Mapillary 街景覆蓋，CC-BY-4.0）
+  worldSkiAreas: boolean; worldSkiRuns: boolean; worldSkiLifts: boolean; // 全球滑雪三層（OSM 經 OpenSkiMap；DISPLAY_ONLY）
   coralReefDistribution: boolean; // 全球暖水珊瑚礁歷史基線（v4.1；DEV 本地研究；非健康／白化）
   allenCoralAtlas: boolean; // Allen Coral Atlas 淺海棲地／礁體地形（私人研究；非健康／物種）
   osmBridgeCarriers: boolean;
