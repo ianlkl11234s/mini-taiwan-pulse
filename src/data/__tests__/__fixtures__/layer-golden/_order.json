@@ -43,6 +43,7 @@
     "visitorCentres",
     "roadCongestion",
     "freewayCongestion",
+    "freewayCmsReplay",
     "freewayGantryReplay",
     "submarineCable",
     "landingStation",

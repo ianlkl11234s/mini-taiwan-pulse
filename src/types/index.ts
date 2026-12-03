@@ -280,6 +280,7 @@ export type ExpandableLayerKey =
   | "roadEvents"
   | "roadCongestion"
   | "freewayGantryReplay"
+  | "freewayCmsReplay"
   | "busLive"
   | "waterBasins"
   | "waterRivers"
@@ -868,7 +869,7 @@ export interface FeatureInfo {
     | "fire119Live" | "pbsRoadEventsLive"
     | "dengueCluster" | "navNotice" | "tideSwellAlert"
     | "aisstreamVessel" | "gfwVesselPresence" | "gfwHourlyGrid" | "gfwHourlyTrack" | "gfwFishingEffort" | "gfwDarkVessel"
-    | "roadEvent" | "roadCongestion" | "freewayCongestion" | "freewayGantryReplay"
+    | "roadEvent" | "roadCongestion" | "freewayCongestion" | "freewayGantryReplay" | "freewayCmsReplay"
     | "provincialRoad" | "highway" | "cyclingRoute" | "railRoutes"
     | "fireEvent" | "fireStation" | "fireHydrant" | "fireIsochrone"
     | "livestockFarm" | "livestockSlaughter" | "livestockFeed" | "livestockMarket"
@@ -1667,6 +1668,8 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   roadEvents: boolean;    // TDX 即時路況（live_freeway/highway/city + event_city 預告）
   /** 國道車速回放（FWY-1）：ETC 門架間 5 分鐘車速＋門架車流量，每日一包、跟時間軸 */
   freewayGantryReplay: boolean;
+  /** 國道看板文字回放（FWY-5）：CMS 看板每 10 分鐘快照的訊息類別＋文字，每日一包、跟長期時間條 */
+  freewayCmsReplay: boolean;
   roadCongestion: boolean; // 省道路況 v1（TDX live_highway；PMTiles 幾何 + feature-state 染色）
   cwaCloudImagery: boolean;
   cwaRadarImagery: boolean;

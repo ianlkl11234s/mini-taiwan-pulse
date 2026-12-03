@@ -45,6 +45,7 @@ import {
   ProvincialRoadPanel, HighwayPanel, CyclingRoutePanel,
 } from "./roadPanels";
 import { FreewayGantryReplayPanel } from "./freewayGantryReplayPanels";
+import { FreewayCmsReplayPanel } from "./freewayCmsReplayPanels";
 import { AqiStationPanel, MicroSensorPanel, TemperatureGridPanel, RasterProbePanel } from "./airPanels";
 import {
   WasteFacilityPanel, WasteDisposalPointPanel, WasteCleaningSquadPanel, WasteStopsStaticPanel,
@@ -290,6 +291,7 @@ export const PANEL_REGISTRY: Partial<Record<FeatureInfo["layerType"], FC<PanelPr
   roadCongestion: RoadCongestionPanel,
   freewayCongestion: FreewayCongestionPanel,
   freewayGantryReplay: FreewayGantryReplayPanel,
+  freewayCmsReplay: FreewayCmsReplayPanel,
   provincialRoad: ProvincialRoadPanel,
   highway: HighwayPanel,
   cyclingRoute: CyclingRoutePanel,
@@ -745,6 +747,7 @@ export const HEADER_LABELS = extensibleRecord("featureHeaderLabels", {
   roadCongestion: "省道路況",
   freewayCongestion: "國道壅塞",
   freewayGantryReplay: "國道車速回放",
+  freewayCmsReplay: "國道看板文字回放",
   provincialRoad: "省道",
   highway: "國道",
   cyclingRoute: "自行車道",

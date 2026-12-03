@@ -1031,6 +1031,7 @@ const THEME_CATALOG: ThemeDef[] = [
         layers: [
           fromManifest("freewayCongestion"),
           fromManifest("freewayGantryReplay"),
+          fromManifest("freewayCmsReplay"),
           fromManifest("roadCongestion"),
           fromManifest("roadEvents"),
           fromManifest("pbsRoadEventsLive"),

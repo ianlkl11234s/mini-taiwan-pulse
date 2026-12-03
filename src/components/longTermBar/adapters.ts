@@ -5,6 +5,9 @@ import { retryFireEventSeries, useFireEventSeries, type EventSeries } from "../.
 import {
   retryFreewayGantry, selectFreewayGantryLatest, useFreewayGantryDays, useFreewayGantryDetail,
 } from "../../data/freewayGantryLongTerm";
+import {
+  retryFreewayCms, selectFreewayCmsLatest, useFreewayCmsDays, useFreewayCmsDetail,
+} from "../../data/freewayCmsLongTerm";
 import type { IntradayDays, IntradayDetail } from "../../data/longTermIntraday";
 import type { LocaleSnapshot } from "../../state/localeStore";
 
@@ -47,5 +50,15 @@ export const LONG_TERM_ADAPTERS: Readonly<Record<string, LongTermAdapter>> = {
     slotValueText: (v, i18n) => i18n.t("legend.freewayGantry.slotValue", { n: i18n.formatNumber(Math.round(v)) }),
     selectLatest: selectFreewayGantryLatest,
     retry: retryFreewayGantry,
+  },
+  freewayCmsReplay: {
+    kind: "dailyIntraday",
+    useDays: useFreewayCmsDays,
+    useDetail: useFreewayCmsDetail,
+    title: (t) => t("legend.freewayCms.barTitle"),
+    valueText: (v, i18n) => i18n.t("legend.freewayCms.barValue", { n: i18n.formatNumber(Math.round(v)) }),
+    slotValueText: (v, i18n) => i18n.t("legend.freewayCms.slotValue", { n: i18n.formatNumber(Math.round(v)) }),
+    selectLatest: selectFreewayCmsLatest,
+    retry: retryFreewayCms,
   },
 };

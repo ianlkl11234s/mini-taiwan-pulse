@@ -104,6 +104,8 @@ import { MonitorPanel } from "./components/intel/monitor/MonitorPanel";
 import { MONITOR_SPLIT_CAMERA, MONITOR_SPLIT_DOCK, type MonitorMode } from "./components/intel/monitor/monitorSplitLayout";
 import { SatelliteConsole } from "./components/satelliteConsole/SatelliteConsole";
 import { EarthquakeReplayPanel } from "./components/EarthquakeReplayPanel";
+import { FreewayCmsCorridorPanel } from "./components/FreewayCmsCorridorPanel";
+import { freewayCmsCorridorStore, freewayCmsSnapshot, readyFreewayCmsDay, useFreewayCmsCorridor } from "./data/freewayCmsReplayStore";
 import { earthquakeReplayClock } from "./state/earthquakeReplayClock";
 import { leftPanelsToClose, type LeftPanelState } from "./state/leftPanelMutex";
 import { satelliteConsoleStore, useSatelliteConsole } from "./state/satelliteConsoleStore";
@@ -1857,12 +1859,15 @@ export default function App() {
   // Z1 左側浮動面板互斥：Agent／會員／即時情報／衛星 已由 closeExternalPanels 與上方 handler 互關；
   // 地震回放是圖層旗標、開啟路徑很多，所以在這裡補上「剛打開一個 → 關掉其他」。只看由關變開，不會連鎖觸發。
   const earthquakeReplayOpen = layerVisibility.earthquakeReplay;
-  const leftPanelsPrevRef = useRef<LeftPanelState>({ agent: false, earthquakeReplay: false, intel: false, satellite: false, member: false });
+  // 國道看板沿線走廊（FWY-5）：從 popup 的「沿線看板」打開，圖層關掉時一併收起
+  const cmsCorridor = useFreewayCmsCorridor();
+  const cmsCorridorOpen = cmsCorridor.open && layerVisibility.freewayCmsReplay;
+  const leftPanelsPrevRef = useRef<LeftPanelState>({ agent: false, earthquakeReplay: false, intel: false, satellite: false, member: false, cmsCorridor: false });
   useEffect(() => {
-    const next: LeftPanelState = { agent: agentOpen, earthquakeReplay: earthquakeReplayOpen, intel: intelOpen, satellite: satConsoleOpen, member: memberOpen };
+    const next: LeftPanelState = { agent: agentOpen, earthquakeReplay: earthquakeReplayOpen, intel: intelOpen, satellite: satConsoleOpen, member: memberOpen, cmsCorridor: cmsCorridorOpen };
     const toClose = leftPanelsToClose(leftPanelsPrevRef.current, next);
-    // B1：地震回放從 Layers 清單打開時，比照即時情報／衛星收起左側 rail 面板，避免兩者重疊
-    const earthquakeJustOpened = next.earthquakeReplay && !leftPanelsPrevRef.current.earthquakeReplay;
+    // B1：地震回放從 Layers 清單打開時，比照即時情報／衛星收起左側 rail 面板，避免兩者重疊（沿線走廊同）
+    const earthquakeJustOpened = (next.earthquakeReplay && !leftPanelsPrevRef.current.earthquakeReplay) || (next.cmsCorridor && !leftPanelsPrevRef.current.cmsCorridor);
     leftPanelsPrevRef.current = next;
     if (earthquakeJustOpened) setRailCloseEpoch((value) => value + 1);
     for (const key of toClose) {
@@ -1870,9 +1875,25 @@ export default function App() {
       else if (key === "earthquakeReplay") setLayerVisibility((prev) => ({ ...prev, earthquakeReplay: false }));
       else if (key === "intel") setIntelOpen(false);
       else if (key === "satellite") satelliteConsoleStore.setOpen(false);
+      else if (key === "cmsCorridor") freewayCmsCorridorStore.close();
       else setMemberOpen(false);
     }
-  }, [agentOpen, earthquakeReplayOpen, intelOpen, satConsoleOpen, memberOpen, setLayerVisibility]);
+  }, [agentOpen, earthquakeReplayOpen, intelOpen, satConsoleOpen, memberOpen, cmsCorridorOpen, setLayerVisibility]);
+
+  // 沿線走廊點清單項目：飛到那塊看板並開它的 popup（選取圈跟 coords）
+  const cmsPickSeq = cmsCorridor.pick?.seq ?? 0;
+  useEffect(() => {
+    const pick = freewayCmsCorridorStore.get().pick;
+    if (!pick) return;
+    const day = readyFreewayCmsDay(freewayCmsSnapshot());
+    const i = day?.boardIndex.get(pick.id);
+    if (!day || i === undefined) return;
+    const b = day.file.boards[i]!;
+    invalidateFeatureRequest();
+    setFeatureInfo({ layerType: "freewayCmsReplay", properties: { id: b.id, road: b.road, dir: b.dir, mile: b.mile }, coords: [b.lon, b.lat] });
+    const map = mapRef.current;
+    map?.flyTo({ center: [b.lon, b.lat], zoom: Math.max(map.getZoom(), 12.5), speed: 1.4 });
+  }, [cmsPickSeq, invalidateFeatureRequest, setFeatureInfo]);
 
   const markPrivateView = useCallback(() => {
     privateViewRef.current = true;
@@ -3131,6 +3152,13 @@ export default function App() {
               earthquakeReplayClock.reset();
               setEqReplayPlaying(true);
             }}
+          />
+
+          {/* 國道看板沿線走廊（FWY-5） */}
+          <FreewayCmsCorridorPanel
+            visible={layerVisibility.freewayCmsReplay}
+            selectedId={featureInfo?.layerType === "freewayCmsReplay" && typeof featureInfo.properties?.id === "string" ? featureInfo.properties.id : null}
+            isDarkTheme={isDarkTheme}
           />
 
           {/* 即時情報 Intel Panel */}
