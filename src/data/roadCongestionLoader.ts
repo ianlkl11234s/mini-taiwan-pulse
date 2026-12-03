@@ -75,6 +75,45 @@ export function slotIndexAt(t: number): number {
   return slot < 0 ? 0 : slot > 287 ? 287 : slot;
 }
 
+/**
+ * 實際顯示的快照槽（FB-125）：圖層 clamp 到最新可得槽，UI 要告訴使用者看到的是幾點的資料。
+ * clamped = true 表示時間軸「當下」晚於最新可得快照。
+ */
+export interface RoadCongestionShownSnapshot {
+  date: string;
+  slot: number;
+  clamped: boolean;
+}
+
+/** slot（0~287，每槽 5 分鐘）→ "HH:MM"（該槽起點，台北時間） */
+export function slotLabel(slot: number): string {
+  const m = Math.max(0, Math.min(287, Math.floor(slot))) * 5;
+  return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+}
+
+/** 時間軸槽 → 實際顯示槽；超過最新可得槽就 clamp 並標記 */
+export function resolveShownSlot(requestedSlot: number, lastPopulatedSlot: number): { slot: number; clamped: boolean } {
+  const slot = Math.min(requestedSlot, lastPopulatedSlot);
+  return { slot, clamped: slot < requestedSlot };
+}
+
+let shownSnapshot: RoadCongestionShownSnapshot | null = null;
+const shownListeners = new Set<() => void>();
+
+export const roadCongestionShownStore = {
+  get: (): RoadCongestionShownSnapshot | null => shownSnapshot,
+  set(next: RoadCongestionShownSnapshot | null): void {
+    const a = shownSnapshot;
+    if (a === next || (a && next && a.date === next.date && a.slot === next.slot && a.clamped === next.clamped)) return;
+    shownSnapshot = next;
+    shownListeners.forEach((l) => l());
+  },
+  subscribe(l: () => void): () => void {
+    shownListeners.add(l);
+    return () => { shownListeners.delete(l); };
+  },
+};
+
 /** 取得可用日期 */
 export async function fetchRoadCongestionDates(): Promise<RoadCongestionDateInfo[]> {
   const { data, error } = await withLoading(

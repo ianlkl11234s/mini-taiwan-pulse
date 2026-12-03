@@ -1,4 +1,10 @@
 import { extensibleRecord } from "../../countries/slots";
+import { US_DATA_PANELS, UsAdminBoundariesPanel, UsPopulationPanel } from "./usPanels";
+import { US_DATA_SPECS } from "../../data/usDataLayers";
+import type { UsDataKey } from "../../data/usDataKeys";
+import { UST_AREA_PANELS, UST_DATA_PANELS } from "./ustPanels";
+import { UST_DATA_SPECS } from "../../data/ustDataLayers";
+import type { UstDataKey } from "../../data/ustDataKeys";
 import type { PackPopupType } from "../../countries/packKeys";
 import { RegionalStatisticsPanel } from "./regionalStatisticsPanel";
 import { HistoricalFlightTrailPanel } from "./historicalFlightPanels";
@@ -26,7 +32,7 @@ import {
   RiverLevelPanel, GroundwaterPanel, FloodSensorPanel, RainGaugePanel, BridgeRainPanel,
   WaterReservoirPolyPanel, LakesPondsPanel, WaterFloodHazardPanel,
   IotWraRiverPanel, IotWraStructurePanel,
-  WaterBasinsPanel, WaterRiversPanel, WaterLeveesPanel, WaterCanalsPanel,
+  WaterBasinsPanel, WaterRiversPanel, WaterLeveesPanel, WaterCanalsPanel, StormDrainagePanel,
   WaterProtectionZonesPanel,
 } from "./waterPanels";
 import { TaipeiSewerPanel, TaipeiPumbPanel, TaipeiEvacuatePanel } from "./taipeiWicPanels";
@@ -38,6 +44,8 @@ import {
   RoadCongestionPanel, FreewayCongestionPanel,
   ProvincialRoadPanel, HighwayPanel, CyclingRoutePanel,
 } from "./roadPanels";
+import { FreewayGantryReplayPanel } from "./freewayGantryReplayPanels";
+import { FreewayCmsReplayPanel } from "./freewayCmsReplayPanels";
 import { AqiStationPanel, MicroSensorPanel, TemperatureGridPanel, RasterProbePanel } from "./airPanels";
 import {
   WasteFacilityPanel, WasteDisposalPointPanel, WasteCleaningSquadPanel, WasteStopsStaticPanel,
@@ -103,7 +111,7 @@ import {
   HeritagePanel, EventsPanel, FactoriesPanel,
   AmusementParksPanel, CampingPanel, HotelsPanel, RestaurantsPanel,
 } from "./tourismPanels";
-import { DisasterResourceSitesPanel, FiringNoticeAreasPanel, NuclearEpzEvacuationPanel, TrafficAccidents2025Panel, TsunamiSirensPanel } from "./g36SafetyPanels";
+import { DisasterResourceSitesPanel, FiringNoticeAreasPanel, NuclearEpzEvacuationPanel, TrafficAccidents2025Panel, TrafficAccidents2026Panel, TaichungA3Panel, TsunamiSirensPanel } from "./g36SafetyPanels";
 import { JpTrafficAccidents2025Panel } from "./jpSafetyPanels";
 import { MedicalPOIPanel, MedicalIsochronePanel, EmergencyHospitalPanel, EmergencyHospitalLevelPanel } from "./medicalPanels";
 import { ParkingOnstreetPanel, ParkingOffstreetPanel } from "./parkingPanels";
@@ -160,6 +168,7 @@ import {
 } from "./harmReductionPanels";
 import { HighwayDisasterPanel, LandslideAnnualPanel, LandslideDodAreaPanel, LandslideDodImpactPanel } from "./landslidePanels";
 import { ATLAS_HEADER_LABELS, ATLAS_PANELS } from "./atlasPanels";
+import { WORLD_SKI_HEADER_LABELS, WORLD_SKI_PANELS } from "../../layers/hosts/worldSkiHosts";
 import { AccessibleParkFacilitiesPanel, PublicLifeOsmPanel, DisasterShelterPanel, NationalParkPanel, PublicLifeOsmCoveragePanel } from "./publicLifePanels";
 
 export interface PanelProps {
@@ -174,7 +183,14 @@ export interface PanelProps {
  *    W2 popup 補強已接上 panel（見 docs/features/layer-manifest/no-popup-audit.md §5）。
  */
 /** popup 元件登記簿；國家包載入後原地併入（B1 P5a，`src/countries/<cc>/panels.tsx`）。 */
+const UST_HEADER_LABELS = Object.fromEntries(UST_DATA_SPECS.map((s) => [s.key, `${s.title.fallback.zh} ${s.title.fallback.en}`])) as Record<UstDataKey, string>;
+const US_HEADER_LABELS = Object.fromEntries(US_DATA_SPECS.map((s) => [s.key, `${s.title.fallback.zh} ${s.title.fallback.en}`])) as Record<UsDataKey, string>;
 export const PANEL_REGISTRY: Partial<Record<FeatureInfo["layerType"], FC<PanelProps>>> = extensibleRecord("featurePanels", {
+  usAdminBoundaries: UsAdminBoundariesPanel,
+  usPopulation: UsPopulationPanel,
+  ...US_DATA_PANELS,
+  ...UST_AREA_PANELS,
+  ...UST_DATA_PANELS,
   submarineCable: SubmarineCablePanel,
   landingStation: LandingStationPanel,
   internetExchangePoint: InternetExchangePointPanel,
@@ -274,6 +290,8 @@ export const PANEL_REGISTRY: Partial<Record<FeatureInfo["layerType"], FC<PanelPr
   roadEvent: RoadEventPanel,
   roadCongestion: RoadCongestionPanel,
   freewayCongestion: FreewayCongestionPanel,
+  freewayGantryReplay: FreewayGantryReplayPanel,
+  freewayCmsReplay: FreewayCmsReplayPanel,
   provincialRoad: ProvincialRoadPanel,
   highway: HighwayPanel,
   cyclingRoute: CyclingRoutePanel,
@@ -300,6 +318,7 @@ export const PANEL_REGISTRY: Partial<Record<FeatureInfo["layerType"], FC<PanelPr
   waterRivers: WaterRiversPanel,
   waterLevees: WaterLeveesPanel,
   waterCanals: WaterCanalsPanel,
+  stormDrainage: StormDrainagePanel,
   waterProtectionZones: WaterProtectionZonesPanel,
   floodSensor: FloodSensorPanel,
   floodSensorIsochrone: FloodSensorPanel,
@@ -412,6 +431,7 @@ export const PANEL_REGISTRY: Partial<Record<FeatureInfo["layerType"], FC<PanelPr
   temperatureGrid: TemperatureGridPanel,
   worldTrashDebris: WorldTrashDebrisPanel,
   coralReefDistribution: CoralReefPanel,
+  ...WORLD_SKI_PANELS,
   allenCoralAtlas: AllenCoralAtlasPanel,
   // 土壤液化 owner-only（6 個弱層共用一個 panel 工廠，依圖層決定深度）
   soilLiquefactionPotential: SoilLiquefactionPotentialPanel,
@@ -497,6 +517,8 @@ export const PANEL_REGISTRY: Partial<Record<FeatureInfo["layerType"], FC<PanelPr
   accidentTaipei: AccidentTaipeiPanel,
   a1AccidentRealtime: A1AccidentRealtimePanel,
   trafficAccidents2025: TrafficAccidents2025Panel,
+  trafficAccidents2026: TrafficAccidents2026Panel,
+  trafficAccidentsTaichungA3: TaichungA3Panel,
   jpTrafficAccidents2025: JpTrafficAccidents2025Panel,
   disasterResourceSites: DisasterResourceSitesPanel,
   tsunamiSirens: TsunamiSirensPanel,
@@ -617,6 +639,14 @@ export const PANEL_REGISTRY: Partial<Record<FeatureInfo["layerType"], FC<PanelPr
 
 /** popup 標題登記簿；國家包的 popup 類型在包載入後併入（型別上先排除，見 `PackPopupType`）。 */
 export const HEADER_LABELS = extensibleRecord("featureHeaderLabels", {
+  usAdminBoundaries: "行政邊界 Administrative Boundaries",
+  usPopulation: "人口密度 Population Density",
+  ...US_HEADER_LABELS,
+  prAdminBoundaries: "行政邊界 Administrative Boundaries",
+  guAdminBoundaries: "行政邊界 Administrative Boundaries",
+  prPopulation: "人口密度 Population Density",
+  guPopulation: "人口密度 Population Density",
+  ...UST_HEADER_LABELS,
   jpWaterFloodHazard: "洪水浸水想定（最大規模）",
   soilLiquefactionPotential: "土壤液化潛勢",
   weakSoilClay0To5: "弱層黏土 0–5m",
@@ -716,6 +746,8 @@ export const HEADER_LABELS = extensibleRecord("featureHeaderLabels", {
   roadEvent: "即時路況",
   roadCongestion: "省道路況",
   freewayCongestion: "國道壅塞",
+  freewayGantryReplay: "國道車速回放",
+  freewayCmsReplay: "國道看板文字回放",
   provincialRoad: "省道",
   highway: "國道",
   cyclingRoute: "自行車道",
@@ -741,6 +773,7 @@ export const HEADER_LABELS = extensibleRecord("featureHeaderLabels", {
   waterRivers: "河川",
   waterLevees: "堤防 / 護岸",
   waterCanals: "灌排渠道",
+  stormDrainage: "雨水下水道",
   waterProtectionZones: "自來水保護區與地下水管制",
   floodSensor: "都市淹水感測器",
   floodSensorIsochrone: "淹水 3 分步行圈",
@@ -918,6 +951,7 @@ export const HEADER_LABELS = extensibleRecord("featureHeaderLabels", {
   temperatureGrid: "溫度網格",
   worldTrashDebris: "垃圾與殘骸觀測 Trash & Debris Observations",
   coralReefDistribution: "珊瑚礁歷史分布 Historical Coral Reefs",
+  ...WORLD_SKI_HEADER_LABELS,
   allenCoralAtlas: "珊瑚礁棲地分類 Allen Coral Atlas（私人研究）",
   aisstreamVessel: "AISStream 船舶",
   gfwVesselPresence: "GFW 舊版每日船舶（歷史）",
@@ -1003,6 +1037,8 @@ export const HEADER_LABELS = extensibleRecord("featureHeaderLabels", {
   accidentTaipei: "北市事故點",
   a1AccidentRealtime: "A1 即時事故",
   trafficAccidents2025: "交通事故",
+  trafficAccidents2026: "交通事故",
+  trafficAccidentsTaichungA3: "臺中 A3 財損事故",
   jpTrafficAccidents2025: "人身交通事故 人身事故",
   disasterResourceSites: "救災資源據點",
   tsunamiSirens: "海嘯警報臺",

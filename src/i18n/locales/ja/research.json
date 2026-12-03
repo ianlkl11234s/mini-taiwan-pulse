@@ -222,6 +222,8 @@
   "research.session.disconnectUnconfirmed": "切断を確認できませんでした。もう一度お試しください。",
   "research.session.reconnecting": "Agent を切断しました。新しい接続を準備しています…",
   "research.activity.log": "Agent の操作履歴",
+  "research.activity.expand": "Agent の操作履歴を展開",
+  "research.activity.collapse": "Agent の操作履歴を折りたたむ",
   "research.activity.latest": "最新の操作",
   "research.activity.previous": "これまでの操作",
   "research.session.staleRebuilding": "このタブの接続は無効になりました。新しい接続を準備しています…"

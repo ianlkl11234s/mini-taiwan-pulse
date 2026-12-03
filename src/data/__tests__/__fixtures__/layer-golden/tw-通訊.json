@@ -1,5 +1,5 @@
 {
-  "count": 4,
+  "count": 5,
   "gisLayers": {
     "broadcastTransmitters": {
       "layers": [
@@ -7,6 +7,13 @@
         "broadcast-transmitters-glow"
       ],
       "type": "broadcastTransmitters"
+    },
+    "itaiwanHotspots": {
+      "layers": [
+        "itaiwan-hotspots-circle",
+        "itaiwan-hotspots-glow"
+      ],
+      "type": "itaiwanHotspots"
     },
     "mountainMobileImprovement": {
       "layers": [
@@ -220,6 +227,363 @@
       ],
       "sourceId": "broadcast-transmitters",
       "sourceUrl": "./geo/broadcast_transmitters_1150703.pmtiles"
+    },
+    "itaiwanHotspots": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "itaiwanHotspots",
+      "layers": [
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "maxzoom": 10.01,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "heatmap-color": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "heatmap-density"
+                ],
+                0,
+                "rgba(133,46,144,0.00)",
+                0.05,
+                "rgba(133,46,144,0.11)",
+                0.15,
+                "rgba(138,89,168,0.33)",
+                0.3,
+                "rgba(140,126,186,0.66)",
+                0.45,
+                "rgba(145,160,203,0.99)",
+                0.6,
+                "rgba(161,190,219,1.00)",
+                0.8,
+                "rgba(196,215,232,1.00)",
+                1,
+                "rgba(230,240,246,1.00)"
+              ],
+              "heatmap-intensity": [
+                "interpolate",
+                [
+                  "exponential",
+                  2
+                ],
+                [
+                  "zoom"
+                ],
+                4,
+                0.00234375,
+                12,
+                0.6
+              ],
+              "heatmap-opacity": 0.8,
+              "heatmap-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                4,
+                6,
+                10,
+                12,
+                14,
+                20
+              ],
+              "heatmap-weight": 1
+            },
+            "light": {
+              "heatmap-color": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "heatmap-density"
+                ],
+                0,
+                "rgba(147,164,205,0.00)",
+                0.05,
+                "rgba(147,164,205,0.11)",
+                0.15,
+                "rgba(140,135,191,0.33)",
+                0.3,
+                "rgba(140,103,175,0.66)",
+                0.45,
+                "rgba(136,68,158,0.99)",
+                0.6,
+                "rgba(131,26,131,1.00)",
+                0.8,
+                "rgba(106,8,102,1.00)",
+                1,
+                "rgba(79,1,77,1.00)"
+              ],
+              "heatmap-intensity": [
+                "interpolate",
+                [
+                  "exponential",
+                  2
+                ],
+                [
+                  "zoom"
+                ],
+                4,
+                0.00234375,
+                12,
+                0.6
+              ],
+              "heatmap-opacity": 0.8,
+              "heatmap-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                4,
+                6,
+                10,
+                12,
+                14,
+                20
+              ],
+              "heatmap-weight": 1
+            }
+          },
+          "suffix": "heatmap",
+          "type": "heatmap"
+        },
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "minzoom": 10,
+          "paint": {
+            "dark": {
+              "circle-blur": 0.8,
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "venue_type"
+                ],
+                "洽公場所",
+                "#2563eb",
+                "文教館所",
+                "#8b5cf6",
+                "大眾運輸節點",
+                "#f59e0b",
+                "旅遊景點",
+                "#16a34a",
+                "公立醫院",
+                "#ef4444",
+                "其他",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1,
+                5,
+                3.6,
+                12,
+                8.1
+              ]
+            },
+            "light": {
+              "circle-blur": 0.8,
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "venue_type"
+                ],
+                "洽公場所",
+                "#2563eb",
+                "文教館所",
+                "#8b5cf6",
+                "大眾運輸節點",
+                "#f59e0b",
+                "旅遊景點",
+                "#16a34a",
+                "公立醫院",
+                "#ef4444",
+                "其他",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1,
+                5,
+                3.6,
+                12,
+                8.1
+              ]
+            }
+          },
+          "suffix": "glow",
+          "type": "circle"
+        },
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "minzoom": 10,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "venue_type"
+                ],
+                "洽公場所",
+                "#518aff",
+                "文教館所",
+                "#9b76ff",
+                "大眾運輸節點",
+                "#f59e0b",
+                "旅遊景點",
+                "#16a34a",
+                "公立醫院",
+                "#fe5350",
+                "其他",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.75,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.7,
+                5,
+                2,
+                12,
+                4.5
+              ],
+              "circle-stroke-color": "#0f172a",
+              "circle-stroke-opacity": 0.75,
+              "circle-stroke-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.25,
+                5,
+                0.6,
+                12,
+                1.2
+              ]
+            },
+            "light": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "venue_type"
+                ],
+                "洽公場所",
+                "#2563eb",
+                "文教館所",
+                "#8b5cf6",
+                "大眾運輸節點",
+                "#f59e0b",
+                "旅遊景點",
+                "#16a34a",
+                "公立醫院",
+                "#ef4444",
+                "其他",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.75,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.7,
+                5,
+                2,
+                12,
+                4.5
+              ],
+              "circle-stroke-color": "#fff",
+              "circle-stroke-opacity": 0.75,
+              "circle-stroke-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.25,
+                5,
+                0.6,
+                12,
+                1.2
+              ]
+            }
+          },
+          "suffix": "circle",
+          "type": "circle"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 14,
+        "minzoom": 4,
+        "sourceLayer": "itaiwan_hotspots"
+      },
+      "rebuildOnParamChange": [
+        "glow",
+        "circle",
+        "heatmap"
+      ],
+      "sourceId": "itaiwan-hotspots",
+      "sourceUrl": "./geo/itaiwan_hotspots_5962.pmtiles"
     },
     "mountainMobileImprovement": {
       "dynamicData": null,
@@ -1353,6 +1717,141 @@
         "step": 0.05,
         "value": 0.9,
         "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "itaiwanHotspots": [
+      {
+        "label": "場所別",
+        "options": [
+          {
+            "label": "洽公場所",
+            "value": "洽公場所"
+          },
+          {
+            "label": "文教館所",
+            "value": "文教館所"
+          },
+          {
+            "label": "大眾運輸節點",
+            "value": "大眾運輸節點"
+          },
+          {
+            "label": "旅遊景點",
+            "value": "旅遊景點"
+          },
+          {
+            "label": "公立醫院",
+            "value": "公立醫院"
+          },
+          {
+            "label": "其他",
+            "value": "其他"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "洽公場所",
+          "文教館所",
+          "大眾運輸節點",
+          "旅遊景點",
+          "公立醫院",
+          "其他"
+        ]
+      },
+      {
+        "defaultValue": "BuPu",
+        "label": "熱區顏色",
+        "options": [
+          {
+            "label": "岩漿",
+            "value": "magma"
+          },
+          {
+            "label": "翠綠",
+            "value": "viridis"
+          },
+          {
+            "label": "黃橙褐",
+            "value": "YlOrBr"
+          },
+          {
+            "label": "紫藍綠",
+            "value": "PuBuGn"
+          },
+          {
+            "label": "酒紅",
+            "value": "Burg"
+          },
+          {
+            "label": "流速",
+            "value": "speed"
+          },
+          {
+            "label": "巴特洛",
+            "value": "batlow"
+          },
+          {
+            "label": "藍紫",
+            "value": "BuPu"
+          },
+          {
+            "label": "畢爾包",
+            "value": "bilbao"
+          },
+          {
+            "label": "黃綠藍",
+            "value": "YlGnBu"
+          },
+          {
+            "label": "阿克頓",
+            "value": "acton"
+          },
+          {
+            "label": "東京",
+            "value": "tokyo"
+          },
+          {
+            "label": "火箭",
+            "value": "rocket"
+          },
+          {
+            "label": "紫藍",
+            "value": "PuBu"
+          },
+          {
+            "label": "圖爾庫",
+            "value": "turku"
+          },
+          {
+            "label": "色盲友善",
+            "value": "cividis"
+          },
+          {
+            "label": "奧斯陸",
+            "value": "oslo"
+          }
+        ],
+        "role": "heatmap",
+        "type": "palette",
+        "value": "BuPu"
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
       },
       {
         "label": "大小 1.0",

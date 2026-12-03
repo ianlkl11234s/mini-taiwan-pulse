@@ -122,5 +122,13 @@
   "legend.water.gbNationEngland": "英格蘭",
   "legend.water.gbNationWales": "威爾斯",
   "legend.water.gbNationScotland": "蘇格蘭",
-  "legend.water.gbNationNi": "北愛"
+  "legend.water.gbNationNi": "北愛",
+  "legend.water.stormPipe": "管線（線寬＝真實管徑）",
+  "legend.water.stormPipeUnknown": "管徑未提供",
+  "legend.water.stormManhole": "人孔（放大到街區才出現）",
+  "legend.water.stormFarWidth": "拉遠時的最小線寬（依管徑）",
+  "legend.water.stormScaleNote": "拉到最近時，地圖上的管寬就是地底的真實管徑（1:1；圓管畫直徑、箱涵畫寬度）。",
+  "legend.water.stormManholeNote": "孔蓋大小：嘉義市用來源尺寸；臺北、桃園沒有孔蓋尺寸，以常見的 0.6 m 假設。",
+  "legend.water.stormCoverage": "只涵蓋臺北市、桃園市、嘉義市，其他縣市未涵蓋。",
+  "legend.water.stormMultiCellNote": "多孔管涵／箱涵（約 1,000 段）照來源寬度欄畫、不乘孔數；來源寬度可能只是單孔寬，實際總寬可能更寬。"
 }

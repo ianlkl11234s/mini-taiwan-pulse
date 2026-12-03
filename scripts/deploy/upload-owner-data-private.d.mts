@@ -13,3 +13,5 @@ export function planOwnerDataUpload(
   validation: { assets?: Record<string, { size: number; sha256: string }> } | null,
   local: Map<string, { size: number; sha256: string }>,
 ): OwnerDataUploadPlan;
+export function parseOwnerUploadArgs(args: string[]): { root: string | null; only: string[]; dryRun: boolean };
+export function selectOwnerDataAssets(assets: OwnerDataUploadAsset[], only: string[]): OwnerDataUploadAsset[];

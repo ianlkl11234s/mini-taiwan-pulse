@@ -27,7 +27,7 @@
  *     的已知盲區，不是本腳本的 bug，寫進 finding detail 提醒判讀者。
  *
  * 輸出：.claude/.cache/weekly-audit/layers.json（不進版控）
- * 執行：npx tsx scripts/audit/weekly/probe_layers.ts
+ * 執行：npx vite-node scripts/audit/weekly/probe_layers.ts（需 vite-node：國家包會 import import.meta.glob，tsx 不支援）
  *
  * 硬約束：正式 DB 唯讀（本檔只 SELECT）；絕不印出 SUPABASE_DB_URL 本身；
  *         大檔一律 HEAD 不 GET；任何子檢查失敗進 errors[] 但不中斷整支。
@@ -40,7 +40,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { config as loadDotenv } from "dotenv";
 
-import { LAYER_MANIFEST, type LayerSource } from "../../../src/data/layerManifest";
+import type { LayerSource } from "../../../src/data/layerManifest";
+import { loadFullManifest } from "./fullManifest";
 
 // ── 路徑 ──────────────────────────────────────────────────────────
 const __filename = fileURLToPath(import.meta.url);
@@ -211,6 +212,7 @@ async function main() {
   const errors: ErrorEntry[] = [];
   const findings: Finding[] = [];
 
+  const { manifest: LAYER_MANIFEST, packCount } = await loadFullManifest(); // 含國家包，否則少 620 key 並把 world/ 判成孤兒
   const entries = Object.values(LAYER_MANIFEST) as Array<{
     dataClass: "A" | "B" | "C" | "D";
     source: LayerSource | LayerSource[];
@@ -220,6 +222,10 @@ async function main() {
   for (const e of entries) byDataClass[e.dataClass] = (byDataClass[e.dataClass] ?? 0) + 1;
 
   // 抽出 A3/A4 要驗的「線上活性」清單（narrow）跟 A5 要比對的「引用」清單（broad）
+  // 範本 URL：登記簿只當 paint/source 範本，執行期從不抓這些檔名（JP height：jpHeightLifecycle 會換成
+  // content-addressed URL，見 deployContract.test.ts 的說明）。不做 HEAD（會永遠 404），但仍算「有引用」。
+  const TEMPLATE_URL_PREFIXES = ["jp-heights/"];
+  const isTemplateUrl = (u: string) => TEMPLATE_URL_PREFIXES.some((p) => u.startsWith(p));
   const checkUrls = new Set<string>(); // geojson.url / pmtiles.url / supabase.fallbackUrl
   const referencedAssets = new Set<string>(); // 上面 + companionAssets + custom.staticAssets（僅 .geojson/.pmtiles）
 
@@ -232,7 +238,7 @@ async function main() {
     const sources: LayerSource[] = Array.isArray(entry.source) ? entry.source : [entry.source];
     for (const s of sources) {
       if (s.kind === "geojson" || s.kind === "pmtiles") {
-        checkUrls.add(normalizeAssetPath(s.url));
+        if (!isTemplateUrl(normalizeAssetPath(s.url))) checkUrls.add(normalizeAssetPath(s.url));
         addRef(s.url);
         if (s.kind === "pmtiles" && s.companionAssets) {
           for (const c of s.companionAssets) addRef(c);
@@ -466,6 +472,7 @@ async function main() {
     duration_sec: Math.round(durationSec * 10) / 10,
     metrics: {
       layer_count: layerCount,
+      country_packs_loaded: packCount,
       by_data_class: byDataClass,
       asset_urls_checked: assetResults.length,
       assets_404: assets404.length,

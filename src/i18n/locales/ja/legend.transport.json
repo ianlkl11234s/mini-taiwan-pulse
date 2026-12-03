@@ -51,6 +51,8 @@
   "legend.transport.roadCongBusy": "交通量多",
   "legend.transport.roadCongSlow": "やや渋滞",
   "legend.transport.roadCongJam": "渋滞",
+  "legend.transport.roadCongShown": "表示中のスナップショット：{time}",
+  "legend.transport.roadCongShownLatest": "表示中のスナップショット：{time}（最新分。これより新しいデータは未更新）",
   "legend.transport.roadCongNote": "v1 は省道のみ",
   "legend.transport.cctvTitle": "道路カメラ",
   "legend.transport.cctvCity": "市街地道路 City（未分類を含む）",

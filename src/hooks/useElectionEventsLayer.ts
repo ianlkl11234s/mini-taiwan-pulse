@@ -3,8 +3,6 @@ import type { Map as MapboxMap } from "mapbox-gl";
 import { timeStore } from "../state/timeStore";
 import { useMapReadyTick } from "./useMapReadyTick";
 import { feedDynamicSource } from "../map/dynamicSourceFeed";
-import { isAccessDenied } from "../lib/layerGates";
-import { registerOwnerGateReset } from "../lib/ownerGateRevoke";
 import {
   fetchElectionEvents,
   setElectionEventsMeta,
@@ -46,14 +44,13 @@ import {
 } from "../map/electionSpread";
 
 /**
- * 2026 選舉活動（owner-only）資料供應 hook。
+ * 2026 選舉活動資料供應 hook（公開；2026-11-30 前為站主限定）。
  *
- * - 一個 session 只打一次 RPC（module-level cache，無 TTL；資料每日人工更新）。
+ * - 一個 session 只抓一次公開靜態檔（module-level cache，無 TTL；投票日後最終版，不再更新）。
  * - 時間軸：訂閱 `timeStore.subscribeThrottled`（currentTime 不進 deps）。
  *   每次只重算「哪些已過時間軸時間（_past）」與「是否落在時間範圍內」，
  *   結果與上一次相同就不 setData；樣式全在 overlayRegistry（讀 `_past`），不在這裡改 paint。
  * - 未來的預定活動永遠照畫（這份資料的重點）；已過的變淡變小。
- * - 無權限（42501）靜默；函式尚未部署（PGRST202）只記一次 info。
  * - 位置精度（2026-11-08 設計稿 A＋B 版）：代表點（聚落／鄉鎮市區／縣市）依「精度＋座標」分組，
  *   不隨縮放；同一代表點只剩 1 場照常畫（overlay 另畫精度外環），2 場以上合成一個 `_grp` 圖徵，
  *   圖示由 map/electionGroupIcon.ts 依陣營比例畫。分組在「時間範圍、位置、陣營篩選」之後做，
@@ -70,16 +67,12 @@ const TIME_THROTTLE_MS = 500;
 
 let cache: ElectionEventsData | null = null;
 let inflight: Promise<ElectionEventsData> | null = null;
-/** 撤權時遞增：撤權前發出、撤權後才回來的請求不得寫回 cache */
-let generation = 0;
 
 function loadOnce(): Promise<ElectionEventsData> {
   if (cache) return Promise.resolve(cache);
   if (inflight) return inflight;
-  const gen = generation;
   const p = fetchElectionEvents()
     .then((d) => {
-      if (gen !== generation) throw new Error("[ElectionEvents] access revoked");
       cache = d;
       inflight = null;
       setElectionEventsMeta(d.meta);
@@ -91,14 +84,6 @@ function loadOnce(): Promise<ElectionEventsData> {
     });
   inflight = p;
   return p;
-}
-
-/** 撤權（登出／失去站主權限，review F088）：清 module cache 與圖例 meta */
-export function clearElectionEventsCache(): void {
-  generation += 1;
-  cache = null;
-  inflight = null;
-  setElectionEventsMeta(null);
 }
 
 /**
@@ -248,18 +233,13 @@ export function useElectionEventsLayer(
   const [data, setData] = useState<ElectionEventsData | null>(cache);
   const mapTick = useMapReadyTick(mapRef, visible);
 
-  useEffect(() => registerOwnerGateReset(["electionEvents2026"], () => {
-    clearElectionEventsCache();
-    setData(null);
-  }), []);
-
   useEffect(() => {
     if (!visible || data) return;
     let cancelled = false;
     loadOnce()
       .then((d) => { if (!cancelled) setData(d); })
       .catch((err: unknown) => {
-        if (cancelled || isAccessDenied(err)) return;
+        if (cancelled) return;
         console.warn("[ElectionEvents] load failed:", err);
       });
     return () => { cancelled = true; };

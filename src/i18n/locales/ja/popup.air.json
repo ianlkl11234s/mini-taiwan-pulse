@@ -12,5 +12,7 @@
   "popup.air.meters": "{value} m",
   "popup.air.canopyNote": "Meta / WRI 全球樹冠高タイル（R チャンネルがメートル単位の高さ）",
   "popup.air.jpCanopyHeight": "日本の樹冠高",
-  "popup.air.jpCanopyNote": "{source} 推定値；{coverage}；解像度 {resolution}；画像の日付は地点により異なる"
+  "popup.air.jpCanopyNote": "{source} 推定値；{coverage}；解像度 {resolution}；画像の日付は地点により異なる",
+  "popup.air.sourceLass": "LASS AirBox",
+  "popup.air.sourceTaichung": "台中市環境保護局"
 }

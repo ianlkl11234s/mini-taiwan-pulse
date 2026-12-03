@@ -1,0 +1,38 @@
+import { describe, expect, it } from "vitest";
+import { resolveShownSlot, slotLabel, roadCongestionShownStore } from "../roadCongestionLoader";
+import { formatGroundwaterDelta24h } from "../groundwaterLoader";
+
+describe("road congestion shown snapshot", () => {
+  it("slotLabel 以 5 分鐘為一槽", () => {
+    expect(slotLabel(0)).toBe("00:00");
+    expect(slotLabel(173)).toBe("14:25");
+    expect(slotLabel(287)).toBe("23:55");
+  });
+  it("resolveShownSlot clamp 並標記", () => {
+    expect(resolveShownSlot(200, 173)).toEqual({ slot: 173, clamped: true });
+    expect(resolveShownSlot(100, 173)).toEqual({ slot: 100, clamped: false });
+  });
+  it("store 內容相同不重複通知", () => {
+    let n = 0;
+    const un = roadCongestionShownStore.subscribe(() => { n++; });
+    roadCongestionShownStore.set({ date: "2026-12-01", slot: 1, clamped: false });
+    roadCongestionShownStore.set({ date: "2026-12-01", slot: 1, clamped: false });
+    roadCongestionShownStore.set(null);
+    un();
+    expect(n).toBe(2);
+  });
+});
+
+describe("formatGroundwaterDelta24h", () => {
+  it("帶正負號與單位", () => {
+    expect(formatGroundwaterDelta24h(-0.05)).toBe("-0.05 m");
+    expect(formatGroundwaterDelta24h(0.123)).toBe("+0.12 m");
+  });
+  it("缺值顯示 —，不是 0", () => {
+    for (const v of [null, undefined, "", "abc", NaN]) expect(formatGroundwaterDelta24h(v)).toBe("—");
+  });
+  it("真實 0 顯示 0.00 m", () => {
+    expect(formatGroundwaterDelta24h(0)).toBe("0.00 m");
+    expect(formatGroundwaterDelta24h(-0.001)).toBe("0.00 m");
+  });
+});

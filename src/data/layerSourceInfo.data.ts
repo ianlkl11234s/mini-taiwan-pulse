@@ -3,10 +3,15 @@
 // 「來源機關／授權」（from: "catalog"，與 metadata.data_catalog 同一解析規則）一次產生，之後手動維護。
 // 字串值是原文；{ key } 是既有 i18n key；{ "zh-TW", en, ja } 是三語各自的原文。
 // 型別與解析在 ./layerSourceInfo.ts。
+import { UST_SOURCE_INFO } from "./ustDataLayers";
+import { US_SOURCE_INFO } from "./usDataLayers";
 import type { LayerSourceInfo, SourceText } from "./layerSourceInfo";
 import { extensibleRecord } from "../countries/slots";
+import { WORLD_SKI_SOURCE_INFO } from "./worldSkiSpecs";
 
 export const LAYER_SOURCE_INFO_DATA: Record<string, LayerSourceInfo> = extensibleRecord("layerSourceInfo", {
+  ...US_SOURCE_INFO,
+  ...UST_SOURCE_INFO,
   a1AccidentRealtime: { org: "內政部警政署（NPA）", license: "政府資料開放授權 OGDL-Taiwan-1.0", url: "https://data.gov.tw/dataset/12197", from: "catalog" },
   accessibleParkFacilities: { org: "OpenStreetMap contributors", license: "ODbL 1.0", url: "https://www.openstreetmap.org/copyright", attribution: ["© OpenStreetMap contributors"], from: "legend" },
   activeFaults: { org: "中央氣象署（CWA）、經濟部地質調查及礦業管理中心（GSMMA）", license: "政府資料開放授權 OGDL-Taiwan-1.0", url: "https://opendata.cwa.gov.tw/fileapi/v1/opendataapi/E-A0073-001", from: "catalog" },
@@ -24,7 +29,7 @@ export const LAYER_SOURCE_INFO_DATA: Record<string, LayerSourceInfo> = extensibl
   anfrWirelessSites: { org: "Agence nationale des fréquences (ANFR)", license: "Licence Ouverte / Open Licence 2.0", url: "https://data.anfr.fr/d4c/api/records/2.0/search/", from: "catalog" },
   animalAdoption: { org: "農業部", license: "政府資料開放授權條款第 1 版", url: "https://data.moa.gov.tw/Service/OpenData/TransService.aspx?UnitId=QcbUEzN6E6DL&IsTransData=1", from: "catalog" },
   antivenomHospitals: { org: { "zh-TW": "衛生福利部疾病管制署", en: { key: "enum.atlasOrg.cdc" }, ja: { key: "enum.atlasOrg.cdc" } }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/24468", asOf: "2024-12-30", from: "popup" },
-  aqiMicroSensors: { org: "環境部（MOENV）+ LASS AirBox 社群", license: "政府資料開放授權 OGDL-Taiwan-1.0 / LASS 為社群開放", url: "https://data.moenv.gov.tw/dataset/detail/AQX_P_07", from: "catalog" },
+  aqiMicroSensors: { org: "LASS AirBox 社群 + 臺中市政府環境保護局", license: "LASS 為社群開放 / 臺中市：政府資料開放授權條款-第1版", url: "https://data.gov.tw/dataset/152428", attributionUrl: "https://pm25.lass-net.org/", notes: [{ "zh-TW": "臺中市微型感測（data.gov.tw 152428）只有 PM2.5、溫度、濕度，座標精度約 100 公尺；地圖只顯示最近 1 小時內有讀值的感測器", en: "Taichung City micro sensors (data.gov.tw 152428) report PM2.5, temperature and humidity only, with coordinates rounded to about 100 m; the map shows only sensors with a reading in the past hour", ja: "台中市マイクロセンサー（data.gov.tw 152428）は PM2.5・気温・湿度のみで、座標の精度は約 100 m。地図には直近 1 時間以内に値がある機器のみ表示" }], from: "catalog" },
   aqiStations: { org: "環境部（MOENV）+ LASS AirBox 社群", license: "政府資料開放授權 OGDL-Taiwan-1.0 / LASS 為社群開放", url: "https://data.moenv.gov.tw/dataset/detail/AQX_P_07", from: "catalog" },
   aquacultureCageNet: { org: "農業部漁業署", license: "政府資料開放授權條款-第1版", url: "https://data.gov.tw/dataset/127504", from: "catalog" },
   aquaculturePonds: { org: "OpenStreetMap（群眾標註），Overpass API", license: "ODbL 1.0 · © OpenStreetMap contributors", from: "catalog" },
@@ -295,6 +300,13 @@ export const LAYER_SOURCE_INFO_DATA: Record<string, LayerSourceInfo> = extensibl
   noiseEnforcementEvents: { org: "環境部環境資料開放平臺", license: "政府資料開放授權條款", from: "catalog" },
   nonUrbanZoning: { org: "內政部國土管理署（NLMA）", license: "政府資料開放授權條款第 1 版（OGDL-Taiwan-1.0）", url: "https://data.gov.tw/dataset/169538", from: "catalog" },
   npSpeciesSites: { org: { "zh-TW": "內政部國家公園署", en: { key: "enum.atlasOrg.nps" }, ja: { key: "enum.atlasOrg.nps" } }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/73252", asOf: "2025-12-30", from: "popup" },
+  itaiwanHotspots: { org: { "zh-TW": "國家發展委員會", en: { key: "enum.atlasOrg.ndc" }, ja: { key: "enum.atlasOrg.ndc" } }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/5962", asOf: "2025-11-06", from: "popup" },
+  smokeFreePlaces: { org: { "zh-TW": "臺北市政府衛生局、國民健康署與縣市政府", en: { key: "enum.atlasOrg.taipeiHealth" }, ja: { key: "enum.atlasOrg.taipeiHealth" } }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/179014", asOf: "2026-11-20", from: "popup" },
+  designatedSmokingAreas: { org: { "zh-TW": "臺北市政府衛生局", en: { key: "enum.atlasOrg.taipeiHealth" }, ja: { key: "enum.atlasOrg.taipeiHealth" } }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/177504", asOf: "2026-11-24", from: "popup" },
+  cupRecyclePoints: { org: { "zh-TW": "臺北市政府環境保護局", en: { key: "enum.atlasOrg.taipeiEpa" }, ja: { key: "enum.atlasOrg.taipeiEpa" } }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/178764", asOf: "2026-11-26", from: "popup" },
+  laborInsuranceOffices: { org: { "zh-TW": "勞動部勞工保險局", en: { key: "enum.atlasOrg.bli" }, ja: { key: "enum.atlasOrg.bli" } }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/6061", asOf: "2026-06-25", from: "popup" },
+  employmentServiceSites: { org: { "zh-TW": "勞動部勞動力發展署", en: { key: "enum.atlasOrg.wda" }, ja: { key: "enum.atlasOrg.wda" } }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/24562", asOf: "2026-11-03", from: "popup" },
+  taxOffices: { org: { "zh-TW": "財政部各區國稅局與縣市地方稅務機關", en: { key: "enum.atlasOrg.nta" }, ja: { key: "enum.atlasOrg.nta" } }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/38110", asOf: "2026-06", from: "popup" },
   nuclearRadiation: { org: "台灣電力公司", license: "政府資料開放授權條款（OGDL-Taiwan-1.0）", url: "https://service.taipower.com.tw/data/opendata/apply/file/d525001/001.csv", from: "catalog" },
   nuscGammaRadiation: { org: { key: "popup.environmentLayer.srcNusc" }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/119233", from: "popup" },
   oceanCurrents: { org: "Copernicus Marine Service / Mercator Ocean International", license: "Copernicus 開放，需註冊帳號", url: "https://data.marine.copernicus.eu/", from: "catalog" },
@@ -372,6 +384,8 @@ export const LAYER_SOURCE_INFO_DATA: Record<string, LayerSourceInfo> = extensibl
   riverRpiSegments: { org: { key: "popup.environmentLayer.srcRpiSegments", vars: { attribution: "© OpenStreetMap contributors (ODbL)" } }, license: { key: "popup.environmentLayer.licenseOdbl", vars: { license: { key: "popup.environmentLayer.licenseGov" } } }, url: "https://data.gov.tw/dataset/6078", from: "popup" },
   riverRpiStations: { org: { key: "popup.environmentLayer.srcRiverStations" }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/6078", from: "popup" },
   riversideTreesTaipei: { org: "台北市政府工務局水利工程處 — 河濱生態喬木調查", license: "授權未明示", from: "catalog" },
+  freewayGantryReplay: { org: "交通部高速公路局「交通資料庫」", license: "政府資料開放授權條款－第 1 版", url: "https://tisvcloud.freeway.gov.tw/history/TDCS/", attribution: ["© OpenStreetMap contributors"], notes: ["線形：OpenStreetMap（ODbL 1.0）；門架座標：高公局國道計費門架座標及里程牌價表"], from: "legend" },
+  freewayCmsReplay: { org: "交通部高速公路局「交通資料庫」motc20 CMS", license: "政府資料開放授權條款－第 1 版", url: "https://tisvcloud.freeway.gov.tw/history/motc20/CMS/", notes: ["每 10 分鐘抽一個快照（看板會輪播，只抓到輪到的那一則）；看板座標用當天 CMS 靜態檔，座標缺漏的看板不畫", "類別碼為高公局原始 Message/Type，官方代碼表未取得，名稱依內容歸納"], from: "legend" },
   roadCongestion: { org: "公路局（THB）+ 各縣市府，由 TDX 統一介接", license: "OGDL-Taiwan-1.0", url: "https://1968.freeway.gov.tw/", from: "catalog" },
   roadEvents: { org: "高速公路局 / 公路局 / 各縣市道管中心 → 交通部 TDX", license: "政府資料開放授權條款 1.0（OGDL-Taiwan-1.0）", url: "https://tdx.transportdata.tw/api-service/swagger", from: "catalog" },
   safetyAlerts: { org: "國家災害防救科技中心（NCDR, National Science and Technology Center for Disaster Reduction）", license: "政府公開告警訊息（CAP-TW）", url: "https://alerts.ncdr.nat.gov.tw/JSONAtomFeeds.ashx", from: "catalog" },
@@ -448,7 +462,9 @@ export const LAYER_SOURCE_INFO_DATA: Record<string, LayerSourceInfo> = extensibl
   townshipBoundary: { org: "內政部國土測繪中心 (NLSC)", license: "政府資料開放授權條款-第 1 版", url: "https://data.gov.tw/dataset/7441", from: "catalog" },
   toxicChemicalFacilities: { org: "環境部", license: "OGDL-Taiwan-1.0", url: "https://data.gov.tw/dataset/161616", from: "catalog" },
   traLevelCrossings: { org: { "zh-TW": "國營臺灣鐵路股份有限公司", en: { key: "enum.atlasOrg.tra" }, ja: { key: "enum.atlasOrg.tra" } }, license: { key: "legend.atlas.licenseOgdlOsmPatch" }, url: "https://data.gov.tw/dataset/11970", asOf: "2024-08-26", from: "popup" },
-  trafficAccidents2025: { org: "內政部警政署（A1／A2 類道路交通事故資料）", license: "政府資料開放授權條款第1版", url: "https://data.gov.tw/dataset/12197", asOf: "2025-12-03", from: "popup" },
+  trafficAccidents2025: { org: "內政部警政署（114 年傷亡道路交通事故資料）", license: "政府資料開放授權條款第1版", url: "https://data.gov.tw/dataset/177136", asOf: "2026-09-06", from: "popup" },
+  trafficAccidents2026: { org: "內政部警政署（即時交通事故資料 A1／A2）", license: "政府資料開放授權條款第1版", url: "https://data.gov.tw/dataset/57024", asOf: "2026-11-30", from: "popup" },
+  trafficAccidentsTaichungA3: { org: "臺中市政府警察局（115 年各月交通事故資料）", license: "政府資料開放授權條款第1版", url: "https://data.gov.tw/dataset/179120", asOf: "2026-12-02", from: "popup" },
   transitAccessGrid: { org: { key: "popup.transitAccess.source" }, license: "ODbL 1.0（OSM）；CC BY 4.0（GHSL）", from: "popup" },
   transitAccessPlayback: { org: { key: "popup.transitAccess.source" }, from: "popup" },
   transitAlerts: { org: "國家災害防救科技中心（NCDR, National Science and Technology Center for Disaster Reduction）", license: "政府公開告警訊息（CAP-TW）", url: "https://alerts.ncdr.nat.gov.tw/JSONAtomFeeds.ashx", from: "catalog" },
@@ -477,6 +493,7 @@ export const LAYER_SOURCE_INFO_DATA: Record<string, LayerSourceInfo> = extensibl
   wasteTruck: { org: "臺北市環保局、新北市環保局", license: "政府資料開放授權 OGDL-Taiwan-1.0", url: "https://data.ntpc.gov.tw/datasets?category=%E7%92%B0%E4%BF%9D", from: "catalog" },
   water1944Taipei: { org: { "zh-TW": "中研院人社中心 GIS 專題中心", en: { key: "enum.atlasOrg.sinicaGis" }, ja: { key: "enum.atlasOrg.sinicaGis" } }, license: { key: "legend.atlas.licenseSinicaCcByNc" }, from: "legend" },
   waterBasins: { org: "水利署地理資訊中心 GIC", license: "政府資料開放授權條款 1.0", url: "https://gic.wra.gov.tw/gis/gic/API/Google/DownLoad.aspx?fname=BASIN&filetype=SHP", from: "catalog" },
+  stormDrainage: { org: "臺北市政府工務局水利工程處、桃園市政府水務局、嘉義市政府", license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/145829", asOf: "2026-12-02", from: "popup" },
   waterCanals: { org: "宜蘭農田水利管理處 ArcGIS Portal", license: "政府公開資料（ArcGIS Portal 公開分享）", url: "https://portal.iaila.nat.gov.tw/portal/sharing/rest/content/items/66df76dbfad04cddb51bc78f6bd70bd5/data", from: "catalog" },
   waterEffluentLive: { org: { key: "popup.environmentLayer.srcEffluent" }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/35105", from: "popup" },
   waterFacilities: { org: "OpenStreetMap", license: "ODbL 1.0", url: "https://overpass-api.de/api/interpreter", from: "catalog" },
@@ -512,6 +529,7 @@ export const LAYER_SOURCE_INFO_DATA: Record<string, LayerSourceInfo> = extensibl
   wfTransfer: { org: "桃園市、高雄市、台北市、環境部、新北市、台中市、嘉義縣、台南市等", license: "OGDL-Taiwan-1.0", url: "https://data.gov.tw/dataset/76756", from: "catalog" },
   wildlifeProtectedAreas: { org: { "zh-TW": "農業部林業及自然保育署", en: { key: "enum.atlasOrg.forestry" }, ja: { key: "enum.atlasOrg.forestry" } }, license: { key: "popup.environmentLayer.licenseGov" }, from: "legend" },
   windField: { org: "NOAA NCEP / US National Weather Service", license: "Public Domain（美國政府著作）", url: "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.${CYCLE}/atmos", from: "catalog" },
+  ...WORLD_SKI_SOURCE_INFO,
   worldTrashDebris: { org: "Outerview（outerview.ai，一人商業新創，HF 組織僅 1 位成員）", license: "CC BY 4.0（署名 Outerview）", url: "https://huggingface.co/datasets/Outerview/global-trash-and-debris-index", from: "catalog" },
   wraCentralDrainage: { org: { "zh-TW": "經濟部水利署", en: { key: "enum.atlasOrg.wra" }, ja: { key: "enum.atlasOrg.wra" } }, license: { key: "popup.environmentLayer.licenseGov" }, from: "legend" },
   wraDisasterCctv: { org: { "zh-TW": "經濟部水利署", en: { key: "enum.atlasOrg.wra" }, ja: { key: "enum.atlasOrg.wra" } }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/36687", asOf: "2026-11-09", from: "popup" },
@@ -597,6 +615,7 @@ export const LAYER_NOTES_DATA: Record<string, SourceText[]> = extensibleRecord("
   mountainMobileImprovement: [{ key: "dataSources.noteWithLabel", vars: { label: { key: "popup.field.caution" }, text: { key: "popup.atlas.mmIllustrative" } } }],
   namrBuoys: [{ key: "dataSources.noteWithLabel", vars: { label: { key: "popup.field.caution" }, text: { key: "popup.atlas.nbNoValues" } } }, { "zh-TW": "data.gov.tw 171315", en: "data.gov.tw 171315", ja: "data.gov.tw 171315" }, { "zh-TW": "「最後資料日期」是來源在 2026-02-03 的值，鼻頭角、萬里桐已停止", en: "The \"last data date\" is the value on 2026-02-03; Bitou Cape and Wanli Tong have ended", ja: "「最後のデータ日」は 2026-02-03 時点の値で、鼻頭角と万里桐は停止しています" }],
   npSpeciesSites: [{ key: "dataSources.noteWithLabel", vars: { label: { key: "popup.field.caution" }, text: { key: "popup.atlas.npSiteUnit" } } }],
+  itaiwanHotspots: [{ key: "dataSources.noteWithLabel", vars: { label: { key: "popup.field.caution" }, text: { key: "popup.atlas.itCaution" } } }],
   nuscGammaRadiation: [{ key: "dataSources.noteWithLabel", vars: { label: { key: "popup.field.updated" }, text: { key: "popup.environmentLayer.nuscUpdated" } } }],
   officialBridgesHsinchu: [{ key: "dataSources.noteWithLabel", vars: { label: { key: "popup.field.dataLimits" }, text: { key: "popup.networkStructures.hcLimits" } } }],
   osmBridgeCarriers: [{ key: "dataSources.noteWithLabel", vars: { label: { key: "popup.field.caution" }, text: { key: "popup.networkStructures.carrierCaution" } } }],

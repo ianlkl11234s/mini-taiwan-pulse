@@ -4,6 +4,8 @@
  * 新增檔案流程見 docs/features/owner-gated-layers/README.md「owner-data 家族」。
  */
 export const OWNER_DATA_ASSETS = {
+  "jp-ski-areas-skimap": { filename: "jp_ski_areas_skimap.geojson", size: 63133, sha256: "f554feea47639dd2351826a2a1b9bcc58cc8befd63a7a2423afb0323767ede68" },
+  "kr-ski-areas-skimap": { filename: "kr_ski_areas_skimap.geojson", size: 1162, sha256: "6959bc93cda49bd663f8f7dd8e30193ca33aef2aa477e193fecc4c3e8890ea4e" },
   "livestock-farms": { filename: "livestock_farms.geojson", size: 4170582, sha256: "74e140009fc62521a0cc86dc65be73c6158b25d47b8fb52f80a220e59878bf81" },
   "livestock-slaughterhouses": { filename: "slaughterhouses.geojson", size: 50103, sha256: "56a52c7cfcfcca29214e6eb88a20bcff71938259d3337359baf5608633aafafe" },
   "fossil-fuel-layers": { filename: "fossil_fuel_layers.json", size: 1552056, sha256: "eff1289ba7c48e8e8e10e845bf82da9e652d8fd3dc05ef6e8fa70bc0cd8a64c2" },
@@ -75,7 +77,6 @@ export const OWNER_DATA_ASSETS = {
   "study-m-ranges": { filename: "study_m_ranges.geojson", size: 405911, sha256: "c37f90dca928284fe4dd1208cf0478482a0c6464f85a0bd89c98cd85b810410b" },
   "study-m-parcels": { filename: "study_m_parcels.geojson", size: 985416, sha256: "b5e4ba8cac547932d22f7146b6f2d98e6e8fb0f798022967a82a92357c6cdaa0" },
   "study-m-past": { filename: "study_m_past.geojson", size: 181978, sha256: "e48542337cacb21f53945af2155faee4a37fcaba4e63d47cc28cfd064d0ca967" },
-  "election-events-2026": { filename: "election_events_2026.json", size: 1362258, sha256: "933c38fc67c39c954c4005b557a9a98310a0417b57a154eefe74e5b17899a7de" },
 } as const;
 
 export type OwnerDataAssetName = keyof typeof OWNER_DATA_ASSETS;

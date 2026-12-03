@@ -10,7 +10,7 @@ import { COMPARISON_ENABLED_RECIPES, type ComparisonStatisticsLayerKey } from '.
 import { CORAL_REEF_COLOR } from "./coralReefTypes";
 import { ELECTION_LAYER_COLOR } from "./electionEventsTypes";
 import { JP_TRAFFIC_ACCIDENT_SEVERITY_OPTIONS } from "./jpTrafficAccidentsTypes";
-import { DISASTER_RESOURCE_HOLDER_OPTIONS, FIRING_AGENCY_OPTIONS, NUCLEAR_EPZ_KIND_OPTIONS, TRAFFIC_ACCIDENT_CLASS_OPTIONS, TSUNAMI_SIREN_COLOR } from "./safetyG36Types";
+import { DISASTER_RESOURCE_HOLDER_OPTIONS, FIRING_AGENCY_OPTIONS, NUCLEAR_EPZ_KIND_OPTIONS, TAICHUNG_A3_VEHICLE_OPTIONS, TRAFFIC_ACCIDENT_CLASS_OPTIONS, TSUNAMI_SIREN_COLOR } from "./safetyG36Types";
 import { WASTE_FACILITY_COLORS } from "./wasteFacilityColors";
 import { AGRI_ENABLED_STATISTICS_RECIPES, type AgriStatisticsLayerKey } from "./agriStatisticsRecipes";
 import { SOCIAL_ENABLED_STATISTICS_RECIPES, type SocialStatisticsLayerKey } from "./socialStatisticsRecipes";
@@ -66,7 +66,11 @@ import { statisticsManifestParams } from "./statisticsParamsSpec";
 //    而且 tsc 不會叫）。所以 manifest 的 color 欄寫 `RELIGION_LAYER_COLORS.religionTemples`。
 
 import type { LucideIcon } from "lucide-react";
-import { Video, Radio, Network, LandPlot, TrainFront, TrainTrack, Factory, Church, Landmark, HeartHandshake, Sparkles, Camera, Cross, Briefcase, Flower, Grid3x3, Building2, CalendarDays, Theater, Library, Truck, Droplet, Flame, Timer, FlaskConical, Radiation, LayoutGrid, ShieldCheck, Trash2, PlaneTakeoff, Cable, Store, Mail, PackageCheck, Users, BookOpen, ShoppingBasket, Toilet, GraduationCap, Activity, Trees, Droplets, ThermometerSun, Mountain, Castle, PartyPopper, FerrisWheel, Tent, BedDouble, UtensilsCrossed, School, University, Accessibility, Map, Shapes, Baby, BarChart3, Shield, TreePine, Sprout, Ruler, Hammer, MapPin, Signal, Waves, Route, Footprints, PawPrint, Coins, Hospital, Stethoscope, Pill, HeartPulse, Clock, AlertCircle, ShieldAlert, AlertTriangle, Crosshair, Hexagon, Gavel, Scale, Lock, MapPinned, Search, Anchor, Bike, Tornado, Wind, Cloud, Lightbulb, CloudRain, Rewind, CloudLightning, Atom, Satellite, CloudSun, Thermometer, Moon, Sunset, MessageSquareWarning, CircleDot, Car, Biohazard, TreePalm, TreeDeciduous, Flower2, GitBranch, Dam, Gauge, Container, Brush, Recycle, Shirt, Battery, ShoppingCart, Warehouse, Fish, Layers, Plane, Ban, Bus, RailSymbol, Ship, Receipt, Coffee, SquareParking, CircleParking, Zap, Power, Spline, TowerControl, Fuel, PlugZap, Sun, Bed, Radar, Volume2, Syringe, TestTube, ShieldPlus, Wine, MonitorSmartphone, Handshake, CigaretteOff, Package, House, CarFront, Siren, Construction, Leaf, Milestone, Shovel, Signpost, TrafficCone, Turtle, TrendingDown, BrickWall, Ticket, HousePlus, CreditCard, TrendingUp, Umbrella, Languages, Vote, Mailbox, Motorbike, ScanSearch, RadioTower, ArrowLeftRight } from "lucide-react";
+import { US_DATA_SPECS } from "./usDataLayers";
+import type { UsDataKey } from "./usDataKeys";
+import { UST_DATA_SPECS, UST_NAME, type UstCc } from "./ustDataLayers";
+import type { UstAreaKey, UstDataKey } from "./ustDataKeys";
+import { Cigarette, Wifi, Video, Radio, Network, LandPlot, TrainFront, TrainTrack, Factory, Church, Landmark, HeartHandshake, Sparkles, Camera, Cross, Briefcase, Flower, Grid3x3, Building2, CalendarDays, Theater, Library, Truck, Droplet, Flame, Timer, FlaskConical, Radiation, LayoutGrid, ShieldCheck, Trash2, PlaneTakeoff, Cable, Store, Mail, PackageCheck, Users, BookOpen, ShoppingBasket, Toilet, GraduationCap, Activity, Trees, Droplets, ThermometerSun, Mountain, Castle, PartyPopper, FerrisWheel, Tent, BedDouble, UtensilsCrossed, School, University, Accessibility, Map, Shapes, Baby, BarChart3, Shield, TreePine, Sprout, Ruler, Hammer, MapPin, Signal, Waves, Route, Footprints, PawPrint, Coins, Hospital, Stethoscope, Pill, HeartPulse, Clock, AlertCircle, ShieldAlert, AlertTriangle, Crosshair, Hexagon, Gavel, Scale, Lock, MapPinned, Search, Anchor, Bike, Tornado, Wind, Cloud, Lightbulb, CloudRain, Rewind, CloudLightning, Atom, Satellite, CloudSun, Thermometer, Moon, Sunset, MessageSquareWarning, CircleDot, Car, Biohazard, TreePalm, TreeDeciduous, Flower2, GitBranch, Dam, Gauge, Container, Brush, Recycle, Shirt, Battery, ShoppingCart, Warehouse, Fish, Layers, Plane, Ban, Bus, RailSymbol, Ship, Receipt, Coffee, SquareParking, CircleParking, Zap, Power, Spline, TowerControl, Fuel, PlugZap, Sun, Bed, Radar, Volume2, Syringe, TestTube, ShieldPlus, Wine, MonitorSmartphone, Handshake, CigaretteOff, Package, House, CarFront, Siren, Construction, Leaf, Milestone, Shovel, Signpost, TrafficCone, Turtle, TrendingDown, BrickWall, Ticket, HousePlus, CreditCard, TrendingUp, Umbrella, Languages, Vote, Mailbox, Motorbike, ScanSearch, RadioTower, ArrowLeftRight, MountainSnow, Snowflake, CableCar } from "lucide-react";
 import type { LayerVisibility, FeatureInfo } from "../types";
 import type { UpstreamRef } from "./upstreamRegistry";
 import type { StatisticsLevel } from "./regionalStatisticsLoader";
@@ -93,6 +97,8 @@ import { BUS_CROWDING_REPRESENTATIVE_COLOR } from "./busCrowdingSimTypes";
 import { BUS_CROWDING_SIM_ASSETS } from "./busCrowdingSimAssets";
 import { TRANSIT_REACH_COLOR } from "./transitReachTypes";
 import { FREEWAY_TDCS_SIM_COLOR } from "./freewayTdcsSimTypes";
+import { FREEWAY_GANTRY_COLOR } from "./freewayGantryReplayTypes";
+import { FREEWAY_CMS_COLOR } from "./freewayCmsReplayTypes";
 import { TRANSIT_ACCESS_COLOR } from "./transitAccessTypes";
 import { MAPCHALLENGE_DAY04_COLOR } from "./mapchallengeDay04Types";
 import { MAPCHALLENGE_DAY05_COLOR } from "./mapchallengeDay05Types";
@@ -545,7 +551,196 @@ function twMarineHeatAssets(prefix: string, first: number, last: number): string
   return out;
 }
 
+// ══════════════════════════════════════════════════════════════
+// 🇵🇷🇬🇺 美國屬地（2026-11-25 波多黎各、關島第 0–1 波）：行政邊界、人口＋規格驅動 8×2 層；兩地同一份規格（data/ustDataLayers.ts）
+// ══════════════════════════════════════════════════════════════
+const UST_DATA_ENTRY_META: Record<string, { theme: string; group: string; zh: string; alt: string; icon: LucideIcon; topics: string[]; processing: string; note: string; desc: Record<UstCc, string> }> = {
+  TransitStops: { theme: "交通", group: "場站", zh: "大眾運輸站點", alt: "Transit Stops", icon: Bus, topics: ["交通", "公車", "捷運", "渡輪", "GTFS"],
+    processing: "NTAD National Transit Map Stops（bbox）→ mode 依 GTFS stop_type；行政區判定；PMTiles stops z7–14", note: "公有領域；GTFS 彙整，非即時",
+    desc: { pr: "波多黎各大眾運輸站點 5,550 處（National Transit Map；Tren Urbano 16、渡輪 6）", gu: "關島 GRTA 公車站 124 處（National Transit Map 靜態 GTFS）" } },
+  TransportHubs: { theme: "交通", group: "樞紐節點", zh: "機場與港口", alt: "Airports & Ports", icon: Plane, topics: ["交通", "機場", "港口", "FAA"],
+    processing: "FAA NASR（NTAD Aviation Facilities）＋USACE 主要港口（PR）／GovGuamGIS Ng911 地標（GU）；PMTiles hubs z6–14", note: "FAA／USACE 公有領域；GovGuamGIS 授權未明示",
+    desc: { pr: "波多黎各機場 17、直升機場 27、主要港口 3（FAA、USACE）", gu: "關島機場 3、港口 2、遊艇港 3、下水坡道 7、直升機場 1（FAA、GovGuamGIS）" } },
+  MajorRoads: { theme: "交通", group: "路網", zh: "主要道路", alt: "Major Roads", icon: Route, topics: ["交通", "道路", "公路"],
+    processing: "PR：FHWA NHS（STFIPS=72）功能分類＋OSM Tren Urbano；GU：TIGER/Line 2026 S1200；PMTiles roads z6–13", note: "公有領域（Tren Urbano ODbL）",
+    desc: { pr: "波多黎各國道系統 9,598 段（FHWA，含交通量）＋Tren Urbano 捷運線", gu: "關島主要道路 347 段（Census TIGER/Line 2026）" } },
+  PowerPlants: { theme: "能源", group: "電力 · 廠", zh: "電廠", alt: "Power Plants", icon: Factory, topics: ["能源", "電廠", "發電", "HIFLD"],
+    processing: "HIFLD 存檔 Power Plants（bbox）；燃料依 EIA 主燃料代碼；GU 另以 Overture 補缺（<1 km 去重）；PMTiles plants z6–14", note: "HIFLD 存檔 CC BY 4.0（2025-08 後不更新）；容量缺值不補 0",
+    desc: { pr: "波多黎各電廠 48 座（HIFLD 存檔；依燃料分色）", gu: "關島電廠 18 處（HIFLD 存檔 12＋Overture 補 6）" } },
+  PowerGrid: { theme: "能源", group: "電力 · 電網", zh: "輸電線與變電所", alt: "Power Lines & Substations", icon: Zap, topics: ["能源", "電網", "輸電線", "變電所"],
+    processing: "PR：HIFLD 存檔輸電線＋OSM 變電所；GU：GovGuamGIS GPA 架空線、地下電纜、變電所（FOUO 照明層不收）；PMTiles lines／substations z6–14", note: "PR 逐列 CC BY 4.0／ODbL；GU 授權未明示",
+    desc: { pr: "波多黎各輸電線 268 段（HIFLD 存檔）、變電所 551 處（OSM）", gu: "關島電力局輸配電線 4,256 段、變電所 53 處（GovGuamGIS）" } },
+  Renewables: { theme: "能源", group: "再生能源", zh: "風機與太陽能", alt: "Wind Turbines & Solar", icon: Sun, topics: ["能源", "再生能源", "風電", "太陽能", "USWTDB"],
+    processing: "USGS USWTDB 風機＋OSM（PR）／Overture（GU）太陽能；PMTiles generators z6–14", note: "USWTDB 公有領域；OSM／Overture 非官方",
+    desc: { pr: "波多黎各風機 63 座、太陽能發電場 48 處", gu: "關島太陽能 83 處、風機 1 座" } },
+  FuelStations: { theme: "能源", group: "石化 · 加油站", zh: "加油站", alt: "Fuel Stations", icon: Fuel, topics: ["能源", "加油站"],
+    processing: "PR：Geofabrik OSM amenity=fuel；GU：Overture places gas_station；PMTiles stations z7–14", note: "非官方（OSM ODbL／Overture CDLA）",
+    desc: { pr: "波多黎各加油站 919 處（OSM，依品牌分色）", gu: "關島加油站 46 處（Overture）" } },
+  Petroleum: { theme: "能源", group: "石化 · 油氣", zh: "油氣設施", alt: "Oil & Gas Facilities", icon: Droplet, topics: ["能源", "油氣", "儲運站", "儲槽", "管線"],
+    processing: "HIFLD 存檔油品儲運站；GU 另加 Overture 儲槽、管線；PMTiles facilities／pipelines z6–14", note: "HIFLD 存檔 CC BY 4.0；OSM 儲槽內容物多未標",
+    desc: { pr: "波多黎各油品儲運站 4 處（HIFLD 存檔；聯邦名冊未列煉油廠、LNG）", gu: "關島油品儲運站 1、儲槽 150、管線 48（HIFLD、OSM）" } },
+};
+const UST_DATA_MANIFEST_ENTRIES = Object.fromEntries(UST_DATA_SPECS.map((spec) => {
+  const cc = spec.key.slice(0, 2) as UstCc;
+  const m = UST_DATA_ENTRY_META[spec.key.slice(2)]!;
+  const hasPoint = spec.parts.some((x) => x.geom === "point");
+  const layers = [...new Set(spec.parts.map((x) => x.sourceLayer))].join("／");
+  const kinds = ["multiSelect", "slider", ...(hasPoint ? ["slider"] : [])] as ("multiSelect" | "slider")[];
+  return [spec.key, {
+    key: spec.key,
+    country: cc.toUpperCase() as "PR" | "GU", section: { theme: m.theme, group: m.group },
+    ...layerName({ zh: m.zh, alt: m.alt }),
+    expandable: true,
+    color: spec.color,
+    icon: m.icon,
+    upstream: { status: "verified", datasets: [{ datasetId: spec.file.replace(/\.pmtiles$/, ""), confidence: "HIGH" }], processing: m.processing, note: m.note },
+    dataClass: "D",
+    source: { kind: "custom", note: `usePhDataLayer（美國屬地規格）自建 mapbox-pmtiles source；source-layer=${layers}`, staticAssets: [`./world/${spec.file}`] },
+    legend: spec.key,
+    popup: spec.key,
+    params: { count: kinds.length, kinds },
+    description: m.desc[cc],
+    topics: [UST_NAME[cc].zh, ...m.topics],
+  }];
+})) as Record<UstDataKey, LayerManifestEntry>;
+const ustArea = (cc: UstCc, kind: "admin" | "population"): LayerManifestEntry => {
+  const admin = kind === "admin";
+  const key = `${cc}${admin ? "AdminBoundaries" : "Population"}` as UstAreaKey;
+  const pr = cc === "pr";
+  return {
+    key,
+    country: cc.toUpperCase() as "PR" | "GU", section: admin ? { theme: "底圖", group: "行政邊界" } : { theme: "人口社經", group: "人口分布" },
+    ...layerName(admin ? { zh: "行政區界", alt: "Administrative Boundaries" } : { zh: "人口密度", alt: "Population Density", qualifier: pr ? "ACS 2020–2024" : "2020 普查" }),
+    expandable: true,
+    color: admin ? "#9ca3af" : "#f59e0b",
+    icon: admin ? Map : Users,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: `${cc}_${admin ? "admin_boundaries" : "population"}`, confidence: "HIGH" }],
+      processing: admin
+        ? (pr ? "Census Cartographic Boundary 2024 500k（state／county／cousub，STATEFP=72）→ territory、78 municipio、901 barrio；PMTiles z5–13" : "Census Cartographic Boundary 2024 500k（STATEFP=66）→ territory、19 village；PMTiles z6–14")
+        : (pr ? "ACS 2020–2024 五年 B01003（table-based summary file）接 CB 2024 市、區 → 密度（陸地面積）；全島 3,234,309 對帳一致；PMTiles z5–13" : "GovGuamGIS 2020 Census 區塊群表接 CB 2024 區塊群，加總到 19 村 → 密度；9 個區塊群來源表空白標未涵蓋；PMTiles z6–14"),
+      note: admin ? "公有領域；不畫海域主張線" : (pr ? "公有領域；五年估計含誤差範圍" : "GovGuamGIS 授權未明示；7 村總數偏低（來源表空白）"),
+    },
+    dataClass: "D",
+    source: { kind: "custom", note: `useUst${admin ? "Admin" : "Population"}Layers 自建 mapbox-pmtiles source（select 擇一層級）`, staticAssets: [`./world/${cc}_${admin ? "admin_boundaries" : "population"}.pmtiles`] },
+    legend: key,
+    popup: key,
+    params: { count: 2, kinds: admin ? ["slider", "select"] : ["select", "slider"] },
+    description: admin
+      ? (pr ? "波多黎各行政區界（屬地、78 市、901 區；Census 製圖邊界 2024）" : "關島行政區界（島界、19 村；Census 製圖邊界 2024）")
+      : (pr ? "波多黎各人口密度（ACS 2020–2024 五年估計；市、區兩層級）" : "關島人口密度（2020 普查；村、區塊群兩層級）"),
+    topics: [UST_NAME[cc].zh, admin ? "行政區" : "人口", admin ? "邊界" : "人口密度", "Census"],
+  };
+};
+const UST_AREA_MANIFEST_ENTRIES: Record<UstAreaKey, LayerManifestEntry> = {
+  prAdminBoundaries: ustArea("pr", "admin"), prPopulation: ustArea("pr", "population"),
+  guAdminBoundaries: ustArea("gu", "admin"), guPopulation: ustArea("gu", "population"),
+};
+
+/** 美國第 1 波 9 層（2026-11-25）：規格在 usDataLayers.ts，本表只放側欄分類、名稱、上游說明。 */
+const US_DATA_ENTRY_META: Record<UsDataKey, { theme: string; group: string; zh: string; alt: string; icon: LucideIcon; dataset: string; description: string; topics: string[]; processing: string; note: string }> = {
+  usStations: { theme: "交通", group: "場站", zh: "大眾運輸站", alt: "Transit Stops", icon: Bus, dataset: "us_stations", topics: ["美國", "交通", "公車站", "地鐵", "Amtrak", "GTFS"],
+    description: "美國大眾運輸站 582,087 處（BTS National Transit Map 各業者 GTFS 彙整＋Amtrak 1,022 站；公車站 z9 起）", processing: "NTM Stops CSV（location_type 0／1）＋NTAD Amtrak Stations；郡面空間判定；PMTiles stops z5–11（z5–8 只留軌道、渡輪、Amtrak）", note: "NTM CC BY 3.0 US／Amtrak 公有領域；未上傳 GTFS 的業者未涵蓋" },
+  usRailLines: { theme: "交通", group: "鐵路", zh: "鐵路網", alt: "Rail Network", icon: TrainTrack, dataset: "us_rail_lines", topics: ["美國", "交通", "鐵路", "FRA", "NARN"],
+    description: "美國鐵路網 235,645 段（FRA North American Rail Network；幹線、支線、調車場、停駛線）", processing: "NTAD NARN Lines 只收 COUNTRY=US、50 州＋DC；州郡取來源欄位；PMTiles rail z3–12（z3–6 只畫幹線）", note: "公有領域；STFIPS 填州縮寫的 57 段丟棄" },
+  usHighways: { theme: "交通", group: "公路", zh: "國家公路系統", alt: "National Highway System", icon: Route, dataset: "us_highways", topics: ["美國", "交通", "公路", "州際公路", "NHS", "FHWA", "AADT"],
+    description: "美國國家公路系統 482,407 段（FHWA NHS 2025-08 版；州際公路、快速道路、主要幹道；含 AADT）", processing: "NTAD NHS GeoJSON；州郡取來源 STFIPS／CTFIPS；PMTiles roads z3–12（z3–5 只畫州際）", note: "公有領域；AADT 為各州回報年份；0／負值視為缺值" },
+  usTransportHubs: { theme: "交通", group: "機場與港口", zh: "機場與港口", alt: "Airports & Ports", icon: Plane, dataset: "us_transport_hubs", topics: ["美國", "交通", "機場", "港口", "FAA", "USACE"],
+    description: "美國營運中航空設施 18,947 處（FAA NASR；商業客運 505）＋USACE 主要港口 145", processing: "NTAD Aviation Facilities（ARPT_STATUS=O）＋USACE Principal Ports 面轉代表點；PMTiles hubs z3–10", note: "公有領域；私用設施預設不開；不輸出電話欄" },
+  usPowerPlants: { theme: "能源", group: "電廠", zh: "電廠", alt: "Power Plants", icon: Factory, dataset: "us_power_plants", topics: ["美國", "能源", "電廠", "EIA-860"],
+    description: "美國運轉中電廠 14,325 座（EIA-860 2025；依最大容量能源分色、容量分級大小）", processing: "EIA-860 2025 Plant＋Generator（Operable）彙總到電廠；郡面空間判定；PMTiles plants z3–10", note: "公有領域；≥1 MW；退役與規劃中機組不含" },
+  usPowerGrid: { theme: "能源", group: "電網", zh: "輸電網", alt: "Transmission Lines", icon: Cable, dataset: "us_power_grid", topics: ["美國", "能源", "輸電線", "變電所", "HIFLD", "OSM"],
+    description: "美國輸電線 94,339 段（HIFLD 存檔 2025-08；依電壓分色）＋變電所 73,586 處（OSM，z7 起）", processing: "SeerAI HIFLD 存檔 GeoParquet＋Overture base/infrastructure class=substation；郡面空間判定；PMTiles lines z3–11（z3–6 只畫 ≥220 kV 與直流）、substations z7–12", note: "輸電線 CC BY 4.0（HIFLD 存檔，不再更新）；變電所 ODbL（OSM，非官方）" },
+  usRenewables: { theme: "能源", group: "再生能源", zh: "風機與大型太陽能", alt: "Wind Turbines & Utility Solar", icon: Wind, dataset: "us_renewables", topics: ["美國", "能源", "風機", "太陽能", "USWTDB", "USPVDB"],
+    description: "美國風機 77,649 座（USWTDB v9.1）＋大型地面型太陽能 6,611 處（USPVDB v4.0，z8 起畫範圍）", processing: "USWTDB CSV、USPVDB GeoJSON；郡面空間判定；PMTiles turbines z4–10／solar_points z3–10／solar z8–13", note: "公有領域；屋頂型太陽能不含" },
+  usOilGas: { theme: "能源", group: "石化 · 油氣", zh: "油氣設施與管線", alt: "Oil & Gas Infrastructure", icon: Flame, dataset: "us_oil_gas", topics: ["美國", "能源", "煉油廠", "天然氣", "管線", "外海", "BOEM", "HIFLD"],
+    description: "美國煉油廠 132、天然氣處理廠 478、LNG 站 8、外海平台 1,303、外海井 56,495、管線 49,165 段", processing: "HIFLD 存檔（EIA 層）＋BOEM／BSEE MMC_Layers 0–2；外海標 offshore 保留；PMTiles facilities z3–10／wells z6–10／pipelines z3–11", note: "逐列：HIFLD 存檔 CC BY 4.0／BOEM 聯邦作品；陸域油氣井見「州油氣井」（18 州）" },
+  usStateWells: { theme: "能源", group: "石化 · 油氣", zh: "州油氣井", alt: "State Oil & Gas Wells", icon: Flame, dataset: "us_state_wells", topics: ["美國", "能源", "油氣井", "州"],
+    description: "美國 18 州主管機關油氣井 2,216,726 口（州子層；其他州未涵蓋）", processing: "各州 ArcGIS 井位服務逐州下載（筆數對帳）；狀態依州原文關鍵字歸類；郡面空間判定、跨州誤落點丟棄；PMTiles wells z6–12", note: "授權未明示（各州）；不收井名與地主名" },
+  usFuelStations: { theme: "能源", group: "加油站", zh: "加油站", alt: "Gas Stations", icon: Fuel, dataset: "us_fuel_stations", topics: ["美國", "能源", "加油站", "Overture"],
+    description: "美國加油站 170,712 處（Overture Places，非官方；z6 起）", processing: "Overture places gas_station／fueling_station／truck_gas_station；郡面空間判定；PMTiles stations z6–12", note: "CDLA-Permissive-2.0；非官方" },
+};
+const US_DATA_MANIFEST_ENTRIES = Object.fromEntries(US_DATA_SPECS.map((spec) => {
+  const m = US_DATA_ENTRY_META[spec.key];
+  const hasPoint = spec.parts.some((x) => x.geom === "point");
+  const layers = [...new Set(spec.parts.map((x) => x.sourceLayer))].join("／");
+  const kinds = ["multiSelect", ...(spec.heat ? ["palette"] : []), "slider", ...(hasPoint ? ["slider"] : [])] as ("multiSelect" | "palette" | "slider")[];
+  return [spec.key, {
+    key: spec.key,
+    country: "US", section: { theme: m.theme, group: m.group },
+    ...layerName({ zh: m.zh, alt: m.alt }),
+    expandable: true,
+    color: spec.color,
+    icon: m.icon,
+    upstream: { status: "verified", datasets: [{ datasetId: m.dataset, confidence: "HIGH" }], processing: m.processing, note: m.note },
+    dataClass: "D",
+    source: { kind: "custom", note: `usePhDataLayer（美國規格）自建 mapbox-pmtiles source；source-layer=${layers}`, staticAssets: [`./world/${spec.file}`] },
+    legend: spec.key,
+    popup: spec.key,
+    params: { count: kinds.length, kinds },
+    description: m.description,
+    topics: m.topics,
+  }];
+})) as Record<UsDataKey, LayerManifestEntry>;
+
 const STATIC_LAYER_MANIFEST = {
+  ...US_DATA_MANIFEST_ENTRIES,
+  // ══════════════════════════════════════════════════════════════
+  // 🇺🇸 美國 United States（2026-11-25 第 0–1 波：C001 行政邊界、C023 人口；其餘 9 層由 US_DATA_MANIFEST_ENTRIES 派生）
+  // ══════════════════════════════════════════════════════════════
+  usAdminBoundaries: {
+    key: "usAdminBoundaries",
+    country: "US", section: { theme: "底圖", group: "行政邊界" },
+    ...layerName({ zh: "行政區界", alt: "Administrative Boundaries" }),
+    expandable: true,
+    color: "#9ca3af",
+    icon: Map,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "us_admin_boundaries", confidence: "HIGH" }],
+      processing: "Census Cartographic Boundary 2025（1:500,000）州 51（50 州＋DC）、郡 3,144，排除屬地；PMTiles nation z1–8／state z2–10／county z4–12／state_labels z2–8",
+      note: "公有領域；屬地（PR、GU、VI、AS、MP、UM）另列；康乃狄克州郡級單位為 9 個規劃區",
+    },
+    dataClass: "D",
+    source: {
+      kind: "custom",
+      note: "useUsAdminLayers 自建 mapbox-pmtiles source；source-layer=state／county（select 擇一）",
+      staticAssets: ["./world/us_admin_boundaries.pmtiles"],
+    },
+    legend: "usAdminBoundaries",
+    popup: "usAdminBoundaries",
+    params: { count: 2, kinds: ["slider", "select"] },
+    description: "美國行政區界（51 州、3,144 郡；Census CB 2025）",
+    topics: ["美國", "行政區", "邊界", "州", "郡", "Census"],
+  },
+  usPopulation: {
+    key: "usPopulation",
+    country: "US", section: { theme: "人口社經", group: "人口分布" },
+    ...layerName({ zh: "人口密度", alt: "Population Density", qualifier: "ACS 2020–2024" }),
+    expandable: true,
+    color: "#f59e0b",
+    icon: Users,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "us_population", confidence: "HIGH" }],
+      processing: "ACS 2024 5 年 table-based summary file B01003 依 GEOID 接 CB 2025 州／郡、CB 2024 普查區；密度＝人口 ÷ ALAND；州加總 334,922,499 與全國值一致；PMTiles state z2–9／county z3–11／tract z7–12",
+      note: "公有領域；抽樣估計（含 90% 誤差界）；14 個普查區無 ACS 列、25 個全水域，畫灰「未涵蓋」",
+    },
+    dataClass: "D",
+    source: {
+      kind: "custom",
+      note: "useUsPopulationLayers 自建 mapbox-pmtiles source；source-layer=state／county／tract（select 擇一）",
+      staticAssets: ["./world/us_population.pmtiles"],
+    },
+    legend: "usPopulation",
+    popup: "usPopulation",
+    params: { count: 2, kinds: ["select", "slider"] },
+    description: "美國人口與人口密度（ACS 2020–2024 5 年估計；州、郡、普查區三層級）",
+    topics: ["美國", "人口", "人口密度", "ACS", "Census"],
+  },
+  ...UST_DATA_MANIFEST_ENTRIES,
+  ...UST_AREA_MANIFEST_ENTRIES,
   ...COMPARISON_MANIFEST_ENTRIES,
   ...AGRI_STATISTICS_MANIFEST_ENTRIES,
   ...SOCIAL_STATISTICS_MANIFEST_ENTRIES,
@@ -776,7 +971,7 @@ const STATIC_LAYER_MANIFEST = {
     topics: ["情勢", "新聞", "事件"],
   },
 
-  // 🗳 政治：2026 選舉活動（owner-data 私人檔 election-events-2026，2026-11-29 起；gis-platform mig 494 登記 gated_layers）
+  // 🗳 政治：2026 選舉活動（公開靜態檔 geo/election_events_2026_20261128.geojson，2026-11-30 站主決定開放；gis-platform mig 572 刪 gated_layers 列）
   electionEvents2026: {
     key: "electionEvents2026",
     country: "TW", section: { theme: "政治 Politics", group: "選舉" },
@@ -787,8 +982,8 @@ const STATIC_LAYER_MANIFEST = {
     upstream: {
       status: "catalog_missing",
       datasets: [],
-      processing: "taipei-gis-analytics pipelines/analysis/election_events_2026（研究原型）：整合政黨行程、候選人公開貼文、中央社、警政署集會申請等來源，去重後定位（地址／地標／路口；沒有確切地點的記在聚落、鄉鎮市區或縣市代表點，gis-platform mig 514），寫入 Supabase intel schema；投票日後把最終版匯出成站主私人檔，前端只經 owner-data 私人檔讀取。",
-      note: "研究原型；站主限定。收錄公開預告或報導過的活動，不是全部；各陣營、各縣市來源完整度不同，不可比較活動量。不進 embed／分析倉庫／MCP。",
+      processing: "taipei-gis-analytics pipelines/analysis/election_events_2026（研究原型）：整合政黨行程、候選人公開貼文、中央社、警政署集會申請等來源，去重後定位（地址／地標／路口；沒有確切地點的記在聚落、鄉鎮市區或縣市代表點，gis-platform mig 514），寫入 Supabase intel schema；投票日後把最終版（截至 2026-11-28）匯出成公開靜態檔，前端一次載入。",
+      note: "研究原型。收錄公開預告或報導過的活動，不是全部；各陣營、各縣市來源完整度不同，不可比較活動量。不進 embed／分析倉庫／MCP。",
     },
     dataClass: "C",
     source: {
@@ -799,8 +994,8 @@ const STATIC_LAYER_MANIFEST = {
     legend: "electionEvents2026",
     popup: "electionEvents2026",
     params: { count: 5, kinds: ["multiSelect", "slider", "slider", "select", "select"] },
-    description: "研究中；站主限定。2026 地方選舉（投票日 11/28）各陣營公開預告或報導過的造勢、掃街、座談等活動。色＝陣營、大小＝規模；相對時間軸時間，已過的活動變淡，未來的照常顯示。有外環＝只知道在某聚落／鄉鎮市區／縣市的代表點，不是活動地點；同一代表點 2 場以上合成一個標場次數的圖示；同一確切地點 2 場以上拉遠時也合成（實心分色圓），拉近到 z13 起展開成各場自己的點。",
-    topics: ["政治", "選舉", "活動", "研究中", "OWNER_ONLY"],
+    description: "研究中。2026 地方選舉（投票日 11/28）各陣營公開預告或報導過的造勢、掃街、座談等活動。色＝陣營、大小＝規模；相對時間軸時間，已過的活動變淡，未來的照常顯示。有外環＝只知道在某聚落／鄉鎮市區／縣市的代表點，不是活動地點；同一代表點 2 場以上合成一個標場次數的圖示；同一確切地點 2 場以上拉遠時也合成（實心分色圓），拉近到 z13 起展開成各場自己的點。",
+    topics: ["政治", "選舉", "活動", "研究中"],
   },
 
   // 設施研究 M 四層（站主限定研究資料；owner-data 私人檔，類別、圖例與 popup 文字都在檔內）
@@ -965,19 +1160,19 @@ const STATIC_LAYER_MANIFEST = {
     upstream: {
       status: "verified",
       datasets: [{ datasetId: "urban_zoning_taipei", confidence: "HIGH" }],
-      note: "臺北市都市計畫土地使用分區 15,518 面（data.taipei SHP，docs/data-catalog/urban_composite/urban_zoning_taipei.md）",
+      note: "臺北市都市計畫土地使用分區 15,514 面（data.taipei SHP，docs/data-catalog/urban_composite/urban_zoning_taipei.md）",
     },
     dataClass: "B",
     source: [
       {
       kind: "pmtiles",
       sourceId: "urban-zoning-taipei",
-      url: "./urban/urban_zoning_taipei.pmtiles",
+      url: "./urban/urban_zoning_taipei_20261201.pmtiles",
       sourceLayer: "urban_zoning_taipei",
       minzoom: 6,
       maxzoom: 15,
     },
-      { kind: "pmtiles", sourceId: "urban-zoning-taipei-points", url: "./urban/urban_zoning_taipei_points.pmtiles", sourceLayer: "urban_zoning_taipei_points", minzoom: 4, maxzoom: 10 },
+      { kind: "pmtiles", sourceId: "urban-zoning-taipei-points", url: "./urban/urban_zoning_taipei_points_20261201.pmtiles", sourceLayer: "urban_zoning_taipei_points", minzoom: 4, maxzoom: 10 },
     ],
     legend: "urbanZoning",
     popup: "urbanZoningTaipei",
@@ -1673,6 +1868,73 @@ const STATIC_LAYER_MANIFEST = {
     description: "國家公園與都會公園物種調查點位 144,228 個（涵蓋 145 萬筆紀錄；拉遠為熱區，部分座標經模糊處理）。",
     topics: ["自然保育", "物種調查", "國家公園", "生物多樣性", "國家公園署"],
   },
+  itaiwanHotspots: {
+    key: "itaiwanHotspots", country: "TW", section: { theme: "通訊 Telecom", group: "公共 Wi-Fi Public Wi-Fi" }, ...layerName({ zh: "iTaiwan 公共 Wi-Fi 熱點", alt: "iTaiwan Public Wi-Fi Hotspots" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.itaiwanHotspots, icon: Wifi,
+    upstream: { status: "verified", datasets: [{ datasetId: "itaiwan_hotspots", confidence: "HIGH" }], processing: "analytics infrastructure/itaiwan_hotspots 5962：國發會 iTaiwan 熱點名單 14,727 列，刪整列重複 8 列＝14,719 點（座標全部有效、相異 13,168）；PMTiles z0–14 逐點完整", note: "一點＝一筆登記，同址常有多筆，不是 AP 數；來源只有 2025-11 版現況，無開設／停用日期；Administration 欄實為場所別。" },
+    dataClass: "B", source: { kind: "pmtiles", sourceId: "itaiwan-hotspots", url: "./geo/itaiwan_hotspots_5962.pmtiles", sourceLayer: "itaiwan_hotspots", minzoom: 4, maxzoom: 14 },
+    legend: "itaiwanHotspots", popup: "itaiwanHotspots", params: { count: 4, kinds: ["multiSelect", "palette", "slider", "slider"] },
+    description: "國發會 iTaiwan 公共區域免費無線上網熱點 14,719 筆登記（洽公場所、文教館所、大眾運輸節點、旅遊景點、公立醫院等；拉遠為熱區）。",
+    topics: ["通訊", "Wi-Fi", "iTaiwan", "公共場所", "國發會"],
+  },
+  // ── 菸害空間、空杯回收、便民據點（2026-12-01）──
+  smokeFreePlaces: {
+    key: "smokeFreePlaces", country: "TW", section: { theme: "醫療 Medical", group: "減害服務 Harm Reduction" }, ...layerName({ zh: "禁菸場所", alt: "Smoke-Free Places" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.smokeFreePlaces, icon: CigaretteOff,
+    upstream: { status: "verified", datasets: [{ datasetId: "smoke_free_places", confidence: "MED" }], processing: "analytics poi/smoke_free_places：臺北市衛生局 179014 KML 5,353 筆（原生點 3,507、面 1,692 取代表點、線 154 取中點）＋縣市端候選（國健署 31163 全國公園綠地與臺南、花蓮、嘉義市、彰化、新北自有名單，離線、TGOS 門牌級與 Google 重查定位後上圖；地址沒寫鄉鎮者用來源行政區欄補上鄉鎮再查，鄉鎮對不上不上圖）；點檔 smoke_free_places_points 7,093 點，面檔 smoke_free_places_areas 只有臺北市（1,692 面部件＋159 線部件）", note: "縣市端涵蓋不齊、筆數待定（目前 ROAD_POLICY=none，路段與路口描述不上圖）；北市 KML 資料來源有 595 筆『尚待確認』；位置由地址推估者 popup 標示。" },
+    dataClass: "B", source: [
+      { kind: "pmtiles", sourceId: "smoke-free-places", url: "./harm_reduction/smoke_free_places_areas_20261201.pmtiles", sourceLayer: "smoke_free_places_areas", minzoom: 8, maxzoom: 15 },
+      { kind: "pmtiles", sourceId: "smoke-free-places-points", url: "./harm_reduction/smoke_free_places_points_20261204.pmtiles", sourceLayer: "smoke_free_places", minzoom: 4, maxzoom: 14 },
+    ],
+    legend: "smokeFreePlaces", popup: "smokeFreePlaces", params: { count: 5, kinds: ["select", "multiSelect", "multiSelect", "slider", "slider"] },
+    description: "禁菸場所（公園綠地、超商與咖啡廳、交通場站、學校周邊等）：臺北市衛生局完整名單加縣市端已公開名單，縣市端涵蓋不齊；只有臺北市有面，可切換點／面。",
+    topics: ["菸害防制", "禁菸", "公共空間", "衛生局", "國健署"],
+  },
+  designatedSmokingAreas: {
+    key: "designatedSmokingAreas", country: "TW", section: { theme: "醫療 Medical", group: "減害服務 Harm Reduction" }, ...layerName({ zh: "指定吸菸區", alt: "Designated Smoking Areas" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.designatedSmokingAreas, icon: Cigarette,
+    upstream: { status: "verified", datasets: [{ datasetId: "designated_smoking_areas", confidence: "HIGH" }], processing: "analytics poi/designated_smoking_areas：臺北市衛生局 177504（2026-11-24）267 處；不收照片連結、管理單位電話", note: "只有臺北市；位置資訊僅供參考，實際以現場公告及標示為準。與禁菸場所意思相反，另列一層。" },
+    dataClass: "B", source: { kind: "pmtiles", sourceId: "designated-smoking-areas", url: "./harm_reduction/designated_smoking_areas_20261124.pmtiles", sourceLayer: "designated_smoking_areas", minzoom: 4, maxzoom: 14 },
+    legend: "designatedSmokingAreas", popup: "designatedSmokingAreas", params: { count: 3, kinds: ["multiSelect", "slider", "slider"] },
+    description: "臺北市公告的指定吸菸區 267 處（戶外開放式、戶外負壓式、室內吸菸室）；只有臺北市。",
+    topics: ["菸害防制", "吸菸區", "臺北市", "衛生局"],
+  },
+  cupRecyclePoints: {
+    key: "cupRecyclePoints", country: "TW", section: { theme: "廢棄物 Waste", group: "投放點" }, ...layerName({ zh: "空杯回收點", alt: "Beverage Cup Recycling Points" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.cupRecyclePoints, icon: Coffee,
+    upstream: { status: "verified", datasets: [{ datasetId: "cup_recycle_points", confidence: "HIGH" }], processing: "analytics waste_management/cup_recycle_points：臺北市環保局 178764（2026-11-26）1,392 點、191 品牌；手機號碼與公司名稱欄不收", note: "只有臺北市；2 筆來源地址縣市誤寫、座標在基隆；是飲料空杯回收，不是一般資源回收點。" },
+    dataClass: "B", source: { kind: "pmtiles", sourceId: "cup-recycle-points", url: "./environment/cup_recycle_points_20261126.pmtiles", sourceLayer: "cup_recycle_points", minzoom: 4, maxzoom: 14 },
+    legend: "cupRecyclePoints", popup: "cupRecyclePoints", params: { count: 2, kinds: ["slider", "slider"] },
+    description: "臺北市飲料店與超商的飲料空杯回收點 1,392 處（191 個品牌）；只有臺北市。",
+    topics: ["資源回收", "空杯", "飲料杯", "臺北市", "環保局"],
+  },
+  laborInsuranceOffices: {
+    key: "laborInsuranceOffices", country: "TW", section: { theme: "基礎建設 Infrastructure", group: "郵政與便民 Postal & Services" }, ...layerName({ zh: "勞保局辦事處", alt: "Bureau of Labor Insurance Offices" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.laborInsuranceOffices, icon: ShieldCheck,
+    upstream: { status: "verified", datasets: [{ datasetId: "labor_insurance_offices", confidence: "HIGH" }], processing: "analytics civic_facilities/labor_insurance_offices：勞保局 6061（2026-06-25）24 處，含金門、馬祖", note: "櫃台與電話服務時間照來源，不代表當日是否營業。" },
+    dataClass: "B", source: { kind: "pmtiles", sourceId: "labor-insurance-offices", url: "./civic_facilities/labor_insurance_offices_20260625.pmtiles", sourceLayer: "labor_insurance_offices", minzoom: 4, maxzoom: 14 },
+    legend: "laborInsuranceOffices", popup: "laborInsuranceOffices", params: { count: 2, kinds: ["slider", "slider"] },
+    description: "勞動部勞工保險局辦事處 24 處（含金門、馬祖），附櫃台與電話服務時間。",
+    topics: ["勞保", "勞工保險局", "便民據點", "勞動部"],
+  },
+  employmentServiceSites: {
+    key: "employmentServiceSites", country: "TW", section: { theme: "基礎建設 Infrastructure", group: "郵政與便民 Postal & Services" }, ...layerName({ zh: "就業服務據點", alt: "Employment Service Sites" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.employmentServiceSites, icon: Briefcase,
+    upstream: { status: "verified", datasets: [{ datasetId: "employment_service_sites", confidence: "HIGH" }], processing: "analytics civic_facilities/employment_service_sites：勞發署 24562（115 年 10 月版）397 列，387 點上圖（341 門牌、44 路段內插、2 Google 門牌）、10 列無座標未上圖", note: "同址多據點共用座標、不做 jitter（6 組地址重複），popup 列出同址其他據點。" },
+    dataClass: "B", source: { kind: "pmtiles", sourceId: "employment-service-sites", url: "./civic_facilities/employment_service_sites_20261202.pmtiles", sourceLayer: "employment_service_sites", minzoom: 4, maxzoom: 14 },
+    legend: "employmentServiceSites", popup: "employmentServiceSites", params: { count: 3, kinds: ["multiSelect", "slider", "slider"] },
+    description: "勞動部勞動力發展署就業服務據點 387 處（分署、就業中心、就業服務站、服務台等）。",
+    topics: ["就業服務", "勞發署", "就業中心", "便民據點"],
+  },
+  taxOffices: {
+    key: "taxOffices", country: "TW", section: { theme: "基礎建設 Infrastructure", group: "郵政與便民 Postal & Services" }, ...layerName({ zh: "稅務機關", alt: "Tax Offices" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.taxOffices, icon: Receipt,
+    upstream: { status: "verified", datasets: [{ datasetId: "tax_offices", confidence: "MED" }], processing: "analytics civic_facilities/tax_offices：國稅局五局 94 處（38110/29219/30106/29248/29006）＋7 縣市地方稅務機關 66 處（北市 121966、新北 123103、桃園 43232、臺中 83964、臺南 79980、高雄 43894、新竹縣 109272）；160 點（來源座標 16、門牌 114、路段內插 30）", note: "地方稅務機關只有 7 縣市有開放名冊；臺南 9 個設在地政事務所、區公所、監理站的稅務櫃臺不重複收；總處與分處同址者共用座標；行動電話、電子信箱不收。" },
+    dataClass: "B", source: { kind: "pmtiles", sourceId: "tax-offices", url: "./civic_facilities/tax_offices_20261201.pmtiles", sourceLayer: "tax_offices", minzoom: 4, maxzoom: 14 },
+    legend: "taxOffices", popup: "taxOffices", params: { count: 4, kinds: ["multiSelect", "multiSelect", "slider", "slider"] },
+    description: "國稅局（五局）與臺北、新北、桃園、臺中、臺南、高雄、新竹縣地方稅務機關共 160 處；其他縣市沒有地方稅務機關名冊。",
+    topics: ["稅務", "國稅局", "稅捐稽徵處", "報稅", "便民據點"],
+  },
   // ── 台灣圖層延伸 B7（2026-11-21）──
   hakkaLivingSchools: {
     key: "hakkaLivingSchools", country: "TW", section: { theme: "原民與農村 Indigenous & Rural", group: "客家 Hakka" }, ...layerName({ zh: "客語生活學校", alt: "Hakka Living Schools" }), expandable: true,
@@ -2032,6 +2294,84 @@ const STATIC_LAYER_MANIFEST = {
     topics: ["世界", "環境", "垃圾"],
   },
 
+  worldSkiAreas: {
+    key: "worldSkiAreas",
+    country: "WORLD", section: { theme: "全球環境 Global Environment", group: "雪地休閒 Winter Recreation" },
+    ...layerName({ zh: "全球滑雪場", alt: "World Ski Areas" }),
+    expandable: true,
+    color: "#00daff",
+    icon: MountainSnow,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "world_ski_areas", confidence: "MED" }],
+      processing: "OpenSkiMap ski_areas 只收 OSM 來源；名稱用 OSM 原始 tag（Overpass）；面 z4–14、代表點 z0–9、無面的點與 OpenSkiMap 推得的點 z0–14；analytics pipelines/recreation/ski_openskimap/04_build_world.py",
+      note: "ODbL 1.0；© OpenStreetMap contributors，經 OpenSkiMap 整理。DISPLAY_ONLY：與日韓滑雪層範圍重疊，不入分析倉庫以免重複計數。",
+    },
+    dataClass: "D",
+    source: {
+      kind: "custom",
+      note: "規格引擎（src/data/worldSkiSpecs.ts＋layers/hosts/worldSkiHosts.tsx）自建 mapbox-pmtiles source；未走 OVERLAY_REGISTRY",
+      staticAssets: ["./world/world_ski_areas.pmtiles"],
+    },
+    legend: "worldSkiAreas",
+    popup: "worldSkiAreas",
+    params: { count: 3, kinds: ['multiSelect', 'slider', 'slider'] },
+    description: "全球滑雪場（OSM 經 OpenSkiMap 整理）：範圍面與點；另以淡色小點標出 OpenSkiMap 由雪道推得、無名稱的點（未確認為雪場）",
+    topics: ["世界", "滑雪", "滑雪場", "雪場", "OSM", "OpenSkiMap"],
+  },
+
+  worldSkiRuns: {
+    key: "worldSkiRuns",
+    country: "WORLD", section: { theme: "全球環境 Global Environment", group: "雪地休閒 Winter Recreation" },
+    ...layerName({ zh: "全球滑雪道", alt: "World Ski Runs" }),
+    expandable: true,
+    color: "#3b82f6",
+    icon: Snowflake,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "world_ski_runs", confidence: "MED" }],
+      processing: "OpenSkiMap runs 只收線；難度為正規化分類（不分國家慣例）；z7–14；analytics pipelines/recreation/ski_openskimap/04_build_world.py",
+      note: "ODbL 1.0；© OpenStreetMap contributors，經 OpenSkiMap 整理。DISPLAY_ONLY：與日韓滑雪層範圍重疊，不入分析倉庫以免重複計數。",
+    },
+    dataClass: "D",
+    source: {
+      kind: "custom",
+      note: "規格引擎（src/data/worldSkiSpecs.ts＋layers/hosts/worldSkiHosts.tsx）自建 mapbox-pmtiles source；未走 OVERLAY_REGISTRY",
+      staticAssets: ["./world/world_ski_runs.pmtiles"],
+    },
+    legend: "worldSkiRuns",
+    popup: "worldSkiRuns",
+    params: { count: 2, kinds: ['multiSelect', 'slider'] },
+    description: "全球滑雪道（OSM 經 OpenSkiMap 整理），依難度分類上色；z7 起顯示",
+    topics: ["世界", "滑雪", "雪道", "滑雪道", "OSM", "OpenSkiMap"],
+  },
+
+  worldSkiLifts: {
+    key: "worldSkiLifts",
+    country: "WORLD", section: { theme: "全球環境 Global Environment", group: "雪地休閒 Winter Recreation" },
+    ...layerName({ zh: "全球纜車與索道", alt: "World Ski Lifts & Aerialways" }),
+    expandable: true,
+    color: "#ffa41b",
+    icon: CableCar,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "world_ski_lifts", confidence: "MED" }],
+      processing: "OpenSkiMap lifts（OSM aerialway／funicular，含觀光線）；停用、廢棄畫虛線；z6–14；analytics pipelines/recreation/ski_openskimap/04_build_world.py",
+      note: "ODbL 1.0；© OpenStreetMap contributors，經 OpenSkiMap 整理。DISPLAY_ONLY：與日韓滑雪層範圍重疊，不入分析倉庫以免重複計數。",
+    },
+    dataClass: "D",
+    source: {
+      kind: "custom",
+      note: "規格引擎（src/data/worldSkiSpecs.ts＋layers/hosts/worldSkiHosts.tsx）自建 mapbox-pmtiles source；未走 OVERLAY_REGISTRY",
+      staticAssets: ["./world/world_ski_lifts.pmtiles"],
+    },
+    legend: "worldSkiLifts",
+    popup: "worldSkiLifts",
+    params: { count: 2, kinds: ['multiSelect', 'slider'] },
+    description: "全球纜車與索道（OSM 經 OpenSkiMap 整理），依類型分色；z6 起顯示",
+    topics: ["世界", "滑雪", "纜車", "吊椅", "索道", "OSM", "OpenSkiMap"],
+  },
+
   coralReefDistribution: {
     key: "coralReefDistribution",
     country: "WORLD", section: { theme: "全球環境 Global Environment", group: "海洋生態 Marine Ecosystems" },
@@ -2102,7 +2442,7 @@ const STATIC_LAYER_MANIFEST = {
     },
     legend: "globalEvents",
     popup: "globalEvent",
-    params: { count: 9, kinds: ["slider", "select", "select", "select", "select", "toggle", "toggle", "toggle", "toggle"] },
+    params: { count: 10, kinds: ["slider", "select", "select", "select", "select", "toggle", "toggle", "toggle", "toggle", "toggle"] },
     description: "全球情勢最近七天總覽與時間軸回放；同位置事件可展開，跨國弧線只表示事件關聯，不是移動軌跡",
     topics: ["世界", "重要事件", "情報"],
   },
@@ -4259,7 +4599,7 @@ const STATIC_LAYER_MANIFEST = {
       note: "1,160 點（座標 100%）；1,090 筆帶核定床數/公私別/立案日期，另 70 筆只有骨幹基本欄",
     },
     dataClass: "A",
-    source: { kind: "geojson", sourceId: "welfare-elderly-homes", url: "./welfare/elderly_care_homes_national.geojson" },
+    source: { kind: "geojson", sourceId: "welfare-elderly-homes", url: "./welfare/elderly_care_homes_national_v2.geojson" },
     legend: "welfareNursingHomes",
     popup: "welfareElderlyHomes",
     params: { count: 4, kinds: ["multiSelect", "select", "slider", "slider"] },
@@ -5775,7 +6115,7 @@ const STATIC_LAYER_MANIFEST = {
     topics: ["治安", "交通事故", "即時"],
   },
 
-  // G36（2026-10-31）：警政署 A1／A2 逐案清冊彙整的全國事故點位；與 trafficAccidentYearly（177136 年度檔 A1）口徑不同，見 docs/features/g36-safety-accidents/README.md
+  // G36（2026-10-31）：警政署 A1／A2 逐案清冊彙整的全國事故點位；2026-12-01 改用 177136 全年檔重做（補齊 10 月缺口與 11-18 後），見 docs/features/tw-accidents-2026/README.md
   trafficAccidents2025: {
     key: "trafficAccidents2025",
     country: "TW", section: { theme: "執法治安 Law & Order", group: "交通事故" },
@@ -5785,17 +6125,63 @@ const STATIC_LAYER_MANIFEST = {
     icon: CarFront,
     upstream: {
       status: "verified",
-      datasets: [{ datasetId: "traffic_accident", confidence: "HIGH" }],
-      processing: "analytics traffic_accident_by_incident.geojson（警政署每月 A1／A2 清冊，以事故去重）321,536 點，剔除 2 點座標在台灣外；mini scripts/preprocess/build-g36-safety-public.py 瘦身切 PMTiles（z12 起全點，以下抽稀只供熱區）",
-      note: "資料期間 2025-01-01～2025-11-17；A3（僅財損）無座標未納入",
+      datasets: [{ datasetId: "npa_accident_incidents_2025", confidence: "HIGH" }],
+      processing: "analytics npa_accident_incidents_2025（警政署 177136「114 年傷亡道路交通事故資料」A1＋A2 十二個月，以事故去重）403,050 點，剔除 4 點座標在台灣外 → 403,046；mini scripts/preprocess/build-g36-safety-public.py accidents2025 瘦身切 PMTiles（z12 起全點，以下抽稀只供熱區）",
+      note: "資料期間 2025-01-01～2025-12-31（12 個月完整）；A3（僅財損）無座標未納入。2026-12-01 前的舊版（12197 月檔，只到 11-17）已被取代",
     },
     dataClass: "B",
-    source: { kind: "pmtiles", sourceId: "traffic-accidents-2025", url: "./geo/traffic_accidents_2025.pmtiles", sourceLayer: "traffic_accidents_2025", minzoom: 5, maxzoom: 12 },
+    source: { kind: "pmtiles", sourceId: "traffic-accidents-2025", url: "./geo/traffic_accidents_2025_v2.pmtiles", sourceLayer: "traffic_accidents_2025", minzoom: 5, maxzoom: 12 },
     legend: "trafficAccidents2025",
     popup: "trafficAccidents2025",
     params: { count: 4, kinds: ["multiSelect", "multiSelect", "slider", "slider"] },
-    description: "2025 年 1 月 1 日～11 月 17 日全國 A1（24 小時內死亡）與 A2（受傷）交通事故 32 萬件，可依嚴重度與主要肇因篩選；A3 僅財損未納入",
+    description: "2025 年全年（1 月 1 日～12 月 31 日）全國 A1（24 小時內死亡）與 A2（受傷）交通事故 40 萬件，可依嚴重度與主要肇因篩選；A3 僅財損未納入",
     topics: ["治安", "交通事故", "傷亡", "道路安全"],
+  },
+
+  // 2026-12-01：115 年（2026）A1／A2；警政署 57023＋57024 滾動檔，資料期間照實標，見 docs/features/tw-accidents-2026/README.md
+  trafficAccidents2026: {
+    key: "trafficAccidents2026",
+    country: "TW", section: { theme: "執法治安 Law & Order", group: "交通事故" },
+    ...layerName({ zh: "A1／A2 交通事故", alt: "A1/A2 Crashes", qualifier: "2026" }),
+    expandable: true,
+    color: TRAFFIC_ACCIDENT_CLASS_OPTIONS[1].color,
+    icon: CarFront,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "npa_accident_incidents_2026", confidence: "HIGH" }],
+      processing: "analytics npa_accident_incidents_2026（警政署 57023 A1 JSON＋57024 A2 月檔 ZIP，以事故去重）320,103 點，剔除 12 點座標在台灣外 → 320,091（A1 1,293、A2 318,798）；mini scripts/preprocess/build-g36-safety-public.py accidents2026 瘦身切 PMTiles（z12 起全點，以下抽稀只供熱區）",
+      note: "資料期間：A1 2026-01-01～11-23、A2 2026-01-01～11-02（來源月檔 11 月只有前兩天；10 月 A2 只有 26 個警察機關、件數偏少約 2 成）；不補不截。A3（僅財損）無座標未納入。來源是滾動檔，2027 年會被覆蓋成 116 年，原始檔已另存",
+    },
+    dataClass: "B",
+    source: { kind: "pmtiles", sourceId: "traffic-accidents-2026", url: "./geo/traffic_accidents_2026_v1.pmtiles", sourceLayer: "traffic_accidents_2026", minzoom: 5, maxzoom: 12 },
+    legend: "trafficAccidents2026",
+    popup: "trafficAccidents2026",
+    params: { count: 4, kinds: ["multiSelect", "multiSelect", "slider", "slider"] },
+    description: "2026 年（115 年）全國 A1（24 小時內死亡）與 A2（受傷）交通事故 32 萬件：A1 到 11 月 23 日、A2 到 11 月 2 日，10 月件數偏少約 2 成；可依嚴重度與主要肇因篩選；A3 僅財損未納入",
+    topics: ["治安", "交通事故", "傷亡", "道路安全"],
+  },
+
+  // 2026-12-02：臺中市警察局 115 年 1–9 月 A3（僅財損）事故；全國 A1／A2 檔沒有 A3，全國 A3 只有地址，所以這是唯一有座標的來源且只有臺中市。見 docs/features/tw-accidents-taichung-a3/README.md
+  trafficAccidentsTaichungA3: {
+    key: "trafficAccidentsTaichungA3",
+    country: "TW", section: { theme: "執法治安 Law & Order", group: "交通事故" },
+    ...layerName({ zh: "臺中 A3 財損事故", alt: "Taichung A3 Crashes", qualifier: "2026" }),
+    expandable: true,
+    color: TAICHUNG_A3_VEHICLE_OPTIONS[0].color,
+    icon: CarFront,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "taichung_a3_accident_2026", confidence: "HIGH" }],
+      processing: "analytics taichung_a3_accident_2026（臺中市警察局 115 年 1–9 月月檔，事故類別代碼 3＝A3；代碼依官方代碼表轉寫）52,082 列，剔除 3 點座標在臺中外 → 52,079；mini scripts/preprocess/build-g36-safety-public.py taichunga3 切 PMTiles（z12 起全點，以下抽稀只供熱區）",
+      note: "僅臺中市、2026-01～09（10 月檔尚未發布）；事故類別代碼 4 每月約 300 筆，官方代碼表未定義，未納入；A3 多數欄位沒填（道路類別約 11%、事故類型約 73% 有值），空白不補；不含機關電話與個人屬性欄",
+    },
+    dataClass: "B",
+    source: { kind: "pmtiles", sourceId: "traffic-accidents-taichung-a3", url: "./geo/taichung_a3_accidents_2026_v1.pmtiles", sourceLayer: "taichung_a3_accidents", minzoom: 5, maxzoom: 12 },
+    legend: "trafficAccidentsTaichungA3",
+    popup: "trafficAccidentsTaichungA3",
+    params: { count: 3, kinds: ["multiSelect", "slider", "slider"] },
+    description: "臺中市 2026 年 1～9 月 A3（僅財損）交通事故 5.2 萬件，可依當事者車種篩選。僅臺中市，其他縣市沒有座標資料；事故類別代碼 4（每月約 300 筆）官方代碼表未定義，未納入",
+    topics: ["治安", "交通事故", "財損", "臺中"],
   },
 
   investigationBureau: {
@@ -7252,8 +7638,8 @@ const STATIC_LAYER_MANIFEST = {
     color: LANDSLIDE_LAYER_COLORS.landslideDodImpact, icon: House,
     upstream: { status: "verified", datasets: [{ datasetId: "landslide_dod_impact", confidence: "HIGH" }], note: "農業部農村發展及水土保持署大規模崩塌影響範圍 111–115 年版（data.gov.tw 159098 等 5 筆）；322 面。" },
     dataClass: "A", source: [
-      { kind: "geojson", sourceId: "landslide-dod-impact", url: "./hazards/landslide_dod_impact.geojson" },
-      { kind: "geojson", sourceId: "landslide-dod-impact-points", url: "./hazards/landslide_dod_impact.geojson" },
+      { kind: "geojson", sourceId: "landslide-dod-impact", url: "./hazards/landslide_dod_impact_20261201.geojson" },
+      { kind: "geojson", sourceId: "landslide-dod-impact-points", url: "./hazards/landslide_dod_impact_20261201.geojson" },
     ],
     legend: "landslideDodImpact", popup: "landslideDodImpact", params: { count: 4, kinds: ["select", "select", "slider", "slider"] },
     description: "大規模崩塌影響範圍（與潛勢區共用年度版本選單；點開看保全戶數）",
@@ -8463,7 +8849,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: null,
     popup: "weatherStation",
     params: { count: 2, kinds: ["slider", "slider"] },
-    description: "中央氣象署地面氣象測站點位（點擊看該站即時觀測）",
+    description: "中央氣象署地面氣象測站點位（點擊看站點屬性；即時觀測尚未接入）",
     topics: ["環境", "氣象", "測站"],
   },
 
@@ -8647,7 +9033,7 @@ const STATIC_LAYER_MANIFEST = {
   aqiMicroSensors: {
     key: "aqiMicroSensors",
     country: "TW", section: { theme: "環境氣候 Environment", group: "空品" },
-    ...layerName({ zh: "LASS 微型感測", alt: "Micro Sensor" }),
+    ...layerName({ zh: "微型感測器", alt: "Micro Sensors" }),
     expandable: true,
     color: "#7e57c2",
     icon: Activity,
@@ -8658,12 +9044,12 @@ const STATIC_LAYER_MANIFEST = {
     dataClass: "D",
     source: {
       kind: "custom",
-      note: "useMicroSensorsLayer：Supabase RPC get_micro_sensors_latest（5 分鐘 refetch，對齊 LASS collector）→ 自建 source aqi-micro-src + 1 layer（aqi-micro-circle；2026-10-02 R5 取消聚合，456 點直接顯示）—— 非 OVERLAY_REGISTRY",
+      note: "useMicroSensorsLayer：Supabase RPC get_micro_sensors_latest（只回最近 1 小時有觀測的點；5 分鐘 refetch）→ 自建 source aqi-micro-src + 1 layer（aqi-micro-circle；2026-10-02 R5 取消聚合）—— 非 OVERLAY_REGISTRY；圖例另讀 get_micro_sensor_sources 顯示來源停更（gis-platform mig 573）",
     },
     legend: "aqiMicroSensors",
     popup: "microSensor",
     params: { count: 2, kinds: ["select", "slider"] },
-    description: "LASS 民間微型感測器即時 PM2.5 / 溫度 / 濕度（約 500 點，可聚合）",
+    description: "微型感測器即時 PM2.5 / 溫度 / 濕度：LASS 民間 AirBox（2026-09 起上游停更）＋臺中市政府約 1,160 點",
     topics: ["環境", "空品", "公民科學"],
   },
 
@@ -9750,6 +10136,38 @@ const STATIC_LAYER_MANIFEST = {
     params: { count: 2, kinds: ["slider", "slider"] },
     description: "台北市下水道水位監測（WIC，防汛期即時水情）",
     topics: ["水資源", "下水道", "台北", "即時"],
+  },
+
+  stormDrainage: {
+    key: "stormDrainage",
+    country: "TW", section: { theme: "水資源 Water", group: "點位" },
+    ...layerName({ zh: "雨水下水道（真實管徑）", alt: "Storm Drains (1:1)" }),
+    expandable: true,
+    color: "#22d3ee",
+    icon: Spline,
+    upstream: {
+      status: "verified",
+      datasets: [
+        { datasetId: "storm_drainage_pipes", confidence: "HIGH" },
+        { datasetId: "storm_drainage_manholes", confidence: "HIGH" },
+      ],
+      processing: "analytics water_resources/storm_drainage_pipes/01_build.py：2026-12-02 重打 data.gov.tw 145829／25914／52453（管線 31,434 段）＋128497／25924／52454（人孔 32,817 個）；桃園用 2024-06 第二個 resource。寬度 w_m（圓管直徑、箱涵寬）與 wd＝w_m÷cos(緯度) 供 1:1 畫線；PMTiles z6–16，人孔 z14 起、不含北市虛人孔。",
+      note: "只涵蓋臺北市、桃園市、嘉義市。桃園圓管直徑由『管徑寬度 0.1 占位＋管徑高度』推定；管徑缺 927 段畫虛線。人孔孔蓋大小只有嘉義市有來源值，其他以 0.6 m 假設。北市日期欄是建檔日、不是鋪設日。",
+    },
+    dataClass: "B",
+    source: {
+      kind: "pmtiles",
+      sourceId: "storm-drainage",
+      url: "./geo/storm_drainage_20261202.pmtiles",
+      sourceLayer: "storm_drainage",
+      minzoom: 6,
+      maxzoom: 16,
+    },
+    legend: "stormDrainage",
+    popup: "stormDrainage",
+    params: { count: 2, kinds: ["slider", "slider"] },
+    description: "臺北市、桃園市、嘉義市雨水下水道管線與人孔：拉到最近時，地圖上的管寬就是地底真實管徑（1:1）；拉遠保留最小寬度、依管徑分粗細。",
+    topics: ["水資源", "下水道", "雨水下水道", "排水", "管線", "人孔", "台北", "桃園", "嘉義"],
   },
 
   taipeiEvacuate: {
@@ -12137,6 +12555,108 @@ const STATIC_LAYER_MANIFEST = {
     params: { count: 2, kinds: ["slider", "slider"] },
     description: "國道路段壅塞等級（依時間軸逐快照染色）",
     topics: ["交通", "即時", "壅塞", "國道"],
+  },
+
+  freewayGantryReplay: {
+    key: "freewayGantryReplay",
+    // FWY-1：長期時間條「每日數值＋可展開成當天」（STANDARD.md §5，站主 2026-12-02 拍板）：
+    // 時間條每天一根（全國塞車公里·小時），點某天展開成那天 0–24 時（5 分鐘一格）逐格回放；不跟即時時間軸。
+    country: "TW", section: { theme: "交通 Move", group: "即時監控" },
+    ...layerName({ zh: "國道車速回放", alt: "Freeway Speed Replay" }),
+    expandable: true,
+    color: FREEWAY_GANTRY_COLOR,
+    icon: Gauge,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "freeway_gantry_replay", confidence: "HIGH" }],
+      processing: "交通部高速公路局「交通資料庫」TDCS M05A（門架間各車種中位數車速＋車數）、M03A（門架各車種通過量），5 分鐘；taipei-gis-analytics pipelines/transportation/freeway_gantry_replay 每日一包（最近約 3–4 天為初步數字）。線形：OpenStreetMap（© OpenStreetMap contributors）沿國道與匝道拓樸；門架座標：高公局國道計費門架座標及里程牌價表（data.gov.tw 21165）",
+      note: "分析倉庫：pulse-data registry freeway_gantry_replay（表 ds_transportation_freeway_gantry_replay，每小時×門架對、車種成欄、只收定稿日、每 30 天重發；2026-12-02 發包）。地圖用的 5 分鐘每日包在 R2 freeway-gantry/v1/。M05A＝data.gov.tw 37757、M03A＝37751。",
+    },
+    dataClass: "D",
+    source: {
+      kind: "custom",
+      note: "useFreewayGantryReplayLayer 自建 geojson source（無 OVERLAY_REGISTRY entry）：讀 R2 data.itsmigu.com/freeway-gantry/v1/index.json → network/pairs.<hash>.geojson、gantries.<hash>.geojson（一次）→ 時間軸那天的 days/<YYYYMMDD>.<hash>.json＋.bin.gz（約 1.5 MB，DecompressionStream 解壓）；feature-state 染色，promoteId pair／gantry。DEV 可用 VITE_FREEWAY_GANTRY_BASE 覆寫。契約：analytics freeway_gantry_replay/frontend-contract.md",
+    },
+    legend: "freewayGantryReplay",
+    popup: "freewayGantryReplay",
+    params: { count: 5, kinds: ["slider", "slider", "select", "select", "toggle"] },
+    description: "國道 ETC 門架間每 5 分鐘車速回放（綠→紅），可切車種、看門架車流量；點一段看車速、車流與推算的通過時間。資料：交通部高速公路局「交通資料庫」；線形 © OpenStreetMap contributors。",
+    topics: ["交通", "國道", "車速", "壅塞", "時間軸"],
+    longTerm: {
+      kind: "dailyValue",
+      // 回補起點 2026-10-21（analytics README）；每日更新
+      coverage: { start: "2026-10-21", end: "ongoing" },
+      granularity: "day",
+      data: {
+        form: "series",
+        file: "https://data.itsmigu.com/freeway-gantry/v1/index.json",
+        intraday: {
+          index: "https://data.itsmigu.com/freeway-gantry/v1/index.json",
+          dayFile: "days/<YYYYMMDD>.<hash>.json＋.bin.gz（實際檔名讀 index days[].meta／bin）",
+          slotMinutes: 5,
+          slotsPerDay: 288,
+          slotAnchor: "start",
+          timeZone: "Asia/Taipei",
+          provisionalField: "days[].provisional",
+          valueField: "days[].congested_km_h",
+          note: "車速 255、車量 65535＝該格沒資料（不是 0）；車速缺＋車量 0＝沒車通過。最近約 3 天為即時版（初步數字），資料日 +3 天清晨由官方更新版整天覆蓋。",
+        },
+        note: "每日數值＝全部車種車速 < 40 km/h 的時段 × 門架對線形長度 × 5/60 加總（公里·小時），由 analytics pipeline 寫進 index days[].congested_km_h；前端不自己算，沒有這欄畫斜線。",
+      },
+      summable: true,
+      breaks: [],
+    },
+  },
+
+  freewayCmsReplay: {
+    key: "freewayCmsReplay",
+    // FWY-5（站主 2026-12-03）：國道 CMS 看板點依「當下顯示的訊息類別」上色（甲案），點了才看文字（擬真 LED＋前後一小時換過的文字），
+    // 另有沿線看板走廊（丙案試做）。長期時間條「每日數值＋可展開成當天」（STANDARD.md §5），10 分鐘一格，不跟即時時間軸。
+    country: "TW", section: { theme: "交通 Move", group: "即時監控" },
+    ...layerName({ zh: "國道看板文字回放", alt: "Freeway Message Signs Replay" }),
+    expandable: true,
+    color: FREEWAY_CMS_COLOR,
+    icon: Signpost,
+    upstream: {
+      status: "pulse_only",
+      datasets: [],
+      processing: "交通部高速公路局「交通資料庫」motc20 CMS（CMSLive 約每 2 分鐘一檔＋當日 CMS_0000 靜態檔）；每 10 分鐘取桶內第一個檔（144 格，每格記實際來源檔時間），taipei-gis-analytics pipelines/transportation/freeway_cms_replay 每日一包。看板座標用當天靜態檔，座標 0／缺、或只在動態檔出現的看板排除、不補座標。",
+      note: "DISPLAY_ONLY（站主 2026-12-03 決定先不進分析倉庫）。解鎖條件：站主決定入倉後，在 pulse-data registry 登記 warehouse 區塊並發包。類別碼是高公局原始 Message/Type（7 路況與施工、1 行車時間、6 宣導與提醒），官方代碼表未取得、名稱依內容歸納；看板會輪播，快照只抓到輪到的那一則。",
+    },
+    dataClass: "D",
+    source: {
+      kind: "custom",
+      note: "useFreewayCmsReplayLayer 自建 geojson source（無 OVERLAY_REGISTRY entry）：讀 R2 data.itsmigu.com/freeway-cms/v1/index.json → 時間軸那天的 days/<YYYYMMDD>.<hash>.json（純 JSON，約數百 KB）；看板點由日檔 boards 產生，feature-state 染色，promoteId id。DEV 可用 VITE_FREEWAY_CMS_BASE 覆寫。契約：主 agent 定稿 v1（pulse-freeway-cms-index-v1／day-v1）。",
+    },
+    legend: "freewayCmsReplay",
+    popup: "freewayCmsReplay",
+    params: { count: 2, kinds: ["slider", "slider"] },
+    description: "國道資訊可變標誌（CMS）每 10 分鐘快照回放：看板點依當下顯示的訊息類別上色（路況與施工、行車時間、宣導與提醒；空白、故障、沒有快照另外標示），點看板看擬真 LED 文字與前後一小時換過的文字，可開沿線看板走廊。資料：交通部高速公路局「交通資料庫」。",
+    topics: ["交通", "國道", "看板", "路況", "時間軸"],
+    longTerm: {
+      kind: "dailyValue",
+      // 回補起點 2026-11-26（analytics 先產 12-02，再補 11-26～12-01）；每日更新
+      coverage: { start: "2026-11-26", end: "ongoing" },
+      granularity: "day",
+      data: {
+        form: "series",
+        file: "https://data.itsmigu.com/freeway-cms/v1/index.json",
+        intraday: {
+          index: "https://data.itsmigu.com/freeway-cms/v1/index.json",
+          dayFile: "days/<YYYYMMDD>.<sha256 前 12 碼>.json（實際檔名讀 index days[].file）",
+          slotMinutes: 10,
+          slotsPerDay: 144,
+          slotAnchor: "start",
+          timeZone: "Asia/Taipei",
+          provisionalField: "days[].provisional",
+          valueField: "days[].event_board_hours",
+          note: "grid -1＝該格沒有快照、-2＝快照裡沒有這塊看板、-3＝看板故障（Status≠0，原始碼在 status）、-4＝沒有文字；四種分開，不當成 0 或某一類。每格實際來源檔時間在 slot_src。",
+        },
+        note: "每日數值＝當天顯示「路況與施工」（Type 7）的看板×格數 × 10/60（看板·小時），由 analytics pipeline 寫進 index days[].event_board_hours；展開當天的曲線＝每格 Type 7 看板數（slot_counts[\"7\"]），同口徑。",
+      },
+      summable: true,
+      breaks: [],
+    },
   },
 
   freewayTdcsSim: {

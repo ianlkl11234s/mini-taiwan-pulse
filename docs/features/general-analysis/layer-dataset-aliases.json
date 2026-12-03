@@ -1,6 +1,9 @@
 {
   "note": "Upstream dataset ids (or layer keys) in the layer manifest that map to differently named warehouse datasets. Keep small; prefer fixing the manifest upstream id when the mapping is permanent. byLayer 值可為陣列（倉庫 dataset id；空陣列＝刻意不對應倉庫表），或物件 {datasets, rowFilter?, geometry?}：共用同一張倉庫表的圖層必須用物件形式寫出逐層 rowFilter（SQL 述詞）；傘狀 upstream（osm_power／weather／renewable）已移除，一律逐層指定。",
   "byUpstream": {
+    "lu_flood_1995": [
+      "lu_flood_zones"
+    ],
     "tourism.national_park_boundaries": [
       "national_park_boundaries"
     ],

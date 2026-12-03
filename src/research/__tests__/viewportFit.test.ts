@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import type { Map as MapboxMap } from "mapbox-gl";
-import { framingFitsViewportFromContext, offsetCameraToSafeRect, refineViewportCameraFromContext, resolveViewportCameraFromContext, viewportContextFromRects, type ResearchFraming } from "../viewportFit";
+import { framingFitsViewportFromContext, offsetCameraToSafeRect, refineViewportCameraFromContext, resolveViewportCameraFromContext, sidebarOccluderRect, viewportContextFromRects, type ResearchFraming } from "../viewportFit";
 
 const framing: ResearchFraming = { bounds: [118, 21.5, 123, 26.5], padding: 24, maxZoom: 9 };
 
@@ -8,6 +8,25 @@ function mapStub() {
   const cameraForBounds = vi.fn((_bounds, options) => ({ center: { lng: 120.5, lat: 23.5 }, zoom: 7.25, options }));
   return { map: { cameraForBounds } as unknown as MapboxMap, cameraForBounds };
 }
+
+describe("research viewport fit: bottom-right legend sharing .layer-sidebar-scroll", () => {
+  const flyout = { left: 64, top: 80, right: 352, bottom: 712 };
+  const legend = { left: 1343, top: 727, right: 1540, bottom: 893 };
+  it("stretches only a flyout docked beside the rail to the map's left edge", () => {
+    expect(sidebarOccluderRect(flyout)).toEqual({ ...flyout, left: 0 });
+    expect(sidebarOccluderRect(legend)).toEqual(legend);
+  });
+  it("treats the legend as a corner card: the safe rect is the same with or without it", () => {
+    const rail = { left: 0, top: 80, right: 352, bottom: 712 };
+    const without = viewportContextFromRects(1600, 1000, [rail]);
+    const withLegend = viewportContextFromRects(1600, 1000, [rail, sidebarOccluderRect(legend)]);
+    expect(withLegend.safe).toEqual(without.safe);
+    expect(withLegend.safe.bottom).toBe(984);
+    // before the fix the legend became a full-width strip (left: 0) and cut the safe height
+    const stretched = viewportContextFromRects(1600, 1000, [rail, { ...legend, left: 0 }]);
+    expect(stretched.safe.bottom).toBeLessThan(984);
+  });
+});
 
 describe("research viewport fit: corner cards", () => {
   it("ignores a small top-right corner card; only side panels and the bottom timeline inset", () => {

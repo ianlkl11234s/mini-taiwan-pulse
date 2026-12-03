@@ -1042,7 +1042,7 @@ Telegram 訊息要直接寫「請把 X 調回 Y 並 restart」，不要只說「
 （同 `trails/<dataset>/manifest.json`、ship-data manifest 的形狀）。manifest 自己給
 `max-age=60`（**不是 no-cache**：它在串行 critical path 上，no-cache 等於每次載入多付一個
 RTT；60s 陳舊窗因為產生器 `--keep 3` 保留舊檔而無害 —— 拿到舊 manifest 只會抓到能用的舊幾何）。
-前端必須對「manifest 失敗」與「bundle 失敗」**兩者都降級**：部署是整夾 `aws s3 sync`，
+前端必須對「manifest 失敗」與「bundle 失敗」**兩者都靜默降級（回 null 略過該層；舊固定檔名 fallback 已於 EM-30 移除）**：部署是整夾 `aws s3 sync`，
 `rail-manifest.json` 字典序在 `rail_slim.*` 之前（`-` < `_`），manifest 先落地的窗內 bundle 會 404。
 
 **收益**：幾何更新後**完全不需要清 CDN 快取**。舊 URL 的快取放著爛掉也無妨。

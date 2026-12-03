@@ -10,6 +10,9 @@
  *    - `/static-rpc/…` 快照不在 lock 清單（S3 整夾同步、檔案不進 git），能驗的只有：
  *      export 腳本會產生該檔族、nginx 有 /static-rpc/ location、上傳腳本整夾上傳、
  *      loader 以完整路徑樣板引用（site_manifest.py 才認得、同步到 R2）。檔案實際在不在 S3 驗不到。
+ *    - `https://data.itsmigu.com/<前綴>/…`：pipeline 另外發布到 R2 的資料（不是網站資產，不進 lock／deployContract）。
+ *      能驗的只有：src 有一個 export 的常數剛好等於該前綴（loader 以這個常數為根）。檔案實際在不在 R2 驗不到。
+ * 5. 可展開成當天（`data.intraday`，STANDARD.md §5）：只用在每日數值、格數×格長＝一天。
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -71,7 +74,7 @@ function patternsOf(spec: LongTermSpec): LongTermAssetPattern[] {
   if (d.form === "periodFiles") return [...d.files];
   if (d.form === "singleFile") return [d.file];
   if (d.form === "tilesWithCounts") return [d.tiles, d.counts];
-  return [d.file, ...(d.perStationFile ? [d.perStationFile] : [])];
+  return [d.file, ...(d.perStationFile ? [d.perStationFile] : []), ...(d.intraday ? [d.intraday.index] : [])];
 }
 
 function manifestAssetsOf(entry: LayerManifestEntry): Set<string> {
@@ -93,6 +96,9 @@ function companionAssetsOf(entry: LayerManifestEntry): Set<string> {
   }
   return out;
 }
+
+/** pipeline 另外發布到 R2 的資料根（不是網站資產） */
+const R2_DATA_ORIGIN = "https://data.itsmigu.com/";
 
 const exportScript = readFileSync("scripts/export/export-static-rpc-snapshots.sh", "utf8");
 const nginxConf = readFileSync("nginx.conf", "utf8");
@@ -181,13 +187,29 @@ describe("長期時間欄位（manifest longTerm）", () => {
         expect(stemPrefix.length, `${pattern} 固定字首太短`).toBeGreaterThan(8);
         expect(exportScript, `export 腳本沒有產生 ${stemPrefix}*`).toMatch(new RegExp(`run_sql "${stemPrefix}`));
         expect(loaderText(), `src 沒有以完整路徑樣板引用 /static-rpc/${stemPrefix}`).toContain(`/static-rpc/${stemPrefix}`);
+      } else if (pattern.startsWith(R2_DATA_ORIGIN)) {
+        const root = pattern.slice(0, pattern.lastIndexOf("/") + 1);
+        expect(root.length, `${pattern} 至少要有一層前綴`).toBeGreaterThan(R2_DATA_ORIGIN.length);
+        const re = new RegExp(`export const [A-Z0-9_]+ = "${root.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")}";`);
+        expect(re.test(loaderText()), `src 沒有 export 常數等於 R2 前綴 ${root}（loader 要以它為根）`).toBe(true);
       } else {
-        throw new Error(`${pattern}：路徑必須是 ./dir/file 或 /static-rpc/*.json`);
+        throw new Error(`${pattern}：路徑必須是 ./dir/file、/static-rpc/*.json 或 ${R2_DATA_ORIGIN}<前綴>/…`);
       }
     }
     if (spec.data.form === "tilesWithCounts") {
       expect(companionAssetsOf(entry).has(spec.data.counts), "件數檔要登記在 pmtiles source 的 companionAssets").toBe(true);
     }
+  });
+
+  it.each(ENTRIES.filter(([, spec]) => spec.data.form === "series" && spec.data.intraday))("%s：可展開成當天的宣告", (_key, spec) => {
+    expect(spec.kind, "intraday 只用在每日數值").toBe("dailyValue");
+    expect(spec.granularity).toBe("day");
+    const d = spec.data.form === "series" ? spec.data.intraday : undefined;
+    if (!d) throw new Error("unreachable");
+    expect(d.slotsPerDay * d.slotMinutes, "格數 × 格長要剛好一天").toBe(1440);
+    expect(d.valueField.trim(), "每日數值欄位不可空白（前端不自己算）").not.toBe("");
+    expect(d.provisionalField.trim()).not.toBe("");
+    expect(d.note.trim()).not.toBe("");
   });
 
   it("static-rpc 的部署管線：nginx location ＋上傳腳本整夾上傳", () => {

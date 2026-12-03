@@ -6,6 +6,7 @@ import { enumLabel } from "../../i18n/dataText";
 import { getSatelliteTleFetchedAt } from "../../data/satelliteLoader";
 import { SATELLITE_SOURCE_URLS } from "../../data/satelliteDataState";
 import { satelliteConsoleStore } from "../../state/satelliteConsoleStore";
+import { useIsMobile } from "../../hooks/useIsMobile";
 import { SATELLITE_COLORS, SATELLITE_LABELS, type SatelliteCategory } from "../../data/satelliteTypes";
 
 // 地圖上的衛星 feature 只帶 cat／norad／name／altKm，沒有來源欄位；
@@ -18,6 +19,8 @@ export function SatellitePanel({ props }: { props: Record<string, unknown> }) {
   const t = useFeatureTheme();
   const i18n = useLocale();
   const { t: tr, formatNumber } = i18n;
+  // 手機沒有衛星主控台（百科卡掛在主控台內），按鈕按了沒作用 → 只在桌機顯示（VPB-8）
+  const { isMobile } = useIsMobile();
   const cat = String(props.cat ?? "") as SatelliteCategory;
   const name = String(props.name ?? "");
   const norad = String(props.norad ?? "");
@@ -38,7 +41,7 @@ export function SatellitePanel({ props }: { props: Record<string, unknown> }) {
       <div style={{ marginTop: 6, fontSize: FONT_SIZE.sm, color: t.textDim }}>
         {tr("popup.satellite.footprint1")}<span style={mono}>50</span>{tr("popup.satellite.footprint2")}<span style={mono}>1,500</span>{tr("popup.satellite.footprint3")}<span style={mono}>≥10°</span>{tr("popup.satellite.footprint4")}
       </div>
-      {Number.isInteger(noradNum) && noradNum > 0 && (
+      {!isMobile && Number.isInteger(noradNum) && noradNum > 0 && (
         <div style={{ marginTop: 8 }}>
           <button
             type="button"

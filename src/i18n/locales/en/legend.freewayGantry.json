@@ -1,0 +1,20 @@
+{
+  "legend.freewayGantry.title": "Freeway Speed Replay",
+  "legend.freewayGantry.loading": "Loading {date}… (about 1.5 MB per day)",
+  "legend.freewayGantry.loadError": "Failed to load data: {message}",
+  "legend.freewayGantry.provisional": "Provisional",
+  "legend.freewayGantry.provisionalNote": "The most recent days are provisional real-time figures; the agency revises them about 3 days later, so numbers may change.",
+  "legend.freewayGantry.speedTitle": "Speed between gantries (km/h)",
+  "legend.freewayGantry.noSpeed": "No speed (no vehicles or no data in this slot)",
+  "legend.freewayGantry.volumeTitle": "Gantry volume (bigger = more vehicles)",
+  "legend.freewayGantry.volumeNote": "Bigger circle = more vehicles passing the gantry in these 5 minutes (very low counts keep a minimum size)",
+  "legend.freewayGantry.more": "Notes",
+  "legend.freewayGantry.jamNote": "Segments under 60 km/h are drawn thicker so jams stay visible at national zoom; slots with fewer than 3 vehicles are faded (speeds unreliable late at night).",
+  "legend.freewayGantry.allNote": "\"All vehicles\" speed is the volume-weighted mean of each vehicle class's median, not the median of all vehicles.",
+  "legend.freewayGantry.crossNote": "Transfer segments via system interchanges are hidden by default (they overlap the main line); turn them on in layer settings.",
+  "legend.freewayGantry.source": "Data: Freeway Bureau, MOTC \"Traffic Database\"; geometry © OpenStreetMap contributors",
+  "legend.freewayGantry.useTimebar": "Pick the date and time on the timebar below: click a day to open it, then drag or play.",
+  "legend.freewayGantry.barTitle": "Freeway congestion · daily",
+  "legend.freewayGantry.barValue": "{n} km·h",
+  "legend.freewayGantry.slotValue": "about {n} km congested"
+}

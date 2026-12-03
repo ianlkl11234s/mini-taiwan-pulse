@@ -11,7 +11,6 @@ import {
   inElectionRange,
 } from "../electionEventsTypes";
 import { buildElectionDisplay, electionCampPredicate } from "../../hooks/useElectionEventsLayer";
-import { isAccessDenied } from "../../lib/layerGates";
 import type { MapboxGeoJSONFeature } from "mapbox-gl";
 import { SPREAD_GAP, pickElectionHits, spreadOffsetOf, spreadLayout } from "../../map/electionSpread";
 
@@ -69,12 +68,6 @@ describe("2026 選舉活動 loader", () => {
 
   it("空回應不炸", () => {
     expect(normalizeElectionEvents(null).fc.features).toEqual([]);
-  });
-
-  it("無權限（含私人檔 401／403）走 isAccessDenied", () => {
-    expect(isAccessDenied({ code: "42501", message: "permission denied for function" })).toBe(true);
-    expect(isAccessDenied({ status: 401 })).toBe(true);
-    expect(isAccessDenied({ status: 403 })).toBe(true);
   });
 });
 
