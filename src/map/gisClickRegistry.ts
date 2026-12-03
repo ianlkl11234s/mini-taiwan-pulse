@@ -657,6 +657,8 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   { layers: ["rail-routes-line"], type: "railRoutes" },
   // 💧 水資源 線 / 面 5 層 —— 線層在前（±5px bbox 已夠命中細線，不必收 glow），
   //    面層依覆蓋面積由小到大排後，保護區流域級最大故置末。
+  // 雨水下水道：人孔（z15+）在前，管線在後；管徑未提供的虛線也收
+  { layers: ["storm-drainage-manhole", "storm-drainage-core", "storm-drainage-unknown"], type: "stormDrainage" },
   { layers: ["water-canals-core"], type: "waterCanals" },
   { layers: ["water-levees-core"], type: "waterLevees" },
   // 河川只收**面層**：同 layer key 的線層 water_rivers.geojson（2,015 筆）

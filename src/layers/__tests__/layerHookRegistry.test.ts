@@ -271,7 +271,7 @@ const NO_HOOK_LEDGER = new Set<string>([
   "policeIsoCityDept", "policeIsoPrecinct", "policeIsoSubstation", "propertyValueGrid",
   "provincialRoads", "religionTemples", "streetTreesNational", "streetTreesTaipei3epoch",
   "streetTreesTaipeiDiff", "townshipBoundary", "treePitsTaipei", "urbanFormGrid", "urbanHeat",
-  "urbanZoningNewTaipei", "urbanZoningTaipei", "villageBoundary", "waterCanals",
+  "urbanZoningNewTaipei", "urbanZoningTaipei", "villageBoundary", "waterCanals", "stormDrainage",
   "waterFloodExtreme", "waterLevees", "waterRivers",
   // 🔊 噪音／聲響：NoiseCapture 三尺度共用一個 toggle/source；裁處重用既有 PMTiles。
   "noiseCaptureGrid", "noiseControlZones", "noiseEnforcementEvents",

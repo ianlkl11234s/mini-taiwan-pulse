@@ -14,6 +14,8 @@ import { useLocale } from "../../state/localeStore";
 import { enumLabel } from "../../i18n/dataText";
 import { placeName, placeTown } from "../../i18n/placeText";
 import { useFeatureTheme } from "./featureTheme";
+import { STORM_DATE_KIND, STORM_DRAIN_COLORS, STORM_SHAPE, STORM_SHAPE_SRC_2021 } from "../../map/stormDrainageStyle";
+import type { MessageKey } from "../../i18n/keys";
 import { RESERVOIR_ALERT_LEGEND, reservoirAlertCss, reservoirFlatAlert } from "../../map/r6FlatEncodings";
 
 /** 水利設施類型對應色 / 標籤 */
@@ -1093,6 +1095,115 @@ export function WaterCanalsPanel({ props }: { props: Record<string, unknown> }) 
       <Row label={i18n.t("popup.water.managementOffice")} value={office ? i18n.t("popup.water.officeValue", { office }) : ""} />
       <Row label={i18n.t("popup.water.attribute")} value={attr ? enumLabel("canalAttr", attr, attr, i18n) : ""} color={CANAL_ATTR_COLOR[attr]} />
       <Row label={i18n.t("popup.common.sourceLabel")} value={enumLabel("canalSource", src, CANAL_SRC_LABELS[src] ?? src, i18n)} color={t.textDim} />
+    </>
+  );
+}
+
+/**
+ * 雨水下水道（stormDrainage）：同一 source-layer 有管線（kind_g=pipe）與人孔（kind_g=manhole）。
+ * 欄位語意見 analytics docs/data-catalog/water_resources/storm_drainage_{pipes,manholes}.md。
+ * 尺寸與埋深缺值顯示「未提供」（不當 0）；日期欄語意依市不同（北市建檔、桃園設置、嘉義市埋設）。
+ */
+const STORM_SHAPE_KEY: Record<string, MessageKey> = {
+  [STORM_SHAPE.round]: "popup.water.stormShapeRound",
+  [STORM_SHAPE.box]: "popup.water.stormShapeBox",
+  [STORM_SHAPE.ditch]: "popup.water.stormShapeDitch",
+};
+const STORM_DATE_KEY: Record<string, MessageKey> = {
+  [STORM_DATE_KIND.built]: "popup.water.stormDateBuilt",
+  [STORM_DATE_KIND.set]: "popup.water.stormDateSet",
+  [STORM_DATE_KIND.buried]: "popup.water.stormDateBuried",
+};
+
+function stormNum(v: unknown): number | null {
+  const n = typeof v === "number" ? v : typeof v === "string" && v.trim() !== "" ? Number(v) : NaN;
+  return Number.isFinite(n) ? n : null;
+}
+
+function stormStr(v: unknown): string {
+  return v === null || v === undefined || v === "null" ? "" : String(v);
+}
+
+export function StormDrainagePanel({ props }: { props: Record<string, unknown> }) {
+  const t = useFeatureTheme();
+  const i18n = useLocale();
+  const na = i18n.t("popup.water.stormNA");
+  const isManhole = props.kind_g === "manhole";
+  const id = stormStr(props.id);
+  const city = placeName(stormStr(props.city), i18n);
+  const fmt = (n: number) => String(Math.round(n * 100) / 100);
+  const title = (
+    <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 6 }}>
+      <div style={{ width: 10, height: 10, borderRadius: RADIUS.full, background: STORM_DRAIN_COLORS.pipe.dark, flexShrink: 0 }} />
+      <div style={{ fontSize: FONT_SIZE.lg, fontWeight: 700, color: t.textStrong, letterSpacing: 0.5 }}>
+        {i18n.t(isManhole ? "popup.water.stormManholeTitle" : "popup.water.stormPipeTitle")}
+      </div>
+    </div>
+  );
+  const source = <Row label={i18n.t("popup.common.sourceLabel")} value={i18n.t("popup.water.stormSource", { id: stormStr(props.src) })} color={t.textDim} />;
+
+  if (isManhole) {
+    const d = stormNum(props.d_m);
+    const depth = stormNum(props.depth_m);
+    const bl = stormNum(props.body_l);
+    const bw = stormNum(props.body_w);
+    const cover = stormStr(props.cover);
+    const drawn = d === null ? "" : i18n.t(props.d_src === "source" ? "popup.water.stormCoverDrawn" : "popup.water.stormCoverAssumed", { d: fmt(d) });
+    return (
+      <>
+        {title}
+        <Row field="number" value={id} mono />
+        <Row label={i18n.t("popup.water.stormCover")} value={[cover, drawn].filter(Boolean).join(" · ")} />
+        <Row label={i18n.t("popup.water.stormMhDepth")} value={depth === null ? na : `${fmt(depth)} m`} />
+        <Row label={i18n.t("popup.water.stormMhBody")} value={bl !== null && bw !== null ? `${fmt(bl)} × ${fmt(bw)} m` : ""} />
+        <Row label={i18n.t("popup.water.stormMhKind")} value={stormStr(props.kind)} />
+        <Row field="status" value={stormStr(props.status)} />
+        <Row label={i18n.t("popup.water.stormSurvey")} value={stormStr(props.survey)} />
+        <Row label={i18n.t("popup.water.stormRoad")} value={stormStr(props.road)} />
+        <Row label={i18n.t("popup.water.stormCatchment")} value={stormStr(props.catch)} />
+        <Row field="date" value={stormStr(props.date)} />
+        <Row field="county" value={city} />
+        {source}
+      </>
+    );
+  }
+
+  const shape = stormStr(props.shape);
+  const w = stormNum(props.w_m);
+  const h = stormNum(props.h_m);
+  const shapeLabel = shape && STORM_SHAPE_KEY[shape] ? i18n.t(STORM_SHAPE_KEY[shape]) : shape;
+  const size = w === null
+    ? na
+    : shape === STORM_SHAPE.round
+      ? i18n.t("popup.water.stormRound", { d: fmt(w) })
+      : h !== null ? i18n.t("popup.water.stormBox", { w: fmt(w), h: fmt(h) }) : i18n.t("popup.water.stormBoxW", { w: fmt(w) });
+  const formText = stormStr(props.form) || shapeLabel;
+  const form = !formText
+    ? ""
+    : props.shape_src === "inferred" ? i18n.t("popup.water.stormInferred", { shape: formText })
+      : props.shape_src === STORM_SHAPE_SRC_2021 ? i18n.t("popup.water.stormFrom2021", { shape: formText })
+        : formText;
+  const dmin = stormNum(props.dep_min);
+  const dmax = stormNum(props.dep_max);
+  const depth = dmin === null || dmax === null ? na : dmin === dmax ? `${fmt(dmin)} m` : i18n.t("popup.water.stormDepthRange", { min: fmt(dmin), max: fmt(dmax) });
+  const len = stormNum(props.len_m);
+  const cells = stormNum(props.cells);
+  const dateKey = STORM_DATE_KEY[stormStr(props.date_kind)];
+  return (
+    <>
+      {title}
+      <Row field="number" value={id} mono />
+      <Row label={i18n.t("popup.water.stormSize")} value={size} />
+      <Row label={i18n.t("popup.water.stormForm")} value={form} />
+      <Row label={i18n.t("popup.water.stormCells")} value={cells !== null && cells > 1 ? i18n.t("popup.water.stormCellsValue", { n: cells }) : ""} />
+      <Row label={i18n.t("popup.water.stormMaterial")} value={stormStr(props.material)} />
+      <Row label={i18n.t("popup.water.stormClass")} value={stormStr(props.cls)} />
+      <Row field="length" value={len === null ? "" : `${fmt(len)} m`} />
+      <Row label={i18n.t("popup.water.stormDepth")} value={depth} />
+      <Row label={dateKey ? i18n.t(dateKey) : undefined} field={dateKey ? undefined : "date"} value={stormStr(props.date)} />
+      <Row label={i18n.t("popup.water.stormCatchment")} value={stormStr(props.catch)} />
+      <Row field="county" value={city} />
+      {source}
     </>
   );
 }

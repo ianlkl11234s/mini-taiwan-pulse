@@ -18,19 +18,19 @@
   ]
  },
  "summary": {
-  "layerKeys": 2467,
-  "overlayConfigs": 599,
-  "runtimeSublayers": 1175,
+  "layerKeys": 2468,
+  "overlayConfigs": 600,
+  "runtimeSublayers": 1178,
   "byResolution": {
-   "runtime": 492,
+   "runtime": 493,
    "static-scan": 348,
    "unresolved": 655,
    "shared-renderer": 972
   },
   "byGeometry": {
-   "point": 686,
+   "point": 687,
    "heatmap": 252,
-   "line": 396,
+   "line": 397,
    "polygon": 1334,
    "raster": 84,
    "label": 63,
@@ -43,7 +43,7 @@
    "無 hook／factory（App 掛載或尚無實作）": 622,
    "Three.js／WebGL CustomLayer": 11
   },
-  "legendEntries": 2216,
+  "legendEntries": 2217,
   "legendTypes": {
    "square-swatch": 261,
    "svg-icon": 119,
@@ -59,7 +59,7 @@
    "text-only": 33,
    "square-swatch+line-swatch+hatch(missing)+svg-icon": 1,
    "gradient+dot-swatch+square-swatch+hatch(missing)": 1,
-   "dot-swatch+svg-icon": 27,
+   "dot-swatch+svg-icon": 28,
    "gradient": 30,
    "size+dot-swatch": 44,
    "square-swatch+svg-icon": 11,
@@ -77,7 +77,7 @@
    "gradient+size+dot-swatch+square-swatch+line-swatch": 1
   },
   "legendResolution": {
-   "ssr": 1202,
+   "ssr": 1203,
    "static": 1014
   },
   "legendsWithIssues": 169,
@@ -128,7 +128,7 @@
     ],
     "dataDrivenCounted": 45,
     "notSet": 0,
-    "unresolved": 20,
+    "unresolved": 21,
     "decorationExcluded": 200
    },
    "circle-radius@z14": {
@@ -150,18 +150,18 @@
     ],
     "dataDrivenCounted": 45,
     "notSet": 0,
-    "unresolved": 20,
+    "unresolved": 21,
     "decorationExcluded": 200
    },
    "circle-stroke-width@z14": {
-    "n": 437,
+    "n": 438,
     "min": 0,
     "p25": 1,
     "median": 1,
     "p75": 1.2,
     "max": 2.2,
     "mostCommon": [
-     "1×302",
+     "1×303",
      "1.2×92",
      "1.4×10",
      "1.5×5",
@@ -176,7 +176,7 @@
     "decorationExcluded": 200
    },
    "circle-opacity": {
-    "n": 433,
+    "n": 434,
     "min": 0,
     "p25": 0.75,
     "median": 0.85,
@@ -198,7 +198,7 @@
     "decorationExcluded": 200
    },
    "line-width@z10": {
-    "n": 180,
+    "n": 181,
     "min": 0.15,
     "p25": 0.733,
     "median": 1,
@@ -216,14 +216,14 @@
     ],
     "dataDrivenCounted": 12,
     "notSet": 0,
-    "unresolved": 2,
+    "unresolved": 3,
     "decorationExcluded": 31
    },
    "line-width@z14": {
-    "n": 180,
+    "n": 181,
     "min": 0.15,
     "p25": 1,
-    "median": 1.2,
+    "median": 1,
     "p75": 1.933,
     "max": 5,
     "mostCommon": [
@@ -238,11 +238,11 @@
     ],
     "dataDrivenCounted": 12,
     "notSet": 0,
-    "unresolved": 2,
+    "unresolved": 3,
     "decorationExcluded": 31
    },
    "line-opacity": {
-    "n": 182,
+    "n": 184,
     "min": 0.04,
     "p25": 0.6,
     "median": 0.8,
@@ -474,31 +474,9 @@
     "debrisFlowPotential/line=3.25",
     "landSubsidenceCumulative/cumulative-line=2.6",
     "landSubsidenceRate/rate-line=2.6",
-    "activeFaults/line=0.5",
-    "airports/line=0.5",
-    "aviationNoiseZones/outline=0.5",
-    "companyCapitalGrid/outline=0.5",
-    "companyCapitalGrid/outline=0.5",
-    "companyCapitalGrid/outline=0.5",
-    "courtJurisdiction/line=0.5",
-    "eduDistrictSenior/line=0.5",
-    "facOffshore/line=0.5",
-    "mapchallengeDay04Facility/outline=0.5",
-    "mapchallengeDay04Overlap/outline=0.5",
-    "mapchallengeDay04Population/outline=0.5",
-    "mapchallengeDay04ScaleTcCh/outline=0.5",
-    "noiseControlZones/outline=0.5",
-    "osmBridgeFootprints/outline=0.5",
-    "ports/line=0.5",
-    "realEstatePresaleGrid/presale-line=0.5",
-    "realEstateRentalGrid/rental-line=0.5",
-    "realEstateSaleGrid/sale-line=0.5",
-    "serviceAreaPolygon/line=0.5",
-    "stationsTHSR/thsr-poly-line=0.5",
-    "stationsTRA/tra-poly-line=0.5",
-    "tourHotSpringZones/line=0.5",
-    "tourScenicAreas/line=0.5",
-    "windPlan/line=0.5",
+    "osmRoadDrive/line=2.3(資料驅動中點)",
+    "mapchallengeDay05SeaView/line=2.25(資料驅動中點)",
+    "mapchallengeDay21OsmRoads/line=2.25(資料驅動中點)",
     "policeIsoCityDept/line=0.15",
     "policeIsoPrecinct/line=0.15",
     "policeIsoSubstation/line=0.15"
@@ -537,13 +515,13 @@
    "text-halo-width": []
   },
   "circleStroke": {
-   "隨底圖切換": 433,
+   "隨底圖切換": 434,
    "資料驅動": 2,
    "固定 #c2410c": 1,
    "無描邊（未設或寬 0）": 1
   },
   "circleStrokeThemePairs": {
-   "暗 #e5e7eb → 淡 #ffffff": 304,
+   "暗 #e5e7eb → 淡 #ffffff": 305,
    "暗 #0f172a → 淡 #ffffff": 95,
    "暗 #f8fafc → 淡 #0f172a": 1,
    "暗 #ffffff → 淡 #1a1a2e": 1,
@@ -573,22 +551,23 @@
    "osmPowerLines/cable=[2,2]",
    "pipelineOilGas/line=[2,2]",
    "riverRpiSegments/tidal=[2,2]",
+   "stormDrainage/unknown=[2,2]",
    "waterBasins/line=[2,2]"
   ],
   "lineCapJoin": {
    "cap=(預設 butt) join=(預設 miter)": 129,
-   "cap=round join=round": 45,
+   "cap=round join=round": 47,
    "cap=butt join=miter": 6,
    "cap=(預設 butt) join=round": 2
   },
   "themeDiff": {
-   "sublayersWithDiff": 880,
-   "of": 1175,
+   "sublayersWithDiff": 883,
+   "of": 1178,
    "byProperty": {
-    "circle-stroke-color": 433,
-    "circle-stroke-opacity": 337,
-    "circle-color": 270,
-    "line-color": 156,
+    "circle-stroke-color": 434,
+    "circle-stroke-opacity": 338,
+    "circle-color": 271,
+    "line-color": 158,
     "fill-opacity": 90,
     "heatmap-color": 81,
     "text-color": 64,
@@ -603,8 +582,8 @@
   },
   "colorEncoding": {
    "circle:categorical": 337,
-   "circle:constant": 270,
-   "line:constant": 142,
+   "circle:constant": 271,
+   "line:constant": 144,
    "heatmap:sequential": 85,
    "fill:categorical": 78,
    "line:categorical": 64,
@@ -2708,6 +2687,7 @@
   {"id":"statsWastePerCapitaCounty","members":["statsWastePerCapitaCounty"],"components":["StatisticsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"square-swatch+hatch(missing)","features":{"dot":0,"square":2,"line":0,"dashed":0,"gradient":0,"hatch":5,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":false},
   {"id":"statsWasteRecyclingRate","members":["statsWasteRecyclingRate"],"components":["StatisticsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"square-swatch+hatch(missing)","features":{"dot":0,"square":2,"line":0,"dashed":0,"gradient":0,"hatch":5,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":false},
   {"id":"statsWaterSupplyHistorical","members":["statsWaterSupplyHistorical"],"components":["StatisticsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"square-swatch+hatch(missing)","features":{"dot":0,"square":2,"line":0,"dashed":0,"gradient":0,"hatch":5,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":false},
+  {"id":"stormDrainage","members":["stormDrainage"],"components":["StormDrainageLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch+svg-icon","features":{"dot":1,"square":0,"line":0,"dashed":1,"gradient":0,"hatch":0,"svg":7,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":3,"paintComparable":true},
   {"id":"streetTreesNational","members":["streetTreesNational"],"components":["StreetTreesNationalLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"gradient+dot-swatch","features":{"dot":11,"square":0,"line":0,"dashed":0,"gradient":1,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":18,"paintComparable":true,"issues":["圖層主色暗／淡不同，但圖例輸出完全相同"]},
   {"id":"streetTreesTaipei3epoch","members":["streetTreesTaipei3epoch"],"components":["StreetTrees3epochLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"gradient+dot-swatch","features":{"dot":7,"square":0,"line":0,"dashed":0,"gradient":1,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":14,"paintComparable":true,"issues":["圖層主色暗／淡不同，但圖例輸出完全相同"]},
   {"id":"streetTreesTaipeiDiff","members":["streetTreesTaipeiDiff"],"components":["StreetTreesTaipeiDiffLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"gradient+dot-swatch","features":{"dot":3,"square":0,"line":0,"dashed":0,"gradient":1,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":10,"paintComparable":true,"issues":["圖層主色暗／淡不同，但圖例輸出完全相同"]},
@@ -5125,6 +5105,7 @@
   "statsWastePerCapitaCounty": {"label":"平均每人每日一般廢棄物產生量","theme":"環境與資源 Environment & Resources","dataClass":"D","color":"#8c96c6","legend":"statsWastePerCapitaCounty","legendType":"square-swatch+hatch(missing)","popup":"regionalStatistic","params":{"opacity":{"name":"statsWastePerCapitaCountyOpacity","default":0.55,"min":0.1,"max":1},"controls":2},"resolution":"shared-renderer","evidence":["src/map/regionalStatisticsMap.ts"],"statistics":{"classes":5,"breaks":4,"diverging":false,"level":"county"},"geometry":["polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "statsWasteRecyclingRate": {"label":"一般廢棄物回收率","theme":"環境與資源 Environment & Resources","dataClass":"D","color":"#8c96c6","legend":"statsWasteRecyclingRate","legendType":"square-swatch+hatch(missing)","popup":"regionalStatistic","params":{"opacity":{"name":"statsWasteRecyclingRateOpacity","default":0.55,"min":0.1,"max":1},"controls":2},"resolution":"shared-renderer","evidence":["src/map/regionalStatisticsMap.ts"],"statistics":{"classes":5,"breaks":4,"diverging":false,"level":"county"},"geometry":["polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "statsWaterSupplyHistorical": {"label":"供水普及率（2015 年，7 縣市）","theme":"環境與資源 Environment & Resources","dataClass":"D","color":"#7bccc4","legend":"statsWaterSupplyHistorical","legendType":"square-swatch+hatch(missing)","popup":"regionalStatistic","params":{"opacity":{"name":"statsWaterSupplyHistoricalOpacity","default":0.55,"min":0.1,"max":1},"controls":2},"resolution":"shared-renderer","evidence":["src/map/regionalStatisticsMap.ts"],"statistics":{"classes":5,"breaks":4,"diverging":false,"level":"county"},"geometry":["polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
+  "stormDrainage": {"label":"雨水下水道（真實管徑） Storm Drains (1:1)","theme":"水資源 Water","dataClass":"B","color":"#22d3ee","legend":"stormDrainage","legendType":"dot-swatch+svg-icon","popup":"stormDrainage","params":{"opacity":{"name":"stormDrainageOpacity","default":0.9,"min":0.1,"max":1},"size":{"name":"stormDrainageMinScale","default":1,"min":0.5,"max":3},"controls":2},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"unknown","type":"line","role":"main","geometry":"line","render":"line","values":{"line-width":{"z10":0.8,"z14":0.8},"line-opacity":0.72,"line-dasharray":[2,2],"line-cap":"round","line-join":"round"},"colors":{"line-color":{"kind":"constant","count":1,"dark":["#94a3b8"],"lightDiffers":true,"light":["#64748b"]}},"themeDiff":["line-color"]},{"suffix":"core","type":"line","role":"main","geometry":"line","render":"line","values":{"line-width":{"z10":"unresolved:[\"get\",\"wd\"]","z14":"unresolved:[\"get\",\"wd\"]"},"line-opacity":0.765,"line-cap":"round","line-join":"round"},"colors":{"line-color":{"kind":"constant","count":1,"dark":["#22d3ee"],"lightDiffers":true,"light":["#0e7490"]}},"themeDiff":["line-color"]},{"suffix":"manhole","type":"circle","role":"main","geometry":"point","render":"circle","minzoom":15,"values":{"circle-radius":{"z10":"unresolved:[\"get\",\"dd\"]","z14":"unresolved:[\"get\",\"dd\"]"},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":0.81,"circle-stroke-opacity":0.45},"colors":{"circle-color":{"kind":"constant","count":1,"dark":["#e2e8f0"],"lightDiffers":true,"light":["#475569"]},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-color","circle-stroke-color","circle-stroke-opacity"]}],"geometry":["line","point"],"render":["circle","line"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "streetTreesNational": {"label":"行道樹全國 Street Trees TW","theme":"環境氣候 Environment","dataClass":"B","color":"#43a047","legend":"streetTreesNational","legendType":"gradient+dot-swatch","popup":"streetTreesNational","params":{"opacity":{"name":"streetTreesNationalOpacity","default":0.6,"min":0,"max":1},"size":{"name":"streetTreesNationalRadius","default":0.5,"min":0.5,"max":3},"controls":6},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"heatmap","type":"heatmap","role":"main","geometry":"heatmap","render":"heatmap","maxzoom":12.01,"values":{"heatmap-radius":{"z10":12,"z14":20},"heatmap-opacity":0.8,"heatmap-intensity":0.03,"heatmap-weight":1},"colors":{"heatmap-color":{"kind":"sequential","count":7,"lightDiffers":true}},"themeDiff":["heatmap-color"]},{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","minzoom":12,"values":{"circle-radius":{"z10":3,"z14":3},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":0.6,"circle-stroke-opacity":0.45},"colors":{"circle-color":{"kind":"categorical","count":11,"lightDiffers":true},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-color","circle-stroke-color","circle-stroke-opacity"]}],"geometry":["heatmap","point"],"render":["circle","heatmap"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "streetTreesTaipei3epoch": {"label":"行道樹三時點 Street Tree 3-Epoch","theme":"環境氣候 Environment","dataClass":"B","color":"#558b2f","legend":"streetTreesTaipei3epoch","legendType":"gradient+dot-swatch","popup":"streetTreesTaipei3epoch","params":{"opacity":{"name":"streetTreesTaipei3epochOpacity","default":0.6,"min":0,"max":1},"size":{"name":"streetTreesTaipei3epochRadius","default":0.5,"min":0.5,"max":3},"controls":5},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"heatmap","type":"heatmap","role":"main","geometry":"heatmap","render":"heatmap","maxzoom":12.01,"values":{"heatmap-radius":{"z10":12,"z14":20},"heatmap-opacity":0.8,"heatmap-intensity":0.01,"heatmap-weight":1},"colors":{"heatmap-color":{"kind":"sequential","count":7,"lightDiffers":true}},"themeDiff":["heatmap-color"]},{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","minzoom":12,"values":{"circle-radius":{"z10":3,"z14":3},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":0.6,"circle-stroke-opacity":0.45},"colors":{"circle-color":{"kind":"categorical","count":8,"lightDiffers":true},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-color","circle-stroke-color","circle-stroke-opacity"]}],"geometry":["heatmap","point"],"render":["circle","heatmap"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "streetTreesTaipeiDiff": {"label":"行道樹變化 Street Tree Diff","theme":"環境氣候 Environment","dataClass":"B","color":"#2e7d32","legend":"streetTreesTaipeiDiff","legendType":"gradient+dot-swatch","popup":"streetTreesTaipeiDiff","params":{"opacity":{"name":"streetTreesTaipeiDiffOpacity","default":0.75,"min":0,"max":1},"size":{"name":"streetTreesTaipeiDiffRadius","default":0.5,"min":0.5,"max":3},"controls":5},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"heatmap","type":"heatmap","role":"main","geometry":"heatmap","render":"heatmap","maxzoom":10.01,"values":{"heatmap-radius":{"z10":12,"z14":20},"heatmap-opacity":0.8,"heatmap-intensity":0.01,"heatmap-weight":1},"colors":{"heatmap-color":{"kind":"sequential","count":7,"lightDiffers":true}},"themeDiff":["heatmap-color"]},{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","minzoom":10,"values":{"circle-radius":{"z10":3,"z14":3},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":{"min":0.262,"max":0.75},"circle-stroke-opacity":0.45},"colors":{"circle-color":{"kind":"categorical","count":3,"dark":["#fe534b","#9ccc65","#519f52"],"lightDiffers":true,"light":["#e53935","#9ccc65","#2e7d32"]},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-color","circle-stroke-color","circle-stroke-opacity"]}],"geometry":["heatmap","point"],"render":["circle","heatmap"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},

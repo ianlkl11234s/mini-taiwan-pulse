@@ -1,4 +1,5 @@
 import { countrySlot, isCountrySlot, slottedList, type CountrySlot } from "../countries/slots";
+import { STORM_DRAIN_COLORS, stormDrainMinPx, stormDrainTrueSize } from "./stormDrainageStyle";
 import { CATEGORY_FILTERS, categoryDefs, categoryFilterExpr, categoryMaskKey } from "../data/categoryFilters";
 import { POLLING_COLOR_MODES, POLLING_DEFAULT_COLOR_MODE, POLLING_HEAT_FADE, POLLING_HEAT_PARTIES, POLLING_LEAD_COLOR, POLLING_MIN_ZOOM, POLLING_NEUTRAL_COLOR, POLLING_POINT_FADE, POLLING_ROAD_OPACITY, POLLING_TURNOUT_BREAKS, POLLING_TURNOUT_COLORS, pollingHeatRamp } from "../data/pollingStationsTypes";
 import { COUNCIL_DISTRICT_COLOR } from "../data/councilDistrictsLoader";
@@ -4385,6 +4386,63 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
             ["==", ["get", "status"], "待建"], 0.45 * (p?.waterLeveeOpacity ?? 1),
             (isDark ? 0.85 : 0.8) * (p?.waterLeveeOpacity ?? 1),
           ],
+        }),
+      },
+    ],
+  },
+
+  // ── 雨水下水道（真實管徑）Storm Drains 1:1（G29 方向 C／TWL-5；30 天地圖挑戰 Day 14）──
+  // 臺北、桃園、嘉義市管線 31,434 段＋人孔（z14 起進圖磚）。上游 analytics storm_drainage_pipes/01_build.py。
+  // 線寬＝max(依管徑分階的最小像素, 真實寬度像素)：wd＝管寬(m)÷cos(緯度)，乘赤道每公尺像素
+  // 512·2^z／40,075,016.686 → 任何緯度、拉到最近時地圖管寬＝地底真實管徑（1:1）。
+  // 每個整數縮放一個 stop（zoom 只能在頂層 interpolate），exponential 2 讓 stop 之間仍是精確 1:1。
+  {
+    id: "stormDrainage",
+    sourceUrl: "./geo/storm_drainage_20261202.pmtiles",
+    sourceId: "storm-drainage",
+    pmtiles: { sourceLayer: "storm_drainage", minzoom: 6, maxzoom: 16 },
+    attribution: "臺北市政府工務局水利工程處、桃園市政府水務局、嘉義市政府 雨水下水道管線／人孔（data.gov.tw 145829、25914、52453、128497、25924、52454）· 政府資料開放授權條款第1版",
+    layers: [
+      {
+        // 管徑未提供（927 段）：細虛線，不假裝知道寬度
+        suffix: "unknown",
+        type: "line",
+        filter: ["all", ["==", ["get", "kind_g"], "pipe"], ["!=", ["typeof", ["get", "wd"]], "number"]],
+        layout: { "line-cap": "butt", "line-join": "round" },
+        paint: (isDark, p) => ({
+          "line-color": isDark ? STORM_DRAIN_COLORS.unknown.dark : STORM_DRAIN_COLORS.unknown.light,
+          "line-width": 0.8,
+          "line-dasharray": [2, 2],
+          "line-opacity": 0.8 * (p?.stormDrainageOpacity ?? 0.9),
+        }),
+      },
+      {
+        suffix: "core",
+        type: "line",
+        filter: ["all", ["==", ["get", "kind_g"], "pipe"], ["==", ["typeof", ["get", "wd"]], "number"]],
+        layout: { "line-cap": "butt", "line-join": "round" },
+        paint: (isDark, p) => ({
+          "line-color": isDark ? STORM_DRAIN_COLORS.pipe.dark : STORM_DRAIN_COLORS.pipe.light,
+          "line-width": stormDrainTrueSize("wd", stormDrainMinPx(p?.stormDrainageMinScale ?? 1)),
+          "line-opacity": 0.85 * (p?.stormDrainageOpacity ?? 0.9),
+        }),
+      },
+      {
+        // 人孔：z15 起；孔蓋直徑 dd（嘉義市來源值、其餘假設 0.6 m）同樣 1:1，平貼地面（pitch 時跟著透視）
+        suffix: "manhole",
+        type: "circle",
+        minzoom: 15,
+        filter: ["==", ["get", "kind_g"], "manhole"],
+        layout: {},
+        paint: (isDark, p) => ({
+          "circle-radius": stormDrainTrueSize("dd", 1.5 * (p?.stormDrainageMinScale ?? 1), 0.5),
+          "circle-color": isDark ? STORM_DRAIN_COLORS.manhole.dark : STORM_DRAIN_COLORS.manhole.light,
+          "circle-opacity": 0.9 * (p?.stormDrainageOpacity ?? 0.9),
+          "circle-stroke-color": isDark ? STORM_DRAIN_COLORS.pipe.dark : STORM_DRAIN_COLORS.pipe.light,
+          "circle-stroke-width": 0.6,
+          "circle-stroke-opacity": 0.9 * (p?.stormDrainageOpacity ?? 0.9),
+          "circle-pitch-alignment": "map",
+          "circle-pitch-scale": "map",
         }),
       },
     ],
