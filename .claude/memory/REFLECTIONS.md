@@ -2473,3 +2473,36 @@ DATA_SCOPE（12 assets＋coverage＋privacy boundary）／PRINCIPLES（wrap-up v
 ### Memory output
 
 - `docs/PROJECTS.md` 領土格列；`BACKLOG.md` TERR-1 改為狀態問題、TERR-5 補第六輪、新增 TERR-11（#1340、本次）。
+
+## 2026-12-01～02 日韓滑雪三層＋OSM 森林
+
+### What happened
+
+- 站主要日韓滑雪資料（OSM／OpenSkiMap）。上線滑雪場範圍、滑雪道、纜車（JP 504／4,737／2,445、KR 18／204／149）與 OSM 森林全國版（DISPLAY_ONLY）；只來自 Skimap.org 的雪場（JP 248、KR 5）依站主要求做成站主限定（私有 S3 owner-data）。analytics #520、mini #1347、pulse-data #183、gis-platform #283（mig 583），隨 v2.53.0 發布；平台文件補 analytics docs/api-platforms/openskimap、geofabrik。
+
+### Lessons
+
+- 整合型開放資料（OpenSkiMap）要逐筆看 sources 欄：OSM 部分是 ODbL，Skimap.org 部分條款寫未經許可不得散布，混在同一個檔裡；授權依來源拆層，不依下載站判斷。
+- worker 交的純圖磚預覽（手寫配色、無底圖）不算驗收：在網站裡把新層和同主題常一起開的層同時打開才看出森林 natural=wood 青色與雪場撞色。
+- 交給站主 ! 執行的 psql 腳本，連線變數名要照該 repo 設定檔（gis-platform 用 DATABASE_POOL_URL），空值就停；這次第一次執行連到本機 socket 失敗（未寫入）。
+- 長任務中途撞到每週額度，先 commit wip 再 SendMessage 原 worker 接續，沒有重做。
+
+### Memory output
+
+- `STATUS.md` v2.53.0 發版後一行改為 583 已套、coral-private 已重建（原寫未套，與 BACKLOG 第 8 批矛盾）。
+
+## 2026-12-02～03 全球滑雪三層（OpenSkiMap）
+
+### What happened
+
+- 站主同意把滑雪擴成全球（森林不做）。worldSkiAreas／Runs／Lifts 放「全球環境›雪地休閒」、DISPLAY_ONLY：公開雪場 4,794＋推估點 5,189（sources 空、由 OSM 雪道推得，逐筆查無名稱／Skimap 內容）、雪道 217,862、纜車 33,414；Skimap-only 2,478 剔除。analytics #527、pulse-data #192、mini #1365 合併，R2 三檔 207 MB 讀回一致；未發版。日韓三層依站主「甲」先並存（BACKLOG WORLD-SKI-1）。
+
+### Lessons
+
+- 從單國擴到全球前，先算授權可用比例再回答「適不適合」：日本 Skimap-only 33%，全球 61%（多為營運中），公開層只剩約四成雪場，這要在動工前講，不是做完才發現。
+- 依 OSM id 取原始 tag，國家級用 Geofabrik PBF，全球改 Overpass 批次查（公開端點常 502，約 1.5 小時）；不要為了名稱下載 planet。
+- 派需要開地圖截圖的 mini worker 前，先請站主建好 worktree 的金鑰設定檔 symlink；這次 worker 自己建被 secret-guard 擋，截圖延後一輪。
+
+### Memory output
+
+- `STATUS.md` 加 develop 待發版段（#1365）；BACKLOG WORLD-SKI-1／2 已隨 #1365 寫入。
