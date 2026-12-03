@@ -86,6 +86,10 @@ export const FILL_TIERS: Partial<Record<keyof LayerVisibility, FillTier | "keep"
   ooklaMobileTaiwan: "keep", // Ookla 台灣行動細格 Taiwan Mobile Fine Grid
   osmBridgeFootprints: "background", // OSM 橋梁輪廓
   parkingOnstreet: "graded", // 路邊停車 On-street
+  siteStudyM: "keep", // 設施研究 M（面填色用固定比例的透明度，隨滑桿縮放）
+  siteStudyMRanges: "keep", // 設施研究 M・範圍
+  siteStudyMParcels: "keep", // 設施研究 M・地塊
+  siteStudyMPast: "keep", // 設施研究 M・歷史
   policeIsoCityDept: "keep", // 縣市警局 30/60 min
   policeIsoPrecinct: "keep", // 分局 15/30 min
   policeIsoSubstation: "keep", // 派出所 5/10 min
@@ -154,6 +158,8 @@ export const LINE_TIERS: Readonly<Record<string, LineTierSpec>> = {
   "villageBoundary": { width: "thin", opacity: "standard" }, // 村里界 Village
   "waterBasins/line": { width: "thin", opacity: "reference" }, // 流域 Basin
   "waterCanals/core": { width: "thin", opacity: "reference" }, // 灌排渠道 Canal
+  "stormDrainage/core": { width: "keep", opacity: "keep" }, // 雨水下水道：線寬＝真實管徑（1:1），透明度由圖層滑桿
+  "stormDrainage/unknown": { width: "keep", opacity: "keep" }, // 雨水下水道 管徑未提供（虛線，固定細線）
   "waterLevees/core": { width: "thin", opacity: "keep" }, // 堤防 Levee
   "waterRivers/core": { width: "thin", opacity: "standard" }, // 河川 River
 };

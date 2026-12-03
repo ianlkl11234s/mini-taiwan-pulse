@@ -12,5 +12,7 @@
   "popup.air.meters": "{value} 公尺",
   "popup.air.canopyNote": "Meta / WRI 全球樹冠高度切片（R 通道即公尺高度）",
   "popup.air.jpCanopyHeight": "日本樹冠高度",
-  "popup.air.jpCanopyNote": "{source} 估計值；{coverage}；解析度 {resolution}；影像日期依地點而異"
+  "popup.air.jpCanopyNote": "{source} 估計值；{coverage}；解析度 {resolution}；影像日期依地點而異",
+  "popup.air.sourceLass": "LASS AirBox",
+  "popup.air.sourceTaichung": "臺中市環保局"
 }

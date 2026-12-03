@@ -67,7 +67,7 @@
   "popup.politics.council.source": "CEC {basis} council district notice (OGDL-1.0); boundary built from MOI village boundaries",
   "popup.politics.group.upcomingSuffix": " (upcoming)",
   "popup.politics.group.venueNote": "All events below are at this exact location in {place}",
-  "popup.politics.layerSource": "Compiled from campaigns' public schedules, candidates' public posts, CNA, National Police Agency assembly permits, etc. (research prototype, owner only)",
+  "popup.politics.layerSource": "Compiled from campaigns' public schedules, candidates' public posts, CNA, National Police Agency assembly permits, etc. (research prototype)",
   "popup.politics.sourceName.cna": "Central News Agency",
   "popup.politics.sourceName.observe": "Mayor Observatory",
   "popup.politics.sourceName.permits": "NPA assembly permits",

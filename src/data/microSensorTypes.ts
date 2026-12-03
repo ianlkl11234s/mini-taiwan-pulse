@@ -1,5 +1,5 @@
 /**
- * microSensorTypes.ts — LASS 微型感測（aqiMicroSensors）三模式上色的色階 SSOT
+ * microSensorTypes.ts — 微型感測器（aqiMicroSensors）三模式上色的色階 SSOT
  *
  * 三邊共用（開發規則 §4a 規則 2）：
  *   1. `src/data/microSensorsLoader.ts` — build GeoJSON 時把三種顏色都烤進 properties

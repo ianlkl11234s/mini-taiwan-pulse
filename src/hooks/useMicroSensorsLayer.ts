@@ -1,5 +1,5 @@
 /**
- * useMicroSensorsLayer — LASS 微型感測器
+ * useMicroSensorsLayer — 微型感測器（LASS AirBox＋臺中市）
  *
  * 不聚合：~456 點全部直出，樣式照 R2 點樣式（pointRadius M × sizeScale + pointStrokePaint）。
  *
@@ -106,7 +106,7 @@ export function useMicroSensorsLayer(
           const src = map.getSource(SOURCE_ID) as GeoJSONSource | undefined;
           if (src) {
             src.setData(buildMicroSensorsGeoJSON(list));
-            keepLoadingUntilMapIdle(map, "aqi-micro-render", "LASS 渲染中", SOURCE_ID);
+            keepLoadingUntilMapIdle(map, "aqi-micro-render", "微型感測渲染中", SOURCE_ID);
           }
         }
       } catch (err) {
@@ -142,7 +142,7 @@ export function useMicroSensorsLayer(
         const src = m.getSource(SOURCE_ID) as GeoJSONSource | undefined;
         if (src) {
           src.setData(buildMicroSensorsGeoJSON(dataRef.current));
-          keepLoadingUntilMapIdle(m, "aqi-micro-render", "LASS 渲染中", SOURCE_ID);
+          keepLoadingUntilMapIdle(m, "aqi-micro-render", "微型感測渲染中", SOURCE_ID);
         }
       }
     };

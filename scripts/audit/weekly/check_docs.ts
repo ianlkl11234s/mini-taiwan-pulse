@@ -41,7 +41,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { LAYER_MANIFEST } from "../../../src/data/layerManifest";
+import { loadFullManifest } from "./fullManifest";
 import { MIGRATED_PARAMS_KEYS } from "../../../src/data/layerParamsSpec";
 import { GATED_LAYERS, LAYER_MACRO_GROUPS, THEMES, themeMacroGroup } from "../../../src/components/sidebar/layerCatalog";
 
@@ -163,11 +163,12 @@ function listFeatureFolders(): string[] {
 
 // ── main ──────────────────────────────────────────────────────────
 async function main() {
+  const { manifest: LAYER_MANIFEST, packCount } = await loadFullManifest(); // 含國家包（W49：靜態只有 1,599，完整 2,219）
   const startedAt = Date.now();
   const now = new Date();
   const findings: Finding[] = [];
   const errors: ErrorEntry[] = [];
-  const metrics: Record<string, unknown> = {};
+  const metrics: Record<string, unknown> = { country_packs_loaded: packCount, layer_count: Object.keys(LAYER_MANIFEST).length };
 
   // ══════════════════════════════════════════════════════════════
   // D1 — README 數字對帳（對齊 2026-10 表格版 README）

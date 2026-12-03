@@ -69,3 +69,23 @@ describe("countTools", () => {
     expect(() => countTools('export const CORE_TOOLS = ["pulse_a", "pulse_a"] as const;', 'const expectedToolNames = ["pulse_a"];\n')).toThrow();
   });
 });
+
+describe("README 手寫數字", () => {
+  const csv = "k\na\nb\nc\n";
+  const summary = "- 圖層總數：**3**；L1 可操作：**3/3**\n- L2 倉庫可分析（spatial）：**2/3**（66.7%）\n";
+  const readme = (total: number, l2: string, tools: number) =>
+    `| manifest 登記的 layer key | ${total}（路徑 A） | x |\n| Agent 倉庫可分析（L2） | ${l2}（倉庫） | y |\n預設 \`PULSE_TOOLSET=core\` 共 ${tools} 個，分五類\n`;
+  const run = (r: string) => checkDocNumbers({ layerStatusSummary: summary, layerStatusCsv: csv, toolCount, docs: {}, readme: r });
+  it("passes when README matches generated files", () => {
+    expect(run(readme(3, "2／3", 24))).toEqual([]);
+  });
+  it("reports file, line and both numbers for each drifted value", () => {
+    const problems = run(readme(4, "1／3", 22));
+    expect(problems.map((p) => [p.line, p.rule])).toEqual([[1, "readme-number"], [2, "readme-number"], [3, "readme-number"]]);
+    expect(problems[2]?.message).toContain("文件寫 22");
+    expect(problems[2]?.message).toContain("24");
+  });
+  it("errors when the README row disappears instead of silently passing", () => {
+    expect(run("沒有數字\n")).toHaveLength(3);
+  });
+});

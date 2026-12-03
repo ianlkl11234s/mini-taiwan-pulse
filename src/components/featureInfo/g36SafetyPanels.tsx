@@ -6,7 +6,7 @@ import { enumLabel } from "../../i18n/dataText";
 import { placeName, placeTown } from "../../i18n/placeText";
 import {
   DISASTER_RESOURCE_HOLDER_OPTIONS, FIRING_AGENCY_OPTIONS, NUCLEAR_EPZ_KIND_OPTIONS, TRAFFIC_ACCIDENT_CAUSE_OPTIONS,
-  TRAFFIC_ACCIDENT_CLASS_OPTIONS, TRAFFIC_ACCIDENT_PERIOD, TRAFFIC_ACCIDENT_SOURCE, TSUNAMI_SIREN_COLOR,
+  TAICHUNG_A3_PERIOD, TAICHUNG_A3_SOURCE, TAICHUNG_A3_VEHICLE_OPTIONS, TRAFFIC_ACCIDENT_2026_PERIOD, TRAFFIC_ACCIDENT_2026_SOURCE, TRAFFIC_ACCIDENT_CLASS_OPTIONS, TRAFFIC_ACCIDENT_PERIOD, TRAFFIC_ACCIDENT_SOURCE, TSUNAMI_SIREN_COLOR,
   g36ColorOf, g36LabelOf,
 } from "../../data/safetyG36Types";
 
@@ -20,7 +20,7 @@ type Props = { props: Record<string, unknown> };
 const str = (v: unknown): string => (v == null || v === "" ? "" : String(v));
 const num = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
 
-export function TrafficAccidents2025Panel({ props }: Props) {
+function TrafficAccidentsPanel({ props, period, source }: Props & { period: string; source: typeof TRAFFIC_ACCIDENT_SOURCE | typeof TRAFFIC_ACCIDENT_2026_SOURCE }) {
   const i18n = useLocale();
   const { t: tr } = i18n;
   const t = useFeatureTheme();
@@ -38,9 +38,48 @@ export function TrafficAccidents2025Panel({ props }: Props) {
     <Row label={tr("popup.policeJustice.vehicles")} value={str(props.veh)} />
     <Row label={tr("popup.policeJustice.handlingUnit")} value={str(props.unit)} />
     <div style={{ fontSize: FONT_SIZE.xs, color: t.textDim, marginTop: 6, lineHeight: 1.4 }}>
-      {tr("popup.policeJustice.accidentNote", { period: TRAFFIC_ACCIDENT_PERIOD })}
+      {tr("popup.policeJustice.accidentNote", { period })}
     </div>
-    <SourceFooter props={TRAFFIC_ACCIDENT_SOURCE} />
+    <SourceFooter props={source} />
+  </>;
+}
+
+export const TrafficAccidents2025Panel = ({ props }: Props) =>
+  <TrafficAccidentsPanel props={props} period={TRAFFIC_ACCIDENT_PERIOD} source={TRAFFIC_ACCIDENT_SOURCE} />;
+
+export const TrafficAccidents2026Panel = ({ props }: Props) =>
+  <TrafficAccidentsPanel props={props} period={TRAFFIC_ACCIDENT_2026_PERIOD} source={TRAFFIC_ACCIDENT_2026_SOURCE} />;
+
+/** 臺中 A3 財損事故：代碼已依臺中市警察局官方代碼表轉寫；對不到的代碼顯示原碼並標「未解碼」，空白就不顯示該列。 */
+export function TaichungA3Panel({ props }: Props) {
+  const i18n = useLocale();
+  const { t: tr } = i18n;
+  const t = useFeatureTheme();
+  const veh = str(props.veh_g);
+  const color = g36ColorOf(TAICHUNG_A3_VEHICLE_OPTIONS, veh);
+  const decoded = (label: unknown, code: unknown): string => {
+    const text = str(label);
+    if (text) return text;
+    const raw = str(code);
+    return raw ? tr("popup.policeJustice.taichungA3Undecoded", { code: raw }) : "";
+  };
+  const rows: [string, string][] = [
+    [tr("popup.policeJustice.taichungA3Weather"), decoded(props.wx, props.wx_c)],
+    [tr("popup.policeJustice.taichungA3RoadClass"), decoded(props.road, props.road_c)],
+    [tr("popup.policeJustice.taichungA3Type"), decoded(props.type, props.type_c)],
+    [tr("popup.policeJustice.mainCause"), decoded(props.cause, props.cause_c)],
+    [tr("popup.policeJustice.taichungA3Vehicle"), decoded(props.veh, props.veh_c)],
+    [tr("popup.policeJustice.taichungA3HitRun"), str(props.hit_run)],
+  ];
+  return <>
+    <Title color={color}>{tr("popup.policeJustice.taichungA3Title")}</Title>
+    <Row label={tr("popup.policeJustice.taichungA3District")} value={str(props.dist)} />
+    <Row field="occurredAt" value={`${str(props.date)} ${str(props.time)}`.trim()} mono />
+    {rows.map(([label, value]) => value ? <Row key={label} label={label} value={value} /> : null)}
+    <div style={{ fontSize: FONT_SIZE.xs, color: t.textDim, marginTop: 6, lineHeight: 1.4 }}>
+      {tr("popup.policeJustice.taichungA3Note", { period: TAICHUNG_A3_PERIOD })}
+    </div>
+    <SourceFooter props={TAICHUNG_A3_SOURCE} />
   </>;
 }
 

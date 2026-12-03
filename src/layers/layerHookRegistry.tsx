@@ -1,4 +1,5 @@
 import { countrySlot, slottedList } from "../countries/slots";
+import { WORLD_SKI_HOSTS } from "./hosts/worldSkiHosts";
 import { CoralReefDistributionHost } from "./hosts/coralReefHost";
 import { HistoricalFlightTrailsHost } from "./hosts/historicalFlightHosts";
 import { AllenCoralAtlasHost } from "./hosts/allenCoralHost";
@@ -43,6 +44,7 @@ import {
 } from "./hosts/waterHosts";
 import { NewsEventsHost, NewsTimelineHost } from "./hosts/newsHosts";
 import { CouncilDistrictsHost, ElectionEventsHost, PollingStationsHost } from "./hosts/politicsHosts";
+import { SiteStudyMHost, SiteStudyMParcelsHost, SiteStudyMPastHost, SiteStudyMRangesHost } from "./hosts/siteStudyHosts";
 import { Fire119LiveHost, PbsRoadEventsLiveHost } from "./hosts/liveIncidentsHosts";
 import { DengueClustersHost, NavNoticesHost, TideSwellAlertsHost } from "./hosts/twLiveHosts";
 import {
@@ -58,11 +60,15 @@ import {
 } from "./hosts/hazardHosts";
 import { BridgeResilienceHost, BssBridgeHost } from "./hosts/bridgeHosts";
 import { BusCrowdingSimHost } from "./hosts/busCrowdingSimHost";
+import { GuAdminHost, GuPopulationHost, PrAdminHost, PrPopulationHost, UST_DATA_HOSTS } from "./hosts/ustHosts";
+import { UsAdminHost, UsPopulationHost, UsStationsHost, UsRailLinesHost, UsHighwaysHost, UsTransportHubsHost, UsPowerPlantsHost, UsPowerGridHost, UsRenewablesHost, UsOilGasHost, UsStateWellsHost, UsFuelStationsHost } from "./hosts/unitedStatesHosts";
 import { TransitReachGridHost, TransitReachPlaybackHost } from "./hosts/transitReachHosts";
 import { HistoricalMapSinicaHost } from "./hosts/historicalMapHosts";
 import { CountyMigrationFlowsHost } from "./hosts/countyMigrationHosts";
 import { MapchallengeDay08PlanHost, MapchallengeDay17DarkSkyHost, MapchallengeDay17NightFallHost, MapchallengeDay19PotentialHost } from "./hosts/mapchallengeHosts";
 import { FreewayTdcsSimHost } from "./hosts/freewayTdcsSimHost";
+import { FreewayGantryReplayHost } from "./hosts/freewayGantryReplayHost";
+import { FreewayCmsReplayHost } from "./hosts/freewayCmsReplayHost";
 import { TransitAccessGridHost, TransitAccessPlaybackHost } from "./hosts/transitAccessHosts";
 import {
   NuscGammaRadiationHost, WaterEffluentLiveHost, CemsStackLiveHost, CwaUvDailyHost,
@@ -259,6 +265,30 @@ export const LAYER_HOOK_REGISTRY: readonly LayerHookEntry[] = slottedList<LayerH
   countrySlot("IE", 1), // 愛爾蘭國家包（src/countries/ie/）
   countrySlot("PH", 1), // 菲律賓國家包（src/countries/ph/）
   countrySlot("ID", 1), // 印尼國家包（src/countries/id/）
+  // 美國（2026-11-25 第 0–1 波：行政邊界、人口、交通 4 層、能源 5 層）
+  { id: "useUsAdminLayers", keys: ["usAdminBoundaries"], Host: UsAdminHost },
+  { id: "useUsPopulationLayers", keys: ["usPopulation"], Host: UsPopulationHost },
+  { id: "useUsStationsLayer", keys: ["usStations"], Host: UsStationsHost },
+  { id: "useUsRailLinesLayer", keys: ["usRailLines"], Host: UsRailLinesHost },
+  { id: "useUsHighwaysLayer", keys: ["usHighways"], Host: UsHighwaysHost },
+  { id: "useUsTransportHubsLayer", keys: ["usTransportHubs"], Host: UsTransportHubsHost },
+  { id: "useUsPowerPlantsLayer", keys: ["usPowerPlants"], Host: UsPowerPlantsHost },
+  { id: "useUsPowerGridLayer", keys: ["usPowerGrid"], Host: UsPowerGridHost },
+  { id: "useUsRenewablesLayer", keys: ["usRenewables"], Host: UsRenewablesHost },
+  { id: "useUsOilGasLayer", keys: ["usOilGas"], Host: UsOilGasHost },
+  { id: "useUsStateWellsLayer", keys: ["usStateWells"], Host: UsStateWellsHost },
+  { id: "useUsFuelStationsLayer", keys: ["usFuelStations"], Host: UsFuelStationsHost },
+  countrySlot("NO", 1), // 挪威國家包（src/countries/no/）
+  countrySlot("EE", 1), // 愛沙尼亞國家包（src/countries/ee/）
+  countrySlot("NL", 1), // 荷蘭國家包（src/countries/nl/）
+  countrySlot("CH", 1), // 瑞士國家包（src/countries/ch/）
+  countrySlot("LU", 1), // 盧森堡國家包（src/countries/lu/）
+  // 美國屬地（2026-11-25 波多黎各、關島第 0–1 波）：行政邊界、人口、規格驅動 8×2 層
+  { id: "usePrAdminLayers", keys: ["prAdminBoundaries"], Host: PrAdminHost },
+  { id: "usePrPopulationLayers", keys: ["prPopulation"], Host: PrPopulationHost },
+  { id: "useGuAdminLayers", keys: ["guAdminBoundaries"], Host: GuAdminHost },
+  { id: "useGuPopulationLayers", keys: ["guPopulation"], Host: GuPopulationHost },
+  ...Object.entries(UST_DATA_HOSTS).map(([key, Host]) => ({ id: `use${key[0]!.toUpperCase()}${key.slice(1)}Layer`, keys: [key as keyof typeof UST_DATA_HOSTS], Host })),
   countrySlot("TH", 1), // 泰國國家包（src/countries/th/）
   countrySlot("VN", 1), // 越南國家包（src/countries/vn/）
   countrySlot("PH", 2), // 菲律賓國家包（src/countries/ph/）
@@ -325,6 +355,8 @@ export const LAYER_HOOK_REGISTRY: readonly LayerHookEntry[] = slottedList<LayerH
   // ── 道路壅塞 / 殯葬密度 / 溫度網格（L1309-1337）──
   { id: "useFreewayLayer", keys: ["freewayCongestion"], Host: FreewayHost },
   { id: "useRoadCongestionLayer", keys: ["roadCongestion"], Host: RoadCongestionHost },
+  { id: "useFreewayGantryReplayLayer", keys: ["freewayGantryReplay"], Host: FreewayGantryReplayHost },
+  { id: "useFreewayCmsReplayLayer", keys: ["freewayCmsReplay"], Host: FreewayCmsReplayHost },
   { id: "useFuneralDensityLayer", keys: ["funeralOperatorDensity"], Host: FuneralDensityHost },
   // R6 段 1：溫度波「立體效果」關時的平面網格也由這支 host 畫（同一個 Mapbox 層 id）
   { id: "useTemperatureGridLayer", keys: ["temperatureGrid", "temperatureWave"], Host: TemperatureGridHost },
@@ -347,6 +379,11 @@ export const LAYER_HOOK_REGISTRY: readonly LayerHookEntry[] = slottedList<LayerH
   { id: "useAnimalWelfarePointsLayer", keys: ["animalWelfarePoints"], Host: AnimalWelfarePointsHost },
   // 政治：2026 選舉活動（owner-only RPC；時間軸只改資料的 _past，不改 paint）
   { id: "useElectionEventsLayer", keys: ["electionEvents2026"], Host: ElectionEventsHost },
+  // 設施研究 M 四層（站主限定，owner-data 私人檔；同一支 hook，各讀自己的檔）
+  { id: "useSiteStudyMLayer", keys: ["siteStudyM"], Host: SiteStudyMHost },
+  { id: "useSiteStudyMRangesLayer", keys: ["siteStudyMRanges"], Host: SiteStudyMRangesHost },
+  { id: "useSiteStudyMParcelsLayer", keys: ["siteStudyMParcels"], Host: SiteStudyMParcelsHost },
+  { id: "useSiteStudyMPastLayer", keys: ["siteStudyMPast"], Host: SiteStudyMPastHost },
   // 政治：2024 投開票所（公開 bbox RPC；moveend debounce、zoom ≥ 12 才查）
   { id: "usePollingStationsLayer", keys: ["pollingStations2024"], Host: PollingStationsHost },
   // 政治：2026 議員選區（公開 RPC，一次抓全臺）
@@ -366,4 +403,5 @@ export const LAYER_HOOK_REGISTRY: readonly LayerHookEntry[] = slottedList<LayerH
   { id: "useMapchallengeDay19PotentialLayer", keys: ["mapchallengeDay19Potential"], Host: MapchallengeDay19PotentialHost },
   // 台灣圖層延伸 B5：縣市間遷徙流向（geojson 弧線＋端點，年份與統計底色連動）
   { id: "useCountyMigrationFlowsLayer", keys: ["twCountyMigrationFlows"], Host: CountyMigrationFlowsHost },
+  ...WORLD_SKI_HOSTS,
 ]);

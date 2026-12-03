@@ -1,5 +1,5 @@
 {
-  "count": 24,
+  "count": 26,
   "gisLayers": {
     "antivenomHospitals": {
       "layers": [
@@ -14,6 +14,13 @@
         "tw-dengue-cluster-center"
       ],
       "type": "dengueCluster"
+    },
+    "designatedSmokingAreas": {
+      "layers": [
+        "designated-smoking-areas-circle",
+        "designated-smoking-areas-glow"
+      ],
+      "type": "designatedSmokingAreas"
     },
     "emergencyHospitalLevel": {
       "layers": [
@@ -153,6 +160,15 @@
         "medical-ltc-circle"
       ],
       "type": "medicalPOI"
+    },
+    "smokeFreePlaces": {
+      "layers": [
+        "smoke-free-places-fill",
+        "smoke-free-places-outline",
+        "smoke-free-places-points-circle-point",
+        "smoke-free-places-points-circle-polygon"
+      ],
+      "type": "smokeFreePlaces"
     }
   },
   "overlays": {
@@ -309,6 +325,210 @@
       ],
       "sourceId": "antivenom-hospitals",
       "sourceUrl": "./geo/antivenom_reserve_hospitals_20241230.pmtiles"
+    },
+    "designatedSmokingAreas": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "designatedSmokingAreas",
+      "layers": [
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-blur": 0.8,
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "kind"
+                ],
+                "outdoor_open",
+                "#ffa41b",
+                "outdoor_negative_pressure",
+                "#00b6a6",
+                "indoor_room",
+                "#978fff",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.75,
+                5,
+                6.3,
+                12,
+                12.6
+              ]
+            },
+            "light": {
+              "circle-blur": 0.8,
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "kind"
+                ],
+                "outdoor_open",
+                "#ffa41b",
+                "outdoor_negative_pressure",
+                "#00b6a6",
+                "indoor_room",
+                "#978fff",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.75,
+                5,
+                6.3,
+                12,
+                12.6
+              ]
+            }
+          },
+          "suffix": "glow",
+          "type": "circle"
+        },
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "kind"
+                ],
+                "outdoor_open",
+                "#ffa41b",
+                "outdoor_negative_pressure",
+                "#00b6a6",
+                "indoor_room",
+                "#978fff",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.85,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.2249999999999999,
+                5,
+                3.5,
+                12,
+                7
+              ],
+              "circle-stroke-color": "#0f172a",
+              "circle-stroke-opacity": 0.85,
+              "circle-stroke-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.25,
+                5,
+                0.6,
+                12,
+                1.2
+              ]
+            },
+            "light": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "kind"
+                ],
+                "outdoor_open",
+                "#ffa41b",
+                "outdoor_negative_pressure",
+                "#00b6a6",
+                "indoor_room",
+                "#978fff",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.85,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.2249999999999999,
+                5,
+                3.5,
+                12,
+                7
+              ],
+              "circle-stroke-color": "#fff",
+              "circle-stroke-opacity": 0.85,
+              "circle-stroke-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.25,
+                5,
+                0.6,
+                12,
+                1.2
+              ]
+            }
+          },
+          "suffix": "circle",
+          "type": "circle"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 14,
+        "minzoom": 4,
+        "sourceLayer": "designated_smoking_areas"
+      },
+      "rebuildOnParamChange": [
+        "glow",
+        "circle"
+      ],
+      "sourceId": "designated-smoking-areas",
+      "sourceUrl": "./harm_reduction/designated_smoking_areas_20261124.pmtiles"
     },
     "emergencyHospitals": {
       "dynamicData": null,
@@ -4683,6 +4903,350 @@
       ],
       "sourceId": "medical-pharmacies",
       "sourceUrl": "./geo/medical_pharmacies.pmtiles"
+    },
+    "smokeFreePlaces": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "smokeFreePlaces",
+      "layers": [
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": {
+            "dark": {
+              "visibility": "none"
+            },
+            "light": {
+              "visibility": "none"
+            }
+          },
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "fill-color": [
+                "match",
+                [
+                  "get",
+                  "venue_category"
+                ],
+                "park",
+                "#0c9743",
+                "retail",
+                "#ffa41b",
+                "transit",
+                "#2d82ff",
+                "school",
+                "#d749c7",
+                "venue",
+                "#00daff",
+                "religious",
+                "#978fff",
+                "medical_social",
+                "#ef4614",
+                "other",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "fill-opacity": 0.5
+            },
+            "light": {
+              "fill-color": [
+                "match",
+                [
+                  "get",
+                  "venue_category"
+                ],
+                "park",
+                "#0c9743",
+                "retail",
+                "#ffa41b",
+                "transit",
+                "#2d82ff",
+                "school",
+                "#d749c7",
+                "venue",
+                "#00daff",
+                "religious",
+                "#978fff",
+                "medical_social",
+                "#ef4614",
+                "other",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "fill-opacity": 0.5
+            }
+          },
+          "suffix": "fill",
+          "type": "fill"
+        },
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": {
+            "dark": {
+              "visibility": "none"
+            },
+            "light": {
+              "visibility": "none"
+            }
+          },
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "line-color": "#e2e8f0",
+              "line-opacity": 0.8,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                8,
+                0.4,
+                14,
+                1.4
+              ]
+            },
+            "light": {
+              "line-color": [
+                "match",
+                [
+                  "get",
+                  "venue_category"
+                ],
+                "park",
+                "#0c9743",
+                "retail",
+                "#ffa41b",
+                "transit",
+                "#2d82ff",
+                "school",
+                "#d749c7",
+                "venue",
+                "#00daff",
+                "religious",
+                "#978fff",
+                "medical_social",
+                "#ef4614",
+                "other",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "line-opacity": 0.8,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                8,
+                0.4,
+                14,
+                1.4
+              ]
+            }
+          },
+          "suffix": "outline",
+          "type": "line"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 15,
+        "minzoom": 8,
+        "sourceLayer": "smoke_free_places_areas"
+      },
+      "rebuildOnParamChange": [
+        "fill",
+        "outline"
+      ],
+      "sourceId": "smoke-free-places",
+      "sourceUrl": "./harm_reduction/smoke_free_places_areas_20261201.pmtiles"
+    },
+    "smokeFreePlaces#2": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "smokeFreePlaces",
+      "layers": [
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": {
+            "dark": {
+              "visibility": "visible"
+            },
+            "light": {
+              "visibility": "visible"
+            }
+          },
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "venue_category"
+                ],
+                "park",
+                "#1a9d48",
+                "retail",
+                "#ffa41b",
+                "transit",
+                "#2d82ff",
+                "school",
+                "#d749c7",
+                "venue",
+                "#00daff",
+                "religious",
+                "#978fff",
+                "medical_social",
+                "#f64d1f",
+                "other",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.8,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#e5e7eb",
+              "circle-stroke-opacity": 0.45,
+              "circle-stroke-width": 1
+            },
+            "light": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "venue_category"
+                ],
+                "park",
+                "#0c9743",
+                "retail",
+                "#ffa41b",
+                "transit",
+                "#2d82ff",
+                "school",
+                "#d749c7",
+                "venue",
+                "#00daff",
+                "religious",
+                "#978fff",
+                "medical_social",
+                "#ef4614",
+                "other",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.8,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#ffffff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": 1
+            }
+          },
+          "suffix": "circle-point",
+          "type": "circle"
+        },
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": {
+            "dark": {
+              "visibility": "none"
+            },
+            "light": {
+              "visibility": "none"
+            }
+          },
+          "maxzoom": 8,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "venue_category"
+                ],
+                "park",
+                "#1a9d48",
+                "retail",
+                "#ffa41b",
+                "transit",
+                "#2d82ff",
+                "school",
+                "#d749c7",
+                "venue",
+                "#00daff",
+                "religious",
+                "#978fff",
+                "medical_social",
+                "#f64d1f",
+                "other",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.8,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#e5e7eb",
+              "circle-stroke-opacity": 0.45,
+              "circle-stroke-width": 1
+            },
+            "light": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "venue_category"
+                ],
+                "park",
+                "#0c9743",
+                "retail",
+                "#ffa41b",
+                "transit",
+                "#2d82ff",
+                "school",
+                "#d749c7",
+                "venue",
+                "#00daff",
+                "religious",
+                "#978fff",
+                "medical_social",
+                "#ef4614",
+                "other",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.8,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#ffffff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": 1
+            }
+          },
+          "suffix": "circle-polygon",
+          "type": "circle"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 14,
+        "minzoom": 4,
+        "sourceLayer": "smoke_free_places"
+      },
+      "rebuildOnParamChange": [
+        "circle-point",
+        "circle-polygon"
+      ],
+      "sourceId": "smoke-free-places-points",
+      "sourceUrl": "./harm_reduction/smoke_free_places_points_20261204.pmtiles"
     }
   },
   "params": {
@@ -4743,6 +5307,49 @@
         "step": 0.05,
         "value": 0.9,
         "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "designatedSmokingAreas": [
+      {
+        "label": "型式",
+        "options": [
+          {
+            "label": "戶外開放式",
+            "value": "outdoor_open"
+          },
+          {
+            "label": "戶外負壓式",
+            "value": "outdoor_negative_pressure"
+          },
+          {
+            "label": "室內吸菸室",
+            "value": "indoor_room"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "outdoor_open",
+          "outdoor_negative_pressure",
+          "indoor_room"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
       },
       {
         "label": "大小 1.0",
@@ -5627,6 +6234,207 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "smokeFreePlaces": [
+      {
+        "label": "場所類別",
+        "options": [
+          {
+            "label": "公園綠地與步道",
+            "value": "park"
+          },
+          {
+            "label": "超商與咖啡廳",
+            "value": "retail"
+          },
+          {
+            "label": "交通場站",
+            "value": "transit"
+          },
+          {
+            "label": "學校周邊",
+            "value": "school"
+          },
+          {
+            "label": "文化運動場館",
+            "value": "venue"
+          },
+          {
+            "label": "宗教場所",
+            "value": "religious"
+          },
+          {
+            "label": "醫療與社福",
+            "value": "medical_social"
+          },
+          {
+            "label": "其他",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "park",
+          "retail",
+          "transit",
+          "school",
+          "venue",
+          "religious",
+          "medical_social",
+          "other"
+        ]
+      },
+      {
+        "label": "來源縣市",
+        "options": [
+          {
+            "label": "臺北市",
+            "value": "臺北市"
+          },
+          {
+            "label": "新北市",
+            "value": "新北市"
+          },
+          {
+            "label": "基隆市",
+            "value": "基隆市"
+          },
+          {
+            "label": "桃園市",
+            "value": "桃園市"
+          },
+          {
+            "label": "新竹市",
+            "value": "新竹市"
+          },
+          {
+            "label": "新竹縣",
+            "value": "新竹縣"
+          },
+          {
+            "label": "苗栗縣",
+            "value": "苗栗縣"
+          },
+          {
+            "label": "臺中市",
+            "value": "臺中市"
+          },
+          {
+            "label": "彰化縣",
+            "value": "彰化縣"
+          },
+          {
+            "label": "南投縣",
+            "value": "南投縣"
+          },
+          {
+            "label": "雲林縣",
+            "value": "雲林縣"
+          },
+          {
+            "label": "嘉義市",
+            "value": "嘉義市"
+          },
+          {
+            "label": "嘉義縣",
+            "value": "嘉義縣"
+          },
+          {
+            "label": "臺南市",
+            "value": "臺南市"
+          },
+          {
+            "label": "高雄市",
+            "value": "高雄市"
+          },
+          {
+            "label": "屏東縣",
+            "value": "屏東縣"
+          },
+          {
+            "label": "宜蘭縣",
+            "value": "宜蘭縣"
+          },
+          {
+            "label": "花蓮縣",
+            "value": "花蓮縣"
+          },
+          {
+            "label": "臺東縣",
+            "value": "臺東縣"
+          },
+          {
+            "label": "澎湖縣",
+            "value": "澎湖縣"
+          },
+          {
+            "label": "金門縣",
+            "value": "金門縣"
+          },
+          {
+            "label": "連江縣",
+            "value": "連江縣"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "臺北市",
+          "新北市",
+          "基隆市",
+          "桃園市",
+          "新竹市",
+          "新竹縣",
+          "苗栗縣",
+          "臺中市",
+          "彰化縣",
+          "南投縣",
+          "雲林縣",
+          "嘉義市",
+          "嘉義縣",
+          "臺南市",
+          "高雄市",
+          "屏東縣",
+          "宜蘭縣",
+          "花蓮縣",
+          "臺東縣",
+          "澎湖縣",
+          "金門縣",
+          "連江縣"
+        ]
+      },
+      {
+        "label": "透明度 0.50",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.5,
+        "valueText": "0.50"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      },
+      {
+        "label": "樣式",
+        "options": [
+          {
+            "label": "點位",
+            "value": "point"
+          },
+          {
+            "label": "面",
+            "value": "polygon"
+          }
+        ],
+        "type": "select",
+        "value": "point"
       }
     ]
   }

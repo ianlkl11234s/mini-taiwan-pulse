@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from "react";
 import { Row } from "./shared";
 import { displayCountryCode } from "../../data/countryCodeFips";
 import { localeStore, useLocale } from "../../state/localeStore";
@@ -7,6 +8,7 @@ import { parseGfwHourlyGridVessels, type GfwHourlyGridVessel } from "../../data/
 import { GLOBAL_EVENT_CATEGORIES, GLOBAL_EVENT_SEVERITIES, globalEventCategoryLabel, globalEventSeverityLabel } from "../../data/globalEventsTypes";
 import { FONT_SIZE } from "../../styles/designTokens";
 import { globalEventsViewStore } from "../../state/globalEventsViewStore";
+import { globalEventStoriesStore } from "../../state/globalEventStoriesStore";
 import {
   TYPHOON_AGENCY_COLORS, TYPHOON_AGENCY_LABELS, TYPHOON_GALE_COLOR, TYPHOON_STORM_COLOR, TYPHOON_AGENCY_ORG, TYPHOON_SOURCE_ORG, TYPHOON_WIND_AVERAGING,
   isTyphoonAgency, type TyphoonTrackSource,
@@ -248,46 +250,73 @@ export function globalEventReportSources(props: Record<string, unknown>, maxHost
   return out;
 }
 
-function parseStoryLinks(value: unknown): { id: string; title: string }[] {
-  try {
-    const parsed: unknown = typeof value === "string" ? JSON.parse(value) : [];
-    if (!Array.isArray(parsed)) return [];
-    return parsed.flatMap((item) => item && typeof item === "object" && typeof (item as { id?: unknown }).id === "string"
-      ? [{ id: String((item as { id: string }).id), title: String((item as { title?: unknown }).title ?? "—") }] : []);
-  } catch { return []; }
-}
+const STORY_LIST_MAX = 40;
 
 /**
- * 「可能相關報導」清單：列出可能是同一件事的其他報導標題（依相似度），點一則把地圖移過去並展開。
- * 站主 11-23 的 popup 精簡原則是不在 popup 放別筆內容；此清單是 11-23 第二段指示（看得出「這裡有 N 則在講同一件事」）的例外。
+ * 「同一故事」圈的 popup：則數、來源網站、提及國家、圈的位置與故事內報導清單（新到舊）。
+ * 點一則：移過去並展開該故事的成員點，popup 換成那一則；「收回圈裡」把成員點收回。
  */
-function GlobalEventStoryList({ props }: { props: Record<string, unknown> }) {
+function GlobalEventStoryPanel({ storyId }: { storyId: string }) {
   const t = useFeatureTheme();
   const i18n = useLocale();
-  const total = Number(props.story_link_count);
-  const links = parseStoryLinks(props.story_links);
+  const snapshot = useSyncExternalStore(globalEventStoriesStore.subscribe, globalEventStoriesStore.getSnapshot, globalEventStoriesStore.getSnapshot);
+  const story = snapshot.stories.get(storyId);
+  if (!story) return <div style={{ color: t.textMuted, fontSize: FONT_SIZE.base }}>{i18n.t("popup.globalClimate.storyGone")}</div>;
+  const expanded = snapshot.expanded.has(storyId);
+  const entries = new Map(globalEventsViewStore.getSnapshot().entries.map((entry) => [entry.eventId, entry]));
+  const members = [...story.memberIds].reverse();
   const select = (id: string) => {
-    const entry = globalEventsViewStore.getSnapshot().entries.find((item) => item.eventId === id);
+    const entry = entries.get(id);
     if (entry) globalEventsViewStore.focusFromPopup(entry);
   };
+  const buttonStyle = { all: "unset", cursor: "pointer", color: t.link, fontSize: FONT_SIZE.base } as const;
   return (
-    <div style={{ marginTop: 8, fontSize: FONT_SIZE.base, lineHeight: 1.5 }}>
-      <div style={{ color: t.textMuted }}>{i18n.t("popup.globalClimate.storyLinks")}</div>
-      <div style={{ color: t.textStrong }}>{i18n.t("popup.globalClimate.storyLinksValue", { n: total })}</div>
-      <ul data-testid="global-event-story-list" style={{ margin: "4px 0 0", paddingLeft: 16 }}>
-        {links.map((link) => (
-          <li key={link.id} style={{ overflowWrap: "anywhere" }}>
-            <button type="button" onClick={() => select(link.id)}
-              style={{ all: "unset", cursor: "pointer", color: t.link }}>{link.title}</button>
-          </li>
-        ))}
-      </ul>
-      {total > links.length ? <div style={{ color: t.textMuted }}>{i18n.t("popup.globalClimate.storyLinksMore", { n: total - links.length })}</div> : null}
+    <div data-testid="global-event-story-popup" style={{ color: t.textDefault }}>
+      <div style={{ color: t.textMuted, fontSize: FONT_SIZE.base, marginBottom: 3 }}>{i18n.t("popup.globalClimate.storyKicker")}</div>
+      <h3 style={{ color: t.textStrong, fontSize: FONT_SIZE.xl, fontWeight: 600, lineHeight: 1.45, margin: "0 0 10px", overflowWrap: "anywhere" }}>
+        {story.title}
+      </h3>
+      <Row label={i18n.t("popup.globalClimate.storyEvents")} value={i18n.t("popup.globalClimate.storyEventsValue", { n: story.size, reports: story.reports })} />
+      <Row label={i18n.t("popup.globalClimate.storyDomains")} value={i18n.t("popup.globalClimate.storyDomainsValue", { n: story.domains })} />
+      <Row label={i18n.t("popup.globalClimate.storyCountries")} value={i18n.t("popup.globalClimate.storyCountriesValue", { n: story.countries })} />
+      <Row label={i18n.t("popup.globalClimate.storyAnchor")} value={i18n.t("popup.globalClimate.storyAnchorValue", { place: story.anchor.name ?? "—", n: story.anchor.votes })} />
+      <Row label={i18n.t("popup.globalClimate.locationSemantics")} value={globalEventLocationLabel({
+        location_kind: story.anchor.kind, source_kind: story.anchor.sourceKind, research_status: story.anchor.researchStatus,
+      }, i18n.t)} />
+      <Row label={i18n.t("popup.globalClimate.storyPeriod")} value={`${fmtGlobalEventTime(story.first, i18n)} – ${fmtGlobalEventTime(story.last, i18n)}`} />
+      <Row label={i18n.t("popup.globalClimate.storyCategory")} value={globalEventCategoryText(story.category, i18n)} />
+      <div style={{ marginTop: 8 }}>
+        <button type="button" data-testid="global-event-story-toggle" onClick={() => globalEventStoriesStore.toggle(storyId, !expanded)} style={buttonStyle}>
+          {i18n.t(expanded ? "popup.globalClimate.storyCollapse" : "popup.globalClimate.storyExpand")}
+        </button>
+      </div>
+      <div style={{ marginTop: 8, fontSize: FONT_SIZE.base, lineHeight: 1.5 }}>
+        <div style={{ color: t.textMuted }}>{i18n.t("popup.globalClimate.storyList")}</div>
+        <ul data-testid="global-event-story-list" style={{ margin: "4px 0 0", paddingLeft: 16, maxHeight: 240, overflowY: "auto" }}>
+          {members.slice(0, STORY_LIST_MAX).map((id) => {
+            const entry = entries.get(id);
+            return (
+              <li key={id} style={{ overflowWrap: "anywhere", marginBottom: 3 }}>
+                <button type="button" onClick={() => select(id)} style={buttonStyle}>{entry?.titleZhTw ?? "—"}</button>
+                <div style={{ color: t.textMuted, fontSize: FONT_SIZE.sm }}>{fmtGlobalEventTime(entry?.validFrom ?? null, i18n)} · {entry?.placeName ?? "—"}</div>
+              </li>
+            );
+          })}
+        </ul>
+        {members.length > STORY_LIST_MAX ? <div style={{ color: t.textMuted }}>{i18n.t("popup.globalClimate.storyMore", { n: members.length - STORY_LIST_MAX })}</div> : null}
+      </div>
     </div>
   );
 }
 
 export function GlobalEventPanel({ props }: { props: Record<string, unknown> }) {
+  if (typeof props.story_id === "string" && props.story_id.startsWith("story:") && props.event_id === props.story_id) {
+    return <GlobalEventStoryPanel storyId={props.story_id} />;
+  }
+  return <GlobalEventReportPanel props={props} />;
+}
+
+function GlobalEventReportPanel({ props }: { props: Record<string, unknown> }) {
   const t = useFeatureTheme();
   const i18n = useLocale();
   const isInitial = props.research_status === "ai_assessed";
@@ -323,9 +352,6 @@ export function GlobalEventPanel({ props }: { props: Record<string, unknown> }) 
       <Row label={i18n.t("popup.globalClimate.reason")} value={unassessed
         ? i18n.t(unassessed === "provider_rejected" ? "popup.globalClimate.unassessedProviderRejected" : "popup.globalClimate.unassessedModelFailed")
         : String(props.reason_zh_tw ?? "—")} />
-      {Number(props.story_link_count) > 0 ? <GlobalEventStoryList props={props} /> : null}
-      {Number(props.entity_link_count) > 0 ? <Row label={i18n.t("popup.globalClimate.entityLinks")}
-        value={i18n.t("popup.globalClimate.entityLinksValue", { n: Number(props.entity_link_count), names: parseStringList(props.entity_names).join("、") || "—" })} /> : null}
       <Row field="place" value={placeParts.length > 0 ? placeParts.join(" · ") : "—"} />
       <Row label={i18n.t("popup.globalClimate.locationSemantics")} value={globalEventLocationLabel(props, i18n.t)} />
       {/* Candidate valid_from carries observed_at; formal valid_from is not a collection time. */}

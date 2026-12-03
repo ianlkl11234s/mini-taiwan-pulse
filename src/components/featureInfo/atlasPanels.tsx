@@ -23,8 +23,10 @@ import {
   LAND_CHANGE_CLASS_OPTIONS, LAND_CHANGE_YEARS,
   SWC_ZONE_TYPE_OPTIONS,
   ALISHAN_RAIL_KIND_OPTIONS, ALISHAN_BRANCH_STATIONS, alishanRailKind, mountainMobileColor, mountainMobileGroupKey, ECO_HOTEL_LEVEL_OPTIONS,
-  NAMR_BUOY_KIND_OPTIONS, AIRPORT_SURFACE_OPTIONS, NP_PARK_OPTIONS,
+  NAMR_BUOY_KIND_OPTIONS, AIRPORT_SURFACE_OPTIONS, NP_PARK_OPTIONS, ITAIWAN_VENUE_OPTIONS,
+  SMOKE_FREE_VENUE_OPTIONS, SMOKING_AREA_KIND_OPTIONS, EMPLOYMENT_SITE_KIND_OPTIONS, TAX_GROUP_OPTIONS,
   HAKKA_SCHOOL_KIND_OPTIONS, SAND_GRAVEL_REG_OPTIONS, WELFARE_POINT_KIND_OPTIONS, EV_MOTO_KIND_OPTIONS, STREETLIGHT_LED_OPTIONS, STREETLIGHT_LED_UNKNOWN_COLOR,
+  FREEWAY_SPECIAL_KIND_OPTIONS, FREEWAY_ROADSIDE_KIND_OPTIONS, FREEWAY_ROADKILL_GROUP_OPTIONS, FREEWAY_ECO_FACILITY_OPTIONS, FREEWAY_FAUNA_GROUP_OPTIONS,
   optionColor, type AtlasLayerKey,
 } from "../../data/atlasLayerTypes";
 import { ToxicPermitsBlock } from "./pollutionPanels";
@@ -1545,6 +1547,144 @@ function NpSpeciesSitePanel({ props }: Props) {
   </>;
 }
 
+/** 通訊缺口補資料：iTaiwan 公共 Wi-Fi 熱點；一點是一筆登記，來源無開設／停用日期。 */
+function ItaiwanHotspotPanel({ props }: Props) {
+  const i18n = useLocale();
+  const { t } = i18n;
+  const color = optionColor(ITAIWAN_VENUE_OPTIONS, props.venue_type);
+  return <>
+    <Title color={color}>{str(props.name)}</Title>
+    <Row label={t("popup.atlas.itVenue")} value={enumOf("atlasItaiwanVenue", props.venue_type, str(props.venue_type), i18n)} color={color} />
+    <Row field="address" value={str(props.address)} />
+    <Row label={t("popup.atlas.itAgency")} value={str(props.agency)} />
+    <Row label={t("popup.atlas.itMinistry")} value={str(props.ministry)} />
+    <Row field="caution" value={t("popup.atlas.itCaution")} />
+  </>;
+}
+
+/** 菸害空間、空杯回收、便民據點：座標由地址推估者（非來源座標）一律標示。 */
+const estimatedPosition = (precision: unknown, t: LocaleSnapshot["t"]): string =>
+  precision === "geocoded_door" ? t("popup.atlas.tbEstDoor") : precision === "geocoded_road_interp" ? t("popup.atlas.tbEstRoad")
+    : precision === "geocoded_google_rooftop" ? t("popup.atlas.tbEstGoogleDoor") : precision === "geocoded_google_interpolated" ? t("popup.atlas.tbEstGoogleInterp")
+    : precision === "geocoded_google_intersection" ? t("popup.atlas.tbEstGoogleIntersection") : "";
+
+/** 同址多據點共用座標（不做 jitter）：gisHitProperties 併入 `_colocated`，這裡列出同址的其他據點。 */
+function ColocatedRows({ props, idKey, kindOf }: { props: Record<string, unknown>; idKey: string; kindOf: (row: Record<string, unknown>) => string }) {
+  const { t } = useLocale();
+  const rows = Array.isArray(props._colocated) ? (props._colocated as Record<string, unknown>[]).filter((row) => String(row[idKey] ?? row.name) !== String(props[idKey] ?? props.name)) : [];
+  if (rows.length === 0) return null;
+  return <>
+    <Row label={t("popup.atlas.tbSameSite")} value={t("popup.atlas.tbSameSiteCount", { n: String(rows.length) })} />
+    {rows.map((row) => <Row key={String(row[idKey] ?? row.name)} label="" value={[str(row.name), kindOf(row)].filter(Boolean).join(" · ")} />)}
+  </>;
+}
+
+/** 禁菸場所：北市 KML 完整、縣市端涵蓋不齊（見圖例說明）；座標非來源者標「位置由地址推估」。 */
+function SmokeFreePlacePanel({ props }: Props) {
+  const i18n = useLocale();
+  const { t } = i18n;
+  const theme = useFeatureTheme();
+  const color = optionColor(SMOKE_FREE_VENUE_OPTIONS, props.venue_category);
+  return <>
+    <Title color={color}>{str(props.name)}</Title>
+    <Row label={t("popup.atlas.tbVenueCategory")} value={enumOf("atlasSmokeVenue", props.venue_category, SMOKE_FREE_VENUE_OPTIONS.find((o) => o.value === props.venue_category)?.label ?? props.venue_category, i18n)} color={color} />
+    <Row label={t("popup.atlas.tbVenueRaw")} value={str(props.venue_raw)} />
+    <Row label={t("popup.atlas.tbSourceCounty")} value={placeName(str(props.source_county), i18n)} />
+    <Row field="district" value={placeName(str(props.district), i18n)} />
+    <Row field="address" value={str(props.address)} />
+    <Row field="description" value={str(props.description)} />
+    <Row field="dataSource" value={str(props.data_source)} />
+    <Row field="updated" value={str(props.updated_at)} />
+    <Row field="coordPrecision" value={estimatedPosition(props.coord_precision, t)} color={theme.warn} />
+  </>;
+}
+
+/** 指定吸菸區：與禁菸場所相反；位置僅供參考。 */
+function DesignatedSmokingAreaPanel({ props }: Props) {
+  const i18n = useLocale();
+  const { t } = i18n;
+  const color = optionColor(SMOKING_AREA_KIND_OPTIONS, props.kind);
+  return <>
+    <Title color={color}>{str(props.name)}</Title>
+    <Row field="type" value={enumOf("atlasSmokingAreaKind", props.kind, SMOKING_AREA_KIND_OPTIONS.find((o) => o.value === props.kind)?.label ?? props.kind, i18n)} color={color} />
+    <Row field="district" value={placeName(str(props.district), i18n)} />
+    <Row field="address" value={str(props.address)} />
+    <Row field="openingHours" value={str(props.hours)} />
+    <Row label={t("popup.atlas.tbRelativePosition")} value={str(props.relative_position)} />
+    <Row field="managingAgency" value={str(props.manager)} />
+    <Row field="caution" value={t("popup.atlas.tbSmokingAreaCaution")} />
+  </>;
+}
+
+/** 空杯回收點：品牌當標題；只收市話（手機號碼上游已剔除）。 */
+function CupRecyclePointPanel({ props }: Props) {
+  const i18n = useLocale();
+  const { t } = i18n;
+  return <>
+    <Title color={ATLAS_LAYER_COLORS.cupRecyclePoints}>{str(props.brand) || str(props.store_name)}</Title>
+    <Row label={t("popup.atlas.tbStore")} value={str(props.store_name)} />
+    <Row field="district" value={placeName(str(props.district), i18n)} />
+    <Row field="address" value={str(props.address)} />
+    <Row field="phone" value={str(props.phone)} mono />
+    <Row field="caution" value={t("popup.atlas.tbCupCaution")} />
+  </>;
+}
+
+function LaborInsuranceOfficePanel({ props }: Props) {
+  const i18n = useLocale();
+  const { t } = i18n;
+  return <>
+    <Title color={ATLAS_LAYER_COLORS.laborInsuranceOffices}>{str(props.name)}</Title>
+    <Row field="county" value={placeName(str(props.county), i18n)} />
+    <Row field="address" value={str(props.address)} />
+    <Row field="phone" value={str(props.phone)} mono />
+    <Row label={t("popup.atlas.tbCounterHours")} value={str(props.counter_hours)} />
+    <Row label={t("popup.atlas.tbPhoneHours")} value={str(props.phone_hours)} />
+  </>;
+}
+
+function EmploymentServiceSitePanel({ props }: Props) {
+  const i18n = useLocale();
+  const { t } = i18n;
+  const theme = useFeatureTheme();
+  const color = optionColor(EMPLOYMENT_SITE_KIND_OPTIONS, props.site_kind);
+  const kindOf = (row: Record<string, unknown>) => enumOf("atlasEmploymentSiteKind", row.site_kind, row.site_kind, i18n);
+  return <>
+    <Title color={color}>{str(props.name)}</Title>
+    <Row field="type" value={kindOf(props)} color={color} />
+    <Row field="county" value={placeName(str(props.county), i18n)} />
+    <Row field="address" value={str(props.address)} />
+    <Row field="phone" value={str(props.phone)} mono />
+    <Row label={t("popup.atlas.tbFax")} value={str(props.fax)} mono />
+    <Row field="openingHours" value={str(props.hours)} />
+    <Row field="coordPrecision" value={estimatedPosition(props.coord_precision, t)} color={theme.warn} />
+    <ColocatedRows props={props} idKey="site_id" kindOf={kindOf} />
+  </>;
+}
+
+function TaxOfficePanel({ props }: Props) {
+  const i18n = useLocale();
+  const { t } = i18n;
+  const theme = useFeatureTheme();
+  const color = optionColor(TAX_GROUP_OPTIONS, props.authority_group);
+  const kindOf = (row: Record<string, unknown>) => enumOf("atlasTaxLevel", row.office_level, row.office_level, i18n);
+  return <>
+    <Title color={color}>{str(props.name)}</Title>
+    <Row field="type" value={enumOf("atlasTaxGroup", props.authority_group, props.authority_group, i18n)} color={color} />
+    <Row label={t("popup.atlas.tbAgency")} value={str(props.agency)} />
+    <Row field="level" value={kindOf(props)} />
+    <Row field="county" value={placeName(str(props.county), i18n)} />
+    <Row field="address" value={str(props.address)} />
+    <Row field="phone" value={str(props.phone)} mono />
+    <Row label={t("popup.atlas.tbFax")} value={str(props.fax)} mono />
+    <Row field="openingHours" value={str(props.hours)} />
+    <Row label={t("popup.atlas.tbScope")} value={str(props.scope)} />
+    <Row field="remarks" value={str(props.note)} />
+    <Row field="coordPrecision" value={estimatedPosition(props.coord_precision, t)} color={theme.warn} />
+    <ColocatedRows props={props} idKey="office_id" kindOf={kindOf} />
+  </>;
+}
+
 /** 縣市＋鄉鎮（上游 county／township 兩欄；英日文依 placeName 轉寫）。 */
 const countyTownship = (p: Record<string, unknown>, i18n: LocaleSnapshot) => {
   const county = str(p.county);
@@ -1640,6 +1780,142 @@ function CountyStreetlightPanel({ props }: Props) {
     <Row label={t("popup.atlas.slHeight")} value={str(props.height_m) ? `${str(props.height_m)} m` : ""} mono />
     {lamps != null && lamps > 1 ? <Row label={t("popup.atlas.slLamps")} value={fmt(lamps, 0, "", i18n)} mono /> : null}
     <Row field="status" value={str(props.status)} />
+  </>;
+}
+
+/** 國道里程樁位置（里程 + 方向）；缺值不顯示。 */
+const fwyMile = (p: Record<string, unknown>, i18n: LocaleSnapshot): string => {
+  const text = str(p.mile_text);
+  if (text) return text;
+  const start = fmt(p.start_km, 1, "", i18n);
+  const end = fmt(p.end_km, 1, "", i18n);
+  return start && end ? `${start}–${end} km` : start ? `${start} km` : "";
+};
+
+/** 國道靜態批（2026-11-24）特殊路段：位置由里程換算；開放路肩另有時段、速限、路肩型式、車種限制。 */
+function FreewaySpecialSectionPanel({ props }: Props) {
+  const i18n = useLocale();
+  const { t } = i18n;
+  const color = optionColor(FREEWAY_SPECIAL_KIND_OPTIONS, props.kind);
+  const kindText = enumOf("atlasFreewaySpecialKind", props.kind, props.kind_label, i18n);
+  return <>
+    <Title color={color}>{[str(props.road), str(props.name) || kindText].filter(Boolean).join(" ")}</Title>
+    <Row field="type" value={kindText} color={color} />
+    <Row field="route" value={str(props.road)} />
+    <Row field="direction" value={str(props.direction_raw) || str(props.direction)} />
+    <Row label={t("popup.atlas.fwyMileage")} value={fwyMile(props, i18n)} mono />
+    <Row field="length" value={fmt(props.length_m_geom, 0, "m", i18n)} mono />
+    <Row label={t("popup.atlas.fwyTunnelLength")} value={fmt(props.tunnel_length_m, 0, "m", i18n)} mono />
+    <Row label={t("popup.atlas.fwyOpenWindow")} value={str(props.time_window)} />
+    <Row field="speedLimit" value={str(props.speed_limit_text) || fmt(props.speed_limit_kmh, 0, "km/h", i18n)} />
+    <Row label={t("popup.atlas.fwyShoulderType")} value={str(props.shoulder_type)} />
+    <Row label={t("popup.atlas.fwyVehicleLimit")} value={str(props.vehicle_limit)} />
+    <Row field="caution" value={t("popup.atlas.fwyMileNote")} />
+  </>;
+}
+
+/** 國道靜態批（2026-11-24）路邊設備：只有位置，不含即時訊息；資料日固定。 */
+function FreewayRoadsideDevicePanel({ props }: Props) {
+  const i18n = useLocale();
+  const { t } = i18n;
+  const color = optionColor(FREEWAY_ROADSIDE_KIND_OPTIONS, props.kind);
+  const kindText = enumOf("atlasFreewayRoadsideKind", props.kind, str(props.kind), i18n);
+  const section = [str(props.section_start), str(props.section_end)].filter(Boolean).join(" → ");
+  return <>
+    <Title color={color}>{str(props.device_id) || kindText}</Title>
+    <Row field="type" value={kindText} color={color} />
+    <Row field="route" value={str(props.road_name)} />
+    <Row field="direction" value={str(props.direction)} />
+    <Row field="roadSection" value={section} />
+    <Row label={t("popup.atlas.fwyMileage")} value={str(props.mile_text)} mono />
+    <Row label={t("popup.atlas.fwyLaneCount")} value={fmt(props.lane_count, 0, "", i18n)} mono />
+    <Row label={t("popup.atlas.fwyLinkCount")} value={fmt(props.link_count, 0, "", i18n)} mono />
+    <Row field="caution" value={t("popup.atlas.fwyDeviceNote")} />
+  </>;
+}
+
+/** 國道靜態批（2026-11-24）路殺紀錄：位置為里程樁內插，不是實際路殺位置；里程 0 可能是缺值佔位。 */
+function FreewayRoadkillPanel({ props }: Props) {
+  const i18n = useLocale();
+  const { t } = i18n;
+  const color = optionColor(FREEWAY_ROADKILL_GROUP_OPTIONS, props.species_group);
+  const group = enumOf("atlasFreewayRoadkillGroup", props.species_group, str(props.species_group), i18n);
+  const guess = str(props.species_guess);
+  const raw = str(props.species_raw);
+  const km = fmt(props.km, 1, "km", i18n);
+  const where = [str(props.road), km, str(props.direction_raw) ? `（${str(props.direction_raw)}）` : ""].filter(Boolean).join(" ");
+  return <>
+    <Title color={color}>{raw || group}</Title>
+    <Row field="type" value={group} color={color} />
+    <Row label={t("popup.atlas.fwySpeciesGuess")} value={guess && guess !== raw ? guess : ""} />
+    <Row field="date" value={str(props.obs_date)} mono />
+    <Row label={t("popup.atlas.fwyMileage")} value={where} mono />
+    <Row label={t("popup.atlas.fwyWorkType")} value={str(props.work_type)} />
+    <Row label={t("popup.atlas.fwySectionOffice")} value={str(props.section_office)} />
+    {props.km_zero_flag === true ? <Row field="caution" value={t("popup.atlas.fwyKmZero")} /> : null}
+    <Row field="caution" value={t("popup.atlas.fwyMileNote")} />
+  </>;
+}
+
+/** 國道靜態批（2026-11-24）生態友善設施：區間類設施的點為區間中點。 */
+function FreewayEcoFacilityPanel({ props }: Props) {
+  const i18n = useLocale();
+  const { t } = i18n;
+  const color = optionColor(FREEWAY_ECO_FACILITY_OPTIONS, props.facility_type);
+  const typeText = enumOf("atlasFreewayEcoFacilityType", props.facility_type, str(props.facility_type), i18n);
+  const length = fmt(props.length_m, 0, "m", i18n);
+  return <>
+    <Title color={color}>{str(props.structure) || typeText}</Title>
+    <Row field="type" value={typeText} color={color} />
+    <Row field="route" value={str(props.road)} />
+    <Row label={t("popup.atlas.fwyMileage")} value={fwyMile(props, i18n)} mono />
+    <Row field="length" value={length} mono />
+    <Row label={t("popup.atlas.fwySectionOffice")} value={str(props.section_office)} />
+    {props.geom_basis === "range_midpoint" ? <Row field="caution" value={t("popup.atlas.fwyMidpointNote", { length: length || "—" })} /> : null}
+    <Row field="caution" value={t("popup.atlas.fwyMileNote")} />
+  </>;
+}
+
+/** 國道靜態批（2026-11-24）植物生態調查：樣區座標；只收植物。 */
+function FreewayFloraPanel({ props }: Props) {
+  const i18n = useLocale();
+  const { t } = i18n;
+  const latin = str(props.species_latin);
+  return <>
+    <Title color={ATLAS_LAYER_COLORS.freewayEcoSurveyFlora}>{str(props.species_zh) || latin || t("popup.atlas.fwyFloraTitle")}</Title>
+    <Row label={t("popup.atlas.fwyLatinName")} value={str(props.species_zh) ? latin : ""} />
+    <Row field="surveyDate" value={str(props.survey_date)} mono />
+    <Row field="method" value={str(props.method)} />
+    <Row field="countyTownship" value={placeName(`${str(props.county)}${str(props.town)}`, i18n)} />
+    <Row field="route" value={str(props.road_key)} />
+    <Row label={t("popup.atlas.fwySurveyOrg")} value={str(props.survey_org)} />
+    <Row field="remarks" value={str(props.note)} />
+    <Row field="caution" value={t("popup.atlas.fwyFloraNote")} />
+  </>;
+}
+
+/** 國道靜態批（2026-11-24）動物生態調查：保育類位置已模糊至 1 km 方格；同一座標多筆時提示筆數（目前載入圖磚內）。 */
+function FreewayFaunaPanel({ props }: Props) {
+  const i18n = useLocale();
+  const { t } = i18n;
+  const color = optionColor(FREEWAY_FAUNA_GROUP_OPTIONS, props.taxon_group);
+  const latin = str(props.species_latin);
+  const blurred = str(props.location_precision) === "grid_1km";
+  const level = str(props.protected_status);
+  const levelText = level === "I" ? t("popup.atlas.fwyProtI") : level === "II" ? t("popup.atlas.fwyProtII") : level === "III" ? t("popup.atlas.fwyProtIII") : level;
+  const colocated = num(props._colocated_n);
+  return <>
+    <Title color={color}>{str(props.species_zh) || latin || t("popup.atlas.fwyFaunaTitle")}</Title>
+    <Row label={t("popup.atlas.fwyLatinName")} value={str(props.species_zh) ? latin : ""} />
+    <Row field="type" value={enumOf("atlasFreewayFaunaGroup", props.taxon_group, str(props.taxon_group), i18n)} color={color} />
+    {blurred ? <Row label={t("popup.atlas.fwyProtected")} value={levelText} color={ATLAS_FLAG_COLOR} /> : null}
+    <Row field="surveyDate" value={str(props.survey_date)} mono />
+    <Row label={t("popup.atlas.fwyCount")} value={fmt(props.count, 0, "", i18n) || str(props.count_raw) || "—"} mono />
+    <Row field="method" value={str(props.method)} />
+    <Row field="countyTownship" value={placeName(`${str(props.county)}${str(props.town)}`, i18n)} />
+    <Row label={t("popup.atlas.fwySurveyOrg")} value={str(props.survey_org)} />
+    {colocated != null && colocated > 1 ? <Row field="caution" value={t("popup.atlas.fwyColocated", { n: String(colocated) })} /> : null}
+    <Row field="caution" value={blurred ? t("popup.atlas.fwyFaunaBlurred") : t("popup.atlas.fwyFaunaExact")} />
   </>;
 }
 
@@ -1807,7 +2083,8 @@ function WraDisasterCctvPanel({ props }: Props) {
 
 type G53Key = (typeof G53_SELF_FOOTER_KEYS)[number];
 /** G53 批 1 出處（與圖例同一份機關＋data.gov.tw 資料集；土石流依圖徵種類指向溪流／集水區／影響範圍資料集）。 */
-const G53_SOURCES: Record<G53Key, { org: keyof typeof ATLAS_ORGS; dataset: (props: Record<string, unknown>) => string }> = {
+type G53Org = keyof typeof ATLAS_ORGS;
+const G53_SOURCES: Record<G53Key, { org: G53Org | ((props: Record<string, unknown>) => G53Org); dataset: (props: Record<string, unknown>) => string }> = {
   landslideEventCatalog: { org: "swcb", dataset: (p) => (p.source_nid != null ? String(p.source_nid) : "177455") },
   pollutionControlZones: { org: "moenv", dataset: (p) => (p.medium === "groundwater" ? "35092" : "6384") },
   // TEDS 來源是 48201、170705、152688、47244 四筆（圖例全列）；footer 只有一個連結，指 152688——其說明頁寫明全量 zip 由 air.moenv.gov.tw 提供（registry-spec）
@@ -1823,6 +2100,14 @@ const G53_SOURCES: Record<G53Key, { org: keyof typeof ATLAS_ORGS; dataset: (prop
   airportHeightSurfaces: { org: "caa", dataset: () => "35876" },
   landOfficeJurisdiction: { org: "nlsc", dataset: () => "13045" },
   npSpeciesSites: { org: "nps", dataset: () => "73252" },
+  itaiwanHotspots: { org: "ndc", dataset: () => "5962" },
+  // 菸害空間、空杯回收、便民據點（2026-12-01）：source_nid 即 data.gov.tw 資料集編號
+  smokeFreePlaces: { org: (p) => (Number(p.source_nid) === 179014 ? "taipeiHealth" : Number(p.source_nid) === 31163 ? "hpa" : "countyGov"), dataset: (p) => (p.source_nid != null ? String(p.source_nid) : "179014") },
+  designatedSmokingAreas: { org: "taipeiHealth", dataset: () => "177504" },
+  cupRecyclePoints: { org: "taipeiEpa", dataset: () => "178764" },
+  laborInsuranceOffices: { org: "bli", dataset: () => "6061" },
+  employmentServiceSites: { org: "wda", dataset: () => "24562" },
+  taxOffices: { org: (p) => ([38110, 29219, 30106, 29248, 29006].includes(Number(p.source_nid)) ? "nta" : "countyGov"), dataset: (p) => (p.source_nid != null ? String(p.source_nid) : "38110") },
   hakkaLivingSchools: { org: "hakka", dataset: () => "162475" },
   sandGravelPlants: { org: "gsmb", dataset: () => "32708" },
   countyWelfarePoints: { org: "countyGov", dataset: (p) => (p.source_nid != null ? String(p.source_nid) : "") },
@@ -1843,12 +2128,20 @@ const G53_SOURCES: Record<G53Key, { org: keyof typeof ATLAS_ORGS; dataset: (prop
   motorcycleInspectionStations: { org: "moenv", dataset: () => "6352" },
   antivenomHospitals: { org: "cdc", dataset: () => "24468" },
   freewayHundredMeterStakes: { org: "freeway", dataset: () => "95016" },
+  // 國道靜態批（2026-11-24）：特殊路段、路邊設備依種類指向各自資料集
+  freewaySpecialSections: { org: "freeway", dataset: (p) => (p.kind === "tunnel" ? "95069" : p.kind === "climbing_lane" ? "31035" : "31038") },
+  freewayRoadsideDevices: { org: "freeway", dataset: (p) => (p.kind === "vd" ? "37661" : "37667") },
+  freewayRoadkill: { org: "freeway", dataset: () => "31291" },
+  freewayEcoFacilities: { org: "freeway", dataset: () => "31292" },
+  freewayEcoSurveyFlora: { org: "freeway", dataset: () => "31289" },
+  freewayEcoSurveyFauna: { org: "freeway", dataset: () => "31285" },
 };
 
 function withG53Footer(key: G53Key, Panel: FC<Props>): FC<Props> {
   return function G53SourcedPanel({ props }: Props) {
     const i18n = useLocale();
-    const { org, dataset } = G53_SOURCES[key];
+    const { org: orgOf, dataset } = G53_SOURCES[key];
+    const org = typeof orgOf === "function" ? orgOf(props) : orgOf;
     return <>
       <Panel props={props} />
       <SourceFooter props={{ source_org: enumLabel("atlasOrg", org, ATLAS_ORGS[org], i18n), source_url: `https://data.gov.tw/dataset/${dataset(props)}`, license: i18n.t("popup.environmentLayer.licenseGov") }} />
@@ -1874,6 +2167,13 @@ export const ATLAS_PANELS: Record<AtlasLayerKey, FC<Props>> = {
   airportHeightSurfaces: withG53Footer("airportHeightSurfaces", AirportHeightSurfacePanel),
   landOfficeJurisdiction: withG53Footer("landOfficeJurisdiction", LandOfficeJurisdictionPanel),
   npSpeciesSites: withG53Footer("npSpeciesSites", NpSpeciesSitePanel),
+  itaiwanHotspots: withG53Footer("itaiwanHotspots", ItaiwanHotspotPanel),
+  smokeFreePlaces: withG53Footer("smokeFreePlaces", SmokeFreePlacePanel),
+  designatedSmokingAreas: withG53Footer("designatedSmokingAreas", DesignatedSmokingAreaPanel),
+  cupRecyclePoints: withG53Footer("cupRecyclePoints", CupRecyclePointPanel),
+  laborInsuranceOffices: withG53Footer("laborInsuranceOffices", LaborInsuranceOfficePanel),
+  employmentServiceSites: withG53Footer("employmentServiceSites", EmploymentServiceSitePanel),
+  taxOffices: withG53Footer("taxOffices", TaxOfficePanel),
   hakkaLivingSchools: withG53Footer("hakkaLivingSchools", HakkaLivingSchoolPanel),
   sandGravelPlants: withG53Footer("sandGravelPlants", SandGravelPlantPanel),
   countyWelfarePoints: withG53Footer("countyWelfarePoints", CountyWelfarePointPanel),
@@ -1888,6 +2188,12 @@ export const ATLAS_PANELS: Record<AtlasLayerKey, FC<Props>> = {
   slopelandSwcAct: withG53Footer("slopelandSwcAct", SlopelandSwcActPanel),
   swcSpecialZones: withG53Footer("swcSpecialZones", SwcSpecialZonePanel),
   freewayHundredMeterStakes: withG53Footer("freewayHundredMeterStakes", FreewayStakePanel),
+  freewaySpecialSections: withG53Footer("freewaySpecialSections", FreewaySpecialSectionPanel),
+  freewayRoadsideDevices: withG53Footer("freewayRoadsideDevices", FreewayRoadsideDevicePanel),
+  freewayRoadkill: withG53Footer("freewayRoadkill", FreewayRoadkillPanel),
+  freewayEcoFacilities: withG53Footer("freewayEcoFacilities", FreewayEcoFacilityPanel),
+  freewayEcoSurveyFlora: withG53Footer("freewayEcoSurveyFlora", FreewayFloraPanel),
+  freewayEcoSurveyFauna: withG53Footer("freewayEcoSurveyFauna", FreewayFaunaPanel),
   antivenomHospitals: withG53Footer("antivenomHospitals", AntivenomHospitalPanel),
   postMailboxes: withG53Footer("postMailboxes", PostMailboxPanel),
   motorcycleInspectionStations: withG53Footer("motorcycleInspectionStations", MotorcycleInspectionPanel),
@@ -1965,6 +2271,12 @@ export const ATLAS_HEADER_LABELS: Record<AtlasLayerKey, string> = {
   slopelandSwcAct: manifestZh("slopelandSwcAct"),
   swcSpecialZones: manifestZh("swcSpecialZones"),
   freewayHundredMeterStakes: manifestZh("freewayHundredMeterStakes"),
+  freewaySpecialSections: manifestZh("freewaySpecialSections"),
+  freewayRoadsideDevices: manifestZh("freewayRoadsideDevices"),
+  freewayRoadkill: manifestZh("freewayRoadkill"),
+  freewayEcoFacilities: manifestZh("freewayEcoFacilities"),
+  freewayEcoSurveyFlora: manifestZh("freewayEcoSurveyFlora"),
+  freewayEcoSurveyFauna: manifestZh("freewayEcoSurveyFauna"),
   antivenomHospitals: manifestZh("antivenomHospitals"),
   landslideEventCatalog: manifestZh("landslideEventCatalog"),
   wraDisasterCctv: manifestZh("wraDisasterCctv"),
@@ -1983,6 +2295,13 @@ export const ATLAS_HEADER_LABELS: Record<AtlasLayerKey, string> = {
   airportHeightSurfaces: manifestZh("airportHeightSurfaces"),
   landOfficeJurisdiction: manifestZh("landOfficeJurisdiction"),
   npSpeciesSites: manifestZh("npSpeciesSites"),
+  itaiwanHotspots: manifestZh("itaiwanHotspots"),
+  smokeFreePlaces: manifestZh("smokeFreePlaces"),
+  designatedSmokingAreas: manifestZh("designatedSmokingAreas"),
+  cupRecyclePoints: manifestZh("cupRecyclePoints"),
+  laborInsuranceOffices: manifestZh("laborInsuranceOffices"),
+  employmentServiceSites: manifestZh("employmentServiceSites"),
+  taxOffices: manifestZh("taxOffices"),
   hakkaLivingSchools: manifestZh("hakkaLivingSchools"),
   sandGravelPlants: manifestZh("sandGravelPlants"),
   countyWelfarePoints: manifestZh("countyWelfarePoints"),

@@ -1,4 +1,6 @@
 import {
+  Accessibility,
+  RadioTower,
   Activity,
   Vote,
   Wallet,
@@ -311,7 +313,15 @@ const ATLAS_KEY_ICONS: ReadonlyArray<readonly [RegExp, ThemeName, LucideIcon]> =
   [/^statsIndigenousTribe/, 'population', Feather],
   [/^statsResidentialKwh/, 'utilities', Zap],
   [/^statsCompany/, 'labor', Building2],
+  // 村里／鄉鎮公司登記與實價登錄彙總（2026-11-27）：公司＝財稅與消費 labor 色票、買賣＝住宅 Oranges，不新增色票。
+  [/^stats(?:Village|Township)Company/, 'labor', Building2],
+  [/^stats(?:Village|Township)Sale/, 'housing', Landmark],
   [/^statsNhiUninsured/, 'health', Hospital],
+  // 領土格缺口補資料（2026-12-01）：公園綠地廣場與一級用地＝林業 Greens、健保身障＝醫療 BuGn、行動通信基地臺＝公用事業 GnBu，不新增色票。
+  [/^statsParkGreenspace/, 'forestry', Trees],
+  [/^statsLandUseClass/, 'forestry', Mountain],
+  [/^statsNhiDisabled/, 'health', Accessibility],
+  [/^statsMobileBaseStation/, 'utilities', RadioTower],
   [/^statsIndustry(?:Establishments|PersonsEngaged|ProductionValue)/, 'labor', Factory],
   // 國有資產 G16（2026-10-24）：同住宅 Oranges，不新增色票；國有地／房地、台糖標的、行政執行拍定分三種 icon。
   [/^statsStateProperty|^statsStateResidential/, 'housing', Building2],

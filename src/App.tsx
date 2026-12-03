@@ -1,4 +1,5 @@
 import { LazyMainMapConnection } from "./research/LazyMainMapConnection";
+import { StatisticsSmallMultiplesHost } from "./components/statistics/StatisticsSmallMultiples";
 import { createRequestToken } from "./lib/requestToken";
 import { globalEventsViewStore } from "./state/globalEventsViewStore";
 import { useAnalysisLegend } from "./research/analysisLegendStore";
@@ -22,7 +23,7 @@ import { BRIDGE_RESILIENCE_ACCESS_DENIED_EVENT, BRIDGE_RESILIENCE_PRIVATE_LAYER_
 import { BSS_BRIDGE_ACCESS_DENIED_EVENT, BSS_BRIDGE_PRIVATE_LAYER_KEYS, BSS_BRIDGE_SELECTION_CLEAR_EVENT, isBssBridgePrivateLayer } from "./data/bssBridgeTypes";
 import { isSoilLiquefactionPrivateLayer, SOIL_LIQUEFACTION_ACCESS_DENIED_EVENT, SOIL_LIQUEFACTION_PRIVATE_LAYER_KEYS, SOIL_LIQUEFACTION_SELECTION_CLEAR_EVENT } from "./data/soilLiquefactionTypes";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { COLORS, FONT_CJK, FONT_DATA, LAYOUT, LIGHT, RADIUS, FONT_SIZE, SPACING, SURFACE, Z_INDEX } from "./styles/designTokens";
+import { COLORS, CONTROL, FONT_CJK, FONT_DATA, LAYOUT, LIGHT, RADIUS, FONT_SIZE, SPACING, SURFACE, Z_INDEX } from "./styles/designTokens";
 import type { Map as MapboxMap } from "mapbox-gl";
 import type { ViewMode, RenderMode, DisplayMode, Flight, ExpandableLayerKey, LayerVisibility, AppMode, FeatureInfo } from "./types";
 import type { StationPillarData } from "./three/StationPillarScene";
@@ -88,7 +89,7 @@ import { DEFAULT_CAMERA, getPresetById } from "./map/cameraPresets";
 import { DEFAULT_COUNTRY, countryDef, type CountryCode } from "./constants/countries";
 import { countryForMapCenter } from "./lib/localClock";
 import { countryCameraMemory, countryStore, resolveInitialCountry, useCountry, useOwnerOnlyCountryGuard, usePinnedCountries, useVisibleCountries, type CountryFlyMode } from "./state/countryStore";
-import { countryForLayerKeys } from "./research/explorationNavigation";
+import { countryForLayerKeys, requestLayerExploration } from "./research/explorationNavigation";
 // filterByTimeWindow removed — airspace shows all flights, isFlightActive handles visibility
 import { LocationJump } from "./components/AirportSelector";
 import { LazyDataSourcePanel } from "./components/sidebar/LazyDataSourcePanel";
@@ -103,6 +104,8 @@ import { MonitorPanel } from "./components/intel/monitor/MonitorPanel";
 import { MONITOR_SPLIT_CAMERA, MONITOR_SPLIT_DOCK, type MonitorMode } from "./components/intel/monitor/monitorSplitLayout";
 import { SatelliteConsole } from "./components/satelliteConsole/SatelliteConsole";
 import { EarthquakeReplayPanel } from "./components/EarthquakeReplayPanel";
+import { FreewayCmsCorridorPanel } from "./components/FreewayCmsCorridorPanel";
+import { freewayCmsCorridorStore, freewayCmsSnapshot, readyFreewayCmsDay, useFreewayCmsCorridor } from "./data/freewayCmsReplayStore";
 import { earthquakeReplayClock } from "./state/earthquakeReplayClock";
 import { leftPanelsToClose, type LeftPanelState } from "./state/leftPanelMutex";
 import { satelliteConsoleStore, useSatelliteConsole } from "./state/satelliteConsoleStore";
@@ -131,11 +134,16 @@ import { useMemberGate, signInWithGoogle } from "./lib/auth";
 import { GATED_LAYERS, RELEASE_HOLD_LAYERS } from "./components/sidebar/layerCatalog";
 import { useLayerGates, loadLayerGates, isLayerLocked } from "./lib/layerGates";
 import { FeatureInfoPanel } from "./components/FeatureInfoPanel";
+import { TerritoryCard } from "./territory/TerritoryCard";
+import { TerritoryPanel } from "./territory/TerritoryPanel";
+import { railPalette, RailThemeContext } from "./components/sidebar/railTheme";
+import { territoryStore, useTerritory } from "./territory/territoryStore";
+import { useTerritoryGridLayer } from "./territory/useTerritoryGridLayer";
 import { HEADER_LABELS } from "./components/featureInfo/registry";
 import { ChatPanel } from "./components/chat/ChatPanel";
 import { runChatTurn, testKey } from "./chat/lazyAgent";
 import type { MapBridge } from "./chat/types";
-import { BookOpen, Bot, Box, Camera, CircleHelp, Columns2, MessageSquare, Share2, UserRound } from "lucide-react";
+import { BookOpen, Bot, Box, Camera, CircleHelp, Columns2, Hexagon, MessageSquare, Share2, UserRound } from "lucide-react";
 import { CompareMapView } from "./map/CompareMapView";
 import { CompareDivider } from "./components/compare/CompareDivider";
 import { CountryCompareChrome } from "./components/compare/CountryCompareChrome";
@@ -155,6 +163,8 @@ const LegendPanel = lazy(() => import("./components/LegendPanel").then(({ Legend
 import { LoadingStatus } from "./components/LoadingStatus";
 import { CountryViewportHint } from "./components/CountryViewportHint";
 import { useViewportCountry } from "./hooks/useViewportCountry";
+import { GlobeOverview } from "./components/GlobeOverview";
+import type { HighlightCamera } from "./constants/countryHighlights";
 import { useLayerVisibilityHint } from "./hooks/useLayerVisibilityHint";
 import { LoadingScreen } from "./components/LoadingScreen";
 import { BOOT_TIMING, setBootAttr, type BootPhase } from "./components/boot/bootSequence";
@@ -1123,7 +1133,7 @@ export default function App() {
     playingRef, layerVisibilityRef,
   });
 
-  const { tooltipInfo, setTooltipInfo, trainTooltipInfo, busTooltipInfo, wasteScheduleTooltipInfo, realEstateTooltipInfo, featureInfo, setFeatureInfo, bindEvents, invalidateFeatureRequest, featureRequest } =
+  const { tooltipInfo, setTooltipInfo, trainTooltipInfo, busTooltipInfo, wasteScheduleTooltipInfo, realEstateTooltipInfo, featureInfo, setFeatureInfo, bindEvents, invalidateFeatureRequest, featureRequest, unclaimedClickRef, globeCountryPeekRef } =
     useMapInteraction(mapRef, flightSceneRef, flightsRef, timeRef, railSceneRef, busSceneRef, shipSceneRef, layerVisibilityRef, reservoirSceneRef, wasteScheduleSceneRef, touristShuttleSceneRef, busIntercitySceneRef, wasteTruckSceneRef);
 
   // Allen auth changes first remove the private source in its host. This derived state also
@@ -1414,6 +1424,22 @@ export default function App() {
     return typeof id === "number" && id > 0 ? id : null;
   })();
   const reservoirContext = useReservoirContextLayer(mapRef, activeReservoirId);
+  // 領土格原型（proto/h3-territory）：面板開著才鋪格子；左側面板寫 territoryStore，這裡只接地圖
+  useTerritoryGridLayer(mapRef, mapStyleId, isDarkTheme);
+  // 領土卡與停靠 popup 互斥：後開的關掉前一個。同一次點擊兩邊都開（點到格子上方的點位）時保留 popup：點位是更具體的目標
+  const { selected: territorySelected, open: territoryOpen, activeKey: territoryActiveKey } = useTerritory();
+  const exclusivePrevRef = useRef<{ fi: unknown; ts: unknown }>({ fi: null, ts: null });
+  useEffect(() => {
+    const prev = exclusivePrevRef.current;
+    const fiOpened = featureInfo && featureInfo !== prev.fi;
+    const tsOpened = territorySelected && territorySelected !== prev.ts;
+    exclusivePrevRef.current = { fi: featureInfo, ts: territorySelected };
+    if (fiOpened && territorySelected) {
+      territoryStore.select(null);
+    } else if (tsOpened && featureInfo) {
+      setFeatureInfo(null);
+    }
+  }, [featureInfo, territorySelected, setFeatureInfo]);
 
   // 點選光暈 + 水庫水位計 + 水資源 12 層的 hook 已搬進 LayerHost
   //（useSelectedFeatureHalo / useReservoirStatusLayer / useRainGauge… 見 layerHookRegistry）
@@ -1833,12 +1859,15 @@ export default function App() {
   // Z1 左側浮動面板互斥：Agent／會員／即時情報／衛星 已由 closeExternalPanels 與上方 handler 互關；
   // 地震回放是圖層旗標、開啟路徑很多，所以在這裡補上「剛打開一個 → 關掉其他」。只看由關變開，不會連鎖觸發。
   const earthquakeReplayOpen = layerVisibility.earthquakeReplay;
-  const leftPanelsPrevRef = useRef<LeftPanelState>({ agent: false, earthquakeReplay: false, intel: false, satellite: false, member: false });
+  // 國道看板沿線走廊（FWY-5）：從 popup 的「沿線看板」打開，圖層關掉時一併收起
+  const cmsCorridor = useFreewayCmsCorridor();
+  const cmsCorridorOpen = cmsCorridor.open && layerVisibility.freewayCmsReplay;
+  const leftPanelsPrevRef = useRef<LeftPanelState>({ agent: false, earthquakeReplay: false, intel: false, satellite: false, member: false, cmsCorridor: false });
   useEffect(() => {
-    const next: LeftPanelState = { agent: agentOpen, earthquakeReplay: earthquakeReplayOpen, intel: intelOpen, satellite: satConsoleOpen, member: memberOpen };
+    const next: LeftPanelState = { agent: agentOpen, earthquakeReplay: earthquakeReplayOpen, intel: intelOpen, satellite: satConsoleOpen, member: memberOpen, cmsCorridor: cmsCorridorOpen };
     const toClose = leftPanelsToClose(leftPanelsPrevRef.current, next);
-    // B1：地震回放從 Layers 清單打開時，比照即時情報／衛星收起左側 rail 面板，避免兩者重疊
-    const earthquakeJustOpened = next.earthquakeReplay && !leftPanelsPrevRef.current.earthquakeReplay;
+    // B1：地震回放從 Layers 清單打開時，比照即時情報／衛星收起左側 rail 面板，避免兩者重疊（沿線走廊同）
+    const earthquakeJustOpened = (next.earthquakeReplay && !leftPanelsPrevRef.current.earthquakeReplay) || (next.cmsCorridor && !leftPanelsPrevRef.current.cmsCorridor);
     leftPanelsPrevRef.current = next;
     if (earthquakeJustOpened) setRailCloseEpoch((value) => value + 1);
     for (const key of toClose) {
@@ -1846,9 +1875,25 @@ export default function App() {
       else if (key === "earthquakeReplay") setLayerVisibility((prev) => ({ ...prev, earthquakeReplay: false }));
       else if (key === "intel") setIntelOpen(false);
       else if (key === "satellite") satelliteConsoleStore.setOpen(false);
+      else if (key === "cmsCorridor") freewayCmsCorridorStore.close();
       else setMemberOpen(false);
     }
-  }, [agentOpen, earthquakeReplayOpen, intelOpen, satConsoleOpen, memberOpen, setLayerVisibility]);
+  }, [agentOpen, earthquakeReplayOpen, intelOpen, satConsoleOpen, memberOpen, cmsCorridorOpen, setLayerVisibility]);
+
+  // 沿線走廊點清單項目：飛到那塊看板並開它的 popup（選取圈跟 coords）
+  const cmsPickSeq = cmsCorridor.pick?.seq ?? 0;
+  useEffect(() => {
+    const pick = freewayCmsCorridorStore.get().pick;
+    if (!pick) return;
+    const day = readyFreewayCmsDay(freewayCmsSnapshot());
+    const i = day?.boardIndex.get(pick.id);
+    if (!day || i === undefined) return;
+    const b = day.file.boards[i]!;
+    invalidateFeatureRequest();
+    setFeatureInfo({ layerType: "freewayCmsReplay", properties: { id: b.id, road: b.road, dir: b.dir, mile: b.mile }, coords: [b.lon, b.lat] });
+    const map = mapRef.current;
+    map?.flyTo({ center: [b.lon, b.lat], zoom: Math.max(map.getZoom(), 12.5), speed: 1.4 });
+  }, [cmsPickSeq, invalidateFeatureRequest, setFeatureInfo]);
 
   const markPrivateView = useCallback(() => {
     privateViewRef.current = true;
@@ -2077,6 +2122,24 @@ export default function App() {
     },
     [setLayerVisibility, layerVisibilityRef, setFeatureInfo, setExpandedLayer],
   );
+  // 地球總覽國家卡（§5.47）：「切換到 X」同國家選單選國家（切主體＋飛預設鏡頭）；「打開」再確保國家包、開圖層、圖層面板跳到該國
+  const handleGlobeSwitchCountry = useCallback((code: CountryCode) => {
+    countryStore.set(code);
+    handleCountryFly(code, "default");
+  }, [handleCountryFly]);
+  // 代表圖層帶 camera（國家預設鏡頭看不到的層）時飛到那裡，否則同「切換到 X」
+  const handleGlobeOpenLayer = useCallback((code: CountryCode, key: keyof LayerVisibility, camera?: HighlightCamera) => {
+    if (camera) {
+      countryStore.set(code);
+      mapRef.current?.flyTo({ center: [camera.center[0], camera.center[1]], zoom: camera.zoom, pitch: 0, bearing: 0, speed: 1.0 });
+    } else {
+      handleGlobeSwitchCountry(code);
+    }
+    void ensureCountryPacks([code]).catch(() => undefined).then(() => {
+      handleBulkSetVisibility([key], true);
+      requestLayerExploration([key]);
+    });
+  }, [handleGlobeSwitchCountry, handleBulkSetVisibility]);
 
   // 撤權（登出／失去站主權限／後台改鎖，review F088）：lockedKeys 是唯一訊號（lib/ownerGateRevoke）。
   // 已上鎖仍開著的圖層一律關掉（popup、展開面板一併清；URL／場景由 visibility 派生）；
@@ -2441,6 +2504,8 @@ export default function App() {
   const measureSlotRef = useRef<HTMLDivElement | null>(null);
   const measuring = useSyncExternalStore(measure.subscribe, () => measure.getSnapshot().active, () => measure.getSnapshot().active);
   useMeasureFloatPlacement(measureFloatRef, measureSlotRef, measuring && !isMobile && !captureMode);
+  // 私人畫面判斷（地球總覽用，ref 在判斷當下讀；穩定參照，不讓子元件重綁）
+  const isPrivateViewForOverlays = useCallback(() => privateViewRef.current, []);
   // 視野提示（§5.42）：手機、拍攝模式、AI 對話框或 Agent 活動卡開著時停用；私人畫面判斷時讀 ref
   const viewportHint = useViewportCountry({
     map: mapPrepared ? mapRef.current : null,
@@ -2706,6 +2771,8 @@ export default function App() {
           <CompareDivider isDarkTheme={isDarkTheme} captureMode={captureMode} />
         </>
       )}
+      {/* 統計「多年份並排」視窗：App 層掛載（AI 助手開窗時圖層面板可能是收起的）；portal 到 body */}
+      <StatisticsSmallMultiplesHost isDark={isDarkTheme} />
       {agentEnabled && <LazyMainMapConnection
         bridge={chatBridge}
         map={mapPrepared ? mapRef.current : null}
@@ -3088,6 +3155,13 @@ export default function App() {
             }}
           />
 
+          {/* 國道看板沿線走廊（FWY-5） */}
+          <FreewayCmsCorridorPanel
+            visible={layerVisibility.freewayCmsReplay}
+            selectedId={featureInfo?.layerType === "freewayCmsReplay" && typeof featureInfo.properties?.id === "string" ? featureInfo.properties.id : null}
+            isDarkTheme={isDarkTheme}
+          />
+
           {/* 即時情報 Intel Panel */}
           <IntelPanel
             open={intelOpen}
@@ -3346,7 +3420,31 @@ export default function App() {
           >
             {(level) => (
               <>
-                {(level === "half" || level === "full") && (
+                {/* 手機領土格（桌機在 rail）：底部面板裡切換成領土格面板；面板半開時上方地圖仍可點格子 */}
+                {(level === "half" || level === "full") && territoryOpen && (
+                  <RailThemeContext.Provider value={railPalette(isDarkTheme)}>
+                    <div data-testid="mobile-territory-panel" style={{ marginTop: 12, display: "flex", flexDirection: "column", maxHeight: "60vh", minHeight: 0 }}>
+                      <TerritoryPanel isDark={isDarkTheme} onClose={() => territoryStore.setOpen(false)} />
+                    </div>
+                  </RailThemeContext.Provider>
+                )}
+                {(level === "half" || level === "full") && !territoryOpen && (
+                  <button
+                    type="button"
+                    onClick={() => territoryStore.setOpen(true)}
+                    style={{
+                      marginTop: 12, display: "inline-flex", alignItems: "center", gap: SPACING.sm, padding: "6px 12px", borderRadius: RADIUS.md, cursor: "pointer",
+                      fontFamily: FONT_CJK, fontSize: FONT_SIZE.base,
+                      background: isDarkTheme ? CONTROL.bg : LIGHT.fillStrong,
+                      color: isDarkTheme ? COLORS.textDefault : LIGHT.textDefault,
+                      border: `1px solid ${isDarkTheme ? CONTROL.border : LIGHT.border}`,
+                    }}
+                  >
+                    <Hexagon size={14} aria-hidden />
+                    {i18n.t("territory.rail")}
+                  </button>
+                )}
+                {(level === "half" || level === "full") && !territoryOpen && (
                   <div style={{ marginTop: 12 }}>
                     <LayerSidebar
                       visibility={layerVisibility}
@@ -3753,6 +3851,10 @@ export default function App() {
           pointerEvents: "none",
         }}
       >
+        {/* 領土卡（原型）：與停靠 popup 同欄、排在它上方。矮視窗時卡片先縮（自己內捲），圖例（flexShrink 8）保住，否則圖例會被擠到 0 高 */}
+        <div style={{ pointerEvents: "auto", display: "flex", flexDirection: "column", flexShrink: 50, minHeight: 0, maxHeight: "100%" }}>
+          <TerritoryCard isDark={isDarkTheme} />
+        </div>
         {privateUiFeatureInfo && (
           // popup 優先保留自身高度，圖例吃剩下的空間（圖例 flexShrink 較大，先縮）；
           // AQI 切換器、黃砂面板是 flexShrink:0 的固定高度兄弟，同時開啟時 popup 可縮（minHeight:0）並自行捲動，
@@ -3785,10 +3887,12 @@ export default function App() {
             <JmaKosaPanel isDark={isDarkTheme} />
           </div>
         )}
-        <div style={{ pointerEvents: "auto", display: "flex", flexDirection: "column", minHeight: 0, flexShrink: 8 }}>
+        {/* 領土卡開著時圖例最多占停靠欄 40%（超出在圖例內捲），卡片才不會被長圖例擠扁、雷達留得住；
+            40% 以內圖例不跟卡片一起縮（flexShrink 0，TERR-4：原本兩者同縮，圖例最後一行被切），由卡片細項內捲吸收 */}
+        <div style={{ pointerEvents: "auto", display: "flex", flexDirection: "column", minHeight: 0, flexShrink: territoryOpen && territorySelected ? 0 : 8, maxHeight: territoryOpen && territorySelected ? "40%" : undefined }}>
           {/* AR-21：不再傳 visibility —— LegendPanel 自己訂閱 layerVisibilityStore，
               App 因無關狀態重繪時 memo 可整個跳過本面板 */}
-          {(Object.values(layerVisibility).some(Boolean) || hasAnalysisLegend) && (
+          {(Object.values(layerVisibility).some(Boolean) || hasAnalysisLegend || (territoryOpen && territoryActiveKey !== null)) && (
             <Suspense fallback={<span role="status">圖例載入中…</span>}>
               {/* LG-9：停靠 popup 開著時圖例轉精簡（只留標題與色票） */}
               <LegendPanel isDarkTheme={isDarkTheme} compact={!!privateUiFeatureInfo} />
@@ -3826,6 +3930,22 @@ export default function App() {
           playing={timeline.playing || eqReplayPlaying || historicalPlaying}
           rightOffset={topRightOffset}
         />
+      {/* ── 地球總覽（§5.47）：縮放 < 3 停穩後國土依圖層數上色＋國碼標籤；拍攝模式、並排比較（含手機兩國切換）、私人畫面不出現 ── */}
+      <GlobeOverview
+        map={mapPrepared ? mapRef.current : null}
+        enabled={!captureMode && !compareEnabled && !countryAb}
+        isPrivateView={isPrivateViewForOverlays}
+        isDarkTheme={isDarkTheme}
+        isMobile={isMobile}
+        current={country}
+        featureInfoOpen={featureInfo !== null}
+        hideCard={isMobile && mobileSheetExpanded}
+        unclaimedClickRef={unclaimedClickRef}
+        globeCountryPeekRef={globeCountryPeekRef}
+        rightOffset={topRightOffset}
+        onSwitchCountry={handleGlobeSwitchCountry}
+        onOpenLayer={handleGlobeOpenLayer}
+      />
       {/* ── 視野提示（§5.42）：視野停在他國時提示切換國家主體（不自動切換）＋開著卻看不到的圖層（§5.42.1）；手機不做 ── */}
       {(viewportHint.target || layerHint.rows.length > 0 || historicalLabelTip || compareTip) && (
         <CountryViewportHint
