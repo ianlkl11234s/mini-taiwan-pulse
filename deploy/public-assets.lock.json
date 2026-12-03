@@ -4442,11 +4442,11 @@
    "s3_key": "deploy-assets/harm_reduction/smoke_free_places_areas_20261201.pmtiles"
   },
   {
-   "path": "public/harm_reduction/smoke_free_places_points_20261203.pmtiles",
-   "bytes": 3297970,
-   "sha256": "a390bd11aef8b8fb7e4f2e8720b9645e2c1930abfed408346c408705254e4149",
+   "path": "public/harm_reduction/smoke_free_places_points_20261204.pmtiles",
+   "bytes": 3331735,
+   "sha256": "b9b534d7f111fe2da8a735aaa38e0e2c86bc11c38098823b6f8aacfe01a2e324",
    "delivery": "r2",
-   "s3_key": "deploy-assets/harm_reduction/smoke_free_places_points_20261203.pmtiles"
+   "s3_key": "deploy-assets/harm_reduction/smoke_free_places_points_20261204.pmtiles"
   },
   {
    "path": "public/harm_reduction/smoking_cessation_providers.geojson",
