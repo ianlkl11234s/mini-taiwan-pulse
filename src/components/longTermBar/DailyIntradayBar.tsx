@@ -86,7 +86,7 @@ export function DailyIntradayBar({ layerKey, spec, intraday, adapter, isDark }: 
   const provisional = info?.state === "provisional";
   // 選定那天的明細還沒下載好不能播：終點未知，播下去會跑進缺資料／未來的格子
   const canPlay = expanded && playLast != null && playLast >= 1;
-  const playTitle = !expanded ? t("longTerm.intraday.playNeedsDay") : st.playing ? t("longTerm.bar.pause") : t("longTerm.intraday.play");
+  const playTitle = !expanded ? t("longTerm.intraday.playNeedsDay") : st.playing ? t("longTerm.bar.pause") : t("longTerm.intraday.play", { minutes: intraday.slotMinutes });
   const help = t("longTerm.intraday.help");
   const rawSlotValue = dayDetail?.series?.[slot];
   const slotValue = rawSlotValue != null && Number.isFinite(rawSlotValue) ? rawSlotValue : null;

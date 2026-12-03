@@ -14,7 +14,8 @@ import {
 } from "./freewayGantryReplayTypes";
 import { freewayGantrySnapshot, requestFreewayGantryReload, subscribeFreewayGantry } from "./freewayGantryReplayStore";
 import {
-  getLongTermSlot, hasLongTermSelection, longTermBarStore, periodsOf, selectionOf, useLongTermBarState, useLongTermSlot,
+  getLongTermSlot, hasLongTermSelection, intradayLeadMoment, longTermBarStore, notifyIntradayMoment, periodsOf,
+  registerIntradayMoment, selectionOf, useLongTermBarState, useLongTermSlot,
   type LongTermBarState,
 } from "../state/longTermBarStore";
 import type { IntradayDayInfo, IntradayDays, IntradayDetail } from "./longTermIntraday";
@@ -28,6 +29,11 @@ function latestDate(index: FreewayGantryIndex | null): string | null {
 
 /** 時間條選到的那一天（西元 YYYY-MM-DD）；index 還沒讀到且沒選過回 null */
 export function freewayGantryEffectiveDate(st: LongTermBarState, index: FreewayGantryIndex | null): string | null {
+  // 和其他「可展開成當天」圖層同開、對方帶頭時，跟它同一天（FWY-5）
+  return intradayLeadMoment(KEY)?.date ?? ownDate(st, index);
+}
+
+function ownDate(st: LongTermBarState, index: FreewayGantryIndex | null): string | null {
   if (hasLongTermSelection(st, KEY)) {
     const [a] = selectionOf(st, KEY);
     return periodsOf(KEY)[a]?.start ?? null;
@@ -37,6 +43,13 @@ export function freewayGantryEffectiveDate(st: LongTermBarState, index: FreewayG
 
 /** 當天要畫的格子：沒指定＝最後一個有資料的格子 */
 export function freewayGantryEffectiveSlot(slot: number | null, day: Pick<FreewayGantryDay, "slots" | "lastSlotWithData"> | null): number {
+  // 對方帶頭時：同一個當天分鐘換成 5 分鐘格（FWY-5）
+  const lead = intradayLeadMoment(KEY);
+  if (lead) return Math.max(0, Math.min((day?.slots ?? 288) - 1, Math.floor(lead.minute / 5)));
+  return ownSlot(slot, day);
+}
+
+function ownSlot(slot: number | null, day: Pick<FreewayGantryDay, "slots" | "lastSlotWithData"> | null): number {
   if (!day) return Math.max(0, slot ?? 0);
   const fallback = day.lastSlotWithData >= 0 ? day.lastSlotWithData : day.slots - 1;
   return Math.max(0, Math.min(day.slots - 1, slot ?? fallback));
@@ -46,6 +59,18 @@ export function freewayGantryEffectiveSlot(slot: number | null, day: Pick<Freewa
 export function freewayGantryCurrentSlot(day: FreewayGantryDay | null): number {
   return freewayGantryEffectiveSlot(getLongTermSlot(KEY), day);
 }
+
+// 本層帶頭時給其他層讀的時刻（只看自己的選取）；自己的資料載入後時刻可能變，通知跟隨層（FWY-5）
+registerIntradayMoment(KEY, () => {
+  const s = freewayGantrySnapshot();
+  const date = ownDate(longTermBarStore.getSnapshot(), s.index);
+  if (!date) return null;
+  const day = s.day && s.day.date === date ? s.day : null;
+  const slot = getLongTermSlot(KEY);
+  if (slot == null && !day) return null;
+  return { date, minute: ownSlot(slot, day) * 5 };
+});
+subscribeFreewayGantry(() => notifyIntradayMoment());
 
 const daysCache = new WeakMap<FreewayGantryIndex, IntradayDays>();
 const LOADING: IntradayDays = { status: "loading", byDate: new Map(), latestDate: null };

@@ -7,6 +7,7 @@ import { UST_SOURCE_INFO } from "./ustDataLayers";
 import { US_SOURCE_INFO } from "./usDataLayers";
 import type { LayerSourceInfo, SourceText } from "./layerSourceInfo";
 import { extensibleRecord } from "../countries/slots";
+import { WORLD_SKI_SOURCE_INFO } from "./worldSkiSpecs";
 
 export const LAYER_SOURCE_INFO_DATA: Record<string, LayerSourceInfo> = extensibleRecord("layerSourceInfo", {
   ...US_SOURCE_INFO,
@@ -384,6 +385,7 @@ export const LAYER_SOURCE_INFO_DATA: Record<string, LayerSourceInfo> = extensibl
   riverRpiStations: { org: { key: "popup.environmentLayer.srcRiverStations" }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/6078", from: "popup" },
   riversideTreesTaipei: { org: "台北市政府工務局水利工程處 — 河濱生態喬木調查", license: "授權未明示", from: "catalog" },
   freewayGantryReplay: { org: "交通部高速公路局「交通資料庫」", license: "政府資料開放授權條款－第 1 版", url: "https://tisvcloud.freeway.gov.tw/history/TDCS/", attribution: ["© OpenStreetMap contributors"], notes: ["線形：OpenStreetMap（ODbL 1.0）；門架座標：高公局國道計費門架座標及里程牌價表"], from: "legend" },
+  freewayCmsReplay: { org: "交通部高速公路局「交通資料庫」motc20 CMS", license: "政府資料開放授權條款－第 1 版", url: "https://tisvcloud.freeway.gov.tw/history/motc20/CMS/", notes: ["每 10 分鐘抽一個快照（看板會輪播，只抓到輪到的那一則）；看板座標用當天 CMS 靜態檔，座標缺漏的看板不畫", "類別碼為高公局原始 Message/Type，官方代碼表未取得，名稱依內容歸納"], from: "legend" },
   roadCongestion: { org: "公路局（THB）+ 各縣市府，由 TDX 統一介接", license: "OGDL-Taiwan-1.0", url: "https://1968.freeway.gov.tw/", from: "catalog" },
   roadEvents: { org: "高速公路局 / 公路局 / 各縣市道管中心 → 交通部 TDX", license: "政府資料開放授權條款 1.0（OGDL-Taiwan-1.0）", url: "https://tdx.transportdata.tw/api-service/swagger", from: "catalog" },
   safetyAlerts: { org: "國家災害防救科技中心（NCDR, National Science and Technology Center for Disaster Reduction）", license: "政府公開告警訊息（CAP-TW）", url: "https://alerts.ncdr.nat.gov.tw/JSONAtomFeeds.ashx", from: "catalog" },
@@ -527,6 +529,7 @@ export const LAYER_SOURCE_INFO_DATA: Record<string, LayerSourceInfo> = extensibl
   wfTransfer: { org: "桃園市、高雄市、台北市、環境部、新北市、台中市、嘉義縣、台南市等", license: "OGDL-Taiwan-1.0", url: "https://data.gov.tw/dataset/76756", from: "catalog" },
   wildlifeProtectedAreas: { org: { "zh-TW": "農業部林業及自然保育署", en: { key: "enum.atlasOrg.forestry" }, ja: { key: "enum.atlasOrg.forestry" } }, license: { key: "popup.environmentLayer.licenseGov" }, from: "legend" },
   windField: { org: "NOAA NCEP / US National Weather Service", license: "Public Domain（美國政府著作）", url: "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.${CYCLE}/atmos", from: "catalog" },
+  ...WORLD_SKI_SOURCE_INFO,
   worldTrashDebris: { org: "Outerview（outerview.ai，一人商業新創，HF 組織僅 1 位成員）", license: "CC BY 4.0（署名 Outerview）", url: "https://huggingface.co/datasets/Outerview/global-trash-and-debris-index", from: "catalog" },
   wraCentralDrainage: { org: { "zh-TW": "經濟部水利署", en: { key: "enum.atlasOrg.wra" }, ja: { key: "enum.atlasOrg.wra" } }, license: { key: "popup.environmentLayer.licenseGov" }, from: "legend" },
   wraDisasterCctv: { org: { "zh-TW": "經濟部水利署", en: { key: "enum.atlasOrg.wra" }, ja: { key: "enum.atlasOrg.wra" } }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/36687", asOf: "2026-11-09", from: "popup" },

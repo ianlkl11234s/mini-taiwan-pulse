@@ -45,6 +45,7 @@ import {
   ProvincialRoadPanel, HighwayPanel, CyclingRoutePanel,
 } from "./roadPanels";
 import { FreewayGantryReplayPanel } from "./freewayGantryReplayPanels";
+import { FreewayCmsReplayPanel } from "./freewayCmsReplayPanels";
 import { AqiStationPanel, MicroSensorPanel, TemperatureGridPanel, RasterProbePanel } from "./airPanels";
 import {
   WasteFacilityPanel, WasteDisposalPointPanel, WasteCleaningSquadPanel, WasteStopsStaticPanel,
@@ -167,6 +168,7 @@ import {
 } from "./harmReductionPanels";
 import { HighwayDisasterPanel, LandslideAnnualPanel, LandslideDodAreaPanel, LandslideDodImpactPanel } from "./landslidePanels";
 import { ATLAS_HEADER_LABELS, ATLAS_PANELS } from "./atlasPanels";
+import { WORLD_SKI_HEADER_LABELS, WORLD_SKI_PANELS } from "../../layers/hosts/worldSkiHosts";
 import { AccessibleParkFacilitiesPanel, PublicLifeOsmPanel, DisasterShelterPanel, NationalParkPanel, PublicLifeOsmCoveragePanel } from "./publicLifePanels";
 
 export interface PanelProps {
@@ -289,6 +291,7 @@ export const PANEL_REGISTRY: Partial<Record<FeatureInfo["layerType"], FC<PanelPr
   roadCongestion: RoadCongestionPanel,
   freewayCongestion: FreewayCongestionPanel,
   freewayGantryReplay: FreewayGantryReplayPanel,
+  freewayCmsReplay: FreewayCmsReplayPanel,
   provincialRoad: ProvincialRoadPanel,
   highway: HighwayPanel,
   cyclingRoute: CyclingRoutePanel,
@@ -428,6 +431,7 @@ export const PANEL_REGISTRY: Partial<Record<FeatureInfo["layerType"], FC<PanelPr
   temperatureGrid: TemperatureGridPanel,
   worldTrashDebris: WorldTrashDebrisPanel,
   coralReefDistribution: CoralReefPanel,
+  ...WORLD_SKI_PANELS,
   allenCoralAtlas: AllenCoralAtlasPanel,
   // 土壤液化 owner-only（6 個弱層共用一個 panel 工廠，依圖層決定深度）
   soilLiquefactionPotential: SoilLiquefactionPotentialPanel,
@@ -743,6 +747,7 @@ export const HEADER_LABELS = extensibleRecord("featureHeaderLabels", {
   roadCongestion: "省道路況",
   freewayCongestion: "國道壅塞",
   freewayGantryReplay: "國道車速回放",
+  freewayCmsReplay: "國道看板文字回放",
   provincialRoad: "省道",
   highway: "國道",
   cyclingRoute: "自行車道",
@@ -946,6 +951,7 @@ export const HEADER_LABELS = extensibleRecord("featureHeaderLabels", {
   temperatureGrid: "溫度網格",
   worldTrashDebris: "垃圾與殘骸觀測 Trash & Debris Observations",
   coralReefDistribution: "珊瑚礁歷史分布 Historical Coral Reefs",
+  ...WORLD_SKI_HEADER_LABELS,
   allenCoralAtlas: "珊瑚礁棲地分類 Allen Coral Atlas（私人研究）",
   aisstreamVessel: "AISStream 船舶",
   gfwVesselPresence: "GFW 舊版每日船舶（歷史）",

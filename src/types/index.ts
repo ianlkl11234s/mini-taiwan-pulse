@@ -280,6 +280,7 @@ export type ExpandableLayerKey =
   | "roadEvents"
   | "roadCongestion"
   | "freewayGantryReplay"
+  | "freewayCmsReplay"
   | "busLive"
   | "waterBasins"
   | "waterRivers"
@@ -473,6 +474,7 @@ export type ExpandableLayerKey =
   // 🌍 世界 World
   | "worldTrashDebris"
   | "coralReefDistribution"
+  | "worldSkiAreas" | "worldSkiRuns" | "worldSkiLifts"
   | "allenCoralAtlas"
   | "soilLiquefactionPotential" | "weakSoilClay0To5" | "weakSoilSand0To5" | "weakSoilClay5To10" | "weakSoilSand5To10" | "weakSoilClay10To20" | "weakSoilSand10To20" | "liquefactionMonitoringSites"
   | "bssNationalBridgePreview" | "bssNationalBridgePointsPreview" | "bridgeResilienceTwinCity" | "busCrowdingSim" | "transitReachGrid" | "transitReachPlayback" | "transitAccessGrid" | "transitAccessPlayback" | "freewayTdcsSim"
@@ -867,7 +869,7 @@ export interface FeatureInfo {
     | "fire119Live" | "pbsRoadEventsLive"
     | "dengueCluster" | "navNotice" | "tideSwellAlert"
     | "aisstreamVessel" | "gfwVesselPresence" | "gfwHourlyGrid" | "gfwHourlyTrack" | "gfwFishingEffort" | "gfwDarkVessel"
-    | "roadEvent" | "roadCongestion" | "freewayCongestion" | "freewayGantryReplay"
+    | "roadEvent" | "roadCongestion" | "freewayCongestion" | "freewayGantryReplay" | "freewayCmsReplay"
     | "provincialRoad" | "highway" | "cyclingRoute" | "railRoutes"
     | "fireEvent" | "fireStation" | "fireHydrant" | "fireIsochrone"
     | "livestockFarm" | "livestockSlaughter" | "livestockFeed" | "livestockMarket"
@@ -1056,6 +1058,7 @@ export interface FeatureInfo {
     // 🌍 世界 World（Outerview 全球垃圾殘骸點）
     | "worldTrashDebris"
     | "coralReefDistribution"
+    | "worldSkiAreas" | "worldSkiRuns" | "worldSkiLifts"
     | "allenCoralAtlas"
     // 🌍 世界 World（日本宗教設施三個獨立來源）
     | "jpWaterFloodHazard"
@@ -1665,6 +1668,8 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   roadEvents: boolean;    // TDX 即時路況（live_freeway/highway/city + event_city 預告）
   /** 國道車速回放（FWY-1）：ETC 門架間 5 分鐘車速＋門架車流量，每日一包、跟時間軸 */
   freewayGantryReplay: boolean;
+  /** 國道看板文字回放（FWY-5）：CMS 看板每 10 分鐘快照的訊息類別＋文字，每日一包、跟長期時間條 */
+  freewayCmsReplay: boolean;
   roadCongestion: boolean; // 省道路況 v1（TDX live_highway；PMTiles 幾何 + feature-state 染色）
   cwaCloudImagery: boolean;
   cwaRadarImagery: boolean;
@@ -2039,6 +2044,7 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   pollutionSite: boolean;       // 污染場址（EMS_S_07；8,253；S4 確認污染）
   // ── 🌍 世界 WORLD ──
   worldTrashDebris: boolean;    // 全球垃圾殘骸（Outerview，~25k Point，region+id；點密度反映 Mapillary 街景覆蓋，CC-BY-4.0）
+  worldSkiAreas: boolean; worldSkiRuns: boolean; worldSkiLifts: boolean; // 全球滑雪三層（OSM 經 OpenSkiMap；DISPLAY_ONLY）
   coralReefDistribution: boolean; // 全球暖水珊瑚礁歷史基線（v4.1；DEV 本地研究；非健康／白化）
   allenCoralAtlas: boolean; // Allen Coral Atlas 淺海棲地／礁體地形（私人研究；非健康／物種）
   osmBridgeCarriers: boolean;

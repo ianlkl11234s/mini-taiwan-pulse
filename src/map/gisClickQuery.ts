@@ -92,6 +92,18 @@ export function* gisHitCandidates(map: MapboxMap, point: Point): Generator<GisHi
       features = queried.filter((feature) => isBusCrowdingDrawn(feature.properties?.ov, feature.properties?.t))
         .sort((a, b) => Number(b.properties?.ov ?? -1) - Number(a.properties?.ov ?? -1));
     }
+    if (type === "freewayCmsReplay") {
+      // 國道看板：路況與施工層對其他類別畫半徑 0，但零半徑圈仍會落進容錯框 → 只留真的畫出來的（state.k＝7）；
+      // 主線與高架看板幾乎重疊，取離游標最近的那塊。
+      features = queried
+        .filter((f) => f.layer?.id !== "freeway-cms-event" || (f.state as { k?: number } | undefined)?.k === 7)
+        .map((f) => {
+          const c = f.geometry.type === "Point" ? map.project(f.geometry.coordinates as [number, number]) : point;
+          return { f, d: Math.hypot(c.x - point.x, c.y - point.y) };
+        })
+        .sort((a, b) => a.d - b.d)
+        .map((x) => x.f);
+    }
     if (type === "busCrowdingSimVehicle") {
       // 車點疊在一起時回答負載分級最高的那台（與 circle／symbol-sort-key 讓高級畫在上面一致）。
       features = [...queried].sort((a, b) => Number(b.properties?.cls ?? -1) - Number(a.properties?.cls ?? -1));

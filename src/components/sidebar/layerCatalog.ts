@@ -1031,6 +1031,7 @@ const THEME_CATALOG: ThemeDef[] = [
         layers: [
           fromManifest("freewayCongestion"),
           fromManifest("freewayGantryReplay"),
+          fromManifest("freewayCmsReplay"),
           fromManifest("roadCongestion"),
           fromManifest("roadEvents"),
           fromManifest("pbsRoadEventsLive"),
@@ -2656,6 +2657,14 @@ const THEME_CATALOG: ThemeDef[] = [
         layers: [
           fromManifest("coralReefDistribution"),
           fromManifest("allenCoralAtlas"),
+        ],
+      },
+      {
+        title: "雪地休閒 Winter Recreation",
+        layers: [
+          fromManifest("worldSkiAreas"),
+          fromManifest("worldSkiRuns"),
+          fromManifest("worldSkiLifts"),
         ],
       },
     ],

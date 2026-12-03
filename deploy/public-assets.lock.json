@@ -4442,11 +4442,11 @@
    "s3_key": "deploy-assets/harm_reduction/smoke_free_places_areas_20261201.pmtiles"
   },
   {
-   "path": "public/harm_reduction/smoke_free_places_points_20261203.pmtiles",
-   "bytes": 3297970,
-   "sha256": "a390bd11aef8b8fb7e4f2e8720b9645e2c1930abfed408346c408705254e4149",
+   "path": "public/harm_reduction/smoke_free_places_points_20261204.pmtiles",
+   "bytes": 3331735,
+   "sha256": "b9b534d7f111fe2da8a735aaa38e0e2c86bc11c38098823b6f8aacfe01a2e324",
    "delivery": "r2",
-   "s3_key": "deploy-assets/harm_reduction/smoke_free_places_points_20261203.pmtiles"
+   "s3_key": "deploy-assets/harm_reduction/smoke_free_places_points_20261204.pmtiles"
   },
   {
    "path": "public/harm_reduction/smoking_cessation_providers.geojson",
@@ -11881,6 +11881,27 @@
    "sha256": "b9a8b6e0fa151f766c0c3ec71589a3c21ab89c3253124b4cc59d9b06c792c227",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/vn_water_supply.pmtiles"
+  },
+  {
+   "path": "public/world/world_ski_areas.pmtiles",
+   "bytes": 31608461,
+   "sha256": "640255324d0708055dcf844a6b9480b9cd8d824dfcd419af1e0f7a1fecb83f8f",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/world_ski_areas.pmtiles"
+  },
+  {
+   "path": "public/world/world_ski_lifts.pmtiles",
+   "bytes": 27310136,
+   "sha256": "48e7d8e504588120f8a379d5b07050e58807e314e560ff8cd41bab92945a5199",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/world_ski_lifts.pmtiles"
+  },
+  {
+   "path": "public/world/world_ski_runs.pmtiles",
+   "bytes": 148241114,
+   "sha256": "5101182b03bee28c43e7e528dd5a2832da45330e159369a0d6aac14fa95ca990",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/world_ski_runs.pmtiles"
   }
  ]
 }

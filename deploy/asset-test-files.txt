@@ -178,7 +178,7 @@ public/harm_reduction/needle_points.geojson
 public/harm_reduction/offender_aftercare_offices.geojson
 public/harm_reduction/prep_service_sites.geojson
 public/harm_reduction/smoke_free_places_areas_20261201.pmtiles
-public/harm_reduction/smoke_free_places_points_20261203.pmtiles
+public/harm_reduction/smoke_free_places_points_20261204.pmtiles
 public/harm_reduction/smoking_cessation_providers.geojson
 public/harm_reduction/therapeutic_communities.geojson
 public/hazards/debris_flow_catchments_115.pmtiles
@@ -332,3 +332,6 @@ public/world/jp_national_parks_moe_r7_points.pmtiles
 public/world/jp_natural_park_areas_ksj_2015_points.pmtiles
 public/world/jp_wildlife_protection_areas_moe_r7.pmtiles
 public/world/jp_wildlife_protection_areas_moe_r7_points.pmtiles
+public/world/world_ski_areas.pmtiles
+public/world/world_ski_lifts.pmtiles
+public/world/world_ski_runs.pmtiles

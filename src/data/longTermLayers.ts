@@ -21,7 +21,7 @@ import type { LongTermKind, LongTermSpec } from "./layerLongTerm";
 export const LONG_TERM_BAR_KINDS: ReadonlySet<LongTermKind> = new Set<LongTermKind>(["event", "dailyValue"]);
 
 /** 已接上時間條資料的圖層（各層的讀檔與地圖接線另寫；見 components/longTermBar/adapters）。 */
-export const LONG_TERM_BAR_ADAPTERS: ReadonlySet<ManifestKey> = new Set<ManifestKey>(["fireEvents", "freewayGantryReplay"]);
+export const LONG_TERM_BAR_ADAPTERS: ReadonlySet<ManifestKey> = new Set<ManifestKey>(["fireEvents", "freewayGantryReplay", "freewayCmsReplay"]);
 
 /** 完整規格（細節分層等）只在 manifest；外國圖層 P5 後要等國家包。索引只提供類別與旗標。 */
 export function longTermSpecOf(key: string): LongTermSpec | null {

@@ -79,6 +79,50 @@ export function useLongTermSlot(key: string): number | null {
   return useSyncExternalStore(subscribeLongTermSlot, get, get);
 }
 
+// ── 兩個以上「可展開成當天」的圖層同開：跟著帶頭的圖層（站主 2026-12-03，FWY-5） ──
+// 一次只有一條時間條（帶頭＝開著的、最後打開的那層，同 resolveLongTermView 的 barKey 規則）。
+// 其他層不改自己的選取，而是讀帶頭層「解出來的」日期與當天第幾分鐘，換算成自己的格：floor(分鐘 ÷ 自己的格長)。
+// 帶頭層的日期沒有檔＝跟隨層畫「沒有資料」，不找最近的一天。帶頭層關掉後，跟隨層回到自己的選取。
+export interface IntradayMoment { date: string; minute: number }
+const momentGetters = new Map<string, () => IntradayMoment | null>();
+/** 各「可展開成當天」圖層登記：不經 React 回傳自己目前解出的日期與當天分鐘（還解不出回 null） */
+export function registerIntradayMoment(key: string, get: () => IntradayMoment | null): void {
+  momentGetters.set(key, get);
+}
+const isVisible = (k: string) => !!layerVisibilityStore.getVisibility(k as Parameters<typeof layerVisibilityStore.getVisibility>[0]);
+/** 帶頭的圖層：已登記、開著、最後打開 */
+export function intradayLeadKey(): string | null {
+  let best: string | null = null;
+  let bestOrder = -1;
+  for (const k of momentGetters.keys()) {
+    if (!isVisible(k)) continue;
+    const o = state.openedAt[k] ?? 0;
+    if (o > bestOrder) { best = k; bestOrder = o; }
+  }
+  return best;
+}
+/** 跟隨層讀帶頭層的時刻；自己帶頭、或帶頭層還解不出時回 null（用自己的選取） */
+export function intradayLeadMoment(self: string): IntradayMoment | null {
+  const lead = intradayLeadKey();
+  return lead && lead !== self ? momentGetters.get(lead)?.() ?? null : null;
+}
+let lastLead: string | null = null;
+let lastMoment = "";
+/**
+ * 帶頭層自己的資料載入後（index、當天檔）解出的時刻可能改變，但沒有經過本 store：
+ * 由該層呼叫，時刻真的變了才通知跟隨層（兩組訂閱都通知）。
+ */
+export function notifyIntradayMoment(): void {
+  const lead = intradayLeadKey();
+  const m = lead ? momentGetters.get(lead)?.() ?? null : null;
+  const sig = `${lead}|${m?.date}|${m?.minute}`;
+  if (sig === lastMoment && lead === lastLead) return;
+  lastLead = lead;
+  lastMoment = sig;
+  emit({ ...state });
+  slotListeners.forEach((fn) => fn());
+}
+
 /** 這層是否有明確選過期別（可展開成當天的圖層，沒選過時由圖層決定「最新一天」） */
 export function hasLongTermSelection(s: LongTermBarState, key: string): boolean {
   return !!s.selection[key];
@@ -207,7 +251,7 @@ export const longTermBarStore = {
   },
   /** 測試用 */
   reset() {
-    stopPlaying(); seq = 0; prevOn = null; trackingPaused = false;
+    stopPlaying(); seq = 0; prevOn = null; trackingPaused = false; lastLead = null; lastMoment = "";
     slots.clear();
     emit({ selection: {}, playing: false, speed: LONG_TERM_DEFAULT_SPEED, openedAt: {}, pinned: null, expanded: {} });
   },
@@ -237,7 +281,11 @@ export function trackOpened(isOn: (key: string) => boolean): void {
   emit({ ...state, openedAt, pinned: opened.length === 1 ? null : state.pinned });
 }
 
-const readVisibility = () => trackOpened((k) => !!layerVisibilityStore.getVisibility(k as Parameters<typeof layerVisibilityStore.getVisibility>[0]));
+const readVisibility = () => {
+  trackOpened(isVisible);
+  // 開關圖層可能換了帶頭層（例如關掉帶頭層）：跟隨層要重讀時刻
+  if (intradayLeadKey() !== lastLead) notifyIntradayMoment();
+};
 
 /**
  * 暫停／恢復「最後打開」追蹤（時間條所在的即時時間軸卸載＝進歷史模式時暫停）。
