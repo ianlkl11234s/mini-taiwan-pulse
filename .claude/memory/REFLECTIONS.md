@@ -2490,3 +2490,19 @@ DATA_SCOPE（12 assets＋coverage＋privacy boundary）／PRINCIPLES（wrap-up v
 ### Memory output
 
 - `STATUS.md` v2.53.0 發版後一行改為 583 已套、coral-private 已重建（原寫未套，與 BACKLOG 第 8 批矛盾）。
+
+## 2026-12-02～03 全球滑雪三層（OpenSkiMap）
+
+### What happened
+
+- 站主同意把滑雪擴成全球（森林不做）。worldSkiAreas／Runs／Lifts 放「全球環境›雪地休閒」、DISPLAY_ONLY：公開雪場 4,794＋推估點 5,189（sources 空、由 OSM 雪道推得，逐筆查無名稱／Skimap 內容）、雪道 217,862、纜車 33,414；Skimap-only 2,478 剔除。analytics #527、pulse-data #192、mini #1365 合併，R2 三檔 207 MB 讀回一致；未發版。日韓三層依站主「甲」先並存（BACKLOG WORLD-SKI-1）。
+
+### Lessons
+
+- 從單國擴到全球前，先算授權可用比例再回答「適不適合」：日本 Skimap-only 33%，全球 61%（多為營運中），公開層只剩約四成雪場，這要在動工前講，不是做完才發現。
+- 依 OSM id 取原始 tag，國家級用 Geofabrik PBF，全球改 Overpass 批次查（公開端點常 502，約 1.5 小時）；不要為了名稱下載 planet。
+- 派需要開地圖截圖的 mini worker 前，先請站主建好 worktree 的金鑰設定檔 symlink；這次 worker 自己建被 secret-guard 擋，截圖延後一輪。
+
+### Memory output
+
+- `STATUS.md` 加 develop 待發版段（#1365）；BACKLOG WORLD-SKI-1／2 已隨 #1365 寫入。
