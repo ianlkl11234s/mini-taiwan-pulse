@@ -8,6 +8,7 @@
 ## develop 待發版（未發布，2026-12-03）
 
 - #1365 全球滑雪三層（worldSki*，DISPLAY_ONLY）：develop `ba27b0fa3`，CI 綠；R2 `site/world/world_ski_{areas,runs,lifts}.pmtiles` 已上傳並讀回大小一致（31,608,461／148,241,114／27,310,136 bytes）；analytics #527、pulse-data #192 已合。正式站未驗（`pulse-facts prod` 12-03 仍為 2.53.0）。
+- #1360 禁菸場所補定位 69 點（`smokeFreePlaces` 改指 `smoke_free_places_points_20261204.pmtiles`，S3 deploy-assets 已上傳 3,331,735 bytes，未另讀回）；倉庫 `ds_poi_smoke_free_places`（10,734 列）與事故兩表（403,050／320,103 列，已移除 monthly_completeness）12-03 重發包（pulse-data #191），尚未 assemble_store（隨發版）。道路挖掘 #1359 未合（見 PROJECTS 12-04）。
 - 下一步：站主拍板發版；發版後在正式站開全球滑雪三層目視；之後 BACKLOG WORLD-SKI-1（併掉日韓公開三層）、WORLD-SKI-2（日本 z9+ 雪道與森林撞色）。
 
 ## 2026-12-02：v2.53.0（已發布）
