@@ -8,6 +8,11 @@ await loadAllPacks();
 describe("GIS_LAYERS 點擊順序（first-hit-wins）", () => {
   const order = (type: string) => GIS_LAYERS.findIndex((entry) => entry.type === type);
 
+  it("國道看板點排在國道車速回放前面（站主 2026-12-03：點到看板先出看板）", () => {
+    expect(order("freewayCmsReplay")).toBeGreaterThanOrEqual(0);
+    expect(order("freewayCmsReplay")).toBeLessThan(order("freewayGantryReplay"));
+  });
+
   it("大面積面層（國家公園、公共生活覆蓋）排在道路、站點與 POI 之後", () => {
     for (const area of ["nationalParks", "publicLifeOsmCoverage"]) {
       for (const detail of ["roadCongestion", "visitorCentres", "submarineCable", "landingStation"]) {
