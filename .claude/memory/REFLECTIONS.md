@@ -2506,3 +2506,19 @@ DATA_SCOPE（12 assets＋coverage＋privacy boundary）／PRINCIPLES（wrap-up v
 ### Memory output
 
 - `STATUS.md` 加 develop 待發版段（#1365）；BACKLOG WORLD-SKI-1／2 已隨 #1365 寫入。
+
+## 2026-12-02～03 30 天地圖挑戰 Day 24、25、27 補寫文章
+
+### What happened
+
+- 依 HANDOFF 補三篇挑戰文章：三個 sonnet worker 各寫一篇（最多兩個同時），sitemap、llms.txt、CHANGELOG、article-plan 由主 agent 最後統一登記；PR #1366 CI 綠、待合併。
+
+### Lessons
+
+- worker 自算的數字要主 agent 抽查口徑。Day 24 初稿寫「純開車 33.9%」高於「台鐵＋開車 33.1%」，查出是模型讓鐵道組合多算 5 分鐘取車，比較基準要選同口徑（改寫成「加高鐵約 1.8 倍」）。
+- 三篇並行寫時，同一資料的授權寫法會分歧（一篇寫條款、一篇寫未核對、一篇寫待確認）；以站上已發布文章的寫法為準統一（TDX＝政府資料開放授權條款第 1 版）。
+- 原型截圖要放大檢查邊緣，這次有一張殘留控制面板。
+
+### Memory output
+
+- `docs/PROJECTS.md` 30 天地圖挑戰列。
