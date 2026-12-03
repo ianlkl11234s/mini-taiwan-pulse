@@ -3,7 +3,8 @@ import { ROAD_DRIVE_PAINT_COLORS } from "../../map/layerPaintColors";
 import { HISTORICAL_FLIGHT_COLORS } from "../../data/historicalFlightTrailsTypes";
 import { LegendNote, LegendRow, LegendTitle, SwatchDot, SwatchLine, SwatchSquare, useLegendTheme } from "./legendKit";
 import { COLORS, RADIUS, FONT_SIZE } from "../../styles/designTokens";
-import { ROAD_CONGESTION_COLORS } from "../../data/roadCongestionLoader";
+import { useSyncExternalStore } from "react";
+import { ROAD_CONGESTION_COLORS, roadCongestionShownStore, slotLabel } from "../../data/roadCongestionLoader";
 import { CONGESTION_COLORS, CONGESTION_LABELS } from "../../data/freewayLoader";
 import { type LayerVisibility } from "../../types";
 import { oneOfParam, paramBool, paramStr, useLayerParams } from "../../layers/layerParamsAccess";
@@ -348,6 +349,7 @@ export function RoadEventsLegend() {
 
 export function RoadCongestionLegend() {
   const { t } = useLocale();
+  const shown = useSyncExternalStore(roadCongestionShownStore.subscribe, roadCongestionShownStore.get);
   const items = [
     { level: 1, label: t("legend.transport.roadCongSmooth") },
     { level: 2, label: t("legend.transport.roadCongBusy") },
@@ -372,6 +374,11 @@ export function RoadCongestionLegend() {
       <div style={{ fontSize: FONT_SIZE.xs, color: COLORS.textFaint, marginTop: 4 }}>
         {t("legend.transport.roadCongNote")}
       </div>
+      {shown && (
+        <div style={{ fontSize: FONT_SIZE.xs, color: COLORS.textMuted, marginTop: 4 }}>
+          {t(shown.clamped ? "legend.transport.roadCongShownLatest" : "legend.transport.roadCongShown", { time: `${shown.date} ${slotLabel(shown.slot)}` })}
+        </div>
+      )}
     </div>
   );
 }

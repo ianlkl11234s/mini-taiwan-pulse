@@ -67,7 +67,7 @@
 | 9 | Urban-rural | mapchallenge-2026-day09-urban-rural | analysis | 已合併（#1101） | 2026-11-09 | 圖層隨 v2.34.0 上線 |
 | 10 | Prompting only | mapchallenge-2026-day10-prompting-only | making | 已合併（#1101） | 2026-11-10 | 成果是 tw-gis-map-kit Plugin；示範地圖無公開網址，圖用 GitHub 頁 |
 | 11 | Senses: Sound | mapchallenge-2026-day11-city-soundscape | analysis | 已合併（#1222） | 2026-11-11 | 站主 11-24 決定先發實驗紀錄版：圖用研究階段截圖、文中寫明尚未上線；聲景圖層上線後補正式站截圖與位置 |
-| 12 | Power | mapchallenge-2026-day12-election-events | analysis | 草稿（drafts/） | 2026-11-12 | 選舉活動圖層站主限定；選後（11-28）決定開放再發 |
+| 12 | Power | mapchallenge-2026-day12-election-events | analysis | PR 待合（#1285） | 2026-11-12 | 2026-11-30 圖層改公開（#1284）；數字用最終版（截至 11-28，1,748 場）重算；截圖用本機 dev 公開版畫面 |
 | 13 | Interactions | mapchallenge-2026-day13-interactions | making | 已合併（#1101） | 2026-11-13 | 左右比較、多年份並排隨 v2.36.0 上線 |
 | 14 | Borgesian map | — | — | — | — | 2026-11-17 同步結果中沒有對應貼文 |
 | 15 | Inside out | — | — | — | — | 2026-11-17 同步結果中沒有對應貼文 |
@@ -79,6 +79,9 @@
 | 21 | OpenStreetMap | mapchallenge-2026-day21-osm-road-history | analysis | 已合併（#1222） | 2026-11-21 | 圖層隨 v2.43.0 上線；文內附 map-atelier 有聲動畫 |
 | 22 | Projections | mapchallenge-2026-day22-projections | making | 已合併（#1222） | 2026-11-22 | Flight Arc 投影切換（v3.9.0 上線，正式站截圖）；FR24 授權〔待確認〕；站主 11-24 決定收進挑戰系列 |
 | 23 | Senses: Taste | mapchallenge-2026-day23-taste | analysis | 已合併（#1222） | 2026-11-23 | 已上線兩層有截圖；國外三層在 develop，發版後補截圖 |
+| 24 | Network | mapchallenge-2026-day24-network | analysis | 已合併（#1366） | 2026-11-24 | 已上線圖層的正式站截圖；文長約 5,000 字（方法詳寫，站主 12-03 決定不縮） |
+| 25 | Is this a map? | mapchallenge-2026-day25-transit-terrain | making | 已合併（#1366） | 2026-11-25 | 研究原型未上線，圖用本機原型截圖（站主 12-03 同意）；45 分鐘水位面積 321 km² 為畫面讀數〔待確認〕 |
+| 27 | New Tool | mapchallenge-2026-day27-new-tool | making | 已合併（#1366） | 2026-11-27 | map-atelier 六段精華剪輯，文內附 90 秒有聲影片；防災資訊網水情 API 使用條款查無公開條款〔待確認〕 |
 
 ## 新文章要決定的事
 
@@ -101,3 +104,6 @@
 - 2026-11-19：Day 18 隨 #1103 合併，統計圖層 #1104 同批合併。
 - 2026-11-24：Day 2、11、19、20、21、22、23 開寫（Day 11 從草稿搬出、Day 12 仍等選後）；授權類〔待確認〕依站主規則「沒有明確說不能用就當可以」移除；挑戰文章標題統一以「Day N - 」開頭（站主要求）。
 - 2026-11-24：Day 2、11、19–23 隨 #1222 合併到 develop，等下次發版；標題統一「Day N - 」同批。
+- 2026-11-30：Day 12 選舉活動從草稿搬出（圖層改公開 #1284）；比例用最終資料（1,748 場、比較主體 1,739 場）照同一套定義重算，北北桃民進黨占比 76%→73%、11 月掃街 45%→56%、兩黨共用地點 40→47 處；限制段補 11 月中空窗與集會申請停更。
+- 2026-12-02：Day 24、25、27 補寫（三天都已發 Threads）；Day 27 附精華剪輯影片。
+- 2026-12-03：Day 24、25、27 隨 #1366 合併進 develop，等下次發版上正式站。

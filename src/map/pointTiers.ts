@@ -66,6 +66,7 @@ export const POINT_TIERS: Partial<Record<keyof LayerVisibility, PointTierOrBubbl
   mapchallengeDay23TasteGb: "B", // 30 天地圖挑戰 Day 23 英國店名裡的味道（半徑依六角格家數＝泡泡）
   mapchallengeDay23TasteJp: "B", // 30 天地圖挑戰 Day 23 日本店名裡的味道（半徑依六角格家數＝泡泡）
   mapchallengeDay19Penalties: "B", // 30 天地圖挑戰 Day 19 異味裁罰設施（505 處，半徑依裁罰件數＝泡泡）
+  stormDrainage: "B", // 雨水下水道人孔：半徑＝孔蓋真實尺寸（1:1）
   antiCorruptionOffice: "B", // 廉政署 AAC
   coastGuardStation: "B", // 海巡 Coast Guard
   commonRegistrationAddresses: "B", // 共同登記地址 Shared Address
@@ -176,6 +177,8 @@ export const POINT_TIERS: Partial<Record<keyof LayerVisibility, PointTierOrBubbl
   nuclearEpzEvacuation: "M", // 核電廠集結點與收容處所
   disasterResourceSites: "S", // 救災資源據點
   trafficAccidents2025: "S", // 2025 A1／A2 交通事故
+  trafficAccidents2026: "S", // 2026 A1／A2 交通事故
+  trafficAccidentsTaichungA3: "S", // 臺中 115 年 A3 財損事故
   jpTrafficAccidents2025: "S", // 日本 2025 人身事故（警察庁本票）
   mountainHuts: "M", // 山屋・高山營地 Mountain Huts
   nuclearRadiation: "M", // 核安輻射 Radiation
@@ -187,6 +190,10 @@ export const POINT_TIERS: Partial<Record<keyof LayerVisibility, PointTierOrBubbl
   osmSolarFarms: "M", // None
   osmWindTurbines: "M", // 風機 Wind Turbines
   parkingOnstreet: "M", // 路邊停車 On-street
+  siteStudyM: "M", // 設施研究 M Site Study M
+  siteStudyMRanges: "M", // 設施研究 M・範圍
+  siteStudyMParcels: "M", // 設施研究 M・地塊
+  siteStudyMPast: "M", // 設施研究 M・歷史
   playgrounds: "M", // 遊戲場 Playgrounds
   pollutionSite: "M", // 污染場址 Site
   ports: "M", // 港口 Port
@@ -420,7 +427,7 @@ export const HOOK_POINT_TIERS: Partial<Record<keyof LayerVisibility, PointTierOr
   jpWaterSupplyFacilities: "M", // 上水道相關設施（2010） · src/countries/jp/useJpWaterLayers.ts
   marineObservationCwa: "M", // CWA 海洋觀測站 CWA Marine · src/hooks/useMarineObservationLayer.ts
   marineObservationIsohe: "M", // ISOHE 港區海氣象 ISOHE Port · src/hooks/useMarineObservationLayer.ts
-  aqiMicroSensors: "B", // LASS 微型感測 Micro Sensor · src/hooks/useMicroSensorsLayer.ts
+  aqiMicroSensors: "B", // 微型感測器 Micro Sensors · src/hooks/useMicroSensorsLayer.ts
   powerPoles: "M", // 電桿 Power Poles (2.96M) · src/hooks/usePowerPolesLayer.ts
   rail: "L", // 鐵道列車（R6 段 3 立體效果關的平面點；2026-10-10 升 L） Rail · src/map/flatMovingLayers.ts
   rainGauge: "B", // 資料驅動半徑，2026-09-29 拍板 · 即時雨量 Rain Gauge · src/hooks/useRainGaugeLayer.ts

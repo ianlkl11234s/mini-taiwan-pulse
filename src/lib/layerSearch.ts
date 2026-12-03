@@ -11,6 +11,8 @@ import { onRecordExtended } from "../countries/slots";
 export const LAYER_SEARCH_ALIASES: Partial<Record<ManifestKey, readonly string[]>> = {
   medHospital: ["醫療", "急診", "hospital", "emergency", "台灣"],
   trafficAccidents2025: ["交通事故", "車禍", "A1", "A2", "死傷", "肇因", "traffic accident", "crash", "台灣"],
+  trafficAccidents2026: ["交通事故", "車禍", "A1", "A2", "死傷", "肇因", "115 年", "traffic accident", "crash", "台灣"],
+  trafficAccidentsTaichungA3: ["交通事故", "車禍", "A3", "財損", "臺中", "台中", "traffic accident", "property damage", "Taichung"],
   jpTrafficAccidents2025: ["交通事故", "車禍", "人身事故", "死亡事故", "死傷", "traffic accident", "crash", "日本", "Japan", "警察庁"],
   fireHydrants: ["消防栓", "台水", "自來水", "hydrant", "消防"],
   disasterResourceSites: ["救災資源", "救災物資", "機具", "發電機", "救護車", "整備", "disaster resource"],

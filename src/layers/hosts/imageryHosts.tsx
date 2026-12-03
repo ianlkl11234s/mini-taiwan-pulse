@@ -101,7 +101,7 @@ export const AqiStationsHost: LayerHostComponent = ({ deps }) => {
   return null;
 };
 
-/** LASS 微型感測器（模式 select + 透明度；已取消聚合） */
+/** 微型感測器（模式 select + 透明度；已取消聚合） */
 export const MicroSensorsHost: LayerHostComponent = ({ deps }) => {
   bumpHostRender("useMicroSensorsLayer");
   const values = useLayerParams("aqiMicroSensors");

@@ -4184,7 +4184,7 @@
         "line"
       ],
       "sourceId": "urban-zoning-taipei",
-      "sourceUrl": "./urban/urban_zoning_taipei.pmtiles"
+      "sourceUrl": "./urban/urban_zoning_taipei_20261201.pmtiles"
     },
     "urbanZoningTaipei#2": {
       "dynamicData": null,
@@ -4593,7 +4593,7 @@
         "circle-point"
       ],
       "sourceId": "urban-zoning-taipei-points",
-      "sourceUrl": "./urban/urban_zoning_taipei_points.pmtiles"
+      "sourceUrl": "./urban/urban_zoning_taipei_points_20261201.pmtiles"
     },
     "villageBoundary": {
       "dynamicData": null,

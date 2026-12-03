@@ -4,7 +4,7 @@ import { LAYER_MANIFEST } from "../../../data/layerManifest";
 import { GB_STATISTICS_TAB_THEMES, KR_STATISTICS_TAB_THEMES, CA_STATISTICS_TAB_THEMES, IE_STATISTICS_TAB_THEMES, STATISTICS_TAB_CHOROPLETH_LAYER_KEYS, STATISTICS_TAB_THEMES, withoutStatisticsLayers } from "../layerCatalog";
 import { MAIN_THEMES, getThemeLayerKeys } from "../../IconRailSidebar";
 import { MOBILE_LAYER_PANELS, MOBILE_STATISTICS_ALL_OFF_KEYS } from "../../LayerSidebar";
-import { FRANCE_THEMES, JAPAN_THEMES, LAYER_PANELS, SIMULATION_THEMES, UK_THEMES, KOREA_THEMES, CANADA_THEMES, IRELAND_THEMES, PHILIPPINES_THEMES, VIETNAM_THEMES, THAILAND_THEMES, INDONESIA_THEMES, CHINA_THEMES, WORLD_THEMES, resolveLayerPanel, STATISTICS_MACRO_GROUPS, GB_STATISTICS_MACRO_GROUPS, KR_STATISTICS_MACRO_GROUPS, CA_STATISTICS_MACRO_GROUPS, IE_STATISTICS_MACRO_GROUPS } from "../layerPanels";
+import { FRANCE_THEMES, JAPAN_THEMES, LAYER_PANELS, SIMULATION_THEMES, UK_THEMES, KOREA_THEMES, CANADA_THEMES, IRELAND_THEMES, PHILIPPINES_THEMES, VIETNAM_THEMES, THAILAND_THEMES, INDONESIA_THEMES, UNITED_STATES_THEMES, NORWAY_THEMES, ESTONIA_THEMES, NETHERLANDS_THEMES, SWITZERLAND_THEMES, LUXEMBOURG_THEMES, PUERTO_RICO_THEMES, GUAM_THEMES, CHINA_THEMES, WORLD_THEMES, resolveLayerPanel, STATISTICS_MACRO_GROUPS, GB_STATISTICS_MACRO_GROUPS, KR_STATISTICS_MACRO_GROUPS, CA_STATISTICS_MACRO_GROUPS, IE_STATISTICS_MACRO_GROUPS } from "../layerPanels";
 import { THEMES, TW_STATISTICS_CATALOG_THEMES } from "../layerCatalog";
 import { EDUCATION_METRIC_KEYS, MARINE_STATISTICS_THEME_TITLE, TW_STATISTICS_PLACEMENT, TW_STATISTICS_THEME_TITLES } from "../../../data/statisticsTabThemes";
 import { STATISTICS_RENDER_KEYS } from "../../../data/regionalStatisticsRecipes";
@@ -29,20 +29,20 @@ const ELECTION_KEYS: ReadonlySet<string> = new Set(ELECTION_ENABLED_STATISTICS_K
 
 const EXPECTED_THEME_STRUCTURE = [
   { title: "人口與教育 Population & Education", groups: ["戶籍人口", "年齡結構", "人口動態", "遷徙", "原住民", "外來人口", "教育與少子化", "原住民保留地", "新住民子女就學", "姓氏（戶籍）", "109 年普查常住人口", "原住民族別"] },
-  { title: "醫療與長照 Health & Care", groups: ["醫療與長照", "傳染病", "癌症", "癌症篩檢", "出生健康", "疫苗", "醫療利用", "死因統計", "健保參加"] },
+  { title: "醫療與長照 Health & Care", groups: ["醫療與長照", "傳染病", "癌症", "癌症篩檢", "出生健康", "疫苗", "醫療利用", "死因統計", "健保參加", "身心障礙（健保第五、六類）"] },
   { title: "成癮與減害 Addiction & Harm Reduction", groups: ["疾病（HIV）", "執法（毒品、酒駕、地檢署）", "行為調查（吸菸、檳榔）", "服務據點"] },
   { title: "犯罪與治安 Crime & Safety", groups: ["刑案發生", "詐欺"] },
   { title: "體育運動 Sports", groups: ["體育經費", "運動參與"] },
   { title: "文化與藝文 Culture & Arts", groups: ["街頭藝人"] },
   { title: "政府與開放資料 Government & Open Data", groups: ["開放資料完整度（Day 18 NULL）"] },
   { title: "工作與所得 Work & Income", groups: ["戶籍村里／申報戶", "實際工作所在地", "居住地人力資源調查", "臺北市 12 區（月）"] },
-  { title: "住宅與不動產 Housing & Property", groups: ["住宅存量與使用", "不動產總市值", "臺北市 12 區（月）", "國有資產", "國營事業資產", "行政執行拍賣"] },
-  { title: "財稅與消費 Fiscal & Consumption", groups: ["地方財政", "所得", "營業與消費", "普查", "金融", "公司登記動態", "普查（鄉鎮）", "金融服務可及性"] },
+  { title: "住宅與不動產 Housing & Property", groups: ["住宅存量與使用", "不動產總市值", "臺北市 12 區（月）", "實價登錄（買賣）", "國有資產", "國營事業資產", "行政執行拍賣"] },
+  { title: "財稅與消費 Fiscal & Consumption", groups: ["地方財政", "所得", "營業與消費", "普查", "金融", "公司登記動態", "普查（鄉鎮）", "公司登記與產業", "金融服務可及性"] },
   { title: "公共運輸 Public Transport", groups: ["建置量", "使用與營運", "自行車（臺北市，民國 110 年）", "航空運輸", "運輸補助"] },
   { title: "道路與車輛 Roads & Vehicles", groups: ["車輛登記存量", "道路安全與監測", "駕照與停車"] },
   { title: "交通用地 Transport Land", groups: ["交通用地"] },
   { title: "農林漁牧 Agriculture, Forestry & Fisheries", groups: ["農地與設施", "作物生產", "畜牧用地", "畜牧飼養", "漁業生產", "水產養殖", "森林用地", "農村再生"] },
-  { title: "環境與資源 Environment & Resources", groups: ["用水與供水", "住宅用電", "廢棄物與回收", "水質與污水", "空氣品質", "污染與公害", "環境治理"] },
+  { title: "環境與資源 Environment & Resources", groups: ["用水與供水", "住宅用電", "廢棄物與回收", "水質與污水", "空氣品質", "污染與公害", "環境治理", "國土利用現況", "行動通信基地臺"] },
   { title: "崩塌與水土保持 Landslides & Soil Conservation", groups: ["崩塌", "治山防災工程", "水土保持災害"] },
   { title: "災害風險 Disaster Risk", groups: ["土石流警戒", "社會脆弱度", "遺留坑洞"] },
   { title: MARINE_STATISTICS_THEME_TITLE, groups: ["海洋動物擱淺", "海洋廢棄物"] },
@@ -177,7 +177,7 @@ describe("Layers 與 Statistics 分頁", () => {
     // 愛爾蘭統計的完整目錄主題（人口統計／社經統計）同樣只有統計面。
     const ieStatisticsDataTitles = new Set(THEMES.filter(theme => theme.country === "IE" && theme.groups.every(group => group.layers.every(layer => IE_KEYS.has(layer.key)))).map(theme => theme.title));
     const nonStatisticsTitles = THEMES.filter(theme => !(theme.country === "TW" ? statisticsDataTitles : theme.country === "KR" ? krStatisticsDataTitles : theme.country === "CA" ? caStatisticsDataTitles : theme.country === "IE" ? ieStatisticsDataTitles : gbStatisticsDataTitles).has(theme.title)).map(theme => theme.title).sort();
-    expect([...MAIN_THEMES, ...WORLD_THEMES, ...JAPAN_THEMES, ...FRANCE_THEMES, ...UK_THEMES, ...KOREA_THEMES, ...CANADA_THEMES, ...IRELAND_THEMES, ...PHILIPPINES_THEMES, ...VIETNAM_THEMES, ...THAILAND_THEMES, ...INDONESIA_THEMES, ...CHINA_THEMES, ...SIMULATION_THEMES].map(theme => theme.title).sort()).toEqual(nonStatisticsTitles);
+    expect([...MAIN_THEMES, ...WORLD_THEMES, ...JAPAN_THEMES, ...FRANCE_THEMES, ...UK_THEMES, ...KOREA_THEMES, ...CANADA_THEMES, ...IRELAND_THEMES, ...PHILIPPINES_THEMES, ...VIETNAM_THEMES, ...THAILAND_THEMES, ...INDONESIA_THEMES, ...UNITED_STATES_THEMES, ...NORWAY_THEMES, ...ESTONIA_THEMES, ...NETHERLANDS_THEMES, ...SWITZERLAND_THEMES, ...LUXEMBOURG_THEMES, ...PUERTO_RICO_THEMES, ...GUAM_THEMES, ...CHINA_THEMES, ...SIMULATION_THEMES].map(theme => theme.title).sort()).toEqual(nonStatisticsTitles);
     expect(new Set(MOBILE_STATISTICS_ALL_OFF_KEYS)).toEqual(new Set([...STATISTICS_RENDER_KEYS, ...getThemeLayerKeys(STATISTICS_TAB_THEMES), ...getThemeLayerKeys(GB_STATISTICS_TAB_THEMES), ...getThemeLayerKeys(KR_STATISTICS_TAB_THEMES), ...getThemeLayerKeys(CA_STATISTICS_TAB_THEMES), ...getThemeLayerKeys(IE_STATISTICS_TAB_THEMES)]));
   });
 

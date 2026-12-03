@@ -3,6 +3,8 @@
 // 並同步 src/data/ownerDataAssets.ts（測試逐一比對）。sha256 改變＝內容定址的新物件，舊版本仍留在 bucket 可回滾。
 export const OWNER_DATA_ASSETS = Object.freeze({
   // 畜禽飼養場 13,087 筆（public.get_livestock_farms() 的輸出，2026-11-08 匯出）
+  "jp-ski-areas-skimap": Object.freeze({ filename: "jp_ski_areas_skimap.geojson", size: 63133, sha256: "f554feea47639dd2351826a2a1b9bcc58cc8befd63a7a2423afb0323767ede68" }),
+  "kr-ski-areas-skimap": Object.freeze({ filename: "kr_ski_areas_skimap.geojson", size: 1162, sha256: "6959bc93cda49bd663f8f7dd8e30193ca33aef2aa477e193fecc4c3e8890ea4e" }),
   "livestock-farms": Object.freeze({ filename: "livestock_farms.geojson", size: 4170582, sha256: "74e140009fc62521a0cc86dc65be73c6158b25d47b8fb52f80a220e59878bf81" }),
   // 屠宰場 185 筆（public.get_livestock_slaughterhouses() 的輸出，2026-11-08 匯出）
   "livestock-slaughterhouses": Object.freeze({ filename: "slaughterhouses.geojson", size: 50103, sha256: "56a52c7cfcfcca29214e6eb88a20bcff71938259d3337359baf5608633aafafe" }),
@@ -110,4 +112,9 @@ export const OWNER_DATA_ASSETS = Object.freeze({
   //    來源 taipei-gis-analytics output/uk_rail_darwin/replay/{geometry.json.gz,trips_2026-11-21.json.gz}）──
   "gb-rail-replay-geometry": Object.freeze({ filename: "gb_rail_replay_geometry_20261121.json.gz", size: 907575, sha256: "32c62ec2d5e1fd5b6eee862717dec229ad9453299f41de241bb023f8d4dd26e3" }),
   "gb-rail-replay-trips-20261121": Object.freeze({ filename: "gb_rail_replay_trips_20261121.json.gz", size: 2743026, sha256: "34aaf353dd9c107f41bb2fc69e9ccb5c41cfac2d428ae35059e5d270f956d41b" }),
+  // ── 設施研究 M（2026-11-24，站主限定研究資料；GeoJSON FeatureCollection＋頂層 meta.legend，圖例與 popup 文字都在檔內）──
+  "study-m-sites": Object.freeze({ filename: "study_m_sites.geojson", size: 1210791, sha256: "8c6151fc79f28e2af152776b5eb2494963c73f006282b18eeb3a3855826c5b44" }),
+  "study-m-ranges": Object.freeze({ filename: "study_m_ranges.geojson", size: 405911, sha256: "c37f90dca928284fe4dd1208cf0478482a0c6464f85a0bd89c98cd85b810410b" }),
+  "study-m-parcels": Object.freeze({ filename: "study_m_parcels.geojson", size: 985416, sha256: "b5e4ba8cac547932d22f7146b6f2d98e6e8fb0f798022967a82a92357c6cdaa0" }),
+  "study-m-past": Object.freeze({ filename: "study_m_past.geojson", size: 181978, sha256: "e48542337cacb21f53945af2155faee4a37fcaba4e63d47cc28cfd064d0ca967" }),
 });

@@ -83,7 +83,6 @@ public/geo/pollution_facilities.pmtiles
 public/geo/pollution_penalties.pmtiles
 public/geo/pollution_sites.pmtiles
 public/geo/provincial_road.pmtiles
-public/geo/traffic_accidents_2025.pmtiles
 public/geo/water_basins.geojson
 public/geo/water_canals.pmtiles
 public/geo/water_dams.geojson
@@ -165,7 +164,6 @@ public/urban/street_trees_taipei_diff.pmtiles
 public/urban/tree_pits_taipei_v2.pmtiles
 public/urban/urban_form_grid_500m.pmtiles
 public/urban/urban_zoning_newtaipei.pmtiles
-public/urban/urban_zoning_taipei.pmtiles
 public/water_resources/lakes_ponds_osm.pmtiles
 public/world/ca_admin_boundaries.pmtiles
 public/world/ca_deprivation.pmtiles

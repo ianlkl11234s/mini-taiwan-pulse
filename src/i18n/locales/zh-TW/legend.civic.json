@@ -229,8 +229,10 @@
   "legend.civic.gbCourtTribunal": "審裁處",
   "legend.civic.gbCourtOther": "其他司法服務據點（高等法院分庭、遺囑登記處、執行中心等）",
   "legend.civic.gbCourtsUncovered": "只涵蓋英格蘭與威爾斯；蘇格蘭、北愛爾蘭法院未涵蓋（另有司法體系；蘇格蘭僅有 UK 層級審裁處聽證中心）",
-  "legend.civic.trafficAccidents2025Period": "資料期間 {period}（警政署每月 A1／A2 清冊，以事故去重）",
-  "legend.civic.trafficAccidents2025Note": "A3（僅財損）沒有座標，未納入。與「A1 死亡事故」層（114 年全年檔 1,600 點）來源檔與期間不同，件數不可直接比較。",
+  "legend.civic.trafficAccidents2025Period": "資料期間 {period}（警政署 114 年傷亡道路交通事故資料，以事故去重）",
+  "legend.civic.trafficAccidents2025Note": "A3（僅財損）沒有座標，未納入。114 年 12 個月完整；A1 與「A1 死亡事故」層同為 114 年全年檔（1,600 點）。",
+  "legend.civic.trafficAccidents2026Period": "資料期間 {period}（警政署即時交通事故資料，以事故去重）",
+  "legend.civic.trafficAccidents2026Note": "A3（僅財損）沒有座標，未納入。來源是滾動更新檔，尚未滿一年：A2 月檔只到 11 月 2 日，10 月件數偏少約 2 成（26 個警察機關，其餘月份 27–28 個）；A1 與 A2 截止日不同，各月件數不可直接比較。",
   "legend.civic.tsunamiSirensRow": "海嘯警報臺 · {count}",
   "legend.civic.tsunamiSirensNote": "警政署 2025-12 資料；淡水興仁派出所 1 座缺座標未畫",
   "legend.civic.nuclearEpzNote": "集結點為地方政府規劃（新北、基隆、屏東）；收容處所依村里對應合併，恆春 15 個里對應「各旅宿」泛稱、沒有座標未畫",
@@ -261,5 +263,7 @@
   "legend.civic.gbOsmTileZoom": "縮放 {z} 起顯示",
   "legend.civic.gbOsmNations": "英格蘭 {e}／蘇格蘭 {s}／威爾斯 {w}／北愛爾蘭 {ni}",
   "legend.civic.gbPfNote": "郵局含店內代辦櫃台；法院見「法院」、圖書館見「文化設施」",
-  "legend.civic.govServiceHroNote": "戶政辦公據點：戶政司 7437 的戶政事務所轄下辦公室、辦公處 158 處，位置依地址推定，143 處上圖，另 15 處無法定位未上圖；主所仍以原機關名冊為準。"
+  "legend.civic.govServiceHroNote": "戶政辦公據點：戶政司 7437 的戶政事務所轄下辦公室、辦公處 158 處，位置依地址推定，143 處上圖，另 15 處無法定位未上圖；主所仍以原機關名冊為準。",
+  "legend.civic.taichungA3Period": "資料期間 {period}（臺中市警察局月檔，A3＝僅財損）",
+  "legend.civic.taichungA3Note": "只有臺中市，其他縣市沒有座標資料。事故類別代碼 4（每月約 300 筆）官方代碼表未定義，未納入；A3 多數欄位沒填，空白不補。"
 }

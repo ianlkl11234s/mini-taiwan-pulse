@@ -344,6 +344,8 @@ public/freeway_tdcs/
 # CI-4：public/ 資料檔不進 git（正本 S3、R2 供應；清單 deploy/public-assets.lock.json，新增用 build-public-assets-lock.py add）
 public/**/*.pmtiles
 public/**/*.geojson
+# 領土格欄位包（H3COL1，固定格子大小用 HTTP Range 讀）
+public/geo/h3_territory/*.bin
 public/bus/changhuacounty_bus_routes.json
 public/bus/chiayicounty_bus_routes.json
 public/bus/hsinchucounty_bus_routes.json

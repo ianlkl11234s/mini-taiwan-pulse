@@ -51,6 +51,8 @@
   "legend.transport.roadCongBusy": "Busy",
   "legend.transport.roadCongSlow": "Slightly congested",
   "legend.transport.roadCongJam": "Congested",
+  "legend.transport.roadCongShown": "Showing snapshot: {time}",
+  "legend.transport.roadCongShownLatest": "Showing snapshot: {time} (latest available; newer data not yet updated)",
   "legend.transport.roadCongNote": "v1 covers provincial highways only",
   "legend.transport.cctvTitle": "Road CCTV cameras",
   "legend.transport.cctvCity": "City roads (incl. unclassified)",

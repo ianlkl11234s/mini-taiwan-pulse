@@ -65,6 +65,10 @@ export const THEME_HEATMAP_PALETTE: Readonly<Record<string, PaletteId>> = {
 export const HEATMAP_PALETTE_OVERRIDES: Readonly<Record<string, PaletteId>> = {
   // 泰國第 5 波：學校與幼兒班同為「教育」主題，錯開（2026-11-22）
   thKindergartens: "PuBuGn",
+  // 愛沙尼亞：交通事故與公車站同為「交通」主題，錯開（2026-12-01）
+  eeTrafficAccidents: "YlOrBr",
+  // 荷蘭：交通事故與公車站同為「交通」主題，錯開（2026-12-01）
+  nlTrafficAccidents: "YlOrBr",
   // 印尼：橋梁與地名同為大點層，錯開（2026-11-23）
   idPlaceNames: "PuBuGn",
   // 英國（使用者點名）
@@ -84,6 +88,10 @@ export const HEATMAP_PALETTE_OVERRIDES: Readonly<Record<string, PaletteId>> = {
   provincialRoadMileposts: "tokyo",
   freewayTrafficSigns: "Burg",
   freewayHundredMeterStakes: "oslo",
+  // 自然保育（國道靜態批 2026-11-24）：主題色 batlow 給物種調查點位，路殺、植物調查錯開
+  freewayRoadkill: "rocket",
+  freewayEcoSurveyFlora: "speed",
+  freewayEcoSurveyFauna: "turku",
   // 台灣 醫療
   medAED: "rocket",
   medLTC: "PuBuGn",

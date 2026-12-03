@@ -15,6 +15,8 @@
 .analysis-legend-group .agent-style-legend__bar { display: flex; height: 8px; margin-top: 3px; border-radius: var(--radius-sm); overflow: hidden; }
 .analysis-legend-group .agent-style-legend__bar b { flex: 1 1 0; }
 .analysis-legend-group .agent-style-legend__breaks { display: flex; justify-content: space-around; }
+.analysis-legend-group .agent-style-legend__size { display: flex; align-items: flex-end; gap: 8px; margin-top: 4px; }
+.analysis-legend-group .agent-style-legend__size-labels { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
 .analysis-legend-group .agent-style-legend__bivariate { display: grid; grid-template-columns: auto 42px; grid-template-rows: 42px auto; gap: 2px 4px; align-items: center; margin-top: 3px; }
 .analysis-legend-group .agent-style-legend__y { grid-column: 1; grid-row: 1; }
 .analysis-legend-group .agent-style-legend__grid { grid-column: 2; grid-row: 1; display: grid; grid-template-columns: repeat(3, 14px); grid-template-rows: repeat(3, 14px); }

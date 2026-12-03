@@ -2453,3 +2453,90 @@ DATA_SCOPE（12 assets＋coverage＋privacy boundary）／PRINCIPLES（wrap-up v
 ### Memory output
 
 - `PRINCIPLES.md` 新增 popup／圖例精簡預設；`BACKLOG.md` POPSRC-1（#1176）、VPB-31（#1185）；`docs/PROJECTS.md` 最後盤點。
+
+## 2026-12-01～02 領土格「狀態」大類五題
+
+### What happened
+
+- 站主問領土格還能加什麼。先後改了兩次方向：從點名候選改成以登記簿全量盤點，再改成「狀態問題」（帶因果或後果，先定問題再倒推資料）。
+- 六題試算後五題進正式版（治安不放），資料 20261201 上 R2，analytics #516、mini #1337、提示修正 #1343 合 develop，未發版。
+
+### Lessons
+
+- 回答「還能加什麼」之前先講明盤點範圍。只查 22 個候選就出選擇題，站主一問「是盤點過所有資料後彙整的嗎」就得重做。
+- 使用者回報畫面現象而描述有兩種讀法時（「格子放大沒資料」其實是拉遠到大格），先在測試站重現或要截圖與縮放值，再判斷是不是 bug；這次先猜了兩個根因並派 worker 逐級重現，白跑一輪。
+- 推估值要拿第二種算法對照。電力用「官方年總量×實測機組占比」為主、容量×容量因數對照，才抓到五座電廠被放錯鄉鎮。
+- 卡片先給數字，算法說明與來源年度預設收合；已寫進設計規範領土卡條文。
+- PR 含新 lock 資產時，先上傳完再開 PR，不然 assets 檢查會紅一次（上傳完重跑失敗的 job 即可）。
+- 派需要開地圖的 worker 前要先處理 worktree 的環境設定檔連結，這次又漏了，worker 等了一輪。
+
+### Memory output
+
+- `docs/PROJECTS.md` 領土格列；`BACKLOG.md` TERR-1 改為狀態問題、TERR-5 補第六輪、新增 TERR-11（#1340、本次）。
+
+## 2026-12-01～02 日韓滑雪三層＋OSM 森林
+
+### What happened
+
+- 站主要日韓滑雪資料（OSM／OpenSkiMap）。上線滑雪場範圍、滑雪道、纜車（JP 504／4,737／2,445、KR 18／204／149）與 OSM 森林全國版（DISPLAY_ONLY）；只來自 Skimap.org 的雪場（JP 248、KR 5）依站主要求做成站主限定（私有 S3 owner-data）。analytics #520、mini #1347、pulse-data #183、gis-platform #283（mig 583），隨 v2.53.0 發布；平台文件補 analytics docs/api-platforms/openskimap、geofabrik。
+
+### Lessons
+
+- 整合型開放資料（OpenSkiMap）要逐筆看 sources 欄：OSM 部分是 ODbL，Skimap.org 部分條款寫未經許可不得散布，混在同一個檔裡；授權依來源拆層，不依下載站判斷。
+- worker 交的純圖磚預覽（手寫配色、無底圖）不算驗收：在網站裡把新層和同主題常一起開的層同時打開才看出森林 natural=wood 青色與雪場撞色。
+- 交給站主 ! 執行的 psql 腳本，連線變數名要照該 repo 設定檔（gis-platform 用 DATABASE_POOL_URL），空值就停；這次第一次執行連到本機 socket 失敗（未寫入）。
+- 長任務中途撞到每週額度，先 commit wip 再 SendMessage 原 worker 接續，沒有重做。
+
+### Memory output
+
+- `STATUS.md` v2.53.0 發版後一行改為 583 已套、coral-private 已重建（原寫未套，與 BACKLOG 第 8 批矛盾）。
+
+## 2026-12-02～03 全球滑雪三層（OpenSkiMap）
+
+### What happened
+
+- 站主同意把滑雪擴成全球（森林不做）。worldSkiAreas／Runs／Lifts 放「全球環境›雪地休閒」、DISPLAY_ONLY：公開雪場 4,794＋推估點 5,189（sources 空、由 OSM 雪道推得，逐筆查無名稱／Skimap 內容）、雪道 217,862、纜車 33,414；Skimap-only 2,478 剔除。analytics #527、pulse-data #192、mini #1365 合併，R2 三檔 207 MB 讀回一致；未發版。日韓三層依站主「甲」先並存（BACKLOG WORLD-SKI-1）。
+
+### Lessons
+
+- 從單國擴到全球前，先算授權可用比例再回答「適不適合」：日本 Skimap-only 33%，全球 61%（多為營運中），公開層只剩約四成雪場，這要在動工前講，不是做完才發現。
+- 依 OSM id 取原始 tag，國家級用 Geofabrik PBF，全球改 Overpass 批次查（公開端點常 502，約 1.5 小時）；不要為了名稱下載 planet。
+- 派需要開地圖截圖的 mini worker 前，先請站主建好 worktree 的金鑰設定檔 symlink；這次 worker 自己建被 secret-guard 擋，截圖延後一輪。
+
+### Memory output
+
+- `STATUS.md` 加 develop 待發版段（#1365）；BACKLOG WORLD-SKI-1／2 已隨 #1365 寫入。
+
+## 2026-12-02～03 30 天地圖挑戰 Day 24、25、27 補寫文章
+
+### What happened
+
+- 依 HANDOFF 補三篇挑戰文章：三個 sonnet worker 各寫一篇（最多兩個同時），sitemap、llms.txt、CHANGELOG、article-plan 由主 agent 最後統一登記；PR #1366 CI 綠、待合併。
+
+### Lessons
+
+- worker 自算的數字要主 agent 抽查口徑。Day 24 初稿寫「純開車 33.9%」高於「台鐵＋開車 33.1%」，查出是模型讓鐵道組合多算 5 分鐘取車，比較基準要選同口徑（改寫成「加高鐵約 1.8 倍」）。
+- 三篇並行寫時，同一資料的授權寫法會分歧（一篇寫條款、一篇寫未核對、一篇寫待確認）；以站上已發布文章的寫法為準統一（TDX＝政府資料開放授權條款第 1 版）。
+- 原型截圖要放大檢查邊緣，這次有一張殘留控制面板。
+
+### Memory output
+
+- `docs/PROJECTS.md` 30 天地圖挑戰列。
+
+## 2026-11-30～12-03 台灣圖層：菸害、便民據點、115 年事故、道路挖掘
+
+### What happened
+
+- 盤點後分三批：批 1 菸害與便民據點、批 2 115 年事故與臺中 A3（皆隨 v2.53.0 上線）、批 3 道路挖掘（Supabase 37 天＋HiCloud VM 每 30 分鐘，12-03 部署；前端 #1359 等 12-04 確認後合併）。12-03 另補禁菸 69 點（#1360）、事故兩表移除 monthly_completeness 列並重發包。計畫書 `.gis-agent-system/projects/2026-12-01-tw-layers-tobacco-civic/`。
+
+### Lessons
+
+- 站主要求決策題寫清楚（每題先說要決定什麼、白話背景、不決定會怎樣、選項標推薦、可回哪句、每次全列）；照做後回覆變快。題目背後的事實（例如程序何時結束）要先有第一手證據，錯了要主動更正並重問。
+- 測試結果與 commit 不要用 `pytest … | tail && git commit` 串接：管線吃掉 pytest 的失敗碼，測試紅也照樣 commit（12-03 因此多了一組 commit＋revert）。
+- 主 checkout 落後時，發包改用 origin/master 新 worktree＋hardlink gitignored 資料檔，先核 sha256 與 manifest 一致再發，不加 `--allow-stale`。
+- 小 VM 部署：先量 25 分鐘可用記憶體曲線、峰值實測（55～69 MB），再把 MemoryMax 與跳過門檻依實測收緊／放寬，比照設計書門檻硬套更實際。
+
+### Memory output
+
+- BACKLOG TWL-19、PROJECTS 有期限的事 12-04、INCIDENTS 12-03、STATUS 待發版。
+

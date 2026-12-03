@@ -1,5 +1,5 @@
 {
-  "count": 24,
+  "count": 27,
   "gisLayers": {
     "aisstreamVessel": {
       "layers": [
@@ -65,6 +65,7 @@
     "globalEvent": {
       "layers": [
         "global-events-current-circle",
+        "global-events-story-circle",
         "global-events-relations-line"
       ],
       "type": "globalEvent"
@@ -145,6 +146,35 @@
         "typhoon-tracks-radii-fill"
       ],
       "type": "typhoonTrack"
+    },
+    "worldSkiAreas": {
+      "layers": [
+        "world-ski-areas-circle",
+        "world-ski-areas-pts-circle",
+        "world-ski-areas-gen-circle"
+      ],
+      "type": "worldSkiAreas"
+    },
+    "worldSkiAreas#2": {
+      "layers": [
+        "world-ski-areas-line",
+        "world-ski-areas-fill"
+      ],
+      "type": "worldSkiAreas"
+    },
+    "worldSkiLifts": {
+      "layers": [
+        "world-ski-lifts-line",
+        "world-ski-lifts-closed-line"
+      ],
+      "type": "worldSkiLifts"
+    },
+    "worldSkiRuns": {
+      "layers": [
+        "world-ski-runs-line",
+        "world-ski-runs-unknown-line"
+      ],
+      "type": "worldSkiRuns"
     },
     "worldTrashDebris": {
       "layers": [
@@ -2122,6 +2152,11 @@
         "value": false
       },
       {
+        "label": "只看同一故事",
+        "type": "toggle",
+        "value": false
+      },
+      {
         "label": "透明度 0.90",
         "max": 1,
         "min": 0,
@@ -2487,6 +2522,162 @@
         "step": 1000,
         "value": 12000,
         "valueText": "12000"
+      }
+    ],
+    "worldSkiAreas": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "營運中",
+            "value": "operating"
+          },
+          {
+            "label": "停業（disused）",
+            "value": "disused"
+          },
+          {
+            "label": "廢棄（abandoned）",
+            "value": "abandoned"
+          },
+          {
+            "label": "OpenSkiMap 由雪道推得的點（無名稱，未確認為雪場）",
+            "value": "generated"
+          },
+          {
+            "label": "狀態未標示",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "operating",
+          "disused",
+          "abandoned",
+          "generated",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 0.7",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 0.7,
+        "valueText": "0.7"
+      }
+    ],
+    "worldSkiLifts": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "箱型纜車、空中纜車",
+            "value": "aerial"
+          },
+          {
+            "label": "吊椅",
+            "value": "chair"
+          },
+          {
+            "label": "拖牽式（T 型、繩索等）",
+            "value": "surface"
+          },
+          {
+            "label": "魔毯",
+            "value": "carpet"
+          },
+          {
+            "label": "鋼索鐵道",
+            "value": "funicular"
+          },
+          {
+            "label": "其他類型",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "aerial",
+          "chair",
+          "surface",
+          "carpet",
+          "funicular",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      }
+    ],
+    "worldSkiRuns": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "初級（綠）",
+            "value": "easy"
+          },
+          {
+            "label": "中級（藍）",
+            "value": "intermediate"
+          },
+          {
+            "label": "上級（現場多標黑色，地圖畫淺灰）",
+            "value": "advanced"
+          },
+          {
+            "label": "自由滑行（非整備，橘）",
+            "value": "freeride"
+          },
+          {
+            "label": "未標難度（虛線）",
+            "value": "unknown"
+          },
+          {
+            "label": "越野滑雪道",
+            "value": "nordic"
+          },
+          {
+            "label": "雪橇、雪地健行等",
+            "value": "other_use"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "easy",
+          "intermediate",
+          "advanced",
+          "freeride",
+          "unknown",
+          "nordic",
+          "other_use"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
       }
     ],
     "worldTrashDebris": [

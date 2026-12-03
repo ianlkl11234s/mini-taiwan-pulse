@@ -21,7 +21,7 @@ const PINNED = [
   // 電力 · 廠
   "facPrimary", "facPlanned", "facHistorical", "facSecondary", "facOsmSupplement", "powerGenerationUnit", "powerPlantGlow",
   "aviationRestrictedGlow",
-  "busCrowdingSim", "electionEvents2026",
+  "busCrowdingSim",
   // 已從 sidebar 下架但 API 敏感（無 LayerDef、無介面）
   "facOffshore", "osmPowerPlantsStatic", "powerPlants",
   // 日本水資源
@@ -43,6 +43,10 @@ const PINNED = [
   "fire119Live", "pbsRoadEventsLive",
   // 英國列車重播測試圖層（站主 2026-11-23「先做成一個測試 layer」；只有 2026-11-21 一天，owner-data 私人檔；gis-platform gated_layers migration 待套用）
   "gbRailReplay",
+  // 日韓 Skimap.org 雪場點（Skimap.org 條款不允許散布；站主 2026-12-01 同意站主限定；owner-data 私人檔；gis-platform gated_layers migration 待補）
+  "jpSkiAreasSkimap", "krSkiAreasSkimap",
+  // 設施研究 M（站主 2026-11-24 決定站主限定；owner-data 私人檔）
+  "siteStudyM", "siteStudyMRanges", "siteStudyMParcels", "siteStudyMPast",
   // 中國第 0–1 波 9 層（使用者 2026-11-10 決定站主限定；私人 owner-data 圖磚）
   "cnAdminBoundaries", "cnPopulation", "cnPopulationGrid", "cnBusStops", "cnTransportHubs", "cnMajorRoads",
   "cnPowerPlants", "cnPowerGrid", "cnPipelines",

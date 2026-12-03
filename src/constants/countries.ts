@@ -11,9 +11,9 @@
  *   （例：釣魚台一帶判為無國家）。矩形近似：邊境上的小城鎮可能判錯，單元測試釘住常見城市。
  * - 陣列順序＝國家選單由上到下，也是判國順序（先比國家、再比框，第一個命中就算）；不可重排。
  */
-import { COUNTRY_LABEL_KEYS, GENERATED_COUNTRIES, type CountryCode } from "./countries.generated";
+import { COUNTRY_LABEL_KEYS, GENERATED_COUNTRIES, type CountryCode, type CountryRegion } from "./countries.generated";
 
-export type { CountryCode };
+export type { CountryCode, CountryRegion };
 
 export interface CountryCamera {
   center: [number, number];
@@ -31,6 +31,10 @@ export interface CountryDef {
   chip: string;
   /** 國名的 i18n 鍵（`country.TW` …） */
   labelKey: `country.${CountryCode}`;
+  /** 國名（中文、英文、當地語言），國家選單搜尋用；顯示國名一律走 `labelKey` */
+  name: { zh: string; en: string; local: string };
+  /** 洲別，國家選單依此分組 */
+  region: CountryRegion;
   /** 預設／主要時區（IANA 名稱）；時間軸一律顯示台北時間，這欄用在「資料依各國當地日切分」 */
   timeZone: string;
   /** 跨時區國家的時區清單（例：CA）；單一時區國家省略 */
@@ -48,6 +52,8 @@ export const COUNTRIES: readonly CountryDef[] = GENERATED_COUNTRIES.map((country
   code: country.code,
   chip: country.chip,
   labelKey: COUNTRY_LABEL_KEYS[country.code],
+  name: country.name,
+  region: country.region,
   timeZone: country.timeZone,
   ...(country.timeZones ? { timeZones: country.timeZones } : {}),
   camera: country.camera,

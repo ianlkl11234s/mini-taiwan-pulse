@@ -1,5 +1,5 @@
 {
-  "count": 21,
+  "count": 28,
   "gisLayers": {
     "accessibleParkFacilities": {
       "layers": [
@@ -43,6 +43,13 @@
       ],
       "type": "drinkingWaterPoints"
     },
+    "employmentServiceSites": {
+      "layers": [
+        "employment-service-sites-circle",
+        "employment-service-sites-glow"
+      ],
+      "type": "employmentServiceSites"
+    },
     "financialBranchesFisc": {
       "layers": [
         "financial-branches-fisc-circle",
@@ -77,6 +84,13 @@
         "insurance-institutions-glow"
       ],
       "type": "insuranceInstitutions"
+    },
+    "laborInsuranceOffices": {
+      "layers": [
+        "labor-insurance-offices-circle",
+        "labor-insurance-offices-glow"
+      ],
+      "type": "laborInsuranceOffices"
     },
     "landOfficeJurisdiction": {
       "layers": [
@@ -146,6 +160,49 @@
         "securities-futures-institutions-glow"
       ],
       "type": "securitiesFuturesInstitutions"
+    },
+    "siteStudyM": {
+      "layers": [
+        "site-study-m-circle",
+        "site-study-m-rep",
+        "site-study-m-outline",
+        "site-study-m-fill"
+      ],
+      "type": "siteStudyM"
+    },
+    "siteStudyMParcels": {
+      "layers": [
+        "site-study-m-parcels-circle",
+        "site-study-m-parcels-rep",
+        "site-study-m-parcels-outline",
+        "site-study-m-parcels-fill"
+      ],
+      "type": "siteStudyMParcels"
+    },
+    "siteStudyMPast": {
+      "layers": [
+        "site-study-m-past-circle",
+        "site-study-m-past-rep",
+        "site-study-m-past-outline",
+        "site-study-m-past-fill"
+      ],
+      "type": "siteStudyMPast"
+    },
+    "siteStudyMRanges": {
+      "layers": [
+        "site-study-m-ranges-circle",
+        "site-study-m-ranges-rep",
+        "site-study-m-ranges-outline",
+        "site-study-m-ranges-fill"
+      ],
+      "type": "siteStudyMRanges"
+    },
+    "taxOffices": {
+      "layers": [
+        "tax-offices-circle",
+        "tax-offices-glow"
+      ],
+      "type": "taxOffices"
     },
     "vehicleInspectionOffices": {
       "layers": [
@@ -1591,6 +1648,226 @@
       "sourceId": "drinking-water-points",
       "sourceUrl": "./public_life/drinking_water_points.pmtiles"
     },
+    "employmentServiceSites": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "employmentServiceSites",
+      "layers": [
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-blur": 0.8,
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "site_kind"
+                ],
+                "分署",
+                "#2d82ff",
+                "就業中心",
+                "#0c9743",
+                "就業服務站",
+                "#00b6a6",
+                "就業服務台",
+                "#ffa41b",
+                "其他據點",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.75,
+                5,
+                6.3,
+                12,
+                12.6
+              ]
+            },
+            "light": {
+              "circle-blur": 0.8,
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "site_kind"
+                ],
+                "分署",
+                "#2d82ff",
+                "就業中心",
+                "#0c9743",
+                "就業服務站",
+                "#00b6a6",
+                "就業服務台",
+                "#ffa41b",
+                "其他據點",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.75,
+                5,
+                6.3,
+                12,
+                12.6
+              ]
+            }
+          },
+          "suffix": "glow",
+          "type": "circle"
+        },
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "site_kind"
+                ],
+                "分署",
+                "#2d82ff",
+                "就業中心",
+                "#0c9743",
+                "就業服務站",
+                "#00b6a6",
+                "就業服務台",
+                "#ffa41b",
+                "其他據點",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.85,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.2249999999999999,
+                5,
+                3.5,
+                12,
+                7
+              ],
+              "circle-stroke-color": "#0f172a",
+              "circle-stroke-opacity": 0.85,
+              "circle-stroke-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.25,
+                5,
+                0.6,
+                12,
+                1.2
+              ]
+            },
+            "light": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "site_kind"
+                ],
+                "分署",
+                "#2d82ff",
+                "就業中心",
+                "#0c9743",
+                "就業服務站",
+                "#00b6a6",
+                "就業服務台",
+                "#ffa41b",
+                "其他據點",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.85,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.2249999999999999,
+                5,
+                3.5,
+                12,
+                7
+              ],
+              "circle-stroke-color": "#fff",
+              "circle-stroke-opacity": 0.85,
+              "circle-stroke-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.25,
+                5,
+                0.6,
+                12,
+                1.2
+              ]
+            }
+          },
+          "suffix": "circle",
+          "type": "circle"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 14,
+        "minzoom": 4,
+        "sourceLayer": "employment_service_sites"
+      },
+      "rebuildOnParamChange": [
+        "glow",
+        "circle"
+      ],
+      "sourceId": "employment-service-sites",
+      "sourceUrl": "./civic_facilities/employment_service_sites_20261202.pmtiles"
+    },
     "financialBranchesFisc": {
       "dynamicData": null,
       "filter": null,
@@ -2554,6 +2831,154 @@
       ],
       "sourceId": "insurance-institutions",
       "sourceUrl": "./finance/insurance_institutions.geojson"
+    },
+    "laborInsuranceOffices": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "laborInsuranceOffices",
+      "layers": [
+        {
+          "filter": null,
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-blur": 0.8,
+              "circle-color": "#2d82ff",
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                2,
+                5,
+                7.2,
+                12,
+                14.4
+              ]
+            },
+            "light": {
+              "circle-blur": 0.8,
+              "circle-color": "#2d82ff",
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                2,
+                5,
+                7.2,
+                12,
+                14.4
+              ]
+            }
+          },
+          "suffix": "glow",
+          "type": "circle"
+        },
+        {
+          "filter": null,
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": "#2d82ff",
+              "circle-opacity": 0.85,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.4,
+                5,
+                4,
+                12,
+                8
+              ],
+              "circle-stroke-color": "#0f172a",
+              "circle-stroke-opacity": 0.85,
+              "circle-stroke-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.25,
+                5,
+                0.6,
+                12,
+                1.2
+              ]
+            },
+            "light": {
+              "circle-color": "#2d82ff",
+              "circle-opacity": 0.85,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.4,
+                5,
+                4,
+                12,
+                8
+              ],
+              "circle-stroke-color": "#fff",
+              "circle-stroke-opacity": 0.85,
+              "circle-stroke-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.25,
+                5,
+                0.6,
+                12,
+                1.2
+              ]
+            }
+          },
+          "suffix": "circle",
+          "type": "circle"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 14,
+        "minzoom": 4,
+        "sourceLayer": "labor_insurance_offices"
+      },
+      "rebuildOnParamChange": [
+        "glow",
+        "circle"
+      ],
+      "sourceId": "labor-insurance-offices",
+      "sourceUrl": "./civic_facilities/labor_insurance_offices_20260625.pmtiles"
     },
     "landOfficeJurisdiction": {
       "dynamicData": null,
@@ -4342,6 +4767,1130 @@
       "sourceId": "securities-futures-institutions",
       "sourceUrl": "./finance/securities_futures_institutions.geojson"
     },
+    "siteStudyM": {
+      "dynamicData": true,
+      "filter": null,
+      "id": "siteStudyM",
+      "layers": [
+        {
+          "filter": [
+            "==",
+            [
+              "geometry-type"
+            ],
+            "Polygon"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "fill-color": [
+                "to-color",
+                [
+                  "get",
+                  "color"
+                ],
+                "#94a3b8"
+              ],
+              "fill-opacity": 0.5
+            },
+            "light": {
+              "fill-color": [
+                "to-color",
+                [
+                  "get",
+                  "color"
+                ],
+                "#94a3b8"
+              ],
+              "fill-opacity": 0.5
+            }
+          },
+          "suffix": "fill",
+          "type": "fill"
+        },
+        {
+          "filter": [
+            "!=",
+            [
+              "geometry-type"
+            ],
+            "Point"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "line-color": [
+                "to-color",
+                [
+                  "get",
+                  "color"
+                ],
+                "#94a3b8"
+              ],
+              "line-opacity": 1,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                10,
+                1,
+                14,
+                2
+              ]
+            },
+            "light": {
+              "line-color": [
+                "to-color",
+                [
+                  "get",
+                  "color"
+                ],
+                "#94a3b8"
+              ],
+              "line-opacity": 1,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                10,
+                1,
+                14,
+                2
+              ]
+            }
+          },
+          "suffix": "outline",
+          "type": "line"
+        },
+        {
+          "filter": [
+            "all",
+            [
+              "==",
+              [
+                "geometry-type"
+              ],
+              "Point"
+            ],
+            [
+              "==",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "_rep"
+                ],
+                0
+              ],
+              1
+            ]
+          ],
+          "layout": null,
+          "maxzoom": 11,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "to-color",
+                [
+                  "get",
+                  "color"
+                ],
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.85,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#e5e7eb",
+              "circle-stroke-opacity": 0.45,
+              "circle-stroke-width": 1
+            },
+            "light": {
+              "circle-color": [
+                "to-color",
+                [
+                  "get",
+                  "color"
+                ],
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.85,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#ffffff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": 1
+            }
+          },
+          "suffix": "rep",
+          "type": "circle"
+        },
+        {
+          "filter": [
+            "all",
+            [
+              "==",
+              [
+                "geometry-type"
+              ],
+              "Point"
+            ],
+            [
+              "!=",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "_rep"
+                ],
+                0
+              ],
+              1
+            ]
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "to-color",
+                [
+                  "get",
+                  "color"
+                ],
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.85,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#e5e7eb",
+              "circle-stroke-opacity": 0.45,
+              "circle-stroke-width": 1
+            },
+            "light": {
+              "circle-color": [
+                "to-color",
+                [
+                  "get",
+                  "color"
+                ],
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.85,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#ffffff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": 1
+            }
+          },
+          "suffix": "circle",
+          "type": "circle"
+        }
+      ],
+      "pmtiles": null,
+      "rebuildOnParamChange": null,
+      "sourceId": "site-study-m",
+      "sourceUrl": "./geo/_empty.geojson"
+    },
+    "siteStudyMParcels": {
+      "dynamicData": true,
+      "filter": null,
+      "id": "siteStudyMParcels",
+      "layers": [
+        {
+          "filter": [
+            "==",
+            [
+              "geometry-type"
+            ],
+            "Polygon"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "fill-color": [
+                "to-color",
+                [
+                  "get",
+                  "color"
+                ],
+                "#94a3b8"
+              ],
+              "fill-opacity": 0.5
+            },
+            "light": {
+              "fill-color": [
+                "to-color",
+                [
+                  "get",
+                  "color"
+                ],
+                "#94a3b8"
+              ],
+              "fill-opacity": 0.5
+            }
+          },
+          "suffix": "fill",
+          "type": "fill"
+        },
+        {
+          "filter": [
+            "!=",
+            [
+              "geometry-type"
+            ],
+            "Point"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "line-color": [
+                "to-color",
+                [
+                  "get",
+                  "color"
+                ],
+                "#94a3b8"
+              ],
+              "line-opacity": 1,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                10,
+                1,
+                14,
+                2
+              ]
+            },
+            "light": {
+              "line-color": [
+                "to-color",
+                [
+                  "get",
+                  "color"
+                ],
+                "#94a3b8"
+              ],
+              "line-opacity": 1,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                10,
+                1,
+                14,
+                2
+              ]
+            }
+          },
+          "suffix": "outline",
+          "type": "line"
+        },
+        {
+          "filter": [
+            "all",
+            [
+              "==",
+              [
+                "geometry-type"
+              ],
+              "Point"
+            ],
+            [
+              "==",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "_rep"
+                ],
+                0
+              ],
+              1
+            ]
+          ],
+          "layout": null,
+          "maxzoom": 11,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "to-color",
+                [
+                  "get",
+                  "color"
+                ],
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.85,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#e5e7eb",
+              "circle-stroke-opacity": 0.45,
+              "circle-stroke-width": 1
+            },
+            "light": {
+              "circle-color": [
+                "to-color",
+                [
+                  "get",
+                  "color"
+                ],
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.85,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#ffffff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": 1
+            }
+          },
+          "suffix": "rep",
+          "type": "circle"
+        },
+        {
+          "filter": [
+            "all",
+            [
+              "==",
+              [
+                "geometry-type"
+              ],
+              "Point"
+            ],
+            [
+              "!=",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "_rep"
+                ],
+                0
+              ],
+              1
+            ]
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "to-color",
+                [
+                  "get",
+                  "color"
+                ],
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.85,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#e5e7eb",
+              "circle-stroke-opacity": 0.45,
+              "circle-stroke-width": 1
+            },
+            "light": {
+              "circle-color": [
+                "to-color",
+                [
+                  "get",
+                  "color"
+                ],
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.85,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#ffffff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": 1
+            }
+          },
+          "suffix": "circle",
+          "type": "circle"
+        }
+      ],
+      "pmtiles": null,
+      "rebuildOnParamChange": null,
+      "sourceId": "site-study-m-parcels",
+      "sourceUrl": "./geo/_empty.geojson"
+    },
+    "siteStudyMPast": {
+      "dynamicData": true,
+      "filter": null,
+      "id": "siteStudyMPast",
+      "layers": [
+        {
+          "filter": [
+            "==",
+            [
+              "geometry-type"
+            ],
+            "Polygon"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "fill-color": [
+                "to-color",
+                [
+                  "get",
+                  "color"
+                ],
+                "#94a3b8"
+              ],
+              "fill-opacity": 0.5
+            },
+            "light": {
+              "fill-color": [
+                "to-color",
+                [
+                  "get",
+                  "color"
+                ],
+                "#94a3b8"
+              ],
+              "fill-opacity": 0.5
+            }
+          },
+          "suffix": "fill",
+          "type": "fill"
+        },
+        {
+          "filter": [
+            "!=",
+            [
+              "geometry-type"
+            ],
+            "Point"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "line-color": [
+                "to-color",
+                [
+                  "get",
+                  "color"
+                ],
+                "#94a3b8"
+              ],
+              "line-opacity": 1,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                10,
+                1,
+                14,
+                2
+              ]
+            },
+            "light": {
+              "line-color": [
+                "to-color",
+                [
+                  "get",
+                  "color"
+                ],
+                "#94a3b8"
+              ],
+              "line-opacity": 1,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                10,
+                1,
+                14,
+                2
+              ]
+            }
+          },
+          "suffix": "outline",
+          "type": "line"
+        },
+        {
+          "filter": [
+            "all",
+            [
+              "==",
+              [
+                "geometry-type"
+              ],
+              "Point"
+            ],
+            [
+              "==",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "_rep"
+                ],
+                0
+              ],
+              1
+            ]
+          ],
+          "layout": null,
+          "maxzoom": 11,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "to-color",
+                [
+                  "get",
+                  "color"
+                ],
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.85,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#e5e7eb",
+              "circle-stroke-opacity": 0.45,
+              "circle-stroke-width": 1
+            },
+            "light": {
+              "circle-color": [
+                "to-color",
+                [
+                  "get",
+                  "color"
+                ],
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.85,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#ffffff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": 1
+            }
+          },
+          "suffix": "rep",
+          "type": "circle"
+        },
+        {
+          "filter": [
+            "all",
+            [
+              "==",
+              [
+                "geometry-type"
+              ],
+              "Point"
+            ],
+            [
+              "!=",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "_rep"
+                ],
+                0
+              ],
+              1
+            ]
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "to-color",
+                [
+                  "get",
+                  "color"
+                ],
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.85,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#e5e7eb",
+              "circle-stroke-opacity": 0.45,
+              "circle-stroke-width": 1
+            },
+            "light": {
+              "circle-color": [
+                "to-color",
+                [
+                  "get",
+                  "color"
+                ],
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.85,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#ffffff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": 1
+            }
+          },
+          "suffix": "circle",
+          "type": "circle"
+        }
+      ],
+      "pmtiles": null,
+      "rebuildOnParamChange": null,
+      "sourceId": "site-study-m-past",
+      "sourceUrl": "./geo/_empty.geojson"
+    },
+    "siteStudyMRanges": {
+      "dynamicData": true,
+      "filter": null,
+      "id": "siteStudyMRanges",
+      "layers": [
+        {
+          "filter": [
+            "==",
+            [
+              "geometry-type"
+            ],
+            "Polygon"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "fill-color": [
+                "to-color",
+                [
+                  "get",
+                  "color"
+                ],
+                "#94a3b8"
+              ],
+              "fill-opacity": 0.5
+            },
+            "light": {
+              "fill-color": [
+                "to-color",
+                [
+                  "get",
+                  "color"
+                ],
+                "#94a3b8"
+              ],
+              "fill-opacity": 0.5
+            }
+          },
+          "suffix": "fill",
+          "type": "fill"
+        },
+        {
+          "filter": [
+            "!=",
+            [
+              "geometry-type"
+            ],
+            "Point"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "line-color": [
+                "to-color",
+                [
+                  "get",
+                  "color"
+                ],
+                "#94a3b8"
+              ],
+              "line-opacity": 1,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                10,
+                1,
+                14,
+                2
+              ]
+            },
+            "light": {
+              "line-color": [
+                "to-color",
+                [
+                  "get",
+                  "color"
+                ],
+                "#94a3b8"
+              ],
+              "line-opacity": 1,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                10,
+                1,
+                14,
+                2
+              ]
+            }
+          },
+          "suffix": "outline",
+          "type": "line"
+        },
+        {
+          "filter": [
+            "all",
+            [
+              "==",
+              [
+                "geometry-type"
+              ],
+              "Point"
+            ],
+            [
+              "==",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "_rep"
+                ],
+                0
+              ],
+              1
+            ]
+          ],
+          "layout": null,
+          "maxzoom": 11,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "to-color",
+                [
+                  "get",
+                  "color"
+                ],
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.85,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#e5e7eb",
+              "circle-stroke-opacity": 0.45,
+              "circle-stroke-width": 1
+            },
+            "light": {
+              "circle-color": [
+                "to-color",
+                [
+                  "get",
+                  "color"
+                ],
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.85,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#ffffff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": 1
+            }
+          },
+          "suffix": "rep",
+          "type": "circle"
+        },
+        {
+          "filter": [
+            "all",
+            [
+              "==",
+              [
+                "geometry-type"
+              ],
+              "Point"
+            ],
+            [
+              "!=",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "_rep"
+                ],
+                0
+              ],
+              1
+            ]
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "to-color",
+                [
+                  "get",
+                  "color"
+                ],
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.85,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#e5e7eb",
+              "circle-stroke-opacity": 0.45,
+              "circle-stroke-width": 1
+            },
+            "light": {
+              "circle-color": [
+                "to-color",
+                [
+                  "get",
+                  "color"
+                ],
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.85,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#ffffff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": 1
+            }
+          },
+          "suffix": "circle",
+          "type": "circle"
+        }
+      ],
+      "pmtiles": null,
+      "rebuildOnParamChange": null,
+      "sourceId": "site-study-m-ranges",
+      "sourceUrl": "./geo/_empty.geojson"
+    },
+    "taxOffices": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "taxOffices",
+      "layers": [
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-blur": 0.8,
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "authority_group"
+                ],
+                "國稅局",
+                "#2d82ff",
+                "地方稅務機關",
+                "#ffa41b",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                2,
+                5,
+                7.2,
+                12,
+                14.4
+              ]
+            },
+            "light": {
+              "circle-blur": 0.8,
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "authority_group"
+                ],
+                "國稅局",
+                "#2d82ff",
+                "地方稅務機關",
+                "#ffa41b",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                2,
+                5,
+                7.2,
+                12,
+                14.4
+              ]
+            }
+          },
+          "suffix": "glow",
+          "type": "circle"
+        },
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "authority_group"
+                ],
+                "國稅局",
+                "#2d82ff",
+                "地方稅務機關",
+                "#ffa41b",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.85,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.4,
+                5,
+                4,
+                12,
+                8
+              ],
+              "circle-stroke-color": "#0f172a",
+              "circle-stroke-opacity": 0.85,
+              "circle-stroke-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.25,
+                5,
+                0.6,
+                12,
+                1.2
+              ]
+            },
+            "light": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "authority_group"
+                ],
+                "國稅局",
+                "#2d82ff",
+                "地方稅務機關",
+                "#ffa41b",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.85,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.4,
+                5,
+                4,
+                12,
+                8
+              ],
+              "circle-stroke-color": "#fff",
+              "circle-stroke-opacity": 0.85,
+              "circle-stroke-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.25,
+                5,
+                0.6,
+                12,
+                1.2
+              ]
+            }
+          },
+          "suffix": "circle",
+          "type": "circle"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 14,
+        "minzoom": 4,
+        "sourceLayer": "tax_offices"
+      },
+      "rebuildOnParamChange": [
+        "glow",
+        "circle"
+      ],
+      "sourceId": "tax-offices",
+      "sourceUrl": "./civic_facilities/tax_offices_20261201.pmtiles"
+    },
     "vehicleInspectionOffices": {
       "dynamicData": null,
       "filter": null,
@@ -5447,6 +6996,59 @@
         "valueText": "1.0"
       }
     ],
+    "employmentServiceSites": [
+      {
+        "label": "據點類型",
+        "options": [
+          {
+            "label": "分署",
+            "value": "分署"
+          },
+          {
+            "label": "就業中心",
+            "value": "就業中心"
+          },
+          {
+            "label": "就業服務站",
+            "value": "就業服務站"
+          },
+          {
+            "label": "就業服務台",
+            "value": "就業服務台"
+          },
+          {
+            "label": "其他據點",
+            "value": "其他據點"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "分署",
+          "就業中心",
+          "就業服務站",
+          "就業服務台",
+          "其他據點"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "financialBranchesFisc": [
       {
         "label": "機構類別",
@@ -5627,6 +7229,26 @@
           "bank_insurance_agency"
         ]
       },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "laborInsuranceOffices": [
       {
         "label": "透明度 0.85",
         "max": 1,
@@ -6066,6 +7688,157 @@
         "step": 0.05,
         "value": 0.8,
         "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "siteStudyM": [
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "siteStudyMParcels": [
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "siteStudyMPast": [
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "siteStudyMRanges": [
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "taxOffices": [
+      {
+        "label": "機關體系",
+        "options": [
+          {
+            "label": "國稅局",
+            "value": "國稅局"
+          },
+          {
+            "label": "地方稅務機關",
+            "value": "地方稅務機關"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "國稅局",
+          "地方稅務機關"
+        ]
+      },
+      {
+        "label": "機關層級",
+        "options": [
+          {
+            "label": "總局",
+            "value": "總局"
+          },
+          {
+            "label": "分局／分處",
+            "value": "分局／分處"
+          },
+          {
+            "label": "稽徵所",
+            "value": "稽徵所"
+          },
+          {
+            "label": "服務處",
+            "value": "服務處"
+          },
+          {
+            "label": "其他",
+            "value": "其他"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "總局",
+          "分局／分處",
+          "稽徵所",
+          "服務處",
+          "其他"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
       },
       {
         "label": "大小 1.0",

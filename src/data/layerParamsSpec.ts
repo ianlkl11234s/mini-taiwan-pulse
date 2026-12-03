@@ -1,4 +1,6 @@
 import { extensibleRecord, onRecordExtended, setRecordOrder } from "../countries/slots";
+import { US_ADMIN_LEVELS, US_DATA_SPECS, US_POP_LEVELS } from "./usDataLayers";
+import { UST_ADMIN_DEFAULT, UST_ADMIN_LEVELS, UST_DATA_SPECS, UST_POP_LEVELS, ustCatOptions } from "./ustDataLayers";
 import { layerIndexRow } from "./layerIndex";
 import type { PackLayerKey } from "../countries/packKeys";
 import { HISTORICAL_MAP_GROUPS, historicalMapEraOptionZh } from './historicalMapSinica';
@@ -44,7 +46,7 @@ import { SOIL_FERTILITY_METRIC_OPTIONS } from "./agriSoilFertilityMetrics";
 import { MOUNTAIN_RESCUE_YEARS } from "./mountainSafetyTypes";
 import { ANNUAL_DEFAULT_YEAR, ANNUAL_YEAR_OPTIONS, DOD_DEFAULT_YEAR, DOD_YEAR_OPTIONS, HIGHWAY_CATEGORY_GROUPS, HIGHWAY_YEAR_OPTIONS } from "./landslideTypes";
 import {
-  FLOOD_YEAR_OPTIONS, FREEWAY_SIGN_GROUP_OPTIONS, GATE_KIND_OPTIONS, MONITOR_SERIES_OPTIONS, PLACE_CATEGORY_OPTIONS, ROAD_SIGN_SERIES_OPTIONS,
+  FLOOD_YEAR_OPTIONS, FREEWAY_SIGN_GROUP_OPTIONS, FREEWAY_SPECIAL_KIND_OPTIONS, FREEWAY_ROADSIDE_KIND_OPTIONS, FREEWAY_ROADSIDE_DEFAULT_KINDS, FREEWAY_ROADKILL_GROUP_OPTIONS, FREEWAY_ECO_FACILITY_OPTIONS, FREEWAY_FAUNA_GROUP_OPTIONS, FREEWAY_ROADKILL_PERIOD_OPTIONS, FREEWAY_ROADKILL_PERIOD_DEFAULT, GATE_KIND_OPTIONS, MONITOR_SERIES_OPTIONS, PLACE_CATEGORY_OPTIONS, ROAD_SIGN_SERIES_OPTIONS,
   RURAL_COMMUNITY_OPTIONS, STRANDING_YEAR_OPTIONS, SWCB_PHOTO_CATEGORY_OPTIONS, COASTAL_AREA_TYPE_OPTIONS, type AtlasOption,
 } from "./atlasLayerTypes";
 import { CUMULATIVE_PERIOD_OPTIONS, RATE_PERIOD_OPTIONS, CONTOUR_LATEST, STATION_TYPE_OPTIONS } from "./landSubsidenceTypes";
@@ -55,12 +57,15 @@ import {
 } from "./urbanOpenSpaceTypes";
 import { CULTURAL_FACILITY_TYPES, CULTURAL_MUSEUM_TYPES } from "./cultureTypes";
 import { URBAN_FORM_GRID_MODES } from "./urbanFormGridTypes";
+import { WORLD_SKI_SCALE_DEFAULT, WORLD_SKI_SPECS, type WorldSkiKey } from "./worldSkiSpecs";
+import { skiCatOptions } from "./skiLayerShared";
 import {
   BUS_CROWDING_SCENARIOS, BUS_CROWDING_SCENARIO_LABELS, BUS_CROWDING_SIM_CLOCK_ID, BUS_CROWDING_DEFAULT_VERSION, BUS_CROWDING_VERSIONS, BUS_CROWDING_VERSION_LABELS,
   BUS_CROWDING_VIEWS, BUS_CROWDING_VIEW_LABELS,
 } from "./busCrowdingSimTypes";
 import { MICRO_SENSOR_MODES } from "./microSensorTypes";
 import { FREEWAY_TDCS_COLOR_MODES, FREEWAY_TDCS_COLOR_MODE_LABELS, FREEWAY_TDCS_VT_NAMES, FREEWAY_TDCS_VT_VALUES } from "./freewayTdcsSimTypes";
+import { FREEWAY_GANTRY_MODES, FREEWAY_GANTRY_MODE_LABELS, FREEWAY_GANTRY_VEHICLES, FREEWAY_GANTRY_VEHICLE_LABELS } from "./freewayGantryReplayTypes";
 import {
   TRANSIT_REACH_CLOCK_ID, TRANSIT_REACH_GRID_METRICS, TRANSIT_REACH_GRID_METRIC_LABELS, TRANSIT_REACH_GRID_VIEWS, TRANSIT_REACH_GRID_VIEW_LABELS,
   TRANSIT_REACH_MODES, TRANSIT_REACH_MODE_LABELS, TRANSIT_REACH_ORIGIN_PROVIDER, TRANSIT_REACH_RANGES, TRANSIT_REACH_RANGE_LABELS,
@@ -117,7 +122,7 @@ import {
 } from "./mapchallengeDay08Types";
 import { MAPCHALLENGE_DAY09_DEFAULT_METRIC, MAPCHALLENGE_DAY09_METRIC_ENCODE, MAPCHALLENGE_DAY09_METRIC_OPTIONS } from "./mapchallengeDay09Types";
 import { MAPCHALLENGE_DAY04_DEFAULT_FACILITY, MAPCHALLENGE_DAY04_FACILITIES, MAPCHALLENGE_DAY04_FACILITY_KEYS, MAPCHALLENGE_DAY04_HOTSPOT_CLASSES } from "./mapchallengeDay04Types";
-import { DISASTER_RESOURCE_HOLDER_OPTIONS, FIRING_AGENCY_OPTIONS, NUCLEAR_EPZ_KIND_OPTIONS, TRAFFIC_ACCIDENT_CAUSE_OPTIONS, TRAFFIC_ACCIDENT_CLASS_OPTIONS, TRAFFIC_ACCIDENT_TOTAL } from "./safetyG36Types";
+import { DISASTER_RESOURCE_HOLDER_OPTIONS, FIRING_AGENCY_OPTIONS, NUCLEAR_EPZ_KIND_OPTIONS, TRAFFIC_ACCIDENT_CAUSE_OPTIONS, TRAFFIC_ACCIDENT_CLASS_OPTIONS, TRAFFIC_ACCIDENT_TOTAL, TRAFFIC_ACCIDENT_2026_CLASS_OPTIONS, TRAFFIC_ACCIDENT_2026_TOTAL, TAICHUNG_A3_VEHICLE_OPTIONS, TAICHUNG_A3_TOTAL } from "./safetyG36Types";
 import {
   ACCESSIBILITY_STATUS_OPTIONS, ACCESSIBLE_FACILITY_TYPE_OPTIONS,
   BICYCLE_SUPPORT_SERVICE_OPTIONS, DISASTER_SHELTER_TYPE_OPTIONS,
@@ -626,7 +631,7 @@ const CATEGORY_BY_LABEL: Readonly<Record<string, ParamControlCategory>> = {
     "指標", "品項 全部", "類別", "年份", "定位精度", "位置精度", "狀態", "類型", "型別", "介質", "縣市", "最低嚴重度",
     "登記", "方向 全部", "航線範圍 全部", "品質", "營業狀態", "服務型態", "共同登記 ≥", "行業中類", "資本額分位",
     "設立年下限", "設立年上限", "製造業", "上市櫃", "有商標", "地址不一致", "聚焦行業中類", "回溯", "主題", "研究區域",
-    "分類", "過去", "時間範圍", "拖尾", "其他", "關聯線（非移動或因果）", "包含 AI 初判／待判斷", "僅顯示臺灣相關（直接／間接）", "包含 AI 判為雜訊的報導",
+    "分類", "過去", "時間範圍", "拖尾", "其他", "關聯線（非移動或因果）", "包含 AI 初判／待判斷", "僅顯示臺灣相關（直接／間接）", "包含 AI 判為雜訊的報導", "只看同一故事",
     "漁船", "貨輪", "客輪", "運搬船", "未知", "承載類型", "比對狀態", "交通類別", "交通模式", "權重",
     "顯示受影響村里（先點選一座橋；再點村里看目的地視角）", "顯示替代路線（代表性起訖對）", "關渡＋淡江同時中斷", "設施類型",
     "資料源", "即時水位", "預測水位 (12-19h)", "累計流量", "閘門", "堤防安全", "河床沖刷", "揚塵", "信心", "確認", "漁電共生",
@@ -1185,7 +1190,73 @@ const WELFARE_PRECISION_ENCODE = WELFARE_PRECISION_MODES.map((m) => m.value);
  *
  * ⚠️ 陣列順序 = 控件在面板上的顯示順序，也是黃金快照比對的順序。
  */
+/** 全球滑雪三層（規格在 worldSkiSpecs.ts；本檔才有滑桿工廠，所以在這裡組參數）。 */
+function worldSkiParams(): Record<WorldSkiKey, LayerParamSpec[]> {
+  return Object.fromEntries(WORLD_SKI_SPECS.map((spec) => [spec.key, [
+    categoryMultiSelect(spec.key, skiCatOptions(spec)),
+    opacitySlider(`${spec.key}Opacity`, spec.opacity ?? 0.85),
+    ...(spec.parts.some((p) => p.geom === "point") ? [scaleSlider(`${spec.key}Scale`, WORLD_SKI_SCALE_DEFAULT)] : []),
+  ]])) as Record<WorldSkiKey, LayerParamSpec[]>;
+}
+
 const STATIC_LAYER_PARAMS_SPEC = {
+  // 美國第 0–1 波（2026-11-25）：行政邊界州／郡、人口州／郡／普查區；預設 state（國家全覽 z3 有圖磚）
+  usAdminBoundaries: [
+    opacitySlider("usAdminBoundariesOpacity", 0.85),
+    {
+      kind: "select", category: "data", name: "usAdminBoundariesLevel", label: "行政層級", default: "state",
+      options: US_ADMIN_LEVELS.map((x) => ({ label: x.label, value: x.value })),
+      out: "usAdminBoundariesLevelIdx", encode: US_ADMIN_LEVELS.map((x) => x.value),
+    },
+  ],
+  usPopulation: [
+    {
+      kind: "select", category: "data", name: "usPopulationLevel", label: "行政層級", default: "state",
+      options: US_POP_LEVELS.map((x) => ({ label: x.label, value: x.value })),
+      out: "usPopulationLevelIdx", encode: US_POP_LEVELS.map((x) => x.value),
+    },
+    opacitySlider("usPopulationOpacity", 0.7),
+  ],
+  // 美國規格驅動 9 層：類別多選（順序＝規格 cats＋「其他」＝bitmask；defaultCats 者預設部分勾選）；≥1 萬點加熱區顏色
+  ...Object.fromEntries(US_DATA_SPECS.map((spec) => {
+    const hasPoint = spec.parts.some((p) => p.geom === "point");
+    const pointOnly = spec.parts.every((p) => p.geom === "point");
+    return [spec.key, [
+      categoryMultiSelect(spec.key, ustCatOptions(spec), spec.defaultCats ? serializeMultiSelectValues([...spec.defaultCats]) : undefined),
+      ...(spec.heat ? [heatmapPalette(spec.key)] : []),
+      opacitySlider(`${spec.key}Opacity`, spec.opacity ?? (pointOnly ? densePointOpacity(spec.count) : 0.85)),
+      ...(hasPoint ? [scaleSlider(`${spec.key}Scale`, 1)] : []),
+    ]];
+  })),
+  // 美國屬地（2026-11-25 波多黎各、關島第 0–1 波）：選項順序＝ UST_ADMIN_LEVELS／UST_POP_LEVELS；行政邊界預設 PR 市、GU 村，人口預設第一層
+  ...Object.fromEntries((["pr", "gu"] as const).flatMap((cc) => [
+    [`${cc}AdminBoundaries`, [
+      opacitySlider(`${cc}AdminBoundariesOpacity`, 0.85),
+      {
+        kind: "select" as const, category: "data" as const, name: `${cc}AdminBoundariesLevel`, label: "行政層級", default: UST_ADMIN_DEFAULT[cc],
+        options: UST_ADMIN_LEVELS[cc].map((x) => ({ label: x.label, value: x.value })),
+        out: `${cc}AdminBoundariesLevelIdx`, encode: UST_ADMIN_LEVELS[cc].map((x) => x.value),
+      },
+    ]],
+    [`${cc}Population`, [
+      {
+        kind: "select" as const, category: "data" as const, name: `${cc}PopulationLevel`, label: "行政層級", default: UST_POP_LEVELS[cc][0]!.value,
+        options: UST_POP_LEVELS[cc].map((x) => ({ label: x.label, value: x.value })),
+        out: `${cc}PopulationLevelIdx`, encode: UST_POP_LEVELS[cc].map((x) => x.value),
+      },
+      opacitySlider(`${cc}PopulationOpacity`, 0.7),
+    ]],
+  ])),
+  // 美國屬地規格驅動 8×2 層：類別多選（順序＝規格 cats＋「其他」＝bitmask）
+  ...Object.fromEntries(UST_DATA_SPECS.map((spec) => {
+    const hasPoint = spec.parts.some((p) => p.geom === "point");
+    const pointOnly = spec.parts.every((p) => p.geom === "point");
+    return [spec.key, [
+      categoryMultiSelect(spec.key, ustCatOptions(spec)),
+      opacitySlider(`${spec.key}Opacity`, spec.opacity ?? (pointOnly ? densePointOpacity(spec.count) : 0.85)),
+      ...(hasPoint ? [scaleSlider(`${spec.key}Scale`, 1)] : []),
+    ]];
+  })),
   ...Object.fromEntries(COMPARISON_STATISTICS_KEYS.map(key => [key, [opacitySlider(`${key}Opacity`, 0.55)]])) as Record<ComparisonStatisticsLayerKey, ReturnType<typeof opacitySlider>[]>,
   // 環境統計 37 層同 comparison：dynamic renderer 只吃共通透明度；期別／細項由 recipe exact whitelist 提供。
   ...Object.fromEntries(ENVIRONMENT_ENABLED_STATISTICS_KEYS.map(key => [key, [opacitySlider(`${key}Opacity`, 0.55)]])) as Record<EnvironmentStatisticsLayerKey, ReturnType<typeof opacitySlider>[]>,
@@ -1743,6 +1814,23 @@ const STATIC_LAYER_PARAMS_SPEC = {
     { kind: "slider", name: "freewayTdcsSimWidth", labelPrefix: "線寬", labelSuffix: " px", digits: 1, default: 2, min: 0.5, max: 6, step: 0.5 },
     scaleSlider("freewayTdcsSimSize", 1),
   ],
+  freewayGantryReplay: [
+    opacitySlider("freewayGantryReplayOpacity", 0.9),
+    { kind: "slider", name: "freewayGantryReplayWidth", labelPrefix: "線寬", digits: 1, default: 1, min: 0.5, max: 3, step: 0.1 },
+    {
+      kind: "select", category: "data", name: "freewayGantryReplayMode", label: "顯示", default: "speed",
+      options: FREEWAY_GANTRY_MODES.map((value) => ({ value, label: FREEWAY_GANTRY_MODE_LABELS[value] })), out: null,
+    },
+    {
+      kind: "select", category: "data", name: "freewayGantryReplayVehicle", label: "車種", default: "all",
+      options: FREEWAY_GANTRY_VEHICLES.map((value) => ({ value, label: FREEWAY_GANTRY_VEHICLE_LABELS[value] })), out: null,
+    },
+    { kind: "toggle", category: "data", name: "freewayGantryReplayCross", label: "顯示系統交流道轉接段", default: false, out: null },
+  ],
+  freewayCmsReplay: [
+    opacitySlider("freewayCmsReplayOpacity", 0.95),
+    scaleSlider("freewayCmsReplaySize", 1),
+  ],
   roadCongestion: [
     { kind: "slider", name: "roadCongestionWidth", labelPrefix: "寬度", digits: 1, default: 1, min: 0.3, max: 3, step: 0.1 },
     opacitySlider("roadCongestionOpacity", 0.85),
@@ -2022,6 +2110,7 @@ const STATIC_LAYER_PARAMS_SPEC = {
     heatmapPalette("worldTrashDebris"),
     { kind: "slider", name: "worldTrashDebrisOpacity", labelPrefix: "透明度", digits: 2, default: densePointOpacity(25_000), min: 0, max: 1, step: 0.05 },
   ],
+  ...worldSkiParams(),
   coralReefDistribution: [
     { kind: "slider", name: "coralReefDistributionOpacity", labelPrefix: "透明度", digits: 2, default: 0.55, min: 0, max: 1, step: 0.05 },
   ],
@@ -2063,6 +2152,8 @@ const STATIC_LAYER_PARAMS_SPEC = {
     { kind: "toggle", name: "globalEventsTaiwanOnly", label: "僅顯示臺灣相關（直接／間接）", default: false },
     // 站主 11-23（D4）：地圖預設不畫 AI 判為雜訊的報導，打開這個開關才畫；INTEL 列表不受影響。
     { kind: "toggle", name: "globalEventsShowNoise", label: "包含 AI 判為雜訊的報導", default: false },
+    // 站主 12-01（GNEWS-10）：只畫「同一故事」圈，沒歸到故事的零散點藏起來；縮放門檻照舊。
+    { kind: "toggle", name: "globalEventsStoriesOnly", label: "只看同一故事", default: false },
   ],
   aisstreamVessels: [
     { kind: "slider", name: "aisstreamVesselsOpacity", labelPrefix: "透明度", digits: 2, default: 0.9, min: 0, max: 1, step: 0.05 },
@@ -2416,6 +2507,11 @@ const STATIC_LAYER_PARAMS_SPEC = {
     opacitySlider("floodSensorOpacity", 1.0),
   ],
   floodSensorIsochrone: [opacitySlider("floodSensorIsochroneOpacity", 0.55)],
+  stormDrainage: [
+    // 只放大「拉遠時的最小寬度／人孔最小半徑」；拉近後的真實尺寸（1:1）不受影響
+    { kind: "slider", name: "stormDrainageMinScale", labelPrefix: "大小", digits: 1, default: 1.0, min: 0.5, max: 3, step: 0.1 },
+    opacitySlider("stormDrainageOpacity", 0.9),
+  ],
   taipeiSewer: [
     { kind: "slider", name: "taipeiSewerScale", labelPrefix: "大小", digits: 2, default: 1.0, min: 0.5, max: 3, step: 0.1 },
     opacitySlider("taipeiSewerOpacity", 0.85),
@@ -2786,6 +2882,24 @@ const STATIC_LAYER_PARAMS_SPEC = {
       options: toParamOptions(TRAFFIC_ACCIDENT_CAUSE_OPTIONS), out: "trafficAccidents2025CauseMask",
     },
     opacitySlider("trafficAccidents2025Opacity", densePointOpacity(TRAFFIC_ACCIDENT_TOTAL)), scaleSlider("trafficAccidents2025Scale", 1),
+  ],
+  trafficAccidents2026: [
+    {
+      kind: "multiSelect", name: "trafficAccidents2026Class", label: "事故類別", default: MULTI_SELECT_ALL,
+      options: toParamOptions(TRAFFIC_ACCIDENT_2026_CLASS_OPTIONS), out: "trafficAccidents2026ClassMask",
+    },
+    {
+      kind: "multiSelect", name: "trafficAccidents2026Cause", label: "主要肇因", default: MULTI_SELECT_ALL,
+      options: toParamOptions(TRAFFIC_ACCIDENT_CAUSE_OPTIONS), out: "trafficAccidents2026CauseMask",
+    },
+    opacitySlider("trafficAccidents2026Opacity", densePointOpacity(TRAFFIC_ACCIDENT_2026_TOTAL)), scaleSlider("trafficAccidents2026Scale", 1),
+  ],
+  trafficAccidentsTaichungA3: [
+    {
+      kind: "multiSelect", name: "trafficAccidentsTaichungA3Vehicle", label: "當事者車種", default: MULTI_SELECT_ALL,
+      options: toParamOptions(TAICHUNG_A3_VEHICLE_OPTIONS), out: "trafficAccidentsTaichungA3VehicleMask",
+    },
+    opacitySlider("trafficAccidentsTaichungA3Opacity", densePointOpacity(TAICHUNG_A3_TOTAL)), scaleSlider("trafficAccidentsTaichungA3Scale", 1),
   ],
   investigationBureau: [
     scaleSlider("investigationBureauScale", 1),
@@ -4497,6 +4611,23 @@ const STATIC_LAYER_PARAMS_SPEC = {
   councilDistricts2026: [
     opacitySlider("councilDistricts2026Opacity", 0.9),
   ],
+  // 設施研究 M 四層（站主限定）
+  siteStudyM: [
+    opacitySlider("siteStudyMOpacity", 0.85),
+    scaleSlider("siteStudyMScale", 1),
+  ],
+  siteStudyMRanges: [
+    opacitySlider("siteStudyMRangesOpacity", 0.85),
+    scaleSlider("siteStudyMRangesScale", 1),
+  ],
+  siteStudyMParcels: [
+    opacitySlider("siteStudyMParcelsOpacity", 0.85),
+    scaleSlider("siteStudyMParcelsScale", 1),
+  ],
+  siteStudyMPast: [
+    opacitySlider("siteStudyMPastOpacity", 0.85),
+    scaleSlider("siteStudyMPastScale", 1),
+  ],
   // 新聞三軸 filter 照 Intel Panel 設計；三個值另有 setter 從 hook 導出
   // （IntelPanel / MonitorPanel 的 onFilterChange 直接呼叫）。
   electionEvents2026: [
@@ -4679,6 +4810,54 @@ const STATIC_LAYER_PARAMS_SPEC = {
   landUseChangeMonitoring: [opacitySlider("landUseChangeMonitoringOpacity", 0.7), scaleSlider("landUseChangeMonitoringScale", 1)],
   slopelandSwcAct: [opacitySlider("slopelandSwcActOpacity", 0.3)],
   swcSpecialZones: [opacitySlider("swcSpecialZonesOpacity", 0.45)],
+  // 國道靜態批（2026-11-24）
+  freewaySpecialSections: [
+    {
+      kind: "multiSelect", name: "freewaySpecialSectionsKind", label: "路段種類", default: MULTI_SELECT_ALL,
+      options: atlasParamOptions(FREEWAY_SPECIAL_KIND_OPTIONS), out: "freewaySpecialSectionsKindMask",
+    },
+    opacitySlider("freewaySpecialSectionsOpacity", 0.9), scaleSlider("freewaySpecialSectionsScale", 1),
+  ],
+  freewayRoadsideDevices: [
+    {
+      // 預設只開資訊可變標誌；車輛偵測器約每公里一處（3,296 處），由使用者勾選
+      kind: "multiSelect", name: "freewayRoadsideDevicesKind", label: "設備種類", default: serializeMultiSelectValues(FREEWAY_ROADSIDE_DEFAULT_KINDS),
+      options: atlasParamOptions(FREEWAY_ROADSIDE_KIND_OPTIONS), out: "freewayRoadsideDevicesKindMask",
+    },
+    opacitySlider("freewayRoadsideDevicesOpacity", 0.9), scaleSlider("freewayRoadsideDevicesScale", 1),
+  ],
+  freewayRoadkill: [
+    heatmapPalette("freewayRoadkill"),
+    {
+      kind: "multiSelect", name: "freewayRoadkillGroup", label: "動物類群", default: MULTI_SELECT_ALL,
+      options: atlasParamOptions(FREEWAY_ROADKILL_GROUP_OPTIONS), out: "freewayRoadkillGroupMask",
+    },
+    {
+      kind: "select", category: "data", name: "freewayRoadkillPeriod", label: "期間", default: FREEWAY_ROADKILL_PERIOD_DEFAULT,
+      options: FREEWAY_ROADKILL_PERIOD_OPTIONS.map((o) => ({ label: o.label, value: o.value })),
+      out: "freewayRoadkillPeriodIdx", encode: FREEWAY_ROADKILL_PERIOD_OPTIONS.map((o) => o.value),
+    },
+    opacitySlider("freewayRoadkillOpacity", densePointOpacity(107_156)), scaleSlider("freewayRoadkillScale", 1),
+  ],
+  freewayEcoFacilities: [
+    {
+      kind: "multiSelect", name: "freewayEcoFacilitiesType", label: "設施類型", default: MULTI_SELECT_ALL,
+      options: atlasParamOptions(FREEWAY_ECO_FACILITY_OPTIONS), out: "freewayEcoFacilitiesTypeMask",
+    },
+    opacitySlider("freewayEcoFacilitiesOpacity", 0.9), scaleSlider("freewayEcoFacilitiesScale", 1),
+  ],
+  freewayEcoSurveyFlora: [
+    heatmapPalette("freewayEcoSurveyFlora"),
+    opacitySlider("freewayEcoSurveyFloraOpacity", densePointOpacity(30_746)), scaleSlider("freewayEcoSurveyFloraScale", 1),
+  ],
+  freewayEcoSurveyFauna: [
+    heatmapPalette("freewayEcoSurveyFauna"),
+    {
+      kind: "multiSelect", name: "freewayEcoSurveyFaunaGroup", label: "動物類群", default: MULTI_SELECT_ALL,
+      options: atlasParamOptions(FREEWAY_FAUNA_GROUP_OPTIONS), out: "freewayEcoSurveyFaunaGroupMask",
+    },
+    opacitySlider("freewayEcoSurveyFaunaOpacity", densePointOpacity(84_678)), scaleSlider("freewayEcoSurveyFaunaScale", 1),
+  ],
   freewayHundredMeterStakes: [
     heatmapPalette("freewayHundredMeterStakes"),
     opacitySlider("freewayHundredMeterStakesOpacity", densePointOpacity(10_082)), scaleSlider("freewayHundredMeterStakesScale", 1),
@@ -4738,7 +4917,18 @@ const STATIC_LAYER_PARAMS_SPEC = {
     heatmapPalette("npSpeciesSites"),
     opacitySlider("npSpeciesSitesOpacity", densePointOpacity(144_228)), scaleSlider("npSpeciesSitesScale", 1),
   ],
+  // 菸害空間、空杯回收、便民據點（2026-12-01）
+  smokeFreePlaces: [opacitySlider("smokeFreePlacesOpacity", 0.5)],
+  designatedSmokingAreas: [opacitySlider("designatedSmokingAreasOpacity", densePointOpacity(267)), scaleSlider("designatedSmokingAreasScale", 1)],
+  cupRecyclePoints: [opacitySlider("cupRecyclePointsOpacity", densePointOpacity(1_392)), scaleSlider("cupRecyclePointsScale", 1)],
+  laborInsuranceOffices: [opacitySlider("laborInsuranceOfficesOpacity", densePointOpacity(24)), scaleSlider("laborInsuranceOfficesScale", 1)],
+  employmentServiceSites: [opacitySlider("employmentServiceSitesOpacity", densePointOpacity(385)), scaleSlider("employmentServiceSitesScale", 1)],
+  taxOffices: [opacitySlider("taxOfficesOpacity", densePointOpacity(160)), scaleSlider("taxOfficesScale", 1)],
   // 台灣圖層延伸 B7（2026-11-21）
+  itaiwanHotspots: [
+    heatmapPalette("itaiwanHotspots"),
+    opacitySlider("itaiwanHotspotsOpacity", densePointOpacity(14_719)), scaleSlider("itaiwanHotspotsScale", 1),
+  ],
   hakkaLivingSchools: [opacitySlider("hakkaLivingSchoolsOpacity", 0.9), scaleSlider("hakkaLivingSchoolsScale", 1)],
   sandGravelPlants: [opacitySlider("sandGravelPlantsOpacity", 0.9), scaleSlider("sandGravelPlantsScale", 1)],
   countyWelfarePoints: [opacitySlider("countyWelfarePointsOpacity", 0.9), scaleSlider("countyWelfarePointsScale", 1)],

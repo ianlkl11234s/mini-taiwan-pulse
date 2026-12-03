@@ -1,4 +1,11 @@
+import type { NoDataKey } from "../countries/no/keys";
+import type { EeDataKey } from "../countries/ee/keys";
+import type { NlDataKey } from "../countries/nl/keys";
+import type { ChDataKey } from "../countries/ch/keys";
+import type { LuDataKey } from "../countries/lu/keys";
 import type { PackLayerKey, PackPopupType } from "../countries/packKeys";
+import type { UsDataKey } from '../data/usDataKeys';
+import type { UstAreaKey, UstDataKey } from '../data/ustDataKeys';
 import type { JpLayerKey } from "../countries/jp/keys";
 import type { IdLayerKey } from "../countries/id/keys";
 import type { VnLayerKey } from "../countries/vn/keys";
@@ -177,7 +184,11 @@ export type ExpandableLayerKey =
   | "mountainMobileImprovement" // 台灣圖層延伸 B2（2026-11-20）
   | "ecoLabelHotels" // 台灣圖層延伸 B2（2026-11-20）
   | "namrBuoys" | "towingYards" | "swcOutdoorClassrooms" | "swcEcoCheckZones" | "airportHeightSurfaces" | "landOfficeJurisdiction" | "npSpeciesSites" // 台灣圖層延伸 B3（2026-11-20）
+  | "itaiwanHotspots" // 通訊缺口補資料（2026-12-01）
+  | "smokeFreePlaces" | "designatedSmokingAreas" | "cupRecyclePoints" | "laborInsuranceOffices" | "employmentServiceSites" | "taxOffices" // 菸害空間、空杯回收、便民據點（2026-12-01）
   | "hakkaLivingSchools" | "sandGravelPlants" | "countyWelfarePoints" | "evMotorcycleCharging" | "countyStreetlights" // 台灣圖層延伸 B7（2026-11-21）
+  | "freewaySpecialSections" | "freewayRoadsideDevices" | "freewayRoadkill" | "freewayEcoFacilities" | "freewayEcoSurveyFlora" // 國道靜態批（2026-11-24）
+  | "freewayEcoSurveyFauna" // 國道靜態批（2026-11-24）：保育類位置已模糊至 1 km 方格
   | "vehicleInspectionOffices" // G53 批 2／3（2026-11-10）
   | "landUseChangeMonitoring" // G53 批 1（2026-11-09）
   | "debrisFlowPotential" // G53 批 1（2026-11-09）
@@ -191,6 +202,7 @@ export type ExpandableLayerKey =
   | "firingNoticeAreas"
   // 🗳 政治 Politics：2026 選舉活動（owner-only RPC）
   | "electionEvents2026" | "pollingStations2024" | "councilDistricts2026"
+  | "siteStudyM" | "siteStudyMRanges" | "siteStudyMParcels" | "siteStudyMPast" // 設施研究 M 四層（站主限定，owner-data 私人檔）
   // 即時 119 案件／警廣即時路況（owner-only RPC，mig 555）
   | "fire119Live" | "pbsRoadEventsLive"
   // 台灣圖層延伸 B8：R2 即時快照（登革熱聚集區、航船布告、大潮與長浪警戒）
@@ -267,6 +279,8 @@ export type ExpandableLayerKey =
   | "safetyAlerts"
   | "roadEvents"
   | "roadCongestion"
+  | "freewayGantryReplay"
+  | "freewayCmsReplay"
   | "busLive"
   | "waterBasins"
   | "waterRivers"
@@ -289,6 +303,7 @@ export type ExpandableLayerKey =
   | "floodSensor"
   | "floodSensorIsochrone"
   | "taipeiSewer"
+  | "stormDrainage"
   | "taipeiEvacuate"
   | "taipeiPumb"
   | "precipRaster"
@@ -439,6 +454,8 @@ export type ExpandableLayerKey =
   | "theftTaoyuan" | "trafficAccidentYearly" | "accidentTaipei"
   | "a1AccidentRealtime"
   | "trafficAccidents2025"
+  | "trafficAccidents2026"
+  | "trafficAccidentsTaichungA3"
   | "investigationBureau" | "antiCorruptionOffice" | "immigrationOffice" | "coastGuardStation"
   | "civilDefenseShelter"
   | "tsunamiSirens"
@@ -457,6 +474,7 @@ export type ExpandableLayerKey =
   // 🌍 世界 World
   | "worldTrashDebris"
   | "coralReefDistribution"
+  | "worldSkiAreas" | "worldSkiRuns" | "worldSkiLifts"
   | "allenCoralAtlas"
   | "soilLiquefactionPotential" | "weakSoilClay0To5" | "weakSoilSand0To5" | "weakSoilClay5To10" | "weakSoilSand5To10" | "weakSoilClay10To20" | "weakSoilSand10To20" | "liquefactionMonitoringSites"
   | "bssNationalBridgePreview" | "bssNationalBridgePointsPreview" | "bridgeResilienceTwinCity" | "busCrowdingSim" | "transitReachGrid" | "transitReachPlayback" | "transitAccessGrid" | "transitAccessPlayback" | "freewayTdcsSim"
@@ -482,6 +500,8 @@ export type ExpandableLayerKey =
   | CnDataKey | CnRasterKey
   | CaWaveKey
   // 國家包的圖層（是否可展開由 manifest 的 expandable 決定）
+  | UstAreaKey | UstDataKey
+  | "usAdminBoundaries" | "usPopulation" | UsDataKey
   | PackLayerKey;
 
 /** 渲染模式：3D（Three.js 含高度）或 2D（Mapbox 原生平面） */
@@ -845,10 +865,11 @@ export interface FeatureInfo {
     | "historicalFlightTrails"
     | "activeFault" | "newsEvent" | "globalEvent" | "disasterAlert" | "plaActivity" | "vesselWatch"
     | "electionEvents2026" | "pollingStations2024" | "councilDistricts2026"
+    | "siteStudyM" | "siteStudyMRanges" | "siteStudyMParcels" | "siteStudyMPast"
     | "fire119Live" | "pbsRoadEventsLive"
     | "dengueCluster" | "navNotice" | "tideSwellAlert"
     | "aisstreamVessel" | "gfwVesselPresence" | "gfwHourlyGrid" | "gfwHourlyTrack" | "gfwFishingEffort" | "gfwDarkVessel"
-    | "roadEvent" | "roadCongestion" | "freewayCongestion"
+    | "roadEvent" | "roadCongestion" | "freewayCongestion" | "freewayGantryReplay" | "freewayCmsReplay"
     | "provincialRoad" | "highway" | "cyclingRoute" | "railRoutes"
     | "fireEvent" | "fireStation" | "fireHydrant" | "fireIsochrone"
     | "livestockFarm" | "livestockSlaughter" | "livestockFeed" | "livestockMarket"
@@ -907,6 +928,7 @@ export interface FeatureInfo {
     | "waterProtectionZones"
     | "floodSensor" | "floodSensorIsochrone"
     | "taipeiSewer" | "taipeiEvacuate" | "taipeiPumb"
+    | "stormDrainage"
     | "wasteFacility" | "wasteDisposalPoint" | "wasteCleaningSquad"
     // 靜態全台 73,060 清運點位
     | "wasteStopsStatic"
@@ -963,11 +985,24 @@ export interface FeatureInfo {
     | "airportHeightSurfaces"
     | "landOfficeJurisdiction"
     | "npSpeciesSites"
+    | "itaiwanHotspots"
+    | "smokeFreePlaces"
+    | "designatedSmokingAreas"
+    | "cupRecyclePoints"
+    | "laborInsuranceOffices"
+    | "employmentServiceSites"
+    | "taxOffices"
     | "hakkaLivingSchools"
     | "sandGravelPlants"
     | "countyWelfarePoints"
     | "evMotorcycleCharging"
     | "countyStreetlights"
+    | "freewaySpecialSections"
+    | "freewayRoadsideDevices"
+    | "freewayRoadkill"
+    | "freewayEcoFacilities"
+    | "freewayEcoSurveyFlora"
+    | "freewayEcoSurveyFauna"
     | "vehicleInspectionOffices"
     | "postMailboxes"
     | "motorcycleInspectionStations"
@@ -1009,7 +1044,7 @@ export interface FeatureInfo {
     | "a1AccidentRealtime"
     | "investigationBureau" | "antiCorruptionOffice" | "immigrationOffice" | "coastGuardStation"
     | "civilDefenseShelter"
-    | "tsunamiSirens" | "nuclearEpzEvacuation" | "trafficAccidents2025" | "disasterResourceSites" | "firingNoticeAreas"
+    | "tsunamiSirens" | "nuclearEpzEvacuation" | "trafficAccidents2025" | "trafficAccidents2026" | "trafficAccidentsTaichungA3" | "disasterResourceSites" | "firingNoticeAreas"
     // 環境污染（PMTiles：設施 × 介質 × 嚴重度 / 裁處事件時間軸 / 污染場址）
     | "pollutionFacility" | "pollutionPenalty" | "pollutionSite"
     // 噪音／聲響（觀測、公民科學、法定區、裁處、設備清單六種獨立語意）
@@ -1023,6 +1058,7 @@ export interface FeatureInfo {
     // 🌍 世界 World（Outerview 全球垃圾殘骸點）
     | "worldTrashDebris"
     | "coralReefDistribution"
+    | "worldSkiAreas" | "worldSkiRuns" | "worldSkiLifts"
     | "allenCoralAtlas"
     // 🌍 世界 World（日本宗教設施三個獨立來源）
     | "jpWaterFloodHazard"
@@ -1074,6 +1110,8 @@ export interface FeatureInfo {
     // 與 Agent 協作：暫時分析結果（MainMapConnection 點擊 → 停靠面板；非 manifest 圖層）
     | "analysisResult"
     // 搬進國家包的 popup 類型（各國 popupTypes.ts，codemod 產生）
+    | UstAreaKey | UstDataKey
+    | "usAdminBoundaries" | "usPopulation" | UsDataKey
     | PackPopupType;
   properties: Record<string, unknown>;
   /** 點擊位置 (lng, lat)，給「選中光暈」用 */
@@ -1082,7 +1120,9 @@ export interface FeatureInfo {
 
 // ── 圖層控制 ──
 
-export interface LayerVisibility extends Record<KrDataKey | IeDataKey | PhDataKey | PhRasterKey | VnDataKey | VnRasterKey | ThDataKey | ThRasterKey | IdDataKey | IdRasterKey | CnDataKey | CnRasterKey | CaWaveKey | ComparisonStatisticsLayerKey | LaborStatisticsLayerKey | EnvironmentStatisticsLayerKey | DemographicsStatisticsLayerKey | AddictionStatisticsLayerKey | LandslideStatisticsLayerKey | AtlasStatisticsLayerKey | GbLayerKey | IeLayerKey | KrLayerKey | CaLayerKey | ThLayerKey | PhLayerKey | VnLayerKey | IdLayerKey | JpLayerKey, boolean> {
+export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKey | NlDataKey | ChDataKey | LuDataKey | UstAreaKey | UstDataKey | KrDataKey | IeDataKey | PhDataKey | PhRasterKey | VnDataKey | VnRasterKey | ThDataKey | ThRasterKey | IdDataKey | IdRasterKey | CnDataKey | CnRasterKey | CaWaveKey | ComparisonStatisticsLayerKey | LaborStatisticsLayerKey | EnvironmentStatisticsLayerKey | DemographicsStatisticsLayerKey | AddictionStatisticsLayerKey | LandslideStatisticsLayerKey | AtlasStatisticsLayerKey | GbLayerKey | IeLayerKey | KrLayerKey | CaLayerKey | ThLayerKey | PhLayerKey | VnLayerKey | IdLayerKey | JpLayerKey, boolean> {
+  usAdminBoundaries: boolean;
+  usPopulation: boolean;
   statsWasteRecyclingRate: boolean;
   statsEducationCountyInstitutionCount: boolean;
   statsEducationCountyTeacherCount: boolean;
@@ -1310,6 +1350,10 @@ export interface LayerVisibility extends Record<KrDataKey | IeDataKey | PhDataKe
   newsEvents: boolean;
   /** 2026 地方選舉活動（owner-only RPC get_election_events_2026；研究原型） */
   electionEvents2026: boolean;
+  siteStudyM: boolean;            // 設施研究 M（站主限定研究資料）
+  siteStudyMRanges: boolean;      // 設施研究 M・範圍
+  siteStudyMParcels: boolean;     // 設施研究 M・地塊
+  siteStudyMPast: boolean;        // 設施研究 M・歷史
   /** 即時 119 案件（owner-only RPC get_fire119_live；mig 555） */
   fire119Live: boolean;
   /** 警廣即時路況（owner-only RPC get_pbs_road_events_live；mig 555） */
@@ -1554,6 +1598,20 @@ export interface LayerVisibility extends Record<KrDataKey | IeDataKey | PhDataKe
   landOfficeJurisdiction: boolean;
   /** 台灣圖層延伸 B3 國家公園物種調查點位：國家公園署 73252，144,228 點 */
   npSpeciesSites: boolean;
+  /** 通訊缺口補資料（2026-12-01）iTaiwan 公共 Wi-Fi 熱點：data.gov.tw 5962，14,719 筆登記 */
+  itaiwanHotspots: boolean;
+  /** 菸害空間、空杯回收、便民據點（2026-12-01）禁菸場所：北市衛生局 KML＋縣市端名單（涵蓋不齊） */
+  smokeFreePlaces: boolean;
+  /** 指定吸菸區（臺北市衛生局 177504，267 處） */
+  designatedSmokingAreas: boolean;
+  /** 空杯回收點（臺北市環保局 178764，1,392 處） */
+  cupRecyclePoints: boolean;
+  /** 勞保局辦事處（勞保局 6061，24 處） */
+  laborInsuranceOffices: boolean;
+  /** 就業服務據點（勞動力發展署 24562，385 處） */
+  employmentServiceSites: boolean;
+  /** 稅務機關（國稅局五局＋7 縣市地方稅務機關，160 處） */
+  taxOffices: boolean;
   /** 台灣圖層延伸 B7（2026-11-21）客語生活學校：客委會 162475，715 校上圖（另 107 校未定位） */
   hakkaLivingSchools: boolean;
   /** 台灣圖層延伸 B7 砂石碎解洗選場：地調礦業中心 32708，243 處上圖（另 85 筆未定位） */
@@ -1564,6 +1622,18 @@ export interface LayerVisibility extends Record<KrDataKey | IeDataKey | PhDataKe
   evMotorcycleCharging: boolean;
   /** 台灣圖層延伸 B7 縣市路燈點位：各縣市路燈清冊 951,143 點（部分縣市） */
   countyStreetlights: boolean;
+  /** 國道靜態批（2026-11-24）國道特殊路段：高公局 31038／31035／95069，127 條線 */
+  freewaySpecialSections: boolean;
+  /** 國道靜態批（2026-11-24）國道路邊設備：高公局 37667／37661，4,295 點（資料日 2026-11-24） */
+  freewayRoadsideDevices: boolean;
+  /** 國道靜態批（2026-11-24）國道路殺紀錄：高公局 31291，107,156 筆 */
+  freewayRoadkill: boolean;
+  /** 國道靜態批（2026-11-24）國道生態友善設施：高公局 31292，22 處 */
+  freewayEcoFacilities: boolean;
+  /** 國道靜態批（2026-11-24）國道植物生態調查：高公局 31289，30,746 筆 */
+  freewayEcoSurveyFlora: boolean;
+  /** 國道靜態批（2026-11-24）國道動物生態調查：高公局 31285，84,678 筆（保育類位置模糊至約 1 km 方格） */
+  freewayEcoSurveyFauna: boolean;
   /** G53 批 2／3（2026-11-10）監理所站＋轄區：公路局 14203，34／37 所站上圖，轄區依汽車／機車切換 */
   vehicleInspectionOffices: boolean;
   /** G53 批 1（2026-11-09）國土利用監測變異點：國土管理署 168030，z4–9 六角格、z10 起點與面 */
@@ -1596,6 +1666,10 @@ export interface LayerVisibility extends Record<KrDataKey | IeDataKey | PhDataKe
   transitAlerts: boolean;
   safetyAlerts: boolean;
   roadEvents: boolean;    // TDX 即時路況（live_freeway/highway/city + event_city 預告）
+  /** 國道車速回放（FWY-1）：ETC 門架間 5 分鐘車速＋門架車流量，每日一包、跟時間軸 */
+  freewayGantryReplay: boolean;
+  /** 國道看板文字回放（FWY-5）：CMS 看板每 10 分鐘快照的訊息類別＋文字，每日一包、跟長期時間條 */
+  freewayCmsReplay: boolean;
   roadCongestion: boolean; // 省道路況 v1（TDX live_highway；PMTiles 幾何 + feature-state 染色）
   cwaCloudImagery: boolean;
   cwaRadarImagery: boolean;
@@ -1654,6 +1728,7 @@ export interface LayerVisibility extends Record<KrDataKey | IeDataKey | PhDataKe
   floodSensor: boolean;          // USWG 都市淹水感測器（即時 depth_cm，1999 站）
   floodSensorIsochrone: boolean; // 雙北 USWG 3-min 步行等時圈（PMTiles，依站即時 depth 著色）
   taipeiSewer: boolean;          // 北市雨水下水道水位 233 站（10min，wic.gov.taipei）
+  stormDrainage: boolean;        // 雨水下水道管線＋人孔（北、桃、嘉義市；依真實管徑畫，靜態 PMTiles）
   taipeiEvacuate: boolean;       // 北市疏散門 35 站（10min，gate state）
   taipeiPumb: boolean;           // 北市抽水站 97 站（10min，含 risk_ratio 警戒）
   precipRaster: boolean;         // 水利署 IoT 累積雨量柵格 PNG（1/3/6/24h dropdown）
@@ -1943,7 +2018,9 @@ export interface LayerVisibility extends Record<KrDataKey | IeDataKey | PhDataKe
   trafficAccidentYearly: boolean;     // 1,600 A1 死亡事故年度累積（114 年靜態）
   accidentTaipei: boolean;            // 22,918 北市事故點（A1+A2 多年累積）
   a1AccidentRealtime: boolean;        // realtime.traffic_accidents_a1 每 12h（rpc_a1_by_bbox）
-  trafficAccidents2025: boolean;     // G36 2025 A1／A2 事故 321,534 點（PMTiles）
+  trafficAccidents2025: boolean;     // G36 2025 A1／A2 事故 403,046 點（PMTiles，177136 全年檔）
+  trafficAccidents2026: boolean;     // 2026（115 年）A1／A2 事故 320,091 點（PMTiles，A1 到 11/23、A2 到 11/02）
+  trafficAccidentsTaichungA3: boolean;     // 臺中市 115 年 1–9 月 A3（僅財損）事故 52,079 點（PMTiles，僅臺中）
   investigationBureau: boolean;       // 29 調查局所屬
   antiCorruptionOffice: boolean;      // 66 廉政署（central/local）
   immigrationOffice: boolean;         // 25 移民署服務站
@@ -1967,6 +2044,7 @@ export interface LayerVisibility extends Record<KrDataKey | IeDataKey | PhDataKe
   pollutionSite: boolean;       // 污染場址（EMS_S_07；8,253；S4 確認污染）
   // ── 🌍 世界 WORLD ──
   worldTrashDebris: boolean;    // 全球垃圾殘骸（Outerview，~25k Point，region+id；點密度反映 Mapillary 街景覆蓋，CC-BY-4.0）
+  worldSkiAreas: boolean; worldSkiRuns: boolean; worldSkiLifts: boolean; // 全球滑雪三層（OSM 經 OpenSkiMap；DISPLAY_ONLY）
   coralReefDistribution: boolean; // 全球暖水珊瑚礁歷史基線（v4.1；DEV 本地研究；非健康／白化）
   allenCoralAtlas: boolean; // Allen Coral Atlas 淺海棲地／礁體地形（私人研究；非健康／物種）
   osmBridgeCarriers: boolean;
