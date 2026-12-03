@@ -58,6 +58,10 @@ describe("LED 折行（每行 20 個半形＝10 個中文字，超過就平均�
     expect(cmsLedLines("　　　　　　   　　　標誌燈號")).toEqual(["標誌燈號"]);
     expect(cmsLedLines("   ")).toEqual([]);
   });
+  it("常用詞不從中間斷；「請」「至」前面是好斷點", () => {
+    expect(cmsLedLines("中壢出口壅塞請小心駕駛")).toEqual(["中壢出口壅塞", "請小心駕駛"]);
+    expect(cmsLedLines("交通壅塞(圖)林口出口壅塞請小心駕駛")).toEqual(["交通壅塞(圖)林口", "出口壅塞請小心駕駛"]);
+  });
   it("半形 20 個剛好一行", () => {
     expect(cmsLedLines("0123456789ABCDEFGHIJ")).toEqual(["0123456789ABCDEFGHIJ"]);
   });

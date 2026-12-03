@@ -223,10 +223,22 @@ const NO_LINE_START = new Set(Array.from("，、。！？；：,.;:!?)）」』�
 const NO_LINE_END = new Set(Array.from("(（「『"));
 /** 在這些標點之後斷行是第二優先 */
 const PUNCT_BREAK_AFTER = new Set(Array.from("，、。！？；)）"));
+/**
+ * 不從中間斷的常用詞：取自 2026-11-26～12-02 七天 10,579 種看板文字，統計舊規則最常從中間斷開的 2～4 字詞後人工篩選。
+ * 長詞放前面（同位置先比對長的）。
+ */
+export const CMS_LED_WORDS = [
+  "交流道", "轉接道", "服務區", "休息站", "外路肩", "內路肩", "散落物", "方向燈", "故障車",
+  "壅塞", "施工", "封閉", "車道", "駕駛", "出口", "入口", "路肩", "車距", "安全", "注意", "系統",
+  "超車", "行駛", "小心", "請勿", "事故", "故障", "改道", "外線", "內線", "中線", "外側", "內側",
+  "平面", "高架", "匝道", "減速", "慢行", "變換", "北向", "南向", "東向", "西向",
+] as const;
+/** 這些字前面是好斷點（下一句的開頭）：請小心、勿超速、至土城、往高科、經台1 */
+const GOOD_BREAK_BEFORE = new Set(Array.from("請勿至往經"));
 const isSpace = (ch: string) => ch === " " || ch === "\u3000" || ch === "\t";
 const isAsciiWord = (ch: string) => { const c = ch.codePointAt(0) ?? 0; return c > 0x20 && c < 0x7f; };
 
-/** 斷點：本行結束在 end、下一行從 next 開始（空白段斷行時中間的空白不印）；cost 0 最長的空白段、0.5 其他空白段、1 標點後、2 一般 */
+/** 斷點：本行結束在 end、下一行從 next 開始（空白段斷行時中間的空白不印）；cost 0 最長的空白段、0.5 其他空白段、1 標點後、1.5 請／勿／至／往／經之前、2 一般、5 常用詞中間 */
 interface CmsBreak { end: number; next: number; cost: number }
 
 function cmsBreaks(chars: string[]): CmsBreak[] {
@@ -237,6 +249,14 @@ function cmsBreaks(chars: string[]): CmsBreak[] {
     if (chars[i] !== "(" && chars[i] !== "（") continue;
     for (let j = i + 1; j < n && j <= i + 7; j++) {
       if (chars[j] === ")" || chars[j] === "）") { for (let k = i + 1; k <= j; k++) inParen[k] = true; break; }
+    }
+  }
+  // 詞內部的斷點位置（b 落在詞的第 1 個字之後、最後 1 個字之前）
+  const inWord = new Array<boolean>(n + 1).fill(false);
+  const joined = chars.join("");
+  if (joined.length === n) { // 全是 BMP 字元時字串索引＝字元索引
+    for (const w of CMS_LED_WORDS) {
+      for (let at = joined.indexOf(w); at >= 0; at = joined.indexOf(w, at + 1)) for (let b = at + 1; b < at + w.length; b++) inWord[b] = true;
     }
   }
   const out: CmsBreak[] = [];
@@ -266,7 +286,9 @@ function cmsBreaks(chars: string[]): CmsBreak[] {
     if (NO_LINE_START.has(cur) || NO_LINE_END.has(prev)) continue;
     if (cur === "公" && chars[b + 1] === "里" && /[0-9K]/.test(prev)) continue;
     if (cur === "里" && prev === "公") continue;
-    out.push({ end: b, next: b, cost: PUNCT_BREAK_AFTER.has(prev) ? 1 : 2 });
+    // 標點後 1 ＜ 好的句首字前 1.5 ＜ 一般 2 ＜ 詞中間 5（行數與寬度仍放不下時才用）
+    const cost = PUNCT_BREAK_AFTER.has(prev) ? 1 : inWord[b] ? 5 : GOOD_BREAK_BEFORE.has(cur) ? 1.5 : 2;
+    out.push({ end: b, next: b, cost });
   }
   return out.sort((a, b) => a.end - b.end || a.cost - b.cost);
 }
