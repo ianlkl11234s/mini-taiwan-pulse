@@ -207,8 +207,8 @@ export function cmsCell(day: FreewayCmsDay, board: number, slot: number): CmsCel
 
 // ── LED 折行 ──────────────────────────────────────────────
 
-/** 每行半形寬度（站主 2026-12-03：16 個半形＝8 個中文字） */
-export const CMS_LED_COLUMNS = 16;
+/** 每行半形寬度：20 個半形＝10 個中文字（站主 2026-12-03；7 天 97.8 萬格統計，≤2 行占 100%） */
+export const CMS_LED_COLUMNS = 20;
 
 /** 全形字（中日韓、全形符號、全形空白）佔 2 個半形寬；半形片假名（U+FF61–FFDC）除外 */
 export function cmsCharWidth(ch: string): 1 | 2 {
@@ -217,23 +217,135 @@ export function cmsCharWidth(ch: string): 1 | 2 {
   return c >= 0x1100 ? 2 : 1;
 }
 
-/**
- * 依半形寬度折行：文字原樣、保留空白（含連續空白與行首空白），滿 16 個半形換行，超過就多一行。
- * 只去掉最後一行之後的純空白行；全空白回 []。
- */
-export function cmsLedLines(text: string, columns = CMS_LED_COLUMNS): string[] {
-  const out: string[] = [];
-  let cur = "";
+/** 不能放在行首：標點與緊接數字後的單位字 */
+const NO_LINE_START = new Set(Array.from("，、。！？；：,.;:!?)）」』分時日年月號K"));
+/** 不能放在行尾 */
+const NO_LINE_END = new Set(Array.from("(（「『"));
+/** 在這些標點之後斷行是第二優先 */
+const PUNCT_BREAK_AFTER = new Set(Array.from("，、。！？；)）"));
+const isSpace = (ch: string) => ch === " " || ch === "\u3000" || ch === "\t";
+const isAsciiWord = (ch: string) => { const c = ch.codePointAt(0) ?? 0; return c > 0x20 && c < 0x7f; };
+
+/** 斷點：本行結束在 end、下一行從 next 開始（空白段斷行時中間的空白不印）；cost 0 最長的空白段、0.5 其他空白段、1 標點後、2 一般 */
+interface CmsBreak { end: number; next: number; cost: number }
+
+function cmsBreaks(chars: string[]): CmsBreak[] {
+  const n = chars.length;
+  // 括號內（半形或全形、6 字內）不拆，例：(國3)、(台76)
+  const inParen = new Array<boolean>(n).fill(false);
+  for (let i = 0; i < n; i++) {
+    if (chars[i] !== "(" && chars[i] !== "（") continue;
+    for (let j = i + 1; j < n && j <= i + 7; j++) {
+      if (chars[j] === ")" || chars[j] === "）") { for (let k = i + 1; k <= j; k++) inParen[k] = true; break; }
+    }
+  }
+  const out: CmsBreak[] = [];
+  const runs: { end: number; next: number; len: number }[] = [];
+  let i = 0;
+  while (i < n) {
+    if (isSpace(chars[i]!)) {
+      let j = i;
+      while (j < n && isSpace(chars[j]!)) j++;
+      const run = chars.slice(i, j);
+      if (i > 0 && j < n && (run.length >= 2 || run.includes("\u3000"))) runs.push({ end: i, next: j, len: run.reduce((a, c) => a + cmsCharWidth(c), 0) });
+      i = j;
+      continue;
+    }
+    i++;
+  }
+  // 有好幾段空白時，最長那段最像刻意分隔
+  const longest = Math.max(0, ...runs.map((r) => r.len));
+  for (const r of runs) out.push({ end: r.end, next: r.next, cost: r.len === longest ? 0 : 0.5 });
+  for (let b = 1; b < n; b++) {
+    const prev = chars[b - 1]!, cur = chars[b]!;
+    // 空白段的兩側由上面的空白段斷點處理；單一空白只在它後面斷（下一行不以空白開頭）
+    if (isSpace(cur)) continue;
+    if (isSpace(prev) && runs.some((x) => b >= x.end && b <= x.next)) continue;
+    if (inParen[b]) continue;
+    if (isAsciiWord(prev) && isAsciiWord(cur)) continue;
+    if (NO_LINE_START.has(cur) || NO_LINE_END.has(prev)) continue;
+    if (cur === "公" && chars[b + 1] === "里" && /[0-9K]/.test(prev)) continue;
+    if (cur === "里" && prev === "公") continue;
+    out.push({ end: b, next: b, cost: PUNCT_BREAK_AFTER.has(prev) ? 1 : 2 });
+  }
+  return out.sort((a, b) => a.end - b.end || a.cost - b.cost);
+}
+
+const widthOf = (chars: string[], from: number, to: number) => {
   let w = 0;
-  for (const ch of Array.from(text.replace(/\r?\n/g, " "))) {
+  // 行尾空白不佔寬（看板上看不到）
+  let end = to;
+  while (end > from && isSpace(chars[end - 1]!)) end--;
+  for (let i = from; i < end; i++) w += cmsCharWidth(chars[i]!);
+  return w;
+};
+
+/** 舊的逐字貪婪切：找不到合法斷點時的退路（例：一整串超過一行的英數） */
+function greedyLines(chars: string[], columns: number): string[] {
+  const out: string[] = [];
+  let cur = "", w = 0;
+  for (const ch of chars) {
     const k = cmsCharWidth(ch);
-    if (w + k > columns) { out.push(cur); cur = ""; w = 0; }
-    cur += ch;
-    w += k;
+    if (w + k > columns && cur) { out.push(cur); cur = ""; w = 0; }
+    cur += ch; w += k;
   }
   if (cur) out.push(cur);
-  while (out.length && out[out.length - 1]!.trim() === "") out.pop();
   return out;
+}
+
+/**
+ * LED 折行（站主 2026-12-03）：總寬 ≤20 半形一行；超過就用最少行數，並讓各行寬度平均。
+ * 斷點優先：原文空白段（≥2 半形空白或全形空白，空白不印）→ 標點後 → 一般字間；
+ * 英數串＋緊接的單位字、6 字內的括號不拆，行首不放標點或單位字。行內其他空白原樣保留。全空白回 []。
+ */
+export function cmsLedLines(text: string, columns = CMS_LED_COLUMNS): string[] {
+  // 只有空白的行不印（原文常以一長串全形空白開頭來靠右，拆開後那一行只剩空白）
+  return layoutLedLines(text, columns).filter((l) => !Array.from(l).every(isSpace));
+}
+
+function layoutLedLines(text: string, columns: number): string[] {
+  const chars = Array.from(text.replace(/\r?\n/g, " "));
+  if (chars.every(isSpace)) return [];
+  const n = chars.length;
+  const total = widthOf(chars, 0, n);
+  if (total <= columns) return [chars.join("").replace(/\s+$/, "")];
+
+  const breaks = cmsBreaks(chars);
+  const maxLines = Math.min(6, breaks.length + 1);
+  for (let lines = Math.max(2, Math.ceil(total / columns)); lines <= maxLines; lines++) {
+    const target = total / lines;
+    // dp：從 start 起還要排 left 行的最小成本（先比斷點等級總和，再比與平均寬的差）
+    const memo = new Map<string, { cost: number; dev: number; path: CmsBreak[] } | null>();
+    const solve = (start: number, left: number): { cost: number; dev: number; path: CmsBreak[] } | null => {
+      const key = `${start}|${left}`;
+      if (memo.has(key)) return memo.get(key)!;
+      let best: { cost: number; dev: number; path: CmsBreak[] } | null = null;
+      if (left === 1) {
+        const w = widthOf(chars, start, n);
+        best = w <= columns ? { cost: 0, dev: (w - target) ** 2, path: [] } : null;
+      } else {
+        for (const b of breaks) {
+          if (b.end <= start) continue;
+          const w = widthOf(chars, start, b.end);
+          if (w > columns) break;
+          const rest = solve(b.next, left - 1);
+          if (!rest) continue;
+          const cand = { cost: rest.cost + b.cost, dev: rest.dev + (w - target) ** 2, path: [b, ...rest.path] };
+          if (!best || cand.cost < best.cost || (cand.cost === best.cost && cand.dev < best.dev)) best = cand;
+        }
+      }
+      memo.set(key, best);
+      return best;
+    };
+    const sol = solve(0, lines);
+    if (!sol) continue;
+    const out: string[] = [];
+    let s0 = 0;
+    for (const b of sol.path) { out.push(chars.slice(s0, b.end).join("")); s0 = b.next; }
+    out.push(chars.slice(s0).join("").replace(/\s+$/, ""));
+    return out;
+  }
+  return greedyLines(chars, columns);
 }
 
 // ── 前後一小時換過的文字 ─────────────────────────────────────

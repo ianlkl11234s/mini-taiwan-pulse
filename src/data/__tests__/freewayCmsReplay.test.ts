@@ -34,19 +34,32 @@ function fixture(): FreewayCmsDayFile {
   };
 }
 
-describe("LED 折行（16 個半形＝8 個中文字）", () => {
-  it("中文 8 字一行，超過換行；文字原樣不 trim", () => {
-    expect(cmsLedLines("國2 西向大竹出口壅塞")).toEqual(["國2 西向大竹出口", "壅塞"]);
-    expect(cmsLedLines("一二三四五六七八九")).toEqual(["一二三四五六七八", "九"]);
+describe("LED 折行（每行 20 個半形＝10 個中文字，超過就平均分行）", () => {
+  it("總寬 ≤20 一行；全形空白原樣保留", () => {
+    expect(cmsLedLines("至　桃園機場約14分")).toEqual(["至　桃園機場約14分"]);
+    expect(cmsLedLines("國2 西向大竹出口壅塞")).toEqual(["國2 西向大竹出口壅塞"]);
+    expect(cmsLedLines("勿任意     變換車道")).toEqual(["勿任意     變換車道"]);
   });
-  it("保留連續空白與行首空白；全空白回空陣列", () => {
-    expect(cmsLedLines("勿任意     變換車道")).toEqual(["勿任意     變換", "車道"]);
-    expect(cmsLedLines("  ABC")).toEqual(["  ABC"]);
+  it("超過 20 分兩行且平均；數字＋單位、括號不拆", () => {
+    const ls = cmsLedLines("2-3日23-6時封(國3)南中和至土城主線施工");
+    expect(ls).toHaveLength(2);
+    expect(ls.join("")).toBe("2-3日23-6時封(國3)南中和至土城主線施工");
+    for (const tok of ["2-3日", "23-6時", "(國3)"]) expect(ls.some((l) => l.includes(tok))).toBe(true);
+    expect(cmsLedLines("至中壢約21分至楊梅約26分")).toEqual(["至中壢約21分", "至楊梅約26分"]);
+  });
+  it("優先在原文空白段斷，空白不印在行首行尾", () => {
+    expect(cmsLedLines("10日9時(台76)八卦山   隧道演練封閉")).toEqual(["10日9時(台76)八卦山", "隧道演練封閉"]);
+    expect(cmsLedLines(" 繫上安全帶  行車保平安")).toEqual([" 繫上安全帶", "行車保平安"]);
+    // 有兩段空白時取最長那段
+    expect(cmsLedLines("往高科經國1  7分      經台1 16分")).toEqual(["往高科經國1  7分", "經台1 16分"]);
+  });
+  it("行首不放標點或單位字；只有空白的行不印；全空白回空陣列", () => {
+    for (const l of cmsLedLines("前方事故，請減速慢行注意前車保持車距")) expect(l).not.toMatch(/^[，、。分時日K]/);
+    expect(cmsLedLines("　　　　　　   　　　標誌燈號")).toEqual(["標誌燈號"]);
     expect(cmsLedLines("   ")).toEqual([]);
   });
-  it("半形 16 個剛好一行", () => {
-    expect(cmsLedLines("0123456789ABCDEF")).toEqual(["0123456789ABCDEF"]);
-    expect(cmsLedLines("0123456789ABCDEFG")).toEqual(["0123456789ABCDEF", "G"]);
+  it("半形 20 個剛好一行", () => {
+    expect(cmsLedLines("0123456789ABCDEFGHIJ")).toEqual(["0123456789ABCDEFGHIJ"]);
   });
 });
 
