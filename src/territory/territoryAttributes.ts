@@ -890,6 +890,20 @@ export function unavailableReason(attr: TerritoryAttribute, level: number | stri
 }
 
 /**
+ * 格子級沒有資料時面板列與圖例的提示種類：放大才有（zoomIn）、或固定格子大小沒有（fixed）時，
+ * 屬性若有鄉鎮級（levels 含 "town"，例：狀態大類、村里值）就帶出路「或切到鄉鎮檢視」（…OrTown）。
+ */
+export type ZoomHint = "zoomIn" | "zoomInOrTown" | "zoomOut" | "fixed" | "fixedOrTown" | "notAtLevel";
+export function zoomHint(attr: TerritoryAttribute, level: number | string, fixedSize: boolean): ZoomHint {
+  const reason = unavailableReason(attr, level);
+  if (reason === "notAtLevel") return "notAtLevel";
+  const town = attr.levels?.includes("town") ?? false;
+  if (fixedSize) return town ? "fixedOrTown" : "fixed";
+  if (reason === "zoomIn") return town ? "zoomInOrTown" : "zoomIn";
+  return "zoomOut";
+}
+
+/**
  * 介面語系的說明（面板 title、卡片提示）：英日文有 formula_en／formula_ja 就只用它（level_notes 只有中文）；
  * 中文照舊 levelNote＋levelFormula。
  */

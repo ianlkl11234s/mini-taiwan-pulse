@@ -4,6 +4,8 @@
  * 新增檔案流程見 docs/features/owner-gated-layers/README.md「owner-data 家族」。
  */
 export const OWNER_DATA_ASSETS = {
+  "jp-ski-areas-skimap": { filename: "jp_ski_areas_skimap.geojson", size: 63133, sha256: "f554feea47639dd2351826a2a1b9bcc58cc8befd63a7a2423afb0323767ede68" },
+  "kr-ski-areas-skimap": { filename: "kr_ski_areas_skimap.geojson", size: 1162, sha256: "6959bc93cda49bd663f8f7dd8e30193ca33aef2aa477e193fecc4c3e8890ea4e" },
   "livestock-farms": { filename: "livestock_farms.geojson", size: 4170582, sha256: "74e140009fc62521a0cc86dc65be73c6158b25d47b8fb52f80a220e59878bf81" },
   "livestock-slaughterhouses": { filename: "slaughterhouses.geojson", size: 50103, sha256: "56a52c7cfcfcca29214e6eb88a20bcff71938259d3337359baf5608633aafafe" },
   "fossil-fuel-layers": { filename: "fossil_fuel_layers.json", size: 1552056, sha256: "eff1289ba7c48e8e8e10e845bf82da9e652d8fd3dc05ef6e8fa70bc0cd8a64c2" },

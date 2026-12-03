@@ -2,6 +2,9 @@
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
 import type { KrLayerKey } from "./keys";
 import type { LayerSourceInfo } from "../../data/layerSourceInfo";
+import { KR_SKI_SOURCE_INFO } from "./krSkiLayers";
+import { KR_SKIMAP_SOURCE_INFO } from "./krSkimapOwner";
+import { KR_FOREST_SOURCE_INFO } from "./krForestOsm";
 
 export const KR_PACK_SOURCE_INFO = {
   krAdminBoundaries: { org: "통계청 SGIS；vuski/admdongkor", license: "CC BY 4.0 (upstream SGIS KOGL Type 1 / 공공누리 제1유형)", url: "https://github.com/vuski/admdongkor", asOf: "2026-10-31", attribution: ["본 데이터는 통계청 통계지리정보서비스(SGIS, https://sgis.kostat.go.kr)에서 공공누리 제1유형으로 개방한 행정동 경계를 가공한 것이며(가공: vuski/admdongkor, https://github.com/vuski/admdongkor), CC BY 4.0으로 배포됩니다.", "© 통계청 SGIS（KOGL 제1유형）／vuski/admdongkor（CC BY 4.0）"], from: "popup" },
@@ -71,5 +74,8 @@ export const KR_PACK_SOURCE_INFO = {
   krWasteDisposalRules: { org: "출처: 행정안전부 생활쓰레기배출정보 (공공데이터포털／LOCALDATA)", license: "이용허락범위 제한 없음（data.go.kr 平台標籤）", url: "https://www.data.go.kr/data/15075534/fileData.do", asOf: "2026-11-17", from: "popup" },
   krWaterLevelStations: { org: "환경부 한강홍수통제소, 한국수자원공사, 한국농어촌공사 (공공데이터포털)", license: "이용허락범위 제한 없음（data.go.kr 平台標籤）", url: "https://www.data.go.kr/data/15117317/fileData.do", asOf: "2026-10-31", from: "popup" },
   krWaterQualityStations: { org: "기후에너지환경부 물환경 수질측정망 (공공데이터포털)", license: "이용허락범위 제한 없음（data.go.kr 平台標籤）", url: "https://www.data.go.kr/data/15111317/fileData.do", asOf: "2026-10-31", from: "popup" },
+  ...KR_SKI_SOURCE_INFO,
+  ...KR_SKIMAP_SOURCE_INFO,
+  ...KR_FOREST_SOURCE_INFO,
   // <codemod:append KR_PACK_SOURCE_INFO>
 } satisfies Partial<Record<KrLayerKey, LayerSourceInfo>>;

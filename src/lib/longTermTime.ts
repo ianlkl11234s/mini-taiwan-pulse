@@ -15,6 +15,17 @@ export const LONG_TERM_DEFAULT_SPEED: LongTermPlaySpeed = 1;
 /** 1× 時每一期停留的毫秒數；實際間隔＝本值 ÷ 速度。 */
 export const LONG_TERM_MS_PER_PERIOD_AT_1X = 1000;
 
+/**
+ * 「可展開成當天」播放：1× 時每秒走過幾分鐘（STANDARD.md §5，站主 2026-12-02 拍板）。
+ * 不同格長的圖層都用這個換算，看起來一樣快；5 分鐘一格＝每秒 6 格，一天約 48 秒。
+ */
+export const LONG_TERM_INTRADAY_MINUTES_PER_SECOND_AT_1X = 30;
+
+/** 展開成當天時，每一格停留的毫秒數（已含速度）。 */
+export function intradayMsPerSlot(slotMinutes: number, speed: number): number {
+  return (slotMinutes / LONG_TERM_INTRADAY_MINUTES_PER_SECOND_AT_1X) * 1000 / speed;
+}
+
 // ─── 期別軸（由 manifest `longTerm.coverage`＋`granularity` 產生；時間條、圖層標記共用） ───
 
 

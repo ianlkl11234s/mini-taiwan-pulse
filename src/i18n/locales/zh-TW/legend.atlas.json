@@ -79,5 +79,12 @@
   "legend.atlas.fwyRkY2009": "2009–2015",
   "legend.atlas.fwyRkAll": "全部（2009–2026）",
   "legend.atlas.fwyRoadkillPeriod": "目前顯示：{period}；資料涵蓋 2009–2026，year 缺值的 38 筆只在「全部」顯示",
-  "legend.atlas.itSubtitle": "14,719 筆登記（2025-11 版）；一點是一筆登記，不是 AP 數"
+  "legend.atlas.itSubtitle": "14,719 筆登記（2025-11 版）；一點是一筆登記，不是 AP 數",
+  "legend.atlas.sfSubtitle": "臺北市為完整名單；縣市端只收已公開的名單，涵蓋不齊、筆數待更新；面只有臺北市（樣式切到「面」時顯示）",
+  "legend.atlas.dsSubtitle": "只有臺北市；與禁菸場所意思相反",
+  "legend.atlas.cpSubtitle": "只有臺北市；飲料空杯，不是一般資源回收點",
+  "legend.atlas.cpRow": "空杯回收點",
+  "legend.atlas.liRow": "勞保局辦事處",
+  "legend.atlas.esSubtitle": "385 處；同址多據點共用座標，點開可看同址其他據點",
+  "legend.atlas.txSubtitle": "地方稅務機關只有 7 縣市有名冊（北、新北、桃、中、南、高、新竹縣）"
 }

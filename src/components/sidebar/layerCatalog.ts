@@ -286,6 +286,7 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     "社福長照",
     "宗教",
     "觀光",
+    "運動休閒",
     "醫療",
     "災害",
     "執法治安",
@@ -1029,6 +1030,8 @@ const THEME_CATALOG: ThemeDef[] = [
         title: "即時監控",
         layers: [
           fromManifest("freewayCongestion"),
+          fromManifest("freewayGantryReplay"),
+          fromManifest("freewayCmsReplay"),
           fromManifest("roadCongestion"),
           fromManifest("roadEvents"),
           fromManifest("pbsRoadEventsLive"),
@@ -1262,6 +1265,9 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("postMailboxes"),
           fromManifest("govServiceOffices"),
           fromManifest("landOfficeJurisdiction"), // 台灣圖層延伸 B3（2026-11-20）
+          fromManifest("laborInsuranceOffices"), // 菸害空間、空杯回收、便民據點（2026-12-01）
+          fromManifest("employmentServiceSites"),
+          fromManifest("taxOffices"),
           fromManifest("communityCenters"),
           fromManifest("convenienceStores"),
           fromManifest("retailMarkets"),
@@ -1704,6 +1710,7 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("wdMixed"),
           fromManifest("wdRecyclingContainer"),
           fromManifest("wdBattery"),
+          fromManifest("cupRecyclePoints"), // 菸害空間、空杯回收、便民據點（2026-12-01）
         ],
       },
       {
@@ -1754,6 +1761,8 @@ const THEME_CATALOG: ThemeDef[] = [
           // 第二批（依系統鏈：治療 → 預防／減害 → 社會復歸；酒駕事故放「執法治安 › 交通事故」）
           fromManifest("harmReductionAlcohol"),
           fromManifest("harmReductionSmokingCessation"),
+          fromManifest("smokeFreePlaces"), // 菸害空間（2026-12-01）
+          fromManifest("designatedSmokingAreas"),
           fromManifest("harmReductionInternetAddiction"),
           fromManifest("harmReductionPrep"),
           fromManifest("harmReductionCondomOutlets"),
@@ -1960,7 +1969,9 @@ const THEME_CATALOG: ThemeDef[] = [
       {
         title: "交通事故",
         layers: [
+          fromManifest("trafficAccidents2026"),
           fromManifest("trafficAccidents2025"),
+          fromManifest("trafficAccidentsTaichungA3"),
           fromManifest("trafficAccidentYearly"),
           fromManifest("accidentTaipei"),
           fromManifest("a1AccidentRealtime"),
@@ -2154,6 +2165,7 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("iotWraRiver"),
           fromManifest("iotWraStructure"),
           fromManifest("taipeiSewer"),
+          fromManifest("stormDrainage"), // G29 方向 C／TWL-5（2026-12-02）：雨水下水道管網，管寬依真實管徑（Day 14 1:1 地圖）
           fromManifest("taipeiEvacuate"),
           fromManifest("taipeiPumb"),
         ],
@@ -2647,6 +2659,14 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("allenCoralAtlas"),
         ],
       },
+      {
+        title: "雪地休閒 Winter Recreation",
+        layers: [
+          fromManifest("worldSkiAreas"),
+          fromManifest("worldSkiRuns"),
+          fromManifest("worldSkiLifts"),
+        ],
+      },
     ],
   },
 
@@ -2809,6 +2829,12 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [{ title: "點位", layers: [fromManifest("jpReligionGsi"), fromManifest("jpReligionOsm"), fromManifest("jpReligionWikidata")] }],
   },
   {
+    title: "運動休閒",
+    country: "JP",
+    defaultCollapsed: true,
+    groups: [{ title: "滑雪 Ski", layers: [fromManifest("jpSkiAreas"), fromManifest("jpSkiRuns"), fromManifest("jpSkiLifts"), fromManifest("jpSkiAreasSkimap")] }],
+  },
+  {
     title: "觀光",
     country: "JP",
     defaultCollapsed: true,
@@ -2921,7 +2947,7 @@ const THEME_CATALOG: ThemeDef[] = [
     title: "林業",
     country: "JP",
     defaultCollapsed: true,
-    groups: [{ title: "分區", layers: [fromManifest("jpNationalForests"), fromManifest("jpCanopyHeight")] }],
+    groups: [{ title: "分區", layers: [fromManifest("jpNationalForests"), fromManifest("jpCanopyHeight"), fromManifest("jpForestOsm")] }],
   },
 
   // ───────────────────────────────────────────────────────────────
@@ -3033,6 +3059,7 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "運動場館", layers: [fromManifest("krSportsFacilities")] },
       { title: "公園 Parks", layers: [fromManifest("krUrbanParks")] },
+      { title: "滑雪 Ski", layers: [fromManifest("krSkiAreas"), fromManifest("krSkiRuns"), fromManifest("krSkiLifts"), fromManifest("krSkiAreasSkimap")] },
     ],
   },
   {
@@ -3147,7 +3174,7 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       // KRH-1 C117：生態自然圖（全國等級面，z10 起）
-      { title: "分區", layers: [fromManifest("krNationalParks"), fromManifest("krEcologyNaturalness")] },
+      { title: "分區", layers: [fromManifest("krNationalParks"), fromManifest("krEcologyNaturalness"), fromManifest("krForestOsm")] },
       { title: "點位", layers: [fromManifest("krNpLocationSigns")] },
       { title: "線", layers: [fromManifest("krNpTrails")] },
     ],
@@ -5564,6 +5591,7 @@ const THEME_MACRO_GROUPS: Readonly<Record<ThemeScope, Readonly<Record<string, La
     "社福長照": "publicLife",
     "宗教": "publicLife",
     "觀光": "publicLife",
+    "運動休閒": "publicLife",
     "醫療": "safety",
     "災害": "safety",
     "執法治安": "safety",
@@ -6015,6 +6043,7 @@ const THEME_NAMES: Readonly<Record<ThemeScope, Readonly<Record<string, ThemeName
     "社福長照": { zh: "社福長照", sub: "社会福祉・介護" },
     "宗教": { zh: "宗教", sub: "宗教" },
     "觀光": { zh: "觀光", sub: "観光" },
+    "運動休閒": { zh: "運動休閒", sub: "スポーツ・レジャー" },
     "醫療": { zh: "醫療", sub: "医療" },
     "災害": { zh: "災害", sub: "災害" },
     "執法治安": { zh: "執法治安", sub: "警察・治安" },

@@ -13,7 +13,7 @@ import { useTerritoryText } from "./territoryText";
 import {
   availableAtRes, buildColorScale, isTownValue, colorsForBreaks, coverageText, displayUnit, gradeThresholds, GRADES, INDUSTRY_SPEC_KEY, INDUSTRY_TOP_KEY, isFraction, isMeters, levelOf, linearFraction, natureOf,
   territoryLang,
-  noneFill, RESOURCE_COMPOSITION_KEY, TERRITORY_RESOLUTIONS, unavailableReason, ZERO_SPLIT_EPS,
+  noneFill, RESOURCE_COMPOSITION_KEY, TERRITORY_RESOLUTIONS, zoomHint, ZERO_SPLIT_EPS,
   type TerritoryAttribute, type TerritoryLevel,
 } from "./territoryAttributes";
 import { useTerritory } from "./territoryStore";
@@ -69,8 +69,11 @@ function TerritoryLegend({ attr, isDark, level, fixed, cardOpen }: { attr: Terri
 
   let body: ReactNode;
   if (!hereAtAll || !availableAtRes(attr, level)) {
-    const reason = unavailableReason(attr, level);
-    body = <LegendNote>{fixed && reason !== "notAtLevel" ? T.gridSizeNotProvided : reason === "zoomIn" ? T.legendNoStatsZoomIn : reason === "zoomOut" ? T.legendNoStatsAtRes : T.legendNotAtLevel}</LegendNote>;
+    const hint = zoomHint(attr, level, !!fixed);
+    body = <LegendNote>{({
+      zoomIn: T.legendNoStatsZoomIn, zoomInOrTown: T.legendNoStatsZoomInOrTown, zoomOut: T.legendNoStatsAtRes,
+      fixed: T.gridSizeNotProvided, fixedOrTown: T.gridSizeNotProvidedOrTown, notAtLevel: T.legendNotAtLevel,
+    })[hint]}</LegendNote>;
   } else if (scale.type === "grades") {
     const th = gradeThresholds(attr);
     // 「沒有」（原始值 0）只有資料宣告了 none 等級才列（應變、財力、土地安穩度沒有 none）

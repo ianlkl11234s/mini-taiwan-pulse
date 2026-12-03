@@ -9,10 +9,10 @@ export function isMobileViewport(width: number | undefined = typeof window === "
 
 export function useIsMobile() {
   const [isMobile, setIsMobile] = useState(
-    () => window.innerWidth < MOBILE_BREAKPOINT,
+    () => typeof window !== "undefined" && window.innerWidth < MOBILE_BREAKPOINT,
   );
   const [isLandscape, setIsLandscape] = useState(
-    () => window.innerWidth > window.innerHeight,
+    () => typeof window !== "undefined" && window.innerWidth > window.innerHeight,
   );
 
   useEffect(() => {
