@@ -67,9 +67,20 @@ export function freewayGantryDays(index: FreewayGantryIndex): IntradayDays {
   return out;
 }
 
-function daysSnapshot(): IntradayDays {
+const dayErrorCache = new WeakMap<IntradayDays, IntradayDays>();
+
+export function daysSnapshot(): IntradayDays {
   const s = freewayGantrySnapshot();
-  if (s.index) return freewayGantryDays(s.index);
+  if (s.index) {
+    const base = freewayGantryDays(s.index);
+    // 選定那天下載失敗：index 還在，圖照畫，但要露出重試（同一份 base 只配一個物件，useSyncExternalStore 才穩）
+    if (s.status.state === "error" && s.status.date) {
+      let withErr = dayErrorCache.get(base);
+      if (!withErr) { withErr = { ...base, dayError: true }; dayErrorCache.set(base, withErr); }
+      return withErr;
+    }
+    return base;
+  }
   return s.status.state === "error" ? ERROR : LOADING;
 }
 

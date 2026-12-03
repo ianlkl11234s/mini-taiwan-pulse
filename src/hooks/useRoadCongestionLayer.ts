@@ -135,8 +135,10 @@ export function useRoadCongestionLayer(
       if (!firstFlushDoneRef.current && !map.isSourceLoaded(SOURCE_ID)) return;
       // clamp 到最新有資料的 slot：realtime「當下」常在尚未刷新的槽，
       // 不 clamp 會全灰（見 RoadCongestionDayData.lastPopulatedSlot）。
-      const { slot, clamped } = resolveShownSlot(slotIndexAt(t), day.lastPopulatedSlot);
-      roadCongestionShownStore.set({ date: day.date, slot, clamped });
+      // 整天沒有任何觀測（lastPopulatedSlot=-1）：全灰、不發布快照時間（否則圖例會誤報「00:00 最新」）
+      const noData = day.lastPopulatedSlot < 0;
+      const { slot, clamped } = noData ? { slot: 0, clamped: false } : resolveShownSlot(slotIndexAt(t), day.lastPopulatedSlot);
+      roadCongestionShownStore.set(noData ? null : { date: day.date, slot, clamped });
       if (!force && slot === lastSlotRef.current) return;
       lastSlotRef.current = slot;
       const applied = lastAppliedRef.current;
