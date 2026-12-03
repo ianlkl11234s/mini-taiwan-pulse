@@ -68,6 +68,7 @@ import { CountyMigrationFlowsHost } from "./hosts/countyMigrationHosts";
 import { MapchallengeDay08PlanHost, MapchallengeDay17DarkSkyHost, MapchallengeDay17NightFallHost, MapchallengeDay19PotentialHost } from "./hosts/mapchallengeHosts";
 import { FreewayTdcsSimHost } from "./hosts/freewayTdcsSimHost";
 import { FreewayGantryReplayHost } from "./hosts/freewayGantryReplayHost";
+import { FreewayCmsReplayHost } from "./hosts/freewayCmsReplayHost";
 import { TransitAccessGridHost, TransitAccessPlaybackHost } from "./hosts/transitAccessHosts";
 import {
   NuscGammaRadiationHost, WaterEffluentLiveHost, CemsStackLiveHost, CwaUvDailyHost,
@@ -355,6 +356,7 @@ export const LAYER_HOOK_REGISTRY: readonly LayerHookEntry[] = slottedList<LayerH
   { id: "useFreewayLayer", keys: ["freewayCongestion"], Host: FreewayHost },
   { id: "useRoadCongestionLayer", keys: ["roadCongestion"], Host: RoadCongestionHost },
   { id: "useFreewayGantryReplayLayer", keys: ["freewayGantryReplay"], Host: FreewayGantryReplayHost },
+  { id: "useFreewayCmsReplayLayer", keys: ["freewayCmsReplay"], Host: FreewayCmsReplayHost },
   { id: "useFuneralDensityLayer", keys: ["funeralOperatorDensity"], Host: FuneralDensityHost },
   // R6 段 1：溫度波「立體效果」關時的平面網格也由這支 host 畫（同一個 Mapbox 層 id）
   { id: "useTemperatureGridLayer", keys: ["temperatureGrid", "temperatureWave"], Host: TemperatureGridHost },

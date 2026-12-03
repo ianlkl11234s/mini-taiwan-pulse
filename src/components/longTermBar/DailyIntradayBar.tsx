@@ -83,7 +83,7 @@ export function DailyIntradayBar({ layerKey, spec, intraday, adapter, isDark }: 
   const dateText = periodLabel(layerKey, day, "day", t, i18n.active);
   const provisional = info?.state === "provisional";
   const canPlay = expanded && lastSlot >= 1;
-  const playTitle = !expanded ? t("longTerm.intraday.playNeedsDay") : st.playing ? t("longTerm.bar.pause") : t("longTerm.intraday.play");
+  const playTitle = !expanded ? t("longTerm.intraday.playNeedsDay") : st.playing ? t("longTerm.bar.pause") : t("longTerm.intraday.play", { minutes: intraday.slotMinutes });
   const help = t("longTerm.intraday.help");
   const rawSlotValue = dayDetail?.series?.[slot];
   const slotValue = rawSlotValue != null && Number.isFinite(rawSlotValue) ? rawSlotValue : null;

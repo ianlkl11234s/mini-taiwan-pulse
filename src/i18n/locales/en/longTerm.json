@@ -48,7 +48,7 @@
   "longTerm.chip.bar": "{layer} · long-term bar",
   "longTerm.chip.live": "{layer} · live timeline",
   "longTerm.chip.liveGeneric": "Live timeline",
-  "longTerm.intraday.play": "Play this day (5-minute steps)",
+  "longTerm.intraday.play": "Play this day ({minutes}-minute steps)",
   "longTerm.intraday.playNeedsDay": "Click a day to open it before playing",
   "longTerm.intraday.speedTitle": "{minutes} minutes per second",
   "longTerm.intraday.noValue": "No daily value yet",

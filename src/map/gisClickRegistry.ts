@@ -118,6 +118,9 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   //    兩層地理上不重疊（國道 vs 省道），先後順序對彼此無影響；
   //    收 `-hit` 而非 `-line`／`-glow` —— glow 帶 level!=0 filter，無資料路段點不到。
   { layers: ["freewayCongestion-hit"], type: "freewayCongestion" },
+  // 國道看板文字回放（FWY-5）：「路況與施工」上層＋全部看板底層。排在國道車速回放前面（站主 2026-12-03）：
+  //   看板點在點擊容錯範圍內就先出看板；沒點到看板（或只命中沒畫出來的零半徑圈）才往下輪到車速線。
+  { layers: ["freeway-cms-event", "freeway-cms-dot"], type: "freewayCmsReplay" },
   // 國道車速回放（FWY-1）：門架圓（車流量模式才顯示）排在線前面；線收透明加寬命中層 `-hit`。
   { layers: ["freeway-gantry-volume", "freeway-gantry-hit"], type: "freewayGantryReplay" },
   { layers: ["submarine-cables-line", "submarine-cables-glow"], type: "submarineCable" },

@@ -41,8 +41,8 @@ describe("圖層分類由 manifest 派生", () => {
     expect(isLiveTimelineLayer("livestockFeed")).toBe(false);
     expect(LIVE_TIMELINE_KEYS.some((k) => LONG_TERM_BAR_KEYS.includes(k))).toBe(false);
   });
-  it("有時間條的長期圖層＝已實作類別且已接資料（火災；國道車速回放＝每日數值＋可展開成當天）", () => {
-    expect([...LONG_TERM_BAR_KEYS].sort()).toEqual(["fireEvents", "freewayGantryReplay"]);
+  it("有時間條的長期圖層＝已實作類別且已接資料（火災；國道車速回放、國道看板文字回放＝每日數值＋可展開成當天）", () => {
+    expect([...LONG_TERM_BAR_KEYS].sort()).toEqual(["fireEvents", "freewayCmsReplay", "freewayGantryReplay"]);
     expect(hasLongTermBar("popCount")).toBe(false);
     expect([...LONG_TERM_BAR_ADAPTERS].sort()).toEqual(Object.keys(LONG_TERM_ADAPTERS).sort());
   });

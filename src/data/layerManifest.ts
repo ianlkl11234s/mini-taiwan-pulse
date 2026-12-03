@@ -98,6 +98,7 @@ import { BUS_CROWDING_SIM_ASSETS } from "./busCrowdingSimAssets";
 import { TRANSIT_REACH_COLOR } from "./transitReachTypes";
 import { FREEWAY_TDCS_SIM_COLOR } from "./freewayTdcsSimTypes";
 import { FREEWAY_GANTRY_COLOR } from "./freewayGantryReplayTypes";
+import { FREEWAY_CMS_COLOR } from "./freewayCmsReplayTypes";
 import { TRANSIT_ACCESS_COLOR } from "./transitAccessTypes";
 import { MAPCHALLENGE_DAY04_COLOR } from "./mapchallengeDay04Types";
 import { MAPCHALLENGE_DAY05_COLOR } from "./mapchallengeDay05Types";
@@ -12601,6 +12602,57 @@ const STATIC_LAYER_MANIFEST = {
           note: "車速 255、車量 65535＝該格沒資料（不是 0）；車速缺＋車量 0＝沒車通過。最近約 3 天為即時版（初步數字），資料日 +3 天清晨由官方更新版整天覆蓋。",
         },
         note: "每日數值＝全部車種車速 < 40 km/h 的時段 × 門架對線形長度 × 5/60 加總（公里·小時），由 analytics pipeline 寫進 index days[].congested_km_h；前端不自己算，沒有這欄畫斜線。",
+      },
+      summable: true,
+      breaks: [],
+    },
+  },
+
+  freewayCmsReplay: {
+    key: "freewayCmsReplay",
+    // FWY-5（站主 2026-12-03）：國道 CMS 看板點依「當下顯示的訊息類別」上色（甲案），點了才看文字（擬真 LED＋前後一小時換過的文字），
+    // 另有沿線看板走廊（丙案試做）。長期時間條「每日數值＋可展開成當天」（STANDARD.md §5），10 分鐘一格，不跟即時時間軸。
+    country: "TW", section: { theme: "交通 Move", group: "即時監控" },
+    ...layerName({ zh: "國道看板文字回放", alt: "Freeway Message Signs Replay" }),
+    expandable: true,
+    color: FREEWAY_CMS_COLOR,
+    icon: Signpost,
+    upstream: {
+      status: "pulse_only",
+      datasets: [],
+      processing: "交通部高速公路局「交通資料庫」motc20 CMS（CMSLive 約每 2 分鐘一檔＋當日 CMS_0000 靜態檔）；每 10 分鐘取桶內第一個檔（144 格，每格記實際來源檔時間），taipei-gis-analytics pipelines/transportation/freeway_cms_replay 每日一包。看板座標用當天靜態檔，座標 0／缺、或只在動態檔出現的看板排除、不補座標。",
+      note: "DISPLAY_ONLY（站主 2026-12-03 決定先不進分析倉庫）。解鎖條件：站主決定入倉後，在 pulse-data registry 登記 warehouse 區塊並發包。類別碼是高公局原始 Message/Type（7 路況與施工、1 行車時間、6 宣導與提醒），官方代碼表未取得、名稱依內容歸納；看板會輪播，快照只抓到輪到的那一則。",
+    },
+    dataClass: "D",
+    source: {
+      kind: "custom",
+      note: "useFreewayCmsReplayLayer 自建 geojson source（無 OVERLAY_REGISTRY entry）：讀 R2 data.itsmigu.com/freeway-cms/v1/index.json → 時間軸那天的 days/<YYYYMMDD>.<hash>.json（純 JSON，約數百 KB）；看板點由日檔 boards 產生，feature-state 染色，promoteId id。DEV 可用 VITE_FREEWAY_CMS_BASE 覆寫。契約：主 agent 定稿 v1（pulse-freeway-cms-index-v1／day-v1）。",
+    },
+    legend: "freewayCmsReplay",
+    popup: "freewayCmsReplay",
+    params: { count: 2, kinds: ["slider", "slider"] },
+    description: "國道資訊可變標誌（CMS）每 10 分鐘快照回放：看板點依當下顯示的訊息類別上色（路況與施工、行車時間、宣導與提醒；空白、故障、沒有快照另外標示），點看板看擬真 LED 文字與前後一小時換過的文字，可開沿線看板走廊。資料：交通部高速公路局「交通資料庫」。",
+    topics: ["交通", "國道", "看板", "路況", "時間軸"],
+    longTerm: {
+      kind: "dailyValue",
+      // 回補起點 2026-11-26（analytics 先產 12-02，再補 11-26～12-01）；每日更新
+      coverage: { start: "2026-11-26", end: "ongoing" },
+      granularity: "day",
+      data: {
+        form: "series",
+        file: "https://data.itsmigu.com/freeway-cms/v1/index.json",
+        intraday: {
+          index: "https://data.itsmigu.com/freeway-cms/v1/index.json",
+          dayFile: "days/<YYYYMMDD>.<sha256 前 12 碼>.json（實際檔名讀 index days[].file）",
+          slotMinutes: 10,
+          slotsPerDay: 144,
+          slotAnchor: "start",
+          timeZone: "Asia/Taipei",
+          provisionalField: "days[].provisional",
+          valueField: "days[].event_board_hours",
+          note: "grid -1＝該格沒有快照、-2＝快照裡沒有這塊看板、-3＝看板故障（Status≠0，原始碼在 status）、-4＝沒有文字；四種分開，不當成 0 或某一類。每格實際來源檔時間在 slot_src。",
+        },
+        note: "每日數值＝當天顯示「路況與施工」（Type 7）的看板×格數 × 10/60（看板·小時），由 analytics pipeline 寫進 index days[].event_board_hours；展開當天的曲線＝每格 Type 7 看板數（slot_counts[\"7\"]），同口徑。",
       },
       summable: true,
       breaks: [],
