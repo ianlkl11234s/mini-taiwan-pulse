@@ -234,9 +234,9 @@ const LANDSLIDE_CATS: readonly PhCat[] = [
   cat("erosion", ["Erosion de berges"], CYAN, "河岸侵蝕", "Bank erosion", "河岸侵食"),
 ];
 const CLAY_CATS: readonly PhCat[] = [
-  cat("high", ["3"], ORANGE, "高暴露", "High exposure", "高い"),
-  cat("medium", ["2"], AMBER, "中暴露", "Medium exposure", "中程度"),
-  cat("low", ["1"], BLUE, "低暴露", "Low exposure", "低い"),
+  cat("high", ["3.0", "3"], ORANGE, "高暴露", "High exposure", "高い"),
+  cat("medium", ["2.0", "2"], AMBER, "中暴露", "Medium exposure", "中程度"),
+  cat("low", ["1.0", "1"], BLUE, "低暴露", "Low exposure", "低い"),
 ];
 
 // ═════════════════════════ 水 ═════════════════════════
@@ -594,28 +594,32 @@ export const FR_DATA_SPECS: readonly FrLayerSpec[] = [
     license: UNSTATED, fetchedAt: FR_FETCHED_AT, loading: loading("地震", "earthquakes", "地震"),
   },
   {
-    key: "frLandslides", file: "fr_landslides.pmtiles", sourceId: "fr-landslides", srcMinzoom: 5, srcMaxzoom: 14, color: "#ffa41b", count: 0,
+    key: "frLandslides", file: "fr_landslides.pmtiles", sourceId: "fr-landslides", srcMinzoom: 5, srcMaxzoom: 14, color: "#ffa41b", count: 67_527,
     parts: [point("fr-landslides-circle", "events", 5, propGetter("type"), { small: true })],
     cats: LANDSLIDE_CATS, otherLabel: l3("其他、未分類", "Other / unclassified", "その他・未分類"),
-    title: { props: ["commune"], fallback: l3("坡地災害事件", "Ground-movement event", "斜面災害") },
+    title: { props: [], fallback: l3("坡地災害事件", "Ground-movement event", "斜面災害") },
     fields: [
-      { prop: "date", label: l3("發生日", "Date", "発生日") },
-      { prop: "reliability", label: l3("位置可靠度", "Location reliability", "位置の信頼度") },
+      { prop: "date", label: l3("發生日（來源有填才有）", "Start date (when recorded)", "発生日（記録がある場合）") },
+      { prop: "reliability", label: l3("可靠度等級（BRGM 代碼）", "Reliability (BRGM code)", "信頼度（BRGM コード）"), kind: "code" },
+      { prop: "commune_insee", label: l3("市鎮代碼（INSEE）", "Commune code (INSEE)", "コミューンコード（INSEE）"), kind: "code" },
       { prop: "mvt_id", label: l3("事件編號", "Event ID", "イベント ID"), kind: "code" },
       ...DEP_FIELDS,
     ],
-    legendNotes: [l3("BRGM BDMvt 坡地災害事件（滑動、落石、土石流、塌陷、河岸侵蝕）", "BRGM BDMvt ground-movement events (slides, rockfalls, flows, collapses, bank erosion)", "BRGM BDMvt の斜面災害（地すべり・落石・土石流・陥没・河岸侵食）")],
+    legendNotes: [l3("BRGM BDMvt 坡地災害事件 67,527 件（塌陷 25,771、滑動 18,450、落石 15,373、河岸侵蝕 4,786、流動 3,147）；類別由來源代碼 1–5 對照，約三成沒有發生日", "BRGM BDMvt ground-movement events (slides, rockfalls, flows, collapses, bank erosion)", "BRGM BDMvt の斜面災害（地すべり・落石・土石流・陥没・河岸侵食）")],
     popupNotes: [NEAREST], sourceOrg: GEORISQUES, sourceUrl: GEORISQUES_URL,
     license: LO2_L, fetchedAt: FR_FETCHED_AT, loading: loading("坡地災害", "ground movements", "斜面災害"), sourceNotes: [GEORISQUES_NOTE],
   },
   {
-    key: "frClayShrinkSwell", file: "fr_clay_shrink_swell.pmtiles", sourceId: "fr-clay-shrink-swell", srcMinzoom: 5, srcMaxzoom: 12, color: "#ef4614", count: 0,
+    key: "frClayShrinkSwell", file: "fr_clay_shrink_swell.pmtiles", sourceId: "fr-clay-shrink-swell", srcMinzoom: 5, srcMaxzoom: 12, color: "#ef4614", count: 122_140,
     parts: [fill("fr-clay-shrink-swell-fill", "zones", 5, propGetter("level"))],
     cats: CLAY_CATS, defaultCats: ["high", "medium"],
-    title: { props: ["label"], fallback: l3("黏土收縮膨脹暴露", "Clay shrink-swell exposure", "粘土の収縮・膨張") },
-    fields: [{ prop: "label", label: l3("暴露等級（來源）", "Exposure (source)", "曝露度（出典）") }],
+    title: { props: [], fallback: l3("黏土收縮膨脹暴露區", "Clay shrink-swell exposure zone", "粘土の収縮・膨張の曝露区域") },
+    fields: [
+      { prop: "level", label: l3("暴露等級", "Exposure level", "曝露度"), map: { "3.0": l3("高", "High", "高"), "2.0": l3("中", "Medium", "中"), "1.0": l3("低", "Low", "低") } },
+      ...DEP_FIELDS,
+    ],
     legendNotes: [
-      l3("黏土收縮膨脹，非液化：乾濕季黏土體積變化造成地基沉陷與房屋龜裂的暴露程度（BRGM 2019 年版），只有本土", "Clay shrink-swell, not liquefaction: exposure to ground movement from seasonal swelling and shrinking of clay, which cracks foundations (BRGM, 2019 edition); metropolitan France only", "粘土の収縮・膨張（液状化ではない）：乾湿による粘土の体積変化で基礎が沈下・亀裂する曝露度（BRGM 2019 年版）。本土のみ"),
+      l3("黏土收縮膨脹，非液化：乾濕季黏土體積變化造成地基沉陷與房屋龜裂的暴露程度（BRGM 2019 年版，122,140 面；高 7.3 萬、中 19.1 萬、低 13.0 萬 km²），只有本土；未劃區＝暴露極低或無黏土", "Clay shrink-swell, not liquefaction: exposure to ground movement from seasonal swelling and shrinking of clay, which cracks foundations (BRGM, 2019 edition; 122,140 zones — high 73k, medium 191k, low 130k km²); metropolitan France only; unzoned areas = negligible exposure or no clay", "粘土の収縮・膨張（液状化ではない）：乾湿による粘土の体積変化で基礎が沈下・亀裂する曝露度（BRGM 2019 年版、122,140 区域。高 7.3 万・中 19.1 万・低 13.0 万 km²）。本土のみ。区域外＝曝露ごく低い・粘土なし"),
       l3("海外省未涵蓋", "Overseas departments not covered", "海外県は未収録"),
     ],
     popupNotes: [], sourceOrg: "BRGM — Exposition au retrait-gonflement des argiles（Géorisques）", sourceUrl: "https://www.georisques.gouv.fr/donnees/bases-de-donnees/retrait-gonflement-des-argiles",
