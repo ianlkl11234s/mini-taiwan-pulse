@@ -2578,3 +2578,20 @@ DATA_SCOPE（12 assets＋coverage＋privacy boundary）／PRINCIPLES（wrap-up v
 ### Memory output
 
 - INCIDENTS 12-04；本段；PROJECTS／BACKLOG 已在 #1382 更新。
+
+## 2026-12-05 Day 1 日本雪場×積雪收尾（v2.56.0、素材包）
+
+### What happened
+
+- 12-04 從規劃到上線一天完成：mini #1384、collectors #264（部署 pulse-host，JP_SKI_SNOW 每日 JST 07:00）、pulse-data #194、倉庫 20261204T085809Z（順帶組進其他 session 的 #188／#189），v2.56.0 由站主目視後回「發布」。
+- 12-05 依 Day 19 格式整理素材包（analytics topic-research＋正式站 9 張截圖），抽查酸ケ湯 566 cm 與二世古 popup 正確。
+
+### Lessons
+
+- 涵蓋範圍的說法要逐列計數再寫：G02 平年值網格原本說錯，實際是約北緯 34.7° 以南全無值。
+- Mapbox 密鋪網格出現細縫時，用 `fill-antialias: false` 解決。
+- 倉庫組裝遇到他人 PR 的欄位消失，先查來源 PR 與消費端再用 --accept，不直接放行。
+
+### Memory output
+
+- PROJECTS 30 天挑戰列、BACKLOG JPSNOW-1／2、本段。
