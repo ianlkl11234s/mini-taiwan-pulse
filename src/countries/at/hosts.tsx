@@ -1,0 +1,62 @@
+// 奧地利國家包：hosts.tsx（2026-12-05；比照盧森堡國家包）。
+// ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
+import type { LayerHookEntry } from "../../layers/layerHookRegistry";
+import { AtAdminBoundariesHost, AtAerialwaysHost, AtBannwaldHost, AtBathingWatersHost, AtCastlesHeritageHost, AtCemeteriesHost, AtFireStationsHost, AtFuelStationsHost, AtFunctionalDistrictsHost, AtHealthFacilitiesHost, AtHydroStationsHost, AtIndustrialSitesHost, AtMassMovementsHost, AtMotorwaysHost, AtMountainHutsHost, AtNaturalMonumentsHost, AtNoeWindPermitsHost, AtParkingHost, AtPipelinesOsmHost, AtPlacesHost, AtPoliceHost, AtPopulationHost, AtPowerGridOsmHost, AtPowerPlantsHost, AtPowerPlantsJrcHost, AtProtectedAreasHost, AtRailwaysHost, AtRamsarHost, AtReligiousSitesHost, AtRiverBarriersHost, AtRiverNetworkHost, AtSchoolsHost, AtSportsLeisureHost, AtTransitStopsOsmHost, AtTransmittersHost, AtTransportHubsHost, AtWastewaterPlantsHost, AtWaterProtectionHost, AtWaterQualityStationsHost, AtWaterworksOsmHost, AtWeatherStationsHost, AtWienCultureHost, AtWienKindergartensHost, AtWienParkingChargingHost, AtWienPublicAmenitiesHost, AtWienSirensHost, AtWienTransitStopsHost, AtWienWasteHost, AtWindTurbinesHost, AtWlvEventsHost } from "./austriaHosts";
+
+/** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("AT", n)。 */
+export const AT_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry[]>> = {
+  1: [
+  // 奧地利（2026-12-05 第 1–5 波，規格驅動）
+  { id: "useAtAdminBoundariesLayer", keys: ["atAdminBoundaries"], Host: AtAdminBoundariesHost },
+  { id: "useAtPopulationLayer", keys: ["atPopulation"], Host: AtPopulationHost },
+  { id: "useAtFunctionalDistrictsLayer", keys: ["atFunctionalDistricts"], Host: AtFunctionalDistrictsHost },
+  { id: "useAtPlacesLayer", keys: ["atPlaces"], Host: AtPlacesHost },
+  { id: "useAtWienTransitStopsLayer", keys: ["atWienTransitStops"], Host: AtWienTransitStopsHost },
+  { id: "useAtTransitStopsOsmLayer", keys: ["atTransitStopsOsm"], Host: AtTransitStopsOsmHost },
+  { id: "useAtRailwaysLayer", keys: ["atRailways"], Host: AtRailwaysHost },
+  { id: "useAtTransportHubsLayer", keys: ["atTransportHubs"], Host: AtTransportHubsHost },
+  { id: "useAtMotorwaysLayer", keys: ["atMotorways"], Host: AtMotorwaysHost },
+  { id: "useAtParkingLayer", keys: ["atParking"], Host: AtParkingHost },
+  { id: "useAtWienParkingChargingLayer", keys: ["atWienParkingCharging"], Host: AtWienParkingChargingHost },
+  { id: "useAtFuelStationsLayer", keys: ["atFuelStations"], Host: AtFuelStationsHost },
+  { id: "useAtPowerPlantsLayer", keys: ["atPowerPlants"], Host: AtPowerPlantsHost },
+  { id: "useAtPowerPlantsJrcLayer", keys: ["atPowerPlantsJrc"], Host: AtPowerPlantsJrcHost },
+  { id: "useAtWindTurbinesLayer", keys: ["atWindTurbines"], Host: AtWindTurbinesHost },
+  { id: "useAtNoeWindPermitsLayer", keys: ["atNoeWindPermits"], Host: AtNoeWindPermitsHost },
+  { id: "useAtPowerGridOsmLayer", keys: ["atPowerGridOsm"], Host: AtPowerGridOsmHost },
+  { id: "useAtPipelinesOsmLayer", keys: ["atPipelinesOsm"], Host: AtPipelinesOsmHost },
+  { id: "useAtIndustrialSitesLayer", keys: ["atIndustrialSites"], Host: AtIndustrialSitesHost },
+  { id: "useAtBathingWatersLayer", keys: ["atBathingWaters"], Host: AtBathingWatersHost },
+  { id: "useAtHydroStationsLayer", keys: ["atHydroStations"], Host: AtHydroStationsHost },
+  { id: "useAtWaterQualityStationsLayer", keys: ["atWaterQualityStations"], Host: AtWaterQualityStationsHost },
+  { id: "useAtWastewaterPlantsLayer", keys: ["atWastewaterPlants"], Host: AtWastewaterPlantsHost },
+  { id: "useAtRiverBarriersLayer", keys: ["atRiverBarriers"], Host: AtRiverBarriersHost },
+  { id: "useAtWaterProtectionLayer", keys: ["atWaterProtection"], Host: AtWaterProtectionHost },
+  { id: "useAtRiverNetworkLayer", keys: ["atRiverNetwork"], Host: AtRiverNetworkHost },
+  { id: "useAtWaterworksOsmLayer", keys: ["atWaterworksOsm"], Host: AtWaterworksOsmHost },
+  { id: "useAtMassMovementsLayer", keys: ["atMassMovements"], Host: AtMassMovementsHost },
+  { id: "useAtWlvEventsLayer", keys: ["atWlvEvents"], Host: AtWlvEventsHost },
+  { id: "useAtWienSirensLayer", keys: ["atWienSirens"], Host: AtWienSirensHost },
+  { id: "useAtMountainHutsLayer", keys: ["atMountainHuts"], Host: AtMountainHutsHost },
+  { id: "useAtAerialwaysLayer", keys: ["atAerialways"], Host: AtAerialwaysHost },
+  { id: "useAtTransmittersLayer", keys: ["atTransmitters"], Host: AtTransmittersHost },
+  { id: "useAtWeatherStationsLayer", keys: ["atWeatherStations"], Host: AtWeatherStationsHost },
+  { id: "useAtProtectedAreasLayer", keys: ["atProtectedAreas"], Host: AtProtectedAreasHost },
+  { id: "useAtRamsarLayer", keys: ["atRamsar"], Host: AtRamsarHost },
+  { id: "useAtBannwaldLayer", keys: ["atBannwald"], Host: AtBannwaldHost },
+  { id: "useAtNaturalMonumentsLayer", keys: ["atNaturalMonuments"], Host: AtNaturalMonumentsHost },
+  { id: "useAtSchoolsLayer", keys: ["atSchools"], Host: AtSchoolsHost },
+  { id: "useAtWienKindergartensLayer", keys: ["atWienKindergartens"], Host: AtWienKindergartensHost },
+  { id: "useAtHealthFacilitiesLayer", keys: ["atHealthFacilities"], Host: AtHealthFacilitiesHost },
+  { id: "useAtFireStationsLayer", keys: ["atFireStations"], Host: AtFireStationsHost },
+  { id: "useAtPoliceLayer", keys: ["atPolice"], Host: AtPoliceHost },
+  { id: "useAtReligiousSitesLayer", keys: ["atReligiousSites"], Host: AtReligiousSitesHost },
+  { id: "useAtCastlesHeritageLayer", keys: ["atCastlesHeritage"], Host: AtCastlesHeritageHost },
+  { id: "useAtWienCultureLayer", keys: ["atWienCulture"], Host: AtWienCultureHost },
+  { id: "useAtSportsLeisureLayer", keys: ["atSportsLeisure"], Host: AtSportsLeisureHost },
+  { id: "useAtCemeteriesLayer", keys: ["atCemeteries"], Host: AtCemeteriesHost },
+  { id: "useAtWienPublicAmenitiesLayer", keys: ["atWienPublicAmenities"], Host: AtWienPublicAmenitiesHost },
+  { id: "useAtWienWasteLayer", keys: ["atWienWaste"], Host: AtWienWasteHost },
+  ],
+  // <codemod:append AT_PACK_HOST_SLOTS>
+};
