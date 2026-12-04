@@ -1,4 +1,4 @@
-# 排程 workflow 失敗通知（Telegram）。設計：.gis-agent-system 告警整併方案 §2.4。
+# 排程 workflow 失敗通知（Telegram＋Slack 雙發）。設計：.gis-agent-system 告警整併方案 §2.4。
 # 去抖：連續失敗第 N 次發 🔴、恢復發 ✅（N 見 threshold；判斷在 .github/actions/notify-schedule-failure/decide.sh）。
 # 注意：workflow_run 只在預設分支（develop）的檔案生效；secrets 未設定時 action 會略過、不會紅。
 name: schedule-watch
@@ -25,6 +25,8 @@ jobs:
         with:
           token: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           chat: ${{ secrets.TELEGRAM_CHAT_ID }}
+          slack-token: ${{ secrets.SLACK_BOT_TOKEN }}
+          slack-channel: ${{ vars.SLACK_CHANNEL_ALERT || 'pulse-紅燈' }}
           repo: ${{ github.repository }}
           workflow: ${{ github.event.workflow_run.name }}
           run-id: ${{ github.event.workflow_run.id }}
