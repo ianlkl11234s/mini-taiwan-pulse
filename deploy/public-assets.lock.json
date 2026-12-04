@@ -2995,6 +2995,27 @@
    "s3_key": "deploy-assets/education/swc_outdoor_classrooms_108030.pmtiles"
   },
   {
+   "path": "public/embed-snapshots/flights/2026-08-06.json.gz",
+   "bytes": 522150,
+   "sha256": "2838020423694a846b7c777d40499ff0fec9d703363a24746c2e4fe493f2d02d",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/embed-snapshots/flights/2026-08-06.json.gz"
+  },
+  {
+   "path": "public/embed-snapshots/rail/2026-08-06.json.gz",
+   "bytes": 234950,
+   "sha256": "e3410f59ed55757536bc77b811d93cf93352c995bb428a12e9dc09987bc43fdf",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/embed-snapshots/rail/2026-08-06.json.gz"
+  },
+  {
+   "path": "public/embed-snapshots/ships/2026-08-06.json.gz",
+   "bytes": 5014213,
+   "sha256": "5b0c269009276478272e94e85de995ad4813cb97f95a2c0e2e3137db9f36c42a",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/embed-snapshots/ships/2026-08-06.json.gz"
+  },
+  {
    "path": "public/energy/battery_swap_stations.geojson",
    "bytes": 223931,
    "sha256": "2551e65d974b169159eca5787caf2440151beba08574c3908cc6b93aebedaf1b",
