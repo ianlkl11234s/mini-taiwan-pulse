@@ -20,6 +20,7 @@ import { gridPalette, heatmapPalette, opacitySlider, scaleSlider } from "../../d
 import { densePointOpacity, RASTER } from "../../map/mapStyleScale";
 import { JP_DID_DEFAULT_YEAR, JP_DID_YEARS } from "./jpNatureR2Types";
 import { JP_SKI_PARAMS } from "./jpSkiSpecs";
+import { JP_SNOW_HISTORY_PARAMS } from "./jpSnowHistorySpecs";
 import { JP_SKIMAP_PARAMS } from "./jpSkimapOwnerSpecs";
 import { JP_FOREST_PARAMS } from "./jpForestOsmSpecs";
 
@@ -412,6 +413,7 @@ export const JP_PACK_PARAMS = {
   ],
   jmaRiskFlood: [opacitySlider("jmaRiskFloodOpacity", JMA_FLOOD_OPACITY)],
   ...JP_SKI_PARAMS,
+  ...JP_SNOW_HISTORY_PARAMS,
   ...JP_SKIMAP_PARAMS,
   ...JP_FOREST_PARAMS,
   // <codemod:append JP_PACK_PARAMS>

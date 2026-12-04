@@ -6,6 +6,7 @@ import { GibsSnowCoverHost, JmaAmedasHost, JmaAnaRainDaysHost, JmaAnaRiskInundHo
 import { JmaAutumnLeavesHost, JmaLightningHost, JmaRainySeasonHost, JmaSakuraHost, JmaSnowcapHost, JmaWbgtHost } from "./jmaPointHosts";
 import { JpReligionHost } from "./jpReligionHost";
 import { JP_SKI_HOSTS } from "./jpSkiLayers";
+import { JP_SNOW_HISTORY_HOSTS } from "./jpSnowHistoryLayers";
 import { JP_SKIMAP_HOSTS } from "./jpSkimapOwner";
 import { JP_FOREST_HOSTS } from "./jpForestOsm";
 
@@ -15,6 +16,7 @@ export const JP_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry
   ...JP_FOREST_HOSTS,
   ...JP_SKIMAP_HOSTS,
   ...JP_SKI_HOSTS,
+  ...JP_SNOW_HISTORY_HOSTS,
   { id: "useJpWaterLayers", keys: ["jpWaterDams", "jpWaterLakes", "jpWaterRivers", "jpWaterSupplyFacilities", "jpWaterSupplyAreas", "jpWaterSewerFacilities", "jpWaterGroundwaterSites", "jpWaterNilimDams", "jpWaterAgriculturalPonds", "jpWaterFloodHazard", "jpWaterLocalFacilities", "jpWaterQualityStations", "jpWaterLevelStations"], Host: JpWaterHost },
   { id: "useJpMedicalLayers", keys: [
     "jpMedicalHospitals", "jpMedicalClinics", "jpMedicalDental", "jpMedicalMaternity", "jpMedicalPharmacies",
