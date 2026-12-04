@@ -2558,3 +2558,23 @@ DATA_SCOPE（12 assets＋coverage＋privacy boundary）／PRINCIPLES（wrap-up v
 ### Memory output
 
 - PROJECTS「發版」列與最後盤點；本段。
+
+
+## 2026-12-04 道路挖掘接手驗收（mig 586、兩段載入、上游串合併）
+
+### What happened
+
+- 站主問 Day 11 封面圖壞了 → 改 `cover.jpg`（#1378）。想發版時發現 develop 含未驗收的道路挖掘 #1359，站主選「先不發」，並要我接手 12-04 驗收。
+- 驗收：VM 一天執行穩定（約 100 秒，高於 60 秒目標、低於 180 秒警報），RPC 全台 530–640 ms 超過 R1。站主授權 mig 586 → 輕量 308 ms；前端改兩段載入，順手修好代表點圖層 paint 運算式錯誤（#1381）。
+- 站主「1. ok」後依上游→下游合併：gp #285 → collectors #260（開 cross_layer_map、補 realtime_tables 抓取狀態表）→ analytics #522 → pulse-data #185 → mini #1381；S3 加 `archive-deep-270d:road_excavation`（110→111 條，備份 collectors #265）；VM 每分鐘監測關閉。高雄 27→3 筆待 12-05 複查。
+
+### Lessons
+
+- 「測試全綠」不代表圖層畫得出來：Mapbox 運算式錯誤只在瀏覽器 console 出現，驗收截圖前先看 console。
+- 大 jsonb 聚合不要在 `jsonb_agg(... ORDER BY)` 裡排序帶幾何的物件；先用窄 CTE 決定列與順序，再 join 回來組 feature。
+- 會讀 `.env` 的 DB 腳本被 secret-guard 擋時，寫成 scratchpad 腳本請站主 `!` 執行，輸出只留計時與筆數，順利。
+- 清 worktree 時搬移 `.env` 會被 secret-guard 擋，直接 `git worktree remove` 即可。
+
+### Memory output
+
+- INCIDENTS 12-04；本段；PROJECTS／BACKLOG 已在 #1382 更新。
