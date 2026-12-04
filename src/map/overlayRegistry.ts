@@ -327,7 +327,7 @@ import {
   COMPANY_DEMOGRAPHICS_SCALES, COMPANY_INDUSTRY_GROUPS, companyAgeColorExpr,
   companyIndustryDominantColorExpr, companyDemographicsDensityColorExpr, companyDemographicsSumExpr, companyIndustryFields,
 } from "../data/businessDemographicsTypes";
-import { IXP_REGION_COLOR_EXPR, ANFR_OPERATOR_COLOR_EXPR } from "../data/telecomTypes";
+import { IXP_REGION_COLOR_EXPR } from "../data/telecomTypes";
 import { allMultiSelectBitmask, multiSelectFilter, multiSelectOpacityExpression } from "../data/multiSelectMapbox";
 import {
   accessibleFacilityFilter, bicycleSupportServiceFilter, disasterShelterTypeFilter,
@@ -2863,29 +2863,7 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
       },
     ],
   },
-
-  // ── ANFR Wireless Sites（5G NR 3500 概覽抽樣）──
-  {
-    id: "anfrWirelessSites",
-    sourceUrl: "./geo/anfr_wireless_sites.geojson",
-    sourceId: "anfr-wireless-sites",
-    rebuildOnParamChange: ["glow", "circle"],
-    layers: [
-      { suffix: "glow", type: "circle", paint: (_isDark, params) => ({
-        "circle-radius": ["interpolate", ["linear"], ["zoom"], 0, 3 * (params?.anfrWirelessSitesScale ?? 1), 7, 8 * (params?.anfrWirelessSitesScale ?? 1), 12, 14 * (params?.anfrWirelessSitesScale ?? 1)],
-        "circle-color": ANFR_OPERATOR_COLOR_EXPR,
-        "circle-blur": 1,
-        "circle-opacity": (params?.anfrWirelessSitesOpacity ?? 0.8) * 0.2,
-      }) },
-      { suffix: "circle", type: "circle", paint: (isDark, params) => ({
-        "circle-radius": ["interpolate", ["linear"], ["zoom"], 0, 1.5 * (params?.anfrWirelessSitesScale ?? 1), 7, 3.5 * (params?.anfrWirelessSitesScale ?? 1), 12, 6 * (params?.anfrWirelessSitesScale ?? 1)],
-        "circle-color": ANFR_OPERATOR_COLOR_EXPR,
-        "circle-stroke-color": isDark ? "rgba(255,255,255,0.6)" : "rgba(15,23,42,0.55)",
-        "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 0, 0.25, 7, 1],
-        "circle-opacity": params?.anfrWirelessSitesOpacity ?? 0.8,
-      }) },
-    ],
-  },
+  overlaySlot("FR", 1), // 法國國家包（src/countries/fr/）
 
   // ── OSM Communication Sites（全球區域抽樣的群眾標註候選點）──
   {

@@ -96,7 +96,7 @@ interface WiringContext {
 /** 沒有統計入口的國家：第 2、3（統計部分）、6、7 點不檢查，且反過來不可出現在任何統計清單。 */
 const NO_STATISTICS: Readonly<Partial<Record<string, string>>> = {
   JP: "日本統計尚未上線（統計入口只涵蓋 TW、GB、KR、CA、IE）",
-  FR: "法國目前只有 ANFR 通訊圖層，沒有統計",
+  FR: "法國第 0–6 波（2026-12-05）與 ANFR 通訊圖層明定統計不涵蓋",
   PH: "菲律賓第 0–1 波明定統計不涵蓋（layerPanels.ts PHILIPPINES_THEMES 註解）",
   VN: "越南第 0–1 波明定統計不涵蓋（layerPanels.ts VIETNAM_THEMES 註解）",
   TH: "泰國第 0 波明定統計不涵蓋（layerPanels.ts THAILAND_THEMES 註解）",

@@ -1996,7 +1996,6 @@ const STATIC_LAYER_PARAMS_SPEC = {
   ],
   internetExchangePoints: [opacitySlider("internetExchangePointsOpacity", 0.85), scaleSlider("internetExchangePointsScale", 1)],
   landingStations: [opacitySlider("landingOpacity", 1), scaleSlider("landingScale", 1)],
-  anfrWirelessSites: [opacitySlider("anfrWirelessSitesOpacity", densePointOpacity(8_000)), scaleSlider("anfrWirelessSitesScale", 1)],
   osmCommunicationSites: [opacitySlider("osmCommunicationSitesOpacity", 0.8), scaleSlider("osmCommunicationSitesScale", 1)],
   ripeAtlasProbes: [opacitySlider("ripeAtlasProbesOpacity", densePointOpacity(3_000)), scaleSlider("ripeAtlasProbesScale", 1)],
   // 全球層：z6（約 500km）、z8（約 156km）與 z10（約 78km）在同一份 GeoJSON 裡，靠 `z` 屬性 filter

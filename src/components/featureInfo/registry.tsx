@@ -17,13 +17,7 @@ import { LiquefactionMonitoringSitePanel, SoilLiquefactionPotentialPanel, WEAK_S
 // 各加一行。layerConsistency / featureInfoRegistry 測試會守備漏接。
 import type { FC } from "react";
 import type { FeatureInfo } from "../../types";
-import {
-  SubmarineCablePanel, LandingStationPanel, InternetExchangePointPanel, AnfrWirelessSitePanel, OsmCommunicationSitePanel, RipeAtlasProbePanel, OoklaMobileGridPanel, OoklaFixedGridPanel, ConvenienceStorePanel,
-  PostOfficePanel, IPostBoxPanel, CommunityCenterPanel, GovServiceOfficePanel, HouseholdRegistrationBranchPanel,
-  PublicLibraryPanel, WelfareCenterPanel, RetailMarketPanel, PublicToiletPanel,
-  LighthousePanel, PortPanel, AirportPanel, CctvPanel, EtcGantryPanel,
-  ServiceAreaPanel, ServiceAreaPolygonPanel, TaxiStandPanel,
-} from "./infraPanels";
+import { SubmarineCablePanel, LandingStationPanel, InternetExchangePointPanel, OsmCommunicationSitePanel, RipeAtlasProbePanel, OoklaMobileGridPanel, OoklaFixedGridPanel, ConvenienceStorePanel, PostOfficePanel, IPostBoxPanel, CommunityCenterPanel, GovServiceOfficePanel, HouseholdRegistrationBranchPanel, PublicLibraryPanel, WelfareCenterPanel, RetailMarketPanel, PublicToiletPanel, LighthousePanel, PortPanel, AirportPanel, CctvPanel, EtcGantryPanel, ServiceAreaPanel, ServiceAreaPolygonPanel, TaxiStandPanel } from "./infraPanels";
 import {
   WeatherStationPanel, BikeStationPanel, BusStationPanel, RailStationPanel, RailRoutesPanel, ShipPanel,
 } from "./transportPanels";
@@ -195,7 +189,6 @@ export const PANEL_REGISTRY: Partial<Record<FeatureInfo["layerType"], FC<PanelPr
   submarineCable: SubmarineCablePanel,
   landingStation: LandingStationPanel,
   internetExchangePoint: InternetExchangePointPanel,
-  anfrWirelessSite: AnfrWirelessSitePanel,
   osmCommunicationSite: OsmCommunicationSitePanel,
   ripeAtlasProbe: RipeAtlasProbePanel,
   ooklaMobileGrid: OoklaMobileGridPanel,
@@ -662,7 +655,6 @@ export const HEADER_LABELS = extensibleRecord("featureHeaderLabels", {
   submarineCable: "通訊海纜",
   landingStation: "海纜登陸站",
   internetExchangePoint: "網際網路交換中心",
-  anfrWirelessSite: "法國 ANFR 5G 3500 無線站點",
   osmCommunicationSite: "OSM 通訊候選點",
   ripeAtlasProbe: "RIPE Atlas 量測節點",
   ooklaMobileGrid: "Ookla 行動網路效能格網",
