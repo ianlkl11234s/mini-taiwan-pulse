@@ -590,13 +590,13 @@
         ]
       },
       {
-        "label": "透明度 0.85",
+        "label": "透明度 0.60",
         "max": 1,
         "min": 0.1,
         "name": "透明度",
         "step": 0.05,
-        "value": 0.85,
-        "valueText": "0.85"
+        "value": 0.6,
+        "valueText": "0.60"
       },
       {
         "label": "大小 1.0",
@@ -643,13 +643,13 @@
         ]
       },
       {
-        "label": "透明度 0.80",
+        "label": "透明度 0.60",
         "max": 1,
         "min": 0.1,
         "name": "透明度",
         "step": 0.05,
-        "value": 0.8,
-        "valueText": "0.80"
+        "value": 0.6,
+        "valueText": "0.60"
       },
       {
         "label": "大小 1.0",
@@ -886,13 +886,13 @@
         ]
       },
       {
-        "label": "透明度 0.80",
+        "label": "透明度 0.60",
         "max": 1,
         "min": 0.1,
         "name": "透明度",
         "step": 0.05,
-        "value": 0.8,
-        "valueText": "0.80"
+        "value": 0.6,
+        "valueText": "0.60"
       },
       {
         "label": "大小 1.0",
@@ -1091,13 +1091,13 @@
         ]
       },
       {
-        "label": "透明度 0.80",
+        "label": "透明度 0.60",
         "max": 1,
         "min": 0.1,
         "name": "透明度",
         "step": 0.05,
-        "value": 0.8,
-        "valueText": "0.80"
+        "value": 0.6,
+        "valueText": "0.60"
       },
       {
         "label": "大小 1.0",
@@ -1918,13 +1918,13 @@
         ]
       },
       {
-        "label": "透明度 0.80",
+        "label": "透明度 0.60",
         "max": 1,
         "min": 0.1,
         "name": "透明度",
         "step": 0.05,
-        "value": 0.8,
-        "valueText": "0.80"
+        "value": 0.6,
+        "valueText": "0.60"
       },
       {
         "label": "大小 1.0",
