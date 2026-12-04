@@ -47,3 +47,21 @@ export function captureLayerOverrides(previous: Record<string, boolean> | undefi
   const visible = new Set(visibleKeys);
   return Object.fromEntries(Object.keys(previous ?? {}).map(key => [key, visible.has(key)]));
 }
+
+/**
+ * 還原統計顯示偏好等「系統自己關掉圖層」之後，讓場景裡的期望值跟實際開關一致：
+ * 場景要求開、但實際已關的，改成關；不會把沒開的圖層打開，也不動本來就要關的項目。
+ * 否則讀回比對會把「成功關掉比較」誤報成圖層衝突，後續重播也會重複要求開兩層。
+ */
+export function reconcileClosedLayers(layers: Record<string, boolean> | undefined, visibleKeys: readonly string[]): Record<string, boolean> | undefined {
+  if (!layers) return layers;
+  const visible = new Set(visibleKeys);
+  let changed = false;
+  const next: Record<string, boolean> = {};
+  for (const [key, on] of Object.entries(layers)) {
+    const value = on && !visible.has(key) ? false : on;
+    if (value !== on) changed = true;
+    next[key] = value;
+  }
+  return changed ? next : layers;
+}

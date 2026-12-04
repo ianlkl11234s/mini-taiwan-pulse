@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { applyMainMapLayers, captureLayerOverrides, planMainMapLayers } from "../mainMapLayers";
+import { applyMainMapLayers, captureLayerOverrides, planMainMapLayers, reconcileClosedLayers } from "../mainMapLayers";
 import type { MapBridge } from "../../chat/types";
 function setup() {
   const visible = new Set(["schools"]);
@@ -51,4 +51,17 @@ describe("main map layer adapter", () => {
 it("manual camera changes retain tracked switches, and manual off cannot replay old on", () => {
   expect(captureLayerOverrides({ schools: true }, ["schools", "aqi"])).toEqual({ schools: true });
   expect(captureLayerOverrides({ schools: true }, ["aqi"])).toEqual({ schools: false });
+});
+
+describe("reconcileClosedLayers（關比較還原 single 後收斂場景開關）", () => {
+  it("turns a requested-on layer off once it is actually closed, keeping everything else", () => {
+    const layers = { statsA: true, statsB: true, schools: false };
+    expect(reconcileClosedLayers(layers, ["statsA"])).toEqual({ statsA: true, statsB: false, schools: false });
+  });
+
+  it("never turns a layer on, and returns the same object when nothing changed", () => {
+    const layers = { statsA: true, schools: false };
+    expect(reconcileClosedLayers(layers, ["statsA", "schools"])).toBe(layers);
+    expect(reconcileClosedLayers(undefined, [])).toBeUndefined();
+  });
 });
