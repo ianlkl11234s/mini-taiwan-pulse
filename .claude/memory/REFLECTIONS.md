@@ -2540,3 +2540,41 @@ DATA_SCOPE（12 assets＋coverage＋privacy boundary）／PRINCIPLES（wrap-up v
 
 - BACKLOG TWL-19、PROJECTS 有期限的事 12-04、INCIDENTS 12-03、STATUS 待發版。
 
+
+## 2026-12-04 舊 PR 整批合併（10 個）＋Taiwan.md 嵌入
+
+### What happened
+
+- 站主要「確認開著的 PR 能不能合」：10 個 PR 全部不能直接合（9 個衝突或位置錯、1 個 fork）。兩個 sonnet worker 合 develop、解衝突、逐項確認修正仍需要（#1250 拿掉已被 develop 改寫的震度一項），再由主 agent 依序 `pr-land --merge`：#1364、#1377、#1359、#1344、#1313、#1281、#1255、#1250、#1379，每次 develop CI 綠。#1100、#1010 關閉。
+- Taiwan.md（外部開源站）以 fork PR #1345 通知嵌入 `/embed`；fork 拿不到 S3 secret，`assets` 檢查永遠紅 → 原 commit 推到本 repo 分支重開 #1377（作者署名保留），GitHub 自動把 #1345 標成已合併。站主回覆：可嵌、署名 Migu、2026-08-06 快照永久保留 → #1379 登記 lock＋文件寫明。
+
+### Lessons
+
+- 落後很久的 PR，GitHub 顯示 CLEAN 也可能把 CHANGELOG 條目合進已發布段落（#1281 落進 v2.51.0）；判斷能不能合要用 `git merge-tree` 試合並看 CHANGELOG diff 位置。
+- 依序合多個 PR 時，每合一個，其餘幾乎都會在 CHANGELOG Unreleased 衝突；`npm run merge:develop`＋`tsc -b`＋push＋`pr-land --merge` 寫成一支腳本逐個跑，比派 worker 快。
+- 本機負載爆表（記憶體剩 121 MB，主因是 Bitdefender、Cursor、其他專案的 postgres）時兩個 worker 並行讓整批拖了約 6 小時；看到負載就先降到一個 worker。
+- 外部 fork PR：先 `gh pr view --json isCrossRepository`；可用 API 核准 workflow（`actions/runs/<id>/approve`），但需要 secret 的檢查仍會紅，改推本 repo 分支重開。
+
+### Memory output
+
+- PROJECTS「發版」列與最後盤點；本段。
+
+
+## 2026-12-04 道路挖掘接手驗收（mig 586、兩段載入、上游串合併）
+
+### What happened
+
+- 站主問 Day 11 封面圖壞了 → 改 `cover.jpg`（#1378）。想發版時發現 develop 含未驗收的道路挖掘 #1359，站主選「先不發」，並要我接手 12-04 驗收。
+- 驗收：VM 一天執行穩定（約 100 秒，高於 60 秒目標、低於 180 秒警報），RPC 全台 530–640 ms 超過 R1。站主授權 mig 586 → 輕量 308 ms；前端改兩段載入，順手修好代表點圖層 paint 運算式錯誤（#1381）。
+- 站主「1. ok」後依上游→下游合併：gp #285 → collectors #260（開 cross_layer_map、補 realtime_tables 抓取狀態表）→ analytics #522 → pulse-data #185 → mini #1381；S3 加 `archive-deep-270d:road_excavation`（110→111 條，備份 collectors #265）；VM 每分鐘監測關閉。高雄 27→3 筆待 12-05 複查。
+
+### Lessons
+
+- 「測試全綠」不代表圖層畫得出來：Mapbox 運算式錯誤只在瀏覽器 console 出現，驗收截圖前先看 console。
+- 大 jsonb 聚合不要在 `jsonb_agg(... ORDER BY)` 裡排序帶幾何的物件；先用窄 CTE 決定列與順序，再 join 回來組 feature。
+- 會讀 `.env` 的 DB 腳本被 secret-guard 擋時，寫成 scratchpad 腳本請站主 `!` 執行，輸出只留計時與筆數，順利。
+- 清 worktree 時搬移 `.env` 會被 secret-guard 擋，直接 `git worktree remove` 即可。
+
+### Memory output
+
+- INCIDENTS 12-04；本段；PROJECTS／BACKLOG 已在 #1382 更新。

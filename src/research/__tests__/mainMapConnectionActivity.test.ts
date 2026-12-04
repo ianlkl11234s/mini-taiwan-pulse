@@ -107,3 +107,18 @@ describe("Agent 光暈 A1", () => {
     expect(idle).toContain('class="research-activity__viewport-glow"');
   });
 });
+
+describe("縮成標籤時的無障礙（1303）", () => {
+  const compact = () => renderToStaticMarkup(createElement(ResearchActivity, { activity: { phase: "working", title: "正在統計資料", detail: "第 2 步" }, compactWhenIdle: true }));
+
+  it("keeps a polite live region so progress updates are still announced", () => {
+    const html = compact();
+    expect(html).toContain('role="status"');
+    expect(html).toContain('aria-live="polite"');
+    expect(html).toMatch(/role="status"[^>]*>正在統計資料。第 2 步</);
+  });
+
+  it("the expand button's accessible name includes the current activity title", () => {
+    expect(compact()).toMatch(/<button[^>]*aria-label="[^"]*正在統計資料"/);
+  });
+});

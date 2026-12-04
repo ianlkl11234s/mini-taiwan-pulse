@@ -37,7 +37,10 @@ export function parseOwnerUploadArgs(args) {
     else if (a === '--only' || a.startsWith('--only=')) {
       const v = a === '--only' ? args[++i] : a.slice('--only='.length);
       if (!v || v.startsWith('--')) throw new Error('--only needs a value (product or filename prefix, comma-separated)');
-      out.only.push(...v.split(',').map((t) => t.trim()).filter(Boolean));
+      const tokens = v.split(',').map((t) => t.trim()).filter(Boolean);
+      // 明確給了 --only 卻只剩空白／逗號：不可當成沒給（沒給＝全部資產）
+      if (tokens.length === 0) throw new Error('--only needs at least one non-empty token (product or filename prefix, comma-separated)');
+      out.only.push(...tokens);
     } else if (a.startsWith('--')) throw new Error(`Unknown option: ${a}`);
     else if (out.root === null) out.root = a;
     else throw new Error(`Unexpected argument: ${a}`);

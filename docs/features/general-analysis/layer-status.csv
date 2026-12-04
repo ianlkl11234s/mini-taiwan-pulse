@@ -2150,6 +2150,7 @@ mapchallengeDay23TasteGb,英國店名裡的味道 Tastes in UK food business nam
 mapchallengeDay23TasteJp,日本店名裡的味道（OSM） Tastes in Japanese restaurant names (OSM),SIM,模擬,30 天地圖挑戰,geojson,pulse_only,,,,,,,yes,none,,display_only,,,pulse_only,,,,30 天地圖挑戰 Day 23 味覺：日本的店名裡含某個料理詞的店家數。資料只涵蓋日本，要把地圖移到日本才看得到圓點。資料是 OpenStreetMap（Overpass 擷取日 2026-11-22）amenity＝restaurant／fast_food／cafe／food_
 roadCongestion,省道路況 Provincial（v1）,TW,臺灣圖層,交通 Move,custom,verified,road_congestion,,ds_transportation_road,LINESTRING,2026-07-10,19 counties,yes,spatial,warehouse,warehouse,unknown,,,,,,省道 TDX live_highway 路況（5 分鐘槽，feature-state 染色）
 roadEvents,即時路況 Road Events,TW,臺灣圖層,交通 Move,custom,verified,road_event,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,TDX 即時路況事件（事故／施工／壅塞／活動／災害分色，混合幾何）
+roadExcavation,道路挖掘施工 Road Excavation Works,TW,臺灣圖層,交通 Move,custom,verified,road_excavation,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,道路挖掘施工（許可型：核准期間、管線種類、申請單位、施工範圍面，可回看 7 天；DISPLAY_ONLY，pulse-data 另案登記）
 pbsRoadEventsLive,警廣即時路況 PBS Road Reports,TW,臺灣圖層,交通 Move,custom,catalog_missing,,,,,,,yes,none,,display_only,,,upstream_catalog_missing,,,,站主限定。警廣即時路況（每分鐘重抓）：事故黃、其他灰，已排除變灰。
 dengueClusters,登革熱聚集區 Dengue Clusters,TW,臺灣圖層,醫療 Medical,custom,verified,poi.dengue_cluster_daily,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,疾管署近兩週本土登革熱病例聚集區（每日更新）：一級發布區面、紅色外框；沒有聚集區時圖例會寫明。
 navNotices,航船布告 Navigational Notices,TW,臺灣圖層,海洋 Marine,custom,verified,marine.motcmpb_nav_notices,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,交通部航港局航船布告（有效期間內）：礙航、射擊、航標、離岸風場施工四類，點、線、面依公告範圍；可疊 AIS 船舶一起看。
@@ -2468,6 +2469,8 @@ krSkiAreas,滑雪場範圍 Ski Areas (OSM),KR,南韓,運動休閒,custom,verifie
 krSkiRuns,滑雪道 Ski Runs (OSM),KR,南韓,運動休閒,custom,verified,kr_ski_runs_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,OSM 雪道線 204 條（piste:difficulty，依北美慣例上色）；未標難度另列，不併入初級
 krSkiLifts,纜車與索道 Ski Lifts & Aerialways (OSM),KR,南韓,運動休閒,custom,verified,kr_ski_lifts_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,OSM 纜車與索道 149 條，含觀光纜車與登山鋼索鐵道，不限雪場（沒有所屬雪場者多為觀光線）
 jpSkiAreasSkimap,"滑雪場（Skimap.org，站主限定） Ski Areas (Skimap.org, owner only)",JP,日本,運動休閒,custom,catalog_missing,,,,,,,yes,none,,display_only,,,upstream_catalog_missing,,,,日本只有 Skimap.org 收錄、OSM 沒畫範圍的雪場 248 處（點位，多為廢棄）；條款未授權散布，僅站主檢視
+jpSnowStationSeasonal,測站逐冬最深積雪 観測所別 冬の最深積雪,JP,日本,環境氣候,custom,catalog_missing,,,,,,,yes,none,,warehouse,,,upstream_catalog_missing,,,,日本氣象廳 336 個積雪觀測站每個冬季的最深積雪（1879/80–2025/26），可選冬季、歷年紀錄最大或最近 30 季平均
+jpSnowNormals1km,最深積雪平年值（1 km） 最深積雪 平年値メッシュ,JP,日本,環境氣候,custom,catalog_missing,,,,,,,yes,none,,display_only,,,upstream_catalog_missing,,,,日本 1 km 網格最深積雪平年值（1991–2020；年、12–3 月）；非商用、僅展示（DISPLAY_ONLY）
 krSkiAreasSkimap,"滑雪場（Skimap.org，站主限定） Ski Areas (Skimap.org, owner only)",KR,南韓,運動休閒,custom,catalog_missing,,,,,,,yes,none,,display_only,,,upstream_catalog_missing,,,,南韓只有 Skimap.org 收錄、OSM 沒畫範圍的雪場 5 處（點位，多為廢棄）；條款未授權散布，僅站主檢視
 jpForestOsm,森林分布（OSM） Forest (OSM),JP,日本,林業,custom,verified,jp_forest_osm,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"日本 OSM 畫成森林的面 340,059 塊（OSM 2026-11-30）；OSM 沒畫不等於沒有森林"
 krForestOsm,森林分布（OSM） Forest (OSM),KR,南韓,林業,custom,verified,kr_forest_osm,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"南韓 OSM 畫成森林的面 51,755 塊（OSM 2026-10-30）；OSM 沒畫不等於沒有森林"

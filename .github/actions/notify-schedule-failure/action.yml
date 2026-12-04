@@ -1,5 +1,5 @@
 name: notify-schedule-failure
-description: 排程 workflow 連續失敗第 N 次（預設 2）送 Telegram 🔴，連續失敗後恢復送 ✅（狀態取自 GitHub run 歷史，不另存）
+description: 排程 workflow 連續失敗第 N 次（預設 2）送 Telegram（有 Slack token 時同時雙發 Slack）🔴，連續失敗後恢復送 ✅（狀態取自 GitHub run 歷史，不另存）
 inputs:
   token:
     description: Telegram bot token（空值則略過）
@@ -9,6 +9,14 @@ inputs:
     description: Telegram chat id（空值則略過）
     required: false
     default: ''
+  slack-token:
+    description: Slack bot token（空值則不發 Slack；Slack 失敗不影響 Telegram 與 job 結果）
+    required: false
+    default: ''
+  slack-channel:
+    description: Slack 頻道名（不含 #）
+    required: false
+    default: 'pulse-紅燈'
   repo:
     description: owner/repo
     required: true
@@ -40,6 +48,8 @@ runs:
       env:
         TG_TOKEN: ${{ inputs.token }}
         TG_CHAT: ${{ inputs.chat }}
+        SLACK_BOT_TOKEN: ${{ inputs.slack-token }}
+        SLACK_CHANNEL: ${{ inputs.slack-channel }}
         REPO: ${{ inputs.repo }}
         WORKFLOW: ${{ inputs.workflow }}
         RUN_ID: ${{ inputs.run-id }}
@@ -50,8 +60,10 @@ runs:
         ACTION_PATH: ${{ github.action_path }}
       run: |
         set -euo pipefail
-        if [ -z "$TG_TOKEN" ] || [ -z "$TG_CHAT" ]; then
-          echo "::notice::未設定 Telegram secrets，略過"
+        have_tg=1
+        if [ -z "$TG_TOKEN" ] || [ -z "$TG_CHAT" ]; then have_tg=""; fi
+        if [ -z "$have_tg" ] && [ -z "${SLACK_BOT_TOKEN:-}" ]; then
+          echo "::notice::未設定 Telegram／Slack secrets，略過"
           exit 0
         fi
         hist="$(gh run list -R "$REPO" -w "$WORKFLOW" --event schedule -L 10 --json databaseId,conclusion)"
@@ -66,8 +78,22 @@ runs:
           *) echo "判斷=none，不送"; exit 0 ;;
         esac
         echo "判斷=$verdict，送出通知"
-        curl -fsS --max-time 20 -o /dev/null \
-          "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" \
-          --data-urlencode "chat_id=${TG_CHAT}" \
-          --data-urlencode "text=${msg}" \
-          --data-urlencode "disable_web_page_preview=true"
+        tg_rc=0
+        if [ -n "$have_tg" ]; then
+          curl -fsS --max-time 20 -o /dev/null \
+            "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TG_CHAT}" \
+            --data-urlencode "text=${msg}" \
+            --data-urlencode "disable_web_page_preview=true" || tg_rc=$?
+        fi
+        # Slack 雙發：失敗只印警告，不影響 Telegram 結果與 job 狀態
+        if [ -n "${SLACK_BOT_TOKEN:-}" ]; then
+          slack_text="${msg//&/&amp;}"; slack_text="${slack_text//</&lt;}"; slack_text="${slack_text//>/&gt;}"
+          jq -n --arg c "#${SLACK_CHANNEL:-pulse-紅燈}" --arg t "$slack_text" '{channel:$c,text:$t}' |
+            curl -sS --max-time 20 -X POST https://slack.com/api/chat.postMessage \
+              -H "Authorization: Bearer ${SLACK_BOT_TOKEN}" -H "Content-Type: application/json; charset=utf-8" \
+              --data @- -o /tmp/slack_resp.json 2>/dev/null \
+            && jq -e '.ok == true' /tmp/slack_resp.json >/dev/null \
+            || echo "::warning::Slack 發送失敗（已忽略）"
+        fi
+        exit "$tg_rc"

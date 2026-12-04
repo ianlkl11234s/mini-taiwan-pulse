@@ -2995,6 +2995,27 @@
    "s3_key": "deploy-assets/education/swc_outdoor_classrooms_108030.pmtiles"
   },
   {
+   "path": "public/embed-snapshots/flights/2026-08-06.json.gz",
+   "bytes": 522150,
+   "sha256": "2838020423694a846b7c777d40499ff0fec9d703363a24746c2e4fe493f2d02d",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/embed-snapshots/flights/2026-08-06.json.gz"
+  },
+  {
+   "path": "public/embed-snapshots/rail/2026-08-06.json.gz",
+   "bytes": 234950,
+   "sha256": "e3410f59ed55757536bc77b811d93cf93352c995bb428a12e9dc09987bc43fdf",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/embed-snapshots/rail/2026-08-06.json.gz"
+  },
+  {
+   "path": "public/embed-snapshots/ships/2026-08-06.json.gz",
+   "bytes": 5014213,
+   "sha256": "5b0c269009276478272e94e85de995ad4813cb97f95a2c0e2e3137db9f36c42a",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/embed-snapshots/ships/2026-08-06.json.gz"
+  },
+  {
    "path": "public/energy/battery_swap_stations.geojson",
    "bytes": 223931,
    "sha256": "2551e65d974b169159eca5787caf2440151beba08574c3908cc6b93aebedaf1b",
@@ -9074,6 +9095,20 @@
    "sha256": "26d34a470f12abfe4b890fba8d7e9d1b74b0f972c5064916e0b7be7e72d47b5a",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/jp_ski_runs_osm.pmtiles"
+  },
+  {
+   "path": "public/world/jp_snow_normals_1km.pmtiles",
+   "bytes": 28403528,
+   "sha256": "a08cb1332985aa0f5721c27a4a0614e3da56a8f77963e0693d9dc8e4c859db0e",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/jp_snow_normals_1km.pmtiles"
+  },
+  {
+   "path": "public/world/jp_snow_station_seasonal_max.pmtiles",
+   "bytes": 2079847,
+   "sha256": "a2b5c07206310bd3de56d02930d7dfab41760e09c842ca7073dfd91cc05710db",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/jp_snow_station_seasonal_max.pmtiles"
   },
   {
    "path": "public/world/jp_stations.geojson",

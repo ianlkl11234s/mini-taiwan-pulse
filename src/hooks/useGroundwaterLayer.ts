@@ -13,6 +13,7 @@ import {
 } from "./factories/timelineSliceLayer";
 import { paramDefault } from "../data/layerParamsSpec";
 import { pointStrokePaint } from "../map/mapStyleScale";
+import { shiftDateKey } from "../lib/zonedTime";
 
 /**
  * 地下水井動態層（Mapbox native circle）— Timeline 驅動
@@ -35,14 +36,19 @@ const LAYER_CIRCLE = "groundwater-circle";
 
 const EMPTY_FC: GeoJSON.FeatureCollection = { type: "FeatureCollection", features: [] };
 
-interface StationSeries {
+export interface StationSeries {
   station_id: string;
   well_name: string;
   lng: number;
   lat: number;
   baseLevel: number;  // 該日第一筆水位（作為 delta 基準）
   readings: Array<{ t: number; level: number }>;
+  /** 前一天的讀值（只供 24h 前回看，不參與當日 baseLevel） */
+  prior: Array<{ t: number; level: number }>;
 }
+
+/** 24h 前回看容許的最大落差（秒）：資料為每小時降頻，超過 6h 沒讀值就當缺值（null），不外插 */
+const DELTA_24H_MAX_GAP_S = 6 * 3600;
 
 function colorExpression(): ExpressionSpecification {
   // delta_m（當前 − 當日起始水位）→ 色階
@@ -135,7 +141,7 @@ function updatePaint(map: MapboxMap, isDark: boolean, scale: number, opacity: nu
   }
 }
 
-function groupByStation(rows: GroundwaterDayRow[]): Map<string, StationSeries> {
+export function groupByStation(rows: GroundwaterDayRow[], priorRows: GroundwaterDayRow[] = []): Map<string, StationSeries> {
   const map = new Map<string, StationSeries>();
   for (const r of rows) {
     if (r.lat == null || r.lng == null || r.water_level_m == null) continue;
@@ -148,6 +154,7 @@ function groupByStation(rows: GroundwaterDayRow[]): Map<string, StationSeries> {
         lat: r.lat,
         baseLevel: r.water_level_m, // 先放第一筆，底下排序後重算
         readings: [],
+        prior: [],
       };
       map.set(r.station_id, entry);
     }
@@ -156,9 +163,15 @@ function groupByStation(rows: GroundwaterDayRow[]): Map<string, StationSeries> {
       level: r.water_level_m,
     });
   }
+  // 前一天讀值只掛在當日已有的站上，供 delta_24h 回看
+  for (const r of priorRows) {
+    if (r.water_level_m == null) continue;
+    map.get(r.station_id)?.prior.push({ t: Date.parse(r.observed_at) / 1000, level: r.water_level_m });
+  }
   // 排序後以最早一筆作為當日 base（用來計算 delta_since_day_start）
   for (const entry of map.values()) {
     entry.readings.sort((a, b) => a.t - b.t);
+    entry.prior.sort((a, b) => a.t - b.t);
     if (entry.readings.length > 0) entry.baseLevel = entry.readings[0]!.level;
   }
   return map;
@@ -173,7 +186,20 @@ function findReadingAt(series: StationSeries, targetT: number) {
   return null;
 }
 
-function buildFC(byStation: Map<string, StationSeries>, currentT: number): GeoJSON.FeatureCollection {
+/** 當前時刻往前 24h 的水位差；24h 前（容許 6h 內）沒讀值回 null，不補 0 */
+function delta24h(s: StationSeries, current: { t: number; level: number }): number | null {
+  const target = current.t - 24 * 3600;
+  let ref: { t: number; level: number } | null = null;
+  for (const list of [s.prior, s.readings]) {
+    for (let i = list.length - 1; i >= 0; i--) {
+      if (list[i]!.t <= target) { if (!ref || list[i]!.t > ref.t) ref = list[i]!; break; }
+    }
+  }
+  if (!ref || target - ref.t > DELTA_24H_MAX_GAP_S) return null;
+  return current.level - ref.level;
+}
+
+export function buildFC(byStation: Map<string, StationSeries>, currentT: number): GeoJSON.FeatureCollection {
   const features: GeoJSON.Feature[] = [];
   for (const s of byStation.values()) {
     const r = findReadingAt(s, currentT);
@@ -186,6 +212,7 @@ function buildFC(byStation: Map<string, StationSeries>, currentT: number): GeoJS
         well_name: s.well_name,
         water_level_m: r.level,
         delta_m: r.level - s.baseLevel, // 當下水位 − 當日起始水位
+        delta_24h: delta24h(s, r), // 與靜態水井 popup 同欄位（當前 − 24h 前）；缺值為 null
         observed_at: new Date(r.t * 1000).toISOString(),
       },
     });
@@ -199,7 +226,12 @@ const CONFIG: TimelineSliceLayerConfig<Map<string, StationSeries>> = {
   consoleTag: "[Groundwater]",
   loadingId: "groundwater-render",
   loadingLabel: "地下水井 渲染中",
-  loadDay: async (dateKey) => groupByStation(await fetchGroundwaterDay(dateKey)),
+  loadDay: async (dateKey) => {
+    const rows = await fetchGroundwaterDay(dateKey);
+    // 前一天只用來算 delta_24h；抓不到不擋當日顯示（該欄位為 null →「—」）
+    const prior = await fetchGroundwaterDay(shiftDateKey(dateKey, -1)).catch(() => []);
+    return groupByStation(rows, prior);
+  },
   emptyData: () => new Map(),
   buildFC,
   ensureLayers,

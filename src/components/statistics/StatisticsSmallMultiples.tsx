@@ -20,7 +20,7 @@ import {
 } from '../../data/statisticsSmallMultiples';
 import type { PreparedBoundary, PreparedShape } from '../../map/smallMultiplesGeometry';
 import { regionalStatisticsStore } from '../../state/regionalStatisticsStore';
-import { statisticsSmallMultiplesStore, useSmallMultiplesOpenKey, useSmallMultiplesYears } from '../../state/statisticsSmallMultiplesStore';
+import { statisticsSmallMultiplesStore, useSmallMultiplesEpoch, useSmallMultiplesOpenKey, useSmallMultiplesYears } from '../../state/statisticsSmallMultiplesStore';
 import { layerParamsStore } from '../../state/layerParamsStore';
 import { statisticsPresentationMode } from '../../state/statisticsPresentationStore';
 import { statisticsPresentationOptions } from '../../data/statisticsPresentation';
@@ -103,11 +103,12 @@ function formatNumber(value: number, format: { locale?: string; maximumFractionD
   return text;
 }
 
-/** App 層掛一個（不依附圖層面板：AI 助手開窗時面板可能是收起的）。換層＝重新掛載視窗。 */
+/** App 層掛一個（不依附圖層面板：AI 助手開窗時面板可能是收起的）。換層、或選擇已變的重新開窗＝重新掛載視窗。 */
 export function StatisticsSmallMultiplesHost({ isDark }: { isDark: boolean }) {
   const openKey = useSmallMultiplesOpenKey();
+  const epoch = useSmallMultiplesEpoch();
   if (!openKey || !isStatisticsRenderLayer(openKey) || typeof document === 'undefined') return null;
-  return createPortal(<SmallMultiplesDialog key={openKey} layerKey={openKey} isDark={isDark} />, document.body);
+  return createPortal(<SmallMultiplesDialog key={`${openKey}#${epoch}`} layerKey={openKey} isDark={isDark} />, document.body);
 }
 
 interface LegendModel {

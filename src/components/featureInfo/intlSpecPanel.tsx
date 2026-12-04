@@ -63,7 +63,9 @@ function formatField(f: PhField, props: Record<string, unknown>, locale: string)
   return s;
 }
 
-export function makePhPanel(spec: PhLayerSpec<string>): FC<P> {
+/** `extra`：接在欄位之後、來源列之前的圖層專屬區塊（例：日本雪場「現在雪況」）。 */
+export function makePhPanel(spec: PhLayerSpec<string>, extra?: FC<P>): FC<P> {
+  const Extra = extra;
   return function PhDataPanel({ props }) {
     const { locale } = useLocale();
     const cat = phCatOf(spec, props);
@@ -77,6 +79,7 @@ export function makePhPanel(spec: PhLayerSpec<string>): FC<P> {
       {spec.fields.map((f) => <Row key={f.prop} label={pickL3(f.label, locale)} value={formatField(f, props, locale)} mono={f.kind === "code"} />)}
       {/* 每筆都一樣的備註在圖層「說明・來源」（layerSourceInfo）；popup 只留對這筆成立的條件備註 */}
       {spec.popupNotes.filter((n) => n.when?.(props)).map((n, i) => <Row key={i} label={locale === "en" ? "Note" : locale === "ja" ? "備考" : "備註"} value={pickL3(n.text, locale)} />)}
+      {Extra ? <Extra props={props} /> : null}
       <SourceFooter props={{ source_org: phText(spec.sourceOrg, locale), source_url: spec.sourceUrl, license: phText(spec.license, locale), fetched_at: spec.fetchedAt }} />
     </>;
   };

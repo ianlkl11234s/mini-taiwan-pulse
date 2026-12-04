@@ -109,5 +109,7 @@
   "layer.jpSkiRuns": "Ski Runs (OSM)",
   "layer.jpSkiLifts": "Ski Lifts & Aerialways (OSM)",
   "layer.jpSkiAreasSkimap": "Ski Areas (Skimap.org, owner only)",
-  "layer.jpForestOsm": "Forest (OSM)"
+  "layer.jpForestOsm": "Forest (OSM)",
+  "layer.jpSnowStationSeasonal": "Winter Maximum Snow Depth by Station",
+  "layer.jpSnowNormals1km": "Maximum Snow Depth Normals (1 km)"
 }

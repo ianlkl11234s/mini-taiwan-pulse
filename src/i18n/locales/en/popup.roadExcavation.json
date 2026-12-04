@@ -1,0 +1,23 @@
+{
+  "popup.roadExcavation.title": "Road excavation works",
+  "popup.roadExcavation.status": "Status",
+  "popup.roadExcavation.pipe": "Pipeline type",
+  "popup.roadExcavation.purpose": "Purpose",
+  "popup.roadExcavation.applicant": "Applicant",
+  "popup.roadExcavation.contractor": "Contractor",
+  "popup.roadExcavation.approved": "Permit period",
+  "popup.roadExcavation.pastEnd": "Permit end date has passed, but the source still lists it as working today",
+  "popup.roadExcavation.hours": "Working hours",
+  "popup.roadExcavation.size": "Length / width / area",
+  "popup.roadExcavation.length": "Length {value} m",
+  "popup.roadExcavation.width": "Width {value} m",
+  "popup.roadExcavation.area": "Area {value} m²",
+  "popup.roadExcavation.permitNo": "Permit no.",
+  "popup.roadExcavation.dataTime": "Data time",
+  "popup.roadExcavation.src.thb": "Highway Bureau, MOTC",
+  "popup.roadExcavation.src.tpe": "Taipei City Public Works Department",
+  "popup.roadExcavation.src.ntpc": "New Taipei City Public Works Department",
+  "popup.roadExcavation.src.txg": "Taichung City Construction Bureau",
+  "popup.roadExcavation.src.pthg": "Pingtung County Public Works Department",
+  "popup.roadExcavation.src.khh": "Kaohsiung City Public Works Bureau"
+}

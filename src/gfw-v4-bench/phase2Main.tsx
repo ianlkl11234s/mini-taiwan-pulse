@@ -1,3 +1,5 @@
+// 必須是第一個 import：獨立 benchmark 頁不經過 src/main.tsx，GfwV4TrackScene 的 toMercatorGround 需要先注入 Mercator 引擎
+import "../utils/mercatorEngineMapbox";
 import { createRoot } from "react-dom/client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {

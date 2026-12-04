@@ -1,4 +1,5 @@
 import { ListRow } from "../components/sidebar/LayerRow";
+import { isMobileViewport } from "../hooks/useIsMobile";
 import { SubGroupLabel } from "../components/sidebar/ThemeBanner";
 import { railPalette, RailThemeContext } from "../components/sidebar/railTheme";
 import { Slider } from "../components/controls/Slider";
@@ -9,7 +10,7 @@ import { describeLayerStatistics, searchLayerRecords, summarizeLayer, type Layer
 import { listLayerCapabilities } from "./layerCapabilities";
 import { framingFitsViewport, refineViewportCamera, resolveViewportCamera, resolveViewportContext } from "./viewportFit";
 import type { TimelineAdapter } from "./timelineControl";
-import { collapseSidePanelForAgent, explorationLayerKeys, requestLayerExploration } from "./explorationNavigation";
+import { collapseSidePanelForAgent, explorationLayerKeys, requestLayerExploration, syncCountryForExploration } from "./explorationNavigation";
 import { createPortal } from "react-dom";
 import { ResearchActivity } from "./ResearchActivityCard";
 import { activityForOperation, appendActivity, type Activity } from "./researchActivity";
@@ -28,7 +29,7 @@ import { compareContext, planRightScene, sliderSides, type RightMapReading, type
 import { ResearchConnection } from "./ResearchConnection";
 import { StudyController } from "./StudyController";
 import { visibleResultIds, type BridgeConnectionContext, type ResultCollection, type Scene, type StudyState, type BrowserQuery } from "./bridgeClient";
-import { applyMainMapLayers, captureLayerOverrides, planMainMapLayers } from "./mainMapLayers";
+import { applyMainMapLayers, captureLayerOverrides, planMainMapLayers, reconcileClosedLayers } from "./mainMapLayers";
 import { QueryResponder, type QueryHandler } from "./QueryResponder";
 import { clearOwnerLiveSnapshots, readOwnerLiveRows } from "./ownerLiveRows";
 import { loadingRegistry } from "../lib/loadingRegistry";
@@ -45,7 +46,7 @@ import { RESULT_COLLECTION_LIMITS, ResearchAnalysisSession, presentationMetrics,
 import { boundsOfPositions, buildFramingCheck, type FramingRank } from "./framingCheck";
 import type { QueryRecordsInput } from "./queryExecutor";
 import { isStyleReady, waitForLayoutFrame, waitForMapStyle, waitForSceneRender, waitForValue } from "./sceneReadiness";
-import { analysisFeatureTarget, analysisResultHoverLayerIds, analysisResultInteractiveLayerIds, analysisResultSlotIndex, analysisResultStackKind, analysisSelectionOf, clearAnalysisHover, describeAnalysisResults, setAnalysisHover, setAnalysisResultPeriod, setAnalysisSelection, type AnalysisSelection, FEATURE_ID_PROPERTY, installAnalysisResults, readAnalysisResultPresentation, removeAnalysisResults, setAnalysisOpacity, warehouseDatasetsSourceLabel, type AnalysisResultOpacity, type AnalysisResultPresentation } from "./analysisResultOverlay";
+import { analysisFeatureTarget, analysisResultHoverLayerIds, analysisResultInteractiveLayerIds, analysisResultSlotIndex, analysisResultStackKind, analysisSelectionOf, clearAnalysisHover, describeAnalysisResults, setAnalysisHover, setAnalysisResultPeriod, setAnalysisSelection, type AnalysisSelection, FEATURE_ID_PROPERTY, installAnalysisResults, placedProportionalLabelRanks, readAnalysisResultPresentation, removeAnalysisResults, setAnalysisOpacity, warehouseDatasetsSourceLabel, type AnalysisResultOpacity, type AnalysisResultPresentation } from "./analysisResultOverlay";
 import { ValhallaNetworkProvider } from "./networkProvider";
 import { researchResultDatasetLabel, researchResultPanelProperties, researchResultPopupOverlaps, researchResultPopupTitle, UNNAMED_DATASET_LABEL, type AnalysisResultPanelProperties, type AnalysisResultPanelTrend } from "./researchResultPopup";
 import { analysisHoverLabel, createAnalysisHoverTip, supportsAnalysisHover } from "./analysisResultHover";
@@ -278,12 +279,8 @@ export function MainMapConnection(props: Props) {
       const coordinates = (row.geometry as { type?: string; coordinates?: unknown } | undefined)?.coordinates;
       if (typeof rank === "number" && rank <= style.labelTopN && Array.isArray(coordinates) && typeof coordinates[0] === "number" && typeof coordinates[1] === "number") ranked.push({ rank, lngLat: [coordinates[0], coordinates[1]] });
     }
-    const labelLayers = (map.getStyle()?.layers ?? []).map(layer => layer.id).filter(id => id.startsWith("research-analysis-result-proportional-label-"));
-    const placedRanks = new Set<number>();
-    if (labelLayers.length) for (const feature of map.queryRenderedFeatures({ layers: labelLayers })) {
-      const rank = feature.properties?.[style.labelRankProperty];
-      if (typeof rank === "number") placedRanks.add(rank);
-    }
+    // 只查選中結果自己的標籤圖層（圖層序號＝它在已安裝結果中的位置，見 installAnalysisResults）
+    const placedRanks = placedProportionalLabelRanks(map, presentedAnalysisRef.current.indexOf(styled!), style.labelRankProperty);
     return { topN: style.labelTopN, ranked, placedRanks, allPositions: sampled, ...base };
   };
   const planAnalysisResults = useCallback((previousResults: ResultCollection | null, results: ResultCollection | null | undefined, presentable: readonly PresentableResult[]): ResultCollection | null => {
@@ -492,6 +489,8 @@ export function MainMapConnection(props: Props) {
       if (controlChanged) validateLayerControl(scene.layerControl!, locked);
       // B1: check the slider's side layers before anything changes (only historical maps and statistics layers have sides).
       if (compareChange?.mode === "slider" && [...(compareChange.left ?? []), ...(compareChange.right ?? [])].some(key => !(key in labels) || locked.has(key) || !isCompareSupported(key))) throw new Error("COMPARE_SIDE_UNSUPPORTED_LAYER");
+      // 手機版不掛並排地圖與拉桿（App.tsx：compareActive = compareEnabled && !isMobile）；store 設成功也不代表使用者看得到，直接拒絕。
+      if (compareChange?.mode === "slider" && isMobileViewport()) throw new Error("COMPARE_UNAVAILABLE_ON_MOBILE");
       if (compareChange?.mode === "countries" && !isCountriesCompare(compareStore.getSnapshot()) && !patch?.right?.country) throw new Error("COMPARE_NOT_ACTIVE");
       // A slider with a statistics layer on each side needs two statistics layers on at once: the default
       // "single" display mode would switch the first one off, so switch to "overlap" (same as the panel option).
@@ -504,7 +503,8 @@ export function MainMapConnection(props: Props) {
       // patch.framing/camera) or a resync/report replay (no patch at all) must never surface it.
       const newlyEnabled = explorationLayerKeys(scene.layers, previous.current?.layers, patch?.layers);
       applyMainMapLayers(scene.layers ?? {}, new Set(Object.keys(labels)), locked, bridge);
-      if (newlyEnabled.length && !sidePanelCollapsedRef.current) requestLayerExploration(newlyEnabled);
+      // 面板已被 AI 收起就不再彈開，但他國圖層仍要把國家主體同步過去（國家篩選、map_context.country）
+      if (newlyEnabled.length) { if (sidePanelCollapsedRef.current) syncCountryForExploration(newlyEnabled); else requestLayerExploration(newlyEnabled); }
       if (controlChanged) await applyLayerControl(scene.layerControl!, locked);
       if (scene.timeline && patch?.timeline) {
         if (!latest.current.timeline) throw new Error("TIMELINE_UNAVAILABLE");
@@ -533,6 +533,9 @@ export function MainMapConnection(props: Props) {
       const rightPlan = planRightScene(patch?.right, previous.current?.right, liveRightMap() ? compareStore.getSnapshot().rightCountry : null);
       if (rightPlan.kind === "close") {
         if (compareStore.getSnapshot().enabled) compareStore.setEnabled(false);
+        // 關比較會還原統計顯示偏好（single 只留一層）；場景的期望開關要跟著收斂，否則讀回會誤報衝突
+        const reconciled = reconcileClosedLayers(scene.layers, bridge.getVisibleLayerKeys());
+        if (reconciled !== scene.layers) scene = { ...scene, layers: reconciled };
         installRightResults(null, null);
         pinResults(scene.results, null);
       } else if (rightPlan.kind === "apply") {

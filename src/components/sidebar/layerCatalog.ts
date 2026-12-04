@@ -1034,6 +1034,7 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("freewayCmsReplay"),
           fromManifest("roadCongestion"),
           fromManifest("roadEvents"),
+          fromManifest("roadExcavation"),
           fromManifest("pbsRoadEventsLive"),
         ],
       },
@@ -2902,7 +2903,7 @@ const THEME_CATALOG: ThemeDef[] = [
         fromManifest("jmaAnaRainDays"), fromManifest("jmaHimawari"), fromManifest("jmaUvIndex"),
       ] },
       { title: "積雪", layers: [
-        fromManifest("jmaSnowDepth"), fromManifest("gibsSnowCover"), fromManifest("jmaAnaSnowFirst"), fromManifest("jmaAnaSnowDays"),
+        fromManifest("jmaSnowDepth"), fromManifest("jpSnowStationSeasonal"), fromManifest("jpSnowNormals1km"), fromManifest("gibsSnowCover"), fromManifest("jmaAnaSnowFirst"), fromManifest("jmaAnaSnowDays"),
       ] },
       { title: "季節觀測", layers: [
         fromManifest("jmaSakura"), fromManifest("jmaAutumnLeaves"), fromManifest("jmaSnowcap"), fromManifest("jmaRainySeason"),
