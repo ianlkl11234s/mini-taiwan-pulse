@@ -408,6 +408,22 @@ describe("countries", () => {
     expect(countryForPoint(lng, lat)).not.toBe("LU");
   });
 
+  // 奧地利第 1 波（2026-12-05）：判國框 163 個、格網涵蓋 98.97%；邊境城鎮與 Jungholz、Kleinwalsertal 判成 AT，對岸德、瑞、列、斯、匈、捷、義城鎮不判成 AT
+  it.each([
+    ["Wien", 16.3738, 48.2082], ["Graz", 15.4395, 47.0707], ["Innsbruck", 11.4041, 47.2692], ["Bregenz", 9.7471, 47.5031],
+    ["Salzburg", 13.055, 47.8095], ["Kufstein", 12.17, 47.5833], ["Braunau am Inn", 13.0383, 48.2586], ["Jungholz", 10.4486, 47.5759],
+    ["Mittelberg（Kleinwalsertal）", 10.15, 47.325], ["Lustenau", 9.6585, 47.4269], ["Hainburg", 16.942, 48.147], ["Nauders", 10.5, 46.893],
+  ] as const)("%s 屬於奧地利", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).toBe("AT");
+  });
+  it.each([
+    ["Passau（德國）", 13.4319, 48.5667], ["Simbach am Inn（德國）", 13.023, 48.265], ["Freilassing（德國）", 12.977, 47.84], ["Lindau（德國）", 9.6844, 47.546],
+    ["Kiefersfelden（德國）", 12.188, 47.615], ["Vaduz（列支敦斯登）", 9.5209, 47.141], ["St. Margrethen（瑞士）", 9.637, 47.452], ["Samnaun（瑞士）", 10.361, 46.943],
+    ["Bratislava（斯洛伐克）", 17.1077, 48.1486], ["Sopron（匈牙利）", 16.5853, 47.6817], ["České Velenice（捷克）", 14.963, 48.768], ["Tarvisio（義大利）", 13.579, 46.505],
+  ] as const)("%s 不屬於奧地利", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).not.toBe("AT");
+  });
+
   // 荷蘭第 0 波（2026-12-01）：歐洲本土與 Wadden 群島歸荷蘭；比利時、德國邊境城鎮不在 NL（Baarle-Hertog 比利時飛地是已知限制，不測）
   it.each([
     ["Amsterdam", 4.9, 52.37], ["Rotterdam", 4.48, 51.92], ["Den Haag", 4.31, 52.08], ["Groningen", 6.57, 53.22], ["Maastricht", 5.69, 50.85],

@@ -460,5 +460,15 @@
   "theme.坡地災害": "Ground movements",
   "theme.急救": "First aid",
   "theme.核能": "Nuclear",
-  "theme.道路": "Roads"
+  "theme.道路": "Roads",
+  "theme.工業用地": "Industrial sites",
+  "theme.水源保護": "Water protection",
+  "theme.警報": "Sirens",
+  "theme.山屋": "Mountain huts",
+  "theme.纜車": "Aerial lifts",
+  "theme.保安林": "Protection forests",
+  "theme.自然紀念物": "Natural monuments",
+  "theme.幼兒園": "Kindergartens",
+  "theme.古蹟": "Heritage",
+  "theme.回收點": "Recycling points"
 }

@@ -258,6 +258,7 @@ export type GeneratedStaticKey =
   | "contextMenu.measureDistance"
   | "contextMenu.share"
   | "contextMenu.thisLocation"
+  | "country.AT"
   | "country.CA"
   | "country.CH"
   | "country.CN"

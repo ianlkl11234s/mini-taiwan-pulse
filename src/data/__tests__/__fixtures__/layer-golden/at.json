@@ -1,0 +1,2854 @@
+{
+  "count": 50,
+  "gisLayers": {
+    "atAdminBoundaries": {
+      "layers": [
+        "at-admin-gemeinde-line",
+        "at-admin-wien-bezirk-line",
+        "at-admin-bezirk-line",
+        "at-admin-bundesland-line",
+        "at-admin-country-line",
+        "at-admin-gemeinde-fill"
+      ],
+      "type": "atAdminBoundaries"
+    },
+    "atAerialways": {
+      "layers": [
+        "at-aerialways-line"
+      ],
+      "type": "atAerialways"
+    },
+    "atBannwald": {
+      "layers": [
+        "at-bannwald-fill"
+      ],
+      "type": "atBannwald"
+    },
+    "atBathingWaters": {
+      "layers": [
+        "at-bathing-waters-circle"
+      ],
+      "type": "atBathingWaters"
+    },
+    "atCastlesHeritage": {
+      "layers": [
+        "at-castles-heritage-circle"
+      ],
+      "type": "atCastlesHeritage"
+    },
+    "atCemeteries": {
+      "layers": [
+        "at-cemeteries-circle",
+        "at-cemeteries-area-fill"
+      ],
+      "type": "atCemeteries"
+    },
+    "atFireStations": {
+      "layers": [
+        "at-fire-stations-fire-circle",
+        "at-fire-stations-rescue-circle"
+      ],
+      "type": "atFireStations"
+    },
+    "atFuelStations": {
+      "layers": [
+        "at-fuel-stations-circle"
+      ],
+      "type": "atFuelStations"
+    },
+    "atFunctionalDistricts": {
+      "layers": [
+        "at-functional-districts-court-line",
+        "at-functional-districts-labour-line",
+        "at-functional-districts-court-fill",
+        "at-functional-districts-labour-fill"
+      ],
+      "type": "atFunctionalDistricts"
+    },
+    "atHealthFacilities": {
+      "layers": [
+        "at-health-facilities-medical-circle",
+        "at-health-facilities-pharmacies-circle"
+      ],
+      "type": "atHealthFacilities"
+    },
+    "atHydroStations": {
+      "layers": [
+        "at-hydro-stations-surface-circle",
+        "at-hydro-stations-groundwater-circle",
+        "at-hydro-stations-precipitation-circle"
+      ],
+      "type": "atHydroStations"
+    },
+    "atIndustrialSites": {
+      "layers": [
+        "at-industrial-sites-fill"
+      ],
+      "type": "atIndustrialSites"
+    },
+    "atMassMovements": {
+      "layers": [
+        "at-mass-movements-circle"
+      ],
+      "type": "atMassMovements"
+    },
+    "atMotorways": {
+      "layers": [
+        "at-motorways-line",
+        "at-motorways-toll-circle",
+        "at-motorways-rest-circle"
+      ],
+      "type": "atMotorways"
+    },
+    "atMountainHuts": {
+      "layers": [
+        "at-mountain-huts-circle"
+      ],
+      "type": "atMountainHuts"
+    },
+    "atNaturalMonuments": {
+      "layers": [
+        "at-natural-monuments-fill"
+      ],
+      "type": "atNaturalMonuments"
+    },
+    "atNoeWindPermits": {
+      "layers": [
+        "at-noe-wind-permits-circle"
+      ],
+      "type": "atNoeWindPermits"
+    },
+    "atParking": {
+      "layers": [
+        "at-parking-circle"
+      ],
+      "type": "atParking"
+    },
+    "atPipelinesOsm": {
+      "layers": [
+        "at-pipelines-osm-line"
+      ],
+      "type": "atPipelinesOsm"
+    },
+    "atPlaces": {
+      "layers": [
+        "at-places-circle"
+      ],
+      "type": "atPlaces"
+    },
+    "atPolice": {
+      "layers": [
+        "at-police-circle"
+      ],
+      "type": "atPolice"
+    },
+    "atPopulation": {
+      "layers": [
+        "at-population-gemeinde-fill"
+      ],
+      "type": "atPopulation"
+    },
+    "atPowerGridOsm": {
+      "layers": [
+        "at-power-grid-lines-line",
+        "at-power-grid-sub-areas-circle",
+        "at-power-grid-sub-points-circle"
+      ],
+      "type": "atPowerGridOsm"
+    },
+    "atPowerPlants": {
+      "layers": [
+        "at-power-plants-plants-circle",
+        "at-power-plants-substations-circle"
+      ],
+      "type": "atPowerPlants"
+    },
+    "atPowerPlantsJrc": {
+      "layers": [
+        "at-power-plants-jrc-circle"
+      ],
+      "type": "atPowerPlantsJrc"
+    },
+    "atProtectedAreas": {
+      "layers": [
+        "at-protected-areas-lsg-fill",
+        "at-protected-areas-nap-fill",
+        "at-protected-areas-bp-fill",
+        "at-protected-areas-natura-fill",
+        "at-protected-areas-np-fill",
+        "at-protected-areas-nsg-fill"
+      ],
+      "type": "atProtectedAreas"
+    },
+    "atRailways": {
+      "layers": [
+        "at-railways-line",
+        "at-railways-stations-circle"
+      ],
+      "type": "atRailways"
+    },
+    "atRamsar": {
+      "layers": [
+        "at-ramsar-fill"
+      ],
+      "type": "atRamsar"
+    },
+    "atReligiousSites": {
+      "layers": [
+        "at-religious-sites-circle"
+      ],
+      "type": "atReligiousSites"
+    },
+    "atRiverBarriers": {
+      "layers": [
+        "at-river-barriers-circle"
+      ],
+      "type": "atRiverBarriers"
+    },
+    "atRiverNetwork": {
+      "layers": [
+        "at-river-network-rivers-line",
+        "at-river-network-streams-line"
+      ],
+      "type": "atRiverNetwork"
+    },
+    "atSchools": {
+      "layers": [
+        "at-schools-circle"
+      ],
+      "type": "atSchools"
+    },
+    "atSportsLeisure": {
+      "layers": [
+        "at-sports-leisure-sports-circle",
+        "at-sports-leisure-baths-circle",
+        "at-sports-leisure-parks-circle",
+        "at-sports-leisure-camping-circle"
+      ],
+      "type": "atSportsLeisure"
+    },
+    "atTransitStopsOsm": {
+      "layers": [
+        "at-transit-stops-osm-rail-circle",
+        "at-transit-stops-osm-tram-circle",
+        "at-transit-stops-osm-bus-circle"
+      ],
+      "type": "atTransitStopsOsm"
+    },
+    "atTransmitters": {
+      "layers": [
+        "at-transmitters-circle"
+      ],
+      "type": "atTransmitters"
+    },
+    "atTransportHubs": {
+      "layers": [
+        "at-transport-hubs-airfields-circle",
+        "at-transport-hubs-heliports-circle",
+        "at-transport-hubs-piers-circle"
+      ],
+      "type": "atTransportHubs"
+    },
+    "atWastewaterPlants": {
+      "layers": [
+        "at-wastewater-plants-circle"
+      ],
+      "type": "atWastewaterPlants"
+    },
+    "atWaterProtection": {
+      "layers": [
+        "at-water-protection-fill"
+      ],
+      "type": "atWaterProtection"
+    },
+    "atWaterQualityStations": {
+      "layers": [
+        "at-water-quality-stations-circle"
+      ],
+      "type": "atWaterQualityStations"
+    },
+    "atWaterworksOsm": {
+      "layers": [
+        "at-waterworks-osm-points-circle",
+        "at-waterworks-osm-areas-circle"
+      ],
+      "type": "atWaterworksOsm"
+    },
+    "atWeatherStations": {
+      "layers": [
+        "at-weather-stations-circle"
+      ],
+      "type": "atWeatherStations"
+    },
+    "atWienCulture": {
+      "layers": [
+        "at-wien-culture-museums-circle",
+        "at-wien-culture-libraries-circle"
+      ],
+      "type": "atWienCulture"
+    },
+    "atWienKindergartens": {
+      "layers": [
+        "at-wien-kindergartens-circle"
+      ],
+      "type": "atWienKindergartens"
+    },
+    "atWienParkingCharging": {
+      "layers": [
+        "at-wien-parking-charging-garages-circle",
+        "at-wien-parking-charging-chargers-circle"
+      ],
+      "type": "atWienParkingCharging"
+    },
+    "atWienPublicAmenities": {
+      "layers": [
+        "at-wien-public-amenities-water-circle",
+        "at-wien-public-amenities-toilets-circle",
+        "at-wien-public-amenities-playgrounds-circle"
+      ],
+      "type": "atWienPublicAmenities"
+    },
+    "atWienSirens": {
+      "layers": [
+        "at-wien-sirens-circle"
+      ],
+      "type": "atWienSirens"
+    },
+    "atWienTransitStops": {
+      "layers": [
+        "at-wien-transit-stops-circle"
+      ],
+      "type": "atWienTransitStops"
+    },
+    "atWienWaste": {
+      "layers": [
+        "at-wien-waste-collection-circle",
+        "at-wien-waste-problem-circle"
+      ],
+      "type": "atWienWaste"
+    },
+    "atWindTurbines": {
+      "layers": [
+        "at-wind-turbines-circle"
+      ],
+      "type": "atWindTurbines"
+    },
+    "atWlvEvents": {
+      "layers": [
+        "at-wlv-events-circle"
+      ],
+      "type": "atWlvEvents"
+    }
+  },
+  "overlays": {},
+  "params": {
+    "atAdminBoundaries": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "國界（z2–8）",
+            "value": "country"
+          },
+          {
+            "label": "邦界（Bundesland 9，z3–10）",
+            "value": "bundesland"
+          },
+          {
+            "label": "政治區界（Bezirk 94，z6–12）",
+            "value": "bezirk"
+          },
+          {
+            "label": "市鎮界（Gemeinde 2,092，z8 起）",
+            "value": "gemeinde"
+          },
+          {
+            "label": "維也納區界（23 區，z9 起）",
+            "value": "wien_bezirk"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "country",
+          "bundesland",
+          "bezirk",
+          "gemeinde",
+          "wien_bezirk"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "atAerialways": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "循環式纜車（廂型）",
+            "value": "gondola"
+          },
+          {
+            "label": "往復式纜車",
+            "value": "aerial"
+          },
+          {
+            "label": "吊椅",
+            "value": "chair"
+          },
+          {
+            "label": "拖牽式（T-bar）",
+            "value": "drag"
+          },
+          {
+            "label": "斜坡電梯",
+            "value": "incline"
+          },
+          {
+            "label": "滑索",
+            "value": "zipline"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "gondola",
+          "aerial",
+          "chair",
+          "drag",
+          "incline",
+          "zipline"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "atBannwald": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "保安林（Bannwald）",
+            "value": "bannwald"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "bannwald"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      }
+    ],
+    "atBathingWaters": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "A 級（最佳）",
+            "value": "A"
+          },
+          {
+            "label": "B 級",
+            "value": "B"
+          },
+          {
+            "label": "C 級",
+            "value": "C"
+          },
+          {
+            "label": "D 級",
+            "value": "D"
+          },
+          {
+            "label": "2025 未評等",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "atCastlesHeritage": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "城堡、宮殿",
+            "value": "castle"
+          },
+          {
+            "label": "遺跡、城堡廢墟",
+            "value": "ruin"
+          },
+          {
+            "label": "塔、瞭望塔",
+            "value": "tower"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "castle",
+          "ruin",
+          "tower"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "atCemeteries": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "一般墓園",
+            "value": "conventional"
+          },
+          {
+            "label": "歷史墓園",
+            "value": "historic"
+          },
+          {
+            "label": "森林墓園",
+            "value": "forest"
+          },
+          {
+            "label": "寵物墓園",
+            "value": "pet"
+          },
+          {
+            "label": "墓園範圍（z11 起）",
+            "value": "area"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "conventional",
+          "historic",
+          "forest",
+          "pet",
+          "area"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "atFireStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "義勇消防隊",
+            "value": "volunteer"
+          },
+          {
+            "label": "職業消防隊",
+            "value": "professional"
+          },
+          {
+            "label": "企業消防隊",
+            "value": "company"
+          },
+          {
+            "label": "區、邦消防指揮部",
+            "value": "command"
+          },
+          {
+            "label": "救護站（紅十字會等）",
+            "value": "rescue"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "volunteer",
+          "professional",
+          "company",
+          "command",
+          "rescue"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "atFuelStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "加油站",
+            "value": "fuel"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "fuel"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "atFunctionalDistricts": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "地方法院轄區（Gerichtsbezirk 112）",
+            "value": "court"
+          },
+          {
+            "label": "就業服務轄區（AMS 103）",
+            "value": "labour"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "court"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "atHealthFacilities": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "急性醫院",
+            "value": "acute"
+          },
+          {
+            "label": "其他住院醫院（復健、療養等）",
+            "value": "hospital"
+          },
+          {
+            "label": "門診中心（Ambulatorium）",
+            "value": "clinic"
+          },
+          {
+            "label": "藥局",
+            "value": "pharmacy"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "acute",
+          "hospital",
+          "clinic",
+          "pharmacy"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "atHydroStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "河川水位、流量站",
+            "value": "surface"
+          },
+          {
+            "label": "地下水觀測井",
+            "value": "groundwater"
+          },
+          {
+            "label": "雨量站",
+            "value": "precipitation"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "surface",
+          "precipitation"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "atIndustrialSites": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "採礦、砂石場",
+            "value": "mining"
+          },
+          {
+            "label": "污水處理廠",
+            "value": "wwtp"
+          },
+          {
+            "label": "發電廠",
+            "value": "plant"
+          },
+          {
+            "label": "變電所",
+            "value": "substation"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "mining",
+          "wwtp",
+          "plant",
+          "substation"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      }
+    ],
+    "atMassMovements": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "滑動、流動（地滑、土石流）",
+            "value": "slide"
+          },
+          {
+            "label": "落石",
+            "value": "rockfall"
+          },
+          {
+            "label": "深層岩體邊坡變形",
+            "value": "dsgsd"
+          },
+          {
+            "label": "塌陷、天坑",
+            "value": "collapse"
+          },
+          {
+            "label": "未分類的崩塌",
+            "value": "undefined"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "slide",
+          "rockfall",
+          "dsgsd",
+          "collapse",
+          "undefined"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "atMotorways": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "高速公路（Autobahn，A 線）",
+            "value": "autobahn"
+          },
+          {
+            "label": "快速道路（Schnellstraße，S 線）",
+            "value": "schnell"
+          },
+          {
+            "label": "收費站",
+            "value": "toll"
+          },
+          {
+            "label": "服務區（Raststation）",
+            "value": "rest"
+          },
+          {
+            "label": "休息區（Rastplatz）",
+            "value": "rastplatz"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "autobahn",
+          "schnell",
+          "toll",
+          "rest",
+          "rastplatz"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "atMountainHuts": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "山屋（Schutzhütte）",
+            "value": "hut"
+          },
+          {
+            "label": "避難小屋（Biwak）",
+            "value": "bivouac"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "hut",
+          "bivouac"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "atNaturalMonuments": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "自然紀念物（Naturdenkmal）",
+            "value": "monument"
+          },
+          {
+            "label": "受保護景觀元素",
+            "value": "landscape"
+          },
+          {
+            "label": "UNESCO 世界遺產範圍",
+            "value": "unesco"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "monument",
+          "landscape",
+          "unesco"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "atNoeWindPermits": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "已建（Errichtet）",
+            "value": "built"
+          },
+          {
+            "label": "已核准（Genehmigt）",
+            "value": "approved"
+          },
+          {
+            "label": "申請中（Beantragt）",
+            "value": "applied"
+          },
+          {
+            "label": "已拆除、撤回",
+            "value": "gone"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "built",
+          "approved",
+          "applied"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "atParking": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "停車場",
+            "value": "lot"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "lot"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "atPipelinesOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "天然氣",
+            "value": "gas"
+          },
+          {
+            "label": "油品",
+            "value": "oil"
+          },
+          {
+            "label": "自來水",
+            "value": "water"
+          },
+          {
+            "label": "區域供熱",
+            "value": "heat"
+          },
+          {
+            "label": "污水、雨水",
+            "value": "sewage"
+          },
+          {
+            "label": "其他、未填",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "gas",
+          "oil"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "atPlaces": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "聚落（Ortschaft）",
+            "value": "place"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "place"
+        ]
+      },
+      {
+        "defaultValue": "viridis",
+        "label": "熱區顏色",
+        "options": [
+          {
+            "label": "岩漿",
+            "value": "magma"
+          },
+          {
+            "label": "翠綠",
+            "value": "viridis"
+          },
+          {
+            "label": "黃橙褐",
+            "value": "YlOrBr"
+          },
+          {
+            "label": "紫藍綠",
+            "value": "PuBuGn"
+          },
+          {
+            "label": "酒紅",
+            "value": "Burg"
+          },
+          {
+            "label": "流速",
+            "value": "speed"
+          },
+          {
+            "label": "巴特洛",
+            "value": "batlow"
+          },
+          {
+            "label": "藍紫",
+            "value": "BuPu"
+          },
+          {
+            "label": "畢爾包",
+            "value": "bilbao"
+          },
+          {
+            "label": "黃綠藍",
+            "value": "YlGnBu"
+          },
+          {
+            "label": "阿克頓",
+            "value": "acton"
+          },
+          {
+            "label": "東京",
+            "value": "tokyo"
+          },
+          {
+            "label": "火箭",
+            "value": "rocket"
+          },
+          {
+            "label": "紫藍",
+            "value": "PuBu"
+          },
+          {
+            "label": "圖爾庫",
+            "value": "turku"
+          },
+          {
+            "label": "色盲友善",
+            "value": "cividis"
+          },
+          {
+            "label": "奧斯陸",
+            "value": "oslo"
+          }
+        ],
+        "role": "heatmap",
+        "type": "palette",
+        "value": "viridis"
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "atPolice": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "警察分駐所（Polizeiinspektion）",
+            "value": "station"
+          },
+          {
+            "label": "高速公路、交通警察",
+            "value": "traffic"
+          },
+          {
+            "label": "區、市、邦警察指揮部",
+            "value": "command"
+          },
+          {
+            "label": "邊境警察",
+            "value": "border"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "station",
+          "traffic",
+          "command",
+          "border"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "atPopulation": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "<25 人／km²",
+            "value": "p0"
+          },
+          {
+            "label": "25–49",
+            "value": "p1"
+          },
+          {
+            "label": "50–99",
+            "value": "p2"
+          },
+          {
+            "label": "100–249",
+            "value": "p3"
+          },
+          {
+            "label": "250–999",
+            "value": "p4"
+          },
+          {
+            "label": "≥1,000",
+            "value": "p5"
+          },
+          {
+            "label": "未涵蓋（不是 0）",
+            "value": "nodata"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "p0",
+          "p1",
+          "p2",
+          "p3",
+          "p4",
+          "p5",
+          "nodata"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "atPowerGridOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "380／400 kV",
+            "value": "ehv"
+          },
+          {
+            "label": "220 kV",
+            "value": "220"
+          },
+          {
+            "label": "110–150 kV",
+            "value": "110"
+          },
+          {
+            "label": "配電（<110 kV）",
+            "value": "dist"
+          },
+          {
+            "label": "電壓未填",
+            "value": "unknown"
+          },
+          {
+            "label": "變電所（z8 起）",
+            "value": "substation"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "ehv",
+          "220",
+          "110",
+          "substation"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "atPowerPlants": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "川流式水力",
+            "value": "ror"
+          },
+          {
+            "label": "蓄水式水力",
+            "value": "storage"
+          },
+          {
+            "label": "太陽光電",
+            "value": "pv"
+          },
+          {
+            "label": "生質能",
+            "value": "biomass"
+          },
+          {
+            "label": "火力",
+            "value": "thermal"
+          },
+          {
+            "label": "變電所",
+            "value": "substation"
+          },
+          {
+            "label": "類型未填",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "ror",
+          "storage",
+          "pv",
+          "biomass",
+          "thermal",
+          "substation",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "atPowerPlantsJrc": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "天然氣",
+            "value": "gas"
+          },
+          {
+            "label": "燃煤（多已停機）",
+            "value": "coal"
+          },
+          {
+            "label": "燃油",
+            "value": "oil"
+          },
+          {
+            "label": "抽蓄水力",
+            "value": "pumped"
+          },
+          {
+            "label": "川流式水力",
+            "value": "ror"
+          },
+          {
+            "label": "水庫式水力",
+            "value": "reservoir"
+          },
+          {
+            "label": "生質能",
+            "value": "biomass"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "gas",
+          "coal",
+          "oil",
+          "pumped",
+          "ror",
+          "reservoir",
+          "biomass"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "atProtectedAreas": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "國家公園",
+            "value": "np"
+          },
+          {
+            "label": "自然保護區（Naturschutzgebiet）",
+            "value": "nsg"
+          },
+          {
+            "label": "Natura 2000（歐洲保護區）",
+            "value": "natura"
+          },
+          {
+            "label": "景觀保護區（Landschaftsschutzgebiet）",
+            "value": "lsg"
+          },
+          {
+            "label": "自然公園（Naturpark）",
+            "value": "nap"
+          },
+          {
+            "label": "生物圈保留區",
+            "value": "bp"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "np",
+          "nsg",
+          "natura"
+        ]
+      },
+      {
+        "label": "透明度 0.50",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.5,
+        "valueText": "0.50"
+      }
+    ],
+    "atRailways": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "標準軌鐵路",
+            "value": "standard"
+          },
+          {
+            "label": "窄軌鐵路",
+            "value": "narrow"
+          },
+          {
+            "label": "齒軌鐵路",
+            "value": "rack"
+          },
+          {
+            "label": "地鐵、路面電車",
+            "value": "urban"
+          },
+          {
+            "label": "專用側線（Anschlussbahn）",
+            "value": "siding"
+          },
+          {
+            "label": "車站（含總站）",
+            "value": "st_main"
+          },
+          {
+            "label": "招呼站（Haltestelle）",
+            "value": "st_halt"
+          },
+          {
+            "label": "貨運站、調車場",
+            "value": "st_freight"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "standard",
+          "narrow",
+          "rack",
+          "urban",
+          "st_main",
+          "st_halt"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "atRamsar": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "Ramsar 濕地",
+            "value": "ramsar"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "ramsar"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      }
+    ],
+    "atReligiousSites": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "教堂",
+            "value": "church"
+          },
+          {
+            "label": "修道院、修院教堂（Stift）",
+            "value": "abbey"
+          },
+          {
+            "label": "小禮拜堂（Kapelle）",
+            "value": "chapel"
+          },
+          {
+            "label": "其他宗教聚會所",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "church",
+          "abbey",
+          "chapel",
+          "other_brand"
+        ]
+      },
+      {
+        "defaultValue": "acton",
+        "label": "熱區顏色",
+        "options": [
+          {
+            "label": "岩漿",
+            "value": "magma"
+          },
+          {
+            "label": "翠綠",
+            "value": "viridis"
+          },
+          {
+            "label": "黃橙褐",
+            "value": "YlOrBr"
+          },
+          {
+            "label": "紫藍綠",
+            "value": "PuBuGn"
+          },
+          {
+            "label": "酒紅",
+            "value": "Burg"
+          },
+          {
+            "label": "流速",
+            "value": "speed"
+          },
+          {
+            "label": "巴特洛",
+            "value": "batlow"
+          },
+          {
+            "label": "藍紫",
+            "value": "BuPu"
+          },
+          {
+            "label": "畢爾包",
+            "value": "bilbao"
+          },
+          {
+            "label": "黃綠藍",
+            "value": "YlGnBu"
+          },
+          {
+            "label": "阿克頓",
+            "value": "acton"
+          },
+          {
+            "label": "東京",
+            "value": "tokyo"
+          },
+          {
+            "label": "火箭",
+            "value": "rocket"
+          },
+          {
+            "label": "紫藍",
+            "value": "PuBu"
+          },
+          {
+            "label": "圖爾庫",
+            "value": "turku"
+          },
+          {
+            "label": "色盲友善",
+            "value": "cividis"
+          },
+          {
+            "label": "奧斯陸",
+            "value": "oslo"
+          }
+        ],
+        "role": "heatmap",
+        "type": "palette",
+        "value": "acton"
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "atRiverBarriers": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "魚無法通過",
+            "value": "blocked"
+          },
+          {
+            "label": "魚可通過",
+            "value": "passable"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "blocked",
+          "passable"
+        ]
+      },
+      {
+        "defaultValue": "YlGnBu",
+        "label": "熱區顏色",
+        "options": [
+          {
+            "label": "岩漿",
+            "value": "magma"
+          },
+          {
+            "label": "翠綠",
+            "value": "viridis"
+          },
+          {
+            "label": "黃橙褐",
+            "value": "YlOrBr"
+          },
+          {
+            "label": "紫藍綠",
+            "value": "PuBuGn"
+          },
+          {
+            "label": "酒紅",
+            "value": "Burg"
+          },
+          {
+            "label": "流速",
+            "value": "speed"
+          },
+          {
+            "label": "巴特洛",
+            "value": "batlow"
+          },
+          {
+            "label": "藍紫",
+            "value": "BuPu"
+          },
+          {
+            "label": "畢爾包",
+            "value": "bilbao"
+          },
+          {
+            "label": "黃綠藍",
+            "value": "YlGnBu"
+          },
+          {
+            "label": "阿克頓",
+            "value": "acton"
+          },
+          {
+            "label": "東京",
+            "value": "tokyo"
+          },
+          {
+            "label": "火箭",
+            "value": "rocket"
+          },
+          {
+            "label": "紫藍",
+            "value": "PuBu"
+          },
+          {
+            "label": "圖爾庫",
+            "value": "turku"
+          },
+          {
+            "label": "色盲友善",
+            "value": "cividis"
+          },
+          {
+            "label": "奧斯陸",
+            "value": "oslo"
+          }
+        ],
+        "role": "heatmap",
+        "type": "palette",
+        "value": "YlGnBu"
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "atRiverNetwork": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "大河（集水 ≥1,000 km²）",
+            "value": "large"
+          },
+          {
+            "label": "中型河川（100–999 km²）",
+            "value": "medium"
+          },
+          {
+            "label": "小河（10–99 km²）",
+            "value": "small"
+          },
+          {
+            "label": "溪流（<10 km²，z10 起）",
+            "value": "stream"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "large",
+          "medium",
+          "small",
+          "stream"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "atSchools": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "小學（Volksschule）",
+            "value": "primary"
+          },
+          {
+            "label": "中學（Mittelschule）",
+            "value": "middle"
+          },
+          {
+            "label": "文理中學（AHS）",
+            "value": "ahs"
+          },
+          {
+            "label": "職業學校、技職（BMHS、BS、PS 等）",
+            "value": "voc"
+          },
+          {
+            "label": "特殊教育學校",
+            "value": "special"
+          },
+          {
+            "label": "其他（章程學校、護理學校等）",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "primary",
+          "middle",
+          "ahs",
+          "voc",
+          "special",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "atSportsLeisure": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "體育場",
+            "value": "stadium"
+          },
+          {
+            "label": "運動場、運動設施（z8 起）",
+            "value": "sports"
+          },
+          {
+            "label": "高爾夫球場",
+            "value": "golf"
+          },
+          {
+            "label": "游泳池、浴場",
+            "value": "bath"
+          },
+          {
+            "label": "公園、展覽場",
+            "value": "park"
+          },
+          {
+            "label": "動物園、野生動物園",
+            "value": "zoo"
+          },
+          {
+            "label": "露天博物館、考古遺址等",
+            "value": "culture"
+          },
+          {
+            "label": "露營場",
+            "value": "camping"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "stadium",
+          "golf",
+          "bath",
+          "zoo",
+          "camping"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "atTransitStopsOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "火車站（station）",
+            "value": "station"
+          },
+          {
+            "label": "鐵路招呼站（halt）",
+            "value": "halt"
+          },
+          {
+            "label": "電車站（z9 起）",
+            "value": "tram"
+          },
+          {
+            "label": "公車站（z9 起）",
+            "value": "bus"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "station",
+          "halt",
+          "tram",
+          "bus"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "atTransmitters": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "發射站、通訊塔",
+            "value": "tx"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "tx"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "atTransportHubs": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "機場（Flughafen）",
+            "value": "airport"
+          },
+          {
+            "label": "小型機場（Flugplatz）",
+            "value": "airfield"
+          },
+          {
+            "label": "直升機場",
+            "value": "heliport"
+          },
+          {
+            "label": "船舶停靠站",
+            "value": "pier"
+          },
+          {
+            "label": "渡輪碼頭",
+            "value": "ferry"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "airport",
+          "airfield",
+          "heliport",
+          "pier",
+          "ferry"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "atWastewaterPlants": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "脫氮除磷＋過濾或消毒",
+            "value": "advanced"
+          },
+          {
+            "label": "脫氮除磷（CNDP）",
+            "value": "cndp"
+          },
+          {
+            "label": "硝化除磷（CNP）",
+            "value": "cnp"
+          },
+          {
+            "label": "除碳除磷（CP）",
+            "value": "cp"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "advanced",
+          "cndp",
+          "cnp",
+          "cp"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "atWaterProtection": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "取水區（第 I 區）",
+            "value": "z1"
+          },
+          {
+            "label": "近域保護區（第 II 區）",
+            "value": "z2"
+          },
+          {
+            "label": "遠域保護區（第 III 區）",
+            "value": "z3"
+          },
+          {
+            "label": "保護區（未分區）",
+            "value": "area"
+          },
+          {
+            "label": "其他、未分類",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "z1",
+          "z2",
+          "z3",
+          "area",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.50",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.5,
+        "valueText": "0.50"
+      }
+    ],
+    "atWaterQualityStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "水質監測點（GZÜV）",
+            "value": "station"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "station"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "atWaterworksOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "淨水、供水設施",
+            "value": "works"
+          },
+          {
+            "label": "水塔",
+            "value": "tower"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "works",
+          "tower"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "atWeatherStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "自動氣象站（TAWES）",
+            "value": "tawes"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "tawes"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "atWienCulture": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "博物館",
+            "value": "museum"
+          },
+          {
+            "label": "市立圖書館",
+            "value": "library"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "museum",
+          "library"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "atWienKindergartens": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "公立",
+            "value": "public"
+          },
+          {
+            "label": "私立",
+            "value": "private"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "public",
+          "private"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "atWienParkingCharging": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "停車庫（Garage）",
+            "value": "garage"
+          },
+          {
+            "label": "公共充電樁（Wien Energie）",
+            "value": "charger"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "garage",
+          "charger"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "atWienPublicAmenities": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "飲水機、噴泉（z11 起）",
+            "value": "water"
+          },
+          {
+            "label": "公共廁所",
+            "value": "toilet"
+          },
+          {
+            "label": "遊戲場",
+            "value": "playground"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "water",
+          "toilet",
+          "playground"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "atWienSirens": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "民防警報器",
+            "value": "siren"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "siren"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "atWienTransitStops": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "地鐵（U-Bahn）",
+            "value": "ubahn"
+          },
+          {
+            "label": "路面電車",
+            "value": "tram"
+          },
+          {
+            "label": "公車",
+            "value": "bus"
+          },
+          {
+            "label": "只有夜間公車",
+            "value": "night"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "ubahn",
+          "tram",
+          "bus",
+          "night"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "atWienWaste": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "資源回收點（z11 起）",
+            "value": "collection"
+          },
+          {
+            "label": "有害廢棄物收集站",
+            "value": "problem"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "collection",
+          "problem"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "atWindTurbines": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "風機",
+            "value": "turbine"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "turbine"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "atWlvEvents": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "溪流洪水、土砂（Wasser）",
+            "value": "water"
+          },
+          {
+            "label": "雪崩",
+            "value": "avalanche"
+          },
+          {
+            "label": "地滑",
+            "value": "slide"
+          },
+          {
+            "label": "落石",
+            "value": "rockfall"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "water",
+          "avalanche",
+          "slide",
+          "rockfall"
+        ]
+      },
+      {
+        "defaultValue": "rocket",
+        "label": "熱區顏色",
+        "options": [
+          {
+            "label": "岩漿",
+            "value": "magma"
+          },
+          {
+            "label": "翠綠",
+            "value": "viridis"
+          },
+          {
+            "label": "黃橙褐",
+            "value": "YlOrBr"
+          },
+          {
+            "label": "紫藍綠",
+            "value": "PuBuGn"
+          },
+          {
+            "label": "酒紅",
+            "value": "Burg"
+          },
+          {
+            "label": "流速",
+            "value": "speed"
+          },
+          {
+            "label": "巴特洛",
+            "value": "batlow"
+          },
+          {
+            "label": "藍紫",
+            "value": "BuPu"
+          },
+          {
+            "label": "畢爾包",
+            "value": "bilbao"
+          },
+          {
+            "label": "黃綠藍",
+            "value": "YlGnBu"
+          },
+          {
+            "label": "阿克頓",
+            "value": "acton"
+          },
+          {
+            "label": "東京",
+            "value": "tokyo"
+          },
+          {
+            "label": "火箭",
+            "value": "rocket"
+          },
+          {
+            "label": "紫藍",
+            "value": "PuBu"
+          },
+          {
+            "label": "圖爾庫",
+            "value": "turku"
+          },
+          {
+            "label": "色盲友善",
+            "value": "cividis"
+          },
+          {
+            "label": "奧斯陸",
+            "value": "oslo"
+          }
+        ],
+        "role": "heatmap",
+        "type": "palette",
+        "value": "rocket"
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ]
+  }
+}
