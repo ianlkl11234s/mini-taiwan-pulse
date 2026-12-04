@@ -232,6 +232,10 @@ export const longTermBarStore = {
     emit({ ...state, playing: true });
     startTimer();
   },
+  /** 目前顯示的時間條是 key：正在播的若是別的圖層（切換使用中的長期圖層）就停掉，免得新時間條的 Pause 控制到別層的計時器 */
+  pauseIfNotOwnedBy(key: string | null) {
+    if (state.playing && playingKey !== key) longTermBarStore.pause();
+  },
   pause() {
     stopPlaying();
     if (state.playing) emit({ ...state, playing: false });

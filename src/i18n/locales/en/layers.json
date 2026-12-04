@@ -1500,5 +1500,6 @@
   "layer.trafficAccidentsTaichungA3": "Taichung A3 Crashes",
   "layer.freewayGantryReplay": "Freeway Speed Replay",
   "layer.stormDrainage": "Storm Drains (true pipe size)",
-  "layer.freewayCmsReplay": "Freeway Message Signs Replay"
+  "layer.freewayCmsReplay": "Freeway Message Signs Replay",
+  "layer.roadExcavation": "Road Excavation Works"
 }

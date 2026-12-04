@@ -186,6 +186,7 @@ export function useFreewayGantryReplayLayer(
     if (!day) {
       pairsSrc.setData(EMPTY);
       gantriesSrc.setData(EMPTY);
+      appliedRef.current = { pairs: new Map(), gantries: new Map() };
       return;
     }
     const kinds = new Set<string>([...FREEWAY_GANTRY_DEFAULT_KINDS, ...(optsRef.current.showCross ? ["cross"] : [])]);
@@ -203,6 +204,13 @@ export function useFreewayGantryReplayLayer(
     const index = indexRef.current;
     if (!index || !date) return;
     const p = fetchFreewayGantryDay(index, date);
+    // 換日：先丟掉上一天的資料與幾何（否則載入期間／失敗後會用 B 日時刻畫 A 日的車流）
+    if (dayRef.current && dayRef.current.date !== date) {
+      dayRef.current = null;
+      lastKeyRef.current = "";
+      const map = mapRef.current;
+      if (map) applyGeometry(map);
+    }
     if (!p) {
       dayRef.current = null;
       if (isMain) setFreewayGantryState({ status: { state: "noData", date }, day: null });
@@ -223,7 +231,7 @@ export function useFreewayGantryReplayLayer(
     }).catch((err: unknown) => {
       if (wantDateRef.current !== date) return;
       console.warn("[FreewayGantryReplay] day load failed", err);
-      if (isMain) setFreewayGantryState({ status: { state: "error", message: err instanceof Error ? err.message : String(err) } });
+      if (isMain) setFreewayGantryState({ status: { state: "error", message: err instanceof Error ? err.message : String(err), date }, day: null });
     });
   }, [applyGeometry, ensureLayers, flush, isMain, mapRef]);
 
@@ -275,6 +283,24 @@ export function useFreewayGantryReplayLayer(
     }
     // 當天時刻變了（拖動、播放）才寫差異
     return subscribeLongTermSlot(() => { const m = mapRef.current; if (m) flush(m, false); });
+  }, [visible, applyGeometry, ensureLayers, flush, mapRef, mapTick]);
+
+  // ── 換底圖（map.setStyle）會清掉自建 source／layer：style.load 後重建，並重套幾何、feature-state、可見性 ──
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !visible) return;
+    const rebuild = () => {
+      if (!ensureLayers(map)) return;
+      map.setLayoutProperty(LAYER_GANTRY, "visibility", optsRef.current.mode === "volume" ? "visible" : "none");
+      lastKeyRef.current = "";
+      appliedRef.current = { pairs: new Map(), gantries: new Map() };
+      if (dayRef.current) {
+        applyGeometry(map);
+        flush(map, true);
+      }
+    };
+    map.on("style.load", rebuild);
+    return () => { map.off("style.load", rebuild); };
   }, [visible, applyGeometry, ensureLayers, flush, mapRef, mapTick]);
 
   // ── 顯示方式、車種、透明度、線寬、轉接路段 ──
