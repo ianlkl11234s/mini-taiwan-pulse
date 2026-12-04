@@ -242,6 +242,8 @@
 | CMP-2 | 北極星:好用 | P3 | ready | 國家涵蓋矩陣（國家 × 主題，11-23 清單 C2）：一眼看哪國有哪類資料。2026-12-01 設計稿已算過一版資料（https://claude.ai/artifact/DDagV7WaCpTosAH7ed7UqY）。 | First action：決定放在地球總覽（例如說明列的入口）或獨立頁面，出設計稿給站主看。 | 設計稿經站主同意並上線。 |
 | WORLD-SKI-1 | 北極星:效率 | P3 | blocked | 把日韓公開滑雪三層（jpSkiAreas／jpSkiRuns／jpSkiLifts、krSki*）併進全球滑雪層（worldSkiAreas／worldSkiRuns／worldSkiLifts）；日韓 Skimap.org 站主限定層（jpSkiAreasSkimap、krSkiAreasSkimap）保留。2026-12-02 站主選「甲」：這次先並存，之後另開 PR 併掉。 | Blocker：全球層上線（PR 合併並發版）。Next step：移除日韓公開三層與其 registry、倉庫條目（pulse-data jp_／kr_ski_*，已入倉要先評估倉庫表的下架）。 | 切到日本不重複畫雪場、雪道、纜車；倉庫計數不重複（全球層為 DISPLAY_ONLY，日韓倉庫表移除或改由全球層分國碼入倉後不雙算）。 |
 | WORLD-SKI-2 | 北極星:視覺 | P3 | ready | 日本放大到 z9 以上時，全球（及日韓）滑雪層的初級雪道綠色（#22c55e）和 jpForestOsm 森林面的綠色是否撞色，待實測（2026-12-03 截圖只拍到 z6，未驗 z9+）。 | First action：開 jpForestOsm＋worldSkiRuns 在長野（約 137.8E／36.7N）z9／z11 截圖；撞色就把初級雪道色或森林色其中一個調開。 | 兩層同開時 z9 以上初級雪道線在森林面上看得出來。 |
+| JPSNOW-1 | 內容:挑戰日 | P3 | conditional | 日本雪場「雪況穩不穩」標註（Day 1 計畫 D 項）。 | 站主 12-04 決定先做日本現況與歷史、穩定度延後。Trigger：站主說要做穩定度。Owner：主 agent。First action：重讀計畫書 `.gis-agent-system/projects/2026-12-04-day01-jp-ski-snow/PLAN.md`（本機分支 plan/day01-jp-ski-snow）穩定度段，用測站逐冬 30 季算變異係數或少雪季比例，提案給站主。 | 雪場 popup 有穩定度等級與算法一行說明，站主看過截圖同意。 |
+| JPSNOW-2 | 底線:資料正確 | P3 | ready | 1 km 平年值網格（G02-22）長野盆地出現 0 值，疑似偏低，未核對。 | 不核對的話，Day 1 文章或 popup 可能把「無資料／算法」當成「不下雪」。First action：取長野市周邊幾格 G02 原始值，對照氣象廳長野站年最深積雪平年值；確認是來源本身還是轉檔問題。 | 有結論寫進計畫書；若是轉檔錯誤，修正後重發 PMTiles 並重新組裝倉庫。 |
 
 ## I. Agent／MCP 分析
 
