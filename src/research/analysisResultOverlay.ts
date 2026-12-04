@@ -43,7 +43,7 @@ const compareLabelLayerId = (index: number) => `research-analysis-result-compare
  *  independently pickable — the main fill layer already covers the same features for click/popup. */
 export const nullHatchLayerId = (index: number) => `research-analysis-result-null-hatch-${index}`;
 /** Proportional-symbol top-N name labels; decorative only, not pickable (like compareLabelLayerId). */
-const proportionalLabelLayerId = (index: number) => `research-analysis-result-proportional-label-${index}`;
+export const proportionalLabelLayerId = (index: number) => `research-analysis-result-proportional-label-${index}`;
 /** Bivariate V3's y-size bubbles need their own point source: the primary source's geometry is
  *  often the x-fill's polygon, not a good bubble position, so each row's precomputed `_size_anchor`
  *  is turned into a sibling point feature (bivariateSizeCollection). Empty hollow circles, not
@@ -1333,3 +1333,22 @@ export function setAnalysisHover(map: Map, target: AnalysisFeatureTarget | null)
 }
 
 export function clearAnalysisHover(map: Map): void { setAnalysisHover(map, null); }
+
+/**
+ * Mapbox 目前真的畫出的比例符號標籤排名。只查「這一個結果」的標籤圖層：多個比例結果同時顯示時，
+ * 各結果共用 `_label_rank` 屬性，混查會讓別的結果的第 1 名替本結果的第 1 名「代簽到」。
+ */
+export function placedProportionalLabelRanks(
+  map: Pick<Map, "getLayer" | "queryRenderedFeatures">,
+  resultIndex: number,
+  rankProperty: string,
+): Set<number> {
+  const placed = new Set<number>();
+  const layerId = proportionalLabelLayerId(resultIndex);
+  if (!map.getLayer(layerId)) return placed;
+  for (const feature of map.queryRenderedFeatures({ layers: [layerId] })) {
+    const rank = feature.properties?.[rankProperty];
+    if (typeof rank === "number") placed.add(rank);
+  }
+  return placed;
+}

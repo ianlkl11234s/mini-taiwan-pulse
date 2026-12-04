@@ -3249,5 +3249,17 @@
   "param.總局": "Head office",
   "param.分局／分處": "Branch office",
   "param.稽徵所": "Tax collection office",
-  "param.服務處": "Service office"
+  "param.服務處": "Service office",
+  "param.管線類別": "Pipeline type",
+  "param.施工狀態": "Work status",
+  "param.電力": "Power",
+  "param.自來水": "Water supply",
+  "param.電信": "Telecom",
+  "param.瓦斯與油管": "Gas and oil pipelines",
+  "param.污水與排水": "Sewer and drainage",
+  "param.道路與附屬設施": "Road and roadside facilities",
+  "param.其他工程": "Other works",
+  "param.今日施工中": "Working today",
+  "param.核准期間內": "Within permit period",
+  "param.尚未開工": "Not yet started"
 }

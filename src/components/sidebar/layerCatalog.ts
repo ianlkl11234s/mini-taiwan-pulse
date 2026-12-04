@@ -1034,6 +1034,7 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("freewayCmsReplay"),
           fromManifest("roadCongestion"),
           fromManifest("roadEvents"),
+          fromManifest("roadExcavation"),
           fromManifest("pbsRoadEventsLive"),
         ],
       },

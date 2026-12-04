@@ -74,6 +74,8 @@ const FOOTER_SELF_MANAGED_LAYER_TYPES = new Set<string>([
   "fire119Live", "pbsRoadEventsLive",
   // 台灣圖層延伸 B8：R2 即時快照三層，panel 自掛 SourceFooter（來源機關＋data.gov.tw／CWA 開放資料頁）
   "dengueCluster", "navNotice", "tideSwellAlert",
+  // 道路挖掘施工：多機關來源，panel 依 src 自掛 SourceFooter
+  "roadExcavation",
   // 2026 選舉活動（站主限定）：RPC feature 只有逐場來源連結，panel 補圖層層級的來源說明並自掛 SourceFooter
   "electionEvents2026",
   "chatHighlight",
