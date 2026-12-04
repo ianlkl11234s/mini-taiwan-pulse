@@ -1,5 +1,6 @@
-import { describe, expect, it } from "vitest";
-import { countryForLayerKeys, explorationLayerKeys, panelForExplorationLayers } from "../explorationNavigation";
+import { afterEach, describe, expect, it } from "vitest";
+import { countryStore } from "../../state/countryStore";
+import { countryForLayerKeys, createLatestRequestGate, explorationLayerKeys, panelForExplorationLayers, syncCountryForExploration } from "../explorationNavigation";
 
 describe("panelForExplorationLayers", () => {
   it("uses the shared statistics membership plus world theme slices", () => {
@@ -47,5 +48,32 @@ describe("explorationLayerKeys", () => {
 
   it("returns an empty list when the patch set layers but none of them are newly enabled", () => {
     expect(explorationLayerKeys({ buses: true }, { buses: true }, { buses: true })).toEqual([]);
+  });
+});
+
+describe("syncCountryForExploration（面板收起時仍要同步國家）", () => {
+  afterEach(() => countryStore.set("TW"));
+
+  it("switches the country subject to the opened layer's country without any panel event", () => {
+    countryStore.set("TW");
+    syncCountryForExploration(["jpStations"]);
+    expect(countryStore.getSnapshot()).toBe("JP");
+  });
+
+  it("leaves the country alone for layers that belong to no country tree", () => {
+    countryStore.set("FR");
+    syncCountryForExploration(["submarineCables"]);
+    expect(countryStore.getSnapshot()).toBe("FR");
+  });
+});
+
+describe("createLatestRequestGate", () => {
+  it("only the most recent request stays valid", () => {
+    const begin = createLatestRequestGate();
+    const first = begin();
+    expect(first()).toBe(true);
+    const second = begin();
+    expect(first()).toBe(false);
+    expect(second()).toBe(true);
   });
 });

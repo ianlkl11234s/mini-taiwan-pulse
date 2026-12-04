@@ -31,10 +31,16 @@ export function ResearchActivity({ activity, history = [], compactWhenIdle = fal
   const compact = compactWhenIdle && !expanded && activity.phase !== "error";
   return <>
     <div className={`research-activity__viewport-glow${glowOn ? " research-activity__viewport-glow--on" : ""}`} aria-hidden="true" />
-    {compact ? <button type="button" className={`research-activity research-activity--chip research-activity--${activity.phase}`} aria-label={t("research.activity.expand")} aria-expanded={false} onClick={() => setExpanded(true)}>
-      <span className="research-activity__dot" aria-hidden="true" />
-      <span className="research-activity__chip-title">{activity.title}</span>
-    </button> : <aside className={`research-activity research-activity--${activity.phase}`} aria-label={t("research.activity.log")}>
+    {compact ? <>
+      {/* 縮成標籤後仍要把進度／完成更新念給螢幕閱讀器：live region 與可點的按鈕分開（按鈕本身不當 live region） */}
+      <span className="research-activity__sr-only" role="status" aria-live="polite" aria-atomic="true" aria-busy={busy || undefined}>
+        {activity.title}{activity.detail ? `。${activity.detail}` : ""}
+      </span>
+      <button type="button" className={`research-activity research-activity--chip research-activity--${activity.phase}`} aria-label={`${t("research.activity.expand")}: ${activity.title}`} aria-expanded={false} onClick={() => setExpanded(true)}>
+        <span className="research-activity__dot" aria-hidden="true" />
+        <span className="research-activity__chip-title" aria-hidden="true">{activity.title}</span>
+      </button>
+    </> : <aside className={`research-activity research-activity--${activity.phase}`} aria-label={t("research.activity.log")}>
       <div className="research-activity__header" role="status" aria-live="polite" aria-atomic="true" aria-busy={busy || undefined}>
         <span className="research-activity__dot" aria-hidden="true" />
         <div>

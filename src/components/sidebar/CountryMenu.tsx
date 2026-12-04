@@ -1,4 +1,5 @@
 import { createPortal } from "react-dom";
+import { isImeComposing } from "../../utils/imeComposition";
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { ChevronDown, Globe2, Pin, PinOff, Search } from "lucide-react";
 import { ELEVATION, FONT_CJK, FONT_DATA, FONT_SIZE, LIGHT, RADIUS, SURFACE, Z_INDEX } from "../../styles/designTokens";
@@ -135,6 +136,8 @@ export function CountryMenu({ country, onSelect, trailing }: { country: CountryC
 
   const onMenuKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
     if (e.key !== "ArrowDown" && e.key !== "ArrowUp" && !(e.key === "Enter" && e.target === inputRef.current)) return;
+    // 中日文輸入法選字時的方向鍵／Enter 是在操作候選字：不導覽、不選國家，也不 preventDefault
+    if (isImeComposing(e)) return;
     e.preventDefault();
     if (e.key === "Enter") {
       if (effectiveActive) choose(effectiveActive);

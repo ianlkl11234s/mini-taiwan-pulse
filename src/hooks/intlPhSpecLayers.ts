@@ -11,6 +11,7 @@ import { selectedMultiSelectValues } from "../data/multiSelectMapbox";
 import { useHeatmapStyleSignature } from "../state/layerPalette";
 import { PH_CAT_OTHER_ID, phCatOptionIds, phText, type PhLayerSpec, type PhPart } from "../data/intlLayerShared";
 import { gbAllOf, gbHeatmapBuild, useGbPmtilesLayers, type LayerBuild, type SourceSpec } from "./intlPmtilesLayers";
+import { registerPhPartIds } from "../data/intlHitParts";
 
 export type Expr = unknown[];
 /** 全關時的永假 filter（不移除 layer，換底圖重掛也一致）。 */
@@ -124,6 +125,7 @@ export function usePhDataLayer(mapRef: MapRef, spec: PhLayerSpec<string>, visibl
   const heatStyle = useHeatmapStyleSignature(spec.heat ? [spec.key] : []);
   const filters = spec.parts.map((part) => gbAllOf(part.filter, phPartCatFilter(spec, part, catMask), extraFilter ?? null));
   const def = opacityDefault(spec.key, 0.85);
+  registerPhPartIds(spec.parts.map((part) => part.id));
   useGbPmtilesLayers(mapRef, source, visible, () => {
     const builds: LayerBuild[] = [];
     spec.parts.forEach((part, i) => {

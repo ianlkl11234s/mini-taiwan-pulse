@@ -7,7 +7,8 @@ import { BORDER, COLORS, CONTROL, FONT_CJK, FONT_DATA, FONT_SIZE, LIGHT, RADIUS,
 import { useLocale } from "../../state/localeStore";
 import { LAYER_MANIFEST } from "../../data/layerManifest";
 import type { LongTermIntraday, LongTermSpec } from "../../data/layerLongTerm";
-import { intradayBarDraw, intradayDayClickable, type IntradayDays, type IntradayDetail } from "../../data/longTermIntraday";
+import { intradayBarDraw, intradayDayClickable, intradayIsToday, intradayPlayLastSlot, type IntradayDays, type IntradayDetail } from "../../data/longTermIntraday";
+import { zonedDateKey } from "../../lib/zonedTime";
 import { LONG_TERM_INTRADAY_MINUTES_PER_SECOND_AT_1X, LONG_TERM_PLAY_SPEEDS, type LongTermPeriod } from "../../lib/longTermTime";
 import {
   hasLongTermSelection, longTermBarStore, periodsOf, selectionOf, useLongTermBarState, useLongTermSlot,
@@ -62,7 +63,8 @@ export function DailyIntradayBar({ layerKey, spec, intraday, adapter, isDark }: 
   const expanded = !!st.expanded[layerKey];
   const dayDetail = detail && detail.date === date ? detail : null;
   const N = intraday.slotsPerDay;
-  const lastSlot = dayDetail ? (dayDetail.lastSlot >= 0 ? dayDetail.lastSlot : N - 1) : N - 1;
+  const playLast = intradayPlayLastSlot(dayDetail, N);
+  const lastSlot = playLast ?? N - 1;
   const slot = Math.max(0, Math.min(N - 1, slotRaw ?? lastSlot));
   const color = (LAYER_MANIFEST as unknown as Record<string, { color: string }>)[layerKey]?.color ?? (isDark ? COLORS.accent : LIGHT.accent);
   const name = layerDisplayName(layerKey, i18n);
@@ -82,7 +84,8 @@ export function DailyIntradayBar({ layerKey, spec, intraday, adapter, isDark }: 
 
   const dateText = periodLabel(layerKey, day, "day", t, i18n.active);
   const provisional = info?.state === "provisional";
-  const canPlay = expanded && lastSlot >= 1;
+  // 選定那天的明細還沒下載好不能播：終點未知，播下去會跑進缺資料／未來的格子
+  const canPlay = expanded && playLast != null && playLast >= 1;
   const playTitle = !expanded ? t("longTerm.intraday.playNeedsDay") : st.playing ? t("longTerm.bar.pause") : t("longTerm.intraday.play", { minutes: intraday.slotMinutes });
   const help = t("longTerm.intraday.help");
   const rawSlotValue = dayDetail?.series?.[slot];
@@ -112,7 +115,7 @@ export function DailyIntradayBar({ layerKey, spec, intraday, adapter, isDark }: 
         </span>
         <span style={{ fontSize: FONT_SIZE.md, fontWeight: 600, color: strong, whiteSpace: "nowrap" }}>{adapter.title(t)}</span>
         <span role="status" style={{ fontSize: FONT_SIZE.base, color: muted, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", minWidth: 0 }}>
-          {days.status === "loading" ? t("longTerm.bar.loading") : days.status === "error" ? <span style={{ color: danger }}>{t("longTerm.bar.loadFailed")}</span> : (
+          {days.status === "loading" ? t("longTerm.bar.loading") : days.status === "error" || days.dayError ? <span style={{ color: danger }}>{t("longTerm.bar.loadFailed")}</span> : (
             <>
               <span style={{ ...num, color: strong }}>{expanded ? `${dateText} ${hm(slot * intraday.slotMinutes)}` : dateText}</span>
               {"　"}
@@ -125,7 +128,7 @@ export function DailyIntradayBar({ layerKey, spec, intraday, adapter, isDark }: 
           )}
         </span>
         <span style={{ flex: 1 }} />
-        {days.status === "error" && <button type="button" className="ltb-focus" style={{ ...btn, color: danger, whiteSpace: "nowrap" }} onClick={adapter.retry}>{t("longTerm.bar.retry")}</button>}
+        {(days.status === "error" || days.dayError) && <button type="button" className="ltb-focus" style={{ ...btn, color: danger, whiteSpace: "nowrap" }} onClick={adapter.retry}>{t("longTerm.bar.retry")}</button>}
         {expanded
           ? <button type="button" className="ltb-focus" style={{ ...btn, whiteSpace: "nowrap" }} onClick={() => longTermBarStore.collapseDay(layerKey)}>{t("longTerm.intraday.backToDaily")}</button>
           : <button type="button" className="ltb-focus" style={{ ...btn, whiteSpace: "nowrap" }} onClick={adapter.selectLatest}>{t("longTerm.intraday.latest")}</button>}
@@ -133,7 +136,7 @@ export function DailyIntradayBar({ layerKey, spec, intraday, adapter, isDark }: 
           style={{ ...btn, cursor: "help", width: 20, height: 20, padding: 0, display: "inline-grid", placeItems: "center", borderRadius: RADIUS.full, color: muted }}>?</span>
       </div>
       {expanded
-        ? <IntradayTrack layerKey={layerKey} intraday={intraday} detail={dayDetail} isToday={date === days.latestDate && !!dayDetail && dayDetail.lastSlot < N - 1}
+        ? <IntradayTrack layerKey={layerKey} intraday={intraday} detail={dayDetail} isToday={intradayIsToday(date, zonedDateKey(Date.now()), dayDetail, N)}
             slot={slot} color={color} isDark={isDark} dateText={dateText} adapter={adapter} />
         : <DailyChart layerKey={layerKey} spec={spec} periods={periods} days={days} selected={dayIdx} slotsPerDay={N}
             color={color} isDark={isDark} adapter={adapter} ariaLabel={t("longTerm.intraday.chartLabel", { layer: name })} />}

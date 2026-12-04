@@ -358,7 +358,7 @@ const PROTECT_CATS: readonly PhCat[] = [
   cat("KLKA", ["KLKA"], TEAL, "自然保護區（243）", "Nature reserve (243)", "自然保護区（243）"),
   cat("KMKA", ["KMKA"], CYAN, "景觀保護區（150）", "Landscape reserve (150)", "景観保護区（150）"),
   cat("KP", ["KP"], AMBER, "受保護公園（318）", "Protected park (318)", "保護公園（318）"),
-  cat("old", ["VP", "PS", "VK"], VIOLET, "舊制保護物（122）", "Earlier-designated sites (122)", "旧制度の保護物（122）"),
+  cat("old", ["old"], VIOLET, "舊制保護物（122）", "Earlier-designated sites (122)", "旧制度の保護物（122）"),
 ];
 const monGetter = mapGetter("kind", {
   Arheoloogiamälestis: "arch", "Arheoloogiline leiukoht": "arch", Ehitismälestis: "building", "Ehitis- ja kunstimälestis": "building", "Arheoloogia- ja ehitismälestis": "building",
