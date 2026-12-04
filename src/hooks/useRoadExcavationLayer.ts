@@ -9,9 +9,14 @@ import type {
   GeoJSONSource,
 } from "mapbox-gl";
 import {
+  bboxContains,
   fetchRoadExcavationDay,
+  fetchRoadExcavationGeom,
+  geomKey,
   setRoadExcavationMeta,
+  type Bbox,
   type ExcavationDay,
+  type ExcavationGeomEntry,
 } from "../data/roadExcavationLoader";
 import {
   NO_FILTER,
@@ -29,11 +34,12 @@ import { FILL_OPACITY, pointStrokeColor } from "../map/mapStyleScale";
 /**
  * 道路挖掘施工 timeline 圖層（許可型；與 roadEvents 的 TDX 通報型不同）
  *
- * - 一次載入「一整天」與該日重疊的所有期間版本（跨日才打 RPC，LRU 7 天在 loader）
+ * - 兩段式載入：日資料（`p_with_geom:false`，全台代表點、properties 完整）跨日才打 RPC（LRU 7 天在 loader）；
+ *   放大到面線縮放（≥ SWAP_FROM）才另以畫面 bbox 抓施工範圍面線（moveend debounce、涵蓋範圍內不重抓）
  * - 同一天內拖時間軸零查詢：依 t0／t1 用 Mapbox filter 過濾；timeStore.subscribeThrottled，
  *   可見集合簽章沒變就不重設 filter、source 不重建
- * - 全國視角（V-1）：由 ax／ay 在記憶體產生「代表點 source」，z7 半徑約 2px → z12 約 5px，
- *   z13 起淡出、改畫面（fill＋outline）與線；點幾何照常畫點
+ * - 全國視角（V-1）：日資料的代表點進「代表點 source」，z7 半徑約 2px → z12 約 5px，
+ *   z13 起淡出、改畫面（fill＋outline）與線（來自 bbox 面線 source）
  * - 上色＝pipe_group（C-5 類別色盤＋中性灰）；施工狀態：working 實心＋白外框、permitted 實心較淡、upcoming 空心／虛線
  */
 
@@ -56,6 +62,8 @@ const SWAP_TO = 13.5;
 const FILL_BASE_OPACITY = FILL_OPACITY.coverage;
 /** permitted（核准期間內）較淡的倍率 */
 const PERMITTED_FACTOR = 0.6;
+/** moveend 後多久才抓面線 */
+const GEOM_DEBOUNCE_MS = 300;
 const EMPTY: GeoJSON.FeatureCollection = { type: "FeatureCollection", features: [] };
 
 const POLYGON_TYPES = ["Polygon", "MultiPolygon"];
@@ -115,15 +123,12 @@ function circlePaint(o: number, scale: number, isDark: boolean) {
 }
 
 function repOpacity(o: number) {
-  // 代表點（z7–z12）在 z12.5–z13.5 淡出，改由面／線承接
-  const fade = (v: number) => ["interpolate", ["linear"], ["zoom"], SWAP_FROM, v, SWAP_TO, 0] as unknown as ExpressionSpecification;
+  // 代表點（z7–z12）在 z12.5–z13.5 淡出，改由面／線承接。
+  // Mapbox 規定 zoom 只能在最外層 interpolate／step 當輸入，所以「狀態 match」要放在各 stop 的輸出裡，不能包在 interpolate 外面
+  const at = (k: number) => statusCase(0.95 * k * o, 0.95 * PERMITTED_FACTOR * k * o, 0);
   return {
-    "circle-opacity": statusCase(
-      ["interpolate", ["linear"], ["zoom"], SWAP_FROM, 0.95 * o, SWAP_TO, 0],
-      ["interpolate", ["linear"], ["zoom"], SWAP_FROM, 0.95 * PERMITTED_FACTOR * o, SWAP_TO, 0],
-      0,
-    ),
-    "circle-stroke-opacity": fade(o),
+    "circle-opacity": ["interpolate", ["linear"], ["zoom"], SWAP_FROM, at(1), SWAP_TO, at(0)] as unknown as ExpressionSpecification,
+    "circle-stroke-opacity": ["interpolate", ["linear"], ["zoom"], SWAP_FROM, o, SWAP_TO, 0] as unknown as ExpressionSpecification,
   };
 }
 
@@ -187,24 +192,11 @@ function buildLayers(map: MapboxMap, nowSec: number, o: number, scale: number, i
   }
   if (!map.getLayer(LAYER_POINT)) {
     map.addLayer({
-      id: LAYER_POINT, type: "circle", source: SOURCE_ID, filter: f.point,
+      id: LAYER_POINT, type: "circle", source: SOURCE_ID, minzoom: SWAP_FROM, filter: f.point,
       paint: cp,
     } as CircleLayer);
   }
   return true;
-}
-
-function repFeatures(features: GeoJSON.Feature[]): GeoJSON.FeatureCollection {
-  const out: GeoJSON.Feature[] = [];
-  for (const f of features) {
-    if (POINT_TYPES.includes(f.geometry.type)) continue;
-    const p = f.properties as Record<string, unknown> | null;
-    const ax = Number(p?.ax);
-    const ay = Number(p?.ay);
-    if (p?.ax == null || p?.ay == null || !Number.isFinite(ax) || !Number.isFinite(ay)) continue;
-    out.push({ type: "Feature", geometry: { type: "Point", coordinates: [ax, ay] }, properties: p });
-  }
-  return { type: "FeatureCollection", features: out };
 }
 
 export function useRoadExcavationLayer(
@@ -226,12 +218,17 @@ export function useRoadExcavationLayer(
   /** 目前寫進 source 的日期（換底圖 source 消失時歸零重寫） */
   const appliedDateRef = useRef("");
   const lastKeyRef = useRef("");
+  /** 目前寫進 SOURCE_ID 的面線（null＝空） */
+  const appliedGeomRef = useRef<{ date: string; key: string; bbox: Bbox } | null>(null);
+  const geomSeqRef = useRef(0);
+  const geomTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const layersReadyRef = useRef(false);
 
   const ensureLayers = useCallback((map: MapboxMap) => {
     if (!map.getSource(SOURCE_ID)) {
       map.addSource(SOURCE_ID, { type: "geojson", data: EMPTY });
       appliedDateRef.current = "";
+      appliedGeomRef.current = null;
     }
     if (!map.getSource(REP_SOURCE_ID)) {
       map.addSource(REP_SOURCE_ID, { type: "geojson", data: EMPTY });
@@ -252,12 +249,48 @@ export function useRoadExcavationLayer(
     const src = map.getSource(SOURCE_ID) as GeoJSONSource | undefined;
     const rep = map.getSource(REP_SOURCE_ID) as GeoJSONSource | undefined;
     if (!src || !rep) return;
-    src.setData({ type: "FeatureCollection", features: day.features });
-    rep.setData(repFeatures(day.features));
+    // 日資料只有代表點 → 進代表點 source；面線 source 換日清空，等 bbox 面線載入
+    rep.setData({ type: "FeatureCollection", features: day.features });
+    src.setData(EMPTY);
+    appliedGeomRef.current = null;
+    geomSeqRef.current++;
     appliedDateRef.current = day.date;
     lastKeyRef.current = "";
     keepLoadingUntilMapIdle(map, `road-excavation-render:${day.date}`, "道路挖掘施工 渲染中", SOURCE_ID);
   }, []);
+
+  /** 畫面在面線縮放以上才抓面線；已套用的範圍涵蓋畫面就不動 */
+  const syncGeom = useCallback((map: MapboxMap) => {
+    const day = dayRef.current;
+    if (!visibleRef.current || !day || appliedDateRef.current !== day.date || day.meta.out_of_range) return;
+    if (map.getZoom() < SWAP_FROM) return;
+    const b = map.getBounds();
+    if (!b) return;
+    const view: Bbox = [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()];
+    const applied = appliedGeomRef.current;
+    if (applied && applied.date === day.date && bboxContains(applied.bbox, view)) return;
+    const date = day.date;
+    const seq = ++geomSeqRef.current;
+    fetchRoadExcavationGeom(date, view)
+      .then((entry: ExcavationGeomEntry) => {
+        // 日期已切換／又發了新請求／圖層已關：丟棄過期回應
+        if (seq !== geomSeqRef.current || activeDateRef.current !== date || entry.date !== date) return;
+        const m = mapRef.current;
+        const src = m?.getSource(SOURCE_ID) as GeoJSONSource | undefined;
+        if (!m || !src || !visibleRef.current) return;
+        const key = geomKey(entry.date, entry.bbox);
+        if (appliedGeomRef.current?.key !== key) {
+          src.setData({ type: "FeatureCollection", features: entry.day.features });
+          appliedGeomRef.current = { date, key, bbox: entry.bbox };
+          lastKeyRef.current = "";
+          keepLoadingUntilMapIdle(m, `road-excavation-geom-render:${key}`, "道路挖掘施工 渲染中", SOURCE_ID);
+        }
+      })
+      .catch((err) => {
+        if (seq !== geomSeqRef.current) return;
+        console.warn(`[RoadExcavation] geom ${date} failed:`, err);
+      });
+  }, [mapRef]);
 
   const applyFilters = useCallback((map: MapboxMap, nowSec: number) => {
     const f = layerFilters(nowSec, optsRef.current.filter);
@@ -279,7 +312,10 @@ export function useRoadExcavationLayer(
         activeDateRef.current = dateStr;
         setRoadExcavationMeta({ date: dateStr, outOfRange: day.meta.out_of_range, error: false, meta: day.meta });
         const map = mapRef.current;
-        if (map && visibleRef.current && ensureLayers(map)) pushData(map);
+        if (map && visibleRef.current && ensureLayers(map)) {
+          pushData(map);
+          syncGeom(map);
+        }
       })
       .catch((err) => {
         if (fetchingRef.current !== dateStr) return;
@@ -288,6 +324,8 @@ export function useRoadExcavationLayer(
         dayRef.current = null;
         activeDateRef.current = "";
         appliedDateRef.current = "";
+        appliedGeomRef.current = null;
+        geomSeqRef.current++;
         setRoadExcavationMeta({ date: dateStr, outOfRange: false, error: true, meta: null });
         const map = mapRef.current;
         if (map) {
@@ -298,7 +336,7 @@ export function useRoadExcavationLayer(
       .finally(() => {
         if (fetchingRef.current === dateStr) fetchingRef.current = "";
       });
-  }, [ensureLayers, pushData, mapRef]);
+  }, [ensureLayers, pushData, syncGeom, mapRef]);
 
   // ── 訂閱 timeStore 日期變化：跨日才載入 ──
   useEffect(() => {
@@ -319,6 +357,7 @@ export function useRoadExcavationLayer(
     if (!ensureLayers(map)) return;
     for (const id of ALL_LAYERS) if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", "visible");
     pushData(map);
+    syncGeom(map);
 
     const tick = (nowSec: number) => {
       const m = mapRef.current;
@@ -331,7 +370,26 @@ export function useRoadExcavationLayer(
     };
     tick(timeStore.getTime());
     return timeStore.subscribeThrottled(500, tick);
-  }, [visible, ensureLayers, pushData, applyFilters, mapRef, mapTick]);
+  }, [visible, ensureLayers, pushData, syncGeom, applyFilters, mapRef, mapTick]);
+
+  // ── 地圖停止移動後（debounce）依畫面 bbox 抓面線；z<面線縮放不抓、已涵蓋不重抓 ──
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !visible) return;
+    const onMoveEnd = () => {
+      if (geomTimerRef.current) clearTimeout(geomTimerRef.current);
+      geomTimerRef.current = setTimeout(() => {
+        geomTimerRef.current = null;
+        const m = mapRef.current;
+        if (m) syncGeom(m);
+      }, GEOM_DEBOUNCE_MS);
+    };
+    map.on("moveend", onMoveEnd);
+    return () => {
+      map.off("moveend", onMoveEnd);
+      if (geomTimerRef.current) { clearTimeout(geomTimerRef.current); geomTimerRef.current = null; }
+    };
+  }, [visible, syncGeom, mapRef, mapTick]);
 
   // ── 狀態／管線／縣市篩選：變動時重設 filter ──
   const filterKey = JSON.stringify(opts.filter ?? NO_FILTER);

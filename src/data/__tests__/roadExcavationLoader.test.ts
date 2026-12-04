@@ -6,7 +6,12 @@ vi.mock("../../lib/supabase", () => ({ supabase: { rpc: (...a: unknown[]) => rpc
 import {
   ROAD_EXCAVATION_CACHE_MAX,
   ROAD_EXCAVATION_CACHE_TTL_MS,
+  ROAD_EXCAVATION_GEOM_CACHE_MAX,
+  bboxContains,
+  expandBbox,
   fetchRoadExcavationDay,
+  fetchRoadExcavationGeom,
+  roadExcavationCachedGeomKeys,
   lastOkBySrc,
   parseExcavationDay,
   resetRoadExcavationCache,
@@ -74,7 +79,7 @@ describe("fetchRoadExcavationDay", () => {
   it("日期變才打 RPC，參數是台北日期且不傳 bbox", async () => {
     rpc.mockResolvedValue(ok(day(0)));
     await fetchRoadExcavationDay(day(0), () => NOW);
-    expect(rpc).toHaveBeenCalledWith("get_road_excavation_day", { p_date: day(0), p_bbox: null });
+    expect(rpc).toHaveBeenCalledWith("get_road_excavation_day", { p_date: day(0), p_bbox: null, p_with_geom: false });
     await fetchRoadExcavationDay(day(0), () => NOW);
     expect(rpc).toHaveBeenCalledTimes(1);
   });
@@ -129,6 +134,83 @@ describe("fetchRoadExcavationDay", () => {
     rpc.mockResolvedValueOnce({ data: null, error: { message: "boom" } });
     await expect(fetchRoadExcavationDay(day(0), () => NOW)).rejects.toThrow(/boom/);
     expect(roadExcavationCachedDates()).toHaveLength(0);
+  });
+});
+
+describe("fetchRoadExcavationGeom（面線，依畫面 bbox）", () => {
+  const poly = { type: "Polygon", coordinates: [[[121.5, 25], [121.6, 25], [121.6, 25.1], [121.5, 25]]] };
+  const ok = (date: string) => ({ data: payload(date, [feat(1, {}, poly)], { with_geom: true }), error: null });
+  const view: [number, number, number, number] = [121.4, 24.9, 121.6, 25.1];
+
+  it("傳 p_with_geom:true 與外擴 25% 的 bbox", async () => {
+    rpc.mockResolvedValue(ok(day(0)));
+    const e = await fetchRoadExcavationGeom(day(0), view, () => NOW);
+    expect(rpc).toHaveBeenCalledWith("get_road_excavation_day", {
+      p_date: day(0),
+      p_bbox: [121.35, 24.85, 121.65, 25.15],
+      p_with_geom: true,
+    });
+    expect(e.bbox).toEqual(expandBbox(view));
+    expect(e.day.features[0]!.geometry.type).toBe("Polygon");
+    expect(e.day.meta.with_geom).toBe(true);
+  });
+
+  it("畫面仍在已抓範圍內 → 命中快取不重抓；超出才重抓", async () => {
+    rpc.mockResolvedValue(ok(day(0)));
+    await fetchRoadExcavationGeom(day(0), view, () => NOW);
+    await fetchRoadExcavationGeom(day(0), [121.42, 24.92, 121.62, 25.12], () => NOW);
+    expect(rpc).toHaveBeenCalledTimes(1);
+    await fetchRoadExcavationGeom(day(0), [121.7, 24.9, 121.9, 25.1], () => NOW);
+    expect(rpc).toHaveBeenCalledTimes(2);
+  });
+
+  it("不同日期不共用快取；TTL 到期重抓", async () => {
+    rpc.mockImplementation((_n: string, a: { p_date: string }) => Promise.resolve(ok(a.p_date)));
+    let t = NOW;
+    await fetchRoadExcavationGeom(day(0), view, () => t);
+    await fetchRoadExcavationGeom(day(1), view, () => t);
+    expect(rpc).toHaveBeenCalledTimes(2);
+    t += ROAD_EXCAVATION_CACHE_TTL_MS + 1;
+    await fetchRoadExcavationGeom(day(0), view, () => t);
+    expect(rpc).toHaveBeenCalledTimes(3);
+  });
+
+  it("同 key 併發共用一次請求；最多保留 4 筆", async () => {
+    rpc.mockResolvedValue(ok(day(0)));
+    await Promise.all([fetchRoadExcavationGeom(day(0), view, () => NOW), fetchRoadExcavationGeom(day(0), view, () => NOW)]);
+    expect(rpc).toHaveBeenCalledTimes(1);
+    for (let i = 1; i <= ROAD_EXCAVATION_GEOM_CACHE_MAX + 1; i++) {
+      await fetchRoadExcavationGeom(day(0), [120 + i, 22, 120.1 + i, 22.1], () => NOW);
+    }
+    expect(roadExcavationCachedGeomKeys()).toHaveLength(ROAD_EXCAVATION_GEOM_CACHE_MAX);
+  });
+
+  it("race：兩個請求先後回來，呼叫端以 entry.date 判斷可丟棄舊日期回應", async () => {
+    let resolveA!: (v: unknown) => void;
+    rpc.mockImplementationOnce(() => new Promise((r) => { resolveA = r; }));
+    rpc.mockImplementationOnce(() => Promise.resolve(ok(day(1))));
+    const a = fetchRoadExcavationGeom(day(0), view, () => NOW);
+    const b = await fetchRoadExcavationGeom(day(1), view, () => NOW);
+    resolveA(ok(day(0)));
+    const ea = await a;
+    expect(b.date).toBe(day(1));
+    expect(ea.date).toBe(day(0));
+    expect(ea.date).not.toBe(b.date);
+  });
+
+  it("超出回看範圍不打 RPC；RPC 錯誤丟例外且不進快取", async () => {
+    const e = await fetchRoadExcavationGeom(day(7), view, () => NOW);
+    expect(rpc).not.toHaveBeenCalled();
+    expect(e.day.meta.out_of_range).toBe(true);
+    rpc.mockResolvedValueOnce({ data: null, error: { message: "boom" } });
+    await expect(fetchRoadExcavationGeom(day(0), view, () => NOW)).rejects.toThrow(/boom/);
+    expect(roadExcavationCachedGeomKeys()).toHaveLength(0);
+  });
+
+  it("bbox 工具：外擴夾在經緯度範圍內、包含判斷", () => {
+    expect(expandBbox([-179, -89, 179, 89])).toEqual([-180, -90, 180, 90]);
+    expect(bboxContains([0, 0, 10, 10], [1, 1, 9, 9])).toBe(true);
+    expect(bboxContains([0, 0, 10, 10], [1, 1, 11, 9])).toBe(false);
   });
 });
 
