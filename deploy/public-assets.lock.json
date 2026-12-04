@@ -9097,6 +9097,20 @@
    "s3_key": "deploy-assets/world/jp_ski_runs_osm.pmtiles"
   },
   {
+   "path": "public/world/jp_snow_normals_1km.pmtiles",
+   "bytes": 28403528,
+   "sha256": "a08cb1332985aa0f5721c27a4a0614e3da56a8f77963e0693d9dc8e4c859db0e",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/jp_snow_normals_1km.pmtiles"
+  },
+  {
+   "path": "public/world/jp_snow_station_seasonal_max.pmtiles",
+   "bytes": 2079847,
+   "sha256": "a2b5c07206310bd3de56d02930d7dfab41760e09c842ca7073dfd91cc05710db",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/jp_snow_station_seasonal_max.pmtiles"
+  },
+  {
    "path": "public/world/jp_stations.geojson",
    "bytes": 7590867,
    "sha256": "42620b145c30624706f4091237d74d96fc72db181061fd1372baa65b387bd275",

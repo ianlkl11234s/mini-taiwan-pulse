@@ -1,5 +1,5 @@
 {
-  "count": 111,
+  "count": 113,
   "gisLayers": {
     "jmaAmedas": {
       "layers": [
@@ -424,6 +424,18 @@
         "jp-ski-runs-unknown-line"
       ],
       "type": "jpSkiRuns"
+    },
+    "jpSnowNormals1km": {
+      "layers": [
+        "jp-snow-normals-fill"
+      ],
+      "type": "jpSnowNormals1km"
+    },
+    "jpSnowStationSeasonal": {
+      "layers": [
+        "jp-snow-station-circle"
+      ],
+      "type": "jpSnowStationSeasonal"
     },
     "jpStations": {
       "layers": [
@@ -9135,6 +9147,11 @@
         ]
       },
       {
+        "label": "依現在雪況上色",
+        "type": "toggle",
+        "value": false
+      },
+      {
         "label": "透明度 0.85",
         "max": 1,
         "min": 0.1,
@@ -9302,6 +9319,92 @@
         "step": 0.05,
         "value": 0.9,
         "valueText": "0.90"
+      }
+    ],
+    "jpSnowNormals1km": [
+      {
+        "label": "月份",
+        "options": [
+          {
+            "label": "年（全年最深）",
+            "value": "snow_annual"
+          },
+          {
+            "label": "12 月",
+            "value": "snow_dec"
+          },
+          {
+            "label": "1 月",
+            "value": "snow_jan"
+          },
+          {
+            "label": "2 月",
+            "value": "snow_feb"
+          },
+          {
+            "label": "3 月",
+            "value": "snow_mar"
+          }
+        ],
+        "type": "select",
+        "value": "snow_annual"
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "jpSnowStationSeasonal": [
+      {
+        "label": "顯示",
+        "options": [
+          {
+            "label": "指定的冬",
+            "value": "season"
+          },
+          {
+            "label": "歷年紀錄最大",
+            "value": "record"
+          },
+          {
+            "label": "最近 30 季平均",
+            "value": "mean30"
+          }
+        ],
+        "type": "select",
+        "value": "season"
+      },
+      {
+        "label": "冬季 2025/26",
+        "max": 2026,
+        "min": 1880,
+        "name": "冬季",
+        "step": 1,
+        "value": 2026,
+        "valueText": "2025/26"
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "jpStations": [

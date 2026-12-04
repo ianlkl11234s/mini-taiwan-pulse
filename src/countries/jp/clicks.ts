@@ -2,6 +2,7 @@
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
 import type { GisLayerEntry } from "../../map/gisClickRegistry";
 import { JP_SKI_FILL_CLICKS, JP_SKI_LINE_CLICKS } from "./jpSkiLayers";
+import { JP_SNOW_NORMALS_CLICKS, JP_SNOW_STATION_CLICKS } from "./jpSnowHistoryLayers";
 import { JP_SKIMAP_CLICKS } from "./jpSkimapOwner";
 import { JP_FOREST_CLICKS } from "./jpForestOsm";
 
@@ -87,6 +88,7 @@ export const JP_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   4: [
   ...JP_SKIMAP_CLICKS, // 站主限定 Skimap.org 雪場點
   ...JP_SKI_LINE_CLICKS, // 滑雪點、線
+  ...JP_SNOW_STATION_CLICKS, // 測站逐冬最深積雪（點）
   ...JP_SKI_FILL_CLICKS, // 滑雪場範圍面：小面，排在自然公園等大面之前（雪場多在國立公園內）
   // 日本 Japan 面層：小面 → 大面，排在**所有點層之後**（車站 / 宗教三源 / 學校 / 鐵道線）。
   // ⚠️ 縣界 fill 覆蓋全日本且 tab 開啟時預設開，若排在點層之前會吃掉所有點擊
@@ -109,6 +111,7 @@ export const JP_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   // ⚠️ 縣界 tab 開啟時預設開且與網格同樣無縫鋪滿全日本；若人口網格排在行政區界後，
   // first-hit-wins 會由縣界吃掉每一次點擊。
   { layers: ["jp-population-mesh-fill"], type: "jpPopulationMesh1km" },
+  ...JP_SNOW_NORMALS_CLICKS, // 最深積雪平年值 1 km 格
   ],
   6: [
   { layers: ["jp-admin-municipality-fill"], type: "jpAdminBoundaries" },
