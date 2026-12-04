@@ -229,6 +229,13 @@ export const COUNTRY_PACK_CONFIG: Record<string, CountryPackConfig> = {
     rename: {},
     keyType: "LuDataKey",
   },
+  AT: {
+    dir: "at",
+    nameZh: "奧地利",
+    dedicated: [],
+    rename: {},
+    keyType: "AtDataKey",
+  },
   JP: {
     dir: "jp",
     nameZh: "日本",
