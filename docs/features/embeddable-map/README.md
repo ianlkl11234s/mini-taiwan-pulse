@@ -263,6 +263,8 @@ aws s3 sync public/embed-snapshots/ "s3://$S3_BUCKET/deploy-assets/embed-snapsho
 
 ⚠️ 尚待處理：Cloudflare 對 `/base_map/` 與 `/embed-snapshots/` 的快取規則（EM-13）。
 
+**🔒 永久保留（站主 2026-12-04 決定）**：`embed-snapshots/` 底下的日期快照**不清理、不改內容**（S3 正本與 R2 都不刪）。外部網站與本站文章會用固定日期嵌入（例如 Taiwan.md 用 `date=2026-08-06`，見下方「外部嵌入實例」），刪掉或覆寫就會讓別人的文章壞掉。外部在用的快照登記在 `deploy/public-assets.lock.json`，每日資產檢查會發現被誤刪；新增外部在用的日期時，照同樣方式 `build-public-assets-lock.py add`。整理孤兒資產時要排除這個資料夾。
+
 ## 驗收紀錄
 
 - `npx tsc -b` 綠 / **311 tests** 綠（EM 系列新增 ~60）
