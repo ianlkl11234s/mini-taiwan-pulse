@@ -106,8 +106,8 @@ export const JP_SNOW_HISTORY_SOURCE_INFO: Record<JpSnowHistoryKey, LayerSourceIn
   },
 };
 export const JP_SNOW_HISTORY_HEADER_LABELS: Record<JpSnowHistoryKey, string> = {
-  jpSnowStationSeasonal: "測站逐冬最深積雪 観測所別 冬の最深積雪",
-  jpSnowNormals1km: "最深積雪平年值（1 km） 最深積雪 平年値メッシュ",
+  jpSnowStationSeasonal: "測站逐冬最深積雪",
+  jpSnowNormals1km: "最深積雪平年值（1 km）",
 };
 
 // ───────── 圖層（host） ─────────
