@@ -159,6 +159,12 @@ export function useFreewayCmsReplayLayer(
     wantDateRef.current = date;
     const index = indexRef.current;
     if (!index || !date) return;
+    // 換日：先丟掉上一天的資料與幾何（否則載入期間／失敗後會拿 B 日時刻去染 A 日的看板）
+    if (dayRef.current && dayRef.current.date !== date) {
+      dayRef.current = null;
+      const map = mapRef.current;
+      if (map) applyGeometry(map);
+    }
     const p = fetchFreewayCmsDay(index, date);
     if (!p) {
       dayRef.current = null;
@@ -180,7 +186,10 @@ export function useFreewayCmsReplayLayer(
     }).catch((err: unknown) => {
       if (wantDateRef.current !== date) return;
       console.warn("[FreewayCmsReplay] day load failed", err);
-      if (isMain) setFreewayCmsState({ status: { state: "error", message: err instanceof Error ? err.message : String(err) } });
+      dayRef.current = null;
+      if (isMain) setFreewayCmsState({ status: { state: "error", message: err instanceof Error ? err.message : String(err) }, day: null });
+      const map = mapRef.current;
+      if (map) applyGeometry(map);
     });
   }, [applyGeometry, ensureLayers, flush, isMain, mapRef]);
 
@@ -237,6 +246,24 @@ export function useFreewayCmsReplayLayer(
     map.on("styledata", onStyle);
     const unsubSlot = subscribeLongTermSlot(() => { const m = mapRef.current; if (m) flush(m, false); });
     return () => { map.off("styledata", onStyle); unsubSlot(); };
+  }, [visible, applyGeometry, ensureLayers, flush, mapRef, mapTick]);
+
+  // ── 換底圖（map.setStyle）會清掉自建 source／layer：style.load 後重建，並重套幾何、feature-state、可見性 ──
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !visible) return;
+    const rebuild = () => {
+      if (!ensureLayers(map)) return;
+      for (const id of ALL_LAYERS) map.setLayoutProperty(id, "visibility", "visible");
+      lastKeyRef.current = "";
+      appliedRef.current = new Map();
+      if (dayRef.current) {
+        applyGeometry(map);
+        flush(map, true);
+      }
+    };
+    map.on("style.load", rebuild);
+    return () => { map.off("style.load", rebuild); };
   }, [visible, applyGeometry, ensureLayers, flush, mapRef, mapTick]);
 
   // ── 透明度、大小 ──
