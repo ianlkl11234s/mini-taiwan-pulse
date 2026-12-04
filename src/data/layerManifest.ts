@@ -3110,26 +3110,6 @@ const STATIC_LAYER_MANIFEST = {
     topics: ["通訊", "網際網路", "IXP", "全球"],
   },
 
-  anfrWirelessSites: {
-    key: "anfrWirelessSites",
-    country: "FR", section: { theme: "通訊", group: "官方無線站點 Official Wireless Sites" },
-    ...layerName({ zh: "法國 ANFR 5G 3500 無線站點概覽", alt: "France ANFR 5G 3500 Overview" }),
-    expandable: true,
-    color: "#F97316",
-    icon: Radio,
-    upstream: {
-      status: "verified",
-      datasets: [{ datasetId: "anfr_wireless_sites", confidence: "HIGH" }],
-    },
-    dataClass: "A",
-    source: { kind: "geojson", sourceId: "anfr-wireless-sites", url: "./geo/anfr_wireless_sites.geojson" },
-    legend: "anfrWirelessSites",
-    popup: "anfrWirelessSite",
-    params: { count: 2, kinds: ["slider", "slider"] },
-    description: "ANFR 5G NR 3500 技術上可運作站點 8,000／33,761 筆概覽抽樣（法國）",
-    topics: ["通訊", "行動網路", "5G", "全球"],
-  },
-
   osmCommunicationSites: {
     key: "osmCommunicationSites",
     country: "WORLD", section: { theme: "全球通訊 Global Communications", group: "群眾無線站點 Crowdsourced Wireless Sites" },
