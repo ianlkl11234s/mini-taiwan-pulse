@@ -123,15 +123,12 @@ function circlePaint(o: number, scale: number, isDark: boolean) {
 }
 
 function repOpacity(o: number) {
-  // 代表點（z7–z12）在 z12.5–z13.5 淡出，改由面／線承接
-  const fade = (v: number) => ["interpolate", ["linear"], ["zoom"], SWAP_FROM, v, SWAP_TO, 0] as unknown as ExpressionSpecification;
+  // 代表點（z7–z12）在 z12.5–z13.5 淡出，改由面／線承接。
+  // Mapbox 規定 zoom 只能在最外層 interpolate／step 當輸入，所以「狀態 match」要放在各 stop 的輸出裡，不能包在 interpolate 外面
+  const at = (k: number) => statusCase(0.95 * k * o, 0.95 * PERMITTED_FACTOR * k * o, 0);
   return {
-    "circle-opacity": statusCase(
-      ["interpolate", ["linear"], ["zoom"], SWAP_FROM, 0.95 * o, SWAP_TO, 0],
-      ["interpolate", ["linear"], ["zoom"], SWAP_FROM, 0.95 * PERMITTED_FACTOR * o, SWAP_TO, 0],
-      0,
-    ),
-    "circle-stroke-opacity": fade(o),
+    "circle-opacity": ["interpolate", ["linear"], ["zoom"], SWAP_FROM, at(1), SWAP_TO, at(0)] as unknown as ExpressionSpecification,
+    "circle-stroke-opacity": ["interpolate", ["linear"], ["zoom"], SWAP_FROM, o, SWAP_TO, 0] as unknown as ExpressionSpecification,
   };
 }
 
