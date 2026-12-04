@@ -75,7 +75,7 @@ export const JP_SNOW_HISTORY_MANIFEST = {
     upstream: {
       status: "catalog_missing", datasets: [],
       processing: "国土数値情報 G02-22（氣象廳メッシュ平年値 2020，1991–2020）最深積雪 12／1／2／3 月與年 → 面 PMTiles z3–10，271,238 格（>0）；缺值 999999 不畫；analytics pipelines/climate/jp_snow_history/",
-      note: "国土数値情報（平年値メッシュ）：非商用。DISPLAY_ONLY（不入分析倉庫）。九州、四國西部以南原始資料未涵蓋，不是無雪",
+      note: "国土数値情報（平年値メッシュ）：非商用。DISPLAY_ONLY（不入分析倉庫）。約北緯 34.7 度以南（四國全域、紀伊半島、九州等）原始資料未提供，未涵蓋，不是沒有雪",
     },
     dataClass: "D",
     source: { kind: "custom", note: `useGbPmtilesLayers 自建 mapbox-pmtiles source；source-layer=${JP_SNOW_NORMALS_SOURCE_LAYER}，minzoom=3 maxzoom=10`, staticAssets: [`./world/${JP_SNOW_NORMALS_FILE}`] },
@@ -100,7 +100,7 @@ export const JP_SNOW_HISTORY_SOURCE_INFO: Record<JpSnowHistoryKey, LayerSourceIn
   jpSnowNormals1km: {
     org: st(KSJ_ORG), license: st(l3("国土数値情報（平年値メッシュ）：非商用", "National Land Numerical Information (normals mesh): non-commercial", "国土数値情報（平年値メッシュ）：非商用")),
     url: "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-G02-2022.html", asOf: "1991–2020 平年值",
-    attribution: [st(l3("出典：国土交通省 国土数値情報（平年値メッシュデータ G02-22）を加工して作成。非商用・僅展示（不進分析倉庫）。九州、四國西部以南原始資料未涵蓋", "Source: MLIT National Land Numerical Information (normals mesh G02-22), processed. Non-commercial; display only (not in the analysis warehouse). Original data does not cover Kyushu and western Shikoku southward", "出典：国土交通省 国土数値情報（平年値メッシュデータ G02-22）を加工して作成。非商用・表示のみ。九州・四国西部以南は原典に未収録"))],
+    attribution: [st(l3("出典：国土交通省 国土数値情報（平年値メッシュデータ G02-22）を加工して作成。非商用・僅展示（不進分析倉庫）。約北緯 34.7 度以南（四國全域、紀伊半島、九州、近畿南部等）原始資料未提供；未涵蓋，不是沒有雪", "Source: MLIT National Land Numerical Information (normals mesh G02-22), processed. Non-commercial; display only (not in the analysis warehouse). The source has no data south of about 34.7°N (all of Shikoku, Kii Peninsula, Kyushu, southern Kinki); not covered, not “no snow”", "出典：国土交通省 国土数値情報（平年値メッシュデータ G02-22）を加工して作成。非商用・表示のみ。北緯34.7度付近以南（四国全域・紀伊半島・九州・近畿南部など）は原典に未収録。未涵蓋であり雪がないわけではない"))],
     restrictions: [{ kind: "nonCommercial", text: st(l3("国土数値情報（平年値メッシュ）：非商用（ダウンロードサービス利用規約）", "National Land Numerical Information (normals mesh): non-commercial use only", "国土数値情報（平年値メッシュ）：非商用（ダウンロードサービス利用規約）")) }],
     from: "legend",
   },
@@ -142,8 +142,8 @@ function useNormalsLayer(deps: Parameters<LayerHostComponent>[0]["deps"], opacit
   const isDark = deps.isDarkTheme;
   const filter = gbAllOf(jpSnowNormalsFilter(modeIdx));
   const fillPaint = () => hookFillPaint("jpSnowNormals1km", NORMALS_LAYER_ID,
-    { "fill-color": jpSnowNormalsColor(modeIdx), "fill-opacity": clamp01(opacity) },
-    { "fill-color": jpSnowNormalsColor(modeIdx), "fill-opacity": JP_SNOW_NORMALS_OPACITY }, isDark);
+    { "fill-color": jpSnowNormalsColor(modeIdx), "fill-opacity": clamp01(opacity), "fill-antialias": false },
+    { "fill-color": jpSnowNormalsColor(modeIdx), "fill-opacity": JP_SNOW_NORMALS_OPACITY, "fill-antialias": false }, isDark);
   useGbPmtilesLayers(deps.mapRef, NORMALS_SOURCE, visible, (): LayerBuild[] => [{
     id: NORMALS_LAYER_ID,
     // 1 km 格約 27 萬格，不畫外框（會糊成灰）；缺值與 0 用 filter 排除
@@ -184,7 +184,7 @@ const LEGEND_T = {
   stationNote: l3("圓越大最深積雪越深；單位 cm。寒候年（8/1–7/31），標籤如 2025/26。", "Larger circle = deeper maximum snow; cm. Cold season (Aug 1–Jul 31), labelled like 2025/26.", "円が大きいほど最深積雪が深い（cm）。寒候年（8/1〜7/31）、表記は 2025/26 のように。"),
   stationSrc: l3("出典：気象庁ホームページ（過去の気象データ）を加工して作成", "Source: JMA website (past weather data), processed", "出典：気象庁ホームページ（過去の気象データ）を加工して作成"),
   normalsNote: l3("1991–2020 平年值，不是某年實況。", "1991–2020 normals, not a particular year.", "1991〜2020 年の平年値で、特定の年の実況ではない。"),
-  normalsGap: l3("無色＝平年無積雪，或原始資料未涵蓋（九州、四國西部以南原始資料未涵蓋）", "No colour = no snow in the normal, or not covered by the source (Kyushu and western Shikoku southward are not covered)", "無色＝平年は積雪なし、または原典未収録（九州・四国西部以南は原始資料未涵蓋）"),
+  normalsGap: l3("無色＝平年無積雪，或原始資料未涵蓋（約北緯 34.7 度以南，含四國全域、紀伊半島、九州、近畿南部等，原始資料未提供；未涵蓋，不是沒有雪）", "No colour = no snow in the normal, or not covered by the source (not covered south of about 34.7°N: Shikoku, Kii Peninsula, Kyushu…; not “no snow”)", "無色＝平年は積雪なし、または原典未収録（北緯34.7度付近以南は原典未収録。未涵蓋であり雪がないわけではない）"),
   normalsLicense: l3("国土数値情報（平年値メッシュ）：非商用　僅展示（DISPLAY_ONLY）", "National Land Numerical Information (normals mesh): non-commercial — display only", "国土数値情報（平年値メッシュ）：非商用　表示のみ（DISPLAY_ONLY）"),
   normalsSrc: l3("出典：国土交通省 国土数値情報（平年値メッシュデータ G02-22）を加工して作成", "Source: MLIT National Land Numerical Information (normals mesh G02-22), processed", "出典：国土交通省 国土数値情報（平年値メッシュデータ G02-22）を加工して作成"),
 };
@@ -321,7 +321,7 @@ export const JpSnowNormals1kmPanel: FC<{ props: Record<string, unknown> }> = ({ 
     })}
     <PopupDetails summary={L(POPUP_T.detail)}>
       <div style={{ fontSize: FONT_SIZE.xs, color: t.textDim, lineHeight: 1.45 }}>
-        {L(l3("「—」＝這格該月沒有平年值（不是 0）。九州、四國西部以南原始資料未涵蓋。", "“—” = no normal for this month in this cell (not zero). Kyushu and western Shikoku southward are not covered by the source.", "「—」＝この格子のこの月は平年値なし（0 ではない）。九州・四国西部以南は原典未収録。"))}
+        {L(l3("「—」＝這格該月沒有平年值（不是 0）。約北緯 34.7 度以南（四國全域、紀伊半島、九州、近畿南部等）原始資料未提供；未涵蓋，不是沒有雪。", "“—” = no normal for this month in this cell (not zero). The source has no data south of about 34.7°N (Shikoku, Kii Peninsula, Kyushu…); not covered, not “no snow”.", "「—」＝この格子のこの月は平年値なし（0 ではない）。北緯34.7度付近以南は原典未収録。未涵蓋であり雪がないわけではない。"))}
       </div>
     </PopupDetails>
     <SourceFooter props={{ source_org: L(KSJ_ORG), source_url: "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-G02-2022.html", license: L(LEGEND_T.normalsLicense) }} />

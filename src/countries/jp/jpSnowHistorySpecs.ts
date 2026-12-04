@@ -73,7 +73,7 @@ export const JP_SNOW_NORMALS_FIELDS = [
 export const JP_SNOW_NORMALS_MAXZOOM = 10;
 export const jpSnowNormalsValue = (modeIdx: number): Expr => ["to-number", ["coalesce", ["get", JP_SNOW_NORMALS_FIELDS[modeIdx]?.value ?? "snow_annual"], 0], 0];
 export const jpSnowNormalsColor = (modeIdx: number): Expr => jpSnowBandColor(jpSnowNormalsValue(modeIdx));
-/** 缺值與 0 不畫（0＝平年無積雪；缺值＝原典沒有此格，九州、四國西部以南）。 */
+/** 缺值與 0 不畫（0＝平年無積雪；缺值＝原典沒有此格，約北緯 34.7 度以南）。 */
 export const jpSnowNormalsFilter = (modeIdx: number): Expr => [">", jpSnowNormalsValue(modeIdx), 0];
 
 export const JP_SNOW_STATION_OPACITY = 0.9;
