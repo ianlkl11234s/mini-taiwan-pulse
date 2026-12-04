@@ -278,6 +278,7 @@ export type ExpandableLayerKey =
   | "transitAlerts"
   | "safetyAlerts"
   | "roadEvents"
+  | "roadExcavation"
   | "roadCongestion"
   | "freewayGantryReplay"
   | "freewayCmsReplay"
@@ -869,7 +870,7 @@ export interface FeatureInfo {
     | "fire119Live" | "pbsRoadEventsLive"
     | "dengueCluster" | "navNotice" | "tideSwellAlert"
     | "aisstreamVessel" | "gfwVesselPresence" | "gfwHourlyGrid" | "gfwHourlyTrack" | "gfwFishingEffort" | "gfwDarkVessel"
-    | "roadEvent" | "roadCongestion" | "freewayCongestion" | "freewayGantryReplay" | "freewayCmsReplay"
+    | "roadEvent" | "roadExcavation" | "roadCongestion" | "freewayCongestion" | "freewayGantryReplay" | "freewayCmsReplay"
     | "provincialRoad" | "highway" | "cyclingRoute" | "railRoutes"
     | "fireEvent" | "fireStation" | "fireHydrant" | "fireIsochrone"
     | "livestockFarm" | "livestockSlaughter" | "livestockFeed" | "livestockMarket"
@@ -1666,6 +1667,7 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   transitAlerts: boolean;
   safetyAlerts: boolean;
   roadEvents: boolean;    // TDX 即時路況（live_freeway/highway/city + event_city 預告）
+  roadExcavation: boolean; // 道路挖掘施工（許可型：核准期間、管線種類、施工範圍面；get_road_excavation_day）
   /** 國道車速回放（FWY-1）：ETC 門架間 5 分鐘車速＋門架車流量，每日一包、跟時間軸 */
   freewayGantryReplay: boolean;
   /** 國道看板文字回放（FWY-5）：CMS 看板每 10 分鐘快照的訊息類別＋文字，每日一包、跟長期時間條 */

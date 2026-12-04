@@ -387,6 +387,20 @@ export const LAYER_SOURCE_INFO_DATA: Record<string, LayerSourceInfo> = extensibl
   freewayGantryReplay: { org: "交通部高速公路局「交通資料庫」", license: "政府資料開放授權條款－第 1 版", url: "https://tisvcloud.freeway.gov.tw/history/TDCS/", attribution: ["© OpenStreetMap contributors"], notes: ["線形：OpenStreetMap（ODbL 1.0）；門架座標：高公局國道計費門架座標及里程牌價表"], from: "legend" },
   freewayCmsReplay: { org: "交通部高速公路局「交通資料庫」motc20 CMS", license: "政府資料開放授權條款－第 1 版", url: "https://tisvcloud.freeway.gov.tw/history/motc20/CMS/", notes: ["每 10 分鐘抽一個快照（看板會輪播，只抓到輪到的那一則）；看板座標用當天 CMS 靜態檔，座標缺漏的看板不畫", "類別碼為高公局原始 Message/Type，官方代碼表未取得，名稱依內容歸納"], from: "legend" },
   roadCongestion: { org: "公路局（THB）+ 各縣市府，由 TDX 統一介接", license: "OGDL-Taiwan-1.0", url: "https://1968.freeway.gov.tw/", from: "catalog" },
+  roadExcavation: {
+    org: {
+      "zh-TW": "交通部公路局、臺北市政府工務局、新北市政府工務局、臺中市政府建設局、屏東縣政府工務處、高雄市政府工務局",
+      en: "Highway Bureau (MOTC); public works departments of Taipei, New Taipei, Taichung, Pingtung County and Kaohsiung",
+      ja: "交通部公路局、台北市・新北市・台中市・屏東県・高雄市の工務担当部局",
+    },
+    license: {
+      "zh-TW": "政府資料開放授權條款第 1 版（高雄、屏東端點未另標）",
+      en: "Open Government Data License v1.0 (Kaohsiung and Pingtung endpoints do not state a license)",
+      ja: "政府データ開放ライセンス第1版（高雄・屏東のエンドポイントは明記なし）",
+    },
+    url: "https://data.gov.tw/",
+    from: "catalog",
+  },
   roadEvents: { org: "高速公路局 / 公路局 / 各縣市道管中心 → 交通部 TDX", license: "政府資料開放授權條款 1.0（OGDL-Taiwan-1.0）", url: "https://tdx.transportdata.tw/api-service/swagger", from: "catalog" },
   safetyAlerts: { org: "國家災害防救科技中心（NCDR, National Science and Technology Center for Disaster Reduction）", license: "政府公開告警訊息（CAP-TW）", url: "https://alerts.ncdr.nat.gov.tw/JSONAtomFeeds.ashx", from: "catalog" },
   sandGravelPlants: { org: { "zh-TW": "經濟部地質調查及礦業管理中心", en: { key: "enum.atlasOrg.gsmb" }, ja: { key: "enum.atlasOrg.gsmb" } }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/32708", asOf: "2026-09-11", from: "popup" },

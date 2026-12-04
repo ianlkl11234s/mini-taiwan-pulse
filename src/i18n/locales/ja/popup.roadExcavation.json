@@ -1,0 +1,23 @@
+{
+  "popup.roadExcavation.title": "道路掘削工事",
+  "popup.roadExcavation.status": "施工状況",
+  "popup.roadExcavation.pipe": "管の種類",
+  "popup.roadExcavation.purpose": "用途",
+  "popup.roadExcavation.applicant": "申請者",
+  "popup.roadExcavation.contractor": "施工業者",
+  "popup.roadExcavation.approved": "許可期間",
+  "popup.roadExcavation.pastEnd": "許可期間は終了していますが、出典では本日も施工中と記載されています",
+  "popup.roadExcavation.hours": "施工時間",
+  "popup.roadExcavation.size": "長さ・幅・面積",
+  "popup.roadExcavation.length": "長さ {value} m",
+  "popup.roadExcavation.width": "幅 {value} m",
+  "popup.roadExcavation.area": "面積 {value} m²",
+  "popup.roadExcavation.permitNo": "許可番号",
+  "popup.roadExcavation.dataTime": "データ時刻",
+  "popup.roadExcavation.src.thb": "交通部公路局",
+  "popup.roadExcavation.src.tpe": "台北市政府工務局",
+  "popup.roadExcavation.src.ntpc": "新北市政府工務局",
+  "popup.roadExcavation.src.txg": "台中市政府建設局",
+  "popup.roadExcavation.src.pthg": "屏東県政府工務処",
+  "popup.roadExcavation.src.khh": "高雄市政府工務局"
+}
