@@ -4,8 +4,10 @@ import type { FrPopupType } from "./popupTypes";
 import type { FC } from "react";
 import type { PanelProps } from "../../components/featureInfo/registry";
 import { AnfrWirelessSitePanel } from "../../components/featureInfo/infraPanels";
+import { FR_DATA_PANELS } from "./frPanels";
 
 export const FR_PACK_PANELS = {
   anfrWirelessSite: AnfrWirelessSitePanel,
+  ...FR_DATA_PANELS,
   // <codemod:append FR_PACK_PANELS>
 } satisfies Partial<Record<FrPopupType, FC<PanelProps>>>;

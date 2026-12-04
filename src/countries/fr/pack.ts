@@ -8,6 +8,7 @@ import { FR_PACK_HEADER_LABELS } from "./headerLabels";
 import { FR_PACK_LEGEND_SLOTS } from "./legends";
 import { FR_PACK_CLICK_SLOTS } from "./clicks";
 import { FR_PACK_OVERLAY_SLOTS } from "./overlays";
+import { FR_PACK_HOST_SLOTS } from "./hosts";
 
 const pack: CountryPack = {
   country: "FR",
@@ -22,6 +23,7 @@ const pack: CountryPack = {
     legends: FR_PACK_LEGEND_SLOTS,
     gisClickLayers: FR_PACK_CLICK_SLOTS,
     overlays: FR_PACK_OVERLAY_SLOTS,
+    layerHosts: FR_PACK_HOST_SLOTS,
   },
 };
 

@@ -376,6 +376,24 @@ describe("countries", () => {
     expect(countryForPoint(lng, lat)).not.toBe("CH");
   });
 
+  // 法國第 0 波（2026-12-05）：判國框改為 374 個（IGN ADMIN EXPRESS 市鎮格網），本土邊境城鎮與 5 個海外省都判 FR；
+  // 日內瓦、巴塞爾一帶的瑞士市鎮、盧森堡、摩納哥、安道爾、西班牙對岸不判 FR（舊框誤含 12 個瑞士市鎮、漏 Hendaye 與 Annemasse）
+  it.each([
+    ["Hendaye", -1.77, 43.36], ["Annemasse", 6.24, 46.19], ["Saint-Louis（巴塞爾旁）", 7.56, 47.59], ["Menton", 7.5, 43.775],
+    ["Thionville", 6.17, 49.36], ["Wissembourg", 7.945, 49.037], ["Bonifacio", 9.16, 41.39], ["Ferney-Voltaire", 6.11, 46.255],
+    ["Pointe-à-Pitre（瓜地洛普）", -61.53, 16.24], ["Fort-de-France（馬丁尼克）", -61.07, 14.61], ["Cayenne（法屬圭亞那）", -52.33, 4.94],
+    ["Saint-Denis（留尼旺）", 55.45, -20.88], ["Mamoudzou（馬約特）", 45.23, -12.78],
+  ] as const)("%s 屬於法國", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).toBe("FR");
+  });
+  it.each([
+    ["Chancy（瑞士）", 5.97, 46.15], ["Avully（瑞士）", 6.0, 46.17], ["Genève（瑞士）", 6.14, 46.2], ["Basel（瑞士）", 7.59, 47.56],
+    ["Le Noirmont（瑞士）", 6.96, 47.22], ["Luxembourg", 6.13, 49.61], ["Monaco", 7.42, 43.735], ["Andorra la Vella", 1.52, 42.51],
+    ["Irún（西班牙）", -1.79, 43.34], ["Kehl（德國）", 7.82, 48.57],
+  ] as const)("%s 不屬於法國", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).not.toBe("FR");
+  });
+
   // 盧森堡第 0 波（2026-12-01）：判國框 74 個、格網涵蓋 99.41%；邊境城鎮也要判成 LU，對岸德、法、比城鎮不判成 LU
   it.each([
     ["Luxembourg", 6.13, 49.61], ["Esch-sur-Alzette", 5.98, 49.495], ["Schengen", 6.365, 49.47], ["Wasserbillig", 6.5, 49.715],

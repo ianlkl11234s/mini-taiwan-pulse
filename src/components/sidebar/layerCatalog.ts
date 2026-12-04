@@ -296,7 +296,19 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     "林業",
   ],
   FR: [
-    // 法國（2026-10-28）
+    // 法國（2026-10-28 通訊；2026-12-05 第 0–6 波，title 沿用台灣主題中文短名，比照盧森堡）
+    "底圖",
+    "人口社經",
+    "交通",
+    "能源",
+    "災害",
+    "水資源",
+    "自然保育",
+    "教育",
+    "醫療",
+    "執法治安",
+    "文化",
+    "殯葬",
     FRANCE_TELECOM_THEME_TITLE,
   ],
   KR: [
@@ -2953,7 +2965,122 @@ const THEME_CATALOG: ThemeDef[] = [
 
   // ───────────────────────────────────────────────────────────────
   // 🇫🇷 法國（2026-10-28 國家主體化 §8：ANFR 自世界「全球通訊」移入；title 照日本做法用中文短名）
+  // 2026-12-05 第 0–6 波 34 層（本土＋5 海外省，101 省；規格在 src/countries/fr/frDataLayers.ts）
   // ───────────────────────────────────────────────────────────────
+  {
+    title: "底圖",
+    country: "FR",
+    defaultCollapsed: true,
+    groups: [
+      { title: "行政邊界", layers: [fromManifest("frAdminBoundaries")] },
+    ],
+  },
+  {
+    title: "人口社經",
+    country: "FR",
+    defaultCollapsed: true,
+    groups: [
+      { title: "人口分布", layers: [fromManifest("frPopulation")] },
+    ],
+  },
+  {
+    title: "交通",
+    country: "FR",
+    defaultCollapsed: true,
+    groups: [
+      { title: "鐵路", layers: [fromManifest("frSncfStations"), fromManifest("frRailways")] },
+      { title: "機場與港口", layers: [fromManifest("frAirports"), fromManifest("frPorts")] },
+      { title: "道路", layers: [fromManifest("frMainRoads")] },
+      { title: "交通事故", layers: [fromManifest("frRoadAccidents")] },
+    ],
+  },
+  {
+    title: "能源",
+    country: "FR",
+    defaultCollapsed: true,
+    groups: [
+      { title: "發電", layers: [fromManifest("frPowerPlants")] },
+      { title: "電網", layers: [fromManifest("frPowerGrid")] },
+      { title: "再生能源", layers: [fromManifest("frWindTurbines")] },
+      { title: "油氣", layers: [fromManifest("frGasPipelines")] },
+      { title: "加油站", layers: [fromManifest("frFuelStations")] },
+      { title: "充電站", layers: [fromManifest("frEvCharging")] },
+    ],
+  },
+  {
+    title: "災害",
+    country: "FR",
+    defaultCollapsed: true,
+    groups: [
+      { title: "核能", layers: [fromManifest("frNuclearSites")] },
+      { title: "地震", layers: [fromManifest("frEarthquakes")] },
+      { title: "坡地災害", layers: [fromManifest("frLandslides")] },
+      { title: "地層下陷", layers: [fromManifest("frClayShrinkSwell")] },
+    ],
+  },
+  {
+    title: "水資源",
+    country: "FR",
+    defaultCollapsed: true,
+    groups: [
+      { title: "水文測站", layers: [fromManifest("frHydroStations")] },
+      { title: "水質與污水", layers: [fromManifest("frWaterQualityStations")] },
+      { title: "水利設施", layers: [fromManifest("frCoastalStructures")] },
+    ],
+  },
+  {
+    title: "自然保育",
+    country: "FR",
+    defaultCollapsed: true,
+    groups: [
+      { title: "保護區", layers: [fromManifest("frParks"), fromManifest("frNatureReserves"), fromManifest("frNatura2000")] },
+      { title: "濕地", layers: [fromManifest("frRamsar")] },
+      { title: "關鍵棲地", layers: [fromManifest("frBiotopeProtection")] },
+    ],
+  },
+  {
+    title: "教育",
+    country: "FR",
+    defaultCollapsed: true,
+    groups: [
+      { title: "學校", layers: [fromManifest("frSchools")] },
+    ],
+  },
+  {
+    title: "醫療",
+    country: "FR",
+    defaultCollapsed: true,
+    groups: [
+      { title: "醫療院所", layers: [fromManifest("frHealthFacilities")] },
+      { title: "急救", layers: [fromManifest("frDefibrillators")] },
+    ],
+  },
+  {
+    title: "執法治安",
+    country: "FR",
+    defaultCollapsed: true,
+    groups: [
+      { title: "消防", layers: [fromManifest("frFireStations")] },
+      { title: "警政", layers: [fromManifest("frPolice")] },
+      { title: "司法", layers: [fromManifest("frJustice")] },
+    ],
+  },
+  {
+    title: "文化",
+    country: "FR",
+    defaultCollapsed: true,
+    groups: [
+      { title: "博物館", layers: [fromManifest("frMuseums")] },
+    ],
+  },
+  {
+    title: "殯葬",
+    country: "FR",
+    defaultCollapsed: true,
+    groups: [
+      { title: "點位", layers: [fromManifest("frCemeteries")] },
+    ],
+  },
   {
     title: FRANCE_TELECOM_THEME_TITLE,
     country: "FR",
@@ -5602,6 +5729,19 @@ const THEME_MACRO_GROUPS: Readonly<Record<ThemeScope, Readonly<Record<string, La
     "林業": "environment",
   },
   FR: {
+    // 法國主題 title＝台灣主題中文短名，大分類同盧森堡（2026-12-05）。
+    "底圖": "baseline",
+    "人口社經": "city",
+    "交通": "city",
+    "能源": "environment",
+    "災害": "safety",
+    "水資源": "environment",
+    "自然保育": "environment",
+    "教育": "publicLife",
+    "醫療": "safety",
+    "執法治安": "safety",
+    "文化": "publicLife",
+    "殯葬": "publicLife",
     [FRANCE_TELECOM_THEME_TITLE]: "publicLife",
   },
   KR: {
@@ -6055,6 +6195,18 @@ const THEME_NAMES: Readonly<Record<ThemeScope, Readonly<Record<string, ThemeName
   },
   FR: {
     // 法國主題副標用法文（比照日本主題用日文）
+    "底圖": { zh: "底圖", sub: "Fond de carte" },
+    "人口社經": { zh: "人口社經", sub: "Population" },
+    "交通": { zh: "交通", sub: "Transports" },
+    "能源": { zh: "能源", sub: "Énergie" },
+    "災害": { zh: "災害", sub: "Risques" },
+    "水資源": { zh: "水資源", sub: "Eau" },
+    "自然保育": { zh: "自然保育", sub: "Nature" },
+    "教育": { zh: "教育", sub: "Éducation" },
+    "醫療": { zh: "醫療", sub: "Santé" },
+    "執法治安": { zh: "執法治安", sub: "Sécurité" },
+    "文化": { zh: "文化", sub: "Culture" },
+    "殯葬": { zh: "殯葬", sub: "Cimetières" },
     [FRANCE_TELECOM_THEME_TITLE]: { zh: "通訊", sub: "Télécommunications" },
   },
   KR: {
