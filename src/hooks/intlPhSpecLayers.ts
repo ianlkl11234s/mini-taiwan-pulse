@@ -76,7 +76,27 @@ function pointRadiusExpr(spec: PhLayerSpec<string>, part: PhPart, scale: number)
   return pointRadius(part.small || spec.key === "phFuelStations" || spec.key === "phBusStops" || part.id === "ph-tanks-circle" || part.id === "ph-power-substations-circle" ? "S" : "M", k);
 }
 
-function pointPaint(spec: PhLayerSpec<string>, part: PhPart, isDark: boolean, opacity: number, scale: number) {
+/**
+ * 執行期資料接上圖磚後的顏色覆蓋（日本雪場現在雪況）：`color` 取代類別色；`missing` 為真的 feature 畫成空心灰環（沒有資料，不是 0）。
+ * 沒傳＝完全照規格類別色，其他圖層不受影響。
+ */
+export interface PhColorOverride { color: Expr | string; missing: Expr | boolean }
+
+function pointPaint(spec: PhLayerSpec<string>, part: PhPart, isDark: boolean, opacity: number, scale: number, ov?: PhColorOverride | null) {
+  const paint = pointPaintBase(spec, part, isDark, opacity, scale);
+  if (!ov) return paint;
+  const p = paint as Record<string, unknown>;
+  return {
+    ...paint,
+    "circle-color": ov.color,
+    "circle-opacity": ["case", ov.missing, 0, clamp01(opacity)],
+    "circle-stroke-color": ["case", ov.missing, "#9ca3af", p["circle-stroke-color"]],
+    "circle-stroke-width": ["case", ov.missing, 1.5, p["circle-stroke-width"]],
+    "circle-stroke-opacity": ["case", ov.missing, clamp01(opacity), p["circle-stroke-opacity"]],
+  };
+}
+
+function pointPaintBase(spec: PhLayerSpec<string>, part: PhPart, isDark: boolean, opacity: number, scale: number) {
   const op = clamp01(opacity);
   const def = opacityDefault(spec.key, 0.85);
   const base = { "circle-radius": pointRadiusExpr(spec, part, scale), "circle-color": phColorExpr(spec, part), "circle-opacity": op, ...pointStrokePaint(isDark, op / def) };
@@ -120,11 +140,12 @@ export function phSourceSpec(spec: PhLayerSpec<string>): SourceSpec {
 }
 
 /** 規格驅動層：每個子圖層一個 layer（同一個 source）；`extraFilter`（電廠狀態）疊在所有子圖層上。 */
-export function usePhDataLayer(mapRef: MapRef, spec: PhLayerSpec<string>, visible: boolean, opacity: number, scale: number, isDark: boolean, catMask?: number, extraFilter?: Expr | null) {
+export function usePhDataLayer(mapRef: MapRef, spec: PhLayerSpec<string>, visible: boolean, opacity: number, scale: number, isDark: boolean, catMask?: number, extraFilter?: Expr | null, colorOverride?: PhColorOverride | null) {
   const source = phSourceSpec(spec);
   const heatStyle = useHeatmapStyleSignature(spec.heat ? [spec.key] : []);
   const filters = spec.parts.map((part) => gbAllOf(part.filter, phPartCatFilter(spec, part, catMask), extraFilter ?? null));
   const def = opacityDefault(spec.key, 0.85);
+  const partColor = (part: PhPart) => colorOverride?.color ?? phColorExpr(spec, part);
   registerPhPartIds(spec.parts.map((part) => part.id));
   useGbPmtilesLayers(mapRef, source, visible, () => {
     const builds: LayerBuild[] = [];
@@ -142,15 +163,15 @@ export function usePhDataLayer(mapRef: MapRef, spec: PhLayerSpec<string>, visibl
         builds.push({
           id: part.id,
           layer: () => ({ id: part.id, type: "circle", ...base, layout: { visibility: "none", ...(part.size ? { "circle-sort-key": ["-", 0, ["to-number", ["get", part.size.prop], 0]] } : {}) },
-            paint: pointPaint(spec, part, isDark, opacity, scale) } as unknown as AnyLayer),
-          update: (map) => { map.setFilter(part.id, (filter ?? null) as any); setPaint(map, part.id, pointPaint(spec, part, isDark, opacity, scale)); },
+            paint: pointPaint(spec, part, isDark, opacity, scale, colorOverride) } as unknown as AnyLayer),
+          update: (map) => { map.setFilter(part.id, (filter ?? null) as any); setPaint(map, part.id, pointPaint(spec, part, isDark, opacity, scale, colorOverride)); },
         });
         return;
       }
       if (part.geom === "fill") {
         const k = part.fillOpacity ?? 1;
-        const fillPaint = () => hookFillPaint(spec.key, part.id, { "fill-color": phColorExpr(spec, part), "fill-opacity": clamp01(opacity) * k },
-          { "fill-color": phColorExpr(spec, part), "fill-opacity": def * k }, isDark);
+        const fillPaint = () => hookFillPaint(spec.key, part.id, { "fill-color": partColor(part), "fill-opacity": clamp01(opacity) * k },
+          { "fill-color": partColor(part), "fill-opacity": def * k }, isDark);
         builds.push({
           id: part.id,
           layer: () => ({ id: part.id, type: "fill", ...base, layout: { visibility: "none" }, paint: fillPaint() } as unknown as AnyLayer),
@@ -174,15 +195,19 @@ export function usePhDataLayer(mapRef: MapRef, spec: PhLayerSpec<string>, visibl
         return;
       }
       const paint = () => hookLinePaint(spec.key, part.id,
-        { "line-color": phColorExpr(spec, part), "line-width": lineWidthExpr(part), "line-opacity": clamp01(opacity), ...(part.dashed ? { "line-dasharray": [...LINE_DASH.general] } : {}) },
-        { "line-color": phColorExpr(spec, part), "line-width": lineWidthExpr(part), "line-opacity": def, ...(part.dashed ? { "line-dasharray": [...LINE_DASH.general] } : {}) }, isDark);
+        { "line-color": partColor(part), "line-width": lineWidthExpr(part), "line-opacity": clamp01(opacity), ...(part.dashed ? { "line-dasharray": [...LINE_DASH.general] } : {}) },
+        { "line-color": partColor(part), "line-width": lineWidthExpr(part), "line-opacity": def, ...(part.dashed ? { "line-dasharray": [...LINE_DASH.general] } : {}) }, isDark);
       builds.push({
         id: part.id,
         layer: () => ({ id: part.id, type: "line", ...base, layout: { visibility: "none", ...hookLineLayout(spec.key, part.id) }, paint: paint() } as unknown as AnyLayer),
-        update: (map) => { map.setFilter(part.id, (filter ?? null) as any); map.setPaintProperty(part.id, "line-opacity", paint()["line-opacity"] as any); },
+        update: (map) => {
+          map.setFilter(part.id, (filter ?? null) as any);
+          map.setPaintProperty(part.id, "line-opacity", paint()["line-opacity"] as any);
+          if (colorOverride !== undefined) map.setPaintProperty(part.id, "line-color", paint()["line-color"] as any);
+        },
       });
     });
     return builds;
-  }, [spec.key, opacity, scale, isDark, heatStyle, sig(filters)]);
+  }, [spec.key, opacity, scale, isDark, heatStyle, sig(filters), sig(colorOverride ?? null)]);
 }
 

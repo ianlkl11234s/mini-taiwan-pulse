@@ -1,0 +1,142 @@
+{
+ "schema": "jp_ski_snow_v1",
+ "generated_at": "2026-12-04T12:23:12+09:00",
+ "grid_valid_time_jst": "2026-12-04T11:00:00+09:00",
+ "station_obs_time_jst": "2026-12-04T11:00:00+09:00",
+ "resort_list_sha256": "4e8d1847890221f98ee17139d835461cf94590285c36f34b94d69e25c68d8e55",
+ "level_labels": {
+  "0": "無",
+  "1": "<5 cm",
+  "2": "5–20 cm",
+  "3": "20–50 cm",
+  "4": "50–100 cm",
+  "5": "100–150 cm",
+  "6": "150–200 cm",
+  "7": "≥200 cm"
+ },
+ "status": "ok",
+ "resorts": {
+  "relation/14756845": {
+   "lv": 2,
+   "st": "16217",
+   "d_km": 6.5,
+   "dz_m": 81
+  },
+  "way/1065975025": {
+   "lv": 1,
+   "st": null,
+   "d_km": null,
+   "dz_m": null
+  },
+  "relation/8385428": {
+   "lv": 4,
+   "st": "16206",
+   "d_km": 8.2,
+   "dz_m": null
+  },
+  "relation/8385446": {
+   "lv": 4,
+   "st": "16206",
+   "d_km": 8.9,
+   "dz_m": 306
+  },
+  "relation/17590123": {
+   "lv": 0,
+   "st": "60051",
+   "d_km": 12.3,
+   "dz_m": 362
+  },
+  "relation/5466186": {
+   "lv": 0,
+   "st": "32451",
+   "d_km": 19.3,
+   "dz_m": 42
+  }
+ },
+ "stations": {
+  "16206": {
+   "name": "蘭越（ランコシ）",
+   "pref": "北海道後志地方",
+   "cm": 8,
+   "cm_q": 8,
+   "ratio_pct": 57,
+   "norm_cm": 14,
+   "norm_q": 8,
+   "norm_none": 9,
+   "rec1_cm": 200,
+   "rec1_q": 8,
+   "rec1_year": 1988,
+   "rec1_month": 2,
+   "rec1_day": 21,
+   "dec1_cm": 148,
+   "dec1_q": 8,
+   "dec1_year": 2005,
+   "lat": 42.81,
+   "lng": 140.54167,
+   "alt_m": 39
+  },
+  "16217": {
+   "name": "倶知安（クッチャン）",
+   "pref": "北海道後志地方",
+   "cm": 10,
+   "cm_q": 8,
+   "ratio_pct": 36,
+   "norm_cm": 28,
+   "norm_q": 8,
+   "norm_none": 0,
+   "rec1_cm": 312,
+   "rec1_q": 8,
+   "rec1_year": 1970,
+   "rec1_month": 3,
+   "rec1_day": 25,
+   "dec1_cm": 203,
+   "dec1_q": 8,
+   "dec1_year": 1956,
+   "lat": 42.9,
+   "lng": 140.75667,
+   "alt_m": 176
+  },
+  "60051": {
+   "name": "今津（イマヅ）",
+   "pref": "滋賀県",
+   "cm": 0,
+   "cm_q": 8,
+   "ratio_pct": null,
+   "norm_cm": 0,
+   "norm_q": 8,
+   "norm_none": 9,
+   "rec1_cm": 105,
+   "rec1_q": 8,
+   "rec1_year": 1984,
+   "rec1_month": 2,
+   "rec1_day": 10,
+   "dec1_cm": 77,
+   "dec1_q": 8,
+   "dec1_year": 2021,
+   "lat": 35.41167,
+   "lng": 136.02833,
+   "alt_m": 88
+  },
+  "32451": {
+   "name": "雄和（ユウワ）",
+   "pref": "秋田県",
+   "cm": 0,
+   "cm_q": 8,
+   "ratio_pct": null,
+   "norm_cm": null,
+   "norm_q": 1,
+   "norm_none": 9,
+   "rec1_cm": 91,
+   "rec1_q": 8,
+   "rec1_year": 2022,
+   "rec1_month": 2,
+   "rec1_day": 18,
+   "dec1_cm": 57,
+   "dec1_q": 8,
+   "dec1_year": 2024,
+   "lat": 39.615,
+   "lng": 140.21833,
+   "alt_m": 93
+  }
+ }
+}

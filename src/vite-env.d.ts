@@ -20,6 +20,8 @@ interface ImportMetaEnv {
   readonly VITE_FREEWAY_GANTRY_BASE?: string;
   /** 國道看板文字回放資料根目錄（預設 https://data.itsmigu.com/freeway-cms/v1/），只在 DEV 生效，本機資料用 */
   readonly VITE_FREEWAY_CMS_BASE?: string;
+  /** 日本雪場現在雪況 JSON 網址（預設 https://data.itsmigu.com/ski-snow/jp/v1/latest.json），只在 DEV 生效，本機預覽用 */
+  readonly VITE_JP_SKI_SNOW_URL?: string;
   /** 本機測試身分（僅 DEV 生效）；需搭配 loopback gateway 的 PULSE_RESEARCH_TEST_IDENTITY=1 */
   readonly VITE_RESEARCH_TEST_IDENTITY?: string;
 }
