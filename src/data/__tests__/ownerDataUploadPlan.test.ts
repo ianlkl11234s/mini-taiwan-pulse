@@ -40,6 +40,14 @@ describe("planOwnerDataUpload", () => {
 });
 
 describe("--only / --dry-run", () => {
+  // Codex review #1298 r4737684606：只有空白或逗號的 --only 不可退回「全部資產」
+  it("--only 只有空白或逗號 → 丟錯，不當成沒給", () => {
+    expect(() => parseOwnerUploadArgs(["dir", "--only", " "])).toThrow(/non-empty/);
+    expect(() => parseOwnerUploadArgs(["dir", "--only", ","])).toThrow(/non-empty/);
+    expect(() => parseOwnerUploadArgs(["dir", "--only=, ,"])).toThrow(/non-empty/);
+    expect(parseOwnerUploadArgs(["dir", "--only", " a, ,b "]).only).toEqual(["a", "b"]);
+  });
+
   it("parseOwnerUploadArgs：root、--only（逗號與重複、= 形式）、--dry-run；未知選項與缺值丟錯", () => {
     expect(parseOwnerUploadArgs(["dir"])).toEqual({ root: "dir", only: [], dryRun: false });
     expect(parseOwnerUploadArgs(["dir", "--only", "a,b", "--only=c", "--dry-run"])).toEqual({ root: "dir", only: ["a", "b", "c"], dryRun: true });

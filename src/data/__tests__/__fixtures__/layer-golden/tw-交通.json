@@ -1,5 +1,5 @@
 {
-  "count": 65,
+  "count": 66,
   "gisLayers": {
     "airport": {
       "layers": [
@@ -387,6 +387,16 @@
         "roadEvents-point"
       ],
       "type": "roadEvent"
+    },
+    "roadExcavation": {
+      "layers": [
+        "road-excavation-point",
+        "road-excavation-rep",
+        "road-excavation-line",
+        "road-excavation-dash",
+        "road-excavation-fill"
+      ],
+      "type": "roadExcavation"
     },
     "serviceArea": {
       "layers": [
@@ -11066,6 +11076,214 @@
         "step": 0.05,
         "value": 1,
         "valueText": "1.00"
+      }
+    ],
+    "roadExcavation": [
+      {
+        "label": "縣市",
+        "options": [
+          {
+            "label": "臺北市",
+            "value": "臺北市"
+          },
+          {
+            "label": "新北市",
+            "value": "新北市"
+          },
+          {
+            "label": "桃園市",
+            "value": "桃園市"
+          },
+          {
+            "label": "臺中市",
+            "value": "臺中市"
+          },
+          {
+            "label": "臺南市",
+            "value": "臺南市"
+          },
+          {
+            "label": "高雄市",
+            "value": "高雄市"
+          },
+          {
+            "label": "基隆市",
+            "value": "基隆市"
+          },
+          {
+            "label": "新竹市",
+            "value": "新竹市"
+          },
+          {
+            "label": "嘉義市",
+            "value": "嘉義市"
+          },
+          {
+            "label": "新竹縣",
+            "value": "新竹縣"
+          },
+          {
+            "label": "苗栗縣",
+            "value": "苗栗縣"
+          },
+          {
+            "label": "彰化縣",
+            "value": "彰化縣"
+          },
+          {
+            "label": "南投縣",
+            "value": "南投縣"
+          },
+          {
+            "label": "雲林縣",
+            "value": "雲林縣"
+          },
+          {
+            "label": "嘉義縣",
+            "value": "嘉義縣"
+          },
+          {
+            "label": "屏東縣",
+            "value": "屏東縣"
+          },
+          {
+            "label": "宜蘭縣",
+            "value": "宜蘭縣"
+          },
+          {
+            "label": "花蓮縣",
+            "value": "花蓮縣"
+          },
+          {
+            "label": "臺東縣",
+            "value": "臺東縣"
+          },
+          {
+            "label": "澎湖縣",
+            "value": "澎湖縣"
+          },
+          {
+            "label": "金門縣",
+            "value": "金門縣"
+          },
+          {
+            "label": "連江縣",
+            "value": "連江縣"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "臺北市",
+          "新北市",
+          "桃園市",
+          "臺中市",
+          "臺南市",
+          "高雄市",
+          "基隆市",
+          "新竹市",
+          "嘉義市",
+          "新竹縣",
+          "苗栗縣",
+          "彰化縣",
+          "南投縣",
+          "雲林縣",
+          "嘉義縣",
+          "屏東縣",
+          "宜蘭縣",
+          "花蓮縣",
+          "臺東縣",
+          "澎湖縣",
+          "金門縣",
+          "連江縣"
+        ]
+      },
+      {
+        "label": "管線類別",
+        "options": [
+          {
+            "label": "電力",
+            "value": "power"
+          },
+          {
+            "label": "自來水",
+            "value": "water"
+          },
+          {
+            "label": "電信",
+            "value": "telecom"
+          },
+          {
+            "label": "瓦斯與油管",
+            "value": "gas_oil"
+          },
+          {
+            "label": "污水與排水",
+            "value": "sewer_drain"
+          },
+          {
+            "label": "道路與附屬設施",
+            "value": "road"
+          },
+          {
+            "label": "其他工程",
+            "value": "other"
+          },
+          {
+            "label": "未提供",
+            "value": "unknown"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "power",
+          "water",
+          "telecom",
+          "gas_oil",
+          "sewer_drain",
+          "road",
+          "other",
+          "unknown"
+        ]
+      },
+      {
+        "label": "施工狀態",
+        "options": [
+          {
+            "label": "今日施工中",
+            "value": "working"
+          },
+          {
+            "label": "核准期間內",
+            "value": "permitted"
+          },
+          {
+            "label": "尚未開工",
+            "value": "upcoming"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "working",
+          "permitted"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "serviceArea": [

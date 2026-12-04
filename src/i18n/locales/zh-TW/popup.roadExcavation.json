@@ -1,0 +1,23 @@
+{
+  "popup.roadExcavation.title": "道路挖掘施工",
+  "popup.roadExcavation.status": "施工狀態",
+  "popup.roadExcavation.pipe": "管線類別",
+  "popup.roadExcavation.purpose": "用途",
+  "popup.roadExcavation.applicant": "申請單位",
+  "popup.roadExcavation.contractor": "施工廠商",
+  "popup.roadExcavation.approved": "核准期間",
+  "popup.roadExcavation.pastEnd": "核准訖日已過，來源仍列今日施工",
+  "popup.roadExcavation.hours": "施工時段",
+  "popup.roadExcavation.size": "長寬／面積",
+  "popup.roadExcavation.length": "長 {value} m",
+  "popup.roadExcavation.width": "寬 {value} m",
+  "popup.roadExcavation.area": "面積 {value} m²",
+  "popup.roadExcavation.permitNo": "許可證號",
+  "popup.roadExcavation.dataTime": "資料時間",
+  "popup.roadExcavation.src.thb": "交通部公路局",
+  "popup.roadExcavation.src.tpe": "臺北市政府工務局",
+  "popup.roadExcavation.src.ntpc": "新北市政府工務局",
+  "popup.roadExcavation.src.txg": "臺中市政府建設局",
+  "popup.roadExcavation.src.pthg": "屏東縣政府工務處",
+  "popup.roadExcavation.src.khh": "高雄市政府工務局"
+}

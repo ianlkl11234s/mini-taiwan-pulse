@@ -99,9 +99,15 @@ function screenOf(project: ProjectFn, lngLat: LngLat): { x: number; y: number } 
 const onMap = (p: { x: number; y: number }, v: ViewportRect) => p.x >= v.left && p.x <= v.right && p.y >= v.top && p.y <= v.bottom;
 const underPanel = (p: { x: number; y: number }, overlays: readonly ViewportRect[]) => overlays.some(o => p.x >= o.left && p.x <= o.right && p.y >= o.top && p.y <= o.bottom);
 
-/** Share of `topN` ranks whose label is placed AND whose point is on the map and not under a panel. */
+/**
+ * Share of the eligible ranks whose label is placed AND whose point is on the map and not under a panel.
+ * The denominator is the number of distinct ranks (≤ topN) actually present, not `topN` itself: a result with
+ * fewer ranked points than `labelTopN` has no labels that could be missing. Null when none are eligible.
+ */
 export function topLabelsPlacedOf(project: ProjectFn, rank: FramingRank): number | null {
   if (!(rank.topN > 0)) return null;
+  const eligible = new Set(rank.ranked.filter(item => item.rank <= rank.topN).map(item => item.rank));
+  if (!eligible.size) return null;
   const placed = new Set(rank.placedRanks);
   const seen = new Set<number>();
   for (const item of rank.ranked) {
@@ -109,7 +115,7 @@ export function topLabelsPlacedOf(project: ProjectFn, rank: FramingRank): number
     const p = screenOf(project, item.lngLat);
     if (p && onMap(p, rank.viewport) && !underPanel(p, rank.overlays)) seen.add(item.rank);
   }
-  return round2(seen.size / rank.topN);
+  return round2(seen.size / eligible.size);
 }
 
 /** Share of the ranked (else all drawn) points that are on the map but under a panel / card / legend. */

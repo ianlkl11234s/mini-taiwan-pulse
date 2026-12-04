@@ -51,11 +51,15 @@ export function useSkimapOwnerLayer(
   const mapTick = useMapReadyTick(mapRef, visible);
 
   useEffect(() => registerOwnerGateReset([spec.key], () => {
+    // 撤權：source 是本 hook 自建的，中央 clearOverlaySourcesForKeys 只認 OVERLAY_REGISTRY，必須自己清成空集合
+    // （layer 由 visible=false 隱藏，且 visible=false 時不會走 setData，所以不清的話私人資料會留在 Mapbox source）
+    const src = mapRef.current?.getSource(sourceId) as GeoJSONSource | undefined;
+    src?.setData(EMPTY_FC);
     cache.delete(asset);
     ownerDataStatus.reset(asset);
     dataRef.current = null;
     setDataTick((n) => n + 1);
-  }), [spec.key, asset]);
+  }), [sourceId, spec.key, asset]);
 
   useEffect(() => {
     if (!visible || dataRef.current) return;
