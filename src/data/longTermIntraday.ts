@@ -20,6 +20,8 @@ export interface IntradayDays {
   byDate: ReadonlyMap<string, IntradayDayInfo>;
   /** 有檔的最新一天；沒選過日期時預設選這天 */
   latestDate: string | null;
+  /** index 讀到了，但選定那天的 meta／binary 下載失敗（時間條要顯示重試；status 仍是 ready） */
+  dayError?: boolean;
 }
 
 export interface IntradayDetail {
@@ -51,4 +53,18 @@ export function intradayBarDraw(info: IntradayDayInfo | undefined, date: string,
 /** 能不能點開：有檔就能（數值缺不影響），依檔案存在判斷 */
 export function intradayDayClickable(info: IntradayDayInfo | undefined): boolean {
   return !!info && info.state !== "missing";
+}
+
+/**
+ * 「今天」的尾端缺格才是還沒發生的時間（畫空白）；已完成的歷史日缺格要當缺資料畫。
+ * 必須用實際日期（Asia/Taipei 今天）判斷，不能用「index 最新一天」：最新一天可能是昨天或更早。
+ */
+export function intradayIsToday(date: string | null, todayKey: string, detail: IntradayDetail | null, slotsPerDay: number): boolean {
+  return !!date && date === todayKey && !!detail && detail.lastSlot < slotsPerDay - 1;
+}
+
+/** 播放終點：選定那天的明細還沒到（null）就不能播，否則會用整天 287 當終點播進缺資料／未來；全天沒資料用整天 */
+export function intradayPlayLastSlot(detail: IntradayDetail | null, slotsPerDay: number): number | null {
+  if (!detail) return null;
+  return detail.lastSlot >= 0 ? detail.lastSlot : slotsPerDay - 1;
 }
