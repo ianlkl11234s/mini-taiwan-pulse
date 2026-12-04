@@ -34,6 +34,7 @@ export interface RoadCongestionDayData {
    * refresh 只填已發生的槽，當下（leading edge）之後皆 '-'；realtime 讀「當下」
    * 常落在尚未刷新的槽 → 若不處理會全灰。用它把有效 slot clamp 到最新快照，
    * 呈現與 freeway 一致的「最新可得路況」；真正無資料的路段該槽仍是 '-' → 灰。
+   * 整天都沒有任何觀測（無列、或全是 '-'）→ -1（不是 0：0 是「00:00 有資料」），UI 不得顯示快照時間。
    */
   lastPopulatedSlot: number;
 }
@@ -131,6 +132,17 @@ interface RawRow {
   timeline: string;
 }
 
+/** 全部路段最後一個有資料的 slot；全無資料回 -1（不是 0） */
+export function lastPopulatedSlotOf(sections: ReadonlyArray<{ timeline: string }>): number {
+  let last = -1;
+  for (const sec of sections) {
+    for (let i = sec.timeline.length - 1; i > last; i--) {
+      if (levelFromChar(sec.timeline[i]) > 0) { last = i; break; }
+    }
+  }
+  return last;
+}
+
 async function fetchRoadCongestionDayUncached(date: string): Promise<RoadCongestionDayData> {
   const t0 = performance.now();
   const { data, error } = await withLoading(
@@ -142,7 +154,6 @@ async function fetchRoadCongestionDayUncached(date: string): Promise<RoadCongest
 
   const rows = (data ?? []) as RawRow[];
   const sections: RoadCongestionSection[] = [];
-  let lastPopulatedSlot = 0;
   for (const r of rows) {
     if (!r.section_uid || !r.timeline) continue;
     sections.push({
@@ -150,14 +161,8 @@ async function fetchRoadCongestionDayUncached(date: string): Promise<RoadCongest
       section_id: r.section_id,
       timeline: r.timeline,
     });
-    // 該段最後一個有資料的 slot → 更新全域 max
-    for (let i = r.timeline.length - 1; i > lastPopulatedSlot; i--) {
-      if (levelFromChar(r.timeline[i]) > 0) {
-        lastPopulatedSlot = i;
-        break;
-      }
-    }
   }
+  const lastPopulatedSlot = lastPopulatedSlotOf(sections);
 
   console.log(
     `[RoadCongestion] Loaded ${sections.length} sections for ${date} (lastPopulatedSlot=${lastPopulatedSlot}) in ${(performance.now() - t0).toFixed(0)}ms`,
