@@ -617,7 +617,6 @@
   "layer.submarineCables": "OSM 海底通信ケーブル",
   "layer.landingStations": "OSM 海底ケーブル陸揚げ局",
   "layer.internetExchangePoints": "インターネットエクスチェンジ（IX）",
-  "layer.anfrWirelessSites": "フランスANFR 5G 3500 無線局の概要",
   "layer.osmCommunicationSites": "OSM 通信塔候補地の概要",
   "layer.ripeAtlasProbes": "RIPE Atlas 接続中の測定ノード",
   "layer.ooklaMobilePerformance": "Ookla モバイル回線パフォーマンスグリッド",
