@@ -4,8 +4,8 @@ import {
   getLongTermSlot, hasLongTermSelection, longTermBarStore, periodsOf, selectionOf,
 } from "../../../state/longTermBarStore";
 import { intradayMsPerSlot, LONG_TERM_INTRADAY_MINUTES_PER_SECOND_AT_1X } from "../../../lib/longTermTime";
-import { intradayBarDraw, intradayDayClickable, type IntradayDayInfo } from "../../../data/longTermIntraday";
-import { freewayGantryDays, freewayGantryEffectiveDate, freewayGantryEffectiveSlot } from "../../../data/freewayGantryLongTerm";
+import { intradayBarDraw, intradayDayClickable, intradayIsToday, intradayPlayLastSlot, type IntradayDayInfo, type IntradayDetail } from "../../../data/longTermIntraday";
+import { daysSnapshot, freewayGantryDays, freewayGantryEffectiveDate, freewayGantryEffectiveSlot } from "../../../data/freewayGantryLongTerm";
 import { isLiveTimelineLayer, longTermSpecOf } from "../../../data/longTermLayers";
 import {
   FREEWAY_GANTRY_CONGESTED_KMH, freewayGantryCongestedKmBySlot, freewayGantryPairInfo, type FreewayGantryIndex,
@@ -181,5 +181,51 @@ describe("展開成當天的曲線：每 5 分鐘全國塞車公里數（和每�
     const s = freewayGantryCongestedKmBySlot(day, pairInfo);
     const dailyKmH = [...s].filter(Number.isFinite).reduce((a, b) => a + b, 0) * 5 / 60;
     expect(dailyKmH).toBeCloseTo((1 + 1.5) * 5 / 60);
+  });
+});
+
+// ── Codex review #1354 ──
+const detailOf = (lastSlot: number): IntradayDetail => ({ date: "2026-12-01", slotHasData: new Uint8Array(288), lastSlot, series: null });
+
+describe("可展開成當天：今天判斷與播放終點（comment 4766985147／4766985131）", () => {
+  it("index 最新一天是昨天且尾端缺格：不是今天，缺格要畫成缺資料", () => {
+    expect(intradayIsToday("2026-12-01", "2026-12-02", detailOf(200), 288)).toBe(false);
+    expect(intradayIsToday("2026-12-02", "2026-12-02", detailOf(200), 288)).toBe(true);
+    expect(intradayIsToday("2026-12-02", "2026-12-02", detailOf(287), 288)).toBe(false);
+    expect(intradayIsToday("2026-12-02", "2026-12-02", null, 288)).toBe(false);
+  });
+  it("明細沒到不能播（null）；到了以最後有資料的格子為終點，全天沒資料用整天", () => {
+    expect(intradayPlayLastSlot(null, 288)).toBeNull();
+    expect(intradayPlayLastSlot(detailOf(200), 288)).toBe(200);
+    expect(intradayPlayLastSlot(detailOf(-1), 288)).toBe(287);
+  });
+});
+
+describe("選定那天下載失敗：露出重試（comment 4767398052）", () => {
+  it("index 已讀到、status=error 且帶 date → days.dayError，status 仍是 ready", async () => {
+    const { setFreewayGantryState } = await import("../../../data/freewayGantryReplayStore");
+    const idx = { schema: "pulse-freeway-gantry-index-v1", attribution: "", network: { pairs: { path: "a" }, gantries: { path: "b" } },
+      days: [{ date: "2026-10-21", provisional: false, meta: "m", bin: "b" }], missing_dates: [] } as unknown as FreewayGantryIndex;
+    setFreewayGantryState({ index: idx, status: { state: "ready", date: "2026-10-21" } });
+    expect(daysSnapshot().dayError).toBeUndefined();
+    setFreewayGantryState({ status: { state: "error", message: "boom", date: "2026-10-21" } });
+    const a = daysSnapshot();
+    expect(a.status).toBe("ready");
+    expect(a.dayError).toBe(true);
+    expect(daysSnapshot()).toBe(a); // 同一份快照物件（useSyncExternalStore 穩定）
+    setFreewayGantryState({ status: { state: "idle" }, index: null });
+  });
+});
+
+describe("切換使用中的長期圖層時停掉別層播放（comment 4767928841）", () => {
+  afterEach(() => { longTermBarStore.reset(); vi.useRealTimers(); });
+  it("播放者不是目前時間條就暫停；是同一層則不動", () => {
+    vi.useFakeTimers();
+    longTermBarStore.expandDay(K, 3);
+    longTermBarStore.playIntraday(K, 5, 100);
+    longTermBarStore.pauseIfNotOwnedBy(K);
+    expect(longTermBarStore.getSnapshot().playing).toBe(true);
+    longTermBarStore.pauseIfNotOwnedBy("fireEvents");
+    expect(longTermBarStore.getSnapshot().playing).toBe(false);
   });
 });

@@ -9,8 +9,10 @@ const HOOKS_AND_MAP = ["src/hooks/**/*.{ts,tsx}", "src/map/**/*.{ts,tsx}", "src/
 /**
  * R2「點半徑不隨 zoom」的正式例外（只列檔名，不放寬規則）：
  * - statisticsDots.ts：統計點密度的點不是資料點位，半徑隨縮放變化（使用者 2026-11-12 決定；map-layers.md §3.10）。
+ * - useRoadExcavationLayer.ts：道路挖掘施工 4,900 筆多為面／線，全國視角（V-1）畫代表點，規格指定半徑 z7 約 2px → z12 約 5px，
+ *   z13 起淡出改畫面與線（使用者 2026-12 指定；與統計點密度同理，代表點不是 1:1 資料點位）。
  */
-const ZOOM_RADIUS_EXCEPTIONS = ["src/map/statisticsDots.ts"];
+const ZOOM_RADIUS_EXCEPTIONS = ["src/map/statisticsDots.ts", "src/hooks/useRoadExcavationLayer.ts"];
 
 // 站主限定（owner-only）圖層的資料存取檔：資料只走同源 /api/private-research/*。
 // 範圍由 eslint-rules/__tests__/ownerOnlyScope.test.js 釘住：src/data、src/hooks 裡含 /api/private-research/

@@ -61,6 +61,14 @@ describe("read_owner_live (ADR-0028 B 軌)", () => {
     await expect(readOwnerLiveRows(args(), { locked: () => locked, rpc })).rejects.toThrow("OWNER_ONLY");
   });
 
+  it("does not repopulate the cache when snapshots are cleared while the RPC is in flight, even if locked() is stale", async () => {
+    // 元件卸載後 locked() 讀到的是舊 props（仍是站主），只靠鎖定檢查擋不住
+    const rpc = vi.fn<OwnerLiveRpc>().mockImplementation(async () => { runOwnerGateResets(new Set(["fire119Live"])); return { data: fc([fire(1)]), error: null }; });
+    await expect(readOwnerLiveRows(args(), { locked: owner, rpc })).rejects.toThrow("OWNER_ONLY");
+    const healthy = await readOwnerLiveRows(args(), { locked: owner, rpc: okRpc(fc([fire(1)])) });
+    expect(healthy.total).toBe(1);
+  });
+
   it("rejects fields, windows and layers outside the allowlist", async () => {
     const rpc = okRpc(fc([]));
     for (const bad of [args({ fields: ["location_text"] }), args({ fields: ["units"] }), args({ sinceMinutes: 30 }), args({ sinceMinutes: 361 }), args({ layer: "roadEvents" }), args({ offset: 10 }), args({ snapshotId: "x" })]) {

@@ -43,6 +43,13 @@ describe("topLabelsPlaced / occludedShare", () => {
     expect(topLabelsPlacedOf(project, { ...base, placedRanks: [1, 2] })).toBe(0.5); // 3 was culled by label collision
     expect(topLabelsPlacedOf(project, { ...base, overlays: [], placedRanks: [] })).toBe(0);
   });
+  it("normalizes by the ranked points actually present when there are fewer than topN", () => {
+    // labelTopN 5 但只有 1 個有排名的點：標籤完整可見＝1，不是 0.2
+    const one: FramingRank = { ...base, topN: 5, ranked: [ranked[0]!], placedRanks: [1], overlays: [] };
+    expect(topLabelsPlacedOf(project, one)).toBe(1);
+    expect(topLabelsPlacedOf(project, { ...one, placedRanks: [] })).toBe(0);
+  });
+  it("is null when no ranked point is eligible", () => expect(topLabelsPlacedOf(project, { ...base, ranked: [] })).toBeNull());
   it("is null without a labelled ranking", () => expect(topLabelsPlacedOf(project, { ...base, topN: 0 })).toBeNull());
   it("occludedShare: share of ranked points under a panel; off-screen points are not counted", () => {
     expect(occludedShareOf(project, base)).toBe(0.25);

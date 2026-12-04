@@ -1500,5 +1500,6 @@
   "layer.trafficAccidentsTaichungA3": "台中 A3 物損事故",
   "layer.freewayGantryReplay": "国道速度リプレイ",
   "layer.stormDrainage": "雨水下水道（実寸の管径）",
-  "layer.freewayCmsReplay": "国道情報板リプレイ"
+  "layer.freewayCmsReplay": "国道情報板リプレイ",
+  "layer.roadExcavation": "道路掘削工事"
 }

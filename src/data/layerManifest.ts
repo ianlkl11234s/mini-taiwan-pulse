@@ -13454,6 +13454,31 @@ const STATIC_LAYER_MANIFEST = {
     topics: ["交通", "即時", "事件"],
   },
 
+  roadExcavation: {
+    key: "roadExcavation",
+    country: "TW", section: { theme: "交通 Move", group: "即時監控" },
+    ...layerName({ zh: "道路挖掘施工", alt: "Road Excavation Works" }),
+    expandable: true,
+    color: "#ffa41b",
+    icon: Construction,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "road_excavation", confidence: "HIGH" }],
+      processing: "data-collectors 收集各機關道路挖掘（掘路）許可 → gis-platform 正規化成「期間版本」（first_seen／last_seen，同日重疊的版本都回傳）→ 公開 RPC get_road_excavation_day（mig 585）。",
+      note: "許可型資料：核准期間、管線種類、申請單位與施工範圍面，不是現場通報。市區道路只涵蓋臺北、新北、臺中、屏東、高雄；其他縣市只有省道（公路局）。桃園、臺南、嘉義市等縣市的市區道路未涵蓋。北市只列當天施工，新北與臺中含整段核准期間，縣市間密度不可直接比較。",
+    },
+    dataClass: "D",
+    source: {
+      kind: "custom",
+      note: "useRoadExcavationLayer 自建 source（完整幾何）＋代表點 source（由 ax／ay 在記憶體產生，z7 全國視角用）：roadExcavationLoader 一次載一天（跨日才打 RPC，LRU 7 天），依 t0／t1 用 Mapbox filter 過濾時間點。無靜態檔要部署。",
+    },
+    legend: "roadExcavation",
+    popup: "roadExcavation",
+    params: { count: 5, kinds: ["slider", "slider", "multiSelect", "multiSelect", "multiSelect"] },
+    description: "道路挖掘施工（許可型）：各機關核准的挖掘期間、管線種類（電力／自來水／電信／瓦斯／污水…）、申請單位與施工範圍面，可回看 7 天。與「即時路況」（TDX 通報型：事故／施工／壅塞）不同，本層涵蓋市區道路（臺北、新北、臺中、屏東、高雄；其餘縣市只有省道）。",
+    topics: ["交通", "道路", "施工", "挖掘", "管線"],
+  },
+
   // 警廣即時路況（owner-only RPC get_pbs_road_events_live；gis-platform mig 555 登記 gated_layers）
   pbsRoadEventsLive: {
     key: "pbsRoadEventsLive",

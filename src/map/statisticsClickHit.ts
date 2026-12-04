@@ -52,7 +52,7 @@ export const EXACT_POINT_HIT_TYPES: ReadonlySet<string> = new Set([
   "jpMedicalAreasSecondary",
   "jpMedicalAreasTertiary",
   // 同型小格網（登記的 layer 全是 fill／fill-extrusion，或格線 outline）：
-  // H3 人口／指標／社經／空間經濟／YouBike、日本 1 km 網格、加拿大人口 H3、都市型態、溫度、交通可及、噪音捕捉格網
+  // H3 人口／指標／社經／空間經濟／YouBike、日本 1 km 網格、加拿大人口 H3、盧森堡 1 km 人口格網、都市型態、溫度、交通可及、噪音捕捉格網
   "popCount",
   "h3Population",
   "indicators",
@@ -61,6 +61,7 @@ export const EXACT_POINT_HIT_TYPES: ReadonlySet<string> = new Set([
   "youbikeFullness",
   "jpPopulationMesh1km",
   "caPopulationGrid",
+  "luPopulation",
   "urbanFormGrid",
   "temperatureGrid",
   "transitReachGrid",

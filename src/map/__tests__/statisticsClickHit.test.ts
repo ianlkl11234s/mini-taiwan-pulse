@@ -71,7 +71,7 @@ describe("gisHitTarget（一般點擊登記的小格網面只查點擊點）", (
   it("同型小格網（純面）只查點擊點", () => {
     for (const type of [
       "popCount", "h3Population", "indicators", "socioeconomic", "spatialEconomy", "youbikeFullness",
-      "jpPopulationMesh1km", "caPopulationGrid", "urbanFormGrid", "temperatureGrid", "transitReachGrid", "noiseCaptureGrid",
+      "jpPopulationMesh1km", "caPopulationGrid", "luPopulation", "urbanFormGrid", "temperatureGrid", "transitReachGrid", "noiseCaptureGrid",
     ]) {
       expect(gisHitTarget(type, point, bbox), type).toBe(point);
     }
