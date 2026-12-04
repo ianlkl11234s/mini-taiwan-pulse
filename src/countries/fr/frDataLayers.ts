@@ -46,6 +46,24 @@ const bandGetter = (prop: string, breaks: readonly number[], ids: readonly strin
     },
   };
 };
+/** 比值分級（省層沒有密度欄，用 population ÷ area_km2 即時算；任一非數值或面積 ≤0＝nodata）。 */
+const ratioBandGetter = (num: string, den: string, breaks: readonly number[], ids: readonly string[]): PhCatGetter => {
+  const v = ["/", ["to-number", ["get", num]], ["to-number", ["get", den]]];
+  const expr: unknown[] = ["case",
+    ["any", ["!=", ["typeof", ["get", num]], "number"], ["!=", ["typeof", ["get", den]], "number"], ["<=", ["to-number", ["get", den]], 0]], "nodata"];
+  breaks.forEach((b, i) => expr.push(["<", v, b], ids[i]!));
+  expr.push(ids[breaks.length]!);
+  return {
+    expr: expr as PhCatGetter["expr"],
+    js: (p) => {
+      const n = p[num], d = p[den];
+      if (typeof n !== "number" || typeof d !== "number" || !(d > 0)) return "nodata";
+      const x = n / d;
+      const i = breaks.findIndex((b) => x < b);
+      return ids[i < 0 ? breaks.length : i]!;
+    },
+  };
+};
 const cat = (id: string, values: readonly string[], color: string, zh: string, en: string, ja: string, extra: Partial<PhCat> = {}): PhCat =>
   ({ id, values, color, label: l3(zh, en, ja), ...extra });
 /** 類別 id＝值（mapGetter／constGetter 輸出 id 時用）。 */
@@ -338,7 +356,7 @@ export const FR_DATA_SPECS: readonly FrLayerSpec[] = [
     key: "frPopulation", file: "fr_admin_boundaries.pmtiles", sourceId: "fr-population", srcMinzoom: 0, srcMaxzoom: 13, color: "#f59e0b", count: 34_976,
     parts: [
       // 低縮放畫省（z8 起交給市鎮，避免兩層半透明疊色）
-      fill("fr-population-departement-fill", "departement", 4, bandGetter("density_per_km2", FR_DENSITY_BREAKS, DENSITY_BANDS), { filter: ["<", ["zoom"], 8] }),
+      fill("fr-population-departement-fill", "departement", 4, ratioBandGetter("population", "area_km2", FR_DENSITY_BREAKS, DENSITY_BANDS), { filter: ["<", ["zoom"], 8] }),
       fill("fr-population-commune-fill", "commune", 8, bandGetter("density_per_km2", FR_DENSITY_BREAKS, DENSITY_BANDS)),
     ],
     cats: POP_CATS, legendTitleNote: l3("人口密度（人／km²；z8 前為省、z8 起為市鎮）", "Population density (people/km²; departments below z8, communes from z8)", "人口密度（人／km²。z8 未満は県、z8 以上はコミューン）"),
@@ -594,7 +612,7 @@ export const FR_DATA_SPECS: readonly FrLayerSpec[] = [
     license: UNSTATED, fetchedAt: FR_FETCHED_AT, loading: loading("地震", "earthquakes", "地震"),
   },
   {
-    key: "frLandslides", file: "fr_landslides.pmtiles", sourceId: "fr-landslides", srcMinzoom: 5, srcMaxzoom: 14, color: "#ffa41b", count: 67_527,
+    key: "frLandslides", file: "fr_landslides.pmtiles", sourceId: "fr-landslides", srcMinzoom: 5, srcMaxzoom: 14, color: "#ffa41b", count: 67_527, heat: { intensity: 2 },
     parts: [point("fr-landslides-circle", "events", 5, propGetter("type"), { small: true })],
     cats: LANDSLIDE_CATS, otherLabel: l3("其他、未分類", "Other / unclassified", "その他・未分類"),
     title: { props: [], fallback: l3("坡地災害事件", "Ground-movement event", "斜面災害") },
@@ -640,7 +658,7 @@ export const FR_DATA_SPECS: readonly FrLayerSpec[] = [
     license: UNSTATED, fetchedAt: FR_FETCHED_AT, loading: loading("水文測站", "hydrometric stations", "水文観測所"),
   },
   {
-    key: "frWaterQualityStations", file: "fr_water_quality_stations.pmtiles", sourceId: "fr-water-quality-stations", srcMinzoom: 5, srcMaxzoom: 14, color: "#00daff", count: 25_606,
+    key: "frWaterQualityStations", file: "fr_water_quality_stations.pmtiles", sourceId: "fr-water-quality-stations", srcMinzoom: 5, srcMaxzoom: 14, color: "#00daff", count: 25_606, heat: { intensity: 2.5 },
     parts: [point("fr-water-quality-stations-circle", "stations", 5, constGetter("station"), { small: true })],
     cats: one("station", CYAN, "河川水質測站", "River water-quality station", "河川水質観測点"),
     title: { props: ["name"], fallback: l3("水質測站", "Water-quality station", "水質観測点") },
@@ -729,7 +747,7 @@ export const FR_DATA_SPECS: readonly FrLayerSpec[] = [
     license: LO2_L, fetchedAt: FR_FETCHED_AT, opacity: 0.6, loading: loading("棲地保護區", "biotope protection areas", "生息環境保護区域"),
   },
   {
-    key: "frSchools", file: "fr_schools.pmtiles", sourceId: "fr-schools", srcMinzoom: 5, srcMaxzoom: 14, color: "#2d82ff", count: 67_741, heat: { intensity: 0.4 },
+    key: "frSchools", file: "fr_schools.pmtiles", sourceId: "fr-schools", srcMinzoom: 5, srcMaxzoom: 14, color: "#2d82ff", count: 67_741, heat: { intensity: 2 },
     parts: [point("fr-schools-circle", "schools", 5, propGetter("type"))],
     cats: SCHOOL_CATS, otherLabel: l3("其他", "Other", "その他"),
     title: { props: ["name"], fallback: l3("學校", "School", "学校") },
@@ -770,7 +788,7 @@ export const FR_DATA_SPECS: readonly FrLayerSpec[] = [
   },
   {
     key: "frFireStations", file: "fr_fire_stations.pmtiles", sourceId: "fr-fire-stations", srcMinzoom: 5, srcMaxzoom: 14, color: "#ef4614", count: 5_703,
-    parts: [point("fr-fire-stations-circle", "stations", 5, constGetter("fire"))],
+    parts: [point("fr-fire-stations-circle", "stations", 5, constGetter("fire"), { small: true })],
     cats: one("fire", ORANGE, "消防隊", "Fire station", "消防署"),
     title: { props: ["name"], fallback: l3("消防隊", "Fire station", "消防署") },
     fields: [...DEP_FIELDS],
@@ -809,7 +827,7 @@ export const FR_DATA_SPECS: readonly FrLayerSpec[] = [
     license: LO2_L, fetchedAt: FR_FETCHED_AT, loading: loading("博物館", "museums", "博物館"), sourceNotes: [AREA_NOTE],
   },
   {
-    key: "frCemeteries", file: "fr_cemeteries.pmtiles", sourceId: "fr-cemeteries", srcMinzoom: 5, srcMaxzoom: 14, color: "#94a3b8", count: 49_860,
+    key: "frCemeteries", file: "fr_cemeteries.pmtiles", sourceId: "fr-cemeteries", srcMinzoom: 5, srcMaxzoom: 14, color: "#94a3b8", count: 49_860, heat: { intensity: 2.5 },
     parts: [point("fr-cemeteries-circle", "cemeteries", 5, propGetter("nature"), { small: true })],
     cats: [
       cat("civil", ["Civil"], GREY, "一般墓園", "Civil cemetery", "一般墓地"),

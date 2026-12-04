@@ -132,8 +132,8 @@ describe("R7 顏色解析器", () => {
     // 2026-12-01 +5 荷蘭：大眾運輸站、交通事故、充電站、地下水監測井、國定古蹟（≥1 萬點）
     // 2026-12-01 +1 瑞士：大眾運輸站（≥1 萬點）
     // 2026-12-01 +1 台灣：iTaiwan 公共 Wi-Fi 熱點（≥1 萬點）
-    // 2026-12-05 +4 法國第 0–6 波：交通事故、充電站、學校、AED（點熱區）
-    expect(HEATMAP_PALETTE_KEYS).toHaveLength(178);
+    // 2026-12-05 +7 法國第 0–6 波：交通事故、充電站、學校、AED、坡地災害、水質測站、墓園（點熱區）
+    expect(HEATMAP_PALETTE_KEYS).toHaveLength(181);
     for (const key of HEATMAP_PALETTE_KEYS) {
       const spec = getParamsSpec(key)!.find((s) => s.kind === "palette" && s.role === "heatmap")!;
       const theme = layerHeatmapTheme(key);
