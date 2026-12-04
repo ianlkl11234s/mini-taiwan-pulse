@@ -12635,8 +12635,8 @@ const STATIC_LAYER_MANIFEST = {
     topics: ["交通", "國道", "看板", "路況", "時間軸"],
     longTerm: {
       kind: "dailyValue",
-      // 回補起點 2026-11-26（analytics 先產 12-02，再補 11-26～12-01）；每日更新
-      coverage: { start: "2026-11-26", end: "ongoing" },
+      // 起點＝R2 index 實際最早的一天（2026-06-02，六個月回補種子 184 天）；時間條的可選日期只由這裡長出來，起點晚了早期日子就選不到；每日更新
+      coverage: { start: "2026-06-02", end: "ongoing" },
       granularity: "day",
       data: {
         form: "series",

@@ -157,3 +157,9 @@ describe("與國道車速回放同開：跟著最後打開的那層", () => {
     expect(freewayCmsEffectiveSlot(10, null)).toBe(10);
   });
 });
+
+describe("時間條起點（Codex review #1372，comment 4782643088）", () => {
+  it("可選日期從 R2 index 實際最早的一天 2026-06-02 起，不是只有最後一週", () => {
+    expect(periodsOf("freewayCmsReplay")[0]!.start).toBe("2026-06-02");
+  });
+});
