@@ -194,7 +194,7 @@ const RAIL_CATS: readonly PhCat[] = [
 const BRIDGE_CATS: readonly PhCat[] = [
   cat("road", ["Tieverkko"], AMBER, "公路橋", "Road bridge", "道路橋", { parts: ["fi-bridges-tunnels-bridges-circle"] }),
   cat("rail", ["Rataverkko"], BLUE, "鐵路橋", "Railway bridge", "鉄道橋", { parts: ["fi-bridges-tunnels-bridges-circle"] }),
-  cat("unknown", ["", "Vesiväylät"], GREY, "其他、未填網路（含市府橋）", "Other / network not recorded (incl. municipal)", "その他・網未記入（市町村橋を含む）", { parts: ["fi-bridges-tunnels-bridges-circle"] }),
+  cat("unknown", [""], GREY, "其他、未填網路（含市府橋）", "Other / network not recorded (incl. municipal)", "その他・網未記入（市町村橋を含む）", { parts: ["fi-bridges-tunnels-bridges-circle"] }),
   idc("tunnel", MAGENTA, "隧道", "Tunnel", "トンネル", { parts: ["fi-bridges-tunnels-tunnels-circle"], radius: 5 }),
   idc("lock", CYAN, "運河閘", "Canal lock", "閘門", { parts: ["fi-bridges-tunnels-locks-circle"], radius: 5 }),
 ];
