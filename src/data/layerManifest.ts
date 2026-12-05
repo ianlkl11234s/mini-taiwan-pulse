@@ -971,7 +971,7 @@ const STATIC_LAYER_MANIFEST = {
     topics: ["情勢", "新聞", "事件"],
   },
 
-  // 🗳 政治：2026 選舉活動（公開靜態檔 geo/election_events_2026_20261128.geojson，2026-11-30 站主決定開放；gis-platform mig 572 刪 gated_layers 列）
+  // 🗳 政治：2026 選舉活動（公開靜態檔 geo/election_events_2026_20261205.geojson，2026-11-30 站主決定開放；gis-platform mig 572 刪 gated_layers 列）
   electionEvents2026: {
     key: "electionEvents2026",
     country: "TW", section: { theme: "政治 Politics", group: "選舉" },
