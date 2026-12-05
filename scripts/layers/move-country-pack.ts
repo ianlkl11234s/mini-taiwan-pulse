@@ -743,6 +743,7 @@ if (nonEmpty.length === 0 && moves.size === 0 && !(cfg.moveNamed?.length)) {
   process.exit(0);
 }
 flushSourceEdits();
+mkdirSync(PACK_ABS, { recursive: true }); // dedicated 為空的國家（法國只有登記簿條目）不會先建目錄
 for (const s of sections.values()) if (s.exportName === "" || s.body.length || s.slotBodies.size) writeSection(s);
 
 // ── 5. keys.ts／popupTypes.ts／specNotes.ts／styleIds.ts／pack.ts／packKeys.ts ──────

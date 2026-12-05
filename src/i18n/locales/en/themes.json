@@ -454,5 +454,21 @@
   "theme.國土利用統計 Land Use Statistics": "Land use statistics",
   "theme.身心障礙（健保第五、六類）": "Disability (NHI Categories 5 and 6)",
   "theme.行動通信基地臺": "Mobile base stations",
-  "theme.通訊基礎設施統計 Telecom Infrastructure Statistics": "Telecom infrastructure statistics"
+  "theme.通訊基礎設施統計 Telecom Infrastructure Statistics": "Telecom infrastructure statistics",
+  "theme.博物館": "Museums",
+  "theme.司法": "Justice",
+  "theme.坡地災害": "Ground movements",
+  "theme.急救": "First aid",
+  "theme.核能": "Nuclear",
+  "theme.道路": "Roads",
+  "theme.工業用地": "Industrial sites",
+  "theme.水源保護": "Water protection",
+  "theme.警報": "Sirens",
+  "theme.山屋": "Mountain huts",
+  "theme.纜車": "Aerial lifts",
+  "theme.保安林": "Protection forests",
+  "theme.自然紀念物": "Natural monuments",
+  "theme.幼兒園": "Kindergartens",
+  "theme.古蹟": "Heritage",
+  "theme.回收點": "Recycling points"
 }

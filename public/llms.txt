@@ -57,8 +57,10 @@
 - [30 天地圖挑戰 Day 24：全台交通可及性：從臺北、臺東出發能到哪](https://mini-taiwan-pulse.itsmigu.com/blog/mapchallenge-2026-day24-network/)：30 天地圖挑戰 Day 24（Network）文章。
 - [30 天地圖挑戰 Day 25：公共運輸時間地形圖：雙北哪裡是山谷](https://mini-taiwan-pulse.itsmigu.com/blog/mapchallenge-2026-day25-transit-terrain/)：30 天地圖挑戰 Day 25（Is this a map?）文章。
 - [30 天地圖挑戰 Day 27：新工具：把開放資料算成地圖動畫的渲染流程](https://mini-taiwan-pulse.itsmigu.com/blog/mapchallenge-2026-day27-new-tool/)：30 天地圖挑戰 Day 27（New Tool）文章。
+- [30 天地圖挑戰 Day 29：日本初雪疆界：10 月到 12 月初的積雪動畫](https://mini-taiwan-pulse.itsmigu.com/blog/mapchallenge-2026-day29-jp-snow/)：30 天地圖挑戰 Day 29（Raster）文章。
 - [30 天地圖挑戰 Day 11：城市聲景地圖：用資料推估雙北的聲源活動](https://mini-taiwan-pulse.itsmigu.com/blog/mapchallenge-2026-day11-city-soundscape/)：30 天地圖挑戰 Day 11（Senses: Sound）文章。
 - [30 天地圖挑戰 Day 12：選舉活動地圖：1,748 場造勢與掃街的時間地點](https://mini-taiwan-pulse.itsmigu.com/blog/mapchallenge-2026-day12-election-events/)：30 天地圖挑戰 Day 12（Power）文章。
+- [30 天地圖挑戰 Day 1：選舉競選活動動畫：1,742 場活動的時間推移](https://mini-taiwan-pulse.itsmigu.com/blog/mapchallenge-2026-day01-election-timelapse/)：30 天地圖挑戰 Day 1（Points）文章。
 
 ## 程式碼與文件
 

@@ -971,7 +971,7 @@ const STATIC_LAYER_MANIFEST = {
     topics: ["情勢", "新聞", "事件"],
   },
 
-  // 🗳 政治：2026 選舉活動（公開靜態檔 geo/election_events_2026_20261128.geojson，2026-11-30 站主決定開放；gis-platform mig 572 刪 gated_layers 列）
+  // 🗳 政治：2026 選舉活動（公開靜態檔 geo/election_events_2026_20261205.geojson，2026-11-30 站主決定開放；gis-platform mig 572 刪 gated_layers 列）
   electionEvents2026: {
     key: "electionEvents2026",
     country: "TW", section: { theme: "政治 Politics", group: "選舉" },
@@ -3108,26 +3108,6 @@ const STATIC_LAYER_MANIFEST = {
     params: { count: 3, kinds: ["multiSelect", "slider", "slider"] },
     description: "PCH Active IXP Directory 全球網際網路交換中心點位；顏色為洲區、大小為參與者數",
     topics: ["通訊", "網際網路", "IXP", "全球"],
-  },
-
-  anfrWirelessSites: {
-    key: "anfrWirelessSites",
-    country: "FR", section: { theme: "通訊", group: "官方無線站點 Official Wireless Sites" },
-    ...layerName({ zh: "法國 ANFR 5G 3500 無線站點概覽", alt: "France ANFR 5G 3500 Overview" }),
-    expandable: true,
-    color: "#F97316",
-    icon: Radio,
-    upstream: {
-      status: "verified",
-      datasets: [{ datasetId: "anfr_wireless_sites", confidence: "HIGH" }],
-    },
-    dataClass: "A",
-    source: { kind: "geojson", sourceId: "anfr-wireless-sites", url: "./geo/anfr_wireless_sites.geojson" },
-    legend: "anfrWirelessSites",
-    popup: "anfrWirelessSite",
-    params: { count: 2, kinds: ["slider", "slider"] },
-    description: "ANFR 5G NR 3500 技術上可運作站點 8,000／33,761 筆概覽抽樣（法國）",
-    topics: ["通訊", "行動網路", "5G", "全球"],
   },
 
   osmCommunicationSites: {
