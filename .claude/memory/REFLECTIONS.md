@@ -2595,3 +2595,23 @@ DATA_SCOPE（12 assets＋coverage＋privacy boundary）／PRINCIPLES（wrap-up v
 ### Memory output
 
 - PROJECTS 30 天挑戰列、BACKLOG JPSNOW-1／2、本段。
+
+## 2026-12-05 啟動瘦身與知識整理
+
+### What happened
+
+- 站主說開場 context 掉到約 70%。查證後：視窗 400k，statusline 顯示的是剩餘比例（含 33k 壓縮保留）；開場約 78k。目標定為「少噪音、該觸發的 skill 觸發得到」，不是硬刪。
+- 改動：mini 本機設定停 3 個 plugin、關 9 個公司 skill；shark-tank 注入上限降到 3,000／3,000 並跳過 9 條已有機制把關的規則；MEMORY.md 歸檔 17 條；無頭實測開場 62.8k（互動模式待 /context 複核）。
+- 把常犯的錯改成機制：workflow-guard 擋直接 `gh pr merge`（改走 pr-land）與最外層 cd 到專案外；`wt-sweep` 唯讀分類＋備份後清 worktree（清掉 21 個）；背景 worker 回頭檢查提醒 hook；全域 skill ketchup、bro；verify-retro 加交付檢查與「重複錯升級」。
+- 合併：mini #1394（知識分流表）、#1395（wrap-up 預設套用）、analytics #534（合併前看圖關卡）。
+
+### Lessons
+
+- ctx-handoff 規則 347 條，出現 ≥5 次的 49 條裡有 29 條沒有任何機制把關；文字規則重複被違反時，下一步是 hook／腳本，不是再寫一次。
+- 近 30 天只用過約 24／122 個 skill；skill 清單超出預算會從最少用的開始拿掉描述，所以「關掉不用的」能讓常用的觸發得到。
+- 回覆漂到英文被站主糾正兩次（「講中文」）；長 session 後段要留意。
+- 新 cd hook 收尾時當場擋到自己一次（最外層 cd 進 worktree），改子殼即過，證明有作用。
+
+### Memory output
+
+- BACKLOG FLOW-1 兩項標完成、PROJECTS 最後盤點、本段；個人記憶 context-knowledge-diet-20261205-status-ref；盤點全文在個人記憶 `_archive/audits/knowledge-audit-20261205.md`。
