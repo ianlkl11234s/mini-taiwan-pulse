@@ -236,6 +236,13 @@ export const COUNTRY_PACK_CONFIG: Record<string, CountryPackConfig> = {
     rename: {},
     keyType: "AtDataKey",
   },
+  DK: {
+    dir: "dk",
+    nameZh: "丹麥",
+    dedicated: [],
+    rename: {},
+    keyType: "DkDataKey",
+  },
   JP: {
     dir: "jp",
     nameZh: "日本",
