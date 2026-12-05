@@ -7929,8 +7929,8 @@
   },
   {
    "path": "public/world/fi_marine_stations.pmtiles",
-   "bytes": 49428,
-   "sha256": "92629b7bfb1afe1950d53ffe0723840340351a7a37cddfa51ca9d0e70ca91230",
+   "bytes": 53395,
+   "sha256": "4342fafbecc924f3bcdb3e62a0978e08cae121800433dfc669d00e1f9cbe71b0",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/fi_marine_stations.pmtiles"
   },
@@ -7943,15 +7943,15 @@
   },
   {
    "path": "public/world/fi_offshore_wind.pmtiles",
-   "bytes": 25495,
-   "sha256": "30f7e90fc1bec8fa8a5f7c215bb22c302ae17faee311b1eef9dc984b6f5095aa",
+   "bytes": 33410,
+   "sha256": "940c7ff577bba02c0d8189f1c80e7082e59a079a45aeb535fc71dd72db083f5a",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/fi_offshore_wind.pmtiles"
   },
   {
    "path": "public/world/fi_parks_osm.pmtiles",
-   "bytes": 4531495,
-   "sha256": "02c113dc7227ba6c545241138ee6ca1721ee5e46660f820c7b99eb68ed0c3bd8",
+   "bytes": 5216174,
+   "sha256": "11fc9599a7845eee76c2069e1c82ab96bb06cf8b20c9e60efd48ec7fa5066340",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/fi_parks_osm.pmtiles"
   },

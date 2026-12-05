@@ -1253,11 +1253,11 @@
         "label": "類別",
         "options": [
           {
-            "label": "公園（z8 起）",
+            "label": "公園",
             "value": "park"
           },
           {
-            "label": "遊戲場（z9 起）",
+            "label": "遊戲場",
             "value": "playground"
           }
         ],

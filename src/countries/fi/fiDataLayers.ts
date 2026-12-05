@@ -649,18 +649,18 @@ export const FI_DATA_SPECS: readonly FiLayerSpec[] = [
     license: ODBL, fetchedAt: FI_FETCHED_AT, loading: loading("法院與監獄", "courts and prisons", "裁判所・刑務所"),
   },
   {
-    key: "fiParksOsm", file: "fi_parks_osm.pmtiles", sourceId: "fi-parks-osm", srcMinzoom: 8, srcMaxzoom: 14, color: "#0c9743", count: 24_429,
+    key: "fiParksOsm", file: "fi_parks_osm.pmtiles", sourceId: "fi-parks-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#0c9743", count: 24_429,
     parts: [
-      fill("fi-parks-osm-parks-fill", "parks", 8, constGetter("park")),
-      point("fi-parks-osm-playgrounds-circle", "playgrounds", 9, constGetter("playground"), { small: true }),
+      fill("fi-parks-osm-parks-fill", "parks", 4, constGetter("park"), { lowZoomHalo: { maxzoom: 9 } }),
+      point("fi-parks-osm-playgrounds-circle", "playgrounds", 4, constGetter("playground"), { small: true }),
     ],
     cats: [
-      idc("park", GREEN, "公園（z8 起）", "Park (from z8)", "公園（z8 以上）", { parts: ["fi-parks-osm-parks-fill"] }),
-      idc("playground", MAGENTA, "遊戲場（z9 起）", "Playground (from z9)", "遊び場（z9 以上）", { parts: ["fi-parks-osm-playgrounds-circle"] }),
+      idc("park", GREEN, "公園", "Park", "公園", { parts: ["fi-parks-osm-parks-fill"] }),
+      idc("playground", MAGENTA, "遊戲場", "Playground", "遊び場", { parts: ["fi-parks-osm-playgrounds-circle"] }),
     ],
     title: { props: ["name"], fallback: l3("公園、遊戲場", "Park or playground", "公園・遊び場") },
     fields: [...KU_FIELDS],
-    legendNotes: [l3("OSM 公園 11,320 處（z8 起）與遊戲場 13,109 處（z9 起）；街廓級圖層，全國縮放不顯示", "OSM parks: 11,320 (from z8) and playgrounds: 13,109 (from z9); a block-level layer not shown at national zoom", "OSM 公園 11,320（z8 以上）・遊び場 13,109（z9 以上）。街区レベルのため全国表示では出ない"), OSM_NOTE],
+    legendNotes: [l3("OSM 公園 11,320 處與遊戲場 13,109 處（奧蘭不含）；拉遠時小面以光暈標位置、點會抽稀", "OSM parks: 11,320 and playgrounds: 13,109 (Åland excluded); small parks are marked with a halo and points are thinned when zoomed out", "OSM 公園 11,320 と遊び場 13,109（オーランド除く）。縮小時は小さな公園を光の輪で表示し、点は間引き"), OSM_NOTE],
     popupNotes: [], sourceOrg: OSM, sourceUrl: OSM_URL,
     license: ODBL, fetchedAt: FI_FETCHED_AT, opacity: 0.6, loading: loading("公園與遊戲場", "parks and playgrounds", "公園・遊び場"),
   },
@@ -986,7 +986,7 @@ export const FI_DATA_SPECS: readonly FiLayerSpec[] = [
     license: CCBY4, fetchedAt: FI_FETCHED_AT, opacity: 0.8, loading: loading("海域界線", "maritime zones", "海域境界"),
   },
   {
-    key: "fiMarineStations", file: "fi_marine_stations.pmtiles", sourceId: "fi-marine-stations", srcMinzoom: 4, srcMaxzoom: 14, color: "#00daff", count: 25,
+    key: "fiMarineStations", file: "fi_marine_stations.pmtiles", sourceId: "fi-marine-stations", srcMinzoom: 4, srcMaxzoom: 14, color: "#00daff", count: 28,
     parts: [point("fi-marine-stations-circle", "stations", 4, mapGetter("kind", { mareograph: "mareograph", buoy: "buoy" }))],
     cats: [
       cat("tide", ["mareograph"], BLUE, "驗潮站（mareografi）", "Tide gauge (mareograph)", "検潮所（mareografi）", { radius: 5 }),
@@ -994,7 +994,7 @@ export const FI_DATA_SPECS: readonly FiLayerSpec[] = [
     ],
     title: { props: ["name"], fallback: l3("海洋觀測站", "Marine station", "海洋観測所") },
     fields: [{ prop: "networks", label: l3("觀測網（原文）", "Networks (original)", "観測網（原文）") }],
-    legendNotes: [l3("FMI 觀測站名冊中的驗潮站 13、浮標 12（奧蘭 1 處不含；浮標多為季節性布放）；即時數值另案", "FMI station register: 13 tide gauges and 12 buoys (1 in Åland excluded; buoys are mostly seasonal); live values are a separate project", "FMI 観測所名簿の検潮所 13・ブイ 12（オーランドの 1 を除く。ブイは主に季節設置）。リアルタイム値は別案件")],
+    legendNotes: [l3("FMI 觀測站名冊中的驗潮站 13、浮標 15（含外海波浪浮標；奧蘭 1 處不含；浮標多為季節性布放）；即時數值另案", "FMI station register: 13 tide gauges and 15 buoys (incl. offshore wave buoys; 1 in Åland excluded; buoys are mostly seasonal); live values are a separate project", "FMI 観測所名簿の検潮所 13・ブイ 15（沖合の波浪ブイを含む。オーランドの 1 を除く。ブイは主に季節設置）。リアルタイム値は別案件")],
     popupNotes: [], sourceOrg: "Ilmatieteen laitos FMI — fmi::ef::stations", sourceUrl: "https://opendata.fmi.fi/",
     license: CCBY4, fetchedAt: FI_FETCHED_AT, loading: loading("海洋觀測站", "marine stations", "海洋観測所"),
   },
