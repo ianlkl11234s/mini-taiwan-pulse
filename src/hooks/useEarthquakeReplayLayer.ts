@@ -313,6 +313,23 @@ export function useEarthquakeReplayLayer(
       }
     };
 
+    // 換底圖（map.setStyle）會清掉自建 source／layer：style.load 後重建並重灌幾何，feature-state 重頭寫
+    const onStyleLoad = () => {
+      if (!ensureEarthquakeReplayLayers(map, opacityRef.current, isDarkRef.current)) return;
+      setReplayEpicenterData(map, epicenterToGeoJSON(event));
+      setReplayStationData(map, stationsToGeoJSON(stations));
+      setReplayGridData(map, gridToGeoJSON(grid));
+      stationAppliedRef.current = new Int16Array(stations.length).fill(-1);
+      gridAppliedRef.current = new Int16Array(grid.length).fill(-1);
+      townStateDoneRef.current = false;
+      lastTownBucketRef.current = -1;
+      setEarthquakeReplayVisible(map, true);
+      setReplayStationOpacity(map, opacityRef.current, isDarkRef.current);
+      setReplayGridOpacity(map, opacityRef.current, 1);
+      setReplayTownOpacity(map, opacityRef.current, 0);
+    };
+    map.on("style.load", onStyleLoad);
+
     // RAF：時鐘推進 + 每幀重算（暫停時仍跑，讓 scrub 立即反映）
     let raf = 0;
     let lastMs = performance.now();
@@ -337,6 +354,7 @@ export function useEarthquakeReplayLayer(
 
     return () => {
       cancelAnimationFrame(raf);
+      map.off("style.load", onStyleLoad);
       removeBeachballMarker(beachballRef.current);
       beachballRef.current = null;
       try {

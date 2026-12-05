@@ -268,7 +268,11 @@ export function useRoadExcavationLayer(
     if (!b) return;
     const view: Bbox = [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()];
     const applied = appliedGeomRef.current;
-    if (applied && applied.date === day.date && bboxContains(applied.bbox, view)) return;
+    if (applied && applied.date === day.date && bboxContains(applied.bbox, view)) {
+      // 回到已套用的範圍：把還在飛的別處請求作廢，免得它回來把這裡的面線換成畫面外的
+      geomSeqRef.current++;
+      return;
+    }
     const date = day.date;
     const seq = ++geomSeqRef.current;
     fetchRoadExcavationGeom(date, view)
@@ -303,7 +307,12 @@ export function useRoadExcavationLayer(
   }, []);
 
   const loadDay = useCallback((dateStr: string) => {
-    if (dateStr === activeDateRef.current || dateStr === fetchingRef.current) return;
+    if (dateStr === activeDateRef.current) {
+      // 回到已顯示的日期：把還在飛的別天請求作廢，免得它回來蓋掉目前這天
+      fetchingRef.current = "";
+      return;
+    }
+    if (dateStr === fetchingRef.current) return;
     fetchingRef.current = dateStr;
     fetchRoadExcavationDay(dateStr)
       .then((day) => {
@@ -314,6 +323,10 @@ export function useRoadExcavationLayer(
         const map = mapRef.current;
         if (map && visibleRef.current && ensureLayers(map)) {
           pushData(map);
+          // 暫停回放時沒有後續 tick：資料到了就依「現在」的時間套 filter（圖層可能是更早的時間建的）
+          const now = timeStore.getTime();
+          lastKeyRef.current = `${day.date}|${activeSetKey(day.breakpoints, now)}`;
+          applyFilters(map, now);
           syncGeom(map);
         }
       })
@@ -336,7 +349,7 @@ export function useRoadExcavationLayer(
       .finally(() => {
         if (fetchingRef.current === dateStr) fetchingRef.current = "";
       });
-  }, [ensureLayers, pushData, syncGeom, mapRef]);
+  }, [ensureLayers, pushData, syncGeom, applyFilters, mapRef]);
 
   // ── 訂閱 timeStore 日期變化：跨日才載入 ──
   useEffect(() => {
@@ -370,6 +383,26 @@ export function useRoadExcavationLayer(
     };
     tick(timeStore.getTime());
     return timeStore.subscribeThrottled(500, tick);
+  }, [visible, ensureLayers, pushData, syncGeom, applyFilters, mapRef, mapTick]);
+
+  // ── 換底圖（map.setStyle）會清掉自建 source／layer：style.load 後重建，並重寫當天資料、filter、可見性 ──
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !visible) return;
+    const rebuild = () => {
+      if (!visibleRef.current || !ensureLayers(map)) return;
+      for (const id of ALL_LAYERS) if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", "visible");
+      pushData(map);
+      const day = dayRef.current;
+      if (day && appliedDateRef.current === day.date) {
+        const now = timeStore.getTime();
+        lastKeyRef.current = `${day.date}|${activeSetKey(day.breakpoints, now)}`;
+        applyFilters(map, now);
+      }
+      syncGeom(map);
+    };
+    map.on("style.load", rebuild);
+    return () => { map.off("style.load", rebuild); };
   }, [visible, ensureLayers, pushData, syncGeom, applyFilters, mapRef, mapTick]);
 
   // ── 地圖停止移動後（debounce）依畫面 bbox 抓面線；z<面線縮放不抓、已涵蓋不重抓 ──
