@@ -33,12 +33,12 @@
 | CH | 39 | 39 | 0 | 0 | 0 | 0 | 100.0% |
 | LU | 46 | 46 | 0 | 0 | 0 | 0 | 100.0% |
 | AT | 50 | 50 | 0 | 0 | 0 | 0 | 100.0% |
-| FI | 48 | 0 | 0 | 0 | 0 | 48 | 0.0% |
+| FI | 48 | 48 | 0 | 0 | 0 | 0 | 100.0% |
 | CN | 24 | 0 | 0 | 0 | 24 | 0 | 0.0% |
 | WORLD | 27 | 5 | 0 | 1 | 3 | 18 | 18.5% |
 | SIM | 37 | 0 | 0 | 0 | 16 | 21 | 0.0% |
 
-- 合計：入倉 2078/2607（warehouse 1230、statistics 848）；DISPLAY_ONLY 90；外部圖磚等無上游 12；未入倉（在只減不增基準）378；未登記 1（法國 34 層 2026-12-05 發包，pulse-data #195；倉庫尚未組裝，L2 暫為 none；奧地利 50 層同日發包，倉庫尚未組裝；芬蘭 48 層同日登記（pulse-data #197）但未發包，missing 48 到發包為止）
+- 合計：入倉 2126/2607（warehouse 1278、statistics 848）；DISPLAY_ONLY 90；外部圖磚等無上游 12；未入倉（在只減不增基準）378；未登記 1（法國 34 層 2026-12-05 發包，pulse-data #195；倉庫尚未組裝，L2 暫為 none；奧地利 50 層同日發包，倉庫尚未組裝；芬蘭 48 層同日發包（pulse-data #197），倉庫尚未組裝）
 - `warehouse`：登記條目有 warehouse 區塊；`statistics`：dataset 在 stats_observations；`no_upstream`：registry/_no_upstream.yaml；`display_only`：registry/_display_only.yaml（附解鎖條件）；`missing`：registry/_warehouse_baseline.yaml（AG-13 基準）
 - WORLD＝跨國圖層，SIM＝模擬面板圖層。國別取 manifest `country`（未寫＝TW）。
 
