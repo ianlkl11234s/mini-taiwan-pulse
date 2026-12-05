@@ -19,7 +19,7 @@ export const DK_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   { layers: ["dk-power-plants-jrc-circle"], type: "dkPowerPlantsJrc" },
   { layers: ["dk-oil-gas-fields-fill", "dk-oil-gas-pipelines-line"], type: "dkOilGas" },
   { layers: ["dk-heat-plan-fill"], type: "dkHeatPlan" },
-  { layers: ["dk-zoning-fill"], type: "dkZoning" },
+  { layers: ["dk-zoning-fill", "dk-zoning-line"], type: "dkZoning" },
   { layers: ["dk-industrial-zones-fill"], type: "dkIndustrialZones" },
   { layers: ["dk-wastewater-plants-circle"], type: "dkWastewaterPlants" },
   { layers: ["dk-rivers-line"], type: "dkRivers" },

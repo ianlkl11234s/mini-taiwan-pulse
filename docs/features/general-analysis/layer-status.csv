@@ -2540,7 +2540,7 @@ atWienTransitStops,維也納大眾運輸站點 Vienna Transit Stops,AT,奧地利
 atWienWaste,維也納資源回收點 Vienna Recycling Points,AT,奧地利,廢棄物,custom,verified,at_wien_waste,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"奧地利維也納（MA 48）資源回收點 4,330、有害廢棄物收集站 19"
 atWindTurbines,風機 Wind Turbines,AT,奧地利,能源,custom,verified,at_wind_turbines,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"奧地利BEV DLM 風機 1,499 座（下奧地利、布爾根蘭最多）"
 atWlvEvents,溪流與雪崩災害事件 Torrent & Avalanche Events,AT,奧地利,災害,custom,verified,at_wlv_events,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"奧地利林業技術局溪流與雪崩防治處（WLV）事件紀錄 36,581 筆：溪流洪水土砂 25,509、雪崩 8,715、地滑 1,742、落石 615；拉遠時改熱區"
-dkAccommodationOsm,旅宿與露營（OSM） Accommodation & Camping (OSM),DK,丹麥,觀光,custom,verified,dk_accommodation_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"丹麥OSM 旅宿與露營 5,838 處"
+dkAccommodationOsm,旅宿與露營（OSM） Accommodation & Camping (OSM),DK,丹麥,觀光,custom,verified,dk_accommodation_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"丹麥OSM 旅宿與露營 5,837 處"
 dkAdminBoundaries,行政區界 Administrative Boundaries,DK,丹麥,底圖,custom,verified,dk_admin_boundaries,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,丹麥INSPIRE 行政區（DAGI 衍生）：5 個 region、98 個 kommune＋Christiansø（國家直轄的小島，不屬任何 kommune）；人口為 Danmarks Statistik 2026 Q4
 dkAfforestation,造林區 Afforestation Areas,DK,丹麥,自然保育,custom,verified,dk_afforestation,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"丹麥Plandata.dk 市鎮計畫指定的造林區 8,094 面（92 個市鎮填報）；是規劃意向，不是已造林"
 dkAirports,機場與跑道 Aerodromes & Runways,DK,丹麥,交通,custom,verified,dk_airports,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,丹麥INSPIRE 航空網：機場範圍 53 處（取代表點）、跑道 70 面；INSPIRE 未填機場名稱，popup 以所在市鎮代稱
@@ -2548,13 +2548,13 @@ dkAnimalCareOsm,獸醫與動物收容所（OSM） Vets & Animal Shelters (OSM),D
 dkBathingWaters,浴場與水質分級 Bathing Waters,DK,丹麥,水資源,custom,verified,dk_bathing_waters,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"丹麥Miljøportal 歐盟浴場 1,039 處（海水 916、淡水 123；優良 960、良好 52、不良 2）；已關閉的不列"
 dkBnbo,水井近距保護區 Wellhead Protection Areas,DK,丹麥,水資源,custom,verified,dk_bnbo,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"丹麥Miljøportal 水井近距保護區（BNBO）5,413 面與農藥風險處理進度；座標精度約 10 m（來源 WFS 只給 4 位小數）"
 dkCareHomesOsm,照護與社福機構（OSM） Care Homes (OSM),DK,丹麥,社福長照,custom,verified,dk_care_homes_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"丹麥OSM 護理之家與社福機構 2,695 處"
-dkChildcareOsm,幼兒園與托育（OSM） Kindergartens (OSM),DK,丹麥,教育,custom,verified,dk_childcare_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"丹麥OSM 幼兒園與托育 2,337 處"
+dkChildcareOsm,幼兒園與托育（OSM） Kindergartens (OSM),DK,丹麥,教育,custom,verified,dk_childcare_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"丹麥OSM 幼兒園與托育 2,336 處"
 dkCoastalZone,海岸近接帶 Coastal Proximity Zone,DK,丹麥,海洋,custom,verified,dk_coastal_zone,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"丹麥Plandata.dk 規劃法海岸近接帶 1,533 面：離海岸約 3 km 內（城市區除外），新開發需有特別理由"
-dkCultureOsm,"圖書館、博物館與劇場（OSM） Libraries, Museums & Theatres (OSM)",DK,丹麥,文化,custom,verified,dk_culture_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"丹麥OSM 圖書館、博物館、劇場與藝文中心 1,727 處"
+dkCultureOsm,"圖書館、博物館與劇場（OSM） Libraries, Museums & Theatres (OSM)",DK,丹麥,文化,custom,verified,dk_culture_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"丹麥OSM 圖書館、博物館、劇場與藝文中心 1,726 處"
 dkCycleRoutesOsm,自行車路線（OSM） Cycle Routes (OSM),DK,丹麥,交通,custom,verified,dk_cycle_routes_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,丹麥OSM route=bicycle 自行車路線 900 段（國家、區域、地方路線）；官方超級自行車道只有 Aarhus 開放
-dkEarthquakes,地震（GEUS） Earthquakes (GEUS),DK,丹麥,災害,custom,verified,dk_earthquakes,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"丹麥GEUS 地震目錄 2,374 筆（丹麥本土與周邊海域、瑞典南部；確認與推定地震）；丹麥地震多半很小"
+dkEarthquakes,地震（GEUS） Earthquakes (GEUS),DK,丹麥,災害,custom,verified,dk_earthquakes,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,丹麥GEUS 地震目錄 560 筆（震央在丹麥陸地或丹麥海域內；確認與推定地震；鄰國陸地與海域的事件不顯示）；丹麥地震多半很小
 dkFinancePostOsm,銀行與郵局（OSM） Banks & Post Offices (OSM),DK,丹麥,基礎建設,custom,verified,dk_finance_post_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,丹麥OSM 銀行與郵局 687 處（PostNord 多為超市內的代辦點）
-dkFireStationsOsm,消防站（OSM） Fire Stations (OSM),DK,丹麥,執法治安,custom,verified,dk_fire_stations_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,丹麥OSM 消防站 258 處（含志願消防站）
+dkFireStationsOsm,消防站（OSM） Fire Stations (OSM),DK,丹麥,執法治安,custom,verified,dk_fire_stations_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,丹麥OSM 消防站 256 處（含志願消防站）
 dkFuelStationsOsm,加油站（OSM） Fuel Stations (OSM),DK,丹麥,能源,custom,verified,dk_fuel_stations_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"丹麥OSM 加油站 2,147 處"
 dkHealthFacilities,公私立醫院 Hospitals,DK,丹麥,醫療,custom,verified,dk_health_facilities,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,丹麥Eurostat GISCO 醫療機構 2020：丹麥醫院 61 所（只有醫院，無診所、藥局；床數、急診欄全空不輸出）
 dkHeatPlan,供熱規劃區 Heat Planning Areas,DK,丹麥,能源,custom,verified,dk_heat_plan,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"丹麥Plandata.dk 已通過的供熱規劃區 1,350 面（區域供熱 635、個別供熱 715），只有 83 個市鎮填報；沒有面的地方是未填報，不是沒有供熱"
@@ -2562,12 +2562,12 @@ dkHeritage,受保護古蹟 Protected Monuments,DK,丹麥,文化,custom,verified,
 dkIndustrialZones,生產業用地 Production Business Areas,DK,丹麥,基礎建設,custom,verified,dk_industrial_zones,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,丹麥Plandata.dk 市鎮計畫指定的生產業用地（重工業、物流等，需與住宅保持距離）685 面，65 個市鎮有填報
 dkJusticeOsm,法院與監獄（OSM） Courts & Prisons (OSM),DK,丹麥,執法治安,custom,verified,dk_justice_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,丹麥OSM 法院與監獄 106 處
 dkLevelCrossings,鐵路平交道 Level Crossings,DK,丹麥,交通,custom,verified,dk_level_crossings,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,丹麥Banedanmark 有防護平交道 854 處（半柵欄 490、全柵欄 146、長柵欄 135、僅號誌 45 等）；無防護平交道不在本名冊
-dkMarinePlan,海洋空間規劃 Maritime Spatial Plan,DK,丹麥,海洋,custom,verified,dk_marine_plan,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"丹麥Danmarks Havplan 2024：1,000 個分區，依用途分 7 類；海域層不以陸地裁切"
+dkMarinePlan,海洋空間規劃 Maritime Spatial Plan,DK,丹麥,海洋,custom,verified,dk_marine_plan,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"丹麥Danmarks Havplan 2024：1,008 個分區，依用途分 7 類；海域層不以陸地裁切"
 dkMaritimeZones,領海與專屬經濟區 Territorial Sea & EEZ,DK,丹麥,海洋,custom,verified,dk_maritime_zones,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,丹麥INSPIRE 海域單元（2020 版）：丹麥本土周邊內水、領海、鄰接區、專屬經濟區與大陸棚 31 面；格陵蘭、法羅不含
 dkNatura2000,Natura 2000 與 Ramsar 濕地 Natura 2000 & Ramsar,DK,丹麥,自然保育,custom,verified,dk_natura2000,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,丹麥Miljøportal：Natura 2000 棲地保護區 269、鳥類保護區 125、Ramsar 濕地 28，三類常重疊；含海域部分
 dkOilGas,北海油氣田與管線 North Sea Oil & Gas,DK,丹麥,能源,custom,verified,dk_oil_gas,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,丹麥GEUS：北海丹麥區油氣田 38 面、海底管線 56 條（簡化線）；陸上天然氣輸配網沒有開放幾何，未涵蓋
-dkParksOsm,公園與遊戲場（OSM） Parks & Playgrounds (OSM),DK,丹麥,運動休閒,custom,verified,dk_parks_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"丹麥OSM 公園面與遊戲場 15,669 處；拉遠時小公園以光暈標位置"
-dkPoliceOsm,警察局（OSM） Police Stations (OSM),DK,丹麥,執法治安,custom,verified,dk_police_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,丹麥OSM 警察局 154 處
+dkParksOsm,公園與遊戲場（OSM） Parks & Playgrounds (OSM),DK,丹麥,運動休閒,custom,verified,dk_parks_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"丹麥OSM 公園面與遊戲場 15,668 處；拉遠時小公園以光暈標位置"
+dkPoliceOsm,警察局（OSM） Police Stations (OSM),DK,丹麥,執法治安,custom,verified,dk_police_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,丹麥OSM 警察局 152 處
 dkPopulation,人口密度 Population Density,DK,丹麥,人口社經,custom,verified,dk_admin_boundaries,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"丹麥Danmarks Statistik FOLK1A 2026 Q4 人口÷市鎮面積（陸地，EPSG:25832 計算）：99 單位合計 6,044,001 人，等於全國總數"
 dkPorts,港口 Ports,DK,丹麥,交通,custom,verified,dk_ports,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,丹麥EMODnet 港口位置（源自 Eurostat 港口名單）：丹麥本土 76 港；點位為統計用代表點，可能離碼頭數百公尺
 dkPowerPlantsJrc,大型火力機組（JRC） Large Power Units (JRC),DK,丹麥,能源,custom,verified,dk_power_plants_jrc,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,丹麥JRC 歐洲電廠開放資料庫 2019：丹麥大型火力機組 16 個（燃煤 10、天然氣 3、燃油 2、廢棄物 1）；風機、太陽能與小型熱電廠不在此庫，風機看 OSM 層
@@ -2575,7 +2575,7 @@ dkProtectedAreas,保護地與保留區 Protected Areas & Reserves,DK,丹麥,自�
 dkRailStationsOsm,火車站與地鐵站（OSM 替代） Stations (OSM substitute),DK,丹麥,交通,custom,verified,dk_rail_stations_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,丹麥OSM railway=station／halt 625 處（含哥本哈根地鐵、Aarhus／Odense 輕軌）
 dkRailStructures,鐵路橋梁與隧道 Railway Bridges & Tunnels,DK,丹麥,交通,custom,verified,dk_rail_structures,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"丹麥Banedanmark 橋梁與隧道 2,476 處（含跨越鐵路的公路橋、涵洞）；類型代碼對照表未公開，只列原碼"
 dkRailways,鐵路網與車站節點 Railway Network,DK,丹麥,交通,custom,verified,dk_railways,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"丹麥INSPIRE 鐵路網：線段 13,990、車站節點 619（INSPIRE 未填站名，站名看「火車站（OSM 替代）」層）；線段不分客貨、S-tog、地鐵"
-dkRecyclingOsm,資源回收點（OSM） Recycling Points (OSM),DK,丹麥,廢棄物,custom,verified,dk_recycling_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"丹麥OSM 資源回收點 4,168 處"
+dkRecyclingOsm,資源回收點（OSM） Recycling Points (OSM),DK,丹麥,廢棄物,custom,verified,dk_recycling_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"丹麥OSM 資源回收點 4,166 處"
 dkRivers,受保護河川 Protected Watercourses,DK,丹麥,水資源,custom,verified,dk_rivers,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"丹麥Miljøportal 自然保護法 §3 指定保護的河川與溪流 82,148 段；不是完整水系，來源無河名"
 dkRoads,主要道路 Main Roads,DK,丹麥,交通,custom,verified,dk_roads,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"丹麥INSPIRE 道路網（GeoDanmark 衍生）功能等級前四級 194,998 段（全國約 249 萬段的 8%）；四級以下地方道路不輸出，INSPIRE 未填路名"
 dkSchools,學校 Schools,DK,丹麥,教育,custom,verified,dk_schools,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"丹麥Eurostat GISCO 教育機構 2023（源自丹麥官方名冊）：3,542 所（初等 2,638、前期中等 570、後期中等以上 241；公立 2,673、私立 869）；電話、地址不輸出"
@@ -2584,7 +2584,7 @@ dkSubstations,輸電變電站與可併網容量 Substations & Grid Capacity,DK,�
 dkWasteFacilitiesOsm,轉運站與掩埋場（OSM） Transfer Stations & Landfills (OSM),DK,丹麥,廢棄物,custom,verified,dk_waste_facilities_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,丹麥OSM 廢棄物轉運站與掩埋場 60 處
 dkWastewaterPlants,污水處理設施 Wastewater Plants,DK,丹麥,水資源,custom,verified,dk_wastewater_plants,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"丹麥Miljøportal PULS 現役污水處理與排放設施 1,699 處（含大量小型設施與溢流口）；依設計人當量分級，所有者欄（可能是私人）不輸出"
 dkWaterSupplyAreas,公共供水區 Water Supply Areas,DK,丹麥,水資源,custom,verified,dk_water_supply_areas,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"丹麥GEUS Jupiter 供水區 7,413 面（現役 3,469、停用 3,944，預設只顯示現役）；類型代碼只列原碼"
-dkWindChargingOsm,風機與充電站（OSM） Wind Turbines & Chargers (OSM),DK,丹麥,能源,custom,verified,dk_wind_charging_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"丹麥OSM 風機與充電站 9,831 處；離岸風機以丹麥海域面判定、不套陸地容差；官方風機清冊（ens.dk）連線被擋，HOLD"
+dkWindChargingOsm,風機與充電站（OSM） Wind Turbines & Chargers (OSM),DK,丹麥,能源,custom,verified,dk_wind_charging_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"丹麥OSM 風機與充電站 9,819 處；離岸風機以丹麥海域面判定、不套陸地容差；官方風機清冊（ens.dk）連線被擋，HOLD"
 dkWorshipOsm,教堂與宗教場所（OSM） Places of Worship (OSM),DK,丹麥,文化,custom,verified,dk_worship_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"丹麥OSM 宗教場所 2,910 處"
 dkZoning,城市區與避暑別墅區 Urban & Summer-house Zones,DK,丹麥,人口社經,custom,verified,dk_zoning,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"丹麥Plandata.dk 分區圖：城市區 5,347 面、避暑別墅區 948 面；沒有面的地方是鄉村區（Landzone），開發受限"
 statsParkGreenspaceAreaTownship,公園綠地廣場面積（鄉鎮市區）,TW,統計,環境與資源 Environment & Resources,custom,verified,land_use_survey_township,,,,,,yes,none,,statistics,,,dataset_not_in_warehouse,,,,內政部國土測繪中心國土利用現況調查鄉鎮市區統計（111–112、113–114 年兩期，108 年版分類）

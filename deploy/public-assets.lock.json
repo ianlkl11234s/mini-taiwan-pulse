@@ -7509,8 +7509,8 @@
   },
   {
    "path": "public/world/dk_accommodation_osm.pmtiles",
-   "bytes": 2323996,
-   "sha256": "1343d35bb269c1ba7e88bef150725cc1b79a1bc51b81a1c8beb886a065af095f",
+   "bytes": 2323428,
+   "sha256": "a58481b26dc62d72e5447ad96db1fa2954ac0a84f57d7c9b68cfe89acf7deeb5",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/dk_accommodation_osm.pmtiles"
   },
@@ -7565,8 +7565,8 @@
   },
   {
    "path": "public/world/dk_childcare_osm.pmtiles",
-   "bytes": 1188380,
-   "sha256": "57e9b74c84ab0bd75dc5add3cd033a5836fe51cf86562d3d895a3ba4c8df8921",
+   "bytes": 1187650,
+   "sha256": "3155caca5f9873e5bc47eca21be79ad4593b53f3f44ab3c2841d3eeda98821bf",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/dk_childcare_osm.pmtiles"
   },
@@ -7579,8 +7579,8 @@
   },
   {
    "path": "public/world/dk_culture_osm.pmtiles",
-   "bytes": 1058184,
-   "sha256": "8529c0b7fb22b1a8d4874c9469de474bebab25eb794bc9eb2013a129322515c9",
+   "bytes": 1057293,
+   "sha256": "56de387fe99d9bd0e0323c50804d7a4ee0e94b35440b9745d4f1664d7c57ead8",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/dk_culture_osm.pmtiles"
   },
@@ -7593,8 +7593,8 @@
   },
   {
    "path": "public/world/dk_earthquakes.pmtiles",
-   "bytes": 955085,
-   "sha256": "c6e44f2999b9ae17d2ec8cc6f7ca60c2a200d9a38fa47a05ccc3e45720abfdda",
+   "bytes": 302038,
+   "sha256": "0699792d500212016f9045a71f9881c7a144d5c5a206e165cf8ca0ba87f5481b",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/dk_earthquakes.pmtiles"
   },
@@ -7607,8 +7607,8 @@
   },
   {
    "path": "public/world/dk_fire_stations_osm.pmtiles",
-   "bytes": 260911,
-   "sha256": "ddee37a1d812d3aa9db37da797981b8c7db75bd734892346f08dca4f7892db99",
+   "bytes": 259043,
+   "sha256": "060200f6445cfec3b8b974c20fb738016c3fd4a1e92a4e16648f126cfb062c02",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/dk_fire_stations_osm.pmtiles"
   },
@@ -7663,15 +7663,15 @@
   },
   {
    "path": "public/world/dk_marine_plan.pmtiles",
-   "bytes": 2875355,
-   "sha256": "fca769a2beb576d1f7c21d9ae005a7cb5bcb57e09b8849b0c2fa2a2bea074afa",
+   "bytes": 2904959,
+   "sha256": "0112ed45f752bf54baa55b11da0386aa1e2e809b0e932320e7e622fca4c827de",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/dk_marine_plan.pmtiles"
   },
   {
    "path": "public/world/dk_maritime_zones.pmtiles",
-   "bytes": 362665,
-   "sha256": "ad34e36dfcec7a77c1d5fd6dd8942378ee5b34d2b71d0123e2c0a132b2e55ebe",
+   "bytes": 372022,
+   "sha256": "89b5dc622f87240236a33aeaafc30928388cea79ebcfb43eccf76af72841c253",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/dk_maritime_zones.pmtiles"
   },
@@ -7691,15 +7691,15 @@
   },
   {
    "path": "public/world/dk_parks_osm.pmtiles",
-   "bytes": 2980525,
-   "sha256": "ea7e1d98c9124ef004ff6f3c2796a6eb9663c54cd6e62e86d3e3563cdd8568ab",
+   "bytes": 2980289,
+   "sha256": "e7f6c529a01261fbbde1a7a009b7f5d274b0dd61d338d3f269a4574f0e46be1f",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/dk_parks_osm.pmtiles"
   },
   {
    "path": "public/world/dk_police_osm.pmtiles",
-   "bytes": 193689,
-   "sha256": "1596bbb74e76aea59384f0cac7f95e2c8b60ef86a759b675252f839e972237b2",
+   "bytes": 192695,
+   "sha256": "76c83a639f9f31bc1eaa3b5dee9b48cb7480154bbfc5124d3cda2ca5964f81de",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/dk_police_osm.pmtiles"
   },
@@ -7733,8 +7733,8 @@
   },
   {
    "path": "public/world/dk_rail_structures.pmtiles",
-   "bytes": 1672775,
-   "sha256": "6864dff35573fb5ab0eaed7851cb4b801fd93bb2492c6c6b038f054c4a44553d",
+   "bytes": 1672033,
+   "sha256": "a35412e1ad92420b01ae7e92bc549291c8c15fc3615afac590c32b97f5f90cdd",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/dk_rail_structures.pmtiles"
   },
@@ -7747,8 +7747,8 @@
   },
   {
    "path": "public/world/dk_recycling_osm.pmtiles",
-   "bytes": 990204,
-   "sha256": "853e99d01bef96e1e0d63e7a1fd1490ea8e03f706333e79f4259a69e48416cda",
+   "bytes": 989212,
+   "sha256": "1957ed114cd88c2174d1ebab17f7b46c193cdce8e5dd9236dba73e4b3ae53ee8",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/dk_recycling_osm.pmtiles"
   },
@@ -7810,8 +7810,8 @@
   },
   {
    "path": "public/world/dk_wind_charging_osm.pmtiles",
-   "bytes": 2719459,
-   "sha256": "d8280f066680338ace0742ececa52f4fcda7ddc25e3a9b1b358a95766fb5a39c",
+   "bytes": 2716535,
+   "sha256": "c1dfbbcbd63fc405b6cbba4e6f69ad49e732df9b2ff280ae57517e59f31b637c",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/dk_wind_charging_osm.pmtiles"
   },

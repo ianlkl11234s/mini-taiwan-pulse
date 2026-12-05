@@ -408,7 +408,10 @@ export const DK_DATA_SPECS: readonly DkLayerSpec[] = [
   // ───────── 都市與土地 ─────────
   {
     key: "dkZoning", file: "dk_zoning.pmtiles", sourceId: "dk-zoning", srcMinzoom: 4, srcMaxzoom: 13, color: "#ffa41b", count: 6295,
-    parts: [fill("dk-zoning-fill", "zones", 4, mapGetter("zonestatus", { Byzone: "byzone", "Sommerhusområde": "summer" }), { lowZoomHalo: { maxzoom: 8 } })],
+    parts: [
+      fill("dk-zoning-fill", "zones", 4, mapGetter("zonestatus", { Byzone: "byzone", "Sommerhusområde": "summer" }), { lowZoomHalo: { maxzoom: 8 }, fillOpacity: 0.4 }),
+      line("dk-zoning-line", "zones", 9, mapGetter("zonestatus", { Byzone: "byzone", "Sommerhusområde": "summer" }), { lineWidth: { byzone: [0.6, 1.4], summer: [0.6, 1.4] } }),
+    ],
     cats: [idc("byzone", AMBER, "城市區（Byzone）", "Urban zone (Byzone)", "都市区域（Byzone）"), idc("summer", TEAL, "避暑別墅區（Sommerhusområde）", "Summer-house area", "サマーハウス地区")],
     title: { props: ["kommune"], fallback: l3("土地分區", "Planning zone", "土地区分") },
     fields: [{ prop: "zonestatus", label: l3("分區（原文）", "Zone (original)", "区分（原文）") }, ...KO_FIELDS],
@@ -544,12 +547,12 @@ export const DK_DATA_SPECS: readonly DkLayerSpec[] = [
   },
   // ───────── 海洋 ─────────
   {
-    key: "dkMarinePlan", file: "dk_marine_plan.pmtiles", sourceId: "dk-marine-plan", srcMinzoom: 4, srcMaxzoom: 12, color: "#2d82ff", count: 1_000,
+    key: "dkMarinePlan", file: "dk_marine_plan.pmtiles", sourceId: "dk-marine-plan", srcMinzoom: 4, srcMaxzoom: 12, color: "#2d82ff", count: 1_008,
     parts: [fill("dk-marine-plan-fill", "zones", 4, mapGetter("zone_type", HAVPLAN_MAP, "general"))],
     cats: HAVPLAN_CATS,
     title: { props: ["zone_title", "zone"], fallback: l3("海洋規劃分區", "Marine plan zone", "海洋計画区域") },
     fields: [{ prop: "zone", label: l3("分區代碼", "Zone code", "区域コード"), kind: "code" }, { prop: "zone_title", label: l3("分區（官方英文）", "Zone (official English)", "区域（公式英語）") }],
-    legendNotes: [l3("Danmarks Havplan 2024：1,000 個分區，依用途分 7 類；海域層不以陸地裁切", "Danish Maritime Spatial Plan 2024: 1,000 zones in 7 use groups; marine layer is not clipped to land", "デンマーク海洋空間計画 2024：1,000 区域、用途 7 区分。海域レイヤは陸地で切らない")],
+    legendNotes: [l3("Danmarks Havplan 2024：1,008 個分區，依用途分 7 類；海域層不以陸地裁切", "Danish Maritime Spatial Plan 2024: 1,008 zones in 7 use groups; marine layer is not clipped to land", "デンマーク海洋空間計画 2024：1,008 区域、用途 7 区分。海域レイヤは陸地で切らない")],
     popupNotes: [OFFSHORE], sourceOrg: "Søfartsstyrelsen — Danmarks Havplan", sourceUrl: "https://havplan.dk/",
     license: CCBY4, fetchedAt: DK_FETCHED_AT, opacity: 0.45, loading: loading("海洋空間規劃", "marine spatial plan", "海洋空間計画"),
   },
@@ -575,7 +578,7 @@ export const DK_DATA_SPECS: readonly DkLayerSpec[] = [
   },
   // ───────── 災害、文化 ─────────
   {
-    key: "dkEarthquakes", file: "dk_earthquakes.pmtiles", sourceId: "dk-earthquakes", srcMinzoom: 4, srcMaxzoom: 12, color: "#ef4614", count: 2_374,
+    key: "dkEarthquakes", file: "dk_earthquakes.pmtiles", sourceId: "dk-earthquakes", srcMinzoom: 4, srcMaxzoom: 12, color: "#ef4614", count: 560,
     parts: [point("dk-earthquakes-circle", "quakes", 4, bandGetter("mag", [1, 2, 3], ["m0", "m1", "m2", "m3"]))],
     cats: [
       idc("m3", ORANGE, "規模 ≥3", "Magnitude ≥3", "M3 以上", { radius: 7 }),
@@ -586,7 +589,7 @@ export const DK_DATA_SPECS: readonly DkLayerSpec[] = [
     ],
     title: { props: ["time"], fallback: l3("地震", "Earthquake", "地震") },
     fields: [{ prop: "mag", label: l3("規模", "Magnitude", "規模"), kind: "num", digits: 1 }, { prop: "depth_km", label: l3("深度", "Depth", "深さ"), kind: "num", digits: 1, unit: "km" }, { prop: "event_type", label: l3("判定", "Event type", "判定"), map: { "Confirmed earthquake": l3("確認地震", "Confirmed", "確認済み"), "Presumed earthquake": l3("推定地震", "Presumed", "推定") } }, ...KO_FIELDS],
-    legendNotes: [l3("GEUS 地震目錄 2,374 筆（丹麥本土與周邊海域、瑞典南部；確認與推定地震）；丹麥地震多半很小", "GEUS earthquake catalogue: 2,374 events (Denmark, surrounding seas and southern Sweden; confirmed and presumed); Danish earthquakes are mostly very small", "GEUS 地震カタログ 2,374 件（本土・周辺海域・スウェーデン南部、確認・推定含む）。デンマークの地震は大半がごく小さい")],
+    legendNotes: [l3("GEUS 地震目錄 560 筆（震央在丹麥陸地或丹麥海域內；確認與推定地震；鄰國陸地與海域的事件不顯示）；丹麥地震多半很小", "GEUS earthquake catalogue: 560 events with epicentres on Danish land or in Danish waters (confirmed and presumed; events in neighbouring countries and their waters are not shown); Danish earthquakes are mostly very small", "GEUS 地震カタログ 560 件（震央がデンマーク陸域・海域内のもの、確認・推定含む。近隣国の陸域・海域は表示しない）。デンマークの地震は大半がごく小さい")],
     popupNotes: [NEAREST, OFFSHORE], sourceOrg: GEUS, sourceUrl: GEUS_URL,
     license: CCBY4, fetchedAt: DK_FETCHED_AT, loading: loading("地震", "earthquakes", "地震"),
   },
@@ -623,7 +626,7 @@ export const DK_DATA_SPECS: readonly DkLayerSpec[] = [
     license: ODBL, fetchedAt: DK_FETCHED_AT, loading: loading("自行車路線", "cycle routes", "自転車ルート"),
   },
   {
-    key: "dkWindChargingOsm", file: "dk_wind_charging_osm.pmtiles", sourceId: "dk-wind-charging-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#00daff", count: 9_831,
+    key: "dkWindChargingOsm", file: "dk_wind_charging_osm.pmtiles", sourceId: "dk-wind-charging-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#00daff", count: 9_819,
     parts: [
       point("dk-wind-charging-osm-charging-circle", "charging", 4, constGetter("charging"), { small: true }),
       point("dk-wind-charging-osm-wind-circle", "wind", 4, mapGetter("offshore", { yes: "offshore" }, "onshore")),
@@ -635,7 +638,7 @@ export const DK_DATA_SPECS: readonly DkLayerSpec[] = [
     ],
     title: { props: ["name", "operator"], fallback: l3("風機或充電站", "Wind turbine or charger", "風車・充電器") },
     fields: [OP, { prop: "output", label: l3("額定功率（OSM 原文）", "Rated output (OSM)", "定格出力（OSM）") }, { prop: "capacity", label: l3("充電車位", "Charging bays", "充電台数") }, ...KO_FIELDS],
-    legendNotes: [l3("OSM 風機與充電站 9,831 處；離岸風機以丹麥海域面判定、不套陸地容差；官方風機清冊（ens.dk）連線被擋，HOLD", "OSM wind turbines and chargers: 9,831; offshore turbines kept using Danish maritime polygons, without the land tolerance; the official turbine register (ens.dk) blocks automated access and is on HOLD", "OSM の風車と充電器 9,831。洋上風車はデンマーク海域面で判定し陸地許容幅は使わない。公式風車台帳（ens.dk）は接続拒否のため HOLD"), OSM_NOTE],
+    legendNotes: [l3("OSM 風機與充電站 9,819 處；離岸風機以丹麥海域面判定、不套陸地容差；官方風機清冊（ens.dk）連線被擋，HOLD", "OSM wind turbines and chargers: 9,819; offshore turbines kept using Danish maritime polygons, without the land tolerance; the official turbine register (ens.dk) blocks automated access and is on HOLD", "OSM の風車と充電器 9,819。洋上風車はデンマーク海域面で判定し陸地許容幅は使わない。公式風車台帳（ens.dk）は接続拒否のため HOLD"), OSM_NOTE],
     popupNotes: [NEAREST, OFFSHORE], sourceOrg: OSM, sourceUrl: OSM_URL,
     license: ODBL, fetchedAt: DK_FETCHED_AT, loading: loading("風機與充電站", "wind turbines and chargers", "風車と充電器"),
   },
@@ -647,12 +650,12 @@ export const DK_DATA_SPECS: readonly DkLayerSpec[] = [
     license: ODBL, fetchedAt: DK_FETCHED_AT, loading: loading("加油站", "fuel stations", "ガソリンスタンド"),
   }),
   {
-    key: "dkChildcareOsm", file: "dk_childcare_osm.pmtiles", sourceId: "dk-childcare-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#d749c7", count: 2_337,
+    key: "dkChildcareOsm", file: "dk_childcare_osm.pmtiles", sourceId: "dk-childcare-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#d749c7", count: 2_336,
     parts: [point("dk-childcare-osm-circle", "childcare", 4, mapGetter("amenity", { kindergarten: "kindergarten", childcare: "childcare" }), { small: true })],
     cats: [idc("kindergarten", MAGENTA, "幼兒園（børnehave）", "Kindergarten (børnehave)", "幼稚園（børnehave）"), idc("childcare", VIOLET, "托育（vuggestue 等）", "Childcare (vuggestue etc.)", "保育（vuggestue など）")],
     title: { props: ["name"], fallback: l3("幼兒園", "Kindergarten", "幼稚園") },
     fields: [OP, ...KO_FIELDS],
-    legendNotes: [l3("OSM 幼兒園與托育 2,337 處", "OSM kindergartens and childcare: 2,337", "OSM 幼稚園・保育 2,337"), OSM_NOTE],
+    legendNotes: [l3("OSM 幼兒園與托育 2,336 處", "OSM kindergartens and childcare: 2,336", "OSM 幼稚園・保育 2,336"), OSM_NOTE],
     popupNotes: [NEAREST], sourceOrg: OSM, sourceUrl: OSM_URL,
     license: ODBL, fetchedAt: DK_FETCHED_AT, loading: loading("幼兒園", "kindergartens", "幼稚園"),
   },
@@ -666,14 +669,14 @@ export const DK_DATA_SPECS: readonly DkLayerSpec[] = [
     popupNotes: [NEAREST], sourceOrg: OSM, sourceUrl: OSM_URL,
     license: ODBL, fetchedAt: DK_FETCHED_AT, loading: loading("照護機構", "care homes", "介護施設"),
   },
-  CONST_POINT("dkFireStationsOsm", "fire-stations-osm", "stations", "#ef4614", 258, l3("消防站", "Fire station", "消防署"), {
+  CONST_POINT("dkFireStationsOsm", "fire-stations-osm", "stations", "#ef4614", 256, l3("消防站", "Fire station", "消防署"), {
     title: { props: ["name"], fallback: l3("消防站", "Fire station", "消防署") }, fields: [OP, ...KO_FIELDS],
-    legendNotes: [l3("OSM 消防站 258 處（含志願消防站）", "OSM fire stations: 258 (incl. volunteer stations)", "OSM 消防署 258（消防団含む）"), OSM_NOTE],
+    legendNotes: [l3("OSM 消防站 256 處（含志願消防站）", "OSM fire stations: 256 (incl. volunteer stations)", "OSM 消防署 256（消防団含む）"), OSM_NOTE],
     popupNotes: [NEAREST], sourceOrg: OSM, sourceUrl: OSM_URL, license: ODBL, fetchedAt: DK_FETCHED_AT, loading: loading("消防站", "fire stations", "消防署"),
   }),
-  CONST_POINT("dkPoliceOsm", "police-osm", "stations", "#2d82ff", 154, l3("警察局", "Police station", "警察署"), {
+  CONST_POINT("dkPoliceOsm", "police-osm", "stations", "#2d82ff", 152, l3("警察局", "Police station", "警察署"), {
     title: { props: ["name"], fallback: l3("警察局", "Police station", "警察署") }, fields: [OP, ...KO_FIELDS],
-    legendNotes: [l3("OSM 警察局 154 處", "OSM police stations: 154", "OSM 警察署 154"), OSM_NOTE],
+    legendNotes: [l3("OSM 警察局 152 處", "OSM police stations: 152", "OSM 警察署 152"), OSM_NOTE],
     popupNotes: [NEAREST], sourceOrg: OSM, sourceUrl: OSM_URL, license: ODBL, fetchedAt: DK_FETCHED_AT, loading: loading("警察局", "police stations", "警察署"),
   }),
   {
@@ -685,14 +688,14 @@ export const DK_DATA_SPECS: readonly DkLayerSpec[] = [
     popupNotes: [NEAREST], sourceOrg: OSM, sourceUrl: OSM_URL, license: ODBL, fetchedAt: DK_FETCHED_AT, loading: loading("法院與監獄", "courts and prisons", "裁判所・刑務所"),
   },
   {
-    key: "dkParksOsm", file: "dk_parks_osm.pmtiles", sourceId: "dk-parks-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#0c9743", count: 15_669,
+    key: "dkParksOsm", file: "dk_parks_osm.pmtiles", sourceId: "dk-parks-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#0c9743", count: 15_668,
     parts: [
       fill("dk-parks-osm-parks-fill", "parks", 4, constGetter("park"), { lowZoomHalo: { maxzoom: 9 } }),
       point("dk-parks-osm-playgrounds-circle", "playgrounds", 4, constGetter("playground"), { small: true }),
     ],
     cats: [idc("park", GREEN, "公園", "Park", "公園", { parts: ["dk-parks-osm-parks-fill"] }), idc("playground", AMBER, "遊戲場", "Playground", "遊び場", { parts: ["dk-parks-osm-playgrounds-circle"] })],
     title: { props: ["name"], fallback: l3("公園", "Park", "公園") }, fields: [...KO_FIELDS],
-    legendNotes: [l3("OSM 公園面與遊戲場 15,669 處；拉遠時小公園以光暈標位置", "OSM parks and playgrounds: 15,669; small parks are marked with a halo when zoomed out", "OSM 公園と遊び場 15,669。縮小時は小さな公園を光の輪で表示"), OSM_NOTE],
+    legendNotes: [l3("OSM 公園面與遊戲場 15,668 處；拉遠時小公園以光暈標位置", "OSM parks and playgrounds: 15,668; small parks are marked with a halo when zoomed out", "OSM 公園と遊び場 15,668。縮小時は小さな公園を光の輪で表示"), OSM_NOTE],
     popupNotes: [NEAREST], sourceOrg: OSM, sourceUrl: OSM_URL, license: ODBL, fetchedAt: DK_FETCHED_AT, opacity: 0.6, loading: loading("公園", "parks", "公園"),
   },
   {
@@ -704,7 +707,7 @@ export const DK_DATA_SPECS: readonly DkLayerSpec[] = [
     popupNotes: [NEAREST], sourceOrg: OSM, sourceUrl: OSM_URL, license: ODBL, fetchedAt: DK_FETCHED_AT, loading: loading("運動場館", "sports facilities", "スポーツ施設"),
   },
   {
-    key: "dkAccommodationOsm", file: "dk_accommodation_osm.pmtiles", sourceId: "dk-accommodation-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#ffa41b", count: 5_838,
+    key: "dkAccommodationOsm", file: "dk_accommodation_osm.pmtiles", sourceId: "dk-accommodation-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#ffa41b", count: 5_837,
     parts: [point("dk-accommodation-osm-circle", "lodging", 4, mapGetter("tourism", { hotel: "hotel", motel: "hotel", hostel: "hostel", guest_house: "hostel", apartment: "hostel", chalet: "chalet", camp_site: "camp", caravan_site: "camp" }), { small: true })],
     cats: [
       idc("hotel", ORANGE, "旅館、汽車旅館", "Hotel, motel", "ホテル・モーテル", { radius: 5 }),
@@ -713,7 +716,7 @@ export const DK_DATA_SPECS: readonly DkLayerSpec[] = [
       idc("camp", GREEN, "露營、露營車營地", "Camp or caravan site", "キャンプ場・オートキャンプ場"),
     ],
     title: { props: ["name"], fallback: l3("住宿", "Accommodation", "宿泊施設") }, fields: [ORIG("tourism"), OP, ...KO_FIELDS],
-    legendNotes: [l3("OSM 旅宿與露營 5,838 處", "OSM accommodation and camping: 5,838", "OSM 宿泊・キャンプ 5,838"), OSM_NOTE],
+    legendNotes: [l3("OSM 旅宿與露營 5,837 處", "OSM accommodation and camping: 5,837", "OSM 宿泊・キャンプ 5,837"), OSM_NOTE],
     popupNotes: [NEAREST], sourceOrg: OSM, sourceUrl: OSM_URL, license: ODBL, fetchedAt: DK_FETCHED_AT, loading: loading("旅宿", "accommodation", "宿泊施設"),
   },
   {
@@ -726,14 +729,14 @@ export const DK_DATA_SPECS: readonly DkLayerSpec[] = [
     popupNotes: [NEAREST], sourceOrg: OSM, sourceUrl: OSM_URL, license: ODBL, fetchedAt: DK_FETCHED_AT, loading: loading("宗教場所", "places of worship", "宗教施設"),
   },
   {
-    key: "dkCultureOsm", file: "dk_culture_osm.pmtiles", sourceId: "dk-culture-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#d749c7", count: 1_727,
+    key: "dkCultureOsm", file: "dk_culture_osm.pmtiles", sourceId: "dk-culture-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#d749c7", count: 1_726,
     parts: [point("dk-culture-osm-circle", "culture", 4, {
       expr: ["case", ["==", ["get", "tourism"], "museum"], "museum", ["==", ["get", "amenity"], "library"], "library", "stage"],
       js: (p) => (str(p.tourism) === "museum" ? "museum" : str(p.amenity) === "library" ? "library" : "stage"),
     })],
     cats: [idc("library", VIOLET, "圖書館", "Library", "図書館"), idc("museum", AMBER, "博物館", "Museum", "博物館"), idc("stage", MAGENTA, "劇場、藝文中心", "Theatre, arts centre", "劇場・アートセンター")],
     title: { props: ["name"], fallback: l3("文化設施", "Cultural venue", "文化施設") }, fields: [...KO_FIELDS],
-    legendNotes: [l3("OSM 圖書館、博物館、劇場與藝文中心 1,727 處", "OSM libraries, museums, theatres and arts centres: 1,727", "OSM 図書館・博物館・劇場・アートセンター 1,727"), OSM_NOTE],
+    legendNotes: [l3("OSM 圖書館、博物館、劇場與藝文中心 1,726 處", "OSM libraries, museums, theatres and arts centres: 1,726", "OSM 図書館・博物館・劇場・アートセンター 1,726"), OSM_NOTE],
     popupNotes: [NEAREST], sourceOrg: OSM, sourceUrl: OSM_URL, license: ODBL, fetchedAt: DK_FETCHED_AT, loading: loading("文化設施", "cultural venues", "文化施設"),
   },
   {
@@ -753,12 +756,12 @@ export const DK_DATA_SPECS: readonly DkLayerSpec[] = [
     popupNotes: [NEAREST], sourceOrg: OSM, sourceUrl: OSM_URL, license: ODBL, fetchedAt: DK_FETCHED_AT, loading: loading("獸醫與收容所", "animal care", "動物ケア"),
   },
   {
-    key: "dkRecyclingOsm", file: "dk_recycling_osm.pmtiles", sourceId: "dk-recycling-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#0c9743", count: 4_168,
+    key: "dkRecyclingOsm", file: "dk_recycling_osm.pmtiles", sourceId: "dk-recycling-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#0c9743", count: 4_166,
     parts: [point("dk-recycling-osm-circle", "recycling", 4, mapGetter("recycling_type", { centre: "centre", container: "container" }), { small: true })],
     cats: [idc("centre", ORANGE, "回收中心（genbrugsplads）", "Recycling centre (genbrugsplads)", "リサイクルセンター", { radius: 5 }), idc("container", GREEN, "回收箱", "Recycling container", "回収ボックス")],
     otherColor: GREY, otherLabel: l3("類型未標", "Type not tagged", "種別未記入"),
     title: { props: ["name"], fallback: l3("回收點", "Recycling point", "回収拠点") }, fields: [OP, ...KO_FIELDS],
-    legendNotes: [l3("OSM 資源回收點 4,168 處", "OSM recycling points: 4,168", "OSM 回収拠点 4,168"), OSM_NOTE],
+    legendNotes: [l3("OSM 資源回收點 4,166 處", "OSM recycling points: 4,166", "OSM 回収拠点 4,166"), OSM_NOTE],
     popupNotes: [NEAREST], sourceOrg: OSM, sourceUrl: OSM_URL, license: ODBL, fetchedAt: DK_FETCHED_AT, loading: loading("回收點", "recycling points", "回収拠点"),
   },
   {
