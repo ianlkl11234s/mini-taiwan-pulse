@@ -1,12 +1,12 @@
 // ⚠️ 自動產生，請勿手改：PULSE_DATA_ROOT=<pulse-data> npx tsx scripts/countries/gen-countries.ts
 // 正本：pulse-data countries/countries.json（網站與 MCP 共用；陣列順序是語意，判國先比國家順序、再比框順序）
-// source-sha256: 32c95a0128f304de0775d9c0a195407ed93d5390a157a7815806a0e721ae5557
-// payload-sha256: de871db3dfd11011d5b7babf0761ad3ed198d56012e8ca95f2191072ca738777
+// source-sha256: bbd528f394c1dd8f68db8d2175e4f545ec1c05b7c833594de4d2f7c04b9df3ea
+// payload-sha256: f1e958dd50d0a213845f71ca151943ae07d02e8445ce5b3d09c034018d74afb7
 
-export type CountryCode = "TW" | "JP" | "FR" | "GB" | "KR" | "CA" | "IE" | "PH" | "VN" | "TH" | "ID" | "CN" | "PR" | "GU" | "US" | "NO" | "EE" | "NL" | "CH" | "LU" | "AT";
+export type CountryCode = "TW" | "JP" | "FR" | "GB" | "KR" | "CA" | "IE" | "PH" | "VN" | "TH" | "ID" | "CN" | "PR" | "GU" | "US" | "NO" | "EE" | "NL" | "CH" | "LU" | "AT" | "DK";
 
 /** 國名 i18n 鍵（common.json 的 country.*）；寫成字面值，i18n 的「沒人用的 key」檢查才找得到。 */
-export const COUNTRY_LABEL_KEYS = { TW: "country.TW", JP: "country.JP", FR: "country.FR", GB: "country.GB", KR: "country.KR", CA: "country.CA", IE: "country.IE", PH: "country.PH", VN: "country.VN", TH: "country.TH", ID: "country.ID", CN: "country.CN", PR: "country.PR", GU: "country.GU", US: "country.US", NO: "country.NO", EE: "country.EE", NL: "country.NL", CH: "country.CH", LU: "country.LU", AT: "country.AT" } as const;
+export const COUNTRY_LABEL_KEYS = { TW: "country.TW", JP: "country.JP", FR: "country.FR", GB: "country.GB", KR: "country.KR", CA: "country.CA", IE: "country.IE", PH: "country.PH", VN: "country.VN", TH: "country.TH", ID: "country.ID", CN: "country.CN", PR: "country.PR", GU: "country.GU", US: "country.US", NO: "country.NO", EE: "country.EE", NL: "country.NL", CH: "country.CH", LU: "country.LU", AT: "country.AT", DK: "country.DK" } as const;
 
 export type CountryRegion = "east_asia" | "southeast_asia" | "south_asia" | "oceania" | "western_europe" | "northern_europe" | "southern_europe" | "eastern_europe" | "north_america" | "latin_america_caribbean" | "middle_east" | "africa";
 
@@ -1400,6 +1400,36 @@ export const GENERATED_COUNTRIES: readonly GeneratedCountry[] =
       [10.688,47.539,10.694,47.545],
       [9.583,47.482,9.589,47.488],
       [9.776,47.575,9.786,47.585]
+    ]
+  },
+  {
+    "code": "DK",
+    "name": {"zh":"丹麥","en":"Denmark","local":"Danmark"},
+    "region": "northern_europe",
+    "chip": "DK",
+    "timeZone": "Europe/Copenhagen",
+    "camera": {"center":[11.6,56],"zoom":5.8,"pitch":0,"bearing":0},
+    "bboxes": [
+      [8.5,54.93,10.62,57.41],
+      [10.07,54.65,12.59,56.09],
+      [8.06,55.24,10.92,56.83],
+      [9.64,54.85,10.62,57.74],
+      [14.67,54.76,15.16,55.3],
+      [8.17,55.1,8.5,57.04],
+      [8.89,54.9,12.75,55.77],
+      [9.37,56.96,11.2,57.49],
+      [9.23,54.83,9.47,54.9],
+      [10.2,54.58,12.35,56.2],
+      [9.06,54.87,9.57,54.9],
+      [8.63,54.91,10.96,56.47],
+      [11.43,54.5,11.66,56.74],
+      [9.24,54.81,9.35,54.83],
+      [8.06,55.24,12.79,55.67],
+      [8.46,55.08,12.42,56.12],
+      [9.7,54.84,12.62,56.05],
+      [11.926,54.574,11.928,54.576],
+      [9.355,54.821,9.365,54.831],
+      [15.188,55.319,15.19,55.321]
     ]
   }
 ]

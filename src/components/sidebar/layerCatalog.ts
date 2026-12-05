@@ -645,6 +645,27 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     "廢棄物",
     "基礎建設",
   ],
+  DK: [
+    // 丹麥（2026-12-05 第 0–11 波；title 沿用台灣主題中文短名，比照芬蘭）
+    "底圖",
+    "人口社經",
+    "交通",
+    "能源",
+    "水資源",
+    "海洋",
+    "災害",
+    "自然保育",
+    "觀光",
+    "教育",
+    "醫療",
+    "社福長照",
+    "執法治安",
+    "文化",
+    "運動休閒",
+    "廢棄物",
+    "基礎建設",
+    "動物福利",
+  ],
   US: [
     // 美國（2026-11-25 第 0–1 波；title 沿用台灣主題中文短名，比照印尼）
     "底圖",
@@ -4939,6 +4960,178 @@ const THEME_CATALOG: ThemeDef[] = [
   },
 
   // ───────────────────────────────────────────────────────────────
+  // 🇩🇰 丹麥（2026-12-05 第 0–11 波，47 層；本土 5 region、98 kommune＋Christiansø，格陵蘭、法羅不含）
+  // ───────────────────────────────────────────────────────────────
+  {
+    title: "底圖",
+    country: "DK",
+    defaultCollapsed: true,
+    groups: [
+      { title: "行政邊界", layers: [fromManifest("dkAdminBoundaries")] },
+    ],
+  },
+  {
+    title: "人口社經",
+    country: "DK",
+    defaultCollapsed: true,
+    groups: [
+      { title: "人口分布", layers: [fromManifest("dkPopulation")] },
+      { title: "城鄉", layers: [fromManifest("dkZoning")] },
+    ],
+  },
+  {
+    title: "交通",
+    country: "DK",
+    defaultCollapsed: true,
+    groups: [
+      { title: "公路", layers: [fromManifest("dkRoads")] },
+      { title: "鐵路", layers: [fromManifest("dkRailways"), fromManifest("dkRailStationsOsm"), fromManifest("dkLevelCrossings")] },
+      { title: "機場與港口", layers: [fromManifest("dkAirports"), fromManifest("dkPorts")] },
+      { title: "橋梁隧道", layers: [fromManifest("dkRailStructures")] },
+      { title: "自行車", layers: [fromManifest("dkCycleRoutesOsm")] },
+    ],
+  },
+  {
+    title: "能源",
+    country: "DK",
+    defaultCollapsed: true,
+    groups: [
+      { title: "電網", layers: [fromManifest("dkSubstations")] },
+      { title: "電廠", layers: [fromManifest("dkPowerPlantsJrc")] },
+      { title: "管線與儲槽", layers: [fromManifest("dkOilGas")] },
+      { title: "分區", layers: [fromManifest("dkHeatPlan")] },
+      { title: "再生能源", layers: [fromManifest("dkWindChargingOsm")] },
+      { title: "加油站", layers: [fromManifest("dkFuelStationsOsm")] },
+    ],
+  },
+  {
+    title: "水資源",
+    country: "DK",
+    defaultCollapsed: true,
+    groups: [
+      { title: "水質與污水", layers: [fromManifest("dkWastewaterPlants"), fromManifest("dkBathingWaters")] },
+      { title: "河川", layers: [fromManifest("dkRivers")] },
+      { title: "水源保護", layers: [fromManifest("dkBnbo")] },
+      { title: "自來水", layers: [fromManifest("dkWaterSupplyAreas")] },
+    ],
+  },
+  {
+    title: "海洋",
+    country: "DK",
+    defaultCollapsed: true,
+    groups: [
+      { title: "海域", layers: [fromManifest("dkMarinePlan")] },
+      { title: "海域界線", layers: [fromManifest("dkMaritimeZones")] },
+      { title: "海岸", layers: [fromManifest("dkCoastalZone")] },
+    ],
+  },
+  {
+    title: "災害",
+    country: "DK",
+    defaultCollapsed: true,
+    groups: [
+      { title: "地震", layers: [fromManifest("dkEarthquakes")] },
+    ],
+  },
+  {
+    title: "自然保育",
+    country: "DK",
+    defaultCollapsed: true,
+    groups: [
+      { title: "保護區", layers: [fromManifest("dkProtectedAreas"), fromManifest("dkNatura2000")] },
+      { title: "林地", layers: [fromManifest("dkAfforestation")] },
+    ],
+  },
+  {
+    title: "觀光",
+    country: "DK",
+    defaultCollapsed: true,
+    groups: [
+      { title: "住宿", layers: [fromManifest("dkAccommodationOsm")] },
+    ],
+  },
+  {
+    title: "教育",
+    country: "DK",
+    defaultCollapsed: true,
+    groups: [
+      { title: "學校", layers: [fromManifest("dkSchools")] },
+      { title: "幼兒園", layers: [fromManifest("dkChildcareOsm")] },
+    ],
+  },
+  {
+    title: "醫療",
+    country: "DK",
+    defaultCollapsed: true,
+    groups: [
+      { title: "醫療院所", layers: [fromManifest("dkHealthFacilities")] },
+    ],
+  },
+  {
+    title: "社福長照",
+    country: "DK",
+    defaultCollapsed: true,
+    groups: [
+      { title: "長者住宿", layers: [fromManifest("dkCareHomesOsm")] },
+    ],
+  },
+  {
+    title: "執法治安",
+    country: "DK",
+    defaultCollapsed: true,
+    groups: [
+      { title: "消防", layers: [fromManifest("dkFireStationsOsm")] },
+      { title: "警政", layers: [fromManifest("dkPoliceOsm")] },
+      { title: "監所與法院", layers: [fromManifest("dkJusticeOsm")] },
+    ],
+  },
+  {
+    title: "文化",
+    country: "DK",
+    defaultCollapsed: true,
+    groups: [
+      { title: "古蹟", layers: [fromManifest("dkHeritage")] },
+      { title: "宗教", layers: [fromManifest("dkWorshipOsm")] },
+      { title: "文化設施", layers: [fromManifest("dkCultureOsm")] },
+    ],
+  },
+  {
+    title: "運動休閒",
+    country: "DK",
+    defaultCollapsed: true,
+    groups: [
+      { title: "公園", layers: [fromManifest("dkParksOsm")] },
+      { title: "運動場館", layers: [fromManifest("dkSportsOsm")] },
+    ],
+  },
+  {
+    title: "廢棄物",
+    country: "DK",
+    defaultCollapsed: true,
+    groups: [
+      { title: "回收點", layers: [fromManifest("dkRecyclingOsm")] },
+      { title: "垃圾場址", layers: [fromManifest("dkWasteFacilitiesOsm")] },
+    ],
+  },
+  {
+    title: "基礎建設",
+    country: "DK",
+    defaultCollapsed: true,
+    groups: [
+      { title: "工業用地", layers: [fromManifest("dkIndustrialZones")] },
+      { title: "郵政與便民", layers: [fromManifest("dkFinancePostOsm")] },
+    ],
+  },
+  {
+    title: "動物福利",
+    country: "DK",
+    defaultCollapsed: true,
+    groups: [
+      { title: "獸醫", layers: [fromManifest("dkAnimalCareOsm")] },
+    ],
+  },
+
+  // ───────────────────────────────────────────────────────────────
   // 🇦🇹 奧地利（2026-12-05 第 1–5 波，50 層；9 Bundesländer、2,092 Gemeinden）
   // ───────────────────────────────────────────────────────────────
   {
@@ -6120,6 +6313,27 @@ const THEME_MACRO_GROUPS: Readonly<Record<ThemeScope, Readonly<Record<string, La
     "廢棄物": "environment",
     "基礎建設": "publicLife",
   },
+  DK: {
+    // 丹麥主題 title＝台灣主題中文短名，大分類同芬蘭（2026-12-05）。
+    "底圖": "baseline",
+    "人口社經": "city",
+    "交通": "city",
+    "能源": "environment",
+    "水資源": "environment",
+    "海洋": "environment",
+    "災害": "safety",
+    "自然保育": "environment",
+    "觀光": "publicLife",
+    "教育": "publicLife",
+    "醫療": "safety",
+    "社福長照": "publicLife",
+    "執法治安": "safety",
+    "文化": "publicLife",
+    "運動休閒": "publicLife",
+    "廢棄物": "environment",
+    "基礎建設": "publicLife",
+    "動物福利": "environment",
+  },
   EE: {
     // 愛沙尼亞主題 title＝台灣主題中文短名，大分類同泰國對應主題。
     "底圖": "baseline",
@@ -6599,6 +6813,27 @@ const THEME_NAMES: Readonly<Record<ThemeScope, Readonly<Record<string, ThemeName
     "殯葬": { zh: "殯葬", sub: "Friedhöfe" },
     "廢棄物": { zh: "廢棄物", sub: "Abfall" },
     "基礎建設": { zh: "基礎建設", sub: "Infrastruktur" },
+  },
+  DK: {
+    // 丹麥主題副標用丹麥文（比照芬蘭用芬蘭文）
+    "底圖": { zh: "底圖", sub: "Grundkort" },
+    "人口社經": { zh: "人口社經", sub: "Befolkning" },
+    "交通": { zh: "交通", sub: "Transport" },
+    "能源": { zh: "能源", sub: "Energi" },
+    "水資源": { zh: "水資源", sub: "Vand" },
+    "海洋": { zh: "海洋", sub: "Hav" },
+    "災害": { zh: "災害", sub: "Naturfarer" },
+    "自然保育": { zh: "自然保育", sub: "Naturbeskyttelse" },
+    "觀光": { zh: "觀光", sub: "Turisme" },
+    "教育": { zh: "教育", sub: "Uddannelse" },
+    "醫療": { zh: "醫療", sub: "Sundhed" },
+    "社福長照": { zh: "社福長照", sub: "Pleje" },
+    "執法治安": { zh: "執法治安", sub: "Sikkerhed" },
+    "文化": { zh: "文化", sub: "Kultur" },
+    "運動休閒": { zh: "運動休閒", sub: "Idræt og fritid" },
+    "廢棄物": { zh: "廢棄物", sub: "Affald" },
+    "基礎建設": { zh: "基礎建設", sub: "Infrastruktur" },
+    "動物福利": { zh: "動物福利", sub: "Dyr" },
   },
   EE: {
     // 愛沙尼亞主題副標用英文（比照泰國、挪威）

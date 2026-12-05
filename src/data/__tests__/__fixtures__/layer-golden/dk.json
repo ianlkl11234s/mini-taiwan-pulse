@@ -1,0 +1,2140 @@
+{
+  "count": 47,
+  "gisLayers": {
+    "dkAccommodationOsm": {
+      "layers": [
+        "dk-accommodation-osm-circle"
+      ],
+      "type": "dkAccommodationOsm"
+    },
+    "dkAdminBoundaries": {
+      "layers": [
+        "dk-admin-kommune-line",
+        "dk-admin-region-line",
+        "dk-admin-country-line",
+        "dk-admin-kommune-fill"
+      ],
+      "type": "dkAdminBoundaries"
+    },
+    "dkAfforestation": {
+      "layers": [
+        "dk-afforestation-fill"
+      ],
+      "type": "dkAfforestation"
+    },
+    "dkAirports": {
+      "layers": [
+        "dk-airports-runways-fill",
+        "dk-airports-aerodromes-circle"
+      ],
+      "type": "dkAirports"
+    },
+    "dkAnimalCareOsm": {
+      "layers": [
+        "dk-animal-care-osm-circle"
+      ],
+      "type": "dkAnimalCareOsm"
+    },
+    "dkBathingWaters": {
+      "layers": [
+        "dk-bathing-waters-circle"
+      ],
+      "type": "dkBathingWaters"
+    },
+    "dkBnbo": {
+      "layers": [
+        "dk-bnbo-fill"
+      ],
+      "type": "dkBnbo"
+    },
+    "dkCareHomesOsm": {
+      "layers": [
+        "dk-care-homes-osm-circle"
+      ],
+      "type": "dkCareHomesOsm"
+    },
+    "dkChildcareOsm": {
+      "layers": [
+        "dk-childcare-osm-circle"
+      ],
+      "type": "dkChildcareOsm"
+    },
+    "dkCoastalZone": {
+      "layers": [
+        "dk-coastal-zone-fill"
+      ],
+      "type": "dkCoastalZone"
+    },
+    "dkCultureOsm": {
+      "layers": [
+        "dk-culture-osm-circle"
+      ],
+      "type": "dkCultureOsm"
+    },
+    "dkCycleRoutesOsm": {
+      "layers": [
+        "dk-cycle-routes-osm-line"
+      ],
+      "type": "dkCycleRoutesOsm"
+    },
+    "dkEarthquakes": {
+      "layers": [
+        "dk-earthquakes-circle"
+      ],
+      "type": "dkEarthquakes"
+    },
+    "dkFinancePostOsm": {
+      "layers": [
+        "dk-finance-post-osm-banks-circle",
+        "dk-finance-post-osm-post-circle"
+      ],
+      "type": "dkFinancePostOsm"
+    },
+    "dkFireStationsOsm": {
+      "layers": [
+        "dk-fire-stations-osm-circle"
+      ],
+      "type": "dkFireStationsOsm"
+    },
+    "dkFuelStationsOsm": {
+      "layers": [
+        "dk-fuel-stations-osm-circle"
+      ],
+      "type": "dkFuelStationsOsm"
+    },
+    "dkHealthFacilities": {
+      "layers": [
+        "dk-health-facilities-circle"
+      ],
+      "type": "dkHealthFacilities"
+    },
+    "dkHeatPlan": {
+      "layers": [
+        "dk-heat-plan-fill"
+      ],
+      "type": "dkHeatPlan"
+    },
+    "dkHeritage": {
+      "layers": [
+        "dk-heritage-circle"
+      ],
+      "type": "dkHeritage"
+    },
+    "dkIndustrialZones": {
+      "layers": [
+        "dk-industrial-zones-fill"
+      ],
+      "type": "dkIndustrialZones"
+    },
+    "dkJusticeOsm": {
+      "layers": [
+        "dk-justice-osm-circle"
+      ],
+      "type": "dkJusticeOsm"
+    },
+    "dkLevelCrossings": {
+      "layers": [
+        "dk-level-crossings-circle"
+      ],
+      "type": "dkLevelCrossings"
+    },
+    "dkMarinePlan": {
+      "layers": [
+        "dk-marine-plan-fill"
+      ],
+      "type": "dkMarinePlan"
+    },
+    "dkMaritimeZones": {
+      "layers": [
+        "dk-maritime-zones-fill"
+      ],
+      "type": "dkMaritimeZones"
+    },
+    "dkNatura2000": {
+      "layers": [
+        "dk-natura2000-sac-fill",
+        "dk-natura2000-spa-fill",
+        "dk-natura2000-ramsar-fill"
+      ],
+      "type": "dkNatura2000"
+    },
+    "dkOilGas": {
+      "layers": [
+        "dk-oil-gas-fields-fill",
+        "dk-oil-gas-pipelines-line"
+      ],
+      "type": "dkOilGas"
+    },
+    "dkParksOsm": {
+      "layers": [
+        "dk-parks-osm-parks-fill",
+        "dk-parks-osm-playgrounds-circle"
+      ],
+      "type": "dkParksOsm"
+    },
+    "dkPoliceOsm": {
+      "layers": [
+        "dk-police-osm-circle"
+      ],
+      "type": "dkPoliceOsm"
+    },
+    "dkPopulation": {
+      "layers": [
+        "dk-population-kommune-fill"
+      ],
+      "type": "dkPopulation"
+    },
+    "dkPorts": {
+      "layers": [
+        "dk-ports-circle"
+      ],
+      "type": "dkPorts"
+    },
+    "dkPowerPlantsJrc": {
+      "layers": [
+        "dk-power-plants-jrc-circle"
+      ],
+      "type": "dkPowerPlantsJrc"
+    },
+    "dkProtectedAreas": {
+      "layers": [
+        "dk-protected-areas-fredede-fill",
+        "dk-protected-areas-reserves-fill"
+      ],
+      "type": "dkProtectedAreas"
+    },
+    "dkRailStationsOsm": {
+      "layers": [
+        "dk-rail-stations-osm-circle"
+      ],
+      "type": "dkRailStationsOsm"
+    },
+    "dkRailStructures": {
+      "layers": [
+        "dk-rail-structures-circle"
+      ],
+      "type": "dkRailStructures"
+    },
+    "dkRailways": {
+      "layers": [
+        "dk-railways-tracks-line",
+        "dk-railways-stations-circle"
+      ],
+      "type": "dkRailways"
+    },
+    "dkRecyclingOsm": {
+      "layers": [
+        "dk-recycling-osm-circle"
+      ],
+      "type": "dkRecyclingOsm"
+    },
+    "dkRivers": {
+      "layers": [
+        "dk-rivers-line"
+      ],
+      "type": "dkRivers"
+    },
+    "dkRoads": {
+      "layers": [
+        "dk-roads-line"
+      ],
+      "type": "dkRoads"
+    },
+    "dkSchools": {
+      "layers": [
+        "dk-schools-circle"
+      ],
+      "type": "dkSchools"
+    },
+    "dkSportsOsm": {
+      "layers": [
+        "dk-sports-osm-circle"
+      ],
+      "type": "dkSportsOsm"
+    },
+    "dkSubstations": {
+      "layers": [
+        "dk-substations-circle"
+      ],
+      "type": "dkSubstations"
+    },
+    "dkWasteFacilitiesOsm": {
+      "layers": [
+        "dk-waste-facilities-osm-landfill-fill",
+        "dk-waste-facilities-osm-transfer-circle"
+      ],
+      "type": "dkWasteFacilitiesOsm"
+    },
+    "dkWastewaterPlants": {
+      "layers": [
+        "dk-wastewater-plants-circle"
+      ],
+      "type": "dkWastewaterPlants"
+    },
+    "dkWaterSupplyAreas": {
+      "layers": [
+        "dk-water-supply-areas-fill"
+      ],
+      "type": "dkWaterSupplyAreas"
+    },
+    "dkWindChargingOsm": {
+      "layers": [
+        "dk-wind-charging-osm-charging-circle",
+        "dk-wind-charging-osm-wind-circle"
+      ],
+      "type": "dkWindChargingOsm"
+    },
+    "dkWorshipOsm": {
+      "layers": [
+        "dk-worship-osm-circle"
+      ],
+      "type": "dkWorshipOsm"
+    },
+    "dkZoning": {
+      "layers": [
+        "dk-zoning-fill"
+      ],
+      "type": "dkZoning"
+    }
+  },
+  "overlays": {},
+  "params": {
+    "dkAccommodationOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "旅館、汽車旅館",
+            "value": "hotel"
+          },
+          {
+            "label": "青旅、民宿、公寓",
+            "value": "hostel"
+          },
+          {
+            "label": "度假小屋",
+            "value": "chalet"
+          },
+          {
+            "label": "露營、露營車營地",
+            "value": "camp"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "hotel",
+          "hostel",
+          "chalet",
+          "camp"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "dkAdminBoundaries": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "國界（z2–8）",
+            "value": "country"
+          },
+          {
+            "label": "區界（region 5，z3–10）",
+            "value": "region"
+          },
+          {
+            "label": "市鎮界（kommune 98＋Christiansø，z4 起）",
+            "value": "kommune"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "country",
+          "region",
+          "kommune"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "dkAfforestation": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "造林希望區（skovrejsning ønsket）",
+            "value": "area"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "area"
+        ]
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "dkAirports": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "機場範圍（代表點）",
+            "value": "aerodrome"
+          },
+          {
+            "label": "跑道（z8 起）",
+            "value": "runway"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "aerodrome",
+          "runway"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "dkAnimalCareOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "獸醫院",
+            "value": "vet"
+          },
+          {
+            "label": "動物收容所",
+            "value": "shelter"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "vet",
+          "shelter"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "dkBathingWaters": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "優良（Udmærket）",
+            "value": "excellent"
+          },
+          {
+            "label": "良好（God）",
+            "value": "good"
+          },
+          {
+            "label": "合格（Tilfredsstillende）",
+            "value": "sufficient"
+          },
+          {
+            "label": "不良（Ringe）",
+            "value": "poor"
+          },
+          {
+            "label": "尚無分級",
+            "value": "unclassified"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "excellent",
+          "good",
+          "sufficient",
+          "poor",
+          "unclassified"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "dkBnbo": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "保護措施已完成",
+            "value": "done"
+          },
+          {
+            "label": "審查後不需措施、無農藥使用",
+            "value": "none_needed"
+          },
+          {
+            "label": "審查後需要措施",
+            "value": "needed"
+          },
+          {
+            "label": "尚未審查",
+            "value": "pending"
+          },
+          {
+            "label": "其他（已廢止的自願協議等）",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "done",
+          "none_needed",
+          "needed",
+          "pending",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      }
+    ],
+    "dkCareHomesOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "護理之家（plejehjem）",
+            "value": "nursing"
+          },
+          {
+            "label": "其他社福機構",
+            "value": "social"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "nursing",
+          "social"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "dkChildcareOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "幼兒園（børnehave）",
+            "value": "kindergarten"
+          },
+          {
+            "label": "托育（vuggestue 等）",
+            "value": "childcare"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "kindergarten",
+          "childcare"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "dkCoastalZone": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "海岸近接帶（約 3 km）",
+            "value": "zone"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "zone"
+        ]
+      },
+      {
+        "label": "透明度 0.40",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.4,
+        "valueText": "0.40"
+      }
+    ],
+    "dkCultureOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "圖書館",
+            "value": "library"
+          },
+          {
+            "label": "博物館",
+            "value": "museum"
+          },
+          {
+            "label": "劇場、藝文中心",
+            "value": "stage"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "library",
+          "museum",
+          "stage"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "dkCycleRoutesOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "國家、國際路線（ncn／icn）",
+            "value": "ncn"
+          },
+          {
+            "label": "區域路線（rcn）",
+            "value": "rcn"
+          },
+          {
+            "label": "地方路線（lcn）",
+            "value": "lcn"
+          },
+          {
+            "label": "層級未標",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "ncn",
+          "rcn",
+          "lcn",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "dkEarthquakes": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "規模 ≥3",
+            "value": "m3"
+          },
+          {
+            "label": "2–2.9",
+            "value": "m2"
+          },
+          {
+            "label": "1–1.9",
+            "value": "m1"
+          },
+          {
+            "label": "<1",
+            "value": "m0"
+          },
+          {
+            "label": "規模未填",
+            "value": "nodata"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "m3",
+          "m2",
+          "m1",
+          "m0",
+          "nodata"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "dkFinancePostOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "銀行",
+            "value": "bank"
+          },
+          {
+            "label": "郵局",
+            "value": "post"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "bank",
+          "post"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "dkFireStationsOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "消防站",
+            "value": "all"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "all"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "dkFuelStationsOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "加油站",
+            "value": "all"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "all"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "dkHealthFacilities": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "醫院",
+            "value": "all"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "all"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "dkHeatPlan": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "區域供熱（fjernvarme）",
+            "value": "district"
+          },
+          {
+            "label": "個別供熱（熱泵等）",
+            "value": "individual"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "district",
+          "individual"
+        ]
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "dkHeritage": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "史前（石器、青銅、鐵器時代）",
+            "value": "prehistoric"
+          },
+          {
+            "label": "維京時代",
+            "value": "viking"
+          },
+          {
+            "label": "中世紀",
+            "value": "medieval"
+          },
+          {
+            "label": "近世以後",
+            "value": "historic"
+          },
+          {
+            "label": "年代不明",
+            "value": "undated"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "prehistoric",
+          "viking",
+          "medieval",
+          "historic",
+          "undated"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "dkIndustrialZones": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "生產業用地（已通過）",
+            "value": "zone"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "zone"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      }
+    ],
+    "dkJusticeOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "法院",
+            "value": "court"
+          },
+          {
+            "label": "監獄",
+            "value": "prison"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "court",
+          "prison"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "dkLevelCrossings": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "半柵欄（1/2 bom）",
+            "value": "half"
+          },
+          {
+            "label": "全柵欄、長柵欄",
+            "value": "full"
+          },
+          {
+            "label": "僅號誌（Adv）",
+            "value": "signal"
+          },
+          {
+            "label": "其他防護方式",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "half",
+          "full",
+          "signal",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "dkMarinePlan": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "一般使用區（G）",
+            "value": "general"
+          },
+          {
+            "label": "自然保護、海底考古（N、Mk）",
+            "value": "nature"
+          },
+          {
+            "label": "航道（S）",
+            "value": "shipping"
+          },
+          {
+            "label": "砂石開採（R）",
+            "value": "resources"
+          },
+          {
+            "label": "養殖（Ao、Ah、Ak）",
+            "value": "aqua"
+          },
+          {
+            "label": "能源：再生能源、能源島、電纜、CO₂ 封存、油氣（E*）",
+            "value": "energy"
+          },
+          {
+            "label": "航空淨空、橋隧連絡、填海島（I*、L）",
+            "value": "infra"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "general",
+          "nature",
+          "shipping",
+          "resources",
+          "aqua",
+          "energy",
+          "infra"
+        ]
+      },
+      {
+        "label": "透明度 0.45",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.45,
+        "valueText": "0.45"
+      }
+    ],
+    "dkMaritimeZones": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "內水",
+            "value": "internal"
+          },
+          {
+            "label": "領海",
+            "value": "territorial"
+          },
+          {
+            "label": "鄰接區",
+            "value": "contiguous"
+          },
+          {
+            "label": "專屬經濟區",
+            "value": "eez"
+          },
+          {
+            "label": "大陸棚",
+            "value": "shelf"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "internal",
+          "territorial",
+          "contiguous",
+          "eez",
+          "shelf"
+        ]
+      },
+      {
+        "label": "透明度 0.35",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.35,
+        "valueText": "0.35"
+      }
+    ],
+    "dkNatura2000": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "棲地保護區（SAC，269）",
+            "value": "sac"
+          },
+          {
+            "label": "鳥類保護區（SPA，125）",
+            "value": "spa"
+          },
+          {
+            "label": "Ramsar 濕地（28）",
+            "value": "ramsar"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "sac",
+          "spa",
+          "ramsar"
+        ]
+      },
+      {
+        "label": "透明度 0.45",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.45,
+        "valueText": "0.45"
+      }
+    ],
+    "dkOilGas": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "油氣田範圍",
+            "value": "field"
+          },
+          {
+            "label": "輸氣管",
+            "value": "gas"
+          },
+          {
+            "label": "輸油管",
+            "value": "oil"
+          },
+          {
+            "label": "多相流管線",
+            "value": "multi"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "field",
+          "gas",
+          "oil",
+          "multi"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      }
+    ],
+    "dkParksOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "公園",
+            "value": "park"
+          },
+          {
+            "label": "遊戲場",
+            "value": "playground"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "park",
+          "playground"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "dkPoliceOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "警察局",
+            "value": "all"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "all"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "dkPopulation": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "<50 人／km²",
+            "value": "p0"
+          },
+          {
+            "label": "50–99",
+            "value": "p1"
+          },
+          {
+            "label": "100–199",
+            "value": "p2"
+          },
+          {
+            "label": "200–499",
+            "value": "p3"
+          },
+          {
+            "label": "500–1,999",
+            "value": "p4"
+          },
+          {
+            "label": "≥2,000",
+            "value": "p5"
+          },
+          {
+            "label": "未涵蓋（不是 0）",
+            "value": "nodata"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "p0",
+          "p1",
+          "p2",
+          "p3",
+          "p4",
+          "p5",
+          "nodata"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "dkPorts": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "港口（統計代表點）",
+            "value": "all"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "all"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "dkPowerPlantsJrc": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "燃煤",
+            "value": "coal"
+          },
+          {
+            "label": "天然氣",
+            "value": "gas"
+          },
+          {
+            "label": "燃油",
+            "value": "oil"
+          },
+          {
+            "label": "廢棄物",
+            "value": "waste"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "coal",
+          "gas",
+          "oil",
+          "waste"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "dkProtectedAreas": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "保護地（Arealfredning）",
+            "value": "area"
+          },
+          {
+            "label": "教堂周邊保護（Kirkefredning）",
+            "value": "church"
+          },
+          {
+            "label": "自然與野生動物保留區",
+            "value": "reserve"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "area",
+          "church",
+          "reserve"
+        ]
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "dkRailStationsOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "火車站（railway=station）",
+            "value": "rail"
+          },
+          {
+            "label": "停靠站（halt）",
+            "value": "halt"
+          },
+          {
+            "label": "地鐵站（Metro）",
+            "value": "subway"
+          },
+          {
+            "label": "輕軌站",
+            "value": "light_rail"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "rail",
+          "halt",
+          "subway",
+          "light_rail"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "dkRailStructures": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "鐵路橋梁、隧道（代表點）",
+            "value": "all"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "all"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "dkRailways": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "鐵路線",
+            "value": "track"
+          },
+          {
+            "label": "車站節點（INSPIRE，無站名）",
+            "value": "stop"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "track",
+          "stop"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "dkRecyclingOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "回收中心（genbrugsplads）",
+            "value": "centre"
+          },
+          {
+            "label": "回收箱",
+            "value": "container"
+          },
+          {
+            "label": "類型未標",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "centre",
+          "container",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "dkRivers": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "§3 受保護河川、溪流",
+            "value": "river"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "river"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "dkRoads": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "主幹道（mainRoad，高速公路等）",
+            "value": "mainRoad"
+          },
+          {
+            "label": "一級道路（firstClass）",
+            "value": "firstClass"
+          },
+          {
+            "label": "二級道路（secondClass）",
+            "value": "secondClass"
+          },
+          {
+            "label": "三級道路（thirdClass）",
+            "value": "thirdClass"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "mainRoad",
+          "firstClass",
+          "secondClass",
+          "thirdClass"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "dkSchools": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "初等（ISCED 1，folkeskole 低年級）",
+            "value": "primary"
+          },
+          {
+            "label": "前期中等（ISCED 2）",
+            "value": "lower_sec"
+          },
+          {
+            "label": "後期中等以上（ISCED 3+，gymnasium 等）",
+            "value": "upper_sec"
+          },
+          {
+            "label": "層級未填",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "primary",
+          "lower_sec",
+          "upper_sec",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "dkSportsOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "運動中心",
+            "value": "centre"
+          },
+          {
+            "label": "體育場",
+            "value": "stadium"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "centre",
+          "stadium"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "dkSubstations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "150 kV（日德蘭、菲英）",
+            "value": "150"
+          },
+          {
+            "label": "132 kV（西蘭、Bornholm）",
+            "value": "132"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "150",
+          "132"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "dkWasteFacilitiesOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "轉運站",
+            "value": "transfer"
+          },
+          {
+            "label": "掩埋場",
+            "value": "landfill"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "transfer",
+          "landfill"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "dkWastewaterPlants": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "≥30,000 人當量",
+            "value": "l"
+          },
+          {
+            "label": "2,000–29,999 人當量",
+            "value": "m"
+          },
+          {
+            "label": "30–1,999 人當量",
+            "value": "s"
+          },
+          {
+            "label": "<30 人當量（小型設施）",
+            "value": "xs"
+          },
+          {
+            "label": "容量未填",
+            "value": "nodata"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "l",
+          "m",
+          "s",
+          "xs",
+          "nodata"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "dkWaterSupplyAreas": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "現役供水區",
+            "value": "active"
+          },
+          {
+            "label": "停用供水區",
+            "value": "inactive"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "active"
+        ]
+      },
+      {
+        "label": "透明度 0.50",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.5,
+        "valueText": "0.50"
+      }
+    ],
+    "dkWindChargingOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "陸上風機",
+            "value": "onshore"
+          },
+          {
+            "label": "離岸風機",
+            "value": "offshore"
+          },
+          {
+            "label": "電動車充電站",
+            "value": "charging"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "onshore",
+          "offshore",
+          "charging"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "dkWorshipOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "基督教（多為國教會路德派）",
+            "value": "christian"
+          },
+          {
+            "label": "伊斯蘭教",
+            "value": "muslim"
+          },
+          {
+            "label": "其他宗教、未標",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "christian",
+          "muslim",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "dkZoning": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "城市區（Byzone）",
+            "value": "byzone"
+          },
+          {
+            "label": "避暑別墅區（Sommerhusområde）",
+            "value": "summer"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "byzone",
+          "summer"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      }
+    ]
+  }
+}
