@@ -3767,6 +3767,13 @@
    "s3_key": "deploy-assets/geo/election_events_2026_20261128.geojson"
   },
   {
+   "path": "public/geo/election_events_2026_20261205.geojson",
+   "bytes": 1284399,
+   "sha256": "0101db99cf665e6456cc45ac1081184e5e44d4e005dc8c64eca279a1d4ad7032",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/election_events_2026_20261205.geojson"
+  },
+  {
    "path": "public/geo/emergency_hospitals.geojson",
    "bytes": 130938,
    "sha256": "b0f4c7fac1bf1e4d4952b721df6b3d36c0a1984e1775a41b25a408f38f9ed83c",
