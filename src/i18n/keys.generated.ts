@@ -263,6 +263,7 @@ export type GeneratedStaticKey =
   | "country.CH"
   | "country.CN"
   | "country.EE"
+  | "country.FI"
   | "country.FR"
   | "country.GB"
   | "country.GU"
