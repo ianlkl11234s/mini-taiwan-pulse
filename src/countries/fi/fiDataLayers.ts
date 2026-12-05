@@ -324,9 +324,9 @@ export const FI_DATA_SPECS: readonly FiLayerSpec[] = [
     license: CCBY4, fetchedAt: FI_FETCHED_AT, opacity: 0.75, loading: loading("人口格網", "population grid", "人口メッシュ"),
   },
   {
-    key: "fiPostalAreas", file: "fi_postal_areas.pmtiles", sourceId: "fi-postal-areas", srcMinzoom: 6, srcMaxzoom: 12, color: "#d749c7", count: 2_986,
+    key: "fiPostalAreas", file: "fi_postal_areas.pmtiles", sourceId: "fi-postal-areas", srcMinzoom: 4, srcMaxzoom: 12, color: "#d749c7", count: 2_986,
     parts: [
-      fill("fi-postal-areas-fill", "postal", 6, bandGetter("median_income", INCOME_BREAKS, BANDS6)),
+      fill("fi-postal-areas-fill", "postal", 4, bandGetter("median_income", INCOME_BREAKS, BANDS6)),
       line("fi-postal-areas-line", "postal", 9, constGetter("p2"), { lineWidth: { p2: [0.3, 0.8] } }),
     ],
     cats: INCOME_CATS, legendTitleNote: l3("居民所得中位數（€／年，郵遞區）", "Median income of residents (€/year, postcode areas)", "住民所得の中央値（€／年、郵便番号区）"),
@@ -345,7 +345,7 @@ export const FI_DATA_SPECS: readonly FiLayerSpec[] = [
       ...KU_FIELDS,
     ],
     legendNotes: [
-      l3("Tilastokeskus Paavo 郵遞區統計 2026：2,986 區（奧蘭不含）；所得為 2023 年，人口為 2024 年底；z6 起", "Tilastokeskus Paavo postcode statistics 2026: 2,986 areas (Åland excluded); income is for 2023, population at end of 2024; from z6", "Tilastokeskus Paavo 郵便番号区統計 2026：2,986 区（オーランド除く）。所得は 2023 年、人口は 2024 年末。z6 以上"),
+      l3("Tilastokeskus Paavo 郵遞區統計 2026：2,986 區（奧蘭不含）；所得為 2023 年，人口為 2024 年底", "Tilastokeskus Paavo postcode statistics 2026: 2,986 areas (Åland excluded); income is for 2023, population at end of 2024", "Tilastokeskus Paavo 郵便番号区統計 2026：2,986 区（オーランド除く）。所得は 2023 年、人口は 2024 年末"),
       l3("人數過少的區，所得等欄因保密不公布（灰色，不是 0）", "Areas with too few residents have suppressed income fields (grey, not zero)", "人数が少ない区は所得などが秘匿（灰色、0 ではない）"),
     ],
     popupNotes: [], sourceOrg: "Tilastokeskus — Paavo postinumeroalueittainen avoin tieto 2026", sourceUrl: STAT_URL,
@@ -551,12 +551,12 @@ export const FI_DATA_SPECS: readonly FiLayerSpec[] = [
   },
   // ───────── 生活據點（OSM 補缺） ─────────
   {
-    key: "fiIndustrialOsm", file: "fi_industrial_osm.pmtiles", sourceId: "fi-industrial-osm", srcMinzoom: 6, srcMaxzoom: 13, color: "#ffa41b", count: 8_976,
-    parts: [fill("fi-industrial-osm-fill", "industrial", 6, constGetter("industrial"), { lowZoomHalo: { maxzoom: 9 } })],
+    key: "fiIndustrialOsm", file: "fi_industrial_osm.pmtiles", sourceId: "fi-industrial-osm", srcMinzoom: 4, srcMaxzoom: 13, color: "#ffa41b", count: 8_976,
+    parts: [fill("fi-industrial-osm-fill", "industrial", 4, constGetter("industrial"), { lowZoomHalo: { maxzoom: 9 } })],
     cats: one("industrial", AMBER, "工業用地", "Industrial land", "工業用地"),
     title: { props: ["name"], fallback: l3("工業用地", "Industrial land", "工業用地") },
     fields: [{ prop: "industrial", label: l3("子類（原文）", "Subtype (original)", "細分（原文）") }, ...KU_FIELDS],
-    legendNotes: [l3("OSM landuse=industrial 面 8,976 處（奧蘭不含）；z6 起", "OSM landuse=industrial polygons: 8,976 (Åland excluded); from z6", "OSM landuse=industrial の面 8,976（オーランド除く）。z6 以上"), OSM_NOTE],
+    legendNotes: [l3("OSM landuse=industrial 面 8,976 處（奧蘭不含）；拉遠時小面以光暈標位置", "OSM landuse=industrial polygons: 8,976 (Åland excluded); small polygons are marked with a halo when zoomed out", "OSM landuse=industrial の面 8,976（オーランド除く）。縮小時は小さな面を光の輪で表示"), OSM_NOTE],
     popupNotes: [], sourceOrg: OSM, sourceUrl: OSM_URL,
     license: ODBL, fetchedAt: FI_FETCHED_AT, opacity: 0.6, loading: loading("工業用地", "industrial land", "工業用地"),
   },
@@ -1014,8 +1014,8 @@ export const FI_DATA_SPECS: readonly FiLayerSpec[] = [
   },
   // ───────── 地質 ─────────
   {
-    key: "fiAggregateDeposits", file: "fi_aggregate_deposits.pmtiles", sourceId: "fi-aggregate-deposits", srcMinzoom: 5, srcMaxzoom: 13, color: "#ffa41b", count: 22_387,
-    parts: [fill("fi-aggregate-deposits-fill", "deposits", 5, mapGetter("formation", { Harju: "esker", Reunamuodostuma: "marginal", Rantakerrostuma: "shore", Delta: "delta" }), { lowZoomHalo: { maxzoom: 8 } })],
+    key: "fiAggregateDeposits", file: "fi_aggregate_deposits.pmtiles", sourceId: "fi-aggregate-deposits", srcMinzoom: 4, srcMaxzoom: 13, color: "#ffa41b", count: 22_387,
+    parts: [fill("fi-aggregate-deposits-fill", "deposits", 4, mapGetter("formation", { Harju: "esker", Reunamuodostuma: "marginal", Rantakerrostuma: "shore", Delta: "delta" }), { lowZoomHalo: { maxzoom: 8 } })],
     cats: [
       idc("esker", AMBER, "蛇丘（harju）", "Esker (harju)", "エスカー（harju）"),
       idc("marginal", ORANGE, "冰緣堆積（reunamuodostuma）", "Ice-marginal formation", "氷縁堆積（reunamuodostuma）"),
@@ -1033,7 +1033,7 @@ export const FI_DATA_SPECS: readonly FiLayerSpec[] = [
       { prop: "survey_year", label: l3("調查年", "Survey year", "調査年"), kind: "year" },
       ...KU_FIELDS,
     ],
-    legendNotes: [l3("GTK 地下水位以上的砂石形成物 22,387 處（蛇丘 12,623 為主；多數為 1970 年代地圖判讀）；z5 起", "GTK sand and gravel formations above the groundwater table: 22,387 (mostly eskers, 12,623; largely map interpretation from the 1970s); from z5", "GTK 地下水位より上の砂利形成物 22,387（主にエスカー 12,623。多くは 1970 年代の地図判読）。z5 以上")],
+    legendNotes: [l3("GTK 地下水位以上的砂石形成物 22,387 處（蛇丘 12,623 為主；多數為 1970 年代地圖判讀）", "GTK sand and gravel formations above the groundwater table: 22,387 (mostly eskers, 12,623; largely map interpretation from the 1970s)", "GTK 地下水位より上の砂利形成物 22,387（主にエスカー 12,623。多くは 1970 年代の地図判読）")],
     popupNotes: [], sourceOrg: `${GTK} — Kiviainesvarannot`, sourceUrl: GTK_URL,
     license: UNSTATED, fetchedAt: FI_FETCHED_AT, opacity: 0.6, loading: loading("砂石資源", "sand and gravel deposits", "砂利資源"),
   },

@@ -7810,8 +7810,8 @@
   },
   {
    "path": "public/world/fi_aggregate_deposits.pmtiles",
-   "bytes": 34541408,
-   "sha256": "3e943b4c93b6064b676422b3f963c638a3b43f215d76615de1bb55cc12423dea",
+   "bytes": 34896638,
+   "sha256": "e4207f02b0f4a0d559be0704eb67f693ea43247418e781e2a72c8a67d4ff5b09",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/fi_aggregate_deposits.pmtiles"
   },
@@ -7908,8 +7908,8 @@
   },
   {
    "path": "public/world/fi_industrial_osm.pmtiles",
-   "bytes": 3326562,
-   "sha256": "7e145a033a183aabcaf727d2b13e0d76cce7cc0248b37c160d78387d7063ee3d",
+   "bytes": 3394793,
+   "sha256": "d231b53b5f52fbb15a87f070f3f863065d3ae5de7a0594e63dd32468aaf854cf",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/fi_industrial_osm.pmtiles"
   },
@@ -7978,8 +7978,8 @@
   },
   {
    "path": "public/world/fi_postal_areas.pmtiles",
-   "bytes": 16858781,
-   "sha256": "a1563954c7d55f41f5cda0558f21eb27b35f42c014fd964e1c58d47f2a14daa8",
+   "bytes": 17484273,
+   "sha256": "320246900acc4bdd32ec2cb7ca210d3fad8a08edfd2a50ac19e0c59bde49a89e",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/fi_postal_areas.pmtiles"
   },
