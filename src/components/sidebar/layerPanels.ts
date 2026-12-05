@@ -194,6 +194,10 @@ export const AUSTRIA_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(AUSTRIA
 export const FINLAND_THEMES = withoutStatisticsLayers(scopeThemes("FI"));
 /** 芬蘭：沿用全站大分類。 */
 export const FINLAND_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(FINLAND_THEMES);
+/** 丹麥（2026-12-05 第 0–11 波，本土含 Bornholm，不含格陵蘭、法羅）：統計不涵蓋。 */
+export const DENMARK_THEMES = withoutStatisticsLayers(scopeThemes("DK"));
+/** 丹麥：沿用全站大分類。 */
+export const DENMARK_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(DENMARK_THEMES);
 /** 中國：沿用全站大分類。 */
 export const CHINA_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(CHINA_THEMES);
 export const PUERTO_RICO_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(PUERTO_RICO_THEMES);
@@ -226,6 +230,7 @@ const COUNTRY_LAYER_THEMES: Record<CountryCode, { themes: ThemeDef[]; macroGroup
   LU: { themes: LUXEMBOURG_THEMES, macroGroups: LUXEMBOURG_MACRO_GROUPS },
   AT: { themes: AUSTRIA_THEMES, macroGroups: AUSTRIA_MACRO_GROUPS },
   FI: { themes: FINLAND_THEMES, macroGroups: FINLAND_MACRO_GROUPS },
+  DK: { themes: DENMARK_THEMES, macroGroups: DENMARK_MACRO_GROUPS },
   CN: { themes: CHINA_THEMES, macroGroups: CHINA_MACRO_GROUPS },
   PR: { themes: PUERTO_RICO_THEMES, macroGroups: PUERTO_RICO_MACRO_GROUPS },
   GU: { themes: GUAM_THEMES, macroGroups: GUAM_MACRO_GROUPS },

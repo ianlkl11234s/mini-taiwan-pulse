@@ -455,6 +455,21 @@ describe("countries", () => {
     expect(countryForPoint(lng, lat)).not.toBe("NL");
   });
 
+  // 丹麥第 0 波（2026-12-05）：判國框 20 個、0.01° 格網涵蓋 99.91%；本土、Bornholm、Christiansø 判成 DK；德國、瑞典對岸城鎮不判成 DK（格陵蘭、法羅不在範圍）
+  it.each([
+    ["København", 12.5683, 55.6761], ["Aarhus", 10.2039, 56.1629], ["Odense", 10.3883, 55.4038], ["Aalborg", 9.9217, 57.0488],
+    ["Esbjerg", 8.4521, 55.4765], ["Rønne（Bornholm）", 14.7016, 55.1037], ["Skagen", 10.5833, 57.7209], ["Tønder", 8.8633, 54.9332],
+    ["Sønderborg", 9.7925, 54.9094], ["Christiansø", 15.189, 55.32],
+  ] as const)("%s 屬於丹麥", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).toBe("DK");
+  });
+  it.each([
+    ["Flensburg（德國）", 9.4369, 54.7836], ["Kiel（德國）", 10.1228, 54.3233], ["Malmö（瑞典）", 13.0038, 55.605],
+    ["Helsingborg（瑞典）", 12.6945, 56.0465], ["Göteborg（瑞典）", 11.9746, 57.7089], ["Trelleborg（瑞典）", 13.157, 55.3751],
+  ] as const)("%s 不屬於丹麥", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).not.toBe("DK");
+  });
+
   // 挪威第 0 波（2026-12-01）：本土歸挪威；瑞典、芬蘭、俄羅斯邊境與 Svalbard、Jan Mayen 不在 NO
   it.each([
     ["Oslo", 10.75, 59.91], ["Bergen", 5.32, 60.39], ["Stavanger", 5.73, 58.97], ["Kristiansand", 7.99, 58.15], ["Mandal", 7.46, 58.03], ["Lindesnes", 7.047, 57.983],
