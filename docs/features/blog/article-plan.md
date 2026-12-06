@@ -70,7 +70,7 @@
 | 11 | Senses: Sound | mapchallenge-2026-day11-city-soundscape | analysis | 已合併（#1222） | 2026-11-11 | 站主 11-24 決定先發實驗紀錄版：圖用研究階段截圖、文中寫明尚未上線；聲景圖層上線後補正式站截圖與位置 |
 | 12 | Power | mapchallenge-2026-day12-election-events | analysis | PR 待合（#1285） | 2026-11-12 | 2026-11-30 圖層改公開（#1284）；數字用最終版（截至 11-28，1,748 場）重算；截圖用本機 dev 公開版畫面 |
 | 13 | Interactions | mapchallenge-2026-day13-interactions | making | 已合併（#1101） | 2026-11-13 | 左右比較、多年份並排隨 v2.36.0 上線 |
-| 14 | Borgesian map | mapchallenge-2026-day14-underground | layers | 草稿（待站主確認） | 2026-12-06 | 臺北地下管線爆炸圖無聲版（map-atelier 2026-12-taipei-storm-drains，壓成 720px）＋正式站雨水下水道截圖（圖層隨 v2.54.0 上線）；數字出自寫文素材包 BRIEF（桌面 2026-12-06_day14-下水道寫文素材）；污水與共同管道網站上沒有 |
+| 14 | Borgesian map | mapchallenge-2026-day14-underground | layers | 已發布 v2.58.0（#1408） | 2026-12-06 | 臺北地下管線爆炸圖無聲版（map-atelier 2026-12-taipei-storm-drains，壓成 720px）＋正式站雨水下水道截圖（圖層隨 v2.54.0 上線）；數字出自寫文素材包 BRIEF（桌面 2026-12-06_day14-下水道寫文素材）；污水與共同管道網站上沒有 |
 | 15 | Inside out | — | — | — | — | 2026-11-17 同步結果中沒有對應貼文 |
 | 16 | Collaborative map | mapchallenge-2026-day16-collaborative-map | making | 已合併（#1101） | 2026-11-16 | 英國旅行協作網站；截圖用去識別化示範版（假名），不放網址 |
 | 17 | Light & dark | mapchallenge-2026-day17-light-dark | analysis | 已合併（#1101） | 2026-11-17 | 圖層隨 v2.40.0 上線；漁火沒有截圖（需要 AIS 回放） |
@@ -112,3 +112,4 @@
 - 2026-12-05：Day 1 選舉競選活動動畫寫完，站主確認合併 develop；發版另行拍板。
 - 2026-12-05：Day 29 開寫（草稿，待站主確認；分支 docs/blog-day29-jp-snow，未開 PR）。
 - 2026-12-06：Day 14 開寫（Threads 12-06 發文後補；分支 docs/blog-day14-borgesian）。
+- 2026-12-06：Day 14 站主確認，#1408 合併並隨 v2.58.0 發布；寫文素材改走 post-brief 素材包（給網頁版 ChatGPT）。
