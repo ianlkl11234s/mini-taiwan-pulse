@@ -424,6 +424,22 @@ describe("countries", () => {
     expect(countryForPoint(lng, lat)).not.toBe("AT");
   });
 
+  // 芬蘭第 0 波（2026-12-05）：判國框 86 個、0.02° 格網涵蓋 98.96%；本土邊境城鎮與群島判成 FI；奧蘭（另案）與瑞典、挪威、俄羅斯、愛沙尼亞城鎮不判成 FI
+  it.each([
+    ["Helsinki", 24.9384, 60.1699], ["Tampere", 23.761, 61.4978], ["Turku", 22.2666, 60.4518], ["Oulu", 25.4651, 65.0121],
+    ["Rovaniemi", 25.7294, 66.5039], ["Utsjoki", 27.027, 69.908], ["Nuorgam", 27.95, 70.079], ["Hanko", 22.95, 59.823],
+    ["Tornio", 24.147, 65.848], ["Imatra", 28.78, 61.171], ["Kilpisjärvi", 20.792, 69.047], ["Nauvo（群島）", 21.911, 60.193],
+  ] as const)("%s 屬於芬蘭", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).toBe("FI");
+  });
+  it.each([
+    ["Haparanda（瑞典）", 24.137, 65.835], ["Luleå（瑞典）", 22.1567, 65.5848], ["Övertorneå（瑞典）", 23.653, 66.388], ["Kirkenes（挪威）", 30.045, 69.727],
+    ["Karasjok（挪威）", 25.51, 69.47], ["Tallinn（愛沙尼亞）", 24.7536, 59.437], ["Mariehamn（奧蘭，另案）", 19.9348, 60.0973],
+    ["Svetogorsk（俄羅斯）", 28.88, 61.11], ["Vyborg（俄羅斯）", 28.75, 60.71], ["Stockholm（瑞典）", 18.0686, 59.3293],
+  ] as const)("%s 不屬於芬蘭", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).not.toBe("FI");
+  });
+
   // 荷蘭第 0 波（2026-12-01）：歐洲本土與 Wadden 群島歸荷蘭；比利時、德國邊境城鎮不在 NL（Baarle-Hertog 比利時飛地是已知限制，不測）
   it.each([
     ["Amsterdam", 4.9, 52.37], ["Rotterdam", 4.48, 51.92], ["Den Haag", 4.31, 52.08], ["Groningen", 6.57, 53.22], ["Maastricht", 5.69, 50.85],
@@ -437,6 +453,21 @@ describe("countries", () => {
     ["Liège（比利時）", 5.57, 50.63], ["Gronau（德國）", 7.04, 52.21], ["Borkum（德國）", 6.68, 53.59],
   ] as const)("%s 不屬於荷蘭", (_name, lng, lat) => {
     expect(countryForPoint(lng, lat)).not.toBe("NL");
+  });
+
+  // 丹麥第 0 波（2026-12-05）：判國框 20 個、0.01° 格網涵蓋 99.91%；本土、Bornholm、Christiansø 判成 DK；德國、瑞典對岸城鎮不判成 DK（格陵蘭、法羅不在範圍）
+  it.each([
+    ["København", 12.5683, 55.6761], ["Aarhus", 10.2039, 56.1629], ["Odense", 10.3883, 55.4038], ["Aalborg", 9.9217, 57.0488],
+    ["Esbjerg", 8.4521, 55.4765], ["Rønne（Bornholm）", 14.7016, 55.1037], ["Skagen", 10.5833, 57.7209], ["Tønder", 8.8633, 54.9332],
+    ["Sønderborg", 9.7925, 54.9094], ["Christiansø", 15.189, 55.32],
+  ] as const)("%s 屬於丹麥", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).toBe("DK");
+  });
+  it.each([
+    ["Flensburg（德國）", 9.4369, 54.7836], ["Kiel（德國）", 10.1228, 54.3233], ["Malmö（瑞典）", 13.0038, 55.605],
+    ["Helsingborg（瑞典）", 12.6945, 56.0465], ["Göteborg（瑞典）", 11.9746, 57.7089], ["Trelleborg（瑞典）", 13.157, 55.3751],
+  ] as const)("%s 不屬於丹麥", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).not.toBe("DK");
   });
 
   // 挪威第 0 波（2026-12-01）：本土歸挪威；瑞典、芬蘭、俄羅斯邊境與 Svalbard、Jan Mayen 不在 NO

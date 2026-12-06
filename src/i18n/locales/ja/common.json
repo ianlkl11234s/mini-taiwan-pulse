@@ -49,6 +49,7 @@
   "country.CH": "スイス",
   "country.LU": "ルクセンブルク",
   "country.AT": "オーストリア",
+  "country.FI": "フィンランド",
   "country.PH": "フィリピン",
   "country.CN": "中国大陸",
   "country.PR": "プエルトリコ",
@@ -263,5 +264,6 @@
   "globe.toggleAria": "縮小時に各国データ概要を表示",
   "globe.collapse": "閉じる",
   "globe.collapseAria": "各国データ概要を閉じる（レイヤーパネルで再表示）",
-  "globe.toggleHint": "地球全体まで縮小すると表示"
+  "globe.toggleHint": "地球全体まで縮小すると表示",
+  "country.DK": "デンマーク"
 }
