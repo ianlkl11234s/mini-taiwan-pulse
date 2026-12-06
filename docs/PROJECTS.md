@@ -1,7 +1,7 @@
 # 專案追蹤總表
 
 > **現況入口（單一入口）**：開場先讀本檔上半部（現在最該注意＋進行中／待拍板），需要細節再查 BACKLOG 對應主題群。一列一專案，只放指標，不重抄細節。
-> 最後盤點：2026-12-06 v2.58.0 發版（芬蘭 48 層、丹麥 47 層、Day 14 臺北市地下管線爆炸圖筆記）。前次：2026-12-05 v2.57.0（法國 34 層、奧地利 50 層、2026 選舉活動 1,782 場、Day 1／29 筆記）。
+> 最後盤點：2026-12-06 v2.58.0 發版（芬蘭 48 層、丹麥 47 層、Day 14 臺北市地下管線爆炸圖筆記）；同日分析倉庫 `20261206T051743Z`（1324 表，含法奧芬丹）上 R2、MCP #138 補 AT／FI／DK 已合。前次：2026-12-05 v2.57.0（法國 34 層、奧地利 50 層、2026 選舉活動 1,782 場、Day 1／29 筆記）。
 > 自動檢查：`npm run check:entry-docs`（規則與標記寫法見 [memory README](../.claude/memory/README.md)「入口文件自動檢查」）；期限過了要寫〔結果 YYYY-MM-DD：…〕或刪列（過期只警告、不讓 CI 紅；開場 hook 會提醒）。
 
 與其他文件的分工（mini-taiwan-pulse 是整個 Pulse 生態系的總 PM）：
@@ -144,6 +144,7 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 | 越南 | 🟡 | 北極星:好用 | 11-10 跨夜盤點＋系統盤點：分母新制 34 省／3,321 社；排進第 0–8 波 50 層、暫緩 76；第 0–1 波 12 層隨 v2.37.0 上線，11-16 正式站冒煙通過（analytics #375、#382／#383／#389；pulse-data #110；MCP #114；mini #1038）；12 個資料包＋圖磚已上 R2（6 個為 `_v2`） | VPB-22（見 VIS-PACK-1） 清單外兩項（切回台灣不殘留、375 寬）未驗；VNW-1 兩筆監測站地址與位置不符；已入倉（11-17）；主權爭議改做全球版  | BACKLOG VIS-PACK-1／VNW-1；`../taipei-gis-analytics/docs/topic-research/vietnam_opendata/waves/PLAN.md` | 2026-11-16 |
 | 泰國 | 🟡 | 北極星:好用 | 11-22～23 落地：第 0–9 波 58 層隨 v2.44.0 上線（mini #1163；analytics #436／#437／#438；pulse-data #151：54 入倉登記、4 影像層 DISPLAY_ONLY）；58 個圖磚已上 S3 與 R2 site、54 個資料包已發 R2；原始下載檔 2,656 檔封存 S3 `analytics-raw/<主題>/th/`（pulse-secret-run raw-archive）；正式站只確認版號並抽查 2 個圖磚 | 分析倉庫先不組裝（站主 11-30 維持現狀，MCP 查不到泰國表）；THQA-1（見 VIS-PACK-1） 正式站逐層目視＋英日譯文校對；沒做的層與第 10／11 波已移候選池；RAWARC-1 封存抽驗與 ADR／journal 補記 | BACKLOG VIS-PACK-1／RAWARC-1；analytics `docs/topic-research/thailand_opendata/waves/PLAN.md` §4 | 2026-11-23 |
 | 印尼 | 🟢 | 北極星:好用 | 2026-11-24 第 0–9 波 53 層落地：analytics #448／#450、pulse-data #156／#157（47 份發包入倉、5 份純展示）、mini #1199（已隨 v2.45.0 發布）、MCP #119 全部已合；圖磚 53 檔與原始檔 26 包已上傳 | 保護區（WDPA 條款）、需金鑰或當地 IP 的來源已移候選池；分析倉庫未組裝（站主 11-30 決定先不組裝）；資料端問題（保育林面積 0、外圍小島代碼）見 IDW-2；看圖驗收修正 #1237／#1239／#1240／#1241 已隨 v2.46.0 發布（正式站目視見 VPB-39（見 VIS-PACK-1）） | BACKLOG IDW-2 | 2026-11-24 |
+| 歐洲四國（法、奧、芬、丹） | 🟡 | 北極星:好用 | 法國 34、奧地利 50 層隨 v2.57.0 上線；12-05 芬蘭 48 層（analytics #536、pulse-data #197、mini #1396）、丹麥 47 層（analytics #543、pulse-data #198、mini #1403）合 develop，圖磚已上 S3／R2、原始檔封存；12-06 倉庫 `20261206T051743Z` 組裝上 R2（新增四國 175 表、wh_catalog 1425 列、撤法國基地台空表）；落地 skill 檢討 analytics #535、#539、#544 已合 | 芬蘭、丹麥已隨 v2.58.0 發布；MCP #138 已合，待重建正式 MCP、再組裝倉庫讓三國有行政區排名、補人口分母（COUNTRY-MCP-1）；法國第 7 波起、奧地利 25 個 HOLD 未做 | `../.gis-agent-system` 分支 plan/fr-at-landing-20261205 `projects/2026-12-05-fr-at-landing/PLAN.md`；analytics `pulse-layer-release/references/country-landing.md` | 2026-12-06 |
 
 ### 台灣圖層
 
@@ -235,7 +236,6 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 | Monitor 小項（警報序列增量、TRA 格座標、匯率卡、聊天釘選） | ⚪ | 待討論 | 只有定位，未動工（OG-5 已決定維持現狀） | （匯率卡、聊天釘選已於 11-08 決定不做、關閉；其餘已移候選池） | BACKLOG 同 ID | 2026-11-10 |
 | 分析倉庫收尾小項 | ⚪ | 北極星:AI | — | AG-2、AG-11、RV27-4（等新倉庫上傳後再重產 L2，已併入 EXT-WATCH）、JMA 入倉延後；MCP #27 土壤液化題庫 draft 保留 | BACKLOG I 群 | 2026-10-29 |
 | 靜態 LST 更新 | ⚪ | 底線:資料正確 | 已過 10-01 門檻，可做 | 重跑 LST pipeline | BACKLOG MC-5 | 2026-10-05 |
-| 法國 | ⚪ | 待討論 | 國家選單已有 FR（v2.16.0），圖層只有 ANFR 無線站點；MCP 缺邊界與人口 | 決定要不要開 `france_opendata`；最低門檻：countries 一筆＋admin1 邊界＋人口分母 | `../pulse-data/docs/new-country-onboarding.md` §4 | 2026-11-07 |
 | G30 災情、避難與民防 | ⚪ | 北極星:好用 | 研究完成；避難容量衍生層排在 TWL-5 | B 部分需 collector（TWL-6，可排） | candidates/G30 | 2026-11-08 |
 | G31 飲用水源與污染 | ⚪ | 北極星:好用 | queued | 照 G31「下一步」 | candidates/G31 | 未查證 |
 | 次優先候選（TWL-14）＋ researched 群 | ⚪ | 北極星:好用 | researched：G01／03／05／06／07／09／11–15／18／21／22／24–26；TWL-14 是多縣市拼接清單（與 roadmap 重複，BACKLOG 列已於 11-08 關閉，留 roadmap） | 有空時挑一群排批次 | candidates/_index.md | 2026-10-31 |
