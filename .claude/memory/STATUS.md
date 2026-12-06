@@ -5,6 +5,11 @@
 > 本檔只留**最近一次發版**的 checkpoint；發下一版時整段換掉，舊段移到 `docs/archive/<日期>/STATUS-history.md`。最近的歷史：[`docs/archive/2026-11-30/STATUS-history.md`](../../docs/archive/2026-11-30/STATUS-history.md)（11-17～11-29，v2.38.0～v2.49.0）、[`docs/archive/2026-11-08/STATUS-history.md`](../../docs/archive/2026-11-08/STATUS-history.md)（10-28～11-16，含 v2.37.1）、[`docs/archive/2026-10-27/STATUS-history.md`](../../docs/archive/2026-10-27/STATUS-history.md)。
 > 現況入口是 [`docs/PROJECTS.md`](../../docs/PROJECTS.md)；單一任務看 [`BACKLOG.md`](./BACKLOG.md) 對應主題群。
 
+## 發版後動態（2026-12-06）
+
+- develop 領先 master：芬蘭 48 層（#1396）、丹麥 47 層（#1403），圖磚已在 S3／R2；發版等站主拍板。
+- 分析倉庫 `20261206T051743Z`（1324 表，前一版 20261204T085809Z）已上 R2、latest.json 已指向；MCP 尚未更新（COUNTRY-MCP-1），pulse-data registry commit 7f6ddad 未推（WH-NEXT）。
+
 ## 2026-12-05：v2.57.0
 
 - 範圍：develop 領先 master 的全部（#1390 法國 34 層；#1391 奧地利 50 層；#1398 選舉活動 1,782 場與 Day 12 附註；#1399 Day 1 選舉競選活動動畫筆記；#1400 Day 29 日本積雪動畫筆記；記憶／文件 #1389／#1393／#1394／#1395）；站主 2026-12-05 回覆「幫我發版」。
