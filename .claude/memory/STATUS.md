@@ -8,7 +8,7 @@
 ## 發版後動態（2026-12-06）
 
 - develop 領先 master：芬蘭 48 層（#1396）、丹麥 47 層（#1403），圖磚已在 S3／R2；發版等站主拍板。
-- 分析倉庫 `20261206T051743Z`（1324 表，前一版 20261204T085809Z）已上 R2、latest.json 已指向；MCP 尚未更新（COUNTRY-MCP-1），pulse-data registry commit 7f6ddad 未推（WH-NEXT）。
+- 分析倉庫 `20261206T051743Z`（1324 表，前一版 20261204T085809Z）已上 R2、latest.json 已指向；MCP 尚未更新（COUNTRY-MCP-1），registry 變更已合 pulse-data #199。
 
 ## 2026-12-05：v2.57.0
 
