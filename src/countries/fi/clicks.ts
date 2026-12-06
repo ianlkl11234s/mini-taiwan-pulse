@@ -5,8 +5,7 @@ import type { GisLayerEntry } from "../../map/gisClickRegistry";
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("FI", n)。 */
 export const FI_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry[]>> = {
   1: [
-  // 芬蘭（2026-12-05，48 層）：點、線在前，面最後（行政界最後）
-  { layers: ["fi-postal-areas-fill", "fi-postal-areas-line"], type: "fiPostalAreas" },
+  // 芬蘭（2026-12-05，48 層）：點、線在前，面最後（行政界最後；全國／大範圍的面不可排在 POI 前，混合小面條目 fiParksOsm／fiHeritage 例外）
   { layers: ["fi-roads-line"], type: "fiRoads" },
   { layers: ["fi-railways-tracks-line", "fi-railways-stations-circle"], type: "fiRailways" },
   { layers: ["fi-bridges-tunnels-bridges-circle", "fi-bridges-tunnels-tunnels-circle", "fi-bridges-tunnels-locks-circle"], type: "fiBridgesTunnels" },
@@ -39,11 +38,12 @@ export const FI_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   { layers: ["fi-river-network-line"], type: "fiRiverNetwork" },
   { layers: ["fi-earthquakes-circle"], type: "fiEarthquakes" },
   { layers: ["fi-bathing-waters-circle"], type: "fiBathingWaters" },
-  { layers: ["fi-maritime-zones-eez-line", "fi-maritime-zones-ts-line", "fi-maritime-zones-eez-fill", "fi-maritime-zones-ts-fill"], type: "fiMaritimeZones" },
   { layers: ["fi-marine-stations-circle"], type: "fiMarineStations" },
   { layers: ["fi-weather-stations-circle"], type: "fiWeatherStations" },
   { layers: ["fi-heritage-sites-circle", "fi-heritage-whs-fill"], type: "fiHeritage" },
   { layers: ["fi-libraries-circle"], type: "fiLibraries" },
+  { layers: ["fi-postal-areas-fill", "fi-postal-areas-line"], type: "fiPostalAreas" },
+  { layers: ["fi-maritime-zones-eez-line", "fi-maritime-zones-ts-line", "fi-maritime-zones-eez-fill", "fi-maritime-zones-ts-fill"], type: "fiMaritimeZones" },
   { layers: ["fi-population-kunta-fill"], type: "fiPopulation" },
   { layers: ["fi-population-grid-5km-fill", "fi-population-grid-1km-fill"], type: "fiPopulationGrid" },
   { layers: ["fi-urban-areas-fill"], type: "fiUrbanAreas" },

@@ -327,7 +327,8 @@ export const FI_DATA_SPECS: readonly FiLayerSpec[] = [
     key: "fiPostalAreas", file: "fi_postal_areas.pmtiles", sourceId: "fi-postal-areas", srcMinzoom: 4, srcMaxzoom: 12, color: "#d749c7", count: 2_986,
     parts: [
       fill("fi-postal-areas-fill", "postal", 4, bandGetter("median_income", INCOME_BREAKS, BANDS6)),
-      line("fi-postal-areas-line", "postal", 9, constGetter("p2"), { lineWidth: { p2: [0.3, 0.8] } }),
+      // 外框分類須與面同一個所得級距（類別多選篩選同時套兩個子圖層，寫死 p2 會讓外框與面不同步）
+      line("fi-postal-areas-line", "postal", 9, bandGetter("median_income", INCOME_BREAKS, BANDS6), { lineWidth: Object.fromEntries([...BANDS6, "nodata"].map((b) => [b, [0.3, 0.8] as [number, number]])) }),
     ],
     cats: INCOME_CATS, legendTitleNote: l3("居民所得中位數（€／年，郵遞區）", "Median income of residents (€/year, postcode areas)", "住民所得の中央値（€／年、郵便番号区）"),
     title: { props: ["name", "postcode"], fallback: l3("郵遞區", "Postcode area", "郵便番号区") },
