@@ -41,7 +41,7 @@ function MetricLegend({ metric, isDark }: { metric: MapchallengeDay15Metric; isD
   const rows = MAPCHALLENGE_DAY15_LEVEL_LABELS.map((label, i) => ({ label, color: ramp[i]!, core: i + 1 >= MAPCHALLENGE_DAY15_CORE_LEVEL })).reverse();
   return <div>
     <LegendTitle zh={t(metric === "human" ? "legend.mapchallenge.day15.humanTitle" : "legend.mapchallenge.day15.ecoTitle")} />
-    <LegendNote>{t("legend.mapchallenge.day15.pctNote")}</LegendNote>
+    <LegendNote>{t(metric === "human" ? "legend.mapchallenge.day15.humanPctNote" : "legend.mapchallenge.day15.pctNote")}</LegendNote>
     {rows.map((r) => <LegendRow key={r.label} swatch={<GridSwatch color={r.color} />}>
       <LegendNum>{r.label}</LegendNum>{r.core ? ` ${t("legend.mapchallenge.day15.core")}` : ""}
     </LegendRow>)}

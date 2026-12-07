@@ -2038,6 +2038,7 @@ export type GeneratedStaticKey =
   | "legend.mapchallenge.day15.ecoTitle"
   | "legend.mapchallenge.day15.grid"
   | "legend.mapchallenge.day15.humanDef"
+  | "legend.mapchallenge.day15.humanPctNote"
   | "legend.mapchallenge.day15.humanTitle"
   | "legend.mapchallenge.day15.km2"
   | "legend.mapchallenge.day15.pctNote"

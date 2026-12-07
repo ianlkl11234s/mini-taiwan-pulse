@@ -363,6 +363,7 @@
   "legend.mapchallenge.day15.ecoTitle": "森林棲地完整性（百分位）",
   "legend.mapchallenge.day15.quadrantTitle": "四象限與接觸帶",
   "legend.mapchallenge.day15.pctNote": "分 5 級（上面最高）；百分位是在本島有值的格子中的排名。",
+  "legend.mapchallenge.day15.humanPctNote": "分 5 級（上面最高）；百分位是在全部本島格子中的排名，每格都有值。",
   "legend.mapchallenge.day15.core": "（核心）",
   "legend.mapchallenge.day15.unknown": "未涵蓋（共 {km2} km²：以水體或裸露地為主，或衛星判讀不確定）；不是最低級",
   "legend.mapchallenge.day15.humanDef": "人類活動強度＝人口密度、夜光、建成地比例、道路密度四項百分位等權平均。",

@@ -363,6 +363,7 @@
   "legend.mapchallenge.day15.ecoTitle": "森林生息地の完全性（パーセンタイル）",
   "legend.mapchallenge.day15.quadrantTitle": "4 象限と接触帯",
   "legend.mapchallenge.day15.pctNote": "5 段階（上が最も高い）。パーセンタイルは本島で値のあるセルの中での順位。",
+  "legend.mapchallenge.day15.humanPctNote": "5 段階（上が最も高い）。パーセンタイルは本島の全セルの中での順位で、すべてのセルに値がある。",
   "legend.mapchallenge.day15.core": "（コア）",
   "legend.mapchallenge.day15.unknown": "対象外（計 {km2} km²：水域や裸地が主、または衛星判読が不確か）。最低段階ではない",
   "legend.mapchallenge.day15.humanDef": "人間活動の強さ＝人口密度・夜間光・市街地率・道路密度の 4 項目のパーセンタイルの等重み平均。",

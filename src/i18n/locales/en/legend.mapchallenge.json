@@ -363,6 +363,7 @@
   "legend.mapchallenge.day15.ecoTitle": "Forest Habitat Integrity (percentile)",
   "legend.mapchallenge.day15.quadrantTitle": "Quadrants & Contact Zone",
   "legend.mapchallenge.day15.pctNote": "5 classes (highest on top); percentile rank among main-island cells with a value.",
+  "legend.mapchallenge.day15.humanPctNote": "5 classes (highest on top); percentile rank among all main-island cells, every cell has a value.",
   "legend.mapchallenge.day15.core": "(core)",
   "legend.mapchallenge.day15.unknown": "Not covered ({km2} km² in total: mostly water or bare land, or ambiguous satellite classification); not the lowest class",
   "legend.mapchallenge.day15.humanDef": "Human activity intensity = equal-weight mean of the percentiles of population density, night lights, built-up share and road density.",
