@@ -3,19 +3,21 @@
 
 輸入（唯讀）：taipei-gis-analytics output/day15_inside_out/publish/day15_publish_r8.parquet
   產生腳本：analytics pipelines/analysis/day15_inside_out/scores/12_export_publish.py（PR #551）。
-輸出：public/mapchallenge/day15_inside_out_r8_v1.pmtiles（source layer day15_inside_out）。
+輸出：public/mapchallenge/day15_inside_out_r8_v2.pmtiles（source layer day15_inside_out）。
 
 範圍（站主 2026-12-07）：只有「人類活動強度」與「森林棲地完整性」兩個指標；quadrant='out_of_scope' 的格不輸出。
-缺資料不補 0：pct 為 NaN 的格不寫 hp／ep／hk／ek 屬性（前端畫「未涵蓋」斜線），quadrant='unknown' 寫 q="unknown"。
+缺資料不補 0：eco_pct 為 NaN 的格不寫 ep／ek／ec 屬性（前端畫「未涵蓋」斜線），quadrant='unknown' 寫 q="unknown"。
+人類側用 human_pct_all（human_a 在全部範圍格的排名，55,453 格都有值；站主 2026-12-07：人類那張只灰人類真的缺資料的格），
+所以 hp／hk／hc 每格都有；human_a_pct（只在兩者都有值的格排名）不再使用。
 
 每格屬性（低縮放每格都在，所以欄位短）：
   h3        H3 r8 id（稽核與 popup 用）
   county／town  縣市／鄉鎮
-  hp／ep    人類活動強度／森林棲地完整性百分位（0–1，三位小數；未涵蓋不寫）
+  hp／ep    人類活動強度（全部範圍格排名）／森林棲地完整性百分位（0–1，三位小數；ep 未涵蓋不寫）
   hk／ek    5 級（1 <25%、2 25–50%、3 50%–核心門檻、4 核心且 <90%、5 ≥90%；未涵蓋不寫）。
             第 4、5 級＝核心，由 human_core／eco_core 旗標決定（人類核心門檻在百分位 0.7486，不是剛好 0.75）
   q         human（人高生低）／eco（人低生高）／low（雙低）／unknown（未涵蓋）；雙高 0 格
-  hc／ec    1＝人類活動核心／森林棲地核心（未涵蓋格不寫，popup 不顯示核心）
+  hc／ec    1＝人類活動核心／森林棲地核心（ec 未涵蓋格不寫，popup 不顯示森林核心）
   ct        1＝接觸帶（兩種核心格心距離都 ≤3 km；含 143 個未涵蓋格，面積才對得上 2,985 km²）
   dh／de    到最近人類活動核心／森林棲地核心的距離（km，兩位小數）
   ur        未涵蓋原因：water（水體為主）／neutral（水體或裸露地為主）／ambiguous（衛星判讀不確定）
@@ -43,7 +45,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_SRC = Path(
     "/Users/migu/Desktop/資料庫/gen_ai_try/ichef_工作用/GIS/taipei-gis-analytics/output/day15_inside_out/publish/day15_publish_r8.parquet"
 )
-OUT = ROOT / "public/mapchallenge/day15_inside_out_r8_v1.pmtiles"
+OUT = ROOT / "public/mapchallenge/day15_inside_out_r8_v2.pmtiles"
 LAYER = "day15_inside_out"
 ZMIN, ZMAX = 6, 11
 
@@ -80,15 +82,13 @@ def build_features(df: pd.DataFrame) -> list[dict]:
     for r in df.itertuples(index=False):
         q = QUADRANT[r.quadrant]
         known = q != "unknown"
+        hcore = is_true(r.human_core)
         props: dict = {"h3": r.h3, "county": r.county, "town": r.town, "q": q, "ct": 1 if r.contact else 0,
-                       "dh": round(r.dist_human_core_m / 1000, 2), "de": round(r.dist_eco_core_m / 1000, 2)}
+                       "dh": round(r.dist_human_core_m / 1000, 2), "de": round(r.dist_eco_core_m / 1000, 2),
+                       "hp": round(float(r.human_pct_all), 3), "hk": level(float(r.human_pct_all), hcore), "hc": 1 if hcore else 0}
         if known:
-            hcore, ecore = is_true(r.human_core), is_true(r.eco_core)
-            props.update({
-                "hp": round(float(r.human_a_pct), 3), "ep": round(float(r.eco_pct), 3),
-                "hk": level(float(r.human_a_pct), hcore), "ek": level(float(r.eco_pct), ecore),
-                "hc": 1 if hcore else 0, "ec": 1 if ecore else 0,
-            })
+            ecore = is_true(r.eco_core)
+            props.update({"ep": round(float(r.eco_pct), 3), "ek": level(float(r.eco_pct), ecore), "ec": 1 if ecore else 0})
         else:
             props["ur"] = REASON[r.eco_unknown_reason]
         ring = [[round(lng, 6), round(lat, 6)] for lat, lng in h3.cell_to_boundary(r.h3)]
@@ -102,13 +102,13 @@ def check(df: pd.DataFrame) -> None:
     assert set(df.quadrant) <= set(QUADRANT), set(df.quadrant)
     known = df[df.quadrant != "unknown"]
     unk = df[df.quadrant == "unknown"]
-    assert known.human_a_pct.notna().all() and known.eco_pct.notna().all()
-    assert unk.human_a_pct.isna().all() and unk.eco_pct.isna().all()
+    assert df.human_pct_all.notna().all() and df.human_core.notna().all()
+    assert known.eco_pct.notna().all() and unk.eco_pct.isna().all()
     assert set(unk.eco_unknown_reason) <= set(REASON), set(unk.eco_unknown_reason)
     assert df.dist_human_core_m.notna().all() and df.dist_eco_core_m.notna().all()
     # 核心旗標與百分位一致：核心格一定落在第 3 級以上的區間
-    assert known[known.human_core.astype(bool)].human_a_pct.min() > 0.74
-    assert known[~known.human_core.astype(bool)].human_a_pct.max() < 0.75
+    # 人類核心＝human_pct_all ≥ 0.75（analytics 驗過 0 格不符）
+    assert ((df.human_pct_all >= 0.75) == df.human_core.astype(bool)).all()
     assert known[known.eco_core.astype(bool)].eco_pct.min() > 0.74
     assert known[~known.eco_core.astype(bool)].eco_pct.max() <= 0.75
 
