@@ -115,3 +115,4 @@
 - 2026-12-06：Day 14 開寫（Threads 12-06 發文後補；分支 docs/blog-day14-borgesian）。
 - 2026-12-06：Day 14 站主確認，#1408 合併並隨 v2.58.0 發布；寫文素材改走 post-brief 素材包（給網頁版 ChatGPT）。
 - 2026-12-07：Day 26（Water）颱風薔琵流域連動隨 #1413 合併進 develop。
+- 2026-12-07：新增 analysis 文章「2026 地方選舉投開票所同票：69 所與機率預期」（election-2026-tie-votes，Threads DgpS9D3jfSO 主文＋三則續文），PR #1415 待合併；數字出處 analytics deep-dive 2026-12-election-tie-votes（#549）。
