@@ -107,6 +107,7 @@ import { MAPCHALLENGE_DAY08_COLOR } from "./mapchallengeDay08Types";
 import { MAPCHALLENGE_DAY09_COLOR } from "./mapchallengeDay09Types";
 import { MAPCHALLENGE_DAY17_DARK_SKY_COLOR, MAPCHALLENGE_DAY17_LED_COLOR, MAPCHALLENGE_DAY17_NIGHT_FALL_COLOR, MAPCHALLENGE_DAY17_ROADS_COLOR } from "./mapchallengeDay17Types";
 import { MAPCHALLENGE_DAY21_COLOR } from "./mapchallengeDay21Types";
+import { MAPCHALLENGE_DAY15_ECO_COLOR, MAPCHALLENGE_DAY15_HUMAN_COLOR, MAPCHALLENGE_DAY15_QUADRANT_COLOR } from "./mapchallengeDay15Types";
 import { MAPCHALLENGE_DAY23_FOREIGN_COLOR, MAPCHALLENGE_DAY23_INTL_COLOR, MAPCHALLENGE_DAY23_PLACES_COLOR, MAPCHALLENGE_DAY23_TERMS_COLOR, MAPCHALLENGE_DAY23_VARIANTS_COLOR } from "./mapchallengeDay23Types";
 import { MAPCHALLENGE_DAY19_COMPLAINTS_COLOR, MAPCHALLENGE_DAY19_PENALTIES_COLOR, MAPCHALLENGE_DAY19_POTENTIAL_COLOR } from "./mapchallengeDay19Types";
 
@@ -13189,6 +13190,72 @@ const STATIC_LAYER_MANIFEST = {
     params: { count: 3, kinds: ["slider", "slider", "select"] },
     description: "30 天地圖挑戰 Day 19 氣味：官方認定有異味污染而裁罰的設施。2017 年起事實欄寫到「異味污染物」的裁罰 848 件、505 處設施；圓越大裁罰件數越多（1–62 件），顏色是最高超標倍數（≤2、2–5、>5 倍，灰色＝未載明倍數）。可只看有載明倍數或超標 >5 倍的設施。點設施看名稱、縣市、裁罰件數、不同日數、年份與罰鍰合計。事實欄 2017 年起才有、約 6 成空白，848 件是下限；個人經營的畜牧場不顯示名稱。來源：環境部環保裁處（政府資料開放授權條款第 1 版）。",
     topics: ["氣味", "異味", "空氣污染", "裁罰", "畜牧", "工廠", "30 天地圖挑戰"],
+  },
+  mapchallengeDay15Human: {
+    key: "mapchallengeDay15Human",
+    // 30 天地圖挑戰（模擬面板，公開，2026-12-07 站主同意）：靜態 PMTiles（三層共用一檔），不在 GATED_LAYERS。
+    country: "SIM", section: { theme: "30 天地圖挑戰", group: "Day 15 由內而外 Inside Out" },
+    ...layerName({ zh: "人類活動強度", alt: "Human Activity Intensity" }),
+    expandable: true,
+    color: MAPCHALLENGE_DAY15_HUMAN_COLOR,
+    icon: Activity,
+    upstream: {
+      status: "catalog_missing",
+      datasets: [],
+      processing: "taipei-gis-analytics pipelines/analysis/day15_inside_out（30 天地圖挑戰 Day 15 Inside Out，scores/12_export_publish.py 輸出 day15_publish_r8.parquet）→ mini scripts/preprocess/build-mapchallenge-day15-pmtiles.py 切 PMTiles（z6–11，逐 zoom 稽核 55,453 格不丟）。本島 H3 r8（每格約 0.74 km²，陸域占格 ≥50%）。人類活動強度＝信令日夜人口密度（2020-11）、夜光（2025 NASA Black Marble）、建成地比例（土地覆蓋 2014–2026 混合，含 ESA WorldCover 2021；建物 Global Building Atlas）、OSM 車行道路密度（2026-06）四項百分位等權平均；森林棲地完整性＝樹冠（Meta×WRI）、林型（林業及自然保育署）與土地覆蓋組成的山區森林型棲地分數。兩者各取百分位，核心＝各自前 25%；四象限依兩種核心旗標分類；接觸帶＝到兩種核心格心距離都 ≤3 km。缺資料（水體或裸露地為主、衛星判讀不確定）標未涵蓋，不補 0。",
+      note: "DISPLAY_ONLY（不入分析倉庫；pulse-data registry 登記為 mapchallenge_day15_inside_out）。生態分數衡量的是山區森林型棲地的完整程度，不是物種多樣性；低地與濕地幾乎不會得高分，雙低不代表沒有生態價值。人類核心門檻以全部本島格計（百分位約 0.749），百分位以兩者都有值的格計。建物資料 Global Building Atlas 為非商用授權。",
+    },
+    dataClass: "B",
+    source: { kind: "pmtiles", sourceId: "mapchallenge-day15-human", url: "./mapchallenge/day15_inside_out_r8_v1.pmtiles", sourceLayer: "day15_inside_out", minzoom: 6, maxzoom: 11 },
+    legend: "mapchallengeDay15Human",
+    popup: "mapchallengeDay15Human",
+    params: { count: 1, kinds: ["slider"] },
+    description: "30 天地圖挑戰 Day 15 Inside Out（誰的首都？）：本島 H3 r8 網格（每格約 0.74 km²）的人類活動強度百分位，分 5 級（0–25、25–50、50–75、75–90、90–100%），前 25% 是人類活動核心（後兩級）。強度＝人口密度、夜光、建成地比例、道路密度四項百分位等權平均。斜線＝未涵蓋（以水體或裸露地為主、或衛星判讀不確定，共 1,860 km²），不是最低級。點格看縣市鄉鎮、兩種百分位、象限、是否核心、是否接觸帶與到最近森林棲地核心的距離。資料年份：人口 2020-11 電信信令、夜光 2025 NASA Black Marble、道路 OSM 2026-06、土地覆蓋 2014–2026 混合（含 ESA WorldCover 2021）、樹冠 Meta×WRI、林型 林業及自然保育署、建物 Global Building Atlas（非商用）。",
+    topics: ["人類活動", "都市化", "人口", "夜光", "網格", "30 天地圖挑戰"],
+  },
+  mapchallengeDay15Eco: {
+    key: "mapchallengeDay15Eco",
+    // 30 天地圖挑戰（模擬面板，公開，2026-12-07 站主同意）：靜態 PMTiles（三層共用一檔），不在 GATED_LAYERS。
+    country: "SIM", section: { theme: "30 天地圖挑戰", group: "Day 15 由內而外 Inside Out" },
+    ...layerName({ zh: "森林棲地完整性", alt: "Forest Habitat Integrity" }),
+    expandable: true,
+    color: MAPCHALLENGE_DAY15_ECO_COLOR,
+    icon: Trees,
+    upstream: {
+      status: "catalog_missing",
+      datasets: [],
+      processing: "taipei-gis-analytics pipelines/analysis/day15_inside_out（30 天地圖挑戰 Day 15 Inside Out，scores/12_export_publish.py 輸出 day15_publish_r8.parquet）→ mini scripts/preprocess/build-mapchallenge-day15-pmtiles.py 切 PMTiles（z6–11，逐 zoom 稽核 55,453 格不丟）。本島 H3 r8（每格約 0.74 km²，陸域占格 ≥50%）。人類活動強度＝信令日夜人口密度（2020-11）、夜光（2025 NASA Black Marble）、建成地比例（土地覆蓋 2014–2026 混合，含 ESA WorldCover 2021；建物 Global Building Atlas）、OSM 車行道路密度（2026-06）四項百分位等權平均；森林棲地完整性＝樹冠（Meta×WRI）、林型（林業及自然保育署）與土地覆蓋組成的山區森林型棲地分數。兩者各取百分位，核心＝各自前 25%；四象限依兩種核心旗標分類；接觸帶＝到兩種核心格心距離都 ≤3 km。缺資料（水體或裸露地為主、衛星判讀不確定）標未涵蓋，不補 0。",
+      note: "DISPLAY_ONLY（不入分析倉庫；pulse-data registry 登記為 mapchallenge_day15_inside_out）。生態分數衡量的是山區森林型棲地的完整程度，不是物種多樣性；低地與濕地幾乎不會得高分，雙低不代表沒有生態價值。人類核心門檻以全部本島格計（百分位約 0.749），百分位以兩者都有值的格計。建物資料 Global Building Atlas 為非商用授權。",
+    },
+    dataClass: "B",
+    source: { kind: "pmtiles", sourceId: "mapchallenge-day15-eco", url: "./mapchallenge/day15_inside_out_r8_v1.pmtiles", sourceLayer: "day15_inside_out", minzoom: 6, maxzoom: 11 },
+    legend: "mapchallengeDay15Eco",
+    popup: "mapchallengeDay15Eco",
+    params: { count: 1, kinds: ["slider"] },
+    description: "30 天地圖挑戰 Day 15 Inside Out（誰的首都？）：本島 H3 r8 網格（每格約 0.74 km²）的森林棲地完整性百分位，分 5 級（0–25、25–50、50–75、75–90、90–100%），前 25% 是森林棲地核心（後兩級）。斜線＝未涵蓋（以水體或裸露地為主、或衛星判讀不確定，共 1,860 km²），不是最低級。生態分數衡量的是山區森林型棲地的完整程度，不是物種多樣性；低地與濕地幾乎不會得高分。雙低不代表沒有生態價值。點格看縣市鄉鎮、兩種百分位、象限、是否核心、是否接觸帶與到最近人類活動核心的距離。資料年份：人口 2020-11 電信信令、夜光 2025 NASA Black Marble、道路 OSM 2026-06、土地覆蓋 2014–2026 混合（含 ESA WorldCover 2021）、樹冠 Meta×WRI、林型 林業及自然保育署、建物 Global Building Atlas（非商用）。",
+    topics: ["森林", "棲地", "樹冠", "山區", "網格", "30 天地圖挑戰"],
+  },
+  mapchallengeDay15Quadrant: {
+    key: "mapchallengeDay15Quadrant",
+    // 30 天地圖挑戰（模擬面板，公開，2026-12-07 站主同意）：靜態 PMTiles（三層共用一檔），不在 GATED_LAYERS。
+    country: "SIM", section: { theme: "30 天地圖挑戰", group: "Day 15 由內而外 Inside Out" },
+    ...layerName({ zh: "四象限與接觸帶", alt: "Quadrants & Contact Zone" }),
+    expandable: true,
+    color: MAPCHALLENGE_DAY15_QUADRANT_COLOR,
+    icon: LayoutGrid,
+    upstream: {
+      status: "catalog_missing",
+      datasets: [],
+      processing: "taipei-gis-analytics pipelines/analysis/day15_inside_out（30 天地圖挑戰 Day 15 Inside Out，scores/12_export_publish.py 輸出 day15_publish_r8.parquet）→ mini scripts/preprocess/build-mapchallenge-day15-pmtiles.py 切 PMTiles（z6–11，逐 zoom 稽核 55,453 格不丟）。本島 H3 r8（每格約 0.74 km²，陸域占格 ≥50%）。人類活動強度＝信令日夜人口密度（2020-11）、夜光（2025 NASA Black Marble）、建成地比例（土地覆蓋 2014–2026 混合，含 ESA WorldCover 2021；建物 Global Building Atlas）、OSM 車行道路密度（2026-06）四項百分位等權平均；森林棲地完整性＝樹冠（Meta×WRI）、林型（林業及自然保育署）與土地覆蓋組成的山區森林型棲地分數。兩者各取百分位，核心＝各自前 25%；四象限依兩種核心旗標分類；接觸帶＝到兩種核心格心距離都 ≤3 km。缺資料（水體或裸露地為主、衛星判讀不確定）標未涵蓋，不補 0。",
+      note: "DISPLAY_ONLY（不入分析倉庫；pulse-data registry 登記為 mapchallenge_day15_inside_out）。生態分數衡量的是山區森林型棲地的完整程度，不是物種多樣性；低地與濕地幾乎不會得高分，雙低不代表沒有生態價值。人類核心門檻以全部本島格計（百分位約 0.749），百分位以兩者都有值的格計。建物資料 Global Building Atlas 為非商用授權。",
+    },
+    dataClass: "B",
+    source: { kind: "pmtiles", sourceId: "mapchallenge-day15-quadrant", url: "./mapchallenge/day15_inside_out_r8_v1.pmtiles", sourceLayer: "day15_inside_out", minzoom: 6, maxzoom: 11 },
+    legend: "mapchallengeDay15Quadrant",
+    popup: "mapchallengeDay15Quadrant",
+    params: { count: 2, kinds: ["slider", "toggle"] },
+    description: "30 天地圖挑戰 Day 15 Inside Out（誰的首都？）：本島 H3 r8 網格（每格約 0.74 km²）依人類活動核心與森林棲地核心（各自前 25%）分成四象限：人高生低 8,590 km²、人低生高 8,648 km²、雙低 17,176 km²、雙高 0（兩種核心沒有重疊）；斜線＝未涵蓋 1,860 km²。洋紅外框＝接觸帶（到兩種核心格心距離都 ≤3 km），共 2,985 km²、占本島 8.2%，可切換顯示。兩項百分位的 Spearman 相關 −0.88。生態分數衡量的是山區森林型棲地的完整程度，不是物種多樣性；低地與濕地幾乎不會得高分。雙低不代表沒有生態價值。資料年份：人口 2020-11 電信信令、夜光 2025 NASA Black Marble、道路 OSM 2026-06、土地覆蓋 2014–2026 混合（含 ESA WorldCover 2021）、樹冠 Meta×WRI、林型 林業及自然保育署、建物 Global Building Atlas（非商用）。",
+    topics: ["人類活動", "森林", "棲地", "接觸帶", "四象限", "網格", "30 天地圖挑戰"],
   },
   mapchallengeDay21OsmRoads: {
     key: "mapchallengeDay21OsmRoads",
