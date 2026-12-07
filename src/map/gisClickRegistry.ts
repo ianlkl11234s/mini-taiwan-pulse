@@ -64,10 +64,10 @@ const MAPCHALLENGE_DAY23_CLICK_LAYERS: GisLayerEntry[] = [
   { layers: ["mapchallenge-day23-taste-gb-circle-r5", "mapchallenge-day23-taste-gb-circle-r7"], type: "mapchallengeDay23TasteGb" },
   { layers: ["mapchallenge-day23-taste-jp-circle-r5", "mapchallenge-day23-taste-jp-circle-r7"], type: "mapchallengeDay23TasteJp" },
 ];
-/** 30 天地圖挑戰 Day 15 Inside Out：H3 r8 全島網格面（有值的面＋未涵蓋斜線都要點得到）；放在 Day 4 網格面旁 */
+/** 30 天地圖挑戰 Day 15 Inside Out：H3 r8 全島網格面（有值的面＋未涵蓋斜線都要點得到；人類層每格都有值、沒有斜線）；放在 Day 4 網格面旁 */
 const MAPCHALLENGE_DAY15_CLICK_LAYERS: GisLayerEntry[] = [
   { layers: ["mapchallenge-day15-quadrant-fill", "mapchallenge-day15-quadrant-hatch"], type: "mapchallengeDay15Quadrant" },
-  { layers: ["mapchallenge-day15-human-fill", "mapchallenge-day15-human-hatch"], type: "mapchallengeDay15Human" },
+  { layers: ["mapchallenge-day15-human-fill"], type: "mapchallengeDay15Human" },
   { layers: ["mapchallenge-day15-eco-fill", "mapchallenge-day15-eco-hatch"], type: "mapchallengeDay15Eco" },
 ];
 const MAPCHALLENGE_DAY21_CLICK_LAYERS: GisLayerEntry[] = [

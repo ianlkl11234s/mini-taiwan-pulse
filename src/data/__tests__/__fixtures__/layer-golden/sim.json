@@ -124,8 +124,7 @@
     },
     "mapchallengeDay15Human": {
       "layers": [
-        "mapchallenge-day15-human-fill",
-        "mapchallenge-day15-human-hatch"
+        "mapchallenge-day15-human-fill"
       ],
       "type": "mapchallengeDay15Human"
     },
@@ -4519,7 +4518,7 @@
       },
       "rebuildOnParamChange": null,
       "sourceId": "mapchallenge-day15-eco",
-      "sourceUrl": "./mapchallenge/day15_inside_out_r8_v1.pmtiles"
+      "sourceUrl": "./mapchallenge/day15_inside_out_r8_v2.pmtiles"
     },
     "mapchallengeDay15Human": {
       "dynamicData": null,
@@ -4601,29 +4600,6 @@
           },
           "suffix": "outline",
           "type": "line"
-        },
-        {
-          "filter": [
-            "!",
-            [
-              "has",
-              "hk"
-            ]
-          ],
-          "layout": null,
-          "minzoom": null,
-          "paint": {
-            "dark": {
-              "fill-opacity": 0.8,
-              "fill-pattern": "map-hatch-missing-dark"
-            },
-            "light": {
-              "fill-opacity": 0.7,
-              "fill-pattern": "map-hatch-missing-light"
-            }
-          },
-          "suffix": "hatch",
-          "type": "fill"
         }
       ],
       "pmtiles": {
@@ -4633,7 +4609,7 @@
       },
       "rebuildOnParamChange": null,
       "sourceId": "mapchallenge-day15-human",
-      "sourceUrl": "./mapchallenge/day15_inside_out_r8_v1.pmtiles"
+      "sourceUrl": "./mapchallenge/day15_inside_out_r8_v2.pmtiles"
     },
     "mapchallengeDay15Quadrant": {
       "dynamicData": null,
@@ -4815,7 +4791,7 @@
       },
       "rebuildOnParamChange": null,
       "sourceId": "mapchallenge-day15-quadrant",
-      "sourceUrl": "./mapchallenge/day15_inside_out_r8_v1.pmtiles"
+      "sourceUrl": "./mapchallenge/day15_inside_out_r8_v2.pmtiles"
     },
     "mapchallengeDay17DarkRoads": {
       "dynamicData": null,

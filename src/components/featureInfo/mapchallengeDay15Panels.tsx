@@ -1,7 +1,8 @@
 /**
  * 30 天地圖挑戰 Day 15 Inside Out 說明框（三層共用一份內容，標題色依圖層）。
  * 標題「{縣市}{鄉鎮}一帶」；列兩種百分位、象限白話名、是否核心、是否接觸帶、到最近另一種核心的距離。
- * 未涵蓋格：百分位與核心不顯示，改列白話原因（不出現英文代碼）；接觸帶與距離仍照實顯示。
+ * 未涵蓋格（森林側缺資料）：森林百分位顯示未涵蓋、森林核心不顯示，改列白話原因（不出現英文代碼）；
+ * 人類活動強度在全部範圍格排名、每格都有值，照常顯示；接觸帶與距離仍照實顯示。
  */
 import { useLocale } from "../../state/localeStore";
 import { placeName, placeTown } from "../../i18n/placeText";
@@ -43,7 +44,7 @@ function MapchallengeDay15Panel({ props, layer }: Props & { layer: Layer }) {
   const ep = numOrNull(props.ep);
   const hk = numOrNull(props.hk);
   const ek = numOrNull(props.ek);
-  const humanCore = !unknown && numOrNull(props.hc) === 1;
+  const humanCore = numOrNull(props.hc) === 1;
   const ecoCore = !unknown && numOrNull(props.ec) === 1;
   const contact = numOrNull(props.ct) === 1;
   const dh = numOrNull(props.dh);
@@ -67,7 +68,7 @@ function MapchallengeDay15Panel({ props, layer }: Props & { layer: Layer }) {
       ? <Row label={t("popup.mapchallenge.day15.quadrant")} value={t("popup.mapchallenge.day15.uncovered")} />
       : quadrant && <Row label={t("popup.mapchallenge.day15.quadrant")} value={t(MAPCHALLENGE_DAY15_QUADRANT_KEYS[quadrant.value])} color={quadrant.value === "low" ? MAPCHALLENGE_DAY15_LOW_SWATCH : quadrant.color} />}
     {unknown && MAPCHALLENGE_DAY15_UNKNOWN_REASONS.includes(reason) && <Row label={t("popup.mapchallenge.day15.reason")} value={t(REASON_KEYS[reason])} />}
-    {!unknown && <Row label={t("popup.mapchallenge.day15.humanCore")} value={yesNo(humanCore)} />}
+    <Row label={t("popup.mapchallenge.day15.humanCore")} value={yesNo(humanCore)} />
     {!unknown && <Row label={t("popup.mapchallenge.day15.ecoCore")} value={yesNo(ecoCore)} />}
     <Row label={t("popup.mapchallenge.day15.contact")} value={yesNo(contact)} />
     {!humanCore && <Row label={t("popup.mapchallenge.day15.distHuman")} value={km(dh)} mono />}

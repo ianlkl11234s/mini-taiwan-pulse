@@ -20,7 +20,7 @@
  "summary": {
   "layerKeys": 2657,
   "overlayConfigs": 603,
-  "runtimeSublayers": 1188,
+  "runtimeSublayers": 1187,
   "byResolution": {
    "runtime": 496,
    "static-scan": 350,
@@ -45,13 +45,13 @@
   },
   "legendEntries": 2406,
   "legendTypes": {
-   "square-swatch": 298,
+   "square-swatch": 299,
    "svg-icon": 140,
    "dot-swatch": 645,
    "gradient+dot-swatch": 94,
    "dot-swatch+hatch(missing)": 3,
    "dot-swatch+square-swatch+hatch(missing)": 2,
-   "square-swatch+hatch(missing)": 980,
+   "square-swatch+hatch(missing)": 979,
    "gradient+size+dot-swatch": 5,
    "hatch(missing)": 3,
    "size+dot-swatch+svg-icon": 2,
@@ -265,7 +265,7 @@
     "decorationExcluded": 31
    },
    "fill-opacity": {
-    "n": 169,
+    "n": 168,
     "min": 0,
     "p25": 0.315,
     "median": 0.5,
@@ -273,7 +273,7 @@
     "max": 0.9,
     "mostCommon": [
      "0.5×45",
-     "0.8×26",
+     "0.8×25",
      "0.3×21",
      "0×10",
      "0.35×10",
@@ -562,21 +562,21 @@
    "cap=(預設 butt) join=round": 2
   },
   "themeDiff": {
-   "sublayersWithDiff": 892,
-   "of": 1188,
+   "sublayersWithDiff": 891,
+   "of": 1187,
    "byProperty": {
     "circle-stroke-color": 434,
     "circle-stroke-opacity": 338,
     "circle-color": 271,
     "line-color": 161,
-    "fill-opacity": 96,
+    "fill-opacity": 95,
     "heatmap-color": 81,
     "text-color": 64,
     "text-halo-color": 64,
     "fill-color": 47,
     "line-opacity": 29,
     "circle-opacity": 26,
-    "fill-pattern": 6,
+    "fill-pattern": 5,
     "fill-extrusion-color": 3,
     "circle-stroke-width": 1
    }
@@ -1635,7 +1635,7 @@
   {"id":"mapchallengeDay08Sites","members":["mapchallengeDay08Sites"],"components":["MapchallengeDay08SitesLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"square-swatch","features":{"dot":0,"square":1,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10,13],"swatchSizes":["12x10"],"swatchColorCount":1,"paintComparable":true},
   {"id":"mapchallengeDay09UrbanRural","members":["mapchallengeDay09UrbanRural"],"components":["MapchallengeDay09UrbanRuralLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"square-swatch","features":{"dot":0,"square":8,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["12x10"],"swatchColorCount":8,"paintComparable":true,"issues":["圖層主色暗／淡不同，但圖例輸出完全相同"]},
   {"id":"mapchallengeDay15Eco","members":["mapchallengeDay15Eco"],"components":["MapchallengeDay15EcoLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"square-swatch+hatch(missing)","features":{"dot":0,"square":5,"line":0,"dashed":0,"gradient":0,"hatch":1,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["12x10"],"swatchColorCount":5,"paintComparable":true},
-  {"id":"mapchallengeDay15Human","members":["mapchallengeDay15Human"],"components":["MapchallengeDay15HumanLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"square-swatch+hatch(missing)","features":{"dot":0,"square":5,"line":0,"dashed":0,"gradient":0,"hatch":1,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["12x10"],"swatchColorCount":5,"paintComparable":true},
+  {"id":"mapchallengeDay15Human","members":["mapchallengeDay15Human"],"components":["MapchallengeDay15HumanLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"square-swatch","features":{"dot":0,"square":5,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["12x10"],"swatchColorCount":5,"paintComparable":true},
   {"id":"mapchallengeDay15Quadrant","members":["mapchallengeDay15Quadrant"],"components":["MapchallengeDay15QuadrantLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"square-swatch+hatch(missing)+svg-icon","features":{"dot":0,"square":3,"line":0,"dashed":0,"gradient":0,"hatch":1,"svg":1,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["12x10"],"swatchColorCount":4,"paintComparable":true},
   {"id":"mapchallengeDay17DarkRoads","members":["mapchallengeDay17DarkRoads"],"components":["MapchallengeDay17DarkRoadsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"svg-icon","features":{"dot":0,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":3,"sizeSeries":false},"fontSizes":[9,10],"swatchColorCount":3,"paintComparable":true},
   {"id":"mapchallengeDay17DarkSky","members":["mapchallengeDay17DarkSky"],"components":["MapchallengeDay17DarkSkyLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"gradient","features":{"dot":0,"square":0,"line":0,"dashed":0,"gradient":1,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchColorCount":9,"paintComparable":false},
@@ -4173,7 +4173,7 @@
   "mapchallengeDay08Sites": {"label":"新公園選址與代價 New Park Sites and Their Cost","theme":"30 天地圖挑戰","dataClass":"A","color":"#1f9a8a","legend":"mapchallengeDay08Sites","legendType":"square-swatch","popup":"mapchallengeDay08Sites","params":{"opacity":{"name":"mapchallengeDay08SitesOpacity","default":0.85,"min":0.1,"max":1},"controls":3},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"fill","type":"fill","role":"main","geometry":"polygon","render":"fill","values":{"fill-opacity":0.5},"colors":{"fill-color":{"kind":"categorical","count":3,"dark":["#a3e635","#ec4899","#a855f7"],"lightDiffers":true,"light":["#65a30d","#db2777","#7e22ce"]}},"themeDiff":["fill-color","fill-opacity"]},{"suffix":"outline","type":"line","role":"main","geometry":"line","render":"line","values":{"line-width":{"z10":1,"z14":1},"line-opacity":0.8,"line-join":"round"},"colors":{"line-color":{"kind":"constant","count":1,"dark":["#f8fafc"],"lightDiffers":true,"light":["#0f172a"]}},"themeDiff":["line-color"]}],"geometry":["line","polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "mapchallengeDay09UrbanRural": {"label":"人口變少時，哪些設施還留著 Which Services Stay Where People Are Few","theme":"30 天地圖挑戰","dataClass":"A","color":"#3b9c99","legend":"mapchallengeDay09UrbanRural","legendType":"square-swatch","popup":"mapchallengeDay09UrbanRural","params":{"opacity":{"name":"mapchallengeDay09UrbanRuralOpacity","default":0.7,"min":0.1,"max":1},"controls":2},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"fill","type":"fill","role":"main","geometry":"polygon","render":"fill","values":{"fill-opacity":0.85},"colors":{"fill-color":{"kind":"categorical","count":8,"lightDiffers":true}},"themeDiff":["fill-color","fill-opacity"]},{"suffix":"outline","type":"line","role":"main","geometry":"line","render":"line","values":{"line-width":{"z10":1,"z14":1},"line-opacity":0.6},"colors":{"line-color":{"kind":"constant","count":1,"dark":["#0a0a14"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["line-color","line-opacity"]}],"geometry":["line","polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "mapchallengeDay15Eco": {"label":"森林棲地完整性 Forest Habitat Integrity","theme":"30 天地圖挑戰","dataClass":"B","color":"#3e851a","legend":"mapchallengeDay15Eco","legendType":"square-swatch+hatch(missing)","popup":"mapchallengeDay15Eco","params":{"opacity":{"name":"mapchallengeDay15EcoOpacity","default":0.7,"min":0.1,"max":1},"controls":1},"resolution":"runtime","evidence":[],"sublayers":[{"suffix":"fill","type":"fill","role":"main","geometry":"polygon","render":"fill","values":{"fill-opacity":0.8},"colors":{"fill-color":{"kind":"categorical","count":5,"lightDiffers":true}},"themeDiff":["fill-color","fill-opacity"]},{"suffix":"outline","type":"line","role":"main","geometry":"line","render":"line","values":{"line-width":{"z10":0.5,"z14":0.5},"line-opacity":0.6},"colors":{"line-color":{"kind":"constant","count":1,"dark":["#0a0a14"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["line-color","line-opacity"]},{"suffix":"hatch","type":"fill","role":"main","geometry":"polygon","render":"fill","values":{"fill-opacity":0.8,"fill-pattern":"map-hatch-missing-dark"},"colors":{},"themeDiff":["fill-opacity","fill-pattern"]}],"geometry":["line","polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
-  "mapchallengeDay15Human": {"label":"人類活動強度 Human Activity Intensity","theme":"30 天地圖挑戰","dataClass":"B","color":"#db5d0b","legend":"mapchallengeDay15Human","legendType":"square-swatch+hatch(missing)","popup":"mapchallengeDay15Human","params":{"opacity":{"name":"mapchallengeDay15HumanOpacity","default":0.7,"min":0.1,"max":1},"controls":1},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"fill","type":"fill","role":"main","geometry":"polygon","render":"fill","values":{"fill-opacity":0.8},"colors":{"fill-color":{"kind":"categorical","count":5,"lightDiffers":true}},"themeDiff":["fill-color","fill-opacity"]},{"suffix":"outline","type":"line","role":"main","geometry":"line","render":"line","values":{"line-width":{"z10":0.5,"z14":0.5},"line-opacity":0.6},"colors":{"line-color":{"kind":"constant","count":1,"dark":["#0a0a14"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["line-color","line-opacity"]},{"suffix":"hatch","type":"fill","role":"main","geometry":"polygon","render":"fill","values":{"fill-opacity":0.8,"fill-pattern":"map-hatch-missing-dark"},"colors":{},"themeDiff":["fill-opacity","fill-pattern"]}],"geometry":["line","polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
+  "mapchallengeDay15Human": {"label":"人類活動強度 Human Activity Intensity","theme":"30 天地圖挑戰","dataClass":"B","color":"#db5d0b","legend":"mapchallengeDay15Human","legendType":"square-swatch","popup":"mapchallengeDay15Human","params":{"opacity":{"name":"mapchallengeDay15HumanOpacity","default":0.7,"min":0.1,"max":1},"controls":1},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"fill","type":"fill","role":"main","geometry":"polygon","render":"fill","values":{"fill-opacity":0.8},"colors":{"fill-color":{"kind":"categorical","count":5,"lightDiffers":true}},"themeDiff":["fill-color","fill-opacity"]},{"suffix":"outline","type":"line","role":"main","geometry":"line","render":"line","values":{"line-width":{"z10":0.5,"z14":0.5},"line-opacity":0.6},"colors":{"line-color":{"kind":"constant","count":1,"dark":["#0a0a14"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["line-color","line-opacity"]}],"geometry":["line","polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "mapchallengeDay15Quadrant": {"label":"四象限與接觸帶 Quadrants & Contact Zone","theme":"30 天地圖挑戰","dataClass":"B","color":"#c2338f","legend":"mapchallengeDay15Quadrant","legendType":"square-swatch+hatch(missing)+svg-icon","popup":"mapchallengeDay15Quadrant","params":{"opacity":{"name":"mapchallengeDay15QuadrantOpacity","default":0.7,"min":0.1,"max":1},"controls":2},"resolution":"runtime","evidence":[],"sublayers":[{"suffix":"fill","type":"fill","role":"main","geometry":"polygon","render":"fill","values":{"fill-opacity":0.8},"colors":{"fill-color":{"kind":"categorical","count":3,"dark":["#d95926","#199e70","#94a3b8"]}},"themeDiff":["fill-opacity"]},{"suffix":"outline","type":"line","role":"main","geometry":"line","render":"line","values":{"line-width":{"z10":0.5,"z14":0.5},"line-opacity":0.6},"colors":{"line-color":{"kind":"constant","count":1,"dark":["#0a0a14"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["line-color","line-opacity"]},{"suffix":"hatch","type":"fill","role":"main","geometry":"polygon","render":"fill","values":{"fill-opacity":0.8,"fill-pattern":"map-hatch-missing-dark"},"colors":{},"themeDiff":["fill-opacity","fill-pattern"]},{"suffix":"contact","type":"line","role":"main","geometry":"line","render":"line","values":{"line-width":{"z10":1,"z14":2},"line-opacity":0.85,"line-cap":"round","line-join":"round"},"colors":{"line-color":{"kind":"constant","count":1,"dark":["#e040c8"]}}}],"geometry":["line","polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "mapchallengeDay17DarkRoads": {"label":"衛星看不到光的路段 Roads Where Satellites See No Light","theme":"30 天地圖挑戰","dataClass":"A","color":"#93c5fd","legend":"mapchallengeDay17DarkRoads","legendType":"svg-icon","popup":"mapchallengeDay17DarkRoads","params":{"opacity":{"name":"mapchallengeDay17DarkRoadsOpacity","default":0.85,"min":0.1,"max":1},"controls":2},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"line","type":"line","role":"main","geometry":"line","render":"line","values":{"line-width":{"z10":{"min":0.5,"max":1},"z14":{"min":1,"max":2}},"line-opacity":0.85,"line-cap":"round","line-join":"round"},"colors":{"line-color":{"kind":"categorical","count":2,"dark":["#dbeafe","#b6bdcd"],"lightDiffers":true,"light":["#1e3a8a","#6b7280"]}},"themeDiff":["line-color"]},{"suffix":"glow-outer","type":"line","role":"decoration","geometry":"line","render":"line","values":{"line-width":{"z10":24,"z14":40},"line-blur":{"z10":18,"z14":30},"line-opacity":0.298,"line-cap":"round","line-join":"round"},"colors":{"line-color":{"kind":"constant","count":1,"dark":["#93c5fd"],"lightDiffers":true,"light":["#1d4ed8"]}},"themeDiff":["line-color","line-opacity"]},{"suffix":"glow-inner","type":"line","role":"decoration","geometry":"line","render":"line","values":{"line-width":{"z10":9,"z14":15},"line-blur":{"z10":6,"z14":10},"line-opacity":0.595,"line-cap":"round","line-join":"round"},"colors":{"line-color":{"kind":"constant","count":1,"dark":["#93c5fd"],"lightDiffers":true,"light":["#1d4ed8"]}},"themeDiff":["line-color","line-opacity"]},{"suffix":"line","type":"line","role":"main","geometry":"line","render":"line","values":{"line-width":{"z10":{"min":1,"max":3},"z14":{"min":2,"max":5}},"line-opacity":{"min":0,"max":0.85},"line-cap":"round","line-join":"round"},"colors":{"line-color":{"kind":"constant","count":1,"dark":["#dbeafe"],"lightDiffers":true,"light":["#1e3a8a"]}},"themeDiff":["line-color"]}],"geometry":["line"],"render":["line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "mapchallengeDay17DarkSky": {"label":"真正的黑夜 Where Real Darkness Remains","theme":"30 天地圖挑戰","dataClass":"D","color":"#b73779","legend":"mapchallengeDay17DarkSky","legendType":"gradient","popup":"mapchallengeDay17DarkSky","params":{"opacity":{"name":"mapchallengeDay17DarkSkyOpacity","default":0.7,"min":0.3,"max":1},"controls":2},"hooks":["useMapchallengeDay17DarkSkyLayer"],"siblings":[],"resolution":"static-scan","scope":"hook","evidence":["src/hooks/useMapchallengeDay17DarkSkyLayer.ts","src/map/mapStyleScale.ts"],"staticValues":{"circle-stroke-color":["non-literal @src/map/mapStyleScale.ts","non-literal @src/map/mapStyleScale.ts"],"circle-stroke-opacity":["non-literal @src/map/mapStyleScale.ts","non-literal @src/map/mapStyleScale.ts"],"circle-stroke-width":["non-literal @src/map/mapStyleScale.ts","non-literal @src/map/mapStyleScale.ts"],"fill-color":["non-literal @src/hooks/useMapchallengeDay17DarkSkyLayer.ts"],"fill-opacity":["non-literal @src/hooks/useMapchallengeDay17DarkSkyLayer.ts"],"heatmap-color":["non-literal @src/map/mapStyleScale.ts"],"heatmap-intensity":["non-literal @src/map/mapStyleScale.ts"],"heatmap-opacity":["non-literal @src/map/mapStyleScale.ts"],"heatmap-radius":["non-literal @src/map/mapStyleScale.ts"],"heatmap-weight":["non-literal @src/map/mapStyleScale.ts"],"line-color":["non-literal @src/hooks/useMapchallengeDay17DarkSkyLayer.ts","non-literal @src/map/mapStyleScale.ts"],"line-join":["unresolved:\"round\""],"line-opacity":["non-literal @src/hooks/useMapchallengeDay17DarkSkyLayer.ts","non-literal @src/map/mapStyleScale.ts"],"line-width":["non-literal @src/hooks/useMapchallengeDay17DarkSkyLayer.ts","non-literal @src/map/mapStyleScale.ts"],"raster-fade-duration":[0],"raster-opacity":["non-literal @src/hooks/useMapchallengeDay17DarkSkyLayer.ts"],"raster-resampling":["unresolved:\"nearest\""],"text-allow-overlap":[0,1],"text-halo-color":["non-literal @src/map/mapStyleScale.ts"],"text-halo-width":["non-literal @src/map/mapStyleScale.ts"],"text-ignore-placement":[1],"text-size":["non-literal @src/map/mapStyleScale.ts","non-literal @src/map/mapStyleScale.ts"]},"geometry":["line","polygon","raster"],"render":["fill","line","raster"],"ironRules":{"opacity":true,"legend":true,"popup":true}},

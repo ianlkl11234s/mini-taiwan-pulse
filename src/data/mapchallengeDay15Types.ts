@@ -2,18 +2,20 @@
  * 30 天地圖挑戰 Day 15「Inside Out — 誰的首都？」（模擬入口，2026-12-07）：人類活動強度 vs 森林棲地完整性。
  * 網址、色、級距、象限、定案數字的單一資料源，overlayRegistry（paint）、圖例、說明框都從這裡 import。
  *
- * 資料：public/mapchallenge/day15_inside_out_r8_v1.pmtiles（source layer day15_inside_out，z6–11），
+ * 資料：public/mapchallenge/day15_inside_out_r8_v2.pmtiles（source layer day15_inside_out，z6–11），
  * 本島 H3 r8 55,453 格（每格約 0.74 km²）；產製 mini scripts/preprocess/build-mapchallenge-day15-pmtiles.py，
  * 上游 taipei-gis-analytics pipelines/analysis/day15_inside_out（scores/12_export_publish.py）。
  * 屬性：county、town、hp／ep（百分位 0–1）、hk／ek（5 級）、q（human／eco／low／unknown）、hc／ec（核心 1/0）、
  * ct（接觸帶 1/0）、dh／de（到最近人類活動核心／森林棲地核心 km）、ur（未涵蓋原因）。
  *
- * 缺資料不畫成 0：未涵蓋的格沒有 hk／ek 屬性，fill 只畫有值的格，另一個子圖層用 F-3 缺值斜線畫未涵蓋。
+ * 缺資料不畫成 0：未涵蓋的格沒有 ek 屬性，fill 只畫有值的格，另一個子圖層用 F-3 缺值斜線畫未涵蓋。
+ * 人類活動強度 hp／hk 是在全部 55,453 格排名（analytics human_pct_all），每格都有值，所以人類層沒有未涵蓋格；
+ * 森林 ep 只在兩者都有值的格排名。
  * 站主範圍（2026-12-07）：只有這兩個指標，不放其他生態或族群相關的主題。
  */
 import { paletteRamp, resampleRamp } from "../map/palettes";
 
-export const MAPCHALLENGE_DAY15_URL = "./mapchallenge/day15_inside_out_r8_v1.pmtiles";
+export const MAPCHALLENGE_DAY15_URL = "./mapchallenge/day15_inside_out_r8_v2.pmtiles";
 export const MAPCHALLENGE_DAY15_SOURCE_LAYER = "day15_inside_out";
 export const MAPCHALLENGE_DAY15_MINZOOM = 6;
 export const MAPCHALLENGE_DAY15_MAXZOOM = 11;

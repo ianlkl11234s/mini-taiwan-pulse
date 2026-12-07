@@ -1,6 +1,6 @@
 /**
  * 30 天地圖挑戰 Day 15 Inside Out 圖例（模擬面板）。色、級距、象限、定案數字全部讀 `data/mapchallengeDay15Types.ts`。
- * - 兩個百分位層：5 級（高在上），第 4、5 級標「核心」；未涵蓋用 LG-7 缺值斜線，不是最低級。
+ * - 兩個百分位層：5 級（高在上），第 4、5 級標「核心」；森林層的未涵蓋用 LG-7 缺值斜線，不是最低級（人類層每格都有值）。
  * - 四象限：三類固定色＋未涵蓋斜線＋接觸帶洋紅外框（關掉時圖例跟著標「未顯示」）。
  * 每張都附格網大小、核心與接觸帶定義、資料年份；森林與四象限附生態分數警語（站主 2026-12-07 指定原文）。
  */
@@ -45,7 +45,8 @@ function MetricLegend({ metric, isDark }: { metric: MapchallengeDay15Metric; isD
     {rows.map((r) => <LegendRow key={r.label} swatch={<GridSwatch color={r.color} />}>
       <LegendNum>{r.label}</LegendNum>{r.core ? ` ${t("legend.mapchallenge.day15.core")}` : ""}
     </LegendRow>)}
-    <LegendRow swatch={<SwatchHatch />}>{t("legend.mapchallenge.day15.unknown", { km2: formatNumber(MAPCHALLENGE_DAY15_STATS.unknownKm2) })}</LegendRow>
+    {/* 人類活動強度每格都有值（全部範圍格排名），只有森林層有未涵蓋格 */}
+    {metric === "eco" && <LegendRow swatch={<SwatchHatch />}>{t("legend.mapchallenge.day15.unknown", { km2: formatNumber(MAPCHALLENGE_DAY15_STATS.unknownKm2) })}</LegendRow>}
     <LegendNote>{t(metric === "human" ? "legend.mapchallenge.day15.humanDef" : "legend.mapchallenge.day15.ecoDef")}</LegendNote>
     <CommonNotes warning={metric === "eco"} />
   </div>;

@@ -13259,7 +13259,8 @@ function mapchallengeDay15MetricOverlay(id: "mapchallengeDay15Human" | "mapchall
     layers: [
       { suffix: "fill", type: "fill", filter: mapchallengeDay15HasLevel(metric), paint: (isDark, p) => ({ "fill-color": mapchallengeDay15LevelColorExpr(metric, isDark), "fill-opacity": mapchallengeDay15Opacity(id, p) }) },
       { suffix: "outline", type: "line", filter: mapchallengeDay15HasLevel(metric), paint: (isDark, p) => ({ "line-color": mapSeamColor(isDark), "line-width": 0.5, "line-opacity": mapchallengeDay15Opacity(id, p) }) },
-      mapchallengeDay15Hatch(id, mapchallengeDay15NoLevel(metric)),
+      // 人類活動強度每格都有值（全部範圍格排名），只有森林層需要未涵蓋斜線
+      ...(metric === "eco" ? [mapchallengeDay15Hatch(id, mapchallengeDay15NoLevel(metric))] : []),
     ],
   };
 }
