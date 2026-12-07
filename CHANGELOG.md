@@ -118,6 +118,10 @@
 
 > 每個 user-facing PR 在這裡加一行，發布時搬成新版本段落（規則見 [docs/RELEASING.md](docs/RELEASING.md)）。
 
+### 新增
+
+- Pulse 筆記：30 天地圖挑戰 Day 26（Water）颱風薔琵流域連動文章
+
 ## v2.58.0 — 2026-12-06 — 芬蘭與丹麥圖層、Day 14 筆記
 
 ### 新增
