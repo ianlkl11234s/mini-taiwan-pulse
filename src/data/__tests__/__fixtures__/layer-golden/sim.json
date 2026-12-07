@@ -1,5 +1,5 @@
 {
-  "count": 37,
+  "count": 40,
   "gisLayers": {
     "bridgeResilienceTwinCity": {
       "layers": [
@@ -114,6 +114,27 @@
         "mapchallenge-day09-urban-rural-fill"
       ],
       "type": "mapchallengeDay09UrbanRural"
+    },
+    "mapchallengeDay15Eco": {
+      "layers": [
+        "mapchallenge-day15-eco-fill",
+        "mapchallenge-day15-eco-hatch"
+      ],
+      "type": "mapchallengeDay15Eco"
+    },
+    "mapchallengeDay15Human": {
+      "layers": [
+        "mapchallenge-day15-human-fill",
+        "mapchallenge-day15-human-hatch"
+      ],
+      "type": "mapchallengeDay15Human"
+    },
+    "mapchallengeDay15Quadrant": {
+      "layers": [
+        "mapchallenge-day15-quadrant-fill",
+        "mapchallenge-day15-quadrant-hatch"
+      ],
+      "type": "mapchallengeDay15Quadrant"
     },
     "mapchallengeDay17DarkRoads": {
       "layers": [
@@ -4385,6 +4406,416 @@
       "rebuildOnParamChange": null,
       "sourceId": "mapchallenge-day09-urban-rural",
       "sourceUrl": "./mapchallenge/day09_urban_rural.geojson"
+    },
+    "mapchallengeDay15Eco": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "mapchallengeDay15Eco",
+      "layers": [
+        {
+          "filter": [
+            "has",
+            "ek"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "fill-color": [
+                "match",
+                [
+                  "get",
+                  "ek"
+                ],
+                1,
+                "#116d2a",
+                2,
+                "#598f10",
+                3,
+                "#a5aa1b",
+                4,
+                "#dac967",
+                5,
+                "#f8f1b8",
+                "rgba(0,0,0,0)"
+              ],
+              "fill-opacity": 0.8
+            },
+            "light": {
+              "fill-color": [
+                "match",
+                [
+                  "get",
+                  "ek"
+                ],
+                1,
+                "#aaac21",
+                2,
+                "#69950c",
+                3,
+                "#257a24",
+                4,
+                "#10582b",
+                5,
+                "#193520",
+                "rgba(0,0,0,0)"
+              ],
+              "fill-opacity": 0.7
+            }
+          },
+          "suffix": "fill",
+          "type": "fill"
+        },
+        {
+          "filter": [
+            "has",
+            "ek"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "line-color": "#0a0a14",
+              "line-opacity": 0.6,
+              "line-width": 0.5
+            },
+            "light": {
+              "line-color": "#ffffff",
+              "line-opacity": 0.8,
+              "line-width": 0.5
+            }
+          },
+          "suffix": "outline",
+          "type": "line"
+        },
+        {
+          "filter": [
+            "!",
+            [
+              "has",
+              "ek"
+            ]
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "fill-opacity": 0.8,
+              "fill-pattern": "map-hatch-missing-dark"
+            },
+            "light": {
+              "fill-opacity": 0.7,
+              "fill-pattern": "map-hatch-missing-light"
+            }
+          },
+          "suffix": "hatch",
+          "type": "fill"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 11,
+        "minzoom": 6,
+        "sourceLayer": "day15_inside_out"
+      },
+      "rebuildOnParamChange": null,
+      "sourceId": "mapchallenge-day15-eco",
+      "sourceUrl": "./mapchallenge/day15_inside_out_r8_v1.pmtiles"
+    },
+    "mapchallengeDay15Human": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "mapchallengeDay15Human",
+      "layers": [
+        {
+          "filter": [
+            "has",
+            "hk"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "fill-color": [
+                "match",
+                [
+                  "get",
+                  "hk"
+                ],
+                1,
+                "#9a3504",
+                2,
+                "#cc5107",
+                3,
+                "#f27d1b",
+                4,
+                "#feb84a",
+                5,
+                "#ffefac",
+                "rgba(0,0,0,0)"
+              ],
+              "fill-opacity": 0.8
+            },
+            "light": {
+              "fill-color": [
+                "match",
+                [
+                  "get",
+                  "hk"
+                ],
+                1,
+                "#f5841e",
+                2,
+                "#dc5e0c",
+                3,
+                "#b94303",
+                4,
+                "#903205",
+                5,
+                "#662506",
+                "rgba(0,0,0,0)"
+              ],
+              "fill-opacity": 0.7
+            }
+          },
+          "suffix": "fill",
+          "type": "fill"
+        },
+        {
+          "filter": [
+            "has",
+            "hk"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "line-color": "#0a0a14",
+              "line-opacity": 0.6,
+              "line-width": 0.5
+            },
+            "light": {
+              "line-color": "#ffffff",
+              "line-opacity": 0.8,
+              "line-width": 0.5
+            }
+          },
+          "suffix": "outline",
+          "type": "line"
+        },
+        {
+          "filter": [
+            "!",
+            [
+              "has",
+              "hk"
+            ]
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "fill-opacity": 0.8,
+              "fill-pattern": "map-hatch-missing-dark"
+            },
+            "light": {
+              "fill-opacity": 0.7,
+              "fill-pattern": "map-hatch-missing-light"
+            }
+          },
+          "suffix": "hatch",
+          "type": "fill"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 11,
+        "minzoom": 6,
+        "sourceLayer": "day15_inside_out"
+      },
+      "rebuildOnParamChange": null,
+      "sourceId": "mapchallenge-day15-human",
+      "sourceUrl": "./mapchallenge/day15_inside_out_r8_v1.pmtiles"
+    },
+    "mapchallengeDay15Quadrant": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "mapchallengeDay15Quadrant",
+      "layers": [
+        {
+          "filter": [
+            "in",
+            [
+              "get",
+              "q"
+            ],
+            [
+              "literal",
+              [
+                "human",
+                "eco",
+                "low"
+              ]
+            ]
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "fill-color": [
+                "match",
+                [
+                  "get",
+                  "q"
+                ],
+                "human",
+                "#d95926",
+                "eco",
+                "#199e70",
+                "low",
+                "rgba(148,163,184,0.45)",
+                "rgba(0,0,0,0)"
+              ],
+              "fill-opacity": 0.8
+            },
+            "light": {
+              "fill-color": [
+                "match",
+                [
+                  "get",
+                  "q"
+                ],
+                "human",
+                "#d95926",
+                "eco",
+                "#199e70",
+                "low",
+                "rgba(148,163,184,0.45)",
+                "rgba(0,0,0,0)"
+              ],
+              "fill-opacity": 0.7
+            }
+          },
+          "suffix": "fill",
+          "type": "fill"
+        },
+        {
+          "filter": [
+            "in",
+            [
+              "get",
+              "q"
+            ],
+            [
+              "literal",
+              [
+                "human",
+                "eco",
+                "low"
+              ]
+            ]
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "line-color": "#0a0a14",
+              "line-opacity": 0.6,
+              "line-width": 0.5
+            },
+            "light": {
+              "line-color": "#ffffff",
+              "line-opacity": 0.8,
+              "line-width": 0.5
+            }
+          },
+          "suffix": "outline",
+          "type": "line"
+        },
+        {
+          "filter": [
+            "==",
+            [
+              "get",
+              "q"
+            ],
+            "unknown"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "fill-opacity": 0.8,
+              "fill-pattern": "map-hatch-missing-dark"
+            },
+            "light": {
+              "fill-opacity": 0.7,
+              "fill-pattern": "map-hatch-missing-light"
+            }
+          },
+          "suffix": "hatch",
+          "type": "fill"
+        },
+        {
+          "filter": [
+            "==",
+            [
+              "get",
+              "ct"
+            ],
+            1
+          ],
+          "layout": {
+            "line-cap": "round",
+            "line-join": "round"
+          },
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "line-color": "#e040c8",
+              "line-opacity": 0.85,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                10,
+                1,
+                14,
+                2
+              ]
+            },
+            "light": {
+              "line-color": "#e040c8",
+              "line-opacity": 0.85,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                10,
+                1,
+                14,
+                2
+              ]
+            }
+          },
+          "suffix": "contact",
+          "type": "line"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 11,
+        "minzoom": 6,
+        "sourceLayer": "day15_inside_out"
+      },
+      "rebuildOnParamChange": null,
+      "sourceId": "mapchallenge-day15-quadrant",
+      "sourceUrl": "./mapchallenge/day15_inside_out_r8_v1.pmtiles"
     },
     "mapchallengeDay17DarkRoads": {
       "dynamicData": null,
@@ -10008,6 +10439,44 @@
         ],
         "type": "select",
         "value": "police"
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "mapchallengeDay15Eco": [
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "mapchallengeDay15Human": [
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "mapchallengeDay15Quadrant": [
+      {
+        "label": "顯示接觸帶外框",
+        "type": "toggle",
+        "value": true
       },
       {
         "label": "透明度 0.70",
