@@ -4,10 +4,10 @@
 > 依據 [ADR-0014](../../../../.gis-agent-system/decisions/0014-pulse-analysis-warehouse.md)：L1 可操作、L2 可分析、L3 位置精度（屬性，不是關卡）。
 > L2 欄來自倉庫 catalog（`catalog.json 2026-11-21，倉庫 20261119T011401Z`；TH／ID／US／PR／GU／NO／EE／NL／CH／LU 與高公局六層取自倉庫 `20261201T080321Z`；雨水下水道取自 `20261202T142051Z`）；入倉狀態欄來自 pulse-data 登記簿（ADR-0023 成員清單 SSOT），兩者口徑不同時以入倉狀態為準。
 
-- 圖層總數：**2659**；L1 可操作：**2659/2659**
-- L2 倉庫可分析（spatial＋statistics＋attribute）：**1910/2659**（71.8%）
+- 圖層總數：**2661**；L1 可操作：**2661/2661**
+- L2 倉庫可分析（spatial＋statistics＋attribute）：**1910/2661**（71.8%）
 - 共用混合幾何表但缺逐層 rowFilter（不計入上列）：30
-- 只有舊瀏覽器 reader：6；尚不可分析：702
+- 只有舊瀏覽器 reader：6；尚不可分析：704
 
 ## 各國入倉狀態（AG-14；以 pulse-data 登記簿為準）
 
@@ -37,9 +37,9 @@
 | DK | 47 | 47 | 0 | 0 | 0 | 0 | 100.0% |
 | CN | 24 | 0 | 0 | 0 | 24 | 0 | 0.0% |
 | WORLD | 27 | 5 | 0 | 1 | 3 | 18 | 18.5% |
-| SIM | 42 | 0 | 0 | 0 | 19 | 23 | 0.0% |
+| SIM | 44 | 0 | 0 | 0 | 19 | 25 | 0.0% |
 
-- 合計：入倉 2173/2659（warehouse 1325、statistics 848）；DISPLAY_ONLY 93；外部圖磚等無上游 12；未入倉（在只減不增基準）380；未登記 1（法國 34 層 2026-12-05 發包，pulse-data #195；倉庫尚未組裝，L2 暫為 none；奧地利 50 層同日發包，倉庫尚未組裝；芬蘭 48 層同日發包（pulse-data #197），倉庫尚未組裝；丹麥 47 層同日發包（pulse-data #198），倉庫尚未組裝）
+- 合計：入倉 2173/2661（warehouse 1325、statistics 848）；DISPLAY_ONLY 93；外部圖磚等無上游 12；未入倉（在只減不增基準）382；未登記 1（法國 34 層 2026-12-05 發包，pulse-data #195；倉庫尚未組裝，L2 暫為 none；奧地利 50 層同日發包，倉庫尚未組裝；芬蘭 48 層同日發包（pulse-data #197），倉庫尚未組裝；丹麥 47 層同日發包（pulse-data #198），倉庫尚未組裝）
 - `warehouse`：登記條目有 warehouse 區塊；`statistics`：dataset 在 stats_observations；`no_upstream`：registry/_no_upstream.yaml；`display_only`：registry/_display_only.yaml（附解鎖條件）；`missing`：registry/_warehouse_baseline.yaml（AG-13 基準）
 - WORLD＝跨國圖層，SIM＝模擬面板圖層。國別取 manifest `country`（未寫＝TW）。
 
@@ -71,13 +71,13 @@
 | 中國 | 24 | 0 | 0 | 0 | 0 | 24 | 0 |
 | 統計 | 886 | 0 | 822 | 3 | 0 | 61 | 0 |
 | 世界 | 27 | 5 | 0 | 0 | 1 | 18 | 3 |
-| 模擬 | 42 | 0 | 0 | 0 | 0 | 42 | 0 |
+| 模擬 | 44 | 0 | 0 | 0 | 0 | 44 | 0 |
 
 ## 尚不可分析的原因
 
 | 原因 | 圖層數 |
 |---|---|
-| dataset_not_in_warehouse | 429 |
+| dataset_not_in_warehouse | 431 |
 | upstream_catalog_missing | 91 |
 | unfiltered_shared_table | 30 |
 | derived_layer | 19 |

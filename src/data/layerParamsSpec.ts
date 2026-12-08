@@ -15,7 +15,7 @@ import { STATISTICS_RENDER_KEYS } from './regionalStatisticsRecipes';
 import { statisticsLinkedSelects } from './statisticsParamsSpec';
 import { statisticsPresentationSpec } from './statisticsPresentation';
 import { GIBS_NIGHT_LIGHTS_PRODUCTS } from "./gibsNightLightsTypes";
-import { OPERA_DIST_ANNUAL_DEFAULT_YEAR, OPERA_DIST_ANNUAL_YEARS } from "./operaDistTypes";
+import { OPERA_DIST_ANNUAL_DEFAULT_YEAR, OPERA_DIST_ANNUAL_YEARS, OPERA_DIST_EVENT_DEFAULT_YEAR, OPERA_DIST_EVENT_MIN_DURATION_DEFAULT, OPERA_DIST_EVENT_SEVERITIES, OPERA_DIST_EVENT_YEARS, OPERA_DIST_QUAKE_IMAGERY, OPERA_DIST_QUAKE_IMAGERY_DEFAULT } from "./operaDistTypes";
 import { LIVE_INCIDENT_WINDOWS } from "./liveIncidentsTypes";
 import { TW_CRW_BAA_LEVELS, TW_CRW_DHW_CLASSES, TW_CRW_VIEWS, TW_MARINE_HEAT_MONTHS, TW_MARINE_HEAT_PRODUCTS, TW_MHW_LEVELS, type TwMarineHeatLayerKey } from "./twMarineHeatTypes";
 import { JP_TRAFFIC_ACCIDENT_SEVERITY_OPTIONS, JP_TRAFFIC_ACCIDENT_TOTAL, JP_TRAFFIC_ACCIDENT_TYPE_OPTIONS } from "./jpTrafficAccidentsTypes";
@@ -1770,6 +1770,37 @@ const STATIC_LAYER_PARAMS_SPEC = {
       kind: "slider", name: "operaDistAlertOpacity", labelPrefix: "透明度", digits: 2,
       default: RASTER.opacity, min: RASTER.sliderMin, max: RASTER.sliderMax, step: 0.05,
     },
+  ],
+  // 全台植被擾動事件：篩選烤進面子圖層 filter（rebuildOnParamChange），代表點 companion 沿用；
+  // 開始日期區間用兩支月份滑桿（沒有日期區間控件，新增要改共用架構）
+  operaDistEvents: [
+    {
+      kind: "select", name: "operaDistEventsYear", label: "年份", default: OPERA_DIST_EVENT_DEFAULT_YEAR, category: "data",
+      options: OPERA_DIST_EVENT_YEARS.map((y) => ({ label: y, value: y })),
+      out: "operaDistEventsYearIdx", encode: [...OPERA_DIST_EVENT_YEARS],
+    },
+    {
+      kind: "select", name: "operaDistEventsSeverity", label: "損失強度", default: "all", category: "data",
+      options: OPERA_DIST_EVENT_SEVERITIES.map((o) => ({ label: o.label, value: o.value })),
+      out: "operaDistEventsSeverityIdx", encode: OPERA_DIST_EVENT_SEVERITIES.map((o) => o.value),
+    },
+    { kind: "slider", name: "operaDistEventsMonthFrom", labelPrefix: "開始月份從", labelSuffix: " 月", digits: 0, default: 1, min: 1, max: 12, step: 1, category: "data" },
+    { kind: "slider", name: "operaDistEventsMonthTo", labelPrefix: "開始月份到", labelSuffix: " 月", digits: 0, default: 12, min: 1, max: 12, step: 1, category: "data" },
+    // 預設 30 天：平地農作收割、翻耕多半很快復原，拉長可減少農作變化
+    {
+      kind: "slider", name: "operaDistEventsMinDays", labelPrefix: "最短持續", labelSuffix: " 天", digits: 0,
+      default: OPERA_DIST_EVENT_MIN_DURATION_DEFAULT, min: 0, max: 360, step: 10, category: "data",
+    },
+    opacitySlider("operaDistEventsOpacity", 0.7),
+  ],
+  // 花蓮 0403 地震：影像選單換 Sentinel-2 raster 檔（sourceUrlByParam），恢復級距面固定
+  operaDistQuake: [
+    {
+      kind: "select", name: "operaDistQuakeImagery", label: "底圖影像", default: OPERA_DIST_QUAKE_IMAGERY_DEFAULT, category: "data",
+      options: OPERA_DIST_QUAKE_IMAGERY.map((i) => ({ label: i.label, value: i.value })),
+      out: "operaDistQuakeImageryIdx", encode: OPERA_DIST_QUAKE_IMAGERY.map((i) => i.value),
+    },
+    opacitySlider("operaDistQuakeOpacity", 0.6),
   ],
   mapchallengeDay21OsmRoads: [
     opacitySlider("mapchallengeDay21OsmRoadsOpacity", 0.85),

@@ -4617,6 +4617,48 @@
    "s3_key": "deploy-assets/hazards/nuclear_epz_evacuation.geojson"
   },
   {
+   "path": "public/hazards/opera_dist_hualien_0403_quake.pmtiles",
+   "bytes": 1546501,
+   "sha256": "0f696d47de2810f715f34a21109600c16fc8baa70e4c9062ceddc39ffede9c03",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/hazards/opera_dist_hualien_0403_quake.pmtiles"
+  },
+  {
+   "path": "public/hazards/opera_dist_taroko_s2_after_20240429.pmtiles",
+   "bytes": 2720500,
+   "sha256": "3e1d7ed8834c7538843800b73bfc78337c5aefe4b2f33a381ded17919e9d57fb",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/hazards/opera_dist_taroko_s2_after_20240429.pmtiles"
+  },
+  {
+   "path": "public/hazards/opera_dist_taroko_s2_before_20240214.pmtiles",
+   "bytes": 1929210,
+   "sha256": "2047dfe208bf4e4d120ddd19c1755275f60d6edc792c20cb342c117266953dc5",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/hazards/opera_dist_taroko_s2_before_20240214.pmtiles"
+  },
+  {
+   "path": "public/hazards/opera_dist_taroko_s2_now_20261105.pmtiles",
+   "bytes": 2161741,
+   "sha256": "da4d93bd26f5b69a89bbb558c77b4d9786c7931fd4cea68875017728ce380d93",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/hazards/opera_dist_taroko_s2_now_20261105.pmtiles"
+  },
+  {
+   "path": "public/hazards/opera_dist_veg_events_tw_2023_2025.pmtiles",
+   "bytes": 65277122,
+   "sha256": "a3ec72154805b2a14cda753e9f9c95d3d41aa375a94cd24e16c074a544bf6e12",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/hazards/opera_dist_veg_events_tw_2023_2025.pmtiles"
+  },
+  {
+   "path": "public/hazards/opera_dist_veg_events_tw_2023_2025_points.pmtiles",
+   "bytes": 16530687,
+   "sha256": "c8e71ab269e89a36668e5a6d71cf24bfd7dff9bf3622bdecf451f9084e0406a7",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/hazards/opera_dist_veg_events_tw_2023_2025_points.pmtiles"
+  },
+  {
    "path": "public/hazards/seawall_zones.geojson",
    "bytes": 572776,
    "sha256": "abe05a3b5dea7a0f57d24a56e1f229058fac568132723310f0e69ddd9759b1a8",

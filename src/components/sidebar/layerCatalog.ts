@@ -2846,7 +2846,7 @@ const THEME_CATALOG: ThemeDef[] = [
     title: "衛星植被擾動（實驗）",
     country: "SIM",
     defaultCollapsed: true,
-    groups: [{ title: "植被擾動 Vegetation Disturbance", layers: [fromManifest("operaDistAnnual"), fromManifest("operaDistAlert")] }],
+    groups: [{ title: "植被擾動 Vegetation Disturbance", layers: [fromManifest("operaDistAnnual"), fromManifest("operaDistAlert"), fromManifest("operaDistEvents"), fromManifest("operaDistQuake")] }],
   },
 
   // ───────────────────────────────────────────────────────────────
