@@ -1,7 +1,7 @@
 # 專案追蹤總表
 
 > **現況入口（單一入口）**：開場先讀本檔上半部（現在最該注意＋進行中／待拍板），需要細節再查 BACKLOG 對應主題群。一列一專案，只放指標，不重抄細節。
-> 最後盤點：2026-12-06 v2.58.0 發版（芬蘭 48 層、丹麥 47 層、Day 14 臺北市地下管線爆炸圖筆記）。前次：2026-12-05 v2.57.0（法國 34 層、奧地利 50 層、2026 選舉活動 1,782 場、Day 1／29 筆記）。
+> 最後盤點：2026-12-08 v2.59.0 發版（Day 15 Inside Out 三圖層、Day 26 颱風薔琵筆記、選舉同票筆記）。前次：2026-12-06 v2.58.0（芬蘭 48 層、丹麥 47 層、Day 14 臺北市地下管線爆炸圖筆記）。
 > 自動檢查：`npm run check:entry-docs`（規則與標記寫法見 [memory README](../.claude/memory/README.md)「入口文件自動檢查」）；期限過了要寫〔結果 YYYY-MM-DD：…〕或刪列（過期只警告、不讓 CI 紅；開場 hook 會提醒）。
 
 與其他文件的分工（mini-taiwan-pulse 是整個 Pulse 生態系的總 PM）：
@@ -41,7 +41,7 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 | 2026-12-05 | 確認日本雪況收集器首次排程（JST 07:00＝容器 06:00）有產出：`https://data.itsmigu.com/ski-snow/jp/v1/latest.json` 存在且 `generated_at` 為 12-05；沒有就查收集器 log 與排程。計畫書 `.gis-agent-system/projects/2026-12-04-day01-jp-ski-snow/PLAN.md` | Claude | — |
 | 2026-12-05 | 道路挖掘施工高雄來源複查：12-03 22:53～12-04 03:53 連續 4 次抓到 0 筆（判可疑沿用），07:53 恢復時 27 → 3 筆、關閉 24 筆。看 VM `/var/log/road-excavation/collect.log` 的 `khh: rows=` 是否穩定、對照高雄來源原檔筆數，判斷是來源真的只剩 3 件還是來源缺資料（後者要改可疑判斷門檻）。〔12-04 驗收結果：一天 47 輪、fail 5 輪（高雄 4、新北非 CSV 1，皆自動恢復）、rss 最高 69 MB、MemAvailable 最低 178 MB（未低於 150）、全量輪 elapsed 約 100 秒（超 60 秒目標、低於 180 警戒）；RPC 冷快取 530–640 ms 不合格 → mig 586 輕量模式（點 308 ms、畫面 bbox 約 100 ms，站主選暫不再瘦身）；vmstat 監測已關（--no-monitor）；gp #285、collectors #260、analytics #522、pulse-data #185、mini #1381 已合；cross_layer_map 已 enabled、S3 lifecycle archive-deep-270d:road_excavation 已加（備份 collectors #265）〕 | Claude | TWL-19 |
 | 2026-12-05 | 確認 delegate-box 換上的新排程腳本（`agent-cron.sh`，gis-agent-system #119）正常：12-05 台北 07:45 巡檢與 09:07 review 各在 VM `~/.local/state/pulse-patrol/cron.log`、`review-cron.log` 多一行 sent，當天有巡檢報告；失敗就用 `crontab ~/.local/state/pulse-patrol/crontab.bak.20261204T064437Z` 回復 | Claude | FLOW-1 |
-| 2026-12-06～12-08（VM 補抓 35 天約 12-05 跑完才開始每日歸檔） | 國道收集器（HiCloud VM `/opt/freeway-tisv`，12-02 部署 5a0aa19；12-03 10:40 TDCS 補到 11-06、motc20 回補 36 天）：(1) 補抓跑完後隔天 S3 有 03:41 歸檔 `freeway_tdcs/archives/`、VM 健康報告有 freeway 三支 ok；(2) 舊版補 35 天程序跑完後手動跑一次 replay，確認 R2 `freeway-gantry/v1/index.json` 日期前進、11-24／11-25 換成定稿；(3) 連 3 天比對 VM S3 原始檔與本機抓的同日檔一致，通過就關 FWY-2；(4) 本機 M04A／M06A–M08A 補抓**不做**（日期都在 VM 35 天範圍內、站主省錢原則，12-03 定） | Claude | FWY-2 |
+| 2026-12-11（(1)(2) 已有結果，剩 (3)） | 〔結果 2026-12-08：(1) S3 `freeway_tdcs/archives/` 11-01～12-02 連續無缺日（補抓 12-07 03:47 傳完）、`freeway_motc20` 到 12-07，VM 03:41 每日上傳正常；VM 健康報告未看；10-29～10-31 仍因車速資料包未定稿被擋。巡檢 12-08「歸檔落後」為備份稽核沒讀 cross_layer_map 落後天數的誤報，data-collectors 另開 PR 修。(2) VM 日誌 12-08 08:39 `replay: ok built=6 final_through=2026-12-04`，未直接讀 R2 index。(3) 未做〕 國道收集器（HiCloud VM `/opt/freeway-tisv`，12-02 部署 5a0aa19；12-03 10:40 TDCS 補到 11-06、motc20 回補 36 天）：(1) 補抓跑完後隔天 S3 有 03:41 歸檔 `freeway_tdcs/archives/`、VM 健康報告有 freeway 三支 ok；(2) 舊版補 35 天程序跑完後手動跑一次 replay，確認 R2 `freeway-gantry/v1/index.json` 日期前進、11-24／11-25 換成定稿；(3) 連 3 天比對 VM S3 原始檔與本機抓的同日檔一致，通過就關 FWY-2；(4) 本機 M04A／M06A–M08A 補抓**不做**（日期都在 VM 35 天範圍內、站主省錢原則，12-03 定） | Claude | FWY-2 |
 | 2026-12-06～12-08（同上，VM motc20 六個月回補跑完後） | 國道看板文字回放 VM 每日產包部署（collectors #263 已合 main、未上 VM）：(1) `pgrep -fa freeway_tisv_run.py` 確認回補已結束；(2) deploy.sh 換 cms_replay.py／freeway_tisv_run.py／tisv_common.py／health_report.py，crontab 不變；(3) 先用本機 analytics build.py 補 12-03 起到部署前一天的日檔、`pulse-secret-run cms-seed-r2 --execute --replace-index`（R2 目前 06-02～12-02）；(4) VM 跑 `cms --dry-run` 確認 R2 寫得進 `freeway-cms/v1/`，隔天看 `freeway_cms_replay: ok` 與 index 日期前進、記憶體峰值 | Claude | FWY-5 |
 | 2026-12-03 22:30 後 | 倉庫舊版刪除（雨水下水道入倉後的封存第二段）：跑 `pulse-secret-run warehouse-archive --worktree <pulse-data checkout> --execute`，預期 R2 刪 `20261202T040907Z`、`20261201T102133Z`、`20261201T080321Z`、`20261122T050929Z`（約 43.8 GB），S3 刪 `20261122T050929Z`、`20261122T033431Z`（約 20.2 GB，版本化約 30 天後真刪）；12-02 已完成複製到 S3 `warehouse-archive/` 並逐檔核對，live 版 `20261202T142051Z` 不動。腳本 R2 讀取逾時不會自動重試，中斷就重跑 | Claude | TWL-5 |
 | 2026-12-01 | 確認台電 3 支、水利署 5 支搬 HiCloud VM 後正常（11-30 11:4x 切換）：07:00 VM 健康報告與 07:45 系統巡檢沒有這 8 支紅燈；對應 live.* 表（power_system_status、river_water_level 等）最新時間在 1 小時內；pulse-host 沒有再報這 8 支失敗 | Claude | COL-PWR-WRA-1 |
@@ -55,6 +55,7 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 | 2026-12-03（原「下次發版後」；所列 PR 皆已隨 v2.46.0 發布，目視未記錄） | 正式站目視：(1) 國際新聞 7 天完整載入（GNEWS-4（見 VIS-PACK-1）：筆數與畫面標示一致、圖例進度走完）；(2) 線重疊點選（雅加達 TransJakarta 同一點，LINESORT-1 #1231）；(3) 看圖驗收修正 #1237（Day 23 南韓／英國／日本圖例跟大小滑桿）、#1239（全球事件 popup 來源列）、#1240（印尼 popup）、#1241（印尼小面低縮放、圖例刻度）的畫面；(4) 補看 VPB-39（見 VIS-PACK-1） 沒看到的範圍 | Claude | VIS-PACK-1 |
 | 2026-12-04 前後 | 確認 11 月檔在月底滿 3 天後被定版（不再標未完結；標記欄位名稱看 collectors #232 說明，本次未查證）、12 月檔開始產出（公開空間 `get_global_event_month_202612.json` 回 200） | Claude | GNEWS-6 |
 | 2026-12-04 後 | 2026 選舉開票結果複驗：中選會正式公告後下載 votedata.zip，與已上線的計票資訊（村里／鄉鎮／縣市 30 個 release）比對，有差異就重產；步驟在 analytics `docs/topic-research/election_events_2026/results-2026.md`「12-04 之後要做的複驗」，順序 01→05→02；圖例「非正式公告」字樣複驗後再拿掉 | Claude | — |
+| 2026-12-11 後 | 花蓮地院縣長驗票結果公告後：核對同票文章（blog election-2026-tie-votes）、互動說明頁、analytics deep-dive 2026-12-election-tie-votes README 的花蓮數字（6 所同票、游張 5 所、差 5 票以內 39 所）是否要更正；沒變就在此列寫〔結果〕結案 | Claude | — |
 | 2026-12-08 | 落雷快照流失（DS-01）：站主 2026-11-30 決定改期到這天再評估；要不要批准把落雷收集間隔改成每分鐘（`LIGHTNING_EVENTS_INTERVAL=1`，收集器已在 pulse-host） | 使用者拍板 | DS-01 |
 | 2026-12-08 | 新版分析倉庫 20261201T080321Z 用滿一週無問題 → 問站主舊版 20261122T050929Z（R2 約 10 GB）要不要用 warehouse-archive 搬 S3、本機 runtime/warehouse-store-20261201（約 11 GB）要不要清 | Claude＋使用者 | WH-ARCH-1 |
 | 2026-12-09 | delegate-box 的 claude 登入會在 12-10～12-13 之間到期（12-04 執行時的警告）；到期前在 VM 跑 `claude auth login`（或 `claude setup-token`），否則每日巡檢與 review 會停 | 使用者 | FLOW-1 |
@@ -76,6 +77,7 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 - 發版：v2.45.0（11-24）、v2.46.0（11-25）、v2.47.0（11-27）、v2.48.0／v2.49.0／v2.50.0（11-29）都已發布，範圍見 CHANGELOG 與 STATUS。
 - 全台 H3 領土格：v2.50.0 的 10 大類＋6 軸雷達已上線；「狀態」大類五題（資料 20261201）已合 develop、未發版；下一步 TERR-1 下一批狀態問題。
 - 2026 選舉：投票日 11-28 已過；活動地圖最終版轉站主私人檔（OWD-4，#1277 待發版）；開票結果隨 v2.50.0 上線，12-04 後中選會公告再複驗。
+- 2026 選舉同票查核（12-05～07）：analytics deep-dive `2026-12-election-tie-votes`（#545、#548 已合；#549 散布圖、互動說明頁、跨屆腳本待合）；部落格 #1415 待合；海報與動畫在 map-atelier（本機 commit）；寫文素材在站主桌面。花蓮地院驗票 12-11 完成後，文章與說明頁若需更正再改。
 - 高公局補接：六個靜態圖層與加油站國道欄位隨 v2.47.0 上線（正式站目視 FWY-4（見 VIS-PACK-1） 未做）；車速回放 FWY-1 隨 v2.54.0 發布（#1354）、排程 FWY-2 已部署驗收中。
 - 國際新聞：7 天完整載入與月檔隨 v2.46.0 上線；每月回看掛時間範圍選單（GNEWS-6 甲，待做）；語意版「同一故事」圈已合 develop 待發版，收集器每小時寫連結（GNEWS-10）。
 - 收集器：台電與水利署來源 11-27 起失敗（COL-PWR-WRA-1）；微型感測器觀測時間停在 09-01（COL-MICRO-1）。
@@ -144,6 +146,7 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 | 越南 | 🟡 | 北極星:好用 | 11-10 跨夜盤點＋系統盤點：分母新制 34 省／3,321 社；排進第 0–8 波 50 層、暫緩 76；第 0–1 波 12 層隨 v2.37.0 上線，11-16 正式站冒煙通過（analytics #375、#382／#383／#389；pulse-data #110；MCP #114；mini #1038）；12 個資料包＋圖磚已上 R2（6 個為 `_v2`） | VPB-22（見 VIS-PACK-1） 清單外兩項（切回台灣不殘留、375 寬）未驗；VNW-1 兩筆監測站地址與位置不符；已入倉（11-17）；主權爭議改做全球版  | BACKLOG VIS-PACK-1／VNW-1；`../taipei-gis-analytics/docs/topic-research/vietnam_opendata/waves/PLAN.md` | 2026-11-16 |
 | 泰國 | 🟡 | 北極星:好用 | 11-22～23 落地：第 0–9 波 58 層隨 v2.44.0 上線（mini #1163；analytics #436／#437／#438；pulse-data #151：54 入倉登記、4 影像層 DISPLAY_ONLY）；58 個圖磚已上 S3 與 R2 site、54 個資料包已發 R2；原始下載檔 2,656 檔封存 S3 `analytics-raw/<主題>/th/`（pulse-secret-run raw-archive）；正式站只確認版號並抽查 2 個圖磚 | 分析倉庫先不組裝（站主 11-30 維持現狀，MCP 查不到泰國表）；THQA-1（見 VIS-PACK-1） 正式站逐層目視＋英日譯文校對；沒做的層與第 10／11 波已移候選池；RAWARC-1 封存抽驗與 ADR／journal 補記 | BACKLOG VIS-PACK-1／RAWARC-1；analytics `docs/topic-research/thailand_opendata/waves/PLAN.md` §4 | 2026-11-23 |
 | 印尼 | 🟢 | 北極星:好用 | 2026-11-24 第 0–9 波 53 層落地：analytics #448／#450、pulse-data #156／#157（47 份發包入倉、5 份純展示）、mini #1199（已隨 v2.45.0 發布）、MCP #119 全部已合；圖磚 53 檔與原始檔 26 包已上傳 | 保護區（WDPA 條款）、需金鑰或當地 IP 的來源已移候選池；分析倉庫未組裝（站主 11-30 決定先不組裝）；資料端問題（保育林面積 0、外圍小島代碼）見 IDW-2；看圖驗收修正 #1237／#1239／#1240／#1241 已隨 v2.46.0 發布（正式站目視見 VPB-39（見 VIS-PACK-1）） | BACKLOG IDW-2 | 2026-11-24 |
+| 歐洲四國（法、奧、芬、丹） | 🟡 | 北極星:好用 | 法國 34、奧地利 50 層隨 v2.57.0 上線；12-05 芬蘭 48 層（analytics #536、pulse-data #197、mini #1396）、丹麥 47 層（analytics #543、pulse-data #198、mini #1403）合 develop，圖磚已上 S3／R2、原始檔封存；12-06 倉庫 `20261206T051743Z` 組裝上 R2（新增四國 175 表、wh_catalog 1425 列、撤法國基地台空表）；落地 skill 檢討 analytics #535、#539、#544 已合 | 芬蘭、丹麥已隨 v2.58.0 發布；MCP #138／#139 已合、倉庫 `20261206T123030Z` 含三國行政區與人口、正式 MCP 已重建，待 /mcp 重連實測（COUNTRY-MCP-1）；法國第 7 波起、奧地利 25 個 HOLD 未做 | `../.gis-agent-system` 分支 plan/fr-at-landing-20261205 `projects/2026-12-05-fr-at-landing/PLAN.md`；analytics `pulse-layer-release/references/country-landing.md` | 2026-12-06 |
 
 ### 台灣圖層
 
@@ -235,7 +238,6 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 | Monitor 小項（警報序列增量、TRA 格座標、匯率卡、聊天釘選） | ⚪ | 待討論 | 只有定位，未動工（OG-5 已決定維持現狀） | （匯率卡、聊天釘選已於 11-08 決定不做、關閉；其餘已移候選池） | BACKLOG 同 ID | 2026-11-10 |
 | 分析倉庫收尾小項 | ⚪ | 北極星:AI | — | AG-2、AG-11、RV27-4（等新倉庫上傳後再重產 L2，已併入 EXT-WATCH）、JMA 入倉延後；MCP #27 土壤液化題庫 draft 保留 | BACKLOG I 群 | 2026-10-29 |
 | 靜態 LST 更新 | ⚪ | 底線:資料正確 | 已過 10-01 門檻，可做 | 重跑 LST pipeline | BACKLOG MC-5 | 2026-10-05 |
-| 法國 | ⚪ | 待討論 | 國家選單已有 FR（v2.16.0），圖層只有 ANFR 無線站點；MCP 缺邊界與人口 | 決定要不要開 `france_opendata`；最低門檻：countries 一筆＋admin1 邊界＋人口分母 | `../pulse-data/docs/new-country-onboarding.md` §4 | 2026-11-07 |
 | G30 災情、避難與民防 | ⚪ | 北極星:好用 | 研究完成；避難容量衍生層排在 TWL-5 | B 部分需 collector（TWL-6，可排） | candidates/G30 | 2026-11-08 |
 | G31 飲用水源與污染 | ⚪ | 北極星:好用 | queued | 照 G31「下一步」 | candidates/G31 | 未查證 |
 | 次優先候選（TWL-14）＋ researched 群 | ⚪ | 北極星:好用 | researched：G01／03／05／06／07／09／11–15／18／21／22／24–26；TWL-14 是多縣市拼接清單（與 roadmap 重複，BACKLOG 列已於 11-08 關閉，留 roadmap） | 有空時挑一群排批次 | candidates/_index.md | 2026-10-31 |

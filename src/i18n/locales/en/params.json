@@ -3261,5 +3261,6 @@
   "param.其他工程": "Other works",
   "param.今日施工中": "Working today",
   "param.核准期間內": "Within permit period",
-  "param.尚未開工": "Not yet started"
+  "param.尚未開工": "Not yet started",
+  "param.顯示接觸帶外框": "Show contact-zone outline"
 }

@@ -1745,6 +1745,13 @@ const STATIC_LAYER_PARAMS_SPEC = {
   ],
   // 30 天地圖挑戰 Day 21 OSM：年份拉桿＋「只看當年新增」改 filter（overlayRegistry rebuildOnParamKeys）；
   // 道路等級多選由 CATEGORY_FILTERS 自動補在最前面。不接長期時間條（時間條目前只支援 event 類）。
+  // 30 天地圖挑戰 Day 15 Inside Out：兩個百分位層只有透明度；四象限另有「接觸帶外框」開關（改 paint，不重建）。
+  mapchallengeDay15Human: [opacitySlider("mapchallengeDay15HumanOpacity", 0.7)],
+  mapchallengeDay15Eco: [opacitySlider("mapchallengeDay15EcoOpacity", 0.7)],
+  mapchallengeDay15Quadrant: [
+    opacitySlider("mapchallengeDay15QuadrantOpacity", 0.7),
+    { kind: "toggle", category: "data", name: "mapchallengeDay15QuadrantContact", label: "顯示接觸帶外框", default: true },
+  ],
   mapchallengeDay21OsmRoads: [
     opacitySlider("mapchallengeDay21OsmRoadsOpacity", 0.85),
     {
