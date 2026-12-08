@@ -1,5 +1,5 @@
 {
-  "count": 40,
+  "count": 42,
   "gisLayers": {
     "bridgeResilienceTwinCity": {
       "layers": [
@@ -11229,6 +11229,47 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "operaDistAlert": [
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.3,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "operaDistAnnual": [
+      {
+        "label": "年份",
+        "options": [
+          {
+            "label": "2023",
+            "value": "2023"
+          },
+          {
+            "label": "2024",
+            "value": "2024"
+          },
+          {
+            "label": "2025",
+            "value": "2025"
+          }
+        ],
+        "type": "select",
+        "value": "2024"
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.3,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
       }
     ],
     "transitAccessGrid": [

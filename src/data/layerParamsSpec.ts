@@ -15,6 +15,7 @@ import { STATISTICS_RENDER_KEYS } from './regionalStatisticsRecipes';
 import { statisticsLinkedSelects } from './statisticsParamsSpec';
 import { statisticsPresentationSpec } from './statisticsPresentation';
 import { GIBS_NIGHT_LIGHTS_PRODUCTS } from "./gibsNightLightsTypes";
+import { OPERA_DIST_ANNUAL_DEFAULT_YEAR, OPERA_DIST_ANNUAL_YEARS } from "./operaDistTypes";
 import { LIVE_INCIDENT_WINDOWS } from "./liveIncidentsTypes";
 import { TW_CRW_BAA_LEVELS, TW_CRW_DHW_CLASSES, TW_CRW_VIEWS, TW_MARINE_HEAT_MONTHS, TW_MARINE_HEAT_PRODUCTS, TW_MHW_LEVELS, type TwMarineHeatLayerKey } from "./twMarineHeatTypes";
 import { JP_TRAFFIC_ACCIDENT_SEVERITY_OPTIONS, JP_TRAFFIC_ACCIDENT_TOTAL, JP_TRAFFIC_ACCIDENT_TYPE_OPTIONS } from "./jpTrafficAccidentsTypes";
@@ -1751,6 +1752,24 @@ const STATIC_LAYER_PARAMS_SPEC = {
   mapchallengeDay15Quadrant: [
     opacitySlider("mapchallengeDay15QuadrantOpacity", 0.7),
     { kind: "toggle", category: "data", name: "mapchallengeDay15QuadrantContact", label: "顯示接觸帶外框", default: true },
+  ],
+  // 衛星植被擾動（實驗，站主限定）：GIBS 外部 raster。年度層多一個年份選單（hook 換 tiles）；逐日層的日期跟時間軸，只有透明度。
+  operaDistAnnual: [
+    {
+      kind: "slider", name: "operaDistAnnualOpacity", labelPrefix: "透明度", digits: 2,
+      default: RASTER.opacity, min: RASTER.sliderMin, max: RASTER.sliderMax, step: 0.05,
+    },
+    {
+      kind: "select", name: "operaDistAnnualYear", label: "年份", default: OPERA_DIST_ANNUAL_DEFAULT_YEAR, category: "data",
+      options: OPERA_DIST_ANNUAL_YEARS.map((y) => ({ label: y, value: y })),
+      out: "operaDistAnnualYearIdx", encode: [...OPERA_DIST_ANNUAL_YEARS],
+    },
+  ],
+  operaDistAlert: [
+    {
+      kind: "slider", name: "operaDistAlertOpacity", labelPrefix: "透明度", digits: 2,
+      default: RASTER.opacity, min: RASTER.sliderMin, max: RASTER.sliderMax, step: 0.05,
+    },
   ],
   mapchallengeDay21OsmRoads: [
     opacitySlider("mapchallengeDay21OsmRoadsOpacity", 0.85),

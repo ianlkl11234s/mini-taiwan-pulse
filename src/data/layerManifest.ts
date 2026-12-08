@@ -108,6 +108,7 @@ import { MAPCHALLENGE_DAY09_COLOR } from "./mapchallengeDay09Types";
 import { MAPCHALLENGE_DAY17_DARK_SKY_COLOR, MAPCHALLENGE_DAY17_LED_COLOR, MAPCHALLENGE_DAY17_NIGHT_FALL_COLOR, MAPCHALLENGE_DAY17_ROADS_COLOR } from "./mapchallengeDay17Types";
 import { MAPCHALLENGE_DAY21_COLOR } from "./mapchallengeDay21Types";
 import { MAPCHALLENGE_DAY15_ECO_COLOR, MAPCHALLENGE_DAY15_HUMAN_COLOR, MAPCHALLENGE_DAY15_QUADRANT_COLOR } from "./mapchallengeDay15Types";
+import { OPERA_DIST_ALERT_COLOR, OPERA_DIST_ANNUAL_COLOR } from "./operaDistTypes";
 import { MAPCHALLENGE_DAY23_FOREIGN_COLOR, MAPCHALLENGE_DAY23_INTL_COLOR, MAPCHALLENGE_DAY23_PLACES_COLOR, MAPCHALLENGE_DAY23_TERMS_COLOR, MAPCHALLENGE_DAY23_VARIANTS_COLOR } from "./mapchallengeDay23Types";
 import { MAPCHALLENGE_DAY19_COMPLAINTS_COLOR, MAPCHALLENGE_DAY19_PENALTIES_COLOR, MAPCHALLENGE_DAY19_POTENTIAL_COLOR } from "./mapchallengeDay19Types";
 
@@ -13256,6 +13257,56 @@ const STATIC_LAYER_MANIFEST = {
     params: { count: 2, kinds: ["slider", "toggle"] },
     description: "30 天地圖挑戰 Day 15 Inside Out（誰的首都？）：本島 H3 r8 網格（每格約 0.66 km²）依人類活動核心與森林棲地核心（各自前 25%）分成四象限：人高生低 8,590 km²、人低生高 8,648 km²、雙低 17,176 km²、雙高 0（兩種核心沒有重疊）；斜線＝未涵蓋 1,860 km²。洋紅外框＝接觸帶（到兩種核心格心距離都 ≤3 km），共 2,985 km²、占本島 8.2%，可切換顯示。兩項百分位的 Spearman 相關 −0.88。生態分數衡量的是山區森林型棲地的完整程度，不是物種多樣性；低地與濕地幾乎不會得高分。雙低不代表沒有生態價值。資料年份：人口 2020-11 電信信令、夜光 2025 NASA Black Marble、道路 OSM 2026-06、土地覆蓋 2014–2026 混合（含 ESA WorldCover 2021）、樹冠 Meta×WRI、林型 林業及自然保育署、建物 Global Building Atlas（非商用）。",
     topics: ["人類活動", "森林", "棲地", "接觸帶", "四象限", "網格", "30 天地圖挑戰"],
+  },
+  // ── 衛星植被擾動（實驗，模擬面板，站主限定，2026-12-09）：NASA OPERA DIST。前兩層瀏覽器直連 NASA GIBS 外部圖磚，
+  //    不經我們的 DB／R2；站主限定只是 UI 鎖（圖磚本身是 NASA 公開網址）。
+  operaDistAnnual: {
+    key: "operaDistAnnual",
+    country: "SIM", section: { theme: "衛星植被擾動（實驗）", group: "植被擾動 Vegetation Disturbance" },
+    ...layerName({ zh: "年度植被擾動", alt: "Annual Vegetation Disturbance", qualifier: "NASA OPERA" }),
+    expandable: true,
+    color: OPERA_DIST_ANNUAL_COLOR,
+    icon: Leaf,
+    upstream: {
+      status: "catalog_missing",
+      datasets: [],
+      processing: "瀏覽器直連 NASA GIBS WMTS（epsg3857/best，OPERA_L3_DIST-ANN-HLS_Color_Index，GoogleMapsCompatible_Level12，z0–12）：date＝2023-01-01／2024-01-01／2025-01-01（＝該年總表）；圖磚是官方 DIST 狀態色表的調色盤 PNG，「無擾動」深灰用 raster-color 去背",
+      note: "NASA OPERA DIST-ANN v1（HLS，30 m）；不分原因（崩塌、砍伐、火災、乾旱、農地收割都會出現）；雲多的地方偵測會延遲；不入我們的 DB／倉庫",
+    },
+    dataClass: "D",
+    source: {
+      kind: "custom",
+      note: "useOperaDistGibsLayer（annual）：raster source（opera-dist-annual-src，tiles 模板 {z}/{y}/{x}，maxzoom 12，宣告 512px 避免縮小時 mipmap 混色）＋ raster layer（raster-color 去背，插在第一個 symbol 下方）；切年份時 setTiles —— 非 OVERLAY_REGISTRY",
+    },
+    legend: "operaDistAnnual",
+    popup: null,
+    params: { count: 2, kinds: ["slider", "select"] },
+    description: "站主限定實驗。NASA 衛星（Landsat＋Sentinel-2，30 m）判讀的年度植被擾動總表：紅＝已確認損失 ≥50%、黃＝<50%（進行中），灰階＝已結束或前一年開始。不分原因，崩塌、砍伐、火災、乾旱、農地收割都會出現；雲多的地方偵測會延遲，0.1 公頃以下的小崩塌常抓不到。",
+    topics: ["衛星", "植被", "崩塌", "遙測", "NASA", "實驗", "OWNER_ONLY"],
+  },
+  operaDistAlert: {
+    key: "operaDistAlert",
+    country: "SIM", section: { theme: "衛星植被擾動（實驗）", group: "植被擾動 Vegetation Disturbance" },
+    ...layerName({ zh: "每日植被擾動警報", alt: "Daily Vegetation Disturbance Alert", qualifier: "NASA OPERA" }),
+    expandable: true,
+    color: OPERA_DIST_ALERT_COLOR,
+    icon: Satellite,
+    upstream: {
+      status: "catalog_missing",
+      datasets: [],
+      processing: "瀏覽器直連 NASA GIBS WMTS（OPERA_L3_DIST-ALERT-HLS_Color_Index，GoogleMapsCompatible_Level12，z0–12）：date＝時間軸台北日期（HLS 在台灣上午過境，台北日＝UTC 日）；可用日期 2023-01-01 起、分段缺日與發布延遲寫在 operaDistTypes",
+      note: "NASA OPERA DIST-ALERT v1（HLS，30 m）；只顯示當天衛星拍到的地方；不入我們的 DB／倉庫",
+    },
+    dataClass: "D",
+    source: {
+      kind: "custom",
+      note: "useOperaDistGibsLayer（alert）：raster source（opera-dist-alert-src，maxzoom 12，宣告 512px）＋ raster layer（raster-color 去背）；clock.subscribeDate 換日才 setTiles，超出範圍／缺日／未發布隱藏並在圖例標「這天沒有資料」—— 非 OVERLAY_REGISTRY",
+    },
+    legend: "operaDistAlert",
+    popup: null,
+    params: { count: 1, kinds: ["slider"] },
+    description: "站主限定實驗。NASA 衛星逐日植被擾動警報，跟著時間軸日期換圖：只顯示當天衛星拍到的地方（其餘透明），依「首次偵測→暫定→已確認」與損失比例上色。不分原因；雲多的地方偵測會延遲，0.1 公頃以下的小崩塌常抓不到。",
+    topics: ["衛星", "植被", "崩塌", "遙測", "NASA", "實驗", "OWNER_ONLY"],
   },
   mapchallengeDay21OsmRoads: {
     key: "mapchallengeDay21OsmRoads",
