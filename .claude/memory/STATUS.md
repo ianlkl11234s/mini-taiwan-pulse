@@ -8,6 +8,8 @@
 ## 2026-12-08：v2.59.0
 
 - 範圍：develop 領先 master 的全部（#1417 Day 15 Inside Out 人類活動強度／森林棲地完整性／四象限與接觸帶三層；#1419 Day 15 格面積 0.66 km² 更正；#1413 Day 26 Water 颱風薔琵流域連動筆記；#1415 2026 地方選舉投開票所同票筆記；記憶／文件 #1407／#1411／#1412／#1414／#1416／#1420）；站主 2026-12-08 回覆「幫我發一版」。
+- 發版前 site-sync dry-run 3,096 檔待上傳 0、S3 缺檔 0、錯誤 0；發版後 pulse-facts 正式站 2.59.0、Day 26 與選舉同票文章 200、Day 15 資產路徑在正式站 layerCatalog chunk；Day 15 圖層未在瀏覽器目視（畫面驗收是合併前本機截圖）。
+- 發版後：Day 15 文章 #1424 已合 develop，未發版（下一版帶上，發版後到正式站看文章影片與圖）。analytics #555（格子解析度 r5–r9 評估）未合。
 - Day 15 圖層資產 mapchallenge/day15_inside_out_r8_v2.pmtiles 已在 R2；研究正本 analytics docs/topic-research/day15_inside_out/（METHODS.md、EXTENSIONS_GIANTS_TRAILS.md）。
 
 ## 2026-12-06：v2.58.0（已發布）
