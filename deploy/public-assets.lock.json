@@ -4827,6 +4827,13 @@
    "s3_key": "deploy-assets/mapchallenge/day09_urban_rural.geojson"
   },
   {
+   "path": "public/mapchallenge/day15_inside_out_r8_v2.pmtiles",
+   "bytes": 8873443,
+   "sha256": "bbaa77705669e23cad1b3fc4660bf8343cd58c51922629d7eb2b7a2b8553c79a",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/mapchallenge/day15_inside_out_r8_v2.pmtiles"
+  },
+  {
    "path": "public/mapchallenge/day17_dark_road_runs.geojson",
    "bytes": 484742,
    "sha256": "0c5a76d9e9f38584d7cec96773f44d0d46c6f076aee6f1488cbf974e38940b1c",

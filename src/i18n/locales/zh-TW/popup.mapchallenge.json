@@ -227,5 +227,22 @@
   "popup.mapchallenge.day23.arc": "弧線",
   "popup.mapchallenge.day23.foreignCount": "店名含這組用詞的家數",
   "popup.mapchallenge.day23.words": "比對的詞",
-  "popup.mapchallenge.day23.dominant": "占比"
+  "popup.mapchallenge.day23.dominant": "占比",
+  "popup.mapchallenge.day15.human": "人類活動強度",
+  "popup.mapchallenge.day15.eco": "森林棲地完整性",
+  "popup.mapchallenge.day15.pctValue": "第 {pct} 百分位",
+  "popup.mapchallenge.day15.kmValue": "{km} km",
+  "popup.mapchallenge.day15.quadrant": "象限",
+  "popup.mapchallenge.day15.uncovered": "未涵蓋",
+  "popup.mapchallenge.day15.reason": "未涵蓋原因",
+  "popup.mapchallenge.day15.reason.water": "以水體為主（河川、湖泊、水庫等水面超過一半）",
+  "popup.mapchallenge.day15.reason.neutral": "以水體或裸露地為主，無法評估森林棲地",
+  "popup.mapchallenge.day15.reason.ambiguous": "衛星土地覆蓋判讀不確定，無法評估森林棲地",
+  "popup.mapchallenge.day15.humanCore": "人類活動核心",
+  "popup.mapchallenge.day15.ecoCore": "森林棲地核心",
+  "popup.mapchallenge.day15.yes": "是",
+  "popup.mapchallenge.day15.no": "否",
+  "popup.mapchallenge.day15.contact": "接觸帶",
+  "popup.mapchallenge.day15.distHuman": "到最近人類活動核心",
+  "popup.mapchallenge.day15.distEco": "到最近森林棲地核心"
 }

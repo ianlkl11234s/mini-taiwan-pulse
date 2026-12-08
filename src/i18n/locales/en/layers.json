@@ -1500,5 +1500,8 @@
   "layer.freewayGantryReplay": "Freeway Speed Replay",
   "layer.stormDrainage": "Storm Drains (true pipe size)",
   "layer.freewayCmsReplay": "Freeway Message Signs Replay",
-  "layer.roadExcavation": "Road Excavation Works"
+  "layer.roadExcavation": "Road Excavation Works",
+  "layer.mapchallengeDay15Human": "Human Activity Intensity",
+  "layer.mapchallengeDay15Eco": "Forest Habitat Integrity",
+  "layer.mapchallengeDay15Quadrant": "Quadrants & Contact Zone"
 }

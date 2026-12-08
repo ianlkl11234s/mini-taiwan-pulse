@@ -237,6 +237,7 @@ public/mapchallenge/day19_dumping_sites.geojson
 public/mapchallenge/day19_odor_facilities.geojson
 public/mapchallenge/day19_odor_penalties.geojson
 public/mapchallenge/day19_wind_arrows.geojson
+public/mapchallenge/day15_inside_out_r8_v2.pmtiles
 public/mapchallenge/day21_osm_road_years.pmtiles
 public/mapchallenge/day23_taste_foreign.geojson
 public/mapchallenge/day23_taste_places.geojson

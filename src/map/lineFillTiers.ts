@@ -62,6 +62,9 @@ export const FILL_TIERS: Partial<Record<keyof LayerVisibility, FillTier | "keep"
   mapchallengeDay04Facility: "grid", // 30 天地圖挑戰 Day 4 設施群聚 Facility Clusters
   mapchallengeDay04Overlap: "grid", // 30 天地圖挑戰 Day 4 熱區重疊 Hotspot Overlap
   mapchallengeDay04Population: "grid", // 30 天地圖挑戰 Day 4 人口密度基準 Population Density Baseline
+  mapchallengeDay15Human: "grid", // 30 天地圖挑戰 Day 15 人類活動強度（H3 r8 百分位 5 級；未涵蓋斜線）
+  mapchallengeDay15Eco: "grid", // 30 天地圖挑戰 Day 15 森林棲地完整性（H3 r8 百分位 5 級；未涵蓋斜線）
+  mapchallengeDay15Quadrant: "grid", // 30 天地圖挑戰 Day 15 四象限與接觸帶（H3 r8；未涵蓋斜線）
   mapchallengeDay06Taipei1932: "coverage", // 30 天地圖挑戰 Day 6 1932 臺北市町界（面＋類別色）
   mapchallengeDay09UrbanRural: "graded", // 30 天地圖挑戰 Day 9 城鄉（鄉鎮 choropleth，密度五等份／設施 7 階）
   mapchallengeDay17LedShare: "graded", // 30 天地圖挑戰 Day 17 縣市路燈 LED 化（縣市 choropleth，LED 用電占比 5 級）
@@ -135,6 +138,7 @@ export const LINE_TIERS: Readonly<Record<string, LineTierSpec>> = {
   "mapchallengeDay05SeaView/line": { width: "keep", opacity: "standard" }, // 30 天地圖挑戰 Day 5 海景路段（寬依運具＋判定）
   "mapchallengeDay05SeaViewRuns/line": { width: "keep", opacity: "standard" }, // 30 天地圖挑戰 Day 5 最長連續海景（寬依名次）
   "mapchallengeDay17DarkRoads/line": { width: "keep", opacity: "standard" }, // 30 天地圖挑戰 Day 17 衛星看不到光的路段（寬依等級／名次；連續暗路段 11 名後透明只當點擊範圍）
+  "mapchallengeDay15Quadrant/contact": { width: "standard", opacity: "standard" }, // 30 天地圖挑戰 Day 15 接觸帶外框（獨立要素，不是面外框；開關＝透明度 0）
   "mapchallengeDay21OsmRoads/line": { width: "keep", opacity: "standard" }, // 30 天地圖挑戰 Day 21 OSM 道路畫進的年份（寬依道路等級三級＝資料編碼）
   "mapchallengeDay06Coast/line": { width: "keep", opacity: "standard" }, // 30 天地圖挑戰 Day 6 臺南海岸線三代（L-1 強調值，最舊一代 ×1.4，mapchallengeDay06CoastWidthExpr）
   "mapchallengeDay06Lighthouses/link": { width: "standard", opacity: "standard" }, // 30 天地圖挑戰 Day 6 今昔連線（虛線）

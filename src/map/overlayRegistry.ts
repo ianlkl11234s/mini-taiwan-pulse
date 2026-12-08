@@ -65,6 +65,11 @@ import {
   mapchallengeDay23ArcOpacity, mapchallengeDay23ArcWidthExpr, mapchallengeDay23ForeignFilter, mapchallengeDay23OriginFilter, mapchallengeDay23PlaceFilter,
 } from "../data/mapchallengeDay23Style";
 import { mapchallengeDay21ColorExpr, mapchallengeDay21SortKeyExpr, mapchallengeDay21WidthExpr, mapchallengeDay21YearFilter } from "../data/mapchallengeDay21Style";
+import {
+  MAPCHALLENGE_DAY15_ATTRIBUTION, MAPCHALLENGE_DAY15_CONTACT_COLOR, MAPCHALLENGE_DAY15_MAXZOOM, MAPCHALLENGE_DAY15_MINZOOM, MAPCHALLENGE_DAY15_SOURCE_LAYER, MAPCHALLENGE_DAY15_URL,
+  mapchallengeDay15ContactFilter, mapchallengeDay15HasLevel, mapchallengeDay15LevelColorExpr, mapchallengeDay15NoLevel, mapchallengeDay15QuadrantColorExpr,
+  mapchallengeDay15QuadrantKnown, mapchallengeDay15QuadrantUnknown, type MapchallengeDay15Metric,
+} from "../data/mapchallengeDay15Types";
 import { MAPCHALLENGE_DAY04_HOTSPOT_CLASSES, MAPCHALLENGE_DAY04_R7_URL, MAPCHALLENGE_DAY04_R8_URL, mapchallengeFacilityAt, mapchallengeFacilityColorExpr, mapchallengeHotspotColorExpr, mapchallengePopulationColorExpr } from "../data/mapchallengeDay04Types";
 import { RESERVOIR_WATER_COLOR, powerOutputRadiusExpr, reservoirAlertColorExpr, reservoirCapacityRadiusExpr, reservoirPctLabelExpr } from "./r6FlatEncodings";
 import { withDarkContrast } from "./darkContrast";
@@ -13231,6 +13236,51 @@ OVERLAY_REGISTRY.push({
     }),
   }],
 });
+
+// ── 30 天地圖挑戰 Day 15 Inside Out「誰的首都？」（模擬面板，公開，2026-12-07）：本島 H3 r8 PMTiles，三層共用一檔、各自 sourceId。
+// 網格面 0.7＋底圖色格縫（G-3，FILL_TIERS grid）。未涵蓋（沒有級別／q=unknown）不畫成 0：fill 只畫有值的格，
+// 另一個 hatch 子圖層用 F-3 缺值斜線（透明底＋單向細斜線），也要點得到。四象限的接觸帶是獨立的洋紅外框（含未涵蓋格），可切換。
+type MapchallengeDay15Key = "mapchallengeDay15Human" | "mapchallengeDay15Eco" | "mapchallengeDay15Quadrant";
+function mapchallengeDay15Base(id: MapchallengeDay15Key, sourceId: string) {
+  return {
+    id, sourceUrl: MAPCHALLENGE_DAY15_URL, sourceId,
+    pmtiles: { sourceLayer: MAPCHALLENGE_DAY15_SOURCE_LAYER, minzoom: MAPCHALLENGE_DAY15_MINZOOM, maxzoom: MAPCHALLENGE_DAY15_MAXZOOM },
+    attribution: MAPCHALLENGE_DAY15_ATTRIBUTION,
+  };
+}
+const mapchallengeDay15Opacity = (id: MapchallengeDay15Key, p?: Record<string, number>) => p?.[`${id}Opacity`] ?? 0.7;
+const mapchallengeDay15Hatch = (id: MapchallengeDay15Key, filter: unknown[]): OverlayLayerSpec => ({
+  suffix: "hatch", type: "fill", skipCategoryFilter: true, filter,
+  paint: (isDark, p) => ({ "fill-pattern": hatchImageId("missing", isDark), "fill-opacity": mapchallengeDay15Opacity(id, p) }),
+});
+function mapchallengeDay15MetricOverlay(id: "mapchallengeDay15Human" | "mapchallengeDay15Eco", metric: MapchallengeDay15Metric, sourceId: string): OverlayConfig {
+  return {
+    ...mapchallengeDay15Base(id, sourceId),
+    layers: [
+      { suffix: "fill", type: "fill", filter: mapchallengeDay15HasLevel(metric), paint: (isDark, p) => ({ "fill-color": mapchallengeDay15LevelColorExpr(metric, isDark), "fill-opacity": mapchallengeDay15Opacity(id, p) }) },
+      { suffix: "outline", type: "line", filter: mapchallengeDay15HasLevel(metric), paint: (isDark, p) => ({ "line-color": mapSeamColor(isDark), "line-width": 0.5, "line-opacity": mapchallengeDay15Opacity(id, p) }) },
+      // 人類活動強度每格都有值（全部範圍格排名），只有森林層需要未涵蓋斜線
+      ...(metric === "eco" ? [mapchallengeDay15Hatch(id, mapchallengeDay15NoLevel(metric))] : []),
+    ],
+  };
+}
+OVERLAY_REGISTRY.push(
+  mapchallengeDay15MetricOverlay("mapchallengeDay15Human", "human", "mapchallenge-day15-human"),
+  mapchallengeDay15MetricOverlay("mapchallengeDay15Eco", "eco", "mapchallenge-day15-eco"),
+  {
+    ...mapchallengeDay15Base("mapchallengeDay15Quadrant", "mapchallenge-day15-quadrant"),
+    layers: [
+      { suffix: "fill", type: "fill", filter: mapchallengeDay15QuadrantKnown(), paint: (_isDark, p) => ({ "fill-color": mapchallengeDay15QuadrantColorExpr(), "fill-opacity": mapchallengeDay15Opacity("mapchallengeDay15Quadrant", p) }) },
+      { suffix: "outline", type: "line", filter: mapchallengeDay15QuadrantKnown(), paint: (isDark, p) => ({ "line-color": mapSeamColor(isDark), "line-width": 0.5, "line-opacity": mapchallengeDay15Opacity("mapchallengeDay15Quadrant", p) }) },
+      mapchallengeDay15Hatch("mapchallengeDay15Quadrant", mapchallengeDay15QuadrantUnknown()),
+      // 接觸帶：獨立要素的線（LINE_TIERS 登記，不當面外框正規化）；開關＝透明度 0／1，不重建
+      { suffix: "contact", type: "line", filter: mapchallengeDay15ContactFilter(), paint: (_isDark, p) => ({
+        "line-color": MAPCHALLENGE_DAY15_CONTACT_COLOR, "line-width": 1.2,
+        "line-opacity": (p?.mapchallengeDay15QuadrantContact ?? 1) !== 0 ? 0.9 : 0,
+      }) },
+    ],
+  },
+);
 
 // ── 30 天地圖挑戰 Day 21 OSM「道路畫進 OSM 的年份」（模擬面板，公開，2026-11-21）：雙北＋基隆 PMTiles。
 // 色＝year（20 色 match，定案動畫色帶）；寬依道路等級三級（資料編碼，LINE_TIERS keep）；粗線在上。
