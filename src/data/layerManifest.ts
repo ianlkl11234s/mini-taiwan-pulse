@@ -13272,7 +13272,7 @@ const STATIC_LAYER_MANIFEST = {
       derivedFromDatasets: ["osm_full_history_ohsome", "osm_taiwan_roads_260905"],
       derivationType: "custom",
       processing: "30 天地圖挑戰 Day 21 OSM：taipei-gis-analytics pipelines/analysis/mapchallenge_2026_day21_osm_road_growth（01–04）。ohsome API（HeiGIT）OpenStreetMap 完整歷史（2007-10-08～2026-07-27），臺北市、新北市、基隆市現況道路（motorway～service，不含停車場通道與車道）切成 ≤100 m 小段，每 10 m 取樣點；每年 1 月 1 日快照若 ≥60% 樣點在當時道路 15 m 內就算已存在，最早出現的快照 Y 年 → 年份 Y−1（2008-01-01 就有 → 2007＝2007 年以前，含；終點才出現 → 2026）。highway 由 Geofabrik 2026-06-22 快照補、路名先查 2026-09-05 再查 06-22 快照；同 way／同年／同等級的相連小段合併後切 PMTiles（z8–14；主幹與次要 z8 起、一般道路 z10 起、service 與其他 z12 起）。共 178,996 小段、約 13,670 km。",
-      note: "定案方法：taipei-gis-analytics docs/topic-research/day15_inside_out/METHODS.md。DISPLAY_ONLY（不入分析倉庫；pulse-data registry 登記為 mapchallenge_day21_osm）。年份＝畫進 OSM 的年份，不是道路開通年份。依位置判定：已刪除的路不顯示；路線重畫到新位置會被算成新畫；高架疊在舊平面道路上會繼承舊年份。早期（2007–2011）因單線後來拆成雙向，各年累計長度多算約 10–24%，2014 年以後差距在 ±2% 以內。",
+      note: "DISPLAY_ONLY（不入分析倉庫；pulse-data registry 登記為 mapchallenge_day21_osm）。年份＝畫進 OSM 的年份，不是道路開通年份。依位置判定：已刪除的路不顯示；路線重畫到新位置會被算成新畫；高架疊在舊平面道路上會繼承舊年份。早期（2007–2011）因單線後來拆成雙向，各年累計長度多算約 10–24%，2014 年以後差距在 ±2% 以內。",
     },
     dataClass: "B",
     source: { kind: "pmtiles", sourceId: "mapchallenge-day21-osm-roads", url: "./mapchallenge/day21_osm_road_years.pmtiles", sourceLayer: "day21_osm_road_years", minzoom: 8, maxzoom: 14 },
