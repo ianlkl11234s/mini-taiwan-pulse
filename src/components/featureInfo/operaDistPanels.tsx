@@ -17,7 +17,7 @@ type Props = { props: Record<string, unknown> };
 
 const str = (v: unknown) => (typeof v === "string" && v && v !== "null" ? v : "");
 /** 欄位不存在／null／空字串 → null（缺值），不可變成 0 */
-export const operaDistNum = (v: unknown): number | null => {
+const operaDistNum = (v: unknown): number | null => {
   if (v === null || v === undefined || v === "" || v === "null") return null;
   const n = typeof v === "number" ? v : Number(v);
   return Number.isFinite(n) ? n : null;
@@ -26,7 +26,7 @@ const bool = (v: unknown) => v === true || v === 1 || v === "true" || v === "1";
 const fmt = (n: number | null, digits = 0) => (n === null ? "" : n.toLocaleString("zh-TW", { maximumFractionDigits: digits, minimumFractionDigits: digits }));
 
 /** 植被覆蓋率：缺值顯示「雲遮未知」 */
-export function operaDistVegText(v: unknown): string {
+function operaDistVegText(v: unknown): string {
   const n = operaDistNum(v);
   return n === null ? "雲遮未知" : `${fmt(n)}%`;
 }
