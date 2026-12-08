@@ -13347,12 +13347,13 @@ const STATIC_LAYER_MANIFEST = {
     },
     dataClass: "B",
     source: [
-      { kind: "pmtiles", sourceId: "opera-dist-quake", url: "./hazards/opera_dist_hualien_0403_quake.pmtiles", sourceLayer: "opera_dist_quake", minzoom: 9, maxzoom: 15 },
+      // 順序＝OVERLAY_REGISTRY：Sentinel-2 底圖 config 在 registry 前段，崩塌塊在 ATLAS_OVERLAYS
       {
         kind: "pmtiles", sourceId: "opera-dist-quake-s2", url: "./hazards/opera_dist_taroko_s2_after_20240429.pmtiles", minzoom: 9, maxzoom: 14,
         // 同一層的另兩期影像（影像選單 sourceUrlByParam 換檔）
         companionAssets: ["./hazards/opera_dist_taroko_s2_before_20240214.pmtiles", "./hazards/opera_dist_taroko_s2_now_20261105.pmtiles"],
       },
+      { kind: "pmtiles", sourceId: "opera-dist-quake", url: "./hazards/opera_dist_hualien_0403_quake.pmtiles", sourceLayer: "opera_dist_quake", minzoom: 9, maxzoom: 15 },
     ],
     legend: "operaDistQuake",
     popup: "operaDistQuake",

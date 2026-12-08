@@ -9,6 +9,8 @@ import {
 } from "../../data/operaDistTypes";
 import { PopupDetails, Row, SourceFooter, Title } from "./shared";
 import { useFeatureTheme } from "./featureTheme";
+import { useLocale } from "../../state/localeStore";
+import { placeName } from "../../i18n/placeText";
 import { FONT_SIZE } from "../../styles/designTokens";
 
 type Props = { props: Record<string, unknown> };
@@ -37,7 +39,8 @@ function Note({ children }: { children: string }) {
 const DIST_SOURCE = { source_org: OPERA_DIST_ATTRIBUTION, source_url: OPERA_DIST_PRODUCT_URL, license: "NASA 地球科學資料，公開免費使用" };
 
 export function OperaDistEventsPanel({ props }: Props) {
-  const county = str(props.county);
+  const i18n = useLocale();
+  const county = str(props.county) ? placeName(str(props.county), i18n) : "";
   const high = str(props.severity) === "high";
   const area = operaDistNum(props.area_ha);
   const pixels = operaDistNum(props.pixel_count);

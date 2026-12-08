@@ -63,6 +63,8 @@ export const THEME_HEATMAP_PALETTE: Readonly<Record<string, PaletteId>> = {
  * 運動場地 PuBuGn、墓園與宗教場地 batlow、照護之家／長照服務 PuBuGn、棕地登記冊 bilbao）。
  */
 export const HEATMAP_PALETTE_OVERRIDES: Readonly<Record<string, PaletteId>> = {
+  // 衛星植被擾動（實驗）事件代表點（模擬面板主題不在主題表；同災害語意用紅）（2026-12-09）
+  operaDistEvents: "rocket",
   // 泰國第 5 波：學校與幼兒班同為「教育」主題，錯開（2026-11-22）
   thKindergartens: "PuBuGn",
   // 愛沙尼亞：交通事故與公車站同為「交通」主題，錯開（2026-12-01）
