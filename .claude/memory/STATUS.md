@@ -1,11 +1,16 @@
 # Status
 
-**最後更新**：2026-12-06 v2.58.0 發版（芬蘭 48 層、丹麥 47 層、30 天地圖挑戰 Day 14 筆記）。最近一次發版：2026-12-06 v2.58.0（前一版 v2.57.0 於 12-05）。
+**最後更新**：2026-12-08 v2.59.0 發版（30 天地圖挑戰 Day 15 Inside Out 三圖層、Day 26 颱風薔琵筆記、2026 選舉投開票所同票筆記）。最近一次發版：2026-12-08 v2.59.0（前一版 v2.58.0 於 12-06）。
 
 > 本檔只留**最近一次發版**的 checkpoint；發下一版時整段換掉，舊段移到 `docs/archive/<日期>/STATUS-history.md`。最近的歷史：[`docs/archive/2026-11-30/STATUS-history.md`](../../docs/archive/2026-11-30/STATUS-history.md)（11-17～11-29，v2.38.0～v2.49.0）、[`docs/archive/2026-11-08/STATUS-history.md`](../../docs/archive/2026-11-08/STATUS-history.md)（10-28～11-16，含 v2.37.1）、[`docs/archive/2026-10-27/STATUS-history.md`](../../docs/archive/2026-10-27/STATUS-history.md)。
 > 現況入口是 [`docs/PROJECTS.md`](../../docs/PROJECTS.md)；單一任務看 [`BACKLOG.md`](./BACKLOG.md) 對應主題群。
 
-## 2026-12-06：v2.58.0
+## 2026-12-08：v2.59.0
+
+- 範圍：develop 領先 master 的全部（#1417 Day 15 Inside Out 人類活動強度／森林棲地完整性／四象限與接觸帶三層；#1419 Day 15 格面積 0.66 km² 更正；#1413 Day 26 Water 颱風薔琵流域連動筆記；#1415 2026 地方選舉投開票所同票筆記；記憶／文件 #1407／#1411／#1412／#1414／#1416／#1420）；站主 2026-12-08 回覆「幫我發一版」。
+- Day 15 圖層資產 mapchallenge/day15_inside_out_r8_v2.pmtiles 已在 R2；研究正本 analytics docs/topic-research/day15_inside_out/（METHODS.md、EXTENSIONS_GIANTS_TRAILS.md）。
+
+## 2026-12-06：v2.58.0（已發布）
 
 - 範圍：develop 領先 master 的全部（#1396 芬蘭 48 層；#1403 丹麥 47 層；#1408 Day 14 臺北市地下管線爆炸圖筆記；記憶／文件 #1397／#1404／#1405）；站主 2026-12-06 回覆「幫我發版」，並確認芬蘭、丹麥一起發。
 - 發版前：R2 抽查 dk_accommodation_osm、fi_worship_osm 皆 200；site-sync dry-run 檢查 3,095 檔：待上傳 0、S3 缺檔 0、錯誤 0。
