@@ -3,7 +3,7 @@
  * 網址、色、級距、象限、定案數字的單一資料源，overlayRegistry（paint）、圖例、說明框都從這裡 import。
  *
  * 資料：public/mapchallenge/day15_inside_out_r8_v2.pmtiles（source layer day15_inside_out，z6–11），
- * 本島 H3 r8 55,453 格（每格約 0.74 km²）；產製 mini scripts/preprocess/build-mapchallenge-day15-pmtiles.py，
+ * 本島 H3 r8 55,453 格（每格約 0.66 km²）；產製 mini scripts/preprocess/build-mapchallenge-day15-pmtiles.py，
  * 上游 taipei-gis-analytics pipelines/analysis/day15_inside_out（scores/12_export_publish.py）。
  * 屬性：county、town、hp／ep（百分位 0–1）、hk／ek（5 級）、q（human／eco／low／unknown）、hc／ec（核心 1/0）、
  * ct（接觸帶 1/0）、dh／de（到最近人類活動核心／森林棲地核心 km）、ur（未涵蓋原因）。
@@ -89,7 +89,7 @@ export const MAPCHALLENGE_DAY15_STATS = {
   contactSharePct: 8.2,
   spearman: -0.88,
   contactKm: 3,
-  cellKm2: 0.74,
+  cellKm2: 0.66,
 } as const;
 
 /** 未涵蓋原因代碼（PMTiles `ur`）→ 白話 i18n key 尾碼 */
