@@ -4625,22 +4625,22 @@
   },
   {
    "path": "public/hazards/opera_dist_taroko_s2_after_20240429.pmtiles",
-   "bytes": 2720500,
-   "sha256": "3e1d7ed8834c7538843800b73bfc78337c5aefe4b2f33a381ded17919e9d57fb",
+   "bytes": 37220191,
+   "sha256": "8d02c9d8a16a1592589a0a27a8f9ea4bad92895d21da6458c780b662e4f85d7e",
    "delivery": "r2",
    "s3_key": "deploy-assets/hazards/opera_dist_taroko_s2_after_20240429.pmtiles"
   },
   {
    "path": "public/hazards/opera_dist_taroko_s2_before_20240214.pmtiles",
-   "bytes": 1929210,
-   "sha256": "2047dfe208bf4e4d120ddd19c1755275f60d6edc792c20cb342c117266953dc5",
+   "bytes": 32942143,
+   "sha256": "e4f546397b6986c0ff174c87291eabce1e0a319e8b8db49554a02177c1c49660",
    "delivery": "r2",
    "s3_key": "deploy-assets/hazards/opera_dist_taroko_s2_before_20240214.pmtiles"
   },
   {
    "path": "public/hazards/opera_dist_taroko_s2_now_20261105.pmtiles",
-   "bytes": 2161741,
-   "sha256": "da4d93bd26f5b69a89bbb558c77b4d9786c7931fd4cea68875017728ce380d93",
+   "bytes": 33743904,
+   "sha256": "399142e2b9f8c692342f520f825888402096092ba99c7fccb6f273dce5c14199",
    "delivery": "r2",
    "s3_key": "deploy-assets/hazards/opera_dist_taroko_s2_now_20261105.pmtiles"
   },
