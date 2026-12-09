@@ -15,7 +15,7 @@ import { resolveCompanyGridScale } from "../data/businessRegistryTypes";
 import { resolveJpAccommodationDensityScale } from "../data/jpTourismTypes";
 import {
   resolveAssetUrl, fetchResolvedGeojson, loadLayerAssetIndex, isLayerAssetIndexReady, isIndexOnlyUrl,
-  reportLayerAssetStatus, ASSET_MESSAGE, type ResolvedAsset,
+  reportLayerAssetStatus, ASSET_MESSAGE, type AssetErrorCode, type ResolvedAsset,
 } from "../data/layerAssetIndex";
 import { polygonFeaturesToInteriorPoints } from "./interiorPoint";
 import { hatchImageData, hatchImageId } from "./mapStyleScale";
@@ -380,7 +380,8 @@ export function addOverlay(
       if (!opts?.pmtilesSource && isIndexOnlyUrl(effectiveSourceUrl(config, params))) {
         const r = resolveAssetUrl(effectiveSourceUrl(config, params));
         if (r.source === "error") {
-          if (r.code !== "pending") failIndexOnlyOverlay(config, r.message, r.reason);
+          if (r.code === "pending") deferIndexOnlyOverlay(map, config, isDark, params, opts);
+          else failIndexOnlyOverlay(config, r.message, r.reason, r.code);
           return;
         }
       }
@@ -795,10 +796,44 @@ function alternateAsset(config: OverlayConfig, resolved: ResolvedAsset): Resolve
   return null;
 }
 
+interface DeferredIndexOnly { config: OverlayConfig; isDark: boolean; params?: Record<string, number>; opts?: OverlayEngineOptions }
+const deferredIndexOnlyByMap = new WeakMap<object, Map<string, DeferredIndexOnly>>();
+
+/** 索引還沒載完時先記下只靠索引的 PMTiles 圖層（含晚到的國家包 overlay）；索引就緒或失敗時由 settleDeferredIndexOnlyOverlays 收尾。 */
+function deferIndexOnlyOverlay(map: OverlayMap, config: OverlayConfig, isDark: boolean, params?: Record<string, number>, opts?: OverlayEngineOptions): void {
+  let m = deferredIndexOnlyByMap.get(map);
+  if (!m) { m = new Map(); deferredIndexOnlyByMap.set(map, m); }
+  m.set(config.sourceId, { config, isDark, params, opts });
+}
+
+/**
+ * 索引就緒或失敗後呼叫（MapView／CountryCompareMapView 掛在 onLayerAssetIndexReady／Failed）：
+ * 條目在 → 補建 source 與 layer 並套可見性；索引失敗或缺條目 → 標失敗（不畫空圖）。
+ * 回傳處理了幾個圖層。
+ */
+export function settleDeferredIndexOnlyOverlays(map: OverlayMap, isVisible: (config: OverlayConfig) => boolean): number {
+  const m = deferredIndexOnlyByMap.get(map);
+  if (!m || m.size === 0) return 0;
+  let n = 0;
+  for (const [sourceId, d] of [...m]) {
+    const r = resolveAssetUrl(effectiveSourceUrl(d.config, d.params));
+    if (r.source === "error" && r.code === "pending") continue;
+    m.delete(sourceId);
+    n += 1;
+    if (r.source === "error") {
+      failIndexOnlyOverlay(d.config, r.message, r.reason, r.code);
+      continue;
+    }
+    addOverlay(map, d.config, d.isDark, d.params, d.opts);
+    setOverlayVisible(map, d.config, isVisible(d.config), d.isDark, d.params);
+  }
+  return n;
+}
+
 /** 只靠索引的圖層讀取失敗：不畫空圖，載入狀態條與資訊卡顯示原因。 */
-function failIndexOnlyOverlay(config: OverlayConfig, message: string, reason: string): void {
+function failIndexOnlyOverlay(config: OverlayConfig, message: string, reason: string, code: AssetErrorCode = "index"): void {
   console.warn(`[overlay] ${config.sourceId} 資料索引來源失敗：${reason}`);
-  reportLayerAssetStatus(config.id as string, { kind: "error", code: "index", message });
+  reportLayerAssetStatus(config.id as string, { kind: "error", code, message });
   const taskId = `overlay-asset:${config.sourceId}`;
   loadingRegistry.start(taskId, `${LAYER_LABELS[config.id] ?? config.sourceId}（${message}）`);
   loadingRegistry.end(taskId, true);
@@ -846,7 +881,7 @@ export async function hydrateOverlayIfNeeded(
   if (resolved.source === "error") {
     // 不畫空圖；清掉 hydrated 讓使用者重新開關或重新整理後可重試
     state.hydrated.delete(config.sourceId);
-    failIndexOnlyOverlay(config, resolved.message, resolved.reason);
+    failIndexOnlyOverlay(config, resolved.message, resolved.reason, resolved.code);
     return;
   }
   // 索引還沒載完就先用舊網址的圖層（legacy）也記成 fallback：索引就緒後若條目 legacy_url 對得上就改抓 CDN

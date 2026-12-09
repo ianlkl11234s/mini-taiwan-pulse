@@ -23,6 +23,8 @@ export function LayerInfoLine({ layerKey, children }: { layerKey: keyof LayerVis
   const description = humanizeStatisticsText((LAYER_MANIFEST as Record<string, { description?: string }>)[layerKey as ManifestKey]?.description);
   return (
     <div style={{ fontFamily: FONT_CJK }}>
+      {/* 資料版本（SPEC §4.3）：不收合，數字放前面；沒有索引資料的圖層整區不出現 */}
+      <LayerReleaseBlock layerKey={layerKey} />
       <button
         type="button"
         aria-expanded={open}
@@ -35,7 +37,6 @@ export function LayerInfoLine({ layerKey, children }: { layerKey: keyof LayerVis
       </button>
       {open && (
         <div>
-          <LayerReleaseBlock layerKey={layerKey} />
           {description && <p style={{ margin: "2px 0 4px", color: DIM, fontSize: FONT_SIZE.sm, lineHeight: 1.5 }}>{description}</p>}
           {children ?? <LazyLayerInfoSourceCard layerKey={layerKey} isDarkTheme={COLOR_SCHEME === "dark"} />}
         </div>

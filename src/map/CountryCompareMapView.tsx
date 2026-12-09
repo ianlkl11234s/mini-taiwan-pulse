@@ -41,12 +41,12 @@ import { useOverlayParams } from "../layers/layerParamsAccess";
 import { OVERLAY_REGISTRY } from "./overlayRegistry";
 import { isRightSideKey } from "./compareCountrySides";
 import { useCountryPackVersion } from "../countries/packs";
-import { addAllOverlays, addLateOverlays, hydrateOverlayIfNeeded, isOverlayVisible, refreshFallbackHydratedOverlay, resetOverlayHydration, setOverlayTaskSuffix, setOverlayVisible, updateAllOverlayThemes } from "./overlayManager";
+import { addAllOverlays, addLateOverlays, hydrateOverlayIfNeeded, isOverlayVisible, refreshFallbackHydratedOverlay, resetOverlayHydration, settleDeferredIndexOnlyOverlays, setOverlayTaskSuffix, setOverlayVisible, updateAllOverlayThemes } from "./overlayManager";
 import { createJpHeightLifecycle } from "./jpHeightLifecycle";
 import { sampleRasterProbes } from "../data/rasterProbeSampler";
 import { startRightMapProbe, type SelectionRequest } from "./compareRightProbe";
 import { registerOverlaySourceReset } from "../lib/ownerGateRevoke";
-import { onLayerAssetIndexReady } from "../data/layerAssetIndex";
+import { onLayerAssetIndexFailed, onLayerAssetIndexReady } from "../data/layerAssetIndex";
 import type { AppLayerHostDeps } from "../layers/layerHostDeps";
 import type { CountryCamera, CountryCode } from "../constants/countries";
 
@@ -162,7 +162,13 @@ export function CountryCompareMapView({ mainMap, rightCountry, styleUrl, pureBla
       }
     });
     // 資產索引就緒：先前以部署時版本 hydrate 的改抓 CDN（同主地圖）
+    const settleIndexOnly = () => {
+      const vis = layerVisibilityStore.getAll();
+      settleDeferredIndexOnlyOverlays(map, (config) => isOverlayVisible(config, vis, overlayParamsRef.current));
+    };
+    const offAssetIndexFailed = onLayerAssetIndexFailed(settleIndexOnly);
     const offAssetIndex = onLayerAssetIndexReady(() => {
+      settleIndexOnly();
       const vis = layerVisibilityStore.getAll();
       for (const config of rightOverlaysRef.current) {
         if (!config.pmtiles && !config.dynamicData) refreshFallbackHydratedOverlay(map, config, isOverlayVisible(config, vis, overlayParamsRef.current));
@@ -268,6 +274,7 @@ export function CountryCompareMapView({ mainMap, rightCountry, styleUrl, pureBla
       disposed = true;
       endLoading();
       offAssetIndex();
+      offAssetIndexFailed();
       offOwnerReset();
       jpHeight.dispose();
       jpHeightRef.current = null;

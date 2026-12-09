@@ -10,6 +10,7 @@ import {
   getLayerAssetEntry,
   getLayerAssetStatus,
   loadLayerAssetShard,
+  onLayerAssetIndexFailed,
   mergeShards,
   resolveAsset,
   fetchLayerAssetIndex,
@@ -21,7 +22,7 @@ import {
 } from "../layerAssetIndex";
 import { describeLayerRelease } from "../layerReleaseText";
 import { loadingRegistry, type LoadingEvent } from "../../lib/loadingRegistry";
-import { addOverlay, hydrateOverlayIfNeeded, resetOverlayHydration, swapPmtilesSourceIfMigrated, type OverlayStyleMap } from "../../map/overlayManager";
+import { addOverlay, hydrateOverlayIfNeeded, settleDeferredIndexOnlyOverlays, resetOverlayHydration, swapPmtilesSourceIfMigrated, type OverlayStyleMap } from "../../map/overlayManager";
 import type { OverlayConfig } from "../../types";
 
 const GEOJSON_KEY = "./police_justice/immigration_offices/immigration_offices_20260626.geojson";
@@ -625,5 +626,112 @@ describe("v2 讀取失敗行為（SPEC §4.2）", () => {
     expect(sources.size).toBe(0);
     expect(events.filter((e) => e.id !== LAYER_ASSET_INDEX_TASK_ID).map((e) => e.type)).toEqual(["start", "fail"]);
     expect(getLayerAssetStatus("someIndexOnlyPm")).toMatchObject({ kind: "error" });
+  });
+});
+
+describe("v2：只靠索引的 PMTiles 在索引載入期間先被跳過（先到的 style.load）", () => {
+  const cfg = {
+    id: "someIndexOnlyPm", sourceId: "idx-only-pm", sourceUrl: "asset:some_pm",
+    pmtiles: { sourceLayer: "x", minzoom: 0, maxzoom: 10 },
+    layers: [{ suffix: "circle", type: "circle", paint: () => ({}) }],
+  } as unknown as OverlayConfig;
+
+  function fakeMap() {
+    const sources = new Map<string, Record<string, unknown>>();
+    const layers: string[] = [];
+    const visibility: Record<string, string> = {};
+    const map = {
+      getSource: (id: string) => sources.get(id),
+      addSource: (id: string, spec: Record<string, unknown>) => { sources.set(id, spec); },
+      getLayer: (id: string) => (layers.includes(id) ? {} : undefined),
+      addLayer: (spec: { id: string }) => { layers.push(spec.id); },
+      setLayoutProperty: (id: string, _n: string, v: string) => { visibility[id] = v; },
+    } as never;
+    return { map, sources, layers, visibility };
+  }
+
+  it("先 addOverlay（索引未載入）→ 索引就緒 → 補建 source 與 layer，並套可見性", async () => {
+    const m = fakeMap();
+    addOverlay(m.map, cfg, true, {}, undefined);
+    expect(m.sources.size).toBe(0);
+    expect(settleDeferredIndexOnlyOverlays(m.map, () => true)).toBe(0); // 還在等
+
+    stubCdn({ ...tw(indexText({ some_pm: entry("pmtiles", PM_PATH, null as never, "pm") })) });
+    await loadLayerAssetIndex();
+    expect(settleDeferredIndexOnlyOverlays(m.map, () => true)).toBe(1);
+    expect(m.sources.get("idx-only-pm")?.url).toBe(`${BASE}${PM_PATH}`);
+    expect(m.layers).toEqual(["idx-only-pm-circle"]);
+    expect(m.visibility["idx-only-pm-circle"]).toBe("visible");
+    expect(settleDeferredIndexOnlyOverlays(m.map, () => true)).toBe(0); // 已處理，不重複
+  });
+
+  it("先 addOverlay → 索引之後才失敗 → onLayerAssetIndexFailed 通知，settle 標失敗，不留空圖", async () => {
+    const m = fakeMap();
+    addOverlay(m.map, cfg, true, {}, undefined);
+    const failed = vi.fn();
+    onLayerAssetIndexFailed(failed);
+    stubCdn({});
+    const { events, off } = captureEvents();
+    await loadLayerAssetIndex();
+    expect(failed).toHaveBeenCalledTimes(1);
+    expect(settleDeferredIndexOnlyOverlays(m.map, () => true)).toBe(1);
+    off();
+    expect(m.sources.size).toBe(0);
+    expect(events.filter((e) => e.id !== LAYER_ASSET_INDEX_TASK_ID).map((e) => e.type)).toEqual(["start", "fail"]);
+    expect(getLayerAssetStatus("someIndexOnlyPm")).toMatchObject({ kind: "error", code: "index", message: ASSET_MESSAGE.indexFailed });
+  });
+
+  it("索引就緒但沒有這一筆 → settle 標失敗，code 是 missing", async () => {
+    const m = fakeMap();
+    addOverlay(m.map, cfg, true, {}, undefined);
+    stubCdn({ ...tw(DEFAULT_INDEX) });
+    await loadLayerAssetIndex();
+    expect(settleDeferredIndexOnlyOverlays(m.map, () => true)).toBe(1);
+    expect(m.sources.size).toBe(0);
+    expect(getLayerAssetStatus("someIndexOnlyPm")).toMatchObject({ kind: "error", code: "missing", message: ASSET_MESSAGE.entryMissing });
+  });
+
+  it("onLayerAssetIndexFailed：已失敗則下一個 microtask 呼叫；取消後不呼叫；成功時不呼叫", async () => {
+    stubCdn({ ...tw(DEFAULT_INDEX) });
+    const never = vi.fn();
+    onLayerAssetIndexFailed(never);
+    await loadLayerAssetIndex();
+    expect(never).not.toHaveBeenCalled();
+
+    resetLayerAssetIndex();
+    stubCdn({});
+    await loadLayerAssetIndex();
+    const late = vi.fn();
+    const cancelled = vi.fn();
+    onLayerAssetIndexFailed(late);
+    onLayerAssetIndexFailed(cancelled)();
+    await Promise.resolve();
+    expect(late).toHaveBeenCalledTimes(1);
+    expect(cancelled).not.toHaveBeenCalled();
+  });
+});
+
+describe("v2：條目寬容度與首版顯示", () => {
+  it("不認得的成品種類 → 略過該條目，其他條目照常可用（不整份拒收）", async () => {
+    stubCdn({ ...tw(indexText({
+      marine_pollution_incidents: marineEntry({}),
+      cpc_gas_stations: marineEntry({ dataset_id: "cpc_gas_stations", kind: "parquet", layers: [], legacy_url: null }),
+    })) });
+    await loadLayerAssetIndex();
+    expect(resolveAsset("marine_pollution_incidents").source).toBe("cdn");
+    expect(resolveAsset("cpc_gas_stations")).toMatchObject({ source: "error", code: "missing" });
+  });
+
+  it("缺必要欄位（sha256 不合法）仍整份拒收", async () => {
+    stubCdn({ ...tw(indexText({ marine_pollution_incidents: marineEntry({ sha256: "zz" }) })) });
+    await loadLayerAssetIndex();
+    expect(resolveAsset("marine_pollution_incidents")).toMatchObject({ source: "error", code: "index" });
+  });
+
+  it("首版：新增／刪除／修改為 null 時只顯示筆數；released_at 為 null 不當掉", () => {
+    const e = marineEntry({ rows: 1971, release: { seq: 1, released_at: "2026-12-10T00:00:00Z", data_as_of: "2026-06-20", change: { rows_before: null, rows_after: 1971, added: null, removed: null, modified: null }, approval: "owner", rolled_back_from: null } });
+    expect(describeLayerRelease({ ...e, asset_id: "x" } as never)).toMatchObject({ headline: "第 1 版 · 2026-12-10 更新（資料至 2026-06-20）", counts: "1,971 筆" });
+    const noDate = marineEntry({ release: { ...MARINE_V2_RELEASE, released_at: null, data_as_of: null } });
+    expect(describeLayerRelease({ ...noDate, asset_id: "x" } as never)?.headline).toBe("第 2 版");
   });
 });

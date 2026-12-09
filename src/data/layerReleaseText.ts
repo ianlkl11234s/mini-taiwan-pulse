@@ -44,7 +44,7 @@ export function describeLayerRelease(entry: LayerAssetEntry | null | undefined):
   const rolledBack = rel.rolled_back_from != null;
   const headline = rolledBack
     ? `第 ${rel.seq} 版 · 已從第 ${rel.rolled_back_from} 版退回`
-    : `第 ${rel.seq} 版 · ${taipeiDate(rel.released_at)} 更新${rel.data_as_of ? `（資料至 ${rel.data_as_of}）` : ""}`;
+    : `第 ${rel.seq} 版${rel.released_at ? ` · ${taipeiDate(rel.released_at)} 更新` : ""}${rel.data_as_of ? `（資料至 ${rel.data_as_of}）` : ""}`;
   const src = entry.source;
   return {
     headline,

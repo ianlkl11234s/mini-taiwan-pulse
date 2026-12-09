@@ -46,15 +46,16 @@ export const ASSET_MESSAGE = {
 export interface LayerAssetChange {
   rows_before?: number | null;
   rows_after?: number | null;
-  added?: number;
-  removed?: number;
+  /** 首版沒有上一版可比 → null（資訊卡不顯示新增／刪除／修改） */
+  added?: number | null;
+  removed?: number | null;
   /** 實質修改筆數（發布端已排除無意義的欄位抖動） */
-  modified?: number;
+  modified?: number | null;
 }
 
 export interface LayerAssetRelease {
   seq: number;
-  released_at: string;
+  released_at: string | null;
   data_as_of?: string | null;
   change?: LayerAssetChange | null;
   approval?: string | null;
@@ -221,6 +222,13 @@ export async function fetchLayerAssetShard(base: string, root: LayerAssetRoot, c
   }
   if (shard.shard !== country) throw new Error(`圖層資料索引分片名稱不符：${country}`);
   for (const [key, entry] of Object.entries(shard.entries)) {
+    // 不認得的成品種類（例如日後新增的格式、沒有網站圖層的資料）→ 略過該條目，不拖累整份索引
+    const kind = (entry as { kind?: unknown } | null)?.kind;
+    if (entry && typeof entry === "object" && typeof kind === "string" && kind !== "geojson" && kind !== "pmtiles") {
+      console.warn(`[layer-asset-index] 略過不認得的成品種類 ${kind}：${key}`);
+      delete shard.entries[key];
+      continue;
+    }
     if (!isEntry(entry)) throw new Error(`圖層資料索引條目不合法：${key}`);
     layerAssetUrl(base, entry.path); // 越界 path 整份拒收
     if (entry.previous?.path) layerAssetUrl(base, entry.previous.path);
@@ -264,6 +272,7 @@ type IndexState =
 
 let state: IndexState = { status: "idle" };
 const readyListeners = new Set<() => void>();
+const failedListeners = new Set<() => void>();
 const storeListeners = new Set<() => void>();
 let storeVersion = 0;
 
@@ -309,6 +318,21 @@ export function onLayerAssetIndexReady(cb: () => void): () => void {
   };
 }
 
+/**
+ * 索引載入失敗時通知（只靠索引的 PMTiles 圖層要在這時標失敗，不能一直等下去變空圖）。
+ * 已失敗時於下一個 microtask 呼叫。回傳取消函式。
+ */
+export function onLayerAssetIndexFailed(cb: () => void): () => void {
+  let active = true;
+  const fire = () => { if (active) cb(); };
+  if (state.status === "failed") queueMicrotask(fire);
+  else failedListeners.add(fire);
+  return () => {
+    active = false;
+    failedListeners.delete(fire);
+  };
+}
+
 const loadOnce = cachedOnce<LayerAssetIndex>(() => {
   const base = layerAssetBase();
   state = { status: "loading" };
@@ -333,6 +357,11 @@ const loadOnce = cachedOnce<LayerAssetIndex>(() => {
       state = { status: "failed", error: error instanceof Error ? error.message : String(error) };
       bumpStore();
       console.warn("[layer-asset-index] 載入失敗，遷移清單內的圖層改用部署時版本：", error);
+      const failed = [...failedListeners];
+      failedListeners.clear();
+      for (const l of failed) {
+        try { l(); } catch (e) { console.warn("[layer-asset-index] failed listener 失敗：", e); }
+      }
       throw error;
     },
   );
@@ -346,10 +375,13 @@ export async function loadLayerAssetIndex(): Promise<void> {
   try { await loadOnce(); } catch { /* 狀態已記在 state，resolver 走 fallback／error */ }
 }
 
-/** 其他國家的分片：索引 ready 後才可呼叫；已載入的不重抓。失敗時拋出，不影響已載入的資料。 */
+/**
+ * 其他國家的分片：索引 ready 後才可呼叫；已載入的不重抓；根指標沒有這個國家（還沒發布）→ no-op。
+ * 分片本身載入失敗時拋出，不影響已載入的資料。
+ */
 export async function loadLayerAssetShard(country: string): Promise<void> {
   await loadLayerAssetIndex();
-  if (state.status !== "ready" || state.index.shards[country]) return;
+  if (state.status !== "ready" || state.index.shards[country] || !state.root.shards[country]) return;
   const shard = await fetchLayerAssetShard(state.base, state.root, country);
   const index = mergeShards({ ...state.index.shards, [country]: shard }, state.index.generated_at);
   state = { ...state, index, legacy: legacyMapOf(index) };
@@ -360,6 +392,7 @@ export async function loadLayerAssetShard(country: string): Promise<void> {
 export function resetLayerAssetIndex(): void {
   loadOnce.invalidate();
   readyListeners.clear();
+  failedListeners.clear();
   state = { status: "idle" };
   layerStatus.clear();
   bumpStore();
