@@ -115,8 +115,10 @@ afterEach(() => {
 });
 
 describe("layerAssetIndex resolver", () => {
-  it("遷移清單只有兩筆試點 key", () => {
-    expect([...MIGRATED_ASSET_KEYS].sort()).toEqual([PMTILES_KEY, GEOJSON_KEY].sort());
+  it("遷移清單＝舊 layers/v1 兩筆＋發布線試點兩筆（海洋污染、公路災害）", () => {
+    expect([...MIGRATED_ASSET_KEYS].sort()).toEqual(
+      [PMTILES_KEY, GEOJSON_KEY, "./marine/marine_pollution_incidents.geojson", "./hazards/highway_disaster_history.pmtiles"].sort(),
+    );
   });
 
   it("索引尚未載入：遷移清單內 → fallback（帶理由）；清單外 → legacy 原樣", () => {
@@ -426,8 +428,7 @@ describe("v2 索引：正常、換版、退版", () => {
     expect(byLegacy.source).toBe("cdn");
     expect(byId.url).toBe(`${BASE}${MARINE_PATH_V2}`);
     expect(byLegacy.url).toBe(byId.url);
-    // 不在遷移清單的 legacy_url 也由索引換源（發布到索引就生效，不必再發網站版本）
-    expect(MIGRATED_ASSET_KEYS.has(MARINE_LEGACY)).toBe(false);
+    // 換源只看索引的 legacy_url（上面 byLegacy 已驗）；遷移清單只決定索引失敗時是否退回部署版並提示
 
     const entryOfLayer = getLayerAssetEntry("marinePollutionIncidents");
     expect(entryOfLayer?.asset_id).toBe("marine_pollution_incidents");
