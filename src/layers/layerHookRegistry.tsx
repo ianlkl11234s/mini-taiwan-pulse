@@ -84,6 +84,7 @@ import {
   HillshadeHost, GibsNightLightsHost, SlopeVectorHost, AspectVectorHost, CwaImageryHost,
   AqiImageryHost, AqiStationsHost, MicroSensorsHost,
 } from "./hosts/imageryHosts";
+import { OperaDistAlertHost, OperaDistAnnualHost } from "./hosts/operaDistHosts";
 import {
   RailTracksHost, H3PopulationHost, PopCountHost, IndicatorsHost,
   SocioeconomicHost, SpatialEconomyHost, YoubikeHost,
@@ -346,6 +347,9 @@ export const LAYER_HOOK_REGISTRY: readonly LayerHookEntry[] = slottedList<LayerH
   // ── 地形 raster / 坡度坡向 / 氣象空品影像（L1264-1306）──
   { id: "useStaticRasterLayer:hillshade", keys: ["hillshade"], Host: HillshadeHost },
   { id: "useGibsNightLightsLayer", keys: ["gibsNightLights"], Host: GibsNightLightsHost },
+  // 衛星植被擾動（實驗，站主限定）：NASA OPERA DIST 兩個 GIBS raster（2026-12-09）
+  { id: "useOperaDistGibsLayer:annual", keys: ["operaDistAnnual"], Host: OperaDistAnnualHost },
+  { id: "useOperaDistGibsLayer:alert", keys: ["operaDistAlert"], Host: OperaDistAlertHost },
   { id: "useSlopeVectorLayer", keys: ["slopeVector"], Host: SlopeVectorHost },
   { id: "useAspectVectorLayer", keys: ["aspectVector"], Host: AspectVectorHost },
   {

@@ -748,6 +748,7 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     "雙北大眾運輸可及性",
     "雙北國道逐車模擬",
     "30 天地圖挑戰",
+    "衛星植被擾動（實驗）",
   ],
 };
 
@@ -2839,6 +2840,13 @@ const THEME_CATALOG: ThemeDef[] = [
       title: "Day 23 味覺 Taste",
       layers: [fromManifest("mapchallengeDay23TasteTerms"), fromManifest("mapchallengeDay23TasteVariants"), fromManifest("mapchallengeDay23TastePlaces"), fromManifest("mapchallengeDay23TasteForeign"), fromManifest("mapchallengeDay23TasteKr"), fromManifest("mapchallengeDay23TasteGb"), fromManifest("mapchallengeDay23TasteJp")],
     }],
+  },
+  {
+    // 衛星植被擾動（實驗，2026-12-09）：NASA OPERA DIST 植被擾動，站主限定（manifest topics OWNER_ONLY；只是 UI 鎖，圖磚是 NASA 公開網址）。
+    title: "衛星植被擾動（實驗）",
+    country: "SIM",
+    defaultCollapsed: true,
+    groups: [{ title: "植被擾動 Vegetation Disturbance", layers: [fromManifest("operaDistAnnual"), fromManifest("operaDistAlert"), fromManifest("operaDistEvents"), fromManifest("operaDistQuake")] }],
   },
 
   // ───────────────────────────────────────────────────────────────
@@ -6748,6 +6756,7 @@ const THEME_MACRO_GROUPS: Readonly<Record<ThemeScope, Readonly<Record<string, La
     "雙北大眾運輸可及性": "city",
     "雙北國道逐車模擬": "city",
     "30 天地圖挑戰": "city",
+    "衛星植被擾動（實驗）": "environment",
   },
 };
 
@@ -7269,6 +7278,7 @@ const THEME_NAMES: Readonly<Record<ThemeScope, Readonly<Record<string, ThemeName
     "雙北大眾運輸可及性": { zh: "雙北大眾運輸可及性", sub: "Taipei Transit Access" },
     "雙北國道逐車模擬": { zh: "雙北國道逐車模擬", sub: "Freeway Vehicles" },
     "30 天地圖挑戰": { zh: "30 天地圖挑戰", sub: "30-Day Map Challenge" },
+    "衛星植被擾動（實驗）": { zh: "衛星植被擾動（實驗）", sub: "Satellite Vegetation Disturbance" },
   },
 };
 

@@ -89,6 +89,8 @@ export const REP_POINT_LAYERS: readonly RepPointLayer[] = [
   // G53 批 2／3（2026-11-10）：污染管制區多為單筆地號小面 → 預設點；代表點檔 z4–12
   R({ key: "pollutionControlZones", sourceId: "pollution-control-zones", file: "environment/pollution_control_zones_202611_points.pmtiles", sourceLayer: "pollution_control_zones_points", count: 7803, def: "point", maxzoom: 12 }),
   // G53 批 2／3（2026-11-10）：事件型崩塌 4.4 萬小面 → 預設點、拉遠熱區；代表點檔 z4–12 未抽稀
+  // 衛星植被擾動（實驗，2026-12-09）：48 萬事件面多為小塊 → 預設點、拉遠熱區；代表點檔 z4–12；年份等篩選沿用面子圖層 filter
+  R({ key: "operaDistEvents", sourceId: "opera-dist-events", file: "hazards/opera_dist_veg_events_tw_2023_2025_points.pmtiles", sourceLayer: "opera_dist_events_points", count: 483_137, def: "point", maxzoom: 12, heatIntensity: 0.3 }),
   R({ key: "landslideEventCatalog", sourceId: "landslide-event-catalog", file: "hazards/landslide_event_catalog_093_114_points.pmtiles", sourceLayer: "landslide_event_catalog_points", count: 43_779, def: "point", maxzoom: 12, heatIntensity: 1.5 }),
   // 台灣圖層延伸 B3（2026-11-20）：一級生態檢核區面積合計約台灣陸域六成 → 拉遠代表點、面 z8 起；預設面
   R({ key: "swcEcoCheckZones", sourceId: "swc-eco-check-zones", file: "hazards/swc_eco_check_zones_159097_points.pmtiles", sourceLayer: "swc_eco_check_zones_points", count: 2_173, def: "polygon" }),

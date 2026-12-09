@@ -5,8 +5,7 @@ import type { GisLayerEntry } from "../../map/gisClickRegistry";
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("AT", n)。 */
 export const AT_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry[]>> = {
   1: [
-  // 奧地利（2026-12-05，50 層）：點、線在前，面最後（行政界最後）
-  { layers: ["at-functional-districts-court-line", "at-functional-districts-labour-line", "at-functional-districts-court-fill", "at-functional-districts-labour-fill"], type: "atFunctionalDistricts" },
+  // 奧地利（2026-12-05，50 層）：點、線在前，面最後（功能區劃面在面群最前、行政界最後；法院／勞動市場區的面蓋全國，不可排在 POI 前）
   { layers: ["at-places-circle"], type: "atPlaces" },
   { layers: ["at-wien-transit-stops-circle"], type: "atWienTransitStops" },
   { layers: ["at-transit-stops-osm-rail-circle", "at-transit-stops-osm-tram-circle", "at-transit-stops-osm-bus-circle"], type: "atTransitStopsOsm" },
@@ -48,6 +47,7 @@ export const AT_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   { layers: ["at-cemeteries-circle", "at-cemeteries-area-fill"], type: "atCemeteries" },
   { layers: ["at-wien-public-amenities-water-circle", "at-wien-public-amenities-toilets-circle", "at-wien-public-amenities-playgrounds-circle"], type: "atWienPublicAmenities" },
   { layers: ["at-wien-waste-collection-circle", "at-wien-waste-problem-circle"], type: "atWienWaste" },
+  { layers: ["at-functional-districts-court-line", "at-functional-districts-labour-line", "at-functional-districts-court-fill", "at-functional-districts-labour-fill"], type: "atFunctionalDistricts" },
   { layers: ["at-population-gemeinde-fill"], type: "atPopulation" },
   { layers: ["at-industrial-sites-fill"], type: "atIndustrialSites" },
   { layers: ["at-water-protection-fill"], type: "atWaterProtection" },

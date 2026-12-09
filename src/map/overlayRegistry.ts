@@ -262,6 +262,12 @@ import {
 import { canopyGiantDistColorExpr } from "../data/canopyGiantsTypes";
 import { urbanFormGridColorExpr, urbanFormGridOpacityExpr } from "../data/urbanFormGridTypes";
 import { resolveUrbanHeatMode, urbanHeatRasterColor } from "../data/urbanHeatTypes";
+import {
+  OPERA_DIST_ATTRIBUTION, OPERA_DIST_EVENTS_MAXZOOM, OPERA_DIST_EVENTS_MINZOOM, OPERA_DIST_EVENTS_SOURCE_LAYER, OPERA_DIST_EVENTS_URL,
+  OPERA_DIST_QUAKE_IMAGERY, OPERA_DIST_QUAKE_IMAGERY_DEFAULT, OPERA_DIST_QUAKE_IMAGERY_MAXZOOM, OPERA_DIST_QUAKE_IMAGERY_MINZOOM,
+  OPERA_DIST_QUAKE_MAXZOOM, OPERA_DIST_QUAKE_MINZOOM, OPERA_DIST_QUAKE_SOURCE_LAYER, OPERA_DIST_QUAKE_URL, OPERA_DIST_S2_ATTRIBUTION,
+  operaDistEventsFilter, operaDistRecoveryColorExpr, operaDistSeverityColorExpr,
+} from "../data/operaDistTypes";
 import { isobathBandColorExpr, isobathLineColorExpr } from "../data/isobathTypes";
 import { urbanZoningColorExpr, URBAN_ZONING_CATEGORIES } from "../data/urbanZoningTypes";
 import { nonUrbanZoningColorExpr, nonUrbanZoningCodeFilter } from "../data/nonUrbanZoningTypes";
@@ -1474,6 +1480,22 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
         },
       },
     ],
+  },
+
+  // ── 衛星植被擾動（實驗）：花蓮 0403 地震 太魯閣 Sentinel-2 真彩底圖（operaDistQuake 的第一個 config）──
+  // 同 key 兩個 config：這裡的 raster 放 registry 前段（同 urbanHeat：raster 晚加會蓋掉 POI），恢復級距面另在 ATLAS_OVERLAYS。
+  // 影像選單 operaDistQuakeImageryIdx 換檔（sourceUrlByParam：before／after／now 三檔 zoom 相同）；raster PMTiles 不填 sourceLayer。
+  {
+    id: "operaDistQuake",
+    sourceUrl: OPERA_DIST_QUAKE_IMAGERY.find((i) => i.value === OPERA_DIST_QUAKE_IMAGERY_DEFAULT)!.url,
+    sourceUrlByParam: { param: "operaDistQuakeImageryIdx", urls: OPERA_DIST_QUAKE_IMAGERY.map((i) => i.url) },
+    sourceId: "opera-dist-quake-s2",
+    attribution: OPERA_DIST_S2_ATTRIBUTION,
+    pmtiles: { minzoom: OPERA_DIST_QUAKE_IMAGERY_MINZOOM, maxzoom: OPERA_DIST_QUAKE_IMAGERY_MAXZOOM },
+    layers: [{
+      suffix: "raster", type: "raster",
+      paint: () => ({ "raster-opacity": 1, "raster-fade-duration": 0 }),
+    }],
   },
 
   // ── 🌊 海底等深線 Isobath（GEBCO 2025 15″ 網格，Public Domain）──
@@ -12475,6 +12497,20 @@ const ATLAS_OVERLAYS: OverlayConfig[] = [
   // ── 台灣圖層待辦池第二＋三批 G53 批 2／3（2026-11-10）──
   ...tedsGridEmissionsOverlays(),
   {
+    // 衛星植被擾動（實驗）全台事件面：z8 起（代表點 companion 自動產生、預設點＋熱區）；年份／強度／開始月份／最短天數篩選放在面子圖層，companion 沿用
+    id: "operaDistEvents", sourceUrl: OPERA_DIST_EVENTS_URL, sourceId: "opera-dist-events",
+    pmtiles: { sourceLayer: OPERA_DIST_EVENTS_SOURCE_LAYER, minzoom: OPERA_DIST_EVENTS_MINZOOM, maxzoom: OPERA_DIST_EVENTS_MAXZOOM },
+    attribution: OPERA_DIST_ATTRIBUTION, rebuildOnParamChange: ["fill", "outline"],
+    layers: polygonLayers("operaDistEvents", operaDistSeverityColorExpr(), 0.7, undefined, operaDistEventsFilter),
+  },
+  {
+    // 花蓮 0403 地震崩塌塊（operaDistQuake 第二個 config，疊在前段的 Sentinel-2 底圖上）：依恢復級距上色
+    id: "operaDistQuake", sourceUrl: OPERA_DIST_QUAKE_URL, sourceId: "opera-dist-quake",
+    pmtiles: { sourceLayer: OPERA_DIST_QUAKE_SOURCE_LAYER, minzoom: OPERA_DIST_QUAKE_MINZOOM, maxzoom: OPERA_DIST_QUAKE_MAXZOOM },
+    attribution: OPERA_DIST_ATTRIBUTION,
+    layers: polygonLayers("operaDistQuake", operaDistRecoveryColorExpr(), 0.6),
+  },
+  {
     // 事件型崩塌：面 z10 起（代表點 companion 自動產生、預設點＋熱區）；年度＋事件類型篩選放在面子圖層，companion 沿用
     id: "landslideEventCatalog", sourceUrl: "./hazards/landslide_event_catalog_093_114.pmtiles", sourceId: "landslide-event-catalog",
     pmtiles: { sourceLayer: "landslide_event_catalog", minzoom: 10, maxzoom: 14 },
@@ -13276,7 +13312,7 @@ OVERLAY_REGISTRY.push(
       // 接觸帶：獨立要素的線（LINE_TIERS 登記，不當面外框正規化）；開關＝透明度 0／1，不重建
       { suffix: "contact", type: "line", filter: mapchallengeDay15ContactFilter(), paint: (_isDark, p) => ({
         "line-color": MAPCHALLENGE_DAY15_CONTACT_COLOR, "line-width": 1.2,
-        "line-opacity": (p?.mapchallengeDay15QuadrantContact ?? 1) !== 0 ? 0.9 : 0,
+        "line-opacity": (p?.mapchallengeDay15QuadrantContact ?? 1) !== 0 ? 0.9 * mapchallengeDay15Opacity("mapchallengeDay15Quadrant", p) : 0,
       }) },
     ],
   },

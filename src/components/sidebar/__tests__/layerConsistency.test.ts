@@ -244,6 +244,9 @@ const NO_POPUP_LEDGER = new Set([
   "gibsSnowCover", "jmaRiskFlood", "jmaKosa",
   // GIBS 衛星夜光：上游已上色的年度合成 raster（無數值通道、無 feature），只能看不能量化
   "gibsNightLights",
+  // 衛星植被擾動（實驗）：NASA OPERA DIST 兩個 GIBS raster，上游已上色的調色盤 PNG（無數值通道、無 feature）；
+  // 類別看圖例，可點的事件面另有 operaDistEvents（2026-12-09）
+  "operaDistAnnual", "operaDistAlert",
   // 溫度波：不是 raster 而是 Three.js mesh（無 raycast）；同一份 RPC 的 2D 雙生層
   // temperature-grid-fill 已可點 → 「3D 模式是否也要能點」是 EDGE，待 owner 拍板
   "temperatureWave",
@@ -390,7 +393,8 @@ describe("manifest 完整性：必要欄有真值", () => {
       problems,
       `這些 manifest entry 的欄位是空殼：\n  ${problems.join("\n  ")}\n` +
       `→ 去 src/data/layerManifest.ts 補真值。欄位「不存在」由 tsc 擋（TS2741），` +
-      `本條擋的是「填了但等於沒填」。`,
+      `本條擋的是「填了但等於沒填」。\n` +
+      `新圖層另須在 pulse-data registry 建條目並寫更新契約（runner／detect／cadence 或 recheck），見 CLAUDE.md §5b。`,
     ).toEqual([]);
   });
 });

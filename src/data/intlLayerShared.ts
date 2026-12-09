@@ -216,6 +216,19 @@ export function phFileSpecs<K extends string>(spec: PhLayerSpec<K>): PhLayerSpec
 
 
 /** 多選「其他」選項的固定 id（有 `otherLabel` 的層才有）。 */
+/**
+ * lineWidth 的 key 必須是子圖層 getter 實際輸出的值（lineWidthExpr 直接拿 part.cat.expr 比對，不經 cats 解析）。
+ * 規格常用「類別 id」寫寬度；這裡把類別 id 展開成該類別的 values，其餘 key 原樣保留。
+ */
+export function lineWidthByCatValues(cats: readonly PhCat[], byCatId: Readonly<Record<string, readonly [number, number]>>): Record<string, [number, number]> {
+  const out: Record<string, [number, number]> = {};
+  for (const [id, w] of Object.entries(byCatId)) {
+    const cat = cats.find((c) => c.id === id);
+    for (const v of cat ? cat.values : [id]) out[v] = [w[0], w[1]];
+  }
+  return out;
+}
+
 export const PH_CAT_OTHER_ID = "other_brand";
 /** 類別多選選項 id（宣告順序＝bitmask；有 `otherLabel` 者最後加「其他」）。 */
 export const phCatOptionIds = (spec: Pick<PhLayerSpec<string>, "cats" | "otherLabel">): string[] =>

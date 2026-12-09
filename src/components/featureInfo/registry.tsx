@@ -64,6 +64,7 @@ import { FreewayTdcsSimPanel } from "./freewayTdcsSimPanels";
 import { CountyMigrationFlowsPanel } from "./countyMigrationPanels";
 import { MapchallengeDay04FacilityPanel, MapchallengeDay19ComplaintsPanel, MapchallengeDay19PotentialPanel, MapchallengeDay19PenaltiesPanel, MapchallengeDay21OsmRoadsPanel, MapchallengeDay23TasteTermsPanel, MapchallengeDay23TastePlacesPanel, MapchallengeDay23TasteForeignPanel, MapchallengeDay23TasteKrPanel, MapchallengeDay23TasteGbPanel, MapchallengeDay23TasteJpPanel, MapchallengeDay23TasteVariantsPanel, MapchallengeDay04OverlapPanel, MapchallengeDay04PopulationPanel, MapchallengeDay04ScaleTcChPanel, MapchallengeDay05SeaViewPanel, MapchallengeDay05SeaViewRunsPanel, MapchallengeDay06CoastPanel, MapchallengeDay06LighthousesPanel, MapchallengeDay06Taipei1932Panel, MapchallengeDay06Temples1921Panel, MapchallengeDay08AccessPanel, MapchallengeDay08ParksPanel, MapchallengeDay08SitesPanel, MapchallengeDay09UrbanRuralPanel, MapchallengeDay17DarkRoadsPanel, MapchallengeDay17DarkSkyPanel, MapchallengeDay17LedSharePanel } from "./mapchallengePanels";
 import { MapchallengeDay15EcoPanel, MapchallengeDay15HumanPanel, MapchallengeDay15QuadrantPanel } from "./mapchallengeDay15Panels";
+import { OperaDistEventsPanel, OperaDistQuakePanel } from "./operaDistPanels";
 import { TransitAccessGridPanel, TransitAccessPlaybackPanel } from "./transitAccessPanels";
 import { OsmBridgeCarrierPanel, OsmBridgeFootprintPanel, OfficialBridgeNewTaipeiPanel, BssNationalBridgePreviewPanel, BridgeComparisonNewTaipeiPanel, TainanBridgeInspectionsPanel, OfficialBridgeHsinchuPanel, TaipeiRoadTunnelPanel, TainanRoadTunnelPanel, ChanghuaTrafficSignalPanel } from "./networkStructuresPanels";
 import {
@@ -475,6 +476,8 @@ export const PANEL_REGISTRY: Partial<Record<FeatureInfo["layerType"], FC<PanelPr
   mapchallengeDay15Human: MapchallengeDay15HumanPanel,
   mapchallengeDay15Eco: MapchallengeDay15EcoPanel,
   mapchallengeDay15Quadrant: MapchallengeDay15QuadrantPanel,
+  operaDistEvents: OperaDistEventsPanel,
+  operaDistQuake: OperaDistQuakePanel,
   mapchallengeDay21OsmRoads: MapchallengeDay21OsmRoadsPanel,
   mapchallengeDay23TasteTerms: MapchallengeDay23TasteTermsPanel,
   mapchallengeDay23TasteVariants: MapchallengeDay23TasteVariantsPanel,
@@ -1001,6 +1004,8 @@ export const HEADER_LABELS = extensibleRecord("featureHeaderLabels", {
   mapchallengeDay15Human: "人類活動強度",
   mapchallengeDay15Eco: "森林棲地完整性",
   mapchallengeDay15Quadrant: "四象限與接觸帶",
+  operaDistEvents: "全台植被擾動事件",
+  operaDistQuake: "花蓮 0403 地震崩塌與恢復",
   mapchallengeDay21OsmRoads: "道路畫進 OSM 的年份",
   mapchallengeDay23TasteTerms: "小吃店名分布",
   mapchallengeDay23TasteVariants: "同物異字",
