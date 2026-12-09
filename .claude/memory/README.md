@@ -126,6 +126,21 @@ Release matrix 的最小格式：
 | **專案總表（現況入口）** | [`docs/PROJECTS.md`](../../docs/PROJECTS.md) | 做到一半的專案總覽（一列一專案，只放指標） | 狀態、Tier、下一步、正本連結；收尾時更新 |
 | **跨 repo SSOT** | `taipei-gis-analytics/docs/{handoff,adr}/` | 資料契約 + 決策紀錄 | Handoff（下游要接的） + ADR（決策） |
 
+### 先問「怎麼保證會發生」（2026-12-05 使用者拍板）
+
+同一條規則散在多處、又只是文字，是反覆犯錯的主因（盤點：ctx-handoff 規則 347 條，≥5 次的 49 條中 29 條沒有任何機制擋）。寫任何規則或教訓前，先依「強度」由強到弱找去處，停在第一個可行的：
+
+| 性質 | 去處 | 例 |
+|---|---|---|
+| 一定要發生／一定不能發生 | **hook 或腳本**（錯誤訊息直接寫怎麼改） | workflow-guard 擋 `gh pr merge`、worktree 內 cd、Agent 沒帶 model；`pr-land`、`pulse-facts`、`wt-sweep` |
+| 某類任務的步驟 | **skill**（把關卡寫成必經步驟） | pulse-layer-release 第 8 階段「合併前看圖關卡」 |
+| 每次都要知道的短規則 | **CLAUDE.md**（全域／GIS／mini 只寫一處，其他層用一行指標） | 回答語言、須使用者拍板的動作 |
+| 事實、偏好、接手指標 | **記憶**（下方判斷樹） | 站主偏好、status-ref、外部系統坑 |
+
+- **ctx-handoff（shark-tank 背景整理）是收件匣**：自動累積，不當正本。規則被 hook／腳本／skill 收編後，把名稱加進 `~/.claude-migu/mods/shark-tank/hooks/handoff-core.ts` 的 `INJECT_SKIP_RULES`，開場不再重複帶入。
+- `INCIDENTS.md`、`REFLECTIONS.md` 只存檔不預載；找教訓從 [`docs/LESSONS.md`](../../docs/LESSONS.md) 索引進。
+- 已有機器擋的規則，其他文件只留一行指標，不重抄全文。
+
 ### 分工判斷樹
 
 新記憶進來時問自己：
@@ -150,6 +165,7 @@ Release matrix 的最小格式：
 1. **備份**：個人 memory 目錄整份 `cp -p` 到 `memory/_archive/originals-<YYYYMMDD>/`（含 `ctx-handoff.md`、所有 `*-status-ref.md`、`MEMORY.md`；data-collectors 的 ctx-handoff 放子資料夾）。
 2. **status-ref**：逐檔對照 [`docs/PROJECTS.md`](../../docs/PROJECTS.md) 與 [BACKLOG.md](BACKLOG.md)（讀 `origin/develop` 版）。已上線結案 → 搬 `_archive/`、檔首加一行歸檔原因與正本，MEMORY.md 改成歸檔表一行；進行中 → 精簡成「狀態一句＋正本連結＋只存在這裡的使用者決定」。不確定的保留原狀。
 3. **ctx-handoff**：保持 `## 記憶`／`## 規則` 結構與 `[project]`／`[reference]`／`[user]`／`[feedback]` 前綴（由 shark-tank mod 解析）。合併重複、已被正本完整收錄的改成一行指標、更新過時狀態；規則合併同義條、每條「根據」留 2–3 條代表。寫回前確認背景 mod 沒有同時追加。
+   - **升級**：次數 ≥20 的規則逐條判斷能否改成 hook／腳本／skill 必經步驟（見上方「先問怎麼保證會發生」）；做了就加進 `INJECT_SKIP_RULES`，在 PR 描述列出。新檢查要先在原本那個錯誤形狀上擋下過一次才算數。
 4. **功能文件待辦**：`docs/features/**` 若又長出待辦清單，仍有效的搬進 BACKLOG 對應主題群（標 Tier、附原檔連結），原檔封存到 `docs/archive/<日期>/`（連結一併改）。
 5. **〔待勾選〕**：已完成但查不到證據、過時、過小的項目，不自行關閉，列進 BACKLOG「待勾選」段讓使用者勾。
 6. MEMORY.md 每行一個指標；最後在 PROJECTS「最後盤點」與 journal 留一行。

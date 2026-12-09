@@ -68,3 +68,22 @@ jobs:
             --data-urlencode "chat_id=${TG_CHAT}" \
             --data-urlencode "text=🟡 ${MSG}（超過時整站含 /blog 會在 UTC 00:00／台灣 08:00 前回錯誤）${RUN_URL}" \
             --data-urlencode "disable_web_page_preview=true"
+      # Slack 雙發：步驟名稱不可以 Telegram 開頭（上面 Notified today 以此判斷是否已通知）；失敗不影響 job
+      - name: Slack（當日第一次超過門檻）
+        if: ${{ !cancelled() && steps.usage.outputs.status == 'over-new' }}
+        continue-on-error: true
+        env:
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          SLACK_CHANNEL: ${{ vars.SLACK_CHANNEL_ALERT || 'pulse-紅燈' }}
+          MSG: ${{ steps.usage.outputs.message }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "${SLACK_BOT_TOKEN:-}" ]; then exit 0; fi
+          text="🟡 ${MSG}（超過時整站含 /blog 會在 UTC 00:00／台灣 08:00 前回錯誤）${RUN_URL}"
+          text="${text//&/&amp;}"; text="${text//</&lt;}"; text="${text//>/&gt;}"
+          jq -n --arg c "#${SLACK_CHANNEL}" --arg t "$text" '{channel:$c,text:$t}' |
+            curl -sS --max-time 20 -X POST https://slack.com/api/chat.postMessage \
+              -H "Authorization: Bearer ${SLACK_BOT_TOKEN}" -H "Content-Type: application/json; charset=utf-8" \
+              --data @- -o /tmp/slack_resp.json 2>/dev/null \
+            && jq -e '.ok == true' /tmp/slack_resp.json >/dev/null \
+            || echo "::warning::Slack 發送失敗（已忽略）"

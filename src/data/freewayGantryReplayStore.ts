@@ -10,7 +10,8 @@ export type FreewayGantryStatus =
   /** 時間軸這天沒有資料檔（範圍外、來源缺檔，或今天還沒出） */
   | { state: "noData"; date: string }
   | { state: "ready"; date: string }
-  | { state: "error"; message: string };
+  /** date＝選定那天的下載失敗（index 已讀到）；沒有 date＝index／路網讀取失敗 */
+  | { state: "error"; message: string; date?: string };
 
 interface Snapshot {
   status: FreewayGantryStatus;

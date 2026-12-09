@@ -118,14 +118,14 @@ changes ──┬─ quick（lint → 樣式盤點 → coral → worker → 監�
 - `check:warehouse-gate`（AG-13）：`docs/features/general-analysis/layer-status.csv` 的 `warehouse_status=missing`（沒入倉也沒標 DISPLAY_ONLY）只准比 PR base 少。pulse-data 是私有 repo，CI 讀不到登記簿，所以比 mini 內由登記簿產生、且 `layerStatusCoverage.test.ts` 強制與 manifest 同步的 CSV。只動文件的 PR 不會改到 CSV。
 - `check:asset-refs`（ASSET-1）：前端字面引用的資料檔都要在 `deploy/public-assets.lock.json`；既有例外在 `deploy/public-assets-not-in-lock.txt`（只減不增）。不連網。
 
-**排程（都只在 develop 上的檔生效；失敗 exit 1，由 `schedule-watch.yml` 去抖後發 Telegram）**
+**排程（都只在 develop 上的檔生效；失敗 exit 1，由 `schedule-watch.yml` 去抖後發 Telegram，有 `SLACK_BOT_TOKEN` secret 時同時發 Slack `#pulse-紅燈`〔repo variable `SLACK_CHANNEL_ALERT` 可覆寫〕，Slack 失敗不影響 Telegram）**
 
 | workflow | 頻率 | 檢查 | 通知門檻 |
 |---|---|---|---|
 | `site-watch` | 每 30 分 | 首頁 200＋標記、main-*.js、主站 PMTiles Range 206、R2 lock 資產 Range 206（`scripts/monitor/site-health.mjs`） | 連續 2 次 |
 | `rotating-freshness` | 每小時 | R2 climate manifest `generated_at` ≤ 12 小時（烤圖每 6 小時，門檻＝漏兩版）。GFW 刻意停更不查 | 1 次 |
 | `asset-lock-audit` | 每日 05:17 | lock 全部 HEAD 比 bytes、每日輪替 6 筆比 sha256、lock 外被引用且 R2 供應中（`scripts/monitor/audit_asset_lock.py`；lock 與引用以 master 為準） | 1 次 |
-| `workers-usage` | 每 2 小時 | Cloudflare Workers 當日（UTC）請求 > 10 萬的 6 成 → 自己發 Telegram、每 UTC 日一次；查詢失敗才走 schedule-watch（`scripts/monitor/workers-usage.mjs`，需 `CF_ANALYTICS_API_TOKEN`） | 連續 2 次 |
+| `workers-usage` | 每 2 小時 | Cloudflare Workers 當日（UTC）請求 > 10 萬的 6 成 → 自己發 Telegram（另有 Slack 步驟雙發）、每 UTC 日一次；查詢失敗才走 schedule-watch（`scripts/monitor/workers-usage.mjs`，需 `CF_ANALYTICS_API_TOKEN`） | 連續 2 次 |
 
 - 監測腳本的單元測試在 `npm run check:monitor`（含 `notify-schedule-failure/test-decide.sh`）。
 - **限制**：GitHub 排程常延遲或略過（sync-rotating 實測 99 小時只跑 17 次），「多久內收到通知」沒有保證；要準時就把同一支腳本搬到 pulse-host cron。

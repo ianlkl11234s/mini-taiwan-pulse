@@ -20,6 +20,10 @@ import type { EeDataKey } from "./ee/keys";
 import type { NlDataKey } from "./nl/keys";
 import type { ChDataKey } from "./ch/keys";
 import type { LuDataKey } from "./lu/keys";
+import type { AtDataKey } from "./at/keys";
+import type { FiDataKey } from "./fi/keys";
+import type { DkDataKey } from "./dk/keys";
+import type { FrLayerKey } from "./fr/keys";
 export type PackLayerKey =
   | never
   | CnLayerKey
@@ -36,7 +40,11 @@ export type PackLayerKey =
   | EeDataKey
   | NlDataKey
   | ChDataKey
-  | LuDataKey;
+  | LuDataKey
+  | FrLayerKey
+  | AtDataKey
+  | FiDataKey
+  | DkDataKey;
 
 import type { CnPopupType } from "./cn/popupTypes";
 import type { GbPopupType } from "./gb/popupTypes";
@@ -53,6 +61,10 @@ import type { EePopupType } from "./ee/popupTypes";
 import type { NlPopupType } from "./nl/popupTypes";
 import type { ChPopupType } from "./ch/popupTypes";
 import type { LuPopupType } from "./lu/popupTypes";
+import type { AtPopupType } from "./at/popupTypes";
+import type { FiPopupType } from "./fi/popupTypes";
+import type { DkPopupType } from "./dk/popupTypes";
+import type { FrPopupType } from "./fr/popupTypes";
 export type PackPopupType =
   | never
   | CnPopupType
@@ -69,4 +81,8 @@ export type PackPopupType =
   | EePopupType
   | NlPopupType
   | ChPopupType
-  | LuPopupType;
+  | LuPopupType
+  | FrPopupType
+  | AtPopupType
+  | FiPopupType
+  | DkPopupType;

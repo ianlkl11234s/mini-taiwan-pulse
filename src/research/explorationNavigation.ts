@@ -1,6 +1,7 @@
 import { STATISTICS_TAB_CHOROPLETH_LAYER_KEYS, THEMES } from "../components/sidebar/layerCatalog";
 import { allLayerKeys, layerCountryOf } from "../data/layerLookup";
 import type { CountryCode } from "../constants/countries";
+import { countryStore } from "../state/countryStore";
 
 export type ExplorationPanel = "layers" | "statistics" | "world" | "simulation";
 
@@ -14,6 +15,24 @@ export interface ExplorationTarget {
 export function requestLayerExploration(layerKeys?: string[]): void {
   if (typeof window === "undefined") return;
   window.dispatchEvent(new CustomEvent("pulse:explore-layers", { detail: Array.isArray(layerKeys) ? { layerKeys: layerKeys.filter(key => typeof key === "string") } : {} }));
+}
+
+/**
+ * 只同步國家主體、不開面板：AI 已收起左側 flyout 後再開他國圖層時，面板維持關閉，
+ * 但國家篩選與 map_context.country 仍要跟著圖層走（IconRailSidebar 的 explore 事件原本一併做這件事）。
+ */
+export function syncCountryForExploration(layerKeys: readonly string[]): void {
+  const country = panelForExplorationLayers(layerKeys).country;
+  if (country) countryStore.set(country);
+}
+
+/**
+ * 「只認最新一次」的閘門：begin() 回傳一個檢查函式，之後又有人 begin() 它就變 false。
+ * 用在非同步延遲後才動作的請求（例如等國家包載入完才開圖層），舊請求不得蓋掉使用者之後的導覽。
+ */
+export function createLatestRequestGate(): () => () => boolean {
+  let latest = 0;
+  return () => { const mine = ++latest; return () => mine === latest; };
 }
 
 export const COLLAPSE_SIDE_PANEL_EVENT = "pulse:collapse-side-panel";

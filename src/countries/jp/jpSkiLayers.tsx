@@ -1,12 +1,14 @@
 // 日本滑雪圖層（2026-12-01）：滑雪場範圍、滑雪道、纜車與索道（OSM，經 OpenSkiMap 整理）。
 // 規格在中性檔 data/skiLayerShared.ts（日韓共用）；本檔只放這國的 key、筆數、manifest、Host、圖例、popup、參數。
-import type { FC } from "react";
+import { useEffect, type FC } from "react";
 import { CableCar, MountainSnow, Snowflake, type LucideIcon } from "lucide-react";
 import type { LayerManifestEntry } from "../../data/layerManifest";
 import { layerName } from "../../data/layerManifest";
 import { phText, type PhLayerSpec } from "../../data/intlLayerShared";
 import { skiSourceInfo } from "../../data/skiLayerShared";
-import { JP_SKI_SPECS } from "./jpSkiSpecs";
+import { JP_SKI_SNOW_TOGGLE, JP_SKI_SPECS } from "./jpSkiSpecs";
+import { JpSkiSnowLegend, JpSkiSnowSection, useJpSkiSnow } from "./jpSkiSnowPanel";
+import { ensureJpSkiSnow, skiSnowOverride } from "./jpSkiSnowData";
 import { PhSpecLegend } from "../../components/legend/intlSpecLegend";
 import { makePhPanel } from "../../components/featureInfo/intlSpecPanel";
 import { usePhDataLayer } from "../../hooks/intlPhSpecLayers";
@@ -30,7 +32,7 @@ const META: Record<JpSkiKey, { zh: string; alt: string; icon: LucideIcon; topics
 export const JP_SKI_MANIFEST = Object.fromEntries(JP_SKI_SPECS.map((spec) => {
   const m = META[spec.key];
   const hasPoint = spec.parts.some((p) => p.geom === "point");
-  const kinds = ["multiSelect", "slider", ...(hasPoint ? ["slider"] : [])] as ("multiSelect" | "slider")[];
+  const kinds = ["multiSelect", ...(spec.key === "jpSkiAreas" ? ["toggle"] : []), "slider", ...(hasPoint ? ["slider"] : [])] as ("multiSelect" | "toggle" | "slider")[];
   return [spec.key, {
     key: spec.key,
     country: "JP", section: { theme: "運動休閒", group: "滑雪 Ski" },
@@ -51,9 +53,16 @@ export const JP_SKI_MANIFEST = Object.fromEntries(JP_SKI_SPECS.map((spec) => {
 
 
 export const JP_SKI_SOURCE_INFO = skiSourceInfo(JP_SKI_SPECS);
-export const JP_SKI_PANELS = Object.fromEntries(JP_SKI_SPECS.map((s) => [s.key, makePhPanel(s)])) as Record<JpSkiKey, FC<{ props: Record<string, unknown> }>>;
+export const JP_SKI_PANELS = Object.fromEntries(JP_SKI_SPECS.map((s) => [s.key, makePhPanel(s, s.key === "jpSkiAreas" ? JpSkiSnowSection : undefined)])) as Record<JpSkiKey, FC<{ props: Record<string, unknown> }>>;
 export const JP_SKI_HEADER_LABELS = Object.fromEntries(JP_SKI_SPECS.map((s) => [s.key, `${META[s.key].zh} ${META[s.key].alt}`])) as Record<JpSkiKey, string>;
-export const JP_SKI_LEGENDS = JP_SKI_SPECS.map((spec) => ({ id: spec.key, render: () => <PhSpecLegend spec={spec} /> }));
+/** 雪場範圍：開「依現在雪況上色」時改畫雪況圖例（圖例與地圖同步切換）。 */
+const SNOW_TITLE = `${META.jpSkiAreas.zh}`;
+export const JP_SKI_LEGENDS = JP_SKI_SPECS.map((spec) => ({
+  id: spec.key,
+  render: spec.key === "jpSkiAreas"
+    ? ({ overlayParams }: { overlayParams: Record<string, number> }) => (overlayParams[JP_SKI_SNOW_TOGGLE] ? <JpSkiSnowLegend title={SNOW_TITLE} /> : <PhSpecLegend spec={spec} />)
+    : () => <PhSpecLegend spec={spec} />,
+}));
 
 function makeHost(key: JpSkiKey): LayerHostComponent {
   const spec = BY_KEY[key];
@@ -61,7 +70,13 @@ function makeHost(key: JpSkiKey): LayerHostComponent {
   const Host: LayerHostComponent = ({ deps }) => {
     bumpHostRender(hookId);
     const p = useKeyOverlayParams(key);
-    usePhDataLayer(deps.mapRef, spec, deps.layerVisibility[key], p[`${key}Opacity`] ?? spec.opacity ?? 0.85, p[`${key}Scale`] ?? 1, deps.isDarkTheme, p[`${key}CategoryMask`]);
+    const visible = deps.layerVisibility[key];
+    const isAreas = key === "jpSkiAreas";
+    // 雪場範圍：開層就抓一次雪況 JSON（popup 要用）；上色開關開著才把顏色覆蓋接上圖磚
+    useEffect(() => { if (isAreas && visible) ensureJpSkiSnow(); }, [isAreas, visible]);
+    const snow = useJpSkiSnow();
+    const override = isAreas ? (p[JP_SKI_SNOW_TOGGLE] ? skiSnowOverride(snow) : null) : undefined;
+    usePhDataLayer(deps.mapRef, spec, visible, p[`${key}Opacity`] ?? spec.opacity ?? 0.85, p[`${key}Scale`] ?? 1, deps.isDarkTheme, p[`${key}CategoryMask`], undefined, override);
     return null;
   };
   return Host;

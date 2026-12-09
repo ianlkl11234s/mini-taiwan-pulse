@@ -2540,3 +2540,78 @@ DATA_SCOPE（12 assets＋coverage＋privacy boundary）／PRINCIPLES（wrap-up v
 
 - BACKLOG TWL-19、PROJECTS 有期限的事 12-04、INCIDENTS 12-03、STATUS 待發版。
 
+
+## 2026-12-04 舊 PR 整批合併（10 個）＋Taiwan.md 嵌入
+
+### What happened
+
+- 站主要「確認開著的 PR 能不能合」：10 個 PR 全部不能直接合（9 個衝突或位置錯、1 個 fork）。兩個 sonnet worker 合 develop、解衝突、逐項確認修正仍需要（#1250 拿掉已被 develop 改寫的震度一項），再由主 agent 依序 `pr-land --merge`：#1364、#1377、#1359、#1344、#1313、#1281、#1255、#1250、#1379，每次 develop CI 綠。#1100、#1010 關閉。
+- Taiwan.md（外部開源站）以 fork PR #1345 通知嵌入 `/embed`；fork 拿不到 S3 secret，`assets` 檢查永遠紅 → 原 commit 推到本 repo 分支重開 #1377（作者署名保留），GitHub 自動把 #1345 標成已合併。站主回覆：可嵌、署名 Migu、2026-08-06 快照永久保留 → #1379 登記 lock＋文件寫明。
+
+### Lessons
+
+- 落後很久的 PR，GitHub 顯示 CLEAN 也可能把 CHANGELOG 條目合進已發布段落（#1281 落進 v2.51.0）；判斷能不能合要用 `git merge-tree` 試合並看 CHANGELOG diff 位置。
+- 依序合多個 PR 時，每合一個，其餘幾乎都會在 CHANGELOG Unreleased 衝突；`npm run merge:develop`＋`tsc -b`＋push＋`pr-land --merge` 寫成一支腳本逐個跑，比派 worker 快。
+- 本機負載爆表（記憶體剩 121 MB，主因是 Bitdefender、Cursor、其他專案的 postgres）時兩個 worker 並行讓整批拖了約 6 小時；看到負載就先降到一個 worker。
+- 外部 fork PR：先 `gh pr view --json isCrossRepository`；可用 API 核准 workflow（`actions/runs/<id>/approve`），但需要 secret 的檢查仍會紅，改推本 repo 分支重開。
+
+### Memory output
+
+- PROJECTS「發版」列與最後盤點；本段。
+
+
+## 2026-12-04 道路挖掘接手驗收（mig 586、兩段載入、上游串合併）
+
+### What happened
+
+- 站主問 Day 11 封面圖壞了 → 改 `cover.jpg`（#1378）。想發版時發現 develop 含未驗收的道路挖掘 #1359，站主選「先不發」，並要我接手 12-04 驗收。
+- 驗收：VM 一天執行穩定（約 100 秒，高於 60 秒目標、低於 180 秒警報），RPC 全台 530–640 ms 超過 R1。站主授權 mig 586 → 輕量 308 ms；前端改兩段載入，順手修好代表點圖層 paint 運算式錯誤（#1381）。
+- 站主「1. ok」後依上游→下游合併：gp #285 → collectors #260（開 cross_layer_map、補 realtime_tables 抓取狀態表）→ analytics #522 → pulse-data #185 → mini #1381；S3 加 `archive-deep-270d:road_excavation`（110→111 條，備份 collectors #265）；VM 每分鐘監測關閉。高雄 27→3 筆待 12-05 複查。
+
+### Lessons
+
+- 「測試全綠」不代表圖層畫得出來：Mapbox 運算式錯誤只在瀏覽器 console 出現，驗收截圖前先看 console。
+- 大 jsonb 聚合不要在 `jsonb_agg(... ORDER BY)` 裡排序帶幾何的物件；先用窄 CTE 決定列與順序，再 join 回來組 feature。
+- 會讀 `.env` 的 DB 腳本被 secret-guard 擋時，寫成 scratchpad 腳本請站主 `!` 執行，輸出只留計時與筆數，順利。
+- 清 worktree 時搬移 `.env` 會被 secret-guard 擋，直接 `git worktree remove` 即可。
+
+### Memory output
+
+- INCIDENTS 12-04；本段；PROJECTS／BACKLOG 已在 #1382 更新。
+
+## 2026-12-05 Day 1 日本雪場×積雪收尾（v2.56.0、素材包）
+
+### What happened
+
+- 12-04 從規劃到上線一天完成：mini #1384、collectors #264（部署 pulse-host，JP_SKI_SNOW 每日 JST 07:00）、pulse-data #194、倉庫 20261204T085809Z（順帶組進其他 session 的 #188／#189），v2.56.0 由站主目視後回「發布」。
+- 12-05 依 Day 19 格式整理素材包（analytics topic-research＋正式站 9 張截圖），抽查酸ケ湯 566 cm 與二世古 popup 正確。
+
+### Lessons
+
+- 涵蓋範圍的說法要逐列計數再寫：G02 平年值網格原本說錯，實際是約北緯 34.7° 以南全無值。
+- Mapbox 密鋪網格出現細縫時，用 `fill-antialias: false` 解決。
+- 倉庫組裝遇到他人 PR 的欄位消失，先查來源 PR 與消費端再用 --accept，不直接放行。
+
+### Memory output
+
+- PROJECTS 30 天挑戰列、BACKLOG JPSNOW-1／2、本段。
+
+## 2026-12-05 啟動瘦身與知識整理
+
+### What happened
+
+- 站主說開場 context 掉到約 70%。查證後：視窗 400k，statusline 顯示的是剩餘比例（含 33k 壓縮保留）；開場約 78k。目標定為「少噪音、該觸發的 skill 觸發得到」，不是硬刪。
+- 改動：mini 本機設定停 3 個 plugin、關 9 個公司 skill；shark-tank 注入上限降到 3,000／3,000 並跳過 9 條已有機制把關的規則；MEMORY.md 歸檔 17 條；無頭實測開場 62.8k（互動模式待 /context 複核）。
+- 把常犯的錯改成機制：workflow-guard 擋直接 `gh pr merge`（改走 pr-land）與最外層 cd 到專案外；`wt-sweep` 唯讀分類＋備份後清 worktree（清掉 21 個）；背景 worker 回頭檢查提醒 hook；全域 skill ketchup、bro；verify-retro 加交付檢查與「重複錯升級」。
+- 合併：mini #1394（知識分流表）、#1395（wrap-up 預設套用）、analytics #534（合併前看圖關卡）。
+
+### Lessons
+
+- ctx-handoff 規則 347 條，出現 ≥5 次的 49 條裡有 29 條沒有任何機制把關；文字規則重複被違反時，下一步是 hook／腳本，不是再寫一次。
+- 近 30 天只用過約 24／122 個 skill；skill 清單超出預算會從最少用的開始拿掉描述，所以「關掉不用的」能讓常用的觸發得到。
+- 回覆漂到英文被站主糾正兩次（「講中文」）；長 session 後段要留意。
+- 新 cd hook 收尾時當場擋到自己一次（最外層 cd 進 worktree），改子殼即過，證明有作用。
+
+### Memory output
+
+- BACKLOG FLOW-1 兩項標完成、PROJECTS 最後盤點、本段；個人記憶 context-knowledge-diet-20261205-status-ref；盤點全文在個人記憶 `_archive/audits/knowledge-audit-20261205.md`。

@@ -227,5 +227,22 @@
   "popup.mapchallenge.day23.arc": "Arcs",
   "popup.mapchallenge.day23.foreignCount": "Shops whose name contains this group’s words",
   "popup.mapchallenge.day23.words": "Words matched",
-  "popup.mapchallenge.day23.dominant": "Share"
+  "popup.mapchallenge.day23.dominant": "Share",
+  "popup.mapchallenge.day15.human": "Human activity intensity",
+  "popup.mapchallenge.day15.eco": "Forest habitat integrity",
+  "popup.mapchallenge.day15.pctValue": "{pct}th percentile",
+  "popup.mapchallenge.day15.kmValue": "{km} km",
+  "popup.mapchallenge.day15.quadrant": "Quadrant",
+  "popup.mapchallenge.day15.uncovered": "Not covered",
+  "popup.mapchallenge.day15.reason": "Why not covered",
+  "popup.mapchallenge.day15.reason.water": "Mostly water (rivers, lakes, reservoirs cover over half)",
+  "popup.mapchallenge.day15.reason.neutral": "Mostly water or bare land; forest habitat cannot be assessed",
+  "popup.mapchallenge.day15.reason.ambiguous": "Ambiguous satellite land-cover classification; forest habitat cannot be assessed",
+  "popup.mapchallenge.day15.humanCore": "Human activity core",
+  "popup.mapchallenge.day15.ecoCore": "Forest habitat core",
+  "popup.mapchallenge.day15.yes": "Yes",
+  "popup.mapchallenge.day15.no": "No",
+  "popup.mapchallenge.day15.contact": "Contact zone",
+  "popup.mapchallenge.day15.distHuman": "To nearest human core",
+  "popup.mapchallenge.day15.distEco": "To nearest forest core"
 }

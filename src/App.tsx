@@ -89,7 +89,7 @@ import { DEFAULT_CAMERA, getPresetById } from "./map/cameraPresets";
 import { DEFAULT_COUNTRY, countryDef, type CountryCode } from "./constants/countries";
 import { countryForMapCenter } from "./lib/localClock";
 import { countryCameraMemory, countryStore, resolveInitialCountry, useCountry, useOwnerOnlyCountryGuard, usePinnedCountries, useVisibleCountries, type CountryFlyMode } from "./state/countryStore";
-import { countryForLayerKeys, requestLayerExploration } from "./research/explorationNavigation";
+import { countryForLayerKeys, createLatestRequestGate, requestLayerExploration } from "./research/explorationNavigation";
 // filterByTimeWindow removed — airspace shows all flights, isFlightActive handles visibility
 import { LocationJump } from "./components/AirportSelector";
 import { LazyDataSourcePanel } from "./components/sidebar/LazyDataSourcePanel";
@@ -1133,7 +1133,7 @@ export default function App() {
     playingRef, layerVisibilityRef,
   });
 
-  const { tooltipInfo, setTooltipInfo, trainTooltipInfo, busTooltipInfo, wasteScheduleTooltipInfo, realEstateTooltipInfo, featureInfo, setFeatureInfo, bindEvents, invalidateFeatureRequest, unclaimedClickRef, globeCountryPeekRef } =
+  const { tooltipInfo, setTooltipInfo, trainTooltipInfo, busTooltipInfo, wasteScheduleTooltipInfo, realEstateTooltipInfo, featureInfo, setFeatureInfo, bindEvents, invalidateFeatureRequest, featureRequest, unclaimedClickRef, globeCountryPeekRef } =
     useMapInteraction(mapRef, flightSceneRef, flightsRef, timeRef, railSceneRef, busSceneRef, shipSceneRef, layerVisibilityRef, reservoirSceneRef, wasteScheduleSceneRef, touristShuttleSceneRef, busIntercitySceneRef, wasteTruckSceneRef);
 
   // Allen auth changes first remove the private source in its host. This derived state also
@@ -2128,7 +2128,9 @@ export default function App() {
     handleCountryFly(code, "default");
   }, [handleCountryFly]);
   // 代表圖層帶 camera（國家預設鏡頭看不到的層）時飛到那裡，否則同「切換到 X」
+  const globeOpenGate = useRef(createLatestRequestGate()).current;
   const handleGlobeOpenLayer = useCallback((code: CountryCode, key: keyof LayerVisibility, camera?: HighlightCamera) => {
+    const isLatest = globeOpenGate();
     if (camera) {
       countryStore.set(code);
       mapRef.current?.flyTo({ center: [camera.center[0], camera.center[1]], zoom: camera.zoom, pitch: 0, bearing: 0, speed: 1.0 });
@@ -2136,10 +2138,12 @@ export default function App() {
       handleGlobeSwitchCountry(code);
     }
     void ensureCountryPacks([code]).catch(() => undefined).then(() => {
+      // 等國家包時使用者已改選別的國家（或又點了別的代表圖層）：舊請求不開圖層、不把側欄切回舊國家
+      if (!isLatest() || countryStore.getSnapshot() !== code) return;
       handleBulkSetVisibility([key], true);
       requestLayerExploration([key]);
     });
-  }, [handleGlobeSwitchCountry, handleBulkSetVisibility]);
+  }, [globeOpenGate, handleGlobeSwitchCountry, handleBulkSetVisibility]);
 
   // 撤權（登出／失去站主權限／後台改鎖，review F088）：lockedKeys 是唯一訊號（lib/ownerGateRevoke）。
   // 已上鎖仍開著的圖層一律關掉（popup、展開面板一併清；URL／場景由 visibility 派生）；
@@ -2744,6 +2748,7 @@ export default function App() {
             showBasemapLabels={showBasemapLabels}
             featureInfo={featureInfo}
             onFeatureInfo={handleRightFeatureInfo}
+            selectionRequest={featureRequest}
             hostDeps={hostDeps}
           />
           <CountryCompareChrome

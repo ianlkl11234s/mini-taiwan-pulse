@@ -97,6 +97,11 @@ export function LongTermTimelineGate({ isDark, leftOffset, rightReserve = `${RIG
     if (!showBar && st.playing) longTermBarStore.pause();
   }, [showBar, st.playing]);
 
+  // 切換使用中的長期圖層（barKey 變了）：別層的播放計時器不可留著
+  useEffect(() => {
+    if (showBar) longTermBarStore.pauseIfNotOwnedBy(barKey);
+  }, [showBar, barKey, st.playing]);
+
   const chips = showChips && barKey ? (
     <div style={{ display: "flex", gap: SPACING.sm, alignItems: "center", flexWrap: "wrap" }}>
       <Chip isDark={isDark} label={t("longTerm.chip.bar", { layer: layerDisplayName(barKey, i18n) })} active={showBar} onClick={() => longTermBarStore.pin("longTerm")} />

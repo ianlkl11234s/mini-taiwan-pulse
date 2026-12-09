@@ -17,13 +17,7 @@ import { LiquefactionMonitoringSitePanel, SoilLiquefactionPotentialPanel, WEAK_S
 // 各加一行。layerConsistency / featureInfoRegistry 測試會守備漏接。
 import type { FC } from "react";
 import type { FeatureInfo } from "../../types";
-import {
-  SubmarineCablePanel, LandingStationPanel, InternetExchangePointPanel, AnfrWirelessSitePanel, OsmCommunicationSitePanel, RipeAtlasProbePanel, OoklaMobileGridPanel, OoklaFixedGridPanel, ConvenienceStorePanel,
-  PostOfficePanel, IPostBoxPanel, CommunityCenterPanel, GovServiceOfficePanel, HouseholdRegistrationBranchPanel,
-  PublicLibraryPanel, WelfareCenterPanel, RetailMarketPanel, PublicToiletPanel,
-  LighthousePanel, PortPanel, AirportPanel, CctvPanel, EtcGantryPanel,
-  ServiceAreaPanel, ServiceAreaPolygonPanel, TaxiStandPanel,
-} from "./infraPanels";
+import { SubmarineCablePanel, LandingStationPanel, InternetExchangePointPanel, OsmCommunicationSitePanel, RipeAtlasProbePanel, OoklaMobileGridPanel, OoklaFixedGridPanel, ConvenienceStorePanel, PostOfficePanel, IPostBoxPanel, CommunityCenterPanel, GovServiceOfficePanel, HouseholdRegistrationBranchPanel, PublicLibraryPanel, WelfareCenterPanel, RetailMarketPanel, PublicToiletPanel, LighthousePanel, PortPanel, AirportPanel, CctvPanel, EtcGantryPanel, ServiceAreaPanel, ServiceAreaPolygonPanel, TaxiStandPanel } from "./infraPanels";
 import {
   WeatherStationPanel, BikeStationPanel, BusStationPanel, RailStationPanel, RailRoutesPanel, ShipPanel,
 } from "./transportPanels";
@@ -69,6 +63,8 @@ import { TransitReachGridPanel, TransitReachPlaybackPanel } from "./transitReach
 import { FreewayTdcsSimPanel } from "./freewayTdcsSimPanels";
 import { CountyMigrationFlowsPanel } from "./countyMigrationPanels";
 import { MapchallengeDay04FacilityPanel, MapchallengeDay19ComplaintsPanel, MapchallengeDay19PotentialPanel, MapchallengeDay19PenaltiesPanel, MapchallengeDay21OsmRoadsPanel, MapchallengeDay23TasteTermsPanel, MapchallengeDay23TastePlacesPanel, MapchallengeDay23TasteForeignPanel, MapchallengeDay23TasteKrPanel, MapchallengeDay23TasteGbPanel, MapchallengeDay23TasteJpPanel, MapchallengeDay23TasteVariantsPanel, MapchallengeDay04OverlapPanel, MapchallengeDay04PopulationPanel, MapchallengeDay04ScaleTcChPanel, MapchallengeDay05SeaViewPanel, MapchallengeDay05SeaViewRunsPanel, MapchallengeDay06CoastPanel, MapchallengeDay06LighthousesPanel, MapchallengeDay06Taipei1932Panel, MapchallengeDay06Temples1921Panel, MapchallengeDay08AccessPanel, MapchallengeDay08ParksPanel, MapchallengeDay08SitesPanel, MapchallengeDay09UrbanRuralPanel, MapchallengeDay17DarkRoadsPanel, MapchallengeDay17DarkSkyPanel, MapchallengeDay17LedSharePanel } from "./mapchallengePanels";
+import { MapchallengeDay15EcoPanel, MapchallengeDay15HumanPanel, MapchallengeDay15QuadrantPanel } from "./mapchallengeDay15Panels";
+import { OperaDistEventsPanel, OperaDistQuakePanel } from "./operaDistPanels";
 import { TransitAccessGridPanel, TransitAccessPlaybackPanel } from "./transitAccessPanels";
 import { OsmBridgeCarrierPanel, OsmBridgeFootprintPanel, OfficialBridgeNewTaipeiPanel, BssNationalBridgePreviewPanel, BridgeComparisonNewTaipeiPanel, TainanBridgeInspectionsPanel, OfficialBridgeHsinchuPanel, TaipeiRoadTunnelPanel, TainanRoadTunnelPanel, ChanghuaTrafficSignalPanel } from "./networkStructuresPanels";
 import {
@@ -94,6 +90,7 @@ import { CouncilDistrictPanel, ElectionEventPanel, PollingStationPanel } from ".
 import { SiteStudyMPanel } from "./siteStudyPanels";
 import { Fire119LivePanel, PbsRoadEventsLivePanel } from "./liveIncidentsPanels";
 import { DengueClusterPanel, NavNoticePanel, TideSwellAlertPanel } from "./twLivePanels";
+import { RoadExcavationPanel } from "./roadExcavationPanels";
 import { LivestockFarmPanel, LivestockSlaughterPanel, LivestockFeedPanel, LivestockMarketPanel } from "./livestockPanels";
 import {
   AquaculturePondsPanel, AquacultureZonePanel, AquacultureCageNetPanel,
@@ -194,7 +191,6 @@ export const PANEL_REGISTRY: Partial<Record<FeatureInfo["layerType"], FC<PanelPr
   submarineCable: SubmarineCablePanel,
   landingStation: LandingStationPanel,
   internetExchangePoint: InternetExchangePointPanel,
-  anfrWirelessSite: AnfrWirelessSitePanel,
   osmCommunicationSite: OsmCommunicationSitePanel,
   ripeAtlasProbe: RipeAtlasProbePanel,
   ooklaMobileGrid: OoklaMobileGridPanel,
@@ -288,6 +284,7 @@ export const PANEL_REGISTRY: Partial<Record<FeatureInfo["layerType"], FC<PanelPr
   gfwFishingEffort: GfwFishingEffortPanel,
   gfwDarkVessel: GfwDarkVesselPanel,
   roadEvent: RoadEventPanel,
+  roadExcavation: RoadExcavationPanel,
   roadCongestion: RoadCongestionPanel,
   freewayCongestion: FreewayCongestionPanel,
   freewayGantryReplay: FreewayGantryReplayPanel,
@@ -476,6 +473,11 @@ export const PANEL_REGISTRY: Partial<Record<FeatureInfo["layerType"], FC<PanelPr
   mapchallengeDay19Potential: MapchallengeDay19PotentialPanel,
   twCountyMigrationFlows: CountyMigrationFlowsPanel,
   mapchallengeDay19Penalties: MapchallengeDay19PenaltiesPanel,
+  mapchallengeDay15Human: MapchallengeDay15HumanPanel,
+  mapchallengeDay15Eco: MapchallengeDay15EcoPanel,
+  mapchallengeDay15Quadrant: MapchallengeDay15QuadrantPanel,
+  operaDistEvents: OperaDistEventsPanel,
+  operaDistQuake: OperaDistQuakePanel,
   mapchallengeDay21OsmRoads: MapchallengeDay21OsmRoadsPanel,
   mapchallengeDay23TasteTerms: MapchallengeDay23TasteTermsPanel,
   mapchallengeDay23TasteVariants: MapchallengeDay23TasteVariantsPanel,
@@ -660,7 +662,6 @@ export const HEADER_LABELS = extensibleRecord("featureHeaderLabels", {
   submarineCable: "通訊海纜",
   landingStation: "海纜登陸站",
   internetExchangePoint: "網際網路交換中心",
-  anfrWirelessSite: "法國 ANFR 5G 3500 無線站點",
   osmCommunicationSite: "OSM 通訊候選點",
   ripeAtlasProbe: "RIPE Atlas 量測節點",
   ooklaMobileGrid: "Ookla 行動網路效能格網",
@@ -744,6 +745,7 @@ export const HEADER_LABELS = extensibleRecord("featureHeaderLabels", {
   // ⚠️ 不可寫成「海巡」—— 本層含中國海事局（HAIXUN）與台灣海巡署兩種完全不同的船
   vesselWatch: "特殊船舶",
   roadEvent: "即時路況",
+  roadExcavation: "道路挖掘施工",
   roadCongestion: "省道路況",
   freewayCongestion: "國道壅塞",
   freewayGantryReplay: "國道車速回放",
@@ -999,6 +1001,11 @@ export const HEADER_LABELS = extensibleRecord("featureHeaderLabels", {
   mapchallengeDay19Potential: "設施氣味潛勢＋風",
   twCountyMigrationFlows: "縣市間遷徙流向",
   mapchallengeDay19Penalties: "異味裁罰設施",
+  mapchallengeDay15Human: "人類活動強度",
+  mapchallengeDay15Eco: "森林棲地完整性",
+  mapchallengeDay15Quadrant: "四象限與接觸帶",
+  operaDistEvents: "全台植被擾動事件",
+  operaDistQuake: "花蓮 0403 地震崩塌與恢復",
   mapchallengeDay21OsmRoads: "道路畫進 OSM 的年份",
   mapchallengeDay23TasteTerms: "小吃店名分布",
   mapchallengeDay23TasteVariants: "同物異字",

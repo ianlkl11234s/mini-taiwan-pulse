@@ -1,5 +1,5 @@
 {
-  "count": 37,
+  "count": 44,
   "gisLayers": {
     "bridgeResilienceTwinCity": {
       "layers": [
@@ -115,6 +115,26 @@
       ],
       "type": "mapchallengeDay09UrbanRural"
     },
+    "mapchallengeDay15Eco": {
+      "layers": [
+        "mapchallenge-day15-eco-fill",
+        "mapchallenge-day15-eco-hatch"
+      ],
+      "type": "mapchallengeDay15Eco"
+    },
+    "mapchallengeDay15Human": {
+      "layers": [
+        "mapchallenge-day15-human-fill"
+      ],
+      "type": "mapchallengeDay15Human"
+    },
+    "mapchallengeDay15Quadrant": {
+      "layers": [
+        "mapchallenge-day15-quadrant-fill",
+        "mapchallenge-day15-quadrant-hatch"
+      ],
+      "type": "mapchallengeDay15Quadrant"
+    },
     "mapchallengeDay17DarkRoads": {
       "layers": [
         "mapchallenge-day17-dark-road-runs-line"
@@ -214,6 +234,22 @@
         "mapchallenge-day23-taste-variants-circle-r7"
       ],
       "type": "mapchallengeDay23TasteVariants"
+    },
+    "operaDistEvents": {
+      "layers": [
+        "opera-dist-events-fill",
+        "opera-dist-events-outline",
+        "opera-dist-events-points-circle-point",
+        "opera-dist-events-points-circle-polygon"
+      ],
+      "type": "operaDistEvents"
+    },
+    "operaDistQuake": {
+      "layers": [
+        "opera-dist-quake-fill",
+        "opera-dist-quake-outline"
+      ],
+      "type": "operaDistQuake"
     },
     "transitAccessGrid": {
       "layers": [
@@ -4385,6 +4421,393 @@
       "rebuildOnParamChange": null,
       "sourceId": "mapchallenge-day09-urban-rural",
       "sourceUrl": "./mapchallenge/day09_urban_rural.geojson"
+    },
+    "mapchallengeDay15Eco": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "mapchallengeDay15Eco",
+      "layers": [
+        {
+          "filter": [
+            "has",
+            "ek"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "fill-color": [
+                "match",
+                [
+                  "get",
+                  "ek"
+                ],
+                1,
+                "#116d2a",
+                2,
+                "#598f10",
+                3,
+                "#a5aa1b",
+                4,
+                "#dac967",
+                5,
+                "#f8f1b8",
+                "rgba(0,0,0,0)"
+              ],
+              "fill-opacity": 0.8
+            },
+            "light": {
+              "fill-color": [
+                "match",
+                [
+                  "get",
+                  "ek"
+                ],
+                1,
+                "#aaac21",
+                2,
+                "#69950c",
+                3,
+                "#257a24",
+                4,
+                "#10582b",
+                5,
+                "#193520",
+                "rgba(0,0,0,0)"
+              ],
+              "fill-opacity": 0.7
+            }
+          },
+          "suffix": "fill",
+          "type": "fill"
+        },
+        {
+          "filter": [
+            "has",
+            "ek"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "line-color": "#0a0a14",
+              "line-opacity": 0.6,
+              "line-width": 0.5
+            },
+            "light": {
+              "line-color": "#ffffff",
+              "line-opacity": 0.8,
+              "line-width": 0.5
+            }
+          },
+          "suffix": "outline",
+          "type": "line"
+        },
+        {
+          "filter": [
+            "!",
+            [
+              "has",
+              "ek"
+            ]
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "fill-opacity": 0.8,
+              "fill-pattern": "map-hatch-missing-dark"
+            },
+            "light": {
+              "fill-opacity": 0.7,
+              "fill-pattern": "map-hatch-missing-light"
+            }
+          },
+          "suffix": "hatch",
+          "type": "fill"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 11,
+        "minzoom": 6,
+        "sourceLayer": "day15_inside_out"
+      },
+      "rebuildOnParamChange": null,
+      "sourceId": "mapchallenge-day15-eco",
+      "sourceUrl": "./mapchallenge/day15_inside_out_r8_v2.pmtiles"
+    },
+    "mapchallengeDay15Human": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "mapchallengeDay15Human",
+      "layers": [
+        {
+          "filter": [
+            "has",
+            "hk"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "fill-color": [
+                "match",
+                [
+                  "get",
+                  "hk"
+                ],
+                1,
+                "#9a3504",
+                2,
+                "#cc5107",
+                3,
+                "#f27d1b",
+                4,
+                "#feb84a",
+                5,
+                "#ffefac",
+                "rgba(0,0,0,0)"
+              ],
+              "fill-opacity": 0.8
+            },
+            "light": {
+              "fill-color": [
+                "match",
+                [
+                  "get",
+                  "hk"
+                ],
+                1,
+                "#f5841e",
+                2,
+                "#dc5e0c",
+                3,
+                "#b94303",
+                4,
+                "#903205",
+                5,
+                "#662506",
+                "rgba(0,0,0,0)"
+              ],
+              "fill-opacity": 0.7
+            }
+          },
+          "suffix": "fill",
+          "type": "fill"
+        },
+        {
+          "filter": [
+            "has",
+            "hk"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "line-color": "#0a0a14",
+              "line-opacity": 0.6,
+              "line-width": 0.5
+            },
+            "light": {
+              "line-color": "#ffffff",
+              "line-opacity": 0.8,
+              "line-width": 0.5
+            }
+          },
+          "suffix": "outline",
+          "type": "line"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 11,
+        "minzoom": 6,
+        "sourceLayer": "day15_inside_out"
+      },
+      "rebuildOnParamChange": null,
+      "sourceId": "mapchallenge-day15-human",
+      "sourceUrl": "./mapchallenge/day15_inside_out_r8_v2.pmtiles"
+    },
+    "mapchallengeDay15Quadrant": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "mapchallengeDay15Quadrant",
+      "layers": [
+        {
+          "filter": [
+            "in",
+            [
+              "get",
+              "q"
+            ],
+            [
+              "literal",
+              [
+                "human",
+                "eco",
+                "low"
+              ]
+            ]
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "fill-color": [
+                "match",
+                [
+                  "get",
+                  "q"
+                ],
+                "human",
+                "#d95926",
+                "eco",
+                "#199e70",
+                "low",
+                "rgba(148,163,184,0.45)",
+                "rgba(0,0,0,0)"
+              ],
+              "fill-opacity": 0.8
+            },
+            "light": {
+              "fill-color": [
+                "match",
+                [
+                  "get",
+                  "q"
+                ],
+                "human",
+                "#d95926",
+                "eco",
+                "#199e70",
+                "low",
+                "rgba(148,163,184,0.45)",
+                "rgba(0,0,0,0)"
+              ],
+              "fill-opacity": 0.7
+            }
+          },
+          "suffix": "fill",
+          "type": "fill"
+        },
+        {
+          "filter": [
+            "in",
+            [
+              "get",
+              "q"
+            ],
+            [
+              "literal",
+              [
+                "human",
+                "eco",
+                "low"
+              ]
+            ]
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "line-color": "#0a0a14",
+              "line-opacity": 0.6,
+              "line-width": 0.5
+            },
+            "light": {
+              "line-color": "#ffffff",
+              "line-opacity": 0.8,
+              "line-width": 0.5
+            }
+          },
+          "suffix": "outline",
+          "type": "line"
+        },
+        {
+          "filter": [
+            "==",
+            [
+              "get",
+              "q"
+            ],
+            "unknown"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "fill-opacity": 0.8,
+              "fill-pattern": "map-hatch-missing-dark"
+            },
+            "light": {
+              "fill-opacity": 0.7,
+              "fill-pattern": "map-hatch-missing-light"
+            }
+          },
+          "suffix": "hatch",
+          "type": "fill"
+        },
+        {
+          "filter": [
+            "==",
+            [
+              "get",
+              "ct"
+            ],
+            1
+          ],
+          "layout": {
+            "line-cap": "round",
+            "line-join": "round"
+          },
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "line-color": "#e040c8",
+              "line-opacity": 0.85,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                10,
+                1,
+                14,
+                2
+              ]
+            },
+            "light": {
+              "line-color": "#e040c8",
+              "line-opacity": 0.85,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                10,
+                1,
+                14,
+                2
+              ]
+            }
+          },
+          "suffix": "contact",
+          "type": "line"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 11,
+        "minzoom": 6,
+        "sourceLayer": "day15_inside_out"
+      },
+      "rebuildOnParamChange": null,
+      "sourceId": "mapchallenge-day15-quadrant",
+      "sourceUrl": "./mapchallenge/day15_inside_out_r8_v2.pmtiles"
     },
     "mapchallengeDay17DarkRoads": {
       "dynamicData": null,
@@ -9069,6 +9492,926 @@
       ],
       "sourceId": "mapchallenge-day23-taste-variants",
       "sourceUrl": "./mapchallenge/day23_taste_variants.geojson"
+    },
+    "operaDistEvents": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "operaDistEvents",
+      "layers": [
+        {
+          "filter": [
+            "all",
+            [
+              "==",
+              [
+                "to-number",
+                [
+                  "get",
+                  "year"
+                ]
+              ],
+              2024
+            ],
+            [
+              ">=",
+              [
+                "to-number",
+                [
+                  "slice",
+                  [
+                    "to-string",
+                    [
+                      "get",
+                      "start_date"
+                    ]
+                  ],
+                  5,
+                  7
+                ]
+              ],
+              1
+            ],
+            [
+              "<=",
+              [
+                "to-number",
+                [
+                  "slice",
+                  [
+                    "to-string",
+                    [
+                      "get",
+                      "start_date"
+                    ]
+                  ],
+                  5,
+                  7
+                ]
+              ],
+              12
+            ],
+            [
+              ">=",
+              [
+                "to-number",
+                [
+                  "get",
+                  "duration_days"
+                ],
+                0
+              ],
+              30
+            ]
+          ],
+          "layout": {
+            "dark": {
+              "visibility": "none"
+            },
+            "light": {
+              "visibility": "none"
+            }
+          },
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "fill-color": [
+                "match",
+                [
+                  "get",
+                  "severity"
+                ],
+                "high",
+                "rgb(224, 27, 7)",
+                "rgb(222, 224, 67)"
+              ],
+              "fill-opacity": 0.7
+            },
+            "light": {
+              "fill-color": [
+                "match",
+                [
+                  "get",
+                  "severity"
+                ],
+                "high",
+                "rgb(224, 27, 7)",
+                "rgb(222, 224, 67)"
+              ],
+              "fill-opacity": 0.7
+            }
+          },
+          "suffix": "fill",
+          "type": "fill"
+        },
+        {
+          "filter": [
+            "all",
+            [
+              "==",
+              [
+                "to-number",
+                [
+                  "get",
+                  "year"
+                ]
+              ],
+              2024
+            ],
+            [
+              ">=",
+              [
+                "to-number",
+                [
+                  "slice",
+                  [
+                    "to-string",
+                    [
+                      "get",
+                      "start_date"
+                    ]
+                  ],
+                  5,
+                  7
+                ]
+              ],
+              1
+            ],
+            [
+              "<=",
+              [
+                "to-number",
+                [
+                  "slice",
+                  [
+                    "to-string",
+                    [
+                      "get",
+                      "start_date"
+                    ]
+                  ],
+                  5,
+                  7
+                ]
+              ],
+              12
+            ],
+            [
+              ">=",
+              [
+                "to-number",
+                [
+                  "get",
+                  "duration_days"
+                ],
+                0
+              ],
+              30
+            ]
+          ],
+          "layout": {
+            "dark": {
+              "visibility": "none"
+            },
+            "light": {
+              "visibility": "none"
+            }
+          },
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "line-color": "#e2e8f0",
+              "line-opacity": 1,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                8,
+                0.4,
+                14,
+                1.4
+              ]
+            },
+            "light": {
+              "line-color": [
+                "match",
+                [
+                  "get",
+                  "severity"
+                ],
+                "high",
+                "rgb(224, 27, 7)",
+                "rgb(222, 224, 67)"
+              ],
+              "line-opacity": 1,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                8,
+                0.4,
+                14,
+                1.4
+              ]
+            }
+          },
+          "suffix": "outline",
+          "type": "line"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 14,
+        "minzoom": 8,
+        "sourceLayer": "opera_dist_events"
+      },
+      "rebuildOnParamChange": [
+        "fill",
+        "outline"
+      ],
+      "sourceId": "opera-dist-events",
+      "sourceUrl": "./hazards/opera_dist_veg_events_tw_2023_2025.pmtiles"
+    },
+    "operaDistEvents#2": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "operaDistEvents",
+      "layers": [
+        {
+          "filter": [
+            "all",
+            [
+              "==",
+              [
+                "to-number",
+                [
+                  "get",
+                  "year"
+                ]
+              ],
+              2024
+            ],
+            [
+              ">=",
+              [
+                "to-number",
+                [
+                  "slice",
+                  [
+                    "to-string",
+                    [
+                      "get",
+                      "start_date"
+                    ]
+                  ],
+                  5,
+                  7
+                ]
+              ],
+              1
+            ],
+            [
+              "<=",
+              [
+                "to-number",
+                [
+                  "slice",
+                  [
+                    "to-string",
+                    [
+                      "get",
+                      "start_date"
+                    ]
+                  ],
+                  5,
+                  7
+                ]
+              ],
+              12
+            ],
+            [
+              ">=",
+              [
+                "to-number",
+                [
+                  "get",
+                  "duration_days"
+                ],
+                0
+              ],
+              30
+            ]
+          ],
+          "layout": {
+            "dark": {
+              "visibility": "visible"
+            },
+            "light": {
+              "visibility": "visible"
+            }
+          },
+          "maxzoom": 12.01,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "heatmap-color": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "heatmap-density"
+                ],
+                0,
+                "rgba(160,26,91,0.00)",
+                0.05,
+                "rgba(160,26,91,0.11)",
+                0.15,
+                "rgba(205,28,78,0.33)",
+                0.3,
+                "rgba(234,69,62,0.66)",
+                0.45,
+                "rgba(243,120,82,0.99)",
+                0.6,
+                "rgba(246,163,123,1.00)",
+                0.8,
+                "rgba(247,201,171,1.00)",
+                1,
+                "rgba(250,235,221,1.00)"
+              ],
+              "heatmap-intensity": [
+                "interpolate",
+                [
+                  "exponential",
+                  2
+                ],
+                [
+                  "zoom"
+                ],
+                4,
+                0.001171875,
+                12,
+                0.3
+              ],
+              "heatmap-opacity": 0.8,
+              "heatmap-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                4,
+                6,
+                10,
+                12,
+                14,
+                20
+              ],
+              "heatmap-weight": 1
+            },
+            "light": {
+              "heatmap-color": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "heatmap-density"
+                ],
+                0,
+                "rgba(244,126,87,0.00)",
+                0.05,
+                "rgba(244,126,87,0.11)",
+                0.15,
+                "rgba(238,83,63,0.33)",
+                0.3,
+                "rgba(218,41,71,0.66)",
+                0.45,
+                "rgba(183,22,87,0.99)",
+                0.6,
+                "rgba(142,29,91,1.00)",
+                0.8,
+                "rgba(102,31,84,1.00)",
+                1,
+                "rgba(66,27,70,1.00)"
+              ],
+              "heatmap-intensity": [
+                "interpolate",
+                [
+                  "exponential",
+                  2
+                ],
+                [
+                  "zoom"
+                ],
+                4,
+                0.001171875,
+                12,
+                0.3
+              ],
+              "heatmap-opacity": 0.8,
+              "heatmap-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                4,
+                6,
+                10,
+                12,
+                14,
+                20
+              ],
+              "heatmap-weight": 1
+            }
+          },
+          "suffix": "heat-point",
+          "type": "heatmap"
+        },
+        {
+          "filter": [
+            "all",
+            [
+              "==",
+              [
+                "to-number",
+                [
+                  "get",
+                  "year"
+                ]
+              ],
+              2024
+            ],
+            [
+              ">=",
+              [
+                "to-number",
+                [
+                  "slice",
+                  [
+                    "to-string",
+                    [
+                      "get",
+                      "start_date"
+                    ]
+                  ],
+                  5,
+                  7
+                ]
+              ],
+              1
+            ],
+            [
+              "<=",
+              [
+                "to-number",
+                [
+                  "slice",
+                  [
+                    "to-string",
+                    [
+                      "get",
+                      "start_date"
+                    ]
+                  ],
+                  5,
+                  7
+                ]
+              ],
+              12
+            ],
+            [
+              ">=",
+              [
+                "to-number",
+                [
+                  "get",
+                  "duration_days"
+                ],
+                0
+              ],
+              30
+            ]
+          ],
+          "layout": {
+            "dark": {
+              "visibility": "none"
+            },
+            "light": {
+              "visibility": "none"
+            }
+          },
+          "maxzoom": 8.01,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "heatmap-color": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "heatmap-density"
+                ],
+                0,
+                "rgba(160,26,91,0.00)",
+                0.05,
+                "rgba(160,26,91,0.11)",
+                0.15,
+                "rgba(205,28,78,0.33)",
+                0.3,
+                "rgba(234,69,62,0.66)",
+                0.45,
+                "rgba(243,120,82,0.99)",
+                0.6,
+                "rgba(246,163,123,1.00)",
+                0.8,
+                "rgba(247,201,171,1.00)",
+                1,
+                "rgba(250,235,221,1.00)"
+              ],
+              "heatmap-intensity": [
+                "interpolate",
+                [
+                  "exponential",
+                  2
+                ],
+                [
+                  "zoom"
+                ],
+                4,
+                0.001171875,
+                12,
+                0.3
+              ],
+              "heatmap-opacity": 0.8,
+              "heatmap-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                4,
+                6,
+                10,
+                12,
+                14,
+                20
+              ],
+              "heatmap-weight": 1
+            },
+            "light": {
+              "heatmap-color": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "heatmap-density"
+                ],
+                0,
+                "rgba(244,126,87,0.00)",
+                0.05,
+                "rgba(244,126,87,0.11)",
+                0.15,
+                "rgba(238,83,63,0.33)",
+                0.3,
+                "rgba(218,41,71,0.66)",
+                0.45,
+                "rgba(183,22,87,0.99)",
+                0.6,
+                "rgba(142,29,91,1.00)",
+                0.8,
+                "rgba(102,31,84,1.00)",
+                1,
+                "rgba(66,27,70,1.00)"
+              ],
+              "heatmap-intensity": [
+                "interpolate",
+                [
+                  "exponential",
+                  2
+                ],
+                [
+                  "zoom"
+                ],
+                4,
+                0.001171875,
+                12,
+                0.3
+              ],
+              "heatmap-opacity": 0.8,
+              "heatmap-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                4,
+                6,
+                10,
+                12,
+                14,
+                20
+              ],
+              "heatmap-weight": 1
+            }
+          },
+          "suffix": "heat-polygon",
+          "type": "heatmap"
+        },
+        {
+          "filter": [
+            "all",
+            [
+              "==",
+              [
+                "to-number",
+                [
+                  "get",
+                  "year"
+                ]
+              ],
+              2024
+            ],
+            [
+              ">=",
+              [
+                "to-number",
+                [
+                  "slice",
+                  [
+                    "to-string",
+                    [
+                      "get",
+                      "start_date"
+                    ]
+                  ],
+                  5,
+                  7
+                ]
+              ],
+              1
+            ],
+            [
+              "<=",
+              [
+                "to-number",
+                [
+                  "slice",
+                  [
+                    "to-string",
+                    [
+                      "get",
+                      "start_date"
+                    ]
+                  ],
+                  5,
+                  7
+                ]
+              ],
+              12
+            ],
+            [
+              ">=",
+              [
+                "to-number",
+                [
+                  "get",
+                  "duration_days"
+                ],
+                0
+              ],
+              30
+            ]
+          ],
+          "layout": {
+            "dark": {
+              "visibility": "visible"
+            },
+            "light": {
+              "visibility": "visible"
+            }
+          },
+          "minzoom": 12,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "severity"
+                ],
+                "high",
+                "#ff8572",
+                "rgb(222, 224, 67)"
+              ],
+              "circle-opacity": 0.6,
+              "circle-radius": 3,
+              "circle-stroke-color": "#e5e7eb",
+              "circle-stroke-opacity": 0.45,
+              "circle-stroke-width": 1
+            },
+            "light": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "severity"
+                ],
+                "high",
+                "rgb(224, 27, 7)",
+                "rgb(222, 224, 67)"
+              ],
+              "circle-opacity": 0.6,
+              "circle-radius": 3,
+              "circle-stroke-color": "#ffffff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": 1
+            }
+          },
+          "suffix": "circle-point",
+          "type": "circle"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 12,
+        "minzoom": 4,
+        "sourceLayer": "opera_dist_events_points"
+      },
+      "rebuildOnParamChange": [
+        "heat-point",
+        "heat-polygon",
+        "circle-point"
+      ],
+      "sourceId": "opera-dist-events-points",
+      "sourceUrl": "./hazards/opera_dist_veg_events_tw_2023_2025_points.pmtiles"
+    },
+    "operaDistQuake": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "operaDistQuake",
+      "layers": [
+        {
+          "filter": null,
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "raster-fade-duration": 0,
+              "raster-opacity": 1
+            },
+            "light": {
+              "raster-fade-duration": 0,
+              "raster-opacity": 1
+            }
+          },
+          "suffix": "raster",
+          "type": "raster"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 14,
+        "minzoom": 9
+      },
+      "rebuildOnParamChange": null,
+      "sourceId": "opera-dist-quake-s2",
+      "sourceUrl": "./hazards/opera_dist_taroko_s2_after_20240429.pmtiles"
+    },
+    "operaDistQuake#2": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "operaDistQuake",
+      "layers": [
+        {
+          "filter": null,
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "fill-color": [
+                "match",
+                [
+                  "get",
+                  "recovery_class"
+                ],
+                "recovered",
+                "#16a34a",
+                "near",
+                "#84cc16",
+                "partial",
+                "#f59e0b",
+                "bare",
+                "#dc2626",
+                "#94a3b8"
+              ],
+              "fill-opacity": 0.6
+            },
+            "light": {
+              "fill-color": [
+                "match",
+                [
+                  "get",
+                  "recovery_class"
+                ],
+                "recovered",
+                "#16a34a",
+                "near",
+                "#84cc16",
+                "partial",
+                "#f59e0b",
+                "bare",
+                "#dc2626",
+                "#94a3b8"
+              ],
+              "fill-opacity": 0.6
+            }
+          },
+          "suffix": "fill",
+          "type": "fill"
+        },
+        {
+          "filter": null,
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "line-color": "#e2e8f0",
+              "line-opacity": 0.8999999999999999,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                8,
+                0.4,
+                14,
+                1.4
+              ]
+            },
+            "light": {
+              "line-color": [
+                "match",
+                [
+                  "get",
+                  "recovery_class"
+                ],
+                "recovered",
+                "#16a34a",
+                "near",
+                "#84cc16",
+                "partial",
+                "#f59e0b",
+                "bare",
+                "#dc2626",
+                "#94a3b8"
+              ],
+              "line-opacity": 0.8999999999999999,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                8,
+                0.4,
+                14,
+                1.4
+              ]
+            }
+          },
+          "suffix": "outline",
+          "type": "line"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 15,
+        "minzoom": 9,
+        "sourceLayer": "opera_dist_quake"
+      },
+      "rebuildOnParamChange": null,
+      "sourceId": "opera-dist-quake",
+      "sourceUrl": "./hazards/opera_dist_hualien_0403_quake.pmtiles"
     }
   },
   "params": {
@@ -10019,6 +11362,44 @@
         "valueText": "0.70"
       }
     ],
+    "mapchallengeDay15Eco": [
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "mapchallengeDay15Human": [
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "mapchallengeDay15Quadrant": [
+      {
+        "label": "顯示接觸帶外框",
+        "type": "toggle",
+        "value": true
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
     "mapchallengeDay17DarkRoads": [
       {
         "label": "顯示等級",
@@ -10784,6 +12165,250 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "operaDistAlert": [
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.3,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "operaDistAnnual": [
+      {
+        "label": "年份",
+        "options": [
+          {
+            "label": "2023",
+            "value": "2023"
+          },
+          {
+            "label": "2024",
+            "value": "2024"
+          },
+          {
+            "label": "2025",
+            "value": "2025"
+          }
+        ],
+        "type": "select",
+        "value": "2024"
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.3,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "operaDistEvents": [
+      {
+        "label": "年份",
+        "options": [
+          {
+            "label": "2023",
+            "value": "2023"
+          },
+          {
+            "label": "2024",
+            "value": "2024"
+          },
+          {
+            "label": "2025",
+            "value": "2025"
+          }
+        ],
+        "type": "select",
+        "value": "2024"
+      },
+      {
+        "label": "損失強度",
+        "options": [
+          {
+            "label": "全部",
+            "value": "all"
+          },
+          {
+            "label": "只看損失 ≥50%",
+            "value": "high"
+          }
+        ],
+        "type": "select",
+        "value": "all"
+      },
+      {
+        "label": "開始月份從 1 月",
+        "max": 12,
+        "min": 1,
+        "name": "開始月份從",
+        "step": 1,
+        "value": 1,
+        "valueText": "1 月"
+      },
+      {
+        "label": "開始月份到 12 月",
+        "max": 12,
+        "min": 1,
+        "name": "開始月份到",
+        "step": 1,
+        "value": 12,
+        "valueText": "12 月"
+      },
+      {
+        "label": "最短持續 30 天",
+        "max": 360,
+        "min": 0,
+        "name": "最短持續",
+        "step": 10,
+        "value": 30,
+        "valueText": "30 天"
+      },
+      {
+        "defaultValue": "rocket",
+        "label": "熱區顏色",
+        "options": [
+          {
+            "label": "岩漿",
+            "value": "magma"
+          },
+          {
+            "label": "翠綠",
+            "value": "viridis"
+          },
+          {
+            "label": "黃橙褐",
+            "value": "YlOrBr"
+          },
+          {
+            "label": "紫藍綠",
+            "value": "PuBuGn"
+          },
+          {
+            "label": "酒紅",
+            "value": "Burg"
+          },
+          {
+            "label": "流速",
+            "value": "speed"
+          },
+          {
+            "label": "巴特洛",
+            "value": "batlow"
+          },
+          {
+            "label": "藍紫",
+            "value": "BuPu"
+          },
+          {
+            "label": "畢爾包",
+            "value": "bilbao"
+          },
+          {
+            "label": "黃綠藍",
+            "value": "YlGnBu"
+          },
+          {
+            "label": "阿克頓",
+            "value": "acton"
+          },
+          {
+            "label": "東京",
+            "value": "tokyo"
+          },
+          {
+            "label": "火箭",
+            "value": "rocket"
+          },
+          {
+            "label": "紫藍",
+            "value": "PuBu"
+          },
+          {
+            "label": "圖爾庫",
+            "value": "turku"
+          },
+          {
+            "label": "色盲友善",
+            "value": "cividis"
+          },
+          {
+            "label": "奧斯陸",
+            "value": "oslo"
+          }
+        ],
+        "role": "heatmap",
+        "type": "palette",
+        "value": "rocket"
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      },
+      {
+        "label": "樣式",
+        "options": [
+          {
+            "label": "點位",
+            "value": "point"
+          },
+          {
+            "label": "面",
+            "value": "polygon"
+          }
+        ],
+        "type": "select",
+        "value": "point"
+      }
+    ],
+    "operaDistQuake": [
+      {
+        "label": "底圖影像",
+        "options": [
+          {
+            "label": "地震前（2024-02-14）",
+            "value": "before"
+          },
+          {
+            "label": "地震後（2024-04-29）",
+            "value": "after"
+          },
+          {
+            "label": "現在（2026-11-05）",
+            "value": "now"
+          }
+        ],
+        "type": "select",
+        "value": "after"
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
       }
     ],
     "transitAccessGrid": [

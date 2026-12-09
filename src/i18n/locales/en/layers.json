@@ -1028,7 +1028,6 @@
   "layer.globalEvents": "Global Major Events",
   "layer.aisstreamVessels": "AISStream Vessels",
   "layer.plaActivity": "PLA Activity Areas",
-  "layer.anfrWirelessSites": "France ANFR 5G 3500 MHz Wireless Sites Overview",
   "layer.parksTaipei": "Parks",
   "layer.tourAttractions": "Tourist Attractions",
   "layer.tourFactories": "Tourism Factories",
@@ -1500,5 +1499,13 @@
   "layer.trafficAccidentsTaichungA3": "Taichung A3 Crashes",
   "layer.freewayGantryReplay": "Freeway Speed Replay",
   "layer.stormDrainage": "Storm Drains (true pipe size)",
-  "layer.freewayCmsReplay": "Freeway Message Signs Replay"
+  "layer.freewayCmsReplay": "Freeway Message Signs Replay",
+  "layer.roadExcavation": "Road Excavation Works",
+  "layer.mapchallengeDay15Human": "Human Activity Intensity",
+  "layer.mapchallengeDay15Eco": "Forest Habitat Integrity",
+  "layer.mapchallengeDay15Quadrant": "Quadrants & Contact Zone",
+  "layer.operaDistAnnual": "Annual Vegetation Disturbance (NASA OPERA)",
+  "layer.operaDistAlert": "Daily Vegetation Disturbance Alert (NASA OPERA)",
+  "layer.operaDistEvents": "Vegetation Disturbance Events (NASA OPERA)",
+  "layer.operaDistQuake": "Hualien 0403 Quake Landslides & Recovery"
 }

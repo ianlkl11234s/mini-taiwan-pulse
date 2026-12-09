@@ -76,7 +76,7 @@ import {
 import { EarthquakesGlobalHost, TyphoonTracksHost, TyphoonAgencyForecastsHost, WorldTrashDebrisHost, GlobalEventsHost, WindFieldHost, OceanCurrentsHost, DustForecastHost, DisasterAlertHost, PlaActivityHost, VesselWatchHost } from "./hosts/climateHosts";
 import { GlobalMaritimeHost, GfwDarkVesselsHost, GfwFishingEffortHost, GfwHourlyGridHost, GfwHourlyTracksHost } from "./hosts/globalMaritimeHosts";
 import {
-  SatellitesHost, RoadEventsHost, FireEventsHost, FireLatestHost,
+  SatellitesHost, RoadEventsHost, RoadExcavationHost, FireEventsHost, FireLatestHost,
   WasteCleaningSquadHost, FreewayHost, RoadCongestionHost,
   FuneralDensityHost, TemperatureGridHost,
 } from "./hosts/miscHosts";
@@ -84,6 +84,7 @@ import {
   HillshadeHost, GibsNightLightsHost, SlopeVectorHost, AspectVectorHost, CwaImageryHost,
   AqiImageryHost, AqiStationsHost, MicroSensorsHost,
 } from "./hosts/imageryHosts";
+import { OperaDistAlertHost, OperaDistAnnualHost } from "./hosts/operaDistHosts";
 import {
   RailTracksHost, H3PopulationHost, PopCountHost, IndicatorsHost,
   SocioeconomicHost, SpatialEconomyHost, YoubikeHost,
@@ -283,6 +284,10 @@ export const LAYER_HOOK_REGISTRY: readonly LayerHookEntry[] = slottedList<LayerH
   countrySlot("NL", 1), // 荷蘭國家包（src/countries/nl/）
   countrySlot("CH", 1), // 瑞士國家包（src/countries/ch/）
   countrySlot("LU", 1), // 盧森堡國家包（src/countries/lu/）
+  countrySlot("AT", 1), // 奧地利國家包（src/countries/at/）
+  countrySlot("FI", 1), // 芬蘭國家包（src/countries/fi/）
+  countrySlot("DK", 1), // 丹麥國家包（src/countries/dk/）
+  countrySlot("FR", 1), // 法國國家包（src/countries/fr/）
   // 美國屬地（2026-11-25 波多黎各、關島第 0–1 波）：行政邊界、人口、規格驅動 8×2 層
   { id: "usePrAdminLayers", keys: ["prAdminBoundaries"], Host: PrAdminHost },
   { id: "usePrPopulationLayers", keys: ["prPopulation"], Host: PrPopulationHost },
@@ -334,6 +339,7 @@ export const LAYER_HOOK_REGISTRY: readonly LayerHookEntry[] = slottedList<LayerH
 
   // ── 路況 / 火災 / 清潔隊（L1230-1261）──
   { id: "useRoadEventsLayer", keys: ["roadEvents"], Host: RoadEventsHost },
+  { id: "useRoadExcavationLayer", keys: ["roadExcavation"], Host: RoadExcavationHost },
   { id: "useFireEventsLayer", keys: ["fireEvents"], Host: FireEventsHost },
   { id: "useFireLatestLayer", keys: ["fireLatest"], Host: FireLatestHost },
   { id: "useWasteCleaningSquadLayer", keys: ["wasteCleaningSquads"], Host: WasteCleaningSquadHost },
@@ -341,6 +347,9 @@ export const LAYER_HOOK_REGISTRY: readonly LayerHookEntry[] = slottedList<LayerH
   // ── 地形 raster / 坡度坡向 / 氣象空品影像（L1264-1306）──
   { id: "useStaticRasterLayer:hillshade", keys: ["hillshade"], Host: HillshadeHost },
   { id: "useGibsNightLightsLayer", keys: ["gibsNightLights"], Host: GibsNightLightsHost },
+  // 衛星植被擾動（實驗，站主限定）：NASA OPERA DIST 兩個 GIBS raster（2026-12-09）
+  { id: "useOperaDistGibsLayer:annual", keys: ["operaDistAnnual"], Host: OperaDistAnnualHost },
+  { id: "useOperaDistGibsLayer:alert", keys: ["operaDistAlert"], Host: OperaDistAlertHost },
   { id: "useSlopeVectorLayer", keys: ["slopeVector"], Host: SlopeVectorHost },
   { id: "useAspectVectorLayer", keys: ["aspectVector"], Host: AspectVectorHost },
   {

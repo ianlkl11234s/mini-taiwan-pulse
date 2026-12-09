@@ -15,6 +15,7 @@ import { STATISTICS_RENDER_KEYS } from './regionalStatisticsRecipes';
 import { statisticsLinkedSelects } from './statisticsParamsSpec';
 import { statisticsPresentationSpec } from './statisticsPresentation';
 import { GIBS_NIGHT_LIGHTS_PRODUCTS } from "./gibsNightLightsTypes";
+import { OPERA_DIST_ANNUAL_DEFAULT_YEAR, OPERA_DIST_ANNUAL_YEARS, OPERA_DIST_EVENT_DEFAULT_YEAR, OPERA_DIST_EVENT_MIN_DURATION_DEFAULT, OPERA_DIST_EVENT_SEVERITIES, OPERA_DIST_EVENT_YEARS, OPERA_DIST_QUAKE_IMAGERY, OPERA_DIST_QUAKE_IMAGERY_DEFAULT } from "./operaDistTypes";
 import { LIVE_INCIDENT_WINDOWS } from "./liveIncidentsTypes";
 import { TW_CRW_BAA_LEVELS, TW_CRW_DHW_CLASSES, TW_CRW_VIEWS, TW_MARINE_HEAT_MONTHS, TW_MARINE_HEAT_PRODUCTS, TW_MHW_LEVELS, type TwMarineHeatLayerKey } from "./twMarineHeatTypes";
 import { JP_TRAFFIC_ACCIDENT_SEVERITY_OPTIONS, JP_TRAFFIC_ACCIDENT_TOTAL, JP_TRAFFIC_ACCIDENT_TYPE_OPTIONS } from "./jpTrafficAccidentsTypes";
@@ -123,6 +124,7 @@ import {
 import { MAPCHALLENGE_DAY09_DEFAULT_METRIC, MAPCHALLENGE_DAY09_METRIC_ENCODE, MAPCHALLENGE_DAY09_METRIC_OPTIONS } from "./mapchallengeDay09Types";
 import { MAPCHALLENGE_DAY04_DEFAULT_FACILITY, MAPCHALLENGE_DAY04_FACILITIES, MAPCHALLENGE_DAY04_FACILITY_KEYS, MAPCHALLENGE_DAY04_HOTSPOT_CLASSES } from "./mapchallengeDay04Types";
 import { DISASTER_RESOURCE_HOLDER_OPTIONS, FIRING_AGENCY_OPTIONS, NUCLEAR_EPZ_KIND_OPTIONS, TRAFFIC_ACCIDENT_CAUSE_OPTIONS, TRAFFIC_ACCIDENT_CLASS_OPTIONS, TRAFFIC_ACCIDENT_TOTAL, TRAFFIC_ACCIDENT_2026_CLASS_OPTIONS, TRAFFIC_ACCIDENT_2026_TOTAL, TAICHUNG_A3_VEHICLE_OPTIONS, TAICHUNG_A3_TOTAL } from "./safetyG36Types";
+import { COUNTY_IDS, PIPE_GROUP_IDS, PIPE_GROUP_LABEL, STATUS_DEFAULT_IDS, STATUS_IDS, STATUS_LABEL } from "./roadExcavationTypes";
 import {
   ACCESSIBILITY_STATUS_OPTIONS, ACCESSIBLE_FACILITY_TYPE_OPTIONS,
   BICYCLE_SUPPORT_SERVICE_OPTIONS, DISASTER_SHELTER_TYPE_OPTIONS,
@@ -1744,6 +1746,62 @@ const STATIC_LAYER_PARAMS_SPEC = {
   ],
   // 30 天地圖挑戰 Day 21 OSM：年份拉桿＋「只看當年新增」改 filter（overlayRegistry rebuildOnParamKeys）；
   // 道路等級多選由 CATEGORY_FILTERS 自動補在最前面。不接長期時間條（時間條目前只支援 event 類）。
+  // 30 天地圖挑戰 Day 15 Inside Out：兩個百分位層只有透明度；四象限另有「接觸帶外框」開關（改 paint，不重建）。
+  mapchallengeDay15Human: [opacitySlider("mapchallengeDay15HumanOpacity", 0.7)],
+  mapchallengeDay15Eco: [opacitySlider("mapchallengeDay15EcoOpacity", 0.7)],
+  mapchallengeDay15Quadrant: [
+    opacitySlider("mapchallengeDay15QuadrantOpacity", 0.7),
+    { kind: "toggle", category: "data", name: "mapchallengeDay15QuadrantContact", label: "顯示接觸帶外框", default: true },
+  ],
+  // 衛星植被擾動（實驗；年度／逐日兩層站主限定，事件與地震層公開）：GIBS 外部 raster。年度層多一個年份選單（hook 換 tiles）；逐日層的日期跟時間軸，只有透明度。
+  operaDistAnnual: [
+    {
+      kind: "slider", name: "operaDistAnnualOpacity", labelPrefix: "透明度", digits: 2,
+      default: RASTER.opacity, min: RASTER.sliderMin, max: RASTER.sliderMax, step: 0.05,
+    },
+    {
+      kind: "select", name: "operaDistAnnualYear", label: "年份", default: OPERA_DIST_ANNUAL_DEFAULT_YEAR, category: "data",
+      options: OPERA_DIST_ANNUAL_YEARS.map((y) => ({ label: y, value: y })),
+      out: "operaDistAnnualYearIdx", encode: [...OPERA_DIST_ANNUAL_YEARS],
+    },
+  ],
+  operaDistAlert: [
+    {
+      kind: "slider", name: "operaDistAlertOpacity", labelPrefix: "透明度", digits: 2,
+      default: RASTER.opacity, min: RASTER.sliderMin, max: RASTER.sliderMax, step: 0.05,
+    },
+  ],
+  // 全台植被擾動事件：篩選烤進面子圖層 filter（rebuildOnParamChange），代表點 companion 沿用；
+  // 開始日期區間用兩支月份滑桿（沒有日期區間控件，新增要改共用架構）
+  operaDistEvents: [
+    {
+      kind: "select", name: "operaDistEventsYear", label: "年份", default: OPERA_DIST_EVENT_DEFAULT_YEAR, category: "data",
+      options: OPERA_DIST_EVENT_YEARS.map((y) => ({ label: y, value: y })),
+      out: "operaDistEventsYearIdx", encode: [...OPERA_DIST_EVENT_YEARS],
+    },
+    {
+      kind: "select", name: "operaDistEventsSeverity", label: "損失強度", default: "all", category: "data",
+      options: OPERA_DIST_EVENT_SEVERITIES.map((o) => ({ label: o.label, value: o.value })),
+      out: "operaDistEventsSeverityIdx", encode: OPERA_DIST_EVENT_SEVERITIES.map((o) => o.value),
+    },
+    { kind: "slider", name: "operaDistEventsMonthFrom", labelPrefix: "開始月份從", labelSuffix: " 月", digits: 0, default: 1, min: 1, max: 12, step: 1, category: "data" },
+    { kind: "slider", name: "operaDistEventsMonthTo", labelPrefix: "開始月份到", labelSuffix: " 月", digits: 0, default: 12, min: 1, max: 12, step: 1, category: "data" },
+    // 預設 30 天：平地農作收割、翻耕多半很快復原，拉長可減少農作變化
+    {
+      kind: "slider", name: "operaDistEventsMinDays", labelPrefix: "最短持續", labelSuffix: " 天", digits: 0,
+      default: OPERA_DIST_EVENT_MIN_DURATION_DEFAULT, min: 0, max: 360, step: 10, category: "data",
+    },
+    opacitySlider("operaDistEventsOpacity", 0.7),
+  ],
+  // 花蓮 0403 地震：影像選單換 Sentinel-2 raster 檔（sourceUrlByParam），恢復級距面固定
+  operaDistQuake: [
+    {
+      kind: "select", name: "operaDistQuakeImagery", label: "底圖影像", default: OPERA_DIST_QUAKE_IMAGERY_DEFAULT, category: "data",
+      options: OPERA_DIST_QUAKE_IMAGERY.map((i) => ({ label: i.label, value: i.value })),
+      out: "operaDistQuakeImageryIdx", encode: OPERA_DIST_QUAKE_IMAGERY.map((i) => i.value),
+    },
+    opacitySlider("operaDistQuakeOpacity", 0.6),
+  ],
   mapchallengeDay21OsmRoads: [
     opacitySlider("mapchallengeDay21OsmRoadsOpacity", 0.85),
     {
@@ -1995,7 +2053,6 @@ const STATIC_LAYER_PARAMS_SPEC = {
   ],
   internetExchangePoints: [opacitySlider("internetExchangePointsOpacity", 0.85), scaleSlider("internetExchangePointsScale", 1)],
   landingStations: [opacitySlider("landingOpacity", 1), scaleSlider("landingScale", 1)],
-  anfrWirelessSites: [opacitySlider("anfrWirelessSitesOpacity", densePointOpacity(8_000)), scaleSlider("anfrWirelessSitesScale", 1)],
   osmCommunicationSites: [opacitySlider("osmCommunicationSitesOpacity", 0.8), scaleSlider("osmCommunicationSitesScale", 1)],
   ripeAtlasProbes: [opacitySlider("ripeAtlasProbesOpacity", densePointOpacity(3_000)), scaleSlider("ripeAtlasProbesScale", 1)],
   // 全球層：z6（約 500km）、z8（約 156km）與 z10（約 78km）在同一份 GeoJSON 裡，靠 `z` 屬性 filter
@@ -4164,6 +4221,24 @@ const STATIC_LAYER_PARAMS_SPEC = {
     {
       kind: "slider", name: "reOpacity", labelPrefix: "透明度", digits: 2,
       default: 1.0, min: 0, max: 1, step: 0.05, out: null,
+    },
+  ],
+  roadExcavation: [
+    opacitySlider("roadExcavationOpacity", 0.85),
+    scaleSlider("roadExcavationScale", 1),
+    {
+      // 選項是靜態資料：列全部 22 縣市（沒有「只列目前資料有的縣市」的機制）；全選不加篩選
+      kind: "multiSelect", name: "roadExcavationCounty", label: "縣市", default: MULTI_SELECT_ALL, category: "data",
+      options: COUNTY_IDS.map((value) => ({ label: value, value })), out: "roadExcavationCountyMask",
+    },
+    {
+      kind: "multiSelect", name: "roadExcavationPipe", label: "管線類別", default: MULTI_SELECT_ALL, category: "data",
+      options: PIPE_GROUP_IDS.map((value) => ({ label: PIPE_GROUP_LABEL[value], value })), out: "roadExcavationPipeMask",
+    },
+    {
+      // 預設只顯示今日施工中＋核准期間內（尚未開工預設不顯示）
+      kind: "multiSelect", name: "roadExcavationStatus", label: "施工狀態", default: serializeMultiSelectValues([...STATUS_DEFAULT_IDS]), category: "data",
+      options: STATUS_IDS.map((value) => ({ label: STATUS_LABEL[value], value })), out: "roadExcavationStatusMask",
     },
   ],
   plaActivity: [

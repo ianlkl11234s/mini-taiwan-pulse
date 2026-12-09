@@ -153,8 +153,8 @@ const WATERWAY_CLASS: Record<string, L3> = {
 const PLANT_CATS: readonly PhCat[] = [
   cat("solar", ["solar"], AMBER, "太陽能", "Solar", "太陽光"),
   cat("wind", ["wind"], CYAN, "風力", "Wind", "風力"),
-  cat("gas", ["gas", "oil", "coal"], ORANGE, "燃氣、燃油、燃煤", "Gas / oil / coal", "ガス・石油・石炭", { radius: 6 }),
-  cat("biomass", ["biomass", "biogas", "waste"], GREEN, "生質、沼氣、廢棄物", "Biomass / biogas / waste", "バイオマス・バイオガス・廃棄物"),
+  cat("gas", ["gas"], ORANGE, "燃氣、燃油、燃煤", "Gas / oil / coal", "ガス・石油・石炭", { radius: 6 }),
+  cat("biomass", ["biomass"], GREEN, "生質、沼氣、廢棄物", "Biomass / biogas / waste", "バイオマス・バイオガス・廃棄物"),
   cat("nuclear", ["nuclear"], MAGENTA, "核能", "Nuclear", "原子力", { radius: 7 }),
   cat("other", ["other"], GREY, "其他、未標", "Other / not tagged", "その他・未記載"),
 ];
@@ -207,8 +207,8 @@ const dikeGetter: PhCatGetter = {
 const PUMP_CATS: readonly PhCat[] = [
   cat("Afvoeren", ["Afvoeren"], BLUE, "排水（afvoeren）", "Drainage (afvoeren)", "排水（afvoeren）"),
   cat("Onderbemalen", ["Onderbemalen"], CYAN, "低區抽排（onderbemalen）", "Sub-polder drainage", "低地区排水（onderbemalen）"),
-  cat("Aanvoeren", ["Aanvoeren", "Af- en Aanvoeren"], TEAL, "引水、排引兩用", "Supply / both ways", "導水・排導水兼用"),
-  cat("other", ["Doorspoelen", "Noodbemalen", "Onbekend", "other"], GREY, "沖洗、緊急、未知", "Flushing / emergency / unknown", "洗浄・緊急・不明"),
+  cat("Aanvoeren", ["Aanvoeren"], TEAL, "引水、排引兩用", "Supply / both ways", "導水・排導水兼用"),
+  cat("other", ["other"], GREY, "沖洗、緊急、未知", "Flushing / emergency / unknown", "洗浄・緊急・不明"),
 ];
 const QUAKE_CATS: readonly PhCat[] = [
   cat("induced", ["induced or triggered event"], ORANGE, "誘發地震（天然氣開採等）", "Induced / triggered (gas extraction etc.)", "誘発地震（ガス採掘など）"),

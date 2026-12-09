@@ -10,6 +10,7 @@ import { GibsSnowCoverLegend, JmaAmedasLegend, JmaImageryLegend, JmaKosaLegend, 
 import { JmaAutumnLeavesLegend, JmaLightningLegend, JmaRainySeasonLegend, JmaSakuraLegend, JmaSnowcapLegend, JmaWbgtLegend } from "./jmaPointLegends";
 import { JpDidLegend, JpNationalParksMoeLegend, JpNaturalParkAreas2015Legend, JpWildlifeProtectionMoeLegend } from "./jpNatureR2Legends";
 import { JP_SKI_LEGENDS } from "./jpSkiLayers";
+import { JP_SNOW_HISTORY_LEGENDS } from "./jpSnowHistoryLayers";
 import { JP_SKIMAP_LEGENDS } from "./jpSkimapOwner";
 import { JP_FOREST_LEGENDS } from "./jpForestOsm";
 
@@ -19,6 +20,7 @@ export const JP_PACK_LEGEND_SLOTS: Readonly<Record<number, readonly LegendEntry[
   ...JP_FOREST_LEGENDS,
   ...JP_SKIMAP_LEGENDS,
   ...JP_SKI_LEGENDS,
+  ...JP_SNOW_HISTORY_LEGENDS,
   { id: "jpReligion", render: ({ visibility }) => <JpReligionLegend visibility={visibility} /> },
   { id: "jpStations", render: ({ overlayParams }) => <JpStationsLegend modeIdx={overlayParams.jpStationsColorModeIdx ?? 0} /> },
   { id: "jpRailways", render: () => <JpRailwaysLegend /> },

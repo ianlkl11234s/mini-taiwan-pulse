@@ -159,6 +159,7 @@ git diff src/data/__tests__/__fixtures__/layer-golden/   # 逐行 review
 - UX baseline 表套用（radius / opacity / cluster / min-zoom）
 - 四鐵則自檢（slider / legend / popup / select）
 - 跨 repo handoff 對齊
+- ⭐ **pulse-data 登記條目＋更新契約（必做）**：`processing.runner`、`freshness.detect`／`cadence`（`detect: none` 要寫 `static_reason`＋`recheck`），欄位範例見 layer-onboarding Step 6a；並跑 `npm run gen:layer-registry-keys` 重產圖層清單
 - Feature 資料夾 changelog 更新、BACKLOG 對應列關閉
 
 ## Step 4 — 收尾

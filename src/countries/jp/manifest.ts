@@ -25,6 +25,7 @@ import { layerName } from "../../data/layerManifest";
 import { JP_NATURE_R2_LAYER_COLORS } from "./jpNatureR2Colors";
 import { Accessibility, Activity, AlertTriangle, Baby, BedDouble, Building2, Bus, CalendarDays, Castle, Church, CloudLightning, CloudRain, Container, Cross, Dam, Droplet, Droplets, Flower2, Grid3x3, HeartHandshake, Hospital, Landmark, LandPlot, Leaf, type LucideIcon, Map, MapPin, MapPinned, Milestone, Mountain, PawPrint, Pill, Plane, PlaneTakeoff, Radar, RailSymbol, Route, Satellite, School, Shield, ShieldCheck, Snowflake, Stethoscope, Sun, Thermometer, ThermometerSun, TrainFront, TreePine, Users, Waves, Wind } from "lucide-react";
 import { JP_SKI_MANIFEST } from "./jpSkiLayers";
+import { JP_SNOW_HISTORY_MANIFEST } from "./jpSnowHistoryLayers";
 import { JP_SKIMAP_MANIFEST } from "./jpSkimapOwner";
 import { JP_FOREST_MANIFEST } from "./jpForestOsm";
 
@@ -1637,6 +1638,7 @@ export const JP_PACK_MANIFEST = {
   },
   // 滑雪（2026-12-01，OSM 經 OpenSkiMap 整理）
   ...JP_SKI_MANIFEST,
+  ...JP_SNOW_HISTORY_MANIFEST, // 日本雪況歷史兩層（測站逐冬最深積雪、1 km 平年值）
   ...JP_SKIMAP_MANIFEST,
   // OSM 森林分布（2026-12-01）
   ...JP_FOREST_MANIFEST,

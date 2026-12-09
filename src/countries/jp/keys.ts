@@ -90,6 +90,8 @@ export const JP_LAYER_KEYS = [
   "jpSkiAreasSkimap",
   "jpSkiLifts",
   "jpSkiRuns",
+  "jpSnowNormals1km",
+  "jpSnowStationSeasonal",
   "jpStations",
   "jpTrafficAccidents2025",
   "jpWaterAgriculturalPonds",
