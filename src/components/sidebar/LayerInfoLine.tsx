@@ -5,6 +5,7 @@ import { LAYER_MANIFEST, type ManifestKey } from "../../data/layerManifest";
 import { humanizeStatisticsText } from "../../data/statisticsLabels";
 import type { LayerVisibility } from "../../types";
 import { LazyLayerInfoSourceCard } from "./LazyDataSourcePanel";
+import { LayerReleaseBlock } from "./LayerReleaseBlock";
 import { useRailTheme } from "./railTheme";
 import { useLocale } from "../../state/localeStore";
 
@@ -34,6 +35,7 @@ export function LayerInfoLine({ layerKey, children }: { layerKey: keyof LayerVis
       </button>
       {open && (
         <div>
+          <LayerReleaseBlock layerKey={layerKey} />
           {description && <p style={{ margin: "2px 0 4px", color: DIM, fontSize: FONT_SIZE.sm, lineHeight: 1.5 }}>{description}</p>}
           {children ?? <LazyLayerInfoSourceCard layerKey={layerKey} isDarkTheme={COLOR_SCHEME === "dark"} />}
         </div>

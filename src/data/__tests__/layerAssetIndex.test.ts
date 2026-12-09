@@ -1,17 +1,25 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createHash } from "node:crypto";
 import {
+  ASSET_MESSAGE,
   DEFAULT_LAYER_ASSET_BASE,
   LAYER_ASSET_FETCH_TIMEOUT_MS,
   LAYER_ASSET_INDEX_TASK_ID,
   LAYER_ASSET_SCHEMA,
   MIGRATED_ASSET_KEYS,
+  getLayerAssetEntry,
+  getLayerAssetStatus,
+  loadLayerAssetShard,
+  mergeShards,
+  resolveAsset,
+  fetchLayerAssetIndex,
   loadLayerAssetIndex,
   onLayerAssetIndexReady,
   resetLayerAssetIndex,
   resolveAssetUrl,
   resolveAssetUrlString,
 } from "../layerAssetIndex";
+import { describeLayerRelease } from "../layerReleaseText";
 import { loadingRegistry, type LoadingEvent } from "../../lib/loadingRegistry";
 import { addOverlay, hydrateOverlayIfNeeded, resetOverlayHydration, swapPmtilesSourceIfMigrated, type OverlayStyleMap } from "../../map/overlayManager";
 import type { OverlayConfig } from "../../types";
@@ -26,32 +34,48 @@ const bytesOf = (text: string) => new TextEncoder().encode(text).byteLength;
 const FC = JSON.stringify({ type: "FeatureCollection", features: [{ type: "Feature", geometry: { type: "Point", coordinates: [121.5, 25] }, properties: { name: "x" } }] });
 const GEO_SHA = sha(FC);
 
-function entry(kind: "geojson" | "pmtiles", path: string, content = FC) {
+function entry(kind: "geojson" | "pmtiles", path: string, legacyUrl: string, content = FC, extra: Record<string, unknown> = {}) {
+  const id = kind === "geojson" ? "immigration_offices" : "dui_crash_points";
   return {
-    asset_id: kind === "geojson" ? "immigration_offices" : "dui_crash_points",
+    dataset_id: id,
     kind, path, sha256: sha(content), bytes: bytesOf(content), rows: 1,
     content_type: kind === "geojson" ? "application/geo+json" : "application/vnd.pmtiles",
-    version: "2026-10-25", note: null, published_at: "2026-10-25T00:00:00Z",
-    registry_id: null, package_sha256: null, row_key: ["entity_id"], previous: null,
     pmtiles: kind === "pmtiles" ? { source_layer: "dui_crash_points", minzoom: 5, maxzoom: 12 } : null,
+    layers: [kind === "geojson" ? "immigrationOffice" : "harmReductionDuiCrashes"],
+    legacy_url: legacyUrl,
+    release: { seq: 1, released_at: "2026-12-12T03:00:00Z", data_as_of: "2026-12-06", change: { rows_before: 1, rows_after: 1, added: 0, removed: 0, modified: 0 }, approval: "owner", rolled_back_from: null },
+    previous: null,
+    source: { label: "測試來源", url: "https://data.gov.tw/dataset/1" },
+    ...extra,
   };
 }
 
-function indexText(entries: Record<string, unknown>, schema = LAYER_ASSET_SCHEMA) {
-  return JSON.stringify({ schema_version: schema, generated_at: "2026-10-25T00:00:00Z", entries });
+/** 分片文字（entries 的 key 是成品 id）。 */
+function indexText(entries: Record<string, unknown>, schema = LAYER_ASSET_SCHEMA, shard = "tw") {
+  return JSON.stringify({ schema_version: schema, shard, generated_at: "2026-12-12T00:00:00Z", entries });
 }
 
 const GEO_PATH = `assets/immigration_offices/${GEO_SHA}.geojson`;
 const PM_PATH = `assets/dui_crash_points/${"a".repeat(64)}.pmtiles`;
-const DEFAULT_INDEX = indexText({ [GEOJSON_KEY]: entry("geojson", GEO_PATH), [PMTILES_KEY]: entry("pmtiles", PM_PATH, "pm") });
+const DEFAULT_INDEX = indexText({
+  immigration_offices: entry("geojson", GEO_PATH, GEOJSON_KEY),
+  dui_crash_points: entry("pmtiles", PM_PATH, PMTILES_KEY, "pm"),
+});
 
-function pointerText(index: string, opts: { schema?: string; sha?: string } = {}) {
+function rootText(shardText: string, opts: { schema?: string; sha?: string; shards?: Record<string, unknown> } = {}) {
   return JSON.stringify({
     schema_version: opts.schema ?? LAYER_ASSET_SCHEMA,
-    manifest: { path: "manifests/m.json", sha256: opts.sha ?? sha(index), bytes: bytesOf(index) },
-    published_at: "2026-10-25T00:00:00Z",
-    previous_manifest: null,
+    generated_at: "2026-12-12T00:00:00Z",
+    shards: opts.shards ?? { tw: { path: "shards/tw/s.json", sha256: opts.sha ?? sha(shardText), bytes: bytesOf(shardText), entries: 2 } },
+    external: {},
+    previous_root: null,
+    event: { kind: "publish", dataset_id: "immigration_offices", seq: 1 },
   });
+}
+
+/** 根指標＋tw 分片的路由。 */
+function tw(shardText: string, opts: Parameters<typeof rootText>[1] = {}): Record<string, string> {
+  return { [`${BASE}current.json`]: rootText(shardText, opts), [`${BASE}shards/tw/s.json`]: shardText };
 }
 
 function respond(body: string, status = 200): Response {
@@ -101,8 +125,8 @@ describe("layerAssetIndex resolver", () => {
   });
 
   it("索引有這筆 → CDN 絕對 URL；索引沒有但在遷移清單 → fallback；不在清單 → legacy", async () => {
-    const otherIndex = indexText({ [GEOJSON_KEY]: entry("geojson", GEO_PATH) });
-    stubCdn({ [`${BASE}current.json`]: pointerText(otherIndex), [`${BASE}manifests/m.json`]: otherIndex });
+    const otherIndex = indexText({ immigration_offices: entry("geojson", GEO_PATH, GEOJSON_KEY) });
+    stubCdn({ ...tw(otherIndex) });
     const { events, off } = captureEvents();
     await loadLayerAssetIndex();
     off();
@@ -116,24 +140,20 @@ describe("layerAssetIndex resolver", () => {
   });
 
   it("PMTiles 走 CDN 時回傳 base + entry.path", async () => {
-    stubCdn({ [`${BASE}current.json`]: pointerText(DEFAULT_INDEX), [`${BASE}manifests/m.json`]: DEFAULT_INDEX });
+    stubCdn({ ...tw(DEFAULT_INDEX) });
     await loadLayerAssetIndex();
     expect(resolveAssetUrlString(PMTILES_KEY)).toBe(`${BASE}${PM_PATH}`);
   });
 
   const failureCases: Array<[string, () => void, RegExp]> = [
-    ["指標 404", () => stubCdn({}), /404/],
-    ["索引 404", () => stubCdn({ [`${BASE}current.json`]: pointerText(DEFAULT_INDEX) }), /404/],
-    ["索引 sha 不符", () => stubCdn({ [`${BASE}current.json`]: pointerText(DEFAULT_INDEX, { sha: "0".repeat(64) }), [`${BASE}manifests/m.json`]: DEFAULT_INDEX }), /SHA-256/],
-    ["指標 schema_version 錯", () => stubCdn({ [`${BASE}current.json`]: pointerText(DEFAULT_INDEX, { schema: "pulse-layer-assets-v0" }), [`${BASE}manifests/m.json`]: DEFAULT_INDEX }), /schema_version/],
-    ["索引 schema_version 錯", () => {
-      const bad = indexText({ [GEOJSON_KEY]: entry("geojson", GEO_PATH) }, "pulse-layer-assets-v0");
-      stubCdn({ [`${BASE}current.json`]: pointerText(bad), [`${BASE}manifests/m.json`]: bad });
-    }, /schema_version/],
-    ["條目 path 越界", () => {
-      const bad = indexText({ [GEOJSON_KEY]: entry("geojson", "../../evil.geojson") });
-      stubCdn({ [`${BASE}current.json`]: pointerText(bad), [`${BASE}manifests/m.json`]: bad });
-    }, /離開版本根目錄/],
+    ["根指標 404", () => stubCdn({}), /404/],
+    ["分片 404（分片缺漏）", () => stubCdn({ [`${BASE}current.json`]: rootText(DEFAULT_INDEX) }), /404/],
+    ["根指標沒有 tw 分片", () => stubCdn({ ...tw(DEFAULT_INDEX, { shards: {} }) }), /缺少分片/],
+    ["分片 sha 不符", () => stubCdn({ ...tw(DEFAULT_INDEX, { sha: "0".repeat(64) }) }), /SHA-256/],
+    ["根指標 schema_version 錯", () => stubCdn({ ...tw(DEFAULT_INDEX, { schema: "pulse-layer-assets-v1" }) }), /schema_version/],
+    ["分片 schema_version 錯", () => stubCdn({ ...tw(indexText({ immigration_offices: entry("geojson", GEO_PATH, GEOJSON_KEY) }, "pulse-layer-assets-v1")) }), /schema_version/],
+    ["分片名稱與國家不符", () => stubCdn({ ...tw(indexText({}, LAYER_ASSET_SCHEMA, "jp")) }), /分片名稱/],
+    ["條目 path 越界", () => stubCdn({ ...tw(indexText({ immigration_offices: entry("geojson", "../../evil.geojson", GEOJSON_KEY) })) }), /離開版本根目錄/],
   ];
 
   it.each(failureCases)("%s → 以 fail 結束，遷移清單內走 fallback", async (_name, arrange, reason) => {
@@ -205,7 +225,7 @@ describe("hydrateOverlayIfNeeded × layerAssetIndex", () => {
   });
 
   it("走 CDN：bytes／sha256 相符 → setData；不符 → fail", async () => {
-    stubCdn({ [`${BASE}current.json`]: pointerText(DEFAULT_INDEX), [`${BASE}manifests/m.json`]: DEFAULT_INDEX, [`${BASE}${GEO_PATH}`]: FC });
+    stubCdn({ ...tw(DEFAULT_INDEX), [`${BASE}${GEO_PATH}`]: FC });
     await loadLayerAssetIndex();
     const ok = mockMap();
     await hydrateOverlayIfNeeded(ok.map, config);
@@ -225,7 +245,7 @@ describe("hydrateOverlayIfNeeded × layerAssetIndex", () => {
 
 describe("onLayerAssetIndexReady", () => {
   it("ready 時通知；已 ready 則下一個 microtask 呼叫；取消後不呼叫", async () => {
-    stubCdn({ [`${BASE}current.json`]: pointerText(DEFAULT_INDEX), [`${BASE}manifests/m.json`]: DEFAULT_INDEX });
+    stubCdn({ ...tw(DEFAULT_INDEX) });
     const before = vi.fn();
     const cancelled = vi.fn();
     onLayerAssetIndexReady(before);
@@ -300,7 +320,7 @@ describe("swapPmtilesSourceIfMigrated", () => {
     expect(m.sources.get(duiConfig.sourceId)?.url).toBe(PMTILES_KEY);
     const specsBefore = (m.map.getStyle()?.layers ?? []).filter((l) => l.source === duiConfig.sourceId);
 
-    stubCdn({ [`${BASE}current.json`]: pointerText(DEFAULT_INDEX), [`${BASE}manifests/m.json`]: DEFAULT_INDEX });
+    stubCdn({ ...tw(DEFAULT_INDEX) });
     await loadLayerAssetIndex();
     m.calls.length = 0;
     expect(swapPmtilesSourceIfMigrated(m.map, duiConfig)).toBe(true);
@@ -331,7 +351,7 @@ describe("swapPmtilesSourceIfMigrated", () => {
     const ids = m.layerIds();
     expect(ids).toEqual(["basemap-water", "harm-reduction-dui-crashes-circle", "harm-reduction-dui-crashes-label", "basemap-label"]);
 
-    stubCdn({ [`${BASE}current.json`]: pointerText(DEFAULT_INDEX), [`${BASE}manifests/m.json`]: DEFAULT_INDEX });
+    stubCdn({ ...tw(DEFAULT_INDEX) });
     await loadLayerAssetIndex();
     m.calls.length = 0;
     expect(swapPmtilesSourceIfMigrated(m.map, duiConfig)).toBe(true);
@@ -347,7 +367,7 @@ describe("swapPmtilesSourceIfMigrated", () => {
     addOverlay(m.map, duiConfig, true, {}, undefined);
     expect(swapPmtilesSourceIfMigrated(m.map, duiConfig)).toBe(false); // 索引未載入
 
-    stubCdn({ [`${BASE}current.json`]: pointerText(DEFAULT_INDEX), [`${BASE}manifests/m.json`]: DEFAULT_INDEX });
+    stubCdn({ ...tw(DEFAULT_INDEX) });
     await loadLayerAssetIndex();
 
     const legacy = { ...duiConfig, sourceId: "legacy-pm", sourceUrl: "./geo/other.pmtiles" } as OverlayConfig;
@@ -362,5 +382,248 @@ describe("swapPmtilesSourceIfMigrated", () => {
     addOverlay(embedMap.map, duiConfig, true, {}, { pmtilesSource: (c) => ({ type: "vector", url: `pmtiles://${c.sourceUrl}` }) });
     expect(swapPmtilesSourceIfMigrated(embedMap.map, duiConfig)).toBe(false);
     expect(m.calls).toEqual([]);
+  });
+});
+
+// ─── 統一發布線 v2（SPEC §3、§4、§8）──────────────────────────────────────
+
+const MARINE_PATH_V1 = `assets/marine_pollution_incidents/${"1".repeat(64)}.geojson`;
+const MARINE_SHA_V2 = sha(FC);
+const MARINE_PATH_V2 = `assets/marine_pollution_incidents/${MARINE_SHA_V2}.geojson`;
+const MARINE_V2_RELEASE = {
+  seq: 2, released_at: "2026-12-12T03:00:00Z", data_as_of: "2026-12-06",
+  change: { rows_before: 1821, rows_after: 1871, added: 52, removed: 2, modified: 7 },
+  approval: "owner", rolled_back_from: null,
+};
+const MARINE_V1_RELEASE = {
+  seq: 1, released_at: "2026-12-01T03:00:00Z", data_as_of: "2026-10-11",
+  change: { rows_before: 0, rows_after: 1821, added: 1821, removed: 0, modified: 0 },
+  approval: "owner", rolled_back_from: null,
+};
+const MARINE_LEGACY = "./marine/marine_pollution_incidents.geojson";
+
+function marineEntry(over: Record<string, unknown>) {
+  return {
+    dataset_id: "marine_pollution_incidents", kind: "geojson", path: MARINE_PATH_V2,
+    sha256: MARINE_SHA_V2, bytes: bytesOf(FC), rows: 1871, content_type: "application/geo+json",
+    pmtiles: null, layers: ["marinePollutionIncidents"], legacy_url: MARINE_LEGACY,
+    release: MARINE_V2_RELEASE, previous: null,
+    source: { label: "海洋委員會海洋保育署 海洋污染事件", url: "https://data.gov.tw/dataset/157580" },
+    ...over,
+  };
+}
+
+describe("v2 索引：正常、換版、退版", () => {
+  it("正常：key 是成品 id；legacy_url 反查；資訊卡文字依 SPEC §4.3", async () => {
+    stubCdn({ ...tw(indexText({ marine_pollution_incidents: marineEntry({}) })) });
+    await loadLayerAssetIndex();
+
+    // 兩種查法指到同一個條目
+    const byId = resolveAsset("marine_pollution_incidents");
+    const byLegacy = resolveAssetUrl(MARINE_LEGACY);
+    expect(byId.source).toBe("cdn");
+    expect(byLegacy.source).toBe("cdn");
+    expect(byId.url).toBe(`${BASE}${MARINE_PATH_V2}`);
+    expect(byLegacy.url).toBe(byId.url);
+    // 不在遷移清單的 legacy_url 也由索引換源（發布到索引就生效，不必再發網站版本）
+    expect(MIGRATED_ASSET_KEYS.has(MARINE_LEGACY)).toBe(false);
+
+    const entryOfLayer = getLayerAssetEntry("marinePollutionIncidents");
+    expect(entryOfLayer?.asset_id).toBe("marine_pollution_incidents");
+    const text = describeLayerRelease(entryOfLayer);
+    expect(text).toEqual({
+      headline: "第 2 版 · 2026-12-12 更新（資料至 2026-12-06）",
+      counts: "1,871 筆　新增 52　刪除 2　修改 7",
+      source: { label: "海洋委員會海洋保育署 海洋污染事件", url: "https://data.gov.tw/dataset/157580" },
+      rolledBack: false,
+    });
+  });
+
+  it("沒有索引資料的圖層：不顯示資料版本區", async () => {
+    stubCdn({ ...tw(indexText({ marine_pollution_incidents: marineEntry({}) })) });
+    await loadLayerAssetIndex();
+    expect(getLayerAssetEntry("someOtherLayer")).toBeNull();
+    expect(describeLayerRelease(getLayerAssetEntry("someOtherLayer"))).toBeNull();
+    // 條目沒有 release 區塊 → 也不顯示
+    expect(describeLayerRelease(marineEntry({ release: null }) as never)).toBeNull();
+  });
+
+  it("換版：重新載入後同一個 legacy_url 指到新路徑，舊版 URL 不再被使用", async () => {
+    const v1 = marineEntry({ path: MARINE_PATH_V1, sha256: "1".repeat(64), rows: 1821, release: MARINE_V1_RELEASE });
+    stubCdn({ ...tw(indexText({ marine_pollution_incidents: v1 })) });
+    await loadLayerAssetIndex();
+    expect(resolveAssetUrl(MARINE_LEGACY).url).toBe(`${BASE}${MARINE_PATH_V1}`);
+    expect(describeLayerRelease(getLayerAssetEntry("marinePollutionIncidents"))?.headline).toContain("第 1 版");
+
+    resetLayerAssetIndex(); // 重新整理頁面
+    const v2 = marineEntry({ previous: { seq: 1, path: MARINE_PATH_V1, sha256: "1".repeat(64), bytes: 10, rows: 1821 } });
+    stubCdn({ ...tw(indexText({ marine_pollution_incidents: v2 })) });
+    await loadLayerAssetIndex();
+    expect(resolveAssetUrl(MARINE_LEGACY).url).toBe(`${BASE}${MARINE_PATH_V2}`);
+    expect(describeLayerRelease(getLayerAssetEntry("marinePollutionIncidents"))?.headline).toContain("第 2 版");
+  });
+
+  it("退版：條目對調為上一版並帶 rolled_back_from → 顯示「已從第 2 版退回」，URL 是上一版", async () => {
+    const rolled = marineEntry({
+      path: MARINE_PATH_V1, sha256: "1".repeat(64), rows: 1821,
+      release: { ...MARINE_V1_RELEASE, rolled_back_from: 2 },
+      previous: { seq: 2, path: MARINE_PATH_V2, sha256: MARINE_SHA_V2, bytes: bytesOf(FC), rows: 1871 },
+    });
+    stubCdn({ ...tw(indexText({ marine_pollution_incidents: rolled })) });
+    await loadLayerAssetIndex();
+    expect(resolveAssetUrl(MARINE_LEGACY).url).toBe(`${BASE}${MARINE_PATH_V1}`);
+    const text = describeLayerRelease(getLayerAssetEntry("marinePollutionIncidents"));
+    expect(text?.headline).toBe("第 1 版 · 已從第 2 版退回");
+    expect(text?.rolledBack).toBe(true);
+  });
+
+  it("多個成品：主要成品（id 無 __ 後綴）優先給資訊卡", async () => {
+    stubCdn({ ...tw(indexText({
+      marine_pollution_incidents__points: marineEntry({ legacy_url: null, release: { ...MARINE_V2_RELEASE, seq: 9 } }),
+      marine_pollution_incidents: marineEntry({}),
+    })) });
+    await loadLayerAssetIndex();
+    expect(getLayerAssetEntry("marinePollutionIncidents")?.asset_id).toBe("marine_pollution_incidents");
+  });
+});
+
+describe("v2 索引：分片", () => {
+  it("成品 id 或 legacy_url 在分片之間重複 → 整份拒收", () => {
+    const shard = (name: string, entries: Record<string, unknown>) => ({ schema_version: LAYER_ASSET_SCHEMA, shard: name, generated_at: "x", entries }) as never;
+    const e = marineEntry({}) as never;
+    expect(() => mergeShards({ tw: shard("tw", { a: e }), jp: shard("jp", { a: e }) }, "x")).toThrow(/成品 id 重複/);
+    expect(() => mergeShards({ tw: shard("tw", { a: e }), jp: shard("jp", { b: e }) }, "x")).toThrow(/legacy_url 重複/);
+  });
+
+  it("依國家讀分片：預設只讀 tw；需要時再讀其他國家，已讀的不重抓", async () => {
+    const jpShard = indexText({ jp_entry: marineEntry({ dataset_id: "jp_entry", layers: ["jpLayer"], legacy_url: null }) }, LAYER_ASSET_SCHEMA, "jp");
+    const twShard = indexText({ marine_pollution_incidents: marineEntry({}) });
+    const root = JSON.stringify({
+      schema_version: LAYER_ASSET_SCHEMA, generated_at: "x",
+      shards: {
+        tw: { path: "shards/tw/s.json", sha256: sha(twShard), bytes: bytesOf(twShard), entries: 1 },
+        jp: { path: "shards/jp/s.json", sha256: sha(jpShard), bytes: bytesOf(jpShard), entries: 1 },
+      },
+    });
+    const fetchSpy = stubCdn({ [`${BASE}current.json`]: root, [`${BASE}shards/tw/s.json`]: twShard, [`${BASE}shards/jp/s.json`]: jpShard });
+    await loadLayerAssetIndex();
+    expect(resolveAsset("jp_entry").source).toBe("error");
+    expect(fetchSpy.mock.calls.map(([u]) => String(u))).toEqual([`${BASE}current.json`, `${BASE}shards/tw/s.json`]);
+
+    await loadLayerAssetShard("jp");
+    expect(resolveAsset("jp_entry").source).toBe("cdn");
+    expect(getLayerAssetEntry("jpLayer")?.asset_id).toBe("jp_entry");
+    await loadLayerAssetShard("jp");
+    expect(fetchSpy).toHaveBeenCalledTimes(3);
+  });
+
+  it("fetchLayerAssetIndex 帶國家清單：缺的分片 → 拋錯", async () => {
+    stubCdn({ ...tw(DEFAULT_INDEX) });
+    await expect(fetchLayerAssetIndex(BASE, ["tw", "kr"])).rejects.toThrow(/缺少分片：kr/);
+  });
+});
+
+describe("v2 讀取失敗行為（SPEC §4.2）", () => {
+  const indexOnlyConfig = {
+    id: "marinePollutionIncidents",
+    sourceId: "marine-pollution-test",
+    sourceUrl: "asset:marine_pollution_incidents",
+    layers: [],
+  } as unknown as OverlayConfig;
+
+  function mockMap() {
+    const setData = vi.fn();
+    return { setData, map: { getSource: () => ({ setData }) } as never };
+  }
+
+  it("已遷移圖層、索引讀不到 → 退回部署時版本並回報警告狀態；資料照樣畫", async () => {
+    stubCdn({ [GEOJSON_KEY]: FC }); // 根指標 404
+    await loadLayerAssetIndex();
+    const cfg = { id: "immigrationOffice", sourceId: "imm-fb", sourceUrl: GEOJSON_KEY, layers: [] } as unknown as OverlayConfig;
+    const { map, setData } = mockMap();
+    await hydrateOverlayIfNeeded(map, cfg);
+    expect(setData).toHaveBeenCalledTimes(1);
+    expect(getLayerAssetStatus("immigrationOffice")).toEqual({ kind: "fallback", message: ASSET_MESSAGE.deployFallback });
+  });
+
+  it("只靠索引的圖層、索引讀不到 → 不畫空圖：失敗結束、不 setData、狀態是錯誤訊息", async () => {
+    stubCdn({});
+    const { map, setData } = mockMap();
+    const { events, off } = captureEvents();
+    await hydrateOverlayIfNeeded(map, indexOnlyConfig);
+    off();
+    expect(setData).not.toHaveBeenCalled();
+    const mine = events.filter((e) => e.id === "overlay-asset:marine-pollution-test");
+    expect(mine.map((e) => e.type)).toEqual(["start", "fail"]);
+    expect(mine[0]?.label).toContain(ASSET_MESSAGE.indexFailed);
+    expect(getLayerAssetStatus("marinePollutionIncidents")).toEqual({ kind: "error", code: "index", message: ASSET_MESSAGE.indexFailed });
+    // hydrated 已清，可重試
+    const again = mockMap();
+    await hydrateOverlayIfNeeded(again.map, indexOnlyConfig);
+    expect(again.setData).not.toHaveBeenCalled();
+  });
+
+  it("只靠索引的圖層、索引讀到了但沒有這一筆 → 「索引缺少此圖層」", async () => {
+    stubCdn({ ...tw(DEFAULT_INDEX) });
+    const { map, setData } = mockMap();
+    const { events, off } = captureEvents();
+    await hydrateOverlayIfNeeded(map, indexOnlyConfig);
+    off();
+    expect(setData).not.toHaveBeenCalled();
+    expect(events.filter((e) => e.id === "overlay-asset:marine-pollution-test").map((e) => e.type)).toEqual(["start", "fail"]);
+    expect(resolveAsset("marine_pollution_incidents")).toMatchObject({ source: "error", code: "missing", message: ASSET_MESSAGE.entryMissing });
+    expect(getLayerAssetStatus("marinePollutionIncidents")).toMatchObject({ kind: "error", message: ASSET_MESSAGE.entryMissing });
+  });
+
+  it("只靠索引的圖層、成品 sha 不符 → 「資料檔驗證失敗」，不 setData", async () => {
+    stubCdn({ ...tw(indexText({ marine_pollution_incidents: marineEntry({}) })), [`${BASE}${MARINE_PATH_V2}`]: FC.replace('"x"', '"y"') });
+    const { map, setData } = mockMap();
+    const { events, off } = captureEvents();
+    await hydrateOverlayIfNeeded(map, indexOnlyConfig);
+    off();
+    expect(setData).not.toHaveBeenCalled();
+    expect(events.filter((e) => e.id === `overlay-hydrate:${indexOnlyConfig.sourceId}`).map((e) => e.type)).toEqual(["start", "fail"]);
+    expect(getLayerAssetStatus("marinePollutionIncidents")).toMatchObject({ kind: "error", code: "verify" });
+    expect((getLayerAssetStatus("marinePollutionIncidents") as { message: string }).message).toContain(ASSET_MESSAGE.verifyFailed);
+  });
+
+  it("只靠索引的圖層、索引正常 → 等索引載完後畫出資料，狀態清空", async () => {
+    stubCdn({ ...tw(indexText({ marine_pollution_incidents: marineEntry({}) })), [`${BASE}${MARINE_PATH_V2}`]: FC });
+    const { map, setData } = mockMap();
+    await hydrateOverlayIfNeeded(map, indexOnlyConfig);
+    expect(setData).toHaveBeenCalledTimes(1);
+    expect(getLayerAssetStatus("marinePollutionIncidents")).toBeNull();
+  });
+
+  it("索引失敗後 resolveAsset 是 error（不是空 URL 的 legacy）", async () => {
+    stubCdn({});
+    await loadLayerAssetIndex();
+    expect(resolveAsset("marine_pollution_incidents")).toMatchObject({ url: "", source: "error", code: "index", message: ASSET_MESSAGE.indexFailed });
+  });
+
+  it("只靠索引的 PMTiles：索引失敗 → 不建 source，標失敗；索引未載完 → 不建也不標失敗", async () => {
+    const cfg = {
+      id: "someIndexOnlyPm", sourceId: "idx-only-pm", sourceUrl: "asset:some_pm",
+      pmtiles: { sourceLayer: "x", minzoom: 0, maxzoom: 10 },
+      layers: [{ suffix: "circle", type: "circle", paint: () => ({}) }],
+    } as unknown as OverlayConfig;
+    const sources = new Map<string, unknown>();
+    const map = {
+      getSource: (id: string) => sources.get(id), addSource: (id: string, spec: unknown) => { sources.set(id, spec); },
+      getLayer: () => undefined, addLayer: vi.fn(),
+    } as never;
+    const { events, off } = captureEvents();
+    addOverlay(map, cfg, true, {}, undefined); // 索引尚未載入
+    expect(sources.size).toBe(0);
+    expect(events).toEqual([]);
+
+    stubCdn({});
+    events.length = 0;
+    await loadLayerAssetIndex();
+    addOverlay(map, cfg, true, {}, undefined);
+    off();
+    expect(sources.size).toBe(0);
+    expect(events.filter((e) => e.id !== LAYER_ASSET_INDEX_TASK_ID).map((e) => e.type)).toEqual(["start", "fail"]);
+    expect(getLayerAssetStatus("someIndexOnlyPm")).toMatchObject({ kind: "error" });
   });
 });

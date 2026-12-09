@@ -11,8 +11,8 @@ import { useOverlayParams } from "../layers/layerParamsAccess";
 import { useHeatmapStackFactor } from "../state/layerPalette";
 import { updateStaticTrails, setStaticTrailsOpacity, setStaticTrailsVisible } from "./staticTrails";
 import { OVERLAY_REGISTRY } from "./overlayRegistry";
-import { addLateOverlays, addAllOverlays, updateAllOverlayThemes, setOverlayVisible, hydrateOverlayIfNeeded, refreshFallbackHydratedOverlay, resetOverlayHydration, isOverlayVisible, isJpHeightManagedOverlay, swapPmtilesSourceIfMigrated } from "./overlayManager";
-import { MIGRATED_ASSET_KEYS, onLayerAssetIndexReady } from "../data/layerAssetIndex";
+import { addLateOverlays, addAllOverlays, addOverlay, updateAllOverlayThemes, setOverlayVisible, hydrateOverlayIfNeeded, refreshFallbackHydratedOverlay, resetOverlayHydration, isOverlayVisible, isJpHeightManagedOverlay, swapPmtilesSourceIfMigrated } from "./overlayManager";
+import { isIndexOnlyUrl, onLayerAssetIndexReady, resolveAssetUrl } from "../data/layerAssetIndex";
 import { createJpHeightLifecycle } from "./jpHeightLifecycle";
 import { registerPmtilesSourceTypeOnce } from "./pmtilesSourceType";
 import { ensureFireIsochroneLayer, updateFireIsochroneLayer } from "./fireIsochroneLayerFactory";
@@ -393,7 +393,16 @@ export function MapView({ preset, styleUrl, pureBlack = false, flights, renderMo
       offLayerAssetIndexReady = onLayerAssetIndexReady(() => {
         const visNow = leftMapVisibility(layerVisibilityStore.getAll());
         for (const config of OVERLAY_REGISTRY) {
-          if (!MIGRATED_ASSET_KEYS.has(config.sourceUrl)) continue;
+          // 哪些圖層換源由索引決定（條目的 legacy_url 對得上 sourceUrl 就換；SPEC §3.5），
+          // 不再看編譯進去的遷移清單。只靠索引的 PMTiles 圖層此時才有來源可建。
+          if (config.pmtiles && isIndexOnlyUrl(config.sourceUrl) && !map.getSource(config.sourceId)) {
+            if (resolveAssetUrl(config.sourceUrl).source === "cdn") {
+              addOverlay(map, config, isDarkThemeRef.current, overlayParamsRef.current);
+              setOverlayVisible(map, config, isOverlayVisible(config, visNow, overlayParamsRef.current), isDarkThemeRef.current, overlayParamsRef.current);
+            }
+            continue;
+          }
+          if (resolveAssetUrl(config.sourceUrl).source !== "cdn") continue;
           // 靜態 GeoJSON：索引就緒前已用部署時版本 hydrate 的，改抓 CDN（不是 pmtiles／dynamic）
           if (!config.pmtiles) {
             if (!config.dynamicData) {
