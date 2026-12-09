@@ -67,4 +67,26 @@ describe("國際圖層規格：類別 values 與 getter 輸出一致", () => {
     }
     expect(problems).toEqual([]);
   });
+
+  it("lineWidth 的 key 是 getter 會輸出的值（無法靜態判斷時退回該子圖層類別的 values）", () => {
+    // Codex review #1390 r4804788210、#1391 r4805832898：lineWidthExpr 直接拿 part.cat.expr 比對 key，不經 cats 解析；
+    // key 寫成類別 id（"400"）或英文別名（autobahn），getter 實際輸出 "400 kV"／"Bundesstraße A" → 全部落到 fallback 細線。
+    const problems: string[] = [];
+    for (const spec of specs.values()) {
+      for (const part of spec.parts) {
+        if (!part.lineWidth) continue;
+        let reachable = outputs(part.cat.expr);
+        if (!reachable) {
+          reachable = new Set(spec.cats.filter((c) => !c.parts || c.parts.includes(part.id)).flatMap((c) => c.values));
+          if (reachable.size === 0) continue;
+        }
+        // 只擋「完全沒命中」：同一張寬度表常被多個子圖層共用，多出幾個用不到的 key 無害
+        const keys = Object.keys(part.lineWidth);
+        if (!keys.some((k) => reachable!.has(k))) {
+          problems.push(`${spec.key}.${part.id}: 沒有任何 lineWidth key 命中（key ${keys.join(",")}／輸出 ${[...reachable].slice(0, 12).join(",")}）`);
+        }
+      }
+    }
+    expect(problems).toEqual([]);
+  });
 });

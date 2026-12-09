@@ -6,7 +6,7 @@
  * 資料、處理、授權原句見 taipei-gis-analytics `docs/topic-research/france_opendata/waves/PLAN.md` 與各 `_manifest.json`。
  * 類別色取共用類別色盤 C-5（`MAP_CATEGORICAL`），中性灰＝其他、未知。地名照來源語言（法文），欄位與類別標籤放中英日。
  */
-import { PH_CAT_OTHER_ID } from "../../data/intlLayerShared";
+import { PH_CAT_OTHER_ID, lineWidthByCatValues } from "../../data/intlLayerShared";
 import type { L3, PhCat, PhCatGetter, PhField, PhLayerSpec, PhNote, PhPart } from "../../data/intlLayerShared";
 import type { FrDataKey } from "./keys";
 import type { LayerSourceInfo } from "../../data/layerSourceInfo";
@@ -394,7 +394,7 @@ export const FR_DATA_SPECS: readonly FrLayerSpec[] = [
   },
   {
     key: "frRailways", file: "fr_railways.pmtiles", sourceId: "fr-railways", srcMinzoom: 5, srcMaxzoom: 13, color: "#2d82ff", count: 104_400,
-    parts: [line("fr-railways-line", "lines", 5, propGetter("nature"), { lineWidth: { lgv: [1.6, 2.6], main: [1.2, 2], service: [0.5, 1], urban: [0.8, 1.4], funicular: [0.8, 1.4], unspecified: [0.6, 1.2] } })],
+    parts: [line("fr-railways-line", "lines", 5, propGetter("nature"), { lineWidth: lineWidthByCatValues(RAIL_CATS, { lgv: [1.6, 2.6], main: [1.2, 2], service: [0.5, 1], urban: [0.8, 1.4], funicular: [0.8, 1.4], unspecified: [0.6, 1.2] }) })],
     cats: RAIL_CATS, defaultCats: ["lgv", "main", "urban", "funicular"],
     title: { props: ["name"], fallback: l3("鐵路路段", "Railway segment", "鉄道区間") },
     fields: [
@@ -490,7 +490,7 @@ export const FR_DATA_SPECS: readonly FrLayerSpec[] = [
   {
     key: "frPowerGrid", file: "fr_power_grid.pmtiles", sourceId: "fr-power-grid", srcMinzoom: 4, srcMaxzoom: 14, color: "#d749c7", count: 18_610,
     parts: [
-      line("fr-power-grid-lines-line", "lines", 4, propGetter("voltage"), { lineWidth: { "400": [1.4, 2.4], "225": [1, 1.8], "150": [0.7, 1.2], low: [0.5, 0.9] } }),
+      line("fr-power-grid-lines-line", "lines", 4, propGetter("voltage"), { lineWidth: lineWidthByCatValues(GRID_CATS, { "400": [1.4, 2.4], "225": [1, 1.8], "150": [0.7, 1.2], low: [0.5, 0.9] }) }),
       point("fr-power-grid-substations-circle", "substations", 7, constGetter("substation"), { small: true }),
     ],
     cats: GRID_CATS,
@@ -560,7 +560,7 @@ export const FR_DATA_SPECS: readonly FrLayerSpec[] = [
     key: "frGasPipelines", file: "fr_gas_pipelines.pmtiles", sourceId: "fr-gas-pipelines", srcMinzoom: 4, srcMaxzoom: 13, color: "#ef4614", count: 12_789,
     parts: [
       line("fr-gas-pipelines-natran-line", "natran", 4, constGetter("natran"), { lineWidth: { natran: [1.2, 2] } }),
-      line("fr-gas-pipelines-bdtopo-line", "bdtopo", 6, propGetter("nature"), { lineWidth: { oil: [0.8, 1.4] }, dashed: true }),
+      line("fr-gas-pipelines-bdtopo-line", "bdtopo", 6, propGetter("nature"), { lineWidth: lineWidthByCatValues(GAS_CATS, { oil: [0.8, 1.4] }), dashed: true }),
     ],
     cats: GAS_CATS, dashLabel: l3("虛線＝BD TOPO 管線", "Dashed = BD TOPO pipelines", "破線＝BD TOPO の管路"),
     title: { props: ["operator"], fallback: l3("油氣管線", "Pipeline", "パイプライン") },
@@ -673,7 +673,7 @@ export const FR_DATA_SPECS: readonly FrLayerSpec[] = [
   },
   {
     key: "frCoastalStructures", file: "fr_coastal_structures.pmtiles", sourceId: "fr-coastal-structures", srcMinzoom: 5, srcMaxzoom: 14, color: "#ffa41b", count: 18_277,
-    parts: [line("fr-coastal-structures-line", "structures", 5, propGetter("class"), { lineWidth: { erosion: [1, 2], substitute: [1, 2], port: [1, 2], built: [0.8, 1.6] } })],
+    parts: [line("fr-coastal-structures-line", "structures", 5, propGetter("class"), { lineWidth: lineWidthByCatValues(COASTAL_CATS, { erosion: [1, 2], substitute: [1, 2], port: [1, 2], built: [0.8, 1.6] }) })],
     cats: COASTAL_CATS, otherLabel: l3("其他構造物", "Other structures", "その他の構造物"),
     title: { props: ["type"], fallback: l3("沿海構造物", "Coastal structure", "沿岸構造物") },
     fields: [
