@@ -15,6 +15,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
+    "gen:layer-registry-keys": "vite-node scripts/registry/gen-layer-registry-keys.ts",
     "test:owner": "PULSE_OWNER_TESTS=1 vitest run",
     "lint": "eslint src --no-inline-config",
     "lint:prune": "eslint src --no-inline-config --prune-suppressions",
