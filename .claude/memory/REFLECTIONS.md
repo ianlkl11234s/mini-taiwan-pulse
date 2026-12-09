@@ -2615,3 +2615,19 @@ DATA_SCOPE（12 assets＋coverage＋privacy boundary）／PRINCIPLES（wrap-up v
 ### Memory output
 
 - BACKLOG FLOW-1 兩項標完成、PROJECTS 最後盤點、本段；個人記憶 context-knowledge-diet-20261205-status-ref；盤點全文在個人記憶 `_archive/audits/knowledge-audit-20261205.md`。
+
+## 2026-12-08 巡檢紅燈三則（歸檔落後、保留期限、S3 容量）
+
+- 結論：三則都不是資料遺失。歸檔落後是備份稽核（`tasks/backup_supabase.py`）沒讀 `cross_layer_map.yaml` 的 `archive_lag_days`／`expected_daily`，VM 專屬收集器一律套 2 天；保留期限是巡檢拿統計重置前的 pg_stats 舊樣本估最舊日期（站主實查 cron 29 次 succeeded）；S3 是 `warehouse-archive` 刪除後仍保留 30 天的舊版本 121 GB。
+- 改動：collectors #269（`da0b3d2` 已部署 pulse-host，正式容器讀回 road 4／tdcs 8／metoffice 不檢查／earthquake 2）；gis-agent-system #132（沒有 CI）；mini #1420（FWY-2 結果）；S3 lifecycle `warehouse-archive-expire-180d` 舊版本 30→1 天，121.3 GB 舊版本與刪除標記手動永久刪除。
+
+### Lessons
+
+- 同一件事有兩個判斷來源（巡檢讀 cross_layer_map、備份稽核寫死表）時，兩邊結論打架先查「誰沒讀登記簿」，不要先懷疑資料。
+- 巡檢前一天說「已補上」、隔天「更正」時，用 S3 `LastModified` 對時間：日報 08:00 的 reconcile 在 VM 03:41 歸檔前後跑，訊息會晚一天。
+- pulse-host SSH 過了 Cloudflare 仍 `Permission denied (publickey)`、debug 顯示 `Server accepts key`＝金鑰有密碼未進 agent；`!` 前綴不能輸入密碼，要請站主在一般終端機 `ssh-add --apple-use-keychain ~/.ssh/pulse-host`。
+- `pulse-secret-run s3-lifecycle-add` 只支援收集器深層封存規則；改其他 lifecycle 用 `pulse-personal` profile get→備份→改單條→put→讀回比對。
+
+### Memory output
+
+- PROJECTS 有期限的事加 12-09 巡檢驗證、12-10 S3 回看補進度；本段。
