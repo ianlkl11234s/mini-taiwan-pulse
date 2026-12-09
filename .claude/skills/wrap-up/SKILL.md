@@ -60,21 +60,16 @@ Wrap-up 只處理記憶與收尾 commit；不因此取得 upload、deploy、push
 
 收尾必須留下 **next-session entry**：目標 repo/branch、當前 blocker、第一個可執行步驟、驗收條件。
 
-## 4. Draft 與 Confirm
+## 4. 直接套用（2026-12-05 起預設，不先問）
 
-先只回報：
+使用者收尾約 45 次幾乎都回「全採用」，所以預設**直接套用、事後列清單**；使用者事後說「撤掉某檔」再用 `git revert <該檔 commit>` 撤回（本機 commit，尚未 push，可完整還原）。
 
-1. scope ledger 摘要。
-2. release truth matrix（若適用）。
-3. memory 變更總表：每檔一行、一句摘要（≤20 字）。
-4. 衝突、未完成項、next-session entry 與不應碰的檔案。
-
-不 dump 完整 diff、markdown 全文或每個 edit 片段。問：**全採用 / 看某檔細節 / skip 某檔？**
-使用者確認前不編輯 memory，不 stage，不 commit。
+**例外：下列情況先停下來問，不套用**：
+- 第 5 節第 2 點：目標檔已含非本 session 的改動。
+- Contradiction gate 有未解矛盾（第 2 節）。
+- 要刪除或大段改寫既有段落（不是新增／更新一行）。
 
 ## 5. Apply 與 atomic commits
-
-只在 Confirm 後套用核准項目：
 
 1. 編輯前重讀目標檔；保留 unrelated dirty changes。
 2. 若同一 target memory file 已含非本 session 或平行 session hunks，path-scoped commit 無法隔離；立即停止並請使用者協調，不得代為 commit 整檔。
@@ -84,6 +79,14 @@ Wrap-up 只處理記憶與收尾 commit；不因此取得 upload、deploy、push
 6. pre-commit hook 失敗時，commit 尚未產生：修正後重跑**同一個 commit**，不新開 fix commit，不 amend 不存在的 commit。
 7. `STATUS.md` 最後提交。
 8. 結束時只確認 target memory paths 已 clean，並列出仍保留的 unrelated staged 與 dirty state。
+
+## 6. 事後清單（回報格式）
+
+套用後才回報，不 dump diff：
+1. memory 變更總表：每檔一行、一句摘要（≤20 字）＋ commit 短 SHA。
+2. 衝突、未完成項、不應碰的檔案。
+3. next-session entry（第 3 節）。
+4. **最後一行固定**：「可以安全關閉。下次接手說：『<一句可直接貼的話>』」。
 
 ## Push 邊界
 

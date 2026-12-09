@@ -29,11 +29,15 @@ export function FreewayCmsCorridorPanel({ visible, selectedId, isDarkTheme }: { 
   const listRef = useRef<HTMLDivElement | null>(null);
   const open = visible && corridor.open;
 
-  // 地圖點選別條路的看板：切到那條路線方向
+  // 地圖點選別條路的看板：切到那條路線方向。每塊被選的看板只同步一次，
+  // 使用者之後改下拉選單不能被「還選著原看板」的同步蓋回去。
+  const syncedIdRef = useRef<string | null>(null);
   useEffect(() => {
-    if (!open || !day || !selectedId) return;
+    if (!open || !selectedId) { syncedIdRef.current = null; return; }
+    if (!day || syncedIdRef.current === selectedId) return;
     const b = day.boardIndex.get(selectedId);
     if (b === undefined) return;
+    syncedIdRef.current = selectedId;
     const g = groups.find((x) => x.boards.includes(b));
     if (g && g.id !== group?.id) freewayCmsCorridorStore.setGroup(g.id);
   }, [open, day, selectedId, groups, group?.id]);

@@ -107,6 +107,8 @@ import { MAPCHALLENGE_DAY08_COLOR } from "./mapchallengeDay08Types";
 import { MAPCHALLENGE_DAY09_COLOR } from "./mapchallengeDay09Types";
 import { MAPCHALLENGE_DAY17_DARK_SKY_COLOR, MAPCHALLENGE_DAY17_LED_COLOR, MAPCHALLENGE_DAY17_NIGHT_FALL_COLOR, MAPCHALLENGE_DAY17_ROADS_COLOR } from "./mapchallengeDay17Types";
 import { MAPCHALLENGE_DAY21_COLOR } from "./mapchallengeDay21Types";
+import { MAPCHALLENGE_DAY15_ECO_COLOR, MAPCHALLENGE_DAY15_HUMAN_COLOR, MAPCHALLENGE_DAY15_QUADRANT_COLOR } from "./mapchallengeDay15Types";
+import { OPERA_DIST_ALERT_COLOR, OPERA_DIST_ANNUAL_COLOR, OPERA_DIST_EVENTS_COLOR, OPERA_DIST_QUAKE_COLOR } from "./operaDistTypes";
 import { MAPCHALLENGE_DAY23_FOREIGN_COLOR, MAPCHALLENGE_DAY23_INTL_COLOR, MAPCHALLENGE_DAY23_PLACES_COLOR, MAPCHALLENGE_DAY23_TERMS_COLOR, MAPCHALLENGE_DAY23_VARIANTS_COLOR } from "./mapchallengeDay23Types";
 import { MAPCHALLENGE_DAY19_COMPLAINTS_COLOR, MAPCHALLENGE_DAY19_PENALTIES_COLOR, MAPCHALLENGE_DAY19_POTENTIAL_COLOR } from "./mapchallengeDay19Types";
 
@@ -971,7 +973,7 @@ const STATIC_LAYER_MANIFEST = {
     topics: ["情勢", "新聞", "事件"],
   },
 
-  // 🗳 政治：2026 選舉活動（公開靜態檔 geo/election_events_2026_20261128.geojson，2026-11-30 站主決定開放；gis-platform mig 572 刪 gated_layers 列）
+  // 🗳 政治：2026 選舉活動（公開靜態檔 geo/election_events_2026_20261205.geojson，2026-11-30 站主決定開放；gis-platform mig 572 刪 gated_layers 列）
   electionEvents2026: {
     key: "electionEvents2026",
     country: "TW", section: { theme: "政治 Politics", group: "選舉" },
@@ -12615,8 +12617,8 @@ const STATIC_LAYER_MANIFEST = {
     topics: ["交通", "國道", "看板", "路況", "時間軸"],
     longTerm: {
       kind: "dailyValue",
-      // 回補起點 2026-11-26（analytics 先產 12-02，再補 11-26～12-01）；每日更新
-      coverage: { start: "2026-11-26", end: "ongoing" },
+      // 起點＝R2 index 實際最早的一天（2026-06-02，六個月回補種子 184 天）；時間條的可選日期只由這裡長出來，起點晚了早期日子就選不到；每日更新
+      coverage: { start: "2026-06-02", end: "ongoing" },
       granularity: "day",
       data: {
         form: "series",
@@ -13189,6 +13191,175 @@ const STATIC_LAYER_MANIFEST = {
     params: { count: 3, kinds: ["slider", "slider", "select"] },
     description: "30 天地圖挑戰 Day 19 氣味：官方認定有異味污染而裁罰的設施。2017 年起事實欄寫到「異味污染物」的裁罰 848 件、505 處設施；圓越大裁罰件數越多（1–62 件），顏色是最高超標倍數（≤2、2–5、>5 倍，灰色＝未載明倍數）。可只看有載明倍數或超標 >5 倍的設施。點設施看名稱、縣市、裁罰件數、不同日數、年份與罰鍰合計。事實欄 2017 年起才有、約 6 成空白，848 件是下限；個人經營的畜牧場不顯示名稱。來源：環境部環保裁處（政府資料開放授權條款第 1 版）。",
     topics: ["氣味", "異味", "空氣污染", "裁罰", "畜牧", "工廠", "30 天地圖挑戰"],
+  },
+  mapchallengeDay15Human: {
+    key: "mapchallengeDay15Human",
+    // 30 天地圖挑戰（模擬面板，公開，2026-12-07 站主同意）：靜態 PMTiles（三層共用一檔），不在 GATED_LAYERS。
+    country: "SIM", section: { theme: "30 天地圖挑戰", group: "Day 15 由內而外 Inside Out" },
+    ...layerName({ zh: "人類活動強度", alt: "Human Activity Intensity" }),
+    expandable: true,
+    color: MAPCHALLENGE_DAY15_HUMAN_COLOR,
+    icon: Activity,
+    upstream: {
+      status: "catalog_missing",
+      datasets: [],
+      processing: "taipei-gis-analytics pipelines/analysis/day15_inside_out（30 天地圖挑戰 Day 15 Inside Out，scores/12_export_publish.py 輸出 day15_publish_r8.parquet）→ mini scripts/preprocess/build-mapchallenge-day15-pmtiles.py 切 PMTiles（v2：人類活動強度改用全部範圍格排名 human_pct_all）（z6–11，逐 zoom 稽核 55,453 格不丟）。本島 H3 r8（每格約 0.66 km²，陸域占格 ≥50%）。人類活動強度＝信令日夜人口密度（2020-11）、夜光（2025 NASA Black Marble）、建成地比例（土地覆蓋 2014–2026 混合，含 ESA WorldCover 2021；建物 Global Building Atlas）、OSM 車行道路密度（2026-06）四項百分位等權平均；森林棲地完整性＝樹冠（Meta×WRI）、林型（林業及自然保育署）與土地覆蓋組成的山區森林型棲地分數。兩者各取百分位，核心＝各自前 25%；四象限依兩種核心旗標分類；接觸帶＝到兩種核心格心距離都 ≤3 km。缺資料（水體或裸露地為主、衛星判讀不確定）標未涵蓋，不補 0。",
+      note: "定案方法：taipei-gis-analytics docs/topic-research/day15_inside_out/METHODS.md。DISPLAY_ONLY（不入分析倉庫；pulse-data registry 登記為 mapchallenge_day15_inside_out）。生態分數衡量的是山區森林型棲地的完整程度，不是物種多樣性；低地與濕地幾乎不會得高分，雙低不代表沒有生態價值。人類活動強度百分位以全部本島格排名（每格都有值）；森林棲地完整性百分位以兩者都有值的格排名。建物資料 Global Building Atlas 為非商用授權。",
+    },
+    dataClass: "B",
+    source: { kind: "pmtiles", sourceId: "mapchallenge-day15-human", url: "./mapchallenge/day15_inside_out_r8_v2.pmtiles", sourceLayer: "day15_inside_out", minzoom: 6, maxzoom: 11 },
+    legend: "mapchallengeDay15Human",
+    popup: "mapchallengeDay15Human",
+    params: { count: 1, kinds: ["slider"] },
+    description: "30 天地圖挑戰 Day 15 Inside Out（誰的首都？）：本島 H3 r8 網格（每格約 0.66 km²）的人類活動強度百分位，分 5 級（0–25、25–50、50–75、75–90、90–100%），前 25% 是人類活動核心（後兩級）。強度＝人口密度、夜光、建成地比例、道路密度四項百分位等權平均，百分位在全部本島格排名，每格都有值。點格看縣市鄉鎮、兩種百分位、象限、是否核心、是否接觸帶與到最近森林棲地核心的距離。資料年份：人口 2020-11 電信信令、夜光 2025 NASA Black Marble、道路 OSM 2026-06、土地覆蓋 2014–2026 混合（含 ESA WorldCover 2021）、樹冠 Meta×WRI、林型 林業及自然保育署、建物 Global Building Atlas（非商用）。",
+    topics: ["人類活動", "都市化", "人口", "夜光", "網格", "30 天地圖挑戰"],
+  },
+  mapchallengeDay15Eco: {
+    key: "mapchallengeDay15Eco",
+    // 30 天地圖挑戰（模擬面板，公開，2026-12-07 站主同意）：靜態 PMTiles（三層共用一檔），不在 GATED_LAYERS。
+    country: "SIM", section: { theme: "30 天地圖挑戰", group: "Day 15 由內而外 Inside Out" },
+    ...layerName({ zh: "森林棲地完整性", alt: "Forest Habitat Integrity" }),
+    expandable: true,
+    color: MAPCHALLENGE_DAY15_ECO_COLOR,
+    icon: Trees,
+    upstream: {
+      status: "catalog_missing",
+      datasets: [],
+      processing: "taipei-gis-analytics pipelines/analysis/day15_inside_out（30 天地圖挑戰 Day 15 Inside Out，scores/12_export_publish.py 輸出 day15_publish_r8.parquet）→ mini scripts/preprocess/build-mapchallenge-day15-pmtiles.py 切 PMTiles（v2：人類活動強度改用全部範圍格排名 human_pct_all）（z6–11，逐 zoom 稽核 55,453 格不丟）。本島 H3 r8（每格約 0.66 km²，陸域占格 ≥50%）。人類活動強度＝信令日夜人口密度（2020-11）、夜光（2025 NASA Black Marble）、建成地比例（土地覆蓋 2014–2026 混合，含 ESA WorldCover 2021；建物 Global Building Atlas）、OSM 車行道路密度（2026-06）四項百分位等權平均；森林棲地完整性＝樹冠（Meta×WRI）、林型（林業及自然保育署）與土地覆蓋組成的山區森林型棲地分數。兩者各取百分位，核心＝各自前 25%；四象限依兩種核心旗標分類；接觸帶＝到兩種核心格心距離都 ≤3 km。缺資料（水體或裸露地為主、衛星判讀不確定）標未涵蓋，不補 0。",
+      note: "定案方法：taipei-gis-analytics docs/topic-research/day15_inside_out/METHODS.md。DISPLAY_ONLY（不入分析倉庫；pulse-data registry 登記為 mapchallenge_day15_inside_out）。生態分數衡量的是山區森林型棲地的完整程度，不是物種多樣性；低地與濕地幾乎不會得高分，雙低不代表沒有生態價值。人類活動強度百分位以全部本島格排名（每格都有值）；森林棲地完整性百分位以兩者都有值的格排名。建物資料 Global Building Atlas 為非商用授權。",
+    },
+    dataClass: "B",
+    source: { kind: "pmtiles", sourceId: "mapchallenge-day15-eco", url: "./mapchallenge/day15_inside_out_r8_v2.pmtiles", sourceLayer: "day15_inside_out", minzoom: 6, maxzoom: 11 },
+    legend: "mapchallengeDay15Eco",
+    popup: "mapchallengeDay15Eco",
+    params: { count: 1, kinds: ["slider"] },
+    description: "30 天地圖挑戰 Day 15 Inside Out（誰的首都？）：本島 H3 r8 網格（每格約 0.66 km²）的森林棲地完整性百分位，分 5 級（0–25、25–50、50–75、75–90、90–100%），前 25% 是森林棲地核心（後兩級）。斜線＝未涵蓋（以水體或裸露地為主、或衛星判讀不確定，共 1,860 km²），不是最低級。生態分數衡量的是山區森林型棲地的完整程度，不是物種多樣性；低地與濕地幾乎不會得高分。雙低不代表沒有生態價值。點格看縣市鄉鎮、兩種百分位、象限、是否核心、是否接觸帶與到最近人類活動核心的距離。資料年份：人口 2020-11 電信信令、夜光 2025 NASA Black Marble、道路 OSM 2026-06、土地覆蓋 2014–2026 混合（含 ESA WorldCover 2021）、樹冠 Meta×WRI、林型 林業及自然保育署、建物 Global Building Atlas（非商用）。",
+    topics: ["森林", "棲地", "樹冠", "山區", "網格", "30 天地圖挑戰"],
+  },
+  mapchallengeDay15Quadrant: {
+    key: "mapchallengeDay15Quadrant",
+    // 30 天地圖挑戰（模擬面板，公開，2026-12-07 站主同意）：靜態 PMTiles（三層共用一檔），不在 GATED_LAYERS。
+    country: "SIM", section: { theme: "30 天地圖挑戰", group: "Day 15 由內而外 Inside Out" },
+    ...layerName({ zh: "四象限與接觸帶", alt: "Quadrants & Contact Zone" }),
+    expandable: true,
+    color: MAPCHALLENGE_DAY15_QUADRANT_COLOR,
+    icon: LayoutGrid,
+    upstream: {
+      status: "catalog_missing",
+      datasets: [],
+      processing: "taipei-gis-analytics pipelines/analysis/day15_inside_out（30 天地圖挑戰 Day 15 Inside Out，scores/12_export_publish.py 輸出 day15_publish_r8.parquet）→ mini scripts/preprocess/build-mapchallenge-day15-pmtiles.py 切 PMTiles（v2：人類活動強度改用全部範圍格排名 human_pct_all）（z6–11，逐 zoom 稽核 55,453 格不丟）。本島 H3 r8（每格約 0.66 km²，陸域占格 ≥50%）。人類活動強度＝信令日夜人口密度（2020-11）、夜光（2025 NASA Black Marble）、建成地比例（土地覆蓋 2014–2026 混合，含 ESA WorldCover 2021；建物 Global Building Atlas）、OSM 車行道路密度（2026-06）四項百分位等權平均；森林棲地完整性＝樹冠（Meta×WRI）、林型（林業及自然保育署）與土地覆蓋組成的山區森林型棲地分數。兩者各取百分位，核心＝各自前 25%；四象限依兩種核心旗標分類；接觸帶＝到兩種核心格心距離都 ≤3 km。缺資料（水體或裸露地為主、衛星判讀不確定）標未涵蓋，不補 0。",
+      note: "定案方法：taipei-gis-analytics docs/topic-research/day15_inside_out/METHODS.md。DISPLAY_ONLY（不入分析倉庫；pulse-data registry 登記為 mapchallenge_day15_inside_out）。生態分數衡量的是山區森林型棲地的完整程度，不是物種多樣性；低地與濕地幾乎不會得高分，雙低不代表沒有生態價值。人類活動強度百分位以全部本島格排名（每格都有值）；森林棲地完整性百分位以兩者都有值的格排名。建物資料 Global Building Atlas 為非商用授權。",
+    },
+    dataClass: "B",
+    source: { kind: "pmtiles", sourceId: "mapchallenge-day15-quadrant", url: "./mapchallenge/day15_inside_out_r8_v2.pmtiles", sourceLayer: "day15_inside_out", minzoom: 6, maxzoom: 11 },
+    legend: "mapchallengeDay15Quadrant",
+    popup: "mapchallengeDay15Quadrant",
+    params: { count: 2, kinds: ["slider", "toggle"] },
+    description: "30 天地圖挑戰 Day 15 Inside Out（誰的首都？）：本島 H3 r8 網格（每格約 0.66 km²）依人類活動核心與森林棲地核心（各自前 25%）分成四象限：人高生低 8,590 km²、人低生高 8,648 km²、雙低 17,176 km²、雙高 0（兩種核心沒有重疊）；斜線＝未涵蓋 1,860 km²。洋紅外框＝接觸帶（到兩種核心格心距離都 ≤3 km），共 2,985 km²、占本島 8.2%，可切換顯示。兩項百分位的 Spearman 相關 −0.88。生態分數衡量的是山區森林型棲地的完整程度，不是物種多樣性；低地與濕地幾乎不會得高分。雙低不代表沒有生態價值。資料年份：人口 2020-11 電信信令、夜光 2025 NASA Black Marble、道路 OSM 2026-06、土地覆蓋 2014–2026 混合（含 ESA WorldCover 2021）、樹冠 Meta×WRI、林型 林業及自然保育署、建物 Global Building Atlas（非商用）。",
+    topics: ["人類活動", "森林", "棲地", "接觸帶", "四象限", "網格", "30 天地圖挑戰"],
+  },
+  // ── 衛星植被擾動（實驗，模擬面板，站主限定，2026-12-09）：NASA OPERA DIST。前兩層瀏覽器直連 NASA GIBS 外部圖磚，
+  //    不經我們的 DB／R2；站主限定只是 UI 鎖（圖磚本身是 NASA 公開網址）。
+  operaDistAnnual: {
+    key: "operaDistAnnual",
+    country: "SIM", section: { theme: "衛星植被擾動（實驗）", group: "植被擾動 Vegetation Disturbance" },
+    ...layerName({ zh: "年度植被擾動", alt: "Annual Vegetation Disturbance", qualifier: "NASA OPERA" }),
+    expandable: true,
+    color: OPERA_DIST_ANNUAL_COLOR,
+    icon: Leaf,
+    upstream: {
+      status: "catalog_missing",
+      datasets: [],
+      processing: "瀏覽器直連 NASA GIBS WMTS（epsg3857/best，OPERA_L3_DIST-ANN-HLS_Color_Index，GoogleMapsCompatible_Level12，z0–12）：date＝2023-01-01／2024-01-01／2025-01-01（＝該年總表）；圖磚是官方 DIST 狀態色表的調色盤 PNG，「無擾動」深灰用 raster-color 去背",
+      note: "NASA OPERA DIST-ANN v1（HLS，30 m）；不分原因（崩塌、砍伐、火災、乾旱、農地收割都會出現）；雲多的地方偵測會延遲；不入我們的 DB／倉庫",
+    },
+    dataClass: "D",
+    source: {
+      kind: "custom",
+      note: "useOperaDistGibsLayer（annual）：raster source（opera-dist-annual-src，tiles 模板 {z}/{y}/{x}，maxzoom 12，宣告 512px 避免縮小時 mipmap 混色）＋ raster layer（raster-color 去背，插在第一個 symbol 下方）；切年份時 setTiles —— 非 OVERLAY_REGISTRY",
+    },
+    legend: "operaDistAnnual",
+    popup: null,
+    params: { count: 2, kinds: ["slider", "select"] },
+    description: "站主限定實驗。NASA 衛星（Landsat＋Sentinel-2，30 m）判讀的年度植被擾動總表：紅＝已確認損失 ≥50%、黃＝<50%（進行中），灰階＝已結束或前一年開始。不分原因，崩塌、砍伐、火災、乾旱、農地收割都會出現；雲多的地方偵測會延遲，0.1 公頃以下的小崩塌常抓不到。",
+    topics: ["衛星", "植被", "崩塌", "遙測", "NASA", "實驗", "OWNER_ONLY"],
+  },
+  operaDistAlert: {
+    key: "operaDistAlert",
+    country: "SIM", section: { theme: "衛星植被擾動（實驗）", group: "植被擾動 Vegetation Disturbance" },
+    ...layerName({ zh: "每日植被擾動警報", alt: "Daily Vegetation Disturbance Alert", qualifier: "NASA OPERA" }),
+    expandable: true,
+    color: OPERA_DIST_ALERT_COLOR,
+    icon: Satellite,
+    upstream: {
+      status: "catalog_missing",
+      datasets: [],
+      processing: "瀏覽器直連 NASA GIBS WMTS（OPERA_L3_DIST-ALERT-HLS_Color_Index，GoogleMapsCompatible_Level12，z0–12）：date＝時間軸台北日期（HLS 在台灣上午過境，台北日＝UTC 日）；可用日期 2023-01-01 起、分段缺日與發布延遲寫在 operaDistTypes",
+      note: "NASA OPERA DIST-ALERT v1（HLS，30 m）；只顯示當天衛星拍到的地方；不入我們的 DB／倉庫",
+    },
+    dataClass: "D",
+    source: {
+      kind: "custom",
+      note: "useOperaDistGibsLayer（alert）：raster source（opera-dist-alert-src，maxzoom 12，宣告 512px）＋ raster layer（raster-color 去背）；clock.subscribeDate 換日才 setTiles，超出範圍／缺日／未發布隱藏並在圖例標「這天沒有資料」—— 非 OVERLAY_REGISTRY",
+    },
+    legend: "operaDistAlert",
+    popup: null,
+    params: { count: 1, kinds: ["slider"] },
+    description: "站主限定實驗。NASA 衛星逐日植被擾動警報，跟著時間軸日期換圖：只顯示當天衛星拍到的地方（其餘透明），依「首次偵測→暫定→已確認」與損失比例上色。不分原因；雲多的地方偵測會延遲，0.1 公頃以下的小崩塌常抓不到。",
+    topics: ["衛星", "植被", "崩塌", "遙測", "NASA", "實驗", "OWNER_ONLY"],
+  },
+  operaDistEvents: {
+    key: "operaDistEvents",
+    country: "SIM", section: { theme: "衛星植被擾動（實驗）", group: "植被擾動 Vegetation Disturbance" },
+    ...layerName({ zh: "全台植被擾動事件", alt: "Vegetation Disturbance Events", qualifier: "NASA OPERA" }),
+    expandable: true,
+    color: OPERA_DIST_EVENTS_COLOR,
+    icon: Layers,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "opera_dist_vegetation", confidence: "HIGH" }],
+      processing: "analytics hazards/opera_dist_vegetation：NASA OPERA DIST-ANN v1 2023–2025 年度總表（台灣圖幅）把同年相連、開始日期相近的已確認損失 30 m 格合成 483,137 個事件面（含 MultiPolygon）＋代表點檔（z4–12）；欄位 year／start_date／duration_days／max_loss_pct／mean_loss_pct／severity（≥50% high）／status（塊內過半格進行中＝ongoing）／area_ha／county／swcb_overlap",
+      note: "不分原因：平地多為農作收割、翻耕與魚塭（臺南、屏東、嘉義、雲林、高雄面積最多）；雲延遲使開始日期可能晚於實際；東沙、南沙、釣魚臺未涵蓋。",
+    },
+    dataClass: "B",
+    source: [
+      { kind: "pmtiles", sourceId: "opera-dist-events", url: "./hazards/opera_dist_veg_events_tw_2023_2025.pmtiles", sourceLayer: "opera_dist_events", minzoom: 8, maxzoom: 14 },
+      { kind: "pmtiles", sourceId: "opera-dist-events-points", url: "./hazards/opera_dist_veg_events_tw_2023_2025_points.pmtiles", sourceLayer: "opera_dist_events_points", minzoom: 4, maxzoom: 12 },
+    ],
+    legend: "operaDistEvents",
+    popup: "operaDistEvents",
+    params: { count: 9, kinds: ["select", "select", "select", "slider", "slider", "slider", "slider", "palette", "slider"] },
+    description: "實驗圖層。NASA 衛星（Landsat＋Sentinel-2，30 m）判讀的全台植被減少事件 2023–2025 共 48 萬筆，可依年份、開始月份、最短持續天數與損失強度篩選（預設 2024 年、持續 30 天以上）。平地大多是農作變化，山區才多是崩塌、伐木或火災；不分原因，0.1 公頃以下的小崩塌常抓不到。",
+    topics: ["衛星", "植被", "崩塌", "遙測", "NASA", "實驗"],
+  },
+  operaDistQuake: {
+    key: "operaDistQuake",
+    country: "SIM", section: { theme: "衛星植被擾動（實驗）", group: "植被擾動 Vegetation Disturbance" },
+    ...layerName({ zh: "花蓮 0403 地震崩塌與恢復", alt: "Hualien 0403 Quake Landslides & Recovery" }),
+    expandable: true,
+    color: OPERA_DIST_QUAKE_COLOR,
+    icon: Mountain,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "opera_dist_vegetation", confidence: "HIGH" }],
+      processing: "analytics hazards/opera_dist_vegetation：T51QUG（花蓮）2024 年度總表已確認、開始日期 2024-04-03～06-02 的 3,096 塊（2,012.8 公頃）；植被覆蓋取 Sentinel-2 L2A 2024-02-14／2024-04-29／2026-11-05 塊內中位數，現在減地震前分已恢復／接近／部分／仍裸露，任一期雲遮過半為未知；另出三期太魯閣真彩影像 raster PMTiles（z9–14）",
+      note: "植被覆蓋缺值時欄位不存在（tippecanoe 丟 null），popup 寫「雲遮未知」不當 0；與水保署 0403 判釋的面積重疊率約 53–58%（不是準確度）。",
+    },
+    dataClass: "B",
+    source: [
+      // 順序＝OVERLAY_REGISTRY：Sentinel-2 底圖 config 在 registry 前段，崩塌塊在 ATLAS_OVERLAYS
+      {
+        kind: "pmtiles", sourceId: "opera-dist-quake-s2", url: "./hazards/opera_dist_taroko_s2_after_20240429.pmtiles", minzoom: 9, maxzoom: 14,
+        // 同一層的另兩期影像（影像選單 sourceUrlByParam 換檔）
+        companionAssets: ["./hazards/opera_dist_taroko_s2_before_20240214.pmtiles", "./hazards/opera_dist_taroko_s2_now_20261105.pmtiles"],
+      },
+      { kind: "pmtiles", sourceId: "opera-dist-quake", url: "./hazards/opera_dist_hualien_0403_quake.pmtiles", sourceLayer: "opera_dist_quake", minzoom: 9, maxzoom: 15 },
+    ],
+    legend: "operaDistQuake",
+    popup: "operaDistQuake",
+    params: { count: 2, kinds: ["select", "slider"] },
+    description: "實驗圖層。2024-04-03 花蓮地震後衛星判讀的崩塌塊 3,096 處，依現在（2026-11）比地震前少了多少植被分成已恢復、接近恢復、部分恢復、仍裸露與雲遮未知；底圖可切地震前、地震後、現在三期 Sentinel-2 影像（太魯閣一帶）。",
+    topics: ["衛星", "植被", "崩塌", "地震", "花蓮", "太魯閣", "遙測", "實驗"],
   },
   mapchallengeDay21OsmRoads: {
     key: "mapchallengeDay21OsmRoads",

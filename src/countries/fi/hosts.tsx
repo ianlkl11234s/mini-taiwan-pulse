@@ -1,0 +1,60 @@
+// 芬蘭國家包：hosts.tsx（2026-12-05；比照奧地利國家包）。
+// ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
+import type { LayerHookEntry } from "../../layers/layerHookRegistry";
+import { FiAccommodationOsmHost, FiAdminBoundariesHost, FiAggregateDepositsHost, FiAirportsHost, FiAnimalCareOsmHost, FiBathingWatersHost, FiBridgesTunnelsHost, FiCareHomesOsmHost, FiChildcareOsmHost, FiEarthquakesHost, FiFinancePostOsmHost, FiFireStationsOsmHost, FiFuelStationsOsmHost, FiHealthFacilitiesHost, FiHeritageHost, FiHydroStationsHost, FiIndustrialOsmHost, FiJusticeOsmHost, FiLibrariesHost, FiMarineStationsHost, FiMaritimeZonesHost, FiOffshoreWindHost, FiParksOsmHost, FiPipelinesOsmHost, FiPoliceOsmHost, FiPopulationGridHost, FiPopulationHost, FiPostalAreasHost, FiPostglacialLandslidesHost, FiPowerGridOsmHost, FiPowerPlantsJrcHost, FiProtectedAreasHost, FiProtectedAreasOsmHost, FiRailwaysHost, FiRecyclingOsmHost, FiRiverNetworkHost, FiRoadsHost, FiSchoolsHost, FiSportsSitesHost, FiTelecomTowersOsmHost, FiUrbanAreasHost, FiUrbanRuralClassHost, FiWastewaterPlantsHost, FiWaterMonitoringHost, FiWaterworksOsmHost, FiWeatherStationsHost, FiWindChargingOsmHost, FiWorshipOsmHost } from "./finlandHosts";
+
+/** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("FI", n)。 */
+export const FI_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry[]>> = {
+  1: [
+  // 芬蘭（2026-12-05 第 0–8 波，規格驅動）
+  { id: "useFiAdminBoundariesLayer", keys: ["fiAdminBoundaries"], Host: FiAdminBoundariesHost },
+  { id: "useFiPopulationLayer", keys: ["fiPopulation"], Host: FiPopulationHost },
+  { id: "useFiPopulationGridLayer", keys: ["fiPopulationGrid"], Host: FiPopulationGridHost },
+  { id: "useFiPostalAreasLayer", keys: ["fiPostalAreas"], Host: FiPostalAreasHost },
+  { id: "useFiUrbanAreasLayer", keys: ["fiUrbanAreas"], Host: FiUrbanAreasHost },
+  { id: "useFiUrbanRuralClassLayer", keys: ["fiUrbanRuralClass"], Host: FiUrbanRuralClassHost },
+  { id: "useFiRoadsLayer", keys: ["fiRoads"], Host: FiRoadsHost },
+  { id: "useFiRailwaysLayer", keys: ["fiRailways"], Host: FiRailwaysHost },
+  { id: "useFiBridgesTunnelsLayer", keys: ["fiBridgesTunnels"], Host: FiBridgesTunnelsHost },
+  { id: "useFiAirportsLayer", keys: ["fiAirports"], Host: FiAirportsHost },
+  { id: "useFiSchoolsLayer", keys: ["fiSchools"], Host: FiSchoolsHost },
+  { id: "useFiHealthFacilitiesLayer", keys: ["fiHealthFacilities"], Host: FiHealthFacilitiesHost },
+  { id: "useFiPowerPlantsJrcLayer", keys: ["fiPowerPlantsJrc"], Host: FiPowerPlantsJrcHost },
+  { id: "useFiPowerGridOsmLayer", keys: ["fiPowerGridOsm"], Host: FiPowerGridOsmHost },
+  { id: "useFiWindChargingOsmLayer", keys: ["fiWindChargingOsm"], Host: FiWindChargingOsmHost },
+  { id: "useFiFuelStationsOsmLayer", keys: ["fiFuelStationsOsm"], Host: FiFuelStationsOsmHost },
+  { id: "useFiPipelinesOsmLayer", keys: ["fiPipelinesOsm"], Host: FiPipelinesOsmHost },
+  { id: "useFiIndustrialOsmLayer", keys: ["fiIndustrialOsm"], Host: FiIndustrialOsmHost },
+  { id: "useFiRecyclingOsmLayer", keys: ["fiRecyclingOsm"], Host: FiRecyclingOsmHost },
+  { id: "useFiWaterworksOsmLayer", keys: ["fiWaterworksOsm"], Host: FiWaterworksOsmHost },
+  { id: "useFiChildcareOsmLayer", keys: ["fiChildcareOsm"], Host: FiChildcareOsmHost },
+  { id: "useFiCareHomesOsmLayer", keys: ["fiCareHomesOsm"], Host: FiCareHomesOsmHost },
+  { id: "useFiFireStationsOsmLayer", keys: ["fiFireStationsOsm"], Host: FiFireStationsOsmHost },
+  { id: "useFiPoliceOsmLayer", keys: ["fiPoliceOsm"], Host: FiPoliceOsmHost },
+  { id: "useFiJusticeOsmLayer", keys: ["fiJusticeOsm"], Host: FiJusticeOsmHost },
+  { id: "useFiParksOsmLayer", keys: ["fiParksOsm"], Host: FiParksOsmHost },
+  { id: "useFiAccommodationOsmLayer", keys: ["fiAccommodationOsm"], Host: FiAccommodationOsmHost },
+  { id: "useFiWorshipOsmLayer", keys: ["fiWorshipOsm"], Host: FiWorshipOsmHost },
+  { id: "useFiFinancePostOsmLayer", keys: ["fiFinancePostOsm"], Host: FiFinancePostOsmHost },
+  { id: "useFiTelecomTowersOsmLayer", keys: ["fiTelecomTowersOsm"], Host: FiTelecomTowersOsmHost },
+  { id: "useFiAnimalCareOsmLayer", keys: ["fiAnimalCareOsm"], Host: FiAnimalCareOsmHost },
+  { id: "useFiSportsSitesLayer", keys: ["fiSportsSites"], Host: FiSportsSitesHost },
+  { id: "useFiProtectedAreasLayer", keys: ["fiProtectedAreas"], Host: FiProtectedAreasHost },
+  { id: "useFiProtectedAreasOsmLayer", keys: ["fiProtectedAreasOsm"], Host: FiProtectedAreasOsmHost },
+  { id: "useFiPostglacialLandslidesLayer", keys: ["fiPostglacialLandslides"], Host: FiPostglacialLandslidesHost },
+  { id: "useFiOffshoreWindLayer", keys: ["fiOffshoreWind"], Host: FiOffshoreWindHost },
+  { id: "useFiWastewaterPlantsLayer", keys: ["fiWastewaterPlants"], Host: FiWastewaterPlantsHost },
+  { id: "useFiWaterMonitoringLayer", keys: ["fiWaterMonitoring"], Host: FiWaterMonitoringHost },
+  { id: "useFiHydroStationsLayer", keys: ["fiHydroStations"], Host: FiHydroStationsHost },
+  { id: "useFiRiverNetworkLayer", keys: ["fiRiverNetwork"], Host: FiRiverNetworkHost },
+  { id: "useFiEarthquakesLayer", keys: ["fiEarthquakes"], Host: FiEarthquakesHost },
+  { id: "useFiBathingWatersLayer", keys: ["fiBathingWaters"], Host: FiBathingWatersHost },
+  { id: "useFiMaritimeZonesLayer", keys: ["fiMaritimeZones"], Host: FiMaritimeZonesHost },
+  { id: "useFiMarineStationsLayer", keys: ["fiMarineStations"], Host: FiMarineStationsHost },
+  { id: "useFiWeatherStationsLayer", keys: ["fiWeatherStations"], Host: FiWeatherStationsHost },
+  { id: "useFiAggregateDepositsLayer", keys: ["fiAggregateDeposits"], Host: FiAggregateDepositsHost },
+  { id: "useFiHeritageLayer", keys: ["fiHeritage"], Host: FiHeritageHost },
+  { id: "useFiLibrariesLayer", keys: ["fiLibraries"], Host: FiLibrariesHost },
+  ],
+  // <codemod:append FI_PACK_HOST_SLOTS>
+};

@@ -18,6 +18,8 @@ import { NL_DATA_KEYS } from "../countries/nl/keys";
 import { CH_DATA_KEYS } from "../countries/ch/keys";
 import { LU_DATA_KEYS } from "../countries/lu/keys";
 import { AT_DATA_KEYS } from "../countries/at/keys";
+import { FI_DATA_KEYS } from "../countries/fi/keys";
+import { DK_DATA_KEYS } from "../countries/dk/keys";
 import { FR_DATA_KEYS } from "../countries/fr/keys";
 import { CA_WAVE_KEYS } from "../countries/ca/keys";
 import { G53_SELF_FOOTER_KEYS } from "../data/atlasLayerTypes";
@@ -60,6 +62,8 @@ const FOOTER_SELF_MANAGED_LAYER_TYPES = new Set<string>([
   ...CH_DATA_KEYS,
   ...LU_DATA_KEYS,
   ...AT_DATA_KEYS,
+  ...FI_DATA_KEYS,
+  ...DK_DATA_KEYS,
   ...FR_DATA_KEYS,
   "usAdminBoundaries",
   "usPopulation",
@@ -283,7 +287,9 @@ const FOOTER_SELF_MANAGED_LAYER_TYPES = new Set<string>([
   // 30 天地圖挑戰 Day 17 光與暗：panel 自掛 NASA Black Marble／OSM／保護區來源。
   "mapchallengeDay17DarkSky", "mapchallengeDay17DarkRoads", "mapchallengeDay17LedShare",
   // 30 天地圖挑戰 Day 19 氣味：panel 自掛公害陳情／潛勢來源／環保裁處出處。
-  "mapchallengeDay19Complaints", "mapchallengeDay19Potential", "mapchallengeDay19Penalties", "mapchallengeDay21OsmRoads",
+  "mapchallengeDay19Complaints", "mapchallengeDay19Potential", "mapchallengeDay19Penalties", "mapchallengeDay15Human", "mapchallengeDay15Eco", "mapchallengeDay15Quadrant", "mapchallengeDay21OsmRoads",
+  // 衛星植被擾動（實驗）：panel 自掛 NASA OPERA／Sentinel-2 出處。
+  "operaDistEvents", "operaDistQuake",
   // 30 天地圖挑戰 Day 23 味覺：panel 自掛財政部稅籍登記來源。
   "mapchallengeDay23TasteTerms", "mapchallengeDay23TasteVariants", "mapchallengeDay23TastePlaces", "mapchallengeDay23TasteForeign", "mapchallengeDay23TasteKr", "mapchallengeDay23TasteGb", "mapchallengeDay23TasteJp",
   // 縣市間遷徙流向：panel 自掛內政部戶政司來源。

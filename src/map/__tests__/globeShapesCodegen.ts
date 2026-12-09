@@ -39,6 +39,8 @@ export const NATURAL_EARTH_IDS = {
   CH: "756",
   LU: "442",
   AT: "040",
+  FI: "246",
+  DK: "208",
 } as const satisfies Record<CountryCode, string>;
 
 type Arc = [number, number][];
