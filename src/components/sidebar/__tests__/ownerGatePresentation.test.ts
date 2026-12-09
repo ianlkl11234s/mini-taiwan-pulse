@@ -58,7 +58,8 @@ describe("站主限定圖層：非站主一律鎖頭列，不隱藏", () => {
   it("模擬面板：站主限定實驗以鎖頭列呈現（未展開也看得到列）", () => {
     const themes = resolveLayerPanel("simulation", "TW").themes.map((t) => ({ ...t, defaultCollapsed: false }));
     const html = panel({ themes });
-    expect(lockIcons(html)).toBe(2);
+    // 橋梁中斷、公車擁擠＋衛星植被擾動（實驗）年度／逐日（2026-12-09；事件與花蓮地震兩層公開）
+    expect(lockIcons(html)).toBe(4);
   });
 
   it("面板搜尋：上鎖圖層照常列出並帶鎖頭；Agent 預設路徑仍 fail-closed", () => {

@@ -61,6 +61,8 @@ export const COVERAGE_AREAS = {
   day23Korea: { label: { zh: "南韓", en: "South Korea", ja: "韓国" }, bbox: [126.0, 33.1, 131.1, 38.7] },
   day23Uk: { label: { zh: "英國", en: "United Kingdom", ja: "イギリス" }, bbox: [-7.9, 49.9, 1.9, 60.3] },
   day23Japan: { label: { zh: "日本", en: "Japan", ja: "日本" }, bbox: [122.8, 24.1, 145.4, 45.6] },
+  // opera_dist_hualien_0403_quake.pmtiles header bounds（121.036–121.778E、23.414–24.405N）取整；太魯閣影像在框內北段
+  hualienQuake: { label: { zh: "花蓮", en: "Hualien", ja: "花蓮" }, bbox: [121.03, 23.41, 121.78, 24.41], center: [121.58, 24.2] },
 } as const satisfies Record<string, CoverageArea>;
 
 export type CoverageAreaId = keyof typeof COVERAGE_AREAS;
@@ -148,6 +150,7 @@ export const LAYER_COVERAGE: Partial<Record<keyof LayerVisibility, CoverageAreaI
   caTorontoKsi: "toronto",
   caTorontoTheftFromVehicle: "toronto",
   caTorontoDevApplications: "toronto",
+  operaDistQuake: "hualienQuake",
 };
 
 export function layerCoverage(key: string): { id: CoverageAreaId; area: CoverageArea } | null {
