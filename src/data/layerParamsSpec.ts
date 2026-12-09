@@ -1753,7 +1753,7 @@ const STATIC_LAYER_PARAMS_SPEC = {
     opacitySlider("mapchallengeDay15QuadrantOpacity", 0.7),
     { kind: "toggle", category: "data", name: "mapchallengeDay15QuadrantContact", label: "顯示接觸帶外框", default: true },
   ],
-  // 衛星植被擾動（實驗，站主限定）：GIBS 外部 raster。年度層多一個年份選單（hook 換 tiles）；逐日層的日期跟時間軸，只有透明度。
+  // 衛星植被擾動（實驗；年度／逐日兩層站主限定，事件與地震層公開）：GIBS 外部 raster。年度層多一個年份選單（hook 換 tiles）；逐日層的日期跟時間軸，只有透明度。
   operaDistAnnual: [
     {
       kind: "slider", name: "operaDistAnnualOpacity", labelPrefix: "透明度", digits: 2,

@@ -13329,8 +13329,8 @@ const STATIC_LAYER_MANIFEST = {
     legend: "operaDistEvents",
     popup: "operaDistEvents",
     params: { count: 9, kinds: ["select", "select", "select", "slider", "slider", "slider", "slider", "palette", "slider"] },
-    description: "站主限定實驗。NASA 衛星（Landsat＋Sentinel-2，30 m）判讀的全台植被減少事件 2023–2025 共 48 萬筆，可依年份、開始月份、最短持續天數與損失強度篩選（預設 2024 年、持續 30 天以上）。平地大多是農作變化，山區才多是崩塌、伐木或火災；不分原因，0.1 公頃以下的小崩塌常抓不到。",
-    topics: ["衛星", "植被", "崩塌", "遙測", "NASA", "實驗", "OWNER_ONLY"],
+    description: "實驗圖層。NASA 衛星（Landsat＋Sentinel-2，30 m）判讀的全台植被減少事件 2023–2025 共 48 萬筆，可依年份、開始月份、最短持續天數與損失強度篩選（預設 2024 年、持續 30 天以上）。平地大多是農作變化，山區才多是崩塌、伐木或火災；不分原因，0.1 公頃以下的小崩塌常抓不到。",
+    topics: ["衛星", "植被", "崩塌", "遙測", "NASA", "實驗"],
   },
   operaDistQuake: {
     key: "operaDistQuake",
@@ -13358,8 +13358,8 @@ const STATIC_LAYER_MANIFEST = {
     legend: "operaDistQuake",
     popup: "operaDistQuake",
     params: { count: 2, kinds: ["select", "slider"] },
-    description: "站主限定實驗。2024-04-03 花蓮地震後衛星判讀的崩塌塊 3,096 處，依現在（2026-11）比地震前少了多少植被分成已恢復、接近恢復、部分恢復、仍裸露與雲遮未知；底圖可切地震前、地震後、現在三期 Sentinel-2 影像（太魯閣一帶）。",
-    topics: ["衛星", "植被", "崩塌", "地震", "花蓮", "太魯閣", "遙測", "實驗", "OWNER_ONLY"],
+    description: "實驗圖層。2024-04-03 花蓮地震後衛星判讀的崩塌塊 3,096 處，依現在（2026-11）比地震前少了多少植被分成已恢復、接近恢復、部分恢復、仍裸露與雲遮未知；底圖可切地震前、地震後、現在三期 Sentinel-2 影像（太魯閣一帶）。",
+    topics: ["衛星", "植被", "崩塌", "地震", "花蓮", "太魯閣", "遙測", "實驗"],
   },
   mapchallengeDay21OsmRoads: {
     key: "mapchallengeDay21OsmRoads",

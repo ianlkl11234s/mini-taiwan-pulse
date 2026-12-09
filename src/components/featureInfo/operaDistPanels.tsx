@@ -1,8 +1,8 @@
 /**
- * 衛星植被擾動（實驗，站主限定）說明框：全台植被擾動事件、花蓮 0403 地震崩塌與恢復。
+ * 衛星植被擾動（實驗，公開）說明框：全台植被擾動事件、花蓮 0403 地震崩塌與恢復。
  * 數字放前面，說明與限制收合（feedback：資訊卡先放數字）。
  * 缺值：tippecanoe 會丟掉 null 欄位，所以「欄位不存在」＝缺值；植被覆蓋缺值一律寫「雲遮未知」，不可當 0。
- * 站主限定實驗，文字先寫中文（featureInfo 區塊 i18n 是 report gate）。
+ * 文字先寫中文（featureInfo 區塊 i18n 是 report gate）。
  */
 import {
   OPERA_DIST_ATTRIBUTION, OPERA_DIST_PRODUCT_URL, OPERA_DIST_RECOVERY_CLASSES, OPERA_DIST_S2_ATTRIBUTION, OPERA_DIST_SEVERITY_COLORS,

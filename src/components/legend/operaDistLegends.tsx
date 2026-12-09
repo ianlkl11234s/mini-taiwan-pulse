@@ -1,5 +1,5 @@
-// 衛星植被擾動（實驗，模擬面板，站主限定）圖例。色票與地圖同源：官方 DIST 狀態色表（data/operaDistTypes.ts），
-// 「無擾動」在地圖上已去背，所以圖例不列。站主限定實驗，文字先寫中文（i18n 圖例區塊是 report gate）。
+// 衛星植被擾動（實驗，模擬面板；年度／逐日站主限定，事件與地震層公開）圖例。色票與地圖同源：官方 DIST 狀態色表（data/operaDistTypes.ts），
+// 「無擾動」在地圖上已去背，所以圖例不列。文字先寫中文（i18n 圖例區塊是 report gate）。
 import { useSyncExternalStore } from "react";
 import { LegendNote, LegendNum, LegendRow, LegendTitle, SwatchSquare, useLegendTheme } from "./legendKit";
 import {

@@ -32,7 +32,7 @@ describe("模擬入口與實驗人人可見；站主限定實驗對非站主顯�
   });
 
   it("站主限定實驗留在模擬面板（由 lockedKeys 上鎖）；交通可及性公開", () => {
-    expect([...panelLayerKeys("simulation")].filter((key) => GATED_LAYERS.has(key as keyof LayerVisibility))).toEqual(["bridgeResilienceTwinCity", "busCrowdingSim", "operaDistAnnual", "operaDistAlert", "operaDistEvents", "operaDistQuake"]);
+    expect([...panelLayerKeys("simulation")].filter((key) => GATED_LAYERS.has(key as keyof LayerVisibility))).toEqual(["bridgeResilienceTwinCity", "busCrowdingSim", "operaDistAnnual", "operaDistAlert"]);
     expect(GATED_LAYERS.has("transitReachGrid")).toBe(false);
     expect(GATED_LAYERS.has("transitReachPlayback")).toBe(false);
   });

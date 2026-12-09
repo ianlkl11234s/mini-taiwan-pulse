@@ -23,7 +23,7 @@ const PINNED = [
   "aviationRestrictedGlow",
   "busCrowdingSim",
   // 衛星植被擾動（實驗，2026-12-09）：只是 UI 鎖（NASA 公開圖磚）；gis-platform gated_layers 待補
-  "operaDistAnnual", "operaDistAlert", "operaDistEvents", "operaDistQuake",
+  "operaDistAnnual", "operaDistAlert",
   // 已從 sidebar 下架但 API 敏感（無 LayerDef、無介面）
   "facOffshore", "osmPowerPlantsStatic", "powerPlants",
   // 日本水資源
