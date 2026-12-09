@@ -75,6 +75,7 @@ try:
                pg_size_pretty(sum(pg_total_relation_size(schemaname||'.'||tablename))::bigint)
         FROM pg_tables
         WHERE schemaname NOT IN %s
+          AND has_schema_privilege(schemaname, 'USAGE')
         GROUP BY schemaname
         ORDER BY 3 DESC;
     """, (SYSTEM_SCHEMAS,))
@@ -90,12 +91,22 @@ try:
                pg_size_pretty(pg_total_relation_size(schemaname||'.'||tablename)) AS pretty
         FROM pg_tables
         WHERE schemaname NOT IN %s
+          AND has_schema_privilege(schemaname, 'USAGE')
         ORDER BY 2 DESC
         LIMIT 20;
     """, (SYSTEM_SCHEMAS,))
     result["metrics"]["top20_tables"] = [
         {"table": t, "bytes": int(b), "pretty": p} for t, b, p in cur.fetchall()
     ]
+
+    # 連線角色沒有 USAGE 的 schema 量不到大小（唯讀角色不含 admin 等內部 schema）：
+    # 上面兩個查詢已略過它們，這裡列出來，報告才看得出分佈少算了哪些（db_size_bytes 仍是全庫）。
+    cur.execute("""
+        SELECT DISTINCT schemaname FROM pg_tables
+        WHERE schemaname NOT IN %s AND NOT has_schema_privilege(schemaname, 'USAGE')
+        ORDER BY 1;
+    """, (SYSTEM_SCHEMAS,))
+    result["metrics"]["schemas_not_measured"] = [r[0] for r in cur.fetchall()]
 except Exception as e:
     err("B1", e)
 
