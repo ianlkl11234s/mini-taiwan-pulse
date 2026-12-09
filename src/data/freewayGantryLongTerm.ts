@@ -15,7 +15,7 @@ import {
 import { freewayGantrySnapshot, requestFreewayGantryReload, subscribeFreewayGantry } from "./freewayGantryReplayStore";
 import {
   getLongTermSlot, hasLongTermSelection, intradayLeadMoment, longTermBarStore, notifyIntradayMoment, periodsOf,
-  registerIntradayMoment, selectionOf, useLongTermBarState, useLongTermSlot,
+  registerIntradayMoment, selectionOf, subscribeLongTermSlot, useLongTermBarState,
   type LongTermBarState,
 } from "../state/longTermBarStore";
 import type { IntradayDayInfo, IntradayDays, IntradayDetail } from "./longTermIntraday";
@@ -141,9 +141,11 @@ export function useFreewayGantryDetail(): IntradayDetail | null {
 /** 說明框、圖例：目前的日期與格子（日期跟著時間條；格子跟著當天時刻） */
 export function useFreewayGantryMoment(day: FreewayGantryDay | null): { date: string | null; slot: number } {
   const st = useLongTermBarState();
-  const slot = useLongTermSlot(KEY);
+  // 訂閱「有效格子」而不是本層自己的格子：CMS 帶頭時拖／播的是 CMS 的時鐘，只看自己的格子不會重繪（FWY-5）
+  const get = () => freewayGantryCurrentSlot(day);
+  const slot = useSyncExternalStore(subscribeLongTermSlot, get, get);
   const index = useSyncExternalStore(subscribeFreewayGantry, () => freewayGantrySnapshot().index, () => freewayGantrySnapshot().index);
-  return { date: freewayGantryEffectiveDate(st, index), slot: freewayGantryEffectiveSlot(slot, day) };
+  return { date: freewayGantryEffectiveDate(st, index), slot };
 }
 
 export const retryFreewayGantry = requestFreewayGantryReload;
