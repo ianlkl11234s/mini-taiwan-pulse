@@ -58,6 +58,7 @@
 - [30 天地圖挑戰 Day 25：公共運輸時間地形圖：雙北哪裡是山谷](https://mini-taiwan-pulse.itsmigu.com/blog/mapchallenge-2026-day25-transit-terrain/)：30 天地圖挑戰 Day 25（Is this a map?）文章。
 - [30 天地圖挑戰 Day 26：颱風薔琵的流域連動：雨停了，水還在路上](https://mini-taiwan-pulse.itsmigu.com/blog/mapchallenge-2026-day26-water/)：30 天地圖挑戰 Day 26（Water）文章。
 - [30 天地圖挑戰 Day 27：新工具：把開放資料算成地圖動畫的渲染流程](https://mini-taiwan-pulse.itsmigu.com/blog/mapchallenge-2026-day27-new-tool/)：30 天地圖挑戰 Day 27（New Tool）文章。
+- [30 天地圖挑戰 Day 28：台灣各地都在陳情什麼？37 萬件公害陳情的六種感受](https://mini-taiwan-pulse.itsmigu.com/blog/mapchallenge-2026-day28-feeling/)：30 天地圖挑戰 Day 28（Senses: Feeling）文章。
 - [30 天地圖挑戰 Day 29：日本初雪疆界：10 月到 12 月初的積雪動畫](https://mini-taiwan-pulse.itsmigu.com/blog/mapchallenge-2026-day29-jp-snow/)：30 天地圖挑戰 Day 29（Raster）文章。
 - [30 天地圖挑戰 Day 14：臺北市地下管線爆炸圖：雨水、污水與共同管道](https://mini-taiwan-pulse.itsmigu.com/blog/mapchallenge-2026-day14-underground/)：30 天地圖挑戰 Day 14（Borgesian map）文章。
 - [30 天地圖挑戰 Day 15：誰的首都？臺灣的人類活動核心與森林核心](https://mini-taiwan-pulse.itsmigu.com/blog/mapchallenge-2026-day15-inside-out/)：30 天地圖挑戰 Day 15（Inside out）文章。

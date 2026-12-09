@@ -84,6 +84,7 @@
 | 25 | Is this a map? | mapchallenge-2026-day25-transit-terrain | making | 已合併（#1366） | 2026-11-25 | 研究原型未上線，圖用本機原型截圖（站主 12-03 同意）；45 分鐘水位面積 321 km² 為畫面讀數〔待確認〕 |
 | 26 | Water | mapchallenge-2026-day26-water | analysis | 已發布 v2.59.0（#1413） | 2026-12-07 | 颱風薔琵流域連動儀表板（typhoon-cascade.pages.dev）；圖為該示意網站截圖（YouBike 最低值 12-07 更正為 92% 後重拍）；數字已回 analytics typhoon_cascade 資料重核；警戒站寫「有分三級的站只有台北橋達到」（屈尺單一警戒值，級別不明） |
 | 27 | New Tool | mapchallenge-2026-day27-new-tool | making | 已合併（#1366） | 2026-11-27 | map-atelier 六段精華剪輯，文內附 90 秒有聲影片；防災資訊網水情 API 使用條款查無公開條款〔待確認〕 |
+| 28 | Senses: Feeling | mapchallenge-2026-day28-feeling | analysis | 草稿（待站主確認） | 2026-12-09 | 公害陳情六類組成；圖為 analytics 分析靜態圖（兩類一組六角網格、地區組成表），沒有網站圖層（站主 12-09 看過預覽後決定開 PR）；數字出自寫文素材包 BRIEF 與 analytics day28_feeling round2；交通噪音一節站主決定不放 |
 | 29 | Raster | mapchallenge-2026-day29-jp-snow | layers | 已合併 develop（未發版） | 2026-12-03 | 日本積雪 A／F 兩支無聲動畫＋正式站解析積雪深截圖（圖層隨 v2.10.0 上線）；氣溫格網為推估；北方四島是否涵蓋、地形／國土數值情報授權〔待確認〕；雪場不是本篇主題（Day 1） |
 
 ## 新文章要決定的事
@@ -118,3 +119,4 @@
 - 2026-12-07：新增 analysis 文章「2026 地方選舉投開票所同票：69 所與機率預期」（election-2026-tie-votes，Threads DgpS9D3jfSO 主文＋三則續文），PR #1415 待合併；數字出處 analytics deep-dive 2026-12-election-tie-votes（#549）。
 - 2026-12-08：Day 26（#1413）與選舉同票（#1415）隨 v2.59.0 發布。
 - 2026-12-08：Day 15 開寫（草稿，待站主確認；分支 docs/blog-day15-inside-out，未開 PR；Threads Dgr2LFKgA9c 主文＋兩則續文）。
+- 2026-12-09：Day 28 開寫（草稿，待站主確認；分支 docs/blog-day28-feeling，未開 PR；Threads Dguh4ifgM5F 主文＋續文）。
