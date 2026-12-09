@@ -2,7 +2,11 @@
 // —— App.tsx 原 L1204-1332（分佈在多個主題段，本檔只是收納，順序以 registry 為準）
 
 import { useSatellitesLayer } from "../../hooks/useSatellitesLayer";
+import { useMemo } from "react";
 import { useRoadEventsLayer } from "../../hooks/useRoadEventsLayer";
+import { useRoadExcavationLayer } from "../../hooks/useRoadExcavationLayer";
+import { selectedMultiSelectValues } from "../../data/multiSelectMapbox";
+import { COUNTY_IDS, PIPE_GROUP_IDS, STATUS_DEFAULT_IDS, STATUS_IDS, selectionOrNull } from "../../data/roadExcavationTypes";
 import { useFireEventsLayer } from "../../hooks/useFireEventsLayer";
 import { useFireEventsLongTermLayer } from "../../hooks/useFireEventsLongTermLayer";
 import { useFireLatestLayer } from "../../hooks/useFireLatestLayer";
@@ -64,6 +68,32 @@ export const RoadEventsHost: LayerHostComponent = ({ deps }) => {
     deps.isDarkTheme,
     p.roadEventsCatMask,
   );
+  return null;
+};
+
+/** 道路挖掘施工 timeline：日期變才打 RPC；時間點過濾與三個多選篩選都走 Mapbox filter */
+export const RoadExcavationHost: LayerHostComponent = ({ deps }) => {
+  bumpHostRender("useRoadExcavationLayer");
+  const values = useLayerParams("roadExcavation");
+  const p = useKeyOverlayParams("roadExcavation");
+  const countyMask = p.roadExcavationCountyMask;
+  const pipeMask = p.roadExcavationPipeMask;
+  const statusMask = p.roadExcavationStatusMask;
+  const filter = useMemo(() => {
+    const pick = (mask: number | undefined, ids: readonly string[], fallback: readonly string[]) =>
+      mask === undefined || !Number.isFinite(mask) ? [...fallback] : selectedMultiSelectValues(mask, ids);
+    return {
+      statuses: selectionOrNull(pick(statusMask, STATUS_IDS, STATUS_DEFAULT_IDS), STATUS_IDS),
+      pipes: selectionOrNull(pick(pipeMask, PIPE_GROUP_IDS, PIPE_GROUP_IDS), PIPE_GROUP_IDS),
+      counties: selectionOrNull(pick(countyMask, COUNTY_IDS, COUNTY_IDS), COUNTY_IDS),
+    };
+  }, [countyMask, pipeMask, statusMask]);
+  useRoadExcavationLayer(deps.mapRef, deps.layerVisibility.roadExcavation, {
+    opacity: paramNum(values, "roadExcavation", "roadExcavationOpacity"),
+    scale: paramNum(values, "roadExcavation", "roadExcavationScale"),
+    isDark: deps.isDarkTheme,
+    filter,
+  });
   return null;
 };
 

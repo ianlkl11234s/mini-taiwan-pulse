@@ -2,10 +2,16 @@
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
 import type { LayerHookEntry } from "../../layers/layerHookRegistry";
 import { KrAdminHost, KrAirportsHost, KrAnimalHospitalsHost, KrBicycleParkingHost, KrBridgesHost, KrBusStopsHost, KrCemeteriesOsmHost, KrChildProtectionZonesHost, KrCivilDefenseSheltersHost, KrCivilDefenseWaterHost, KrClothingBinsHost, KrCoastalErosionFacilitiesHost, KrEcologyNaturalnessHost, KrEmergencyBellsHost, KrFestivalsHost, KrFireStationsHost, KrFishingGroundsHost, KrFuelStationsHost, KrHeritageHost, KrHospitalsPharmaciesHost, KrIndustrialComplexesHost, KrLibrariesHost, KrLocalCultureCentersHost, KrLodgingHost, KrMarineEnvSitesHost, KrMarinePollutionIncidentsHost, KrMarineProtectedAreasHost, KrMuseumsHost, KrNationalParksHost, KrNationalRoadsHost, KrNoiseSitesHost, KrNpLocationSignsHost, KrNpTrailsHost, KrOilGasHost, KrParkingLotsHost, KrPerformancesHost, KrPoliceBoxesHost, KrPopulationH3Host, KrPortsHost, KrPowerLinesHost, KrPowerPlantsHost, KrPowerTowersHost, KrProtectedTreesHost, KrPublicBicycleStationsHost, KrRailLinesHost, KrRailStationsHost, KrRenewablesHost, KrRiversOsmHost, KrRuralExperienceVillagesHost, KrSafeDeliveryBoxesHost, KrSchoolDistrictsHost, KrSchoolsHost, KrSeniorCentersHost, KrSeoulSubwayCongestionHost, KrSeoulZoningHost, KrSlaughterhousesHost, KrSluiceGatesHost, KrSpeedCamerasHost, KrSportsFacilitiesHost, KrStreetTreesHost, KrSubstationsHost, KrTerritorialSeaHost, KrTraditionalTemplesHost, KrUrbanParksHost, KrWasteDisposalRulesHost, KrWaterLevelStationsHost, KrWaterQualityStationsHost } from "./koreaHosts";
+import { KR_SKI_HOSTS } from "./krSkiLayers";
+import { KR_SKIMAP_HOSTS } from "./krSkimapOwner";
+import { KR_FOREST_HOSTS } from "./krForestOsm";
 
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("KR", n)。 */
 export const KR_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry[]>> = {
   1: [
+  ...KR_FOREST_HOSTS,
+  ...KR_SKIMAP_HOSTS,
+  ...KR_SKI_HOSTS,
   // 南韓（2026-10-31 第 0 波）
   { id: "useKrAdminLayers", keys: ["krAdminBoundaries"], Host: KrAdminHost },
   { id: "useKrEcologyNaturalnessLayer", keys: ["krEcologyNaturalness"], Host: KrEcologyNaturalnessHost },

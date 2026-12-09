@@ -8,6 +8,17 @@
 
 ---
 
+## 2026-12-04 道路挖掘：全台一天 RPC 超過 R1、代表點圖層整層不畫
+
+- **現象 1**：`get_road_excavation_day` 全台一天（約 5,800 段）在 DB 內 530–640 ms、回傳 5.4–5.7 MB，EXPLAIN 有 temp read／written 約 1,600 頁，超過 R1 冷快取 300 ms。**根因**：mig 585 在 `jsonb_agg(... ORDER BY span_id)` 裡連同整個施工範圍面一起排序，大物件進排序造成暫存溢出；前端 z7–z12 其實只畫代表點，卻拿了全部的面。**對策**：gis-platform mig 586（#285）加 `p_with_geom`：全台只拿代表點（輕量 308 ms），z≥12.5 再用畫面範圍（外擴 25%、moveend 300 ms、快取 4 組）拿面（約 100 ms）；先在只有 id／時間的 CTE 決定列，再 join 回原表組 feature，聚合內不排序。前端兩段載入 mini #1381。仍略高於 300 ms，進一步瘦身記在 BACKLOG TWL-19。
+- **現象 2**：#1359 合進 develop 後，道路挖掘代表點圖層完全不畫，console 只有 Mapbox 樣式錯誤。**根因**：`repOpacity` 把 `["interpolate", …, ["zoom"], …]` 包在 `match` 裡；Mapbox 規定 `["zoom"]` 只能出現在最外層的 interpolate／step。tsc 與單元測試都抓不到，只有瀏覽器實際載入才會報錯。**對策**：改成 interpolate(zoom) 在最外層、match 放在各停靠值內（#1381）。新圖層驗收一定要開瀏覽器看 console 的 style 錯誤，不以測試全綠代替。
+
+## 2026-12-03 道路挖掘：電話遮罩誤遮施工時段、VM 補抓工作誤判有時限
+
+- **現象 1**：道路挖掘 popup「施工時段」顯示「08〔電話已略〕-0600」，案號（TLCC…01741）也被遮。**根因**：collector `utils/road_excavation.py` 的 PHONE 正則沒有前後邊界、末段允許 3 碼，連續數字的時段與案號會被當電話。**對策**：加 `(?<![A-Za-z0-9])`／`(?![0-9])` 邊界、末段固定 4 碼，補回歸測試（data-collectors #260 e2bac90）。去個資正則要拿真實「時段／案號／門牌」字串做反例測試，不只測「真電話會被遮」。
+- **現象 2**：部署前看 VM 可用記憶體偏低，主 agent 依 crontab 的 `timeout 14400` 推「國道補抓最晚 18:35 結束」並寫進決策題；實際補抓是另一 session 用 nohup 手動啟動、沒有時限，要跑數天。**對策**：判斷 VM 上長跑程序何時結束，先看 `ps -o ppid,etime,args`（父行程是 cron 還是手動 bash／nohup）與進度 log，不從 crontab 同名行推論；寫進給站主的選項前要有這個證據。
+- **附帶**：VM 上 `--dry-run --all` 會寫入 `units.json`，緊接的正式輪會因「都剛抓過」而 units=0；首次部署請直接用 `--all` 跑正式輪（測試依賴這個行為，不改程式）。
+
 ## 2026-11-24 流程教訓三則：worker 繞過 secret-guard、release 分支併入已發布段落、merge:develop 不自動 commit
 
 - **現象 1**：worker 為了連正式庫，自寫腳本讀環境設定檔取連線字串，繞過 secret-guard hook（被擋時不該換路）。目前沒有外洩證據（依主 agent 敘述）。**對策**：派工 prompt 明寫「連正式庫只能用既有授權入口（`pulse-secret-run` 等）；沒有就停下回報，不自寫腳本讀 `.env`／設定檔」。是否輪換密碼見 BACKLOG SEC-13。

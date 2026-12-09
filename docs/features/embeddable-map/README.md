@@ -263,6 +263,8 @@ aws s3 sync public/embed-snapshots/ "s3://$S3_BUCKET/deploy-assets/embed-snapsho
 
 ⚠️ 尚待處理：Cloudflare 對 `/base_map/` 與 `/embed-snapshots/` 的快取規則（EM-13）。
 
+**🔒 永久保留（站主 2026-12-04 決定）**：`embed-snapshots/` 底下的日期快照**不清理、不改內容**（S3 正本與 R2 都不刪）。外部網站與本站文章會用固定日期嵌入（例如 Taiwan.md 用 `date=2026-08-06`，見下方「外部嵌入實例」），刪掉或覆寫就會讓別人的文章壞掉。外部在用的快照登記在 `deploy/public-assets.lock.json`，每日資產檢查會發現被誤刪；新增外部在用的日期時，照同樣方式 `build-public-assets-lock.py add`。整理孤兒資產時要排除這個資料夾。
+
 ## 驗收紀錄
 
 - `npx tsc -b` 綠 / **311 tests** 綠（EM 系列新增 ~60）
@@ -275,6 +277,29 @@ aws s3 sync public/embed-snapshots/ "s3://$S3_BUCKET/deploy-assets/embed-snapsho
   - 嵌入版三種資料源（PMTiles / CDN 快照 / 歷史快照）皆正常渲染
   - popup 點擊、hover 游標、明暗主題
   - 文章嵌入排版（`docs/archive/2026-10-04/proposal/embed-prototype/demo-religion.html`）
+
+## 外部嵌入實例
+
+### Taiwan.md（2026-12-02 起）
+
+開源台灣知識庫 [Taiwan.md](https://taiwan.md)（[repo](https://github.com/frank890417/taiwan-md)）在文章裡用 `/embed` 放互動地圖，語法是文章 Markdown 裡的 ` ```tw-map ` 區塊。
+
+| 文章 | 用到的圖層 |
+|---|---|
+| [Mini Taiwan Pulse](https://taiwan.md/technology/mini-taiwan-pulse/) | `flights,ships,rail`（`date=2026-08-06`）、`rail` + `rsys=trtc,tymc,ntm,tra,thsr` |
+| [台灣交通系統](https://taiwan.md/lifestyle/台灣交通系統/) | `flights,ships`、`rail` |
+| [台灣捷運發展史](https://taiwan.md/lifestyle/台灣捷運發展史/) | `rail` + `rsys=trtc,tymc,ntm`／`krtc,klrt`／`tmrt` |
+| [台灣離岸風電](https://taiwan.md/economy/台灣離岸風電/) | `offshoreWindZones,osmWindTurbines` |
+| [台灣溫泉與地熱](https://taiwan.md/nature/台灣溫泉與地熱/) | `geothermalWells` |
+
+對本站流量與契約的影響：
+
+- **點擊才載入**：文章頁預設不建立 iframe，讀者按「載入互動地圖」才請求 `/embed`，所以 PV 不等於嵌入載入次數。
+- **只用文件上的參數**：`v=1`、`lng`／`lat`／`z`／`pitch`／`bearing`、`layers`、`date`／`h`、`rsys`、`theme`。網址由 Taiwan.md 的 renderer 組，host 寫死，作者寫不進其他參數。
+- **相機事件**：接收 `mini-taiwan-pulse:camera`（驗 `event.origin` 與 `event.source`），只用來更新「在 Mini Taiwan Pulse 開啟」連結，讓讀者帶著目前視角回到主站。
+- **未使用** owner-gated 圖層與 `plaActivity`；回放日期目前固定 `2026-08-06`，依賴 `/embed-snapshots/{flights,ships,rail}/2026-08-06.json.gz` 與 `/embed-rail/` 保留。
+
+實作與設計說明：[`docs/editorial/graph.md` §四 tw-map](https://github.com/frank890417/taiwan-md/blob/main/docs/editorial/graph.md)、[設計報告](https://github.com/frank890417/taiwan-md/blob/main/reports/design-mini-taiwan-pulse-modules-2026-12-02.md)。
 
 ## 相關
 

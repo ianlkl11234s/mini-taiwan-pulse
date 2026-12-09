@@ -184,7 +184,7 @@ export function useTerritoryFixedLayer(
   // 透明度：只重畫（uniform）
   useEffect(() => { mapRef.current?.triggerRepaint(); }, [mapRef, opacity]);
 
-  // 點格子、游標
+  // 點格子、游標（mapTick：地圖晚於固定大小就緒時要補綁，同上面的幾何 effect）
   useEffect(() => {
     const map = mapRef.current;
     if (!map || fixedRes === null) return;
@@ -217,7 +217,7 @@ export function useTerritoryFixedLayer(
       map.off("mousemove", onMove);
       try { map.getCanvas().style.cursor = ""; } catch { /* map 可能已銷毀 */ }
     };
-  }, [mapRef, fixedRes]);
+  }, [mapRef, fixedRes, mapTick]);
 
   // 選取外框（同自動模式：2.5 px 選取色）
   useEffect(() => {

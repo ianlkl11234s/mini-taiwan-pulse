@@ -50,7 +50,9 @@ const MAX_COMMENT_LENGTH = 300;
 type Snapshot = { id: string; layer: OwnerLiveLayer; sinceMinutes: number; createdAt: number; generatedAt: string | null; truncated: boolean; records: Record<string, Cell>[] };
 const snapshots = new Map<string, Snapshot>();
 
-export function clearOwnerLiveSnapshots(): void { snapshots.clear(); }
+/** 每次清空快取就加一；進行中的 RPC 回來時以此判斷「等待期間是否撤權／斷線」，避免把站主資料寫回快取。 */
+let snapshotGeneration = 0;
+export function clearOwnerLiveSnapshots(): void { snapshotGeneration += 1; snapshots.clear(); }
 // 撤權：這兩層新上鎖（登出、tier 變更）時立刻丟掉已取回的站主資料
 registerOwnerGateReset(Object.keys(OWNER_LIVE_LAYERS), () => clearOwnerLiveSnapshots());
 
@@ -152,6 +154,7 @@ export async function readOwnerLiveRows(args: Record<string, unknown>, context: 
     snapshot = found;
   } else {
     const config = OWNER_LIVE_LAYERS[request.layer];
+    const generation = snapshotGeneration;
     const { data, error, status } = await (context.rpc ?? defaultRpc)(config.rpc, request.sinceMinutes, config.label, request.layer);
     if (error) {
       if (error.code === "42501" || status === 401 || status === 403) fail("OWNER_ONLY");
@@ -159,7 +162,7 @@ export async function readOwnerLiveRows(args: Record<string, unknown>, context: 
       fail("OWNER_LIVE_UPSTREAM");
     }
     // RPC 回來之前站主可能已登出：以呼叫完當下的鎖定狀態為準
-    if (context.locked().has(request.layer)) fail("OWNER_ONLY");
+    if (context.locked().has(request.layer) || generation !== snapshotGeneration) fail("OWNER_ONLY");
     const projected = projectOwnerLiveFeatures(request.layer, data);
     snapshot = { id: newSnapshotId(), layer: request.layer, sinceMinutes: request.sinceMinutes, createdAt: now(), ...projected };
     snapshots.set(snapshot.id, snapshot);

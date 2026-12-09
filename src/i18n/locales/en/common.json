@@ -48,6 +48,8 @@
   "country.NL": "Netherlands",
   "country.CH": "Switzerland",
   "country.LU": "Luxembourg",
+  "country.AT": "Austria",
+  "country.FI": "Finland",
   "country.PH": "Philippines",
   "country.CN": "Mainland China",
   "country.PR": "Puerto Rico",
@@ -262,5 +264,6 @@
   "globe.toggleAria": "Show the country data overview when zoomed out",
   "globe.collapse": "Hide",
   "globe.collapseAria": "Hide the country data overview (turn it back on in the Layers panel)",
-  "globe.toggleHint": "Shows when zoomed out to the globe"
+  "globe.toggleHint": "Shows when zoomed out to the globe",
+  "country.DK": "Denmark"
 }

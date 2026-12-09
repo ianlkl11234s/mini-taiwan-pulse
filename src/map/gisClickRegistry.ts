@@ -44,6 +44,7 @@ import { GFW_HOURLY_GRID_CLICK_LAYERS } from "../hooks/useGfwHourlyGridLayer";
 import { GFW_HOURLY_TRACKS_CLICK_LAYERS } from "../hooks/useGfwHourlyTracksLayer";
 import { GFW_V4_TRACK_CLICK_LAYERS } from "../hooks/useGfwV4TracksLayer";
 import { GFW_FISHING_EFFORT_CLICK_LAYERS } from "../hooks/useGfwFishingEffortLayer";
+import { WORLD_SKI_FILL_CLICKS, WORLD_SKI_LINE_CLICKS } from "../data/worldSkiSpecs";
 import { MARINE_OBSERVATION_CLICK_LAYERS } from "../hooks/useMarineObservationLayer";
 
 export type GisLayerEntry = { layers: string[]; type: FeatureInfo["layerType"] };
@@ -62,6 +63,12 @@ const MAPCHALLENGE_DAY23_CLICK_LAYERS: GisLayerEntry[] = [
   { layers: ["mapchallenge-day23-taste-kr-circle-r6", "mapchallenge-day23-taste-kr-circle-r7"], type: "mapchallengeDay23TasteKr" },
   { layers: ["mapchallenge-day23-taste-gb-circle-r5", "mapchallenge-day23-taste-gb-circle-r7"], type: "mapchallengeDay23TasteGb" },
   { layers: ["mapchallenge-day23-taste-jp-circle-r5", "mapchallenge-day23-taste-jp-circle-r7"], type: "mapchallengeDay23TasteJp" },
+];
+/** 30 天地圖挑戰 Day 15 Inside Out：H3 r8 全島網格面（有值的面＋未涵蓋斜線都要點得到；人類層每格都有值、沒有斜線）；放在 Day 4 網格面旁 */
+const MAPCHALLENGE_DAY15_CLICK_LAYERS: GisLayerEntry[] = [
+  { layers: ["mapchallenge-day15-quadrant-fill", "mapchallenge-day15-quadrant-hatch"], type: "mapchallengeDay15Quadrant" },
+  { layers: ["mapchallenge-day15-human-fill"], type: "mapchallengeDay15Human" },
+  { layers: ["mapchallenge-day15-eco-fill", "mapchallenge-day15-eco-hatch"], type: "mapchallengeDay15Eco" },
 ];
 const MAPCHALLENGE_DAY21_CLICK_LAYERS: GisLayerEntry[] = [
   { layers: ["mapchallenge-day21-osm-roads-line"], type: "mapchallengeDay21OsmRoads" },
@@ -98,6 +105,8 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   // 酒駕事故 3.7 萬點（PMTiles）：排在減害據點之後，避免同位置時搶走服務據點的 popup
   { layers: ["harm-reduction-dui-crashes-circle", "harm-reduction-dui-crashes-glow"], type: "harmReductionDuiCrashes" },
   { layers: ["traffic-accidents-2025-circle", "traffic-accidents-2025-glow"], type: "trafficAccidents2025" },
+  { layers: ["traffic-accidents-2026-circle", "traffic-accidents-2026-glow"], type: "trafficAccidents2026" },
+  { layers: ["traffic-accidents-taichung-a3-circle", "traffic-accidents-taichung-a3-glow"], type: "trafficAccidentsTaichungA3" },
   { layers: ["jp-traffic-accidents-2025-circle", "jp-traffic-accidents-2025-glow"], type: "jpTrafficAccidents2025" },
   { layers: ["disaster-resource-sites-circle", "disaster-resource-sites-glow"], type: "disasterResourceSites" },
   { layers: ["tsunami-sirens-circle", "tsunami-sirens-glow"], type: "tsunamiSirens" },
@@ -115,10 +124,15 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   //    兩層地理上不重疊（國道 vs 省道），先後順序對彼此無影響；
   //    收 `-hit` 而非 `-line`／`-glow` —— glow 帶 level!=0 filter，無資料路段點不到。
   { layers: ["freewayCongestion-hit"], type: "freewayCongestion" },
+  // 國道看板文字回放（FWY-5）：「路況與施工」上層＋全部看板底層。排在國道車速回放前面（站主 2026-12-03）：
+  //   看板點在點擊容錯範圍內就先出看板；沒點到看板（或只命中沒畫出來的零半徑圈）才往下輪到車速線。
+  { layers: ["freeway-cms-event", "freeway-cms-dot"], type: "freewayCmsReplay" },
+  // 國道車速回放（FWY-1）：門架圓（車流量模式才顯示）排在線前面；線收透明加寬命中層 `-hit`。
+  { layers: ["freeway-gantry-volume", "freeway-gantry-hit"], type: "freewayGantryReplay" },
   { layers: ["submarine-cables-line", "submarine-cables-glow"], type: "submarineCable" },
   { layers: ["landing-stations-circle", "landing-stations-glow"], type: "landingStation" },
   { layers: ["internet-exchange-points-circle", "internet-exchange-points-glow"], type: "internetExchangePoint" },
-  { layers: ["anfr-wireless-sites-circle", "anfr-wireless-sites-glow"], type: "anfrWirelessSite" },
+  countrySlot("FR", 1), // 法國國家包（src/countries/fr/）
   { layers: ["osm-communication-sites-circle", "osm-communication-sites-glow"], type: "osmCommunicationSite" },
   { layers: ["ripe-atlas-probes-circle", "ripe-atlas-probes-glow"], type: "ripeAtlasProbe" },
   // 全球格網（z6／z8／z10 同 source）＋ 台灣兩級 PMTiles，各自 fill/line 兩個 layer
@@ -235,8 +249,10 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   { layers: [...GFW_V4_TRACK_CLICK_LAYERS, ...GFW_HOURLY_TRACKS_CLICK_LAYERS], type: "gfwHourlyTrack" },
   { layers: ["gfw-dark-vessels-circle"], type: "gfwDarkVessel" },
   { layers: ["world-trash-debris-circle"], type: "worldTrashDebris" },
+  ...WORLD_SKI_LINE_CLICKS,
   // 大面積 polygon 排在點層後，避免吃掉同位置的事件／船舶 popup。
   { layers: ["coral-reef-distribution-fill", "coral-reef-distribution-line"], type: "coralReefDistribution" },
+  ...WORLD_SKI_FILL_CLICKS,
   countrySlot("JP", 2), // 日本國家包（src/countries/jp/）
   // 土壤液化監測站（owner-only 11 點）：點層，排在面層之前。
   { layers: ["soil-liquefaction-monitoring-sites-circle"], type: "liquefactionMonitoringSites" },
@@ -294,6 +310,9 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   countrySlot("NL", 1), // 荷蘭國家包（src/countries/nl/）
   countrySlot("CH", 1), // 瑞士國家包（src/countries/ch/）
   countrySlot("LU", 1), // 盧森堡國家包（src/countries/lu/）
+  countrySlot("AT", 1), // 奧地利國家包（src/countries/at/）
+  countrySlot("FI", 1), // 芬蘭國家包（src/countries/fi/）
+  countrySlot("DK", 1), // 丹麥國家包（src/countries/dk/）
   // 美國屬地（2026-11-25 波多黎各、關島第 0–1 波）：點、線在前，人口面、行政界最後
   { layers: ["pr-transit-stops-circle"], type: "prTransitStops" },
   { layers: ["pr-transport-hubs-circle"], type: "prTransportHubs" },
@@ -458,6 +477,8 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   { layers: ["tw-dengue-cluster-fill", "tw-dengue-cluster-center"], type: "dengueCluster" },
   { layers: ["tw-nav-notices-point", "tw-nav-notices-line"], type: "navNotice" },
   { layers: ["roadEvents-fill", "roadEvents-line", "roadEvents-point"], type: "roadEvent" },
+  // 道路挖掘施工：點與代表點優先，其次線，最後面（first-hit-wins）
+  { layers: ["road-excavation-point", "road-excavation-rep", "road-excavation-line", "road-excavation-dash", "road-excavation-fill"], type: "roadExcavation" },
   { layers: ["aqi-stations-circle", "aqi-stations-glow"], type: "aqiStation" },
   { layers: ["aqi-micro-circle"], type: "microSensor" },
   { layers: ["water-facilities-core", "water-facilities-glow"], type: "waterFacility" },
@@ -598,6 +619,13 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   { layers: ["land-office-jurisdiction-fill"], type: "landOfficeJurisdiction" },
   { layers: ["np-species-sites-circle", "np-species-sites-glow"], type: "npSpeciesSites" },
   { layers: ["itaiwan-hotspots-circle", "itaiwan-hotspots-glow"], type: "itaiwanHotspots" },
+  // 菸害空間、空杯回收、便民據點（2026-12-01）
+  { layers: ["smoke-free-places-fill", "smoke-free-places-outline"], type: "smokeFreePlaces" },
+  { layers: ["designated-smoking-areas-circle", "designated-smoking-areas-glow"], type: "designatedSmokingAreas" },
+  { layers: ["cup-recycle-points-circle", "cup-recycle-points-glow"], type: "cupRecyclePoints" },
+  { layers: ["labor-insurance-offices-circle", "labor-insurance-offices-glow"], type: "laborInsuranceOffices" },
+  { layers: ["employment-service-sites-circle", "employment-service-sites-glow"], type: "employmentServiceSites" },
+  { layers: ["tax-offices-circle", "tax-offices-glow"], type: "taxOffices" },
   // 台灣圖層延伸 B7（2026-11-21）：縣市未涵蓋斜線面不可點
   { layers: ["hakka-living-schools-circle", "hakka-living-schools-glow"], type: "hakkaLivingSchools" },
   { layers: ["sand-gravel-plants-circle", "sand-gravel-plants-glow"], type: "sandGravelPlants" },
@@ -646,6 +674,8 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   { layers: ["rail-routes-line"], type: "railRoutes" },
   // 💧 水資源 線 / 面 5 層 —— 線層在前（±5px bbox 已夠命中細線，不必收 glow），
   //    面層依覆蓋面積由小到大排後，保護區流域級最大故置末。
+  // 雨水下水道：人孔（z15+）在前，管線在後；管徑未提供的虛線也收
+  { layers: ["storm-drainage-manhole", "storm-drainage-core", "storm-drainage-unknown"], type: "stormDrainage" },
   { layers: ["water-canals-core"], type: "waterCanals" },
   { layers: ["water-levees-core"], type: "waterLevees" },
   // 河川只收**面層**：同 layer key 的線層 water_rivers.geojson（2,015 筆）
@@ -774,6 +804,9 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   { layers: ["wra-disaster-cctv-circle", "wra-disaster-cctv-glow"], type: "wraDisasterCctv" },
   { layers: ["broadcast-transmitters-circle", "broadcast-transmitters-glow"], type: "broadcastTransmitters" },
   { layers: ["landslide-event-catalog-fill", "landslide-event-catalog-outline"], type: "landslideEventCatalog" },
+  // 衛星植被擾動（實驗）：事件面＋花蓮地震崩塌塊（代表點 circle 由 repPointLayers 派生）
+  { layers: ["opera-dist-events-fill", "opera-dist-events-outline"], type: "operaDistEvents" },
+  { layers: ["opera-dist-quake-fill", "opera-dist-quake-outline"], type: "operaDistQuake" },
   { layers: ["pollution-control-zones-fill", "pollution-control-zones-outline"], type: "pollutionControlZones" },
   // G53 批 2／3：TEDS 點源工廠先、1 km 網格次之、5 km 網格最後
   { layers: ["teds-point-source-facilities-circle", "teds-grid-emissions-fill", "teds-grid-emissions-5km-fill"], type: "tedsGridEmissions" },
@@ -854,6 +887,7 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   { layers: ["mapchallenge-day04-overlap-fill"], type: "mapchallengeDay04Overlap" },
   { layers: ["mapchallenge-day04-facility-fill"], type: "mapchallengeDay04Facility" },
   { layers: ["mapchallenge-day04-population-fill"], type: "mapchallengeDay04Population" },
+  ...MAPCHALLENGE_DAY15_CLICK_LAYERS,
   // 🌊 30 天地圖挑戰 Day 5 視野（模擬面板，線；±5px bbox 命中）：最長連續海景在上、路段在下
   { layers: ["mapchallenge-day05-sea-view-runs-line"], type: "mapchallengeDay05SeaViewRuns" },
   { layers: ["mapchallenge-day05-sea-view-line"], type: "mapchallengeDay05SeaView" },

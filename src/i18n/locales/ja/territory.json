@@ -179,5 +179,9 @@
   "territory.stateSource.power": "台湾電力 郷鎮別電力使用量（2025年）＋台湾電力 リアルタイム発電（2026年6月5日～11月30日）＋エネルギー署 2025年発電量",
   "territory.stateExplain": "説明",
   "territory.stateExplainAria": "{name}：算出方法と注意点",
-  "territory.stateSourceSummary": "出典：戸政司、実価登録、財政部、主計総処、消防署、台湾電力、エネルギー署"
+  "territory.stateSourceSummary": "出典：戸政司、実価登録、財政部、主計総処、消防署、台湾電力、エネルギー署",
+  "territory.zoomInOrTown": "この縮尺ではデータなし。拡大するか、郷鎮表示に切り替えてください",
+  "territory.legendNoStatsZoomInOrTown": "この属性はこの縮尺ではデータがありません。拡大（マスが小さく）するか、郷鎮表示に切り替えてください",
+  "territory.gridSize.notAtSizeOrTown": "このセルサイズにはデータなし。郷鎮表示に切り替えてください",
+  "territory.gridSize.notProvidedOrTown": "このセルサイズにはデータがありません。別のサイズか自動に戻すか、郷鎮表示に切り替えてください"
 }

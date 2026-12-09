@@ -96,7 +96,7 @@ interface WiringContext {
 /** 沒有統計入口的國家：第 2、3（統計部分）、6、7 點不檢查，且反過來不可出現在任何統計清單。 */
 const NO_STATISTICS: Readonly<Partial<Record<string, string>>> = {
   JP: "日本統計尚未上線（統計入口只涵蓋 TW、GB、KR、CA、IE）",
-  FR: "法國目前只有 ANFR 通訊圖層，沒有統計",
+  FR: "法國第 0–6 波（2026-12-05）與 ANFR 通訊圖層明定統計不涵蓋",
   PH: "菲律賓第 0–1 波明定統計不涵蓋（layerPanels.ts PHILIPPINES_THEMES 註解）",
   VN: "越南第 0–1 波明定統計不涵蓋（layerPanels.ts VIETNAM_THEMES 註解）",
   TH: "泰國第 0 波明定統計不涵蓋（layerPanels.ts THAILAND_THEMES 註解）",
@@ -107,6 +107,9 @@ const NO_STATISTICS: Readonly<Partial<Record<string, string>>> = {
   NL: "荷蘭第 0–13 波明定統計不涵蓋（layerPanels.ts NETHERLANDS_THEMES 註解）",
   CH: "瑞士第 0–5、11 波明定統計不涵蓋（layerPanels.ts SWITZERLAND_THEMES 註解）",
   LU: "盧森堡第 0–13 波明定統計不涵蓋（layerPanels.ts LUXEMBOURG_THEMES 註解）",
+  AT: "奧地利第 1–5 波明定統計不涵蓋（layerPanels.ts AUSTRIA_THEMES 註解）",
+  FI: "芬蘭第 0–8 波明定統計不涵蓋（layerPanels.ts FINLAND_THEMES 註解）",
+  DK: "丹麥第 0–11 波明定統計不涵蓋（layerPanels.ts DENMARK_THEMES 註解）",
   CN: "中國第 0–1 波站主限定，統計不涵蓋（layerPanels.ts CHINA_THEMES 註解）",
   PR: "波多黎各第 0–1 波明定統計不涵蓋（layerPanels.ts PUERTO_RICO_THEMES 註解）",
   GU: "關島第 0–1 波明定統計不涵蓋（layerPanels.ts GUAM_THEMES 註解）",

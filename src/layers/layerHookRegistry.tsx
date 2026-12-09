@@ -1,4 +1,5 @@
 import { countrySlot, slottedList } from "../countries/slots";
+import { WORLD_SKI_HOSTS } from "./hosts/worldSkiHosts";
 import { CoralReefDistributionHost } from "./hosts/coralReefHost";
 import { HistoricalFlightTrailsHost } from "./hosts/historicalFlightHosts";
 import { AllenCoralAtlasHost } from "./hosts/allenCoralHost";
@@ -66,6 +67,8 @@ import { HistoricalMapSinicaHost } from "./hosts/historicalMapHosts";
 import { CountyMigrationFlowsHost } from "./hosts/countyMigrationHosts";
 import { MapchallengeDay08PlanHost, MapchallengeDay17DarkSkyHost, MapchallengeDay17NightFallHost, MapchallengeDay19PotentialHost } from "./hosts/mapchallengeHosts";
 import { FreewayTdcsSimHost } from "./hosts/freewayTdcsSimHost";
+import { FreewayGantryReplayHost } from "./hosts/freewayGantryReplayHost";
+import { FreewayCmsReplayHost } from "./hosts/freewayCmsReplayHost";
 import { TransitAccessGridHost, TransitAccessPlaybackHost } from "./hosts/transitAccessHosts";
 import {
   NuscGammaRadiationHost, WaterEffluentLiveHost, CemsStackLiveHost, CwaUvDailyHost,
@@ -73,7 +76,7 @@ import {
 import { EarthquakesGlobalHost, TyphoonTracksHost, TyphoonAgencyForecastsHost, WorldTrashDebrisHost, GlobalEventsHost, WindFieldHost, OceanCurrentsHost, DustForecastHost, DisasterAlertHost, PlaActivityHost, VesselWatchHost } from "./hosts/climateHosts";
 import { GlobalMaritimeHost, GfwDarkVesselsHost, GfwFishingEffortHost, GfwHourlyGridHost, GfwHourlyTracksHost } from "./hosts/globalMaritimeHosts";
 import {
-  SatellitesHost, RoadEventsHost, FireEventsHost, FireLatestHost,
+  SatellitesHost, RoadEventsHost, RoadExcavationHost, FireEventsHost, FireLatestHost,
   WasteCleaningSquadHost, FreewayHost, RoadCongestionHost,
   FuneralDensityHost, TemperatureGridHost,
 } from "./hosts/miscHosts";
@@ -81,6 +84,7 @@ import {
   HillshadeHost, GibsNightLightsHost, SlopeVectorHost, AspectVectorHost, CwaImageryHost,
   AqiImageryHost, AqiStationsHost, MicroSensorsHost,
 } from "./hosts/imageryHosts";
+import { OperaDistAlertHost, OperaDistAnnualHost } from "./hosts/operaDistHosts";
 import {
   RailTracksHost, H3PopulationHost, PopCountHost, IndicatorsHost,
   SocioeconomicHost, SpatialEconomyHost, YoubikeHost,
@@ -280,6 +284,10 @@ export const LAYER_HOOK_REGISTRY: readonly LayerHookEntry[] = slottedList<LayerH
   countrySlot("NL", 1), // 荷蘭國家包（src/countries/nl/）
   countrySlot("CH", 1), // 瑞士國家包（src/countries/ch/）
   countrySlot("LU", 1), // 盧森堡國家包（src/countries/lu/）
+  countrySlot("AT", 1), // 奧地利國家包（src/countries/at/）
+  countrySlot("FI", 1), // 芬蘭國家包（src/countries/fi/）
+  countrySlot("DK", 1), // 丹麥國家包（src/countries/dk/）
+  countrySlot("FR", 1), // 法國國家包（src/countries/fr/）
   // 美國屬地（2026-11-25 波多黎各、關島第 0–1 波）：行政邊界、人口、規格驅動 8×2 層
   { id: "usePrAdminLayers", keys: ["prAdminBoundaries"], Host: PrAdminHost },
   { id: "usePrPopulationLayers", keys: ["prPopulation"], Host: PrPopulationHost },
@@ -331,6 +339,7 @@ export const LAYER_HOOK_REGISTRY: readonly LayerHookEntry[] = slottedList<LayerH
 
   // ── 路況 / 火災 / 清潔隊（L1230-1261）──
   { id: "useRoadEventsLayer", keys: ["roadEvents"], Host: RoadEventsHost },
+  { id: "useRoadExcavationLayer", keys: ["roadExcavation"], Host: RoadExcavationHost },
   { id: "useFireEventsLayer", keys: ["fireEvents"], Host: FireEventsHost },
   { id: "useFireLatestLayer", keys: ["fireLatest"], Host: FireLatestHost },
   { id: "useWasteCleaningSquadLayer", keys: ["wasteCleaningSquads"], Host: WasteCleaningSquadHost },
@@ -338,6 +347,9 @@ export const LAYER_HOOK_REGISTRY: readonly LayerHookEntry[] = slottedList<LayerH
   // ── 地形 raster / 坡度坡向 / 氣象空品影像（L1264-1306）──
   { id: "useStaticRasterLayer:hillshade", keys: ["hillshade"], Host: HillshadeHost },
   { id: "useGibsNightLightsLayer", keys: ["gibsNightLights"], Host: GibsNightLightsHost },
+  // 衛星植被擾動（實驗，站主限定）：NASA OPERA DIST 兩個 GIBS raster（2026-12-09）
+  { id: "useOperaDistGibsLayer:annual", keys: ["operaDistAnnual"], Host: OperaDistAnnualHost },
+  { id: "useOperaDistGibsLayer:alert", keys: ["operaDistAlert"], Host: OperaDistAlertHost },
   { id: "useSlopeVectorLayer", keys: ["slopeVector"], Host: SlopeVectorHost },
   { id: "useAspectVectorLayer", keys: ["aspectVector"], Host: AspectVectorHost },
   {
@@ -352,6 +364,8 @@ export const LAYER_HOOK_REGISTRY: readonly LayerHookEntry[] = slottedList<LayerH
   // ── 道路壅塞 / 殯葬密度 / 溫度網格（L1309-1337）──
   { id: "useFreewayLayer", keys: ["freewayCongestion"], Host: FreewayHost },
   { id: "useRoadCongestionLayer", keys: ["roadCongestion"], Host: RoadCongestionHost },
+  { id: "useFreewayGantryReplayLayer", keys: ["freewayGantryReplay"], Host: FreewayGantryReplayHost },
+  { id: "useFreewayCmsReplayLayer", keys: ["freewayCmsReplay"], Host: FreewayCmsReplayHost },
   { id: "useFuneralDensityLayer", keys: ["funeralOperatorDensity"], Host: FuneralDensityHost },
   // R6 段 1：溫度波「立體效果」關時的平面網格也由這支 host 畫（同一個 Mapbox 層 id）
   { id: "useTemperatureGridLayer", keys: ["temperatureGrid", "temperatureWave"], Host: TemperatureGridHost },
@@ -398,4 +412,5 @@ export const LAYER_HOOK_REGISTRY: readonly LayerHookEntry[] = slottedList<LayerH
   { id: "useMapchallengeDay19PotentialLayer", keys: ["mapchallengeDay19Potential"], Host: MapchallengeDay19PotentialHost },
   // 台灣圖層延伸 B5：縣市間遷徙流向（geojson 弧線＋端點，年份與統計底色連動）
   { id: "useCountyMigrationFlowsLayer", keys: ["twCountyMigrationFlows"], Host: CountyMigrationFlowsHost },
+  ...WORLD_SKI_HOSTS,
 ]);

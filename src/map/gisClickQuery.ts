@@ -16,6 +16,7 @@ import { jpWaterSelectionIdentity } from "../data/jpWaterTypes";
 import { BRIDGE_RESILIENCE_LAYER_IDS } from "../data/bridgeResilienceTypes";
 import { isDrawn as isBusCrowdingDrawn } from "../data/busCrowdingSimTypes";
 import { lineUsesStencilPass, orderHitsByVisibleTop } from "./translucentLineHitOrder";
+import { isPhPartId, PH_HIT_PART_PROP } from "../data/intlHitParts";
 
 type GisClickType = FeatureInfo["layerType"];
 
@@ -92,6 +93,18 @@ export function* gisHitCandidates(map: MapboxMap, point: Point): Generator<GisHi
       features = queried.filter((feature) => isBusCrowdingDrawn(feature.properties?.ov, feature.properties?.t))
         .sort((a, b) => Number(b.properties?.ov ?? -1) - Number(a.properties?.ov ?? -1));
     }
+    if (type === "freewayCmsReplay") {
+      // 國道看板：路況與施工層對其他類別畫半徑 0，但零半徑圈仍會落進容錯框 → 只留真的畫出來的（state.k＝7）；
+      // 主線與高架看板幾乎重疊，取離游標最近的那塊。
+      features = queried
+        .filter((f) => f.layer?.id !== "freeway-cms-event" || (f.state as { k?: number } | undefined)?.k === 7)
+        .map((f) => {
+          const c = f.geometry.type === "Point" ? map.project(f.geometry.coordinates as [number, number]) : point;
+          return { f, d: Math.hypot(c.x - point.x, c.y - point.y) };
+        })
+        .sort((a, b) => a.d - b.d)
+        .map((x) => x.f);
+    }
     if (type === "busCrowdingSimVehicle") {
       // 車點疊在一起時回答負載分級最高的那台（與 circle／symbol-sort-key 讓高級畫在上面一致）。
       features = [...queried].sort((a, b) => Number(b.properties?.cls ?? -1) - Number(a.properties?.cls ?? -1));
@@ -102,6 +115,13 @@ export function* gisHitCandidates(map: MapboxMap, point: Point): Generator<GisHi
       features = bridgeHits.length > 0 || !existingIds.includes(BRIDGE_RESILIENCE_LAYER_IDS.villageFill)
         ? bridgeHits
         : map.queryRenderedFeatures(point, { layers: [BRIDGE_RESILIENCE_LAYER_IDS.villageFill] });
+    }
+    if (type === "operaDistEvents" || type === "operaDistQuake") {
+      // 植被擾動塊又小又密，容錯框（±5 px）常同時框到好幾塊，Mapbox 依繪製順序而非距離排序 →
+      // 先取點擊點實際落在裡面的那一塊；點在塊與塊之間的空隙才退回容錯框（小塊仍點得到）
+      const fillIds = existingIds.filter((id) => id.endsWith("-fill"));
+      const exact = fillIds.length > 0 ? map.queryRenderedFeatures(point, { layers: fillIds }) : [];
+      if (exact.length > 0) features = exact;
     }
     if (features.length > 0) yield { type, features };
   }
@@ -148,6 +168,8 @@ export function gisHitProperties(
   }
   // 加拿大：同一 key 有多個 tile layer（機場／港口、軌道／車站、油氣 6 類…），popup 依命中的 source-layer 選欄位規格。
   if (f.layer?.id?.startsWith("ca-") && f.sourceLayer) properties = { ...properties, _ca_source_layer: f.sourceLayer };
+  // 國際規格圖層：記下命中的子圖層，popup 分類只看它（phCatOf）
+  if (isPhPartId(f.layer?.id)) properties = { ...properties, [PH_HIT_PART_PROP]: f.layer!.id };
   const waterIdentity = jpWaterSelectionIdentity(type, properties.source_id);
   if (waterIdentity) {
     properties = {
@@ -181,6 +203,20 @@ export function gisHitProperties(
         && Math.abs(item.geometry.coordinates[1]! - origin[1]!) < 1e-7)
       .map(item => String(item.properties?.feature_id ?? item.id ?? "")));
     properties = { ...properties, _colocated_n: ids.size };
+  }
+  // 就業服務據點、稅務機關：同址多據點共用座標（不做 jitter）；併入點擊處全部不重複的據點，popup 列出同址其他據點
+  if ((type === "employmentServiceSites" || type === "taxOffices") && g?.type === "Point") {
+    const origin = g.coordinates;
+    const idKey = type === "taxOffices" ? "office_id" : "site_id";
+    const sameSite = new Map<string, Record<string, unknown>>();
+    for (const item of features) {
+      if (item.geometry.type !== "Point"
+        || Math.abs(item.geometry.coordinates[0]! - origin[0]!) >= 1e-7
+        || Math.abs(item.geometry.coordinates[1]! - origin[1]!) >= 1e-7) continue;
+      const p = item.properties ?? {};
+      sameSite.set(String(p[idKey] ?? p.name ?? ""), p);
+    }
+    if (sameSite.size > 1) properties = { ...properties, _colocated: [...sameSite.values()] };
   }
   return { properties, coords, cellId };
 }

@@ -213,12 +213,42 @@ export const COUNTRY_PACK_CONFIG: Record<string, CountryPackConfig> = {
     rename: {},
     keyType: "ChDataKey",
   },
+  FR: {
+    dir: "fr",
+    nameZh: "法國",
+    // 2026-12-05：ANFR 無線站點（2026-10-28 自世界面板移入）先單獨搬進國家包，之後法國第 0–6 波規格層接在包內
+    dedicated: [],
+    rename: {},
+    keyType: "FrLayerKey",
+    ownIdPrefix: /^(fr[A-Z0-9]|anfr[A-Z])/,
+  },
   LU: {
     dir: "lu",
     nameZh: "盧森堡",
     dedicated: [],
     rename: {},
     keyType: "LuDataKey",
+  },
+  AT: {
+    dir: "at",
+    nameZh: "奧地利",
+    dedicated: [],
+    rename: {},
+    keyType: "AtDataKey",
+  },
+  FI: {
+    dir: "fi",
+    nameZh: "芬蘭",
+    dedicated: [],
+    rename: {},
+    keyType: "FiDataKey",
+  },
+  DK: {
+    dir: "dk",
+    nameZh: "丹麥",
+    dedicated: [],
+    rename: {},
+    keyType: "DkDataKey",
   },
   JP: {
     dir: "jp",

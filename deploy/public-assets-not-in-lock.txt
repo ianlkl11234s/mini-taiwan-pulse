@@ -83,7 +83,6 @@ public/geo/pollution_facilities.pmtiles
 public/geo/pollution_penalties.pmtiles
 public/geo/pollution_sites.pmtiles
 public/geo/provincial_road.pmtiles
-public/geo/traffic_accidents_2025.pmtiles
 public/geo/water_basins.geojson
 public/geo/water_canals.pmtiles
 public/geo/water_dams.geojson

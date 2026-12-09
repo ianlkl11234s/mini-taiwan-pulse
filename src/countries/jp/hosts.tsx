@@ -5,10 +5,18 @@ import { JpAdminHost, JpAirportsHost, JpBusStopsHost, JpEvacuationSitesHost, JpE
 import { GibsSnowCoverHost, JmaAmedasHost, JmaAnaRainDaysHost, JmaAnaRiskInundHoursHost, JmaAnaRiskLandHoursHost, JmaAnaSnowDaysHost, JmaAnaSnowFirstHost, JmaHimawariHost, JmaQuakesHost, JmaRadarHost, JmaRasrfHost, JmaRiskFloodHost, JmaRiskInundHost, JmaRiskLandHost, JmaSeaIceHost, JmaSnowDepthHost, JmaSstHost, JmaUvIndexHost, JmaVolcanoesHost, JmaWarningsHost } from "./jmaHosts";
 import { JmaAutumnLeavesHost, JmaLightningHost, JmaRainySeasonHost, JmaSakuraHost, JmaSnowcapHost, JmaWbgtHost } from "./jmaPointHosts";
 import { JpReligionHost } from "./jpReligionHost";
+import { JP_SKI_HOSTS } from "./jpSkiLayers";
+import { JP_SNOW_HISTORY_HOSTS } from "./jpSnowHistoryLayers";
+import { JP_SKIMAP_HOSTS } from "./jpSkimapOwner";
+import { JP_FOREST_HOSTS } from "./jpForestOsm";
 
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("JP", n)。 */
 export const JP_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry[]>> = {
   1: [
+  ...JP_FOREST_HOSTS,
+  ...JP_SKIMAP_HOSTS,
+  ...JP_SKI_HOSTS,
+  ...JP_SNOW_HISTORY_HOSTS,
   { id: "useJpWaterLayers", keys: ["jpWaterDams", "jpWaterLakes", "jpWaterRivers", "jpWaterSupplyFacilities", "jpWaterSupplyAreas", "jpWaterSewerFacilities", "jpWaterGroundwaterSites", "jpWaterNilimDams", "jpWaterAgriculturalPonds", "jpWaterFloodHazard", "jpWaterLocalFacilities", "jpWaterQualityStations", "jpWaterLevelStations"], Host: JpWaterHost },
   { id: "useJpMedicalLayers", keys: [
     "jpMedicalHospitals", "jpMedicalClinics", "jpMedicalDental", "jpMedicalMaternity", "jpMedicalPharmacies",

@@ -100,6 +100,7 @@
   "popupHeader.transitReachGrid": "メッシュ別交通アクセス（シナリオ）",
   "popupHeader.transitReachPlayback": "駅からの到達時間（シナリオ）",
   "popupHeader.trafficAccidents2025": "交通事故",
+  "popupHeader.trafficAccidents2026": "交通事故",
   "popupHeader.disasterResourceSites": "救災資源拠点",
   "popupHeader.tsunamiSirens": "津波警報台",
   "popupHeader.nuclearEpzEvacuation": "原発集結地点・収容施設",
@@ -139,5 +140,13 @@
   "popupHeader.mapchallengeDay23TasteForeign": "店名に含まれる外来料理の語",
   "popupHeader.mapchallengeDay23TasteKr": "韓国の店名にみる味",
   "popupHeader.mapchallengeDay23TasteGb": "イギリスの店名にみる味",
-  "popupHeader.mapchallengeDay23TasteJp": "店名にみる日本の味（OSM）"
+  "popupHeader.mapchallengeDay23TasteJp": "店名にみる日本の味（OSM）",
+  "popupHeader.trafficAccidentsTaichungA3": "台中 A3 物損事故",
+  "popupHeader.freewayGantryReplay": "国道速度リプレイ",
+  "popupHeader.freewayCmsReplay": "国道情報板リプレイ",
+  "popupHeader.mapchallengeDay15Human": "人間活動の強さ",
+  "popupHeader.mapchallengeDay15Eco": "森林生息地の完全性",
+  "popupHeader.mapchallengeDay15Quadrant": "4 象限と接触帯",
+  "popupHeader.operaDistEvents": "台湾全域の植生攪乱イベント（NASA OPERA）",
+  "popupHeader.operaDistQuake": "花蓮 0403 地震の崩壊と回復"
 }

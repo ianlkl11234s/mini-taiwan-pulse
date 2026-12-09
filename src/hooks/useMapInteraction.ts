@@ -122,6 +122,11 @@ export function useMapInteraction(
   /** 另一個點擊擁有者（例如分析結果面板）接手了這次點擊：作廢 raster／GFW 等仍在路上的非同步 probe，
    *  免得它們晚回來把面板蓋掉。以 ref 保存，呼叫端拿到的是穩定 identity。 */
   const invalidateFeatureRequestRef = useRef(() => { ++featureRequestRef.current; });
+  /** 比較右圖等其他選取來源共用同一個代號：右圖點擊取號後，主地圖再點一次就會讓右圖仍在路上的 probe 失效 */
+  const featureRequestTokenRef = useRef({
+    begin: () => ++featureRequestRef.current,
+    isCurrent: (token: number) => token === featureRequestRef.current,
+  });
   /** 沒有任何圖層接手的點擊（地球總覽 §5.47 用來點國家）：資料圖層、立體物件、raster／氣候讀值都沒命中才呼叫。 */
   const unclaimedClickRef = useRef<((e: MapMouseEvent) => void) | null>(null);
   /** 地球總覽顯示中才有值：這次點擊落在哪個「有資料的國家」（不消耗標籤按下記錄）；用來在全畫面讀值圖層之前先開國家卡（§5.47 點擊優先順序）。 */
@@ -673,6 +678,7 @@ export function useMapInteraction(
     selectedFlightId, setSelectedFlightId,
     bindEvents,
     invalidateFeatureRequest: invalidateFeatureRequestRef.current,
+    featureRequest: featureRequestTokenRef.current,
     unclaimedClickRef,
     globeCountryPeekRef,
   };

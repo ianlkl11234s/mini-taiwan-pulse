@@ -38,7 +38,7 @@ import { INFERNO, VIRIDIS, MAGMA } from "../map/demographicsLayerFactory";
 import { CARRIER_KINDS, MATCH_STATUSES, NETWORK_STRUCTURES_COLORS } from "../data/networkStructuresTypes";
 import { SeaWaterQualityStationsLegend, RiverRpiSegmentsLegend, Pm25ManualStationsLegend, DioxinStationsLegend, IncineratorEmissionsLegend, NuscGammaRadiationLegend, GibsNightLightsLegend, WaterEffluentLiveLegend, CemsStackLiveLegend, CwaUvDailyLegend } from "./legend/environmentLegends";
 import { HarmReductionHivSelftestLegend, HarmReductionHivTestingLegend, HarmReductionNeedleLegend, HarmReductionPreventionCentersLegend, HarmReductionTreatmentLegend, HarmReductionAlcoholLegend, HarmReductionPrepLegend, HarmReductionInternetAddictionLegend, HarmReductionAftercareLegend, HarmReductionSmokingCessationLegend, HarmReductionAntiDrugPharmaciesLegend, HarmReductionCondomOutletsLegend, HarmReductionTherapeuticCommunitiesLegend, HarmReductionDuiCrashesLegend } from "./legend/harmReductionLegends";
-import { DisasterResourceSitesLegend, FiringNoticeAreasLegend, NuclearEpzEvacuationLegend, TrafficAccidents2025Legend, TsunamiSirensLegend } from "./legend/g36SafetyLegends";
+import { DisasterResourceSitesLegend, FiringNoticeAreasLegend, NuclearEpzEvacuationLegend, TrafficAccidents2025Legend, TrafficAccidents2026Legend, TaichungA3Legend, TsunamiSirensLegend } from "./legend/g36SafetyLegends";
 import { JpTrafficAccidents2025Legend } from "./legend/jpSafetyLegends";
 import { RailRoutesLegend, MetroStationsLegend } from "./legend/railRoutesLegend";
 import { TwCoralBleachingHeatStressLegend, TwMarineHeatwavesLegend } from "./legend/twMarineHeatLegends";
@@ -49,23 +49,29 @@ import { AisstreamVesselsLegend, AllenCoralAtlasLegend, AquacultureIntegratedLeg
 import { TransitReachGridLegend, TransitReachPlaybackLegend } from "./legend/transitReachLegends";
 import { FreewayTdcsSimLegend } from "./legend/freewayTdcsSimLegends";
 import { MapchallengeFacilityLegend, MapchallengeDay19ComplaintsLegend, MapchallengeDay19PotentialLegend, MapchallengeDay19PenaltiesLegend, MapchallengeDay21OsmRoadsLegend, MapchallengeDay23TasteTermsLegend, MapchallengeDay23TastePlacesLegend, MapchallengeDay23TasteForeignLegend, MapchallengeDay23TasteIntlLegend, MapchallengeDay23TasteVariantsLegend, MapchallengeOverlapLegend, MapchallengePopulationLegend, MapchallengeScaleTcChLegend, MapchallengeSeaViewLegend, MapchallengeSeaViewRunsLegend, MapchallengeDay06CoastLegend, MapchallengeDay06LighthousesLegend, MapchallengeDay06Taipei1932Legend, MapchallengeDay06Temples1921Legend, MapchallengeDay08AccessLegend, MapchallengeDay08ParksLegend, MapchallengeDay08Plan1955Legend, MapchallengeDay08SitesLegend, MapchallengeDay09UrbanRuralLegend, MapchallengeDay17DarkRoadsLegend, MapchallengeDay17DarkSkyLegend, MapchallengeDay17NightFallLegend, MapchallengeDay17LedShareLegend } from "./legend/mapchallengeLegends";
+import { MapchallengeDay15EcoLegend, MapchallengeDay15HumanLegend, MapchallengeDay15QuadrantLegend } from "./legend/mapchallengeDay15Legends";
+import { OperaDistAlertLegend, OperaDistAnnualLegend, OperaDistEventsLegend, OperaDistQuakeLegend } from "./legend/operaDistLegends";
 import { mapchallengeDay21YearAt } from "../data/mapchallengeDay21Types";
 import { TransitAccessGridLegend, TransitAccessPlaybackLegend } from "./legend/transitAccessLegends";
+import { FreewayGantryReplayLegend } from "./legend/freewayGantryReplayLegends";
+import { FreewayCmsReplayLegend } from "./legend/freewayCmsReplayLegends";
 import { AviationAirspaceLegend, CctvLegend, DroneZonesLegend, FlightsLegend, FreewayCongestionLegend, HistoricalFlightTrailsLegend, OsmRoadDriveLegend, ParkingLegend, PortsLegend, RailLegend, RoadCongestionLegend, RoadEventsLegend, SatelliteLegend, TouristShuttleLegend, BusCrowdingSimLegend } from "./legend/transportLegends";
 import { AspectVectorLegend, BridgeResilienceLegend, BssBridgeLineLegend, BssBridgePointLegend, DisasterAlertLegend, EarthquakeGlobalLegend, EarthquakeLegend, EarthquakeReplayLegend, ErCongestionLegend, FireEventLegend, FireHydrantLegend, FireIsochroneLegend, FireStationLegend, FloodSensorLegend, GlobalEventsLegend, LiquefactionMonitoringLegend, MountainRescueLegend, NewsEventsLegend, NuclearLegend, SlopeVectorLegend, SoilLiquefactionPotentialLegend, TyphoonAgencyForecastLegend, TyphoonTrackLegend, WeakSoilLegend } from "./legend/hazardLegends";
 import { CouncilDistrictsLegend, ElectionEventsLegend, PollingStationsLegend } from "./legend/politicsLegends";
 import { SiteStudyMLegend } from "./legend/siteStudyLegends";
 import { Fire119LiveLegend, PbsRoadEventsLiveLegend } from "./legend/liveIncidentsLegends";
 import { DengueClustersLegend, NavNoticesLegend, TideSwellAlertsLegend } from "./legend/twLiveLegends";
+import { RoadExcavationLegend } from "./legend/roadExcavationLegends";
 import { AgriCompanyLegend, AgriPOILegend, CommonRegistrationAddressesLegend, CompanyAgeStructureLegend, CompanyCapitalGridLegend, CompanyIndustryDistributionLegend, CompanyPointsLegend, CropSuitabilityLegend, FactoryLocationsLegend, ForestryLegend, IndustrialDensityGridLegend, IndustrialParkBoundariesLegend, IndustrialParkComparisonLegend, LivestockFacilityLegend, LivestockFarmLegend, RegulatedFacilitiesLegend, SoilFertilityLegend } from "./legend/agriIndustryLegends";
-import { DrinkingWaterProtectionZonesLegend, GroundwaterLegend, IotRiverLegend, IotStructureLegend, LakesPondsLegend, RainGaugeLegend, ReservoirStatusLegend, ReservoirStaticLegend, RiverLevelLegend, RiverRpiStationsLegend, SewageTreatmentPlantsLegend, TaipeiEvacuateLegend, TaipeiPumbLegend, TaipeiSewerLegend, WaterCanalLegend, WaterFacilityLegend, WaterFloodExtremeLegend, WaterMonitorStationLegend, WaterProtectionZoneLegend, WaterQualityStationsLegend } from "./legend/waterLegends";
-import { AnfrWirelessSitesLegend, CoverageLegend, EnergyFuelLegend, EnergyReserveLegend, EnergySpecialtyLegend, FacOffshoreLegend, FacilityFuelLegend, FossilFuelLegend, InternetExchangePointsLegend, LandingStationLegend, NetworkStructuresLegend, OoklaPerformanceGridLegend, OsmCommunicationSitesLegend, PowerGridLegend, PowerPolesLegend, RenewablePoiLegend, RipeAtlasProbesLegend, SubmarineCableLegend, SubstationEhvLegend, SubstationLocalLegend } from "./legend/energyTelecomLegends";
+import { DrinkingWaterProtectionZonesLegend, GroundwaterLegend, IotRiverLegend, IotStructureLegend, LakesPondsLegend, RainGaugeLegend, ReservoirStatusLegend, ReservoirStaticLegend, RiverLevelLegend, RiverRpiStationsLegend, SewageTreatmentPlantsLegend, TaipeiEvacuateLegend, TaipeiPumbLegend, TaipeiSewerLegend, StormDrainageLegend, WaterCanalLegend, WaterFacilityLegend, WaterFloodExtremeLegend, WaterMonitorStationLegend, WaterProtectionZoneLegend, WaterQualityStationsLegend } from "./legend/waterLegends";
+import { CoverageLegend, EnergyFuelLegend, EnergyReserveLegend, EnergySpecialtyLegend, FacOffshoreLegend, FacilityFuelLegend, FossilFuelLegend, InternetExchangePointsLegend, LandingStationLegend, NetworkStructuresLegend, OoklaPerformanceGridLegend, OsmCommunicationSitesLegend, PowerGridLegend, PowerPolesLegend, RenewablePoiLegend, RipeAtlasProbesLegend, SubmarineCableLegend, SubstationEhvLegend, SubstationLocalLegend } from "./legend/energyTelecomLegends";
 import { AccessibleParkLegend, AnimalAdoptionLegend, AnimalShelterPressureLegend, AnimalWelfarePointsLegend, BicycleSupportLegend, EducationLegend, GovServiceOfficeLegend, GovernmentLifeLegend, JpMedicalLegend, EmergencyHospitalLegend, MedicalIsochroneLegend, MedicalLegend, PoliceIsochroneLegend, PoliceJusticeLegend, PublicLifeCoverageLegend, PublicLifeOsmLegend, PublicToiletLegend, WelfareLegend } from "./legend/civicServiceLegends";
 import { CountyMigrationFlowsLegend } from "./legend/countyMigrationLegends";
 import { HistoricalMapLegend, BuildingsGbaLegend, CanopyGiantsLegend, CanopyHeightLegend, EcoNetworkZonesLegend, NonUrbanZoningLegend, ParksTaipeiLegend, PropertyValueAdminLegend, PropertyValueGridLegend, ProtectedTreesNationalLegend, RealEstateLegend, RiversideTreesTaipeiLegend, StreetTrees3epochLegend, StreetTreesNationalLegend, StreetTreesTaipeiDiffLegend, TreePitsTaipeiLegend, UrbanFormGridLegend, UrbanZoningLegend } from "./legend/urbanFormLegends";
 import { ArtsEventsLegend, CulturalFacilitiesLegend, CulturalMuseumsLegend, FuneralLegend, JpAccommodationDensityLegend, LibrarySeatsLegend, PerformingVenuesLegend, ReligionLegend, SportsVenueLegend, TourAttractionsLegend, TourEventsLegend, TourHeritageLegend, TourHotelsLegend } from "./legend/cultureLegends";
 import { DenseSingleColorLegend } from "./legend/legendShared";
 import { useCountryPackVersion } from "../countries/packs";
+import { WORLD_SKI_LEGENDS } from "../layers/hosts/worldSkiHosts";
 
 
 /**
@@ -165,6 +171,8 @@ export const LEGEND_REGISTRY: LegendEntry[] = slottedList<LegendEntry>("legends"
   { id: "harmReductionTherapeuticCommunities", render: () => <HarmReductionTherapeuticCommunitiesLegend /> },
   { id: "harmReductionDuiCrashes", render: () => <HarmReductionDuiCrashesLegend /> },
   { id: "trafficAccidents2025", render: () => <TrafficAccidents2025Legend /> },
+  { id: "trafficAccidents2026", render: () => <TrafficAccidents2026Legend /> },
+  { id: "trafficAccidentsTaichungA3", render: () => <TaichungA3Legend /> },
   { id: "jpTrafficAccidents2025", render: () => <JpTrafficAccidents2025Legend /> },
   { id: "drinkingWaterPoints", render: ({ i18n }) => <PublicLifeOsmLegend label={i18n.t("legend.registry.drinkingWater")} color={PUBLIC_LIFE_COLORS.drinkingWaterPoints} /> },
   { id: "publicWasteBaskets", render: ({ i18n }) => <PublicLifeOsmLegend label={i18n.t("legend.registry.wasteBaskets")} color={PUBLIC_LIFE_COLORS.publicWasteBaskets} /> },
@@ -245,6 +253,7 @@ export const LEGEND_REGISTRY: LegendEntry[] = slottedList<LegendEntry>("legends"
   { id: "earthquakesGlobal", render: () => <EarthquakeGlobalLegend /> },
   { id: "worldTrashDebris", render: () => <WorldTrashDebrisLegend /> },
   { id: "coralReefDistribution", render: () => <CoralReefDistributionLegend /> },
+  ...WORLD_SKI_LEGENDS,
   { id: "allenCoralAtlas", render: () => <AllenCoralAtlasLegend /> },
   { id: "globalEvents", render: () => <GlobalEventsLegend /> },
   ...JP_MEDICAL_CATEGORIES.map(({ key }) => ({ id: key, render: () => <JpMedicalLegend layerKey={key} /> })),
@@ -289,6 +298,13 @@ export const LEGEND_REGISTRY: LegendEntry[] = slottedList<LegendEntry>("legends"
   { id: "mapchallengeDay19Complaints", render: ({ isDark }) => <MapchallengeDay19ComplaintsLegend isDark={isDark} /> },
   { id: "mapchallengeDay19Potential", render: ({ isDark, overlayParams, embedded }) => <MapchallengeDay19PotentialLegend isDark={isDark} windIdx={embedded ? (overlayParams.mapchallengeDay19PotentialWindIdx ?? 0) : undefined} /> },
   { id: "mapchallengeDay19Penalties", render: ({ isDark, overlayParams, embedded }) => <MapchallengeDay19PenaltiesLegend isDark={isDark} scale={embedded ? (overlayParams.mapchallengeDay19PenaltiesScale ?? 1) : undefined} /> },
+  { id: "mapchallengeDay15Human", render: ({ isDark }) => <MapchallengeDay15HumanLegend isDark={isDark} /> },
+  { id: "mapchallengeDay15Eco", render: ({ isDark }) => <MapchallengeDay15EcoLegend isDark={isDark} /> },
+  { id: "mapchallengeDay15Quadrant", render: ({ overlayParams, embedded }) => <MapchallengeDay15QuadrantLegend contact={embedded ? (overlayParams.mapchallengeDay15QuadrantContact ?? 1) !== 0 : undefined} /> },
+  { id: "operaDistAnnual", render: () => <OperaDistAnnualLegend /> },
+  { id: "operaDistAlert", render: () => <OperaDistAlertLegend /> },
+  { id: "operaDistEvents", render: () => <OperaDistEventsLegend /> },
+  { id: "operaDistQuake", render: () => <OperaDistQuakeLegend /> },
   { id: "mapchallengeDay21OsmRoads", render: ({ isDark, overlayParams, embedded }) => <MapchallengeDay21OsmRoadsLegend isDark={isDark} year={embedded ? mapchallengeDay21YearAt(overlayParams.mapchallengeDay21OsmRoadsYear) : undefined} newOnly={embedded ? (overlayParams.mapchallengeDay21OsmRoadsNewOnly ?? 0) !== 0 : undefined} /> },
   { id: "mapchallengeDay23TasteTerms", render: ({ isDark, overlayParams, embedded }) => <MapchallengeDay23TasteTermsLegend isDark={isDark} termIdx={embedded ? (overlayParams.mapchallengeDay23TasteTermsTermIdx ?? 0) : undefined} scale={embedded ? (overlayParams.mapchallengeDay23TasteTermsScale ?? 1) : undefined} /> },
   { id: "mapchallengeDay23TasteVariants", render: ({ isDark, overlayParams, embedded }) => <MapchallengeDay23TasteVariantsLegend isDark={isDark} groupIdx={embedded ? (overlayParams.mapchallengeDay23TasteVariantsGroupIdx ?? 0) : undefined} scale={embedded ? (overlayParams.mapchallengeDay23TasteVariantsScale ?? 1) : undefined} /> },
@@ -324,6 +340,9 @@ export const LEGEND_REGISTRY: LegendEntry[] = slottedList<LegendEntry>("legends"
   countrySlot("NL", 1), // 荷蘭國家包（src/countries/nl/）
   countrySlot("CH", 1), // 瑞士國家包（src/countries/ch/）
   countrySlot("LU", 1), // 盧森堡國家包（src/countries/lu/）
+  countrySlot("AT", 1), // 奧地利國家包（src/countries/at/）
+  countrySlot("FI", 1), // 芬蘭國家包（src/countries/fi/）
+  countrySlot("DK", 1), // 丹麥國家包（src/countries/dk/）
   // 美國屬地（2026-11-25 波多黎各、關島第 0–1 波）
   { id: "prAdminBoundaries", render: () => <UstAdminBoundariesLegend cc="pr" /> },
   { id: "prPopulation", render: () => <UstPopulationLegend cc="pr" /> },
@@ -354,8 +373,11 @@ export const LEGEND_REGISTRY: LegendEntry[] = slottedList<LegendEntry>("legends"
   { id: "urbanHeat", render: ({ overlayParams }) => <UrbanHeatLegend modeIdx={overlayParams.urbanHeatModeIdx ?? 0} /> },
   { id: "lifelineAlerts", render: ({ visibility }) => <DisasterAlertLegend visibility={visibility} /> },
   { id: "roadEvents", render: () => <RoadEventsLegend /> },
+  { id: "roadExcavation", render: ({ isDark }) => <RoadExcavationLegend isDark={isDark} /> },
   { id: "roadCongestion", render: () => <RoadCongestionLegend /> },
   { id: "freewayCongestion", render: () => <FreewayCongestionLegend /> },
+  { id: "freewayGantryReplay", render: () => <FreewayGantryReplayLegend /> },
+  { id: "freewayCmsReplay", render: () => <FreewayCmsReplayLegend /> },
   { id: "cctv", render: () => <CctvLegend /> },
   // 人口 / 社經 H3 網格：色階由 demographicsLayerFactory 預烤進 properties.color
   { id: "popCount", render: ({ i18n }) => <H3RampLegend title={i18n.t("legend.registry.popCount")} titleEn="Population" ramp={INFERNO} note={i18n.t("legend.registry.popCountNote")} /> },
@@ -490,7 +512,7 @@ export const LEGEND_REGISTRY: LegendEntry[] = slottedList<LegendEntry>("legends"
   { id: "submarineCables", render: () => <SubmarineCableLegend /> },
   { id: "landingStations", render: () => <LandingStationLegend /> },
   { id: "internetExchangePoints", render: () => <InternetExchangePointsLegend /> },
-  { id: "anfrWirelessSites", render: () => <AnfrWirelessSitesLegend /> },
+  countrySlot("FR", 1), // 法國國家包（src/countries/fr/）
   { id: "osmCommunicationSites", render: () => <OsmCommunicationSitesLegend /> },
   { id: "ripeAtlasProbes", render: () => <RipeAtlasProbesLegend /> },
   // 四個 Ookla 層共用這張圖例；配色是 per-layer param，取目前開著的第一層
@@ -506,6 +528,7 @@ export const LEGEND_REGISTRY: LegendEntry[] = slottedList<LegendEntry>("legends"
   // R6 段 2：水庫即時水情平面圓點（警示等級色＋容量大小）
   { id: "waterReservoirs", render: ({ embedded }) => embedded ? <ReservoirStaticLegend /> : <ReservoirStatusLegend /> },
   { id: "waterCanals", render: ({ isDark }) => <WaterCanalLegend isDark={isDark} /> },
+  { id: "stormDrainage", render: ({ isDark }) => <StormDrainageLegend isDark={isDark} /> },
   { id: "lakesPondsOsm", render: () => <LakesPondsLegend /> },
   // 💧 水資源：paint 皆在 overlayRegistry.ts，色票逐條對齊該處的 match 表達式
   { id: "waterProtectionZones", render: ({ isDark }) => <WaterProtectionZoneLegend isDark={isDark} /> },

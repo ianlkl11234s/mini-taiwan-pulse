@@ -1,5 +1,5 @@
 {
-  "count": 120,
+  "count": 125,
   "gisLayers": {
     "krAdminBoundaries": {
       "layers": [
@@ -122,6 +122,12 @@
         "kr-fishing-grounds-fill"
       ],
       "type": "krFishingGrounds"
+    },
+    "krForestOsm": {
+      "layers": [
+        "kr-forest-osm-fill"
+      ],
+      "type": "krForestOsm"
     },
     "krFuelStations": {
       "layers": [
@@ -362,6 +368,39 @@
         "kr-seoul-zoning-fill"
       ],
       "type": "krSeoulZoning"
+    },
+    "krSkiAreas": {
+      "layers": [
+        "kr-ski-areas-circle"
+      ],
+      "type": "krSkiAreas"
+    },
+    "krSkiAreas#2": {
+      "layers": [
+        "kr-ski-areas-line",
+        "kr-ski-areas-fill"
+      ],
+      "type": "krSkiAreas"
+    },
+    "krSkiAreasSkimap": {
+      "layers": [
+        "kr-ski-skimap-circle"
+      ],
+      "type": "krSkiAreasSkimap"
+    },
+    "krSkiLifts": {
+      "layers": [
+        "kr-ski-lifts-line",
+        "kr-ski-lifts-closed-line"
+      ],
+      "type": "krSkiLifts"
+    },
+    "krSkiRuns": {
+      "layers": [
+        "kr-ski-runs-line",
+        "kr-ski-runs-unknown-line"
+      ],
+      "type": "krSkiRuns"
     },
     "krSlaughterhouses": {
       "layers": [
@@ -1780,6 +1819,45 @@
         "step": 0.05,
         "value": 0.7,
         "valueText": "0.70"
+      }
+    ],
+    "krForestOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "森林（landuse=forest）",
+            "value": "forest"
+          },
+          {
+            "label": "林地（natural=wood）",
+            "value": "wood"
+          },
+          {
+            "label": "兩種標籤都有",
+            "value": "both"
+          },
+          {
+            "label": "其他",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "forest",
+          "wood",
+          "both",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
       }
     ],
     "krFuelStations": [
@@ -4011,6 +4089,205 @@
         "step": 0.05,
         "value": 0.32,
         "valueText": "0.32"
+      }
+    ],
+    "krSkiAreas": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "營運中",
+            "value": "operating"
+          },
+          {
+            "label": "停業（disused）",
+            "value": "disused"
+          },
+          {
+            "label": "廢棄（abandoned）",
+            "value": "abandoned"
+          },
+          {
+            "label": "狀態未標示",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "operating",
+          "disused",
+          "abandoned",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "krSkiAreasSkimap": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "營運中",
+            "value": "operating"
+          },
+          {
+            "label": "廢棄",
+            "value": "abandoned"
+          },
+          {
+            "label": "停業",
+            "value": "disused"
+          },
+          {
+            "label": "狀態未標示",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "operating",
+          "abandoned",
+          "disused",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "krSkiLifts": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "箱型纜車、空中纜車",
+            "value": "aerial"
+          },
+          {
+            "label": "吊椅",
+            "value": "chair"
+          },
+          {
+            "label": "拖牽式（T 型、繩索等）",
+            "value": "surface"
+          },
+          {
+            "label": "魔毯",
+            "value": "carpet"
+          },
+          {
+            "label": "鋼索鐵道",
+            "value": "funicular"
+          },
+          {
+            "label": "其他類型",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "aerial",
+          "chair",
+          "surface",
+          "carpet",
+          "funicular",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      }
+    ],
+    "krSkiRuns": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "初級（綠）",
+            "value": "easy"
+          },
+          {
+            "label": "中級（藍方塊）",
+            "value": "intermediate"
+          },
+          {
+            "label": "上級（黑鑽／雙黑鑽，地圖畫淺灰）",
+            "value": "advanced"
+          },
+          {
+            "label": "自由滑行（非整備，橘）",
+            "value": "freeride"
+          },
+          {
+            "label": "未標難度（虛線）",
+            "value": "unknown"
+          },
+          {
+            "label": "越野滑雪道",
+            "value": "nordic"
+          },
+          {
+            "label": "雪橇、雪地健行等",
+            "value": "other_use"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "easy",
+          "intermediate",
+          "advanced",
+          "freeride",
+          "unknown",
+          "nordic",
+          "other_use"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
       }
     ],
     "krSlaughterhouses": [

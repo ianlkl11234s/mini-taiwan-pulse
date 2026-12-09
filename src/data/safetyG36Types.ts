@@ -13,8 +13,14 @@ const valuesOf = (options: readonly { value: string }[]) => options.map((option)
 // ── 2025 A1／A2 交通事故（trafficAccidents2025）────────────────────────
 // 嚴重度序列：A1 深紅、A2 橙（與酒駕事故層同一語意色）。
 export const TRAFFIC_ACCIDENT_CLASS_OPTIONS = [
-  { value: "A1", label: "A1 類（24 小時內死亡）", color: "#dc2626", count: 1_361 },
-  { value: "A2", label: "A2 類（受傷或 24 小時後死亡）", color: "#f97316", count: 320_173 },
+  { value: "A1", label: "A1 類（24 小時內死亡）", color: "#dc2626", count: 1_600 },
+  { value: "A2", label: "A2 類（受傷或 24 小時後死亡）", color: "#f97316", count: 401_446 },
+] as const;
+
+/** 2026（115 年）同一組色與標籤，只有件數不同（A1 到 11/23、A2 到 11/02）。 */
+export const TRAFFIC_ACCIDENT_2026_CLASS_OPTIONS = [
+  { ...TRAFFIC_ACCIDENT_CLASS_OPTIONS[0], count: 1_293 },
+  { ...TRAFFIC_ACCIDENT_CLASS_OPTIONS[1], count: 318_798 },
 ] as const;
 
 /** 事故主要肇因大類（來源「肇因研判大類別名稱-主要」原值，依件數排序）。 */
@@ -33,13 +39,23 @@ export const TRAFFIC_ACCIDENT_CAUSE_OPTIONS = [
 
 export const TRAFFIC_ACCIDENT_CLASS_VALUES = valuesOf(TRAFFIC_ACCIDENT_CLASS_OPTIONS);
 export const TRAFFIC_ACCIDENT_CAUSE_VALUES = valuesOf(TRAFFIC_ACCIDENT_CAUSE_OPTIONS);
-export const TRAFFIC_ACCIDENT_TOTAL = 321_534;
-export const TRAFFIC_ACCIDENT_PERIOD = "2025-01-01～2025-11-17";
+// 2025：177136「114 年傷亡道路交通事故資料」全年檔（2026-12 取代原本只到 11-17 的 12197 月檔版）
+export const TRAFFIC_ACCIDENT_TOTAL = 403_046;
+export const TRAFFIC_ACCIDENT_PERIOD = "2025-01-01～2025-12-31";
 export const TRAFFIC_ACCIDENT_SOURCE = {
-  source_org: "內政部警政署（A1／A2 類道路交通事故資料）",
-  source_url: "https://data.gov.tw/dataset/12197",
+  source_org: "內政部警政署（114 年傷亡道路交通事故資料）",
+  source_url: "https://data.gov.tw/dataset/177136",
   license: OGDL_TW,
-  fetched_at: "2025-12-03",
+  fetched_at: "2026-09-06",
+} as const;
+// 2026（115 年）：57023（A1）＋57024（A2 月檔）。滾動檔，資料不完整照實寫（見 docs/features/tw-accidents-2026/）
+export const TRAFFIC_ACCIDENT_2026_TOTAL = 320_091;
+export const TRAFFIC_ACCIDENT_2026_PERIOD = "A1 2026-01-01～11-23；A2 2026-01-01～11-02";
+export const TRAFFIC_ACCIDENT_2026_SOURCE = {
+  source_org: "內政部警政署（即時交通事故資料 A1／A2）",
+  source_url: "https://data.gov.tw/dataset/57024",
+  license: OGDL_TW,
+  fetched_at: "2026-11-30",
 } as const;
 
 export function trafficAccidentFilter(
@@ -51,6 +67,27 @@ export function trafficAccidentFilter(
     multiSelectFilter("cause", causeMask, TRAFFIC_ACCIDENT_CAUSE_VALUES),
   ];
 }
+
+// ── 臺中市 115 年 A3（僅財損）交通事故（trafficAccidentsTaichungA3）──────
+// 圖例分 5 類＝當事者車種（官方當事者區分大類併組：大型車＝大客車、大貨車、聯結車、曳引車；沒填歸「其他」）。
+export const TAICHUNG_A3_VEHICLE_OPTIONS = [
+  { value: "小客車", label: "小客車", color: "#0ea5e9", count: 33_126 },
+  { value: "機車", label: "機車", color: "#14b8a6", count: 9_421 },
+  { value: "小貨車", label: "小貨車", color: "#a78bfa", count: 5_113 },
+  { value: "大型車", label: "大型車（大客車、大貨車、聯結車）", color: "#e879f9", count: 2_543 },
+  { value: "其他", label: "其他或未填", color: "#94a3b8", count: 1_876 },
+] as const;
+export const TAICHUNG_A3_VEHICLE_VALUES = valuesOf(TAICHUNG_A3_VEHICLE_OPTIONS);
+export const TAICHUNG_A3_TOTAL = 52_079;
+export const TAICHUNG_A3_PERIOD = "2026-01-01～2026-09-30（僅臺中市）";
+export const TAICHUNG_A3_SOURCE = {
+  source_org: "臺中市政府警察局（115 年各月交通事故資料）",
+  source_url: "https://data.gov.tw/dataset/179120",
+  license: OGDL_TW,
+  fetched_at: "2026-12-02",
+} as const;
+export const taichungA3Filter = (mask = allMultiSelectBitmask(TAICHUNG_A3_VEHICLE_VALUES)) =>
+  multiSelectFilter("veh_g", mask, TAICHUNG_A3_VEHICLE_VALUES);
 
 // ── 消防栓全國（fireHydrants）來源 ───────────────────────────────────
 export const FIRE_HYDRANT_SOURCES = {

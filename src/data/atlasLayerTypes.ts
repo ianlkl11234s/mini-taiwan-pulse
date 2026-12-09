@@ -617,6 +617,8 @@ export const G53_SELF_FOOTER_KEYS = [
   "namrBuoys", "towingYards", "swcOutdoorClassrooms", "swcEcoCheckZones", "airportHeightSurfaces", "landOfficeJurisdiction", "npSpeciesSites",
   // 通訊缺口補資料（2026-12-01）
   "itaiwanHotspots",
+  // 菸害空間、空杯回收、便民據點（2026-12-01）
+  "smokeFreePlaces", "designatedSmokingAreas", "cupRecyclePoints", "laborInsuranceOffices", "employmentServiceSites", "taxOffices",
   // 台灣圖層延伸 B7（2026-11-21）
   "hakkaLivingSchools", "sandGravelPlants", "countyWelfarePoints", "evMotorcycleCharging", "countyStreetlights",
   // 國道靜態批（2026-11-24）
@@ -897,6 +899,43 @@ export const ITAIWAN_VENUE_OPTIONS: readonly AtlasOption[] = [
   { value: "公立醫院", label: "公立醫院", color: "#ef4444" },
   { value: "其他", label: "其他", color: "#94a3b8" },
 ];
+/** 禁菸場所統一類別（上游 venue_category；英日文 enum.atlasSmokeVenue.*）。色取 C-5 類別色盤，「其他」用中性灰。 */
+export const SMOKE_FREE_VENUE_OPTIONS: readonly AtlasOption[] = [
+  { value: "park", label: "公園綠地與步道", color: "#0c9743" },
+  { value: "retail", label: "超商與咖啡廳", color: "#ffa41b" },
+  { value: "transit", label: "交通場站", color: "#2d82ff" },
+  { value: "school", label: "學校周邊", color: "#d749c7" },
+  { value: "venue", label: "文化運動場館", color: "#00daff" },
+  { value: "religious", label: "宗教場所", color: "#978fff" },
+  { value: "medical_social", label: "醫療與社福", color: "#ef4614" },
+  { value: "other", label: "其他", color: "#94a3b8" },
+];
+/** 禁菸場所來源縣市（上游 source_county，22 縣市；第二個篩選，北→南、本島→離島）。 */
+export const SMOKE_FREE_COUNTY_VALUES = [
+  "臺北市", "新北市", "基隆市", "桃園市", "新竹市", "新竹縣", "苗栗縣", "臺中市", "彰化縣", "南投縣", "雲林縣",
+  "嘉義市", "嘉義縣", "臺南市", "高雄市", "屏東縣", "宜蘭縣", "花蓮縣", "臺東縣", "澎湖縣", "金門縣", "連江縣",
+] as const;
+/** 指定吸菸區型式（上游 kind；英日文 enum.atlasSmokingAreaKind.*）。 */
+export const SMOKING_AREA_KIND_OPTIONS: readonly AtlasOption[] = [
+  { value: "outdoor_open", label: "戶外開放式", color: "#ffa41b" },
+  { value: "outdoor_negative_pressure", label: "戶外負壓式", color: "#00b6a6" },
+  { value: "indoor_room", label: "室內吸菸室", color: "#978fff" },
+];
+/** 就業服務據點類型（上游 site_kind，值即中文；英日文 enum.atlasEmploymentSiteKind.*）。 */
+export const EMPLOYMENT_SITE_KIND_OPTIONS: readonly AtlasOption[] = [
+  { value: "分署", label: "分署", color: "#2d82ff" },
+  { value: "就業中心", label: "就業中心", color: "#0c9743" },
+  { value: "就業服務站", label: "就業服務站", color: "#00b6a6" },
+  { value: "就業服務台", label: "就業服務台", color: "#ffa41b" },
+  { value: "其他據點", label: "其他據點", color: "#94a3b8" },
+];
+/** 稅務機關體系（上游 authority_group，值即中文；英日文 enum.atlasTaxGroup.*）。 */
+export const TAX_GROUP_OPTIONS: readonly AtlasOption[] = [
+  { value: "國稅局", label: "國稅局", color: "#2d82ff" },
+  { value: "地方稅務機關", label: "地方稅務機關", color: "#ffa41b" },
+];
+/** 稅務機關層級（上游 office_level；只做第二個篩選，不上色）。 */
+export const TAX_LEVEL_VALUES = ["總局", "分局／分處", "稽徵所", "服務處", "其他"] as const;
 /** 座標模糊（上游 coord_obscured）：all／some 要在 popup 註明 */
 export const NP_OBSCURED_LABELS: Readonly<Record<string, string>> = { none: "未模糊處理", some: "部分紀錄經模糊處理", all: "全部紀錄經模糊處理" };
 /** 環保標章旅館等級：金／銀／銅用同色相序列（綠，越深等級越高），不用金屬色 */
@@ -1042,7 +1081,7 @@ export const FREEWAY_FAUNA_PROTECTED_LEVELS = ["I", "II", "III"] as const;
 export const FREEWAY_STATIC_POINTS_FROM_ZOOM = 11;
 /** 路邊設備預設只開 CMS（序列化多選值；spec 與測試共用）。 */
 export const FREEWAY_ROADSIDE_DEFAULT_KINDS = ["cms"] as const;
-export const G53_ORGS = { cdc: "衛生福利部疾病管制署", nlma: "內政部國土管理署", ncc: "國家通訊傳播委員會", tra: "國營臺灣鐵路股份有限公司", nfa: "內政部消防署", moda: "數位發展部", caa: "交通部民用航空局", npa: "內政部警政署", gsmb: "經濟部地質調查及礦業管理中心", countyGov: "各縣市政府", countyEpa: "各縣市環保局", ndc: "國家發展委員會" } as const;
+export const G53_ORGS = { cdc: "衛生福利部疾病管制署", nlma: "內政部國土管理署", ncc: "國家通訊傳播委員會", tra: "國營臺灣鐵路股份有限公司", nfa: "內政部消防署", moda: "數位發展部", caa: "交通部民用航空局", npa: "內政部警政署", gsmb: "經濟部地質調查及礦業管理中心", countyGov: "各縣市政府", countyEpa: "各縣市環保局", ndc: "國家發展委員會", taipeiHealth: "臺北市政府衛生局", hpa: "衛生福利部國民健康署", taipeiEpa: "臺北市政府環境保護局", bli: "勞動部勞工保險局", wda: "勞動部勞動力發展署", nta: "財政部各區國稅局" } as const;
 
 export const ATLAS_NOTES = {
   // 國道靜態批（2026-11-24）
@@ -1065,6 +1104,12 @@ export const ATLAS_NOTES = {
   swcEcoCheckZones: "109 年度水土保持工程第一級生態檢核區域 2,173 面。面積合計約 221 萬公頃（約台灣陸域六成），不是法定分區公告，也沒有年度或等級欄；拉遠時以代表點呈現，放大到 8 級起畫範圍。88 面落在鄉鎮界外（海域、東沙），縣市鄉鎮留空。",
   airportHeightSurfaces: "民航局機場周邊禁限建（限高）管制面 95 面，涵蓋桃園、松山、臺東、恆春、金門、綠島、蘭嶼 7 個機場。高雄國際機場來源只有 CAD 折線、沒有面，未涵蓋；其他民航機場來源未提供，也未涵蓋。面是「查詢範圍」，不是公告原圖；來源未標座標系統。各面互相重疊，透明度預設偏低。機場禁止施放有礙飛航安全物體範圍（45701）只有線與點，未上圖；與「無人機紅區／黃區」的飛行規則不同。",
   landOfficeJurisdiction: "內政部國土測繪中心地政事務所轄區 110 面，機關名稱與代碼補自地政司名冊。顏色只用來區分，沒有其他意義。8 面在「機關便民據點」的地政事務所點位找不到對應（高雄仁武、路竹、美濃、楠梓、新興、金門縣地政局、連江縣地政局、基隆市地政事務所）。轄區文字有 7 處與現行鄉鎮名不同。",
+  smokeFreePlaces: "臺北市衛生局禁菸場所 KML（179014，2026-11-20）5,353 筆：原生點 3,507、面 1,692（點圖用面內代表點）、線 154（取中點），只有臺北市有面，可切換點／面。縣市端名單涵蓋不齊，筆數也會再更新：只有臺南、花蓮、嘉義市、彰化、新北的自有名單與國健署全國公園綠地；高雄、桃園、屏東、苗栗、宜蘭、南投、臺東、澎湖沒有自有名單，雲林網站無法下載。路口類地址只收 Google 查得到路口中心點的，其餘不上圖，所以縣市地圖上看不到不等於沒有禁菸規定。位置由地址推估的點（非來源座標）在 popup 標示。",
+  designatedSmokingAreas: "臺北市衛生局公告的指定吸菸區 267 處（177504，2026-11-24）：戶外開放式 247、戶外負壓式 15、室內吸菸室 5。只有臺北市，其他縣市沒有開放資料。位置僅供參考，實際以現場公告及標示為準。與「禁菸場所」意思相反，所以另列一層。",
+  cupRecyclePoints: "臺北市環保局公告的飲料杯空杯回收點 1,392 處（178764，2026-11-26，每 3 個月更新），品牌 191 個。只有臺北市（2 筆來源地址縣市誤寫，座標在基隆）。這是飲料空杯回收，不是一般資源回收點。只顯示市話，手機號碼不收。",
+  laborInsuranceOffices: "勞動部勞工保險局辦事處 24 處（6061，2026-06-25），含金門、馬祖。櫃台與電話服務時間照來源，不代表當日是否營業。",
+  employmentServiceSites: "勞動部勞動力發展署就業服務據點 387 處（24562，115 年 10 月版）：來源 397 列，10 列無座標未上圖。341 處以門牌定位、44 處以同路段內插、2 處以 Google 地址查詢推估（popup 標示）。同一地址常有多個據點（分署、縣市勞工處等），共用同一座標不拆開，點開可看同址其他據點。",
+  taxOffices: "國稅局五局 94 處與有開放名冊的 7 縣市地方稅務機關 66 處（臺北、新北、桃園、臺中、臺南、高雄、新竹縣），共 160 處。宜蘭、苗栗、彰化、南投、雲林、嘉義縣市、屏東、臺東、花蓮、澎湖、金門、連江、基隆、新竹市沒有地方稅務機關名冊（部分縣市地方稅由國稅局稽徵所代辦），地圖上沒有點不代表沒有稅務櫃臺。臺南設在地政事務所、區公所、監理站的 9 個稅務櫃臺不收。總處與分處同址者共用座標，不拆開；行動電話、電子信箱不收。",
   itaiwanHotspots: "國家發展委員會 iTaiwan 公共區域免費無線上網熱點 14,719 筆登記（來源 14,727 列，刪 8 列整列重複；座標全部有效）。一個點是一筆登記，不是一支 AP：同一場所常有多筆（相異座標 13,168 個），也不代表目前仍可連線——來源是 2025-11 版現況名單，沒有開設或停用日期。「場所別」是來源的 Administration 欄（其實不是行政機關）：其他約 46%、洽公場所 36%。拉遠畫密度熱區，放大到 10 級起畫熱點。",
   npSpeciesSites: "內政部國家公園署國家公園及都會公園物種調查（111、112 年釋出）：1,451,504 筆紀錄合併為 144,228 個調查點位（同園區同座標一點），點開看紀錄數與物種數；「已調查到的位置」不等於物種分布範圍。座標不確定度與模糊處理依來源：2,304 點全部紀錄、17 點部分紀錄的座標經模糊處理，不可當精確位置。台灣範圍外 4,776 列（含台江黑面琵鷺遷徙軌跡與疑似誤值）未上圖。調查者與鑑定者姓名不收。",
   forestAlishanRail: "農業部林業及自然保育署林業及文資處的阿里山林業鐵路車站（22 站）加上阿里山林業鐵路車站 SHP（38128）中沒有車站代號的 5 個點位（奮起湖、阿里山、竹崎監工區，車庫園區，水山），共 27 點。里程與海拔補自 38128：沼平、對高岳、祝山為支線，里程自支線起點起算，不可與本線里程比較；第一分道與第二分道座標相同（來源如此）；水山的性質未查證。",

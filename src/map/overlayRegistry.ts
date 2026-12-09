@@ -1,4 +1,5 @@
 import { countrySlot, isCountrySlot, slottedList, type CountrySlot } from "../countries/slots";
+import { STORM_DRAIN_COLORS, stormDrainMinPx, stormDrainTrueSize } from "./stormDrainageStyle";
 import { CATEGORY_FILTERS, categoryDefs, categoryFilterExpr, categoryMaskKey } from "../data/categoryFilters";
 import { POLLING_COLOR_MODES, POLLING_DEFAULT_COLOR_MODE, POLLING_HEAT_FADE, POLLING_HEAT_PARTIES, POLLING_LEAD_COLOR, POLLING_MIN_ZOOM, POLLING_NEUTRAL_COLOR, POLLING_POINT_FADE, POLLING_ROAD_OPACITY, POLLING_TURNOUT_BREAKS, POLLING_TURNOUT_COLORS, pollingHeatRamp } from "../data/pollingStationsTypes";
 import { COUNCIL_DISTRICT_COLOR } from "../data/councilDistrictsLoader";
@@ -64,6 +65,11 @@ import {
   mapchallengeDay23ArcOpacity, mapchallengeDay23ArcWidthExpr, mapchallengeDay23ForeignFilter, mapchallengeDay23OriginFilter, mapchallengeDay23PlaceFilter,
 } from "../data/mapchallengeDay23Style";
 import { mapchallengeDay21ColorExpr, mapchallengeDay21SortKeyExpr, mapchallengeDay21WidthExpr, mapchallengeDay21YearFilter } from "../data/mapchallengeDay21Style";
+import {
+  MAPCHALLENGE_DAY15_ATTRIBUTION, MAPCHALLENGE_DAY15_CONTACT_COLOR, MAPCHALLENGE_DAY15_MAXZOOM, MAPCHALLENGE_DAY15_MINZOOM, MAPCHALLENGE_DAY15_SOURCE_LAYER, MAPCHALLENGE_DAY15_URL,
+  mapchallengeDay15ContactFilter, mapchallengeDay15HasLevel, mapchallengeDay15LevelColorExpr, mapchallengeDay15NoLevel, mapchallengeDay15QuadrantColorExpr,
+  mapchallengeDay15QuadrantKnown, mapchallengeDay15QuadrantUnknown, type MapchallengeDay15Metric,
+} from "../data/mapchallengeDay15Types";
 import { MAPCHALLENGE_DAY04_HOTSPOT_CLASSES, MAPCHALLENGE_DAY04_R7_URL, MAPCHALLENGE_DAY04_R8_URL, mapchallengeFacilityAt, mapchallengeFacilityColorExpr, mapchallengeHotspotColorExpr, mapchallengePopulationColorExpr } from "../data/mapchallengeDay04Types";
 import { RESERVOIR_WATER_COLOR, powerOutputRadiusExpr, reservoirAlertColorExpr, reservoirCapacityRadiusExpr, reservoirPctLabelExpr } from "./r6FlatEncodings";
 import { withDarkContrast } from "./darkContrast";
@@ -81,7 +87,9 @@ const FIRE_HYDRANTS_OPACITY_DEFAULT = densePointOpacity(211_530);
  * （較高者保留，不讓點比原本更早出現）。熱區畫在這個縮放以下。
  */
 const DENSE_FROM = {
-  trafficAccidents2025: densePointsFromZoom(321_534, 5),
+  trafficAccidents2025: densePointsFromZoom(403_046, 5),
+  trafficAccidents2026: densePointsFromZoom(320_091, 5),
+  trafficAccidentsTaichungA3: densePointsFromZoom(52_079, 5),
   jpTrafficAccidents2025: densePointsFromZoom(287_020, 5),
   pollutionPenaltyGeneral: densePointsFromZoom(248_556, 5),
   npSpeciesSites: densePointsFromZoom(144_228), // 台灣圖層延伸 B3（2026-11-20）
@@ -205,7 +213,7 @@ import { carrierColorExpression, comparisonColorExpression, comparisonGeometryFi
 import { ECO_NETWORK_ZONE_MATCH } from "../data/ecoNetworkZoneTypes";
 import {
   OSM_COMMUNICATION_COLOR_EXPR, RIPE_ATLAS_NODE_COLOR_EXPR,
-  OOKLA_GRID_META, OOKLA_TESTS_ALPHA_EXPR, ooklaSpeedColorExpr, OOKLA_FINE_MIN_MAP_ZOOM, ooklaGridFilter,
+  OOKLA_GRID_META, OOKLA_TESTS_ALPHA_EXPR, ooklaSpeedColorExpr, OOKLA_FINE_TILE_ZOOM, ooklaGridFilter,
 } from "../data/telecomTypes";
 import { RAIL_ROUTES_URL, RAIL_ROUTES_SOURCE_ID, RAIL_ROUTES_FALLBACK_COLOR, railRoutesSystemFilter } from "../data/railRoutesTypes";
 import { FOREST_RESERVE_PMTILES_URL, FOREST_RESERVE_TYPE_MATCH } from "../data/forestReserveTypes";
@@ -254,6 +262,12 @@ import {
 import { canopyGiantDistColorExpr } from "../data/canopyGiantsTypes";
 import { urbanFormGridColorExpr, urbanFormGridOpacityExpr } from "../data/urbanFormGridTypes";
 import { resolveUrbanHeatMode, urbanHeatRasterColor } from "../data/urbanHeatTypes";
+import {
+  OPERA_DIST_ATTRIBUTION, OPERA_DIST_EVENTS_MAXZOOM, OPERA_DIST_EVENTS_MINZOOM, OPERA_DIST_EVENTS_SOURCE_LAYER, OPERA_DIST_EVENTS_URL,
+  OPERA_DIST_QUAKE_IMAGERY, OPERA_DIST_QUAKE_IMAGERY_DEFAULT, OPERA_DIST_QUAKE_IMAGERY_MAXZOOM, OPERA_DIST_QUAKE_IMAGERY_MINZOOM,
+  OPERA_DIST_QUAKE_MAXZOOM, OPERA_DIST_QUAKE_MINZOOM, OPERA_DIST_QUAKE_SOURCE_LAYER, OPERA_DIST_QUAKE_URL, OPERA_DIST_S2_ATTRIBUTION,
+  operaDistEventsFilter, operaDistRecoveryColorExpr, operaDistSeverityColorExpr,
+} from "../data/operaDistTypes";
 import { isobathBandColorExpr, isobathLineColorExpr } from "../data/isobathTypes";
 import { urbanZoningColorExpr, URBAN_ZONING_CATEGORIES } from "../data/urbanZoningTypes";
 import { nonUrbanZoningColorExpr, nonUrbanZoningCodeFilter } from "../data/nonUrbanZoningTypes";
@@ -324,7 +338,7 @@ import {
   COMPANY_DEMOGRAPHICS_SCALES, COMPANY_INDUSTRY_GROUPS, companyAgeColorExpr,
   companyIndustryDominantColorExpr, companyDemographicsDensityColorExpr, companyDemographicsSumExpr, companyIndustryFields,
 } from "../data/businessDemographicsTypes";
-import { IXP_REGION_COLOR_EXPR, ANFR_OPERATOR_COLOR_EXPR } from "../data/telecomTypes";
+import { IXP_REGION_COLOR_EXPR } from "../data/telecomTypes";
 import { allMultiSelectBitmask, multiSelectFilter, multiSelectOpacityExpression } from "../data/multiSelectMapbox";
 import {
   accessibleFacilityFilter, bicycleSupportServiceFilter, disasterShelterTypeFilter,
@@ -341,8 +355,8 @@ import {
   treatmentCategoryFilter,
 } from "../data/harmReductionTypes";
 import {
-  DISASTER_RESOURCE_HOLDER_OPTIONS, FIRING_AGENCY_OPTIONS, NUCLEAR_EPZ_KIND_OPTIONS, TRAFFIC_ACCIDENT_CLASS_OPTIONS, TSUNAMI_SIREN_COLOR,
-  disasterResourceHolderFilter, firingAgencyFilter, g36ColorExpression, nuclearEpzKindFilter, trafficAccidentFilter,
+  DISASTER_RESOURCE_HOLDER_OPTIONS, FIRING_AGENCY_OPTIONS, NUCLEAR_EPZ_KIND_OPTIONS, TAICHUNG_A3_VEHICLE_OPTIONS, TRAFFIC_ACCIDENT_CLASS_OPTIONS, TSUNAMI_SIREN_COLOR,
+  disasterResourceHolderFilter, firingAgencyFilter, g36ColorExpression, nuclearEpzKindFilter, taichungA3Filter, trafficAccidentFilter,
 } from "../data/safetyG36Types";
 import { JP_TRAFFIC_ACCIDENT_SEVERITY_OPTIONS, jpTrafficAccidentFilter } from "../data/jpTrafficAccidentsTypes";
 import {
@@ -362,7 +376,7 @@ import {
   ATM_INSTITUTION_OPTIONS, BRANCH_CATEGORY_OPTIONS, atmSiteFilter,
   SECURITIES_TYPE_OPTIONS, INSURANCE_TYPE_OPTIONS, securitiesFuturesFilter,
   atlasMultiSelectFilter, atlasYearFilter, ecoLevelColorExpr, ecologyColorExpr, emergencyBayColorExpr, flaggedColorExpr,
-  MAILBOX_SERVICE_OPTIONS, BROADCAST_KIND_OPTIONS, WRA_CCTV_KIND_OPTIONS, TRA_CROSSING_TYPE_OPTIONS, IOCEAN_GROUP_OPTIONS, FISHING_TYPE_OPTIONS, FIREWORKS_KIND_OPTIONS, alishanRailColorExpr, mountainMobileColorExpr, ECO_HOTEL_LEVEL_OPTIONS, NAMR_BUOY_KIND_OPTIONS, NP_PARK_OPTIONS, ITAIWAN_VENUE_OPTIONS, airportSurfaceColorExpr, FREEWAY_SPECIAL_KIND_OPTIONS, FREEWAY_ROADSIDE_KIND_OPTIONS, FREEWAY_ROADKILL_GROUP_OPTIONS, FREEWAY_ECO_FACILITY_OPTIONS, FREEWAY_FAUNA_GROUP_OPTIONS, freewayRoadkillPeriodFilter, freewayRoadkillPeriodWeight, HAKKA_SCHOOL_KIND_OPTIONS, SAND_GRAVEL_REG_OPTIONS, WELFARE_POINT_KIND_OPTIONS, EV_MOTO_KIND_OPTIONS, B7_COUNTY_COVERAGE, welfareUncoveredCounties, STREETLIGHT_GRID_STEPS, streetlightLedColorExpr, ATLAS_OTHER_COLOR, type B7CoverageKey, GOV_HR_BRANCH_COLOR, GOV_HR_BRANCH_FILTER_INDEX, VIO_KIND_OPTIONS, VIO_ZONE_OPTIONS, VEG_CLASS_OPTIONS, FOREST_TYPE_OPTIONS, vegClassFilter, TEDS_VIEW_OPTIONS, TEDS_POLLUTANT_OPTIONS, TEDS_DENSITY_STEPS,
+  MAILBOX_SERVICE_OPTIONS, BROADCAST_KIND_OPTIONS, WRA_CCTV_KIND_OPTIONS, TRA_CROSSING_TYPE_OPTIONS, IOCEAN_GROUP_OPTIONS, FISHING_TYPE_OPTIONS, FIREWORKS_KIND_OPTIONS, alishanRailColorExpr, mountainMobileColorExpr, ECO_HOTEL_LEVEL_OPTIONS, NAMR_BUOY_KIND_OPTIONS, NP_PARK_OPTIONS, ITAIWAN_VENUE_OPTIONS, SMOKE_FREE_VENUE_OPTIONS, SMOKING_AREA_KIND_OPTIONS, EMPLOYMENT_SITE_KIND_OPTIONS, TAX_GROUP_OPTIONS, airportSurfaceColorExpr, FREEWAY_SPECIAL_KIND_OPTIONS, FREEWAY_ROADSIDE_KIND_OPTIONS, FREEWAY_ROADKILL_GROUP_OPTIONS, FREEWAY_ECO_FACILITY_OPTIONS, FREEWAY_FAUNA_GROUP_OPTIONS, freewayRoadkillPeriodFilter, freewayRoadkillPeriodWeight, HAKKA_SCHOOL_KIND_OPTIONS, SAND_GRAVEL_REG_OPTIONS, WELFARE_POINT_KIND_OPTIONS, EV_MOTO_KIND_OPTIONS, B7_COUNTY_COVERAGE, welfareUncoveredCounties, STREETLIGHT_GRID_STEPS, streetlightLedColorExpr, ATLAS_OTHER_COLOR, type B7CoverageKey, GOV_HR_BRANCH_COLOR, GOV_HR_BRANCH_FILTER_INDEX, VIO_KIND_OPTIONS, VIO_ZONE_OPTIONS, VEG_CLASS_OPTIONS, FOREST_TYPE_OPTIONS, vegClassFilter, TEDS_VIEW_OPTIONS, TEDS_POLLUTANT_OPTIONS, TEDS_DENSITY_STEPS,
   pollutionZoneColorExpr, pollutionZoneStatusFilter, landslideEventColorExpr, landslideEventFilter,
   DEBRIS_RISK_OPTIONS,
   LAND_CHANGE_CLASS_OPTIONS, LAND_CHANGE_YEARS,
@@ -718,7 +732,9 @@ const PUBLIC_LIFE_OVERLAYS: OverlayConfig[] = [
 /** 減害服務：官方名冊 GeoJSON＋酒駕事故 PMTiles（git 管理），共用公共生活點層 helper；attribution 必須明傳（helper 預設是 OSM）。 */
 /** G36（2026-10-31）消防、民防、情勢與交通事故：點層共用公共生活點層 helper（attribution 明傳），射擊公告區為面。 */
 const G36_SAFETY_OVERLAYS: OverlayConfig[] = [
-  publicLifePointOverlay("trafficAccidents2025", "./geo/traffic_accidents_2025.pmtiles", "traffic-accidents-2025", g36ColorExpression("cat", TRAFFIC_ACCIDENT_CLASS_OPTIONS), { sourceLayer: "traffic_accidents_2025", minzoom: 5, maxzoom: 12 }, "內政部警政署 A1／A2 類道路交通事故資料（2025-01-01～11-17）· 政府資料開放授權條款第1版", [2, 5], { filter: (p) => trafficAccidentFilter(p?.trafficAccidents2025ClassMask, p?.trafficAccidents2025CauseMask), dense: { pointsFromZoom: DENSE_FROM.trafficAccidents2025, intensity: 0.3 }, sortKey: ["match", ["get", "cat"], "A1", 1, 0] }),
+  publicLifePointOverlay("trafficAccidents2025", "./geo/traffic_accidents_2025_v2.pmtiles", "traffic-accidents-2025", g36ColorExpression("cat", TRAFFIC_ACCIDENT_CLASS_OPTIONS), { sourceLayer: "traffic_accidents_2025", minzoom: 5, maxzoom: 12 }, "內政部警政署 114 年傷亡道路交通事故資料（2025-01-01～12-31）· 政府資料開放授權條款第1版", [2, 5], { filter: (p) => trafficAccidentFilter(p?.trafficAccidents2025ClassMask, p?.trafficAccidents2025CauseMask), dense: { pointsFromZoom: DENSE_FROM.trafficAccidents2025, intensity: 0.3 }, sortKey: ["match", ["get", "cat"], "A1", 1, 0] }),
+  publicLifePointOverlay("trafficAccidents2026", "./geo/traffic_accidents_2026_v1.pmtiles", "traffic-accidents-2026", g36ColorExpression("cat", TRAFFIC_ACCIDENT_CLASS_OPTIONS), { sourceLayer: "traffic_accidents_2026", minzoom: 5, maxzoom: 12 }, "內政部警政署即時交通事故資料 A1／A2（2026-01-01～11-02；A1 到 11-23）· 政府資料開放授權條款第1版", [2, 5], { filter: (p) => trafficAccidentFilter(p?.trafficAccidents2026ClassMask, p?.trafficAccidents2026CauseMask), dense: { pointsFromZoom: DENSE_FROM.trafficAccidents2026, intensity: 0.3 }, sortKey: ["match", ["get", "cat"], "A1", 1, 0] }),
+  publicLifePointOverlay("trafficAccidentsTaichungA3", "./geo/taichung_a3_accidents_2026_v1.pmtiles", "traffic-accidents-taichung-a3", g36ColorExpression("veh_g", TAICHUNG_A3_VEHICLE_OPTIONS), { sourceLayer: "taichung_a3_accidents", minzoom: 5, maxzoom: 12 }, "臺中市政府警察局 115 年各月交通事故資料 A3（2026-01～09，僅臺中）· 政府資料開放授權條款第1版", [2, 5], { filter: (p) => taichungA3Filter(p?.trafficAccidentsTaichungA3VehicleMask), dense: { pointsFromZoom: DENSE_FROM.trafficAccidentsTaichungA3, intensity: 0.2 } }),
   publicLifePointOverlay("jpTrafficAccidents2025", "./world/jp_traffic_accidents_2025.pmtiles", "jp-traffic-accidents-2025", g36ColorExpression("sev", JP_TRAFFIC_ACCIDENT_SEVERITY_OPTIONS), { sourceLayer: "jp_traffic_accidents_2025", minzoom: 5, maxzoom: 12 }, "出典：警察庁ウェブサイト（交通事故統計情報のオープンデータ 2025）を加工して作成 · 公共データ利用規約第1.0版", [2, 5], { filter: (p) => jpTrafficAccidentFilter(p?.jpTrafficAccidents2025SeverityMask, p?.jpTrafficAccidents2025TypeMask), dense: { pointsFromZoom: DENSE_FROM.jpTrafficAccidents2025, intensity: 1 }, sortKey: ["match", ["get", "sev"], "fatal", 1, 0] }),
   publicLifePointOverlay("disasterResourceSites", "./geo/disaster_resource_sites.geojson", "disaster-resource-sites", g36ColorExpression("holder", DISASTER_RESOURCE_HOLDER_OPTIONS), undefined, "內政部消防署 救災資源資料庫（data.gov.tw 77862）· 政府資料開放授權條款第1版", undefined, { labelMinzoom: 15, filter: (p) => disasterResourceHolderFilter(p?.disasterResourceSitesHolderMask) }),
   publicLifePointOverlay("tsunamiSirens", "./hazards/tsunami_sirens.geojson", "tsunami-sirens", TSUNAMI_SIREN_COLOR, undefined, "內政部警政署 全國海嘯警報臺（data.gov.tw 34102）· 政府資料開放授權條款第1版", [3.5, 7], { labelMinzoom: 12 }),
@@ -1464,6 +1480,22 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
         },
       },
     ],
+  },
+
+  // ── 衛星植被擾動（實驗）：花蓮 0403 地震 太魯閣 Sentinel-2 真彩底圖（operaDistQuake 的第一個 config）──
+  // 同 key 兩個 config：這裡的 raster 放 registry 前段（同 urbanHeat：raster 晚加會蓋掉 POI），恢復級距面另在 ATLAS_OVERLAYS。
+  // 影像選單 operaDistQuakeImageryIdx 換檔（sourceUrlByParam：before／after／now 三檔 zoom 相同）；raster PMTiles 不填 sourceLayer。
+  {
+    id: "operaDistQuake",
+    sourceUrl: OPERA_DIST_QUAKE_IMAGERY.find((i) => i.value === OPERA_DIST_QUAKE_IMAGERY_DEFAULT)!.url,
+    sourceUrlByParam: { param: "operaDistQuakeImageryIdx", urls: OPERA_DIST_QUAKE_IMAGERY.map((i) => i.url) },
+    sourceId: "opera-dist-quake-s2",
+    attribution: OPERA_DIST_S2_ATTRIBUTION,
+    pmtiles: { minzoom: OPERA_DIST_QUAKE_IMAGERY_MINZOOM, maxzoom: OPERA_DIST_QUAKE_IMAGERY_MAXZOOM },
+    layers: [{
+      suffix: "raster", type: "raster",
+      paint: () => ({ "raster-opacity": 1, "raster-fade-duration": 0 }),
+    }],
   },
 
   // ── 🌊 海底等深線 Isobath（GEBCO 2025 15″ 網格，Public Domain）──
@@ -2858,29 +2890,7 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
       },
     ],
   },
-
-  // ── ANFR Wireless Sites（5G NR 3500 概覽抽樣）──
-  {
-    id: "anfrWirelessSites",
-    sourceUrl: "./geo/anfr_wireless_sites.geojson",
-    sourceId: "anfr-wireless-sites",
-    rebuildOnParamChange: ["glow", "circle"],
-    layers: [
-      { suffix: "glow", type: "circle", paint: (_isDark, params) => ({
-        "circle-radius": ["interpolate", ["linear"], ["zoom"], 0, 3 * (params?.anfrWirelessSitesScale ?? 1), 7, 8 * (params?.anfrWirelessSitesScale ?? 1), 12, 14 * (params?.anfrWirelessSitesScale ?? 1)],
-        "circle-color": ANFR_OPERATOR_COLOR_EXPR,
-        "circle-blur": 1,
-        "circle-opacity": (params?.anfrWirelessSitesOpacity ?? 0.8) * 0.2,
-      }) },
-      { suffix: "circle", type: "circle", paint: (isDark, params) => ({
-        "circle-radius": ["interpolate", ["linear"], ["zoom"], 0, 1.5 * (params?.anfrWirelessSitesScale ?? 1), 7, 3.5 * (params?.anfrWirelessSitesScale ?? 1), 12, 6 * (params?.anfrWirelessSitesScale ?? 1)],
-        "circle-color": ANFR_OPERATOR_COLOR_EXPR,
-        "circle-stroke-color": isDark ? "rgba(255,255,255,0.6)" : "rgba(15,23,42,0.55)",
-        "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 0, 0.25, 7, 1],
-        "circle-opacity": params?.anfrWirelessSitesOpacity ?? 0.8,
-      }) },
-    ],
-  },
+  overlaySlot("FR", 1), // 法國國家包（src/countries/fr/）
 
   // ── OSM Communication Sites（全球區域抽樣的群眾標註候選點）──
   {
@@ -2935,7 +2945,7 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
   // 2026-09-30 PF-4：整包 GeoJSON（19–23 MB）改 PMTiles（scripts/preprocess/build-static-pmtiles-pf4.py，
   // 每個 zoom 全量、不抽稀；格網對齊 mercator tile，z6 切片 overzoom 無損）。
   // 透明度另乘 OOKLA_TESTS_ALPHA_EXPR：整季只有 1 次測試的格不該和數萬次的等權。
-  // 2026-11-23 瘦身：細格（z=10）只從圖磚縮放 3 起放進檔案（_t3），所以選「細」時地圖縮放 < 3 退回中格（z=8）。
+  // 2026-11-23 瘦身：細格（z=10）只從圖磚縮放 3 起放進檔案（_t3），所以選「細」時圖磚縮放 < 3 退回中格（z=8）（-lo 層，見 OOKLA_FINE_TILE_ZOOM）。
   ...(([
     { svc: "mobile", key: "ooklaMobilePerformance", sourceUrl: "./geo/ookla_mobile_global_20260930_t3.pmtiles", pmtiles: { sourceLayer: "ookla", minzoom: 0, maxzoom: 6 } },
     { svc: "fixed", key: "ooklaFixedPerformance", sourceUrl: "./geo/ookla_fixed_global_20260930_t3.pmtiles", pmtiles: { sourceLayer: "ookla", minzoom: 0, maxzoom: 6 } },
@@ -2947,12 +2957,12 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
     attribution: OOKLA_GRID_META.attribution,
     rebuildOnParamChange: ["fill", "line", "fill-lo", "line-lo"],
     layers: [
-      // 縮放 < OOKLA_FINE_MIN_MAP_ZOOM 的 -lo 層畫「退回後」的格網；其餘縮放畫使用者選的格網。
-      // 兩組 layer 的縮放區間互補不重疊（見 ooklaGridFilter 註解，不用 filter 內的 zoom）。
+      // -lo 層只在選「細」時畫「退回後」的中格網，maxzoom＝細格進檔的圖磚縮放（有 z10 的圖磚桶位裡它不存在）；
+      // 一般層不設 minzoom，永遠畫使用者選的格網（見 telecomTypes 的 OOKLA_FINE_TILE_ZOOM 說明：不用地圖縮放分界，主地圖與 MapLibre 嵌入版挑圖磚縮放的方式不同）。
       {
         suffix: "fill-lo",
         type: "fill",
-        maxzoom: OOKLA_FINE_MIN_MAP_ZOOM,
+        maxzoom: OOKLA_FINE_TILE_ZOOM,
         filter: (p?: Record<string, number>) => ooklaGridFilter(svc, p, true),
         paint: (_isDark: boolean, params?: Record<string, number>) => ({
           "fill-color": ooklaSpeedColorExpr(params?.[`${key}Palette`]),
@@ -2962,7 +2972,7 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
       {
         suffix: "line-lo",
         type: "line",
-        maxzoom: OOKLA_FINE_MIN_MAP_ZOOM,
+        maxzoom: OOKLA_FINE_TILE_ZOOM,
         filter: (p?: Record<string, number>) => ooklaGridFilter(svc, p, true),
         paint: (isDark: boolean, params?: Record<string, number>) => ({
           "line-color": THEMED_PAINT_COLORS.ooklaGlobalOutline[isDark ? "dark" : "light"],
@@ -2973,7 +2983,6 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
       {
         suffix: "fill",
         type: "fill",
-        minzoom: OOKLA_FINE_MIN_MAP_ZOOM,
         filter: (p?: Record<string, number>) => ooklaGridFilter(svc, p, false),
         paint: (_isDark: boolean, params?: Record<string, number>) => ({
           "fill-color": ooklaSpeedColorExpr(params?.[`${key}Palette`]),
@@ -2983,7 +2992,6 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
       {
         suffix: "line",
         type: "line",
-        minzoom: OOKLA_FINE_MIN_MAP_ZOOM,
         filter: (p?: Record<string, number>) => ooklaGridFilter(svc, p, false),
         paint: (isDark: boolean, params?: Record<string, number>) => ({
           "line-color": THEMED_PAINT_COLORS.ooklaGlobalOutline[isDark ? "dark" : "light"],
@@ -4381,6 +4389,63 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
             ["==", ["get", "status"], "待建"], 0.45 * (p?.waterLeveeOpacity ?? 1),
             (isDark ? 0.85 : 0.8) * (p?.waterLeveeOpacity ?? 1),
           ],
+        }),
+      },
+    ],
+  },
+
+  // ── 雨水下水道（真實管徑）Storm Drains 1:1（G29 方向 C／TWL-5；30 天地圖挑戰 Day 14）──
+  // 臺北、桃園、嘉義市管線 31,434 段＋人孔（z14 起進圖磚）。上游 analytics storm_drainage_pipes/01_build.py。
+  // 線寬＝max(依管徑分階的最小像素, 真實寬度像素)：wd＝管寬(m)÷cos(緯度)，乘赤道每公尺像素
+  // 512·2^z／40,075,016.686 → 任何緯度、拉到最近時地圖管寬＝地底真實管徑（1:1）。
+  // 每個整數縮放一個 stop（zoom 只能在頂層 interpolate），exponential 2 讓 stop 之間仍是精確 1:1。
+  {
+    id: "stormDrainage",
+    sourceUrl: "./geo/storm_drainage_20261202.pmtiles",
+    sourceId: "storm-drainage",
+    pmtiles: { sourceLayer: "storm_drainage", minzoom: 6, maxzoom: 16 },
+    attribution: "臺北市政府工務局水利工程處、桃園市政府水務局、嘉義市政府 雨水下水道管線／人孔（data.gov.tw 145829、25914、52453、128497、25924、52454）· 政府資料開放授權條款第1版",
+    layers: [
+      {
+        // 管徑未提供（927 段）：細虛線，不假裝知道寬度
+        suffix: "unknown",
+        type: "line",
+        filter: ["all", ["==", ["get", "kind_g"], "pipe"], ["!=", ["typeof", ["get", "wd"]], "number"]],
+        layout: { "line-cap": "butt", "line-join": "round" },
+        paint: (isDark, p) => ({
+          "line-color": isDark ? STORM_DRAIN_COLORS.unknown.dark : STORM_DRAIN_COLORS.unknown.light,
+          "line-width": 0.8,
+          "line-dasharray": [2, 2],
+          "line-opacity": 0.8 * (p?.stormDrainageOpacity ?? 0.9),
+        }),
+      },
+      {
+        suffix: "core",
+        type: "line",
+        filter: ["all", ["==", ["get", "kind_g"], "pipe"], ["==", ["typeof", ["get", "wd"]], "number"]],
+        layout: { "line-cap": "butt", "line-join": "round" },
+        paint: (isDark, p) => ({
+          "line-color": isDark ? STORM_DRAIN_COLORS.pipe.dark : STORM_DRAIN_COLORS.pipe.light,
+          "line-width": stormDrainTrueSize("wd", stormDrainMinPx(p?.stormDrainageMinScale ?? 1)),
+          "line-opacity": 0.85 * (p?.stormDrainageOpacity ?? 0.9),
+        }),
+      },
+      {
+        // 人孔：z15 起；孔蓋直徑 dd（嘉義市來源值、其餘假設 0.6 m）同樣 1:1，平貼地面（pitch 時跟著透視）
+        suffix: "manhole",
+        type: "circle",
+        minzoom: 15,
+        filter: ["==", ["get", "kind_g"], "manhole"],
+        layout: {},
+        paint: (isDark, p) => ({
+          "circle-radius": stormDrainTrueSize("dd", 1.5 * (p?.stormDrainageMinScale ?? 1), 0.5),
+          "circle-color": isDark ? STORM_DRAIN_COLORS.manhole.dark : STORM_DRAIN_COLORS.manhole.light,
+          "circle-opacity": 0.9 * (p?.stormDrainageOpacity ?? 0.9),
+          "circle-stroke-color": isDark ? STORM_DRAIN_COLORS.pipe.dark : STORM_DRAIN_COLORS.pipe.light,
+          "circle-stroke-width": 0.6,
+          "circle-stroke-opacity": 0.9 * (p?.stormDrainageOpacity ?? 0.9),
+          "circle-pitch-alignment": "map",
+          "circle-pitch-scale": "map",
         }),
       },
     ],
@@ -12432,6 +12497,20 @@ const ATLAS_OVERLAYS: OverlayConfig[] = [
   // ── 台灣圖層待辦池第二＋三批 G53 批 2／3（2026-11-10）──
   ...tedsGridEmissionsOverlays(),
   {
+    // 衛星植被擾動（實驗）全台事件面：z8 起（代表點 companion 自動產生、預設點＋熱區）；年份／強度／開始月份／最短天數篩選放在面子圖層，companion 沿用
+    id: "operaDistEvents", sourceUrl: OPERA_DIST_EVENTS_URL, sourceId: "opera-dist-events",
+    pmtiles: { sourceLayer: OPERA_DIST_EVENTS_SOURCE_LAYER, minzoom: OPERA_DIST_EVENTS_MINZOOM, maxzoom: OPERA_DIST_EVENTS_MAXZOOM },
+    attribution: OPERA_DIST_ATTRIBUTION, rebuildOnParamChange: ["fill", "outline"],
+    layers: polygonLayers("operaDistEvents", operaDistSeverityColorExpr(), 0.7, undefined, operaDistEventsFilter),
+  },
+  {
+    // 花蓮 0403 地震崩塌塊（operaDistQuake 第二個 config，疊在前段的 Sentinel-2 底圖上）：依恢復級距上色
+    id: "operaDistQuake", sourceUrl: OPERA_DIST_QUAKE_URL, sourceId: "opera-dist-quake",
+    pmtiles: { sourceLayer: OPERA_DIST_QUAKE_SOURCE_LAYER, minzoom: OPERA_DIST_QUAKE_MINZOOM, maxzoom: OPERA_DIST_QUAKE_MAXZOOM },
+    attribution: OPERA_DIST_ATTRIBUTION,
+    layers: polygonLayers("operaDistQuake", operaDistRecoveryColorExpr(), 0.6),
+  },
+  {
     // 事件型崩塌：面 z10 起（代表點 companion 自動產生、預設點＋熱區）；年度＋事件類型篩選放在面子圖層，companion 沿用
     id: "landslideEventCatalog", sourceUrl: "./hazards/landslide_event_catalog_093_114.pmtiles", sourceId: "landslide-event-catalog",
     pmtiles: { sourceLayer: "landslide_event_catalog", minzoom: 10, maxzoom: 14 },
@@ -12489,6 +12568,18 @@ const ATLAS_OVERLAYS: OverlayConfig[] = [
   },
   publicLifePointOverlay("npSpeciesSites", "./environment/np_species_survey_points_sites_73252_lt2.pmtiles", "np-species-sites", matchColorExpr("park", NP_PARK_OPTIONS), { sourceLayer: "np_species_survey_points", minzoom: 4, maxzoom: 14 }, `內政部國家公園署 國家公園物種調查（data.gov.tw 73252；部分座標經模糊處理）· ${OGDL_ATTR}`, [2, 5], { dense: { pointsFromZoom: DENSE_FROM.npSpeciesSites, intensity: 0.2 } }),
   publicLifePointOverlay("itaiwanHotspots", "./geo/itaiwan_hotspots_5962.pmtiles", "itaiwan-hotspots", matchColorExpr("venue_type", ITAIWAN_VENUE_OPTIONS), { sourceLayer: "itaiwan_hotspots", minzoom: 4, maxzoom: 14 }, `國家發展委員會 iTaiwan 公共區域免費無線上網熱點（data.gov.tw 5962）· ${OGDL_ATTR}`, [2, 4.5], { dense: { pointsFromZoom: DENSE_FROM.itaiwanHotspots, intensity: 0.6 } }),
+  // 菸害空間、空杯回收、便民據點（2026-12-01）
+  {
+    id: "smokeFreePlaces", sourceUrl: "./harm_reduction/smoke_free_places_areas_20261201.pmtiles", sourceId: "smoke-free-places",
+    pmtiles: { sourceLayer: "smoke_free_places_areas", minzoom: 8, maxzoom: 15 },
+    attribution: `臺北市政府衛生局 禁菸場所（data.gov.tw 179014）、國健署及縣市政府名單 · ${OGDL_ATTR}`, rebuildOnParamChange: ["fill", "outline"],
+    layers: polygonLayers("smokeFreePlaces", matchColorExpr("venue_category", SMOKE_FREE_VENUE_OPTIONS), 0.5),
+  },
+  publicLifePointOverlay("designatedSmokingAreas", "./harm_reduction/designated_smoking_areas_20261124.pmtiles", "designated-smoking-areas", matchColorExpr("kind", SMOKING_AREA_KIND_OPTIONS), { sourceLayer: "designated_smoking_areas", minzoom: 4, maxzoom: 14 }, `臺北市政府衛生局 指定吸菸區（data.gov.tw 177504）· ${OGDL_ATTR}`, [3.5, 7]),
+  publicLifePointOverlay("cupRecyclePoints", "./environment/cup_recycle_points_20261126.pmtiles", "cup-recycle-points", ATLAS_LAYER_COLORS.cupRecyclePoints, { sourceLayer: "cup_recycle_points", minzoom: 4, maxzoom: 14 }, `臺北市政府環境保護局 空杯回收點（data.gov.tw 178764）· ${OGDL_ATTR}`, [3, 6]),
+  publicLifePointOverlay("laborInsuranceOffices", "./civic_facilities/labor_insurance_offices_20260625.pmtiles", "labor-insurance-offices", ATLAS_LAYER_COLORS.laborInsuranceOffices, { sourceLayer: "labor_insurance_offices", minzoom: 4, maxzoom: 14 }, `勞動部勞工保險局 辦事處（data.gov.tw 6061）· ${OGDL_ATTR}`, [4, 8]),
+  publicLifePointOverlay("employmentServiceSites", "./civic_facilities/employment_service_sites_20261202.pmtiles", "employment-service-sites", matchColorExpr("site_kind", EMPLOYMENT_SITE_KIND_OPTIONS), { sourceLayer: "employment_service_sites", minzoom: 4, maxzoom: 14 }, `勞動部勞動力發展署 就業服務據點（data.gov.tw 24562）· ${OGDL_ATTR}`, [3.5, 7]),
+  publicLifePointOverlay("taxOffices", "./civic_facilities/tax_offices_20261201.pmtiles", "tax-offices", matchColorExpr("authority_group", TAX_GROUP_OPTIONS), { sourceLayer: "tax_offices", minzoom: 4, maxzoom: 14 }, `財政部各區國稅局、縣市地方稅務機關名冊（data.gov.tw 38110 等）· ${OGDL_ATTR}`, [4, 8]),
   // 台灣圖層延伸 B7（2026-11-21）
   publicLifePointOverlay("hakkaLivingSchools", "./indigenous_rural/hakka_living_schools_v1.pmtiles", "hakka-living-schools", matchColorExpr("school_kind", HAKKA_SCHOOL_KIND_OPTIONS), { sourceLayer: "hakka_living_schools", minzoom: 4, maxzoom: 14 }, `客家委員會 客語生活學校（data.gov.tw 162475，地址定位）· ${OGDL_ATTR}`, [4, 8]),
   publicLifePointOverlay("sandGravelPlants", "./industrial_zone/sand_gravel_plants_v1.pmtiles", "sand-gravel-plants", matchColorExpr("registration", SAND_GRAVEL_REG_OPTIONS), { sourceLayer: "sand_gravel_plants", minzoom: 4, maxzoom: 14 }, `經濟部地質調查及礦業管理中心 砂石碎解洗選場（data.gov.tw 32708，地址定位）· ${OGDL_ATTR}`, [4, 8]),
@@ -13181,6 +13272,51 @@ OVERLAY_REGISTRY.push({
     }),
   }],
 });
+
+// ── 30 天地圖挑戰 Day 15 Inside Out「誰的首都？」（模擬面板，公開，2026-12-07）：本島 H3 r8 PMTiles，三層共用一檔、各自 sourceId。
+// 網格面 0.7＋底圖色格縫（G-3，FILL_TIERS grid）。未涵蓋（沒有級別／q=unknown）不畫成 0：fill 只畫有值的格，
+// 另一個 hatch 子圖層用 F-3 缺值斜線（透明底＋單向細斜線），也要點得到。四象限的接觸帶是獨立的洋紅外框（含未涵蓋格），可切換。
+type MapchallengeDay15Key = "mapchallengeDay15Human" | "mapchallengeDay15Eco" | "mapchallengeDay15Quadrant";
+function mapchallengeDay15Base(id: MapchallengeDay15Key, sourceId: string) {
+  return {
+    id, sourceUrl: MAPCHALLENGE_DAY15_URL, sourceId,
+    pmtiles: { sourceLayer: MAPCHALLENGE_DAY15_SOURCE_LAYER, minzoom: MAPCHALLENGE_DAY15_MINZOOM, maxzoom: MAPCHALLENGE_DAY15_MAXZOOM },
+    attribution: MAPCHALLENGE_DAY15_ATTRIBUTION,
+  };
+}
+const mapchallengeDay15Opacity = (id: MapchallengeDay15Key, p?: Record<string, number>) => p?.[`${id}Opacity`] ?? 0.7;
+const mapchallengeDay15Hatch = (id: MapchallengeDay15Key, filter: unknown[]): OverlayLayerSpec => ({
+  suffix: "hatch", type: "fill", skipCategoryFilter: true, filter,
+  paint: (isDark, p) => ({ "fill-pattern": hatchImageId("missing", isDark), "fill-opacity": mapchallengeDay15Opacity(id, p) }),
+});
+function mapchallengeDay15MetricOverlay(id: "mapchallengeDay15Human" | "mapchallengeDay15Eco", metric: MapchallengeDay15Metric, sourceId: string): OverlayConfig {
+  return {
+    ...mapchallengeDay15Base(id, sourceId),
+    layers: [
+      { suffix: "fill", type: "fill", filter: mapchallengeDay15HasLevel(metric), paint: (isDark, p) => ({ "fill-color": mapchallengeDay15LevelColorExpr(metric, isDark), "fill-opacity": mapchallengeDay15Opacity(id, p) }) },
+      { suffix: "outline", type: "line", filter: mapchallengeDay15HasLevel(metric), paint: (isDark, p) => ({ "line-color": mapSeamColor(isDark), "line-width": 0.5, "line-opacity": mapchallengeDay15Opacity(id, p) }) },
+      // 人類活動強度每格都有值（全部範圍格排名），只有森林層需要未涵蓋斜線
+      ...(metric === "eco" ? [mapchallengeDay15Hatch(id, mapchallengeDay15NoLevel(metric))] : []),
+    ],
+  };
+}
+OVERLAY_REGISTRY.push(
+  mapchallengeDay15MetricOverlay("mapchallengeDay15Human", "human", "mapchallenge-day15-human"),
+  mapchallengeDay15MetricOverlay("mapchallengeDay15Eco", "eco", "mapchallenge-day15-eco"),
+  {
+    ...mapchallengeDay15Base("mapchallengeDay15Quadrant", "mapchallenge-day15-quadrant"),
+    layers: [
+      { suffix: "fill", type: "fill", filter: mapchallengeDay15QuadrantKnown(), paint: (_isDark, p) => ({ "fill-color": mapchallengeDay15QuadrantColorExpr(), "fill-opacity": mapchallengeDay15Opacity("mapchallengeDay15Quadrant", p) }) },
+      { suffix: "outline", type: "line", filter: mapchallengeDay15QuadrantKnown(), paint: (isDark, p) => ({ "line-color": mapSeamColor(isDark), "line-width": 0.5, "line-opacity": mapchallengeDay15Opacity("mapchallengeDay15Quadrant", p) }) },
+      mapchallengeDay15Hatch("mapchallengeDay15Quadrant", mapchallengeDay15QuadrantUnknown()),
+      // 接觸帶：獨立要素的線（LINE_TIERS 登記，不當面外框正規化）；開關＝透明度 0／1，不重建
+      { suffix: "contact", type: "line", filter: mapchallengeDay15ContactFilter(), paint: (_isDark, p) => ({
+        "line-color": MAPCHALLENGE_DAY15_CONTACT_COLOR, "line-width": 1.2,
+        "line-opacity": (p?.mapchallengeDay15QuadrantContact ?? 1) !== 0 ? 0.9 * mapchallengeDay15Opacity("mapchallengeDay15Quadrant", p) : 0,
+      }) },
+    ],
+  },
+);
 
 // ── 30 天地圖挑戰 Day 21 OSM「道路畫進 OSM 的年份」（模擬面板，公開，2026-11-21）：雙北＋基隆 PMTiles。
 // 色＝year（20 色 match，定案動畫色帶）；寬依道路等級三級（資料編碼，LINE_TIERS keep）；粗線在上。

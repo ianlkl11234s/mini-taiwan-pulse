@@ -1,0 +1,58 @@
+// 丹麥國家包：clicks.ts（2026-12-05；比照芬蘭國家包）。
+// ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
+import type { GisLayerEntry } from "../../map/gisClickRegistry";
+
+/** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("DK", n)。 */
+export const DK_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry[]>> = {
+  1: [
+  // 丹麥（2026-12-05，47 層）：點、線在前，面最後（行政界最後；大範圍的面不可排在 POI 前，混合小面條目 dkAirports／dkParksOsm／dkWasteFacilitiesOsm 例外）
+  { layers: ["dk-roads-line"], type: "dkRoads" },
+  { layers: ["dk-railways-tracks-line", "dk-railways-stations-circle"], type: "dkRailways" },
+  { layers: ["dk-rail-stations-osm-circle"], type: "dkRailStationsOsm" },
+  { layers: ["dk-airports-runways-fill", "dk-airports-aerodromes-circle"], type: "dkAirports" },
+  { layers: ["dk-ports-circle"], type: "dkPorts" },
+  { layers: ["dk-level-crossings-circle"], type: "dkLevelCrossings" },
+  { layers: ["dk-rail-structures-circle"], type: "dkRailStructures" },
+  { layers: ["dk-schools-circle"], type: "dkSchools" },
+  { layers: ["dk-health-facilities-circle"], type: "dkHealthFacilities" },
+  { layers: ["dk-substations-circle"], type: "dkSubstations" },
+  { layers: ["dk-power-plants-jrc-circle"], type: "dkPowerPlantsJrc" },
+  { layers: ["dk-wastewater-plants-circle"], type: "dkWastewaterPlants" },
+  { layers: ["dk-rivers-line"], type: "dkRivers" },
+  { layers: ["dk-bathing-waters-circle"], type: "dkBathingWaters" },
+  { layers: ["dk-earthquakes-circle"], type: "dkEarthquakes" },
+  { layers: ["dk-heritage-circle"], type: "dkHeritage" },
+  { layers: ["dk-cycle-routes-osm-line"], type: "dkCycleRoutesOsm" },
+  { layers: ["dk-wind-charging-osm-charging-circle", "dk-wind-charging-osm-wind-circle"], type: "dkWindChargingOsm" },
+  { layers: ["dk-fuel-stations-osm-circle"], type: "dkFuelStationsOsm" },
+  { layers: ["dk-childcare-osm-circle"], type: "dkChildcareOsm" },
+  { layers: ["dk-care-homes-osm-circle"], type: "dkCareHomesOsm" },
+  { layers: ["dk-fire-stations-osm-circle"], type: "dkFireStationsOsm" },
+  { layers: ["dk-police-osm-circle"], type: "dkPoliceOsm" },
+  { layers: ["dk-justice-osm-circle"], type: "dkJusticeOsm" },
+  { layers: ["dk-parks-osm-parks-fill", "dk-parks-osm-playgrounds-circle"], type: "dkParksOsm" },
+  { layers: ["dk-sports-osm-circle"], type: "dkSportsOsm" },
+  { layers: ["dk-accommodation-osm-circle"], type: "dkAccommodationOsm" },
+  { layers: ["dk-worship-osm-circle"], type: "dkWorshipOsm" },
+  { layers: ["dk-culture-osm-circle"], type: "dkCultureOsm" },
+  { layers: ["dk-finance-post-osm-banks-circle", "dk-finance-post-osm-post-circle"], type: "dkFinancePostOsm" },
+  { layers: ["dk-animal-care-osm-circle"], type: "dkAnimalCareOsm" },
+  { layers: ["dk-recycling-osm-circle"], type: "dkRecyclingOsm" },
+  { layers: ["dk-waste-facilities-osm-landfill-fill", "dk-waste-facilities-osm-transfer-circle"], type: "dkWasteFacilitiesOsm" },
+  { layers: ["dk-oil-gas-fields-fill", "dk-oil-gas-pipelines-line"], type: "dkOilGas" },
+  { layers: ["dk-heat-plan-fill"], type: "dkHeatPlan" },
+  { layers: ["dk-zoning-fill", "dk-zoning-line"], type: "dkZoning" },
+  { layers: ["dk-industrial-zones-fill"], type: "dkIndustrialZones" },
+  { layers: ["dk-bnbo-fill"], type: "dkBnbo" },
+  { layers: ["dk-water-supply-areas-fill"], type: "dkWaterSupplyAreas" },
+  { layers: ["dk-protected-areas-fredede-fill", "dk-protected-areas-reserves-fill"], type: "dkProtectedAreas" },
+  { layers: ["dk-natura2000-sac-fill", "dk-natura2000-spa-fill", "dk-natura2000-ramsar-fill"], type: "dkNatura2000" },
+  { layers: ["dk-afforestation-fill"], type: "dkAfforestation" },
+  { layers: ["dk-marine-plan-fill"], type: "dkMarinePlan" },
+  { layers: ["dk-maritime-zones-fill"], type: "dkMaritimeZones" },
+  { layers: ["dk-coastal-zone-fill"], type: "dkCoastalZone" },
+  { layers: ["dk-population-kommune-fill"], type: "dkPopulation" },
+  { layers: ["dk-admin-kommune-line", "dk-admin-region-line", "dk-admin-country-line", "dk-admin-kommune-fill"], type: "dkAdminBoundaries" },
+  ],
+  // <codemod:append DK_PACK_CLICK_SLOTS>
+};

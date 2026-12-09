@@ -122,5 +122,13 @@
   "legend.water.gbNationEngland": "England",
   "legend.water.gbNationWales": "Wales",
   "legend.water.gbNationScotland": "Scotland",
-  "legend.water.gbNationNi": "N. Ireland"
+  "legend.water.gbNationNi": "N. Ireland",
+  "legend.water.stormPipe": "Pipe (width = real pipe size)",
+  "legend.water.stormPipeUnknown": "Size not provided",
+  "legend.water.stormManhole": "Manhole (street-level zoom)",
+  "legend.water.stormFarWidth": "Minimum width when zoomed out (by pipe size)",
+  "legend.water.stormScaleNote": "Fully zoomed in, the drawn width equals the real underground pipe size (1:1; diameter for round pipes, width for box culverts).",
+  "legend.water.stormManholeNote": "Cover size: Chiayi City uses the source value; Taipei and Taoyuan give none, so a typical 0.6 m cover is assumed.",
+  "legend.water.stormCoverage": "Covers Taipei, Taoyuan and Chiayi City only; other counties are not covered.",
+  "legend.water.stormMultiCellNote": "Multi-cell pipes and culverts (about 1,000 segments) use the source width field as is, not multiplied by cells; it may be a single cell's width, so the real total can be wider."
 }

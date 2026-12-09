@@ -180,9 +180,9 @@ const STATION_MODE_MAP = Object.fromEntries(STATION_CATS.map((c) => [c.id, l3(c.
 const RAIL_CATS: readonly PhCat[] = [
   cat("main", ["main"], "#a78bfa", "幹線（z3 起）", "Main line (from z3)", "幹線（z3 以上）"),
   cat("transit", ["transit"], "#f472b6", "都市軌道（z7 起）", "Transit (from z7)", "都市鉄道（z7 以上）"),
-  cat("branch", ["spur", "industrial", "yard"], "#818cf8", "支線、工業線、調車場（z7 起）", "Spur, industrial, yard (from z7)", "支線・工業線・操車場（z7 以上）"),
+  cat("branch", ["branch"], "#818cf8", "支線、工業線、調車場（z7 起）", "Spur, industrial, yard (from z7)", "支線・工業線・操車場（z7 以上）"),
   cat("other", ["other"], "#94a3b8", "其他（z7 起）", "Other (from z7)", "その他（z7 以上）"),
-  cat("inactive", ["out_of_service", "abandoned", "rail_trail"], "#57534e", "停駛、廢線、鐵道步道（預設不開）", "Out of service, abandoned, rail-trail (off by default)", "休止・廃線・レールトレイル（既定で非表示）"),
+  cat("inactive", ["inactive"], "#57534e", "停駛、廢線、鐵道步道（預設不開）", "Out of service, abandoned, rail-trail (off by default)", "休止・廃線・レールトレイル（既定で非表示）"),
 ];
 const RAIL_WIDTH: Record<string, readonly [number, number]> = { main: [1, 2], transit: [0.8, 1.6], branch: [0.6, 1.2], other: [0.6, 1.2], inactive: [0.5, 1] };
 const NET_MAP: Record<string, L3> = {

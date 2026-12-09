@@ -167,7 +167,7 @@ const NO_HOOK_LEDGER = new Set<string>([
   "funeralFacilities", "funeralOperators", "govServiceOffices", "iPostBoxes",
   "immigrationOffice", "internetExchangePoints", "anfrWirelessSites", "osmCommunicationSites", "ripeAtlasProbes", "ooklaMobilePerformance", "ooklaFixedPerformance",
   "ooklaMobileTaiwan", "ooklaFixedTaiwan", "investigationBureau", "landingStations", "livestockFeed",
-  "disasterResourceSites", "emergencyHospitals", "firingNoticeAreas", "livestockMarket", "nuclearEpzEvacuation", "trafficAccidents2025", "jpTrafficAccidents2025", "tsunamiSirens", "medHospital", "mountainHuts", "mountainRescueIncidents", "parksTaipei",
+  "disasterResourceSites", "emergencyHospitals", "firingNoticeAreas", "livestockMarket", "nuclearEpzEvacuation", "trafficAccidents2025", "trafficAccidents2026", "trafficAccidentsTaichungA3", "jpTrafficAccidents2025", "tsunamiSirens", "medHospital", "mountainHuts", "mountainRescueIncidents", "parksTaipei",
   "performingVenues", "policeStation", "postOffices", "prosecutorsOffice",
   "protectedTreesNational", "publicLibraries", "publicToilets", "religionAncestralHalls",
   "religionChurches", "religionFoundations", "religionOtherWorship", "religionTop100",
@@ -211,7 +211,7 @@ const NO_HOOK_LEDGER = new Set<string>([
   // 海域保護與漁業 G08：7 層純 OVERLAY_REGISTRY 靜態 GeoJSON／PMTiles，無 React data hook。
   "natureReserves", "wildlifeProtectedAreas", "openFishingLocations", "coastalAreaExtents", "artificialReefCenters", "protectedReefCenters", "setNetFishingAreas", "marineWildlifeAreas", "marineEcologicalMonitoringSites",
   // G37（2026-10-31）：atlas overlay，無 hook
-  "exclusiveFisheryRightAreas", "toxicChemicalFacilities", "majorOccupationalAccidents", "renewablePermitsNational", "importantWetlands", "importantWetlandZones", "water1944Taipei", "mapchallengeDay04Population", "mapchallengeDay04Facility", "mapchallengeDay04Overlap", "mapchallengeDay04ScaleTcCh", "mapchallengeDay05SeaView", "mapchallengeDay05SeaViewRuns", "mapchallengeDay06Coast", "mapchallengeDay06Taipei1932", "mapchallengeDay06Temples1921", "mapchallengeDay06Lighthouses", "mapchallengeDay08Access", "mapchallengeDay08Parks", "mapchallengeDay08Sites", "mapchallengeDay09UrbanRural", "mapchallengeDay17DarkRoads", "mapchallengeDay17LedShare", "mapchallengeDay19Complaints", "mapchallengeDay19Penalties", "mapchallengeDay21OsmRoads", "mapchallengeDay23TasteTerms", "mapchallengeDay23TasteVariants", "mapchallengeDay23TastePlaces", "mapchallengeDay23TasteForeign", "mapchallengeDay23TasteKr", "mapchallengeDay23TasteGb", "mapchallengeDay23TasteJp", "waterRecreationRestrictedAreas", "batterySwapStations",
+  "exclusiveFisheryRightAreas", "toxicChemicalFacilities", "majorOccupationalAccidents", "renewablePermitsNational", "importantWetlands", "importantWetlandZones", "water1944Taipei", "mapchallengeDay04Population", "mapchallengeDay04Facility", "mapchallengeDay04Overlap", "mapchallengeDay04ScaleTcCh", "mapchallengeDay05SeaView", "mapchallengeDay05SeaViewRuns", "mapchallengeDay06Coast", "mapchallengeDay06Taipei1932", "mapchallengeDay06Temples1921", "mapchallengeDay06Lighthouses", "mapchallengeDay08Access", "mapchallengeDay08Parks", "mapchallengeDay08Sites", "mapchallengeDay09UrbanRural", "mapchallengeDay15Human", "mapchallengeDay15Eco", "mapchallengeDay15Quadrant", "mapchallengeDay17DarkRoads", "mapchallengeDay17LedShare", "mapchallengeDay19Complaints", "mapchallengeDay19Penalties", "mapchallengeDay21OsmRoads", "mapchallengeDay23TasteTerms", "mapchallengeDay23TasteVariants", "mapchallengeDay23TastePlaces", "mapchallengeDay23TasteForeign", "mapchallengeDay23TasteKr", "mapchallengeDay23TasteGb", "mapchallengeDay23TasteJp", "waterRecreationRestrictedAreas", "batterySwapStations",
   // 地層下陷＋海堤 G19：4 層純 OVERLAY_REGISTRY 靜態 GeoJSON／PMTiles；測站 popup 的 RPC 不是 layer hook。
   "landSubsidenceStations", "landSubsidenceCumulative", "landSubsidenceRate", "seawallZones",
   "motorcycleInspectionStations", // G53 批 1（2026-11-09）：atlas overlay，無 hook
@@ -227,6 +227,7 @@ const NO_HOOK_LEDGER = new Set<string>([
   "tedsGridEmissions", // G53 批 2／3（2026-11-10）：atlas overlay，無 hook
   "pollutionControlZones", // G53 批 2／3（2026-11-10）：atlas overlay，無 hook
   "landslideEventCatalog", // G53 批 2／3（2026-11-10）：atlas overlay，無 hook
+  "operaDistEvents", "operaDistQuake", // 衛星植被擾動（實驗，2026-12-09）：PMTiles overlay，無 hook
   "wraDisasterCctv", // G53 批 2／3（2026-11-10）：atlas overlay，無 hook
   "traLevelCrossings", // G53 批 2／3（2026-11-10）：atlas overlay，無 hook
   "vegetationForestTypes", // G53 批 2／3（2026-11-10）：atlas overlay，無 hook
@@ -236,6 +237,7 @@ const NO_HOOK_LEDGER = new Set<string>([
   "mountainMobileImprovement", "ecoLabelHotels", // 台灣圖層延伸 B2（2026-11-20）：atlas overlay，無 hook
   "namrBuoys", "towingYards", "swcOutdoorClassrooms", "swcEcoCheckZones", "airportHeightSurfaces", "landOfficeJurisdiction", "npSpeciesSites", // 台灣圖層延伸 B3（2026-11-20）：atlas overlay，無 hook
   "itaiwanHotspots", // 通訊缺口補資料（2026-12-01）：atlas overlay，無 hook
+  "smokeFreePlaces", "designatedSmokingAreas", "cupRecyclePoints", "laborInsuranceOffices", "employmentServiceSites", "taxOffices", // 菸害空間、空杯回收、便民據點（2026-12-01）：atlas overlay，無 hook
   "hakkaLivingSchools", "sandGravelPlants", "countyWelfarePoints", "evMotorcycleCharging", "countyStreetlights", // 台灣圖層延伸 B7（2026-11-21）：atlas overlay，無 hook
   "vehicleInspectionOffices", // G53 批 2／3（2026-11-10）：atlas overlay，無 hook
   // 文化幣藝文消費點 G23：純 OVERLAY_REGISTRY 靜態 GeoJSON，無 React data hook。
@@ -270,7 +272,7 @@ const NO_HOOK_LEDGER = new Set<string>([
   "policeIsoCityDept", "policeIsoPrecinct", "policeIsoSubstation", "propertyValueGrid",
   "provincialRoads", "religionTemples", "streetTreesNational", "streetTreesTaipei3epoch",
   "streetTreesTaipeiDiff", "townshipBoundary", "treePitsTaipei", "urbanFormGrid", "urbanHeat",
-  "urbanZoningNewTaipei", "urbanZoningTaipei", "villageBoundary", "waterCanals",
+  "urbanZoningNewTaipei", "urbanZoningTaipei", "villageBoundary", "waterCanals", "stormDrainage",
   "waterFloodExtreme", "waterLevees", "waterRivers",
   // 🔊 噪音／聲響：NoiseCapture 三尺度共用一個 toggle/source；裁處重用既有 PMTiles。
   "noiseCaptureGrid", "noiseControlZones", "noiseEnforcementEvents",

@@ -2,6 +2,9 @@
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
 import type { GisLayerEntry } from "../../map/gisClickRegistry";
 import { KR_ECO_CLICK_LAYER_IDS, KR_WASTE_CLICK_LAYER_IDS } from "./krEcoWasteTypes";
+import { KR_SKI_FILL_CLICKS, KR_SKI_LINE_CLICKS } from "./krSkiLayers";
+import { KR_SKIMAP_CLICKS } from "./krSkimapOwner";
+import { KR_FOREST_CLICKS } from "./krForestOsm";
 
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("KR", n)。 */
 export const KR_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry[]>> = {
@@ -60,12 +63,15 @@ export const KR_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   { layers: ["kr-oil-gas-pts-facility-circle", "kr-oil-gas-pts-pipeline-circle", "kr-oil-gas-point", "kr-oil-gas-pipelines-line", "kr-oil-gas-line", "kr-oil-gas-fill"], type: "krOilGas" },
   ],
   2: [
+  ...KR_SKIMAP_CLICKS, // 站主限定 Skimap.org 雪場點
+  ...KR_SKI_LINE_CLICKS, // 滑雪點、線（面在本國面層段）
   { layers: ["kr-bus-stops-circle"], type: "krBusStops" },
   { layers: ["kr-power-towers-circle"], type: "krPowerTowers" },
   { layers: ["kr-power-lines-line", "kr-power-cables-line"], type: "krPowerLines" },
   { layers: ["kr-national-roads-line"], type: "krNationalRoads" },
   { layers: ["kr-rail-lines-line"], type: "krRailLines" },
   { layers: ["kr-ports-line", "kr-ports-fill"], type: "krPorts" },
+  ...KR_SKI_FILL_CLICKS, // 滑雪場範圍面：小面，排在所有大範圍面（垃圾規則補缺色塊、生態、行政界）之前
   // 南韓面層（海洋保護區、國家公園、墓園、工業區、漁場、首爾分區）：排在所有點、線之後，避免吃掉點擊
   { layers: ["kr-marine-protected-areas-fill"], type: "krMarineProtectedAreas" },
   { layers: ["kr-national-parks-fill"], type: "krNationalParks" },
@@ -83,6 +89,7 @@ export const KR_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   // 南韓人口 H3 格：覆蓋全國的面，排在南韓點線 entry 之前會搶走設施點擊 → 放面層段
   { layers: ["kr-population-h3-fill"], type: "krPopulationH3" },
   { layers: ["kr-school-districts-fill"], type: "krSchoolDistricts" },
+  ...KR_FOREST_CLICKS, // OSM 森林面鋪滿山區：排在南韓其他面之後
   ],
   // <codemod:append KR_PACK_CLICK_SLOTS>
 };

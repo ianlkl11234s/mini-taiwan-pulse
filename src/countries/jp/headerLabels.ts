@@ -1,6 +1,10 @@
 // 日本國家包：headerLabels.ts（B1 P5a；由 scripts/layers/move-country-pack.ts 從中央登記簿搬來，之後就在這裡維護）。
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
 import type { JpPopupType } from "./popupTypes";
+import { JP_SKI_HEADER_LABELS } from "./jpSkiLayers";
+import { JP_SNOW_HISTORY_HEADER_LABELS } from "./jpSnowHistoryLayers";
+import { JP_SKIMAP_HEADER_LABELS } from "./jpSkimapOwner";
+import { JP_FOREST_HEADER_LABELS } from "./jpForestOsm";
 
 export const JP_PACK_HEADER_LABELS = {
   jpWaterLakes: "湖沼 湖沼（2005）",
@@ -85,5 +89,9 @@ export const JP_PACK_HEADER_LABELS = {
   jpWorldNaturalHeritageHistorical: "世界自然遺產歷史範圍 世界自然遺産の歴史的範囲（A28 2011）",
   jpRamsarSites: "拉姆薩濕地名冊衍生點 ラムサール条約湿地名簿の派生点",
   jpMarineEbsaCoastal: "沿岸生態重要海域 沿岸EBSA（2015）",
+  ...JP_SKI_HEADER_LABELS,
+  ...JP_SNOW_HISTORY_HEADER_LABELS,
+  ...JP_SKIMAP_HEADER_LABELS,
+  ...JP_FOREST_HEADER_LABELS,
   // <codemod:append JP_PACK_HEADER_LABELS>
 } satisfies Record<JpPopupType, string>;

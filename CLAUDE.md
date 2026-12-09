@@ -8,7 +8,7 @@
 
 ## Session 記憶迴圈
 
-**主題經驗總集（踩坑、best practice、網站哲學、小實驗）先看 [`docs/LESSONS.md`](./docs/LESSONS.md)**，新教訓寫進正本後在那裡加一行。SessionStart hook 只提供短路由，不預載 STATUS／BACKLOG／PRINCIPLES。有接手需求才依 [`.claude/memory/README.md`](./.claude/memory/README.md) 查相關段落；似曾相識的 bug 搜 [`.claude/pitfalls/`](./.claude/pitfalls/)。明確收尾時依 wrap-up 的 scope/evidence/release matrix 留本次紀錄，提交／發布沿用各自授權。框架機制按需查 [`.claude/FRAMEWORK.md`](./.claude/FRAMEWORK.md)。**現況入口是 [`docs/PROJECTS.md`](./docs/PROJECTS.md)**（先讀上半部的進行中／待拍板，細節再查 BACKLOG 對應主題群）。
+**主題經驗總集（踩坑、best practice、網站哲學、小實驗）先看 [`docs/LESSONS.md`](./docs/LESSONS.md)**，新教訓寫進正本後在那裡加一行。SessionStart hook 只提供短路由，不預載 STATUS／BACKLOG／PRINCIPLES。有接手需求才依 [`.claude/memory/README.md`](./.claude/memory/README.md) 查相關段落；似曾相識的 bug 搜 [`.claude/pitfalls/`](./.claude/pitfalls/)。明確收尾時依 wrap-up 的 scope/evidence/release matrix 留本次紀錄，提交／發布沿用各自授權。框架機制按需查 [`.claude/FRAMEWORK.md`](./.claude/FRAMEWORK.md)。**新規則或教訓先問「怎麼保證會發生」**：能用 hook／腳本擋就不寫文字，任務步驟進 skill，分流表在 [`.claude/memory/README.md`](./.claude/memory/README.md)「先問怎麼保證會發生」。**現況入口是 [`docs/PROJECTS.md`](./docs/PROJECTS.md)**（先讀上半部的進行中／待拍板，細節再查 BACKLOG 對應主題群）。
 
 ## 常用指令
 
@@ -50,6 +50,8 @@ RPC >1s 或 >10k rows 必套 pre-aggregate → [`docs/supabase-optimization.md`]
 圖層 UX 四鐵則（opacity / 圖例 / popup / select）→ development-rules §4a + layer-onboarding Step 3-4
 
 ### 5b. 新資料層 Agent 查詢關卡
+新圖層必須在 pulse-data 登記簿建條目，並寫更新契約（`processing.runner`、`freshness.detect`／`cadence`；`detect: none` 要寫 `static_reason` 與 `recheck`），台灣與國外圖層都適用；`src/data/layerRegistryKeys.generated.json`（`npm run gen:layer-registry-keys`）是 pulse-data CI 比對用的精確圖層清單，增刪圖層要重產。
+
 新圖層：在 pulse-data registry 有 warehouse 區塊、並經發包與組裝上線（ADR-0023，流程見 layer-onboarding）即為 L2 可分析，詳見 [PLAN-warehouse-20260926](./docs/features/general-analysis/PLAN-warehouse-20260926.md)。系統驗收以已接受來源版本為基準，確認查詢與計算忠實使用原座標；來源定位的真實世界限制要標示，但不因一般不確定性反覆重審既有資料。地圖可見不等於分析可用；純展示、權利或幾何受限者明標 `DISPLAY_ONLY`／HOLD 與解鎖條件。
 
 ### 6. 動態圖層時間訂閱（⚠️ 強制）

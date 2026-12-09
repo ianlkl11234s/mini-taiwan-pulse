@@ -81,4 +81,11 @@ export type JpPopupType =
   | "jpWorldHeritageCultural"
   | "jpWorldHeritageNatural"
   | "jpWorldNaturalHeritageHistorical"
-  | "jpZoningUseDistricts";
+  | "jpZoningUseDistricts"
+  | "jpSkiAreas"
+  | "jpSkiLifts"
+  | "jpSkiRuns"
+  | "jpSkiAreasSkimap"
+  | "jpSnowStationSeasonal"
+  | "jpSnowNormals1km"
+  | "jpForestOsm";

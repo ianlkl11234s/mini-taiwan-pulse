@@ -19,6 +19,10 @@ import { JP_ZONING_CLASSES, JP_ZONING_GROUPS } from "../../data/jpZoningUseDistr
 import { gridPalette, heatmapPalette, opacitySlider, scaleSlider } from "../../data/layerParamsSpec";
 import { densePointOpacity, RASTER } from "../../map/mapStyleScale";
 import { JP_DID_DEFAULT_YEAR, JP_DID_YEARS } from "./jpNatureR2Types";
+import { JP_SKI_PARAMS } from "./jpSkiSpecs";
+import { JP_SNOW_HISTORY_PARAMS } from "./jpSnowHistorySpecs";
+import { JP_SKIMAP_PARAMS } from "./jpSkimapOwnerSpecs";
+import { JP_FOREST_PARAMS } from "./jpForestOsmSpecs";
 
 /** 福祉類別 select：全部 → 該層色組 → 中分類單選（順序須與 jpWelfareFilter 一致）。 */
 function jpWelfareSelectOptions(major: JpWelfareMajor): { value: string; label: string }[] {
@@ -408,5 +412,9 @@ export const JP_PACK_PARAMS = {
     },
   ],
   jmaRiskFlood: [opacitySlider("jmaRiskFloodOpacity", JMA_FLOOD_OPACITY)],
+  ...JP_SKI_PARAMS,
+  ...JP_SNOW_HISTORY_PARAMS,
+  ...JP_SKIMAP_PARAMS,
+  ...JP_FOREST_PARAMS,
   // <codemod:append JP_PACK_PARAMS>
 } satisfies Partial<Record<JpLayerKey, LayerParamSpec[]>>;

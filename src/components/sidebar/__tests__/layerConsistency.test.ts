@@ -244,6 +244,9 @@ const NO_POPUP_LEDGER = new Set([
   "gibsSnowCover", "jmaRiskFlood", "jmaKosa",
   // GIBS 衛星夜光：上游已上色的年度合成 raster（無數值通道、無 feature），只能看不能量化
   "gibsNightLights",
+  // 衛星植被擾動（實驗）：NASA OPERA DIST 兩個 GIBS raster，上游已上色的調色盤 PNG（無數值通道、無 feature）；
+  // 類別看圖例，可點的事件面另有 operaDistEvents（2026-12-09）
+  "operaDistAnnual", "operaDistAlert",
   // 溫度波：不是 raster 而是 Three.js mesh（無 raycast）；同一份 RPC 的 2D 雙生層
   // temperature-grid-fill 已可點 → 「3D 模式是否也要能點」是 EDGE，待 owner 拍板
   "temperatureWave",
@@ -390,7 +393,8 @@ describe("manifest 完整性：必要欄有真值", () => {
       problems,
       `這些 manifest entry 的欄位是空殼：\n  ${problems.join("\n  ")}\n` +
       `→ 去 src/data/layerManifest.ts 補真值。欄位「不存在」由 tsc 擋（TS2741），` +
-      `本條擋的是「填了但等於沒填」。`,
+      `本條擋的是「填了但等於沒填」。\n` +
+      `新圖層另須在 pulse-data registry 建條目並寫更新契約（runner／detect／cadence 或 recheck），見 CLAUDE.md §5b。`,
     ).toEqual([]);
   });
 });
@@ -591,8 +595,8 @@ describe("主題顯示名稱與大分類（面板統一 B 段 P3／P4）", () =>
     expect(missing).toEqual([]);
   });
 
-  it("日本 15 個主題一律有日文副標，與中文同字也照樣顯示", () => {
-    expect(JAPAN_TAB_THEME_TITLES).toHaveLength(15);
+  it("日本 16 個主題一律有日文副標，與中文同字也照樣顯示", () => {
+    expect(JAPAN_TAB_THEME_TITLES).toHaveLength(16);
     for (const title of JAPAN_TAB_THEME_TITLES) {
       expect(themeName({ country: "JP", title }).sub, title).toBeTruthy();
     }
@@ -622,10 +626,13 @@ describe("主題顯示名稱與大分類（面板統一 B 段 P3／P4）", () =>
     expect(tw.has("jpStations")).toBe(false);
     expect(tw.has("ooklaMobileTaiwan")).toBe(true);
     expect(countryLayerKeys("JP")).toContain("jpStations");
-    expect(countryLayerKeys("FR")).toEqual(["anfrWirelessSites"]);
+    // 法國：ANFR＋第 0–6 波 34 層（2026-12-05）
+    expect(countryLayerKeys("FR")).toContain("anfrWirelessSites");
+    expect(countryLayerKeys("FR")).toContain("frAdminBoundaries");
+    expect(countryLayerKeys("FR")).toHaveLength(35);
     expect(countryLayerKeys("GB")).toEqual(["gbAdminBoundaries", "gbSmallAreaBoundaries", "gbMaritimeLimits", "gbBuiltUpAreas", "gbGreenspace", "gbSportsFacilities", "gbGolfCourses", "gbCemeteries", "gbTerrainHillshade", "gbTerrainRelief", "gbPlanningConstraints", "gbBrownfield", "gbLondonStations", "gbStationUsage", "gbLondonBikePoints", "gbMajorRoads", "gbBridgesTunnels", "gbRoadFacilities", "gbTrafficCountsAadf", "gbLondonRailLines", "gbLondonJamCams", "gbTransportHubs", "gbRailReplay", "gbLondonChargingZones", "gbSurplusLand", "gbCompanies", "gbManufacturing", "gbSchools", "gbCareHomes", "gbCareServices", "gbCulturalFacilities", "gbArtsVenues", "gbVisitorExperience", "gbPublicFacilities", "gbPlacesOfWorship", "gbFuneral", "gbEarthquakes", "gbGroundStability", "gbRadon", "gbLandslide", "gbCoastalErosionRisk", "gbHealthFacilities", "gbFireStations", "gbCourts", "gbBathingWaters", "gbMarineProtectedAreas", "gbHydroStations", "gbRivers", "gbFloodDefenceAssets", "gbProtectedAreas", "gbTreeProtection", "gbRadiation", "gbPollutionInventory", "gbPollutionInventoryEngland", "gbNoise", "gbWoodland", "gbOpenAccessLand", "gbForestRecreation", "gbTrails", "gbPowerPlants", "gbPowerLines", "gbSubstations", "gbRenewables", "gbFuelStations", "gbOilGasFields", "gbRecyclingCentres", "gbWastePermits", "gbAquaculture", "gbSoilParentMaterial"]);
     expect(tw.has("gbAdminBoundaries")).toBe(false);
-    expect([...countryLayerKeys("KR")].sort()).toEqual(["krAdminBoundaries", "krAirports", "krAnimalHospitals", "krBicycleParking", "krBridges", "krBusStops", "krCemeteriesOsm", "krChildProtectionZones", "krCivilDefenseShelters", "krCivilDefenseWater", "krClothingBins", "krCoastalErosionFacilities", "krEcologyNaturalness", "krEmergencyBells", "krFestivals", "krFireStations", "krFishingGrounds", "krFuelStations", "krHeritage", "krHospitalsPharmacies", "krIndustrialComplexes", "krLibraries", "krLocalCultureCenters", "krLodging", "krMarineEnvSites", "krMarinePollutionIncidents", "krMarineProtectedAreas", "krMuseums", "krNationalParks", "krNationalRoads", "krNoiseSites", "krNpLocationSigns", "krNpTrails", "krOilGas", "krParkingLots", "krPerformances", "krPoliceBoxes", "krPopulationH3", "krPorts", "krPowerLines", "krPowerPlants", "krPowerTowers", "krProtectedTrees", "krPublicBicycleStations", "krRailLines", "krRailStations", "krRenewables", "krRiversOsm", "krRuralExperienceVillages", "krSafeDeliveryBoxes", "krSchoolDistricts", "krSchools", "krSeniorCenters", "krSeoulSubwayCongestion", "krSeoulZoning", "krSlaughterhouses", "krSluiceGates", "krSpeedCameras", "krSportsFacilities", "krStreetTrees", "krSubstations", "krTerritorialSea", "krTraditionalTemples", "krUrbanParks", "krWasteDisposalRules", "krWaterLevelStations", "krWaterQualityStations"]);
+    expect([...countryLayerKeys("KR")].sort()).toEqual(["krAdminBoundaries", "krAirports", "krAnimalHospitals", "krBicycleParking", "krBridges", "krBusStops", "krCemeteriesOsm", "krChildProtectionZones", "krCivilDefenseShelters", "krCivilDefenseWater", "krClothingBins", "krCoastalErosionFacilities", "krEcologyNaturalness", "krEmergencyBells", "krFestivals", "krFireStations", "krFishingGrounds", "krForestOsm", "krFuelStations", "krHeritage", "krHospitalsPharmacies", "krIndustrialComplexes", "krLibraries", "krLocalCultureCenters", "krLodging", "krMarineEnvSites", "krMarinePollutionIncidents", "krMarineProtectedAreas", "krMuseums", "krNationalParks", "krNationalRoads", "krNoiseSites", "krNpLocationSigns", "krNpTrails", "krOilGas", "krParkingLots", "krPerformances", "krPoliceBoxes", "krPopulationH3", "krPorts", "krPowerLines", "krPowerPlants", "krPowerTowers", "krProtectedTrees", "krPublicBicycleStations", "krRailLines", "krRailStations", "krRenewables", "krRiversOsm", "krRuralExperienceVillages", "krSafeDeliveryBoxes", "krSchoolDistricts", "krSchools", "krSeniorCenters", "krSeoulSubwayCongestion", "krSeoulZoning", "krSkiAreas", "krSkiAreasSkimap", "krSkiLifts", "krSkiRuns", "krSlaughterhouses", "krSluiceGates", "krSpeedCameras", "krSportsFacilities", "krStreetTrees", "krSubstations", "krTerritorialSea", "krTraditionalTemples", "krUrbanParks", "krWasteDisposalRules", "krWaterLevelStations", "krWaterQualityStations"]);
     expect(tw.has("krAdminBoundaries")).toBe(false);
     expect([...countryLayerKeys("CA")].sort()).toEqual(["caAbFloodHazard", "caAbattoirs", "caAdminBoundaries", "caAirportsPorts", "caAqhiStations", "caBcChildcare", "caBridgesTunnels", "caBroadbandHex", "caCbsaOffices", "caClimateStations", "caCourtsCorrections", "caCriticalHabitat", "caDams", "caDeprivation", "caDroughtMonitor", "caEarthquakes", "caEarthquakesLive", "caEcozones", "caFederalDistricts", "caFerryRoutes", "caFloodMapInventory", "caForestManagement", "caGlaciers", "caGrainElevators", "caHillshade", "caIndigenousLands", "caLodeCulture", "caLodeHealth", "caLodeSchools", "caLodeSports", "caMajorRoads", "caMarineConservation", "caMaritimeZones", "caMines", "caNpriFacilities", "caNsAquaculture", "caOdbus", "caOilGas", "caParksCanadaAccommodation", "caPermafrost", "caPlaceNames", "caPopulationCentres", "caPopulationGrid", "caPostalFsa", "caPowerGrid", "caPowerPlants", "caProtectedAreas", "caRadiationStations", "caRailways", "caRecyclingDepots", "caRents", "caRiversLakes", "caSoilLandscapes", "caTideStations", "caTorontoDevApplications", "caTorontoKsi", "caTorontoTheftFromVehicle", "caTransitStops", "caWastewaterSystems", "caWildfirePoints", "caWindTurbines"]);
     expect(tw.has("caAdminBoundaries")).toBe(false);

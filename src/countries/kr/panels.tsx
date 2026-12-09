@@ -5,6 +5,9 @@ import type { FC } from "react";
 import type { PanelProps } from "../../components/featureInfo/registry";
 import { KrEcologyNaturalnessPanel, KrWasteDisposalRulesPanel } from "./krEcoWastePanels";
 import { KR_DATA_PANELS, KrAdminBoundariesPanel, KrAirportsPanel, KrBusStopsPanel, KrFuelStationsPanel, KrNationalRoadsPanel, KrOilGasPanel, KrPortsPanel, KrPowerLinesPanel, KrPowerPlantsPanel, KrPowerTowersPanel, KrRailLinesPanel, KrRailStationsPanel, KrRenewablesPanel, KrSubstationsPanel } from "./krPanels";
+import { KR_SKI_PANELS } from "./krSkiLayers";
+import { KR_SKIMAP_PANELS } from "./krSkimapOwner";
+import { KR_FOREST_PANELS } from "./krForestOsm";
 
 export const KR_PACK_PANELS = {
   krAdminBoundaries: KrAdminBoundariesPanel,
@@ -24,5 +27,8 @@ export const KR_PACK_PANELS = {
   krSubstations: KrSubstationsPanel,
   krPowerTowers: KrPowerTowersPanel,
   krOilGas: KrOilGasPanel,
+  ...KR_SKI_PANELS,
+  ...KR_SKIMAP_PANELS,
+  ...KR_FOREST_PANELS,
   // <codemod:append KR_PACK_PANELS>
 } satisfies Partial<Record<KrPopupType, FC<PanelProps>>>;

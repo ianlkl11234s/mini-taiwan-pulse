@@ -76,6 +76,19 @@ export function fetchGroundwaterLatest(): Promise<GroundwaterLatestRow[]> {
   return fetchGroundwaterLatestCached();
 }
 
+/**
+ * 24 小時水位變化顯示字串：帶正負號、兩位小數、單位 m；缺值（null／undefined／空字串／非數字）回「—」，
+ * 不可把缺值當 0（Number(null) === 0 的陷阱）。
+ */
+export function formatGroundwaterDelta24h(raw: unknown): string {
+  if (raw == null || raw === "") return "—";
+  const v = Number(raw);
+  if (!Number.isFinite(v)) return "—";
+  const s = v.toFixed(2);
+  const n = Number(s); // 四捨五入成 0.00 的不帶號（含 -0.00）
+  return `${n > 0 ? "+" : ""}${n === 0 ? "0.00" : s} m`;
+}
+
 export interface GroundwaterTimeseriesRow {
   observed_at: string;
   water_level_m: number | null;

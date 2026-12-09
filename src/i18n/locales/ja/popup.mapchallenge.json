@@ -227,5 +227,22 @@
   "popup.mapchallenge.day23.arc": "弧線",
   "popup.mapchallenge.day23.foreignCount": "店名にこのグループの語を含む店数",
   "popup.mapchallenge.day23.words": "照合する語",
-  "popup.mapchallenge.day23.dominant": "割合"
+  "popup.mapchallenge.day23.dominant": "割合",
+  "popup.mapchallenge.day15.human": "人間活動の強さ",
+  "popup.mapchallenge.day15.eco": "森林生息地の完全性",
+  "popup.mapchallenge.day15.pctValue": "{pct} パーセンタイル",
+  "popup.mapchallenge.day15.kmValue": "{km} km",
+  "popup.mapchallenge.day15.quadrant": "象限",
+  "popup.mapchallenge.day15.uncovered": "対象外",
+  "popup.mapchallenge.day15.reason": "対象外の理由",
+  "popup.mapchallenge.day15.reason.water": "水域が主（河川・湖・ダム湖などが半分以上）",
+  "popup.mapchallenge.day15.reason.neutral": "水域や裸地が主で、森林生息地を評価できない",
+  "popup.mapchallenge.day15.reason.ambiguous": "衛星の土地被覆判読が不確かで、森林生息地を評価できない",
+  "popup.mapchallenge.day15.humanCore": "人間活動コア",
+  "popup.mapchallenge.day15.ecoCore": "森林生息地コア",
+  "popup.mapchallenge.day15.yes": "はい",
+  "popup.mapchallenge.day15.no": "いいえ",
+  "popup.mapchallenge.day15.contact": "接触帯",
+  "popup.mapchallenge.day15.distHuman": "最寄りの人間活動コアまで",
+  "popup.mapchallenge.day15.distEco": "最寄りの森林生息地コアまで"
 }

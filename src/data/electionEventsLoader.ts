@@ -4,7 +4,7 @@ import { electionCampKey, electionEventSpan } from "./electionEventsTypes";
 /**
  * 2026 選舉活動載入器（公開，2026-11-30 站主決定開放）。
  *
- * 讀公開靜態檔 ELECTION_EVENTS_URL（投票日後最終版，截至 2026-11-28；lock 資產，R2 site/ 供應）：
+ * 讀公開靜態檔 ELECTION_EVENTS_URL（投票日後最終版，2026-12-05 補查更新，共 1,782 場；lock 資產，R2 site/ 供應）：
  *   { type: "FeatureCollection", meta: { total, mapped, loaded_at }, features: [Point…] }
  * 形狀同原 RPC get_election_events_2026() 的輸出，但公開檔拿掉前端用不到的 source_count 與內部收錄時間 first_seen_at。
  * 資料不會再變（每日更新已於投票日後結束），所以不走 Supabase（ADR-0026）。
@@ -58,7 +58,7 @@ export function normalizeElectionEvents(raw: unknown): ElectionEventsData {
 }
 
 /** 公開靜態檔（deploy/public-assets.lock.json 登記；換資料要換檔名，不覆寫） */
-export const ELECTION_EVENTS_URL = "./geo/election_events_2026_20261128.geojson";
+export const ELECTION_EVENTS_URL = "./geo/election_events_2026_20261205.geojson";
 
 export async function fetchElectionEvents(): Promise<ElectionEventsData> {
   const raw = await withLoading(

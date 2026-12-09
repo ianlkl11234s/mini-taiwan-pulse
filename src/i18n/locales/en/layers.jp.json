@@ -104,5 +104,12 @@
   "layer.jpNationalParksMoe": "National Parks",
   "layer.jpWildlifeProtectionMoe": "National Wildlife Protection Areas",
   "layer.jpDid": "Densely Inhabited Districts (DID)",
-  "layer.jpTrafficAccidents2025": "Injury Crashes"
+  "layer.jpTrafficAccidents2025": "Injury Crashes",
+  "layer.jpSkiAreas": "Ski Areas (OSM)",
+  "layer.jpSkiRuns": "Ski Runs (OSM)",
+  "layer.jpSkiLifts": "Ski Lifts & Aerialways (OSM)",
+  "layer.jpSkiAreasSkimap": "Ski Areas (Skimap.org, owner only)",
+  "layer.jpForestOsm": "Forest (OSM)",
+  "layer.jpSnowStationSeasonal": "Winter Maximum Snow Depth by Station",
+  "layer.jpSnowNormals1km": "Maximum Snow Depth Normals (1 km)"
 }

@@ -98,16 +98,17 @@ describe("主題身分 (country, title)：不同國家同名主題各自解析",
 });
 
 describe("既有國家主題照舊解析（重構不改畫面）", () => {
-  it("日本 15 個主題全屬 JP，順序依大分類（底圖在前）", () => {
-    expect(JAPAN_THEMES).toHaveLength(15);
+  it("日本 16 個主題全屬 JP，順序依大分類（底圖在前）", () => {
+    expect(JAPAN_THEMES).toHaveLength(16);
     expect(JAPAN_THEMES.every((theme) => theme.country === "JP")).toBe(true);
     expect(JAPAN_THEMES.map((theme) => theme.title).slice(0, 3)).toEqual(["底圖", "交通", "人口社經"]);
     expect(countryLayerThemes("JP")).toBe(JAPAN_THEMES);
     expect(themeName(findTheme("JP", "交通")!)).toEqual({ zh: "交通", sub: "交通" });
   });
 
-  it("法國只有「通訊」，副標法文；台灣「通訊 Telecom」副標英文，兩者各自解析", () => {
-    expect(FRANCE_THEMES.map(themeKey)).toEqual(["FR:通訊"]);
+  it("法國主題副標法文（2026-12-05 第 0–6 波後 12 個主題＋通訊）；台灣「通訊 Telecom」副標英文，兩者各自解析", () => {
+    expect([...FRANCE_THEMES.map(themeKey)].sort()).toEqual(["底圖", "人口社經", "交通", "能源", "災害", "水資源", "自然保育", "教育", "醫療", "執法治安", "文化", "殯葬", "通訊"].map((t) => `FR:${t}`).sort());
+    expect(themeName({ country: "FR", title: "交通" })).toEqual({ zh: "交通", sub: "Transports" });
     expect(resolveLayerPanel("layers", "FR").themes).toBe(FRANCE_THEMES);
     expect(themeName({ country: "FR", title: "通訊" })).toEqual({ zh: "通訊", sub: "Télécommunications" });
     expect(themeName({ country: "TW", title: "通訊 Telecom" })).toEqual({ zh: "通訊", sub: "Telecommunications" });
