@@ -13312,7 +13312,7 @@ OVERLAY_REGISTRY.push(
       // 接觸帶：獨立要素的線（LINE_TIERS 登記，不當面外框正規化）；開關＝透明度 0／1，不重建
       { suffix: "contact", type: "line", filter: mapchallengeDay15ContactFilter(), paint: (_isDark, p) => ({
         "line-color": MAPCHALLENGE_DAY15_CONTACT_COLOR, "line-width": 1.2,
-        "line-opacity": (p?.mapchallengeDay15QuadrantContact ?? 1) !== 0 ? 0.9 : 0,
+        "line-opacity": (p?.mapchallengeDay15QuadrantContact ?? 1) !== 0 ? 0.9 * mapchallengeDay15Opacity("mapchallengeDay15Quadrant", p) : 0,
       }) },
     ],
   },
