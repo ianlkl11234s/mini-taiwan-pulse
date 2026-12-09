@@ -4617,6 +4617,48 @@
    "s3_key": "deploy-assets/hazards/nuclear_epz_evacuation.geojson"
   },
   {
+   "path": "public/hazards/opera_dist_hualien_0403_quake.pmtiles",
+   "bytes": 1546501,
+   "sha256": "0f696d47de2810f715f34a21109600c16fc8baa70e4c9062ceddc39ffede9c03",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/hazards/opera_dist_hualien_0403_quake.pmtiles"
+  },
+  {
+   "path": "public/hazards/opera_dist_taroko_s2_after_20240429.pmtiles",
+   "bytes": 37220191,
+   "sha256": "8d02c9d8a16a1592589a0a27a8f9ea4bad92895d21da6458c780b662e4f85d7e",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/hazards/opera_dist_taroko_s2_after_20240429.pmtiles"
+  },
+  {
+   "path": "public/hazards/opera_dist_taroko_s2_before_20240214.pmtiles",
+   "bytes": 32942143,
+   "sha256": "e4f546397b6986c0ff174c87291eabce1e0a319e8b8db49554a02177c1c49660",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/hazards/opera_dist_taroko_s2_before_20240214.pmtiles"
+  },
+  {
+   "path": "public/hazards/opera_dist_taroko_s2_now_20261105.pmtiles",
+   "bytes": 33743904,
+   "sha256": "399142e2b9f8c692342f520f825888402096092ba99c7fccb6f273dce5c14199",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/hazards/opera_dist_taroko_s2_now_20261105.pmtiles"
+  },
+  {
+   "path": "public/hazards/opera_dist_veg_events_tw_2023_2025.pmtiles",
+   "bytes": 65277122,
+   "sha256": "a3ec72154805b2a14cda753e9f9c95d3d41aa375a94cd24e16c074a544bf6e12",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/hazards/opera_dist_veg_events_tw_2023_2025.pmtiles"
+  },
+  {
+   "path": "public/hazards/opera_dist_veg_events_tw_2023_2025_points.pmtiles",
+   "bytes": 16530687,
+   "sha256": "c8e71ab269e89a36668e5a6d71cf24bfd7dff9bf3622bdecf451f9084e0406a7",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/hazards/opera_dist_veg_events_tw_2023_2025_points.pmtiles"
+  },
+  {
    "path": "public/hazards/seawall_zones.geojson",
    "bytes": 572776,
    "sha256": "abe05a3b5dea7a0f57d24a56e1f229058fac568132723310f0e69ddd9759b1a8",
@@ -4825,6 +4867,13 @@
    "sha256": "967594996e6fcd5563a843b5a32dac50d535b77c353829dd88616b10637bcb5c",
    "delivery": "r2",
    "s3_key": "deploy-assets/mapchallenge/day09_urban_rural.geojson"
+  },
+  {
+   "path": "public/mapchallenge/day15_inside_out_r8_v2.pmtiles",
+   "bytes": 8873443,
+   "sha256": "bbaa77705669e23cad1b3fc4660bf8343cd58c51922629d7eb2b7a2b8553c79a",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/mapchallenge/day15_inside_out_r8_v2.pmtiles"
   },
   {
    "path": "public/mapchallenge/day17_dark_road_runs.geojson",

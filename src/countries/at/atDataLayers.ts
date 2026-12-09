@@ -6,7 +6,7 @@
  * 資料、處理、授權原句見 taipei-gis-analytics `docs/topic-research/austria_opendata/waves/PLAN.md` 與各 `_manifest.json`。
  * 類別色取共用類別色盤 C-5（`MAP_CATEGORICAL`），中性灰＝其他、未知。地名照來源語言（德文），欄位與類別標籤放中英日。
  */
-import { PH_CAT_OTHER_ID } from "../../data/intlLayerShared";
+import { PH_CAT_OTHER_ID, lineWidthByCatValues } from "../../data/intlLayerShared";
 import type { L3, PhCat, PhCatGetter, PhField, PhLayerSpec, PhNote, PhPart } from "../../data/intlLayerShared";
 import type { AtDataKey } from "./keys";
 import type { LayerSourceInfo } from "../../data/layerSourceInfo";
@@ -616,7 +616,7 @@ export const AT_DATA_SPECS: readonly AtLayerSpec[] = [
   {
     key: "atMotorways", file: "at_motorways.pmtiles", sourceId: "at-motorways", srcMinzoom: 5, srcMaxzoom: 14, color: "#ef4614", count: 15_180,
     parts: [
-      line("at-motorways-line", "lines", 5, mapGetter("category", { "Bundesstraße A": "Bundesstraße A", "Bundesstraße R": "Bundesstraße R" }), { lineWidth: { autobahn: [1.4, 2.4], schnell: [1.1, 2] } }),
+      line("at-motorways-line", "lines", 5, mapGetter("category", { "Bundesstraße A": "Bundesstraße A", "Bundesstraße R": "Bundesstraße R" }), { lineWidth: lineWidthByCatValues(MOTORWAY_CATS, { autobahn: [1.4, 2.4], schnell: [1.1, 2] }) }),
       point("at-motorways-toll-circle", "toll_stations", 5, constGetter("toll")),
       point("at-motorways-rest-circle", "rest_areas", 5, mapGetter("type", { Raststation: "Raststation", Rastplatz: "Rastplatz" })),
     ],
@@ -952,7 +952,7 @@ export const AT_DATA_SPECS: readonly AtLayerSpec[] = [
   },
   {
     key: "atAerialways", file: "at_aerialways.pmtiles", sourceId: "at-aerialways", srcMinzoom: 7, srcMaxzoom: 14, color: "#d749c7", count: 2_346,
-    parts: [line("at-aerialways-line", "lines", 7, mapGetter("category", { Kabinenumlaufseilbahn: "Kabinenumlaufseilbahn", Personenseilbahn: "Personenseilbahn", Sessellift: "Sessellift", Schlepplift: "Schlepplift", "Schrägaufzug": "Schrägaufzug", Seilrutsche: "Seilrutsche" }), { lineWidth: { gondola: [1.2, 2], aerial: [1.2, 2], chair: [1, 1.8], drag: [0.7, 1.3], incline: [0.8, 1.4], zipline: [0.6, 1.1] } })],
+    parts: [line("at-aerialways-line", "lines", 7, mapGetter("category", { Kabinenumlaufseilbahn: "Kabinenumlaufseilbahn", Personenseilbahn: "Personenseilbahn", Sessellift: "Sessellift", Schlepplift: "Schlepplift", "Schrägaufzug": "Schrägaufzug", Seilrutsche: "Seilrutsche" }), { lineWidth: lineWidthByCatValues(AERIAL_CATS, { gondola: [1.2, 2], aerial: [1.2, 2], chair: [1, 1.8], drag: [0.7, 1.3], incline: [0.8, 1.4], zipline: [0.6, 1.1] }) })],
     cats: AERIAL_CATS,
     title: { props: ["name"], fallback: l3("纜車", "Aerial lift", "索道") },
     fields: [...GD_FIELDS],

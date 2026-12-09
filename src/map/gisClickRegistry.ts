@@ -64,6 +64,12 @@ const MAPCHALLENGE_DAY23_CLICK_LAYERS: GisLayerEntry[] = [
   { layers: ["mapchallenge-day23-taste-gb-circle-r5", "mapchallenge-day23-taste-gb-circle-r7"], type: "mapchallengeDay23TasteGb" },
   { layers: ["mapchallenge-day23-taste-jp-circle-r5", "mapchallenge-day23-taste-jp-circle-r7"], type: "mapchallengeDay23TasteJp" },
 ];
+/** 30 天地圖挑戰 Day 15 Inside Out：H3 r8 全島網格面（有值的面＋未涵蓋斜線都要點得到；人類層每格都有值、沒有斜線）；放在 Day 4 網格面旁 */
+const MAPCHALLENGE_DAY15_CLICK_LAYERS: GisLayerEntry[] = [
+  { layers: ["mapchallenge-day15-quadrant-fill", "mapchallenge-day15-quadrant-hatch"], type: "mapchallengeDay15Quadrant" },
+  { layers: ["mapchallenge-day15-human-fill"], type: "mapchallengeDay15Human" },
+  { layers: ["mapchallenge-day15-eco-fill", "mapchallenge-day15-eco-hatch"], type: "mapchallengeDay15Eco" },
+];
 const MAPCHALLENGE_DAY21_CLICK_LAYERS: GisLayerEntry[] = [
   { layers: ["mapchallenge-day21-osm-roads-line"], type: "mapchallengeDay21OsmRoads" },
 ];
@@ -798,6 +804,9 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   { layers: ["wra-disaster-cctv-circle", "wra-disaster-cctv-glow"], type: "wraDisasterCctv" },
   { layers: ["broadcast-transmitters-circle", "broadcast-transmitters-glow"], type: "broadcastTransmitters" },
   { layers: ["landslide-event-catalog-fill", "landslide-event-catalog-outline"], type: "landslideEventCatalog" },
+  // 衛星植被擾動（實驗）：事件面＋花蓮地震崩塌塊（代表點 circle 由 repPointLayers 派生）
+  { layers: ["opera-dist-events-fill", "opera-dist-events-outline"], type: "operaDistEvents" },
+  { layers: ["opera-dist-quake-fill", "opera-dist-quake-outline"], type: "operaDistQuake" },
   { layers: ["pollution-control-zones-fill", "pollution-control-zones-outline"], type: "pollutionControlZones" },
   // G53 批 2／3：TEDS 點源工廠先、1 km 網格次之、5 km 網格最後
   { layers: ["teds-point-source-facilities-circle", "teds-grid-emissions-fill", "teds-grid-emissions-5km-fill"], type: "tedsGridEmissions" },
@@ -878,6 +887,7 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   { layers: ["mapchallenge-day04-overlap-fill"], type: "mapchallengeDay04Overlap" },
   { layers: ["mapchallenge-day04-facility-fill"], type: "mapchallengeDay04Facility" },
   { layers: ["mapchallenge-day04-population-fill"], type: "mapchallengeDay04Population" },
+  ...MAPCHALLENGE_DAY15_CLICK_LAYERS,
   // 🌊 30 天地圖挑戰 Day 5 視野（模擬面板，線；±5px bbox 命中）：最長連續海景在上、路段在下
   { layers: ["mapchallenge-day05-sea-view-runs-line"], type: "mapchallengeDay05SeaViewRuns" },
   { layers: ["mapchallenge-day05-sea-view-line"], type: "mapchallengeDay05SeaView" },

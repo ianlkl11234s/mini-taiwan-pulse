@@ -1500,5 +1500,12 @@
   "layer.freewayGantryReplay": "国道速度リプレイ",
   "layer.stormDrainage": "雨水下水道（実寸の管径）",
   "layer.freewayCmsReplay": "国道情報板リプレイ",
-  "layer.roadExcavation": "道路掘削工事"
+  "layer.roadExcavation": "道路掘削工事",
+  "layer.mapchallengeDay15Human": "人間活動の強さ",
+  "layer.mapchallengeDay15Eco": "森林生息地の完全性",
+  "layer.mapchallengeDay15Quadrant": "4 象限と接触帯",
+  "layer.operaDistAnnual": "年間植生攪乱（NASA OPERA）",
+  "layer.operaDistAlert": "日次植生攪乱アラート（NASA OPERA）",
+  "layer.operaDistEvents": "台湾全域の植生攪乱イベント（NASA OPERA）",
+  "layer.operaDistQuake": "花蓮 0403 地震の崩壊と回復"
 }

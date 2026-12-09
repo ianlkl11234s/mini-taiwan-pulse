@@ -7,9 +7,10 @@
  *  2. 反向：登記簿裡出現、但 manifest 已沒有的圖層 key 一律失敗——網站刪層或改名時登記要同步，
  *     否則更新清單、變更紀錄會對到不存在的圖層，殘留只會靜默累積。
  *
- * 讀取位置：env PULSE_DATA_ROOT 優先；否則 owner 模式（npm run test:owner）讀隔壁 ../pulse-data 主 checkout。
- * 在 .worktrees/<x> 裡跑時預設路徑會解到 .worktrees/pulse-data（不存在 → skip），所以 worktree 內請帶 PULSE_DATA_ROOT。
- * CI 沒有 pulse-data：未設 env 且非 owner 模式 → skip；env 指到的位置沒有 registry/ → 直接報錯（避免設錯路徑卻靜默略過）。
+ * 讀取位置：env PULSE_DATA_ROOT 優先；否則 owner 模式（npm run test:owner）讀隔壁 ../pulse-data 主 checkout；
+ * 在 .worktrees/<x> 裡用 git common dir 找回主 checkout 再取隔壁（scripts/research/find-pulse-data.mjs）。
+ * CI 沒有 pulse-data：未設 env 且非 owner 模式 → skip；env／owner 模式下找不到 registry/ → 直接報錯（避免靜默略過）。
+ * `npm run verify` 在本機找得到 pulse-data 時會自動以 owner 模式跑本檔（scripts/dev/check-registry-coverage.mjs）。
  *
  * 不加 YAML 依賴：只解析 `pulse_layers:` 的 flow（[a, b]，可跨行）與 block（- a）兩種寫法，和 `_no_upstream.yaml` 的 `- layer: x`。
  *
@@ -20,8 +21,10 @@
 import { describe, expect, it } from "vitest";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { loadAllPacks } from "../../countries/packs";
 import { LAYER_MANIFEST } from "../layerManifest";
 import { OWNER_TESTS } from "../../test/ownerAssets";
+import { findPulseDataRoot } from "../../../scripts/research/find-pulse-data.mjs";
 import {
   BASELINE_FILE,
   DERIVED_FILES,
@@ -34,18 +37,17 @@ import {
 } from "../../../scripts/research/layer-warehouse-status.mjs";
 
 function resolveRegistryDir(): string | null {
-  const envRoot = process.env.PULSE_DATA_ROOT;
-  if (envRoot) {
-    const dir = resolve(envRoot, "registry");
-    if (!existsSync(dir)) throw new Error(`PULSE_DATA_ROOT does not contain registry/: ${dir}`);
-    return dir;
-  }
-  if (!OWNER_TESTS) return null;
-  const dir = resolve(__dirname, "../../../../pulse-data/registry");
-  return existsSync(dir) ? dir : null;
+  if (!process.env.PULSE_DATA_ROOT && !OWNER_TESTS) return null; // CI／一般 npm test：略過
+  const root = findPulseDataRoot(resolve(__dirname, "../../.."));
+  const dir = root && resolve(root, "registry");
+  if (dir && existsSync(dir)) return dir;
+  // env 或 owner 模式明確要求跑，卻找不到登記簿 → 報錯，不靜默略過
+  throw new Error(`找不到 pulse-data registry/（${dir ?? "主 checkout 隔壁的 ../pulse-data 不存在"}）；請設 PULSE_DATA_ROOT=<pulse-data checkout>`);
 }
 
 const registryDir = resolveRegistryDir();
+// 外國圖層（國家包）是執行期才併入 LAYER_MANIFEST；不載入的話外國層會被誤判成「登記簿多出來的」
+if (registryDir) await loadAllPacks();
 
 describe.skipIf(!registryDir)("layerManifest ↔ pulse-data registry coverage (owner-local)", () => {
   // describe.skipIf 仍會執行 describe 本體收集測試，所以讀檔放在 skip 判斷之後

@@ -1,11 +1,31 @@
 # Status
 
-**最後更新**：2026-12-05 v2.57.0 發版（法國 34 層、奧地利 50 層、2026 選舉活動 1,782 場、30 天地圖挑戰 Day 1／29 筆記）。最近一次發版：2026-12-05 v2.57.0（前一版 v2.56.0 於 12-04）。
+**最後更新**：2026-12-10 v2.60.0 發版（衛星植被擾動（實驗）主題、30 天地圖挑戰 Day 28 公害陳情與 Day 15 Inside Out 筆記）。最近一次發版：2026-12-10 v2.60.0（前一版 v2.59.0 於 12-08）。
 
 > 本檔只留**最近一次發版**的 checkpoint；發下一版時整段換掉，舊段移到 `docs/archive/<日期>/STATUS-history.md`。最近的歷史：[`docs/archive/2026-11-30/STATUS-history.md`](../../docs/archive/2026-11-30/STATUS-history.md)（11-17～11-29，v2.38.0～v2.49.0）、[`docs/archive/2026-11-08/STATUS-history.md`](../../docs/archive/2026-11-08/STATUS-history.md)（10-28～11-16，含 v2.37.1）、[`docs/archive/2026-10-27/STATUS-history.md`](../../docs/archive/2026-10-27/STATUS-history.md)。
 > 現況入口是 [`docs/PROJECTS.md`](../../docs/PROJECTS.md)；單一任務看 [`BACKLOG.md`](./BACKLOG.md) 對應主題群。
 
-## 2026-12-05：v2.57.0
+## 2026-12-10：v2.60.0
+
+- 範圍：develop 領先 master 的全部（#1427 衛星植被擾動（實驗）四層＋密集小面點擊修正；#1432 Day 28 公害陳情筆記；#1424 Day 15 Inside Out 筆記；#1433 圖層清單產生檔與登記契約；週巡檢 #1428／#1429／#1430；記憶 #1425／#1426／#1431）；站主 2026-12-10 回覆「幫我發版，包含最近的東西一起發」。
+- 發版前 site-sync dry-run 3,102 檔待上傳 0、S3 缺檔 0、錯誤 0；植被擾動上游 analytics #556、pulse-data #201 已合，6 個 PMTiles 已在 R2。
+- 發版後：到正式站看 Day 28、Day 15 文章與植被擾動公開兩層。Day 28 研究分支 analytics research/day28-feeling 已 push（ec86e7ee6）。
+
+## 2026-12-08：v2.59.0（已發布）
+
+- 範圍：develop 領先 master 的全部（#1417 Day 15 Inside Out 人類活動強度／森林棲地完整性／四象限與接觸帶三層；#1419 Day 15 格面積 0.66 km² 更正；#1413 Day 26 Water 颱風薔琵流域連動筆記；#1415 2026 地方選舉投開票所同票筆記；記憶／文件 #1407／#1411／#1412／#1414／#1416／#1420）；站主 2026-12-08 回覆「幫我發一版」。
+- 發版前 site-sync dry-run 3,096 檔待上傳 0、S3 缺檔 0、錯誤 0；發版後 pulse-facts 正式站 2.59.0、Day 26 與選舉同票文章 200、Day 15 資產路徑在正式站 layerCatalog chunk；Day 15 圖層未在瀏覽器目視（畫面驗收是合併前本機截圖）。
+- 發版後：Day 15 文章 #1424 已合 develop，未發版（下一版帶上，發版後到正式站看文章影片與圖）。analytics #555（格子解析度 r5–r9 評估）未合。
+- Day 15 圖層資產 mapchallenge/day15_inside_out_r8_v2.pmtiles 已在 R2；研究正本 analytics docs/topic-research/day15_inside_out/（METHODS.md、EXTENSIONS_GIANTS_TRAILS.md）。
+
+## 2026-12-06：v2.58.0（已發布）
+
+- 範圍：develop 領先 master 的全部（#1396 芬蘭 48 層；#1403 丹麥 47 層；#1408 Day 14 臺北市地下管線爆炸圖筆記；記憶／文件 #1397／#1404／#1405）；站主 2026-12-06 回覆「幫我發版」，並確認芬蘭、丹麥一起發。
+- 發版前：R2 抽查 dk_accommodation_osm、fi_worship_osm 皆 200；site-sync dry-run 檢查 3,095 檔：待上傳 0、S3 缺檔 0、錯誤 0。
+- 發版後：正式站目視 Day 14 文章（影片可播放）、芬蘭與丹麥各抽一層。寫文素材流程定為 user skill post-brief（`~/.claude-migu/skills/post-brief/`），Day 14 素材包在桌面 Pulse圖片/2026-12-06_day14-下水道寫文素材/。
+- 同日（另一條線）：分析倉庫 `20261206T051743Z`（1324 表，前一版 20261204T085809Z，新增法奧芬丹 175 表）已上 R2；registry 變更 pulse-data #199、MCP #138（國家清單 23 國＋AT／FI／DK 擴充欄位）已合；三國行政區排名待再組裝（`--derive admin`），人口分母進行中（COUNTRY-MCP-1）。
+
+## 2026-12-05：v2.57.0（已發布）
 
 - 範圍：develop 領先 master 的全部（#1390 法國 34 層；#1391 奧地利 50 層；#1398 選舉活動 1,782 場與 Day 12 附註；#1399 Day 1 選舉競選活動動畫筆記；#1400 Day 29 日本積雪動畫筆記；記憶／文件 #1389／#1393／#1394／#1395）；站主 2026-12-05 回覆「幫我發版」。
 - 發版後：正式站目視法國、奧地利國家包與選舉活動圖層點數（1,561 點）、Day 1／29 文章影片可播放。

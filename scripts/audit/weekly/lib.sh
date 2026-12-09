@@ -88,14 +88,20 @@ init_report() {
   CURRENT_STEP="init"
 }
 
+# 大 JSON 一律寫成暫存檔再用 --slurpfile 交給 jq，不放在指令參數：
+# Linux 單一參數上限約 128 KB，超過會「Argument list too long」、整份報告變空檔
+# （2026-12-09 delegate-box：probe_upstream 的 A1 結果，AUDIT-6；macOS 上限較大所以本機沒遇過）。
+
 # metrics_set <key> <JSON 值字面量，例如數字/陣列/物件字串>
 metrics_set() {
-  local key="$1" val="$2" tmp
-  tmp=$(mktemp)
-  if jq --arg k "$key" --argjson v "$val" '.[$k] = $v' "$METRICS_FILE" > "$tmp" 2>/dev/null; then
+  local key="$1" val="$2" tmp vf
+  tmp=$(mktemp); vf=$(mktemp)
+  printf '%s' "$val" > "$vf"
+  if jq --arg k "$key" --slurpfile v "$vf" '.[$k] = $v[0]' "$METRICS_FILE" > "$tmp" 2>/dev/null && [ -s "$vf" ]; then
+    rm -f "$vf"
     mv "$tmp" "$METRICS_FILE"
   else
-    rm -f "$tmp"
+    rm -f "$tmp" "$vf"
     report_error "metrics_set failed for key=${key}（value 不是合法 JSON）"
   fi
 }
@@ -108,12 +114,14 @@ metrics_set_str() {
 
 # metrics_merge <JSON 物件字串>：淺層／深層合併進總 metrics（同名 key 直接覆蓋）
 metrics_merge() {
-  local obj="$1" tmp
-  tmp=$(mktemp)
-  if jq --argjson extra "$obj" '. * $extra' "$METRICS_FILE" > "$tmp" 2>/dev/null; then
+  local obj="$1" tmp vf
+  tmp=$(mktemp); vf=$(mktemp)
+  printf '%s' "$obj" > "$vf"
+  if jq --slurpfile extra "$vf" '. * $extra[0]' "$METRICS_FILE" > "$tmp" 2>/dev/null && [ -s "$vf" ]; then
+    rm -f "$vf"
     mv "$tmp" "$METRICS_FILE"
   else
-    rm -f "$tmp"
+    rm -f "$tmp" "$vf"
     report_error "metrics_merge failed（value 不是合法 JSON 物件）"
   fi
 }
@@ -144,11 +152,9 @@ report_error_soft() {
 }
 
 write_report() {
-  local duration findings_json errors_json out_file
+  local duration out_file
   duration=$(timer_elapsed "$REPORT_START_EPOCH")
   [ -z "$duration" ] && duration=0
-  findings_json=$(jq -s '.' "$FINDINGS_FILE")
-  errors_json=$(jq -s '.' "$ERRORS_FILE")
   mkdir -p "$CACHE_DIR"
   out_file="$CACHE_DIR/${COLLECTOR_NAME}.json"
   jq -n \
@@ -156,10 +162,10 @@ write_report() {
     --arg collected_at "$(now_iso)" \
     --argjson ok "$REPORT_OK" \
     --argjson duration_sec "$duration" \
-    --argjson metrics "$(cat "$METRICS_FILE")" \
-    --argjson findings "$findings_json" \
-    --argjson errors "$errors_json" \
-    '{collector:$collector, collected_at:$collected_at, ok:$ok, duration_sec:$duration_sec, metrics:$metrics, findings:$findings, errors:$errors}' \
+    --slurpfile metrics "$METRICS_FILE" \
+    --slurpfile findings "$FINDINGS_FILE" \
+    --slurpfile errors "$ERRORS_FILE" \
+    '{collector:$collector, collected_at:$collected_at, ok:$ok, duration_sec:$duration_sec, metrics:$metrics[0], findings:$findings, errors:$errors}' \
     | redact_secrets > "$out_file"
   rm -f "$METRICS_FILE" "$FINDINGS_FILE" "$ERRORS_FILE"
   echo "$out_file"

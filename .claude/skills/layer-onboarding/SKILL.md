@@ -201,6 +201,24 @@ npm run dev
 
 ## Step 6a — Agent 查詢關卡
 
+**必做：登記條目＋更新契約**（沒寫更新契約，資料過期了沒人會知道）。`consumers.pulse_layers` 之外，條目要寫怎麼更新：
+
+```yaml
+# pulse-data registry/<datasetId>.yaml（台灣與國外圖層都要）
+consumers:
+  pulse_layers: [<layerKey>]
+processing:
+  runner: unattended   # unattended／needs_geocode／needs_manual_download／needs_secret／manual／needs_domestic_ip
+freshness:
+  detect: <偵測方式>   # 能自動偵測來源有沒有更新；沒辦法就寫 none
+  cadence: monthly     # 更新頻率
+  # detect: none 時改寫理由與複查週期（缺一不可）：
+  # static_reason: 來源一次性釋出、無更新機制
+  # recheck: yearly    # monthly／quarterly／yearly／frozen
+```
+
+新增／刪除圖層後跑 `npm run gen:layer-registry-keys` 重產 `src/data/layerRegistryKeys.generated.json` 並提交（CI 的 `layerRegistryKeysGenerated` 測試會擋過期）；本機 `npm run verify` 找得到 pulse-data 時會一併對照登記簿。
+
 **登記是每個新圖層的必經步驟（2026-11-06 使用者拍板）**：manifest 每個 `upstream.datasets[].datasetId` 都要在 pulse-data 有 `registry/<datasetId>.yaml`，`consumers.pulse_layers` 列出這個 layer key；資料換版或新增使用圖層時改既有條目。圖層 PR 合進 develop 後，在 pulse-data 跑 `python3 scripts/check_layer_coverage.py --from-checkout <mini checkout>` 要 exit 0（不該登記的寫進 `registry/_no_upstream.yaml` 附理由）。只登記、沒有 `warehouse` 區塊時，Agent 還查不到；要可查再走下面的入倉流程。
 
 **入倉守門（AG-13，2026-11-09）：圖層上線即入倉；做不到就標 DISPLAY_ONLY 並寫解鎖條件。** 驗收清單：

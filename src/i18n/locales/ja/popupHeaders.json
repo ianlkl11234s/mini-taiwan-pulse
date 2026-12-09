@@ -143,5 +143,10 @@
   "popupHeader.mapchallengeDay23TasteJp": "店名にみる日本の味（OSM）",
   "popupHeader.trafficAccidentsTaichungA3": "台中 A3 物損事故",
   "popupHeader.freewayGantryReplay": "国道速度リプレイ",
-  "popupHeader.freewayCmsReplay": "国道情報板リプレイ"
+  "popupHeader.freewayCmsReplay": "国道情報板リプレイ",
+  "popupHeader.mapchallengeDay15Human": "人間活動の強さ",
+  "popupHeader.mapchallengeDay15Eco": "森林生息地の完全性",
+  "popupHeader.mapchallengeDay15Quadrant": "4 象限と接触帯",
+  "popupHeader.operaDistEvents": "台湾全域の植生攪乱イベント（NASA OPERA）",
+  "popupHeader.operaDistQuake": "花蓮 0403 地震の崩壊と回復"
 }

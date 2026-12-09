@@ -490,6 +490,8 @@ export type ExpandableLayerKey =
   | "mapchallengeDay09UrbanRural"
   | "mapchallengeDay17DarkSky" | "mapchallengeDay17DarkRoads" | "mapchallengeDay17NightFall" | "mapchallengeDay17LedShare"
   | "mapchallengeDay19Complaints" | "mapchallengeDay19Potential" | "mapchallengeDay19Penalties"
+  | "mapchallengeDay15Human" | "mapchallengeDay15Eco" | "mapchallengeDay15Quadrant"
+  | "operaDistAnnual" | "operaDistAlert" | "operaDistEvents" | "operaDistQuake"
   | "mapchallengeDay21OsmRoads"
   | "mapchallengeDay23TasteTerms" | "mapchallengeDay23TasteVariants" | "mapchallengeDay23TastePlaces" | "mapchallengeDay23TasteForeign"
   | "mapchallengeDay23TasteKr" | "mapchallengeDay23TasteGb" | "mapchallengeDay23TasteJp"
@@ -1078,6 +1080,8 @@ export interface FeatureInfo {
   | "mapchallengeDay09UrbanRural"
   | "mapchallengeDay17DarkSky" | "mapchallengeDay17DarkRoads" | "mapchallengeDay17LedShare"
   | "mapchallengeDay19Complaints" | "mapchallengeDay19Potential" | "mapchallengeDay19Penalties"
+  | "mapchallengeDay15Human" | "mapchallengeDay15Eco" | "mapchallengeDay15Quadrant"
+  | "operaDistEvents" | "operaDistQuake"
   | "mapchallengeDay21OsmRoads"
   | "mapchallengeDay23TasteTerms" | "mapchallengeDay23TasteVariants" | "mapchallengeDay23TastePlaces" | "mapchallengeDay23TasteForeign"
   | "mapchallengeDay23TasteKr" | "mapchallengeDay23TasteGb" | "mapchallengeDay23TasteJp"
@@ -1465,6 +1469,20 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   mapchallengeDay19Penalties: boolean;
   /** 30 天地圖挑戰 Day 21 OSM（模擬面板，公開）：雙北＋基隆道路畫進 OpenStreetMap 的年份（PMTiles，色＝年份、寬＝道路等級） */
   mapchallengeDay21OsmRoads: boolean;
+  /** 30 天地圖挑戰 Day 15 Inside Out（模擬面板，公開）：本島 H3 r8 人類活動強度百分位 5 級（未涵蓋斜線） */
+  mapchallengeDay15Human: boolean;
+  /** 30 天地圖挑戰 Day 15 Inside Out（模擬面板，公開）：本島 H3 r8 森林棲地完整性百分位 5 級（未涵蓋斜線） */
+  mapchallengeDay15Eco: boolean;
+  /** 30 天地圖挑戰 Day 15 Inside Out（模擬面板，公開）：四象限＋接觸帶外框 */
+  mapchallengeDay15Quadrant: boolean;
+  /** 衛星植被擾動（實驗，模擬面板，站主限定）：NASA OPERA DIST-ANN 年度總表（GIBS 外部 raster，年份選單） */
+  operaDistAnnual: boolean;
+  /** 衛星植被擾動（實驗，模擬面板，站主限定）：NASA OPERA DIST-ALERT 逐日警報（GIBS 外部 raster，跟時間軸日期） */
+  operaDistAlert: boolean;
+  /** 衛星植被擾動（實驗，模擬面板，站主限定）：全台植被擾動事件面 2023–2025（DIST-ANN 整理，PMTiles＋代表點） */
+  operaDistEvents: boolean;
+  /** 衛星植被擾動（實驗，模擬面板，站主限定）：花蓮 0403 地震崩塌塊恢復級距＋太魯閣 Sentinel-2 前／後／現在影像 */
+  operaDistQuake: boolean;
   /** 30 天地圖挑戰 Day 23 味覺（模擬面板，公開）：店名含某小吃詞的登記餐飲店家數（H3 六角格彙總，選單選詞，半徑依家數） */
   mapchallengeDay23TasteTerms: boolean;
   /** 30 天地圖挑戰 Day 23 味覺（模擬面板，公開）：同物異字三組的店名寫法分布（H3 六角格彙總，色＝寫法，半徑依家數） */
