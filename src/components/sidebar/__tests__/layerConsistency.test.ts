@@ -393,7 +393,8 @@ describe("manifest 完整性：必要欄有真值", () => {
       problems,
       `這些 manifest entry 的欄位是空殼：\n  ${problems.join("\n  ")}\n` +
       `→ 去 src/data/layerManifest.ts 補真值。欄位「不存在」由 tsc 擋（TS2741），` +
-      `本條擋的是「填了但等於沒填」。`,
+      `本條擋的是「填了但等於沒填」。\n` +
+      `新圖層另須在 pulse-data registry 建條目並寫更新契約（runner／detect／cadence 或 recheck），見 CLAUDE.md §5b。`,
     ).toEqual([]);
   });
 });

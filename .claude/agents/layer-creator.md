@@ -65,6 +65,8 @@ tools: Read, Write, Edit, Grep, Glob, Bash
 11. **Bash** `npx vite-node scripts/preprocess/dump-layer-golden.ts` 後
     `git diff src/data/__tests__/__fixtures__/layer-golden/` ——
     **只有新 key 那幾行該動**；既有層出現 diff 就是回歸，回去修程式
+12. **Bash** `npm run gen:layer-registry-keys`，把更新後的 `src/data/layerRegistryKeys.generated.json` 一併提交（否則 CI 紅）
+13. **登記簿（必做）**：新圖層要在 pulse-data 登記簿建條目並寫更新契約，欄位範例見 `layer-onboarding` Step 6a：`processing.runner`（unattended／needs_geocode／needs_manual_download／needs_secret／manual／needs_domestic_ip）、`freshness.detect`、`freshness.cadence`；`detect: none` 要寫 `freshness.static_reason`＋`freshness.recheck`（monthly／quarterly／yearly／frozen）。你不改 pulse-data，回報「需要什麼條目」給主 agent
 
 **條件觸點**（不是每層都要，判斷不了就問用戶）：
 分類 ≥ 2 色 → `src/components/legend/<domain>Legends.tsx` 寫 sub-component（**i18n**：文字放 `legend.<domain>.json` 用 `t()`、類別名用 `enumLabel`，標題可借圖層名 `localizeLayerName`；不要寫死中文。範例看同檔既有圖例）（依主題挑檔）＋ `LegendPanel.tsx` 的 `LEGEND_REGISTRY`；
