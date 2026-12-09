@@ -1503,5 +1503,9 @@
   "layer.roadExcavation": "Road Excavation Works",
   "layer.mapchallengeDay15Human": "Human Activity Intensity",
   "layer.mapchallengeDay15Eco": "Forest Habitat Integrity",
-  "layer.mapchallengeDay15Quadrant": "Quadrants & Contact Zone"
+  "layer.mapchallengeDay15Quadrant": "Quadrants & Contact Zone",
+  "layer.operaDistAnnual": "Annual Vegetation Disturbance (NASA OPERA)",
+  "layer.operaDistAlert": "Daily Vegetation Disturbance Alert (NASA OPERA)",
+  "layer.operaDistEvents": "Vegetation Disturbance Events (NASA OPERA)",
+  "layer.operaDistQuake": "Hualien 0403 Quake Landslides & Recovery"
 }

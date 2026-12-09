@@ -318,6 +318,8 @@ export const LAYER_SOURCE_INFO_DATA: Record<string, LayerSourceInfo> = extensibl
   ooklaFixedTaiwan: { org: "Ookla Open Data", license: "CC BY-NC-SA 4.0", url: "https://github.com/teamookla/ookla-open-data", asOf: "2026-Q1", attribution: [{ key: "legend.energy.ooklaNote2" }], from: "legend" },
   ooklaMobilePerformance: { org: "Ookla Open Data", license: "CC BY-NC-SA 4.0", url: "https://github.com/teamookla/ookla-open-data", asOf: "2026-Q1", attribution: [{ key: "legend.energy.ooklaNote2" }], from: "catalog" },
   ooklaMobileTaiwan: { org: "Ookla Open Data", license: "CC BY-NC-SA 4.0", url: "https://github.com/teamookla/ookla-open-data", asOf: "2026-Q1", attribution: [{ key: "legend.energy.ooklaNote2" }], from: "legend" },
+  operaDistEvents: { org: "NASA OPERA（JPL）DIST-ANN v1", license: "NASA 地球科學資料，公開免費使用", url: "https://www.jpl.nasa.gov/go/opera/products/dist-product/", from: "catalog" },
+  operaDistQuake: { org: "NASA OPERA（JPL）DIST-ANN v1；ESA Copernicus Sentinel-2 L2A", license: "NASA 地球科學資料公開免費；Copernicus 免費開放，需標示 Contains modified Copernicus Sentinel data", url: "https://www.jpl.nasa.gov/go/opera/products/dist-product/", from: "catalog" },
   openFishingLocations: { org: { "zh-TW": "海洋委員會海洋保育署", en: { key: "enum.atlasOrg.oca" }, ja: { key: "enum.atlasOrg.oca" } }, license: { key: "popup.environmentLayer.licenseGov" }, from: "legend" },
   osmBridgeCarriers: { org: "OpenStreetMap contributors", license: "ODbL 1.0", url: "https://www.openstreetmap.org/copyright", attribution: ["© OpenStreetMap contributors"], from: "legend" },
   osmBridgeFootprints: { org: "OpenStreetMap contributors", license: "ODbL 1.0", url: "https://www.openstreetmap.org/copyright", attribution: ["© OpenStreetMap contributors"], from: "legend" },

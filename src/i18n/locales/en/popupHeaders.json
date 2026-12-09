@@ -146,5 +146,7 @@
   "popupHeader.freewayCmsReplay": "Freeway Message Signs Replay",
   "popupHeader.mapchallengeDay15Human": "Human Activity Intensity",
   "popupHeader.mapchallengeDay15Eco": "Forest Habitat Integrity",
-  "popupHeader.mapchallengeDay15Quadrant": "Quadrants & Contact Zone"
+  "popupHeader.mapchallengeDay15Quadrant": "Quadrants & Contact Zone",
+  "popupHeader.operaDistEvents": "Vegetation Disturbance Events (NASA OPERA)",
+  "popupHeader.operaDistQuake": "Hualien 0403 Quake Landslides & Recovery"
 }

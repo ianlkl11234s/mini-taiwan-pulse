@@ -15,6 +15,30 @@ CACHE_DIR="$REPO_ROOT/.claude/.cache/weekly-audit"
 mkdir -p "$CACHE_DIR"
 cd "$REPO_ROOT"
 
+# ---- 沒有 .env 的主機（delegate-box 排程）：改讀主機設定檔，把名稱對應成各收集器讀的名稱 ----
+# 本機開發有 .env 時完全不走這段。只 export、絕不 echo 值；已經有值的不覆蓋。
+# 對應：唯讀 DB 連線、S3 金鑰、R2（rclone 的 r2: remote 用環境變數設定，不寫 rclone.conf）。
+HOST_ENV="${PULSE_AUDIT_ENV:-$HOME/.config/pulse-patrol/env}"
+if [ ! -f "$REPO_ROOT/.env" ] && [ -f "$HOST_ENV" ]; then
+  set -a
+  # shellcheck disable=SC1090
+  . "$HOST_ENV" >/dev/null 2>&1
+  set +a
+  export SUPABASE_DB_URL="${SUPABASE_DB_URL:-${SUPABASE_DB_URL_CLOUD_AGENT_RO:-}}"
+  export S3_ACCESS_KEY="${S3_ACCESS_KEY:-${AWS_ACCESS_KEY_ID:-}}"
+  export S3_SECRET_KEY="${S3_SECRET_KEY:-${AWS_SECRET_ACCESS_KEY:-}}"
+  export S3_REGION="${S3_REGION:-${AWS_DEFAULT_REGION:-}}"
+  export S3_BUCKET="${S3_BUCKET:-}"
+  if [ -n "${R2_ACCESS_KEY_ID:-}" ] && [ -n "${R2_ENDPOINT:-}" ] && [ -z "${RCLONE_CONFIG_R2_TYPE:-}" ]; then
+    export RCLONE_CONFIG_R2_TYPE=s3 RCLONE_CONFIG_R2_PROVIDER=Cloudflare
+    export RCLONE_CONFIG_R2_ACCESS_KEY_ID="$R2_ACCESS_KEY_ID"
+    export RCLONE_CONFIG_R2_SECRET_ACCESS_KEY="${R2_SECRET_ACCESS_KEY:-}"
+    export RCLONE_CONFIG_R2_ENDPOINT="$R2_ENDPOINT"
+    export R2_ENDPOINT_URL="${R2_ENDPOINT_URL:-$R2_ENDPOINT}"  # collect_storage 用它遮蔽輸出
+  fi
+  echo "env  沒有 .env，改讀主機設定檔（$(basename "$HOST_ENV")）"
+fi
+
 SKIP_NETWORK=0
 ONLY=""
 while [ $# -gt 0 ]; do
