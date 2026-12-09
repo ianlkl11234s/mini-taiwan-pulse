@@ -22,6 +22,7 @@ session 收尾（→ `.claude/memory/STATUS.md`）、一次性稽核（→ `docs
 | [2026-W38](2026-W38.md) | 39 GB | 657 表 / 32 GB | 9.96 GB / US$0.25 | 40（snapshot） | 待人工判讀 | 未完成全資產 sweep | 待引用核對 | 0 | 見報告 |
 | [2026-W49](2026-W49.md) | 40 GB | 815 表 / 34 GB | blocked（listing 逾時）；R2 70.1 GB | ≥40（LIMIT 上限，11-17 reset） | 9 | 0（1 筆暫時性） | 184 / 3.92 GB（含國家包誤報，實約 69 / 1.1 GB） | 3 | 14 |
 | [2026-W49 VM 複查](2026-W49-vm.md) | blocked | blocked | blocked | blocked | blocked | 0（1 筆收集器誤報） | blocked | 0（僅可驗範圍） | 9 |
+| [2026-W50](2026-W50.md) | 40 GB | 837 表 / 34 GB | 62.64 GB（deploy-assets）/ US$1.57；R2 86.4 GB（2 bucket） | blocked | blocked（A1 收集器失效） | 0（1 筆誤報） | blocked | 0（僅可驗範圍） | 8 |
 
 ## 怎麼讀報告
 
