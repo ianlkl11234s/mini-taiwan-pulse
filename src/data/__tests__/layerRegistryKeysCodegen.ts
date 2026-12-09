@@ -14,7 +14,7 @@ export const REGEN_COMMAND = "npm run gen:layer-registry-keys";
 /** 先載入全部國家包（外國圖層是執行期才併入 LAYER_MANIFEST），再輸出完整清單。 */
 export async function renderLayerRegistryKeys(): Promise<string> {
   await loadAllPacks();
-  const rows = Object.values(LAYER_MANIFEST)
+  const rows = (Object.values(LAYER_MANIFEST) as { key: string; country?: string; upstream?: { datasets?: { datasetId: string }[] } }[])
     .map((e) => ({
       key: e.key,
       country: e.country ?? "TW",
