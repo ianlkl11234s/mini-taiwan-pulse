@@ -50,6 +50,7 @@ import { TransitReachGridLegend, TransitReachPlaybackLegend } from "./legend/tra
 import { FreewayTdcsSimLegend } from "./legend/freewayTdcsSimLegends";
 import { MapchallengeFacilityLegend, MapchallengeDay19ComplaintsLegend, MapchallengeDay19PotentialLegend, MapchallengeDay19PenaltiesLegend, MapchallengeDay21OsmRoadsLegend, MapchallengeDay23TasteTermsLegend, MapchallengeDay23TastePlacesLegend, MapchallengeDay23TasteForeignLegend, MapchallengeDay23TasteIntlLegend, MapchallengeDay23TasteVariantsLegend, MapchallengeOverlapLegend, MapchallengePopulationLegend, MapchallengeScaleTcChLegend, MapchallengeSeaViewLegend, MapchallengeSeaViewRunsLegend, MapchallengeDay06CoastLegend, MapchallengeDay06LighthousesLegend, MapchallengeDay06Taipei1932Legend, MapchallengeDay06Temples1921Legend, MapchallengeDay08AccessLegend, MapchallengeDay08ParksLegend, MapchallengeDay08Plan1955Legend, MapchallengeDay08SitesLegend, MapchallengeDay09UrbanRuralLegend, MapchallengeDay17DarkRoadsLegend, MapchallengeDay17DarkSkyLegend, MapchallengeDay17NightFallLegend, MapchallengeDay17LedShareLegend } from "./legend/mapchallengeLegends";
 import { MapchallengeDay15EcoLegend, MapchallengeDay15HumanLegend, MapchallengeDay15QuadrantLegend } from "./legend/mapchallengeDay15Legends";
+import { OperaDistAlertLegend, OperaDistAnnualLegend, OperaDistEventsLegend, OperaDistQuakeLegend } from "./legend/operaDistLegends";
 import { mapchallengeDay21YearAt } from "../data/mapchallengeDay21Types";
 import { TransitAccessGridLegend, TransitAccessPlaybackLegend } from "./legend/transitAccessLegends";
 import { FreewayGantryReplayLegend } from "./legend/freewayGantryReplayLegends";
@@ -300,6 +301,10 @@ export const LEGEND_REGISTRY: LegendEntry[] = slottedList<LegendEntry>("legends"
   { id: "mapchallengeDay15Human", render: ({ isDark }) => <MapchallengeDay15HumanLegend isDark={isDark} /> },
   { id: "mapchallengeDay15Eco", render: ({ isDark }) => <MapchallengeDay15EcoLegend isDark={isDark} /> },
   { id: "mapchallengeDay15Quadrant", render: ({ overlayParams, embedded }) => <MapchallengeDay15QuadrantLegend contact={embedded ? (overlayParams.mapchallengeDay15QuadrantContact ?? 1) !== 0 : undefined} /> },
+  { id: "operaDistAnnual", render: () => <OperaDistAnnualLegend /> },
+  { id: "operaDistAlert", render: () => <OperaDistAlertLegend /> },
+  { id: "operaDistEvents", render: () => <OperaDistEventsLegend /> },
+  { id: "operaDistQuake", render: () => <OperaDistQuakeLegend /> },
   { id: "mapchallengeDay21OsmRoads", render: ({ isDark, overlayParams, embedded }) => <MapchallengeDay21OsmRoadsLegend isDark={isDark} year={embedded ? mapchallengeDay21YearAt(overlayParams.mapchallengeDay21OsmRoadsYear) : undefined} newOnly={embedded ? (overlayParams.mapchallengeDay21OsmRoadsNewOnly ?? 0) !== 0 : undefined} /> },
   { id: "mapchallengeDay23TasteTerms", render: ({ isDark, overlayParams, embedded }) => <MapchallengeDay23TasteTermsLegend isDark={isDark} termIdx={embedded ? (overlayParams.mapchallengeDay23TasteTermsTermIdx ?? 0) : undefined} scale={embedded ? (overlayParams.mapchallengeDay23TasteTermsScale ?? 1) : undefined} /> },
   { id: "mapchallengeDay23TasteVariants", render: ({ isDark, overlayParams, embedded }) => <MapchallengeDay23TasteVariantsLegend isDark={isDark} groupIdx={embedded ? (overlayParams.mapchallengeDay23TasteVariantsGroupIdx ?? 0) : undefined} scale={embedded ? (overlayParams.mapchallengeDay23TasteVariantsScale ?? 1) : undefined} /> },

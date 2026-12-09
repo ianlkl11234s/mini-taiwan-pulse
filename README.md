@@ -30,11 +30,11 @@
 
 | 項目 | 數量 | 來源 |
 |---|---:|---|
-| manifest 登記的 layer key | 2657（資料路徑 A 233／B 189／C 74／D 2161；含 19 個延後載入的國家包 1002 key） | `LAYER_MANIFEST` |
+| manifest 登記的 layer key | 2661（資料路徑 A 233／B 191／C 74／D 2163；含 19 個延後載入的國家包 1002 key） | `LAYER_MANIFEST` |
 | 側欄主題 | 382 個，分 6 大分類 | `THEMES` + `LAYER_MACRO_GROUPS` |
 | 側欄圖層開關（不重複 key） | 2352 | `THEMES` 內的圖層 |
 | 站主限定圖層 | 95 | `GATED_LAYERS` |
-| Agent 倉庫可分析（L2） | 1910／2657（倉庫 20261201T080321Z） | [`layer-status-summary.md`](docs/features/general-analysis/layer-status-summary.md)（腳本產生） |
+| Agent 倉庫可分析（L2） | 1910／2661（倉庫 20261201T080321Z） | [`layer-status-summary.md`](docs/features/general-analysis/layer-status-summary.md)（腳本產生） |
 
 六大分類（主題數／圖層開關數）：基準 22／99、移動與城市 80／745、公共生活 102／417、安全與治理 58／283、環境與資源 115／712、情報 5／96。
 側欄目錄的登記不等於正式站全部可見：統計比較由 build flag `VITE_STATISTICS_COMPARISONS_ENABLED` 控制，站主限定圖層對一般訪客顯示鎖頭、不下載資料。

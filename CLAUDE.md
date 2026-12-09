@@ -50,6 +50,8 @@ RPC >1s 或 >10k rows 必套 pre-aggregate → [`docs/supabase-optimization.md`]
 圖層 UX 四鐵則（opacity / 圖例 / popup / select）→ development-rules §4a + layer-onboarding Step 3-4
 
 ### 5b. 新資料層 Agent 查詢關卡
+新圖層必須在 pulse-data 登記簿建條目，並寫更新契約（`processing.runner`、`freshness.detect`／`cadence`；`detect: none` 要寫 `static_reason` 與 `recheck`），台灣與國外圖層都適用；`src/data/layerRegistryKeys.generated.json`（`npm run gen:layer-registry-keys`）是 pulse-data CI 比對用的精確圖層清單，增刪圖層要重產。
+
 新圖層：在 pulse-data registry 有 warehouse 區塊、並經發包與組裝上線（ADR-0023，流程見 layer-onboarding）即為 L2 可分析，詳見 [PLAN-warehouse-20260926](./docs/features/general-analysis/PLAN-warehouse-20260926.md)。系統驗收以已接受來源版本為基準，確認查詢與計算忠實使用原座標；來源定位的真實世界限制要標示，但不因一般不確定性反覆重審既有資料。地圖可見不等於分析可用；純展示、權利或幾何受限者明標 `DISPLAY_ONLY`／HOLD 與解鎖條件。
 
 ### 6. 動態圖層時間訂閱（⚠️ 強制）
