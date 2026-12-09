@@ -1,11 +1,17 @@
 # Status
 
-**最後更新**：2026-12-08 v2.59.0 發版（30 天地圖挑戰 Day 15 Inside Out 三圖層、Day 26 颱風薔琵筆記、2026 選舉投開票所同票筆記）。最近一次發版：2026-12-08 v2.59.0（前一版 v2.58.0 於 12-06）。
+**最後更新**：2026-12-10 v2.60.0 發版（衛星植被擾動（實驗）主題、30 天地圖挑戰 Day 28 公害陳情與 Day 15 Inside Out 筆記）。最近一次發版：2026-12-10 v2.60.0（前一版 v2.59.0 於 12-08）。
 
 > 本檔只留**最近一次發版**的 checkpoint；發下一版時整段換掉，舊段移到 `docs/archive/<日期>/STATUS-history.md`。最近的歷史：[`docs/archive/2026-11-30/STATUS-history.md`](../../docs/archive/2026-11-30/STATUS-history.md)（11-17～11-29，v2.38.0～v2.49.0）、[`docs/archive/2026-11-08/STATUS-history.md`](../../docs/archive/2026-11-08/STATUS-history.md)（10-28～11-16，含 v2.37.1）、[`docs/archive/2026-10-27/STATUS-history.md`](../../docs/archive/2026-10-27/STATUS-history.md)。
 > 現況入口是 [`docs/PROJECTS.md`](../../docs/PROJECTS.md)；單一任務看 [`BACKLOG.md`](./BACKLOG.md) 對應主題群。
 
-## 2026-12-08：v2.59.0
+## 2026-12-10：v2.60.0
+
+- 範圍：develop 領先 master 的全部（#1427 衛星植被擾動（實驗）四層＋密集小面點擊修正；#1432 Day 28 公害陳情筆記；#1424 Day 15 Inside Out 筆記；#1433 圖層清單產生檔與登記契約；週巡檢 #1428／#1429／#1430；記憶 #1425／#1426／#1431）；站主 2026-12-10 回覆「幫我發版，包含最近的東西一起發」。
+- 發版前 site-sync dry-run 3,102 檔待上傳 0、S3 缺檔 0、錯誤 0；植被擾動上游 analytics #556、pulse-data #201 已合，6 個 PMTiles 已在 R2。
+- 發版後：到正式站看 Day 28、Day 15 文章與植被擾動公開兩層。Day 28 研究分支 analytics research/day28-feeling 已 push（ec86e7ee6）。
+
+## 2026-12-08：v2.59.0（已發布）
 
 - 範圍：develop 領先 master 的全部（#1417 Day 15 Inside Out 人類活動強度／森林棲地完整性／四象限與接觸帶三層；#1419 Day 15 格面積 0.66 km² 更正；#1413 Day 26 Water 颱風薔琵流域連動筆記；#1415 2026 地方選舉投開票所同票筆記；記憶／文件 #1407／#1411／#1412／#1414／#1416／#1420）；站主 2026-12-08 回覆「幫我發一版」。
 - 發版前 site-sync dry-run 3,096 檔待上傳 0、S3 缺檔 0、錯誤 0；發版後 pulse-facts 正式站 2.59.0、Day 26 與選舉同票文章 200、Day 15 資產路徑在正式站 layerCatalog chunk；Day 15 圖層未在瀏覽器目視（畫面驗收是合併前本機截圖）。
