@@ -205,6 +205,7 @@
 10. **派工 prompt 明寫「連正式庫只能用既有授權入口，沒有就停下回報」**：worker 自寫腳本讀環境設定檔取連線字串＝繞過 secret-guard。→ [INCIDENTS 2026-11-24](../.claude/memory/INCIDENTS.md)
 11. **release 分支直接進 master 的發版，合回 develop 後跑 `npm run check:changelog`**：同時合入的 PR 條目可能被 git 併進已發布段落，要搬回 Unreleased。→ [INCIDENTS 2026-11-24](../.claude/memory/INCIDENTS.md)
 12. **`npm run merge:develop` 解完衝突後不會自動 commit**，要自己補 commit 再跑 `tsc -b`。→ [INCIDENTS 2026-11-24](../.claude/memory/INCIDENTS.md)
+13. **套件升級的證據要到瀏覽器裡量**：mapbox-gl 3.26 起 PMTiles 圖層無聲消失（0 要素），tsc／build／測試全綠；Vite 8 字串改輸出反引號，讓版號檢查誤報。→ [INCIDENTS 2026-12-10](../.claude/memory/INCIDENTS.md)、BACKLOG DEP-1
 
 ## 10. 過時文件索引（2026-10-16）
 

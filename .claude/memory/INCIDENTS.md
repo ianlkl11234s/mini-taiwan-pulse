@@ -8,6 +8,12 @@
 
 ---
 
+## 2026-12-10 套件升級三則：mapbox-gl 新版 PMTiles 無聲消失、Vite 8 版號反引號、TS 6 讓慢測試超時
+
+- **mapbox-gl 3.26 起 PMTiles 圖層畫不出任何要素，而且沒有錯誤訊息**。現象：Dependabot #1440 想把 lock 從 3.18.1 升到 3.27.0（在原 `<3.28` 範圍內），tsc、build、單元測試全過；本機 dev 開基礎建設 24 層，`queryRenderedFeatures` 數到 0（3.18.1／3.22／3.25 都是 376,730）。3.25 能畫，但交通面圖層的透明度和現在不同。根因未查（mapbox-pmtiles 2026-02 後停更，依賴 mapbox 內部 API；3.28 起連 `Style.getSourceType` 都拿掉）。對策：#1445 把範圍收到 `>=3.9.0 <3.19.0`、dependabot 略過 `>=3.19.0`；後續 BACKLOG DEP-1。**教訓：地圖引擎升級的證據只能是瀏覽器裡的要素數或截圖，型別檢查與 build 全綠不代表圖層畫得出來。**
+- **Vite 8 把字串常數輸出成反引號**（`` `2.60.1` ``），deploy-workers 的煙霧測試與本機 `pulse-facts` 用 `"版號"` 比對，v2.60.1 已上線卻報部署失敗。對策：#1443 改成雙引號或反引號都認；v2.60.2 部署驗證通過。
+- **TypeScript 6 合進 develop 後 `explorationBoundary` 測試逾時**：它用 TypeScript 解析整串匯入，CI 原本就要 3.8 秒（上限 5 秒），換 TS 6 後 5.0～5.3 秒，重跑仍紅；PR 上的 CI 跑 3.87 秒有過，合併後才紅。對策：#1447 只給這一個測試 20 秒上限並註明原因。教訓：PR CI 綠但耗時已逼近上限的測試，合併後可能因 runner 差異翻紅；`pr-land` 會在 base CI 紅時擋下一個合併，先修再合。
+
 ## 2026-12-04 道路挖掘：全台一天 RPC 超過 R1、代表點圖層整層不畫
 
 - **現象 1**：`get_road_excavation_day` 全台一天（約 5,800 段）在 DB 內 530–640 ms、回傳 5.4–5.7 MB，EXPLAIN 有 temp read／written 約 1,600 頁，超過 R1 冷快取 300 ms。**根因**：mig 585 在 `jsonb_agg(... ORDER BY span_id)` 裡連同整個施工範圍面一起排序，大物件進排序造成暫存溢出；前端 z7–z12 其實只畫代表點，卻拿了全部的面。**對策**：gis-platform mig 586（#285）加 `p_with_geom`：全台只拿代表點（輕量 308 ms），z≥12.5 再用畫面範圍（外擴 25%、moveend 300 ms、快取 4 組）拿面（約 100 ms）；先在只有 id／時間的 CTE 決定列，再 join 回原表組 feature，聚合內不排序。前端兩段載入 mini #1381。仍略高於 300 ms，進一步瘦身記在 BACKLOG TWL-19。
