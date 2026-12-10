@@ -1,7 +1,7 @@
 # 專案追蹤總表
 
 > **現況入口（單一入口）**：開場先讀本檔上半部（現在最該注意＋進行中／待拍板），需要細節再查 BACKLOG 對應主題群。一列一專案，只放指標，不重抄細節。
-> 最後盤點：2026-12-10 v2.60.0 發版（衛星植被擾動（實驗）主題、Day 28 公害陳情與 Day 15 Inside Out 筆記）。前次：2026-12-09 收尾（delegate-box 五條排程全啟用、收集器日報降噪 data-collectors #270、週巡檢 VM 接線 #1428／#1430）。前次：2026-12-08 v2.59.0 發版（Day 15 Inside Out 三圖層、Day 26 颱風薔琵筆記、選舉同票筆記）。前次：2026-12-06 v2.58.0（芬蘭 48 層、丹麥 47 層、Day 14 臺北市地下管線爆炸圖筆記）。
+> 最後盤點：2026-12-10 v2.60.1 發版（Codex 巡檢修正 #1376／#1392／#1406／#1418、套件升級 #1437）。前次：2026-12-10 v2.60.0 發版（衛星植被擾動（實驗）主題、Day 28 公害陳情與 Day 15 Inside Out 筆記）。前次：2026-12-09 收尾（delegate-box 五條排程全啟用、收集器日報降噪 data-collectors #270、週巡檢 VM 接線 #1428／#1430）。前次：2026-12-08 v2.59.0 發版（Day 15 Inside Out 三圖層、Day 26 颱風薔琵筆記、選舉同票筆記）。前次：2026-12-06 v2.58.0（芬蘭 48 層、丹麥 47 層、Day 14 臺北市地下管線爆炸圖筆記）。
 > 自動檢查：`npm run check:entry-docs`（規則與標記寫法見 [memory README](../.claude/memory/README.md)「入口文件自動檢查」）；期限過了要寫〔結果 YYYY-MM-DD：…〕或刪列（過期只警告、不讓 CI 紅；開場 hook 會提醒）。
 
 與其他文件的分工（mini-taiwan-pulse 是整個 Pulse 生態系的總 PM）：
@@ -59,7 +59,8 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 | 2026-12-08 | 落雷快照流失（DS-01）：站主 2026-11-30 決定改期到這天再評估；要不要批准把落雷收集間隔改成每分鐘（`LIGHTNING_EVENTS_INTERVAL=1`，收集器已在 pulse-host） | 使用者拍板 | DS-01 |
 | 2026-12-08 | 新版分析倉庫 20261201T080321Z 用滿一週無問題 → 問站主舊版 20261122T050929Z（R2 約 10 GB）要不要用 warehouse-archive 搬 S3、本機 runtime/warehouse-store-20261201（約 11 GB）要不要清 | Claude＋使用者 | WH-ARCH-1 |
 | 2026-12-09 | delegate-box 的 claude 登入會在 12-10～12-13 之間到期（12-04 執行時的警告）；到期前在 VM 跑 `claude auth login`（或 `claude setup-token`），否則每日巡檢與 review 會停 | 使用者 | FLOW-1 |
-| 2026-12-10 | S3 用量回看：日報 136 GB、週增 +101% 是含舊版本（`warehouse-archive` 約 56.8 GiB、`r2-mirror` 約 8 GiB）；舊版本 30 天過期後應回到約 95 GiB；`r2-mirror` 用途未查 | Claude | ST-3 |
+| 2026-12-09 | 巡檢紅燈修正首日：12-09 07:45 巡檢與 08:00 日報不再有 road_excavation／freeway_tdcs／metoffice_warnings 的 `upload_failed`（collectors #269 `da0b3d2` 12-08 已部署 pulse-host），也不再有 `metadata.backup_audit_log` retention 黃燈（gis-agent-system #132）；仍出現就看 reconcile log 是否讀到 cross_layer_map | Claude | — |
+| 2026-12-10 | 〔進度 2026-12-08：`warehouse-archive/` 舊版本保留 30→1 天（lifecycle 備份 collectors `docs/aws-lifecycle-backups/2026-12-08-before-warehouse-noncurrent-1d.json`），121.3 GB 舊版本已手動永久刪除、現行 2 版 22.5 GB 保留；日報 12-08 為 228 GB，預期 12-10 前後降到約 110 GB〕 S3 用量回看：日報 136 GB、週增 +101% 是含舊版本（`warehouse-archive` 約 56.8 GiB、`r2-mirror` 約 8 GiB）；舊版本 30 天過期後應回到約 95 GiB；`r2-mirror` 用途未查 | Claude | ST-3 |
 | 2026-12-01（v2.51.0 已發） | OWD-4 改公開收尾（站主 11-30 決定改公開）：同一版發布 #1277＋#1284（圖層改讀公開檔 geo/election_events_2026_20261128.geojson，11-30 已上 S3／R2 並核對大小）＋#1285（Day 12 文章，文中寫「已公開」）；gis-platform mig 572 已於 11-30 12:1x 套用（gated_layers 該列 1→0，#264 已合 main）；發版後在正式站以非站主開圖層確認可見、點數 1,542；再套 gis-platform #264 的 election_events_drop_rpc.PENDING.sql 撤 RPC。三者同版發布就不需重建 coral-private、也不用補 owner-data S3 正本；舊分支 chore/owner-data-election-rpc-drop 已被 #264 取代。私人 bucket 那份 933c38fc… 要不要刪由站主決定 〔結果 2026-12-01：v2.51.0 已含 #1277／#1284／#1285；正式站未登入開圖層可見，公開檔 1,542 點（截圖 `~/Desktop/Pulse圖片/2026-12-01_v2.51.0發布/`）；剩撤 RPC 待站主確認〕 | Claude＋使用者 | OWD-4 |
 | 下一次發版（站主拍板時機） | 〔結果 2026-12-01：v2.51.0 已發布（master 4f0501b、tag v2.51.0；`pulse-facts prod` 確認）〕〔結果 2026-12-01：v2.52.0 已發布（master dff3584、tag v2.52.0；`pulse-facts prod` 確認）〕荷蘭 38、瑞士 39、盧森堡 46 層、國家選單搜尋、同一故事圈 | Claude＋使用者 | REL-NEXT |
 | 抽驗前不要清空垃圾桶 | 泰國原始檔（analytics worktree `th-wave0-1` 的 `data/raw` 約 1.4 GB）要先抽驗 S3 `analytics-raw/` 有完整副本，確認後才可清空垃圾桶 | 使用者 | RAWARC-1 |
