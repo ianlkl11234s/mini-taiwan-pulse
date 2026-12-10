@@ -1,11 +1,17 @@
 # Status
 
-**最後更新**：2026-12-10 v2.60.0 發版（衛星植被擾動（實驗）主題、30 天地圖挑戰 Day 28 公害陳情與 Day 15 Inside Out 筆記）。最近一次發版：2026-12-10 v2.60.0（前一版 v2.59.0 於 12-08）。
+**最後更新**：2026-12-10 v2.60.1 發版（Codex 巡檢修正、套件升級 Vite 8／React 19.3）。最近一次發版：2026-12-10 v2.60.1（前一版 v2.60.0 同日）。
 
 > 本檔只留**最近一次發版**的 checkpoint；發下一版時整段換掉，舊段移到 `docs/archive/<日期>/STATUS-history.md`。最近的歷史：[`docs/archive/2026-11-30/STATUS-history.md`](../../docs/archive/2026-11-30/STATUS-history.md)（11-17～11-29，v2.38.0～v2.49.0）、[`docs/archive/2026-11-08/STATUS-history.md`](../../docs/archive/2026-11-08/STATUS-history.md)（10-28～11-16，含 v2.37.1）、[`docs/archive/2026-10-27/STATUS-history.md`](../../docs/archive/2026-10-27/STATUS-history.md)。
 > 現況入口是 [`docs/PROJECTS.md`](../../docs/PROJECTS.md)；單一任務看 [`BACKLOG.md`](./BACKLOG.md) 對應主題群。
 
-## 2026-12-10：v2.60.0
+## 2026-12-10：v2.60.1
+
+- 範圍：develop 領先 master 的全部（Codex 巡檢 #1418／#1376／#1392／#1406；記憶 #1421；Actions v7 #1295；套件升級 #1437（取代 #1297）；dependabot ignore #1439）；站主 2026-12-10 回覆「照推薦處理 #1438，然後幫我發版」。
+- 套件：TypeScript 留 5.7（typescript-eslint 只支援 <6.1）、mapbox-gl 留 3.18.1（3.28 起拿掉 Style.getSourceType，mapbox-pmtiles 會壞）、satellite.js 留 5.x（7.x 打包失敗）、pbf 4／vector-tile 2 明列；dependabot 已 ignore。#1438 關閉，mapbox-gl 3.27、TypeScript 6.0、@types/node 26 待各自開 PR 測。
+- 升級前瀏覽器驗收（本機 Vite 8 dev）：底圖、基礎建設 24 層 PMTiles、交通 61 層含火車、嵌入地圖（maplibre）正常；衛星主控台未看。
+
+## 2026-12-10：v2.60.0（已發布）
 
 - 範圍：develop 領先 master 的全部（#1427 衛星植被擾動（實驗）四層＋密集小面點擊修正；#1432 Day 28 公害陳情筆記；#1424 Day 15 Inside Out 筆記；#1433 圖層清單產生檔與登記契約；週巡檢 #1428／#1429／#1430；記憶 #1425／#1426／#1431）；站主 2026-12-10 回覆「幫我發版，包含最近的東西一起發」。
 - 發版前 site-sync dry-run 3,102 檔待上傳 0、S3 缺檔 0、錯誤 0；植被擾動上游 analytics #556、pulse-data #201 已合，6 個 PMTiles 已在 R2。
