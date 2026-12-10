@@ -3,6 +3,7 @@
  * 純函式，方便測試；UI 在 components/sidebar/LayerReleaseBlock.tsx。
  *
  * 規則：
+ * - 筆數以正本表為準；有沒座標的列時註明幾筆上圖、幾筆沒有座標
  * - 只顯示實質修改筆數（change.modified 已由發布端排除無意義的欄位抖動）
  * - 退版後顯示「第 N 版 · 已從第 M 版退回」
  * - 沒有 release 區塊 → null（不顯示這一區）
@@ -28,8 +29,14 @@ export function taipeiDate(iso: string): string {
 
 function countsOf(rows: number | null | undefined, change: LayerAssetChange | null | undefined): string | null {
   const parts: string[] = [];
-  const total = rows ?? change?.rows_after ?? null;
-  if (typeof total === "number") parts.push(`${nf.format(total)} 筆`);
+  // 筆數以正本表為準（含沒有座標的列）；成品 rows 只在發布端沒給摘要時當備援
+  const total = change?.rows_after ?? rows ?? null;
+  const noGeom = change?.rows_no_geometry;
+  if (typeof total === "number") {
+    parts.push(typeof noGeom === "number" && noGeom > 0 && noGeom <= total
+      ? `${nf.format(total)} 筆（${nf.format(total - noGeom)} 筆有座標上圖，${nf.format(noGeom)} 筆上游沒有座標）`
+      : `${nf.format(total)} 筆`);
+  }
   if (change) {
     if (typeof change.added === "number") parts.push(`新增 ${nf.format(change.added)}`);
     if (typeof change.removed === "number") parts.push(`刪除 ${nf.format(change.removed)}`);

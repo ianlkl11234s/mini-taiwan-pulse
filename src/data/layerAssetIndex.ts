@@ -51,6 +51,8 @@ export interface LayerAssetChange {
   removed?: number | null;
   /** 實質修改筆數（發布端已排除無意義的欄位抖動） */
   modified?: number | null;
+  /** 正本表裡沒有座標、所以沒畫在地圖上的筆數（0／缺＝全部有座標） */
+  rows_no_geometry?: number | null;
 }
 
 export interface LayerAssetRelease {

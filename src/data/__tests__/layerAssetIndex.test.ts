@@ -441,6 +441,14 @@ describe("v2 索引：正常、換版、退版", () => {
     });
   });
 
+  it("有沒座標的列：筆數以正本表為準，註明幾筆上圖、幾筆沒有座標", () => {
+    const release = { seq: 1, released_at: null, change: { rows_before: null, rows_after: 1821, added: null, removed: null, modified: null, rows_no_geometry: 62 } };
+    expect(describeLayerRelease(marineEntry({ rows: 1759, release }) as never)?.counts)
+      .toBe("1,821 筆（1,759 筆有座標上圖，62 筆上游沒有座標）");
+    const allMapped = { ...release, change: { ...release.change, rows_no_geometry: 0 } };
+    expect(describeLayerRelease(marineEntry({ rows: 1821, release: allMapped }) as never)?.counts).toBe("1,821 筆");
+  });
+
   it("沒有索引資料的圖層：不顯示資料版本區", async () => {
     stubCdn({ ...tw(indexText({ marine_pollution_incidents: marineEntry({}) })) });
     await loadLayerAssetIndex();

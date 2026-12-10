@@ -7863,7 +7863,7 @@ const STATIC_LAYER_MANIFEST = {
   marinePollutionIncidents: {
     key: "marinePollutionIncidents", country: "TW", section: { theme: "海洋 Marine", group: "海域環境 Marine Environment" }, ...layerName({ zh: "海洋污染事件", alt: "Marine Pollution Incidents" }), expandable: true,
     color: ATLAS_LAYER_COLORS.marinePollutionIncidents, icon: Biohazard,
-    upstream: { status: "verified", datasets: [{ datasetId: "marine_pollution_incidents", confidence: "HIGH" }], note: "海洋保育署 海洋污染事件（2003 起）；最新件數見圖層資訊卡「資料版本」；無座標者（含來源為 (0,0)）不上圖。" },
+    upstream: { status: "verified", datasets: [{ datasetId: "marine_pollution_incidents", confidence: "HIGH" }], note: "海洋保育署 海洋污染事件（2003 起）；部分事件上游沒有提供座標（有的填成 (0,0)），這些只算進件數、不畫在地圖上；總件數、上圖件數與沒有座標的件數見圖層資訊卡「資料版本」。" },
     dataClass: "A", source: { kind: "geojson", sourceId: "marine-pollution-incidents", url: "./marine/marine_pollution_incidents.geojson" },
     legend: "marinePollutionIncidents", popup: "marinePollutionIncidents", params: { count: 2, kinds: ["slider", "slider"] },
     description: "海洋污染事件位置，依應變分級上色。",
