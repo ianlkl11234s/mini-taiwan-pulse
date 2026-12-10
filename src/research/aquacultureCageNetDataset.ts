@@ -30,7 +30,7 @@ export const aquacultureCageNetDescriptor: DatasetDescriptor = {
 };
 
 function fail(code: string): never { throw new Error(code); }
-async function sha256(bytes: Uint8Array): Promise<string> { const d = await crypto.subtle.digest("SHA-256", bytes); return [...new Uint8Array(d)].map(x => x.toString(16).padStart(2, "0")).join(""); }
+async function sha256(bytes: Uint8Array): Promise<string> { const d = await crypto.subtle.digest("SHA-256", bytes as BufferSource); return [...new Uint8Array(d)].map(x => x.toString(16).padStart(2, "0")).join(""); }
 
 export const aquacultureCageNetAdapter: QueryAdapter = { descriptor: aquacultureCageNetDescriptor, allowedParameters: {}, read: (_p, signal): Promise<AdapterReadResult> => withLoading("research:aquaculture-cage-net", "海上養殖箱網", (async () => {
   const response = await fetch(URL, { credentials: "same-origin", redirect: "error", signal: signal ?? AbortSignal.timeout(15_000) });

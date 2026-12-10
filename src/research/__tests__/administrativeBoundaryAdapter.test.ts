@@ -5,7 +5,7 @@ import { QueryExecutor } from "../queryExecutor";
 import { geometriesIntersect, geometryWithin, locatePointInSurface, parseSpatialGeometry, type PointGeometry, type SurfaceGeometry } from "../spatialKernel";
 
 const encoder = new TextEncoder();
-const digest = async (bytes: Uint8Array) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))].map(value => value.toString(16).padStart(2, "0")).join("");
+const digest = async (bytes: Uint8Array) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes as BufferSource))].map(value => value.toString(16).padStart(2, "0")).join("");
 const source: { type: string; features: Array<Record<string, any>> } = { type: "FeatureCollection", features: [
   { type: "Feature", id: "one", properties: { code: "A", name: "甲" }, geometry: { type: "Polygon", coordinates: [[[120, 23], [120.1, 23], [120.1, 23.1], [120, 23.1], [120, 23]]] } },
   { type: "Feature", id: "two", properties: { code: "B", name: "乙" }, geometry: { type: "MultiPolygon", coordinates: [[[[120.2, 23], [120.3, 23], [120.3, 23.1], [120.2, 23.1], [120.2, 23]]]] } },

@@ -60,7 +60,7 @@ function intersects(left: PointBbox, right: PointBbox): boolean {
 }
 
 async function sha256(bytes: Uint8Array): Promise<string> {
-  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  const digest = await crypto.subtle.digest("SHA-256", bytes as BufferSource);
   return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, "0")).join("");
 }
 
@@ -89,7 +89,7 @@ async function boundedBytes(response: Response): Promise<Uint8Array> {
 async function gunzip(bytes: Uint8Array, expectedSha256: string, expectedBytes: number): Promise<Uint8Array> {
   if (typeof DecompressionStream === "undefined") fail("COMPRESSION_UNSUPPORTED");
   if (!hashLike(expectedSha256) || !byteLike(expectedBytes)) fail("INVALID_PARTITION_MANIFEST");
-  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+  const stream = new Blob([bytes as BlobPart]).stream().pipeThrough(new DecompressionStream("gzip"));
   const response = new Response(stream);
   const output = await boundedBytes(response);
   if (output.byteLength !== expectedBytes) fail("PARTITION_UNCOMPRESSED_BYTE_MISMATCH");

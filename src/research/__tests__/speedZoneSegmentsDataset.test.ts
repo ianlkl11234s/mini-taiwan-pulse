@@ -6,7 +6,7 @@ import { QueryExecutor } from "../queryExecutor";
 const asset = new URL("../../../public/police_justice/speed_zone_segments/speed_zone_segments_20260626.geojson", import.meta.url);
 
 function executor(bytes: Uint8Array) {
-  const fetcher = vi.fn(async () => new Response(bytes, { headers: { "content-type": "application/geo+json", "content-length": String(bytes.byteLength) } }));
+  const fetcher = vi.fn(async () => new Response(bytes as BodyInit, { headers: { "content-type": "application/geo+json", "content-length": String(bytes.byteLength) } }));
   return { fetcher, query: new QueryExecutor([createSpeedZoneSegmentsAdapter(fetcher)]) };
 }
 
