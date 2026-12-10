@@ -46,7 +46,8 @@ describe("paired research runtime boundary", () => {
     expect(reached).toContain("src/research/analysisResultOverlay.ts");
     const legacyPresentation = /\/research\/(nearbyData|nearbyOverlay|NearbyResults)\.[jt]sx?$/;
     expect(reached.filter(file => legacyPresentation.test(file))).toEqual([]);
-  });
+    // 要用 TypeScript 解析整串匯入的原始碼：本機約 1.5 秒，CI 約 3.8 秒（TS 5.7）到 5.3 秒（TS 6），預設 5 秒不夠
+  }, 20_000);
 
   it("keeps the owner-only private sidecar inside the local research stack lifecycle", () => {
     const launcher = readFileSync(resolve("scripts/research/local-stack.mjs"), "utf8");

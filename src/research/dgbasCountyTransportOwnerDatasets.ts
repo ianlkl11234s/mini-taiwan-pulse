@@ -55,7 +55,7 @@ export type DgbasCountyTransportAssetReader = (signal?: AbortSignal) => Promise<
 function fail(code: string): never { throw new Error(code); }
 function object(value: unknown): value is Row { return Boolean(value) && typeof value === "object" && !Array.isArray(value); }
 function sha(value: unknown): value is string { return typeof value === "string" && /^[a-f0-9]{64}$/.test(value); }
-async function digest(bytes: Uint8Array): Promise<string> { const output = await crypto.subtle.digest("SHA-256", bytes); return [...new Uint8Array(output)].map(value => value.toString(16).padStart(2, "0")).join(""); }
+async function digest(bytes: Uint8Array): Promise<string> { const output = await crypto.subtle.digest("SHA-256", bytes as BufferSource); return [...new Uint8Array(output)].map(value => value.toString(16).padStart(2, "0")).join(""); }
 
 async function readDefault(signal?: AbortSignal): Promise<Uint8Array> {
   const response = await fetch(URL, { credentials: "same-origin", redirect: "error", signal: signal ?? AbortSignal.timeout(15_000) });

@@ -28,7 +28,7 @@ const health = { status: 'OK', availability: 'CURRENT', coverage_status: 'PARTIA
 
 function sha(body: Uint8Array): string { return createHash('sha256').update(body).digest('hex'); }
 function encoded(data: unknown): Uint8Array { return new TextEncoder().encode(JSON.stringify(data)); }
-function jsonBytes(body: Uint8Array): Response { return new Response(body, { status: 200, headers: { 'content-type': 'application/json' } }); }
+function jsonBytes(body: Uint8Array): Response { return new Response(body as BodyInit, { status: 200, headers: { 'content-type': 'application/json' } }); }
 function values(rows: unknown[], responseRelease = release, overrides: Record<string, unknown> = {}) {
   return { status: rows.length ? 'OK' : 'NO_DATA', release: responseRelease, area_level: 'county', total: rows.length, returned: rows.length, offset: 0, truncated: false, next_offset: null, observations: rows, ...overrides };
 }
@@ -81,7 +81,7 @@ function install(options: FixtureOptions = {}) {
     if (url === `${CDN_BASE}/current.json`) return jsonBytes(currentBytes);
     if (url === `${CDN_BASE}/${manifestRef.path}`) return jsonBytes(manifestBytes);
     if (url === `${CDN_BASE}/${artifactRef.path}`) return jsonBytes(options.corruptArtifact ? encoded({ ...artifact, health: null }) : artifactBytes);
-    if (url === `${CDN_BASE}/${geometry.resource}`) return new Response(body);
+    if (url === `${CDN_BASE}/${geometry.resource}`) return new Response(body as BodyInit);
     throw new Error(`unexpected ${url}`);
   });
   vi.stubGlobal('fetch', mockedFetch);

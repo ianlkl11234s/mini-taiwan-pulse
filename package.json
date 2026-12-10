@@ -1,7 +1,7 @@
 {
   "name": "mini-taiwan-pulse",
   "private": true,
-  "version": "2.60.1",
+  "version": "2.60.2",
   "type": "module",
   "packageManager": "npm@11.4.2",
   "scripts": {
@@ -67,7 +67,7 @@
     "dotenv": "^18.0.10",
     "h3-js": "^4.5.0",
     "lucide-react": "^1.88.0",
-    "mapbox-gl": ">=3.9.0 <3.28.0",
+    "mapbox-gl": ">=3.9.0 <3.19.0",
     "mapbox-pmtiles": "^1.0.56",
     "maplibre-gl": "^6.21.0",
     "pbf": "^4.0.2",
@@ -81,7 +81,7 @@
   "devDependencies": {
     "@eslint/css": "2.0.1",
     "@types/d3-contour": "^3.0.6",
-    "@types/node": "^25.9.12",
+    "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.187.0",
@@ -90,7 +90,7 @@
     "eslint": "10.16.0",
     "marked": "18.4.0",
     "tsx": "^4.21.0",
-    "typescript": "~5.7.0",
+    "typescript": "~6.0.3",
     "vite": "^8.4.1",
     "vite-node": "^6.0.0",
     "vitest": "^5.1.2",

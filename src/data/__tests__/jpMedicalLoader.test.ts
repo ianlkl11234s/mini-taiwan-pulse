@@ -7,7 +7,7 @@ async function digest(value: unknown) {
   const hash = await crypto.subtle.digest("SHA-256", bytes);
   return { bytes, sha256: [...new Uint8Array(hash)].map((item) => item.toString(16).padStart(2, "0")).join("") };
 }
-function response(bytes: Uint8Array) { return new Response(bytes, { status: 200 }); }
+function response(bytes: Uint8Array) { return new Response(bytes as BodyInit, { status: 200 }); }
 function stubCatalog(catalog: unknown, current: unknown, bytes: Uint8Array) {
   vi.stubGlobal("fetch", vi.fn(async (url: string) => url.endsWith("current.json") ? Response.json(current) : url.endsWith("catalog.json") ? Response.json(catalog) : response(bytes)));
 }

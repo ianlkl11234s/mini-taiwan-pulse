@@ -7,7 +7,7 @@ import { ownerAsset } from "../../test/ownerAssets";
 const asset = new URL("../../../public/geo/active_faults.geojson", import.meta.url);
 
 function executor(bytes: Uint8Array) {
-  const fetcher = vi.fn(async () => new Response(bytes, { headers: { "content-type": "application/geo+json", "content-length": String(bytes.byteLength) } }));
+  const fetcher = vi.fn(async () => new Response(bytes as BodyInit, { headers: { "content-type": "application/geo+json", "content-length": String(bytes.byteLength) } }));
   return { fetcher, query: new QueryExecutor([createActiveFaultsDatasetAdapter(fetcher)]) };
 }
 

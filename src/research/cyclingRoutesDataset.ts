@@ -39,7 +39,7 @@ export const cyclingRoutesDescriptor: DatasetDescriptor = {
 
 function fail(code: string): never { throw new Error(code); }
 function optional(value: unknown): string | null { if (typeof value !== "string") fail("CYCLING_SHAPES_ROW_INVALID"); return value.trim() && value !== "NULL" ? value : null; }
-async function sha256(value: Uint8Array): Promise<string> { const digest = await crypto.subtle.digest("SHA-256", value); return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, "0")).join(""); }
+async function sha256(value: Uint8Array): Promise<string> { const digest = await crypto.subtle.digest("SHA-256", value as BufferSource); return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, "0")).join(""); }
 
 export function validateCyclingRoutesSnapshot(source: unknown, bbox: Bbox): Record<string, unknown>[] {
   const collection = source as { type?: unknown; features?: unknown };

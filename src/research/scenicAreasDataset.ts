@@ -30,7 +30,7 @@ export const scenicAreasDescriptor: DatasetDescriptor = {
   supportedOperations: ["query_records", "aggregate"], adapterId: "national-scenic-areas-fixed-v1",
 };
 
-async function digest(bytes: Uint8Array): Promise<string> { const d = await crypto.subtle.digest("SHA-256", bytes); return [...new Uint8Array(d)].map(x => x.toString(16).padStart(2, "0")).join(""); }
+async function digest(bytes: Uint8Array): Promise<string> { const d = await crypto.subtle.digest("SHA-256", bytes as BufferSource); return [...new Uint8Array(d)].map(x => x.toString(16).padStart(2, "0")).join(""); }
 function fail(code: string): never { throw new Error(code); }
 function xyGeometry(value: unknown): unknown {
   if (!value || typeof value !== "object" || Array.isArray(value)) return value;
