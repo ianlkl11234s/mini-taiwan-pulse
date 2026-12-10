@@ -12,6 +12,16 @@ updates:
           - "*"
     commit-message:
       prefix: "chore(deps)"
+    ignore:
+      # @typescript-eslint/parser 8.x 只支援 TypeScript < 6.1（2026-12 #1297 裝不起來）
+      - dependency-name: "typescript"
+        versions: [">=6.1.0"]
+      # mapbox-gl 3.28 起拿掉 Style.getSourceType，mapbox-pmtiles（已停更）會壞，PMTiles 圖層全掛
+      - dependency-name: "mapbox-gl"
+        versions: [">=3.28.0"]
+      # satellite.js 7 的主入口帶入 WASM／worker 與 top-level await，打包失敗；只用純 JS 計算，留在 5.x
+      - dependency-name: "satellite.js"
+        versions: [">=6.0.0"]
   - package-ecosystem: "github-actions"
     directory: "/"
     target-branch: "develop"
