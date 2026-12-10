@@ -1,11 +1,17 @@
 # Status
 
-**最後更新**：2026-12-10 v2.60.1 發版（Codex 巡檢修正、套件升級 Vite 8／React 19.3）。最近一次發版：2026-12-10 v2.60.1（前一版 v2.60.0 同日）。
+**最後更新**：2026-12-10 v2.60.2 發版（TypeScript 6、mapbox-gl 固定 3.18.x）。最近一次發版：2026-12-10 v2.60.2（前一版 v2.60.1 同日）。
 
 > 本檔只留**最近一次發版**的 checkpoint；發下一版時整段換掉，舊段移到 `docs/archive/<日期>/STATUS-history.md`。最近的歷史：[`docs/archive/2026-11-30/STATUS-history.md`](../../docs/archive/2026-11-30/STATUS-history.md)（11-17～11-29，v2.38.0～v2.49.0）、[`docs/archive/2026-11-08/STATUS-history.md`](../../docs/archive/2026-11-08/STATUS-history.md)（10-28～11-16，含 v2.37.1）、[`docs/archive/2026-10-27/STATUS-history.md`](../../docs/archive/2026-10-27/STATUS-history.md)。
 > 現況入口是 [`docs/PROJECTS.md`](../../docs/PROJECTS.md)；單一任務看 [`BACKLOG.md`](./BACKLOG.md) 對應主題群。
 
-## 2026-12-10：v2.60.1
+## 2026-12-10：v2.60.2
+
+- 範圍：develop 領先 master 的全部（#1443 部署版號檢查認反引號；#1444 TypeScript 6.0.3＋@types/node 26；#1447 explorationBoundary 測試上限 20 秒；#1445 mapbox-gl 固定 3.18.x）；站主 2026-12-10 回覆「發 v2.60.2（含 #1443 #1444 #1445 #1447）」。
+- mapbox-gl 實測（本機 dev，基礎建設 24 層 PMTiles 畫出的要素數）：3.18.1／3.22／3.25 皆 376,730；3.26、3.27 為 0 且無錯誤訊息；3.25 交通面圖層畫面已不同。dependabot 略過 >=3.19；要升級需換掉 mapbox-pmtiles 或逐圖層比對。Dependabot #1440 已關。
+- #1444 合併後 develop CI 因 explorationBoundary 測試逾時（CI 5.0～5.3 秒）變紅，#1447 修復。
+
+## 2026-12-10：v2.60.1（已發布）
 
 - 範圍：develop 領先 master 的全部（Codex 巡檢 #1418／#1376／#1392／#1406；記憶 #1421；Actions v7 #1295；套件升級 #1437（取代 #1297）；dependabot ignore #1439）；站主 2026-12-10 回覆「照推薦處理 #1438，然後幫我發版」。
 - 套件：TypeScript 留 5.7（typescript-eslint 只支援 <6.1）、mapbox-gl 留 3.18.1（3.28 起拿掉 Style.getSourceType，mapbox-pmtiles 會壞）、satellite.js 留 5.x（7.x 打包失敗）、pbf 4／vector-tile 2 明列；dependabot 已 ignore。#1438 關閉，mapbox-gl 3.27、TypeScript 6.0、@types/node 26 待各自開 PR 測。
