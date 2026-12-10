@@ -13,7 +13,10 @@ import { LAYER_LABELS } from "../components/sidebar/layerCatalog";
 import { resolvePropertyValueScale } from "../data/propertyValueTypes";
 import { resolveCompanyGridScale } from "../data/businessRegistryTypes";
 import { resolveJpAccommodationDensityScale } from "../data/jpTourismTypes";
-import { resolveAssetUrl, fetchResolvedGeojson, type ResolvedAsset } from "../data/layerAssetIndex";
+import {
+  resolveAssetUrl, fetchResolvedGeojson, loadLayerAssetIndex, isLayerAssetIndexReady, isIndexOnlyUrl,
+  reportLayerAssetStatus, ASSET_MESSAGE, type AssetErrorCode, type ResolvedAsset,
+} from "../data/layerAssetIndex";
 import { polygonFeaturesToInteriorPoints } from "./interiorPoint";
 import { hatchImageData, hatchImageId } from "./mapStyleScale";
 
@@ -87,6 +90,9 @@ function defaultPmtilesSource(config: OverlayConfig, params?: Record<string, num
   const resolved = resolveAssetUrl(effectiveSourceUrl(config, params));
   if (resolved.source === "fallback") {
     console.warn(`[overlay] ${config.sourceId} 使用部署時版本：${resolved.reason}`);
+    reportLayerAssetStatus(config.id as string, { kind: "fallback", message: ASSET_MESSAGE.deployFallback });
+  } else {
+    reportLayerAssetStatus(config.id as string, null);
   }
   return {
     type: PMTILES_SOURCE_TYPE,
@@ -369,6 +375,16 @@ export function addOverlay(
 ) {
   if (!map.getSource(config.sourceId)) {
     if (config.pmtiles) {
+      // 只靠索引的 PMTiles 圖層（asset:<id>）：沒有部署檔可退。索引還沒載完 → 先不建，
+      // 就緒後由 MapView 補建；索引失敗／缺條目 → 標失敗、不建（不畫空圖）。
+      if (!opts?.pmtilesSource && isIndexOnlyUrl(effectiveSourceUrl(config, params))) {
+        const r = resolveAssetUrl(effectiveSourceUrl(config, params));
+        if (r.source === "error") {
+          if (r.code === "pending") deferIndexOnlyOverlay(map, config, isDark, params, opts);
+          else failIndexOnlyOverlay(config, r.message, r.reason, r.code);
+          return;
+        }
+      }
       // PMTiles 向量切片。預設走 mapbox-pmtiles 自訂 source type（呼叫端 MapView 須先
       // registerPmtilesSourceTypeOnce()）；/embed 注入 pmtiles:// protocol 版本。
       const source = opts?.pmtilesSource ? opts.pmtilesSource({ ...config, sourceUrl: effectiveSourceUrl(config, params) }) : defaultPmtilesSource(config, params);
@@ -770,12 +786,57 @@ export function polygonFeaturesToCentroids(data: GeoJSON.FeatureCollection): Geo
  * 每次 hydrate 兩邊各最多試一次，不會互相無限重試。
  */
 function alternateAsset(config: OverlayConfig, resolved: ResolvedAsset): ResolvedAsset | null {
+  // 只靠索引的圖層沒有部署檔可退（SPEC §4.2）
+  if (isIndexOnlyUrl(config.sourceUrl)) return null;
   if (resolved.source === "cdn") return { url: config.sourceUrl, source: "fallback", reason: "CDN 版本載入失敗" };
   if (resolved.source === "fallback") {
     const now = resolveAssetUrl(config.sourceUrl);
     return now.source === "cdn" ? now : null;
   }
   return null;
+}
+
+interface DeferredIndexOnly { config: OverlayConfig; isDark: boolean; params?: Record<string, number>; opts?: OverlayEngineOptions }
+const deferredIndexOnlyByMap = new WeakMap<object, Map<string, DeferredIndexOnly>>();
+
+/** 索引還沒載完時先記下只靠索引的 PMTiles 圖層（含晚到的國家包 overlay）；索引就緒或失敗時由 settleDeferredIndexOnlyOverlays 收尾。 */
+function deferIndexOnlyOverlay(map: OverlayMap, config: OverlayConfig, isDark: boolean, params?: Record<string, number>, opts?: OverlayEngineOptions): void {
+  let m = deferredIndexOnlyByMap.get(map);
+  if (!m) { m = new Map(); deferredIndexOnlyByMap.set(map, m); }
+  m.set(config.sourceId, { config, isDark, params, opts });
+}
+
+/**
+ * 索引就緒或失敗後呼叫（MapView／CountryCompareMapView 掛在 onLayerAssetIndexReady／Failed）：
+ * 條目在 → 補建 source 與 layer 並套可見性；索引失敗或缺條目 → 標失敗（不畫空圖）。
+ * 回傳處理了幾個圖層。
+ */
+export function settleDeferredIndexOnlyOverlays(map: OverlayMap, isVisible: (config: OverlayConfig) => boolean): number {
+  const m = deferredIndexOnlyByMap.get(map);
+  if (!m || m.size === 0) return 0;
+  let n = 0;
+  for (const [sourceId, d] of [...m]) {
+    const r = resolveAssetUrl(effectiveSourceUrl(d.config, d.params));
+    if (r.source === "error" && r.code === "pending") continue;
+    m.delete(sourceId);
+    n += 1;
+    if (r.source === "error") {
+      failIndexOnlyOverlay(d.config, r.message, r.reason, r.code);
+      continue;
+    }
+    addOverlay(map, d.config, d.isDark, d.params, d.opts);
+    setOverlayVisible(map, d.config, isVisible(d.config), d.isDark, d.params);
+  }
+  return n;
+}
+
+/** 只靠索引的圖層讀取失敗：不畫空圖，載入狀態條與資訊卡顯示原因。 */
+function failIndexOnlyOverlay(config: OverlayConfig, message: string, reason: string, code: AssetErrorCode = "index"): void {
+  console.warn(`[overlay] ${config.sourceId} 資料索引來源失敗：${reason}`);
+  reportLayerAssetStatus(config.id as string, { kind: "error", code, message });
+  const taskId = `overlay-asset:${config.sourceId}`;
+  loadingRegistry.start(taskId, `${LAYER_LABELS[config.id] ?? config.sourceId}（${message}）`);
+  loadingRegistry.end(taskId, true);
 }
 
 async function fetchOverlayGeojson(config: OverlayConfig, resolved: ResolvedAsset): Promise<GeoJSON.FeatureCollection> {
@@ -812,9 +873,24 @@ export async function hydrateOverlayIfNeeded(
   const generation = (state.generation.get(config.sourceId) ?? 0) + 1;
   state.generation.set(config.sourceId, generation);
   const taskId = hydrateTaskId(map, config.sourceId);
+  // 只靠索引的圖層：沒有部署檔，先等索引載完再決定來源
+  const indexOnly = isIndexOnlyUrl(config.sourceUrl);
+  if (indexOnly) await loadLayerAssetIndex();
+  if (state.generation.get(config.sourceId) !== generation) return;
   const resolved = resolveAssetUrl(config.sourceUrl);
-  if (resolved.source === "fallback") state.fallback.add(config.sourceId);
+  if (resolved.source === "error") {
+    // 不畫空圖；清掉 hydrated 讓使用者重新開關或重新整理後可重試
+    state.hydrated.delete(config.sourceId);
+    failIndexOnlyOverlay(config, resolved.message, resolved.reason, resolved.code);
+    return;
+  }
+  // 索引還沒載完就先用舊網址的圖層（legacy）也記成 fallback：索引就緒後若條目 legacy_url 對得上就改抓 CDN
+  if (resolved.source === "fallback" || (resolved.source === "legacy" && !isLayerAssetIndexReady())) state.fallback.add(config.sourceId);
   else state.fallback.delete(config.sourceId);
+  reportLayerAssetStatus(
+    config.id as string,
+    resolved.source === "fallback" ? { kind: "fallback", message: ASSET_MESSAGE.deployFallback } : null,
+  );
   const baseLabel = LAYER_LABELS[config.id] ?? config.sourceId;
   // 已遷移的圖層拿不到索引時，沿用右上載入狀態條提示正在顯示部署時版本
   const label = resolved.source === "fallback" ? `${baseLabel}（顯示部署時版本）` : baseLabel;
@@ -838,6 +914,11 @@ export async function hydrateOverlayIfNeeded(
     }
   } catch (e) {
     failed = true;
+    if (indexOnly) {
+      // 只靠索引的圖層讀取（含 sha／bytes 驗證）失敗：資訊卡不顯示筆數，改顯示原因
+      const message = e instanceof Error ? e.message : ASSET_MESSAGE.verifyFailed;
+      reportLayerAssetStatus(config.id as string, { kind: "error", code: "verify", message });
+    }
     // fallback 標記不清：索引稍後就緒時仍要改抓 CDN（否則部署版失敗後圖層永遠空白）
     if (state.generation.get(config.sourceId) === generation) state.hydrated.delete(config.sourceId);
     console.warn(`[overlay] hydrate ${config.sourceId} failed:`, e);
@@ -869,6 +950,8 @@ export function refreshFallbackHydratedOverlay(map: OverlayMap, config: OverlayC
   const state = hydrationOf(map);
   if (!state.fallback.has(config.sourceId)) return false;
   state.fallback.delete(config.sourceId);
+  // 索引沒有這個網址的條目（仍是舊網址）→ 不必重抓
+  if (resolveAssetUrl(config.sourceUrl).source === "legacy") return false;
   state.hydrated.delete(config.sourceId);
   if (visible) void hydrateOverlayIfNeeded(map, config);
   return true;

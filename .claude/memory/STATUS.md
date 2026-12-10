@@ -1,11 +1,17 @@
 # Status
 
-**最後更新**：2026-12-10 v2.60.2 發版（TypeScript 6、mapbox-gl 固定 3.18.x）。最近一次發版：2026-12-10 v2.60.2（前一版 v2.60.1 同日）。
+**最後更新**：2026-12-11 v2.61.0 發版（圖層資料版本、統一發布線索引）。最近一次發版：2026-12-11 v2.61.0（前一版 v2.60.2 於 2026-12-10）。
 
 > 本檔只留**最近一次發版**的 checkpoint；發下一版時整段換掉，舊段移到 `docs/archive/<日期>/STATUS-history.md`。最近的歷史：[`docs/archive/2026-11-30/STATUS-history.md`](../../docs/archive/2026-11-30/STATUS-history.md)（11-17～11-29，v2.38.0～v2.49.0）、[`docs/archive/2026-11-08/STATUS-history.md`](../../docs/archive/2026-11-08/STATUS-history.md)（10-28～11-16，含 v2.37.1）、[`docs/archive/2026-10-27/STATUS-history.md`](../../docs/archive/2026-10-27/STATUS-history.md)。
 > 現況入口是 [`docs/PROJECTS.md`](../../docs/PROJECTS.md)；單一任務看 [`BACKLOG.md`](./BACKLOG.md) 對應主題群。
 
-## 2026-12-10：v2.60.2
+## 2026-12-11：v2.61.0
+
+- 範圍：develop 領先 master 的全部（#1450 統一發布線讀取端；#1451、#1452 記憶）；站主 2026-12-11 回覆「發版，幫我繼續推進進度」。
+- 發版前 12-10 已把五份試點寫進 data.itsmigu.com/datasets/v1（移民署、酒駕、海污、省道災情 import；中油 v1 經對話放行 publish），逐檔下載比對 sha 一致；酒駕改搬網站實際用的 `dui_crash_points_lt2.pmtiles`（舊 layers/v1 記的是 12.9 MB 舊檔）。
+- 下一步：海污 v2 演練（發布→網站自動換新→退版），見 ADR-0029 計畫書。
+
+## 2026-12-10：v2.60.2（已發布）
 
 - 範圍：develop 領先 master 的全部（#1443 部署版號檢查認反引號；#1444 TypeScript 6.0.3＋@types/node 26；#1447 explorationBoundary 測試上限 20 秒；#1445 mapbox-gl 固定 3.18.x）；站主 2026-12-10 回覆「發 v2.60.2（含 #1443 #1444 #1445 #1447）」。
 - mapbox-gl 實測（本機 dev，基礎建設 24 層 PMTiles 畫出的要素數）：3.18.1／3.22／3.25 皆 376,730；3.26、3.27 為 0 且無錯誤訊息；3.25 交通面圖層畫面已不同。dependabot 略過 >=3.19；要升級需換掉 mapbox-pmtiles 或逐圖層比對。Dependabot #1440 已關。

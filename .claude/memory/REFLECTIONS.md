@@ -2631,3 +2631,18 @@ DATA_SCOPE（12 assets＋coverage＋privacy boundary）／PRINCIPLES（wrap-up v
 ### Memory output
 
 - PROJECTS 有期限的事加 12-09 巡檢驗證、12-10 S3 回看補進度；本段。
+
+## 2026-12-10 三次發版（v2.60.0／v2.60.1／v2.60.2）與 Dependabot 套件拆測
+
+- 範圍：v2.60.0（植被擾動、Day 28、Day 15 筆記）；審 7 個 PR（Codex 巡檢 4 個、Actions v7、#1297 改由 #1437 重做）→ v2.60.1；#1440 拆成 #1444（TS 6）與 #1445（mapbox-gl 固定 3.18.x），加 #1443、#1447 → v2.60.2。三版正式站讀回 version.json 與瀏覽器（基礎建設 PMTiles）都過。
+- 大版本升級（#1297）不直接修 CI，而是重開 PR：逐套件升、遇到不相容就釘版本並加 dependabot ignore，每個釘版都留原因。
+
+### Lessons
+
+- Dependabot 的「範圍內」lock 更新也可能壞畫面；地圖相關套件一律用瀏覽器要素數比對（同一份資料、同樣操作），再二分找出第一個壞掉的版本。
+- 舊 PR 合 develop 時 CHANGELOG 條目會落進已發布段落：用腳本先抽出 PR 加的行、合併後再插回 Unreleased。
+- 測試名稱寫錯 glob 會讓 vitest 跑全套；本機全套在負載下會偶發失敗，單獨重跑確認後以 CI 為準。
+
+### Memory output
+
+- INCIDENTS 2026-12-10、BACKLOG DEP-1、LESSONS §9 第 13 條、本段；STATUS／PROJECTS 已在發版 commit #1448 更新。
