@@ -54,7 +54,7 @@ function position(value: unknown): value is readonly [number, number] {
     && Math.abs(value[0] as number) <= 180 && Math.abs(value[1] as number) <= 90;
 }
 async function sha256(bytes: Uint8Array): Promise<string> {
-  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  const digest = await crypto.subtle.digest("SHA-256", bytes as BufferSource);
   return [...new Uint8Array(digest)].map(value => value.toString(16).padStart(2, "0")).join("");
 }
 

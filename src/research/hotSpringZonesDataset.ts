@@ -40,7 +40,7 @@ export const hotSpringZonesDescriptor: DatasetDescriptor = {
 
 function fail(code: string): never { throw new Error(code); }
 function object(value: unknown): value is ObjectValue { return Boolean(value) && typeof value === "object" && !Array.isArray(value); }
-async function digest(bytes: Uint8Array): Promise<string> { const result = await crypto.subtle.digest("SHA-256", bytes); return [...new Uint8Array(result)].map(byte => byte.toString(16).padStart(2, "0")).join(""); }
+async function digest(bytes: Uint8Array): Promise<string> { const result = await crypto.subtle.digest("SHA-256", bytes as BufferSource); return [...new Uint8Array(result)].map(byte => byte.toString(16).padStart(2, "0")).join(""); }
 function polygon(value: unknown): PolygonGeometry { const geometry = parseSpatialGeometry(value); if (geometry.type !== "Polygon") fail("HOT_SPRING_ZONES_GEOMETRY_INVALID"); return geometry; }
 
 /** Validates the complete browser-facing snapshot before returning any announced surface. */

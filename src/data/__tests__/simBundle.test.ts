@@ -18,7 +18,7 @@ function stub(files: Record<string, string | Uint8Array>) {
     const url = String(input);
     if (!(url in files)) return new Response("missing", { status: 404 });
     const body = files[url]!;
-    return new Response(typeof body === "string" ? enc(body) : body, { status: 200 });
+    return new Response((typeof body === "string" ? enc(body) : body) as BodyInit, { status: 200 });
   });
   vi.stubGlobal("fetch", spy);
   return spy;

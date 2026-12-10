@@ -41,7 +41,7 @@ export const policeIsochroneOwnerDescriptors = FAMILIES.map(descriptor);
 export type PoliceIsoFetch = (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;
 const cached = new Map<Tier, { rows: Row[]; acquiredAt: string }>();
 function fail(code: string): never { throw new Error(code); }
-async function digest(bytes: Uint8Array): Promise<string> { const value = await crypto.subtle.digest("SHA-256", bytes); return [...new Uint8Array(value)].map(byte => byte.toString(16).padStart(2, "0")).join(""); }
+async function digest(bytes: Uint8Array): Promise<string> { const value = await crypto.subtle.digest("SHA-256", bytes as BufferSource); return [...new Uint8Array(value)].map(byte => byte.toString(16).padStart(2, "0")).join(""); }
 async function boundedBytes(response: Response, family: Family, signal: AbortSignal): Promise<Uint8Array> {
   const declared = response.headers.get("content-length");
   if (declared !== null && (!/^\d+$/.test(declared) || Number(declared) !== family.bytes)) fail("POLICE_ISO_SIZE_MISMATCH");

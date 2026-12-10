@@ -12,7 +12,7 @@ function sourceFetch(files: Map<string, Uint8Array>) {
     const parts = String(input).split("/");
     const name = parts[parts.length - 1]!;
     const bytes = files.get(name);
-    return bytes ? new Response(bytes, { headers: { "content-type": "application/geo+json", "content-length": String(bytes.byteLength) } }) : new Response(null, { status: 404 });
+    return bytes ? new Response(bytes as BodyInit, { headers: { "content-type": "application/geo+json", "content-length": String(bytes.byteLength) } }) : new Response(null, { status: 404 });
   });
 }
 

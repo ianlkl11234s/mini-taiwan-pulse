@@ -5,7 +5,7 @@ import { StatisticsGeometryCache, waitForGeometry } from '../statisticsGeometryC
 const text = new TextEncoder();
 const geometry = (code: string) => text.encode(JSON.stringify({ type: 'FeatureCollection', features: [{ type: 'Feature', properties: { area_code: code }, geometry: { type: 'Polygon', coordinates: [] } }] }));
 async function manifest(resource: string, bytes: Uint8Array, suffix = '') {
-  const sha256 = [...new Uint8Array(await webcrypto.subtle.digest('SHA-256', bytes))].map(n => n.toString(16).padStart(2, '0')).join('');
+  const sha256 = [...new Uint8Array(await webcrypto.subtle.digest('SHA-256', bytes as Uint8Array<ArrayBuffer>))].map(n => n.toString(16).padStart(2, '0')).join('');
   return { resource, sha256, boundary_version: `v${suffix}`, level: 'county', code_scheme: 'area_code' };
 }
 

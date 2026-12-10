@@ -30,7 +30,7 @@ export const cemeteryZoningOwnerDescriptor: DatasetDescriptor = {
   supportedOperations: ["query_records", "aggregate"], adapterId: "cemetery-zoning-urban-owner-v1",
 };
 
-async function sha256(bytes: Uint8Array): Promise<string> { const digest = await crypto.subtle.digest("SHA-256", bytes); return [...new Uint8Array(digest)].map(v => v.toString(16).padStart(2, "0")).join(""); }
+async function sha256(bytes: Uint8Array): Promise<string> { const digest = await crypto.subtle.digest("SHA-256", bytes as BufferSource); return [...new Uint8Array(digest)].map(v => v.toString(16).padStart(2, "0")).join(""); }
 function fail(): never { throw new Error("CEMETERY_ZONING_ASSET_MISMATCH"); }
 
 export const cemeteryZoningOwnerAdapter: QueryAdapter = {
