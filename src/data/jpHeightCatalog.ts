@@ -101,7 +101,7 @@ async function boundedJson(response: Response): Promise<unknown> {
   if (!reader) return response.json();
   const chunks: Uint8Array[] = []; let total = 0;
   for (;;) { const next = await reader.read(); if (next.done) break; total += next.value.byteLength; if (total > MAX_CATALOG_BYTES) { await reader.cancel(); throw new Error("catalog 超過 2MB"); } chunks.push(next.value); }
-  return JSON.parse(new TextDecoder().decode(await new Blob(chunks).arrayBuffer()));
+  return JSON.parse(new TextDecoder().decode(await new Blob(chunks as BlobPart[]).arrayBuffer()));
 }
 
 export async function loadJpHeightCatalog(signal?: AbortSignal): Promise<JpHeightCatalogResult> {

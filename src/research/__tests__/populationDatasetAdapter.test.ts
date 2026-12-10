@@ -3,7 +3,7 @@ import { createPopulationSnapshotAdapter, type PopulationBoundarySnapshot, type 
 import { QueryExecutor } from "../queryExecutor";
 
 const encoder = new TextEncoder();
-const sha256 = async (bytes: Uint8Array) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))].map(byte => byte.toString(16).padStart(2, "0")).join("");
+const sha256 = async (bytes: Uint8Array) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes as BufferSource))].map(byte => byte.toString(16).padStart(2, "0")).join("");
 const codes = Array.from({ length: 22 }, (_, index) => `C${String(index + 1).padStart(2, "0")}`);
 
 function boundary(): PopulationBoundarySnapshot {

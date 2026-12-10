@@ -32,10 +32,10 @@ interface StatisticsRecipeDetails {
 
 // Literal dynamic imports so Vite emits one chunk per family.
 const IMPORTERS: { [F in StatisticsRecipeFamily]: () => Promise<{ default: unknown }> } = {
-  agri: () => import("./agriStatisticsRecipes.json?raw"),
-  social: () => import("./socialStatisticsRecipes.json?raw"),
-  taipeiAgency: () => import("./taipeiAgencyStatisticsRecipes.json?raw"),
-  mortality: () => import("./mortalityStatisticsRecipes.json?raw"),
+  agri: () => import("./agriStatisticsRecipes.json"),
+  social: () => import("./socialStatisticsRecipes.json"),
+  taipeiAgency: () => import("./taipeiAgencyStatisticsRecipes.json"),
+  mortality: () => import("./mortalityStatisticsRecipes.json"),
 };
 const LABELS: Record<StatisticsRecipeFamily, string> = {
   agri: "載入農業統計配方明細",
@@ -48,8 +48,8 @@ const details: Partial<StatisticsRecipeDetails> = {};
 const pending: Partial<Record<StatisticsRecipeFamily, Promise<void>>> = {};
 const listeners = new Set<() => void>();
 
-// Vite/Vitest load `?raw` as a string, while the Node/tsx runtime used by
-// audit scripts can expose the already-parsed JSON object.  Accept both.
+// Vite 把大型 JSON 轉成 JSON.parse 字串（json.stringify auto），模組拿到的是物件；
+// 舊版用 ?raw 拿字串（Vite 8 設定檔打包不支援 ?raw 動態匯入），兩種都接受。
 function parseRaw<T>(raw: unknown): T {
   return (typeof raw === "string" ? JSON.parse(raw) : raw) as T;
 }

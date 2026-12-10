@@ -36,7 +36,7 @@ function validGeometry(value: unknown): value is Record<string, unknown> {
   const ring = (value as { coordinates?: unknown })?.coordinates as unknown[] | undefined;
   return Boolean(value && typeof value === "object" && (value as { type?: unknown }).type === "Polygon" && Array.isArray(ring) && ring.length === 1 && Array.isArray(ring[0]) && ring[0].length === 5);
 }
-async function digest(bytes: Uint8Array): Promise<string> { const value = await crypto.subtle.digest("SHA-256", bytes); return [...new Uint8Array(value)].map(byte => byte.toString(16).padStart(2, "0")).join(""); }
+async function digest(bytes: Uint8Array): Promise<string> { const value = await crypto.subtle.digest("SHA-256", bytes as BufferSource); return [...new Uint8Array(value)].map(byte => byte.toString(16).padStart(2, "0")).join(""); }
 
 async function read(): Promise<AdapterReadResult> {
   return withLoading("research:company-capital-grid-owner", "公司資本額 1.5km 格網", (async () => {

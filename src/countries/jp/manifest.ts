@@ -23,7 +23,7 @@ import { JP_WELFARE_LAYER_COLOR } from "../../data/jpWelfareFacilityTypes";
 import { JP_ZONING_LAYER_COLOR } from "../../data/jpZoningUseDistrictTypes";
 import { layerName } from "../../data/layerManifest";
 import { JP_NATURE_R2_LAYER_COLORS } from "./jpNatureR2Colors";
-import { Accessibility, Activity, AlertTriangle, Baby, BedDouble, Building2, Bus, CalendarDays, Castle, Church, CloudLightning, CloudRain, Container, Cross, Dam, Droplet, Droplets, Flower2, Grid3x3, HeartHandshake, Hospital, Landmark, LandPlot, Leaf, type LucideIcon, Map, MapPin, MapPinned, Milestone, Mountain, PawPrint, Pill, Plane, PlaneTakeoff, Radar, RailSymbol, Route, Satellite, School, Shield, ShieldCheck, Snowflake, Stethoscope, Sun, Thermometer, ThermometerSun, TrainFront, TreePine, Users, Waves, Wind } from "lucide-react";
+import { Accessibility, Activity, AlertTriangle, Baby, BedDouble, Building2, Bus, CalendarDays, Castle, Church, CloudLightning, CloudRain, Container, Cross, Dam, Droplet, Droplets, Flower2, Grid3x3, HeartHandshake, Hospital, Landmark, LandPlot, Leaf, type LucideIcon, Map, MapPin, MapPinned, Milestone, Mountain, PawPrint, Pill, Plane, PlaneTakeoff, Radar, TrainTrack, Route, Satellite, School, Shield, ShieldCheck, Snowflake, Stethoscope, Sun, Thermometer, ThermometerSun, TrainFront, TreePine, Users, Waves, Wind } from "lucide-react";
 import { JP_SKI_MANIFEST } from "./jpSkiLayers";
 import { JP_SNOW_HISTORY_MANIFEST } from "./jpSnowHistoryLayers";
 import { JP_SKIMAP_MANIFEST } from "./jpSkimapOwner";
@@ -387,7 +387,7 @@ export const JP_PACK_MANIFEST = {
     ...layerName({ zh: "鐵道路線", alt: "鉄道路線" }),
     expandable: true,
     color: JP_RAILWAY_LAYER_COLOR,
-    icon: RailSymbol,
+    icon: TrainTrack,
     upstream: {
       status: "catalog_missing",
       datasets: [],

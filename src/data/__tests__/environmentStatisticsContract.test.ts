@@ -115,7 +115,7 @@ describe("environment statistics production loader", () => {
       const path = String(input).slice(base.length + 1);
       const bytes = files.get(path);
       if (!bytes) throw new Error(`unexpected ${path}`);
-      return new Response(bytes);
+      return new Response(bytes as BodyInit);
     });
   });
   afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); clearRegionalStatisticsCdnCache(); });

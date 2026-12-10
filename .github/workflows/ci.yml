@@ -47,13 +47,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /*
             !/public/
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - name: Entry docs consistency (PROJECTS ↔ BACKLOG)
@@ -74,14 +74,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /*
             !/public/
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: 'npm'
@@ -144,14 +144,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: 'npm'
       # tsc -b 的增量資訊（tsconfig.app.tsbuildinfo）存快取：沒改的檔不重做型別檢查。
       # 每次以 commit SHA 存新的一份，還原時取最近一份；快取不符時 tsc 會自己重算，不影響結果。
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: tsconfig.app.tsbuildinfo
           key: tsc-${{ github.sha }}
@@ -179,7 +179,7 @@ jobs:
         shard: [1, 2, 3, 4]
     name: test (${{ matrix.shard }}/4)
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -192,7 +192,7 @@ jobs:
             /public/robots.txt
             /public/sitemap.xml
             /public/*.html
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: 'npm'
@@ -210,12 +210,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: 'npm'
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: .asset-cache
           key: asset-cache-${{ hashFiles('deploy/asset-test-files.txt', 'deploy/public-assets.lock.json') }}

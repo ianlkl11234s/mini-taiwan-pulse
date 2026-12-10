@@ -113,11 +113,12 @@ jobs:
           set -euo pipefail
           ver=$(node -p 'require("./package.json").version')
           # 部署後新版首頁要幾秒到一兩分鐘才會在邊緣生效（v2.23.0、v2.32.0 首跑都讀到舊版），最多重試 12 次、每次間隔 10 秒
+          # Vite 8（rolldown／oxc）把字串常數輸出成反引號：`2.60.1`，舊版是 "2.60.1"，兩種都接受
           ok=""
           for i in $(seq 1 12); do
             code=$(curl -sS -o "$RUNNER_TEMP/index.html" -w '%{http_code}' "$URL/?smoke=$i" || true)
             main=$(grep -oE '/assets/main-[A-Za-z0-9_-]+\.js' "$RUNNER_TEMP/index.html" | head -n1 || true)
-            if [ "$code" = 200 ] && [ -n "$main" ] && curl -sSf -o "$RUNNER_TEMP/main.js" "$URL$main" && grep -q "\"$ver\"" "$RUNNER_TEMP/main.js"; then ok=1; break; fi
+            if [ "$code" = 200 ] && [ -n "$main" ] && curl -sSf -o "$RUNNER_TEMP/main.js" "$URL$main" && grep -qE "[\"\`]$ver[\"\`]" "$RUNNER_TEMP/main.js"; then ok=1; break; fi
             echo "第 $i 次：首頁 $code、$main 尚未是 v$ver，10 秒後重試"; sleep 10
           done
           [ -n "$ok" ] || { echo "::error::2 分鐘內首頁仍不是 v$ver（最後 $code $main）"; exit 1; }

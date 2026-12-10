@@ -12,6 +12,22 @@ updates:
           - "*"
     commit-message:
       prefix: "chore(deps)"
+    ignore:
+      # @typescript-eslint/parser 8.x 只支援 TypeScript < 6.1（2026-12 #1297 裝不起來）
+      - dependency-name: "typescript"
+        versions: [">=6.1.0"]
+      # mapbox-gl 固定 3.18.x，升級要逐圖層看畫面（2026-12-10 實測）：
+      # 3.25 起交通類面圖層透明度明顯不同；3.26 起 mapbox-pmtiles（已停更）的 PMTiles 圖層畫不出要素；3.28 起連 Style.getSourceType 都拿掉
+      - dependency-name: "mapbox-gl"
+        versions: [">=3.19.0"]
+      # satellite.js 7 的主入口帶入 WASM／worker 與 top-level await，打包失敗；只用純 JS 計算，留在 5.x
+      - dependency-name: "satellite.js"
+        versions: [">=6.0.0"]
+      # 程式直接用 pbf 4 的 API 解 MVT（gfwV4、territory）；pbf 5／vector-tile 3 介面不同（#1437 明列舊版）
+      - dependency-name: "pbf"
+        versions: [">=5.0.0"]
+      - dependency-name: "@mapbox/vector-tile"
+        versions: [">=3.0.0"]
   - package-ecosystem: "github-actions"
     directory: "/"
     target-branch: "develop"
