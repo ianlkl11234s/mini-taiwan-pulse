@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import type { Map as MapboxMap } from "mapbox-gl";
+import { registerOwnerGateReset } from "../lib/ownerGateRevoke";
 import { useMapReadyTick } from "./useMapReadyTick";
 import {
   POWER_PLANT_GLOW_LAYER_ID,
@@ -36,6 +37,12 @@ export function usePowerPlantGlowLayer(
   const sizeMulRef = useRef(sizeMul);
   sizeMulRef.current = sizeMul;
   const plantsRef = useRef<FacilityPoint[] | null>(null);
+
+  // 撤權：host 常駐不卸載，hook 內暫存的私人資料必須清掉（否則重新授權後 `ref.current` 非空會沿用舊資料、不重抓）
+  useEffect(() => registerOwnerGateReset(["powerPlantGlow"], () => {
+    plantsRef.current = null;
+    mapRef.current?.triggerRepaint();
+  }), [mapRef, mapTick]);
 
   // Mount custom layer
   useEffect(() => {

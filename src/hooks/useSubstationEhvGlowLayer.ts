@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import type { Map as MapboxMap } from "mapbox-gl";
+import { registerOwnerGateReset } from "../lib/ownerGateRevoke";
 import { useMapReadyTick } from "./useMapReadyTick";
 import {
   SUBSTATION_EHV_GLOW_LAYER_ID,
@@ -27,6 +28,12 @@ export function useSubstationEhvGlowLayer(
   const sizeMulRef = useRef(sizeMul);
   sizeMulRef.current = sizeMul;
   const rowsRef = useRef<OsmSubstation[] | null>(null);
+
+  // 撤權：host 常駐不卸載，hook 內暫存的私人資料必須清掉（否則重新授權後 `ref.current` 非空會沿用舊資料、不重抓）
+  useEffect(() => registerOwnerGateReset(["substationEhvGlow"], () => {
+    rowsRef.current = null;
+    mapRef.current?.triggerRepaint();
+  }), [mapRef, mapTick]);
 
   useEffect(() => {
     const map = mapRef.current;
