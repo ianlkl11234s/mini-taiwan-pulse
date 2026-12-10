@@ -11,8 +11,8 @@ import { useOverlayParams } from "../layers/layerParamsAccess";
 import { useHeatmapStackFactor } from "../state/layerPalette";
 import { updateStaticTrails, setStaticTrailsOpacity, setStaticTrailsVisible } from "./staticTrails";
 import { OVERLAY_REGISTRY } from "./overlayRegistry";
-import { addLateOverlays, addAllOverlays, updateAllOverlayThemes, setOverlayVisible, hydrateOverlayIfNeeded, refreshFallbackHydratedOverlay, resetOverlayHydration, isOverlayVisible, isJpHeightManagedOverlay, swapPmtilesSourceIfMigrated } from "./overlayManager";
-import { MIGRATED_ASSET_KEYS, onLayerAssetIndexReady } from "../data/layerAssetIndex";
+import { addLateOverlays, addAllOverlays, settleDeferredIndexOnlyOverlays, updateAllOverlayThemes, setOverlayVisible, hydrateOverlayIfNeeded, refreshFallbackHydratedOverlay, resetOverlayHydration, isOverlayVisible, isJpHeightManagedOverlay, swapPmtilesSourceIfMigrated } from "./overlayManager";
+import { onLayerAssetIndexFailed, onLayerAssetIndexReady, resolveAssetUrl } from "../data/layerAssetIndex";
 import { createJpHeightLifecycle } from "./jpHeightLifecycle";
 import { registerPmtilesSourceTypeOnce } from "./pmtilesSourceType";
 import { ensureFireIsochroneLayer, updateFireIsochroneLayer } from "./fireIsochroneLayerFactory";
@@ -348,6 +348,7 @@ export function MapView({ preset, styleUrl, pureBlack = false, flights, renderMo
     // 靜態圖層資產索引（ADR-0024 §4）：style.load 時索引可能還沒載完，已遷移的 PMTiles 會先以
     // fallback 舊路徑建 source；索引 ready 後就地換成 CDN。每次 style.load 只保留最新一次註冊。
     let offLayerAssetIndexReady: (() => void) | null = null;
+    let offLayerAssetIndexFailed: (() => void) | null = null;
 
     // 唯一的 style.load handler：每次底圖切換都會觸發，重建所有圖層
     map.on("style.load", () => {
@@ -390,10 +391,19 @@ export function MapView({ preset, styleUrl, pureBlack = false, flights, renderMo
 
       // 索引已 ready 時 addAllOverlays 本身就拿到 CDN，下面的 swap 是 no-op
       offLayerAssetIndexReady?.();
+      // 只靠索引的 PMTiles 圖層（asset:<id>）：索引就緒補建、失敗或缺條目就標失敗（不畫空圖，SPEC §4.2）
+      const settleIndexOnly = () => {
+        const visNow = leftMapVisibility(layerVisibilityStore.getAll());
+        settleDeferredIndexOnlyOverlays(map, (config) => isOverlayVisible(config, visNow, overlayParamsRef.current));
+      };
+      offLayerAssetIndexFailed?.();
+      offLayerAssetIndexFailed = onLayerAssetIndexFailed(settleIndexOnly);
       offLayerAssetIndexReady = onLayerAssetIndexReady(() => {
         const visNow = leftMapVisibility(layerVisibilityStore.getAll());
+        settleIndexOnly();
         for (const config of OVERLAY_REGISTRY) {
-          if (!MIGRATED_ASSET_KEYS.has(config.sourceUrl)) continue;
+          // 哪些圖層換源由索引決定（條目的 legacy_url 對得上 sourceUrl 就換；SPEC §3.5），不再看編譯進去的遷移清單。
+          if (resolveAssetUrl(config.sourceUrl).source !== "cdn") continue;
           // 靜態 GeoJSON：索引就緒前已用部署時版本 hydrate 的，改抓 CDN（不是 pmtiles／dynamic）
           if (!config.pmtiles) {
             if (!config.dynamicData) {
@@ -510,6 +520,7 @@ export function MapView({ preset, styleUrl, pureBlack = false, flights, renderMo
     });
     return () => {
       offLayerAssetIndexReady?.();
+      offLayerAssetIndexFailed?.();
       setAttribution(null);
       unbindBasemapLanguage();
       detachStatistics();

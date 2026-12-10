@@ -7630,7 +7630,7 @@ const STATIC_LAYER_MANIFEST = {
   highwayDisasterHistory: {
     key: "highwayDisasterHistory", country: "TW", section: { theme: "災害 Hazard", group: "崩塌 Landslide" }, ...layerName({ zh: "省道歷史災情", alt: "Highway Disaster History" }), expandable: true,
     color: LANDSLIDE_LAYER_COLORS.highwayDisasterHistory, icon: Route,
-    upstream: { status: "verified", datasets: [{ datasetId: "highway_disaster_history", confidence: "HIGH" }], note: "交通部公路局道路（橋梁）歷史災情（data.gov.tw 31020）；通報 2014-01-13～2026-10-04 共 16,163 點（292 筆無座標未畫）。2018 年起通報筆數暴增約 10 倍，疑為通報制度改變。" },
+    upstream: { status: "verified", datasets: [{ datasetId: "highway_disaster_history", confidence: "HIGH" }], note: "交通部公路局道路（橋梁）歷史災情（data.gov.tw 31020）；通報自 2014-01-13 起，最新筆數與日期見圖層資訊卡「資料版本」（無座標者不畫）。2018 年起通報筆數暴增約 10 倍，疑為通報制度改變。" },
     dataClass: "B", source: { kind: "pmtiles", sourceId: "highway-disaster-history", url: "./hazards/highway_disaster_history.pmtiles", sourceLayer: "highway_disaster_history", minzoom: 5, maxzoom: 12 },
     legend: "highwayDisasterHistory", popup: "highwayDisaster", params: { count: 4, kinds: ["multiSelect", "multiSelect", "slider", "slider"] },
     description: "省道落石、坍方、土石流、預警性封閉等歷史災情點（可依類別與通報年份篩選）；2018 年起筆數暴增約 10 倍疑為通報制度改變，不代表災害增加。",
@@ -7863,7 +7863,7 @@ const STATIC_LAYER_MANIFEST = {
   marinePollutionIncidents: {
     key: "marinePollutionIncidents", country: "TW", section: { theme: "海洋 Marine", group: "海域環境 Marine Environment" }, ...layerName({ zh: "海洋污染事件", alt: "Marine Pollution Incidents" }), expandable: true,
     color: ATLAS_LAYER_COLORS.marinePollutionIncidents, icon: Biohazard,
-    upstream: { status: "verified", datasets: [{ datasetId: "marine_pollution_incidents", confidence: "HIGH" }], note: "海洋保育署 海洋污染事件（2003 起，1,821 件）；1,759 件有座標上圖，62 件無座標（含 2 件來源為 (0,0)）。" },
+    upstream: { status: "verified", datasets: [{ datasetId: "marine_pollution_incidents", confidence: "HIGH" }], note: "海洋保育署 海洋污染事件（2003 起）；部分事件上游沒有提供座標（有的填成 (0,0)），這些只算進件數、不畫在地圖上；總件數、上圖件數與沒有座標的件數見圖層資訊卡「資料版本」。" },
     dataClass: "A", source: { kind: "geojson", sourceId: "marine-pollution-incidents", url: "./marine/marine_pollution_incidents.geojson" },
     legend: "marinePollutionIncidents", popup: "marinePollutionIncidents", params: { count: 2, kinds: ["slider", "slider"] },
     description: "海洋污染事件位置，依應變分級上色。",

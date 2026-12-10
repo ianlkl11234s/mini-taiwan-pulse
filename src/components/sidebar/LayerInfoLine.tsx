@@ -5,6 +5,7 @@ import { LAYER_MANIFEST, type ManifestKey } from "../../data/layerManifest";
 import { humanizeStatisticsText } from "../../data/statisticsLabels";
 import type { LayerVisibility } from "../../types";
 import { LazyLayerInfoSourceCard } from "./LazyDataSourcePanel";
+import { LayerReleaseBlock } from "./LayerReleaseBlock";
 import { useRailTheme } from "./railTheme";
 import { useLocale } from "../../state/localeStore";
 
@@ -22,6 +23,8 @@ export function LayerInfoLine({ layerKey, children }: { layerKey: keyof LayerVis
   const description = humanizeStatisticsText((LAYER_MANIFEST as Record<string, { description?: string }>)[layerKey as ManifestKey]?.description);
   return (
     <div style={{ fontFamily: FONT_CJK }}>
+      {/* 資料版本（SPEC §4.3）：不收合，數字放前面；沒有索引資料的圖層整區不出現 */}
+      <LayerReleaseBlock layerKey={layerKey} />
       <button
         type="button"
         aria-expanded={open}
