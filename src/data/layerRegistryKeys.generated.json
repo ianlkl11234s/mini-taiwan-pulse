@@ -7666,6 +7666,377 @@
   ]
  },
  {
+  "key": "mtAdminBoundaries",
+  "country": "MT",
+  "datasets": [
+   "mt_admin_boundaries"
+  ]
+ },
+ {
+  "key": "mtAirports",
+  "country": "MT",
+  "datasets": [
+   "mt_airports"
+  ]
+ },
+ {
+  "key": "mtAquaculture",
+  "country": "MT",
+  "datasets": [
+   "mt_aquaculture"
+  ]
+ },
+ {
+  "key": "mtBathingSites",
+  "country": "MT",
+  "datasets": [
+   "mt_bathing_sites"
+  ]
+ },
+ {
+  "key": "mtBuildingsOsm",
+  "country": "MT",
+  "datasets": [
+   "mt_buildings_osm"
+  ]
+ },
+ {
+  "key": "mtBunkeringAreas",
+  "country": "MT",
+  "datasets": [
+   "mt_bunkering_areas"
+  ]
+ },
+ {
+  "key": "mtBurntAreas",
+  "country": "MT",
+  "datasets": [
+   "mt_burnt_areas"
+  ]
+ },
+ {
+  "key": "mtCareOsm",
+  "country": "MT",
+  "datasets": [
+   "mt_care_osm"
+  ]
+ },
+ {
+  "key": "mtComahSites",
+  "country": "MT",
+  "datasets": [
+   "mt_comah_sites"
+  ]
+ },
+ {
+  "key": "mtCpdSites",
+  "country": "MT",
+  "datasets": [
+   "mt_cpd_sites"
+  ]
+ },
+ {
+  "key": "mtEarthquakes",
+  "country": "MT",
+  "datasets": [
+   "mt_earthquakes"
+  ]
+ },
+ {
+  "key": "mtEmergencyOsm",
+  "country": "MT",
+  "datasets": [
+   "mt_emergency_osm"
+  ]
+ },
+ {
+  "key": "mtEnemaltaGrid",
+  "country": "MT",
+  "datasets": [
+   "mt_enemalta_grid"
+  ]
+ },
+ {
+  "key": "mtEnvMonitoring",
+  "country": "MT",
+  "datasets": [
+   "mt_env_monitoring"
+  ]
+ },
+ {
+  "key": "mtFerryOsm",
+  "country": "MT",
+  "datasets": [
+   "mt_ferry_osm"
+  ]
+ },
+ {
+  "key": "mtFisheries",
+  "country": "MT",
+  "datasets": [
+   "mt_fisheries"
+  ]
+ },
+ {
+  "key": "mtFloodHazard",
+  "country": "MT",
+  "datasets": [
+   "mt_flood_hazard"
+  ]
+ },
+ {
+  "key": "mtFuelOilOsm",
+  "country": "MT",
+  "datasets": [
+   "mt_fuel_oil_osm"
+  ]
+ },
+ {
+  "key": "mtGeology",
+  "country": "MT",
+  "datasets": [
+   "mt_geology"
+  ]
+ },
+ {
+  "key": "mtGroundwaterMonitoring",
+  "country": "MT",
+  "datasets": [
+   "mt_groundwater_monitoring"
+  ]
+ },
+ {
+  "key": "mtHabitatsArt17",
+  "country": "MT",
+  "datasets": [
+   "mt_habitats_art17"
+  ]
+ },
+ {
+  "key": "mtHarbourApproach",
+  "country": "MT",
+  "datasets": [
+   "mt_harbour_approach"
+  ]
+ },
+ {
+  "key": "mtHospitalsOsm",
+  "country": "MT",
+  "datasets": [
+   "mt_hospitals_osm"
+  ]
+ },
+ {
+  "key": "mtHubsOsm",
+  "country": "MT",
+  "datasets": [
+   "mt_hubs_osm"
+  ]
+ },
+ {
+  "key": "mtInvasiveSpecies",
+  "country": "MT",
+  "datasets": [
+   "mt_invasive_species"
+  ]
+ },
+ {
+  "key": "mtLandCover",
+  "country": "MT",
+  "datasets": [
+   "mt_land_cover"
+  ]
+ },
+ {
+  "key": "mtLandscapeSped",
+  "country": "MT",
+  "datasets": [
+   "mt_landscape_sped"
+  ]
+ },
+ {
+  "key": "mtMarineMonitoring",
+  "country": "MT",
+  "datasets": [
+   "mt_marine_monitoring"
+  ]
+ },
+ {
+  "key": "mtMarinePlatforms",
+  "country": "MT",
+  "datasets": [
+   "mt_marine_platforms"
+  ]
+ },
+ {
+  "key": "mtMeditsMaerl",
+  "country": "MT",
+  "datasets": [
+   "mt_medits_maerl"
+  ]
+ },
+ {
+  "key": "mtMsfdFacilities",
+  "country": "MT",
+  "datasets": [
+   "mt_msfd_facilities"
+  ]
+ },
+ {
+  "key": "mtNaturaBiotopes",
+  "country": "MT",
+  "datasets": [
+   "mt_natura_biotopes"
+  ]
+ },
+ {
+  "key": "mtOffshoreOil",
+  "country": "MT",
+  "datasets": [
+   "mt_offshore_oil"
+  ]
+ },
+ {
+  "key": "mtPharmacies",
+  "country": "MT",
+  "datasets": [
+   "mt_pharmacies"
+  ]
+ },
+ {
+  "key": "mtPlacenames",
+  "country": "MT",
+  "datasets": [
+   "mt_placenames"
+  ]
+ },
+ {
+  "key": "mtPopulation",
+  "country": "MT",
+  "datasets": [
+   "mt_admin_boundaries"
+  ]
+ },
+ {
+  "key": "mtPortsEmodnet",
+  "country": "MT",
+  "datasets": [
+   "mt_ports_emodnet"
+  ]
+ },
+ {
+  "key": "mtPowerOsm",
+  "country": "MT",
+  "datasets": [
+   "mt_power_osm"
+  ]
+ },
+ {
+  "key": "mtProtectedAreas",
+  "country": "MT",
+  "datasets": [
+   "mt_protected_areas"
+  ]
+ },
+ {
+  "key": "mtQuarries",
+  "country": "MT",
+  "datasets": [
+   "mt_quarries"
+  ]
+ },
+ {
+  "key": "mtRadiationPoints",
+  "country": "MT",
+  "datasets": [
+   "mt_radiation_points"
+  ]
+ },
+ {
+  "key": "mtRoadsOsm",
+  "country": "MT",
+  "datasets": [
+   "mt_roads_osm"
+  ]
+ },
+ {
+  "key": "mtSchools",
+  "country": "MT",
+  "datasets": [
+   "mt_schools"
+  ]
+ },
+ {
+  "key": "mtSeabedHabitats",
+  "country": "MT",
+  "datasets": [
+   "mt_seabed_habitats"
+  ]
+ },
+ {
+  "key": "mtSeamarksOsm",
+  "country": "MT",
+  "datasets": [
+   "mt_seamarks_osm"
+  ]
+ },
+ {
+  "key": "mtSolarOsm",
+  "country": "MT",
+  "datasets": [
+   "mt_solar_osm"
+  ]
+ },
+ {
+  "key": "mtSwimDiveZones",
+  "country": "MT",
+  "datasets": [
+   "mt_swim_dive_zones"
+  ]
+ },
+ {
+  "key": "mtTransitStopsOsm",
+  "country": "MT",
+  "datasets": [
+   "mt_transit_stops_osm"
+  ]
+ },
+ {
+  "key": "mtTreeProtected",
+  "country": "MT",
+  "datasets": [
+   "mt_tree_protected"
+  ]
+ },
+ {
+  "key": "mtWasteOsm",
+  "country": "MT",
+  "datasets": [
+   "mt_waste_osm"
+  ]
+ },
+ {
+  "key": "mtWaterFacilities",
+  "country": "MT",
+  "datasets": [
+   "mt_water_facilities"
+  ]
+ },
+ {
+  "key": "mtWaterOsm",
+  "country": "MT",
+  "datasets": [
+   "mt_water_osm"
+  ]
+ },
+ {
+  "key": "mtWreckZones",
+  "country": "MT",
+  "datasets": [
+   "mt_wreck_zones"
+  ]
+ },
+ {
   "key": "namrBuoys",
   "country": "TW",
   "datasets": [

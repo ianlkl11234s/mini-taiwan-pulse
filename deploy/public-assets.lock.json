@@ -11400,6 +11400,370 @@
    "s3_key": "deploy-assets/world/lu_zoning.pmtiles"
   },
   {
+   "path": "public/world/mt_admin_boundaries.pmtiles",
+   "bytes": 387395,
+   "sha256": "21205288ec2cc4478d43321e84d7fc0770daefa0a1fb7bc06c18492d94b4877f",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_admin_boundaries.pmtiles"
+  },
+  {
+   "path": "public/world/mt_airports.pmtiles",
+   "bytes": 7067,
+   "sha256": "16357871876d97f6c8b20ca83b3ea115c9115b92ea5a40bf1f834a58ad79b72b",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_airports.pmtiles"
+  },
+  {
+   "path": "public/world/mt_aquaculture.pmtiles",
+   "bytes": 11409,
+   "sha256": "60481d2944a490da17fd98f620d8453aca4073deeaad56fa6cb04509f293121d",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_aquaculture.pmtiles"
+  },
+  {
+   "path": "public/world/mt_bathing_sites.pmtiles",
+   "bytes": 55025,
+   "sha256": "f24e9f819215bc9616080b817879bb29cc9201367bb9d08e038dfb81838f112e",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_bathing_sites.pmtiles"
+  },
+  {
+   "path": "public/world/mt_buildings_osm.pmtiles",
+   "bytes": 2331997,
+   "sha256": "b076622b47c7a3328b05ec82d8808771b5c8426c70480a8db1cd194d4cc596a0",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_buildings_osm.pmtiles"
+  },
+  {
+   "path": "public/world/mt_bunkering_areas.pmtiles",
+   "bytes": 25404,
+   "sha256": "22d8fe1816bcc213e0319a590be19fb299803bbe5ced314f35af777c650cac41",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_bunkering_areas.pmtiles"
+  },
+  {
+   "path": "public/world/mt_burnt_areas.pmtiles",
+   "bytes": 9456,
+   "sha256": "7f5cba28498b32aefbf4e492a85447c56692ea8b227c6bcf2d61bea168cb27a1",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_burnt_areas.pmtiles"
+  },
+  {
+   "path": "public/world/mt_care_osm.pmtiles",
+   "bytes": 46238,
+   "sha256": "af70fd4fab56cb317fc8a2d7097d348a9807c76c8e8ccc8d08108a513f544866",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_care_osm.pmtiles"
+  },
+  {
+   "path": "public/world/mt_comah_sites.pmtiles",
+   "bytes": 13630,
+   "sha256": "d085cccc62d9440612a0191ef17d07dd630a29098de86b1911574258c8635471",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_comah_sites.pmtiles"
+  },
+  {
+   "path": "public/world/mt_cpd_sites.pmtiles",
+   "bytes": 9143,
+   "sha256": "30e1d4208387d2a45597014af434deec064f8c287b91f1eb85c109e76d778940",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_cpd_sites.pmtiles"
+  },
+  {
+   "path": "public/world/mt_earthquakes.pmtiles",
+   "bytes": 89663,
+   "sha256": "f22dfb2b309f87b33b9800cea1f881d2921085850f21e512e47fc08d010db05a",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_earthquakes.pmtiles"
+  },
+  {
+   "path": "public/world/mt_emergency_osm.pmtiles",
+   "bytes": 52230,
+   "sha256": "a2ef7a98b72c76c929b8f1bb39b9ae9e7e51b9b2d73a2c10d1ddbd9e552ba589",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_emergency_osm.pmtiles"
+  },
+  {
+   "path": "public/world/mt_enemalta_grid.pmtiles",
+   "bytes": 396960,
+   "sha256": "131519ebe448f49be8ac297bf98d15fe5246bcdd81267a5fe39069af6c4419e2",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_enemalta_grid.pmtiles"
+  },
+  {
+   "path": "public/world/mt_env_monitoring.pmtiles",
+   "bytes": 17754,
+   "sha256": "a77898302d5a5eed5652752bd326c4e5540c578fb0e814d47e4d4f62d3d72a6f",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_env_monitoring.pmtiles"
+  },
+  {
+   "path": "public/world/mt_ferry_osm.pmtiles",
+   "bytes": 96577,
+   "sha256": "c5d2d0abba5380992331c9e8e6dd92bdea8d0b75d31d5cb90987c37d727805bd",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_ferry_osm.pmtiles"
+  },
+  {
+   "path": "public/world/mt_fisheries.pmtiles",
+   "bytes": 2292687,
+   "sha256": "f477b9609b1190916ad2268eeaa9e25d9ae947576cbddbddfd94da12b07328ed",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_fisheries.pmtiles"
+  },
+  {
+   "path": "public/world/mt_flood_hazard.pmtiles",
+   "bytes": 62392,
+   "sha256": "6227b5dc7b3c3169336650a05f6ea7818ca298229e89a366c065190c7df962f5",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_flood_hazard.pmtiles"
+  },
+  {
+   "path": "public/world/mt_fuel_oil_osm.pmtiles",
+   "bytes": 41286,
+   "sha256": "0bdf082ef65a18410e117332595891f0d7785b2a0d024ec161535966f9eadc1a",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_fuel_oil_osm.pmtiles"
+  },
+  {
+   "path": "public/world/mt_geology.pmtiles",
+   "bytes": 1181984,
+   "sha256": "f709187a2cc7374649729e4adbec3bc0d0f759d37190f569af10a05b13a5c903",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_geology.pmtiles"
+  },
+  {
+   "path": "public/world/mt_groundwater_monitoring.pmtiles",
+   "bytes": 70354,
+   "sha256": "b921870df743da5c3543d2284d1d75d47daaa69b5ec91ffb7314cb8b386a8e12",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_groundwater_monitoring.pmtiles"
+  },
+  {
+   "path": "public/world/mt_habitats_art17.pmtiles",
+   "bytes": 279518,
+   "sha256": "713cc8f944faa51d00cbcf3c84257f8f14319a16b14bdff76779ef1c01c204d6",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_habitats_art17.pmtiles"
+  },
+  {
+   "path": "public/world/mt_harbour_approach.pmtiles",
+   "bytes": 51848,
+   "sha256": "b456609107ecf024a7210605c2f8eb20b69e90bfb69371b23e119022ef3d9316",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_harbour_approach.pmtiles"
+  },
+  {
+   "path": "public/world/mt_hospitals_osm.pmtiles",
+   "bytes": 39129,
+   "sha256": "30f5bf0c2d000d9fbebf9d70512b37c514392650d6897ba826cdd82372070080",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_hospitals_osm.pmtiles"
+  },
+  {
+   "path": "public/world/mt_hubs_osm.pmtiles",
+   "bytes": 40314,
+   "sha256": "d33d8e3874ec8a4c4e8399679b8871cef7f19a74359a4924a21627c4922748d4",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_hubs_osm.pmtiles"
+  },
+  {
+   "path": "public/world/mt_invasive_species.pmtiles",
+   "bytes": 60768,
+   "sha256": "aad408f8e58f79c8801b02670c812199df514b1b7d2c046d039d840b7ac15017",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_invasive_species.pmtiles"
+  },
+  {
+   "path": "public/world/mt_land_cover.pmtiles",
+   "bytes": 261070,
+   "sha256": "131bb3291a13e73b687a7aaa9e9347662b59a316635e771db1ebbce8e2b12178",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_land_cover.pmtiles"
+  },
+  {
+   "path": "public/world/mt_landscape_sped.pmtiles",
+   "bytes": 289727,
+   "sha256": "8be33eb3000f5af8bf018d7df2afb2f483b00e55655c8082f6776b2dfef6d747",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_landscape_sped.pmtiles"
+  },
+  {
+   "path": "public/world/mt_marine_monitoring.pmtiles",
+   "bytes": 1214611,
+   "sha256": "026070f718793a23e1b2d64585f7498f18b6f00a8b92652a44cd9c396a6ad4a6",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_marine_monitoring.pmtiles"
+  },
+  {
+   "path": "public/world/mt_marine_platforms.pmtiles",
+   "bytes": 33085,
+   "sha256": "6f4ee4d86d0e61cf9ec3328f1595b62cbd4f2ebdc0d693f3072e3766221bc7d0",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_marine_platforms.pmtiles"
+  },
+  {
+   "path": "public/world/mt_medits_maerl.pmtiles",
+   "bytes": 32189,
+   "sha256": "2aeacaa7fbd8d0cd33fe8d8d459ec119ee6a1521dbcdc409074a82202cc6ef69",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_medits_maerl.pmtiles"
+  },
+  {
+   "path": "public/world/mt_msfd_facilities.pmtiles",
+   "bytes": 8010,
+   "sha256": "75a2e513eedcb85a68dfd42843f1b756511e4e0b331de0de5f2f186e86e4cc35",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_msfd_facilities.pmtiles"
+  },
+  {
+   "path": "public/world/mt_natura_biotopes.pmtiles",
+   "bytes": 321439,
+   "sha256": "594d3176cb70a98253d22f37c9868568b6235fc5b481e7e1176e3d39a8e5773c",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_natura_biotopes.pmtiles"
+  },
+  {
+   "path": "public/world/mt_offshore_oil.pmtiles",
+   "bytes": 261941,
+   "sha256": "d281798d25fb93781cc6179d790fefe8df008abc85ba7f227e1230f4b4957c35",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_offshore_oil.pmtiles"
+  },
+  {
+   "path": "public/world/mt_pharmacies.pmtiles",
+   "bytes": 86217,
+   "sha256": "4824f5d3a6319c0ba8f99d7e9ad57a1a06d68219bc73a1183bcae14c232c4e67",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_pharmacies.pmtiles"
+  },
+  {
+   "path": "public/world/mt_placenames.pmtiles",
+   "bytes": 608271,
+   "sha256": "ba8bff8257bb011dbe02899b8d9d3641170f18dbfe0213d4b428015aa64616ee",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_placenames.pmtiles"
+  },
+  {
+   "path": "public/world/mt_ports_emodnet.pmtiles",
+   "bytes": 6552,
+   "sha256": "ea7b2aead58350dd40eee7a838b658c007adbf89691d5602bba3e1891f3dff08",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_ports_emodnet.pmtiles"
+  },
+  {
+   "path": "public/world/mt_power_osm.pmtiles",
+   "bytes": 64127,
+   "sha256": "81ac6905976d21bb6047c307679788926b1872166ea46a93fc55c8a6a3e28888",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_power_osm.pmtiles"
+  },
+  {
+   "path": "public/world/mt_protected_areas.pmtiles",
+   "bytes": 621391,
+   "sha256": "1e6a2dbd9f7414562e2a943a141b0b5ad05d92bda00f387850eb6dbb805005e1",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_protected_areas.pmtiles"
+  },
+  {
+   "path": "public/world/mt_quarries.pmtiles",
+   "bytes": 49123,
+   "sha256": "9bf2b9cdcabcbe4a8f54641a28f94979a711eacd435ffda58af64aaaad62505f",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_quarries.pmtiles"
+  },
+  {
+   "path": "public/world/mt_radiation_points.pmtiles",
+   "bytes": 18335,
+   "sha256": "27bcb5fcda76479d8e92edd044aff9a02992f4f217dcf6cb928be8238bd4be9b",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_radiation_points.pmtiles"
+  },
+  {
+   "path": "public/world/mt_roads_osm.pmtiles",
+   "bytes": 3137968,
+   "sha256": "6ce15c9d6dfd1cf3873726061aec8c166c444e439f55b889a19a786fdb27f9c7",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_roads_osm.pmtiles"
+  },
+  {
+   "path": "public/world/mt_schools.pmtiles",
+   "bytes": 71056,
+   "sha256": "30344753161418ef739d8fbf8fd1dcf389f0ba1b94a70cfb3c9e75b9c8c643f9",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_schools.pmtiles"
+  },
+  {
+   "path": "public/world/mt_seabed_habitats.pmtiles",
+   "bytes": 109868,
+   "sha256": "ad304ab219c1736b9804c9299ad5c961792ed70aec3695c51fb437c4b764ad4d",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_seabed_habitats.pmtiles"
+  },
+  {
+   "path": "public/world/mt_seamarks_osm.pmtiles",
+   "bytes": 41962,
+   "sha256": "136e1890f97bd83b78adf55c9ed5ffc6eb53729423f77f8f4abe0600fe5bb730",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_seamarks_osm.pmtiles"
+  },
+  {
+   "path": "public/world/mt_solar_osm.pmtiles",
+   "bytes": 242662,
+   "sha256": "5051c3745876aa5fde14de7299b5cee1281b28087f09dc632a9e5bc325b6584c",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_solar_osm.pmtiles"
+  },
+  {
+   "path": "public/world/mt_swim_dive_zones.pmtiles",
+   "bytes": 35956,
+   "sha256": "2b88dffd097437eb66cab61c7d4eb50b421bf30ac0695cab5e4198f8732978d0",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_swim_dive_zones.pmtiles"
+  },
+  {
+   "path": "public/world/mt_transit_stops_osm.pmtiles",
+   "bytes": 489672,
+   "sha256": "815ce0e5b56a3beaf978c9088808ba2a0339b5ef9687bf4fd61b8a834f445a75",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_transit_stops_osm.pmtiles"
+  },
+  {
+   "path": "public/world/mt_tree_protected.pmtiles",
+   "bytes": 82217,
+   "sha256": "14e2669ab7805ae96ae32e2681b272403765f3f3c290210bb2596fcf4283fae9",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_tree_protected.pmtiles"
+  },
+  {
+   "path": "public/world/mt_waste_osm.pmtiles",
+   "bytes": 57778,
+   "sha256": "674b3b54d291789b4797ee72c9785765f5d1d0a4a17ed3837dd661c128ccd2b5",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_waste_osm.pmtiles"
+  },
+  {
+   "path": "public/world/mt_water_facilities.pmtiles",
+   "bytes": 7690,
+   "sha256": "04793c9fd5746f30e1fb2c5c89d026065e7f67db7018bccbb0faf1758f5270f4",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_water_facilities.pmtiles"
+  },
+  {
+   "path": "public/world/mt_water_osm.pmtiles",
+   "bytes": 182901,
+   "sha256": "87ef997b3d1032a095115ad104e4b37da63bdf108b7bca4965cc92d37b1bc768",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_water_osm.pmtiles"
+  },
+  {
+   "path": "public/world/mt_wreck_zones.pmtiles",
+   "bytes": 14974,
+   "sha256": "72938790d21142e6716f3123f22ba3fa68a5a93462b5a0a1ee2e45bc962a7399",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/mt_wreck_zones.pmtiles"
+  },
+  {
    "path": "public/world/nl_admin_boundaries.pmtiles",
    "bytes": 4919367,
    "sha256": "f3f89872be862d55e4ac99ed130102ddc982a6335e83fa7280cea00a10ee69fe",
