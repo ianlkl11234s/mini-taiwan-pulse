@@ -8,6 +8,7 @@ import {
 } from "../map/lazyThreeLayers";
 import type { PowerLineFeature } from "../three/OsmPowerLinesGlowScene";
 import { fetchOsmPowerLines, powerLineTierKv } from "../data/energyLoader";
+import { registerOwnerGateReset } from "../lib/ownerGateRevoke";
 import { useMapReadyTick } from "./useMapReadyTick";
 
 /**
@@ -30,6 +31,12 @@ export function useOsmPowerLinesGlowLayer(
   visibleRef.current = visible;
   opacityRef.current = opacity;
   widthRef.current = widthMul;
+
+  // 撤權：host 常駐不卸載，hook 內暫存的私人資料必須清掉（否則重新授權後 `ref.current` 非空會沿用舊資料、不重抓）
+  useEffect(() => registerOwnerGateReset(["osmPowerLines"], () => {
+    featuresRef.current = null;
+    mapRef.current?.triggerRepaint();
+  }), [mapRef, mapTick]);
 
   // Mount custom layer — try/catch + idle retry pattern
   // ⚠️ 不要用 isStyleLoaded() 守，因為 style.load 已 fire 過不會再 fire

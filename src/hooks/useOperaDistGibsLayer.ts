@@ -18,6 +18,7 @@ import { setJmaImageryStatus } from "../data/jmaImageryLoader";
 import { useSideClock } from "../state/sideClock";
 import { keepLoadingUntilMapIdle } from "../lib/loadingRegistry";
 import { zonedDateKey, DEFAULT_TIME_ZONE } from "../lib/zonedTime";
+import { registerOwnerGateReset } from "../lib/ownerGateRevoke";
 import { useMapReadyTick } from "./useMapReadyTick";
 
 const IDS: Record<OperaDistGibsKind, { source: string; layer: string; loading: string }> = {
@@ -136,6 +137,18 @@ export function useOperaDistGibsLayer({ mapRef, kind, visible, opacity, yearIdx 
     if (!visible || !map) return;
     try { if (map.getLayer(ids.layer)) map.setPaintProperty(ids.layer, "raster-opacity", opacity); } catch { /* style 轉換中 */ }
   }, [mapRef, ids, opacity, visible, mapTick]);
+
+  // 撤權（登出／失去權限）：host 常駐不卸載，unmount cleanup 不會跑；source 與已快取的影像必須在這裡移除。
+  // 重新授權後 run() 發現沒有 source 會重建（currentUrlRef 已歸零）。
+  useEffect(() => registerOwnerGateReset([kind === "annual" ? "operaDistAnnual" : "operaDistAlert"], () => {
+    const map = mapRef.current;
+    try {
+      if (map?.getLayer(ids.layer)) map.removeLayer(ids.layer);
+      if (map?.getSource(ids.source)) map.removeSource(ids.source);
+    } catch { /* map 可能已銷毀 */ }
+    currentUrlRef.current = null;
+    if (kind === "alert") setJmaImageryStatus(OPERA_DIST_ALERT_STATUS_KEY, { state: "idle", validTimeIso: null });
+  }), [mapRef, ids, kind, mapTick]);
 
   useEffect(() => () => {
     const map = mapInstRef.current;
