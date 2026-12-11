@@ -5,8 +5,10 @@
  * 不留在記憶體給別的帳號）。全部包 withLoading（CLAUDE.md §3）。
  */
 import { withLoading } from "../lib/loadingRegistry";
+import { registerOwnerGateReset } from "../lib/ownerGateRevoke";
 import { BUS_CROWDING_SIM_ASSETS, type BusCrowdingSimAssetName } from "./busCrowdingSimAssets";
 import {
+  BUS_CROWDING_SIM_PRIVATE_LAYER_KEYS,
   BUS_CROWDING_VERSIONS,
   type BusCrowdingScenario, type BusCrowdingScenarioData, type BusCrowdingValues, type BusCrowdingVersion,
 } from "./busCrowdingSimTypes";
@@ -55,6 +57,8 @@ const replayTripsCache = new Map<string, Promise<ReplayTrip[]>>();
 export function clearBusCrowdingSimCache(): void {
   for (const cache of [geometryCache, valuesCache, replayLinesCache, replayFileCache, replayTripsCache]) cache.clear();
 }
+
+registerOwnerGateReset(BUS_CROWDING_SIM_PRIVATE_LAYER_KEYS, clearBusCrowdingSimCache);
 
 function cached<T>(cache: Map<string, Promise<T>>, key: string, load: () => Promise<T>): Promise<T> {
   let p = cache.get(key);

@@ -87,3 +87,10 @@ export const keyVault: KeyVault = {
     return result;
   },
 };
+
+/** 登出／刪除帳號時清除全部 BYOK LLM API key（L1 記憶體＋sessionStorage＋localStorage）。 */
+export function clearAllLlmKeys(): void {
+  for (const provider of PROVIDERS) {
+    keyVault.clear(provider);
+  }
+}

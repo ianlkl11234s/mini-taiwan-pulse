@@ -9,6 +9,7 @@ import {
 } from "../data/freewayTdcsSimStore";
 import { SEGPOS_LEN, tripPosition, type FreewayTdcsData } from "../data/freewayTdcsSimModel";
 import type { FreewayTdcsColorMode } from "../data/freewayTdcsSimTypes";
+import { isDebugMode } from "../lib/debugFlag";
 import { timeStore } from "../state/timeStore";
 
 export interface FreewayTdcsSimParams {
@@ -85,7 +86,9 @@ export function useFreewayTdcsSimLayer(
     loadFreewayTdcsSim().then((sim) => {
       if (cancelled) return;
       setFreewayTdcsStatus({ state: "ready" });
-      (window as unknown as { __freewayTdcsSource?: string }).__freewayTdcsSource = sim.source;
+      if (isDebugMode()) {
+        (window as unknown as { __freewayTdcsSource?: string }).__freewayTdcsSource = sim.source;
+      }
       const onData = (D: FreewayTdcsData) => { setFreewayTdcsData(D); mapRef.current?.triggerRepaint(); };
       const run = () => ensureFreewayTdcsWindow(sim, timeStore.getTime() - sim.base.dayStartUnix, paramsRef.current.trail, onData);
       ensureRef.current = run;

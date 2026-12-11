@@ -17,6 +17,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { parseUrlState } from "../lib/urlState";
+import { isDebugMode } from "../lib/debugFlag";
 import { EMBED_ALLOWED, buildEmbedVisibility, configsFor } from "./embedWhitelist";
 import { registerPmtilesProtocolOnce, maplibrePmtilesSource } from "./maplibreAdapters";
 import { EMBED_CDN_LAYERS, EMBED_CDN_LAYER_FILTER, fetchCdnLayer } from "./dynamicCdnLayers";
@@ -310,8 +311,10 @@ export function EmbedApp() {
     map.on("click", onClick);
     map.on("mousemove", onMove);
 
-    // 診斷用把手（同主站 window.__map 慣例）：方便在 console 查圖層與圖徵
-    (window as unknown as { __embedMap?: maplibregl.Map }).__embedMap = map;
+    // 診斷用把手（同主站 window.__map 慣例：dev 一律、正式站明確帶 ?debug 才掛載）
+    if (isDebugMode()) {
+      (window as unknown as { __embedMap?: maplibregl.Map }).__embedMap = map;
+    }
 
     if (map.isStyleLoaded()) onStyleLoad();
     else map.once("style.load", onStyleLoad);
@@ -325,6 +328,8 @@ export function EmbedApp() {
       map.off("mousemove", onMove);
       map.off("moveend", publishCamera);
       window.removeEventListener("message", onParentMessage);
+      const win = window as unknown as { __embedMap?: maplibregl.Map };
+      if (win.__embedMap === map) delete win.__embedMap;
       mapRef.current = null;
       map.remove();
     };

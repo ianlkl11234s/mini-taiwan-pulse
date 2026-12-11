@@ -343,7 +343,7 @@ export function useMapInteraction(
       // 這裡用 CPU 端逐點投影補回（見 RealEstatePointsScene.pickPoint）。
       // ⚠️ 只帶 buffer 內真實存在的欄位；地址／行政區／總價／坪數不在二進位格式裡。
       if (vis?.realEstateRentalPoint || vis?.realEstateSalePoint || vis?.realEstatePresalePoint) {
-        const reScene = realEstatePointsModule.get()?.getRealEstatePointsScene() ?? null;
+        const reScene = realEstatePointsModule.get()?.getRealEstatePointsScene(map) ?? null;
         if (reScene) {
           const hit = reScene.pickPoint(e.point.x, e.point.y, w, h);
           if (hit) {

@@ -44,16 +44,15 @@ function radiusForZoom(z: number): number {
 }
 
 /**
- * 目前掛載中的 Scene（W2 pick 用）。
- *
- * 本層不像 Three.js scene 族那樣有 `xxxSceneRef` 一路傳到 App —— Scene 是在
- * `createRealEstatePointsLayer()` 內部 new 的。要讓 `useMapInteraction` 點得到，
- * 最小改動是在 onAdd/onRemove 維護一個 module 級指標（同一時間只會有一個 re-points-three）。
+ * 目前掛載中的 Scene（W2 pick 用），依 MapboxMap 隔離避免雙地圖比較模式互蓋；
+ * 無傳 map 參數時退回最後掛載的 activeScene 以維持呼叫端相容。
  */
+const scenesByMap = new WeakMap<MapboxMap, RealEstatePointsScene>();
 let activeScene: RealEstatePointsScene | null = null;
 
 /** 供 useMapInteraction 的 click 分支取用；未掛載時回 null */
-export function getRealEstatePointsScene(): RealEstatePointsScene | null {
+export function getRealEstatePointsScene(map?: MapboxMap | null): RealEstatePointsScene | null {
+  if (map) return scenesByMap.get(map) ?? null;
   return activeScene;
 }
 
@@ -86,6 +85,7 @@ export function createRealEstatePointsLayer(): CustomLayerInterface {
       map = mapInstance;
       loaded = false;
       const token = ++mountToken;
+      scenesByMap.set(mapInstance, scene);
       activeScene = scene;
       scene.init(gl);
       loadData(token);
@@ -102,6 +102,7 @@ export function createRealEstatePointsLayer(): CustomLayerInterface {
 
     onRemove() {
       ++mountToken;
+      if (map && scenesByMap.get(map) === scene) scenesByMap.delete(map);
       map = null;
       loaded = false;
       if (activeScene === scene) activeScene = null;
