@@ -2646,3 +2646,27 @@ DATA_SCOPE（12 assets＋coverage＋privacy boundary）／PRINCIPLES（wrap-up v
 ### Memory output
 
 - INCIDENTS 2026-12-10、BACKLOG DEP-1、LESSONS §9 第 13 條、本段；STATUS／PROJECTS 已在發版 commit #1448 更新。
+
+## 2026-12-11 巡檢紅燈：兩支收集器搬 HiCloud、VM 健康度監控、國道看板回放補部署
+
+- 範圍：
+  - collectors #272：急診、台中搬到 HiCloud，健康報告加入記憶體指標。
+  - #273：國道歸檔閘門。
+  - #274：setup_health.sh 重跑不再重複排程。
+  - mini #1457、#1459：PROJECTS 12-12 驗證列。
+  - VM 部署了 er-hospital、taichung-microsensors、external-health、freeway-tisv（6647f85）。
+  - R2 `freeway-cms/v1/` 補了 12-03～12-10。
+  - pulse-host 停用兩支收集器。
+  - fire119 暫停新北。
+- 站主要求「注意 HiCloud 健康度」（個人記憶 feedback-hicloud-health-watch）。12-11 的基線：1 核、920 MB，可用記憶體約 300–410 MB，磁碟 32%。
+
+### Lessons
+
+- 診斷「被擋」要兩邊對照：本機和 VM 各打一次同一網址，再測同網域首頁和同機關其他網站，就能分出是擋 IP、擋整台主機、還是上游自己掛了。
+- 讀腳本時用 `grep -v '^#'` 濾掉註解，會把 heredoc 裡的 cron 標記也濾掉，讓我一度誤判 setup_health.sh「沒加標記」。看設定或腳本要讀原文。
+- 新測試要在原本的錯誤上失敗過一次才算數：本機 macOS 沒有 GNU sed 會跳過，所以改在 delegate-box 的 venv 跑修正前後各一次。
+
+### Memory output
+
+- INCIDENTS 2026-12-11、BACKLOG FIRE119-1 註記、本段；PROJECTS 已在 #1457、#1459 更新。
+
