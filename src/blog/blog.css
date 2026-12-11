@@ -306,6 +306,33 @@ body.blog {
   background: var(--blog-fill);
 }
 .blog-prose hr { border: 0; border-top: 1px solid var(--blog-border); margin: 2em 0; }
+/* 表格：窄螢幕可橫向捲動；數字欄用 markdown `---:` 靠右並等寬對齊 */
+.blog-prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0 0 1.1em;
+  border-collapse: collapse;
+  font-size: var(--prose-small);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.55;
+}
+.blog-prose th,
+.blog-prose td {
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 1px solid var(--blog-border-soft);
+  text-align: left;
+  vertical-align: top;
+}
+.blog-prose th[align="right"],
+.blog-prose td[align="right"] { text-align: right; white-space: nowrap; }
+.blog-prose thead th {
+  border-bottom: 1px solid var(--blog-border);
+  color: var(--blog-text-strong);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+}
+.blog-prose tbody tr:nth-child(even) { background: var(--blog-fill); }
 .blog-figure,
 .blog-map { margin: 1.6em 0; }
 .blog-figure figcaption,
