@@ -9,6 +9,7 @@
  */
 import { useSyncExternalStore } from "react";
 import { supabase } from "./supabase";
+import { clearAllLlmKeys } from "./keyVault";
 
 export const DELETE_ACCOUNT_RPC = "delete_my_account";
 
@@ -48,6 +49,7 @@ export async function deleteMyAccount(
   for (const key of ACCOUNT_LOCAL_KEYS) {
     try { storage?.removeItem(key); } catch { /* storage 不可用：略過 */ }
   }
+  clearAllLlmKeys();
   let signedOut = true;
   try {
     const { error: signOutError } = await client.auth.signOut({ scope: "local" });
