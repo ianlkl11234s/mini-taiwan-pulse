@@ -12519,7 +12519,7 @@ const ATLAS_OVERLAYS: OverlayConfig[] = [
     id: "largeLandslideSites", sourceUrl: LARGE_LANDSLIDE_SITES_URL, sourceId: "large-landslide-sites",
     pmtiles: { sourceLayer: LARGE_LANDSLIDE_SITES_SOURCE_LAYER, minzoom: LARGE_LANDSLIDE_SITES_MINZOOM, maxzoom: LARGE_LANDSLIDE_SITES_MAXZOOM },
     attribution: LARGE_LANDSLIDE_SITES_ATTRIBUTION,
-    layers: polygonLayers("largeLandslideSites", largeLandslideRecoveryColorExpr(), 0.6, LARGE_LANDSLIDE_SITES_POLYGON_FROM_ZOOM),
+    layers: polygonLayers("largeLandslideSites", largeLandslideRecoveryColorExpr(), 0.55, LARGE_LANDSLIDE_SITES_POLYGON_FROM_ZOOM),
   },
   {
     // 事件型崩塌：面 z10 起（代表點 companion 自動產生、預設點＋熱區）；年度＋事件類型篩選放在面子圖層，companion 沿用

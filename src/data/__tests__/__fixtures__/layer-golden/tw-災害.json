@@ -3585,16 +3585,16 @@
                   "ri_class"
                 ],
                 "bare",
-                "#dc2626",
+                "#a6611a",
                 "partial",
-                "#f59e0b",
+                "#dfc27d",
                 "mostly",
-                "#84cc16",
+                "#80cdc1",
                 "forest",
-                "#16a34a",
+                "#018571",
                 "#94a3b8"
               ],
-              "fill-opacity": 0.6
+              "fill-opacity": 0.55
             },
             "light": {
               "fill-color": [
@@ -3604,16 +3604,16 @@
                   "ri_class"
                 ],
                 "bare",
-                "#dc2626",
+                "#a6611a",
                 "partial",
-                "#f59e0b",
+                "#dfc27d",
                 "mostly",
-                "#84cc16",
+                "#80cdc1",
                 "forest",
-                "#16a34a",
+                "#018571",
                 "#94a3b8"
               ],
-              "fill-opacity": 0.6
+              "fill-opacity": 0.55
             }
           },
           "suffix": "fill",
@@ -3635,7 +3635,7 @@
           "paint": {
             "dark": {
               "line-color": "#e2e8f0",
-              "line-opacity": 0.8999999999999999,
+              "line-opacity": 0.8500000000000001,
               "line-width": [
                 "interpolate",
                 [
@@ -3658,16 +3658,16 @@
                   "ri_class"
                 ],
                 "bare",
-                "#dc2626",
+                "#a6611a",
                 "partial",
-                "#f59e0b",
+                "#dfc27d",
                 "mostly",
-                "#84cc16",
+                "#80cdc1",
                 "forest",
-                "#16a34a",
+                "#018571",
                 "#94a3b8"
               ],
-              "line-opacity": 0.8999999999999999,
+              "line-opacity": 0.8500000000000001,
               "line-width": [
                 "interpolate",
                 [
@@ -3726,13 +3726,13 @@
                   "ri_class"
                 ],
                 "bare",
-                "#f2403a",
+                "#b8712f",
                 "partial",
-                "#f59e0b",
+                "#dfc27d",
                 "mostly",
-                "#84cc16",
+                "#80cdc1",
                 "forest",
-                "#16a34a",
+                "#20927d",
                 "#94a3b8"
               ],
               "circle-opacity": 0.85,
@@ -3766,13 +3766,13 @@
                   "ri_class"
                 ],
                 "bare",
-                "#f2403a",
+                "#a6611a",
                 "partial",
-                "#f59e0b",
+                "#dfc27d",
                 "mostly",
-                "#84cc16",
+                "#80cdc1",
                 "forest",
-                "#16a34a",
+                "#018571",
                 "#94a3b8"
               ],
               "circle-opacity": 0.85,
@@ -3825,13 +3825,13 @@
                   "ri_class"
                 ],
                 "bare",
-                "#f2403a",
+                "#b8712f",
                 "partial",
-                "#f59e0b",
+                "#dfc27d",
                 "mostly",
-                "#84cc16",
+                "#80cdc1",
                 "forest",
-                "#16a34a",
+                "#20927d",
                 "#94a3b8"
               ],
               "circle-opacity": 0.85,
@@ -3865,13 +3865,13 @@
                   "ri_class"
                 ],
                 "bare",
-                "#f2403a",
+                "#a6611a",
                 "partial",
-                "#f59e0b",
+                "#dfc27d",
                 "mostly",
-                "#84cc16",
+                "#80cdc1",
                 "forest",
-                "#16a34a",
+                "#018571",
                 "#94a3b8"
               ],
               "circle-opacity": 0.85,
@@ -6884,13 +6884,13 @@
         ]
       },
       {
-        "label": "透明度 0.60",
+        "label": "透明度 0.55",
         "max": 1,
         "min": 0.1,
         "name": "透明度",
         "step": 0.05,
-        "value": 0.6,
-        "valueText": "0.60"
+        "value": 0.55,
+        "valueText": "0.55"
       },
       {
         "label": "大小 1.0",

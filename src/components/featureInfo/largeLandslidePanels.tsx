@@ -71,12 +71,12 @@ export function LargeLandslideSitesPanel({ props }: Props) {
       {later.map((e) => <Note key={e}>{e}</Note>)}
       <Note>這是目錄再次出現覆蓋同地的多邊形，不等於再次崩塌；也可能是後期影像對既有裸露地的再判釋。</Note>
     </PopupDetails>}
-    <PopupDetails summary="怎麼讀這筆">
+    <PopupDetails summary="怎麼讀這筆與資料來源">
       <Note>「大型」＝記錄到連續面積 10 公頃以上；重疊的紀錄合併成一處，範圍是該處全部紀錄的聯集。</Note>
       <Note>現在恢復程度＝2025 年 10 月至 2026 年 3 月衛星影像中崩塌地的綠度，除以周邊 60–300 公尺森林的綠度；是單一時點，不是時間序列。</Note>
       <Note>事件後回補（只有 2015 年後、有事件前後影像的處）＝從事件後到現在，補回了事件前損失的多少；100% 是回到事件前。</Note>
       <Note>2009 年與更早的處沒有事件前的衛星影像，只能比較「現在和周邊森林」，無法說恢復了多少。</Note>
+      <SourceFooter props={SOURCE} />
     </PopupDetails>
-    <SourceFooter props={SOURCE} />
   </div>;
 }

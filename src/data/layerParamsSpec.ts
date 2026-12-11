@@ -5036,7 +5036,7 @@ const STATIC_LAYER_PARAMS_SPEC = {
     opacitySlider("vegetationForestTypesOpacity", 0.35),
   ],
   // 大型崩塌地點：透明度；「樣式（點位／面）」與「大小」由 repPointLayers 派生
-  largeLandslideSites: [opacitySlider("largeLandslideSitesOpacity", 0.6)],
+  largeLandslideSites: [opacitySlider("largeLandslideSitesOpacity", 0.55)],
   landslideEventCatalog: [
     {
       kind: "multiSelect", name: "landslideEventCatalogYear", label: "年度（西元）", default: serializeMultiSelectValues(["114"]),

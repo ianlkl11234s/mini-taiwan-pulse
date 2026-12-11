@@ -1,5 +1,5 @@
 // 大型崩塌地點（2004–2025，公開）圖例。色票與地圖同源（data/largeLandslideSitesTypes.ts）。文字先寫中文（i18n 圖例區塊是 report gate）。
-import { LegendNote, LegendRow, LegendSizeRow, LegendTitle, SwatchSquare } from "./legendKit";
+import { LegendNote, LegendRow, LegendSizeRow, LegendTitle, SwatchHatch, SwatchSquare } from "./legendKit";
 import { LARGE_LANDSLIDE_RECOVERY_CLASSES, LARGE_LANDSLIDE_SITES_COUNT, LARGE_LANDSLIDE_SIZE_STEPS } from "../../data/largeLandslideSitesTypes";
 import { useKeyOverlayParams } from "../../layers/layerParamsAccess";
 
@@ -10,12 +10,12 @@ export function LargeLandslideSitesLegend() {
     <LegendTitle zh="大型崩塌地點（2004–2025）" en="Large landslide sites" />
     <LegendNote>{`${LARGE_LANDSLIDE_SITES_COUNT} 處，現在的綠度占周邊森林的比例`}</LegendNote>
     {LARGE_LANDSLIDE_RECOVERY_CLASSES.map((c) => (
-      <LegendRow key={c.value} swatch={<SwatchSquare color={c.color} />}>{c.range ? `${c.label}（${c.range}）` : c.label}</LegendRow>
+      <LegendRow key={c.value} swatch={c.value === "unknown" ? <SwatchHatch kind="missing" /> : <SwatchSquare color={c.color} />}>{c.range ? `${c.label}（${c.range}）` : c.label}</LegendRow>
     ))}
     <LegendSizeRow
       title="點的大小＝記錄到的最大面積"
       items={LARGE_LANDSLIDE_SIZE_STEPS.map((s) => ({ r: s.radius * scale, label: s.label }))}
-      fill="#94a3b8"
+      ring="#64748b"
       numeric={false}
     />
     <LegendNote>縮小時是點，放大到 10 級起看範圍多邊形（該處全部紀錄的聯集）。</LegendNote>
