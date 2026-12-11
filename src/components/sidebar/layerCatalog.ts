@@ -667,6 +667,26 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     "基礎建設",
     "動物福利",
   ],
+  MT: [
+    // 馬爾他（2026-12-12 第 0–8 波；title 沿用台灣主題中文短名，比照丹麥）
+    "底圖",
+    "人口社經",
+    "交通",
+    "能源",
+    "水資源",
+    "海洋",
+    "災害",
+    "環境氣候",
+    "自然保育",
+    "教育",
+    "醫療",
+    "社福長照",
+    "執法治安",
+    "文化",
+    "運動休閒",
+    "廢棄物",
+    "基礎建設",
+  ],
   DK: [
     // 丹麥（2026-12-05 第 0–11 波；title 沿用台灣主題中文短名，比照芬蘭）
     "底圖",
@@ -4994,6 +5014,173 @@ const THEME_CATALOG: ThemeDef[] = [
   },
 
   // ───────────────────────────────────────────────────────────────
+  // 🇲🇹 馬爾他（2026-12-12 第 0–8 波，53 層；Malta、Gozo、Comino 三島，6 region、68 local council）
+  // ───────────────────────────────────────────────────────────────
+  {
+    title: "底圖",
+    country: "MT",
+    defaultCollapsed: true,
+    groups: [
+      { title: "行政邊界", layers: [fromManifest("mtAdminBoundaries")] },
+      { title: "地名", layers: [fromManifest("mtPlacenames")] },
+    ],
+  },
+  {
+    title: "人口社經",
+    country: "MT",
+    defaultCollapsed: true,
+    groups: [
+      { title: "人口分布", layers: [fromManifest("mtPopulation")] },
+      { title: "土地利用", layers: [fromManifest("mtLandCover")] },
+      { title: "建物", layers: [fromManifest("mtBuildingsOsm")] },
+    ],
+  },
+  {
+    title: "交通",
+    country: "MT",
+    defaultCollapsed: true,
+    groups: [
+      { title: "公路", layers: [fromManifest("mtRoadsOsm")] },
+      { title: "公車", layers: [fromManifest("mtTransitStopsOsm")] },
+      { title: "機場與港口", layers: [fromManifest("mtAirports"), fromManifest("mtFerryOsm"), fromManifest("mtHubsOsm"), fromManifest("mtPortsEmodnet")] },
+    ],
+  },
+  {
+    title: "能源",
+    country: "MT",
+    defaultCollapsed: true,
+    groups: [
+      { title: "電網", layers: [fromManifest("mtEnemaltaGrid")] },
+      { title: "電廠", layers: [fromManifest("mtPowerOsm")] },
+      { title: "再生能源", layers: [fromManifest("mtSolarOsm")] },
+      { title: "加油站", layers: [fromManifest("mtFuelOilOsm")] },
+      { title: "管線與儲槽", layers: [fromManifest("mtOffshoreOil")] },
+    ],
+  },
+  {
+    title: "水資源",
+    country: "MT",
+    defaultCollapsed: true,
+    groups: [
+      { title: "水質與污水", layers: [fromManifest("mtBathingSites"), fromManifest("mtWaterFacilities")] },
+      { title: "河川", layers: [fromManifest("mtWaterOsm")] },
+      { title: "地下水", layers: [fromManifest("mtGroundwaterMonitoring")] },
+    ],
+  },
+  {
+    title: "海洋",
+    country: "MT",
+    defaultCollapsed: true,
+    groups: [
+      { title: "漁業", layers: [fromManifest("mtFisheries"), fromManifest("mtAquaculture")] },
+      { title: "海域", layers: [fromManifest("mtBunkeringAreas"), fromManifest("mtHarbourApproach"), fromManifest("mtMsfdFacilities")] },
+      { title: "航標", layers: [fromManifest("mtSeamarksOsm")] },
+      { title: "海洋監測", layers: [fromManifest("mtMarineMonitoring"), fromManifest("mtMarinePlatforms")] },
+      { title: "海底", layers: [fromManifest("mtMeditsMaerl")] },
+    ],
+  },
+  {
+    title: "災害",
+    country: "MT",
+    defaultCollapsed: true,
+    groups: [
+      { title: "危險物品", layers: [fromManifest("mtComahSites")] },
+      { title: "淹水", layers: [fromManifest("mtFloodHazard")] },
+      { title: "野火", layers: [fromManifest("mtBurntAreas")] },
+      { title: "地震", layers: [fromManifest("mtEarthquakes")] },
+      { title: "地質", layers: [fromManifest("mtGeology")] },
+    ],
+  },
+  {
+    title: "環境氣候",
+    country: "MT",
+    defaultCollapsed: true,
+    groups: [
+      { title: "空氣品質", layers: [fromManifest("mtEnvMonitoring")] },
+      { title: "輻射", layers: [fromManifest("mtRadiationPoints")] },
+    ],
+  },
+  {
+    title: "自然保育",
+    country: "MT",
+    defaultCollapsed: true,
+    groups: [
+      { title: "海洋保育", layers: [fromManifest("mtSeabedHabitats")] },
+      { title: "保護區", layers: [fromManifest("mtProtectedAreas")] },
+      { title: "林地", layers: [fromManifest("mtTreeProtected")] },
+      { title: "棲地", layers: [fromManifest("mtHabitatsArt17"), fromManifest("mtNaturaBiotopes")] },
+      { title: "景觀", layers: [fromManifest("mtLandscapeSped")] },
+      { title: "入侵種", layers: [fromManifest("mtInvasiveSpecies")] },
+    ],
+  },
+  {
+    title: "教育",
+    country: "MT",
+    defaultCollapsed: true,
+    groups: [
+      { title: "學校", layers: [fromManifest("mtSchools")] },
+    ],
+  },
+  {
+    title: "醫療",
+    country: "MT",
+    defaultCollapsed: true,
+    groups: [
+      { title: "醫療院所", layers: [fromManifest("mtHospitalsOsm")] },
+      { title: "藥局", layers: [fromManifest("mtPharmacies")] },
+    ],
+  },
+  {
+    title: "社福長照",
+    country: "MT",
+    defaultCollapsed: true,
+    groups: [
+      { title: "長者住宿", layers: [fromManifest("mtCareOsm")] },
+    ],
+  },
+  {
+    title: "執法治安",
+    country: "MT",
+    defaultCollapsed: true,
+    groups: [
+      { title: "警政", layers: [fromManifest("mtEmergencyOsm")] },
+      { title: "消防", layers: [fromManifest("mtCpdSites")] },
+    ],
+  },
+  {
+    title: "文化",
+    country: "MT",
+    defaultCollapsed: true,
+    groups: [
+      { title: "水下文化資產", layers: [fromManifest("mtWreckZones")] },
+    ],
+  },
+  {
+    title: "運動休閒",
+    country: "MT",
+    defaultCollapsed: true,
+    groups: [
+      { title: "海域遊憩", layers: [fromManifest("mtSwimDiveZones")] },
+    ],
+  },
+  {
+    title: "廢棄物",
+    country: "MT",
+    defaultCollapsed: true,
+    groups: [
+      { title: "回收點", layers: [fromManifest("mtWasteOsm")] },
+    ],
+  },
+  {
+    title: "基礎建設",
+    country: "MT",
+    defaultCollapsed: true,
+    groups: [
+      { title: "礦場", layers: [fromManifest("mtQuarries")] },
+    ],
+  },
+
+  // ───────────────────────────────────────────────────────────────
   // 🇩🇰 丹麥（2026-12-05 第 0–11 波，47 層；本土 5 region、98 kommune＋Christiansø，格陵蘭、法羅不含）
   // ───────────────────────────────────────────────────────────────
   {
@@ -6549,6 +6736,26 @@ const THEME_MACRO_GROUPS: Readonly<Record<ThemeScope, Readonly<Record<string, La
     "基礎建設": "publicLife",
     "動物福利": "environment",
   },
+  MT: {
+    // 馬爾他主題 title＝台灣主題中文短名，大分類同丹麥（2026-12-12）。
+    "底圖": "baseline",
+    "人口社經": "city",
+    "交通": "city",
+    "能源": "environment",
+    "水資源": "environment",
+    "海洋": "environment",
+    "災害": "safety",
+    "環境氣候": "environment",
+    "自然保育": "environment",
+    "教育": "publicLife",
+    "醫療": "safety",
+    "社福長照": "publicLife",
+    "執法治安": "safety",
+    "文化": "publicLife",
+    "運動休閒": "publicLife",
+    "廢棄物": "environment",
+    "基礎建設": "publicLife",
+  },
   DK: {
     // 丹麥主題 title＝台灣主題中文短名，大分類同芬蘭（2026-12-05）。
     "底圖": "baseline",
@@ -7072,6 +7279,26 @@ const THEME_NAMES: Readonly<Record<ThemeScope, Readonly<Record<string, ThemeName
     "廢棄物": { zh: "廢棄物", sub: "Kierrätys" },
     "基礎建設": { zh: "基礎建設", sub: "Infrastruktuuri" },
     "動物福利": { zh: "動物福利", sub: "Eläimet" },
+  },
+  MT: {
+    // 馬爾他主題副標用英文（馬爾他官方語言之一）
+    "底圖": { zh: "底圖", sub: "Base map" },
+    "人口社經": { zh: "人口社經", sub: "Population" },
+    "交通": { zh: "交通", sub: "Transport" },
+    "能源": { zh: "能源", sub: "Energy" },
+    "水資源": { zh: "水資源", sub: "Water" },
+    "海洋": { zh: "海洋", sub: "Marine" },
+    "災害": { zh: "災害", sub: "Hazards" },
+    "環境氣候": { zh: "環境氣候", sub: "Environment" },
+    "自然保育": { zh: "自然保育", sub: "Nature" },
+    "教育": { zh: "教育", sub: "Education" },
+    "醫療": { zh: "醫療", sub: "Health" },
+    "社福長照": { zh: "社福長照", sub: "Care" },
+    "執法治安": { zh: "執法治安", sub: "Safety" },
+    "文化": { zh: "文化", sub: "Culture" },
+    "運動休閒": { zh: "運動休閒", sub: "Leisure" },
+    "廢棄物": { zh: "廢棄物", sub: "Waste" },
+    "基礎建設": { zh: "基礎建設", sub: "Infrastructure" },
   },
   DK: {
     // 丹麥主題副標用丹麥文（比照芬蘭用芬蘭文）

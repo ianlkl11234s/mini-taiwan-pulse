@@ -469,6 +469,18 @@ describe("countries", () => {
   ] as const)("%s 不屬於丹麥", (_name, lng, lat) => {
     expect(countryForPoint(lng, lat)).not.toBe("DK");
   });
+  // 馬爾他第 0 波（2026-12-12）：判國框 1 個（14.15–14.61°E、35.78–36.11°N）；Malta、Gozo、Comino 判成 MT；西西里南岸與 Lampedusa 不判成 MT
+  it.each([
+    ["Valletta", 14.5146, 35.8989], ["Mdina", 14.4036, 35.8859], ["Marsaxlokk", 14.5447, 35.8419], ["Victoria（Gozo）", 14.2394, 36.0444],
+    ["Comino", 14.3367, 36.0122], ["Mellieħa", 14.3622, 35.9564],
+  ] as const)("%s 屬於馬爾他", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).toBe("MT");
+  });
+  it.each([
+    ["Pozzallo（義大利）", 14.8497, 36.7303], ["Lampedusa（義大利）", 12.6056, 35.5097], ["Linosa（義大利）", 12.8667, 35.8667],
+  ] as const)("%s 不屬於馬爾他", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).not.toBe("MT");
+  });
 
   // 挪威第 0 波（2026-12-01）：本土歸挪威；瑞典、芬蘭、俄羅斯邊境與 Svalbard、Jan Mayen 不在 NO
   it.each([

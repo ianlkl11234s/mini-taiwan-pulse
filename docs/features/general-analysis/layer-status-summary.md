@@ -4,10 +4,10 @@
 > 依據 [ADR-0014](../../../../.gis-agent-system/decisions/0014-pulse-analysis-warehouse.md)：L1 可操作、L2 可分析、L3 位置精度（屬性，不是關卡）。
 > L2 欄來自倉庫 catalog（`catalog.json 2026-11-21，倉庫 20261119T011401Z`；TH／ID／US／PR／GU／NO／EE／NL／CH／LU 與高公局六層取自倉庫 `20261201T080321Z`；雨水下水道取自 `20261202T142051Z`）；入倉狀態欄來自 pulse-data 登記簿（ADR-0023 成員清單 SSOT），兩者口徑不同時以入倉狀態為準。
 
-- 圖層總數：**2662**；L1 可操作：**2662/2662**
-- L2 倉庫可分析（spatial＋statistics＋attribute）：**1910/2662**（71.7%）
+- 圖層總數：**2715**；L1 可操作：**2715/2715**
+- L2 倉庫可分析（spatial＋statistics＋attribute）：**1910/2715**（70.3%）
 - 共用混合幾何表但缺逐層 rowFilter（不計入上列）：30
-- 只有舊瀏覽器 reader：6；尚不可分析：705
+- 只有舊瀏覽器 reader：6；尚不可分析：758
 
 ## 各國入倉狀態（AG-14；以 pulse-data 登記簿為準）
 
@@ -35,11 +35,12 @@
 | AT | 50 | 50 | 0 | 0 | 0 | 0 | 100.0% |
 | FI | 48 | 48 | 0 | 0 | 0 | 0 | 100.0% |
 | DK | 47 | 47 | 0 | 0 | 0 | 0 | 100.0% |
+| MT | 53 | 53 | 0 | 0 | 0 | 0 | 100.0% |
 | CN | 24 | 0 | 0 | 0 | 24 | 0 | 0.0% |
 | WORLD | 27 | 5 | 0 | 1 | 3 | 18 | 18.5% |
 | SIM | 44 | 0 | 0 | 2 | 21 | 21 | 0.0% |
 
-- 合計：入倉 2173/2662（warehouse 1325、statistics 848）；DISPLAY_ONLY 96；外部圖磚等無上游 14；未入倉（在只減不增基準）378；未登記 1（法國 34 層 2026-12-05 發包，pulse-data #195；倉庫尚未組裝，L2 暫為 none；奧地利 50 層同日發包，倉庫尚未組裝；芬蘭 48 層同日發包（pulse-data #197），倉庫尚未組裝；丹麥 47 層同日發包（pulse-data #198），倉庫尚未組裝）
+- 合計：入倉 2226/2715（warehouse 1378、statistics 848）；DISPLAY_ONLY 96；外部圖磚等無上游 14；未入倉（在只減不增基準）378；未登記 1（法國 34 層 2026-12-05 發包，pulse-data #195；倉庫尚未組裝，L2 暫為 none；奧地利 50 層同日發包，倉庫尚未組裝；芬蘭 48 層同日發包（pulse-data #197），倉庫尚未組裝；丹麥 47 層同日發包（pulse-data #198），倉庫尚未組裝；馬爾他 53 層 2026-12-12 待發包（pulse-data #210），倉庫尚未組裝）
 - `warehouse`：登記條目有 warehouse 區塊；`statistics`：dataset 在 stats_observations；`no_upstream`：registry/_no_upstream.yaml；`display_only`：registry/_display_only.yaml（附解鎖條件）；`missing`：registry/_warehouse_baseline.yaml（AG-13 基準）
 - WORLD＝跨國圖層，SIM＝模擬面板圖層。國別取 manifest `country`（未寫＝TW）。
 
@@ -68,6 +69,7 @@
 | 盧森堡 | 46 | 46 | 0 | 0 | 0 | 0 | 0 |
 | 芬蘭 | 48 | 0 | 0 | 0 | 0 | 48 | 0 |
 | 丹麥 | 47 | 0 | 0 | 0 | 0 | 47 | 0 |
+| 馬爾他 | 53 | 0 | 0 | 0 | 0 | 53 | 0 |
 | 中國 | 24 | 0 | 0 | 0 | 0 | 24 | 0 |
 | 統計 | 886 | 0 | 822 | 3 | 0 | 61 | 0 |
 | 世界 | 27 | 5 | 0 | 0 | 1 | 18 | 3 |
@@ -77,7 +79,7 @@
 
 | 原因 | 圖層數 |
 |---|---|
-| dataset_not_in_warehouse | 432 |
+| dataset_not_in_warehouse | 485 |
 | upstream_catalog_missing | 91 |
 | unfiltered_shared_table | 30 |
 | derived_layer | 19 |

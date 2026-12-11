@@ -1,12 +1,12 @@
 // ⚠️ 自動產生，請勿手改：PULSE_DATA_ROOT=<pulse-data> npx tsx scripts/countries/gen-countries.ts
 // 正本：pulse-data countries/countries.json（網站與 MCP 共用；陣列順序是語意，判國先比國家順序、再比框順序）
-// source-sha256: 845aa744d956009fcad4b546253abb63c148125efe1c85ab1ada1f1da34ce282
-// payload-sha256: 5f981278d0e4cc3b95d41858f89a2e06b0009253e21c4740b1e88defdbcb0a79
+// source-sha256: 3938cce1a86ba37a56b07bc09769e577172eb79c2734fc6b21c2d7908e078234
+// payload-sha256: b6f70d49d7c0e80bc335460210a51b28b7486e7ba90dd5aa6576459a7c08ea35
 
-export type CountryCode = "TW" | "JP" | "FR" | "GB" | "KR" | "CA" | "IE" | "PH" | "VN" | "TH" | "ID" | "CN" | "PR" | "GU" | "US" | "NO" | "EE" | "NL" | "CH" | "LU" | "AT" | "FI" | "DK";
+export type CountryCode = "TW" | "JP" | "FR" | "GB" | "KR" | "CA" | "IE" | "PH" | "VN" | "TH" | "ID" | "CN" | "PR" | "GU" | "US" | "NO" | "EE" | "NL" | "CH" | "LU" | "AT" | "FI" | "DK" | "MT";
 
 /** 國名 i18n 鍵（common.json 的 country.*）；寫成字面值，i18n 的「沒人用的 key」檢查才找得到。 */
-export const COUNTRY_LABEL_KEYS = { TW: "country.TW", JP: "country.JP", FR: "country.FR", GB: "country.GB", KR: "country.KR", CA: "country.CA", IE: "country.IE", PH: "country.PH", VN: "country.VN", TH: "country.TH", ID: "country.ID", CN: "country.CN", PR: "country.PR", GU: "country.GU", US: "country.US", NO: "country.NO", EE: "country.EE", NL: "country.NL", CH: "country.CH", LU: "country.LU", AT: "country.AT", FI: "country.FI", DK: "country.DK" } as const;
+export const COUNTRY_LABEL_KEYS = { TW: "country.TW", JP: "country.JP", FR: "country.FR", GB: "country.GB", KR: "country.KR", CA: "country.CA", IE: "country.IE", PH: "country.PH", VN: "country.VN", TH: "country.TH", ID: "country.ID", CN: "country.CN", PR: "country.PR", GU: "country.GU", US: "country.US", NO: "country.NO", EE: "country.EE", NL: "country.NL", CH: "country.CH", LU: "country.LU", AT: "country.AT", FI: "country.FI", DK: "country.DK", MT: "country.MT" } as const;
 
 export type CountryRegion = "east_asia" | "southeast_asia" | "south_asia" | "oceania" | "western_europe" | "northern_europe" | "southern_europe" | "eastern_europe" | "north_america" | "latin_america_caribbean" | "middle_east" | "africa";
 
@@ -1526,6 +1526,17 @@ export const GENERATED_COUNTRIES: readonly GeneratedCountry[] =
       [11.926,54.574,11.928,54.576],
       [9.355,54.821,9.365,54.831],
       [15.188,55.319,15.19,55.321]
+    ]
+  },
+  {
+    "code": "MT",
+    "name": {"zh":"馬爾他","en":"Malta","local":"Malta"},
+    "region": "southern_europe",
+    "chip": "MT",
+    "timeZone": "Europe/Malta",
+    "camera": {"center":[14.38,35.94],"zoom":9.6,"pitch":0,"bearing":0},
+    "bboxes": [
+      [14.15,35.78,14.61,36.11]
     ]
   }
 ]

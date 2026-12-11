@@ -265,5 +265,6 @@
   "globe.collapse": "Hide",
   "globe.collapseAria": "Hide the country data overview (turn it back on in the Layers panel)",
   "globe.toggleHint": "Shows when zoomed out to the globe",
-  "country.DK": "Denmark"
+  "country.DK": "Denmark",
+  "country.MT": "Malta"
 }

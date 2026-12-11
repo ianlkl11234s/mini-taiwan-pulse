@@ -265,5 +265,6 @@
   "globe.collapse": "閉じる",
   "globe.collapseAria": "各国データ概要を閉じる（レイヤーパネルで再表示）",
   "globe.toggleHint": "地球全体まで縮小すると表示",
-  "country.DK": "デンマーク"
+  "country.DK": "デンマーク",
+  "country.MT": "マルタ"
 }
