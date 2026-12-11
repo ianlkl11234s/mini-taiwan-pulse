@@ -67,6 +67,7 @@
 - [30 天地圖挑戰 Day 12：選舉活動地圖：1,748 場造勢與掃街的時間地點](https://mini-taiwan-pulse.itsmigu.com/blog/mapchallenge-2026-day12-election-events/)：30 天地圖挑戰 Day 12（Power）文章。
 - [30 天地圖挑戰 Day 1：選舉競選活動動畫：1,742 場活動的時間推移](https://mini-taiwan-pulse.itsmigu.com/blog/mapchallenge-2026-day01-election-timelapse/)：30 天地圖挑戰 Day 1（Points）文章。
 - [2026 地方選舉投開票所同票：69 所與機率預期](https://mini-taiwan-pulse.itsmigu.com/blog/election-2026-tie-votes/)：全台 18,248 個投開票所的同票與差 5 票以內所數、二項分配機率預期、歷屆比較與鄉鎮得票差距散布圖。
+- [NOAA 衛星雪覆蓋：日本 2004–2026 雪況動畫](https://mini-taiwan-pulse.itsmigu.com/blog/jp-snow-cover-2026/)：NOAA/NSIDC 每日衛星雪冰分析的介紹、歷年 12 月 4 日與近兩年逐日兩支動畫的看法，以及 2026 年 11 月到 12 月初日本雪覆蓋的變化。
 
 ## 程式碼與文件
 
