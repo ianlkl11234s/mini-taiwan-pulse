@@ -4596,6 +4596,20 @@
    "s3_key": "deploy-assets/hazards/landslide_event_catalog_093_114_points.pmtiles"
   },
   {
+   "path": "public/hazards/large_landslide_sites_2004_2025.pmtiles",
+   "bytes": 3452036,
+   "sha256": "1d1b1d765f0bf0b64a507c4cf9dd6e8daa06f8d70a105d1225be6c53eb469e06",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/hazards/large_landslide_sites_2004_2025.pmtiles"
+  },
+  {
+   "path": "public/hazards/large_landslide_sites_2004_2025_points.pmtiles",
+   "bytes": 526724,
+   "sha256": "18dc1ab00cda979d1cf211e7350cf0ff2cb401bb113612ea08456391c3ed327d",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/hazards/large_landslide_sites_2004_2025_points.pmtiles"
+  },
+  {
    "path": "public/hazards/major_occupational_accidents.geojson",
    "bytes": 864626,
    "sha256": "7fc1c0551a6a50b194345b54698b4f673261b918684e6d7579a6f31dd6f78afb",

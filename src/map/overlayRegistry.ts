@@ -268,6 +268,10 @@ import {
   OPERA_DIST_QUAKE_MAXZOOM, OPERA_DIST_QUAKE_MINZOOM, OPERA_DIST_QUAKE_SOURCE_LAYER, OPERA_DIST_QUAKE_URL, OPERA_DIST_S2_ATTRIBUTION,
   operaDistEventsFilter, operaDistRecoveryColorExpr, operaDistSeverityColorExpr,
 } from "../data/operaDistTypes";
+import {
+  LARGE_LANDSLIDE_SITES_ATTRIBUTION, LARGE_LANDSLIDE_SITES_MAXZOOM, LARGE_LANDSLIDE_SITES_MINZOOM, LARGE_LANDSLIDE_SITES_POLYGON_FROM_ZOOM,
+  LARGE_LANDSLIDE_SITES_SOURCE_LAYER, LARGE_LANDSLIDE_SITES_URL, largeLandslideRecoveryColorExpr,
+} from "../data/largeLandslideSitesTypes";
 import { isobathBandColorExpr, isobathLineColorExpr } from "../data/isobathTypes";
 import { urbanZoningColorExpr, URBAN_ZONING_CATEGORIES } from "../data/urbanZoningTypes";
 import { nonUrbanZoningColorExpr, nonUrbanZoningCodeFilter } from "../data/nonUrbanZoningTypes";
@@ -12509,6 +12513,13 @@ const ATLAS_OVERLAYS: OverlayConfig[] = [
     pmtiles: { sourceLayer: OPERA_DIST_QUAKE_SOURCE_LAYER, minzoom: OPERA_DIST_QUAKE_MINZOOM, maxzoom: OPERA_DIST_QUAKE_MAXZOOM },
     attribution: OPERA_DIST_ATTRIBUTION,
     layers: polygonLayers("operaDistQuake", operaDistRecoveryColorExpr(), 0.6),
+  },
+  {
+    // 大型崩塌地點（2026-12-11）：範圍多邊形 z10 起（代表點 companion 由 repPointLayers 產生、依最大面積分大小；預設「面」＝縮小看點、放大看範圍）；顏色＝現在恢復程度
+    id: "largeLandslideSites", sourceUrl: LARGE_LANDSLIDE_SITES_URL, sourceId: "large-landslide-sites",
+    pmtiles: { sourceLayer: LARGE_LANDSLIDE_SITES_SOURCE_LAYER, minzoom: LARGE_LANDSLIDE_SITES_MINZOOM, maxzoom: LARGE_LANDSLIDE_SITES_MAXZOOM },
+    attribution: LARGE_LANDSLIDE_SITES_ATTRIBUTION,
+    layers: polygonLayers("largeLandslideSites", largeLandslideRecoveryColorExpr(), 0.6, LARGE_LANDSLIDE_SITES_POLYGON_FROM_ZOOM),
   },
   {
     // 事件型崩塌：面 z10 起（代表點 companion 自動產生、預設點＋熱區）；年度＋事件類型篩選放在面子圖層，companion 沿用

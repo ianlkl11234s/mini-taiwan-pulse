@@ -116,12 +116,17 @@ export function* gisHitCandidates(map: MapboxMap, point: Point): Generator<GisHi
         ? bridgeHits
         : map.queryRenderedFeatures(point, { layers: [BRIDGE_RESILIENCE_LAYER_IDS.villageFill] });
     }
-    if (type === "operaDistEvents" || type === "operaDistQuake") {
+    if (type === "operaDistEvents" || type === "operaDistQuake" || type === "largeLandslideSites") {
       // 植被擾動塊又小又密，容錯框（±5 px）常同時框到好幾塊，Mapbox 依繪製順序而非距離排序 →
       // 先取點擊點實際落在裡面的那一塊；點在塊與塊之間的空隙才退回容錯框（小塊仍點得到）
       const fillIds = existingIds.filter((id) => id.endsWith("-fill"));
       const exact = fillIds.length > 0 ? map.queryRenderedFeatures(point, { layers: fillIds }) : [];
       if (exact.length > 0) features = exact;
+      // 大型崩塌地點的範圍會互相套疊（大範圍裡包著小處）→ 點在重疊處時，先給面積較小的那一處
+      if (type === "largeLandslideSites" && features.length > 1) {
+        const area = (f: { properties?: Record<string, unknown> | null }) => Number(f.properties?.area_max_ha) || Infinity;
+        features = [...features].sort((a, b) => area(a) - area(b));
+      }
     }
     if (features.length > 0) yield { type, features };
   }

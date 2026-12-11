@@ -1,3 +1,5 @@
+import { LARGE_LANDSLIDE_SITES_COUNT, LARGE_LANDSLIDE_SITES_POINTS_FILE, LARGE_LANDSLIDE_SITES_POINTS_SOURCE_LAYER, largeLandslideRadiusExpr } from "./largeLandslideSitesTypes";
+
 /**
  * map-layers.md §3.8 V-5（2026-10-31）台灣＋日本面層的「點／面」切換：代表點檔登記表。
  *
@@ -48,6 +50,8 @@ export interface RepPointLayer {
   opacityParam?: string;
   /** 代表點 circle 色；省略＝取面層 fill-color（registry）。 */
   color?: unknown;
+  /** 代表點 circle 半徑運算式（吃大小滑桿比例）；省略＝固定半徑。依屬性分大小時用（例：最大面積）。 */
+  radius?: (scale: number) => unknown;
 }
 
 const R = (l: Omit<RepPointLayer, "family">): RepPointLayer => ({ family: "registry", ...l });
@@ -88,6 +92,8 @@ export const REP_POINT_LAYERS: readonly RepPointLayer[] = [
   R({ key: "swcSpecialZones", sourceId: "swc-special-zones", file: "urban/swc_special_zones_115_points.pmtiles", sourceLayer: "swc_special_zones_points", count: 66, def: "point" }),
   // G53 批 2／3（2026-11-10）：污染管制區多為單筆地號小面 → 預設點；代表點檔 z4–12
   R({ key: "pollutionControlZones", sourceId: "pollution-control-zones", file: "environment/pollution_control_zones_202611_points.pmtiles", sourceLayer: "pollution_control_zones_points", count: 7803, def: "point", maxzoom: 12 }),
+  // 大型崩塌地點（2026-12-11）：919 處，預設「面」＝縮小看代表點（依最大面積分四級大小）、z10 起換範圍多邊形
+  R({ key: "largeLandslideSites", sourceId: "large-landslide-sites", file: LARGE_LANDSLIDE_SITES_POINTS_FILE, sourceLayer: LARGE_LANDSLIDE_SITES_POINTS_SOURCE_LAYER, count: LARGE_LANDSLIDE_SITES_COUNT, def: "polygon", maxzoom: 12, radius: largeLandslideRadiusExpr }),
   // G53 批 2／3（2026-11-10）：事件型崩塌 4.4 萬小面 → 預設點、拉遠熱區；代表點檔 z4–12 未抽稀
   // 衛星植被擾動（實驗，2026-12-09）：48 萬事件面多為小塊 → 預設點、拉遠熱區；代表點檔 z4–12；年份等篩選沿用面子圖層 filter
   R({ key: "operaDistEvents", sourceId: "opera-dist-events", file: "hazards/opera_dist_veg_events_tw_2023_2025_points.pmtiles", sourceLayer: "opera_dist_events_points", count: 483_137, def: "point", maxzoom: 12, heatIntensity: 0.3 }),

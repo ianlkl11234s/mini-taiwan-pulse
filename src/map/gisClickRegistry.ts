@@ -804,6 +804,8 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   { layers: ["wra-disaster-cctv-circle", "wra-disaster-cctv-glow"], type: "wraDisasterCctv" },
   { layers: ["broadcast-transmitters-circle", "broadcast-transmitters-glow"], type: "broadcastTransmitters" },
   { layers: ["landslide-event-catalog-fill", "landslide-event-catalog-outline"], type: "landslideEventCatalog" },
+  // 大型崩塌地點：範圍多邊形（代表點 circle 由 repPointLayers 派生）
+  { layers: ["large-landslide-sites-fill", "large-landslide-sites-outline"], type: "largeLandslideSites" },
   // 衛星植被擾動（實驗）：事件面＋花蓮地震崩塌塊（代表點 circle 由 repPointLayers 派生）
   { layers: ["opera-dist-events-fill", "opera-dist-events-outline"], type: "operaDistEvents" },
   { layers: ["opera-dist-quake-fill", "opera-dist-quake-outline"], type: "operaDistQuake" },

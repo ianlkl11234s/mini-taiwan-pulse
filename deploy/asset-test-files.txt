@@ -195,6 +195,8 @@ public/hazards/landslide_dod_areas.geojson
 public/hazards/landslide_dod_impact_20261201.geojson
 public/hazards/landslide_event_catalog_093_114.pmtiles
 public/hazards/landslide_event_catalog_093_114_points.pmtiles
+public/hazards/large_landslide_sites_2004_2025.pmtiles
+public/hazards/large_landslide_sites_2004_2025_points.pmtiles
 public/hazards/opera_dist_hualien_0403_quake.pmtiles
 public/hazards/opera_dist_veg_events_tw_2023_2025.pmtiles
 public/hazards/opera_dist_veg_events_tw_2023_2025_points.pmtiles
