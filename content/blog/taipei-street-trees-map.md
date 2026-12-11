@@ -5,7 +5,8 @@ slug: taipei-street-trees-map
 topic: layers
 date: 2026-07-12
 updated: 2026-11-09
-tags: [開發日記, 行道樹, 開放資料]
+tags: [開發日記, 自然與生態]
+keywords: [行道樹, 開放資料]
 cover: cover-dark.jpg
 coverLight: cover-light.jpg
 coverAlt: 深色底圖上的台北東區行道樹，綠點是仍在清冊上的樹，臺北大巨蛋周邊與松仁路一帶有成排的紅點

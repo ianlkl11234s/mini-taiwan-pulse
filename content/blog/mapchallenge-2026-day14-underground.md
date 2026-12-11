@@ -6,7 +6,8 @@ topic: layers
 series: 30 天地圖挑戰
 challengeDay: 14
 date: 2026-12-06
-tags: [30DayMapChallenge, 臺北, 下水道, 共同管道, 地下管線, 動畫]
+tags: [動畫, 基礎設施]
+keywords: [30DayMapChallenge, 臺北, 下水道, 共同管道, 地下管線]
 cover: cover.jpg
 coverAlt: 黑底的臺北市地圖，街道底下的雨水、污水與共同管道用不同顏色的細線畫滿市區；左側是總長 3,813 公里與各系統長度，下方是依系統與埋深分色的圖例
 mapLink: "/?v=1&lng=121.5645&lat=25.0335&z=16&layers=stormDrainage&style=dark"

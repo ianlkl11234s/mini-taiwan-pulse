@@ -7,7 +7,8 @@ series: 30 天地圖挑戰
 challengeDay: 7
 date: 2026-11-07
 updated: 2026-11-09
-tags: [30DayMapChallenge, AI Agent, 實價登錄, 捷運, 房價]
+tags: [大眾運輸, AI 與工具]
+keywords: [30DayMapChallenge, AI Agent, 實價登錄, 捷運, 房價]
 cover: cover-dark.jpg
 coverLight: cover-light.jpg
 coverAlt: 臺北市與高雄市各行政區的近站溢價地圖，藍色代表離捷運近的成交比較貴，紅色代表遠站反而比較貴；臺北幾乎整片藍，內湖是灰色，高雄紅藍參半

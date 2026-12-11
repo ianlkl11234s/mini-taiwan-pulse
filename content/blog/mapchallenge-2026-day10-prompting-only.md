@@ -6,7 +6,8 @@ topic: making
 series: 30 天地圖挑戰
 challengeDay: 10
 date: 2026-11-10
-tags: [30DayMapChallenge, Claude Code, Plugin, 開放資料, 提示詞]
+tags: [AI 與工具]
+keywords: [30DayMapChallenge, Claude Code, Plugin, 開放資料, 提示詞]
 cover: github-readme.jpg
 coverAlt: GitHub 上 tw-gis-map-kit 儲存庫首頁，上方是檔案列表，下方是 README 開頭，說明這是做網頁地圖用的 Claude Code plugin
 threads:
