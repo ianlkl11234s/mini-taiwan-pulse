@@ -9,7 +9,7 @@ import {
 import { PopupDetails, Row, SourceFooter, Title } from "./shared";
 import { useFeatureTheme } from "./featureTheme";
 import { useLocale } from "../../state/localeStore";
-import { placeName } from "../../i18n/placeText";
+import { placeName, placeTown } from "../../i18n/placeText";
 import { FONT_SIZE } from "../../styles/designTokens";
 
 type Props = { props: Record<string, unknown> };
@@ -39,7 +39,8 @@ export function LargeLandslideSitesPanel({ props }: Props) {
   const i18n = useLocale();
   const cls = LARGE_LANDSLIDE_RECOVERY_CLASSES.find((c) => c.value === largeLandslideRecoveryClass(props.ri_class))!;
   const county = str(props.county) ? placeName(str(props.county), i18n) : "";
-  const town = str(props.town) ? placeName(str(props.town), i18n) : "";
+  const town = str(props.town) ? placeTown(str(props.county), str(props.town), i18n) : "";
+  const place = county && town ? (i18n.active === "en" ? `${town}, ${county}` : `${county}${town}`) : county || town;
   const ri = num(props.ri);
   const areaFirst = num(props.area_first_ha);
   const areaMax = num(props.area_max_ha);
@@ -55,12 +56,12 @@ export function LargeLandslideSitesPanel({ props }: Props) {
     ? "無資料"
     : `${cls.label}（現在綠度約為周邊森林的 ${fmt(Math.max(0, ri * 100))}%${bool(props.ri_weak) ? "；有效像元不到一半，僅供參考" : ""}）`;
   return <div>
-    <Title color={cls.color}>{`${county}${town} 大型崩塌地點`}</Title>
+    <Title color={cls.color}>{`${place} 大型崩塌地點`}</Title>
     <Row label="現在恢復程度" value={recovery} color={cls.color} />
     <Row label="首次記錄面積" value={areaFirst === null ? "" : `${fmt(areaFirst, 1)} 公頃`} mono />
     <Row label="最大記錄面積" value={areaMax === null ? "" : `${fmt(areaMax, 1)} 公頃`} mono />
     {str(props.area_note) && <Note>{str(props.area_note)}</Note>}
-    <Row label="首次記錄事件" value={`${firstYear === null ? "" : `${firstYear} 年檔 `}${str(props.first_event)}`.trim()} />
+    <Row label="首次記錄事件" value={`${firstYear === null ? "" : `${firstYear} 年度目錄：`}${str(props.first_event)}`.trim()} />
     <Row label="影像日期（非發生日）" value={before && after ? `${before} 至 ${after}` : ""} mono />
     <Row label="之後又被記錄的事件" value={`${fmt(nLater)} 次`} mono />
     <Row label="高程（中位數）" value={elev === null ? "" : `${fmt(elev)} 公尺`} mono />
