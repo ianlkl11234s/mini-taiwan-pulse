@@ -6,7 +6,8 @@ topic: analysis
 series: 30 天地圖挑戰
 challengeDay: 24
 date: 2026-11-24
-tags: [30DayMapChallenge, 交通可及性, 高鐵, 等時圈, 大眾運輸]
+tags: [大眾運輸, 可及性]
+keywords: [30DayMapChallenge, 交通可及性, 高鐵, 等時圈]
 cover: cover-dark.jpg
 coverLight: cover-light.jpg
 coverAlt: 深色底圖上的臺灣中西部，六角格依「從該格出發兩小時內能到達的人口」上色，黃色最多，集中在臺中、彰化一帶，往東進入山區變成紫色

@@ -5,7 +5,8 @@ slug: taiwan-ship-ais-map
 topic: layers
 date: 2026-02-13
 updated: 2026-11-09
-tags: [開發日記, AIS]
+tags: [開發日記, 船舶與航空]
+keywords: [AIS]
 cover: cover-dark.jpg
 coverLight: cover-light.jpg
 coverAlt: 深色底圖上的台灣海峽，貨輪、油輪與漁船的光點沿著航道與漁場分布

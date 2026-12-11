@@ -5,7 +5,8 @@ slug: taiwan-building-height-map
 topic: layers
 date: 2026-07-22
 updated: 2026-11-09
-tags: [開發日記, 建物, 衛星影像]
+tags: [開發日記, 衛星影像]
+keywords: [建物]
 cover: cover-dark.jpg
 coverLight: cover-light.jpg
 coverAlt: 深色底圖上的台北盆地，台北盆地的建物以夜景燈光模式點亮，河道兩側的市區像夜空一樣發光

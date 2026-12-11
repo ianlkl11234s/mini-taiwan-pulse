@@ -7,7 +7,8 @@ series: 30 天地圖挑戰
 challengeDay: 4
 date: 2026-11-04
 updated: 2026-11-09
-tags: [30DayMapChallenge, 群聚, 人口密度, 六角網格, 寺廟]
+tags: [人口, 六角網格]
+keywords: [30DayMapChallenge, 群聚, 人口密度, 寺廟]
 cover: cover-dark.jpg
 coverLight: cover-light.jpg
 coverAlt: 深色底圖上的台灣，西部平原鋪滿紫紅到淡黃的六角網格，越亮代表人口越密，臺北、臺中、臺南、高雄四個都會區最亮
