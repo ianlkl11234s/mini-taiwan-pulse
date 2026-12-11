@@ -486,6 +486,8 @@ export const MT_DATA_SPECS: readonly MtLayerSpec[] = [
       point("mt-ferry-osm-terminals-circle", "terminals", 4, constGetter("terminal")),
     ],
     cats: FERRY_CATS,
+    // 虛線已有自己的分類列；不顯示共用預設「虛線：地下、海底電纜」
+    dashLabel: null,
     title: { props: ["name"], fallback: l3("渡輪", "Ferry", "フェリー") },
     fields: [OP, ...LC_FIELDS],
     legendNotes: [l3("OSM route=ferry 航線 18 條（Gozo Channel、Valletta–Sliema、港灣遊船等）與碼頭 35 處；Transport Malta 官方航線在 403 入口網站，本輪 HOLD", "OSM route=ferry: 18 routes (Gozo Channel, Valletta–Sliema, harbour cruises) and 35 terminals; official Transport Malta routes are on a 403 portal and on hold this round", "OSM route=ferry 航路 18（ゴゾ海峡・バレッタ–スリーマ・港内遊覧など）とターミナル 35。Transport Malta の公式航路は 403 ポータルで今回保留"), OSM_ALT, OSM_NOTE],
@@ -723,6 +725,8 @@ export const MT_DATA_SPECS: readonly MtLayerSpec[] = [
       line("mt-fisheries-fads-line", "fads", 4, constGetter("fad"), { lineWidth: { fad: [0.6, 1.4] } }),
     ],
     cats: FISH_CATS,
+    // 虛線已有自己的分類列；不顯示共用預設「虛線：地下、海底電纜」
+    dashLabel: null,
     title: { props: ["name", "fad_id", "site_id"], fallback: l3("漁業管理", "Fisheries management", "漁業管理") },
     fields: [ID("fad_id"), ID("site_id")],
     legendNotes: [l3("25 海浬漁業管理區與內水（1971）、拖網作業區 12 面（2012 修正）、集魚裝置佈放線 139 條；服務端只有編號", "25 nm fisheries management zone and internal waters (1971), 12 trawling areas (2012 amendment) and 139 FAD lines; the service gives IDs only", "25 海里漁業管理水域と内水（1971）、トロール区域 12 面（2012 改正）、集魚装置の敷設線 139 本。サービスは ID のみ"), NC_NOTE],
@@ -854,6 +858,8 @@ export const MT_DATA_SPECS: readonly MtLayerSpec[] = [
       point("mt-offshore-oil-wells-circle", "wells", 4, constGetter("well")),
     ],
     cats: OIL_CATS,
+    // 虛線已有自己的分類列；不顯示共用預設「虛線：地下、海底電纜」
+    dashLabel: null,
     title: { props: ["name"], fallback: l3("油氣探勘", "Hydrocarbon exploration", "炭化水素探鉱") },
     fields: [{ prop: "year", label: l3("鑽井年", "Year drilled", "掘削年"), kind: "year" }],
     legendNotes: [l3("油氣探勘開採指定區（1966 指定，外框）與離岸探勘井 11 口（1971 起）；馬爾他至今無商業油氣生產", "Designated hydrocarbon exploration area (1966, outline) and 11 offshore exploration wells (from 1971); Malta has no commercial oil or gas production", "炭化水素探鉱指定区域（1966 指定、輪郭）と沖合探鉱井 11（1971 年以降）。マルタに商業生産はない"), NC_NOTE],
