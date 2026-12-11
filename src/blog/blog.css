@@ -226,6 +226,46 @@ body.blog {
   border-radius: var(--radius-pill);
   line-height: 1.7;
 }
+a.blog-tag {
+  color: inherit;
+  text-decoration: none;
+}
+a.blog-tag:hover {
+  border-color: var(--blog-accent);
+  color: var(--blog-text-strong);
+}
+
+/* ── 標籤總覽 ── */
+.blog-taglist {
+  list-style: none;
+  margin: var(--space-xl) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-lg);
+}
+.blog-taglist a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-xs) var(--space-md);
+  height: 100%;
+  padding: var(--space-lg);
+  border: 1px solid var(--blog-border);
+  border-radius: var(--radius-md);
+  color: inherit;
+  text-decoration: none;
+}
+.blog-taglist a:hover { border-color: var(--blog-accent); }
+.blog-taglist__name {
+  color: var(--blog-text-strong);
+  font-weight: var(--font-weight-semibold);
+}
+.blog-taglist__count,
+.blog-taglist__desc {
+  font-size: var(--prose-small);
+  color: var(--blog-text-muted);
+}
+.blog-taglist__desc { grid-column: 1 / -1; }
 .blog-article h1,
 .blog-listing h1 {
   margin: var(--space-lg) 0;

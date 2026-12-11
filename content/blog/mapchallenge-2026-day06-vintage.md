@@ -7,7 +7,8 @@ series: 30 天地圖挑戰
 challengeDay: 6
 date: 2026-11-06
 updated: 2026-11-09
-tags: [30DayMapChallenge, 古地圖, 台江內海, 日治, 寺廟]
+tags: [歷史]
+keywords: [30DayMapChallenge, 古地圖, 台江內海, 日治, 寺廟]
 cover: cover-dark.jpg
 coverLight: cover-light.jpg
 coverAlt: 深色底圖上的臺南沿海，紫、藍、綠三條線分別是 17–18 世紀、19 世紀、20 世紀初的海岸線，最舊的紫線深入到今天的佳里、安定與臺南市區邊

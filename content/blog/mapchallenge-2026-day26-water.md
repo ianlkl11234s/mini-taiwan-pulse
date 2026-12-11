@@ -6,7 +6,8 @@ topic: analysis
 series: 30 天地圖挑戰
 challengeDay: 26
 date: 2026-12-07
-tags: [30DayMapChallenge, 颱風, 淡水河, 河川水位, 水庫, 儀表板]
+tags: [氣象與水文]
+keywords: [30DayMapChallenge, 颱風, 淡水河, 河川水位, 水庫, 儀表板]
 cover: cover.jpg
 coverAlt: 淺色底圖上的淡水河流域，藍色主流河道上標著 1 到 6 的圓形編號，分別是北勢溪（翡翠以上）、南勢溪、新店溪、基隆河、大漢溪（石門以上）與大漢溪（石門以下），周圍散布河川水位站的圓點
 threads:

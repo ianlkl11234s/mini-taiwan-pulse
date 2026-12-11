@@ -6,7 +6,8 @@ topic: analysis
 series: 30 天地圖挑戰
 challengeDay: 8
 date: 2026-11-08
-tags: [30DayMapChallenge, 公園, 步行可及性, 中和, 永和, 都市計畫]
+tags: [可及性, 自然與生態]
+keywords: [30DayMapChallenge, 公園, 步行可及性, 中和, 永和, 都市計畫]
 cover: cover-dark.jpg
 coverLight: cover-light.jpg
 coverAlt: 中和永和各最小統計區走到最近一座 1 公頃以上公園的步行分鐘，深藍是 5 分鐘內、紅色是超過 15 分鐘，紫色小塊是效率方案選出的 5 處新公園用地

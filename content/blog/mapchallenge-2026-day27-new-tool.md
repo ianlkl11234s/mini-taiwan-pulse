@@ -6,7 +6,8 @@ topic: making
 series: 30 天地圖挑戰
 challengeDay: 27
 date: 2026-11-27
-tags: [30DayMapChallenge, 動畫, Blender, 渲染流程, 開放資料]
+tags: [動畫, 地圖設計, AI 與工具]
+keywords: [30DayMapChallenge, Blender, 渲染流程, 開放資料]
 cover: cover.jpg
 coverAlt: 黑底上的颱風薔琵雷達回波立體點雲，藍白色的回波圍成螺旋，左邊是輪廓細線畫出的臺灣，左下角寫著本島強回波面積，右下角是進度環與時間
 threads:
