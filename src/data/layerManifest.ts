@@ -109,6 +109,7 @@ import { MAPCHALLENGE_DAY17_DARK_SKY_COLOR, MAPCHALLENGE_DAY17_LED_COLOR, MAPCHA
 import { MAPCHALLENGE_DAY21_COLOR } from "./mapchallengeDay21Types";
 import { MAPCHALLENGE_DAY15_ECO_COLOR, MAPCHALLENGE_DAY15_HUMAN_COLOR, MAPCHALLENGE_DAY15_QUADRANT_COLOR } from "./mapchallengeDay15Types";
 import { OPERA_DIST_ALERT_COLOR, OPERA_DIST_ANNUAL_COLOR, OPERA_DIST_EVENTS_COLOR, OPERA_DIST_QUAKE_COLOR } from "./operaDistTypes";
+import { LARGE_LANDSLIDE_SITES_COLOR } from "./largeLandslideSitesTypes";
 import { MAPCHALLENGE_DAY23_FOREIGN_COLOR, MAPCHALLENGE_DAY23_INTL_COLOR, MAPCHALLENGE_DAY23_PLACES_COLOR, MAPCHALLENGE_DAY23_TERMS_COLOR, MAPCHALLENGE_DAY23_VARIANTS_COLOR } from "./mapchallengeDay23Types";
 import { MAPCHALLENGE_DAY19_COMPLAINTS_COLOR, MAPCHALLENGE_DAY19_PENALTIES_COLOR, MAPCHALLENGE_DAY19_POTENTIAL_COLOR } from "./mapchallengeDay19Types";
 
@@ -8286,6 +8287,22 @@ const STATIC_LAYER_MANIFEST = {
     legend: "landslideEventCatalog", popup: "landslideEventCatalog", params: { count: 6, kinds: ["select", "multiSelect", "multiSelect", "slider", "palette", "slider"] },
     description: "水保署民國 93–114 年歷次颱風、豪雨、地震後衛星判釋的崩塌地 43,779 處，可依年度與事件類型篩選（預設 114 年）。",
     topics: ["災害", "崩塌", "颱風", "豪雨", "地震", "莫拉克", "水保署"],
+  },
+  largeLandslideSites: {
+    key: "largeLandslideSites", country: "TW", section: { theme: "災害 Hazard", group: "崩塌 Landslide" }, ...layerName({ zh: "大型崩塌地點（2004–2025）", alt: "Large Landslide Sites 2004–2025" }), expandable: true,
+    color: LARGE_LANDSLIDE_SITES_COLOR, icon: Mountain,
+    upstream: {
+      status: "verified", datasets: [{ datasetId: "large_landslide_sites", confidence: "HIGH" }],
+      processing: "analytics hazards/large_landslide_sites（口徑 docs/deep-dives/2026-12-large-landslides）：水保署事件型崩塌目錄 93–114 年 43,779 列，連續面積 ≥10 公頃的部件（及重疊部件）合併成 919 處；範圍＝該處全部紀錄的足跡聯集（簡化 4 m）＋代表點檔（z4–12）；現況恢復＝Sentinel-2 L2A 2025-10～2026-03 綠度中位 ÷ 周邊 60–300 m 森林綠度中位（RI），門檻 0.4／0.7／0.9 分四級；高程、坡度取 20 m DEM 首次足跡內中位數",
+      note: "日期是判釋影像區間，不是事件發生日；「再次被記錄」不等於再次崩塌；現況是單一時點，不是時間序列；2009 與更早的處沒有事前影像，不算恢復分數；site 155（花蓮萬榮）最大記錄 718.8 公頃含大片堆積區與河道，面積不等於單一崩塌面積；17 處低坡度疑為河道或堆積區。",
+    },
+    dataClass: "B", source: [
+      { kind: "pmtiles", sourceId: "large-landslide-sites", url: "./hazards/large_landslide_sites_2004_2025.pmtiles", sourceLayer: "large_landslide_sites", minzoom: 8, maxzoom: 14 },
+      { kind: "pmtiles", sourceId: "large-landslide-sites-points", url: "./hazards/large_landslide_sites_2004_2025_points.pmtiles", sourceLayer: "large_landslide_sites_points", minzoom: 4, maxzoom: 12 },
+    ],
+    legend: "largeLandslideSites", popup: "largeLandslideSites", params: { count: 4, kinds: ["select", "multiSelect", "slider", "slider"] },
+    description: "水保署事件型崩塌目錄（2004–2025）中面積 10 公頃以上的崩塌，合併成 919 處：縮小時是點（點越大，記錄到的最大面積越大），放大到 10 級起換成範圍多邊形。顏色是現在（2025 年 10 月至 2026 年 3 月衛星影像）崩塌地的綠度占周邊森林的比例：仍大多裸露（不到 4 成）、部分長回（4–7 成）、大致長回（7–9 成）、接近周邊森林（9 成以上）。點開看首次記錄事件、面積、之後又被記錄的事件、高程坡度與恢復程度。日期是判釋影像的日期，不是發生日；「之後又被記錄」不等於再次崩塌；現況是單一時點，不是時間序列。來源：農業部農村發展及水土保持署（政府資料開放授權條款第 1 版）；Contains modified Copernicus Sentinel data 2025–2026。",
+    topics: ["災害", "崩塌", "大規模崩塌", "莫拉克", "水保署", "Sentinel-2", "植生恢復", "衛星"],
   },
   pollutionControlZones: {
     key: "pollutionControlZones", country: "TW", section: { theme: "環境氣候 Environment", group: "環境污染" }, ...layerName({ zh: "土壤及地下水污染管制區", alt: "Soil & Groundwater Pollution Control Zones" }), expandable: true,

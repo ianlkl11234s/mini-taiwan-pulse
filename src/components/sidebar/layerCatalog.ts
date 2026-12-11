@@ -1952,6 +1952,7 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("highwayDisasterHistory"),
           fromManifest("landslideAnnual"),
           fromManifest("landslideEventCatalog"),
+          fromManifest("largeLandslideSites"),
           fromManifest("swcbDisasterPhotoPoints"),
         ],
       },
