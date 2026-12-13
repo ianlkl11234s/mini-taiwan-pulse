@@ -289,7 +289,7 @@ const same = (t: string): L3 => l3(t, t, t);
 const PORT_CATS: readonly PhCat[] = [
   cat("isps", ["isps"], BLUE, "ISPS 港口設施（628）", "ISPS port facility (628)", "ISPS 港湾施設（628）", { parts: ["no-ports-isps-circle"], radius: 4.5 }),
   cat("fishing", ["fishing"], TEAL, "漁港（766）", "Fishing harbour (766)", "漁港（766）", { parts: ["no-ports-fishing-circle"], radius: 3.5 }),
-  cat("refuge", ["refuge"], AMBER, "避難港（387）", "Port of refuge (387)", "避難港（387）", { parts: ["no-ports-refuge-circle"], radius: 3.5 }),
+  cat("refuge", ["refuge"], AMBER, "避難港（386）", "Port of refuge (386)", "避難港（386）", { parts: ["no-ports-refuge-circle"], radius: 3.5 }),
 ];
 const FAIRWAY_CATS: readonly PhCat[] = [
   cat("Hovedled", ["Hovedled"], CYAN, "主航道（214）", "Main fairway (214)", "主航路（214）"),
@@ -297,7 +297,7 @@ const FAIRWAY_CATS: readonly PhCat[] = [
 ];
 const LIGHT_CATS: readonly PhCat[] = [
   cat("station", ["FS - Fyrstasjon"], ORANGE, "燈塔站（106）", "Lighthouse station (106)", "灯台（106）", { radius: 5.5 }),
-  cat("light", ["FL - Fyrlykt"], AMBER, "小型燈塔（1,773）", "Minor light (1,773)", "小型灯台（1,773）", { radius: 3.5 }),
+  cat("light", ["FL - Fyrlykt"], AMBER, "小型燈塔（1,773，z5.5 起）", "Minor light (1,773, from z5.5)", "小型灯台（1,773、z5.5 以上）", { radius: 3.5 }),
   cat("lantern", ["LA - Lanterne"], CYAN, "航行燈（3,266，z7 起）", "Lantern (3,266, from z7)", "航路灯（3,266、z7 以上）", { radius: 3 }),
   cat("hib", ["HIB - Hurtigbåtmerke med indirekte belysning"], TEAL, "高速船標誌燈（2,301，z7 起）", "High-speed craft mark, indirectly lit (2,301, from z7)", "高速船用標識灯（2,301、z7 以上）", { radius: 3 }),
   cat("buoy", ["LB - Lysbøye"], GREEN, "燈浮標（253，z7 起）", "Light buoy (253, from z7)", "灯浮標（253、z7 以上）", { radius: 3 }),
@@ -368,12 +368,13 @@ const STATS_FIELDS: readonly PhField[] = [
   { prop: "population_2026", label: l3("人口（2026-01-01）", "Population (2026-01-01)", "人口（2026-01-01）"), kind: "num" },
   { prop: "fylke_name", label: l3("郡（fylke）", "County (fylke)", "県（fylke）") },
 ];
+const NO_PRICE: PhNote = { text: l3("住宅均價無資料（SSB 不公開成交少的市鎮；不是 0）", "No dwelling price (SSB withholds municipalities with few sales; not zero)", "住宅価格はデータなし（SSB は取引の少ない自治体を非公開、0 ではない）"), when: (p) => p.price_m2_nok == null };
 type StatsKey = "noIncomeMedian" | "noHousingPrice" | "noHousingStarts" | "noCentrality";
 const statsSpec = (key: StatsKey, sourceId: string, layerId: string, color: string, getter: PhCatGetter, cats: readonly PhCat[], titleNote: L3, notes: readonly L3[], table: string, sourceUrl: string, load: L3): NoLayerSpec => ({
   key, file: "no_municipal_stats.pmtiles", sourceId, srcMinzoom: 3, srcMaxzoom: 11, color, count: 357,
   parts: [{ id: layerId, sourceLayer: "kommune", geom: "fill", minzoom: 3, cat: getter }],
   cats, legendTitleNote: titleNote, title: { props: ["kommune_name"], fallback: l3("市鎮", "Municipality", "自治体") }, fields: STATS_FIELDS,
-  legendNotes: notes, popupNotes: [], sourceOrg: `Statistisk sentralbyrå (SSB), ${table}; boundaries © Kartverket`, sourceUrl,
+  legendNotes: notes, popupNotes: [NO_PRICE], sourceOrg: `Statistisk sentralbyrå (SSB), ${table}; boundaries © Kartverket`, sourceUrl,
   license: CCBY4, fetchedAt: NO_FILL_FETCHED_AT, opacity: 0.7, loading: load,
 });
 
@@ -406,7 +407,7 @@ export const NO_DATA_SPECS: readonly NoLayerSpec[] = [
     license: CCBY4, fetchedAt: NO_FETCHED_AT, opacity: 0.85, loading: loading("挪威行政邊界載入中", "Loading Norway boundaries", "ノルウェーの行政境界を読み込み中"),
   },
   {
-    key: "noPopulation", file: "no_population.pmtiles", sourceId: "no-population", srcMinzoom: 3, srcMaxzoom: 11, color: "#f59e0b", count: 357,
+    key: "noPopulation", file: "no_population_v2.pmtiles", sourceId: "no-population", srcMinzoom: 3, srcMaxzoom: 11, color: "#f59e0b", count: 357,
     parts: [{ id: "no-population-fill", sourceLayer: "kommune", geom: "fill", minzoom: 3, cat: densityGetter }],
     cats: DENSITY_CATS, legendTitleNote: l3("人口密度（人／km² 陸地，2026-01-01）", "Population density (people/km² of land, 2026-01-01)", "人口密度（人／km² 陸地、2026-01-01）"),
     title: { props: ["kommune_name"], fallback: l3("市鎮", "Municipality", "自治体") },
@@ -861,9 +862,9 @@ export const NO_DATA_SPECS: readonly NoLayerSpec[] = [
   },
   // ── 補洞（2026-12-12）──
   {
-    key: "noPorts", file: "no_ports.pmtiles", sourceId: "no-ports", srcMinzoom: 3, srcMaxzoom: 14, color: BLUE, count: 1_781,
+    key: "noPorts", file: "no_ports.pmtiles", sourceId: "no-ports", srcMinzoom: 3, srcMaxzoom: 14, color: BLUE, count: 1_780,
     parts: [
-      point("no-ports-refuge-circle", "refuge", 4, constGetter("refuge"), { hollow: { label: l3("空心：避難港", "Hollow: port of refuge", "白抜き：避難港") } }),
+      point("no-ports-refuge-circle", "refuge", 4, constGetter("refuge")),
       point("no-ports-fishing-circle", "fishing", 4, constGetter("fishing")),
       point("no-ports-isps-circle", "isps", 4, constGetter("isps")),
     ],
@@ -904,7 +905,7 @@ export const NO_DATA_SPECS: readonly NoLayerSpec[] = [
   },
   {
     key: "noNavLights", file: "no_nav_lights.pmtiles", sourceId: "no-nav-lights", srcMinzoom: 4, srcMaxzoom: 14, color: AMBER, count: 7_699,
-    parts: [point("no-nav-lights-circle", "lights", 4, propGetter("light_class"), { filter: ["any", ["in", ["get", "light_class"], ["literal", ["FS - Fyrstasjon", "FL - Fyrlykt"]]], [">=", ["zoom"], 7]] })],
+    parts: [point("no-nav-lights-circle", "lights", 4, propGetter("light_class"), { filter: ["any", ["in", ["get", "light_class"], ["literal", ["FS - Fyrstasjon"]]], ["all", ["==", ["get", "light_class"], "FL - Fyrlykt"], [">=", ["zoom"], 5.5]], [">=", ["zoom"], 7]] })],
     cats: LIGHT_CATS,
     title: { props: ["name", "place"], fallback: l3("航行燈", "Navigation light", "航路灯") },
     fields: [
@@ -949,12 +950,12 @@ export const NO_DATA_SPECS: readonly NoLayerSpec[] = [
       { prop: "legal_source", label: l3("法源（原文）", "Legal source (original)", "根拠（原文）") },
       { prop: "valid_from", label: l3("生效日", "Valid from", "発効日"), kind: "code" },
     ],
-    legendNotes: [l3("Kartverket 2025-04-11 版；只收挪威本土與鄰國劃界線，Svalbard、Jan Mayen 的界線不含；非法律文件", "Kartverket, 11 Apr 2025 edition; mainland Norway and boundaries with neighbours only, Svalbard and Jan Mayen limits excluded; not a legal document", "Kartverket 2025-04-11 版。本土と隣国との境界のみで、スヴァールバル・ヤンマイエンの線は含まない。法的文書ではない")],
+    legendNotes: [l3("Kartverket 2025-04-11 版；只收挪威本土與鄰國劃界線，Svalbard、Jan Mayen 的界線不含；與俄羅斯界線中段只劃分大陸棚，未畫；非法律文件", "Kartverket, 11 Apr 2025 edition; mainland Norway and boundaries with neighbours only, Svalbard and Jan Mayen limits excluded; the middle stretch with Russia divides only the continental shelf and is not drawn; not a legal document", "Kartverket 2025-04-11 版。本土と隣国との境界のみで、スヴァールバル・ヤンマイエンの線は含まない。ロシアとの中間区間は大陸棚のみの境界のため描かない。法的文書ではない")],
     popupNotes: [], sourceOrg: "Kartverket — Norges maritime grenser", sourceUrl: "https://kartkatalog.geonorge.no/metadata/e106adf4-c9d8-4fce-a9b5-7886a4126d23",
     license: "CC BY 3.0 NO", fetchedAt: NO_FILL_FETCHED_AT, loading: loading("挪威海域界線載入中", "Loading Norway maritime boundaries", "ノルウェーの海域境界を読み込み中"),
   },
   {
-    key: "noWaterQualityStations", file: "no_water_quality_stations.pmtiles", sourceId: "no-water-quality-stations", srcMinzoom: 4, srcMaxzoom: 14, color: BLUE, count: 81_112, heat: { intensity: 1 },
+    key: "noWaterQualityStations", file: "no_water_quality_stations.pmtiles", sourceId: "no-water-quality-stations", srcMinzoom: 4, srcMaxzoom: 14, color: BLUE, count: 81_112, heat: { intensity: 8 },
     parts: [point("no-water-quality-stations-circle", "stations", 4, propGetter("medium_group"), { small: true })],
     cats: WQ_CATS,
     title: { props: ["name", "station_code"], fallback: l3("水環境測站", "Water environment station", "水環境測定点") },

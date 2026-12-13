@@ -1352,7 +1352,7 @@
             "value": "station"
           },
           {
-            "label": "小型燈塔（1,773）",
+            "label": "小型燈塔（1,773，z5.5 起）",
             "value": "light"
           },
           {
@@ -1594,7 +1594,7 @@
             "value": "fishing"
           },
           {
-            "label": "避難港（387）",
+            "label": "避難港（386）",
             "value": "refuge"
           }
         ],

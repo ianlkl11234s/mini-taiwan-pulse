@@ -60,7 +60,7 @@ const NO_DATA_ENTRY_META: Record<NoDataKey, { theme: string; group: string; zh: 
     description: "挪威養殖場址 8,671 處（使用中 1,785）＋鮭鱒生產區 13 處", processing: "Fiskeridirektoratet 養殖登記 WFS 場址點與生產區面；持有人欄不輸出；市鎮空間判定；PMTiles sites z5–14／production_areas z3–10", note: "NLOD 2.0；已撤銷場址預設不開" },
   // 補洞（2026-12-12，14 層）
   noPorts: { theme: "交通", group: "機場與港口", zh: "港口與漁港", alt: "Ports & Fishing Harbours", icon: Anchor, topics: ["挪威", "港口", "漁港", "避難港", "郵輪", "Kystverket"],
-    description: "挪威 ISPS 港口設施 628 處、漁港 766 處、避難港 387 處", processing: "Kystverket WFS 三層；漁港名稱以 WMS GetFeatureInfo 依 id 對回；市鎮空間判定；PMTiles isps z3–14／fishing、refuge z4–14", note: "NLOD 2.0；屬地不含" },
+    description: "挪威 ISPS 港口設施 628 處、漁港 766 處、避難港 386 處", processing: "Kystverket WFS 三層；避難港取自 Geonorge WFS；漁港名稱以 WMS GetFeatureInfo 依 id 對回；市鎮空間判定；PMTiles isps z3–14／fishing、refuge z4–14", note: "NLOD 2.0；屬地不含" },
   noFairways: { theme: "交通", group: "航道", zh: "航道", alt: "Shipping Fairways", icon: Ship, topics: ["挪威", "航道", "航運", "Kystverket"],
     description: "挪威主航道 214 條、次航道 926 條", processing: "Geonorge WFS farled（Kystverket）中心線；PMTiles fairways z3–13", note: "NLOD 2.0" },
   noNavLights: { theme: "交通", group: "航道", zh: "燈塔與航行燈", alt: "Lighthouses & Navigation Lights", icon: Lightbulb, topics: ["挪威", "燈塔", "燈標", "航行安全", "Kystverket"],
@@ -101,7 +101,7 @@ const NO_DATA_MANIFEST_ENTRIES = Object.fromEntries(NO_DATA_SPECS.map((spec) => 
     expandable: true,
     color: spec.color,
     icon: m.icon,
-    upstream: { status: "verified", datasets: [{ datasetId: spec.file.replace(/\.pmtiles$/, ""), confidence: "HIGH" }], processing: m.processing, note: m.note },
+    upstream: { status: "verified", datasets: [{ datasetId: spec.file.replace(/(_v\d+)?\.pmtiles$/, ""), confidence: "HIGH" }], processing: m.processing, note: m.note },
     dataClass: "D",
     source: { kind: "custom", note: `usePhDataLayer（挪威規格）自建 mapbox-pmtiles source；source-layer=${layers}`, staticAssets: [`./world/${spec.file}`] },
     legend: spec.key,

@@ -12198,6 +12198,13 @@
    "s3_key": "deploy-assets/world/no_population.pmtiles"
   },
   {
+   "path": "public/world/no_population_v2.pmtiles",
+   "bytes": 5691722,
+   "sha256": "3c1f721d0069291be49bf58f7b8d00ef204281724b652db64d7e8a33d22726ba",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/no_population_v2.pmtiles"
+  },
+  {
    "path": "public/world/no_ports.pmtiles",
    "bytes": 2138505,
    "sha256": "317152e76f754ced20cdb76c527425d9a49c15cbdc4a1864752284886aeb5b78",
