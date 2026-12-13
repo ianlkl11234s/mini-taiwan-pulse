@@ -8366,6 +8366,13 @@
   ]
  },
  {
+  "key": "noCentrality",
+  "country": "NO",
+  "datasets": [
+   "no_municipal_stats"
+  ]
+ },
+ {
   "key": "noContaminatedSites",
   "country": "NO",
   "datasets": [
@@ -8377,6 +8384,20 @@
   "country": "NO",
   "datasets": [
    "no_dams"
+  ]
+ },
+ {
+  "key": "noFairways",
+  "country": "NO",
+  "datasets": [
+   "no_fairways"
+  ]
+ },
+ {
+  "key": "noFloodProtection",
+  "country": "NO",
+  "datasets": [
+   "no_flood_protection"
   ]
  },
  {
@@ -8401,6 +8422,20 @@
   ]
  },
  {
+  "key": "noHousingPrice",
+  "country": "NO",
+  "datasets": [
+   "no_municipal_stats"
+  ]
+ },
+ {
+  "key": "noHousingStarts",
+  "country": "NO",
+  "datasets": [
+   "no_municipal_stats"
+  ]
+ },
+ {
   "key": "noHydroStations",
   "country": "NO",
   "datasets": [
@@ -8412,6 +8447,20 @@
   "country": "NO",
   "datasets": [
    "no_hydropower"
+  ]
+ },
+ {
+  "key": "noIncomeMedian",
+  "country": "NO",
+  "datasets": [
+   "no_municipal_stats"
+  ]
+ },
+ {
+  "key": "noIndustrialSites",
+  "country": "NO",
+  "datasets": [
+   "no_industrial_sites"
   ]
  },
  {
@@ -8436,10 +8485,38 @@
   ]
  },
  {
+  "key": "noMaritimeBoundaries",
+  "country": "NO",
+  "datasets": [
+   "no_maritime_boundaries"
+  ]
+ },
+ {
   "key": "noMountainHuts",
   "country": "NO",
   "datasets": [
    "no_mountain_huts"
+  ]
+ },
+ {
+  "key": "noNavLights",
+  "country": "NO",
+  "datasets": [
+   "no_nav_lights"
+  ]
+ },
+ {
+  "key": "noOffshoreWindAreas",
+  "country": "NO",
+  "datasets": [
+   "no_offshore_wind_areas"
+  ]
+ },
+ {
+  "key": "noOutdoorAreas",
+  "country": "NO",
+  "datasets": [
+   "no_outdoor_areas"
   ]
  },
  {
@@ -8454,6 +8531,13 @@
   "country": "NO",
   "datasets": [
    "no_population"
+  ]
+ },
+ {
+  "key": "noPorts",
+  "country": "NO",
+  "datasets": [
+   "no_ports"
   ]
  },
  {
@@ -8485,6 +8569,13 @@
   ]
  },
  {
+  "key": "noSalmonFjords",
+  "country": "NO",
+  "datasets": [
+   "no_salmon_fjords"
+  ]
+ },
+ {
   "key": "noSchools",
   "country": "NO",
   "datasets": [
@@ -8510,6 +8601,13 @@
   "country": "NO",
   "datasets": [
    "no_wastewater_plants"
+  ]
+ },
+ {
+  "key": "noWaterQualityStations",
+  "country": "NO",
+  "datasets": [
+   "no_water_quality_stations"
   ]
  },
  {

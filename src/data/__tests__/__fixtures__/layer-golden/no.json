@@ -1,5 +1,5 @@
 {
-  "count": 25,
+  "count": 39,
   "gisLayers": {
     "noAdminBoundaries": {
       "layers": [
@@ -21,6 +21,12 @@
       ],
       "type": "noAquaculture"
     },
+    "noCentrality": {
+      "layers": [
+        "no-centrality-fill"
+      ],
+      "type": "noCentrality"
+    },
     "noContaminatedSites": {
       "layers": [
         "no-contaminated-sites-circle"
@@ -32,6 +38,18 @@
         "no-dams-circle"
       ],
       "type": "noDams"
+    },
+    "noFairways": {
+      "layers": [
+        "no-fairways-line"
+      ],
+      "type": "noFairways"
+    },
+    "noFloodProtection": {
+      "layers": [
+        "no-flood-protection-line"
+      ],
+      "type": "noFloodProtection"
     },
     "noFuelCharging": {
       "layers": [
@@ -52,6 +70,18 @@
       ],
       "type": "noHealthFacilities"
     },
+    "noHousingPrice": {
+      "layers": [
+        "no-housing-price-fill"
+      ],
+      "type": "noHousingPrice"
+    },
+    "noHousingStarts": {
+      "layers": [
+        "no-housing-starts-fill"
+      ],
+      "type": "noHousingStarts"
+    },
     "noHydroStations": {
       "layers": [
         "no-hydro-stations-circle"
@@ -69,6 +99,18 @@
         "no-hydropower-reservoirs-fill"
       ],
       "type": "noHydropower"
+    },
+    "noIncomeMedian": {
+      "layers": [
+        "no-income-median-fill"
+      ],
+      "type": "noIncomeMedian"
+    },
+    "noIndustrialSites": {
+      "layers": [
+        "no-industrial-sites-circle"
+      ],
+      "type": "noIndustrialSites"
     },
     "noKindergartens": {
       "layers": [
@@ -88,11 +130,35 @@
       ],
       "type": "noMajorRoads"
     },
+    "noMaritimeBoundaries": {
+      "layers": [
+        "no-maritime-boundaries-line"
+      ],
+      "type": "noMaritimeBoundaries"
+    },
     "noMountainHuts": {
       "layers": [
         "no-mountain-huts-circle"
       ],
       "type": "noMountainHuts"
+    },
+    "noNavLights": {
+      "layers": [
+        "no-nav-lights-circle"
+      ],
+      "type": "noNavLights"
+    },
+    "noOffshoreWindAreas": {
+      "layers": [
+        "no-offshore-wind-areas-fill"
+      ],
+      "type": "noOffshoreWindAreas"
+    },
+    "noOutdoorAreas": {
+      "layers": [
+        "no-outdoor-areas-fill"
+      ],
+      "type": "noOutdoorAreas"
     },
     "noPetroleum": {
       "layers": [
@@ -112,6 +178,14 @@
         "no-population-fill"
       ],
       "type": "noPopulation"
+    },
+    "noPorts": {
+      "layers": [
+        "no-ports-isps-circle",
+        "no-ports-fishing-circle",
+        "no-ports-refuge-circle"
+      ],
+      "type": "noPorts"
     },
     "noPowerGrid": {
       "layers": [
@@ -145,6 +219,18 @@
       ],
       "type": "noRailways"
     },
+    "noSalmonFjords": {
+      "layers": [
+        "no-salmon-ranching-fill"
+      ],
+      "type": "noSalmonFjords"
+    },
+    "noSalmonFjords#2": {
+      "layers": [
+        "no-salmon-fjords-fill"
+      ],
+      "type": "noSalmonFjords"
+    },
     "noSchools": {
       "layers": [
         "no-schools-circle"
@@ -169,6 +255,12 @@
         "no-wastewater-circle"
       ],
       "type": "noWastewaterPlants"
+    },
+    "noWaterQualityStations": {
+      "layers": [
+        "no-water-quality-stations-circle"
+      ],
+      "type": "noWaterQualityStations"
     },
     "noWindPower": {
       "layers": [
@@ -298,6 +390,55 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "noCentrality": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "1 級（最中心，5）",
+            "value": "1"
+          },
+          {
+            "label": "2 級（21）",
+            "value": "2"
+          },
+          {
+            "label": "3 級（54）",
+            "value": "3"
+          },
+          {
+            "label": "4 級（65）",
+            "value": "4"
+          },
+          {
+            "label": "5 級（104）",
+            "value": "5"
+          },
+          {
+            "label": "6 級（最偏遠，108）",
+            "value": "6"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
       }
     ],
     "noContaminatedSites": [
@@ -471,6 +612,69 @@
         "valueText": "1.0"
       }
     ],
+    "noFairways": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "主航道（214）",
+            "value": "Hovedled"
+          },
+          {
+            "label": "次航道（926）",
+            "value": "Biled"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "Hovedled",
+          "Biled"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "noFloodProtection": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "防洪（2,713）",
+            "value": "flood"
+          },
+          {
+            "label": "護岸、防沖刷（7,660）",
+            "value": "erosion"
+          },
+          {
+            "label": "防崩、防雪崩（270）",
+            "value": "landslide"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "flood",
+          "erosion",
+          "landslide"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
     "noFuelCharging": [
       {
         "label": "類別",
@@ -576,6 +780,109 @@
         "valueText": "1.0"
       }
     ],
+    "noHousingPrice": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "<1.8 萬克朗／m²",
+            "value": "d0"
+          },
+          {
+            "label": "1.8–2.4 萬",
+            "value": "d1"
+          },
+          {
+            "label": "2.4–3 萬",
+            "value": "d2"
+          },
+          {
+            "label": "3–4 萬",
+            "value": "d3"
+          },
+          {
+            "label": "4–5.5 萬",
+            "value": "d4"
+          },
+          {
+            "label": "≥5.5 萬",
+            "value": "d5"
+          },
+          {
+            "label": "未涵蓋（不是 0）",
+            "value": "nodata"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "d0",
+          "d1",
+          "d2",
+          "d3",
+          "d4",
+          "d5",
+          "nodata"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "noHousingStarts": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "<0.5 戶／千人（含 0）",
+            "value": "d0"
+          },
+          {
+            "label": "0.5–1.5",
+            "value": "d1"
+          },
+          {
+            "label": "1.5–2.5",
+            "value": "d2"
+          },
+          {
+            "label": "2.5–4",
+            "value": "d3"
+          },
+          {
+            "label": "4–8",
+            "value": "d4"
+          },
+          {
+            "label": "≥8",
+            "value": "d5"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "d0",
+          "d1",
+          "d2",
+          "d3",
+          "d4",
+          "d5"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
     "noHydroStations": [
       {
         "label": "類別",
@@ -650,6 +957,92 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "noIncomeMedian": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "<46 萬克朗",
+            "value": "d0"
+          },
+          {
+            "label": "46–48 萬",
+            "value": "d1"
+          },
+          {
+            "label": "48–50 萬",
+            "value": "d2"
+          },
+          {
+            "label": "50–52 萬",
+            "value": "d3"
+          },
+          {
+            "label": "52–55 萬",
+            "value": "d4"
+          },
+          {
+            "label": "≥55 萬",
+            "value": "d5"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "d0",
+          "d1",
+          "d2",
+          "d3",
+          "d4",
+          "d5"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "noIndustrialSites": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "營運中（866）",
+            "value": "active"
+          },
+          {
+            "label": "已停業（569）",
+            "value": "closed"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "active"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
       },
       {
         "label": "大小 1.0",
@@ -868,6 +1261,50 @@
         "valueText": "0.85"
       }
     ],
+    "noMaritimeBoundaries": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "領海基線",
+            "value": "baseline"
+          },
+          {
+            "label": "領海 12 浬",
+            "value": "territorial_12nm"
+          },
+          {
+            "label": "鄰接區 24 浬",
+            "value": "contiguous_24nm"
+          },
+          {
+            "label": "200 浬界線",
+            "value": "limit_200nm"
+          },
+          {
+            "label": "與鄰國的劃界線",
+            "value": "agreed_boundary"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "baseline",
+          "territorial_12nm",
+          "contiguous_24nm",
+          "limit_200nm",
+          "agreed_boundary"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
     "noMountainHuts": [
       {
         "label": "類別",
@@ -904,6 +1341,132 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "noNavLights": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "燈塔站（106）",
+            "value": "station"
+          },
+          {
+            "label": "小型燈塔（1,773）",
+            "value": "light"
+          },
+          {
+            "label": "航行燈（3,266，z7 起）",
+            "value": "lantern"
+          },
+          {
+            "label": "高速船標誌燈（2,301，z7 起）",
+            "value": "hib"
+          },
+          {
+            "label": "燈浮標（253，z7 起）",
+            "value": "buoy"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "station",
+          "light",
+          "lantern",
+          "hib",
+          "buoy"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "noOffshoreWindAreas": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "適合浮動式（13）",
+            "value": "floating"
+          },
+          {
+            "label": "浮動與固定式皆可（4）",
+            "value": "both"
+          },
+          {
+            "label": "適合固定式（3）",
+            "value": "fixed"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "floating",
+          "both",
+          "fixed"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      }
+    ],
+    "noOutdoorAreas": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "非常重要（865）",
+            "value": "very"
+          },
+          {
+            "label": "重要（371）",
+            "value": "important"
+          },
+          {
+            "label": "已登錄（65）",
+            "value": "registered"
+          },
+          {
+            "label": "未評等（1,056）",
+            "value": "none"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "very",
+          "important",
+          "registered",
+          "none"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
       }
     ],
     "noPetroleum": [
@@ -1016,6 +1579,49 @@
         "step": 0.05,
         "value": 0.7,
         "valueText": "0.70"
+      }
+    ],
+    "noPorts": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "ISPS 港口設施（628）",
+            "value": "isps"
+          },
+          {
+            "label": "漁港（766）",
+            "value": "fishing"
+          },
+          {
+            "label": "避難港（387）",
+            "value": "refuge"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "isps",
+          "fishing",
+          "refuge"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "noPowerGrid": [
@@ -1208,6 +1814,35 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "noSalmonFjords": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "國家鮭魚峽灣（30）",
+            "value": "fjord"
+          },
+          {
+            "label": "海洋放牧場址（12）",
+            "value": "ranching"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "fjord",
+          "ranching"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
       }
     ],
     "noSchools": [
@@ -1458,6 +2093,136 @@
         "step": 0.05,
         "value": 0.8,
         "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "noWaterQualityStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "淡水（42,710）",
+            "value": "freshwater"
+          },
+          {
+            "label": "海水（10,906）",
+            "value": "saltwater"
+          },
+          {
+            "label": "底泥（19,560）",
+            "value": "sediment"
+          },
+          {
+            "label": "生物（3,022）",
+            "value": "biota"
+          },
+          {
+            "label": "其他、未標介質（4,914）",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "freshwater",
+          "saltwater",
+          "sediment",
+          "biota",
+          "other"
+        ]
+      },
+      {
+        "defaultValue": "YlGnBu",
+        "label": "熱區顏色",
+        "options": [
+          {
+            "label": "岩漿",
+            "value": "magma"
+          },
+          {
+            "label": "翠綠",
+            "value": "viridis"
+          },
+          {
+            "label": "黃橙褐",
+            "value": "YlOrBr"
+          },
+          {
+            "label": "紫藍綠",
+            "value": "PuBuGn"
+          },
+          {
+            "label": "酒紅",
+            "value": "Burg"
+          },
+          {
+            "label": "流速",
+            "value": "speed"
+          },
+          {
+            "label": "巴特洛",
+            "value": "batlow"
+          },
+          {
+            "label": "藍紫",
+            "value": "BuPu"
+          },
+          {
+            "label": "畢爾包",
+            "value": "bilbao"
+          },
+          {
+            "label": "黃綠藍",
+            "value": "YlGnBu"
+          },
+          {
+            "label": "阿克頓",
+            "value": "acton"
+          },
+          {
+            "label": "東京",
+            "value": "tokyo"
+          },
+          {
+            "label": "火箭",
+            "value": "rocket"
+          },
+          {
+            "label": "紫藍",
+            "value": "PuBu"
+          },
+          {
+            "label": "圖爾庫",
+            "value": "turku"
+          },
+          {
+            "label": "色盲友善",
+            "value": "cividis"
+          },
+          {
+            "label": "奧斯陸",
+            "value": "oslo"
+          }
+        ],
+        "role": "heatmap",
+        "type": "palette",
+        "value": "YlGnBu"
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
       },
       {
         "label": "大小 1.0",
