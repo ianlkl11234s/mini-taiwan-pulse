@@ -295,12 +295,17 @@ const FAIRWAY_CATS: readonly PhCat[] = [
   cat("Hovedled", ["Hovedled"], CYAN, "主航道（214）", "Main fairway (214)", "主航路（214）"),
   cat("Biled", ["Biled"], BLUE, "次航道（926）", "Secondary fairway (926)", "副航路（926）"),
 ];
+/**
+ * 燈標常和港口（藍／青綠／橘）、航道（亮青／藍）同開，所以避開這四色。C-5 剩下的紫近藍、綠近青綠、灰近藍，
+ * 後三類改取色盤庫 `map/palettes.ts` 的既有色（viridis／acton／batlow），與上述四色及彼此的 OKLab×100 色差 ≥ 17。
+ */
+const [LIGHT_LIME, LIGHT_PINK, LIGHT_OLIVE] = ["#b8de29", "#dea6c6", "#91862d"] as const;
 const LIGHT_CATS: readonly PhCat[] = [
   cat("station", ["FS - Fyrstasjon"], ORANGE, "燈塔站（106）", "Lighthouse station (106)", "灯台（106）", { radius: 5.5 }),
-  cat("light", ["FL - Fyrlykt"], AMBER, "小型燈塔（1,773，z5.5 起）", "Minor light (1,773, from z5.5)", "小型灯台（1,773、z5.5 以上）", { radius: 3.5 }),
-  cat("lantern", ["LA - Lanterne"], CYAN, "航行燈（3,266，z7 起）", "Lantern (3,266, from z7)", "航路灯（3,266、z7 以上）", { radius: 3 }),
-  cat("hib", ["HIB - Hurtigbåtmerke med indirekte belysning"], TEAL, "高速船標誌燈（2,301，z7 起）", "High-speed craft mark, indirectly lit (2,301, from z7)", "高速船用標識灯（2,301、z7 以上）", { radius: 3 }),
-  cat("buoy", ["LB - Lysbøye"], GREEN, "燈浮標（253，z7 起）", "Light buoy (253, from z7)", "灯浮標（253、z7 以上）", { radius: 3 }),
+  cat("light", ["FL - Fyrlykt"], MAGENTA, "小型燈塔（1,773，z5.5 起）", "Minor light (1,773, from z5.5)", "小型灯台（1,773、z5.5 以上）", { radius: 3.5 }),
+  cat("lantern", ["LA - Lanterne"], LIGHT_LIME, "航行燈（3,266，z7 起）", "Lantern (3,266, from z7)", "航路灯（3,266、z7 以上）", { radius: 3 }),
+  cat("hib", ["HIB - Hurtigbåtmerke med indirekte belysning"], LIGHT_PINK, "高速船標誌燈（2,301，z7 起）", "High-speed craft mark, indirectly lit (2,301, from z7)", "高速船用標識灯（2,301、z7 以上）", { radius: 3 }),
+  cat("buoy", ["LB - Lysbøye"], LIGHT_OLIVE, "燈浮標（253，z7 起）", "Light buoy (253, from z7)", "灯浮標（253、z7 以上）", { radius: 3 }),
 ];
 const LIGHT_COLOR: Record<string, L3> = {
   "Rød": l3("紅", "Red", "赤"), "Grønn": l3("綠", "Green", "緑"), Hvit: l3("白", "White", "白"), Gul: l3("黃", "Yellow", "黄"), Udefinert: l3("未標單一顏色", "No single colour given", "単一色の記載なし"),
