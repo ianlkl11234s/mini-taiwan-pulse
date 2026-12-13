@@ -1160,21 +1160,23 @@ export const FI_DATA_SPECS: readonly FiLayerSpec[] = [
     license: CCBY4, fetchedAt: FI_FILL_AT, opacity: 0.95, loading: loading("港口", "ports", "港"),
   },
   {
-    key: "fiFairways", file: "fi_fairways.pmtiles", sourceId: "fi-fairways", srcMinzoom: 3, srcMaxzoom: 13, color: AMBER, count: 1_817,
-    parts: [line("fi-fairways-line", "fairways", 3, mapGetter("class", { 1: "vl1", 2: "vl2", 3: "vl3", 4: "vl4", 5: "vl5", 6: "vl6" }), {
-      lineWidth: { vl1: [2.2, 3.4], vl2: [1.8, 2.8], vl3: [1.2, 2.2], vl4: [1.4, 2.4], vl5: [0.8, 1.8], vl6: [0.7, 1.6] },
+    key: "fiFairways", file: "fi_fairways.pmtiles", sourceId: "fi-fairways", srcMinzoom: 3, srcMaxzoom: 13, color: CYAN, count: 1_817,
+    // 只用三色：其他色相已被同群組的燈標、浮標（IALA 實際塗色）與港口用掉；細分等級看彈窗
+    parts: [line("fi-fairways-line", "fairways", 3, mapGetter("class", { 1: "merchant", 2: "merchant", 3: "shallow", 4: "boating", 5: "boating", 6: "boating" }), {
+      lineWidth: { merchant: [2, 3.2], shallow: [1.3, 2.2], boating: [0.8, 1.6] },
     })],
     cats: [
-      idc("vl1", AMBER, "VL1 商船主航道", "VL1 Main merchant-shipping fairway", "VL1 商船主航路"),
-      idc("vl2", GREEN, "VL2 商船航道", "VL2 Merchant-shipping fairway", "VL2 商船航路"),
-      idc("vl3", MAGENTA, "VL3 淺水商用航道", "VL3 Shallow commercial fairway", "VL3 浅水の業務用航路"),
-      idc("vl4", "#b8de29", "VL4 遊艇主航道", "VL4 Trunk boating fairway", "VL4 プレジャーボート幹線航路"),
-      idc("vl5", VIOLET, "VL5 地方船艇航道", "VL5 Local boating fairway", "VL5 地域のボート航路"),
-      idc("vl6", GREY, "VL6 船艇路線", "VL6 Boating route", "VL6 ボートルート"),
+      idc("merchant", CYAN, "商船航道（VL1–VL2）", "Merchant-shipping fairway (VL1–VL2)", "商船航路（VL1〜VL2）"),
+      idc("shallow", TEAL, "淺水商用航道（VL3）", "Shallow commercial fairway (VL3)", "浅水の業務用航路（VL3）"),
+      idc("boating", VIOLET, "船艇航道（VL4–VL6）", "Boating fairway and route (VL4–VL6)", "ボート航路（VL4〜VL6）"),
     ],
     title: { props: ["name"], fallback: l3("水道", "Fairway", "航路") },
     fields: [
       { prop: "name_sv", label: l3("瑞典語名", "Swedish name", "スウェーデン語名"), unlessSameAs: "name" },
+      { prop: "class", label: l3("等級", "Class", "等級"), map: {
+        1: l3("VL1 商船主航道", "VL1 Main merchant fairway", "VL1 商船主航路"), 2: l3("VL2 商船航道", "VL2 Merchant fairway", "VL2 商船航路"), 3: l3("VL3 淺水商用航道", "VL3 Shallow commercial fairway", "VL3 浅水の業務用航路"),
+        4: l3("VL4 遊艇主航道", "VL4 Trunk boating fairway", "VL4 ボート幹線航路"), 5: l3("VL5 地方船艇航道", "VL5 Local boating fairway", "VL5 地域のボート航路"), 6: l3("VL6 船艇路線", "VL6 Boating route", "VL6 ボートルート"),
+      } },
       { prop: "number", label: l3("航道編號", "Fairway number", "航路番号"), kind: "code" },
       { prop: "waters", label: l3("水域", "Waters", "水域"), map: { sea: l3("海上", "Sea", "海"), inland: l3("湖泊、河川", "Lakes and rivers", "湖・河川") } },
       { prop: "draught_m", label: l3("設計吃水", "Design draught", "設計喫水"), kind: "num", digits: 1, unit: "m" },

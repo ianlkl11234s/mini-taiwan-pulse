@@ -171,7 +171,12 @@
       "layers": [
         "fi-maritime-traffic-pilot-circle",
         "fi-maritime-traffic-baseline-line",
-        "fi-maritime-traffic-vts-line",
+        "fi-maritime-traffic-vts-line"
+      ],
+      "type": "fiMaritimeTraffic"
+    },
+    "fiMaritimeTraffic#2": {
+      "layers": [
         "fi-maritime-traffic-vts-fill"
       ],
       "type": "fiMaritimeTraffic"
@@ -970,38 +975,23 @@
         "label": "類別",
         "options": [
           {
-            "label": "VL1 商船主航道",
-            "value": "vl1"
+            "label": "商船航道（VL1–VL2）",
+            "value": "merchant"
           },
           {
-            "label": "VL2 商船航道",
-            "value": "vl2"
+            "label": "淺水商用航道（VL3）",
+            "value": "shallow"
           },
           {
-            "label": "VL3 淺水商用航道",
-            "value": "vl3"
-          },
-          {
-            "label": "VL4 遊艇主航道",
-            "value": "vl4"
-          },
-          {
-            "label": "VL5 地方船艇航道",
-            "value": "vl5"
-          },
-          {
-            "label": "VL6 船艇路線",
-            "value": "vl6"
+            "label": "船艇航道（VL4–VL6）",
+            "value": "boating"
           }
         ],
         "type": "multiSelect",
         "value": [
-          "vl1",
-          "vl2",
-          "vl3",
-          "vl4",
-          "vl5",
-          "vl6"
+          "merchant",
+          "shallow",
+          "boating"
         ]
       },
       {
