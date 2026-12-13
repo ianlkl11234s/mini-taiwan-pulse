@@ -58,7 +58,7 @@ export const FI_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   { layers: ["fi-outdoor-routes-line"], type: "fiOutdoorRoutes" },
   { layers: ["fi-water-restrictions-fill"], type: "fiWaterRestrictions" },
   { layers: ["fi-postal-areas-fill", "fi-postal-areas-line"], type: "fiPostalAreas" },
-  { layers: ["fi-groundwater-areas-recharge-line", "fi-groundwater-areas-fill"], type: "fiGroundwaterAreas" },
+  { layers: ["fi-groundwater-areas-fill"], type: "fiGroundwaterAreas" },
   { layers: ["fi-maritime-traffic-pilot-circle", "fi-maritime-traffic-baseline-line", "fi-maritime-traffic-vts-line", "fi-maritime-traffic-vts-fill"], type: "fiMaritimeTraffic" },
   { layers: ["fi-maritime-zones-eez-line", "fi-maritime-zones-ts-line", "fi-maritime-zones-eez-fill", "fi-maritime-zones-ts-fill"], type: "fiMaritimeZones" },
   { layers: ["fi-population-kunta-fill"], type: "fiPopulation" },

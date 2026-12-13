@@ -300,7 +300,7 @@ const RULE_MAP: Readonly<Record<string, L3>> = Object.fromEntries(
   }));
 const STAT_NODATA = idc("nodata", FI_NOT_COVERED_COLOR, "來源無資料（不是 0）", "No data in the source (not zero)", "出典にデータなし（0 ではない）");
 const statCats = (labels: readonly [string, string, string, string, string, string]): readonly PhCat[] => [...labels.map((t, i) => idc(BANDS6[i]!, POP_COLORS[i]!, t, t, t)), STAT_NODATA];
-const NO_STAT = (prop: string): PhNote => ({ text: l3("來源沒有公布這個市鎮的數字（不是 0）", "The source publishes no figure for this municipality (not zero)", "この自治体の数値は出典で非公表（0 ではない）"), when: (p) => p[prop] == null });
+const NO_STAT = (prop: string, zh: string, en: string, ja: string): PhNote => ({ text: l3(`${zh}：來源沒有公布這個市鎮的數字（不是 0）`, `${en}: not published for this municipality (not zero)`, `${ja}：この自治体の数値は出典で非公表（0 ではない）`), when: (p) => p[prop] == null });
 
 // ═════════════════════════ 規格 ═════════════════════════
 
@@ -1135,10 +1135,10 @@ export const FI_DATA_SPECS: readonly FiLayerSpec[] = [
   },
   // ═════════ 補洞（2026-12-14）：次要來源漏上的海事層與清單高信心項，共 20 層 ═════════
   {
-    key: "fiPorts", file: "fi_ports.pmtiles", sourceId: "fi-ports", srcMinzoom: 3, srcMaxzoom: 14, color: AMBER, count: 174,
+    key: "fiPorts", file: "fi_ports.pmtiles", sourceId: "fi-ports", srcMinzoom: 3, srcMaxzoom: 14, color: BLUE, count: 174,
     parts: [point("fi-ports-circle", "ports", 3, mapGetter("position", { area: "area", approx: "approx" }))],
     cats: [
-      idc("area", AMBER, "港區", "Port area", "港区", { radius: 6 }),
+      idc("area", BLUE, "港區", "Port area", "港区", { radius: 6 }),
       idc("approx", GREY, "港口（只有概略位置）", "Port (approximate position only)", "港（概略位置のみ）", { radius: 5 }),
     ],
     title: { props: ["name", "port"], fallback: l3("港口", "Port", "港") },
@@ -1160,16 +1160,16 @@ export const FI_DATA_SPECS: readonly FiLayerSpec[] = [
     license: CCBY4, fetchedAt: FI_FILL_AT, opacity: 0.95, loading: loading("港口", "ports", "港"),
   },
   {
-    key: "fiFairways", file: "fi_fairways.pmtiles", sourceId: "fi-fairways", srcMinzoom: 3, srcMaxzoom: 13, color: CYAN, count: 1_817,
+    key: "fiFairways", file: "fi_fairways.pmtiles", sourceId: "fi-fairways", srcMinzoom: 3, srcMaxzoom: 13, color: AMBER, count: 1_817,
     parts: [line("fi-fairways-line", "fairways", 3, mapGetter("class", { 1: "vl1", 2: "vl2", 3: "vl3", 4: "vl4", 5: "vl5", 6: "vl6" }), {
       lineWidth: { vl1: [2.2, 3.4], vl2: [1.8, 2.8], vl3: [1.2, 2.2], vl4: [1.4, 2.4], vl5: [0.8, 1.8], vl6: [0.7, 1.6] },
     })],
     cats: [
-      idc("vl1", CYAN, "VL1 商船主航道", "VL1 Main merchant-shipping fairway", "VL1 商船主航路"),
-      idc("vl2", BLUE, "VL2 商船航道", "VL2 Merchant-shipping fairway", "VL2 商船航路"),
-      idc("vl3", TEAL, "VL3 淺水商用航道", "VL3 Shallow commercial fairway", "VL3 浅水の業務用航路"),
-      idc("vl4", VIOLET, "VL4 遊艇主航道", "VL4 Trunk boating fairway", "VL4 プレジャーボート幹線航路"),
-      idc("vl5", GREEN, "VL5 地方船艇航道", "VL5 Local boating fairway", "VL5 地域のボート航路"),
+      idc("vl1", AMBER, "VL1 商船主航道", "VL1 Main merchant-shipping fairway", "VL1 商船主航路"),
+      idc("vl2", GREEN, "VL2 商船航道", "VL2 Merchant-shipping fairway", "VL2 商船航路"),
+      idc("vl3", MAGENTA, "VL3 淺水商用航道", "VL3 Shallow commercial fairway", "VL3 浅水の業務用航路"),
+      idc("vl4", "#b8de29", "VL4 遊艇主航道", "VL4 Trunk boating fairway", "VL4 プレジャーボート幹線航路"),
+      idc("vl5", VIOLET, "VL5 地方船艇航道", "VL5 Local boating fairway", "VL5 地域のボート航路"),
       idc("vl6", GREY, "VL6 船艇路線", "VL6 Boating route", "VL6 ボートルート"),
     ],
     title: { props: ["name"], fallback: l3("水道", "Fairway", "航路") },
@@ -1266,7 +1266,7 @@ export const FI_DATA_SPECS: readonly FiLayerSpec[] = [
     key: "fiFerriesOsm", file: "fi_ferry_routes_osm.pmtiles", sourceId: "fi-ferries-osm", srcMinzoom: 3, srcMaxzoom: 14, color: VIOLET, count: 780,
     parts: [
       line("fi-ferries-osm-routes-line", "routes", 3, mapGetter("kind", { cable: "cable", car: "car", foot: "foot", intl: "intl" }), {
-        lineWidth: { intl: [1.6, 2.6], car: [1.8, 3], cable: [2.4, 4], foot: [1.4, 2.4], other: [1.2, 2.2] },
+        lineWidth: { intl: [1.6, 2.6], car: [1.8, 3], cable: [2.4, 4], foot: [1.4, 2.4], other: [1.2, 2.2] }, dashed: true,
       }),
       point("fi-ferries-osm-terminals-circle", "terminals", 4, constGetter("terminal"), { small: true }),
     ],
@@ -1278,6 +1278,7 @@ export const FI_DATA_SPECS: readonly FiLayerSpec[] = [
       idc("terminal", VIOLET, "渡輪碼頭", "Ferry terminal", "フェリー乗り場", { parts: ["fi-ferries-osm-terminals-circle"] }),
     ],
     otherColor: GREY, otherLabel: l3("未標載車或載人", "Vehicle access not tagged", "車両可否の記載なし"),
+    dashLabel: null,
     title: { props: ["name", "ref"], fallback: l3("渡輪", "Ferry", "フェリー") },
     fields: [
       OP,
@@ -1324,13 +1325,13 @@ export const FI_DATA_SPECS: readonly FiLayerSpec[] = [
   {
     key: "fiMaritimeTraffic", file: "fi_maritime_traffic.pmtiles", sourceId: "fi-maritime-traffic", srcMinzoom: 2, srcMaxzoom: 14, color: TEAL, count: 59,
     parts: [
+      fill("fi-maritime-traffic-vts-fill", "vts", 2, constGetter("vts"), { fillOpacity: 0.2 }),
       line("fi-maritime-traffic-baseline-line", "baseline", 2, constGetter("baseline"), { lineWidth: { baseline: [1.6, 2.6] }, dashed: true }),
       line("fi-maritime-traffic-vts-line", "vts", 2, constGetter("vts"), { lineWidth: { vts: [1.2, 2] } }),
       point("fi-maritime-traffic-pilot-circle", "pilot", 3, constGetter("pilot")),
-      fill("fi-maritime-traffic-vts-fill", "vts", 2, constGetter("vts"), { fillOpacity: 0.2 }),
     ],
     cats: [
-      idc("baseline", AMBER, "領海直線基線", "Straight territorial-sea baseline", "領海の直線基線", { parts: ["fi-maritime-traffic-baseline-line"] }),
+      idc("baseline", "#dea6c6", "領海直線基線", "Straight territorial-sea baseline", "領海の直線基線", { parts: ["fi-maritime-traffic-baseline-line"] }),
       idc("vts", TEAL, "船舶交通服務區（VTS）", "Vessel traffic service area (VTS)", "船舶通航サービス区域（VTS）", { parts: ["fi-maritime-traffic-vts-line", "fi-maritime-traffic-vts-fill"] }),
       idc("pilot", MAGENTA, "引水員登船點", "Pilot boarding place", "水先人乗船地点", { parts: ["fi-maritime-traffic-pilot-circle"], radius: 5 }),
     ],
@@ -1401,7 +1402,7 @@ export const FI_DATA_SPECS: readonly FiLayerSpec[] = [
       idc("hike", GREEN, "健行、自然步道", "Hiking route and nature trail", "ハイキング・自然観察路"),
       idc("bike", AMBER, "單車、越野單車路線", "Cycling and mountain-bike route", "サイクリング・MTB ルート"),
       idc("snowmobile", VIOLET, "雪地摩托車道", "Snowmobile route", "スノーモービルルート"),
-      idc("paddle", BLUE, "划船、水上路線", "Canoe and water route", "カヌー・水上ルート"),
+      idc("paddle", MAGENTA, "划船、水上路線", "Canoe and water route", "カヌー・水上ルート"),
     ],
     otherColor: GREY, otherLabel: l3("多用途、馬、雪橇犬", "Multi-use, horse, sled dog", "多目的・乗馬・犬ぞり"),
     title: { props: ["name"], fallback: l3("戶外路線", "Outdoor route", "野外ルート") },
@@ -1441,8 +1442,8 @@ export const FI_DATA_SPECS: readonly FiLayerSpec[] = [
   {
     key: "fiGroundwaterAreas", file: "fi_groundwater_areas.pmtiles", sourceId: "fi-groundwater-areas", srcMinzoom: 4, srcMaxzoom: 13, color: BLUE, count: 4_382,
     parts: [
-      line("fi-groundwater-areas-recharge-line", "recharge", 8, constGetter("recharge"), { lineWidth: { recharge: [0.8, 1.6] }, dashed: true }),
       fill("fi-groundwater-areas-fill", "areas", 4, mapGetter("class", { 1: "c1", "1E": "c1", 2: "c2", "2E": "c2", E: "e" }), { lowZoomHalo: { maxzoom: 7 } }),
+      line("fi-groundwater-areas-recharge-line", "recharge", 8, constGetter("recharge"), { lineWidth: { recharge: [1.6, 2.4] }, dashed: true }),
     ],
     cats: [
       idc("c1", BLUE, "1 級：供水重要", "Class 1: important for water supply", "1 級：給水上重要", { parts: ["fi-groundwater-areas-fill"] }),
@@ -1531,7 +1532,7 @@ export const FI_DATA_SPECS: readonly FiLayerSpec[] = [
     title: { props: ["ku_name"], fallback: l3("失業率", "Unemployment", "失業率") },
     fields: [PCT("unemployment_pct", "失業率（2026 年 10 月底）", "Unemployment (end of October 2026)", "失業率（2026 年 10 月末）"), { prop: "unemployed", label: l3("失業求職者", "Unemployed jobseekers", "失業求職者"), kind: "num" }, MK],
     legendNotes: [l3("292 市鎮月底失業求職者占勞動力比例（2026 年 10 月）；登記求職口徑，數字高於勞動力調查的失業率", "Unemployed jobseekers at month-end as a share of the labour force, 292 municipalities (October 2026); register-based, so higher than the Labour Force Survey rate", "292 自治体の月末失業求職者の労働力比（2026 年 10 月）。登録求職者ベースのため、労働力調査の失業率より高い")],
-    popupNotes: [NO_STAT("unemployment_pct")], sourceOrg: "KEHA-keskus／Tilastokeskus — StatFin 12tf", sourceUrl: "https://pxdata.stat.fi/",
+    popupNotes: [NO_STAT("unemployment_pct", "失業率", "Unemployment", "失業率")], sourceOrg: "KEHA-keskus／Tilastokeskus — StatFin 12tf", sourceUrl: "https://pxdata.stat.fi/",
     license: CCBY4, fetchedAt: FI_FILL_AT, opacity: 0.75, loading: loading("失業率", "unemployment", "失業率"),
   },
   {
@@ -1547,7 +1548,7 @@ export const FI_DATA_SPECS: readonly FiLayerSpec[] = [
       l3("住宅公司股份制中古住宅的 2025 年均價，220 市鎮有值；成交太少的 72 市鎮不公布，標灰色（不是 0）", "2025 average price of existing dwellings in housing companies; 220 municipalities have a value, 72 with too few sales are not published and shown in grey (not zero)", "住宅会社形態の中古住宅の 2025 年平均価格。220 自治体に値があり、成約が少ない 72 自治体は非公表のため灰色（0 ではない）"),
       l3("只含公寓與連棟等住宅公司物件，不含獨棟自有住宅；來源用 2015 區劃，其後合併的市鎮只反映合併前範圍", "Flats and terraced houses in housing companies only, not detached houses; the source uses the 2015 division, so later mergers reflect the pre-merger area", "集合住宅・長屋など住宅会社物件のみで戸建ては含まない。出典は 2015 年区画のため、その後の合併自治体は合併前の範囲"),
     ],
-    popupNotes: [NO_STAT("price_m2")], sourceOrg: "Tilastokeskus — StatFin 13mx", sourceUrl: "https://pxdata.stat.fi/",
+    popupNotes: [NO_STAT("price_m2", "每 m² 均價", "Price per m²", "m² 単価")], sourceOrg: "Tilastokeskus — StatFin 13mx", sourceUrl: "https://pxdata.stat.fi/",
     license: CCBY4, fetchedAt: FI_FILL_AT, opacity: 0.75, loading: loading("住宅均價", "housing prices", "住宅価格"),
   },
   {
@@ -1571,7 +1572,7 @@ export const FI_DATA_SPECS: readonly FiLayerSpec[] = [
       { prop: "migration", label: l3("淨遷移人數", "Net migration (people)", "純移動数"), kind: "num" }, MK,
     ],
     legendNotes: [l3("2025 年每千人淨遷移，290 市鎮有值（Lestijärvi、Kannonkoski 來源缺值）；小市鎮人口少，數字起伏大", "Net migration per 1,000 people in 2025; 290 municipalities have a value (missing for Lestijärvi and Kannonkoski); figures swing widely in small municipalities", "2025 年の人口千人あたり純移動。290 自治体に値あり（Lestijärvi・Kannonkoski は出典に欠測）。小規模自治体は変動が大きい")],
-    popupNotes: [NO_STAT("migration_pm")], sourceOrg: "Tilastokeskus — Kuntien avainluvut 142h", sourceUrl: "https://pxdata.stat.fi/",
+    popupNotes: [NO_STAT("migration_pm", "淨遷移率", "Net migration rate", "純移動率")], sourceOrg: "Tilastokeskus — Kuntien avainluvut 142h", sourceUrl: "https://pxdata.stat.fi/",
     license: CCBY4, fetchedAt: FI_FILL_AT, opacity: 0.75, loading: loading("淨遷移", "net migration", "純移動"),
   },
   {
@@ -1581,7 +1582,7 @@ export const FI_DATA_SPECS: readonly FiLayerSpec[] = [
     title: { props: ["ku_name"], fallback: l3("非常住住宅", "Dwellings without permanent residents", "常住者のいない住宅") },
     fields: [PCT("vacant_pct", "非常住住宅占比（2025）", "Share without permanent residents (2025)", "常住者のいない住宅の割合（2025）"), { prop: "vacant", label: l3("戶數", "Dwellings", "戸数"), kind: "num" }, MK],
     legendNotes: [l3("292 市鎮沒有人設籍常住的住宅占比（2025）；包含空屋與當第二住宅使用者，夏季小屋（kesämökki）不算住宅、不在內", "Share of dwellings with no permanent resident, 292 municipalities (2025); includes empty and second homes, but not summer cottages (kesämökki), which are not counted as dwellings", "292 自治体の常住者のいない住宅の割合（2025）。空き家とセカンドハウスを含む。夏の別荘（kesämökki）は住宅に数えず対象外")],
-    popupNotes: [NO_STAT("vacant_pct")], sourceOrg: "Tilastokeskus — Kuntien avainluvut 142h", sourceUrl: "https://pxdata.stat.fi/",
+    popupNotes: [NO_STAT("vacant_pct", "非常住住宅占比", "Share without permanent residents", "常住者のいない住宅の割合")], sourceOrg: "Tilastokeskus — Kuntien avainluvut 142h", sourceUrl: "https://pxdata.stat.fi/",
     license: CCBY4, fetchedAt: FI_FILL_AT, opacity: 0.75, loading: loading("非常住住宅", "dwellings without permanent residents", "常住者のいない住宅"),
   },
 ];

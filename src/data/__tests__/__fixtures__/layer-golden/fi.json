@@ -113,7 +113,6 @@
     },
     "fiGroundwaterAreas": {
       "layers": [
-        "fi-groundwater-areas-recharge-line",
         "fi-groundwater-areas-fill"
       ],
       "type": "fiGroundwaterAreas"
