@@ -2331,7 +2331,7 @@ noWastewaterPlants,污水處理廠 Wastewater Treatment Plants,NO,挪威,水資�
 noAquaculture,養殖場址 Aquaculture Sites,NO,挪威,海洋,custom,verified,no_aquaculture,,ds_ocean_no_aquaculture,POINT+POLYGON,2026-12-01,unknown,yes,spatial,warehouse,warehouse,unknown,,,,,,"挪威養殖場址 8,671 處（使用中 1,785）＋鮭鱒生產區 13 處"
 noKindergartens,幼兒園 Kindergartens,NO,挪威,教育,custom,verified,no_kindergartens,,ds_education_no_kindergartens,POINT,2026-12-01,unknown,yes,spatial,warehouse,warehouse,unknown,,,,,,"挪威幼兒園 4,602 處（Udir；公立 2,373、私立 2,218）"
 noShelters,公共防空避難所 Public Shelters,NO,挪威,災害,custom,verified,no_shelters,,ds_disaster_no_shelters,POINT,2026-12-01,unknown,yes,spatial,warehouse,warehouse,unknown,,,,,,挪威公共防空避難所 555 處（DSB；依容納人數分級大小）
-noPorts,港口與漁港 Ports & Fishing Harbours,NO,挪威,交通,custom,verified,no_ports,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"挪威港口與漁港 1,781 處（商港碼頭 628、漁港 766、避難港 387）"
+noPorts,港口與漁港 Ports & Fishing Harbours,NO,挪威,交通,custom,verified,no_ports,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"挪威港口與漁港 1,780 處（商港碼頭 628、漁港 766、避難港 386）"
 noFairways,航道 Shipping Fairways,NO,挪威,交通,custom,verified,no_fairways,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"挪威主航道與次航道 1,140 條"
 noNavLights,燈塔與航行燈 Lighthouses & Navigation Lights,NO,挪威,交通,custom,verified,no_nav_lights,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"挪威燈塔與航行燈 7,699 處"
 noOffshoreWindAreas,離岸風電識別區 Offshore Wind Areas (identified),NO,挪威,能源,custom,verified,no_offshore_wind_areas,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,挪威離岸風電識別區 20 處

@@ -12206,8 +12206,8 @@
   },
   {
    "path": "public/world/no_ports.pmtiles",
-   "bytes": 2138505,
-   "sha256": "317152e76f754ced20cdb76c527425d9a49c15cbdc4a1864752284886aeb5b78",
+   "bytes": 2470582,
+   "sha256": "800779714a07e03958665ea3e118846652e53ea1bc4e4e2c37bb9df9539db615",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/no_ports.pmtiles"
   },
@@ -12276,8 +12276,8 @@
   },
   {
    "path": "public/world/no_water_quality_stations.pmtiles",
-   "bytes": 36226640,
-   "sha256": "bcb97a7ba774fab0631cf172c22efd0ece6376dd392ab1eed98e2a941041e782",
+   "bytes": 40354682,
+   "sha256": "b863addd2d195c0a04113ffb45567ecdc7beccaa4aaa889f67fbce988fdad6c3",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/no_water_quality_stations.pmtiles"
   },
