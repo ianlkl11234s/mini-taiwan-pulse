@@ -1,5 +1,5 @@
 {
-  "count": 48,
+  "count": 68,
   "gisLayers": {
     "fiAccommodationOsm": {
       "layers": [
@@ -49,6 +49,12 @@
       ],
       "type": "fiBridgesTunnels"
     },
+    "fiBusStops": {
+      "layers": [
+        "fi-bus-stops-circle"
+      ],
+      "type": "fiBusStops"
+    },
     "fiCareHomesOsm": {
       "layers": [
         "fi-care-homes-osm-circle"
@@ -61,11 +67,30 @@
       ],
       "type": "fiChildcareOsm"
     },
+    "fiDamsOsm": {
+      "layers": [
+        "fi-dams-osm-circle"
+      ],
+      "type": "fiDamsOsm"
+    },
     "fiEarthquakes": {
       "layers": [
         "fi-earthquakes-circle"
       ],
       "type": "fiEarthquakes"
+    },
+    "fiFairways": {
+      "layers": [
+        "fi-fairways-line"
+      ],
+      "type": "fiFairways"
+    },
+    "fiFerriesOsm": {
+      "layers": [
+        "fi-ferries-osm-terminals-circle",
+        "fi-ferries-osm-routes-line"
+      ],
+      "type": "fiFerriesOsm"
     },
     "fiFinancePostOsm": {
       "layers": [
@@ -86,6 +111,13 @@
       ],
       "type": "fiFuelStationsOsm"
     },
+    "fiGroundwaterAreas": {
+      "layers": [
+        "fi-groundwater-areas-recharge-line",
+        "fi-groundwater-areas-fill"
+      ],
+      "type": "fiGroundwaterAreas"
+    },
     "fiHealthFacilities": {
       "layers": [
         "fi-health-facilities-circle"
@@ -98,6 +130,12 @@
         "fi-heritage-whs-fill"
       ],
       "type": "fiHeritage"
+    },
+    "fiHousingPrice": {
+      "layers": [
+        "fi-housing-price-fill"
+      ],
+      "type": "fiHousingPrice"
     },
     "fiHydroStations": {
       "layers": [
@@ -130,6 +168,15 @@
       ],
       "type": "fiMarineStations"
     },
+    "fiMaritimeTraffic": {
+      "layers": [
+        "fi-maritime-traffic-pilot-circle",
+        "fi-maritime-traffic-baseline-line",
+        "fi-maritime-traffic-vts-line",
+        "fi-maritime-traffic-vts-fill"
+      ],
+      "type": "fiMaritimeTraffic"
+    },
     "fiMaritimeZones": {
       "layers": [
         "fi-maritime-zones-eez-line",
@@ -139,11 +186,41 @@
       ],
       "type": "fiMaritimeZones"
     },
+    "fiMedicalOsm": {
+      "layers": [
+        "fi-medical-osm-circle"
+      ],
+      "type": "fiMedicalOsm"
+    },
+    "fiNavLights": {
+      "layers": [
+        "fi-nav-lights-circle"
+      ],
+      "type": "fiNavLights"
+    },
+    "fiNavMarks": {
+      "layers": [
+        "fi-nav-marks-circle"
+      ],
+      "type": "fiNavMarks"
+    },
+    "fiNetMigration": {
+      "layers": [
+        "fi-net-migration-fill"
+      ],
+      "type": "fiNetMigration"
+    },
     "fiOffshoreWind": {
       "layers": [
         "fi-offshore-wind-circle"
       ],
       "type": "fiOffshoreWind"
+    },
+    "fiOutdoorRoutes": {
+      "layers": [
+        "fi-outdoor-routes-line"
+      ],
+      "type": "fiOutdoorRoutes"
     },
     "fiParksOsm": {
       "layers": [
@@ -177,12 +254,24 @@
       ],
       "type": "fiPopulationGrid"
     },
+    "fiPorts": {
+      "layers": [
+        "fi-ports-circle"
+      ],
+      "type": "fiPorts"
+    },
     "fiPostalAreas": {
       "layers": [
         "fi-postal-areas-fill",
         "fi-postal-areas-line"
       ],
       "type": "fiPostalAreas"
+    },
+    "fiPostglacialFaults": {
+      "layers": [
+        "fi-postglacial-faults-line"
+      ],
+      "type": "fiPostglacialFaults"
     },
     "fiPostglacialLandslides": {
       "layers": [
@@ -203,6 +292,12 @@
       ],
       "type": "fiPowerPlantsJrc"
     },
+    "fiPowerPlantsOsm": {
+      "layers": [
+        "fi-power-plants-osm-circle"
+      ],
+      "type": "fiPowerPlantsOsm"
+    },
     "fiProtectedAreas": {
       "layers": [
         "fi-protected-areas-wilderness-fill",
@@ -215,6 +310,12 @@
         "fi-protected-areas-osm-fill"
       ],
       "type": "fiProtectedAreasOsm"
+    },
+    "fiQuays": {
+      "layers": [
+        "fi-quays-circle"
+      ],
+      "type": "fiQuays"
     },
     "fiRailways": {
       "layers": [
@@ -259,6 +360,18 @@
       ],
       "type": "fiTelecomTowersOsm"
     },
+    "fiTrafficSignals": {
+      "layers": [
+        "fi-traffic-signals-circle"
+      ],
+      "type": "fiTrafficSignals"
+    },
+    "fiUnemployment": {
+      "layers": [
+        "fi-unemployment-fill"
+      ],
+      "type": "fiUnemployment"
+    },
     "fiUrbanAreas": {
       "layers": [
         "fi-urban-areas-fill"
@@ -271,6 +384,12 @@
       ],
       "type": "fiUrbanRuralClass"
     },
+    "fiVacantDwellings": {
+      "layers": [
+        "fi-vacant-dwellings-fill"
+      ],
+      "type": "fiVacantDwellings"
+    },
     "fiWastewaterPlants": {
       "layers": [
         "fi-wastewater-plants-circle"
@@ -282,6 +401,12 @@
         "fi-water-monitoring-circle"
       ],
       "type": "fiWaterMonitoring"
+    },
+    "fiWaterRestrictions": {
+      "layers": [
+        "fi-water-restrictions-fill"
+      ],
+      "type": "fiWaterRestrictions"
     },
     "fiWaterworksOsm": {
       "layers": [
@@ -623,6 +748,49 @@
         "valueText": "1.0"
       }
     ],
+    "fiBusStops": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "公車站",
+            "value": "local"
+          },
+          {
+            "label": "路面電車站",
+            "value": "tram"
+          },
+          {
+            "label": "轉運站",
+            "value": "terminal"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "local",
+          "tram",
+          "terminal"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "fiCareHomesOsm": [
       {
         "label": "類別",
@@ -709,6 +877,44 @@
         "valueText": "1.0"
       }
     ],
+    "fiDamsOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "壩",
+            "value": "dam"
+          },
+          {
+            "label": "堰",
+            "value": "weir"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "dam",
+          "weir"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "fiEarthquakes": [
       {
         "label": "類別",
@@ -749,6 +955,113 @@
         "step": 0.05,
         "value": 0.75,
         "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "fiFairways": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "VL1 商船主航道",
+            "value": "vl1"
+          },
+          {
+            "label": "VL2 商船航道",
+            "value": "vl2"
+          },
+          {
+            "label": "VL3 淺水商用航道",
+            "value": "vl3"
+          },
+          {
+            "label": "VL4 遊艇主航道",
+            "value": "vl4"
+          },
+          {
+            "label": "VL5 地方船艇航道",
+            "value": "vl5"
+          },
+          {
+            "label": "VL6 船艇路線",
+            "value": "vl6"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "vl1",
+          "vl2",
+          "vl3",
+          "vl4",
+          "vl5",
+          "vl6"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      }
+    ],
+    "fiFerriesOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "國際客輪",
+            "value": "intl"
+          },
+          {
+            "label": "可載車渡輪",
+            "value": "car"
+          },
+          {
+            "label": "公路渡船（lossi、lautta）",
+            "value": "cable"
+          },
+          {
+            "label": "只載人",
+            "value": "foot"
+          },
+          {
+            "label": "渡輪碼頭",
+            "value": "terminal"
+          },
+          {
+            "label": "未標載車或載人",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "intl",
+          "car",
+          "cable",
+          "foot",
+          "terminal",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
       },
       {
         "label": "大小 1.0",
@@ -889,6 +1202,45 @@
         "valueText": "1.0"
       }
     ],
+    "fiGroundwaterAreas": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "1 級：供水重要",
+            "value": "c1"
+          },
+          {
+            "label": "2 級：適合供水",
+            "value": "c2"
+          },
+          {
+            "label": "E 級：地表生態系依賴",
+            "value": "e"
+          },
+          {
+            "label": "補注區界（z8 起）",
+            "value": "recharge"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "c1",
+          "c2",
+          "e",
+          "recharge"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      }
+    ],
     "fiHealthFacilities": [
       {
         "label": "類別",
@@ -983,6 +1335,60 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "fiHousingPrice": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "<700 €",
+            "value": "p0"
+          },
+          {
+            "label": "700–999",
+            "value": "p1"
+          },
+          {
+            "label": "1,000–1,299",
+            "value": "p2"
+          },
+          {
+            "label": "1,300–1,699",
+            "value": "p3"
+          },
+          {
+            "label": "1,700–2,299",
+            "value": "p4"
+          },
+          {
+            "label": "≥2,300 €",
+            "value": "p5"
+          },
+          {
+            "label": "來源無資料（不是 0）",
+            "value": "nodata"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "p0",
+          "p1",
+          "p2",
+          "p3",
+          "p4",
+          "p5",
+          "nodata"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
       }
     ],
     "fiHydroStations": [
@@ -1171,6 +1577,49 @@
         "valueText": "1.0"
       }
     ],
+    "fiMaritimeTraffic": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "領海直線基線",
+            "value": "baseline"
+          },
+          {
+            "label": "船舶交通服務區（VTS）",
+            "value": "vts"
+          },
+          {
+            "label": "引水員登船點",
+            "value": "pilot"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "baseline",
+          "vts",
+          "pilot"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "fiMaritimeZones": [
       {
         "label": "類別",
@@ -1198,6 +1647,224 @@
         "step": 0.05,
         "value": 0.8,
         "valueText": "0.80"
+      }
+    ],
+    "fiMedicalOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "藥局",
+            "value": "pharmacy"
+          },
+          {
+            "label": "診所、健康中心",
+            "value": "clinic"
+          },
+          {
+            "label": "醫師看診處",
+            "value": "doctors"
+          },
+          {
+            "label": "牙醫",
+            "value": "dentist"
+          },
+          {
+            "label": "醫院",
+            "value": "hospital"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "pharmacy",
+          "clinic",
+          "doctors",
+          "dentist",
+          "hospital"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "fiNavLights": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "海上燈塔",
+            "value": "major"
+          },
+          {
+            "label": "扇形燈、導向燈",
+            "value": "sector"
+          },
+          {
+            "label": "疊標燈（導線）",
+            "value": "leading"
+          },
+          {
+            "label": "有燈浮標與立標",
+            "value": "floating"
+          },
+          {
+            "label": "輔助燈與其他",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "major",
+          "sector",
+          "leading",
+          "floating",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "fiNavMarks": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "左側標（紅）",
+            "value": "port"
+          },
+          {
+            "label": "右側標（綠）",
+            "value": "starboard"
+          },
+          {
+            "label": "方位標（黃黑）",
+            "value": "cardinal"
+          },
+          {
+            "label": "疊標（導線用）",
+            "value": "leading"
+          },
+          {
+            "label": "石堆標（kummeli）",
+            "value": "cairn"
+          },
+          {
+            "label": "安全水域、特殊、雷達標等",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "port",
+          "starboard",
+          "cardinal",
+          "leading",
+          "cairn",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "fiNetMigration": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "流出 >10‰",
+            "value": "p0"
+          },
+          {
+            "label": "流出 5–10‰",
+            "value": "p1"
+          },
+          {
+            "label": "流出 <5‰",
+            "value": "p2"
+          },
+          {
+            "label": "持平、流入 <5‰",
+            "value": "p3"
+          },
+          {
+            "label": "流入 5–10‰",
+            "value": "p4"
+          },
+          {
+            "label": "流入 ≥10‰",
+            "value": "p5"
+          },
+          {
+            "label": "來源無資料（不是 0）",
+            "value": "nodata"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "p0",
+          "p1",
+          "p2",
+          "p3",
+          "p4",
+          "p5",
+          "nodata"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
       }
     ],
     "fiOffshoreWind": [
@@ -1246,6 +1913,60 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "fiOutdoorRoutes": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "滑雪道（越野）",
+            "value": "ski"
+          },
+          {
+            "label": "健走、慢跑步道",
+            "value": "walk"
+          },
+          {
+            "label": "健行、自然步道",
+            "value": "hike"
+          },
+          {
+            "label": "單車、越野單車路線",
+            "value": "bike"
+          },
+          {
+            "label": "雪地摩托車道",
+            "value": "snowmobile"
+          },
+          {
+            "label": "划船、水上路線",
+            "value": "paddle"
+          },
+          {
+            "label": "多用途、馬、雪橇犬",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "ski",
+          "walk",
+          "hike",
+          "bike",
+          "snowmobile",
+          "paddle",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
       }
     ],
     "fiParksOsm": [
@@ -1466,6 +2187,44 @@
         "valueText": "0.75"
       }
     ],
+    "fiPorts": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "港區",
+            "value": "area"
+          },
+          {
+            "label": "港口（只有概略位置）",
+            "value": "approx"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "area",
+          "approx"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "fiPostalAreas": [
       {
         "label": "類別",
@@ -1518,6 +2277,35 @@
         "step": 0.05,
         "value": 0.7,
         "valueText": "0.70"
+      }
+    ],
+    "fiPostglacialFaults": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "幾乎確定",
+            "value": "certain"
+          },
+          {
+            "label": "可能",
+            "value": "probable"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "certain",
+          "probable"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
       }
     ],
     "fiPostglacialLandslides": [
@@ -1668,6 +2456,69 @@
         "valueText": "1.0"
       }
     ],
+    "fiPowerPlantsOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "水力",
+            "value": "hydro"
+          },
+          {
+            "label": "生質能、廢棄物",
+            "value": "biomass"
+          },
+          {
+            "label": "化石燃料（油、氣、煤）",
+            "value": "fossil"
+          },
+          {
+            "label": "太陽能",
+            "value": "solar"
+          },
+          {
+            "label": "核能",
+            "value": "nuclear"
+          },
+          {
+            "label": "電池儲能",
+            "value": "battery"
+          },
+          {
+            "label": "燃料未標（多為供熱廠）",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "hydro",
+          "biomass",
+          "fossil",
+          "solar",
+          "nuclear",
+          "battery",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "fiProtectedAreas": [
       {
         "label": "類別",
@@ -1739,6 +2590,54 @@
         "step": 0.05,
         "value": 0.5,
         "valueText": "0.50"
+      }
+    ],
+    "fiQuays": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "公路渡輪靠岸處",
+            "value": "road_ferry"
+          },
+          {
+            "label": "離島交通船碼頭",
+            "value": "commuter_ferry"
+          },
+          {
+            "label": "水道碼頭（國家）",
+            "value": "waterway"
+          },
+          {
+            "label": "其他（多為市鎮的小船碼頭）",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "road_ferry",
+          "commuter_ferry",
+          "waterway",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "fiRailways": [
@@ -2055,6 +2954,93 @@
         "valueText": "1.0"
       }
     ],
+    "fiTrafficSignals": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "交通號誌",
+            "value": "signal"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "signal"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "fiUnemployment": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "<7%",
+            "value": "p0"
+          },
+          {
+            "label": "7–8.9%",
+            "value": "p1"
+          },
+          {
+            "label": "9–10.9%",
+            "value": "p2"
+          },
+          {
+            "label": "11–12.9%",
+            "value": "p3"
+          },
+          {
+            "label": "13–14.9%",
+            "value": "p4"
+          },
+          {
+            "label": "≥15%",
+            "value": "p5"
+          },
+          {
+            "label": "來源無資料（不是 0）",
+            "value": "nodata"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "p0",
+          "p1",
+          "p2",
+          "p3",
+          "p4",
+          "p5",
+          "nodata"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      }
+    ],
     "fiUrbanAreas": [
       {
         "label": "類別",
@@ -2131,6 +3117,60 @@
         "step": 0.05,
         "value": 0.6,
         "valueText": "0.60"
+      }
+    ],
+    "fiVacantDwellings": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "<10%",
+            "value": "p0"
+          },
+          {
+            "label": "10–13.9%",
+            "value": "p1"
+          },
+          {
+            "label": "14–17.9%",
+            "value": "p2"
+          },
+          {
+            "label": "18–21.9%",
+            "value": "p3"
+          },
+          {
+            "label": "22–25.9%",
+            "value": "p4"
+          },
+          {
+            "label": "≥26%",
+            "value": "p5"
+          },
+          {
+            "label": "來源無資料（不是 0）",
+            "value": "nodata"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "p0",
+          "p1",
+          "p2",
+          "p3",
+          "p4",
+          "p5",
+          "nodata"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
       }
     ],
     "fiWastewaterPlants": [
@@ -2217,6 +3257,55 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "fiWaterRestrictions": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "速限",
+            "value": "speed"
+          },
+          {
+            "label": "速限＋禁止興波",
+            "value": "speed_wave"
+          },
+          {
+            "label": "禁止興波",
+            "value": "wave"
+          },
+          {
+            "label": "禁用動力船",
+            "value": "motor"
+          },
+          {
+            "label": "禁水上摩托車",
+            "value": "jetski"
+          },
+          {
+            "label": "禁錨、禁繫泊、其他",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "speed",
+          "speed_wave",
+          "wave",
+          "motor",
+          "jetski",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
       }
     ],
     "fiWaterworksOsm": [
