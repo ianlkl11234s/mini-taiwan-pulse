@@ -4,7 +4,7 @@ import type { NoDataKey } from "./keys";
 import type { LayerManifestEntry } from "../../data/layerManifest";
 import { layerName } from "../../data/layerManifest";
 import { NO_DATA_SPECS } from "./noDataLayers";
-import { AlertTriangle, Baby, Biohazard, Bus, Cable, Droplet, Droplets, Fish, Flame, Fuel, Gauge, Hospital, type LucideIcon, Map, Mountain, Plane, Route, School, Shield, ShieldAlert, Tent, TrainTrack, Trees, Users, Waves, Wind } from "lucide-react";
+import { AlertTriangle, Anchor, Baby, Banknote, Biohazard, Building2, Bus, Cable, Droplet, Droplets, Factory, Fish, FishSymbol, Flame, Fuel, Gauge, HardHat, Hospital, House, Lightbulb, type LucideIcon, Map, Mountain, Plane, Route, School, Shield, ShieldAlert, ShieldCheck, Ship, Tent, TestTube, TrainTrack, TreePine, Trees, Users, Waves, Wind } from "lucide-react";
 
 /** 挪威第 0、1、3–7 波 25 層（2026-12-01）：規格在 noDataLayers.ts，本表只放側欄分類、名稱、上游說明。範圍：本土 15 郡、357 市鎮（Svalbard、Jan Mayen 不含）。 */
 const NO_DATA_ENTRY_META: Record<NoDataKey, { theme: string; group: string; zh: string; alt: string; icon: LucideIcon; description: string; topics: string[]; processing: string; note: string }> = {
@@ -58,6 +58,35 @@ const NO_DATA_ENTRY_META: Record<NoDataKey, { theme: string; group: string; zh: 
     description: "挪威運轉中污水處理廠 2,955 座（依處理原理分色）", processing: "Miljødirektoratet avløp MapServer；市鎮空間判定；PMTiles plants z6–14", note: "NLOD 1.0" },
   noAquaculture: { theme: "海洋", group: "水產養殖", zh: "養殖場址", alt: "Aquaculture Sites", icon: Fish, topics: ["挪威", "海洋", "養殖", "鮭魚", "Fiskeridirektoratet"],
     description: "挪威養殖場址 8,671 處（使用中 1,785）＋鮭鱒生產區 13 處", processing: "Fiskeridirektoratet 養殖登記 WFS 場址點與生產區面；持有人欄不輸出；市鎮空間判定；PMTiles sites z5–14／production_areas z3–10", note: "NLOD 2.0；已撤銷場址預設不開" },
+  // 補洞（2026-12-12，14 層）
+  noPorts: { theme: "交通", group: "機場與港口", zh: "港口與漁港", alt: "Ports & Fishing Harbours", icon: Anchor, topics: ["挪威", "港口", "漁港", "避難港", "郵輪", "Kystverket"],
+    description: "挪威 ISPS 港口設施 628 處、漁港 766 處、避難港 386 處", processing: "Kystverket WFS 三層；避難港取自 Geonorge WFS；漁港名稱以 WMS GetFeatureInfo 依 id 對回；市鎮空間判定；PMTiles isps z3–14／fishing、refuge z4–14", note: "NLOD 2.0；屬地不含" },
+  noFairways: { theme: "交通", group: "航道", zh: "航道", alt: "Shipping Fairways", icon: Ship, topics: ["挪威", "航道", "航運", "Kystverket"],
+    description: "挪威主航道 214 條、次航道 926 條", processing: "Geonorge WFS farled（Kystverket）中心線；PMTiles fairways z3–13", note: "NLOD 2.0" },
+  noNavLights: { theme: "交通", group: "航道", zh: "燈塔與航行燈", alt: "Lighthouses & Navigation Lights", icon: Lightbulb, topics: ["挪威", "燈塔", "燈標", "航行安全", "Kystverket"],
+    description: "挪威燈塔與航行燈 7,699 座（燈塔站 106）", processing: "Kystverket 航行設施 Lys 子層；0 值射程與燈高視為未填；PMTiles lights z4–14", note: "NLOD 2.0；無燈浮標與標誌不含" },
+  noOffshoreWindAreas: { theme: "能源", group: "再生能源", zh: "離岸風電識別區", alt: "Offshore Wind Areas (identified)", icon: Wind, topics: ["挪威", "離岸風電", "海域", "NVE"],
+    description: "挪威離岸風電候選區 20 區（NVE 2023）", processing: "NVE Havvind2023 MapServer；PMTiles areas z3–12", note: "NLOD 1.0；識別區，不是已核准風場" },
+  noMaritimeBoundaries: { theme: "海洋", group: "海域界線", zh: "海域界線", alt: "Maritime Boundaries", icon: Waves, topics: ["挪威", "領海", "經濟海域", "基線", "海域劃界", "Kartverket"],
+    description: "挪威本土海域界線：基線、12 浬、24 浬、200 浬、鄰國劃界線", processing: "Kartverket Norges maritime grenser GML；只收本土與鄰國劃界線；PMTiles lines z2–10", note: "CC BY 3.0 NO；Svalbard、Jan Mayen 的線不含" },
+  noWaterQualityStations: { theme: "水資源", group: "水質與污水", zh: "水環境測站", alt: "Water Environment Stations", icon: TestTube, topics: ["挪威", "水質", "測站", "底泥", "Vannmiljø"],
+    description: "挪威 Vannmiljø 水環境測站 81,112 處", processing: "Miljødirektoratet vannmiljo MapServer；依採樣介質第一個值歸類；PMTiles stations z4–14（全覽抽稀）", note: "授權未明示；只有站點，沒有測值" },
+  noIndustrialSites: { theme: "環境氣候", group: "工業污染源", zh: "陸上工業設施", alt: "Land-based Industrial Sites", icon: Factory, topics: ["挪威", "工業", "排放許可", "污染源", "Miljødirektoratet"],
+    description: "挪威陸上工業設施：營運中 866 處、已停業 569 處", processing: "Miljødirektoratet industri MapServer；組織編號不輸出；PMTiles facilities z4–14", note: "NLOD 1.0；已停業預設不開" },
+  noFloodProtection: { theme: "水資源", group: "水利設施", zh: "防洪與護岸設施", alt: "Flood & Erosion Protection", icon: ShieldCheck, topics: ["挪威", "防洪", "護岸", "防崩", "NVE"],
+    description: "挪威防洪、護岸、防崩設施 10,643 段", processing: "NVE Sikringstiltak3 三層；已報廢或移除不收；業主欄不輸出；PMTiles measures z4–14", note: "NLOD 1.0；只含 NVE 登錄的設施" },
+  noOutdoorAreas: { theme: "運動休閒", group: "戶外遊憩地", zh: "國家保障戶外遊憩地", alt: "State-secured Recreation Areas", icon: TreePine, topics: ["挪威", "戶外", "遊憩", "海灘", "Miljødirektoratet"],
+    description: "挪威國家保障戶外遊憩地 2,357 處", processing: "Miljødirektoratet friluftsliv_statlig_sikra MapServer；管理人欄不輸出；PMTiles areas z4–13", note: "NLOD 2.0；與自然保護區是不同制度" },
+  noSalmonFjords: { theme: "海洋", group: "水產養殖", zh: "國家鮭魚峽灣與海洋放牧", alt: "National Salmon Fjords & Sea Ranching", icon: FishSymbol, topics: ["挪威", "鮭魚", "峽灣", "海洋放牧", "Fiskeridirektoratet"],
+    description: "挪威國家鮭魚峽灣 30 處、海洋放牧場址 12 處", processing: "Fiskeridirektoratet WFS MapServer 35、104；持有人欄不輸出；PMTiles fjords z3–12／ranching z4–13", note: "NLOD 2.0" },
+  noIncomeMedian: { theme: "人口社經", group: "所得", zh: "所得中位數", alt: "Median Income", icon: Banknote, topics: ["挪威", "所得", "SSB"],
+    description: "挪威市鎮居民毛所得中位數（2024，357 市鎮）", processing: "SSB 表 05671 接市鎮面；PMTiles kommune z3–11（四個統計層共用一檔）", note: "CC BY 4.0" },
+  noHousingPrice: { theme: "人口社經", group: "住宅", zh: "住宅均價", alt: "Housing Price per m²", icon: House, topics: ["挪威", "房價", "住宅", "SSB"],
+    description: "挪威市鎮住宅每平方公尺均價（近 4 季；216 市鎮有值）", processing: "SSB 表 14310，近 4 季全部住宅型態依成交件數加權；PMTiles kommune z3–11", note: "CC BY 4.0；141 市鎮 SSB 未公布，標未涵蓋" },
+  noHousingStarts: { theme: "人口社經", group: "住宅", zh: "住宅動工", alt: "Housing Starts", icon: HardHat, topics: ["挪威", "住宅", "動工", "SSB"],
+    description: "挪威市鎮每千人住宅動工戶數（2025）", processing: "SSB 表 05940 全部住宅類建物戶數加總 ÷ 2026-01-01 人口；PMTiles kommune z3–11", note: "CC BY 4.0" },
+  noCentrality: { theme: "人口社經", group: "城鄉", zh: "市鎮中心性", alt: "Municipal Centrality", icon: Building2, topics: ["挪威", "城鄉", "中心性", "SSB"],
+    description: "挪威市鎮中心性 6 級（SSB Sentralitet 2020）", processing: "SSB Klass 對照表 1417 接市鎮面；PMTiles kommune z3–11", note: "CC BY 4.0" },
 };
 
 const NO_DATA_MANIFEST_ENTRIES = Object.fromEntries(NO_DATA_SPECS.map((spec) => {
@@ -72,7 +101,7 @@ const NO_DATA_MANIFEST_ENTRIES = Object.fromEntries(NO_DATA_SPECS.map((spec) => 
     expandable: true,
     color: spec.color,
     icon: m.icon,
-    upstream: { status: "verified", datasets: [{ datasetId: spec.file.replace(/\.pmtiles$/, ""), confidence: "HIGH" }], processing: m.processing, note: m.note },
+    upstream: { status: "verified", datasets: [{ datasetId: spec.file.replace(/(_v\d+)?\.pmtiles$/, ""), confidence: "HIGH" }], processing: m.processing, note: m.note },
     dataClass: "D",
     source: { kind: "custom", note: `usePhDataLayer（挪威規格）自建 mapbox-pmtiles source；source-layer=${layers}`, staticAssets: [`./world/${spec.file}`] },
     legend: spec.key,

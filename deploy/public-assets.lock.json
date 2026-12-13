@@ -12065,6 +12065,20 @@
    "s3_key": "deploy-assets/world/no_dams.pmtiles"
   },
   {
+   "path": "public/world/no_fairways.pmtiles",
+   "bytes": 5197177,
+   "sha256": "4ea900ca3a0825b8e64f936e73807735e7a33e1730d9d63576f6d0478f90a524",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/no_fairways.pmtiles"
+  },
+  {
+   "path": "public/world/no_flood_protection.pmtiles",
+   "bytes": 8548249,
+   "sha256": "8bef5bed1c17e8093e18dd7a46d6d47e9c4d38b0dd256198288831b82af12d12",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/no_flood_protection.pmtiles"
+  },
+  {
    "path": "public/world/no_fuel_charging.pmtiles",
    "bytes": 4456759,
    "sha256": "3588d64d5495b68be8a1381ad098bd343149e04fc63b22783ef5da2c093e4721",
@@ -12100,6 +12114,13 @@
    "s3_key": "deploy-assets/world/no_hydropower.pmtiles"
   },
   {
+   "path": "public/world/no_industrial_sites.pmtiles",
+   "bytes": 2773144,
+   "sha256": "71ac47da6138bbbe2e464f554698b86e90a0281466234ea4349eec7bb7910589",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/no_industrial_sites.pmtiles"
+  },
+  {
    "path": "public/world/no_kindergartens.pmtiles",
    "bytes": 3888214,
    "sha256": "19134b7ba3ca70d0d800550eb1d7b3362755fa37633f959d119c19e8bfd0c549",
@@ -12121,11 +12142,46 @@
    "s3_key": "deploy-assets/world/no_major_roads.pmtiles"
   },
   {
+   "path": "public/world/no_maritime_boundaries.pmtiles",
+   "bytes": 632876,
+   "sha256": "44be1cbdb3f86cab3bc9d4caa48d3ae1d38a6408584531dd7c231490ddaaf749",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/no_maritime_boundaries.pmtiles"
+  },
+  {
    "path": "public/world/no_mountain_huts.pmtiles",
    "bytes": 1556660,
    "sha256": "e7221fc5ac17c9c4bc9c9e82f39a9da9a33321e632365192047dd3b4057356e5",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/no_mountain_huts.pmtiles"
+  },
+  {
+   "path": "public/world/no_municipal_stats.pmtiles",
+   "bytes": 6142390,
+   "sha256": "bb1ef32f0664ba20010dc8a43b56886f67d3a0bad3c778601ce5e623659ebb8e",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/no_municipal_stats.pmtiles"
+  },
+  {
+   "path": "public/world/no_nav_lights.pmtiles",
+   "bytes": 9486133,
+   "sha256": "524e0af8079c894ec9185d096b3a906025f262a3aa60674711531145d2a78cb7",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/no_nav_lights.pmtiles"
+  },
+  {
+   "path": "public/world/no_offshore_wind_areas.pmtiles",
+   "bytes": 475635,
+   "sha256": "ac2e0e59eb78795cfd7a1baaf2a6232f3ffb2f2d5c7ba14a460fc16dac6142ed",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/no_offshore_wind_areas.pmtiles"
+  },
+  {
+   "path": "public/world/no_outdoor_areas.pmtiles",
+   "bytes": 4214945,
+   "sha256": "48f0d934078bfea0be394d41be51dcad90868f977b836aa2102de679b80f663b",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/no_outdoor_areas.pmtiles"
   },
   {
    "path": "public/world/no_petroleum.pmtiles",
@@ -12140,6 +12196,20 @@
    "sha256": "9d841415ae07dbf5e44f4c92d81567225ecf7c1129609a9a99361a3c0d9ae376",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/no_population.pmtiles"
+  },
+  {
+   "path": "public/world/no_population_v2.pmtiles",
+   "bytes": 5691722,
+   "sha256": "3c1f721d0069291be49bf58f7b8d00ef204281724b652db64d7e8a33d22726ba",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/no_population_v2.pmtiles"
+  },
+  {
+   "path": "public/world/no_ports.pmtiles",
+   "bytes": 2470582,
+   "sha256": "800779714a07e03958665ea3e118846652e53ea1bc4e4e2c37bb9df9539db615",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/no_ports.pmtiles"
   },
   {
    "path": "public/world/no_power_grid.pmtiles",
@@ -12170,6 +12240,13 @@
    "s3_key": "deploy-assets/world/no_railways.pmtiles"
   },
   {
+   "path": "public/world/no_salmon_fjords.pmtiles",
+   "bytes": 1651139,
+   "sha256": "19543fe3ec75e25642c76759584dff39afa542376dc7af257e08bd2e9f1ea2d9",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/no_salmon_fjords.pmtiles"
+  },
+  {
    "path": "public/world/no_schools.pmtiles",
    "bytes": 3953715,
    "sha256": "7fca6401d2f01631c5b6ffb74fdaed56d13d226c0b0f4636b18cbcc7be35ae4b",
@@ -12196,6 +12273,13 @@
    "sha256": "1acce83cca5420d49e612f14b85215ee1a5c0c97551c558b3d81594e653c36b9",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/no_wastewater_plants.pmtiles"
+  },
+  {
+   "path": "public/world/no_water_quality_stations.pmtiles",
+   "bytes": 40354682,
+   "sha256": "b863addd2d195c0a04113ffb45567ecdc7beccaa4aaa889f67fbce988fdad6c3",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/no_water_quality_stations.pmtiles"
   },
   {
    "path": "public/world/no_wind_power.pmtiles",

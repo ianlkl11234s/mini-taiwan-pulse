@@ -4496,7 +4496,7 @@ const THEME_CATALOG: ThemeDef[] = [
   },
 
   // ───────────────────────────────────────────────────────────────
-  // 🇳🇴 挪威（2026-12-01 第 0、1、3–7 波，25 層；本土 15 郡、357 市鎮，Svalbard、Jan Mayen 不含）
+  // 🇳🇴 挪威（2026-12-01 第 0、1、3–7 波，25 層；12-13 補同概念次要來源 14 層，共 39 層；本土 15 郡、357 市鎮，Svalbard、Jan Mayen 不含）
   // ───────────────────────────────────────────────────────────────
   {
     title: "底圖",
@@ -4512,6 +4512,9 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "人口分布", layers: [fromManifest("noPopulation")] },
+      { title: "所得", layers: [fromManifest("noIncomeMedian")] },
+      { title: "住宅", layers: [fromManifest("noHousingPrice"), fromManifest("noHousingStarts")] },
+      { title: "城鄉", layers: [fromManifest("noCentrality")] },
     ],
   },
   {
@@ -4520,7 +4523,8 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "場站", layers: [fromManifest("noTransitStops")] },
-      { title: "機場與港口", layers: [fromManifest("noAirports")] },
+      { title: "機場與港口", layers: [fromManifest("noAirports"), fromManifest("noPorts")] },
+      { title: "航道", layers: [fromManifest("noFairways"), fromManifest("noNavLights")] },
       { title: "鐵路", layers: [fromManifest("noRailways")] },
       { title: "公路", layers: [fromManifest("noMajorRoads")] },
     ],
@@ -4532,7 +4536,7 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "電力 · 廠", layers: [fromManifest("noHydropower")] },
       { title: "電網", layers: [fromManifest("noPowerGrid")] },
-      { title: "再生能源", layers: [fromManifest("noWindPower")] },
+      { title: "再生能源", layers: [fromManifest("noWindPower"), fromManifest("noOffshoreWindAreas")] },
       { title: "石化 · 油氣", layers: [fromManifest("noPetroleum")] },
       { title: "加油站", layers: [fromManifest("noFuelCharging")] },
     ],
@@ -4569,9 +4573,9 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "NO",
     defaultCollapsed: true,
     groups: [
-      { title: "水利設施", layers: [fromManifest("noDams")] },
+      { title: "水利設施", layers: [fromManifest("noDams"), fromManifest("noFloodProtection")] },
       { title: "水文測站", layers: [fromManifest("noHydroStations")] },
-      { title: "水質與污水", layers: [fromManifest("noWastewaterPlants")] },
+      { title: "水質與污水", layers: [fromManifest("noWastewaterPlants"), fromManifest("noWaterQualityStations")] },
     ],
   },
   {
@@ -4589,6 +4593,7 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "永凍土與冰川", layers: [fromManifest("noGlaciers")] },
       { title: "土壤地下水", layers: [fromManifest("noContaminatedSites")] },
+      { title: "工業污染源", layers: [fromManifest("noIndustrialSites")] },
     ],
   },
   {
@@ -4596,7 +4601,8 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "NO",
     defaultCollapsed: true,
     groups: [
-      { title: "水產養殖", layers: [fromManifest("noAquaculture")] },
+      { title: "水產養殖", layers: [fromManifest("noAquaculture"), fromManifest("noSalmonFjords")] },
+      { title: "海域界線", layers: [fromManifest("noMaritimeBoundaries")] },
     ],
   },
   {
@@ -4605,6 +4611,7 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "營地與山屋", layers: [fromManifest("noMountainHuts")] },
+      { title: "戶外遊憩地", layers: [fromManifest("noOutdoorAreas")] },
     ],
   },
 
