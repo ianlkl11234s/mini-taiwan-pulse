@@ -268,6 +268,115 @@ const KG_CATS: readonly PhCat[] = [
 
 // ═════════════════════════ 規格 ═════════════════════════
 
+// ═════════════════════════ 補洞（2026-12-12）：同概念的次要來源 ═════════════════════════
+
+const NO_FILL_FETCHED_AT = "2026-12-12";
+/** 序列色 6 級（暗底越亮越多，同人口密度）。 */
+const SEQ6 = DENSITY_COLORS;
+/** 數值欄 → d0…dn 級距；缺欄＝nodata（未涵蓋，不是 0）。 */
+const stepGetter = (prop: string, breaks: readonly number[]): PhCatGetter => ({
+  expr: ["case", ["!", ["has", prop]], "nodata", ["step", ["to-number", ["get", prop]], "d0", ...breaks.flatMap((b, i) => [b, `d${i + 1}`])]],
+  js: (p) => {
+    const v = Number(p[prop]);
+    return p[prop] == null || !Number.isFinite(v) ? "nodata" : `d${breaks.filter((b) => v >= b).length}`;
+  },
+});
+const seqCats = (labels: readonly L3[], withNodata: boolean): PhCat[] => [
+  ...labels.map((label, i): PhCat => ({ id: `d${i}`, values: [`d${i}`], color: SEQ6[i]!, label })),
+  ...(withNodata ? [cat("nodata", ["nodata"], NO_NOT_COVERED_COLOR, "未涵蓋（不是 0）", "Not covered (not zero)", "未収録（0 ではない）")] : []),
+];
+const same = (t: string): L3 => l3(t, t, t);
+const PORT_CATS: readonly PhCat[] = [
+  cat("isps", ["isps"], BLUE, "ISPS 港口設施（628）", "ISPS port facility (628)", "ISPS 港湾施設（628）", { parts: ["no-ports-isps-circle"], radius: 4.5 }),
+  cat("fishing", ["fishing"], TEAL, "漁港（766）", "Fishing harbour (766)", "漁港（766）", { parts: ["no-ports-fishing-circle"], radius: 3.5 }),
+  cat("refuge", ["refuge"], AMBER, "避難港（387）", "Port of refuge (387)", "避難港（387）", { parts: ["no-ports-refuge-circle"], radius: 3.5 }),
+];
+const FAIRWAY_CATS: readonly PhCat[] = [
+  cat("Hovedled", ["Hovedled"], CYAN, "主航道（214）", "Main fairway (214)", "主航路（214）"),
+  cat("Biled", ["Biled"], BLUE, "次航道（926）", "Secondary fairway (926)", "副航路（926）"),
+];
+const LIGHT_CATS: readonly PhCat[] = [
+  cat("station", ["FS - Fyrstasjon"], ORANGE, "燈塔站（106）", "Lighthouse station (106)", "灯台（106）", { radius: 5.5 }),
+  cat("light", ["FL - Fyrlykt"], AMBER, "小型燈塔（1,773）", "Minor light (1,773)", "小型灯台（1,773）", { radius: 3.5 }),
+  cat("lantern", ["LA - Lanterne"], CYAN, "航行燈（3,266，z7 起）", "Lantern (3,266, from z7)", "航路灯（3,266、z7 以上）", { radius: 3 }),
+  cat("hib", ["HIB - Hurtigbåtmerke med indirekte belysning"], TEAL, "高速船標誌燈（2,301，z7 起）", "High-speed craft mark, indirectly lit (2,301, from z7)", "高速船用標識灯（2,301、z7 以上）", { radius: 3 }),
+  cat("buoy", ["LB - Lysbøye"], GREEN, "燈浮標（253，z7 起）", "Light buoy (253, from z7)", "灯浮標（253、z7 以上）", { radius: 3 }),
+];
+const LIGHT_COLOR: Record<string, L3> = {
+  "Rød": l3("紅", "Red", "赤"), "Grønn": l3("綠", "Green", "緑"), Hvit: l3("白", "White", "白"), Gul: l3("黃", "Yellow", "黄"), Udefinert: l3("未標單一顏色", "No single colour given", "単一色の記載なし"),
+};
+const WIND_AREA_CATS: readonly PhCat[] = [
+  cat("floating", ["Flytende"], BLUE, "適合浮動式（13）", "Suited to floating turbines (13)", "浮体式向き（13）"),
+  cat("both", ["Flytende og bunnfast"], TEAL, "浮動與固定式皆可（4）", "Floating or bottom-fixed (4)", "浮体式・着床式とも可（4）"),
+  cat("fixed", ["Bunnfast"], AMBER, "適合固定式（3）", "Suited to bottom-fixed turbines (3)", "着床式向き（3）"),
+];
+const MARITIME_CATS: readonly PhCat[] = [
+  cat("baseline", ["baseline"], GREY, "領海基線", "Baseline", "領海基線"),
+  cat("territorial_12nm", ["territorial_12nm"], CYAN, "領海 12 浬", "Territorial sea, 12 nm", "領海 12 海里"),
+  cat("contiguous_24nm", ["contiguous_24nm"], TEAL, "鄰接區 24 浬", "Contiguous zone, 24 nm", "接続水域 24 海里"),
+  cat("limit_200nm", ["limit_200nm"], BLUE, "200 浬界線", "200 nm limit", "200 海里線"),
+  cat("agreed_boundary", ["agreed_boundary"], MAGENTA, "與鄰國的劃界線", "Boundary agreed with neighbours", "隣国との境界線"),
+];
+const MEDIUM: Record<string, L3> = {
+  freshwater: l3("淡水", "Freshwater", "淡水"), saltwater: l3("海水", "Saltwater", "海水"), sediment: l3("底泥", "Sediment", "底質"), biota: l3("生物", "Biota", "生物"),
+  groundwater: l3("地下水", "Groundwater", "地下水"), other: l3("其他", "Other", "その他"), unknown: l3("未標介質", "Medium not given", "媒体の記載なし"),
+};
+const WQ_CATS: readonly PhCat[] = [
+  cat("freshwater", ["freshwater"], BLUE, "淡水（42,710）", "Freshwater (42,710)", "淡水（42,710）"),
+  cat("saltwater", ["saltwater"], CYAN, "海水（10,906）", "Saltwater (10,906)", "海水（10,906）"),
+  cat("sediment", ["sediment"], AMBER, "底泥（19,560）", "Sediment (19,560)", "底質（19,560）"),
+  cat("biota", ["biota"], GREEN, "生物（3,022）", "Biota (3,022)", "生物（3,022）"),
+  cat("other", ["groundwater", "other", "unknown"], GREY, "其他、未標介質（4,914）", "Other / medium not given (4,914)", "その他・記載なし（4,914）"),
+];
+const INDUSTRY_CATS: readonly PhCat[] = [
+  cat("active", ["Aktiv"], ORANGE, "營運中（866）", "Active (866)", "操業中（866）"),
+  cat("closed", ["Nedlagt"], GREY, "已停業（569）", "Closed (569)", "廃業（569）"),
+];
+const FLAG_REGISTERED: Record<string, L3> = { "1": l3("有登錄", "Registered", "登録あり"), "0": l3("未登錄", "None registered", "登録なし") };
+const PROTECTION_CATS: readonly PhCat[] = [
+  cat("flood", ["flood"], BLUE, "防洪（2,713）", "Flood protection (2,713)", "洪水対策（2,713）"),
+  cat("erosion", ["erosion"], AMBER, "護岸、防沖刷（7,660）", "Erosion protection (7,660)", "護岸・侵食対策（7,660）"),
+  cat("landslide", ["landslide"], MAGENTA, "防崩、防雪崩（270）", "Landslide / avalanche protection (270)", "土砂・雪崩対策（270）"),
+];
+const OUTDOOR_CATS: readonly PhCat[] = [
+  cat("very", ["SvaertViktigFriluftslivsomraade"], GREEN, "非常重要（865）", "Very important (865)", "非常に重要（865）"),
+  cat("important", ["ViktigFriluftslivsomraade"], TEAL, "重要（371）", "Important (371)", "重要（371）"),
+  cat("registered", ["RegistrertFriluftslivsomraade"], AMBER, "已登錄（65）", "Registered (65)", "登録済み（65）"),
+  cat("none", ["IkkeVerdisattFriluftslivsomraade", ""], GREY, "未評等（1,056）", "Not rated (1,056)", "未評価（1,056）"),
+];
+const SALMON_CATS: readonly PhCat[] = [
+  cat("fjord", ["salmon_fjord"], CYAN, "國家鮭魚峽灣（30）", "National salmon fjord (30)", "国家サーモンフィヨルド（30）", { parts: ["no-salmon-fjords-fill"] }),
+  cat("ranching", ["sea_ranching"], ORANGE, "海洋放牧場址（12）", "Sea ranching site (12)", "海洋牧場（12）", { parts: ["no-salmon-ranching-fill"] }),
+];
+const INCOME_CATS = seqCats([l3("<46 萬克朗", "<NOK 460k", "<46 万クローネ"), l3("46–48 萬", "460–480k", "46–48 万"), l3("48–50 萬", "480–500k", "48–50 万"), l3("50–52 萬", "500–520k", "50–52 万"), l3("52–55 萬", "520–550k", "52–55 万"), l3("≥55 萬", "≥550k", "≥55 万")], false);
+const PRICE_CATS = seqCats([l3("<1.8 萬克朗／m²", "<NOK 18k/m²", "<1.8 万クローネ／m²"), l3("1.8–2.4 萬", "18–24k", "1.8–2.4 万"), l3("2.4–3 萬", "24–30k", "2.4–3 万"), l3("3–4 萬", "30–40k", "3–4 万"), l3("4–5.5 萬", "40–55k", "4–5.5 万"), l3("≥5.5 萬", "≥55k", "≥5.5 万")], true);
+const STARTS_CATS = seqCats([l3("<0.5 戶／千人（含 0）", "<0.5 per 1,000 people (incl. 0)", "<0.5 戸／千人（0 を含む）"), same("0.5–1.5"), same("1.5–2.5"), same("2.5–4"), same("4–8"), same("≥8")], false);
+const CENTRALITY_CATS: readonly PhCat[] = [
+  cat("1", ["1"], SEQ6[5], "1 級（最中心，5）", "Level 1 (most central, 5)", "レベル 1（最も中心的、5）"), cat("2", ["2"], SEQ6[4], "2 級（21）", "Level 2 (21)", "レベル 2（21）"),
+  cat("3", ["3"], SEQ6[3], "3 級（54）", "Level 3 (54)", "レベル 3（54）"), cat("4", ["4"], SEQ6[2], "4 級（65）", "Level 4 (65)", "レベル 4（65）"),
+  cat("5", ["5"], SEQ6[1], "5 級（104）", "Level 5 (104)", "レベル 5（104）"), cat("6", ["6"], SEQ6[0], "6 級（最偏遠，108）", "Level 6 (least central, 108)", "レベル 6（最も周辺的、108）"),
+];
+/** 四個市鎮統計層共用同一支 PMTiles 與同一組 popup 欄位。 */
+const STATS_FIELDS: readonly PhField[] = [
+  { prop: "income_median_nok_2024", label: l3("所得中位數（2024）", "Median gross income (2024)", "所得中央値（2024）"), kind: "num", unit: "NOK" },
+  { prop: "price_m2_nok", label: l3("住宅均價（近 4 季）", "Dwelling price (last 4 quarters)", "住宅価格（直近 4 四半期）"), kind: "num", unit: "NOK/m²" },
+  { prop: "sales_4q", label: l3("成交件數（近 4 季）", "Sales (last 4 quarters)", "取引件数（直近 4 四半期）"), kind: "num" },
+  { prop: "starts_per_1000", label: l3("每千人住宅動工（2025）", "Housing starts per 1,000 (2025)", "千人当たり着工（2025）"), kind: "num", digits: 2, unit: l3("戶", "dwellings", "戸") },
+  { prop: "dwellings_started_2025", label: l3("住宅動工（2025）", "Dwellings started (2025)", "住宅着工（2025）"), kind: "num", unit: l3("戶", "dwellings", "戸") },
+  { prop: "dwellings_completed_2025", label: l3("住宅完工（2025）", "Dwellings completed (2025)", "住宅完成（2025）"), kind: "num", unit: l3("戶", "dwellings", "戸") },
+  { prop: "centrality", label: l3("中心性（1 最中心）", "Centrality (1 = most central)", "中心性（1 が最も中心的）"), kind: "code" },
+  { prop: "population_2026", label: l3("人口（2026-01-01）", "Population (2026-01-01)", "人口（2026-01-01）"), kind: "num" },
+  { prop: "fylke_name", label: l3("郡（fylke）", "County (fylke)", "県（fylke）") },
+];
+type StatsKey = "noIncomeMedian" | "noHousingPrice" | "noHousingStarts" | "noCentrality";
+const statsSpec = (key: StatsKey, sourceId: string, layerId: string, color: string, getter: PhCatGetter, cats: readonly PhCat[], titleNote: L3, notes: readonly L3[], table: string, sourceUrl: string, load: L3): NoLayerSpec => ({
+  key, file: "no_municipal_stats.pmtiles", sourceId, srcMinzoom: 3, srcMaxzoom: 11, color, count: 357,
+  parts: [{ id: layerId, sourceLayer: "kommune", geom: "fill", minzoom: 3, cat: getter }],
+  cats, legendTitleNote: titleNote, title: { props: ["kommune_name"], fallback: l3("市鎮", "Municipality", "自治体") }, fields: STATS_FIELDS,
+  legendNotes: notes, popupNotes: [], sourceOrg: `Statistisk sentralbyrå (SSB), ${table}; boundaries © Kartverket`, sourceUrl,
+  license: CCBY4, fetchedAt: NO_FILL_FETCHED_AT, opacity: 0.7, loading: load,
+});
+
 export const NO_DATA_SPECS: readonly NoLayerSpec[] = [
   {
     key: "noAdminBoundaries", file: "no_admin_boundaries.pmtiles", sourceId: "no-admin-boundaries", srcMinzoom: 2, srcMaxzoom: 12, color: "#9ca3af", count: 373,
@@ -750,6 +859,209 @@ export const NO_DATA_SPECS: readonly NoLayerSpec[] = [
     popupNotes: [], sourceOrg: "DSB — Tilfluktsrom offentlige", sourceUrl: "https://kartkatalog.geonorge.no/",
     license: NLOD1, fetchedAt: NO_FETCHED_AT, loading: loading("挪威避難所載入中", "Loading Norway shelters", "ノルウェーのシェルターを読み込み中"),
   },
+  // ── 補洞（2026-12-12）──
+  {
+    key: "noPorts", file: "no_ports.pmtiles", sourceId: "no-ports", srcMinzoom: 3, srcMaxzoom: 14, color: BLUE, count: 1_781,
+    parts: [
+      point("no-ports-refuge-circle", "refuge", 4, constGetter("refuge"), { hollow: { label: l3("空心：避難港", "Hollow: port of refuge", "白抜き：避難港") } }),
+      point("no-ports-fishing-circle", "fishing", 4, constGetter("fishing")),
+      point("no-ports-isps-circle", "isps", 4, constGetter("isps")),
+    ],
+    cats: PORT_CATS,
+    title: { props: ["name"], fallback: l3("港口", "Port", "港") },
+    fields: [
+      { prop: "port_type", label: l3("類型", "Type", "種別"), map: { isps: l3("ISPS 港口設施", "ISPS port facility", "ISPS 港湾施設"), fishing: l3("漁港", "Fishing harbour", "漁港"), refuge: l3("避難港", "Port of refuge", "避難港") } },
+      { prop: "harbour", label: l3("所屬港口", "Harbour", "所属港"), unlessSameAs: "name" },
+      { prop: "functions", label: l3("用途（原文）", "Functions (source)", "用途（原文）") },
+      { prop: "cruise", label: l3("可停郵輪", "Cruise calls", "クルーズ船対応"), map: { Ja: l3("是", "Yes", "はい"), Nei: l3("否", "No", "いいえ") } },
+      { prop: "owner_type", label: l3("業主", "Owner", "所有者"), map: { Privat: l3("民間", "Private", "民間"), Offentlig: l3("公有", "Public", "公有") } },
+      { prop: "operator", label: l3("營運者", "Operator", "運営者") },
+      { prop: "ownership", label: l3("Kystverket 產權", "Kystverket ownership", "沿岸局の所有"), map: {
+        "Eier (helt eller delvis)": l3("全部或部分所有", "Owned, fully or partly", "全部または一部所有"), "Historisk (avhendet)": l3("已移轉", "Formerly owned, transferred", "移管済み"), "Ikke eier": l3("非其所有", "Not owned", "所有なし") } },
+      { prop: "refuge_category", label: l3("避難港分類（原代碼）", "Refuge category (source code)", "避難港区分（原コード）"), kind: "code" },
+      { prop: "facility_no", label: l3("設施編號", "Facility no.", "施設番号"), kind: "code" },
+      ...KOMMUNE_FIELDS,
+    ],
+    legendNotes: [
+      l3("ISPS 設施＝通過國際船舶與港口保全規範認證的碼頭，一個港口可有多處；漁港含已移轉給地方的 338 處", "ISPS facilities are quays certified under the ship and port security code; one port may have several. Fishing harbours include 338 transferred to local owners", "ISPS 施設は船舶・港湾保安規則の認証を受けた岸壁で、一港に複数ある。漁港は地方へ移管済みの 338 を含む"),
+      l3("避難港＝船舶遇險時的指定停泊處，多數沒有港口設施", "Ports of refuge are designated places for ships in distress; most have no port facilities", "避難港は遭難船の指定停泊地で、多くは港湾施設がない"),
+    ],
+    popupNotes: [NEAREST], sourceOrg: "Kystverket — ISPS havneanlegg, Fiskerihavner, Nødhavner", sourceUrl: "https://kartkatalog.geonorge.no/metadata/fabfe189-06b5-4a3f-84ba-3c48b02ce6de",
+    license: NLOD2, fetchedAt: NO_FILL_FETCHED_AT, loading: loading("挪威港口載入中", "Loading Norway ports", "ノルウェーの港を読み込み中"),
+  },
+  {
+    key: "noFairways", file: "no_fairways.pmtiles", sourceId: "no-fairways", srcMinzoom: 3, srcMaxzoom: 13, color: CYAN, count: 1_140,
+    parts: [{ id: "no-fairways-line", sourceLayer: "fairways", geom: "line", minzoom: 3, cat: propGetter("fairway_type"), lineWidth: { Hovedled: [1.8, 3], Biled: [0.9, 1.8] } }],
+    cats: FAIRWAY_CATS,
+    title: { props: ["name"], fallback: l3("航道", "Fairway", "航路") },
+    fields: [
+      { prop: "fairway_type", label: l3("類型", "Type", "種別"), map: { Hovedled: l3("主航道", "Main fairway", "主航路"), Biled: l3("次航道", "Secondary fairway", "副航路") } },
+      { prop: "fairway_no", label: l3("航道編號", "Fairway no.", "航路番号"), kind: "code" },
+    ],
+    legendNotes: [l3("Kystverket 主航道與次航道中心線（2026-01-01 版）；是建議航路，不是實際船舶軌跡，不可用於航行", "Kystverket main and secondary fairway centrelines (1 Jan 2026); official routes, not vessel tracks. Not for navigation", "沿岸局の主航路・副航路の中心線（2026-01-01 版）。実際の航跡ではなく、航海には使用不可")],
+    popupNotes: [], sourceOrg: "Kystverket — Hovedled og Biled", sourceUrl: "https://kartkatalog.geonorge.no/metadata/8ff1538a-a93c-4391-8d6f-3555fc37819c",
+    license: NLOD2, fetchedAt: NO_FILL_FETCHED_AT, loading: loading("挪威航道載入中", "Loading Norway fairways", "ノルウェーの航路を読み込み中"),
+  },
+  {
+    key: "noNavLights", file: "no_nav_lights.pmtiles", sourceId: "no-nav-lights", srcMinzoom: 4, srcMaxzoom: 14, color: AMBER, count: 7_699,
+    parts: [point("no-nav-lights-circle", "lights", 4, propGetter("light_class"), { filter: ["any", ["in", ["get", "light_class"], ["literal", ["FS - Fyrstasjon", "FL - Fyrlykt"]]], [">=", ["zoom"], 7]] })],
+    cats: LIGHT_CATS,
+    title: { props: ["name", "place"], fallback: l3("航行燈", "Navigation light", "航路灯") },
+    fields: [
+      { prop: "light_class", label: l3("類型", "Type", "種別"), map: {
+        "FS - Fyrstasjon": l3("燈塔站", "Lighthouse station", "灯台"), "FL - Fyrlykt": l3("小型燈塔", "Minor light", "小型灯台"), "LA - Lanterne": l3("航行燈", "Lantern", "航路灯"),
+        "HIB - Hurtigbåtmerke med indirekte belysning": l3("高速船標誌燈", "High-speed craft mark, indirectly lit", "高速船用標識灯"), "LB - Lysbøye": l3("燈浮標", "Light buoy", "灯浮標") } },
+      { prop: "color", label: l3("燈色", "Colour", "灯色"), map: LIGHT_COLOR },
+      { prop: "character", label: l3("燈質（原文）", "Light character (source)", "灯質（原文）") },
+      { prop: "height_m", label: l3("燈高", "Light height", "灯高"), kind: "num", digits: 1, unit: "m" },
+      { prop: "range_white_nm", label: l3("白光射程", "Range, white", "白光の光達距離"), kind: "num", digits: 1, unit: l3("浬", "nm", "海里") },
+      { prop: "range_red_nm", label: l3("紅光射程", "Range, red", "赤光の光達距離"), kind: "num", digits: 1, unit: l3("浬", "nm", "海里") },
+      { prop: "range_green_nm", label: l3("綠光射程", "Range, green", "緑光の光達距離"), kind: "num", digits: 1, unit: l3("浬", "nm", "海里") },
+      { prop: "nav_no", label: l3("燈標編號", "Light no.", "灯標番号"), kind: "code" },
+      { prop: "place", label: l3("所在水域", "Waters", "水域"), unlessSameAs: "name" },
+      ...KOMMUNE_FIELDS,
+    ],
+    legendNotes: [l3("Kystverket 使用中的燈 7,699 座；沒有燈的浮標與標誌不含；不可用於航行", "Kystverket: 7,699 operational lights; unlit buoys and marks excluded. Not for navigation", "沿岸局の稼働中の灯 7,699。灯のない浮標・標識は含まない。航海には使用不可")],
+    popupNotes: [NEAREST], sourceOrg: "Kystverket — Navigasjonsinstallasjoner (Lys)", sourceUrl: "https://maps.kystverket.cloudgis.no/enterprise/rest/services/PROD/nfs_sistop_ekstern_prod/MapServer/3",
+    license: NLOD2, fetchedAt: NO_FILL_FETCHED_AT, loading: loading("挪威燈塔與航行燈載入中", "Loading Norway navigation lights", "ノルウェーの灯台を読み込み中"),
+  },
+  {
+    key: "noOffshoreWindAreas", file: "no_offshore_wind_areas.pmtiles", sourceId: "no-offshore-wind-areas", srcMinzoom: 3, srcMaxzoom: 12, color: TEAL, count: 20,
+    parts: [{ id: "no-offshore-wind-areas-fill", sourceLayer: "areas", geom: "fill", minzoom: 3, cat: propGetter("plant_type") }],
+    cats: WIND_AREA_CATS,
+    title: { props: ["name"], fallback: l3("離岸風電識別區", "Offshore wind area", "洋上風力の候補海域") },
+    fields: [
+      { prop: "plant_type", label: l3("適合型式", "Suited foundation", "適した形式"), map: { Flytende: l3("浮動式", "Floating", "浮体式"), Bunnfast: l3("固定式", "Bottom-fixed", "着床式"), "Flytende og bunnfast": l3("浮動與固定式皆可", "Floating or bottom-fixed", "浮体式・着床式とも可") } },
+      { prop: "area_km2", label: l3("面積", "Area", "面積"), kind: "area" },
+      { prop: "dist_mainland_km", label: l3("離本土最近距離", "Distance to mainland", "本土までの距離"), kind: "num", unit: "km" },
+    ],
+    legendNotes: [l3("NVE 2023 年提出的 20 個候選區，供後續評估；不是已開放或已核准的風場", "20 candidate areas identified by NVE in 2023 for further assessment; not areas opened or licensed for wind farms", "NVE が 2023 年に示した候補 20 海域。開放・認可済みの風力発電所ではない")],
+    popupNotes: [], sourceOrg: "NVE — Havvind 2023", sourceUrl: "https://kartkatalog.geonorge.no/metadata/eebb5348-a2cf-44f2-a09f-7f715fcbdc08",
+    license: NLOD1, fetchedAt: NO_FILL_FETCHED_AT, opacity: 0.6, loading: loading("挪威離岸風電識別區載入中", "Loading Norway offshore wind areas", "ノルウェーの洋上風力候補海域を読み込み中"),
+  },
+  {
+    key: "noMaritimeBoundaries", file: "no_maritime_boundaries.pmtiles", sourceId: "no-maritime-boundaries", srcMinzoom: 2, srcMaxzoom: 10, color: CYAN, count: 31,
+    parts: [{ id: "no-maritime-boundaries-line", sourceLayer: "lines", geom: "line", minzoom: 2, cat: propGetter("line_type"), lineWidth: { baseline: [1.2, 2], territorial_12nm: [1.6, 2.4], contiguous_24nm: [1.4, 2.2], limit_200nm: [2, 3], agreed_boundary: [2, 3] } }],
+    cats: MARITIME_CATS,
+    title: { props: ["name"], fallback: l3("海域界線", "Maritime boundary", "海域境界") },
+    fields: [
+      { prop: "line_type", label: l3("類型", "Type", "種別"), map: Object.fromEntries(MARITIME_CATS.map((c) => [c.id, c.label])) },
+      { prop: "legal_source", label: l3("法源（原文）", "Legal source (original)", "根拠（原文）") },
+      { prop: "valid_from", label: l3("生效日", "Valid from", "発効日"), kind: "code" },
+    ],
+    legendNotes: [l3("Kartverket 2025-04-11 版；只收挪威本土與鄰國劃界線，Svalbard、Jan Mayen 的界線不含；非法律文件", "Kartverket, 11 Apr 2025 edition; mainland Norway and boundaries with neighbours only, Svalbard and Jan Mayen limits excluded; not a legal document", "Kartverket 2025-04-11 版。本土と隣国との境界のみで、スヴァールバル・ヤンマイエンの線は含まない。法的文書ではない")],
+    popupNotes: [], sourceOrg: "Kartverket — Norges maritime grenser", sourceUrl: "https://kartkatalog.geonorge.no/metadata/e106adf4-c9d8-4fce-a9b5-7886a4126d23",
+    license: "CC BY 3.0 NO", fetchedAt: NO_FILL_FETCHED_AT, loading: loading("挪威海域界線載入中", "Loading Norway maritime boundaries", "ノルウェーの海域境界を読み込み中"),
+  },
+  {
+    key: "noWaterQualityStations", file: "no_water_quality_stations.pmtiles", sourceId: "no-water-quality-stations", srcMinzoom: 4, srcMaxzoom: 14, color: BLUE, count: 81_112, heat: { intensity: 1 },
+    parts: [point("no-water-quality-stations-circle", "stations", 4, propGetter("medium_group"), { small: true })],
+    cats: WQ_CATS,
+    title: { props: ["name", "station_code"], fallback: l3("水環境測站", "Water environment station", "水環境測定点") },
+    fields: [
+      { prop: "medium_group", label: l3("主要採樣介質", "Main sampled medium", "主な採取媒体"), map: MEDIUM },
+      { prop: "medium", label: l3("全部介質（原文）", "All media (source)", "全媒体（原文）") },
+      { prop: "elevation_m", label: l3("高程（負值為水深）", "Elevation (negative = depth)", "標高（負は水深）"), kind: "num", unit: "m" },
+      { prop: "created", label: l3("建檔日", "Registered", "登録日"), kind: "code" },
+      { prop: "station_code", label: l3("測站代碼", "Station code", "測定点コード"), kind: "code" },
+      ...KOMMUNE_FIELDS,
+    ],
+    legendNotes: [
+      l3("Vannmiljø 登錄的全部採樣站（含已停用站）；只有位置，沒有測值，不代表水質好壞", "All sampling stations registered in Vannmiljø, including discontinued ones; locations only, no measurements, so this says nothing about water quality", "Vannmiljø に登録された全採取地点（廃止を含む）。位置のみで測定値はなく、水質の良否は示さない"),
+      l3("拉遠時為抽樣後的熱區，放大後出現全部點位", "Zoomed out: heatmap of thinned points; all points appear when zoomed in", "縮小時は間引いた点のヒートマップ、拡大で全点を表示"),
+    ],
+    popupNotes: [NEAREST], sourceOrg: "Miljødirektoratet — Vannmiljø", sourceUrl: "https://vannmiljo.miljodirektoratet.no/",
+    license: l3("授權未明示", "Licence not stated", "ライセンスの明示なし"), fetchedAt: NO_FILL_FETCHED_AT, loading: loading("挪威水環境測站載入中", "Loading Norway water stations", "ノルウェーの水環境測定点を読み込み中"),
+  },
+  {
+    key: "noIndustrialSites", file: "no_industrial_sites.pmtiles", sourceId: "no-industrial-sites", srcMinzoom: 4, srcMaxzoom: 14, color: ORANGE, count: 1_435,
+    parts: [point("no-industrial-sites-circle", "facilities", 4, propGetter("status"), { small: true })],
+    cats: INDUSTRY_CATS, defaultCats: ["active"],
+    title: { props: ["name"], fallback: l3("工業設施", "Industrial site", "工業施設") },
+    fields: [
+      { prop: "status", label: l3("狀態", "Status", "状態"), map: { Aktiv: l3("營運中", "Active", "操業中"), Nedlagt: l3("已停業", "Closed", "廃業") } },
+      { prop: "sector", label: l3("行業（代碼與原文）", "Sector (code, source)", "業種（コード・原文）") },
+      { prop: "emits_air", label: l3("空氣排放", "Emissions to air", "大気への排出"), map: FLAG_REGISTERED },
+      { prop: "emits_water", label: l3("水體排放", "Discharges to water", "水域への排出"), map: FLAG_REGISTERED },
+      { prop: "last_report_year", label: l3("最近申報年", "Last report year", "直近の報告年"), kind: "year" },
+      { prop: "authority", label: l3("主管機關", "Authority", "所管機関") },
+      ...KOMMUNE_FIELDS,
+    ],
+    legendNotes: [l3("Miljødirektoratet 與郡政府核發排放許可的陸上設施；已停業預設不開；沒有登錄排放不等於零排放", "Land-based sites with emission permits from Miljødirektoratet or county governors; closed sites off by default. No registered emissions does not mean zero emissions", "環境庁・県知事が排出許可を出した陸上施設。廃業は既定で非表示。排出の登録がないことは排出ゼロを意味しない")],
+    popupNotes: [NEAREST], sourceOrg: "Miljødirektoratet — Norske utslipp (landbasert industri)", sourceUrl: "https://www.norskeutslipp.no/",
+    license: NLOD1, fetchedAt: NO_FILL_FETCHED_AT, loading: loading("挪威工業設施載入中", "Loading Norway industrial sites", "ノルウェーの工業施設を読み込み中"),
+  },
+  {
+    key: "noFloodProtection", file: "no_flood_protection.pmtiles", sourceId: "no-flood-protection", srcMinzoom: 4, srcMaxzoom: 14, color: BLUE, count: 10_643,
+    parts: [{ id: "no-flood-protection-line", sourceLayer: "measures", geom: "line", minzoom: 4, cat: propGetter("measure_type"), lineWidth: { flood: [2.4, 4], erosion: [2, 3.5], landslide: [2.4, 4] } }],
+    cats: PROTECTION_CATS,
+    title: { props: ["name"], fallback: l3("防護設施", "Protection measure", "防護施設") },
+    fields: [
+      { prop: "purpose", label: l3("目的", "Purpose", "目的"), map: {
+        Erosjonssikring: l3("防沖刷", "Erosion protection", "侵食対策"), Flomsikring: l3("防洪", "Flood protection", "洪水対策"), "Skredsikring (uspesifisert)": l3("防崩（未細分）", "Slide protection (unspecified)", "斜面災害対策（未区分）"),
+        "Sikring mot kvikkleireskred": l3("防快黏土滑動", "Quick-clay slide protection", "クイッククレイ対策"), "Sikring mot snøskred": l3("防雪崩", "Snow avalanche protection", "雪崩対策"), "Sikring mot jordskred": l3("防土崩", "Debris slide protection", "土砂崩れ対策") } },
+      { prop: "structure", label: l3("工法（原文）", "Structure (source)", "工法（原文）") },
+      { prop: "status", label: l3("狀態", "Status", "状態"), map: {
+        Ferdigstilt: l3("已完工", "Completed", "完成"), "Bygging startet": l3("施工中", "Under construction", "施工中"), "Ombygging/reparasjon planlagt": l3("計畫改建、修復", "Rebuild / repair planned", "改修予定"), "Under ombygging/reparasjon": l3("改建、修復中", "Being rebuilt / repaired", "改修中") } },
+      { prop: "built_year", label: l3("興建年", "Year built", "建設年"), kind: "year" },
+      { prop: "safety_class", label: l3("設計重現期（原文）", "Design return period (source)", "設計再現期間（原文）") },
+      ...KOMMUNE_FIELDS,
+    ],
+    legendNotes: [l3("NVE 登錄的設施，沒有畫出來不代表沒有防護；設施短，放大後才看得清楚", "Measures registered by NVE; absence here does not mean no protection. Structures are short, zoom in to see them", "NVE に登録された施設のみで、表示がないことは防護がないことを意味しない。短い施設が多く、拡大で見やすくなる")],
+    popupNotes: [], sourceOrg: "NVE — Sikringstiltak", sourceUrl: "https://kart.nve.no/enterprise/rest/services/Sikringstiltak3/MapServer",
+    license: NLOD1, fetchedAt: NO_FILL_FETCHED_AT, loading: loading("挪威防洪設施載入中", "Loading Norway flood protection", "ノルウェーの防護施設を読み込み中"),
+  },
+  {
+    key: "noOutdoorAreas", file: "no_outdoor_areas.pmtiles", sourceId: "no-outdoor-areas", srcMinzoom: 4, srcMaxzoom: 13, color: GREEN, count: 2_357,
+    parts: [{ id: "no-outdoor-areas-fill", sourceLayer: "areas", geom: "fill", minzoom: 4, cat: propGetter("value"), lowZoomHalo: { maxzoom: 10 } }],
+    cats: OUTDOOR_CATS,
+    title: { props: ["name"], fallback: l3("戶外遊憩地", "Recreation area", "野外レクリエーション地") },
+    fields: [
+      { prop: "value", label: l3("評等", "Rating", "評価"), map: {
+        SvaertViktigFriluftslivsomraade: l3("非常重要", "Very important", "非常に重要"), ViktigFriluftslivsomraade: l3("重要", "Important", "重要"), RegistrertFriluftslivsomraade: l3("已登錄", "Registered", "登録済み"), IkkeVerdisattFriluftslivsomraade: l3("未評等", "Not rated", "未評価") } },
+      { prop: "user_groups", label: l3("主要使用者", "Main users", "主な利用者"), map: { Regionalt: l3("區域", "Regional", "地域"), Lokalt: l3("在地", "Local", "地元"), Nasjonalt: l3("全國", "National", "全国") } },
+      { prop: "use_frequency", label: l3("使用頻率", "Use", "利用頻度"), map: { SvaertMye: l3("非常高", "Very high", "非常に高い"), Mye: l3("高", "High", "高い"), Lite: l3("低", "Low", "低い"), IkkeRegistrert: l3("未登錄", "Not registered", "未登録") } },
+      { prop: "public_transport", label: l3("大眾運輸可達", "Public transport access", "公共交通"), map: { "1": l3("有登錄", "Registered", "登録あり"), "0": l3("未登錄", "None registered", "登録なし") } },
+      ...KOMMUNE_FIELDS,
+    ],
+    legendNotes: [l3("國家出資取得或保障、開放大眾使用的海灘、湖岸、步道起點等；和自然保護區是不同制度", "Beaches, lakeshores, trailheads etc. secured with state funds for public use; a separate scheme from nature protection", "国費で確保し公開する海岸・湖岸・登山口など。自然保護区とは別の制度")],
+    popupNotes: [], sourceOrg: "Miljødirektoratet — Statlig sikra friluftslivsområder", sourceUrl: "https://kartkatalog.geonorge.no/metadata/e08ad2cb-3262-4a78-bc58-2f3b5c5ccfd2",
+    license: NLOD2, fetchedAt: NO_FILL_FETCHED_AT, loading: loading("挪威戶外遊憩地載入中", "Loading Norway recreation areas", "ノルウェーのレクリエーション地を読み込み中"),
+  },
+  {
+    key: "noSalmonFjords", file: "no_salmon_fjords.pmtiles", sourceId: "no-salmon-fjords", srcMinzoom: 3, srcMaxzoom: 13, color: CYAN, count: 42,
+    parts: [
+      { id: "no-salmon-fjords-fill", sourceLayer: "fjords", geom: "fill", minzoom: 3, cat: constGetter("salmon_fjord") },
+      { id: "no-salmon-ranching-fill", sourceLayer: "ranching", geom: "fill", minzoom: 4, cat: constGetter("sea_ranching"), lowZoomHalo: { maxzoom: 9 } },
+    ],
+    cats: SALMON_CATS,
+    title: { props: ["name"], fallback: l3("海洋放牧場址", "Sea ranching site", "海洋牧場") },
+    fields: [
+      { prop: "zone_kind", label: l3("類型", "Type", "種別"), map: { salmon_fjord: l3("國家鮭魚峽灣", "National salmon fjord", "国家サーモンフィヨルド"), sea_ranching: l3("海洋放牧場址", "Sea ranching site", "海洋牧場") } },
+      { prop: "area_km2", label: l3("面積", "Area", "面積"), kind: "area" },
+      { prop: "species", label: l3("物種", "Species", "種"), map: { Kamskjell: l3("扇貝", "Scallop", "ホタテ類"), Hummer: l3("龍蝦", "Lobster", "ロブスター"), "Blåskjell": l3("淡菜", "Blue mussel", "ムール貝") } },
+      { prop: "site_no", label: l3("場址編號", "Site no.", "サイト番号"), kind: "code" },
+    ],
+    legendNotes: [l3("國家鮭魚峽灣保護野生大西洋鮭，區內限制養殖；海洋放牧＝在海床放養貝類、龍蝦再捕撈", "National salmon fjords protect wild Atlantic salmon and restrict fish farming; sea ranching releases shellfish or lobster on the seabed for later harvest", "国家サーモンフィヨルドは野生のタイセイヨウサケを守り養殖を制限する。海洋牧場は貝やロブスターを海底に放流して後に漁獲する")],
+    popupNotes: [], sourceOrg: "Fiskeridirektoratet — Nasjonale laksefjorder, havbeitelokaliteter", sourceUrl: "https://gis.fiskeridir.no/server/rest/services/FiskeridirWFS/MapServer",
+    license: NLOD2, fetchedAt: NO_FILL_FETCHED_AT, opacity: 0.6, loading: loading("挪威鮭魚峽灣載入中", "Loading Norway salmon fjords", "ノルウェーのサーモンフィヨルドを読み込み中"),
+  },
+  statsSpec("noIncomeMedian", "no-income-median", "no-income-median-fill", "#feb078", stepGetter("income_median_nok_2024", [460_000, 480_000, 500_000, 520_000, 550_000]), INCOME_CATS,
+    l3("17 歲以上居民毛所得中位數，2024", "Median gross income, residents 17+, 2024", "17 歳以上住民の総所得中央値、2024"),
+    [l3("稅前所得，不是家戶可支配所得；級距依挪威分布，與其他國家不可直接比色", "Income before tax, not household disposable income; classes follow the Norwegian distribution", "税引前所得で、世帯可処分所得ではない。区分はノルウェー内の分布")],
+    "table 05671", "https://www.ssb.no/statbank/table/05671", loading("挪威所得載入中", "Loading Norway income", "ノルウェーの所得を読み込み中")),
+  statsSpec("noHousingPrice", "no-housing-price", "no-housing-price-fill", "#f1605d", stepGetter("price_m2_nok", [18_000, 24_000, 30_000, 40_000, 55_000]), PRICE_CATS,
+    l3("每平方公尺成交均價，2025 Q4–2026 Q3", "Average sale price per m², 2025 Q4–2026 Q3", "1 m² 当たり平均取引価格、2025 Q4–2026 Q3"),
+    [l3("全部住宅型態依成交件數加權；141 個市鎮 SSB 沒有公布數值，標為未涵蓋", "All dwelling types weighted by number of sales; SSB publishes no value for 141 municipalities, shown as not covered", "全住宅種別を取引件数で加重。141 自治体は SSB が値を公表しておらず未収録")],
+    "table 14310", "https://www.ssb.no/statbank/table/14310", loading("挪威住宅均價載入中", "Loading Norway housing prices", "ノルウェーの住宅価格を読み込み中")),
+  statsSpec("noHousingStarts", "no-housing-starts", "no-housing-starts-fill", "#b73779", stepGetter("starts_per_1000", [0.5, 1.5, 2.5, 4, 8]), STARTS_CATS,
+    l3("每千人住宅動工戶數，2025", "Dwellings started per 1,000 people, 2025", "千人当たり住宅着工戸数、2025"),
+    [l3("動工戶數 ÷ 2026-01-01 人口；人口少的市鎮一個建案就會讓數值大幅變動", "Dwellings started ÷ population on 1 Jan 2026; in small municipalities a single project can move the rate a lot", "着工戸数 ÷ 2026-01-01 人口。人口の少ない自治体では一件の事業で大きく変動する")],
+    "table 05940", "https://www.ssb.no/statbank/table/05940", loading("挪威住宅動工載入中", "Loading Norway housing starts", "ノルウェーの住宅着工を読み込み中")),
+  statsSpec("noCentrality", "no-centrality", "no-centrality-fill", "#7b2382", propGetter("centrality"), CENTRALITY_CATS,
+    l3("SSB 中心性分類 2020", "SSB centrality classification 2020", "SSB 中心性分類 2020"),
+    [l3("依居民在 90 分鐘內可到達的工作與服務數量分 6 級；2020 年分類對應到現行市鎮", "Six levels based on jobs and services residents can reach within 90 minutes; the 2020 classification mapped to current municipalities", "住民が 90 分以内に到達できる雇用とサービスの数による 6 段階。2020 年分類を現行自治体に対応")],
+    "Sentralitet 2020", "https://www.ssb.no/klass/klassifikasjoner/128", loading("挪威中心性載入中", "Loading Norway centrality", "ノルウェーの中心性を読み込み中")),
 ];
 /** 類別多選選項（zh 標籤；layerParamsSpec 用）。 */
 export const noCatOptions = (spec: PhLayerSpec<string>): { value: string; label: string }[] =>
@@ -761,6 +1073,6 @@ export const NO_SPEC_BY_KEY: Readonly<Record<NoDataKey, NoLayerSpec>> = Object.f
 const st = (t: string | L3) => (typeof t === "string" ? t : { "zh-TW": t.zh, en: t.en, ja: t.ja });
 /** 挪威各層來源表；layerSourceInfo.data.ts 展開進總表。 */
 export const NO_SOURCE_INFO: Record<string, LayerSourceInfo> = Object.fromEntries(NO_DATA_SPECS.map((sp) => [sp.key, {
-  org: st(sp.sourceOrg), license: st(sp.license), url: sp.sourceUrl, asOf: NO_FETCHED_AT,
+  org: st(sp.sourceOrg), license: st(sp.license), url: sp.sourceUrl, asOf: sp.fetchedAt,
   ...(sp.sourceNotes?.length ? { notes: sp.sourceNotes.map((n) => st(n) as never) } : {}), from: "popup",
 } satisfies LayerSourceInfo]));
