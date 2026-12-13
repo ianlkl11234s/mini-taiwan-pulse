@@ -1,7 +1,7 @@
 // 芬蘭國家包：hosts.tsx（2026-12-05；比照奧地利國家包）。
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
 import type { LayerHookEntry } from "../../layers/layerHookRegistry";
-import { FiAccommodationOsmHost, FiAdminBoundariesHost, FiAggregateDepositsHost, FiAirportsHost, FiAnimalCareOsmHost, FiBathingWatersHost, FiBridgesTunnelsHost, FiCareHomesOsmHost, FiChildcareOsmHost, FiEarthquakesHost, FiFinancePostOsmHost, FiFireStationsOsmHost, FiFuelStationsOsmHost, FiHealthFacilitiesHost, FiHeritageHost, FiHydroStationsHost, FiIndustrialOsmHost, FiJusticeOsmHost, FiLibrariesHost, FiMarineStationsHost, FiMaritimeZonesHost, FiOffshoreWindHost, FiParksOsmHost, FiPipelinesOsmHost, FiPoliceOsmHost, FiPopulationGridHost, FiPopulationHost, FiPostalAreasHost, FiPostglacialLandslidesHost, FiPowerGridOsmHost, FiPowerPlantsJrcHost, FiProtectedAreasHost, FiProtectedAreasOsmHost, FiRailwaysHost, FiRecyclingOsmHost, FiRiverNetworkHost, FiRoadsHost, FiSchoolsHost, FiSportsSitesHost, FiTelecomTowersOsmHost, FiUrbanAreasHost, FiUrbanRuralClassHost, FiWastewaterPlantsHost, FiWaterMonitoringHost, FiWaterworksOsmHost, FiWeatherStationsHost, FiWindChargingOsmHost, FiWorshipOsmHost } from "./finlandHosts";
+import { FiAccommodationOsmHost, FiAdminBoundariesHost, FiAggregateDepositsHost, FiAirportsHost, FiAnimalCareOsmHost, FiBathingWatersHost, FiBridgesTunnelsHost, FiBusStopsHost, FiCareHomesOsmHost, FiChildcareOsmHost, FiDamsOsmHost, FiEarthquakesHost, FiFairwaysHost, FiFerriesOsmHost, FiFinancePostOsmHost, FiFireStationsOsmHost, FiFuelStationsOsmHost, FiGroundwaterAreasHost, FiHealthFacilitiesHost, FiHeritageHost, FiHousingPriceHost, FiHydroStationsHost, FiIndustrialOsmHost, FiJusticeOsmHost, FiLibrariesHost, FiMarineStationsHost, FiMaritimeTrafficHost, FiMaritimeZonesHost, FiMedicalOsmHost, FiNavLightsHost, FiNavMarksHost, FiNetMigrationHost, FiOffshoreWindHost, FiOutdoorRoutesHost, FiParksOsmHost, FiPipelinesOsmHost, FiPoliceOsmHost, FiPopulationGridHost, FiPopulationHost, FiPortsHost, FiPostalAreasHost, FiPostglacialFaultsHost, FiPostglacialLandslidesHost, FiPowerGridOsmHost, FiPowerPlantsJrcHost, FiPowerPlantsOsmHost, FiProtectedAreasHost, FiProtectedAreasOsmHost, FiQuaysHost, FiRailwaysHost, FiRecyclingOsmHost, FiRiverNetworkHost, FiRoadsHost, FiSchoolsHost, FiSportsSitesHost, FiTelecomTowersOsmHost, FiTrafficSignalsHost, FiUnemploymentHost, FiUrbanAreasHost, FiUrbanRuralClassHost, FiVacantDwellingsHost, FiWastewaterPlantsHost, FiWaterMonitoringHost, FiWaterRestrictionsHost, FiWaterworksOsmHost, FiWeatherStationsHost, FiWindChargingOsmHost, FiWorshipOsmHost } from "./finlandHosts";
 
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("FI", n)。 */
 export const FI_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry[]>> = {
@@ -55,6 +55,27 @@ export const FI_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry
   { id: "useFiAggregateDepositsLayer", keys: ["fiAggregateDeposits"], Host: FiAggregateDepositsHost },
   { id: "useFiHeritageLayer", keys: ["fiHeritage"], Host: FiHeritageHost },
   { id: "useFiLibrariesLayer", keys: ["fiLibraries"], Host: FiLibrariesHost },
+  // 補洞（2026-12-14，20 層）
+  { id: "useFiPortsLayer", keys: ["fiPorts"], Host: FiPortsHost },
+  { id: "useFiFairwaysLayer", keys: ["fiFairways"], Host: FiFairwaysHost },
+  { id: "useFiNavLightsLayer", keys: ["fiNavLights"], Host: FiNavLightsHost },
+  { id: "useFiNavMarksLayer", keys: ["fiNavMarks"], Host: FiNavMarksHost },
+  { id: "useFiQuaysLayer", keys: ["fiQuays"], Host: FiQuaysHost },
+  { id: "useFiFerriesOsmLayer", keys: ["fiFerriesOsm"], Host: FiFerriesOsmHost },
+  { id: "useFiWaterRestrictionsLayer", keys: ["fiWaterRestrictions"], Host: FiWaterRestrictionsHost },
+  { id: "useFiMaritimeTrafficLayer", keys: ["fiMaritimeTraffic"], Host: FiMaritimeTrafficHost },
+  { id: "useFiBusStopsLayer", keys: ["fiBusStops"], Host: FiBusStopsHost },
+  { id: "useFiTrafficSignalsLayer", keys: ["fiTrafficSignals"], Host: FiTrafficSignalsHost },
+  { id: "useFiOutdoorRoutesLayer", keys: ["fiOutdoorRoutes"], Host: FiOutdoorRoutesHost },
+  { id: "useFiPostglacialFaultsLayer", keys: ["fiPostglacialFaults"], Host: FiPostglacialFaultsHost },
+  { id: "useFiGroundwaterAreasLayer", keys: ["fiGroundwaterAreas"], Host: FiGroundwaterAreasHost },
+  { id: "useFiMedicalOsmLayer", keys: ["fiMedicalOsm"], Host: FiMedicalOsmHost },
+  { id: "useFiPowerPlantsOsmLayer", keys: ["fiPowerPlantsOsm"], Host: FiPowerPlantsOsmHost },
+  { id: "useFiDamsOsmLayer", keys: ["fiDamsOsm"], Host: FiDamsOsmHost },
+  { id: "useFiUnemploymentLayer", keys: ["fiUnemployment"], Host: FiUnemploymentHost },
+  { id: "useFiHousingPriceLayer", keys: ["fiHousingPrice"], Host: FiHousingPriceHost },
+  { id: "useFiNetMigrationLayer", keys: ["fiNetMigration"], Host: FiNetMigrationHost },
+  { id: "useFiVacantDwellingsLayer", keys: ["fiVacantDwellings"], Host: FiVacantDwellingsHost },
   ],
   // <codemod:append FI_PACK_HOST_SLOTS>
 };

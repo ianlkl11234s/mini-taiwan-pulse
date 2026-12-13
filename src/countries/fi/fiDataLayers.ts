@@ -253,6 +253,55 @@ const WORSHIP_MAP: Readonly<Record<string, string>> = {
 };
 const CARE_MAP: Readonly<Record<string, string>> = { nursing_home: "nursing", assisted_living: "assisted", group_home: "group" };
 
+// ═════════════════════════ 補洞（2026-12-14）共用 ═════════════════════════
+
+export const FI_FILL_AT = "2026-12-14";
+const YES_NO: Readonly<Record<string, L3>> = { yes: l3("有", "Yes", "あり"), no: l3("無", "No", "なし") };
+const GOOD_BAD: Readonly<Record<string, L3>> = { "Hyvä": l3("良好", "Good", "良好"), Huono: l3("不良", "Poor", "不良") };
+const NOT_NAV = l3("來源註明不可用於航行", "The source states the data must not be used for navigation", "出典は航海用途に使用できないと明記");
+const DIGIROAD_STOP = l3("Digiroad 在 Väylä 的版本自 2026-09-18 起停更（業務移交 Fintraffic）", "The Väylä copy of Digiroad stopped updating on 2026-09-18 (handed over to Fintraffic)", "Väylä 版 Digiroad は 2026-09-18 で更新停止（Fintraffic へ移管）");
+const MK: PhField = { prop: "mk_name", label: l3("區（maakunta）", "Region", "県（maakunta）"), unlessSameAs: "ku_name" };
+const NAV_TYPE: PhField = { prop: "type", label: l3("類型", "Type", "種別"), map: {
+  Merimajakka: l3("海上燈塔", "Lighthouse", "灯台"), Tunnusmajakka: l3("識別塔（陸標）", "Landmark beacon", "陸標塔"), Sektoriloisto: l3("扇形燈", "Sector light", "分弧灯"),
+  Suuntaloisto: l3("導向燈", "Directional light", "指向灯"), Linjamerkki: l3("疊標", "Leading mark", "導標"), Viitta: l3("立標浮標（viitta）", "Spar buoy", "棒状浮標（viitta）"),
+  Poiju: l3("浮標", "Buoy", "ブイ"), Reunamerkki: l3("航道邊緣標", "Edge mark", "航路縁標"), Apuloisto: l3("輔助燈", "Auxiliary light", "補助灯"),
+  Tutkamerkki: l3("雷達標", "Radar mark", "レーダー標識"), Kummeli: l3("石堆標", "Cairn (kummeli)", "石積み標"), "Muu merkki": l3("其他", "Other mark", "その他"),
+} };
+const NAV_FIELDS: readonly PhField[] = [
+  { prop: "number", label: l3("航標編號", "Device number", "標識番号"), kind: "code" },
+  { prop: "fairway", label: l3("所屬水道", "Fairway", "所属航路") },
+  { prop: "location", label: l3("位置說明（原文）", "Location (original)", "位置の説明（原文）") },
+  { prop: "owner", label: l3("管理者", "Owner", "管理者") },
+  ...KU_FIELDS,
+];
+const NAV_MARK_MAP: Readonly<Record<string, L3>> = {
+  port: l3("左側標", "Port-hand", "左舷標識"), starboard: l3("右側標", "Starboard-hand", "右舷標識"), north: l3("北方位標", "North cardinal", "北方位標識"), south: l3("南方位標", "South cardinal", "南方位標識"),
+  west: l3("西方位標", "West cardinal", "西方位標識"), east: l3("東方位標", "East cardinal", "東方位標識"), isolated: l3("孤立危險標", "Isolated danger", "孤立障害標識"),
+  safe: l3("安全水域標", "Safe water", "安全水域標識"), special: l3("特殊標", "Special mark", "特殊標識"),
+};
+const NAV_MARK_CAT: Readonly<Record<string, string>> = { port: "port", starboard: "starboard", north: "cardinal", south: "cardinal", west: "cardinal", east: "cardinal" };
+/** 有標示意義（側面、方位）先照意義分，其餘看構造（疊標、石堆標）。 */
+const NAV_MARK_GETTER: PhCatGetter = {
+  expr: ["match", ["to-string", ["coalesce", ["get", "mark"], ""]], ...Object.entries(NAV_MARK_CAT).flat(),
+    ["match", ["to-string", ["coalesce", ["get", "type"], ""]], "Linjamerkki", "leading", "Kummeli", "cairn", "other"]],
+  js: (p) => NAV_MARK_CAT[str(p.mark)] ?? ({ Linjamerkki: "leading", Kummeli: "cairn" } as Record<string, string>)[str(p.type)] ?? "other",
+};
+const RULE: Readonly<Record<string, L3>> = {
+  speed: l3("速限", "Speed limit", "速度制限"), wave: l3("禁止興波", "No wake", "引き波禁止"), motor: l3("禁用動力船", "No motor vessels", "動力船禁止"), jetski: l3("禁水上摩托車", "No jet skis", "水上バイク禁止"),
+  waterski: l3("禁滑水", "No water-skiing", "水上スキー禁止"), windsurf: l3("禁風浪板", "No windsurfing", "ウインドサーフィン禁止"), anchor: l3("禁錨", "No anchoring", "錨泊禁止"),
+  mooring: l3("禁繫泊", "No mooring", "係留禁止"), power: l3("馬力限制", "Engine-power limit", "出力制限"),
+};
+/** 來源的限制代碼組合（逗號分隔）→ 彈窗文字。 */
+const RULE_MAP: Readonly<Record<string, L3>> = Object.fromEntries(
+  ["speed", "motor", "speed,wave", "wave", "jetski", "speed,motor", "anchor", "speed,jetski", "motor,power", "speed,jetski,waterski", "jetski,motor", "jetski,waterski", "windsurf,jetski,motor",
+    "speed,wave,anchor", "mooring", "anchor,mooring", "wave,motor", "jetski,motor,waterski", "windsurf,motor", "motor,waterski"].map((k) => {
+    const r = k.split(",").map((x) => RULE[x]!);
+    return [k, l3(r.map((x) => x.zh).join("、"), r.map((x) => x.en).join(", "), r.map((x) => x.ja).join("、"))];
+  }));
+const STAT_NODATA = idc("nodata", FI_NOT_COVERED_COLOR, "來源無資料（不是 0）", "No data in the source (not zero)", "出典にデータなし（0 ではない）");
+const statCats = (labels: readonly [string, string, string, string, string, string]): readonly PhCat[] => [...labels.map((t, i) => idc(BANDS6[i]!, POP_COLORS[i]!, t, t, t)), STAT_NODATA];
+const NO_STAT = (prop: string): PhNote => ({ text: l3("來源沒有公布這個市鎮的數字（不是 0）", "The source publishes no figure for this municipality (not zero)", "この自治体の数値は出典で非公表（0 ではない）"), when: (p) => p[prop] == null });
+
 // ═════════════════════════ 規格 ═════════════════════════
 
 export const FI_DATA_SPECS: readonly FiLayerSpec[] = [
@@ -1084,6 +1133,457 @@ export const FI_DATA_SPECS: readonly FiLayerSpec[] = [
     popupNotes: [NEAREST], sourceOrg: "Kirjastot.fi — Kirkanta API v4", sourceUrl: "https://api.kirjastot.fi/",
     license: UNSTATED, fetchedAt: FI_FETCHED_AT, loading: loading("圖書館", "libraries", "図書館"),
   },
+  // ═════════ 補洞（2026-12-14）：次要來源漏上的海事層與清單高信心項，共 20 層 ═════════
+  {
+    key: "fiPorts", file: "fi_ports.pmtiles", sourceId: "fi-ports", srcMinzoom: 3, srcMaxzoom: 14, color: AMBER, count: 174,
+    parts: [point("fi-ports-circle", "ports", 3, mapGetter("position", { area: "area", approx: "approx" }))],
+    cats: [
+      idc("area", AMBER, "港區", "Port area", "港区", { radius: 6 }),
+      idc("approx", GREY, "港口（只有概略位置）", "Port (approximate position only)", "港（概略位置のみ）", { radius: 5 }),
+    ],
+    title: { props: ["name", "port"], fallback: l3("港口", "Port", "港") },
+    fields: [
+      { prop: "port", label: l3("所屬港口", "Port", "所属港"), unlessSameAs: "name" },
+      { prop: "locode", label: l3("UN/LOCODE", "UN/LOCODE", "UN/LOCODE"), kind: "code" },
+      { prop: "berths", label: l3("登錄泊位數", "Registered berths", "登録バース数"), kind: "num" },
+      ...KU_FIELDS,
+    ],
+    legendNotes: [
+      l3("Portnet 船舶申報系統的港區 169 處，另有 5 個港口沒有港區座標，改用 UN/LOCODE 座標（奧蘭不含）", "169 port areas from the Portnet vessel-reporting system, plus 5 ports without area coordinates shown at their UN/LOCODE position (Åland excluded)", "船舶届出システム Portnet の港区 169 か所。港区座標のない 5 港は UN/LOCODE の座標で表示（オーランド除く）"),
+      l3("灰點是角分精度的概略位置，可能偏離碼頭 1–2 km；名冊最後更新 2022-08-12", "Grey dots are rounded to arc-minutes and may be 1–2 km off the quay; register last updated 2022-08-12", "灰色の点は分単位の概略位置で、岸壁から 1〜2 km ずれることがある。名簿の最終更新は 2022-08-12"),
+    ],
+    popupNotes: [
+      { text: l3("概略位置（UN/LOCODE 角分座標），不是碼頭實際位置", "Approximate position (UN/LOCODE, arc-minute precision), not the actual quay", "概略位置（UN/LOCODE の分単位座標）。実際の岸壁の位置ではない"), when: (p) => str(p.position) === "approx" },
+      { text: l3("泊位數：來源無資料", "Berths: no data in the source", "バース数：出典にデータなし"), when: (p) => p.berths == null },
+    ],
+    sourceOrg: "Fintraffic／Digitraffic — Portnet port-call v1 ports", sourceUrl: "https://www.digitraffic.fi/meriliikenne/",
+    license: CCBY4, fetchedAt: FI_FILL_AT, opacity: 0.95, loading: loading("港口", "ports", "港"),
+  },
+  {
+    key: "fiFairways", file: "fi_fairways.pmtiles", sourceId: "fi-fairways", srcMinzoom: 3, srcMaxzoom: 13, color: CYAN, count: 1_817,
+    parts: [line("fi-fairways-line", "fairways", 3, mapGetter("class", { 1: "vl1", 2: "vl2", 3: "vl3", 4: "vl4", 5: "vl5", 6: "vl6" }), {
+      lineWidth: { vl1: [2.2, 3.4], vl2: [1.8, 2.8], vl3: [1.2, 2.2], vl4: [1.4, 2.4], vl5: [0.8, 1.8], vl6: [0.7, 1.6] },
+    })],
+    cats: [
+      idc("vl1", CYAN, "VL1 商船主航道", "VL1 Main merchant-shipping fairway", "VL1 商船主航路"),
+      idc("vl2", BLUE, "VL2 商船航道", "VL2 Merchant-shipping fairway", "VL2 商船航路"),
+      idc("vl3", TEAL, "VL3 淺水商用航道", "VL3 Shallow commercial fairway", "VL3 浅水の業務用航路"),
+      idc("vl4", VIOLET, "VL4 遊艇主航道", "VL4 Trunk boating fairway", "VL4 プレジャーボート幹線航路"),
+      idc("vl5", GREEN, "VL5 地方船艇航道", "VL5 Local boating fairway", "VL5 地域のボート航路"),
+      idc("vl6", GREY, "VL6 船艇路線", "VL6 Boating route", "VL6 ボートルート"),
+    ],
+    title: { props: ["name"], fallback: l3("水道", "Fairway", "航路") },
+    fields: [
+      { prop: "name_sv", label: l3("瑞典語名", "Swedish name", "スウェーデン語名"), unlessSameAs: "name" },
+      { prop: "number", label: l3("航道編號", "Fairway number", "航路番号"), kind: "code" },
+      { prop: "waters", label: l3("水域", "Waters", "水域"), map: { sea: l3("海上", "Sea", "海"), inland: l3("湖泊、河川", "Lakes and rivers", "湖・河川") } },
+      { prop: "draught_m", label: l3("設計吃水", "Design draught", "設計喫水"), kind: "num", digits: 1, unit: "m" },
+      { prop: "lit", label: l3("航標照明", "Lit", "航路標識の照明"), map: YES_NO },
+      { prop: "owner", label: l3("管理者", "Owner", "管理者") },
+      ...KU_FIELDS,
+    ],
+    legendNotes: [
+      l3("Väylä 登錄的官方水道 1,817 條，含海上 955、湖泊與河川 862（奧蘭不含；33 條登記列沒有線形，未畫）", "1,817 official fairways registered by Väylä: 955 at sea and 862 on lakes and rivers (Åland excluded; 33 register entries have no geometry and are not drawn)", "Väylä 登録の公式航路 1,817 本（海 955、湖・河川 862。オーランド除く。線形のない登録 33 件は未表示）"),
+      NOT_NAV,
+    ],
+    popupNotes: [{ text: l3("設計吃水：來源無資料", "Design draught: no data in the source", "設計喫水：出典にデータなし"), when: (p) => p.draught_m == null }],
+    sourceOrg: `${VAYLA} — vesiväylät`, sourceUrl: VAYLA_URL,
+    license: CCBY4, fetchedAt: FI_FILL_AT, opacity: 0.9, loading: loading("水道", "fairways", "航路"),
+  },
+  {
+    key: "fiNavLights", file: "fi_nav_aids.pmtiles", sourceId: "fi-nav-lights", srcMinzoom: 3, srcMaxzoom: 14, color: ORANGE, count: 4_462,
+    parts: [point("fi-nav-lights-circle", "lights", 3, mapGetter("type", {
+      Merimajakka: "major", Tunnusmajakka: "major", Sektoriloisto: "sector", Suuntaloisto: "sector", Linjamerkki: "leading", Viitta: "floating", Poiju: "floating",
+    }), { small: true })],
+    cats: [
+      idc("major", ORANGE, "海上燈塔", "Lighthouse", "灯台", { radius: 7 }),
+      idc("sector", MAGENTA, "扇形燈、導向燈", "Sector or directional light", "分弧灯・指向灯", { radius: 4 }),
+      idc("leading", "#b8de29", "疊標燈（導線）", "Leading light", "導灯"),
+      idc("floating", "#dea6c6", "有燈浮標與立標", "Lit buoy or spar", "灯付きブイ・浮標"),
+    ],
+    otherColor: "#91862d", otherLabel: l3("輔助燈與其他", "Auxiliary light and other", "補助灯・その他"),
+    title: { props: ["name"], fallback: l3("燈標", "Navigation light", "航路標識灯") },
+    fields: [
+      NAV_TYPE,
+      { prop: "character", label: l3("燈質（國際縮寫）", "Light character", "灯質（国際略記）") },
+      { prop: "range_nm", label: l3("光達距離", "Nominal range", "光達距離"), kind: "num", digits: 1, unit: l3("浬", "nm", "海里") },
+      { prop: "height_m", label: l3("燈高（水面起）", "Height above water", "灯高（水面上）"), kind: "num", digits: 1, unit: "m" },
+      { prop: "racon", label: l3("雷達信標", "Radar beacon (racon)", "レーダービーコン"), map: YES_NO },
+      ...NAV_FIELDS,
+    ],
+    legendNotes: [
+      l3("有燈的航標 4,462 座，其中海上燈塔 42 座；同一座有兩盞燈時取光達距離較長者（奧蘭不含）", "4,462 lit aids to navigation, 42 of them lighthouses; where a structure has two lights the longer-range one is shown (Åland excluded)", "灯のある航路標識 4,462 基（うち灯台 42 基）。1 基に 2 灯ある場合は光達距離の長い方（オーランド除く）"),
+      NOT_NAV,
+    ],
+    popupNotes: [{ text: l3("光達距離：來源無資料", "Nominal range: no data in the source", "光達距離：出典にデータなし"), when: (p) => p.range_nm == null }, NEAREST],
+    sourceOrg: `${VAYLA} — turvalaitteet、loistot`, sourceUrl: VAYLA_URL,
+    license: CCBY4, fetchedAt: FI_FILL_AT, opacity: 0.9, loading: loading("燈塔與燈標", "lighthouses and lights", "灯台・灯標"),
+  },
+  {
+    key: "fiNavMarks", file: "fi_nav_aids.pmtiles", sourceId: "fi-nav-marks", srcMinzoom: 4, srcMaxzoom: 14, color: GREEN, count: 28_978,
+    parts: [point("fi-nav-marks-circle", "marks", 4, NAV_MARK_GETTER, { small: true })],
+    cats: [
+      idc("port", ORANGE, "左側標（紅）", "Port-hand mark (red)", "左舷標識（赤）"),
+      idc("starboard", GREEN, "右側標（綠）", "Starboard-hand mark (green)", "右舷標識（緑）"),
+      idc("cardinal", AMBER, "方位標（黃黑）", "Cardinal mark (yellow–black)", "方位標識（黄黒）"),
+      idc("leading", MAGENTA, "疊標（導線用）", "Leading mark", "導標"),
+      idc("cairn", "#dea6c6", "石堆標（kummeli）", "Cairn or painted mark (kummeli)", "石積み標（kummeli）"),
+    ],
+    otherColor: GREY, otherLabel: l3("安全水域、特殊、雷達標等", "Safe water, special, radar marks, etc.", "安全水域・特殊・レーダー標識など"),
+    title: { props: ["name"], fallback: l3("航標", "Navigation mark", "航路標識") },
+    fields: [NAV_TYPE, { prop: "mark", label: l3("標示意義", "Meaning", "標識の意味"), map: NAV_MARK_MAP }, ...NAV_FIELDS],
+    legendNotes: [
+      l3("無燈的浮標、立標、疊標與石堆標 28,978 座，拉遠只顯示部分點（奧蘭不含）；有燈的在「燈塔與燈標」層", "28,978 unlit buoys, spars, leading marks and cairns, thinned when zoomed out (Åland excluded); lit ones are in the lights layer", "灯のない浮標・立標・導標・石積み標 28,978 基。縮小時は一部のみ表示（オーランド除く）。灯付きは「灯台・灯標」レイヤー"),
+      l3("左右側與方位依塗色判讀（IALA A 區：進港時左紅右綠）", "Lateral and cardinal meaning read from the mark's colours (IALA region A: red to port when entering)", "側面・方位の意味は塗色から判読（IALA A 海域：入港時に左が赤、右が緑）"),
+      NOT_NAV,
+    ],
+    popupNotes: [NEAREST],
+    sourceOrg: `${VAYLA} — turvalaitteet`, sourceUrl: VAYLA_URL,
+    license: CCBY4, fetchedAt: FI_FILL_AT, opacity: 0.75, loading: loading("浮標與立標", "buoys and marks", "浮標・立標"),
+  },
+  {
+    key: "fiQuays", file: "fi_quays.pmtiles", sourceId: "fi-quays", srcMinzoom: 4, srcMaxzoom: 14, color: "#dea6c6", count: 635,
+    parts: [point("fi-quays-circle", "quays", 4, mapGetter("kind", { waterway: "waterway", road_ferry: "road_ferry", commuter_ferry: "commuter_ferry" }))],
+    cats: [
+      idc("road_ferry", MAGENTA, "公路渡輪靠岸處", "Road-ferry landing", "道路フェリー着岸場"),
+      idc("commuter_ferry", ORANGE, "離島交通船碼頭", "Archipelago commuter-ferry quay", "離島連絡船の桟橋", { radius: 5 }),
+      idc("waterway", TEAL, "水道碼頭（國家）", "Waterway quay (state)", "航路の岸壁（国）"),
+    ],
+    otherColor: GREY, otherLabel: l3("其他（多為市鎮的小船碼頭）", "Other (mostly municipal small-boat quays)", "その他（多くは自治体の小型船桟橋）"),
+    title: { props: ["name", "code"], fallback: l3("碼頭", "Quay", "岸壁") },
+    fields: [
+      { prop: "owner", label: l3("所有者", "Owner", "所有者") },
+      { prop: "maintainer", label: l3("維護者", "Maintainer", "維持管理者"), unlessSameAs: "owner" },
+      { prop: "structure", label: l3("構造（原文）", "Structure (original)", "構造（原文）") },
+      { prop: "status", label: l3("狀態", "Status", "状態"), map: { in_use: l3("使用中", "In use", "供用中"), closed: l3("停止使用", "Traffic discontinued", "使用停止") } },
+      ...KU_FIELDS,
+    ],
+    legendNotes: [l3("Väylä 構造物登記簿的碼頭 635 處（公路渡輪 157、離島交通船 32、水道 171）；只有登錄在案的公有碼頭，不是全部碼頭", "635 quays in Väylä's structure register (157 road-ferry, 32 commuter-ferry, 171 waterway); registered public quays only, not every quay", "Väylä 構造物台帳の岸壁・桟橋 635 か所（道路フェリー 157、離島連絡船 32、航路 171）。台帳にある公有施設のみ")],
+    popupNotes: [NEAREST], sourceOrg: `${VAYLA} — taitorakennerekisteri, laiturit`, sourceUrl: VAYLA_URL,
+    license: CCBY4, fetchedAt: FI_FILL_AT, loading: loading("碼頭", "quays", "岸壁・桟橋"),
+  },
+  {
+    key: "fiFerriesOsm", file: "fi_ferry_routes_osm.pmtiles", sourceId: "fi-ferries-osm", srcMinzoom: 3, srcMaxzoom: 14, color: VIOLET, count: 780,
+    parts: [
+      line("fi-ferries-osm-routes-line", "routes", 3, mapGetter("kind", { cable: "cable", car: "car", foot: "foot", intl: "intl" }), {
+        lineWidth: { intl: [1.6, 2.6], car: [1.8, 3], cable: [2.4, 4], foot: [1.4, 2.4], other: [1.2, 2.2] },
+      }),
+      point("fi-ferries-osm-terminals-circle", "terminals", 4, constGetter("terminal"), { small: true }),
+    ],
+    cats: [
+      idc("intl", MAGENTA, "國際客輪", "International ferry", "国際フェリー", { parts: ["fi-ferries-osm-routes-line"] }),
+      idc("car", AMBER, "可載車渡輪", "Car ferry", "車両航送フェリー", { parts: ["fi-ferries-osm-routes-line"] }),
+      idc("cable", ORANGE, "公路渡船（lossi、lautta）", "Road ferry or cable ferry (lossi)", "道路渡船（lossi）", { parts: ["fi-ferries-osm-routes-line"] }),
+      idc("foot", TEAL, "只載人", "Passengers only", "旅客のみ", { parts: ["fi-ferries-osm-routes-line"] }),
+      idc("terminal", VIOLET, "渡輪碼頭", "Ferry terminal", "フェリー乗り場", { parts: ["fi-ferries-osm-terminals-circle"] }),
+    ],
+    otherColor: GREY, otherLabel: l3("未標載車或載人", "Vehicle access not tagged", "車両可否の記載なし"),
+    title: { props: ["name", "ref"], fallback: l3("渡輪", "Ferry", "フェリー") },
+    fields: [
+      OP,
+      { prop: "network", label: l3("路網", "Network", "路線網"), unlessSameAs: "operator" },
+      { prop: "duration", label: l3("航程（時:分）", "Duration (h:min)", "所要時間（時:分）") },
+      { prop: "cars", label: l3("載車", "Vehicles", "車両"), map: YES_NO },
+      ...KU_FIELDS,
+    ],
+    legendNotes: [
+      l3("OpenStreetMap 渡輪航線 394 條與碼頭 386 處（奧蘭境內不含）；國際航線在資料範圍外被截斷，沒有時刻", "394 ferry routes and 386 terminals from OpenStreetMap (routes within Åland excluded); international routes are cut at the extract boundary; no timetables", "OpenStreetMap のフェリー航路 394 本と乗り場 386 か所（オーランド域内除く）。国際航路は抽出範囲の外で途切れる。時刻表なし"),
+      OSM_SPARSE,
+    ],
+    popupNotes: [{ text: l3("營運者：OSM 未標", "Operator: not tagged in OSM", "運営者：OSM に記載なし"), when: (p) => p.operator == null }],
+    sourceOrg: OSM, sourceUrl: OSM_URL, license: ODBL, fetchedAt: FI_FETCHED_AT, opacity: 0.9, loading: loading("渡輪航線", "ferry routes", "フェリー航路"),
+  },
+  {
+    key: "fiWaterRestrictions", file: "fi_waterway_restrictions.pmtiles", sourceId: "fi-water-restrictions", srcMinzoom: 3, srcMaxzoom: 13, color: MAGENTA, count: 1_450,
+    parts: [fill("fi-water-restrictions-fill", "areas", 3, mapGetter("kind", { speed: "speed", speed_wave: "speed_wave", motor: "motor", wave: "wave", jetski: "jetski" }), { lowZoomHalo: { maxzoom: 9 } })],
+    cats: [
+      idc("speed", AMBER, "速限", "Speed limit", "速度制限"),
+      idc("speed_wave", ORANGE, "速限＋禁止興波", "Speed limit and no wake", "速度制限＋引き波禁止"),
+      idc("wave", TEAL, "禁止興波", "No wake", "引き波禁止"),
+      idc("motor", MAGENTA, "禁用動力船", "No motor vessels", "動力船禁止"),
+      idc("jetski", VIOLET, "禁水上摩托車", "No jet skis", "水上バイク禁止"),
+    ],
+    otherColor: GREY, otherLabel: l3("禁錨、禁繫泊、其他", "No anchoring, no mooring, other", "錨泊禁止・係留禁止・その他"),
+    title: { props: ["name"], fallback: l3("水域限制區", "Waterway restriction", "水域の規制区域") },
+    fields: [
+      { prop: "rules", label: l3("限制內容", "Restrictions", "規制内容"), map: RULE_MAP },
+      { prop: "speed_kmh", label: l3("速限", "Speed limit", "制限速度"), kind: "num", unit: "km/h" },
+      { prop: "valid_from", label: l3("生效日", "In force since", "発効日") },
+      { prop: "exception", label: l3("例外（原文）", "Exceptions (original)", "例外（原文）") },
+      { prop: "info", label: l3("適用期間與說明（原文）", "Period and details (original)", "適用期間・説明（原文）") },
+      ...KU_FIELDS,
+    ],
+    legendNotes: [
+      l3("速限與其他水上限制區 1,450 面（含速限 909、禁用動力船 410），湖泊與海岸都有；部分只在夏季或夜間適用，看彈窗原文", "1,450 speed-limit and other restriction areas on lakes and at sea (909 with speed limits, 410 motor-vessel bans); some apply only in summer or at night — see the popup", "速度制限など水上の規制区域 1,450 面（速度制限 909、動力船禁止 410）。湖と沿岸の両方。夏季や夜間のみの規制もある（ポップアップの原文を参照）"),
+      NOT_NAV,
+    ],
+    popupNotes: [{ text: l3("有速限規定，但來源沒有填速限值", "A speed limit applies but the source gives no value", "速度制限はあるが、出典に数値の記載なし"), when: (p) => str(p.rules).includes("speed") && p.speed_kmh == null }],
+    sourceOrg: `${VAYLA} — nopeusrajoitusalueet、muut rajoitusalueet`, sourceUrl: VAYLA_URL,
+    license: CCBY4, fetchedAt: FI_FILL_AT, opacity: 0.6, loading: loading("水域限制區", "waterway restrictions", "水域の規制区域"),
+  },
+  {
+    key: "fiMaritimeTraffic", file: "fi_maritime_traffic.pmtiles", sourceId: "fi-maritime-traffic", srcMinzoom: 2, srcMaxzoom: 14, color: TEAL, count: 59,
+    parts: [
+      line("fi-maritime-traffic-baseline-line", "baseline", 2, constGetter("baseline"), { lineWidth: { baseline: [1.6, 2.6] }, dashed: true }),
+      line("fi-maritime-traffic-vts-line", "vts", 2, constGetter("vts"), { lineWidth: { vts: [1.2, 2] } }),
+      point("fi-maritime-traffic-pilot-circle", "pilot", 3, constGetter("pilot")),
+      fill("fi-maritime-traffic-vts-fill", "vts", 2, constGetter("vts"), { fillOpacity: 0.2 }),
+    ],
+    cats: [
+      idc("baseline", AMBER, "領海直線基線", "Straight territorial-sea baseline", "領海の直線基線", { parts: ["fi-maritime-traffic-baseline-line"] }),
+      idc("vts", TEAL, "船舶交通服務區（VTS）", "Vessel traffic service area (VTS)", "船舶通航サービス区域（VTS）", { parts: ["fi-maritime-traffic-vts-line", "fi-maritime-traffic-vts-fill"] }),
+      idc("pilot", MAGENTA, "引水員登船點", "Pilot boarding place", "水先人乗船地点", { parts: ["fi-maritime-traffic-pilot-circle"], radius: 5 }),
+    ],
+    dashLabel: null,
+    title: { props: ["name"], fallback: l3("海上交通管理", "Maritime traffic management", "海上交通管理"), fallbackBy: { prop: "kind", map: { baseline: l3("領海直線基線", "Straight territorial-sea baseline", "領海の直線基線") } } },
+    fields: [
+      { prop: "vhf", label: l3("VHF 頻道", "VHF channel", "VHF チャンネル"), kind: "code" },
+      { prop: "identifier", label: l3("識別碼", "Identifier", "識別子"), kind: "code" },
+      { prop: "source_date", label: l3("來源日期（年月日）", "Source date (yyyymmdd)", "出典日（年月日）"), kind: "code" },
+    ],
+    legendNotes: [
+      l3("領海直線基線 3 段、船舶交通服務區 9 區、引水員登船點 47 處；領海與經濟海域範圍在「海域界線」層", "3 straight-baseline segments, 9 vessel traffic service areas and 47 pilot boarding places; the territorial sea and EEZ are in the maritime zones layer", "領海の直線基線 3 本、船舶通航サービス区域 9、水先人乗船地点 47。領海と排他的経済水域は「海域境界」レイヤー"),
+      NOT_NAV,
+    ],
+    popupNotes: [], sourceOrg: "Traficom — INSPIRE avoin（StraightTerritorialSeaBaseline、VTSArea、PilotBoardingPlace）", sourceUrl: "https://julkinen.traficom.fi/",
+    license: CCBY4, fetchedAt: FI_FILL_AT, opacity: 0.85, loading: loading("海上交通管理", "maritime traffic management", "海上交通管理"),
+  },
+  {
+    key: "fiBusStops", file: "fi_bus_stops.pmtiles", sourceId: "fi-bus-stops", srcMinzoom: 4, srcMaxzoom: 14, color: BLUE, count: 88_349,
+    parts: [point("fi-bus-stops-circle", "stops", 4, mapGetter("kind", { local: "local", tram: "tram", terminal: "terminal" }), { small: true })],
+    cats: [
+      idc("local", BLUE, "公車站", "Bus stop", "バス停"),
+      idc("tram", MAGENTA, "路面電車站", "Tram stop", "路面電車の停留所", { radius: 4 }),
+      idc("terminal", AMBER, "轉運站", "Terminal", "ターミナル", { radius: 6 }),
+    ],
+    title: { props: ["name", "name_sv"], fallback: l3("站牌", "Stop", "停留所") },
+    fields: [
+      { prop: "stop_id", label: l3("站牌代碼", "Stop code", "停留所コード"), kind: "code" },
+      { prop: "shelter", label: l3("候車亭", "Shelter", "上屋"), map: YES_NO },
+      { prop: "display", label: l3("電子時刻看板", "Electronic display", "電子時刻表示"), map: YES_NO },
+      { prop: "zone", label: l3("票價區", "Fare zone", "運賃ゾーン") },
+      { prop: "manager", label: l3("資料維護", "Maintained by", "データ管理"), map: { kunta: l3("市鎮", "Municipality", "自治体"), ely: l3("ELY 中心", "ELY Centre", "ELY センター"), hsl: l3("赫爾辛基區域交通局 HSL", "Helsinki Region Transport HSL", "ヘルシンキ地域交通局 HSL") } },
+      ...KU_FIELDS,
+    ],
+    legendNotes: [
+      l3("公車站 87,742、路面電車站 467、轉運站 140，拉遠只顯示部分點；已廢止與沒有站牌的虛擬站不含（奧蘭不含）", "87,742 bus stops, 467 tram stops and 140 terminals, thinned when zoomed out; closed and virtual stops excluded (Åland excluded)", "バス停 87,742・路面電車 467・ターミナル 140。縮小時は一部のみ表示。廃止・仮想停留所は除く（オーランド除く）"),
+      DIGIROAD_STOP,
+    ],
+    popupNotes: [{ text: l3("候車亭：來源無資料", "Shelter: no data in the source", "上屋：出典にデータなし"), when: (p) => p.shelter == null }],
+    sourceOrg: `${VAYLA} — Digiroad, joukkoliikenteen pysäkit`, sourceUrl: VAYLA_URL,
+    license: CCBY4, fetchedAt: FI_FILL_AT, opacity: 0.6, loading: loading("站牌", "bus and tram stops", "停留所"),
+  },
+  {
+    key: "fiTrafficSignals", file: "fi_traffic_signals.pmtiles", sourceId: "fi-traffic-signals", srcMinzoom: 4, srcMaxzoom: 14, color: AMBER, count: 8_143,
+    parts: [point("fi-traffic-signals-circle", "signals", 4, constGetter("signal"), { small: true })],
+    cats: one("signal", AMBER, "交通號誌", "Traffic signal", "交通信号"),
+    title: { props: ["ku_name"], fallback: l3("交通號誌", "Traffic signal", "交通信号") },
+    fields: [
+      { prop: "signal_id", label: l3("Digiroad 編號", "Digiroad ID", "Digiroad 番号"), kind: "code" },
+      { prop: "updated", label: l3("資料更新日", "Record updated", "データ更新日") },
+      { prop: "mk_name", label: l3("區（maakunta）", "Region", "県（maakunta）") },
+    ],
+    legendNotes: [
+      l3("號誌 8,143 點；同一路口常有多點，不是路口數。只有 89 個市鎮有登錄，沒有點不代表沒有號誌", "8,143 signal points; one junction often has several, so this is not a junction count. Only 89 municipalities have entries; no point does not mean no signals", "信号 8,143 点。1 交差点に複数点あることが多く、交差点数ではない。登録があるのは 89 自治体のみで、点がなくても信号がないとは限らない"),
+      DIGIROAD_STOP,
+    ],
+    popupNotes: [], sourceOrg: `${VAYLA} — Digiroad, liikennevalot`, sourceUrl: VAYLA_URL,
+    license: CCBY4, fetchedAt: FI_FILL_AT, opacity: 0.85, loading: loading("交通號誌", "traffic signals", "交通信号"),
+  },
+  {
+    key: "fiOutdoorRoutes", file: "fi_outdoor_routes.pmtiles", sourceId: "fi-outdoor-routes", srcMinzoom: 4, srcMaxzoom: 13, color: GREEN, count: 9_058,
+    parts: [line("fi-outdoor-routes-line", "routes", 4, mapGetter("kind", {
+      ski: "ski", fitness: "walk", walk: "walk", hike: "hike", nature: "hike", bike: "bike", mtb: "bike", snowmobile: "snowmobile", paddle: "paddle",
+    }), { lineWidth: { ski: [1, 2.2], walk: [1, 2.2], hike: [1.2, 2.4], bike: [1, 2.2], snowmobile: [1, 2], paddle: [1.2, 2.4], other: [1, 2] } })],
+    cats: [
+      idc("ski", CYAN, "滑雪道（越野）", "Cross-country ski track", "クロスカントリースキーコース"),
+      idc("walk", ORANGE, "健走、慢跑步道", "Jogging and walking route", "ジョギング・散策コース"),
+      idc("hike", GREEN, "健行、自然步道", "Hiking route and nature trail", "ハイキング・自然観察路"),
+      idc("bike", AMBER, "單車、越野單車路線", "Cycling and mountain-bike route", "サイクリング・MTB ルート"),
+      idc("snowmobile", VIOLET, "雪地摩托車道", "Snowmobile route", "スノーモービルルート"),
+      idc("paddle", BLUE, "划船、水上路線", "Canoe and water route", "カヌー・水上ルート"),
+    ],
+    otherColor: GREY, otherLabel: l3("多用途、馬、雪橇犬", "Multi-use, horse, sled dog", "多目的・乗馬・犬ぞり"),
+    title: { props: ["name"], fallback: l3("戶外路線", "Outdoor route", "野外ルート") },
+    fields: [
+      { prop: "type_fi", label: l3("類型（芬蘭語）", "Type (Finnish)", "種別（フィンランド語）") },
+      { prop: "type_en", label: l3("類型（LIPAS 英文）", "Type (LIPAS)", "種別（LIPAS 英語）") },
+      { prop: "length_km", label: l3("長度", "Length", "延長"), kind: "num", digits: 1, unit: "km" },
+      { prop: "lit_km", label: l3("有照明長度", "Lit length", "照明区間"), kind: "num", digits: 1, unit: "km" },
+      { prop: "free", label: l3("免費使用", "Free of charge", "無料利用"), map: YES_NO },
+      { prop: "status", label: l3("狀態", "Status", "状態"), map: { active: l3("開放", "In use", "利用可"), "out-of-service-temporarily": l3("暫停使用", "Temporarily out of service", "一時休止") } },
+      ...KU_FIELDS,
+    ],
+    legendNotes: [l3("LIPAS 戶外路線 9,058 條（滑雪 3,121、健走慢跑 2,127、健行自然 1,725、單車 787、雪地摩托車 802）；永久停用與規劃中不含", "9,058 outdoor routes from LIPAS (3,121 ski, 2,127 jogging/walking, 1,725 hiking/nature, 787 cycling, 802 snowmobile); permanently closed and planned routes excluded", "LIPAS の野外ルート 9,058 本（スキー 3,121、ジョギング・散策 2,127、ハイキング・自然 1,725、自転車 787、スノーモービル 802）。恒久休止・計画中は除く")],
+    popupNotes: [{ text: l3("長度：來源無資料", "Length: no data in the source", "延長：出典にデータなし"), when: (p) => p.length_km == null }],
+    sourceOrg: "Jyväskylän yliopisto — LIPAS API v2", sourceUrl: "https://www.lipas.fi/", license: CCBY4, fetchedAt: FI_FETCHED_AT, opacity: 0.85, loading: loading("戶外路線", "outdoor routes", "野外ルート"),
+  },
+  {
+    key: "fiPostglacialFaults", file: "fi_postglacial_faults.pmtiles", sourceId: "fi-postglacial-faults", srcMinzoom: 3, srcMaxzoom: 13, color: MAGENTA, count: 154,
+    parts: [line("fi-postglacial-faults-line", "faults", 3, mapGetter("reliability", { certain: "certain", probable: "probable", possible: "probable" }), { lineWidth: { certain: [2.6, 4], probable: [2.2, 3.4] } })],
+    cats: [
+      idc("certain", MAGENTA, "幾乎確定", "Almost certain", "ほぼ確実"),
+      idc("probable", AMBER, "可能", "Probable or possible", "可能性あり"),
+    ],
+    title: { props: ["name", "complex"], fallback: l3("冰後期斷層", "Postglacial fault", "後氷期断層") },
+    fields: [
+      { prop: "length_km", label: l3("線段長度", "Segment length", "区間の長さ"), kind: "num", digits: 1, unit: "km" },
+      { prop: "upthrown", label: l3("上升側（方位）", "Upthrown side", "隆起側（方位）"), kind: "code" },
+      { prop: "system", label: l3("斷層系統", "Fault system", "断層系") },
+      { prop: "gtk_id", label: l3("GTK 編號", "GTK ID", "GTK 番号"), kind: "code" },
+      { prop: "reference", label: l3("文獻", "Reference", "文献") },
+      ...KU_FIELDS,
+    ],
+    legendNotes: [l3("冰河退去後錯動過的斷層崖 154 段、共約 236 km，148 段在拉普蘭；不是全部斷層，也不是現在的地震危險度", "154 fault-scarp segments (about 236 km) that moved after deglaciation, 148 of them in Lapland; not all faults and not a present-day seismic-hazard map", "氷河後退後に動いた断層崖 154 区間・約 236 km（うちラップランド 148）。すべての断層ではなく、現在の地震危険度でもない")],
+    popupNotes: [], sourceOrg: `${GTK} — postglasiaalisiirrokset`, sourceUrl: GTK_URL,
+    license: UNSTATED, fetchedAt: FI_FILL_AT, opacity: 0.95, loading: loading("冰後期斷層", "postglacial faults", "後氷期断層"),
+  },
+  {
+    key: "fiGroundwaterAreas", file: "fi_groundwater_areas.pmtiles", sourceId: "fi-groundwater-areas", srcMinzoom: 4, srcMaxzoom: 13, color: BLUE, count: 4_382,
+    parts: [
+      line("fi-groundwater-areas-recharge-line", "recharge", 8, constGetter("recharge"), { lineWidth: { recharge: [0.8, 1.6] }, dashed: true }),
+      fill("fi-groundwater-areas-fill", "areas", 4, mapGetter("class", { 1: "c1", "1E": "c1", 2: "c2", "2E": "c2", E: "e" }), { lowZoomHalo: { maxzoom: 7 } }),
+    ],
+    cats: [
+      idc("c1", BLUE, "1 級：供水重要", "Class 1: important for water supply", "1 級：給水上重要", { parts: ["fi-groundwater-areas-fill"] }),
+      idc("c2", CYAN, "2 級：適合供水", "Class 2: suitable for water supply", "2 級：給水に適する", { parts: ["fi-groundwater-areas-fill"] }),
+      idc("e", GREEN, "E 級：地表生態系依賴", "Class E: groundwater-dependent ecosystem", "E 級：地表生態系が依存", { parts: ["fi-groundwater-areas-fill"] }),
+      idc("recharge", AMBER, "補注區界（z8 起）", "Recharge area boundary (from z8)", "涵養域の境界（z8 以上）", { parts: ["fi-groundwater-areas-recharge-line"] }),
+    ],
+    dashLabel: null,
+    title: { props: ["name", "code"], fallback: l3("地下水區", "Groundwater area", "地下水域") },
+    fields: [
+      { prop: "class", label: l3("分級", "Class", "区分"), kind: "code" },
+      { prop: "yield_m3d", label: l3("估計補注量", "Estimated recharge", "推定涵養量"), kind: "num", unit: l3("m³／日", "m³/day", "m³／日") },
+      { prop: "area_km2", label: l3("面積", "Area", "面積"), kind: "area" },
+      { prop: "chemical", label: l3("化學狀態", "Chemical status", "化学的状態"), map: GOOD_BAD },
+      { prop: "quantity", label: l3("水量狀態", "Quantitative status", "量的状態"), map: GOOD_BAD },
+      { prop: "risk", label: l3("風險評定", "Risk assessment", "リスク評価"), map: { Ei: l3("無", "None", "なし"), Riskialue: l3("風險區", "At risk", "リスク区域"), Selvityskohde: l3("待查明", "Under investigation", "要調査") } },
+      { prop: "code", label: l3("地下水區代碼", "Area code", "地下水域コード"), kind: "code" },
+      ...KU_FIELDS,
+    ],
+    legendNotes: [l3("地下水區 4,382 處（1 級 1,672、2 級 2,615、E 級 95；1E、2E 併入 1、2 級），多在冰河砂礫丘；不是法定取水保護區", "4,382 groundwater areas (class 1: 1,672; class 2: 2,615; class E: 95; 1E and 2E counted in 1 and 2), mostly on glacial sand and gravel ridges; not statutory abstraction protection zones", "地下水域 4,382 か所（1 級 1,672、2 級 2,615、E 級 95。1E・2E は 1・2 級に含む）。多くは氷河性の砂礫丘。法定の取水保護区域ではない")],
+    popupNotes: [{ text: l3("估計補注量：來源無資料", "Estimated recharge: no data in the source", "推定涵養量：出典にデータなし"), when: (p) => p.yield_m3d == null }],
+    sourceOrg: `${SYKE} — pohjavesialueet`, sourceUrl: SYKE_URL, license: CCBY4, fetchedAt: FI_FILL_AT, opacity: 0.6, loading: loading("地下水區", "groundwater areas", "地下水域"),
+  },
+  {
+    key: "fiMedicalOsm", file: "fi_medical_osm.pmtiles", sourceId: "fi-medical-osm", srcMinzoom: 4, srcMaxzoom: 14, color: GREEN, count: 2_284,
+    parts: [point("fi-medical-osm-circle", "facilities", 4, mapGetter("kind", { pharmacy: "pharmacy", clinic: "clinic", doctors: "doctors", dentist: "dentist", hospital: "hospital" }))],
+    cats: [
+      idc("pharmacy", GREEN, "藥局", "Pharmacy", "薬局"),
+      idc("clinic", BLUE, "診所、健康中心", "Clinic or health centre", "診療所・保健センター"),
+      idc("doctors", CYAN, "醫師看診處", "Doctor's surgery", "医院"),
+      idc("dentist", AMBER, "牙醫", "Dentist", "歯科"),
+      idc("hospital", ORANGE, "醫院", "Hospital", "病院", { radius: 5 }),
+    ],
+    title: { props: ["name", "operator"], fallback: l3("醫療據點", "Medical facility", "医療施設") },
+    fields: [OP, ...KU_FIELDS],
+    legendNotes: [
+      l3("OSM 藥局 781、診所 648、牙醫 408、醫院 314、醫師看診處 133；醫院與「醫療機構」層（GISCO 名冊）有部分重疊", "OSM: 781 pharmacies, 648 clinics, 408 dentists, 314 hospitals, 133 doctors; hospitals partly overlap the GISCO health-facilities layer", "OSM：薬局 781、診療所 648、歯科 408、病院 314、医院 133。病院は GISCO 名簿の「医療機関」レイヤーと一部重複"),
+      OSM_NOTE, OSM_SPARSE,
+    ],
+    popupNotes: [NEAREST], sourceOrg: OSM, sourceUrl: OSM_URL, license: ODBL, fetchedAt: FI_FETCHED_AT, loading: loading("藥局與診所", "pharmacies and clinics", "薬局・診療所"),
+  },
+  {
+    key: "fiPowerPlantsOsm", file: "fi_power_plants_osm.pmtiles", sourceId: "fi-power-plants-osm", srcMinzoom: 4, srcMaxzoom: 14, color: BLUE, count: 375,
+    parts: [point("fi-power-plants-osm-circle", "plants", 4, mapGetter("kind", { hydro: "hydro", biomass: "biomass", waste: "biomass", fossil: "fossil", solar: "solar", nuclear: "nuclear", battery: "battery" }))],
+    cats: [
+      idc("hydro", BLUE, "水力", "Hydro", "水力"),
+      idc("biomass", GREEN, "生質能、廢棄物", "Biomass, waste", "バイオマス・廃棄物"),
+      idc("fossil", ORANGE, "化石燃料（油、氣、煤）", "Fossil (oil, gas, coal)", "化石燃料（石油・ガス・石炭）"),
+      idc("solar", AMBER, "太陽能", "Solar", "太陽光"),
+      idc("nuclear", MAGENTA, "核能", "Nuclear", "原子力", { radius: 8 }),
+      idc("battery", CYAN, "電池儲能", "Battery storage", "蓄電池"),
+    ],
+    otherColor: GREY, otherLabel: l3("燃料未標（多為供熱廠）", "Fuel not tagged (mostly heating plants)", "燃料の記載なし（多くは熱供給施設）"),
+    title: { props: ["name", "operator"], fallback: l3("電廠", "Power plant", "発電所") },
+    fields: [
+      { prop: "capacity_mw", label: l3("發電容量", "Electrical capacity", "発電容量"), kind: "num", digits: 1, unit: "MW" },
+      { prop: "heat_mw", label: l3("供熱容量", "Heat capacity", "熱供給容量"), kind: "num", digits: 1, unit: "MW" },
+      { prop: "source", label: l3("燃料（原文）", "Source (original)", "燃料（原文）") },
+      OP, ...KU_FIELDS,
+    ],
+    legendNotes: [
+      l3("OSM 電廠與供熱廠 375 處（水力 112、生質能與廢棄物 65、化石燃料 51），補大型電廠層沒有的中小型廠；風機另在風機層", "375 power and heating plants from OSM (112 hydro, 65 biomass/waste, 51 fossil), adding small plants missing from the JRC layer; wind turbines are in their own layer", "OSM の発電所・熱供給施設 375 か所（水力 112、バイオマス・廃棄物 65、化石燃料 51）。大型電源レイヤーにない中小規模を補う。風車は別レイヤー"),
+      OSM_SPARSE,
+    ],
+    popupNotes: [{ text: l3("發電容量：OSM 未標", "Electrical capacity: not tagged in OSM", "発電容量：OSM に記載なし"), when: (p) => p.capacity_mw == null }],
+    sourceOrg: OSM, sourceUrl: OSM_URL, license: ODBL, fetchedAt: FI_FETCHED_AT, opacity: 0.95, loading: loading("電廠", "power plants", "発電所"),
+  },
+  {
+    key: "fiDamsOsm", file: "fi_dams_osm.pmtiles", sourceId: "fi-dams-osm", srcMinzoom: 4, srcMaxzoom: 14, color: ORANGE, count: 754,
+    parts: [point("fi-dams-osm-circle", "dams", 4, mapGetter("kind", { dam: "dam", weir: "weir" }))],
+    cats: [
+      idc("dam", ORANGE, "壩", "Dam", "ダム"),
+      idc("weir", CYAN, "堰", "Weir", "堰"),
+    ],
+    title: { props: ["name"], fallback: l3("壩或堰", "Dam or weir", "ダム・堰"), fallbackBy: { prop: "kind", map: { dam: l3("壩（無名稱）", "Dam (unnamed)", "ダム（名称なし）"), weir: l3("堰（無名稱）", "Weir (unnamed)", "堰（名称なし）") } } },
+    fields: [OP, { prop: "height_m", label: l3("高度", "Height", "高さ"), kind: "num", digits: 1, unit: "m" }, ...KU_FIELDS],
+    legendNotes: [l3("OSM 壩 458 處、堰 296 處，多數沒有名稱；官方水壩安全名冊未開放", "458 dams and 296 weirs from OSM, most without a name; the official dam-safety register is not open", "OSM のダム 458・堰 296 か所。多くは名称なし。公式のダム安全台帳は非公開"), OSM_SPARSE],
+    popupNotes: [{ text: l3("高度：OSM 未標", "Height: not tagged in OSM", "高さ：OSM に記載なし"), when: (p) => p.height_m == null }],
+    sourceOrg: OSM, sourceUrl: OSM_URL, license: ODBL, fetchedAt: FI_FETCHED_AT, opacity: 0.9, loading: loading("壩與堰", "dams and weirs", "ダム・堰"),
+  },
+  // ── 市鎮統計：四層共用 fi_municipal_stats.pmtiles ──
+  {
+    key: "fiUnemployment", file: "fi_municipal_stats.pmtiles", sourceId: "fi-unemployment", srcMinzoom: 3, srcMaxzoom: 11, color: POP_COLORS[3], count: 292,
+    parts: [fill("fi-unemployment-fill", "kunta", 3, bandGetter("unemployment_pct", [7, 9, 11, 13, 15], BANDS6))],
+    cats: statCats(["<7%", "7–8.9%", "9–10.9%", "11–12.9%", "13–14.9%", "≥15%"]), legendTitleNote: l3("失業求職者占勞動力（%）", "Unemployed jobseekers, % of labour force", "失業求職者の労働力比（%）"),
+    title: { props: ["ku_name"], fallback: l3("失業率", "Unemployment", "失業率") },
+    fields: [PCT("unemployment_pct", "失業率（2026 年 10 月底）", "Unemployment (end of October 2026)", "失業率（2026 年 10 月末）"), { prop: "unemployed", label: l3("失業求職者", "Unemployed jobseekers", "失業求職者"), kind: "num" }, MK],
+    legendNotes: [l3("292 市鎮月底失業求職者占勞動力比例（2026 年 10 月）；登記求職口徑，數字高於勞動力調查的失業率", "Unemployed jobseekers at month-end as a share of the labour force, 292 municipalities (October 2026); register-based, so higher than the Labour Force Survey rate", "292 自治体の月末失業求職者の労働力比（2026 年 10 月）。登録求職者ベースのため、労働力調査の失業率より高い")],
+    popupNotes: [NO_STAT("unemployment_pct")], sourceOrg: "KEHA-keskus／Tilastokeskus — StatFin 12tf", sourceUrl: "https://pxdata.stat.fi/",
+    license: CCBY4, fetchedAt: FI_FILL_AT, opacity: 0.75, loading: loading("失業率", "unemployment", "失業率"),
+  },
+  {
+    key: "fiHousingPrice", file: "fi_municipal_stats.pmtiles", sourceId: "fi-housing-price", srcMinzoom: 3, srcMaxzoom: 11, color: POP_COLORS[4], count: 292,
+    parts: [fill("fi-housing-price-fill", "kunta", 3, bandGetter("price_m2", [700, 1000, 1300, 1700, 2300], BANDS6))],
+    cats: statCats(["<700 €", "700–999", "1,000–1,299", "1,300–1,699", "1,700–2,299", "≥2,300 €"]), legendTitleNote: l3("中古住宅每 m² 均價（€）", "Average price per m², existing dwellings (€)", "中古住宅の m² 単価（€）"),
+    title: { props: ["ku_name"], fallback: l3("住宅均價", "Housing price", "住宅価格") },
+    fields: [
+      { prop: "price_m2", label: l3("每 m² 均價（2025）", "Price per m² (2025)", "m² 単価（2025）"), kind: "num", unit: "€" },
+      { prop: "sales", label: l3("成交件數（2025）", "Sales (2025)", "成約件数（2025）"), kind: "num" }, MK,
+    ],
+    legendNotes: [
+      l3("住宅公司股份制中古住宅的 2025 年均價，220 市鎮有值；成交太少的 72 市鎮不公布，標灰色（不是 0）", "2025 average price of existing dwellings in housing companies; 220 municipalities have a value, 72 with too few sales are not published and shown in grey (not zero)", "住宅会社形態の中古住宅の 2025 年平均価格。220 自治体に値があり、成約が少ない 72 自治体は非公表のため灰色（0 ではない）"),
+      l3("只含公寓與連棟等住宅公司物件，不含獨棟自有住宅；來源用 2015 區劃，其後合併的市鎮只反映合併前範圍", "Flats and terraced houses in housing companies only, not detached houses; the source uses the 2015 division, so later mergers reflect the pre-merger area", "集合住宅・長屋など住宅会社物件のみで戸建ては含まない。出典は 2015 年区画のため、その後の合併自治体は合併前の範囲"),
+    ],
+    popupNotes: [NO_STAT("price_m2")], sourceOrg: "Tilastokeskus — StatFin 13mx", sourceUrl: "https://pxdata.stat.fi/",
+    license: CCBY4, fetchedAt: FI_FILL_AT, opacity: 0.75, loading: loading("住宅均價", "housing prices", "住宅価格"),
+  },
+  {
+    key: "fiNetMigration", file: "fi_municipal_stats.pmtiles", sourceId: "fi-net-migration", srcMinzoom: 3, srcMaxzoom: 11, color: BLUE, count: 292,
+    parts: [fill("fi-net-migration-fill", "kunta", 3, bandGetter("migration_pm", [-10, -5, 0, 5, 10], BANDS6))],
+    cats: [
+      idc("p0", "#ef4614", "流出 >10‰", "Net loss >10‰", "転出超過 >10‰"),
+      idc("p1", "#f9895f", "流出 5–10‰", "Net loss 5–10‰", "転出超過 5–10‰"),
+      idc("p2", "#fcd2c0", "流出 <5‰", "Net loss <5‰", "転出超過 <5‰"),
+      idc("p3", "#c3dbff", "持平、流入 <5‰", "Even, or net gain <5‰", "均衡・転入超過 <5‰"),
+      idc("p4", "#75adff", "流入 5–10‰", "Net gain 5–10‰", "転入超過 5–10‰"),
+      idc("p5", "#2d82ff", "流入 ≥10‰", "Net gain ≥10‰", "転入超過 ≥10‰"),
+      STAT_NODATA,
+    ],
+    legendTitleNote: l3("每千人淨遷移（國內＋國外）", "Net migration per 1,000 people (domestic and international)", "人口千人あたり純移動（国内＋国外）"),
+    title: { props: ["ku_name"], fallback: l3("淨遷移", "Net migration", "純移動") },
+    fields: [
+      { prop: "migration_pm", label: l3("淨遷移率（2025）", "Net migration rate (2025)", "純移動率（2025）"), kind: "num", digits: 1, unit: "‰" },
+      { prop: "migration_domestic_pm", label: l3("其中國內", "Domestic", "うち国内"), kind: "num", digits: 1, unit: "‰" },
+      { prop: "migration_abroad_pm", label: l3("其中國外", "International", "うち国外"), kind: "num", digits: 1, unit: "‰" },
+      { prop: "migration", label: l3("淨遷移人數", "Net migration (people)", "純移動数"), kind: "num" }, MK,
+    ],
+    legendNotes: [l3("2025 年每千人淨遷移，290 市鎮有值（Lestijärvi、Kannonkoski 來源缺值）；小市鎮人口少，數字起伏大", "Net migration per 1,000 people in 2025; 290 municipalities have a value (missing for Lestijärvi and Kannonkoski); figures swing widely in small municipalities", "2025 年の人口千人あたり純移動。290 自治体に値あり（Lestijärvi・Kannonkoski は出典に欠測）。小規模自治体は変動が大きい")],
+    popupNotes: [NO_STAT("migration_pm")], sourceOrg: "Tilastokeskus — Kuntien avainluvut 142h", sourceUrl: "https://pxdata.stat.fi/",
+    license: CCBY4, fetchedAt: FI_FILL_AT, opacity: 0.75, loading: loading("淨遷移", "net migration", "純移動"),
+  },
+  {
+    key: "fiVacantDwellings", file: "fi_municipal_stats.pmtiles", sourceId: "fi-vacant-dwellings", srcMinzoom: 3, srcMaxzoom: 11, color: POP_COLORS[2], count: 292,
+    parts: [fill("fi-vacant-dwellings-fill", "kunta", 3, bandGetter("vacant_pct", [10, 14, 18, 22, 26], BANDS6))],
+    cats: statCats(["<10%", "10–13.9%", "14–17.9%", "18–21.9%", "22–25.9%", "≥26%"]), legendTitleNote: l3("沒有人常住的住宅占比（%）", "Dwellings without permanent residents (%)", "常住者のいない住宅の割合（%）"),
+    title: { props: ["ku_name"], fallback: l3("非常住住宅", "Dwellings without permanent residents", "常住者のいない住宅") },
+    fields: [PCT("vacant_pct", "非常住住宅占比（2025）", "Share without permanent residents (2025)", "常住者のいない住宅の割合（2025）"), { prop: "vacant", label: l3("戶數", "Dwellings", "戸数"), kind: "num" }, MK],
+    legendNotes: [l3("292 市鎮沒有人設籍常住的住宅占比（2025）；包含空屋與當第二住宅使用者，夏季小屋（kesämökki）不算住宅、不在內", "Share of dwellings with no permanent resident, 292 municipalities (2025); includes empty and second homes, but not summer cottages (kesämökki), which are not counted as dwellings", "292 自治体の常住者のいない住宅の割合（2025）。空き家とセカンドハウスを含む。夏の別荘（kesämökki）は住宅に数えず対象外")],
+    popupNotes: [NO_STAT("vacant_pct")], sourceOrg: "Tilastokeskus — Kuntien avainluvut 142h", sourceUrl: "https://pxdata.stat.fi/",
+    license: CCBY4, fetchedAt: FI_FILL_AT, opacity: 0.75, loading: loading("非常住住宅", "dwellings without permanent residents", "常住者のいない住宅"),
+  },
 ];
 /** 類別多選選項（zh 標籤；layerParamsSpec 用）。 */
 export const fiCatOptions = (spec: PhLayerSpec<string>): { value: string; label: string }[] =>
@@ -1095,6 +1595,6 @@ export const FI_SPEC_BY_KEY: Readonly<Record<FiDataKey, FiLayerSpec>> = Object.f
 const st = (t: string | L3) => (typeof t === "string" ? t : { "zh-TW": t.zh, en: t.en, ja: t.ja });
 /** 芬蘭各層來源表；sourceInfo.ts 展開進國家包。 */
 export const FI_SOURCE_INFO: Record<string, LayerSourceInfo> = Object.fromEntries(FI_DATA_SPECS.map((sp) => [sp.key, {
-  org: st(sp.sourceOrg), license: st(sp.license), url: sp.sourceUrl, asOf: FI_FETCHED_AT,
+  org: st(sp.sourceOrg), license: st(sp.license), url: sp.sourceUrl, asOf: sp.fetchedAt,
   ...(sp.sourceNotes?.length ? { notes: sp.sourceNotes.map((n) => st(n) as never) } : {}), from: "popup",
 } satisfies LayerSourceInfo]));

@@ -1,12 +1,12 @@
 // 芬蘭國家包：manifest.ts（2026-12-05；比照奧地利國家包）。
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
-import type { FiDataKey } from "./keys";
+import { FI_DATA_KEYS, type FiDataKey } from "./keys";
 import type { LayerManifestEntry } from "../../data/layerManifest";
 import { layerName } from "../../data/layerManifest";
 import { FI_DATA_SPECS, phText } from "./fiDataLayers";
-import { Activity, Anchor, Baby, Building2, Cable, Castle, Church, CloudSun, Construction, Droplet, Droplets, Factory, Flame, Fuel, Gauge, Grid3x3, HeartPulse, Hospital, Hotel, Landmark, Layers, Library, Mail, Map, Mountain, PawPrint, Pickaxe, Plane, RadioTower, Recycle, Route, Scale, School, Shield, ShieldCheck, Ship, Siren, TrainTrack, TreePine, Trees, Trophy, Users, Waves, Wind, type LucideIcon } from "lucide-react";
+import { Activity, Anchor, ArrowLeftRight, Baby, Ban, Briefcase, Building2, Bus, Cable, Castle, Church, CloudSun, Construction, Droplet, Droplets, Factory, Flame, Footprints, Fuel, Gauge, Grid3x3, HeartPulse, Hospital, Hotel, House, Landmark, Layers, Library, Lightbulb, Mail, Map, Mountain, PawPrint, Pickaxe, Plane, Radar, RadioTower, Recycle, Route, Scale, School, Shield, ShieldCheck, Ship, Siren, TrafficCone, TrainTrack, TreePine, Trees, Trophy, Users, Waves, Wind, type LucideIcon } from "lucide-react";
 
-/** 芬蘭第 0–8 波 48 層（2026-12-05）：規格在 fiDataLayers.ts，本表只放側欄分類、名稱、關鍵字；說明取規格圖例第一句。範圍：本土 18 區、292 市鎮（不含奧蘭）。 */
+/** 芬蘭第 0–8 波 48 層（2026-12-05）＋補洞 20 層（2026-12-14）：規格在 fiDataLayers.ts，本表只放側欄分類、名稱、關鍵字；說明取規格圖例第一句。範圍：本土 18 區、292 市鎮（不含奧蘭）。 */
 const FI_DATA_ENTRY_META: Record<FiDataKey, { theme: string; group: string; zh: string; alt: string; icon: LucideIcon; topics: string[] }> = {
   fiAdminBoundaries: { theme: "底圖", group: "行政邊界", zh: "行政區界", alt: "Administrative Boundaries", icon: Map, topics: ["芬蘭", "行政區", "邊界", "maakunta", "kunta", "福祉服務區"] },
   fiPopulation: { theme: "人口社經", group: "人口分布", zh: "人口密度", alt: "Population Density", icon: Users, topics: ["芬蘭", "人口", "人口密度", "高齡", "Tilastokeskus"] },
@@ -56,7 +56,31 @@ const FI_DATA_ENTRY_META: Record<FiDataKey, { theme: string; group: string; zh: 
   fiAggregateDeposits: { theme: "基礎建設", group: "礦業", zh: "砂石資源", alt: "Sand & Gravel Deposits", icon: Pickaxe, topics: ["芬蘭", "砂石", "骨材", "GTK"] },
   fiHeritage: { theme: "文化", group: "古蹟", zh: "古蹟與世界遺產", alt: "Archaeological Heritage & World Heritage", icon: Castle, topics: ["芬蘭", "古蹟", "文化資產", "世界遺產", "Museovirasto"] },
   fiLibraries: { theme: "文化", group: "文化設施", zh: "圖書館", alt: "Libraries", icon: Library, topics: ["芬蘭", "圖書館", "Kirjastot"] },
+  // 補洞（2026-12-14，20 層）
+  fiPorts: { theme: "交通", group: "機場與港口", zh: "港口", alt: "Ports", icon: Anchor, topics: ["芬蘭", "港口", "港區", "Portnet", "Digitraffic"] },
+  fiFairways: { theme: "交通", group: "航道", zh: "水道", alt: "Fairways", icon: Route, topics: ["芬蘭", "航道", "水道", "船艇", "湖泊", "Väylä"] },
+  fiNavLights: { theme: "交通", group: "航道", zh: "燈塔與燈標", alt: "Lighthouses & Lights", icon: Lightbulb, topics: ["芬蘭", "燈塔", "燈標", "航行安全", "Väylä"] },
+  fiNavMarks: { theme: "交通", group: "航道", zh: "浮標與立標", alt: "Buoys & Marks", icon: TrafficCone, topics: ["芬蘭", "浮標", "航標", "疊標", "航行安全", "Väylä"] },
+  fiQuays: { theme: "交通", group: "機場與港口", zh: "碼頭與渡輪靠岸處", alt: "Quays & Ferry Landings", icon: Anchor, topics: ["芬蘭", "碼頭", "渡輪", "離島", "Väylä"] },
+  fiFerriesOsm: { theme: "交通", group: "機場與港口", zh: "渡輪航線（OSM）", alt: "Ferry Routes (OSM)", icon: Ship, topics: ["芬蘭", "渡輪", "客輪", "航線", "lossi", "OSM"] },
+  fiWaterRestrictions: { theme: "交通", group: "航道", zh: "水域速限與限制區", alt: "Waterway Restrictions", icon: Ban, topics: ["芬蘭", "速限", "船艇", "禁航", "水上摩托車", "Väylä"] },
+  fiMaritimeTraffic: { theme: "海洋", group: "海域界線", zh: "領海基線、VTS 與引水站", alt: "Baselines, VTS & Pilotage", icon: Radar, topics: ["芬蘭", "領海基線", "VTS", "引水", "船舶交通", "Traficom"] },
+  fiBusStops: { theme: "交通", group: "場站", zh: "公車與電車站牌", alt: "Bus & Tram Stops", icon: Bus, topics: ["芬蘭", "公車站", "電車", "站牌", "Digiroad"] },
+  fiTrafficSignals: { theme: "交通", group: "公路", zh: "交通號誌", alt: "Traffic Signals", icon: Siren, topics: ["芬蘭", "紅綠燈", "號誌", "路口", "Digiroad"] },
+  fiOutdoorRoutes: { theme: "運動休閒", group: "戶外遊憩地", zh: "戶外路線", alt: "Outdoor Routes", icon: Footprints, topics: ["芬蘭", "步道", "滑雪道", "單車道", "雪地摩托車", "LIPAS"] },
+  fiPostglacialFaults: { theme: "災害", group: "地震", zh: "冰後期斷層", alt: "Postglacial Faults", icon: Activity, topics: ["芬蘭", "斷層", "冰後期", "拉普蘭", "GTK"] },
+  fiGroundwaterAreas: { theme: "水資源", group: "地下水", zh: "地下水區", alt: "Groundwater Areas", icon: Droplets, topics: ["芬蘭", "地下水", "供水", "補注區", "SYKE"] },
+  fiMedicalOsm: { theme: "醫療", group: "醫療院所", zh: "藥局、診所與醫院（OSM）", alt: "Pharmacies, Clinics & Hospitals (OSM)", icon: HeartPulse, topics: ["芬蘭", "藥局", "診所", "牙醫", "醫院", "OSM"] },
+  fiPowerPlantsOsm: { theme: "能源", group: "電廠", zh: "電廠與供熱廠（OSM）", alt: "Power & Heating Plants (OSM)", icon: Factory, topics: ["芬蘭", "電廠", "水力", "生質能", "供熱", "OSM"] },
+  fiDamsOsm: { theme: "水資源", group: "水利設施", zh: "水壩與堰（OSM）", alt: "Dams & Weirs (OSM)", icon: Waves, topics: ["芬蘭", "水壩", "堰", "OSM"] },
+  fiUnemployment: { theme: "人口社經", group: "勞動與就業", zh: "失業率", alt: "Unemployment", icon: Briefcase, topics: ["芬蘭", "失業", "就業", "市鎮統計", "KEHA"] },
+  fiHousingPrice: { theme: "人口社經", group: "住宅", zh: "住宅均價", alt: "Housing Price per m²", icon: House, topics: ["芬蘭", "房價", "住宅", "市鎮統計", "Tilastokeskus"] },
+  fiNetMigration: { theme: "人口社經", group: "人口動態", zh: "淨遷移", alt: "Net Migration", icon: ArrowLeftRight, topics: ["芬蘭", "遷移", "人口變化", "市鎮統計", "Tilastokeskus"] },
+  fiVacantDwellings: { theme: "人口社經", group: "住宅", zh: "非常住住宅占比", alt: "Dwellings without Permanent Residents", icon: House, topics: ["芬蘭", "空屋", "第二住宅", "住宅", "市鎮統計"] },
 };
+
+/** 補洞層（2026-12-14）：key 排在原 48 層之後，管線是 build_fill.py。 */
+const FI_FILL_KEYS: ReadonlySet<FiDataKey> = new Set(FI_DATA_KEYS.slice(48));
 
 const FI_DATA_MANIFEST_ENTRIES = Object.fromEntries(FI_DATA_SPECS.map((spec) => {
   const m = FI_DATA_ENTRY_META[spec.key];
@@ -71,7 +95,7 @@ const FI_DATA_MANIFEST_ENTRIES = Object.fromEntries(FI_DATA_SPECS.map((spec) => 
     expandable: true,
     color: spec.color,
     icon: m.icon,
-    upstream: { status: "verified", datasets: [{ datasetId: spec.file.replace(/\.pmtiles$/, ""), confidence: "HIGH" }], processing: `${phText(spec.sourceOrg)}；analytics pipelines/base_map/fi/build_waves.py；kunta 歸屬以 MML 1:10k 市鎮面（含海域）空間判定`, note: lic },
+    upstream: { status: "verified", datasets: [{ datasetId: spec.file.replace(/\.pmtiles$/, ""), confidence: "HIGH" }], processing: `${phText(spec.sourceOrg)}；analytics pipelines/base_map/fi/${FI_FILL_KEYS.has(spec.key) ? "build_fill" : "build_waves"}.py；kunta 歸屬以 MML 1:10k 市鎮面（含海域）空間判定`, note: lic },
     dataClass: "D",
     source: { kind: "custom", note: `usePhDataLayer（芬蘭規格）自建 mapbox-pmtiles source；source-layer=${layers}`, staticAssets: [`./world/${spec.file}`] },
     legend: spec.key,
@@ -84,7 +108,7 @@ const FI_DATA_MANIFEST_ENTRIES = Object.fromEntries(FI_DATA_SPECS.map((spec) => 
 
 
 export const FI_PACK_MANIFEST = {
-  // 🇫🇮 芬蘭 Finland（2026-12-05 第 0–8 波 48 層；全部由 FI_DATA_MANIFEST_ENTRIES 派生）
+  // 🇫🇮 芬蘭 Finland（2026-12-05 第 0–8 波 48 層＋2026-12-14 補洞 20 層；全部由 FI_DATA_MANIFEST_ENTRIES 派生）
   ...FI_DATA_MANIFEST_ENTRIES,
   // <codemod:append FI_PACK_MANIFEST>
 } satisfies Record<FiDataKey, LayerManifestEntry>;
