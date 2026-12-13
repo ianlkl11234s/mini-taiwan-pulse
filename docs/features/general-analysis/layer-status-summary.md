@@ -40,7 +40,7 @@
 | WORLD | 27 | 5 | 0 | 1 | 3 | 18 | 18.5% |
 | SIM | 44 | 0 | 0 | 2 | 21 | 21 | 0.0% |
 
-- 合計：入倉 2260/2749（warehouse 1412、statistics 848）；DISPLAY_ONLY 96；外部圖磚等無上游 14；未入倉（在只減不增基準）378；未登記 1（法國 34 層 2026-12-05 發包，pulse-data #195；倉庫尚未組裝，L2 暫為 none；奧地利 50 層同日發包，倉庫尚未組裝；芬蘭 48 層同日發包（pulse-data #197），倉庫尚未組裝；丹麥 47 層同日發包（pulse-data #198），倉庫尚未組裝；馬爾他 53 層 2026-12-12 待發包（pulse-data #210），倉庫尚未組裝；挪威補洞 14 層 2026-12-14 發包（pulse-data #211），倉庫尚未組裝；芬蘭補洞 20 層待發包，倉庫尚未組裝）
+- 合計：入倉 2260/2749（warehouse 1412、statistics 848）；DISPLAY_ONLY 96；外部圖磚等無上游 14；未入倉（在只減不增基準）378；未登記 1（法國 34 層 2026-12-05 發包，pulse-data #195；倉庫尚未組裝，L2 暫為 none；奧地利 50 層同日發包，倉庫尚未組裝；芬蘭 48 層同日發包（pulse-data #197），倉庫尚未組裝；丹麥 47 層同日發包（pulse-data #198），倉庫尚未組裝；馬爾他 53 層 2026-12-12 待發包（pulse-data #210），倉庫尚未組裝；挪威補洞 14 層 2026-12-14 發包（pulse-data #211），倉庫尚未組裝；芬蘭補洞 20 層待發包（pulse-data #212），倉庫尚未組裝）
 - `warehouse`：登記條目有 warehouse 區塊；`statistics`：dataset 在 stats_observations；`no_upstream`：registry/_no_upstream.yaml；`display_only`：registry/_display_only.yaml（附解鎖條件）；`missing`：registry/_warehouse_baseline.yaml（AG-13 基準）
 - WORLD＝跨國圖層，SIM＝模擬面板圖層。國別取 manifest `country`（未寫＝TW）。
 
