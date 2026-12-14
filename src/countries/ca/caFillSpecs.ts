@@ -131,8 +131,8 @@ export const CA_FILL_SPECS: readonly CaWaveSpec[] = [
     fetchedAt: AT, loading: loading("小船港", "small craft harbours"),
   },
   {
-    key: "caNavAids", file: "ca_nav_aids.pmtiles", sourceId: "ca-nav-aids", srcMinzoom: 4, srcMaxzoom: 13, color: "#fbbf24", count: 2165,
-    parts: [pt("ca-nav-aids-circle", "ca_nav_aids", 4, propGetter("kind"), { small: true })],
+    key: "caNavAids", file: "ca_nav_aids.pmtiles", sourceId: "ca-nav-aids", srcMinzoom: 3, srcMaxzoom: 13, color: "#fbbf24", count: 2165,
+    parts: [pt("ca-nav-aids-circle", "ca_nav_aids", 3, propGetter("kind"), { small: true })],
     cats: NAV_CATS,
     title: { props: [], fallback: l3("助航設施", "Aid to navigation", "航路標識"), fallbackBy: { prop: "kind", map: catMap(NAV_CATS) } },
     fields: [{ prop: "kind", label: l3("類型", "Type", "種別"), map: catMap(NAV_CATS) }, { prop: "source_year", label: l3("原圖年份", "Source map year", "原図の年"), kind: "year" }, PROV],

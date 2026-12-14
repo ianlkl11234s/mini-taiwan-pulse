@@ -7390,8 +7390,8 @@
   },
   {
    "path": "public/world/ca_nav_aids.pmtiles",
-   "bytes": 1323969,
-   "sha256": "13227e874b095d94f332959eaa7c7c3014a812013766353a52f7be3aaf3175e6",
+   "bytes": 1365161,
+   "sha256": "7ee3249679c6f1bf224bdedf07b14f05163f11bb5f2cd437cde816d1668f1137",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/ca_nav_aids.pmtiles"
   },
