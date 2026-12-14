@@ -142,6 +142,7 @@ export const LAYER_COVERAGE: Partial<Record<keyof LayerVisibility, CoverageAreaI
   tainanRoadTunnels: "tainan",
   vnAngiangDemo: "anGiang",
   vnAngiangAquaculture: "anGiang",
+  vnAngiangCrops: "anGiang",
   idSubsidence: "jakarta",
   idTransjakarta: "jabodetabek",
   idIkn: "ikn",

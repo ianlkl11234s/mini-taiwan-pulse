@@ -5985,6 +5985,7 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "路網結構", layers: [fromManifest("vnBridges")] },
       { title: "共享運具", layers: [fromManifest("vnBicycleRental")] },
       { title: "停車", layers: [fromManifest("vnParking")] },
+      { title: "航道", layers: [fromManifest("vnNavAids"), fromManifest("vnFerryRoutes")] },
     ],
   },
   {
@@ -6103,7 +6104,7 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "養殖漁業", layers: [fromManifest("vnAngiangAquaculture")] },
-      { title: "農地與農路", layers: [fromManifest("vnFieldBoundaries"), fromManifest("vnFarmTracks")] },
+      { title: "農地與農路", layers: [fromManifest("vnFieldBoundaries"), fromManifest("vnFarmTracks"), fromManifest("vnAngiangCrops")] },
       { title: "土壤", layers: [fromManifest("vnSoil")] },
     ],
   },

@@ -4,7 +4,7 @@
  */
 import type { LucideIcon } from "lucide-react";
 import {
-  Activity, Banknote, BedDouble, Bike, Church, CloudRain, Droplet, Droplets, Fish, Gavel, GraduationCap, Hospital, Landmark, Layers, Leaf,
+  Activity, Banknote, LampWallDown, Ship, BedDouble, Bike, Church, CloudRain, Droplet, Droplets, Fish, Gavel, GraduationCap, Hospital, Landmark, Layers, Leaf,
   Mail, MapPinned, Milestone, Mountain, Pickaxe, School, Shield, Sprout, SquareParking, Tag, Toilet, Tractor, TreePalm, Trees, TriangleAlert, Waves,
 } from "lucide-react";
 import type { VnDataKey, VnRasterKey } from "./keys";
@@ -87,6 +87,13 @@ export const VN_WAVE_ENTRY_META: Record<W, VnEntryMeta> = {
     description: "越南農林道 145,862 段（highway=track，依 tracktype 1–5 級分色；96% 未標等級）", processing: OSM_PROC("highway=track（線）", "farm_tracks z10–14"), note: "ODbL 1.0；32.4 MB 走 deploy-assets" },
   vnCoalMines: { theme: "能源", group: "礦業", zh: "煤礦", alt: "Coal Mines", icon: Pickaxe, dataset: "vn_coal_mines", topics: T("能源", "礦業", "煤礦", "GEM"),
     description: "越南煤礦 32 處（Global Energy Monitor；運轉中、提案、封存、取消；6/34 省）", processing: "GEM Global Coal Mine Tracker（2026-05）濾越南；34 省空間判定；PMTiles coal_mines z5–14", note: "CC BY 4.0；其他礦區與礦業權圖資未找到" },
+  // ── 補洞（2026-12-15）
+  vnNavAids: { theme: "交通", group: "航道", zh: "燈塔與航標（OSM）", alt: "Lighthouses & Navigation Aids (OSM)", icon: LampWallDown, dataset: "vn_nav_aids_osm", topics: T("交通", "燈塔", "航標", "浮標", "OSM"),
+    description: "越南 OpenStreetMap 志工標註的燈塔 110、燈樁 16、浮標 58、其他航標燈 4（非官方，不可用於航行）", processing: "Geofabrik vietnam-latest.osm.pbf（2026-12-13）取 man_made=lighthouse 與 seamark:type=light／beacon／buoy；燈塔與燈 150 m 內合併；34 省空間判定（25 km 內取最近省，遠海省欄空白）；PMTiles aids z4–14；analytics pipelines/base_map/vn/fill_20261215/build_fill.py", note: "ODbL 1.0；非官方；官方燈塔名冊未找到；營運者欄不輸出" },
+  vnFerryRoutes: { theme: "交通", group: "航道", zh: "渡輪航線（OSM）", alt: "Ferry Routes (OSM)", icon: Ship, dataset: "vn_ferries_osm", topics: T("交通", "渡輪", "航線", "OSM"),
+    description: "越南 OpenStreetMap 志工標註的渡輪航線 525 條（往返合併；碰到鄰國陸地的整條保留；示意線，不是時刻表）", processing: "Geofabrik vietnam-latest.osm.pbf（2026-12-13）取 route=ferry 的 relation 與獨立 way；往返相同路徑合併；PMTiles routes z4–12；analytics pipelines/base_map/vn/fill_20261215/build_fill.py", note: "ODbL 1.0；覆蓋依 OSM 社群；Geofabrik 越南切檔外的段可能被截斷" },
+  vnAngiangCrops: { theme: "農業", group: "農地與農路", zh: "安江種植分區", alt: "An Giang Cropping Zones", icon: Sprout, dataset: "vn_angiang_crops", topics: T("農業", "種植", "稻米", "果樹", "安江"),
+    description: "越南安江省規劃種植分區 18,636 面（多年生作物、一至三季稻、稻加旱作、腰果、胡椒、鳳梨；不含已在養殖用地層的稻蝦、稻魚 8,825 面；只涵蓋安江省）", processing: "安江省開放資料入口 gis_nn_qh_trongtrot（datastore，27,461 筆）排除稻蝦、稻魚 → 4326；只輸出位置與分區類別；PMTiles crops z5–13；analytics pipelines/base_map/vn/fill_20261215/build_fill.py", note: "授權未明示；只涵蓋安江省（原堅江範圍）；規劃分區不是實際種植面積；面積等數值不顯示" },
 };
 
 /** raster 4 層：沒有 feature 屬性與 popup。 */
