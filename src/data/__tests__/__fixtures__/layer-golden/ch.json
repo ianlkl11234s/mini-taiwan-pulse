@@ -1,5 +1,5 @@
 {
-  "count": 39,
+  "count": 64,
   "gisLayers": {
     "chAdminBoundaries": {
       "layers": [
@@ -19,6 +19,12 @@
         "ch-airports-circle"
       ],
       "type": "chAirports"
+    },
+    "chAmphibianRoads": {
+      "layers": [
+        "ch-amphibian-roads-circle"
+      ],
+      "type": "chAmphibianRoads"
     },
     "chAmphibianSites": {
       "layers": [
@@ -44,6 +50,18 @@
       ],
       "type": "chBathingWater"
     },
+    "chContaminatedMilitary": {
+      "layers": [
+        "ch-contaminated-military-circle"
+      ],
+      "type": "chContaminatedMilitary"
+    },
+    "chContaminatedMilitary#2": {
+      "layers": [
+        "ch-contaminated-military-fill"
+      ],
+      "type": "chContaminatedMilitary"
+    },
     "chContaminatedSites": {
       "layers": [
         "ch-contaminated-sites-circle"
@@ -56,11 +74,47 @@
       ],
       "type": "chContaminatedSites"
     },
+    "chContaminatedTransport": {
+      "layers": [
+        "ch-contaminated-transport-circle"
+      ],
+      "type": "chContaminatedTransport"
+    },
+    "chContaminatedTransport#2": {
+      "layers": [
+        "ch-contaminated-transport-fill"
+      ],
+      "type": "chContaminatedTransport"
+    },
+    "chCycleRoutes": {
+      "layers": [
+        "ch-cycle-routes-line"
+      ],
+      "type": "chCycleRoutes"
+    },
     "chDams": {
       "layers": [
         "ch-dams-circle"
       ],
       "type": "chDams"
+    },
+    "chDeepGeothermal": {
+      "layers": [
+        "ch-deep-geothermal-projects-circle"
+      ],
+      "type": "chDeepGeothermal"
+    },
+    "chDeepGeothermal#2": {
+      "layers": [
+        "ch-deep-geothermal-permits-fill"
+      ],
+      "type": "chDeepGeothermal"
+    },
+    "chDroneZones": {
+      "layers": [
+        "ch-drone-zones-fill"
+      ],
+      "type": "chDroneZones"
     },
     "chDryMeadows": {
       "layers": [
@@ -93,11 +147,23 @@
       ],
       "type": "chGasPipelines"
     },
+    "chGaugingStations": {
+      "layers": [
+        "ch-gauging-stations-circle"
+      ],
+      "type": "chGaugingStations"
+    },
     "chGlaciers": {
       "layers": [
         "ch-glaciers-fill"
       ],
       "type": "chGlaciers"
+    },
+    "chGroundwaterBodies": {
+      "layers": [
+        "ch-groundwater-bodies-fill"
+      ],
+      "type": "chGroundwaterBodies"
     },
     "chGroundwaterProtection": {
       "layers": [
@@ -108,11 +174,35 @@
       ],
       "type": "chGroundwaterProtection"
     },
+    "chGroundwaterStations": {
+      "layers": [
+        "ch-groundwater-stations-circle"
+      ],
+      "type": "chGroundwaterStations"
+    },
+    "chHarboursOsm": {
+      "layers": [
+        "ch-harbours-osm-circle"
+      ],
+      "type": "chHarboursOsm"
+    },
     "chHazardIndication": {
       "layers": [
         "ch-hazard-indication-fill"
       ],
       "type": "chHazardIndication"
+    },
+    "chHikingRoutes": {
+      "layers": [
+        "ch-hiking-routes-line"
+      ],
+      "type": "chHikingRoutes"
+    },
+    "chHistoricEarthquakes": {
+      "layers": [
+        "ch-historic-earthquakes-circle"
+      ],
+      "type": "chHistoricEarthquakes"
     },
     "chHydroStations": {
       "layers": [
@@ -138,6 +228,12 @@
       ],
       "type": "chLandscapesBln"
     },
+    "chLeisureFacilities": {
+      "layers": [
+        "ch-leisure-facilities-circle"
+      ],
+      "type": "chLeisureFacilities"
+    },
     "chMainRoads": {
       "layers": [
         "ch-main-roads-haupt-line",
@@ -157,6 +253,24 @@
         "ch-raised-bogs-fill"
       ],
       "type": "chMoors"
+    },
+    "chNaturalEvents": {
+      "layers": [
+        "ch-natural-events-circle"
+      ],
+      "type": "chNaturalEvents"
+    },
+    "chNaturalSights": {
+      "layers": [
+        "ch-natural-sights-circle"
+      ],
+      "type": "chNaturalSights"
+    },
+    "chNavMarksOsm": {
+      "layers": [
+        "ch-nav-marks-osm-circle"
+      ],
+      "type": "chNavMarksOsm"
     },
     "chNuclear": {
       "layers": [
@@ -197,6 +311,12 @@
       ],
       "type": "chPowerPlants"
     },
+    "chProNatura": {
+      "layers": [
+        "ch-pro-natura-fill"
+      ],
+      "type": "chProNatura"
+    },
     "chRailways": {
       "layers": [
         "ch-railways-line",
@@ -215,6 +335,13 @@
         "ch-renewables-circle"
       ],
       "type": "chRenewables"
+    },
+    "chRhineWaterway": {
+      "layers": [
+        "ch-rhine-waterway-line",
+        "ch-rhine-waterway-reserved-line"
+      ],
+      "type": "chRhineWaterway"
     },
     "chRivers": {
       "layers": [
@@ -236,17 +363,47 @@
       ],
       "type": "chSeismicZones"
     },
+    "chSharedMobility": {
+      "layers": [
+        "ch-shared-mobility-circle"
+      ],
+      "type": "chSharedMobility"
+    },
+    "chShippingLines": {
+      "layers": [
+        "ch-shipping-landings-circle"
+      ],
+      "type": "chShippingLines"
+    },
+    "chShippingLines#2": {
+      "layers": [
+        "ch-shipping-lines-line"
+      ],
+      "type": "chShippingLines"
+    },
     "chThermalNetworks": {
       "layers": [
         "ch-thermal-networks-circle"
       ],
       "type": "chThermalNetworks"
     },
+    "chThermalWaters": {
+      "layers": [
+        "ch-thermal-waters-circle"
+      ],
+      "type": "chThermalWaters"
+    },
     "chTransitStops": {
       "layers": [
         "ch-transit-stops-circle"
       ],
       "type": "chTransitStops"
+    },
+    "chUnescoNature": {
+      "layers": [
+        "ch-unesco-nature-fill"
+      ],
+      "type": "chUnescoNature"
     },
     "chWastewaterPlants": {
       "layers": [
@@ -267,12 +424,42 @@
       ],
       "type": "chWeatherStations"
     },
+    "chWildlifeNetwork": {
+      "layers": [
+        "ch-wildlife-passages-circle"
+      ],
+      "type": "chWildlifeNetwork"
+    },
+    "chWildlifeNetwork#2": {
+      "layers": [
+        "ch-wildlife-axes-line"
+      ],
+      "type": "chWildlifeNetwork"
+    },
+    "chWildlifeNetwork#3": {
+      "layers": [
+        "ch-wildlife-corridors-fill"
+      ],
+      "type": "chWildlifeNetwork"
+    },
     "chWildlifeReserves": {
       "layers": [
         "ch-hunting-ban-fill",
         "ch-bird-reserves-fill"
       ],
       "type": "chWildlifeReserves"
+    },
+    "chWildlifeRestZones": {
+      "layers": [
+        "ch-wildlife-rest-zones-fill"
+      ],
+      "type": "chWildlifeRestZones"
+    },
+    "chWindPotential": {
+      "layers": [
+        "ch-wind-potential-fill"
+      ],
+      "type": "chWindPotential"
     }
   },
   "overlays": {},
@@ -381,6 +568,54 @@
           "airfield",
           "heliport",
           "other"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "chAmphibianRoads": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "重要度高",
+            "value": "high"
+          },
+          {
+            "label": "重要度中",
+            "value": "medium"
+          },
+          {
+            "label": "重要度低",
+            "value": "low"
+          },
+          {
+            "label": "未評估（不是低）",
+            "value": "unknown"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "high",
+          "medium",
+          "low",
+          "unknown"
         ]
       },
       {
@@ -556,6 +791,54 @@
         "valueText": "1.0"
       }
     ],
+    "chContaminatedMilitary": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "需整治（sanierungsbedürftig）",
+            "value": "remediation"
+          },
+          {
+            "label": "需監測（überwachungsbedürftig）",
+            "value": "monitoring"
+          },
+          {
+            "label": "需調查、尚未判定",
+            "value": "investigation"
+          },
+          {
+            "label": "已登記，無需處理",
+            "value": "no_effect"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "remediation",
+          "monitoring",
+          "investigation",
+          "no_effect"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "chContaminatedSites": [
       {
         "label": "類別",
@@ -604,6 +887,88 @@
         "valueText": "1.0"
       }
     ],
+    "chContaminatedTransport": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "需整治（sanierungsbedürftig）",
+            "value": "remediation"
+          },
+          {
+            "label": "需監測（überwachungsbedürftig）",
+            "value": "monitoring"
+          },
+          {
+            "label": "需調查、尚未判定",
+            "value": "investigation"
+          },
+          {
+            "label": "已登記，無需處理",
+            "value": "no_effect"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "remediation",
+          "monitoring",
+          "investigation",
+          "no_effect"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "chCycleRoutes": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "單車（Veloland）",
+            "value": "bike"
+          },
+          {
+            "label": "登山車（Mountainbikeland）",
+            "value": "mtb"
+          },
+          {
+            "label": "直排輪（Skatingland）",
+            "value": "skate"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "bike",
+          "mtb",
+          "skate"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
     "chDams": [
       {
         "label": "類別",
@@ -645,6 +1010,93 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "chDeepGeothermal": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "計畫：運轉中",
+            "value": "operating"
+          },
+          {
+            "label": "計畫：開發、探勘中",
+            "value": "development"
+          },
+          {
+            "label": "計畫：已終止",
+            "value": "abandoned"
+          },
+          {
+            "label": "地下探勘許可區",
+            "value": "subsurface"
+          },
+          {
+            "label": "地表勘查許可區",
+            "value": "surface"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "operating",
+          "development",
+          "abandoned",
+          "subsurface",
+          "surface"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "chDroneZones": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "所有無人機都要許可",
+            "value": "all"
+          },
+          {
+            "label": "250 克以上要許可",
+            "value": "over250g"
+          },
+          {
+            "label": "250 克以上、離地 120 公尺以上要許可",
+            "value": "over250g_120m"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "all",
+          "over250g",
+          "over250g_120m"
+        ]
+      },
+      {
+        "label": "透明度 0.40",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.4,
+        "valueText": "0.40"
       }
     ],
     "chDryMeadows": [
@@ -818,6 +1270,44 @@
         "valueText": "0.85"
       }
     ],
+    "chGaugingStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "河川測站",
+            "value": "river"
+          },
+          {
+            "label": "湖泊測站",
+            "value": "lake"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "river",
+          "lake"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "chGlaciers": [
       {
         "label": "類別",
@@ -840,6 +1330,40 @@
         "step": 0.05,
         "value": 0.75,
         "valueText": "0.75"
+      }
+    ],
+    "chGroundwaterBodies": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "鬆散堆積層（砂礫）",
+            "value": "unconsolidated"
+          },
+          {
+            "label": "石灰岩溶洞（喀斯特）",
+            "value": "karst"
+          },
+          {
+            "label": "岩層裂隙",
+            "value": "fissured"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "unconsolidated",
+          "karst",
+          "fissured"
+        ]
+      },
+      {
+        "label": "透明度 0.30",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.3,
+        "valueText": "0.30"
       }
     ],
     "chGroundwaterProtection": [
@@ -879,6 +1403,97 @@
         "step": 0.05,
         "value": 0.6,
         "valueText": "0.60"
+      }
+    ],
+    "chGroundwaterStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "湧泉",
+            "value": "spring"
+          },
+          {
+            "label": "觀測井",
+            "value": "piezometer"
+          },
+          {
+            "label": "抽水井",
+            "value": "well"
+          },
+          {
+            "label": "未分井型、伏流",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "spring",
+          "piezometer",
+          "well",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "chHarboursOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "貨運港、裝卸場",
+            "value": "cargo"
+          },
+          {
+            "label": "遊艇碼頭",
+            "value": "marina"
+          },
+          {
+            "label": "其他港口、船隻停泊處",
+            "value": "harbour"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "cargo",
+          "marina",
+          "harbour"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "chHazardIndication": [
@@ -923,6 +1538,78 @@
         "step": 0.05,
         "value": 0.45,
         "valueText": "0.45"
+      }
+    ],
+    "chHikingRoutes": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "國家級長程路線",
+            "value": "national"
+          },
+          {
+            "label": "區域路線",
+            "value": "regional"
+          },
+          {
+            "label": "地方路線",
+            "value": "local"
+          },
+          {
+            "label": "無障礙路線",
+            "value": "barrier_free"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "national",
+          "regional",
+          "local",
+          "barrier_free"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "chHistoricEarthquakes": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "歷史地震（震央推定）",
+            "value": "quake"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "quake"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "chHydroStations": [
@@ -1068,6 +1755,59 @@
         "valueText": "0.40"
       }
     ],
+    "chLeisureFacilities": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "游泳池",
+            "value": "pool"
+          },
+          {
+            "label": "露營場",
+            "value": "camping"
+          },
+          {
+            "label": "高爾夫球場",
+            "value": "golf"
+          },
+          {
+            "label": "遊樂休閒場",
+            "value": "leisure"
+          },
+          {
+            "label": "動物園",
+            "value": "zoo"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "pool",
+          "camping",
+          "golf",
+          "leisure",
+          "zoo"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "chMainRoads": [
       {
         "label": "類別",
@@ -1158,6 +1898,170 @@
         "step": 0.05,
         "value": 0.7,
         "valueText": "0.70"
+      }
+    ],
+    "chNaturalEvents": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "洪水、土石流",
+            "value": "water"
+          },
+          {
+            "label": "雪崩",
+            "value": "avalanche"
+          },
+          {
+            "label": "崩塌、滑動",
+            "value": "landslide"
+          },
+          {
+            "label": "落石、岩崩",
+            "value": "rockfall"
+          },
+          {
+            "label": "地面陷落",
+            "value": "subsidence"
+          },
+          {
+            "label": "其他",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "water",
+          "avalanche",
+          "landslide",
+          "rockfall",
+          "subsidence",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "chNaturalSights": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "瀑布",
+            "value": "waterfall"
+          },
+          {
+            "label": "洞穴",
+            "value": "cave"
+          },
+          {
+            "label": "觀景點",
+            "value": "viewpoint"
+          },
+          {
+            "label": "冰河漂礫",
+            "value": "boulder"
+          },
+          {
+            "label": "湧泉",
+            "value": "spring"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "waterfall",
+          "cave",
+          "viewpoint",
+          "boulder",
+          "spring"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "chNavMarksOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "暴風警示燈",
+            "value": "storm_warning"
+          },
+          {
+            "label": "燈塔、港燈",
+            "value": "light"
+          },
+          {
+            "label": "立標、樁",
+            "value": "beacon"
+          },
+          {
+            "label": "浮標（多為水域界線）",
+            "value": "buoy"
+          },
+          {
+            "label": "水上標誌牌",
+            "value": "notice"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "storm_warning",
+          "light",
+          "beacon",
+          "buoy",
+          "notice"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "chNuclear": [
@@ -1416,6 +2320,30 @@
         "valueText": "1.0"
       }
     ],
+    "chProNatura": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "Pro Natura 保護區",
+            "value": "reserve"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "reserve"
+        ]
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
     "chRailways": [
       {
         "label": "類別",
@@ -1529,6 +2457,35 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "chRhineWaterway": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "可通行大型貨船",
+            "value": "existing"
+          },
+          {
+            "label": "保留用地（虛線，尚未通航）",
+            "value": "reserved"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "existing",
+          "reserved"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
       }
     ],
     "chRivers": [
@@ -1648,6 +2605,102 @@
         "valueText": "0.40"
       }
     ],
+    "chSharedMobility": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "單車、滑板車（含電子圍欄停車區）",
+            "value": "bike_scooter"
+          },
+          {
+            "label": "共享汽車",
+            "value": "car"
+          },
+          {
+            "label": "預約小巴上下車點（mybuxi）",
+            "value": "on_demand"
+          },
+          {
+            "label": "載貨單車",
+            "value": "cargo_bike"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "bike_scooter",
+          "car",
+          "on_demand",
+          "cargo_bike"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "chShippingLines": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "汽車渡輪",
+            "value": "car_ferry"
+          },
+          {
+            "label": "定期航線（全年）",
+            "value": "all_year"
+          },
+          {
+            "label": "定期航線（季節性）",
+            "value": "seasonal"
+          },
+          {
+            "label": "渡船靠岸處（不在大眾運輸站名冊）",
+            "value": "landing"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "car_ferry",
+          "all_year",
+          "seasonal",
+          "landing"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "chThermalNetworks": [
       {
         "label": "類別",
@@ -1670,6 +2723,59 @@
         "step": 0.05,
         "value": 0.8,
         "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "chThermalWaters": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "溫泉浴場使用中",
+            "value": "bath"
+          },
+          {
+            "label": "取熱",
+            "value": "heat"
+          },
+          {
+            "label": "飲用、礦泉水",
+            "value": "drinking"
+          },
+          {
+            "label": "研究井",
+            "value": "research"
+          },
+          {
+            "label": "未利用、用途不明",
+            "value": "unused"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "bath",
+          "heat",
+          "drinking",
+          "research",
+          "unused"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
       },
       {
         "label": "大小 1.0",
@@ -1816,6 +2922,35 @@
         "valueText": "1.0"
       }
     ],
+    "chUnescoNature": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "世界自然遺產範圍",
+            "value": "property"
+          },
+          {
+            "label": "緩衝區",
+            "value": "buffer"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "property",
+          "buffer"
+        ]
+      },
+      {
+        "label": "透明度 0.45",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.45,
+        "valueText": "0.45"
+      }
+    ],
     "chWastewaterPlants": [
       {
         "label": "類別",
@@ -1930,6 +3065,64 @@
         "valueText": "1.0"
       }
     ],
+    "chWildlifeNetwork": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "廊道：完好",
+            "value": "intact"
+          },
+          {
+            "label": "廊道：受損",
+            "value": "impaired"
+          },
+          {
+            "label": "廊道：大致中斷",
+            "value": "interrupted"
+          },
+          {
+            "label": "國家級連結軸",
+            "value": "axis_national"
+          },
+          {
+            "label": "區域連結軸",
+            "value": "axis_regional"
+          },
+          {
+            "label": "動物通道（路橋、涵洞）",
+            "value": "passage"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "intact",
+          "impaired",
+          "interrupted",
+          "axis_national",
+          "axis_regional",
+          "passage"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "chWildlifeReserves": [
       {
         "label": "類別",
@@ -1957,6 +3150,59 @@
         "step": 0.05,
         "value": 0.5,
         "valueText": "0.50"
+      }
+    ],
+    "chWildlifeRestZones": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "有法律效力",
+            "value": "binding"
+          },
+          {
+            "label": "建議避開",
+            "value": "recommended"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "binding",
+          "recommended"
+        ]
+      },
+      {
+        "label": "透明度 0.45",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.45,
+        "valueText": "0.45"
+      }
+    ],
+    "chWindPotential": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "風電主要潛力區",
+            "value": "potential"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "potential"
+        ]
+      },
+      {
+        "label": "透明度 0.40",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.4,
+        "valueText": "0.40"
       }
     ]
   }
