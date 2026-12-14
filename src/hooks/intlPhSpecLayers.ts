@@ -112,6 +112,9 @@ function pointPaintBase(spec: PhLayerSpec<string>, part: PhPart, isDark: boolean
       "circle-stroke-opacity": ramp(base["circle-stroke-opacity"] * lz.stroke, base["circle-stroke-opacity"]),
     };
   }
+  if (part.largeOnTop) {
+    return { ...base, "circle-opacity": op * part.largeOnTop.fillOpacity, "circle-stroke-color": phColorExpr(spec, part), "circle-stroke-width": 1.5, "circle-stroke-opacity": op };
+  }
   if (part.hollow) {
     // 空心＝填色透明、外框用類別色（第 3–9 波：OSM 補缺、DOT 近似座標、里程牌）
     const when = part.hollow.when ?? true;
@@ -174,7 +177,7 @@ export function usePhDataLayer(mapRef: MapRef, spec: PhLayerSpec<string>, visibl
       if (part.geom === "point") {
         builds.push({
           id: part.id,
-          layer: () => ({ id: part.id, type: "circle", ...base, layout: { visibility: "none", ...(part.size ? { "circle-sort-key": ["-", 0, ["to-number", ["get", part.size.prop], 0]] } : {}) },
+          layer: () => ({ id: part.id, type: "circle", ...base, layout: { visibility: "none", ...(part.size ? { "circle-sort-key": part.largeOnTop ? ["to-number", ["get", part.size.prop], 0] : ["-", 0, ["to-number", ["get", part.size.prop], 0]] } : {}) },
             paint: pointPaint(spec, part, isDark, opacity, scale, colorOverride) } as unknown as AnyLayer),
           update: (map) => { map.setFilter(part.id, (filter ?? null) as any); setPaint(map, part.id, pointPaint(spec, part, isDark, opacity, scale, colorOverride)); },
         });

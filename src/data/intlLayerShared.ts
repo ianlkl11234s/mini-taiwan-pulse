@@ -156,6 +156,11 @@ export interface PhPart {
   small?: boolean;
   /** 點：符合條件者畫空心（只畫類別色外框；例：OSM 補缺、DOT 近似座標、里程牌）。`when` 省略＝整個子圖層空心 */
   hollow?: { when?: Expr; js?: (p: Record<string, unknown>) => boolean; label: L3 };
+  /**
+   * 點（搭配 `size`）：大小差很多又互相重疊時，大的畫在上面、優先點到；填色乘 `fillOpacity` 變半透明、外框用類別色，
+   * 底下的小點仍看得見（例：瑞士歷史地震）。不與 lowZoomPoint／hollow／ring／PhColorOverride 併用。省略＝小的在上面、實心。
+   */
+  largeOnTop?: { fillOpacity: number };
   /** 面：填色透明度倍率（0＝空心面，只留點擊熱區；外框另用 line 子圖層畫） */
   fillOpacity?: number;
   /**

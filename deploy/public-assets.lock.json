@@ -7319,6 +7319,13 @@
    "s3_key": "deploy-assets/world/ch_airports.pmtiles"
   },
   {
+   "path": "public/world/ch_amphibian_roads.pmtiles",
+   "bytes": 2053982,
+   "sha256": "9a599eb365ef8b472959f4da7e4a1cd3fcc0ba4080a871273a4d7a9d24575e32",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ch_amphibian_roads.pmtiles"
+  },
+  {
    "path": "public/world/ch_amphibian_sites.pmtiles",
    "bytes": 1332076,
    "sha256": "be91b8d4d299dbff9e9a8c462cbdafdaaf26613e3d4009b19bf3c78ca3b9b63b",
@@ -7340,6 +7347,13 @@
    "s3_key": "deploy-assets/world/ch_bathing_water.pmtiles"
   },
   {
+   "path": "public/world/ch_contaminated_military.pmtiles",
+   "bytes": 1250161,
+   "sha256": "c156fec10aceac33c2030ad696e841933f8e5febb2fe51063008489d603eafb0",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ch_contaminated_military.pmtiles"
+  },
+  {
    "path": "public/world/ch_contaminated_sites.pmtiles",
    "bytes": 9272453,
    "sha256": "cbb638534454787d1231a0e24ad038b36a6e49539480e1792c1416a1245310b5",
@@ -7347,11 +7361,39 @@
    "s3_key": "deploy-assets/world/ch_contaminated_sites.pmtiles"
   },
   {
+   "path": "public/world/ch_contaminated_transport.pmtiles",
+   "bytes": 1094399,
+   "sha256": "462dace9bf7d1f51ea5542b57e40a5b8c7fd1981b40147cde1178d14ebe88334",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ch_contaminated_transport.pmtiles"
+  },
+  {
+   "path": "public/world/ch_cycle_routes.pmtiles",
+   "bytes": 7740953,
+   "sha256": "ed71eb4e805f89ca8c662895a3f75c502d4d0fc1a383494d1d349ea7870823b7",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ch_cycle_routes.pmtiles"
+  },
+  {
    "path": "public/world/ch_dams.pmtiles",
    "bytes": 322427,
    "sha256": "88978eba3c2252603d3a67ba9c37958ce17f40278e4aab25911c0c6f10e39ace",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/ch_dams.pmtiles"
+  },
+  {
+   "path": "public/world/ch_deep_geothermal.pmtiles",
+   "bytes": 195612,
+   "sha256": "97c4cd6bb9bda8635bb2bf8cc5a84b628d9c848cfdbc5eab6617c9f20051293a",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ch_deep_geothermal.pmtiles"
+  },
+  {
+   "path": "public/world/ch_drone_zones.pmtiles",
+   "bytes": 2516317,
+   "sha256": "344621a11a71efba0194898938854095c4ab372ced53992fc63eab670a39f55a",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ch_drone_zones.pmtiles"
   },
   {
    "path": "public/world/ch_dry_meadows.pmtiles",
@@ -7389,11 +7431,25 @@
    "s3_key": "deploy-assets/world/ch_gas_pipelines.pmtiles"
   },
   {
+   "path": "public/world/ch_gauging_stations.pmtiles",
+   "bytes": 336275,
+   "sha256": "5b7c5184fbddbaa383728523e88078867f383011e61832585817a7749741e45d",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ch_gauging_stations.pmtiles"
+  },
+  {
    "path": "public/world/ch_glaciers.pmtiles",
    "bytes": 2351087,
    "sha256": "ce0dcdf88f086f85fffb198d298b8e867b522a56826271ef32987c7dd907c787",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/ch_glaciers.pmtiles"
+  },
+  {
+   "path": "public/world/ch_groundwater_bodies.pmtiles",
+   "bytes": 1886698,
+   "sha256": "8e5e54b9705275a6a52718c7e18c7e591f0ec67b692ed5e596bf0b637d491520",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ch_groundwater_bodies.pmtiles"
   },
   {
    "path": "public/world/ch_groundwater_protection.pmtiles",
@@ -7403,11 +7459,39 @@
    "s3_key": "deploy-assets/world/ch_groundwater_protection.pmtiles"
   },
   {
+   "path": "public/world/ch_groundwater_stations.pmtiles",
+   "bytes": 125264,
+   "sha256": "d8d40e0dbb1b9dfc676770e331deb7a60f081bb5c739b3d0c544d8a6fe88006e",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ch_groundwater_stations.pmtiles"
+  },
+  {
+   "path": "public/world/ch_harbours_osm.pmtiles",
+   "bytes": 257929,
+   "sha256": "3f50990850cb1628b2a74eb644f17f9937c25020b544a04e5aec82adfe984e7d",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ch_harbours_osm.pmtiles"
+  },
+  {
    "path": "public/world/ch_hazard_indication.pmtiles",
    "bytes": 42882949,
    "sha256": "9b2526d2bce6cff9c48aacab805730b64e59cb7a64ee747dbc2ee5b3971dfd05",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/ch_hazard_indication.pmtiles"
+  },
+  {
+   "path": "public/world/ch_hiking_routes.pmtiles",
+   "bytes": 4792458,
+   "sha256": "00a12f015f7c7e8d165100d2fff6863fd1f650299ea3638d5b5790efb0831c6e",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ch_hiking_routes.pmtiles"
+  },
+  {
+   "path": "public/world/ch_historic_earthquakes.pmtiles",
+   "bytes": 120731,
+   "sha256": "598455b6653406462b5aae7882764cc2cfcdf5da8caff87ecde9d381209f5059",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ch_historic_earthquakes.pmtiles"
   },
   {
    "path": "public/world/ch_hydro_stations.pmtiles",
@@ -7459,6 +7543,27 @@
    "s3_key": "deploy-assets/world/ch_moors.pmtiles"
   },
   {
+   "path": "public/world/ch_named_places.pmtiles",
+   "bytes": 1553156,
+   "sha256": "9fcc6776175cedb2d68863d3306cc48da568dd258ce37b828f5b6458c398ce19",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ch_named_places.pmtiles"
+  },
+  {
+   "path": "public/world/ch_natural_events.pmtiles",
+   "bytes": 9777456,
+   "sha256": "8696e877efa74f9e289d9ab2722fc28b0f39ae1ca00e5f03e63fd5342d18c6ce",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ch_natural_events.pmtiles"
+  },
+  {
+   "path": "public/world/ch_nav_marks_osm.pmtiles",
+   "bytes": 268131,
+   "sha256": "113fd7dbbc9b3524629c90067571586ec067d19551634385ecdc26fd30ca6a8c",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ch_nav_marks_osm.pmtiles"
+  },
+  {
    "path": "public/world/ch_nuclear.pmtiles",
    "bytes": 92572,
    "sha256": "bdec1973dace0741a198cde30527f90e000421969888b4cdb86e36bc8b185f23",
@@ -7494,6 +7599,13 @@
    "s3_key": "deploy-assets/world/ch_power_plants.pmtiles"
   },
   {
+   "path": "public/world/ch_pro_natura.pmtiles",
+   "bytes": 875110,
+   "sha256": "323f0b9914960982315dfe1e592fafa8ed3969324cce4a9c675ea1bb0d1509d8",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ch_pro_natura.pmtiles"
+  },
+  {
    "path": "public/world/ch_railways.pmtiles",
    "bytes": 2219781,
    "sha256": "a9fb356816aa554efcf2e9df3b243274c4b107e7a44e0402b38ca08f9ef13e21",
@@ -7515,6 +7627,13 @@
    "s3_key": "deploy-assets/world/ch_renewables.pmtiles"
   },
   {
+   "path": "public/world/ch_rhine_waterway.pmtiles",
+   "bytes": 17547,
+   "sha256": "8351e96ede894f94f83feb9293522b880ae971cdd757ee53981df26a2d03ffe1",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ch_rhine_waterway.pmtiles"
+  },
+  {
    "path": "public/world/ch_rivers.pmtiles",
    "bytes": 13511896,
    "sha256": "f074388a56ca2afb229c1ab1ae2f4c395a728c98b5afb42b5b8f9e3b90ce572e",
@@ -7529,6 +7648,20 @@
    "s3_key": "deploy-assets/world/ch_seismic_zones.pmtiles"
   },
   {
+   "path": "public/world/ch_shared_mobility.pmtiles",
+   "bytes": 2330895,
+   "sha256": "5663c2ca36df55ee6d144e8755abd0090bbac898c00177c5b5878e5b06505be8",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ch_shared_mobility.pmtiles"
+  },
+  {
+   "path": "public/world/ch_shipping_lines.pmtiles",
+   "bytes": 339786,
+   "sha256": "f1469900a6cdb4468692f476d61963a51308ddd27bc5c375ea8e91b739a49625",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ch_shipping_lines.pmtiles"
+  },
+  {
    "path": "public/world/ch_thermal_networks.pmtiles",
    "bytes": 1567883,
    "sha256": "1084505e1c7f432a221cd7a8f6a143af4ce042f78a953a3fb4cbc5d3053b7af7",
@@ -7536,11 +7669,25 @@
    "s3_key": "deploy-assets/world/ch_thermal_networks.pmtiles"
   },
   {
+   "path": "public/world/ch_thermal_waters.pmtiles",
+   "bytes": 256036,
+   "sha256": "6a97778d10bbd9294b47ae97684de37066ef37e1c673b2e942a6a52c4450ff10",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ch_thermal_waters.pmtiles"
+  },
+  {
    "path": "public/world/ch_transit_stops.pmtiles",
    "bytes": 8371749,
    "sha256": "7023f1d2e886cd0e456dae2d73bbd809369eac6ce3a1ab1ef77e738cb32f26a7",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/ch_transit_stops.pmtiles"
+  },
+  {
+   "path": "public/world/ch_unesco_nature.pmtiles",
+   "bytes": 143368,
+   "sha256": "a146793f8a742b4d980842eacbda188b37eecd2278f33c3cd9f95432aea3d528",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ch_unesco_nature.pmtiles"
   },
   {
    "path": "public/world/ch_wastewater_plants.pmtiles",
@@ -7564,11 +7711,32 @@
    "s3_key": "deploy-assets/world/ch_weather_stations.pmtiles"
   },
   {
+   "path": "public/world/ch_wildlife_network.pmtiles",
+   "bytes": 1698097,
+   "sha256": "cef3201b5ae2f0c4921ac68c28e1abcc8b09f78cdc198a8f71962b3f5a99822c",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ch_wildlife_network.pmtiles"
+  },
+  {
    "path": "public/world/ch_wildlife_reserves.pmtiles",
    "bytes": 643824,
    "sha256": "75ec1e8c3935aadf185d61d12c57e79ebef465277fd2d7ca1b15bcdb787b3e64",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/ch_wildlife_reserves.pmtiles"
+  },
+  {
+   "path": "public/world/ch_wildlife_rest_zones.pmtiles",
+   "bytes": 1801620,
+   "sha256": "85a899d0f0b67abaf09e0f4520baf8744f0ecac8fcb82005862163b9eaa87ea5",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ch_wildlife_rest_zones.pmtiles"
+  },
+  {
+   "path": "public/world/ch_wind_potential.pmtiles",
+   "bytes": 73267,
+   "sha256": "7d91833f7d13a28b7086ed46e94a2179a1c3f657b5475861728cb9de9ac872b4",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ch_wind_potential.pmtiles"
   },
   {
    "path": "public/world/dk_accommodation_osm.pmtiles",
@@ -10322,6 +10490,13 @@
    "s3_key": "deploy-assets/world/jp_did_ksj_2015.pmtiles"
   },
   {
+   "path": "public/world/jp_disaster_risk.pmtiles",
+   "bytes": 9517787,
+   "sha256": "69c0d13a80ce7e9d8a042dd8285b7996622eab1169074581bfab67a5935ac336",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/jp_disaster_risk.pmtiles"
+  },
+  {
    "path": "public/world/jp_expressways.pmtiles",
    "bytes": 5763099,
    "sha256": "b74bad90ddf018b5ebb555446713af5a000c5dbfcd34c7711ba1ae5efc44ef70",
@@ -10329,11 +10504,25 @@
    "s3_key": "deploy-assets/world/jp_expressways.pmtiles"
   },
   {
+   "path": "public/world/jp_ferry_osm.pmtiles",
+   "bytes": 2623393,
+   "sha256": "3096e9d5c1172610d19bb503ba7113924265ce82242c913064368ac31e7d663c",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/jp_ferry_osm.pmtiles"
+  },
+  {
    "path": "public/world/jp_forest_osm.pmtiles",
    "bytes": 142625855,
    "sha256": "c9744180804f0fc340678faad5aee29a0bd6185ad0834241851659adbcfa89b9",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/jp_forest_osm.pmtiles"
+  },
+  {
+   "path": "public/world/jp_highway_bus_stops.pmtiles",
+   "bytes": 4989116,
+   "sha256": "ae734a3b01ba5c1760e4728c7f3edfa86babfe1016d7f1aa38ee84294ad5e332",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/jp_highway_bus_stops.pmtiles"
   },
   {
    "path": "public/world/jp_inland_flood_areas.pmtiles",
@@ -10348,6 +10537,13 @@
    "sha256": "fe7a93703ab17b237e0a55e609b6336d91c890b09ebf87279ed7864e08e2cb34",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/jp_inland_flood_areas_points.pmtiles"
+  },
+  {
+   "path": "public/world/jp_landslide_prevention.pmtiles",
+   "bytes": 6319433,
+   "sha256": "06c834cd9fd8e00b9a00c09d51aaf80aec6d9890b2ba92546e51af79e9491e4b",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/jp_landslide_prevention.pmtiles"
   },
   {
    "path": "public/world/jp_landslide_warning_areas_points.pmtiles",
@@ -10441,11 +10637,32 @@
    "s3_key": "deploy-assets/world/jp_natural_park_areas_ksj_2015_points.pmtiles"
   },
   {
+   "path": "public/world/jp_nav_marks.pmtiles",
+   "bytes": 4223110,
+   "sha256": "0f8c00a8aae3f3d70632fd619cf4a630bfb246d94dbce34c34373ee30e5ad7f4",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/jp_nav_marks.pmtiles"
+  },
+  {
    "path": "public/world/jp_police_facilities.pmtiles",
    "bytes": 20783700,
    "sha256": "3b6236fbf0a914c43c00e92f5c73c789eeb0a52fd8f757f26431da4eac2d2263",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/jp_police_facilities.pmtiles"
+  },
+  {
+   "path": "public/world/jp_port_berths.pmtiles",
+   "bytes": 907112,
+   "sha256": "135886539a66f99fb904625ecb00035e5210591c86677fd48dc72dff78b63b58",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/jp_port_berths.pmtiles"
+  },
+  {
+   "path": "public/world/jp_ports_gsi.pmtiles",
+   "bytes": 1496573,
+   "sha256": "c1b5ace42a4c6eaae68e7ed8b9903f137160e05c1d7dd6f9cef658a3f81af6f6",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/jp_ports_gsi.pmtiles"
   },
   {
    "path": "public/world/jp_railways.pmtiles",
@@ -10481,6 +10698,13 @@
    "sha256": "a23f1ffb008de5d47436ba7d42119362b643887abd69dd751a3f66c8b5603687",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/jp_schools_lt2.pmtiles"
+  },
+  {
+   "path": "public/world/jp_shared_bikes.pmtiles",
+   "bytes": 4196781,
+   "sha256": "96b0a7ae6f095be98293a9b680653b5cb348c25f762de9ccd1e2ac80e4f8c287",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/jp_shared_bikes.pmtiles"
   },
   {
    "path": "public/world/jp_ski_areas_osm.pmtiles",
@@ -10523,6 +10747,13 @@
    "sha256": "42620b145c30624706f4091237d74d96fc72db181061fd1372baa65b387bd275",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/jp_stations.geojson"
+  },
+  {
+   "path": "public/world/jp_steep_slope.pmtiles",
+   "bytes": 14292209,
+   "sha256": "d7155f137fb46aa294b038751035f01cb15026101701adcc9620a116f7ab11d4",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/jp_steep_slope.pmtiles"
   },
   {
    "path": "public/world/jp_water/release.json",

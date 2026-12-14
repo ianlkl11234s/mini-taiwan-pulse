@@ -2894,10 +2894,10 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "JP",
     defaultCollapsed: true,
     groups: [
-      { title: "場站", layers: [fromManifest("jpStations"), fromManifest("jpBusStops")] },
+      { title: "場站", layers: [fromManifest("jpStations"), fromManifest("jpBusStops"), fromManifest("jpHighwayBusStops"), fromManifest("jpSharedBikes")] },
       { title: "歷史軌跡", layers: [fromManifest("jpHistoricalFlightTrails")] },
-      { title: "路網", layers: [fromManifest("jpRailways"), fromManifest("jpExpressways"), fromManifest("jpMajorRoads"), fromManifest("jpMunicipalRoads")] },
-      { title: "樞紐節點", layers: [fromManifest("jpAirports")] },
+      { title: "路網", layers: [fromManifest("jpRailways"), fromManifest("jpExpressways"), fromManifest("jpMajorRoads"), fromManifest("jpMunicipalRoads"), fromManifest("jpFerryOsm")] },
+      { title: "樞紐節點", layers: [fromManifest("jpAirports"), fromManifest("jpPortsGsi"), fromManifest("jpPortBerths"), fromManifest("jpNavMarks")] },
     ],
   },
   {
@@ -2984,9 +2984,9 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "地震 / 斷層", layers: [fromManifest("jmaQuakes")] },
       { title: "火山", layers: [fromManifest("jmaVolcanoes")] },
       { title: "雷暴", layers: [fromManifest("jmaLightning")] },
-      { title: "崩塌 Landslide", layers: [fromManifest("jpLandslideWarningAreas"), fromManifest("jmaRiskLand"), fromManifest("jmaAnaRiskLandHours")] },
+      { title: "崩塌 Landslide", layers: [fromManifest("jpLandslideWarningAreas"), fromManifest("jpLandslidePrevention"), fromManifest("jpSteepSlope"), fromManifest("jpDisasterRisk"), fromManifest("jmaRiskLand"), fromManifest("jmaAnaRiskLandHours")] },
       { title: "淹水 Flooding", layers: [
-        fromManifest("jpWaterFloodHazard"), fromManifest("jpInlandFloodAreas"), fromManifest("jmaRiskFlood"), fromManifest("jmaRiskInund"), fromManifest("jmaAnaRiskInundHours"),
+        fromManifest("jpWaterFloodHazard"), fromManifest("jpInlandFloodAreas"), fromManifest("jpTsunamiHazard"), fromManifest("jpStormSurgeHazard"), fromManifest("jmaRiskFlood"), fromManifest("jmaRiskInund"), fromManifest("jmaAnaRiskInundHours"),
       ] },
       { title: "避難設施", layers: [fromManifest("jpEvacuationSites")] },
     ],
@@ -4918,7 +4918,7 @@ const THEME_CATALOG: ThemeDef[] = [
   },
 
   // ───────────────────────────────────────────────────────────────
-  // 🇨🇭 瑞士（2026-12-01 第 0–5、11 波，39 層；26 州、2,110 市鎮）
+  // 🇨🇭 瑞士（2026-12-01 第 0–5、11 波，39 層；12-14 補同概念次要來源 25 層，共 64 層；26 州、2,110 市鎮）
   // ───────────────────────────────────────────────────────────────
   {
     title: "底圖",
@@ -4944,7 +4944,9 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "公車", layers: [fromManifest("chTransitStops")] },
       { title: "鐵路", layers: [fromManifest("chRailways")] },
       { title: "公路", layers: [fromManifest("chMainRoads")] },
-      { title: "機場與港口", layers: [fromManifest("chAirports")] },
+      { title: "機場與港口", layers: [fromManifest("chAirports"), fromManifest("chHarboursOsm"), fromManifest("chDroneZones")] },
+      { title: "航道", layers: [fromManifest("chRhineWaterway"), fromManifest("chShippingLines"), fromManifest("chNavMarksOsm")] },
+      { title: "共享運具", layers: [fromManifest("chSharedMobility")] },
     ],
   },
   {
@@ -4954,7 +4956,7 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "發電", layers: [fromManifest("chPowerPlants"), fromManifest("chThermalNetworks")] },
       { title: "電網", layers: [fromManifest("chPowerGrid")] },
-      { title: "再生能源", layers: [fromManifest("chRenewables")] },
+      { title: "再生能源", layers: [fromManifest("chRenewables"), fromManifest("chDeepGeothermal"), fromManifest("chWindPotential")] },
       { title: "油氣", layers: [fromManifest("chGasPipelines")] },
       { title: "加油站", layers: [fromManifest("chFuelStations")] },
     ],
@@ -4965,7 +4967,7 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "河川", layers: [fromManifest("chRivers")] },
-      { title: "水文測站", layers: [fromManifest("chHydroStations")] },
+      { title: "水文測站", layers: [fromManifest("chHydroStations"), fromManifest("chGaugingStations")] },
       { title: "水利設施", layers: [fromManifest("chDams")] },
       { title: "自來水", layers: [fromManifest("chWaterFacilities")] },
       { title: "水質與污水", layers: [fromManifest("chWastewaterPlants")] },
@@ -4976,8 +4978,8 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "CH",
     defaultCollapsed: true,
     groups: [
-      { title: "地震", layers: [fromManifest("chEarthquakes"), fromManifest("chSeismicZones")] },
-      { title: "崩塌", layers: [fromManifest("chHazardIndication")] },
+      { title: "地震", layers: [fromManifest("chEarthquakes"), fromManifest("chSeismicZones"), fromManifest("chHistoricEarthquakes")] },
+      { title: "崩塌", layers: [fromManifest("chHazardIndication"), fromManifest("chNaturalEvents")] },
       { title: "積雪", layers: [fromManifest("chAvalancheAccidents"), fromManifest("chImisStations")] },
       { title: "核安", layers: [fromManifest("chNuclear")] },
       { title: "管線與儲槽", layers: [fromManifest("chMajorAccident")] },
@@ -4989,7 +4991,7 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "永凍土與冰川", layers: [fromManifest("chGlaciers")] },
-      { title: "土壤地下水", layers: [fromManifest("chGroundwaterProtection"), fromManifest("chContaminatedSites")] },
+      { title: "土壤地下水", layers: [fromManifest("chGroundwaterProtection"), fromManifest("chContaminatedSites"), fromManifest("chGroundwaterStations"), fromManifest("chGroundwaterBodies"), fromManifest("chContaminatedTransport"), fromManifest("chContaminatedMilitary")] },
       { title: "氣象站", layers: [fromManifest("chWeatherStations")] },
       { title: "空氣品質", layers: [fromManifest("chAirQualityStations")] },
     ],
@@ -5007,7 +5009,8 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "CH",
     defaultCollapsed: true,
     groups: [
-      { title: "玩・自然", layers: [fromManifest("chBathingWater")] },
+      { title: "玩・自然", layers: [fromManifest("chBathingWater"), fromManifest("chNaturalSights"), fromManifest("chUnescoNature"), fromManifest("chThermalWaters")] },
+      { title: "戶外遊憩地", layers: [fromManifest("chCycleRoutes"), fromManifest("chHikingRoutes"), fromManifest("chLeisureFacilities")] },
     ],
   },
   {
@@ -5015,8 +5018,9 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "CH",
     defaultCollapsed: true,
     groups: [
-      { title: "保護區", layers: [fromManifest("chParks"), fromManifest("chWildlifeReserves"), fromManifest("chAmphibianSites"), fromManifest("chDryMeadows"), fromManifest("chLandscapesBln")] },
+      { title: "保護區", layers: [fromManifest("chParks"), fromManifest("chWildlifeReserves"), fromManifest("chAmphibianSites"), fromManifest("chDryMeadows"), fromManifest("chLandscapesBln"), fromManifest("chWildlifeRestZones"), fromManifest("chProNatura")] },
       { title: "濕地", layers: [fromManifest("chFloodplains"), fromManifest("chMoors"), fromManifest("chRamsar")] },
+      { title: "綠網與生態", layers: [fromManifest("chWildlifeNetwork"), fromManifest("chAmphibianRoads")] },
     ],
   },
 

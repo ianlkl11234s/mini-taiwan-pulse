@@ -49,13 +49,17 @@ export const JP_LAYER_KEYS = [
   "jpCarePlanning",
   "jpCareResidential",
   "jpDid",
+  "jpDisasterRisk",
   "jpEvacuationSites",
   "jpExpressways",
+  "jpFerryOsm",
   "jpForestOsm",
   "jpGsiHillshade",
   "jpGsiRelief",
+  "jpHighwayBusStops",
   "jpHistoricalFlightTrails",
   "jpInlandFloodAreas",
+  "jpLandslidePrevention",
   "jpLandslideWarningAreas",
   "jpMajorRoads",
   "jpMarineEbsaCoastal",
@@ -76,8 +80,11 @@ export const JP_LAYER_KEYS = [
   "jpNaturalParksQuasiNational",
   "jpNatureConservationArea",
   "jpNatureConservationSpecialDistrict",
+  "jpNavMarks",
   "jpPoliceFacilities",
   "jpPopulationMesh1km",
+  "jpPortBerths",
+  "jpPortsGsi",
   "jpPrimitiveNatureEnvironmentArea",
   "jpPublicOffices",
   "jpRailways",
@@ -86,6 +93,7 @@ export const JP_LAYER_KEYS = [
   "jpReligionOsm",
   "jpReligionWikidata",
   "jpSchools",
+  "jpSharedBikes",
   "jpSkiAreas",
   "jpSkiAreasSkimap",
   "jpSkiLifts",
@@ -93,7 +101,10 @@ export const JP_LAYER_KEYS = [
   "jpSnowNormals1km",
   "jpSnowStationSeasonal",
   "jpStations",
+  "jpSteepSlope",
+  "jpStormSurgeHazard",
   "jpTrafficAccidents2025",
+  "jpTsunamiHazard",
   "jpWaterAgriculturalPonds",
   "jpWaterDams",
   "jpWaterFloodHazard",
@@ -123,3 +134,17 @@ export type JpLayerKey = (typeof JP_LAYER_KEYS)[number];
 /** 滑雪圖層 key（2026-12-01，規格在 data/skiLayerShared.ts、國家檔 jpSkiLayers.tsx）。 */
 export const JP_SKI_KEYS = ["jpSkiAreas", "jpSkiLifts", "jpSkiRuns"] as const;
 export type JpSkiKey = (typeof JP_SKI_KEYS)[number];
+
+/** 補洞 9 層 key（2026-12-14，規格在 jpFillSpecs.ts、登記在 jpFillLayers.tsx）。 */
+export const JP_FILL_KEYS = [
+  "jpPortsGsi",
+  "jpPortBerths",
+  "jpNavMarks",
+  "jpFerryOsm",
+  "jpSharedBikes",
+  "jpHighwayBusStops",
+  "jpLandslidePrevention",
+  "jpSteepSlope",
+  "jpDisasterRisk",
+] as const;
+export type JpFillKey = (typeof JP_FILL_KEYS)[number];
