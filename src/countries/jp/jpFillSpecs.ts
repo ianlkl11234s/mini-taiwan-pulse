@@ -24,7 +24,9 @@ const LIME = "#b8de29";
 const PINK = "#dea6c6";
 const OLIVE = "#91862d";
 const CREAM = "#fcfdbf";
-const YELLOW = "#ffe94a";
+// 巴士業者數：深淺底圖都要看得出「家數多」最醒目，黃、綠取中等亮度
+const BUS_GREEN = "#9ccc1c";
+const BUS_GOLD = "#e8c400";
 const ROSE = "#fb7185"; // 不用洋紅：渡輪碼頭與急傾斜地的點已用
 
 const AT = "2026-12-14";
@@ -180,9 +182,9 @@ export const JP_FILL_SPECS: readonly PhLayerSpec<JpFillKey>[] = [
     loading: loading("渡輪航線", "ferry routes", "フェリー航路"),
   },
   {
-    key: "jpBusRoutes", file: "jp_bus_routes.pmtiles", sourceId: "jp-bus-routes", srcMinzoom: 4, srcMaxzoom: 12, color: LIME, count: 328_525,
-    parts: [{ id: "jp-bus-routes-line", sourceLayer: "routes", geom: "line", minzoom: 4, cat: operatorsGetter, lineWidth: { o1: [0.9, 2], o2: [1.5, 3], o3: [2.2, 4] }, lowZoomLine: { zoom: 5, width: 0.6, opacity: 0.65 } }],
-    cats: cats(OPERATORS, { o1: OLIVE, o2: LIME, o3: YELLOW }),
+    key: "jpBusRoutes", file: "jp_bus_routes.pmtiles", sourceId: "jp-bus-routes", srcMinzoom: 4, srcMaxzoom: 12, color: BUS_GREEN, count: 328_525,
+    parts: [{ id: "jp-bus-routes-line", sourceLayer: "routes", geom: "line", minzoom: 4, cat: operatorsGetter, lineWidth: { o1: [0.9, 2], o2: [1.6, 3], o3: [2.8, 4.5] }, lowZoomLine: { zoom: 5, width: 0.6, opacity: 0.65 } }],
+    cats: cats(OPERATORS, { o1: OLIVE, o2: BUS_GREEN, o3: BUS_GOLD }),
     title: { props: [], fallback: l3("巴士路段", "Bus route segment", "バス路線の区間") },
     fields: [
       { prop: "n_operators", label: l3("行駛這段路的業者數", "Operators on this segment", "この区間の事業者数"), kind: "num" },
