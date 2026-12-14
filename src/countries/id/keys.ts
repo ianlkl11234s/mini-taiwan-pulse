@@ -17,6 +17,9 @@ export const ID_DATA_KEYS = [
   "idWeatherStations",
   // 第 8–9 波（2026-11-24）
   "idFactories", "idSportsVenues", "idParks", "idCemeteries", "idAquaculture", "idFarmland", "idVeterinary",
+  // 補洞（2026-12-15，規格在 idFillSpecs.ts）
+  "idRivers",
+  "idDams",
 ] as const;
 export type IdDataKey = (typeof ID_DATA_KEYS)[number];
 
@@ -36,6 +39,7 @@ export const ID_LAYER_KEYS = [
   "idCommTowers",
   "idConservationForest",
   "idCulturalFacilities",
+  "idDams",
   "idDibiHydromet",
   "idExperiences",
   "idFactories",
@@ -65,6 +69,7 @@ export const ID_LAYER_KEYS = [
   "idPrisonsCourts",
   "idRailLines",
   "idRenewables",
+  "idRivers",
   "idRuralDevelopment",
   "idSchools",
   "idSpecialEconomicZones",

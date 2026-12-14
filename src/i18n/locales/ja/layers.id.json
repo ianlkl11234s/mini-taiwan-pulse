@@ -51,5 +51,7 @@
   "layer.idAquaculture": "養殖池（インドネシア）",
   "layer.idFarmland": "農地・OSM 由来（インドネシア）",
   "layer.idVeterinary": "動物病院（インドネシア）",
-  "layer.idIkn": "新首都 IKN の範囲・計画（インドネシア）"
+  "layer.idIkn": "新首都 IKN の範囲・計画（インドネシア）",
+  "layer.idRivers": "河川（インドネシア）",
+  "layer.idDams": "ダムと貯水池（インドネシア）"
 }

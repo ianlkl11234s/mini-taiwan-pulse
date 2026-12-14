@@ -51,5 +51,7 @@
   "layer.idAquaculture": "Aquaculture Ponds (Indonesia)",
   "layer.idFarmland": "Farmland (OSM-derived) (Indonesia)",
   "layer.idVeterinary": "Veterinary Clinics (Indonesia)",
-  "layer.idIkn": "New Capital (IKN) Boundaries & Planning (Indonesia)"
+  "layer.idIkn": "New Capital (IKN) Boundaries & Planning (Indonesia)",
+  "layer.idRivers": "Rivers (Indonesia)",
+  "layer.idDams": "Dams & Reservoirs (Indonesia)"
 }

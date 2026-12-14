@@ -4337,6 +4337,8 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "ID",
     defaultCollapsed: true,
     groups: [
+      { title: "水壩與水庫", layers: [fromManifest("idDams")] },
+      { title: "河川", layers: [fromManifest("idRivers")] },
       { title: "水利設施", layers: [fromManifest("idWaterFacilities")] },
       { title: "流域", layers: [fromManifest("idWatersheds")] },
     ],
