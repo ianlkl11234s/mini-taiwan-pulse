@@ -2785,3 +2785,9 @@ jpLandslidePrevention,地滑防止區域 Landslide Prevention Areas,JP,日本,�
 jpSteepSlope,急傾斜地崩壞危險區域 Steep-slope Hazard Areas,JP,日本,災害,custom,verified,jp_steep_slope,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"範圍 26,674 處、只有點的 2,933 處；未涵蓋：宮城、福井、山梨、愛知、京都、奈良、山口、香川、福岡、大分、宮崎"
 jpDisasterRisk,災害危險區域（建築限制） Disaster Hazard Zones,JP,日本,災害,custom,verified,jp_disaster_risk,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"依建築基準法第 39 條限制建築的 21,088 區；多數縣直接沿用急傾斜地指定，兩層會重疊"
 krForestOsm,森林分布（OSM） Forest (OSM),KR,南韓,林業,custom,verified,kr_forest_osm,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"南韓 OSM 畫成森林的面 51,755 塊（OSM 2026-10-30）；OSM 沒畫不等於沒有森林"
+eeFireWaterPoints,消防取水點 Fire-water Points,EE,愛沙尼亞,執法治安,custom,verified,ee_fire_water_points,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"消防栓 17,483、取水點 2,266；取水點只給代碼 LVK／VVK、授權未明示"
+eeMonitoringStations,水文與氣象測站 Hydrology & Weather Stations,EE,愛沙尼亞,水資源,custom,verified,ee_monitoring_stations,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"測站目錄 153 站；只有位置與觀測項目、授權未明示"
+eeNatura2000,Natura 2000 Natura 2000,EE,愛沙尼亞,自然保育,custom,verified,ee_natura2000,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,鳥類區 66、棲地區 539（40 處兩者皆是）
+eeNavMarks,航標與燈塔 Navigation Marks & Lighthouses,EE,愛沙尼亞,交通,custom,verified,ee_nav_marks,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"官方航標 1,680 筆（燈塔 55）；授權未明示"
+eeFerriesTimetable,渡輪航線（時刻表） Ferry Routes (Timetable),EE,愛沙尼亞,交通,custom,verified,ee_ferries_timetable,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,GTFS 渡輪 5 條航線；授權未明示
+eeFerriesOsm,渡輪航線（OpenStreetMap） Ferry Routes (OSM),EE,愛沙尼亞,交通,custom,verified,ee_ferries_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,OSM 渡輪航線 24 條（含跨國 8 條）

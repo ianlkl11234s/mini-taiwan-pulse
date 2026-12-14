@@ -42,5 +42,12 @@ export const EE_DATA_KEYS = [
   "eeProtectedAreas",
   "eeKeyHabitats",
   "eeMires",
+  // 補洞（2026-12-15，規格在 eeFillSpecs.ts）
+  "eeFireWaterPoints",
+  "eeMonitoringStations",
+  "eeNatura2000",
+  "eeNavMarks",
+  "eeFerriesTimetable",
+  "eeFerriesOsm",
 ] as const;
 export type EeDataKey = (typeof EE_DATA_KEYS)[number];

@@ -4645,7 +4645,7 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "公車", layers: [fromManifest("eeBusStops")] },
       { title: "橋梁", layers: [fromManifest("eeBridges")] },
       { title: "停車", layers: [fromManifest("eeParking")] },
-      { title: "機場與港口", layers: [fromManifest("eePortsAirports")] },
+      { title: "機場與港口", layers: [fromManifest("eePortsAirports"), fromManifest("eeNavMarks"), fromManifest("eeFerriesTimetable"), fromManifest("eeFerriesOsm")] },
       { title: "交通事故", layers: [fromManifest("eeTrafficAccidents")] },
     ],
   },
@@ -4691,6 +4691,7 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "水利設施", layers: [fromManifest("eeDams")] },
       { title: "自來水", layers: [fromManifest("eeWaterIntakes")] },
       { title: "水質與污水", layers: [fromManifest("eeWastewaterPlants")] },
+      { title: "水文測站", layers: [fromManifest("eeMonitoringStations")] },
     ],
   },
   {
@@ -4716,7 +4717,7 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "EE",
     defaultCollapsed: true,
     groups: [
-      { title: "消防", layers: [fromManifest("eeRescueStations")] },
+      { title: "消防", layers: [fromManifest("eeRescueStations"), fromManifest("eeFireWaterPoints")] },
       { title: "警政", layers: [fromManifest("eePoliceBorder")] },
     ],
   },
@@ -4768,7 +4769,7 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "EE",
     defaultCollapsed: true,
     groups: [
-      { title: "保護區", layers: [fromManifest("eeProtectedAreas")] },
+      { title: "保護區", layers: [fromManifest("eeProtectedAreas"), fromManifest("eeNatura2000")] },
       { title: "關鍵棲地", layers: [fromManifest("eeKeyHabitats")] },
       { title: "濕地", layers: [fromManifest("eeMires")] },
     ],
