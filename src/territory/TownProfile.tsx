@@ -25,13 +25,13 @@ import {
 import { POP_BREAKS, cellMetersOf, hexColors, fallbackTransitAttr, useTownProfileHexLayer, type CameraPadding } from "./townProfileHexLayer";
 import { LAYOUT } from "../styles/designTokens";
 import { LONG_TERM_BAR_RESERVE_VAR } from "../components/longTermBar/longTermBarLayout";
-import { BAR_TOP, LEFT_DOCK_TOP, LEFT_DOCK_X, PROFILE_WIDTH, bestPadding, mobilePadding, paddingCandidates, type BarSize } from "./townProfileLayout";
+import { LEFT_DOCK_X, PROFILE_WIDTH, barTop, dockTop, bestPadding, mobilePadding, paddingCandidates, type BarSize } from "./townProfileLayout";
 import "./territory.css";
 
 /** 雷達：256 px 寬（兩側各留 70 px 放標籤，英日文最長軸名也放得下）、標籤 11 px */
 const RADAR = { w: 256, h: 176, r: 46 };
 /** 左側浮動檔案（B／C）高度：貼滿到時間軸上方（與地方輪廓面板同一個算式） */
-const LEFT_HEIGHT = `calc(100vh - ${LAYOUT.leftDockTop}px - max(${LAYOUT.mapBottomInset + 56}px, var(${LONG_TERM_BAR_RESERVE_VAR}, 0px)))`;
+const leftHeight = (top: number) => `calc(100vh - ${top}px - max(${LAYOUT.mapBottomInset + 56}px, var(${LONG_TERM_BAR_RESERVE_VAR}, 0px)))`;
 
 /** 視窗大小（resize 即更新；鏡頭留白與版面寬度都依它重算） */
 function useViewport(): { w: number; h: number } {
@@ -194,11 +194,11 @@ export default function TownProfileMap({ mapRef, styleId, isDark, isMobile }: { 
 
   const padding: CameraPadding = useMemo(() => {
     if (isMobile) return mobilePadding(vp.h);
-    const cands = paddingCandidates(bar);
+    const cands = paddingCandidates(vp.w, bar);
     return bbox ? bestPadding(bbox, vp.w, vp.h, cands) : cands[0]!;
   }, [isMobile, vp.w, vp.h, bar, bbox]);
 
-  const barStyle: CSSProperties = { left: LEFT_DOCK_X + PROFILE_WIDTH + 12, top: BAR_TOP };
+  const barStyle: CSSProperties = { left: LEFT_DOCK_X + PROFILE_WIDTH + 12, top: barTop(vp.w) };
   return (
     <>
       {bbox && profileCode && <HexEffects mapRef={mapRef} styleId={styleId} code={profileCode} bbox={bbox} layer={profileLayer} isDark={isDark} transitAttr={transitAttr} padding={padding} />}
@@ -225,6 +225,7 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
   const T = useTerritoryText();
   const i18n = useLocale();
   const { list } = useTerritoryModel(true);
+  const vp = useViewport();
   const palette = isDark ? DARK_FEATURE : LIGHT_FEATURE;
   const bodyRef = useRef<HTMLDivElement>(null);
   const headRef = useRef<HTMLHeadingElement>(null);
@@ -259,7 +260,7 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
 
   const desktop = variant === "desktop";
   const box: CSSProperties = desktop
-    ? { position: "fixed", left: LEFT_DOCK_X, top: LEFT_DOCK_TOP, width: PROFILE_WIDTH, height: LEFT_HEIGHT, zIndex: "var(--z-floating-panel)" as unknown as number, pointerEvents: "auto" }
+    ? { position: "fixed", left: LEFT_DOCK_X, top: dockTop(vp.w), width: PROFILE_WIDTH, height: leftHeight(dockTop(vp.w)), zIndex: "var(--z-floating-panel)" as unknown as number, pointerEvents: "auto" }
     : { position: "relative", width: "100%", minHeight: 0 };
 
   const simSection = (m: NonNullable<typeof model>) => (

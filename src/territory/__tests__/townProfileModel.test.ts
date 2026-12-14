@@ -279,7 +279,7 @@ describe.skipIf(!existsSync(REAL))("鄉鎮檔案：資料契約（本機有檔�
   it("檔案面板寬度固定 440", () => { expect(PROFILE_WIDTH).toBe(440); });
   it("368 個鄉鎮在五種視窗下（含 820 寬平板）全境都放得進可視區（縮放不被夾住），磚大小合理", () => {
     for (const [vw, vh] of [[1440, 900], [1280, 720], [1106, 835], [1024, 768], [820, 1180]] as const) {
-      const cands = paddingCandidates({ w: 260, h: 110 });
+      const cands = paddingCandidates(vw, { w: 260, h: 110 });
       for (const [code, t] of Object.entries(data.towns)) {
         const zf = fitZoom(t.bbox, vw, vh, bestPadding(t.bbox, vw, vh, cands));
         expect(zf, `${code} ${vw}x${vh}`).toBeGreaterThanOrEqual(ZOOM_MIN);
