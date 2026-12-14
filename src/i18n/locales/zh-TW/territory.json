@@ -278,12 +278,12 @@
   "territory.profile.layers.transit": "公車與鐵路",
   "territory.profile.layers.hazard": "災害潛勢",
   "territory.profile.legend.popTitle": "每格人數（2020 推估）",
-  "territory.profile.legend.popNote": "約 500 公尺格；沒有人住的格子不畫",
+  "territory.profile.legend.popNote": "約 {m} 公尺格；沒有人住的格子不畫",
   "territory.profile.legend.transitTitle": "600 公尺內平日班次",
   "territory.profile.legend.hazardTitle": "潛勢範圍占格子 5% 以上",
   "territory.profile.legend.hazardSlide": "土石流或歷史崩塌",
   "territory.profile.legend.hazardFlood": "淹水（日雨量 650 毫米）",
-  "territory.profile.legend.hazardNone": "沒有達到 5% 的格子只畫格線",
+  "territory.profile.legend.hazardNone": "約 {m} 公尺格；低於 5% 的格子只畫框線",
   "territory.profile.unit.person": "人",
   "territory.profile.unit.pct": "%",
   "territory.profile.unit.bed": "床",
@@ -320,5 +320,6 @@
   "territory.profile.unit.popPlain": "{n} 人",
   "territory.profile.table.self": "本鄉鎮",
   "territory.profile.table.aria": "本鄉鎮與三個相似鄉鎮的比較",
-  "territory.profile.unit.perPing": "／坪"
+  "territory.profile.unit.perPing": "／坪",
+  "territory.profile.legend.transitNote": "約 {m} 公尺格；以格子中心判斷，不是人口比例"
 }

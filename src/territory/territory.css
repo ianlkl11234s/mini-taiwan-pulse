@@ -112,5 +112,6 @@
 .tp-legend { font-size: var(--font-sm); }
 .tp-mapbar .tp-legend { display: flex; flex-wrap: wrap; align-items: center; }
 .tp-legend-title { font-size: var(--font-sm); font-weight: var(--font-weight-semibold); margin-right: var(--space-md); }
+.tp-legend-sub { flex-basis: 100%; font-size: var(--font-xs); opacity: 0.7; margin-top: 2px; }
 .tp-legend-rows { display: flex; flex-wrap: wrap; gap: 2px var(--space-lg); margin-top: 3px; }
 .tp-mapbar .tp-legend-rows { margin-top: 0; }

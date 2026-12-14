@@ -1,4 +1,7 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, openSync, readFileSync, readSync } from "node:fs";
+import { PMTiles, type RangeResponse, type Source } from "pmtiles";
+import { VectorTile } from "@mapbox/vector-tile";
+import Pbf from "pbf";
 import { join } from "node:path";
 import { beforeEach, describe, expect, it } from "vitest";
 import { translate } from "../../i18n/translate";
@@ -7,7 +10,7 @@ import {
   SECTIONS, buildRow, buildSections, enMoney, rowValueText, similarRow, shortName, hiLoRows, leadSentence, popText, rankLabel, scoreState, sectionIntro, similarTowns, townTitle,
   type IndTuple, type ProfileCtx, type TownProfile, type TownProfilesFile,
 } from "../townProfileModel";
-import { MAPBAR_H, MAPBAR_TOP, POP_BREAKS, ZOOM_MAX, ZOOM_MIN, cameraZoom, fitZoom, tileZoomFor } from "../townProfileHexLayer";
+import { HAZARD_MIN_RATIO, MAPBAR_H, MAPBAR_TOP, POP_BREAKS, ZOOM_MAX, ZOOM_MIN, cameraZoom, fitZoom, tileZoomFor } from "../townProfileHexLayer";
 import { TILES_MAX, tilesCovering } from "../townProfileCells";
 
 const root = join(__dirname, "..", "..", "..");
@@ -191,9 +194,9 @@ describe("鄉鎮檔案：地圖", () => {
     expect(cameraZoom(20)).toBe(ZOOM_MAX);
   });
   it("取磚級別：人口永遠 500 m（z11）；班次／災害小鄉鎮用 200 m（z12）", () => {
-    expect(tileZoomFor("pop", 13)).toBe(11);
-    expect(tileZoomFor("transit", 9)).toBe(11);
-    expect(tileZoomFor("hazard", 12)).toBe(12);
+    expect(tileZoomFor("pop")).toBe(11);
+    expect(tileZoomFor("transit")).toBe(11);
+    expect(tileZoomFor("hazard")).toBe(12);
   });
   it("覆蓋的磚：包含 bbox 四角，且張數有上限", () => {
     const t = tilesCovering([120.9, 23.9, 121.1, 24.1], 11);
@@ -280,7 +283,7 @@ describe.skipIf(!existsSync(REAL))("鄉鎮檔案：資料契約（本機有檔�
         expect(zf, `${code} ${vw}x${vh}`).toBeGreaterThanOrEqual(ZOOM_MIN);
         expect(zf, `${code}`).toBeLessThanOrEqual(ZOOM_MAX + 3);
         for (const layer of ["pop", "transit", "hazard"] as const) {
-          const n = tilesCovering(t.bbox, tileZoomFor(layer, zf)).length;
+          const n = tilesCovering(t.bbox, tileZoomFor(layer)).length;
           expect(n, `${code} ${layer} 磚數`).toBeLessThanOrEqual(TILES_MAX);
         }
       }
@@ -299,5 +302,46 @@ describe.skipIf(!existsSync(REAL))("鄉鎮檔案：資料契約（本機有檔�
         similarTowns(t, ctx);
       }
     }
+  });
+});
+
+const GRID = join(root, "public/geo/h3_territory/tw_h3_grid_20261214.pmtiles");
+describe.skipIf(!existsSync(REAL) || !existsSync(GRID))("鄉鎮檔案：災害格數（200 m 格，與 cells_r9 一致）", () => {
+  const data: TownProfilesFile = JSON.parse(readFileSync(REAL, "utf8"));
+  const fd = openSync(GRID, "r");
+  const src: Source = {
+    getKey: () => "grid",
+    getBytes: async (offset, length) => {
+      const b = Buffer.alloc(length);
+      const n = readSync(fd, b, 0, length, offset);
+      return { data: b.buffer.slice(b.byteOffset, b.byteOffset + n) } as RangeResponse;
+    },
+  };
+  /** 某鄉鎮 200 m 格中「土石流或歷史崩塌 ≥5%」與「淹水 ≥5%」各有幾格（兩類可重疊，各自獨立數） */
+  async function hazardCells(name: string) {
+    const arc = new PMTiles(src);
+    const code = Object.keys(data.towns).find((c) => data.towns[c]!.tw === name)!;
+    expect(code, name).toBeDefined();
+    const seen = new Set<string>();
+    let slide = 0, flood = 0;
+    for (const [x, y] of tilesCovering(data.towns[code]!.bbox, 12)) {
+      const r = await arc.getZxy(12, x, y);
+      if (!r) continue;
+      const layer = Object.values(new VectorTile(new Pbf(new Uint8Array(r.data))).layers)[0]!;
+      for (let k = 0; k < layer.length; k++) {
+        const p = layer.feature(k).properties;
+        if (String(p.town_code) !== code || seen.has(String(p.h3))) continue;
+        seen.add(String(p.h3));
+        if (Number(p.debris_flow_ratio ?? 0) >= HAZARD_MIN_RATIO || Number(p.landslide_hist_ratio ?? 0) >= HAZARD_MIN_RATIO) slide++;
+        if (Number(p.flood650_ratio ?? 0) >= HAZARD_MIN_RATIO) flood++;
+      }
+    }
+    return { slide, flood };
+  }
+  it("池上鄉：崩塌或土石流 18 格、淹水 86 格", async () => {
+    expect(await hazardCells("池上鄉")).toEqual({ slide: 18, flood: 86 });
+  });
+  it("埔里鎮：崩塌或土石流 128 格、淹水 171 格", async () => {
+    expect(await hazardCells("埔里鎮")).toEqual({ slide: 128, flood: 171 });
   });
 });

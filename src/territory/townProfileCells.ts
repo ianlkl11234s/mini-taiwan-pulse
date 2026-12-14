@@ -14,7 +14,7 @@ import { tileOf } from "./territoryCellLookup";
 
 /** 地圖畫格子需要的欄位（其餘不帶，GeoJSON 才小） */
 const KEEP = ["h3", "town_code", "res", "ghsl_pop_2020", "transit_level", "debris_flow_ratio", "landslide_hist_ratio", "flood650_ratio"] as const;
-export const TILES_MAX = 40;
+export const TILES_MAX = 60;
 
 let archive: PMTiles | null = null;
 const tileCache = new Map<string, Promise<VectorTile | null>>();

@@ -8,7 +8,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, 
 import type { Map as MapboxMap } from "mapbox-gl";
 import { X } from "lucide-react";
 import { DARK_FEATURE, FeatureThemeProvider, LIGHT_FEATURE, useFeatureTheme } from "../components/featureInfo/featureTheme";
-import { DARK_LEGEND, LIGHT_LEGEND, LegendNote, LegendRow, LegendThemeCtx, SwatchHatch, SwatchSquare } from "../components/legend/legendKit";
+import { DARK_LEGEND, LIGHT_LEGEND, LegendRow, LegendThemeCtx, SwatchHatch, SwatchSquare } from "../components/legend/legendKit";
 import { COLORS, FONT_CJK, FONT_DATA, FONT_SIZE, FONT_WEIGHT, LIGHT, RADIUS, SPACING, SURFACE } from "../styles/designTokens";
 import { useLocale } from "../state/localeStore";
 import { placeName } from "../i18n/placeText";
@@ -21,7 +21,7 @@ import {
   buildSections, hiLoRows, leadSentence, loadTownProfiles, profileOf, rowValueText, scoreState, shortName, similarRow, similarTowns, townTitle,
   type ProfileCtx, type ProfileRow, type TownProfile, type TownProfilesFile,
 } from "./townProfileModel";
-import { MAPBAR_H, MAPBAR_TOP, POP_BREAKS, hexColors, fallbackTransitAttr, useTownProfileHexLayer, type CameraPadding } from "./townProfileHexLayer";
+import { MAPBAR_H, MAPBAR_TOP, POP_BREAKS, cellMetersOf, hexColors, fallbackTransitAttr, useTownProfileHexLayer, type CameraPadding } from "./townProfileHexLayer";
 import "./territory.css";
 
 /** 桌機面板寬度（示意 452） */
@@ -122,14 +122,14 @@ function LayerSwitch({ T, layer, t }: { T: TerritoryText; layer: ProfileLayer; t
   );
 }
 
-function HexLegend({ layer, isDark, T, fmt, transitAttr, note }: { note: boolean; layer: ProfileLayer; isDark: boolean; T: TerritoryText; fmt: (n: number) => string; transitAttr: ReturnType<typeof fallbackTransitAttr> }) {
+function HexLegend({ layer, isDark, T, fmt, transitAttr, cellMeters }: { cellMeters: number; layer: ProfileLayer; isDark: boolean; T: TerritoryText; fmt: (n: number) => string; transitAttr: ReturnType<typeof fallbackTransitAttr> }) {
   const c = useMemo(() => hexColors(isDark, transitAttr), [isDark, transitAttr]);
   const scale = c.transit;
   const popLabels = [`${fmt(POP_BREAKS[0])}–${fmt(POP_BREAKS[1] - 1)}`, `${fmt(POP_BREAKS[1])}–${fmt(POP_BREAKS[2] - 1)}`, `${fmt(POP_BREAKS[2])}–${fmt(POP_BREAKS[3] - 1)}`, `${fmt(POP_BREAKS[3])}–${fmt(POP_BREAKS[4] - 1)}`, `${fmt(POP_BREAKS[4])}+`];
   const title = layer === "pop" ? T.profileLegendPopTitle : layer === "transit" ? T.profileLegendTransitTitle : T.profileLegendHazardTitle;
   return (
     <LegendThemeCtx.Provider value={isDark ? DARK_LEGEND : LIGHT_LEGEND}>
-      <div className="tp-legend" role="group" aria-label={title} title={layer === "pop" ? T.profileLegendPopNote : layer === "transit" ? T.legendTransitNote : T.profileLegendHazardNone}>
+      <div className="tp-legend" role="group" aria-label={title} >
         <b className="tp-legend-title">{title}</b>
         <div className="tp-legend-rows">
           {layer === "pop" && c.pop.map((col, i) => <LegendRow key={col} swatch={<SwatchSquare color={col} />}>{popLabels[i]}</LegendRow>)}
@@ -142,7 +142,7 @@ function HexLegend({ layer, isDark, T, fmt, transitAttr, note }: { note: boolean
             <LegendRow swatch={<SwatchSquare color={c.flood} />}>{T.profileLegendHazardFlood}</LegendRow>
           </>}
         </div>
-        {note && <LegendNote>{layer === "pop" ? T.profileLegendPopNote : layer === "transit" ? T.legendTransitNote : T.profileLegendHazardNone}</LegendNote>}
+        <div className="tp-legend-sub">{T.profileLegendSub(layer, cellMeters)}</div>
       </div>
     </LegendThemeCtx.Provider>
   );
@@ -174,7 +174,7 @@ export default function TownProfileMap({ mapRef, styleId, isDark, isMobile, left
       {!isMobile && town && (
         <div className="tp-mapbar" style={{ left: leftInset + TERRITORY_PANEL_W + 12, maxWidth: Math.max(240, Math.min(420, window.innerWidth - (leftInset + TERRITORY_PANEL_W + 12) - Math.min(PROFILE_WIDTH, window.innerWidth * 0.92) - 100)), background: isDark ? SURFACE.strong : LIGHT.surfacePanel, borderColor: isDark ? COLORS.borderMid ?? "rgba(255,255,255,0.18)" : LIGHT.border, color: isDark ? COLORS.textStrong : LIGHT.textStrong }}>
           <LayerSwitch T={T} layer={profileLayer} t={{ muted: isDark ? COLORS.textMuted : LIGHT.textMuted }} />
-          <HexLegend note={false} layer={profileLayer} isDark={isDark} T={T} fmt={(n) => i18n.formatNumber(n, { maximumFractionDigits: 0 })} transitAttr={transitAttr ?? fallbackTransitAttr()} />
+          <HexLegend cellMeters={cellMetersOf(profileLayer)} layer={profileLayer} isDark={isDark} T={T} fmt={(n) => i18n.formatNumber(n, { maximumFractionDigits: 0 })} transitAttr={transitAttr ?? fallbackTransitAttr()} />
         </div>
       )}
     </>
@@ -257,7 +257,7 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
           {variant === "sheet" && town && (
             <div style={{ marginBottom: SPACING.lg, display: "flex", flexDirection: "column", gap: SPACING.sm }}>
               <LayerSwitch T={T} layer={profileLayer} t={{ muted: palette.textMuted }} />
-              <HexLegend note layer={profileLayer} isDark={isDark} T={T} fmt={(n) => i18n.formatNumber(n, { maximumFractionDigits: 0 })} transitAttr={transitAttr} />
+              <HexLegend cellMeters={cellMetersOf(profileLayer)} layer={profileLayer} isDark={isDark} T={T} fmt={(n) => i18n.formatNumber(n, { maximumFractionDigits: 0 })} transitAttr={transitAttr} />
             </div>
           )}
           {state.status === "loading" && <div role="status" style={{ fontSize: FONT_SIZE.md, color: palette.textDim }}>{T.profileLoading}</div>}

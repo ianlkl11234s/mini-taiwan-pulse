@@ -278,12 +278,12 @@
   "territory.profile.layers.transit": "Bus and rail",
   "territory.profile.layers.hazard": "Hazard exposure",
   "territory.profile.legend.popTitle": "People per cell (2020 estimate)",
-  "territory.profile.legend.popNote": "About 500 m cells; cells with nobody are not drawn",
+  "territory.profile.legend.popNote": "About {m} m cells; cells with nobody are not drawn",
   "territory.profile.legend.transitTitle": "Weekday departures within 600 m",
   "territory.profile.legend.hazardTitle": "Hazard zone covers 5% or more of the cell",
   "territory.profile.legend.hazardSlide": "Debris flow or past landslide",
   "territory.profile.legend.hazardFlood": "Flooding (650 mm of rain a day)",
-  "territory.profile.legend.hazardNone": "Cells below 5% show only the grid line",
+  "territory.profile.legend.hazardNone": "About {m} m cells; cells below 5% show only the grid line",
   "territory.profile.unit.person": "people",
   "territory.profile.unit.pct": "%",
   "territory.profile.unit.bed": "beds",
@@ -320,5 +320,6 @@
   "territory.profile.unit.popPlain": "{n}",
   "territory.profile.table.self": "This township",
   "territory.profile.table.aria": "Comparison of this township with three similar ones",
-  "territory.profile.unit.perPing": "/ping"
+  "territory.profile.unit.perPing": "/ping",
+  "territory.profile.legend.transitNote": "About {m} m cells; judged at the cell center, not a share of residents"
 }

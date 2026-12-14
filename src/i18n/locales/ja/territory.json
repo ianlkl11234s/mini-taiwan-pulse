@@ -278,12 +278,12 @@
   "territory.profile.layers.transit": "バスと鉄道",
   "territory.profile.layers.hazard": "災害リスク",
   "territory.profile.legend.popTitle": "セルあたり人数（2020年推計）",
-  "territory.profile.legend.popNote": "約500mセル。無人のセルは描きません",
+  "territory.profile.legend.popNote": "約{m}mセル。無人のセルは描きません",
   "territory.profile.legend.transitTitle": "600m以内の平日の本数",
   "territory.profile.legend.hazardTitle": "想定範囲がセルの5%以上",
   "territory.profile.legend.hazardSlide": "土石流または過去の崩壊",
   "territory.profile.legend.hazardFlood": "浸水（日雨量650mm）",
-  "territory.profile.legend.hazardNone": "5%未満のセルは枠線のみ",
+  "territory.profile.legend.hazardNone": "約{m}mセル。5%未満のセルは枠線のみ",
   "territory.profile.unit.person": "人",
   "territory.profile.unit.pct": "%",
   "territory.profile.unit.bed": "床",
@@ -320,5 +320,6 @@
   "territory.profile.unit.popPlain": "{n}人",
   "territory.profile.table.self": "この郷鎮",
   "territory.profile.table.aria": "この郷鎮と似た3郷鎮の比較",
-  "territory.profile.unit.perPing": "/坪"
+  "territory.profile.unit.perPing": "/坪",
+  "territory.profile.legend.transitNote": "約{m}mセル。セル中心で判定。居住人口の割合ではありません"
 }

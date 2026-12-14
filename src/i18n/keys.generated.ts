@@ -9472,6 +9472,7 @@ export type GeneratedStaticKey =
   | "territory.profile.legend.hazardTitle"
   | "territory.profile.legend.popNote"
   | "territory.profile.legend.popTitle"
+  | "territory.profile.legend.transitNote"
   | "territory.profile.legend.transitTitle"
   | "territory.profile.lo.heading"
   | "territory.profile.loadFailed"

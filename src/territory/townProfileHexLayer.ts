@@ -6,7 +6,7 @@
  * 欄位包要整級 ids＋幾何，另下載整包 res9（163 MB）不可。所以：不論縮放，一律畫 500 m 或 200 m 的真格。
  * 鄉鎮界線與遮罩仍用 admin PMTiles。關閉（元件卸載）即移除全部圖層與 source，地方輪廓原本的上色與選取不受影響。
  */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ExpressionSpecification, Map as MapboxMap } from "mapbox-gl";
 import { loadTownCells, EMPTY_CELLS, type TownCells } from "./townProfileCells";
 import { registerPmtilesSourceTypeOnce } from "../map/pmtilesSourceType";
@@ -34,6 +34,8 @@ const ALL_LAYERS = [L_OUTLINE, L_LINE, L_HATCH, L_FILL, L_MASK];
 export const POP_BREAKS = [1, 100, 500, 2000, 5000] as const;
 /** 災害潛勢：範圍占格子比例 ≥5% 才著色 */
 export const HAZARD_MIN_RATIO = 0.05;
+/** 格線：縮小時淡出，200 m 格才不會糊成一片 */
+const LINE_OPACITY: ExpressionSpecification = ["interpolate", ["linear"], ["zoom"], 9, 0.1, 12, 0.35];
 
 /** 鏡頭縮放的絕對範圍：下限夠放下全台最大的鄉鎮（測試鎖住），上限避免小離島放到看不出位置 */
 export const ZOOM_MIN = 7;
@@ -53,10 +55,12 @@ export function fitZoom(bbox: [number, number, number, number], vw: number, vh: 
 }
 export const cameraZoom = (zf: number): number => Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, zf));
 
-/** 取哪一級的磚（純函式）：人口只有 500 m（z11）以粗；班次與災害在鄉鎮夠小（全境縮放 ≥11.5）時用 200 m（z12）。磚數由 tilesCovering 把關 */
-export function tileZoomFor(layer: ProfileLayer, zf: number): 11 | 12 {
-  return layer !== "pop" && zf >= 11.5 ? 12 : 11;
+/** 取哪一級的磚（純函式，與縮放無關）：災害一律 200 m（z12，5% 門檻在 500 m 會把小範圍崩塌平均掉）；人口與班次 500 m（z11）。磚數由 tilesCovering 把關 */
+export function tileZoomFor(layer: ProfileLayer): 11 | 12 {
+  return layer === "hazard" ? 12 : 11;
 }
+/** 這個看法的格邊長（公尺，圖例用） */
+export const cellMetersOf = (layer: ProfileLayer): number => (tileZoomFor(layer) === 12 ? 200 : 500);
 
 const townFilter = (code: string): ExpressionSpecification => ["==", ["to-string", ["get", "town_code"]], code];
 const num = (k: string): ExpressionSpecification => ["to-number", ["get", k], 0];
@@ -108,7 +112,7 @@ function applyPaint(map: MapboxMap, code: string, { layer, isDark, transitAttr }
   map.setFilter(L_HATCH, hatch as ExpressionSpecification);
   map.setLayoutProperty(L_HATCH, "visibility", layer === "transit" ? "visible" : "none");
   map.setPaintProperty(L_LINE, "line-color", base.line);
-  map.setPaintProperty(L_LINE, "line-opacity", 0.35);
+  map.setPaintProperty(L_LINE, "line-opacity", LINE_OPACITY);
   map.setPaintProperty(L_MASK, "fill-color", mapSeamColor(isDark));
   map.setPaintProperty(L_OUTLINE, "line-color", isDark ? SELECTION_RING.dark : SELECTION_RING.light);
   map.setFilter(L_MASK, ["!=", ["to-string", ["get", "code"]], code]);
@@ -151,11 +155,7 @@ export function useTownProfileHexLayer(
   const cellsRef = useRef<TownCells>(EMPTY_CELLS);
   cellsRef.current = cells;
   // 格子資料：鄉鎮或磚級變了才重取；先清空（不留前一個鄉鎮的格子），晚到的舊請求丟掉
-  const tileZ = useMemo(() => {
-    const c = mapRef.current?.getContainer();
-    return tileZoomFor(layer, c ? fitZoom(bbox, c.clientWidth, c.clientHeight, padding) : 0);
-    // padding 物件每次 render 新建：用數值相依
-  }, [mapRef, mapTick, bbox, layer, padding.top, padding.bottom, padding.left, padding.right]);
+  const tileZ = tileZoomFor(layer);
   useEffect(() => {
     let stale = false;
     setCells(EMPTY_CELLS);
@@ -193,7 +193,7 @@ export function useTownProfileHexLayer(
         if (!map.hasImage(hid)) map.addImage(hid, hatchImageData("missing", dark));
         map.addLayer({ id: L_HATCH, type: "fill", ...grid, layout: { visibility: "none" }, paint: { "fill-pattern": hid, "fill-antialias": false } }, before);
       }
-      if (!map.getLayer(L_LINE)) map.addLayer({ id: L_LINE, type: "line", ...grid, paint: { "line-color": base.line, "line-opacity": 0.35, "line-width": ["interpolate", ["linear"], ["zoom"], 9, 0.3, 12, 0.8] } }, before);
+      if (!map.getLayer(L_LINE)) map.addLayer({ id: L_LINE, type: "line", ...grid, paint: { "line-color": base.line, "line-opacity": LINE_OPACITY, "line-width": ["interpolate", ["linear"], ["zoom"], 9, 0.3, 12, 0.8] } }, before);
       if (!map.getLayer(L_OUTLINE)) map.addLayer({ id: L_OUTLINE, type: "line", ...admin, paint: { "line-color": SELECTION_RING.dark, "line-width": 2.5, "line-opacity": 1 } }, before);
       applyPaint(map, paintRef.current.code, paintRef.current);
       return true;
