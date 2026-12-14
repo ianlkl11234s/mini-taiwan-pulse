@@ -1,11 +1,17 @@
 {
-  "count": 91,
+  "count": 100,
   "gisLayers": {
     "gbAdminBoundaries": {
       "layers": [
         "gb-admin-lad-fill"
       ],
       "type": "gbAdminBoundaries"
+    },
+    "gbAirfields": {
+      "layers": [
+        "gb-airfields-circle"
+      ],
+      "type": "gbAirfields"
     },
     "gbAquaculture": {
       "layers": [
@@ -31,6 +37,12 @@
         "gb-bridges-tunnels-tunnel-line"
       ],
       "type": "gbBridgesTunnels"
+    },
+    "gbBrmaSco": {
+      "layers": [
+        "gb-brma-sco-fill"
+      ],
+      "type": "gbBrmaSco"
     },
     "gbBrownfield": {
       "layers": [
@@ -102,6 +114,12 @@
       ],
       "type": "gbEarthquakes"
     },
+    "gbFerryOsm": {
+      "layers": [
+        "gb-ferry-osm-line"
+      ],
+      "type": "gbFerryOsm"
+    },
     "gbFireStations": {
       "layers": [
         "gb-fire-stations-circle"
@@ -164,6 +182,12 @@
         "gb-geosure-fill"
       ],
       "type": "gbGroundStability"
+    },
+    "gbHarbourLimits": {
+      "layers": [
+        "gb-harbour-limits-fill"
+      ],
+      "type": "gbHarbourLimits"
     },
     "gbHealthFacilities": {
       "layers": [
@@ -243,6 +267,18 @@
       ],
       "type": "gbMaritimeLimits"
     },
+    "gbNavMarks": {
+      "layers": [
+        "gb-nav-marks-circle"
+      ],
+      "type": "gbNavMarks"
+    },
+    "gbNiSettlements": {
+      "layers": [
+        "gb-ni-settlements-fill"
+      ],
+      "type": "gbNiSettlements"
+    },
     "gbNoise": {
       "layers": [
         "gb-noise-fill"
@@ -256,6 +292,12 @@
         "gb-oil-gas-fields-fill"
       ],
       "type": "gbOilGasFields"
+    },
+    "gbOnshoreWells": {
+      "layers": [
+        "gb-onshore-wells-circle"
+      ],
+      "type": "gbOnshoreWells"
     },
     "gbOpenAccessLand": {
       "layers": [
@@ -289,6 +331,12 @@
         "gb-ea-pollution-inventory-circle"
       ],
       "type": "gbPollutionInventoryEngland"
+    },
+    "gbPortsOsm": {
+      "layers": [
+        "gb-ports-osm-circle"
+      ],
+      "type": "gbPortsOsm"
     },
     "gbPowerLines": {
       "layers": [
@@ -445,6 +493,12 @@
         "gb-tree-protection-points-circle"
       ],
       "type": "gbTreeProtection"
+    },
+    "gbUrbanRuralSco": {
+      "layers": [
+        "gb-urban-rural-sco-fill"
+      ],
+      "type": "gbUrbanRuralSco"
     },
     "gbVisitorExperience": {
       "layers": [
@@ -667,6 +721,59 @@
         "valueText": "0.85"
       }
     ],
+    "gbAirfields": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "大中型機場",
+            "value": "major"
+          },
+          {
+            "label": "小型機場",
+            "value": "small"
+          },
+          {
+            "label": "直升機場",
+            "value": "heli"
+          },
+          {
+            "label": "已關閉",
+            "value": "closed"
+          },
+          {
+            "label": "水上機場、熱氣球場",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "major",
+          "small",
+          "heli",
+          "closed",
+          "other"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "gbAquaculture": [
       {
         "label": "狀態",
@@ -833,6 +940,30 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
+      }
+    ],
+    "gbBrmaSco": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "租屋市場區",
+            "value": "brma"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "brma"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
       }
     ],
     "gbBrownfield": [
@@ -1635,6 +1766,30 @@
         "valueText": "1.0"
       }
     ],
+    "gbFerryOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "渡輪航線（示意）",
+            "value": "route"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "route"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      }
+    ],
     "gbFireStations": [
       {
         "label": "透明度 0.80",
@@ -2069,6 +2224,45 @@
         "step": 0.05,
         "value": 0.55,
         "valueText": "0.55"
+      }
+    ],
+    "gbHarbourLimits": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "地方政府",
+            "value": "local"
+          },
+          {
+            "label": "信託",
+            "value": "trust"
+          },
+          {
+            "label": "民營",
+            "value": "private"
+          },
+          {
+            "label": "王室",
+            "value": "crown"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "local",
+          "trust",
+          "private",
+          "crown"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
       }
     ],
     "gbHealthFacilities": [
@@ -2523,6 +2717,113 @@
         "valueText": "0.85"
       }
     ],
+    "gbNavMarks": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "燈塔",
+            "value": "lighthouse"
+          },
+          {
+            "label": "燈（小型、浮動）",
+            "value": "light"
+          },
+          {
+            "label": "燈標",
+            "value": "beacon"
+          },
+          {
+            "label": "浮標",
+            "value": "buoy"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "lighthouse",
+          "light",
+          "beacon",
+          "buoy"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "gbNiSettlements": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "A　貝爾法斯特都會區",
+            "value": "A"
+          },
+          {
+            "label": "B　德里市區",
+            "value": "B"
+          },
+          {
+            "label": "C　大型鎮",
+            "value": "C"
+          },
+          {
+            "label": "D　中型鎮",
+            "value": "D"
+          },
+          {
+            "label": "E　小型鎮",
+            "value": "E"
+          },
+          {
+            "label": "F　中間聚落",
+            "value": "F"
+          },
+          {
+            "label": "G　村",
+            "value": "G"
+          },
+          {
+            "label": "H　小村與小聚落",
+            "value": "H"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      }
+    ],
     "gbNoise": [
       {
         "label": "噪音來源",
@@ -2605,6 +2906,49 @@
         ],
         "type": "select",
         "value": "polygon"
+      }
+    ],
+    "gbOnshoreWells": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "井口仍在（含封存、未封井）",
+            "value": "present"
+          },
+          {
+            "label": "已封井或拆除",
+            "value": "decommissioned"
+          },
+          {
+            "label": "其他（計畫中、豁免）",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "present",
+          "decommissioned",
+          "other"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "gbOpenAccessLand": [
@@ -3051,6 +3395,49 @@
         "step": 0.05,
         "value": 0.8,
         "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "gbPortsOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "港區",
+            "value": "port"
+          },
+          {
+            "label": "港灣（含漁港、小碼頭）",
+            "value": "harbour"
+          },
+          {
+            "label": "遊艇港",
+            "value": "marina"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "port",
+          "harbour",
+          "marina"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
       },
       {
         "label": "大小 1.0",
@@ -4323,6 +4710,65 @@
         ],
         "type": "select",
         "value": "polygon"
+      }
+    ],
+    "gbUrbanRuralSco": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "大型都市（12.5 萬人以上）",
+            "value": "1"
+          },
+          {
+            "label": "其他都市（1 萬至 12.5 萬人）",
+            "value": "2"
+          },
+          {
+            "label": "可達的小鎮",
+            "value": "3"
+          },
+          {
+            "label": "偏遠小鎮",
+            "value": "4"
+          },
+          {
+            "label": "極偏遠小鎮",
+            "value": "5"
+          },
+          {
+            "label": "可達鄉村",
+            "value": "6"
+          },
+          {
+            "label": "偏遠鄉村",
+            "value": "7"
+          },
+          {
+            "label": "極偏遠鄉村",
+            "value": "8"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
       }
     ],
     "gbVisitorExperience": [
