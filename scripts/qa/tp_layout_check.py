@@ -160,6 +160,8 @@ def main():
             name, lng, lat, z = TOWNS[tn]
             code = next(c for c, t in profiles.items() if t["tw"] == name and (tn != "中山" or t["co"] == "臺北市"))
             bbox = profiles[code]["bbox"]
+            if mobile and tn != opt.towns.split(",")[0]:  # 返回後抽屜仍展開、蓋住地圖中心，換鄉鎮要重開頁面
+                ab("open", "about:blank"); ab("open", opt.url + "/?lang=" + opt.lang); time.sleep(14); setup_territory(mobile)
             pick_town(name, lng, lat, z, mobile)
             before_panel = ev(PANEL_TEXT)
             label = f"{vp} {tn}"
@@ -167,6 +169,8 @@ def main():
             if not click_el(q("[data-tp=open]"), f"{tn} 開檔案", pause=9):
                 rows.append({"label": label + " 開檔案失敗", "probs": failures[-1:]}); continue
             flow, probs = [], []
+            got = ev("document.querySelector('.tp-title')?.innerText||''")
+            if opt.lang == "zh-TW" and name not in str(got): probs.append(f"開錯鄉鎮：要 {name}，畫面是 {got}")
             if not mobile:
                 if opt.selftest: ev("(()=>{const s=document.createElement('style');s.textContent='.tp-body{padding-right:150px !important}';document.head.appendChild(s);return 1})()")
                 probs += check_desktop(bbox)
@@ -176,7 +180,7 @@ def main():
                 shot(f"{tag}_檔案頂端")
             flow_layers(tag, flow)
             if opt.env:
-                ev("(()=>{const h=document.getElementById('tp-h-hazard');const b=document.querySelector('.tp-body');if(h&&b){b.scrollTo({top:h.offsetTop-b.offsetTop-8})}return 1})()"); time.sleep(1.5); shot(f"{tag}_環境段")
+                ev("(()=>{const h=document.getElementById('tp-h-hazard');const b=document.querySelector('.tp-body');if(h&&b){b.scrollTo({top:h.offsetTop-b.offsetTop-8});if(innerWidth<768)h.scrollIntoView({block:'start'})}return 1})()"); time.sleep(1.5); shot(f"{tag}_環境段")
                 ev("(()=>{const b=document.querySelector('.tp-body');b&&b.scrollTo({top:0});return 1})()")
             if opt.bottom:
                 ev("(()=>{const b=document.querySelector('.tp-body')||document.querySelector('.territory-profile');b.scrollTo({top:1e5});return 1})()"); time.sleep(1.5); shot(f"{tag}_下半")
