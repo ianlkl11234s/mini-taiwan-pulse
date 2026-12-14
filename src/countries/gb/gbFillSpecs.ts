@@ -217,7 +217,7 @@ export const GB_FILL_SPECS: readonly PhLayerSpec<GbFillKey>[] = [
       l3("113 條（35 條往返重複已合併）。航線 3 公里內碰到的英國構成國：英格蘭 69、蘇格蘭 35、北愛 12、威爾斯 5（Holyhead–都柏林、Fishguard–羅斯萊爾、Pembroke Dock–羅斯萊爾）；一條跨海航線會同時算在兩地。只收與英國相接的航線，跨海到愛爾蘭、法國、北歐的整條保留；OSM 沒有建成航線關聯的渡輪不會出現", "113 routes (35 two-way duplicates merged). UK nations within 3 km of a route: England 69, Scotland 35, Northern Ireland 12, Wales 5 (Holyhead–Dublin, Fishguard–Rosslare, Pembroke Dock–Rosslare); a cross-sea route counts for both ends. Only routes touching the UK are kept, with routes to Ireland, France and Scandinavia kept whole; ferries not mapped as OSM route relations are absent", "113 航路（往復の重複 35 を統合）。航路から 3 km 以内にある英国の構成国：イングランド 69・スコットランド 35・北アイルランド 12・ウェールズ 5（Holyhead–ダブリン、Fishguard–ロスレア、Pembroke Dock–ロスレア）。海を渡る航路は両端でそれぞれ数える。英国に接する航路のみ収録し、アイルランド・フランス・北欧への航路は全線を残す。OSM で航路リレーションになっていないフェリーは表示されない"),
     ],
     popupNotes: [missing("name", "名稱", "Name", "名称"), missing("operator", "營運者", "Operator", "運営者")],
-    sourceOrg: "OpenStreetMap contributors", sourceUrl: "https://www.openstreetmap.org/copyright", license: ODBL_L, fetchedAt: AT, opacity: 0.8, loading: loading("渡輪航線", "ferry routes", "フェリー航路"),
+    sourceOrg: "OpenStreetMap contributors", sourceUrl: "https://www.openstreetmap.org/copyright", license: ODBL_L, fetchedAt: AT, opacity: 0.8, dashLabel: null, loading: loading("渡輪航線", "ferry routes", "フェリー航路"),
   },
   {
     key: "gbUrbanRuralSco", file: "gb_urban_rural_sco.pmtiles", sourceId: "gb-urban-rural-sco", srcMinzoom: 4, srcMaxzoom: 12, color: URBAN_RURAL_8[2]!, count: 8,
