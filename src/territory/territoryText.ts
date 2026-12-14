@@ -1,5 +1,5 @@
 /**
- * 領土格的介面字：正本在 `src/i18n/locales/<語系>/territory.json`（中文是正本），這裡只把 t() 包成好用的物件。
+ * 「地方輪廓」（2026-12-14 前叫「領土格」，程式與資料路徑沿用 territory）的介面字：正本在 `src/i18n/locales/<語系>/territory.json`（中文是正本），這裡只把 t() 包成好用的物件。
  * 屬性名稱與單位來自 attributes.json（中文 label／unit，英日文 name_en／unit_en…，見 attrName、displayUnit）；來源、說明維持資料原文。
  */
 import { useMemo } from "react";
@@ -244,5 +244,5 @@ const INDUSTRY_GROUP_KEYS: Record<IndustryGroupId, StaticMessageKey> = {
   public: "territory.industryGroup.public",
 };
 
-/** 領土格屬性載入的 loadingRegistry 標籤（同其他 loader 用中文） */
-export const TERRITORY_LOADING_LABEL = "領土格屬性";
+/** 地方輪廓屬性載入的 loadingRegistry 標籤（同其他 loader 用中文） */
+export const TERRITORY_LOADING_LABEL = "地方輪廓屬性";
