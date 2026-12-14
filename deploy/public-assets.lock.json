@@ -10105,6 +10105,13 @@
    "s3_key": "deploy-assets/world/id_transport_hubs.pmtiles"
   },
   {
+   "path": "public/world/id_usgs_quakes.pmtiles",
+   "bytes": 9383626,
+   "sha256": "0955cb7719ac7e5f57981a68d1dd9ed6719eb1375cac260ccabdfa444d9ec166",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/id_usgs_quakes.pmtiles"
+  },
+  {
    "path": "public/world/id_veterinary.pmtiles",
    "bytes": 1210942,
    "sha256": "9210f9e38b6e955b3f818765fe8a894ae3c29ecf99c54a7e5e2592ec35aee13b",

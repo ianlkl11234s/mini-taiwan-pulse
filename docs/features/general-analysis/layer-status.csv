@@ -338,6 +338,7 @@ idVillageTourism,觀光村 Tourism Villages,ID,印尼,觀光,custom,verified,id_
 idLighthouses,燈塔 Lighthouses,ID,印尼,交通,custom,verified,id_lighthouses_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"印尼燈塔與航行燈 876 處（OSM，不可用於航行）"
 idNavMarks,航標 Navigation Marks,ID,印尼,交通,custom,verified,id_nav_marks_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"印尼立標與浮標 523 處（OSM，覆蓋不均，不可用於航行）"
 idFerries,渡輪航線 Ferry Routes,ID,印尼,交通,custom,verified,id_ferries_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"印尼渡輪航線 951 條（OSM，往返合併）"
+idHistQuakes,歷史地震（USGS，M4.5 以上） Historical Earthquakes (USGS),ID,印尼,災害,custom,verified,id_usgs_quakes,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"印尼周邊歷史地震 44,395 筆（USGS ComCat，M4.5 以上，靜態快照）"
 vnTerrainHillshade,山體陰影 Hillshade,VN,越南,底圖,custom,verified,vn_terrain,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,越南山體陰影（Copernicus DEM GLO-90，約 90 m；只保留陸域）
 vnTerrainRelief,色別標高 Elevation Tint,VN,越南,底圖,custom,verified,vn_terrain,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"越南色別標高（0–3,147 m 九段色帶，≤0 m 透明）"
 vnLandslideSusceptibility,崩塌潛勢（區域模型圖） Landslide Susceptibility (regional model),VN,越南,災害,custom,verified,vn_landslide_susceptibility,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,越南崩塌潛勢（低、中、高三級；極低不畫；區域模型圖，只有圖、不能分析）

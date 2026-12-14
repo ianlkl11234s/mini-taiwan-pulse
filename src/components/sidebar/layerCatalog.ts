@@ -4327,6 +4327,7 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "ID",
     defaultCollapsed: true,
     groups: [
+      { title: "歷史地震", layers: [fromManifest("idHistQuakes")] },
       { title: "斷層", layers: [fromManifest("idFaults")] },
       { title: "InaRISK 危害指數", layers: [fromManifest("idInariskLandslide"), fromManifest("idInariskFlood"), fromManifest("idInariskMulti")] },
       { title: "水文氣象災害", layers: [fromManifest("idDibiHydromet")] },

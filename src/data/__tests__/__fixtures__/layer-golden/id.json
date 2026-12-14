@@ -1,5 +1,5 @@
 {
-  "count": 59,
+  "count": 60,
   "gisLayers": {
     "idAccommodation": {
       "layers": [
@@ -132,6 +132,12 @@
         "id-heritage-circle"
       ],
       "type": "idHeritageSites"
+    },
+    "idHistQuakes": {
+      "layers": [
+        "id-hist-quakes-circle"
+      ],
+      "type": "idHistQuakes"
     },
     "idIkn": {
       "layers": [
@@ -1527,6 +1533,59 @@
         "valueText": "1.0"
       }
     ],
+    "idHistQuakes": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "深度 0–30 km（9,734）",
+            "value": "d0"
+          },
+          {
+            "label": "30–70 km（20,921）",
+            "value": "d30"
+          },
+          {
+            "label": "70–150 km（8,202）",
+            "value": "d70"
+          },
+          {
+            "label": "150–300 km（3,777）",
+            "value": "d150"
+          },
+          {
+            "label": "300 km 以上（1,761）",
+            "value": "d300"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "d0",
+          "d30",
+          "d70",
+          "d150",
+          "d300"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "idIkn": [
       {
         "label": "類別",
@@ -2517,19 +2576,19 @@
         "label": "類別",
         "options": [
           {
-            "label": "主幹（單線 ≥60 km；660）",
+            "label": "60 km 以上（單一線段；660）",
             "value": "major"
           },
           {
-            "label": "幹流（20–60 km；3,601）",
+            "label": "20–60 km（3,601）",
             "value": "trunk"
           },
           {
-            "label": "支流（5–20 km；18,983）",
+            "label": "5–20 km（18,983）",
             "value": "branch"
           },
           {
-            "label": "小溪（<5 km；47,343）",
+            "label": "未滿 5 km（47,343）",
             "value": "small"
           },
           {

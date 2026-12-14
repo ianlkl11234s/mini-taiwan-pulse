@@ -13,18 +13,18 @@ const loading = (zh: string, en: string, ja: string) => l3(`印尼${zh}載入中
 const CC_BY_L = l3("CC BY（Global Dam Watch 網站標示「free CC BY license」，未標版本）", "CC BY (Global Dam Watch states 'free CC BY license'; version not stated)", "CC BY（Global Dam Watch は「free CC BY license」と記載。版は未記載）");
 
 // ───── 河川 ─────
-const RIVER_COLORS = { major: "#2563eb", trunk: "#0284c7", branch: "#06b6d4", small: "#38bdf8", area: "#38bdf8" } as const;
+const RIVER_COLORS = { major: "#7aa7ff", trunk: "#38bdf8", branch: "#06b6d4", small: "#0891b2", area: "#38bdf8" } as const;
 const RIVER_CLASS = {
-  major: l3("主幹（單線 ≥60 km）", "Main (single line ≥60 km)", "主幹（1 線 60 km 以上）"),
-  trunk: l3("幹流（20–60 km）", "Trunk (20–60 km)", "幹流（20–60 km）"),
-  branch: l3("支流（5–20 km）", "Branch (5–20 km)", "支流（5–20 km）"),
-  small: l3("小溪（<5 km）", "Small stream (<5 km)", "小川（5 km 未満）"),
+  major: l3("60 km 以上", "60 km or longer", "60 km 以上"),
+  trunk: l3("20–60 km", "20–60 km", "20–60 km"),
+  branch: l3("5–20 km", "5–20 km", "5–20 km"),
+  small: l3("未滿 5 km", "Under 5 km", "5 km 未満"),
 };
 const RIVER_CATS: readonly PhCat[] = [
-  cat("major", ["major"], RIVER_COLORS.major, "主幹（單線 ≥60 km；660）", "Main (single line ≥60 km; 660)", "主幹（1 線 60 km 以上。660）", { parts: ["id-rivers-line"] }),
-  cat("trunk", ["trunk"], RIVER_COLORS.trunk, "幹流（20–60 km；3,601）", "Trunk (20–60 km; 3,601)", "幹流（20–60 km。3,601）", { parts: ["id-rivers-line"] }),
-  cat("branch", ["branch"], RIVER_COLORS.branch, "支流（5–20 km；18,983）", "Branch (5–20 km; 18,983)", "支流（5–20 km。18,983）", { parts: ["id-rivers-line"] }),
-  cat("small", ["small"], RIVER_COLORS.small, "小溪（<5 km；47,343）", "Small stream (<5 km; 47,343)", "小川（5 km 未満。47,343）", { parts: ["id-rivers-line"] }),
+  cat("major", ["major"], RIVER_COLORS.major, "60 km 以上（單一線段；660）", "60 km or longer (single line; 660)", "60 km 以上（1 線。660）", { parts: ["id-rivers-line"] }),
+  cat("trunk", ["trunk"], RIVER_COLORS.trunk, "20–60 km（3,601）", "20–60 km (3,601)", "20–60 km（3,601）", { parts: ["id-rivers-line"] }),
+  cat("branch", ["branch"], RIVER_COLORS.branch, "5–20 km（18,983）", "5–20 km (18,983)", "5–20 km（18,983）", { parts: ["id-rivers-line"] }),
+  cat("small", ["small"], RIVER_COLORS.small, "未滿 5 km（47,343）", "Under 5 km (47,343)", "5 km 未満（47,343）", { parts: ["id-rivers-line"] }),
   cat("area", ["area"], RIVER_COLORS.area, "河川面（寬河道、河口；2,395）", "River area (wide channels, estuaries; 2,395)", "河川面（広い河道・河口。2,395）", { parts: ["id-rivers-area-fill"] }),
 ];
 
@@ -70,6 +70,15 @@ const MARK_CATS: readonly PhCat[] = [
 ];
 const FERRY_COLOR = "#fb923c";
 const FERRY_CATS: readonly PhCat[] = [cat("route", ["route"], FERRY_COLOR, "渡輪航線（951 條；往返合併）", "Ferry route (951; round trips merged)", "フェリー航路（951。往復は 1 本に統合）", { parts: ["id-ferries-line"] })];
+const QUAKE_DEPTH_COLORS = { d0: "#dc2626", d30: "#f97316", d70: "#facc15", d150: "#38bdf8", d300: "#3949ab" } as const;
+const QUAKE_MAG_BANDS = { prop: "mag", title: l3("規模（M）", "Magnitude (M)", "マグニチュード（M）"), bands: [{ min: 0, radius: 2.5, label: "4.5–4.9" }, { min: 5, radius: 4.5, label: "5.0–5.9" }, { min: 6, radius: 8, label: "6.0–6.9" }, { min: 7, radius: 13, label: "≥7.0" }] };
+const QUAKE_CATS: readonly PhCat[] = [
+  cat("d0", ["d0"], QUAKE_DEPTH_COLORS.d0, "深度 0–30 km（9,734）", "Depth 0–30 km (9,734)", "深さ 0–30 km（9,734）", { parts: ["id-hist-quakes-circle"] }),
+  cat("d30", ["d30"], QUAKE_DEPTH_COLORS.d30, "30–70 km（20,921）", "30–70 km (20,921)", "30–70 km（20,921）", { parts: ["id-hist-quakes-circle"] }),
+  cat("d70", ["d70"], QUAKE_DEPTH_COLORS.d70, "70–150 km（8,202）", "70–150 km (8,202)", "70–150 km（8,202）", { parts: ["id-hist-quakes-circle"] }),
+  cat("d150", ["d150"], QUAKE_DEPTH_COLORS.d150, "150–300 km（3,777）", "150–300 km (3,777)", "150–300 km（3,777）", { parts: ["id-hist-quakes-circle"] }),
+  cat("d300", ["d300"], QUAKE_DEPTH_COLORS.d300, "300 km 以上（1,761）", "300 km or deeper (1,761)", "300 km 以上（1,761）", { parts: ["id-hist-quakes-circle"] }),
+];
 const YESNO = { yes: l3("是", "Yes", "はい"), no: l3("否", "No", "いいえ") };
 
 export const ID_FILL_SPECS: readonly IdLayerSpec[] = [
@@ -82,15 +91,15 @@ export const ID_FILL_SPECS: readonly IdLayerSpec[] = [
     cats: RIVER_CATS,
     title: { props: ["name"], fallback: l3("河川", "River", "河川"), fallbackBy: { prop: "size_class", map: RIVER_CLASS } },
     fields: [
-      { prop: "size_class", label: l3("線長分級", "Length class", "線長区分"), map: RIVER_CLASS },
+      { prop: "size_class", label: l3("線段長度級距", "Line length band", "線の長さ区分"), map: RIVER_CLASS },
       { prop: "length_km", label: l3("這條線的長度", "Length of this line", "この線の長さ"), kind: "num", unit: "km", digits: 1 },
       { prop: "area_km2", label: l3("面積", "Area", "面積"), kind: "area" },
       ...KAB_FIELDS,
     ],
     legendNotes: [
       l3("BNPB 轉存的基本地形圖河川：線 70,587 條（來源 70,593；剔除零長度 2、完全相同 4）＋河川面 2,395，線長合計約 458,000 km", "BNPB-hosted base topographic map rivers: 70,587 lines (70,593 in the source; 2 zero-length and 4 exact duplicates removed) plus 2,395 river areas, about 458,000 km of lines in total", "BNPB 転載の基本地形図の河川：線 70,587（出典 70,593。長さ 0 の 2 と完全重複の 4 を除外）と河川面 2,395。線の総延長は約 458,000 km"),
-      l3("來源沒有河序或等級（等級欄全為 0），分級是依單條線的長度（本站計算，不是水文河序）；一條河可能由多條線接成，所以長度不等於河長", "The source has no stream order or class (class fields are all 0); classes follow the length of each single line (computed here, not hydrological stream order). A river may consist of several lines, so length is not river length", "出典に河川次数や等級はない（等級欄はすべて 0）。区分は 1 本の線の長さによる（本サイトで計算。水文学的な次数ではない）。1 本の河川が複数の線でできていることがあり、長さは河川の長さではない"),
-      l3("拉近才出現：主幹 z4 起、幹流 z5、支流 z7、小溪 z10；河川面 z6 起", "Appears as you zoom in: main from z4, trunk z5, branch z7, small streams z10; river areas from z6", "拡大すると現れる：主幹は z4、幹流 z5、支流 z7、小川 z10。河川面は z6 から"),
+      l3("來源沒有河序或等級（等級欄全為 0）。依來源單一線段長度分色，不是河川等級；一條河可能由多條線接成，所以長度不等於河長", "The source has no stream order or class (class fields are all 0). Colours follow the length of each single source line; this is not a river class. A river may consist of several lines, so length is not river length", "出典に河川次数や等級はない（等級欄はすべて 0）。色は出典の 1 本の線の長さによる区分で、河川の等級ではない。1 本の河川が複数の線でできていることがあり、長さは河川の長さではない"),
+      l3("拉近才出現：60 km 以上 z4 起、20–60 km z5、5–20 km z7、未滿 5 km z10；河川面 z6 起", "Appears as you zoom in: 60 km or longer from z4, 20–60 km z5, 5–20 km z7, under 5 km z10; river areas from z6", "拡大すると現れる：60 km 以上は z4、20–60 km は z5、5–20 km は z7、5 km 未満は z10。河川面は z6 から"),
       l3("11,082 條線有名稱，其餘來源空白，不補", "11,082 lines have a name; the rest are blank in the source and not filled in", "名称があるのは 11,082 本。残りは出典が空白で補わない"),
     ],
     popupNotes: [NEAREST], sourceOrg: l3("BNPB Basemap／Sungai（原資料 BIG 基本地形圖），存取 2026-12-15", "BNPB Basemap / Sungai (original data: BIG base topographic map), accessed 2026-12-15", "BNPB Basemap／Sungai（原データ BIG 基本地形図）、2026-12-15 取得"),
@@ -212,6 +221,28 @@ export const ID_FILL_SPECS: readonly IdLayerSpec[] = [
     ],
     popupNotes: [NEAREST, NOT_FOR_NAV], sourceOrg: OSM_SRC, sourceUrl: "https://www.openstreetmap.org/copyright", license: OSM_L, fetchedAt: AT,
     loading: loading("渡輪航線", "ferry routes", "フェリー航路"),
+  },
+  {
+    key: "idHistQuakes", file: "id_usgs_quakes.pmtiles", sourceId: "id-hist-quakes", srcMinzoom: 3, srcMaxzoom: 10, color: QUAKE_DEPTH_COLORS.d30, count: 44_395, opacity: 0.85,
+    parts: [point("id-hist-quakes-circle", "quakes", 3, propGetter("depth_class"), { size: QUAKE_MAG_BANDS, largeOnTop: { fillOpacity: 0.35 } } as Partial<PhPart>)],
+    cats: QUAKE_CATS, sizeLegend: [QUAKE_MAG_BANDS],
+    title: { props: ["place"], fallback: l3("地震", "Earthquake", "地震") },
+    fields: [
+      { prop: "time_utc", label: l3("時間（UTC）", "Time (UTC)", "時刻（UTC）") },
+      { prop: "mag", label: l3("規模", "Magnitude", "マグニチュード"), kind: "num", digits: 1 },
+      { prop: "mag_type", label: l3("規模類型", "Magnitude type", "規模の種類"), kind: "code" },
+      { prop: "depth_km", label: l3("深度", "Depth", "深さ"), kind: "num", unit: "km", digits: 1 },
+      { prop: "event_id", label: l3("USGS 事件 id", "USGS event id", "USGS イベント ID"), kind: "code" },
+    ],
+    legendNotes: [
+      l3("USGS ComCat 目錄，規模 4.5 以上，1976-01-01 至 2026-12-14（UTC）共 44,395 筆；小於 4.5 不收。這是靜態快照，不會更新；不是 BMKG 官方目錄（BMKG 擋連線）", "USGS ComCat catalogue, magnitude 4.5 and above, 1976-01-01 to 2026-12-14 (UTC), 44,395 events; below 4.5 not included. A static snapshot that is not updated; not the official BMKG catalogue (BMKG blocks connections)", "USGS ComCat カタログ、M4.5 以上、1976-01-01〜2026-12-14（UTC）の 44,395 件。4.5 未満は収録しない。更新されない静的スナップショットで、BMKG 公式カタログではない（BMKG は接続を遮断）"),
+      l3("範圍框（緯度 -12～8、經度 94～142）內的震央，含鄰國與外海，不是印尼境內", "Epicentres inside a bounding box (lat -12 to 8, lon 94 to 142), including neighbouring countries and open sea; not limited to Indonesia", "範囲枠（緯度 -12〜8、経度 94〜142）内の震央で、隣国や沖合を含む。インドネシア国内に限らない"),
+      l3("拉近才出現：M6.0 以上 z3 起、M5.5 以上 z4、M5.0 以上 z5、M4.5–4.9 要 z6 起", "Appears as you zoom in: M6.0+ from z3, M5.5+ z4, M5.0+ z5, M4.5–4.9 from z6", "拡大すると現れる：M6.0 以上は z3、M5.5 以上は z4、M5.0 以上は z5、M4.5〜4.9 は z6 から"),
+      l3("和站上「全球地震」（近期、會動）不同：這層是 1976 年以來的歷史目錄，靜態不更新", "Unlike the site's Global Earthquakes layer (recent, live), this is a historical catalogue since 1976 and is static", "サイトの「世界の地震」（直近・更新あり）と違い、1976 年以降の履歴カタログで更新されない"),
+    ],
+    popupNotes: [], sourceOrg: l3("U.S. Geological Survey, ANSS ComCat（FDSN event 服務）", "U.S. Geological Survey, ANSS ComCat (FDSN event service)", "U.S. Geological Survey, ANSS ComCat（FDSN event サービス）"),
+    sourceUrl: "https://earthquake.usgs.gov/fdsnws/event/1/", license: l3("公有領域（USGS，美國政府著作）", "Public domain (USGS, US government work)", "パブリックドメイン（USGS、米国政府著作物）"), fetchedAt: AT,
+    loading: loading("歷史地震", "historical earthquakes", "歴史地震"),
   },
 ];
 

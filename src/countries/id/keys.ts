@@ -24,6 +24,7 @@ export const ID_DATA_KEYS = [
   "idLighthouses",
   "idNavMarks",
   "idFerries",
+  "idHistQuakes",
 ] as const;
 export type IdDataKey = (typeof ID_DATA_KEYS)[number];
 
@@ -54,6 +55,7 @@ export const ID_LAYER_KEYS = [
   "idFuelStations",
   "idHealthFacilities",
   "idHeritageSites",
+  "idHistQuakes",
   "idIkn",
   "idImmigrationOffices",
   "idInariskFlood",

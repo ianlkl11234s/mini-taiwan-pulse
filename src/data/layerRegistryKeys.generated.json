@@ -5055,6 +5055,13 @@
   ]
  },
  {
+  "key": "idHistQuakes",
+  "country": "ID",
+  "datasets": [
+   "id_usgs_quakes"
+  ]
+ },
+ {
   "key": "idIkn",
   "country": "ID",
   "datasets": [

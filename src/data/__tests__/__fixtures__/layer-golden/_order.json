@@ -744,6 +744,7 @@
     "idLighthouses",
     "idNavMarks",
     "idFerries",
+    "idHistQuakes",
     "idStations",
     "idRailLines",
     "idTransportHubs",

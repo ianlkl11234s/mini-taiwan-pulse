@@ -92,6 +92,7 @@ export const IdCemeteriesHost = makeIdDataHost("idCemeteries");
 export const IdAquacultureHost = makeIdDataHost("idAquaculture");
 export const IdFarmlandHost = makeIdDataHost("idFarmland");
 export const IdVeterinaryHost = makeIdDataHost("idVeterinary");
+export const IdHistQuakesHost = makeIdDataHost("idHistQuakes");
 export const IdFerriesHost = makeIdDataHost("idFerries");
 export const IdNavMarksHost = makeIdDataHost("idNavMarks");
 export const IdLighthousesHost = makeIdDataHost("idLighthouses");
