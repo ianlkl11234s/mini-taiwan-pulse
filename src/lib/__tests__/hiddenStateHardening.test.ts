@@ -106,6 +106,19 @@ describe("hidden-state hardening", () => {
     expect(ls.map.has("mtp_llm_key_anthropic")).toBe(false);
   });
 
+  it("瀏覽器封鎖 storage（讀取就丟 SecurityError）時，clearAllLlmKeys() 不丟錯且記憶體 key 已清", () => {
+    keyVault.set("anthropic", "sk-test", "memory");
+    for (const name of ["sessionStorage", "localStorage"]) {
+      vi.stubGlobal(name, undefined);
+      Object.defineProperty(globalThis, name, {
+        configurable: true,
+        get() { throw new DOMException("blocked", "SecurityError"); },
+      });
+    }
+    expect(() => clearAllLlmKeys()).not.toThrow();
+    expect(keyVault.get("anthropic")).toBeNull();
+  });
+
   it("fetchFacilityProvenance() 失敗不永久負快取，且撤權清除 _provenanceCache", async () => {
     api.rpc
       .mockResolvedValueOnce({ data: null, error: { message: "transient error" } })
