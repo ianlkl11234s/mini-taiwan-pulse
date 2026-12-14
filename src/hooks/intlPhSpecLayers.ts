@@ -145,7 +145,12 @@ function lineWidthExpr(part: PhPart): Expr | number {
     m.push(i === 0 ? 0.5 : 1);
     return m;
   };
-  return ["interpolate", ["linear"], ["zoom"], 10, at(0), 14, at(1)];
+  const lz = part.lowZoomLine;
+  return ["interpolate", ["linear"], ["zoom"], ...(lz ? [lz.zoom, lz.width] : []), 10, at(0), 14, at(1)];
+}
+function lineOpacityExpr(part: PhPart, op: number): Expr | number {
+  const lz = part.lowZoomLine;
+  return lz ? ["interpolate", ["linear"], ["zoom"], lz.zoom, op * lz.opacity, 10, op] : op;
 }
 
 export const phHeatmapId = (spec: PhLayerSpec<string>) => `${spec.parts[0]!.id.replace(/-circle$/, "")}-heatmap`;
@@ -210,8 +215,8 @@ export function usePhDataLayer(mapRef: MapRef, spec: PhLayerSpec<string>, visibl
         return;
       }
       const paint = () => hookLinePaint(spec.key, part.id,
-        { "line-color": partColor(part), "line-width": lineWidthExpr(part), "line-opacity": clamp01(opacity), ...(part.dashed ? { "line-dasharray": [...LINE_DASH.general] } : {}) },
-        { "line-color": partColor(part), "line-width": lineWidthExpr(part), "line-opacity": def, ...(part.dashed ? { "line-dasharray": [...LINE_DASH.general] } : {}) }, isDark);
+        { "line-color": partColor(part), "line-width": lineWidthExpr(part), "line-opacity": lineOpacityExpr(part, clamp01(opacity)), ...(part.dashed ? { "line-dasharray": [...LINE_DASH.general] } : {}) },
+        { "line-color": partColor(part), "line-width": lineWidthExpr(part), "line-opacity": lineOpacityExpr(part, def), ...(part.dashed ? { "line-dasharray": [...LINE_DASH.general] } : {}) }, isDark);
       builds.push({
         id: part.id,
         layer: () => ({ id: part.id, type: "line", ...base, layout: { visibility: "none", ...hookLineLayout(spec.key, part.id) }, paint: paint() } as unknown as AnyLayer),

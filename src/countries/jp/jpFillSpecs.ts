@@ -1,5 +1,5 @@
 /**
- * 日本補洞（2026-12-14）：同概念的次要來源 9 層（港口、航路標識、渡輪、共享單車、高速巴士、三種指定區域）。
+ * 日本補洞（2026-12-14）：同概念的次要來源 10 層（港口、航路標識、渡輪、巴士路段、共享單車、高速巴士、三種指定區域）。
  * 不含 React（params.ts 只能 import 這支）；沿用菲律賓規格引擎（`PhLayerSpec`＋`usePhDataLayer`）。
  * 資料、處理、授權原句見 taipei-gis-analytics `docs/topic-research/japan_opendata/fill_20261214/PLAN.md` 與各 `_manifest.json`。
  * 類別色取共用類別色盤 C-5（`MAP_CATEGORICAL`）與既有延伸色；中性灰＝來源無資料。同開的層不重複用色。
@@ -24,6 +24,7 @@ const LIME = "#b8de29";
 const PINK = "#dea6c6";
 const OLIVE = "#91862d";
 const CREAM = "#fcfdbf";
+const YELLOW = "#ffe94a";
 const ROSE = "#fb7185"; // 不用洋紅：渡輪碼頭與急傾斜地的點已用
 
 const AT = "2026-12-14";
@@ -69,6 +70,12 @@ const REASON = {
 };
 const cats = (m: Readonly<Record<string, L3>>, colors: Readonly<Record<string, string>>, extra: Readonly<Record<string, Partial<PhCat>>> = {}): PhCat[] =>
   Object.keys(colors).map((k) => cat(k, colors[k]!, m[k]!, extra[k]));
+const OPERATORS = { o1: l3("1 家業者", "1 operator", "1 事業者"), o2: l3("2 家業者", "2 operators", "2 事業者"), o3: l3("3 家以上", "3 or more", "3 事業者以上") };
+/** 巴士路段：行駛業者數分 1／2／3 家以上。 */
+const operatorsGetter: PhCatGetter = {
+  expr: ["step", ["to-number", ["get", "n_operators"], 1], "o1", 2, "o2", 3, "o3"],
+  js: (p) => `o${Math.min(3, Math.max(1, Number(p.n_operators) || 1))}`,
+};
 const NAV_OTHER: Partial<PhCat> = { parts: ["jp-nav-marks-circle"] };
 /** 航標種類：照射燈、導燈、指向燈合為一類。 */
 const navGetter: PhCatGetter = {
@@ -171,6 +178,26 @@ export const JP_FILL_SPECS: readonly PhLayerSpec<JpFillKey>[] = [
     popupNotes: [{ text: l3("名稱：OSM 未標", "Name: not tagged in OSM", "名称：OSM に記載なし"), when: (p) => p.name == null }, { text: l3("營運者：OSM 未標", "Operator: not tagged in OSM", "運航者：OSM に記載なし"), when: (p) => p.operator == null }],
     sourceOrg: "OpenStreetMap contributors（Geofabrik japan, 2026-11-30）", sourceUrl: "https://www.openstreetmap.org/copyright", license: ODBL_L, fetchedAt: AT, opacity: 0.9, dashLabel: null,
     loading: loading("渡輪航線", "ferry routes", "フェリー航路"),
+  },
+  {
+    key: "jpBusRoutes", file: "jp_bus_routes.pmtiles", sourceId: "jp-bus-routes", srcMinzoom: 4, srcMaxzoom: 12, color: LIME, count: 328_525,
+    parts: [{ id: "jp-bus-routes-line", sourceLayer: "routes", geom: "line", minzoom: 4, cat: operatorsGetter, lineWidth: { o1: [0.9, 2], o2: [1.5, 3], o3: [2.2, 4] }, lowZoomLine: { zoom: 5, width: 0.6, opacity: 0.65 } }],
+    cats: cats(OPERATORS, { o1: OLIVE, o2: LIME, o3: YELLOW }),
+    title: { props: ["operators"], fallback: l3("巴士路段", "Bus route segment", "バス路線の区間") },
+    fields: [
+      { prop: "n_operators", label: l3("行駛這段路的業者數", "Operators on this segment", "この区間の事業者数"), kind: "num" },
+      { prop: "operators", label: l3("業者", "Operators", "事業者") },
+      ...PLACE,
+    ],
+    legendNotes: [
+      l3("2022 年度資料（約 2022 年 8 月），之後的停駛、改線、新路線未反映", "Fiscal 2022 data (around August 2022); later closures, reroutings and new routes are not included", "2022 年度のデータ（おおむね 2022 年 8 月時点）。以後の廃止・経路変更・新設は未反映"),
+      l3("共 328,525 段，計的是路段數，不是路線數；來源只有業者名，沒有路線名與班次", "328,525 road segments, not a count of routes; the source gives operator names only, without route names or frequency", "328,525 は区間数で、路線数ではない。出典にあるのは事業者名のみで、路線名・運行本数はない"),
+      l3("含民營、公營與社區巴士（社區巴士的業者寫自治體名）；不含高速巴士與預約制巴士", "Private, public and community buses (community buses are listed under the municipality); highway and on-demand buses are excluded", "民間・公営・コミュニティバスを収録（コミュニティバスの事業者は自治体名）。高速バスとデマンドバスは対象外"),
+      l3("線形完全相同的才合成一段；各業者畫法略有不同時會分開，家數可能偏少。沒有線不代表沒有巴士", "Only identical shapes are merged, so roads drawn slightly differently by each operator stay separate and the operator count may be low. No line does not mean no bus service", "線形が完全に一致する区間のみ統合。事業者ごとに線形が少し異なる場合は別区間となり、事業者数は少なめに出ることがある。線がない＝バスがない、ではない"),
+    ],
+    popupNotes: [{ text: l3("2022 年度資料；來源沒有路線名與班次", "Fiscal 2022 data; the source has no route names or frequency", "2022 年度のデータ。路線名・運行本数は出典になし") }],
+    sourceOrg: "国土数値情報（バスルートデータ）（国土交通省）を加工して作成", sourceUrl: ksj("N07-2022"), license: CC_BY_L, fetchedAt: AT, opacity: 0.85, dashLabel: null,
+    loading: loading("巴士路段", "bus route segments", "バス路線"),
   },
   {
     key: "jpSharedBikes", file: "jp_shared_bikes.pmtiles", sourceId: "jp-shared-bikes", srcMinzoom: 4, srcMaxzoom: 14, color: LIME, count: 17_923,
