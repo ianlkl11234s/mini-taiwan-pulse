@@ -227,6 +227,24 @@ const BRAND_CATS: readonly PhCat[] = [
 
 // ═════════════════════════ 規格 ═════════════════════════
 
+/** 2026-12-15 補洞資料（航標、海象站、渡輪、Amtrak、空域）的擷取日。 */
+export const US_FILL_FETCHED_AT = "2026-12-15";
+const NOT_IN_COUNTY: PhNote = { text: l3("不在任何郡內（離岸超過 5 km 的水域），州與郡欄空白", "Not inside any county (water more than 5 km offshore); state and county left blank", "どの郡にも属さない（沖合 5 km 超の水域）。州・郡は空欄"), when: (p) => str(p.admin_method) === "offshore" };
+const YES_NO_MAP: Record<string, L3> = { yes: l3("有", "Yes", "あり"), no: l3("無", "No", "なし") };
+const NAV_KIND_MAP: Record<string, L3> = {
+  light: l3("燈塔與固定燈", "Lighthouse / fixed light", "灯台・固定灯"), lighted_buoy: l3("燈浮標", "Lighted buoy", "灯浮標"), buoy: l3("浮標", "Buoy", "浮標"),
+  daybeacon: l3("無燈標誌", "Daybeacon", "無灯標識"), other: l3("其他（風機、雷達標、AIS 等）", "Other (wind turbine, racon, AIS, etc.)", "その他（風車・レーダービーコン・AIS 等）"),
+};
+const AIRSPACE_KIND_MAP: Record<string, L3> = {
+  class_b: l3("B 級管制空域", "Class B airspace", "B 級管制空域"), class_c: l3("C 級管制空域", "Class C airspace", "C 級管制空域"), class_d: l3("D 級管制空域", "Class D airspace", "D 級管制空域"),
+  restricted: l3("限制區（R）", "Restricted area (R)", "制限空域（R）"), prohibited: l3("禁航區（P）", "Prohibited area (P)", "飛行禁止空域（P）"), moa: l3("軍事作業區（MOA）", "Military operations area (MOA)", "軍事作戦空域（MOA）"),
+  warning: l3("警告區（W）", "Warning area (W)", "警戒空域（W）"), other: l3("警戒區（A）或危險區（D）", "Alert (A) or danger (D) area", "警戒区域（A）または危険区域（D）"),
+};
+const OCEAN_KIND_MAP: Record<string, L3> = {
+  tide: l3("潮位站", "Tide station", "潮位観測所"), lake: l3("五大湖水位站", "Great Lakes water-level station", "五大湖水位観測所"), buoy: l3("浮標站", "Buoy station", "ブイ観測所"), fixed: l3("岸基、固定觀測站", "Coastal / fixed station", "沿岸・固定観測所"),
+  platform: l3("油氣平台上的站", "Platform station", "プラットフォーム観測所"), dart: l3("海嘯監測浮標", "Tsunami buoy (DART)", "津波観測ブイ（DART）"), other: l3("其他", "Other", "その他"),
+};
+
 const loading = (zh: string, en: string, ja: string) => l3(zh, en, ja);
 export const US_DATA_SPECS: readonly UsLayerSpec[] = [
   {
@@ -466,6 +484,151 @@ export const US_DATA_SPECS: readonly UsLayerSpec[] = [
     license: l3("授權未明示（各州）", "License not stated (per state)", "ライセンス未明示（州ごと）"), fetchedAt: US_FETCHED_AT,
     loading: loading("美國州油氣井載入中", "Loading U.S. state oil & gas wells", "米国の州別油ガス井を読み込み中"),
   },
+  // ═════════ 2026-12-15 補洞：航標、海象站、渡輪航線、Amtrak 路線 ═════════
+  {
+    key: "usNavAids", file: "us_aton.pmtiles", sourceId: "us-aton", srcMinzoom: 3, srcMaxzoom: 11, color: "#fbbf24", count: 49_463, fetchedAt: US_FILL_FETCHED_AT,
+    parts: [
+      point("us-aton-major-lights-circle", "major_lights", 3, propGetter("kind")),
+      point("us-aton-lights-circle", "lights", 6, propGetter("kind")),
+      point("us-aton-lighted-buoys-circle", "lighted_buoys", 7, propGetter("kind"), { small: true }),
+      point("us-aton-buoys-circle", "buoys", 8, propGetter("kind"), { small: true }),
+      point("us-aton-marks-circle", "marks", 9, propGetter("kind"), { small: true }),
+    ],
+    cats: [
+      cat("light", ["light"], "#fbbf24", "燈塔與固定燈（14,358；z3 起只畫燈程 ≥ 10 海浬的 407 處）", "Lighthouses and fixed lights (14,358; z3 shows only the 407 with range ≥ 10 nmi)", "灯台・固定灯（14,358。z3 は光達距離 10 海里以上の 407 か所のみ）", { radius: 3.5 }),
+      cat("lighted_buoy", ["lighted_buoy"], "#fb7185", "燈浮標（6,972；z7 起）", "Lighted buoys (6,972; from z7)", "灯浮標（6,972。z7 以上）", { radius: 2.6 }),
+      cat("buoy", ["buoy"], "#2dd4bf", "浮標（10,701；z8 起）", "Buoys (10,701; from z8)", "浮標（10,701。z8 以上）", { radius: 2.4 }),
+      cat("daybeacon", ["daybeacon"], "#a78bfa", "無燈標誌（15,853；z9 起）", "Daybeacons (15,853; from z9)", "無灯標識（15,853。z9 以上）", { radius: 2.2 }),
+      cat("other", ["other"], "#94a3b8", "其他（風機、雷達標、AIS 等，1,579；z9 起）", "Other (wind turbines, racons, AIS, etc.; 1,579; from z9)", "その他（風車・レーダービーコン・AIS 等、1,579。z9 以上）", { radius: 2.2 }),
+    ],
+    title: { props: ["name"], fallback: l3("航標", "Aid to navigation", "航路標識"), fallbackBy: { prop: "kind", map: NAV_KIND_MAP } },
+    fields: [
+      { prop: "kind", label: l3("類別", "Type", "種別"), map: NAV_KIND_MAP },
+      { prop: "chr", label: l3("燈質", "Light characteristic", "灯質"), kind: "code" },
+      { prop: "height_ft", label: l3("燈高", "Height", "灯高"), kind: "num", unit: "ft" },
+      { prop: "range_nm", label: l3("燈程", "Range", "光達距離"), kind: "num", unit: l3("海浬", "nmi", "海里") },
+      { prop: "structure", label: l3("結構", "Structure", "構造") },
+      { prop: "ll_no", label: l3("Light List 編號", "Light List number", "Light List 番号"), kind: "code" },
+      ...COUNTY_FIELDS,
+    ],
+    legendNotes: [
+      l3("美國海岸防衛隊航標 49,463 處（NOAA MarineCadastre 發布，檔案 2025-11-25；來源 51,443 筆，去掉重複、屬地與境外後）；不可用於航行，以官方 Light List 與海圖為準", "49,463 U.S. Coast Guard aids to navigation (published by NOAA MarineCadastre, file of 2025-11-25; from 51,443 source rows after removing duplicates, territories and foreign points); not for navigation — use the official Light List and charts", "米国沿岸警備隊の航路標識 49,463 か所（NOAA MarineCadastre 公開、2025-11-25 版。元 51,443 件から重複・属領・外国を除いた数）。航行には使用不可。公式 Light List と海図を参照"),
+      l3("資料只涵蓋 31 州（海岸、五大湖、部分內河）；其餘 20 州沒有紀錄（未涵蓋，不代表沒有航標）；備註欄不收", "Only 31 states have records (coasts, Great Lakes, some inland waterways); the other 20 have none in this file (not covered); remarks are omitted", "データがあるのは 31 州（沿岸・五大湖・一部内陸水路）。残り 20 州は記録なし（未収録）。備考欄は収録しない"),
+      l3("屬地（波多黎各、關島等）另有國別面板；名稱結尾 (C) 的加拿大航標 303、境外點（含巴哈馬、加拿大水域）275、同名同座標同屬性的重複列 698 已排除", "Territories (Puerto Rico, Guam, etc.) have their own country panels; excluded: 303 Canadian aids marked (C), 275 foreign points (incl. Bahamas and Canadian waters) and 698 duplicate rows with the same name, position and attributes", "属領（プエルトリコ・グアム等）は別の国パネル。除外：名称末尾 (C) のカナダの標識 303、外国の点 275（バハマ・カナダ水域を含む）、同名・同位置・同属性の重複 698"),
+    ],
+    popupNotes: [NEAREST, NOT_IN_COUNTY], sourceOrg: "U.S. Coast Guard Aids to Navigation via NOAA MarineCadastre.gov", sourceUrl: "https://marinecadastre.gov/downloads/data/mc/AtoN.zip",
+    license: US_LICENSE_PD, loading: loading("美國航標載入中", "Loading U.S. aids to navigation", "米国の航路標識を読み込み中"),
+  },
+  {
+    key: "usOceanStations", file: "us_ocean_stations.pmtiles", sourceId: "us-ocean-stations", srcMinzoom: 3, srcMaxzoom: 10, color: "#60a5fa", count: 1_092, fetchedAt: US_FILL_FETCHED_AT,
+    parts: [point("us-ocean-stations-circle", "stations", 3, propGetter("kind"))],
+    cats: [
+      cat("tide", ["tide"], "#60a5fa", "潮位站（NOAA CO-OPS，225）", "Tide stations (NOAA CO-OPS, 225)", "潮位観測所（NOAA CO-OPS、225）", { radius: 4 }),
+      cat("lake", ["lake"], "#38e8c8", "五大湖水位站（NOAA CO-OPS，50）", "Great Lakes water-level stations (NOAA CO-OPS, 50)", "五大湖水位観測所（NOAA CO-OPS、50）", { radius: 4 }),
+      cat("buoy", ["buoy"], "#e879f9", "浮標站（285）", "Buoy stations (285)", "ブイ観測所（285）", { radius: 4 }),
+      cat("fixed", ["fixed"], "#a3e635", "岸基、固定觀測站（469）", "Coastal / fixed stations (469)", "沿岸・固定観測所（469）", { radius: 3 }),
+      cat("platform", ["platform"], "#fb923c", "油氣平台上的站（31）", "Stations on oil & gas platforms (31)", "石油・ガスプラットフォーム上の観測所（31）", { radius: 3.5 }),
+      cat("dart", ["dart"], "#f87171", "海嘯監測浮標（DART，12）", "Tsunami buoys (DART, 12)", "津波観測ブイ（DART、12）", { radius: 4.5 }),
+      cat("other", ["other"], "#94a3b8", "其他（20）", "Other (20)", "その他（20）", { radius: 3 }),
+    ],
+    title: { props: ["name"], fallback: l3("海象站", "Ocean station", "海象観測所"), fallbackBy: { prop: "kind", map: OCEAN_KIND_MAP } },
+    fields: [
+      { prop: "kind", label: l3("類別", "Type", "種別"), map: OCEAN_KIND_MAP },
+      { prop: "station_id", label: l3("站號", "Station ID", "観測所番号"), kind: "code" },
+      { prop: "network", label: l3("觀測網或計畫", "Network / program", "観測網・プログラム"), kind: "code" },
+      { prop: "owner", label: l3("營運單位", "Operator", "運営機関") },
+      { prop: "ndbc_met", label: l3("氣象觀測", "Meteorological data", "気象観測"), map: YES_NO_MAP },
+      { prop: "ndbc_currents", label: l3("海流觀測", "Currents data", "海流観測"), map: YES_NO_MAP },
+      { prop: "ndbc_wq", label: l3("水質觀測", "Water-quality data", "水質観測"), map: YES_NO_MAP },
+      ...COUNTY_FIELDS,
+    ],
+    legendNotes: [
+      l3("只有站點目錄，不含即時值：潮位站與五大湖水位站取自 NOAA CO-OPS 水位站清單 302 站（1,092 站中 275 站來自此清單），浮標與固定站取自 NDBC 現役站清單 1,357 站", "Station directory only, no live values: 302 NOAA CO-OPS water-level stations (tide and Great Lakes) and 1,357 NDBC active stations in the source lists", "観測所の目録のみで、リアルタイム値はない。NOAA CO-OPS 水位観測所 302（潮位と五大湖）、NDBC 稼働観測所 1,357 が元の一覧"),
+      l3("NDBC 清單包含 IOOS 區域協會、國家公園、大學等夥伴營運的站，不全是 NOAA 自有；只收離 50 州海岸 350 km 內者（屬地、加拿大、墨西哥、赤道與遠洋站不收）", "The NDBC list includes stations run by partners (IOOS associations, national parks, universities), not only NOAA; only stations within 350 km of the 50 states' coasts are shown (territories, Canada, Mexico, equatorial and open-ocean stations excluded)", "NDBC の一覧には IOOS 地域協会・国立公園・大学などパートナー運営の観測所も含まれる。50 州の海岸から 350 km 以内のみ表示（属領・カナダ・メキシコ・赤道・遠洋は除外）"),
+      l3("NDBC 轉載的 CO-OPS 站與水位站 500 m 內者已去重（216 站）", "NDBC entries re-listing a CO-OPS station within 500 m of a water-level station are de-duplicated (216)", "水位観測所から 500 m 以内にある NDBC 転載の CO-OPS 観測所は重複除去（216）"),
+    ],
+    popupNotes: [NEAREST, NOT_IN_COUNTY], sourceOrg: "NOAA CO-OPS Metadata API; NOAA National Data Buoy Center active stations", sourceUrl: "https://api.tidesandcurrents.noaa.gov/mdapi/prod/",
+    license: US_LICENSE_PD, loading: loading("美國潮位站與浮標站載入中", "Loading U.S. tide and buoy stations", "米国の潮位・ブイ観測所を読み込み中"),
+  },
+  {
+    key: "usFerryRoutes", file: "us_ferry_routes.pmtiles", sourceId: "us-ferry-routes", srcMinzoom: 3, srcMaxzoom: 12, color: "#f97316", count: 936, fetchedAt: US_FILL_FETCHED_AT,
+    parts: [{ id: "us-ferry-routes-line", sourceLayer: "routes", geom: "line", minzoom: 3, cat: propGetter("vehicle_class"), lineWidth: { vehicle: [1.4, 2.6], passenger: [1.4, 2.6], unknown: [1.4, 2.6] } }],
+    cats: [
+      cat("vehicle", ["vehicle"], "#f97316", "載車航線（汽車渡輪，366）", "Vehicle ferry routes (366)", "車両航送の航路（366）"),
+      cat("passenger", ["passenger"], "#22d3ee", "僅載客航線（270）", "Passenger-only routes (270)", "旅客のみの航路（270）"),
+      cat("unknown", ["unknown"], "#94a3b8", "載車數未回報（300）", "Vehicle count not reported (300)", "車両数が未報告（300）"),
+    ],
+    title: { props: ["name"], fallback: l3("渡輪航線", "Ferry route", "フェリー航路") },
+    fields: [
+      { prop: "operator", label: l3("營運者", "Operator", "運航事業者") },
+      { prop: "vehicle_class", label: l3("載運", "Carries", "輸送対象"), map: { vehicle: l3("載車（含載客）", "Vehicles (and passengers)", "車両（旅客含む）"), passenger: l3("僅載客", "Passengers only", "旅客のみ"), unknown: l3("載車數未回報", "Vehicle count not reported", "車両数が未報告") } },
+      { prop: "passengers", label: l3("年載客（2019）", "Passengers per year (2019)", "年間旅客数（2019）"), kind: "num" },
+      { prop: "vehicles", label: l3("年載車（2019）", "Vehicles per year (2019)", "年間車両数（2019）"), kind: "num" },
+      { prop: "avg_daily_pax", label: l3("日均載客", "Average daily passengers", "日平均旅客数"), kind: "num" },
+      { prop: "trips_year", label: l3("年航次", "Trips per year", "年間運航回数"), kind: "num" },
+      { prop: "trip_min", label: l3("平均航行時間", "Average trip time", "平均所要時間"), kind: "num", unit: l3("分鐘", "min", "分") },
+      { prop: "length_mi", label: l3("航段長度", "Segment length", "区間長"), kind: "num", unit: "mi", digits: 1 },
+      { prop: "season", label: l3("營運季節（月/日）", "Operating season (month/day)", "運航期間（月/日）"), kind: "code" },
+      ...COUNTY_FIELDS,
+    ],
+    legendNotes: [
+      l3("BTS 全國渡輪營運者普查（NCFO）：資料到 2020-12-31，載客與載車為 2019 年數字；只含有回覆的營運者，之後停航或新增的航線不在內", "BTS National Census of Ferry Operators (NCFO): data through 2020-12-31, passenger and vehicle counts are for 2019; responding operators only — routes stopped or added since are not included", "BTS 全国フェリー事業者センサス（NCFO）：2020-12-31 までのデータ、旅客・車両数は 2019 年。回答した事業者のみで、その後の休止・新設は含まない"),
+      l3("936 筆航段（去程與回程各一筆，地圖上兩條重疊，各自有自己的載客數）；約 3 成沒有回報載客量（留空，不是 0）；屬地航段（波多黎各、美屬維京、美屬薩摩亞）不含", "936 segment records (each direction is its own record and the two overlap on the map, each with its own counts); about 30% did not report passengers (left blank, not 0); territory segments (Puerto Rico, U.S. Virgin Islands, American Samoa) excluded", "936 件（往路・復路が別々の記録で、地図上では重なる）。約 3 割は旅客数が未報告（空欄で 0 ではない）。属領の区間（プエルトリコ・米領バージン諸島・米領サモア）は除外"),
+      l3("線只是起訖點間的示意航跡，不是實際航道", "Lines are schematic tracks between terminals, not actual shipping lanes", "線は発着地間の概略の航跡で、実際の航路ではない"),
+    ],
+    popupNotes: [NOT_IN_COUNTY], sourceOrg: "U.S. DOT Bureau of Transportation Statistics, NTAD Ferry Routes (NCFO)", sourceUrl: "https://geodata.bts.gov/datasets/usdot::ferry-routes",
+    license: US_LICENSE_PD, loading: loading("美國渡輪航線載入中", "Loading U.S. ferry routes", "米国のフェリー航路を読み込み中"),
+  },
+  {
+    key: "usAmtrakRoutes", file: "us_amtrak_routes.pmtiles", sourceId: "us-amtrak-routes", srcMinzoom: 3, srcMaxzoom: 12, color: "#3b82f6", count: 49, fetchedAt: US_FILL_FETCHED_AT,
+    parts: [{ id: "us-amtrak-routes-line", sourceLayer: "routes", geom: "line", minzoom: 3, cat: constGetter("amtrak"), lineWidth: { amtrak: [1.8, 3.4] } }],
+    cats: [cat("amtrak", ["amtrak"], "#3b82f6", "Amtrak 客運路線（49 條）", "Amtrak passenger routes (49)", "Amtrak 旅客路線（49 路線）")],
+    title: { props: ["name"], fallback: l3("Amtrak 路線", "Amtrak route", "Amtrak 路線") },
+    fields: [{ prop: "url", label: l3("Amtrak 路線頁", "Amtrak route page", "Amtrak 路線ページ"), kind: "code" }],
+    legendNotes: [
+      l3("BTS／FRA 的 Amtrak 49 條路線，每條一個單線幾何（共用軌道的路線互相重疊）；畫在「鐵路網」之上", "49 Amtrak routes from BTS / FRA, one line per route (routes sharing track overlap); drawn above the rail network", "BTS／FRA の Amtrak 49 路線。1 路線 1 本の線（線路共用区間は重なる）。「鉄道網」の上に描画"),
+      l3("座標簡化至約 20 m；來源 2026-05-12 更新；車站在「大眾運輸站」層", "Geometry simplified to about 20 m; source updated 2026-05-12; stations are in the \"Transit Stops\" layer", "座標は約 20 m に簡略化。出典は 2026-05-12 更新。駅は「公共交通停留所」レイヤー"),
+    ],
+    popupNotes: [], sourceOrg: "U.S. DOT Bureau of Transportation Statistics, NTAD Amtrak Routes (source: FRA North American Rail Network)", sourceUrl: "https://geodata.bts.gov/datasets/usdot::amtrak-routes",
+    license: US_LICENSE_PD, loading: loading("美國 Amtrak 路線載入中", "Loading U.S. Amtrak routes", "米国の Amtrak 路線を読み込み中"),
+  },
+  {
+    key: "usAirspace", file: "us_airspace.pmtiles", sourceId: "us-airspace", srcMinzoom: 3, srcMaxzoom: 11, color: "#3b82f6", count: 2_802, fetchedAt: US_FILL_FETCHED_AT,
+    parts: [
+      { id: "us-airspace-fill", sourceLayer: "areas", geom: "fill", minzoom: 3, cat: propGetter("kind"), fillOpacity: 0.28, lowZoomHalo: { maxzoom: 7, width: [3, 1.5], blur: [2, 1], opacity: 0.8 } },
+      { id: "us-airspace-line", sourceLayer: "areas", geom: "line", minzoom: 5, cat: propGetter("kind"),
+        lineWidth: { class_b: [1, 2], class_c: [1, 2], class_d: [1, 2], restricted: [1, 2], prohibited: [1.4, 2.4], moa: [0.8, 1.6], warning: [0.8, 1.6], other: [0.8, 1.6] } },
+    ],
+    cats: [
+      cat("class_b", ["class_b"], "#3b82f6", "B 級管制空域（大型機場，371）", "Class B airspace (large airports, 371)", "B 級管制空域（大型空港、371）"),
+      cat("class_c", ["class_c"], "#d946ef", "C 級管制空域（中型機場，337）", "Class C airspace (medium airports, 337)", "C 級管制空域（中規模空港、337）"),
+      cat("class_d", ["class_d"], "#14b8a6", "D 級管制空域（有塔台機場，581）", "Class D airspace (towered airports, 581)", "D 級管制空域（管制塔のある空港、581）"),
+      cat("restricted", ["restricted"], "#ef4444", "限制區 R（549）", "Restricted areas R (549)", "制限空域 R（549）"),
+      cat("prohibited", ["prohibited"], "#fb7185", "禁航區 P（13）", "Prohibited areas P (13)", "飛行禁止空域 P（13）"),
+      cat("moa", ["moa"], "#a3e635", "軍事作業區 MOA（711）", "Military operations areas MOA (711)", "軍事作戦空域 MOA（711）"),
+      cat("warning", ["warning"], "#f59e0b", "警告區 W（201）", "Warning areas W (201)", "警戒空域 W（201）"),
+      cat("other", ["other"], "#94a3b8", "警戒 A、危險 D 區（39）", "Alert A and danger D areas (39)", "警戒区域 A・危険区域 D（39）"),
+    ],
+    title: { props: ["name"], fallback: l3("空域", "Airspace", "空域") },
+    fields: [
+      { prop: "kind", label: l3("類別", "Type", "種別"), map: AIRSPACE_KIND_MAP },
+      { prop: "ident", label: l3("機場識別碼", "Airport identifier", "空港識別子"), kind: "code" },
+      { prop: "lower", label: l3("下限高度", "Lower limit", "下限高度"), kind: "code" },
+      { prop: "upper", label: l3("上限高度", "Upper limit", "上限高度"), kind: "code" },
+      { prop: "hours", label: l3("使用時段", "Hours", "使用時間") },
+      { prop: "city", label: l3("所在城市", "City", "都市") },
+      { prop: "agency", label: l3("管制機關", "Controlling agency", "管制機関") },
+    ],
+    legendNotes: [
+      l3("僅供檢視，不可用於飛行：飛航請以 FAA 官方航圖與 NOTAM 為準。資料為 FAA AIS 2026-12-15 擷取的版本，FAA 每 56 天換版", "For viewing only, not for flight use: use official FAA charts and NOTAMs. Data is the FAA AIS version fetched on 2026-12-15; FAA re-issues it every 56 days", "閲覧専用で、飛行には使用不可。飛行には FAA 公式の航空図と NOTAM を使用すること。FAA AIS の 2026-12-15 取得版で、FAA は 56 日ごとに更新"),
+      l3("只收 B／C／D 級管制空域（1,289）與特殊用途空域（禁航、限制、軍事作業、警告、警戒、危險，1,513）；E 級（約 4,300 面，機場周邊與航路底層）、A 級與模式 C 環不收；來源沒有起訖日期的臨時空域", "Only Class B / C / D controlled airspace (1,289) and special-use airspace (prohibited, restricted, MOA, warning, alert, danger; 1,513); Class E (about 4,300 areas, airport surfaces and airway floors), Class A and Mode C rings are excluded; the sources contain no temporary airspace with start/end dates", "B/C/D 級管制空域（1,289）と特別使用空域（禁止・制限・MOA・警戒・注意・危険、1,513）のみ。E 級（約 4,300 面。空港周辺と航空路の下層）、A 級、モード C 環は含まない。出典に開始・終了日付つきの臨時空域はない"),
+      l3("高度為 MSL（平均海平面）；FL＝飛航高度層，SFC＝地面，UNL＝來源標示無上限；使用時段是 FAA 原文，「NOTAM」表示臨時公告", "Altitudes are MSL; FL = flight level, SFC = surface, UNL = unlimited as coded in the source; hours are FAA's original text, \"NOTAM\" means notified ad hoc", "高度は MSL。FL＝飛行高度、SFC＝地表、UNL＝出典で上限なし。使用時間は FAA の原文で、「NOTAM」は臨時通知"),
+      l3("屬地與加拿大、墨西哥、巴哈馬空域已排除；多個空域可上下疊合，圖上只畫平面範圍", "Territory, Canadian, Mexican and Bahamian airspace excluded; airspaces can stack vertically and only the footprint is drawn", "属領およびカナダ・メキシコ・バハマの空域は除外。空域は上下に重なり得るが、地図には平面範囲のみ描く"),
+      l3("FAA 服務未標示授權（美國聯邦政府作品）", "The FAA service states no licence (U.S. federal government work)", "FAA サービスにライセンス表示なし（米国連邦政府著作物）"),
+    ],
+    popupNotes: [], sourceOrg: "U.S. Federal Aviation Administration, Aeronautical Information Services (Class Airspace, Special Use Airspace)", sourceUrl: "https://adds-faa.opendata.arcgis.com/",
+    license: l3("授權未明示（美國聯邦政府作品）", "No licence stated (U.S. federal government work)", "ライセンス表示なし（米国連邦政府著作物）"), loading: loading("美國空域載入中", "Loading U.S. airspace", "米国の空域を読み込み中"),
+  },
   {
     key: "usFuelStations", file: "us_fuel_stations.pmtiles", sourceId: "us-fuel-stations", srcMinzoom: 6, srcMaxzoom: 12, color: "#F2622E", count: 170_712,
     parts: [point("us-fuel-stations-circle", "stations", 6, propGetter("brand_group"), { small: true })],
@@ -488,12 +651,12 @@ export const US_SPEC_BY_KEY: Readonly<Record<UsDataKey, UsLayerSpec>> = Object.f
 // ═════════════════════════ 圖層來源表（「說明・來源」） ═════════════════════════
 
 const st = (t: string | L3) => (typeof t === "string" ? t : { "zh-TW": t.zh, en: t.en, ja: t.ja });
-const srcRow = (org: string | L3, license: string | L3, url: string, notes?: readonly L3[]): LayerSourceInfo => ({
-  org: st(org), license: st(license), url, asOf: US_FETCHED_AT, ...(notes?.length ? { notes: notes.map((n) => st(n) as never) } : {}), from: "popup",
+const srcRow = (org: string | L3, license: string | L3, url: string, notes?: readonly L3[], asOf: string = US_FETCHED_AT): LayerSourceInfo => ({
+  org: st(org), license: st(license), url, asOf, ...(notes?.length ? { notes: notes.map((n) => st(n) as never) } : {}), from: "popup",
 });
 /** 美國各層來源表；layerSourceInfo.data.ts 展開進總表。 */
 export const US_SOURCE_INFO: Record<string, LayerSourceInfo> = {
   usAdminBoundaries: srcRow("U.S. Census Bureau, Cartographic Boundary Files 2025 (1:500,000)", US_LICENSE_PD, "https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html", [...US_ADMIN_NOTES]),
   usPopulation: srcRow("U.S. Census Bureau, American Community Survey 2020–2024 5-year estimates (B01003); Cartographic Boundary Files 2025／2024", US_LICENSE_PD, "https://www.census.gov/programs-surveys/acs/data/summary-file.html", [...US_POPULATION_NOTES]),
-  ...Object.fromEntries(US_DATA_SPECS.map((sp) => [sp.key, srcRow(sp.sourceOrg, sp.license, sp.sourceUrl, sp.sourceNotes)])),
+  ...Object.fromEntries(US_DATA_SPECS.map((sp) => [sp.key, srcRow(sp.sourceOrg, sp.license, sp.sourceUrl, sp.sourceNotes, sp.fetchedAt)])),
 };

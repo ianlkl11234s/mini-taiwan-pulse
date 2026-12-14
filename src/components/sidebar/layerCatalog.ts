@@ -713,6 +713,8 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     "底圖",
     "人口社經",
     "交通",
+    // 2026-12-15 補洞：海象觀測站
+    "海洋",
     "能源",
   ],
    GB: [
@@ -4478,8 +4480,20 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "場站", layers: [fromManifest("usStations")] },
       { title: "機場與港口", layers: [fromManifest("usTransportHubs")] },
-      { title: "鐵路", layers: [fromManifest("usRailLines")] },
+      { title: "鐵路", layers: [fromManifest("usRailLines"), fromManifest("usAmtrakRoutes")] },
       { title: "公路", layers: [fromManifest("usHighways")] },
+      // 2026-12-15 補洞：海事
+      { title: "航標", layers: [fromManifest("usNavAids")] },
+      { title: "渡輪", layers: [fromManifest("usFerryRoutes")] },
+      { title: "空域", layers: [fromManifest("usAirspace")] },
+    ],
+  },
+  {
+    title: "海洋",
+    country: "US",
+    defaultCollapsed: true,
+    groups: [
+      { title: "海象觀測站", layers: [fromManifest("usOceanStations")] },
     ],
   },
   {
@@ -6836,6 +6850,7 @@ const THEME_MACRO_GROUPS: Readonly<Record<ThemeScope, Readonly<Record<string, La
     "底圖": "baseline",
     "人口社經": "city",
     "交通": "city",
+    "海洋": "environment",
     "能源": "environment",
   },
   GU: {
@@ -7380,6 +7395,7 @@ const THEME_NAMES: Readonly<Record<ThemeScope, Readonly<Record<string, ThemeName
     "底圖": { zh: "底圖", sub: "Base Map" },
     "人口社經": { zh: "人口社經", sub: "People" },
     "交通": { zh: "交通", sub: "Transport" },
+    "海洋": { zh: "海洋", sub: "Marine" },
     "能源": { zh: "能源", sub: "Energy" },
   },
   GU: {

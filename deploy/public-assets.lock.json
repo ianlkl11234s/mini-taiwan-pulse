@@ -13815,6 +13815,34 @@
    "s3_key": "deploy-assets/world/us_admin_boundaries.pmtiles"
   },
   {
+   "path": "public/world/us_airspace.pmtiles",
+   "bytes": 11161206,
+   "sha256": "7cc7ba7ed0b45d0e5fe6d956f86720d6d0bf972ff8d3b0e483166491502c927b",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/us_airspace.pmtiles"
+  },
+  {
+   "path": "public/world/us_amtrak_routes.pmtiles",
+   "bytes": 3548507,
+   "sha256": "18d322071bfdef4ea5dd830cd992ddc8a70972b668d0b3be791157aad7afcbd2",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/us_amtrak_routes.pmtiles"
+  },
+  {
+   "path": "public/world/us_aton.pmtiles",
+   "bytes": 7645887,
+   "sha256": "27c725233e4120f9fbe14d155a242b4d62da67bdd4ac63d66ab32631ad9b4c05",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/us_aton.pmtiles"
+  },
+  {
+   "path": "public/world/us_ferry_routes.pmtiles",
+   "bytes": 3088328,
+   "sha256": "453479aa6522b672a4d420dad7a2f45dc6302659026c58c55d263d5820368a1f",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/us_ferry_routes.pmtiles"
+  },
+  {
    "path": "public/world/us_fuel_stations.pmtiles",
    "bytes": 37855662,
    "sha256": "251e22734d0f33c4fd518d3a1f43374b1ffe517d57fbc481f1a8b03e909e7ff6",
@@ -13827,6 +13855,13 @@
    "sha256": "0ea5e7cfec6e33cc8817ccca2d1906a8e46b95a410b13ef8ae9874d823f7add8",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/us_highways.pmtiles"
+  },
+  {
+   "path": "public/world/us_ocean_stations.pmtiles",
+   "bytes": 791491,
+   "sha256": "747877ef75fdc71eabffc38fd50cdf83f31ba805a7de015e69daf220018eec88",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/us_ocean_stations.pmtiles"
   },
   {
    "path": "public/world/us_oil_gas.pmtiles",
