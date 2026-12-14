@@ -75,7 +75,7 @@ export const VN_FILL_SPECS: readonly Spec[] = [
   },
   {
     key: "vnFerryRoutes", file: "vn_ferries_osm.pmtiles", sourceId: "vn-ferry-routes", srcMinzoom: 4, srcMaxzoom: 12, color: "#10b981", count: 525, opacity: 0.9,
-    parts: [{ id: "vn-ferry-routes-line", sourceLayer: "routes", geom: "line", minzoom: 4, cat: constGetter("route"), dashed: true, lineWidth: { route: [1.4, 2.6] } }],
+    parts: [{ id: "vn-ferry-routes-line", sourceLayer: "routes", geom: "line", minzoom: 4, cat: constGetter("route"), lineWidth: { route: [2.6, 4] } }],
     cats: [cat("route", "#10b981", "渡輪航線（示意）", "Ferry route (schematic)", "フェリー航路（概略）")],
     dashLabel: null,
     title: { props: ["name", "name_en"], fallback: l3("渡輪航線", "Ferry route", "フェリー航路") },
