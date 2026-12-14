@@ -170,7 +170,7 @@ export const TH_FILL_SPECS: readonly ThLayerSpec[] = [
     ],
     legendNotes: [
       l3("DMR 近岸海底等深線 5,657 條（檔案日期 2022-02-28），只涵蓋暹羅灣沿岸 15 府；安達曼海側沒有。顏色表示水深，括號內為線數", "5,657 DMR nearshore depth contours (file dated 2022-02-28), covering only 15 coastal provinces on the Gulf of Thailand; none on the Andaman Sea side. Colour shows depth; counts in brackets", "DMR の沿岸海底等深線 5,657 本（ファイル日付 2022-02-28）。タイ湾沿岸 15 県のみで、アンダマン海側はない。色は水深、括弧内は本数"),
-      l3("等深線間隔各處不同（淺水區 0.5–5 公尺），不是全灣完整：例如蘇梅島（Ko Samui）周邊 20 公里內沒有線；水深基準面來源未標", "Contour spacing varies (0.5–5 m in shallow water) and the Gulf is not fully covered: e.g. no contours within 20 km of Ko Samui; the source does not state the depth datum", "等深線の間隔は場所により異なり（浅海で 0.5–5 m）、湾全体は網羅していない。例：サムイ島（Ko Samui）周辺 20 km 以内に線がない。水深の基準面は出典に記載なし"),
+      l3("等深線間隔各處不同（淺水區 0.5–5 公尺），資料以方塊狀範圍分布、之間有空白，不是全灣完整：例如蘇梅島（Ko Samui）周邊 20 公里內沒有線，芭達雅外海東經 100.5–100.7、北緯 12.64–12.75 也沒有線；水深基準面來源未標", "Contour spacing varies (0.5–5 m in shallow water); data come in block-shaped extents with gaps between them, so the Gulf is not fully covered: e.g. no contours within 20 km of Ko Samui, and none off Pattaya at 100.5–100.7°E, 12.64–12.75°N; the source does not state the depth datum", "等深線の間隔は場所により異なる（浅海で 0.5–5 m）。データは方形の範囲で分布し間に空白があり、湾全体は網羅していない。例：サムイ島（Ko Samui）周辺 20 km 以内に線がなく、パタヤ沖の東経 100.5–100.7・北緯 12.64–12.75 にもない。水深の基準面は出典に記載なし"),
     ],
     popupNotes: [],
     sourceOrg: l3("กรมทรัพยากรธรณี（DMR）海底等深線（CC BY，版本未標；存取 2026-12-15）", "Department of Mineral Resources (DMR) bathymetric contours (CC BY, version not stated; accessed 2026-12-15)", "鉱物資源局（DMR）海底等深線（CC BY、バージョン不明、2026-12-15 取得）"),
@@ -213,13 +213,13 @@ export const TH_FILL_SPECS: readonly ThLayerSpec[] = [
   },
   {
     key: "thFerryRoutes", file: "th_ferries_osm.pmtiles", sourceId: "th-ferry-routes", srcMinzoom: 4, srcMaxzoom: 12, color: FERRY_COLOR, count: 383,
-    parts: [linePart("th-ferry-routes-line", "routes", 4, constGetter("route"), { route: [1.3, 2.4] }, { dashed: true })],
+    parts: [linePart("th-ferry-routes-line", "routes", 4, constGetter("route"), { route: [2, 3.2] }, { dashed: true })],
     cats: [cat("route", ["route"], FERRY_COLOR, l3("渡輪航線（383，示意線）", "Ferry route (383, schematic)", "フェリー航路（383、概略線）"))],
     dashLabel: null,
     title: { props: ["name_th", "name_en", "name"], fallback: l3("渡輪航線", "Ferry route", "フェリー航路") },
     fields: [
       { prop: "name_en", label: l3("英文名稱", "English name", "英語名"), unlessSameAs: "name_th" },
-      { prop: "name", label: l3("OSM 名稱（原文）", "OSM name (as tagged)", "OSM の名称（原文）"), unlessSameAs: "name_th" },
+      { prop: "name", label: l3("OSM 名稱（原文）", "OSM name (as tagged)", "OSM の名称（原文）"), unlessSameAs: "name_en" },
       { prop: "operator", label: l3("營運者", "Operator", "運営者") },
       { prop: "ref", label: l3("航線編號", "Route ref", "路線番号"), kind: "code" },
       { prop: "duration", label: l3("航行時間（OSM 原樣）", "Duration (as tagged in OSM)", "所要時間（OSM の記載のまま）"), kind: "code" },

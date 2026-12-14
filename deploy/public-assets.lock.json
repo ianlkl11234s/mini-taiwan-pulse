@@ -13438,8 +13438,8 @@
   },
   {
    "path": "public/world/th_bathymetry.pmtiles",
-   "bytes": 2969989,
-   "sha256": "0e9c825aa599a3353e0570780e9e46513e5781832fcc5ecfe615b0fd3e30c803",
+   "bytes": 2365624,
+   "sha256": "fe22b112ccb2f2cf706afa242821bad25fffe64b98a53096e5b335869f0d3bf1",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/th_bathymetry.pmtiles"
   },
