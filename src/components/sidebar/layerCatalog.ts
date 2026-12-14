@@ -5525,7 +5525,7 @@ const THEME_CATALOG: ThemeDef[] = [
   },
 
   // ───────────────────────────────────────────────────────────────
-  // 🇫🇮 芬蘭（2026-12-05 第 0–8 波，48 層；本土 18 maakunta、292 kunta，奧蘭不含）
+  // 🇫🇮 芬蘭（2026-12-05 第 0–8 波，48 層；12-14 補同概念次要來源 20 層，共 68 層；本土 18 maakunta、292 kunta，奧蘭不含）
   // ───────────────────────────────────────────────────────────────
   {
     title: "底圖",
@@ -5541,7 +5541,10 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "人口分布", layers: [fromManifest("fiPopulation"), fromManifest("fiPopulationGrid")] },
+      { title: "人口動態", layers: [fromManifest("fiNetMigration")] },
       { title: "所得", layers: [fromManifest("fiPostalAreas")] },
+      { title: "勞動與就業", layers: [fromManifest("fiUnemployment")] },
+      { title: "住宅", layers: [fromManifest("fiHousingPrice"), fromManifest("fiVacantDwellings")] },
       { title: "城鄉", layers: [fromManifest("fiUrbanAreas"), fromManifest("fiUrbanRuralClass")] },
     ],
   },
@@ -5550,10 +5553,12 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "FI",
     defaultCollapsed: true,
     groups: [
-      { title: "公路", layers: [fromManifest("fiRoads")] },
+      { title: "公路", layers: [fromManifest("fiRoads"), fromManifest("fiTrafficSignals")] },
       { title: "鐵路", layers: [fromManifest("fiRailways")] },
       { title: "橋梁隧道", layers: [fromManifest("fiBridgesTunnels")] },
-      { title: "機場與港口", layers: [fromManifest("fiAirports")] },
+      { title: "場站", layers: [fromManifest("fiBusStops")] },
+      { title: "機場與港口", layers: [fromManifest("fiAirports"), fromManifest("fiPorts"), fromManifest("fiQuays"), fromManifest("fiFerriesOsm")] },
+      { title: "航道", layers: [fromManifest("fiFairways"), fromManifest("fiNavLights"), fromManifest("fiNavMarks"), fromManifest("fiWaterRestrictions")] },
     ],
   },
   {
@@ -5561,7 +5566,7 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "FI",
     defaultCollapsed: true,
     groups: [
-      { title: "電廠", layers: [fromManifest("fiPowerPlantsJrc")] },
+      { title: "電廠", layers: [fromManifest("fiPowerPlantsJrc"), fromManifest("fiPowerPlantsOsm")] },
       { title: "電網", layers: [fromManifest("fiPowerGridOsm")] },
       { title: "再生能源", layers: [fromManifest("fiWindChargingOsm"), fromManifest("fiOffshoreWind")] },
       { title: "加油站", layers: [fromManifest("fiFuelStationsOsm")] },
@@ -5576,6 +5581,8 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "自來水", layers: [fromManifest("fiWaterworksOsm")] },
       { title: "水質與污水", layers: [fromManifest("fiWastewaterPlants"), fromManifest("fiWaterMonitoring")] },
       { title: "水文測站", layers: [fromManifest("fiHydroStations")] },
+      { title: "水利設施", layers: [fromManifest("fiDamsOsm")] },
+      { title: "地下水", layers: [fromManifest("fiGroundwaterAreas")] },
       { title: "河川", layers: [fromManifest("fiRiverNetwork")] },
       { title: "水域遊憩", layers: [fromManifest("fiBathingWaters")] },
     ],
@@ -5585,7 +5592,7 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "FI",
     defaultCollapsed: true,
     groups: [
-      { title: "海域界線", layers: [fromManifest("fiMaritimeZones")] },
+      { title: "海域界線", layers: [fromManifest("fiMaritimeZones"), fromManifest("fiMaritimeTraffic")] },
       { title: "潮位站", layers: [fromManifest("fiMarineStations")] },
     ],
   },
@@ -5603,7 +5610,7 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "坡地災害", layers: [fromManifest("fiPostglacialLandslides")] },
-      { title: "地震", layers: [fromManifest("fiEarthquakes")] },
+      { title: "地震", layers: [fromManifest("fiEarthquakes"), fromManifest("fiPostglacialFaults")] },
     ],
   },
   {
@@ -5636,7 +5643,7 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "FI",
     defaultCollapsed: true,
     groups: [
-      { title: "醫療院所", layers: [fromManifest("fiHealthFacilities")] },
+      { title: "醫療院所", layers: [fromManifest("fiHealthFacilities"), fromManifest("fiMedicalOsm")] },
     ],
   },
   {
@@ -5674,6 +5681,7 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "公園", layers: [fromManifest("fiParksOsm")] },
       { title: "運動場館", layers: [fromManifest("fiSportsSites")] },
+      { title: "戶外遊憩地", layers: [fromManifest("fiOutdoorRoutes")] },
     ],
   },
   {

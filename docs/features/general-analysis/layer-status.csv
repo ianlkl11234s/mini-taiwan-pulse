@@ -2608,6 +2608,26 @@ fiWeatherStations,氣象站 Weather Stations,FI,芬蘭,環境氣候,custom,verif
 fiAggregateDeposits,砂石資源 Sand & Gravel Deposits,FI,芬蘭,基礎建設,custom,verified,fi_aggregate_deposits,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"芬蘭GTK 地下水位以上的砂石形成物 22,387 處（蛇丘 12,623 為主；多數為 1970 年代地圖判讀）"
 fiHeritage,古蹟與世界遺產 Archaeological Heritage & World Heritage,FI,芬蘭,文化,custom,verified,fi_heritage,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"芬蘭Museovirasto 古物登記簿的固定古蹟 41,971 處（聚落遺址、工作與製造遺址如焦油坑、石堆、墓葬等；拉遠只顯示部分點）與世界遺產範圍 50 面"
 fiLibraries,圖書館 Libraries,FI,芬蘭,文化,custom,verified,fi_libraries,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,芬蘭Kirjastot.fi 圖書館名冊 899 處（公共圖書館 707、行動圖書館 42、大專 103 等；奧蘭 12 處不含）；地址、電話不輸出
+fiPorts,港口 Ports,FI,芬蘭,交通,custom,verified,fi_ports,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,芬蘭Portnet 船舶申報系統的港區 169 處，另有 5 個港口沒有港區座標，改用 UN/LOCODE 座標（奧蘭不含）
+fiFairways,水道 Fairways,FI,芬蘭,交通,custom,verified,fi_fairways,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"芬蘭Väylä 登錄的官方水道 1,817 條，含海上 955、湖泊與河川 862（奧蘭不含；33 條登記列沒有線形，未畫）"
+fiNavLights,燈塔與燈標 Lighthouses & Lights,FI,芬蘭,交通,custom,verified,fi_nav_aids,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"芬蘭有燈的航標 4,462 座，其中海上燈塔 42 座；同一座有兩盞燈時取光達距離較長者（奧蘭不含）"
+fiNavMarks,浮標與立標 Buoys & Marks,FI,芬蘭,交通,custom,verified,fi_nav_aids,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"芬蘭無燈的浮標、立標、疊標與石堆標 28,978 座，拉遠只顯示部分點（奧蘭不含）；有燈的在「燈塔與燈標」層"
+fiQuays,碼頭與渡輪靠岸處 Quays & Ferry Landings,FI,芬蘭,交通,custom,verified,fi_quays,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,芬蘭Väylä 構造物登記簿的碼頭 635 處（公路渡輪 157、離島交通船 32、水道 171）；只有登錄在案的公有碼頭，不是全部碼頭
+fiFerriesOsm,渡輪航線（OSM） Ferry Routes (OSM),FI,芬蘭,交通,custom,verified,fi_ferry_routes_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,芬蘭OpenStreetMap 渡輪航線 394 條與碼頭 386 處（奧蘭境內不含）；國際航線在資料範圍外被截斷，沒有時刻
+fiWaterRestrictions,水域速限與限制區 Waterway Restrictions,FI,芬蘭,交通,custom,verified,fi_waterway_restrictions,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"芬蘭速限與其他水上限制區 1,450 面（含速限 909、禁用動力船 410），湖泊與海岸都有；部分只在夏季或夜間適用，看彈窗原文"
+fiMaritimeTraffic,"領海基線、VTS 與引水站 Baselines, VTS & Pilotage",FI,芬蘭,海洋,custom,verified,fi_maritime_traffic,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,芬蘭領海直線基線 3 段、船舶交通服務區 9 區、引水員登船點 47 處；領海與經濟海域範圍在「海域界線」層
+fiBusStops,公車與電車站牌 Bus & Tram Stops,FI,芬蘭,交通,custom,verified,fi_bus_stops,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"芬蘭公車站 87,742、路面電車站 467、轉運站 140，拉遠只顯示部分點；已廢止與沒有站牌的虛擬站不含（奧蘭不含）"
+fiTrafficSignals,交通號誌 Traffic Signals,FI,芬蘭,交通,custom,verified,fi_traffic_signals,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"芬蘭號誌 8,143 點；同一路口常有多點，不是路口數。只有 89 個市鎮有登錄，沒有點不代表沒有號誌"
+fiOutdoorRoutes,戶外路線 Outdoor Routes,FI,芬蘭,運動休閒,custom,verified,fi_outdoor_routes,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"芬蘭LIPAS 戶外路線 9,058 條（滑雪 3,121、健走慢跑 2,127、健行自然 1,725、單車 787、雪地摩托車 802）；永久停用與規劃中不含"
+fiPostglacialFaults,冰後期斷層 Postglacial Faults,FI,芬蘭,災害,custom,verified,fi_postglacial_faults,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,芬蘭冰河退去後錯動過的斷層崖 154 段、共約 236 km，148 段在拉普蘭；不是全部斷層，也不是現在的地震危險度
+fiGroundwaterAreas,地下水區 Groundwater Areas,FI,芬蘭,水資源,custom,verified,fi_groundwater_areas,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"芬蘭地下水區 4,382 處（1 級 1,672、2 級 2,615、E 級 95；1E、2E 併入 1、2 級），多在冰河砂礫丘；不是法定取水保護區"
+fiMedicalOsm,"藥局、診所與醫院（OSM） Pharmacies, Clinics & Hospitals (OSM)",FI,芬蘭,醫療,custom,verified,fi_medical_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,芬蘭OSM 藥局 781、診所 648、牙醫 408、醫院 314、醫師看診處 133；醫院與「醫療機構」層（GISCO 名冊）有部分重疊
+fiPowerPlantsOsm,電廠與供熱廠（OSM） Power & Heating Plants (OSM),FI,芬蘭,能源,custom,verified,fi_power_plants_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,芬蘭OSM 電廠與供熱廠 375 處（水力 112、生質能與廢棄物 65、化石燃料 51），補大型電廠層沒有的中小型廠；風機另在風機層
+fiDamsOsm,水壩與堰（OSM） Dams & Weirs (OSM),FI,芬蘭,水資源,custom,verified,fi_dams_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,芬蘭OSM 壩 458 處、堰 296 處，多數沒有名稱；官方水壩安全名冊未開放
+fiUnemployment,失業率 Unemployment,FI,芬蘭,人口社經,custom,verified,fi_municipal_stats,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,芬蘭292 市鎮月底失業求職者占勞動力比例（2026 年 10 月）；登記求職口徑，數字高於勞動力調查的失業率
+fiHousingPrice,住宅均價 Housing Price per m²,FI,芬蘭,人口社經,custom,verified,fi_municipal_stats,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,芬蘭住宅公司股份制中古住宅的 2025 年均價，220 市鎮有值；成交太少的 72 市鎮不公布，標灰色（不是 0）
+fiNetMigration,淨遷移 Net Migration,FI,芬蘭,人口社經,custom,verified,fi_municipal_stats,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,芬蘭2025 年每千人淨遷移，290 市鎮有值（Lestijärvi、Kannonkoski 來源缺值）；小市鎮人口少，數字起伏大
+fiVacantDwellings,非常住住宅占比 Dwellings without Permanent Residents,FI,芬蘭,人口社經,custom,verified,fi_municipal_stats,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,芬蘭292 市鎮沒有人設籍常住的住宅占比（2025）；包含空屋與當第二住宅使用者，夏季小屋（kesämökki）不算住宅、不在內
 atWindTurbines,風機 Wind Turbines,AT,奧地利,能源,custom,verified,at_wind_turbines,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"奧地利BEV DLM 風機 1,499 座（下奧地利、布爾根蘭最多）"
 atWlvEvents,溪流與雪崩災害事件 Torrent & Avalanche Events,AT,奧地利,災害,custom,verified,at_wlv_events,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"奧地利林業技術局溪流與雪崩防治處（WLV）事件紀錄 36,581 筆：溪流洪水土砂 25,509、雪崩 8,715、地滑 1,742、落石 615；拉遠時改熱區"
 dkAccommodationOsm,旅宿與露營（OSM） Accommodation & Camping (OSM),DK,丹麥,觀光,custom,verified,dk_accommodation_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"丹麥OSM 旅宿與露營 5,837 處"

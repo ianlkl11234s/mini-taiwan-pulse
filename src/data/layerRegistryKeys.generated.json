@@ -2886,6 +2886,13 @@
   ]
  },
  {
+  "key": "fiBusStops",
+  "country": "FI",
+  "datasets": [
+   "fi_bus_stops"
+  ]
+ },
+ {
   "key": "fiCareHomesOsm",
   "country": "FI",
   "datasets": [
@@ -2900,10 +2907,31 @@
   ]
  },
  {
+  "key": "fiDamsOsm",
+  "country": "FI",
+  "datasets": [
+   "fi_dams_osm"
+  ]
+ },
+ {
   "key": "fiEarthquakes",
   "country": "FI",
   "datasets": [
    "fi_earthquakes"
+  ]
+ },
+ {
+  "key": "fiFairways",
+  "country": "FI",
+  "datasets": [
+   "fi_fairways"
+  ]
+ },
+ {
+  "key": "fiFerriesOsm",
+  "country": "FI",
+  "datasets": [
+   "fi_ferry_routes_osm"
   ]
  },
  {
@@ -2928,6 +2956,13 @@
   ]
  },
  {
+  "key": "fiGroundwaterAreas",
+  "country": "FI",
+  "datasets": [
+   "fi_groundwater_areas"
+  ]
+ },
+ {
   "key": "fiHealthFacilities",
   "country": "FI",
   "datasets": [
@@ -2939,6 +2974,13 @@
   "country": "FI",
   "datasets": [
    "fi_heritage"
+  ]
+ },
+ {
+  "key": "fiHousingPrice",
+  "country": "FI",
+  "datasets": [
+   "fi_municipal_stats"
   ]
  },
  {
@@ -2977,6 +3019,13 @@
   ]
  },
  {
+  "key": "fiMaritimeTraffic",
+  "country": "FI",
+  "datasets": [
+   "fi_maritime_traffic"
+  ]
+ },
+ {
   "key": "fiMaritimeZones",
   "country": "FI",
   "datasets": [
@@ -2984,10 +3033,45 @@
   ]
  },
  {
+  "key": "fiMedicalOsm",
+  "country": "FI",
+  "datasets": [
+   "fi_medical_osm"
+  ]
+ },
+ {
+  "key": "fiNavLights",
+  "country": "FI",
+  "datasets": [
+   "fi_nav_aids"
+  ]
+ },
+ {
+  "key": "fiNavMarks",
+  "country": "FI",
+  "datasets": [
+   "fi_nav_aids"
+  ]
+ },
+ {
+  "key": "fiNetMigration",
+  "country": "FI",
+  "datasets": [
+   "fi_municipal_stats"
+  ]
+ },
+ {
   "key": "fiOffshoreWind",
   "country": "FI",
   "datasets": [
    "fi_offshore_wind"
+  ]
+ },
+ {
+  "key": "fiOutdoorRoutes",
+  "country": "FI",
+  "datasets": [
+   "fi_outdoor_routes"
   ]
  },
  {
@@ -3026,10 +3110,24 @@
   ]
  },
  {
+  "key": "fiPorts",
+  "country": "FI",
+  "datasets": [
+   "fi_ports"
+  ]
+ },
+ {
   "key": "fiPostalAreas",
   "country": "FI",
   "datasets": [
    "fi_postal_areas"
+  ]
+ },
+ {
+  "key": "fiPostglacialFaults",
+  "country": "FI",
+  "datasets": [
+   "fi_postglacial_faults"
   ]
  },
  {
@@ -3054,6 +3152,13 @@
   ]
  },
  {
+  "key": "fiPowerPlantsOsm",
+  "country": "FI",
+  "datasets": [
+   "fi_power_plants_osm"
+  ]
+ },
+ {
   "key": "fiProtectedAreas",
   "country": "FI",
   "datasets": [
@@ -3065,6 +3170,13 @@
   "country": "FI",
   "datasets": [
    "fi_protected_areas_osm"
+  ]
+ },
+ {
+  "key": "fiQuays",
+  "country": "FI",
+  "datasets": [
+   "fi_quays"
   ]
  },
  {
@@ -3117,6 +3229,20 @@
   ]
  },
  {
+  "key": "fiTrafficSignals",
+  "country": "FI",
+  "datasets": [
+   "fi_traffic_signals"
+  ]
+ },
+ {
+  "key": "fiUnemployment",
+  "country": "FI",
+  "datasets": [
+   "fi_municipal_stats"
+  ]
+ },
+ {
   "key": "fiUrbanAreas",
   "country": "FI",
   "datasets": [
@@ -3131,6 +3257,13 @@
   ]
  },
  {
+  "key": "fiVacantDwellings",
+  "country": "FI",
+  "datasets": [
+   "fi_municipal_stats"
+  ]
+ },
+ {
   "key": "fiWastewaterPlants",
   "country": "FI",
   "datasets": [
@@ -3142,6 +3275,13 @@
   "country": "FI",
   "datasets": [
    "fi_water_monitoring"
+  ]
+ },
+ {
+  "key": "fiWaterRestrictions",
+  "country": "FI",
+  "datasets": [
+   "fi_waterway_restrictions"
   ]
  },
  {
