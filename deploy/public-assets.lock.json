@@ -10519,8 +10519,8 @@
   },
   {
    "path": "public/world/jp_highway_bus_stops.pmtiles",
-   "bytes": 4661855,
-   "sha256": "f6c084eee52a87b3bff2219a443b3518baf4c54c79794747290bea8351213fbf",
+   "bytes": 4989116,
+   "sha256": "ae734a3b01ba5c1760e4728c7f3edfa86babfe1016d7f1aa38ee84294ad5e332",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/jp_highway_bus_stops.pmtiles"
   },

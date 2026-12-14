@@ -24,6 +24,7 @@ const LIME = "#b8de29";
 const PINK = "#dea6c6";
 const OLIVE = "#91862d";
 const CREAM = "#fcfdbf";
+const ROSE = "#fb7185"; // 不用洋紅：渡輪碼頭與急傾斜地的點已用
 
 const AT = "2026-12-14";
 const PDL_L = l3("公共資料利用規約 PDL1.0（須標出處）", "Public Data License 1.0 (attribution required)", "公共データ利用規約（PDL1.0）");
@@ -83,7 +84,7 @@ const VEHICLES = { yes: l3("可", "Yes", "可"), no: l3("不可", "No", "不可"
 export const JP_FILL_SPECS: readonly PhLayerSpec<JpFillKey>[] = [
   {
     key: "jpPortsGsi", file: "jp_ports_gsi.pmtiles", sourceId: "jp-ports-gsi", srcMinzoom: 4, srcMaxzoom: 14, color: BLUE, count: 1_949,
-    parts: [point("jp-ports-gsi-circle", "ports", propGetter("kind"), { lowZoomPoint: { zoom: [6, 10], radius: 0.5, radiusByCat: { harbour: 0.65 }, opacity: 0.9, stroke: 0 } })],
+    parts: [point("jp-ports-gsi-circle", "ports", propGetter("kind"), { lowZoomPoint: { zoom: [6, 10], radius: 0.5, opacity: 0.9, stroke: 0 } })],
     cats: cats(PORT_KIND, { harbour: BLUE, fishing: TEAL }),
     title: { props: ["name"], fallback: l3("港口", "Port", "港"), fallbackBy: { prop: "kind", map: PORT_KIND } },
     fields: [{ prop: "kind", label: l3("類別", "Category", "区分"), map: PORT_KIND }, ...PLACE],
@@ -122,6 +123,7 @@ export const JP_FILL_SPECS: readonly PhLayerSpec<JpFillKey>[] = [
     key: "jpNavMarks", file: "jp_nav_marks.pmtiles", sourceId: "jp-nav-marks", srcMinzoom: 4, srcMaxzoom: 14, color: CREAM, count: 5_015,
     parts: [point("jp-nav-marks-circle", "marks", navGetter, { small: true, lowZoomPoint: { zoom: [6, 11], radius: 0.4, radiusByCat: { lighthouse: 0.5 }, opacity: 0.85, stroke: 0 } })],
     cats: cats(NAV_KIND, { lighthouse: CREAM, buoy: PINK, beacon: GREEN, light: VIOLET, signal: "#b45309" }, { lighthouse: { radius: 4.5 } }),
+    sizeLegend: [{ prop: "kind", title: l3("點的大小", "Point size", "点の大きさ"), bands: [{ min: 0, radius: 3, label: l3("其他標識", "Other marks", "その他") }, { min: 1, radius: 4.5, label: l3("燈塔", "Lighthouse", "灯台") }] }],
     title: { props: ["name"], fallback: l3("航路標識", "Navigation mark", "航路標識") },
     fields: [
       { prop: "kind", label: l3("類別", "Category", "区分"), map: { ...NAV_KIND, floodlight: NAV_KIND.light, leading: NAV_KIND.light } },
@@ -133,7 +135,7 @@ export const JP_FILL_SPECS: readonly PhLayerSpec<JpFillKey>[] = [
       ...PLACE,
     ],
     legendNotes: [
-      l3("燈塔 3,032 座、浮標 1,180、立標與燈標 558、照射燈與導燈 196、信號所 49；燈塔畫得較大", "3,032 lighthouses, 1,180 buoys, 558 beacons, 196 floodlights and leading lights and 49 signal stations; lighthouses are drawn larger", "灯台 3,032・浮標 1,180・立標と灯標 558・照射灯と導灯など 196・信号所 49。灯台は大きめに表示"),
+      l3("燈塔 3,032 座、浮標 1,180、立標與燈標 558、照射燈與導燈 196、信號所 49", "3,032 lighthouses, 1,180 buoys, 558 beacons, 196 floodlights and leading lights and 49 signal stations", "灯台 3,032・浮標 1,180・立標と灯標 558・照射灯と導灯など 196・信号所 49"),
       l3("不可用於航行；位置與狀態以海上保安廳航路告示為準", "Not for navigation; see the Japan Coast Guard notices for current positions and status", "航海には使用不可。位置・状態は海上保安庁の水路通報を参照"),
     ],
     popupNotes: [{ text: l3("離岸 3 公里以上，沒有市區町村歸屬", "More than 3 km offshore, so no municipality is given", "沖合 3 km 以上のため市区町村なし"), when: (p) => p.mu_name == null }],
@@ -143,7 +145,7 @@ export const JP_FILL_SPECS: readonly PhLayerSpec<JpFillKey>[] = [
   {
     key: "jpFerryOsm", file: "jp_ferry_osm.pmtiles", sourceId: "jp-ferry-osm", srcMinzoom: 4, srcMaxzoom: 14, color: CYAN, count: 1_610,
     parts: [
-      { id: "jp-ferry-osm-line", sourceLayer: "routes", geom: "line", minzoom: 4, cat: constGetter("route"), lineWidth: { route: [1.4, 2.4] } },
+      { id: "jp-ferry-osm-line", sourceLayer: "routes", geom: "line", minzoom: 4, cat: constGetter("route"), lineWidth: { route: [1, 1.8] } },
       point("jp-ferry-osm-circle", "terminals", constGetter("terminal"), { small: true, lowZoomPoint: { zoom: [6, 11], radius: 0.45, opacity: 0.9, stroke: 0 } }),
     ],
     cats: [cat("route", CYAN, l3("渡輪航線", "Ferry route", "フェリー航路"), { parts: ["jp-ferry-osm-line"] }), cat("terminal", MAGENTA, l3("渡輪碼頭", "Ferry terminal", "フェリーターミナル"), { parts: ["jp-ferry-osm-circle"] })],
@@ -185,17 +187,19 @@ export const JP_FILL_SPECS: readonly PhLayerSpec<JpFillKey>[] = [
   },
   {
     key: "jpHighwayBusStops", file: "jp_highway_bus_stops.pmtiles", sourceId: "jp-highway-bus-stops", srcMinzoom: 4, srcMaxzoom: 14, color: VIOLET, count: 5_152,
-    parts: [point("jp-highway-bus-stops-circle", "stops", routesGetter, { lowZoomPoint: { zoom: [6, 11], radius: 0.45, radiusByCat: { r6: 0.65 }, opacity: 0.9, stroke: 0 } })],
-    cats: cats(ROUTES, { r1: VIOLET, r2: MAGENTA, r6: AMBER }, { r1: { radius: 3 }, r2: { radius: 4 }, r6: { radius: 6 } }),
+    parts: [point("jp-highway-bus-stops-circle", "stops", routesGetter, { lowZoomPoint: { zoom: [6, 11], radius: 0.45, radiusByCat: { r6: 0.5 }, opacity: 0.9, stroke: 0 } })],
+    cats: cats(ROUTES, { r1: VIOLET, r2: ROSE, r6: AMBER }, { r1: { radius: 3 }, r2: { radius: 4 }, r6: { radius: 6 } }),
+    sizeLegend: [{ prop: "n_routes", title: l3("停靠路線數", "Routes serving the stop", "停車する路線数"), bands: [{ min: 0, radius: 3, label: "1" }, { min: 2, radius: 4, label: "2–5" }, { min: 6, radius: 6, label: "≥6" }] }],
     title: { props: ["name"], fallback: l3("高速巴士站", "Highway bus stop", "高速バス停") },
     fields: [
       { prop: "n_routes", label: l3("停靠路線數", "Routes serving the stop", "停車する路線数"), kind: "num" },
       { prop: "routes", label: l3("路線（最多列 6 條）", "Routes (up to 6 listed)", "路線（最大 6 件）") },
-      { prop: "operators", label: l3("業者", "Operators", "事業者") },
+      { prop: "n_operators", label: l3("業者數", "Number of operators", "事業者数"), kind: "num" },
+      { prop: "operators", label: l3("業者（最多列 6 家）", "Operators (up to 6 listed)", "事業者（最大 6 社）") },
       ...PLACE,
     ],
     legendNotes: [
-      l3("5,152 站（2023 年度），點越大路線越多；同一地點的多家業者合成一站", "5,152 stops (fiscal 2023); larger points have more routes, and operators at the same spot are merged", "5,152 か所（2023 年度）。点が大きいほど路線が多い。同一地点の複数事業者は統合"),
+      l3("5,152 站（2023 年度）；同一地點的多家業者合成一站", "5,152 stops (fiscal 2023); operators at the same spot are merged", "5,152 か所（2023 年度）。同一地点の複数事業者は統合"),
       l3("約七成與一般巴士站在同一位置；之後停駛或改點的路線未反映", "About 70% share a location with a local bus stop; later route changes are not included", "約 7 割は一般のバス停と同じ位置。以後の廃止・変更は未反映"),
     ],
     popupNotes: [], sourceOrg: "国土数値情報（高速バス停留所データ）（国土交通省）を加工して作成", sourceUrl: ksj("P36-2023"),

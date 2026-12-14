@@ -77,7 +77,7 @@ export function JpCoastalFloodLegend({ kind }: { kind: "Tsunami" | "StormSurge" 
   const i18n = useLocale();
   const tsunami = kind === "Tsunami";
   return <div><LegendTitle zh={i18n.t(tsunami ? "legend.water.jpTsunamiTitle" : "legend.water.jpStormSurgeTitle")} />
-    <img src="https://disaportaldata.gsi.go.jp/hazardmap/copyright/img/shinsui_legend3.png" alt={i18n.t("legend.water.jpCoastalAlt")} style={{ display: "block", maxWidth: "100%", height: "auto", marginBottom: 5 }} />
+    <img src="https://disaportaldata.gsi.go.jp/hazardmap/copyright/img/shinsui_legend3.png" alt={i18n.t("legend.water.jpCoastalAlt")} style={{ display: "block", maxWidth: "100%", height: "auto", marginBottom: 5, background: "white" /* 官方 PNG 透明底黑字 */ }} />
     <LegendNote>{i18n.t(tsunami ? "legend.water.jpTsunamiNote" : "legend.water.jpStormSurgeNote")}</LegendNote>
   </div>;
 }

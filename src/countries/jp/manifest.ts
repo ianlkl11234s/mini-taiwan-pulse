@@ -894,7 +894,7 @@ export const JP_PACK_MANIFEST = {
     dataClass: "D",
     source: {
       kind: "custom",
-      note: "useJpGsiTerrainLayer 外部 XYZ raster https://disaportaldata.gsi.go.jp/raster/04_tsunami_newlegend_data/{z}/{x}/{y}.png，z2–17，插在底圖第一個 symbol 下；出典 ハザードマップポータルサイト",
+      note: "useJpGsiTerrainLayer 外部 XYZ raster https://disaportaldata.gsi.go.jp/raster/04_tsunami_newlegend_data/{z}/{x}/{y}.png，z4–17，插在底圖第一個 symbol 下；出典 ハザードマップポータルサイト",
     },
     legend: "jpTsunamiHazard",
     popup: null,
@@ -918,7 +918,7 @@ export const JP_PACK_MANIFEST = {
     dataClass: "D",
     source: {
       kind: "custom",
-      note: "useJpGsiTerrainLayer 外部 XYZ raster https://disaportaldata.gsi.go.jp/raster/03_hightide_l2_shinsuishin_data/{z}/{x}/{y}.png，z2–17，插在底圖第一個 symbol 下；出典 ハザードマップポータルサイト",
+      note: "useJpGsiTerrainLayer 外部 XYZ raster https://disaportaldata.gsi.go.jp/raster/03_hightide_l2_shinsuishin_data/{z}/{x}/{y}.png，z4–17，插在底圖第一個 symbol 下；出典 ハザードマップポータルサイト",
     },
     legend: "jpStormSurgeHazard",
     popup: null,

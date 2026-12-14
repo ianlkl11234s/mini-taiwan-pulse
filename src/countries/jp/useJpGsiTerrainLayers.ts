@@ -6,7 +6,7 @@ import { useMapReadyTick } from "../../hooks/useMapReadyTick";
 /**
  * 地理院タイル 地形兩層（外部 XYZ raster，已上色成品，沒有 feature 可點）。
  * ZL 依 https://maps.gsi.go.jp/development/ichiran.html（2026-10-27 確認）：陰影起伏図 2–16、色別標高図 5–15。
- * 2026-12-14 加津波、高潮浸水想定（重ねるハザードマップ官方圖磚，ZL 2–17，同 jpWaterFloodHazard 的站台），掛法相同。
+ * 2026-12-14 加津波、高潮浸水想定（重ねるハザードマップ官方圖磚，ZL 4–17，同 jpWaterFloodHazard 的站台），掛法相同。
  * 插在底圖第一個 symbol 圖層下面：不蓋住地名，也不蓋住後加的 overlay（向量點線面一律在上）。
  */
 export type JpGsiTerrainKey = "jpGsiHillshade" | "jpGsiRelief" | "jpTsunamiHazard" | "jpStormSurgeHazard";
@@ -41,7 +41,7 @@ export const JP_GSI_TERRAIN: Readonly<Record<JpGsiTerrainKey, {
     sourceId: "jp-tsunami-hazard-source",
     layerId: "jp-tsunami-hazard-raster",
     tiles: "https://disaportaldata.gsi.go.jp/raster/04_tsunami_newlegend_data/{z}/{x}/{y}.png",
-    minzoom: 2,
+    minzoom: 4, // z3 起有缺磚（404），從 2 起會把 z2 的單一像素放大成海上色塊
     maxzoom: 17,
     attribution: `${HAZARD_LINK}（津波浸水想定）`,
     loading: "海嘯淹水想定 津波浸水想定載入中",
@@ -50,7 +50,7 @@ export const JP_GSI_TERRAIN: Readonly<Record<JpGsiTerrainKey, {
     sourceId: "jp-storm-surge-hazard-source",
     layerId: "jp-storm-surge-hazard-raster",
     tiles: "https://disaportaldata.gsi.go.jp/raster/03_hightide_l2_shinsuishin_data/{z}/{x}/{y}.png",
-    minzoom: 2,
+    minzoom: 4, // z3 起有缺磚（404），從 2 起會把 z2 的單一像素放大成海上色塊
     maxzoom: 17,
     attribution: `${HAZARD_LINK}（高潮浸水想定区域）`,
     loading: "暴潮淹水想定 高潮浸水想定区域載入中",
