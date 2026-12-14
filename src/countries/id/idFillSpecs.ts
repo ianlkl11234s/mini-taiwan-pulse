@@ -13,7 +13,7 @@ const loading = (zh: string, en: string, ja: string) => l3(`印尼${zh}載入中
 const CC_BY_L = l3("CC BY（Global Dam Watch 網站標示「free CC BY license」，未標版本）", "CC BY (Global Dam Watch states 'free CC BY license'; version not stated)", "CC BY（Global Dam Watch は「free CC BY license」と記載。版は未記載）");
 
 // ───── 河川 ─────
-const RIVER_COLORS = { major: "#2563eb", trunk: "#0ea5e9", branch: "#22d3ee", small: "#7dd3fc", area: "#38bdf8" } as const;
+const RIVER_COLORS = { major: "#2563eb", trunk: "#0284c7", branch: "#06b6d4", small: "#38bdf8", area: "#38bdf8" } as const;
 const RIVER_CLASS = {
   major: l3("主幹（單線 ≥60 km）", "Main (single line ≥60 km)", "主幹（1 線 60 km 以上）"),
   trunk: l3("幹流（20–60 km）", "Trunk (20–60 km)", "幹流（20–60 km）"),
@@ -38,10 +38,11 @@ const DAM_CATS: readonly PhCat[] = [
   cat("dam", ["dam"], DAM_COLOR, "水壩（124；圓大小＝水庫容量）", "Dam (124; circle size = reservoir capacity)", "ダム（124。円の大きさ＝貯水容量）", { parts: ["id-dams-circle"] }),
   cat("reservoir", ["reservoir"], DAM_COLOR, "水庫範圍（83）", "Reservoir extent (83)", "貯水池の範囲（83）", { parts: ["id-dams-reservoir-fill"] }),
 ];
+const DAM_BANDS = { prop: "capacity_mcm", title: l3("水庫容量（百萬 m³）", "Reservoir capacity (million m³)", "貯水容量（百万 m³）"), bands: [{ min: 0, radius: 3.5, label: "<10" }, { min: 10, radius: 5.5, label: "10–100" }, { min: 100, radius: 8, label: "100–1,000" }, { min: 1000, radius: 11, label: "≥1,000" }] };
 const CAP_NULL = ["!", ["has", "capacity_mcm"]] as unknown[];
 
 // ───── 觀光村 ─────
-const VILLAGE_COLOR = "#e879f9";
+const VILLAGE_COLOR = "#84cc16";
 const VILLAGE_CATS: readonly PhCat[] = [
   cat("village", ["village"], VILLAGE_COLOR, "觀光村（Jadesta 登錄，2,533）", "Tourism village (Jadesta-registered, 2,533)", "観光村（Jadesta 登録。2,533）", { parts: ["id-village-tourism-circle"] }),
 ];
@@ -64,7 +65,7 @@ export const ID_FILL_SPECS: readonly IdLayerSpec[] = [
     legendNotes: [
       l3("BNPB 轉存的基本地形圖河川：線 70,587 條（來源 70,593；剔除零長度 2、完全相同 4）＋河川面 2,395，線長合計約 458,000 km", "BNPB-hosted base topographic map rivers: 70,587 lines (70,593 in the source; 2 zero-length and 4 exact duplicates removed) plus 2,395 river areas, about 458,000 km of lines in total", "BNPB 転載の基本地形図の河川：線 70,587（出典 70,593。長さ 0 の 2 と完全重複の 4 を除外）と河川面 2,395。線の総延長は約 458,000 km"),
       l3("來源沒有河序或等級（等級欄全為 0），分級是依單條線的長度（本站計算，不是水文河序）；一條河可能由多條線接成，所以長度不等於河長", "The source has no stream order or class (class fields are all 0); classes follow the length of each single line (computed here, not hydrological stream order). A river may consist of several lines, so length is not river length", "出典に河川次数や等級はない（等級欄はすべて 0）。区分は 1 本の線の長さによる（本サイトで計算。水文学的な次数ではない）。1 本の河川が複数の線でできていることがあり、長さは河川の長さではない"),
-      l3("拉近才出現：主幹 z4 起、幹流 z6、支流 z8、小溪 z10；河川面 z6 起", "Appears as you zoom in: main from z4, trunk z6, branch z8, small streams z10; river areas from z6", "拡大すると現れる：主幹は z4、幹流 z6、支流 z8、小川 z10。河川面は z6 から"),
+      l3("拉近才出現：主幹 z4 起、幹流 z5、支流 z7、小溪 z10；河川面 z6 起", "Appears as you zoom in: main from z4, trunk z5, branch z7, small streams z10; river areas from z6", "拡大すると現れる：主幹は z4、幹流 z5、支流 z7、小川 z10。河川面は z6 から"),
       l3("11,082 條線有名稱，其餘來源空白，不補", "11,082 lines have a name; the rest are blank in the source and not filled in", "名称があるのは 11,082 本。残りは出典が空白で補わない"),
     ],
     popupNotes: [NEAREST], sourceOrg: l3("BNPB Basemap／Sungai（原資料 BIG 基本地形圖），存取 2026-12-15", "BNPB Basemap / Sungai (original data: BIG base topographic map), accessed 2026-12-15", "BNPB Basemap／Sungai（原データ BIG 基本地形図）、2026-12-15 取得"),
@@ -76,12 +77,12 @@ export const ID_FILL_SPECS: readonly IdLayerSpec[] = [
     parts: [
       { id: "id-dams-reservoir-fill", sourceLayer: "reservoirs", geom: "fill", minzoom: 6, cat: constGetter("reservoir"), fillOpacity: 0.4 },
       point("id-dams-circle", "dams", 3, constGetter("dam"), {
-        size: { prop: "capacity_mcm", title: l3("水庫容量（百萬 m³）", "Reservoir capacity (million m³)", "貯水容量（百万 m³）"), bands: [{ min: 0, radius: 3.5, label: "<10" }, { min: 10, radius: 5.5, label: "10–100" }, { min: 100, radius: 8, label: "100–1,000" }, { min: 1000, radius: 11, label: "≥1,000" }] },
+        size: DAM_BANDS,
         hollow: { when: CAP_NULL, js: (p: Record<string, unknown>) => p.capacity_mcm == null, label: l3("空心＝來源未標容量", "Hollow = capacity not stated in the source", "白抜き＝出典に容量の記載なし") },
       } as Partial<PhPart>),
     ],
-    cats: DAM_CATS,
-    title: { props: ["name", "reservoir"], fallback: l3("水壩（來源未標名稱）", "Dam (name not stated)", "ダム（名称の記載なし）") },
+    cats: DAM_CATS, sizeLegend: [DAM_BANDS],
+    title: { props: ["name", "reservoir"], fallback: l3("水壩", "Dam", "ダム") },
     fields: [
       { prop: "river", label: l3("河流", "River", "河川") },
       { prop: "dam_type", label: l3("壩型", "Dam type", "種別") },
@@ -107,7 +108,7 @@ export const ID_FILL_SPECS: readonly IdLayerSpec[] = [
     key: "idVillageTourism", file: "id_village_tourism.pmtiles", sourceId: "id-village-tourism", srcMinzoom: 4, srcMaxzoom: 14, color: VILLAGE_COLOR, count: 2_533, opacity: 0.85,
     parts: [point("id-village-tourism-circle", "villages", 4, constGetter("village"), {} as Partial<PhPart>)],
     cats: VILLAGE_CATS,
-    title: { props: ["name"], fallback: l3("觀光村（來源未標名稱）", "Tourism village (name not stated)", "観光村（名称の記載なし）") },
+    title: { props: ["name"], fallback: l3("觀光村", "Tourism village", "観光村") },
     fields: [
       { prop: "address", label: l3("地址（來源自填）", "Address (self-entered in the source)", "住所（出典で自己入力）") },
       { prop: "jadesta_id", label: l3("Jadesta 編號", "Jadesta ID", "Jadesta ID"), kind: "code" },

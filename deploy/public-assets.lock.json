@@ -10008,8 +10008,8 @@
   },
   {
    "path": "public/world/id_rivers.pmtiles",
-   "bytes": 18976585,
-   "sha256": "e5c017c8311d974fd9c4de74a8785c3d465916459d9f199395a9304a685fe2b8",
+   "bytes": 19658448,
+   "sha256": "1dafa01561a7d92d398301abed8fbab8dfe6aef9237b8e5ddd843ce7d8f6dd61",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/id_rivers.pmtiles"
   },
