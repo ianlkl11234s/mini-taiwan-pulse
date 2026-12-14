@@ -4,7 +4,7 @@
  *   頂端：地名（鄉鎮／村里加類型徽章）→ 六軸雷達（跟著排名範圍）→ 六個等級徽章（3×2）→ 選中大類的細項與組成比例條 → 來源行。
  * 值是點擊當下的磚內屬性快照（territoryStore.selected）。三種狀態分開畫：S–D、沒有（原始值 0，灰）、未涵蓋（斜線，不當 D 或 0）。
  */
-import { useId, useMemo, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ChevronRight, X } from "lucide-react";
 import { Row, Title } from "../components/featureInfo/shared";
 import { DARK_FEATURE, FeatureThemeProvider, LIGHT_FEATURE, useFeatureTheme } from "../components/featureInfo/featureTheme";
@@ -59,7 +59,12 @@ function CardBody({ props, isDark }: { props: Record<string, unknown>; isDark: b
   const t = useFeatureTheme();
   const T = useTerritoryText();
   const { formatNumber } = useLocale();
-  const { rankScope, mode, group } = useTerritory();
+  const { rankScope, mode, group, profileReturnFocus } = useTerritory();
+  const openRef = useRef<HTMLButtonElement>(null);
+  // 關閉鄉鎮檔案（按鈕或 Esc）後，焦點回到這顆入口按鈕
+  useEffect(() => {
+    if (profileReturnFocus && openRef.current) { openRef.current.focus(); territoryStore.ackReturnFocus(); }
+  }, [profileReturnFocus]);
   const { list, groups: fileGroups } = useTerritoryModel(true);
   const res = Number(props.res);
   const level = levelOf(mode, res as TerritoryRes);
@@ -88,7 +93,7 @@ function CardBody({ props, isDark }: { props: Record<string, unknown>; isDark: b
         )}
       </div>
       {typeof props.town_code === "string" && props.town_code && (
-        <button type="button" className="territory-btn territory-profile-open" aria-label={T.profileOpenAria(place)} onClick={() => territoryStore.openProfile(String(props.town_code))}>
+        <button ref={openRef} type="button" className="territory-btn territory-profile-open" aria-label={T.profileOpenAria(place)} onClick={() => territoryStore.openProfile(String(props.town_code))}>
           {T.profileOpen}
         </button>
       )}
@@ -111,16 +116,17 @@ function CardBody({ props, isDark }: { props: Record<string, unknown>; isDark: b
 export interface RadarAxis { key: ScoreKey; label: string; state: GradeState }
 
 // 寬度留給左右兩軸的標籤（英文「Not covered」約 62px，252 寬時右軸被裁）
-const RADAR_W = 272;
-const RADAR_H = 200;
-const RADAR_R = 56;
+const DEFAULT_RADAR = { w: 272, h: 200, r: 56 };
 
 /**
  * 6 軸雷達：半徑＝分數／100；環線畫在等級分界（15／40／70／90）與 100。
  * 軸標籤估寬超過該側可用寬度時在空白處折成兩行（英文），不讓 viewBox 邊緣裁掉。
  * 未涵蓋的軸畫虛線、不畫點，也不把形狀縮到中心（只連相鄰兩軸都有值的那幾塊扇形）；沒有（原始值 0）畫在中心的灰點。
  */
-export function Radar({ axes, isDark, T }: { axes: RadarAxis[]; isDark: boolean; T: TerritoryText }) {
+export function Radar({ axes, isDark, T, size }: { axes: RadarAxis[]; isDark: boolean; T: TerritoryText; size?: { w: number; h: number; r: number } }) {
+  const RADAR_W = size?.w ?? DEFAULT_RADAR.w;
+  const RADAR_H = size?.h ?? DEFAULT_RADAR.h;
+  const RADAR_R = size?.r ?? DEFAULT_RADAR.r;
   const t = useFeatureTheme();
   const cx = RADAR_W / 2;
   const cy = RADAR_H / 2;

@@ -34,6 +34,8 @@ export interface TerritoryState {
   profileCode: string | null;
   /** 鄉鎮檔案開著時，地圖上顯示哪一種六角格 */
   profileLayer: ProfileLayer;
+  /** 關閉檔案後，輪廓卡的入口按鈕要把鍵盤焦點拿回去（一次性） */
+  profileReturnFocus: boolean;
 }
 export type ProfileLayer = "pop" | "transit" | "hazard";
 export const PROFILE_LAYERS: readonly ProfileLayer[] = ["pop", "transit", "hazard"];
@@ -42,7 +44,7 @@ export type GridSize = "auto" | TerritoryRes;
 
 const DEFAULT_OPACITY = 0.7;
 
-let state: TerritoryState = { open: false, activeKey: null, opacity: DEFAULT_OPACITY, selected: null, selectedLngLat: null, rankScope: "nation", industryView: "spec", group: "應變", res: 5, mode: "grid", villageTooFar: false, gridSize: "auto", profileCode: null, profileLayer: "pop" };
+let state: TerritoryState = { open: false, activeKey: null, opacity: DEFAULT_OPACITY, selected: null, selectedLngLat: null, rankScope: "nation", industryView: "spec", group: "應變", res: 5, mode: "grid", villageTooFar: false, gridSize: "auto", profileCode: null, profileLayer: "pop", profileReturnFocus: false };
 const listeners = new Set<() => void>();
 
 function set(patch: Partial<TerritoryState>): void {
@@ -60,7 +62,7 @@ export const territoryStore = {
   },
   setOpen(open: boolean): void {
     // 關面板：連同選取一起清掉（格子與卡片都移除）
-    set(open ? { open } : { open, selected: null, selectedLngLat: null, profileCode: null });
+    set(open ? { open } : { open, selected: null, selectedLngLat: null, profileCode: null, profileReturnFocus: false });
   },
   setActiveKey(activeKey: string | null): void { set({ activeKey }); },
   setRankScope(rankScope: RankScope): void { set({ rankScope: scopeAvailable(rankScope, state.mode) ? rankScope : "nation" }); },
@@ -80,8 +82,9 @@ export const territoryStore = {
   setVillageTooFar(villageTooFar: boolean): void { set({ villageTooFar }); },
   /** 換格子大小：清掉選取（不同大小是不同格）；固定時 res 直接是那一級（圖例分界、面板反灰跟著換），auto 由地圖 hook 依畫面補回 */
   /** 開（或換）鄉鎮檔案；面板沒開時不動 */
-  openProfile(profileCode: string): void { if (state.open) set({ profileCode }); },
-  closeProfile(): void { set({ profileCode: null }); },
+  openProfile(profileCode: string): void { if (state.open) set({ profileCode, profileReturnFocus: false }); },
+  closeProfile(): void { set({ profileCode: null, profileReturnFocus: true }); },
+  ackReturnFocus(): void { if (state.profileReturnFocus) set({ profileReturnFocus: false }); },
   setProfileLayer(profileLayer: ProfileLayer): void { set({ profileLayer }); },
   setGridSize(gridSize: GridSize): void {
     set(gridSize === "auto" ? { gridSize, selected: null, selectedLngLat: null } : { gridSize, res: gridSize, selected: null, selectedLngLat: null });

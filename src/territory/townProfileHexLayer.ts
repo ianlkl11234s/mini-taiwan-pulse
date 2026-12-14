@@ -1,25 +1,21 @@
 /**
- * 鄉鎮檔案開著時的地圖：只顯示（並突出）該鄉鎮的六角格，三種看法（人住在哪／公車與鐵路／災害潛勢），鏡頭帶到鄉鎮 bbox。
+ * 鄉鎮檔案開著時的地圖：只顯示（並突出）該鄉鎮的六角格，三種看法（人住在哪／公車與鐵路／災害潛勢），鏡頭帶到鄉鎮全境。
  *
- * 做法（比對過三種，選最輕）：
- *   - 欄位包（HTTP Range）：要整級 ids＋幾何（res9 約 39 萬格）才畫得出一個鄉鎮，白白多載。
- *   - 另下載整包 res9（163 MB）：不可。
- *   - 沿用地方輪廓的格子 PMTiles（磚內每格已帶 town_code、ghsl_pop_2020、transit_level、各災害比例）：
- *     只要這個鄉鎮範圍內的幾張磚，用 filter 只畫該鄉鎮的格子 → 本檔的做法。
- * 磚的解析度跟縮放（round(zoom)：z10 以下 res7、z11 res8、z12 res9），所以每種看法有鏡頭縮放範圍：
- *   人口只有 res8 以粗（ghsl_pop_2020 在 res9 沒有，200 m 格沒人口時改用 500 m 格）→ 縮放上限 11.4；
- *   班次等級只有 res9／res8 → 縮放下限 10.5；災害比例各級都有，下限 10.5 讓格子夠細。
- * 關閉（元件卸載）即移除全部圖層與 source，地方輪廓原本的上色與選取不受影響。
+ * 格子資料：townProfileCells.ts 只取該鄉鎮 bbox 內的 PMTiles 磚（res8＝z11 的 500 m 格；班次／災害在小鄉鎮用 res9＝z12 的 200 m 格），
+ * 解碼成小 GeoJSON。原本想直接用 PMTiles 來源，但磚解析度跟地圖縮放走，大鄉鎮縮小看全境只拿到 1.2 km 以上的粗格（班次等級更是沒有）；
+ * 欄位包要整級 ids＋幾何，另下載整包 res9（163 MB）不可。所以：不論縮放，一律畫 500 m 或 200 m 的真格。
+ * 鄉鎮界線與遮罩仍用 admin PMTiles。關閉（元件卸載）即移除全部圖層與 source，地方輪廓原本的上色與選取不受影響。
  */
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { ExpressionSpecification, Map as MapboxMap } from "mapbox-gl";
+import { loadTownCells, EMPTY_CELLS, type TownCells } from "./townProfileCells";
 import { registerPmtilesSourceTypeOnce } from "../map/pmtilesSourceType";
 import { PMTILES_SOURCE_TYPE } from "../map/pmtilesConstants";
 import { STATISTICS_SEQUENTIAL_SCHEMES } from "../data/statisticsVisuals";
 import { hatchImageData, hatchImageId, mapSeamColor } from "../map/mapStyleScale";
 import { useMapReadyTick } from "../hooks/useMapReadyTick";
 import {
-  TERRITORY_ADMIN_PMTILES_URL, TERRITORY_PMTILES_URL, TERRITORY_SOURCE_LAYER, TRANSIT_LEVEL_KEY, buildColorScale, fillColorExpr, fillOpacityExpr, gridBase, rampFor,
+  TERRITORY_ADMIN_PMTILES_URL, TRANSIT_LEVEL_KEY, buildColorScale, fillColorExpr, fillOpacityExpr, gridBase, rampFor,
   uncoveredFilter, type TerritoryAttribute,
 } from "./territoryAttributes";
 import type { ProfileLayer } from "./territoryStore";
@@ -39,9 +35,28 @@ export const POP_BREAKS = [1, 100, 500, 2000, 5000] as const;
 /** 災害潛勢：範圍占格子比例 ≥5% 才著色 */
 export const HAZARD_MIN_RATIO = 0.05;
 
-/** 各看法的鏡頭縮放範圍 [最小, 最大]：磚解析度跟 round(zoom)，見檔頭 */
-export const LAYER_ZOOM: Record<ProfileLayer, [number, number]> = { pop: [9.5, 11.4], transit: [10.5, 12.4], hazard: [10.5, 12.4] };
-export const clampZoom = (layer: ProfileLayer, zoom: number): number => Math.max(LAYER_ZOOM[layer][0], Math.min(LAYER_ZOOM[layer][1], zoom));
+/** 鏡頭縮放的絕對範圍：下限夠放下全台最大的鄉鎮（測試鎖住），上限避免小離島放到看不出位置 */
+export const ZOOM_MIN = 7;
+export const ZOOM_MAX = 14.5;
+export const MAPBAR_TOP = 66;
+/** 桌機頂部切換列（單行按鈕＋橫排圖例）的高度，鏡頭上緣留白要算進去，鄉鎮北側才不會被遮 */
+export const MAPBAR_H = 92;
+
+const mercY = (lat: number) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
+/** 純函式：讓 bbox 完整落在「扣掉各側留白」的可視區內所需的縮放（512 px 磚的世界尺度）；留 6% 邊 */
+export function fitZoom(bbox: [number, number, number, number], vw: number, vh: number, pad: CameraPadding): number {
+  const w = Math.max(80, vw - pad.left - pad.right);
+  const h = Math.max(80, vh - pad.top - pad.bottom);
+  const dx = Math.max(1e-6, (bbox[2] - bbox[0]) / 360);
+  const dy = Math.max(1e-6, (mercY(bbox[3]) - mercY(bbox[1])) / (2 * Math.PI));
+  return Math.min(Math.log2(w / 512 / dx), Math.log2(h / 512 / dy)) - 0.09;
+}
+export const cameraZoom = (zf: number): number => Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, zf));
+
+/** 取哪一級的磚（純函式）：人口只有 500 m（z11）以粗；班次與災害在鄉鎮夠小（全境縮放 ≥11.5）時用 200 m（z12）。磚數由 tilesCovering 把關 */
+export function tileZoomFor(layer: ProfileLayer, zf: number): 11 | 12 {
+  return layer !== "pop" && zf >= 11.5 ? 12 : 11;
+}
 
 const townFilter = (code: string): ExpressionSpecification => ["==", ["to-string", ["get", "town_code"]], code];
 const num = (k: string): ExpressionSpecification => ["to-number", ["get", k], 0];
@@ -114,11 +129,10 @@ function removeAll(map: MapboxMap) {
 /** 鏡頭兩側讓出的寬度（左：地方輪廓面板，右：鄉鎮檔案）；手機改讓下方底部面板 */
 export interface CameraPadding { top: number; bottom: number; left: number; right: number }
 
-/** 把鏡頭帶到鄉鎮 bbox：先依遮擋算出適合的縮放，再夾進這種看法的縮放範圍（大鄉鎮縮放夠細時只看得到一部分，先照格子解析度為準） */
-export function flyToTown(map: MapboxMap, bbox: [number, number, number, number], layer: ProfileLayer, padding: CameraPadding) {
-  const cam = map.cameraForBounds([[bbox[0], bbox[1]], [bbox[2], bbox[3]]], { padding, maxZoom: LAYER_ZOOM[layer][1] });
-  const zoom = clampZoom(layer, cam?.zoom ?? LAYER_ZOOM[layer][0]);
-  // 不改地圖的 padding（會連動縮放錨點）：鄉鎮中心用 offset 推到兩側面板之間的空地
+/** 把鏡頭帶到鄉鎮 bbox：縮放＝讓全境落在扣掉面板與切換列的可視區內（純函式 fitZoom）；中心用 offset 推到兩側面板之間的空地 */
+export function flyToTown(map: MapboxMap, bbox: [number, number, number, number], padding: CameraPadding) {
+  const c = map.getContainer();
+  const zoom = cameraZoom(fitZoom(bbox, c.clientWidth, c.clientHeight, padding));
   map.easeTo({ center: [(bbox[0] + bbox[2]) / 2, (bbox[1] + bbox[3]) / 2], zoom, offset: [(padding.left - padding.right) / 2, (padding.top - padding.bottom) / 2], duration: 900 });
 }
 
@@ -133,6 +147,21 @@ export function useTownProfileHexLayer(
   const { code, bbox, layer, isDark, padding } = args;
   const transitAttr = args.transitAttr ?? fallbackTransitAttr();
   const mapTick = useMapReadyTick(mapRef, true);
+  const [cells, setCells] = useState<TownCells>(EMPTY_CELLS);
+  const cellsRef = useRef<TownCells>(EMPTY_CELLS);
+  cellsRef.current = cells;
+  // 格子資料：鄉鎮或磚級變了才重取；先清空（不留前一個鄉鎮的格子），晚到的舊請求丟掉
+  const tileZ = useMemo(() => {
+    const c = mapRef.current?.getContainer();
+    return tileZoomFor(layer, c ? fitZoom(bbox, c.clientWidth, c.clientHeight, padding) : 0);
+    // padding 物件每次 render 新建：用數值相依
+  }, [mapRef, mapTick, bbox, layer, padding.top, padding.bottom, padding.left, padding.right]);
+  useEffect(() => {
+    let stale = false;
+    setCells(EMPTY_CELLS);
+    loadTownCells(code, bbox, tileZ, "town cells").then((fc) => { if (!stale) setCells(fc); }, () => { /* 失敗由 loadingRegistry 標記；留空圖層 */ });
+    return () => { stale = true; };
+  }, [code, bbox, tileZ]);
   const paintRef = useRef({ code, layer, isDark, transitAttr });
   paintRef.current = { code, layer, isDark, transitAttr };
   const padRef = useRef(padding);
@@ -152,9 +181,9 @@ export function useTownProfileHexLayer(
       registerPmtilesSourceTypeOnce();
       const before = firstSymbolLayerId(map);
       const { isDark: dark } = paintRef.current;
-      if (!map.getSource(SRC_H3)) map.addSource(SRC_H3, { type: PMTILES_SOURCE_TYPE, url: TERRITORY_PMTILES_URL, minzoom: 4, maxzoom: 12 } as never);
+      if (!map.getSource(SRC_H3)) map.addSource(SRC_H3, { type: "geojson", data: cellsRef.current as never });
       if (!map.getSource(SRC_ADMIN)) map.addSource(SRC_ADMIN, { type: PMTILES_SOURCE_TYPE, url: TERRITORY_ADMIN_PMTILES_URL, minzoom: 4, maxzoom: 12 } as never);
-      const grid = { source: SRC_H3, "source-layer": TERRITORY_SOURCE_LAYER } as const;
+      const grid = { source: SRC_H3 } as const;
       const admin = { source: SRC_ADMIN, "source-layer": "town" } as const;
       const base = gridBase(dark);
       if (!map.getLayer(L_MASK)) map.addLayer({ id: L_MASK, type: "fill", ...admin, paint: { "fill-color": mapSeamColor(dark), "fill-opacity": 0.55, "fill-antialias": false } }, before);
@@ -182,6 +211,12 @@ export function useTownProfileHexLayer(
     };
   }, [mapRef, styleId, mapTick]);
 
+  // 格子資料變了：換進 GeoJSON source（圖層還沒建好時 ensure 會讀 cellsRef）
+  useEffect(() => {
+    const src = mapRef.current?.getSource(SRC_H3) as { setData?: (d: unknown) => void } | undefined;
+    src?.setData?.(cells);
+  }, [mapRef, cells, mapTick]);
+
   // 上色／篩選：鄉鎮、看法、主題變更
   useEffect(() => {
     const map = mapRef.current;
@@ -194,7 +229,7 @@ export function useTownProfileHexLayer(
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
-    flyToTown(map, bbox, layer, padRef.current);
+    flyToTown(map, bbox, padRef.current);
     // padding 只在變更時用 ref 讀最新值，不重飛
-  }, [mapRef, bbox, layer, mapTick]);
+  }, [mapRef, bbox, mapTick]);
 }

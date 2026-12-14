@@ -65,7 +65,7 @@ function removeAll(map: MapboxMap) {
   for (const src of [SOURCE_ID, ADMIN_SOURCE_ID]) if (map.getSource(src)) map.removeSource(src);
 }
 
-interface PaintInput { activeAttr: TerritoryAttribute | null; opacity: number; isDark: boolean; mode: TerritoryMode; hidden: boolean }
+interface PaintInput { activeAttr: TerritoryAttribute | null; opacity: number; isDark: boolean; mode: TerritoryMode; hidden: boolean; profile: boolean }
 
 /** 這一級根本不提供的屬性（例：單位類型在格子模式）不畫斜線冒充「未涵蓋」，整層維持灰底，圖例另說明 */
 function paintableAt(attr: TerritoryAttribute | null, mode: TerritoryMode): TerritoryAttribute | null {
@@ -74,7 +74,7 @@ function paintableAt(attr: TerritoryAttribute | null, mode: TerritoryMode): Terr
   return TERRITORY_RESOLUTIONS.some((r) => availableAtRes(attr, r)) ? attr : null;
 }
 
-function applyPaint(map: MapboxMap, { activeAttr, opacity, isDark, mode, hidden }: PaintInput) {
+function applyPaint(map: MapboxMap, { activeAttr, opacity, isDark, mode, hidden, profile }: PaintInput) {
   const attr = paintableAt(activeAttr, mode);
   const ls = SETS[mode];
   const { fill: FILL, hatch: HATCH_LAYER, line: LINE_LAYER, selected: SELECTED_LAYER } = ls;
@@ -96,10 +96,12 @@ function applyPaint(map: MapboxMap, { activeAttr, opacity, isDark, mode, hidden 
     if (!map.hasImage(id)) map.addImage(id, hatchImageData("missing", isDark));
     map.setPaintProperty(HATCH_LAYER, "fill-pattern", id);
     map.setFilter(HATCH_LAYER, attr ? uncoveredFilter(attr) : ["==", ["get", ls.idProp], "__none__"]);
-    map.setLayoutProperty(HATCH_LAYER, "visibility", attr && !hidden ? "visible" : "none");
+    map.setLayoutProperty(HATCH_LAYER, "visibility", attr && !hidden && !profile ? "visible" : "none");
   }
   // 固定格子大小：PMTiles 格子整組藏起來（改由欄位包 WebGL 圖層畫），切回自動再恢復
-  for (const id of [FILL, LINE_LAYER, SELECTED_LAYER]) if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", hidden ? "none" : "visible");
+  // 鄉鎮檔案開著：底下的主題上色與選取整個隱藏（只留鄉鎮／村里界線；格子模式連格線也藏），關閉即還原
+  const off = (id: string) => hidden || (profile && (id !== LINE_LAYER || mode === "grid"));
+  for (const id of [FILL, LINE_LAYER, SELECTED_LAYER]) if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", off(id) ? "none" : "visible");
 }
 
 function applySelection(map: MapboxMap, selected: Record<string, unknown> | null, mode: TerritoryMode) {
@@ -113,13 +115,14 @@ export function useTerritoryGridLayer(
   styleId: string,
   isDark: boolean,
 ) {
-  const { open, opacity, selected, mode, gridSize } = useTerritory();
+  const { open, opacity, selected, mode, gridSize, profileCode } = useTerritory();
+  const profile = profileCode !== null;
   const { active: activeAttr } = useTerritoryModel(open);
   const mapTick = useMapReadyTick(mapRef, open);
   const hidden = mode === "grid" && gridSize !== "auto";
 
-  const paintRef = useRef<PaintInput>({ activeAttr, opacity, isDark, mode, hidden });
-  paintRef.current = { activeAttr, opacity, isDark, mode, hidden };
+  const paintRef = useRef<PaintInput>({ activeAttr, opacity, isDark, mode, hidden, profile });
+  paintRef.current = { activeAttr, opacity, isDark, mode, hidden, profile };
   useTerritoryFixedLayer(mapRef, mapTick, styleId, isDark, activeAttr);
 
   // 生命週期：open 才掛 source／layers，關面板即移除
@@ -244,8 +247,8 @@ export function useTerritoryGridLayer(
     // 不檢查 isStyleLoaded：Mapbox 在任何 source 還在載圖磚時都回 false，會把上色吞掉（實測：點標籤時圖磚載入中→格子不變色）。
     // 圖層還沒建好也沒關係，ensure() 建層時會讀 paintRef 補上。
     if (!map || !open) return;
-    try { applyPaint(map, { activeAttr, opacity, isDark, mode, hidden }); } catch { /* style 換到一半：等 style.load 後 ensure 補 */ }
-  }, [mapRef, open, activeAttr, opacity, isDark, mapTick, mode, hidden]);
+    try { applyPaint(map, { activeAttr, opacity, isDark, mode, hidden, profile }); } catch { /* style 換到一半：等 style.load 後 ensure 補 */ }
+  }, [mapRef, open, activeAttr, opacity, isDark, mapTick, mode, hidden, profile]);
 
   // 切回自動：先依縮放推算 res，重畫後 idle 再以畫面上的格子校正（固定時 res 是選的那一級）
   useEffect(() => {

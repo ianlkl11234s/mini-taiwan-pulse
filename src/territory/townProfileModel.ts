@@ -95,26 +95,50 @@ export function rankLabel(t: T, ind: IndTuple): { text: string; title: string } 
 /** 句子裡的名次（「第 11」「並列第 11」） */
 const rankInline = (t: T, ind: IndTuple) => t(ind[6] > 1 ? "territory.profile.rank.nthTie" : "territory.profile.rank.nth", { r: ind[1] });
 
+/** 前三／後三與相似鄉鎮表頭用的短名（長名如「住在班次夠多站牌 600 公尺內的人口比例」會把數字擠掉） */
+const SHORT_KEYS: Record<string, StaticMessageKey> = {
+  reg_pop: "territory.profile.short.reg_pop", growth: "territory.profile.short.growth", old: "territory.profile.short.old",
+  bed: "territory.profile.short.bed", bed_nb: "territory.profile.short.bed_nb", cvs: "territory.profile.short.cvs", er: "territory.profile.short.er",
+  bus: "territory.profile.short.bus", stop: "territory.profile.short.stop", accident_per_km2: "territory.profile.short.accident_per_km2",
+  st_jobs_ratio: "territory.profile.short.st_jobs_ratio", st_prod_per_worker: "territory.profile.short.st_prod_per_worker",
+  tour_lodging_count: "territory.profile.short.tour_lodging_count", st_pir_std: "territory.profile.short.st_pir_std", inc: "territory.profile.short.inc",
+  price: "territory.profile.short.price", forest: "territory.profile.short.forest", flood: "territory.profile.short.flood",
+  debris: "territory.profile.short.debris", st_shelter_indoor_per100: "territory.profile.short.st_shelter_indoor_per100",
+};
+export const shortName = (t: T, id: string): string | null => (SHORT_KEYS[id] ? t(SHORT_KEYS[id]!) : null);
+
 export interface ProfileRow {
   id: string; name: string;
   /** null＝未涵蓋（不畫位置、不排名） */
   value: string | null; unit: string;
+  /** 單位緊貼數字（%）；其餘單位與數字隔一小空格 */
+  tight: boolean;
   position: number | null; rank: string | null; rankTitle: string | null;
 }
-export function buildRow(id: string, town: TownProfile, ctx: ProfileCtx): ProfileRow {
-  const def = ctx.schema.indicators[id];
-  const name = def ? def[ctx.lang === "zh-TW" ? "zh" : ctx.lang] : id;
-  const ind = town.ind[id] ?? null;
-  if (!def || !ind || ind[0] === null || ind[0] === undefined) return { id, name, value: null, unit: "", position: null, rank: null, rankTitle: null };
-  const r = rankLabel(ctx.t, ind);
-  return { id, name, value: fixed(ctx.fmt, ind[0], def.decimals), unit: unitText(ctx.t, def.unit), position: Math.max(0, Math.min(1, ind[3])), rank: r.text, rankTitle: r.title };
+/** 英文金額：資料單位是萬元（／坪），英文介面寫 NT$400k／NT$1.2M，不寫「×NT$10k」 */
+export function enMoney(t: T, fmt: Fmt, v: number, perPing: boolean): string {
+  const k = v * 10;
+  const base = k >= 1000 ? `NT$${fixed(fmt, k / 1000, 1)}M` : `NT$${fmt(Math.round(k), { maximumFractionDigits: 0 })}k`;
+  return perPing ? base + t("territory.profile.unit.perPing") : base;
 }
+export function buildRow(id: string, town: TownProfile, ctx: ProfileCtx, short = false): ProfileRow {
+  const def = ctx.schema.indicators[id];
+  const name = (short ? shortName(ctx.t, id) : null) ?? (def ? def[ctx.lang === "zh-TW" ? "zh" : ctx.lang] : id);
+  const ind = town.ind[id] ?? null;
+  if (!def || !ind || ind[0] === null || ind[0] === undefined) return { id, name, value: null, unit: "", tight: false, position: null, rank: null, rankTitle: null };
+  const r = rankLabel(ctx.t, ind);
+  const money = ctx.lang === "en" && (def.unit === "萬元" || def.unit === "萬／坪");
+  const value = money ? enMoney(ctx.t, ctx.fmt, ind[0], def.unit === "萬／坪") : fixed(ctx.fmt, ind[0], def.decimals);
+  return { id, name, value, unit: money ? "" : unitText(ctx.t, def.unit), tight: def.unit === "%", position: Math.max(0, Math.min(1, ind[3])), rank: r.text, rankTitle: r.title };
+}
+/** 數字加單位的一段字（%緊貼；其他隔一空格）；未涵蓋回 null */
+export const rowValueText = (r: ProfileRow): string | null => (r.value === null ? null : r.unit ? (r.tight ? `${r.value}${r.unit}` : `${r.value} ${r.unit}`) : r.value);
 
 // ── 句子 ──────────────────────────────────────────────────────────
-/** 戶籍人口：中日文 ≥1 萬寫「7.7 萬」，英文寫全數 */
+/** 戶籍人口（含單位）：中日文 ≥1 萬寫「7.7 萬人」，其餘「7,858 人」（日文不留空格）；英文只回數字（單位在句子裡） */
 export function popText(n: number, ctx: Pick<ProfileCtx, "t" | "fmt" | "lang">): string {
-  if (ctx.lang !== "en" && n >= 10000) return ctx.t("territory.profile.unit.wanSuffix", { n: fixed(ctx.fmt, n / 10000, 1) });
-  return ctx.fmt(n, { maximumFractionDigits: 0 });
+  if (ctx.lang !== "en" && n >= 10000) return ctx.t("territory.profile.unit.popWan", { n: fixed(ctx.fmt, n / 10000, 1) });
+  return ctx.t("territory.profile.unit.popPlain", { n: ctx.fmt(n, { maximumFractionDigits: 0 }) });
 }
 
 const val = (town: TownProfile, id: string): number | null => {
@@ -149,7 +173,7 @@ function extremeFact(town: TownProfile, ctx: ProfileCtx): string | null {
   const { t, fmt } = ctx;
   const cands: { id: string; text: (ind: IndTuple) => string }[] = [
     { id: "tour_lodging_count", text: (i) => t("territory.profile.lead.lodging", { n: fmt(i[0], { maximumFractionDigits: 0 }), rank: rankInline(t, i) }) },
-    { id: "price", text: (i) => t("territory.profile.lead.price", { n: fixed(fmt, i[0], 1), rank: rankInline(t, i) }) },
+    { id: "price", text: (i) => t("territory.profile.lead.price", { n: ctx.lang === "en" ? fmt(Math.round(i[0] * 10), { maximumFractionDigits: 0 }) : fixed(fmt, i[0], 1), rank: rankInline(t, i) }) },
     { id: "st_shelter_indoor_per100", text: (i) => t("territory.profile.lead.shelter", { n: fmt(i[0], { maximumFractionDigits: 0 }), rank: rankInline(t, i) }) },
   ];
   let best: { rel: number; text: string } | null = null;
@@ -183,6 +207,8 @@ export function sectionIntro(id: SectionId, town: TownProfile, ctx: ProfileCtx):
     case "care": {
       const bed = val(town, "bed");
       const nb = val(town, "bed_nb");
+      // 有機構但床位數不明（萬榮鄉）：鄰近值是低估
+      if (bed === null && nb !== null) return cap(t("territory.profile.care.unknownBeds") + t("territory.profile.care.unknownNbr", { nb: f1(nb) }), lang) + end;
       if (bed === null) return t("territory.profile.care.na") + end;
       if (bed === 0) return cap(t("territory.profile.care.none") + (nb !== null ? t("territory.profile.care.noneNbr", { nb: f1(nb) }) : ""), lang) + end;
       let s = t("territory.profile.care.some", { bed: f1(bed) }) + (nb !== null ? t("territory.profile.care.withNbr", { nb: f1(nb) }) : "");
@@ -248,7 +274,7 @@ export function buildSections(town: TownProfile, ctx: ProfileCtx): SectionModel[
 
 /** 前三／後三：檔案已依規則算好（hi／lo 只含有值、可排名的指標）；防呆：丟掉不存在或沒有值的 id */
 export function hiLoRows(ids: readonly string[], town: TownProfile, ctx: ProfileCtx): ProfileRow[] {
-  return ids.map((id) => buildRow(id, town, ctx)).filter((r) => r.value !== null).slice(0, 3);
+  return ids.map((id) => buildRow(id, town, ctx, true)).filter((r) => r.value !== null).slice(0, 3);
 }
 
 // ── 雷達軸 ────────────────────────────────────────────────────────
@@ -259,19 +285,23 @@ export function scoreState([score, grade]: [number | null, string | null]): Grad
 }
 
 // ── 相似鄉鎮 ──────────────────────────────────────────────────────
-export interface SimilarModel { code: string; name: string; pop: string | null; old: string | null; pir: string | null }
+export interface SimilarModel { code: string; name: string; pop: string | null; old: string | null; bed: string | null; bus: string | null; pir: string | null }
+const cellOf = (town: TownProfile, id: string, ctx: ProfileCtx): string | null => {
+  const v = val(town, id);
+  if (v === null) return null;
+  const d = ctx.schema.indicators[id]?.decimals ?? 1;
+  return fixed(ctx.fmt, v, d) + (ctx.schema.indicators[id]?.unit === "%" ? "%" : "");
+};
+/** 比較表的一列（本鄉鎮或相似鄉鎮）：每格 null＝未涵蓋 */
+export function similarRow(town: TownProfile, code: string, ctx: ProfileCtx): SimilarModel {
+  const pop = val(town, "reg_pop");
+  return { code, name: townTitle(town, code, ctx), pop: pop === null ? null : popText(pop, ctx), old: cellOf(town, "old", ctx), bed: cellOf(town, "bed", ctx), bus: cellOf(town, "bus", ctx), pir: cellOf(town, "st_pir_std", ctx) };
+}
 export function similarTowns(town: TownProfile, ctx: ProfileCtx): SimilarModel[] {
   const out: SimilarModel[] = [];
   for (const code of town.sim) {
     const s = ctx.towns[code];
-    if (!s) continue;
-    const pop = val(s, "reg_pop");
-    const old = val(s, "old");
-    const pir = val(s, "st_pir_std");
-    out.push({
-      code, name: townTitle(s, code, ctx),
-      pop: pop === null ? null : popText(pop, ctx), old: old === null ? null : `${fixed(ctx.fmt, old, 1)}%`, pir: pir === null ? null : fixed(ctx.fmt, pir, 1),
-    });
+    if (s) out.push(similarRow(s, code, ctx));
   }
   return out;
 }

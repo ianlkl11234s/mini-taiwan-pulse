@@ -70,15 +70,16 @@
 .territory-profile .tp-close:hover { background: var(--control-bg-hover); }
 .territory-profile .tp-title { outline: none; line-height: 1.25; overflow-wrap: break-word; }
 .territory-profile .tp-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 10px 16px 16px; }
-.tp-dock { max-height: calc(100vh - 150px); }
+/* 上緣停在右上工具列下、下緣停在比例尺上：視窗高度減去兩端留白 */
+.tp-dock { max-height: calc(100vh - 180px); }
 .tp-sheet { max-height: none; margin-top: var(--space-lg); }
 .tp-sheet .tp-body { overflow: visible; }
-.tp-top { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: var(--space-lg); align-items: center; padding-bottom: 10px; }
-.tp-top .territory-radar { max-height: 170px; display: block; }
-.tp-hilo { display: flex; flex-direction: column; gap: var(--space-md); min-width: 0; }
+.tp-top { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: var(--space-md); align-items: center; padding-bottom: 10px; }
+.tp-top .territory-radar { display: block; width: 232px; max-width: 232px; max-height: none; margin: 0; }
+.tp-hilo { display: flex; flex-direction: column; justify-content: center; gap: var(--space-md); min-width: 0; align-self: stretch; }
 .tp-sec { padding: 10px 0 4px; margin-top: 6px; }
 .tp-row {
-  display: grid; grid-template-columns: minmax(0, 1.2fr) auto minmax(60px, 1fr) auto; gap: var(--space-md); align-items: center;
+  display: grid; grid-template-columns: minmax(0, 1fr) 76px 84px 66px; gap: var(--space-md); align-items: center;
   padding: 3px 0; font-size: var(--font-md); line-height: 1.35;
 }
 .tp-track { position: relative; height: 6px; border-radius: var(--radius-pill); display: block; }
@@ -86,17 +87,30 @@
 .tp-dot { position: absolute; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--accent); }
 .tp-layer { padding: 3px 10px; border: 1px solid var(--control-border); border-radius: var(--radius-md); background: var(--control-bg); color: inherit; cursor: pointer; font: var(--font-weight-regular) var(--font-md) / 1.2 var(--font-cjk); }
 .tp-layer[aria-pressed="true"] { background: var(--accent-faint); border-color: var(--accent); color: var(--accent); font-weight: var(--font-weight-semibold); }
-.tp-sim { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); }
-.tp-sim-card { display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 6px 8px; border: 1px solid; border-radius: var(--radius-md); background: var(--control-bg); cursor: pointer; font: var(--font-weight-regular) var(--font-sm) / 1.35 var(--font-cjk); min-width: 0; overflow-wrap: break-word; }
-.tp-sim-card:hover { background: var(--control-bg-hover); }
-.tp-sim-line { display: flex; justify-content: space-between; gap: 4px; }
+@media (max-width: 767px) { .tp-top { grid-template-columns: 1fr; } .tp-row { grid-template-columns: minmax(0, 1fr) auto; } .tp-track { grid-column: 1 / -1; } }
+/* 極矮視窗（≤640）才讓雷達退場，前三／後三並排 */
+@media (max-height: 640px) { .tp-top { grid-template-columns: 1fr; } .tp-top .territory-radar { display: none; } .tp-hilo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg); } }
+@media (prefers-reduced-motion: reduce) { .territory-profile-open { transition: none; } }
+
+/* 相似鄉鎮：並排表格，第一列是本鄉鎮 */
+.tp-simtable { border: 1px solid; border-radius: var(--radius-md); overflow: hidden; font-size: var(--font-sm); }
+.tp-simrow { display: grid; grid-template-columns: minmax(0, 1.35fr) repeat(5, minmax(0, 1fr)); gap: var(--space-md); align-items: center; padding: 5px 6px; border-top: 1px solid; line-height: 1.3; }
+.tp-simrow:first-child { border-top: none; }
+.tp-simhead { font-size: var(--font-xs); align-items: end; line-height: 1.2; }
+.tp-simrow > span:not(.tp-simname) { text-align: right; overflow-wrap: anywhere; }
+.tp-simname { display: flex; flex-direction: column; min-width: 0; text-align: left; font-size: var(--font-sm); overflow-wrap: anywhere; }
+.tp-simname em { font-style: normal; font-size: var(--font-xs); }
+.tp-simlink { background: none; border: none; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; font-family: var(--font-cjk); }
+.tp-simlink:hover { background: var(--control-bg-hover); }
+/* 地圖上方切換列：按鈕同一行、圖例橫排，整塊盡量矮（高度 MAPBAR_H 已算進鏡頭上緣留白） */
 .tp-mapbar {
-  position: fixed; top: 66px; z-index: var(--z-floating-panel); display: flex; flex-direction: column; gap: var(--space-md);
-  padding: 8px 12px; border: 1px solid; border-radius: var(--radius-xl); max-width: 280px; backdrop-filter: blur(14px);
-  font-family: var(--font-cjk); font-size: var(--font-base);
+  position: fixed; top: 66px; z-index: var(--z-floating-panel); display: flex; flex-direction: column; gap: var(--space-sm);
+  padding: 6px 10px; border: 1px solid; border-radius: var(--radius-xl); width: max-content; max-width: 420px; backdrop-filter: blur(14px);
+  font-family: var(--font-cjk); font-size: var(--font-sm);
 }
-.tp-legend { font-size: var(--font-base); }
-@media (max-width: 767px) { .tp-top { grid-template-columns: 1fr; } .tp-row { grid-template-columns: minmax(0, 1fr) auto; } .tp-track { grid-column: 1 / -1; } .tp-sim { grid-template-columns: 1fr; } }
-/* 矮視窗：雷達讓出空間，前三／後三並排，內容區才有足夠高度可讀 */
-@media (max-height: 800px) { .tp-top { grid-template-columns: 1fr; } .tp-top .territory-radar { display: none; } .tp-hilo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg); } }
-@media (prefers-reduced-motion: reduce) { .tp-sim-card, .territory-profile-open { transition: none; } }
+.tp-mapbar .tp-layer { padding: 2px 8px; font-size: var(--font-sm); white-space: nowrap; }
+.tp-legend { font-size: var(--font-sm); }
+.tp-mapbar .tp-legend { display: flex; flex-wrap: wrap; align-items: center; }
+.tp-legend-title { font-size: var(--font-sm); font-weight: var(--font-weight-semibold); margin-right: var(--space-md); }
+.tp-legend-rows { display: flex; flex-wrap: wrap; gap: 2px var(--space-lg); margin-top: 3px; }
+.tp-mapbar .tp-legend-rows { margin-top: 0; }

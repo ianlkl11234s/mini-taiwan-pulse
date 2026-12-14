@@ -21,8 +21,9 @@ import { useTerritoryModel } from "./useTerritoryAttributes";
 
 /** LegendPanel 用：面板開著且有上色的屬性才有圖例 */
 export function useHasTerritoryLegend(): boolean {
-  const { open, activeKey } = useTerritory();
-  return open && activeKey !== null;
+  const { open, activeKey, profileCode } = useTerritory();
+  // 鄉鎮檔案開著時主題上色已隱藏，圖例一併收起（檔案自己有六角格圖例）
+  return open && activeKey !== null && profileCode === null;
 }
 
 export function TerritoryLegendSection({ isDark }: { isDark: boolean }) {
@@ -45,7 +46,9 @@ function TerritoryLegend({ attr, isDark, level, fixed, cardOpen }: { attr: Terri
   const T = useTerritoryText();
   const isGridLevel = typeof level === "number";
   const scale = useMemo(() => buildColorScale(attr, isDark, isGridLevel ? "grid" : level), [attr, isDark, isGridLevel, level]);
-  const cov = coverageText(attr, T.allExcept);
+  const cov0 = coverageText(attr, T.allExcept);
+  // 涵蓋說明是資料裡的中文字串：非中文介面若整句只有中文（英文：含漢字；日文：沒有假名）就不顯示
+  const cov = cov0 && (lang === "zh-TW" || (lang === "en" ? !/[\u3400-\u9fff]/.test(cov0) : /[\u3040-\u30ff]/.test(cov0))) ? cov0 : null;
   const fraction = isFraction(attr);
   const unit = displayUnit(attr, lang);
   const meters = isMeters(attr);
@@ -119,7 +122,9 @@ function TerritoryLegend({ attr, isDark, level, fixed, cardOpen }: { attr: Terri
       // 固定級距：刻度＝實際門檻，兩端是這一級的最小／最大值（落在門檻外側才列）
       const lo = stats?.min !== undefined && stats.min < breaks[0]! ? stats.min : undefined;
       const hi = stats?.max !== undefined && stats.max > breaks[breaks.length - 1]! ? stats.max : undefined;
-      const labels = lo !== undefined && hi !== undefined ? [lo, ...breaks, hi].map(fmt) : breaks.map(fmt);
+      const fixedVals = lo !== undefined && hi !== undefined ? [lo, ...breaks, hi] : [...breaks];
+      // 固定級距裡緊接在 0 後面的極小門檻（例：老人照顧床位 0、0.01）：0 自成一階，下一階的刻度寫「>0」
+      const labels = fixedVals.map((v, i) => (i > 0 && fixedVals[i - 1] === 0 && v > 0 && v <= 0.01 ? ">0" : fmt(v)));
       const dir = scale.fixed.diverging
         ? (scale.fixed.center === 0 ? T.legendDivergingZero : T.legendDivergingCenter(fmt(scale.fixed.center ?? 0)))
         : attr.kind === "distance" ? T.legendLowHighDistance : T.legendLowHigh;

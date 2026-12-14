@@ -4,10 +4,11 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { translate } from "../../i18n/translate";
 import { territoryStore } from "../territoryStore";
 import {
-  SECTIONS, buildRow, buildSections, hiLoRows, leadSentence, popText, rankLabel, scoreState, sectionIntro, similarTowns, townTitle,
+  SECTIONS, buildRow, buildSections, enMoney, rowValueText, similarRow, shortName, hiLoRows, leadSentence, popText, rankLabel, scoreState, sectionIntro, similarTowns, townTitle,
   type IndTuple, type ProfileCtx, type TownProfile, type TownProfilesFile,
 } from "../townProfileModel";
-import { POP_BREAKS, clampZoom } from "../townProfileHexLayer";
+import { MAPBAR_H, MAPBAR_TOP, POP_BREAKS, ZOOM_MAX, ZOOM_MIN, cameraZoom, fitZoom, tileZoomFor } from "../townProfileHexLayer";
+import { TILES_MAX, tilesCovering } from "../townProfileCells";
 
 const root = join(__dirname, "..", "..", "..");
 const load = (lang: string): Record<string, string> => JSON.parse(readFileSync(join(root, "src/i18n/locales", lang, "territory.json"), "utf8"));
@@ -22,7 +23,7 @@ const SCHEMA: TownProfilesFile["_schema"] = {
     bed: defs("每百位老人的照顧床位", "床"), bed_nb: defs("含鄰近鄉鎮的照顧床位", "床"), er: defs("到急救責任醫院距離", "km"), cvs: defs("每萬人便利商店", "家"),
     bus: defs("公車鐵路服務", "%", 0), stop: defs("附近有站", "%", 0), accident_per_km2: defs("事故密度", "件"),
     st_jobs_ratio: defs("在地工作量", "倍", 2), st_prod_per_worker: defs("每工作者產值", "萬元"), tour_lodging_count: defs("旅宿家數", "家", 0),
-    st_pir_std: defs("買房年數", "年", 1, -1), inc: defs("所得中位數", "萬元"), price: defs("單價", "萬元"),
+    st_pir_std: defs("買房年數", "年", 1, -1), inc: defs("所得中位數", "萬元", 0), price: defs("單價", "萬／坪"),
     forest: defs("森林占比", "%"), flood: defs("淹水潛勢占比", "%"), debris: defs("土石流占比", "%"), st_shelter_indoor_per100: defs("室內避難容量", "人", 0),
   },
   industry_div: { C: "製造業", I: "住宿及餐飲業", G: "批發及零售業" },
@@ -128,10 +129,38 @@ describe("鄉鎮檔案：列、名次、並列", () => {
     expect(SECTIONS.map((s) => s.id)).toEqual(["population", "care", "transport", "work", "housing", "hazard"]);
     for (const s of SECTIONS) for (const id of s.ids) expect(SCHEMA.indicators[id], id).toBeDefined();
   });
-  it("戶籍人口：中日文 ≥1 萬寫萬、英文寫全數", () => {
-    expect(popText(292000, make("zh-TW"))).toBe("29.2 萬");
-    expect(popText(7858, make("zh-TW"))).toBe("7,858");
+  it("戶籍人口：數字與單位間距一致；英文只回數字", () => {
+    expect(popText(292000, make("zh-TW"))).toBe("29.2 萬人");
+    expect(popText(7858, make("zh-TW"))).toBe("7,858 人");
+    expect(popText(292000, make("ja"))).toBe("29.2万人");
     expect(popText(292000, make("en"))).toBe("292,000");
+  });
+  it("百分比單位緊貼數字；英文金額寫 NT$400k／NT$1.2M，日文寫万元", () => {
+    const pct = buildRow("old", baseTown(), make("zh-TW"));
+    expect(rowValueText(pct)).toBe("20.0%");
+    expect(rowValueText(buildRow("inc", baseTown({ ind: { inc: ind(40) } }), make("en")))).toBe("NT$400k");
+    expect(rowValueText(buildRow("price", baseTown({ ind: { price: ind(15.1) } }), make("en")))).toBe("NT$151k/ping");
+    expect(enMoney(make("en").t, make("en").fmt, 120, false)).toBe("NT$1.2M");
+    expect(rowValueText(buildRow("inc", baseTown({ ind: { inc: ind(40) } }), make("ja")))).toBe("40 万元");
+    expect(leadSentence(baseTown({ ind: { price: ind(15.1, 2) } }), make("en"), "x")).toContain("NT$151k per ping");
+  });
+  it("前三／後三用短名，三語都有", () => {
+    for (const lang of ["zh-TW", "en", "ja"] as const) {
+      for (const id of Object.keys(SCHEMA.indicators)) expect(shortName(make(lang).t, id), `${lang} ${id}`).toBeTruthy();
+    }
+    expect(hiLoRows(["bus"], baseTown(), make("zh-TW"))[0]!.name).toBe("有車可搭的人口");
+  });
+  it("萬榮型：床位不明但有鄰近值，寫有機構、未涵蓋、低估", () => {
+    const t = baseTown({ ind: { ...baseTown().ind, bed: null, bed_nb: ind(2.4) } });
+    const zh = sectionIntro("care", t, make("zh-TW"))!;
+    expect(zh).toContain("有機構，但床位數不明，未涵蓋");
+    expect(zh).toContain("2.4 床");
+    expect(zh).toContain("低估");
+    expect(sectionIntro("care", t, make("en"))).toMatch(/underestimate/);
+  });
+  it("相似鄉鎮表：本鄉鎮一列、五欄，null 為 null", () => {
+    const r = similarRow(baseTown({ ind: { ...baseTown().ind, bed: null } }), "10008010", make("zh-TW"));
+    expect(r).toMatchObject({ pop: "7.7 萬人", old: "20.0%", bed: null, bus: "40%", pir: "9.0" });
   });
 });
 
@@ -145,7 +174,7 @@ describe("鄉鎮檔案：標題、相似鄉鎮、雷達", () => {
     const towns = { A: baseTown({ tw: "甲", ind: { reg_pop: ind(5000), old: null, st_pir_std: ind(8) } }), B: baseTown({ tw: "乙", ind: {} }) };
     const out = similarTowns(sim, make("zh-TW", towns));
     expect(out.map((s) => s.code)).toEqual(["A", "B"]);
-    expect(out[0]).toMatchObject({ pop: "5,000", old: null, pir: "8.0" });
+    expect(out[0]).toMatchObject({ pop: "5,000 人", old: null, pir: "8.0" });
     expect(out[1]).toMatchObject({ pop: null, old: null, pir: null });
   });
   it("雷達：有分數＝等級；等級 none＝沒有；兩者皆空＝未涵蓋", () => {
@@ -156,11 +185,27 @@ describe("鄉鎮檔案：標題、相似鄉鎮、雷達", () => {
 });
 
 describe("鄉鎮檔案：地圖", () => {
-  it("人口分界遞增；鏡頭縮放夾在各看法的範圍內", () => {
+  it("人口分界遞增；縮放夾在絕對範圍內", () => {
     expect([...POP_BREAKS]).toEqual([...POP_BREAKS].sort((a, b) => a - b));
-    expect(clampZoom("pop", 14)).toBe(11.4);
-    expect(clampZoom("transit", 8)).toBe(10.5);
-    expect(clampZoom("hazard", 11)).toBe(11);
+    expect(cameraZoom(3)).toBe(ZOOM_MIN);
+    expect(cameraZoom(20)).toBe(ZOOM_MAX);
+  });
+  it("取磚級別：人口永遠 500 m（z11）；班次／災害小鄉鎮用 200 m（z12）", () => {
+    expect(tileZoomFor("pop", 13)).toBe(11);
+    expect(tileZoomFor("transit", 9)).toBe(11);
+    expect(tileZoomFor("hazard", 12)).toBe(12);
+  });
+  it("覆蓋的磚：包含 bbox 四角，且張數有上限", () => {
+    const t = tilesCovering([120.9, 23.9, 121.1, 24.1], 11);
+    expect(t.length).toBeGreaterThanOrEqual(1);
+    expect(t.length).toBeLessThanOrEqual(TILES_MAX);
+  });
+  it("fitZoom：小框放大、padding 越大縮得越小", () => {
+    const pad = { top: 0, bottom: 0, left: 0, right: 0 };
+    const small = fitZoom([121, 23, 121.1, 23.1], 1000, 800, pad);
+    const big = fitZoom([121, 23, 122, 24], 1000, 800, pad);
+    expect(small).toBeGreaterThan(big);
+    expect(fitZoom([121, 23, 121.1, 23.1], 1000, 800, { ...pad, left: 400, top: 300 })).toBeLessThan(small);
   });
 });
 
@@ -182,6 +227,25 @@ describe("鄉鎮檔案：開關與還原", () => {
     expect(after.profileCode).toBeNull();
     expect(after.selected).toBe(before.selected);
     expect(after.activeKey).toBe(before.activeKey);
+  });
+  it("反覆開關、切換相似鄉鎮後，選取與上色仍是原樣；關閉才要求焦點回入口", () => {
+    territoryStore.setMode("town");
+    territoryStore.select({ town_code: "10008010", res: 7 } as never);
+    const before = territoryStore.getSnapshot();
+    for (const code of ["10008010", "10010130", "10008020", "10010130"]) {
+      territoryStore.openProfile(code);
+      expect(territoryStore.getSnapshot().profileCode).toBe(code);
+      expect(territoryStore.getSnapshot().profileReturnFocus).toBe(false);
+    }
+    territoryStore.closeProfile();
+    expect(territoryStore.getSnapshot().profileReturnFocus).toBe(true);
+    territoryStore.ackReturnFocus();
+    const after = territoryStore.getSnapshot();
+    expect(after.profileReturnFocus).toBe(false);
+    expect(after.profileCode).toBeNull();
+    expect(after.selected).toBe(before.selected);
+    expect(after.activeKey).toBe(before.activeKey);
+    expect(after.mode).toBe("town");
   });
   it("面板沒開時不能開檔案；關面板連檔案一起關", () => {
     territoryStore.setOpen(false);
@@ -206,6 +270,20 @@ describe.skipIf(!existsSync(REAL))("鄉鎮檔案：資料契約（本機有檔�
       for (const s of t.sim) expect(data.towns[s], `${code} sim ${s}`).toBeDefined();
       for (const v of Object.values(t.ind)) if (v) expect(v.length).toBe(7);
       for (const id of [...t.hi, ...t.lo]) expect(data._schema.indicators[id], `${code} ${id}`).toBeDefined();
+    }
+  });
+  it("368 個鄉鎮在桌機兩種視窗下全境都放得進可視區（縮放不被夾住），磚大小合理", () => {
+    for (const [vw, vh] of [[1440, 900], [1280, 720]] as const) {
+      const pad = { top: MAPBAR_TOP + MAPBAR_H + 16, bottom: 110, left: 72 + 300 + 24, right: Math.min(452, vw * 0.92) + 100 };
+      for (const [code, t] of Object.entries(data.towns)) {
+        const zf = fitZoom(t.bbox, vw, vh, pad);
+        expect(zf, `${code} ${vw}x${vh}`).toBeGreaterThanOrEqual(ZOOM_MIN);
+        expect(zf, `${code}`).toBeLessThanOrEqual(ZOOM_MAX + 3);
+        for (const layer of ["pop", "transit", "hazard"] as const) {
+          const n = tilesCovering(t.bbox, tileZoomFor(layer, zf)).length;
+          expect(n, `${code} ${layer} 磚數`).toBeLessThanOrEqual(TILES_MAX);
+        }
+      }
     }
   });
   it("缺值鄉鎮（金沙鎮、烏坵鄉、萬榮鄉）與少於 3 個相似的鄉鎮，三語都組得出句子", () => {
