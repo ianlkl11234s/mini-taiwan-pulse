@@ -19,9 +19,11 @@ const point = (id: string, sourceLayer: string, c: PhCatGetter, extra: Partial<P
 const fill = (id: string, sourceLayer: string, c: PhCatGetter, extra: Partial<PhPart> = {}): PhPart => ({ id, sourceLayer, geom: "fill", minzoom: 4, cat: c, ...extra });
 const loading = (zh: string, en: string, ja: string) => l3(`英國${zh}載入中`, `Loading UK ${en}`, `英国の${ja}を読み込み中`);
 
-const [BLUE, ORANGE, AMBER, MAGENTA, TEAL, GREEN, VIOLET] = ["#2d82ff", "#ef4614", "#ffa41b", "#d749c7", "#00b6a6", "#0c9743", "#978fff"] as const;
+const [BLUE, ORANGE, AMBER, MAGENTA, VIOLET] = ["#4da3ff", "#ef4614", "#ffa41b", "#d749c7", "#978fff"] as const;
+/** 避開英國既有同主題色：交通路網 #3b82f6／#2d82ff／#26c6da／#fb923c、樞紐 #b8a080、海域界線 #38bdf8、房地產 #9333ea。 */
+const [FERRY_LIME, AF_SMALL, AF_HELI, GREEN] = ["#a3e635", "#e879f9", "#fde047", "#3ddc84"] as const;
 const GREY = "#94a3b8";
-const BRMA_COLOR = "#c026d3";
+const BRMA_COLOR = "#ff8fab";
 /** 城鄉分類八級：由最都市（紅）到最偏遠鄉村（綠）。 */
 const URBAN_RURAL_8 = ["#d73027", "#f46d43", "#fdae61", "#fee08b", "#d9ef8b", "#a6d96a", "#66bd63", "#1a9850"] as const;
 
@@ -131,9 +133,9 @@ export const GB_FILL_SPECS: readonly PhLayerSpec<GbFillKey>[] = [
     license: OGL_L, fetchedAt: AT, opacity: 0.85, dashLabel: null, loading: loading("蘇格蘭港界", "Scottish harbour limits", "スコットランドの港界"),
   },
   {
-    key: "gbAirfields", file: "gb_airfields.pmtiles", sourceId: "gb-airfields", srcMinzoom: 4, srcMaxzoom: 14, color: TEAL, count: 1_574,
+    key: "gbAirfields", file: "gb_airfields.pmtiles", sourceId: "gb-airfields", srcMinzoom: 4, srcMaxzoom: 14, color: AF_SMALL, count: 1_554,
     parts: [point("gb-airfields-circle", "airfields", afGetter, { small: true, hollow: { when: ["==", ["get", "type"], "closed"], js: (p) => p.type === "closed", label: l3("已關閉（空心）", "Closed (hollow)", "閉鎖（中抜き）") }, lowZoomPoint: { zoom: [6, 11], radius: 0.5, opacity: 0.85, stroke: 0 } })],
-    cats: [cat("major", BLUE, AF_GROUP.major), cat("small", TEAL, AF_GROUP.small), cat("heli", MAGENTA, AF_GROUP.heli), cat("closed", GREY, AF_GROUP.closed), cat("other", VIOLET, AF_GROUP.other)],
+    cats: [cat("major", BLUE, AF_GROUP.major), cat("small", AF_SMALL, AF_GROUP.small), cat("heli", AF_HELI, AF_GROUP.heli), cat("closed", GREY, AF_GROUP.closed), cat("other", VIOLET, AF_GROUP.other)],
     title: { props: ["name"], fallback: l3("機場", "Airfield", "飛行場") },
     fields: [
       { prop: "type", label: l3("類型", "Type", "種類"), map: AF_TYPE },
@@ -145,7 +147,7 @@ export const GB_FILL_SPECS: readonly PhLayerSpec<GbFillKey>[] = [
       ...PLACE,
     ],
     legendNotes: [
-      l3("1,574 處（OurAirports 社群資料）：小型機場 962、直升機場 170、已關閉 389；與「交通樞紐」層重複的 NaPTAN 機場不再收", "1,574 sites (OurAirports community data): 962 small airfields, 170 heliports, 389 closed; airports already in the Transport hubs layer (NaPTAN) are not repeated", "1,574 か所（OurAirports のコミュニティデータ）：小規模飛行場 962・ヘリポート 170・閉鎖 389。「交通ハブ」層の NaPTAN 空港は重複して収録しない"),
+      l3("1,554 處（OurAirports 社群資料）：小型機場 946、直升機場 170、已關閉 389、大中型 42（不在交通樞紐層者）；大型機場在「交通樞紐」層", "1,554 sites (OurAirports community data): 946 small airfields, 170 heliports, 389 closed, 42 large or medium not in the Transport hubs layer; major airports are in the Transport hubs layer", "1,554 か所（OurAirports のコミュニティデータ）：小規模飛行場 946・ヘリポート 170・閉鎖 389・交通ハブ層にない大中規模 42。主要空港は「交通ハブ」層にある"),
       l3("涵蓋四地，包含北愛爾蘭（交通樞紐層的機場只有大不列顛）；非官方，準確度無保證", "Covers all four nations including Northern Ireland (the Transport hubs layer has Great Britain only); unofficial, with no accuracy guarantee", "4 構成国すべて（北アイルランドを含む。交通ハブ層の空港はグレートブリテンのみ）。非公式で精度の保証はない"),
     ],
     popupNotes: [missing("icao", "ICAO／GPS 代碼", "ICAO / GPS code", "ICAO/GPS コード"), missing("elevation_ft", "標高", "Elevation", "標高")],
@@ -178,8 +180,8 @@ export const GB_FILL_SPECS: readonly PhLayerSpec<GbFillKey>[] = [
   },
   {
     key: "gbPortsOsm", file: "gb_ports_osm.pmtiles", sourceId: "gb-ports-osm", srcMinzoom: 4, srcMaxzoom: 14, color: BLUE, count: PORTS_COUNT,
-    parts: [point("gb-ports-osm-circle", "ports", propGetter("kind"), { small: true, lowZoomPoint: { zoom: [6, 11], radius: 0.5, opacity: 0.85, stroke: 0, radiusByCat: { port: 0.8 } } })],
-    cats: [cat("port", BLUE, PORT.port, { radius: 4.5 }), cat("harbour", VIOLET, PORT.harbour), cat("marina", GREEN, PORT.marina)],
+    parts: [point("gb-ports-osm-circle", "ports", propGetter("kind"), { small: true, lowZoomPoint: { zoom: [6, 11], radius: 1.1, opacity: 1, stroke: 0.7, radiusByCat: { port: 1.5, harbour: 1.2, marina: 1.1 } } })],
+    cats: [cat("port", BLUE, PORT.port, { radius: 4.5 }), cat("harbour", "#c4b5fd", PORT.harbour), cat("marina", GREEN, PORT.marina)],
     title: { props: ["name"], fallback: l3("港口", "Port", "港") },
     fields: [
       { prop: "kind", label: l3("類型", "Kind", "種類"), map: PORT },
@@ -196,9 +198,9 @@ export const GB_FILL_SPECS: readonly PhLayerSpec<GbFillKey>[] = [
     sourceOrg: "OpenStreetMap contributors", sourceUrl: "https://www.openstreetmap.org/copyright", license: ODBL_L, fetchedAt: AT, opacity: 0.9, loading: loading("港口與遊艇港", "ports and marinas", "港とマリーナ"),
   },
   {
-    key: "gbFerryOsm", file: "gb_ferry_osm.pmtiles", sourceId: "gb-ferry-osm", srcMinzoom: 4, srcMaxzoom: 12, color: BLUE, count: FERRY_COUNT,
+    key: "gbFerryOsm", file: "gb_ferry_osm.pmtiles", sourceId: "gb-ferry-osm", srcMinzoom: 4, srcMaxzoom: 12, color: FERRY_LIME, count: FERRY_COUNT,
     parts: [{ id: "gb-ferry-osm-line", sourceLayer: "routes", geom: "line", minzoom: 4, cat: constGetter("route"), lineWidth: { route: [1.2, 2.2] }, dashed: true }],
-    cats: [cat("route", BLUE, l3("渡輪航線（示意）", "Ferry route (schematic)", "フェリー航路（概略）"))],
+    cats: [cat("route", FERRY_LIME, l3("渡輪航線（示意）", "Ferry route (schematic)", "フェリー航路（概略）"))],
     title: { props: ["name"], fallback: l3("渡輪航線", "Ferry route", "フェリー航路") },
     fields: [
       { prop: "operator", label: l3("營運者", "Operator", "運営者") },
@@ -206,12 +208,13 @@ export const GB_FILL_SPECS: readonly PhLayerSpec<GbFillKey>[] = [
       { prop: "to", label: l3("終點", "To", "終点") },
       { prop: "duration", label: l3("航行時間（OSM 原文）", "Duration (OSM)", "所要時間（OSM）"), kind: "code" },
       { prop: "vehicles", label: l3("載運車輛", "Vehicles", "車両"), map: YESNO },
+      { prop: "uk_nations", label: l3("碰到的英國構成國（3 公里內）", "UK nations touched (within 3 km)", "接する英国の構成国（3 km 以内）") },
       { prop: "n_directions", label: l3("合併的方向數", "Directions merged", "統合した方向数"), kind: "num" },
       { prop: "osm_id", label: l3("OSM 編號", "OSM id", "OSM ID"), kind: "code" },
     ],
     legendNotes: [
       l3("OpenStreetMap 的渡輪航線關聯；往返兩個方向的相同路徑合併為一條", "OpenStreetMap ferry route relations; identical paths in both directions are merged into one", "OpenStreetMap のフェリー航路リレーション。往復で同じ経路は 1 本に統合"),
-      l3("113 條（35 條往返重複已合併）；只收與英國相接的航線，跨海到愛爾蘭、法國、北歐的航線整條保留；OSM 沒有建成關聯的航線不會出現，威爾斯目前沒有航線；航線是示意路徑，不等於實際航跡；停航航線可能仍在地圖上", "113 routes (35 two-way duplicates merged); only routes touching the UK, with cross-sea routes to Ireland, France and Scandinavia kept whole; routes not mapped as OSM relations are absent and Wales currently has none; routes are schematic, not actual tracks, and suspended routes may still appear", "113 航路（往復の重複 35 を統合）。英国に接する航路のみ収録し、アイルランド・フランス・北欧への航路は全線を残す。OSM でリレーション化されていない航路は表示されず、ウェールズは現状なし。航路は概略で実際の航跡ではなく、運休中の航路が残る場合がある"),
+      l3("113 條（35 條往返重複已合併）。航線 3 公里內碰到的英國構成國：英格蘭 69、蘇格蘭 35、北愛 12、威爾斯 5（Holyhead–都柏林、Fishguard–羅斯萊爾、Pembroke Dock–羅斯萊爾）；一條跨海航線會同時算在兩地。只收與英國相接的航線，跨海到愛爾蘭、法國、北歐的整條保留；OSM 沒有建成航線關聯的渡輪不會出現", "113 routes (35 two-way duplicates merged). UK nations within 3 km of a route: England 69, Scotland 35, Northern Ireland 12, Wales 5 (Holyhead–Dublin, Fishguard–Rosslare, Pembroke Dock–Rosslare); a cross-sea route counts for both ends. Only routes touching the UK are kept, with routes to Ireland, France and Scandinavia kept whole; ferries not mapped as OSM route relations are absent", "113 航路（往復の重複 35 を統合）。航路から 3 km 以内にある英国の構成国：イングランド 69・スコットランド 35・北アイルランド 12・ウェールズ 5（Holyhead–ダブリン、Fishguard–ロスレア、Pembroke Dock–ロスレア）。海を渡る航路は両端でそれぞれ数える。英国に接する航路のみ収録し、アイルランド・フランス・北欧への航路は全線を残す。OSM で航路リレーションになっていないフェリーは表示されない"),
     ],
     popupNotes: [missing("name", "名稱", "Name", "名称"), missing("operator", "營運者", "Operator", "運営者")],
     sourceOrg: "OpenStreetMap contributors", sourceUrl: "https://www.openstreetmap.org/copyright", license: ODBL_L, fetchedAt: AT, opacity: 0.8, loading: loading("渡輪航線", "ferry routes", "フェリー航路"),
@@ -260,7 +263,7 @@ export const GB_FILL_SPECS: readonly PhLayerSpec<GbFillKey>[] = [
   },
   {
     key: "gbBrmaSco", file: "gb_brma_sco.pmtiles", sourceId: "gb-brma-sco", srcMinzoom: 4, srcMaxzoom: 12, color: BRMA_COLOR, count: 18,
-    parts: [fill("gb-brma-sco-fill", "areas", constGetter("brma"), { fillOpacity: 0.35 })],
+    parts: [fill("gb-brma-sco-fill", "areas", constGetter("brma"), { fillOpacity: 0.08 }), { id: "gb-brma-sco-line", sourceLayer: "areas", geom: "line", minzoom: 4, cat: constGetter("brma"), lineWidth: { brma: [1.6, 2.4] } }],
     cats: [cat("brma", BRMA_COLOR, l3("租屋市場區", "Broad Rental Market Area", "広域賃貸市場区域"))],
     title: { props: ["name"], fallback: l3("租屋市場區", "Broad Rental Market Area", "広域賃貸市場区域") },
     fields: [{ prop: "code", label: l3("代碼", "Code", "コード"), kind: "code" }],

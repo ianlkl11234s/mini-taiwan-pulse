@@ -9175,8 +9175,8 @@
   },
   {
    "path": "public/world/gb_airfields.pmtiles",
-   "bytes": 2162713,
-   "sha256": "83c3259eddbc4b79708356f357e287639b6d67918a5fb6df0f3af2581741e264",
+   "bytes": 2123320,
+   "sha256": "7ca669ead9e8386f855d49249b6f30974e39ce91c4c10cdb339bad91c67ab662",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/gb_airfields.pmtiles"
   },
@@ -9287,8 +9287,8 @@
   },
   {
    "path": "public/world/gb_ferry_osm.pmtiles",
-   "bytes": 1089835,
-   "sha256": "c99ac5da666759a42a0ad48edb3a3f4bac0446031609a842af660e0f42661495",
+   "bytes": 1156426,
+   "sha256": "e060ddf7660af674abcde7431de4a379a3e2976c52976a0ca1385fc748079821",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/gb_ferry_osm.pmtiles"
   },
