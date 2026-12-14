@@ -6,7 +6,8 @@ topic: layers
 series: 30 天地圖挑戰
 challengeDay: 29
 date: 2026-12-03
-tags: [30DayMapChallenge, 日本, 積雪, 氣象廳, 動畫, 氣溫]
+tags: [日本雪季, 國外, 動畫, 氣象與水文]
+keywords: [30DayMapChallenge, 日本, 積雪, 氣象廳, 氣溫]
 cover: cover.jpg
 coverAlt: 黑底的日本地圖，北海道、東北與中部山區已積雪的地方呈淡灰白色，剛積雪的前緣泛淡藍；左上是大日期 12/01 與已積雪面積，右下是圖例與每日新增積雪面積的長條
 mapLink: "/?v=1&c=jp&lng=140.6&lat=40.3&z=5&layers=jmaSnowDepth&style=dark"

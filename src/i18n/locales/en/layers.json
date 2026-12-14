@@ -1357,6 +1357,7 @@
   "layer.tedsGridEmissions": "Air Pollutant Emission Grid (TEDS)",
   "layer.pollutionControlZones": "Soil & Groundwater Pollution Control Zones",
   "layer.landslideEventCatalog": "Event-based Landslide Inventory",
+  "layer.largeLandslideSites": "Large Landslide Sites 2004–2025",
   "layer.wraDisasterCctv": "WRA Disaster Monitoring Cameras",
   "layer.traLevelCrossings": "TRA Level Crossings",
   "layer.vegetationForestTypes": "Vegetation & Forest Types",

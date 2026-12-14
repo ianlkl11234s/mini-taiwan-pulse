@@ -6,7 +6,8 @@ topic: analysis
 series: 30 天地圖挑戰
 challengeDay: 23
 date: 2026-11-23
-tags: [30DayMapChallenge, 味覺, 小吃, 店名, 稅籍登記]
+tags: [地區比較]
+keywords: [30DayMapChallenge, 味覺, 小吃, 店名, 稅籍登記]
 cover: cover-dark.jpg
 coverLight: cover-light.jpg
 coverAlt: 台灣西南部的地圖，紅色圓點標出店名含「牛肉湯」的登記餐飲店，最大的兩個圓點在臺南市區

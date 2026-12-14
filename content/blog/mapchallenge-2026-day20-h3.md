@@ -6,7 +6,8 @@ topic: making
 series: 30 天地圖挑戰
 challengeDay: 20
 date: 2026-11-21
-tags: [30DayMapChallenge, H3, 六角網格, 人口, 動畫]
+tags: [動畫, 人口, 六角網格]
+keywords: [30DayMapChallenge, H3]
 cover: cover.jpg
 coverAlt: 夜間的臺北盆地，黑底上以橘黃色立體六角柱表示夜間人口，新北板橋、三重、永和一帶的柱子最高最亮，畫面上有板橋區、三重區、永和區三個標籤
 threads:

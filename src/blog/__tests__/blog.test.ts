@@ -6,7 +6,9 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import {
+  activeTags,
   activeTopics,
+  assertKnownTags,
   assertUniqueChallengeDays,
   challengePosts,
   extractFaq,
@@ -21,10 +23,13 @@ import {
   renderIndexPage,
   renderChallengePage,
   renderPostPage,
+  renderTagIndexPage,
+  renderTagPage,
   renderTopicPage,
   toPost,
 } from "../generator";
 import { MAP_CHALLENGE_DAYS, MAP_CHALLENGE_PATH } from "../mapChallenge";
+import { BLOG_TAGS, tagByName } from "../tags";
 
 const root = fileURLToPath(new URL("../../..", import.meta.url));
 const read = (p: string) => readFileSync(join(root, p), "utf8");
@@ -278,5 +283,105 @@ describe("30 天地圖挑戰", () => {
       }
     }
     expect(missing).toEqual([]);
+  });
+});
+
+describe("標籤", () => {
+  const mk = (slug: string, tags: string, date: string, extra = "") =>
+    toPost(`---\nslug: ${slug}\ntopic: layers\ntitle: 標題${slug}\ndescription: d\ndate: ${date}\ntags: [${tags}]\n${extra}---\n內文\n`);
+  const pub = join(root, "public");
+
+  it("tags.ts：slug 唯一、名稱唯一、每個都有說明", () => {
+    expect(new Set(BLOG_TAGS.map((t) => t.slug)).size).toBe(BLOG_TAGS.length);
+    expect(new Set(BLOG_TAGS.map((t) => t.name)).size).toBe(BLOG_TAGS.length);
+    for (const t of BLOG_TAGS) {
+      expect(t.slug).toMatch(/^[a-z0-9-]+$/);
+      expect(t.description).toBeTruthy();
+    }
+  });
+
+  it("清單外的 tag 建置時丟錯，訊息列出文章與 tag", () => {
+    const bad = mk("x", "選舉, 亂寫", "2026-01-01");
+    expect(() => assertKnownTags([bad])).toThrow(/x：「亂寫」[\s\S]*src\/blog\/tags\.ts/);
+    expect(() => assertKnownTags([mk("x", "選舉, 動畫", "2026-01-01")])).not.toThrow();
+  });
+
+  it("現有文章的 tag 全在清單內", () => {
+    expect(() => assertKnownTags(posts)).not.toThrow();
+  });
+
+  it("keywords 解析，meta keywords ＝ tags ＋ keywords，且不顯示在畫面", () => {
+    const post = mk("x", "選舉", "2026-01-01", "keywords: [同票, 機率]\n");
+    expect(post.keywords).toEqual(["同票", "機率"]);
+    expect(mk("y", "選舉", "2026-01-01").keywords).toEqual([]);
+    const html = renderPostPage(post, [post], pub);
+    expect(html).toContain('<meta name="keywords" content="選舉, 同票, 機率" />');
+    expect(html).not.toMatch(/<span[^>]*>同票/);
+    expect(ldGraph(html).find((n) => n["@type"] === "BlogPosting")?.keywords).toBe("選舉, 同票, 機率");
+  });
+
+  it("麵包屑的 tag 是連到 tag 頁的連結", () => {
+    const post = mk("x", "選舉, 氣象與水文", "2026-01-01");
+    const html = renderPostPage(post, [post], pub);
+    expect(html).toContain('<a class="blog-tag" href="/blog/tag/election/">#選舉</a>');
+    expect(html).toContain('<a class="blog-tag" href="/blog/tag/weather-water/">#氣象與水文</a>');
+    expect(html).not.toContain('<span class="blog-tag">');
+  });
+
+  const list = [mk("c", "動畫", "2026-03-01"), mk("b", "動畫, 選舉", "2026-02-01"), mk("a", "選舉", "2026-01-01")];
+
+  it("tag 頁：h1、篇數、卡片、麵包屑、canonical；只列該 tag 的文章（新到舊）", () => {
+    const tag = tagByName("動畫")!;
+    const html = renderTagPage(tag, list);
+    expect(html).toContain("<h1>#動畫</h1>");
+    expect(html).toContain(`${tag.description}共 2 篇。`);
+    expect(html).toContain('<a href="/blog/tag/">標籤</a>');
+    expect(html).toContain(`<link rel="canonical" href="${ORIGIN}/blog/tag/animation/" />`);
+    expect(html.indexOf('href="/blog/c/"')).toBeGreaterThan(0);
+    expect(html.indexOf('href="/blog/c/"')).toBeLessThan(html.indexOf('href="/blog/b/"'));
+    expect(html).not.toContain('href="/blog/a/"');
+    expect((html.match(/class="blog-card"/g) ?? []).length).toBe(2);
+    expect(ldGraph(html).some((n) => n["@type"] === "CollectionPage")).toBe(true);
+  });
+
+  it("總覽頁：只列有文章的 tag、依清單順序、含篇數與說明；頂部列有「標籤」", () => {
+    expect(activeTags(list).map((t) => t.name)).toEqual(["選舉", "動畫"]);
+    const html = renderTagIndexPage(list);
+    expect(html).toContain("<h1>標籤</h1>");
+    expect(html.indexOf("#選舉")).toBeLessThan(html.indexOf("#動畫"));
+    expect(html).toContain("2 篇");
+    expect(html).toContain('href="/blog/tag/animation/"');
+    expect(html).not.toContain("#日本雪季");
+    expect(html).toContain('<a href="/blog/">文章</a><a href="/blog/tag/">標籤</a>');
+  });
+
+  it("seriesLike 側欄：≥2 篇才出現、由舊到新、本篇 aria-current 不連結；非 seriesLike 不出現", () => {
+    const one = [mk("s1", "日本雪季", "2026-02-01")];
+    expect(renderPostPage(one[0]!, one, pub)).not.toContain("系列：日本雪季");
+    const snow = [mk("s3", "日本雪季", "2026-03-01"), mk("s2", "日本雪季, 動畫", "2026-02-01"), mk("s1", "日本雪季", "2026-01-01")];
+    const html = renderPostPage(snow[1]!, snow, pub);
+    expect(html).toContain("系列：日本雪季");
+    const block = /系列：日本雪季<\/p>\s*<ol class="blog-series">([\s\S]*?)<\/ol>/.exec(html)![1]!;
+    expect(block).toBe('<li><a href="/blog/s1/">標題s1</a></li><li aria-current="page">標題s2</li><li><a href="/blog/s3/">標題s3</a></li>');
+    // 非 seriesLike 的 tag 即使 ≥2 篇也不出現側欄
+    expect(renderPostPage(list[0]!, list, pub)).not.toContain("系列：動畫");
+  });
+
+  it("seriesLike 側欄放在既有 series 區塊之前", () => {
+    const snow = [mk("s2", "日本雪季", "2026-02-01", "series: 某系列\n"), mk("s1", "日本雪季", "2026-01-01", "series: 某系列\n")];
+    const html = renderPostPage(snow[0]!, snow, pub);
+    expect(html.indexOf("系列：日本雪季")).toBeGreaterThan(0);
+    expect(html.indexOf("系列：日本雪季")).toBeLessThan(html.indexOf("系列：某系列"));
+  });
+
+  it("slug 不可佔用 /blog/tag/", () => {
+    expect(() => mk("tag", "選舉", "2026-01-01")).toThrow(/保留路徑/);
+  });
+
+  it("總覽與每個有文章的 tag 頁都登記在 sitemap.xml", () => {
+    const sm = read("public/sitemap.xml");
+    expect(sm).toContain(`<loc>${ORIGIN}/blog/tag/</loc>`);
+    for (const t of activeTags(posts)) expect(sm).toContain(`<loc>${ORIGIN}/blog/tag/${t.slug}/</loc>`);
+    expect(read("public/llms.txt")).toContain(`${ORIGIN}/blog/tag/`);
   });
 });

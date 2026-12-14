@@ -7,7 +7,8 @@ series: 30 天地圖挑戰
 challengeDay: 5
 date: 2026-11-05
 updated: 2026-11-09
-tags: [30DayMapChallenge, 海景, 視線分析, 公路, 鐵路]
+tags: [大眾運輸, 道路, 地形]
+keywords: [30DayMapChallenge, 海景, 視線分析, 公路, 鐵路]
 cover: cover-dark.jpg
 coverLight: cover-light.jpg
 coverAlt: 深色底圖上的北海岸，台 2 線從石門沿著海岸繞到金山中角，一條發亮的藍線標出模型判定本島最長的連續公路海景

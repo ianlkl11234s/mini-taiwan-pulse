@@ -6,5 +6,8 @@ export const NO_DATA_KEYS = [
   // 第 3–7 波：保育、災害、水資源、環境、海洋、教育、防災
   "noProtectedAreas", "noGlaciers", "noLandslideEvents", "noMountainHuts", "noContaminatedSites", "noQuickClay",
   "noHydroStations", "noDams", "noWastewaterPlants", "noAquaculture", "noKindergartens", "noShelters",
+  // 補洞（2026-12-12）：同概念的次要來源
+  "noPorts", "noFairways", "noNavLights", "noOffshoreWindAreas", "noMaritimeBoundaries", "noWaterQualityStations", "noIndustrialSites",
+  "noFloodProtection", "noOutdoorAreas", "noSalmonFjords", "noIncomeMedian", "noHousingPrice", "noHousingStarts", "noCentrality",
 ] as const;
 export type NoDataKey = (typeof NO_DATA_KEYS)[number];

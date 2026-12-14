@@ -100,6 +100,21 @@ function pointPaintBase(spec: PhLayerSpec<string>, part: PhPart, isDark: boolean
   const op = clamp01(opacity);
   const def = opacityDefault(spec.key, 0.85);
   const base = { "circle-radius": pointRadiusExpr(spec, part, scale), "circle-color": phColorExpr(spec, part), "circle-opacity": op, ...pointStrokePaint(isDark, op / def) };
+  if (part.lowZoomPoint && !part.hollow && !part.ring) {
+    const lz = part.lowZoomPoint;
+    const ramp = (low: unknown, full: unknown): Expr => ["interpolate", ["linear"], ["zoom"], lz.zoom[0], low, lz.zoom[1], full];
+    const byCat = Object.entries(lz.radiusByCat ?? {});
+    const factor = byCat.length ? ["match", part.cat.expr, ...byCat.flat(), lz.radius] : lz.radius;
+    return {
+      ...base,
+      "circle-radius": ramp(["*", base["circle-radius"], factor], base["circle-radius"]),
+      "circle-opacity": ramp(op * lz.opacity, op),
+      "circle-stroke-opacity": ramp(base["circle-stroke-opacity"] * lz.stroke, base["circle-stroke-opacity"]),
+    };
+  }
+  if (part.largeOnTop) {
+    return { ...base, "circle-opacity": op * part.largeOnTop.fillOpacity, "circle-stroke-color": phColorExpr(spec, part), "circle-stroke-width": 1.5, "circle-stroke-opacity": op };
+  }
   if (part.hollow) {
     // 空心＝填色透明、外框用類別色（第 3–9 波：OSM 補缺、DOT 近似座標、里程牌）
     const when = part.hollow.when ?? true;
@@ -162,7 +177,7 @@ export function usePhDataLayer(mapRef: MapRef, spec: PhLayerSpec<string>, visibl
       if (part.geom === "point") {
         builds.push({
           id: part.id,
-          layer: () => ({ id: part.id, type: "circle", ...base, layout: { visibility: "none", ...(part.size ? { "circle-sort-key": ["-", 0, ["to-number", ["get", part.size.prop], 0]] } : {}) },
+          layer: () => ({ id: part.id, type: "circle", ...base, layout: { visibility: "none", ...(part.size ? { "circle-sort-key": part.largeOnTop ? ["to-number", ["get", part.size.prop], 0] : ["-", 0, ["to-number", ["get", part.size.prop], 0]] } : {}) },
             paint: pointPaint(spec, part, isDark, opacity, scale, colorOverride) } as unknown as AnyLayer),
           update: (map) => { map.setFilter(part.id, (filter ?? null) as any); setPaint(map, part.id, pointPaint(spec, part, isDark, opacity, scale, colorOverride)); },
         });
@@ -179,12 +194,12 @@ export function usePhDataLayer(mapRef: MapRef, spec: PhLayerSpec<string>, visibl
         });
         if (part.lowZoomHalo) {
           const haloId = `${part.id}-halo`;
-          const { maxzoom } = part.lowZoomHalo;
+          const { maxzoom, width = [7, 3], blur = [4, 1.5], opacity: haloOpacity = 1 } = part.lowZoomHalo;
           const haloPaint = () => ({
             "line-color": phColorExpr(spec, part),
-            "line-width": ["interpolate", ["linear"], ["zoom"], 5, 7, maxzoom, 3],
-            "line-blur": ["interpolate", ["linear"], ["zoom"], 5, 4, maxzoom, 1.5],
-            "line-opacity": clamp01(opacity),
+            "line-width": ["interpolate", ["linear"], ["zoom"], 5, width[0], maxzoom, width[1]],
+            "line-blur": ["interpolate", ["linear"], ["zoom"], 5, blur[0], maxzoom, blur[1]],
+            "line-opacity": clamp01(opacity) * haloOpacity,
           });
           builds.push({
             id: haloId,

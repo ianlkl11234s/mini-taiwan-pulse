@@ -12,12 +12,13 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { join, resolve } from "node:path";
 import { Marked, type Tokens } from "marked";
 import { BLOG_TOPICS, topicById, type BlogTopic } from "./topics";
+import { BLOG_TAGS, tagByName, type BlogTag } from "./tags";
 import { MAP_CHALLENGE_DAYS, MAP_CHALLENGE_PATH, MAP_CHALLENGE_SERIES, MAP_CHALLENGE_SITE, MAP_CHALLENGE_YEAR, challengeDayInfo } from "./mapChallenge";
 
 export const BLOG_ORIGIN = "https://mini-taiwan-pulse.itsmigu.com";
 export const BLOG_NAME = "Pulse 筆記";
 /** /blog/ 底下非文章的固定路徑；文章 slug 不可使用 */
-const RESERVED_SLUGS = new Set(["about", "feed", "blog", "30daymapchallenge"]);
+const RESERVED_SLUGS = new Set(["about", "feed", "blog", "30daymapchallenge", "tag"]);
 export const BLOG_DESCRIPTION = "Mini Taiwan Pulse 的開發筆記：台灣軌道、航班、船舶與開放資料怎麼變成一張即時地圖。";
 export const BLOG_AUTHOR = {
   name: "Migu",
@@ -33,7 +34,10 @@ export interface BlogPost {
   description: string;
   date: string;
   updated: string;
+  /** 固定清單內的 tag 名稱（src/blog/tags.ts），會顯示並連到 tag 頁；清單外會讓建置失敗 */
   tags: string[];
+  /** 只進 meta keywords／JSON-LD 的自由詞，不顯示、不產生頁面 */
+  keywords: string[];
   series?: string;
   cover?: string;
   coverLight?: string;
@@ -102,6 +106,7 @@ export function toPost(source: string): BlogPost {
     date,
     updated: str(data, "updated", false) || date,
     tags: list("tags"),
+    keywords: list("keywords"),
     series: str(data, "series", false) || undefined,
     cover: str(data, "cover", false) || undefined,
     coverLight: str(data, "coverLight", false) || undefined,
@@ -258,7 +263,7 @@ function formatDate(d: string): string {
   return `${y} 年 ${Number(m)} 月 ${Number(day)} 日`;
 }
 
-function head(opts: { title: string; description: string; canonical: string; ogType: string; image?: string; jsonLd: unknown }): string {
+function head(opts: { title: string; description: string; canonical: string; ogType: string; image?: string; keywords?: string[]; jsonLd: unknown }): string {
   const image = opts.image ? `${BLOG_ORIGIN}${opts.image}` : undefined;
   return `<!doctype html>
 <html lang="zh-TW" class="blog-theme--dark">
@@ -266,7 +271,8 @@ function head(opts: { title: string; description: string; canonical: string; ogT
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${escapeHtml(opts.title)}</title>
-    <meta name="description" content="${escapeHtml(opts.description)}" />
+    <meta name="description" content="${escapeHtml(opts.description)}" />${opts.keywords?.length ? `
+    <meta name="keywords" content="${escapeHtml(opts.keywords.join(", "))}" />` : ""}
     <link rel="canonical" href="${opts.canonical}" />
     <meta name="color-scheme" content="dark light" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -297,7 +303,7 @@ function topNav(posts: BlogPost[] = []): string {
       <div class="blog-nav__inner">
         <a class="blog-nav__back" href="/?v=1&style=dark" data-map-link>← 回到地圖</a>
         <a class="blog-nav__brand" href="/blog/">${BLOG_NAME}<span>Mini Taiwan Pulse</span></a>
-        <nav class="blog-nav__links" aria-label="部落格"><a href="/blog/">文章</a>${challenge}<a href="/blog/about/">關於</a></nav>
+        <nav class="blog-nav__links" aria-label="部落格"><a href="/blog/">文章</a><a href="/blog/tag/">標籤</a>${challenge}<a href="/blog/about/">關於</a></nav>
         <button class="blog-nav__theme" type="button" data-theme-toggle aria-label="切換淺色／深色">淺色</button>
       </div>
     </header>`;
@@ -345,6 +351,13 @@ function coverImgs(p: BlogPost, cls = ""): string {
   if (!p.coverLight) return `<img${cls ? ` class="${cls}"` : ""} src="${assetPath(p, p.cover)}" alt="" width="1600" height="900" loading="lazy" decoding="async">`;
   return `<img class="blog-only-dark${c}" src="${assetPath(p, p.cover)}" alt="" width="1600" height="900" loading="lazy" decoding="async">${p.coverLight ? `<img class="blog-only-light${c}" src="${assetPath(p, p.coverLight)}" alt="" width="1600" height="900" loading="lazy" decoding="async">` : ""}`;
 }
+
+/** meta keywords／JSON-LD：tags 在前、keywords 在後，去重 */
+export function postKeywords(p: Pick<BlogPost, "tags" | "keywords">): string[] {
+  return [...new Set([...p.tags, ...p.keywords])];
+}
+
+const tagPath = (t: Pick<BlogTag, "slug">) => `/blog/tag/${t.slug}/`;
 
 function postCard(p: BlogPost): string {
   const topic = topicById(p.topic)!;
@@ -403,7 +416,7 @@ export function renderPostPage(post: BlogPost, posts: BlogPost[], publicDir: str
       mainEntityOfPage: url,
       articleSection: topic.name,
       ...(image ? { image: [`${BLOG_ORIGIN}${image}`] } : {}),
-      keywords: post.tags.join(", "),
+      keywords: postKeywords(post).join(", "),
       author: { "@id": `${BLOG_ORIGIN}/#author` },
       publisher: { "@id": `${BLOG_ORIGIN}/#author` },
       isPartOf: { "@id": `${BLOG_ORIGIN}/blog/#blog` },
@@ -433,6 +446,18 @@ export function renderPostPage(post: BlogPost, posts: BlogPost[], publicDir: str
             <ol class="blog-series">${seriesPosts.map((p) => (p.slug === post.slug ? `<li aria-current="page">${escapeHtml(p.title)}</li>` : `<li><a href="${postPath(p)}">${escapeHtml(p.title)}</a></li>`)).join("")}</ol>
           </div>`
     : "";
+  // seriesLike tag：同 tag ≥2 篇才出現，依發布日由舊到新
+  const tagSeries = post.tags
+    .map((name) => tagByName(name))
+    .filter((t): t is BlogTag => !!t?.seriesLike)
+    .map((t) => ({ tag: t, list: posts.filter((p) => p.tags.includes(t.name)).sort((a, b) => a.date.localeCompare(b.date) || a.slug.localeCompare(b.slug)) }))
+    .filter(({ list }) => list.length > 1)
+    .map(({ tag, list }) => `
+          <div class="blog-side__block">
+            <p class="blog-side__title">系列：${escapeHtml(tag.name)}</p>
+            <ol class="blog-series">${list.map((p) => (p.slug === post.slug ? `<li aria-current="page">${escapeHtml(p.title)}</li>` : `<li><a href="${postPath(p)}">${escapeHtml(p.title)}</a></li>`)).join("")}</ol>
+          </div>`)
+    .join("");
   const dayInfo = post.challengeDay ? challengeDayInfo(post.challengeDay) : undefined;
   const challengeBlock = dayInfo
     ? `
@@ -464,21 +489,21 @@ export function renderPostPage(post: BlogPost, posts: BlogPost[], publicDir: str
           </ul>
         </section>`
     : "";
-  return `${head({ title: `${post.title}｜${BLOG_NAME}`, description: post.description, canonical: url, ogType: "article", image, jsonLd: { "@context": "https://schema.org", "@graph": graph } })}
+  return `${head({ title: `${post.title}｜${BLOG_NAME}`, description: post.description, canonical: url, ogType: "article", image, keywords: postKeywords(post), jsonLd: { "@context": "https://schema.org", "@graph": graph } })}
   <body class="blog">${topNav(posts)}
     <main class="blog-main blog-main--post">
       <aside class="blog-side" aria-label="本文目錄">
         <details class="blog-side__toc" open>
           <summary>本文目錄</summary>
           <ol data-toc>${tocList}</ol>
-        </details>${series}${challengeBlock}
+        </details>${tagSeries}${series}${challengeBlock}
         <div class="blog-side__block blog-side__share">
           <p class="blog-side__title">分享</p>
           ${shareLinks(post)}
         </div>
       </aside>
       <article class="blog-article">
-        <nav class="blog-crumb" aria-label="麵包屑"><a href="/blog/">${BLOG_NAME}</a><span aria-hidden="true">/</span><a href="/blog/${topic.id}/">${escapeHtml(topic.name)}</a>${post.tags.map((t) => `<span class="blog-tag">${escapeHtml(t)}</span>`).join("")}</nav>
+        <nav class="blog-crumb" aria-label="麵包屑"><a href="/blog/">${BLOG_NAME}</a><span aria-hidden="true">/</span><a href="/blog/${topic.id}/">${escapeHtml(topic.name)}</a>${post.tags.map((t) => { const def = tagByName(t); return def ? `<a class="blog-tag" href="${tagPath(def)}">#${escapeHtml(def.name)}</a>` : `<span class="blog-tag">#${escapeHtml(t)}</span>`; }).join("")}</nav>
         <h1>${escapeHtml(post.title)}</h1>
         <p class="blog-byline">
           <a class="blog-byline__name" href="/blog/about/">${BLOG_AUTHOR.name}</a>
@@ -602,6 +627,108 @@ export function renderTopicPage(topic: BlogTopic, posts: BlogPost[]): string {
         <p class="blog-listing__lead">${escapeHtml(topic.description)}</p>
         ${topicTabs(topic.id, activeTopics(posts))}
         <ul class="blog-cards blog-cards--grid">${list.map(postCard).join("")}
+        </ul>
+      </div>
+    </main>${footer()}
+  </body>
+</html>
+`;
+}
+
+/** 有文章的 tag，依 BLOG_TAGS 順序。 */
+export function activeTags(posts: BlogPost[]): BlogTag[] {
+  return BLOG_TAGS.filter((t) => posts.some((p) => p.tags.includes(t.name)));
+}
+
+/** 文章用了清單外的 tag 就丟錯（建置失敗），避免 tag 愈長愈亂 */
+export function assertKnownTags(posts: BlogPost[]): void {
+  const bad: string[] = [];
+  for (const p of posts) for (const t of p.tags) if (!tagByName(t)) bad.push(`${p.slug}：「${t}」`);
+  if (bad.length) {
+    throw new Error(`[blog] 未登記的 tag：\n  ${bad.join("\n  ")}\n先看 src/blog/tags.ts 有沒有相近的，真的需要才新增（只出現一次的詞請放 keywords:）`);
+  }
+}
+
+export function renderTagPage(tag: BlogTag, posts: BlogPost[]): string {
+  const url = `${BLOG_ORIGIN}${tagPath(tag)}`;
+  const list = posts.filter((p) => p.tags.includes(tag.name));
+  const lead = `${tag.description}共 ${list.length} 篇。`;
+  const ld = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        name: `#${tag.name}｜${BLOG_NAME}`,
+        description: lead,
+        url,
+        inLanguage: "zh-Hant-TW",
+        isPartOf: { "@id": `${BLOG_ORIGIN}/blog/#blog` },
+        hasPart: list.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: postUrl(p), datePublished: p.date })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: BLOG_NAME, item: `${BLOG_ORIGIN}/blog/` },
+          { "@type": "ListItem", position: 2, name: "標籤", item: `${BLOG_ORIGIN}/blog/tag/` },
+          { "@type": "ListItem", position: 3, name: `#${tag.name}`, item: url },
+        ],
+      },
+    ],
+  };
+  return `${head({ title: `#${tag.name}｜${BLOG_NAME}`, description: lead, canonical: url, ogType: "website", image: list[0]?.cover ? assetPath(list[0], list[0].cover) : undefined, jsonLd: ld })}
+  <body class="blog">${topNav(posts)}
+    <main class="blog-main blog-main--wide">
+      <div class="blog-listing">
+        <nav class="blog-crumb" aria-label="麵包屑"><a href="/blog/">${BLOG_NAME}</a><span aria-hidden="true">/</span><a href="/blog/tag/">標籤</a></nav>
+        <h1>#${escapeHtml(tag.name)}</h1>
+        <p class="blog-listing__lead">${escapeHtml(lead)}</p>
+        <ul class="blog-cards blog-cards--grid">${list.map(postCard).join("")}
+        </ul>
+      </div>
+    </main>${footer()}
+  </body>
+</html>
+`;
+}
+
+export function renderTagIndexPage(posts: BlogPost[]): string {
+  const url = `${BLOG_ORIGIN}/blog/tag/`;
+  const tags = activeTags(posts);
+  const count = (t: BlogTag) => posts.filter((p) => p.tags.includes(t.name)).length;
+  const description = "Pulse 筆記的所有標籤，點進去看同一個標籤的文章。";
+  const ld = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        name: `標籤｜${BLOG_NAME}`,
+        description,
+        url,
+        inLanguage: "zh-Hant-TW",
+        isPartOf: { "@id": `${BLOG_ORIGIN}/blog/#blog` },
+        hasPart: tags.map((t) => ({ "@type": "CollectionPage", name: `#${t.name}`, url: `${BLOG_ORIGIN}${tagPath(t)}` })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: BLOG_NAME, item: `${BLOG_ORIGIN}/blog/` },
+          { "@type": "ListItem", position: 2, name: "標籤", item: url },
+        ],
+      },
+    ],
+  };
+  const items = tags
+    .map((t) => `
+          <li><a href="${tagPath(t)}"><span class="blog-taglist__name">#${escapeHtml(t.name)}</span><span class="blog-taglist__count">${count(t)} 篇</span><span class="blog-taglist__desc">${escapeHtml(t.description)}</span></a></li>`)
+    .join("");
+  return `${head({ title: `標籤｜${BLOG_NAME}`, description, canonical: url, ogType: "website", jsonLd: ld })}
+  <body class="blog">${topNav(posts)}
+    <main class="blog-main blog-main--wide">
+      <div class="blog-listing">
+        <nav class="blog-crumb" aria-label="麵包屑"><a href="/blog/">${BLOG_NAME}</a><span aria-hidden="true">/</span><span>標籤</span></nav>
+        <h1>標籤</h1>
+        <p class="blog-listing__lead">${description}</p>
+        <ul class="blog-taglist">${items}
         </ul>
       </div>
     </main>${footer()}
@@ -803,6 +930,7 @@ export function generateBlog(root: string, warn: (msg: string) => void = console
   const outDir = resolve(root, "blog");
   const publicDir = resolve(root, "public");
   const posts = loadPosts(resolve(root, "content/blog"));
+  assertKnownTags(posts);
   rmSync(outDir, { recursive: true, force: true });
   if (!posts.length) return {};
   const inputs: Record<string, string> = {};
@@ -814,6 +942,8 @@ export function generateBlog(root: string, warn: (msg: string) => void = console
   };
   for (const post of posts) write(`blog-${post.slug}`, post.slug, renderPostPage(post, posts, publicDir, warn));
   for (const topic of activeTopics(posts)) write(`blog-topic-${topic.id}`, topic.id, renderTopicPage(topic, posts));
+  for (const tag of activeTags(posts)) write(`blog-tag-${tag.slug}`, `tag/${tag.slug}`, renderTagPage(tag, posts));
+  write("blog-tag-index", "tag", renderTagIndexPage(posts));
   if (hasChallenge(posts)) write("blog-challenge", "30daymapchallenge", renderChallengePage(posts));
   write("blog-about", "about", renderAboutPage(posts));
   write("blog-index", "", renderIndexPage(posts));

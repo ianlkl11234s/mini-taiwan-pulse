@@ -1,7 +1,7 @@
 // 瑞士國家包：hosts.tsx（2026-12-01；比照愛沙尼亞國家包）。
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
 import type { LayerHookEntry } from "../../layers/layerHookRegistry";
-import { ChAdminBoundariesHost, ChAirQualityStationsHost, ChAirportsHost, ChAmphibianSitesHost, ChAvalancheAccidentsHost, ChBathingWaterHost, ChContaminatedSitesHost, ChDamsHost, ChDryMeadowsHost, ChEarthquakesHost, ChFloodplainsHost, ChFuelStationsHost, ChGasPipelinesHost, ChGlaciersHost, ChGroundwaterProtectionHost, ChHazardIndicationHost, ChHydroStationsHost, ChImisStationsHost, ChIncineratorsHost, ChLandscapesBlnHost, ChMainRoadsHost, ChMajorAccidentHost, ChMoorsHost, ChNuclearHost, ChParksHost, ChPopulationHost, ChPowerGridHost, ChPowerPlantsHost, ChRailwaysHost, ChRamsarHost, ChRenewablesHost, ChRiversHost, ChSeismicZonesHost, ChThermalNetworksHost, ChTransitStopsHost, ChWastewaterPlantsHost, ChWaterFacilitiesHost, ChWeatherStationsHost, ChWildlifeReservesHost } from "./switzerlandHosts";
+import { ChAdminBoundariesHost, ChAirQualityStationsHost, ChAirportsHost, ChAmphibianRoadsHost, ChAmphibianSitesHost, ChAvalancheAccidentsHost, ChBathingWaterHost, ChContaminatedMilitaryHost, ChContaminatedSitesHost, ChContaminatedTransportHost, ChCycleRoutesHost, ChDamsHost, ChDeepGeothermalHost, ChDroneZonesHost, ChDryMeadowsHost, ChEarthquakesHost, ChFloodplainsHost, ChFuelStationsHost, ChGasPipelinesHost, ChGaugingStationsHost, ChGlaciersHost, ChGroundwaterBodiesHost, ChGroundwaterProtectionHost, ChGroundwaterStationsHost, ChHarboursOsmHost, ChHazardIndicationHost, ChHikingRoutesHost, ChHistoricEarthquakesHost, ChHydroStationsHost, ChImisStationsHost, ChIncineratorsHost, ChLandscapesBlnHost, ChLeisureFacilitiesHost, ChMainRoadsHost, ChMajorAccidentHost, ChMoorsHost, ChNaturalEventsHost, ChNaturalSightsHost, ChNavMarksOsmHost, ChNuclearHost, ChParksHost, ChPopulationHost, ChPowerGridHost, ChPowerPlantsHost, ChProNaturaHost, ChRailwaysHost, ChRamsarHost, ChRenewablesHost, ChRhineWaterwayHost, ChRiversHost, ChSeismicZonesHost, ChSharedMobilityHost, ChShippingLinesHost, ChThermalNetworksHost, ChThermalWatersHost, ChTransitStopsHost, ChUnescoNatureHost, ChWastewaterPlantsHost, ChWaterFacilitiesHost, ChWeatherStationsHost, ChWildlifeNetworkHost, ChWildlifeReservesHost, ChWildlifeRestZonesHost, ChWindPotentialHost } from "./switzerlandHosts";
 
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("CH", n)。 */
 export const CH_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry[]>> = {
@@ -46,6 +46,32 @@ export const CH_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry
   { id: "useChDryMeadowsLayer", keys: ["chDryMeadows"], Host: ChDryMeadowsHost },
   { id: "useChLandscapesBlnLayer", keys: ["chLandscapesBln"], Host: ChLandscapesBlnHost },
   { id: "useChRamsarLayer", keys: ["chRamsar"], Host: ChRamsarHost },
+  // 補洞（2026-12-14，25 層）
+  { id: "useChRhineWaterwayLayer", keys: ["chRhineWaterway"], Host: ChRhineWaterwayHost },
+  { id: "useChShippingLinesLayer", keys: ["chShippingLines"], Host: ChShippingLinesHost },
+  { id: "useChHarboursOsmLayer", keys: ["chHarboursOsm"], Host: ChHarboursOsmHost },
+  { id: "useChNavMarksOsmLayer", keys: ["chNavMarksOsm"], Host: ChNavMarksOsmHost },
+  { id: "useChSharedMobilityLayer", keys: ["chSharedMobility"], Host: ChSharedMobilityHost },
+  { id: "useChCycleRoutesLayer", keys: ["chCycleRoutes"], Host: ChCycleRoutesHost },
+  { id: "useChHikingRoutesLayer", keys: ["chHikingRoutes"], Host: ChHikingRoutesHost },
+  { id: "useChDroneZonesLayer", keys: ["chDroneZones"], Host: ChDroneZonesHost },
+  { id: "useChLeisureFacilitiesLayer", keys: ["chLeisureFacilities"], Host: ChLeisureFacilitiesHost },
+  { id: "useChNaturalSightsLayer", keys: ["chNaturalSights"], Host: ChNaturalSightsHost },
+  { id: "useChUnescoNatureLayer", keys: ["chUnescoNature"], Host: ChUnescoNatureHost },
+  { id: "useChThermalWatersLayer", keys: ["chThermalWaters"], Host: ChThermalWatersHost },
+  { id: "useChHistoricEarthquakesLayer", keys: ["chHistoricEarthquakes"], Host: ChHistoricEarthquakesHost },
+  { id: "useChNaturalEventsLayer", keys: ["chNaturalEvents"], Host: ChNaturalEventsHost },
+  { id: "useChDeepGeothermalLayer", keys: ["chDeepGeothermal"], Host: ChDeepGeothermalHost },
+  { id: "useChWindPotentialLayer", keys: ["chWindPotential"], Host: ChWindPotentialHost },
+  { id: "useChGaugingStationsLayer", keys: ["chGaugingStations"], Host: ChGaugingStationsHost },
+  { id: "useChGroundwaterStationsLayer", keys: ["chGroundwaterStations"], Host: ChGroundwaterStationsHost },
+  { id: "useChGroundwaterBodiesLayer", keys: ["chGroundwaterBodies"], Host: ChGroundwaterBodiesHost },
+  { id: "useChContaminatedTransportLayer", keys: ["chContaminatedTransport"], Host: ChContaminatedTransportHost },
+  { id: "useChContaminatedMilitaryLayer", keys: ["chContaminatedMilitary"], Host: ChContaminatedMilitaryHost },
+  { id: "useChWildlifeRestZonesLayer", keys: ["chWildlifeRestZones"], Host: ChWildlifeRestZonesHost },
+  { id: "useChProNaturaLayer", keys: ["chProNatura"], Host: ChProNaturaHost },
+  { id: "useChWildlifeNetworkLayer", keys: ["chWildlifeNetwork"], Host: ChWildlifeNetworkHost },
+  { id: "useChAmphibianRoadsLayer", keys: ["chAmphibianRoads"], Host: ChAmphibianRoadsHost },
   ],
   // <codemod:append CH_PACK_HOST_SLOTS>
 };

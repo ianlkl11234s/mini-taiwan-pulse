@@ -6,7 +6,8 @@ topic: analysis
 series: 30 天地圖挑戰
 challengeDay: 28
 date: 2026-12-09
-tags: [30DayMapChallenge, 公害陳情, 噪音, 空氣污染, 六角網格]
+tags: [六角網格, 環境與公害]
+keywords: [30DayMapChallenge, 公害陳情, 噪音, 空氣污染]
 cover: cover.jpg
 coverAlt: 雙北的兩張六角網格地圖並排，左圖「吵」以紅色格子為主，集中在臺北車站、板橋、新店一帶，右圖「煙霧」幾乎都是淺藍色格子
 threads:

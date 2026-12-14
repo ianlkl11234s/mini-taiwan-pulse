@@ -667,6 +667,26 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     "基礎建設",
     "動物福利",
   ],
+  MT: [
+    // 馬爾他（2026-12-12 第 0–8 波；title 沿用台灣主題中文短名，比照丹麥）
+    "底圖",
+    "人口社經",
+    "交通",
+    "能源",
+    "水資源",
+    "海洋",
+    "災害",
+    "環境氣候",
+    "自然保育",
+    "教育",
+    "醫療",
+    "社福長照",
+    "執法治安",
+    "文化",
+    "運動休閒",
+    "廢棄物",
+    "基礎建設",
+  ],
   DK: [
     // 丹麥（2026-12-05 第 0–11 波；title 沿用台灣主題中文短名，比照芬蘭）
     "底圖",
@@ -1952,6 +1972,7 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("highwayDisasterHistory"),
           fromManifest("landslideAnnual"),
           fromManifest("landslideEventCatalog"),
+          fromManifest("largeLandslideSites"),
           fromManifest("swcbDisasterPhotoPoints"),
         ],
       },
@@ -2873,10 +2894,10 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "JP",
     defaultCollapsed: true,
     groups: [
-      { title: "場站", layers: [fromManifest("jpStations"), fromManifest("jpBusStops")] },
+      { title: "場站", layers: [fromManifest("jpStations"), fromManifest("jpBusStops"), fromManifest("jpHighwayBusStops"), fromManifest("jpSharedBikes")] },
       { title: "歷史軌跡", layers: [fromManifest("jpHistoricalFlightTrails")] },
-      { title: "路網", layers: [fromManifest("jpRailways"), fromManifest("jpExpressways"), fromManifest("jpMajorRoads"), fromManifest("jpMunicipalRoads")] },
-      { title: "樞紐節點", layers: [fromManifest("jpAirports")] },
+      { title: "路網", layers: [fromManifest("jpRailways"), fromManifest("jpExpressways"), fromManifest("jpMajorRoads"), fromManifest("jpMunicipalRoads"), fromManifest("jpFerryOsm")] },
+      { title: "樞紐節點", layers: [fromManifest("jpAirports"), fromManifest("jpPortsGsi"), fromManifest("jpPortBerths"), fromManifest("jpNavMarks")] },
     ],
   },
   {
@@ -2963,9 +2984,9 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "地震 / 斷層", layers: [fromManifest("jmaQuakes")] },
       { title: "火山", layers: [fromManifest("jmaVolcanoes")] },
       { title: "雷暴", layers: [fromManifest("jmaLightning")] },
-      { title: "崩塌 Landslide", layers: [fromManifest("jpLandslideWarningAreas"), fromManifest("jmaRiskLand"), fromManifest("jmaAnaRiskLandHours")] },
+      { title: "崩塌 Landslide", layers: [fromManifest("jpLandslideWarningAreas"), fromManifest("jpLandslidePrevention"), fromManifest("jpSteepSlope"), fromManifest("jpDisasterRisk"), fromManifest("jmaRiskLand"), fromManifest("jmaAnaRiskLandHours")] },
       { title: "淹水 Flooding", layers: [
-        fromManifest("jpWaterFloodHazard"), fromManifest("jpInlandFloodAreas"), fromManifest("jmaRiskFlood"), fromManifest("jmaRiskInund"), fromManifest("jmaAnaRiskInundHours"),
+        fromManifest("jpWaterFloodHazard"), fromManifest("jpInlandFloodAreas"), fromManifest("jpTsunamiHazard"), fromManifest("jpStormSurgeHazard"), fromManifest("jmaRiskFlood"), fromManifest("jmaRiskInund"), fromManifest("jmaAnaRiskInundHours"),
       ] },
       { title: "避難設施", layers: [fromManifest("jpEvacuationSites")] },
     ],
@@ -4475,7 +4496,7 @@ const THEME_CATALOG: ThemeDef[] = [
   },
 
   // ───────────────────────────────────────────────────────────────
-  // 🇳🇴 挪威（2026-12-01 第 0、1、3–7 波，25 層；本土 15 郡、357 市鎮，Svalbard、Jan Mayen 不含）
+  // 🇳🇴 挪威（2026-12-01 第 0、1、3–7 波，25 層；12-13 補同概念次要來源 14 層，共 39 層；本土 15 郡、357 市鎮，Svalbard、Jan Mayen 不含）
   // ───────────────────────────────────────────────────────────────
   {
     title: "底圖",
@@ -4491,6 +4512,9 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "人口分布", layers: [fromManifest("noPopulation")] },
+      { title: "所得", layers: [fromManifest("noIncomeMedian")] },
+      { title: "住宅", layers: [fromManifest("noHousingPrice"), fromManifest("noHousingStarts")] },
+      { title: "城鄉", layers: [fromManifest("noCentrality")] },
     ],
   },
   {
@@ -4499,7 +4523,8 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "場站", layers: [fromManifest("noTransitStops")] },
-      { title: "機場與港口", layers: [fromManifest("noAirports")] },
+      { title: "機場與港口", layers: [fromManifest("noAirports"), fromManifest("noPorts")] },
+      { title: "航道", layers: [fromManifest("noFairways"), fromManifest("noNavLights")] },
       { title: "鐵路", layers: [fromManifest("noRailways")] },
       { title: "公路", layers: [fromManifest("noMajorRoads")] },
     ],
@@ -4511,7 +4536,7 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "電力 · 廠", layers: [fromManifest("noHydropower")] },
       { title: "電網", layers: [fromManifest("noPowerGrid")] },
-      { title: "再生能源", layers: [fromManifest("noWindPower")] },
+      { title: "再生能源", layers: [fromManifest("noWindPower"), fromManifest("noOffshoreWindAreas")] },
       { title: "石化 · 油氣", layers: [fromManifest("noPetroleum")] },
       { title: "加油站", layers: [fromManifest("noFuelCharging")] },
     ],
@@ -4548,9 +4573,9 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "NO",
     defaultCollapsed: true,
     groups: [
-      { title: "水利設施", layers: [fromManifest("noDams")] },
+      { title: "水利設施", layers: [fromManifest("noDams"), fromManifest("noFloodProtection")] },
       { title: "水文測站", layers: [fromManifest("noHydroStations")] },
-      { title: "水質與污水", layers: [fromManifest("noWastewaterPlants")] },
+      { title: "水質與污水", layers: [fromManifest("noWastewaterPlants"), fromManifest("noWaterQualityStations")] },
     ],
   },
   {
@@ -4568,6 +4593,7 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "永凍土與冰川", layers: [fromManifest("noGlaciers")] },
       { title: "土壤地下水", layers: [fromManifest("noContaminatedSites")] },
+      { title: "工業污染源", layers: [fromManifest("noIndustrialSites")] },
     ],
   },
   {
@@ -4575,7 +4601,8 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "NO",
     defaultCollapsed: true,
     groups: [
-      { title: "水產養殖", layers: [fromManifest("noAquaculture")] },
+      { title: "水產養殖", layers: [fromManifest("noAquaculture"), fromManifest("noSalmonFjords")] },
+      { title: "海域界線", layers: [fromManifest("noMaritimeBoundaries")] },
     ],
   },
   {
@@ -4584,6 +4611,7 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "營地與山屋", layers: [fromManifest("noMountainHuts")] },
+      { title: "戶外遊憩地", layers: [fromManifest("noOutdoorAreas")] },
     ],
   },
 
@@ -4890,7 +4918,7 @@ const THEME_CATALOG: ThemeDef[] = [
   },
 
   // ───────────────────────────────────────────────────────────────
-  // 🇨🇭 瑞士（2026-12-01 第 0–5、11 波，39 層；26 州、2,110 市鎮）
+  // 🇨🇭 瑞士（2026-12-01 第 0–5、11 波，39 層；12-14 補同概念次要來源 25 層，共 64 層；26 州、2,110 市鎮）
   // ───────────────────────────────────────────────────────────────
   {
     title: "底圖",
@@ -4916,7 +4944,9 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "公車", layers: [fromManifest("chTransitStops")] },
       { title: "鐵路", layers: [fromManifest("chRailways")] },
       { title: "公路", layers: [fromManifest("chMainRoads")] },
-      { title: "機場與港口", layers: [fromManifest("chAirports")] },
+      { title: "機場與港口", layers: [fromManifest("chAirports"), fromManifest("chHarboursOsm"), fromManifest("chDroneZones")] },
+      { title: "航道", layers: [fromManifest("chRhineWaterway"), fromManifest("chShippingLines"), fromManifest("chNavMarksOsm")] },
+      { title: "共享運具", layers: [fromManifest("chSharedMobility")] },
     ],
   },
   {
@@ -4926,7 +4956,7 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "發電", layers: [fromManifest("chPowerPlants"), fromManifest("chThermalNetworks")] },
       { title: "電網", layers: [fromManifest("chPowerGrid")] },
-      { title: "再生能源", layers: [fromManifest("chRenewables")] },
+      { title: "再生能源", layers: [fromManifest("chRenewables"), fromManifest("chDeepGeothermal"), fromManifest("chWindPotential")] },
       { title: "油氣", layers: [fromManifest("chGasPipelines")] },
       { title: "加油站", layers: [fromManifest("chFuelStations")] },
     ],
@@ -4937,7 +4967,7 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "河川", layers: [fromManifest("chRivers")] },
-      { title: "水文測站", layers: [fromManifest("chHydroStations")] },
+      { title: "水文測站", layers: [fromManifest("chHydroStations"), fromManifest("chGaugingStations")] },
       { title: "水利設施", layers: [fromManifest("chDams")] },
       { title: "自來水", layers: [fromManifest("chWaterFacilities")] },
       { title: "水質與污水", layers: [fromManifest("chWastewaterPlants")] },
@@ -4948,8 +4978,8 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "CH",
     defaultCollapsed: true,
     groups: [
-      { title: "地震", layers: [fromManifest("chEarthquakes"), fromManifest("chSeismicZones")] },
-      { title: "崩塌", layers: [fromManifest("chHazardIndication")] },
+      { title: "地震", layers: [fromManifest("chEarthquakes"), fromManifest("chSeismicZones"), fromManifest("chHistoricEarthquakes")] },
+      { title: "崩塌", layers: [fromManifest("chHazardIndication"), fromManifest("chNaturalEvents")] },
       { title: "積雪", layers: [fromManifest("chAvalancheAccidents"), fromManifest("chImisStations")] },
       { title: "核安", layers: [fromManifest("chNuclear")] },
       { title: "管線與儲槽", layers: [fromManifest("chMajorAccident")] },
@@ -4961,7 +4991,7 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "永凍土與冰川", layers: [fromManifest("chGlaciers")] },
-      { title: "土壤地下水", layers: [fromManifest("chGroundwaterProtection"), fromManifest("chContaminatedSites")] },
+      { title: "土壤地下水", layers: [fromManifest("chGroundwaterProtection"), fromManifest("chContaminatedSites"), fromManifest("chGroundwaterStations"), fromManifest("chGroundwaterBodies"), fromManifest("chContaminatedTransport"), fromManifest("chContaminatedMilitary")] },
       { title: "氣象站", layers: [fromManifest("chWeatherStations")] },
       { title: "空氣品質", layers: [fromManifest("chAirQualityStations")] },
     ],
@@ -4979,7 +5009,8 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "CH",
     defaultCollapsed: true,
     groups: [
-      { title: "玩・自然", layers: [fromManifest("chBathingWater")] },
+      { title: "玩・自然", layers: [fromManifest("chBathingWater"), fromManifest("chNaturalSights"), fromManifest("chUnescoNature"), fromManifest("chThermalWaters")] },
+      { title: "戶外遊憩地", layers: [fromManifest("chCycleRoutes"), fromManifest("chHikingRoutes"), fromManifest("chLeisureFacilities")] },
     ],
   },
   {
@@ -4987,8 +5018,176 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "CH",
     defaultCollapsed: true,
     groups: [
-      { title: "保護區", layers: [fromManifest("chParks"), fromManifest("chWildlifeReserves"), fromManifest("chAmphibianSites"), fromManifest("chDryMeadows"), fromManifest("chLandscapesBln")] },
+      { title: "保護區", layers: [fromManifest("chParks"), fromManifest("chWildlifeReserves"), fromManifest("chAmphibianSites"), fromManifest("chDryMeadows"), fromManifest("chLandscapesBln"), fromManifest("chWildlifeRestZones"), fromManifest("chProNatura")] },
       { title: "濕地", layers: [fromManifest("chFloodplains"), fromManifest("chMoors"), fromManifest("chRamsar")] },
+      { title: "綠網與生態", layers: [fromManifest("chWildlifeNetwork"), fromManifest("chAmphibianRoads")] },
+    ],
+  },
+
+  // ───────────────────────────────────────────────────────────────
+  // 🇲🇹 馬爾他（2026-12-12 第 0–8 波，53 層；Malta、Gozo、Comino 三島，6 region、68 local council）
+  // ───────────────────────────────────────────────────────────────
+  {
+    title: "底圖",
+    country: "MT",
+    defaultCollapsed: true,
+    groups: [
+      { title: "行政邊界", layers: [fromManifest("mtAdminBoundaries")] },
+      { title: "地名", layers: [fromManifest("mtPlacenames")] },
+    ],
+  },
+  {
+    title: "人口社經",
+    country: "MT",
+    defaultCollapsed: true,
+    groups: [
+      { title: "人口分布", layers: [fromManifest("mtPopulation")] },
+      { title: "土地利用", layers: [fromManifest("mtLandCover")] },
+      { title: "建物", layers: [fromManifest("mtBuildingsOsm")] },
+    ],
+  },
+  {
+    title: "交通",
+    country: "MT",
+    defaultCollapsed: true,
+    groups: [
+      { title: "公路", layers: [fromManifest("mtRoadsOsm")] },
+      { title: "公車", layers: [fromManifest("mtTransitStopsOsm")] },
+      { title: "機場與港口", layers: [fromManifest("mtAirports"), fromManifest("mtFerryOsm"), fromManifest("mtHubsOsm"), fromManifest("mtPortsEmodnet")] },
+    ],
+  },
+  {
+    title: "能源",
+    country: "MT",
+    defaultCollapsed: true,
+    groups: [
+      { title: "電網", layers: [fromManifest("mtEnemaltaGrid")] },
+      { title: "電廠", layers: [fromManifest("mtPowerOsm")] },
+      { title: "再生能源", layers: [fromManifest("mtSolarOsm")] },
+      { title: "加油站", layers: [fromManifest("mtFuelOilOsm")] },
+      { title: "管線與儲槽", layers: [fromManifest("mtOffshoreOil")] },
+    ],
+  },
+  {
+    title: "水資源",
+    country: "MT",
+    defaultCollapsed: true,
+    groups: [
+      { title: "水質與污水", layers: [fromManifest("mtBathingSites"), fromManifest("mtWaterFacilities")] },
+      { title: "河川", layers: [fromManifest("mtWaterOsm")] },
+      { title: "地下水", layers: [fromManifest("mtGroundwaterMonitoring")] },
+    ],
+  },
+  {
+    title: "海洋",
+    country: "MT",
+    defaultCollapsed: true,
+    groups: [
+      { title: "漁業", layers: [fromManifest("mtFisheries"), fromManifest("mtAquaculture")] },
+      { title: "海域", layers: [fromManifest("mtBunkeringAreas"), fromManifest("mtHarbourApproach"), fromManifest("mtMsfdFacilities")] },
+      { title: "航標", layers: [fromManifest("mtSeamarksOsm")] },
+      { title: "海洋監測", layers: [fromManifest("mtMarineMonitoring"), fromManifest("mtMarinePlatforms")] },
+      { title: "海底", layers: [fromManifest("mtMeditsMaerl")] },
+    ],
+  },
+  {
+    title: "災害",
+    country: "MT",
+    defaultCollapsed: true,
+    groups: [
+      { title: "危險物品", layers: [fromManifest("mtComahSites")] },
+      { title: "淹水", layers: [fromManifest("mtFloodHazard")] },
+      { title: "野火", layers: [fromManifest("mtBurntAreas")] },
+      { title: "地震", layers: [fromManifest("mtEarthquakes")] },
+      { title: "地質", layers: [fromManifest("mtGeology")] },
+    ],
+  },
+  {
+    title: "環境氣候",
+    country: "MT",
+    defaultCollapsed: true,
+    groups: [
+      { title: "空氣品質", layers: [fromManifest("mtEnvMonitoring")] },
+      { title: "輻射", layers: [fromManifest("mtRadiationPoints")] },
+    ],
+  },
+  {
+    title: "自然保育",
+    country: "MT",
+    defaultCollapsed: true,
+    groups: [
+      { title: "海洋保育", layers: [fromManifest("mtSeabedHabitats")] },
+      { title: "保護區", layers: [fromManifest("mtProtectedAreas")] },
+      { title: "林地", layers: [fromManifest("mtTreeProtected")] },
+      { title: "棲地", layers: [fromManifest("mtHabitatsArt17"), fromManifest("mtNaturaBiotopes")] },
+      { title: "景觀", layers: [fromManifest("mtLandscapeSped")] },
+      { title: "入侵種", layers: [fromManifest("mtInvasiveSpecies")] },
+    ],
+  },
+  {
+    title: "教育",
+    country: "MT",
+    defaultCollapsed: true,
+    groups: [
+      { title: "學校", layers: [fromManifest("mtSchools")] },
+    ],
+  },
+  {
+    title: "醫療",
+    country: "MT",
+    defaultCollapsed: true,
+    groups: [
+      { title: "醫療院所", layers: [fromManifest("mtHospitalsOsm")] },
+      { title: "藥局", layers: [fromManifest("mtPharmacies")] },
+    ],
+  },
+  {
+    title: "社福長照",
+    country: "MT",
+    defaultCollapsed: true,
+    groups: [
+      { title: "長者住宿", layers: [fromManifest("mtCareOsm")] },
+    ],
+  },
+  {
+    title: "執法治安",
+    country: "MT",
+    defaultCollapsed: true,
+    groups: [
+      { title: "警政", layers: [fromManifest("mtEmergencyOsm")] },
+      { title: "消防", layers: [fromManifest("mtCpdSites")] },
+    ],
+  },
+  {
+    title: "文化",
+    country: "MT",
+    defaultCollapsed: true,
+    groups: [
+      { title: "水下文化資產", layers: [fromManifest("mtWreckZones")] },
+    ],
+  },
+  {
+    title: "運動休閒",
+    country: "MT",
+    defaultCollapsed: true,
+    groups: [
+      { title: "海域遊憩", layers: [fromManifest("mtSwimDiveZones")] },
+    ],
+  },
+  {
+    title: "廢棄物",
+    country: "MT",
+    defaultCollapsed: true,
+    groups: [
+      { title: "回收點", layers: [fromManifest("mtWasteOsm")] },
+    ],
+  },
+  {
+    title: "基礎建設",
+    country: "MT",
+    defaultCollapsed: true,
+    groups: [
+      { title: "礦場", layers: [fromManifest("mtQuarries")] },
     ],
   },
 
@@ -5330,7 +5529,7 @@ const THEME_CATALOG: ThemeDef[] = [
   },
 
   // ───────────────────────────────────────────────────────────────
-  // 🇫🇮 芬蘭（2026-12-05 第 0–8 波，48 層；本土 18 maakunta、292 kunta，奧蘭不含）
+  // 🇫🇮 芬蘭（2026-12-05 第 0–8 波，48 層；12-14 補同概念次要來源 20 層，共 68 層；本土 18 maakunta、292 kunta，奧蘭不含）
   // ───────────────────────────────────────────────────────────────
   {
     title: "底圖",
@@ -5346,7 +5545,10 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "人口分布", layers: [fromManifest("fiPopulation"), fromManifest("fiPopulationGrid")] },
+      { title: "人口動態", layers: [fromManifest("fiNetMigration")] },
       { title: "所得", layers: [fromManifest("fiPostalAreas")] },
+      { title: "勞動與就業", layers: [fromManifest("fiUnemployment")] },
+      { title: "住宅", layers: [fromManifest("fiHousingPrice"), fromManifest("fiVacantDwellings")] },
       { title: "城鄉", layers: [fromManifest("fiUrbanAreas"), fromManifest("fiUrbanRuralClass")] },
     ],
   },
@@ -5355,10 +5557,12 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "FI",
     defaultCollapsed: true,
     groups: [
-      { title: "公路", layers: [fromManifest("fiRoads")] },
+      { title: "公路", layers: [fromManifest("fiRoads"), fromManifest("fiTrafficSignals")] },
       { title: "鐵路", layers: [fromManifest("fiRailways")] },
       { title: "橋梁隧道", layers: [fromManifest("fiBridgesTunnels")] },
-      { title: "機場與港口", layers: [fromManifest("fiAirports")] },
+      { title: "場站", layers: [fromManifest("fiBusStops")] },
+      { title: "機場與港口", layers: [fromManifest("fiAirports"), fromManifest("fiPorts"), fromManifest("fiQuays"), fromManifest("fiFerriesOsm")] },
+      { title: "航道", layers: [fromManifest("fiFairways"), fromManifest("fiNavLights"), fromManifest("fiNavMarks"), fromManifest("fiWaterRestrictions")] },
     ],
   },
   {
@@ -5366,7 +5570,7 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "FI",
     defaultCollapsed: true,
     groups: [
-      { title: "電廠", layers: [fromManifest("fiPowerPlantsJrc")] },
+      { title: "電廠", layers: [fromManifest("fiPowerPlantsJrc"), fromManifest("fiPowerPlantsOsm")] },
       { title: "電網", layers: [fromManifest("fiPowerGridOsm")] },
       { title: "再生能源", layers: [fromManifest("fiWindChargingOsm"), fromManifest("fiOffshoreWind")] },
       { title: "加油站", layers: [fromManifest("fiFuelStationsOsm")] },
@@ -5381,6 +5585,8 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "自來水", layers: [fromManifest("fiWaterworksOsm")] },
       { title: "水質與污水", layers: [fromManifest("fiWastewaterPlants"), fromManifest("fiWaterMonitoring")] },
       { title: "水文測站", layers: [fromManifest("fiHydroStations")] },
+      { title: "水利設施", layers: [fromManifest("fiDamsOsm")] },
+      { title: "地下水", layers: [fromManifest("fiGroundwaterAreas")] },
       { title: "河川", layers: [fromManifest("fiRiverNetwork")] },
       { title: "水域遊憩", layers: [fromManifest("fiBathingWaters")] },
     ],
@@ -5390,7 +5596,7 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "FI",
     defaultCollapsed: true,
     groups: [
-      { title: "海域界線", layers: [fromManifest("fiMaritimeZones")] },
+      { title: "海域界線", layers: [fromManifest("fiMaritimeZones"), fromManifest("fiMaritimeTraffic")] },
       { title: "潮位站", layers: [fromManifest("fiMarineStations")] },
     ],
   },
@@ -5408,7 +5614,7 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "坡地災害", layers: [fromManifest("fiPostglacialLandslides")] },
-      { title: "地震", layers: [fromManifest("fiEarthquakes")] },
+      { title: "地震", layers: [fromManifest("fiEarthquakes"), fromManifest("fiPostglacialFaults")] },
     ],
   },
   {
@@ -5441,7 +5647,7 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "FI",
     defaultCollapsed: true,
     groups: [
-      { title: "醫療院所", layers: [fromManifest("fiHealthFacilities")] },
+      { title: "醫療院所", layers: [fromManifest("fiHealthFacilities"), fromManifest("fiMedicalOsm")] },
     ],
   },
   {
@@ -5479,6 +5685,7 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "公園", layers: [fromManifest("fiParksOsm")] },
       { title: "運動場館", layers: [fromManifest("fiSportsSites")] },
+      { title: "戶外遊憩地", layers: [fromManifest("fiOutdoorRoutes")] },
     ],
   },
   {
@@ -6548,6 +6755,26 @@ const THEME_MACRO_GROUPS: Readonly<Record<ThemeScope, Readonly<Record<string, La
     "基礎建設": "publicLife",
     "動物福利": "environment",
   },
+  MT: {
+    // 馬爾他主題 title＝台灣主題中文短名，大分類同丹麥（2026-12-12）。
+    "底圖": "baseline",
+    "人口社經": "city",
+    "交通": "city",
+    "能源": "environment",
+    "水資源": "environment",
+    "海洋": "environment",
+    "災害": "safety",
+    "環境氣候": "environment",
+    "自然保育": "environment",
+    "教育": "publicLife",
+    "醫療": "safety",
+    "社福長照": "publicLife",
+    "執法治安": "safety",
+    "文化": "publicLife",
+    "運動休閒": "publicLife",
+    "廢棄物": "environment",
+    "基礎建設": "publicLife",
+  },
   DK: {
     // 丹麥主題 title＝台灣主題中文短名，大分類同芬蘭（2026-12-05）。
     "底圖": "baseline",
@@ -7071,6 +7298,26 @@ const THEME_NAMES: Readonly<Record<ThemeScope, Readonly<Record<string, ThemeName
     "廢棄物": { zh: "廢棄物", sub: "Kierrätys" },
     "基礎建設": { zh: "基礎建設", sub: "Infrastruktuuri" },
     "動物福利": { zh: "動物福利", sub: "Eläimet" },
+  },
+  MT: {
+    // 馬爾他主題副標用英文（馬爾他官方語言之一）
+    "底圖": { zh: "底圖", sub: "Base map" },
+    "人口社經": { zh: "人口社經", sub: "Population" },
+    "交通": { zh: "交通", sub: "Transport" },
+    "能源": { zh: "能源", sub: "Energy" },
+    "水資源": { zh: "水資源", sub: "Water" },
+    "海洋": { zh: "海洋", sub: "Marine" },
+    "災害": { zh: "災害", sub: "Hazards" },
+    "環境氣候": { zh: "環境氣候", sub: "Environment" },
+    "自然保育": { zh: "自然保育", sub: "Nature" },
+    "教育": { zh: "教育", sub: "Education" },
+    "醫療": { zh: "醫療", sub: "Health" },
+    "社福長照": { zh: "社福長照", sub: "Care" },
+    "執法治安": { zh: "執法治安", sub: "Safety" },
+    "文化": { zh: "文化", sub: "Culture" },
+    "運動休閒": { zh: "運動休閒", sub: "Leisure" },
+    "廢棄物": { zh: "廢棄物", sub: "Waste" },
+    "基礎建設": { zh: "基礎建設", sub: "Infrastructure" },
   },
   DK: {
     // 丹麥主題副標用丹麥文（比照芬蘭用芬蘭文）
