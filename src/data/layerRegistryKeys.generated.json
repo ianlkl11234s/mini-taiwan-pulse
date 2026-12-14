@@ -6719,6 +6719,13 @@
   ]
  },
  {
+  "key": "krArtificialReefs",
+  "country": "KR",
+  "datasets": [
+   "kr_artificial_reefs"
+  ]
+ },
+ {
   "key": "krBicycleParking",
   "country": "KR",
   "datasets": [
@@ -6782,6 +6789,13 @@
   ]
  },
  {
+  "key": "krCoastline",
+  "country": "KR",
+  "datasets": [
+   "kr_coastline"
+  ]
+ },
+ {
   "key": "krEcologyNaturalness",
   "country": "KR",
   "datasets": [
@@ -6789,10 +6803,31 @@
   ]
  },
  {
+  "key": "krEezZones",
+  "country": "KR",
+  "datasets": [
+   "kr_eez_zones"
+  ]
+ },
+ {
   "key": "krEmergencyBells",
   "country": "KR",
   "datasets": [
    "kr_emergency_bells"
+  ]
+ },
+ {
+  "key": "krErosionShoreline",
+  "country": "KR",
+  "datasets": [
+   "kr_erosion_shoreline"
+  ]
+ },
+ {
+  "key": "krErosionZones",
+  "country": "KR",
+  "datasets": [
+   "kr_erosion_zones"
   ]
  },
  {
@@ -6817,6 +6852,13 @@
   ]
  },
  {
+  "key": "krFishingPorts",
+  "country": "KR",
+  "datasets": [
+   "kr_fishing_ports"
+  ]
+ },
+ {
   "key": "krForestOsm",
   "country": "KR",
   "datasets": [
@@ -6838,10 +6880,24 @@
   ]
  },
  {
+  "key": "krHeritageAreas",
+  "country": "KR",
+  "datasets": [
+   "kr_heritage_areas"
+  ]
+ },
+ {
   "key": "krHospitalsPharmacies",
   "country": "KR",
   "datasets": [
    "kr_hospitals_pharmacies"
+  ]
+ },
+ {
+  "key": "krHsZones",
+  "country": "KR",
+  "datasets": [
+   "kr_hs_zones"
   ]
  },
  {
@@ -6929,6 +6985,13 @@
   ]
  },
  {
+  "key": "krNpShelters",
+  "country": "KR",
+  "datasets": [
+   "kr_np_shelters"
+  ]
+ },
+ {
   "key": "krNpTrails",
   "country": "KR",
   "datasets": [
@@ -6947,6 +7010,13 @@
   "country": "KR",
   "datasets": [
    "kr_parking_lots"
+  ]
+ },
+ {
+  "key": "krPeaks100",
+  "country": "KR",
+  "datasets": [
+   "kr_mountains100"
   ]
  },
  {
@@ -7158,6 +7228,13 @@
   ]
  },
  {
+  "key": "krSurveySites",
+  "country": "KR",
+  "datasets": [
+   "kr_survey_sites"
+  ]
+ },
+ {
   "key": "krTerritorialSea",
   "country": "KR",
   "datasets": [
@@ -7169,6 +7246,13 @@
   "country": "KR",
   "datasets": [
    "kr_traditional_temples"
+  ]
+ },
+ {
+  "key": "krUlvAirspace",
+  "country": "KR",
+  "datasets": [
+   "kr_ulv_airspace"
   ]
  },
  {

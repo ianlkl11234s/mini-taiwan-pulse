@@ -1,5 +1,5 @@
 {
-  "count": 125,
+  "count": 137,
   "gisLayers": {
     "krAdminBoundaries": {
       "layers": [
@@ -20,6 +20,12 @@
         "kr-animal-hospitals-circle"
       ],
       "type": "krAnimalHospitals"
+    },
+    "krArtificialReefs": {
+      "layers": [
+        "kr-artificial-reefs-circle"
+      ],
+      "type": "krArtificialReefs"
     },
     "krBicycleParking": {
       "layers": [
@@ -76,6 +82,12 @@
       ],
       "type": "krCoastalErosionFacilities"
     },
+    "krCoastline": {
+      "layers": [
+        "kr-coastline-line"
+      ],
+      "type": "krCoastline"
+    },
     "krEcologyNaturalness": {
       "layers": [
         "kr-eco-nature-11-fill",
@@ -99,11 +111,29 @@
       ],
       "type": "krEcologyNaturalness"
     },
+    "krEezZones": {
+      "layers": [
+        "kr-eez-zones-fill"
+      ],
+      "type": "krEezZones"
+    },
     "krEmergencyBells": {
       "layers": [
         "kr-emergency-bells-circle"
       ],
       "type": "krEmergencyBells"
+    },
+    "krErosionShoreline": {
+      "layers": [
+        "kr-erosion-shoreline-line"
+      ],
+      "type": "krErosionShoreline"
+    },
+    "krErosionZones": {
+      "layers": [
+        "kr-erosion-zones-circle"
+      ],
+      "type": "krErosionZones"
     },
     "krFestivals": {
       "layers": [
@@ -123,6 +153,12 @@
       ],
       "type": "krFishingGrounds"
     },
+    "krFishingPorts": {
+      "layers": [
+        "kr-fishing-ports-circle"
+      ],
+      "type": "krFishingPorts"
+    },
     "krForestOsm": {
       "layers": [
         "kr-forest-osm-fill"
@@ -141,11 +177,30 @@
       ],
       "type": "krHeritage"
     },
+    "krHeritageAreas": {
+      "layers": [
+        "kr-heritage-areas-circle"
+      ],
+      "type": "krHeritageAreas"
+    },
+    "krHeritageAreas#2": {
+      "layers": [
+        "kr-heritage-areas-fill",
+        "kr-heritage-areas-zone-fill"
+      ],
+      "type": "krHeritageAreas"
+    },
     "krHospitalsPharmacies": {
       "layers": [
         "kr-hospitals-pharmacies-circle"
       ],
       "type": "krHospitalsPharmacies"
+    },
+    "krHsZones": {
+      "layers": [
+        "kr-hs-zones-fill"
+      ],
+      "type": "krHsZones"
     },
     "krIndustrialComplexes": {
       "layers": [
@@ -220,6 +275,12 @@
       ],
       "type": "krNpLocationSigns"
     },
+    "krNpShelters": {
+      "layers": [
+        "kr-np-shelters-circle"
+      ],
+      "type": "krNpShelters"
+    },
     "krNpTrails": {
       "layers": [
         "kr-np-trails-line"
@@ -242,6 +303,12 @@
         "kr-parking-lots-circle"
       ],
       "type": "krParkingLots"
+    },
+    "krPeaks100": {
+      "layers": [
+        "kr-peaks100-circle"
+      ],
+      "type": "krPeaks100"
     },
     "krPerformances": {
       "layers": [
@@ -438,6 +505,12 @@
       ],
       "type": "krSubstations"
     },
+    "krSurveySites": {
+      "layers": [
+        "kr-survey-sites-circle"
+      ],
+      "type": "krSurveySites"
+    },
     "krTerritorialSea": {
       "layers": [
         "kr-territorial-sea-line"
@@ -449,6 +522,18 @@
         "kr-traditional-temples-circle"
       ],
       "type": "krTraditionalTemples"
+    },
+    "krUlvAirspace": {
+      "layers": [
+        "kr-ulv-airspace-circle"
+      ],
+      "type": "krUlvAirspace"
+    },
+    "krUlvAirspace#2": {
+      "layers": [
+        "kr-ulv-airspace-fill"
+      ],
+      "type": "krUlvAirspace"
     },
     "krUrbanParks": {
       "layers": [
@@ -537,6 +622,49 @@
         "step": 0.05,
         "value": 0.8,
         "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "krArtificialReefs": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "方形魚礁",
+            "value": "square"
+          },
+          {
+            "label": "沉船（鋼製沉船、舊漁船）",
+            "value": "sunken"
+          },
+          {
+            "label": "其他型式",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "square",
+          "sunken",
+          "other"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
       },
       {
         "label": "大小 1.0",
@@ -1555,6 +1683,45 @@
         "valueText": "1.0"
       }
     ],
+    "krCoastline": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "自然海岸線",
+            "value": "natural"
+          },
+          {
+            "label": "人工海岸線",
+            "value": "artificial"
+          },
+          {
+            "label": "橋（不計入統計）",
+            "value": "bridge"
+          },
+          {
+            "label": "河口（不計入統計）",
+            "value": "estuary"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "natural",
+          "artificial",
+          "bridge",
+          "estuary"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
     "krEcologyNaturalness": [
       {
         "label": "透明度 0.55",
@@ -1564,6 +1731,35 @@
         "step": 0.05,
         "value": 0.55,
         "valueText": "0.55"
+      }
+    ],
+    "krEezZones": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "韓日中間水域",
+            "value": "kr_jp_median"
+          },
+          {
+            "label": "韓中過渡水域",
+            "value": "kr_cn_transition"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "kr_jp_median",
+          "kr_cn_transition"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
       }
     ],
     "krEmergencyBells": [
@@ -1701,6 +1897,78 @@
         "valueText": "1.0"
       }
     ],
+    "krErosionShoreline": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "2009 年以前（含年份未載明）",
+            "value": "p0"
+          },
+          {
+            "label": "2010–2016 年",
+            "value": "p1"
+          },
+          {
+            "label": "2017 年以後",
+            "value": "p2"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "p0",
+          "p1",
+          "p2"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      }
+    ],
+    "krErosionZones": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "核心管理區",
+            "value": "core"
+          },
+          {
+            "label": "緩衝管理區",
+            "value": "buffer"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "core",
+          "buffer"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "krFestivals": [
       {
         "label": "類別",
@@ -1819,6 +2087,39 @@
         "step": 0.05,
         "value": 0.7,
         "valueText": "0.70"
+      }
+    ],
+    "krFishingPorts": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "漁港",
+            "value": "port"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "port"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "krForestOsm": [
@@ -2110,6 +2411,54 @@
         "valueText": "1.0"
       }
     ],
+    "krHeritageAreas": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "國家指定遺產",
+            "value": "national_designated"
+          },
+          {
+            "label": "市道指定遺產",
+            "value": "provincial_designated"
+          },
+          {
+            "label": "國家登錄文化遺產",
+            "value": "national_registered"
+          },
+          {
+            "label": "市道登錄文化遺產",
+            "value": "provincial_registered"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "national_designated",
+          "provincial_designated",
+          "national_registered",
+          "provincial_registered"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "krHospitalsPharmacies": [
       {
         "label": "類別",
@@ -2248,6 +2597,30 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "krHsZones": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "高中學校群（分發區）",
+            "value": "zone"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "zone"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
       }
     ],
     "krIndustrialComplexes": [
@@ -2764,6 +3137,39 @@
         "valueText": "1.0"
       }
     ],
+    "krNpShelters": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "山屋、避難所",
+            "value": "shelter"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "shelter"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "krNpTrails": [
       {
         "label": "類別",
@@ -2979,6 +3385,49 @@
         "step": 0.05,
         "value": 0.75,
         "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "krPeaks100": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "低於 1,000 m",
+            "value": "h0"
+          },
+          {
+            "label": "1,000–1,499 m",
+            "value": "h1"
+          },
+          {
+            "label": "1,500 m 以上",
+            "value": "h2"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "h0",
+          "h1",
+          "h2"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
       },
       {
         "label": "大小 1.0",
@@ -4691,6 +5140,44 @@
         "valueText": "1.0"
       }
     ],
+    "krSurveySites": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "海岸濕地基礎調查定點",
+            "value": "wetland"
+          },
+          {
+            "label": "海洋保護區調查觀察定點",
+            "value": "mpa"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "wetland",
+          "mpa"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "krTerritorialSea": [
       {
         "label": "透明度 0.85",
@@ -4734,6 +5221,44 @@
         "step": 0.05,
         "value": 0.8,
         "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "krUlvAirspace": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "一般空域",
+            "value": "general"
+          },
+          {
+            "label": "無人機專用或實技考試專用",
+            "value": "dedicated"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "general",
+          "dedicated"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
       },
       {
         "label": "大小 1.0",
