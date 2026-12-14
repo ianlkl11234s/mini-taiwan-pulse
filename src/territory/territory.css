@@ -97,5 +97,6 @@
 }
 .tp-legend { font-size: var(--font-base); }
 @media (max-width: 767px) { .tp-top { grid-template-columns: 1fr; } .tp-row { grid-template-columns: minmax(0, 1fr) auto; } .tp-track { grid-column: 1 / -1; } .tp-sim { grid-template-columns: 1fr; } }
-@media (max-height: 700px) { .territory-profile .territory-radar { display: block; max-height: 110px; } }
+/* 矮視窗：雷達讓出空間，前三／後三並排，內容區才有足夠高度可讀 */
+@media (max-height: 800px) { .tp-top { grid-template-columns: 1fr; } .tp-top .territory-radar { display: none; } .tp-hilo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg); } }
 @media (prefers-reduced-motion: reduce) { .tp-sim-card, .territory-profile-open { transition: none; } }
