@@ -117,9 +117,9 @@ export const EE_FILL_SPECS: readonly EeLayerSpec[] = [
     key: "eeMonitoringStations", file: "ee_monitoring_stations.pmtiles", sourceId: "ee-monitoring-stations", srcMinzoom: 4, srcMaxzoom: 14, color: GREEN, count: 153,
     parts: [point("ee-monitoring-stations-circle", "stations", 4, propGetter("kind"))],
     cats: [
-      cat("hydro", ["hydro"], GREEN, l3("水文站（有水位或水溫）72", "Hydrological (water level or temperature) 72", "水文観測所（水位・水温あり）72"), { radius: 5 }),
-      cat("weather", ["weather"], VIOLET, l3("氣象站（只有氣象項目）32", "Weather (meteorological items only) 32", "気象観測所（気象項目のみ）32")),
-      cat("none", ["none"], GREY, l3("擷取時沒有任何數值 49", "No value at fetch time 49", "取得時に値なし 49")),
+      cat("hydro", ["hydro"], GREEN, l3("水文站（有水位或水溫）72", "Hydrological (water level or temperature) 72", "水文観測所（水位・水温あり）72"), { radius: 5.5 }),
+      cat("weather", ["weather"], BLUE, l3("氣象站（只有氣象項目）32", "Weather (meteorological items only) 32", "気象観測所（気象項目のみ）32"), { radius: 5.5 }),
+      cat("none", ["none"], "#64748b", l3("擷取時沒有任何數值 49", "No value at fetch time 49", "取得時に値なし 49"), { radius: 5.5 }),
     ],
     title: { props: ["name"], fallback: l3("測站", "Station", "観測所") },
     fields: [
