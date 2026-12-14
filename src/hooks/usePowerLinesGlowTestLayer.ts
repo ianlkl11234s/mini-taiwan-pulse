@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import type { Map as MapboxMap, GeoJSONSource, ExpressionSpecification } from "mapbox-gl";
+import { registerOwnerGateReset } from "../lib/ownerGateRevoke";
 import { useMapReadyTick } from "./useMapReadyTick";
 import {
   fetchOsmPowerLines,
@@ -106,6 +107,15 @@ export function usePowerLinesGlowTestLayer(
   styleRef.current = { opacity, widthMul };
 
   const fcRef = useRef<GeoJSON.FeatureCollection | null>(null);
+
+  // 撤權：host 常駐不卸載，hook 內暫存的私人資料必須清掉（否則重新授權後 `ref.current` 非空會沿用舊資料、不重抓）
+  // 純 Mapbox 版另有自建 source：一併清成空集合（重新授權開層時 ensureLayers 會用 fcRef 重新餵）
+  useEffect(() => registerOwnerGateReset(["powerLinesGlow"], () => {
+    fcRef.current = null;
+    try {
+      (mapRef.current?.getSource(SOURCE_ID) as GeoJSONSource | undefined)?.setData({ type: "FeatureCollection", features: [] });
+    } catch { /* map 可能已銷毀 */ }
+  }), [mapRef, mapTick]);
 
   // 拉一次資料
   useEffect(() => {
