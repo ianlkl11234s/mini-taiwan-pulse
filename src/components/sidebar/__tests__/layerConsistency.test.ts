@@ -255,6 +255,8 @@ const NO_POPUP_LEDGER = new Set([
   "precipRaster", "jpWaterFloodHazard", // official raster has no queryable feature properties/popup
   // 日本第四波：地理院タイル地形 raster（已上色成品 PNG，無 feature 屬性）
   "jpGsiHillshade", "jpGsiRelief",
+  // 日本補洞：重ねるハザードマップ津波、高潮圖磚，同 jpWaterFloodHazard（2026-12-14）
+  "jpTsunamiHazard", "jpStormSurgeHazard",
   // 古地圖：中研院臺灣百年歷史地圖，外部 XYZ 掃描 raster（無 feature 屬性）
   "historicalMapSinica", "historicalMapPostwar", "historicalImagery", "historicalBoundaries", "historicalLandUse", "historicalThematic",
   // 30 天地圖挑戰 Day 8：1955 中和鄉都市計畫圖（單張 image source 掃描圖，同古地圖無 feature 屬性；2026-11-08）

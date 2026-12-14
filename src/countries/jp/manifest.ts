@@ -28,6 +28,7 @@ import { JP_SKI_MANIFEST } from "./jpSkiLayers";
 import { JP_SNOW_HISTORY_MANIFEST } from "./jpSnowHistoryLayers";
 import { JP_SKIMAP_MANIFEST } from "./jpSkimapOwner";
 import { JP_FOREST_MANIFEST } from "./jpForestOsm";
+import { JP_FILL_MANIFEST } from "./jpFillLayers";
 
 type JpFacilityManifestKey = typeof JP_MEDICAL_CATEGORIES[number]["key"];
 
@@ -877,6 +878,54 @@ export const JP_PACK_MANIFEST = {
     description: "國土地理院陰影起伏圖（全日本灰階地形陰影背景）；外部官方圖磚",
     topics: ["世界", "日本", "底圖", "地形", "陰影"],
   },
+  jpTsunamiHazard: {
+    key: "jpTsunamiHazard",
+    country: "JP", section: { theme: "災害", group: "淹水 Flooding" },
+    ...layerName({ zh: "海嘯淹水想定", alt: "津波浸水想定" }),
+    expandable: true,
+    color: "#0891b2",
+    icon: Waves,
+    upstream: {
+      status: "catalog_missing",
+      datasets: [],
+      processing: "重ねるハザードマップ 官方外部 XYZ PNG（ZL2–17），已依官方淹水深度上色",
+      note: "官方外部圖磚直連，非 analytics 資料集；部分沿海縣未提供；沒有 feature 屬性與 popup；預設關閉；PDL1.0",
+    },
+    dataClass: "D",
+    source: {
+      kind: "custom",
+      note: "useJpGsiTerrainLayer 外部 XYZ raster https://disaportaldata.gsi.go.jp/raster/04_tsunami_newlegend_data/{z}/{x}/{y}.png，z2–17，插在底圖第一個 symbol 下；出典 ハザードマップポータルサイト",
+    },
+    legend: "jpTsunamiHazard",
+    popup: null,
+    params: { count: 1, kinds: ["slider"] },
+    description: "各縣公布的最大級海嘯淹水範圍與深度；空白不等於安全，外部官方圖磚",
+    topics: ["日本", "災害", "海嘯", "淹水"],
+  },
+  jpStormSurgeHazard: {
+    key: "jpStormSurgeHazard",
+    country: "JP", section: { theme: "災害", group: "淹水 Flooding" },
+    ...layerName({ zh: "暴潮淹水想定", alt: "高潮浸水想定区域" }),
+    expandable: true,
+    color: "#4f46e5",
+    icon: Waves,
+    upstream: {
+      status: "catalog_missing",
+      datasets: [],
+      processing: "重ねるハザードマップ 官方外部 XYZ PNG（ZL2–17），已依官方淹水深度上色",
+      note: "官方外部圖磚直連，非 analytics 資料集；18 都道府縣（26 沿岸）；沒有 feature 屬性與 popup；預設關閉；PDL1.0",
+    },
+    dataClass: "D",
+    source: {
+      kind: "custom",
+      note: "useJpGsiTerrainLayer 外部 XYZ raster https://disaportaldata.gsi.go.jp/raster/03_hightide_l2_shinsuishin_data/{z}/{x}/{y}.png，z2–17，插在底圖第一個 symbol 下；出典 ハザードマップポータルサイト",
+    },
+    legend: "jpStormSurgeHazard",
+    popup: null,
+    params: { count: 1, kinds: ["slider"] },
+    description: "最大規模暴潮的淹水範圍與深度，只有 18 個都道府縣；外部官方圖磚",
+    topics: ["日本", "災害", "暴潮", "淹水", "颱風"],
+  },
   jpGsiRelief: {
     key: "jpGsiRelief",
     country: "JP", section: { theme: "底圖", group: "地形" },
@@ -1642,5 +1691,6 @@ export const JP_PACK_MANIFEST = {
   ...JP_SKIMAP_MANIFEST,
   // OSM 森林分布（2026-12-01）
   ...JP_FOREST_MANIFEST,
+  ...JP_FILL_MANIFEST,
   // <codemod:append JP_PACK_MANIFEST>
 } satisfies Record<Exclude<JpLayerKey, "jpAccommodationDensity" | "jpTrafficAccidents2025">, LayerManifestEntry>;

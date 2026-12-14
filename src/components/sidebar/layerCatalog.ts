@@ -2894,10 +2894,10 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "JP",
     defaultCollapsed: true,
     groups: [
-      { title: "場站", layers: [fromManifest("jpStations"), fromManifest("jpBusStops")] },
+      { title: "場站", layers: [fromManifest("jpStations"), fromManifest("jpBusStops"), fromManifest("jpHighwayBusStops"), fromManifest("jpSharedBikes")] },
       { title: "歷史軌跡", layers: [fromManifest("jpHistoricalFlightTrails")] },
-      { title: "路網", layers: [fromManifest("jpRailways"), fromManifest("jpExpressways"), fromManifest("jpMajorRoads"), fromManifest("jpMunicipalRoads")] },
-      { title: "樞紐節點", layers: [fromManifest("jpAirports")] },
+      { title: "路網", layers: [fromManifest("jpRailways"), fromManifest("jpExpressways"), fromManifest("jpMajorRoads"), fromManifest("jpMunicipalRoads"), fromManifest("jpFerryOsm")] },
+      { title: "樞紐節點", layers: [fromManifest("jpAirports"), fromManifest("jpPortsGsi"), fromManifest("jpPortBerths"), fromManifest("jpNavMarks")] },
     ],
   },
   {
@@ -2984,9 +2984,9 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "地震 / 斷層", layers: [fromManifest("jmaQuakes")] },
       { title: "火山", layers: [fromManifest("jmaVolcanoes")] },
       { title: "雷暴", layers: [fromManifest("jmaLightning")] },
-      { title: "崩塌 Landslide", layers: [fromManifest("jpLandslideWarningAreas"), fromManifest("jmaRiskLand"), fromManifest("jmaAnaRiskLandHours")] },
+      { title: "崩塌 Landslide", layers: [fromManifest("jpLandslideWarningAreas"), fromManifest("jpLandslidePrevention"), fromManifest("jpSteepSlope"), fromManifest("jpDisasterRisk"), fromManifest("jmaRiskLand"), fromManifest("jmaAnaRiskLandHours")] },
       { title: "淹水 Flooding", layers: [
-        fromManifest("jpWaterFloodHazard"), fromManifest("jpInlandFloodAreas"), fromManifest("jmaRiskFlood"), fromManifest("jmaRiskInund"), fromManifest("jmaAnaRiskInundHours"),
+        fromManifest("jpWaterFloodHazard"), fromManifest("jpInlandFloodAreas"), fromManifest("jpTsunamiHazard"), fromManifest("jpStormSurgeHazard"), fromManifest("jmaRiskFlood"), fromManifest("jmaRiskInund"), fromManifest("jmaAnaRiskInundHours"),
       ] },
       { title: "避難設施", layers: [fromManifest("jpEvacuationSites")] },
     ],

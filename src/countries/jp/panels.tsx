@@ -15,6 +15,7 @@ import { JP_SKI_PANELS } from "./jpSkiLayers";
 import { JP_SNOW_HISTORY_PANELS } from "./jpSnowHistoryLayers";
 import { JP_SKIMAP_PANELS } from "./jpSkimapOwner";
 import { JP_FOREST_PANELS } from "./jpForestOsm";
+import { JP_FILL_PANELS } from "./jpFillLayers";
 
 export const JP_PACK_PANELS = {
   jpHistoricalFlightTrails: HistoricalFlightTrailPanel,
@@ -103,5 +104,6 @@ export const JP_PACK_PANELS = {
   ...JP_SNOW_HISTORY_PANELS,
   ...JP_SKIMAP_PANELS,
   ...JP_FOREST_PANELS,
+  ...JP_FILL_PANELS,
   // <codemod:append JP_PACK_PANELS>
 } satisfies Partial<Record<JpPopupType, FC<PanelProps>>>;

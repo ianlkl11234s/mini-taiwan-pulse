@@ -1530,6 +1530,8 @@ jpMajorRoads,主要道路 国道・都道府県道（2024年度）,JP,日本,交
 jpMunicipalRoads,市町村道 市区町村道等（2024年度）,JP,日本,交通,custom,verified,jp_municipal_roads,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,日本市町村道等道路中心線（2024-09 時點），放大到 z12 才顯示；國道與都道府縣道請開「主要道路」
 jpExpressways,高速道路 高速道路（2025）,JP,日本,交通,custom,verified,jp_expressways,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,日本高速道路網（含首都高等都市高速與國道汽車專用道）2025 年現況，依路線種別分色、暫定供用淡色；IC／JCT 點放大後顯示
 jpGsiHillshade,陰影起伏圖 陰影起伏図（地理院タイル）,JP,日本,底圖,custom,catalog_missing,,,,,,,yes,none,,no_upstream,,,upstream_catalog_missing,,,,國土地理院陰影起伏圖（全日本灰階地形陰影背景）；外部官方圖磚
+jpTsunamiHazard,海嘯淹水想定 津波浸水想定,JP,日本,災害,custom,catalog_missing,,,,,,,yes,none,,no_upstream,,,upstream_catalog_missing,,,,各縣公布的最大級海嘯淹水範圍與深度；空白不等於安全，外部官方圖磚
+jpStormSurgeHazard,暴潮淹水想定 高潮浸水想定区域,JP,日本,災害,custom,catalog_missing,,,,,,,yes,none,,no_upstream,,,upstream_catalog_missing,,,,最大規模暴潮的淹水範圍與深度，只有 18 個都道府縣；外部官方圖磚
 jpGsiRelief,色別標高圖 色別標高図（地理院タイル）,JP,日本,底圖,custom,catalog_missing,,,,,,,yes,none,,no_upstream,,,upstream_catalog_missing,,,,國土地理院色別標高圖（依標高上色的全日本地形背景）；顏色非精確標高值，外部官方圖磚
 jpSchools,學校 学校,JP,日本,教育,custom,catalog_missing,,,,,,,yes,none,,warehouse,,,"override: snapshot_candidate: 日本全国学校一覧 PMTiles（56,807 點，含校名／所在地／学校分類／設置者），大型教育設施點資料，適合可及性與涵蓋率分析。",,,"snapshot_candidate: 日本全国学校一覧 PMTiles（56,807 點，含校名／所在地／学校分類／設置者），大型教育設施點資料，適合可及性與涵蓋率分析。","日本學校（56,807 點，学校分類 13 類分色）"
 jmaAmedas,AMeDAS 即時觀測 アメダス,JP,日本,環境氣候,supabase,catalog_missing,,,,,,,yes,none,,missing,,,upstream_catalog_missing,,,,"日本氣象廳 AMeDAS 約 1,300 站即時觀測：可切氣溫／前 1 小時雨量／積雪深／風速"
@@ -2772,4 +2774,13 @@ jpSnowStationSeasonal,測站逐冬最深積雪 観測所別 冬の最深積雪,J
 jpSnowNormals1km,最深積雪平年值（1 km） 最深積雪 平年値メッシュ,JP,日本,環境氣候,custom,catalog_missing,,,,,,,yes,none,,display_only,,,upstream_catalog_missing,,,,日本 1 km 網格最深積雪平年值（1991–2020；年、12–3 月）；非商用、僅展示（DISPLAY_ONLY）
 krSkiAreasSkimap,"滑雪場（Skimap.org，站主限定） Ski Areas (Skimap.org, owner only)",KR,南韓,運動休閒,custom,catalog_missing,,,,,,,yes,none,,display_only,,,upstream_catalog_missing,,,,南韓只有 Skimap.org 收錄、OSM 沒畫範圍的雪場 5 處（點位，多為廢棄）；條款未授權散布，僅站主檢視
 jpForestOsm,森林分布（OSM） Forest (OSM),JP,日本,林業,custom,verified,jp_forest_osm,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"日本 OSM 畫成森林的面 340,059 塊（OSM 2026-11-30）；OSM 沒畫不等於沒有森林"
+jpPortsGsi,港灣與漁港 Ports (GSI map),JP,日本,交通,custom,verified,jp_ports_gsi,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"地形圖上有標示的港灣 1,146 處、漁港 803 處，不是完整名冊；沒有標示的小港不在內"
+jpPortBerths,港灣碼頭設施 Port Berths,JP,日本,交通,custom,verified,jp_port_berths,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"有填報維護資訊的公共碼頭 1,513 座（39 都道府縣），不是全部碼頭；東京灣、瀨戶內海較多"
+jpNavMarks,燈塔與航路標識 Lighthouses & Nav Marks,JP,日本,交通,custom,verified,jp_nav_marks,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"燈塔 3,032 座、浮標 1,180、立標與燈標 558、照射燈與導燈 196、信號所 49；燈塔畫得較大"
+jpFerryOsm,渡輪航線與碼頭（OSM） Ferry Routes (OSM),JP,日本,交通,custom,verified,jp_ferry_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,不完整：航線 766 段、碼頭 844 處；以群組方式繪製的航線與畫成面的碼頭沒有收
+jpSharedBikes,共享單車站 Bike Share,JP,日本,交通,custom,verified,jp_shared_bikes,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"兩家業者共 17,923 站：HELLO CYCLING 15,976、docomo 東京 1,947；其他城市的系統沒有收"
+jpHighwayBusStops,高速巴士站 Highway Bus Stops,JP,日本,交通,custom,verified,jp_highway_bus_stops,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"5,152 站（2023 年度），點越大路線越多；同一地點的多家業者合成一站"
+jpLandslidePrevention,地滑防止區域 Landslide Prevention Areas,JP,日本,災害,custom,verified,jp_landslide_prevention,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"依地滑防止法指定的 6,920 區；未涵蓋：香川縣、宮城縣（國交、林野）、長野縣（農林、林野）與各機關未公開部分"
+jpSteepSlope,急傾斜地崩壞危險區域 Steep-slope Hazard Areas,JP,日本,災害,custom,verified,jp_steep_slope,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"範圍 26,674 處、只有點的 2,933 處；未涵蓋：宮城、福井、山梨、愛知、京都、奈良、山口、香川、福岡、大分、宮崎"
+jpDisasterRisk,災害危險區域（建築限制） Disaster Hazard Zones,JP,日本,災害,custom,verified,jp_disaster_risk,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"依建築基準法第 39 條限制建築的 21,088 區；多數縣直接沿用急傾斜地指定，兩層會重疊"
 krForestOsm,森林分布（OSM） Forest (OSM),KR,南韓,林業,custom,verified,kr_forest_osm,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"南韓 OSM 畫成森林的面 51,755 塊（OSM 2026-10-30）；OSM 沒畫不等於沒有森林"

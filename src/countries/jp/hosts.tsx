@@ -9,11 +9,13 @@ import { JP_SKI_HOSTS } from "./jpSkiLayers";
 import { JP_SNOW_HISTORY_HOSTS } from "./jpSnowHistoryLayers";
 import { JP_SKIMAP_HOSTS } from "./jpSkimapOwner";
 import { JP_FOREST_HOSTS } from "./jpForestOsm";
+import { JP_FILL_HOSTS } from "./jpFillLayers";
 
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("JP", n)。 */
 export const JP_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry[]>> = {
   1: [
   ...JP_FOREST_HOSTS,
+  ...JP_FILL_HOSTS,
   ...JP_SKIMAP_HOSTS,
   ...JP_SKI_HOSTS,
   ...JP_SNOW_HISTORY_HOSTS,
@@ -53,7 +55,7 @@ export const JP_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry
   { id: "useJpExpresswaysLayer", keys: ["jpExpressways"], Host: JpExpresswaysHost },
   ],
   3: [
-  { id: "useJpGsiTerrainLayers", keys: ["jpGsiHillshade", "jpGsiRelief"], Host: JpGsiTerrainHost },
+  { id: "useJpGsiTerrainLayers", keys: ["jpGsiHillshade", "jpGsiRelief", "jpTsunamiHazard", "jpStormSurgeHazard"], Host: JpGsiTerrainHost },
   { id: "useJpPopulationMeshLayer", keys: ["jpPopulationMesh1km"], Host: JpPopulationMeshHost },
   ],
   4: [

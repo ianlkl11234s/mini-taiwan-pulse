@@ -5,6 +5,7 @@ import { JP_SKI_HEADER_LABELS } from "./jpSkiLayers";
 import { JP_SNOW_HISTORY_HEADER_LABELS } from "./jpSnowHistoryLayers";
 import { JP_SKIMAP_HEADER_LABELS } from "./jpSkimapOwner";
 import { JP_FOREST_HEADER_LABELS } from "./jpForestOsm";
+import { JP_FILL_HEADER_LABELS } from "./jpFillLayers";
 
 export const JP_PACK_HEADER_LABELS = {
   jpWaterLakes: "湖沼 湖沼（2005）",
@@ -93,5 +94,6 @@ export const JP_PACK_HEADER_LABELS = {
   ...JP_SNOW_HISTORY_HEADER_LABELS,
   ...JP_SKIMAP_HEADER_LABELS,
   ...JP_FOREST_HEADER_LABELS,
+  ...JP_FILL_HEADER_LABELS,
   // <codemod:append JP_PACK_HEADER_LABELS>
 } satisfies Record<JpPopupType, string>;

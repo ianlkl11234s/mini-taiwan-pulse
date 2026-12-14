@@ -6,6 +6,7 @@ import { JP_SKI_SOURCE_INFO } from "./jpSkiLayers";
 import { JP_SNOW_HISTORY_SOURCE_INFO } from "./jpSnowHistoryLayers";
 import { JP_SKIMAP_SOURCE_INFO } from "./jpSkimapOwner";
 import { JP_FOREST_SOURCE_INFO } from "./jpForestOsm";
+import { JP_FILL_SOURCE_INFO } from "./jpFillLayers";
 
 export const JP_PACK_SOURCE_INFO = {
   jmaAmedas: { org: { key: "popup.jma.footerOrg", vars: { org: "気象庁" } }, license: "公共データ利用規約（第1.0版）", url: "https://www.jma.go.jp/bosai/", attribution: [{ "zh-TW": "每 10 分鐘更新；時間為日本時間。出典：気象庁（公共データ利用規約1.0）", en: "Updated every 10 minutes; times are Japan time.Source: Japan Meteorological Agency (Public Data License 1.0)", ja: "10分ごとに更新。時刻は日本時間です。出典：気象庁（公共データ利用規約1.0）" }, { key: "legend.jma.attribution" }], from: "popup" },
@@ -44,6 +45,8 @@ export const JP_PACK_SOURCE_INFO = {
   jpEvacuationSites: { org: "国土地理院", license: "PDL1.0", url: "https://hinanmap.gsi.go.jp/", asOf: "2026-10-19", attribution: ["出典：国土地理院「指定緊急避難場所・指定避難所データ」を加工して作成"], from: "popup" },
   jpExpressways: { org: "国土交通省", license: "CC BY 4.0 / PDL1.0（只當最新現況使用）", url: "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N06-2025.html", asOf: "2025-12-31", attribution: ["出典：国土数値情報（高速道路時系列データ）（国土交通省）を加工して作成"], from: "popup" },
   jpGsiHillshade: { org: { "zh-TW": "國土地理院（地理院タイル）", en: "Geospatial Information Authority of Japan (GSI Tiles)", ja: "国土地理院（地理院タイル）" }, license: { "zh-TW": "國土地理院內容利用規約（出典標示）", en: "GSI Content Terms of Use (credit required)", ja: "国土地理院コンテンツ利用規約（出典明示）" }, attribution: [{ "zh-TW": "出典：國土地理院（地理院タイル），外部圖磚直連", en: "Source: Geospatial Information Authority of Japan (GSI Tiles), loaded directly from the external tile server", ja: "出典：国土地理院（地理院タイル）、外部タイルを直接表示" }], from: "legend" },
+  jpTsunamiHazard: { org: { "zh-TW": "日本各都道府縣（經國土交通省災害地圖入口網）", en: "Japanese prefectures (via the MLIT Hazard Map Portal)", ja: "都道府県（ハザードマップポータルサイト）" }, license: { "zh-TW": "公共資料利用規約 PDL1.0（須標出處）", en: "Public Data License 1.0 (attribution required)", ja: "公共データ利用規約（PDL1.0）" }, url: "https://disaportal.gsi.go.jp/hazardmapportal/hazardmap/copyright/opendata.html", attribution: ["出典：ハザードマップポータルサイト（津波浸水想定）"], from: "legend" },
+  jpStormSurgeHazard: { org: { "zh-TW": "日本各都道府縣（經國土交通省災害地圖入口網）", en: "Japanese prefectures (via the MLIT Hazard Map Portal)", ja: "都道府県（ハザードマップポータルサイト）" }, license: { "zh-TW": "公共資料利用規約 PDL1.0（須標出處）", en: "Public Data License 1.0 (attribution required)", ja: "公共データ利用規約（PDL1.0）" }, url: "https://disaportal.gsi.go.jp/hazardmapportal/hazardmap/copyright/opendata.html", attribution: ["出典：ハザードマップポータルサイト（高潮浸水想定区域）"], from: "legend" },
   jpGsiRelief: { org: { "zh-TW": "國土地理院（地理院タイル）", en: "Geospatial Information Authority of Japan (GSI Tiles)", ja: "国土地理院（地理院タイル）" }, license: { "zh-TW": "國土地理院內容利用規約（出典標示）", en: "GSI Content Terms of Use (credit required)", ja: "国土地理院コンテンツ利用規約（出典明示）" }, attribution: [{ "zh-TW": "出典：國土地理院（地理院タイル），外部圖磚直連", en: "Source: Geospatial Information Authority of Japan (GSI Tiles), loaded directly from the external tile server", ja: "出典：国土地理院（地理院タイル）、外部タイルを直接表示" }], from: "legend" },
   jpInlandFloodAreas: { org: "国土交通省", license: "CC BY 4.0 / PDL1.0", url: "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A51-2025.html", asOf: "令和7年度版（2026-05）", attribution: ["出典：国土数値情報（雨水出水（内水）浸水想定区域データ）（国土交通省）を加工して作成"], from: "popup" },
   jpLandslideWarningAreas: { org: "国土交通省", license: "CC BY 4.0（一部制限）/ PDL1.0", url: "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A33-2025.html", asOf: "2025-08-01", attribution: ["出典：国土数値情報（土砂災害警戒区域データ）（国土交通省）および各都道府県の原典資料を加工して作成"], from: "popup" },
@@ -68,5 +71,6 @@ export const JP_PACK_SOURCE_INFO = {
   ...JP_SNOW_HISTORY_SOURCE_INFO,
   ...JP_SKIMAP_SOURCE_INFO,
   ...JP_FOREST_SOURCE_INFO,
+  ...JP_FILL_SOURCE_INFO,
   // <codemod:append JP_PACK_SOURCE_INFO>
 } satisfies Partial<Record<JpLayerKey, LayerSourceInfo>>;
