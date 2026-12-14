@@ -1,11 +1,18 @@
 # Status
 
-**最後更新**：2026-12-11 v2.61.0 發版（圖層資料版本、統一發布線索引）。最近一次發版：2026-12-11 v2.61.0（前一版 v2.60.2 於 2026-12-10）。
+**最後更新**：2026-12-14 v2.62.0 發版（馬爾他、挪威、芬蘭、瑞士、日本圖層）。最近一次發版：2026-12-14 v2.62.0（前一版 v2.61.0 於 2026-12-11）。
 
 > 本檔只留**最近一次發版**的 checkpoint；發下一版時整段換掉，舊段移到 `docs/archive/<日期>/STATUS-history.md`。最近的歷史：[`docs/archive/2026-11-30/STATUS-history.md`](../../docs/archive/2026-11-30/STATUS-history.md)（11-17～11-29，v2.38.0～v2.49.0）、[`docs/archive/2026-11-08/STATUS-history.md`](../../docs/archive/2026-11-08/STATUS-history.md)（10-28～11-16，含 v2.37.1）、[`docs/archive/2026-10-27/STATUS-history.md`](../../docs/archive/2026-10-27/STATUS-history.md)。
 > 現況入口是 [`docs/PROJECTS.md`](../../docs/PROJECTS.md)；單一任務看 [`BACKLOG.md`](./BACKLOG.md) 對應主題群。
 
-## 2026-12-11：v2.61.0
+## 2026-12-14：v2.62.0
+
+- 範圍：develop 領先 master 的全部（圖層 #1462／#1464／#1466～#1469／#1471；筆記 #1456／#1458；修正 #1436／#1455／#1463／#1474；記憶與文件）；站主 2026-12-14 回覆「A A B」「B 做完」（發版，含 #1463）。
+- 發版前驗收：正式版 build 搭實際 Worker 程式在本機開瀏覽器，五國各抽看一到三張、工具頁 404、比較模式、歷史模式來回、國道模擬皆正常。登出清除金鑰、撤權重設沒有實際登入測，靠單元測試。
+- 正式站走 Cloudflare Worker，`nginx.conf` 的封鎖規則在正式站無效；要擋路徑改 `deploy/cloudflare/src/worker.js`。
+- 未做：五國新表已發布到 pulse-data，但站主決定這次不重組分析倉庫，AI 還查不到。
+
+## 2026-12-11：v2.61.0（已發布）
 
 - 範圍：develop 領先 master 的全部（#1450 統一發布線讀取端；#1451、#1452 記憶）；站主 2026-12-11 回覆「發版，幫我繼續推進進度」。
 - 發版前 12-10 已把五份試點寫進 data.itsmigu.com/datasets/v1（移民署、酒駕、海污、省道災情 import；中油 v1 經對話放行 publish），逐檔下載比對 sha 一致；酒駕改搬網站實際用的 `dui_crash_points_lt2.pmtiles`（舊 layers/v1 記的是 12.9 MB 舊檔）。
