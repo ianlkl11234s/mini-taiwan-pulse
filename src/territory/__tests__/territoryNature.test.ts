@@ -1,6 +1,6 @@
 /**
  * 領土格屬性性質（強度型／組成型／原始量）、大類、三種等級狀態與組成型上色的契約測試。
- * attributes.json 在 gitignored 的 public/ 底下，這裡用 20261201 版的 key／kind／group 清單當 fixture（資料換版時一起更新）。
+ * attributes.json 在 gitignored 的 public/ 底下，這裡用 20261214 版的 key／kind／group 清單當 fixture（資料換版時一起更新）。
  */
 import { describe, expect, it } from "vitest";
 import {
@@ -14,8 +14,8 @@ import { paintCell } from "../territoryFixedPaint";
 
 const INDUSTRY_CODES = "ABCDEFGHIJKLMNOPQRS".split("");
 
-// [key, kind, group]（attributes_20261201.json 全部 148 個屬性，依檔案順序；由檔案產生，資料換版時重產）
-const KEYS_20261201: [string, AttrKind, string][] = [
+// [key, kind, group]（attributes_20261214.json 全部 161 個屬性，依檔案順序；由檔案產生，資料換版時重產）
+const KEYS_20261214: [string, AttrKind, string][] = [
   ["station_count", "count", "交通"], ["rail_len_m", "length", "交通"], ["forest_ratio", "ratio", "資源"], ["farm_ratio", "ratio", "資源"],
   ["lake_ratio", "ratio", "資源"], ["company_count", "count", "產業"], ["biz_div_A", "count", "產業"], ["biz_div_B", "count", "產業"],
   ["biz_div_C", "count", "產業"], ["biz_div_D", "count", "產業"], ["biz_div_E", "count", "產業"], ["biz_div_F", "count", "產業"],
@@ -53,12 +53,16 @@ const KEYS_20261201: [string, AttrKind, string][] = [
   ["st_shelter_indoor_per100_score", "score", "狀態"], ["st_shelter_indoor_per100_score_cty", "score", "狀態"], ["st_shelter_indoor_per100_score_typ", "score", "狀態"], ["st_pop_growth_score_grade", "category", "狀態"],
   ["st_pop_growth_score_cty_grade", "category", "狀態"], ["st_pop_growth_score_typ_grade", "category", "狀態"], ["st_pir_std_score_grade", "category", "狀態"], ["st_pir_std_score_cty_grade", "category", "狀態"],
   ["st_pir_std_score_typ_grade", "category", "狀態"], ["st_shelter_indoor_per100_score_grade", "category", "狀態"], ["st_shelter_indoor_per100_score_cty_grade", "category", "狀態"], ["st_shelter_indoor_per100_score_typ_grade", "category", "狀態"],
+  ["st_care_beds_per100", "town_value", "狀態"], ["st_care_beds_nbr_per100", "town_value", "狀態"], ["st_care_beds", "town_value", "狀態"], ["st_transit_share", "town_value", "狀態"],
+  ["st_transit_any_share", "town_value", "狀態"], ["st_transit_low_registry", "flag", "狀態"], ["st_transit_share_score", "score", "狀態"], ["st_transit_share_score_cty", "score", "狀態"],
+  ["st_transit_share_score_typ", "score", "狀態"], ["st_transit_share_score_grade", "category", "狀態"], ["st_transit_share_score_cty_grade", "category", "狀態"], ["st_transit_share_score_typ_grade", "category", "狀態"],
+  ["transit_level", "category", "交通"],
 ];
-const LIST: TerritoryAttribute[] = KEYS_20261201.map(([key, kind, group]) => ({ key, kind, group, label: key, tag: group }));
+const LIST: TerritoryAttribute[] = KEYS_20261214.map(([key, kind, group]) => ({ key, kind, group, label: key, tag: group }));
 const names = { resource: "土地組成", forest: "森林", farm: "農地", lake: "水域" };
 
 describe("屬性性質：每個列在面板上的屬性都明確登記", () => {
-  it("20261201 版的每個列出屬性都在 ATTR_NATURE（不靠預設規則猜），ATTR_NATURE 也沒有檔案裡不存在的 key", () => {
+  it("20261214 版的每個列出屬性都在 ATTR_NATURE（不靠預設規則猜），ATTR_NATURE 也沒有檔案裡不存在的 key", () => {
     const listed = LIST.filter(isListed).map((a) => a.key);
     expect(listed.filter((k) => !(k in ATTR_NATURE))).toEqual([]);
     expect(Object.keys(ATTR_NATURE).filter((k) => !listed.includes(k))).toEqual([]);
@@ -70,7 +74,7 @@ describe("屬性性質：每個列在面板上的屬性都明確登記", () => {
   it("強度型是六個分數標籤；組成型是產業大類、森林農地水域、單位類型；旗標只有崩塌擴大；其餘原始量", () => {
     const by = (n: string) => LIST.filter(isListed).filter((a) => natureOf(a) === n).map((a) => a.key).sort();
     expect(by("strength")).toEqual(["score_convenience", "score_prosperity", "score_response", "score_stability", "score_tourism", "score_wealth"]);
-    expect(by("flag")).toEqual(["landslide_growing", "st_power_loc_uncertain"]);
+    expect(by("flag")).toEqual(["landslide_growing", "st_power_loc_uncertain", "st_transit_low_registry"]);
     for (const k of ["tour_attraction_count", "tour_heritage_count", "tour_lodging_count", "tour_camp_count", "temple_count", "church_count", "tour_access",
       "landslide_hist_ratio", "landslide_114_ratio", "debris_flow_ratio", "flood650_ratio", "flood350_ratio", "fish_ratio", "protected_ratio",
       "accident_count", "accident_per_km2", "fin_count", "fin_access", "edu_count", "edu_access", "factory_count", "factory_access"]) expect(by("raw")).toContain(k);
@@ -330,9 +334,11 @@ describe("20261201 狀態大類：鄉鎮值、固定級距、方向相反的等�
   const power = st("st_power_ratio", { unit: "倍", unit_en: "×", format: "number", scale: "diverging", center: 1, higher_is: "neutral", breaks: [0.01, 0.1, 0.5, 1.0, 2.0, 10.0], graded: false });
   const mains = [pop, pir, jobs, shelter, power];
 
-  it("面板：五個主屬性依檔案順序；輔助數字掛在主屬性底下；分數、等級、來源層級不列", () => {
+  it("面板：七個主屬性依檔案順序；輔助數字掛在主屬性底下；分數、等級、來源層級不列", () => {
     const g = groupItems(LIST, "狀態");
-    expect(g.main.map((a) => a.key)).toEqual(["st_pop_growth", "st_pir_std", "st_jobs_ratio", "st_shelter_indoor_per100", "st_power_ratio"]);
+    expect(g.main.map((a) => a.key)).toEqual(["st_pop_growth", "st_pir_std", "st_jobs_ratio", "st_shelter_indoor_per100", "st_power_ratio", "st_care_beds_per100", "st_transit_share"]);
+    expect(g.parts.get("st_care_beds_per100")?.map((a) => a.key)).toEqual(["st_care_beds_nbr_per100", "st_care_beds"]);
+    expect(g.parts.get("st_transit_share")?.map((a) => a.key)).toEqual(["st_transit_any_share", "st_transit_low_registry"]);
     expect(g.parts.get("st_pop_growth")?.map((a) => a.key)).toEqual(["st_natural_inc_permille", "st_social_inc_permille", "st_aging_index"]);
     expect(g.parts.get("st_power_ratio")?.map((a) => a.key)).toEqual(["st_power_net", "st_power_gen", "st_power_cons", "st_power_loc_uncertain"]);
     const listed = LIST.filter(isListed).map((a) => a.key);
@@ -435,5 +441,55 @@ describe("20261201 狀態大類：鄉鎮值、固定級距、方向相反的等�
     // 百分比不再掛「比例／share」單位
     expect(displayUnit(pop, "en")).toBe("");
     expect(displayUnit(pop)).toBe("");
+  });
+});
+
+describe("20261214：老人照顧量能、公共運輸服務、transit_level", () => {
+  const fmt = (n: number, o?: Intl.NumberFormatOptions) => n.toFixed(o?.maximumFractionDigits ?? 0);
+  const LV = ["9", "8", "7", "town", "village"];
+  const st = (key: string, extra: Partial<TerritoryAttribute>): TerritoryAttribute =>
+    ({ key, label: key, tag: "狀態", group: "狀態", kind: "town_value", value_level: "town", levels: LV, ...extra });
+  const care = st("st_care_beds_per100", { unit: "床／百位 65 歲以上老人", format: "number", scale: "sequential", higher_is: "neutral", breaks: [0.01, 1, 2, 3, 5, 8], graded: false });
+  const transit = st("st_transit_share", { unit: "0–1", format: "percent", scale: "sequential", higher_is: "better", breaks: [0.2, 0.4, 0.6, 0.8, 0.95], graded: true,
+    score_keys: ["st_transit_share_score", "st_transit_share_score_cty", "st_transit_share_score_typ"] });
+  const level: TerritoryAttribute = { key: "transit_level", label: "transit", tag: "交通", group: "交通", kind: "category", levels: ["9", "8"],
+    categories: [{ value: "none", label: "x", count: { "9": 3, "8": 3 } }, { value: "lo", label: "x", count: { "9": 2, "8": 2 } }, { value: "hi", label: "x", count: { "9": 1, "8": 1 } }, { value: "unk", label: "x", count: { "9": 1, "8": 1 } }] };
+
+  it("照顧床位：0 床自成最低一級，無等級、不評好壞；null＝未涵蓋不是 0", () => {
+    expect(stateScoreField(care, "nation")).toBeNull();
+    const s = buildColorScale(care, true, "town");
+    if (s.type !== "steps") throw new Error("steps expected");
+    expect(s.colors).toHaveLength(7);
+    expect(paintCell(care, s, true, 9, (k) => (k === care.key ? 0 : null))).toEqual({ state: "value", color: s.colors[0] });
+    expect(paintCell(care, s, true, 9, (k) => (k === care.key ? 0.5 : null))).toEqual({ state: "value", color: s.colors[1] });
+    expect(paintCell(care, s, true, 9, () => null)).toEqual({ state: "uncovered" });
+    expect(formatAttrValue(care, 6.04, fmt, { lang: "zh-TW" })).toBe("6.0 床");
+  });
+
+  it("公共運輸服務：比例顯示 ×100 加 %，有三種範圍的分數；0＝真的 0、null＝未涵蓋", () => {
+    expect(formatAttrValue(transit, 0.5324, fmt)).toBe("53.2%");
+    expect(formatAttrValue(transit, 0, fmt)).toBe("0.0%");
+    expect(stateScoreField(transit, "county")).toBe("st_transit_share_score_cty");
+    const s = buildColorScale(transit, false, "town");
+    if (s.type !== "steps") throw new Error("steps expected");
+    expect(paintCell(transit, s, false, 8, (k) => (k === transit.key ? 0 : null))).toEqual({ state: "value", color: s.colors[0] });
+    expect(paintCell(transit, s, false, 8, () => null)).toEqual({ state: "uncovered" });
+  });
+
+  it("transit_level：固定順序 hi／lo／none，none 實心灰；unk 當未涵蓋（斜線），不是 none", () => {
+    const s = buildColorScale(level, true, 9 as never);
+    if (s.type !== "categories") throw new Error("categories expected");
+    expect(s.entries.map((e) => e.value)).toEqual(["hi", "lo", "none"]);
+    expect(s.entries[2]!.color).toBe(noneFill(true));
+    const get = (v: string | null) => (k: string) => (k === "transit_level" ? v : null);
+    expect(paintCell(level, s, true, 9, get("hi"))).toEqual({ state: "value", color: s.entries[0]!.color });
+    expect(paintCell(level, s, true, 9, get("none"))).toEqual({ state: "value", color: noneFill(true) });
+    expect(paintCell(level, s, true, 9, get("unk"))).toEqual({ state: "uncovered" });
+    expect(paintCell(level, s, true, 9, get(null))).toEqual({ state: "uncovered" });
+    // 地圖：unk 不算有值，落到斜線層
+    expect(JSON.stringify(presentExpr(level))).toContain('"unk"');
+    expect(JSON.stringify(uncoveredFilter(level))).toContain('"unk"');
+    expect(availableAtRes(level, 9)).toBe(true);
+    expect(availableAtRes(level, 7)).toBe(false);
   });
 });

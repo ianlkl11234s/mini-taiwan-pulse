@@ -104,7 +104,7 @@ export function TerritoryPanel({ isDark, onClose }: { isDark: boolean; onClose: 
               <span style={{ fontSize: FONT_SIZE.sm, fontWeight: FONT_WEIGHT.semibold, color: muted }}>{T.groupLabel}</span>
               <span style={{ fontSize: FONT_SIZE.xs, color: dim }}>{T.groupHint}</span>
             </div>
-            <div className="territory-igrid" role="group" aria-label={T.groupLabel}>
+            <div className="territory-igrid" data-wide={lang !== "zh-TW"} role="group" aria-label={T.groupLabel}>
               {groups.map((g) => {
                 const Icon = GROUP_ICONS[g] ?? Hexagon;
                 return (
@@ -118,8 +118,8 @@ export function TerritoryPanel({ isDark, onClose }: { isDark: boolean; onClose: 
 
             {/* ── 下段：選中大類的細項 ── */}
             <div>
-              <div style={{ display: "flex", alignItems: "baseline", gap: SPACING.sm, marginBottom: 4 }}>
-                <span style={{ fontSize: FONT_SIZE.base, fontWeight: FONT_WEIGHT.bold, color: isDark ? COLORS.textStrong : LIGHT.textStrong }}>{T.groupName(current)}</span>
+              <div style={{ display: "flex", alignItems: "baseline", flexWrap: "wrap", columnGap: SPACING.sm, marginBottom: 4 }}>
+                <span style={{ fontSize: FONT_SIZE.base, fontWeight: FONT_WEIGHT.bold, whiteSpace: "nowrap", color: isDark ? COLORS.textStrong : LIGHT.textStrong }}>{T.groupName(current)}</span>
                 <span style={{ fontSize: FONT_SIZE.xs, color: dim }}>{T.groupDesc(current)}</span>
               </div>
               <div role="group" aria-label={T.groupName(current)} style={{ display: "flex", flexDirection: "column", gap: 2 }}>
