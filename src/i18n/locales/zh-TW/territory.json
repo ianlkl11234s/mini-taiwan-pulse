@@ -321,13 +321,5 @@
   "territory.profile.table.self": "本鄉鎮",
   "territory.profile.table.aria": "本鄉鎮與三個相似鄉鎮的比較",
   "territory.profile.unit.perPing": "／坪",
-  "territory.profile.legend.transitNote": "約 {m} 公尺格；以格子中心判斷，不是人口比例",
-  "territory.profile.tab.overview": "總覽",
-  "territory.profile.tab.population": "人口",
-  "territory.profile.tab.care": "照顧",
-  "territory.profile.tab.transport": "交通",
-  "territory.profile.tab.work": "產業",
-  "territory.profile.tab.housing": "居住",
-  "territory.profile.tab.hazard": "環境",
-  "territory.profile.tabsAria": "檔案分段"
+  "territory.profile.legend.transitNote": "約 {m} 公尺格；以格子中心判斷，不是人口比例"
 }

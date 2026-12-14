@@ -72,15 +72,14 @@
 .territory-profile .tp-title { outline: none; line-height: 1.25; overflow-wrap: break-word; }
 .territory-profile .tp-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 10px 16px 16px; }
 /* 上緣停在右上工具列下、下緣停在比例尺上：視窗高度減去兩端留白 */
-.tp-dock { max-height: calc(100vh - 180px); }
 .tp-sheet { max-height: none; margin-top: var(--space-lg); }
 .tp-sheet .tp-body { overflow: visible; }
-.tp-top { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: var(--space-md); align-items: center; padding-bottom: 10px; }
-.tp-top .territory-radar { display: block; width: 232px; max-width: 232px; max-height: none; margin: 0; }
+.tp-top { display: grid; grid-template-columns: 256px minmax(0, 1fr); gap: var(--space-md); align-items: center; padding-bottom: 10px; }
+.tp-top .territory-radar { display: block; width: 256px; max-width: 256px; max-height: none; margin: 0; }
 .tp-hilo { display: flex; flex-direction: column; justify-content: center; gap: var(--space-md); min-width: 0; align-self: stretch; }
 .tp-sec { padding: 10px 0 4px; margin-top: 6px; }
 .tp-row {
-  display: grid; grid-template-columns: minmax(0, 1fr) 76px 84px 66px; gap: var(--space-md); align-items: center;
+  display: grid; grid-template-columns: minmax(0, 1fr) 72px 60px 84px; gap: var(--space-sm); align-items: center;
   padding: 3px 0; font-size: var(--font-md); line-height: 1.35;
 }
 .tp-track { position: relative; height: 6px; border-radius: var(--radius-pill); display: block; }
@@ -106,7 +105,7 @@
 /* 地圖上方切換列：按鈕同一行、圖例橫排，整塊盡量矮（高度 MAPBAR_H 已算進鏡頭上緣留白） */
 .tp-mapbar {
   position: fixed; top: 66px; z-index: var(--z-floating-panel); pointer-events: auto; display: flex; flex-direction: column; gap: var(--space-sm);
-  padding: 6px 10px; border: 1px solid; border-radius: var(--radius-xl); width: max-content; max-width: 420px; backdrop-filter: blur(14px);
+  padding: 6px 10px; border: 1px solid; border-radius: var(--radius-xl); width: max-content; max-width: max(240px, min(420px, calc(100vw - 600px))); backdrop-filter: blur(14px);
   font-family: var(--font-cjk); font-size: var(--font-sm);
 }
 .tp-mapbar .tp-layer { padding: 2px 8px; font-size: var(--font-sm); white-space: nowrap; }
@@ -117,32 +116,5 @@
 .tp-legend-rows { display: flex; flex-wrap: wrap; gap: 2px var(--space-lg); margin-top: 3px; }
 .tp-mapbar .tp-legend-rows { margin-top: 0; }
 
-/* 版面：A 右側（dock）／B 左側（fixed，自帶位置）／C 左側分頁；窄版＝寬度 <420 */
-.tp-left { max-height: none; }
-.tp-narrow .tp-top { grid-template-columns: 1fr; justify-items: center; }
-.tp-narrow .tp-top .territory-radar { width: 196px; max-width: 196px; }
-.tp-narrow .tp-hilo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); width: 100%; align-self: auto; }
-.tp-narrow .tp-row { grid-template-columns: minmax(0, 1fr) auto 56px 52px; gap: var(--space-sm); font-size: var(--font-sm); }
-.tp-narrow .tp-body { padding: 8px 12px 12px; }
-.tp-lay-a.tp-narrow .tp-top { grid-template-columns: 196px minmax(0, 1fr); justify-items: stretch; }
-.tp-lay-a.tp-narrow .tp-hilo { display: flex; flex-direction: column; }
-/* 相似鄉鎮（窄版）：每鄉鎮一張小列 */
-.tp-simcards { display: flex; flex-direction: column; gap: var(--space-sm); }
-.tp-simcard { border: 1px solid; border-radius: var(--radius-md); padding: 6px 8px; display: flex; flex-direction: column; gap: 4px; }
-.tp-simvals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px var(--space-md); font-size: var(--font-sm); }
-.tp-simvals span { display: flex; flex-direction: column; min-width: 0; }
-.tp-simvals small { font-size: var(--font-xs); line-height: 1.2; }
-/* C：分頁 */
-.tp-tabs { display: flex; flex-wrap: wrap; gap: 2px; padding: 6px 10px; border-bottom: 1px solid; flex-shrink: 0; }
-.tp-tab { padding: 3px 8px; border: 1px solid transparent; border-radius: var(--radius-md); background: none; color: inherit; cursor: pointer; font: var(--font-weight-regular) var(--font-md) / 1.2 var(--font-cjk); }
-.tp-tab:hover { background: var(--control-bg-hover); }
-.tp-tab[aria-selected="true"] { background: var(--accent-faint); border-color: var(--accent); color: var(--accent); font-weight: var(--font-weight-semibold); }
-/* 切換列各版位置：A 窄直式、B 檔案右邊、C 右上角小塊 */
-.tp-mb-a, .tp-mb-c { width: 244px; max-width: 244px; }
-.tp-mb-a .tp-legend, .tp-mb-c .tp-legend { display: block; }
-.tp-mb-a .tp-legend-rows, .tp-mb-c .tp-legend-rows { margin-top: 4px; }
-.tp-mb-b { max-width: min(420px, calc(100vw - 600px)); }
-/* 本機開發的版面切換（正式建置不渲染） */
-.tp-layoutpick { position: fixed; left: 50%; bottom: 6px; transform: translateX(-50%); z-index: var(--z-floating-panel); pointer-events: auto; display: flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: var(--radius-pill); background: var(--surface-strong, rgba(0,0,0,0.7)); color: var(--text-muted, #aaa); font: var(--font-weight-regular) var(--font-xs) / 1 var(--font-cjk); }
-.tp-layoutpick-btn { padding: 2px 8px; border: 1px solid var(--control-border); border-radius: var(--radius-md); background: var(--control-bg); color: inherit; cursor: pointer; font: inherit; }
-.tp-layoutpick-btn[aria-pressed="true"] { background: var(--accent-faint); border-color: var(--accent); color: var(--accent); }
+/* 鄉鎮檔案（桌機）：fixed 貼在左側面板位置，自帶位置與高度 */
+.tp-desktop { max-height: none; }

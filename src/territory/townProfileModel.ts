@@ -123,7 +123,7 @@ export function enMoney(t: T, fmt: Fmt, v: number, perPing: boolean): string {
 }
 export function buildRow(id: string, town: TownProfile, ctx: ProfileCtx, short = false): ProfileRow {
   const def = ctx.schema.indicators[id];
-  const name = (short ? shortName(ctx.t, id) : null) ?? (def ? def[ctx.lang === "zh-TW" ? "zh" : ctx.lang] : id);
+  const name = (short || id === "growth" ? shortName(ctx.t, id) : null) ?? (def ? def[ctx.lang === "zh-TW" ? "zh" : ctx.lang] : id);
   const ind = town.ind[id] ?? null;
   if (!def || !ind || ind[0] === null || ind[0] === undefined) return { id, name, value: null, unit: "", tight: false, position: null, rank: null, rankTitle: null };
   const r = rankLabel(ctx.t, ind);

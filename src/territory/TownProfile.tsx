@@ -25,15 +25,11 @@ import {
 import { POP_BREAKS, cellMetersOf, hexColors, fallbackTransitAttr, useTownProfileHexLayer, type CameraPadding } from "./townProfileHexLayer";
 import { LAYOUT } from "../styles/designTokens";
 import { LONG_TERM_BAR_RESERVE_VAR } from "../components/longTermBar/longTermBarLayout";
-import {
-  BAR_TOP, LEFT_DOCK_TOP, LEFT_DOCK_X, RIGHT_DOCK_INSET, TP_LAYOUTS, TP_TABS, bestPadding, isNarrowProfile, mobilePadding, paddingCandidates, profileWidth,
-  tpLayoutStore, useTpLayout, useTpTab, type BarSize, type TpLayout,
-} from "./townProfileLayout";
+import { BAR_TOP, LEFT_DOCK_TOP, LEFT_DOCK_X, PROFILE_WIDTH, bestPadding, mobilePadding, paddingCandidates, type BarSize } from "./townProfileLayout";
 import "./territory.css";
 
-/** 雷達（寬版 232 px 寬、標籤 10 px；窄版 196） */
-const RADAR_WIDE = { w: 232, h: 176, r: 54 };
-const RADAR_NARROW = { w: 196, h: 160, r: 48 };
+/** 雷達：256 px 寬（兩側各留 70 px 放標籤，英日文最長軸名也放得下）、標籤 11 px */
+const RADAR = { w: 256, h: 176, r: 46 };
 /** 左側浮動檔案（B／C）高度：貼滿到時間軸上方（與地方輪廓面板同一個算式） */
 const LEFT_HEIGHT = `calc(100vh - ${LAYOUT.leftDockTop}px - max(${LAYOUT.mapBottomInset + 56}px, var(${LONG_TERM_BAR_RESERVE_VAR}, 0px)))`;
 
@@ -133,7 +129,7 @@ function LayerSwitch({ T, layer, t }: { T: TerritoryText; layer: ProfileLayer; t
     <div role="group" aria-label={T.profileLayersAria} style={{ display: "flex", alignItems: "center", gap: SPACING.sm, flexWrap: "wrap" }}>
       <span style={{ fontSize: FONT_SIZE.sm, color: t.muted, whiteSpace: "nowrap" }}>{T.profileLayersLabel}</span>
       {PROFILE_LAYERS.map((k) => (
-        <button key={k} type="button" className="territory-btn tp-layer" aria-pressed={k === layer} onClick={() => territoryStore.setProfileLayer(k)}>{names[k]}</button>
+        <button key={k} type="button" data-tp={`layer-${k}`} className="territory-btn tp-layer" aria-pressed={k === layer} onClick={() => territoryStore.setProfileLayer(k)}>{names[k]}</button>
       ))}
     </div>
   );
@@ -176,7 +172,6 @@ export default function TownProfileMap({ mapRef, styleId, isDark, isMobile }: { 
   const T = useTerritoryText();
   const i18n = useLocale();
   const { list } = useTerritoryModel(true);
-  const layout = useTpLayout();
   const vp = useViewport();
   const data = state.status === "ready" ? state.data : null;
   const town = data ? profileOf(data, profileCode) : null;
@@ -195,41 +190,24 @@ export default function TownProfileMap({ mapRef, styleId, isDark, isMobile }: { 
     const ro = new ResizeObserver(read);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [hasBar, layout]);
+  }, [hasBar]);
 
   const padding: CameraPadding = useMemo(() => {
     if (isMobile) return mobilePadding(vp.h);
-    const cands = paddingCandidates(layout, vp.w, bar);
+    const cands = paddingCandidates(bar);
     return bbox ? bestPadding(bbox, vp.w, vp.h, cands) : cands[0]!;
-  }, [isMobile, layout, vp.w, vp.h, bar, bbox]);
+  }, [isMobile, vp.w, vp.h, bar, bbox]);
 
-  const pw = profileWidth(layout, vp.w);
-  const barStyle: CSSProperties = layout === "a" ? { left: LEFT_DOCK_X, top: LEFT_DOCK_TOP }
-    : layout === "b" ? { left: LEFT_DOCK_X + pw + 12, top: BAR_TOP }
-      : { right: RIGHT_DOCK_INSET, top: BAR_TOP };
+  const barStyle: CSSProperties = { left: LEFT_DOCK_X + PROFILE_WIDTH + 12, top: BAR_TOP };
   return (
     <>
       {bbox && profileCode && <HexEffects mapRef={mapRef} styleId={styleId} code={profileCode} bbox={bbox} layer={profileLayer} isDark={isDark} transitAttr={transitAttr} padding={padding} />}
       {hasBar && createPortal(
-        <div ref={barRef} className={`tp-mapbar tp-mb-${layout}`} style={{ ...barStyle, background: isDark ? SURFACE.strong : LIGHT.surfacePanel, borderColor: isDark ? COLORS.borderMid ?? "rgba(255,255,255,0.18)" : LIGHT.border, color: isDark ? COLORS.textStrong : LIGHT.textStrong }}>
+        <div ref={barRef} className="tp-mapbar" style={{ ...barStyle, background: isDark ? SURFACE.strong : LIGHT.surfacePanel, borderColor: isDark ? COLORS.borderMid ?? "rgba(255,255,255,0.18)" : LIGHT.border, color: isDark ? COLORS.textStrong : LIGHT.textStrong }}>
           <LayerSwitch T={T} layer={profileLayer} t={{ muted: isDark ? COLORS.textMuted : LIGHT.textMuted }} />
           <HexLegend cellMeters={cellMetersOf(profileLayer)} layer={profileLayer} isDark={isDark} T={T} fmt={(n) => i18n.formatNumber(n, { maximumFractionDigits: 0 })} transitAttr={transitAttr ?? fallbackTransitAttr()} />
         </div>, document.body)}
-      {import.meta.env.DEV && !isMobile && createPortal(<LayoutPicker />, document.body)}
     </>
-  );
-}
-
-/** 本機開發才有：底部中央的版面切換（A／B／C），正式建置不渲染 */
-function LayoutPicker() {
-  const layout = useTpLayout();
-  return (
-    <div className="tp-layoutpick" role="group" aria-label="版面">
-      <span>版面</span>
-      {TP_LAYOUTS.map((k) => (
-        <button key={k} type="button" className="tp-layoutpick-btn" aria-pressed={k === layout} onClick={() => tpLayoutStore.setLayout(k)}>{k.toUpperCase()}</button>
-      ))}
-    </div>
   );
 }
 
@@ -239,7 +217,7 @@ function HexEffects(props: { mapRef: React.RefObject<MapboxMap | null>; styleId:
 }
 
 // ── 面板 ──────────────────────────────────────────────────────────
-export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant: "dock" | "sheet" }) {
+export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant: "desktop" | "sheet" }) {
   const { profileCode, profileLayer } = useTerritory();
   const { state, retry } = useTownProfiles();
   const data = state.status === "ready" ? state.data : null;
@@ -247,28 +225,20 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
   const T = useTerritoryText();
   const i18n = useLocale();
   const { list } = useTerritoryModel(true);
-  const layout = useTpLayout();
-  const tab = useTpTab();
-  const vp = useViewport();
   const palette = isDark ? DARK_FEATURE : LIGHT_FEATURE;
   const bodyRef = useRef<HTMLDivElement>(null);
   const headRef = useRef<HTMLHeadingElement>(null);
   const close = useCallback(() => territoryStore.closeProfile(), []);
   const transitAttr = useMemo(() => list.find((a) => a.key === TRANSIT_LEVEL_KEY) ?? fallbackTransitAttr(), [list]);
-  const placement: "sheet" | "dock" | "left" = variant === "sheet" ? "sheet" : layout === "a" ? "dock" : "left";
-  const narrow = placement !== "sheet" && isNarrowProfile(layout, vp.w);
-  const tabbed = placement === "left" && layout === "c";
-  const width = profileWidth(layout, vp.w);
-
   // Esc 回到地方輪廓；開啟時把焦點移到標題，鍵盤與讀屏使用者直接進到檔案
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape" && !e.defaultPrevented) { e.preventDefault(); close(); } };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [close]);
-  useEffect(() => { headRef.current?.focus({ preventScroll: true }); tpLayoutStore.resetTab(); }, []);
-  // 換鄉鎮、換分頁：捲回頂端
-  useEffect(() => { bodyRef.current?.scrollTo({ top: 0 }); }, [profileCode, tab]);
+  useEffect(() => { headRef.current?.focus({ preventScroll: true }); }, []);
+  // 換鄉鎮：捲回頂端
+  useEffect(() => { bodyRef.current?.scrollTo({ top: 0 }); }, [profileCode]);
 
   const town: TownProfile | null = data ? profileOf(data, profileCode) : null;
   const model = useMemo(() => {
@@ -287,41 +257,28 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
 
   const axes: RadarAxis[] | null = useMemo(() => (town ? SCORE_KEYS.map((key, i) => ({ key, label: T.scoreLabel(key), state: scoreState(town.sc[i] ?? [null, null]) })) : null), [town, T]);
 
-  const box: CSSProperties = placement === "dock"
-    ? { position: "relative", width, maxWidth: "92vw", minHeight: 0 }
-    : placement === "left"
-      ? { position: "fixed", left: LEFT_DOCK_X, top: LEFT_DOCK_TOP, width, height: LEFT_HEIGHT, zIndex: "var(--z-floating-panel)" as unknown as number, pointerEvents: "auto" }
-      : { position: "relative", width: "100%", minHeight: 0 };
+  const desktop = variant === "desktop";
+  const box: CSSProperties = desktop
+    ? { position: "fixed", left: LEFT_DOCK_X, top: LEFT_DOCK_TOP, width: PROFILE_WIDTH, height: LEFT_HEIGHT, zIndex: "var(--z-floating-panel)" as unknown as number, pointerEvents: "auto" }
+    : { position: "relative", width: "100%", minHeight: 0 };
 
   const simSection = (m: NonNullable<typeof model>) => (
     <section className="tp-sec" aria-labelledby="tp-h-sim" style={{ borderTop: `1px solid ${palette.border}` }}>
       <h3 id="tp-h-sim" style={{ margin: "0 0 6px", fontSize: FONT_SIZE.lg, fontWeight: FONT_WEIGHT.bold, color: palette.textStrong }}>{T.profileSimHeading}</h3>
       {m.sim.length === 0 ? <div style={{ fontSize: FONT_SIZE.md, color: palette.textDim }}>{T.profileSimNone}</div> : (
-        <div className={narrow ? "tp-simcards" : "tp-simtable"} role="table" aria-label={T.profileTableAria} style={{ borderColor: palette.border }}>
-          {!narrow && (
-            <div className="tp-simrow tp-simhead" role="row" style={{ color: palette.textMuted, borderColor: palette.border }}>
-              <span role="columnheader" />
-              {m.cols.map((c) => <span key={c} role="columnheader">{c}</span>)}
-            </div>
-          )}
+        <div className="tp-simtable" role="table" aria-label={T.profileTableAria} style={{ borderColor: palette.border }}>
+          <div className="tp-simrow tp-simhead" role="row" style={{ color: palette.textMuted, borderColor: palette.border }}>
+            <span role="columnheader" />
+            {m.cols.map((c) => <span key={c} role="columnheader">{c}</span>)}
+          </div>
           {[m.self, ...m.sim].map((s, idx) => {
             const name = idx === 0
               ? <span role="rowheader" className="tp-simname"><b style={{ color: palette.textStrong }}>{s.name}</b><em style={{ color: palette.textDim }}>{T.profileTableSelf}</em></span>
-              : <button type="button" role="rowheader" className="territory-btn tp-simname tp-simlink" aria-label={T.profileSimGo(s.name)} title={T.profileSimGo(s.name)} onClick={() => territoryStore.openProfile(s.code)} style={{ color: isDark ? COLORS.accent : LIGHT.accent }}>{s.name}</button>;
-            const vals = [s.pop, s.old, s.bed, s.bus, s.pir];
-            return narrow ? (
-              <div key={s.code} className="tp-simcard" role="row" data-self={idx === 0} style={{ borderColor: palette.border, background: idx === 0 ? palette.bgSubtle : undefined }}>
-                {name}
-                <div className="tp-simvals">
-                  {vals.map((v, k) => (
-                    <span key={k} role="cell"><small style={{ color: palette.textDim }}>{m.cols[k]}</small><b style={{ fontFamily: v === null ? FONT_CJK : FONT_DATA, fontWeight: FONT_WEIGHT.semibold, color: v === null ? palette.textDim : palette.textStrong }}>{v ?? T.uncovered}</b></span>
-                  ))}
-                </div>
-              </div>
-            ) : (
+              : <button type="button" role="rowheader" data-tp="simlink" className="territory-btn tp-simname tp-simlink" aria-label={T.profileSimGo(s.name)} title={T.profileSimGo(s.name)} onClick={() => territoryStore.openProfile(s.code)} style={{ color: isDark ? COLORS.accent : LIGHT.accent }}>{s.name}</button>;
+            return (
               <div key={s.code} className="tp-simrow" role="row" data-self={idx === 0} style={{ borderColor: palette.border, background: idx === 0 ? palette.bgSubtle : undefined }}>
                 {name}
-                {vals.map((v, k) => <span key={k} role="cell" style={{ fontFamily: v === null ? FONT_CJK : FONT_DATA, color: v === null ? palette.textDim : palette.textStrong }}>{v ?? T.uncovered}</span>)}
+                {[s.pop, s.old, s.bed, s.bus, s.pir].map((v, k) => <span key={k} role="cell" style={{ fontFamily: v === null ? FONT_CJK : FONT_DATA, color: v === null ? palette.textDim : palette.textStrong }}>{v ?? T.uncovered}</span>)}
               </div>
             );
           })}
@@ -332,7 +289,7 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
   );
   const topBlock = (m: NonNullable<typeof model>, ax: RadarAxis[]) => (
     <div className="tp-top">
-      <Radar axes={ax} isDark={isDark} T={T} size={narrow ? RADAR_NARROW : RADAR_WIDE} />
+      <Radar axes={ax} isDark={isDark} T={T} size={RADAR} />
       <div className="tp-hilo">
         <HiLo heading={T.profileHiHeading} rows={m.hi} t={palette} />
         <HiLo heading={T.profileLoHeading} rows={m.lo} t={palette} />
@@ -340,7 +297,7 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
     </div>
   );
   const sectionBlock = (s: NonNullable<typeof model>["sections"][number]) => (
-    <section key={s.id} className="tp-sec" aria-labelledby={`tp-h-${s.id}`} style={{ borderTop: tabbed ? undefined : `1px solid ${palette.border}` }}>
+    <section key={s.id} className="tp-sec" aria-labelledby={`tp-h-${s.id}`} style={{ borderTop: `1px solid ${palette.border}` }}>
       <h3 id={`tp-h-${s.id}`} style={{ margin: "0 0 4px", fontSize: FONT_SIZE.lg, fontWeight: FONT_WEIGHT.bold, color: palette.textStrong }}>{s.heading}</h3>
       {s.intro && <p style={{ margin: "0 0 6px", fontSize: FONT_SIZE.md, lineHeight: 1.6, color: palette.textDefault }}>{s.intro}</p>}
       {s.rows.map((r) => <Row key={r.id} row={r} t={palette} />)}
@@ -358,16 +315,16 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
   const content = (
     <FeatureThemeProvider palette={palette}>
       <section
-        className={`territory-profile tp-${placement} tp-lay-${layout}${narrow ? " tp-narrow" : ""}`} aria-label={T.profileAria}
+        className={`territory-profile tp-${variant}`} aria-label={T.profileAria}
         style={{
           ...box, display: "flex", flexDirection: "column", fontFamily: FONT_CJK, color: palette.textDefault,
           background: isDark ? SURFACE.solid : LIGHT.surfacePanel, border: `1px solid ${isDark ? "rgba(100, 170, 255, 0.25)" : LIGHT.border}`, borderRadius: RADIUS.xl,
-          backdropFilter: placement === "sheet" ? undefined : "blur(14px)",
+          backdropFilter: desktop ? "blur(14px)" : undefined,
         }}
       >
         <header style={{ padding: "10px 16px 10px", borderBottom: `1px solid ${palette.border}`, flexShrink: 0 }}>
           <div className="tp-headrow">
-            <button type="button" className="territory-btn tp-back" aria-label={T.profileClose} title={`${T.profileClose}（Esc）`} onClick={close} style={{ color: isDark ? COLORS.accent : LIGHT.accent }}>
+            <button type="button" data-tp="back" className="territory-btn tp-back" aria-label={T.profileClose} title={`${T.profileClose}（Esc）`} onClick={close} style={{ color: isDark ? COLORS.accent : LIGHT.accent }}>
               <ArrowLeft size={14} aria-hidden />{T.profileClose}
             </button>
             <span style={{ fontSize: FONT_SIZE.sm, letterSpacing: 1, color: palette.textDim }}>{T.profileEyebrow}</span>
@@ -376,19 +333,11 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
             {model?.title ?? (state.status === "loading" ? T.profileLoading : T.profileAria)}
             {town?.ty && <span style={{ marginLeft: 8, verticalAlign: 3, fontSize: FONT_SIZE.sm, fontWeight: FONT_WEIGHT.regular, color: palette.textMuted, border: `1px solid ${palette.border}`, borderRadius: RADIUS.md, padding: "1px 6px" }}>{T.unitType(town.ty)}</span>}
           </h2>
-          {model && <p style={{ margin: "6px 0 0", fontSize: narrow ? FONT_SIZE.md : FONT_SIZE.lg, lineHeight: 1.6, color: palette.textStrong }}>{model.lead}</p>}
+          {model && <p style={{ margin: "6px 0 0", fontSize: FONT_SIZE.lg, lineHeight: 1.6, color: palette.textStrong }}>{model.lead}</p>}
         </header>
 
-        {tabbed && model && (
-          <div className="tp-tabs" role="tablist" aria-label={T.profileTabsAria} style={{ borderColor: palette.border }}>
-            {TP_TABS.map((k) => (
-              <button key={k} type="button" role="tab" aria-selected={tab === k} className="tp-tab" onClick={() => tpLayoutStore.setTab(k)}>{T.profileTab(k)}</button>
-            ))}
-          </div>
-        )}
-
         <div ref={bodyRef} className="layer-sidebar-scroll tp-body">
-          {placement === "sheet" && town && (
+          {!desktop && town && (
             <div style={{ marginBottom: SPACING.lg, display: "flex", flexDirection: "column", gap: SPACING.sm }}>
               <LayerSwitch T={T} layer={profileLayer} t={{ muted: palette.textMuted }} />
               <HexLegend cellMeters={cellMetersOf(profileLayer)} layer={profileLayer} isDark={isDark} T={T} fmt={(n) => i18n.formatNumber(n, { maximumFractionDigits: 0 })} transitAttr={transitAttr} />
@@ -402,21 +351,19 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
             </div>
           )}
           {data && !town && <div role="status" style={{ fontSize: FONT_SIZE.md, color: palette.textDim }}>{T.profileNotFound}</div>}
-          {model && axes && town && (tabbed ? (
-            tab === "overview" ? <>{topBlock(model, axes)}{simSection(model)}{sourceBlock}</> : <>{model.sections.filter((s) => s.id === tab).map(sectionBlock)}</>
-          ) : (
+          {model && axes && town && (
             <>
               {topBlock(model, axes)}
               {model.sections.map(sectionBlock)}
               {simSection(model)}
               {sourceBlock}
             </>
-          ))}
+          )}
         </div>
       </section>
     </FeatureThemeProvider>
   );
-  return placement === "left" ? createPortal(content, document.body) : content;
+  return desktop ? createPortal(content, document.body) : content;
 }
 
 function SourceBlock({ total, T, color }: { total: number; T: TerritoryText; color: string }): ReactNode {
@@ -429,5 +376,3 @@ function SourceBlock({ total, T, color }: { total: number; T: TerritoryText; col
   );
 }
 
-/** 供測試與版面檢查：版面代碼型別 */
-export type { TpLayout };

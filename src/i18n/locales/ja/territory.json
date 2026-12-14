@@ -321,13 +321,5 @@
   "territory.profile.table.self": "この郷鎮",
   "territory.profile.table.aria": "この郷鎮と似た3郷鎮の比較",
   "territory.profile.unit.perPing": "/坪",
-  "territory.profile.legend.transitNote": "約{m}mセル。セル中心で判定。居住人口の割合ではありません",
-  "territory.profile.tab.overview": "概要",
-  "territory.profile.tab.population": "人口",
-  "territory.profile.tab.care": "ケア",
-  "territory.profile.tab.transport": "交通",
-  "territory.profile.tab.work": "産業",
-  "territory.profile.tab.housing": "住居",
-  "territory.profile.tab.hazard": "環境",
-  "territory.profile.tabsAria": "プロフィールの区分"
+  "territory.profile.legend.transitNote": "約{m}mセル。セル中心で判定。居住人口の割合ではありません"
 }

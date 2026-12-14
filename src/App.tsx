@@ -3431,7 +3431,7 @@ export default function App() {
                   <RailThemeContext.Provider value={railPalette(isDarkTheme)}>
                     <div data-testid="mobile-territory-panel" style={{ marginTop: 12, display: "flex", flexDirection: "column", maxHeight: "60vh", minHeight: 0 }}>
                       {/* 鄉鎮檔案開著：地方輪廓面板收起（保留狀態，關檔案後原樣回來），檔案直接在最上面 */}
-                      <div style={{ display: territoryProfileCode ? "none" : "contents" }}>
+                      <div style={territoryProfileCode ? { height: 0, overflow: "hidden", visibility: "hidden" } : { display: "contents" }}>
                         <TerritoryPanel isDark={isDarkTheme} onClose={() => territoryStore.setOpen(false)} />
                       </div>
                       {territoryProfileCode && <Suspense fallback={null}><TownProfilePanel isDark={isDarkTheme} variant="sheet" /></Suspense>}
@@ -3866,7 +3866,7 @@ export default function App() {
           <TerritoryCard isDark={isDarkTheme} />
           {/* 鄉鎮檔案：開著時輪廓卡讓位，大面板停靠在同一欄（手機改放底部面板） */}
           {territoryOpen && territoryProfileCode && !isMobile && (
-            <Suspense fallback={null}><TownProfilePanel isDark={isDarkTheme} variant="dock" /></Suspense>
+            <Suspense fallback={null}><TownProfilePanel isDark={isDarkTheme} variant="desktop" /></Suspense>
           )}
         </div>
         {territoryOpen && territoryProfileCode && (

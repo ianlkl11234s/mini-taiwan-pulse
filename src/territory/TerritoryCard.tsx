@@ -93,7 +93,7 @@ function CardBody({ props, isDark }: { props: Record<string, unknown>; isDark: b
         )}
       </div>
       {typeof props.town_code === "string" && props.town_code && (
-        <button ref={openRef} type="button" className="territory-btn territory-profile-open" aria-label={T.profileOpenAria(place)} onClick={() => territoryStore.openProfile(String(props.town_code))}>
+        <button ref={openRef} type="button" data-tp="open" className="territory-btn territory-profile-open" aria-label={T.profileOpenAria(place)} onClick={() => territoryStore.openProfile(String(props.town_code))}>
           {T.profileOpen}
         </button>
       )}
