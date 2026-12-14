@@ -1,5 +1,5 @@
 {
-  "count": 56,
+  "count": 59,
   "gisLayers": {
     "idAccommodation": {
       "layers": [
@@ -103,6 +103,12 @@
       ],
       "type": "idFaults"
     },
+    "idFerries": {
+      "layers": [
+        "id-ferries-line"
+      ],
+      "type": "idFerries"
+    },
     "idFireStations": {
       "layers": [
         "id-fire-circle"
@@ -142,6 +148,12 @@
       ],
       "type": "idImmigrationOffices"
     },
+    "idLighthouses": {
+      "layers": [
+        "id-lighthouses-circle"
+      ],
+      "type": "idLighthouses"
+    },
     "idMarkets": {
       "layers": [
         "id-markets-circle"
@@ -159,6 +171,12 @@
         "id-nature-spots-circle"
       ],
       "type": "idNatureSpots"
+    },
+    "idNavMarks": {
+      "layers": [
+        "id-nav-marks-circle"
+      ],
+      "type": "idNavMarks"
     },
     "idOuterIslands": {
       "layers": [
@@ -1216,6 +1234,30 @@
         "valueText": "0.85"
       }
     ],
+    "idFerries": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "渡輪航線（951 條；往返合併）",
+            "value": "route"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "route"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      }
+    ],
     "idFireStations": [
       {
         "label": "類別",
@@ -1635,6 +1677,39 @@
         "valueText": "0.60"
       }
     ],
+    "idLighthouses": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "燈塔與航行燈（876）",
+            "value": "lighthouse"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "lighthouse"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "idMarkets": [
       {
         "label": "類別",
@@ -1753,6 +1828,44 @@
         "step": 0.05,
         "value": 0.8,
         "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "idNavMarks": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "立標（固定在岸邊或淺灘，346）",
+            "value": "beacon"
+          },
+          {
+            "label": "浮標（漂在水面，176）",
+            "value": "buoy"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "beacon",
+          "buoy"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
       },
       {
         "label": "大小 1.0",

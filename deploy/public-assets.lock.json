@@ -9839,6 +9839,13 @@
    "s3_key": "deploy-assets/world/id_faults.pmtiles"
   },
   {
+   "path": "public/world/id_ferries_osm.pmtiles",
+   "bytes": 8368897,
+   "sha256": "7ec8b8b13ad415eac897ad14508fddc2a236e86180a49ed67b5754b2eb492aae",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/id_ferries_osm.pmtiles"
+  },
+  {
    "path": "public/world/id_fire_stations.pmtiles",
    "bytes": 557745,
    "sha256": "cfe18d373dc89f992eedc12e023ab5d81b0f16f191f7187de11b4ba6e9c52e70",
@@ -9902,6 +9909,13 @@
    "s3_key": "deploy-assets/world/id_inarisk_multi.pmtiles"
   },
   {
+   "path": "public/world/id_lighthouses_osm.pmtiles",
+   "bytes": 1068007,
+   "sha256": "9953d56383b5a1766fdcb55f6af96bd77d7a91ff9e61249b220a61c104c1e7d7",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/id_lighthouses_osm.pmtiles"
+  },
+  {
    "path": "public/world/id_markets.pmtiles",
    "bytes": 3630819,
    "sha256": "0ef2380ce2612ef1c09141d32dcaeba5973ddfea08ac6b967206e8526e73dd9f",
@@ -9921,6 +9935,13 @@
    "sha256": "eb7d2695a9ba532188a4be13eac3c628c21fe0f9a282c35f52b03f44f8de8c8a",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/id_nature_spots.pmtiles"
+  },
+  {
+   "path": "public/world/id_nav_marks_osm.pmtiles",
+   "bytes": 380158,
+   "sha256": "a497ea71445f2c25ead3d6e0cc44a0b3dd847d0d6e0270797b3eb920f159a471",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/id_nav_marks_osm.pmtiles"
   },
   {
    "path": "public/world/id_outer_islands.pmtiles",

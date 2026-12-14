@@ -5020,6 +5020,13 @@
   ]
  },
  {
+  "key": "idFerries",
+  "country": "ID",
+  "datasets": [
+   "id_ferries_osm"
+  ]
+ },
+ {
   "key": "idFireStations",
   "country": "ID",
   "datasets": [
@@ -5083,6 +5090,13 @@
   ]
  },
  {
+  "key": "idLighthouses",
+  "country": "ID",
+  "datasets": [
+   "id_lighthouses_osm"
+  ]
+ },
+ {
   "key": "idMarkets",
   "country": "ID",
   "datasets": [
@@ -5101,6 +5115,13 @@
   "country": "ID",
   "datasets": [
    "id_nature_spots"
+  ]
+ },
+ {
+  "key": "idNavMarks",
+  "country": "ID",
+  "datasets": [
+   "id_nav_marks_osm"
   ]
  },
  {

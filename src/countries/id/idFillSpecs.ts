@@ -6,7 +6,7 @@
  */
 import type { IdLayerSpec } from "./idWavesLayers";
 import { KAB_FIELDS, NEAREST, ODBL, UNSTATED, cat, constGetter, l3, point, propGetter, str } from "./idWavesLayers";
-import type { PhCat, PhPart } from "../../data/intlLayerShared";
+import type { PhCat, PhNote, PhPart } from "../../data/intlLayerShared";
 
 const AT = "2026-12-15";
 const loading = (zh: string, en: string, ja: string) => l3(`印尼${zh}載入中`, `Loading Indonesia ${en}`, `インドネシアの${ja}を読み込み中`);
@@ -47,12 +47,37 @@ const VILLAGE_CATS: readonly PhCat[] = [
   cat("village", ["village"], VILLAGE_COLOR, "觀光村（Jadesta 登錄，2,533）", "Tourism village (Jadesta-registered, 2,533)", "観光村（Jadesta 登録。2,533）", { parts: ["id-village-tourism-circle"] }),
 ];
 
+// ───── 海事：燈塔、航標、渡輪（OSM，Geofabrik 2026-12-13 版）─────
+const OSM_L = l3("ODbL 1.0（OpenStreetMap contributors）", "ODbL 1.0 (OpenStreetMap contributors)", "ODbL 1.0（OpenStreetMap contributors）");
+const OSM_SRC = l3("OpenStreetMap contributors（Geofabrik 印尼檔，資料時點 2026-12-13）", "OpenStreetMap contributors (Geofabrik Indonesia extract, data as of 2026-12-13)", "OpenStreetMap contributors（Geofabrik インドネシア抽出、データ時点 2026-12-13）");
+const NOT_FOR_NAV: PhNote = { text: l3("志工繪製，不可用於航行", "Volunteer-mapped; not for navigation", "ボランティア作成。航行には使用不可") };
+const LH_COLOR = "#facc15";
+const LH_CATS: readonly PhCat[] = [
+  cat("lighthouse", ["lighthouse", "light"], LH_COLOR, "燈塔與航行燈（876）", "Lighthouses and navigation lights (876)", "灯台と航路灯（876）", { parts: ["id-lighthouses-circle"] }),
+];
+const MARK_TYPE = {
+  beacon_lateral: l3("立標・側面標", "Beacon, lateral", "標識・側面標識"), beacon_cardinal: l3("立標・方位標", "Beacon, cardinal", "標識・方位標識"),
+  beacon_isolated_danger: l3("立標・孤立障礙標", "Beacon, isolated danger", "標識・孤立障害標識"), beacon_special_purpose: l3("立標・專用標", "Beacon, special purpose", "標識・特殊標識"),
+  buoy_lateral: l3("浮標・側面標", "Buoy, lateral", "ブイ・側面標識"), buoy_cardinal: l3("浮標・方位標", "Buoy, cardinal", "ブイ・方位標識"),
+  buoy_isolated_danger: l3("浮標・孤立障礙標", "Buoy, isolated danger", "ブイ・孤立障害標識"), buoy_safe_water: l3("浮標・安全水域標", "Buoy, safe water", "ブイ・可航水域標識"),
+  buoy_special_purpose: l3("浮標・專用標", "Buoy, special purpose", "ブイ・特殊標識"),
+};
+const BEACON_COLOR = "#c084fc";
+const BUOY_COLOR = "#f472b6";
+const MARK_CATS: readonly PhCat[] = [
+  cat("beacon", ["beacon_lateral", "beacon_cardinal", "beacon_isolated_danger", "beacon_special_purpose"], BEACON_COLOR, "立標（固定在岸邊或淺灘，346）", "Beacon (fixed on shore or shoal, 346)", "標識（岸や浅瀬に固定、346）", { parts: ["id-nav-marks-circle"] }),
+  cat("buoy", ["buoy_lateral", "buoy_cardinal", "buoy_isolated_danger", "buoy_safe_water", "buoy_special_purpose"], BUOY_COLOR, "浮標（漂在水面，176）", "Buoy (floating, 176)", "ブイ（浮標、176）", { parts: ["id-nav-marks-circle"] }),
+];
+const FERRY_COLOR = "#fb923c";
+const FERRY_CATS: readonly PhCat[] = [cat("route", ["route"], FERRY_COLOR, "渡輪航線（951 條；往返合併）", "Ferry route (951; round trips merged)", "フェリー航路（951。往復は 1 本に統合）", { parts: ["id-ferries-line"] })];
+const YESNO = { yes: l3("是", "Yes", "はい"), no: l3("否", "No", "いいえ") };
+
 export const ID_FILL_SPECS: readonly IdLayerSpec[] = [
   {
     key: "idRivers", file: "id_rivers.pmtiles", sourceId: "id-rivers", srcMinzoom: 4, srcMaxzoom: 11, color: RIVER_COLORS.trunk, count: 72_982, opacity: 0.85,
     parts: [
       { id: "id-rivers-area-fill", sourceLayer: "areas", geom: "fill", minzoom: 6, cat: constGetter("area"), fillOpacity: 0.55 },
-      { id: "id-rivers-line", sourceLayer: "lines", geom: "line", minzoom: 4, cat: propGetter("size_class"), lineWidth: { major: [1.8, 3.4], trunk: [1.2, 2.4], branch: [0.8, 1.6], small: [0.5, 1.1] } },
+      { id: "id-rivers-line", sourceLayer: "lines", geom: "line", minzoom: 4, cat: propGetter("size_class"), lineWidth: { major: [1.3, 2.4], trunk: [1.3, 2.4], branch: [1.3, 2.4], small: [1.3, 2.4] } },
     ],
     cats: RIVER_CATS,
     title: { props: ["name"], fallback: l3("河川", "River", "河川"), fallbackBy: { prop: "size_class", map: RIVER_CLASS } },
@@ -123,6 +148,70 @@ export const ID_FILL_SPECS: readonly IdLayerSpec[] = [
     popupNotes: [NEAREST], sourceOrg: l3("Kementerian Pariwisata（Jadesta 觀光村網），存取 2026-12-15", "Ministry of Tourism of Indonesia (Jadesta), accessed 2026-12-15", "観光省 Jadesta、2026-12-15 取得"),
     sourceUrl: "https://jadesta.kemenpar.go.id/sebaran", license: UNSTATED, fetchedAt: AT,
     loading: loading("觀光村", "tourism villages", "観光村"),
+  },
+  {
+    key: "idLighthouses", file: "id_lighthouses_osm.pmtiles", sourceId: "id-lighthouses", srcMinzoom: 3, srcMaxzoom: 14, color: LH_COLOR, count: 876, opacity: 0.9,
+    parts: [point("id-lighthouses-circle", "lighthouses", 3, propGetter("kind"), { hollow: { when: ["==", ["get", "kind"], "light"] as unknown[], js: (p: Record<string, unknown>) => p.kind === "light", label: l3("空心＝無名稱的航行燈", "Hollow = unnamed navigation light", "白抜き＝名称のない航路灯") } } as Partial<PhPart>)],
+    cats: LH_CATS,
+    title: { props: ["name"], fallback: l3("燈塔", "Lighthouse", "灯台") },
+    fields: [
+      { prop: "height_m", label: l3("高度", "Height", "高さ"), kind: "num", unit: "m", digits: 0 },
+      { prop: "light_range_nm", label: l3("燈光射程", "Light range", "光達距離"), kind: "num", unit: l3("海里", "nautical miles", "海里"), digits: 0 },
+      { prop: "light_character", label: l3("燈光特性", "Light character", "灯質") },
+      { prop: "operator", label: l3("管理單位", "Operator", "管理者") },
+      ...KAB_FIELDS,
+    ],
+    legendNotes: [
+      l3("OSM 燈塔與航行燈 876 處（man_made=lighthouse，或 seamark 燈塔、主燈、副燈）；150 m 內重複合併 29 處、標示廢棄 1 處與印尼縣市 5 km 外 80 處（鄰國、公海）已排除", "876 OSM lighthouses and navigation lights (man_made=lighthouse or seamark lighthouse/major/minor light); 29 duplicates within 150 m merged, 1 disused and 80 more than 5 km from any Indonesian regency (neighbouring countries, open sea) excluded", "OSM の灯台・航路灯 876 件（man_made=lighthouse または seamark の灯台・主要灯・副灯）。150 m 以内の重複 29 件を統合、廃止 1 件とインドネシアの県市から 5 km 超の 80 件（隣国・公海）を除外"),
+      l3("官方開放檔案查無燈塔名冊（BIG 海事服務只有外圍小島、BNPB 只有機場與港口），所以用 OSM；名稱只有 625 處", "No official open lighthouse list was found (BIG's maritime service has only outer islands, BNPB only airports and ports), so OSM is used; 625 have a name", "公式のオープンデータに灯台名簿は見つからず（BIG の海事サービスは外縁島のみ、BNPB は空港と港のみ）、OSM を使用。名称があるのは 625 件"),
+      l3("OSM 志工繪製，覆蓋不均，不可用於航行", "Volunteer-mapped OSM data with uneven coverage; not for navigation", "ボランティアが作成した OSM データで網羅性にばらつきあり。航行には使用不可"),
+    ],
+    popupNotes: [NEAREST, NOT_FOR_NAV], sourceOrg: OSM_SRC, sourceUrl: "https://www.openstreetmap.org/copyright", license: OSM_L, fetchedAt: AT,
+    loading: loading("燈塔", "lighthouses", "灯台"),
+  },
+  {
+    key: "idNavMarks", file: "id_nav_marks_osm.pmtiles", sourceId: "id-nav-marks", srcMinzoom: 4, srcMaxzoom: 14, color: BEACON_COLOR, count: 523, opacity: 0.9,
+    parts: [point("id-nav-marks-circle", "marks", 4, propGetter("mark_type"), {} as Partial<PhPart>)],
+    cats: MARK_CATS,
+    title: { props: ["name"], fallback: l3("航標", "Navigation mark", "航路標識"), fallbackBy: { prop: "mark_type", map: MARK_TYPE } },
+    fields: [
+      { prop: "mark_type", label: l3("類型", "Type", "種類"), map: MARK_TYPE },
+      { prop: "category", label: l3("側面標方向", "Lateral category", "側面標識の区分"), kind: "code" },
+      { prop: "colour", label: l3("顏色", "Colour", "色"), kind: "code" },
+      { prop: "light_character", label: l3("燈光特性", "Light character", "灯質") },
+      ...KAB_FIELDS,
+    ],
+    legendNotes: [
+      l3("OSM seamark 立標與浮標 523 處（593 筆中，印尼縣市 5 km 外 70 處已排除）；這不是官方航標表，覆蓋遠少於實際數量", "523 OSM seamark beacons and buoys (70 of 593 more than 5 km from any Indonesian regency excluded); not an official navaid list, and coverage is far below the real number", "OSM seamark の標識・ブイ 523 件（593 件中、インドネシアの県市から 5 km 超の 70 件を除外）。公式の航路標識表ではなく、実数よりはるかに少ない"),
+      l3("OSM 志工繪製，不可用於航行", "Volunteer-mapped OSM data; not for navigation", "ボランティア作成の OSM データ。航行には使用不可"),
+    ],
+    popupNotes: [NEAREST, NOT_FOR_NAV], sourceOrg: OSM_SRC, sourceUrl: "https://www.openstreetmap.org/copyright", license: OSM_L, fetchedAt: AT,
+    loading: loading("航標", "navigation marks", "航路標識"),
+  },
+  {
+    key: "idFerries", file: "id_ferries_osm.pmtiles", sourceId: "id-ferries", srcMinzoom: 3, srcMaxzoom: 12, color: FERRY_COLOR, count: 951, opacity: 0.9,
+    parts: [{ id: "id-ferries-line", sourceLayer: "routes", geom: "line", minzoom: 3, cat: constGetter("route") }],
+    cats: FERRY_CATS,
+    title: { props: ["name"], fallback: l3("渡輪航線", "Ferry route", "フェリー航路") },
+    fields: [
+      { prop: "operator", label: l3("營運者", "Operator", "運航者") },
+      { prop: "from", label: l3("起點", "From", "起点") },
+      { prop: "to", label: l3("終點", "To", "終点") },
+      { prop: "duration", label: l3("航行時間", "Duration", "所要時間") },
+      { prop: "vehicles", label: l3("可載車", "Carries vehicles", "車両の積載"), map: YESNO },
+      { prop: "length_km", label: l3("航線長度", "Route length", "航路長"), kind: "num", unit: "km", digits: 1 },
+      { prop: "n_directions", label: l3("合併的方向數", "Directions merged", "統合した方向数"), kind: "num", digits: 0 },
+      { prop: "cross_border", label: l3("跨國航線", "Cross-border route", "国際航路"), map: YESNO },
+      { prop: "incomplete", label: l3("航線不完整", "Route incomplete", "航路が不完全"), map: { yes: YESNO.yes } },
+      ...KAB_FIELDS,
+    ],
+    legendNotes: [
+      l3("OSM route=ferry 951 條：384 條關聯（成員線段合併）加上沒掛在關聯下的線；往返兩條幾何相同者 177 條已合併；碰不到印尼的 4 條已排除", "951 OSM route=ferry routes: 384 relations (member segments merged) plus lines not in any relation; 177 round-trip duplicates with identical geometry merged; 4 not touching Indonesia excluded", "OSM route=ferry 951 本：関係 384（メンバー線分を結合）と関係に属さない線。幾何が同一の往復 177 本を統合、インドネシアに接しない 4 本を除外"),
+      l3("資料取自 Geofabrik 的印尼裁切檔：跨國航線可能在國界被切斷，11 條端點在印尼陸地 22 km 外已標「跨國航線」；1 條缺成員線段，標「航線不完整」，沒有補線", "From Geofabrik's Indonesia-clipped extract: cross-border routes may be cut at the clip edge; 11 routes with an end more than 22 km from Indonesian land are marked cross-border; 1 route is missing member segments and marked incomplete, with no lines added", "Geofabrik のインドネシア切り出しファイル由来：国際航路は切り出し境界で途切れることがある。端点がインドネシアの陸地から 22 km 超の 11 本を国際航路と表示、メンバー線分が欠けた 1 本は不完全と表示し、線は補っていない"),
+      l3("停航的航線可能仍留在 OSM；OSM 志工繪製，不可用於航行", "Discontinued routes may remain in OSM; volunteer-mapped, not for navigation", "運休した航路が OSM に残ることがある。ボランティア作成で航行には使用不可"),
+    ],
+    popupNotes: [NEAREST, NOT_FOR_NAV], sourceOrg: OSM_SRC, sourceUrl: "https://www.openstreetmap.org/copyright", license: OSM_L, fetchedAt: AT,
+    loading: loading("渡輪航線", "ferry routes", "フェリー航路"),
   },
 ];
 

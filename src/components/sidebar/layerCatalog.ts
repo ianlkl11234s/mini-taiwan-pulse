@@ -4302,6 +4302,8 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "ID",
     defaultCollapsed: true,
     groups: [
+      { title: "渡輪航線", layers: [fromManifest("idFerries")] },
+      { title: "燈塔與航標", layers: [fromManifest("idLighthouses"), fromManifest("idNavMarks")] },
       { title: "場站", layers: [fromManifest("idStations")] },
       { title: "樞紐節點", layers: [fromManifest("idTransportHubs")] },
       { title: "路網", layers: [fromManifest("idRailLines")] },

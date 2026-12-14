@@ -54,5 +54,8 @@
   "layer.idIkn": "新首都 IKN の範囲・計画（インドネシア）",
   "layer.idRivers": "河川（インドネシア）",
   "layer.idDams": "ダムと貯水池（インドネシア）",
-  "layer.idVillageTourism": "観光村（インドネシア）"
+  "layer.idVillageTourism": "観光村（インドネシア）",
+  "layer.idLighthouses": "灯台（インドネシア）",
+  "layer.idNavMarks": "航路標識（インドネシア）",
+  "layer.idFerries": "フェリー航路（インドネシア）"
 }
