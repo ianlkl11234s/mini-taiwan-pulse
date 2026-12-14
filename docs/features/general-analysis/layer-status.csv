@@ -2778,6 +2778,7 @@ jpPortsGsi,港灣與漁港 Ports (GSI map),JP,日本,交通,custom,verified,jp_p
 jpPortBerths,港灣碼頭設施 Port Berths,JP,日本,交通,custom,verified,jp_port_berths,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"有填報維護資訊的公共碼頭設施 1,500 處（39 都道府縣），不是全部碼頭；東京灣、瀨戶內海較多"
 jpNavMarks,燈塔與航路標識 Lighthouses & Nav Marks,JP,日本,交通,custom,verified,jp_nav_marks,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"燈塔 3,032 座、浮標 1,180、立標與燈標 558、照射燈與導燈 196、信號所 49；燈塔畫得較大"
 jpFerryOsm,渡輪航線與碼頭（OSM） Ferry Routes (OSM),JP,日本,交通,custom,verified,jp_ferry_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,不完整：航線 766 段、碼頭 844 處；以群組方式繪製的航線與畫成面的碼頭沒有收
+jpBusRoutes,巴士路線 Bus Routes,JP,日本,交通,custom,verified,jp_bus_routes,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,民營、公營與社區巴士行駛的路段（社區巴士的業者寫自治體名）；不含高速巴士與預約制巴士
 jpSharedBikes,共享單車站 Bike Share,JP,日本,交通,custom,verified,jp_shared_bikes,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"兩家業者共 17,923 站：HELLO CYCLING 15,976、docomo 東京 1,947；其他城市的系統沒有收"
 jpHighwayBusStops,高速巴士站 Highway Bus Stops,JP,日本,交通,custom,verified,jp_highway_bus_stops,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"5,152 站（2023 年度），點越大路線越多；同一地點的多家業者合成一站"
 jpLandslidePrevention,地滑防止區域 Landslide Prevention Areas,JP,日本,災害,custom,verified,jp_landslide_prevention,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"依地滑防止法指定的 6,920 區；未涵蓋：香川縣、宮城縣（國交、林野）、長野縣（農林、林野）與各機關未公開部分"

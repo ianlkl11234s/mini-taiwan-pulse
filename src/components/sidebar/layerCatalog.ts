@@ -2896,7 +2896,7 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "場站", layers: [fromManifest("jpStations"), fromManifest("jpBusStops"), fromManifest("jpHighwayBusStops"), fromManifest("jpSharedBikes")] },
       { title: "歷史軌跡", layers: [fromManifest("jpHistoricalFlightTrails")] },
-      { title: "路網", layers: [fromManifest("jpRailways"), fromManifest("jpExpressways"), fromManifest("jpMajorRoads"), fromManifest("jpMunicipalRoads"), fromManifest("jpFerryOsm")] },
+      { title: "路網", layers: [fromManifest("jpRailways"), fromManifest("jpExpressways"), fromManifest("jpMajorRoads"), fromManifest("jpMunicipalRoads"), fromManifest("jpBusRoutes"), fromManifest("jpFerryOsm")] },
       { title: "樞紐節點", layers: [fromManifest("jpAirports"), fromManifest("jpPortsGsi"), fromManifest("jpPortBerths"), fromManifest("jpNavMarks")] },
     ],
   },
