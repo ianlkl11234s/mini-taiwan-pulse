@@ -4,7 +4,7 @@
  *   頂端：地名（鄉鎮／村里加類型徽章）→ 六軸雷達（跟著排名範圍）→ 六個等級徽章（3×2）→ 選中大類的細項與組成比例條 → 來源行。
  * 值是點擊當下的磚內屬性快照（territoryStore.selected）。三種狀態分開畫：S–D、沒有（原始值 0，灰）、未涵蓋（斜線，不當 D 或 0）。
  */
-import { useId, useMemo, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ChevronRight, X } from "lucide-react";
 import { Row, Title } from "../components/featureInfo/shared";
 import { DARK_FEATURE, FeatureThemeProvider, LIGHT_FEATURE, useFeatureTheme } from "../components/featureInfo/featureTheme";
@@ -14,7 +14,7 @@ import { beatCaption, eyebrowText, useTerritoryText, type TerritoryText } from "
 import {
   attrFormula, attrHint, attrShortName, availableAtRes, borrowedFromRes, buildColorScale, isStateMain, stateFamilyOf, stateScoreField, townValueTag, industryGroupOf, dominantResource, formatAttrValue, gradeColor, gradeStateOf, gradeThresholds, groupItems,
   groupsWithData, INDUSTRY_SPEC_KEY, SCORE_KEYS, isScoreKey, levelFormula, levelNote, levelOf, natureOf, noneFill, RESOURCE_COMPOSITION_KEY, scoreFieldFor, SPEC_DETAIL_KEYS,
-  territoryLang, unavailableReason,
+  territoryLang, TRANSIT_LEVEL_KEY, unavailableReason,
   type GradeState, type TerritoryLang, type RankScope, type ScoreKey, type TerritoryAttribute, type TerritoryLevel, type TerritoryMode, type TerritoryRes,
 } from "./territoryAttributes";
 import { territoryStore, useTerritory } from "./territoryStore";
@@ -27,9 +27,9 @@ const CJK = /[㐀-鿿]/;
 const monoOk = (s: string | null) => s !== null && !CJK.test(s);
 
 export function TerritoryCard({ isDark }: { isDark: boolean }) {
-  const { open, selected } = useTerritory();
+  const { open, selected, profileCode } = useTerritory();
   const T = useTerritoryText();
-  if (!open || !selected) return null;
+  if (!open || !selected || profileCode) return null;
   const palette = isDark ? DARK_FEATURE : LIGHT_FEATURE;
   return (
     <FeatureThemeProvider palette={palette}>
@@ -59,7 +59,12 @@ function CardBody({ props, isDark }: { props: Record<string, unknown>; isDark: b
   const t = useFeatureTheme();
   const T = useTerritoryText();
   const { formatNumber } = useLocale();
-  const { rankScope, mode, group } = useTerritory();
+  const { rankScope, mode, group, profileReturnFocus } = useTerritory();
+  const openRef = useRef<HTMLButtonElement>(null);
+  // 關閉鄉鎮檔案（按鈕或 Esc）後，焦點回到這顆入口按鈕
+  useEffect(() => {
+    if (profileReturnFocus && openRef.current) { openRef.current.focus(); territoryStore.ackReturnFocus(); }
+  }, [profileReturnFocus]);
   const { list, groups: fileGroups } = useTerritoryModel(true);
   const res = Number(props.res);
   const level = levelOf(mode, res as TerritoryRes);
@@ -87,6 +92,11 @@ function CardBody({ props, isDark }: { props: Record<string, unknown>; isDark: b
           <span title={props.unit_type_src === "area" ? `${T.unitTypeNote}；${T.unitTypeArea}` : T.unitTypeNote} style={{ flexShrink: 0, fontSize: FONT_SIZE.xs, color: t.textMuted, border: `1px solid ${t.border}`, borderRadius: RADIUS.sm, padding: "1px 5px", marginBottom: 4 }}>{unitType}</span>
         )}
       </div>
+      {typeof props.town_code === "string" && props.town_code && (
+        <button ref={openRef} type="button" data-tp="open" className="territory-btn territory-profile-open" aria-label={T.profileOpenAria(place)} onClick={() => territoryStore.openProfile(String(props.town_code))}>
+          {T.profileOpen}
+        </button>
+      )}
       {/* 雷達與等級徽章固定在卡片上半（不隨細項捲走）；矮視窗時雷達由 CSS 縮小（territory.css） */}
       <div style={{ flexShrink: 0 }}>
         <Radar axes={axes} isDark={isDark} T={T} />
@@ -103,19 +113,20 @@ function CardBody({ props, isDark }: { props: Record<string, unknown>; isDark: b
 }
 
 // ── 雷達圖（SVG 自畫，不加套件）────────────────────────────────────
-interface RadarAxis { key: ScoreKey; label: string; state: GradeState }
+export interface RadarAxis { key: ScoreKey; label: string; state: GradeState }
 
 // 寬度留給左右兩軸的標籤（英文「Not covered」約 62px，252 寬時右軸被裁）
-const RADAR_W = 272;
-const RADAR_H = 200;
-const RADAR_R = 56;
+const DEFAULT_RADAR = { w: 272, h: 200, r: 56 };
 
 /**
  * 6 軸雷達：半徑＝分數／100；環線畫在等級分界（15／40／70／90）與 100。
  * 軸標籤估寬超過該側可用寬度時在空白處折成兩行（英文），不讓 viewBox 邊緣裁掉。
  * 未涵蓋的軸畫虛線、不畫點，也不把形狀縮到中心（只連相鄰兩軸都有值的那幾塊扇形）；沒有（原始值 0）畫在中心的灰點。
  */
-function Radar({ axes, isDark, T }: { axes: RadarAxis[]; isDark: boolean; T: TerritoryText }) {
+export function Radar({ axes, isDark, T, size }: { axes: RadarAxis[]; isDark: boolean; T: TerritoryText; size?: { w: number; h: number; r: number } }) {
+  const RADAR_W = size?.w ?? DEFAULT_RADAR.w;
+  const RADAR_H = size?.h ?? DEFAULT_RADAR.h;
+  const RADAR_R = size?.r ?? DEFAULT_RADAR.r;
   const t = useFeatureTheme();
   const cx = RADAR_W / 2;
   const cy = RADAR_H / 2;
@@ -267,8 +278,9 @@ function StateBlock({ attr: a, parts, props, level, mode, rankScope, area, isDar
       )}
       {hasValue && a.key === "st_pir_std" && a.higher_is === "worse" && <SmallNote text={T.legendFewerBetter} />}
       {/* 輔助數字不跟主值走：主值未涵蓋時（金門的發電÷用電）用電量仍有值，各列自己寫值或未涵蓋 */}
+      {hasValue && a.key === "st_care_beds_per100" && Number(props[a.key]) === 0 && <SmallNote text={T.stateCareNone} />}
       {here && parts.map((p) => (p.kind === "flag"
-        ? (Number(props[p.key]) === 1 && present(props[p.key]) ? <SmallNote key={p.key} text={T.statePowerLocUncertain} warnColor={isDark ? COLORS.statusWarn : LIGHT.statusWarn} /> : null)
+        ? (Number(props[p.key]) === 1 && present(props[p.key]) ? <SmallNote key={p.key} text={p.key === "st_transit_low_registry" ? T.stateTransitLowRegistry : T.statePowerLocUncertain} warnColor={isDark ? COLORS.statusWarn : LIGHT.statusWarn} /> : null)
         : <AuxRow key={p.key} attr={p} props={props} level={level} formatNumber={formatNumber} lang={lang} />))}
       {notes.map((n) => <SmallNote key={n} text={n} />)}
       {formula && (
@@ -367,7 +379,7 @@ function ValueRow({ attr: a, props, level, mode, formatNumber }: {
   const here = availableAtRes(a, level);
   const reason = unavailableReason(a, level);
   const hint = attrHint(a, level, lang);
-  const shown = here ? formatAttrValue(a, props[a.key], formatNumber, { lang, yes: T.flagYes, no: T.flagNo }) : null;
+  const shown = here ? (a.key === TRANSIT_LEVEL_KEY && present(props[a.key]) ? T.transitLevel(props[a.key]) : formatAttrValue(a, props[a.key], formatNumber, { lang, yes: T.flagYes, no: T.flagNo })) : null;
   const borrowed = borrowedFromRes(props, a.key);
   const tag = shown ? townValueTag(a, mode, props) : null;
   return (

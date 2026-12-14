@@ -14,10 +14,10 @@ import { categoricalColor, categoricalNeutral } from "../map/mapStyleScale";
 import { TERRITORY_LOADING_LABEL } from "./territoryText";
 
 // 一對資產一起換版（S3／R2 只寫不覆蓋）：資料重產時兩個檔名的日期一起改
-export const TERRITORY_ATTRIBUTES_URL = "./geo/h3_territory/attributes_20261201.json";
-export const TERRITORY_PMTILES_URL = "./geo/h3_territory/tw_h3_grid_20261201.pmtiles";
+export const TERRITORY_ATTRIBUTES_URL = "./geo/h3_territory/attributes_20261214.json";
+export const TERRITORY_PMTILES_URL = "./geo/h3_territory/tw_h3_grid_20261214.pmtiles";
 /** 鄉鎮／村里界面（圖層 town、village），和格子 PMTiles 同版一起換 */
-export const TERRITORY_ADMIN_PMTILES_URL = "./geo/h3_territory/tw_h3_admin_20261201.pmtiles";
+export const TERRITORY_ADMIN_PMTILES_URL = "./geo/h3_territory/tw_h3_admin_20261214.pmtiles";
 export const TERRITORY_SOURCE_LAYER = "cells";
 export const TERRITORY_RESOLUTIONS = [5, 6, 7, 8, 9] as const;
 export type TerritoryRes = (typeof TERRITORY_RESOLUTIONS)[number];
@@ -153,6 +153,9 @@ export const STATE_FAMILIES = [
   { key: "st_jobs_ratio", id: "jobs", scheme: "labor", aux: ["st_prod_per_worker", "st_persons_engaged"] },
   { key: "st_shelter_indoor_per100", id: "shelter", scheme: "health", aux: ["st_shelter_outdoor_per100", "st_shelter_unlabeled_share", "st_shelter_n"] },
   { key: "st_power_ratio", id: "power", scheme: "utilities", aux: ["st_power_net", "st_power_gen", "st_power_cons", "st_power_loc_uncertain"] },
+  // 20261214：老人照顧量能（無等級、不評好壞）與公共運輸服務（有等級；公車登錄偏少旗標只在卡片以一句提示顯示）
+  { key: "st_care_beds_per100", id: "care", scheme: "environment", aux: ["st_care_beds_nbr_per100", "st_care_beds"] },
+  { key: "st_transit_share", id: "transit", scheme: "transport", aux: ["st_transit_any_share", "st_transit_low_registry"] },
 ] as const;
 export type StateFamilyId = (typeof STATE_FAMILIES)[number]["id"];
 function STATE_FAMILIES_KEYS(): string[] { return STATE_FAMILIES.flatMap((f) => [f.key, ...f.aux]); }
@@ -250,9 +253,11 @@ export const ATTR_NATURE: Readonly<Record<string, AttrNature>> = {
   factory_count: "raw",
   factory_access: "raw",
   landslide_growing: "flag",
+  // 20261214 交通：公共運輸班次等級（格心類別，只有 res9、res8）
+  transit_level: "raw",
   // 20261201 狀態大類：主屬性與輔助數字都是原始量（主屬性用固定級距上色，有等級者另讀 score_keys），位置未確認是旗標
   ...Object.fromEntries(
-    STATE_FAMILIES_KEYS().map((k) => [k, (k === "st_power_loc_uncertain" ? "flag" : "raw") as AttrNature]),
+    STATE_FAMILIES_KEYS().map((k) => [k, (k === "st_power_loc_uncertain" || k === "st_transit_low_registry" ? "flag" : "raw") as AttrNature]),
   ),
 };
 
@@ -342,6 +347,11 @@ export const industryGroupOf = (code: string): IndustryGroupId | null => {
   const i = INDUSTRY_GROUP_INDEX.get(code);
   return i === undefined ? null : INDUSTRY_GROUPS[i]!.id;
 };
+/** 公共運輸班次等級（格心類別，res9／8）：hi 班次夠多、lo 班次較少、none 附近沒有站、unk 班表不全（未涵蓋，畫斜線，不當 none） */
+export const TRANSIT_LEVEL_KEY = "transit_level";
+export const TRANSIT_LEVELS = ["hi", "lo", "none", "unk"] as const;
+export type TransitLevel = (typeof TRANSIT_LEVELS)[number];
+export const TRANSIT_UNKNOWN = "unk";
 const isIndustryAttr = (key: string) => key === INDUSTRY_TOP_KEY || key === INDUSTRY_SPEC_KEY;
 
 // ── 色系 ──────────────────────────────────────────────────────────
@@ -626,6 +636,18 @@ export function buildColorScale(attr: TerritoryAttribute, isDark: boolean, level
       otherColor: categoricalNeutral(isDark),
     };
   }
+  if (attr.key === TRANSIT_LEVEL_KEY) {
+    // 固定順序與色：hi／lo 類別色、none 實心灰（附近真的沒有站）；unk 不上色（斜線＝未涵蓋）
+    return {
+      type: "categories",
+      entries: [
+        { value: "hi", label: "hi", color: categoricalColor(0, isDark) },
+        { value: "lo", label: "lo", color: categoricalColor(1, isDark) },
+        { value: "none", label: "none", color: noneFill(isDark) },
+      ],
+      otherColor: categoricalNeutral(isDark),
+    };
+  }
   if (attr.kind === "category" && isIndustryAttr(attr.key)) {
     const labels = new Map(normaliseCategories(attr.categories, level).map((c) => [c.value, c.label] as const));
     return {
@@ -741,6 +763,7 @@ export function dominantResource(props: Record<string, unknown>): string | null 
 
 /** 「有值」條件（上色）：一般＝該欄存在；資源組成看森林面積比 */
 export function presentExpr(attr: TerritoryAttribute): Expr {
+  if (attr.key === TRANSIT_LEVEL_KEY) return ["all", ["has", attr.key], ["!=", ["to-string", ["get", attr.key]], TRANSIT_UNKNOWN]];
   return attr.key === RESOURCE_COMPOSITION_KEY ? ["has", RESOURCE_PARTS[0]] : ["has", attr.key];
 }
 /** 「沒有」條件（原始值確實是 0，畫實心灰）：分數看等級欄 none、產業組成看公司數有值、資源組成三類皆 0；其他屬性的 0 本身就是有值 */
@@ -987,6 +1010,8 @@ export function formatStateValue(attr: TerritoryAttribute, v: number, fmt: (n: n
   // 金額：英文的「10,000 TWD／thousand TWD」不能直接接在數字後，換算成 NT$…M／k
   if (unit === "萬元" && lang === "en") return `NT$${fmt(v / 100, { maximumFractionDigits: Math.abs(v) >= 1000 ? 0 : 1 })}M`;
   if (unit === "千元" && lang === "en") return `NT$${fmt(v, { maximumFractionDigits: 0 })}k`;
+  // 每百位老人的照顧床位：單位欄太長，值後只接「床」
+  if (unit.startsWith("床／百位")) return `${fmt(v, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} ${lang === "en" ? "beds" : "床"}`;
   if (unit === "年" || unit === "人／百人") return withUnit(fmt(v, { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
   if (unit === "‰") return signed(v, `${fmt(v, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}${lang === "zh-TW" ? "‰" : ` ${u}`}`);
   return null;

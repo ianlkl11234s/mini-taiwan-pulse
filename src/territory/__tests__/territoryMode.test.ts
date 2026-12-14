@@ -56,8 +56,8 @@ describe("領土格模式切換 store", () => {
 
 describe("卡片眉標與排名文字", () => {
   it("眉標：格子卡帶大小、鄉鎮卡、村里卡", () => {
-    expect(eyebrowText(zh, "grid", 5)).toBe("領土卡 · 約 10 公里格");
-    expect(eyebrowText(zh, "grid", 6)).toBe("領土卡 · 約 3.5 公里格");
+    expect(eyebrowText(zh, "grid", 5)).toBe("輪廓卡 · 約 10 公里格");
+    expect(eyebrowText(zh, "grid", 6)).toBe("輪廓卡 · 約 3.5 公里格");
     expect(eyebrowText(zh, "town", NaN)).toBe("鄉鎮卡");
     expect(eyebrowText(zh, "village", NaN)).toBe("村里卡");
   });
