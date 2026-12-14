@@ -1,5 +1,5 @@
 {
-  "count": 85,
+  "count": 95,
   "gisLayers": {
     "caAbFloodHazard": {
       "layers": [
@@ -80,6 +80,18 @@
       ],
       "type": "caCriticalHabitat"
     },
+    "caCriticalMinerals": {
+      "layers": [
+        "ca-critical-minerals-circle"
+      ],
+      "type": "caCriticalMinerals"
+    },
+    "caCsoSystems": {
+      "layers": [
+        "ca-cso-systems-circle"
+      ],
+      "type": "caCsoSystems"
+    },
     "caDams": {
       "layers": [
         "ca-dams-circle"
@@ -124,6 +136,18 @@
         "ca-ecozones-fill"
       ],
       "type": "caEcozones"
+    },
+    "caEvCharging": {
+      "layers": [
+        "ca-ev-charging-circle"
+      ],
+      "type": "caEvCharging"
+    },
+    "caFederalContaminatedSites": {
+      "layers": [
+        "ca-fcsi-sites-circle"
+      ],
+      "type": "caFederalContaminatedSites"
     },
     "caFederalDistricts": {
       "layers": [
@@ -215,6 +239,12 @@
       ],
       "type": "caMarineConservation"
     },
+    "caMarineWeatherStations": {
+      "layers": [
+        "ca-marine-weather-stations-circle"
+      ],
+      "type": "caMarineWeatherStations"
+    },
     "caMaritimeZones": {
       "layers": [
         "ca-maritime-boundaries-line",
@@ -227,6 +257,18 @@
         "ca-mines-circle"
       ],
       "type": "caMines"
+    },
+    "caNapsStations": {
+      "layers": [
+        "ca-naps-stations-circle"
+      ],
+      "type": "caNapsStations"
+    },
+    "caNavAids": {
+      "layers": [
+        "ca-nav-aids-circle"
+      ],
+      "type": "caNavAids"
     },
     "caNpriFacilities": {
       "layers": [
@@ -361,6 +403,12 @@
       ],
       "type": "caRiversLakes"
     },
+    "caSmallCraftHarbours": {
+      "layers": [
+        "ca-small-craft-harbours-circle"
+      ],
+      "type": "caSmallCraftHarbours"
+    },
     "caSoilLandscapes": {
       "layers": [
         "ca-soil-landscapes-uncovered-line",
@@ -398,11 +446,23 @@
       ],
       "type": "caTransitStops"
     },
+    "caWasteSites": {
+      "layers": [
+        "ca-solid-waste-sites-circle"
+      ],
+      "type": "caWasteSites"
+    },
     "caWastewaterSystems": {
       "layers": [
         "ca-wastewater-systems-circle"
       ],
       "type": "caWastewaterSystems"
+    },
+    "caWaterQualitySites": {
+      "layers": [
+        "ca-wq-sites-circle"
+      ],
+      "type": "caWaterQualitySites"
     },
     "caWildfirePoints": {
       "layers": [
@@ -934,6 +994,92 @@
         "valueText": "1.0"
       }
     ],
+    "caCriticalMinerals": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "進階探勘案",
+            "value": "advanced_exploration"
+          },
+          {
+            "label": "礦場與其他生產據點",
+            "value": "mine"
+          },
+          {
+            "label": "進階加工案",
+            "value": "advanced_processing"
+          },
+          {
+            "label": "加工設施",
+            "value": "processing"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "advanced_exploration",
+          "mine",
+          "advanced_processing",
+          "processing"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "caCsoSystems": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "該年有溢流（≥ 1 個溢流點）",
+            "value": "discharged"
+          },
+          {
+            "label": "該年沒有溢流",
+            "value": "none"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "discharged",
+          "none"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "caDams": [
       {
         "label": "類別",
@@ -1334,6 +1480,102 @@
         "step": 0.05,
         "value": 0.35,
         "valueText": "0.35"
+      }
+    ],
+    "caEvCharging": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "政府名冊站點（ODI，多未標功率與對象）",
+            "value": "odi_registry"
+          },
+          {
+            "label": "補助案：公共場所",
+            "value": "zevip_public"
+          },
+          {
+            "label": "補助案：職場（不對外）",
+            "value": "zevip_workplace"
+          },
+          {
+            "label": "補助案：多戶住宅（不對外）",
+            "value": "zevip_murb"
+          },
+          {
+            "label": "補助案：車隊（不對外）",
+            "value": "zevip_fleet"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "odi_registry",
+          "zevip_public",
+          "zevip_workplace",
+          "zevip_murb",
+          "zevip_fleet"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "caFederalContaminatedSites": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "現行場址",
+            "value": "active"
+          },
+          {
+            "label": "疑似場址",
+            "value": "suspected"
+          },
+          {
+            "label": "已結案場址",
+            "value": "closed"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "active",
+          "suspected",
+          "closed"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "caFederalDistricts": [
@@ -1889,6 +2131,39 @@
         "valueText": "0.55"
       }
     ],
+    "caMarineWeatherStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "海洋氣象站與浮標（自動站）",
+            "value": "station"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "station"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "caMaritimeZones": [
       {
         "label": "類別",
@@ -1995,6 +2270,92 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "caNapsStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "一般人口暴露（都市）",
+            "value": "PE"
+          },
+          {
+            "label": "區域背景（市區外）",
+            "value": "RB"
+          },
+          {
+            "label": "交通源影響",
+            "value": "T"
+          },
+          {
+            "label": "固定污染源影響",
+            "value": "PS"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "PE",
+          "RB",
+          "T",
+          "PS"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "caNavAids": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "航行燈",
+            "value": "light"
+          },
+          {
+            "label": "航行標（無燈）",
+            "value": "beacon"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "light",
+          "beacon"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
       },
       {
         "label": "大小 1.0",
@@ -3250,6 +3611,49 @@
         "valueText": "0.80"
       }
     ],
+    "caSmallCraftHarbours": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "核心漁港（Core Fishing）",
+            "value": "core_fishing"
+          },
+          {
+            "label": "非核心漁港（Non-Core Fishing）",
+            "value": "non_core_fishing"
+          },
+          {
+            "label": "遊憩港（Recreational）",
+            "value": "recreational"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "core_fishing",
+          "non_core_fishing",
+          "recreational"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "caSoilLandscapes": [
       {
         "label": "類別",
@@ -3601,6 +4005,59 @@
         "valueText": "1.0"
       }
     ],
+    "caWasteSites": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "掩埋場（工程掩埋）",
+            "value": "landfill"
+          },
+          {
+            "label": "傾倒場",
+            "value": "dump"
+          },
+          {
+            "label": "廢棄物處理與處置設施",
+            "value": "treatment"
+          },
+          {
+            "label": "轉運站、物料回收、堆肥",
+            "value": "transfer"
+          },
+          {
+            "label": "未細分的廢棄物設施（來源未標性質）",
+            "value": "unspecified"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "landfill",
+          "dump",
+          "treatment",
+          "transfer",
+          "unspecified"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "caWastewaterSystems": [
       {
         "label": "狀態",
@@ -3618,6 +4075,49 @@
         "value": [
           "operational",
           "decommissioned"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "caWaterQualitySites": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "河川",
+            "value": "river"
+          },
+          {
+            "label": "湖泊與池塘",
+            "value": "lake"
+          },
+          {
+            "label": "河口",
+            "value": "estuary"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "river",
+          "lake",
+          "estuary"
         ]
       },
       {

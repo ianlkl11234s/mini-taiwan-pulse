@@ -7242,6 +7242,20 @@
    "s3_key": "deploy-assets/world/ca_critical_habitat.pmtiles"
   },
   {
+   "path": "public/world/ca_critical_minerals.pmtiles",
+   "bytes": 402357,
+   "sha256": "ba60fdcc15f5408ea5055013153c51059652847686fb283bcf493ebd251c5c55",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ca_critical_minerals.pmtiles"
+  },
+  {
+   "path": "public/world/ca_cso_systems.pmtiles",
+   "bytes": 677005,
+   "sha256": "58006ed43b260f73e73e7bbbd2a6fc824a2cacf2bbe3d1731dd493b938720097",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ca_cso_systems.pmtiles"
+  },
+  {
    "path": "public/world/ca_dams.pmtiles",
    "bytes": 1866555,
    "sha256": "62dcd4d738fa57466ff132a7b8297173db898d474aa74451ad4583a5db895331",
@@ -7261,6 +7275,20 @@
    "sha256": "2182be97bad96685f349ee3390a58491fe88b4b31b6f73fa89980cb5d36f148e",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/ca_ecozones.pmtiles"
+  },
+  {
+   "path": "public/world/ca_ev_charging.pmtiles",
+   "bytes": 4649422,
+   "sha256": "d520e9be2d9c02bb4bf6d07bed32daa9ee866053340c34052976702364fa74ed",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ca_ev_charging.pmtiles"
+  },
+  {
+   "path": "public/world/ca_fcsi_sites.pmtiles",
+   "bytes": 14608394,
+   "sha256": "34a0064dbe2ecfc5ae468e6953744b144502570afba8b3b2ceb019e5c510149b",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ca_fcsi_sites.pmtiles"
   },
   {
    "path": "public/world/ca_ferry_routes.pmtiles",
@@ -7333,6 +7361,13 @@
    "s3_key": "deploy-assets/world/ca_marine_conservation.pmtiles"
   },
   {
+   "path": "public/world/ca_marine_weather_stations.pmtiles",
+   "bytes": 46965,
+   "sha256": "0f65d88ac4dbacc6bd66bd6a238fc50c92521e385cadf183e215e5e0250d4d60",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ca_marine_weather_stations.pmtiles"
+  },
+  {
    "path": "public/world/ca_maritime_zones.pmtiles",
    "bytes": 10327772,
    "sha256": "b0bb1a7a08320bbfcb6716a2bd29c5ab61e9d61e08d1830d6fecb0a9b34d3bba",
@@ -7345,6 +7380,20 @@
    "sha256": "46ed5ff801d27d81f0e990e093c3396da8702b70834a3d9af574349c98338dbf",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/ca_mines.pmtiles"
+  },
+  {
+   "path": "public/world/ca_naps_stations.pmtiles",
+   "bytes": 582002,
+   "sha256": "a6d15d24f191e16918e7864966c510c2dfc5163a7e4fb4fe3ce3d0e3fd0efad1",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ca_naps_stations.pmtiles"
+  },
+  {
+   "path": "public/world/ca_nav_aids.pmtiles",
+   "bytes": 1323969,
+   "sha256": "13227e874b095d94f332959eaa7c7c3014a812013766353a52f7be3aaf3175e6",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ca_nav_aids.pmtiles"
   },
   {
    "path": "public/world/ca_npri_facilities.pmtiles",
@@ -7438,11 +7487,25 @@
    "s3_key": "deploy-assets/world/ca_rivers_lakes.pmtiles"
   },
   {
+   "path": "public/world/ca_small_craft_harbours.pmtiles",
+   "bytes": 887308,
+   "sha256": "3d83538eb0c36978946203e9d30ebeaf2c0f7dcaf40cfa3a9e633342713593b8",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ca_small_craft_harbours.pmtiles"
+  },
+  {
    "path": "public/world/ca_soil_landscapes.pmtiles",
    "bytes": 42312149,
    "sha256": "71cfbcbeeac2e10f41c4928f4b42711ab46d1127f78ec8b75bede1cbb161b986",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/ca_soil_landscapes.pmtiles"
+  },
+  {
+   "path": "public/world/ca_solid_waste_sites.pmtiles",
+   "bytes": 4750772,
+   "sha256": "4a9a0863ea9cf8f18f3085f92e8c5782e56b9f662ef0785695b03ad7a6a7701e",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ca_solid_waste_sites.pmtiles"
   },
   {
    "path": "public/world/ca_tide_stations.pmtiles",
@@ -7492,6 +7555,13 @@
    "sha256": "33ab81f62006c393920d24c35100663749c86a481588814554bfbcbf08b05e7c",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/ca_wind_turbines.pmtiles"
+  },
+  {
+   "path": "public/world/ca_wq_sites.pmtiles",
+   "bytes": 404607,
+   "sha256": "731237ef65dbf847c8794a20e3a1f21f056172191730a8f6d81fe5cc20796276",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ca_wq_sites.pmtiles"
   },
   {
    "path": "public/world/ch_admin_boundaries.pmtiles",

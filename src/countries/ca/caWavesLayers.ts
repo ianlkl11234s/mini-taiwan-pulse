@@ -11,6 +11,7 @@
  * 沒有資料的省區一律寫「未涵蓋」，不當 0；「該省沒有」（內陸無潮位站、沒有冰川）與「未涵蓋」分開寫。
  */
 import type { CaWaveKey } from "./keys";
+import { CA_FILL_SPECS } from "./caFillSpecs";
 import { phCatOptionIds, type L3, type PhCat, type PhCatGetter, type PhField, type PhLayerSpec, type PhNote, type PhPart } from "../../data/intlLayerShared";
 
 export interface CaWaveSpec extends PhLayerSpec<CaWaveKey> {
@@ -805,7 +806,7 @@ const W78: CaWaveSpec[] = [
   },
 ];
 
-export const CA_WAVE_SPECS: readonly CaWaveSpec[] = [...W3, ...W4, ...W56, ...W78];
+export const CA_WAVE_SPECS: readonly CaWaveSpec[] = [...W3, ...W4, ...W56, ...W78, ...CA_FILL_SPECS];
 export const CA_WAVE_SPEC_BY_KEY = Object.fromEntries(CA_WAVE_SPECS.map((s) => [s.key, s])) as Readonly<Record<CaWaveKey, CaWaveSpec>>;
 
 /** 類別多選預設 bitmask（有 `catDefault` 者）；選項順序＝cats（＋「其他」）。 */

@@ -4,8 +4,8 @@
 > 依據 [ADR-0014](../../../../.gis-agent-system/decisions/0014-pulse-analysis-warehouse.md)：L1 可操作、L2 可分析、L3 位置精度（屬性，不是關卡）。
 > L2 欄來自倉庫 catalog（`catalog.json 2026-11-21，倉庫 20261119T011401Z`；TH／ID／US／PR／GU／NO／EE／NL／CH／LU 與高公局六層取自倉庫 `20261201T080321Z`；雨水下水道取自 `20261202T142051Z`）；入倉狀態欄來自 pulse-data 登記簿（ADR-0023 成員清單 SSOT），兩者口徑不同時以入倉狀態為準。
 
-- 圖層總數：**2786**；L1 可操作：**2786/2786**
-- L2 倉庫可分析（spatial＋statistics＋attribute）：**1910/2786**（68.6%）
+- 圖層總數：**2796**；L1 可操作：**2796/2796**
+- L2 倉庫可分析（spatial＋statistics＋attribute）：**1910/2796**（68.6%）
 - 共用混合幾何表但缺逐層 rowFilter（不計入上列）：30
 - 只有舊瀏覽器 reader：6；尚不可分析：829
 
@@ -18,7 +18,7 @@
 | FR | 35 | 34 | 0 | 0 | 0 | 1 | 97.1% |
 | GB | 91 | 6 | 22 | 0 | 1 | 62 | 30.8% |
 | KR | 125 | 67 | 53 | 0 | 5 | 0 | 96.0% |
-| CA | 85 | 36 | 24 | 0 | 0 | 25 | 70.6% |
+| CA | 95 | 36 | 24 | 0 | 0 | 35 | 63.2% |
 | IE | 103 | 70 | 29 | 0 | 3 | 1 | 96.1% |
 | PH | 63 | 55 | 0 | 0 | 8 | 0 | 87.3% |
 | VN | 47 | 43 | 0 | 0 | 4 | 0 | 91.5% |
@@ -40,7 +40,7 @@
 | WORLD | 27 | 5 | 0 | 1 | 3 | 18 | 18.5% |
 | SIM | 44 | 0 | 0 | 2 | 21 | 21 | 0.0% |
 
-- 合計：入倉 2295/2786（warehouse 1447、statistics 848）；DISPLAY_ONLY 96；外部圖磚等無上游 16；未入倉（在只減不增基準）378；未登記 1（法國 34 層 2026-12-05 發包，pulse-data #195；倉庫尚未組裝，L2 暫為 none；奧地利 50 層同日發包，倉庫尚未組裝；芬蘭 48 層同日發包（pulse-data #197），倉庫尚未組裝；丹麥 47 層同日發包（pulse-data #198），倉庫尚未組裝；馬爾他 53 層 2026-12-12 待發包（pulse-data #210），倉庫尚未組裝；挪威補洞 14 層 2026-12-14 發包（pulse-data #211），倉庫尚未組裝；芬蘭補洞 20 層待發包（pulse-data #212），倉庫尚未組裝；瑞士補洞 25 層待發包（pulse-data #213），倉庫尚未組裝；日本補洞 9 層待發包，倉庫尚未組裝；日本巴士路段 1 層待發包，倉庫尚未組裝）
+- 合計：入倉 2295/2796（warehouse 1447、statistics 848）；DISPLAY_ONLY 96；外部圖磚等無上游 16；未入倉（在只減不增基準）378；未登記 1（法國 34 層 2026-12-05 發包，pulse-data #195；倉庫尚未組裝，L2 暫為 none；奧地利 50 層同日發包，倉庫尚未組裝；芬蘭 48 層同日發包（pulse-data #197），倉庫尚未組裝；丹麥 47 層同日發包（pulse-data #198），倉庫尚未組裝；馬爾他 53 層 2026-12-12 待發包（pulse-data #210），倉庫尚未組裝；挪威補洞 14 層 2026-12-14 發包（pulse-data #211），倉庫尚未組裝；芬蘭補洞 20 層待發包（pulse-data #212），倉庫尚未組裝；瑞士補洞 25 層待發包（pulse-data #213），倉庫尚未組裝；日本補洞 9 層待發包，倉庫尚未組裝；日本巴士路段 1 層待發包，倉庫尚未組裝）
 - `warehouse`：登記條目有 warehouse 區塊；`statistics`：dataset 在 stats_observations；`no_upstream`：registry/_no_upstream.yaml；`display_only`：registry/_display_only.yaml（附解鎖條件）；`missing`：registry/_warehouse_baseline.yaml（AG-13 基準）
 - WORLD＝跨國圖層，SIM＝模擬面板圖層。國別取 manifest `country`（未寫＝TW）。
 

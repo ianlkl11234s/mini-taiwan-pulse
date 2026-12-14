@@ -1,7 +1,7 @@
 // 加拿大國家包：hosts.tsx（B1 P5a；由 scripts/layers/move-country-pack.ts 從中央登記簿搬來，之後就在這裡維護）。
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
 import type { LayerHookEntry } from "../../layers/layerHookRegistry";
-import { CaAbattoirsHost, CaAbFloodHazardHost, CaAdminHost, CaAirportsPortsHost, CaAqhiStationsHost, CaBcChildcareHost, CaBridgesTunnelsHost, CaBroadbandHexHost, CaCbsaOfficesHost, CaClimateStationsHost, CaCourtsCorrectionsHost, CaCriticalHabitatHost, CaDamsHost, CaDeprivationHost, CaDroughtMonitorHost, CaEarthquakesHost, CaEarthquakesLiveHost, CaEcozonesHost, CaFederalDistrictsHost, CaFerryRoutesHost, CaFloodMapInventoryHost, CaForestManagementHost, CaGlaciersHost, CaGrainElevatorsHost, CaHillshadeHost, CaIndigenousLandsHost, CaLodeCultureHost, CaLodeHealthHost, CaLodeSchoolsHost, CaLodeSportsHost, CaMajorRoadsHost, CaMarineConservationHost, CaMaritimeZonesHost, CaMinesHost, CaNpriFacilitiesHost, CaNsAquacultureHost, CaOdbusHost, CaOilGasHost, CaParksCanadaAccommodationHost, CaPermafrostHost, CaPlaceNamesHost, CaPopulationCentresHost, CaPopulationGridHost, CaPostalFsaHost, CaPowerGridHost, CaPowerPlantsHost, CaProtectedAreasHost, CaRadiationStationsHost, CaRailwaysHost, CaRecyclingDepotsHost, CaRentsHost, CaRiversLakesHost, CaSoilLandscapesHost, CaTideStationsHost, CaTorontoDevApplicationsHost, CaTorontoKsiHost, CaTorontoTheftFromVehicleHost, CaTransitStopsHost, CaWastewaterSystemsHost, CaWildfirePointsHost, CaWindTurbinesHost } from "./canadaHosts";
+import { CaSmallCraftHarboursHost, CaNavAidsHost, CaMarineWeatherStationsHost, CaEvChargingHost, CaFederalContaminatedSitesHost, CaWasteSitesHost, CaCsoSystemsHost, CaNapsStationsHost, CaWaterQualitySitesHost, CaCriticalMineralsHost, CaAbattoirsHost, CaAbFloodHazardHost, CaAdminHost, CaAirportsPortsHost, CaAqhiStationsHost, CaBcChildcareHost, CaBridgesTunnelsHost, CaBroadbandHexHost, CaCbsaOfficesHost, CaClimateStationsHost, CaCourtsCorrectionsHost, CaCriticalHabitatHost, CaDamsHost, CaDeprivationHost, CaDroughtMonitorHost, CaEarthquakesHost, CaEarthquakesLiveHost, CaEcozonesHost, CaFederalDistrictsHost, CaFerryRoutesHost, CaFloodMapInventoryHost, CaForestManagementHost, CaGlaciersHost, CaGrainElevatorsHost, CaHillshadeHost, CaIndigenousLandsHost, CaLodeCultureHost, CaLodeHealthHost, CaLodeSchoolsHost, CaLodeSportsHost, CaMajorRoadsHost, CaMarineConservationHost, CaMaritimeZonesHost, CaMinesHost, CaNpriFacilitiesHost, CaNsAquacultureHost, CaOdbusHost, CaOilGasHost, CaParksCanadaAccommodationHost, CaPermafrostHost, CaPlaceNamesHost, CaPopulationCentresHost, CaPopulationGridHost, CaPostalFsaHost, CaPowerGridHost, CaPowerPlantsHost, CaProtectedAreasHost, CaRadiationStationsHost, CaRailwaysHost, CaRecyclingDepotsHost, CaRentsHost, CaRiversLakesHost, CaSoilLandscapesHost, CaTideStationsHost, CaTorontoDevApplicationsHost, CaTorontoKsiHost, CaTorontoTheftFromVehicleHost, CaTransitStopsHost, CaWastewaterSystemsHost, CaWildfirePointsHost, CaWindTurbinesHost } from "./canadaHosts";
 
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("CA", n)。 */
 export const CA_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry[]>> = {
@@ -71,6 +71,16 @@ export const CA_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry
   { id: "useCaAbattoirsLayer", keys: ["caAbattoirs"], Host: CaAbattoirsHost },
   { id: "useCaOdbusLayer", keys: ["caOdbus"], Host: CaOdbusHost },
   { id: "useCaTorontoDevApplicationsLayer", keys: ["caTorontoDevApplications"], Host: CaTorontoDevApplicationsHost },
+  { id: "useCaSmallCraftHarboursLayer", keys: ["caSmallCraftHarbours"], Host: CaSmallCraftHarboursHost },
+  { id: "useCaNavAidsLayer", keys: ["caNavAids"], Host: CaNavAidsHost },
+  { id: "useCaMarineWeatherStationsLayer", keys: ["caMarineWeatherStations"], Host: CaMarineWeatherStationsHost },
+  { id: "useCaEvChargingLayer", keys: ["caEvCharging"], Host: CaEvChargingHost },
+  { id: "useCaFederalContaminatedSitesLayer", keys: ["caFederalContaminatedSites"], Host: CaFederalContaminatedSitesHost },
+  { id: "useCaWasteSitesLayer", keys: ["caWasteSites"], Host: CaWasteSitesHost },
+  { id: "useCaCsoSystemsLayer", keys: ["caCsoSystems"], Host: CaCsoSystemsHost },
+  { id: "useCaNapsStationsLayer", keys: ["caNapsStations"], Host: CaNapsStationsHost },
+  { id: "useCaWaterQualitySitesLayer", keys: ["caWaterQualitySites"], Host: CaWaterQualitySitesHost },
+  { id: "useCaCriticalMineralsLayer", keys: ["caCriticalMinerals"], Host: CaCriticalMineralsHost },
   ],
   // <codemod:append CA_PACK_HOST_SLOTS>
 };
