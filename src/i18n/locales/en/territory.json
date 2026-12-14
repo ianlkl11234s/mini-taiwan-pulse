@@ -196,7 +196,7 @@
   "territory.profile.eyebrow": "Township profile",
   "territory.profile.open": "See full profile",
   "territory.profile.openAria": "Open the township profile for {name}",
-  "territory.profile.close": "Close township profile",
+  "territory.profile.close": "Back to Place profiles",
   "territory.profile.aria": "Township profile",
   "territory.profile.loading": "Loading township profiles…",
   "territory.profile.loadFailed": "Could not load township profiles",
@@ -321,5 +321,13 @@
   "territory.profile.table.self": "This township",
   "territory.profile.table.aria": "Comparison of this township with three similar ones",
   "territory.profile.unit.perPing": "/ping",
-  "territory.profile.legend.transitNote": "About {m} m cells; judged at the cell center, not a share of residents"
+  "territory.profile.legend.transitNote": "About {m} m cells; judged at the cell center, not a share of residents",
+  "territory.profile.tab.overview": "Overview",
+  "territory.profile.tab.population": "People",
+  "territory.profile.tab.care": "Care",
+  "territory.profile.tab.transport": "Transit",
+  "territory.profile.tab.work": "Work",
+  "territory.profile.tab.housing": "Housing",
+  "territory.profile.tab.hazard": "Hazards",
+  "territory.profile.tabsAria": "Profile sections"
 }

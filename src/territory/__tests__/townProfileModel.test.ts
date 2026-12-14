@@ -10,8 +10,9 @@ import {
   SECTIONS, buildRow, buildSections, enMoney, rowValueText, similarRow, shortName, hiLoRows, leadSentence, popText, rankLabel, scoreState, sectionIntro, similarTowns, townTitle,
   type IndTuple, type ProfileCtx, type TownProfile, type TownProfilesFile,
 } from "../townProfileModel";
-import { HAZARD_MIN_RATIO, MAPBAR_H, MAPBAR_TOP, POP_BREAKS, ZOOM_MAX, ZOOM_MIN, cameraZoom, fitZoom, tileZoomFor } from "../townProfileHexLayer";
+import { HAZARD_MIN_RATIO, POP_BREAKS, ZOOM_MAX, ZOOM_MIN, cameraZoom, fitZoom, tileZoomFor } from "../townProfileHexLayer";
 import { TILES_MAX, tilesCovering } from "../townProfileCells";
+import { TP_LAYOUTS, TP_TABS, bestPadding, paddingCandidates, profileWidth, tpLayoutStore } from "../townProfileLayout";
 
 const root = join(__dirname, "..", "..", "..");
 const load = (lang: string): Record<string, string> => JSON.parse(readFileSync(join(root, "src/i18n/locales", lang, "territory.json"), "utf8"));
@@ -212,6 +213,30 @@ describe("鄉鎮檔案：地圖", () => {
   });
 });
 
+describe("鄉鎮檔案：版面與分頁", () => {
+  beforeEach(() => { territoryStore.setOpen(false); territoryStore.setOpen(true); });
+  it("版面寬度：A 窄視窗縮到 380、B 400–452、C 340", () => {
+    expect(profileWidth("a", 1440)).toBe(452);
+    expect(profileWidth("a", 1106)).toBe(380);
+    expect(profileWidth("b", 1440)).toBe(440);
+    expect(profileWidth("b", 1106)).toBe(400);
+    expect(profileWidth("c", 1440)).toBe(340);
+  });
+  it("C 分頁連動六角格：人口→人住在哪、交通→公車與鐵路、環境→災害潛勢，其他分頁維持", () => {
+    territoryStore.openProfile("10008010");
+    tpLayoutStore.setTab("transport");
+    expect(territoryStore.getSnapshot().profileLayer).toBe("transit");
+    tpLayoutStore.setTab("care");
+    expect(territoryStore.getSnapshot().profileLayer).toBe("transit");
+    tpLayoutStore.setTab("hazard");
+    expect(territoryStore.getSnapshot().profileLayer).toBe("hazard");
+    tpLayoutStore.setTab("population");
+    expect(territoryStore.getSnapshot().profileLayer).toBe("pop");
+    expect(TP_TABS.length).toBe(7);
+    tpLayoutStore.resetTab();
+  });
+});
+
 describe("鄉鎮檔案：開關與還原", () => {
   beforeEach(() => { territoryStore.setOpen(false); territoryStore.setOpen(true); });
   it("開檔案不動地圖上色與選取；關閉回到原狀", () => {
@@ -275,16 +300,15 @@ describe.skipIf(!existsSync(REAL))("鄉鎮檔案：資料契約（本機有檔�
       for (const id of [...t.hi, ...t.lo]) expect(data._schema.indicators[id], `${code} ${id}`).toBeDefined();
     }
   });
-  it("368 個鄉鎮在桌機兩種視窗下全境都放得進可視區（縮放不被夾住），磚大小合理", () => {
-    for (const [vw, vh] of [[1440, 900], [1280, 720]] as const) {
-      const pad = { top: MAPBAR_TOP + MAPBAR_H + 16, bottom: 110, left: 72 + 300 + 24, right: Math.min(452, vw * 0.92) + 100 };
+  it("368 個鄉鎮在三種版面、四種視窗下全境都放得進可視區（縮放不被夾住），磚大小合理", () => {
+    for (const layout of TP_LAYOUTS) for (const [vw, vh] of [[1440, 900], [1280, 720], [1106, 835], [1024, 768]] as const) {
+      const cands = paddingCandidates(layout, vw, { w: 260, h: 110 });
       for (const [code, t] of Object.entries(data.towns)) {
-        const zf = fitZoom(t.bbox, vw, vh, pad);
-        expect(zf, `${code} ${vw}x${vh}`).toBeGreaterThanOrEqual(ZOOM_MIN);
+        const zf = fitZoom(t.bbox, vw, vh, bestPadding(t.bbox, vw, vh, cands));
+        expect(zf, `${code} ${layout} ${vw}x${vh}`).toBeGreaterThanOrEqual(ZOOM_MIN);
         expect(zf, `${code}`).toBeLessThanOrEqual(ZOOM_MAX + 3);
         for (const layer of ["pop", "transit", "hazard"] as const) {
-          const n = tilesCovering(t.bbox, tileZoomFor(layer)).length;
-          expect(n, `${code} ${layer} 磚數`).toBeLessThanOrEqual(TILES_MAX);
+          expect(tilesCovering(t.bbox, tileZoomFor(layer)).length, `${code} ${layer} 磚數`).toBeLessThanOrEqual(TILES_MAX);
         }
       }
     }

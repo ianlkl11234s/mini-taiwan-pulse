@@ -196,7 +196,7 @@
   "territory.profile.eyebrow": "郷鎮プロフィール",
   "territory.profile.open": "詳しく見る",
   "territory.profile.openAria": "{name}の郷鎮プロフィールを開く",
-  "territory.profile.close": "郷鎮プロフィールを閉じる",
+  "territory.profile.close": "地域プロフィールに戻る",
   "territory.profile.aria": "郷鎮プロフィール",
   "territory.profile.loading": "郷鎮プロフィールを読み込み中…",
   "territory.profile.loadFailed": "郷鎮プロフィールを読み込めませんでした",
@@ -321,5 +321,13 @@
   "territory.profile.table.self": "この郷鎮",
   "territory.profile.table.aria": "この郷鎮と似た3郷鎮の比較",
   "territory.profile.unit.perPing": "/坪",
-  "territory.profile.legend.transitNote": "約{m}mセル。セル中心で判定。居住人口の割合ではありません"
+  "territory.profile.legend.transitNote": "約{m}mセル。セル中心で判定。居住人口の割合ではありません",
+  "territory.profile.tab.overview": "概要",
+  "territory.profile.tab.population": "人口",
+  "territory.profile.tab.care": "ケア",
+  "territory.profile.tab.transport": "交通",
+  "territory.profile.tab.work": "産業",
+  "territory.profile.tab.housing": "住居",
+  "territory.profile.tab.hazard": "環境",
+  "territory.profile.tabsAria": "プロフィールの区分"
 }

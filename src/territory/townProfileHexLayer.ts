@@ -164,6 +164,7 @@ export function useTownProfileHexLayer(
   }, [code, bbox, tileZ]);
   const paintRef = useRef({ code, layer, isDark, transitAttr });
   paintRef.current = { code, layer, isDark, transitAttr };
+  const padKey = `${padding.top},${padding.bottom},${padding.left},${padding.right}`;
   const padRef = useRef(padding);
   padRef.current = padding;
 
@@ -231,5 +232,5 @@ export function useTownProfileHexLayer(
     if (!map) return;
     flyToTown(map, bbox, padRef.current);
     // padding 只在變更時用 ref 讀最新值，不重飛
-  }, [mapRef, bbox, mapTick]);
+  }, [mapRef, bbox, mapTick, padKey]);
 }

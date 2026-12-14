@@ -160,6 +160,8 @@ export function territoryText(t: LocaleSnapshot["t"]) {
     profileLegendSub: (layer: "pop" | "transit" | "hazard", m: number) => t(layer === "pop" ? "territory.profile.legend.popNote" : layer === "transit" ? "territory.profile.legend.transitNote" : "territory.profile.legend.hazardNone", { m }),
     profileTableAria: t("territory.profile.table.aria"),
     profileTableSelf: t("territory.profile.table.self"),
+    profileTabsAria: t("territory.profile.tabsAria"),
+    profileTab: (id: "overview" | "population" | "care" | "transport" | "work" | "housing" | "hazard") => t(id === "overview" ? "territory.profile.tab.overview" : id === "population" ? "territory.profile.tab.population" : id === "care" ? "territory.profile.tab.care" : id === "transport" ? "territory.profile.tab.transport" : id === "work" ? "territory.profile.tab.work" : id === "housing" ? "territory.profile.tab.housing" : "territory.profile.tab.hazard"),
     profileOpenAria: (name: string) => t("territory.profile.openAria", { name }),
     profileSimGo: (name: string) => t("territory.profile.sim.go", { name }),
     profileSrcRank: (n: number) => t("territory.profile.src.rank", { n }),

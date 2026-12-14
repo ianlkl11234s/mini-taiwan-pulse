@@ -35,7 +35,7 @@ import type { CountryCode } from "../constants/countries";
 import { railPalette, RailThemeContext, useRailTheme } from "./sidebar/railTheme";
 import { LONG_TERM_BAR_RESERVE_VAR, maxHeightAboveLongTermBar } from "./longTermBar/longTermBarLayout";
 import { TerritoryPanel } from "../territory/TerritoryPanel";
-import { territoryStore } from "../territory/territoryStore";
+import { territoryStore, useTerritory } from "../territory/territoryStore";
 
 // 既有 export 維持原路徑（測試與其他模組從這裡 import）
 export { LAYER_ICONS } from "./sidebar/LayersPanel";
@@ -189,6 +189,7 @@ export function IconRailSidebar({
   }, []);
 
   const panelOpen = activePanel !== null;
+  const profileOpen = useTerritory().profileCode !== null;
 
   // 領土格：地圖格子跟著面板開關（任何關閉路徑——切面板、外部互斥、explore 事件——都會移除格子與選取）
   useEffect(() => {
@@ -365,7 +366,11 @@ export function IconRailSidebar({
         <RailIcon
           icon={Hexagon}
           active={activePanel === "territory"}
-          onClick={() => togglePanel("territory")}
+          onClick={() => {
+            // 鄉鎮檔案模式：點六角形＝離開檔案回到地方輪廓面板（不關掉 territory）
+            if (activePanel === "territory" && territoryStore.getSnapshot().profileCode) territoryStore.closeProfile();
+            else togglePanel("territory");
+          }}
           tooltip={t("territory.rail")}
         />
 
@@ -462,6 +467,8 @@ export function IconRailSidebar({
               zIndex: 3,
               pointerEvents: "auto",
               animation: "panelFadeIn 0.25s ease-out",
+              // 鄉鎮檔案模式：整塊收起讓出地圖（不卸載：單位、大類、選取、捲動位置原樣保留）
+              ...(activePanel === "territory" && profileOpen ? { visibility: "hidden" as const, pointerEvents: "none" as const } : null),
             }}
           >
             {panels.map((entry) => activePanel === entry.id && (() => {
