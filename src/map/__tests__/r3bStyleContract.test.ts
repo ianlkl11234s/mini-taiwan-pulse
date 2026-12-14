@@ -33,6 +33,7 @@ describe("R3b G4 / T3 / F4 style contract", () => {
       ["cwaCloudImagery", "cwaCloudOpacity"], ["cwaRadarImagery", "cwaRadarOpacity"],
       ["aqiImagery", "aqiImageryOpacity"],
       ["jpGsiHillshade", "jpGsiHillshadeOpacity"], ["jpGsiRelief", "jpGsiReliefOpacity"],
+      ["jpTsunamiHazard", "jpTsunamiHazardOpacity"], ["jpStormSurgeHazard", "jpStormSurgeHazardOpacity"],
     ];
     for (const [key, name] of keys) {
       expect(slider(key!, name!), `${key}/${name}`).toMatchObject({

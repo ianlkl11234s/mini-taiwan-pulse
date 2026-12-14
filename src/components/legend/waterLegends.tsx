@@ -72,6 +72,16 @@ export function JpWaterFloodHazardLegend() {
   </div>;
 }
 
+/** 津波、高潮浸水想定（官方圖磚直連）：深度色階與洪水同一張官方圖例。 */
+export function JpCoastalFloodLegend({ kind }: { kind: "Tsunami" | "StormSurge" }) {
+  const i18n = useLocale();
+  const tsunami = kind === "Tsunami";
+  return <div><LegendTitle zh={i18n.t(tsunami ? "legend.water.jpTsunamiTitle" : "legend.water.jpStormSurgeTitle")} />
+    <img src="https://disaportaldata.gsi.go.jp/hazardmap/copyright/img/shinsui_legend3.png" alt={i18n.t("legend.water.jpCoastalAlt")} style={{ display: "block", maxWidth: "100%", height: "auto", marginBottom: 5, background: "white" /* 官方 PNG 透明底黑字 */ }} />
+    <LegendNote>{i18n.t(tsunami ? "legend.water.jpTsunamiNote" : "legend.water.jpStormSurgeNote")}</LegendNote>
+  </div>;
+}
+
 // ── IoT River Legend (delta 紅↔藍) ──
 
 export function IotRiverLegend() {

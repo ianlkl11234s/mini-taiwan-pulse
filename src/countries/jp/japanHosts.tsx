@@ -237,6 +237,10 @@ export const JpGsiTerrainHost: LayerHostComponent = ({ deps }) => {
   bumpHostRender("useJpGsiTerrainLayers");
   const h = useKeyOverlayParams("jpGsiHillshade");
   const r = useKeyOverlayParams("jpGsiRelief");
+  const ts = useKeyOverlayParams("jpTsunamiHazard");
+  const ss = useKeyOverlayParams("jpStormSurgeHazard");
+  useJpGsiTerrainLayer(deps.mapRef, "jpTsunamiHazard", deps.layerVisibility.jpTsunamiHazard, ts.jpTsunamiHazardOpacity ?? 0.7);
+  useJpGsiTerrainLayer(deps.mapRef, "jpStormSurgeHazard", deps.layerVisibility.jpStormSurgeHazard, ss.jpStormSurgeHazardOpacity ?? 0.7);
   useJpGsiTerrainLayer(deps.mapRef, "jpGsiRelief", deps.layerVisibility.jpGsiRelief, r.jpGsiReliefOpacity ?? 0.7);
   useJpGsiTerrainLayer(deps.mapRef, "jpGsiHillshade", deps.layerVisibility.jpGsiHillshade, h.jpGsiHillshadeOpacity ?? 0.7);
   return null;

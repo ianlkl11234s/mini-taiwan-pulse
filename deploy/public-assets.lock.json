@@ -10490,6 +10490,13 @@
    "s3_key": "deploy-assets/world/jp_did_ksj_2015.pmtiles"
   },
   {
+   "path": "public/world/jp_disaster_risk.pmtiles",
+   "bytes": 9517787,
+   "sha256": "69c0d13a80ce7e9d8a042dd8285b7996622eab1169074581bfab67a5935ac336",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/jp_disaster_risk.pmtiles"
+  },
+  {
    "path": "public/world/jp_expressways.pmtiles",
    "bytes": 5763099,
    "sha256": "b74bad90ddf018b5ebb555446713af5a000c5dbfcd34c7711ba1ae5efc44ef70",
@@ -10497,11 +10504,25 @@
    "s3_key": "deploy-assets/world/jp_expressways.pmtiles"
   },
   {
+   "path": "public/world/jp_ferry_osm.pmtiles",
+   "bytes": 2623393,
+   "sha256": "3096e9d5c1172610d19bb503ba7113924265ce82242c913064368ac31e7d663c",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/jp_ferry_osm.pmtiles"
+  },
+  {
    "path": "public/world/jp_forest_osm.pmtiles",
    "bytes": 142625855,
    "sha256": "c9744180804f0fc340678faad5aee29a0bd6185ad0834241851659adbcfa89b9",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/jp_forest_osm.pmtiles"
+  },
+  {
+   "path": "public/world/jp_highway_bus_stops.pmtiles",
+   "bytes": 4989116,
+   "sha256": "ae734a3b01ba5c1760e4728c7f3edfa86babfe1016d7f1aa38ee84294ad5e332",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/jp_highway_bus_stops.pmtiles"
   },
   {
    "path": "public/world/jp_inland_flood_areas.pmtiles",
@@ -10516,6 +10537,13 @@
    "sha256": "fe7a93703ab17b237e0a55e609b6336d91c890b09ebf87279ed7864e08e2cb34",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/jp_inland_flood_areas_points.pmtiles"
+  },
+  {
+   "path": "public/world/jp_landslide_prevention.pmtiles",
+   "bytes": 6319433,
+   "sha256": "06c834cd9fd8e00b9a00c09d51aaf80aec6d9890b2ba92546e51af79e9491e4b",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/jp_landslide_prevention.pmtiles"
   },
   {
    "path": "public/world/jp_landslide_warning_areas_points.pmtiles",
@@ -10609,11 +10637,32 @@
    "s3_key": "deploy-assets/world/jp_natural_park_areas_ksj_2015_points.pmtiles"
   },
   {
+   "path": "public/world/jp_nav_marks.pmtiles",
+   "bytes": 4223110,
+   "sha256": "0f8c00a8aae3f3d70632fd619cf4a630bfb246d94dbce34c34373ee30e5ad7f4",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/jp_nav_marks.pmtiles"
+  },
+  {
    "path": "public/world/jp_police_facilities.pmtiles",
    "bytes": 20783700,
    "sha256": "3b6236fbf0a914c43c00e92f5c73c789eeb0a52fd8f757f26431da4eac2d2263",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/jp_police_facilities.pmtiles"
+  },
+  {
+   "path": "public/world/jp_port_berths.pmtiles",
+   "bytes": 907112,
+   "sha256": "135886539a66f99fb904625ecb00035e5210591c86677fd48dc72dff78b63b58",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/jp_port_berths.pmtiles"
+  },
+  {
+   "path": "public/world/jp_ports_gsi.pmtiles",
+   "bytes": 1496573,
+   "sha256": "c1b5ace42a4c6eaae68e7ed8b9903f137160e05c1d7dd6f9cef658a3f81af6f6",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/jp_ports_gsi.pmtiles"
   },
   {
    "path": "public/world/jp_railways.pmtiles",
@@ -10649,6 +10698,13 @@
    "sha256": "a23f1ffb008de5d47436ba7d42119362b643887abd69dd751a3f66c8b5603687",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/jp_schools_lt2.pmtiles"
+  },
+  {
+   "path": "public/world/jp_shared_bikes.pmtiles",
+   "bytes": 4196781,
+   "sha256": "96b0a7ae6f095be98293a9b680653b5cb348c25f762de9ccd1e2ac80e4f8c287",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/jp_shared_bikes.pmtiles"
   },
   {
    "path": "public/world/jp_ski_areas_osm.pmtiles",
@@ -10691,6 +10747,13 @@
    "sha256": "42620b145c30624706f4091237d74d96fc72db181061fd1372baa65b387bd275",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/jp_stations.geojson"
+  },
+  {
+   "path": "public/world/jp_steep_slope.pmtiles",
+   "bytes": 14292209,
+   "sha256": "d7155f137fb46aa294b038751035f01cb15026101701adcc9620a116f7ab11d4",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/jp_steep_slope.pmtiles"
   },
   {
    "path": "public/world/jp_water/release.json",

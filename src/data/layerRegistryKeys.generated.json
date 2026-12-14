@@ -6196,6 +6196,13 @@
   "datasets": []
  },
  {
+  "key": "jpDisasterRisk",
+  "country": "JP",
+  "datasets": [
+   "jp_disaster_risk"
+  ]
+ },
+ {
   "key": "jpEvacuationSites",
   "country": "JP",
   "datasets": [
@@ -6207,6 +6214,13 @@
   "country": "JP",
   "datasets": [
    "jp_expressways"
+  ]
+ },
+ {
+  "key": "jpFerryOsm",
+  "country": "JP",
+  "datasets": [
+   "jp_ferry_osm"
   ]
  },
  {
@@ -6227,6 +6241,13 @@
   "datasets": []
  },
  {
+  "key": "jpHighwayBusStops",
+  "country": "JP",
+  "datasets": [
+   "jp_highway_bus_stops"
+  ]
+ },
+ {
   "key": "jpHistoricalFlightTrails",
   "country": "JP",
   "datasets": []
@@ -6236,6 +6257,13 @@
   "country": "JP",
   "datasets": [
    "jp_inland_flood_areas"
+  ]
+ },
+ {
+  "key": "jpLandslidePrevention",
+  "country": "JP",
+  "datasets": [
+   "jp_landslide_prevention"
   ]
  },
  {
@@ -6363,6 +6391,13 @@
   "datasets": []
  },
  {
+  "key": "jpNavMarks",
+  "country": "JP",
+  "datasets": [
+   "jp_nav_marks"
+  ]
+ },
+ {
   "key": "jpPoliceFacilities",
   "country": "JP",
   "datasets": [
@@ -6373,6 +6408,20 @@
   "key": "jpPopulationMesh1km",
   "country": "JP",
   "datasets": []
+ },
+ {
+  "key": "jpPortBerths",
+  "country": "JP",
+  "datasets": [
+   "jp_port_berths"
+  ]
+ },
+ {
+  "key": "jpPortsGsi",
+  "country": "JP",
+  "datasets": [
+   "jp_ports_gsi"
+  ]
  },
  {
   "key": "jpPrimitiveNatureEnvironmentArea",
@@ -6423,6 +6472,13 @@
   "datasets": []
  },
  {
+  "key": "jpSharedBikes",
+  "country": "JP",
+  "datasets": [
+   "jp_shared_bikes"
+  ]
+ },
+ {
   "key": "jpSkiAreas",
   "country": "JP",
   "datasets": [
@@ -6464,11 +6520,28 @@
   "datasets": []
  },
  {
+  "key": "jpSteepSlope",
+  "country": "JP",
+  "datasets": [
+   "jp_steep_slope"
+  ]
+ },
+ {
+  "key": "jpStormSurgeHazard",
+  "country": "JP",
+  "datasets": []
+ },
+ {
   "key": "jpTrafficAccidents2025",
   "country": "JP",
   "datasets": [
    "jp_traffic_accidents_2025"
   ]
+ },
+ {
+  "key": "jpTsunamiHazard",
+  "country": "JP",
+  "datasets": []
  },
  {
   "key": "jpWaterAgriculturalPonds",
