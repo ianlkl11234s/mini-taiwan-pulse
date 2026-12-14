@@ -13437,6 +13437,13 @@
    "s3_key": "deploy-assets/world/th_basins.pmtiles"
   },
   {
+   "path": "public/world/th_bathymetry.pmtiles",
+   "bytes": 2969989,
+   "sha256": "0e9c825aa599a3353e0570780e9e46513e5781832fcc5ecfe615b0fd3e30c803",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/th_bathymetry.pmtiles"
+  },
+  {
    "path": "public/world/th_coastal_change.pmtiles",
    "bytes": 489460,
    "sha256": "29074929ad77230b1a8be563d3c9e12674cf255e1cb1e094541813b085d5ae9d",
@@ -13491,6 +13498,20 @@
    "sha256": "2e71e358b4fccb9fc985437504ddb05bf4e7ab34c6bd9d733a08f0d3e0b93dbe",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/th_farm_markets.pmtiles"
+  },
+  {
+   "path": "public/world/th_ferries_osm.pmtiles",
+   "bytes": 582104,
+   "sha256": "23c2891f9b6113bc46b5915eb50b72e6e9ec6040e573bb885e89845da3db3a9d",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/th_ferries_osm.pmtiles"
+  },
+  {
+   "path": "public/world/th_fio_plantations.pmtiles",
+   "bytes": 1536971,
+   "sha256": "a2bab3dfc57a638baf61f374e4b9f093838c679f77770d5561674a2537dc955d",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/th_fio_plantations.pmtiles"
   },
   {
    "path": "public/world/th_flood_history.pmtiles",
@@ -13575,6 +13596,27 @@
    "sha256": "00a667bd4c92adfb13b0ad9e31a9faf1aac5010af782ea79fc78dfcff47fe9cc",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/th_landslide_safe_points.pmtiles"
+  },
+  {
+   "path": "public/world/th_large_reservoirs.pmtiles",
+   "bytes": 130683,
+   "sha256": "078ef95741c5c08fac6d2ec2a0afb8a79a69f53f12a273c0d2b897c67ed76ce1",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/th_large_reservoirs.pmtiles"
+  },
+  {
+   "path": "public/world/th_lighthouses_osm.pmtiles",
+   "bytes": 241753,
+   "sha256": "02429ae8bedb0130505785237cf9ad5c7ea8c61a159b8dc48425bc77f030622d",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/th_lighthouses_osm.pmtiles"
+  },
+  {
+   "path": "public/world/th_local_wetlands.pmtiles",
+   "bytes": 16369712,
+   "sha256": "aef10bcf7df1697a4cc6d6c1e642d46d0f98d0fbfa9d32e2fa9cc3b0fbf93df3",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/th_local_wetlands.pmtiles"
   },
   {
    "path": "public/world/th_major_roads.pmtiles",
@@ -13778,6 +13820,13 @@
    "sha256": "61f461d5db393afc42c5109e63fb9e9b0c86f7169c4fa0f3fdaf0955b7f7bfb5",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/th_terrain_relief.pmtiles"
+  },
+  {
+   "path": "public/world/th_traffic_sensors.pmtiles",
+   "bytes": 640329,
+   "sha256": "8c3c2dd58e2aa527f127de09f25c26b822ea9a76a7647e534efed13395867a39",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/th_traffic_sensors.pmtiles"
   },
   {
    "path": "public/world/th_transport_hubs.pmtiles",

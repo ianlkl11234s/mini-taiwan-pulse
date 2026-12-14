@@ -279,6 +279,13 @@ thTerrainHillshade,山體陰影 Hillshade,TH,泰國,底圖,custom,verified,th_te
 thTerrainRelief,色別標高 Elevation Tint,TH,泰國,底圖,custom,verified,th_terrain,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"泰國色別標高（0–2,565 m 色帶，≤0 m 與海面、鄰國透明）"
 thAdminBoundaries,行政區界 Administrative Boundaries,TH,泰國,底圖,custom,verified,th_admin_boundaries,,ds_base_map_th_admin_boundaries,MULTIPOLYGON+POLYGON,2026-11-22,unknown,yes,spatial,warehouse,warehouse,official,,,,,,"泰國行政區界（國界、府 77、縣 928、區 7,425；OCHA COD-AB，泰文＋英文名）"
 thPopulation,人口密度 Population Density（2025 登記）,TH,泰國,人口社經,custom,verified,th_population,,ds_demographics_th_population,MULTIPOLYGON+POLYGON,2026-11-22,unknown,yes,spatial,warehouse,warehouse,unknown,,,,,,泰國 2025 年戶籍人口與人口密度（府、amphoe 兩層級；2021–2025 五年人口見 popup）
+thLocalWetlands,地方重要濕地點 Local Important Wetlands,TH,泰國,自然保育,custom,verified,th_local_wetlands,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,泰國 DWR 地方重要濕地點 36,408 點（76/77 府；只有位置）
+thLargeReservoirs,大型水庫 Large Reservoirs,TH,泰國,水資源,custom,verified,th_large_reservoirs,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,泰國大型水庫 35 座（thaiwater 名冊；靜態容量欄位，非即時）
+thTrafficSensors,公路交通量偵測器位置 Highway Traffic-Counter Locations,TH,泰國,交通,custom,verified,th_traffic_sensors,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"泰國 DOH 交通量偵測器位置 234 處（沒有交通量值）"
+thFioPlantations,森林工業組織造林地 FIO Plantations,TH,泰國,自然保育,custom,verified,th_fio_plantations,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,泰國 FIO 造林地邊界 229 面（約 1761 km2）
+thBathymetry,近岸海底等深線 Nearshore Depth Contours,TH,泰國,海洋,custom,verified,th_bathymetry,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"泰國 DMR 近岸海底等深線 5,657 條（暹羅灣 15 府，無安達曼海側）"
+thLighthouses,燈塔與航標 Lighthouses & Navigation Marks,TH,泰國,交通,custom,verified,th_lighthouses_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,泰國燈塔 38、航標燈 75、浮標與標桿 29（OSM，不可用於航行）
+thFerryRoutes,渡輪航線 Ferry Routes,TH,泰國,交通,custom,verified,th_ferries_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,泰國渡輪航線 383 條（OSM，示意線）
 idStations,鐵道站 Railway Stations,ID,印尼,交通,custom,verified,id_stations,,ds_transportation_id_stations,POINT,2026-11-23,unknown,yes,spatial,warehouse,warehouse,official,,,,,,印尼鐵道站 681 處（OSM 補缺，非官方；KAI 無開放站表）
 idRailLines,鐵道線 Railway Lines,ID,印尼,交通,custom,verified,id_rail_lines,,ds_transportation_id_rail_lines,LINESTRING,2026-11-23,unknown,yes,spatial,warehouse,warehouse,official,,,,,,"印尼鐵道線 14,144 段（OSM，非官方；爪哇、蘇門答臘、南蘇拉威西）"
 idTransportHubs,機場與港口 Airports & Ports,ID,印尼,交通,custom,verified,id_transport_hubs,,ds_transportation_id_transport_hubs,POINT,2026-11-23,unknown,yes,spatial,warehouse,warehouse,official,,,,,,印尼機場 678、港口 396、渡輪碼頭 775（OSM；無名機場 32 處不顯示，不猜名；機場補名取 OurAirports）
