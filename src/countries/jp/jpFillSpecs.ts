@@ -69,6 +69,7 @@ const REASON = {
 };
 const cats = (m: Readonly<Record<string, L3>>, colors: Readonly<Record<string, string>>, extra: Readonly<Record<string, Partial<PhCat>>> = {}): PhCat[] =>
   Object.keys(colors).map((k) => cat(k, colors[k]!, m[k]!, extra[k]));
+const NAV_OTHER: Partial<PhCat> = { parts: ["jp-nav-marks-circle"] };
 /** 航標種類：照射燈、導燈、指向燈合為一類。 */
 const navGetter: PhCatGetter = {
   expr: ["match", ["to-string", ["get", "kind"]], ["floodlight", "leading"], "light", ["to-string", ["get", "kind"]]],
@@ -97,13 +98,14 @@ export const JP_FILL_SPECS: readonly PhLayerSpec<JpFillKey>[] = [
     license: PDL_L, fetchedAt: AT, opacity: 0.95, loading: loading("港灣與漁港", "ports and fishing ports", "港湾・漁港"),
   },
   {
-    key: "jpPortBerths", file: "jp_port_berths.pmtiles", sourceId: "jp-port-berths", srcMinzoom: 4, srcMaxzoom: 14, color: ORANGE, count: 1_513,
+    key: "jpPortBerths", file: "jp_port_berths.pmtiles", sourceId: "jp-port-berths", srcMinzoom: 4, srcMaxzoom: 14, color: ORANGE, count: 1_500,
     parts: [point("jp-port-berths-circle", "berths", propGetter("grade"), { lowZoomPoint: { zoom: [7, 11], radius: 0.6, opacity: 0.9, stroke: 0 } })],
     cats: cats(GRADE, { A: ORANGE, B: AMBER, C: LIME, D: OLIVE }),
     otherColor: GREY, otherLabel: l3("未填寫（不等於良好）", "Not reported (not the same as good)", "未記入（良好という意味ではない）"),
     title: { props: ["name"], fallback: l3("碼頭設施", "Berth", "係留施設") },
     fields: [
       { prop: "grade", label: l3("點檢結果", "Inspection result", "点検の結果（総合）"), map: GRADE },
+      { prop: "grades_all", label: l3("各座點檢結果", "Result for each berth", "各岸壁の結果"), kind: "code" },
       { prop: "port", label: l3("港灣", "Port", "港湾") },
       { prop: "length_m", label: l3("長度", "Length", "延長"), kind: "num", unit: "m" },
       { prop: "depth_m", label: l3("設計水深", "Design depth", "計画水深"), kind: "num", unit: "m", digits: 1 },
@@ -112,8 +114,8 @@ export const JP_FILL_SPECS: readonly PhLayerSpec<JpFillKey>[] = [
       ...PLACE,
     ],
     legendNotes: [
-      l3("有填報維護資訊的公共碼頭 1,513 座（39 都道府縣），不是全部碼頭；東京灣、瀨戶內海較多", "1,513 public berths whose maintenance records were reported (39 prefectures), not every berth", "維持管理情報が登録された係留施設 1,513（39 都道府県）。すべての岸壁ではない"),
-      l3("A 最差、D 最好；同一座標可能有多座碼頭", "A is the worst grade and D the best; several berths may share one coordinate", "A が最も悪く D が最も良い。同一座標に複数の施設がある場合あり"),
+      l3("有填報維護資訊的公共碼頭設施 1,500 處（39 都道府縣），不是全部碼頭；東京灣、瀨戶內海較多", "1,500 public berth facilities whose maintenance records were reported (39 prefectures), not every berth", "維持管理情報が登録された係留施設 1,500（39 都道府県）。すべての岸壁ではない"),
+      l3("A 最差、D 最好；來源合併記載的多座碼頭算一處，取最差的結果", "A is the worst grade and D the best; berths the source lists together count as one facility, shown with the worst grade", "A が最も悪く D が最も良い。出典でまとめて記載された岸壁は 1 施設とし、最も悪い結果を表示"),
     ],
     popupNotes: [missing("grade", "點檢結果", "Inspection result", "点検の結果"), missing("opened", "啟用年", "In service since", "供用開始年")],
     sourceOrg: "国土交通省「国土交通データプラットフォーム 港湾（係留施設）」を加工して作成", sourceUrl: "https://www.geospatial.jp/ckan/dataset/ipf0401",
@@ -121,8 +123,14 @@ export const JP_FILL_SPECS: readonly PhLayerSpec<JpFillKey>[] = [
   },
   {
     key: "jpNavMarks", file: "jp_nav_marks.pmtiles", sourceId: "jp-nav-marks", srcMinzoom: 4, srcMaxzoom: 14, color: CREAM, count: 5_015,
-    parts: [point("jp-nav-marks-circle", "marks", navGetter, { small: true, lowZoomPoint: { zoom: [6, 11], radius: 0.4, radiusByCat: { lighthouse: 0.5 }, opacity: 0.85, stroke: 0 } })],
-    cats: cats(NAV_KIND, { lighthouse: CREAM, buoy: PINK, beacon: GREEN, light: VIOLET, signal: "#b45309" }, { lighthouse: { radius: 4.5 } }),
+    // 燈塔先畫（在下）並在拉遠時縮小調淡，浮標、立標疊在上面；z11 起回到原樣
+    parts: [
+      point("jp-nav-marks-lighthouse-circle", "marks", navGetter, { filter: ["==", ["get", "kind"], "lighthouse"], small: true, lowZoomPoint: { zoom: [6, 11], radius: 0.36, opacity: 0.6, stroke: 0 } }),
+      point("jp-nav-marks-circle", "marks", navGetter, { filter: ["!=", ["get", "kind"], "lighthouse"], small: true, lowZoomPoint: { zoom: [6, 11], radius: 0.6, opacity: 1, stroke: 0 } }),
+    ],
+    cats: cats(NAV_KIND, { lighthouse: CREAM, buoy: PINK, beacon: GREEN, light: VIOLET, signal: "#b45309" }, {
+      lighthouse: { radius: 4.5, parts: ["jp-nav-marks-lighthouse-circle"] }, buoy: NAV_OTHER, beacon: NAV_OTHER, light: NAV_OTHER, signal: NAV_OTHER,
+    }),
     sizeLegend: [{ prop: "kind", title: l3("點的大小", "Point size", "点の大きさ"), bands: [{ min: 0, radius: 3, label: l3("其他標識", "Other marks", "その他") }, { min: 1, radius: 4.5, label: l3("燈塔", "Lighthouse", "灯台") }] }],
     title: { props: ["name"], fallback: l3("航路標識", "Navigation mark", "航路標識") },
     fields: [

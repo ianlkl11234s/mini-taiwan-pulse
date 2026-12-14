@@ -358,7 +358,8 @@
     },
     "jpNavMarks": {
       "layers": [
-        "jp-nav-marks-circle"
+        "jp-nav-marks-circle",
+        "jp-nav-marks-lighthouse-circle"
       ],
       "type": "jpNavMarks"
     },

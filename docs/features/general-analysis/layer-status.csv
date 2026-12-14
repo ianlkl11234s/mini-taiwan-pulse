@@ -2775,7 +2775,7 @@ jpSnowNormals1km,最深積雪平年值（1 km） 最深積雪 平年値メッシ
 krSkiAreasSkimap,"滑雪場（Skimap.org，站主限定） Ski Areas (Skimap.org, owner only)",KR,南韓,運動休閒,custom,catalog_missing,,,,,,,yes,none,,display_only,,,upstream_catalog_missing,,,,南韓只有 Skimap.org 收錄、OSM 沒畫範圍的雪場 5 處（點位，多為廢棄）；條款未授權散布，僅站主檢視
 jpForestOsm,森林分布（OSM） Forest (OSM),JP,日本,林業,custom,verified,jp_forest_osm,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"日本 OSM 畫成森林的面 340,059 塊（OSM 2026-11-30）；OSM 沒畫不等於沒有森林"
 jpPortsGsi,港灣與漁港 Ports (GSI map),JP,日本,交通,custom,verified,jp_ports_gsi,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"地形圖上有標示的港灣 1,146 處、漁港 803 處，不是完整名冊；沒有標示的小港不在內"
-jpPortBerths,港灣碼頭設施 Port Berths,JP,日本,交通,custom,verified,jp_port_berths,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"有填報維護資訊的公共碼頭 1,513 座（39 都道府縣），不是全部碼頭；東京灣、瀨戶內海較多"
+jpPortBerths,港灣碼頭設施 Port Berths,JP,日本,交通,custom,verified,jp_port_berths,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"有填報維護資訊的公共碼頭設施 1,500 處（39 都道府縣），不是全部碼頭；東京灣、瀨戶內海較多"
 jpNavMarks,燈塔與航路標識 Lighthouses & Nav Marks,JP,日本,交通,custom,verified,jp_nav_marks,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"燈塔 3,032 座、浮標 1,180、立標與燈標 558、照射燈與導燈 196、信號所 49；燈塔畫得較大"
 jpFerryOsm,渡輪航線與碼頭（OSM） Ferry Routes (OSM),JP,日本,交通,custom,verified,jp_ferry_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,不完整：航線 766 段、碼頭 844 處；以群組方式繪製的航線與畫成面的碼頭沒有收
 jpSharedBikes,共享單車站 Bike Share,JP,日本,交通,custom,verified,jp_shared_bikes,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"兩家業者共 17,923 站：HELLO CYCLING 15,976、docomo 東京 1,947；其他城市的系統沒有收"

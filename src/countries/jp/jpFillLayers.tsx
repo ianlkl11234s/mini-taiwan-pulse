@@ -22,7 +22,7 @@ const META: Record<JpFillKey, Meta> = {
   jpPortsGsi: { zh: "港灣與漁港", alt: "Ports (GSI map)", icon: Anchor, theme: "交通", group: "樞紐節點", dataset: "jp_ports_gsi", topics: ["日本", "港口", "港灣", "漁港", "航運"],
     processing: "国土地理院最適化ベクトルタイル z12 的港灣（6361）、漁港（6362）記號，配 1.5 km 內最近的同類註記當名稱" },
   jpPortBerths: { zh: "港灣碼頭設施", alt: "Port Berths", icon: Construction, theme: "交通", group: "樞紐節點", dataset: "jp_port_berths", topics: ["日本", "港口", "碼頭", "岸壁", "基礎設施"],
-    processing: "国土交通データプラットフォーム ipf0401（39 縣 GeoJSON）合併；水深取絕對值" },
+    processing: "国土交通データプラットフォーム ipf0401（39 縣 GeoJSON）合併；同一設施重複列的岸壁合成一處，點檢結果取最差；水深取絕對值" },
   jpNavMarks: { zh: "燈塔與航路標識", alt: "Lighthouses & Nav Marks", icon: LampWallDown, theme: "交通", group: "樞紐節點", dataset: "jp_nav_marks", topics: ["日本", "燈塔", "浮標", "航路標識", "航運"],
     processing: "国土交通データプラットフォーム ipf0901（39 縣 GeoJSON）合併" },
   jpFerryOsm: { zh: "渡輪航線與碼頭（OSM）", alt: "Ferry Routes (OSM)", icon: Ship, theme: "交通", group: "路網", dataset: "jp_ferry_osm", topics: ["日本", "渡輪", "航線", "離島", "OSM"],
@@ -84,7 +84,7 @@ export const JP_FILL_HOSTS: LayerHookEntry[] = JP_FILL_SPECS.map((spec) => ({ id
 /** 點與航線：排在日本點層段。 */
 export const JP_FILL_POINT_CLICKS: GisLayerEntry[] = [
   { layers: ["jp-port-berths-circle"], type: "jpPortBerths" },
-  { layers: ["jp-nav-marks-circle"], type: "jpNavMarks" },
+  { layers: ["jp-nav-marks-circle", "jp-nav-marks-lighthouse-circle"], type: "jpNavMarks" },
   { layers: ["jp-ports-gsi-circle"], type: "jpPortsGsi" },
   { layers: ["jp-highway-bus-stops-circle"], type: "jpHighwayBusStops" },
   { layers: ["jp-shared-bikes-circle"], type: "jpSharedBikes" },

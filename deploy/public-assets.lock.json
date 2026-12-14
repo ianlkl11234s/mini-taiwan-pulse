@@ -10652,8 +10652,8 @@
   },
   {
    "path": "public/world/jp_port_berths.pmtiles",
-   "bytes": 878828,
-   "sha256": "b36cf18e6972ed60f072de7683aca104cf0b4db716e68f1811c8206cae9adbd5",
+   "bytes": 907112,
+   "sha256": "135886539a66f99fb904625ecb00035e5210591c86677fd48dc72dff78b63b58",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/jp_port_berths.pmtiles"
   },
