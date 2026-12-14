@@ -9910,8 +9910,8 @@
   },
   {
    "path": "public/world/id_lighthouses_osm.pmtiles",
-   "bytes": 1068007,
-   "sha256": "9953d56383b5a1766fdcb55f6af96bd77d7a91ff9e61249b220a61c104c1e7d7",
+   "bytes": 1316651,
+   "sha256": "70d6ca9aaddbc315482f0cab98c15bf6ef1c5368373c9fb5de3903b1db15e17e",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/id_lighthouses_osm.pmtiles"
   },
@@ -9938,8 +9938,8 @@
   },
   {
    "path": "public/world/id_nav_marks_osm.pmtiles",
-   "bytes": 380158,
-   "sha256": "a497ea71445f2c25ead3d6e0cc44a0b3dd847d0d6e0270797b3eb920f159a471",
+   "bytes": 495928,
+   "sha256": "38bbfb0c6981b34cfeb3101aa5e94e292dc41bd641add15d1fc9835959291975",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/id_nav_marks_osm.pmtiles"
   },
