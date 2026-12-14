@@ -202,7 +202,7 @@ export const NL_FILL_SPECS: readonly NlLayerSpec[] = [
       cat("shallow", ["Ondiep gelegen breuken"], AMBER, l3("淺層斷層", "Shallow-lying faults", "浅部の断層")),
       cat("other", ["Overige breuken buiten PNB"], GREY, l3("其他斷層", "Other faults", "その他の断層")),
     ],
-    title: { props: ["sub_klass"], fallback: l3("斷層", "Fault", "断層"), fallbackBy: { prop: "sub_klass", map: FAULT_SUB } },
+    title: { props: [], fallback: l3("斷層", "Fault", "断層"), fallbackBy: { prop: "sub_klass", map: FAULT_SUB } },
     fields: [
       { prop: "klass", label: l3("類別", "Class", "区分"), map: FAULT_CLASS },
       { prop: "sub_klass", label: l3("子類", "Subclass", "副区分"), map: FAULT_SUB },
