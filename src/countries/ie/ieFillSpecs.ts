@@ -55,7 +55,7 @@ const ROUTE_CLASS = {
 };
 
 // ───── 防洪計畫受益區 ─────
-const FRS_COLORS = { yes: "#db2777", no: "#4f46e5" } as const;
+const FRS_COLORS = { yes: "#e11d8f", no: "#7c6cf5" } as const;
 const FRS_INT = { yes: l3("需要人為介入才能運作", "Needs human intervention to operate", "運用に人の介入が必要"), no: l3("不需人為介入", "No human intervention needed", "人の介入は不要") };
 
 // ───── 排水區 ─────
@@ -157,7 +157,7 @@ export const IE_FILL_SPECS: readonly PhLayerSpec<IeFillKey>[] = [
   },
   {
     key: "ieFrsBenefitingAreas", file: "ie_frs_benefiting_areas.pmtiles", sourceId: "ie-frs-benefiting-areas", srcMinzoom: 4, srcMaxzoom: 13, color: FRS_COLORS.no, count: 133,
-    parts: [fill("ie-frs-benefiting-areas-fill", "areas", propGetter("intervention"), { fillOpacity: 0.7, lowZoomHalo: { maxzoom: 9, width: [2, 2], blur: [0.5, 0.5], opacity: 1 } })],
+    parts: [fill("ie-frs-benefiting-areas-fill", "areas", propGetter("intervention"), { fillOpacity: 0.7, lowZoomHalo: { maxzoom: 9, width: [5, 4], blur: [2, 1.5], opacity: 1 } })],
     cats: [cat("no", FRS_COLORS.no, FRS_INT.no), cat("yes", FRS_COLORS.yes, FRS_INT.yes)],
     title: { props: ["name"], fallback: l3("防洪計畫受益區", "Flood relief scheme benefiting area", "洪水対策の受益区域") },
     fields: [
@@ -171,7 +171,7 @@ export const IE_FILL_SPECS: readonly PhLayerSpec<IeFillKey>[] = [
       ...PLACE,
     ],
     legendNotes: [
-      l3("OPW（公共工程局）防洪計畫完成後受益的範圍 133 面、37 項計畫；紅＝需人為介入（可拆式防洪牆、預警系統、閘門、大型閘板擇一以上）33 面，藍＝不需 100 面", "133 areas of 37 OPW flood relief schemes that benefit from the works; red = needs human intervention (demountable defences, warning system, gates or penstocks) 33 areas, blue = not needed 100 areas", "OPW（公共事業庁）の洪水対策で効果が及ぶ範囲 133 面（37 計画）。赤＝人の介入が必要（可搬式防水壁・警報・水門・ペンストック）33 面、青＝不要 100 面"),
+      l3("OPW（公共工程局）防洪計畫完成後受益的範圍 133 面、37 項計畫；需人為介入（可拆式防洪牆、預警系統、閘門、大型閘板擇一以上）33 面、不需 100 面", "133 areas of 37 OPW flood relief schemes that benefit from the works; 33 need human intervention (demountable defences, warning system, gates or penstocks), 100 do not", "OPW（公共事業庁）の洪水対策で効果が及ぶ範囲 133 面（37 計画）。人の介入が必要（可搬式防水壁・警報・水門・ペンストック）33 面、不要 100 面"),
       l3("這是工程完成後的受益範圍，不是淹水潛勢或歷史淹水範圍；SOP 欄來源沒有說明，原樣保留、不解讀", "These are areas that benefit once works are in place, not flood hazard or historic flood extent; the SOP column is undocumented and kept as is", "工事完了後の受益範囲であり、浸水想定や過去の浸水範囲ではない。SOP 列は出典に説明がなく、そのまま保持"),
     ],
     popupNotes: [noLa],
