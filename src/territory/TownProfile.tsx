@@ -98,7 +98,7 @@ function Row({ row, t }: { row: ProfileRow; t: ReturnType<typeof useFeatureTheme
       <span aria-hidden className="tp-track" title={na ? undefined : T.profilePosTitle} style={{ background: t.bgStrong }}>
         {!na && <><i className="tp-tick" style={{ background: t.border }} /><i className="tp-dot" style={{ left: `${(row.position ?? 0) * 100}%` }} /></>}
       </span>
-      <span title={row.rankTitle ?? undefined} style={{ fontSize: FONT_SIZE.sm, color: t.textMuted, textAlign: "right", whiteSpace: "nowrap" }}>{na ? "" : row.rank}</span>
+      <span title={row.rankTitle ?? undefined} style={{ fontSize: FONT_SIZE.sm, color: t.textMuted, textAlign: "right", lineHeight: 1.25 }}>{na ? "" : row.rank}</span>
     </div>
   );
 }

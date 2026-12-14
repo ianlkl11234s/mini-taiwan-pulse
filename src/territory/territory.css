@@ -79,7 +79,7 @@
 .tp-hilo { display: flex; flex-direction: column; justify-content: center; gap: var(--space-md); min-width: 0; align-self: stretch; }
 .tp-sec { padding: 10px 0 4px; margin-top: 6px; }
 .tp-row {
-  display: grid; grid-template-columns: minmax(0, 1fr) 72px 60px 84px; gap: var(--space-sm); align-items: center;
+  display: grid; grid-template-columns: minmax(0, 1fr) 72px 56px 104px; gap: var(--space-sm); align-items: center;
   padding: 3px 0; font-size: var(--font-md); line-height: 1.35;
 }
 .tp-track { position: relative; height: 6px; border-radius: var(--radius-pill); display: block; }

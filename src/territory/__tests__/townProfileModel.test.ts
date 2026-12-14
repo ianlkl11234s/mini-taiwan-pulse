@@ -24,11 +24,11 @@ const SCHEMA: TownProfilesFile["_schema"] = {
   n_towns: 368, scores_order: [],
   indicators: {
     reg_pop: defs("戶籍人口", "人", 0), growth: defs("七年人口變化", "%"), old: defs("65 歲以上人口比例", "%"),
-    bed: defs("每百位老人的照顧床位", "床"), bed_nb: defs("含鄰近鄉鎮的照顧床位", "床"), er: defs("到急救責任醫院距離", "km"), cvs: defs("每萬人便利商店", "家"),
+    bed: defs("每百位老人的照顧床位", "床"), bed_nb: defs("含鄰近鄉鎮的照顧床位", "床"), er: defs("到急救責任醫院距離", "km", 1, -1), cvs: defs("每萬人便利商店", "家"),
     bus: defs("公車鐵路服務", "%", 0), stop: defs("附近有站", "%", 0), accident_per_km2: defs("事故密度", "件"),
     st_jobs_ratio: defs("在地工作量", "倍", 2), st_prod_per_worker: defs("每工作者產值", "萬元"), tour_lodging_count: defs("旅宿家數", "家", 0),
     st_pir_std: defs("買房年數", "年", 1, -1), inc: defs("所得中位數", "萬元", 0), price: defs("單價", "萬／坪"),
-    forest: defs("森林占比", "%"), flood: defs("淹水潛勢占比", "%"), debris: defs("土石流占比", "%"), st_shelter_indoor_per100: defs("室內避難容量", "人", 0),
+    forest: defs("森林占比", "%"), flood: defs("淹水潛勢占比", "%", 1, -1), debris: defs("土石流占比", "%", 1, -1), st_shelter_indoor_per100: defs("室內避難容量", "人", 0),
   },
   industry_div: { C: "製造業", I: "住宿及餐飲業", G: "批發及零售業" },
 };
@@ -114,16 +114,54 @@ describe("鄉鎮檔案：列、名次、並列", () => {
     const r = buildRow("bed", baseTown({ ind: { bed: null } }), make("zh-TW"));
     expect(r).toMatchObject({ value: null, position: null, rank: null });
   });
-  it("0 是真值：有值、有名次", () => {
-    const r = buildRow("bed", baseTown({ ind: { bed: ind(0, 200, 368, 0, 150) } }), make("zh-TW"));
-    expect(r.value).toBe("0.0");
-    expect(r.rank).toBe("並列第 200 名");
+  it("0 是真值：寫 0、不寫名次，改寫同值鄉鎮數；橫條圓點在最左", () => {
+    const r = buildRow("bed", baseTown({ ind: { bed: ind(0, 200, 368, 0.135, 150) } }), make("zh-TW"));
+    expect(r.value).toBe("0");
+    expect(r.rank).toBe("150 個鄉鎮相同");
+    expect(r.rank).not.toMatch(/第/);
+    expect(r.position).toBe(0);
     expect(r.rankTitle).toContain("150");
+    expect(buildRow("bed", baseTown({ ind: { bed: ind(0, 367, 367, 0, 1) } }), make("zh-TW")).rank).toBeNull();
   });
-  it("名次：單一寫「第 r 名」，並列寫「並列第 r 名」三語", () => {
-    expect(rankLabel(make("zh-TW").t, ind(1, 5)).text).toBe("第 5 名");
-    expect(rankLabel(make("en").t, ind(1, 5, 368, 0.5, 3)).text).toBe("Tied no. 5");
-    expect(rankLabel(make("ja").t, ind(1, 5, 368, 0.5, 3)).text).toBe("5位タイ");
+  it("土石流、淹水的 0 寫範圍文字（土石流是「未劃設影響範圍」）", () => {
+    const t = baseTown({ ind: { debris: ind(0, 1, 349, 0.262, 183), flood: ind(0, 1, 352, 0.04, 31) } });
+    expect(buildRow("debris", t, make("zh-TW"))).toMatchObject({ name: "土石流影響範圍", value: "0", rank: "未劃設影響範圍", position: 0 });
+    expect(buildRow("flood", t, make("zh-TW"))).toMatchObject({ value: "0", rank: "沒有淹水潛勢範圍" });
+    expect(buildRow("debris", t, make("en")).rank).toBe("None mapped");
+    expect(buildRow("debris", t, make("ja")).rank).toBe("影響範囲の設定なし");
+  });
+  it("非 0 但四捨五入成 0 的寫「<最小值」，人口變化寫「±」", () => {
+    const row = (id: string, v: number, lang: "zh-TW" | "en" | "ja" = "zh-TW") => buildRow(id, baseTown({ ind: { [id]: ind(v, 100) } }), make(lang));
+    expect(row("debris", 0.04).value).toBe("<0.1");
+    expect(row("flood", 0.01).value).toBe("<0.1");
+    expect(row("forest", 0.0039).value).toBe("<0.1");
+    expect(row("bus", 0.18).value).toBe("<1");
+    expect(row("accident_per_km2", 0.02).value).toBe("<0.1");
+    expect(row("growth", -0.01).value).toBe("±<0.1");
+    expect(row("growth", 0.02, "en").value).toBe("±<0.1");
+    expect(row("debris", 0.04).rank).toMatch(/第/);
+    expect(row("debris", 0.06).value).toBe("0.1");
+  });
+  it("名次一律寫方向：中位數以上寫高、以下寫低；direction=-1 的 rank 從低端起算", () => {
+    const zh = make("zh-TW");
+    // 一般指標（rank 從高端數）
+    expect(buildRow("inc", baseTown({ ind: { inc: ind(80, 5, 368, 0.99) } }), zh).rank).toBe("第 5 高");
+    expect(buildRow("inc", baseTown({ ind: { inc: ind(40, 360, 368, 0.02) } }), zh).rank).toBe("第 9 低"); // 368−360−1+2
+    // direction=-1（買房年數：rank 1＝最低）：值高（位置 0.99）→ 從高端起算＝total−rank+1
+    expect(buildRow("st_pir_std", baseTown({ ind: { st_pir_std: ind(35.6, 361, 364, 0.99) } }), zh).rank).toBe("第 4 高");
+    expect(buildRow("st_pir_std", baseTown({ ind: { st_pir_std: ind(4.5, 3, 364, 0.01) } }), zh).rank).toBe("第 3 低");
+    // 用詞：多／少、遠／近
+    expect(buildRow("tour_lodging_count", baseTown({ ind: { tour_lodging_count: ind(325, 11, 368, 0.97) } }), zh).rank).toBe("第 11 多");
+    expect(buildRow("cvs", baseTown({ ind: { cvs: ind(1, 300, 368, 0.1) } }), zh).rank).toBe("第 69 少");
+    expect(buildRow("er", baseTown({ ind: { er: ind(1.1, 8, 368, 0.02) } }), zh).rank).toBe("第 8 近");
+    expect(buildRow("er", baseTown({ ind: { er: ind(60, 360, 368, 0.97) } }), zh).rank).toBe("第 9 遠");
+    // 並列
+    expect(buildRow("inc", baseTown({ ind: { inc: ind(40, 300, 368, 0.1, 5) } }), zh).rank).toBe("並列第 65 低"); // 368−300−5+2
+    expect(rankLabel(make("en"), "inc", ind(40, 360, 368, 0.02)).text).toBe("9th lowest");
+    expect(rankLabel(make("en"), "inc", ind(80, 3, 368, 0.99, 2)).text).toBe("Tied 3rd highest");
+    expect(rankLabel(make("en"), "er", ind(1, 2, 368, 0.1)).text).toBe("2nd nearest");
+    expect(rankLabel(make("ja"), "inc", ind(80, 5, 368, 0.99)).text).toBe("高い順 5 位");
+    expect(rankLabel(make("ja"), "cvs", ind(1, 300, 368, 0.1, 2)).text).toBe("少ない順 68 位タイ");
   });
   it("位置夾在 0–1；前三／後三丟掉沒值的", () => {
     expect(buildRow("growth", baseTown({ ind: { growth: ind(1, 1, 368, 1.4) } }), make("zh-TW")).position).toBe(1);
@@ -287,6 +325,92 @@ describe.skipIf(!existsSync(REAL))("鄉鎮檔案：資料契約（本機有檔�
         for (const layer of ["pop", "transit", "hazard"] as const) {
           expect(tilesCovering(t.bbox, tileZoomFor(layer)).length, `${code} ${layer} 磚數`).toBeLessThanOrEqual(TILES_MAX);
         }
+      }
+    }
+  });
+  const realCtx = (lang: "zh-TW" | "en" | "ja") => {
+    const ctx = make(lang, data.towns);
+    return Object.assign(ctx, { schema: data._schema, bizName: (c: string) => data._schema.industry_div[c] ?? c });
+  };
+  const byName = (co: string, tw: string) => Object.entries(data.towns).find(([, t]) => t.co === co && t.tw === tw)!;
+  it("368 鄉鎮 × 全指標：名次方向用原始值獨立重算（高／低、並列），0 值不出現名次、非 0 不顯示成 0", () => {
+    const ctx = realCtx("zh-TW");
+    const all: Record<string, number[]> = {};
+    for (const id of Object.keys(data._schema.indicators)) all[id] = Object.values(data.towns).map((t) => t.ind[id]?.[0]).filter((v): v is number => typeof v === "number");
+    let checked = 0;
+    for (const [code, t] of Object.entries(data.towns)) {
+      for (const [id, def] of Object.entries(data._schema.indicators)) {
+        const i = t.ind[id];
+        if (!i || i[0] === null) { expect(buildRow(id, t, ctx).rank, `${code} ${id}`).toBeNull(); continue; }
+        const row = buildRow(id, t, ctx);
+        const vals = all[id]!;
+        const v = i[0];
+        const high = 1 + vals.filter((x) => x > v).length;
+        const low = 1 + vals.filter((x) => x < v).length;
+        const tie = vals.filter((x) => x === v).length;
+        if (v === 0) {
+          expect(row.rank ?? "", `${code} ${id} 0 值`).not.toMatch(/第|\d+ 高|\d+ 低/);
+          expect(row.value, `${code} ${id}`).toBe("0");
+          expect(row.position).toBe(0);
+          continue;
+        }
+        expect(row.value, `${code} ${id} 非 0 值`).not.toMatch(/^[-−]?0(\.0+)?$/);
+        const m = /^(並列)?第 (\d+) (高|低|多|少|遠|近)$/.exec(row.rank ?? "");
+        expect(m, `${code} ${id} ${row.rank}`).not.toBeNull();
+        const up = i[3] >= 0.5;
+        expect(Number(m![2]), `${code} ${id} 名次`).toBe(up ? high : low);
+        expect(m![1] === "並列", `${code} ${id} 並列`).toBe(tie > 1);
+        expect("高多遠".includes(m![3]!), `${code} ${id} 方向與橫條一致`).toBe(up);
+        // direction=-1 的檔案名次是從低端數起：檔案 rank 與獨立重算的低端名次一致
+        if (def.direction === -1) expect(i[1], `${code} ${id} rank 方向`).toBe(low);
+        else expect(i[1], `${code} ${id} rank 方向`).toBe(high);
+        checked++;
+      }
+    }
+    expect(checked).toBeGreaterThan(5000);
+  });
+  it("前三／後三只含 direction≠0 的非輔助指標，且名次文字都帶方向", () => {
+    const ctx = realCtx("zh-TW");
+    for (const [code, t] of Object.entries(data.towns)) {
+      for (const id of [...t.hi, ...t.lo]) {
+        expect(data._schema.indicators[id]!.direction, `${code} ${id}`).not.toBe(0);
+        expect(data._schema.indicators[id]!.aux, `${code} ${id}`).toBe(false);
+      }
+      for (const r of [...hiLoRows(t.hi, t, ctx), ...hiLoRows(t.lo, t, ctx)]) expect(r.rank ?? "0", `${code} ${r.id}`).toMatch(/^(並列)?第 \d+ (高|低|多|少|遠|近)$|相同$|^0$|範圍/);
+    }
+  });
+  it("固定例：臺北市中山區土石流＝未劃設影響範圍；松山區、埔里鎮的名次", () => {
+    const ctx = realCtx("zh-TW");
+    const [, zs] = byName("臺北市", "中山區");
+    expect(buildRow("debris", zs, ctx)).toMatchObject({ name: "土石流影響範圍", value: "0", rank: "未劃設影響範圍", position: 0 });
+    expect(buildRow("debris", zs, ctx).rankTitle).toContain("183");
+    expect(buildSections(zs, ctx).find((x) => x.id === "hazard")!.notes).toContain("土石流只計官方劃設的影響範圍；部分潛勢溪流沒有劃設。");
+    const [, sy] = byName("臺北市", "松山區");
+    expect(buildRow("st_pir_std", sy, ctx).rank).toMatch(/^第 \d+ 高$/);
+    expect(buildRow("reg_pop", sy, ctx).rank).toBe("第 35 多");
+    expect(buildRow("growth", sy, ctx).rank).toMatch(/^第 \d+ 低$/);
+    const [, pl] = byName("南投縣", "埔里鎮");
+    expect(buildRow("tour_lodging_count", pl, ctx).rank).toBe("第 11 多");
+    expect(buildRow("inc", pl, ctx).rank).toMatch(/^(並列)?第 \d+ 低$/);
+    expect(buildRow("er", pl, ctx).rank).toMatch(/^第 \d+ (遠|近)$/);
+  });
+  it("句子與列的數字一致：森林、淹水、避難容量、床位、買房年數、公車比例（全部鄉鎮、三語）", () => {
+    for (const lang of ["zh-TW", "en", "ja"] as const) {
+      const ctx = realCtx(lang);
+      for (const [code, t] of Object.entries(data.towns)) {
+        const secs = buildSections(t, ctx);
+        const row = (id: string) => secs.flatMap((x) => x.rows).find((r) => r.id === id)!;
+        const hz = secs.find((x) => x.id === "hazard")!;
+        for (const id of ["forest", "flood"]) { const r = row(id); if (r.value !== null) expect(hz.intro, `${lang} ${code} ${id}`).toContain(`${r.value}${r.unit}`); }
+        const care = secs.find((x) => x.id === "care")!;
+        const bed = row("bed"); if (bed.value !== null && bed.value !== "0") expect(care.intro, `${lang} ${code} bed`).toContain(bed.value);
+        const hs = secs.find((x) => x.id === "housing")!;
+        const pir = row("st_pir_std"); if (pir.value !== null) expect(hs.intro, `${lang} ${code} pir`).toContain(pir.value);
+        const tr = secs.find((x) => x.id === "transport")!;
+        const bus = row("bus"); if (bus.value !== null && tr.intro) expect(tr.intro, `${lang} ${code} bus`).toContain(bus.value);
+        const lead = leadSentence(t, ctx, code);
+        const sh = row("st_shelter_indoor_per100");
+        if (sh.value !== null && /避難|shelter|避難/i.test(lead)) expect(lead, `${lang} ${code} 避難`).toContain(sh.value);
       }
     }
   });

@@ -15,7 +15,7 @@
 """
 import argparse, json, subprocess, sys, time
 
-TOWNS = {"松山": ("松山區", 121.5775, 25.0500, 12.5), "埔里": ("埔里鎮", 120.9670, 23.9640, 11), "萬榮": ("萬榮鄉", 121.3300, 23.7000, 10), "池上": ("池上鄉", 121.2200, 23.1200, 11)}
+TOWNS = {"松山": ("松山區", 121.5775, 25.0500, 12.5), "埔里": ("埔里鎮", 120.9670, 23.9640, 11), "萬榮": ("萬榮鄉", 121.3300, 23.7000, 10), "池上": ("池上鄉", 121.2200, 23.1200, 11), "中山": ("中山區", 121.5330, 25.0640, 13)}
 ARGS = "--enable-unsafe-swiftshader,--use-gl=angle,--use-angle=swiftshader,--ignore-gpu-blocklist,--enable-webgl"
 ap = argparse.ArgumentParser()
 ap.add_argument("--url", default="http://localhost:3731")
@@ -25,6 +25,7 @@ ap.add_argument("--towns", default="松山,埔里,萬榮")
 ap.add_argument("--lang", default="zh-TW")
 ap.add_argument("--light", action="store_true", help="淺色底圖")
 ap.add_argument("--shots", default="", help="截圖資料夾（空＝不截圖）")
+ap.add_argument("--env", action="store_true", help="另截一張捲到「環境與災害」段的圖")
 ap.add_argument("--bottom", action="store_true", help="另截一張檔案捲到底的圖")
 ap.add_argument("--selftest", action="store_true", help="自我檢驗：故意把 body 右內距加大 150px，應該偵測到文字超出（應出現 FAIL）")
 ap.add_argument("--profiles", default="public/geo/h3_territory/town_profiles_20261214.json")
@@ -157,7 +158,7 @@ def main():
         setup_territory(mobile)
         for tn in opt.towns.split(","):
             name, lng, lat, z = TOWNS[tn]
-            code = next(c for c, t in profiles.items() if t["tw"] == name)
+            code = next(c for c, t in profiles.items() if t["tw"] == name and (tn != "中山" or t["co"] == "臺北市"))
             bbox = profiles[code]["bbox"]
             pick_town(name, lng, lat, z, mobile)
             before_panel = ev(PANEL_TEXT)
@@ -174,6 +175,9 @@ def main():
                 if not (isinstance(st, dict) and st.get("hidden")): probs.append(f"原面板內容未收起 {st}")
                 shot(f"{tag}_檔案頂端")
             flow_layers(tag, flow)
+            if opt.env:
+                ev("(()=>{const h=document.getElementById('tp-h-hazard');const b=document.querySelector('.tp-body');if(h&&b){b.scrollTo({top:h.offsetTop-b.offsetTop-8})}return 1})()"); time.sleep(1.5); shot(f"{tag}_環境段")
+                ev("(()=>{const b=document.querySelector('.tp-body');b&&b.scrollTo({top:0});return 1})()")
             if opt.bottom:
                 ev("(()=>{const b=document.querySelector('.tp-body')||document.querySelector('.territory-profile');b.scrollTo({top:1e5});return 1})()"); time.sleep(1.5); shot(f"{tag}_下半")
                 ev("(()=>{const b=document.querySelector('.tp-body');b&&b.scrollTo({top:0});return 1})()")

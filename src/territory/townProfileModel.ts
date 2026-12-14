@@ -86,12 +86,68 @@ const UNIT_KEYS: Record<string, StaticMessageKey> = {
 };
 export const unitText = (t: T, unit: string): string => (UNIT_KEYS[unit] ? t(UNIT_KEYS[unit]!) : unit);
 
-/** 名次文字：tie>1 寫「並列第 r 名」，共幾個同值放在說明（大量並列的 0 不寫成倒數） */
-export function rankLabel(t: T, ind: IndTuple): { text: string; title: string } {
+// ── 名次與數字文字 ─────────────────────────────────────────────────
+type RankWord = "hl" | "ms" | "fn";
+/** 名次用詞：家數、人數、容量、床位＝多／少；距離＝遠／近；其餘＝高／低 */
+const RANK_WORD: Record<string, RankWord> = {
+  reg_pop: "ms", bed: "ms", bed_nb: "ms", cvs: "ms", tour_lodging_count: "ms", st_shelter_indoor_per100: "ms", er: "fn",
+};
+const RANK_KEYS: Record<RankWord, { hi: StaticMessageKey; lo: StaticMessageKey; hiTie: StaticMessageKey; loTie: StaticMessageKey }> = {
+  hl: { hi: "territory.profile.rank.hlHi", lo: "territory.profile.rank.hlLo", hiTie: "territory.profile.rank.hlHiTie", loTie: "territory.profile.rank.hlLoTie" },
+  ms: { hi: "territory.profile.rank.msHi", lo: "territory.profile.rank.msLo", hiTie: "territory.profile.rank.msHiTie", loTie: "territory.profile.rank.msLoTie" },
+  fn: { hi: "territory.profile.rank.fnHi", lo: "territory.profile.rank.fnLo", hiTie: "territory.profile.rank.fnHiTie", loTie: "territory.profile.rank.fnLoTie" },
+};
+const ordinalEn = (n: number): string => {
+  const m = n % 100;
+  if (m >= 11 && m <= 13) return `${n}th`;
+  return `${n}${({ 1: "st", 2: "nd", 3: "rd" } as Record<number, string>)[n % 10] ?? "th"}`;
+};
+
+/**
+ * 從高端、低端數的名次（含並列時取該組最前面一名）。
+ * 檔案的 rank：direction=-1 的指標從低端數起，其餘從高端數起；另一端 = total − rank − tie + 2。
+ */
+export function rankFromEnds(ind: IndTuple, direction: number): { high: number; low: number } {
   const [, rank, total, , , , tie] = ind;
-  if (tie > 1) return { text: t("territory.profile.rank.rowTie", { r: rank }), title: t("territory.profile.rank.of", { total, tie }) };
-  return { text: t("territory.profile.rank.row", { r: rank }), title: t("territory.profile.rank.ofSingle", { total }) };
+  const other = total - rank - tie + 2;
+  return direction === -1 ? { high: other, low: rank } : { high: rank, low: other };
 }
+
+/**
+ * 列上的名次文字：寫出方向（第 N 高／低、多／少、遠／近），文字與橫條一致——值在中位數以上寫高、以下寫低。
+ * 值剛好是 0 不寫名次：改寫同值的鄉鎮數（土石流、淹水寫沒有範圍）；只有自己一個 0 就不寫。
+ */
+export function rankLabel(ctx: Pick<ProfileCtx, "t" | "lang" | "schema">, id: string, ind: IndTuple): { text: string | null; title: string | null } {
+  const { t } = ctx;
+  const [value, , total, position, , , tie] = ind;
+  const title = tie > 1 ? t("territory.profile.rank.of", { total, tie }) : t("territory.profile.rank.ofSingle", { total });
+  if (value === 0) {
+    if (id === "debris") return { text: t("territory.profile.rank.zeroDebris"), title };
+    if (id === "flood") return { text: t("territory.profile.rank.zeroFlood"), title };
+    return tie > 1 ? { text: t("territory.profile.rank.zeroSame", { n: tie }), title } : { text: null, title: null };
+  }
+  const ends = rankFromEnds(ind, ctx.schema.indicators[id]?.direction ?? 0);
+  const up = position >= 0.5;
+  const n = up ? ends.high : ends.low;
+  const keys = RANK_KEYS[RANK_WORD[id] ?? "hl"];
+  const r = ctx.lang === "en" ? ordinalEn(n) : String(n);
+  return { text: t(up ? (tie > 1 ? keys.hiTie : keys.hi) : (tie > 1 ? keys.loTie : keys.lo), { r }), title };
+}
+
+/**
+ * 數字文字（列與句子共用，小數位只在這裡決定）：值剛好 0 寫「0」；不是 0 但四捨五入後顯示成 0 的寫「<最小值」
+ * （人口變化的極小正負值寫「±<0.1」）。
+ */
+export function indText(fmt: Fmt, id: string, v: number, decimals: number): string {
+  if (v === 0) return fmt(0, { maximumFractionDigits: 0 });
+  if (Math.round(Math.abs(v) * 10 ** decimals) === 0) {
+    const min = fixed(fmt, 10 ** -decimals, decimals);
+    return id === "growth" ? `±<${min}` : `<${min}`;
+  }
+  return fixed(fmt, v, decimals);
+}
+const indOf = (ctx: ProfileCtx, id: string, v: number) => indText(ctx.fmt, id, v, ctx.schema.indicators[id]?.decimals ?? 1);
+
 /** 句子裡的名次（「第 11」「並列第 11」） */
 const rankInline = (t: T, ind: IndTuple) => t(ind[6] > 1 ? "territory.profile.rank.nthTie" : "territory.profile.rank.nth", { r: ind[1] });
 
@@ -123,13 +179,15 @@ export function enMoney(t: T, fmt: Fmt, v: number, perPing: boolean): string {
 }
 export function buildRow(id: string, town: TownProfile, ctx: ProfileCtx, short = false): ProfileRow {
   const def = ctx.schema.indicators[id];
-  const name = (short || id === "growth" ? shortName(ctx.t, id) : null) ?? (def ? def[ctx.lang === "zh-TW" ? "zh" : ctx.lang] : id);
+  const name = (short || id === "growth" ? shortName(ctx.t, id) : null)
+    ?? (id === "debris" ? ctx.t("territory.profile.name.debris") : null)
+    ?? (def ? def[ctx.lang === "zh-TW" ? "zh" : ctx.lang] : id);
   const ind = town.ind[id] ?? null;
   if (!def || !ind || ind[0] === null || ind[0] === undefined) return { id, name, value: null, unit: "", tight: false, position: null, rank: null, rankTitle: null };
-  const r = rankLabel(ctx.t, ind);
+  const r = rankLabel(ctx, id, ind);
   const money = ctx.lang === "en" && (def.unit === "萬元" || def.unit === "萬／坪");
-  const value = money ? enMoney(ctx.t, ctx.fmt, ind[0], def.unit === "萬／坪") : fixed(ctx.fmt, ind[0], def.decimals);
-  return { id, name, value, unit: money ? "" : unitText(ctx.t, def.unit), tight: def.unit === "%", position: Math.max(0, Math.min(1, ind[3])), rank: r.text, rankTitle: r.title };
+  const value = money ? enMoney(ctx.t, ctx.fmt, ind[0], def.unit === "萬／坪") : indText(ctx.fmt, id, ind[0], def.decimals);
+  return { id, name, value, unit: money ? "" : unitText(ctx.t, def.unit), tight: def.unit === "%", position: ind[0] === 0 ? 0 : Math.max(0, Math.min(1, ind[3])), rank: r.text, rankTitle: r.title };
 }
 /** 數字加單位的一段字（%緊貼；其他隔一空格）；未涵蓋回 null */
 export const rowValueText = (r: ProfileRow): string | null => (r.value === null ? null : r.unit ? (r.tight ? `${r.value}${r.unit}` : `${r.value} ${r.unit}`) : r.value);
@@ -172,9 +230,9 @@ export function leadSentence(town: TownProfile, ctx: ProfileCtx, code: string): 
 function extremeFact(town: TownProfile, ctx: ProfileCtx): string | null {
   const { t, fmt } = ctx;
   const cands: { id: string; text: (ind: IndTuple) => string }[] = [
-    { id: "tour_lodging_count", text: (i) => t("territory.profile.lead.lodging", { n: fmt(i[0], { maximumFractionDigits: 0 }), rank: rankInline(t, i) }) },
-    { id: "price", text: (i) => t("territory.profile.lead.price", { n: ctx.lang === "en" ? fmt(Math.round(i[0] * 10), { maximumFractionDigits: 0 }) : fixed(fmt, i[0], 1), rank: rankInline(t, i) }) },
-    { id: "st_shelter_indoor_per100", text: (i) => t("territory.profile.lead.shelter", { n: fmt(i[0], { maximumFractionDigits: 0 }), rank: rankInline(t, i) }) },
+    { id: "tour_lodging_count", text: (i) => t("territory.profile.lead.lodging", { n: indOf(ctx, "tour_lodging_count", i[0]), rank: rankInline(t, i) }) },
+    { id: "price", text: (i) => t("territory.profile.lead.price", { n: ctx.lang === "en" ? enMoney(t, fmt, i[0], false) : indOf(ctx, "price", i[0]), rank: rankInline(t, i) }) },
+    { id: "st_shelter_indoor_per100", text: (i) => t("territory.profile.lead.shelter", { n: indOf(ctx, "st_shelter_indoor_per100", i[0]), rank: rankInline(t, i) }) },
   ];
   let best: { rel: number; text: string } | null = null;
   for (const c of cands) {
@@ -208,10 +266,10 @@ export function sectionIntro(id: SectionId, town: TownProfile, ctx: ProfileCtx):
       const bed = val(town, "bed");
       const nb = val(town, "bed_nb");
       // 有機構但床位數不明（萬榮鄉）：鄰近值是低估
-      if (bed === null && nb !== null) return cap(t("territory.profile.care.unknownBeds") + t("territory.profile.care.unknownNbr", { nb: f1(nb) }), lang) + end;
+      if (bed === null && nb !== null) return cap(t("territory.profile.care.unknownBeds") + t("territory.profile.care.unknownNbr", { nb: indOf(ctx, "bed_nb", nb) }), lang) + end;
       if (bed === null) return t("territory.profile.care.na") + end;
-      if (bed === 0) return cap(t("territory.profile.care.none") + (nb !== null ? t("territory.profile.care.noneNbr", { nb: f1(nb) }) : ""), lang) + end;
-      let s = t("territory.profile.care.some", { bed: f1(bed) }) + (nb !== null ? t("territory.profile.care.withNbr", { nb: f1(nb) }) : "");
+      if (bed === 0) return cap(t("territory.profile.care.none") + (nb !== null ? t("territory.profile.care.noneNbr", { nb: indOf(ctx, "bed_nb", nb) }) : ""), lang) + end;
+      let s = t("territory.profile.care.some", { bed: indOf(ctx, "bed", bed) }) + (nb !== null ? t("territory.profile.care.withNbr", { nb: indOf(ctx, "bed_nb", nb) }) : "");
       if (town.occ !== null && town.occ !== undefined) s += t("territory.profile.care.occ", { occ: fmt(town.occ, { maximumFractionDigits: 0 }) });
       return cap(s, lang) + end;
     }
@@ -220,10 +278,10 @@ export function sectionIntro(id: SectionId, town: TownProfile, ctx: ProfileCtx):
       const stop = val(town, "stop");
       if (bus === null) {
         if (stop === null) return t("territory.profile.transit.na") + end;
-        return t("territory.profile.transit.noSched") + t("territory.profile.transit.noSchedStop", { n: fmt(Math.round(stop), { maximumFractionDigits: 0 }) }) + end;
+        return t("territory.profile.transit.noSched") + t("territory.profile.transit.noSchedStop", { n: indOf(ctx, "stop", stop) }) + end;
       }
       const rest = stop !== null ? Math.round(stop) - Math.round(bus) : 0;
-      return cap(t("territory.profile.transit.main", { bus: fmt(Math.round(bus), { maximumFractionDigits: 0 }) })
+      return cap(t("territory.profile.transit.main", { bus: indOf(ctx, "bus", bus) })
         + (rest > 0 ? t("territory.profile.transit.stopOnly", { n: fmt(rest, { maximumFractionDigits: 0 }) }) : ""), lang) + end;
     }
     case "work": {
@@ -242,15 +300,16 @@ export function sectionIntro(id: SectionId, town: TownProfile, ctx: ProfileCtx):
       const pir = val(town, "st_pir_std");
       if (pir === null) return t("territory.profile.housing.na") + end;
       // 房價用全縣值：只在成交太少借縣市時加註（pir_src＝county）
-      return cap(t("territory.profile.housing.pir", { n: f1(pir) }) + (town.pir_src === "county" ? t("territory.profile.housing.countyPrice") : ""), lang) + end;
+      return cap(t("territory.profile.housing.pir", { n: indOf(ctx, "st_pir_std", pir) }) + (town.pir_src === "county" ? t("territory.profile.housing.countyPrice") : ""), lang) + end;
     }
     case "hazard": {
       const f = val(town, "forest");
       const fl = val(town, "flood");
-      const p = (v: number) => fixed(fmt, v, v >= 10 ? 0 : 1);
-      if (f !== null && fl !== null) return t("territory.profile.hazard.both", { f: p(f), fl: p(fl) }) + end;
-      if (f !== null) return t("territory.profile.hazard.forestOnly", { f: p(f) }) + end;
-      if (fl !== null) return t("territory.profile.hazard.floodOnly", { fl: p(fl) }) + end;
+      const pf = (v: number) => indOf(ctx, "forest", v);
+      const pl = (v: number) => indOf(ctx, "flood", v);
+      if (f !== null && fl !== null) return t("territory.profile.hazard.both", { f: pf(f), fl: pl(fl) }) + end;
+      if (f !== null) return t("territory.profile.hazard.forestOnly", { f: pf(f) }) + end;
+      if (fl !== null) return t("territory.profile.hazard.floodOnly", { fl: pl(fl) }) + end;
       return t("territory.profile.hazard.na") + end;
     }
   }
@@ -268,6 +327,7 @@ export function buildSections(town: TownProfile, ctx: ProfileCtx): SectionModel[
     if (id === "care") notes.push(t("territory.profile.care.note"));
     if (id === "transport") { notes.push(t("territory.profile.transit.note")); if (town.low_reg === 1) notes.push(t("territory.stateTransitLowRegistry")); }
     if (id === "work") notes.push(t("territory.profile.work.note"));
+    if (id === "hazard") notes.push(t("territory.profile.hazard.note"));
     return { id, heading: t(SECTION_HEADING[id]), intro: sectionIntro(id, town, ctx), rows: ids.map((k) => buildRow(k, town, ctx)), notes };
   });
 }
