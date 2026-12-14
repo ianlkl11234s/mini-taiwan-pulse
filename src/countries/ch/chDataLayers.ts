@@ -1270,6 +1270,7 @@ export const CH_DATA_SPECS: readonly ChLayerSpec[] = [
       largeOnTop: { fillOpacity: 0.3 },
       size: { prop: "magnitude", title: l3("規模（推定）", "Magnitude (estimated)", "マグニチュード（推定）"), bands: [{ min: 0, radius: 4, label: "<5.0" }, { min: 5, radius: 7, label: "5.0–5.9" }, { min: 6, radius: 12, label: "≥6.0" }] },
     })],
+    sizeLegend: [{ prop: "magnitude", title: l3("規模（推定）", "Magnitude (estimated)", "マグニチュード（推定）"), bands: [{ min: 0, radius: 4, label: "<5.0" }, { min: 5, radius: 7, label: "5.0–5.9" }, { min: 6, radius: 12, label: "≥6.0" }] }],
     cats: one("quake", ORANGE, "歷史地震（震央推定）", "Historical earthquake (estimated epicentre)", "歴史地震（震央は推定）"),
     title: { props: ["place"], fallback: l3("歷史地震", "Historical earthquake", "歴史地震") },
     fields: [
