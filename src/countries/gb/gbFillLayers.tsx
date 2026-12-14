@@ -102,7 +102,7 @@ export const GB_FILL_HOSTS: LayerHookEntry[] = GB_FILL_SPECS.map((spec) => ({ id
 export const GB_FILL_POINT_CLICKS: GisLayerEntry[] = [
   { layers: ["gb-nav-marks-circle"], type: "gbNavMarks" },
   { layers: ["gb-onshore-wells-circle"], type: "gbOnshoreWells" },
-  { layers: ["gb-airfields-circle"], type: "gbAirfields" },
+  { layers: ["gb-airfields-circle", "gb-airfields-closed"], type: "gbAirfields" },
   { layers: ["gb-ports-osm-circle"], type: "gbPortsOsm" },
   { layers: ["gb-ferry-osm-line"], type: "gbFerryOsm" },
 ];

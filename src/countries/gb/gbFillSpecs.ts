@@ -21,7 +21,7 @@ const loading = (zh: string, en: string, ja: string) => l3(`英國${zh}載入中
 
 const [BLUE, ORANGE, AMBER, MAGENTA, VIOLET] = ["#4da3ff", "#ef4614", "#ffa41b", "#d749c7", "#978fff"] as const;
 /** 避開英國既有同主題色：交通路網 #3b82f6／#2d82ff／#26c6da／#fb923c、樞紐 #b8a080、海域界線 #38bdf8、房地產 #9333ea。 */
-const [FERRY_LIME, AF_SMALL, AF_HELI, GREEN] = ["#a3e635", "#e879f9", "#fde047", "#3ddc84"] as const;
+const [FERRY_GREEN, AF_SMALL, AF_HELI, AF_OTHER, PORT_HARBOUR, GREEN] = ["#4d9a1f", "#e879f9", "#8b5cf6", "#c2410c", "#8b7cf6", "#2fbf71"] as const;
 const GREY = "#94a3b8";
 const BRMA_COLOR = "#ff8fab";
 /** 城鄉分類八級：由最都市（紅）到最偏遠鄉村（綠）。 */
@@ -134,8 +134,11 @@ export const GB_FILL_SPECS: readonly PhLayerSpec<GbFillKey>[] = [
   },
   {
     key: "gbAirfields", file: "gb_airfields.pmtiles", sourceId: "gb-airfields", srcMinzoom: 4, srcMaxzoom: 14, color: AF_SMALL, count: 1_554,
-    parts: [point("gb-airfields-circle", "airfields", afGetter, { small: true, hollow: { when: ["==", ["get", "type"], "closed"], js: (p) => p.type === "closed", label: l3("已關閉（空心）", "Closed (hollow)", "閉鎖（中抜き）") }, lowZoomPoint: { zoom: [6, 11], radius: 0.5, opacity: 0.85, stroke: 0 } })],
-    cats: [cat("major", BLUE, AF_GROUP.major), cat("small", AF_SMALL, AF_GROUP.small), cat("heli", AF_HELI, AF_GROUP.heli), cat("closed", GREY, AF_GROUP.closed), cat("other", VIOLET, AF_GROUP.other)],
+    parts: [
+      point("gb-airfields-circle", "airfields", afGetter, { small: true, filter: ["!=", ["get", "type"], "closed"], lowZoomPoint: { zoom: [6, 11], radius: 1, opacity: 1, stroke: 0.7 } }),
+      point("gb-airfields-closed", "airfields", afGetter, { small: true, filter: ["==", ["get", "type"], "closed"], hollow: { label: l3("已關閉（空心）", "Closed (hollow)", "閉鎖（中抜き）") } }),
+    ],
+    cats: [cat("major", BLUE, AF_GROUP.major, { parts: ["gb-airfields-circle"] }), cat("small", AF_SMALL, AF_GROUP.small, { parts: ["gb-airfields-circle"] }), cat("heli", AF_HELI, AF_GROUP.heli, { parts: ["gb-airfields-circle"] }), cat("closed", GREY, AF_GROUP.closed, { parts: ["gb-airfields-closed"] }), cat("other", AF_OTHER, AF_GROUP.other, { parts: ["gb-airfields-circle"] })],
     title: { props: ["name"], fallback: l3("機場", "Airfield", "飛行場") },
     fields: [
       { prop: "type", label: l3("類型", "Type", "種類"), map: AF_TYPE },
@@ -181,7 +184,7 @@ export const GB_FILL_SPECS: readonly PhLayerSpec<GbFillKey>[] = [
   {
     key: "gbPortsOsm", file: "gb_ports_osm.pmtiles", sourceId: "gb-ports-osm", srcMinzoom: 4, srcMaxzoom: 14, color: BLUE, count: PORTS_COUNT,
     parts: [point("gb-ports-osm-circle", "ports", propGetter("kind"), { small: true, lowZoomPoint: { zoom: [6, 11], radius: 1.1, opacity: 1, stroke: 0.7, radiusByCat: { port: 1.5, harbour: 1.2, marina: 1.1 } } })],
-    cats: [cat("port", BLUE, PORT.port, { radius: 4.5 }), cat("harbour", "#c4b5fd", PORT.harbour), cat("marina", GREEN, PORT.marina)],
+    cats: [cat("port", BLUE, PORT.port, { radius: 4.5 }), cat("harbour", PORT_HARBOUR, PORT.harbour), cat("marina", GREEN, PORT.marina)],
     title: { props: ["name"], fallback: l3("港口", "Port", "港") },
     fields: [
       { prop: "kind", label: l3("類型", "Kind", "種類"), map: PORT },
@@ -198,9 +201,9 @@ export const GB_FILL_SPECS: readonly PhLayerSpec<GbFillKey>[] = [
     sourceOrg: "OpenStreetMap contributors", sourceUrl: "https://www.openstreetmap.org/copyright", license: ODBL_L, fetchedAt: AT, opacity: 0.9, loading: loading("港口與遊艇港", "ports and marinas", "港とマリーナ"),
   },
   {
-    key: "gbFerryOsm", file: "gb_ferry_osm.pmtiles", sourceId: "gb-ferry-osm", srcMinzoom: 4, srcMaxzoom: 12, color: FERRY_LIME, count: FERRY_COUNT,
-    parts: [{ id: "gb-ferry-osm-line", sourceLayer: "routes", geom: "line", minzoom: 4, cat: constGetter("route"), lineWidth: { route: [1.2, 2.2] }, dashed: true }],
-    cats: [cat("route", FERRY_LIME, l3("渡輪航線（示意）", "Ferry route (schematic)", "フェリー航路（概略）"))],
+    key: "gbFerryOsm", file: "gb_ferry_osm.pmtiles", sourceId: "gb-ferry-osm", srcMinzoom: 4, srcMaxzoom: 12, color: FERRY_GREEN, count: FERRY_COUNT,
+    parts: [{ id: "gb-ferry-osm-line", sourceLayer: "routes", geom: "line", minzoom: 4, cat: constGetter("route"), lineWidth: { route: [1.6, 2.6] }, dashed: true }],
+    cats: [cat("route", FERRY_GREEN, l3("渡輪航線（示意）", "Ferry route (schematic)", "フェリー航路（概略）"))],
     title: { props: ["name"], fallback: l3("渡輪航線", "Ferry route", "フェリー航路") },
     fields: [
       { prop: "operator", label: l3("營運者", "Operator", "運営者") },

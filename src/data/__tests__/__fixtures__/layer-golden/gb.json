@@ -9,7 +9,8 @@
     },
     "gbAirfields": {
       "layers": [
-        "gb-airfields-circle"
+        "gb-airfields-circle",
+        "gb-airfields-closed"
       ],
       "type": "gbAirfields"
     },
