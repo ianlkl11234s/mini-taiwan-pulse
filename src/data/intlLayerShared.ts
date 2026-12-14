@@ -150,19 +150,35 @@ export interface PhPart {
   size?: PhSizeBands;
   /** 線寬（z10／z14 兩段，依類別） */
   lineWidth?: Readonly<Record<string, readonly [number, number]>>;
+  /** 線（搭配 `lineWidth`）：密集線層拉遠時變細、變淡，`zoom[0]` 以下用 `width` px 與透明度倍率 `opacity`，到 z10 線性回到原樣（例：日本巴士路段）。省略＝各縮放同樣式 */
+  lowZoomLine?: { zoom: number; width: number; opacity: number };
   /** 點描邊編碼：符合條件者白框 2px（例：Climate TRACE 補缺） */
   ring?: { when: Expr; js: (p: Record<string, unknown>) => boolean; label: L3 };
   /** 點用小號半徑（S；密集點、附屬設施） */
   small?: boolean;
   /** 點：符合條件者畫空心（只畫類別色外框；例：OSM 補缺、DOT 近似座標、里程牌）。`when` 省略＝整個子圖層空心 */
   hollow?: { when?: Expr; js?: (p: Record<string, unknown>) => boolean; label: L3 };
+  /**
+   * 點（搭配 `size`）：大小差很多又互相重疊時，大的畫在上面、優先點到；填色乘 `fillOpacity` 變半透明、外框用類別色，
+   * 底下的小點仍看得見（例：瑞士歷史地震）。不與 lowZoomPoint／hollow／ring／PhColorOverride 併用。省略＝小的在上面、實心。
+   */
+  largeOnTop?: { fillOpacity: number };
   /** 面：填色透明度倍率（0＝空心面，只留點擊熱區；外框另用 line 子圖層畫） */
   fillOpacity?: number;
   /**
    * 面：小面拉遠只剩次像素時，在 `maxzoom` 以下加同色模糊外框光暈（layer id `<id>-halo`，不接點擊），標出位置；
    * 放大到 `maxzoom` 起只畫面（比照 gbCoastalErosionRisk 低縮放加寬外框）。例：新斯科細亞養殖租約。
    */
-  lowZoomHalo?: { maxzoom: number };
+  lowZoomHalo?: {
+    maxzoom: number;
+    /** 線寬、模糊 px：[z5, maxzoom]；省略＝[7, 3]、[4, 1.5] */ width?: readonly [number, number]; blur?: readonly [number, number];
+    /** 透明度倍率；省略＝1 */ opacity?: number;
+  };
+  /**
+   * 點：密集點層拉遠時縮小、變淡、去描邊，`zoom[0]` 以下用倍率、到 `zoom[1]` 線性回到原樣（之後和沒設相同）。
+   * `radiusByCat`＝個別類別值的半徑倍率（例：燈塔保持突出）。不與 hollow／ring／執行期顏色覆蓋（PhColorOverride）併用。省略＝各縮放同樣式。
+   */
+  lowZoomPoint?: { zoom: readonly [number, number]; radius: number; radiusByCat?: Readonly<Record<string, number>>; opacity: number; stroke: number };
 }
 /** 規格文字取語系：字串原樣，L3 依 locale 取（`locale` 省略＝中文，給地圖署名、loading 等不隨語系的地方）。 */
 export function phText(v: string | L3, locale = "zh"): string {

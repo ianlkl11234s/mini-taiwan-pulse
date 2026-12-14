@@ -8,6 +8,12 @@
 
 ---
 
+## 2026-12-11 上游擋 IP 三則：急診、台中擋境外，新北擋 HiCloud
+
+- **現象**：巡檢連續兩天紅燈，急診 `er_hospital_realtime` 斷約 1.5 天（最後成功 12-09 15:28Z），台中 `taichung_microsensors` 斷約 3 天，錯誤分別是 `RemoteDisconnected` 和 ConnectTimeout。**根因**：兩個上游都擋境外 IP。從台灣本機打是 200，從日本的 delegate-box 打會被切斷或逾時，API 本身沒有改版。**對策**：collectors #272 把兩支搬到 HiCloud VM，pulse-host 設成 `*_ENABLED=false` 後，用同一個 SHA `3efb6a8` 重新部署。12-11 11:15 起由 VM 寫入，中間缺的時段補不回來，因為健保署不提供歷史資料。
+- **台灣雲端 IP 也不保證能打通**：fire119 本來就在 HiCloud 上，新北 `e.ntpc.gov.tw` 從家裡能打通，從 HiCloud 連首頁都 TCP 逾時，同一個市府的其他網站卻正常。等於那台主機單獨把 HiCloud IP 列入封鎖，從 11-16 上線每分鐘打一次後，約 23 天前開始。**對策**：站主決定先設 `FIRE119_DISABLED=new_taipei` 暫停新北，不用換 IP 或代理去繞過封鎖。要恢復就得請對方解封或改用其他來源，屆時改成每 5 分鐘抓一次。**教訓**：搬上 HiCloud 之前，先從 VM 實際打一次上游（GET 和 POST 都要）；即時來源抓太頻繁可能被封鎖。
+- **VM 健康報告的版本落後與誤報**：VM 上的 `health_report.py` 停在 ea6bbb7，換成新版後多冒出三則告警。其中「國道看板回放 24 小時沒成功」是真問題：FWY-5 的 VM 部署（原排 12-06～08）一直沒做，正式站的看板資料只到 12-02。另外 freeway_tdcs 10-29～31 永遠等不到「車速資料包定稿」，因為這幾天在回放範圍外，主要原始檔只存在 VM 上。對策是 collectors #273 讓回放閘門只管範圍內的日期，並補種子、部署。**教訓**：換新版健康報告時，新檢查亮的燈要逐一查，不能一律當誤報。
+
 ## 2026-12-10 套件升級三則：mapbox-gl 新版 PMTiles 無聲消失、Vite 8 版號反引號、TS 6 讓慢測試超時
 
 - **mapbox-gl 3.26 起 PMTiles 圖層畫不出任何要素，而且沒有錯誤訊息**。現象：Dependabot #1440 想把 lock 從 3.18.1 升到 3.27.0（在原 `<3.28` 範圍內），tsc、build、單元測試全過；本機 dev 開基礎建設 24 層，`queryRenderedFeatures` 數到 0（3.18.1／3.22／3.25 都是 376,730）。3.25 能畫，但交通面圖層的透明度和現在不同。根因未查（mapbox-pmtiles 2026-02 後停更，依賴 mapbox 內部 API；3.28 起連 `Style.getSourceType` 都拿掉）。對策：#1445 把範圍收到 `>=3.9.0 <3.19.0`、dependabot 略過 `>=3.19.0`；後續 BACKLOG DEP-1。**教訓：地圖引擎升級的證據只能是瀏覽器裡的要素數或截圖，型別檢查與 build 全綠不代表圖層畫得出來。**

@@ -313,6 +313,7 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   countrySlot("AT", 1), // 奧地利國家包（src/countries/at/）
   countrySlot("FI", 1), // 芬蘭國家包（src/countries/fi/）
   countrySlot("DK", 1), // 丹麥國家包（src/countries/dk/）
+  countrySlot("MT", 1), // 馬爾他國家包（src/countries/mt/）
   // 美國屬地（2026-11-25 波多黎各、關島第 0–1 波）：點、線在前，人口面、行政界最後
   { layers: ["pr-transit-stops-circle"], type: "prTransitStops" },
   { layers: ["pr-transport-hubs-circle"], type: "prTransportHubs" },
@@ -804,6 +805,8 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   { layers: ["wra-disaster-cctv-circle", "wra-disaster-cctv-glow"], type: "wraDisasterCctv" },
   { layers: ["broadcast-transmitters-circle", "broadcast-transmitters-glow"], type: "broadcastTransmitters" },
   { layers: ["landslide-event-catalog-fill", "landslide-event-catalog-outline"], type: "landslideEventCatalog" },
+  // 大型崩塌地點：範圍多邊形（代表點 circle 由 repPointLayers 派生）
+  { layers: ["large-landslide-sites-fill", "large-landslide-sites-outline"], type: "largeLandslideSites" },
   // 衛星植被擾動（實驗）：事件面＋花蓮地震崩塌塊（代表點 circle 由 repPointLayers 派生）
   { layers: ["opera-dist-events-fill", "opera-dist-events-outline"], type: "operaDistEvents" },
   { layers: ["opera-dist-quake-fill", "opera-dist-quake-outline"], type: "operaDistQuake" },

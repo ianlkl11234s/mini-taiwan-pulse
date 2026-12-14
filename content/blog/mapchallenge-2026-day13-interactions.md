@@ -6,7 +6,8 @@ topic: making
 series: 30 天地圖挑戰
 challengeDay: 13
 date: 2026-11-13
-tags: [30DayMapChallenge, 互動地圖, 左右比較, 多年份並排, 統計圖層]
+tags: [地圖設計]
+keywords: [30DayMapChallenge, 互動地圖, 左右比較, 多年份並排, 統計圖層]
 cover: cover-dark.jpg
 coverLight: cover-light.jpg
 coverAlt: 嘉南到中央山脈一帶的 65 歲以上人口占比地圖，中間一條分隔線，左側是 2018 年、右側是 2026 年，右側的顏色明顯比左側深

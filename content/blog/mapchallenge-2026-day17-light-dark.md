@@ -6,7 +6,8 @@ topic: analysis
 series: 30 天地圖挑戰
 challengeDay: 17
 date: 2026-11-17
-tags: [30DayMapChallenge, 夜間燈光, 光害, 暗空, 路燈, 衛星影像]
+tags: [衛星影像, 道路, 環境與公害]
+keywords: [30DayMapChallenge, 夜間燈光, 光害, 暗空, 路燈]
 cover: cover-dark.jpg
 coverLight: cover-light.jpg
 coverAlt: 2025 年台灣衛星夜間地面亮度圖，西部都市帶是連成一片的橘黃亮帶，中央山脈與東部山區是深紫色的暗區，國家公園範圍以白線框出

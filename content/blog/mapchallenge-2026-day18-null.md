@@ -6,7 +6,8 @@ topic: analysis
 series: 30 天地圖挑戰
 challengeDay: 18
 date: 2026-11-18
-tags: [30DayMapChallenge, 開放資料, 縣市比較, 資料盤點, 空值]
+tags: [地區比較, 資料品質]
+keywords: [30DayMapChallenge, 開放資料, 縣市比較, 資料盤點, 空值]
 cover: cover.jpg
 coverAlt: 兩張並排的台灣縣市地圖，左圖以橘色深淺表示各縣市自己發布的開放資料集數，右圖以綠色深淺表示其中有座標或幾何的比例
 mapLink: "/?v=1&layers=statsOpenDataDatasets&lng=120.85&lat=23.65&z=6.7&style=dark"

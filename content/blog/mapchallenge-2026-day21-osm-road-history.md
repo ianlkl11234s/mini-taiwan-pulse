@@ -6,7 +6,8 @@ topic: analysis
 series: 30 天地圖挑戰
 challengeDay: 21
 date: 2026-11-21
-tags: [30DayMapChallenge, OpenStreetMap, 道路網, 編輯歷史, 動畫]
+tags: [動畫, 道路, 資料品質]
+keywords: [30DayMapChallenge, OpenStreetMap, 道路網, 編輯歷史]
 cover: cover.jpg
 coverAlt: 深色底圖上臺北盆地與周邊的道路，以藍、紫、紅、橘、黃表示畫進 OpenStreetMap 的年份；盆地中心大多是藍色，外圍山區與新北邊緣偏紅橘
 mapLink: "/?v=1&lng=121.56&lat=25.01&z=11.6&layers=mapchallengeDay21OsmRoads&style=dark"

@@ -6,7 +6,8 @@ topic: analysis
 series: 30 天地圖挑戰
 challengeDay: 9
 date: 2026-11-09
-tags: [30DayMapChallenge, 城鄉差距, 人口密度, 公共服務, 派出所, 超商]
+tags: [地區比較, 人口, 可及性]
+keywords: [30DayMapChallenge, 城鄉差距, 人口密度, 公共服務, 派出所, 超商]
 cover: cover-dark.jpg
 coverLight: cover-light.jpg
 coverAlt: 全台鄉鎮每萬人派出所數相對全國平均的分級圖，中部山區鄉鎮是亮黃色（每人分到最多），西部都會區鄉鎮是深藍色（每人分到最少）

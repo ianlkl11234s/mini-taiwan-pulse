@@ -1,5 +1,5 @@
 {
-  "count": 113,
+  "count": 125,
   "gisLayers": {
     "jmaAmedas": {
       "layers": [
@@ -120,6 +120,12 @@
       ],
       "type": "jpBuildingHeight"
     },
+    "jpBusRoutes": {
+      "layers": [
+        "jp-bus-routes-line"
+      ],
+      "type": "jpBusRoutes"
+    },
     "jpBusStops": {
       "layers": [
         "jp-bus-stops-circle"
@@ -168,6 +174,12 @@
       ],
       "type": "jpDid"
     },
+    "jpDisasterRisk": {
+      "layers": [
+        "jp-disaster-risk-fill"
+      ],
+      "type": "jpDisasterRisk"
+    },
     "jpEvacuationSites": {
       "layers": [
         "jp-evacuation-sites-circle"
@@ -181,11 +193,24 @@
       ],
       "type": "jpExpressways"
     },
+    "jpFerryOsm": {
+      "layers": [
+        "jp-ferry-osm-circle",
+        "jp-ferry-osm-line"
+      ],
+      "type": "jpFerryOsm"
+    },
     "jpForestOsm": {
       "layers": [
         "jp-forest-osm-fill"
       ],
       "type": "jpForestOsm"
+    },
+    "jpHighwayBusStops": {
+      "layers": [
+        "jp-highway-bus-stops-circle"
+      ],
+      "type": "jpHighwayBusStops"
     },
     "jpInlandFloodAreas": {
       "layers": [
@@ -193,6 +218,12 @@
         "jp-inland-flood-areas-point-circle"
       ],
       "type": "jpInlandFloodAreas"
+    },
+    "jpLandslidePrevention": {
+      "layers": [
+        "jp-landslide-prevention-fill"
+      ],
+      "type": "jpLandslidePrevention"
     },
     "jpLandslideWarningAreas": {
       "layers": [
@@ -331,6 +362,13 @@
       ],
       "type": "jpNatureConservationSpecialDistrict"
     },
+    "jpNavMarks": {
+      "layers": [
+        "jp-nav-marks-circle",
+        "jp-nav-marks-lighthouse-circle"
+      ],
+      "type": "jpNavMarks"
+    },
     "jpPoliceFacilities": {
       "layers": [
         "jp-police-facilities-circle"
@@ -342,6 +380,18 @@
         "jp-population-mesh-fill"
       ],
       "type": "jpPopulationMesh1km"
+    },
+    "jpPortBerths": {
+      "layers": [
+        "jp-port-berths-circle"
+      ],
+      "type": "jpPortBerths"
+    },
+    "jpPortsGsi": {
+      "layers": [
+        "jp-ports-gsi-circle"
+      ],
+      "type": "jpPortsGsi"
     },
     "jpPrimitiveNatureEnvironmentArea": {
       "layers": [
@@ -391,6 +441,12 @@
         "jp-schools-circle"
       ],
       "type": "jpSchools"
+    },
+    "jpSharedBikes": {
+      "layers": [
+        "jp-shared-bikes-circle"
+      ],
+      "type": "jpSharedBikes"
     },
     "jpSkiAreas": {
       "layers": [
@@ -442,6 +498,18 @@
         "jp-stations-circle"
       ],
       "type": "jpStations"
+    },
+    "jpSteepSlope": {
+      "layers": [
+        "jp-steep-slope-circle"
+      ],
+      "type": "jpSteepSlope"
+    },
+    "jpSteepSlope#2": {
+      "layers": [
+        "jp-steep-slope-fill"
+      ],
+      "type": "jpSteepSlope"
     },
     "jpTrafficAccidents2025": {
       "layers": [
@@ -5597,6 +5665,40 @@
         "value": "0"
       }
     ],
+    "jpBusRoutes": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "1 家業者",
+            "value": "o1"
+          },
+          {
+            "label": "2 家業者",
+            "value": "o2"
+          },
+          {
+            "label": "3 家以上",
+            "value": "o3"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "o1",
+          "o2",
+          "o3"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
     "jpBusStops": [
       {
         "label": "類別",
@@ -6304,6 +6406,50 @@
         "valueText": "0.55"
       }
     ],
+    "jpDisasterRisk": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "急傾斜地崩壞",
+            "value": "steep"
+          },
+          {
+            "label": "溢淹（出水）",
+            "value": "flood"
+          },
+          {
+            "label": "海嘯、暴潮",
+            "value": "coastal"
+          },
+          {
+            "label": "地滑、土石流",
+            "value": "slide"
+          },
+          {
+            "label": "火山、地盤變動、雪崩",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "steep",
+          "flood",
+          "coastal",
+          "slide",
+          "other"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
     "jpEvacuationSites": [
       {
         "label": "類別",
@@ -6517,6 +6663,44 @@
         "valueText": "0.85"
       }
     ],
+    "jpFerryOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "渡輪航線",
+            "value": "route"
+          },
+          {
+            "label": "渡輪碼頭",
+            "value": "terminal"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "route",
+          "terminal"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "jpForestOsm": [
       {
         "label": "類別",
@@ -6576,6 +6760,49 @@
         "step": 0.05,
         "value": 0.7,
         "valueText": "0.70"
+      }
+    ],
+    "jpHighwayBusStops": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "1 條路線",
+            "value": "r1"
+          },
+          {
+            "label": "2–5 條路線",
+            "value": "r2"
+          },
+          {
+            "label": "6 條以上（轉乘據點）",
+            "value": "r6"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "r1",
+          "r2",
+          "r6"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "jpHistoricalFlightTrails": [
@@ -6759,6 +6986,40 @@
         ],
         "type": "select",
         "value": "polygon"
+      }
+    ],
+    "jpLandslidePrevention": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "國土交通省",
+            "value": "mlit"
+          },
+          {
+            "label": "農林水產省農村振興局",
+            "value": "maff"
+          },
+          {
+            "label": "林野廳",
+            "value": "rinya"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "mlit",
+          "maff",
+          "rinya"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
       }
     ],
     "jpLandslideWarningAreas": [
@@ -8068,6 +8329,59 @@
         "value": "point"
       }
     ],
+    "jpNavMarks": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "燈塔",
+            "value": "lighthouse"
+          },
+          {
+            "label": "浮標",
+            "value": "buoy"
+          },
+          {
+            "label": "立標、燈標",
+            "value": "beacon"
+          },
+          {
+            "label": "照射燈、導燈",
+            "value": "light"
+          },
+          {
+            "label": "通航、潮流、無線信號所",
+            "value": "signal"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "lighthouse",
+          "buoy",
+          "beacon",
+          "light",
+          "signal"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "jpPoliceFacilities": [
       {
         "label": "設施類型",
@@ -8325,6 +8639,97 @@
         "step": 0.05,
         "value": 0.55,
         "valueText": "0.55"
+      }
+    ],
+    "jpPortBerths": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "A：性能明顯下降",
+            "value": "A"
+          },
+          {
+            "label": "B：性能下降",
+            "value": "B"
+          },
+          {
+            "label": "C：有異狀，性能未下降",
+            "value": "C"
+          },
+          {
+            "label": "D：沒有異狀",
+            "value": "D"
+          },
+          {
+            "label": "未填寫（不等於良好）",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "jpPortsGsi": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "港灣",
+            "value": "harbour"
+          },
+          {
+            "label": "漁港",
+            "value": "fishing"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "harbour",
+          "fishing"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "jpPrimitiveNatureEnvironmentArea": [
@@ -9117,6 +9522,44 @@
         "valueText": "1.0"
       }
     ],
+    "jpSharedBikes": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "HELLO CYCLING",
+            "value": "hello"
+          },
+          {
+            "label": "docomo（僅東京）",
+            "value": "docomo"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "hello",
+          "docomo"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "jpSkiAreas": [
       {
         "label": "類別",
@@ -9480,6 +9923,55 @@
         "valueText": "1.0"
       }
     ],
+    "jpSteepSlope": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "指定範圍",
+            "value": "area"
+          },
+          {
+            "label": "只有位置點（廣島縣、大阪府一部分）",
+            "value": "point"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "area",
+          "point"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "jpStormSurgeHazard": [
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.3,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
     "jpTrafficAccidents2025": [
       {
         "label": "事故內容",
@@ -9544,6 +10036,17 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "jpTsunamiHazard": [
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.3,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
       }
     ],
     "jpWaterAgriculturalPonds": [

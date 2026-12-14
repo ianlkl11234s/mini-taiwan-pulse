@@ -227,6 +227,7 @@ const NO_HOOK_LEDGER = new Set<string>([
   "tedsGridEmissions", // G53 批 2／3（2026-11-10）：atlas overlay，無 hook
   "pollutionControlZones", // G53 批 2／3（2026-11-10）：atlas overlay，無 hook
   "landslideEventCatalog", // G53 批 2／3（2026-11-10）：atlas overlay，無 hook
+  "largeLandslideSites", // 大型崩塌地點（2026-12-11）：PMTiles overlay，無 hook
   "operaDistEvents", "operaDistQuake", // 衛星植被擾動（實驗，2026-12-09）：PMTiles overlay，無 hook
   "wraDisasterCctv", // G53 批 2／3（2026-11-10）：atlas overlay，無 hook
   "traLevelCrossings", // G53 批 2／3（2026-11-10）：atlas overlay，無 hook

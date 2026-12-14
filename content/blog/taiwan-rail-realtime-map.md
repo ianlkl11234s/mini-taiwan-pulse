@@ -6,7 +6,8 @@ topic: layers
 series: 軌道地圖
 date: 2026-02-02
 updated: 2026-11-09
-tags: [開發日記, 時刻表]
+tags: [開發日記, 大眾運輸]
+keywords: [時刻表]
 cover: cover-dark.jpg
 coverLight: cover-light.jpg
 coverAlt: 深色底圖上的台灣全島軌道路網，高鐵、台鐵與各地捷運列車以亮點分布在路線上

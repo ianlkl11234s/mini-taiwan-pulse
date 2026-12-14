@@ -7,7 +7,8 @@ series: 30 天地圖挑戰
 challengeDay: 3
 date: 2026-11-03
 updated: 2026-11-09
-tags: [30DayMapChallenge, 發電廠, 能源, 英國, 南韓]
+tags: [國外, 地區比較, 能源, 基礎設施]
+keywords: [30DayMapChallenge, 發電廠, 英國, 南韓]
 cover: cover-dark.jpg
 coverLight: cover-light.jpg
 coverAlt: 深色底圖上的大不列顛與北愛爾蘭，英格蘭布滿黃色的燃氣與太陽光電點，蘇格蘭則是整片藍色的風電與青色的水力點，紫色大點是核電廠

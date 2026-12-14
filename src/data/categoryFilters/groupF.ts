@@ -156,4 +156,16 @@ export const CATEGORY_FILTERS_F: Record<string, CategoryFilterDef | readonly Cat
     ],
     other: "一般道路（含未標等級）",
   },
+  // 大型崩塌地點（2026-12-11）：現在恢復程度四級（RI 門檻 0.4／0.7／0.9）；「無資料」＝沒有 ri_class（本版 919 處都有值）
+  largeLandslideSites: {
+    property: "ri_class",
+    label: "恢復程度",
+    options: [
+      { value: "bare", zh: "仍大多裸露" },
+      { value: "partial", zh: "部分長回" },
+      { value: "mostly", zh: "大致長回" },
+      { value: "forest", zh: "接近周邊森林" },
+    ],
+    other: "無資料",
+  },
 };

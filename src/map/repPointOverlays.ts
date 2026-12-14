@@ -94,8 +94,9 @@ function companion(config: OverlayConfig, l: RepPointLayer): OverlayConfig {
     paint: (isDark, p) => {
       const r = rel(p);
       const scaleDef = Number(paramDefault(l.key, `${l.key}Scale`) ?? 1) || 1;
+      const scale = (p?.[`${l.key}Scale`] ?? scaleDef) / scaleDef;
       return {
-        "circle-radius": pointRadius(tier, (p?.[`${l.key}Scale`] ?? scaleDef) / scaleDef),
+        "circle-radius": l.radius ? l.radius(scale) : pointRadius(tier, scale),
         "circle-color": resolveCircleColor(l, fillSpec, isDark, p),
         "circle-opacity": clamp01(densePointOpacity(l.count) * r),
         ...pointStrokePaint(isDark, r),

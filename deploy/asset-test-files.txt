@@ -156,6 +156,7 @@ public/geo/vehicle_inspection_offices_1150421.pmtiles
 public/geo/waste_stops_chat_20261001.json
 public/geo/waste_stops_static.geojson
 public/geo/waste_stops_static_20260930.pmtiles
+public/geo/water_flood_650mm_24hr.pmtiles
 public/geo/water_flood_650mm_24hr_points.pmtiles
 public/geo/wind_plan.geojson
 public/geo/wra_central_drainage.geojson
@@ -195,6 +196,8 @@ public/hazards/landslide_dod_areas.geojson
 public/hazards/landslide_dod_impact_20261201.geojson
 public/hazards/landslide_event_catalog_093_114.pmtiles
 public/hazards/landslide_event_catalog_093_114_points.pmtiles
+public/hazards/large_landslide_sites_2004_2025.pmtiles
+public/hazards/large_landslide_sites_2004_2025_points.pmtiles
 public/hazards/opera_dist_hualien_0403_quake.pmtiles
 public/hazards/opera_dist_veg_events_tw_2023_2025.pmtiles
 public/hazards/opera_dist_veg_events_tw_2023_2025_points.pmtiles

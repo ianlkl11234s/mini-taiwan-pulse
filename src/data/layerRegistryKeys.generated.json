@@ -1241,6 +1241,13 @@
   ]
  },
  {
+  "key": "chAmphibianRoads",
+  "country": "CH",
+  "datasets": [
+   "ch_amphibian_roads"
+  ]
+ },
+ {
   "key": "chAmphibianSites",
   "country": "CH",
   "datasets": [
@@ -1262,6 +1269,13 @@
   ]
  },
  {
+  "key": "chContaminatedMilitary",
+  "country": "CH",
+  "datasets": [
+   "ch_contaminated_military"
+  ]
+ },
+ {
   "key": "chContaminatedSites",
   "country": "CH",
   "datasets": [
@@ -1269,10 +1283,38 @@
   ]
  },
  {
+  "key": "chContaminatedTransport",
+  "country": "CH",
+  "datasets": [
+   "ch_contaminated_transport"
+  ]
+ },
+ {
+  "key": "chCycleRoutes",
+  "country": "CH",
+  "datasets": [
+   "ch_cycle_routes"
+  ]
+ },
+ {
   "key": "chDams",
   "country": "CH",
   "datasets": [
    "ch_dams"
+  ]
+ },
+ {
+  "key": "chDeepGeothermal",
+  "country": "CH",
+  "datasets": [
+   "ch_deep_geothermal"
+  ]
+ },
+ {
+  "key": "chDroneZones",
+  "country": "CH",
+  "datasets": [
+   "ch_drone_zones"
   ]
  },
  {
@@ -1311,10 +1353,24 @@
   ]
  },
  {
+  "key": "chGaugingStations",
+  "country": "CH",
+  "datasets": [
+   "ch_gauging_stations"
+  ]
+ },
+ {
   "key": "chGlaciers",
   "country": "CH",
   "datasets": [
    "ch_glaciers"
+  ]
+ },
+ {
+  "key": "chGroundwaterBodies",
+  "country": "CH",
+  "datasets": [
+   "ch_groundwater_bodies"
   ]
  },
  {
@@ -1325,10 +1381,38 @@
   ]
  },
  {
+  "key": "chGroundwaterStations",
+  "country": "CH",
+  "datasets": [
+   "ch_groundwater_stations"
+  ]
+ },
+ {
+  "key": "chHarboursOsm",
+  "country": "CH",
+  "datasets": [
+   "ch_harbours_osm"
+  ]
+ },
+ {
   "key": "chHazardIndication",
   "country": "CH",
   "datasets": [
    "ch_hazard_indication"
+  ]
+ },
+ {
+  "key": "chHikingRoutes",
+  "country": "CH",
+  "datasets": [
+   "ch_hiking_routes"
+  ]
+ },
+ {
+  "key": "chHistoricEarthquakes",
+  "country": "CH",
+  "datasets": [
+   "ch_historic_earthquakes"
   ]
  },
  {
@@ -1360,6 +1444,13 @@
   ]
  },
  {
+  "key": "chLeisureFacilities",
+  "country": "CH",
+  "datasets": [
+   "ch_named_places"
+  ]
+ },
+ {
   "key": "chMainRoads",
   "country": "CH",
   "datasets": [
@@ -1378,6 +1469,27 @@
   "country": "CH",
   "datasets": [
    "ch_moors"
+  ]
+ },
+ {
+  "key": "chNaturalEvents",
+  "country": "CH",
+  "datasets": [
+   "ch_natural_events"
+  ]
+ },
+ {
+  "key": "chNaturalSights",
+  "country": "CH",
+  "datasets": [
+   "ch_named_places"
+  ]
+ },
+ {
+  "key": "chNavMarksOsm",
+  "country": "CH",
+  "datasets": [
+   "ch_nav_marks_osm"
   ]
  },
  {
@@ -1416,6 +1528,13 @@
   ]
  },
  {
+  "key": "chProNatura",
+  "country": "CH",
+  "datasets": [
+   "ch_pro_natura"
+  ]
+ },
+ {
   "key": "chRailways",
   "country": "CH",
   "datasets": [
@@ -1437,6 +1556,13 @@
   ]
  },
  {
+  "key": "chRhineWaterway",
+  "country": "CH",
+  "datasets": [
+   "ch_rhine_waterway"
+  ]
+ },
+ {
   "key": "chRivers",
   "country": "CH",
   "datasets": [
@@ -1451,6 +1577,20 @@
   ]
  },
  {
+  "key": "chSharedMobility",
+  "country": "CH",
+  "datasets": [
+   "ch_shared_mobility"
+  ]
+ },
+ {
+  "key": "chShippingLines",
+  "country": "CH",
+  "datasets": [
+   "ch_shipping_lines"
+  ]
+ },
+ {
   "key": "chThermalNetworks",
   "country": "CH",
   "datasets": [
@@ -1458,10 +1598,24 @@
   ]
  },
  {
+  "key": "chThermalWaters",
+  "country": "CH",
+  "datasets": [
+   "ch_thermal_waters"
+  ]
+ },
+ {
   "key": "chTransitStops",
   "country": "CH",
   "datasets": [
    "ch_transit_stops"
+  ]
+ },
+ {
+  "key": "chUnescoNature",
+  "country": "CH",
+  "datasets": [
+   "ch_unesco_nature"
   ]
  },
  {
@@ -1486,10 +1640,31 @@
   ]
  },
  {
+  "key": "chWildlifeNetwork",
+  "country": "CH",
+  "datasets": [
+   "ch_wildlife_network"
+  ]
+ },
+ {
   "key": "chWildlifeReserves",
   "country": "CH",
   "datasets": [
    "ch_wildlife_reserves"
+  ]
+ },
+ {
+  "key": "chWildlifeRestZones",
+  "country": "CH",
+  "datasets": [
+   "ch_wildlife_rest_zones"
+  ]
+ },
+ {
+  "key": "chWindPotential",
+  "country": "CH",
+  "datasets": [
+   "ch_wind_potential"
   ]
  },
  {
@@ -2886,6 +3061,13 @@
   ]
  },
  {
+  "key": "fiBusStops",
+  "country": "FI",
+  "datasets": [
+   "fi_bus_stops"
+  ]
+ },
+ {
   "key": "fiCareHomesOsm",
   "country": "FI",
   "datasets": [
@@ -2900,10 +3082,31 @@
   ]
  },
  {
+  "key": "fiDamsOsm",
+  "country": "FI",
+  "datasets": [
+   "fi_dams_osm"
+  ]
+ },
+ {
   "key": "fiEarthquakes",
   "country": "FI",
   "datasets": [
    "fi_earthquakes"
+  ]
+ },
+ {
+  "key": "fiFairways",
+  "country": "FI",
+  "datasets": [
+   "fi_fairways"
+  ]
+ },
+ {
+  "key": "fiFerriesOsm",
+  "country": "FI",
+  "datasets": [
+   "fi_ferry_routes_osm"
   ]
  },
  {
@@ -2928,6 +3131,13 @@
   ]
  },
  {
+  "key": "fiGroundwaterAreas",
+  "country": "FI",
+  "datasets": [
+   "fi_groundwater_areas"
+  ]
+ },
+ {
   "key": "fiHealthFacilities",
   "country": "FI",
   "datasets": [
@@ -2939,6 +3149,13 @@
   "country": "FI",
   "datasets": [
    "fi_heritage"
+  ]
+ },
+ {
+  "key": "fiHousingPrice",
+  "country": "FI",
+  "datasets": [
+   "fi_municipal_stats"
   ]
  },
  {
@@ -2977,6 +3194,13 @@
   ]
  },
  {
+  "key": "fiMaritimeTraffic",
+  "country": "FI",
+  "datasets": [
+   "fi_maritime_traffic"
+  ]
+ },
+ {
   "key": "fiMaritimeZones",
   "country": "FI",
   "datasets": [
@@ -2984,10 +3208,45 @@
   ]
  },
  {
+  "key": "fiMedicalOsm",
+  "country": "FI",
+  "datasets": [
+   "fi_medical_osm"
+  ]
+ },
+ {
+  "key": "fiNavLights",
+  "country": "FI",
+  "datasets": [
+   "fi_nav_aids"
+  ]
+ },
+ {
+  "key": "fiNavMarks",
+  "country": "FI",
+  "datasets": [
+   "fi_nav_aids"
+  ]
+ },
+ {
+  "key": "fiNetMigration",
+  "country": "FI",
+  "datasets": [
+   "fi_municipal_stats"
+  ]
+ },
+ {
   "key": "fiOffshoreWind",
   "country": "FI",
   "datasets": [
    "fi_offshore_wind"
+  ]
+ },
+ {
+  "key": "fiOutdoorRoutes",
+  "country": "FI",
+  "datasets": [
+   "fi_outdoor_routes"
   ]
  },
  {
@@ -3026,10 +3285,24 @@
   ]
  },
  {
+  "key": "fiPorts",
+  "country": "FI",
+  "datasets": [
+   "fi_ports"
+  ]
+ },
+ {
   "key": "fiPostalAreas",
   "country": "FI",
   "datasets": [
    "fi_postal_areas"
+  ]
+ },
+ {
+  "key": "fiPostglacialFaults",
+  "country": "FI",
+  "datasets": [
+   "fi_postglacial_faults"
   ]
  },
  {
@@ -3054,6 +3327,13 @@
   ]
  },
  {
+  "key": "fiPowerPlantsOsm",
+  "country": "FI",
+  "datasets": [
+   "fi_power_plants_osm"
+  ]
+ },
+ {
   "key": "fiProtectedAreas",
   "country": "FI",
   "datasets": [
@@ -3065,6 +3345,13 @@
   "country": "FI",
   "datasets": [
    "fi_protected_areas_osm"
+  ]
+ },
+ {
+  "key": "fiQuays",
+  "country": "FI",
+  "datasets": [
+   "fi_quays"
   ]
  },
  {
@@ -3117,6 +3404,20 @@
   ]
  },
  {
+  "key": "fiTrafficSignals",
+  "country": "FI",
+  "datasets": [
+   "fi_traffic_signals"
+  ]
+ },
+ {
+  "key": "fiUnemployment",
+  "country": "FI",
+  "datasets": [
+   "fi_municipal_stats"
+  ]
+ },
+ {
   "key": "fiUrbanAreas",
   "country": "FI",
   "datasets": [
@@ -3131,6 +3432,13 @@
   ]
  },
  {
+  "key": "fiVacantDwellings",
+  "country": "FI",
+  "datasets": [
+   "fi_municipal_stats"
+  ]
+ },
+ {
   "key": "fiWastewaterPlants",
   "country": "FI",
   "datasets": [
@@ -3142,6 +3450,13 @@
   "country": "FI",
   "datasets": [
    "fi_water_monitoring"
+  ]
+ },
+ {
+  "key": "fiWaterRestrictions",
+  "country": "FI",
+  "datasets": [
+   "fi_waterway_restrictions"
   ]
  },
  {
@@ -5822,6 +6137,13 @@
   "datasets": []
  },
  {
+  "key": "jpBusRoutes",
+  "country": "JP",
+  "datasets": [
+   "jp_bus_routes"
+  ]
+ },
+ {
   "key": "jpBusStops",
   "country": "JP",
   "datasets": [
@@ -5881,6 +6203,13 @@
   "datasets": []
  },
  {
+  "key": "jpDisasterRisk",
+  "country": "JP",
+  "datasets": [
+   "jp_disaster_risk"
+  ]
+ },
+ {
   "key": "jpEvacuationSites",
   "country": "JP",
   "datasets": [
@@ -5892,6 +6221,13 @@
   "country": "JP",
   "datasets": [
    "jp_expressways"
+  ]
+ },
+ {
+  "key": "jpFerryOsm",
+  "country": "JP",
+  "datasets": [
+   "jp_ferry_osm"
   ]
  },
  {
@@ -5912,6 +6248,13 @@
   "datasets": []
  },
  {
+  "key": "jpHighwayBusStops",
+  "country": "JP",
+  "datasets": [
+   "jp_highway_bus_stops"
+  ]
+ },
+ {
   "key": "jpHistoricalFlightTrails",
   "country": "JP",
   "datasets": []
@@ -5921,6 +6264,13 @@
   "country": "JP",
   "datasets": [
    "jp_inland_flood_areas"
+  ]
+ },
+ {
+  "key": "jpLandslidePrevention",
+  "country": "JP",
+  "datasets": [
+   "jp_landslide_prevention"
   ]
  },
  {
@@ -6048,6 +6398,13 @@
   "datasets": []
  },
  {
+  "key": "jpNavMarks",
+  "country": "JP",
+  "datasets": [
+   "jp_nav_marks"
+  ]
+ },
+ {
   "key": "jpPoliceFacilities",
   "country": "JP",
   "datasets": [
@@ -6058,6 +6415,20 @@
   "key": "jpPopulationMesh1km",
   "country": "JP",
   "datasets": []
+ },
+ {
+  "key": "jpPortBerths",
+  "country": "JP",
+  "datasets": [
+   "jp_port_berths"
+  ]
+ },
+ {
+  "key": "jpPortsGsi",
+  "country": "JP",
+  "datasets": [
+   "jp_ports_gsi"
+  ]
  },
  {
   "key": "jpPrimitiveNatureEnvironmentArea",
@@ -6108,6 +6479,13 @@
   "datasets": []
  },
  {
+  "key": "jpSharedBikes",
+  "country": "JP",
+  "datasets": [
+   "jp_shared_bikes"
+  ]
+ },
+ {
   "key": "jpSkiAreas",
   "country": "JP",
   "datasets": [
@@ -6149,11 +6527,28 @@
   "datasets": []
  },
  {
+  "key": "jpSteepSlope",
+  "country": "JP",
+  "datasets": [
+   "jp_steep_slope"
+  ]
+ },
+ {
+  "key": "jpStormSurgeHazard",
+  "country": "JP",
+  "datasets": []
+ },
+ {
   "key": "jpTrafficAccidents2025",
   "country": "JP",
   "datasets": [
    "jp_traffic_accidents_2025"
   ]
+ },
+ {
+  "key": "jpTsunamiHazard",
+  "country": "JP",
+  "datasets": []
  },
  {
   "key": "jpWaterAgriculturalPonds",
@@ -6887,6 +7282,13 @@
   "country": "TW",
   "datasets": [
    "landslide_event_catalog"
+  ]
+ },
+ {
+  "key": "largeLandslideSites",
+  "country": "TW",
+  "datasets": [
+   "large_landslide_sites"
   ]
  },
  {
@@ -7659,6 +8061,377 @@
   ]
  },
  {
+  "key": "mtAdminBoundaries",
+  "country": "MT",
+  "datasets": [
+   "mt_admin_boundaries"
+  ]
+ },
+ {
+  "key": "mtAirports",
+  "country": "MT",
+  "datasets": [
+   "mt_airports"
+  ]
+ },
+ {
+  "key": "mtAquaculture",
+  "country": "MT",
+  "datasets": [
+   "mt_aquaculture"
+  ]
+ },
+ {
+  "key": "mtBathingSites",
+  "country": "MT",
+  "datasets": [
+   "mt_bathing_sites"
+  ]
+ },
+ {
+  "key": "mtBuildingsOsm",
+  "country": "MT",
+  "datasets": [
+   "mt_buildings_osm"
+  ]
+ },
+ {
+  "key": "mtBunkeringAreas",
+  "country": "MT",
+  "datasets": [
+   "mt_bunkering_areas"
+  ]
+ },
+ {
+  "key": "mtBurntAreas",
+  "country": "MT",
+  "datasets": [
+   "mt_burnt_areas"
+  ]
+ },
+ {
+  "key": "mtCareOsm",
+  "country": "MT",
+  "datasets": [
+   "mt_care_osm"
+  ]
+ },
+ {
+  "key": "mtComahSites",
+  "country": "MT",
+  "datasets": [
+   "mt_comah_sites"
+  ]
+ },
+ {
+  "key": "mtCpdSites",
+  "country": "MT",
+  "datasets": [
+   "mt_cpd_sites"
+  ]
+ },
+ {
+  "key": "mtEarthquakes",
+  "country": "MT",
+  "datasets": [
+   "mt_earthquakes"
+  ]
+ },
+ {
+  "key": "mtEmergencyOsm",
+  "country": "MT",
+  "datasets": [
+   "mt_emergency_osm"
+  ]
+ },
+ {
+  "key": "mtEnemaltaGrid",
+  "country": "MT",
+  "datasets": [
+   "mt_enemalta_grid"
+  ]
+ },
+ {
+  "key": "mtEnvMonitoring",
+  "country": "MT",
+  "datasets": [
+   "mt_env_monitoring"
+  ]
+ },
+ {
+  "key": "mtFerryOsm",
+  "country": "MT",
+  "datasets": [
+   "mt_ferry_osm"
+  ]
+ },
+ {
+  "key": "mtFisheries",
+  "country": "MT",
+  "datasets": [
+   "mt_fisheries"
+  ]
+ },
+ {
+  "key": "mtFloodHazard",
+  "country": "MT",
+  "datasets": [
+   "mt_flood_hazard"
+  ]
+ },
+ {
+  "key": "mtFuelOilOsm",
+  "country": "MT",
+  "datasets": [
+   "mt_fuel_oil_osm"
+  ]
+ },
+ {
+  "key": "mtGeology",
+  "country": "MT",
+  "datasets": [
+   "mt_geology"
+  ]
+ },
+ {
+  "key": "mtGroundwaterMonitoring",
+  "country": "MT",
+  "datasets": [
+   "mt_groundwater_monitoring"
+  ]
+ },
+ {
+  "key": "mtHabitatsArt17",
+  "country": "MT",
+  "datasets": [
+   "mt_habitats_art17"
+  ]
+ },
+ {
+  "key": "mtHarbourApproach",
+  "country": "MT",
+  "datasets": [
+   "mt_harbour_approach"
+  ]
+ },
+ {
+  "key": "mtHospitalsOsm",
+  "country": "MT",
+  "datasets": [
+   "mt_hospitals_osm"
+  ]
+ },
+ {
+  "key": "mtHubsOsm",
+  "country": "MT",
+  "datasets": [
+   "mt_hubs_osm"
+  ]
+ },
+ {
+  "key": "mtInvasiveSpecies",
+  "country": "MT",
+  "datasets": [
+   "mt_invasive_species"
+  ]
+ },
+ {
+  "key": "mtLandCover",
+  "country": "MT",
+  "datasets": [
+   "mt_land_cover"
+  ]
+ },
+ {
+  "key": "mtLandscapeSped",
+  "country": "MT",
+  "datasets": [
+   "mt_landscape_sped"
+  ]
+ },
+ {
+  "key": "mtMarineMonitoring",
+  "country": "MT",
+  "datasets": [
+   "mt_marine_monitoring"
+  ]
+ },
+ {
+  "key": "mtMarinePlatforms",
+  "country": "MT",
+  "datasets": [
+   "mt_marine_platforms"
+  ]
+ },
+ {
+  "key": "mtMeditsMaerl",
+  "country": "MT",
+  "datasets": [
+   "mt_medits_maerl"
+  ]
+ },
+ {
+  "key": "mtMsfdFacilities",
+  "country": "MT",
+  "datasets": [
+   "mt_msfd_facilities"
+  ]
+ },
+ {
+  "key": "mtNaturaBiotopes",
+  "country": "MT",
+  "datasets": [
+   "mt_natura_biotopes"
+  ]
+ },
+ {
+  "key": "mtOffshoreOil",
+  "country": "MT",
+  "datasets": [
+   "mt_offshore_oil"
+  ]
+ },
+ {
+  "key": "mtPharmacies",
+  "country": "MT",
+  "datasets": [
+   "mt_pharmacies"
+  ]
+ },
+ {
+  "key": "mtPlacenames",
+  "country": "MT",
+  "datasets": [
+   "mt_placenames"
+  ]
+ },
+ {
+  "key": "mtPopulation",
+  "country": "MT",
+  "datasets": [
+   "mt_admin_boundaries"
+  ]
+ },
+ {
+  "key": "mtPortsEmodnet",
+  "country": "MT",
+  "datasets": [
+   "mt_ports_emodnet"
+  ]
+ },
+ {
+  "key": "mtPowerOsm",
+  "country": "MT",
+  "datasets": [
+   "mt_power_osm"
+  ]
+ },
+ {
+  "key": "mtProtectedAreas",
+  "country": "MT",
+  "datasets": [
+   "mt_protected_areas"
+  ]
+ },
+ {
+  "key": "mtQuarries",
+  "country": "MT",
+  "datasets": [
+   "mt_quarries"
+  ]
+ },
+ {
+  "key": "mtRadiationPoints",
+  "country": "MT",
+  "datasets": [
+   "mt_radiation_points"
+  ]
+ },
+ {
+  "key": "mtRoadsOsm",
+  "country": "MT",
+  "datasets": [
+   "mt_roads_osm"
+  ]
+ },
+ {
+  "key": "mtSchools",
+  "country": "MT",
+  "datasets": [
+   "mt_schools"
+  ]
+ },
+ {
+  "key": "mtSeabedHabitats",
+  "country": "MT",
+  "datasets": [
+   "mt_seabed_habitats"
+  ]
+ },
+ {
+  "key": "mtSeamarksOsm",
+  "country": "MT",
+  "datasets": [
+   "mt_seamarks_osm"
+  ]
+ },
+ {
+  "key": "mtSolarOsm",
+  "country": "MT",
+  "datasets": [
+   "mt_solar_osm"
+  ]
+ },
+ {
+  "key": "mtSwimDiveZones",
+  "country": "MT",
+  "datasets": [
+   "mt_swim_dive_zones"
+  ]
+ },
+ {
+  "key": "mtTransitStopsOsm",
+  "country": "MT",
+  "datasets": [
+   "mt_transit_stops_osm"
+  ]
+ },
+ {
+  "key": "mtTreeProtected",
+  "country": "MT",
+  "datasets": [
+   "mt_tree_protected"
+  ]
+ },
+ {
+  "key": "mtWasteOsm",
+  "country": "MT",
+  "datasets": [
+   "mt_waste_osm"
+  ]
+ },
+ {
+  "key": "mtWaterFacilities",
+  "country": "MT",
+  "datasets": [
+   "mt_water_facilities"
+  ]
+ },
+ {
+  "key": "mtWaterOsm",
+  "country": "MT",
+  "datasets": [
+   "mt_water_osm"
+  ]
+ },
+ {
+  "key": "mtWreckZones",
+  "country": "MT",
+  "datasets": [
+   "mt_wreck_zones"
+  ]
+ },
+ {
   "key": "namrBuoys",
   "country": "TW",
   "datasets": [
@@ -7988,6 +8761,13 @@
   ]
  },
  {
+  "key": "noCentrality",
+  "country": "NO",
+  "datasets": [
+   "no_municipal_stats"
+  ]
+ },
+ {
   "key": "noContaminatedSites",
   "country": "NO",
   "datasets": [
@@ -7999,6 +8779,20 @@
   "country": "NO",
   "datasets": [
    "no_dams"
+  ]
+ },
+ {
+  "key": "noFairways",
+  "country": "NO",
+  "datasets": [
+   "no_fairways"
+  ]
+ },
+ {
+  "key": "noFloodProtection",
+  "country": "NO",
+  "datasets": [
+   "no_flood_protection"
   ]
  },
  {
@@ -8023,6 +8817,20 @@
   ]
  },
  {
+  "key": "noHousingPrice",
+  "country": "NO",
+  "datasets": [
+   "no_municipal_stats"
+  ]
+ },
+ {
+  "key": "noHousingStarts",
+  "country": "NO",
+  "datasets": [
+   "no_municipal_stats"
+  ]
+ },
+ {
   "key": "noHydroStations",
   "country": "NO",
   "datasets": [
@@ -8034,6 +8842,20 @@
   "country": "NO",
   "datasets": [
    "no_hydropower"
+  ]
+ },
+ {
+  "key": "noIncomeMedian",
+  "country": "NO",
+  "datasets": [
+   "no_municipal_stats"
+  ]
+ },
+ {
+  "key": "noIndustrialSites",
+  "country": "NO",
+  "datasets": [
+   "no_industrial_sites"
   ]
  },
  {
@@ -8058,10 +8880,38 @@
   ]
  },
  {
+  "key": "noMaritimeBoundaries",
+  "country": "NO",
+  "datasets": [
+   "no_maritime_boundaries"
+  ]
+ },
+ {
   "key": "noMountainHuts",
   "country": "NO",
   "datasets": [
    "no_mountain_huts"
+  ]
+ },
+ {
+  "key": "noNavLights",
+  "country": "NO",
+  "datasets": [
+   "no_nav_lights"
+  ]
+ },
+ {
+  "key": "noOffshoreWindAreas",
+  "country": "NO",
+  "datasets": [
+   "no_offshore_wind_areas"
+  ]
+ },
+ {
+  "key": "noOutdoorAreas",
+  "country": "NO",
+  "datasets": [
+   "no_outdoor_areas"
   ]
  },
  {
@@ -8076,6 +8926,13 @@
   "country": "NO",
   "datasets": [
    "no_population"
+  ]
+ },
+ {
+  "key": "noPorts",
+  "country": "NO",
+  "datasets": [
+   "no_ports"
   ]
  },
  {
@@ -8107,6 +8964,13 @@
   ]
  },
  {
+  "key": "noSalmonFjords",
+  "country": "NO",
+  "datasets": [
+   "no_salmon_fjords"
+  ]
+ },
+ {
   "key": "noSchools",
   "country": "NO",
   "datasets": [
@@ -8132,6 +8996,13 @@
   "country": "NO",
   "datasets": [
    "no_wastewater_plants"
+  ]
+ },
+ {
+  "key": "noWaterQualityStations",
+  "country": "NO",
+  "datasets": [
+   "no_water_quality_stations"
   ]
  },
  {

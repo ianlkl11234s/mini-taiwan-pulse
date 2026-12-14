@@ -6,7 +6,8 @@ topic: analysis
 series: 30 天地圖挑戰
 challengeDay: 15
 date: 2026-12-08
-tags: [30DayMapChallenge, 人類活動, 森林, 棲地, H3, 巨木, 步道]
+tags: [人口, 六角網格, 自然與生態]
+keywords: [30DayMapChallenge, 人類活動, 森林, 棲地, H3, 巨木, 步道]
 cover: cover-dark.jpg
 coverLight: cover-light.jpg
 coverAlt: 深色底圖上的北臺灣六角格地圖，西側平原與臺北盆地是橘色的人類活動核心，中間山區是綠色的森林棲地核心，兩者之間是灰色格子，桃紅色的接觸帶沿著山腳與宜蘭海岸延伸

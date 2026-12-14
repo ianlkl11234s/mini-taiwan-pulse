@@ -88,7 +88,6 @@ public/geo/water_canals.pmtiles
 public/geo/water_dams.geojson
 public/geo/water_detention_basins.geojson
 public/geo/water_facilities.geojson
-public/geo/water_flood_650mm_24hr.pmtiles
 public/geo/water_levees.pmtiles
 public/geo/water_monitor_stations.geojson
 public/geo/water_protection_zones.geojson

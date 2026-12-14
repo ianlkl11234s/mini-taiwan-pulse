@@ -6,7 +6,8 @@ topic: analysis
 series: 30 天地圖挑戰
 challengeDay: 19
 date: 2026-11-19
-tags: [30DayMapChallenge, 氣味, 異味陳情, 空氣污染, 風向]
+tags: [環境與公害]
+keywords: [30DayMapChallenge, 氣味, 異味陳情, 空氣污染, 風向]
 cover: cover-dark.jpg
 coverLight: cover-light.jpg
 coverAlt: 台中市區的六角網格地圖，市中心的格子以橘色為主，外圍依序出現紅褐色與藍色的格子

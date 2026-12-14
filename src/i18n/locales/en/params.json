@@ -3272,5 +3272,10 @@
   "param. 月": " (month)",
   "param.地震前（2024-02-14）": "Before quake (2024-02-14)",
   "param.地震後（2024-04-29）": "After quake (2024-04-29)",
-  "param.現在（2026-11-05）": "Now (2026-11-05)"
+  "param.現在（2026-11-05）": "Now (2026-11-05)",
+  "param.恢復程度": "Recovery level",
+  "param.仍大多裸露": "Mostly bare",
+  "param.部分長回": "Partly regrown",
+  "param.大致長回": "Mostly regrown",
+  "param.接近周邊森林": "Close to surrounding forest"
 }

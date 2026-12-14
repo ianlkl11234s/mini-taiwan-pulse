@@ -7,6 +7,7 @@ import type { LuDataKey } from "../countries/lu/keys";
 import type { AtDataKey } from "../countries/at/keys";
 import type { FiDataKey } from "../countries/fi/keys";
 import type { DkDataKey } from "../countries/dk/keys";
+import type { MtDataKey } from "../countries/mt/keys";
 import type { PackLayerKey, PackPopupType } from "../countries/packKeys";
 import type { UsDataKey } from '../data/usDataKeys';
 import type { UstAreaKey, UstDataKey } from '../data/ustDataKeys';
@@ -179,6 +180,7 @@ export type ExpandableLayerKey =
   | "tedsGridEmissions" // G53 批 2／3（2026-11-10）
   | "pollutionControlZones" // G53 批 2／3（2026-11-10）
   | "landslideEventCatalog" // G53 批 2／3（2026-11-10）
+  | "largeLandslideSites" // 大型崩塌地點（2026-12-11）
   | "wraDisasterCctv" // G53 批 2／3（2026-11-10）
   | "traLevelCrossings" // G53 批 2／3（2026-11-10）
   | "vegetationForestTypes" // G53 批 2／3（2026-11-10）
@@ -976,6 +978,7 @@ export interface FeatureInfo {
     | "tedsGridEmissions"
     | "pollutionControlZones"
     | "landslideEventCatalog"
+    | "largeLandslideSites"
     | "wraDisasterCctv"
     | "traLevelCrossings"
     | "vegetationForestTypes"
@@ -1129,7 +1132,7 @@ export interface FeatureInfo {
 
 // ── 圖層控制 ──
 
-export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKey | NlDataKey | ChDataKey | LuDataKey | AtDataKey | FiDataKey | DkDataKey | UstAreaKey | UstDataKey | KrDataKey | IeDataKey | PhDataKey | PhRasterKey | VnDataKey | VnRasterKey | ThDataKey | ThRasterKey | IdDataKey | IdRasterKey | CnDataKey | CnRasterKey | CaWaveKey | ComparisonStatisticsLayerKey | LaborStatisticsLayerKey | EnvironmentStatisticsLayerKey | DemographicsStatisticsLayerKey | AddictionStatisticsLayerKey | LandslideStatisticsLayerKey | AtlasStatisticsLayerKey | GbLayerKey | IeLayerKey | KrLayerKey | CaLayerKey | ThLayerKey | PhLayerKey | VnLayerKey | IdLayerKey | JpLayerKey | FrLayerKey, boolean> {
+export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKey | NlDataKey | ChDataKey | LuDataKey | AtDataKey | FiDataKey | DkDataKey | MtDataKey | UstAreaKey | UstDataKey | KrDataKey | IeDataKey | PhDataKey | PhRasterKey | VnDataKey | VnRasterKey | ThDataKey | ThRasterKey | IdDataKey | IdRasterKey | CnDataKey | CnRasterKey | CaWaveKey | ComparisonStatisticsLayerKey | LaborStatisticsLayerKey | EnvironmentStatisticsLayerKey | DemographicsStatisticsLayerKey | AddictionStatisticsLayerKey | LandslideStatisticsLayerKey | AtlasStatisticsLayerKey | GbLayerKey | IeLayerKey | KrLayerKey | CaLayerKey | ThLayerKey | PhLayerKey | VnLayerKey | IdLayerKey | JpLayerKey | FrLayerKey, boolean> {
   usAdminBoundaries: boolean;
   usPopulation: boolean;
   statsWasteRecyclingRate: boolean;
@@ -1590,6 +1593,8 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   pollutionControlZones: boolean;
   /** G53 批 2／3（2026-11-10）事件型崩塌目錄：水保署 93–114 年 22 個資料集，43,779 處（預設 114 年） */
   landslideEventCatalog: boolean;
+  /** 大型崩塌地點 2004–2025（919 處，點＋範圍多邊形，依現在恢復程度上色） */
+  largeLandslideSites: boolean;
   /** G53 批 2／3（2026-11-10）水利署防災影像：36687 水情影像 132＋41567 疏濬工區 134，popup 才載入即時影像 */
   wraDisasterCctv: boolean;
   /** G53 批 2／3（2026-11-10）臺鐵平交道：臺鐵 11970，來源 801 處、上圖 440 處 */

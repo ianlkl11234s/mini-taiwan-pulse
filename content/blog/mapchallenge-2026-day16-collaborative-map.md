@@ -6,7 +6,8 @@ topic: making
 series: 30 天地圖挑戰
 challengeDay: 16
 date: 2026-11-16
-tags: [30DayMapChallenge, 協作, 旅遊規劃, 英國, OpenStreetMap]
+tags: [國外]
+keywords: [30DayMapChallenge, 協作, 旅遊規劃, 英國, OpenStreetMap]
 cover: cover.jpg
 coverAlt: 倫敦一帶的淺色地圖，上面散布著數十個編號圖釘，顏色代表餐廳、博物館、買東西等類別，集中在倫敦市中心
 threads:

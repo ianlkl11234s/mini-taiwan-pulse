@@ -6,7 +6,8 @@ topic: making
 series: 30 天地圖挑戰
 challengeDay: 22
 date: 2026-11-22
-tags: [30DayMapChallenge, 地圖投影, 航線, Flight Arc]
+tags: [船舶與航空, 地圖設計]
+keywords: [30DayMapChallenge, 地圖投影, 航線, Flight Arc]
 cover: cover.jpg
 coverAlt: 以桃園機場為圓心的圓形地圖，亮白色航線從中心向外放射，一組長線往東北通往洛杉磯，周圍有每 2,000 公里一圈的橘色距離環
 threads:

@@ -5,7 +5,8 @@ slug: taiwan-terrain-map
 topic: layers
 date: 2026-08-25
 updated: 2026-11-09
-tags: [開發日記, 地形, 等高線, 海底地形]
+tags: [開發日記, 地形]
+keywords: [等高線, 海底地形]
 cover: cover-dark.jpg
 coverLight: cover-light.jpg
 coverAlt: 深色底圖上的南台灣，中央山脈以山體陰影呈現，周邊海域以深淺分帶的等深線呈現，東側外海的綠島與蘭嶼清楚可見

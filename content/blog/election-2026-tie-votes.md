@@ -4,7 +4,8 @@ description: 整理中選會開票資料，看全台 18,248 個投開票所有�
 slug: election-2026-tie-votes
 topic: analysis
 date: 2026-12-07
-tags: [選舉, 同票, 機率, 二項分配, 中選會, 投開票所]
+tags: [選舉]
+keywords: [同票, 機率, 二項分配, 中選會, 投開票所]
 cover: cover-dark.jpg
 coverLight: cover-light.jpg
 coverAlt: 台灣地圖上標出 2026 縣市長選舉前兩名同票的 69 個投開票所（橘點）與差 1～5 票的 696 所（藍點），左側是同票所數 69／18,248、各屆實際與預期同票所數的並排長條，以及差 0～5 票各有幾所

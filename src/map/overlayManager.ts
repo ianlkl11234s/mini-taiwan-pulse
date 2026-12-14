@@ -839,14 +839,15 @@ function failIndexOnlyOverlay(config: OverlayConfig, message: string, reason: st
   loadingRegistry.end(taskId, true);
 }
 
-async function fetchOverlayGeojson(config: OverlayConfig, resolved: ResolvedAsset): Promise<GeoJSON.FeatureCollection> {
+/** 回傳實際成功的來源（used）：主來源失敗改抓備援時 used 是備援，呼叫端據此標示資訊卡與 fallback 記錄。 */
+async function fetchOverlayGeojson(config: OverlayConfig, resolved: ResolvedAsset): Promise<{ data: GeoJSON.FeatureCollection; used: ResolvedAsset }> {
   try {
-    return await fetchResolvedGeojson(resolved);
+    return { data: await fetchResolvedGeojson(resolved), used: resolved };
   } catch (primaryError) {
     const alternate = alternateAsset(config, resolved);
     if (!alternate) throw primaryError;
     console.warn(`[overlay] ${config.sourceId} ${resolved.source === "cdn" ? "CDN 版本" : "部署時版本"}載入失敗，改抓${alternate.source === "cdn" ? " CDN 版本" : "部署時版本"}：`, primaryError);
-    return await fetchResolvedGeojson(alternate);
+    return { data: await fetchResolvedGeojson(alternate), used: alternate };
   }
 }
 
@@ -900,7 +901,7 @@ export async function hydrateOverlayIfNeeded(
   loadingRegistry.start(taskId, label);
   let failed = false;
   try {
-    const raw = await fetchOverlayGeojson(config, resolved);
+    const { data: raw, used } = await fetchOverlayGeojson(config, resolved);
     const json = config.geojsonTransform === "centroid"
       ? polygonFeaturesToCentroids(raw)
       : config.geojsonTransform === "interior"
@@ -908,6 +909,16 @@ export async function hydrateOverlayIfNeeded(
         : raw;
     // 已有較新的 hydrate（例如索引 ready 後改抓 CDN）→ 這份舊結果丟棄
     if (state.generation.get(config.sourceId) !== generation) return;
+    // 資訊卡與 fallback 記錄以「實際成功的來源」為準：CDN 失敗／驗證失敗改用部署版時，
+    // 不可再顯示索引版本與筆數（CR #1450）。fallback 記錄同步，索引再就緒時才會重試 CDN。
+    if (used.source !== resolved.source) {
+      if (used.source === "fallback") state.fallback.add(config.sourceId);
+      else if (used.source === "cdn") state.fallback.delete(config.sourceId);
+      reportLayerAssetStatus(
+        config.id as string,
+        used.source === "fallback" ? { kind: "fallback", message: ASSET_MESSAGE.deployFallback } : null,
+      );
+    }
     const src = map.getSource(config.sourceId);
     if (src && "setData" in src) {
       (src as any).setData(json);

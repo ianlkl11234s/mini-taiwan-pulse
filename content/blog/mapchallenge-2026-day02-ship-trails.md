@@ -6,7 +6,8 @@ topic: making
 series: 30 天地圖挑戰
 challengeDay: 2
 date: 2026-11-19
-tags: [30DayMapChallenge, AIS, 船舶, 長曝光, 視覺化]
+tags: [船舶與航空, 地圖設計]
+keywords: [30DayMapChallenge, AIS, 船舶, 長曝光, 視覺化]
 cover: cover.jpg
 coverAlt: 深色底圖上臺灣島周圍發亮的船舶航跡，左側台灣海峽有一條藍色的粗航道，右側東部外海是藍色與紅色的長直線，沿岸港口附近有黃色的短線
 mapLink: "/?v=1&lng=121&lat=24&z=6.8&layers=ships&style=dark"

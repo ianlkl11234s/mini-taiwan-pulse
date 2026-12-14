@@ -1,5 +1,5 @@
 {
-  "count": 29,
+  "count": 30,
   "gisLayers": {
     "activeFault": {
       "layers": [
@@ -115,6 +115,15 @@
         "landslide-event-catalog-points-circle-polygon"
       ],
       "type": "landslideEventCatalog"
+    },
+    "largeLandslideSites": {
+      "layers": [
+        "large-landslide-sites-fill",
+        "large-landslide-sites-outline",
+        "large-landslide-sites-points-circle-point",
+        "large-landslide-sites-points-circle-polygon"
+      ],
+      "type": "largeLandslideSites"
     },
     "liquefactionMonitoringSites": {
       "layers": [
@@ -3549,6 +3558,362 @@
       "sourceId": "landslide-event-catalog-points",
       "sourceUrl": "./hazards/landslide_event_catalog_093_114_points.pmtiles"
     },
+    "largeLandslideSites": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "largeLandslideSites",
+      "layers": [
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": {
+            "dark": {
+              "visibility": "visible"
+            },
+            "light": {
+              "visibility": "visible"
+            }
+          },
+          "minzoom": 10,
+          "paint": {
+            "dark": {
+              "fill-color": [
+                "match",
+                [
+                  "get",
+                  "ri_class"
+                ],
+                "bare",
+                "#a6611a",
+                "partial",
+                "#dfc27d",
+                "mostly",
+                "#80cdc1",
+                "forest",
+                "#018571",
+                "#94a3b8"
+              ],
+              "fill-opacity": 0.55
+            },
+            "light": {
+              "fill-color": [
+                "match",
+                [
+                  "get",
+                  "ri_class"
+                ],
+                "bare",
+                "#a6611a",
+                "partial",
+                "#dfc27d",
+                "mostly",
+                "#80cdc1",
+                "forest",
+                "#018571",
+                "#94a3b8"
+              ],
+              "fill-opacity": 0.55
+            }
+          },
+          "suffix": "fill",
+          "type": "fill"
+        },
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": {
+            "dark": {
+              "visibility": "visible"
+            },
+            "light": {
+              "visibility": "visible"
+            }
+          },
+          "minzoom": 10,
+          "paint": {
+            "dark": {
+              "line-color": "#e2e8f0",
+              "line-opacity": 0.8500000000000001,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                8,
+                0.4,
+                14,
+                1.4
+              ]
+            },
+            "light": {
+              "line-color": [
+                "match",
+                [
+                  "get",
+                  "ri_class"
+                ],
+                "bare",
+                "#a6611a",
+                "partial",
+                "#dfc27d",
+                "mostly",
+                "#80cdc1",
+                "forest",
+                "#018571",
+                "#94a3b8"
+              ],
+              "line-opacity": 0.8500000000000001,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                8,
+                0.4,
+                14,
+                1.4
+              ]
+            }
+          },
+          "suffix": "outline",
+          "type": "line"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 14,
+        "minzoom": 8,
+        "sourceLayer": "large_landslide_sites"
+      },
+      "rebuildOnParamChange": [
+        "fill",
+        "outline"
+      ],
+      "sourceId": "large-landslide-sites",
+      "sourceUrl": "./hazards/large_landslide_sites_2004_2025.pmtiles"
+    },
+    "largeLandslideSites#2": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "largeLandslideSites",
+      "layers": [
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": {
+            "dark": {
+              "visibility": "none"
+            },
+            "light": {
+              "visibility": "none"
+            }
+          },
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "ri_class"
+                ],
+                "bare",
+                "#b8712f",
+                "partial",
+                "#dfc27d",
+                "mostly",
+                "#80cdc1",
+                "forest",
+                "#20927d",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.85,
+              "circle-radius": [
+                "step",
+                [
+                  "to-number",
+                  [
+                    "get",
+                    "area_max_ha"
+                  ],
+                  10
+                ],
+                4,
+                20,
+                5.5,
+                50,
+                7.5,
+                100,
+                10
+              ],
+              "circle-stroke-color": "#e5e7eb",
+              "circle-stroke-opacity": 0.45,
+              "circle-stroke-width": 1
+            },
+            "light": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "ri_class"
+                ],
+                "bare",
+                "#a6611a",
+                "partial",
+                "#dfc27d",
+                "mostly",
+                "#80cdc1",
+                "forest",
+                "#018571",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.85,
+              "circle-radius": [
+                "step",
+                [
+                  "to-number",
+                  [
+                    "get",
+                    "area_max_ha"
+                  ],
+                  10
+                ],
+                4,
+                20,
+                5.5,
+                50,
+                7.5,
+                100,
+                10
+              ],
+              "circle-stroke-color": "#ffffff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": 1
+            }
+          },
+          "suffix": "circle-point",
+          "type": "circle"
+        },
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": {
+            "dark": {
+              "visibility": "visible"
+            },
+            "light": {
+              "visibility": "visible"
+            }
+          },
+          "maxzoom": 10,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "ri_class"
+                ],
+                "bare",
+                "#b8712f",
+                "partial",
+                "#dfc27d",
+                "mostly",
+                "#80cdc1",
+                "forest",
+                "#20927d",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.85,
+              "circle-radius": [
+                "step",
+                [
+                  "to-number",
+                  [
+                    "get",
+                    "area_max_ha"
+                  ],
+                  10
+                ],
+                4,
+                20,
+                5.5,
+                50,
+                7.5,
+                100,
+                10
+              ],
+              "circle-stroke-color": "#e5e7eb",
+              "circle-stroke-opacity": 0.45,
+              "circle-stroke-width": 1
+            },
+            "light": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "ri_class"
+                ],
+                "bare",
+                "#a6611a",
+                "partial",
+                "#dfc27d",
+                "mostly",
+                "#80cdc1",
+                "forest",
+                "#018571",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.85,
+              "circle-radius": [
+                "step",
+                [
+                  "to-number",
+                  [
+                    "get",
+                    "area_max_ha"
+                  ],
+                  10
+                ],
+                4,
+                20,
+                5.5,
+                50,
+                7.5,
+                100,
+                10
+              ],
+              "circle-stroke-color": "#ffffff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": 1
+            }
+          },
+          "suffix": "circle-polygon",
+          "type": "circle"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 12,
+        "minzoom": 4,
+        "sourceLayer": "large_landslide_sites_points"
+      },
+      "rebuildOnParamChange": [
+        "circle-point",
+        "circle-polygon"
+      ],
+      "sourceId": "large-landslide-sites-points",
+      "sourceUrl": "./hazards/large_landslide_sites_2004_2025_points.pmtiles"
+    },
     "lightning": {
       "dynamicData": true,
       "filter": null,
@@ -6482,6 +6847,74 @@
         ],
         "type": "select",
         "value": "point"
+      }
+    ],
+    "largeLandslideSites": [
+      {
+        "label": "恢復程度",
+        "options": [
+          {
+            "label": "仍大多裸露",
+            "value": "bare"
+          },
+          {
+            "label": "部分長回",
+            "value": "partial"
+          },
+          {
+            "label": "大致長回",
+            "value": "mostly"
+          },
+          {
+            "label": "接近周邊森林",
+            "value": "forest"
+          },
+          {
+            "label": "無資料",
+            "value": "__other__"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "bare",
+          "partial",
+          "mostly",
+          "forest",
+          "__other__"
+        ]
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      },
+      {
+        "label": "樣式",
+        "options": [
+          {
+            "label": "點位",
+            "value": "point"
+          },
+          {
+            "label": "面",
+            "value": "polygon"
+          }
+        ],
+        "type": "select",
+        "value": "polygon"
       }
     ],
     "lifelineAlerts": [

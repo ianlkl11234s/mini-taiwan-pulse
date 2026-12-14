@@ -60,7 +60,8 @@ series: 軌道地圖                     # 選填；同系列 ≥2 篇才顯示�
 challengeDay: 5                     # 選填；#30DayMapChallenge 第幾天（1–30 整數、不可與他篇重複），series 填「30 天地圖挑戰」
 date: 2026-02-02                    # 發布日（多半是 Threads 正式分享那天）
 updated: 2026-10-23                 # 最後實質修改日
-tags: [開發日記, 時刻表]             # 不要重複主題名
+tags: [開發日記, 大眾運輸]         # 只能用 src/blog/tags.ts 登記的名稱（清單外建置失敗）；不要重複主題名
+keywords: [時刻表]                  # 選填；只出現一次的詞放這裡（進 meta keywords，不顯示、不產生頁面）
 cover: cover-dark.jpg               # public/blog/<slug>/ 底下
 coverLight: cover-light.jpg         # 選填；淺色主題用
 coverAlt: 封面替代文字
@@ -69,6 +70,13 @@ threads:                            # 原始 Threads 串，文末自動列出
   - https://www.threads.com/@ianlkl1314/post/…
 ---
 ```
+
+### 標籤（tag）規則
+
+- 固定清單在 `src/blog/tags.ts`（顯示順序即陣列順序）；每個 tag 有一個頁面 `/blog/tag/<slug>/`，總覽 `/blog/tag/`。至少 1 篇才產生頁面。
+- 清單外的 tag 建置會失敗。新增前先看現有相近的，預期會有第二篇才新增；只出現一次的詞放 `keywords:`。
+- `seriesLike: true` 的 tag 兼當系列：同 tag ≥2 篇時，文章側欄多一塊「系列：<tag 名>」（依發布日由舊到新）。
+- 新增 tag 要同步把 `/blog/tag/<slug>/` 登記到 `public/sitemap.xml`。
 
 ## 內文特殊語法
 

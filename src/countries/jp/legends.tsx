@@ -5,7 +5,7 @@ import { JpBusStopsLegend, JpEvacuationSitesLegend, JpInlandFloodAreasLegend, Jp
 import { JpAccommodationTypesLegend, JpReligionLegend } from "../../components/legend/cultureLegends";
 import { JpExpresswaysLegend, JpMajorRoadsLegend, JpMunicipalRoadsLegend, JpRailwaysLegend, JpStationsLegend } from "../../components/legend/transportLegends";
 import { JpBuildingHeightLegend, JpCanopyHeightLegend, JpGsiHillshadeLegend, JpGsiReliefLegend, JpPopulationMeshLegend } from "../../components/legend/urbanFormLegends";
-import { JpWaterFloodHazardLegend, JpWaterLegend } from "../../components/legend/waterLegends";
+import { JpCoastalFloodLegend, JpWaterFloodHazardLegend, JpWaterLegend } from "../../components/legend/waterLegends";
 import { GibsSnowCoverLegend, JmaAmedasLegend, JmaImageryLegend, JmaKosaLegend, JmaQuakesLegend, JmaRiskFloodLegend, JmaSnowDepthLegend, JmaVolcanoesLegend, JmaWarningsLegend } from "./jmaLegends";
 import { JmaAutumnLeavesLegend, JmaLightningLegend, JmaRainySeasonLegend, JmaSakuraLegend, JmaSnowcapLegend, JmaWbgtLegend } from "./jmaPointLegends";
 import { JpDidLegend, JpNationalParksMoeLegend, JpNaturalParkAreas2015Legend, JpWildlifeProtectionMoeLegend } from "./jpNatureR2Legends";
@@ -13,11 +13,13 @@ import { JP_SKI_LEGENDS } from "./jpSkiLayers";
 import { JP_SNOW_HISTORY_LEGENDS } from "./jpSnowHistoryLayers";
 import { JP_SKIMAP_LEGENDS } from "./jpSkimapOwner";
 import { JP_FOREST_LEGENDS } from "./jpForestOsm";
+import { JP_FILL_LEGENDS } from "./jpFillLayers";
 
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("JP", n)。 */
 export const JP_PACK_LEGEND_SLOTS: Readonly<Record<number, readonly LegendEntry[]>> = {
   1: [
   ...JP_FOREST_LEGENDS,
+  ...JP_FILL_LEGENDS,
   ...JP_SKIMAP_LEGENDS,
   ...JP_SKI_LEGENDS,
   ...JP_SNOW_HISTORY_LEGENDS,
@@ -56,6 +58,8 @@ export const JP_PACK_LEGEND_SLOTS: Readonly<Record<number, readonly LegendEntry[
   { id: "jpMajorRoads", render: () => <JpMajorRoadsLegend /> },
   { id: "jpMunicipalRoads", render: () => <JpMunicipalRoadsLegend /> },
   { id: "jpExpressways", render: () => <JpExpresswaysLegend /> },
+  { id: "jpTsunamiHazard", render: () => <JpCoastalFloodLegend kind="Tsunami" /> },
+  { id: "jpStormSurgeHazard", render: () => <JpCoastalFloodLegend kind="StormSurge" /> },
   { id: "jpGsiHillshade", render: () => <JpGsiHillshadeLegend /> },
   { id: "jpGsiRelief", render: () => <JpGsiReliefLegend /> },
   ],

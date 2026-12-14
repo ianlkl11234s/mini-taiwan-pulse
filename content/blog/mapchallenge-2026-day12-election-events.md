@@ -7,7 +7,8 @@ series: 30 天地圖挑戰
 challengeDay: 12
 date: 2026-11-12
 updated: 2026-11-30
-tags: [30DayMapChallenge, 地方選舉, 公開資料, 地理編碼, 資料品質]
+tags: [選舉, 資料品質]
+keywords: [30DayMapChallenge, 地方選舉, 公開資料, 地理編碼]
 cover: cover-dark.jpg
 coverLight: cover-light.jpg
 coverAlt: 深色底圖上的雙北市區，綠色與藍色圓點是民進黨與國民黨主辦的選舉活動，帶數字的外環圓圈是同一地點或同一行政區代表點的多場活動

@@ -6,7 +6,8 @@ topic: analysis
 series: 30 天地圖挑戰
 challengeDay: 1
 date: 2026-12-05
-tags: [30DayMapChallenge, 地方選舉, 公開資料, 動畫, 時間推移]
+tags: [選舉, 動畫]
+keywords: [30DayMapChallenge, 地方選舉, 公開資料, 時間推移]
 cover: cover.jpg
 coverAlt: 黑底的北北基桃鄉鎮地圖，各鄉鎮依近一週收錄到的競選活動場次由暗褐色到亮黃色發亮，新北板橋與桃園中壢一帶最亮，畫面右下角是 11 月 27 日的日期環，左下角寫收錄場次 602
 threads:
