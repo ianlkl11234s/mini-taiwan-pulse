@@ -23,6 +23,7 @@ import { JP_SKI_PARAMS } from "./jpSkiSpecs";
 import { JP_SNOW_HISTORY_PARAMS } from "./jpSnowHistorySpecs";
 import { JP_SKIMAP_PARAMS } from "./jpSkimapOwnerSpecs";
 import { JP_FOREST_PARAMS } from "./jpForestOsmSpecs";
+import { JP_FILL_PARAMS } from "./jpFillSpecs";
 
 /** 福祉類別 select：全部 → 該層色組 → 中分類單選（順序須與 jpWelfareFilter 一致）。 */
 function jpWelfareSelectOptions(major: JpWelfareMajor): { value: string; label: string }[] {
@@ -244,6 +245,8 @@ export const JP_PACK_PARAMS = {
       out: "jpExpresswaysCategoryIdx", encode: ["all", ...JP_EXPRESSWAY_CATEGORIES.map(c => c.value)] },
   ],
   jpGsiHillshade: [{ kind: "slider", name: "jpGsiHillshadeOpacity", labelPrefix: "透明度", digits: 2, default: RASTER.opacity, min: RASTER.sliderMin, max: RASTER.sliderMax, step: 0.05 }],
+  jpTsunamiHazard: [{ kind: "slider", name: "jpTsunamiHazardOpacity", labelPrefix: "透明度", digits: 2, default: RASTER.opacity, min: RASTER.sliderMin, max: RASTER.sliderMax, step: 0.05 }],
+  jpStormSurgeHazard: [{ kind: "slider", name: "jpStormSurgeHazardOpacity", labelPrefix: "透明度", digits: 2, default: RASTER.opacity, min: RASTER.sliderMin, max: RASTER.sliderMax, step: 0.05 }],
   jpGsiRelief: [{ kind: "slider", name: "jpGsiReliefOpacity", labelPrefix: "透明度", digits: 2, default: RASTER.opacity, min: RASTER.sliderMin, max: RASTER.sliderMax, step: 0.05 }],
   jpInlandFloodAreas: [
     gridPalette("jpInlandFloodAreasPalette", "PuBu"),
@@ -416,5 +419,6 @@ export const JP_PACK_PARAMS = {
   ...JP_SNOW_HISTORY_PARAMS,
   ...JP_SKIMAP_PARAMS,
   ...JP_FOREST_PARAMS,
+  ...JP_FILL_PARAMS,
   // <codemod:append JP_PACK_PARAMS>
 } satisfies Partial<Record<JpLayerKey, LayerParamSpec[]>>;

@@ -177,3 +177,12 @@ test('flight-trails 指標檔維持 no-store', async () => {
   const { res } = await route('/flight-trails/manifest.json', { r2: { '/flight-trails/manifest.json': '{}' } });
   assert.equal(res.headers.get('cache-control'), 'no-store');
 });
+
+// 內部工具頁正式站不公開：dist 裡有檔也要 404（nginx.conf 同規則，但正式站走 Worker，nginx 那份不會生效）
+for (const p of ['/tools', '/tools/', '/tools/design-system.html', '/three-showcase.html', '/statistics-accessibility-review.html']) {
+  test(`內部工具頁回 404：${p}`, async () => {
+    const { res, hits } = await route(p, { dist: { [p]: 'x', '/index.html': '<html></html>' } });
+    assert.equal(res.status, 404);
+    assert.equal(hits.length, 0);
+  });
+}

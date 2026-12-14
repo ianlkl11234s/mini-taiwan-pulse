@@ -7,6 +7,7 @@ import type { LuDataKey } from "../countries/lu/keys";
 import type { AtDataKey } from "../countries/at/keys";
 import type { FiDataKey } from "../countries/fi/keys";
 import type { DkDataKey } from "../countries/dk/keys";
+import type { MtDataKey } from "../countries/mt/keys";
 import type { PackLayerKey, PackPopupType } from "../countries/packKeys";
 import type { UsDataKey } from '../data/usDataKeys';
 import type { UstAreaKey, UstDataKey } from '../data/ustDataKeys';
@@ -1131,7 +1132,7 @@ export interface FeatureInfo {
 
 // ── 圖層控制 ──
 
-export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKey | NlDataKey | ChDataKey | LuDataKey | AtDataKey | FiDataKey | DkDataKey | UstAreaKey | UstDataKey | KrDataKey | IeDataKey | PhDataKey | PhRasterKey | VnDataKey | VnRasterKey | ThDataKey | ThRasterKey | IdDataKey | IdRasterKey | CnDataKey | CnRasterKey | CaWaveKey | ComparisonStatisticsLayerKey | LaborStatisticsLayerKey | EnvironmentStatisticsLayerKey | DemographicsStatisticsLayerKey | AddictionStatisticsLayerKey | LandslideStatisticsLayerKey | AtlasStatisticsLayerKey | GbLayerKey | IeLayerKey | KrLayerKey | CaLayerKey | ThLayerKey | PhLayerKey | VnLayerKey | IdLayerKey | JpLayerKey | FrLayerKey, boolean> {
+export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKey | NlDataKey | ChDataKey | LuDataKey | AtDataKey | FiDataKey | DkDataKey | MtDataKey | UstAreaKey | UstDataKey | KrDataKey | IeDataKey | PhDataKey | PhRasterKey | VnDataKey | VnRasterKey | ThDataKey | ThRasterKey | IdDataKey | IdRasterKey | CnDataKey | CnRasterKey | CaWaveKey | ComparisonStatisticsLayerKey | LaborStatisticsLayerKey | EnvironmentStatisticsLayerKey | DemographicsStatisticsLayerKey | AddictionStatisticsLayerKey | LandslideStatisticsLayerKey | AtlasStatisticsLayerKey | GbLayerKey | IeLayerKey | KrLayerKey | CaLayerKey | ThLayerKey | PhLayerKey | VnLayerKey | IdLayerKey | JpLayerKey | FrLayerKey, boolean> {
   usAdminBoundaries: boolean;
   usPopulation: boolean;
   statsWasteRecyclingRate: boolean;

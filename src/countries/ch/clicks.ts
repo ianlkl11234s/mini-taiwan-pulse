@@ -5,7 +5,7 @@ import type { GisLayerEntry } from "../../map/gisClickRegistry";
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("CH", n)。 */
 export const CH_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry[]>> = {
   1: [
-  // 瑞士（2026-12-01，39 層）：點、線在前，面最後（行政界最後）
+  // 瑞士（2026-12-01 39 層；12-14 補 25 層）：點、線在前，面最後（行政界最後）
   { layers: ["ch-transit-stops-circle"], type: "chTransitStops" },
   { layers: ["ch-railways-line", "ch-railways-nodes-circle"], type: "chRailways" },
   { layers: ["ch-main-roads-haupt-line", "ch-main-roads-national-line"], type: "chMainRoads" },
@@ -31,6 +31,28 @@ export const CH_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   { layers: ["ch-air-quality-stations-circle"], type: "chAirQualityStations" },
   { layers: ["ch-bathing-water-circle"], type: "chBathingWater" },
   { layers: ["ch-amphibian-migration-circle"], type: "chAmphibianSites" },
+  // 補洞（2026-12-14）：點、線
+  { layers: ["ch-harbours-osm-circle"], type: "chHarboursOsm" },
+  { layers: ["ch-gauging-stations-circle"], type: "chGaugingStations" },
+  { layers: ["ch-thermal-waters-circle"], type: "chThermalWaters" },
+  { layers: ["ch-historic-earthquakes-circle"], type: "chHistoricEarthquakes" },
+  { layers: ["ch-deep-geothermal-projects-circle"], type: "chDeepGeothermal" },
+  { layers: ["ch-groundwater-stations-circle"], type: "chGroundwaterStations" },
+  { layers: ["ch-natural-sights-circle"], type: "chNaturalSights" },
+  { layers: ["ch-leisure-facilities-circle"], type: "chLeisureFacilities" },
+  { layers: ["ch-shipping-landings-circle"], type: "chShippingLines" },
+  { layers: ["ch-nav-marks-osm-circle"], type: "chNavMarksOsm" },
+  { layers: ["ch-wildlife-passages-circle"], type: "chWildlifeNetwork" },
+  { layers: ["ch-amphibian-roads-circle"], type: "chAmphibianRoads" },
+  { layers: ["ch-contaminated-transport-circle"], type: "chContaminatedTransport" },
+  { layers: ["ch-contaminated-military-circle"], type: "chContaminatedMilitary" },
+  { layers: ["ch-shared-mobility-circle"], type: "chSharedMobility" },
+  { layers: ["ch-natural-events-circle"], type: "chNaturalEvents" },
+  { layers: ["ch-shipping-lines-line"], type: "chShippingLines" },
+  { layers: ["ch-rhine-waterway-line", "ch-rhine-waterway-reserved-line"], type: "chRhineWaterway" },
+  { layers: ["ch-hiking-routes-line"], type: "chHikingRoutes" },
+  { layers: ["ch-cycle-routes-line"], type: "chCycleRoutes" },
+  { layers: ["ch-wildlife-axes-line"], type: "chWildlifeNetwork" },
   { layers: ["ch-population-fill"], type: "chPopulation" },
   { layers: ["ch-seismic-zones-fill", "ch-seismic-ground-fill"], type: "chSeismicZones" },
   { layers: ["ch-hazard-indication-fill"], type: "chHazardIndication" },
@@ -48,6 +70,17 @@ export const CH_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   { layers: ["ch-dry-meadows-fill"], type: "chDryMeadows" },
   { layers: ["ch-bln-fill"], type: "chLandscapesBln" },
   { layers: ["ch-ramsar-fill"], type: "chRamsar" },
+  // 補洞（2026-12-14）：面
+  { layers: ["ch-contaminated-transport-fill"], type: "chContaminatedTransport" },
+  { layers: ["ch-contaminated-military-fill"], type: "chContaminatedMilitary" },
+  { layers: ["ch-drone-zones-fill"], type: "chDroneZones" },
+  { layers: ["ch-pro-natura-fill"], type: "chProNatura" },
+  { layers: ["ch-wildlife-rest-zones-fill"], type: "chWildlifeRestZones" },
+  { layers: ["ch-wildlife-corridors-fill"], type: "chWildlifeNetwork" },
+  { layers: ["ch-unesco-nature-fill"], type: "chUnescoNature" },
+  { layers: ["ch-wind-potential-fill"], type: "chWindPotential" },
+  { layers: ["ch-deep-geothermal-permits-fill"], type: "chDeepGeothermal" },
+  { layers: ["ch-groundwater-bodies-fill"], type: "chGroundwaterBodies" },
   { layers: ["ch-admin-kanton-fill", "ch-admin-gemeinde-fill"], type: "chAdminBoundaries" },
   ],
   // <codemod:append CH_PACK_CLICK_SLOTS>

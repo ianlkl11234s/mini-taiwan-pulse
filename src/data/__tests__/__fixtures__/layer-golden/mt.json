@@ -1,0 +1,2518 @@
+{
+  "count": 53,
+  "gisLayers": {
+    "mtAdminBoundaries": {
+      "layers": [
+        "mt-admin-council-line",
+        "mt-admin-region-line",
+        "mt-admin-country-line",
+        "mt-admin-council-fill"
+      ],
+      "type": "mtAdminBoundaries"
+    },
+    "mtAirports": {
+      "layers": [
+        "mt-airports-circle"
+      ],
+      "type": "mtAirports"
+    },
+    "mtAquaculture": {
+      "layers": [
+        "mt-aquaculture-fill"
+      ],
+      "type": "mtAquaculture"
+    },
+    "mtBathingSites": {
+      "layers": [
+        "mt-bathing-sites-circle"
+      ],
+      "type": "mtBathingSites"
+    },
+    "mtBuildingsOsm": {
+      "layers": [
+        "mt-buildings-osm-fill"
+      ],
+      "type": "mtBuildingsOsm"
+    },
+    "mtBunkeringAreas": {
+      "layers": [
+        "mt-bunkering-areas-fill"
+      ],
+      "type": "mtBunkeringAreas"
+    },
+    "mtBurntAreas": {
+      "layers": [
+        "mt-burnt-areas-fill"
+      ],
+      "type": "mtBurntAreas"
+    },
+    "mtCareOsm": {
+      "layers": [
+        "mt-care-osm-circle"
+      ],
+      "type": "mtCareOsm"
+    },
+    "mtComahSites": {
+      "layers": [
+        "mt-comah-sites-circle"
+      ],
+      "type": "mtComahSites"
+    },
+    "mtCpdSites": {
+      "layers": [
+        "mt-cpd-sites-circle"
+      ],
+      "type": "mtCpdSites"
+    },
+    "mtEarthquakes": {
+      "layers": [
+        "mt-earthquakes-circle"
+      ],
+      "type": "mtEarthquakes"
+    },
+    "mtEmergencyOsm": {
+      "layers": [
+        "mt-emergency-osm-circle"
+      ],
+      "type": "mtEmergencyOsm"
+    },
+    "mtEnemaltaGrid": {
+      "layers": [
+        "mt-enemalta-grid-33kv-line",
+        "mt-enemalta-grid-11kv-line",
+        "mt-enemalta-grid-substations-circle"
+      ],
+      "type": "mtEnemaltaGrid"
+    },
+    "mtEnvMonitoring": {
+      "layers": [
+        "mt-env-monitoring-air-circle",
+        "mt-env-monitoring-prtr-circle"
+      ],
+      "type": "mtEnvMonitoring"
+    },
+    "mtFerryOsm": {
+      "layers": [
+        "mt-ferry-osm-routes-line",
+        "mt-ferry-osm-terminals-circle"
+      ],
+      "type": "mtFerryOsm"
+    },
+    "mtFisheries": {
+      "layers": [
+        "mt-fisheries-fmz-line",
+        "mt-fisheries-trawling-fill",
+        "mt-fisheries-fads-line"
+      ],
+      "type": "mtFisheries"
+    },
+    "mtFloodHazard": {
+      "layers": [
+        "mt-flood-hazard-fill",
+        "mt-flood-risk-line"
+      ],
+      "type": "mtFloodHazard"
+    },
+    "mtFuelOilOsm": {
+      "layers": [
+        "mt-fuel-oil-osm-fuel-circle",
+        "mt-fuel-oil-osm-oil-circle"
+      ],
+      "type": "mtFuelOilOsm"
+    },
+    "mtGeology": {
+      "layers": [
+        "mt-geology-bedrock-fill",
+        "mt-geology-faults-line",
+        "mt-geology-subsidence-line"
+      ],
+      "type": "mtGeology"
+    },
+    "mtGroundwaterMonitoring": {
+      "layers": [
+        "mt-groundwater-gw-circle",
+        "mt-groundwater-gwsw-circle"
+      ],
+      "type": "mtGroundwaterMonitoring"
+    },
+    "mtHabitatsArt17": {
+      "layers": [
+        "mt-habitats-art17-fill"
+      ],
+      "type": "mtHabitatsArt17"
+    },
+    "mtHarbourApproach": {
+      "layers": [
+        "mt-harbour-approach-line"
+      ],
+      "type": "mtHarbourApproach"
+    },
+    "mtHospitalsOsm": {
+      "layers": [
+        "mt-hospitals-osm-circle"
+      ],
+      "type": "mtHospitalsOsm"
+    },
+    "mtHubsOsm": {
+      "layers": [
+        "mt-hubs-osm-breakwaters-line",
+        "mt-hubs-osm-hubs-circle"
+      ],
+      "type": "mtHubsOsm"
+    },
+    "mtInvasiveSpecies": {
+      "layers": [
+        "mt-invasive-species-fill"
+      ],
+      "type": "mtInvasiveSpecies"
+    },
+    "mtLandCover": {
+      "layers": [
+        "mt-land-cover-fill"
+      ],
+      "type": "mtLandCover"
+    },
+    "mtLandscapeSped": {
+      "layers": [
+        "mt-landscape-sped-coastal-fill",
+        "mt-landscape-sped-landscape-fill"
+      ],
+      "type": "mtLandscapeSped"
+    },
+    "mtMarineMonitoring": {
+      "layers": [
+        "mt-marine-monitoring-circle"
+      ],
+      "type": "mtMarineMonitoring"
+    },
+    "mtMarinePlatforms": {
+      "layers": [
+        "mt-marine-platforms-circle"
+      ],
+      "type": "mtMarinePlatforms"
+    },
+    "mtMeditsMaerl": {
+      "layers": [
+        "mt-medits-maerl-circle"
+      ],
+      "type": "mtMeditsMaerl"
+    },
+    "mtMsfdFacilities": {
+      "layers": [
+        "mt-msfd-spoil-fill",
+        "mt-msfd-ro-circle"
+      ],
+      "type": "mtMsfdFacilities"
+    },
+    "mtNaturaBiotopes": {
+      "layers": [
+        "mt-natura-biotopes-fill"
+      ],
+      "type": "mtNaturaBiotopes"
+    },
+    "mtOffshoreOil": {
+      "layers": [
+        "mt-offshore-oil-area-line",
+        "mt-offshore-oil-wells-circle"
+      ],
+      "type": "mtOffshoreOil"
+    },
+    "mtPharmacies": {
+      "layers": [
+        "mt-pharmacies-circle"
+      ],
+      "type": "mtPharmacies"
+    },
+    "mtPlacenames": {
+      "layers": [
+        "mt-placenames-circle"
+      ],
+      "type": "mtPlacenames"
+    },
+    "mtPopulation": {
+      "layers": [
+        "mt-population-council-fill"
+      ],
+      "type": "mtPopulation"
+    },
+    "mtPortsEmodnet": {
+      "layers": [
+        "mt-ports-emodnet-circle"
+      ],
+      "type": "mtPortsEmodnet"
+    },
+    "mtPowerOsm": {
+      "layers": [
+        "mt-power-osm-lines-line",
+        "mt-power-osm-substations-circle",
+        "mt-power-osm-plants-circle"
+      ],
+      "type": "mtPowerOsm"
+    },
+    "mtProtectedAreas": {
+      "layers": [
+        "mt-protected-areas-fill"
+      ],
+      "type": "mtProtectedAreas"
+    },
+    "mtQuarries": {
+      "layers": [
+        "mt-quarries-fill"
+      ],
+      "type": "mtQuarries"
+    },
+    "mtRadiationPoints": {
+      "layers": [
+        "mt-radiation-air-circle",
+        "mt-radiation-soil-circle",
+        "mt-radiation-water-circle"
+      ],
+      "type": "mtRadiationPoints"
+    },
+    "mtRoadsOsm": {
+      "layers": [
+        "mt-roads-osm-line"
+      ],
+      "type": "mtRoadsOsm"
+    },
+    "mtSchools": {
+      "layers": [
+        "mt-schools-circle"
+      ],
+      "type": "mtSchools"
+    },
+    "mtSeabedHabitats": {
+      "layers": [
+        "mt-seabed-posidonia-fill",
+        "mt-seabed-lithophyllum-circle"
+      ],
+      "type": "mtSeabedHabitats"
+    },
+    "mtSeamarksOsm": {
+      "layers": [
+        "mt-seamarks-osm-circle"
+      ],
+      "type": "mtSeamarksOsm"
+    },
+    "mtSolarOsm": {
+      "layers": [
+        "mt-solar-osm-circle"
+      ],
+      "type": "mtSolarOsm"
+    },
+    "mtSwimDiveZones": {
+      "layers": [
+        "mt-swim-dive-zones-circle"
+      ],
+      "type": "mtSwimDiveZones"
+    },
+    "mtTransitStopsOsm": {
+      "layers": [
+        "mt-transit-stops-osm-stops-circle",
+        "mt-transit-stops-osm-stations-circle"
+      ],
+      "type": "mtTransitStopsOsm"
+    },
+    "mtTreeProtected": {
+      "layers": [
+        "mt-tree-protected-fill"
+      ],
+      "type": "mtTreeProtected"
+    },
+    "mtWasteOsm": {
+      "layers": [
+        "mt-waste-osm-recycling-circle",
+        "mt-waste-osm-facilities-circle"
+      ],
+      "type": "mtWasteOsm"
+    },
+    "mtWaterFacilities": {
+      "layers": [
+        "mt-water-facilities-circle"
+      ],
+      "type": "mtWaterFacilities"
+    },
+    "mtWaterOsm": {
+      "layers": [
+        "mt-water-osm-water-fill",
+        "mt-water-osm-waterways-line"
+      ],
+      "type": "mtWaterOsm"
+    },
+    "mtWreckZones": {
+      "layers": [
+        "mt-wreck-zones-line",
+        "mt-wreck-markers-circle"
+      ],
+      "type": "mtWreckZones"
+    }
+  },
+  "overlays": {},
+  "params": {
+    "mtAdminBoundaries": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "國界（z2 起）",
+            "value": "country"
+          },
+          {
+            "label": "區界（region 6，z3 起）",
+            "value": "region"
+          },
+          {
+            "label": "地方議會界（local council 68，z4 起）",
+            "value": "council"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "country",
+          "region",
+          "council"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "mtAirports": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "國際機場",
+            "value": "large"
+          },
+          {
+            "label": "直升機場",
+            "value": "heliport"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "large",
+          "heliport"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "mtAquaculture": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "海上養殖場",
+            "value": "all"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "all"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "mtBathingSites": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "浴場水質監測點",
+            "value": "all"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "all"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "mtBuildingsOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "住宅",
+            "value": "residential"
+          },
+          {
+            "label": "商業、辦公、旅館",
+            "value": "commercial"
+          },
+          {
+            "label": "工業、倉儲、農用",
+            "value": "industrial"
+          },
+          {
+            "label": "學校、醫院、教堂",
+            "value": "public"
+          },
+          {
+            "label": "未分類（building=yes 等）",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "residential",
+          "commercial",
+          "industrial",
+          "public",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      }
+    ],
+    "mtBunkeringAreas": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "海上加油錨地",
+            "value": "all"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "all"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "mtBurntAreas": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "野火燒毀範圍",
+            "value": "all"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "all"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "mtCareOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "護理之家、輔助生活",
+            "value": "elderly"
+          },
+          {
+            "label": "團體家屋、庇護、日照、社福據點",
+            "value": "social"
+          },
+          {
+            "label": "社區中心",
+            "value": "community"
+          },
+          {
+            "label": "非營利組織辦公室",
+            "value": "ngo"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "elderly",
+          "social",
+          "community",
+          "ngo"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "mtComahSites": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "重大危害場址",
+            "value": "all"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "all"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "mtCpdSites": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "民防局據點",
+            "value": "all"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "all"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "mtEarthquakes": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "M2.0–2.9",
+            "value": "m2"
+          },
+          {
+            "label": "M3.0–3.9",
+            "value": "m3"
+          },
+          {
+            "label": "M4.0 以上",
+            "value": "m4"
+          },
+          {
+            "label": "規模未填",
+            "value": "nodata"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "m2",
+          "m3",
+          "m4",
+          "nodata"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "mtEmergencyOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "警察局、派出所",
+            "value": "police"
+          },
+          {
+            "label": "消防站",
+            "value": "fire"
+          },
+          {
+            "label": "法院",
+            "value": "court"
+          },
+          {
+            "label": "監獄",
+            "value": "prison"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "police",
+          "fire",
+          "court",
+          "prison"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "mtEnemaltaGrid": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "33 kV 架空線",
+            "value": "kv33"
+          },
+          {
+            "label": "11 kV 架空線",
+            "value": "kv11"
+          },
+          {
+            "label": "變電站",
+            "value": "substation"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "kv33",
+          "kv11",
+          "substation"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "mtEnvMonitoring": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "空品測站",
+            "value": "air"
+          },
+          {
+            "label": "污染物排放登記設施（E-PRTR）",
+            "value": "prtr"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "air",
+          "prtr"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "mtFerryOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "渡輪、遊船航線",
+            "value": "route"
+          },
+          {
+            "label": "渡輪碼頭",
+            "value": "terminal"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "route",
+          "terminal"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "mtFisheries": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "25 海浬漁業管理區與內水（外框）",
+            "value": "fmz"
+          },
+          {
+            "label": "拖網作業區（2012 修正）",
+            "value": "trawl"
+          },
+          {
+            "label": "集魚裝置（FAD）佈放線",
+            "value": "fad"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "fmz",
+          "trawl",
+          "fad"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "mtFloodHazard": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "水深 0–0.1 m",
+            "value": "d0"
+          },
+          {
+            "label": "0.1–0.25 m",
+            "value": "d1"
+          },
+          {
+            "label": "0.25–0.5 m",
+            "value": "d2"
+          },
+          {
+            "label": "0.5–0.75 m",
+            "value": "d3"
+          },
+          {
+            "label": "0.75–1 m",
+            "value": "d4"
+          },
+          {
+            "label": "1–1.5 m",
+            "value": "d5"
+          },
+          {
+            "label": ">1.5 m",
+            "value": "d6"
+          },
+          {
+            "label": "顯著風險區（外框）",
+            "value": "risk"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "d0",
+          "d1",
+          "d2",
+          "d3",
+          "d4",
+          "d5",
+          "d6",
+          "risk"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      }
+    ],
+    "mtFuelOilOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "加油站",
+            "value": "fuel"
+          },
+          {
+            "label": "油品儲槽（燃料）",
+            "value": "tank_fuel"
+          },
+          {
+            "label": "油品儲槽（油）",
+            "value": "tank_oil"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "fuel",
+          "tank_fuel",
+          "tank_oil"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "mtGeology": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "上珊瑚灰岩（Upper Coralline）",
+            "value": "uc"
+          },
+          {
+            "label": "綠砂層（Greensand）",
+            "value": "gs"
+          },
+          {
+            "label": "藍黏土（Blue Clay）",
+            "value": "bc"
+          },
+          {
+            "label": "抱球蟲灰岩（Globigerina）",
+            "value": "gl"
+          },
+          {
+            "label": "下珊瑚灰岩（Lower Coralline）",
+            "value": "lc"
+          },
+          {
+            "label": "斷層",
+            "value": "fault"
+          },
+          {
+            "label": "溶蝕沉陷邊界（doline）",
+            "value": "doline"
+          },
+          {
+            "label": "未知或其他岩層（BEDU、San Leonardo）",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "uc",
+          "gs",
+          "bc",
+          "gl",
+          "lc",
+          "fault",
+          "doline",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "mtGroundwaterMonitoring": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "地下水監測站",
+            "value": "gw"
+          },
+          {
+            "label": "地下水、地表水監測站（WFD）",
+            "value": "gwsw"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "gw",
+          "gwsw"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "mtHabitatsArt17": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "海域與海岸棲地（11xx–12xx）",
+            "value": "marine"
+          },
+          {
+            "label": "沙丘、鹽沼（13xx–21xx）",
+            "value": "dune"
+          },
+          {
+            "label": "灌叢、草地、林地（5xxx–9xxx）",
+            "value": "scrub"
+          },
+          {
+            "label": "岩壁、洞穴與其他（3xxx、8xxx）",
+            "value": "rock"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "marine",
+          "dune",
+          "scrub",
+          "rock"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "mtHarbourApproach": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "港口進場航道",
+            "value": "route"
+          },
+          {
+            "label": "通訊設施廊道",
+            "value": "comms"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "route",
+          "comms"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "mtHospitalsOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "醫院",
+            "value": "hospital"
+          },
+          {
+            "label": "診所、衛生所（health centre）",
+            "value": "clinic"
+          },
+          {
+            "label": "醫師診間",
+            "value": "doctors"
+          },
+          {
+            "label": "牙醫",
+            "value": "dentist"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "hospital",
+          "clinic",
+          "doctors",
+          "dentist"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "mtHubsOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "遊艇港",
+            "value": "marina"
+          },
+          {
+            "label": "燈塔",
+            "value": "lighthouse"
+          },
+          {
+            "label": "港區（工業港）",
+            "value": "port"
+          },
+          {
+            "label": "機場（OSM）",
+            "value": "aerodrome"
+          },
+          {
+            "label": "突堤、棧橋",
+            "value": "pier"
+          },
+          {
+            "label": "防波堤",
+            "value": "breakwater"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "marina",
+          "lighthouse",
+          "port",
+          "aerodrome",
+          "pier",
+          "breakwater"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "mtInvasiveSpecies": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "羽絨狼尾草（Pennisetum setaceum）",
+            "value": "pennisetum"
+          },
+          {
+            "label": "外來螯蝦（克氏原螯蝦等 3 種）",
+            "value": "crayfish"
+          },
+          {
+            "label": "布袋蓮、紅耳龜",
+            "value": "other_sp"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "pennisetum",
+          "crayfish",
+          "other_sp"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      }
+    ],
+    "mtLandCover": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "城市紋理（111、112）",
+            "value": "urban"
+          },
+          {
+            "label": "工商業與交通用地（121–124）",
+            "value": "industrial"
+          },
+          {
+            "label": "採礦、棄置場、工地（131–133）",
+            "value": "mine"
+          },
+          {
+            "label": "都市綠地與休閒設施（141、142）",
+            "value": "green_urban"
+          },
+          {
+            "label": "旱作耕地（211）",
+            "value": "arable"
+          },
+          {
+            "label": "葡萄園（221）",
+            "value": "permanent"
+          },
+          {
+            "label": "混合農地（242、243）",
+            "value": "mixed_agri"
+          },
+          {
+            "label": "森林（312、313）",
+            "value": "forest"
+          },
+          {
+            "label": "硬葉灌叢（323）",
+            "value": "shrub"
+          },
+          {
+            "label": "稀疏植被（333）",
+            "value": "sparse"
+          },
+          {
+            "label": "鹽田（422）",
+            "value": "saline"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "urban",
+          "industrial",
+          "mine",
+          "green_urban",
+          "arable",
+          "permanent",
+          "mixed_agri",
+          "forest",
+          "shrub",
+          "sparse",
+          "saline"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "mtLandscapeSped": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "高景觀敏感區（AHLS）",
+            "value": "landscape"
+          },
+          {
+            "label": "海岸帶（Coastal Zone）",
+            "value": "coastal"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "landscape",
+          "coastal"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "mtMarineMonitoring": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "海洋監測站位",
+            "value": "all"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "all"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "mtMarinePlatforms": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "潮位站",
+            "value": "tide"
+          },
+          {
+            "label": "錨碇觀測站",
+            "value": "mooring"
+          },
+          {
+            "label": "高頻海流雷達",
+            "value": "radar"
+          },
+          {
+            "label": "剖面與採水（XBT／XCTD、採水瓶）",
+            "value": "profile"
+          },
+          {
+            "label": "海洋哺乳類標識",
+            "value": "animal"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "tide",
+          "mooring",
+          "radar",
+          "profile",
+          "animal"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "mtMeditsMaerl": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "混合 Maerl（石灰藻床）",
+            "value": "maerl"
+          },
+          {
+            "label": "粉砂",
+            "value": "silt"
+          },
+          {
+            "label": "砂",
+            "value": "sand"
+          },
+          {
+            "label": "礫",
+            "value": "gravel"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "maerl",
+          "silt",
+          "sand",
+          "gravel"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "mtMsfdFacilities": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "指定傾倒場（疏浚土石）",
+            "value": "spoil"
+          },
+          {
+            "label": "海水淡化廠（逆滲透）",
+            "value": "ro"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "spoil",
+          "ro"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "mtNaturaBiotopes": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "Natura 2000 生物群落",
+            "value": "all"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "all"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "mtOffshoreOil": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "油氣探勘開採指定區（外框）",
+            "value": "area"
+          },
+          {
+            "label": "離岸探勘井",
+            "value": "well"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "area",
+          "well"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "mtPharmacies": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "持照藥局",
+            "value": "all"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "all"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "mtPlacenames": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "聚落（P）",
+            "value": "populated"
+          },
+          {
+            "label": "行政區（A）",
+            "value": "admin"
+          },
+          {
+            "label": "地區、區域（L）",
+            "value": "local"
+          },
+          {
+            "label": "建物、設施（S：飯店、教堂、堡壘等）",
+            "value": "spot"
+          },
+          {
+            "label": "水文（H：海灣、溪谷、港）",
+            "value": "hydro"
+          },
+          {
+            "label": "地形、植被、道路、海底（T／V／R／U）",
+            "value": "terrain"
+          },
+          {
+            "label": "其他",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "populated",
+          "admin",
+          "spot",
+          "hydro",
+          "terrain"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "mtPopulation": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "<500 人／km²",
+            "value": "p0"
+          },
+          {
+            "label": "500–999",
+            "value": "p1"
+          },
+          {
+            "label": "1,000–1,999",
+            "value": "p2"
+          },
+          {
+            "label": "2,000–3,999",
+            "value": "p3"
+          },
+          {
+            "label": "4,000–7,999",
+            "value": "p4"
+          },
+          {
+            "label": "≥8,000",
+            "value": "p5"
+          },
+          {
+            "label": "未涵蓋（不是 0）",
+            "value": "nodata"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "p0",
+          "p1",
+          "p2",
+          "p3",
+          "p4",
+          "p5",
+          "nodata"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "mtPortsEmodnet": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "港口（統計代表點）",
+            "value": "all"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "all"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "mtPowerOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "火力電廠（天然氣、柴油）",
+            "value": "plant_fossil"
+          },
+          {
+            "label": "太陽光電場",
+            "value": "plant_solar"
+          },
+          {
+            "label": "變電站",
+            "value": "substation"
+          },
+          {
+            "label": "地下、海底電纜（含馬爾他–西西里聯絡線）",
+            "value": "cable"
+          },
+          {
+            "label": "架空線",
+            "value": "line"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "plant_fossil",
+          "plant_solar",
+          "substation",
+          "cable",
+          "line"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "mtProtectedAreas": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "國家指定保護區",
+            "value": "all"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "all"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "mtQuarries": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "採石場",
+            "value": "all"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "all"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "mtRadiationPoints": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "空氣取樣點",
+            "value": "air"
+          },
+          {
+            "label": "土壤取樣點",
+            "value": "soil"
+          },
+          {
+            "label": "水體取樣點",
+            "value": "water"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "air",
+          "soil",
+          "water"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "mtRoadsOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "幹道（trunk）",
+            "value": "trunk"
+          },
+          {
+            "label": "主要道路（primary）",
+            "value": "primary"
+          },
+          {
+            "label": "次要道路（secondary）",
+            "value": "secondary"
+          },
+          {
+            "label": "三級道路（tertiary）",
+            "value": "tertiary"
+          },
+          {
+            "label": "地方道路、住宅區街道、行人街",
+            "value": "minor"
+          },
+          {
+            "label": "服務道路（service）",
+            "value": "service"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "trunk",
+          "primary",
+          "secondary",
+          "tertiary"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "mtSchools": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "學前（ISCED 0）",
+            "value": "early"
+          },
+          {
+            "label": "初等（ISCED 1）",
+            "value": "primary"
+          },
+          {
+            "label": "中等（ISCED 2–3，含跨級）",
+            "value": "secondary"
+          },
+          {
+            "label": "高等（ISCED 5+）",
+            "value": "tertiary"
+          },
+          {
+            "label": "層級未填（X）",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "early",
+          "primary",
+          "secondary",
+          "tertiary",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "mtSeabedHabitats": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "海神草（Posidonia）海草床",
+            "value": "posidonia"
+          },
+          {
+            "label": "Lithophyllum 石灰藻礁台",
+            "value": "lithophyllum"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "posidonia",
+          "lithophyllum"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "mtSeamarksOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "燈塔、燈標、陸標",
+            "value": "light"
+          },
+          {
+            "label": "立標、浮標",
+            "value": "beacon"
+          },
+          {
+            "label": "沉船、障礙物、礁石、限制區",
+            "value": "hazard"
+          },
+          {
+            "label": "港區設施（港、繫泊、小艇設施、起重機）",
+            "value": "harbour"
+          },
+          {
+            "label": "其他（雷達站、海上養殖）",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "light",
+          "beacon",
+          "hazard",
+          "harbour",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "mtSolarOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "太陽光電",
+            "value": "solar"
+          },
+          {
+            "label": "小型風機",
+            "value": "wind"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "solar",
+          "wind"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "mtSwimDiveZones": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "游泳區",
+            "value": "swim"
+          },
+          {
+            "label": "潛水點",
+            "value": "dive"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "swim",
+          "dive"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "mtTransitStopsOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "公車站（有候車亭）",
+            "value": "shelter"
+          },
+          {
+            "label": "公車站（無候車亭）",
+            "value": "no_shelter"
+          },
+          {
+            "label": "公車站（候車亭未填）",
+            "value": "unknown"
+          },
+          {
+            "label": "公車轉運站",
+            "value": "station"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "shelter",
+          "no_shelter",
+          "unknown",
+          "station"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "mtTreeProtected": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "樹木保護區",
+            "value": "all"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "all"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "mtWasteOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "回收箱",
+            "value": "container"
+          },
+          {
+            "label": "回收中心、自動回收機",
+            "value": "centre"
+          },
+          {
+            "label": "污水處理廠",
+            "value": "wastewater"
+          },
+          {
+            "label": "轉運站、掩埋場、資源場",
+            "value": "waste_site"
+          },
+          {
+            "label": "回收點（類型未填）",
+            "value": "container_unknown"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "container",
+          "centre",
+          "wastewater",
+          "waste_site",
+          "container_unknown"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "mtWaterFacilities": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "污水處理廠",
+            "value": "all"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "all"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "mtWaterOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "蓄水池、蓄水槽",
+            "value": "reservoir"
+          },
+          {
+            "label": "污水池",
+            "value": "wastewater"
+          },
+          {
+            "label": "池塘、湖、潟湖、水道",
+            "value": "natural"
+          },
+          {
+            "label": "溪谷水道（wied）",
+            "value": "stream"
+          },
+          {
+            "label": "排水溝、渠道",
+            "value": "drain"
+          },
+          {
+            "label": "水體類型未填",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "reservoir",
+          "wastewater",
+          "natural",
+          "stream",
+          "drain",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "mtWreckZones": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "沉船位置（代表點）",
+            "value": "marker"
+          },
+          {
+            "label": "禁區範圍（z6 起）",
+            "value": "zone"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "marker",
+          "zone"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ]
+  }
+}

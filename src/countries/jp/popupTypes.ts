@@ -88,4 +88,14 @@ export type JpPopupType =
   | "jpSkiAreasSkimap"
   | "jpSnowStationSeasonal"
   | "jpSnowNormals1km"
-  | "jpForestOsm";
+  | "jpForestOsm"
+  | "jpPortsGsi"
+  | "jpPortBerths"
+  | "jpNavMarks"
+  | "jpFerryOsm"
+  | "jpBusRoutes"
+  | "jpSharedBikes"
+  | "jpHighwayBusStops"
+  | "jpLandslidePrevention"
+  | "jpSteepSlope"
+  | "jpDisasterRisk";

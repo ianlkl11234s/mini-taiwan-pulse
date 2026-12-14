@@ -2,6 +2,7 @@
  * 瑞士第 0–5、11 波（2026-12-01）圖層規格 SSOT：hook paint、圖例、popup、參數規格共用。全部重用菲律賓規格引擎（`PhLayerSpec`＋`usePhDataLayer`）。
  * 範圍：26 Kantone、2,110 Gemeinden（swissBOUNDARIES3D 2026-01）；列支敦斯登、Büsingen（DE）、Campione d'Italia（IT）不含。
  * Gemeinde 歸屬一律以 swissBOUNDARIES3D Gemeinde 面空間判定；境外的點丟棄。
+ * 2026-12-14 補洞：同概念次要來源 25 層（港口航運、路線、觀光、災害事件等），排在原 39 層之後。
  * 資料、處理、授權原句見 taipei-gis-analytics `docs/topic-research/switzerland_opendata/waves/PLAN.md` 與各 `_manifest.json`。
  * 類別色取共用類別色盤 C-5（`MAP_CATEGORICAL`），中性灰＝其他、未知。地名照來源語言（德／法／義），欄位與類別標籤放中英日。
  */
@@ -302,6 +303,45 @@ const AUEN_CATS: readonly PhCat[] = [
   cat("t4", ["4"], VIOLET, "三角洲", "Delta", "三角州"),
   cat("t5", ["5"], GREEN, "湖岸", "Lakeshore", "湖岸"),
 ];
+
+// ═════════════════════════ 補洞（2026-12-14）共用 ═════════════════════════
+
+/** 補洞層需要的第 9 色起：與 C-5 八色並用時仍分得開（同芬蘭補洞層）。 */
+const LIME = "#b8de29", PINK = "#dea6c6", OLIVE = "#91862d", CREAM = "#fcfdbf";
+export const CH_FILL_AT = "2026-12-14";
+const SWISSNAMES_URL = "https://www.swisstopo.admin.ch/de/landschaftsmodell-swissnames3d";
+const YES_NO: Readonly<Record<string, L3>> = { yes: l3("有", "Yes", "あり"), no: l3("無", "No", "なし") };
+const LOW_HIGH: Readonly<Record<string, L3>> = { low: l3("低", "Low", "低"), medium: l3("中", "Medium", "中"), high: l3("高", "High", "高") };
+const GRADE: Readonly<Record<string, L3>> = { easy: l3("容易", "Easy", "易しい"), medium: l3("中等", "Medium", "普通"), difficult: l3("困難", "Difficult", "難しい") };
+const EVENT_TYPE: Readonly<Record<string, L3>> = {
+  water: l3("洪水、土石流", "Flood or debris flow", "洪水・土石流"), avalanche: l3("雪崩", "Avalanche", "雪崩"), landslide: l3("崩塌、滑動", "Landslide", "地すべり・崩壊"),
+  rockfall: l3("落石、岩崩", "Rockfall", "落石・岩盤崩落"), subsidence: l3("地面陷落", "Collapse or subsidence", "陥没・沈下"), other: l3("其他", "Other", "その他"),
+};
+/** 體力要求用高低；來源三級 leicht／mittel／schwer。 */
+const FITNESS: Readonly<Record<string, L3>> = { easy: l3("低", "Low", "低"), medium: l3("中", "Medium", "中"), difficult: l3("高", "High", "高") };
+const ROUTE_FIELDS: readonly PhField[] = [
+  { prop: "number", label: l3("路線編號", "Route number", "ルート番号"), kind: "code" },
+  { prop: "level", label: l3("層級", "Level", "区分"), map: { national: l3("國家級", "National", "全国"), regional: l3("區域", "Regional", "地域"), local: l3("地方", "Local", "ローカル"), barrier_free: l3("無障礙", "Barrier-free", "バリアフリー") } },
+  { prop: "from", label: l3("起點", "Start", "起点") }, { prop: "to", label: l3("終點", "Finish", "終点") },
+  { prop: "length_km", label: l3("全長", "Length", "全長"), kind: "num", digits: 1, unit: "km" },
+  { prop: "ascent_m", label: l3("總爬升", "Ascent", "累積上昇"), kind: "num", unit: "m" },
+  { prop: "descent_m", label: l3("總下降", "Descent", "累積下降"), kind: "num", unit: "m" },
+  { prop: "fitness", label: l3("體力要求", "Fitness", "体力"), map: FITNESS }, { prop: "technique", label: l3("技術要求", "Technique", "技術"), map: GRADE },
+];
+/** 聯邦設施污染場址（鐵路、民航、軍事）：狀態與配色同州名冊「污染場址」層。 */
+const FED_KBS_GETTER: PhCatGetter = mapGetter("status", { remediate: "remediation", monitor: "monitoring", investigate: "investigation", undefined: "investigation" }, "no_effect");
+const FED_KBS_CATS = KBS_CATS;
+const FED_KBS_LOW = { zoom: [7, 11], radius: 0.7, radiusByCat: { remediation: 0.9 }, opacity: 0.85, stroke: 0 } as const;
+const FED_KBS_FIELDS: readonly PhField[] = [
+  { prop: "status", label: l3("狀態", "Status", "状態"), map: {
+    remediate: l3("需整治", "Remediation required", "浄化が必要"), monitor: l3("需監測", "Monitoring required", "監視が必要"), investigate: l3("需調查", "Investigation required", "調査が必要"),
+    undefined: l3("尚未判定", "Not yet defined", "未判定"), no_action: l3("無需處理", "No action needed", "措置不要"), harmless: l3("預期無害", "No harmful effects expected", "有害な影響なしと想定"),
+  } },
+  { prop: "site_type", label: l3("場址類型", "Site type", "種別"), map: { industrial: l3("工業場址", "Industrial site", "事業所跡"), landfill: l3("廢棄物堆置場", "Waste deposit site", "廃棄物処分地"), accident: l3("事故地點", "Accident site", "事故地点"), shooting: l3("射擊場", "Shooting range", "射撃場") } },
+  { prop: "sector", label: l3("主管", "Register", "台帳"), map: { rail: l3("聯邦交通局（鐵路）", "Federal Office of Transport (railways)", "連邦交通局（鉄道）"), airport: l3("聯邦民航局（機場）", "Federal Office of Civil Aviation (airports)", "連邦民間航空局（空港）"), military: l3("國防部", "Defence department", "国防省") } },
+  ...GD_FIELDS,
+];
+const FED_KBS_NOTE = l3("與各州名冊的「污染場址」層分開登記；z10 起畫出場址範圍", "Registered separately from the cantonal contaminated sites layer; site outlines from z10", "各州台帳の「汚染サイト」レイヤーとは別の登録。z10 以上で範囲を表示");
 
 // ═════════════════════════ 規格 ═════════════════════════
 
@@ -951,6 +991,565 @@ export const CH_DATA_SPECS: readonly ChLayerSpec[] = [
     popupNotes: [], sourceOrg: "Bundesamt für Umwelt BAFU — Ramsar-Gebiete", sourceUrl: GEOADMIN_URL,
     license: OGD_BY_L, fetchedAt: CH_FETCHED_AT, opacity: 0.6, loading: loading("Ramsar 濕地", "Ramsar sites", "ラムサール条約湿地"),
   },
+  // ═════════════════════════ 補洞（2026-12-14）：次要來源漏上 ═════════════════════════
+  {
+    key: "chRhineWaterway", file: "ch_rhine_waterway.pmtiles", sourceId: "ch-rhine-waterway", srcMinzoom: 4, srcMaxzoom: 13, color: BLUE, count: 2,
+    parts: [
+      line("ch-rhine-waterway-line", "waterway", 4, constGetter("existing"), { filter: ["==", ["get", "status"], "existing"], lineWidth: { existing: [4, 7] } }),
+      line("ch-rhine-waterway-reserved-line", "waterway", 4, constGetter("reserved"), { filter: ["==", ["get", "status"], "reserved"], lineWidth: { reserved: [2.5, 4.5] }, dashed: true }),
+    ],
+    cats: [
+      idc("existing", BLUE, "可通行大型貨船", "Navigable for large cargo vessels", "大型貨物船が航行可能", { parts: ["ch-rhine-waterway-line"] }),
+      idc("reserved", BLUE, "保留用地（虛線，尚未通航）", "Corridor reserved, not navigable yet (dashed)", "将来のための確保区間（破線、未開通）", { parts: ["ch-rhine-waterway-reserved-line"] }),
+    ],
+    dashLabel: null,
+    title: { props: ["name"], fallback: l3("萊茵水道", "Rhine waterway", "ライン川水路") },
+    fields: [
+      { prop: "status", label: l3("狀態", "Status", "状態"), map: { existing: l3("可通行大型貨船", "Navigable for large cargo vessels", "大型貨物船が航行可能"), reserved: l3("保留用地（虛線，尚未通航）", "Corridor reserved, not navigable yet (dashed)", "将来のための確保区間（破線、未開通）") } },
+      { prop: "km", label: l3("長度", "Length", "延長"), kind: "num", digits: 1, unit: "km" },
+      { prop: "modified", label: l3("計畫修訂日", "Plan last modified", "計画の改訂日") },
+    ],
+    legendNotes: [l3("聯邦航運設施部門計畫的 2 段水道：Basel–Rheinfelden 已通航大型貨船，Rheinfelden–Aare 河口只是保留用地", "Two reaches in the federal sectoral plan for shipping: Basel–Rheinfelden carries large cargo vessels; Rheinfelden–Aare mouth is only reserved", "連邦の航行施設部門計画にある 2 区間：Basel–Rheinfelden は大型貨物船が航行、Rheinfelden–アーレ川河口は用地確保のみ")],
+    popupNotes: [], sourceOrg: "Bundesamt für Verkehr BAV — Sachplan Infrastruktur Schifffahrt (SIF)", sourceUrl: GEOADMIN_URL,
+    license: OGD_BY_L, fetchedAt: CH_FILL_AT, opacity: 0.9, loading: loading("萊茵大型航運水道", "Rhine waterway", "ライン川の大型船水路"),
+  },
+  {
+    key: "chShippingLines", file: "ch_shipping_lines.pmtiles", sourceId: "ch-shipping-lines", srcMinzoom: 4, srcMaxzoom: 14, color: TEAL, count: 474,
+    parts: [
+      line("ch-shipping-lines-line", "lines", 4, {
+        expr: ["case", ["==", ["get", "kind"], "car_ferry"], "car_ferry", ["==", ["get", "season"], "all_year"], "all_year", "seasonal"],
+        js: (p) => (p.kind === "car_ferry" ? "car_ferry" : p.season === "all_year" ? "all_year" : "seasonal"),
+      }, { lineWidth: { car_ferry: [3, 5], all_year: [1.5, 2.8], seasonal: [1.1, 2.2] } }),
+      point("ch-shipping-landings-circle", "landings", 4, constGetter("landing")),
+    ],
+    cats: [
+      idc("car_ferry", MAGENTA, "汽車渡輪", "Car ferry", "カーフェリー", { parts: ["ch-shipping-lines-line"] }),
+      idc("all_year", LIME, "定期航線（全年）", "Scheduled line, all year", "定期航路（通年）", { parts: ["ch-shipping-lines-line"] }),
+      idc("seasonal", TEAL, "定期航線（季節性）", "Scheduled line, seasonal", "定期航路（季節運航）", { parts: ["ch-shipping-lines-line"] }),
+      idc("landing", VIOLET, "渡船靠岸處（不在大眾運輸站名冊）", "Ferry landing not in the public transport stop register", "渡し船の着岸場（公共交通停留所台帳にないもの）", { parts: ["ch-shipping-landings-circle"], radius: 4.5 }),
+    ],
+    title: { props: ["name"], fallback: l3("航線", "Shipping line", "航路") },
+    fields: [
+      { prop: "season", label: l3("營運", "Service", "運航"), map: { all_year: l3("全年", "All year", "通年"), seasonal: l3("季節性", "Seasonal", "季節運航") } },
+      { prop: "scope", label: l3("範圍", "Scope", "範囲"), map: { national: l3("國內", "National", "国内"), international: l3("跨國", "International", "国際") } },
+    ],
+    legendNotes: [
+      l3("swisstopo 航線 439 段（全年 95、季節性 341、汽車渡輪 3）與渡船靠岸處 35 處；定期船的停靠站在「大眾運輸站」層", "439 line segments from swisstopo (95 all year, 341 seasonal, 3 car ferry) and 35 ferry landings; scheduled boat stops are in the public transport stops layer", "swisstopo の航路 439 区間（通年 95、季節 341、カーフェリー 3）と渡し船の着岸場 35 か所。定期船の乗り場は「公共交通の停留所」レイヤー"),
+      l3("路線為 1:200,000 概略位置，不是時刻表；與鄰國共有的湖只畫碰到瑞士的線段", "Lines are drawn at 1:200,000 and are not a timetable; on shared lakes only segments touching Switzerland are shown", "1:200,000 の概略線で時刻表ではない。国境の湖はスイスに接する区間のみ表示"),
+    ],
+    popupNotes: [{ text: l3("航線名稱：來源無資料", "Line name: no data in the source", "航路名：出典にデータなし"), when: (p) => p.name == null && p.kind !== "landing" }],
+    sourceOrg: "swisstopo — swissTLMRegio 2026, swissNAMES3D 2026", sourceUrl: "https://www.swisstopo.admin.ch/de/landschaftsmodell-swisstlmregio",
+    license: SWISSTOPO_L, fetchedAt: CH_FILL_AT, opacity: 0.9, loading: loading("湖泊與河川航線", "lake and river lines", "湖・河川の航路"),
+  },
+  {
+    key: "chHarboursOsm", file: "ch_harbours_osm.pmtiles", sourceId: "ch-harbours-osm", srcMinzoom: 4, srcMaxzoom: 14, color: PINK, count: 448,
+    parts: [point("ch-harbours-osm-circle", "harbours", 4, propGetter("kind"), { lowZoomPoint: { zoom: [7, 11], radius: 0.5, radiusByCat: { cargo: 0.75 }, opacity: 0.9, stroke: 0 } })],
+    cats: [
+      idc("cargo", ORANGE, "貨運港、裝卸場", "Cargo port or loading dock", "貨物港・積み込み場", { radius: 7 }),
+      idc("marina", PINK, "遊艇碼頭", "Marina", "マリーナ"),
+      idc("harbour", OLIVE, "其他港口、船隻停泊處", "Other harbour or mooring basin", "その他の港・係留地"),
+    ],
+    title: { props: ["name"], fallback: l3("港口", "Harbour", "港") },
+    fields: [
+      { prop: "kind", label: l3("類別", "Category", "区分"), map: { cargo: l3("貨運港、裝卸場", "Cargo port or loading dock", "貨物港・積み込み場"), marina: l3("遊艇碼頭", "Marina", "マリーナ"), harbour: l3("其他港口、船隻停泊處", "Other harbour or mooring basin", "その他の港・係留地") } },
+      ...NAME_OP,
+      { prop: "capacity", label: l3("泊位數", "Berths", "係留数"), kind: "num" },
+      { prop: "locode", label: l3("港口代碼（UN/LOCODE）", "UN/LOCODE", "港コード（UN/LOCODE）"), kind: "code" },
+      ...GD_FIELDS,
+    ],
+    legendNotes: [
+      l3("OSM 遊艇碼頭 419 處、貨運港 9 處、其他 20 處；萊茵貨運港集中在 Basel 與 Birsfelden", "419 marinas, 9 cargo ports and 20 other harbours from OSM; the Rhine cargo ports are in Basel and Birsfelden", "OSM のマリーナ 419・貨物港 9・その他 20。ライン川の貨物港はバーゼルとビルスフェルデン"),
+      OSM_NOTE,
+    ],
+    popupNotes: [{ text: l3("泊位數：OSM 未標", "Berths: not tagged in OSM", "係留数：OSM に記載なし"), when: (p) => p.capacity == null && p.kind === "marina" }],
+    sourceOrg: OSM_ORG, sourceUrl: OSM_URL, license: ODBL_L, fetchedAt: CH_FETCHED_AT, opacity: 0.95, loading: loading("港口與遊艇碼頭", "harbours and marinas", "港・マリーナ"),
+  },
+  {
+    key: "chNavMarksOsm", file: "ch_nav_marks_osm.pmtiles", sourceId: "ch-nav-marks-osm", srcMinzoom: 4, srcMaxzoom: 14, color: AMBER, count: 1_416,
+    parts: [point("ch-nav-marks-osm-circle", "marks", 4, propGetter("kind"), { small: true, lowZoomPoint: { zoom: [7, 12], radius: 0.45, radiusByCat: { storm_warning: 0.7 }, opacity: 0.85, stroke: 0 } })],
+    cats: [
+      idc("storm_warning", AMBER, "暴風警示燈", "Storm-warning light", "暴風警告灯", { radius: 5.5 }),
+      idc("light", CYAN, "燈塔、港燈", "Lighthouse or harbour light", "灯台・港の灯"),
+      idc("beacon", GREEN, "立標、樁", "Beacon or pile", "立標・杭"),
+      idc("buoy", CREAM, "浮標（多為水域界線）", "Buoy (mostly zone limits)", "ブイ（多くは水域の境界）"),
+      idc("notice", GREY, "水上標誌牌", "Waterway notice board", "水上の標識板"),
+    ],
+    title: { props: ["name"], fallback: l3("助航設施", "Navigation mark", "航路標識"), fallbackBy: { prop: "kind", map: {
+      storm_warning: l3("暴風警示燈", "Storm-warning light", "暴風警告灯"), light: l3("港燈", "Harbour light", "港の灯"), beacon: l3("立標", "Beacon", "立標"), buoy: l3("浮標", "Buoy", "ブイ"), notice: l3("水上標誌牌", "Notice board", "標識板"),
+    } } },
+    fields: [
+      { prop: "kind", label: l3("類別", "Category", "区分"), map: { storm_warning: l3("暴風警示燈", "Storm-warning light", "暴風警告灯"), light: l3("燈塔、港燈", "Lighthouse or harbour light", "灯台・港の灯"), beacon: l3("立標、樁", "Beacon or pile", "立標・杭"), buoy: l3("浮標（多為水域界線）", "Buoy (mostly zone limits)", "ブイ（多くは水域の境界）"), notice: l3("水上標誌牌", "Waterway notice board", "水上の標識板") } },
+      { prop: "seamark_type", label: l3("類型（OSM 標籤）", "Type (OSM tag)", "種別（OSM タグ）"), kind: "code" },
+      { prop: "colour", label: l3("顏色（OSM 標籤）", "Colour (OSM tag)", "色（OSM タグ）"), kind: "code" },
+      { prop: "character", label: l3("燈質", "Light character", "灯質"), kind: "code" },
+      { prop: "notice", label: l3("標誌內容（OSM 標籤）", "Notice (OSM tag)", "標識の内容（OSM タグ）"), kind: "code" },
+      ...GD_FIELDS,
+    ],
+    legendNotes: [
+      l3("OSM 助航設施 1,416 座：暴風警示燈 52、燈 216、立標 430、浮標 622、標誌牌 96；各州水警設置，沒有全國名冊", "1,416 marks from OSM: 52 storm-warning lights, 216 lights, 430 beacons, 622 buoys and 96 notice boards; set by cantonal lake police, no national register", "OSM の標識 1,416 基：暴風警告灯 52・灯 216・立標 430・ブイ 622・標識板 96。各州の湖上警察が設置し全国台帳はない"),
+      l3("登錄密度依地區差很多，不可用於航行", "Mapping density varies widely by region; not for navigation", "登録密度は地域差が大きい。航行には使用不可"),
+    ],
+    popupNotes: [NEAREST], sourceOrg: OSM_ORG, sourceUrl: OSM_URL, license: ODBL_L, fetchedAt: CH_FETCHED_AT, opacity: 0.9, loading: loading("助航設施", "navigation marks", "航路標識"),
+  },
+  {
+    key: "chSharedMobility", file: "ch_shared_mobility.pmtiles", sourceId: "ch-shared-mobility", srcMinzoom: 4, srcMaxzoom: 14, color: CYAN, count: 11_160,
+    parts: [point("ch-shared-mobility-circle", "stations", 4, propGetter("kind"), { small: true, lowZoomPoint: { zoom: [7, 12], radius: 0.3, opacity: 0.85, stroke: 0 } })],
+    cats: [
+      idc("bike_scooter", CYAN, "單車、滑板車（含電子圍欄停車區）", "Bikes and scooters (incl. geofenced parking)", "自転車・キックスクーター（仮想駐輪区画含む）"),
+      idc("car", ORANGE, "共享汽車", "Car sharing", "カーシェア"),
+      idc("on_demand", VIOLET, "預約小巴上下車點（mybuxi）", "On-demand minibus stop (mybuxi)", "予約制ミニバス乗降場（mybuxi）"),
+      idc("cargo_bike", MAGENTA, "載貨單車", "Cargo bikes", "カーゴバイク", { radius: 4 }),
+    ],
+    title: { props: ["name"], fallback: l3("共享運具站", "Shared mobility station", "シェアモビリティの拠点") },
+    fields: [
+      { prop: "kind", label: l3("類別", "Category", "区分"), map: { bike_scooter: l3("單車、滑板車（含電子圍欄停車區）", "Bikes and scooters (incl. geofenced parking)", "自転車・キックスクーター（仮想駐輪区画含む）"), car: l3("共享汽車", "Car sharing", "カーシェア"), on_demand: l3("預約小巴上下車點（mybuxi）", "On-demand minibus stop (mybuxi)", "予約制ミニバス乗降場（mybuxi）"), cargo_bike: l3("載貨單車", "Cargo bikes", "カーゴバイク") } },
+      { prop: "provider", label: l3("業者", "Provider", "事業者") },
+      { prop: "capacity", label: l3("車位數", "Capacity", "収容台数"), kind: "num" },
+      ...GD_FIELDS,
+    ],
+    legendNotes: [
+      l3("聯邦能源局彙整的站點 11,160 處：單車與滑板車 6,678、預約小巴 2,117、共享汽車 2,066、載貨單車 299；拉遠只顯示部分點", "11,160 stations compiled by the Federal Office of Energy: 6,678 bike and scooter, 2,117 on-demand bus, 2,066 car and 299 cargo bike; thinned when zoomed out", "連邦エネルギー庁がまとめた拠点 11,160：自転車・スクーター 6,678、予約バス 2,117、カーシェア 2,066、カーゴバイク 299。縮小時は一部のみ"),
+      l3("站點位置快照，不含當下可借車輛；私人車主出租的汽車（2EM）不收", "Snapshot of station locations, not current availability; privately owned peer-to-peer cars (2EM) are left out", "拠点位置のスナップショットで利用可能台数は含まない。個人所有車の貸し出し（2EM）は除外"),
+    ],
+    popupNotes: [{ text: l3("車位數：業者沒有提供", "Capacity: not supplied by the provider", "収容台数：事業者の提供なし"), when: (p) => p.capacity == null }],
+    sourceOrg: "Bundesamt für Energie BFE — sharedmobility.ch", sourceUrl: "https://sharedmobility.ch/",
+    license: OGD_BY_L, fetchedAt: CH_FILL_AT, opacity: 0.8, loading: loading("共享運具站點", "shared mobility stations", "シェアモビリティ拠点"),
+  },
+  {
+    key: "chCycleRoutes", file: "ch_cycle_routes.pmtiles", sourceId: "ch-cycle-routes", srcMinzoom: 4, srcMaxzoom: 13, color: BLUE, count: 536,
+    parts: [line("ch-cycle-routes-line", "routes", 4, propGetter("kind"), { lineWidth: { bike: [1.1, 2.4], mtb: [0.7, 1.8], skate: [1.6, 3] } })],
+    cats: [
+      idc("bike", BLUE, "單車（Veloland）", "Cycling (Veloland)", "サイクリング（Veloland）"),
+      idc("mtb", ORANGE, "登山車（Mountainbikeland）", "Mountain biking (Mountainbikeland)", "マウンテンバイク（Mountainbikeland）"),
+      idc("skate", CYAN, "直排輪（Skatingland）", "Skating (Skatingland)", "インラインスケート（Skatingland）"),
+    ],
+    title: { props: ["name"], fallback: l3("路線", "Route", "ルート") },
+    fields: ROUTE_FIELDS,
+    legendNotes: [
+      l3("SchweizMobil 有編號的路線 536 列（單車 193、登山車 321、直排輪 22）；長度與爬升是整條路線的標示值", "536 numbered SchweizMobil route records (193 cycling, 321 mountain bike, 22 skating); length and climb refer to the whole route", "SchweizMobil の番号付きルート 536 件（自転車 193・MTB 321・スケート 22）。距離と獲得標高はルート全体の値"),
+    ],
+    popupNotes: [], sourceOrg: "ASTRA／SchweizMobil — Veloland, Mountainbikeland, Skatingland", sourceUrl: "https://schweizmobil.ch/",
+    license: OGD_BY_L, fetchedAt: CH_FILL_AT, opacity: 0.85, loading: loading("單車與直排輪路線", "cycling and skating routes", "サイクリング・スケートルート"),
+  },
+  {
+    key: "chHikingRoutes", file: "ch_hiking_routes.pmtiles", sourceId: "ch-hiking-routes", srcMinzoom: 4, srcMaxzoom: 13, color: GREEN, count: 443,
+    parts: [line("ch-hiking-routes-line", "routes", 4, propGetter("level"), { lineWidth: { national: [1.8, 3.2], regional: [1.2, 2.4], local: [0.9, 2], barrier_free: [1.6, 3] } })],
+    cats: [
+      idc("national", MAGENTA, "國家級長程路線", "National long-distance route", "全国ルート"),
+      idc("regional", GREEN, "區域路線", "Regional route", "地域ルート"),
+      idc("local", LIME, "地方路線", "Local route", "ローカルルート"),
+      idc("barrier_free", VIOLET, "無障礙路線", "Barrier-free route", "バリアフリールート"),
+    ],
+    title: { props: ["name"], fallback: l3("健行路線", "Hiking route", "ハイキングルート") },
+    fields: ROUTE_FIELDS,
+    legendNotes: [
+      l3("SchweizMobil 有編號的健行路線 443 條（國家級 7、區域 73、地方 274、無障礙 89）；不是全國步道網", "443 numbered SchweizMobil hiking routes (7 national, 73 regional, 274 local, 89 barrier-free); not the full trail network", "SchweizMobil の番号付きハイキングルート 443 本（全国 7・地域 73・ローカル 274・バリアフリー 89）。全国の遊歩道網ではない"),
+    ],
+    popupNotes: [], sourceOrg: "ASTRA／SchweizMobil — Wanderland", sourceUrl: "https://schweizmobil.ch/",
+    license: OGD_BY_L, fetchedAt: CH_FILL_AT, opacity: 0.85, loading: loading("健行路線", "hiking routes", "ハイキングルート"),
+  },
+  {
+    key: "chDroneZones", file: "ch_drone_zones.pmtiles", sourceId: "ch-drone-zones", srcMinzoom: 4, srcMaxzoom: 13, color: MAGENTA, count: 1_283,
+    parts: [fill("ch-drone-zones-fill", "zones", 4, propGetter("rule"), { lowZoomHalo: { maxzoom: 7, width: [1, 1], blur: [0.4, 0.4], opacity: 0.6 } })],
+    cats: [
+      idc("all", MAGENTA, "所有無人機都要許可", "Permission needed for any drone", "すべてのドローンで許可が必要"),
+      idc("over250g", AMBER, "250 克以上要許可", "Permission needed above 250 g", "250 g 超で許可が必要"),
+      idc("over250g_120m", BLUE, "250 克以上、離地 120 公尺以上要許可", "Permission needed above 250 g and 120 m", "250 g 超かつ地上 120 m 以上で許可が必要"),
+    ],
+    title: { props: ["name", "identifier"], fallback: l3("無人機限制區", "Drone restriction zone", "ドローン規制区域") },
+    fields: [
+      { prop: "rule", label: l3("限制", "Rule", "規制"), map: { all: l3("所有無人機都要許可", "Permission needed for any drone", "すべてのドローンで許可が必要"), over250g: l3("250 克以上要許可", "Permission needed above 250 g", "250 g 超で許可が必要"), over250g_120m: l3("250 克以上、離地 120 公尺以上要許可", "Permission needed above 250 g and 120 m", "250 g 超かつ地上 120 m 以上で許可が必要") } },
+      { prop: "reason", label: l3("理由", "Reason", "理由"), map: { nature: l3("自然保護", "Nature protection", "自然保護"), sensitive: l3("敏感設施", "Sensitive site", "重要施設"), air_traffic: l3("飛航安全", "Air traffic", "航空交通") } },
+      { prop: "lower_m", label: l3("下限高度", "Lower limit", "下限高度"), kind: "num", unit: "m" },
+      { prop: "upper_m", label: l3("上限高度", "Upper limit", "上限高度"), kind: "num", unit: "m" },
+      { prop: "upper_ref", label: l3("高度基準（AGL 離地、AMSL 海拔）", "Height reference (AGL / AMSL)", "高度基準（AGL 対地・AMSL 海抜）"), kind: "code" },
+      { prop: "start", label: l3("開始", "From", "開始") }, { prop: "end", label: l3("結束", "Until", "終了") },
+      { prop: "authority", label: l3("主管機關", "Authority", "所管機関") },
+      { prop: "identifier", label: l3("編號", "Identifier", "識別番号"), kind: "code" },
+      ...GD_FIELDS,
+    ],
+    legendNotes: [
+      l3("聯邦民航局的無人機限制區 1,283 面（自然保護 820、敏感設施 282、飛航安全 181）；約每月改版，飛行前請查官方最新圖", "1,283 drone zones from the civil aviation office (820 nature, 282 sensitive sites, 181 air traffic); revised often — check the official map before flying", "連邦民間航空局のドローン規制区域 1,283 面（自然保護 820・重要施設 282・航空交通 181）。改訂が多いため飛行前に公式地図を確認"),
+      l3("不含臨時航空限制與軍事活動空域", "Temporary restrictions and military activity areas are not included", "臨時の飛行制限と軍事活動空域は含まない"),
+    ],
+    popupNotes: [
+      { text: l3("上限高度：來源沒有填，不代表沒有限制", "Upper limit: blank in the source, which does not mean unlimited", "上限高度：出典に記載なし（制限なしの意味ではない）"), when: (p) => p.upper_m == null },
+      { text: l3("只在標示期間生效", "In force only during the dates shown", "表示期間のみ有効"), when: (p) => p.permanent === "no" },
+    ],
+    sourceOrg: "Bundesamt für Zivilluftfahrt BAZL — Geografische UAS-Gebiete", sourceUrl: "https://www.bazl.admin.ch/bazl/de/home/drohnen.html",
+    license: OGD_BY_L, fetchedAt: CH_FILL_AT, opacity: 0.4, loading: loading("無人機限制區", "drone zones", "ドローン規制区域"),
+  },
+  {
+    key: "chLeisureFacilities", file: "ch_named_places.pmtiles", sourceId: "ch-leisure-facilities", srcMinzoom: 4, srcMaxzoom: 14, color: GREEN, count: 1_724,
+    parts: [point("ch-leisure-facilities-circle", "facilities", 4, propGetter("kind"), { lowZoomPoint: { zoom: [7, 11], radius: 0.5, opacity: 0.9, stroke: 0 } })],
+    cats: [
+      idc("pool", CYAN, "游泳池", "Swimming pool", "プール"),
+      idc("camping", GREEN, "露營場", "Campsite", "キャンプ場"),
+      idc("golf", LIME, "高爾夫球場", "Golf course", "ゴルフ場"),
+      idc("leisure", AMBER, "遊樂休閒場", "Leisure facility", "レジャー施設"),
+      idc("zoo", MAGENTA, "動物園", "Zoo", "動物園"),
+    ],
+    title: { props: ["name"], fallback: l3("休閒設施", "Leisure facility", "レジャー施設") },
+    fields: [
+      { prop: "kind", label: l3("類別", "Category", "区分"), map: { pool: l3("游泳池", "Swimming pool", "プール"), camping: l3("露營場", "Campsite", "キャンプ場"), golf: l3("高爾夫球場", "Golf course", "ゴルフ場"), leisure: l3("遊樂休閒場", "Leisure facility", "レジャー施設"), zoo: l3("動物園", "Zoo", "動物園") } },
+      { prop: "elevation_m", label: l3("海拔", "Elevation", "標高"), kind: "num", unit: "m" }, ...GD_FIELDS],
+    legendNotes: [l3("swissNAMES3D 有命名的場地 1,724 處（游泳池 854、露營場 441、高爾夫 198、遊樂休閒場 143、動物園 88），點是場地中心；沒有命名的不在內", "1,724 named facilities in swissNAMES3D (854 pools, 441 campsites, 198 golf courses, 143 leisure facilities, 88 zoos), shown at their centre; unnamed ones are missing", "swissNAMES3D の名称付き施設 1,724（プール 854・キャンプ場 441・ゴルフ場 198・レジャー施設 143・動物園 88）。点は中心位置で、名称のない施設は含まない")],
+    popupNotes: [], sourceOrg: "swisstopo — swissNAMES3D 2026", sourceUrl: SWISSNAMES_URL,
+    license: SWISSTOPO_L, fetchedAt: CH_FILL_AT, opacity: 0.9, loading: loading("休閒設施", "leisure facilities", "レジャー施設"),
+  },
+  {
+    key: "chNaturalSights", file: "ch_named_places.pmtiles", sourceId: "ch-natural-sights", srcMinzoom: 4, srcMaxzoom: 14, color: BLUE, count: 589,
+    parts: [point("ch-natural-sights-circle", "sights", 4, propGetter("kind"), { lowZoomPoint: { zoom: [7, 10], radius: 0.65, opacity: 0.95, stroke: 0 } })],
+    cats: [
+      idc("waterfall", BLUE, "瀑布", "Waterfall", "滝"),
+      idc("cave", VIOLET, "洞穴", "Cave", "洞窟"),
+      idc("viewpoint", ORANGE, "觀景點", "Viewpoint", "展望地点"),
+      idc("boulder", OLIVE, "冰河漂礫", "Erratic boulder", "迷子石"),
+      idc("spring", TEAL, "湧泉", "Spring", "湧水"),
+    ],
+    title: { props: ["name"], fallback: l3("自然景點", "Natural sight", "自然の見どころ") },
+    fields: [
+      { prop: "kind", label: l3("類別", "Category", "区分"), map: { waterfall: l3("瀑布", "Waterfall", "滝"), cave: l3("洞穴", "Cave", "洞窟"), viewpoint: l3("觀景點", "Viewpoint", "展望地点"), boulder: l3("冰河漂礫", "Erratic boulder", "迷子石"), spring: l3("湧泉", "Spring", "湧水") } },
+      { prop: "elevation_m", label: l3("海拔", "Elevation", "標高"), kind: "num", unit: "m" }, ...GD_FIELDS],
+    legendNotes: [l3("swissNAMES3D 有命名的自然地物 589 處（洞穴 162、瀑布 157、觀景點 94、漂礫 90、湧泉 86）；沒有命名的不在內", "589 named natural features in swissNAMES3D (162 caves, 157 waterfalls, 94 viewpoints, 90 boulders, 86 springs); unnamed ones are missing", "swissNAMES3D の名称付き自然地物 589（洞窟 162・滝 157・展望地点 94・迷子石 90・湧水 86）。名称のないものは含まない")],
+    popupNotes: [], sourceOrg: "swisstopo — swissNAMES3D 2026", sourceUrl: SWISSNAMES_URL,
+    license: SWISSTOPO_L, fetchedAt: CH_FILL_AT, opacity: 0.95, loading: loading("自然景點", "natural sights", "自然の見どころ"),
+  },
+  {
+    key: "chUnescoNature", file: "ch_unesco_nature.pmtiles", sourceId: "ch-unesco-nature", srcMinzoom: 4, srcMaxzoom: 13, color: CYAN, count: 8,
+    parts: [fill("ch-unesco-nature-fill", "sites", 4, propGetter("zone"), { lowZoomHalo: { maxzoom: 9, width: [2.5, 1.5], blur: [1, 0.6], opacity: 0.8 } })],
+    cats: [
+      idc("property", CYAN, "世界自然遺產範圍", "World Heritage property", "世界自然遺産の範囲"),
+      idc("buffer", CREAM, "緩衝區", "Buffer zone", "緩衝地帯"),
+    ],
+    title: { props: ["name"], fallback: l3("世界自然遺產", "Natural World Heritage site", "世界自然遺産") },
+    fields: [
+      { prop: "zone", label: l3("類別", "Category", "区分"), map: { property: l3("世界自然遺產範圍", "World Heritage property", "世界自然遺産の範囲"), buffer: l3("緩衝區", "Buffer zone", "緩衝地帯") } },
+      { prop: "since", label: l3("列入年", "Inscribed", "登録年"), kind: "year" },
+      { prop: "area_km2", label: l3("面積", "Area", "面積"), kind: "area" },
+      { prop: "unesco_id", label: l3("UNESCO 編號", "UNESCO ID", "UNESCO 番号"), kind: "code" },
+      ...GD_FIELDS,
+    ],
+    legendNotes: [l3("瑞士 4 處世界自然遺產：少女峰–阿萊奇、Monte San Giorgio、Sardona 地質構造區、古老山毛櫸林；範圍 5 面、緩衝區 3 面", "Switzerland's four natural World Heritage sites — Jungfrau-Aletsch, Monte San Giorgio, Sardona and the ancient beech forests: 5 property and 3 buffer polygons", "スイスの世界自然遺産 4 件（ユングフラウ＝アレッチュ、モンテ・サン・ジョルジョ、サルドナ、古代ブナ林）。範囲 5 面・緩衝地帯 3 面")],
+    popupNotes: [], sourceOrg: "Bundesamt für Umwelt BAFU — UNESCO-Weltnaturerbe", sourceUrl: GEOADMIN_URL,
+    license: OGD_BY_L, fetchedAt: CH_FILL_AT, opacity: 0.45, loading: loading("世界自然遺產", "natural World Heritage sites", "世界自然遺産"),
+  },
+  {
+    key: "chThermalWaters", file: "ch_thermal_waters.pmtiles", sourceId: "ch-thermal-waters", srcMinzoom: 4, srcMaxzoom: 14, color: ORANGE, count: 208,
+    parts: [point("ch-thermal-waters-circle", "waters", 4, propGetter("kind"))],
+    cats: [
+      idc("bath", ORANGE, "溫泉浴場使用中", "Used for thermal baths", "温泉浴場で利用", { radius: 6.5 }),
+      idc("heat", AMBER, "取熱", "Heat extraction", "熱利用"),
+      idc("drinking", BLUE, "飲用、礦泉水", "Drinking or mineral water", "飲用・鉱泉水"),
+      idc("research", VIOLET, "研究井", "Research borehole", "研究用の井戸"),
+      idc("unused", GREY, "未利用、用途不明", "Unused or use unknown", "未利用・用途不明"),
+    ],
+    title: { props: ["name"], fallback: l3("熱水點", "Thermal water point", "温水地点") },
+    fields: [
+      { prop: "kind", label: l3("用途", "Use", "用途"), map: { bath: l3("溫泉浴場使用中", "Used for thermal baths", "温泉浴場で利用"), heat: l3("取熱", "Heat extraction", "熱利用"), drinking: l3("飲用、礦泉水", "Drinking or mineral water", "飲用・鉱泉水"), research: l3("研究井", "Research borehole", "研究用の井戸"), unused: l3("未利用、用途不明", "Unused or use unknown", "未利用・用途不明") } },
+      { prop: "origin", label: l3("出水方式", "Origin", "湧出の形"), map: { borehole: l3("鑽井", "Borehole", "ボーリング孔"), spring: l3("天然湧泉", "Spring", "自然湧出"), tunnel: l3("隧道湧水", "Tunnel inflow", "トンネル湧水") } },
+      { prop: "temp_c", label: l3("水溫", "Water temperature", "水温"), kind: "num", digits: 1, unit: "°C" },
+      { prop: "discharge_l_min", label: l3("出水量（公升／分）", "Discharge (l/min)", "湧出量（L/分）") },
+      { prop: "mineral_mg_l", label: l3("礦化度", "Mineralisation", "鉱化度"), kind: "num", unit: "mg/L" },
+      { prop: "chem_type", label: l3("水質型", "Chemical type", "泉質型"), kind: "code" },
+      { prop: "measured", label: l3("量測時間", "Measured", "測定時期") },
+      { prop: "samples", label: l3("取樣筆數", "Samples", "試料数"), kind: "num" },
+      ...GD_FIELDS,
+    ],
+    legendNotes: [
+      l3("swisstopo 熱水紀錄 208 處（鑽井 94、天然湧泉 64、隧道湧水 50），浴場使用中的 46 處；多數不是可泡的溫泉", "208 thermal-water points from swisstopo (94 boreholes, 64 springs, 50 tunnel inflows), 46 used for baths; most are not places to bathe", "swisstopo の温水記録 208 地点（ボーリング 94・自然湧出 64・トンネル湧水 50）。浴場で利用中は 46、多くは入浴できる温泉ではない"),
+      l3("水溫是取樣當時的值，有些在 1980 年代量；同一口井有多筆取樣時顯示水溫最高的一筆", "Temperatures are as sampled, some in the 1980s; where a well has several samples the warmest is shown", "水温は採取時の値で 1980 年代の測定もある。同じ井戸に複数の試料がある場合は最も高い水温を表示"),
+    ],
+    popupNotes: [{ text: l3("水溫：來源無資料", "Temperature: no data in the source", "水温：出典にデータなし"), when: (p) => p.temp_c == null }],
+    sourceOrg: "swisstopo — Thermale Wässer", sourceUrl: "https://map.geo.admin.ch/?layers=ch.swisstopo.geologie-thermale_waesser",
+    license: OGD_BY_L, fetchedAt: CH_FILL_AT, opacity: 0.95, loading: loading("溫泉與熱水井", "thermal waters", "温泉・温水井"),
+  },
+  {
+    key: "chHistoricEarthquakes", file: "ch_historic_earthquakes.pmtiles", sourceId: "ch-historic-earthquakes", srcMinzoom: 4, srcMaxzoom: 13, color: ORANGE, count: 97,
+    parts: [point("ch-historic-earthquakes-circle", "events", 4, constGetter("quake"), {
+      largeOnTop: { fillOpacity: 0.3 },
+      size: { prop: "magnitude", title: l3("規模（推定）", "Magnitude (estimated)", "マグニチュード（推定）"), bands: [{ min: 0, radius: 4, label: "<5.0" }, { min: 5, radius: 7, label: "5.0–5.9" }, { min: 6, radius: 12, label: "≥6.0" }] },
+    })],
+    sizeLegend: [{ prop: "magnitude", title: l3("規模（推定）", "Magnitude (estimated)", "マグニチュード（推定）"), bands: [{ min: 0, radius: 4, label: "<5.0" }, { min: 5, radius: 7, label: "5.0–5.9" }, { min: 6, radius: 12, label: "≥6.0" }] }],
+    cats: one("quake", ORANGE, "歷史地震（震央推定）", "Historical earthquake (estimated epicentre)", "歴史地震（震央は推定）"),
+    title: { props: ["place"], fallback: l3("歷史地震", "Historical earthquake", "歴史地震") },
+    fields: [
+      { prop: "date", label: l3("日期", "Date", "日付") },
+      { prop: "magnitude", label: l3("規模（推定）", "Magnitude (estimated)", "マグニチュード（推定）"), kind: "num", digits: 1 },
+      { prop: "intensity", label: l3("最大震度（EMS-98）", "Epicentral intensity (EMS-98)", "震央震度（EMS-98）"), kind: "code" },
+      { prop: "depth_km", label: l3("深度（公里）", "Depth (km)", "深さ（km）"), kind: "code" },
+      { prop: "position_uncertainty_km", label: l3("位置誤差（公里）", "Position uncertainty (km)", "位置の誤差（km）"), kind: "code" },
+      { prop: "magnitude_uncertainty", label: l3("規模誤差", "Magnitude uncertainty", "規模の誤差"), kind: "code" },
+      ...GD_FIELDS,
+    ],
+    legendNotes: [
+      l3("1295–1991 年、規模約 4 以上的地震 97 筆（含 1356 年 Basel 大地震，規模 6.6）；1975 年後的在「地震」層", "97 earthquakes of about magnitude 4 and above, 1295–1991, including Basel 1356 (6.6); events since 1975 are in the earthquakes layer", "1295〜1991 年の規模 4 程度以上の地震 97 件（1356 年バーゼル地震 6.6 を含む）。1975 年以降は「地震」レイヤー"),
+      l3("早期事件由史料推定，位置可能差到數十公里", "Early events are inferred from written records; locations may be tens of kilometres off", "古い地震は史料からの推定で、位置は数十 km ずれることがある"),
+    ],
+    popupNotes: [{ text: l3("深度：來源無資料", "Depth: no data in the source", "深さ：出典にデータなし"), when: (p) => p.depth_km == null }],
+    sourceOrg: "BAFU／SED — Historische Erdbeben (ECOS-09)", sourceUrl: GEOADMIN_URL,
+    license: OGD_BY_L, fetchedAt: CH_FILL_AT, opacity: 0.9, loading: loading("歷史地震", "historical earthquakes", "歴史地震"),
+  },
+  {
+    key: "chNaturalEvents", file: "ch_natural_events.pmtiles", sourceId: "ch-natural-events", srcMinzoom: 4, srcMaxzoom: 14, color: ORANGE, count: 70_635,
+    // 顏色與「山區危險提示圖」同義同色（落石、崩塌、雪崩、水）
+    parts: [point("ch-natural-events-circle", "events", 4, mapGetter("process", { water: "water", avalanche: "avalanche", landslide: "landslide", rockfall: "rockfall", subsidence: "subsidence" }), { small: true, lowZoomPoint: { zoom: [7, 12], radius: 0.3, opacity: 0.8, stroke: 0 } })],
+    cats: [
+      idc("water", BLUE, "洪水、土石流", "Flood or debris flow", "洪水・土石流"),
+      idc("avalanche", CYAN, "雪崩", "Avalanche", "雪崩"),
+      idc("landslide", AMBER, "崩塌、滑動", "Landslide", "地すべり・崩壊"),
+      idc("rockfall", ORANGE, "落石、岩崩", "Rockfall", "落石・岩盤崩落"),
+      idc("subsidence", VIOLET, "地面陷落", "Collapse or subsidence", "陥没・沈下"),
+    ],
+    otherColor: GREY, otherLabel: l3("其他", "Other", "その他"),
+    title: { props: ["municipality"], fallback: l3("自然災害事件", "Natural hazard event", "自然災害"), fallbackBy: { prop: "process", map: EVENT_TYPE } },
+    fields: [
+      { prop: "process", label: l3("主要過程", "Main process", "主な現象"), map: EVENT_TYPE },
+      { prop: "year", label: l3("年份", "Year", "年"), kind: "year" },
+      { prop: "water", label: l3("河流", "Watercourse", "河川") },
+      { prop: "damage", label: l3("有無災損", "Damage", "被害の有無"), map: YES_NO },
+      { prop: "damage_property", label: l3("財物、建物", "Property", "家屋・物件"), map: YES_NO },
+      { prop: "damage_infrastructure", label: l3("道路、管線", "Infrastructure", "道路・ライフライン"), map: YES_NO },
+      { prop: "damage_land", label: l3("農地、森林", "Farmland or forest", "農地・森林"), map: YES_NO },
+      ...GD_FIELDS,
+    ],
+    legendNotes: [
+      l3("21 州上傳的災害事件 70,635 筆（1198 年至今，約 85% 在 1972 年後）；Vaud、Uri、Obwalden、Nidwalden、Basel-Stadt 未涵蓋", "70,635 events uploaded by 21 cantons (1198 to date, about 85% since 1972); Vaud, Uri, Obwalden, Nidwalden and Basel-Stadt are not covered", "21 州が登録した災害 70,635 件（1198 年〜、約 85% が 1972 年以降）。Vaud・Uri・Obwalden・Nidwalden・Basel-Stadt は未収録"),
+      l3("各州登錄密度差很大，點多不代表災害較多；拉遠只顯示部分點", "Recording effort differs greatly between cantons, so more points does not mean more events; thinned when zoomed out", "登録の密度は州ごとに大きく異なり、点の多さは災害の多さではない。縮小時は一部のみ"),
+    ],
+    popupNotes: [
+      { text: l3("年份：來源無資料", "Year: no data in the source", "年：出典にデータなし"), when: (p) => p.year == null },
+      { text: l3("災損：來源沒有登錄，不代表沒有災損", "Damage: not recorded, which does not mean none", "被害：記録なし（被害がなかったという意味ではない）"), when: (p) => p.damage == null },
+    ],
+    sourceOrg: l3("各州 — Naturereigniskataster StorMe（geodienste.ch）", "Cantons — Naturereigniskataster StorMe (geodienste.ch)", "各州 — Naturereigniskataster StorMe（geodienste.ch）"), sourceUrl: "https://www.geodienste.ch/services/naturereigniskataster",
+    license: GDI_L, fetchedAt: CH_FILL_AT, opacity: 0.7, loading: loading("自然災害事件", "natural hazard events", "自然災害の記録"),
+  },
+  {
+    key: "chDeepGeothermal", file: "ch_deep_geothermal.pmtiles", sourceId: "ch-deep-geothermal", srcMinzoom: 4, srcMaxzoom: 14, color: ORANGE, count: 52,
+    parts: [
+      fill("ch-deep-geothermal-permits-fill", "permits", 4, propGetter("permit"), { fillOpacity: 0.45 }),
+      point("ch-deep-geothermal-projects-circle", "projects", 4, propGetter("status")),
+    ],
+    cats: [
+      idc("operating", GREEN, "計畫：運轉中", "Project: in operation", "計画：運転中", { parts: ["ch-deep-geothermal-projects-circle"], radius: 7 }),
+      idc("development", AMBER, "計畫：開發、探勘中", "Project: under development or prospecting", "計画：開発・探査中", { parts: ["ch-deep-geothermal-projects-circle"], radius: 6 }),
+      idc("abandoned", GREY, "計畫：已終止", "Project: abandoned", "計画：中止", { parts: ["ch-deep-geothermal-projects-circle"], radius: 5 }),
+      idc("subsurface", MAGENTA, "地下探勘許可區", "Permit: subsurface exploration", "地下探査の許可区域", { parts: ["ch-deep-geothermal-permits-fill"] }),
+      idc("surface", VIOLET, "地表勘查許可區", "Permit: prospection from the surface", "地表探査の許可区域", { parts: ["ch-deep-geothermal-permits-fill"] }),
+    ],
+    title: { props: ["name"], fallback: l3("深層地熱", "Deep geothermal", "深部地熱") },
+    fields: [
+      { prop: "permit", label: l3("許可", "Permit", "許可"), map: { subsurface: l3("地下探勘許可區", "Permit: subsurface exploration", "地下探査の許可区域"), surface: l3("地表勘查許可區", "Permit: prospection from the surface", "地表探査の許可区域") } },
+      { prop: "status", label: l3("狀態", "Status", "状態"), map: { operating: l3("計畫：運轉中", "Project: in operation", "計画：運転中"), development: l3("計畫：開發、探勘中", "Project: under development or prospecting", "計画：開発・探査中"), abandoned: l3("計畫：已終止", "Project: abandoned", "計画：中止") } },
+      { prop: "system", label: l3("系統（來源英文）", "System", "システム（出典の英語）") },
+      { prop: "purpose", label: l3("用途（來源英文）", "Purpose", "用途（出典の英語）") },
+      { prop: "depth_m", label: l3("深度（公尺）", "Depth (m)", "深さ（m）") },
+      { prop: "temp_c", label: l3("溫度（°C）", "Temperature (°C)", "温度（°C）") },
+      { prop: "year", label: l3("年份", "Year", "年"), kind: "code" },
+      { prop: "owner", label: l3("業主", "Owner", "事業主") },
+      { prop: "permit_date", label: l3("許可日", "Permit date", "許可日") },
+      ...GD_FIELDS,
+    ],
+    legendNotes: [l3("swisstopo 深層地熱計畫 25 處（運轉 11、開發或探勘 7、終止 7）與探勘許可區 27 面；深度與溫度多為估計值", "25 deep geothermal projects from swisstopo (11 operating, 7 in development or prospecting, 7 abandoned) and 27 permit areas; depths and temperatures are mostly estimates", "swisstopo の深部地熱計画 25（運転 11・開発／探査 7・中止 7）と許可区域 27 面。深さ・温度の多くは推定値")],
+    popupNotes: [{ text: l3("溫度：來源無資料", "Temperature: no data in the source", "温度：出典にデータなし"), when: (p) => p.status != null && p.temp_c == null }],
+    sourceOrg: "swisstopo — Tiefe Geothermie in der Schweiz", sourceUrl: GEOADMIN_URL,
+    license: SWISSTOPO_L, fetchedAt: CH_FILL_AT, opacity: 0.9, loading: loading("深層地熱", "deep geothermal", "深部地熱"),
+  },
+  {
+    key: "chWindPotential", file: "ch_wind_potential.pmtiles", sourceId: "ch-wind-potential", srcMinzoom: 4, srcMaxzoom: 10, color: TEAL, count: 156,
+    parts: [fill("ch-wind-potential-fill", "areas", 4, constGetter("potential"))],
+    cats: one("potential", TEAL, "風電主要潛力區", "Main wind-energy potential area", "風力発電の主な適地"),
+    title: { props: [], fallback: l3("風電潛力區", "Wind-energy potential area", "風力発電の適地") },
+    fields: [{ prop: "area_km2", label: l3("連續區塊面積", "Area of this block", "この区画の面積"), kind: "area" }],
+    legendNotes: [l3("聯邦風能概念計畫的潛力區，約 6,350 km²；來源是 2.5 km 網格，邊緣呈鋸齒，只供大範圍規劃參考，不是核准場址", "Potential areas in the federal wind-energy concept, about 6,350 km²; source is a 2.5 km grid, hence the stepped edges — regional planning guidance, not approved sites", "連邦の風力構想による適地、約 6,350 km²。出典は 2.5 km 格子のため縁が階段状。広域計画の参考で承認済みの用地ではない")],
+    popupNotes: [], sourceOrg: "Bundesamt für Energie BFE — Konzept Windenergie", sourceUrl: GEOADMIN_URL,
+    license: OGD_BY_L, fetchedAt: CH_FILL_AT, opacity: 0.4, loading: loading("風電潛力區", "wind potential areas", "風力発電の適地"),
+  },
+  {
+    key: "chGaugingStations", file: "ch_gauging_stations.pmtiles", sourceId: "ch-gauging-stations", srcMinzoom: 4, srcMaxzoom: 14, color: TEAL, count: 207,
+    parts: [point("ch-gauging-stations-circle", "stations", 4, propGetter("kind"))],
+    cats: [
+      idc("river", TEAL, "河川測站", "River station", "河川の観測所"),
+      idc("lake", VIOLET, "湖泊測站", "Lake station", "湖の観測所", { radius: 5.5 }),
+    ],
+    title: { props: ["name"], fallback: l3("水位流量測站", "Gauging station", "水位・流量観測所") },
+    fields: [
+      { prop: "measures", label: l3("主要量測", "Measures", "主な観測項目"), map: { discharge: l3("流量", "Discharge", "流量"), level: l3("水位", "Water level", "水位") } },
+      { prop: "warn_1", label: l3("警戒值 1→2 級", "Threshold, level 2", "警戒しきい値（レベル 2）") },
+      { prop: "warn_2", label: l3("警戒值 2→3 級", "Threshold, level 3", "警戒しきい値（レベル 3）") },
+      { prop: "warn_3", label: l3("警戒值 3→4 級", "Threshold, level 4", "警戒しきい値（レベル 4）") },
+      { prop: "warn_4", label: l3("警戒值 4→5 級", "Threshold, level 5", "警戒しきい値（レベル 5）") },
+      { prop: "code", label: l3("站號", "Station number", "観測所番号"), kind: "code" },
+      ...GD_FIELDS,
+    ],
+    legendNotes: [l3("聯邦環境署水位與流量測站 207 處（河川 176、湖泊 31）與洪水警戒門檻；不含即時讀數，水溫與水質站在「水文測站」層", "207 federal gauging stations (176 river, 31 lake) with flood warning thresholds; no live readings — temperature and quality stations are in the hydrological stations layer", "連邦環境庁の水位・流量観測所 207（河川 176・湖 31）と洪水警戒しきい値。リアルタイム値は含まない。水温・水質は「水文観測所」レイヤー")],
+    popupNotes: [{ text: l3("警戒門檻：這一站沒有訂", "Warning thresholds: none set for this station", "警戒しきい値：この観測所には設定なし"), when: (p) => p.warn_1 == null }],
+    sourceOrg: "Bundesamt für Umwelt BAFU — hydrodaten.admin.ch", sourceUrl: "https://www.hydrodaten.admin.ch/",
+    license: OGD_OPEN_L, fetchedAt: CH_FILL_AT, opacity: 0.95, loading: loading("水位與流量測站", "gauging stations", "水位・流量観測所"),
+  },
+  {
+    key: "chGroundwaterStations", file: "ch_groundwater_stations.pmtiles", sourceId: "ch-groundwater-stations", srcMinzoom: 4, srcMaxzoom: 14, color: CYAN, count: 78,
+    parts: [point("ch-groundwater-stations-circle", "stations", 4, mapGetter("kind", { spring: "spring", piezometer: "piezometer", well: "well" }))],
+    cats: [
+      idc("spring", CYAN, "湧泉", "Spring", "湧水"),
+      idc("piezometer", LIME, "觀測井", "Piezometer", "観測井"),
+      idc("well", PINK, "抽水井", "Pumping well", "揚水井"),
+    ],
+    otherColor: GREY, otherLabel: l3("未分井型、伏流", "Well type not given, streams", "井戸種別なし・伏流"),
+    title: { props: ["name"], fallback: l3("地下水測站", "Groundwater station", "地下水観測所") },
+    fields: [
+      { prop: "kind", label: l3("類別", "Category", "区分"), map: { spring: l3("湧泉", "Spring", "湧水"), piezometer: l3("觀測井", "Piezometer", "観測井"), well: l3("抽水井", "Pumping well", "揚水井"), groundwater: l3("地下水（未分井型）", "Groundwater (type not given)", "地下水（種別なし）"), stream: l3("伏流", "Underground stream", "伏流") } },
+      { prop: "level", label: l3("水位或湧水量", "Level or spring discharge", "水位・湧出量"), map: YES_NO },
+      { prop: "temperature", label: l3("水溫", "Temperature", "水温"), map: YES_NO },
+      { prop: "code", label: l3("站號", "Station number", "観測所番号"), kind: "code" },
+      ...GD_FIELDS,
+    ],
+    legendNotes: [l3("國家地下水觀測網 NAQUA 的 78 站，其中 59 站也量水溫；只有站點位置，不含讀數", "78 stations of the national groundwater network NAQUA, 59 of which also measure temperature; locations only, no readings", "国の地下水観測網 NAQUA の 78 か所（うち 59 か所は水温も観測）。位置のみで観測値は含まない")],
+    popupNotes: [], sourceOrg: "Bundesamt für Umwelt BAFU — Nationale Grundwasserbeobachtung NAQUA", sourceUrl: "https://www.hydrodaten.admin.ch/de/grundwasser/",
+    license: OGD_OPEN_L, fetchedAt: CH_FILL_AT, opacity: 0.95, loading: loading("地下水測站", "groundwater stations", "地下水観測所"),
+  },
+  {
+    key: "chGroundwaterBodies", file: "ch_groundwater_bodies.pmtiles", sourceId: "ch-groundwater-bodies", srcMinzoom: 4, srcMaxzoom: 12, color: BLUE, count: 124,
+    parts: [fill("ch-groundwater-bodies-fill", "bodies", 4, propGetter("aquifer"))],
+    cats: [
+      idc("unconsolidated", BLUE, "鬆散堆積層（砂礫）", "Unconsolidated (gravel and sand)", "未固結層（砂礫）"),
+      idc("karst", VIOLET, "石灰岩溶洞（喀斯特）", "Karst", "カルスト"),
+      idc("fissured", OLIVE, "岩層裂隙", "Fissured rock", "岩盤の割れ目"),
+    ],
+    title: { props: ["name"], fallback: l3("地下水體", "Groundwater body", "地下水体") },
+    fields: [
+      { prop: "aquifer", label: l3("含水層", "Aquifer", "帯水層"), map: { unconsolidated: l3("鬆散堆積層（砂礫）", "Unconsolidated (gravel and sand)", "未固結層（砂礫）"), karst: l3("石灰岩溶洞（喀斯特）", "Karst", "カルスト"), fissured: l3("岩層裂隙", "Fissured rock", "岩盤の割れ目") } },
+      { prop: "basin", label: l3("流域", "River basin", "流域") },
+      { prop: "region", label: l3("自然分區（原文）", "Natural region (source)", "自然区分（原文）") },
+      { prop: "regime", label: l3("補注型態（原文）", "Recharge regime (source)", "涵養型（原文）") },
+      { prop: "area_km2", label: l3("面積", "Area", "面積"), kind: "area" },
+      { prop: "gw_id", label: l3("編號", "ID", "番号"), kind: "code" },
+    ],
+    legendNotes: [l3("聯邦環境署劃分的地下水體 124 個，涵蓋全國；是管理單元，不是含水層的精確邊界", "124 groundwater bodies delineated by the Federal Office for the Environment, covering the whole country; management units, not exact aquifer limits", "連邦環境庁が区分した地下水体 124、全国をカバー。管理単位で帯水層の正確な境界ではない")],
+    popupNotes: [], sourceOrg: "Bundesamt für Umwelt BAFU — Grundwasserkörper der Schweiz", sourceUrl: GEOADMIN_URL,
+    license: OGD_OPEN_L, fetchedAt: CH_FILL_AT, opacity: 0.3, loading: loading("地下水體", "groundwater bodies", "地下水体"),
+  },
+  {
+    key: "chContaminatedTransport", file: "ch_contaminated_transport.pmtiles", sourceId: "ch-contaminated-transport", srcMinzoom: 4, srcMaxzoom: 14, color: AMBER, count: 1_502,
+    parts: [
+      fill("ch-contaminated-transport-fill", "areas", 10, FED_KBS_GETTER),
+      point("ch-contaminated-transport-circle", "sites", 4, FED_KBS_GETTER, { small: true, lowZoomPoint: FED_KBS_LOW }),
+    ],
+    cats: FED_KBS_CATS, title: { props: ["register_no"], fallback: l3("污染場址", "Contaminated site", "汚染サイト") }, fields: FED_KBS_FIELDS,
+    legendNotes: [
+      l3("鐵路 1,392 處、民航機場 110 處，由聯邦交通局與民航局登記；需整治 2 處、需監測 6 處、待調查 37 處，其餘不需處理", "1,392 railway and 110 civil airport sites registered by the federal transport and aviation offices; 2 need remediation, 6 monitoring, 37 investigation, the rest no action", "連邦交通局・民間航空局が登録する鉄道 1,392・民間空港 110。浄化 2・監視 6・調査 37、残りは措置不要"),
+      FED_KBS_NOTE,
+    ],
+    popupNotes: [], sourceOrg: "BAV; BAZL — Kataster der belasteten Standorte", sourceUrl: GEOADMIN_URL,
+    license: OGD_BY_L, fetchedAt: CH_FILL_AT, opacity: 0.8, loading: loading("鐵路與機場污染場址", "railway and airport contaminated sites", "鉄道・空港の汚染サイト"),
+  },
+  {
+    key: "chContaminatedMilitary", file: "ch_contaminated_military.pmtiles", sourceId: "ch-contaminated-military", srcMinzoom: 4, srcMaxzoom: 14, color: MAGENTA, count: 1_799,
+    parts: [
+      fill("ch-contaminated-military-fill", "areas", 10, FED_KBS_GETTER),
+      point("ch-contaminated-military-circle", "sites", 4, FED_KBS_GETTER, { small: true, lowZoomPoint: FED_KBS_LOW }),
+    ],
+    cats: FED_KBS_CATS, title: { props: ["register_no"], fallback: l3("污染場址", "Contaminated site", "汚染サイト") }, fields: FED_KBS_FIELDS,
+    legendNotes: [
+      l3("國防部公開名冊 1,799 處：需整治 236、需監測 25、待調查 671，其餘不需處理；三分之一是射擊場", "1,799 sites in the defence department's public register: 236 need remediation, 25 monitoring, 671 investigation, the rest no action; a third are shooting ranges", "国防省の公開台帳 1,799：浄化 236・監視 25・調査 671、残りは措置不要。3 分の 1 は射撃場"),
+      FED_KBS_NOTE,
+    ],
+    popupNotes: [], sourceOrg: "Eidg. Departement VBS — Kataster der belasteten Standorte", sourceUrl: "https://www.kbs-vbs.ch/",
+    license: UNSTATED, fetchedAt: CH_FILL_AT, opacity: 0.8, loading: loading("軍事污染場址", "military contaminated sites", "軍用地の汚染サイト"),
+  },
+  {
+    key: "chWildlifeRestZones", file: "ch_wildlife_rest_zones.pmtiles", sourceId: "ch-wildlife-rest-zones", srcMinzoom: 4, srcMaxzoom: 13, color: ORANGE, count: 1_141,
+    parts: [fill("ch-wildlife-rest-zones-fill", "zones", 4, propGetter("status"), { lowZoomHalo: { maxzoom: 7, width: [1, 1], blur: [0.4, 0.4], opacity: 0.6 } })],
+    cats: [
+      idc("binding", ORANGE, "有法律效力", "Legally binding", "法的拘束力あり"),
+      idc("recommended", AMBER, "建議避開", "Recommended", "立ち入り自粛の推奨"),
+    ],
+    title: { props: ["name"], fallback: l3("野生動物安寧區", "Wildlife rest zone", "野生動物の休息区域") },
+    fields: [
+      { prop: "status", label: l3("效力", "Status", "効力"), map: { binding: l3("有法律效力", "Legally binding", "法的拘束力あり"), recommended: l3("建議避開", "Recommended", "立ち入り自粛の推奨") } },
+      { prop: "season", label: l3("期間（原文）", "Season (source)", "期間（原文）") },
+      { prop: "rule", label: l3("規定（原文）", "Rules (source)", "規則（原文）") },
+      { prop: "extra", label: l3("補充（原文）", "Additional information (source)", "補足（原文）") },
+      { prop: "year", label: l3("公告年", "Decision year", "決定年"), kind: "year" },
+      ...GD_FIELDS,
+    ],
+    legendNotes: [l3("冬季限制滑雪、雪鞋健行進入的區域 1,141 面，有法律效力 872、建議 269；只有 15 州上傳，其餘州未涵蓋", "1,141 areas where winter access by skiers and snowshoers is restricted, most of them binding; uploaded by 15 cantons only, the rest are not covered", "冬季にスキーやスノーシューの立ち入りを制限する区域 1,141 面。多くは法的拘束力あり。15 州のみ登録、他の州は未収録")],
+    popupNotes: [{ text: l3("期間：來源無資料", "Season: no data in the source", "期間：出典にデータなし"), when: (p) => p.season == null }],
+    sourceOrg: l3("各州 — Wildruhezonen（geodienste.ch）", "Cantons — Wildruhezonen (geodienste.ch)", "各州 — Wildruhezonen（geodienste.ch）"), sourceUrl: "https://www.geodienste.ch/services/wildruhezonen",
+    license: GDI_L, fetchedAt: CH_FILL_AT, opacity: 0.45, loading: loading("野生動物安寧區", "wildlife rest zones", "野生動物の休息区域"),
+  },
+  {
+    key: "chProNatura", file: "ch_pro_natura.pmtiles", sourceId: "ch-pro-natura", srcMinzoom: 4, srcMaxzoom: 13, color: LIME, count: 857,
+    parts: [fill("ch-pro-natura-fill", "reserves", 4, constGetter("reserve"), { lowZoomHalo: { maxzoom: 9, width: [2.5, 1.5], blur: [0.8, 0.5], opacity: 0.8 } })],
+    cats: one("reserve", LIME, "Pro Natura 保護區", "Pro Natura reserve", "Pro Natura 保護区"),
+    title: { props: ["name"], fallback: l3("自然保護區", "Nature reserve", "自然保護区") },
+    fields: [
+      { prop: "area_ha", label: l3("面積", "Area", "面積"), kind: "num", digits: 1, unit: l3("公頃", "ha", "ha") },
+      { prop: "obj_no", label: l3("編號", "Object number", "番号"), kind: "code" }, ...GD_FIELDS,
+    ],
+    legendNotes: [l3("民間團體 Pro Natura 擁有或以契約照管的保護區 857 面；不是法定保護區清冊，會與聯邦保護區重疊", "857 reserves owned or managed under contract by the NGO Pro Natura; not a statutory register and may overlap federal sites", "民間団体 Pro Natura が所有または契約管理する保護区 857 面。法定の台帳ではなく連邦の保護区と重なることがある")],
+    popupNotes: [], sourceOrg: "Pro Natura — Naturschutzgebiete", sourceUrl: "https://www.pronatura.ch/",
+    license: OGD_BY_L, fetchedAt: CH_FILL_AT, opacity: 0.55, loading: loading("Pro Natura 保護區", "Pro Natura reserves", "Pro Natura 保護区"),
+  },
+  {
+    key: "chWildlifeNetwork", file: "ch_wildlife_network.pmtiles", sourceId: "ch-wildlife-network", srcMinzoom: 4, srcMaxzoom: 14, color: TEAL, count: 2_766,
+    parts: [
+      fill("ch-wildlife-corridors-fill", "corridors", 4, propGetter("kind"), { lowZoomHalo: { maxzoom: 7, width: [1.5, 1], blur: [0.5, 0.4], opacity: 0.7 } }),
+      line("ch-wildlife-axes-line", "axes", 4, propGetter("kind"), { lineWidth: { axis_national: [1.2, 2], axis_regional: [0.9, 1.5] } }),
+      point("ch-wildlife-passages-circle", "passages", 4, constGetter("passage"), { lowZoomPoint: { zoom: [7, 10], radius: 0.6, opacity: 1, stroke: 0 } }),
+    ],
+    cats: [
+      idc("intact", TEAL, "廊道：完好", "Corridor: intact", "回廊：良好", { parts: ["ch-wildlife-corridors-fill"] }),
+      idc("impaired", AMBER, "廊道：受損", "Corridor: impaired", "回廊：機能低下", { parts: ["ch-wildlife-corridors-fill"] }),
+      idc("interrupted", MAGENTA, "廊道：大致中斷", "Corridor: largely interrupted", "回廊：ほぼ分断", { parts: ["ch-wildlife-corridors-fill"] }),
+      idc("axis_national", BLUE, "國家級連結軸", "National connection axis", "全国レベルの連絡軸", { parts: ["ch-wildlife-axes-line"] }),
+      idc("axis_regional", PINK, "區域連結軸", "Regional connection axis", "地域レベルの連絡軸", { parts: ["ch-wildlife-axes-line"] }),
+      idc("passage", CREAM, "動物通道（路橋、涵洞）", "Wildlife crossing structure", "野生動物の横断施設", { parts: ["ch-wildlife-passages-circle"], radius: 6 }),
+    ],
+    title: { props: ["name"], fallback: l3("野生動物連結軸", "Wildlife connection axis", "野生動物の連絡軸") },
+    fields: [
+      { prop: "kind", label: l3("類別", "Category", "区分"), map: { intact: l3("廊道：完好", "Corridor: intact", "回廊：良好"), impaired: l3("廊道：受損", "Corridor: impaired", "回廊：機能低下"), interrupted: l3("廊道：大致中斷", "Corridor: largely interrupted", "回廊：ほぼ分断"), axis_national: l3("國家級連結軸", "National connection axis", "全国レベルの連絡軸"), axis_regional: l3("區域連結軸", "Regional connection axis", "地域レベルの連絡軸") } },
+      { prop: "structure", label: l3("形式", "Structure", "形式"), map: { overpass: l3("上跨（綠橋）", "Overpass", "上越し（緑の橋）"), underpass: l3("下穿", "Underpass", "下くぐり") } },
+      { prop: "infrastructure", label: l3("跨越", "Crosses", "横断対象"), map: { road: l3("公路", "Road", "道路"), rail: l3("鐵路", "Railway", "鉄道") } },
+      { prop: "year", label: l3("完工年", "Completed", "完成年"), kind: "year" }, OBJ_NO, ...GD_FIELDS,
+    ],
+    legendNotes: [
+      l3("跨區廊道 301 處：完好 85、受損 173、大致中斷 43；另有連結軸 2,402 段與動物通道 63 座", "301 supra-regional corridors — 85 intact, 173 impaired, 43 largely interrupted — plus 2,402 axis segments and 63 crossing structures", "広域回廊 301（良好 85・機能低下 173・ほぼ分断 43）、連絡軸 2,402 区間、横断施設 63"),
+      l3("連結軸是專家推估的移動路線，不是追蹤紀錄", "Axes are expert-derived movement routes, not tracking data", "連絡軸は専門家が推定した移動経路で追跡記録ではない"),
+    ],
+    popupNotes: [{ text: l3("完工年：來源無資料", "Completion year: no data in the source", "完成年：出典にデータなし"), when: (p) => p.kind === "passage" && p.year == null }],
+    sourceOrg: "BAFU — Wildtierkorridore; Vernetzungssystem Wildtiere; Wildtierpassagen", sourceUrl: GEOADMIN_URL,
+    license: OGD_BY_L, fetchedAt: CH_FILL_AT, opacity: 0.6, loading: loading("野生動物廊道", "wildlife corridors", "野生動物の回廊"),
+  },
+  {
+    key: "chAmphibianRoads", file: "ch_amphibian_roads.pmtiles", sourceId: "ch-amphibian-roads", srcMinzoom: 4, srcMaxzoom: 14, color: MAGENTA, count: 1_988,
+    parts: [point("ch-amphibian-roads-circle", "conflicts", 4, propGetter("importance"), { small: true, lowZoomPoint: { zoom: [7, 11], radius: 0.55, radiusByCat: { high: 0.7 }, opacity: 0.85, stroke: 0 } })],
+    cats: [
+      idc("high", MAGENTA, "重要度高", "High importance", "重要度：高", { radius: 5 }),
+      idc("medium", AMBER, "重要度中", "Medium importance", "重要度：中", { radius: 4 }),
+      idc("low", TEAL, "重要度低", "Low importance", "重要度：低"),
+      idc("unknown", CH_NOT_COVERED_COLOR, "未評估（不是低）", "Not assessed (not low)", "未評価（低いという意味ではない）"),
+    ],
+    title: { props: ["name"], fallback: l3("兩棲類道路衝突點", "Amphibian road conflict", "両生類の道路横断地点") },
+    fields: [
+      { prop: "importance", label: l3("重要度", "Importance", "重要度"), map: { high: l3("重要度高", "High importance", "重要度：高"), medium: l3("重要度中", "Medium importance", "重要度：中"), low: l3("重要度低", "Low importance", "重要度：低"), unknown: l3("未評估（不是低）", "Not assessed (not low)", "未評価（低いという意味ではない）") } },
+      { prop: "measure", label: l3("現有措施", "Measures in place", "対策"), map: {
+        none: l3("沒有措施", "None", "なし"), fence: l3("臨時圍網", "Temporary fence", "仮設フェンス"), permanent: l3("永久通道", "Permanent structure", "恒久施設"), patrol: l3("巡護、標誌", "Patrols or signs", "巡回・標識"), closure: l3("封路", "Road closure", "道路閉鎖"),
+        "fence+permanent": l3("圍網＋永久通道", "Fence and permanent structure", "フェンス＋恒久施設"), "fence+closure": l3("圍網＋封路", "Fence and closure", "フェンス＋道路閉鎖"), "permanent+closure": l3("永久通道＋封路", "Permanent structure and closure", "恒久施設＋道路閉鎖"), "fence+permanent+closure": l3("圍網＋永久通道＋封路", "Fence, permanent structure and closure", "フェンス＋恒久施設＋道路閉鎖"),
+      } },
+      { prop: "fauna_index", label: l3("動物量", "Animal numbers", "個体数"), map: LOW_HIGH }, { prop: "traffic_index", label: l3("車流量", "Traffic", "交通量"), map: LOW_HIGH },
+      { prop: "extent", label: l3("資料型態", "Mapped as", "データの形"), map: { section: l3("已知路段", "Known road section", "区間が判明"), point: l3("概略位置", "Approximate location", "概略位置") } },
+      { prop: "spawning_water", label: l3("產卵水域", "Spawning water", "産卵水域") },
+      ...GD_FIELDS,
+    ],
+    legendNotes: [l3("青蛙、蟾蜍遷徙時穿越道路的衝突點 1,988 處：重要度高 339、中 403、低 664、未評估 582", "1,988 places where migrating frogs and toads cross roads: 339 high, 403 medium, 664 low importance, 582 not assessed", "カエルなどの移動が道路と交差する 1,988 地点：重要度 高 339・中 403・低 664・未評価 582")],
+    popupNotes: [
+      { text: l3("現有措施：來源無資料", "Measures: no data in the source", "対策：出典にデータなし"), when: (p) => p.measure == null },
+      { text: l3("動物量：來源沒有評估", "Animal numbers: not assessed", "個体数：未評価"), when: (p) => p.fauna_index == null },
+    ],
+    sourceOrg: "BAFU／info fauna karch — Amphibienwanderungen mit Verkehrskonflikten", sourceUrl: GEOADMIN_URL,
+    license: OGD_BY_L, fetchedAt: CH_FILL_AT, opacity: 0.85, loading: loading("兩棲類道路衝突點", "amphibian road conflicts", "両生類の道路横断地点"),
+  },
 ];
 /** 類別多選選項（zh 標籤；layerParamsSpec 用）。 */
 export const chCatOptions = (spec: PhLayerSpec<string>): { value: string; label: string }[] =>
@@ -962,6 +1561,6 @@ export const CH_SPEC_BY_KEY: Readonly<Record<ChDataKey, ChLayerSpec>> = Object.f
 const st = (t: string | L3) => (typeof t === "string" ? t : { "zh-TW": t.zh, en: t.en, ja: t.ja });
 /** 瑞士各層來源表；layerSourceInfo.data.ts 展開進總表。 */
 export const CH_SOURCE_INFO: Record<string, LayerSourceInfo> = Object.fromEntries(CH_DATA_SPECS.map((sp) => [sp.key, {
-  org: st(sp.sourceOrg), license: st(sp.license), url: sp.sourceUrl, asOf: CH_FETCHED_AT,
+  org: st(sp.sourceOrg), license: st(sp.license), url: sp.sourceUrl, asOf: sp.fetchedAt,
   ...(sp.sourceNotes?.length ? { notes: sp.sourceNotes.map((n) => st(n) as never) } : {}), from: "popup",
 } satisfies LayerSourceInfo]));
