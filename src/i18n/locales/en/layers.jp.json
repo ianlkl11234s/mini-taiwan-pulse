@@ -113,6 +113,7 @@
   "layer.jpPortBerths": "Port Berths",
   "layer.jpNavMarks": "Lighthouses and Navigation Marks",
   "layer.jpFerryOsm": "Ferry Routes and Terminals (OSM)",
+  "layer.jpBusRoutes": "Bus Routes",
   "layer.jpSharedBikes": "Bike-share Stations",
   "layer.jpHighwayBusStops": "Highway Bus Stops",
   "layer.jpLandslidePrevention": "Landslide Prevention Areas",

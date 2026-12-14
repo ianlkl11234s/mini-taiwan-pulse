@@ -6137,6 +6137,13 @@
   "datasets": []
  },
  {
+  "key": "jpBusRoutes",
+  "country": "JP",
+  "datasets": [
+   "jp_bus_routes"
+  ]
+ },
+ {
   "key": "jpBusStops",
   "country": "JP",
   "datasets": [

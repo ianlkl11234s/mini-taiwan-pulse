@@ -150,6 +150,8 @@ export interface PhPart {
   size?: PhSizeBands;
   /** 線寬（z10／z14 兩段，依類別） */
   lineWidth?: Readonly<Record<string, readonly [number, number]>>;
+  /** 線（搭配 `lineWidth`）：密集線層拉遠時變細、變淡，`zoom[0]` 以下用 `width` px 與透明度倍率 `opacity`，到 z10 線性回到原樣（例：日本巴士路段）。省略＝各縮放同樣式 */
+  lowZoomLine?: { zoom: number; width: number; opacity: number };
   /** 點描邊編碼：符合條件者白框 2px（例：Climate TRACE 補缺） */
   ring?: { when: Expr; js: (p: Record<string, unknown>) => boolean; label: L3 };
   /** 點用小號半徑（S；密集點、附屬設施） */

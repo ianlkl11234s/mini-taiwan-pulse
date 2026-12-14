@@ -93,6 +93,7 @@ export type JpPopupType =
   | "jpPortBerths"
   | "jpNavMarks"
   | "jpFerryOsm"
+  | "jpBusRoutes"
   | "jpSharedBikes"
   | "jpHighwayBusStops"
   | "jpLandslidePrevention"
