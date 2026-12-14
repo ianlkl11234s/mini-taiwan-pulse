@@ -12352,6 +12352,13 @@
    "s3_key": "deploy-assets/world/nl_bathing_sites.pmtiles"
   },
   {
+   "path": "public/world/nl_brabant_faults.pmtiles",
+   "bytes": 418868,
+   "sha256": "e145ff7afcb7c9d73376c97c98e9939740af01c7841fc5365a977420141e5a7d",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/nl_brabant_faults.pmtiles"
+  },
+  {
    "path": "public/world/nl_cemeteries.pmtiles",
    "bytes": 2253082,
    "sha256": "ad5403dec05fca8753632a988137308a1e5d1b4ae94d511e7767ea7d25e9fc0e",
@@ -12385,6 +12392,13 @@
    "sha256": "cba20bec5a804ee7322a4537437c45c083c62a859b9f03ef86a95b8576342474",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/nl_ev_charging.pmtiles"
+  },
+  {
+   "path": "public/world/nl_ferries_osm.pmtiles",
+   "bytes": 624292,
+   "sha256": "36bdce6f447fb6a1552866d49065f578180b47ab329bd8720412a361716f89d3",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/nl_ferries_osm.pmtiles"
   },
   {
    "path": "public/world/nl_fire_stations.pmtiles",
@@ -12429,6 +12443,13 @@
    "s3_key": "deploy-assets/world/nl_industrial_facilities.pmtiles"
   },
   {
+   "path": "public/world/nl_lighthouses_osm.pmtiles",
+   "bytes": 110435,
+   "sha256": "5225538784e915bbd1042786c9a032f125a85fc1a553b225cb2fdf9b3bdd3cfc",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/nl_lighthouses_osm.pmtiles"
+  },
+  {
    "path": "public/world/nl_main_roads.pmtiles",
    "bytes": 8153698,
    "sha256": "0969f624750ff25cbeb71a01733a1f3562797759330af7729e0a88c65075df28",
@@ -12462,6 +12483,20 @@
    "sha256": "0634134e47a6d621587ea5b19b8a23915fd91bed882e1e6d8f2536a385a0f1a2",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/nl_natura2000.pmtiles"
+  },
+  {
+   "path": "public/world/nl_nav_marks.pmtiles",
+   "bytes": 5812264,
+   "sha256": "8d5ee413c63f678c589c65b3d619268fbc6c9c1e4179900b4f55e5cd1cf2938c",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/nl_nav_marks.pmtiles"
+  },
+  {
+   "path": "public/world/nl_offshore_wind_areas.pmtiles",
+   "bytes": 66695,
+   "sha256": "cca17afd1af98d05a1fb50063958f694b6e6f2194e90f22e11b4aad9c8891d4b",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/nl_offshore_wind_areas.pmtiles"
   },
   {
    "path": "public/world/nl_oil_gas.pmtiles",
@@ -12541,6 +12576,13 @@
    "s3_key": "deploy-assets/world/nl_ramsar_wetlands.pmtiles"
   },
   {
+   "path": "public/world/nl_regional_dikes.pmtiles",
+   "bytes": 5963962,
+   "sha256": "d8a5aaf52875c8a73353271aa96a5f61985e168c93834e55ce9010fb2f40e30e",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/nl_regional_dikes.pmtiles"
+  },
+  {
    "path": "public/world/nl_road_structures.pmtiles",
    "bytes": 4802872,
    "sha256": "76d6f2d4d6742ec101eb7efadd84859fa30196941430b3a2b4da26856afbf5fb",
@@ -12553,6 +12595,13 @@
    "sha256": "abd883e63542e5dde03f22db6b053900bc3dd4fb2fec7c01f539d306ec138ba2",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/nl_safety_regions.pmtiles"
+  },
+  {
+   "path": "public/world/nl_shellfish_habitats.pmtiles",
+   "bytes": 223373,
+   "sha256": "12be0acf8ee020906057a58dd5f2fc5d60df8bd3ee9204da8ab96af5880ba1a8",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/nl_shellfish_habitats.pmtiles"
   },
   {
    "path": "public/world/nl_shellfish_plots.pmtiles",
@@ -12588,6 +12637,13 @@
    "sha256": "d4981f4b817f06535d10f69ac606f82b796ed58e25297cd0cd8b26de2744387c",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/nl_water_boards.pmtiles"
+  },
+  {
+   "path": "public/world/nl_water_stations.pmtiles",
+   "bytes": 1861580,
+   "sha256": "8d070b7c7e315e25dd9421e3e62b1266d7f9fed05703be96f6afde6d2cb23312",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/nl_water_stations.pmtiles"
   },
   {
    "path": "public/world/nl_waterways.pmtiles",

@@ -1,0 +1,10 @@
+{
+  "layer.nlOffshoreWind": "洋上風力区域",
+  "layer.nlShellfishHabitats": "ムール貝・カキの生息地",
+  "layer.nlRegionalDikes": "地域堤防",
+  "layer.nlWaterStations": "水文・水質観測所",
+  "layer.nlBrabantFaults": "北ブラバント周辺の断層",
+  "layer.nlNavMarks": "公式航路標識",
+  "layer.nlLighthouses": "灯台（OSM）",
+  "layer.nlFerryRoutes": "フェリー航路（OSM）"
+}

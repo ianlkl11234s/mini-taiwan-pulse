@@ -8488,6 +8488,13 @@
   ]
  },
  {
+  "key": "nlBrabantFaults",
+  "country": "NL",
+  "datasets": [
+   "nl_brabant_faults"
+  ]
+ },
+ {
   "key": "nlCemeteries",
   "country": "NL",
   "datasets": [
@@ -8520,6 +8527,13 @@
   "country": "NL",
   "datasets": [
    "nl_ev_charging"
+  ]
+ },
+ {
+  "key": "nlFerryRoutes",
+  "country": "NL",
+  "datasets": [
+   "nl_ferries_osm"
   ]
  },
  {
@@ -8565,6 +8579,13 @@
   ]
  },
  {
+  "key": "nlLighthouses",
+  "country": "NL",
+  "datasets": [
+   "nl_lighthouses_osm"
+  ]
+ },
+ {
   "key": "nlMainRoads",
   "country": "NL",
   "datasets": [
@@ -8597,6 +8618,20 @@
   "country": "NL",
   "datasets": [
    "nl_natura2000"
+  ]
+ },
+ {
+  "key": "nlNavMarks",
+  "country": "NL",
+  "datasets": [
+   "nl_nav_marks"
+  ]
+ },
+ {
+  "key": "nlOffshoreWind",
+  "country": "NL",
+  "datasets": [
+   "nl_offshore_wind_areas"
   ]
  },
  {
@@ -8677,6 +8712,13 @@
   ]
  },
  {
+  "key": "nlRegionalDikes",
+  "country": "NL",
+  "datasets": [
+   "nl_regional_dikes"
+  ]
+ },
+ {
   "key": "nlRoadStructures",
   "country": "NL",
   "datasets": [
@@ -8688,6 +8730,13 @@
   "country": "NL",
   "datasets": [
    "nl_safety_regions"
+  ]
+ },
+ {
+  "key": "nlShellfishHabitats",
+  "country": "NL",
+  "datasets": [
+   "nl_shellfish_habitats"
   ]
  },
  {
@@ -8723,6 +8772,13 @@
   "country": "NL",
   "datasets": [
    "nl_water_boards"
+  ]
+ },
+ {
+  "key": "nlWaterStations",
+  "country": "NL",
+  "datasets": [
+   "nl_water_stations"
   ]
  },
  {
