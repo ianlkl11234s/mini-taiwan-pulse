@@ -149,15 +149,15 @@
         "label": "類別",
         "options": [
           {
-            "label": "B 級管制空域（大型機場，371）",
+            "label": "B 級管制空域（大型機場，369）",
             "value": "class_b"
           },
           {
-            "label": "C 級管制空域（中型機場，337）",
+            "label": "C 級管制空域（中型機場，333）",
             "value": "class_c"
           },
           {
-            "label": "D 級管制空域（有塔台機場，581）",
+            "label": "D 級管制空域（有塔台機場，568）",
             "value": "class_d"
           },
           {
@@ -232,15 +232,15 @@
         "label": "類別",
         "options": [
           {
-            "label": "載車航線（汽車渡輪，366）",
+            "label": "載車航線（汽車渡輪，197）",
             "value": "vehicle"
           },
           {
-            "label": "僅載客航線（270）",
+            "label": "僅載客航線（169）",
             "value": "passenger"
           },
           {
-            "label": "載車數未回報（300）",
+            "label": "載車數未回報（168）",
             "value": "unknown"
           }
         ],

@@ -13816,8 +13816,8 @@
   },
   {
    "path": "public/world/us_airspace.pmtiles",
-   "bytes": 11161206,
-   "sha256": "7cc7ba7ed0b45d0e5fe6d956f86720d6d0bf972ff8d3b0e483166491502c927b",
+   "bytes": 10937979,
+   "sha256": "5731b7b989f9d21b4fddd984552111fa1524f3462a8b6e75a472091b64c7760d",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/us_airspace.pmtiles"
   },
@@ -13837,8 +13837,8 @@
   },
   {
    "path": "public/world/us_ferry_routes.pmtiles",
-   "bytes": 3088328,
-   "sha256": "453479aa6522b672a4d420dad7a2f45dc6302659026c58c55d263d5820368a1f",
+   "bytes": 2524080,
+   "sha256": "c571df8fcaa4f52435ceb7aaaec7d5e9daa464b86ffa8c2a43dbfce4bdb7e5ec",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/us_ferry_routes.pmtiles"
   },

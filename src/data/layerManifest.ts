@@ -666,11 +666,11 @@ const US_DATA_ENTRY_META: Record<UsDataKey, { theme: string; group: string; zh: 
   usOceanStations: { theme: "海洋", group: "海象觀測站", zh: "潮位站與浮標站", alt: "Tide & Buoy Stations", icon: Waves, dataset: "us_ocean_stations", topics: ["美國", "海洋", "潮位站", "浮標", "NOAA", "NDBC", "CO-OPS"],
     description: "美國潮位站 225、五大湖水位站 50（NOAA CO-OPS）與浮標、岸基、平台、海嘯監測站 817（NDBC），共 1,092 站；只有站點，無即時值", processing: "CO-OPS mdapi stations?type=waterlevels＋NDBC activestations.xml；離 50 州海岸 350 km 內；NDBC 轉載的 CO-OPS 站 500 m 內去重；PMTiles stations z3–10", note: "公有領域；NDBC 清單含夥伴機構營運的站" },
   usFerryRoutes: { theme: "交通", group: "渡輪", zh: "渡輪航線", alt: "Ferry Routes", icon: Ship, dataset: "us_ferry_routes", topics: ["美國", "交通", "渡輪", "航線", "BTS", "NCFO"],
-    description: "美國渡輪航線 936 段（BTS 全國渡輪營運者普查，資料到 2020-12-31；載客載車為 2019 年）", processing: "NTAD Ferry Routes 964 段，排除屬地（波多黎各、美屬維京、美屬薩摩亞）28 段；州郡以代表點歸屬；PMTiles routes z3–12", note: "公有領域；約 3 成沒回報載客量" },
+    description: "美國渡輪航線 534 條（BTS 全國渡輪營運者普查 936 筆，去程回程合併；資料到 2020-12-31，載客載車為 2019 年去回程合計）", processing: "NTAD Ferry Routes 964 段，同營運者、同兩端、同載運類別的去回程合併（936→534）；排除屬地（波多黎各、美屬維京、美屬薩摩亞）28 段；州郡以代表點歸屬；PMTiles routes z3–12", note: "公有領域；約 3 成沒回報載客量" },
   usAmtrakRoutes: { theme: "交通", group: "鐵路", zh: "Amtrak 路線", alt: "Amtrak Routes", icon: TrainFront, dataset: "us_amtrak_routes", topics: ["美國", "交通", "鐵路", "Amtrak", "客運"],
     description: "Amtrak 客運路線 49 條（BTS／FRA，2026-05-12 更新）", processing: "NTAD Amtrak Routes；座標簡化 0.0002 度（約 20 m）；PMTiles routes z3–12", note: "公有領域；共用軌道的路線互相重疊" },
   usAirspace: { theme: "交通", group: "空域", zh: "FAA 管制與特殊用途空域", alt: "FAA Controlled & Special-Use Airspace", icon: Radar, dataset: "us_airspace", topics: ["美國", "交通", "空域", "航空", "FAA", "禁航", "限制區", "MOA"],
-    description: "美國 B／C／D 級管制空域 1,289 面與禁航、限制、軍事作業、警告、警戒、危險區 1,513 面，共 2,802 面（FAA AIS 2026-12-15 擷取；僅供檢視，不可用於飛行）", processing: "FAA Class_Airspace（取 B／C／D，不含 E 級 4,336 筆與重複的特殊用途型別）與 Special_Use_Airspace；排除屬地、加拿大、墨西哥、巴哈馬；座標簡化 0.0005 度（約 50 m）；PMTiles areas z3–11", note: "授權未明示（聯邦政府作品）；不含 E 級與臨時空域" },
+    description: "美國 B／C／D 級管制空域 1,270 面與禁航、限制、軍事作業、警告、警戒、危險區 1,513 面，共 2,783 面（FAA AIS 2026-12-15 擷取；僅供檢視，不可用於飛行）", processing: "FAA Class_Airspace（取 B／C／D，不含 E 級 4,336 筆與重複的特殊用途型別）與 Special_Use_Airspace；排除屬地、加拿大、墨西哥、巴哈馬等外國空域（B／C／D 只收 CLASS 型）；座標簡化 0.0005 度（約 50 m）；PMTiles areas z3–11", note: "授權未明示（聯邦政府作品）；不含 E 級與臨時空域" },
   usFuelStations: { theme: "能源", group: "加油站", zh: "加油站", alt: "Gas Stations", icon: Fuel, dataset: "us_fuel_stations", topics: ["美國", "能源", "加油站", "Overture"],
     description: "美國加油站 170,712 處（Overture Places，非官方；z6 起）", processing: "Overture places gas_station／fueling_station／truck_gas_station；郡面空間判定；PMTiles stations z6–12", note: "CDLA-Permissive-2.0；非官方" },
 };
