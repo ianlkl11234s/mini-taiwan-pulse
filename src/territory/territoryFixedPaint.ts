@@ -9,7 +9,7 @@
  */
 import {
   GRADES, RESOURCE_COMPOSITION_KEY, RESOURCE_PARTS, colorsForBreaks, dominantResource, gradeFieldFor, gridBase, natureOf, noneFill,
-  INDUSTRY_SPEC_KEY, INDUSTRY_TOP_KEY,
+  INDUSTRY_SPEC_KEY, INDUSTRY_TOP_KEY, TRANSIT_LEVEL_KEY, TRANSIT_UNKNOWN,
   type ColorScale, type Grade, type TerritoryAttribute, type TerritoryRes,
 } from "./territoryAttributes";
 import { cellValue, type DecodedColumn } from "./territoryColpack";
@@ -68,6 +68,7 @@ export function paintCell(
     return g === "none" ? { state: "none", color: none } : { state: "uncovered" };
   }
   if (scale.type === "categories") {
+    if (attr.key === TRANSIT_LEVEL_KEY && v === TRANSIT_UNKNOWN) return { state: "uncovered" };
     if (v !== null) {
       const hit = scale.entries.find((e) => e.value === String(v));
       return { state: "value", color: hit ? hit.color : scale.otherColor };

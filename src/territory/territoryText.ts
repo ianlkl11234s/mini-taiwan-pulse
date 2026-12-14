@@ -1,5 +1,5 @@
 /**
- * 領土格的介面字：正本在 `src/i18n/locales/<語系>/territory.json`（中文是正本），這裡只把 t() 包成好用的物件。
+ * 「地方輪廓」（2026-12-14 前叫「領土格」，程式與資料路徑沿用 territory）的介面字：正本在 `src/i18n/locales/<語系>/territory.json`（中文是正本），這裡只把 t() 包成好用的物件。
  * 屬性名稱與單位來自 attributes.json（中文 label／unit，英日文 name_en／unit_en…，見 attrName、displayUnit）；來源、說明維持資料原文。
  */
 import { useMemo } from "react";
@@ -120,6 +120,49 @@ export function territoryText(t: LocaleSnapshot["t"]) {
     statePriceFromCounty: t("territory.statePriceFromCounty"),
     stateRentFromCounty: t("territory.stateRentFromCounty"),
     statePowerLocUncertain: t("territory.statePowerLocUncertain"),
+    stateTransitLowRegistry: t("territory.stateTransitLowRegistry"),
+    stateCareNone: t("territory.stateCareNone"),
+    /** 公共運輸班次等級（格心類別）的白話；其他值回 null */
+    transitLevel: (v: unknown): string | null =>
+      v === "hi" ? t("territory.transitLevel.hi") : v === "lo" ? t("territory.transitLevel.lo")
+        : v === "none" ? t("territory.transitLevel.none") : v === "unk" ? t("territory.transitLevel.unk") : null,
+    legendTransitNote: t("territory.legendTransitNote"),
+    profileEyebrow: t("territory.profile.eyebrow"),
+    profileAria: t("territory.profile.aria"),
+    profileClose: t("territory.profile.close"),
+    profileLoading: t("territory.profile.loading"),
+    profileLoadFailed: t("territory.profile.loadFailed"),
+    profileRetry: t("territory.profile.retry"),
+    profileNotFound: t("territory.profile.notFound"),
+    profileLoadingLabel: t("territory.profile.loadingLabel"),
+    profileOpen: t("territory.profile.open"),
+    profileHiHeading: t("territory.profile.hi.heading"),
+    profileLoHeading: t("territory.profile.lo.heading"),
+    profileHiLoNone: t("territory.profile.hilo.none"),
+    profileSimHeading: t("territory.profile.sim.heading"),
+    profileSimNote: t("territory.profile.sim.note"),
+    profileSimFew: t("territory.profile.sim.few"),
+    profileSimNone: t("territory.profile.sim.none"),
+    profileSrcSummary: t("territory.profile.src.summary"),
+    profileSrcPopulation: t("territory.profile.src.population"),
+    profileSrcList: t("territory.profile.src.list"),
+    profilePosTitle: t("territory.profile.pos.title"),
+    profileLayersLabel: t("territory.profile.layers.label"),
+    profileLayersAria: t("territory.profile.layers.aria"),
+    profileLayerPop: t("territory.profile.layers.pop"),
+    profileLayerTransit: t("territory.profile.layers.transit"),
+    profileLayerHazard: t("territory.profile.layers.hazard"),
+    profileLegendPopTitle: t("territory.profile.legend.popTitle"),
+    profileLegendTransitTitle: t("territory.profile.legend.transitTitle"),
+    profileLegendHazardTitle: t("territory.profile.legend.hazardTitle"),
+    profileLegendHazardSlide: t("territory.profile.legend.hazardSlide"),
+    profileLegendHazardFlood: t("territory.profile.legend.hazardFlood"),
+    profileLegendSub: (layer: "pop" | "transit" | "hazard", m: number) => t(layer === "pop" ? "territory.profile.legend.popNote" : layer === "transit" ? "territory.profile.legend.transitNote" : "territory.profile.legend.hazardNone", { m }),
+    profileTableAria: t("territory.profile.table.aria"),
+    profileTableSelf: t("territory.profile.table.self"),
+    profileOpenAria: (name: string) => t("territory.profile.openAria", { name }),
+    profileSimGo: (name: string) => t("territory.profile.sim.go", { name }),
+    profileSrcRank: (n: number) => t("territory.profile.src.rank", { n }),
     stateGradeLabel: t("territory.stateGradeLabel"),
     stateGradeLine: (grade: string, score: string, beat: string) => t("territory.stateGradeLine", { grade, score, beat }),
     /** 狀態大類各家族的來源行（英日文用；中文用資料的 source_label） */
@@ -220,6 +263,8 @@ const STATE_SOURCE_KEYS: Record<StateFamilyId, StaticMessageKey> = {
   jobs: "territory.stateSource.jobs",
   shelter: "territory.stateSource.shelter",
   power: "territory.stateSource.power",
+  care: "territory.stateSource.care",
+  transit: "territory.stateSource.transit",
 };
 
 /** 格子大小選項 → 介面字 key（寫全名，localeParity 才找得到有人用） */
@@ -244,5 +289,5 @@ const INDUSTRY_GROUP_KEYS: Record<IndustryGroupId, StaticMessageKey> = {
   public: "territory.industryGroup.public",
 };
 
-/** 領土格屬性載入的 loadingRegistry 標籤（同其他 loader 用中文） */
-export const TERRITORY_LOADING_LABEL = "領土格屬性";
+/** 地方輪廓屬性載入的 loadingRegistry 標籤（同其他 loader 用中文） */
+export const TERRITORY_LOADING_LABEL = "地方輪廓屬性";

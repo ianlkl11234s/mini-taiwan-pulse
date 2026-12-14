@@ -92,9 +92,9 @@ export function useTerritoryFixedLayer(
   isDark: boolean,
   activeAttr: TerritoryAttribute | null,
 ) {
-  const { open, opacity, mode, gridSize, selected } = useTerritory();
+  const { open, opacity, mode, gridSize, selected, profileCode } = useTerritory();
   const T = useTerritoryText();
-  const fixedRes: TerritoryRes | null = open && mode === "grid" && gridSize !== "auto" ? gridSize : null;
+  const fixedRes: TerritoryRes | null = open && !profileCode && mode === "grid" && gridSize !== "auto" ? gridSize : null;
   const layerRef = useRef<TerritoryCellsCustomLayer | null>(null);
   const levelRef = useRef<LevelGeom | null>(null);
   const styleRef = useRef({ opacity, isDark });

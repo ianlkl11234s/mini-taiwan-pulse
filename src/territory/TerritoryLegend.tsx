@@ -13,7 +13,7 @@ import { useTerritoryText } from "./territoryText";
 import {
   availableAtRes, buildColorScale, isTownValue, colorsForBreaks, coverageText, displayUnit, gradeThresholds, GRADES, INDUSTRY_SPEC_KEY, INDUSTRY_TOP_KEY, isFraction, isMeters, levelOf, linearFraction, natureOf,
   territoryLang,
-  noneFill, RESOURCE_COMPOSITION_KEY, TERRITORY_RESOLUTIONS, zoomHint, ZERO_SPLIT_EPS,
+  noneFill, RESOURCE_COMPOSITION_KEY, TRANSIT_LEVEL_KEY, TERRITORY_RESOLUTIONS, zoomHint, ZERO_SPLIT_EPS,
   type TerritoryAttribute, type TerritoryLevel,
 } from "./territoryAttributes";
 import { useTerritory } from "./territoryStore";
@@ -21,8 +21,9 @@ import { useTerritoryModel } from "./useTerritoryAttributes";
 
 /** LegendPanel 用：面板開著且有上色的屬性才有圖例 */
 export function useHasTerritoryLegend(): boolean {
-  const { open, activeKey } = useTerritory();
-  return open && activeKey !== null;
+  const { open, activeKey, profileCode } = useTerritory();
+  // 鄉鎮檔案開著時主題上色已隱藏，圖例一併收起（檔案自己有六角格圖例）
+  return open && activeKey !== null && profileCode === null;
 }
 
 export function TerritoryLegendSection({ isDark }: { isDark: boolean }) {
@@ -45,7 +46,9 @@ function TerritoryLegend({ attr, isDark, level, fixed, cardOpen }: { attr: Terri
   const T = useTerritoryText();
   const isGridLevel = typeof level === "number";
   const scale = useMemo(() => buildColorScale(attr, isDark, isGridLevel ? "grid" : level), [attr, isDark, isGridLevel, level]);
-  const cov = coverageText(attr, T.allExcept);
+  const cov0 = coverageText(attr, T.allExcept);
+  // 涵蓋說明是資料裡的中文字串：非中文介面若整句只有中文（英文：含漢字；日文：沒有假名）就不顯示
+  const cov = cov0 && (lang === "zh-TW" || (lang === "en" ? !/[\u3400-\u9fff]/.test(cov0) : /[\u3040-\u30ff]/.test(cov0))) ? cov0 : null;
   const fraction = isFraction(attr);
   const unit = displayUnit(attr, lang);
   const meters = isMeters(attr);
@@ -91,7 +94,7 @@ function TerritoryLegend({ attr, isDark, level, fixed, cardOpen }: { attr: Terri
     );
   } else if (scale.type === "categories") {
     const label = (value: string, fallback: string) => (attr.kind === "flag" ? (value === "1" ? T.flagYes : T.flagNo)
-      : attr.key === "unit_type" ? T.unitType(value) ?? fallback : fallback);
+      : attr.key === "unit_type" ? T.unitType(value) ?? fallback : attr.key === TRANSIT_LEVEL_KEY ? T.transitLevel(value) ?? fallback : fallback);
     const noneLabel = attr.key === INDUSTRY_TOP_KEY ? T.legendNoneIndustry : attr.key === INDUSTRY_SPEC_KEY ? T.legendNoneSpec : attr.key === RESOURCE_COMPOSITION_KEY ? T.legendNoneResource : null;
     const total = Array.isArray(attr.categories) ? attr.categories.length : 0;
     body = (
@@ -99,10 +102,12 @@ function TerritoryLegend({ attr, isDark, level, fixed, cardOpen }: { attr: Terri
         {scale.groups
           ? scale.groups.map((g) => <LegendRow key={g.id} swatch={<SwatchSquare color={g.color} />}>{T.industryGroup(g.id)}</LegendRow>)
           : scale.entries.map((e) => <LegendRow key={e.value} swatch={<SwatchSquare color={e.color} />}>{label(e.value, e.label)}</LegendRow>)}
-        {!scale.groups && total > scale.entries.length && <LegendRow swatch={<SwatchSquare color={scale.otherColor} />}>{T.legendOther}</LegendRow>}
+        {!scale.groups && attr.key !== TRANSIT_LEVEL_KEY && total > scale.entries.length && <LegendRow swatch={<SwatchSquare color={scale.otherColor} />}>{T.legendOther}</LegendRow>}
+        {attr.key === TRANSIT_LEVEL_KEY && <LegendRow swatch={<SwatchHatch />}>{T.transitLevel("unk")}</LegendRow>}
         {noneLabel && <LegendRow swatch={<SwatchSquare color={noneFill(isDark)} />}>{noneLabel}</LegendRow>}
-        {hatchRow}
-        {attr.kind !== "flag" && <LegendNote>{attr.key === INDUSTRY_SPEC_KEY ? T.legendSpecClass : T.legendTopClass}{scale.groups ? `；${T.legendIndustryGroups}` : ""}{attr.key === RESOURCE_COMPOSITION_KEY ? `；${T.resourceOverlap}` : attr.key === "unit_type" ? `；${T.unitTypeNote}` : ""}</LegendNote>}
+        {attr.key !== TRANSIT_LEVEL_KEY && hatchRow}
+        {attr.key === TRANSIT_LEVEL_KEY && <LegendNote>{T.legendTransitNote}</LegendNote>}
+        {attr.kind !== "flag" && attr.key !== TRANSIT_LEVEL_KEY && <LegendNote>{attr.key === INDUSTRY_SPEC_KEY ? T.legendSpecClass : T.legendTopClass}{scale.groups ? `；${T.legendIndustryGroups}` : ""}{attr.key === RESOURCE_COMPOSITION_KEY ? `；${T.resourceOverlap}` : attr.key === "unit_type" ? `；${T.unitTypeNote}` : ""}</LegendNote>}
       </div>
     );
   } else {
@@ -117,7 +122,9 @@ function TerritoryLegend({ attr, isDark, level, fixed, cardOpen }: { attr: Terri
       // 固定級距：刻度＝實際門檻，兩端是這一級的最小／最大值（落在門檻外側才列）
       const lo = stats?.min !== undefined && stats.min < breaks[0]! ? stats.min : undefined;
       const hi = stats?.max !== undefined && stats.max > breaks[breaks.length - 1]! ? stats.max : undefined;
-      const labels = lo !== undefined && hi !== undefined ? [lo, ...breaks, hi].map(fmt) : breaks.map(fmt);
+      const fixedVals = lo !== undefined && hi !== undefined ? [lo, ...breaks, hi] : [...breaks];
+      // 固定級距裡緊接在 0 後面的極小門檻（例：老人照顧床位 0、0.01）：0 自成一階，下一階的刻度寫「>0」
+      const labels = fixedVals.map((v, i) => (i > 0 && fixedVals[i - 1] === 0 && v > 0 && v <= 0.01 ? ">0" : fmt(v)));
       const dir = scale.fixed.diverging
         ? (scale.fixed.center === 0 ? T.legendDivergingZero : T.legendDivergingCenter(fmt(scale.fixed.center ?? 0)))
         : attr.kind === "distance" ? T.legendLowHighDistance : T.legendLowHigh;
