@@ -233,7 +233,7 @@ export const KR_FILL_SPECS: readonly PhLayerSpec<KrFillKey>[] = [
     ],
     legendNotes: [
       l3("高中共同學區 73 區（韓國教育設施安全院）；是一般高中的分發區，不是學區的法定公告邊界", "73 high-school group zones (Korea Educational Facilities Safety Agency); catchments for allocating general high-school students, not a gazetted school-district boundary", "高等学校学群 73 区域（韓国教育施設安全院）。一般高校の配定区域で、法定の通学区域ではない"),
-      l3("與既有「小學通學區」不同層；沒有學校群的縣市以空白呈現，不代表沒有高中", "A separate layer from the elementary school zones; areas without a zone are blank, which does not mean there are no high schools", "既存の「小学校通学区」とは別。学群のない地域は空白で、高校がないという意味ではない"),
+      l3("與既有「小學通學區」不同層；沒有共同學區的市郡以空白呈現，不代表沒有高中", "A separate layer from the elementary school zones; areas without a zone are blank, which does not mean there are no high schools", "既存の「小学校通学区」とは別。学群のない地域は空白で、高校がないという意味ではない"),
     ],
     popupNotes: [],
     sourceOrg: "한국교육시설안전원 고등학교학교군（공공데이터포털）", sourceUrl: dg(15159263), license: NO_LIMIT_L, fetchedAt: AT, opacity: 0.85, loading: loading("高中共同學區", "high-school zones", "高等学校学群"),

@@ -74,7 +74,7 @@ export const KR_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   { layers: ["kr-rail-lines-line"], type: "krRailLines" },
   { layers: ["kr-ports-line", "kr-ports-fill"], type: "krPorts" },
   ...KR_SKI_FILL_CLICKS, // 滑雪場範圍面：小面，排在所有大範圍面（垃圾規則補缺色塊、生態、行政界）之前
-  ...KR_FILL_AREA_CLICKS, // 補洞：遺產範圍、空域、高中學校群、協定水域
+  ...KR_FILL_AREA_CLICKS, // 補洞：遺產範圍、空域、高中共同學區、協定水域
   // 南韓面層（海洋保護區、國家公園、墓園、工業區、漁場、首爾分區）：排在所有點、線之後，避免吃掉點擊
   { layers: ["kr-marine-protected-areas-fill"], type: "krMarineProtectedAreas" },
   { layers: ["kr-national-parks-fill"], type: "krNationalParks" },
