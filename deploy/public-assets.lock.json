@@ -10469,6 +10469,13 @@
    "s3_key": "deploy-assets/world/ie_place_names.pmtiles"
   },
   {
+   "path": "public/world/ie_post_offices_osm.pmtiles",
+   "bytes": 943962,
+   "sha256": "7c4ddf97c019fb1eff279063f9cd4dbc81cd6ad81312f40c83a0edfdd72fc36a",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ie_post_offices_osm.pmtiles"
+  },
+  {
    "path": "public/world/ie_power_lines.pmtiles",
    "bytes": 1932109,
    "sha256": "583ebbc4cd43a84fe01ad8aadbe9b432850d2856990d7683d339ff0ce799b2e3",
@@ -10656,6 +10663,13 @@
    "sha256": "8e67afd0a65a91ab57b62a4f12a8834f960b836e3e96388cd39f83d13da41e47",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/ie_transit_stops.pmtiles"
+  },
+  {
+   "path": "public/world/ie_uas_zones.pmtiles",
+   "bytes": 1117103,
+   "sha256": "46be46e47069c68bca4b227b19f267111cc874354e4211249266cdeacbec625b",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ie_uas_zones.pmtiles"
   },
   {
    "path": "public/world/ie_waste_facilities.pmtiles",

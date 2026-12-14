@@ -80,6 +80,7 @@ export const IE_LAYER_KEYS = [
   "iePeatSoils",
   "iePlaceNames",
   "iePlanningApplications",
+  "iePostOfficesOsm",
   "iePowerLines",
   "iePowerPlants",
   "iePrisons",
@@ -106,6 +107,7 @@ export const IE_LAYER_KEYS = [
   "ieSubstations",
   "ieTrafficCounters",
   "ieTransitStops",
+  "ieUasZones",
   "ieWasteFacilities",
   "ieWaterMonitoring",
   "ieWildAtlanticWay",
@@ -152,5 +154,7 @@ export const IE_FILL_KEYS = [
   "ieDrainageDistricts",
   "ieHeritageTrees",
   "ieSportsClubs",
+  "ieUasZones",
+  "iePostOfficesOsm",
 ] as const;
 export type IeFillKey = (typeof IE_FILL_KEYS)[number];

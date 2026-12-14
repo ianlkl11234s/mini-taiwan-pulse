@@ -2792,3 +2792,5 @@ ieFrsBenefitingAreas,防洪計畫受益區 Flood Relief Scheme Benefiting Areas,
 ieDrainageDistricts,排水區渠道與堤防 Drainage District Channels & Embankments,IE,愛爾蘭,水資源,custom,verified,ie_drainage_districts,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"OPW 排水區渠道 3,251 段、堤防 142 段；與幹線排水計畫不同系統"
 ieHeritageTrees,老樹 Heritage Trees,IE,愛爾蘭,林業,custom,verified,ie_heritage_trees,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"2009 年調查的老樹 718 筆；座標精度 100 m"
 ieSportsClubs,運動社團 Sports Clubs,IE,愛爾蘭,運動休閒,custom,verified,ie_sports_clubs,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"Get Ireland Active 運動社團 7,533 筆；不輸出地址與網站"
+ieUasZones,無人機空域限制 UAS Geographical Zones,IE,愛爾蘭,交通,custom,verified,ie_uas_zones,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"IAA 無人機空域 75 面（共和國）；來源未標示授權，不可作為飛航依據"
+iePostOfficesOsm,郵局（OSM） Post Offices (OSM),IE,愛爾蘭,基礎建設,custom,verified,ie_post_offices_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"OSM 郵局 814 處（共和國）；An Post 官方清單無授權，改用 OSM"

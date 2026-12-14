@@ -108,5 +108,7 @@
   "layer.ieFrsBenefitingAreas": "洪水対策の受益区域",
   "layer.ieDrainageDistricts": "排水区の水路・堤防",
   "layer.ieHeritageTrees": "古木",
-  "layer.ieSportsClubs": "スポーツクラブ"
+  "layer.ieSportsClubs": "スポーツクラブ",
+  "layer.ieUasZones": "ドローン空域制限（UAS）",
+  "layer.iePostOfficesOsm": "郵便局（OSM）"
 }

@@ -3695,6 +3695,7 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "場站", layers: [fromManifest("ieTransitStops"), fromManifest("ieDublinbikesStations")] },
       { title: "路網", layers: [fromManifest("ieRoadRailNetwork"), fromManifest("ieRoadMarkers"), fromManifest("ieTrafficCounters"), fromManifest("ieFerryOsm")] },
       { title: "樞紐節點", layers: [fromManifest("ieAirportsPorts"), fromManifest("ieNavMarks")] },
+      { title: "空域限制", layers: [fromManifest("ieUasZones")] },
     ],
   },
   {
@@ -3776,7 +3777,7 @@ const THEME_CATALOG: ThemeDef[] = [
     title: "基礎建設",
     country: "IE",
     defaultCollapsed: true,
-    groups: [{ title: "公共設施", layers: [fromManifest("iePublicFacilities")] }],
+    groups: [{ title: "公共設施", layers: [fromManifest("iePublicFacilities"), fromManifest("iePostOfficesOsm")] }],
   },
   // 第 7b 波：醫療照護、消防警政、司法（主題與群組比照英國 gbCareHomes／gbHealthFacilities／gbFireStations／gbCourts、南韓 krPoliceBoxes）
   {

@@ -73,6 +73,20 @@ const treeGetter: PhCatGetter = {
   js: (p) => (["exceptional", "curiosity", "character", "named", "landmark"].includes(str(p.heritage_type)) ? str(p.heritage_type) : "other"),
 };
 
+// ───── 無人機空域 ─────
+const UAS_COLORS = { REQ_AUTHORIZATION: "#e5484d", CONDITIONAL: "#f5a524", NO_RESTRICTION: "#94a3b8" } as const;
+const UAS_TYPE = {
+  REQ_AUTHORIZATION: l3("需取得授權才能飛", "Authorisation required", "飛行に許可が必要"),
+  CONDITIONAL: l3("有條件（模型飛機俱樂部豁免區）", "Conditional (model aircraft club exemption zones)", "条件付き（模型航空機クラブの適用除外区域）"),
+  NO_RESTRICTION: l3("無限制（機場安全資訊區）", "No restriction (aerodrome safety information area)", "制限なし（飛行場安全情報区域）"),
+};
+const UAS_REASON = { AIR_TRAFFIC: l3("航空交通", "Air traffic", "航空交通"), SENSITIVE: l3("敏感設施", "Sensitive site", "重要施設"), OTHER: l3("其他", "Other", "その他") };
+const REF = { AMSL: l3("平均海平面起算（AMSL）", "Above mean sea level (AMSL)", "平均海面上（AMSL）"), AGL: l3("地面起算（AGL）", "Above ground level (AGL)", "地上（AGL）") };
+
+// ───── 郵局 ─────
+const POST_COLORS = { an_post: "#15803d", other: GREY } as const;
+const POST_KIND = { an_post: l3("An Post 郵局", "An Post post office", "An Post 郵便局"), other: l3("其他（私營郵件服務、校園郵局等）", "Other (private mail services, campus post offices…)", "その他（民間郵便サービス・構内郵便局など）") };
+
 // ───── 運動社團（色盲友善 8 色＋灰） ─────
 const CLUB_COLORS = { gaelic: "#009e73", field: "#0072b2", court: "#e69f00", outdoor: "#7cb518", water: "#56b4e9", target: "#d55e00", combat: "#cc79a7", other: GREY, multi: "#6b4fbb" } as const;
 const SPORT = {
@@ -256,6 +270,57 @@ export const IE_FILL_SPECS: readonly PhLayerSpec<IeFillKey>[] = [
     popupNotes: [missing("members", "會員數", "Members", "会員数"), noLa],
     sourceOrg: "Sport Ireland（Get Ireland Active）", sourceUrl: "https://data.gov.ie/dataset/getirelandactive_clubs",
     license: CC_BY_L, fetchedAt: AT, opacity: 0.85, loading: loading("運動社團", "sports clubs", "スポーツクラブ"),
+  },
+  {
+    key: "ieUasZones", file: "ie_uas_zones.pmtiles", sourceId: "ie-uas-zones", srcMinzoom: 4, srcMaxzoom: 13, color: UAS_COLORS.REQ_AUTHORIZATION, count: 75,
+    parts: [fill("ie-uas-zones-fill", "zones", propGetter("type"), { fillOpacity: 0.45, lowZoomHalo: { maxzoom: 9, width: [4, 3], blur: [1.5, 1], opacity: 1 } })],
+    cats: [cat("REQ_AUTHORIZATION", UAS_COLORS.REQ_AUTHORIZATION, UAS_TYPE.REQ_AUTHORIZATION), cat("CONDITIONAL", UAS_COLORS.CONDITIONAL, UAS_TYPE.CONDITIONAL), cat("NO_RESTRICTION", UAS_COLORS.NO_RESTRICTION, UAS_TYPE.NO_RESTRICTION)],
+    dashLabel: null,
+    title: { props: ["name"], fallback: l3("無人機空域", "UAS zone", "ドローン空域") },
+    fields: [
+      { prop: "type", label: l3("限制類型", "Restriction type", "制限の種類"), map: UAS_TYPE },
+      { prop: "reason", label: l3("原因", "Reason", "理由"), map: UAS_REASON },
+      { prop: "reason_note", label: l3("原因說明（原文）", "Reason note (source)", "理由の補足（原文）") },
+      { prop: "lower_ft", label: l3("高度下限", "Lower limit", "下限高度"), kind: "num", unit: "ft" },
+      { prop: "lower_ref", label: l3("下限起算", "Lower limit reference", "下限の基準"), map: REF },
+      { prop: "upper_ft", label: l3("高度上限", "Upper limit", "上限高度"), kind: "num", unit: "ft" },
+      { prop: "upper_ref", label: l3("上限起算", "Upper limit reference", "上限の基準"), map: REF },
+      { prop: "message", label: l3("限制說明（原文，含適用時間）", "Restriction message (source, incl. applicable times)", "制限の説明（原文・適用時間を含む）") },
+      { prop: "conditions", label: l3("條件（原文）", "Conditions (source)", "条件（原文）"), kind: "code" },
+      { prop: "valid_from", label: l3("排程起（UTC）", "Schedule start (UTC)", "スケジュール開始（UTC）") },
+      { prop: "valid_to", label: l3("排程迄（UTC）", "Schedule end (UTC)", "スケジュール終了（UTC）") },
+      { prop: "updated", label: l3("來源更新時間（UTC）", "Source updated (UTC)", "出典の更新（UTC）") },
+      { prop: "zone_id", label: l3("空域編號", "Zone id", "空域 ID"), kind: "code" },
+      ...PLACE,
+    ],
+    legendNotes: [
+      l3("愛爾蘭航空局（IAA）公告的無人機空域限制 75 面（共和國範圍；來源 80 面，5 面在範圍外剔除）：需授權 67、有條件 7、無限制 1", "75 UAS geographical zones published by the Irish Aviation Authority (Republic only; 5 of the 80 source zones are outside and removed): 67 need authorisation, 7 conditional, 1 unrestricted", "アイルランド航空局（IAA）公表のドローン空域 75（共和国内のみ。出典 80 のうち範囲外 5 を除外）：許可必要 67、条件付き 7、制限なし 1"),
+      l3("來源沒有標示授權（服務與項目頁、IAA 頁面皆無）；不可作為飛航依據，以 IAA 公告為準。資料擷取日 2026-12-15", "The source states no licence (neither the service, the item page nor the IAA page). Not for flight planning: the IAA notices prevail. Retrieved 2026-12-15", "出典にライセンス表示なし（サービス・項目ページ・IAA ページとも）。飛行の根拠にはならず、IAA の公示を優先。取得日 2026-12-15"),
+      l3("適用時間（含逐日例外）寫在限制說明文字內，點選空域查看；只有 3 面另有排程起訖時間欄。高度單位為英尺，下限與上限各自標明起算基準", "Applicable times (including day-by-day exceptions) are in the restriction text, see the popup; only 3 zones have separate schedule start and end fields. Heights are in feet with their own reference", "適用時間（日ごとの例外を含む）は制限の説明文に記載（ポップアップ参照）。スケジュールの開始・終了欄があるのは 3 面のみ。高度の単位はフィート、基準は上下限ごとに表示"),
+    ],
+    popupNotes: [missing("conditions", "條件", "Conditions", "条件"), noLa],
+    sourceOrg: "Irish Aviation Authority (IAA)", sourceUrl: "https://services6.arcgis.com/BkChpeOzfjSW2tpl/arcgis/rest/services/Geozones_Ireland/FeatureServer/0",
+    license: l3("來源未標示授權", "No licence stated by the source", "出典にライセンス表示なし"), fetchedAt: AT, opacity: 0.8, loading: loading("無人機空域", "UAS zones", "ドローン空域"),
+  },
+  {
+    key: "iePostOfficesOsm", file: "ie_post_offices_osm.pmtiles", sourceId: "ie-post-offices-osm", srcMinzoom: 4, srcMaxzoom: 14, color: POST_COLORS.an_post, count: 814,
+    parts: [point("ie-post-offices-osm-circle", "offices", propGetter("kind"), { small: true, lowZoomPoint: { zoom: [6, 11], radius: 0.8, opacity: 0.9, stroke: 0.4 } })],
+    cats: [cat("an_post", POST_COLORS.an_post, POST_KIND.an_post), cat("other", POST_COLORS.other, POST_KIND.other)],
+    title: { props: ["name"], fallback: l3("郵局", "Post office", "郵便局") },
+    fields: [
+      { prop: "kind", label: l3("類型", "Kind", "種類"), map: POST_KIND },
+      { prop: "operator", label: l3("營運者", "Operator", "運営者") },
+      { prop: "brand", label: l3("品牌", "Brand", "ブランド") },
+      { prop: "opening_hours", label: l3("營業時間（OSM 原文）", "Opening hours (OSM)", "営業時間（OSM）"), kind: "code" },
+      { prop: "osm_id", label: l3("OSM 編號", "OSM id", "OSM ID"), kind: "code" },
+      ...PLACE,
+    ],
+    legendNotes: [
+      l3("OpenStreetMap 志工標註的郵局 814 處（愛爾蘭共和國；北愛與英國郵局已剔除）：An Post 782、其他 32；只有名稱、營運者、品牌與營業時間，沒有電話、網站、地址", "814 post offices tagged by OpenStreetMap volunteers (Republic of Ireland; Northern Ireland and UK post offices removed): 782 An Post, 32 other; only name, operator, brand and opening hours, no phone, website or address", "OpenStreetMap のボランティアが付与した郵便局 814（アイルランド共和国。北アイルランドと英国の郵便局は除外）：An Post 782、その他 32。名称・運営者・ブランド・営業時間のみで、電話・ウェブサイト・住所はない"),
+      l3("An Post 官方清單只有沒有授權的社群 CSV，所以改用 OSM（ODbL）；OSM 沒標的郵局不會出現，也不代表仍在營業", "The An Post list exists only as an unlicensed community CSV, so OSM (ODbL) is used; post offices not mapped in OSM do not appear, and a mapped one is not necessarily still open", "An Post の公式一覧はライセンスのない有志 CSV しかないため OSM（ODbL）を使用。OSM に載っていない郵便局は表示されず、載っていても営業中とは限らない"),
+    ],
+    popupNotes: [missing("name", "名稱", "Name", "名称"), missing("opening_hours", "營業時間", "Opening hours", "営業時間"), noLa],
+    sourceOrg: "OpenStreetMap contributors", sourceUrl: "https://www.openstreetmap.org/copyright", license: ODBL_L, fetchedAt: AT, opacity: 0.85, loading: loading("郵局", "post offices", "郵便局"),
   },
 ];
 

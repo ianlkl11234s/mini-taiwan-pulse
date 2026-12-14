@@ -79,4 +79,6 @@ export type IePopupType =
   | "ieFrsBenefitingAreas"
   | "ieDrainageDistricts"
   | "ieHeritageTrees"
-  | "ieSportsClubs";
+  | "ieSportsClubs"
+  | "ieUasZones"
+  | "iePostOfficesOsm";

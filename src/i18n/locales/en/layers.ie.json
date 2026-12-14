@@ -108,5 +108,7 @@
   "layer.ieFrsBenefitingAreas": "Flood Relief Scheme Benefiting Areas",
   "layer.ieDrainageDistricts": "Drainage District Channels & Embankments",
   "layer.ieHeritageTrees": "Heritage Trees",
-  "layer.ieSportsClubs": "Sports Clubs"
+  "layer.ieSportsClubs": "Sports Clubs",
+  "layer.ieUasZones": "UAS Geographical Zones (drone airspace)",
+  "layer.iePostOfficesOsm": "Post Offices (OSM)"
 }

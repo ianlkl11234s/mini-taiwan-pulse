@@ -18,13 +18,13 @@
   ]
  },
  "summary": {
-  "layerKeys": 2793,
+  "layerKeys": 2795,
   "overlayConfigs": 609,
   "runtimeSublayers": 1199,
   "byResolution": {
    "runtime": 499,
    "static-scan": 354,
-   "unresolved": 968,
+   "unresolved": 970,
    "shared-renderer": 972
   },
   "byGeometry": {
@@ -39,15 +39,15 @@
    "point/label": 8
   },
   "unresolvedReasons": {
-   "無 hook／factory（App 掛載或尚無實作）": 934,
+   "無 hook／factory（App 掛載或尚無實作）": 936,
    "有渲染檔但無 paint 字面值": 23,
    "Three.js／WebGL CustomLayer": 11
   },
-  "legendEntries": 2542,
+  "legendEntries": 2544,
   "legendTypes": {
-   "square-swatch": 339,
+   "square-swatch": 340,
    "svg-icon": 155,
-   "dot-swatch": 700,
+   "dot-swatch": 701,
    "gradient+dot-swatch": 94,
    "dot-swatch+hatch(missing)": 3,
    "dot-swatch+square-swatch+hatch(missing)": 2,
@@ -79,7 +79,7 @@
    "gradient+size+dot-swatch+square-swatch+line-swatch": 1
   },
   "legendResolution": {
-   "ssr": 1527,
+   "ssr": 1529,
    "static": 1015
   },
   "legendsWithIssues": 171,
@@ -1418,6 +1418,7 @@
   {"id":"iePeatSoils","members":["iePeatSoils"],"components":["IeDataLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"square-swatch","features":{"dot":0,"square":5,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["12x10"],"swatchColorCount":5,"paintComparable":false},
   {"id":"iePlaceNames","members":["iePlaceNames"],"components":["IeDataLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":3,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":3,"paintComparable":false},
   {"id":"iePlanningApplications","members":["iePlanningApplications"],"components":["IeDataLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":6,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":6,"paintComparable":false},
+  {"id":"iePostOfficesOsm","members":["iePostOfficesOsm"],"components":["PhSpecLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":2,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":2,"paintComparable":false},
   {"id":"iePowerLines","members":["iePowerLines"],"components":["IeDataLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"svg-icon","features":{"dot":0,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":6,"sizeSeries":false},"fontSizes":[9,10],"swatchColorCount":6,"paintComparable":false},
   {"id":"iePowerPlants","members":["iePowerPlants"],"components":["IeDataLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":5,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":5,"paintComparable":false},
   {"id":"iePrisons","members":["iePrisons"],"components":["IeDataLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":1,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":1,"paintComparable":false},
@@ -1444,6 +1445,7 @@
   {"id":"ieSubstations","members":["ieSubstations"],"components":["IeDataLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":6,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":6,"paintComparable":false},
   {"id":"ieTrafficCounters","members":["ieTrafficCounters"],"components":["IeDataLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":3,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":3,"paintComparable":false},
   {"id":"ieTransitStops","members":["ieTransitStops"],"components":["IeDataLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":3,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":3,"paintComparable":false},
+  {"id":"ieUasZones","members":["ieUasZones"],"components":["PhSpecLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"square-swatch","features":{"dot":0,"square":3,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["12x10"],"swatchColorCount":3,"paintComparable":false},
   {"id":"ieWasteFacilities","members":["ieWasteFacilities"],"components":["IeDataLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"square-swatch","features":{"dot":0,"square":9,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["12x10"],"swatchColorCount":9,"paintComparable":false},
   {"id":"ieWaterMonitoring","members":["ieWaterMonitoring"],"components":["IeDataLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":6,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":6,"paintComparable":false},
   {"id":"ieWildAtlanticWay","members":["ieWildAtlanticWay"],"components":["IeDataLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"svg-icon","features":{"dot":0,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":1,"sizeSeries":false},"fontSizes":[9,10],"swatchColorCount":1,"paintComparable":false},
@@ -4054,6 +4056,7 @@
   "iePeatSoils": {"label":"泥炭土壤圖（TCD 2024） Peat Soils Map (TCD 2024)","theme":"農業","dataClass":"D","color":"#a78bfa","legend":"iePeatSoils","legendType":"square-swatch","popup":"iePeatSoils","params":{"opacity":{"name":"iePeatSoilsOpacity","default":0.7,"min":0.1,"max":1},"controls":2},"hooks":["useIePeatSoilsLayer"],"siblings":[],"resolution":"unresolved","unresolvedReason":"hook 名無對應 export（Host 直接呼叫 factory），且 src/map 無引用本 key 的檔","evidence":[],"geometry":[],"render":["unknown"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "iePlaceNames": {"label":"地名 Place Names","theme":"底圖","dataClass":"D","color":"#f59e0b","legend":"iePlaceNames","legendType":"dot-swatch","popup":"iePlaceNames","params":{"opacity":{"name":"iePlaceNamesOpacity","default":0.75,"min":0.1,"max":1},"size":{"name":"iePlaceNamesScale","default":1,"min":0.3,"max":3},"controls":3},"hooks":["useIePlaceNamesLayer"],"siblings":[],"resolution":"unresolved","unresolvedReason":"hook 名無對應 export（Host 直接呼叫 factory），且 src/map 無引用本 key 的檔","evidence":[],"geometry":[],"render":["unknown"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "iePlanningApplications": {"label":"規劃申請案 Planning Applications","theme":"底圖","dataClass":"D","color":"#4ade80","legend":"iePlanningApplications","legendType":"dot-swatch","popup":"iePlanningApplications","params":{"opacity":{"name":"iePlanningApplicationsOpacity","default":0.6,"min":0.1,"max":1},"size":{"name":"iePlanningApplicationsScale","default":1,"min":0.3,"max":3},"controls":4},"hooks":["useIePlanningApplicationsLayer"],"siblings":[],"resolution":"unresolved","unresolvedReason":"hook 名無對應 export（Host 直接呼叫 factory），且 src/map 無引用本 key 的檔","evidence":[],"geometry":[],"render":["unknown"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
+  "iePostOfficesOsm": {"label":"郵局（OSM） Post Offices (OSM)","theme":"基礎建設","dataClass":"D","color":"#15803d","legend":"iePostOfficesOsm","legendType":"dot-swatch","popup":"iePostOfficesOsm","params":{"opacity":{"name":"iePostOfficesOsmOpacity","default":0.85,"min":0.1,"max":1},"size":{"name":"iePostOfficesOsmScale","default":1,"min":0.3,"max":3},"controls":3},"hooks":["useIePostOfficesOsmLayer"],"siblings":[],"resolution":"unresolved","unresolvedReason":"hook 名無對應 export（Host 直接呼叫 factory），且 src/map 無引用本 key 的檔","evidence":[],"geometry":[],"render":["unknown"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "iePowerLines": {"label":"輸電線 Power Lines","theme":"能源","dataClass":"D","color":"#f59e0b","legend":"iePowerLines","legendType":"svg-icon","popup":"iePowerLines","params":{"opacity":{"name":"iePowerLinesOpacity","default":0.85,"min":0.1,"max":1},"controls":2},"hooks":["useIePowerLinesLayer"],"siblings":[],"resolution":"unresolved","unresolvedReason":"hook 名無對應 export（Host 直接呼叫 factory），且 src/map 無引用本 key 的檔","evidence":[],"geometry":[],"render":["unknown"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "iePowerPlants": {"label":"電廠與能源業設施 Power Plants & Energy Facilities","theme":"能源","dataClass":"D","color":"#ef4444","legend":"iePowerPlants","legendType":"dot-swatch","popup":"iePowerPlants","params":{"opacity":{"name":"iePowerPlantsOpacity","default":0.85,"min":0.1,"max":1},"size":{"name":"iePowerPlantsScale","default":1,"min":0.3,"max":3},"controls":3},"hooks":["useIePowerPlantsLayer"],"siblings":[],"resolution":"unresolved","unresolvedReason":"hook 名無對應 export（Host 直接呼叫 factory），且 src/map 無引用本 key 的檔","evidence":[],"geometry":[],"render":["unknown"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "iePrisons": {"label":"監獄 Prisons","theme":"執法治安","dataClass":"D","color":"#f472b6","legend":"iePrisons","legendType":"dot-swatch","popup":"iePrisons","params":{"opacity":{"name":"iePrisonsOpacity","default":0.85,"min":0.1,"max":1},"size":{"name":"iePrisonsScale","default":1,"min":0.3,"max":3},"controls":2},"hooks":["useIePrisonsLayer"],"siblings":[],"resolution":"unresolved","unresolvedReason":"hook 名無對應 export（Host 直接呼叫 factory），且 src/map 無引用本 key 的檔","evidence":[],"geometry":[],"render":["unknown"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
@@ -4080,6 +4083,7 @@
   "ieSubstations": {"label":"變電站 Substations","theme":"能源","dataClass":"D","color":"#facc15","legend":"ieSubstations","legendType":"dot-swatch","popup":"ieSubstations","params":{"opacity":{"name":"ieSubstationsOpacity","default":0.8,"min":0.1,"max":1},"size":{"name":"ieSubstationsScale","default":1,"min":0.3,"max":3},"controls":3},"hooks":["useIeSubstationsLayer"],"siblings":[],"resolution":"unresolved","unresolvedReason":"hook 名無對應 export（Host 直接呼叫 factory），且 src/map 無引用本 key 的檔","evidence":[],"geometry":[],"render":["unknown"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "ieTrafficCounters": {"label":"交通量計數站 Traffic Counters","theme":"交通","dataClass":"D","color":"#f472b6","legend":"ieTrafficCounters","legendType":"dot-swatch","popup":"ieTrafficCounters","params":{"opacity":{"name":"ieTrafficCountersOpacity","default":0.85,"min":0.1,"max":1},"size":{"name":"ieTrafficCountersScale","default":1,"min":0.3,"max":3},"controls":3},"hooks":["useIeTrafficCountersLayer"],"siblings":[],"resolution":"unresolved","unresolvedReason":"hook 名無對應 export（Host 直接呼叫 factory），且 src/map 無引用本 key 的檔","evidence":[],"geometry":[],"render":["unknown"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "ieTransitStops": {"label":"大眾運輸站牌 Public Transport Stops","theme":"交通","dataClass":"D","color":"#38bdf8","legend":"ieTransitStops","legendType":"dot-swatch","popup":"ieTransitStops","params":{"opacity":{"name":"ieTransitStopsOpacity","default":0.75,"min":0.1,"max":1},"size":{"name":"ieTransitStopsScale","default":1,"min":0.3,"max":3},"controls":4},"hooks":["useIeTransitStopsLayer"],"siblings":[],"resolution":"unresolved","unresolvedReason":"hook 名無對應 export（Host 直接呼叫 factory），且 src/map 無引用本 key 的檔","evidence":[],"geometry":[],"render":["unknown"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
+  "ieUasZones": {"label":"無人機空域限制 UAS Geographical Zones","theme":"交通","dataClass":"D","color":"#e5484d","legend":"ieUasZones","legendType":"square-swatch","popup":"ieUasZones","params":{"opacity":{"name":"ieUasZonesOpacity","default":0.8,"min":0.1,"max":1},"controls":2},"hooks":["useIeUasZonesLayer"],"siblings":[],"resolution":"unresolved","unresolvedReason":"hook 名無對應 export（Host 直接呼叫 factory），且 src/map 無引用本 key 的檔","evidence":[],"geometry":[],"render":["unknown"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "ieWasteFacilities": {"label":"廢棄物許可設施 Licensed Waste Facilities","theme":"廢棄物","dataClass":"D","color":"#f59e0b","legend":"ieWasteFacilities","legendType":"square-swatch","popup":"ieWasteFacilities","params":{"opacity":{"name":"ieWasteFacilitiesOpacity","default":0.7,"min":0.1,"max":1},"size":{"name":"ieWasteFacilitiesScale","default":1,"min":0.3,"max":3},"controls":4},"hooks":["useIeWasteFacilitiesLayer"],"siblings":[],"resolution":"unresolved","unresolvedReason":"hook 名無對應 export（Host 直接呼叫 factory），且 src/map 無引用本 key 的檔","evidence":[],"geometry":[],"render":["unknown"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "ieWaterMonitoring": {"label":"水質監測站與污水處理廠 Water Monitoring Stations & Waste Water Plants","theme":"水資源","dataClass":"D","color":"#38bdf8","legend":"ieWaterMonitoring","legendType":"dot-swatch","popup":"ieWaterMonitoring","params":{"opacity":{"name":"ieWaterMonitoringOpacity","default":0.75,"min":0.1,"max":1},"size":{"name":"ieWaterMonitoringScale","default":1,"min":0.3,"max":3},"controls":4},"hooks":["useIeWaterMonitoringLayer"],"siblings":[],"resolution":"unresolved","unresolvedReason":"hook 名無對應 export（Host 直接呼叫 factory），且 src/map 無引用本 key 的檔","evidence":[],"geometry":[],"render":["unknown"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "ieWildAtlanticWay": {"label":"Wild Atlantic Way 觀光路線 Wild Atlantic Way","theme":"觀光","dataClass":"D","color":"#f59e0b","legend":"ieWildAtlanticWay","legendType":"svg-icon","popup":"ieWildAtlanticWay","params":{"opacity":{"name":"ieWildAtlanticWayOpacity","default":0.85,"min":0.1,"max":1},"controls":1},"hooks":["useIeWildAtlanticWayLayer"],"siblings":[],"resolution":"unresolved","unresolvedReason":"hook 名無對應 export（Host 直接呼叫 factory），且 src/map 無引用本 key 的檔","evidence":[],"geometry":[],"render":["unknown"],"ironRules":{"opacity":true,"legend":true,"popup":true}},

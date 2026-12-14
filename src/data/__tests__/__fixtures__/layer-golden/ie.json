@@ -1,5 +1,5 @@
 {
-  "count": 110,
+  "count": 112,
   "gisLayers": {
     "ieActivityLocations": {
       "layers": [
@@ -305,6 +305,12 @@
       ],
       "type": "iePlanningApplications"
     },
+    "iePostOfficesOsm": {
+      "layers": [
+        "ie-post-offices-osm-circle"
+      ],
+      "type": "iePostOfficesOsm"
+    },
     "iePowerLines": {
       "layers": [
         "ie-power-lines-line"
@@ -464,6 +470,12 @@
         "ie-transit-stops-circle"
       ],
       "type": "ieTransitStops"
+    },
+    "ieUasZones": {
+      "layers": [
+        "ie-uas-zones-fill"
+      ],
+      "type": "ieUasZones"
     },
     "ieWasteFacilities": {
       "layers": [
@@ -3588,6 +3600,44 @@
         "valueText": "1.0"
       }
     ],
+    "iePostOfficesOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "An Post 郵局",
+            "value": "an_post"
+          },
+          {
+            "label": "其他（私營郵件服務、校園郵局等）",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "an_post",
+          "other"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "iePowerLines": [
       {
         "label": "類別",
@@ -5109,6 +5159,40 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "ieUasZones": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "需取得授權才能飛",
+            "value": "REQ_AUTHORIZATION"
+          },
+          {
+            "label": "有條件（模型飛機俱樂部豁免區）",
+            "value": "CONDITIONAL"
+          },
+          {
+            "label": "無限制（機場安全資訊區）",
+            "value": "NO_RESTRICTION"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "REQ_AUTHORIZATION",
+          "CONDITIONAL",
+          "NO_RESTRICTION"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
       }
     ],
     "ieWasteFacilities": [

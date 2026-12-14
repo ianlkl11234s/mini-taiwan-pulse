@@ -5629,6 +5629,13 @@
   ]
  },
  {
+  "key": "iePostOfficesOsm",
+  "country": "IE",
+  "datasets": [
+   "ie_post_offices_osm"
+  ]
+ },
+ {
   "key": "iePowerLines",
   "country": "IE",
   "datasets": [
@@ -5808,6 +5815,13 @@
   "country": "IE",
   "datasets": [
    "ie_transit_stops"
+  ]
+ },
+ {
+  "key": "ieUasZones",
+  "country": "IE",
+  "datasets": [
+   "ie_uas_zones"
   ]
  },
  {
