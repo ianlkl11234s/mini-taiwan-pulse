@@ -13,7 +13,7 @@ import { useTerritoryText } from "./territoryText";
 import {
   availableAtRes, buildColorScale, isTownValue, colorsForBreaks, coverageText, displayUnit, gradeThresholds, GRADES, INDUSTRY_SPEC_KEY, INDUSTRY_TOP_KEY, isFraction, isMeters, levelOf, linearFraction, natureOf,
   territoryLang,
-  noneFill, RESOURCE_COMPOSITION_KEY, TERRITORY_RESOLUTIONS, zoomHint, ZERO_SPLIT_EPS,
+  noneFill, RESOURCE_COMPOSITION_KEY, TRANSIT_LEVEL_KEY, TERRITORY_RESOLUTIONS, zoomHint, ZERO_SPLIT_EPS,
   type TerritoryAttribute, type TerritoryLevel,
 } from "./territoryAttributes";
 import { useTerritory } from "./territoryStore";
@@ -91,7 +91,7 @@ function TerritoryLegend({ attr, isDark, level, fixed, cardOpen }: { attr: Terri
     );
   } else if (scale.type === "categories") {
     const label = (value: string, fallback: string) => (attr.kind === "flag" ? (value === "1" ? T.flagYes : T.flagNo)
-      : attr.key === "unit_type" ? T.unitType(value) ?? fallback : fallback);
+      : attr.key === "unit_type" ? T.unitType(value) ?? fallback : attr.key === TRANSIT_LEVEL_KEY ? T.transitLevel(value) ?? fallback : fallback);
     const noneLabel = attr.key === INDUSTRY_TOP_KEY ? T.legendNoneIndustry : attr.key === INDUSTRY_SPEC_KEY ? T.legendNoneSpec : attr.key === RESOURCE_COMPOSITION_KEY ? T.legendNoneResource : null;
     const total = Array.isArray(attr.categories) ? attr.categories.length : 0;
     body = (
@@ -99,10 +99,12 @@ function TerritoryLegend({ attr, isDark, level, fixed, cardOpen }: { attr: Terri
         {scale.groups
           ? scale.groups.map((g) => <LegendRow key={g.id} swatch={<SwatchSquare color={g.color} />}>{T.industryGroup(g.id)}</LegendRow>)
           : scale.entries.map((e) => <LegendRow key={e.value} swatch={<SwatchSquare color={e.color} />}>{label(e.value, e.label)}</LegendRow>)}
-        {!scale.groups && total > scale.entries.length && <LegendRow swatch={<SwatchSquare color={scale.otherColor} />}>{T.legendOther}</LegendRow>}
+        {!scale.groups && attr.key !== TRANSIT_LEVEL_KEY && total > scale.entries.length && <LegendRow swatch={<SwatchSquare color={scale.otherColor} />}>{T.legendOther}</LegendRow>}
+        {attr.key === TRANSIT_LEVEL_KEY && <LegendRow swatch={<SwatchHatch />}>{T.transitLevel("unk")}</LegendRow>}
         {noneLabel && <LegendRow swatch={<SwatchSquare color={noneFill(isDark)} />}>{noneLabel}</LegendRow>}
-        {hatchRow}
-        {attr.kind !== "flag" && <LegendNote>{attr.key === INDUSTRY_SPEC_KEY ? T.legendSpecClass : T.legendTopClass}{scale.groups ? `；${T.legendIndustryGroups}` : ""}{attr.key === RESOURCE_COMPOSITION_KEY ? `；${T.resourceOverlap}` : attr.key === "unit_type" ? `；${T.unitTypeNote}` : ""}</LegendNote>}
+        {attr.key !== TRANSIT_LEVEL_KEY && hatchRow}
+        {attr.key === TRANSIT_LEVEL_KEY && <LegendNote>{T.legendTransitNote}</LegendNote>}
+        {attr.kind !== "flag" && attr.key !== TRANSIT_LEVEL_KEY && <LegendNote>{attr.key === INDUSTRY_SPEC_KEY ? T.legendSpecClass : T.legendTopClass}{scale.groups ? `；${T.legendIndustryGroups}` : ""}{attr.key === RESOURCE_COMPOSITION_KEY ? `；${T.resourceOverlap}` : attr.key === "unit_type" ? `；${T.unitTypeNote}` : ""}</LegendNote>}
       </div>
     );
   } else {

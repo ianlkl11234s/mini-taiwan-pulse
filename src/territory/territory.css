@@ -14,9 +14,11 @@
 
 /* 大類圖示格：5 欄（10 個大類排 5×2），有資料的大類才出現 */
 .territory-igrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space-xs); }
+/* 英日文的大類名比中文長（Resources、Amenities、Local conditions）：改 4 欄，字不會被擠斷 */
+.territory-igrid[data-wide="true"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .territory-ic {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-  height: 48px; padding: 0 2px;
+  min-height: 48px; padding: 3px 2px; text-align: center;
   border: 1px solid var(--control-border); border-radius: var(--radius-md);
   background: var(--control-bg); color: var(--lpc-text);
   font: var(--font-weight-regular) var(--font-sm) / 1.2 var(--font-cjk);

@@ -120,6 +120,13 @@ export function territoryText(t: LocaleSnapshot["t"]) {
     statePriceFromCounty: t("territory.statePriceFromCounty"),
     stateRentFromCounty: t("territory.stateRentFromCounty"),
     statePowerLocUncertain: t("territory.statePowerLocUncertain"),
+    stateTransitLowRegistry: t("territory.stateTransitLowRegistry"),
+    stateCareNone: t("territory.stateCareNone"),
+    /** 公共運輸班次等級（格心類別）的白話；其他值回 null */
+    transitLevel: (v: unknown): string | null =>
+      v === "hi" ? t("territory.transitLevel.hi") : v === "lo" ? t("territory.transitLevel.lo")
+        : v === "none" ? t("territory.transitLevel.none") : v === "unk" ? t("territory.transitLevel.unk") : null,
+    legendTransitNote: t("territory.legendTransitNote"),
     stateGradeLabel: t("territory.stateGradeLabel"),
     stateGradeLine: (grade: string, score: string, beat: string) => t("territory.stateGradeLine", { grade, score, beat }),
     /** 狀態大類各家族的來源行（英日文用；中文用資料的 source_label） */
@@ -220,6 +227,8 @@ const STATE_SOURCE_KEYS: Record<StateFamilyId, StaticMessageKey> = {
   jobs: "territory.stateSource.jobs",
   shelter: "territory.stateSource.shelter",
   power: "territory.stateSource.power",
+  care: "territory.stateSource.care",
+  transit: "territory.stateSource.transit",
 };
 
 /** 格子大小選項 → 介面字 key（寫全名，localeParity 才找得到有人用） */

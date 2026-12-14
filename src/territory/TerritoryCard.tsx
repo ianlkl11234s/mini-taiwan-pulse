@@ -14,7 +14,7 @@ import { beatCaption, eyebrowText, useTerritoryText, type TerritoryText } from "
 import {
   attrFormula, attrHint, attrShortName, availableAtRes, borrowedFromRes, buildColorScale, isStateMain, stateFamilyOf, stateScoreField, townValueTag, industryGroupOf, dominantResource, formatAttrValue, gradeColor, gradeStateOf, gradeThresholds, groupItems,
   groupsWithData, INDUSTRY_SPEC_KEY, SCORE_KEYS, isScoreKey, levelFormula, levelNote, levelOf, natureOf, noneFill, RESOURCE_COMPOSITION_KEY, scoreFieldFor, SPEC_DETAIL_KEYS,
-  territoryLang, unavailableReason,
+  territoryLang, TRANSIT_LEVEL_KEY, unavailableReason,
   type GradeState, type TerritoryLang, type RankScope, type ScoreKey, type TerritoryAttribute, type TerritoryLevel, type TerritoryMode, type TerritoryRes,
 } from "./territoryAttributes";
 import { territoryStore, useTerritory } from "./territoryStore";
@@ -267,8 +267,9 @@ function StateBlock({ attr: a, parts, props, level, mode, rankScope, area, isDar
       )}
       {hasValue && a.key === "st_pir_std" && a.higher_is === "worse" && <SmallNote text={T.legendFewerBetter} />}
       {/* 輔助數字不跟主值走：主值未涵蓋時（金門的發電÷用電）用電量仍有值，各列自己寫值或未涵蓋 */}
+      {hasValue && a.key === "st_care_beds_per100" && Number(props[a.key]) === 0 && <SmallNote text={T.stateCareNone} />}
       {here && parts.map((p) => (p.kind === "flag"
-        ? (Number(props[p.key]) === 1 && present(props[p.key]) ? <SmallNote key={p.key} text={T.statePowerLocUncertain} warnColor={isDark ? COLORS.statusWarn : LIGHT.statusWarn} /> : null)
+        ? (Number(props[p.key]) === 1 && present(props[p.key]) ? <SmallNote key={p.key} text={p.key === "st_transit_low_registry" ? T.stateTransitLowRegistry : T.statePowerLocUncertain} warnColor={isDark ? COLORS.statusWarn : LIGHT.statusWarn} /> : null)
         : <AuxRow key={p.key} attr={p} props={props} level={level} formatNumber={formatNumber} lang={lang} />))}
       {notes.map((n) => <SmallNote key={n} text={n} />)}
       {formula && (
@@ -367,7 +368,7 @@ function ValueRow({ attr: a, props, level, mode, formatNumber }: {
   const here = availableAtRes(a, level);
   const reason = unavailableReason(a, level);
   const hint = attrHint(a, level, lang);
-  const shown = here ? formatAttrValue(a, props[a.key], formatNumber, { lang, yes: T.flagYes, no: T.flagNo }) : null;
+  const shown = here ? (a.key === TRANSIT_LEVEL_KEY && present(props[a.key]) ? T.transitLevel(props[a.key]) : formatAttrValue(a, props[a.key], formatNumber, { lang, yes: T.flagYes, no: T.flagNo })) : null;
   const borrowed = borrowedFromRes(props, a.key);
   const tag = shown ? townValueTag(a, mode, props) : null;
   return (
