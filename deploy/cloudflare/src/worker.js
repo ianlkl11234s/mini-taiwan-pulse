@@ -45,6 +45,7 @@ const DATA_ONLY = { water_resources: null, agriculture: null, business_registry:
   'address-index': null };
 // ^~ 前綴：不受 L893 副檔名正則影響
 const CARET = ['/climate/', '/network_structures/', '/global-maritime/', '/jp-heights/', '/jp-medical/', '/flight-trails/', '/blog/', '/card/', '/lab/', '/assets/', '/api/research/v1/', '/.private-allen'];
+const INTERNAL_PAGES = ['/tools/', '/three-showcase', '/statistics-accessibility-review'];
 // 短效指標檔：先 R2、再 dist（例如 /public_life/manifest.json 在 dist），都沒有回 404
 const SHORT_LIVED = [/manifest[^/]*\.json$/i, /_current\.[^/]+$/i, /^\/jp-heights\/catalog\.json$/];
 
@@ -134,6 +135,9 @@ export default {
 
     // L32 dotfile（含 /.well-known、/.private-allen）
     if (path.includes('/.')) return notFound();
+
+    // 內部工具頁（設計系統、3D 元件展示、教育可達性試算）只給本機開發用，正式站一律 404；規則同 nginx.conf
+    if (path === '/tools' || INTERNAL_PAGES.some((p) => path.startsWith(p))) return notFound();
 
     // /api/*：research-gateway 與私有 sidecar 只能轉回正式站
     if (path.startsWith('/api/')) return fromOrigin(req, env, url);

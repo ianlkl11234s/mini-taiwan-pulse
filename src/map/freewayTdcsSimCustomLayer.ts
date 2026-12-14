@@ -1,5 +1,6 @@
 import type { CustomLayerInterface, Map as MapboxMap } from "mapbox-gl";
 import { FreewayTdcsSimScene } from "../three/FreewayTdcsSimScene";
+import { isDebugMode } from "../lib/debugFlag";
 import { timeStore } from "../state/timeStore";
 import { subscribeTimeRepaint } from "./customLayer";
 import {
@@ -44,7 +45,7 @@ interface DebugFlags {
   __freewayTdcsHeight?: { ms: number; exag: number; ground: number; bridge: number; tunnel: number };
   __freewayTdcsPerf?: { fps: number; active: number; zoom: number; near: boolean; pieces: number; chunkMs: number; maxFrameMs: number; syncBuilds: number; prebuilt: number };
 }
-const dbg = (): DebugFlags => (typeof window !== "undefined" ? (window as unknown as DebugFlags) : {});
+const dbg = (): DebugFlags | null => (isDebugMode() && typeof window !== "undefined" ? (window as unknown as DebugFlags) : null);
 
 function zoomPx(z: number): number {
   return z < 11 ? 2.5 : z < 12.5 ? 3 : z < 14 ? 4 : z < 15.5 ? 5.5 : 7;
@@ -149,7 +150,8 @@ export function createFreewayTdcsSimLayer(opts: FreewayTdcsSimLayerOptions): Cus
       }
     }
     heightExag = exag; heightAt = performance.now();
-    dbg().__freewayTdcsHeight = { ms: Math.round(heightAt - t0), exag, ground: nG, bridge: nB, tunnel: nT };
+    const heightDbg = dbg();
+    if (heightDbg) heightDbg.__freewayTdcsHeight = { ms: Math.round(heightAt - t0), exag, ground: nG, bridge: nB, tunnel: nT };
     scene.setHeights(H);
   };
   const scheduleHeights = (delay: number) => {
@@ -207,8 +209,8 @@ export function createFreewayTdcsSimLayer(opts: FreewayTdcsSimLayerOptions): Cus
         // 隧道：開 3D 地形時車照畫，靠深度測試讓山體擋住（實測 Mapbox v3 custom layer 與地形共用深度）；
         // 沒開地形（平面）時沒有東西可擋，照原型進洞口就不畫
         const flags = dbg();
-        const showTun = exag > 0 || !!flags.__freewayTdcsShowTunnel;
-        scene.setDebug(!flags.__freewayTdcsNoDepth, showTun);
+        const showTun = exag > 0 || !!flags?.__freewayTdcsShowTunnel;
+        scene.setDebug(!flags?.__freewayTdcsNoDepth, showTun);
 
         const o: ChunkOpts = { trail: Math.round(opts.getTrail()), vtMask: opts.getVtMask() };
         const nChunks = Math.ceil((D.winEnd - D.winStart) / FREEWAY_TDCS_CHUNK_S);
@@ -272,10 +274,13 @@ export function createFreewayTdcsSimLayer(opts: FreewayTdcsSimLayerOptions): Cus
         if (now - fpsT > 1000) {
           const fps = Math.round((frames * 1000) / (now - fpsT) * 10) / 10;
           setFreewayTdcsStatus({ active: n, fps });
-          dbg().__freewayTdcsPerf = {
-            fps, active: n, zoom: Math.round(zoom * 10) / 10, near, pieces: ch.pieceCount,
-            chunkMs: Math.round(ch.buildMs), maxFrameMs: Math.round(maxFrameMs), syncBuilds, prebuilt,
-          };
+          const perfDbg = dbg();
+          if (perfDbg) {
+            perfDbg.__freewayTdcsPerf = {
+              fps, active: n, zoom: Math.round(zoom * 10) / 10, near, pieces: ch.pieceCount,
+              chunkMs: Math.round(ch.buildMs), maxFrameMs: Math.round(maxFrameMs), syncBuilds, prebuilt,
+            };
+          }
           frames = 0; fpsT = now; maxFrameMs = 0;
         }
       } catch (error) {

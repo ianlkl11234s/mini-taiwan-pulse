@@ -11,7 +11,7 @@ const DEPLOY_URL = "./police_justice/immigration_offices/immigration_offices_202
 const CDN_URL = "https://data.example/layers/v1/assets/immigration_offices/abc.geojson";
 
 // 索引狀態由測試控制：false＝尚未就緒（走部署時版本），true＝就緒（走 CDN）
-const indexState = vi.hoisted(() => ({ ready: false }));
+const indexState = vi.hoisted(() => ({ ready: false, smallEntry: false }));
 
 vi.mock("../../data/layerAssetIndex", async (importActual) => {
   const actual = await importActual<typeof import("../../data/layerAssetIndex")>();
@@ -22,12 +22,13 @@ vi.mock("../../data/layerAssetIndex", async (importActual) => {
           url: CDN_URL,
           source: "cdn",
           // 大於 5 MB 不驗 sha256，讓測試只關注來源切換
-          entry: { asset_id: "immigration_offices", kind: "geojson", path: "assets/x.geojson", sha256: "0".repeat(64), bytes: 6 * 1024 * 1024 },
+          entry: { asset_id: "immigration_offices", kind: "geojson", path: "assets/x.geojson", sha256: "0".repeat(64), bytes: indexState.smallEntry ? 10 : 6 * 1024 * 1024 },
         }
       : { url, source: "fallback", reason: "索引尚未載入" },
   };
 });
 
+const { getLayerAssetStatus, reportLayerAssetStatus } = await import("../../data/layerAssetIndex");
 const { hydrateOverlayIfNeeded, refreshFallbackHydratedOverlay, resetOverlayHydration } = await import("../overlayManager");
 
 const config = {
@@ -63,6 +64,8 @@ function stubFetch(blocked: string[]) {
 describe("refreshFallbackHydratedOverlay／hydrate：部署版與 R2 互相備援", () => {
   beforeEach(() => {
     indexState.ready = false;
+    indexState.smallEntry = false;
+    reportLayerAssetStatus("immigrationOffice", null);
     resetOverlayHydration();
     vi.spyOn(console, "warn").mockImplementation(() => {});
   });
@@ -144,5 +147,31 @@ describe("refreshFallbackHydratedOverlay／hydrate：部署版與 R2 互相備�
     stubFetch([]);
     await hydrateOverlayIfNeeded(map, config);
     expect(setData).toHaveBeenCalledTimes(1);
+  });
+
+  it("C：CDN 失敗改用部署版 → 資訊卡狀態為 fallback（不顯示索引版本）；CDN 成功則清除狀態", async () => {
+    indexState.ready = true;
+    stubFetch([CDN_URL]);
+    const { map, lastCount } = mockMap();
+    await hydrateOverlayIfNeeded(map, config);
+    expect(lastCount()).toBe(24);
+    expect(getLayerAssetStatus("immigrationOffice")?.kind).toBe("fallback");
+
+    // 之後 CDN 正常：重新 hydrate 以 CDN 為準，狀態清除
+    resetOverlayHydration();
+    stubFetch([]);
+    await hydrateOverlayIfNeeded(map, config);
+    expect(lastCount()).toBe(25);
+    expect(getLayerAssetStatus("immigrationOffice")).toBeNull();
+  });
+
+  it("C'：小檔 sha256／大小與索引不符 → 改用部署版並標 fallback（不顯示索引版本）", async () => {
+    indexState.ready = true;
+    indexState.smallEntry = true; // 條目 bytes=10，實際內容不符 → AssetVerifyError
+    stubFetch([]);
+    const { map, lastCount } = mockMap();
+    await hydrateOverlayIfNeeded(map, config);
+    expect(lastCount()).toBe(24);
+    expect(getLayerAssetStatus("immigrationOffice")?.kind).toBe("fallback");
   });
 });

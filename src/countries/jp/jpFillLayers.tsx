@@ -1,7 +1,7 @@
-// 日本補洞（2026-12-14）：同概念次要來源 9 層的 manifest、Host、圖例、popup、點擊登記。
+// 日本補洞（2026-12-14）：同概念次要來源 10 層的 manifest、Host、圖例、popup、點擊登記。
 // 規格、筆數與圖例文字在 jpFillSpecs.ts；津波、高潮兩張官方圖磚走 useJpGsiTerrainLayers.ts（外部 raster，無 popup）。
 import type { FC } from "react";
-import { Anchor, Bike, Bus, Construction, LandPlot, LampWallDown, Mountain, Ship, TriangleAlert, type LucideIcon } from "lucide-react";
+import { Anchor, Bike, Bus, BusFront, Construction, LandPlot, LampWallDown, Mountain, Ship, TriangleAlert, type LucideIcon } from "lucide-react";
 import type { LayerManifestEntry } from "../../data/layerManifest";
 import { layerName } from "../../data/layerManifest";
 import { phText, type L3, type PhLayerSpec } from "../../data/intlLayerShared";
@@ -27,6 +27,8 @@ const META: Record<JpFillKey, Meta> = {
     processing: "国土交通データプラットフォーム ipf0901（39 縣 GeoJSON）合併" },
   jpFerryOsm: { zh: "渡輪航線與碼頭（OSM）", alt: "Ferry Routes (OSM)", icon: Ship, theme: "交通", group: "路網", dataset: "jp_ferry_osm", topics: ["日本", "渡輪", "航線", "離島", "OSM"],
     processing: "Geofabrik PBF 的 route=ferry 線段與 amenity=ferry_terminal 節點；relation 與面未抽" },
+  jpBusRoutes: { zh: "巴士路線", alt: "Bus Routes", icon: BusFront, theme: "交通", group: "路網", dataset: "jp_bus_routes", topics: ["日本", "巴士", "公車", "路線", "社區巴士", "大眾運輸"],
+    processing: "国土数値情報 N07（2022 年度）353,453 段，以不分方向的相同線形合併，業者取聯集" },
   jpSharedBikes: { zh: "共享單車站", alt: "Bike Share", icon: Bike, theme: "交通", group: "場站", dataset: "jp_shared_bikes", topics: ["日本", "共享單車", "自行車", "HELLO CYCLING", "docomo"],
     processing: "ODPT 公開 GBFS station_information 兩家業者合併；地址與電話不輸出" },
   jpHighwayBusStops: { zh: "高速巴士站", alt: "Highway Bus Stops", icon: Bus, theme: "交通", group: "場站", dataset: "jp_highway_bus_stops", topics: ["日本", "高速巴士", "客運", "巴士站"],
@@ -90,6 +92,7 @@ export const JP_FILL_POINT_CLICKS: GisLayerEntry[] = [
   { layers: ["jp-shared-bikes-circle"], type: "jpSharedBikes" },
   { layers: ["jp-steep-slope-circle"], type: "jpSteepSlope" },
   { layers: ["jp-ferry-osm-circle", "jp-ferry-osm-line"], type: "jpFerryOsm" },
+  { layers: ["jp-bus-routes-line"], type: "jpBusRoutes" },
 ];
 /** 小面：排在自然公園、行政區等大面之前。急傾斜地在前（災害危險區域多半沿用同一範圍）。 */
 export const JP_FILL_AREA_CLICKS: GisLayerEntry[] = [

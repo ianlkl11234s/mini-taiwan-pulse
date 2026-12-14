@@ -1,4 +1,5 @@
 import { attachRegionalStatistics } from "./regionalStatisticsMap";
+import { isDebugMode } from "../lib/debugFlag";
 import { activeRightCountry, compareStore, leftMapVisibility, shownOnLeft } from "../state/compareStore";
 import { compareCircleReference, compareDotUnit } from "../state/compareStatistics";
 import { useEffect, useRef, useState } from "react";
@@ -463,9 +464,9 @@ export function MapView({ preset, styleUrl, pureBlack = false, flights, renderMo
     map.on("load", () => {
       mapRef.current = map;
       readyRef.current = true;
-      // debug handle：dev 一律暴露；production 帶 ?debug 才暴露
+      // debug handle：dev 一律暴露；production 明確帶 ?debug 才暴露
       // （給 E2E / 線上排障直接操作相機、查 source/layer 狀態用）
-      if (import.meta.env.DEV || window.location.search.includes("debug")) {
+      if (isDebugMode()) {
         (window as unknown as { __map?: mapboxgl.Map }).__map = map;
         // 週巡檢 A6 用：這個版本在首載後應常駐的 sourceId。
         // 巡檢腳本拿它跟 `map.getStyle().sources` 對帳，就能精確指出

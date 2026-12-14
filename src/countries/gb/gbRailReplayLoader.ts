@@ -5,7 +5,7 @@
  * 首次開啟才載入、包 fetchOwnerJson 的 loadingRegistry（CLAUDE.md §3）；結果快取在模組，popup 也從這裡讀。
  * 撤權（登出、換帳號）時 clearGbRailReplayCache() 清掉快取（由 hook 註冊 registerOwnerGateReset）。
  */
-import { fetchOwnerJson } from "../../lib/ownerData";
+import { fetchOwnerJson, ownerDataStatus } from "../../lib/ownerData";
 import { buildGbRailReplayData, type GbRailGeometry, type GbRailReplayData, type GbRailTripsFile } from "./gbRailReplay";
 
 /** 測試圖層只有這一天：不管時間軸日期，一律播這天（英國當地時分秒對應同一時刻）。 */
@@ -42,4 +42,6 @@ export function clearGbRailReplayCache(): void {
   generation += 1;
   cache = null;
   loaded = null;
+  ownerDataStatus.reset("gb-rail-replay-geometry");
+  ownerDataStatus.reset("gb-rail-replay-trips-20261121");
 }

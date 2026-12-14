@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "./supabase";
+import { clearAllLlmKeys } from "./keyVault";
+
+const RESEARCH_AUTH_STORAGE_KEY = "pulse-research-auth-v1";
 
 const ALLEN_CORAL_OWNER_ID = "c5c835be-fc6c-46bb-b4b7-cb5945f57e7d";
 
@@ -45,6 +48,10 @@ export async function signOut(): Promise<void> {
   sessionStorage.removeItem("allen-private-session-active");
   const { error } = await supabase.auth.signOut();
   if (error) throw error;
+  clearAllLlmKeys();
+  try {
+    if (typeof localStorage !== "undefined") localStorage.removeItem(RESEARCH_AUTH_STORAGE_KEY);
+  } catch { /* storage 不可用：略過 */ }
 }
 
 /**

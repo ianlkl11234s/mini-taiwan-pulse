@@ -1,4 +1,4 @@
-import { CN_ACCESS_DENIED_EVENT } from "./keys";
+import { CN_ACCESS_DENIED_EVENT, CN_ALL_LAYER_KEYS } from "./keys";
 import { useEffect, useState } from "react";
 import type { AnyLayer, Map as MapboxMap } from "mapbox-gl";
 import { hookFillPaint, hookLineLayout, hookLinePaint } from "../../map/lineFillSpec";
@@ -11,6 +11,7 @@ import { useUser } from "../../lib/auth";
 import { supabase } from "../../lib/supabase";
 import { cachedAccessProbe, isDefinitiveAccessStatus } from "../../lib/accessProbeCache";
 import { withLoading } from "../../lib/loadingRegistry";
+import { registerOwnerGateReset } from "../../lib/ownerGateRevoke";
 import {
   CN_ADMIN_COLOR, CN_ADMIN_LEVELS, CN_DENSITY_BREAKS, CN_DENSITY_FIELD, CN_NOT_COVERED_COLOR, CN_PLANT_STATUSES, CN_PLANT_STATUS_DEFAULT,
   asPhPart, asPhSpec, cnOutlineId, type CnAdminLevel, type CnLayerSpec, type CnOwnerAsset, type CnPart, type CnRasterSpec,
@@ -71,6 +72,7 @@ export function probeCnAccess(userId: string, token: string, fetchFn: typeof fet
   });
 }
 export function resetCnAccessProbe() { probes.clear(); }
+registerOwnerGateReset(CN_ALL_LAYER_KEYS, resetCnAccessProbe);
 
 async function cnAccessToken(expectedUserId: string): Promise<string> {
   const { data, error } = await supabase.auth.getSession();
@@ -90,7 +92,8 @@ export function useCnPrivateAccess(active: boolean): { allowed: boolean; userId:
   }, []);
   useEffect(() => {
     setVerified(null);
-    if (!user || !active) return;
+    if (!user) { resetCnAccessProbe(); return; }
+    if (!active) return;
     let cancelled = false;
     void withLoading("cn:private-access", "驗證中國私人圖層存取權", (async () => {
       const token = await cnAccessToken(user.id);
