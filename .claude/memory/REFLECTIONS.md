@@ -2670,3 +2670,26 @@ DATA_SCOPE（12 assets＋coverage＋privacy boundary）／PRINCIPLES（wrap-up v
 
 - INCIDENTS 2026-12-11、BACKLOG FIRE119-1 註記、本段；PROJECTS 已在 #1457、#1459 更新。
 
+## 2026-12-14 週清理、Codex 修正合併與部署
+
+### What worked
+
+- 疊了幾支舊分支的 PR，先在臨時 worktree 全部試合並跑一次全套測試，再依序合併；後面 4 支因此沒有再讓 main 變紅。
+- 新聞標註先用正式環境同樣的請求對切實測，找到真正被擋的 3 則再動手改，沒有停在「大概是內容審查」的推測。
+- 部署後去翻每輪存檔比對部署前後，確認新聞標註失敗在部署前就有。
+
+### What didn't
+
+- #1436 合併前沒看 CHANGELOG 條目落在哪一段，落進已發布的 v2.60.1，develop 紅燈。
+- 解衝突的迴圈用 `for f in $U`，zsh 不會依換行拆開變數，兩個檔名被當成一個，衝突標記進了 gis-agent-system master（#147 修掉）。
+- HiCloud 換檔時送出空檔（見 INCIDENTS）。
+
+### Next-time rules
+
+- 合併別人的舊分支前先跑 `npm run check:changelog`；PR 綠燈只代表它自己的基底。
+- 自動解衝突後、commit 前，一律 `git grep -nE '^(<<<<<<<|>>>>>>>)'` 確認為空。
+- 遠端換檔要有三道：來源檔非空、換檔後雜湊與 git 相符、看到下一輪真實排程成功。
+
+### Memory output
+
+- PROJECTS（國道首輪檢查、ASSET-3 結案）、BACKLOG（COL-VM-1、DEP-2、SEC-16）、INCIDENTS 2026-12-14、本段。
