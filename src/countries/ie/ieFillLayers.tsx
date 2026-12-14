@@ -32,7 +32,7 @@ const META: Record<IeFillKey, Meta> = {
   ieHeritageTrees: { zh: "老樹", alt: "Heritage Trees", icon: TreeDeciduous, theme: "林業", group: "點位", dataset: "ie_heritage_trees", topics: ["愛爾蘭", "老樹", "古木", "NBDC", "樹木"],
     processing: "NBDC 老樹 724 筆（EPSG:29903 轉 WGS84），剔除北愛 6 筆；不輸出調查者與確認者姓名" },
   ieUasZones: { zh: "無人機空域限制", alt: "UAS Geographical Zones", icon: Plane, theme: "交通", group: "空域限制", dataset: "ie_uas_zones", topics: ["愛爾蘭", "無人機", "空域", "IAA", "飛航限制"],
-    processing: "IAA UAS Geographical Zones 80 面（WGS84），請求時只取欄位白名單、聯絡人姓名／信箱／電話從未下載；剔除共和國範圍外 5 面，剩 75" },
+    processing: "IAA UAS Geographical Zones 80 面（WGS84），請求時只取欄位白名單、聯絡人姓名／信箱／電話從未下載；剔除共和國範圍外 4 面與有起訖日期的臨時空域 4 面，剩 72" },
   iePostOfficesOsm: { zh: "郵局（OSM）", alt: "Post Offices (OSM)", icon: Mail, theme: "基礎建設", group: "公共設施", dataset: "ie_post_offices_osm", topics: ["愛爾蘭", "郵局", "An Post", "OSM"],
     processing: "Overpass amenity=post_office 1,275 筆（含北愛與英國），剔除共和國範圍外、同名 100 m 內重複，剩 795；不輸出電話、網站、地址" },
   ieSportsClubs: { zh: "運動社團", alt: "Sports Clubs", icon: Trophy, theme: "運動休閒", group: "運動社團", dataset: "ie_sports_clubs", topics: ["愛爾蘭", "運動", "社團", "Get Ireland Active", "Sport Ireland"],

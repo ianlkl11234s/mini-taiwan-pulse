@@ -10666,8 +10666,8 @@
   },
   {
    "path": "public/world/ie_uas_zones.pmtiles",
-   "bytes": 1117103,
-   "sha256": "46be46e47069c68bca4b227b19f267111cc874354e4211249266cdeacbec625b",
+   "bytes": 1100181,
+   "sha256": "5b33fc82f47e4cc888f148a48b7ecf91b99d8c50f8ae644d27a133c622280378",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/ie_uas_zones.pmtiles"
   },
