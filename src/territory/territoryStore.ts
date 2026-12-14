@@ -30,13 +30,19 @@ export interface TerritoryState {
   villageTooFar: boolean;
   /** 格子大小：auto＝跟縮放（PMTiles 磚）；固定 res＝不管縮放都畫那一級（欄位包＋WebGL，站主 2026-11-29） */
   gridSize: GridSize;
+  /** 開著的鄉鎮檔案（鄉鎮代碼）；null＝沒開。開著時輪廓卡讓位，地圖上色與選取原封不動，關閉即回到原樣 */
+  profileCode: string | null;
+  /** 鄉鎮檔案開著時，地圖上顯示哪一種六角格 */
+  profileLayer: ProfileLayer;
 }
+export type ProfileLayer = "pop" | "transit" | "hazard";
+export const PROFILE_LAYERS: readonly ProfileLayer[] = ["pop", "transit", "hazard"];
 
 export type GridSize = "auto" | TerritoryRes;
 
 const DEFAULT_OPACITY = 0.7;
 
-let state: TerritoryState = { open: false, activeKey: null, opacity: DEFAULT_OPACITY, selected: null, selectedLngLat: null, rankScope: "nation", industryView: "spec", group: "應變", res: 5, mode: "grid", villageTooFar: false, gridSize: "auto" };
+let state: TerritoryState = { open: false, activeKey: null, opacity: DEFAULT_OPACITY, selected: null, selectedLngLat: null, rankScope: "nation", industryView: "spec", group: "應變", res: 5, mode: "grid", villageTooFar: false, gridSize: "auto", profileCode: null, profileLayer: "pop" };
 const listeners = new Set<() => void>();
 
 function set(patch: Partial<TerritoryState>): void {
@@ -54,7 +60,7 @@ export const territoryStore = {
   },
   setOpen(open: boolean): void {
     // 關面板：連同選取一起清掉（格子與卡片都移除）
-    set(open ? { open } : { open, selected: null, selectedLngLat: null });
+    set(open ? { open } : { open, selected: null, selectedLngLat: null, profileCode: null });
   },
   setActiveKey(activeKey: string | null): void { set({ activeKey }); },
   setRankScope(rankScope: RankScope): void { set({ rankScope: scopeAvailable(rankScope, state.mode) ? rankScope : "nation" }); },
@@ -73,6 +79,10 @@ export const territoryStore = {
   },
   setVillageTooFar(villageTooFar: boolean): void { set({ villageTooFar }); },
   /** 換格子大小：清掉選取（不同大小是不同格）；固定時 res 直接是那一級（圖例分界、面板反灰跟著換），auto 由地圖 hook 依畫面補回 */
+  /** 開（或換）鄉鎮檔案；面板沒開時不動 */
+  openProfile(profileCode: string): void { if (state.open) set({ profileCode }); },
+  closeProfile(): void { set({ profileCode: null }); },
+  setProfileLayer(profileLayer: ProfileLayer): void { set({ profileLayer }); },
   setGridSize(gridSize: GridSize): void {
     set(gridSize === "auto" ? { gridSize, selected: null, selectedLngLat: null } : { gridSize, res: gridSize, selected: null, selectedLngLat: null });
   },

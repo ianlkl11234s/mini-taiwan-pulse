@@ -27,9 +27,9 @@ const CJK = /[㐀-鿿]/;
 const monoOk = (s: string | null) => s !== null && !CJK.test(s);
 
 export function TerritoryCard({ isDark }: { isDark: boolean }) {
-  const { open, selected } = useTerritory();
+  const { open, selected, profileCode } = useTerritory();
   const T = useTerritoryText();
-  if (!open || !selected) return null;
+  if (!open || !selected || profileCode) return null;
   const palette = isDark ? DARK_FEATURE : LIGHT_FEATURE;
   return (
     <FeatureThemeProvider palette={palette}>
@@ -87,6 +87,11 @@ function CardBody({ props, isDark }: { props: Record<string, unknown>; isDark: b
           <span title={props.unit_type_src === "area" ? `${T.unitTypeNote}；${T.unitTypeArea}` : T.unitTypeNote} style={{ flexShrink: 0, fontSize: FONT_SIZE.xs, color: t.textMuted, border: `1px solid ${t.border}`, borderRadius: RADIUS.sm, padding: "1px 5px", marginBottom: 4 }}>{unitType}</span>
         )}
       </div>
+      {typeof props.town_code === "string" && props.town_code && (
+        <button type="button" className="territory-btn territory-profile-open" aria-label={T.profileOpenAria(place)} onClick={() => territoryStore.openProfile(String(props.town_code))}>
+          {T.profileOpen}
+        </button>
+      )}
       {/* 雷達與等級徽章固定在卡片上半（不隨細項捲走）；矮視窗時雷達由 CSS 縮小（territory.css） */}
       <div style={{ flexShrink: 0 }}>
         <Radar axes={axes} isDark={isDark} T={T} />
@@ -103,7 +108,7 @@ function CardBody({ props, isDark }: { props: Record<string, unknown>; isDark: b
 }
 
 // ── 雷達圖（SVG 自畫，不加套件）────────────────────────────────────
-interface RadarAxis { key: ScoreKey; label: string; state: GradeState }
+export interface RadarAxis { key: ScoreKey; label: string; state: GradeState }
 
 // 寬度留給左右兩軸的標籤（英文「Not covered」約 62px，252 寬時右軸被裁）
 const RADAR_W = 272;
@@ -115,7 +120,7 @@ const RADAR_R = 56;
  * 軸標籤估寬超過該側可用寬度時在空白處折成兩行（英文），不讓 viewBox 邊緣裁掉。
  * 未涵蓋的軸畫虛線、不畫點，也不把形狀縮到中心（只連相鄰兩軸都有值的那幾塊扇形）；沒有（原始值 0）畫在中心的灰點。
  */
-function Radar({ axes, isDark, T }: { axes: RadarAxis[]; isDark: boolean; T: TerritoryText }) {
+export function Radar({ axes, isDark, T }: { axes: RadarAxis[]; isDark: boolean; T: TerritoryText }) {
   const t = useFeatureTheme();
   const cx = RADAR_W / 2;
   const cy = RADAR_H / 2;

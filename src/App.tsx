@@ -159,6 +159,8 @@ import { layerParamsForUrl, resolveUrlLayerParams } from "./lib/urlLayerParams";
 import { statisticsDefaultOpacity } from "./data/statisticsVisuals";
 import { regionalStatisticsStore } from "./state/regionalStatisticsStore";
 import { STATISTICS_RENDER_KEYS, isStatisticsRenderLayer } from "./data/regionalStatisticsRecipes";
+const TownProfilePanel = lazy(() => import("./territory/TownProfile").then((m) => ({ default: m.TownProfilePanel })));
+const TownProfileMap = lazy(() => import("./territory/TownProfile"));
 const LegendPanel = lazy(() => import("./components/LegendPanel").then(({ LegendPanel }) => ({ default: LegendPanel })));
 import { LoadingStatus } from "./components/LoadingStatus";
 import { CountryViewportHint } from "./components/CountryViewportHint";
@@ -1427,7 +1429,7 @@ export default function App() {
   // 領土格原型（proto/h3-territory）：面板開著才鋪格子；左側面板寫 territoryStore，這裡只接地圖
   useTerritoryGridLayer(mapRef, mapStyleId, isDarkTheme);
   // 領土卡與停靠 popup 互斥：後開的關掉前一個。同一次點擊兩邊都開（點到格子上方的點位）時保留 popup：點位是更具體的目標
-  const { selected: territorySelected, open: territoryOpen, activeKey: territoryActiveKey } = useTerritory();
+  const { selected: territorySelected, open: territoryOpen, activeKey: territoryActiveKey, profileCode: territoryProfileCode } = useTerritory();
   const exclusivePrevRef = useRef<{ fi: unknown; ts: unknown }>({ fi: null, ts: null });
   useEffect(() => {
     const prev = exclusivePrevRef.current;
@@ -3429,6 +3431,7 @@ export default function App() {
                   <RailThemeContext.Provider value={railPalette(isDarkTheme)}>
                     <div data-testid="mobile-territory-panel" style={{ marginTop: 12, display: "flex", flexDirection: "column", maxHeight: "60vh", minHeight: 0 }}>
                       <TerritoryPanel isDark={isDarkTheme} onClose={() => territoryStore.setOpen(false)} />
+                      {territoryProfileCode && <Suspense fallback={null}><TownProfilePanel isDark={isDarkTheme} variant="sheet" /></Suspense>}
                     </div>
                   </RailThemeContext.Provider>
                 )}
@@ -3858,7 +3861,16 @@ export default function App() {
         {/* 領土卡（原型）：與停靠 popup 同欄、排在它上方。矮視窗時卡片先縮（自己內捲），圖例（flexShrink 8）保住，否則圖例會被擠到 0 高 */}
         <div style={{ pointerEvents: "auto", display: "flex", flexDirection: "column", flexShrink: 50, minHeight: 0, maxHeight: "100%" }}>
           <TerritoryCard isDark={isDarkTheme} />
+          {/* 鄉鎮檔案：開著時輪廓卡讓位，大面板停靠在同一欄（手機改放底部面板） */}
+          {territoryOpen && territoryProfileCode && !isMobile && (
+            <Suspense fallback={null}><TownProfilePanel isDark={isDarkTheme} variant="dock" /></Suspense>
+          )}
         </div>
+        {territoryOpen && territoryProfileCode && (
+          <Suspense fallback={null}>
+            <TownProfileMap mapRef={mapRef} styleId={mapStyleId} isDark={isDarkTheme} isMobile={isMobile} leftInset={sidebarWidth + 16} />
+          </Suspense>
+        )}
         {privateUiFeatureInfo && (
           // popup 優先保留自身高度，圖例吃剩下的空間（圖例 flexShrink 較大，先縮）；
           // AQI 切換器、黃砂面板是 flexShrink:0 的固定高度兄弟，同時開啟時 popup 可縮（minHeight:0）並自行捲動，
