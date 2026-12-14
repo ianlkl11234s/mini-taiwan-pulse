@@ -1216,11 +1216,11 @@ export const CH_DATA_SPECS: readonly ChLayerSpec[] = [
     license: SWISSTOPO_L, fetchedAt: CH_FILL_AT, opacity: 0.95, loading: loading("自然景點", "natural sights", "自然の見どころ"),
   },
   {
-    key: "chUnescoNature", file: "ch_unesco_nature.pmtiles", sourceId: "ch-unesco-nature", srcMinzoom: 4, srcMaxzoom: 13, color: MAGENTA, count: 8,
+    key: "chUnescoNature", file: "ch_unesco_nature.pmtiles", sourceId: "ch-unesco-nature", srcMinzoom: 4, srcMaxzoom: 13, color: CYAN, count: 8,
     parts: [fill("ch-unesco-nature-fill", "sites", 4, propGetter("zone"), { lowZoomHalo: { maxzoom: 9, width: [2.5, 1.5], blur: [1, 0.6], opacity: 0.8 } })],
     cats: [
-      idc("property", MAGENTA, "世界自然遺產範圍", "World Heritage property", "世界自然遺産の範囲"),
-      idc("buffer", VIOLET, "緩衝區", "Buffer zone", "緩衝地帯"),
+      idc("property", CYAN, "世界自然遺產範圍", "World Heritage property", "世界自然遺産の範囲"),
+      idc("buffer", CREAM, "緩衝區", "Buffer zone", "緩衝地帯"),
     ],
     title: { props: ["name"], fallback: l3("世界自然遺產", "Natural World Heritage site", "世界自然遺産") },
     fields: [
@@ -1267,6 +1267,7 @@ export const CH_DATA_SPECS: readonly ChLayerSpec[] = [
   {
     key: "chHistoricEarthquakes", file: "ch_historic_earthquakes.pmtiles", sourceId: "ch-historic-earthquakes", srcMinzoom: 4, srcMaxzoom: 13, color: ORANGE, count: 97,
     parts: [point("ch-historic-earthquakes-circle", "events", 4, constGetter("quake"), {
+      largeOnTop: { fillOpacity: 0.3 },
       size: { prop: "magnitude", title: l3("規模（推定）", "Magnitude (estimated)", "マグニチュード（推定）"), bands: [{ min: 0, radius: 4, label: "<5.0" }, { min: 5, radius: 7, label: "5.0–5.9" }, { min: 6, radius: 12, label: "≥6.0" }] },
     })],
     cats: one("quake", ORANGE, "歷史地震（震央推定）", "Historical earthquake (estimated epicentre)", "歴史地震（震央は推定）"),
@@ -1286,7 +1287,7 @@ export const CH_DATA_SPECS: readonly ChLayerSpec[] = [
     ],
     popupNotes: [{ text: l3("深度：來源無資料", "Depth: no data in the source", "深さ：出典にデータなし"), when: (p) => p.depth_km == null }],
     sourceOrg: "BAFU／SED — Historische Erdbeben (ECOS-09)", sourceUrl: GEOADMIN_URL,
-    license: OGD_BY_L, fetchedAt: CH_FILL_AT, opacity: 0.7, loading: loading("歷史地震", "historical earthquakes", "歴史地震"),
+    license: OGD_BY_L, fetchedAt: CH_FILL_AT, opacity: 0.9, loading: loading("歷史地震", "historical earthquakes", "歴史地震"),
   },
   {
     key: "chNaturalEvents", file: "ch_natural_events.pmtiles", sourceId: "ch-natural-events", srcMinzoom: 4, srcMaxzoom: 14, color: ORANGE, count: 70_635,
@@ -1493,7 +1494,7 @@ export const CH_DATA_SPECS: readonly ChLayerSpec[] = [
     key: "chWildlifeNetwork", file: "ch_wildlife_network.pmtiles", sourceId: "ch-wildlife-network", srcMinzoom: 4, srcMaxzoom: 14, color: TEAL, count: 2_766,
     parts: [
       fill("ch-wildlife-corridors-fill", "corridors", 4, propGetter("kind"), { lowZoomHalo: { maxzoom: 7, width: [1.5, 1], blur: [0.5, 0.4], opacity: 0.7 } }),
-      line("ch-wildlife-axes-line", "axes", 4, propGetter("kind"), { lineWidth: { axis_national: [0.6, 1.8], axis_regional: [0.4, 1.3] } }),
+      line("ch-wildlife-axes-line", "axes", 4, propGetter("kind"), { lineWidth: { axis_national: [1.2, 2], axis_regional: [0.9, 1.5] } }),
       point("ch-wildlife-passages-circle", "passages", 4, constGetter("passage"), { lowZoomPoint: { zoom: [7, 10], radius: 0.6, opacity: 1, stroke: 0 } }),
     ],
     cats: [
@@ -1501,7 +1502,7 @@ export const CH_DATA_SPECS: readonly ChLayerSpec[] = [
       idc("impaired", AMBER, "廊道：受損", "Corridor: impaired", "回廊：機能低下", { parts: ["ch-wildlife-corridors-fill"] }),
       idc("interrupted", MAGENTA, "廊道：大致中斷", "Corridor: largely interrupted", "回廊：ほぼ分断", { parts: ["ch-wildlife-corridors-fill"] }),
       idc("axis_national", BLUE, "國家級連結軸", "National connection axis", "全国レベルの連絡軸", { parts: ["ch-wildlife-axes-line"] }),
-      idc("axis_regional", GREY, "區域連結軸", "Regional connection axis", "地域レベルの連絡軸", { parts: ["ch-wildlife-axes-line"] }),
+      idc("axis_regional", PINK, "區域連結軸", "Regional connection axis", "地域レベルの連絡軸", { parts: ["ch-wildlife-axes-line"] }),
       idc("passage", CREAM, "動物通道（路橋、涵洞）", "Wildlife crossing structure", "野生動物の横断施設", { parts: ["ch-wildlife-passages-circle"], radius: 6 }),
     ],
     title: { props: ["name"], fallback: l3("野生動物連結軸", "Wildlife connection axis", "野生動物の連絡軸") },
