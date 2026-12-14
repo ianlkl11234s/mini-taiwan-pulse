@@ -46,10 +46,13 @@ export const IE_LAYER_KEYS = [
   "ieCommercialValuations",
   "ieCourts",
   "ieDefibrillators",
+  "ieDrainageDistricts",
   "ieDublinbikesStations",
   "ieEvCharging",
+  "ieFerryOsm",
   "ieFireStations",
   "ieFloodZones",
+  "ieFrsBenefitingAreas",
   "ieFuelStations",
   "ieGaeltacht",
   "ieGardaStations",
@@ -57,16 +60,19 @@ export const IE_LAYER_KEYS = [
   "ieGroundwaterFlooding",
   "ieHealthFacilities",
   "ieHeritageSites",
+  "ieHeritageTrees",
   "ieHydrometricStations",
   "ieIndustrialFacilities",
   "ieLakeWaterBodies",
   "ieLandslideEvents",
   "ieLandslideExtents",
+  "ieMarineObsStations",
   "ieMarineSurveyStations",
   "ieMaritimeBoundaries",
   "ieMuseums",
   "ieNationalParks",
   "ieNationalTrails",
+  "ieNavMarks",
   "ieNoiseMaps",
   "ieOffshoreRenewables",
   "ieParks",
@@ -94,6 +100,7 @@ export const IE_LAYER_KEYS = [
   "ieSchools",
   "ieSeabedSurveyCoverage",
   "ieSoils",
+  "ieSportsClubs",
   "ieStateAssets",
   "ieStreetTrees",
   "ieSubstations",
@@ -135,3 +142,15 @@ export const IE_LAYER_KEYS = [
   "statsIeUrbanShareLa",
 ] as const;
 export type IeLayerKey = (typeof IE_LAYER_KEYS)[number];
+
+/** 補洞 7 層 key（2026-12-15，規格在 ieFillSpecs.ts、登記在 ieFillLayers.tsx）。 */
+export const IE_FILL_KEYS = [
+  "ieNavMarks",
+  "ieMarineObsStations",
+  "ieFerryOsm",
+  "ieFrsBenefitingAreas",
+  "ieDrainageDistricts",
+  "ieHeritageTrees",
+  "ieSportsClubs",
+] as const;
+export type IeFillKey = (typeof IE_FILL_KEYS)[number];

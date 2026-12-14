@@ -10189,6 +10189,13 @@
    "s3_key": "deploy-assets/world/ie_defibrillators_v2.pmtiles"
   },
   {
+   "path": "public/world/ie_drainage_districts.pmtiles",
+   "bytes": 1471309,
+   "sha256": "53504c44b43b606b7aab5d734d072531d1773e24f9fc7e31aa9ccb513f2eccf1",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ie_drainage_districts.pmtiles"
+  },
+  {
    "path": "public/world/ie_dublinbikes_stations.pmtiles",
    "bytes": 41757,
    "sha256": "43a47c9d9d661b74c72b7156a1c472b133a87aa4389446dec544e48a3c5825bb",
@@ -10201,6 +10208,13 @@
    "sha256": "448380faef0d6425b3a6f5ff72e2b1ba89e6f5fd32950f56d8221bc14bb79428",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/ie_ev_charging.pmtiles"
+  },
+  {
+   "path": "public/world/ie_ferry_osm.pmtiles",
+   "bytes": 152608,
+   "sha256": "6fa89dc64960ac99cc0e9c0e070b3a1e71b2fa847061b3edd3c81f74d0a6284e",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ie_ferry_osm.pmtiles"
   },
   {
    "path": "public/world/ie_fire_stations.pmtiles",
@@ -10222,6 +10236,13 @@
    "sha256": "ef3a06a27f777781ec473177fd0642d7b757a6fb7cc2b3efcd1501f07d598aca",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/ie_flood_zones_points.pmtiles"
+  },
+  {
+   "path": "public/world/ie_frs_benefiting_areas.pmtiles",
+   "bytes": 201448,
+   "sha256": "571068e75950ccc678aa665a7f05576c8a0aab806af4fccf80923306ff4ab73e",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ie_frs_benefiting_areas.pmtiles"
   },
   {
    "path": "public/world/ie_fuel_stations.pmtiles",
@@ -10294,6 +10315,13 @@
    "s3_key": "deploy-assets/world/ie_health_facilities.pmtiles"
   },
   {
+   "path": "public/world/ie_heritage_trees.pmtiles",
+   "bytes": 850759,
+   "sha256": "446ed3e8ee5f0bd1527a7760aa5eee4dd6f5a81cb1aa75e232e8541c7ee90d25",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ie_heritage_trees.pmtiles"
+  },
+  {
    "path": "public/world/ie_hydrometric_stations.pmtiles",
    "bytes": 1723196,
    "sha256": "8bf000ef18de8d8afb418f220c0fcd5dc2f90d90fa6b96dc6d57394daa4e831b",
@@ -10336,6 +10364,13 @@
    "s3_key": "deploy-assets/world/ie_landslide_extents_points.pmtiles"
   },
   {
+   "path": "public/world/ie_marine_obs_stations.pmtiles",
+   "bytes": 118839,
+   "sha256": "e3fac87fb87f5c32e3b87e4e75e3c7c2385f9730d6582b5afe4be6d98533f40a",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ie_marine_obs_stations.pmtiles"
+  },
+  {
    "path": "public/world/ie_marine_survey_stations.pmtiles",
    "bytes": 1785637,
    "sha256": "b9d29c40321ad9f9337664a597a461d5679f0908aab9a19ef9194ff271978abe",
@@ -10376,6 +10411,13 @@
    "sha256": "2807178e3dbddcbe10566d93a237f888dd6f232a6eaef49d6faee5ee875ae911",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/ie_national_trails.pmtiles"
+  },
+  {
+   "path": "public/world/ie_nav_marks.pmtiles",
+   "bytes": 169573,
+   "sha256": "3b941826b4f215914f9039a0816f3d6b6233833b327116cf2c819e547171a563",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ie_nav_marks.pmtiles"
   },
   {
    "path": "public/world/ie_offshore_renewables.pmtiles",
@@ -10572,6 +10614,13 @@
    "sha256": "ccc29227d496c77ebed06f19296ac2dec6887f558fe9d49815f0664f863ea1d4",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/ie_seabed_survey_coverage.pmtiles"
+  },
+  {
+   "path": "public/world/ie_sports_clubs.pmtiles",
+   "bytes": 5222197,
+   "sha256": "f545e9368a2907e0a37d5e0950c495e2e39a66f16d47b6e59020d893d2913344",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ie_sports_clubs.pmtiles"
   },
   {
    "path": "public/world/ie_state_assets_points.pmtiles",

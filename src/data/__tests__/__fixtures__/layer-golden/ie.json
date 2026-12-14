@@ -1,5 +1,5 @@
 {
-  "count": 103,
+  "count": 110,
   "gisLayers": {
     "ieActivityLocations": {
       "layers": [
@@ -95,6 +95,13 @@
       ],
       "type": "ieDefibrillators"
     },
+    "ieDrainageDistricts": {
+      "layers": [
+        "ie-drainage-districts-embankments",
+        "ie-drainage-districts-channels"
+      ],
+      "type": "ieDrainageDistricts"
+    },
     "ieDublinbikesStations": {
       "layers": [
         "ie-dublinbikes-stations-circle"
@@ -106,6 +113,12 @@
         "ie-ev-charging-circle"
       ],
       "type": "ieEvCharging"
+    },
+    "ieFerryOsm": {
+      "layers": [
+        "ie-ferry-osm-line"
+      ],
+      "type": "ieFerryOsm"
     },
     "ieFireStations": {
       "layers": [
@@ -119,6 +132,12 @@
         "ie-flood-zones-point-circle"
       ],
       "type": "ieFloodZones"
+    },
+    "ieFrsBenefitingAreas": {
+      "layers": [
+        "ie-frs-benefiting-areas-fill"
+      ],
+      "type": "ieFrsBenefitingAreas"
     },
     "ieFuelStations": {
       "layers": [
@@ -162,6 +181,12 @@
       ],
       "type": "ieHeritageSites"
     },
+    "ieHeritageTrees": {
+      "layers": [
+        "ie-heritage-trees-circle"
+      ],
+      "type": "ieHeritageTrees"
+    },
     "ieHydrometricStations": {
       "layers": [
         "ie-hydrometric-stations-circle"
@@ -193,6 +218,12 @@
       ],
       "type": "ieLandslideExtents"
     },
+    "ieMarineObsStations": {
+      "layers": [
+        "ie-marine-obs-stations-circle"
+      ],
+      "type": "ieMarineObsStations"
+    },
     "ieMarineSurveyStations": {
       "layers": [
         "ie-marine-survey-stations-circle"
@@ -223,6 +254,12 @@
         "ie-national-trails-line"
       ],
       "type": "ieNationalTrails"
+    },
+    "ieNavMarks": {
+      "layers": [
+        "ie-nav-marks-circle"
+      ],
+      "type": "ieNavMarks"
     },
     "ieNoiseMaps": {
       "layers": [
@@ -390,6 +427,12 @@
         "ie-soils-fill"
       ],
       "type": "ieSoils"
+    },
+    "ieSportsClubs": {
+      "layers": [
+        "ie-sports-clubs-circle"
+      ],
+      "type": "ieSportsClubs"
     },
     "ieStateAssets": {
       "layers": [
@@ -1784,6 +1827,35 @@
         "valueText": "1.0"
       }
     ],
+    "ieDrainageDistricts": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "排水區渠道",
+            "value": "channel"
+          },
+          {
+            "label": "排水區堤防",
+            "value": "embankment"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "channel",
+          "embankment"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
     "ieDublinbikesStations": [
       {
         "label": "透明度 0.85",
@@ -1845,6 +1917,45 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "ieFerryOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "愛爾蘭與威爾斯之間",
+            "value": "ie_wales"
+          },
+          {
+            "label": "愛爾蘭與法國之間",
+            "value": "ie_fr"
+          },
+          {
+            "label": "愛爾蘭與北愛之間",
+            "value": "ie_ni"
+          },
+          {
+            "label": "國內（只碰到愛爾蘭）",
+            "value": "domestic"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "ie_wales",
+          "ie_fr",
+          "ie_ni",
+          "domestic"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
       }
     ],
     "ieFireStations": [
@@ -1936,6 +2047,35 @@
         ],
         "type": "select",
         "value": "point"
+      }
+    ],
+    "ieFrsBenefitingAreas": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "不需人為介入",
+            "value": "no"
+          },
+          {
+            "label": "需要人為介入才能運作",
+            "value": "yes"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "no",
+          "yes"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
       }
     ],
     "ieFuelStations": [
@@ -2369,6 +2509,64 @@
         "valueText": "1.0"
       }
     ],
+    "ieHeritageTrees": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "特別古老或巨大",
+            "value": "exceptional"
+          },
+          {
+            "label": "奇特外形",
+            "value": "curiosity"
+          },
+          {
+            "label": "景觀特色",
+            "value": "character"
+          },
+          {
+            "label": "有名字或傳說",
+            "value": "named"
+          },
+          {
+            "label": "地標",
+            "value": "landmark"
+          },
+          {
+            "label": "其他或未分類",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "exceptional",
+          "curiosity",
+          "character",
+          "named",
+          "landmark",
+          "other"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "ieHydrometricStations": [
       {
         "label": "透明度 0.80",
@@ -2627,6 +2825,49 @@
         "value": "point"
       }
     ],
+    "ieMarineObsStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "潮位站",
+            "value": "tide_gauge"
+          },
+          {
+            "label": "氣象浮標",
+            "value": "weather_buoy"
+          },
+          {
+            "label": "波浪浮標",
+            "value": "wave_buoy"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "tide_gauge",
+          "weather_buoy",
+          "wave_buoy"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "ieMarineSurveyStations": [
       {
         "label": "類別",
@@ -2869,6 +3110,49 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
+      }
+    ],
+    "ieNavMarks": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "燈塔",
+            "value": "lighthouse"
+          },
+          {
+            "label": "浮標（均有燈）",
+            "value": "buoy"
+          },
+          {
+            "label": "燈標",
+            "value": "beacon"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "lighthouse",
+          "buoy",
+          "beacon"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "ieNoiseMaps": [
@@ -4246,6 +4530,79 @@
         "step": 0.05,
         "value": 0.7,
         "valueText": "0.70"
+      }
+    ],
+    "ieSportsClubs": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "蓋爾運動（蓋爾式足球、板棍球、手球等）",
+            "value": "gaelic"
+          },
+          {
+            "label": "足球、橄欖球等場地球類",
+            "value": "field"
+          },
+          {
+            "label": "羽球、籃球等場館球拍與球類",
+            "value": "court"
+          },
+          {
+            "label": "戶外：健行、單車、跑步等",
+            "value": "outdoor"
+          },
+          {
+            "label": "水上運動",
+            "value": "water"
+          },
+          {
+            "label": "精準運動（高爾夫、射箭等）",
+            "value": "target"
+          },
+          {
+            "label": "武術與格鬥",
+            "value": "combat"
+          },
+          {
+            "label": "其他運動",
+            "value": "other"
+          },
+          {
+            "label": "多項運動（社區運動會等）",
+            "value": "multi"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "gaelic",
+          "field",
+          "court",
+          "outdoor",
+          "water",
+          "target",
+          "combat",
+          "other",
+          "multi"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "ieStateAssets": [

@@ -72,4 +72,11 @@ export type IePopupType =
   | "ieWaterMonitoring"
   | "ieWildAtlanticWay"
   | "ieWindFarms"
-  | "ieZoning";
+  | "ieZoning"
+  | "ieNavMarks"
+  | "ieMarineObsStations"
+  | "ieFerryOsm"
+  | "ieFrsBenefitingAreas"
+  | "ieDrainageDistricts"
+  | "ieHeritageTrees"
+  | "ieSportsClubs";

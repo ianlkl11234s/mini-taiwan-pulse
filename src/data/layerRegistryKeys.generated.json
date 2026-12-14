@@ -5391,6 +5391,13 @@
   ]
  },
  {
+  "key": "ieDrainageDistricts",
+  "country": "IE",
+  "datasets": [
+   "ie_drainage_districts"
+  ]
+ },
+ {
   "key": "ieDublinbikesStations",
   "country": "IE",
   "datasets": [
@@ -5405,6 +5412,13 @@
   ]
  },
  {
+  "key": "ieFerryOsm",
+  "country": "IE",
+  "datasets": [
+   "ie_ferry_osm"
+  ]
+ },
+ {
   "key": "ieFireStations",
   "country": "IE",
   "datasets": [
@@ -5416,6 +5430,13 @@
   "country": "IE",
   "datasets": [
    "ie_flood_zones"
+  ]
+ },
+ {
+  "key": "ieFrsBenefitingAreas",
+  "country": "IE",
+  "datasets": [
+   "ie_frs_benefiting_areas"
   ]
  },
  {
@@ -5468,6 +5489,13 @@
   ]
  },
  {
+  "key": "ieHeritageTrees",
+  "country": "IE",
+  "datasets": [
+   "ie_heritage_trees"
+  ]
+ },
+ {
   "key": "ieHydrometricStations",
   "country": "IE",
   "datasets": [
@@ -5503,6 +5531,13 @@
   ]
  },
  {
+  "key": "ieMarineObsStations",
+  "country": "IE",
+  "datasets": [
+   "ie_marine_obs_stations"
+  ]
+ },
+ {
   "key": "ieMarineSurveyStations",
   "country": "IE",
   "datasets": [
@@ -5535,6 +5570,13 @@
   "country": "IE",
   "datasets": [
    "ie_national_trails"
+  ]
+ },
+ {
+  "key": "ieNavMarks",
+  "country": "IE",
+  "datasets": [
+   "ie_nav_marks"
   ]
  },
  {
@@ -5724,6 +5766,13 @@
   "country": "IE",
   "datasets": [
    "ie_soils"
+  ]
+ },
+ {
+  "key": "ieSportsClubs",
+  "country": "IE",
+  "datasets": [
+   "ie_sports_clubs"
   ]
  },
  {

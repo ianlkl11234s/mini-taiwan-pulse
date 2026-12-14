@@ -101,5 +101,12 @@
   "layer.statsIeParticipationRateLa": "労働力率（地方自治体）",
   "layer.statsIeParticipationRateEd": "労働力率（選挙区）",
   "layer.statsIeEmploymentRateLa": "就業率（地方自治体）",
-  "layer.statsIeEmploymentRateEd": "就業率（選挙区）"
+  "layer.statsIeEmploymentRateEd": "就業率（選挙区）",
+  "layer.ieNavMarks": "灯台・航路標識（Irish Lights）",
+  "layer.ieMarineObsStations": "海洋観測所",
+  "layer.ieFerryOsm": "フェリー航路（OSM）",
+  "layer.ieFrsBenefitingAreas": "洪水対策の受益区域",
+  "layer.ieDrainageDistricts": "排水区の水路・堤防",
+  "layer.ieHeritageTrees": "古木",
+  "layer.ieSportsClubs": "スポーツクラブ"
 }
