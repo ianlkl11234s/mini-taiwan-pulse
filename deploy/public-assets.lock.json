@@ -8433,8 +8433,8 @@
   },
   {
    "path": "public/world/ee_nav_marks.pmtiles",
-   "bytes": 1483154,
-   "sha256": "d51d7109af321aa708d0d603a517ccc5793ab1759a15b06f2b7ed2d52bad603a",
+   "bytes": 1450872,
+   "sha256": "8fbaac32cd2ebc643bec2a1f7dd9a37a2e38efbbe705780f36a659179bf250d5",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/ee_nav_marks.pmtiles"
   },

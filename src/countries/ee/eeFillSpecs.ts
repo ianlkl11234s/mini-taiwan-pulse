@@ -20,7 +20,7 @@ const fill = (id: string, sourceLayer: string, minzoom: number, c: PhCatGetter, 
 const loading = (zh: string, en: string, ja: string) => l3(`愛沙尼亞${zh}載入中`, `Loading Estonia ${en}`, `エストニアの${ja}を読み込み中`);
 const missing = (prop: string, zh: string, en: string, ja: string): PhNote => ({ text: l3(`${zh}：來源無資料`, `${en}: no data in the source`, `${ja}：出典にデータなし`), when: (p) => p[prop] == null });
 
-const [BLUE, AMBER, MAGENTA, TEAL, GREEN, VIOLET, CYAN] = ["#2d82ff", "#ffa41b", "#d749c7", "#00b6a6", "#0c9743", "#978fff", "#00daff"] as const;
+const [BLUE, AMBER, MAGENTA, TEAL, GREEN, VIOLET, ORANGE] = ["#2d82ff", "#ffa41b", "#d749c7", "#00b6a6", "#0c9743", "#978fff", "#ef4614"] as const;
 const [PINK, BURNT] = ["#e879f9", "#c2410c"] as const;
 const GREY = "#94a3b8";
 const AT = "2026-12-15";
@@ -202,7 +202,7 @@ export const EE_FILL_SPECS: readonly EeLayerSpec[] = [
     ],
     legendNotes: [
       l3("Transpordiamet（運輸署）航標登記 1,682 筆，EstNo 907、908 各有一筆完全重複，去重後 1,680 筆：燈塔 55、燈標 243、日標 28、浮標與浮筒 1,354；其中內陸水域 509、海上 1,171", "Transpordiamet (Transport Administration) navigation-mark register: 1,682 records, 1,680 after removing 2 exact duplicates (EstNo 907 and 908): 55 lighthouses, 243 light beacons, 28 day marks and 1,354 buoys or floats; 509 on inland waters and 1,171 at sea", "Transpordiamet（運輸庁）の航路標識登録 1,682 件、EstNo 907・908 の完全重複 2 件を除き 1,680 件：灯台 55・灯標 243・昼標 28・浮標・ブイ 1,354。うち内水 509・海上 1,171"),
-      l3("官方登記，不可用於航行；許多浮標只在夏季設置（設置期間見彈窗），冬季不一定在位。狀態代碼 2、3（24 筆）來源沒有說明；持有者與維護者的聯絡資料不輸出", "Official register, not for navigation; many buoys are set only in summer (season in the popup) and may be absent in winter. Status codes 2 and 3 (24 records) are unexplained in the source; holder and maintainer contact data are not output", "公式登録で航海には使えない。多くの浮標は夏季のみ設置（設置期間はポップアップ）で、冬は無いことがある。状態コード 2・3（24 件）は出典に説明がない。保有者・保守者の連絡先は出力しない"),
+      l3("官方登記，不可用於航行；許多浮標只在夏季設置（設置期間見彈窗），冬季不一定在位。狀態代碼 2、3（24 筆）來源沒有說明；高度與燈高來源填 0 者視為無資料；持有者與維護者的聯絡資料不輸出", "Official register, not for navigation; many buoys are set only in summer (season in the popup) and may be absent in winter. Status codes 2 and 3 (24 records) are unexplained in the source; a height or light elevation of 0 is treated as no data; holder and maintainer contact data are not output", "公式登録で航海には使えない。多くの浮標は夏季のみ設置（設置期間はポップアップ）で、冬は無いことがある。状態コード 2・3（24 件）は出典に説明がない。高さ・灯高が 0 のものはデータなしとして扱う。保有者・保守者の連絡先は出力しない"),
       l3("來源頁沒有寫授權條款", "The source pages state no licence terms", "出典ページにライセンスの記載がない"),
     ],
     popupNotes: [missing("light_char", "燈質", "Light character", "灯質"), OUTSIDE, NEAREST],
@@ -210,9 +210,9 @@ export const EE_FILL_SPECS: readonly EeLayerSpec[] = [
     license: UNSTATED, fetchedAt: AT, opacity: 0.9, loading: loading("航標", "navigation marks", "航路標識"),
   },
   {
-    key: "eeFerriesTimetable", file: "ee_ferries_timetable.pmtiles", sourceId: "ee-ferries-timetable", srcMinzoom: 4, srcMaxzoom: 12, color: CYAN, count: 5,
-    parts: [line("ee-ferries-timetable-line", "routes", 4, constGetter("route"), { lineWidth: { route: [1.8, 3] }, lowZoomLine: { zoom: 6, width: 1.2, opacity: 0.9 } })],
-    cats: [cat("route", ["route"], CYAN, l3("有公開時刻表的渡輪航線（示意）", "Ferry route with a published timetable (schematic)", "時刻表が公開されているフェリー航路（概略）"))],
+    key: "eeFerriesTimetable", file: "ee_ferries_timetable.pmtiles", sourceId: "ee-ferries-timetable", srcMinzoom: 4, srcMaxzoom: 12, color: ORANGE, count: 5,
+    parts: [line("ee-ferries-timetable-line", "routes", 4, constGetter("route"), { lineWidth: { route: [3, 5] }, lowZoomLine: { zoom: 6, width: 2.6, opacity: 1 } })],
+    cats: [cat("route", ["route"], ORANGE, l3("有公開時刻表的渡輪航線（示意）", "Ferry route with a published timetable (schematic)", "時刻表が公開されているフェリー航路（概略）"))],
     title: { props: ["name"], fallback: l3("渡輪航線", "Ferry route", "フェリー航路") },
     fields: [
       { prop: "operator", label: l3("營運者", "Operator", "運営者") },
@@ -230,7 +230,7 @@ export const EE_FILL_SPECS: readonly EeLayerSpec[] = [
   },
   {
     key: "eeFerriesOsm", file: "ee_ferries_osm.pmtiles", sourceId: "ee-ferries-osm", srcMinzoom: 4, srcMaxzoom: 12, color: GREEN, count: 24,
-    parts: [line("ee-ferries-osm-line", "routes", 4, propGetter("cross_border"), { lineWidth: { no: [1.3, 2.4], yes: [1.3, 2.4] }, dashed: true, lowZoomLine: { zoom: 6, width: 1, opacity: 0.9 } })],
+    parts: [line("ee-ferries-osm-line", "routes", 4, propGetter("cross_border"), { lineWidth: { no: [2.4, 3.8], yes: [2.4, 3.8] }, dashed: true, lowZoomLine: { zoom: 6, width: 2, opacity: 1 } })],
     cats: [
       cat("domestic", ["no"], GREEN, l3("國內航線（示意）16", "Domestic route (schematic) 16", "国内航路（概略）16")),
       cat("cross", ["yes"], VIOLET, l3("通往境外的航線（整條保留）8", "Route to another country (kept whole) 8", "国外へ向かう航路（全線を残す）8")),
