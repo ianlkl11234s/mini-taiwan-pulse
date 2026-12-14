@@ -486,7 +486,7 @@ export const US_DATA_SPECS: readonly UsLayerSpec[] = [
   },
   // ═════════ 2026-12-15 補洞：航標、海象站、渡輪航線、Amtrak 路線 ═════════
   {
-    key: "usNavAids", file: "us_aton.pmtiles", sourceId: "us-aton", srcMinzoom: 3, srcMaxzoom: 11, color: "#fbbf24", count: 49_463, fetchedAt: US_FILL_FETCHED_AT,
+    key: "usNavAids", file: "us_aton.pmtiles", sourceId: "us-aton", srcMinzoom: 3, srcMaxzoom: 11, color: "#f59e0b", count: 49_463, fetchedAt: US_FILL_FETCHED_AT,
     parts: [
       point("us-aton-major-lights-circle", "major_lights", 3, propGetter("kind")),
       point("us-aton-lights-circle", "lights", 6, propGetter("kind")),
@@ -495,11 +495,11 @@ export const US_DATA_SPECS: readonly UsLayerSpec[] = [
       point("us-aton-marks-circle", "marks", 9, propGetter("kind"), { small: true }),
     ],
     cats: [
-      cat("light", ["light"], "#fbbf24", "燈塔與固定燈（14,358；z3 起只畫燈程 ≥ 10 海浬的 407 處）", "Lighthouses and fixed lights (14,358; z3 shows only the 407 with range ≥ 10 nmi)", "灯台・固定灯（14,358。z3 は光達距離 10 海里以上の 407 か所のみ）", { radius: 3.5 }),
-      cat("lighted_buoy", ["lighted_buoy"], "#fb7185", "燈浮標（6,972；z7 起）", "Lighted buoys (6,972; from z7)", "灯浮標（6,972。z7 以上）", { radius: 2.6 }),
-      cat("buoy", ["buoy"], "#2dd4bf", "浮標（10,701；z8 起）", "Buoys (10,701; from z8)", "浮標（10,701。z8 以上）", { radius: 2.4 }),
-      cat("daybeacon", ["daybeacon"], "#a78bfa", "無燈標誌（15,853；z9 起）", "Daybeacons (15,853; from z9)", "無灯標識（15,853。z9 以上）", { radius: 2.2 }),
-      cat("other", ["other"], "#94a3b8", "其他（風機、雷達標、AIS 等，1,579；z9 起）", "Other (wind turbines, racons, AIS, etc.; 1,579; from z9)", "その他（風車・レーダービーコン・AIS 等、1,579。z9 以上）", { radius: 2.2 }),
+      cat("light", ["light"], "#f59e0b", "燈塔與固定燈（14,635；z3 起只畫燈程 ≥ 10 海浬的 407 處）", "Lighthouses and fixed lights (14,635; z3 shows only the 407 with range ≥ 10 nmi)", "灯台・固定灯（14,635。z3 は光達距離 10 海里以上の 407 か所のみ）", { radius: 3.5 }),
+      cat("lighted_buoy", ["lighted_buoy"], "#fb7185", "燈浮標（6,990；z7 起）", "Lighted buoys (6,990; from z7)", "灯浮標（6,990。z7 以上）", { radius: 2.6 }),
+      cat("buoy", ["buoy"], "#2dd4bf", "浮標（10,757；z8 起）", "Buoys (10,757; from z8)", "浮標（10,757。z8 以上）", { radius: 2.4 }),
+      cat("daybeacon", ["daybeacon"], "#a78bfa", "無燈標誌（15,967；z9 起）", "Daybeacons (15,967; from z9)", "無灯標識（15,967。z9 以上）", { radius: 2.2 }),
+      cat("other", ["other"], "#94a3b8", "其他（風機、雷達標、AIS、橋梁標誌等，1,114；z9 起）", "Other (wind turbines, racons, AIS, bridge marks, etc.; 1,114; from z9)", "その他（風車・レーダービーコン・AIS・橋梁標識等、1,114。z9 以上）", { radius: 2.2 }),
     ],
     title: { props: ["name"], fallback: l3("航標", "Aid to navigation", "航路標識"), fallbackBy: { prop: "kind", map: NAV_KIND_MAP } },
     fields: [
@@ -569,14 +569,13 @@ export const US_DATA_SPECS: readonly UsLayerSpec[] = [
       { prop: "trip_min", label: l3("平均航行時間", "Average trip time", "平均所要時間"), kind: "num", unit: l3("分鐘", "min", "分") },
       { prop: "length_mi", label: l3("航段長度", "Segment length", "区間長"), kind: "num", unit: "mi", digits: 1 },
       { prop: "season", label: l3("營運季節（月/日）", "Operating season (month/day)", "運航期間（月/日）"), kind: "code" },
-      ...COUNTY_FIELDS,
     ],
     legendNotes: [
       l3("BTS 全國渡輪營運者普查（NCFO）：資料到 2020-12-31，載客與載車為 2019 年數字；只含有回覆的營運者，之後停航或新增的航線不在內", "BTS National Census of Ferry Operators (NCFO): data through 2020-12-31, passenger and vehicle counts are for 2019; responding operators only — routes stopped or added since are not included", "BTS 全国フェリー事業者センサス（NCFO）：2020-12-31 までのデータ、旅客・車両数は 2019 年。回答した事業者のみで、その後の休止・新設は含まない"),
       l3("936 筆航段（去程與回程各一筆，地圖上兩條重疊，各自有自己的載客數）；約 3 成沒有回報載客量（留空，不是 0）；屬地航段（波多黎各、美屬維京、美屬薩摩亞）不含", "936 segment records (each direction is its own record and the two overlap on the map, each with its own counts); about 30% did not report passengers (left blank, not 0); territory segments (Puerto Rico, U.S. Virgin Islands, American Samoa) excluded", "936 件（往路・復路が別々の記録で、地図上では重なる）。約 3 割は旅客数が未報告（空欄で 0 ではない）。属領の区間（プエルトリコ・米領バージン諸島・米領サモア）は除外"),
       l3("線只是起訖點間的示意航跡，不是實際航道", "Lines are schematic tracks between terminals, not actual shipping lanes", "線は発着地間の概略の航跡で、実際の航路ではない"),
     ],
-    popupNotes: [NOT_IN_COUNTY], sourceOrg: "U.S. DOT Bureau of Transportation Statistics, NTAD Ferry Routes (NCFO)", sourceUrl: "https://geodata.bts.gov/datasets/usdot::ferry-routes",
+    popupNotes: [], sourceOrg: "U.S. DOT Bureau of Transportation Statistics, NTAD Ferry Routes (NCFO)", sourceUrl: "https://geodata.bts.gov/datasets/usdot::ferry-routes",
     license: US_LICENSE_PD, loading: loading("美國渡輪航線載入中", "Loading U.S. ferry routes", "米国のフェリー航路を読み込み中"),
   },
   {
@@ -621,7 +620,7 @@ export const US_DATA_SPECS: readonly UsLayerSpec[] = [
     ],
     legendNotes: [
       l3("僅供檢視，不可用於飛行：飛航請以 FAA 官方航圖與 NOTAM 為準。資料為 FAA AIS 2026-12-15 擷取的版本，FAA 每 56 天換版", "For viewing only, not for flight use: use official FAA charts and NOTAMs. Data is the FAA AIS version fetched on 2026-12-15; FAA re-issues it every 56 days", "閲覧専用で、飛行には使用不可。飛行には FAA 公式の航空図と NOTAM を使用すること。FAA AIS の 2026-12-15 取得版で、FAA は 56 日ごとに更新"),
-      l3("只收 B／C／D 級管制空域（1,289）與特殊用途空域（禁航、限制、軍事作業、警告、警戒、危險，1,513）；E 級（約 4,300 面，機場周邊與航路底層）、A 級與模式 C 環不收；來源沒有起訖日期的臨時空域", "Only Class B / C / D controlled airspace (1,289) and special-use airspace (prohibited, restricted, MOA, warning, alert, danger; 1,513); Class E (about 4,300 areas, airport surfaces and airway floors), Class A and Mode C rings are excluded; the sources contain no temporary airspace with start/end dates", "B/C/D 級管制空域（1,289）と特別使用空域（禁止・制限・MOA・警戒・注意・危険、1,513）のみ。E 級（約 4,300 面。空港周辺と航空路の下層）、A 級、モード C 環は含まない。出典に開始・終了日付つきの臨時空域はない"),
+      l3("只收 B／C／D 級管制空域（1,289）與特殊用途空域（禁航、限制、軍事作業、警告、警戒、危險，1,513）；E 級（約 4,300 面，機場周邊與航路底層）、A 級與模式 C 環不收；來源本身不含附起訖日期的臨時空域", "Only Class B / C / D controlled airspace (1,289) and special-use airspace (prohibited, restricted, MOA, warning, alert, danger; 1,513); Class E (about 4,300 areas, airport surfaces and airway floors), Class A and Mode C rings are excluded; the sources contain no temporary airspace with start/end dates", "B/C/D 級管制空域（1,289）と特別使用空域（禁止・制限・MOA・警戒・注意・危険、1,513）のみ。E 級（約 4,300 面。空港周辺と航空路の下層）、A 級、モード C 環は含まない。出典に開始・終了日付つきの臨時空域はない"),
       l3("高度為 MSL（平均海平面）；FL＝飛航高度層，SFC＝地面，UNL＝來源標示無上限；使用時段是 FAA 原文，「NOTAM」表示臨時公告", "Altitudes are MSL; FL = flight level, SFC = surface, UNL = unlimited as coded in the source; hours are FAA's original text, \"NOTAM\" means notified ad hoc", "高度は MSL。FL＝飛行高度、SFC＝地表、UNL＝出典で上限なし。使用時間は FAA の原文で、「NOTAM」は臨時通知"),
       l3("屬地與加拿大、墨西哥、巴哈馬空域已排除；多個空域可上下疊合，圖上只畫平面範圍", "Territory, Canadian, Mexican and Bahamian airspace excluded; airspaces can stack vertically and only the footprint is drawn", "属領およびカナダ・メキシコ・バハマの空域は除外。空域は上下に重なり得るが、地図には平面範囲のみ描く"),
       l3("FAA 服務未標示授權（美國聯邦政府作品）", "The FAA service states no licence (U.S. federal government work)", "FAA サービスにライセンス表示なし（米国連邦政府著作物）"),

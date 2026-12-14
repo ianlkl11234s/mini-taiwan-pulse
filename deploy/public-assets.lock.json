@@ -13830,8 +13830,8 @@
   },
   {
    "path": "public/world/us_aton.pmtiles",
-   "bytes": 7645887,
-   "sha256": "27c725233e4120f9fbe14d155a242b4d62da67bdd4ac63d66ab32631ad9b4c05",
+   "bytes": 7672023,
+   "sha256": "ec4b085040206f489f9b7e32c1d6d317e3366790f03c8833be6fbc2b69519f14",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/us_aton.pmtiles"
   },

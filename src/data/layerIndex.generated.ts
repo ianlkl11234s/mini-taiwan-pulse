@@ -1245,7 +1245,7 @@ export const LAYER_INDEX = {
   "usFerryRoutes": {"country":"US","name":{"zh":"渡輪航線","alt":"Ferry Routes"},"section":{"theme":"交通","group":"渡輪"},"color":"#f97316","icon":"Ship","expandable":true,"click":776},
   "usFuelStations": {"country":"US","name":{"zh":"加油站","alt":"Gas Stations"},"section":{"theme":"能源","group":"加油站"},"color":"#F2622E","icon":"Fuel","expandable":true,"click":773},
   "usHighways": {"country":"US","name":{"zh":"國家公路系統","alt":"National Highway System"},"section":{"theme":"交通","group":"公路"},"color":"#ef4444","icon":"Route","expandable":true,"click":780},
-  "usNavAids": {"country":"US","name":{"zh":"航標","alt":"Aids to Navigation"},"section":{"theme":"交通","group":"航標"},"color":"#fbbf24","icon":"Anchor","expandable":true,"click":774},
+  "usNavAids": {"country":"US","name":{"zh":"航標","alt":"Aids to Navigation"},"section":{"theme":"交通","group":"航標"},"color":"#f59e0b","icon":"Anchor","expandable":true,"click":774},
   "usOceanStations": {"country":"US","name":{"zh":"潮位站與浮標站","alt":"Tide & Buoy Stations"},"section":{"theme":"海洋","group":"海象觀測站"},"color":"#60a5fa","icon":"WavesHorizontal","expandable":true,"click":775},
   "usOilGas": {"country":"US","name":{"zh":"油氣設施與管線","alt":"Oil & Gas Infrastructure"},"section":{"theme":"能源","group":"石化 · 油氣"},"color":"#f97316","icon":"Flame","expandable":true,"click":770},
   "usPopulation": {"country":"US","name":{"zh":"人口密度","alt":"Population Density","qualifier":"ACS 2020–2024"},"section":{"theme":"人口社經","group":"人口分布"},"color":"#f59e0b","icon":"Users","expandable":true,"click":782},
