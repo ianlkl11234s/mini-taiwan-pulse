@@ -4267,6 +4267,139 @@
    "s3_key": "deploy-assets/geo/waste_stops_static_20260930.pmtiles"
   },
   {
+   "path": "public/geo/water_flood_150mm_6hr.pmtiles",
+   "bytes": 2716096,
+   "sha256": "ab691083710a8768ddad3427ffd95789389669fb5e40159c5cbf280e24217bd7",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/water_flood_150mm_6hr.pmtiles"
+  },
+  {
+   "path": "public/geo/water_flood_150mm_6hr_points.pmtiles",
+   "bytes": 131964,
+   "sha256": "3e5f1c84a6c7a8116e96a216b4c1602f7678713b2cae8ed52fa0d58ee6741786",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/water_flood_150mm_6hr_points.pmtiles"
+  },
+  {
+   "path": "public/geo/water_flood_200mm_12hr.pmtiles",
+   "bytes": 3653871,
+   "sha256": "a8ef56c3b30fd36944d93bd527d24eec7e32eef950ce93b99980d3d7d74a9b3b",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/water_flood_200mm_12hr.pmtiles"
+  },
+  {
+   "path": "public/geo/water_flood_200mm_12hr_points.pmtiles",
+   "bytes": 144085,
+   "sha256": "b72d12f1df16f8e1418dea533f961d8390590cf979a850cd03a12af524cee599",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/water_flood_200mm_12hr_points.pmtiles"
+  },
+  {
+   "path": "public/geo/water_flood_200mm_24hr.pmtiles",
+   "bytes": 2696379,
+   "sha256": "b178780e883e750e4633c23bb7210c2ead897cc87646115e49b92f1669d8abd7",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/water_flood_200mm_24hr.pmtiles"
+  },
+  {
+   "path": "public/geo/water_flood_200mm_24hr_points.pmtiles",
+   "bytes": 132545,
+   "sha256": "dbfffe2b7776ba0bb1ca647dd7bcf0f468d87d0f96b45c728c34d8ad0e377387",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/water_flood_200mm_24hr_points.pmtiles"
+  },
+  {
+   "path": "public/geo/water_flood_250mm_6hr.pmtiles",
+   "bytes": 6867967,
+   "sha256": "063e4b9789e90ec28b839b26d7c1429bc45256ed71a2715383202d65f063f7ea",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/water_flood_250mm_6hr.pmtiles"
+  },
+  {
+   "path": "public/geo/water_flood_250mm_6hr_points.pmtiles",
+   "bytes": 172784,
+   "sha256": "189b40d2910ab210a04889c545a35d8ffa5f85e90b442af30c3e38c6e036806f",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/water_flood_250mm_6hr_points.pmtiles"
+  },
+  {
+   "path": "public/geo/water_flood_300mm_12hr.pmtiles",
+   "bytes": 7498572,
+   "sha256": "1d5bcdc0bb1bcb5653d8ed7c56c6e327b72db6e4b6917a1681797c11572c7260",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/water_flood_300mm_12hr.pmtiles"
+  },
+  {
+   "path": "public/geo/water_flood_300mm_12hr_points.pmtiles",
+   "bytes": 175731,
+   "sha256": "8f763e260185b6cb5c1000c9af642c0e39fe22225f2216f3718949ed161cd889",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/water_flood_300mm_12hr_points.pmtiles"
+  },
+  {
+   "path": "public/geo/water_flood_350mm_24hr.pmtiles",
+   "bytes": 7170245,
+   "sha256": "5deaf41e6b683ab8eda55d03357f70702f212e04376ed40230438253ecd2892b",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/water_flood_350mm_24hr.pmtiles"
+  },
+  {
+   "path": "public/geo/water_flood_350mm_24hr_points.pmtiles",
+   "bytes": 177892,
+   "sha256": "fd38152cd51e64e239dbd07cf8a9c0497a7fa7c9db7e8d1137fb3fb98c0f1916",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/water_flood_350mm_24hr_points.pmtiles"
+  },
+  {
+   "path": "public/geo/water_flood_350mm_6hr.pmtiles",
+   "bytes": 11978286,
+   "sha256": "c49fb9d393f372090cb4c406b4cf52eb61261940048aa72f5ab0c8f3357a8dc4",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/water_flood_350mm_6hr.pmtiles"
+  },
+  {
+   "path": "public/geo/water_flood_350mm_6hr_points.pmtiles",
+   "bytes": 199736,
+   "sha256": "7a881a8f41070df306c4eee37771b1effca8dfa86cf0c0751ba7568dde6e6e40",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/water_flood_350mm_6hr_points.pmtiles"
+  },
+  {
+   "path": "public/geo/water_flood_400mm_12hr.pmtiles",
+   "bytes": 11762840,
+   "sha256": "7756bb8ffe93f54b05814b3930646046104a45a7e87cc7281f82006ae5589399",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/water_flood_400mm_12hr.pmtiles"
+  },
+  {
+   "path": "public/geo/water_flood_400mm_12hr_points.pmtiles",
+   "bytes": 195496,
+   "sha256": "dd1726338e556dcf20203c29418165fbe52eb18decbf6e98bb539805a25a9da3",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/water_flood_400mm_12hr_points.pmtiles"
+  },
+  {
+   "path": "public/geo/water_flood_500mm_24hr.pmtiles",
+   "bytes": 12463252,
+   "sha256": "420ad59874e2d079ad77619de7174f4faa1c01dc0e39fe61ec052ae89ec2d3c0",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/water_flood_500mm_24hr.pmtiles"
+  },
+  {
+   "path": "public/geo/water_flood_500mm_24hr_points.pmtiles",
+   "bytes": 200507,
+   "sha256": "6fa3ba036bdf430a831809240bf12de87fe47ad6da5c8b64f5ada9a79d573ac1",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/water_flood_500mm_24hr_points.pmtiles"
+  },
+  {
+   "path": "public/geo/water_flood_650mm_24hr.pmtiles",
+   "bytes": 17548584,
+   "sha256": "2dd6e715a0d1a6004c825512f8e1ff3e29482b7ea1e0d998b48537563ecbfd4b",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/water_flood_650mm_24hr.pmtiles"
+  },
+  {
    "path": "public/geo/water_flood_650mm_24hr_points.pmtiles",
    "bytes": 219729,
    "sha256": "14ad32f18358c67402957517761e519aca7fc2f3c40ceac88ec55c59bba1159a",
@@ -10488,6 +10621,34 @@
    "sha256": "c34f65a20bfda3ebfe133653107345e464f9e5b250c56d86018e2cb4f2312ecc",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/jp_bus_stops.pmtiles"
+  },
+  {
+   "path": "public/world/jp_did_ksj_1995.pmtiles",
+   "bytes": 5977608,
+   "sha256": "d019459fdb919d8d3f2d6f1b135b9a8b26175ef889e3664b90d1e1cf9cd7fee4",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/jp_did_ksj_1995.pmtiles"
+  },
+  {
+   "path": "public/world/jp_did_ksj_2000.pmtiles",
+   "bytes": 6065502,
+   "sha256": "c8222d56337cef28450a357adfa6409dd0acfb0323fdcc006d7317ba0b0132d7",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/jp_did_ksj_2000.pmtiles"
+  },
+  {
+   "path": "public/world/jp_did_ksj_2005.pmtiles",
+   "bytes": 6110077,
+   "sha256": "36e0d21472ca9cd90a2d7801d336e804125e610b1fc83dfb22c72c81f87247d3",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/jp_did_ksj_2005.pmtiles"
+  },
+  {
+   "path": "public/world/jp_did_ksj_2010.pmtiles",
+   "bytes": 6184611,
+   "sha256": "34d1351dac38b4a1be959f0bdf31fd430d765d7ead55264c4d3ad13b138c3ddb",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/jp_did_ksj_2010.pmtiles"
   },
   {
    "path": "public/world/jp_did_ksj_2015.pmtiles",
