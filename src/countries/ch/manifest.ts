@@ -1,12 +1,12 @@
 // 瑞士國家包：manifest.ts（2026-12-01；比照荷蘭國家包）。
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
-import type { ChDataKey } from "./keys";
+import { CH_DATA_KEYS, type ChDataKey } from "./keys";
 import type { LayerManifestEntry } from "../../data/layerManifest";
 import { layerName } from "../../data/layerManifest";
 import { CH_DATA_SPECS, phText } from "./chDataLayers";
-import { Activity, Bird, Bus, Cable, CloudSun, Droplet, Droplets, Factory, Flame, Fuel, Gauge, Map, Mountain, Plane, Radiation, Route, Siren, Snowflake, TrainTrack, Trees, Users, Waves, Wind, type LucideIcon } from "lucide-react";
+import { Activity, Anchor, Bike, Bird, Bus, Cable, CloudSun, Drone, Droplet, Droplets, Factory, Flame, Footprints, Fuel, Gauge, Landmark, Lightbulb, Map, Mountain, Plane, Radiation, Route, Ship, Siren, Snowflake, Tent, Thermometer, TrainTrack, Trees, Users, Waves, Wind, type LucideIcon } from "lucide-react";
 
-/** 瑞士第 0–5、11 波 39 層（2026-12-01）：規格在 chDataLayers.ts，本表只放側欄分類、名稱、關鍵字；說明取規格圖例第一句。範圍：26 Kantone、2,110 Gemeinden。 */
+/** 瑞士第 0–5、11 波 39 層（2026-12-01）＋補洞 25 層（2026-12-14）：規格在 chDataLayers.ts，本表只放側欄分類、名稱、關鍵字；說明取規格圖例第一句。範圍：26 Kantone、2,110 Gemeinden。 */
 const CH_DATA_ENTRY_META: Record<ChDataKey, { theme: string; group: string; zh: string; alt: string; icon: LucideIcon; topics: string[] }> = {
   chAdminBoundaries: { theme: "底圖", group: "行政邊界", zh: "行政區界", alt: "Administrative Boundaries", icon: Map, topics: ["瑞士", "行政區", "邊界", "州", "Kanton", "市鎮", "Gemeinde"] },
   chPopulation: { theme: "人口社經", group: "人口分布", zh: "人口密度", alt: "Population Density", icon: Users, topics: ["瑞士", "人口", "人口密度", "STATPOP"] },
@@ -47,7 +47,36 @@ const CH_DATA_ENTRY_META: Record<ChDataKey, { theme: string; group: string; zh: 
   chDryMeadows: { theme: "自然保育", group: "保護區", zh: "乾草原與乾牧場", alt: "Dry Meadows & Pastures", icon: Trees, topics: ["瑞士", "乾草原", "草地", "生物多樣性"] },
   chLandscapesBln: { theme: "自然保育", group: "保護區", zh: "國家級景觀（BLN）", alt: "Landscapes of National Importance (BLN)", icon: Mountain, topics: ["瑞士", "景觀", "自然紀念物", "BLN"] },
   chRamsar: { theme: "自然保育", group: "濕地", zh: "Ramsar 濕地", alt: "Ramsar Wetlands", icon: Bird, topics: ["瑞士", "Ramsar", "濕地"] },
+  // 補洞（2026-12-14，25 層）
+  chRhineWaterway: { theme: "交通", group: "航道", zh: "萊茵大型航運水道", alt: "Rhine Waterway", icon: Waves, topics: ["瑞士", "萊茵河", "水道", "航運", "貨船", "巴塞爾"] },
+  chShippingLines: { theme: "交通", group: "航道", zh: "湖泊與河川航線", alt: "Lake & River Boat Lines", icon: Ship, topics: ["瑞士", "航線", "渡輪", "遊船", "日內瓦湖", "蘇黎世湖"] },
+  chHarboursOsm: { theme: "交通", group: "機場與港口", zh: "港口與遊艇碼頭（OSM）", alt: "Harbours & Marinas (OSM)", icon: Anchor, topics: ["瑞士", "港口", "碼頭", "遊艇", "巴塞爾港"] },
+  chNavMarksOsm: { theme: "交通", group: "航道", zh: "助航設施（OSM）", alt: "Navigation Marks (OSM)", icon: Lightbulb, topics: ["瑞士", "暴風警示燈", "燈塔", "浮標", "立標"] },
+  chSharedMobility: { theme: "交通", group: "共享運具", zh: "共享運具站點", alt: "Shared Mobility Stations", icon: Bike, topics: ["瑞士", "共享單車", "共享汽車", "滑板車", "sharedmobility"] },
+  chCycleRoutes: { theme: "觀光", group: "戶外遊憩地", zh: "單車與直排輪路線", alt: "Cycling & Skating Routes", icon: Bike, topics: ["瑞士", "單車", "登山車", "直排輪", "SchweizMobil"] },
+  chHikingRoutes: { theme: "觀光", group: "戶外遊憩地", zh: "健行路線", alt: "Hiking Routes", icon: Footprints, topics: ["瑞士", "健行", "步道", "登山", "SchweizMobil"] },
+  chDroneZones: { theme: "交通", group: "機場與港口", zh: "無人機限制區", alt: "Drone Restriction Zones", icon: Drone, topics: ["瑞士", "無人機", "空拍", "限航區"] },
+  chLeisureFacilities: { theme: "觀光", group: "戶外遊憩地", zh: "露營、泳池與休閒場地", alt: "Campsites, Pools & Leisure", icon: Tent, topics: ["瑞士", "露營", "游泳池", "高爾夫", "動物園"] },
+  chNaturalSights: { theme: "觀光", group: "玩・自然", zh: "瀑布、洞穴與觀景點", alt: "Waterfalls, Caves & Viewpoints", icon: Mountain, topics: ["瑞士", "瀑布", "洞穴", "觀景點", "漂礫", "湧泉"] },
+  chUnescoNature: { theme: "觀光", group: "玩・自然", zh: "世界自然遺產", alt: "Natural World Heritage", icon: Landmark, topics: ["瑞士", "世界遺產", "UNESCO", "少女峰", "阿萊奇冰河"] },
+  chThermalWaters: { theme: "觀光", group: "玩・自然", zh: "溫泉與熱水井", alt: "Thermal Waters", icon: Thermometer, topics: ["瑞士", "溫泉", "熱水", "地熱", "鑽井"] },
+  chHistoricEarthquakes: { theme: "災害", group: "地震", zh: "歷史地震（1295–1991）", alt: "Historical Earthquakes (1295–1991)", icon: Activity, topics: ["瑞士", "歷史地震", "巴塞爾地震", "ECOS"] },
+  chNaturalEvents: { theme: "災害", group: "崩塌", zh: "自然災害事件紀錄", alt: "Natural Hazard Events", icon: Mountain, topics: ["瑞士", "洪水", "雪崩", "落石", "崩塌", "StorMe"] },
+  chDeepGeothermal: { theme: "能源", group: "再生能源", zh: "深層地熱計畫", alt: "Deep Geothermal Projects", icon: Flame, topics: ["瑞士", "地熱", "深層地熱", "探勘許可"] },
+  chWindPotential: { theme: "能源", group: "再生能源", zh: "風電潛力區", alt: "Wind Potential Areas", icon: Wind, topics: ["瑞士", "風電", "風力", "潛力區"] },
+  chGaugingStations: { theme: "水資源", group: "水文測站", zh: "水位與流量測站", alt: "River & Lake Gauging Stations", icon: Gauge, topics: ["瑞士", "水位", "流量", "洪水警戒", "測站"] },
+  chGroundwaterStations: { theme: "環境氣候", group: "土壤地下水", zh: "地下水測站", alt: "Groundwater Stations", icon: Gauge, topics: ["瑞士", "地下水", "湧泉", "NAQUA", "測站"] },
+  chGroundwaterBodies: { theme: "環境氣候", group: "土壤地下水", zh: "地下水體", alt: "Groundwater Bodies", icon: Droplets, topics: ["瑞士", "地下水", "含水層", "喀斯特"] },
+  chContaminatedTransport: { theme: "環境氣候", group: "土壤地下水", zh: "鐵路與機場污染場址", alt: "Railway & Airport Contaminated Sites", icon: Siren, topics: ["瑞士", "土壤污染", "污染場址", "鐵路", "機場"] },
+  chContaminatedMilitary: { theme: "環境氣候", group: "土壤地下水", zh: "軍事污染場址", alt: "Military Contaminated Sites", icon: Siren, topics: ["瑞士", "土壤污染", "污染場址", "軍事", "射擊場"] },
+  chWildlifeRestZones: { theme: "自然保育", group: "保護區", zh: "野生動物安寧區", alt: "Wildlife Rest Zones", icon: Bird, topics: ["瑞士", "野生動物", "安寧區", "滑雪", "雪鞋健行"] },
+  chProNatura: { theme: "自然保育", group: "保護區", zh: "Pro Natura 保護區", alt: "Pro Natura Reserves", icon: Trees, topics: ["瑞士", "自然保護區", "Pro Natura"] },
+  chWildlifeNetwork: { theme: "自然保育", group: "綠網與生態", zh: "野生動物廊道與通道", alt: "Wildlife Corridors & Crossings", icon: Route, topics: ["瑞士", "野生動物", "廊道", "動物通道", "綠橋"] },
+  chAmphibianRoads: { theme: "自然保育", group: "綠網與生態", zh: "兩棲類道路衝突點", alt: "Amphibian Road Conflicts", icon: Bird, topics: ["瑞士", "兩棲類", "青蛙", "路殺", "道路"] },
 };
+
+/** 補洞層（2026-12-14）：key 排在原 39 層之後，管線是 build_fill.py。 */
+const CH_FILL_KEYS: ReadonlySet<ChDataKey> = new Set(CH_DATA_KEYS.slice(39));
 
 const CH_DATA_MANIFEST_ENTRIES = Object.fromEntries(CH_DATA_SPECS.map((spec) => {
   const m = CH_DATA_ENTRY_META[spec.key];
@@ -62,7 +91,7 @@ const CH_DATA_MANIFEST_ENTRIES = Object.fromEntries(CH_DATA_SPECS.map((spec) => 
     expandable: true,
     color: spec.color,
     icon: m.icon,
-    upstream: { status: "verified", datasets: [{ datasetId: spec.file.replace(/\.pmtiles$/, ""), confidence: "HIGH" }], processing: `${phText(spec.sourceOrg)}；analytics pipelines/base_map/ch/build_waves.py；Gemeinde 歸屬以 swissBOUNDARIES3D 市鎮面空間判定`, note: lic },
+    upstream: { status: "verified", datasets: [{ datasetId: spec.file.replace(/\.pmtiles$/, ""), confidence: "HIGH" }], processing: `${phText(spec.sourceOrg)}；analytics pipelines/base_map/ch/${CH_FILL_KEYS.has(spec.key) ? "build_fill.py" : "build_waves.py"}；Gemeinde 歸屬以 swissBOUNDARIES3D 市鎮面空間判定`, note: lic },
     dataClass: "D",
     source: { kind: "custom", note: `usePhDataLayer（瑞士規格）自建 mapbox-pmtiles source；source-layer=${layers}`, staticAssets: [`./world/${spec.file}`] },
     legend: spec.key,
@@ -75,7 +104,7 @@ const CH_DATA_MANIFEST_ENTRIES = Object.fromEntries(CH_DATA_SPECS.map((spec) => 
 
 
 export const CH_PACK_MANIFEST = {
-  // 🇨🇭 瑞士 Switzerland（2026-12-01 第 0–5、11 波 39 層；全部由 CH_DATA_MANIFEST_ENTRIES 派生）
+  // 🇨🇭 瑞士 Switzerland（2026-12-01 第 0–5、11 波 39 層，12-14 補 25 層；全部由 CH_DATA_MANIFEST_ENTRIES 派生）
   ...CH_DATA_MANIFEST_ENTRIES,
   // <codemod:append CH_PACK_MANIFEST>
 } satisfies Record<ChDataKey, LayerManifestEntry>;
