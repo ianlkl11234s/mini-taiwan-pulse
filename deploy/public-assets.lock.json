@@ -11283,14 +11283,14 @@
   {
    "path": "public/world/kr_erosion_shoreline.pmtiles",
    "bytes": 1656542,
-   "sha256": "832b9797abbde4858752a5335acdcf8ea9ae41e1a907f2adb4c569d3fdf8fbe1",
+   "sha256": "ea69709b49e1d192bbd341357042c0692d9dc96a189b835d502918f3e58ce61d",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/kr_erosion_shoreline.pmtiles"
   },
   {
    "path": "public/world/kr_erosion_zones.pmtiles",
-   "bytes": 22950,
-   "sha256": "7494039739cbba8ec6515b53d50788dc7b5fc0eab37d0859e16e18faebdd79c4",
+   "bytes": 22949,
+   "sha256": "754349a571545699f7792d9ab3ded2c98f7e0e9dfd41eac05ce65164fe866be0",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/kr_erosion_zones.pmtiles"
   },
@@ -11471,8 +11471,8 @@
   },
   {
    "path": "public/world/kr_np_shelters.pmtiles",
-   "bytes": 30795,
-   "sha256": "f532e8c35211dfcf207e0554f44e78042d40cf4fd8611bbaecc98799500e2a18",
+   "bytes": 30754,
+   "sha256": "23e4a92cf20aa5619daa50eb415844d502136ee82cb9384b4fabf865e04719f8",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/kr_np_shelters.pmtiles"
   },

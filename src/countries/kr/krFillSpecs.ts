@@ -23,7 +23,8 @@ const cats = (m: Readonly<Record<string, L3>>, colors: Readonly<Record<string, s
 
 const [BLUE, ORANGE, CYAN, AMBER, MAGENTA, TEAL, GREEN, VIOLET] = ["#2d82ff", "#ef4614", "#00daff", "#ffa41b", "#d749c7", "#00b6a6", "#0c9743", "#978fff"] as const;
 const LIME = "#b8de29";
-const ROSE = "#fb7185";
+const REEF = "#0891b2";
+const HS = "#c026d3";
 const CRIMSON = "#e11d48";
 
 const AT = "2026-12-15";
@@ -33,7 +34,7 @@ const dg = (pk: string | number) => `https://www.data.go.kr/data/${pk}/fileData.
 
 const PLACE: readonly PhField[] = [
   { prop: "sgg_name", label: l3("市郡區", "City / county / district", "市・郡・区") },
-  { prop: "sido_name", label: l3("시·도", "Province / city", "市・道") },
+  { prop: "sido_name", label: l3("市／道", "Province / City", "市・道") },
 ];
 const PLACE_SEA_NOTE = { text: l3("離岸 3 公里以上，沒有市郡區歸屬", "More than 3 km offshore, so no district is given", "沖合 3 km 以上のため市郡区なし"), when: (p: Record<string, unknown>) => p.sgg_name == null };
 
@@ -76,12 +77,12 @@ export const KR_FILL_SPECS: readonly PhLayerSpec<KrFillKey>[] = [
     cats: [cat("port", BLUE, l3("漁港", "Fishing port", "漁港"))],
     title: { props: ["name"], fallback: l3("漁港", "Fishing port", "漁港") },
     fields: [
-      { prop: "built", label: l3("年（來源欄位「연도」）", "Year (source field “연도”)", "年（出典の「연도」欄）"), kind: "year" },
+      { prop: "built", label: l3("年", "Year", "年"), kind: "year" },
       { prop: "households", label: l3("背後漁村戶數", "Households (hinterland)", "背後集落の世帯数"), kind: "num" },
       { prop: "population", label: l3("背後漁村人口", "Population (hinterland)", "背後集落の人口"), kind: "num" },
       { prop: "fishing_households", label: l3("漁業戶數", "Fishing households", "漁業世帯数"), kind: "num" },
       { prop: "fishers", label: l3("背後漁業人口", "Fishing population", "背後の漁業人口"), kind: "num" },
-      { prop: "villages", label: l3("漁村契（漁民組織）", "Fishing village associations", "漁村契"), kind: "code" },
+      { prop: "villages", label: l3("漁村漁業組織", "Fishing village cooperatives", "漁村契（漁業組織）"), kind: "code" },
       { prop: "near_port", label: l3("最近的鄰近漁港", "Nearest other fishing port", "最寄りの漁港") },
       { prop: "near_class", label: l3("該鄰近漁港的種類", "Class of that port", "その漁港の種別"), kind: "code" },
       { prop: "near_km", label: l3("距鄰近漁港", "Distance to it", "その漁港までの距離"), kind: "num", unit: "km", digits: 1 },
@@ -95,9 +96,9 @@ export const KR_FILL_SPECS: readonly PhLayerSpec<KrFillKey>[] = [
     sourceOrg: "해양수산부 어항정보（공공데이터포털）", sourceUrl: dg(3083027), license: NO_LIMIT_L, fetchedAt: AT, opacity: 0.95, loading: loading("漁港", "fishing ports", "漁港"),
   },
   {
-    key: "krArtificialReefs", file: "kr_artificial_reefs.pmtiles", sourceId: "kr-artificial-reefs", srcMinzoom: 4, srcMaxzoom: 14, color: CYAN, count: 7_958,
+    key: "krArtificialReefs", file: "kr_artificial_reefs.pmtiles", sourceId: "kr-artificial-reefs", srcMinzoom: 4, srcMaxzoom: 14, color: REEF, count: 7_958,
     parts: [point("kr-artificial-reefs-circle", "reefs", propGetter("kind"), { small: true, lowZoomPoint: { zoom: [6, 11], radius: 0.5, opacity: 0.85, stroke: 0 } })],
-    cats: cats(REEF_KIND, { square: CYAN, sunken: ORANGE, other: LIME }),
+    cats: cats(REEF_KIND, { square: REEF, sunken: ORANGE, other: LIME }),
     title: { props: ["place"], fallback: l3("人工魚礁", "Artificial reef", "人工魚礁"), fallbackBy: { prop: "kind", map: REEF_KIND } },
     fields: [
       { prop: "kind", label: l3("類別", "Category", "区分"), map: REEF_KIND },
@@ -142,9 +143,9 @@ export const KR_FILL_SPECS: readonly PhLayerSpec<KrFillKey>[] = [
   },
   {
     key: "krErosionShoreline", file: "kr_erosion_shoreline.pmtiles", sourceId: "kr-erosion-shoreline", srcMinzoom: 4, srcMaxzoom: 13, color: CRIMSON, count: 5_313,
-    parts: [line("kr-erosion-shoreline-line", "lines", periodGetter, { lineWidth: { p0: [1.3, 2.6], p1: [1.5, 2.8], p2: [1.7, 3] }, lowZoomLine: { zoom: 5, width: 1.2, opacity: 0.8 } })],
-    cats: cats(PERIOD, { p0: "#fda4af", p1: ROSE, p2: CRIMSON }),
-    title: { props: ["section"], fallback: l3("連岸侵蝕影響海岸線", "Erosion-affected shoreline", "侵食の影響を受けた海岸線") },
+    parts: [line("kr-erosion-shoreline-line", "lines", periodGetter, { lineWidth: { p0: [2.2, 3.6], p1: [2.4, 3.8], p2: [2.6, 4] }, lowZoomLine: { zoom: 5, width: 2.2, opacity: 0.95 } })],
+    cats: cats(PERIOD, { p0: AMBER, p1: CRIMSON, p2: "#7c3aed" }),
+    title: { props: ["section"], fallback: l3("海岸侵蝕線", "Erosion-affected shoreline", "沿岸侵食線") },
     fields: [
       { prop: "section", label: l3("區段名（原文）", "Section name (Korean)", "区間名（原文）"), kind: "code" },
       { prop: "year", label: l3("調查年", "Survey year", "調査年"), kind: "year" },
@@ -153,22 +154,21 @@ export const KR_FILL_SPECS: readonly PhLayerSpec<KrFillKey>[] = [
       ...PLACE,
     ],
     legendNotes: [
-      l3("連岸侵蝕影響的海岸線 5,313 段（海洋水產部）；同一處在不同年份各測一次，所以會有位置相同、年份不同的線", "5,313 shoreline sections affected by coastal erosion (Ministry of Oceans and Fisheries); the same place is surveyed in different years, so lines with identical shapes but different years exist", "沿岸侵食の影響を受けた海岸線 5,313 区間（海洋水産部）。同じ場所を年ごとに測るため、形が同じで年が異なる線がある"),
-      l3("沒有侵蝕等級，只表示「受影響的海岸線」，不能比較嚴重度；調查年月依來源欄位值推定", "No erosion grade: it only marks affected shoreline and cannot rank severity; survey year and month are inferred from the source field values", "侵食の等級はなく、影響を受けた海岸線を示すのみで深刻度は比較できない。調査年月は出典の値からの推定"),
+      l3("海岸侵蝕影響的海岸線 5,313 段（海洋水產部）；同一處不同年份各有一筆，所以會有位置相同、年份不同的線；顏色依調查年代分三期", "5,313 shoreline sections affected by coastal erosion (Ministry of Oceans and Fisheries); the same place is surveyed in different years, so lines with identical shapes but different years exist", "沿岸侵食の影響を受けた海岸線 5,313 区間（海洋水産部）。同じ場所を年ごとに測るため、形が同じで年が異なる線がある"),
+      l3("沒有侵蝕等級（沒有嚴重度），只表示「受影響的海岸線」，不能比較嚴重度；調查年月依來源欄位值推定", "No erosion grade: it only marks affected shoreline and cannot rank severity; survey year and month are inferred from the source field values", "侵食の等級はなく、影響を受けた海岸線を示すのみで深刻度は比較できない。調査年月は出典の値からの推定"),
     ],
     popupNotes: [
       { text: l3("調查年：來源未載明", "Survey year: not stated", "調査年：記載なし"), when: (p) => p.year == null },
       { text: l3("離岸 3 公里以上，沒有市郡區歸屬", "More than 3 km offshore, so no district is given", "沖合 3 km 以上のため市郡区なし"), when: (p) => p.sgg_name == null },
     ],
     sourceOrg: "해양수산부 연안침식해안선 공간정보（공공데이터포털）", sourceUrl: dg(15128150), license: NO_LIMIT_L, fetchedAt: AT, opacity: 0.9, dashLabel: null,
-    loading: loading("連岸侵蝕海岸線", "erosion-affected shoreline", "侵食海岸線"),
+    loading: loading("海岸侵蝕海岸線", "erosion-affected shoreline", "沿岸侵食線"),
   },
   {
     key: "krErosionZones", file: "kr_erosion_zones.pmtiles", sourceId: "kr-erosion-zones", srcMinzoom: 4, srcMaxzoom: 14, color: ORANGE, count: 14,
     parts: [point("kr-erosion-zones-circle", "zones", propGetter("zone"), {})],
     cats: cats(ZONE, { core: ORANGE, buffer: AMBER }, { core: { radius: 7 }, buffer: { radius: 6 } }),
-    sizeLegend: [{ prop: "zone", title: l3("點的大小", "Point size", "点の大きさ"), bands: [{ min: 0, radius: 6, label: l3("緩衝管理區", "Buffer zone", "緩衝区域") }, { min: 1, radius: 7, label: l3("核心管理區", "Core zone", "核心区域") }] }],
-    title: { props: ["name"], fallback: l3("連岸侵蝕管理區", "Coastal erosion management zone", "沿岸侵食管理区域"), fallbackBy: { prop: "zone", map: ZONE } },
+    title: { props: ["name"], fallback: l3("海岸侵蝕管理區", "Coastal erosion management zone", "沿岸侵食管理区域"), fallbackBy: { prop: "zone", map: ZONE } },
     fields: [
       { prop: "zone", label: l3("區分", "Zone type", "区分"), map: ZONE },
       { prop: "zone_ko", label: l3("區分（原文）", "Zone type (Korean)", "区分（原文）"), kind: "code" },
@@ -177,11 +177,11 @@ export const KR_FILL_SPECS: readonly PhLayerSpec<KrFillKey>[] = [
       ...PLACE,
     ],
     legendNotes: [
-      l3("依《沿岸管理法》指定的連岸侵蝕管理區 14 處（海洋水產部），來源只給一個點，實際範圍以公告為準", "14 coastal erosion management zones designated under the Coastal Management Act; the source gives a single point, so the official boundary is in the gazette", "沿岸管理法による沿岸侵食管理区域 14 か所。出典は 1 点のみで、実際の範囲は告示を参照"),
+      l3("依《沿岸管理法》指定的海岸侵蝕管理區 14 處（海洋水產部），來源只給點位，不是範圍；實際範圍以公告為準", "14 coastal erosion management zones designated under the Coastal Management Act; the source gives a single point, so the official boundary is in the gazette", "沿岸管理法による沿岸侵食管理区域 14 か所。出典は 1 点のみで、実際の範囲は告示を参照"),
       l3("核心管理區與緩衝管理區各自一點；全國僅這 14 處，點很少是正常的", "Core and buffer zones are one point each; only these 14 exist nationwide, so few dots is expected", "核心・緩衝区域は各 1 点。全国で 14 か所のみで、点が少ないのは正常"),
     ],
     popupNotes: [],
-    sourceOrg: "해양수산부 국립해양조사원 연안침식관리구역（공공데이터포털）", sourceUrl: dg(15114328), license: KOGL1_L, fetchedAt: AT, opacity: 0.95, loading: loading("連岸侵蝕管理區", "coastal erosion zones", "沿岸侵食管理区域"),
+    sourceOrg: "해양수산부 국립해양조사원 연안침식관리구역（공공데이터포털）", sourceUrl: dg(15114328), license: KOGL1_L, fetchedAt: AT, opacity: 0.95, loading: loading("海岸侵蝕管理區", "coastal erosion zones", "沿岸侵食管理区域"),
   },
   {
     key: "krSurveySites", file: "kr_survey_sites.pmtiles", sourceId: "kr-survey-sites", srcMinzoom: 4, srcMaxzoom: 14, color: LIME, count: 2_260,
@@ -220,23 +220,23 @@ export const KR_FILL_SPECS: readonly PhLayerSpec<KrFillKey>[] = [
     sourceOrg: "해양수산부 국립해양조사원 한일중간수역·한중과도수역（공공데이터포털）", sourceUrl: dg(15114340), license: KOGL1_L, fetchedAt: AT, opacity: 0.85, loading: loading("漁業協定水域", "fishery agreement zones", "漁業協定水域"),
   },
   {
-    key: "krHsZones", file: "kr_hs_zones.pmtiles", sourceId: "kr-hs-zones", srcMinzoom: 4, srcMaxzoom: 12, color: MAGENTA, count: 73,
-    parts: [fill("kr-hs-zones-fill", "zones", constGetter("zone"), { fillOpacity: 0.32, lowZoomHalo: { maxzoom: 10, width: [1.2, 1.2], blur: [0.4, 0.4], opacity: 0.8 } })],
-    cats: [cat("zone", MAGENTA, l3("高中學校群（分發區）", "High-school group zone", "高等学校学群"))],
-    title: { props: ["name"], fallback: l3("高中學校群", "High-school group zone", "高等学校学群") },
+    key: "krHsZones", file: "kr_hs_zones.pmtiles", sourceId: "kr-hs-zones", srcMinzoom: 4, srcMaxzoom: 12, color: HS, count: 73,
+    parts: [fill("kr-hs-zones-fill", "zones", constGetter("zone"), { fillOpacity: 0.48, lowZoomHalo: { maxzoom: 10, width: [1.6, 1.6], blur: [0.4, 0.4], opacity: 0.95 } })],
+    cats: [cat("zone", HS, l3("高中共同學區（分發區）", "High-school group zone", "高等学校学群"))],
+    title: { props: ["name"], fallback: l3("高中共同學區", "High-school group zone", "高等学校学群") },
     fields: [
       { prop: "office", label: l3("教育廳", "Office of Education", "教育庁") },
       { prop: "district_office", label: l3("教育支援廳", "District office", "教育支援庁") },
-      { prop: "zone_id", label: l3("學校群編號", "Zone ID", "学群 ID"), kind: "code" },
+      { prop: "zone_id", label: l3("共同學區編號", "Zone ID", "学群 ID"), kind: "code" },
       { prop: "base_date", label: l3("資料基準日", "Data reference date", "基準日"), kind: "code" },
       ...PLACE,
     ],
     legendNotes: [
-      l3("高中學校群 73 區（韓國教育設施安全院）；是一般高中的分發區，不是學區的法定公告邊界", "73 high-school group zones (Korea Educational Facilities Safety Agency); catchments for allocating general high-school students, not a gazetted school-district boundary", "高等学校学群 73 区域（韓国教育施設安全院）。一般高校の配定区域で、法定の通学区域ではない"),
+      l3("高中共同學區 73 區（韓國教育設施安全院）；是一般高中的分發區，不是學區的法定公告邊界", "73 high-school group zones (Korea Educational Facilities Safety Agency); catchments for allocating general high-school students, not a gazetted school-district boundary", "高等学校学群 73 区域（韓国教育施設安全院）。一般高校の配定区域で、法定の通学区域ではない"),
       l3("與既有「小學通學區」不同層；沒有學校群的縣市以空白呈現，不代表沒有高中", "A separate layer from the elementary school zones; areas without a zone are blank, which does not mean there are no high schools", "既存の「小学校通学区」とは別。学群のない地域は空白で、高校がないという意味ではない"),
     ],
     popupNotes: [],
-    sourceOrg: "한국교육시설안전원 고등학교학교군（공공데이터포털）", sourceUrl: dg(15159263), license: NO_LIMIT_L, fetchedAt: AT, opacity: 0.85, loading: loading("高中學校群", "high-school zones", "高等学校学群"),
+    sourceOrg: "한국교육시설안전원 고등학교학교군（공공데이터포털）", sourceUrl: dg(15159263), license: NO_LIMIT_L, fetchedAt: AT, opacity: 0.85, loading: loading("高中共同學區", "high-school zones", "高等学校学群"),
   },
   {
     key: "krNpShelters", file: "kr_np_shelters.pmtiles", sourceId: "kr-np-shelters", srcMinzoom: 4, srcMaxzoom: 14, color: VIOLET, count: 22,
@@ -260,7 +260,6 @@ export const KR_FILL_SPECS: readonly PhLayerSpec<KrFillKey>[] = [
     key: "krPeaks100", file: "kr_mountains100.pmtiles", sourceId: "kr-mountains100", srcMinzoom: 4, srcMaxzoom: 14, color: AMBER, count: 100,
     parts: [point("kr-peaks100-circle", "peaks", heightGetter, {})],
     cats: cats(HEIGHT, { h0: AMBER, h1: ORANGE, h2: MAGENTA }, { h0: { radius: 4.5 }, h1: { radius: 5.5 }, h2: { radius: 7 } }),
-    sizeLegend: [{ prop: "height_m", title: l3("山高", "Height", "標高"), bands: [{ min: 0, radius: 4.5, label: "<1,000 m" }, { min: 1000, radius: 5.5, label: "1,000–1,499 m" }, { min: 1500, radius: 7, label: "≥1,500 m" }] }],
     title: { props: ["name"], fallback: l3("名山", "Mountain", "名山") },
     fields: [
       { prop: "height_m", label: l3("海拔", "Height", "標高"), kind: "num", unit: "m", digits: 1 },
@@ -279,9 +278,9 @@ export const KR_FILL_SPECS: readonly PhLayerSpec<KrFillKey>[] = [
     key: "krUlvAirspace", file: "kr_ulv_airspace.pmtiles", sourceId: "kr-ulv-airspace", srcMinzoom: 4, srcMaxzoom: 14, color: BLUE, count: 34,
     parts: [
       fill("kr-ulv-airspace-fill", "areas", propGetter("kind"), { fillOpacity: 0.3, lowZoomHalo: { maxzoom: 11, width: [1.2, 1.2], blur: [0.4, 0.4], opacity: 0.8 } }),
-      point("kr-ulv-airspace-circle", "centres", propGetter("kind"), { small: true, filter: ["<", ["zoom"], 9] }),
+      point("kr-ulv-airspace-circle", "centres", propGetter("kind"), { filter: ["<", ["zoom"], 8] }),
     ],
-    cats: cats(ULV, { general: BLUE, dedicated: ORANGE }),
+    cats: cats(ULV, { general: BLUE, dedicated: ORANGE }, { general: { radius: 6 }, dedicated: { radius: 6 } }),
     title: { props: ["name"], fallback: l3("超輕型載具空域", "Ultralight aircraft airspace", "超軽量動力機空域") },
     fields: [
       { prop: "code", label: l3("空域代碼", "Airspace code", "空域コード"), kind: "code" },
@@ -294,7 +293,7 @@ export const KR_FILL_SPECS: readonly PhLayerSpec<KrFillKey>[] = [
     ],
     legendNotes: [
       l3("國土交通部公告的超輕型載具（含無人機）飛行空域 34 處；圓形空域依「中心點加半徑」畫出，多邊形依公告頂點", "34 flight zones for ultralight aircraft (including drones) announced by the Ministry of Land; circles are drawn from centre and radius, polygons from the gazetted vertices", "国土交通部が公示した超軽量飛行装置（無人機を含む）の飛行空域 34 か所。円は中心点と半径、多角形は公示の頂点から描画"),
-      l3("高度上限 500 呎（對地）；僅供參考，不能當飛行許可，實際飛行請查最新公告", "Ceiling 500 ft above ground; for reference only, not a flight permit — check current notices before flying", "高度上限は対地 500 ft。参考情報で飛行許可ではなく、飛行前に最新の公示を確認"),
+      l3("全國視野以圓點標出位置，放大後只留範圍；高度上限 500 呎（對地）；僅供參考，不能當飛行許可，實際飛行請查最新公告", "Shown as dots at national zoom and as extents once zoomed in. Ceiling 500 ft above ground; for reference only, not a flight permit — check current notices before flying", "全国表示では点、拡大すると範囲のみ。高度上限は対地 500 ft。参考情報で飛行許可ではなく、飛行前に最新の公示を確認"),
     ],
     popupNotes: [{ text: l3("圓形空域的外圈是以半徑換算的近似圓", "Circle outlines are approximated from the radius", "円形空域の外周は半径から近似した円"), when: (p) => p.shape === "circle" }],
     sourceOrg: "국토교통부 항공레저 초경량비행장치공역（공공데이터포털）", sourceUrl: dg(15061946), license: NO_LIMIT_L, fetchedAt: AT, opacity: 0.85, loading: loading("超輕型載具空域", "ultralight aircraft airspace", "超軽量動力機空域"),
