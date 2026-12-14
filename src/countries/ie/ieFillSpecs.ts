@@ -303,7 +303,7 @@ export const IE_FILL_SPECS: readonly PhLayerSpec<IeFillKey>[] = [
     license: l3("來源未標示授權", "No licence stated by the source", "出典にライセンス表示なし"), fetchedAt: AT, opacity: 0.8, loading: loading("無人機空域", "UAS zones", "ドローン空域"),
   },
   {
-    key: "iePostOfficesOsm", file: "ie_post_offices_osm.pmtiles", sourceId: "ie-post-offices-osm", srcMinzoom: 4, srcMaxzoom: 14, color: POST_COLORS.an_post, count: 814,
+    key: "iePostOfficesOsm", file: "ie_post_offices_osm.pmtiles", sourceId: "ie-post-offices-osm", srcMinzoom: 4, srcMaxzoom: 14, color: POST_COLORS.an_post, count: 795,
     parts: [point("ie-post-offices-osm-circle", "offices", propGetter("kind"), { small: true, lowZoomPoint: { zoom: [6, 11], radius: 0.8, opacity: 0.9, stroke: 0.4 } })],
     cats: [cat("an_post", POST_COLORS.an_post, POST_KIND.an_post), cat("other", POST_COLORS.other, POST_KIND.other)],
     title: { props: ["name"], fallback: l3("郵局", "Post office", "郵便局") },
@@ -316,7 +316,7 @@ export const IE_FILL_SPECS: readonly PhLayerSpec<IeFillKey>[] = [
       ...PLACE,
     ],
     legendNotes: [
-      l3("OpenStreetMap 志工標註的郵局 814 處（愛爾蘭共和國；北愛與英國郵局已剔除）：An Post 782、其他 32；只有名稱、營運者、品牌與營業時間，沒有電話、網站、地址", "814 post offices tagged by OpenStreetMap volunteers (Republic of Ireland; Northern Ireland and UK post offices removed): 782 An Post, 32 other; only name, operator, brand and opening hours, no phone, website or address", "OpenStreetMap のボランティアが付与した郵便局 814（アイルランド共和国。北アイルランドと英国の郵便局は除外）：An Post 782、その他 32。名称・運営者・ブランド・営業時間のみで、電話・ウェブサイト・住所はない"),
+      l3("OpenStreetMap 志工標註的郵局 795 處（愛爾蘭共和國；北愛與英國郵局已剔除）：An Post 782、其他 13；只有名稱、營運者、品牌與營業時間，沒有電話、網站、地址", "795 post offices tagged by OpenStreetMap volunteers (Republic of Ireland; Northern Ireland and UK post offices removed): 782 An Post, 13 other; only name, operator, brand and opening hours, no phone, website or address", "OpenStreetMap のボランティアが付与した郵便局 795（アイルランド共和国。北アイルランドと英国の郵便局は除外）：An Post 782、その他 13。名称・運営者・ブランド・営業時間のみで、電話・ウェブサイト・住所はない"),
       l3("An Post 官方清單只有沒有授權的社群 CSV，所以改用 OSM（ODbL）；OSM 沒標的郵局不會出現，也不代表仍在營業", "The An Post list exists only as an unlicensed community CSV, so OSM (ODbL) is used; post offices not mapped in OSM do not appear, and a mapped one is not necessarily still open", "An Post の公式一覧はライセンスのない有志 CSV しかないため OSM（ODbL）を使用。OSM に載っていない郵便局は表示されず、載っていても営業中とは限らない"),
     ],
     popupNotes: [missing("name", "名稱", "Name", "名称"), missing("opening_hours", "營業時間", "Opening hours", "営業時間"), noLa],

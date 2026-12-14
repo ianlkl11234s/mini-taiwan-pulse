@@ -10470,8 +10470,8 @@
   },
   {
    "path": "public/world/ie_post_offices_osm.pmtiles",
-   "bytes": 943962,
-   "sha256": "7c4ddf97c019fb1eff279063f9cd4dbc81cd6ad81312f40c83a0edfdd72fc36a",
+   "bytes": 919714,
+   "sha256": "8123f71703c54fd633d7fe312bde807ae8f89f2dc654ecbb5c74ff28d08d5fc3",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/ie_post_offices_osm.pmtiles"
   },
