@@ -10476,6 +10476,13 @@
    "s3_key": "deploy-assets/world/jp_airports.geojson"
   },
   {
+   "path": "public/world/jp_bus_routes.pmtiles",
+   "bytes": 27121533,
+   "sha256": "f728c012d4191478d65977061a11e2c7d6949859f07b13566e63f0712b89592d",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/jp_bus_routes.pmtiles"
+  },
+  {
    "path": "public/world/jp_bus_stops.pmtiles",
    "bytes": 20218221,
    "sha256": "c34f65a20bfda3ebfe133653107345e464f9e5b250c56d86018e2cb4f2312ecc",

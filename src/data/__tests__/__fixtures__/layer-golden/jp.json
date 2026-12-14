@@ -1,5 +1,5 @@
 {
-  "count": 124,
+  "count": 125,
   "gisLayers": {
     "jmaAmedas": {
       "layers": [
@@ -119,6 +119,12 @@
         "jp-building-height-extrusion"
       ],
       "type": "jpBuildingHeight"
+    },
+    "jpBusRoutes": {
+      "layers": [
+        "jp-bus-routes-line"
+      ],
+      "type": "jpBusRoutes"
     },
     "jpBusStops": {
       "layers": [
@@ -5657,6 +5663,40 @@
         ],
         "type": "select",
         "value": "0"
+      }
+    ],
+    "jpBusRoutes": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "1 家業者",
+            "value": "o1"
+          },
+          {
+            "label": "2 家業者",
+            "value": "o2"
+          },
+          {
+            "label": "3 家以上",
+            "value": "o3"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "o1",
+          "o2",
+          "o3"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
       }
     ],
     "jpBusStops": [
