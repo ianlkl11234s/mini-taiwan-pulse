@@ -162,7 +162,16 @@ export interface PhPart {
    * 面：小面拉遠只剩次像素時，在 `maxzoom` 以下加同色模糊外框光暈（layer id `<id>-halo`，不接點擊），標出位置；
    * 放大到 `maxzoom` 起只畫面（比照 gbCoastalErosionRisk 低縮放加寬外框）。例：新斯科細亞養殖租約。
    */
-  lowZoomHalo?: { maxzoom: number };
+  lowZoomHalo?: {
+    maxzoom: number;
+    /** 線寬、模糊 px：[z5, maxzoom]；省略＝[7, 3]、[4, 1.5] */ width?: readonly [number, number]; blur?: readonly [number, number];
+    /** 透明度倍率；省略＝1 */ opacity?: number;
+  };
+  /**
+   * 點：密集點層拉遠時縮小、變淡、去描邊，`zoom[0]` 以下用倍率、到 `zoom[1]` 線性回到原樣（之後和沒設相同）。
+   * `radiusByCat`＝個別類別值的半徑倍率（例：燈塔保持突出）。不與 hollow／ring／執行期顏色覆蓋（PhColorOverride）併用。省略＝各縮放同樣式。
+   */
+  lowZoomPoint?: { zoom: readonly [number, number]; radius: number; radiusByCat?: Readonly<Record<string, number>>; opacity: number; stroke: number };
 }
 /** 規格文字取語系：字串原樣，L3 依 locale 取（`locale` 省略＝中文，給地圖署名、loading 等不隨語系的地方）。 */
 export function phText(v: string | L3, locale = "zh"): string {

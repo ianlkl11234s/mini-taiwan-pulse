@@ -1196,7 +1196,7 @@ export const FI_DATA_SPECS: readonly FiLayerSpec[] = [
     key: "fiNavLights", file: "fi_nav_aids.pmtiles", sourceId: "fi-nav-lights", srcMinzoom: 3, srcMaxzoom: 14, color: ORANGE, count: 4_462,
     parts: [point("fi-nav-lights-circle", "lights", 3, mapGetter("type", {
       Merimajakka: "major", Tunnusmajakka: "major", Sektoriloisto: "sector", Suuntaloisto: "sector", Linjamerkki: "leading", Viitta: "floating", Poiju: "floating",
-    }), { small: true })],
+    }), { small: true, lowZoomPoint: { zoom: [5, 9], radius: 0.5, radiusByCat: { major: 0.6, sector: 0.45 }, opacity: 1, stroke: 0 } })],
     cats: [
       idc("major", ORANGE, "海上燈塔", "Lighthouse", "灯台", { radius: 7 }),
       idc("sector", MAGENTA, "扇形燈、導向燈", "Sector or directional light", "分弧灯・指向灯", { radius: 4 }),
@@ -1223,7 +1223,7 @@ export const FI_DATA_SPECS: readonly FiLayerSpec[] = [
   },
   {
     key: "fiNavMarks", file: "fi_nav_aids.pmtiles", sourceId: "fi-nav-marks", srcMinzoom: 4, srcMaxzoom: 14, color: GREEN, count: 28_978,
-    parts: [point("fi-nav-marks-circle", "marks", 4, NAV_MARK_GETTER, { small: true })],
+    parts: [point("fi-nav-marks-circle", "marks", 4, NAV_MARK_GETTER, { small: true, lowZoomPoint: { zoom: [5, 9], radius: 0.4, opacity: 1, stroke: 0 } })],
     cats: [
       idc("port", ORANGE, "左側標（紅）", "Port-hand mark (red)", "左舷標識（赤）"),
       idc("starboard", GREEN, "右側標（綠）", "Starboard-hand mark (green)", "右舷標識（緑）"),
@@ -1353,7 +1353,7 @@ export const FI_DATA_SPECS: readonly FiLayerSpec[] = [
   },
   {
     key: "fiBusStops", file: "fi_bus_stops.pmtiles", sourceId: "fi-bus-stops", srcMinzoom: 4, srcMaxzoom: 14, color: BLUE, count: 88_349,
-    parts: [point("fi-bus-stops-circle", "stops", 4, mapGetter("kind", { local: "local", tram: "tram", terminal: "terminal" }), { small: true })],
+    parts: [point("fi-bus-stops-circle", "stops", 4, mapGetter("kind", { local: "local", tram: "tram", terminal: "terminal" }), { small: true, lowZoomPoint: { zoom: [7, 12], radius: 0.3, radiusByCat: { terminal: 0.4 }, opacity: 0.85, stroke: 0 } })],
     cats: [
       idc("local", BLUE, "公車站", "Bus stop", "バス停"),
       idc("tram", MAGENTA, "路面電車站", "Tram stop", "路面電車の停留所", { radius: 4 }),
@@ -1444,7 +1444,7 @@ export const FI_DATA_SPECS: readonly FiLayerSpec[] = [
   {
     key: "fiGroundwaterAreas", file: "fi_groundwater_areas.pmtiles", sourceId: "fi-groundwater-areas", srcMinzoom: 4, srcMaxzoom: 13, color: BLUE, count: 4_382,
     parts: [
-      fill("fi-groundwater-areas-fill", "areas", 4, mapGetter("class", { 1: "c1", "1E": "c1", 2: "c2", "2E": "c2", E: "e" }), { lowZoomHalo: { maxzoom: 7 } }),
+      fill("fi-groundwater-areas-fill", "areas", 4, mapGetter("class", { 1: "c1", "1E": "c1", 2: "c2", "2E": "c2", E: "e" }), { lowZoomHalo: { maxzoom: 7, width: [1, 1], blur: [0.4, 0.4], opacity: 0.6 } }),
       line("fi-groundwater-areas-recharge-line", "recharge", 8, constGetter("recharge"), { lineWidth: { recharge: [1.6, 2.4] }, dashed: true }),
     ],
     cats: [
