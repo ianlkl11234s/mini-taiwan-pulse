@@ -25,6 +25,7 @@ ap.add_argument("--towns", default="松山,埔里,萬榮")
 ap.add_argument("--lang", default="zh-TW")
 ap.add_argument("--light", action="store_true", help="淺色底圖")
 ap.add_argument("--shots", default="", help="截圖資料夾（空＝不截圖）")
+ap.add_argument("--bottom", action="store_true", help="另截一張檔案捲到底的圖")
 ap.add_argument("--selftest", action="store_true", help="自我檢驗：故意把 body 右內距加大 150px，應該偵測到文字超出（應出現 FAIL）")
 ap.add_argument("--profiles", default="public/geo/h3_territory/town_profiles_20261214.json")
 opt = ap.parse_args()
@@ -173,6 +174,9 @@ def main():
                 if not (isinstance(st, dict) and st.get("hidden")): probs.append(f"原面板內容未收起 {st}")
                 shot(f"{tag}_檔案頂端")
             flow_layers(tag, flow)
+            if opt.bottom:
+                ev("(()=>{const b=document.querySelector('.tp-body')||document.querySelector('.territory-profile');b.scrollTo({top:1e5});return 1})()"); time.sleep(1.5); shot(f"{tag}_下半")
+                ev("(()=>{const b=document.querySelector('.tp-body');b&&b.scrollTo({top:0});return 1})()")
             before = ev("document.querySelector('.tp-title')?.innerText||''")
             if click_el(q("[data-tp=simlink]"), "相似鄉鎮", pause=4):
                 after = ev("document.querySelector('.tp-title')?.innerText||''")

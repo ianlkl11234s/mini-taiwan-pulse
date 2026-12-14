@@ -239,7 +239,7 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
   }, [close]);
   useEffect(() => { headRef.current?.focus({ preventScroll: true }); }, []);
   // 換鄉鎮：捲回頂端
-  useEffect(() => { bodyRef.current?.scrollTo({ top: 0 }); }, [profileCode]);
+  useEffect(() => { bodyRef.current?.scrollTo({ top: 0 }); if (variant === "sheet") headRef.current?.scrollIntoView({ block: "start" }); }, [profileCode, variant]);
 
   const town: TownProfile | null = data ? profileOf(data, profileCode) : null;
   const model = useMemo(() => {
