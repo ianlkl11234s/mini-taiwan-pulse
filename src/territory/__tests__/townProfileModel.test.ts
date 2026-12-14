@@ -432,8 +432,9 @@ describe.skipIf(!existsSync(REAL))("鄉鎮檔案：資料契約（本機有檔�
 
 const GRID = join(root, "public/geo/h3_territory/tw_h3_grid_20261214.pmtiles");
 describe.skipIf(!existsSync(REAL) || !existsSync(GRID))("鄉鎮檔案：災害格數（200 m 格，與 cells_r9 一致）", () => {
-  const data: TownProfilesFile = JSON.parse(readFileSync(REAL, "utf8"));
-  const fd = openSync(GRID, "r");
+  // skipIf 仍會執行這個函式本體（CI 沒有資料檔），讀檔要各自判斷
+  const data: TownProfilesFile = existsSync(REAL) ? JSON.parse(readFileSync(REAL, "utf8")) : ({} as never);
+  const fd = existsSync(GRID) ? openSync(GRID, "r") : -1;
   const src: Source = {
     getKey: () => "grid",
     getBytes: async (offset, length) => {
