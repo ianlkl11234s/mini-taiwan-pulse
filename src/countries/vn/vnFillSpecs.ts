@@ -49,7 +49,7 @@ const CROP_CATS: readonly PhCat[] = [
 
 export const VN_FILL_SPECS: readonly Spec[] = [
   {
-    key: "vnNavAids", file: "vn_nav_aids_osm.pmtiles", sourceId: "vn-nav-aids", srcMinzoom: 4, srcMaxzoom: 14, color: "#d946ef", count: 188, opacity: 0.95,
+    key: "vnNavAids", file: "vn_nav_aids_osm.pmtiles", sourceId: "vn-nav-aids", srcMinzoom: 4, srcMaxzoom: 14, color: "#d946ef", count: 149, opacity: 0.95,
     parts: [{ id: "vn-nav-aids-circle", sourceLayer: "aids", geom: "point", minzoom: 4, cat: propGetter("kind") }],
     cats: AID_CATS,
     title: { props: ["name", "name_en"], fallback: l3("航標", "Navigation aid", "航路標識"), fallbackBy: { prop: "kind", map: catMap(AID_CATS) } },
@@ -65,16 +65,16 @@ export const VN_FILL_SPECS: readonly Spec[] = [
       PROV,
     ],
     legendNotes: [
-      l3("OpenStreetMap 志工標註的燈塔 110、燈樁 16、浮標 58、其他航標燈 4（共 188 處）；燈塔與其他燈 150 公尺內重複標註已合併 4 處；非官方，不可用於航行", "188 aids tagged by OpenStreetMap volunteers: 110 lighthouses, 16 beacons, 58 buoys and 4 other navigation lights; duplicates within 150 m merged (4); unofficial, not for navigation", "OpenStreetMap のボランティアが付けた 188 か所：灯台 110・灯標 16・ブイ 58・その他の航路標識灯 4。150 m 以内の重複 4 件を統合。非公式で航海には使えない"),
+      l3("OpenStreetMap 志工標註的燈塔 103、燈樁 16、浮標 26、其他航標燈 4（共 149 處）；燈塔與其他燈 150 公尺內重複標註已合併 4 處；非官方，不可用於航行", "149 aids tagged by OpenStreetMap volunteers: 103 lighthouses, 16 beacons, 26 buoys and 4 other navigation lights; duplicates within 150 m merged (4); unofficial, not for navigation", "OpenStreetMap のボランティアが付けた 149 か所：灯台 103・灯標 16・ブイ 26・その他の航路標識灯 4。150 m 以内の重複 4 件を統合。非公式で航海には使えない"),
       l3("未找到可下載的官方名冊（查過 HDX、Open Development Mekong 與網路搜尋）；有點不代表完整，沒有點也不代表沒有", "No downloadable official register was found (HDX, Open Development Mekong and web search checked); present points are not a complete list, and absence does not mean none", "ダウンロードできる公式名簿は見つからなかった（HDX・Open Development Mekong・Web 検索を確認）。点があっても網羅とは限らず、ないからといって存在しないとは限らない"),
-      l3("點位照來源資料顯示，說明不涉主權；39 處在 34 省面之外（遠海島礁與海上），省欄空白；營運者欄因部分標註寫單位所屬而不輸出", "Points are shown as in the source and the notes take no position on sovereignty; 39 lie outside the 34 province polygons (offshore islets and sea) and have no province; the operator field is not output because some tags name the unit's affiliation", "点は出典のとおり表示し、主権に関する立場は示さない。39 か所は 34 省の面の外（沖合の島礁・海上）で省は空欄。一部の記載に所属が含まれるため運営者欄は出力しない"),
+      l3("南海 Hoàng Sa／Trường Sa 不輸出（剔除 38 處：燈塔 7、浮標 31）；另剔除北部灣離岸浮標 1 處；近岸點若在省面外 25 公里內，省欄填最近省；營運者欄因部分標註寫單位所屬而不輸出", "South China Sea (Hoàng Sa / Trường Sa) is not output (38 removed: 7 lighthouses, 31 buoys); 1 offshore buoy in the Gulf of Tonkin also removed; nearshore points outside province polygons (within 25 km) carry the nearest province; the operator field is not output because some tags name the unit's affiliation", "南シナ海 Hoàng Sa／Trường Sa は出力しない（38 か所を除外：灯台 7・ブイ 31）。トンキン湾の沖合ブイ 1 か所も除外。省の面の外 25 km 以内の沿岸の点は最寄りの省を記載。一部の記載に所属が含まれるため運営者欄は出力しない"),
     ],
-    popupNotes: [OFF_PROVINCE, NEAREST],
+    popupNotes: [NEAREST],
     sourceOrg: OSM_ORG, sourceUrl: OSM_URL, license: "ODbL 1.0", fetchedAt: AT,
     loading: loading("燈塔與航標", "lighthouses and navigation aids", "灯台と航路標識"),
   },
   {
-    key: "vnFerryRoutes", file: "vn_ferries_osm.pmtiles", sourceId: "vn-ferry-routes", srcMinzoom: 4, srcMaxzoom: 12, color: "#10b981", count: 525, opacity: 0.9,
+    key: "vnFerryRoutes", file: "vn_ferries_osm.pmtiles", sourceId: "vn-ferry-routes", srcMinzoom: 4, srcMaxzoom: 12, color: "#10b981", count: 522, opacity: 0.9,
     parts: [{ id: "vn-ferry-routes-line", sourceLayer: "routes", geom: "line", minzoom: 4, cat: constGetter("route"), lineWidth: { route: [2.6, 4] } }],
     cats: [cat("route", "#10b981", "渡輪航線（示意）", "Ferry route (schematic)", "フェリー航路（概略）")],
     dashLabel: null,
@@ -92,8 +92,8 @@ export const VN_FILL_SPECS: readonly Spec[] = [
       PROV,
     ],
     legendNotes: [
-      l3("OpenStreetMap 的渡輪航線 525 條（關聯 3 條、獨立線 522 條；往返相同路徑合併 2 條），其中 320 條有名稱；示意線，不是時刻表或航道", "525 OpenStreetMap ferry routes (3 relations and 522 standalone lines; 2 identical two-way paths merged), 320 of them named; schematic lines, not timetables or fairways", "OpenStreetMap のフェリー航路 525 本（リレーション 3・単独の線 522。往復で同じ経路 2 本を統合）で、名称があるのは 320 本。概略線で、時刻表や航路ではない"),
-      l3("碰到鄰國陸地的航線整條保留（1 條）；Geofabrik 越南切檔外的段可能被截斷；停航的渡輪可能仍留在 OSM", "Routes touching a neighbouring country's land are kept whole (1); segments outside the Geofabrik Vietnam extract may be cut; suspended ferries may remain in OSM", "隣国の陸地に接する航路は全線を残す（1 本）。Geofabrik のベトナム抽出範囲外の区間は切れていることがある。運休中のフェリーが OSM に残っていることもある"),
+      l3("OpenStreetMap 的渡輪航線 522 條（關聯 3 條、獨立線 519 條；往返相同路徑合併 2 條），其中 317 條有名稱；示意線，不是時刻表或航道", "522 OpenStreetMap ferry routes (3 relations and 519 standalone lines; 2 identical two-way paths merged), 317 of them named; schematic lines, not timetables or fairways", "OpenStreetMap のフェリー航路 522 本（リレーション 3・単独の線 519。往復で同じ経路 2 本を統合）で、名称があるのは 317 本。概略線で、時刻表や航路ではない"),
+      l3("南海 Hoàng Sa／Trường Sa 不輸出（剔除 3 條）；碰到鄰國陸地的航線整條保留（1 條）；Geofabrik 越南切檔外的段可能被截斷；停航的渡輪可能仍留在 OSM", "South China Sea (Hoàng Sa / Trường Sa) is not output (3 removed); routes touching a neighbouring country's land are kept whole (1); segments outside the Geofabrik Vietnam extract may be cut; suspended ferries may remain in OSM", "南シナ海 Hoàng Sa／Trường Sa は出力しない（3 本を除外）。隣国の陸地に接する航路は全線を残す（1 本）。Geofabrik のベトナム抽出範囲外の区間は切れていることがある。運休中のフェリーが OSM に残っていることもある"),
       l3("OSM 沒有畫成航線的渡輪不會出現；覆蓋依 OSM 社群", "Ferries not mapped as routes in OSM do not appear; coverage depends on the OSM community", "OSM に航路として描かれていないフェリーは表示されない。網羅度は OSM コミュニティ次第"),
     ],
     popupNotes: [OFF_PROVINCE, NEAREST],

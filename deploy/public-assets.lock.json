@@ -13970,8 +13970,8 @@
   },
   {
    "path": "public/world/vn_ferries_osm.pmtiles",
-   "bytes": 401779,
-   "sha256": "de0242a897280dc64b12fb01fcb5f64bca43d53ecea54b764ba46f9bc88a3731",
+   "bytes": 395192,
+   "sha256": "b055b872fa899843731fed53646319be715eddc69334365f21f3f07b27607339",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/vn_ferries_osm.pmtiles"
   },
@@ -14047,8 +14047,8 @@
   },
   {
    "path": "public/world/vn_nav_aids_osm.pmtiles",
-   "bytes": 177639,
-   "sha256": "bbcdb0c8683147dcdb241eaa9b89202dd5d3bb939cc29dbb508f4f639eca8f83",
+   "bytes": 157819,
+   "sha256": "5fd8228c51c9ee8f0f19a4cec6e7c016135551d22584060105c1223cc0493421",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/vn_nav_aids_osm.pmtiles"
   },
