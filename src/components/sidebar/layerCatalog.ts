@@ -4354,6 +4354,7 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "ID",
     defaultCollapsed: true,
     groups: [
+      { title: "觀光村", layers: [fromManifest("idVillageTourism")] },
       { title: "玩・自然", layers: [fromManifest("idNatureSpots")] },
       { title: "營地與山屋", layers: [fromManifest("idCamps")] },
       { title: "體驗", layers: [fromManifest("idExperiences")] },

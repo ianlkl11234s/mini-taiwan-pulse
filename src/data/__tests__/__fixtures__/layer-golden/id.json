@@ -1,5 +1,5 @@
 {
-  "count": 53,
+  "count": 56,
   "gisLayers": {
     "idAccommodation": {
       "layers": [
@@ -64,6 +64,13 @@
         "id-cultural-circle"
       ],
       "type": "idCulturalFacilities"
+    },
+    "idDams": {
+      "layers": [
+        "id-dams-circle",
+        "id-dams-reservoir-fill"
+      ],
+      "type": "idDams"
     },
     "idDibiHydromet": {
       "layers": [
@@ -231,6 +238,13 @@
       ],
       "type": "idRenewables"
     },
+    "idRivers": {
+      "layers": [
+        "id-rivers-line",
+        "id-rivers-area-fill"
+      ],
+      "type": "idRivers"
+    },
     "idRuralDevelopment": {
       "layers": [
         "id-rural-kabkota-fill",
@@ -286,6 +300,12 @@
         "id-veterinary-circle"
       ],
       "type": "idVeterinary"
+    },
+    "idVillageTourism": {
+      "layers": [
+        "id-village-tourism-circle"
+      ],
+      "type": "idVillageTourism"
     },
     "idWaterFacilities": {
       "layers": [
@@ -934,6 +954,44 @@
         "step": 0.05,
         "value": 0.8,
         "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "idDams": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "水壩（124；圓大小＝水庫容量）",
+            "value": "dam"
+          },
+          {
+            "label": "水庫範圍（83）",
+            "value": "reservoir"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "dam",
+          "reservoir"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
       },
       {
         "label": "大小 1.0",
@@ -2341,6 +2399,50 @@
         "valueText": "1.0"
       }
     ],
+    "idRivers": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "主幹（單線 ≥60 km；660）",
+            "value": "major"
+          },
+          {
+            "label": "幹流（20–60 km；3,601）",
+            "value": "trunk"
+          },
+          {
+            "label": "支流（5–20 km；18,983）",
+            "value": "branch"
+          },
+          {
+            "label": "小溪（<5 km；47,343）",
+            "value": "small"
+          },
+          {
+            "label": "河川面（寬河道、河口；2,395）",
+            "value": "area"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "major",
+          "trunk",
+          "branch",
+          "small",
+          "area"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
     "idRuralDevelopment": [
       {
         "label": "行政層級",
@@ -2769,6 +2871,39 @@
         "type": "multiSelect",
         "value": [
           "veterinarian"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "idVillageTourism": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "觀光村（Jadesta 登錄，2,533）",
+            "value": "village"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "village"
         ]
       },
       {

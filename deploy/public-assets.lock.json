@@ -9797,6 +9797,13 @@
    "s3_key": "deploy-assets/world/id_cultural_facilities.pmtiles"
   },
   {
+   "path": "public/world/id_dams.pmtiles",
+   "bytes": 413834,
+   "sha256": "43677f3c5b2ceefabaecfe4c10215b5977ce473513c12f89f8c05a05f77a1fb0",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/id_dams.pmtiles"
+  },
+  {
    "path": "public/world/id_dibi_hydromet.pmtiles",
    "bytes": 13107243,
    "sha256": "bbb1b9d23b2de58b3949debc8ad223140516d86f74c5dc113a7186c8beab974c",
@@ -10000,6 +10007,13 @@
    "s3_key": "deploy-assets/world/id_renewables.pmtiles"
   },
   {
+   "path": "public/world/id_rivers.pmtiles",
+   "bytes": 18976585,
+   "sha256": "e5c017c8311d974fd9c4de74a8785c3d465916459d9f199395a9304a685fe2b8",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/id_rivers.pmtiles"
+  },
+  {
    "path": "public/world/id_rural_development.pmtiles",
    "bytes": 17511744,
    "sha256": "af9d9582f8067aaaf69362258f8ac82246adf431d656badad0edd96dd0981c13",
@@ -10075,6 +10089,13 @@
    "sha256": "9210f9e38b6e955b3f818765fe8a894ae3c29ecf99c54a7e5e2592ec35aee13b",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/id_veterinary.pmtiles"
+  },
+  {
+   "path": "public/world/id_village_tourism.pmtiles",
+   "bytes": 3273243,
+   "sha256": "67c37466114743ccb76348d4939a840498f1053f05cf9d044c983bb69444b501",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/id_village_tourism.pmtiles"
   },
   {
    "path": "public/world/id_water_facilities.pmtiles",

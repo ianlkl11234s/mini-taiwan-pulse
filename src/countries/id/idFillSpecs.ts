@@ -30,10 +30,8 @@ const RIVER_CATS: readonly PhCat[] = [
 
 // ───── 水壩與水庫 ─────
 const DAM_USE = {
-  irrigation: l3("灌溉", "Irrigation", "灌漑"), hydropower: l3("水力發電", "Hydropower", "水力発電"), water_supply: l3("供水", "Water supply", "上水道"),
-  flood_control: l3("防洪", "Flood control", "洪水調節"), recreation: l3("休閒", "Recreation", "レクリエーション"), navigation: l3("航運", "Navigation", "舟運"),
-  fisheries: l3("漁業", "Fisheries", "漁業"), pollution_control: l3("污染控制", "Pollution control", "汚染対策"), livestock: l3("畜牧", "Livestock", "畜産"),
-  other: l3("其他", "Other", "その他"), unknown: l3("來源未標", "Not stated", "記載なし"),
+  irrigation: l3("灌溉", "Irrigation", "灌漑"), hydropower: l3("水力發電", "Hydropower", "水力発電"),
+  flood_control: l3("防洪", "Flood control", "洪水調節"), unknown: l3("來源未標", "Not stated", "記載なし"),
 };
 const DAM_COLOR = "#818cf8";
 const DAM_CATS: readonly PhCat[] = [
@@ -41,6 +39,12 @@ const DAM_CATS: readonly PhCat[] = [
   cat("reservoir", ["reservoir"], DAM_COLOR, "水庫範圍（83）", "Reservoir extent (83)", "貯水池の範囲（83）", { parts: ["id-dams-reservoir-fill"] }),
 ];
 const CAP_NULL = ["!", ["has", "capacity_mcm"]] as unknown[];
+
+// ───── 觀光村 ─────
+const VILLAGE_COLOR = "#e879f9";
+const VILLAGE_CATS: readonly PhCat[] = [
+  cat("village", ["village"], VILLAGE_COLOR, "觀光村（Jadesta 登錄，2,533）", "Tourism village (Jadesta-registered, 2,533)", "観光村（Jadesta 登録。2,533）", { parts: ["id-village-tourism-circle"] }),
+];
 
 export const ID_FILL_SPECS: readonly IdLayerSpec[] = [
   {
@@ -98,6 +102,26 @@ export const ID_FILL_SPECS: readonly IdLayerSpec[] = [
     popupNotes: [NEAREST], sourceOrg: l3("Global Dam Watch database v1.0（Lehner et al. 2024）", "Global Dam Watch database v1.0 (Lehner et al. 2024)", "Global Dam Watch database v1.0（Lehner et al. 2024）"),
     sourceUrl: "https://www.globaldamwatch.org/database", license: CC_BY_L, fetchedAt: AT,
     loading: loading("水壩與水庫", "dams and reservoirs", "ダムと貯水池"),
+  },
+  {
+    key: "idVillageTourism", file: "id_village_tourism.pmtiles", sourceId: "id-village-tourism", srcMinzoom: 4, srcMaxzoom: 14, color: VILLAGE_COLOR, count: 2_533, opacity: 0.85,
+    parts: [point("id-village-tourism-circle", "villages", 4, constGetter("village"), {} as Partial<PhPart>)],
+    cats: VILLAGE_CATS,
+    title: { props: ["name"], fallback: l3("觀光村（來源未標名稱）", "Tourism village (name not stated)", "観光村（名称の記載なし）") },
+    fields: [
+      { prop: "address", label: l3("地址（來源自填）", "Address (self-entered in the source)", "住所（出典で自己入力）") },
+      { prop: "jadesta_id", label: l3("Jadesta 編號", "Jadesta ID", "Jadesta ID"), kind: "code" },
+      ...KAB_FIELDS,
+    ],
+    legendNotes: [
+      l3("Jadesta（印尼觀光部觀光村網）分布圖登錄的觀光村：抓到 6,340 筆（頁面自稱 6,357），保留 2,533 筆", "Tourism villages registered on the Jadesta map (Ministry of Tourism): 6,340 records fetched (the page states 6,357); 2,533 kept", "Jadesta（観光省の観光村サイト）の分布図に登録された観光村：6,340 件取得（ページ記載は 6,357）、2,533 件を採用"),
+      l3("剔除 3,807 筆：同一座標有 4 村以上共用 2,503 筆（多為縣市中心或雅加達預設座標，雅加達預設點單獨 1,020 筆）、座標離登錄縣市超過 5 km 1,250 筆、不在任何縣市 5 km 內 54 筆；這是資料品質取捨，不代表那些村不存在", "3,807 removed: 2,503 sharing one coordinate with 3 or more other villages (mostly regency-centre or Jakarta default coordinates; the Jakarta default alone is 1,020), 1,250 more than 5 km from their registered regency, 54 outside any regency; a data-quality cut, not proof the villages do not exist", "3,807 件を除外：同一座標を 4 村以上で共有 2,503 件（県市中心やジャカルタの既定座標が多い。既定座標だけで 1,020 件）、登録県市から 5 km 超 1,250 件、どの県市の 5 km 以内にもない 54 件。データ品質上の取捨で、村の不在を意味しない"),
+      l3("各村自行登錄，位置與名稱未經逐一查證；來源頁面沒有授權標示", "Villages register themselves; positions and names are not checked one by one; the source pages state no license", "各村が自己登録。位置・名称は 1 件ずつ検証されていない。出典ページにライセンス表示なし"),
+      l3("不含村落頁的管理者姓名與電話（沒有抓取）；地址欄的電話與稱謂＋人名已清除", "Village-page contact names and phone numbers were not fetched; phone numbers and titled personal names in the address field were removed", "村ページの管理者名・電話は取得していない。住所欄の電話・敬称付き人名は除去"),
+    ],
+    popupNotes: [NEAREST], sourceOrg: l3("Kementerian Pariwisata（Jadesta 觀光村網），存取 2026-12-15", "Ministry of Tourism of Indonesia (Jadesta), accessed 2026-12-15", "観光省 Jadesta、2026-12-15 取得"),
+    sourceUrl: "https://jadesta.kemenpar.go.id/sebaran", license: UNSTATED, fetchedAt: AT,
+    loading: loading("觀光村", "tourism villages", "観光村"),
   },
 ];
 

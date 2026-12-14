@@ -20,6 +20,7 @@ export const ID_DATA_KEYS = [
   // 補洞（2026-12-15，規格在 idFillSpecs.ts）
   "idRivers",
   "idDams",
+  "idVillageTourism",
 ] as const;
 export type IdDataKey = (typeof ID_DATA_KEYS)[number];
 
@@ -81,6 +82,7 @@ export const ID_LAYER_KEYS = [
   "idTransjakarta",
   "idTransportHubs",
   "idVeterinary",
+  "idVillageTourism",
   "idWaterFacilities",
   "idWatersheds",
   "idWeatherStations",

@@ -45,6 +45,7 @@ export type IdPopupType =
   | "idTransjakarta"
   | "idTransportHubs"
   | "idVeterinary"
+  | "idVillageTourism"
   | "idDams"
   | "idRivers"
   | "idWaterFacilities"

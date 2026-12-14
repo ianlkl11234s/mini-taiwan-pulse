@@ -6,7 +6,7 @@ import { layerName } from "../../data/layerManifest";
 import { ID_DATA_SPECS } from "./idDataLayers";
 import { ID_RASTER_SPECS } from "./idWavesLayers";
 import { type IdDataKey, type IdRasterKey } from "./keys";
-import { Activity, Anchor, BedDouble, Building2, Bus, Castle, Church, CloudRain, Construction, Droplets, Factory, FerrisWheel, Fish, Flower2, Fuel, Gavel, GraduationCap, Hospital, Landmark, type LucideIcon, Mail, Map, MapPin, Mountain, PawPrint, Plane, RadioTower, Route, Shield, ShieldAlert, Siren, Spline, Sprout, Store, Sun, Tent, Theater, Thermometer, TrainFront, TreePine, Trees, Users, Waves, Zap } from "lucide-react";
+import { Activity, Anchor, BedDouble, Building2, Bus, Castle, Church, CloudRain, Construction, Droplets, Factory, FerrisWheel, Fish, Flower2, Fuel, Gavel, GraduationCap, Hospital, Landmark, type LucideIcon, Mail, Map, MapPin, Mountain, PawPrint, Plane, RadioTower, Route, Shield, ShieldAlert, Siren, Spline, Sprout, Store, Sun, Tent, Theater, Thermometer, TrainFront, TreePalm, TreePine, Trees, Users, Waves, Zap } from "lucide-react";
 
 /** 印尼第 1–4 波（2026-11-23）規格驅動 19 層的中介資料；規格 SSOT 在 idWavesLayers.ts，畫法重用 usePhDataLayer。 */
 const ID_DATA_ENTRY_META: Record<IdDataKey, { theme: string; group: string; zh: string; alt: string; icon: LucideIcon; dataset: string; description: string; topics: string[]; processing: string; note: string }> = {
@@ -104,6 +104,8 @@ const ID_DATA_ENTRY_META: Record<IdDataKey, { theme: string; group: string; zh: 
     description: "印尼河川線 70,587 條與河川面 2,395（BNPB 轉存基本地形圖；來源無河序，依線長分 4 級）", processing: "BNPB ArcGIS Basemap／Sungai 線＋面 → 4326；剔除零長度與重複；依線長分級；線中點判縣市；PMTiles lines z4–11、areas z6–11", note: "授權未明示；來源等級欄全為 0，分級是本站依線長計算；不是水文河序、也不是河長" },
   idDams: { theme: "水資源", group: "水壩與水庫", zh: "水壩與水庫", alt: "Dams & Reservoirs", icon: Droplets, dataset: "id_dams", topics: ["印尼", "水資源", "水壩", "水庫", "GDW"],
     description: "印尼水壩 124 座與水庫範圍 83 面（Global Dam Watch v1.0；圓大小＝水庫容量）", processing: "Global Dam Watch v1.0 GDW_barriers／reservoirs 濾印尼（縣市面判定）；-99 轉空值；省縣判定；PMTiles dams、reservoirs z3–12", note: "CC BY（網站標示，未標版本）；全球資料庫非印尼全名冊；有名稱僅 20 座；與 OSM 水壩部分重疊" },
+  idVillageTourism: { theme: "觀光", group: "觀光村", zh: "觀光村", alt: "Tourism Villages", icon: TreePalm, dataset: "id_village_tourism", topics: ["印尼", "觀光", "觀光村", "Jadesta"],
+    description: "印尼觀光村 2,533 處（Jadesta 分布圖登錄；已剔除共用預設座標與離縣市過遠者）", processing: "Jadesta 分布圖公開 JSON 逐縣市抓取 6,340 筆；剔除共用座標 2,503、離登錄縣市 >5 km 1,250、縣市外 54；清地址電話與人名；省縣判定；PMTiles z4–14", note: "授權未明示；各村自行登錄、位置未逐一查證；不含管理者姓名電話" },
 };
 
 const ID_DATA_MANIFEST_ENTRIES = Object.fromEntries(ID_DATA_SPECS.map((spec) => {

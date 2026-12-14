@@ -4978,6 +4978,13 @@
   ]
  },
  {
+  "key": "idDams",
+  "country": "ID",
+  "datasets": [
+   "id_dams"
+  ]
+ },
+ {
   "key": "idDibiHydromet",
   "country": "ID",
   "datasets": [
@@ -5181,6 +5188,13 @@
   ]
  },
  {
+  "key": "idRivers",
+  "country": "ID",
+  "datasets": [
+   "id_rivers"
+  ]
+ },
+ {
   "key": "idRuralDevelopment",
   "country": "ID",
   "datasets": [
@@ -5255,6 +5269,13 @@
   "country": "ID",
   "datasets": [
    "id_veterinary"
+  ]
+ },
+ {
+  "key": "idVillageTourism",
+  "country": "ID",
+  "datasets": [
+   "id_village_tourism"
   ]
  },
  {
