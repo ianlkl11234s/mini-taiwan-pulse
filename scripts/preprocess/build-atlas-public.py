@@ -494,7 +494,7 @@ def build_turtle(m, feats):
     }) for f in feats]
 
 
-@layer("beachWaterQuality", "marine", "beach_water_quality", "marine/beach_water_quality.geojson", file="beach_water_quality_20250721.geojson")
+@layer("beachWaterQuality", "marine", "beach_water_quality", "marine/beach_water_quality.geojson")
 def build_beach(m, feats):
     def censored(v, c):
         n = to_num(v)
