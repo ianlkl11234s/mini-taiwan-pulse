@@ -30,6 +30,7 @@ import { HISTORICAL_MAP_GROUPS, type HistoricalMapGroupKey } from "../data/histo
 import { useKeyOverlayParams } from "../layers/layerParamsAccess";
 import { useSelectionRing } from "../hooks/useSelectionRing";
 import { recordSelectionClick, selectionRingAccent, SELECTION_RING_ACCENT_VAR } from "./selectionRing";
+import { isDebugMode } from "../lib/debugFlag";
 import { compareRightMap } from "./compareRightMap";
 import { sessionTracker } from "../lib/sessionTracker";
 
@@ -132,8 +133,8 @@ export function CompareMapView({ mainMap, styleUrl, pureBlack, isDarkTheme, show
     map.on("load", () => {
       mapRef.current = map;
       compareRightMap.set(map);
-      // debug handle（同主地圖 `__map`：dev 一律、production 帶 ?debug）
-      if (import.meta.env.DEV || window.location.search.includes("debug")) (window as unknown as { __compareMap?: mapboxgl.Map | null }).__compareMap = map;
+      // debug handle（同主地圖 `__map`：dev 一律、production 明確帶 ?debug）
+      if (isDebugMode()) (window as unknown as { __compareMap?: mapboxgl.Map | null }).__compareMap = map;
       setReady(true);
     });
     return () => {

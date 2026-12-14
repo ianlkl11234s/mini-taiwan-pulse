@@ -32,6 +32,7 @@ import { layerVisibilityStore } from "../state/layerVisibilityStore";
 import { gisHitCandidates, gisHitProperties } from "./gisClickQuery";
 import { useSelectionRing } from "../hooks/useSelectionRing";
 import { recordSelectionClick, selectionRingAccent, SELECTION_RING_ACCENT_VAR } from "./selectionRing";
+import { isDebugMode } from "../lib/debugFlag";
 import { compareRightMap } from "./compareRightMap";
 import { sessionTracker } from "../lib/sessionTracker";
 import { loadingRegistry } from "../lib/loadingRegistry";
@@ -265,7 +266,7 @@ export function CountryCompareMapView({ mainMap, rightCountry, styleUrl, pureBla
     map.on("load", () => {
       mapRef.current = map;
       compareRightMap.set(map);
-      if (import.meta.env.DEV || window.location.search.includes("debug")) (window as unknown as { __compareMap?: mapboxgl.Map | null }).__compareMap = map;
+      if (isDebugMode()) (window as unknown as { __compareMap?: mapboxgl.Map | null }).__compareMap = map;
       endLoading();
       setReady(true);
     });

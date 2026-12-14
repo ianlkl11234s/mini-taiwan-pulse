@@ -22,26 +22,30 @@ function storageKey(provider: ChatProviderId): string {
 // L1：module 記憶體
 const memory = new Map<ChatProviderId, string>();
 
-function safeGet(storage: Storage, provider: ChatProviderId): string | null {
+// 用函式延後讀取：瀏覽器封鎖 storage 時，光是讀 window.sessionStorage 就會丟 SecurityError，要落在下面的 try 內
+const session = (): Storage => sessionStorage;
+const local = (): Storage => localStorage;
+
+function safeGet(storage: () => Storage, provider: ChatProviderId): string | null {
   try {
-    return storage.getItem(storageKey(provider));
+    return storage().getItem(storageKey(provider));
   } catch {
     // 隱私模式 / storage 被封鎖時靜默略過
     return null;
   }
 }
 
-function safeSet(storage: Storage, provider: ChatProviderId, value: string): void {
+function safeSet(storage: () => Storage, provider: ChatProviderId, value: string): void {
   try {
-    storage.setItem(storageKey(provider), value);
+    storage().setItem(storageKey(provider), value);
   } catch {
     // 配額滿 / storage 被封鎖時靜默略過，key 仍留在 memory 可用
   }
 }
 
-function safeRemove(storage: Storage, provider: ChatProviderId): void {
+function safeRemove(storage: () => Storage, provider: ChatProviderId): void {
   try {
-    storage.removeItem(storageKey(provider));
+    storage().removeItem(storageKey(provider));
   } catch {
     // ignore
   }
@@ -51,9 +55,9 @@ export const keyVault: KeyVault = {
   get(provider) {
     const inMemory = memory.get(provider);
     if (inMemory) return inMemory;
-    const fromSession = safeGet(sessionStorage, provider);
+    const fromSession = safeGet(session, provider);
     if (fromSession) return fromSession;
-    const fromLocal = safeGet(localStorage, provider);
+    const fromLocal = safeGet(local, provider);
     if (fromLocal) return fromLocal;
     return null;
   },
@@ -62,21 +66,21 @@ export const keyVault: KeyVault = {
     memory.set(provider, key);
     // 只留使用者這次選擇的持久層，避免切換選項後殘留舊層的複本
     if (persist === "session") {
-      safeSet(sessionStorage, provider, key);
-      safeRemove(localStorage, provider);
+      safeSet(session, provider, key);
+      safeRemove(local, provider);
     } else if (persist === "local") {
-      safeSet(localStorage, provider, key);
-      safeRemove(sessionStorage, provider);
+      safeSet(local, provider, key);
+      safeRemove(session, provider);
     } else {
-      safeRemove(sessionStorage, provider);
-      safeRemove(localStorage, provider);
+      safeRemove(session, provider);
+      safeRemove(local, provider);
     }
   },
 
   clear(provider) {
     memory.delete(provider);
-    safeRemove(sessionStorage, provider);
-    safeRemove(localStorage, provider);
+    safeRemove(session, provider);
+    safeRemove(local, provider);
   },
 
   presence() {
@@ -87,3 +91,10 @@ export const keyVault: KeyVault = {
     return result;
   },
 };
+
+/** 登出／刪除帳號時清除全部 BYOK LLM API key（L1 記憶體＋sessionStorage＋localStorage）。 */
+export function clearAllLlmKeys(): void {
+  for (const provider of PROVIDERS) {
+    keyVault.clear(provider);
+  }
+}

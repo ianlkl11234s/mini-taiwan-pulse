@@ -232,16 +232,27 @@ type WasteLayerHandlers = {
   mouseenter: () => void;
   mouseleave: () => void;
 };
-const boundHandlers = new Map<string, WasteLayerHandlers>();
+/** 以 MapboxMap 隔離每張地圖的 listener 紀錄（避免並排比較雙地圖碰撞與銷毀後閉包洩漏）。 */
+const boundHandlersByMap = new WeakMap<MapboxMap, Map<string, WasteLayerHandlers>>();
+
+function handlersOf(map: MapboxMap): Map<string, WasteLayerHandlers> {
+  let mapHandlers = boundHandlersByMap.get(map);
+  if (!mapHandlers) {
+    mapHandlers = new Map();
+    boundHandlersByMap.set(map, mapHandlers);
+  }
+  return mapHandlers;
+}
 
 /** 解綁某 layer 既有的 click / mouseenter / mouseleave handler（若有） */
 function offWasteLayerHandlers(map: MapboxMap, layerId: string) {
-  const h = boundHandlers.get(layerId);
+  const mapHandlers = boundHandlersByMap.get(map);
+  const h = mapHandlers?.get(layerId);
   if (!h) return;
   map.off("click", layerId, h.click);
   map.off("mouseenter", layerId, h.mouseenter);
   map.off("mouseleave", layerId, h.mouseleave);
-  boundHandlers.delete(layerId);
+  mapHandlers!.delete(layerId);
 }
 
 /**
@@ -316,7 +327,7 @@ export function setupWasteMapboxLayers(
     map.on("click", coreId, handlers.click);
     map.on("mouseenter", coreId, handlers.mouseenter);
     map.on("mouseleave", coreId, handlers.mouseleave);
-    boundHandlers.set(coreId, handlers);
+    handlersOf(map).set(coreId, handlers);
   }
 }
 

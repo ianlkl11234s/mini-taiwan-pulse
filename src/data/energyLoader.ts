@@ -384,6 +384,7 @@ export function fetchFacilityProvenance(facility_id: string): Promise<FacilityPr
   if (cached) return cached;
   const p = _fetchProvenance(facility_id);
   _provenanceCache.set(facility_id, p);
+  p.catch(() => { if (_provenanceCache.get(facility_id) === p) _provenanceCache.delete(facility_id); });
   return p;
 }
 
@@ -903,6 +904,7 @@ export function invalidateOwnerGatedEnergyCaches(): void {
     fetchOsmSubstationsCached, fetchOsmPowerLinesCached, fetchOsmPowerTowersCached,
     fetchOsmPowerPlantsStaticCached, fetchFossilFuelInfraCached,
   ]) cached.invalidate();
+  _provenanceCache.clear();
   for (const asset of OWNER_GATED_ENERGY_ASSETS) ownerDataStatus.reset(asset);
 }
 

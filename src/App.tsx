@@ -338,6 +338,9 @@ export default function App() {
   const [gatedNotice, setGatedNotice] = useState<string | null>(null);
   const [adminOpen, setAdminOpen] = useState(false);
   useEffect(() => {
+    if (!isOwner) setAdminOpen(false);
+  }, [isOwner]);
+  useEffect(() => {
     if (!gatedNotice) return;
     const t = setTimeout(() => setGatedNotice(null), 2600);
     return () => clearTimeout(t);
@@ -1070,7 +1073,11 @@ export default function App() {
     } else {
       const snapshot = layerVisBeforeHistoricalRef.current;
       if (snapshot) {
-        setLayerVisibility(statisticsDisplayModeStore.admitVisibility(snapshot));
+        const sanitized = { ...snapshot };
+        for (const key of lockedKeysRef.current) {
+          if (sanitized[key]) sanitized[key] = false;
+        }
+        setLayerVisibility(statisticsDisplayModeStore.admitVisibility(sanitized));
         layerVisBeforeHistoricalRef.current = null;
       }
     }
@@ -2173,7 +2180,11 @@ export default function App() {
       if (p.speed != null) timelineSetSpeed(p.speed);
       if (p.autoPlay) timelinePlay();
       if (p.layers) {
-        setLayerVisibility((prev) => statisticsDisplayModeStore.admitVisibility({ ...prev, ...p.layers }));
+        const allowedLayers: Partial<LayerVisibility> = {};
+        for (const [k, v] of Object.entries(p.layers) as [keyof LayerVisibility, boolean][]) {
+          if (!v || !lockedKeysRef.current.has(k)) allowedLayers[k] = v;
+        }
+        setLayerVisibility((prev) => statisticsDisplayModeStore.admitVisibility({ ...prev, ...allowedLayers }));
       }
     }
   }, [timelineSeek, timelineSetSpeed, timelinePlay, setLayerVisibility]);

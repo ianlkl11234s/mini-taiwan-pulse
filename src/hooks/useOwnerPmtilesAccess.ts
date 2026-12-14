@@ -4,6 +4,7 @@ import { useUser } from "../lib/auth";
 import { supabase } from "../lib/supabase";
 import { cachedAccessProbe, isDefinitiveAccessStatus } from "../lib/accessProbeCache";
 import { withLoading } from "../lib/loadingRegistry";
+import { registerOwnerGateReset } from "../lib/ownerGateRevoke";
 import { OWNER_DATA_ENDPOINT, type OwnerDataAssetName } from "../data/ownerDataAssets";
 import type { PrivatePmtilesSource } from "./intlPmtilesLayers";
 
@@ -36,6 +37,9 @@ export function probeOwnerPmtilesAccess(asset: OwnerDataAssetName, userId: strin
 }
 export function resetOwnerPmtilesAccessProbes() { probes.clear(); }
 
+const OWNER_PMTILES_LAYER_KEYS = ["vnWdpca", "krSeoulZoning"] as const;
+registerOwnerGateReset(OWNER_PMTILES_LAYER_KEYS, resetOwnerPmtilesAccessProbes);
+
 async function accessToken(expectedUserId: string): Promise<string> {
   const { data, error } = await supabase.auth.getSession();
   if (error || !data.session || data.session.user.id !== expectedUserId) throw new Error("Owner data access denied");
@@ -54,7 +58,8 @@ export function useOwnerPmtilesSource(asset: OwnerDataAssetName, active: boolean
   }, []);
   useEffect(() => {
     setVerified(null);
-    if (!user || !active) return;
+    if (!user) { resetOwnerPmtilesAccessProbes(); return; }
+    if (!active) return;
     let cancelled = false;
     void withLoading(`owner-pmtiles:access:${asset}`, "驗證站主私人圖層存取權", (async () => {
       const token = await accessToken(user.id);
