@@ -104,7 +104,7 @@
 .tp-simlink:hover { background: var(--control-bg-hover); }
 /* 地圖上方切換列：按鈕同一行、圖例橫排，整塊盡量矮（高度 MAPBAR_H 已算進鏡頭上緣留白） */
 .tp-mapbar {
-  position: fixed; top: 66px; z-index: var(--z-floating-panel); display: flex; flex-direction: column; gap: var(--space-sm);
+  position: fixed; top: 66px; z-index: var(--z-floating-panel); pointer-events: auto; display: flex; flex-direction: column; gap: var(--space-sm);
   padding: 6px 10px; border: 1px solid; border-radius: var(--radius-xl); width: max-content; max-width: 420px; backdrop-filter: blur(14px);
   font-family: var(--font-cjk); font-size: var(--font-sm);
 }

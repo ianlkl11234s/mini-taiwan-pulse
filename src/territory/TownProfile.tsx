@@ -113,7 +113,7 @@ function HiLo({ heading, rows, t }: { heading: string; rows: ProfileRow[]; t: Re
 function LayerSwitch({ T, layer, t }: { T: TerritoryText; layer: ProfileLayer; t: { muted: string } }) {
   const names: Record<ProfileLayer, string> = { pop: T.profileLayerPop, transit: T.profileLayerTransit, hazard: T.profileLayerHazard };
   return (
-    <div role="group" aria-label={T.profileLayersAria} style={{ display: "flex", alignItems: "center", gap: SPACING.sm, flexWrap: "nowrap" }}>
+    <div role="group" aria-label={T.profileLayersAria} style={{ display: "flex", alignItems: "center", gap: SPACING.sm, flexWrap: "wrap" }}>
       <span style={{ fontSize: FONT_SIZE.sm, color: t.muted, whiteSpace: "nowrap" }}>{T.profileLayersLabel}</span>
       {PROFILE_LAYERS.map((k) => (
         <button key={k} type="button" className="territory-btn tp-layer" aria-pressed={k === layer} onClick={() => territoryStore.setProfileLayer(k)}>{names[k]}</button>
