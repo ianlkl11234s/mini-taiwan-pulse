@@ -206,10 +206,10 @@ const val = (town: TownProfile, id: string): number | null => {
 
 /** 開頭一句定位句：縣市＋類型＋人口＋七年變化＋一項全台名次最突出的事實；缺的子句直接省略，句子仍通順 */
 export function leadSentence(town: TownProfile, ctx: ProfileCtx, code: string): string {
-  const { t, fmt, lang } = ctx;
+  const { t, fmt } = ctx;
   const county = ctx.countyName(town.co, code.slice(0, 5));
   const typeName = town.ty ? t(`territory.unitType.${town.ty}` as StaticMessageKey) : null;
-  const base = typeName ? t("territory.profile.lead.typed", { county, type: lang === "en" ? typeName.toLowerCase() : typeName }) : t("territory.profile.lead.untyped", { county });
+  const base = typeName ? t("territory.profile.lead.typed", { county, type: typeName }) : t("territory.profile.lead.untyped", { county });
   const clauses: string[] = [];
   const pop = val(town, "reg_pop");
   if (pop !== null) clauses.push(t("territory.profile.lead.pop", { pop: popText(pop, ctx) }));
@@ -220,7 +220,7 @@ export function leadSentence(town: TownProfile, ctx: ProfileCtx, code: string): 
   }
   const ex = extremeFact(town, ctx);
   if (ex) clauses.push(ex);
-  // 英文：「A rural township in X: 7,858 registered residents, down 8.2% since 2018, …」；中日文接在基底後
+  // 英文：「Rural township in X: 7,858 registered residents, down 8.2% since 2018, …」；中日文接在基底後
   const sep = t("territory.profile.lead.sep");
   const body = clauses.length ? t("territory.profile.lead.open") + clauses.join(sep) : "";
   return base + body + t("territory.profile.lead.end");

@@ -57,7 +57,7 @@ describe("鄉鎮檔案：句子", () => {
       expect(s.length).toBeGreaterThan(10);
     }
     expect(leadSentence(baseTown(), make("zh-TW"), "10008010")).toContain("七年來減少 1.5%");
-    expect(leadSentence(baseTown(), make("en"), "10008010")).toMatch(/^A town township in/i);
+    expect(leadSentence(baseTown(), make("en"), "10008010")).toMatch(/^Town township in/);
   });
 
   it("缺值時句子仍通順：沒有人口、沒有類型、沒有成長", () => {
