@@ -50,7 +50,6 @@ export const CA_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   { layers: ["ca-abattoirs-circle"], type: "caAbattoirs" },
   { layers: ["ca-odbus-circle"], type: "caOdbus" },
   { layers: ["ca-toronto-dev-applications-circle"], type: "caTorontoDevApplications" },
-  { layers: ["ca-small-craft-harbours-circle"], type: "caSmallCraftHarbours" },
   { layers: ["ca-nav-aids-circle"], type: "caNavAids" },
   { layers: ["ca-marine-weather-stations-circle"], type: "caMarineWeatherStations" },
   { layers: ["ca-ev-charging-circle"], type: "caEvCharging" },

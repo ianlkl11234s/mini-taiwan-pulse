@@ -58,7 +58,6 @@ export type CaPopupType =
   | "caRecyclingDepots"
   | "caRents"
   | "caRiversLakes"
-  | "caSmallCraftHarbours"
   | "caSoilLandscapes"
   | "caTideStations"
   | "caTorontoDevApplications"

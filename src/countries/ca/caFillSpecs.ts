@@ -1,5 +1,5 @@
 /**
- * 加拿大補洞（2026-12-15）10 層規格：小船港、助航設施、海洋氣象站、充電站、聯邦污染場址、廢棄物場址、合流制溢流（CSO）系統、
+ * 加拿大補洞（2026-12-15）10 層規格：助航設施、海洋氣象站、充電站、聯邦污染場址、廢棄物場址、合流制溢流（CSO）系統、
  * NAPS 空品測站、長期水質站、關鍵礦物。併進 `CA_WAVE_SPECS`（caWavesLayers.ts）一起走加拿大規格引擎（畫法重用 usePhDataLayer）。
  * 資料、處理、查重與不做的項目見 taipei-gis-analytics `docs/topic-research/canada_opendata/fill_20261215/PLAN.md`、
  * `pipelines/misc/ca/fill_build.py` 與各 `_manifest.json`。
@@ -31,13 +31,6 @@ const COVER = (n: number, absent: readonly string[]): L3 => l3(
   `データがある州・準州は 13 中 ${n}。${absent.join("・")} は未収録で、存在しないという意味ではない`,
 );
 const COVER_ALL = l3("13 省區都有資料", "All 13 provinces/territories covered", "13 州・準州すべて収録");
-
-// ───── 小船港 ─────
-const HARBOUR_CATS: readonly PhCat[] = [
-  cat("core_fishing", "#2563eb", l3("核心漁港（Core Fishing）", "Core fishing harbour", "中核漁港（Core Fishing）")),
-  cat("non_core_fishing", "#a855f7", l3("非核心漁港（Non-Core Fishing）", "Non-core fishing harbour", "非中核漁港（Non-Core Fishing）")),
-  cat("recreational", "#14b8a6", l3("遊憩港（Recreational）", "Recreational harbour", "レクリエーション港（Recreational）")),
-];
 
 // ───── NAPS ─────
 const NAPS_CATS: readonly PhCat[] = [
@@ -115,21 +108,6 @@ const CRIT_CATS: readonly PhCat[] = [
 ];
 
 export const CA_FILL_SPECS: readonly CaWaveSpec[] = [
-  {
-    key: "caSmallCraftHarbours", file: "ca_small_craft_harbours.pmtiles", sourceId: "ca-small-craft-harbours", srcMinzoom: 3, srcMaxzoom: 12, color: "#2563eb", count: 1015,
-    parts: [pt("ca-small-craft-harbours-circle", "ca_small_craft_harbours", 3, propGetter("harbour_type"))],
-    cats: HARBOUR_CATS,
-    title: { props: ["name"], fallback: l3("小船港", "Small craft harbour", "小型船舶港") },
-    fields: [{ prop: "harbour_type", label: l3("港型", "Harbour type", "港の種別"), map: catMap(HARBOUR_CATS) }, { prop: "managed_by", label: l3("管理機關", "Managed by", "管理者") }, PROV],
-    legendNotes: [
-      l3("DFO 小船港名冊 1,015 處（官方檔，資料集頁 2026-03-24 更新）；管理者多為港務協會（Harbour Authority）", "DFO Small Craft Harbours list: 1,015 harbours (official file, dataset page updated 2026-03-24); most are run by Harbour Authorities", "DFO 小型船舶港名簿 1,015 港（公式ファイル、データセットページ 2026-03-24 更新）。管理者の多くは港湾協会（Harbour Authority）"),
-      l3("約 97% 與「機場與港口」層的港口同位置（100 m 內）；本層多出港型與管理機關，兩層同時開啟時點會重疊", "About 97% sit within 100 m of a port in the Airports & Ports layer; this layer adds harbour type and manager, so points overlap when both are on", "約 97% は「空港と港」レイヤーの港と 100 m 以内で重なる。本レイヤーは港の種別と管理者を追加するため、両方を表示すると点が重なる"),
-      COVER(12, ["YT"]),
-    ],
-    popupNotes: [],
-    sourceOrg: "Fisheries and Oceans Canada, Small Craft Harbours Locations and Information", sourceUrl: "https://open.canada.ca/data/en/dataset/262451e7-6416-47b5-8453-f31d212ea657", license: OGL_CA,
-    fetchedAt: AT, loading: loading("小船港", "small craft harbours"),
-  },
   {
     key: "caNavAids", file: "ca_nav_aids.pmtiles", sourceId: "ca-nav-aids", srcMinzoom: 3, srcMaxzoom: 13, color: "#fbbf24", count: 2165,
     parts: [pt("ca-nav-aids-circle", "ca_nav_aids", 3, propGetter("kind"), { small: true })],

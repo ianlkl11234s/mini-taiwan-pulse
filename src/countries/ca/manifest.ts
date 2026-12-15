@@ -99,19 +99,19 @@ export const CA_PACK_MANIFEST = {
     upstream: {
       status: "verified",
       datasets: [{ datasetId: "ca_airports_ports", confidence: "HIGH" }],
-      processing: "StatCan ODI v2：機場 2,295（OurAirports）＋港口 1,395（DFO、NGA WPI 等）；PMTiles 兩個 tile layer ca_airports／ca_ports z2–12",
+      processing: "StatCan ODI v2：機場 2,295（OurAirports）＋港口 1,424（ODI 1,395＋DFO 小船港名冊補 29；名冊 986 筆以 100 m 配對併入港型與管理機關）；PMTiles 兩個 tile layer ca_airports／ca_ports z2–12；2026-12-15 起用 v2 新檔（舊檔正式站使用中不覆寫）",
       note: "OGL–Canada（機場 OurAirports public domain；港口 197 筆 NGA WPI 授權頁未讀到）；機場 13/13、港口 12/13（Yukon 未涵蓋）",
     },
     dataClass: "D",
     source: {
       kind: "custom",
-      note: "useCaAirportsPortsLayer 自建 mapbox-pmtiles source；拉遠只畫大中型機場與 sub_type=port，z7 起補其他；5.7MB git-track",
-      staticAssets: ["./world/ca_airports_ports.pmtiles"],
+      note: "useCaAirportsPortsLayer 自建 mapbox-pmtiles source；拉遠畫大中型機場與全部港口，z7 起補其他機場；v2 新檔 6.0MB（舊 ca_airports_ports.pmtiles 保留）",
+      staticAssets: ["./world/ca_airports_ports_v2.pmtiles"],
     },
     legend: "caAirportsPorts",
     popup: "caAirportsPorts",
     params: { count: 4, kinds: ["multiSelect", "multiSelect", "slider", "slider"] },
-    description: "加拿大機場 2,295 處與港口 1,395 處（StatCan Open Database of Infrastructure v2）",
+    description: "加拿大機場 2,295 處與港口 1,424 處（StatCan Open Database of Infrastructure v2；港口依 DFO 小船港名冊分核心漁港、非核心漁港、遊憩港、其他港口）",
     topics: ["加拿大", "機場", "港口", "交通"],
   },
   caMajorRoads: {

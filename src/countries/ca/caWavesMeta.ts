@@ -93,8 +93,6 @@ export const CA_WAVE_ENTRY_META: Record<CaWaveKey, CaWaveEntryMeta> = {
   caTorontoDevApplications: { theme: "底圖", group: "土地使用分區 Zoning", zh: "多倫多開發申請", alt: "Toronto Development Applications", icon: Construction, dataset: "ca_toronto_dev_applications", topics: T("開發申請", "都市計畫", "多倫多", "營建"),
     description: "多倫多市開發申請位置 8,592 筆（授權未明示，只上位置；快照 2026-11-17）", processing: PROC("w08", "Toronto Open Data Development Applications → 只輸出位置；PMTiles z9–14"), note: "授權未明示（CKAN notspecified）；只上位置" },
   // ── 補洞（2026-12-15）
-  caSmallCraftHarbours: { theme: "交通", group: "樞紐節點", zh: "小船港（DFO）", alt: "Small Craft Harbours", icon: Ship, dataset: "ca_small_craft_harbours", topics: T("小船港", "漁港", "DFO", "港口"),
-    description: "DFO 小船港名冊 1,015 處（核心漁港、非核心漁港、遊憩港；管理機關）", processing: PROC("fill", "DFO GDB → 4326；PMTiles z3–12"), note: "OGL-Canada；12／13（YT 未涵蓋）；約 97% 與機場與港口層港口同位置" },
   caNavAids: { theme: "交通", group: "助航設施", zh: "助航設施（航行燈與標，CanVec 舊版）", alt: "Aids to Navigation (CanVec, historical)", icon: Navigation, dataset: "ca_nav_aids_canvec", topics: T("助航", "燈塔", "航行燈", "CanVec"),
     description: "CanVec 50K 航行燈 1,946、航行標 219（無浮標；位置年代 1949–2002，不是現行燈標表）", processing: PROC("fill", "NRCan CanVec 50K navigational_aid 各省圖幅 → 去重；PMTiles z4–13"), note: "OGL-Canada；13／13 但圖幅涵蓋不均；非現行資料，不可用於航行" },
   caMarineWeatherStations: { theme: "環境氣候", group: "氣象", zh: "海洋氣象站（SWOB）", alt: "Marine Weather Stations (SWOB)", icon: Waves, dataset: "ca_marine_weather_stations", topics: T("海洋氣象", "浮標", "ECCC", "SWOB"),

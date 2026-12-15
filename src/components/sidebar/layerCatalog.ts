@@ -3430,7 +3430,7 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "場站", layers: [fromManifest("caTransitStops")] },
       { title: "路網", layers: [fromManifest("caMajorRoads"), fromManifest("caRailways")] },
-      { title: "樞紐節點", layers: [fromManifest("caAirportsPorts"), fromManifest("caSmallCraftHarbours")] },
+      { title: "樞紐節點", layers: [fromManifest("caAirportsPorts")] },
       { title: "助航設施", layers: [fromManifest("caNavAids")] },
       // 第 4 波：比照越南、菲律賓「交通 › 路網結構」；渡輪、交通事故比照台灣
       { title: "路網結構", layers: [fromManifest("caBridgesTunnels")] },

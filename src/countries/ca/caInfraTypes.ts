@@ -103,24 +103,37 @@ export const CA_AIRPORT_CLASSES: readonly CaCat[] = [
   { id: "heliport", values: ["heliport"], color: "#f472b6", label: l3("直升機場", "Heliport", "ヘリポート") },
   { id: "seaplane", values: ["seaplane_base"], color: "#38bdf8", label: l3("水上飛機基地", "Seaplane base", "水上機基地") },
 ];
-export const CA_PORT_TYPES: readonly CaCat[] = [
-  { id: "port", values: ["port"], color: "#4a90d9", label: l3("港口", "Port", "港湾") },
-  { id: "mixed", values: ["mixed"], color: "#22d3ee", label: l3("綜合港（含漁港）", "Mixed harbour (incl. fishing)", "複合港（漁港を含む）") },
-  { id: "marina", values: ["marina"], color: "#a78bfa", label: l3("遊艇港", "Marina", "マリーナ") },
+/** 港口分類（2026-12-15 小船港併入）：DFO 小船港名冊的港型；不在名冊的 ODI 港口＝其他港口。 */
+export const CA_PORT_CLASSES: readonly CaCat[] = [
+  { id: "core_fishing", values: ["core_fishing"], color: "#3b82f6", label: l3("核心漁港", "Core fishing harbour", "中核漁港") },
+  { id: "non_core_fishing", values: ["non_core_fishing"], color: "#a78bfa", label: l3("非核心漁港", "Non-core fishing harbour", "非中核漁港") },
+  { id: "recreational", values: ["recreational"], color: "#22d3ee", label: l3("遊憩港", "Recreational harbour", "レクリエーション港") },
+  { id: "other", values: ["other"], color: "#94a3b8", label: l3("其他港口（不在小船港名冊）", "Other ports (not in the Small Craft Harbours list)", "その他の港（小型船舶港名簿にない）") },
 ];
+const CA_PORT_SUBTYPES: Readonly<Record<string, L3>> = {
+  port: l3("港口", "Port", "港湾"), mixed: l3("綜合港（含漁港）", "Mixed harbour (incl. fishing)", "複合港（漁港を含む）"), marina: l3("遊艇港", "Marina", "マリーナ"),
+};
+const CA_PORT_SRC: Readonly<Record<string, L3>> = {
+  odi: l3("ODI v2（StatCan）", "ODI v2 (StatCan)", "ODI v2（StatCan）"),
+  "odi+sch": l3("ODI v2 ＋ DFO 小船港名冊（100 m 內配對）", "ODI v2 + DFO Small Craft Harbours list (matched within 100 m)", "ODI v2 ＋ DFO 小型船舶港名簿（100 m 以内で照合）"),
+  sch: l3("DFO 小船港名冊（ODI 沒有此點）", "DFO Small Craft Harbours list (not in ODI)", "DFO 小型船舶港名簿（ODI にない地点）"),
+};
 /** 拉遠（z<7）只畫大中型機場與 `sub_type=port`，其餘 z7 起補上（layer-plan C013）。 */
 export const CA_AIRPORT_MAJOR_IDS = ["large", "medium"] as const;
-export const CA_PORT_MAJOR_IDS = ["port"] as const;
+/** 港口分類後全部四類拉遠就畫（約 1,400 點，< 30k）；小船港名冊以外的港口也不再只在 z7 才出現。 */
+export const CA_PORT_MAJOR_IDS = ["core_fishing", "non_core_fishing", "recreational", "other"] as const;
 export const CA_HUB_MINOR_FROM_ZOOM = 7;
 export const CA_AIRPORTS_SOURCE: CaSource = {
-  org: "Statistics Canada, Open Database of Infrastructure v2（airports: OurAirports, public domain；ports: DFO, NGA World Port Index 等）",
+  org: "Statistics Canada, Open Database of Infrastructure v2（airports: OurAirports, public domain；ports: DFO, NGA World Port Index 等）；DFO Small Craft Harbours Locations and Information（港型、管理機關）",
   url: "https://www150.statcan.gc.ca/n1/pub/34-26-0003/342600032023001-eng.htm",
   license: `${CA_OGL_LICENSE}（OurAirports public domain）`,
   short: "© Statistics Canada ODI v2（OGL–Canada）／OurAirports（public domain）",
 };
 export const CA_AIRPORTS_NOTES: readonly L3[] = [
-  l3("拉遠只顯示大中型機場與港口，z7 起補上小型機場、直升機場、水上飛機基地、綜合港與遊艇港", "Zoomed out, only large/medium airports and ports are shown; smaller types appear from zoom 7", "広域表示では大・中規模空港と港湾のみ。ズーム 7 から小規模空港などを追加"),
+  l3("拉遠只顯示大中型機場，z7 起補上小型機場、直升機場、水上飛機基地；港口全部拉遠就畫", "Zoomed out, only large/medium airports are shown; smaller airport types appear from zoom 7; all ports are drawn at every zoom", "広域表示では大・中規模空港のみ。ズーム 7 から小規模空港などを追加。港湾は全ズームで表示"),
   l3("機場 13/13 省／地區；港口 12/13（Yukon 未涵蓋）", "Airports 13/13; ports 12/13 (Yukon not covered)", "空港 13/13、港湾 12/13（ユーコン準州は対象外）"),
+  l3("港口 1,424 處：ODI 1,395 ＋ DFO 小船港名冊補 29 處；名冊 1,015 處中 986 處以 100 m 一對一配對併入港型與管理機關，409 個 ODI 港口不在名冊（其他港口）", "1,424 ports: ODI 1,395 plus 29 added from the DFO Small Craft Harbours list; 986 of its 1,015 harbours were matched one-to-one within 100 m to carry harbour type and manager, and 409 ODI ports are not in the list (other ports)", "港湾 1,424 件：ODI 1,395 件＋DFO 小型船舶港名簿から 29 件追加。名簿 1,015 件のうち 986 件を 100 m 以内で 1 対 1 に照合して港の種別と管理機関を付与。409 件の ODI 港は名簿にない（その他の港）"),
+  l3("同一港口 100 m 內有多個小船港時只配最近的一個，其餘新增為獨立點（同址不同港）", "When several small craft harbours lie within 100 m of one port only the nearest is matched; the rest are added as separate points", "1 つの港の 100 m 以内に複数の小型船舶港がある場合は最も近い 1 件のみ照合し、残りは独立した点として追加"),
   l3("港口 197 筆來自美國 NGA World Port Index", "197 ports come from the US NGA World Port Index", "港湾 197 件は米 NGA World Port Index 由来"),
 ];
 export const CA_AIRPORT_POPUP: CaPopupSpec = {
@@ -137,7 +150,10 @@ export const CA_AIRPORT_POPUP: CaPopupSpec = {
 export const CA_PORT_POPUP: CaPopupSpec = {
   title: { props: ["name"], fallback: l3("港口", "Port", "港湾") },
   fields: [
-    { prop: "sub_type", label: l3("類型", "Type", "種別"), map: Object.fromEntries(CA_PORT_TYPES.flatMap((c) => c.values.map((v) => [v, c.label]))) },
+    { prop: "harbour_class", label: l3("港型", "Harbour type", "港の種別"), map: Object.fromEntries(CA_PORT_CLASSES.flatMap((c) => c.values.map((v) => [v, c.label]))) },
+    { prop: "sch_managed_by", label: l3("管理機關", "Managed by", "管理機関") },
+    { prop: "src", label: l3("來源", "Source", "出典"), map: CA_PORT_SRC },
+    { prop: "sub_type", label: l3("ODI 類型", "ODI type", "ODI 種別"), map: CA_PORT_SUBTYPES },
     { prop: "source_class", label: l3("來源分類", "Source class", "出典分類") },
     { prop: "harbour_size", label: l3("港口規模", "Harbour size", "港の規模") },
     { prop: "ownership", label: l3("管理單位", "Ownership", "管理者") },

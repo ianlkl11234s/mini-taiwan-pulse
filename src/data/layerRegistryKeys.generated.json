@@ -1161,13 +1161,6 @@
   ]
  },
  {
-  "key": "caSmallCraftHarbours",
-  "country": "CA",
-  "datasets": [
-   "ca_small_craft_harbours"
-  ]
- },
- {
   "key": "caSoilLandscapes",
   "country": "CA",
   "datasets": [

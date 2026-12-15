@@ -7186,6 +7186,13 @@
    "s3_key": "deploy-assets/world/ca_airports_ports.pmtiles"
   },
   {
+   "path": "public/world/ca_airports_ports_v2.pmtiles",
+   "bytes": 5962043,
+   "sha256": "28b019335da0e36c8fd6f62d89f86dd1a2a5e42c39e2cd829507d2ea3ac9007b",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ca_airports_ports_v2.pmtiles"
+  },
+  {
    "path": "public/world/ca_aqhi_stations.pmtiles",
    "bytes": 114574,
    "sha256": "f9b8188f9b5dd3153fcc3192f463c4e1d893de93be85a7b6c33ed9b4d66a9e6f",
@@ -7485,13 +7492,6 @@
    "sha256": "826b0cc83d6200a0203db6b8250c661efc521b06e0a7c940c71619446f06caf9",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/ca_rivers_lakes.pmtiles"
-  },
-  {
-   "path": "public/world/ca_small_craft_harbours.pmtiles",
-   "bytes": 887308,
-   "sha256": "3d83538eb0c36978946203e9d30ebeaf2c0f7dcaf40cfa3a9e633342713593b8",
-   "delivery": "r2",
-   "s3_key": "deploy-assets/world/ca_small_craft_harbours.pmtiles"
   },
   {
    "path": "public/world/ca_soil_landscapes.pmtiles",

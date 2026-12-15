@@ -260,7 +260,6 @@ export const CaNsAquacultureHost = makeCaWaveHost("caNsAquaculture");
 export const CaAbattoirsHost = makeCaWaveHost("caAbattoirs");
 export const CaOdbusHost = makeCaWaveHost("caOdbus");
 export const CaTorontoDevApplicationsHost = makeCaWaveHost("caTorontoDevApplications");
-export const CaSmallCraftHarboursHost = makeCaWaveHost("caSmallCraftHarbours");
 export const CaNavAidsHost = makeCaWaveHost("caNavAids");
 export const CaMarineWeatherStationsHost = makeCaWaveHost("caMarineWeatherStations");
 export const CaEvChargingHost = makeCaWaveHost("caEvCharging");

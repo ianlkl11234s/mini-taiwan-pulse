@@ -1,5 +1,5 @@
 {
-  "count": 95,
+  "count": 94,
   "gisLayers": {
     "caAbFloodHazard": {
       "layers": [
@@ -403,12 +403,6 @@
       ],
       "type": "caRiversLakes"
     },
-    "caSmallCraftHarbours": {
-      "layers": [
-        "ca-small-craft-harbours-circle"
-      ],
-      "type": "caSmallCraftHarbours"
-    },
     "caSoilLandscapes": {
       "layers": [
         "ca-soil-landscapes-uncovered-line",
@@ -626,26 +620,31 @@
         ]
       },
       {
-        "label": "港口類型",
+        "label": "港口分類",
         "options": [
           {
-            "label": "港口",
-            "value": "port"
+            "label": "核心漁港",
+            "value": "core_fishing"
           },
           {
-            "label": "綜合港（含漁港）",
-            "value": "mixed"
+            "label": "非核心漁港",
+            "value": "non_core_fishing"
           },
           {
-            "label": "遊艇港",
-            "value": "marina"
+            "label": "遊憩港",
+            "value": "recreational"
+          },
+          {
+            "label": "其他港口（不在小船港名冊）",
+            "value": "other"
           }
         ],
         "type": "multiSelect",
         "value": [
-          "port",
-          "mixed",
-          "marina"
+          "core_fishing",
+          "non_core_fishing",
+          "recreational",
+          "other"
         ]
       },
       {
@@ -3609,49 +3608,6 @@
         "step": 0.05,
         "value": 0.8,
         "valueText": "0.80"
-      }
-    ],
-    "caSmallCraftHarbours": [
-      {
-        "label": "類別",
-        "options": [
-          {
-            "label": "核心漁港（Core Fishing）",
-            "value": "core_fishing"
-          },
-          {
-            "label": "非核心漁港（Non-Core Fishing）",
-            "value": "non_core_fishing"
-          },
-          {
-            "label": "遊憩港（Recreational）",
-            "value": "recreational"
-          }
-        ],
-        "type": "multiSelect",
-        "value": [
-          "core_fishing",
-          "non_core_fishing",
-          "recreational"
-        ]
-      },
-      {
-        "label": "透明度 0.80",
-        "max": 1,
-        "min": 0.1,
-        "name": "透明度",
-        "step": 0.05,
-        "value": 0.8,
-        "valueText": "0.80"
-      },
-      {
-        "label": "大小 1.0",
-        "max": 3,
-        "min": 0.3,
-        "name": "大小",
-        "step": 0.1,
-        "value": 1,
-        "valueText": "1.0"
       }
     ],
     "caSoilLandscapes": [

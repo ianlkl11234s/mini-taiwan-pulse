@@ -14,7 +14,7 @@ export const CA_WAVE_KEYS = [
   // 第 8 波：城市開發申請
   "caTorontoDevApplications",
   // 補洞（2026-12-15）：小船港、助航、海洋氣象、充電、污染場址、廢棄物、CSO、NAPS、水質站、關鍵礦物
-  "caSmallCraftHarbours", "caNavAids", "caMarineWeatherStations", "caEvCharging", "caFederalContaminatedSites", "caWasteSites", "caCsoSystems", "caNapsStations", "caWaterQualitySites", "caCriticalMinerals",
+  "caNavAids", "caMarineWeatherStations", "caEvCharging", "caFederalContaminatedSites", "caWasteSites", "caCsoSystems", "caNapsStations", "caWaterQualitySites", "caCriticalMinerals",
 ] as const;
 export type CaWaveKey = (typeof CA_WAVE_KEYS)[number];
 
@@ -79,7 +79,6 @@ export const CA_LAYER_KEYS = [
   "caRecyclingDepots",
   "caRents",
   "caRiversLakes",
-  "caSmallCraftHarbours",
   "caSoilLandscapes",
   "caTideStations",
   "caTorontoDevApplications",
