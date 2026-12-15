@@ -1,6 +1,6 @@
 /**
- * 地方輪廓「狀態」清單（含各大類屬性）按鈕的 hover 提示（title）：英日文介面不可出現中文。
- * title ＝ attrHint ＋「涵蓋：…」（TerritoryPanel ItemRow）；attributes 檔在 gitignored 的 public/，檔案不在時略過。
+ * 地方輪廓「狀態」清單（含各大類屬性）按鈕旁的收合說明：英日文介面不可出現中文。
+ * 說明內容＝ attrHint ＋「涵蓋：…」（TerritoryPanel ItemRow）；attributes 檔在 gitignored 的 public/，檔案不在時略過。
  */
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -17,7 +17,7 @@ const CJK = /[　-〿㐀-鿿豈-﫿＀-￯]/;
 // 日文可用的漢字很多；用「繁體中文專有字」當檢查（這些字日文不會這樣用）
 const ZH_ONLY = /[鄉縣沒與點這為說從們來對會還體號樣處應當關證據價顯變區]/;
 
-describe("狀態清單 title 的三語（attrHint＋涵蓋）", () => {
+describe("狀態清單說明 的三語（attrHint＋涵蓋）", () => {
   it("每句有說明的中文原句，在英日文表裡都有譯文，且英文沒有 CJK", () => {
     for (const [zh, p] of Object.entries(ATTR_TEXT_I18N)) {
       expect(CJK.test(p.en), `en: ${zh.slice(0, 20)}`).toBe(false);
@@ -42,7 +42,7 @@ describe("狀態清單 title 的三語（attrHint＋涵蓋）", () => {
       return [attrHint(a, level, lang), cov ? t.coverageOnly(cov) : null].filter(Boolean).join("\n");
     };
 
-    it("全部屬性 × 全部等級：英文 title 沒有中文；日文沒有繁體中文專有字；有中文說明的屬性不會變成空白", () => {
+    it("全部屬性 × 全部等級：英文說明 沒有中文；日文沒有繁體中文專有字；有中文說明的屬性不會變成空白", () => {
       let n = 0;
       for (const a of attrs) for (const level of a.levels ?? ["town"]) {
         const en = titleOf(a, String(level), "en"), ja = titleOf(a, String(level), "ja");

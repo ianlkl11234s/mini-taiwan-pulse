@@ -10,10 +10,11 @@ import { cellToBoundary } from "h3-js";
 import type { Feature, FeatureCollection, Geometry } from "geojson";
 import { withLoading } from "../lib/loadingRegistry";
 import { TERRITORY_PMTILES_URL, TERRITORY_SOURCE_LAYER } from "./territoryAttributes";
+import { GRID_FIELDS } from "./townProfileThemes";
 import { tileOf } from "./territoryCellLookup";
 
 /** 地圖畫格子需要的欄位（其餘不帶，GeoJSON 才小） */
-const KEEP = ["h3", "town_code", "res", "ghsl_pop_2020", "transit_level", "debris_flow_ratio", "landslide_hist_ratio", "flood650_ratio"] as const;
+const KEEP = ["h3", "town_code", "res", "ghsl_pop_2020", "transit_level", "landslide_hist_ratio"] as const;
 export const TILES_MAX = 60;
 
 let archive: PMTiles | null = null;
@@ -45,6 +46,7 @@ export const EMPTY_CELLS: TownCells = { type: "FeatureCollection", features: [] 
 
 /** 取某鄉鎮在磚縮放 z 的格子；失敗會丟出（loadingRegistry 會標記），呼叫端顯示重試 */
 export function loadTownCells(code: string, bbox: [number, number, number, number], z: number, label: string): Promise<TownCells> {
+  const keys = z === 11 ? [...KEEP, ...GRID_FIELDS] : [...KEEP, "debris_flow_ratio", "flood650_ratio"];
   const tiles = tilesCovering(bbox, z);
   if (tiles.length > TILES_MAX) return Promise.reject(new Error(`磚數過多 ${tiles.length}`));
   return withLoading(`territory-town-cells-${code}-${z}`, label, Promise.all(tiles.map(([x, y]) => loadTile(z, x, y))).then((vts) => {
@@ -63,7 +65,7 @@ export function loadTownCells(code: string, bbox: [number, number, number, numbe
         const ring = cellToBoundary(h3, true);
         ring.push(ring[0]!);
         const props: Record<string, unknown> = {};
-        for (const key of KEEP) if (f.properties[key] !== undefined) props[key] = f.properties[key];
+        for (const key of keys) if (f.properties[key] !== undefined) props[key] = f.properties[key];
         features.push({ type: "Feature", geometry: { type: "Polygon", coordinates: [ring] }, properties: props });
       }
     });

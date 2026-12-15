@@ -155,6 +155,9 @@ export function territoryText(t: LocaleSnapshot["t"]) {
     profileRank: t("territory.profile.detailView.rank"),
     profileMethod: t("territory.profile.detailView.method"),
     profilePosTitle: t("territory.profile.pos.title"),
+    profileMapGuide: t("territory.profile.layers.guide"),
+    profileRelated: t("territory.profile.layers.related"),
+    profileMapAction: (name: string) => t("territory.profile.layers.action", { name }),
     profileLayersLabel: t("territory.profile.layers.label"),
     profileLayersAria: t("territory.profile.layers.aria"),
     profileLayerPop: t("territory.profile.layers.pop"),
@@ -192,6 +195,14 @@ export function territoryText(t: LocaleSnapshot["t"]) {
     /** 狀態大類各家族的來源行（英日文用；中文用資料的 source_label） */
     stateSource: (id: StateFamilyId) => t(STATE_SOURCE_KEYS[id]),
     /** 狀態組收合鈕：說明（formula）與來源行摘要 */
+    hazardBrief: (key: string) => {
+      switch (key) {
+        case "landslide_hist_ratio": return t("territory.brief.slideHistory");
+        case "landslide_114_ratio": return t("territory.brief.slide2025");
+        case "landslide_growing": return t("territory.brief.slideGrowth");
+        default: return null;
+      }
+    },
     stateExplain: t("territory.stateExplain"),
     stateExplainAria: (name: string) => t("territory.stateExplainAria", { name }),
     stateSourceSummary: t("territory.stateSourceSummary"),
