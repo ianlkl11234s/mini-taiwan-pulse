@@ -28,7 +28,7 @@ ap.add_argument("--shots", default="", help="截圖資料夾（空＝不截圖�
 ap.add_argument("--env", action="store_true", help="另截一張捲到「環境與災害」段的圖")
 ap.add_argument("--bottom", action="store_true", help="另截一張檔案捲到底的圖")
 ap.add_argument("--selftest", action="store_true", help="自我檢驗：故意把 body 右內距加大 150px，應該偵測到文字超出（應出現 FAIL）")
-ap.add_argument("--profiles", default="public/geo/h3_territory/town_profiles_20261214.json")
+ap.add_argument("--profiles", default="public/geo/h3_territory/town_profiles_20261215.json")
 opt = ap.parse_args()
 
 def ab(*a, timeout=90):

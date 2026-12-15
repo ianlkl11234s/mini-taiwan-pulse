@@ -1,7 +1,7 @@
 /**
- * 鄉鎮檔案（town_profiles_20261214.json）：資料契約、延遲載入，以及把數字組成句子與列的純函式。
+ * 鄉鎮檔案（town_profiles_20261215.json）：資料契約、延遲載入，以及把數字組成句子與列的純函式。
  * 檔案只有數字、代碼、旗標（null＝未涵蓋、0＝真的 0）；顯示文字全由三語 i18n 模板加數字組成，不寫死在元件。
- * 只寫事實，不加評價。契約正本：taipei-gis-analytics …/tw_h3_grid_20261214/FRONTEND_HANDOFF.md §7.4。
+ * 只寫事實，不加評價。契約正本：taipei-gis-analytics …/tw_h3_grid_20261215/FRONTEND_HANDOFF.md §7.4。
  */
 import { withLoading } from "../lib/loadingRegistry";
 import type { LocaleSnapshot } from "../state/localeStore";
@@ -9,7 +9,7 @@ import type { StaticMessageKey } from "../i18n/keys";
 import type { GradeState, TerritoryLang } from "./territoryAttributes";
 import { SECTION_DEFS, type SectionId } from "./townProfileSections";
 
-export const TOWN_PROFILES_URL = "./geo/h3_territory/town_profiles_20261214.json";
+export const TOWN_PROFILES_URL = "./geo/h3_territory/town_profiles_20261215.json";
 
 /** ind 的值：[value, rank, rank_total, position, rank_type, type_total, tie] */
 export type IndTuple = [number, number, number, number, number | null, number | null, number];

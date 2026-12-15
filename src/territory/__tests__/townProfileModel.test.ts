@@ -319,7 +319,7 @@ describe("鄉鎮檔案：開關與還原", () => {
   });
 });
 
-const REAL = join(root, "public/geo/h3_territory/town_profiles_20261214.json");
+const REAL = join(root, "public/geo/h3_territory/town_profiles_20261215.json");
 describe.skipIf(!existsSync(REAL))("鄉鎮檔案：資料契約（本機有檔才跑）", () => {
   const data: TownProfilesFile = existsSync(REAL) ? JSON.parse(readFileSync(REAL, "utf8")) : ({} as never);
   it("368 個鄉鎮，每個都有 bbox、sim 代碼存在、ind 是 7 欄", () => {
@@ -355,7 +355,7 @@ describe.skipIf(!existsSync(REAL))("鄉鎮檔案：資料契約（本機有檔�
   it("368 鄉鎮 × 全指標：名次方向用原始值獨立重算（高／低、並列），0 值不出現名次、非 0 不顯示成 0", () => {
     const ctx = realCtx("zh-TW");
     const all: Record<string, number[]> = {};
-    for (const id of Object.keys(data._schema.indicators)) all[id] = Object.values(data.towns).map((t) => t.ind[id]?.[0]).filter((v): v is number => typeof v === "number");
+    for (const id of Object.keys(data._schema.indicators)) all[id] = Object.values(data.towns).map((t) => t.ind[id]?.[0]).filter((v): v is number => typeof v === "number" && !(id === "debris_red" && v === 0)); // debris_red：0 不排名，名次只在值 > 0 之間
     let checked = 0;
     for (const [code, t] of Object.entries(data.towns)) {
       for (const [id, def] of Object.entries(data._schema.indicators)) {
@@ -449,7 +449,7 @@ describe.skipIf(!existsSync(REAL))("鄉鎮檔案：資料契約（本機有檔�
   });
 });
 
-const GRID = join(root, "public/geo/h3_territory/tw_h3_grid_20261214.pmtiles");
+const GRID = join(root, "public/geo/h3_territory/tw_h3_grid_20261215.pmtiles");
 describe.skipIf(!existsSync(REAL) || !existsSync(GRID))("鄉鎮檔案：災害格數（200 m 格，與 cells_r9 一致）", () => {
   // skipIf 仍會執行這個函式本體（CI 沒有資料檔），讀檔要各自判斷
   const data: TownProfilesFile = existsSync(REAL) ? JSON.parse(readFileSync(REAL, "utf8")) : ({} as never);
