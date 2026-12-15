@@ -2,11 +2,11 @@ import { useEffect } from "react";
 import type { Map as MapboxMap } from "mapbox-gl";
 import type { FeatureInfo } from "../types";
 import { useMapReadyTick } from "./useMapReadyTick";
-import { SPORTS_ROUTE_HIGHLIGHT_NONE } from "../data/sportsEventTypes";
+import { sportsRouteFocusFilter } from "../data/sportsEventTypes";
 
 /**
  * 點 2026 路跑與單車活動的點（或路線本身）→ 高亮「賽事路線」圖層裡對應 event_id 的路線（草稿）。
- * 臨時高亮，不受側欄開關控制：路線圖層沒開（沒有 highlight 子圖層）或沒有對應路線就什麼都不做。
+ * 臨時高亮，不受側欄開關控制：路線圖層沒開（沒有 focus 子圖層）、沒有對應路線、或該路線不在「可信」範圍（沒畫）就什麼都不做。
  * 做法同 useLandOfficeHighlight：只換 highlight 子圖層的 filter。
  */
 export const SPORTS_ROUTE_HIGHLIGHT_LAYERS = ["sports-event-routes-focus-wide", "sports-event-routes-focus-core"] as const;
@@ -25,7 +25,7 @@ export function useSportsEventRouteHighlight(mapRef: React.RefObject<MapboxMap |
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
-    const filter = ["==", ["get", "event_id"], eventId ?? SPORTS_ROUTE_HIGHLIGHT_NONE];
+    const filter = sportsRouteFocusFilter(eventId);
     const apply = () => {
       for (const id of SPORTS_ROUTE_HIGHLIGHT_LAYERS) {
         if (!map.getLayer(id)) continue;

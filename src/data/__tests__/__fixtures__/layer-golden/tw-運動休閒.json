@@ -23,8 +23,7 @@
     "sportsEventRoute": {
       "layers": [
         "sports-event-routes-line-high",
-        "sports-event-routes-line-mid",
-        "sports-event-routes-line-low"
+        "sports-event-routes-line-mid"
       ],
       "type": "sportsEventRoute"
     },
@@ -780,23 +779,63 @@
       "layers": [
         {
           "filter": [
-            "in",
+            "all",
             [
-              "to-string",
+              "all",
               [
-                "coalesce",
+                "in",
                 [
-                  "get",
-                  "confidence"
+                  "to-string",
+                  [
+                    "coalesce",
+                    [
+                      "get",
+                      "confidence"
+                    ],
+                    ""
+                  ]
                 ],
-                ""
+                [
+                  "literal",
+                  [
+                    "high",
+                    "medium"
+                  ]
+                ]
+              ],
+              [
+                "<=",
+                [
+                  "abs",
+                  [
+                    "to-number",
+                    [
+                      "coalesce",
+                      [
+                        "get",
+                        "diff_pct"
+                      ],
+                      999
+                    ]
+                  ]
+                ],
+                4
               ]
             ],
             [
-              "literal",
+              "==",
               [
-                "high"
-              ]
+                "to-string",
+                [
+                  "coalesce",
+                  [
+                    "get",
+                    "confidence"
+                  ],
+                  ""
+                ]
+              ],
+              "high"
             ]
           ],
           "layout": {
@@ -806,7 +845,7 @@
           "minzoom": null,
           "paint": {
             "dark": {
-              "line-color": "#ffa41b",
+              "line-color": "#e2e8f0",
               "line-opacity": 1,
               "line-width": [
                 "interpolate",
@@ -823,7 +862,7 @@
               ]
             },
             "light": {
-              "line-color": "#652800",
+              "line-color": "#1e293b",
               "line-opacity": 1,
               "line-width": [
                 "interpolate",
@@ -845,23 +884,63 @@
         },
         {
           "filter": [
-            "in",
+            "all",
             [
-              "to-string",
+              "all",
               [
-                "coalesce",
+                "in",
                 [
-                  "get",
-                  "confidence"
+                  "to-string",
+                  [
+                    "coalesce",
+                    [
+                      "get",
+                      "confidence"
+                    ],
+                    ""
+                  ]
                 ],
-                ""
+                [
+                  "literal",
+                  [
+                    "high",
+                    "medium"
+                  ]
+                ]
+              ],
+              [
+                "<=",
+                [
+                  "abs",
+                  [
+                    "to-number",
+                    [
+                      "coalesce",
+                      [
+                        "get",
+                        "diff_pct"
+                      ],
+                      999
+                    ]
+                  ]
+                ],
+                4
               ]
             ],
             [
-              "literal",
+              "==",
               [
-                "medium"
-              ]
+                "to-string",
+                [
+                  "coalesce",
+                  [
+                    "get",
+                    "confidence"
+                  ],
+                  ""
+                ]
+              ],
+              "medium"
             ]
           ],
           "layout": {
@@ -871,12 +950,12 @@
           "minzoom": null,
           "paint": {
             "dark": {
-              "line-color": "#ffa41b",
+              "line-color": "#e2e8f0",
               "line-dasharray": [
                 4,
                 3
               ],
-              "line-opacity": 0.85,
+              "line-opacity": 0.9,
               "line-width": [
                 "interpolate",
                 [
@@ -892,12 +971,12 @@
               ]
             },
             "light": {
-              "line-color": "#652800",
+              "line-color": "#1e293b",
               "line-dasharray": [
                 4,
                 3
               ],
-              "line-opacity": 0.85,
+              "line-opacity": 0.9,
               "line-width": [
                 "interpolate",
                 [
@@ -918,9 +997,9 @@
         },
         {
           "filter": [
-            "!",
+            "all",
             [
-              "any",
+              "all",
               [
                 "in",
                 [
@@ -937,92 +1016,38 @@
                 [
                   "literal",
                   [
-                    "high"
-                  ]
-                ]
-              ],
-              [
-                "in",
-                [
-                  "to-string",
-                  [
-                    "coalesce",
-                    [
-                      "get",
-                      "confidence"
-                    ],
-                    ""
-                  ]
-                ],
-                [
-                  "literal",
-                  [
+                    "high",
                     "medium"
                   ]
                 ]
-              ]
-            ]
-          ],
-          "layout": {
-            "line-cap": "butt",
-            "line-join": "round"
-          },
-          "minzoom": null,
-          "paint": {
-            "dark": {
-              "line-color": "#ffa41b",
-              "line-dasharray": [
-                2,
-                2
               ],
-              "line-opacity": 0.65,
-              "line-width": [
-                "interpolate",
+              [
+                "<=",
                 [
-                  "linear"
+                  "abs",
+                  [
+                    "to-number",
+                    [
+                      "coalesce",
+                      [
+                        "get",
+                        "diff_pct"
+                      ],
+                      999
+                    ]
+                  ]
                 ],
-                [
-                  "zoom"
-                ],
-                10,
-                1,
-                14,
-                2
+                4
               ]
-            },
-            "light": {
-              "line-color": "#652800",
-              "line-dasharray": [
-                2,
-                2
-              ],
-              "line-opacity": 0.65,
-              "line-width": [
-                "interpolate",
-                [
-                  "linear"
-                ],
-                [
-                  "zoom"
-                ],
-                10,
-                1,
-                14,
-                2
-              ]
-            }
-          },
-          "suffix": "line-low",
-          "type": "line"
-        },
-        {
-          "filter": [
-            "==",
-            [
-              "get",
-              "event_id"
             ],
-            "__none__"
+            [
+              "==",
+              [
+                "get",
+                "event_id"
+              ],
+              "__none__"
+            ]
           ],
           "layout": {
             "line-cap": "round",
@@ -1032,13 +1057,13 @@
           "paint": {
             "dark": {
               "line-blur": 6,
-              "line-color": "#ffc789",
+              "line-color": "#fde047",
               "line-opacity": 0.45,
               "line-width": 12
             },
             "light": {
               "line-blur": 6,
-              "line-color": "#652800",
+              "line-color": "#a16207",
               "line-opacity": 0.45,
               "line-width": 12
             }
@@ -1048,12 +1073,57 @@
         },
         {
           "filter": [
-            "==",
+            "all",
             [
-              "get",
-              "event_id"
+              "all",
+              [
+                "in",
+                [
+                  "to-string",
+                  [
+                    "coalesce",
+                    [
+                      "get",
+                      "confidence"
+                    ],
+                    ""
+                  ]
+                ],
+                [
+                  "literal",
+                  [
+                    "high",
+                    "medium"
+                  ]
+                ]
+              ],
+              [
+                "<=",
+                [
+                  "abs",
+                  [
+                    "to-number",
+                    [
+                      "coalesce",
+                      [
+                        "get",
+                        "diff_pct"
+                      ],
+                      999
+                    ]
+                  ]
+                ],
+                4
+              ]
             ],
-            "__none__"
+            [
+              "==",
+              [
+                "get",
+                "event_id"
+              ],
+              "__none__"
+            ]
           ],
           "layout": {
             "line-cap": "round",
@@ -1080,7 +1150,6 @@
       "rebuildOnParamChange": [
         "line-high",
         "line-mid",
-        "line-low",
         "focus-wide",
         "focus-core"
       ],
@@ -1304,7 +1373,7 @@
               "right"
             ]
           },
-          "minzoom": 12,
+          "minzoom": 14,
           "paint": {
             "dark": {
               "text-color": "#f8fafc",

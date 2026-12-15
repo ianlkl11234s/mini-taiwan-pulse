@@ -344,7 +344,7 @@ import {
 } from "../data/businessDemographicsTypes";
 import { IXP_REGION_COLOR_EXPR } from "../data/telecomTypes";
 import { allMultiSelectBitmask, multiSelectFilter, multiSelectOpacityExpression } from "../data/multiSelectMapbox";
-import { SPORTS_EVENT_TYPES, SPORTS_ROUTE_GRADES, SPORTS_ROUTE_HIGHLIGHT_NONE, sportsEventsFilter, sportsRouteGradeFilter } from "../data/sportsEventTypes";
+import { SPORTS_EVENT_TYPES, SPORTS_ROUTE_GRADES, sportsEventsFilter, sportsRouteFocusFilter, sportsRouteGradeFilter, sportsRouteColor } from "../data/sportsEventTypes";
 import {
   accessibleFacilityFilter, bicycleSupportServiceFilter, disasterShelterTypeFilter,
   publicToiletTypeFilter, recyclingMaterialFilter,
@@ -3589,7 +3589,7 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
     sourceUrl: "./sports_events/routes_2026_trial.geojson",
     sourceId: "sports-event-routes",
     attribution: "路線為依各活動簡章描繪，非官方軌跡",
-    rebuildOnParamChange: ["line-high", "line-mid", "line-low", "focus-wide", "focus-core"],
+    rebuildOnParamChange: ["line-high", "line-mid", "focus-wide", "focus-core"],
     layers: [
       ...SPORTS_ROUTE_GRADES.map((grade): OverlayConfig["layers"][number] => ({
         suffix: `line-${grade.id}`,
@@ -3597,7 +3597,7 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
         layout: { "line-cap": grade.dash ? "butt" : "round", "line-join": "round" },
         filter: sportsRouteGradeFilter(grade.id),
         paint: (isDark, params) => ({
-          "line-color": categoricalColor(3, isDark),
+          "line-color": sportsRouteColor(isDark),
           "line-width": lineWidthExpr("standard", params?.sportsEventRoutesWidth ?? 1),
           "line-opacity": grade.opacity,
           ...(grade.dash ? { "line-dasharray": [...grade.dash] } : {}),
@@ -3607,14 +3607,14 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
         suffix: "focus-wide",
         type: "line",
         layout: { "line-cap": "round", "line-join": "round" },
-        filter: ["==", ["get", "event_id"], SPORTS_ROUTE_HIGHLIGHT_NONE],
-        paint: (isDark) => ({ "line-color": categoricalColor(3, isDark), "line-width": 12, "line-blur": 6, "line-opacity": 0.45 }),
+        filter: sportsRouteFocusFilter(null),
+        paint: (isDark) => ({ "line-color": isDark ? "#fde047" : "#a16207", "line-width": 12, "line-blur": 6, "line-opacity": 0.45 }),
       },
       {
         suffix: "focus-core",
         type: "line",
         layout: { "line-cap": "round", "line-join": "round" },
-        filter: ["==", ["get", "event_id"], SPORTS_ROUTE_HIGHLIGHT_NONE],
+        filter: sportsRouteFocusFilter(null),
         paint: (isDark) => ({ "line-color": isDark ? "#fde047" : "#a16207", "line-width": 4, "line-opacity": 1 }),
       },
     ],
@@ -3652,7 +3652,7 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
       {
         suffix: "label",
         type: "symbol",
-        minzoom: 12,
+        minzoom: 14,
         layout: {
           "text-field": ["get", "name"],
           ...poiLabelLayout(),

@@ -3694,7 +3694,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "sportsEventRoutes",
     popup: "sportsEventRoute",
     params: { count: 2, kinds: ["slider", "slider"] },
-    description: "部分 2026 賽事的路線（依簡章描繪，非官方軌跡）；點選活動點時對應路線會高亮",
+    description: "部分 2026 賽事的路線（依簡章描繪，非官方軌跡）；只畫信心高／中且與官方里程差 4% 以內者，其餘只標起點；點選活動點時對應路線會高亮",
     topics: ["運動休閒", "路跑", "單車", "賽事", "路線"],
   },
   // ══════════════════════════════════════════════════════════════

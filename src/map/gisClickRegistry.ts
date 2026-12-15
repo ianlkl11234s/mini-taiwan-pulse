@@ -180,7 +180,7 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   { layers: ["public-toilets-circle", "public-toilets-glow"], type: "publicToilet" },
   // 2026 路跑與單車活動（草稿）：點排在路線前（小範圍優先）
   { layers: ["sports-events-circle"], type: "sportsEvent" },
-  { layers: ["sports-event-routes-line-high", "sports-event-routes-line-mid", "sports-event-routes-line-low"], type: "sportsEventRoute" },
+  { layers: ["sports-event-routes-line-high", "sports-event-routes-line-mid"], type: "sportsEventRoute" },
   { layers: ["weather-stations-circle", "weather-stations-glow"], type: "weatherStation" },
   { layers: ["bike-stations-circle", "bike-stations-glow"], type: "bikeStation" },
   { layers: ["bus-stations-city-circle", "bus-stations-city-glow"], type: "busStation" },
