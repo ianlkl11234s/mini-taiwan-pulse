@@ -168,6 +168,7 @@ export const FR_FILL_SPECS: readonly FrLayerSpec[] = [
   {
     key: "frTrafficCounts", file: "fr_traffic_counts.pmtiles", sourceId: "fr-traffic-counts", srcMinzoom: 4, srcMaxzoom: 12, color: TRAFFIC_COLORS[3], count: 1_100,
     parts: [line("fr-traffic-counts-line", "segments", 4, bandGetter("aadt", [5000, 10000, 20000, 50000, 100000], TRAFFIC_IDS), {
+      lineWidth: { t0: [1.8, 3], t1: [1.8, 3], t2: [1.8, 3], t3: [1.8, 3], t4: [1.8, 3], t5: [1.8, 3] }, // 各級同寬：分級只用顏色
     })],
     cats: TRAFFIC_CATS,
     title: { props: ["road"], fallback: l3("高速公路計數路段", "Motorway count segment", "高速道路の計測区間") },
