@@ -13,11 +13,11 @@ import { DARK_FEATURE } from "../../components/featureInfo/featureTheme";
 import { DetailView } from "../TownProfileCharts";
 import { INDUSTRY_NAMES } from "../townProfileGlossary";
 import { loadTownDetails, pyramidModel, resetTownDetailsCache, sparkModel, stackModel, type TownDetailsFile } from "../townProfileDetails";
-import { buildSections, rowValueText, type ProfileCtx, type TownProfilesFile } from "../townProfileModel";
+import { rowsOf, buildSections, rowValueText, type ProfileCtx, type TownProfilesFile } from "../townProfileModel";
 
 const root = join(__dirname, "..", "..", "..");
-const PROFILES = join(root, "public/geo/h3_territory/town_profiles_20261216.json");
-const DETAILS = join(root, "public/geo/h3_territory/town_details_20261216.json");
+const PROFILES = join(root, "public/geo/h3_territory/town_profiles_20261220.json");
+const DETAILS = join(root, "public/geo/h3_territory/town_details_20261220.json");
 const load = (lang: string): Record<string, string> => JSON.parse(readFileSync(join(root, "src/i18n/locales", lang, "territory.json"), "utf8"));
 const INTL = { "zh-TW": "zh-TW", en: "en-US", ja: "ja-JP" } as const;
 const CJK = /[　-〿㐀-鿿豈-﫿＀-￯]/;
@@ -34,7 +34,7 @@ describe("鄉鎮檔案圖表資料：載入", () => {
     await expect(loadTownDetails("x")).resolves.toBeTruthy();
     await loadTownDetails("x");
     expect(fetchMock).toHaveBeenCalledTimes(2);
-    expect(String(fetchMock.mock.calls[0]![0])).toContain("town_details_20261216.json");
+    expect(String(fetchMock.mock.calls[0]![0])).toContain("town_details_20261220.json");
   });
   it("HTTP 錯誤與契約不符都算失敗", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, status: 404, json: async () => ({}) }));
@@ -97,7 +97,7 @@ describe.skipIf(!HAS)("鄉鎮檔案第 2 批：實際資料（本機有檔才跑
       lang, schema: profiles._schema, towns: profiles.towns, bizName: (c) => profiles._schema.industry_div[c] ?? c, countyName: (z) => z,
     };
   };
-  const rowOf = (code: string, id: string, lang: "zh-TW" | "en" | "ja" = "zh-TW") => buildSections(profiles.towns[code]!, mk(lang)).flatMap((s) => [...s.rows, ...s.more]).find((r) => r.id === id);
+  const rowOf = (code: string, id: string, lang: "zh-TW" | "en" | "ja" = "zh-TW") => buildSections(profiles.towns[code]!, mk(lang)).flatMap((s) => rowsOf(s)).find((r) => r.id === id);
 
   it("金字塔加總＝登記的 2025-06 戶籍人口（368 鄉鎮逐一）", () => {
     for (const [code, t] of Object.entries(profiles.towns)) {
@@ -159,8 +159,9 @@ describe.skipIf(!HAS)("鄉鎮檔案第 2 批：實際資料（本機有檔才跑
     const by = (id: string) => secs.find((s) => s.id === id)!;
     expect(by("population").blocks.map((b) => b.id)).toEqual(["pyramid"]);
     expect(by("population").moreBlocks.map((b) => b.id)).toEqual(["marital", "edu"]);
-    expect(by("population").rows.map((r) => r.id)).toEqual(expect.arrayContaining(["birth_rate", "death_rate"]));
-    expect(by("care").more.map((r) => r.id)).toEqual(["home_death"]);
+    expect(by("population").rows.map((r) => r.id)).toEqual(["reg_pop", "growth", "old", "solo_hh", "gfr"]);
+    expect(by("population").more.map((r) => r.id)).toEqual(["birth_rate", "death_rate"]);
+    expect(by("care").more.map((r) => r.id)).toContain("home_death");
     expect(by("work").rows.map((r) => r.id)).toEqual(expect.arrayContaining(["work_pop", "biz_age"]));
     expect(by("work").blocks[0]!.caption).toContain("批發及零售業");
     expect(by("housing").rows.map((r) => r.id)).toContain("income_spread");
@@ -183,7 +184,7 @@ describe.skipIf(!HAS)("鄉鎮檔案第 2 批：實際資料（本機有檔才跑
     const NEW = ["birth_rate", "death_rate", "home_death", "income_spread", "work_pop", "biz_age"];
     const textsOf = (lang: "zh-TW" | "en" | "ja", code: string) => buildSections(profiles.towns[code]!, mk(lang)).flatMap((s) => [
       ...[...s.blocks, ...s.moreBlocks].flatMap((b) => [b.title, b.caption ?? "", b.hint ?? ""]),
-      ...[...s.rows, ...s.more].filter((r) => NEW.includes(r.id)).flatMap((r) => [r.name, r.missing ?? "", r.hint ?? "", ...r.notes]),
+      ...rowsOf(s).filter((r) => NEW.includes(r.id)).flatMap((r) => [r.name, r.missing ?? "", r.hint ?? "", ...r.notes]),
     ]);
     for (const code of Object.keys(profiles.towns)) {
       const zh = textsOf("zh-TW", code), en = textsOf("en", code), ja = textsOf("ja", code);
