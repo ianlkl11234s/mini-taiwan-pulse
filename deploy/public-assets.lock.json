@@ -8397,6 +8397,27 @@
    "s3_key": "deploy-assets/world/ee_dams.pmtiles"
   },
   {
+   "path": "public/world/ee_ferries_osm.pmtiles",
+   "bytes": 187356,
+   "sha256": "5a5682cc43c2dc5922f6543f733a057e692702ebaf7808d31a3021c8d6d15731",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_ferries_osm.pmtiles"
+  },
+  {
+   "path": "public/world/ee_ferries_timetable.pmtiles",
+   "bytes": 14015,
+   "sha256": "e4affe5753ce8954f65b54d9bf08a1539413366508cb5fab9cca4ec0cd96d84d",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_ferries_timetable.pmtiles"
+  },
+  {
+   "path": "public/world/ee_fire_water_points.pmtiles",
+   "bytes": 3382343,
+   "sha256": "63d4f55a53403ba5044c78ffefe3b2abbd3182257b0a8e003200f11a3c3212f9",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_fire_water_points.pmtiles"
+  },
+  {
    "path": "public/world/ee_flood_zones.pmtiles",
    "bytes": 228375,
    "sha256": "7caf3393d283881840007bb1bba83e53a933deee003f5b7b365fdef46e47a1c3",
@@ -8453,11 +8474,32 @@
    "s3_key": "deploy-assets/world/ee_mires.pmtiles"
   },
   {
+   "path": "public/world/ee_monitoring_stations.pmtiles",
+   "bytes": 188311,
+   "sha256": "7eadb58e01cb92a5d3f7cc8aedc89e37e6a37d43f286cb35237ad7c52c81ebf9",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_monitoring_stations.pmtiles"
+  },
+  {
    "path": "public/world/ee_monuments.pmtiles",
    "bytes": 4154064,
    "sha256": "2384a693963e6ae238177aa28bbb8e93245a38005edacfd3c647b290bfe49051",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/ee_monuments.pmtiles"
+  },
+  {
+   "path": "public/world/ee_natura2000.pmtiles",
+   "bytes": 1944018,
+   "sha256": "e9e5e2989b37f2566b97daa736eabc11f522a8cf2f4d8d0bd2163c0dc929ae56",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_natura2000.pmtiles"
+  },
+  {
+   "path": "public/world/ee_nav_marks.pmtiles",
+   "bytes": 1450872,
+   "sha256": "8fbaac32cd2ebc643bec2a1f7dd9a37a2e38efbbe705780f36a659179bf250d5",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/ee_nav_marks.pmtiles"
   },
   {
    "path": "public/world/ee_offshore_wind.pmtiles",

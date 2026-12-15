@@ -2679,6 +2679,27 @@
   ]
  },
  {
+  "key": "eeFerriesOsm",
+  "country": "EE",
+  "datasets": [
+   "ee_ferries_osm"
+  ]
+ },
+ {
+  "key": "eeFerriesTimetable",
+  "country": "EE",
+  "datasets": [
+   "ee_ferries_timetable"
+  ]
+ },
+ {
+  "key": "eeFireWaterPoints",
+  "country": "EE",
+  "datasets": [
+   "ee_fire_water_points"
+  ]
+ },
+ {
   "key": "eeFloodZones",
   "country": "EE",
   "datasets": [
@@ -2735,10 +2756,31 @@
   ]
  },
  {
+  "key": "eeMonitoringStations",
+  "country": "EE",
+  "datasets": [
+   "ee_monitoring_stations"
+  ]
+ },
+ {
   "key": "eeMonuments",
   "country": "EE",
   "datasets": [
    "ee_monuments"
+  ]
+ },
+ {
+  "key": "eeNatura2000",
+  "country": "EE",
+  "datasets": [
+   "ee_natura2000"
+  ]
+ },
+ {
+  "key": "eeNavMarks",
+  "country": "EE",
+  "datasets": [
+   "ee_nav_marks"
   ]
  },
  {

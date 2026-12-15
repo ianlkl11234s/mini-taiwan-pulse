@@ -7,6 +7,11 @@ export const EE_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   1: [
   // 愛沙尼亞（2026-12-01，42 層）：點、線在前，面（小面→建物→地籍→人口→行政界）最後
   { layers: ["ee-admin-asustusyksus-line", "ee-admin-omavalitsus-line", "ee-admin-maakond-line", "ee-admin-country-line"], type: "eeAdminBoundaries" },
+  { layers: ["ee-fire-water-hydrants-circle", "ee-fire-water-intakes-circle"], type: "eeFireWaterPoints" },
+  { layers: ["ee-monitoring-stations-circle"], type: "eeMonitoringStations" },
+  { layers: ["ee-nav-marks-circle"], type: "eeNavMarks" },
+  { layers: ["ee-ferries-timetable-line"], type: "eeFerriesTimetable" },
+  { layers: ["ee-ferries-osm-line"], type: "eeFerriesOsm" },
   { layers: ["ee-main-roads-line"], type: "eeMainRoads" },
   { layers: ["ee-railways-line", "ee-railways-stations-circle"], type: "eeRailways" },
   { layers: ["ee-bus-terminals-circle", "ee-bus-stops-circle"], type: "eeBusStops" },
@@ -48,6 +53,7 @@ export const EE_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   { layers: ["ee-contaminated-fill"], type: "eeContaminatedSites" },
   { layers: ["ee-monuments-fill"], type: "eeMonuments" },
   { layers: ["ee-protected-fill"], type: "eeProtectedAreas" },
+  { layers: ["ee-natura2000-bird-fill", "ee-natura2000-habitat-fill"], type: "eeNatura2000" },
   { layers: ["ee-key-habitats-fill"], type: "eeKeyHabitats" },
   { layers: ["ee-mires-fill"], type: "eeMires" },
   { layers: ["ee-cadastre-fill"], type: "eeCadastre" },
