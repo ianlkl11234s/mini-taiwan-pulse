@@ -438,5 +438,9 @@
   "territory.profile.asp.rpiSta": "測站{sta}か所、採用{used}か所。最も汚れた測站の直近12か月RPIは{max}",
   "territory.profile.year.mixed": "年次混在",
   "territory.profile.year.vs": "{a} 対 {b}",
-  "territory.profile.year.ymRange": "{a}～{b}"
+  "territory.profile.year.ymRange": "{a}～{b}",
+  "territory.profile.block.hp": "年別の単価中央値（万元/坪）",
+  "territory.profile.block.hpPartial": "通年ではない",
+  "territory.profile.block.hpNote1": "2025年から成約件数が明らかに少なくなっています（全国で2024年の約半分）。原因は未確認です",
+  "territory.profile.block.hpNote2": "2026年は9月までで、最後の数か月は登録が不完全です"
 }

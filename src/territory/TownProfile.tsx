@@ -313,6 +313,7 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
   );
   const fmt1 = (n: number) => i18n.formatNumber(n, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const lang = territoryLang(i18n.active);
+  const fmtPing = (v: number) => (lang === "en" ? enMoney(i18n.t, i18n.formatNumber, v, true) : `${fmt1(v)} ${i18n.t("territory.profile.unit.wanPing")}`);
   const fmtMoney = (v: number) => (lang === "en" ? enMoney(i18n.t, i18n.formatNumber, v, false) : `${fmt1(v)} ${i18n.t("territory.profile.unit.wan")}`);
   const rowWithSpark = (r: ProfileRow) => (
     <Fragment key={r.id}>
@@ -336,7 +337,7 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
       {tb.notes.map((n) => <div key={n} style={{ fontSize: FONT_SIZE.sm, color: palette.textDim, lineHeight: 1.5, marginTop: 2 }}>{n}</div>)}
     </div>
   );
-  const blockView = (b: BlockModel) => profileCode ? <BlockView key={b.id} block={b} code={profileCode} theme={palette} isDark={isDark} lang={lang} fmt={fmt1} fmtMoney={fmtMoney} /> : null;
+  const blockView = (b: BlockModel) => profileCode ? <BlockView key={b.id} block={b} code={profileCode} theme={palette} isDark={isDark} lang={lang} fmt={fmt1} fmtMoney={fmtMoney} fmtPing={fmtPing} /> : null;
   const sectionBlock = (s: NonNullable<typeof model>["sections"][number]) => (
     <section key={s.id} id={`tp-s-${s.id}`} className="tp-sec" aria-labelledby={`tp-h-${s.id}`} style={{ borderTop: `1px solid ${palette.border}` }}>
       <h3 id={`tp-h-${s.id}`} style={{ margin: "0 0 4px", fontSize: FONT_SIZE.lg, fontWeight: FONT_WEIGHT.bold, color: palette.textStrong }}>{s.heading}</h3>

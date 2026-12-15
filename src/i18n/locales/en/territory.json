@@ -438,5 +438,9 @@
   "territory.profile.asp.rpiSta": "{sta} stations, {used} used; the worst station's 12-month RPI is {max}",
   "territory.profile.year.mixed": "Mixed years",
   "territory.profile.year.vs": "{a} vs {b}",
-  "territory.profile.year.ymRange": "{a} – {b}"
+  "territory.profile.year.ymRange": "{a} – {b}",
+  "territory.profile.block.hp": "Median unit price by year (NT$10k per ping)",
+  "territory.profile.block.hpPartial": "partial year",
+  "territory.profile.block.hpNote1": "Deals have been clearly fewer since 2025 (nationwide about half of 2024); the cause is not confirmed",
+  "territory.profile.block.hpNote2": "2026 covers January to September only, and the last few months are not fully registered"
 }

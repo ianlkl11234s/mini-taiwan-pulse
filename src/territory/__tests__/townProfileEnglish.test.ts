@@ -10,7 +10,7 @@ import { SOURCE_LABEL_I18N } from "../sourceLabelTranslations";
 import { buildSections, hiLoRows, leadSentence, rowsOf, similarTowns, townTitle, type ProfileCtx, type TownProfilesFile } from "../townProfileModel";
 
 const root = join(__dirname, "..", "..", "..");
-const PROFILES = join(root, "public/geo/h3_territory/town_profiles_20261221.json");
+const PROFILES = join(root, "public/geo/h3_territory/town_profiles_20261222.json");
 const ATTRS = join(root, "public/geo/h3_territory/attributes_20261215.json");
 const load = (lang: string, f = "territory"): Record<string, string> => JSON.parse(readFileSync(join(root, "src/i18n/locales", lang, `${f}.json`), "utf8"));
 const CJK = /[　-〿㐀-鿿豈-﫿＀-￯]/;

@@ -124,9 +124,10 @@ export function StackChart({ id, detail, file, lang, theme, isDark, fmt }: { id:
   );
 }
 
-export function SparkChart({ years, values, name, lang, theme, isDark, fmtValue, calendarYears }: {
+export function SparkChart({ years, values, name, lang, theme, isDark, fmtValue, calendarYears, partial }: {
   years: number[] | undefined; values: (number | null)[] | undefined; name: string; lang: TerritoryLang; theme: FeaturePalette; isDark: boolean;
   fmtValue: (v: number) => string; /** 年份是民國年時，英日文換成西元 */ calendarYears?: boolean;
+  /** 這一年還沒滿（例：2026 只到 9 月）：空心點，末端年份後加說明 */ partial?: { year: number; label: string };
 }) {
   const T = useTerritoryText();
   const m = sparkModel(years, values);
@@ -149,11 +150,11 @@ export function SparkChart({ years, values, name, lang, theme, isDark, fmtValue,
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={T.profileSparkAria(name, yr(f.year), fmtValue(f.v!), yr(l.year), fmtValue(l.v!))} className="tp-svg-spark">
         <line x1={padX} x2={W - padX} y1={base} y2={base} stroke={theme.border} strokeWidth={1} />
         {runs.filter((r) => r.length > 1).map((r) => <polyline key={r[0]!.i} points={r.map((p) => `${x(p.i)},${y(p.v)}`).join(" ")} fill="none" stroke={stroke} strokeWidth={1.5} />)}
-        {m.points.map((p, i) => p.v === null ? null : <circle key={p.year} cx={x(i)} cy={y(p.v)} r={2} fill={stroke}><title>{`${yr(p.year)}: ${fmtValue(p.v)}`}</title></circle>)}
+        {m.points.map((p, i) => p.v === null ? null : <circle key={p.year} cx={x(i)} cy={y(p.v)} r={2} fill={partial?.year === p.year ? "none" : stroke} stroke={stroke} strokeWidth={partial?.year === p.year ? 1 : 0}><title>{`${yr(p.year)}: ${fmtValue(p.v)}`}</title></circle>)}
       </svg>
       <figcaption className="tp-spark-ends" style={{ color: theme.textDim, fontFamily: FONT_CJK }}>
         <span>{yr(f.year)}　<b style={{ color: theme.textStrong, fontFamily: FONT_DATA, fontWeight: FONT_WEIGHT.semibold }}>{fmtValue(f.v!)}</b></span>
-        <span>{yr(l.year)}　<b style={{ color: theme.textStrong, fontFamily: FONT_DATA, fontWeight: FONT_WEIGHT.semibold }}>{fmtValue(l.v!)}</b></span>
+        <span>{yr(l.year)}{partial?.year === l.year ? `（${partial.label}）` : ""}　<b style={{ color: theme.textStrong, fontFamily: FONT_DATA, fontWeight: FONT_WEIGHT.semibold }}>{fmtValue(l.v!)}</b></span>
       </figcaption>
     </figure>
   );
@@ -204,10 +205,14 @@ export function PresChart({ detail, file, name, lang, theme, isDark, fmt }: { de
   );
 }
 
+/** 資料只到 2026-09、最後幾個月登錄不完整：折線圖最後一點標未滿年（契約 §15） */
+const HP_PARTIAL_YEAR = 2026;
+
 // ── 區塊（標題、年份、一句話、圖）────────────────────────────────────
-export function BlockView({ block, code, theme, isDark, lang, fmt, fmtMoney }: {
-  block: BlockModel; code: string; theme: FeaturePalette; isDark: boolean; lang: TerritoryLang; fmt: (n: number) => string; fmtMoney: (v: number) => string;
+export function BlockView({ block, code, theme, isDark, lang, fmt, fmtMoney, fmtPing }: {
+  block: BlockModel; code: string; theme: FeaturePalette; isDark: boolean; lang: TerritoryLang; fmt: (n: number) => string; fmtMoney: (v: number) => string; fmtPing: (v: number) => string;
 }) {
+  const T = useTerritoryText();
   return (
     <div className="tp-block" data-tp={`block-${block.id}`} style={{ borderTop: `1px dashed ${theme.border}`, paddingTop: SPACING.sm }}>
       <div className="tp-block-head" title={block.hint ?? undefined} style={{ color: theme.textMuted }}>
@@ -217,9 +222,11 @@ export function BlockView({ block, code, theme, isDark, lang, fmt, fmtMoney }: {
       <DetailSlot code={code} theme={theme} isDark={isDark}>
         {(d, file) => block.id === "pyramid" ? <PyramidChart detail={d} name={block.title} theme={theme} isDark={isDark} fmt={fmt} />
           : block.id === "income" ? <SparkChart years={d?.income?.years} values={d?.income?.median_wan} name={block.title} lang={lang} theme={theme} isDark={isDark} fmtValue={fmtMoney} calendarYears />
+          : block.id === "hp" ? <SparkChart years={d?.hp?.years} values={d?.hp?.med} name={block.title} lang={lang} theme={theme} isDark={isDark} fmtValue={fmtPing} partial={{ year: HP_PARTIAL_YEAR, label: T.profilePartialYear }} />
           : block.id === "pres" ? <PresChart detail={d} file={file} name={block.title} lang={lang} theme={theme} isDark={isDark} fmt={fmt} />
           : <StackChart id={block.id} detail={d} file={file} lang={lang} theme={theme} isDark={isDark} fmt={fmt} />}
       </DetailSlot>
+      {block.footnotes?.map((f) => <div key={f} className="tp-rownote" style={{ color: theme.textDim }}>{f}</div>)}
     </div>
   );
 }
