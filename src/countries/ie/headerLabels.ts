@@ -3,6 +3,7 @@
 import type { IePopupType } from "./popupTypes";
 import { IE_DATA_SPECS } from "./ieDataLayers";
 import { type IeDataKey } from "./keys";
+import { IE_FILL_HEADER_LABELS } from "./ieFillLayers";
 
 const IE_HEADER_LABELS = Object.fromEntries(IE_DATA_SPECS.map((s) => [s.key, `${s.title.fallback.zh} ${s.title.fallback.en}`])) as Record<IeDataKey, string>;
 
@@ -12,5 +13,6 @@ export const IE_PACK_HEADER_LABELS = {
   ...IE_HEADER_LABELS,
   ieCoillteRecreation: "Coillte 國有林遊憩點 Coillte Recreation",
   ieCoillteForestRoads: "Coillte 林道與步道 Coillte Forest Roads",
+  ...IE_FILL_HEADER_LABELS,
   // <codemod:append IE_PACK_HEADER_LABELS>
 } satisfies Record<IePopupType, string>;

@@ -2814,3 +2814,12 @@ nlBrabantFaults,北布拉邦周邊斷層 Noord-Brabant Faults,NL,荷蘭,災害,c
 nlNavMarks,官方航標 Official Navigation Marks,NL,荷蘭,交通,custom,verified,nl_nav_marks,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"RWS 浮標 10,065、固定標 8,292"
 nlLighthouses,燈塔 Lighthouses,NL,荷蘭,交通,custom,verified,nl_lighthouses_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,荷蘭燈塔 78 處（OSM，不可用於航行）
 nlFerryRoutes,渡輪航線 Ferry Routes,NL,荷蘭,交通,custom,verified,nl_ferries_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,荷蘭渡輪航線 558 條（OSM）
+ieNavMarks,燈塔與助航標記 Lighthouses & Navigation Marks,IE,愛爾蘭,交通,custom,verified,ie_nav_marks,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"愛爾蘭燈塔委員會管理的助航標記 165 處（燈塔 53、浮標 100、燈標 12）；不含北愛與港務局管理的標記"
+ieMarineObsStations,海洋觀測站 Marine Observation Stations,IE,愛爾蘭,海洋,custom,verified,ie_marine_obs_stations,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"Marine Institute 潮位站、氣象浮標、波浪浮標 41 站；只有站點與觀測日期，近 30 天無觀測者 17 站"
+ieFerryOsm,渡輪航線（OSM） Ferry Routes (OSM),IE,愛爾蘭,交通,custom,verified,ie_ferry_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"愛爾蘭渡輪航線 13 條（OSM）；跨海航線整條保留"
+ieFrsBenefitingAreas,防洪計畫受益區 Flood Relief Scheme Benefiting Areas,IE,愛爾蘭,災害,custom,verified,ie_frs_benefiting_areas,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"OPW 防洪計畫受益區 133 面（37 項計畫）；不是淹水潛勢"
+ieDrainageDistricts,排水區渠道與堤防 Drainage District Channels & Embankments,IE,愛爾蘭,水資源,custom,verified,ie_drainage_districts,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"OPW 排水區渠道 3,251 段、堤防 142 段；與幹線排水計畫不同系統"
+ieHeritageTrees,老樹 Heritage Trees,IE,愛爾蘭,林業,custom,verified,ie_heritage_trees,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"2009 年調查的老樹 718 筆；座標精度 100 m"
+ieSportsClubs,運動社團 Sports Clubs,IE,愛爾蘭,運動休閒,custom,verified,ie_sports_clubs,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"Get Ireland Active 運動社團 7,533 筆；不輸出地址與網站"
+ieUasZones,無人機空域限制 UAS Geographical Zones,IE,愛爾蘭,交通,custom,verified,ie_uas_zones,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"IAA 無人機空域 72 面（不含有起訖日期的臨時空域）（共和國）；來源未標示授權，不可作為飛航依據"
+iePostOfficesOsm,郵局（OSM） Post Offices (OSM),IE,愛爾蘭,基礎建設,custom,verified,ie_post_offices_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"OSM 郵局 795 處（共和國）；An Post 官方清單無授權，改用 OSM"

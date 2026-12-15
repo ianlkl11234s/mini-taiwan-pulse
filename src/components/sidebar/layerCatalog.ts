@@ -3632,6 +3632,7 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "運動場館", layers: [fromManifest("ieActivityLocations")] },
       { title: "公園 Parks", layers: [fromManifest("ieParks")] },
+      { title: "運動社團", layers: [fromManifest("ieSportsClubs")] },
     ],
   },
   {
@@ -3659,7 +3660,7 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "點位", layers: [fromManifest("ieHydrometricStations")] },
       { title: "水質與污水 Water Quality", layers: [fromManifest("ieWaterMonitoring")] },
-      { title: "面 / 線", layers: [fromManifest("ieRiverWaterBodies"), fromManifest("ieLakeWaterBodies"), fromManifest("ieArterialDrainage")] },
+      { title: "面 / 線", layers: [fromManifest("ieRiverWaterBodies"), fromManifest("ieLakeWaterBodies"), fromManifest("ieArterialDrainage"), fromManifest("ieDrainageDistricts")] },
     ],
   },
   {
@@ -3668,7 +3669,7 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "IE",
     defaultCollapsed: true,
     groups: [
-      { title: "淹水", layers: [fromManifest("ieRiverFloodExtents"), fromManifest("ieGroundwaterFlooding"), fromManifest("ieFloodZones")] },
+      { title: "淹水", layers: [fromManifest("ieRiverFloodExtents"), fromManifest("ieGroundwaterFlooding"), fromManifest("ieFloodZones"), fromManifest("ieFrsBenefitingAreas")] },
       { title: "海岸侵蝕", layers: [fromManifest("ieCoastalErosion")] },
       // 第 5 波 C070：比照台灣 landslideAnnual、英國 gbLandslide 的「災害 › 崩塌 Landslide」
       { title: "崩塌 Landslide", layers: [fromManifest("ieLandslideEvents"), fromManifest("ieLandslideExtents")] },
@@ -3683,7 +3684,7 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "海域環境", layers: [fromManifest("ieBathingWaters")] },
-      { title: "調查站網 Survey Sites", layers: [fromManifest("ieMarineSurveyStations"), fromManifest("ieSeabedSurveyCoverage")] },
+      { title: "調查站網 Survey Sites", layers: [fromManifest("ieMarineSurveyStations"), fromManifest("ieSeabedSurveyCoverage"), fromManifest("ieMarineObsStations")] },
       { title: "海域保護與漁業 Protected Areas & Fisheries", layers: [fromManifest("ieProtectedMarineSites")] },
       { title: "再生能源", layers: [fromManifest("ieOffshoreRenewables")] },
     ],
@@ -3695,8 +3696,9 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "場站", layers: [fromManifest("ieTransitStops"), fromManifest("ieDublinbikesStations")] },
-      { title: "路網", layers: [fromManifest("ieRoadRailNetwork"), fromManifest("ieRoadMarkers"), fromManifest("ieTrafficCounters")] },
-      { title: "樞紐節點", layers: [fromManifest("ieAirportsPorts")] },
+      { title: "路網", layers: [fromManifest("ieRoadRailNetwork"), fromManifest("ieRoadMarkers"), fromManifest("ieTrafficCounters"), fromManifest("ieFerryOsm")] },
+      { title: "樞紐節點", layers: [fromManifest("ieAirportsPorts"), fromManifest("ieNavMarks")] },
+      { title: "空域限制", layers: [fromManifest("ieUasZones")] },
     ],
   },
   {
@@ -3730,7 +3732,7 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     // 第 5c 波 C115／C116：Coillte 國有林（站主限定）比照英國 gbForestRecreation「林業 › 點位」、gbTrails「林業 › 線」
     groups: [
-      { title: "點位", layers: [fromManifest("ieCoillteRecreation")] },
+      { title: "點位", layers: [fromManifest("ieCoillteRecreation"), fromManifest("ieHeritageTrees")] },
       { title: "線", layers: [fromManifest("ieNationalTrails"), fromManifest("ieCoillteForestRoads")] },
     ],
   },
@@ -3778,7 +3780,7 @@ const THEME_CATALOG: ThemeDef[] = [
     title: "基礎建設",
     country: "IE",
     defaultCollapsed: true,
-    groups: [{ title: "公共設施", layers: [fromManifest("iePublicFacilities")] }],
+    groups: [{ title: "公共設施", layers: [fromManifest("iePublicFacilities"), fromManifest("iePostOfficesOsm")] }],
   },
   // 第 7b 波：醫療照護、消防警政、司法（主題與群組比照英國 gbCareHomes／gbHealthFacilities／gbFireStations／gbCourts、南韓 krPoliceBoxes）
   {
