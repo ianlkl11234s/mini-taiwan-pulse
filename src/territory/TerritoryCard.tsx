@@ -10,10 +10,9 @@ import { Row, Title } from "../components/featureInfo/shared";
 import { DARK_FEATURE, FeatureThemeProvider, LIGHT_FEATURE, useFeatureTheme } from "../components/featureInfo/featureTheme";
 import { COLORS, FONT_CJK, FONT_DATA, FONT_SIZE, FONT_WEIGHT, LIGHT, RADIUS, SPACING, SURFACE } from "../styles/designTokens";
 import { useLocale } from "../state/localeStore";
-import { placeName } from "../i18n/placeText";
+import { placeName, placeTown } from "../i18n/placeText";
 import { SOURCE_LABEL_I18N } from "./sourceLabelTranslations";
 import { SCORE_TEXT_I18N } from "./cardTextTranslations";
-import { loadTownProfiles } from "./townProfileModel";
 import { beatCaption, eyebrowText, useTerritoryText, type TerritoryText } from "./territoryText";
 import {
   attrFormula, attrHint, attrShortName, availableAtRes, borrowedFromRes, buildColorScale, isStateMain, stateFamilyOf, stateScoreField, townValueTag, industryGroupOf, dominantResource, formatAttrValue, gradeColor, gradeStateOf, gradeThresholds, groupItems,
@@ -60,27 +59,19 @@ export function TerritoryCard({ isDark }: { isDark: boolean }) {
 }
 
 /**
- * 卡片標題的地名。英文：鄉鎮用 town_profiles 的官方英譯（與鄉鎮檔案同源，載入前先用地名表），縣市用地名表；
+ * 卡片標題的地名。英文：直接使用地名表，368 個鄉鎮英譯與檔案逐一比對；
  * 日文保留漢字。村里名沒有官方英譯，原樣顯示。
  */
 function useCardPlace(props: Record<string, unknown>): string {
   const i18n = useLocale();
-  const T = useTerritoryText();
   const lang = territoryLang(i18n.active);
   const code = typeof props.town_code === "string" ? props.town_code : "";
-  const [en, setEn] = useState<{ code: string; name: string } | null>(null);
-  useEffect(() => {
-    if (lang !== "en" || !code) return;
-    let cancelled = false;
-    loadTownProfiles(T.profileLoadingLabel).then((d) => { const n = d.towns[code]?.en; if (!cancelled && n) setEn({ code, name: n }); }, () => {});
-    return () => { cancelled = true; };
-  }, [lang, code, T.profileLoadingLabel]);
   const county = present(props.county) ? String(props.county) : "";
   const town = present(props.town) ? String(props.town) : "";
   const village = present(props.village) ? String(props.village) : "";
   if (lang !== "en") return [county, town, village].filter(Boolean).join(" ");
   const countyEn = county ? placeName(county, i18n, code ? code.slice(0, 5) : null) : "";
-  const townEn = town ? (en && en.code === code ? en.name : placeName(town, i18n, code || null)) : "";
+  const townEn = town ? placeTown(county, town, i18n, code || null) : "";
   const head = [townEn, countyEn].filter(Boolean).join(", ");
   return village ? `${village}, ${head}` : head;
 }

@@ -46,3 +46,17 @@ export const SECTION_DEFS: readonly SectionDef[] = [
   { id: "ethnic", titleKey: "territory.profile.sec.ethnic", main: ["indigenous", "nrc", "foreign_origin", "surname", "deity_top"], more: [] },
   { id: "politics", titleKey: "territory.profile.sec.politics", main: ["turnout26"], more: [], tables: { main: ["pres24", "party24", "mayor26"] }, blocks: { more: ["pres"] } },
 ];
+
+/** 主列依既有順序分為前兩項與其餘項目。政治只有一列，保留原表格。 */
+export const PROFILE_GROUPS: Partial<Record<SectionId, readonly [StaticMessageKey, StaticMessageKey]>> = {
+  population: ["territory.profile.detailView.population0", "territory.profile.detailView.population1"],
+  flow: ["territory.profile.detailView.flow0", "territory.profile.detailView.flow1"],
+  care: ["territory.profile.detailView.care0", "territory.profile.detailView.care1"],
+  transport: ["territory.profile.detailView.transport0", "territory.profile.detailView.transport1"],
+  work: ["territory.profile.detailView.work0", "territory.profile.detailView.work1"],
+  agri: ["territory.profile.detailView.agri0", "territory.profile.detailView.agri1"],
+  housing: ["territory.profile.detailView.housing0", "territory.profile.detailView.housing1"],
+  hazard: ["territory.profile.detailView.hazard0", "territory.profile.detailView.hazard1"],
+  pollution: ["territory.profile.detailView.pollution0", "territory.profile.detailView.pollution1"],
+  ethnic: ["territory.profile.detailView.ethnic0", "territory.profile.detailView.ethnic1"],
+};

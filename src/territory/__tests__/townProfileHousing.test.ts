@@ -79,7 +79,7 @@ describe.skipIf(!HAS)("房價（本機有檔才跑）", () => {
       const b = buildBlock("hp", profiles.towns[DAAN]!, mk(lang))!;
       expect(b.title).toBeTruthy();
       expect(b.footnotes).toHaveLength(2);
-      if (lang === "zh-TW") expect(b.footnotes![0]).toBe("2025 年起成交筆數明顯偏少（全台約為 2024 年的一半），原因未確認");
+      if (lang === "zh-TW") expect(b.footnotes![0]).toBe("按交易年統計，2025 年可歸入鄉鎮的樣本約為 2024 年的一半。較晚登錄的交易仍會補入，物件組成也會影響中位數。");
       if (lang === "zh-TW") expect(b.footnotes![1]).toBe("2026 年只到 9 月，且最後幾個月登錄不完整");
       if (lang === "en") for (const s of [b.title, ...b.footnotes!]) expect(s).not.toMatch(CJK);
     }
