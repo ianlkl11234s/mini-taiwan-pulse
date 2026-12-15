@@ -33,14 +33,14 @@ export const SPORTS_EVENTS_UNLOCATED = 41;
 export const SPORTS_EVENTS_LOW_PRECISION = 26;
 
 /**
- * 路線可信度分三級（routes_2026_trial.geojson 的 route_grade；欄位值正式定案前先收別名，
- * 對不上任何別名的落到最後一級「未分級」，不假設是高可信）。
- * 樣式：高＝實線、中＝長虛線（L-2 boundary）、低／未分級＝短虛線且較淡（L-2 general）。
+ * 路線信心分三級（routes_2026_trial.geojson 的 confidence：high／medium／low；route_grade 只當 popup 文字，不決定樣式）。
+ * 對不上任何值的歸最後一級（低），不假設是高信心。
+ * 樣式：高＝實線、中＝長虛線（L-2 boundary）、低＝短虛線且較淡（L-2 general）。
  */
 export const SPORTS_ROUTE_GRADES = [
-  { id: "high", label: "高：依簡章路線圖描繪", aliases: ["A", "a", "high", "High", "高"], dash: null, opacity: 1 },
-  { id: "mid", label: "中：依文字路名描繪", aliases: ["B", "b", "medium", "Medium", "mid", "中"], dash: [4, 3], opacity: 0.85 },
-  { id: "low", label: "低：粗略推定或未分級", aliases: ["C", "c", "low", "Low", "低"], dash: [2, 2], opacity: 0.65 },
+  { id: "high", label: "高：路名與路線圖一致", aliases: ["high"], dash: null, opacity: 1 },
+  { id: "mid", label: "中：部分依文字路名描繪", aliases: ["medium"], dash: [4, 3], opacity: 0.85 },
+  { id: "low", label: "低：位置不確定，僅示意", aliases: ["low"], dash: [2, 2], opacity: 0.65 },
 ] as const;
 
 export const SPORTS_ROUTES_DISCLAIMER = "路線為依簡章描繪，非官方軌跡";
@@ -55,10 +55,10 @@ export function sportsEventsFilter(typeMask?: number, monthMask?: number): unkno
   ];
 }
 
-/** 依 route_grade 別名分級；對不上任何別名的一律歸最後一級（低／未分級） */
+/** 依 confidence 分級；對不上任何別名的一律歸最後一級（低／未分級） */
 export function sportsRouteGradeFilter(gradeId: (typeof SPORTS_ROUTE_GRADES)[number]["id"]): unknown[] {
   const [high, mid] = SPORTS_ROUTE_GRADES;
-  const inList = (aliases: readonly string[]) => ["in", ["to-string", ["coalesce", ["get", "route_grade"], ""]], ["literal", [...aliases]]];
+  const inList = (aliases: readonly string[]) => ["in", ["to-string", ["coalesce", ["get", "confidence"], ""]], ["literal", [...aliases]]];
   if (gradeId === "high") return inList(high.aliases);
   if (gradeId === "mid") return inList(mid.aliases);
   return ["!", ["any", inList(high.aliases), inList(mid.aliases)]];

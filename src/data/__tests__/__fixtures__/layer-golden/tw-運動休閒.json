@@ -787,7 +787,7 @@
                 "coalesce",
                 [
                   "get",
-                  "route_grade"
+                  "confidence"
                 ],
                 ""
               ]
@@ -795,11 +795,7 @@
             [
               "literal",
               [
-                "A",
-                "a",
-                "high",
-                "High",
-                "高"
+                "high"
               ]
             ]
           ],
@@ -856,7 +852,7 @@
                 "coalesce",
                 [
                   "get",
-                  "route_grade"
+                  "confidence"
                 ],
                 ""
               ]
@@ -864,12 +860,7 @@
             [
               "literal",
               [
-                "B",
-                "b",
-                "medium",
-                "Medium",
-                "mid",
-                "中"
+                "medium"
               ]
             ]
           ],
@@ -883,7 +874,7 @@
               "line-color": "#ffa41b",
               "line-dasharray": [
                 4,
-                2
+                3
               ],
               "line-opacity": 0.85,
               "line-width": [
@@ -904,7 +895,7 @@
               "line-color": "#652800",
               "line-dasharray": [
                 4,
-                2
+                3
               ],
               "line-opacity": 0.85,
               "line-width": [
@@ -938,7 +929,7 @@
                     "coalesce",
                     [
                       "get",
-                      "route_grade"
+                      "confidence"
                     ],
                     ""
                   ]
@@ -946,11 +937,7 @@
                 [
                   "literal",
                   [
-                    "A",
-                    "a",
-                    "high",
-                    "High",
-                    "高"
+                    "high"
                   ]
                 ]
               ],
@@ -962,7 +949,7 @@
                     "coalesce",
                     [
                       "get",
-                      "route_grade"
+                      "confidence"
                     ],
                     ""
                   ]
@@ -970,12 +957,7 @@
                 [
                   "literal",
                   [
-                    "B",
-                    "b",
-                    "medium",
-                    "Medium",
-                    "mid",
-                    "中"
+                    "medium"
                   ]
                 ]
               ]
@@ -990,8 +972,8 @@
             "dark": {
               "line-color": "#ffa41b",
               "line-dasharray": [
-                1,
-                2.2
+                2,
+                2
               ],
               "line-opacity": 0.65,
               "line-width": [
@@ -1011,8 +993,8 @@
             "light": {
               "line-color": "#652800",
               "line-dasharray": [
-                1,
-                2.2
+                2,
+                2
               ],
               "line-opacity": 0.65,
               "line-width": [

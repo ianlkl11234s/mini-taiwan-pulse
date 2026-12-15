@@ -66,23 +66,28 @@ export function SportsEventPanel({ props }: { props: Record<string, unknown> }) 
   );
 }
 
+const CONFIDENCE_LABEL: Record<string, string> = { high: "高", medium: "中", low: "低" };
+
 export function SportsEventRoutePanel({ props }: { props: Record<string, unknown> }) {
   const t = useFeatureTheme();
   const isDark = t !== LIGHT_FEATURE;
-  const num = (v: unknown) => (v === null || v === undefined || v === "" || !Number.isFinite(Number(v)) ? "" : `${Number(v)} km`);
-  const grade = String(props.route_grade ?? "");
+  const km = (v: unknown) => (v === null || v === undefined || v === "" || !Number.isFinite(Number(v)) ? "" : `${Number(v)} km`);
+  const diff = Number(props.diff_pct);
+  const diffText = props.diff_pct === null || props.diff_pct === undefined || props.diff_pct === "" || !Number.isFinite(diff) ? "" : `${diff > 0 ? "+" : ""}${diff}%`;
   const confidence = String(props.confidence ?? "");
   const notes = String(props.notes ?? "");
   return (
     <>
       <Title color={categoricalColor(3, isDark)}>{String(props.name ?? "賽事路線")}</Title>
       <Row label="組別" value={String(props.race_category ?? "")} />
-      <Row label="官方里程" value={num(props.official_km)} mono />
-      <Row label="描繪里程" value={num(props.traced_km)} mono />
-      <Row label="路線等級" value={grade} />
-      <Row label="信心" value={confidence} />
+      <Row label="官方里程" value={km(props.official_km)} mono />
+      <Row label="描線里程" value={km(props.traced_km)} mono />
+      <Row label="與官方距離差" value={diffText} mono />
+      <Row label="信心" value={CONFIDENCE_LABEL[confidence] ?? confidence} />
+      <Row label="資料類型" value={String(props.route_grade ?? "")} />
+      {confidence === "low" && <div style={{ marginTop: 4, fontSize: FONT_SIZE.sm, fontWeight: 600, color: t.warn }}>位置不確定，僅示意</div>}
       <div style={{ marginTop: 4, fontSize: FONT_SIZE.sm, color: t.textMuted }}>{SPORTS_ROUTES_DISCLAIMER}</div>
-      {notes && <PopupDetails summary="描繪說明"><div style={{ fontSize: FONT_SIZE.sm, color: t.textMuted, paddingBottom: 2 }}>{notes}</div></PopupDetails>}
+      {notes && <PopupDetails summary="描線說明"><div style={{ fontSize: FONT_SIZE.sm, color: t.textMuted, paddingBottom: 2 }}>{notes}</div></PopupDetails>}
     </>
   );
 }
