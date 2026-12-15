@@ -500,5 +500,7 @@
   "theme.水庫": "Reservoirs",
   "theme.水深": "Bathymetry",
   "theme.海象觀測站": "Ocean Observation Stations",
-  "theme.空域": "Airspace"
+  "theme.空域": "Airspace",
+  "theme.充電": "EV Charging",
+  "theme.助航設施": "Aids to Navigation"
 }

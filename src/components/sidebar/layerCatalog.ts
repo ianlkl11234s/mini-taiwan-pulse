@@ -3436,6 +3436,7 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "場站", layers: [fromManifest("caTransitStops")] },
       { title: "路網", layers: [fromManifest("caMajorRoads"), fromManifest("caRailways")] },
       { title: "樞紐節點", layers: [fromManifest("caAirportsPorts")] },
+      { title: "助航設施", layers: [fromManifest("caNavAids")] },
       // 第 4 波：比照越南、菲律賓「交通 › 路網結構」；渡輪、交通事故比照台灣
       { title: "路網結構", layers: [fromManifest("caBridgesTunnels")] },
       { title: "渡輪", layers: [fromManifest("caFerryRoutes")] },
@@ -3452,7 +3453,8 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "再生能源", layers: [fromManifest("caWindTurbines")] },
       { title: "石化 · 油氣", layers: [fromManifest("caOilGas")] },
       // 第 7 波 X005：比照越南「能源 › 礦業」
-      { title: "礦業", layers: [fromManifest("caMines")] },
+      { title: "礦業", layers: [fromManifest("caMines"), fromManifest("caCriticalMinerals")] },
+      { title: "充電", layers: [fromManifest("caEvCharging")] },
     ],
   },
   {
@@ -3481,12 +3483,12 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "CA",
     defaultCollapsed: true,
     groups: [
-      { title: "氣象", layers: [fromManifest("caClimateStations")] },
-      { title: "空品", layers: [fromManifest("caAqhiStations")] },
-      { title: "環境污染", layers: [fromManifest("caNpriFacilities"), fromManifest("caRadiationStations")] },
-      { title: "水質與污水 Water Quality", layers: [fromManifest("caWastewaterSystems")] },
+      { title: "氣象", layers: [fromManifest("caClimateStations"), fromManifest("caMarineWeatherStations")] },
+      { title: "空品", layers: [fromManifest("caAqhiStations"), fromManifest("caNapsStations")] },
+      { title: "環境污染", layers: [fromManifest("caNpriFacilities"), fromManifest("caRadiationStations"), fromManifest("caFederalContaminatedSites")] },
+      { title: "水質與污水 Water Quality", layers: [fromManifest("caWastewaterSystems"), fromManifest("caCsoSystems"), fromManifest("caWaterQualitySites")] },
       // 第 3 波 C093
-      { title: "廢棄物", layers: [fromManifest("caRecyclingDepots")] },
+      { title: "廢棄物", layers: [fromManifest("caRecyclingDepots"), fromManifest("caWasteSites")] },
     ],
   },
   {

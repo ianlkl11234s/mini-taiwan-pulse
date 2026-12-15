@@ -832,6 +832,20 @@
   ]
  },
  {
+  "key": "caCriticalMinerals",
+  "country": "CA",
+  "datasets": [
+   "ca_critical_minerals"
+  ]
+ },
+ {
+  "key": "caCsoSystems",
+  "country": "CA",
+  "datasets": [
+   "ca_cso_systems"
+  ]
+ },
+ {
   "key": "caDams",
   "country": "CA",
   "datasets": [
@@ -871,6 +885,20 @@
   "country": "CA",
   "datasets": [
    "ca_ecozones"
+  ]
+ },
+ {
+  "key": "caEvCharging",
+  "country": "CA",
+  "datasets": [
+   "ca_ev_charging"
+  ]
+ },
+ {
+  "key": "caFederalContaminatedSites",
+  "country": "CA",
+  "datasets": [
+   "ca_fcsi_sites"
   ]
  },
  {
@@ -972,6 +1000,13 @@
   ]
  },
  {
+  "key": "caMarineWeatherStations",
+  "country": "CA",
+  "datasets": [
+   "ca_marine_weather_stations"
+  ]
+ },
+ {
   "key": "caMaritimeZones",
   "country": "CA",
   "datasets": [
@@ -983,6 +1018,20 @@
   "country": "CA",
   "datasets": [
    "ca_mines"
+  ]
+ },
+ {
+  "key": "caNapsStations",
+  "country": "CA",
+  "datasets": [
+   "ca_naps_stations"
+  ]
+ },
+ {
+  "key": "caNavAids",
+  "country": "CA",
+  "datasets": [
+   "ca_nav_aids_canvec"
   ]
  },
  {
@@ -1154,10 +1203,24 @@
   ]
  },
  {
+  "key": "caWasteSites",
+  "country": "CA",
+  "datasets": [
+   "ca_solid_waste_sites"
+  ]
+ },
+ {
   "key": "caWastewaterSystems",
   "country": "CA",
   "datasets": [
    "ca_wastewater_systems"
+  ]
+ },
+ {
+  "key": "caWaterQualitySites",
+  "country": "CA",
+  "datasets": [
+   "ca_wq_sites"
   ]
  },
  {

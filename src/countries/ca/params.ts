@@ -12,7 +12,7 @@ const CA_OPT_TRANSIT: KrOpt = [["0", "站牌／月台"], ["1", "車站"]];
 
 const CA_OPT_AIRPORT: KrOpt = [["large", "大型機場"], ["medium", "中型機場"], ["small", "小型機場"], ["heliport", "直升機場"], ["seaplane", "水上飛機基地"]];
 
-const CA_OPT_PORT: KrOpt = [["port", "港口"], ["mixed", "綜合港（含漁港）"], ["marina", "遊艇港"]];
+const CA_OPT_PORT: KrOpt = [["core_fishing", "核心漁港"], ["non_core_fishing", "非核心漁港"], ["recreational", "遊憩港"], ["other", "其他港口（不在小船港名冊）"]];
 
 const CA_OPT_ROAD: KrOpt = [["freeway", "高速公路（Freeway）"], ["expressway", "快速公路／幹線公路"], ["arterial", "有編號的省道級幹道（Arterial）"]];
 
@@ -86,7 +86,7 @@ export const CA_PACK_PARAMS = {
     },
   ],
   caTransitStops: [krMulti("caTransitStopsCatMask", "站型", CA_OPT_TRANSIT), heatmapPalette("caTransitStops"), opacitySlider("caTransitStopsOpacity", densePointOpacity(133_029)), scaleSlider("caTransitStopsScale", 1)],
-  caAirportsPorts: [krMulti("caAirportsPortsCatMask", "機場類型", CA_OPT_AIRPORT), krMulti("caAirportsPortsPortMask", "港口類型", CA_OPT_PORT), opacitySlider("caAirportsPortsOpacity", densePointOpacity(3_690)), scaleSlider("caAirportsPortsScale", 1)],
+  caAirportsPorts: [krMulti("caAirportsPortsCatMask", "機場類型", CA_OPT_AIRPORT), krMulti("caAirportsPortsPortMask", "港口分類", CA_OPT_PORT), opacitySlider("caAirportsPortsOpacity", densePointOpacity(3_690)), scaleSlider("caAirportsPortsScale", 1)],
   caMajorRoads: [krMulti("caMajorRoadsCatMask", "道路等級", CA_OPT_ROAD), opacitySlider("caMajorRoadsOpacity", 0.85)],
   caRailways: [krMulti("caRailwaysCatMask", "軌道等級", CA_OPT_RAIL_TRACK), krMulti("caRailwaysStationMask", "車站類型", CA_OPT_RAIL_STATION), opacitySlider("caRailwaysOpacity", 0.85), scaleSlider("caRailwaysScale", 1)],
   caPowerPlants: [krMulti("caPowerPlantsCatMask", "燃料別", CA_OPT_PLANT_FUEL), opacitySlider("caPowerPlantsOpacity", densePointOpacity(1_125)), scaleSlider("caPowerPlantsScale", 1)],
