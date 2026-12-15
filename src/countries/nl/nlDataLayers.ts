@@ -9,6 +9,7 @@ import { PH_CAT_OTHER_ID } from "../../data/intlLayerShared";
 import type { L3, PhCat, PhCatGetter, PhField, PhLayerSpec, PhNote, PhPart } from "../../data/intlLayerShared";
 import type { NlDataKey } from "./keys";
 import type { LayerSourceInfo } from "../../data/layerSourceInfo";
+import { NL_FILL_SPECS } from "./nlFillSpecs";
 
 export type { L3 } from "../../data/intlLayerShared";
 export { pickL3, phText } from "../../data/intlLayerShared";
@@ -859,6 +860,7 @@ export const NL_DATA_SPECS: readonly NlLayerSpec[] = [
     popupNotes: [NEAREST], sourceOrg: "Rijkswaterstaat — Productie en industrie (INSPIRE PF)", sourceUrl: PDOK_URL,
     license: UNSTATED, fetchedAt: NL_FETCHED_AT, loading: loading("工業設施", "industrial facilities", "産業施設"),
   },
+  ...NL_FILL_SPECS, // 補洞 8 層（2026-12-15）
 ];
 /** 類別多選選項（zh 標籤；layerParamsSpec 用）。 */
 export const nlCatOptions = (spec: PhLayerSpec<string>): { value: string; label: string }[] =>
@@ -870,6 +872,6 @@ export const NL_SPEC_BY_KEY: Readonly<Record<NlDataKey, NlLayerSpec>> = Object.f
 const st = (t: string | L3) => (typeof t === "string" ? t : { "zh-TW": t.zh, en: t.en, ja: t.ja });
 /** 荷蘭各層來源表；layerSourceInfo.data.ts 展開進總表。 */
 export const NL_SOURCE_INFO: Record<string, LayerSourceInfo> = Object.fromEntries(NL_DATA_SPECS.map((sp) => [sp.key, {
-  org: st(sp.sourceOrg), license: st(sp.license), url: sp.sourceUrl, asOf: NL_FETCHED_AT,
+  org: st(sp.sourceOrg), license: st(sp.license), url: sp.sourceUrl, asOf: sp.fetchedAt,
   ...(sp.sourceNotes?.length ? { notes: sp.sourceNotes.map((n) => st(n) as never) } : {}), from: "popup",
 } satisfies LayerSourceInfo]));

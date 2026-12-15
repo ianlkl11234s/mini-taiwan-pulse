@@ -2806,3 +2806,11 @@ krNpShelters,國立公園避難所 National Park Shelters,KR,南韓,林業,custo
 krPeaks100,百大名山 100 Famous Mountains,KR,南韓,林業,custom,verified,kr_mountains100,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,南韓山林廳百大名山 100 座
 krUlvAirspace,超輕型載具空域 Ultralight Aircraft Airspace,KR,南韓,交通,custom,verified,kr_ulv_airspace,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,南韓超輕型載具飛行空域 34 處
 krHeritageAreas,指定遺產範圍 Heritage Extents,KR,南韓,觀光,custom,verified,kr_heritage_areas,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"南韓指定遺產範圍面 11,678 筆（本體與保護區）"
+nlOffshoreWind,離岸風場 Offshore Wind Areas,NL,荷蘭,能源,custom,verified,nl_offshore_wind_areas,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,荷蘭北海風場地塊 24 塊與劃設風能區 13 塊
+nlShellfishHabitats,貽貝與牡蠣棲地 Mussel & Oyster Habitats,NL,荷蘭,海洋,custom,verified,nl_shellfish_habitats,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,貽貝牡蠣棲地 671 面與採苗設施 80 面
+nlRegionalDikes,區域堤防 Regional Flood Defences,NL,荷蘭,水資源,custom,verified,nl_regional_dikes,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"21 個水利會登記的區域堤防 24,188 段；各會詳細度不同"
+nlWaterStations,水文水質測站 Hydrology & Water-Quality Stations,NL,荷蘭,水資源,custom,verified,nl_water_stations,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"Waterinfo 測站目錄 2,489 點；只有位置與量測項目、授權未明示"
+nlBrabantFaults,北布拉邦周邊斷層 Noord-Brabant Faults,NL,荷蘭,災害,custom,verified,nl_brabant_faults,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,北布拉邦及鄰近斷層線 268 條（TNO 2020）
+nlNavMarks,官方航標 Official Navigation Marks,NL,荷蘭,交通,custom,verified,nl_nav_marks,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"RWS 浮標 10,065、固定標 8,292"
+nlLighthouses,燈塔 Lighthouses,NL,荷蘭,交通,custom,verified,nl_lighthouses_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,荷蘭燈塔 78 處（OSM，不可用於航行）
+nlFerryRoutes,渡輪航線 Ferry Routes,NL,荷蘭,交通,custom,verified,nl_ferries_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,荷蘭渡輪航線 558 條（OSM）

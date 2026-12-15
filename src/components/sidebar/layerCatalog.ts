@@ -4808,7 +4808,7 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "交通事故", layers: [fromManifest("nlTrafficAccidents")] },
       { title: "橋梁", layers: [fromManifest("nlRoadStructures")] },
       { title: "自行車", layers: [fromManifest("nlCyclingNetwork")] },
-      { title: "航道", layers: [fromManifest("nlWaterways")] },
+      { title: "航道", layers: [fromManifest("nlWaterways"), fromManifest("nlNavMarks"), fromManifest("nlLighthouses"), fromManifest("nlFerryRoutes")] },
     ],
   },
   {
@@ -4826,7 +4826,7 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "發電", layers: [fromManifest("nlPowerPlants")] },
       { title: "電網", layers: [fromManifest("nlPowerGrid")] },
-      { title: "再生能源", layers: [fromManifest("nlWindTurbines")] },
+      { title: "再生能源", layers: [fromManifest("nlWindTurbines"), fromManifest("nlOffshoreWind")] },
       { title: "充電站", layers: [fromManifest("nlEvCharging")] },
       { title: "加油站", layers: [fromManifest("nlFuelStations")] },
       { title: "油氣", layers: [fromManifest("nlOilGas")] },
@@ -4837,7 +4837,8 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "NL",
     defaultCollapsed: true,
     groups: [
-      { title: "水利設施", layers: [fromManifest("nlWaterBoards"), fromManifest("nlPrimaryDikes"), fromManifest("nlPumpingStations")] },
+      { title: "水利設施", layers: [fromManifest("nlWaterBoards"), fromManifest("nlPrimaryDikes"), fromManifest("nlRegionalDikes"), fromManifest("nlPumpingStations")] },
+      { title: "水文測站", layers: [fromManifest("nlWaterStations")] },
       { title: "水質與污水", layers: [fromManifest("nlWastewaterPlants")] },
     ],
   },
@@ -4847,6 +4848,7 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "地震", layers: [fromManifest("nlEarthquakes")] },
+      { title: "斷層", layers: [fromManifest("nlBrabantFaults")] },
     ],
   },
   {
@@ -4881,7 +4883,7 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "NL",
     defaultCollapsed: true,
     groups: [
-      { title: "漁業", layers: [fromManifest("nlFisheriesMeasures"), fromManifest("nlShellfishPlots")] },
+      { title: "漁業", layers: [fromManifest("nlFisheriesMeasures"), fromManifest("nlShellfishPlots"), fromManifest("nlShellfishHabitats")] },
       { title: "海岸", layers: [fromManifest("nlCoastline")] },
     ],
   },
