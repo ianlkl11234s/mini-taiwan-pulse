@@ -123,5 +123,17 @@
   "layer.krSkiRuns": "スキーコース（OSM）（韓国）",
   "layer.krSkiLifts": "リフト・索道（OSM）（韓国）",
   "layer.krSkiAreasSkimap": "スキー場（Skimap.org、管理者限定）（韓国）",
-  "layer.krForestOsm": "森林分布・OSM（韓国）"
+  "layer.krForestOsm": "森林分布・OSM（韓国）",
+  "layer.krFishingPorts": "漁港（韓国）",
+  "layer.krArtificialReefs": "人工魚礁（韓国）",
+  "layer.krCoastline": "海岸線・自然と人工（韓国）",
+  "layer.krErosionShoreline": "沿岸侵食線（韓国）",
+  "layer.krErosionZones": "沿岸侵食管理区域（韓国）",
+  "layer.krSurveySites": "湿地・海洋保護区の調査地点（韓国）",
+  "layer.krEezZones": "韓日中間水域・韓中過渡水域（韓国）",
+  "layer.krHsZones": "高等学校学群（韓国）",
+  "layer.krNpShelters": "国立公園の避難所（韓国）",
+  "layer.krPeaks100": "百名山（韓国）",
+  "layer.krUlvAirspace": "超軽量動力機の空域（韓国）",
+  "layer.krHeritageAreas": "指定遺産の範囲（韓国）"
 }

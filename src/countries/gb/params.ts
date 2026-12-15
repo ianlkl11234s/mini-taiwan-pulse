@@ -4,6 +4,7 @@ import type { GbLayerKey } from "./keys";
 import type { LayerParamSpec } from "../../data/layerParamsSpec";
 import { categoryMultiSelect, displayModeSelect, heatmapPalette, opacitySlider, scaleSlider } from "../../data/layerParamsSpec";
 import { densePointOpacity, RASTER } from "../../map/mapStyleScale";
+import { GB_FILL_PARAMS } from "./gbFillSpecs";
 
 export const GB_PACK_PARAMS = {
   // 英國行政邊界（第 0b 波）：線透明度＝滑桿（面透明度 0 只當點擊熱區）
@@ -200,5 +201,6 @@ export const GB_PACK_PARAMS = {
       out: "gbSmallAreaBoundariesNiLevelIdx", encode: ["dz", "sdz"],
     },
   ],
+  ...GB_FILL_PARAMS,
   // <codemod:append GB_PACK_PARAMS>
 } satisfies Partial<Record<GbLayerKey, LayerParamSpec[]>>;
