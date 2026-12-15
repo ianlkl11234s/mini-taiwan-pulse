@@ -6,6 +6,7 @@
  *   - 斷點全部從 attributes.json 的 stats[res] 讀，這裡不寫死任何資料數值；
  *     只有「比例 0–1」「分數 0–100」兩類依契約的值域線性切 5 階。
  */
+import { CATEGORY_I18N } from "./cardTextTranslations";
 import type { ExpressionSpecification } from "mapbox-gl";
 import { withLoading } from "../lib/loadingRegistry";
 import { STATISTICS_SEQUENTIAL_SCHEMES, statisticsVisualColors } from "../data/statisticsVisuals";
@@ -962,7 +963,10 @@ export function formatAttrValue(
   opts: { lang?: TerritoryLang; yes?: string; no?: string } = {},
 ): string | null {
   if (raw === undefined || raw === null || raw === "") return null;
-  if (attr.kind === "category") return categoryLabel(attr, raw);
+  if (attr.kind === "category") {
+    const zh = categoryLabel(attr, raw);
+    return opts.lang && opts.lang !== "zh-TW" ? CATEGORY_I18N[zh]?.[opts.lang] ?? zh : zh;
+  }
   const v = Number(raw);
   if (!Number.isFinite(v)) return String(raw);
   if (attr.kind === "flag") return v === 1 ? opts.yes ?? "1" : v === 0 ? opts.no ?? "0" : String(raw);
