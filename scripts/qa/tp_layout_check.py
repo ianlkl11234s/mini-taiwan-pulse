@@ -193,7 +193,7 @@ def main():
                 target = "nav-hazard" if "nav-hazard" in str(navs) else str(navs).split(",")[0]
                 if click_el(q(f"[data-tp={target}]"), f"章節列 {target}", pause=2.5):
                     sid = target[4:]
-                    off = ev("(()=>{const e=document.getElementById('tp-s-%s');const b=document.querySelector('.tp-body');if(!e)return null;const r=e.getBoundingClientRect();let sp=e.parentElement;while(sp&&!/(auto|scroll)/.test(getComputedStyle(sp).overflowY)&&sp!==document.body)sp=sp.parentElement;const br=(innerWidth<768?(sp&&sp!==document.body?sp.getBoundingClientRect():{top:0}):b.getBoundingClientRect());return Math.round(r.top-br.top)})()" % sid)
+                    off = ev("(()=>{const e=document.getElementById('tp-s-%s');const b=document.querySelector('.tp-body');if(!e)return null;const r=e.getBoundingClientRect();let sp=e.parentElement;while(sp&&sp!==document.body&&!/(auto|scroll)/.test(getComputedStyle(sp).overflowY)&&getComputedStyle(sp).position!=='fixed')sp=sp.parentElement;const br=(innerWidth<768?(sp&&sp!==document.body?sp.getBoundingClientRect():{top:0}):b.getBoundingClientRect());return Math.round(r.top-br.top)})()" % sid)
                     ok = isinstance(off, (int, float)) and -4 <= off <= 160
                     flow.append(f"跳轉{sid}:" + ("OK" if ok else f"NG(top差{off})"))
                     shot(f"{tag}_跳轉")
