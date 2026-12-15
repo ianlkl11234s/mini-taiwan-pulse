@@ -188,15 +188,22 @@ def main():
                 ev("(()=>{const b=document.querySelector('.tp-body')||document.querySelector('.territory-profile');b.scrollTo({top:1e5});return 1})()"); time.sleep(1.5); shot(f"{tag}_下半")
                 ev("(()=>{const b=document.querySelector('.tp-body');b&&b.scrollTo({top:0});return 1})()")
             if opt.focus:
+                if mobile:  # 抽屜要拉到最高一階（full）才會捲動：再點一次把手（半高→全高）
+                    click_el("[...document.querySelectorAll('button')].find(b=>/圖層與搜尋|layers? (and|&) search|レイヤーと検索/i.test((b.getAttribute('aria-label')||'')+(b.innerText||'')))", "抽屜拉到最高", pause=2)
                 for sid in opt.focus.split(","):
                     ev("(()=>{const e=document.getElementById('tp-s-%s');if(e)e.querySelectorAll('button[aria-expanded=false]').forEach(b=>b.click());return !!e})()" % sid); time.sleep(0.8)
-                    ev("(()=>{const e=document.getElementById('tp-s-%s');if(!e)return 0;e.scrollIntoView({block:'start'});return 1})()" % sid); time.sleep(3.0)
+                    SC = "const sc=(e)=>{let p=e.parentElement;while(p&&p!==document.body&&!/(auto|scroll)/.test(getComputedStyle(p).overflowY))p=p.parentElement;return p&&p!==document.body?p:document.scrollingElement};"
+                    if mobile: click_el(q(f"[data-tp=nav-{sid}]"), f"章節列 {sid}", pause=1.5)  # 手機面板是底部抽屜：先用章節列的真實點擊跳段，再在抽屜裡捲到該段上緣
+                    ev("(()=>{%s const e=document.getElementById('tp-s-%s');if(!e)return 0;const p=sc(e);const pr=p===document.scrollingElement?{top:0}:p.getBoundingClientRect();p.scrollTop+=e.getBoundingClientRect().top-pr.top-4;return 1})()" % (SC, sid)); time.sleep(3.0)
+                    shot(f"{tag}_{sid}")
+                    ev("(()=>{%s const e=document.getElementById('tp-s-%s');if(!e)return 0;const p=sc(e);p.scrollTop+=Math.round((p===document.scrollingElement?innerHeight:p.clientHeight)*0.6);return 1})()" % (SC, sid)); time.sleep(1.2)
+                    shot(f"{tag}_{sid}_下")
+                    ev("(()=>{%s const e=document.getElementById('tp-s-%s');if(!e)return 0;const p=sc(e);p.scrollTop+=Math.round((p===document.scrollingElement?innerHeight:p.clientHeight)*0.6);return 1})()" % (SC, sid)); time.sleep(3.0)
+                    shot(f"{tag}_{sid}_下2")
+                    # 沒捲到的圖位置仍顯示「載入中」是預期（進畫面才載入），所以只要求至少畫出一張圖
                     st = ev("(()=>{const e=document.getElementById('tp-s-%s');if(!e)return null;return {svg:e.querySelectorAll('.tp-block svg, .tp-spark svg, .tp-stack').length,err:e.querySelectorAll('[role=alert]').length,loading:e.querySelectorAll('.tp-detail [role=status]').length}})()" % sid)
                     flow.append(f"圖表{sid}:{st}")
-                    if not isinstance(st, dict) or st.get("err") or st.get("loading"): probs.append(f"圖表{sid} 載入異常 {st}")
-                    shot(f"{tag}_{sid}")
-                    ev("(()=>{const b=document.querySelector('.tp-body');const e=document.getElementById('tp-s-%s');if(!b||!e)return 0;(innerWidth<768?window:b).scrollBy({top:Math.round((innerWidth<768?innerHeight:b.clientHeight)*0.75)});return 1})()" % sid); time.sleep(1.2)
-                    shot(f"{tag}_{sid}_下")
+                    if not isinstance(st, dict) or st.get("err") or not st.get("svg"): probs.append(f"圖表{sid} 載入異常 {st}")
             if opt.sections:
                 ev("(()=>{const b=document.querySelector('.tp-body');b&&b.scrollTo({top:0});return 1})()")
                 navs = ev("[...document.querySelectorAll('[data-tp^=nav-]')].map(b=>b.dataset.tp).join(',')")
