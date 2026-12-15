@@ -3,6 +3,7 @@
  * 圖表資料（town_details，約 690 KB）只在這一塊捲進畫面或展開時才載入（DetailSlot）；載入中有提示、失敗寫錯誤並可重試，不畫成 0。
  * 顏色：類別色取 MAP_CATEGORICAL（設計規範的類別無語意色盤，色弱安全），折線用 accent；組成只給占比、不給等級。
  */
+import { NoteBody, NoteButton, useNoteToggle } from "./TownProfileNotes";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import type { FeaturePalette } from "../components/featureInfo/featureTheme";
 import { COLORS, FONT_CJK, FONT_DATA, FONT_SIZE, FONT_WEIGHT, LIGHT, SPACING } from "../styles/designTokens";
@@ -213,10 +214,12 @@ export function BlockView({ block, code, theme, isDark, lang, fmt, fmtMoney, fmt
   block: BlockModel; code: string; theme: FeaturePalette; isDark: boolean; lang: TerritoryLang; fmt: (n: number) => string; fmtMoney: (v: number) => string; fmtPing: (v: number) => string;
 }) {
   const T = useTerritoryText();
+  const note = useNoteToggle();
   return (
     <div className="tp-block" data-tp={`block-${block.id}`} style={{ borderTop: `1px dashed ${theme.border}`, paddingTop: SPACING.sm }}>
       <div className="tp-block-head" title={block.hint ?? undefined} style={{ color: theme.textMuted }}>
         {block.title}{block.year && <small className="tp-year" style={{ color: theme.textDim }}>{block.year}</small>}
+        {block.footnotes && block.footnotes.length > 0 && <NoteButton open={note.open} id={note.id} onToggle={note.toggle} name={block.title} color={theme.textDim} />}
       </div>
       {block.caption && <div className="tp-rownote" style={{ color: theme.textDefault }}>{block.caption}</div>}
       <DetailSlot code={code} theme={theme} isDark={isDark}>
@@ -226,7 +229,7 @@ export function BlockView({ block, code, theme, isDark, lang, fmt, fmtMoney, fmt
           : block.id === "pres" ? <PresChart detail={d} file={file} name={block.title} lang={lang} theme={theme} isDark={isDark} fmt={fmt} />
           : <StackChart id={block.id} detail={d} file={file} lang={lang} theme={theme} isDark={isDark} fmt={fmt} />}
       </DetailSlot>
-      {block.footnotes?.map((f) => <div key={f} className="tp-rownote" style={{ color: theme.textDim }}>{f}</div>)}
+      {block.footnotes && block.footnotes.length > 0 && <NoteBody open={note.open} id={note.id}>{block.footnotes.map((f) => <div key={f} className="tp-rownote" style={{ color: theme.textDim }}>{f}</div>)}</NoteBody>}
     </div>
   );
 }

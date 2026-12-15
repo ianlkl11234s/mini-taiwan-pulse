@@ -9551,6 +9551,8 @@ export type GeneratedStaticKey =
   | "territory.profile.name.soil_ph"
   | "territory.profile.nav.aria"
   | "territory.profile.notFound"
+  | "territory.profile.note.aria"
+  | "territory.profile.note.label"
   | "territory.profile.open"
   | "territory.profile.openAria"
   | "territory.profile.politics.note"

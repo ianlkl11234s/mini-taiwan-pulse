@@ -167,6 +167,8 @@ export function territoryText(t: LocaleSnapshot["t"]) {
     profileDetailLoadingLabel: t("territory.profile.detail.loadingLabel"),
     profileDetailNone: t("territory.profile.detail.none"),
     profilePartialYear: t("territory.profile.block.hpPartial"),
+    profileNoteLabel: t("territory.profile.note.label"),
+    profileNoteAria: (name: string) => t("territory.profile.note.aria", { name }),
     profileMale: t("territory.profile.block.male"),
     profileFemale: t("territory.profile.block.female"),
     profilePyramidNote: t("territory.profile.block.pyramidNote"),

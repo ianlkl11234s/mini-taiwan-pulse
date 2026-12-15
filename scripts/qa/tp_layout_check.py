@@ -31,6 +31,7 @@ ap.add_argument("--focus", default="", help="逗號分隔的段落 id（如 popu
 ap.add_argument("--sections", action="store_true", help="章節跳轉：真滑鼠點章節列的「環境與災害」，驗證該段捲到上緣；桌機另分段捲動截圖（每張一頁高）")
 ap.add_argument("--selftest", action="store_true", help="自我檢驗：故意把 body 右內距加大 150px，應該偵測到文字超出（應出現 FAIL）")
 ap.add_argument("--cjk", action="store_true", help="英日文介面殘留中文掃描：逐一切換輪廓卡各大類、展開鄉鎮檔案各段，列出畫面文字與 title／aria-label 內仍含中文的字串（en 不得有任何漢字；底圖地名不算）")
+ap.add_argument("--notes", action="store_true", help="搭配 --focus：驗說明鈕預設全收合，點開後全展開，並多拍一張展開圖")
 ap.add_argument("--profiles", default="public/geo/h3_territory/town_profiles_20261222.json")
 opt = ap.parse_args()
 
@@ -220,11 +221,17 @@ def main():
                 if mobile:  # 抽屜要拉到最高一階（full）才會捲動：再點一次把手（半高→全高）
                     click_el("[...document.querySelectorAll('button')].find(b=>/圖層與搜尋|layers? (and|&) search|レイヤーと検索/i.test((b.getAttribute('aria-label')||'')+(b.innerText||'')))", "抽屜拉到最高", pause=2)
                 for sid in opt.focus.split(","):
-                    ev("(()=>{const e=document.getElementById('tp-s-%s');if(e)e.querySelectorAll('button[aria-expanded=false]').forEach(b=>b.click());return !!e})()" % sid); time.sleep(0.8)
+                    ev("(()=>{const e=document.getElementById('tp-s-%s');if(e)e.querySelectorAll('button[aria-expanded=false]:not([data-tp=note-toggle])').forEach(b=>b.click());return !!e})()" % sid); time.sleep(0.8)
                     SC = "const sc=(e)=>{let p=e.parentElement;while(p&&p!==document.body&&!/(auto|scroll)/.test(getComputedStyle(p).overflowY))p=p.parentElement;return p&&p!==document.body?p:document.scrollingElement};"
                     if mobile: click_el(q(f"[data-tp=nav-{sid}]"), f"章節列 {sid}", pause=1.5)  # 手機面板是底部抽屜：先用章節列的真實點擊跳段，再在抽屜裡捲到該段上緣
                     ev("(()=>{%s const e=document.getElementById('tp-s-%s');if(!e)return 0;const p=sc(e);const pr=p===document.scrollingElement?{top:0}:p.getBoundingClientRect();p.scrollTop+=e.getBoundingClientRect().top-pr.top-4;return 1})()" % (SC, sid)); time.sleep(3.0)
-                    shot(f"{tag}_{sid}")
+                    shot(f"{tag}_{sid}_收合")
+                    if opt.notes:  # 說明預設收合：點開該段所有說明鈕再拍一張，並確認 aria-expanded 變 true
+                        nb = ev("(()=>{const e=document.getElementById('tp-s-%s');const bs=e?[...e.querySelectorAll('[data-tp=note-toggle]')]:[];const before=bs.filter(b=>b.getAttribute('aria-expanded')==='true').length;bs.forEach(b=>b.click());return {n:bs.length,before}})()" % sid); time.sleep(0.8)
+                        na = ev("(()=>{const e=document.getElementById('tp-s-%s');return e?[...e.querySelectorAll('[data-tp=note-toggle]')].filter(b=>b.getAttribute('aria-expanded')==='true').length:-1})()" % sid)
+                        flow.append(f"說明{sid}:{nb}→{na}")
+                        if not isinstance(nb, dict) or nb.get("before") != 0 or na != nb.get("n"): probs.append(f"說明鈕預設應全收合、點開後全展開：{nb}→{na}")
+                        shot(f"{tag}_{sid}_展開")
                     ev("(()=>{%s const e=document.getElementById('tp-s-%s');if(!e)return 0;const p=sc(e);p.scrollTop+=Math.round((p===document.scrollingElement?innerHeight:p.clientHeight)*0.6);return 1})()" % (SC, sid)); time.sleep(1.2)
                     shot(f"{tag}_{sid}_下")
                     ev("(()=>{%s const e=document.getElementById('tp-s-%s');if(!e)return 0;const p=sc(e);p.scrollTop+=Math.round((p===document.scrollingElement?innerHeight:p.clientHeight)*0.6);return 1})()" % (SC, sid)); time.sleep(3.0)
