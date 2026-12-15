@@ -123,7 +123,7 @@ describe("大類", () => {
     const res = groupItems(list, "資源");
     expect(res.main.map((a) => a.key)).toEqual([RESOURCE_COMPOSITION_KEY, "fish_ratio", "protected_ratio", "kwh_hh"]);
     expect(res.parts.get(RESOURCE_COMPOSITION_KEY)?.map((a) => a.key)).toEqual(["forest_ratio", "farm_ratio", "lake_ratio"]);
-    expect(groupItems(list, "人口").main.map((a) => a.key)).toEqual(["unit_type", "ghsl_pop_2020", "vil_pop_density", "vil_elderly_ratio", "reg_pop"]);
+    expect(groupItems(list, "人口").main.map((a) => a.key)).toEqual(["unit_type", "ghsl_pop_2020", "vil_pop_density", "vil_elderly_ratio", "reg_pop", "gfr", "solo_hh", "night_vs_reg", "smr"]);
   });
 });
 
