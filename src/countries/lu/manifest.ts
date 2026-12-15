@@ -4,7 +4,7 @@ import type { LuDataKey } from "./keys";
 import type { LayerManifestEntry } from "../../data/layerManifest";
 import { layerName } from "../../data/layerManifest";
 import { LU_DATA_SPECS, phText } from "./luDataLayers";
-import { Activity, Bird, Building2, Bus, Cable, CloudSun, Cross, Droplet, Droplets, Factory, Flame, Footprints, Fuel, Gauge, GlassWater, Grape, LandPlot, Mail, Map, Mountain, Plane, PlugZap, Radiation, RadioTower, Recycle, Route, Siren, SquareParking, Tent, TrainTrack, TreeDeciduous, Trees, Users, Waves, Wind, type LucideIcon } from "lucide-react";
+import { Bike, Dumbbell, Package, TriangleAlert, Utensils, Activity, Bird, Building2, Bus, Cable, CloudSun, Cross, Droplet, Droplets, Factory, Flame, Footprints, Fuel, Gauge, GlassWater, Grape, LandPlot, Mail, Map, Mountain, Plane, PlugZap, Radiation, RadioTower, Recycle, Route, Siren, SquareParking, Tent, TrainTrack, TreeDeciduous, Trees, Users, Waves, Wind, type LucideIcon } from "lucide-react";
 
 /** 盧森堡第 0–13 波 46 層（2026-12-01）：規格在 luDataLayers.ts，本表只放側欄分類、名稱、關鍵字；說明取規格圖例第一句。範圍：12 Cantons、100 Communes。 */
 const LU_DATA_ENTRY_META: Record<LuDataKey, { theme: string; group: string; zh: string; alt: string; icon: LucideIcon; topics: string[] }> = {
@@ -54,6 +54,31 @@ const LU_DATA_ENTRY_META: Record<LuDataKey, { theme: string; group: string; zh: 
   luPostalPoints: { theme: "基礎建設", group: "郵政與便民", zh: "郵政據點", alt: "Postal Points", icon: Mail, topics: ["盧森堡", "郵局", "郵政", "包裹"] },
   luMobileBaseStations: { theme: "基礎建設", group: "通訊塔", zh: "行動通訊基地台", alt: "Mobile Base Stations", icon: RadioTower, topics: ["盧森堡", "基地台", "電信", "行動網路"] },
   luDrinkingFountains: { theme: "基礎建設", group: "公共設施", zh: "公共飲水台", alt: "Drinking Fountains", icon: GlassWater, topics: ["盧森堡", "飲水台", "飲水機"] },
+  // 補洞（2026-12-15）
+  luTransitRoutes: { theme: "交通", group: "公共運輸路線", zh: "運輸路線", alt: "Public Transport Routes", icon: Route, topics: ["盧森堡", "公車", "鐵路", "輕軌", "GTFS", "路線"] },
+  luCycleNetwork: { theme: "交通", group: "自行車", zh: "國家自行車道", alt: "National Cycle Paths", icon: Bike, topics: ["盧森堡", "自行車", "自行車道", "PC"] },
+  luRoadClasses: { theme: "交通", group: "道路", zh: "國道功能分類", alt: "State Road Classes", icon: Route, topics: ["盧森堡", "道路", "國道", "高速公路", "功能分類"] },
+  luPlanningAreas: { theme: "底圖", group: "土地使用分區 Zoning", zh: "規劃補充區", alt: "Planning Areas (PAP, ZAE)", icon: LandPlot, topics: ["盧森堡", "PAP", "ZAE", "綠帶", "先買權", "都市計畫"] },
+  luHazardSites: { theme: "環境氣候", group: "工業污染源", zh: "重大危險設施", alt: "Seveso & E-PRTR Sites", icon: TriangleAlert, topics: ["盧森堡", "SEVESO", "E-PRTR", "危險設施", "工業"] },
+  luMediumCombustion: { theme: "環境氣候", group: "工業污染源", zh: "中型燃燒設施", alt: "Medium Combustion Plants", icon: Flame, topics: ["盧森堡", "燃燒設施", "鍋爐", "空氣污染"] },
+  luBiowaste: { theme: "廢棄物", group: "處理設施", zh: "生質廢棄物設施", alt: "Biowaste Facilities", icon: Recycle, topics: ["盧森堡", "沼氣", "堆肥", "生質廢棄物"] },
+  luParcelLockers: { theme: "基礎建設", group: "郵政與便民", zh: "包裹自動櫃機", alt: "Parcel Lockers", icon: Package, topics: ["盧森堡", "包裹櫃", "物流", "ILR"] },
+  luCityFacilities: { theme: "基礎建設", group: "公共設施", zh: "盧森堡市遊戲場與回收", alt: "City Playgrounds & Recycling", icon: Recycle, topics: ["盧森堡", "遊戲場", "回收", "盧森堡市"] },
+  luOsmAmenities: { theme: "基礎建設", group: "公共設施", zh: "公廁、飲水與回收點", alt: "Toilets, Drinking Water & Recycling (OSM)", icon: Droplet, topics: ["盧森堡", "公廁", "飲水", "回收", "垃圾桶", "OSM"] },
+  luSportsLeisure: { theme: "觀光", group: "玩・自然", zh: "運動與休閒設施", alt: "Sports & Leisure Sites", icon: Dumbbell, topics: ["盧森堡", "運動", "休閒", "Our 自然公園"] },
+  luRestaurants: { theme: "觀光", group: "餐飲", zh: "餐廳", alt: "Restaurants", icon: Utensils, topics: ["盧森堡", "餐廳", "美食", "Visit Luxembourg"] },
+  luRadioMeasure: { theme: "基礎建設", group: "通訊塔", zh: "電波量測點與小基地台", alt: "EMF Measurement Points & Small Cells", icon: RadioTower, topics: ["盧森堡", "電磁場", "量測點", "小基地台", "電波地籍"] },
+  luRescuePoints: { theme: "執法治安", group: "消防", zh: "森林急救集合點", alt: "Forest Rescue Points", icon: Siren, topics: ["盧森堡", "急救", "森林", "救護", "CGDIS"] },
+  luFloodHazard: { theme: "災害", group: "淹水", zh: "洪水危害範圍", alt: "Flood Hazard Extents (10/100-year, Extreme)", icon: Waves, topics: ["盧森堡", "洪水", "淹水潛勢", "100 年", "危害圖"] },
+  luPowerMasts: { theme: "能源", group: "電網", zh: "輸配電鐵塔與變壓器", alt: "Electricity Masts & Transformers", icon: Cable, topics: ["盧森堡", "電塔", "電桿", "變壓器", "INSPIRE"] },
+  luOsmPower: { theme: "能源", group: "再生能源", zh: "小型發電設施（OSM）", alt: "Small Generation Units (OSM)", icon: PlugZap, topics: ["盧森堡", "光電", "風力", "水力", "沼氣", "OSM"] },
+  luGasZones: { theme: "能源", group: "油氣", zh: "天然氣供應區", alt: "Natural Gas Supply Areas", icon: Flame, topics: ["盧森堡", "天然氣", "供應區", "Creos"] },
+  luWaterQuality: { theme: "水資源", group: "水質與污水", zh: "水質監測站", alt: "Water-Quality Monitoring Stations", icon: Droplets, topics: ["盧森堡", "水質", "監測站", "水框架指令"] },
+  luGroundwaterPoints: { theme: "水資源", group: "地下水", zh: "地下水點位", alt: "Groundwater Points", icon: Droplet, topics: ["盧森堡", "地下水", "鑽孔", "泉水", "取水點"] },
+  luRivers: { theme: "水資源", group: "流域", zh: "河川水體", alt: "River Water Bodies", icon: Waves, topics: ["盧森堡", "河川", "水體", "水框架指令"] },
+  luForestDistricts: { theme: "自然保育", group: "林地", zh: "森林分區與自然步道", alt: "Forest Districts & Nature Trails", icon: Trees, topics: ["盧森堡", "森林", "分區", "自然步道", "ANF"] },
+  luBiosphere: { theme: "自然保育", group: "保護區", zh: "Minett 生物圈", alt: "Minett Biosphere Zones", icon: Mountain, topics: ["盧森堡", "生物圈", "UNESCO", "Minett", "核心區"] },
+  luSettlementCores: { theme: "人口社經", group: "人口分布", zh: "居住核心", alt: "Settlement Cores", icon: Users, topics: ["盧森堡", "居住核心", "聚落", "人口"] },
 };
 
 const LU_DATA_MANIFEST_ENTRIES = Object.fromEntries(LU_DATA_SPECS.map((spec) => {

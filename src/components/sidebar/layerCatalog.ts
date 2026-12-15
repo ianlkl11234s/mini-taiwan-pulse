@@ -5750,7 +5750,7 @@ const THEME_CATALOG: ThemeDef[] = [
   },
 
   // ───────────────────────────────────────────────────────────────
-  // 🇱🇺 盧森堡（2026-12-01 第 0–13 波，46 層；12 Cantons、100 Communes）
+  // 🇱🇺 盧森堡（2026-12-01 第 0–13 波 46 層＋2026-12-15 補洞 24 層；12 Cantons、100 Communes）
   // ───────────────────────────────────────────────────────────────
   {
     title: "底圖",
@@ -5759,7 +5759,7 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "行政邊界", layers: [fromManifest("luAdminBoundaries")] },
       { title: "建成環境", layers: [fromManifest("luBuildings")] },
-      { title: "土地使用分區 Zoning", layers: [fromManifest("luZoning")] },
+      { title: "土地使用分區 Zoning", layers: [fromManifest("luZoning"), fromManifest("luPlanningAreas")] },
     ],
   },
   {
@@ -5767,7 +5767,7 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "LU",
     defaultCollapsed: true,
     groups: [
-      { title: "人口分布", layers: [fromManifest("luPopulation")] },
+      { title: "人口分布", layers: [fromManifest("luPopulation"), fromManifest("luSettlementCores")] },
     ],
   },
   {
@@ -5781,6 +5781,9 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "停車", layers: [fromManifest("luParkRide")] },
       { title: "交通事故", layers: [fromManifest("luRoadAccidents")] },
       { title: "道路設施", layers: [fromManifest("luSpeedCameras")] },
+      { title: "公共運輸路線", layers: [fromManifest("luTransitRoutes")] },
+      { title: "自行車", layers: [fromManifest("luCycleNetwork")] },
+      { title: "道路", layers: [fromManifest("luRoadClasses")] },
     ],
   },
   {
@@ -5789,9 +5792,9 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "發電", layers: [fromManifest("luPowerPlants")] },
-      { title: "電網", layers: [fromManifest("luPowerGrid")] },
-      { title: "再生能源", layers: [fromManifest("luRenewables"), fromManifest("luWindRestrictions")] },
-      { title: "油氣", layers: [fromManifest("luGasPipelines")] },
+      { title: "電網", layers: [fromManifest("luPowerGrid"), fromManifest("luPowerMasts")] },
+      { title: "再生能源", layers: [fromManifest("luRenewables"), fromManifest("luWindRestrictions"), fromManifest("luOsmPower")] },
+      { title: "油氣", layers: [fromManifest("luGasPipelines"), fromManifest("luGasZones")] },
       { title: "加油站", layers: [fromManifest("luFuelStations")] },
       { title: "充電站", layers: [fromManifest("luEvCharging")] },
     ],
@@ -5801,11 +5804,12 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "LU",
     defaultCollapsed: true,
     groups: [
-      { title: "水質與污水", layers: [fromManifest("luWastewaterPlants")] },
+      { title: "水質與污水", layers: [fromManifest("luWastewaterPlants"), fromManifest("luWaterQuality")] },
       { title: "水文測站", layers: [fromManifest("luWaterLevelStations")] },
-      { title: "流域", layers: [fromManifest("luWatersheds")] },
+      { title: "流域", layers: [fromManifest("luWatersheds"), fromManifest("luRivers")] },
       { title: "自來水", layers: [fromManifest("luDrinkingWater")] },
       { title: "水利設施", layers: [fromManifest("luRiverBarriers")] },
+      { title: "地下水", layers: [fromManifest("luGroundwaterPoints")] },
     ],
   },
   {
@@ -5813,7 +5817,7 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "LU",
     defaultCollapsed: true,
     groups: [
-      { title: "淹水", layers: [fromManifest("luFloodZones")] },
+      { title: "淹水", layers: [fromManifest("luFloodZones"), fromManifest("luFloodHazard")] },
       { title: "地震", layers: [fromManifest("luEarthquakes")] },
       { title: "地層下陷", layers: [fromManifest("luMines")] },
     ],
@@ -5826,7 +5830,7 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "土壤地下水", layers: [fromManifest("luWaterProtection")] },
       { title: "環境污染", layers: [fromManifest("luRadon")] },
       { title: "氣象站", layers: [fromManifest("luWeatherStations")] },
-      { title: "工業污染源", layers: [fromManifest("luIndustrialIed")] },
+      { title: "工業污染源", layers: [fromManifest("luIndustrialIed"), fromManifest("luHazardSites"), fromManifest("luMediumCombustion")] },
     ],
   },
   {
@@ -5834,7 +5838,7 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "LU",
     defaultCollapsed: true,
     groups: [
-      { title: "處理設施", layers: [fromManifest("luWasteFacilities")] },
+      { title: "處理設施", layers: [fromManifest("luWasteFacilities"), fromManifest("luBiowaste")] },
     ],
   },
   {
@@ -5850,8 +5854,8 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "LU",
     defaultCollapsed: true,
     groups: [
-      { title: "林地", layers: [fromManifest("luPublicForests")] },
-      { title: "保護區", layers: [fromManifest("luNatura2000"), fromManifest("luRemarkableTrees")] },
+      { title: "林地", layers: [fromManifest("luPublicForests"), fromManifest("luForestDistricts")] },
+      { title: "保護區", layers: [fromManifest("luNatura2000"), fromManifest("luRemarkableTrees"), fromManifest("luBiosphere")] },
       { title: "濕地", layers: [fromManifest("luRamsar")] },
       { title: "關鍵棲地", layers: [fromManifest("luEcoConnectivity")] },
     ],
@@ -5861,8 +5865,9 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "LU",
     defaultCollapsed: true,
     groups: [
-      { title: "玩・自然", layers: [fromManifest("luBathingWater"), fromManifest("luHikingTrails")] },
+      { title: "玩・自然", layers: [fromManifest("luBathingWater"), fromManifest("luHikingTrails"), fromManifest("luSportsLeisure")] },
       { title: "住宿", layers: [fromManifest("luTourism")] },
+      { title: "餐飲", layers: [fromManifest("luRestaurants")] },
     ],
   },
   {
@@ -5870,7 +5875,7 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "LU",
     defaultCollapsed: true,
     groups: [
-      { title: "消防", layers: [fromManifest("luFireStations")] },
+      { title: "消防", layers: [fromManifest("luFireStations"), fromManifest("luRescuePoints")] },
     ],
   },
   {
@@ -5878,9 +5883,9 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "LU",
     defaultCollapsed: true,
     groups: [
-      { title: "郵政與便民", layers: [fromManifest("luPostalPoints")] },
-      { title: "通訊塔", layers: [fromManifest("luMobileBaseStations")] },
-      { title: "公共設施", layers: [fromManifest("luDrinkingFountains")] },
+      { title: "郵政與便民", layers: [fromManifest("luPostalPoints"), fromManifest("luParcelLockers")] },
+      { title: "通訊塔", layers: [fromManifest("luMobileBaseStations"), fromManifest("luRadioMeasure")] },
+      { title: "公共設施", layers: [fromManifest("luDrinkingFountains"), fromManifest("luCityFacilities"), fromManifest("luOsmAmenities")] },
     ],
   },
   {

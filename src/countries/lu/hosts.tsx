@@ -1,7 +1,7 @@
 // 盧森堡國家包：hosts.tsx（2026-12-01；比照愛沙尼亞國家包）。
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
 import type { LayerHookEntry } from "../../layers/layerHookRegistry";
-import { LuAdminBoundariesHost, LuAirportsHost, LuBathingWaterHost, LuBuildingsHost, LuBusinessZonesHost, LuCemeteriesHost, LuDrinkingFountainsHost, LuDrinkingWaterHost, LuEarthquakesHost, LuEcoConnectivityHost, LuEvChargingHost, LuFireStationsHost, LuFloodZonesHost, LuFuelStationsHost, LuGasPipelinesHost, LuHikingTrailsHost, LuIndustrialIedHost, LuMinesHost, LuMobileBaseStationsHost, LuNatura2000Host, LuParkRideHost, LuPopulationHost, LuPostalPointsHost, LuPowerGridHost, LuPowerPlantsHost, LuPublicForestsHost, LuRadonHost, LuRailwaysHost, LuRamsarHost, LuRemarkableTreesHost, LuRenewablesHost, LuRiverBarriersHost, LuRoadAccidentsHost, LuSpeedCamerasHost, LuTourismHost, LuTransitStopsHost, LuUasZonesHost, LuVineyardsHost, LuWasteFacilitiesHost, LuWastewaterPlantsHost, LuWaterLevelStationsHost, LuWaterProtectionHost, LuWatershedsHost, LuWeatherStationsHost, LuWindRestrictionsHost, LuZoningHost } from "./luxembourgHosts";
+import { LuTransitRoutesHost, LuCycleNetworkHost, LuRoadClassesHost, LuPlanningAreasHost, LuHazardSitesHost, LuMediumCombustionHost, LuBiowasteHost, LuParcelLockersHost, LuCityFacilitiesHost, LuOsmAmenitiesHost, LuSportsLeisureHost, LuRestaurantsHost, LuRadioMeasureHost, LuRescuePointsHost, LuFloodHazardHost, LuPowerMastsHost, LuOsmPowerHost, LuGasZonesHost, LuWaterQualityHost, LuGroundwaterPointsHost, LuRiversHost, LuForestDistrictsHost, LuBiosphereHost, LuSettlementCoresHost, LuAdminBoundariesHost, LuAirportsHost, LuBathingWaterHost, LuBuildingsHost, LuBusinessZonesHost, LuCemeteriesHost, LuDrinkingFountainsHost, LuDrinkingWaterHost, LuEarthquakesHost, LuEcoConnectivityHost, LuEvChargingHost, LuFireStationsHost, LuFloodZonesHost, LuFuelStationsHost, LuGasPipelinesHost, LuHikingTrailsHost, LuIndustrialIedHost, LuMinesHost, LuMobileBaseStationsHost, LuNatura2000Host, LuParkRideHost, LuPopulationHost, LuPostalPointsHost, LuPowerGridHost, LuPowerPlantsHost, LuPublicForestsHost, LuRadonHost, LuRailwaysHost, LuRamsarHost, LuRemarkableTreesHost, LuRenewablesHost, LuRiverBarriersHost, LuRoadAccidentsHost, LuSpeedCamerasHost, LuTourismHost, LuTransitStopsHost, LuUasZonesHost, LuVineyardsHost, LuWasteFacilitiesHost, LuWastewaterPlantsHost, LuWaterLevelStationsHost, LuWaterProtectionHost, LuWatershedsHost, LuWeatherStationsHost, LuWindRestrictionsHost, LuZoningHost } from "./luxembourgHosts";
 
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("LU", n)。 */
 export const LU_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry[]>> = {
@@ -53,6 +53,30 @@ export const LU_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry
   { id: "useLuPostalPointsLayer", keys: ["luPostalPoints"], Host: LuPostalPointsHost },
   { id: "useLuMobileBaseStationsLayer", keys: ["luMobileBaseStations"], Host: LuMobileBaseStationsHost },
   { id: "useLuDrinkingFountainsLayer", keys: ["luDrinkingFountains"], Host: LuDrinkingFountainsHost },
+  { id: "useLuTransitRoutesLayer", keys: ["luTransitRoutes"], Host: LuTransitRoutesHost },
+  { id: "useLuCycleNetworkLayer", keys: ["luCycleNetwork"], Host: LuCycleNetworkHost },
+  { id: "useLuRoadClassesLayer", keys: ["luRoadClasses"], Host: LuRoadClassesHost },
+  { id: "useLuPlanningAreasLayer", keys: ["luPlanningAreas"], Host: LuPlanningAreasHost },
+  { id: "useLuHazardSitesLayer", keys: ["luHazardSites"], Host: LuHazardSitesHost },
+  { id: "useLuMediumCombustionLayer", keys: ["luMediumCombustion"], Host: LuMediumCombustionHost },
+  { id: "useLuBiowasteLayer", keys: ["luBiowaste"], Host: LuBiowasteHost },
+  { id: "useLuParcelLockersLayer", keys: ["luParcelLockers"], Host: LuParcelLockersHost },
+  { id: "useLuCityFacilitiesLayer", keys: ["luCityFacilities"], Host: LuCityFacilitiesHost },
+  { id: "useLuOsmAmenitiesLayer", keys: ["luOsmAmenities"], Host: LuOsmAmenitiesHost },
+  { id: "useLuSportsLeisureLayer", keys: ["luSportsLeisure"], Host: LuSportsLeisureHost },
+  { id: "useLuRestaurantsLayer", keys: ["luRestaurants"], Host: LuRestaurantsHost },
+  { id: "useLuRadioMeasureLayer", keys: ["luRadioMeasure"], Host: LuRadioMeasureHost },
+  { id: "useLuRescuePointsLayer", keys: ["luRescuePoints"], Host: LuRescuePointsHost },
+  { id: "useLuFloodHazardLayer", keys: ["luFloodHazard"], Host: LuFloodHazardHost },
+  { id: "useLuPowerMastsLayer", keys: ["luPowerMasts"], Host: LuPowerMastsHost },
+  { id: "useLuOsmPowerLayer", keys: ["luOsmPower"], Host: LuOsmPowerHost },
+  { id: "useLuGasZonesLayer", keys: ["luGasZones"], Host: LuGasZonesHost },
+  { id: "useLuWaterQualityLayer", keys: ["luWaterQuality"], Host: LuWaterQualityHost },
+  { id: "useLuGroundwaterPointsLayer", keys: ["luGroundwaterPoints"], Host: LuGroundwaterPointsHost },
+  { id: "useLuRiversLayer", keys: ["luRivers"], Host: LuRiversHost },
+  { id: "useLuForestDistrictsLayer", keys: ["luForestDistricts"], Host: LuForestDistrictsHost },
+  { id: "useLuBiosphereLayer", keys: ["luBiosphere"], Host: LuBiosphereHost },
+  { id: "useLuSettlementCoresLayer", keys: ["luSettlementCores"], Host: LuSettlementCoresHost },
   ],
   // <codemod:append LU_PACK_HOST_SLOTS>
 };

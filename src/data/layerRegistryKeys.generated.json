@@ -7808,6 +7808,20 @@
   ]
  },
  {
+  "key": "luBiosphere",
+  "country": "LU",
+  "datasets": [
+   "lu_biosphere"
+  ]
+ },
+ {
+  "key": "luBiowaste",
+  "country": "LU",
+  "datasets": [
+   "lu_biowaste"
+  ]
+ },
+ {
   "key": "luBuildings",
   "country": "LU",
   "datasets": [
@@ -7826,6 +7840,20 @@
   "country": "LU",
   "datasets": [
    "lu_cemeteries"
+  ]
+ },
+ {
+  "key": "luCityFacilities",
+  "country": "LU",
+  "datasets": [
+   "lu_city_facilities"
+  ]
+ },
+ {
+  "key": "luCycleNetwork",
+  "country": "LU",
+  "datasets": [
+   "lu_cycle_network"
   ]
  },
  {
@@ -7871,10 +7899,24 @@
   ]
  },
  {
+  "key": "luFloodHazard",
+  "country": "LU",
+  "datasets": [
+   "lu_flood_hazard"
+  ]
+ },
+ {
   "key": "luFloodZones",
   "country": "LU",
   "datasets": [
    "lu_flood_1995"
+  ]
+ },
+ {
+  "key": "luForestDistricts",
+  "country": "LU",
+  "datasets": [
+   "lu_forest_anf"
   ]
  },
  {
@@ -7892,6 +7934,27 @@
   ]
  },
  {
+  "key": "luGasZones",
+  "country": "LU",
+  "datasets": [
+   "lu_gas_zones"
+  ]
+ },
+ {
+  "key": "luGroundwaterPoints",
+  "country": "LU",
+  "datasets": [
+   "lu_groundwater_points"
+  ]
+ },
+ {
+  "key": "luHazardSites",
+  "country": "LU",
+  "datasets": [
+   "lu_hazard_sites"
+  ]
+ },
+ {
   "key": "luHikingTrails",
   "country": "LU",
   "datasets": [
@@ -7903,6 +7966,13 @@
   "country": "LU",
   "datasets": [
    "lu_industrial_ied"
+  ]
+ },
+ {
+  "key": "luMediumCombustion",
+  "country": "LU",
+  "datasets": [
+   "lu_medium_combustion"
   ]
  },
  {
@@ -7927,10 +7997,38 @@
   ]
  },
  {
+  "key": "luOsmAmenities",
+  "country": "LU",
+  "datasets": [
+   "lu_osm_amenities"
+  ]
+ },
+ {
+  "key": "luOsmPower",
+  "country": "LU",
+  "datasets": [
+   "lu_osm_power"
+  ]
+ },
+ {
+  "key": "luParcelLockers",
+  "country": "LU",
+  "datasets": [
+   "lu_parcel_lockers"
+  ]
+ },
+ {
   "key": "luParkRide",
   "country": "LU",
   "datasets": [
    "lu_park_ride"
+  ]
+ },
+ {
+  "key": "luPlanningAreas",
+  "country": "LU",
+  "datasets": [
+   "lu_planning_areas"
   ]
  },
  {
@@ -7955,6 +8053,13 @@
   ]
  },
  {
+  "key": "luPowerMasts",
+  "country": "LU",
+  "datasets": [
+   "lu_power_masts"
+  ]
+ },
+ {
   "key": "luPowerPlants",
   "country": "LU",
   "datasets": [
@@ -7966,6 +8071,13 @@
   "country": "LU",
   "datasets": [
    "lu_public_forests"
+  ]
+ },
+ {
+  "key": "luRadioMeasure",
+  "country": "LU",
+  "datasets": [
+   "lu_radio_measure"
   ]
  },
  {
@@ -8004,10 +8116,31 @@
   ]
  },
  {
+  "key": "luRescuePoints",
+  "country": "LU",
+  "datasets": [
+   "lu_rescue_points"
+  ]
+ },
+ {
+  "key": "luRestaurants",
+  "country": "LU",
+  "datasets": [
+   "lu_restaurants"
+  ]
+ },
+ {
   "key": "luRiverBarriers",
   "country": "LU",
   "datasets": [
    "lu_river_barriers"
+  ]
+ },
+ {
+  "key": "luRivers",
+  "country": "LU",
+  "datasets": [
+   "lu_rivers"
   ]
  },
  {
@@ -8018,6 +8151,20 @@
   ]
  },
  {
+  "key": "luRoadClasses",
+  "country": "LU",
+  "datasets": [
+   "lu_road_classes"
+  ]
+ },
+ {
+  "key": "luSettlementCores",
+  "country": "LU",
+  "datasets": [
+   "lu_settlement_cores"
+  ]
+ },
+ {
   "key": "luSpeedCameras",
   "country": "LU",
   "datasets": [
@@ -8025,10 +8172,24 @@
   ]
  },
  {
+  "key": "luSportsLeisure",
+  "country": "LU",
+  "datasets": [
+   "lu_sports_leisure"
+  ]
+ },
+ {
   "key": "luTourism",
   "country": "LU",
   "datasets": [
    "lu_tourism"
+  ]
+ },
+ {
+  "key": "luTransitRoutes",
+  "country": "LU",
+  "datasets": [
+   "lu_transit_routes"
   ]
  },
  {
@@ -8042,7 +8203,7 @@
   "key": "luUasZones",
   "country": "LU",
   "datasets": [
-   "lu_uas_zones"
+   "lu_uas_zones_v2"
   ]
  },
  {
@@ -8078,6 +8239,13 @@
   "country": "LU",
   "datasets": [
    "lu_water_protection"
+  ]
+ },
+ {
+  "key": "luWaterQuality",
+  "country": "LU",
+  "datasets": [
+   "lu_water_quality"
   ]
  },
  {
