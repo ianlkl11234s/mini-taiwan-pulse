@@ -1661,7 +1661,7 @@ ieCoillteRecreation,國有林遊憩點與森林入口 Coillte Recreation Sites &
 ieCoillteForestRoads,國有林林道與遊憩步道 Coillte Forest Roads & Recreation Trails（Coillte）,IE,愛爾蘭,林業,supabase,verified,ie_coillte_forest_roads,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"站主限定。愛爾蘭 Coillte 國有林林道 15,877 條與遊憩步道 1,199 條；授權限私人研究，不公開"
 caAdminBoundaries,行政區界 Administrative Boundaries,CA,加拿大,底圖,custom,verified,ca_admin_boundaries,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"加拿大行政區界（省／地區 13、普查區 293、普查分區 5,161；Statistics Canada 2021 Census）"
 caTransitStops,公共運輸站點 Transit Stops (GTFS),CA,加拿大,交通,custom,verified,ca_transit_stops,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"加拿大公共運輸站點 133,029 站（135 個 GTFS feed，經 Mobility Database）"
-caAirportsPorts,機場與港口 Airports & Ports,CA,加拿大,交通,custom,verified,ca_airports_ports,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"加拿大機場 2,295 處與港口 1,395 處（StatCan Open Database of Infrastructure v2）"
+caAirportsPorts,機場與港口 Airports & Ports,CA,加拿大,交通,custom,verified,ca_airports_ports,,ds_transportation_ca_airports_ports,POINT,2026-12-15,unknown,yes,spatial,warehouse,warehouse,unknown,,,,,,"加拿大機場 2,295 處與港口 1,395 處（StatCan Open Database of Infrastructure v2）"
 caMajorRoads,主要道路 Major Roads (NRN),CA,加拿大,交通,custom,verified,ca_major_roads,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,加拿大主要道路（高速、快速、有編號的省道級幹道；Statistics Canada NRN）
 caRailways,鐵道 Railways,CA,加拿大,交通,custom,verified,ca_railways,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,加拿大鐵道軌道與車站（NRCan CanVec 2023，經 StatCan ODI v2）
 caPowerPlants,電廠 Power Plants,CA,加拿大,能源,custom,verified,ca_power_plants,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"加拿大電廠 1,125 座（NRCan NACEI 2017；依燃料分色、容量分 4 級大小）"
