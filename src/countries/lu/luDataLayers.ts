@@ -9,6 +9,7 @@ import { PH_CAT_OTHER_ID } from "../../data/intlLayerShared";
 import type { L3, PhCat, PhCatGetter, PhField, PhLayerSpec, PhNote, PhPart } from "../../data/intlLayerShared";
 import type { LuDataKey } from "./keys";
 import type { LayerSourceInfo } from "../../data/layerSourceInfo";
+import { LU_FILL_SPECS } from "./luFillSpecs";
 
 export type { L3 } from "../../data/intlLayerShared";
 export { pickL3, phText } from "../../data/intlLayerShared";
@@ -295,8 +296,8 @@ export const LU_DATA_SPECS: readonly LuLayerSpec[] = [
     license: UNSTATED, fetchedAt: LU_FETCHED_AT, loading: loading("P+R 停車場", "Park + Ride", "パーク＆ライド"), sourceNotes: [UNSTATED_NOTE],
   },
   {
-    key: "luUasZones", file: "lu_uas_zones.pmtiles", sourceId: "lu-uas-zones", srcMinzoom: 6, srcMaxzoom: 13, color: "#d749c7", count: 65,
-    parts: [fill("lu-uas-low-fill", "low", 6, propGetter("restriction")), fill("lu-uas-high-fill", "high", 6, propGetter("restriction"))],
+    key: "luUasZones", file: "lu_uas_zones_v2.pmtiles", sourceId: "lu-uas-zones", srcMinzoom: 6, srcMaxzoom: 13, color: "#d749c7", count: 47,
+    parts: [fill("lu-uas-low-fill", "zones", 6, propGetter("restriction"), { filter: ["==", ["get", "band"], "low"] }), fill("lu-uas-high-fill", "zones", 6, propGetter("restriction"), { filter: ["==", ["get", "band"], "high"] })],
     cats: [
       cat("0to50m", ["0to50m"], AMBER, "限制 0–50 m", "Restricted 0–50 m", "制限 0–50 m"),
       cat("50to120m", ["50to120m"], VIOLET, "限制 50–120 m", "Restricted 50–120 m", "制限 50–120 m"),
@@ -304,9 +305,9 @@ export const LU_DATA_SPECS: readonly LuLayerSpec[] = [
     ],
     title: { props: ["zone"], fallback: l3("無人機地理區", "UAS geographical zone", "無人機飛行制限区域") },
     fields: [{ prop: "reason", label: l3("理由代碼（AERO 航空／TERR 地面）", "Reason (AERO aviation / TERR ground)", "理由コード（AERO 航空／TERR 地上）"), kind: "code" }],
-    legendNotes: [l3("民航局無人機地理區：低空（0–50 m）32 面、高空（50–120 m）33 面；飛行前以官方 App 為準", "DAC UAS geographical zones: 32 low-level (0–50 m) and 33 high-level (50–120 m); check the official app before flying", "DAC 無人機飛行制限区域：低高度（0–50 m）32 面・高高度（50–120 m）33 面。飛行前は公式アプリで確認")],
+    legendNotes: [l3("民航局無人機地理區（清理版）47 面：低空（0–50 m）23、高空（50–120 m）24；已剔除狀態停用與起訖不足一年的臨時空域（臨時隔離區、單日活動、三個月期限）共 18 面，改為只留長期有效者；Mertert 港與 Chem 直升機坪有小部分落在德國側，照來源發布不裁切；飛行前以官方 App 為準", "DAC UAS geographical zones (cleaned) 47: 23 low-level (0–50 m) and 24 high-level (50–120 m); 18 inactive or temporary zones (restricted areas, single-day events, three-month limits; under a year) are removed so only long-term zones remain; small parts of Port de Mertert and the Chem helipad lie on the German side and are shown as published; check the official app before flying", "DAC 無人機飛行制限区域（整理版）47：低高度（0–50 m）23・高高度（50–120 m）24。停止中および 1 年未満の臨時空域（臨時制限区域・単日イベント・3 か月期限）18 面を除外し、長期有効のみ。Mertert 港と Chem ヘリポートは一部がドイツ側にかかるが出典どおり。飛行前は公式アプリで確認")],
     popupNotes: [], sourceOrg: `${GP} — Direction de l'aviation civile`, sourceUrl: GP_URL,
-    license: CC0_L, fetchedAt: LU_FETCHED_AT, opacity: 0.45, loading: loading("無人機地理區", "UAS zones", "無人機制限区域"),
+    license: CC0_L, fetchedAt: "2026-12-15", opacity: 0.45, loading: loading("無人機地理區", "UAS zones", "無人機制限区域"),
   },
   {
     key: "luRoadAccidents", file: "lu_road_accidents.pmtiles", sourceId: "lu-road-accidents", srcMinzoom: 7, srcMaxzoom: 14, color: "#ef4614", count: 168,
@@ -844,6 +845,7 @@ export const LU_DATA_SPECS: readonly LuLayerSpec[] = [
     popupNotes: [], sourceOrg: GP, sourceUrl: GP_URL,
     license: UNSTATED, fetchedAt: LU_FETCHED_AT, loading: loading("飲水台", "drinking fountains", "水飲み場"), sourceNotes: [UNSTATED_NOTE],
   },
+  ...LU_FILL_SPECS, // 補洞 24 層（2026-12-15）
 ];
 /** 類別多選選項（zh 標籤；layerParamsSpec 用）。 */
 export const luCatOptions = (spec: PhLayerSpec<string>): { value: string; label: string }[] =>
@@ -855,6 +857,6 @@ export const LU_SPEC_BY_KEY: Readonly<Record<LuDataKey, LuLayerSpec>> = Object.f
 const st = (t: string | L3) => (typeof t === "string" ? t : { "zh-TW": t.zh, en: t.en, ja: t.ja });
 /** 盧森堡各層來源表；layerSourceInfo.data.ts 展開進總表。 */
 export const LU_SOURCE_INFO: Record<string, LayerSourceInfo> = Object.fromEntries(LU_DATA_SPECS.map((sp) => [sp.key, {
-  org: st(sp.sourceOrg), license: st(sp.license), url: sp.sourceUrl, asOf: LU_FETCHED_AT,
+  org: st(sp.sourceOrg), license: st(sp.license), url: sp.sourceUrl, asOf: sp.fetchedAt,
   ...(sp.sourceNotes?.length ? { notes: sp.sourceNotes.map((n) => st(n) as never) } : {}), from: "popup",
 } satisfies LayerSourceInfo]));
