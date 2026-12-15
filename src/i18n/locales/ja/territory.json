@@ -351,8 +351,9 @@
   "territory.profile.name.kwh_hh": "1戸あたり月間電力使用量（従量電灯・非営業用）",
   "territory.profile.name.cropN": "作物 第{n}位",
   "territory.profile.name.complaintN": "苦情の種類 第{n}位",
-  "territory.profile.unit.gfr": "／女性1,000人",
   "territory.profile.asp.debrisRed": "レッド警戒が出た渓流 {streams} 本、直近は{last}年",
   "territory.profile.asp.complaintTotal": "苦情は計{n}件",
-  "territory.profile.asp.turnoutCaveat": "開票当夜の集計で、正式な公表ではありません"
+  "territory.profile.asp.turnoutCaveat": "開票当夜の集計で、正式な公表ではありません",
+  "territory.profile.name.gfr": "一般出生率（15～49歳女性1,000人あたり）",
+  "territory.profile.unit.kwh": "kWh"
 }

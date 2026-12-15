@@ -15,7 +15,7 @@
 """
 import argparse, json, subprocess, sys, time
 
-TOWNS = {"松山": ("松山區", 121.5775, 25.0500, 12.5), "埔里": ("埔里鎮", 120.9670, 23.9640, 11), "萬榮": ("萬榮鄉", 121.3300, 23.7000, 10), "池上": ("池上鄉", 121.2200, 23.1200, 11), "中山": ("中山區", 121.5330, 25.0640, 13)}
+TOWNS = {"松山": ("松山區", 121.5775, 25.0500, 12.5), "埔里": ("埔里鎮", 120.9670, 23.9640, 11), "萬榮": ("萬榮鄉", 121.3300, 23.7000, 10), "池上": ("池上鄉", 121.2200, 23.1200, 11), "中山": ("中山區", 121.5330, 25.0640, 13), "蘭嶼": ("蘭嶼鄉", 121.5450, 22.0300, 11.5)}
 ARGS = "--enable-unsafe-swiftshader,--use-gl=angle,--use-angle=swiftshader,--ignore-gpu-blocklist,--enable-webgl"
 ap = argparse.ArgumentParser()
 ap.add_argument("--url", default="http://localhost:3731")
@@ -27,6 +27,7 @@ ap.add_argument("--light", action="store_true", help="淺色底圖")
 ap.add_argument("--shots", default="", help="截圖資料夾（空＝不截圖）")
 ap.add_argument("--env", action="store_true", help="另截一張捲到「環境與災害」段的圖")
 ap.add_argument("--bottom", action="store_true", help="另截一張檔案捲到底的圖")
+ap.add_argument("--sections", action="store_true", help="章節跳轉：真滑鼠點章節列的「環境與災害」，驗證該段捲到上緣；桌機另分段捲動截圖（每張一頁高）")
 ap.add_argument("--selftest", action="store_true", help="自我檢驗：故意把 body 右內距加大 150px，應該偵測到文字超出（應出現 FAIL）")
 ap.add_argument("--profiles", default="public/geo/h3_territory/town_profiles_20261215.json")
 opt = ap.parse_args()
@@ -185,6 +186,28 @@ def main():
             if opt.bottom:
                 ev("(()=>{const b=document.querySelector('.tp-body')||document.querySelector('.territory-profile');b.scrollTo({top:1e5});return 1})()"); time.sleep(1.5); shot(f"{tag}_下半")
                 ev("(()=>{const b=document.querySelector('.tp-body');b&&b.scrollTo({top:0});return 1})()")
+            if opt.sections:
+                ev("(()=>{const b=document.querySelector('.tp-body');b&&b.scrollTo({top:0});return 1})()")
+                navs = ev("[...document.querySelectorAll('[data-tp^=nav-]')].map(b=>b.dataset.tp).join(',')")
+                flow.append("章節列:" + str(navs))
+                target = "nav-hazard" if "nav-hazard" in str(navs) else str(navs).split(",")[0]
+                if click_el(q(f"[data-tp={target}]"), f"章節列 {target}", pause=2.5):
+                    sid = target[4:]
+                    off = ev("(()=>{const e=document.getElementById('tp-s-%s');const b=document.querySelector('.tp-body');if(!e)return null;const r=e.getBoundingClientRect();const br=(innerWidth<768?{top:0}:b.getBoundingClientRect());return Math.round(r.top-br.top)})()" % sid)
+                    ok = isinstance(off, (int, float)) and -4 <= off <= 160
+                    flow.append(f"跳轉{sid}:" + ("OK" if ok else f"NG(top差{off})"))
+                    shot(f"{tag}_跳轉")
+                if not mobile:
+                    ev("(()=>{const b=document.querySelector('.tp-body');b&&b.scrollTo({top:0});return 1})()"); time.sleep(0.8)
+                    dims = ev("(()=>{const b=document.querySelector('.tp-body');return {sh:b.scrollHeight,ch:b.clientHeight}})()")
+                    if isinstance(dims, dict):
+                        i, y = 0, 0
+                        while True:
+                            ev("(()=>{document.querySelector('.tp-body').scrollTo({top:%d});return 1})()" % y); time.sleep(1.0)
+                            shot(f"{tag}_段{i:02d}")
+                            if y + dims["ch"] >= dims["sh"] - 2 or i >= 12: break
+                            i += 1; y += int(dims["ch"] * 0.85)
+                    ev("(()=>{const b=document.querySelector('.tp-body');b&&b.scrollTo({top:0});return 1})()")
             before = ev("document.querySelector('.tp-title')?.innerText||''")
             if click_el(q("[data-tp=simlink]"), "相似鄉鎮", pause=4):
                 after = ev("document.querySelector('.tp-title')?.innerText||''")

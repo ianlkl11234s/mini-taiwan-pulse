@@ -351,8 +351,9 @@
   "territory.profile.name.kwh_hh": "每戶每月用電（表燈非營業用）",
   "territory.profile.name.cropN": "作物第 {n} 名",
   "territory.profile.name.complaintN": "陳情類型第 {n} 名",
-  "territory.profile.unit.gfr": "／千名女性",
   "territory.profile.asp.debrisRed": "發布過紅色警戒的溪流 {streams} 條，最近一次 {last} 年",
   "territory.profile.asp.complaintTotal": "共 {n} 件陳情",
-  "territory.profile.asp.turnoutCaveat": "開票當晚統計，非正式公告"
+  "territory.profile.asp.turnoutCaveat": "開票當晚統計，非正式公告",
+  "territory.profile.name.gfr": "一般生育率（每千名 15–49 歲女性）",
+  "territory.profile.unit.kwh": "度"
 }

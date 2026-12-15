@@ -216,7 +216,7 @@ export function yearLabel(t: T, raw: string): string {
   m = /^(\d{4})$/.exec(head);
   return m ? t("territory.profile.year.y", { y: m[1]! }) : head;
 }
-const ASP_NAME_KEYS: Record<string, StaticMessageKey> = { kwh_hh: "territory.profile.name.kwh_hh" };
+const ASP_NAME_KEYS: Record<string, StaticMessageKey> = { kwh_hh: "territory.profile.name.kwh_hh", gfr: "territory.profile.name.gfr" };
 /** 排名名次（第 2、3 名）的作物與陳情類型：id 寫成 base#n */
 const NTH_NAME_KEYS: Record<string, StaticMessageKey> = { crop_top: "territory.profile.name.cropN", complaint_top: "territory.profile.name.complaintN" };
 
@@ -232,7 +232,8 @@ function buildAspectRow(id: string, town: TownProfile, ctx: ProfileCtx, short: b
   const asp = town.asp?.[base];
   const year = def.year ? yearLabel(t, def.year) : null;
   const hint = pick("formula") ?? null;
-  const unitRaw = base === "gfr" ? t("territory.profile.unit.gfr") : (pick("unit") ?? "");
+  // 長單位（每千名女性、度／戶／月）改寫進名稱或縮短，免得擠在 72 px 的數字欄
+  const unitRaw = base === "gfr" ? "" : base === "kwh_hh" ? t("territory.profile.unit.kwh") : (pick("unit") ?? "");
   const x = (asp?.x ?? {}) as Record<string, unknown>;
   const none = (): ProfileRow => ({ id, name, value: null, unit: "", tight: false, position: null, rank: null, rankTitle: null, year, missing: asp?.m ?? null, notes: [], bar: false, hint });
   if (!asp) return none();
