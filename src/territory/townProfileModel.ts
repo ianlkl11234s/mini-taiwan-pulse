@@ -8,6 +8,7 @@ import type { LocaleSnapshot } from "../state/localeStore";
 import type { StaticMessageKey } from "../i18n/keys";
 import type { GradeState, TerritoryLang } from "./territoryAttributes";
 import { SECTION_DEFS, type SectionId } from "./townProfileSections";
+import { trComplaint, trCrop, trMissing, trNote } from "./townProfileGlossary";
 
 export const TOWN_PROFILES_URL = "./geo/h3_territory/town_profiles_20261215.json";
 
@@ -235,24 +236,24 @@ function buildAspectRow(id: string, town: TownProfile, ctx: ProfileCtx, short: b
   // 長單位（每千名女性、度／戶／月）改寫進名稱或縮短，免得擠在 72 px 的數字欄
   const unitRaw = base === "gfr" ? "" : base === "kwh_hh" ? t("territory.profile.unit.kwh") : (pick("unit") ?? "");
   const x = (asp?.x ?? {}) as Record<string, unknown>;
-  const none = (): ProfileRow => ({ id, name, value: null, unit: "", tight: false, position: null, rank: null, rankTitle: null, year, missing: asp?.m ?? null, notes: [], bar: false, hint });
+  const none = (): ProfileRow => ({ id, name, value: null, unit: "", tight: false, position: null, rank: null, rankTitle: null, year, missing: asp?.m ? trMissing(asp.m, lang) : null, notes: [], bar: false, hint });
   if (!asp) return none();
   const notes: string[] = [];
-  if (asp.n && n === 1) notes.push(asp.n);
+  if (asp.n && n === 1) notes.push(trNote(asp.n, lang));
 
   if (def.kind === "category") {
     let value: string | null = null;
     if (base === "crop_top") {
       if (asp.v !== null && asp.v !== undefined) {
-        if (n === 1 && typeof x.name === "string") value = `${x.name} ${fmt(typeof x.share === "number" ? x.share : asp.v, { maximumFractionDigits: 0 })}%`;
-        else if (n === 2 && typeof x.top2 === "string") value = x.top2;
-        else if (n === 3 && typeof x.top3 === "string") value = x.top3;
+        if (n === 1 && typeof x.name === "string") value = `${trCrop(x.name, lang)} ${fmt(typeof x.share === "number" ? x.share : asp.v, { maximumFractionDigits: 0 })}%`;
+        else if (n === 2 && typeof x.top2 === "string") value = trCrop(x.top2, lang);
+        else if (n === 3 && typeof x.top3 === "string") value = trCrop(x.top3, lang);
       }
     } else if (base === "complaint_top") {
       const top3 = Array.isArray(x.top3) ? (x.top3 as [string, number][]) : [];
       if (asp.v !== null && asp.v !== undefined) {
         const e = n === 1 ? (typeof x.type === "string" ? ([x.type, asp.v] as [string, number]) : null) : top3[n - 1];
-        if (e) value = `${e[0]} ${fmt(e[1], { maximumFractionDigits: 0 })}%`;
+        if (e) value = `${trComplaint(e[0], lang)} ${fmt(e[1], { maximumFractionDigits: 0 })}%`;
       }
       if (value !== null && n === 1 && typeof x.total === "number") notes.push(t("territory.profile.asp.complaintTotal", { n: fmt(x.total, { maximumFractionDigits: 0 }) }));
     }

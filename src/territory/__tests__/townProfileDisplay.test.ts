@@ -10,6 +10,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { translate } from "../../i18n/translate";
+import { COMPLAINT_TYPES, CROPS, MISSING_REASONS, NOTES } from "../townProfileGlossary";
 import { buildSections, hiLoRows, leadSentence, rowValueText, similarTowns, townTitle, type ProfileCtx, type TownProfilesFile } from "../townProfileModel";
 
 const root = join(__dirname, "..", "..", "..");
@@ -146,6 +147,75 @@ describe.skipIf(!existsSync(DATA))("鄉鎮檔案：十一段改版前後的顯�
     it("三語都不出現 key 字串、undefined、NaN", () => {
       for (const lang of ["zh-TW", "en", "ja"] as const) for (const code of Object.values(CODES)) for (const s of buildSections(file.towns[code]!, mk(lang)))
         for (const r of [...s.rows, ...s.more]) expect([r.name, r.value ?? "", r.year ?? "", ...r.notes].join("|"), `${lang} ${code} ${r.id}`).not.toMatch(/undefined|NaN|territory\.profile|\{/);
+    });
+  });
+
+  describe("英日文介面：新欄位的資料文字都有翻譯，不顯示中文原文", () => {
+    const CJK = /[\u3000-\u303f\u3400-\u9fff\uf900-\ufaff\uff00-\uffef]/;
+    const ctxOf = (lang: "en" | "ja"): ProfileCtx => {
+      const locales = [load(lang), load("zh-TW")];
+      return {
+        t: ((k: string, v?: Record<string, string | number>) => translate(locales, INTL[lang], k, v)) as ProfileCtx["t"],
+        fmt: ((n: number, o?: Intl.NumberFormatOptions) => new Intl.NumberFormat(INTL[lang], o).format(n)) as ProfileCtx["fmt"],
+        lang, schema: file._schema, towns: file.towns, countyName: (z) => z,
+        // 行業名：英日文取檔案內的 industry_div_en_ja（App 取 attributes 的 biz_div_*，同樣有英日文）
+        bizName: (c) => ((file._schema as unknown as { industry_div_en_ja?: Record<string, { en: string; ja: string }> }).industry_div_en_ja?.[c]?.[lang]) ?? c,
+      };
+    };
+    const textOf = (code: string, ctx: ProfileCtx): string[] => {
+      const town = file.towns[code]!;
+      const out: string[] = [];
+      for (const sec of buildSections(town, ctx)) {
+        out.push(sec.heading, sec.intro ?? "", ...sec.notes);
+        for (const r of [...sec.rows, ...sec.more]) out.push(r.name, r.value ?? "", r.unit, r.year ?? "", r.missing ?? "", r.rank ?? "", r.rankTitle ?? "", r.hint ?? "", ...r.notes);
+      }
+      return out;
+    };
+
+    it("20261215 實際出現的每個缺值原因、註記、作物、陳情類型都有翻譯表", () => {
+      const missing: string[] = [];
+      const noteShapes = new Set<string>();
+      for (const [code, t] of Object.entries(file.towns)) {
+        for (const [k, a] of Object.entries(t.asp ?? {})) {
+          if (a.m && !(a.m in MISSING_REASONS)) missing.push(`${code} ${k} m: ${a.m}`);
+          const x = (a.x ?? {}) as Record<string, unknown>;
+          for (const c of k === "crop_top" ? [x.name, x.top2, x.top3] : []) if (typeof c === "string" && !(c in CROPS)) missing.push(`作物 ${c}`);
+          if (k === "complaint_top") for (const c of [x.type, ...((x.top3 as [string, number][] | undefined) ?? []).map((e) => e[0])]) if (typeof c === "string" && !(c in COMPLAINT_TYPES)) missing.push(`類型 ${c}`);
+          if (a.n && !(a.n in NOTES)) noteShapes.add(`${k}:${a.n}`);
+        }
+      }
+      expect([...new Set(missing)]).toEqual([]);
+      // 含數字的註記走樣板：en／ja 翻出來不能還是原文
+      for (const lang of ["en", "ja"] as const) {
+        const ctx = ctxOf(lang);
+        for (const code of Object.keys(file.towns)) for (const r of buildSections(file.towns[code]!, ctx).flatMap((s) => [...s.rows, ...s.more])) for (const n of r.notes) expect(lang === "en" ? CJK.test(n) : /人數少|兩份官方|原鄉|僅註記/.test(n), `${lang} ${code} ${r.id} ${n}`).toBe(false);
+      }
+    });
+
+    it("en：全部 368 鄉鎮的檔案頁文字沒有任何中日文字元", () => {
+      const ctx = ctxOf("en");
+      for (const code of Object.keys(file.towns)) for (const s of textOf(code, ctx)) expect(CJK.test(s), `en ${code}: ${s}`).toBe(false);
+    });
+
+    it("ja：5 個樣本鄉鎮（與全部鄉鎮）的檔案頁文字不含翻譯表裡的中文原文", () => {
+      const ctx = ctxOf("ja");
+      const zhKeys = (tables: Record<string, readonly [string, string]>[]) => tables.flatMap((t) => Object.entries(t).filter(([zh, p]) => !p[1].includes(zh)).map(([zh]) => zh));
+      const banned = [...zhKeys([MISSING_REASONS, NOTES, CROPS, COMPLAINT_TYPES]), "不適用", "來源無資料"];
+      // 先把句子裡的日文譯文（長的先）拿掉，剩下的才檢查中文原文（譯文本身可能含原文字，例：青大豆含「大豆」）
+      const ja = [MISSING_REASONS, NOTES, CROPS, COMPLAINT_TYPES].flatMap((t) => Object.values(t).map((p) => p[1])).sort((a, b) => b.length - a.length);
+      const strip = (str: string) => ja.reduce((acc, j) => acc.split(j).join("□"), str);
+      for (const code of Object.keys(file.towns)) for (const s of textOf(code, ctx)) { if (!banned.some((b) => s.includes(b))) continue; const rest = strip(s); for (const b of banned) expect(rest.includes(b), `ja ${code}: 「${s}」含中文原文「${b}」`).toBe(false); }
+      for (const code of Object.values(CODES)) expect(textOf(code, ctx).join("")).not.toMatch(/undefined|NaN|territory\.profile/);
+    }, 30000);
+
+    it("翻譯抽查：烏坵缺值原因、池上作物、中山陳情、蘭嶼原鄉註記", () => {
+      const row = (code: string, id: string, lang: "en" | "ja") => buildSections(file.towns[code]!, ctxOf(lang)).flatMap((s) => [...s.rows, ...s.more]).find((r) => r.id === id)!;
+      expect(row("09020060", "kwh_hh", "en").missing).toBe("Customer count withheld");
+      expect(row("09020060", "kwh_hh", "ja").missing).toBe("契約数が非公開");
+      expect(rowValueText(row("10014060", "crop_top", "en"))).toBe("Rice 89%");
+      expect(rowValueText(row("10014060", "crop_top", "ja"))).toBe("稲 89%");
+      expect(rowValueText(row("63000040", "complaint_top", "en"))).toBe("Noise 52%");
+      expect(row("10014160", "night_vs_reg", "en").notes.join("")).toContain("Indigenous mountain township (81%");
     });
   });
 
