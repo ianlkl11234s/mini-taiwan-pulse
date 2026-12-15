@@ -133,11 +133,11 @@ function removeAll(map: MapboxMap) {
 /** 鏡頭兩側讓出的寬度（左：地方輪廓面板，右：鄉鎮檔案）；手機改讓下方底部面板 */
 export interface CameraPadding { top: number; bottom: number; left: number; right: number }
 
-/** 把鏡頭帶到鄉鎮 bbox：縮放＝讓全境落在扣掉面板與切換列的可視區內（純函式 fitZoom）；中心用 offset 推到兩側面板之間的空地 */
+/** 把鏡頭帶到鄉鎮 bbox（fitZoom 以正北、正俯視算，所以同時把 bearing／pitch 歸零，否則旋轉或傾斜後縮放不吻合）：縮放＝讓全境落在扣掉面板與切換列的可視區內（純函式 fitZoom）；中心用 offset 推到兩側面板之間的空地 */
 export function flyToTown(map: MapboxMap, bbox: [number, number, number, number], padding: CameraPadding) {
   const c = map.getContainer();
   const zoom = cameraZoom(fitZoom(bbox, c.clientWidth, c.clientHeight, padding));
-  map.easeTo({ center: [(bbox[0] + bbox[2]) / 2, (bbox[1] + bbox[3]) / 2], zoom, offset: [(padding.left - padding.right) / 2, (padding.top - padding.bottom) / 2], duration: 900 });
+  map.easeTo({ center: [(bbox[0] + bbox[2]) / 2, (bbox[1] + bbox[3]) / 2], zoom, offset: [(padding.left - padding.right) / 2, (padding.top - padding.bottom) / 2], bearing: 0, pitch: 0, duration: 900 });
 }
 
 /**
