@@ -88,18 +88,31 @@ function Row({ row, t }: { row: ProfileRow; t: ReturnType<typeof useFeatureTheme
   const T = useTerritoryText();
   const na = row.value === null;
   const text = rowValueText(row);
+  const reason = na ? row.missing : null;
   return (
-    <div className="tp-row" role="group" aria-label={`${row.name}：${na ? T.uncovered : `${text}${row.rank ? `，${row.rank}` : ""}`}`}>
-      <span style={{ color: t.textMuted }}>{row.name}</span>
-      <span style={{ textAlign: "right", fontWeight: na ? FONT_WEIGHT.regular : FONT_WEIGHT.semibold, color: na ? t.textDim : t.textStrong, fontFamily: na ? FONT_CJK : FONT_DATA, fontVariantNumeric: "tabular-nums" }}>
-        {na ? T.uncovered : <>{row.value}{row.unit && <small style={{ fontFamily: FONT_CJK, fontWeight: FONT_WEIGHT.regular, color: t.textMuted, fontSize: FONT_SIZE.sm, marginLeft: row.tight ? 0 : 2 }}>{row.unit}</small>}</>}
-      </span>
-      {/* 位置橫條：固定欄寬（每列同起點同長度）；左低右高、中線是全台中位數；未涵蓋不畫位置 */}
-      <span aria-hidden className="tp-track" title={na ? undefined : T.profilePosTitle} style={{ background: t.bgStrong }}>
-        {!na && <><i className="tp-tick" style={{ background: t.border }} /><i className="tp-dot" style={{ left: `${(row.position ?? 0) * 100}%` }} /></>}
-      </span>
-      <span title={row.rankTitle ?? undefined} style={{ fontSize: FONT_SIZE.sm, color: t.textMuted, textAlign: "right", lineHeight: 1.25 }}>{na ? "" : row.rank}</span>
-    </div>
+    <>
+      <div className={`tp-row${reason ? " tp-row-na" : ""}`} role="group" aria-label={`${row.name}${row.year ? `（${row.year}）` : ""}：${na ? (reason ?? T.uncovered) : `${text}${row.rank ? `，${row.rank}` : ""}`}`}>
+        <span style={{ color: t.textMuted }} title={row.hint ?? undefined}>
+          {row.name}
+          {row.year && <small className="tp-year" style={{ color: t.textDim }}>{row.year}</small>}
+        </span>
+        {reason ? (
+          <span className="tp-reason" style={{ color: t.textDim }}>{reason}</span>
+        ) : (
+          <span className={row.bar ? undefined : "tp-val-wide"} style={{ textAlign: "right", fontWeight: na ? FONT_WEIGHT.regular : FONT_WEIGHT.semibold, color: na ? t.textDim : t.textStrong, fontFamily: na || !row.unit && /[^\d.,\-−±<%]/.test(row.value ?? "") ? FONT_CJK : FONT_DATA, fontVariantNumeric: "tabular-nums" }}>
+            {na ? T.uncovered : <>{row.value}{row.unit && <small style={{ fontFamily: FONT_CJK, fontWeight: FONT_WEIGHT.regular, color: t.textMuted, fontSize: FONT_SIZE.sm, marginLeft: row.tight ? 0 : 2 }}>{row.unit}</small>}</>}
+          </span>
+        )}
+        {/* 位置橫條：固定欄寬（每列同起點同長度）；左低右高、中線是全台中位數；未涵蓋與中性數字不畫位置 */}
+        {!reason && row.bar && (
+          <span aria-hidden className="tp-track" title={na ? undefined : T.profilePosTitle} style={{ background: t.bgStrong }}>
+            {!na && <><i className="tp-tick" style={{ background: t.border }} /><i className="tp-dot" style={{ left: `${(row.position ?? 0) * 100}%` }} /></>}
+          </span>
+        )}
+        {!reason && row.bar && <span title={row.rankTitle ?? undefined} style={{ fontSize: FONT_SIZE.sm, color: t.textMuted, textAlign: "right", lineHeight: 1.25 }}>{na ? "" : row.rank}</span>}
+      </div>
+      {row.notes.map((n) => <div key={n} className="tp-rownote" style={{ color: t.textDim }}>{n}</div>)}
+    </>
   );
 }
 

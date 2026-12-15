@@ -172,7 +172,12 @@ describe("鄉鎮檔案：列、名次、並列", () => {
     const seen = new Set<string>();
     for (const s of SECTION_DEFS) {
       expect(s.main.length, s.id).toBeLessThanOrEqual(MAIN_MAX);
-      for (const id of [...s.main, ...s.more]) { expect(SCHEMA.indicators[id], id).toBeDefined(); expect(seen.has(id), `重複 ${id}`).toBe(false); seen.add(id); }
+      const ASPECTS = ["commute_out", "unused_housing", "gfr", "solo_hh", "kwh_hh", "crop_top", "debris_red", "night_vs_reg", "weekend_ratio", "smr", "complaint_top", "turnout26"];
+      for (const id of [...s.main, ...s.more]) {
+        const base = id.split("#")[0]!; // key#n＝該題第 n 名項目
+        expect(!!SCHEMA.indicators[base] || ASPECTS.includes(base), id).toBe(true);
+        expect(seen.has(id), `重複 ${id}`).toBe(false); seen.add(id);
+      }
     }
   });
   it("整段沒有任何有值欄位就不顯示（尚未接資料的段落一律隱藏）", () => {
