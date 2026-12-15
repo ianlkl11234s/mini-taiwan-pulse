@@ -1,5 +1,5 @@
 {
-  "count": 42,
+  "count": 48,
   "gisLayers": {
     "eeAccommodation": {
       "layers": [
@@ -91,6 +91,25 @@
       ],
       "type": "eeDams"
     },
+    "eeFerriesOsm": {
+      "layers": [
+        "ee-ferries-osm-line"
+      ],
+      "type": "eeFerriesOsm"
+    },
+    "eeFerriesTimetable": {
+      "layers": [
+        "ee-ferries-timetable-line"
+      ],
+      "type": "eeFerriesTimetable"
+    },
+    "eeFireWaterPoints": {
+      "layers": [
+        "ee-fire-water-hydrants-circle",
+        "ee-fire-water-intakes-circle"
+      ],
+      "type": "eeFireWaterPoints"
+    },
     "eeFloodZones": {
       "layers": [
         "ee-flood-risk-fill"
@@ -150,6 +169,12 @@
       ],
       "type": "eeMires"
     },
+    "eeMonitoringStations": {
+      "layers": [
+        "ee-monitoring-stations-circle"
+      ],
+      "type": "eeMonitoringStations"
+    },
     "eeMonuments": {
       "layers": [
         "ee-monuments-circle"
@@ -161,6 +186,19 @@
         "ee-monuments-fill"
       ],
       "type": "eeMonuments"
+    },
+    "eeNatura2000": {
+      "layers": [
+        "ee-natura2000-bird-fill",
+        "ee-natura2000-habitat-fill"
+      ],
+      "type": "eeNatura2000"
+    },
+    "eeNavMarks": {
+      "layers": [
+        "ee-nav-marks-circle"
+      ],
+      "type": "eeNavMarks"
     },
     "eeOffshoreWind": {
       "layers": [
@@ -871,6 +909,112 @@
         "valueText": "1.0"
       }
     ],
+    "eeFerriesOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "國內航線（示意）16",
+            "value": "domestic"
+          },
+          {
+            "label": "通往境外的航線（整條保留）8",
+            "value": "cross"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "domestic",
+          "cross"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "eeFerriesTimetable": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "有公開時刻表的渡輪航線（示意）",
+            "value": "route"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "route"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      }
+    ],
+    "eeFireWaterPoints": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "消防栓（正常）17,165",
+            "value": "ok"
+          },
+          {
+            "label": "消防栓（來源標故障）318",
+            "value": "broken"
+          },
+          {
+            "label": "取水點（代碼 VVK）1,685",
+            "value": "vvk"
+          },
+          {
+            "label": "取水點（代碼 LVK）565",
+            "value": "lvk"
+          },
+          {
+            "label": "取水點（來源沒有代碼）16",
+            "value": "none"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "ok",
+          "broken",
+          "vvk",
+          "lvk",
+          "none"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "eeFloodZones": [
       {
         "label": "類別",
@@ -1186,6 +1330,49 @@
         "valueText": "0.85"
       }
     ],
+    "eeMonitoringStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "水文站（有水位或水溫）72",
+            "value": "hydro"
+          },
+          {
+            "label": "氣象站（只有氣象項目）32",
+            "value": "weather"
+          },
+          {
+            "label": "擷取時沒有任何數值 49",
+            "value": "none"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "hydro",
+          "weather",
+          "none"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "eeMonuments": [
       {
         "label": "類別",
@@ -1238,6 +1425,83 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "eeNatura2000": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "鳥類保護區（SPA）66",
+            "value": "bird"
+          },
+          {
+            "label": "棲地保護區（SAC）539",
+            "value": "habitat"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "bird",
+          "habitat"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      }
+    ],
+    "eeNavMarks": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "燈塔 55",
+            "value": "lighthouse"
+          },
+          {
+            "label": "燈標 243",
+            "value": "light_beacon"
+          },
+          {
+            "label": "日標 28",
+            "value": "day_mark"
+          },
+          {
+            "label": "浮標與浮筒 1,354",
+            "value": "float"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "lighthouse",
+          "light_beacon",
+          "day_mark",
+          "float"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
       },
       {
         "label": "大小 1.0",

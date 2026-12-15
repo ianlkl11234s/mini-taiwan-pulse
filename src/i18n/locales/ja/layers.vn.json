@@ -45,5 +45,8 @@
   "layer.vnTerrainHillshade": "陰影起伏（ベトナム）",
   "layer.vnTerrainRelief": "段彩標高（ベトナム）",
   "layer.vnLandslideSusceptibility": "土砂災害危険度 地域モデル（ベトナム）",
-  "layer.vnWdpca": "保護区 WDPCA・管理者限定（ベトナム）"
+  "layer.vnWdpca": "保護区 WDPCA・管理者限定（ベトナム）",
+  "layer.vnNavAids": "灯台・航路標識（OSM、ベトナム）",
+  "layer.vnFerryRoutes": "フェリー航路（OSM、ベトナム）",
+  "layer.vnAngiangCrops": "An Giang 作付区分（ベトナム）"
 }

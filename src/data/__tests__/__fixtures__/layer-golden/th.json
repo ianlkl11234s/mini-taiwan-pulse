@@ -1,5 +1,5 @@
 {
-  "count": 58,
+  "count": 65,
   "gisLayers": {
     "thAccommodation": {
       "layers": [
@@ -45,6 +45,12 @@
         "th-basin-main-fill"
       ],
       "type": "thBasins"
+    },
+    "thBathymetry": {
+      "layers": [
+        "th-bathymetry-line"
+      ],
+      "type": "thBathymetry"
     },
     "thCoastalChange": {
       "layers": [
@@ -102,6 +108,18 @@
         "th-farm-markets-circle"
       ],
       "type": "thFarmMarkets"
+    },
+    "thFerryRoutes": {
+      "layers": [
+        "th-ferry-routes-line"
+      ],
+      "type": "thFerryRoutes"
+    },
+    "thFioPlantations": {
+      "layers": [
+        "th-fio-plantations-fill"
+      ],
+      "type": "thFioPlantations"
     },
     "thFloodHistory": {
       "layers": [
@@ -180,6 +198,24 @@
         "th-landslide-safe-points-circle"
       ],
       "type": "thLandslideSafePoints"
+    },
+    "thLargeReservoirs": {
+      "layers": [
+        "th-large-reservoirs-circle"
+      ],
+      "type": "thLargeReservoirs"
+    },
+    "thLighthouses": {
+      "layers": [
+        "th-lighthouses-circle"
+      ],
+      "type": "thLighthouses"
+    },
+    "thLocalWetlands": {
+      "layers": [
+        "th-local-wetlands-circle"
+      ],
+      "type": "thLocalWetlands"
     },
     "thMajorRoads": {
       "layers": [
@@ -352,6 +388,12 @@
         "th-bus-stops-circle"
       ],
       "type": "thStations"
+    },
+    "thTrafficSensors": {
+      "layers": [
+        "th-traffic-sensors-circle"
+      ],
+      "type": "thTrafficSensors"
     },
     "thTransportHubs": {
       "layers": [
@@ -811,6 +853,55 @@
         "valueText": "0.45"
       }
     ],
+    "thBathymetry": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "0–2 公尺（1,271）",
+            "value": "d0"
+          },
+          {
+            "label": "2–5 公尺（837）",
+            "value": "d2"
+          },
+          {
+            "label": "5–10 公尺（937）",
+            "value": "d5"
+          },
+          {
+            "label": "10–20 公尺（1,178）",
+            "value": "d10"
+          },
+          {
+            "label": "20–30 公尺（748）",
+            "value": "d20"
+          },
+          {
+            "label": "30 公尺以上（686）",
+            "value": "d30"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "d0",
+          "d2",
+          "d5",
+          "d10",
+          "d20",
+          "d30"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
     "thCoastalChange": [
       {
         "label": "類別",
@@ -1200,6 +1291,54 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "thFerryRoutes": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "渡輪航線（383，示意線）",
+            "value": "route"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "route"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "thFioPlantations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "FIO 造林地邊界（229）",
+            "value": "plantation"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "plantation"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
       }
     ],
     "thFloodHistory": [
@@ -2010,6 +2149,192 @@
         "step": 0.05,
         "value": 0.8,
         "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "thLargeReservoirs": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "大型水庫（35）",
+            "value": "reservoir"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "reservoir"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "thLighthouses": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "燈塔（38）",
+            "value": "lighthouse"
+          },
+          {
+            "label": "航標燈（75）",
+            "value": "light"
+          },
+          {
+            "label": "浮標與標桿（29）",
+            "value": "mark"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "lighthouse",
+          "light",
+          "mark"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "thLocalWetlands": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "地方重要濕地點（36,408）",
+            "value": "wetland"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "wetland"
+        ]
+      },
+      {
+        "defaultValue": "batlow",
+        "label": "熱區顏色",
+        "options": [
+          {
+            "label": "岩漿",
+            "value": "magma"
+          },
+          {
+            "label": "翠綠",
+            "value": "viridis"
+          },
+          {
+            "label": "黃橙褐",
+            "value": "YlOrBr"
+          },
+          {
+            "label": "紫藍綠",
+            "value": "PuBuGn"
+          },
+          {
+            "label": "酒紅",
+            "value": "Burg"
+          },
+          {
+            "label": "流速",
+            "value": "speed"
+          },
+          {
+            "label": "巴特洛",
+            "value": "batlow"
+          },
+          {
+            "label": "藍紫",
+            "value": "BuPu"
+          },
+          {
+            "label": "畢爾包",
+            "value": "bilbao"
+          },
+          {
+            "label": "黃綠藍",
+            "value": "YlGnBu"
+          },
+          {
+            "label": "阿克頓",
+            "value": "acton"
+          },
+          {
+            "label": "東京",
+            "value": "tokyo"
+          },
+          {
+            "label": "火箭",
+            "value": "rocket"
+          },
+          {
+            "label": "紫藍",
+            "value": "PuBu"
+          },
+          {
+            "label": "圖爾庫",
+            "value": "turku"
+          },
+          {
+            "label": "色盲友善",
+            "value": "cividis"
+          },
+          {
+            "label": "奧斯陸",
+            "value": "oslo"
+          }
+        ],
+        "role": "heatmap",
+        "type": "palette",
+        "value": "batlow"
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
       },
       {
         "label": "大小 1.0",
@@ -3581,6 +3906,39 @@
         "step": 0.05,
         "value": 0.6,
         "valueText": "0.60"
+      }
+    ],
+    "thTrafficSensors": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "交通量偵測器位置（234）",
+            "value": "sensor"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "sensor"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "thTransportHubs": [

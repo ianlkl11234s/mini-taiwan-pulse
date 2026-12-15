@@ -5,7 +5,7 @@ import { paramDefault } from "../../data/layerParamsSpec";
 import { krGroupFilter, krStringProp } from "../../data/intlLayerShared";
 import { useHeatmapStyleSignature } from "../../state/layerPalette";
 import {
-  CA_AIRPORT_CLASSES, CA_AIRPORT_MAJOR_IDS, CA_AIRPORTS_SOURCE, CA_FALLBACK_COLOR, CA_HUB_MINOR_FROM_ZOOM, CA_PORT_MAJOR_IDS, CA_PORT_TYPES,
+  CA_AIRPORT_CLASSES, CA_AIRPORT_MAJOR_IDS, CA_AIRPORTS_SOURCE, CA_FALLBACK_COLOR, CA_HUB_MINOR_FROM_ZOOM, CA_PORT_MAJOR_IDS, CA_PORT_CLASSES,
   CA_RAIL_MINOR_FROM_ZOOM, CA_RAIL_SOURCE, CA_RAIL_STATION_TYPES, CA_RAIL_STATIONS_FROM_ZOOM, CA_RAIL_TRACK_CLASSES, CA_ROAD_CLASSES, CA_ROADS_SOURCE,
   CA_TRANSIT_COUNT, CA_TRANSIT_SOURCE, CA_TRANSIT_TYPES, type CaCat,
 } from "./caInfraTypes";
@@ -98,23 +98,23 @@ export function useCaTransitStopsLayer(mapRef: MapRef, visible: boolean, opacity
 
 // ─────────────────────────── 機場與港口（同檔兩個 tile layer） ───────────────────────────
 
-const HUBS_SOURCE: SourceSpec = { id: "ca-airports-ports", file: "ca_airports_ports.pmtiles", minzoom: 2, maxzoom: 12, attribution: CA_AIRPORTS_SOURCE.short, loading: "加拿大機場與港口載入中" };
+const HUBS_SOURCE: SourceSpec = { id: "ca-airports-ports", file: "ca_airports_ports_v2.pmtiles", minzoom: 2, maxzoom: 12, attribution: CA_AIRPORTS_SOURCE.short, loading: "加拿大機場與港口載入中" };
 export const caAirportClassFilter = (mask: number | undefined) => caCatFilter("source_class", CA_AIRPORT_CLASSES, mask);
-export const caPortTypeFilter = (mask: number | undefined) => caCatFilter("sub_type", CA_PORT_TYPES, mask);
+export const caPortTypeFilter = (mask: number | undefined) => caCatFilter("harbour_class", CA_PORT_CLASSES, mask);
 
 export function useCaAirportsPortsLayer(mapRef: MapRef, visible: boolean, opacity: number, scale: number, isDark: boolean, airportMask?: number, portMask?: number) {
   const def = opacityDefault("caAirportsPorts", 0.8);
   const af = caAirportClassFilter(airportMask);
   const pf = caPortTypeFilter(portMask);
   const airportMajor = inCats("source_class", CA_AIRPORT_CLASSES, CA_AIRPORT_MAJOR_IDS);
-  const portMajor = inCats("sub_type", CA_PORT_TYPES, CA_PORT_MAJOR_IDS);
+  const portMajor = inCats("harbour_class", CA_PORT_CLASSES, CA_PORT_MAJOR_IDS);
   const paint = (prop: string, cats: readonly CaCat[], tier: "M" | "S") => () => ({
     "circle-radius": pointRadius(tier, scale / scaleDefault("caAirportsPorts")), "circle-color": caCatColor(prop, cats),
     "circle-opacity": clamp01(opacity), ...pointStrokePaint(isDark, clamp01(opacity) / def),
   });
   useGbPmtilesLayers(mapRef, HUBS_SOURCE, visible, () => [
-    circleBuild({ id: CA_PORTS_MINOR_CIRCLE_ID, source: HUBS_SOURCE, sourceLayer: "ca_ports", minzoom: CA_HUB_MINOR_FROM_ZOOM, filter: caAllOf(["!", portMajor], pf), paint: paint("sub_type", CA_PORT_TYPES, "S") }),
-    circleBuild({ id: CA_PORTS_CIRCLE_ID, source: HUBS_SOURCE, sourceLayer: "ca_ports", minzoom: 2, filter: caAllOf(portMajor, pf), paint: paint("sub_type", CA_PORT_TYPES, "M") }),
+    circleBuild({ id: CA_PORTS_MINOR_CIRCLE_ID, source: HUBS_SOURCE, sourceLayer: "ca_ports", minzoom: CA_HUB_MINOR_FROM_ZOOM, filter: caAllOf(["!", portMajor], pf), paint: paint("harbour_class", CA_PORT_CLASSES, "S") }),
+    circleBuild({ id: CA_PORTS_CIRCLE_ID, source: HUBS_SOURCE, sourceLayer: "ca_ports", minzoom: 2, filter: caAllOf(portMajor, pf), paint: paint("harbour_class", CA_PORT_CLASSES, "M") }),
     circleBuild({ id: CA_AIRPORTS_MINOR_CIRCLE_ID, source: HUBS_SOURCE, sourceLayer: "ca_airports", minzoom: CA_HUB_MINOR_FROM_ZOOM, filter: caAllOf(["!", airportMajor], af), paint: paint("source_class", CA_AIRPORT_CLASSES, "S") }),
     circleBuild({ id: CA_AIRPORTS_CIRCLE_ID, source: HUBS_SOURCE, sourceLayer: "ca_airports", minzoom: 2, filter: caAllOf(airportMajor, af), paint: paint("source_class", CA_AIRPORT_CLASSES, "M") }),
   ], [opacity, scale, isDark, sig(af), sig(pf)]);

@@ -15,6 +15,8 @@ export const VN_DATA_KEYS = [
   "vnPostalServices", "vnPublicAmenities", "vnFinancialServices", "vnPlacesOfWorship",
   "vnParks", "vnProtectedAreasOdm",
   "vnAngiangAquaculture", "vnFieldBoundaries", "vnSoil", "vnFarmTracks", "vnCoalMines",
+  // 補洞（2026-12-15，規格在 vnFillSpecs.ts）
+  "vnNavAids", "vnFerryRoutes", "vnAngiangCrops",
 ] as const;
 export type VnDataKey = (typeof VN_DATA_KEYS)[number];
 
@@ -26,6 +28,7 @@ export type VnRasterKey = (typeof VN_RASTER_KEYS)[number];
 export const VN_LAYER_KEYS = [
   "vnAdminBoundaries",
   "vnAngiangAquaculture",
+  "vnAngiangCrops",
   "vnAngiangDemo",
   "vnBicycleRental",
   "vnBridges",
@@ -34,6 +37,7 @@ export const VN_LAYER_KEYS = [
   "vnDams",
   "vnEnvisoftStations",
   "vnFarmTracks",
+  "vnFerryRoutes",
   "vnFieldBoundaries",
   "vnFinancialServices",
   "vnFuelStations",
@@ -43,6 +47,7 @@ export const VN_LAYER_KEYS = [
   "vnLandslideSusceptibility",
   "vnMajorRoads",
   "vnNationalTouristAreas",
+  "vnNavAids",
   "vnOilGas",
   "vnParking",
   "vnParks",

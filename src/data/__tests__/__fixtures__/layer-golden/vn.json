@@ -1,5 +1,5 @@
 {
-  "count": 47,
+  "count": 50,
   "gisLayers": {
     "vnAdminBoundaries": {
       "layers": [
@@ -12,6 +12,12 @@
         "vn-angiang-aquaculture-fill"
       ],
       "type": "vnAngiangAquaculture"
+    },
+    "vnAngiangCrops": {
+      "layers": [
+        "vn-angiang-crops-fill"
+      ],
+      "type": "vnAngiangCrops"
     },
     "vnAngiangDemo": {
       "layers": [
@@ -64,6 +70,12 @@
       ],
       "type": "vnFarmTracks"
     },
+    "vnFerryRoutes": {
+      "layers": [
+        "vn-ferry-routes-line"
+      ],
+      "type": "vnFerryRoutes"
+    },
     "vnFieldBoundaries": {
       "layers": [
         "vn-field-boundaries-line",
@@ -114,6 +126,12 @@
         "vn-national-tourist-areas-circle"
       ],
       "type": "vnNationalTouristAreas"
+    },
+    "vnNavAids": {
+      "layers": [
+        "vn-nav-aids-circle"
+      ],
+      "type": "vnNavAids"
     },
     "vnOilGas": {
       "layers": [
@@ -335,6 +353,70 @@
           "NTTS_CA",
           "NTTS_BIEN",
           "NTTS_OTHER"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "vnAngiangCrops": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "多年生作物（果樹等）",
+            "value": "perennial"
+          },
+          {
+            "label": "三季稻",
+            "value": "rice3"
+          },
+          {
+            "label": "二季稻",
+            "value": "rice2"
+          },
+          {
+            "label": "一季稻",
+            "value": "rice1"
+          },
+          {
+            "label": "二季稻加旱作",
+            "value": "rice_upland"
+          },
+          {
+            "label": "腰果",
+            "value": "cashew"
+          },
+          {
+            "label": "胡椒",
+            "value": "pepper"
+          },
+          {
+            "label": "鳳梨",
+            "value": "pineapple"
+          },
+          {
+            "label": "其他（椰子加鳳梨、旱作）",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "perennial",
+          "rice3",
+          "rice2",
+          "rice1",
+          "rice_upland",
+          "cashew",
+          "pepper",
+          "pineapple",
+          "other"
         ]
       },
       {
@@ -723,6 +805,30 @@
         "valueText": "0.85"
       }
     ],
+    "vnFerryRoutes": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "渡輪航線（示意）",
+            "value": "route"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "route"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      }
+    ],
     "vnFieldBoundaries": [
       {
         "label": "類別",
@@ -1099,6 +1205,54 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "vnNavAids": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "燈塔",
+            "value": "lighthouse"
+          },
+          {
+            "label": "其他航標燈",
+            "value": "light"
+          },
+          {
+            "label": "燈樁（燈標）",
+            "value": "beacon"
+          },
+          {
+            "label": "浮標",
+            "value": "buoy"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "lighthouse",
+          "light",
+          "beacon",
+          "buoy"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
       },
       {
         "label": "大小 1.0",

@@ -2,6 +2,7 @@
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
 import type { GbLayerKey } from "./keys";
 import type { LayerSourceInfo } from "../../data/layerSourceInfo";
+import { GB_FILL_SOURCE_INFO } from "./gbFillLayers";
 
 export const GB_PACK_SOURCE_INFO = {
   gbAdminBoundaries: { org: "Office for National Statistics；Ordnance Survey", license: "Open Government Licence v3.0", url: "https://services1.arcgis.com/ESMARspQHYMw9BZ9/ArcGIS/rest/services/Local_Authority_Districts_May_2026_Boundaries_UK_BGC/FeatureServer", asOf: "2026-10-29", attribution: ["Source: Office for National Statistics licensed under the Open Government Licence v.3.0; Contains OS data © Crown copyright and database right 2026"], from: "popup" },
@@ -73,5 +74,6 @@ export const GB_PACK_SOURCE_INFO = {
   gbVisitorExperience: { org: "OpenStreetMap contributors", license: "ODbL 1.0", url: "https://www.openstreetmap.org/copyright", attribution: ["© OpenStreetMap contributors"], from: "popup" },
   gbWastePermits: { org: "Environment Agency；Scottish Environment Protection Agency；Natural Resources Wales；DAERA", license: "Open Government Licence v3.0；EA Conditional Licence（英格蘭，一年期，2026-10-29 起）", attribution: ["Contains Environment Agency information © Environment Agency and/or database right · © Scottish Environment Protection Agency · Contains public sector information licensed under the Open Government Licence v3.0 (DAERA / NIEA)"], from: "legend" },
   gbWoodland: { org: "Forestry Commission；Ordnance Survey", license: "Open Government Licence v3.0", url: "https://www.arcgis.com/home/item.html?id=2620d81bd55846b295d980020574e042", attribution: ["© Forestry Commission copyright. Contains Ordnance Survey data © Crown copyright and database right 2026.", "DAERA (OpenDataNI), Open Government Licence v3.0"], from: "popup" },
+  ...GB_FILL_SOURCE_INFO,
   // <codemod:append GB_PACK_SOURCE_INFO>
 } satisfies Partial<Record<GbLayerKey, LayerSourceInfo>>;

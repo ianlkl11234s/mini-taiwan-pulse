@@ -1,7 +1,7 @@
 // 愛沙尼亞國家包：hosts.tsx（2026-12-01；比照挪威國家包）。
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
 import type { LayerHookEntry } from "../../layers/layerHookRegistry";
-import { EeAccommodationHost, EeAdminBoundariesHost, EeBathingSitesHost, EeBridgesHost, EeBuildingsHost, EeBusStopsHost, EeCadastreHost, EeChurchesCemeteriesHost, EeContaminatedSitesHost, EeCultureHost, EeDamsHost, EeFloodZonesHost, EeFuelStationsHost, EeGroundwaterProtectionHost, EeHikingTrailsHost, EeHospitalsHost, EeKeyHabitatsHost, EeMainRoadsHost, EeMiresHost, EeMonumentsHost, EeOffshoreWindHost, EeParkingHost, EePoliceBorderHost, EePopulationHost, EePortsAirportsHost, EePostAtmHost, EePowerLinesHost, EeProtectedAreasHost, EeRailBalticaHost, EeRailwaysHost, EeRescueStationsHost, EeRmkVisitorHost, EeSchoolsHost, EeSheltersHost, EeSocialCareHost, EeSportsHost, EeSpringsKarstHost, EeTrafficAccidentsHost, EeWasteFacilitiesHost, EeWastewaterPlantsHost, EeWaterIntakesHost, EeWindTurbinesHost } from "./estoniaHosts";
+import { EeFireWaterPointsHost, EeMonitoringStationsHost, EeNatura2000Host, EeNavMarksHost, EeFerriesTimetableHost, EeFerriesOsmHost, EeAccommodationHost, EeAdminBoundariesHost, EeBathingSitesHost, EeBridgesHost, EeBuildingsHost, EeBusStopsHost, EeCadastreHost, EeChurchesCemeteriesHost, EeContaminatedSitesHost, EeCultureHost, EeDamsHost, EeFloodZonesHost, EeFuelStationsHost, EeGroundwaterProtectionHost, EeHikingTrailsHost, EeHospitalsHost, EeKeyHabitatsHost, EeMainRoadsHost, EeMiresHost, EeMonumentsHost, EeOffshoreWindHost, EeParkingHost, EePoliceBorderHost, EePopulationHost, EePortsAirportsHost, EePostAtmHost, EePowerLinesHost, EeProtectedAreasHost, EeRailBalticaHost, EeRailwaysHost, EeRescueStationsHost, EeRmkVisitorHost, EeSchoolsHost, EeSheltersHost, EeSocialCareHost, EeSportsHost, EeSpringsKarstHost, EeTrafficAccidentsHost, EeWasteFacilitiesHost, EeWastewaterPlantsHost, EeWaterIntakesHost, EeWindTurbinesHost } from "./estoniaHosts";
 
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("EE", n)。 */
 export const EE_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry[]>> = {
@@ -49,6 +49,12 @@ export const EE_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry
   { id: "useEeProtectedAreasLayer", keys: ["eeProtectedAreas"], Host: EeProtectedAreasHost },
   { id: "useEeKeyHabitatsLayer", keys: ["eeKeyHabitats"], Host: EeKeyHabitatsHost },
   { id: "useEeMiresLayer", keys: ["eeMires"], Host: EeMiresHost },
+  { id: "useEeFireWaterPointsLayer", keys: ["eeFireWaterPoints"], Host: EeFireWaterPointsHost },
+  { id: "useEeMonitoringStationsLayer", keys: ["eeMonitoringStations"], Host: EeMonitoringStationsHost },
+  { id: "useEeNatura2000Layer", keys: ["eeNatura2000"], Host: EeNatura2000Host },
+  { id: "useEeNavMarksLayer", keys: ["eeNavMarks"], Host: EeNavMarksHost },
+  { id: "useEeFerriesTimetableLayer", keys: ["eeFerriesTimetable"], Host: EeFerriesTimetableHost },
+  { id: "useEeFerriesOsmLayer", keys: ["eeFerriesOsm"], Host: EeFerriesOsmHost },
   ],
   // <codemod:append EE_PACK_HOST_SLOTS>
 };

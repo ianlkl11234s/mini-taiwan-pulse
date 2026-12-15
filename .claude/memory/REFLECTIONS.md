@@ -2670,3 +2670,42 @@ DATA_SCOPE（12 assets＋coverage＋privacy boundary）／PRINCIPLES（wrap-up v
 
 - INCIDENTS 2026-12-11、BACKLOG FIRE119-1 註記、本段；PROJECTS 已在 #1457、#1459 更新。
 
+## 2026-12-14 週清理、Codex 修正合併與部署
+
+### What worked
+
+- 疊了幾支舊分支的 PR，先在臨時 worktree 全部試合並跑一次全套測試，再依序合併；後面 4 支因此沒有再讓 main 變紅。
+- 新聞標註先用正式環境同樣的請求對切實測，找到真正被擋的 3 則再動手改，沒有停在「大概是內容審查」的推測。
+- 部署後去翻每輪存檔比對部署前後，確認新聞標註失敗在部署前就有。
+
+### What didn't
+
+- #1436 合併前沒看 CHANGELOG 條目落在哪一段，落進已發布的 v2.60.1，develop 紅燈。
+- 解衝突的迴圈用 `for f in $U`，zsh 不會依換行拆開變數，兩個檔名被當成一個，衝突標記進了 gis-agent-system master（#147 修掉）。
+- HiCloud 換檔時送出空檔（見 INCIDENTS）。
+
+### Next-time rules
+
+- 合併別人的舊分支前先跑 `npm run check:changelog`；PR 綠燈只代表它自己的基底。
+- 自動解衝突後、commit 前，一律 `git grep -nE '^(<<<<<<<|>>>>>>>)'` 確認為空。
+- 遠端換檔要有三道：來源檔非空、換檔後雜湊與 git 相符、看到下一輪真實排程成功。
+
+### Memory output
+
+- PROJECTS（國道首輪檢查、ASSET-3 結案）、BACKLOG（COL-VM-1、DEP-2、SEC-16）、INCIDENTS 2026-12-14、本段。
+
+## 2026-12-14 地方輪廓：兩題、鄉鎮檔案、改名、v2.63.0
+
+- 範圍：analytics #582（q7 老人照顧床位、q8 公共運輸服務、16_town_profile）；mini #1478（鄉鎮檔案、改名、版面 B）、#1479／#1481（v2.63.0）。9 個資料檔先上 S3、R2，再合併、發版；正式站用真滑鼠座標開中山、埔里（桌機與手機寬度）通過。沒有實體手機測試。
+- 站主糾正兩次：「上面的部分點不到」（先前只用鍵盤驗）、「為何中山區土石流是第一」（低值排前的指標只寫名次、沒寫方向）。
+
+### Lessons
+
+- 名次要讓人不看說明就知道是高還是低；大量同值的 0 不給名次。使用者質疑數字時，顯示方式與來源口徑兩邊都查：中山區確實有 1 條潛勢溪流，只是沒劃設影響範圍。
+- `describe.skipIf` 的函式本體仍會執行，讀 gitignored 資料檔要各自判斷；推 PR 前把資料夾暫時移開跑一次，等於模擬 CI。
+- 版面檢查腳本要核對開到的是哪個鄉鎮，並用 Read 看截圖：手機案例曾開錯鄉鎮仍回 PASS（`scripts/qa/tp_layout_check.py` 已加核對）。
+- 災害用 200 m 格，500 m 會把小崩塌平均掉（池上 18 格變 1 格）。
+
+### Memory output
+
+- BACKLOG TERR-1 更新、TERR-12 新增；PROJECTS 地方輪廓列日期；STATUS 發版結果；本段。

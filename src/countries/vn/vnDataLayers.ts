@@ -10,6 +10,7 @@
  */
 import type { VnDataKey } from "./keys";
 import { VN_WAVE_SPECS } from "./vnWavesLayers";
+import { VN_FILL_SPECS } from "./vnFillSpecs";
 import type { L3, PhCat, PhCatGetter, PhField, PhLayerSpec, PhNote, PhPart, PhSizeBands } from "../../data/intlLayerShared";
 
 export type { L3 } from "../../data/intlLayerShared";
@@ -502,6 +503,8 @@ export const VN_DATA_SPECS: readonly VnLayerSpec[] = [
   },
   // 觀光波與第 2–7 波（2026-11-17）：規格在 vnWavesLayers.ts
   ...VN_WAVE_SPECS,
+  // 補洞（2026-12-15）：規格在 vnFillSpecs.ts
+  ...VN_FILL_SPECS,
 ];
 
 export const VN_SPEC_BY_KEY: Readonly<Record<VnDataKey, VnLayerSpec>> = Object.fromEntries(VN_DATA_SPECS.map((s) => [s.key, s])) as Record<VnDataKey, VnLayerSpec>;

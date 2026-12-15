@@ -45,5 +45,8 @@
   "layer.vnTerrainHillshade": "Hillshade (Vietnam)",
   "layer.vnTerrainRelief": "Elevation Tint (Vietnam)",
   "layer.vnLandslideSusceptibility": "Landslide Susceptibility, regional model (Vietnam)",
-  "layer.vnWdpca": "Protected Areas, WDPCA, owner only (Vietnam)"
+  "layer.vnWdpca": "Protected Areas, WDPCA, owner only (Vietnam)",
+  "layer.vnNavAids": "Lighthouses & Navigation Aids (OSM, Vietnam)",
+  "layer.vnFerryRoutes": "Ferry Routes (OSM, Vietnam)",
+  "layer.vnAngiangCrops": "An Giang Cropping Zones (Vietnam)"
 }

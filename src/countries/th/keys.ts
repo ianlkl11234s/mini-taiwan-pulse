@@ -15,6 +15,8 @@ export const TH_DATA_KEYS = [
   // 第 8–9 波（2026-11-23）
   "thAirQualityStations", "thWeatherStations", "thMarineHabitats", "thMarineProtectedAreas", "thSeaLevelStations", "thCoastalChange",
   "thSportsVenues", "thParks", "thFactories", "thFarmMarkets", "thCrops", "thVeterinary",
+  // 補洞（2026-12-15，規格在 thFillSpecs.ts）
+  "thLocalWetlands", "thLargeReservoirs", "thTrafficSensors", "thFioPlantations", "thBathymetry", "thLighthouses", "thFerryRoutes",
 ] as const;
 export type ThDataKey = (typeof TH_DATA_KEYS)[number];
 
@@ -30,6 +32,7 @@ export const TH_LAYER_KEYS = [
   "thArtsEvents",
   "thBanks",
   "thBasins",
+  "thBathymetry",
   "thCoastalChange",
   "thCrops",
   "thEec",
@@ -38,6 +41,8 @@ export const TH_LAYER_KEYS = [
   "thExperiences",
   "thFactories",
   "thFarmMarkets",
+  "thFerryRoutes",
+  "thFioPlantations",
   "thFloodHistory",
   "thFootbridges",
   "thForestParks",
@@ -50,6 +55,9 @@ export const TH_LAYER_KEYS = [
   "thKindergartens",
   "thLandfills",
   "thLandslideSafePoints",
+  "thLargeReservoirs",
+  "thLighthouses",
+  "thLocalWetlands",
   "thMajorRoads",
   "thMarineHabitats",
   "thMarineProtectedAreas",
@@ -79,6 +87,7 @@ export const TH_LAYER_KEYS = [
   "thStations",
   "thTerrainHillshade",
   "thTerrainRelief",
+  "thTrafficSensors",
   "thTransportHubs",
   "thVeterinary",
   "thWeatherStations",
