@@ -317,7 +317,7 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
   const rowWithSpark = (r: ProfileRow) => (
     <Fragment key={r.id}>
       <Row row={r} t={palette} />
-      {r.spark && profileCode && <VitalSpark kind={r.spark} name={r.name} code={profileCode} theme={palette} isDark={isDark} lang={lang} fmtValue={(v) => `${fmt1(v)}‰`} />}
+      {r.spark && profileCode && <VitalSpark kind={r.spark} last={r.sparkLast} name={r.name} code={profileCode} theme={palette} isDark={isDark} lang={lang} fmtValue={(v) => `${fmt1(v)}‰`} />}
     </Fragment>
   );
   const blockView = (b: BlockModel) => profileCode ? <BlockView key={b.id} block={b} code={profileCode} theme={palette} isDark={isDark} lang={lang} fmt={fmt1} fmtMoney={fmtMoney} /> : null;

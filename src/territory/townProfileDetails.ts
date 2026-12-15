@@ -85,7 +85,7 @@ export function stackModel(id: StackId, d: TownDetail | null, labels: TownDetail
   else if (id === "edu") pct = d?.edu?.pct ?? null;
   else pct = d?.industry?.pct ?? null;
   if (!pct) return null;
-  const segs = STACK_ORDER[id].flatMap((k) => (typeof pct![k] === "number" ? [{ key: k, label: labelOf(labels, id, k, lang), pct: pct![k] as number }] : []));
+  const segs = STACK_ORDER[id].flatMap((k) => (typeof pct![k] === "number" && pct![k]! > 0 ? [{ key: k, label: labelOf(labels, id, k, lang), pct: pct![k] as number }] : []));
   return segs.length ? segs : null;
 }
 

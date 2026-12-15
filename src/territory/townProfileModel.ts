@@ -185,6 +185,8 @@ export interface ProfileRow {
   hint: string | null;
   /** 這一列下方要接年序列小圖（出生率、死亡率）；圖要等圖表資料載入 */
   spark?: "birth_rate" | "death_rate";
+  /** 年序列最後一年的值＝這一列的主值（圖表檔存兩位小數，進位會和主值差 0.1；圖上最後一點改用主值，兩處同數字） */
+  sparkLast?: number;
 }
 /** 英文金額：資料單位是萬元（／坪），英文介面寫 NT$400k／NT$1.2M，不寫「×NT$10k」 */
 export function enMoney(t: T, fmt: Fmt, v: number, perPing: boolean): string {
@@ -196,7 +198,7 @@ const NO_EXTRA = { year: null, missing: null, notes: [] as string[], bar: true, 
 export function buildRow(id: string, town: TownProfile, ctx: ProfileCtx, short = false): ProfileRow {
   if (ctx.schema.aspects?.[id.split("#")[0]!]) {
     const r = buildAspectRow(id, town, ctx, short);
-    return r.value !== null && (id === "birth_rate" || id === "death_rate") ? { ...r, spark: id } : r;
+    return r.value !== null && (id === "birth_rate" || id === "death_rate") ? { ...r, spark: id, sparkLast: town.asp?.[id]?.v ?? undefined } : r;
   }
   const def = ctx.schema.indicators[id];
   const name = (short || id === "growth" ? shortName(ctx.t, id) : null)
@@ -466,7 +468,7 @@ export function buildSections(town: TownProfile, ctx: ProfileCtx): SectionModel[
   for (const def of SECTION_DEFS) {
     const { id } = def;
     const rows = def.main.map((k) => buildRow(k, town, ctx));
-    const more = def.more.map((k) => buildRow(k, town, ctx)).filter((r) => r.value !== null); // 展開的項目沒值就不列
+    const more = def.more.map((k) => buildRow(k, town, ctx)).filter((r) => r.value !== null || (r.missing !== null && !r.id.includes("#"))); // 展開的項目沒值就不列；但有缺值原因的題（在家過世）要列出原因
     const mk = (ids: readonly BlockId[] | undefined) => (ids ?? []).flatMap((b) => { const m = buildBlock(b, town, ctx); return m ? [m] : []; });
     const blocks = mk(def.blocks?.main), moreBlocks = mk(def.blocks?.more);
     const intro = sectionIntro(id, town, ctx);

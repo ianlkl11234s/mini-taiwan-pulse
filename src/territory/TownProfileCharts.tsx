@@ -16,7 +16,7 @@ import {
 import type { BlockModel } from "./townProfileModel";
 
 // ── 載入：進到畫面才抓，模組層快取（失敗可重試）─────────────────────
-type DetailsState = { status: "idle" | "loading" } | { status: "ready"; data: TownDetailsFile } | { status: "error" };
+export type DetailsState = { status: "idle" | "loading" } | { status: "ready"; data: TownDetailsFile } | { status: "error" };
 
 function useTownDetails(active: boolean, label: string): { state: DetailsState; retry: () => void } {
   const [state, setState] = useState<DetailsState>({ status: "idle" });
@@ -49,23 +49,25 @@ function useSeen(): [React.RefObject<HTMLDivElement | null>, boolean] {
   return [ref, seen];
 }
 
-/** 圖表位置：進到畫面才載入圖表資料；載入中、失敗、這個鄉鎮沒有資料各有文字 */
+/** 載入狀態 → 畫面：載入中有提示、失敗寫錯誤並可重試（絕不畫成 0）、完成才畫圖 */
+export function DetailView({ state, retry, code, theme, isDark, children }: { state: DetailsState; retry: () => void; code: string; theme: FeaturePalette; isDark: boolean; children: (d: TownDetail | null, file: TownDetailsFile) => ReactNode }) {
+  const T = useTerritoryText();
+  const err = isDark ? COLORS.statusErr : LIGHT.statusErr;
+  return state.status === "error" ? (
+    <div role="alert" className="tp-detail-msg" style={{ color: err }}>
+      {T.profileDetailFailed}
+      <button type="button" className="territory-btn tp-layer" onClick={retry}>{T.profileRetry}</button>
+    </div>
+  ) : state.status === "ready" ? <>{children(detailOf(state.data, code), state.data)}</>
+    : <div role="status" className="tp-detail-msg" style={{ color: theme.textDim }}>{T.profileDetailLoading}</div>;
+}
+
+/** 圖表位置：進到畫面才載入圖表資料 */
 export function DetailSlot({ code, theme, isDark, children }: { code: string; theme: FeaturePalette; isDark: boolean; children: (d: TownDetail | null, file: TownDetailsFile) => ReactNode }) {
   const T = useTerritoryText();
   const [ref, seen] = useSeen();
   const { state, retry } = useTownDetails(seen, T.profileDetailLoadingLabel);
-  const err = isDark ? COLORS.statusErr : LIGHT.statusErr;
-  return (
-    <div ref={ref} className="tp-detail">
-      {state.status === "error" ? (
-        <div role="alert" className="tp-detail-msg" style={{ color: err }}>
-          {T.profileDetailFailed}
-          <button type="button" className="territory-btn tp-layer" onClick={retry}>{T.profileRetry}</button>
-        </div>
-      ) : state.status === "ready" ? children(detailOf(state.data, code), state.data)
-        : <div role="status" className="tp-detail-msg" style={{ color: theme.textDim }}>{T.profileDetailLoading}</div>}
-    </div>
-  );
+  return <div ref={ref} className="tp-detail"><DetailView state={state} retry={retry} code={code} theme={theme} isDark={isDark}>{children}</DetailView></div>;
 }
 
 // ── 圖 ────────────────────────────────────────────────────────────
@@ -176,11 +178,18 @@ export function BlockView({ block, code, theme, isDark, lang, fmt, fmtMoney }: {
   );
 }
 
+/** 最後一年改用列上的主值（同一年同一個數字）；差超過 0.06 就不動，免得蓋掉真正的差異 */
+const withLast = (v: (number | null)[] | undefined, last: number | undefined): (number | null)[] | undefined => {
+  if (!v || last === undefined || v.length === 0) return v;
+  const e = v[v.length - 1];
+  return e !== null && e !== undefined && Math.abs(e - last) <= 0.06 ? [...v.slice(0, -1), last] : v;
+};
+
 /** 出生率、死亡率列下的年序列 */
-export function VitalSpark({ kind, name, code, theme, isDark, lang, fmtValue }: { kind: "birth_rate" | "death_rate"; name: string; code: string; theme: FeaturePalette; isDark: boolean; lang: TerritoryLang; fmtValue: (v: number) => string }) {
+export function VitalSpark({ kind, last, name, code, theme, isDark, lang, fmtValue }: { kind: "birth_rate" | "death_rate"; last?: number; name: string; code: string; theme: FeaturePalette; isDark: boolean; lang: TerritoryLang; fmtValue: (v: number) => string }) {
   return (
     <DetailSlot code={code} theme={theme} isDark={isDark}>
-      {(d) => <SparkChart years={d?.vital?.years} values={d?.vital?.[kind]} name={name} lang={lang} theme={theme} isDark={isDark} fmtValue={fmtValue} />}
+      {(d) => <SparkChart years={d?.vital?.years} values={withLast(d?.vital?.[kind], last)} name={name} lang={lang} theme={theme} isDark={isDark} fmtValue={fmtValue} />}
     </DetailSlot>
   );
 }

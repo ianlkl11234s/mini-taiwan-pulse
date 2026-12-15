@@ -137,9 +137,9 @@
 .tp-legend-inline i, .tp-stack-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; }
 .tp-stack { display: flex; width: 100%; height: 10px; border-radius: var(--radius-pill); overflow: hidden; gap: 1px; }
 .tp-stack > i { display: block; min-width: 1px; }
-.tp-stack-legend { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px var(--space-lg); font-size: var(--font-sm); line-height: 1.4; }
+.tp-stack-legend { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1px var(--space-lg); font-size: var(--font-sm); line-height: 1.4; }
 .tp-stack-legend li { display: flex; align-items: baseline; min-width: 0; }
-.tp-stack-legend b { margin-left: auto; padding-left: var(--space-sm); }
+.tp-stack-legend b { padding-left: var(--space-sm); }
 .tp-svg-spark { display: block; width: 150px; height: 36px; }
 .tp-spark { display: flex; align-items: center; gap: var(--space-md); }
 .tp-spark-ends { display: flex; flex-direction: column; gap: 1px; font-size: var(--font-sm) !important; }

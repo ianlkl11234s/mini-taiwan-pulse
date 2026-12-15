@@ -15,7 +15,7 @@
 """
 import argparse, json, subprocess, sys, time
 
-TOWNS = {"松山": ("松山區", 121.5775, 25.0500, 12.5), "埔里": ("埔里鎮", 120.9670, 23.9640, 11), "萬榮": ("萬榮鄉", 121.3300, 23.7000, 10), "池上": ("池上鄉", 121.2200, 23.1200, 11), "中山": ("中山區", 121.5330, 25.0640, 13), "蘭嶼": ("蘭嶼鄉", 121.5450, 22.0300, 11.5)}
+TOWNS = {"松山": ("松山區", 121.5775, 25.0500, 12.5), "埔里": ("埔里鎮", 120.9670, 23.9640, 11), "萬榮": ("萬榮鄉", 121.3300, 23.7000, 10), "池上": ("池上鄉", 121.2200, 23.1200, 11), "中山": ("中山區", 121.5330, 25.0640, 13), "蘭嶼": ("蘭嶼鄉", 121.5450, 22.0300, 11.5), "阿里山": ("阿里山鄉", 120.8000, 23.5100, 10)}
 ARGS = "--enable-unsafe-swiftshader,--use-gl=angle,--use-angle=swiftshader,--ignore-gpu-blocklist,--enable-webgl"
 ap = argparse.ArgumentParser()
 ap.add_argument("--url", default="http://localhost:3731")
@@ -27,6 +27,7 @@ ap.add_argument("--light", action="store_true", help="淺色底圖")
 ap.add_argument("--shots", default="", help="截圖資料夾（空＝不截圖）")
 ap.add_argument("--env", action="store_true", help="另截一張捲到「環境與災害」段的圖")
 ap.add_argument("--bottom", action="store_true", help="另截一張檔案捲到底的圖")
+ap.add_argument("--focus", default="", help="逗號分隔的段落 id（如 population,work）：展開該段的收合、捲到上緣、等圖表載入後截圖，並檢查圖表有畫出、沒有載入失敗")
 ap.add_argument("--sections", action="store_true", help="章節跳轉：真滑鼠點章節列的「環境與災害」，驗證該段捲到上緣；桌機另分段捲動截圖（每張一頁高）")
 ap.add_argument("--selftest", action="store_true", help="自我檢驗：故意把 body 右內距加大 150px，應該偵測到文字超出（應出現 FAIL）")
 ap.add_argument("--profiles", default="public/geo/h3_territory/town_profiles_20261216.json")
@@ -186,6 +187,16 @@ def main():
             if opt.bottom:
                 ev("(()=>{const b=document.querySelector('.tp-body')||document.querySelector('.territory-profile');b.scrollTo({top:1e5});return 1})()"); time.sleep(1.5); shot(f"{tag}_下半")
                 ev("(()=>{const b=document.querySelector('.tp-body');b&&b.scrollTo({top:0});return 1})()")
+            if opt.focus:
+                for sid in opt.focus.split(","):
+                    ev("(()=>{const e=document.getElementById('tp-s-%s');if(e)e.querySelectorAll('button[aria-expanded=false]').forEach(b=>b.click());return !!e})()" % sid); time.sleep(0.8)
+                    ev("(()=>{const e=document.getElementById('tp-s-%s');if(!e)return 0;e.scrollIntoView({block:'start'});return 1})()" % sid); time.sleep(3.0)
+                    st = ev("(()=>{const e=document.getElementById('tp-s-%s');if(!e)return null;return {svg:e.querySelectorAll('.tp-block svg, .tp-spark svg, .tp-stack').length,err:e.querySelectorAll('[role=alert]').length,loading:e.querySelectorAll('.tp-detail [role=status]').length}})()" % sid)
+                    flow.append(f"圖表{sid}:{st}")
+                    if not isinstance(st, dict) or st.get("err") or st.get("loading"): probs.append(f"圖表{sid} 載入異常 {st}")
+                    shot(f"{tag}_{sid}")
+                    ev("(()=>{const b=document.querySelector('.tp-body');const e=document.getElementById('tp-s-%s');if(!b||!e)return 0;(innerWidth<768?window:b).scrollBy({top:Math.round((innerWidth<768?innerHeight:b.clientHeight)*0.75)});return 1})()" % sid); time.sleep(1.2)
+                    shot(f"{tag}_{sid}_下")
             if opt.sections:
                 ev("(()=>{const b=document.querySelector('.tp-body');b&&b.scrollTo({top:0});return 1})()")
                 navs = ev("[...document.querySelectorAll('[data-tp^=nav-]')].map(b=>b.dataset.tp).join(',')")
