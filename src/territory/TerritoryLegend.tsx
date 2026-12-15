@@ -46,7 +46,7 @@ function TerritoryLegend({ attr, isDark, level, fixed, cardOpen }: { attr: Terri
   const T = useTerritoryText();
   const isGridLevel = typeof level === "number";
   const scale = useMemo(() => buildColorScale(attr, isDark, isGridLevel ? "grid" : level), [attr, isDark, isGridLevel, level]);
-  const cov0 = coverageText(attr, T.allExcept);
+  const cov0 = coverageText(attr, T.allExcept, lang);
   // 涵蓋說明是資料裡的中文字串：非中文介面若整句只有中文（英文：含漢字；日文：沒有假名）就不顯示
   const cov = cov0 && (lang === "zh-TW" || (lang === "en" ? !/[\u3400-\u9fff]/.test(cov0) : /[\u3040-\u30ff]/.test(cov0))) ? cov0 : null;
   const fraction = isFraction(attr);

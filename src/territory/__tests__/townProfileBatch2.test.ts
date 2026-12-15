@@ -16,8 +16,8 @@ import { loadTownDetails, pyramidModel, resetTownDetailsCache, sparkModel, stack
 import { rowsOf, buildSections, rowValueText, type ProfileCtx, type TownProfilesFile } from "../townProfileModel";
 
 const root = join(__dirname, "..", "..", "..");
-const PROFILES = join(root, "public/geo/h3_territory/town_profiles_20261220.json");
-const DETAILS = join(root, "public/geo/h3_territory/town_details_20261220.json");
+const PROFILES = join(root, "public/geo/h3_territory/town_profiles_20261221.json");
+const DETAILS = join(root, "public/geo/h3_territory/town_details_20261221.json");
 const load = (lang: string): Record<string, string> => JSON.parse(readFileSync(join(root, "src/i18n/locales", lang, "territory.json"), "utf8"));
 const INTL = { "zh-TW": "zh-TW", en: "en-US", ja: "ja-JP" } as const;
 const CJK = /[　-〿㐀-鿿豈-﫿＀-￯]/;
@@ -34,7 +34,7 @@ describe("鄉鎮檔案圖表資料：載入", () => {
     await expect(loadTownDetails("x")).resolves.toBeTruthy();
     await loadTownDetails("x");
     expect(fetchMock).toHaveBeenCalledTimes(2);
-    expect(String(fetchMock.mock.calls[0]![0])).toContain("town_details_20261220.json");
+    expect(String(fetchMock.mock.calls[0]![0])).toContain("town_details_20261221.json");
   });
   it("HTTP 錯誤與契約不符都算失敗", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, status: 404, json: async () => ({}) }));

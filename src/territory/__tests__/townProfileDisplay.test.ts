@@ -14,7 +14,7 @@ import { COMPLAINT_TYPES, CROPS, MISSING_REASONS, NOTES } from "../townProfileGl
 import { rowsOf, buildSections, hiLoRows, leadSentence, rowValueText, similarTowns, townTitle, type ProfileCtx, type TownProfilesFile } from "../townProfileModel";
 
 const root = join(__dirname, "..", "..", "..");
-const DATA = join(root, "public/geo/h3_territory/town_profiles_20261220.json");
+const DATA = join(root, "public/geo/h3_territory/town_profiles_20261221.json");
 const load = (lang: string): Record<string, string> => JSON.parse(readFileSync(join(root, "src/i18n/locales", lang, "territory.json"), "utf8"));
 const INTL = { "zh-TW": "zh-TW", en: "en-US", ja: "ja-JP" } as const;
 const CODES = { 臺北中山: "63000040", 埔里: "10008020", 烏坵: "09020060", 瑪家: "10013280", 池上: "10014060" };
@@ -102,7 +102,7 @@ describe.skipIf(!HAS_DATA)("鄉鎮檔案：十一段改版前後的顯示值", (
       expect(rowValueText(r)).toBe("稻 89%");
       expect(r.rank).toBeNull();
       const sec = buildSections(file.towns["10014060"]!, mk()).find((s) => s.id === "agri")!;
-      expect(sec.rows.map((x) => x.id)).toEqual(["farmland", "crop_top", "soil_top", "aqua_land"]);
+      expect(sec.rows.map((x) => x.id)).toEqual(["farmland", "crop_top", "soil_top", "aqua_land", "rice_share", "chicken_pp"]);
       expect(sec.more.filter((x) => x.id.startsWith("crop_top#")).map((x) => rowValueText(x))).toEqual(["梅", "檳榔"]);
     });
     it("中山標準化死亡比：只有數字與「全國＝100」，沒有名次與橫條", () => {

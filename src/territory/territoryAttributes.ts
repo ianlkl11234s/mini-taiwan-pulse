@@ -11,6 +11,7 @@ import { withLoading } from "../lib/loadingRegistry";
 import { STATISTICS_SEQUENTIAL_SCHEMES, statisticsVisualColors } from "../data/statisticsVisuals";
 import { resampleRamp } from "../map/palettes";
 import { categoricalColor, categoricalNeutral } from "../map/mapStyleScale";
+import { ATTR_TEXT_I18N } from "./attrNoteTranslations";
 import { TERRITORY_LOADING_LABEL } from "./territoryText";
 
 // 一對資產一起換版（S3／R2 只寫不覆蓋）：資料重產時兩個檔名的日期一起改
@@ -932,13 +933,15 @@ export function zoomHint(attr: TerritoryAttribute, level: number | string, fixed
 }
 
 /**
- * 介面語系的說明（面板 title、卡片提示）：英日文有 formula_en／formula_ja 就只用它（level_notes 只有中文）；
- * 中文照舊 levelNote＋levelFormula。
+ * 介面語系的說明（面板 title、卡片提示）：英日文優先用 formula_en／formula_ja；沒有就逐句查 ATTR_TEXT_I18N
+ * （levelNote、levelFormula 的中文原句 → 英日譯），查不到的句子不顯示（絕不在英日文介面露出中文）。中文照舊 levelNote＋levelFormula。
  */
 export function attrHint(attr: TerritoryAttribute, level: number | string, lang: TerritoryLang): string | undefined {
   const translated = lang === "en" ? attr.formula_en : lang === "ja" ? attr.formula_ja : undefined;
   if (translated) return translated;
-  return [levelNote(attr, level), levelFormula(attr, level)].filter(Boolean).join("\n") || undefined;
+  const parts = [levelNote(attr, level), levelFormula(attr, level)].filter((p): p is string => !!p);
+  if (lang === "zh-TW") return parts.join("\n") || undefined;
+  return parts.map((p) => ATTR_TEXT_I18N[p]?.[lang]).filter(Boolean).join("\n") || undefined;
 }
 /** 卡片說明文字（狀態大類）：formula 依語系 */
 export function attrFormula(attr: TerritoryAttribute, lang: TerritoryLang): string | undefined {
@@ -1030,16 +1033,56 @@ export function categoryLabel(attr: TerritoryAttribute, raw: unknown): string {
 const ALL_COUNTIES = ["臺北市", "新北市", "桃園市", "臺中市", "臺南市", "高雄市", "基隆市", "新竹市", "嘉義市", "新竹縣", "苗栗縣", "彰化縣", "南投縣", "雲林縣", "嘉義縣", "屏東縣", "宜蘭縣", "花蓮縣", "臺東縣", "澎湖縣", "金門縣", "連江縣"];
 
 /** 涵蓋範圍白話：全台→null；縣市清單多於一半→「全台（不含 X）」（allExcept 由介面字提供）；說明文字照原文 */
-export function coverageText(attr: TerritoryAttribute, allExcept: (list: string) => string): string | null {
+/** 涵蓋範圍文字的英日文（attributes 檔的 coverage 是中文長句；縣市名與「全台（N 個鄉鎮未涵蓋…）」另處理） */
+const COUNTY_I18N: Record<string, { en: string; ja: string }> = {
+  臺北市: { en: "Taipei", ja: "台北市" }, 新北市: { en: "New Taipei", ja: "新北市" }, 桃園市: { en: "Taoyuan", ja: "桃園市" }, 臺中市: { en: "Taichung", ja: "台中市" },
+  臺南市: { en: "Tainan", ja: "台南市" }, 高雄市: { en: "Kaohsiung", ja: "高雄市" }, 基隆市: { en: "Keelung", ja: "基隆市" }, 新竹市: { en: "Hsinchu City", ja: "新竹市" },
+  嘉義市: { en: "Chiayi City", ja: "嘉義市" }, 新竹縣: { en: "Hsinchu County", ja: "新竹県" }, 苗栗縣: { en: "Miaoli", ja: "苗栗県" }, 彰化縣: { en: "Changhua", ja: "彰化県" },
+  南投縣: { en: "Nantou", ja: "南投県" }, 雲林縣: { en: "Yunlin", ja: "雲林県" }, 嘉義縣: { en: "Chiayi County", ja: "嘉義県" }, 屏東縣: { en: "Pingtung", ja: "屏東県" },
+  宜蘭縣: { en: "Yilan", ja: "宜蘭県" }, 花蓮縣: { en: "Hualien", ja: "花蓮県" }, 臺東縣: { en: "Taitung", ja: "台東県" }, 澎湖縣: { en: "Penghu", ja: "澎湖県" },
+  金門縣: { en: "Kinmen", ja: "金門県" }, 連江縣: { en: "Lienchiang (Matsu)", ja: "連江県（馬祖）" },
+};
+const COVERAGE_I18N: Record<string, { en: string; ja: string }> = {
+  "臺灣本島與蘭嶼等 20 m DEM 有資料處（不含澎湖、金門、連江、東沙、南沙；小琉球、綠島在 DEM 範圍內但該 DEM 圖幅沒有高程資料）": {
+    en: "Main island of Taiwan and places such as Orchid Island where the 20 m DEM has data (excluding Penghu, Kinmen, Lienchiang, Pratas and the Spratlys; Xiaoliuqiu and Green Island are inside the DEM extent, but that DEM sheet has no elevation data)",
+    ja: "台湾本島と蘭嶼など20m DEMにデータがある場所（澎湖・金門・連江・東沙・南沙を除く。小琉球・緑島はDEMの範囲内だが、そのDEM図幅に標高データがない）" },
+  "臺灣本島（含龜山島）；澎湖、金門、連江不在 DEM／raster 範圍內（未計算，不是來源沒有）；蘭嶼、綠島、小琉球的崩塌檔與土石流檔沒有任何資料，視為未涵蓋": {
+    en: "Main island of Taiwan (including Guishan Island); Penghu, Kinmen and Lienchiang are outside the DEM/raster extent (not calculated, which is different from the source having no data); the landslide and debris-flow files have no data for Orchid Island, Green Island or Xiaoliuqiu, so they count as not covered",
+    ja: "台湾本島（亀山島を含む）。澎湖・金門・連江はDEM／ラスターの範囲外（未計算であり、ソースにデータがないわけではない）。蘭嶼・緑島・小琉球は崩壊ファイルと土石流ファイルにデータがなく、対象外として扱う" },
+  "臺灣本島與 DEM 範圍內小島（不含澎湖、金門、連江、東沙、南沙：raster 範圍外未計算）（來源涵蓋全台 22 縣市）": {
+    en: "Main island of Taiwan and small islands inside the DEM extent (excluding Penghu, Kinmen, Lienchiang, Pratas and the Spratlys: outside the raster extent, not calculated) (the source covers all 22 counties and cities)",
+    ja: "台湾本島とDEM範囲内の小島（澎湖・金門・連江・東沙・南沙を除く：ラスター範囲外のため未計算）（ソースは全22県市をカバー）" },
+  "臺灣本島與 DEM 範圍內小島（不含澎湖、金門、連江、東沙、南沙：raster 範圍外未計算）（來源涵蓋 22 縣市）": {
+    en: "Main island of Taiwan and small islands inside the DEM extent (excluding Penghu, Kinmen, Lienchiang, Pratas and the Spratlys: outside the raster extent, not calculated) (the source covers 22 counties and cities)",
+    ja: "台湾本島とDEM範囲内の小島（澎湖・金門・連江・東沙・南沙を除く：ラスター範囲外のため未計算）（ソースは22県市をカバー）" },
+  "臺灣本島（無金門、澎湖、連江）；DEM 範圍外未計算": { en: "Main island of Taiwan (no Kinmen, Penghu or Lienchiang); outside the DEM extent, not calculated", ja: "台湾本島（金門・澎湖・連江を除く）。DEM範囲外は未計算" },
+  "臺灣本島與 DEM 範圍內小島（不含澎湖、金門、連江、東沙、南沙：raster 範圍外未計算）": {
+    en: "Main island of Taiwan and small islands inside the DEM extent (excluding Penghu, Kinmen, Lienchiang, Pratas and the Spratlys: outside the raster extent, not calculated)",
+    ja: "台湾本島とDEM範囲内の小島（澎湖・金門・連江・東沙・南沙を除く：ラスター範囲外のため未計算）" },
+  "全台（金門縣、連江縣未涵蓋）": { en: "All of Taiwan (Kinmen and Lienchiang not covered)", ja: "台湾全域（金門県・連江県は対象外）" },
+  "全台（1 個鄉鎮未涵蓋：花蓮縣萬榮鄉，有機構但床位全不明）": { en: "All of Taiwan (1 township not covered: Wanrong, Hualien, which has facilities but no known bed counts)", ja: "台湾全域（1郷鎮は対象外：花蓮県萬榮郷。施設はあるがベッド数がすべて不明）" },
+  "全台（11 個鄉鎮未涵蓋：沒有陸地相鄰鄉鎮的離島；花蓮縣萬榮鄉有值但低估）": { en: "All of Taiwan (11 townships not covered: islands with no land-adjacent township; Wanrong, Hualien, has a value but it is an underestimate)", ja: "台湾全域（11郷鎮は対象外：陸続きの隣接郷鎮がない離島。花蓮県萬榮郷は値があるが過小評価）" },
+  "全台（52 個鄉鎮未涵蓋：班表不明的人口超過兩成，含金門縣）": { en: "All of Taiwan (52 townships not covered: more than 20% of the population has an unknown schedule; includes Kinmen)", ja: "台湾全域（52郷鎮は対象外：勤務時間帯が不明な人口が2割超。金門県を含む）" },
+  "全台（368 個鄉鎮都有值）": { en: "All of Taiwan (all 368 townships have a value)", ja: "台湾全域（368郷鎮すべてに値あり）" },
+  "全台（只有約 200 公尺與 500 公尺格）": { en: "All of Taiwan (only the roughly 200 m and 500 m grids)", ja: "台湾全域（約200mと500mのグリッドのみ）" },
+};
+const COVERAGE_N_TOWNS = /^全台（(\d+) 個鄉鎮未涵蓋，原因見鄉鎮檔案與 note）$/;
+export function coverageText(attr: TerritoryAttribute, allExcept: (list: string) => string, lang: TerritoryLang = "zh-TW"): string | null {
   const cov = attr.coverage;
   if (!cov || cov === "全台") return null;
-  if (typeof cov === "string") return cov;
+  const county = (c: string) => (lang === "zh-TW" ? c : COUNTY_I18N[c]?.[lang] ?? c);
+  if (typeof cov === "string") {
+    if (lang === "zh-TW") return cov;
+    const m = COVERAGE_N_TOWNS.exec(cov);
+    if (m) return lang === "en" ? `All of Taiwan (${m[1]} townships not covered; reasons are in the town profile and notes)` : `台湾全域（${m[1]}郷鎮は対象外。理由は郷鎮プロフィールと注記を参照）`;
+    return COVERAGE_I18N[cov]?.[lang] ?? null;
+  }
   if (!cov.length) return null;
   if (cov.length > ALL_COUNTIES.length / 2) {
     const missing = ALL_COUNTIES.filter((c) => !cov.includes(c));
-    return missing.length ? allExcept(missing.join("、")) : null;
+    return missing.length ? allExcept(missing.map(county).join(lang === "en" ? ", " : "、")) : null;
   }
-  return cov.join("、");
+  return cov.map(county).join(lang === "en" ? ", " : "、");
 }
 
 // ── 面板分組 ──────────────────────────────────────────────────────
