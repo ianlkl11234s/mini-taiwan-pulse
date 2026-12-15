@@ -5,11 +5,13 @@ import { KrAdminHost, KrAirportsHost, KrAnimalHospitalsHost, KrBicycleParkingHos
 import { KR_SKI_HOSTS } from "./krSkiLayers";
 import { KR_SKIMAP_HOSTS } from "./krSkimapOwner";
 import { KR_FOREST_HOSTS } from "./krForestOsm";
+import { KR_FILL_HOSTS } from "./krFillLayers";
 
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("KR", n)。 */
 export const KR_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry[]>> = {
   1: [
   ...KR_FOREST_HOSTS,
+  ...KR_FILL_HOSTS,
   ...KR_SKIMAP_HOSTS,
   ...KR_SKI_HOSTS,
   // 南韓（2026-10-31 第 0 波）

@@ -123,5 +123,17 @@
   "layer.krSkiRuns": "Ski Runs (OSM) (South Korea)",
   "layer.krSkiLifts": "Ski Lifts & Aerialways (OSM) (South Korea)",
   "layer.krSkiAreasSkimap": "Ski Areas (Skimap.org, owner only) (South Korea)",
-  "layer.krForestOsm": "Forest – OSM (South Korea)"
+  "layer.krForestOsm": "Forest – OSM (South Korea)",
+  "layer.krFishingPorts": "Fishing Ports (South Korea)",
+  "layer.krArtificialReefs": "Artificial Reefs (South Korea)",
+  "layer.krCoastline": "Coastline, Natural and Artificial (South Korea)",
+  "layer.krErosionShoreline": "Coastal Erosion Line (South Korea)",
+  "layer.krErosionZones": "Coastal Erosion Management Zones (South Korea)",
+  "layer.krSurveySites": "Wetland and Marine Protected Area Survey Sites (South Korea)",
+  "layer.krEezZones": "Joint Fishery and Transitional Zones (South Korea)",
+  "layer.krHsZones": "High-school Group Zones (South Korea)",
+  "layer.krNpShelters": "National Park Shelters (South Korea)",
+  "layer.krPeaks100": "100 Famous Mountains (South Korea)",
+  "layer.krUlvAirspace": "Ultralight Aircraft Airspace (South Korea)",
+  "layer.krHeritageAreas": "Heritage Extents (South Korea)"
 }
