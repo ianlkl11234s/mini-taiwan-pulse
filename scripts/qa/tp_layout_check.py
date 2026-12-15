@@ -15,7 +15,7 @@
 """
 import argparse, json, subprocess, sys, time
 
-TOWNS = {"松山": ("松山區", 121.5775, 25.0500, 12.5), "埔里": ("埔里鎮", 120.9670, 23.9640, 11), "萬榮": ("萬榮鄉", 121.3300, 23.7000, 10), "池上": ("池上鄉", 121.2200, 23.1200, 11), "中山": ("中山區", 121.5330, 25.0640, 13), "蘭嶼": ("蘭嶼鄉", 121.5450, 22.0300, 11.5)}
+TOWNS = {"松山": ("松山區", 121.5775, 25.0500, 12.5), "埔里": ("埔里鎮", 120.9670, 23.9640, 11), "萬榮": ("萬榮鄉", 121.3300, 23.7000, 10), "池上": ("池上鄉", 121.2200, 23.1200, 11), "中山": ("中山區", 121.5330, 25.0640, 13), "蘭嶼": ("蘭嶼鄉", 121.5450, 22.0300, 11.5), "阿里山": ("阿里山鄉", 120.8000, 23.5100, 10), "芳苑": ("芳苑鄉", 120.3350, 23.9600, 11.5), "大安": ("大安區", 121.5440, 25.0260, 12.5), "秀林": ("秀林鄉", 121.6200, 24.1500, 9.5)}
 ARGS = "--enable-unsafe-swiftshader,--use-gl=angle,--use-angle=swiftshader,--ignore-gpu-blocklist,--enable-webgl"
 ap = argparse.ArgumentParser()
 ap.add_argument("--url", default="http://localhost:3731")
@@ -27,9 +27,10 @@ ap.add_argument("--light", action="store_true", help="淺色底圖")
 ap.add_argument("--shots", default="", help="截圖資料夾（空＝不截圖）")
 ap.add_argument("--env", action="store_true", help="另截一張捲到「環境與災害」段的圖")
 ap.add_argument("--bottom", action="store_true", help="另截一張檔案捲到底的圖")
+ap.add_argument("--focus", default="", help="逗號分隔的段落 id（如 population,work）：展開該段的收合、捲到上緣、等圖表載入後截圖，並檢查圖表有畫出、沒有載入失敗")
 ap.add_argument("--sections", action="store_true", help="章節跳轉：真滑鼠點章節列的「環境與災害」，驗證該段捲到上緣；桌機另分段捲動截圖（每張一頁高）")
 ap.add_argument("--selftest", action="store_true", help="自我檢驗：故意把 body 右內距加大 150px，應該偵測到文字超出（應出現 FAIL）")
-ap.add_argument("--profiles", default="public/geo/h3_territory/town_profiles_20261215.json")
+ap.add_argument("--profiles", default="public/geo/h3_territory/town_profiles_20261220.json")
 opt = ap.parse_args()
 
 def ab(*a, timeout=90):
@@ -159,7 +160,7 @@ def main():
         setup_territory(mobile)
         for tn in opt.towns.split(","):
             name, lng, lat, z = TOWNS[tn]
-            code = next(c for c, t in profiles.items() if t["tw"] == name and (tn != "中山" or t["co"] == "臺北市"))
+            code = next(c for c, t in profiles.items() if t["tw"] == name and (tn not in ("中山", "大安") or t["co"] == "臺北市"))
             bbox = profiles[code]["bbox"]
             if mobile and tn != opt.towns.split(",")[0]:  # 返回後抽屜仍展開、蓋住地圖中心，換鄉鎮要重開頁面
                 ab("open", "about:blank"); ab("open", opt.url + "/?lang=" + opt.lang); time.sleep(14); setup_territory(mobile)
@@ -186,6 +187,23 @@ def main():
             if opt.bottom:
                 ev("(()=>{const b=document.querySelector('.tp-body')||document.querySelector('.territory-profile');b.scrollTo({top:1e5});return 1})()"); time.sleep(1.5); shot(f"{tag}_下半")
                 ev("(()=>{const b=document.querySelector('.tp-body');b&&b.scrollTo({top:0});return 1})()")
+            if opt.focus:
+                if mobile:  # 抽屜要拉到最高一階（full）才會捲動：再點一次把手（半高→全高）
+                    click_el("[...document.querySelectorAll('button')].find(b=>/圖層與搜尋|layers? (and|&) search|レイヤーと検索/i.test((b.getAttribute('aria-label')||'')+(b.innerText||'')))", "抽屜拉到最高", pause=2)
+                for sid in opt.focus.split(","):
+                    ev("(()=>{const e=document.getElementById('tp-s-%s');if(e)e.querySelectorAll('button[aria-expanded=false]').forEach(b=>b.click());return !!e})()" % sid); time.sleep(0.8)
+                    SC = "const sc=(e)=>{let p=e.parentElement;while(p&&p!==document.body&&!/(auto|scroll)/.test(getComputedStyle(p).overflowY))p=p.parentElement;return p&&p!==document.body?p:document.scrollingElement};"
+                    if mobile: click_el(q(f"[data-tp=nav-{sid}]"), f"章節列 {sid}", pause=1.5)  # 手機面板是底部抽屜：先用章節列的真實點擊跳段，再在抽屜裡捲到該段上緣
+                    ev("(()=>{%s const e=document.getElementById('tp-s-%s');if(!e)return 0;const p=sc(e);const pr=p===document.scrollingElement?{top:0}:p.getBoundingClientRect();p.scrollTop+=e.getBoundingClientRect().top-pr.top-4;return 1})()" % (SC, sid)); time.sleep(3.0)
+                    shot(f"{tag}_{sid}")
+                    ev("(()=>{%s const e=document.getElementById('tp-s-%s');if(!e)return 0;const p=sc(e);p.scrollTop+=Math.round((p===document.scrollingElement?innerHeight:p.clientHeight)*0.6);return 1})()" % (SC, sid)); time.sleep(1.2)
+                    shot(f"{tag}_{sid}_下")
+                    ev("(()=>{%s const e=document.getElementById('tp-s-%s');if(!e)return 0;const p=sc(e);p.scrollTop+=Math.round((p===document.scrollingElement?innerHeight:p.clientHeight)*0.6);return 1})()" % (SC, sid)); time.sleep(3.0)
+                    shot(f"{tag}_{sid}_下2")
+                    # 沒捲到的圖位置仍顯示「載入中」是預期（進畫面才載入），所以只要求至少畫出一張圖
+                    st = ev("(()=>{const e=document.getElementById('tp-s-%s');if(!e)return null;return {svg:e.querySelectorAll('.tp-block svg, .tp-spark svg, .tp-stack').length,err:e.querySelectorAll('[role=alert]').length,loading:e.querySelectorAll('.tp-detail [role=status]').length}})()" % sid)
+                    flow.append(f"圖表{sid}:{st}")
+                    if not isinstance(st, dict) or st.get("err") or (not st.get("svg") and sid in ("population", "work", "housing", "politics")): probs.append(f"圖表{sid} 載入異常 {st}")
             if opt.sections:
                 ev("(()=>{const b=document.querySelector('.tp-body');b&&b.scrollTo({top:0});return 1})()")
                 navs = ev("[...document.querySelectorAll('[data-tp^=nav-]')].map(b=>b.dataset.tp).join(',')")
