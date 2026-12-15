@@ -167,12 +167,12 @@ describe("鄉鎮檔案：列、名次、並列", () => {
     expect(buildRow("growth", baseTown({ ind: { growth: ind(1, 1, 368, 1.4) } }), make("zh-TW")).position).toBe(1);
     expect(hiLoRows(["growth", "nope", "bed"], baseTown({ ind: { growth: ind(1), bed: null } }), make("zh-TW")).map((r) => r.id)).toEqual(["growth"]);
   });
-  it("十一段依序；設定表的 key 都在 schema 裡、主畫面每段 ≤ 6 個、沒有重複列", () => {
+  it("十一段依序；設定表的 key 都在 schema 裡、主畫面每段 ≤ 7 個、沒有重複列", () => {
     expect(SECTION_DEFS.map((s) => s.id)).toEqual(["population", "flow", "care", "transport", "work", "agri", "housing", "hazard", "pollution", "ethnic", "politics"]);
     const seen = new Set<string>();
     for (const s of SECTION_DEFS) {
       expect(s.main.length, s.id).toBeLessThanOrEqual(MAIN_MAX);
-      const ASPECTS = ["commute_out", "unused_housing", "gfr", "solo_hh", "kwh_hh", "crop_top", "debris_red", "night_vs_reg", "weekend_ratio", "smr", "complaint_top", "turnout26"];
+      const ASPECTS = ["commute_out", "unused_housing", "gfr", "solo_hh", "kwh_hh", "crop_top", "debris_red", "night_vs_reg", "weekend_ratio", "smr", "complaint_top", "turnout26", "birth_rate", "death_rate", "home_death", "income_spread", "work_pop", "biz_age"];
       for (const id of [...s.main, ...s.more]) {
         const base = id.split("#")[0]!; // key#n＝該題第 n 名項目
         expect(!!SCHEMA.indicators[base] || ASPECTS.includes(base), id).toBe(true);
@@ -190,10 +190,11 @@ describe("鄉鎮檔案：列、名次、並列", () => {
   });
   it("more 欄位收合、主畫面不含", () => {
     const def = SECTION_DEFS.find((s) => s.id === "care")!;
-    expect(def.more.length).toBe(0);
+    expect(def.more).toEqual(["home_death"]);
     const s = buildSections(baseTown(), make("zh-TW")).find((x) => x.id === "care")!;
     expect(s.more).toEqual([]);
     expect(s.rows.map((r) => r.id)).toEqual(def.main);
+    expect(s.more).toEqual([]); // 沒有這題的資料就不列
   });
   it("戶籍人口：數字與單位間距一致；英文只回數字", () => {
     expect(popText(292000, make("zh-TW"))).toBe("29.2 萬人");
@@ -324,7 +325,7 @@ describe("鄉鎮檔案：開關與還原", () => {
   });
 });
 
-const REAL = join(root, "public/geo/h3_territory/town_profiles_20261215.json");
+const REAL = join(root, "public/geo/h3_territory/town_profiles_20261216.json");
 describe.skipIf(!existsSync(REAL))("鄉鎮檔案：資料契約（本機有檔才跑）", () => {
   const data: TownProfilesFile = existsSync(REAL) ? JSON.parse(readFileSync(REAL, "utf8")) : ({} as never);
   it("368 個鄉鎮，每個都有 bbox、sim 代碼存在、ind 是 7 欄", () => {

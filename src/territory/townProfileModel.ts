@@ -1,5 +1,5 @@
 /**
- * 鄉鎮檔案（town_profiles_20261215.json）：資料契約、延遲載入，以及把數字組成句子與列的純函式。
+ * 鄉鎮檔案（town_profiles_20261216.json）：資料契約、延遲載入，以及把數字組成句子與列的純函式。
  * 檔案只有數字、代碼、旗標（null＝未涵蓋、0＝真的 0）；顯示文字全由三語 i18n 模板加數字組成，不寫死在元件。
  * 只寫事實，不加評價。契約正本：taipei-gis-analytics …/tw_h3_grid_20261215/FRONTEND_HANDOFF.md §7.4。
  */
@@ -7,10 +7,11 @@ import { withLoading } from "../lib/loadingRegistry";
 import type { LocaleSnapshot } from "../state/localeStore";
 import type { StaticMessageKey } from "../i18n/keys";
 import type { GradeState, TerritoryLang } from "./territoryAttributes";
-import { SECTION_DEFS, type SectionId } from "./townProfileSections";
-import { trComplaint, trCrop, trMissing, trNote } from "./townProfileGlossary";
+import { SECTION_DEFS, type BlockId, type SectionId } from "./townProfileSections";
+import { trComplaint, trCrop, trIndustry, trMissing, trNote, type Aspects2Text } from "./townProfileGlossary";
 
-export const TOWN_PROFILES_URL = "./geo/h3_territory/town_profiles_20261215.json";
+/** 鄉鎮檔案與六角格各有自己的版本標籤（第 2 批只換了鄉鎮檔案；格子在 territoryAttributes 仍是 20261215） */
+export const TOWN_PROFILES_URL = "./geo/h3_territory/town_profiles_20261216.json";
 
 /** ind 的值：[value, rank, rank_total, position, rank_type, type_total, tie] */
 export type IndTuple = [number, number, number, number, number | null, number | null, number];
@@ -39,7 +40,7 @@ export interface TownProfile {
   hi: string[]; lo: string[]; bbox: [number, number, number, number];
 }
 export interface TownProfilesFile {
-  _schema: { n_towns: number; scores_order: string[]; indicators: Record<string, IndicatorDef>; aspects?: Record<string, AspectDef>; industry_div: Record<string, string> };
+  _schema: { n_towns: number; scores_order: string[]; indicators: Record<string, IndicatorDef>; aspects?: Record<string, AspectDef>; aspects2_text?: Aspects2Text; industry_div: Record<string, string> };
   towns: Record<string, TownProfile>;
 }
 
@@ -61,7 +62,7 @@ export function loadTownProfiles(label: string): Promise<TownProfilesFile> {
 // ── 區段與列 ──────────────────────────────────────────────────────
 // 章節設定表在 townProfileSections.ts（資料驅動）；這裡只依表組出每段的列與句子
 export { SECTION_DEFS, MAIN_MAX } from "./townProfileSections";
-export type { SectionId, SectionDef } from "./townProfileSections";
+export type { SectionId, SectionDef, BlockId } from "./townProfileSections";
 
 type T = LocaleSnapshot["t"];
 type Fmt = (n: number, o?: Intl.NumberFormatOptions) => string;
@@ -182,6 +183,8 @@ export interface ProfileRow {
   bar: boolean;
   /** 滑過名稱的說明（公式） */
   hint: string | null;
+  /** 這一列下方要接年序列小圖（出生率、死亡率）；圖要等圖表資料載入 */
+  spark?: "birth_rate" | "death_rate";
 }
 /** 英文金額：資料單位是萬元（／坪），英文介面寫 NT$400k／NT$1.2M，不寫「×NT$10k」 */
 export function enMoney(t: T, fmt: Fmt, v: number, perPing: boolean): string {
@@ -191,7 +194,10 @@ export function enMoney(t: T, fmt: Fmt, v: number, perPing: boolean): string {
 }
 const NO_EXTRA = { year: null, missing: null, notes: [] as string[], bar: true, hint: null };
 export function buildRow(id: string, town: TownProfile, ctx: ProfileCtx, short = false): ProfileRow {
-  if (ctx.schema.aspects?.[id.split("#")[0]!]) return buildAspectRow(id, town, ctx, short);
+  if (ctx.schema.aspects?.[id.split("#")[0]!]) {
+    const r = buildAspectRow(id, town, ctx, short);
+    return r.value !== null && (id === "birth_rate" || id === "death_rate") ? { ...r, spark: id } : r;
+  }
   const def = ctx.schema.indicators[id];
   const name = (short || id === "growth" ? shortName(ctx.t, id) : null)
     ?? (id === "debris" ? ctx.t("territory.profile.name.debris") : null)
@@ -207,6 +213,8 @@ export function buildRow(id: string, town: TownProfile, ctx: ProfileCtx, short =
 // ── 20261215 新欄位（town.asp）：每個數字標年份、缺值寫原因、類別與中性數字不排名 ──
 /** 資料年份字串（「2020-11（109 年人口及住宅普查）」「2021–2025」「2026-11-28（…）」）→ 介面語系的短年份；括號後的說明另寫 */
 export function yearLabel(t: T, raw: string): string {
+  // 「2021–2025 合計」：合計是說明，不是年份
+  if (/\s合計$/.test(raw)) return t("territory.profile.year.total", { y: yearLabel(t, raw.replace(/\s合計$/, "")) });
   const head = raw.split(/[（(÷]/)[0]!.trim();
   let m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(head);
   if (m) return t("territory.profile.year.ymd", { y: m[1]!, m: Number(m[2]), d: Number(m[3]) });
@@ -217,6 +225,11 @@ export function yearLabel(t: T, raw: string): string {
   m = /^(\d{4})$/.exec(head);
   return m ? t("territory.profile.year.y", { y: m[1]! }) : head;
 }
+/** 第 2 批的說明小字（讀者最容易誤解的地方；分母、小鄉鎮跳動、不能當成善終） */
+const ASP_NOTE_KEYS: Record<string, StaticMessageKey> = {
+  birth_rate: "territory.profile.asp.note.birth_rate", death_rate: "territory.profile.asp.note.death_rate", home_death: "territory.profile.asp.note.home_death",
+  income_spread: "territory.profile.asp.note.income_spread", work_pop: "territory.profile.asp.note.work_pop",
+};
 const ASP_NAME_KEYS: Record<string, StaticMessageKey> = { kwh_hh: "territory.profile.name.kwh_hh", gfr: "territory.profile.name.gfr" };
 /** 排名名次（第 2、3 名）的作物與陳情類型：id 寫成 base#n */
 const NTH_NAME_KEYS: Record<string, StaticMessageKey> = { crop_top: "territory.profile.name.cropN", complaint_top: "territory.profile.name.complaintN" };
@@ -234,12 +247,12 @@ function buildAspectRow(id: string, town: TownProfile, ctx: ProfileCtx, short: b
   const year = def.year ? yearLabel(t, def.year) : null;
   const hint = pick("formula") ?? null;
   // 長單位（每千名女性、度／戶／月）改寫進名稱或縮短，免得擠在 72 px 的數字欄
-  const unitRaw = base === "gfr" ? "" : base === "kwh_hh" ? t("territory.profile.unit.kwh") : (pick("unit") ?? "");
+  const unitRaw = base === "gfr" ? "" : base === "kwh_hh" ? t("territory.profile.unit.kwh") : base === "birth_rate" || base === "death_rate" ? "‰" : (pick("unit") ?? "");
   const x = (asp?.x ?? {}) as Record<string, unknown>;
-  const none = (): ProfileRow => ({ id, name, value: null, unit: "", tight: false, position: null, rank: null, rankTitle: null, year, missing: asp?.m ? trMissing(asp.m, lang) : null, notes: [], bar: false, hint });
+  const none = (): ProfileRow => ({ id, name, value: null, unit: "", tight: false, position: null, rank: null, rankTitle: null, year, missing: asp?.m ? trMissing(asp.m, lang, ctx.schema.aspects2_text) : null, notes: [], bar: false, hint });
   if (!asp) return none();
   const notes: string[] = [];
-  if (asp.n && n === 1) notes.push(trNote(asp.n, lang));
+  if (asp.n && n === 1) notes.push(trNote(asp.n, lang, ctx.schema.aspects2_text));
 
   if (def.kind === "category") {
     let value: string | null = null;
@@ -267,9 +280,10 @@ function buildAspectRow(id: string, town: TownProfile, ctx: ProfileCtx, short: b
   if (v === null || v === undefined) return none();
   if (base === "debris_red" && typeof x.streams === "number" && typeof x.last === "number") notes.push(t("territory.profile.asp.debrisRed", { streams: x.streams, last: x.last }));
   if (base === "turnout26") notes.unshift(t("territory.profile.asp.turnoutCaveat"));
+  if (ASP_NOTE_KEYS[base]) notes.push(t(ASP_NOTE_KEYS[base]!));
   const value = indText(fmt, base, v, def.decimals);
   const unit = unitRaw;
-  const tight = unit === "%";
+  const tight = unit === "%" || unit === "‰";
   if (ind && ind[0] !== null) {
     const r = rankLabel(ctx, base, ind);
     return { id, name, value, unit, tight, position: v === 0 ? 0 : Math.max(0, Math.min(1, ind[3])), rank: r.text, rankTitle: r.title, year, missing: null, notes, bar: true, hint };
@@ -332,7 +346,44 @@ function extremeFact(town: TownProfile, ctx: ProfileCtx): string | null {
 }
 
 /** rows＝主畫面；more＝收合的列（展開才看） */
-export interface SectionModel { id: SectionId; heading: string; intro: string | null; rows: ProfileRow[]; more: ProfileRow[]; notes: string[] }
+/** 圖表區塊的標題、年份與一句話（只用鄉鎮檔案本身就有的數字；圖要等圖表資料）；沒有主值的題整塊不出現 */
+export interface BlockModel { id: BlockId; title: string; year: string | null; caption: string | null; hint: string | null }
+export interface SectionModel { id: SectionId; heading: string; intro: string | null; rows: ProfileRow[]; more: ProfileRow[]; blocks: BlockModel[]; moreBlocks: BlockModel[]; notes: string[] }
+
+const BLOCK_ASPECT: Record<BlockId, string> = { pyramid: "pyramid", marital: "marital", edu: "edu", industry: "industry", income: "income_spread" };
+const num = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
+const pct1 = (fmt: Fmt, v: number) => fixed(fmt, v, 1);
+/** 圖表區塊：沒有主值（人數太少、沒有就業者）就不出現，缺值原因由同一題的列或其他說明交代，不畫成 0 */
+export function buildBlock(id: BlockId, town: TownProfile, ctx: ProfileCtx): BlockModel | null {
+  const { t, fmt, lang } = ctx;
+  const key = BLOCK_ASPECT[id];
+  const def = ctx.schema.aspects?.[key];
+  const asp = town.asp?.[key];
+  if (!def || !asp || asp.v === null || asp.v === undefined) return null;
+  const x = (asp.x ?? {}) as Record<string, unknown>;
+  const pick = (k: "zh" | "formula") => (lang === "en" ? def[k === "zh" ? "en" : "formula_en"] : lang === "ja" ? def[k === "zh" ? "ja" : "formula_ja"] : def[k]) as string | undefined;
+  const year = id === "income" ? null : def.year ? yearLabel(t, def.year) : null;
+  let title = pick("zh") ?? id;
+  let caption: string | null = null;
+  if (id === "pyramid") {
+    const a = num(x.p0_14), b = num(x.p15_64);
+    if (a !== null && b !== null) caption = t("territory.profile.block.pyramidShares", { a: pct1(fmt, a), b: pct1(fmt, b), c: pct1(fmt, asp.v) });
+  } else if (id === "industry") {
+    const name = typeof x.name === "string" ? trIndustry(x.name, lang) : null;
+    const emp = num(x.emp);
+    if (name) caption = t("territory.profile.block.industryCaption", { name, pct: pct1(fmt, asp.v), n: emp === null ? "" : fmt(emp, { maximumFractionDigits: 0 }) });
+  } else if (id === "income") {
+    title = t("territory.profile.block.income");
+    const med = num(x.median), trend = num(x.trend_pct);
+    if (med !== null) {
+      const money = lang === "en" ? enMoney(t, fmt, med, false) : `${fixed(fmt, med, 1)} ${t("territory.profile.unit.wan")}`;
+      const [a, b] = lang === "zh-TW" ? [108, 112] : [2019, 2023];
+      caption = trend === null ? t("territory.profile.block.incomeNow", { b, m: money })
+        : t("territory.profile.block.incomeCaption", { a, b, m: money, p: `${trend > 0 ? "+" : trend < 0 ? "−" : "±"}${pct1(fmt, Math.abs(trend))}%` });
+    }
+  }
+  return { id, title, year, caption, hint: pick("formula") ?? null };
+}
 
 /** 各段開頭一句；每一句在缺值時都要通順（沒有資料就寫「未涵蓋」或整句省略） */
 export function sectionIntro(id: SectionId, town: TownProfile, ctx: ProfileCtx): string | null {
@@ -416,14 +467,16 @@ export function buildSections(town: TownProfile, ctx: ProfileCtx): SectionModel[
     const { id } = def;
     const rows = def.main.map((k) => buildRow(k, town, ctx));
     const more = def.more.map((k) => buildRow(k, town, ctx)).filter((r) => r.value !== null); // 展開的項目沒值就不列
+    const mk = (ids: readonly BlockId[] | undefined) => (ids ?? []).flatMap((b) => { const m = buildBlock(b, town, ctx); return m ? [m] : []; });
+    const blocks = mk(def.blocks?.main), moreBlocks = mk(def.blocks?.more);
     const intro = sectionIntro(id, town, ctx);
-    if (!sectionHasData(def.introIsData, intro, [...rows, ...more])) continue;
+    if (!sectionHasData(def.introIsData, intro, [...rows, ...more]) && blocks.length + moreBlocks.length === 0) continue;
     const notes: string[] = [];
     if (id === "care") notes.push(t("territory.profile.care.note"));
     if (id === "transport") { notes.push(t("territory.profile.transit.note")); if (town.low_reg === 1) notes.push(t("territory.stateTransitLowRegistry")); }
     if (id === "work") notes.push(t("territory.profile.work.note"));
     if (id === "hazard") notes.push(t("territory.profile.hazard.note"));
-    out.push({ id, heading: t(def.titleKey), intro, rows, more, notes });
+    out.push({ id, heading: t(def.titleKey), intro, rows, more, blocks, moreBlocks, notes });
   }
   return out;
 }

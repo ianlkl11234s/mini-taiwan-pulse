@@ -84,14 +84,38 @@ export const COMPLAINT_TYPES: Readonly<Record<string, Pair>> = {
   髒: ["Dirt and litter", "汚れ・ごみ"], 臭: ["Odor", "悪臭"], 吵: ["Noise", "騒音"], 煙霧空氣: ["Smoke and air", "煙・大気"], 水: ["Water", "水質"], 其他: ["Other", "その他"],
 };
 
+/** 居民做哪一行：最大行業名稱（鄉鎮檔案主表只有中文名；圖表資料的 labels.industry 另有同一份，測試比對一致） */
+export const INDUSTRY_NAMES: Readonly<Record<string, Pair>> = {
+  "農林漁牧業": ["Agriculture, forestry, fishing", "農林水産業"],
+  "製造業": ["Manufacturing", "製造業"],
+  "營建工程業": ["Construction", "建設業"],
+  "批發及零售業": ["Wholesale and retail", "卸売・小売業"],
+  "運輸及倉儲業": ["Transport and storage", "運輸・倉庫業"],
+  "住宿及餐飲業": ["Accommodation and food service", "宿泊・飲食サービス業"],
+  "金融及保險業": ["Finance and insurance", "金融・保険業"],
+  "公共行政及國防": ["Public administration and defence", "公務・国防"],
+  "教育業": ["Education", "教育"],
+  "醫療保健及社會工作": ["Health care and social work", "医療・社会福祉"],
+  "工業其他（礦業、水電等）": ["Other industry (mining, utilities, etc.)", "その他工業（鉱業・電気水道等）"],
+  "其他服務業（含資訊、不動產、專業等）": ["Other services (information, real estate, professional, etc.)", "その他サービス業（情報・不動産・専門等）"],
+};
+
 type Table = Readonly<Record<string, Pair>>;
 const lookup = (t: Table, zh: string, lang: TerritoryLang | "zh-TW"): string => (lang === "zh-TW" || !t[zh] ? zh : pick(t[zh]!, lang));
 
-export const trMissing = (zh: string, lang: TerritoryLang | "zh-TW"): string => lookup(MISSING_REASONS, zh, lang);
+/** 第 2 批起，缺值原因 m 與註記 n 的三語由資料端提供（_schema.aspects2_text）；先查它，沒有再用前端表 */
+export interface Aspects2Text { m?: Record<string, { en: string; ja: string }>; n?: Record<string, { en: string; ja: string }> }
+const fromData = (tbl: Record<string, { en: string; ja: string }> | undefined, zh: string, lang: TerritoryLang | "zh-TW"): string | null => {
+  const e = tbl?.[zh];
+  return e && lang !== "zh-TW" ? (lang === "en" ? e.en : e.ja) : null;
+};
+export const trMissing = (zh: string, lang: TerritoryLang | "zh-TW", extra?: Aspects2Text): string => fromData(extra?.m, zh, lang) ?? lookup(MISSING_REASONS, zh, lang);
 export const trCrop = (zh: string, lang: TerritoryLang | "zh-TW"): string => lookup(CROPS, zh, lang);
 export const trComplaint = (zh: string, lang: TerritoryLang | "zh-TW"): string => lookup(COMPLAINT_TYPES, zh, lang);
-export function trNote(zh: string, lang: TerritoryLang | "zh-TW"): string {
+export function trNote(zh: string, lang: TerritoryLang | "zh-TW", extra?: Aspects2Text): string {
   if (lang === "zh-TW") return zh;
+  const d = fromData(extra?.n, zh, lang);
+  if (d) return d;
   if (NOTES[zh]) return pick(NOTES[zh]!, lang);
   for (const r of NOTE_RULES) {
     const m = r.re.exec(zh);
@@ -99,3 +123,4 @@ export function trNote(zh: string, lang: TerritoryLang | "zh-TW"): string {
   }
   return zh;
 }
+export const trIndustry = (zh: string, lang: TerritoryLang | "zh-TW"): string => lookup(INDUSTRY_NAMES, zh, lang);

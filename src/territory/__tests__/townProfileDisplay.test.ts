@@ -14,7 +14,7 @@ import { COMPLAINT_TYPES, CROPS, MISSING_REASONS, NOTES } from "../townProfileGl
 import { buildSections, hiLoRows, leadSentence, rowValueText, similarTowns, townTitle, type ProfileCtx, type TownProfilesFile } from "../townProfileModel";
 
 const root = join(__dirname, "..", "..", "..");
-const DATA = join(root, "public/geo/h3_territory/town_profiles_20261215.json");
+const DATA = join(root, "public/geo/h3_territory/town_profiles_20261216.json");
 const load = (lang: string): Record<string, string> => JSON.parse(readFileSync(join(root, "src/i18n/locales", lang, "territory.json"), "utf8"));
 const INTL = { "zh-TW": "zh-TW", en: "en-US", ja: "ja-JP" } as const;
 const CODES = { 臺北中山: "63000040", 埔里: "10008020", 烏坵: "09020060", 瑪家: "10013280", 池上: "10014060" };
@@ -169,6 +169,7 @@ describe.skipIf(!HAS_DATA)("鄉鎮檔案：十一段改版前後的顯示值", (
       const out: string[] = [];
       for (const sec of buildSections(town, ctx)) {
         out.push(sec.heading, sec.intro ?? "", ...sec.notes);
+        for (const b of [...sec.blocks, ...sec.moreBlocks]) out.push(b.title, b.year ?? "", b.caption ?? "", b.hint ?? "");
         for (const r of [...sec.rows, ...sec.more]) out.push(r.name, r.value ?? "", r.unit, r.year ?? "", r.missing ?? "", r.rank ?? "", r.rankTitle ?? "", r.hint ?? "", ...r.notes);
       }
       return out;
@@ -179,11 +180,11 @@ describe.skipIf(!HAS_DATA)("鄉鎮檔案：十一段改版前後的顯示值", (
       const noteShapes = new Set<string>();
       for (const [code, t] of Object.entries(file.towns)) {
         for (const [k, a] of Object.entries(t.asp ?? {})) {
-          if (a.m && !(a.m in MISSING_REASONS)) missing.push(`${code} ${k} m: ${a.m}`);
+          if (a.m && !(a.m in MISSING_REASONS) && !(a.m in (file._schema.aspects2_text?.m ?? {}))) missing.push(`${code} ${k} m: ${a.m}`);
           const x = (a.x ?? {}) as Record<string, unknown>;
           for (const c of k === "crop_top" ? [x.name, x.top2, x.top3] : []) if (typeof c === "string" && !(c in CROPS)) missing.push(`作物 ${c}`);
           if (k === "complaint_top") for (const c of [x.type, ...((x.top3 as [string, number][] | undefined) ?? []).map((e) => e[0])]) if (typeof c === "string" && !(c in COMPLAINT_TYPES)) missing.push(`類型 ${c}`);
-          if (a.n && !(a.n in NOTES)) noteShapes.add(`${k}:${a.n}`);
+          if (a.n && !(a.n in NOTES) && !(a.n in (file._schema.aspects2_text?.n ?? {}))) noteShapes.add(`${k}:${a.n}`);
         }
       }
       expect([...new Set(missing)]).toEqual([]);

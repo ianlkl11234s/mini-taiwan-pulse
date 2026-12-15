@@ -1,0 +1,186 @@
+/**
+ * 鄉鎮檔案的小圖：人口金字塔、組成橫條（婚姻、教育、農工服務）、年序列折線（出生率、死亡率、所得中位數）。
+ * 圖表資料（town_details，約 690 KB）只在這一塊捲進畫面或展開時才載入（DetailSlot）；載入中有提示、失敗寫錯誤並可重試，不畫成 0。
+ * 顏色：類別色取 MAP_CATEGORICAL（設計規範的類別無語意色盤，色弱安全），折線用 accent；組成只給占比、不給等級。
+ */
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import type { FeaturePalette } from "../components/featureInfo/featureTheme";
+import { COLORS, FONT_CJK, FONT_DATA, FONT_SIZE, FONT_WEIGHT, LIGHT, SPACING } from "../styles/designTokens";
+import { categoricalColor } from "../map/mapStyleScale";
+import type { TerritoryLang } from "./territoryAttributes";
+import { useTerritoryText } from "./territoryText";
+import {
+  STACK_ORDER, detailOf, incomeYear, loadTownDetails, pyramidModel, sparkModel, stackModel,
+  type StackId, type TownDetail, type TownDetailsFile,
+} from "./townProfileDetails";
+import type { BlockModel } from "./townProfileModel";
+
+// ── 載入：進到畫面才抓，模組層快取（失敗可重試）─────────────────────
+type DetailsState = { status: "idle" | "loading" } | { status: "ready"; data: TownDetailsFile } | { status: "error" };
+
+function useTownDetails(active: boolean, label: string): { state: DetailsState; retry: () => void } {
+  const [state, setState] = useState<DetailsState>({ status: "idle" });
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    if (!active) return;
+    let cancelled = false;
+    setState({ status: "loading" });
+    loadTownDetails(label).then(
+      (data) => { if (!cancelled) setState({ status: "ready", data }); },
+      () => { if (!cancelled) setState({ status: "error" }); },
+    );
+    return () => { cancelled = true; };
+    // 標籤只用在載入提示：換語系不必重抓
+  }, [active, attempt]);
+  return { state, retry: useCallback(() => setAttempt((n) => n + 1), []) };
+}
+
+/** 第一次捲進畫面（沒有 IntersectionObserver 的環境視為已在畫面內） */
+function useSeen(): [React.RefObject<HTMLDivElement | null>, boolean] {
+  const ref = useRef<HTMLDivElement>(null);
+  const [seen, setSeen] = useState(() => typeof IntersectionObserver === "undefined");
+  useEffect(() => {
+    const el = ref.current;
+    if (seen || !el) return;
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { setSeen(true); io.disconnect(); } }, { rootMargin: "120px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [seen]);
+  return [ref, seen];
+}
+
+/** 圖表位置：進到畫面才載入圖表資料；載入中、失敗、這個鄉鎮沒有資料各有文字 */
+export function DetailSlot({ code, theme, isDark, children }: { code: string; theme: FeaturePalette; isDark: boolean; children: (d: TownDetail | null, file: TownDetailsFile) => ReactNode }) {
+  const T = useTerritoryText();
+  const [ref, seen] = useSeen();
+  const { state, retry } = useTownDetails(seen, T.profileDetailLoadingLabel);
+  const err = isDark ? COLORS.statusErr : LIGHT.statusErr;
+  return (
+    <div ref={ref} className="tp-detail">
+      {state.status === "error" ? (
+        <div role="alert" className="tp-detail-msg" style={{ color: err }}>
+          {T.profileDetailFailed}
+          <button type="button" className="territory-btn tp-layer" onClick={retry}>{T.profileRetry}</button>
+        </div>
+      ) : state.status === "ready" ? children(detailOf(state.data, code), state.data)
+        : <div role="status" className="tp-detail-msg" style={{ color: theme.textDim }}>{T.profileDetailLoading}</div>}
+    </div>
+  );
+}
+
+// ── 圖 ────────────────────────────────────────────────────────────
+const NONE = (theme: FeaturePalette, text: string) => <div className="tp-detail-msg" style={{ color: theme.textDim }}>{text}</div>;
+
+export function PyramidChart({ detail, name, theme, isDark, fmt }: { detail: TownDetail | null; name: string; theme: FeaturePalette; isDark: boolean; fmt: (n: number) => string }) {
+  const T = useTerritoryText();
+  const m = pyramidModel(detail?.pyramid ?? null);
+  if (!m) return NONE(theme, T.profileDetailNone);
+  const W = 340, mid = 26, side = (W - mid) / 2, bh = 10, pitch = 11, H = m.bands.length * pitch + 2;
+  const cm = categoricalColor(0, isDark), cf = categoricalColor(1, isDark);
+  return (
+    <figure className="tp-chart">
+      <div className="tp-legend-inline" style={{ color: theme.textMuted }}>
+        <span><i style={{ background: cm }} />{T.profileMale}</span><span><i style={{ background: cf }} />{T.profileFemale}</span>
+      </div>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={T.profilePyramidAria(name, fmt(m.male), fmt(m.female))} className="tp-svg">
+        {/* 年齡由下（0 歲）到上（95+）；男在左、女在右，兩側同一把尺 */}
+        {m.bands.map((b, i) => {
+          const y = (m.bands.length - 1 - i) * pitch + 1;
+          const wm = (b.m / m.max) * side, wf = (b.f / m.max) * side;
+          return (
+            <g key={b.label}>
+              <title>{`${b.label}: ${T.profileMale} ${fmt(b.m)} / ${T.profileFemale} ${fmt(b.f)}`}</title>
+              <rect x={side - wm} y={y} width={wm} height={bh} fill={cm} />
+              <rect x={side + mid} y={y} width={wf} height={bh} fill={cf} />
+              <text x={side + mid / 2} y={y + bh - 1.5} textAnchor="middle" fontSize={FONT_SIZE.xs} fill={theme.textDim} fontFamily={FONT_DATA}>{b.label}</text>
+            </g>
+          );
+        })}
+      </svg>
+      <figcaption style={{ color: theme.textDim }}>{T.profilePyramidNote}</figcaption>
+    </figure>
+  );
+}
+
+export function StackChart({ id, detail, file, lang, theme, isDark, fmt }: { id: StackId; detail: TownDetail | null; file: TownDetailsFile; lang: TerritoryLang; theme: FeaturePalette; isDark: boolean; fmt: (n: number) => string }) {
+  const T = useTerritoryText();
+  const segs = stackModel(id, detail, file._schema.labels, lang);
+  if (!segs) return NONE(theme, T.profileDetailNone);
+  // 顏色依固定順序取，換鄉鎮同一組同一色
+  const color = (key: string) => categoricalColor(STACK_ORDER[id].indexOf(key), isDark);
+  return (
+    <figure className="tp-chart">
+      <div className="tp-stack" role="img" aria-label={segs.map((s) => `${s.label} ${fmt(s.pct)}%`).join("、")} style={{ background: theme.bgStrong }}>
+        {segs.map((s) => <i key={s.key} title={`${s.label} ${fmt(s.pct)}%`} style={{ flexGrow: s.pct, background: color(s.key) }} />)}
+      </div>
+      <ul className="tp-stack-legend" style={{ color: theme.textMuted }}>
+        {segs.map((s) => (
+          <li key={s.key}><i style={{ background: color(s.key) }} />{s.label}<b style={{ color: theme.textStrong, fontFamily: FONT_DATA, fontWeight: FONT_WEIGHT.semibold }}>{fmt(s.pct)}%</b></li>
+        ))}
+      </ul>
+    </figure>
+  );
+}
+
+export function SparkChart({ years, values, name, lang, theme, isDark, fmtValue, calendarYears }: {
+  years: number[] | undefined; values: (number | null)[] | undefined; name: string; lang: TerritoryLang; theme: FeaturePalette; isDark: boolean;
+  fmtValue: (v: number) => string; /** 年份是民國年時，英日文換成西元 */ calendarYears?: boolean;
+}) {
+  const T = useTerritoryText();
+  const m = sparkModel(years, values);
+  if (!m) return NONE(theme, T.profileDetailNone);
+  const W = 150, H = 36, padX = 4, top = 4, base = H - 4;
+  const n = m.points.length;
+  const x = (i: number) => padX + (n === 1 ? (W - 2 * padX) / 2 : (i / (n - 1)) * (W - 2 * padX));
+  const y = (v: number) => base - (m.max > 0 ? (v / m.max) * (base - top) : 0); // 底線＝0，不放大小鄉鎮的跳動
+  const stroke = isDark ? COLORS.accent : LIGHT.accent;
+  const runs: { i: number; v: number }[][] = [];
+  m.points.forEach((p, i) => {
+    if (p.v === null) { runs.push([]); return; }
+    if (!runs.length) runs.push([]);
+    runs[runs.length - 1]!.push({ i, v: p.v });
+  });
+  const yr = (v: number) => (calendarYears ? incomeYear(v, lang) : v);
+  const f = m.first!, l = m.last!;
+  return (
+    <figure className="tp-chart tp-spark">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={T.profileSparkAria(name, yr(f.year), fmtValue(f.v!), yr(l.year), fmtValue(l.v!))} className="tp-svg-spark">
+        <line x1={padX} x2={W - padX} y1={base} y2={base} stroke={theme.border} strokeWidth={1} />
+        {runs.filter((r) => r.length > 1).map((r) => <polyline key={r[0]!.i} points={r.map((p) => `${x(p.i)},${y(p.v)}`).join(" ")} fill="none" stroke={stroke} strokeWidth={1.5} />)}
+        {m.points.map((p, i) => p.v === null ? null : <circle key={p.year} cx={x(i)} cy={y(p.v)} r={2} fill={stroke}><title>{`${yr(p.year)}: ${fmtValue(p.v)}`}</title></circle>)}
+      </svg>
+      <figcaption className="tp-spark-ends" style={{ color: theme.textDim, fontFamily: FONT_CJK }}>
+        <span>{yr(f.year)}　<b style={{ color: theme.textStrong, fontFamily: FONT_DATA, fontWeight: FONT_WEIGHT.semibold }}>{fmtValue(f.v!)}</b></span>
+        <span>{yr(l.year)}　<b style={{ color: theme.textStrong, fontFamily: FONT_DATA, fontWeight: FONT_WEIGHT.semibold }}>{fmtValue(l.v!)}</b></span>
+      </figcaption>
+    </figure>
+  );
+}
+
+// ── 區塊（標題、年份、一句話、圖）────────────────────────────────────
+export function BlockView({ block, code, theme, isDark, lang, fmt, fmtMoney }: {
+  block: BlockModel; code: string; theme: FeaturePalette; isDark: boolean; lang: TerritoryLang; fmt: (n: number) => string; fmtMoney: (v: number) => string;
+}) {
+  return (
+    <div className="tp-block" data-tp={`block-${block.id}`} style={{ borderTop: `1px dashed ${theme.border}`, paddingTop: SPACING.sm }}>
+      <div className="tp-block-head" title={block.hint ?? undefined} style={{ color: theme.textMuted }}>
+        {block.title}{block.year && <small className="tp-year" style={{ color: theme.textDim }}>{block.year}</small>}
+      </div>
+      {block.caption && <div className="tp-rownote" style={{ color: theme.textDefault }}>{block.caption}</div>}
+      <DetailSlot code={code} theme={theme} isDark={isDark}>
+        {(d, file) => block.id === "pyramid" ? <PyramidChart detail={d} name={block.title} theme={theme} isDark={isDark} fmt={fmt} />
+          : block.id === "income" ? <SparkChart years={d?.income?.years} values={d?.income?.median_wan} name={block.title} lang={lang} theme={theme} isDark={isDark} fmtValue={fmtMoney} calendarYears />
+          : <StackChart id={block.id} detail={d} file={file} lang={lang} theme={theme} isDark={isDark} fmt={fmt} />}
+      </DetailSlot>
+    </div>
+  );
+}
+
+/** 出生率、死亡率列下的年序列 */
+export function VitalSpark({ kind, name, code, theme, isDark, lang, fmtValue }: { kind: "birth_rate" | "death_rate"; name: string; code: string; theme: FeaturePalette; isDark: boolean; lang: TerritoryLang; fmtValue: (v: number) => string }) {
+  return (
+    <DetailSlot code={code} theme={theme} isDark={isDark}>
+      {(d) => <SparkChart years={d?.vital?.years} values={d?.vital?.[kind]} name={name} lang={lang} theme={theme} isDark={isDark} fmtValue={fmtValue} />}
+    </DetailSlot>
+  );
+}

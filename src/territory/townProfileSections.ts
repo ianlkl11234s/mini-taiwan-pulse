@@ -17,20 +17,25 @@ export interface SectionDef {
   main: readonly string[];
   more: readonly string[];
   introIsData?: boolean;
+  /** 圖表區塊（要等圖表資料）：main 接在主畫面列的後面，more 放在展開裡 */
+  blocks?: { main?: readonly BlockId[]; more?: readonly BlockId[] };
 }
 
+/** 圖表區塊：人口金字塔、婚姻與教育與行業組成橫條、所得中位數趨勢（出生率、死亡率的年序列接在列下，不算區塊） */
+export type BlockId = "pyramid" | "marital" | "edu" | "industry" | "income";
+
 /** 主畫面每段最多幾個數字 */
-export const MAIN_MAX = 6;
+export const MAIN_MAX = 7;
 
 /** 十一段，依序。輔助指標 bed_nb、stop、flood、debris 也列，但不進前三／後三 */
 export const SECTION_DEFS: readonly SectionDef[] = [
-  { id: "population", titleKey: "territory.profile.sec.population", main: ["reg_pop", "growth", "old", "solo_hh", "gfr"], more: [], introIsData: true },
+  { id: "population", titleKey: "territory.profile.sec.population", main: ["reg_pop", "growth", "old", "solo_hh", "gfr", "birth_rate", "death_rate"], more: [], introIsData: true, blocks: { main: ["pyramid"], more: ["marital", "edu"] } },
   { id: "flow", titleKey: "territory.profile.sec.flow", main: ["night_vs_reg", "commute_out", "weekend_ratio"], more: [] },
-  { id: "care", titleKey: "territory.profile.sec.care", main: ["bed", "bed_nb", "er", "cvs", "smr"], more: [] },
+  { id: "care", titleKey: "territory.profile.sec.care", main: ["bed", "bed_nb", "er", "cvs", "smr"], more: ["home_death"] },
   { id: "transport", titleKey: "territory.profile.sec.transport", main: ["bus", "stop", "accident_per_km2"], more: [] },
-  { id: "work", titleKey: "territory.profile.sec.work", main: ["st_jobs_ratio", "st_prod_per_worker", "tour_lodging_count"], more: [], introIsData: true },
+  { id: "work", titleKey: "territory.profile.sec.work", main: ["st_jobs_ratio", "st_prod_per_worker", "tour_lodging_count", "work_pop", "biz_age"], more: [], introIsData: true, blocks: { main: ["industry"] } },
   { id: "agri", titleKey: "territory.profile.sec.agri", main: ["crop_top"], more: ["crop_top#2", "crop_top#3"] },
-  { id: "housing", titleKey: "territory.profile.sec.housing", main: ["st_pir_std", "inc", "price", "unused_housing", "kwh_hh"], more: [] },
+  { id: "housing", titleKey: "territory.profile.sec.housing", main: ["st_pir_std", "inc", "price", "unused_housing", "kwh_hh", "income_spread"], more: [], blocks: { more: ["income"] } },
   { id: "hazard", titleKey: "territory.profile.sec.hazard", main: ["forest", "flood", "debris", "st_shelter_indoor_per100", "debris_red"], more: [] },
   { id: "pollution", titleKey: "territory.profile.sec.pollution", main: ["complaint_top"], more: ["complaint_top#2", "complaint_top#3"] },
   { id: "ethnic", titleKey: "territory.profile.sec.ethnic", main: [], more: [] },
