@@ -10,6 +10,10 @@ import { Row, Title } from "../components/featureInfo/shared";
 import { DARK_FEATURE, FeatureThemeProvider, LIGHT_FEATURE, useFeatureTheme } from "../components/featureInfo/featureTheme";
 import { COLORS, FONT_CJK, FONT_DATA, FONT_SIZE, FONT_WEIGHT, LIGHT, RADIUS, SPACING, SURFACE } from "../styles/designTokens";
 import { useLocale } from "../state/localeStore";
+import { placeName } from "../i18n/placeText";
+import { SOURCE_LABEL_I18N } from "./sourceLabelTranslations";
+import { SCORE_TEXT_I18N } from "./cardTextTranslations";
+import { loadTownProfiles } from "./townProfileModel";
 import { beatCaption, eyebrowText, useTerritoryText, type TerritoryText } from "./territoryText";
 import {
   attrFormula, attrHint, attrShortName, availableAtRes, borrowedFromRes, buildColorScale, isStateMain, stateFamilyOf, stateScoreField, townValueTag, industryGroupOf, dominantResource, formatAttrValue, gradeColor, gradeStateOf, gradeThresholds, groupItems,
@@ -55,6 +59,32 @@ export function TerritoryCard({ isDark }: { isDark: boolean }) {
   );
 }
 
+/**
+ * 卡片標題的地名。英文：鄉鎮用 town_profiles 的官方英譯（與鄉鎮檔案同源，載入前先用地名表），縣市用地名表；
+ * 日文保留漢字。村里名沒有官方英譯，原樣顯示。
+ */
+function useCardPlace(props: Record<string, unknown>): string {
+  const i18n = useLocale();
+  const T = useTerritoryText();
+  const lang = territoryLang(i18n.active);
+  const code = typeof props.town_code === "string" ? props.town_code : "";
+  const [en, setEn] = useState<{ code: string; name: string } | null>(null);
+  useEffect(() => {
+    if (lang !== "en" || !code) return;
+    let cancelled = false;
+    loadTownProfiles(T.profileLoadingLabel).then((d) => { const n = d.towns[code]?.en; if (!cancelled && n) setEn({ code, name: n }); }, () => {});
+    return () => { cancelled = true; };
+  }, [lang, code, T.profileLoadingLabel]);
+  const county = present(props.county) ? String(props.county) : "";
+  const town = present(props.town) ? String(props.town) : "";
+  const village = present(props.village) ? String(props.village) : "";
+  if (lang !== "en") return [county, town, village].filter(Boolean).join(" ");
+  const countyEn = county ? placeName(county, i18n, code ? code.slice(0, 5) : null) : "";
+  const townEn = town ? (en && en.code === code ? en.name : placeName(town, i18n, code || null)) : "";
+  const head = [townEn, countyEn].filter(Boolean).join(", ");
+  return village ? `${village}, ${head}` : head;
+}
+
 function CardBody({ props, isDark }: { props: Record<string, unknown>; isDark: boolean }) {
   const t = useFeatureTheme();
   const T = useTerritoryText();
@@ -68,7 +98,7 @@ function CardBody({ props, isDark }: { props: Record<string, unknown>; isDark: b
   const { list, groups: fileGroups } = useTerritoryModel(true);
   const res = Number(props.res);
   const level = levelOf(mode, res as TerritoryRes);
-  const place = [props.county, props.town, props.village].filter(present).map(String).join(" ") || T.uncovered;
+  const place = useCardPlace(props) || T.uncovered;
   const accent = isDark ? COLORS.accent : LIGHT.accent;
   const unitType = mode !== "grid" ? T.unitType(props.unit_type) : null;
   const byKey = useMemo(() => new Map(list.map((a) => [a.key, a] as const)), [list]);
@@ -316,10 +346,11 @@ function GroupDetail({ group, list, props, level, mode, rankScope, isDark, forma
 }) {
   const t = useFeatureTheme();
   const T = useTerritoryText();
-  const lang = territoryLang(useLocale().active);
+  const i18n = useLocale();
+  const lang = territoryLang(i18n.active);
   const { main, parts } = useMemo(() => groupItems(list, group), [list, group]);
   const sources = groupSources([...main, ...[...parts.values()].flat()], lang, T);
-  const county = present(props.county) ? String(props.county) : null;
+  const county = present(props.county) ? (lang === "zh-TW" ? String(props.county) : placeName(String(props.county), i18n)) : null;
   const unitTypeName = T.unitType(props.unit_type);
   const area = rankScope === "county" ? county : rankScope === "type" ? (unitTypeName ? `${T.rankType}（${unitTypeName}）` : null) : null;
 
@@ -340,7 +371,7 @@ function GroupDetail({ group, list, props, level, mode, rankScope, isDark, forma
           const borrowed = borrowedFromRes(props, field);
           return (
             <div key={a.key}>
-              <Row label={T.scoreLabel(a.key as ScoreKey)} value={caption} color={s.state === "grade" ? undefined : t.textDim} title={[levelNote(a, level), levelFormula(a, level)].filter(Boolean).join("\n") || undefined} />
+              <Row label={T.scoreLabel(a.key as ScoreKey)} value={caption} color={s.state === "grade" ? undefined : t.textDim} title={[levelNote(a, level), levelFormula(a, level)].filter((x): x is string => !!x).map((x) => (lang === "zh-TW" ? x : SCORE_TEXT_I18N[x]?.[lang] ?? x)).join("\n") || undefined} />
               {borrowed !== null && <SmallNote text={T.fromNeighbourAt(T.resLabel(borrowed) ?? "")} />}
               {a.key === "score_stability" && <SmallNote text={T.stabilityScope} />}
             </div>
@@ -565,7 +596,7 @@ function groupSources(items: TerritoryAttribute[], lang: TerritoryLang, T: Terri
     // 狀態大類：英日文介面用介面字的來源行（source_label 只有中文）
     const fam = lang !== "zh-TW" ? stateFamilyOf(a.key) : null;
     if (fam) { out.add(T.stateSource(fam.id)); continue; }
-    if (a.source_label) { out.add(a.source_label); continue; }
+    if (a.source_label) { out.add(lang === "zh-TW" ? a.source_label : SOURCE_LABEL_I18N[a.source_label]?.[lang] ?? a.source_label); continue; }
     if (!a.source || /^同/.test(a.source.trim())) continue;
     const src = humanSource(a.source);
     if (src) out.add(a.source_date ? `${src} · ${a.source_date}` : src);

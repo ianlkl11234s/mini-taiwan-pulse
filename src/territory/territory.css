@@ -151,3 +151,11 @@
 .tp-svg-spark { display: block; width: 150px; height: 36px; }
 .tp-spark { display: flex; align-items: center; gap: var(--space-md); }
 .tp-spark-ends { display: flex; flex-direction: column; gap: 1px; font-size: var(--font-sm) !important; }
+
+/* 說明收合鈕（鄉鎮檔案各列／表／圖表旁）：平常是暗字色不搶眼，hover 變亮加底，展開用強調色，focus-visible 外框同 .territory-btn */
+.tp-info { display: inline-flex; align-items: center; gap: var(--space-xs); vertical-align: middle; margin-left: var(--space-sm); padding: 3px; border: none; border-radius: var(--radius-sm); background: transparent; color: var(--tp-info-color, inherit); cursor: pointer; font: var(--font-weight-regular) var(--font-xs) / 1 var(--font-cjk); }
+.tp-info:hover { background: var(--control-bg-hover); filter: brightness(1.3); }
+.tp-info[aria-expanded="true"] { color: var(--accent); }
+.tp-info-label { padding: 2px 4px; margin-left: 0; }
+.tp-tbl-head .tp-info-label { margin-left: var(--space-sm); }
+.tp-tbl-row > .tp-tbl-notes { grid-column: 1 / -1; display: flex; flex-direction: column; }

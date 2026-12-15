@@ -54,6 +54,11 @@ const SUPPLEMENT: Place[] = [{ code: "64000050", county: "高雄市", town: "三
 // 新竹市三個區在 CSV 沒有 town_code；代碼取 R2 邊界（TOWN_MOI_1140318）
 const HSINCHU_CITY_CODES: Record<string, string> = { 東區: "10018010", 北區: "10018020", 香山區: "10018030" };
 
+// CSV 譯名的更正（以 town_profiles 的官方英譯為準，鄉鎮檔案與輪廓卡才一致）：桃園區在 CSV 少一個空格；其餘三筆拼法與鄉鎮檔案不同
+const EN_FIXES: Record<string, string> = {
+  "68000010": "Taoyuan District", "10014110": "Lüdao Township", "63000110": "Shilin District", "67000370": "West Central District",
+};
+
 const rows = parseCsv(readFileSync(csvPath, "utf8")).filter((r) => r.category === "admin");
 const places: Place[] = [];
 for (const r of rows) {
@@ -70,6 +75,7 @@ for (const r of rows) {
 }
 places.push(...SUPPLEMENT);
 
+for (const p of places) if (EN_FIXES[p.code]) p.en = EN_FIXES[p.code]!;
 const byCode = new Map<string, Place>();
 for (const p of places) byCode.set(p.code, p);
 const all = [...byCode.values()].sort((a, b) => a.code.localeCompare(b.code));

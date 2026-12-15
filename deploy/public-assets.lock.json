@@ -3900,11 +3900,11 @@
    "s3_key": "deploy-assets/geo/h3_territory/attributes_20261215.json"
   },
   {
-   "path": "public/geo/h3_territory/town_details_20261221.json",
-   "bytes": 734967,
-   "sha256": "9400fa217974cd42befa27264db4b5dfeaa6a3773e269297f1b4661749c06797",
+   "path": "public/geo/h3_territory/town_details_20261222.json",
+   "bytes": 781581,
+   "sha256": "56ac6441828f25243e7aa9efb64981a4c63cd34dea216bc6ab3f23b5d02948de",
    "delivery": "r2",
-   "s3_key": "deploy-assets/geo/h3_territory/town_details_20261221.json"
+   "s3_key": "deploy-assets/geo/h3_territory/town_details_20261222.json"
   },
   {
    "path": "public/geo/h3_territory/town_profiles_20261214.json",
@@ -3921,11 +3921,11 @@
    "s3_key": "deploy-assets/geo/h3_territory/town_profiles_20261215.json"
   },
   {
-   "path": "public/geo/h3_territory/town_profiles_20261221.json",
-   "bytes": 2992801,
-   "sha256": "579ade73fb44b0595ccf11ff3aad56b70f29eca84fef6479e43d3758905ea003",
+   "path": "public/geo/h3_territory/town_profiles_20261222.json",
+   "bytes": 3008598,
+   "sha256": "75b2c8558f3d618551ceabe2b7810c47375a339866c59447159a63799a7dfeec",
    "delivery": "r2",
-   "s3_key": "deploy-assets/geo/h3_territory/town_profiles_20261221.json"
+   "s3_key": "deploy-assets/geo/h3_territory/town_profiles_20261222.json"
   },
   {
    "path": "public/geo/h3_territory/tw_h3_admin_20261130.pmtiles",

@@ -438,5 +438,11 @@
   "territory.profile.asp.rpiSta": "{sta} 個測站、採計 {used} 個；最髒的測站近 12 個月 RPI {max}",
   "territory.profile.year.mixed": "混合年份",
   "territory.profile.year.vs": "{a} 對 {b}",
-  "territory.profile.year.ymRange": "{a}～{b}"
+  "territory.profile.year.ymRange": "{a}～{b}",
+  "territory.profile.block.hp": "逐年單價中位數（萬元／坪）",
+  "territory.profile.block.hpPartial": "未滿年",
+  "territory.profile.block.hpNote1": "2025 年起成交筆數明顯偏少（全台約為 2024 年的一半），原因未確認",
+  "territory.profile.block.hpNote2": "2026 年只到 9 月，且最後幾個月登錄不完整",
+  "territory.profile.note.label": "說明",
+  "territory.profile.note.aria": "{name}：說明"
 }

@@ -27,6 +27,7 @@ import { LAYOUT } from "../styles/designTokens";
 import { LONG_TERM_BAR_RESERVE_VAR } from "../components/longTermBar/longTermBarLayout";
 import { LEFT_DOCK_X, PROFILE_WIDTH, barTop, dockTop, bestPadding, mobilePadding, paddingCandidates, type BarSize } from "./townProfileLayout";
 import { BlockView, VitalSpark } from "./TownProfileCharts";
+import { NoteBody, NoteButton, useNoteToggle } from "./TownProfileNotes";
 import "./territory.css";
 
 /** 雷達：256 px 寬（兩側各留 70 px 放標籤，英日文最長軸名也放得下）、標籤 11 px */
@@ -85,17 +86,19 @@ function useProfileCtx(data: TownProfilesFile | null): ProfileCtx | null {
 }
 
 // ── 版面小件 ──────────────────────────────────────────────────────
-function Row({ row, t }: { row: ProfileRow; t: ReturnType<typeof useFeatureTheme> }) {
+export function Row({ row, t, defaultOpen }: { row: ProfileRow; t: ReturnType<typeof useFeatureTheme>; /** 測試用：說明預設展開 */ defaultOpen?: boolean }) {
   const T = useTerritoryText();
   const na = row.value === null;
   const text = rowValueText(row);
   const reason = na ? row.missing : null;
+  const note = useNoteToggle(defaultOpen);
   return (
     <>
       <div className={`tp-row${reason ? " tp-row-na" : ""}`} role="group" aria-label={`${row.name}${row.year ? `（${row.year}）` : ""}：${na ? (reason ?? T.uncovered) : `${text}${row.rank ? `，${row.rank}` : ""}`}`}>
         <span style={{ color: t.textMuted }} title={row.hint ?? undefined}>
           {row.name}
           {row.year && <small className="tp-year" style={{ color: t.textDim }}>{row.year}</small>}
+          {row.notes.length > 0 && <NoteButton open={note.open} id={note.id} onToggle={note.toggle} name={row.name} color={t.textDim} />}
         </span>
         {reason ? (
           <span className="tp-reason" style={{ color: t.textDim }}>{reason}</span>
@@ -112,8 +115,56 @@ function Row({ row, t }: { row: ProfileRow; t: ReturnType<typeof useFeatureTheme
         )}
         {!reason && row.bar && <span title={row.rankTitle ?? undefined} style={{ fontSize: FONT_SIZE.sm, color: t.textMuted, textAlign: "right", lineHeight: 1.25 }}>{na ? "" : row.rank}</span>}
       </div>
-      {row.notes.map((n) => <div key={n} className="tp-rownote" style={{ color: t.textDim }}>{n}</div>)}
+      {row.notes.length > 0 && <NoteBody open={note.open} id={note.id}>{row.notes.map((n) => <div key={n} className="tp-rownote" style={{ color: t.textDim }}>{n}</div>)}</NoteBody>}
     </>
+  );
+}
+
+/** 小表：每列預設一行（名稱、值、名次）；補充數字與註記收進該列的說明，表的總註記收進表頭的說明 */
+export function TableBlock({ tb, palette, defaultOpen }: { tb: TableModel; palette: ReturnType<typeof useFeatureTheme>; defaultOpen?: boolean }) {
+  const head = useNoteToggle(defaultOpen);
+  return (
+    <div className="tp-tbl" data-tp={`table-${tb.id}`} style={{ borderTop: `1px dashed ${palette.border}` }}>
+      <div className="tp-tbl-head" style={{ color: palette.textMuted }}>
+        {tb.title}{tb.year && <small className="tp-year" style={{ color: palette.textDim }}> {tb.year}</small>}
+        {tb.notes.length > 0 && <NoteButton open={head.open} id={head.id} onToggle={head.toggle} name={tb.title} color={palette.textDim} label />}
+      </div>
+      {tb.notes.length > 0 && <NoteBody open={head.open} id={head.id}>{tb.notes.map((n) => <div key={n} style={{ fontSize: FONT_SIZE.sm, color: palette.textDim, lineHeight: 1.5, marginTop: 2 }}>{n}</div>)}</NoteBody>}
+      {tb.rows.map((r) => <TableRowView key={r.id} r={r} palette={palette} defaultOpen={defaultOpen} />)}
+    </div>
+  );
+}
+function TableRowView({ r, palette, defaultOpen }: { r: TableModel["rows"][number]; palette: ReturnType<typeof useFeatureTheme>; defaultOpen?: boolean }) {
+  const note = useNoteToggle(defaultOpen);
+  const hasNote = !!r.aux || r.notes.length > 0;
+  return (
+    <div className="tp-tbl-row" data-tp={`trow-${r.id}`} style={{ borderColor: palette.border }}>
+      <span style={{ color: palette.textMuted, fontSize: FONT_SIZE.md }}>
+        {r.name}
+        {hasNote && <NoteButton open={note.open} id={note.id} onToggle={note.toggle} name={r.name} color={palette.textDim} />}
+      </span>
+      <span className="tp-tbl-val" style={{ color: r.value === null ? palette.textDim : palette.textStrong, fontFamily: r.value === null ? FONT_CJK : FONT_DATA, fontSize: FONT_SIZE.md, fontWeight: FONT_WEIGHT.semibold }}>{r.value ?? "—"}</span>
+      {r.rank && <span className="tp-tbl-rank" title={r.rankTitle ?? undefined} style={{ color: palette.textMuted }}>{r.rank}</span>}
+      {r.value === null && r.missing && <span className="tp-tbl-why" style={{ color: palette.textDim }}>{r.missing}</span>}
+      {hasNote && note.open && (
+        <span id={note.id} className="tp-tbl-notes">
+          {r.aux && <span className="tp-tbl-aux" style={{ color: palette.textDim }}>{r.aux}</span>}
+          {r.notes.map((n) => <span key={n} className="tp-tbl-why" style={{ color: palette.textDim }}>{n}</span>)}
+        </span>
+      )}
+    </div>
+  );
+}
+
+/** 段落底部的總註記：收進一個「說明」 */
+export function SectionNotes({ notes, name, palette, defaultOpen }: { notes: string[]; name: string; palette: ReturnType<typeof useFeatureTheme>; defaultOpen?: boolean }) {
+  const note = useNoteToggle(defaultOpen);
+  if (notes.length === 0) return null;
+  return (
+    <div style={{ marginTop: 3 }}>
+      <NoteButton open={note.open} id={note.id} onToggle={note.toggle} name={name} color={palette.textDim} label />
+      <NoteBody open={note.open} id={note.id}>{notes.map((n) => <div key={n} style={{ fontSize: FONT_SIZE.sm, color: palette.textDim, lineHeight: 1.5, marginTop: 3 }}>{n}</div>)}</NoteBody>
+    </div>
   );
 }
 
@@ -313,6 +364,7 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
   );
   const fmt1 = (n: number) => i18n.formatNumber(n, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const lang = territoryLang(i18n.active);
+  const fmtPing = (v: number) => (lang === "en" ? enMoney(i18n.t, i18n.formatNumber, v, true) : `${fmt1(v)} ${i18n.t("territory.profile.unit.wanPing")}`);
   const fmtMoney = (v: number) => (lang === "en" ? enMoney(i18n.t, i18n.formatNumber, v, false) : `${fmt1(v)} ${i18n.t("territory.profile.unit.wan")}`);
   const rowWithSpark = (r: ProfileRow) => (
     <Fragment key={r.id}>
@@ -320,23 +372,8 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
       {r.spark && profileCode && <VitalSpark kind={r.spark} last={r.sparkLast} name={r.name} code={profileCode} theme={palette} isDark={isDark} lang={lang} fmtValue={(v) => `${fmt1(v)}‰`} />}
     </Fragment>
   );
-  const tableView = (tb: TableModel) => (
-    <div key={tb.id} className="tp-tbl" data-tp={`table-${tb.id}`} style={{ borderTop: `1px dashed ${palette.border}` }}>
-      <div className="tp-tbl-head" style={{ color: palette.textMuted }}>{tb.title}{tb.year && <small className="tp-year" style={{ color: palette.textDim }}> {tb.year}</small>}</div>
-      {tb.rows.map((r) => (
-        <div key={r.id} className="tp-tbl-row" data-tp={`trow-${r.id}`} style={{ borderColor: palette.border }}>
-          <span style={{ color: palette.textMuted, fontSize: FONT_SIZE.md }}>{r.name}</span>
-          <span className="tp-tbl-val" style={{ color: r.value === null ? palette.textDim : palette.textStrong, fontFamily: r.value === null ? FONT_CJK : FONT_DATA, fontSize: FONT_SIZE.md, fontWeight: FONT_WEIGHT.semibold }}>{r.value ?? "—"}</span>
-          {r.aux && <span className="tp-tbl-aux" style={{ color: palette.textDim }}>{r.aux}</span>}
-          {r.rank && <span className="tp-tbl-rank" title={r.rankTitle ?? undefined} style={{ color: palette.textMuted }}>{r.rank}</span>}
-          {r.value === null && r.missing && <span className="tp-tbl-why" style={{ color: palette.textDim }}>{r.missing}</span>}
-          {r.notes.map((n) => <span key={n} className="tp-tbl-why" style={{ color: palette.textDim }}>{n}</span>)}
-        </div>
-      ))}
-      {tb.notes.map((n) => <div key={n} style={{ fontSize: FONT_SIZE.sm, color: palette.textDim, lineHeight: 1.5, marginTop: 2 }}>{n}</div>)}
-    </div>
-  );
-  const blockView = (b: BlockModel) => profileCode ? <BlockView key={b.id} block={b} code={profileCode} theme={palette} isDark={isDark} lang={lang} fmt={fmt1} fmtMoney={fmtMoney} /> : null;
+  const tableView = (tb: TableModel) => <TableBlock key={tb.id} tb={tb} palette={palette} />;
+  const blockView = (b: BlockModel) => profileCode ? <BlockView key={b.id} block={b} code={profileCode} theme={palette} isDark={isDark} lang={lang} fmt={fmt1} fmtMoney={fmtMoney} fmtPing={fmtPing} /> : null;
   const sectionBlock = (s: NonNullable<typeof model>["sections"][number]) => (
     <section key={s.id} id={`tp-s-${s.id}`} className="tp-sec" aria-labelledby={`tp-h-${s.id}`} style={{ borderTop: `1px solid ${palette.border}` }}>
       <h3 id={`tp-h-${s.id}`} style={{ margin: "0 0 4px", fontSize: FONT_SIZE.lg, fontWeight: FONT_WEIGHT.bold, color: palette.textStrong }}>{s.heading}</h3>
@@ -345,7 +382,7 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
       {s.tables.map(tableView)}
       {s.blocks.map(blockView)}
       {s.more.length + s.moreBlocks.length + s.moreTables.length > 0 && <CardDisclosure label={T.profileMore(s.more.length + s.moreBlocks.length + s.moreTables.length)}>{s.more.map(rowWithSpark)}{s.moreTables.map(tableView)}{s.moreBlocks.map(blockView)}</CardDisclosure>}
-      {s.notes.map((n) => <div key={n} style={{ fontSize: FONT_SIZE.sm, color: palette.textDim, lineHeight: 1.5, marginTop: 3 }}>{n}</div>)}
+      <SectionNotes notes={s.notes} name={s.heading} palette={palette} />
     </section>
   );
   /** 章節跳轉：只列有顯示的段；點了把該段捲到上緣（減少動態時不平滑） */
