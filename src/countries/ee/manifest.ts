@@ -4,7 +4,7 @@ import type { EeDataKey } from "./keys";
 import type { LayerManifestEntry } from "../../data/layerManifest";
 import { layerName } from "../../data/layerManifest";
 import { EE_DATA_SPECS } from "./eeDataLayers";
-import { BedDouble, Biohazard, Building2, Bus, Cable, CarFront, Church, Construction, Droplet, Droplets, Flame, Footprints, Fuel, HeartHandshake, Hospital, Landmark, Layers, type LucideIcon, Mail, Map, Mountain, Plane, Recycle, Route, School, Shield, Siren, Sprout, SquareParking, Tent, TrainTrack, TreePine, Trees, Trophy, Users, Waves, Wind } from "lucide-react";
+import { LampWallDown, Gauge, Ship, BedDouble, Biohazard, Building2, Bus, Cable, CarFront, Church, Construction, Droplet, Droplets, Flame, Footprints, Fuel, HeartHandshake, Hospital, Landmark, Layers, type LucideIcon, Mail, Map, Mountain, Plane, Recycle, Route, School, Shield, Siren, Sprout, SquareParking, Tent, TrainTrack, TreePine, Trees, Trophy, Users, Waves, Wind } from "lucide-react";
 
 /** 愛沙尼亞第 0、1、3–9 波 42 層（2026-12-01）：規格在 eeDataLayers.ts，本表只放側欄分類、名稱、上游說明。範圍：本土與島嶼，15 縣、78 地方政府。 */
 const EE_DATA_ENTRY_META: Record<EeDataKey, { theme: string; group: string; zh: string; alt: string; icon: LucideIcon; description: string; topics: string[]; processing: string; note: string }> = {
@@ -92,6 +92,19 @@ const EE_DATA_ENTRY_META: Record<EeDataKey, { theme: string; group: string; zh: 
     description: "愛沙尼亞EELIS 森林關鍵棲地（vääriselupaik）17,480 處：多為小面積，z9 起；只是調查登記，不是法定保護區", processing: "Keskkonnaagentuur — Keskkonnaregister (EELIS): vääriselupaigad；gsavalik／來源 WFS 擷取，地方政府歸屬以 EHAK 含領海面空間判定；PMTiles habitats z9 起（analytics pipelines/base_map/ee/build_waves.py）", note: "相當於 CC BY 4.0（Maa- ja Ruumiamet 開放資料授權）" },
   eeMires: { theme: "自然保育", group: "濕地", zh: "沼澤", alt: "Mires", icon: Sprout, topics: ["愛沙尼亞", "沼澤", "濕地", "EELIS"],
     description: "愛沙尼亞EELIS 沼澤調查 11,514 處（2009–2012 年為主）：依整體評價 A–D 分色；調查員姓名不輸出", processing: "Keskkonnaagentuur — Keskkonnaregister (EELIS): sood；gsavalik／來源 WFS 擷取，地方政府歸屬以 EHAK 含領海面空間判定；PMTiles mires z7 起（analytics pipelines/base_map/ee/build_waves.py）", note: "相當於 CC BY 4.0（Maa- ja Ruumiamet 開放資料授權）" },
+  // 補洞（2026-12-15）
+  eeFireWaterPoints: { theme: "執法治安", group: "消防", zh: "消防取水點", alt: "Fire-water Points", icon: Droplet, topics: ["愛沙尼亞", "消防栓", "取水點", "救援署", "消防"],
+    description: "愛沙尼亞Päästeamet 消防栓 17,483 個（塔林 13,578）與取水點 2,266 個；取水點來源只給代碼 LVK／VVK、不猜意義；檔案沒標日期、可能落後；授權未明示", processing: "Päästeamet — SMIT 開放資料 hydrant.csv／veevotukohad.csv；座標逐筆與 L-EST97 欄位核對；地方政府歸屬以 EHAK 含領海面空間判定（analytics pipelines/base_map/ee/build_fill.py）", note: "授權未明示" },
+  eeMonitoringStations: { theme: "水資源", group: "水文測站", zh: "水文與氣象測站", alt: "Hydrology & Weather Stations", icon: Gauge, topics: ["愛沙尼亞", "測站", "水位", "氣象", "Ilmateenistus"],
+    description: "愛沙尼亞環境署觀測檔的測站目錄 153 站：水文站（有水位或水溫）72、只有氣象項目 32、擷取時無值 49；只有位置與觀測項目、沒有即時值；授權未明示", processing: "Keskkonnaagentuur — Ilmateenistus observations.php（2026-12-15 擷取）；analytics pipelines/base_map/ee/build_fill.py", note: "授權未明示" },
+  eeNatura2000: { theme: "自然保育", group: "保護區", zh: "Natura 2000", alt: "Natura 2000", icon: Trees, topics: ["愛沙尼亞", "Natura 2000", "鳥類保護區", "棲地保護區", "EELIS"],
+    description: "愛沙尼亞EELIS Natura 2000：鳥類保護區 66、棲地保護區 539（共 605 面，40 處兩者皆是）；物種棲地（限閱）不收", processing: "Keskkonnaagentuur — Keskkonnaregister (EELIS): kr_linnuala／kr_loodusala（gsavalik WFS）；面積依幾何計算；analytics pipelines/base_map/ee/build_fill.py", note: "CC BY 4.0" },
+  eeNavMarks: { theme: "交通", group: "機場與港口", zh: "航標與燈塔", alt: "Navigation Marks & Lighthouses", icon: LampWallDown, topics: ["愛沙尼亞", "航標", "燈塔", "浮標", "Transpordiamet"],
+    description: "愛沙尼亞Transpordiamet 官方航標登記 1,680 筆：燈塔 55、燈標 243、日標 28、浮標與浮筒 1,354；不可用於航行；授權未明示", processing: "Transpordiamet — Navigatsioonimärkide andmekogu（NMA XML）；座標單位 1/1,000,000 角分換算並抽查；持有者與維護者聯絡資料不輸出；analytics pipelines/base_map/ee/build_fill.py", note: "授權未明示" },
+  eeFerriesTimetable: { theme: "交通", group: "機場與港口", zh: "渡輪航線（時刻表）", alt: "Ferry Routes (Timetable)", icon: Ship, topics: ["愛沙尼亞", "渡輪", "航線", "時刻表", "GTFS"],
+    description: "愛沙尼亞全國公共運輸時刻表（GTFS）內的渡輪 5 條航線（原始 10 條往返合併）；線形取自來源航線形狀；授權未明示", processing: "Transpordiamet／peatus.ee GTFS（Remix 鏡像 2026-12-13 檔）；analytics pipelines/base_map/ee/build_fill.py", note: "授權未明示" },
+  eeFerriesOsm: { theme: "交通", group: "機場與港口", zh: "渡輪航線（OpenStreetMap）", alt: "Ferry Routes (OSM)", icon: Ship, topics: ["愛沙尼亞", "渡輪", "航線", "OSM", "跨國航線"],
+    description: "愛沙尼亞OpenStreetMap 渡輪航線 24 條（國內小島 16、通往芬蘭瑞典等 8 條整條保留）；與時刻表層走同一水道者不收；示意線形、不可用於航行", processing: "© OpenStreetMap contributors（Overpass 鏡像 2026-12-14），ODbL 1.0；analytics pipelines/base_map/ee/build_fill.py", note: "ODbL 1.0" },
 };
 
 const EE_DATA_MANIFEST_ENTRIES = Object.fromEntries(EE_DATA_SPECS.map((spec) => {

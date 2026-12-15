@@ -1,7 +1,7 @@
 // 越南國家包：hosts.tsx（B1 P5a；由 scripts/layers/move-country-pack.ts 從中央登記簿搬來，之後就在這裡維護）。
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
 import type { LayerHookEntry } from "../../layers/layerHookRegistry";
-import { VnAdminHost, VnAngiangAquacultureHost, VnAngiangDemoHost, VnBicycleRentalHost, VnBridgesHost, VnCoalMinesHost, VnCourtsPrisonsHost, VnDamsHost, VnEnvisoftStationsHost, VnFarmTracksHost, VnFieldBoundariesHost, VnFinancialServicesHost, VnFuelStationsHost, VnGlideEventsHost, VnHealthFacilitiesHost, VnKindergartensHost, VnLandslideSusceptibilityHost, VnMajorRoadsHost, VnNationalTouristAreasHost, VnOilGasHost, VnParkingHost, VnParksHost, VnPlaceNamesHost, VnPlacesOfWorshipHost, VnPoliceHost, VnPopulationHost, VnPostalServicesHost, VnPowerGridHost, VnPowerPlantsHost, VnProtectedAreasOdmHost, VnPublicAmenitiesHost, VnRenewablesHost, VnRiverbankErosionHost, VnRiversHost, VnSchoolCampusesHost, VnSchoolsHost, VnSoilHost, VnStationsHost, VnTerrainHillshadeHost, VnTerrainReliefHost, VnTourAttractionsHost, VnTourNatureHost, VnTourServicesHost, VnTransportHubsHost, VnWaterStructuresHost, VnWaterSupplyHost, VnWdpcaHost } from "./vietnamHosts";
+import { VnNavAidsHost, VnFerryRoutesHost, VnAngiangCropsHost, VnAdminHost, VnAngiangAquacultureHost, VnAngiangDemoHost, VnBicycleRentalHost, VnBridgesHost, VnCoalMinesHost, VnCourtsPrisonsHost, VnDamsHost, VnEnvisoftStationsHost, VnFarmTracksHost, VnFieldBoundariesHost, VnFinancialServicesHost, VnFuelStationsHost, VnGlideEventsHost, VnHealthFacilitiesHost, VnKindergartensHost, VnLandslideSusceptibilityHost, VnMajorRoadsHost, VnNationalTouristAreasHost, VnOilGasHost, VnParkingHost, VnParksHost, VnPlaceNamesHost, VnPlacesOfWorshipHost, VnPoliceHost, VnPopulationHost, VnPostalServicesHost, VnPowerGridHost, VnPowerPlantsHost, VnProtectedAreasOdmHost, VnPublicAmenitiesHost, VnRenewablesHost, VnRiverbankErosionHost, VnRiversHost, VnSchoolCampusesHost, VnSchoolsHost, VnSoilHost, VnStationsHost, VnTerrainHillshadeHost, VnTerrainReliefHost, VnTourAttractionsHost, VnTourNatureHost, VnTourServicesHost, VnTransportHubsHost, VnWaterStructuresHost, VnWaterSupplyHost, VnWdpcaHost } from "./vietnamHosts";
 
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("VN", n)。 */
 export const VN_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry[]>> = {
@@ -51,6 +51,9 @@ export const VN_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry
   { id: "useVnSoilLayer", keys: ["vnSoil"], Host: VnSoilHost },
   { id: "useVnFarmTracksLayer", keys: ["vnFarmTracks"], Host: VnFarmTracksHost },
   { id: "useVnCoalMinesLayer", keys: ["vnCoalMines"], Host: VnCoalMinesHost },
+  { id: "useVnNavAidsLayer", keys: ["vnNavAids"], Host: VnNavAidsHost },
+  { id: "useVnFerryRoutesLayer", keys: ["vnFerryRoutes"], Host: VnFerryRoutesHost },
+  { id: "useVnAngiangCropsLayer", keys: ["vnAngiangCrops"], Host: VnAngiangCropsHost },
   { id: "useVnTerrainHillshadeLayer", keys: ["vnTerrainHillshade"], Host: VnTerrainHillshadeHost },
   { id: "useVnTerrainReliefLayer", keys: ["vnTerrainRelief"], Host: VnTerrainReliefHost },
   { id: "useVnLandslideSusceptibilityLayer", keys: ["vnLandslideSusceptibility"], Host: VnLandslideSusceptibilityHost },

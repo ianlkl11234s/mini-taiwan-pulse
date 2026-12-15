@@ -2,6 +2,7 @@
 export type VnPopupType =
   | "vnAdminBoundaries"
   | "vnAngiangAquaculture"
+  | "vnAngiangCrops"
   | "vnAngiangDemo"
   | "vnBicycleRental"
   | "vnBridges"
@@ -10,6 +11,7 @@ export type VnPopupType =
   | "vnDams"
   | "vnEnvisoftStations"
   | "vnFarmTracks"
+  | "vnFerryRoutes"
   | "vnFieldBoundaries"
   | "vnFinancialServices"
   | "vnFuelStations"
@@ -18,6 +20,7 @@ export type VnPopupType =
   | "vnKindergartens"
   | "vnMajorRoads"
   | "vnNationalTouristAreas"
+  | "vnNavAids"
   | "vnOilGas"
   | "vnParking"
   | "vnParks"

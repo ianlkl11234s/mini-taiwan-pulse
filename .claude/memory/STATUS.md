@@ -1,15 +1,32 @@
 # Status
 
-**最後更新**：2026-12-14 v2.63.0 發版（地方輪廓兩題與鄉鎮檔案）。最近一次發版：2026-12-14 v2.63.0（前一版 v2.62.0 於 2026-12-14）。
+**最後更新**：2026-12-15 v2.65.0 發版（鄉鎮檔案第 2–6 批）。最近一次發版：2026-12-15 v2.65.0（前一版 v2.64.0 於 2026-12-15）。
 
 > 本檔只留**最近一次發版**的 checkpoint；發下一版時整段換掉，舊段移到 `docs/archive/<日期>/STATUS-history.md`。最近的歷史：[`docs/archive/2026-11-30/STATUS-history.md`](../../docs/archive/2026-11-30/STATUS-history.md)（11-17～11-29，v2.38.0～v2.49.0）、[`docs/archive/2026-11-08/STATUS-history.md`](../../docs/archive/2026-11-08/STATUS-history.md)（10-28～11-16，含 v2.37.1）、[`docs/archive/2026-10-27/STATUS-history.md`](../../docs/archive/2026-10-27/STATUS-history.md)。
 > 現況入口是 [`docs/PROJECTS.md`](../../docs/PROJECTS.md)；單一任務看 [`BACKLOG.md`](./BACKLOG.md) 對應主題群。
 
+## 2026-12-15：v2.65.0
+
+- 範圍：#1501 鄉鎮檔案第 2–6 批（資料 20261220，analytics #604；兩檔已上 S3＋R2，大小核對一致）。
+- 下一步：第 7 批（先定口徑的題、房價季檔、河川），逐題給站主看兩種算法；TERR-13 政治分類待站主。
+
+## 2026-12-15：v2.64.0
+
+- 範圍：develop 領先 master 的全部（#1497 地方輪廓十一段＋12 題＋人口校正；#1480 atlas 建置；#1482 英國、#1485 南韓、#1486 荷蘭、#1487 愛爾蘭、#1488 愛沙尼亞、#1489 加拿大、#1490 泰國、#1491 美國、#1492 越南補層；記憶 PR）。
+- 地方輪廓資料 20261215 九檔已上 S3＋R2（data.itsmigu.com/site 大小核對一致）；analytics #598 已合。
+- 下一步：鄉鎮檔案第 2–6 批（資料 20261216–20261220 在 analytics 分支 feat/place-profile-b2～b6 未 push；前端 feat/place-profiles-b2 製作中），完成後給站主看截圖再上傳。
+
 ## 2026-12-14：v2.63.0
 
 - 範圍：develop 領先 master 的全部（#1478 地方輪廓；#1472 週巡檢文件）。
-- 資料 20261214 共 9 檔已先上 S3 與 R2，舊版 20261201 保留。
-- 手機只用模擬寬度測，沒有實機；owner-local `layerRegistryCoverage` 仍有 3 項既有登記缺口（統計圖層），與本版無關。
+
+| build | contract/wire | stage | upload | readback | pull | deploy | HTTP | browser |
+|---|---|---|---|---|---|---|---|---|
+| done：CI 全綠 | done：lock 9 筆、verify 4,475 過 | N/A | done：S3 9 檔、R2 9 檔 | done：公開網址大小 9/9，sha256 抽 3 檔相符 | N/A | done：deploy-workers 49300497548 | done：version 2.63.0、資料檔 206 | done：中山、埔里 × 1440／390 寬，真滑鼠 4/4 |
+
+- 資料 20261214；舊版 20261201 保留，可退回 v2.62.0。
+- 未驗：實體手機。既有登記缺口見 BACKLOG TERR-12，與本版無關。
+- 下一步：BACKLOG TERR-1（盤點其餘面向並試算）。
 
 ## 2026-12-14：v2.62.0（已發布）
 

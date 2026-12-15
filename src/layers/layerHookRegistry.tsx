@@ -61,7 +61,7 @@ import {
 import { BridgeResilienceHost, BssBridgeHost } from "./hosts/bridgeHosts";
 import { BusCrowdingSimHost } from "./hosts/busCrowdingSimHost";
 import { GuAdminHost, GuPopulationHost, PrAdminHost, PrPopulationHost, UST_DATA_HOSTS } from "./hosts/ustHosts";
-import { UsAdminHost, UsPopulationHost, UsStationsHost, UsRailLinesHost, UsHighwaysHost, UsTransportHubsHost, UsPowerPlantsHost, UsPowerGridHost, UsRenewablesHost, UsOilGasHost, UsStateWellsHost, UsFuelStationsHost } from "./hosts/unitedStatesHosts";
+import { UsAdminHost, UsPopulationHost, UsStationsHost, UsRailLinesHost, UsHighwaysHost, UsTransportHubsHost, UsPowerPlantsHost, UsPowerGridHost, UsRenewablesHost, UsOilGasHost, UsStateWellsHost, UsFuelStationsHost, UsNavAidsHost, UsOceanStationsHost, UsFerryRoutesHost, UsAmtrakRoutesHost, UsAirspaceHost } from "./hosts/unitedStatesHosts";
 import { TransitReachGridHost, TransitReachPlaybackHost } from "./hosts/transitReachHosts";
 import { HistoricalMapSinicaHost } from "./hosts/historicalMapHosts";
 import { CountyMigrationFlowsHost } from "./hosts/countyMigrationHosts";
@@ -279,6 +279,11 @@ export const LAYER_HOOK_REGISTRY: readonly LayerHookEntry[] = slottedList<LayerH
   { id: "useUsOilGasLayer", keys: ["usOilGas"], Host: UsOilGasHost },
   { id: "useUsStateWellsLayer", keys: ["usStateWells"], Host: UsStateWellsHost },
   { id: "useUsFuelStationsLayer", keys: ["usFuelStations"], Host: UsFuelStationsHost },
+  { id: "useUsNavAidsLayer", keys: ["usNavAids"], Host: UsNavAidsHost },
+  { id: "useUsOceanStationsLayer", keys: ["usOceanStations"], Host: UsOceanStationsHost },
+  { id: "useUsFerryRoutesLayer", keys: ["usFerryRoutes"], Host: UsFerryRoutesHost },
+  { id: "useUsAmtrakRoutesLayer", keys: ["usAmtrakRoutes"], Host: UsAmtrakRoutesHost },
+  { id: "useUsAirspaceLayer", keys: ["usAirspace"], Host: UsAirspaceHost },
   countrySlot("NO", 1), // 挪威國家包（src/countries/no/）
   countrySlot("EE", 1), // 愛沙尼亞國家包（src/countries/ee/）
   countrySlot("NL", 1), // 荷蘭國家包（src/countries/nl/）

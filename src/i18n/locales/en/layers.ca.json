@@ -83,5 +83,14 @@
   "layer.caNsAquaculture": "Nova Scotia Aquaculture Leases (Canada)",
   "layer.caAbattoirs": "Abattoirs (ON, MB) (Canada)",
   "layer.caOdbus": "Business Licences (ODBus) (Canada)",
-  "layer.caTorontoDevApplications": "Toronto Development Applications (Canada)"
+  "layer.caTorontoDevApplications": "Toronto Development Applications (Canada)",
+  "layer.caNavAids": "Aids to Navigation (CanVec, historical) (Canada)",
+  "layer.caMarineWeatherStations": "Marine Weather Stations (SWOB) (Canada)",
+  "layer.caEvCharging": "EV Charging Stations (Canada)",
+  "layer.caFederalContaminatedSites": "Federal Contaminated Sites (FCSI) (Canada)",
+  "layer.caWasteSites": "Waste Sites (Landfill, Dump, Treatment) (Canada)",
+  "layer.caCsoSystems": "Combined Sewer Overflow (CSO) Systems (Canada)",
+  "layer.caNapsStations": "NAPS Air Pollution Stations (Canada)",
+  "layer.caWaterQualitySites": "Long-term Water Quality Sites (Canada)",
+  "layer.caCriticalMinerals": "Critical Minerals Projects & Facilities (Canada)"
 }

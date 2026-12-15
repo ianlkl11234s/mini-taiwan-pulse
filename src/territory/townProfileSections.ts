@@ -1,0 +1,48 @@
+/**
+ * 鄉鎮檔案的章節設定表（資料驅動）：新增欄位只改這張表（＋ i18n 標題），不動元件。
+ * - main：主畫面的指標 key（indicators 或 aspects 的 key；「key#2」＝該題的第 2 名項目，例如第 2 名作物）（每段最多 MAIN_MAX 個）；more：收合（展開才看）的指標 key。key 對應 town_profiles 的 _schema.indicators。
+ * - 標題是 i18n key（territory.profile.sec.<id>，三語各一）。
+ * - 整段沒有任何有值欄位時不顯示（沒有 key 的段落＝尚未接資料，自然隱藏）。
+ * - introIsData：開頭一句本身就是資料（不是「未涵蓋」說明），即使列都沒值也算有資料。
+ */
+import type { StaticMessageKey } from "../i18n/keys";
+
+export type SectionId =
+  | "population" | "flow" | "care" | "transport" | "work" | "agri"
+  | "housing" | "hazard" | "pollution" | "ethnic" | "politics";
+
+export interface SectionDef {
+  id: SectionId;
+  titleKey: StaticMessageKey;
+  main: readonly string[];
+  more: readonly string[];
+  introIsData?: boolean;
+  /** 圖表區塊（要等圖表資料）：main 接在主畫面列的後面，more 放在展開裡 */
+  blocks?: { main?: readonly BlockId[]; more?: readonly BlockId[] };
+  /** 小表（一個表算一張圖，不計入主畫面的數字上限；資料就在鄉鎮檔案，不用等圖表資料） */
+  tables?: { main?: readonly TableId[]; more?: readonly TableId[] };
+}
+
+/** 小表：到各種設施的距離、畜禽在養數、2024 總統／政黨票、2026 縣市長各黨得票率 */
+export type TableId = "dist" | "livestock" | "pres24" | "party24" | "mayor26";
+
+/** 圖表區塊：人口金字塔、婚姻與教育與行業組成橫條、所得中位數趨勢（出生率、死亡率的年序列接在列下，不算區塊） */
+export type BlockId = "pyramid" | "marital" | "edu" | "industry" | "income" | "pres";
+
+/** 主畫面每段最多幾個數字 */
+export const MAIN_MAX = 6;
+
+/** 十一段，依序。輔助指標 bed_nb、stop、flood、debris 也列，但不進前三／後三 */
+export const SECTION_DEFS: readonly SectionDef[] = [
+  { id: "population", titleKey: "territory.profile.sec.population", main: ["reg_pop", "growth", "old", "solo_hh", "gfr"], more: ["birth_rate", "death_rate"], introIsData: true, blocks: { main: ["pyramid"], more: ["marital", "edu"] } },
+  { id: "flow", titleKey: "territory.profile.sec.flow", main: ["night_vs_reg", "commute_out", "weekend_ratio"], more: [] },
+  { id: "care", titleKey: "territory.profile.sec.care", main: ["bed", "bed_nb", "cvs", "smr", "doctors"], more: ["clinic_peds", "clinic_obgyn", "bed_acute", "bed_chronic", "bed_psych", "finance_branch", "home_death"], tables: { main: ["dist"] } },
+  { id: "transport", titleKey: "territory.profile.sec.transport", main: ["bus", "stop", "accident_per_km2"], more: [] },
+  { id: "work", titleKey: "territory.profile.sec.work", main: ["st_jobs_ratio", "st_prod_per_worker", "tour_lodging_count", "work_pop", "biz_age", "factory"], more: [], introIsData: true, blocks: { main: ["industry"] } },
+  { id: "agri", titleKey: "territory.profile.sec.agri", main: ["farmland", "crop_top", "soil_top", "aqua_land"], more: ["crop_top#2", "crop_top#3", "soil_ph"], tables: { main: ["livestock"] } },
+  { id: "housing", titleKey: "territory.profile.sec.housing", main: ["st_pir_std", "inc", "price", "unused_housing", "kwh_hh", "income_spread"], more: [], blocks: { more: ["income"] } },
+  { id: "hazard", titleKey: "territory.profile.sec.hazard", main: ["forest", "flood", "debris", "st_shelter_indoor_per100", "debris_red", "debris_streams"], more: [] },
+  { id: "pollution", titleKey: "territory.profile.sec.pollution", main: ["complaint_top", "pm25", "soilgw"], more: ["complaint_top#2", "complaint_top#3", "penalty", "livestock_water"] },
+  { id: "ethnic", titleKey: "territory.profile.sec.ethnic", main: ["indigenous", "nrc", "foreign_origin", "surname"], more: [] },
+  { id: "politics", titleKey: "territory.profile.sec.politics", main: ["turnout26"], more: [], tables: { main: ["pres24", "party24", "mayor26"] }, blocks: { more: ["pres"] } },
+];

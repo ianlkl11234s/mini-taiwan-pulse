@@ -7,6 +7,7 @@ import { categoryMultiSelect, heatmapPalette, krCatFilterSpecs, opacitySlider, s
 import { densePointOpacity, RASTER } from "../../map/mapStyleScale";
 import { IE_COILLTE_FOREST_ROADS, IE_COILLTE_RECREATION } from "./ieCoillteTypes";
 import { IE_DATA_SPECS, IE_FLOOD_SCENARIO_DEFAULT, IE_FLOOD_SCENARIOS, IE_GW_FLOOD_DEFAULT, IE_GW_FLOOD_PRODUCTS, IE_NOISE_METRIC_DEFAULT, IE_NOISE_METRICS } from "./ieDataLayers";
+import { IE_FILL_PARAMS } from "./ieFillSpecs";
 
 export const IE_PACK_PARAMS = {
   // 愛爾蘭第 0 波（2026-11-07）：選項順序＝`data/ieAdminTypes.ts` IE_ADMIN_LEVELS
@@ -55,5 +56,6 @@ export const IE_PACK_PARAMS = {
     opacitySlider("ieCoillteForestRoadsOpacity", 0.85),
   ],
   ieBathymetry: [{ kind: "slider", name: "ieBathymetryOpacity", labelPrefix: "透明度", digits: 2, default: RASTER.opacity, min: RASTER.sliderMin, max: RASTER.sliderMax, step: 0.05 }],
+  ...IE_FILL_PARAMS,
   // <codemod:append IE_PACK_PARAMS>
 } satisfies Partial<Record<IeLayerKey, LayerParamSpec[]>>;

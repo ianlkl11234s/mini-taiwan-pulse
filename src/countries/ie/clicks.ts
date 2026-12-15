@@ -1,11 +1,13 @@
 // 愛爾蘭國家包：clicks.ts（B1 P5a；由 scripts/layers/move-country-pack.ts 從中央登記簿搬來，之後就在這裡維護）。
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
 import type { GisLayerEntry } from "../../map/gisClickRegistry";
+import { IE_FILL_AREA_CLICKS, IE_FILL_POINT_CLICKS } from "./ieFillLayers";
 
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("IE", n)。 */
 export const IE_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry[]>> = {
   1: [
   // 愛爾蘭第 1 波（規格驅動，layer id 見 data/ieDataLayers.ts；公園代表點 circle 由 repPointClickLayerIds 補）。點層在前，面層（Gaeltacht、公園）最後才命中
+  ...IE_FILL_POINT_CLICKS, // 補洞：航標、觀測站、老樹、社團、渡輪、排水區（2026-12-15）
   { layers: ["ie-place-names-circle"], type: "iePlaceNames" },
   { layers: ["ie-activity-locations-circle"], type: "ieActivityLocations" },
   { layers: ["ie-graveyards-circle"], type: "ieGraveyards" },
@@ -97,6 +99,7 @@ export const IE_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   { layers: ["ie-waste-facilities-fill"], type: "ieWasteFacilities" },
   { layers: ["ie-zoning-fill"], type: "ieZoning" },
   { layers: ["ie-noise-maps-fill"], type: "ieNoiseMaps" },
+  ...IE_FILL_AREA_CLICKS, // 防洪受益區：小面，排在行政區大面之前
   { layers: ["ie-admin-sa-fill", "ie-admin-ed-fill", "ie-admin-la-fill"], type: "ieAdminBoundaries" },
   ],
   // <codemod:append IE_PACK_CLICK_SLOTS>
