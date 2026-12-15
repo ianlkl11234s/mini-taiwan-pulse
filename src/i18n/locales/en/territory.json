@@ -220,12 +220,17 @@
   "territory.profile.rank.of": "{tie} of {total} townships share this value",
   "territory.profile.rank.ofSingle": "Rank among {total} townships",
   "territory.profile.pos.title": "Position: low to high, the middle tick is the national median",
-  "territory.profile.sec.population": "Population",
+  "territory.profile.sec.population": "Population and households",
+  "territory.profile.sec.flow": "Movement of people",
   "territory.profile.sec.care": "Daily life and care",
   "territory.profile.sec.transport": "Transport",
   "territory.profile.sec.work": "Industry and work",
-  "territory.profile.sec.housing": "Housing",
+  "territory.profile.sec.agri": "Farming, fishing and soil",
+  "territory.profile.sec.housing": "Housing and income",
   "territory.profile.sec.hazard": "Environment and hazards",
+  "territory.profile.sec.pollution": "Pollution",
+  "territory.profile.sec.ethnic": "Ethnic groups",
+  "territory.profile.sec.politics": "Politics",
   "territory.profile.pop.natUp": "births minus deaths add {n} per 1,000 residents a year",
   "territory.profile.pop.natDown": "births minus deaths subtract {n} per 1,000 residents a year",
   "territory.profile.pop.natFlat": "births and deaths roughly cancel out",
@@ -336,5 +341,7 @@
   "territory.profile.rank.zeroDebris": "None mapped",
   "territory.profile.rank.zeroFlood": "No flood-prone area",
   "territory.profile.name.debris": "Debris-flow impact area",
-  "territory.profile.hazard.note": "Debris flow counts only officially mapped impact areas; some designated debris-flow streams have none mapped."
+  "territory.profile.hazard.note": "Debris flow counts only officially mapped impact areas; some designated debris-flow streams have none mapped.",
+  "territory.profile.more": "More figures ({n})",
+  "territory.profile.nav.aria": "Profile sections"
 }

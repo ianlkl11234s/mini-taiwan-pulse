@@ -298,12 +298,27 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
     </div>
   );
   const sectionBlock = (s: NonNullable<typeof model>["sections"][number]) => (
-    <section key={s.id} className="tp-sec" aria-labelledby={`tp-h-${s.id}`} style={{ borderTop: `1px solid ${palette.border}` }}>
+    <section key={s.id} id={`tp-s-${s.id}`} className="tp-sec" aria-labelledby={`tp-h-${s.id}`} style={{ borderTop: `1px solid ${palette.border}` }}>
       <h3 id={`tp-h-${s.id}`} style={{ margin: "0 0 4px", fontSize: FONT_SIZE.lg, fontWeight: FONT_WEIGHT.bold, color: palette.textStrong }}>{s.heading}</h3>
       {s.intro && <p style={{ margin: "0 0 6px", fontSize: FONT_SIZE.md, lineHeight: 1.6, color: palette.textDefault }}>{s.intro}</p>}
       {s.rows.map((r) => <Row key={r.id} row={r} t={palette} />)}
+      {s.more.length > 0 && <CardDisclosure label={T.profileMore(s.more.length)}>{s.more.map((r) => <Row key={r.id} row={r} t={palette} />)}</CardDisclosure>}
       {s.notes.map((n) => <div key={n} style={{ fontSize: FONT_SIZE.sm, color: palette.textDim, lineHeight: 1.5, marginTop: 3 }}>{n}</div>)}
     </section>
+  );
+  /** 章節跳轉：只列有顯示的段；點了把該段捲到上緣（減少動態時不平滑） */
+  const jumpTo = (id: string) => {
+    const el = document.getElementById(`tp-s-${id}`);
+    if (!el) return;
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
+  };
+  const navBlock = (m: NonNullable<typeof model>) => (
+    <nav className="tp-nav" aria-label={T.profileNavAria} style={{ borderBottom: `1px solid ${palette.border}` }}>
+      {m.sections.map((s) => (
+        <button key={s.id} type="button" data-tp={`nav-${s.id}`} className="territory-btn tp-layer tp-navbtn" onClick={() => jumpTo(s.id)}>{s.heading}</button>
+      ))}
+    </nav>
   );
   const sourceBlock = (
     <div className="tp-sec" style={{ borderTop: `1px solid ${palette.border}` }}>
@@ -337,6 +352,7 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
           {model && <p style={{ margin: "6px 0 0", fontSize: FONT_SIZE.lg, lineHeight: 1.6, color: palette.textStrong }}>{model.lead}</p>}
         </header>
 
+        {model && model.sections.length > 0 && navBlock(model)}
         <div ref={bodyRef} className="layer-sidebar-scroll tp-body">
           {!desktop && town && (
             <div style={{ marginBottom: SPACING.lg, display: "flex", flexDirection: "column", gap: SPACING.sm }}>

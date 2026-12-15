@@ -1,0 +1,38 @@
+/**
+ * 鄉鎮檔案的章節設定表（資料驅動）：新增欄位只改這張表（＋ i18n 標題），不動元件。
+ * - main：主畫面的指標 key（每段最多 MAIN_MAX 個）；more：收合（展開才看）的指標 key。key 對應 town_profiles 的 _schema.indicators。
+ * - 標題是 i18n key（territory.profile.sec.<id>，三語各一）。
+ * - 整段沒有任何有值欄位時不顯示（沒有 key 的段落＝尚未接資料，自然隱藏）。
+ * - introIsData：開頭一句本身就是資料（不是「未涵蓋」說明），即使列都沒值也算有資料。
+ */
+import type { StaticMessageKey } from "../i18n/keys";
+
+export type SectionId =
+  | "population" | "flow" | "care" | "transport" | "work" | "agri"
+  | "housing" | "hazard" | "pollution" | "ethnic" | "politics";
+
+export interface SectionDef {
+  id: SectionId;
+  titleKey: StaticMessageKey;
+  main: readonly string[];
+  more: readonly string[];
+  introIsData?: boolean;
+}
+
+/** 主畫面每段最多幾個數字 */
+export const MAIN_MAX = 6;
+
+/** 十一段，依序。輔助指標 bed_nb、stop、flood、debris 也列，但不進前三／後三 */
+export const SECTION_DEFS: readonly SectionDef[] = [
+  { id: "population", titleKey: "territory.profile.sec.population", main: ["reg_pop", "growth", "old"], more: [], introIsData: true },
+  { id: "flow", titleKey: "territory.profile.sec.flow", main: [], more: [] },
+  { id: "care", titleKey: "territory.profile.sec.care", main: ["bed", "bed_nb", "er", "cvs"], more: [] },
+  { id: "transport", titleKey: "territory.profile.sec.transport", main: ["bus", "stop", "accident_per_km2"], more: [] },
+  { id: "work", titleKey: "territory.profile.sec.work", main: ["st_jobs_ratio", "st_prod_per_worker", "tour_lodging_count"], more: [], introIsData: true },
+  { id: "agri", titleKey: "territory.profile.sec.agri", main: [], more: [] },
+  { id: "housing", titleKey: "territory.profile.sec.housing", main: ["st_pir_std", "inc", "price"], more: [] },
+  { id: "hazard", titleKey: "territory.profile.sec.hazard", main: ["forest", "flood", "debris", "st_shelter_indoor_per100"], more: [] },
+  { id: "pollution", titleKey: "territory.profile.sec.pollution", main: [], more: [] },
+  { id: "ethnic", titleKey: "territory.profile.sec.ethnic", main: [], more: [] },
+  { id: "politics", titleKey: "territory.profile.sec.politics", main: [], more: [] },
+];

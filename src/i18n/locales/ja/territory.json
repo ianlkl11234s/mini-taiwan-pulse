@@ -220,12 +220,17 @@
   "territory.profile.rank.of": "全{total}郷鎮のうち{tie}郷鎮が同値",
   "territory.profile.rank.ofSingle": "全{total}郷鎮中の順位",
   "territory.profile.pos.title": "位置：左が低く右が高い。中央の線は全国の中央値",
-  "territory.profile.sec.population": "人口",
+  "territory.profile.sec.population": "人口と世帯",
+  "territory.profile.sec.flow": "人の流れ",
   "territory.profile.sec.care": "生活とケア",
   "territory.profile.sec.transport": "交通",
   "territory.profile.sec.work": "産業と仕事",
-  "territory.profile.sec.housing": "住まい",
+  "territory.profile.sec.agri": "農林水産と土壌",
+  "territory.profile.sec.housing": "住まいと所得",
   "territory.profile.sec.hazard": "環境と災害",
+  "territory.profile.sec.pollution": "汚染",
+  "territory.profile.sec.ethnic": "民族構成",
+  "territory.profile.sec.politics": "政治",
   "territory.profile.pop.natUp": "出生から死亡を引くと毎年1,000人あたり{n}人増",
   "territory.profile.pop.natDown": "出生から死亡を引くと毎年1,000人あたり{n}人減",
   "territory.profile.pop.natFlat": "出生と死亡はほぼ相殺",
@@ -336,5 +341,7 @@
   "territory.profile.rank.zeroDebris": "影響範囲の設定なし",
   "territory.profile.rank.zeroFlood": "浸水想定区域なし",
   "territory.profile.name.debris": "土石流影響範囲",
-  "territory.profile.hazard.note": "土石流は公式に設定された影響範囲のみ集計します。影響範囲が設定されていない土石流危険渓流もあります。"
+  "territory.profile.hazard.note": "土石流は公式に設定された影響範囲のみ集計します。影響範囲が設定されていない土石流危険渓流もあります。",
+  "territory.profile.more": "その他の数値（{n}）",
+  "territory.profile.nav.aria": "プロファイルの章"
 }

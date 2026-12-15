@@ -220,12 +220,17 @@
   "territory.profile.rank.of": "全台 {total} 個鄉鎮中，有 {tie} 個鄉鎮同值",
   "territory.profile.rank.ofSingle": "全台 {total} 個鄉鎮中的名次",
   "territory.profile.pos.title": "位置：左低右高，中線是全台中位數",
-  "territory.profile.sec.population": "人口",
+  "territory.profile.sec.population": "人口與家庭",
+  "territory.profile.sec.flow": "人的流動",
   "territory.profile.sec.care": "生活與照顧",
   "territory.profile.sec.transport": "交通",
   "territory.profile.sec.work": "產業與工作",
-  "territory.profile.sec.housing": "居住",
+  "territory.profile.sec.agri": "農漁牧與土壤",
+  "territory.profile.sec.housing": "居住與所得",
   "territory.profile.sec.hazard": "環境與災害",
+  "territory.profile.sec.pollution": "污染",
+  "territory.profile.sec.ethnic": "族群",
+  "territory.profile.sec.politics": "政治",
   "territory.profile.pop.natUp": "出生減死亡，每年每千人多 {n} 人",
   "territory.profile.pop.natDown": "出生減死亡，每年每千人少 {n} 人",
   "territory.profile.pop.natFlat": "出生與死亡大致相抵",
@@ -336,5 +341,7 @@
   "territory.profile.rank.zeroDebris": "未劃設影響範圍",
   "territory.profile.rank.zeroFlood": "沒有淹水潛勢範圍",
   "territory.profile.name.debris": "土石流影響範圍",
-  "territory.profile.hazard.note": "土石流只計官方劃設的影響範圍；部分潛勢溪流沒有劃設。"
+  "territory.profile.hazard.note": "土石流只計官方劃設的影響範圍；部分潛勢溪流沒有劃設。",
+  "territory.profile.more": "更多數字（{n}）",
+  "territory.profile.nav.aria": "檔案章節"
 }

@@ -77,6 +77,8 @@
 .tp-top { display: grid; grid-template-columns: 256px minmax(0, 1fr); gap: var(--space-md); align-items: center; padding-bottom: 10px; }
 .tp-top .territory-radar { display: block; width: 256px; max-width: 256px; max-height: none; margin: 0; }
 .tp-hilo { display: flex; flex-direction: column; justify-content: center; gap: var(--space-md); min-width: 0; align-self: stretch; }
+.tp-nav { display: flex; flex-wrap: nowrap; gap: var(--space-sm); padding: 6px 16px; overflow-x: auto; overscroll-behavior-x: contain; flex-shrink: 0; scrollbar-width: thin; }
+.tp-navbtn { flex: 0 0 auto; white-space: nowrap; }
 .tp-sec { padding: 10px 0 4px; margin-top: 6px; }
 .tp-row {
   display: grid; grid-template-columns: minmax(0, 1fr) 72px 56px 104px; gap: var(--space-sm); align-items: center;

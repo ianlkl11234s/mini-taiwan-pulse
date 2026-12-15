@@ -7,7 +7,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { translate } from "../../i18n/translate";
 import { territoryStore } from "../territoryStore";
 import {
-  SECTIONS, buildRow, buildSections, enMoney, rowValueText, similarRow, shortName, hiLoRows, leadSentence, popText, rankLabel, scoreState, sectionIntro, similarTowns, townTitle,
+  SECTION_DEFS, MAIN_MAX, buildRow, buildSections, enMoney, rowValueText, similarRow, shortName, hiLoRows, leadSentence, popText, rankLabel, scoreState, sectionIntro, similarTowns, townTitle,
   type IndTuple, type ProfileCtx, type TownProfile, type TownProfilesFile,
 } from "../townProfileModel";
 import { HAZARD_MIN_RATIO, POP_BREAKS, ZOOM_MAX, ZOOM_MIN, cameraZoom, fitZoom, tileZoomFor } from "../townProfileHexLayer";
@@ -167,9 +167,28 @@ describe("鄉鎮檔案：列、名次、並列", () => {
     expect(buildRow("growth", baseTown({ ind: { growth: ind(1, 1, 368, 1.4) } }), make("zh-TW")).position).toBe(1);
     expect(hiLoRows(["growth", "nope", "bed"], baseTown({ ind: { growth: ind(1), bed: null } }), make("zh-TW")).map((r) => r.id)).toEqual(["growth"]);
   });
-  it("六段都有列，輔助指標也列", () => {
-    expect(SECTIONS.map((s) => s.id)).toEqual(["population", "care", "transport", "work", "housing", "hazard"]);
-    for (const s of SECTIONS) for (const id of s.ids) expect(SCHEMA.indicators[id], id).toBeDefined();
+  it("十一段依序；設定表的 key 都在 schema 裡、主畫面每段 ≤ 6 個、沒有重複列", () => {
+    expect(SECTION_DEFS.map((s) => s.id)).toEqual(["population", "flow", "care", "transport", "work", "agri", "housing", "hazard", "pollution", "ethnic", "politics"]);
+    const seen = new Set<string>();
+    for (const s of SECTION_DEFS) {
+      expect(s.main.length, s.id).toBeLessThanOrEqual(MAIN_MAX);
+      for (const id of [...s.main, ...s.more]) { expect(SCHEMA.indicators[id], id).toBeDefined(); expect(seen.has(id), `重複 ${id}`).toBe(false); seen.add(id); }
+    }
+  });
+  it("整段沒有任何有值欄位就不顯示（尚未接資料的段落一律隱藏）", () => {
+    const ids = (t: TownProfile) => buildSections(t, make("zh-TW")).map((s) => s.id);
+    expect(ids(baseTown())).toEqual(["population", "care", "transport", "work", "housing", "hazard"]);
+    const empty = baseTown({ ind: {}, nat: null, soc: null, comp: null });
+    expect(ids(empty)).toEqual([]);
+    // 只有一段有值
+    expect(ids(baseTown({ ind: { forest: ind(60) }, nat: null, soc: null, comp: null }))).toEqual(["hazard"]);
+  });
+  it("more 欄位收合、主畫面不含", () => {
+    const def = SECTION_DEFS.find((s) => s.id === "care")!;
+    expect(def.more.length).toBe(0);
+    const s = buildSections(baseTown(), make("zh-TW")).find((x) => x.id === "care")!;
+    expect(s.more).toEqual([]);
+    expect(s.rows.map((r) => r.id)).toEqual(def.main);
   });
   it("戶籍人口：數字與單位間距一致；英文只回數字", () => {
     expect(popText(292000, make("zh-TW"))).toBe("29.2 萬人");
@@ -399,15 +418,15 @@ describe.skipIf(!existsSync(REAL))("鄉鎮檔案：資料契約（本機有檔�
       const ctx = realCtx(lang);
       for (const [code, t] of Object.entries(data.towns)) {
         const secs = buildSections(t, ctx);
-        const row = (id: string) => secs.flatMap((x) => x.rows).find((r) => r.id === id)!;
-        const hz = secs.find((x) => x.id === "hazard")!;
-        for (const id of ["forest", "flood"]) { const r = row(id); if (r.value !== null) expect(hz.intro, `${lang} ${code} ${id}`).toContain(`${r.value}${r.unit}`); }
-        const care = secs.find((x) => x.id === "care")!;
-        const bed = row("bed"); if (bed.value !== null && bed.value !== "0") expect(care.intro, `${lang} ${code} bed`).toContain(bed.value);
-        const hs = secs.find((x) => x.id === "housing")!;
-        const pir = row("st_pir_std"); if (pir.value !== null) expect(hs.intro, `${lang} ${code} pir`).toContain(pir.value);
-        const tr = secs.find((x) => x.id === "transport")!;
-        const bus = row("bus"); if (bus.value !== null && tr.intro) expect(tr.intro, `${lang} ${code} bus`).toContain(bus.value);
+        const row = (id: string) => secs.flatMap((x) => x.rows).find((r) => r.id === id) ?? { value: null, unit: "" };
+        const hz = secs.find((x) => x.id === "hazard");
+        for (const id of ["forest", "flood"]) { const r = row(id); if (r.value !== null) expect(hz?.intro, `${lang} ${code} ${id}`).toContain(`${r.value}${r.unit}`); }
+        const care = secs.find((x) => x.id === "care");
+        const bed = row("bed"); if (bed.value !== null && bed.value !== "0") expect(care?.intro, `${lang} ${code} bed`).toContain(bed.value);
+        const hs = secs.find((x) => x.id === "housing");
+        const pir = row("st_pir_std"); if (pir.value !== null) expect(hs?.intro, `${lang} ${code} pir`).toContain(pir.value);
+        const tr = secs.find((x) => x.id === "transport");
+        const bus = row("bus"); if (bus.value !== null && tr?.intro) expect(tr.intro, `${lang} ${code} bus`).toContain(bus.value);
         const lead = leadSentence(t, ctx, code);
         const sh = row("st_shelter_indoor_per100");
         if (sh.value !== null && /避難|shelter|避難/i.test(lead)) expect(lead, `${lang} ${code} 避難`).toContain(sh.value);

@@ -7,6 +7,7 @@ import { withLoading } from "../lib/loadingRegistry";
 import type { LocaleSnapshot } from "../state/localeStore";
 import type { StaticMessageKey } from "../i18n/keys";
 import type { GradeState, TerritoryLang } from "./territoryAttributes";
+import { SECTION_DEFS, type SectionId } from "./townProfileSections";
 
 export const TOWN_PROFILES_URL = "./geo/h3_territory/town_profiles_20261214.json";
 
@@ -50,16 +51,9 @@ export function loadTownProfiles(label: string): Promise<TownProfilesFile> {
 }
 
 // ── 區段與列 ──────────────────────────────────────────────────────
-export type SectionId = "population" | "care" | "transport" | "work" | "housing" | "hazard";
-/** 六段與每段列出的指標（輔助指標 bed_nb、stop、flood、debris 也列，但不進前三／後三） */
-export const SECTIONS: readonly { id: SectionId; ids: readonly string[] }[] = [
-  { id: "population", ids: ["reg_pop", "growth", "old"] },
-  { id: "care", ids: ["bed", "bed_nb", "er", "cvs"] },
-  { id: "transport", ids: ["bus", "stop", "accident_per_km2"] },
-  { id: "work", ids: ["st_jobs_ratio", "st_prod_per_worker", "tour_lodging_count"] },
-  { id: "housing", ids: ["st_pir_std", "inc", "price"] },
-  { id: "hazard", ids: ["forest", "flood", "debris", "st_shelter_indoor_per100"] },
-];
+// 章節設定表在 townProfileSections.ts（資料驅動）；這裡只依表組出每段的列與句子
+export { SECTION_DEFS, MAIN_MAX } from "./townProfileSections";
+export type { SectionId, SectionDef } from "./townProfileSections";
 
 type T = LocaleSnapshot["t"];
 type Fmt = (n: number, o?: Intl.NumberFormatOptions) => string;
@@ -244,7 +238,8 @@ function extremeFact(town: TownProfile, ctx: ProfileCtx): string | null {
   return best?.text ?? null;
 }
 
-export interface SectionModel { id: SectionId; heading: string; intro: string | null; rows: ProfileRow[]; notes: string[] }
+/** rows＝主畫面；more＝收合的列（展開才看） */
+export interface SectionModel { id: SectionId; heading: string; intro: string | null; rows: ProfileRow[]; more: ProfileRow[]; notes: string[] }
 
 /** 各段開頭一句；每一句在缺值時都要通順（沒有資料就寫「未涵蓋」或整句省略） */
 export function sectionIntro(id: SectionId, town: TownProfile, ctx: ProfileCtx): string | null {
@@ -302,6 +297,8 @@ export function sectionIntro(id: SectionId, town: TownProfile, ctx: ProfileCtx):
       // 房價用全縣值：只在成交太少借縣市時加註（pir_src＝county）
       return cap(t("territory.profile.housing.pir", { n: indOf(ctx, "st_pir_std", pir) }) + (town.pir_src === "county" ? t("territory.profile.housing.countyPrice") : ""), lang) + end;
     }
+    case "flow": case "agri": case "pollution": case "ethnic": case "politics":
+      return null; // 尚未接資料
     case "hazard": {
       const f = val(town, "forest");
       const fl = val(town, "flood");
@@ -315,21 +312,27 @@ export function sectionIntro(id: SectionId, town: TownProfile, ctx: ProfileCtx):
   }
 }
 
-const SECTION_HEADING: Record<SectionId, StaticMessageKey> = {
-  population: "territory.profile.sec.population", care: "territory.profile.sec.care", transport: "territory.profile.sec.transport",
-  work: "territory.profile.sec.work", housing: "territory.profile.sec.housing", hazard: "territory.profile.sec.hazard",
-};
+/** 一段有沒有資料可顯示：任一列有值；或開頭一句本身就是資料（introIsData）。沒有就整段不顯示 */
+const sectionHasData = (introIsData: boolean | undefined, intro: string | null, rows: ProfileRow[]): boolean =>
+  rows.some((r) => r.value !== null) || (!!introIsData && intro !== null);
 
 export function buildSections(town: TownProfile, ctx: ProfileCtx): SectionModel[] {
   const { t } = ctx;
-  return SECTIONS.map(({ id, ids }) => {
+  const out: SectionModel[] = [];
+  for (const def of SECTION_DEFS) {
+    const { id } = def;
+    const rows = def.main.map((k) => buildRow(k, town, ctx));
+    const more = def.more.map((k) => buildRow(k, town, ctx));
+    const intro = sectionIntro(id, town, ctx);
+    if (!sectionHasData(def.introIsData, intro, [...rows, ...more])) continue;
     const notes: string[] = [];
     if (id === "care") notes.push(t("territory.profile.care.note"));
     if (id === "transport") { notes.push(t("territory.profile.transit.note")); if (town.low_reg === 1) notes.push(t("territory.stateTransitLowRegistry")); }
     if (id === "work") notes.push(t("territory.profile.work.note"));
     if (id === "hazard") notes.push(t("territory.profile.hazard.note"));
-    return { id, heading: t(SECTION_HEADING[id]), intro: sectionIntro(id, town, ctx), rows: ids.map((k) => buildRow(k, town, ctx)), notes };
-  });
+    out.push({ id, heading: t(def.titleKey), intro, rows, more, notes });
+  }
+  return out;
 }
 
 /** 前三／後三：檔案已依規則算好（hi／lo 只含有值、可排名的指標）；防呆：丟掉不存在或沒有值的 id */
