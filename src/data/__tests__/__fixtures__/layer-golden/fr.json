@@ -1,5 +1,5 @@
 {
-  "count": 35,
+  "count": 45,
   "gisLayers": {
     "anfrWirelessSite": {
       "layers": [
@@ -45,6 +45,12 @@
       ],
       "type": "frCoastalStructures"
     },
+    "frCultureVenues": {
+      "layers": [
+        "fr-culture-venues-circle"
+      ],
+      "type": "frCultureVenues"
+    },
     "frDefibrillators": {
       "layers": [
         "fr-defibrillators-circle"
@@ -82,11 +88,29 @@
       ],
       "type": "frGasPipelines"
     },
+    "frGroundwaterStations": {
+      "layers": [
+        "fr-groundwater-stations-circle"
+      ],
+      "type": "frGroundwaterStations"
+    },
     "frHealthFacilities": {
       "layers": [
         "fr-health-facilities-circle"
       ],
       "type": "frHealthFacilities"
+    },
+    "frHeritage": {
+      "layers": [
+        "fr-heritage-circle"
+      ],
+      "type": "frHeritage"
+    },
+    "frHigherEd": {
+      "layers": [
+        "fr-higher-ed-circle"
+      ],
+      "type": "frHigherEd"
     },
     "frHydroStations": {
       "layers": [
@@ -105,6 +129,12 @@
         "fr-landslides-circle"
       ],
       "type": "frLandslides"
+    },
+    "frLibraries": {
+      "layers": [
+        "fr-libraries-circle"
+      ],
+      "type": "frLibraries"
     },
     "frMainRoads": {
       "layers": [
@@ -165,6 +195,12 @@
       ],
       "type": "frPorts"
     },
+    "frPowerCapacity": {
+      "layers": [
+        "fr-power-capacity-fill"
+      ],
+      "type": "frPowerCapacity"
+    },
     "frPowerGrid": {
       "layers": [
         "fr-power-grid-lines-line",
@@ -202,11 +238,35 @@
       ],
       "type": "frSchools"
     },
+    "frSeismicZones": {
+      "layers": [
+        "fr-seismic-zones-fill"
+      ],
+      "type": "frSeismicZones"
+    },
     "frSncfStations": {
       "layers": [
         "fr-sncf-stations-circle"
       ],
       "type": "frSncfStations"
+    },
+    "frSocialCare": {
+      "layers": [
+        "fr-finess-social-circle"
+      ],
+      "type": "frSocialCare"
+    },
+    "frTrafficCounts": {
+      "layers": [
+        "fr-traffic-counts-line"
+      ],
+      "type": "frTrafficCounts"
+    },
+    "frWaterIntakes": {
+      "layers": [
+        "fr-water-intakes-circle"
+      ],
+      "type": "frWaterIntakes"
     },
     "frWaterQualityStations": {
       "layers": [
@@ -716,6 +776,155 @@
         "valueText": "0.85"
       }
     ],
+    "frCultureVenues": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "電影院",
+            "value": "cinema"
+          },
+          {
+            "label": "劇場與表演場地（劇院、Scène、歌劇院、創作中心）",
+            "value": "performing"
+          },
+          {
+            "label": "音樂與戲劇學院（Conservatoire）",
+            "value": "conservatoire"
+          },
+          {
+            "label": "檔案館",
+            "value": "archives"
+          },
+          {
+            "label": "書店",
+            "value": "bookstore"
+          },
+          {
+            "label": "報刊店與文具店（零售）",
+            "value": "press"
+          },
+          {
+            "label": "記憶場所與名人故居",
+            "value": "memorial"
+          },
+          {
+            "label": "Microfolie 數位文化空間",
+            "value": "microfolie"
+          },
+          {
+            "label": "其他（藝術中心、文化中心、高等藝術學校）",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "cinema",
+          "performing",
+          "conservatoire",
+          "archives",
+          "bookstore",
+          "memorial",
+          "microfolie",
+          "other"
+        ]
+      },
+      {
+        "defaultValue": "batlow",
+        "label": "熱區顏色",
+        "options": [
+          {
+            "label": "岩漿",
+            "value": "magma"
+          },
+          {
+            "label": "翠綠",
+            "value": "viridis"
+          },
+          {
+            "label": "黃橙褐",
+            "value": "YlOrBr"
+          },
+          {
+            "label": "紫藍綠",
+            "value": "PuBuGn"
+          },
+          {
+            "label": "酒紅",
+            "value": "Burg"
+          },
+          {
+            "label": "流速",
+            "value": "speed"
+          },
+          {
+            "label": "巴特洛",
+            "value": "batlow"
+          },
+          {
+            "label": "藍紫",
+            "value": "BuPu"
+          },
+          {
+            "label": "畢爾包",
+            "value": "bilbao"
+          },
+          {
+            "label": "黃綠藍",
+            "value": "YlGnBu"
+          },
+          {
+            "label": "阿克頓",
+            "value": "acton"
+          },
+          {
+            "label": "東京",
+            "value": "tokyo"
+          },
+          {
+            "label": "火箭",
+            "value": "rocket"
+          },
+          {
+            "label": "紫藍",
+            "value": "PuBu"
+          },
+          {
+            "label": "圖爾庫",
+            "value": "turku"
+          },
+          {
+            "label": "色盲友善",
+            "value": "cividis"
+          },
+          {
+            "label": "奧斯陸",
+            "value": "oslo"
+          }
+        ],
+        "role": "heatmap",
+        "type": "palette",
+        "value": "batlow"
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "frDefibrillators": [
       {
         "label": "類別",
@@ -1109,6 +1318,124 @@
         "valueText": "0.85"
       }
     ],
+    "frGroundwaterStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "仍在量測（最後量測在近兩年內）",
+            "value": "active"
+          },
+          {
+            "label": "歷史站（最後量測超過兩年）",
+            "value": "historical"
+          },
+          {
+            "label": "未註記最後量測日",
+            "value": "unknown"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "active"
+        ]
+      },
+      {
+        "defaultValue": "PuBuGn",
+        "label": "熱區顏色",
+        "options": [
+          {
+            "label": "岩漿",
+            "value": "magma"
+          },
+          {
+            "label": "翠綠",
+            "value": "viridis"
+          },
+          {
+            "label": "黃橙褐",
+            "value": "YlOrBr"
+          },
+          {
+            "label": "紫藍綠",
+            "value": "PuBuGn"
+          },
+          {
+            "label": "酒紅",
+            "value": "Burg"
+          },
+          {
+            "label": "流速",
+            "value": "speed"
+          },
+          {
+            "label": "巴特洛",
+            "value": "batlow"
+          },
+          {
+            "label": "藍紫",
+            "value": "BuPu"
+          },
+          {
+            "label": "畢爾包",
+            "value": "bilbao"
+          },
+          {
+            "label": "黃綠藍",
+            "value": "YlGnBu"
+          },
+          {
+            "label": "阿克頓",
+            "value": "acton"
+          },
+          {
+            "label": "東京",
+            "value": "tokyo"
+          },
+          {
+            "label": "火箭",
+            "value": "rocket"
+          },
+          {
+            "label": "紫藍",
+            "value": "PuBu"
+          },
+          {
+            "label": "圖爾庫",
+            "value": "turku"
+          },
+          {
+            "label": "色盲友善",
+            "value": "cividis"
+          },
+          {
+            "label": "奧斯陸",
+            "value": "oslo"
+          }
+        ],
+        "role": "heatmap",
+        "type": "palette",
+        "value": "PuBuGn"
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "frHealthFacilities": [
       {
         "label": "類別",
@@ -1146,6 +1473,199 @@
         "step": 0.05,
         "value": 0.8,
         "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "frHeritage": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "歷史建築（Monument historique）",
+            "value": "mh"
+          },
+          {
+            "label": "當代建築遺產（Architecture contemporaine remarquable）",
+            "value": "acr"
+          },
+          {
+            "label": "世界遺產（Patrimoine mondial）",
+            "value": "unesco"
+          },
+          {
+            "label": "國家紀念物（Monument national）",
+            "value": "national"
+          },
+          {
+            "label": "傑出文化遺產區（Site patrimonial remarquable）",
+            "value": "spr"
+          },
+          {
+            "label": "考古遺址",
+            "value": "archaeo"
+          },
+          {
+            "label": "著名庭園（Jardin remarquable）",
+            "value": "garden"
+          },
+          {
+            "label": "歐洲文化路徑（Itinéraire culturel européen）",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "mh",
+          "acr",
+          "unesco",
+          "national",
+          "spr",
+          "archaeo",
+          "garden",
+          "other"
+        ]
+      },
+      {
+        "defaultValue": "bilbao",
+        "label": "熱區顏色",
+        "options": [
+          {
+            "label": "岩漿",
+            "value": "magma"
+          },
+          {
+            "label": "翠綠",
+            "value": "viridis"
+          },
+          {
+            "label": "黃橙褐",
+            "value": "YlOrBr"
+          },
+          {
+            "label": "紫藍綠",
+            "value": "PuBuGn"
+          },
+          {
+            "label": "酒紅",
+            "value": "Burg"
+          },
+          {
+            "label": "流速",
+            "value": "speed"
+          },
+          {
+            "label": "巴特洛",
+            "value": "batlow"
+          },
+          {
+            "label": "藍紫",
+            "value": "BuPu"
+          },
+          {
+            "label": "畢爾包",
+            "value": "bilbao"
+          },
+          {
+            "label": "黃綠藍",
+            "value": "YlGnBu"
+          },
+          {
+            "label": "阿克頓",
+            "value": "acton"
+          },
+          {
+            "label": "東京",
+            "value": "tokyo"
+          },
+          {
+            "label": "火箭",
+            "value": "rocket"
+          },
+          {
+            "label": "紫藍",
+            "value": "PuBu"
+          },
+          {
+            "label": "圖爾庫",
+            "value": "turku"
+          },
+          {
+            "label": "色盲友善",
+            "value": "cividis"
+          },
+          {
+            "label": "奧斯陸",
+            "value": "oslo"
+          }
+        ],
+        "role": "heatmap",
+        "type": "palette",
+        "value": "bilbao"
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "frHigherEd": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "大學",
+            "value": "university"
+          },
+          {
+            "label": "學院（École，含工程師學院）",
+            "value": "school"
+          },
+          {
+            "label": "大型機構（Grand établissement）",
+            "value": "grande"
+          },
+          {
+            "label": "其他機構",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "university",
+          "school",
+          "grande",
+          "other"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
       },
       {
         "label": "大小 1.0",
@@ -1367,6 +1887,136 @@
         "valueText": "1.0"
       }
     ],
+    "frLibraries": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "市鎮圖書館",
+            "value": "municipal"
+          },
+          {
+            "label": "跨市鎮圖書館",
+            "value": "intercommunal"
+          },
+          {
+            "label": "分級市立圖書館（municipale classée）",
+            "value": "classified"
+          },
+          {
+            "label": "省圖書館",
+            "value": "departmental"
+          },
+          {
+            "label": "其他（協會圖書館、SIVOM）",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "municipal",
+          "intercommunal",
+          "classified",
+          "departmental",
+          "other"
+        ]
+      },
+      {
+        "defaultValue": "acton",
+        "label": "熱區顏色",
+        "options": [
+          {
+            "label": "岩漿",
+            "value": "magma"
+          },
+          {
+            "label": "翠綠",
+            "value": "viridis"
+          },
+          {
+            "label": "黃橙褐",
+            "value": "YlOrBr"
+          },
+          {
+            "label": "紫藍綠",
+            "value": "PuBuGn"
+          },
+          {
+            "label": "酒紅",
+            "value": "Burg"
+          },
+          {
+            "label": "流速",
+            "value": "speed"
+          },
+          {
+            "label": "巴特洛",
+            "value": "batlow"
+          },
+          {
+            "label": "藍紫",
+            "value": "BuPu"
+          },
+          {
+            "label": "畢爾包",
+            "value": "bilbao"
+          },
+          {
+            "label": "黃綠藍",
+            "value": "YlGnBu"
+          },
+          {
+            "label": "阿克頓",
+            "value": "acton"
+          },
+          {
+            "label": "東京",
+            "value": "tokyo"
+          },
+          {
+            "label": "火箭",
+            "value": "rocket"
+          },
+          {
+            "label": "紫藍",
+            "value": "PuBu"
+          },
+          {
+            "label": "圖爾庫",
+            "value": "turku"
+          },
+          {
+            "label": "色盲友善",
+            "value": "cividis"
+          },
+          {
+            "label": "奧斯陸",
+            "value": "oslo"
+          }
+        ],
+        "role": "heatmap",
+        "type": "palette",
+        "value": "acton"
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "frMainRoads": [
       {
         "label": "類別",
@@ -1411,13 +2061,18 @@
         "label": "類別",
         "options": [
           {
-            "label": "博物館",
-            "value": "museum"
+            "label": "Musée de France 認證博物館",
+            "value": "mdf"
+          },
+          {
+            "label": "其他博物館（IGN BD TOPO 區域，未對應到認證名冊）",
+            "value": "other"
           }
         ],
         "type": "multiSelect",
         "value": [
-          "museum"
+          "mdf",
+          "other"
         ]
       },
       {
@@ -1732,6 +2387,65 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "frPowerCapacity": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "太陽光電",
+            "value": "solar"
+          },
+          {
+            "label": "風力",
+            "value": "wind"
+          },
+          {
+            "label": "水力",
+            "value": "hydro"
+          },
+          {
+            "label": "核能",
+            "value": "nuclear"
+          },
+          {
+            "label": "非再生熱力",
+            "value": "thermal"
+          },
+          {
+            "label": "生質能",
+            "value": "bio"
+          },
+          {
+            "label": "儲能（非水力）",
+            "value": "storage"
+          },
+          {
+            "label": "其他（海洋能、地熱、其他）",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "solar",
+          "wind",
+          "hydro",
+          "nuclear",
+          "thermal",
+          "bio",
+          "storage",
+          "other"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
       }
     ],
     "frPowerGrid": [
@@ -2166,6 +2880,50 @@
         "valueText": "1.0"
       }
     ],
+    "frSeismicZones": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "1 級：很低",
+            "value": "z1"
+          },
+          {
+            "label": "2 級：低",
+            "value": "z2"
+          },
+          {
+            "label": "3 級：中等",
+            "value": "z3"
+          },
+          {
+            "label": "4 級：中高",
+            "value": "z4"
+          },
+          {
+            "label": "5 級：高",
+            "value": "z5"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "z1",
+          "z2",
+          "z3",
+          "z4",
+          "z5"
+        ]
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
     "frSncfStations": [
       {
         "label": "類別",
@@ -2202,6 +2960,305 @@
         "step": 0.05,
         "value": 0.8,
         "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "frSocialCare": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "長者機構與服務",
+            "value": "elderly"
+          },
+          {
+            "label": "成人身心障礙機構與服務",
+            "value": "disabled_adult"
+          },
+          {
+            "label": "兒少身心障礙機構與服務",
+            "value": "disabled_child"
+          },
+          {
+            "label": "兒少保護機構與服務",
+            "value": "child_protection"
+          },
+          {
+            "label": "其他社福（收容、安置、重返社會、社會行動等）",
+            "value": "other_social"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "elderly",
+          "disabled_adult",
+          "disabled_child",
+          "child_protection",
+          "other_social"
+        ]
+      },
+      {
+        "defaultValue": "PuBuGn",
+        "label": "熱區顏色",
+        "options": [
+          {
+            "label": "岩漿",
+            "value": "magma"
+          },
+          {
+            "label": "翠綠",
+            "value": "viridis"
+          },
+          {
+            "label": "黃橙褐",
+            "value": "YlOrBr"
+          },
+          {
+            "label": "紫藍綠",
+            "value": "PuBuGn"
+          },
+          {
+            "label": "酒紅",
+            "value": "Burg"
+          },
+          {
+            "label": "流速",
+            "value": "speed"
+          },
+          {
+            "label": "巴特洛",
+            "value": "batlow"
+          },
+          {
+            "label": "藍紫",
+            "value": "BuPu"
+          },
+          {
+            "label": "畢爾包",
+            "value": "bilbao"
+          },
+          {
+            "label": "黃綠藍",
+            "value": "YlGnBu"
+          },
+          {
+            "label": "阿克頓",
+            "value": "acton"
+          },
+          {
+            "label": "東京",
+            "value": "tokyo"
+          },
+          {
+            "label": "火箭",
+            "value": "rocket"
+          },
+          {
+            "label": "紫藍",
+            "value": "PuBu"
+          },
+          {
+            "label": "圖爾庫",
+            "value": "turku"
+          },
+          {
+            "label": "色盲友善",
+            "value": "cividis"
+          },
+          {
+            "label": "奧斯陸",
+            "value": "oslo"
+          }
+        ],
+        "role": "heatmap",
+        "type": "palette",
+        "value": "PuBuGn"
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "frTrafficCounts": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "<5,000 輛／日",
+            "value": "t0"
+          },
+          {
+            "label": "5,000–9,999",
+            "value": "t1"
+          },
+          {
+            "label": "10,000–19,999",
+            "value": "t2"
+          },
+          {
+            "label": "20,000–49,999",
+            "value": "t3"
+          },
+          {
+            "label": "50,000–99,999",
+            "value": "t4"
+          },
+          {
+            "label": "≥100,000",
+            "value": "t5"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4",
+          "t5"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "frWaterIntakes": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "地下水取水（井、泉）",
+            "value": "groundwater"
+          },
+          {
+            "label": "地表水取水（河川、湖泊、水庫）",
+            "value": "surface"
+          },
+          {
+            "label": "海岸取水（僅 6 處）",
+            "value": "coastal"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "groundwater",
+          "surface",
+          "coastal"
+        ]
+      },
+      {
+        "defaultValue": "viridis",
+        "label": "熱區顏色",
+        "options": [
+          {
+            "label": "岩漿",
+            "value": "magma"
+          },
+          {
+            "label": "翠綠",
+            "value": "viridis"
+          },
+          {
+            "label": "黃橙褐",
+            "value": "YlOrBr"
+          },
+          {
+            "label": "紫藍綠",
+            "value": "PuBuGn"
+          },
+          {
+            "label": "酒紅",
+            "value": "Burg"
+          },
+          {
+            "label": "流速",
+            "value": "speed"
+          },
+          {
+            "label": "巴特洛",
+            "value": "batlow"
+          },
+          {
+            "label": "藍紫",
+            "value": "BuPu"
+          },
+          {
+            "label": "畢爾包",
+            "value": "bilbao"
+          },
+          {
+            "label": "黃綠藍",
+            "value": "YlGnBu"
+          },
+          {
+            "label": "阿克頓",
+            "value": "acton"
+          },
+          {
+            "label": "東京",
+            "value": "tokyo"
+          },
+          {
+            "label": "火箭",
+            "value": "rocket"
+          },
+          {
+            "label": "紫藍",
+            "value": "PuBu"
+          },
+          {
+            "label": "圖爾庫",
+            "value": "turku"
+          },
+          {
+            "label": "色盲友善",
+            "value": "cividis"
+          },
+          {
+            "label": "奧斯陸",
+            "value": "oslo"
+          }
+        ],
+        "role": "heatmap",
+        "type": "palette",
+        "value": "viridis"
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
       },
       {
         "label": "大小 1.0",

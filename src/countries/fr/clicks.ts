@@ -7,6 +7,14 @@ export const FR_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   1: [
   { layers: ["anfr-wireless-sites-circle", "anfr-wireless-sites-glow"], type: "anfrWirelessSite" },
   // 法國第 0–6 波（2026-12-05）：點、線在前，面最後（行政界最後）
+  { layers: ["fr-traffic-counts-line"], type: "frTrafficCounts" },
+  { layers: ["fr-libraries-circle"], type: "frLibraries" },
+  { layers: ["fr-culture-venues-circle"], type: "frCultureVenues" },
+  { layers: ["fr-heritage-circle"], type: "frHeritage" },
+  { layers: ["fr-higher-ed-circle"], type: "frHigherEd" },
+  { layers: ["fr-finess-social-circle"], type: "frSocialCare" },
+  { layers: ["fr-groundwater-stations-circle"], type: "frGroundwaterStations" },
+  { layers: ["fr-water-intakes-circle"], type: "frWaterIntakes" },
   { layers: ["fr-sncf-stations-circle"], type: "frSncfStations" },
   { layers: ["fr-railways-line"], type: "frRailways" },
   { layers: ["fr-airports-circle"], type: "frAirports" },
@@ -40,6 +48,8 @@ export const FR_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   { layers: ["fr-natura2000-habitats-fill", "fr-natura2000-birds-fill"], type: "frNatura2000" },
   { layers: ["fr-ramsar-fill"], type: "frRamsar" },
   { layers: ["fr-biotope-protection-fill"], type: "frBiotopeProtection" },
+  { layers: ["fr-seismic-zones-fill"], type: "frSeismicZones" },
+  { layers: ["fr-power-capacity-fill"], type: "frPowerCapacity" },
   { layers: ["fr-admin-departement-fill", "fr-admin-commune-fill"], type: "frAdminBoundaries" },
   ],
   // <codemod:append FR_PACK_CLICK_SLOTS>

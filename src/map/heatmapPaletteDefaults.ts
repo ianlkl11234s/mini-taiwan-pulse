@@ -73,6 +73,11 @@ export const HEATMAP_PALETTE_OVERRIDES: Readonly<Record<string, PaletteId>> = {
   nlTrafficAccidents: "YlOrBr",
   // 印尼：橋梁與地名同為大點層，錯開（2026-11-23）
   idPlaceNames: "PuBuGn",
+  // 法國補洞（2026-12-16）：同國同主題的大點層錯開（文化三層、水資源三層）
+  frCultureVenues: "batlow",
+  frHeritage: "bilbao",
+  frGroundwaterStations: "PuBuGn",
+  frWaterIntakes: "viridis",
   // 英國（使用者點名）
   gbGreenspace: "viridis",
   gbSportsFacilities: "PuBuGn",

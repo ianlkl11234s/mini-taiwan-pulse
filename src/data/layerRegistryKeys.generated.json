@@ -3818,6 +3818,13 @@
   ]
  },
  {
+  "key": "frCultureVenues",
+  "country": "FR",
+  "datasets": [
+   "fr_culture_venues"
+  ]
+ },
+ {
   "key": "frDefibrillators",
   "country": "FR",
   "datasets": [
@@ -3860,10 +3867,31 @@
   ]
  },
  {
+  "key": "frGroundwaterStations",
+  "country": "FR",
+  "datasets": [
+   "fr_groundwater_stations"
+  ]
+ },
+ {
   "key": "frHealthFacilities",
   "country": "FR",
   "datasets": [
    "fr_health_facilities"
+  ]
+ },
+ {
+  "key": "frHeritage",
+  "country": "FR",
+  "datasets": [
+   "fr_heritage"
+  ]
+ },
+ {
+  "key": "frHigherEd",
+  "country": "FR",
+  "datasets": [
+   "fr_higher_ed"
   ]
  },
  {
@@ -3888,6 +3916,13 @@
   ]
  },
  {
+  "key": "frLibraries",
+  "country": "FR",
+  "datasets": [
+   "fr_libraries"
+  ]
+ },
+ {
   "key": "frMainRoads",
   "country": "FR",
   "datasets": [
@@ -3898,7 +3933,7 @@
   "key": "frMuseums",
   "country": "FR",
   "datasets": [
-   "fr_museums"
+   "fr_museums_v2"
   ]
  },
  {
@@ -3951,6 +3986,13 @@
   ]
  },
  {
+  "key": "frPowerCapacity",
+  "country": "FR",
+  "datasets": [
+   "fr_odre_departement"
+  ]
+ },
+ {
   "key": "frPowerGrid",
   "country": "FR",
   "datasets": [
@@ -3993,10 +4035,38 @@
   ]
  },
  {
+  "key": "frSeismicZones",
+  "country": "FR",
+  "datasets": [
+   "fr_seismic_zones"
+  ]
+ },
+ {
   "key": "frSncfStations",
   "country": "FR",
   "datasets": [
    "fr_sncf_stations"
+  ]
+ },
+ {
+  "key": "frSocialCare",
+  "country": "FR",
+  "datasets": [
+   "fr_finess_social"
+  ]
+ },
+ {
+  "key": "frTrafficCounts",
+  "country": "FR",
+  "datasets": [
+   "fr_traffic_counts"
+  ]
+ },
+ {
+  "key": "frWaterIntakes",
+  "country": "FR",
+  "datasets": [
+   "fr_water_intakes"
   ]
  },
  {
