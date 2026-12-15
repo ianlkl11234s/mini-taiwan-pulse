@@ -23,8 +23,10 @@ interface BaseRow { id: string; name: string; value: string | null; rank: string
 interface BaseSection { id: string; intro: string | null; notes: string[]; rows: BaseRow[] }
 interface Base { title: string; lead: string; sections: BaseSection[]; hi: unknown; lo: unknown; sim: unknown }
 
-describe.skipIf(!existsSync(DATA))("鄉鎮檔案：十一段改版前後的顯示值", () => {
-  const file = JSON.parse(readFileSync(DATA, "utf8")) as TownProfilesFile;
+const HAS_DATA = existsSync(DATA);
+// CI 沒有這份 gitignored 資料檔；skipIf 的 describe 本體仍會執行，所以讀檔也要先判斷
+describe.skipIf(!HAS_DATA)("鄉鎮檔案：十一段改版前後的顯示值", () => {
+  const file = (HAS_DATA ? JSON.parse(readFileSync(DATA, "utf8")) : { towns: {} }) as TownProfilesFile;
   const baseline = JSON.parse(readFileSync(join(__dirname, "fixtures/townProfileDisplay.baseline.json"), "utf8")) as Record<string, Base>;
   for (const lang of ["zh-TW", "en", "ja"] as const) {
     const locales = lang === "zh-TW" ? [load("zh-TW")] : [load(lang), load("zh-TW")];
