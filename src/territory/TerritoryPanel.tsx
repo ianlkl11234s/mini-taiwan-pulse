@@ -181,7 +181,7 @@ function ItemRow({ attr: a, label, on, level, rankScope, indent = false }: {
   const { mode, gridSize } = useTerritory();
   const nature = natureOf(a);
   const here = availableAtRes(a, level);
-  const cov = coverageText(a, T.allExcept);
+  const cov = coverageText(a, T.allExcept, lang);
   // 固定格子大小時，「請放大／縮小」不成立：改說這個大小沒有；有鄉鎮級的屬性再帶「或切到鄉鎮檢視」
   const hint = here ? null : zoomHint(a, level, mode === "grid" && gridSize !== "auto");
   const reasonText = !hint ? null : ({
