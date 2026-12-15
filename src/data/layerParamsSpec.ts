@@ -1,3 +1,4 @@
+import { SPORTS_EVENT_TYPES, SPORTS_EVENT_MONTH_OPTIONS } from "./sportsEventTypes";
 import { extensibleRecord, onRecordExtended, setRecordOrder } from "../countries/slots";
 import { US_ADMIN_LEVELS, US_DATA_SPECS, US_POP_LEVELS } from "./usDataLayers";
 import { UST_ADMIN_DEFAULT, UST_ADMIN_LEVELS, UST_DATA_SPECS, UST_POP_LEVELS, ustCatOptions } from "./ustDataLayers";
@@ -2132,6 +2133,23 @@ const STATIC_LAYER_PARAMS_SPEC = {
     heatmapPalette("publicToilets"),
     opacitySlider("publicToiletsOpacity", densePointOpacity(13_281)),
     scaleSlider("publicToiletsScale", 1),
+  ],
+  // 2026 路跑與單車活動（草稿）：類型、月份兩組多選（bitmask 順序＝options 順序＝data/sportsEventTypes.ts）
+  sportsEvents: [
+    {
+      kind: "multiSelect", name: "sportsEventsType", label: "類型", default: MULTI_SELECT_ALL,
+      options: SPORTS_EVENT_TYPES.map(({ value, label }) => ({ value, label })), out: "sportsEventsTypeMask",
+    },
+    {
+      kind: "multiSelect", name: "sportsEventsMonth", label: "月份", default: MULTI_SELECT_ALL,
+      options: SPORTS_EVENT_MONTH_OPTIONS.map(({ value, label }) => ({ value, label })), out: "sportsEventsMonthMask",
+    },
+    opacitySlider("sportsEventsOpacity", 0.9),
+    scaleSlider("sportsEventsScale", 1),
+  ],
+  sportsEventRoutes: [
+    opacitySlider("sportsEventRoutesOpacity", 0.9),
+    { kind: "slider", name: "sportsEventRoutesWidth", labelPrefix: "線寬", digits: 1, default: 1, min: 0.5, max: 3, step: 0.1 },
   ],
 
   // ══════════ 天災・水利・農業・運動生態 ══════════

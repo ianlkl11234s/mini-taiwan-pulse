@@ -33,7 +33,7 @@ import type { ManifestKey } from "../data/layerManifest";
 import type { LayerHostComponent } from "./layerHostDeps";
 
 import {
-  RealEstateTimelineHost, RealEstatePointsHost, PropertyValueAdminHost, SelectedFeatureHaloHost, LandOfficeHighlightHost,
+  RealEstateTimelineHost, RealEstatePointsHost, PropertyValueAdminHost, SelectedFeatureHaloHost, LandOfficeHighlightHost, SportsEventRouteHighlightHost,
 } from "./hosts/realEstateHosts";
 import {
   ReservoirStatusHost, RainGaugeHost, BridgeRainHost, FloodSensorHost, FloodSensorIsochroneHost,
@@ -126,6 +126,8 @@ export const LAYER_HOOK_REGISTRY: readonly LayerHookEntry[] = slottedList<LayerH
   { id: "useSelectedFeatureHalo", keys: [], Host: SelectedFeatureHaloHost },
   // 台灣圖層延伸 B3：點地政事務所點 → 高亮轄區面（跨 govServiceOffices 與 landOfficeJurisdiction）
   { id: "useLandOfficeHighlight", keys: [], Host: LandOfficeHighlightHost },
+  // 2026 路跑與單車活動（草稿）：點活動點 → 高亮對應賽事路線（跨 sportsEvents 與 sportsEventRoutes）
+  { id: "useSportsEventRouteHighlight", keys: [], Host: SportsEventRouteHighlightHost },
 
   // ── 水資源 / 水利（L784-897）──
   { id: "useReservoirStatusLayer", keys: ["waterReservoirs"], Host: ReservoirStatusHost },

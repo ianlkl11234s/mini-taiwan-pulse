@@ -8,6 +8,7 @@ import { useRealEstateTimeline } from "../../hooks/useRealEstateTimeline";
 import { useRealEstatePointsLayer } from "../../hooks/useRealEstatePointsLayer";
 import { useSelectedFeatureHalo } from "../../hooks/useSelectedFeatureHalo";
 import { useLandOfficeHighlight } from "../../hooks/useLandOfficeHighlight";
+import { useSportsEventRouteHighlight } from "../../hooks/useSportsEventRouteHighlight";
 import { usePropertyValueAdminLayer } from "../../hooks/usePropertyValueAdminLayer";
 import { bumpHostRender, type LayerHostComponent } from "../layerHostDeps";
 import { useKeyOverlayParams } from "../layerParamsAccess";
@@ -77,5 +78,12 @@ export const SelectedFeatureHaloHost: LayerHostComponent = ({ deps }) => {
 export const LandOfficeHighlightHost: LayerHostComponent = ({ deps }) => {
   bumpHostRender("useLandOfficeHighlight");
   useLandOfficeHighlight(deps.mapRef, deps.featureInfo);
+  return null;
+};
+
+/** 點路跑與單車活動點 → 高亮「賽事路線」對應路線（草稿；跨圖層互動，沒有自己的 layer key） */
+export const SportsEventRouteHighlightHost: LayerHostComponent = ({ deps }) => {
+  bumpHostRender("useSportsEventRouteHighlight");
+  useSportsEventRouteHighlight(deps.mapRef, deps.featureInfo);
   return null;
 };

@@ -200,6 +200,7 @@ export const POINT_TIERS: Partial<Record<keyof LayerVisibility, PointTierOrBubbl
   postOffices: "M", // 郵局 Post Office
   publicLibraries: "M", // 公共圖書館 Public Library
   publicToilets: "M", // 公廁 Public Toilet
+  sportsEvents: "M", // 2026 路跑與單車活動 Sports Events
   publicWasteBaskets: "M", // 公共垃圾桶 Waste Baskets
   regulatedFacilities: "M", // 列管設施 Regulated Facilities
   religionAncestralHalls: "M", // 宗祠 Ancestral Halls

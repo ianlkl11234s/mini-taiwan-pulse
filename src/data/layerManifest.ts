@@ -100,6 +100,7 @@ import { FREEWAY_TDCS_SIM_COLOR } from "./freewayTdcsSimTypes";
 import { FREEWAY_GANTRY_COLOR } from "./freewayGantryReplayTypes";
 import { FREEWAY_CMS_COLOR } from "./freewayCmsReplayTypes";
 import { TRANSIT_ACCESS_COLOR } from "./transitAccessTypes";
+import { SPORTS_EVENTS_LAYER_COLOR, SPORTS_EVENT_ROUTES_LAYER_COLOR } from "./sportsEventTypes";
 import { MAPCHALLENGE_DAY04_COLOR } from "./mapchallengeDay04Types";
 import { MAPCHALLENGE_DAY05_COLOR } from "./mapchallengeDay05Types";
 import { MAPCHALLENGE_DAY06_COLOR } from "./mapchallengeDay06Types";
@@ -3650,6 +3651,51 @@ const STATIC_LAYER_MANIFEST = {
     legend: "waterRecreationRestrictedAreas", popup: "waterRecreationRestrictedAreas", params: { count: 4, kinds: ["select", "multiSelect", "slider", "slider"] },
     description: "交通部觀光署各國家風景區公告的禁止或限制水域遊憩活動區域（21 則公告、33 區）；範圍為依公告頂點的示意，以公告附圖為準。",
     topics: ["運動休閒", "水域遊憩", "海域", "觀光", "禁止"],
+  },
+  // ══════════════════════════════════════════════════════════════
+  //  2026 路跑／馬拉松／單車活動（草稿分支 draft/sports-events-2026，未合併）
+  //  兩層：活動點位（597 場、556 場有座標）＋賽事路線（試做，依簡章描繪）。
+  //  點選活動 → 若路線層開著且有對應 event_id，高亮該條路線（useSportsEventRouteHighlight）。
+  // ══════════════════════════════════════════════════════════════
+  sportsEvents: {
+    key: "sportsEvents",
+    country: "TW", section: { theme: "運動休閒 Sports & Leisure", group: "賽事活動 Events" },
+    ...layerName({ zh: "2026 路跑與單車活動", alt: "2026 Running & Cycling Events" }),
+    expandable: true,
+    color: SPORTS_EVENTS_LAYER_COLOR,
+    icon: Footprints,
+    upstream: {
+      status: "catalog_missing", datasets: [],
+      processing: "運動筆記、跑者廣場、自行車活動名冊等公開賽事頁彙整 → 地址／場地地理編碼（Nominatim、Google）→ mini scripts/preprocess/build-sports-events-geojson.py",
+      note: "起點座標由場地或地址地理編碼而得，非主辦單位提供；低精度定位（鄉鎮級）以空心點標示；41 場無法定位未上圖。",
+    },
+    dataClass: "A",
+    source: { kind: "geojson", sourceId: "sports-events", url: "./sports_events/events_2026.geojson" },
+    legend: "sportsEvents",
+    popup: "sportsEvent",
+    params: { count: 4, kinds: ["multiSelect", "multiSelect", "slider", "slider"] },
+    description: "2026 年全台路跑、馬拉松、單車等活動起點（597 場名冊中 556 場有座標）；可依類型與月份篩選",
+    topics: ["運動休閒", "路跑", "馬拉松", "單車", "賽事"],
+  },
+  sportsEventRoutes: {
+    key: "sportsEventRoutes",
+    country: "TW", section: { theme: "運動休閒 Sports & Leisure", group: "賽事活動 Events" },
+    ...layerName({ zh: "賽事路線（試做）", alt: "Event Routes (Trial)" }),
+    expandable: true,
+    color: SPORTS_EVENT_ROUTES_LAYER_COLOR,
+    icon: Route,
+    upstream: {
+      status: "catalog_missing", datasets: [],
+      processing: "依各活動簡章的路線圖或文字路名描繪 → routes_2026_trial.geojson（LineString）",
+      note: "路線為依簡章描繪，非官方軌跡；試做階段只含部分活動。",
+    },
+    dataClass: "A",
+    source: { kind: "geojson", sourceId: "sports-event-routes", url: "./sports_events/routes_2026_trial.geojson" },
+    legend: "sportsEventRoutes",
+    popup: "sportsEventRoute",
+    params: { count: 2, kinds: ["slider", "slider"] },
+    description: "部分 2026 賽事的路線（依簡章描繪，非官方軌跡）；點選活動點時對應路線會高亮",
+    topics: ["運動休閒", "路跑", "單車", "賽事", "路線"],
   },
   // ══════════════════════════════════════════════════════════════
   //  Phase 2 批 2 —— 觀光 Tourism 11 層

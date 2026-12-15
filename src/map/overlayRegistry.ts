@@ -344,6 +344,7 @@ import {
 } from "../data/businessDemographicsTypes";
 import { IXP_REGION_COLOR_EXPR } from "../data/telecomTypes";
 import { allMultiSelectBitmask, multiSelectFilter, multiSelectOpacityExpression } from "../data/multiSelectMapbox";
+import { SPORTS_EVENT_TYPES, SPORTS_ROUTE_GRADES, SPORTS_ROUTE_HIGHLIGHT_NONE, sportsEventsFilter, sportsRouteGradeFilter } from "../data/sportsEventTypes";
 import {
   accessibleFacilityFilter, bicycleSupportServiceFilter, disasterShelterTypeFilter,
   publicToiletTypeFilter, recyclingMaterialFilter,
@@ -3575,6 +3576,97 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
           "text-color": isDark ? "#f8fafc" : "#0f172a",
           ...labelHaloPaint(isDark),
           "text-opacity": params?.publicToiletsOpacity ?? 0.75,
+        }),
+      },
+    ],
+  },
+
+  // ── 2026 路跑與單車活動（草稿）：路線排在點之前（z-order：點在上）──
+  // 路線高亮子圖層的 filter 由 useSportsEventRouteHighlight 依點選的活動／路線換成 event_id（平時空篩選＝不畫）
+  {
+    id: "sportsEventRoutes",
+    opacityParam: "sportsEventRoutesOpacity",
+    sourceUrl: "./sports_events/routes_2026_trial.geojson",
+    sourceId: "sports-event-routes",
+    attribution: "路線為依各活動簡章描繪，非官方軌跡",
+    rebuildOnParamChange: ["line-high", "line-mid", "line-low", "highlight-glow", "highlight-line"],
+    layers: [
+      ...SPORTS_ROUTE_GRADES.map((grade): OverlayConfig["layers"][number] => ({
+        suffix: `line-${grade.id}`,
+        type: "line",
+        layout: { "line-cap": grade.dash ? "butt" : "round", "line-join": "round" },
+        filter: sportsRouteGradeFilter(grade.id),
+        paint: (isDark, params) => ({
+          "line-color": categoricalColor(3, isDark),
+          "line-width": lineWidthExpr("standard", params?.sportsEventRoutesWidth ?? 1),
+          "line-opacity": grade.opacity,
+          ...(grade.dash ? { "line-dasharray": [...grade.dash] } : {}),
+        }),
+      })),
+      {
+        suffix: "highlight-glow",
+        type: "line",
+        layout: { "line-cap": "round", "line-join": "round" },
+        filter: ["==", ["get", "event_id"], SPORTS_ROUTE_HIGHLIGHT_NONE],
+        paint: (isDark) => ({ "line-color": categoricalColor(3, isDark), "line-width": 12, "line-blur": 6, "line-opacity": 0.45 }),
+      },
+      {
+        suffix: "highlight-line",
+        type: "line",
+        layout: { "line-cap": "round", "line-join": "round" },
+        filter: ["==", ["get", "event_id"], SPORTS_ROUTE_HIGHLIGHT_NONE],
+        paint: (isDark) => ({ "line-color": isDark ? "#fde047" : "#a16207", "line-width": 4, "line-opacity": 1 }),
+      },
+    ],
+  },
+  {
+    id: "sportsEvents",
+    opacityParam: "sportsEventsOpacity",
+    sourceUrl: "./sports_events/events_2026.geojson",
+    sourceId: "sports-events",
+    attribution: "運動筆記、跑者廣場等公開賽事頁彙整；起點座標由地理編碼而得",
+    rebuildOnParamChange: ["circle", "label"],
+    layers: [
+      {
+        suffix: "circle",
+        type: "circle",
+        filter: (params) => sportsEventsFilter(params?.sportsEventsTypeMask, params?.sportsEventsMonthMask),
+        paint: (isDark, params) => {
+          const scale = params?.sportsEventsScale ?? 1;
+          const typeColor = ["match", ["get", "type"],
+            ...SPORTS_EVENT_TYPES.flatMap((t) => [t.value, categoricalColor(t.colorIndex, isDark)]),
+            categoricalNeutral(isDark),
+          ] as unknown as string;
+          // 低精度定位（鄉鎮級）：空心（填色幾乎透明、描邊加粗）
+          const low = ["==", ["get", "low_precision"], 1];
+          return {
+            "circle-radius": pointRadius("M", scale),
+            "circle-color": typeColor,
+            "circle-opacity": ["case", low, 0.12, 1] as unknown as number,
+            "circle-stroke-color": typeColor,
+            "circle-stroke-width": ["case", low, 2, 1] as unknown as number,
+            "circle-stroke-opacity": 1,
+          };
+        },
+      },
+      {
+        suffix: "label",
+        type: "symbol",
+        minzoom: 12,
+        layout: {
+          "text-field": ["get", "name"],
+          ...poiLabelLayout(),
+          "text-font": ["DIN Pro Medium", "Arial Unicode MS Regular"],
+          "text-variable-anchor": ["top", "bottom", "left", "right"],
+          "text-radial-offset": 0.8,
+          "text-max-width": 12,
+          "text-optional": true,
+        },
+        filter: (params) => sportsEventsFilter(params?.sportsEventsTypeMask, params?.sportsEventsMonthMask),
+        paint: (isDark, params) => ({
+          "text-color": isDark ? "#f8fafc" : "#0f172a",
+          ...labelHaloPaint(isDark),
+          "text-opacity": params?.sportsEventsOpacity ?? 0.9,
         }),
       },
     ],

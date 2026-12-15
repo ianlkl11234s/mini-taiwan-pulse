@@ -1,5 +1,5 @@
 {
-  "count": 8,
+  "count": 10,
   "gisLayers": {
     "parksTaipei": {
       "layers": [
@@ -13,6 +13,20 @@
         "playgrounds-glow"
       ],
       "type": "playgrounds"
+    },
+    "sportsEvent": {
+      "layers": [
+        "sports-events-circle"
+      ],
+      "type": "sportsEvent"
+    },
+    "sportsEventRoute": {
+      "layers": [
+        "sports-event-routes-line-high",
+        "sports-event-routes-line-mid",
+        "sports-event-routes-line-low"
+      ],
+      "type": "sportsEventRoute"
     },
     "sportsVenue": {
       "layers": [
@@ -758,6 +772,582 @@
       ],
       "sourceId": "sports-venues",
       "sourceUrl": "./sports/all_venues.geojson"
+    },
+    "sportsEventRoutes": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "sportsEventRoutes",
+      "layers": [
+        {
+          "filter": [
+            "in",
+            [
+              "to-string",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_grade"
+                ],
+                ""
+              ]
+            ],
+            [
+              "literal",
+              [
+                "A",
+                "a",
+                "high",
+                "High",
+                "高"
+              ]
+            ]
+          ],
+          "layout": {
+            "line-cap": "round",
+            "line-join": "round"
+          },
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "line-color": "#ffa41b",
+              "line-opacity": 1,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                10,
+                1,
+                14,
+                2
+              ]
+            },
+            "light": {
+              "line-color": "#652800",
+              "line-opacity": 1,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                10,
+                1,
+                14,
+                2
+              ]
+            }
+          },
+          "suffix": "line-high",
+          "type": "line"
+        },
+        {
+          "filter": [
+            "in",
+            [
+              "to-string",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_grade"
+                ],
+                ""
+              ]
+            ],
+            [
+              "literal",
+              [
+                "B",
+                "b",
+                "medium",
+                "Medium",
+                "mid",
+                "中"
+              ]
+            ]
+          ],
+          "layout": {
+            "line-cap": "butt",
+            "line-join": "round"
+          },
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "line-color": "#ffa41b",
+              "line-dasharray": [
+                4,
+                2
+              ],
+              "line-opacity": 0.85,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                10,
+                1,
+                14,
+                2
+              ]
+            },
+            "light": {
+              "line-color": "#652800",
+              "line-dasharray": [
+                4,
+                2
+              ],
+              "line-opacity": 0.85,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                10,
+                1,
+                14,
+                2
+              ]
+            }
+          },
+          "suffix": "line-mid",
+          "type": "line"
+        },
+        {
+          "filter": [
+            "!",
+            [
+              "any",
+              [
+                "in",
+                [
+                  "to-string",
+                  [
+                    "coalesce",
+                    [
+                      "get",
+                      "route_grade"
+                    ],
+                    ""
+                  ]
+                ],
+                [
+                  "literal",
+                  [
+                    "A",
+                    "a",
+                    "high",
+                    "High",
+                    "高"
+                  ]
+                ]
+              ],
+              [
+                "in",
+                [
+                  "to-string",
+                  [
+                    "coalesce",
+                    [
+                      "get",
+                      "route_grade"
+                    ],
+                    ""
+                  ]
+                ],
+                [
+                  "literal",
+                  [
+                    "B",
+                    "b",
+                    "medium",
+                    "Medium",
+                    "mid",
+                    "中"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "layout": {
+            "line-cap": "butt",
+            "line-join": "round"
+          },
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "line-color": "#ffa41b",
+              "line-dasharray": [
+                1,
+                2.2
+              ],
+              "line-opacity": 0.65,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                10,
+                1,
+                14,
+                2
+              ]
+            },
+            "light": {
+              "line-color": "#652800",
+              "line-dasharray": [
+                1,
+                2.2
+              ],
+              "line-opacity": 0.65,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                10,
+                1,
+                14,
+                2
+              ]
+            }
+          },
+          "suffix": "line-low",
+          "type": "line"
+        },
+        {
+          "filter": [
+            "==",
+            [
+              "get",
+              "event_id"
+            ],
+            "__none__"
+          ],
+          "layout": {
+            "line-cap": "round",
+            "line-join": "round"
+          },
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "line-blur": 6,
+              "line-color": "#ffa41b",
+              "line-opacity": 0,
+              "line-width": 12
+            },
+            "light": {
+              "line-blur": 6,
+              "line-color": "#652800",
+              "line-opacity": 0,
+              "line-width": 12
+            }
+          },
+          "suffix": "highlight-glow",
+          "type": "line"
+        },
+        {
+          "filter": [
+            "==",
+            [
+              "get",
+              "event_id"
+            ],
+            "__none__"
+          ],
+          "layout": {
+            "line-cap": "round",
+            "line-join": "round"
+          },
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "line-color": "#fde047",
+              "line-opacity": 0,
+              "line-width": 4
+            },
+            "light": {
+              "line-color": "#a16207",
+              "line-opacity": 0,
+              "line-width": 4
+            }
+          },
+          "suffix": "highlight-line",
+          "type": "line"
+        }
+      ],
+      "pmtiles": null,
+      "rebuildOnParamChange": [
+        "line-high",
+        "line-mid",
+        "line-low",
+        "highlight-glow",
+        "highlight-line"
+      ],
+      "sourceId": "sports-event-routes",
+      "sourceUrl": "./sports_events/routes_2026_trial.geojson"
+    },
+    "sportsEvents": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "sportsEvents",
+      "layers": [
+        {
+          "filter": [
+            "all",
+            [
+              "has",
+              "type"
+            ],
+            [
+              "has",
+              "month"
+            ]
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "type"
+                ],
+                "馬拉松",
+                "#2d82ff",
+                "路跑",
+                "#00b6a6",
+                "單車",
+                "#ffa41b",
+                "超馬",
+                "#d749c7",
+                "越野",
+                "#0c9743",
+                "鐵人",
+                "#978fff",
+                "健走",
+                "#00daff",
+                "#94a3b8"
+              ],
+              "circle-opacity": [
+                "case",
+                [
+                  "==",
+                  [
+                    "get",
+                    "low_precision"
+                  ],
+                  1
+                ],
+                0.12,
+                1
+              ],
+              "circle-radius": 4.5,
+              "circle-stroke-color": [
+                "match",
+                [
+                  "get",
+                  "type"
+                ],
+                "馬拉松",
+                "#2d82ff",
+                "路跑",
+                "#00b6a6",
+                "單車",
+                "#ffa41b",
+                "超馬",
+                "#d749c7",
+                "越野",
+                "#0c9743",
+                "鐵人",
+                "#978fff",
+                "健走",
+                "#00daff",
+                "#0a0a14"
+              ],
+              "circle-stroke-opacity": 0.888888888888889,
+              "circle-stroke-width": [
+                "case",
+                [
+                  "==",
+                  [
+                    "get",
+                    "low_precision"
+                  ],
+                  1
+                ],
+                2,
+                1
+              ]
+            },
+            "light": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "type"
+                ],
+                "馬拉松",
+                "#216bff",
+                "路跑",
+                "#006057",
+                "單車",
+                "#652800",
+                "超馬",
+                "#c23fb4",
+                "越野",
+                "#07873a",
+                "鐵人",
+                "#4840e0",
+                "健走",
+                "#003e5d",
+                "#64748b"
+              ],
+              "circle-opacity": [
+                "case",
+                [
+                  "==",
+                  [
+                    "get",
+                    "low_precision"
+                  ],
+                  1
+                ],
+                0.12,
+                1
+              ],
+              "circle-radius": 4.5,
+              "circle-stroke-color": [
+                "match",
+                [
+                  "get",
+                  "type"
+                ],
+                "馬拉松",
+                "#216bff",
+                "路跑",
+                "#006057",
+                "單車",
+                "#652800",
+                "超馬",
+                "#c23fb4",
+                "越野",
+                "#07873a",
+                "鐵人",
+                "#4840e0",
+                "健走",
+                "#003e5d",
+                "#ffffff"
+              ],
+              "circle-stroke-opacity": 1,
+              "circle-stroke-width": [
+                "case",
+                [
+                  "==",
+                  [
+                    "get",
+                    "low_precision"
+                  ],
+                  1
+                ],
+                2,
+                1
+              ]
+            }
+          },
+          "suffix": "circle",
+          "type": "circle"
+        },
+        {
+          "filter": [
+            "all",
+            [
+              "has",
+              "type"
+            ],
+            [
+              "has",
+              "month"
+            ]
+          ],
+          "layout": {
+            "text-allow-overlap": false,
+            "text-field": [
+              "get",
+              "name"
+            ],
+            "text-font": [
+              "DIN Pro Medium",
+              "Arial Unicode MS Regular"
+            ],
+            "text-max-width": 12,
+            "text-optional": true,
+            "text-radial-offset": 0.8,
+            "text-size": [
+              "interpolate",
+              [
+                "linear"
+              ],
+              [
+                "zoom"
+              ],
+              10,
+              10,
+              14,
+              12
+            ],
+            "text-variable-anchor": [
+              "top",
+              "bottom",
+              "left",
+              "right"
+            ]
+          },
+          "minzoom": 12,
+          "paint": {
+            "dark": {
+              "text-color": "#f8fafc",
+              "text-halo-color": "rgba(15,23,42,0.92)",
+              "text-halo-width": 1.25,
+              "text-opacity": 0.9
+            },
+            "light": {
+              "text-color": "#0f172a",
+              "text-halo-color": "rgba(255,255,255,0.94)",
+              "text-halo-width": 1.25,
+              "text-opacity": 0.9
+            }
+          },
+          "suffix": "label",
+          "type": "symbol"
+        }
+      ],
+      "pmtiles": null,
+      "rebuildOnParamChange": [
+        "circle",
+        "label"
+      ],
+      "sourceId": "sports-events",
+      "sourceUrl": "./sports_events/events_2026.geojson"
     },
     "sportsPark": {
       "dynamicData": null,
@@ -2551,6 +3141,157 @@
         "step": 0.1,
         "value": 0.9,
         "valueText": "0.90"
+      }
+    ],
+    "sportsEventRoutes": [
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "線寬 1.0",
+        "max": 3,
+        "min": 0.5,
+        "name": "線寬",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "sportsEvents": [
+      {
+        "label": "類型",
+        "options": [
+          {
+            "label": "馬拉松",
+            "value": "馬拉松"
+          },
+          {
+            "label": "路跑",
+            "value": "路跑"
+          },
+          {
+            "label": "單車",
+            "value": "單車"
+          },
+          {
+            "label": "超馬",
+            "value": "超馬"
+          },
+          {
+            "label": "越野",
+            "value": "越野"
+          },
+          {
+            "label": "鐵人",
+            "value": "鐵人"
+          },
+          {
+            "label": "健走",
+            "value": "健走"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "馬拉松",
+          "路跑",
+          "單車",
+          "超馬",
+          "越野",
+          "鐵人",
+          "健走"
+        ]
+      },
+      {
+        "label": "月份",
+        "options": [
+          {
+            "label": "1 月",
+            "value": "1"
+          },
+          {
+            "label": "2 月",
+            "value": "2"
+          },
+          {
+            "label": "3 月",
+            "value": "3"
+          },
+          {
+            "label": "4 月",
+            "value": "4"
+          },
+          {
+            "label": "5 月",
+            "value": "5"
+          },
+          {
+            "label": "6 月",
+            "value": "6"
+          },
+          {
+            "label": "7 月",
+            "value": "7"
+          },
+          {
+            "label": "8 月",
+            "value": "8"
+          },
+          {
+            "label": "9 月",
+            "value": "9"
+          },
+          {
+            "label": "10 月",
+            "value": "10"
+          },
+          {
+            "label": "11 月",
+            "value": "11"
+          },
+          {
+            "label": "12 月",
+            "value": "12"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "sportsPark": [
