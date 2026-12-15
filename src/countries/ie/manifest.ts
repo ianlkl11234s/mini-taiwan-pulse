@@ -8,6 +8,7 @@ import { IE_COILLTE_FOREST_ROADS, IE_COILLTE_RECREATION } from "./ieCoillteTypes
 import { IE_DATA_SPECS, IE_FLOOD_SCENARIOS, IE_GW_FLOOD_PRODUCTS, IE_NOISE_METRICS, ieFloodScenarioFile, ieGwFloodFile, ieNoiseMetricFile } from "./ieDataLayers";
 import { type IeDataKey } from "./keys";
 import { Activity, Atom, Baby, BedDouble, Bike, Building2, Bus, Cable, Castle, Church, CloudRain, Dam, Droplet, Droplets, Factory, Fish, Flower, Footprints, Fuel, Gauge, Gavel, GitBranch, Hammer, HeartPulse, Hospital, Landmark, Languages, Layers, LayoutGrid, Leaf, Library, Lock, type LucideIcon, Map, MapPin, Milestone, Mountain, Plane, PlugZap, Radiation, Recycle, Route, School, Shield, ShieldCheck, Ship, Shovel, Siren, Sprout, Theater, Trash2, TreeDeciduous, TreePine, Trees, Volume2, Waves, Wind, Zap } from "lucide-react";
+import { IE_FILL_MANIFEST } from "./ieFillLayers";
 
 /** 愛爾蘭第 1 波規格驅動 6 層（規格 SSOT 在 ieDataLayers.ts；畫法共用 useKrDataLayer；位置比照台灣同類主題與群組）。 */
 const IE_DATA_ENTRY_META: Record<IeDataKey, { theme: string; group: string; zh: string; alt: string; icon: LucideIcon; dataset: string; description: string; topics: string[]; processing: string; note: string }> = {
@@ -300,5 +301,7 @@ export const IE_PACK_MANIFEST = {
     description: "站主限定。愛爾蘭 Coillte 國有林林道 15,877 條與遊憩步道 1,199 條；授權限私人研究，不公開",
     topics: ["愛爾蘭", "林業", "林道", "步道", "Coillte", "OWNER_ONLY"],
   },
+  // 補洞 7 層（2026-12-15）
+  ...IE_FILL_MANIFEST,
   // <codemod:append IE_PACK_MANIFEST>
 } satisfies Record<Exclude<IeLayerKey, "statsIeAgeOldShareEd" | "statsIeAgeOldShareLa" | "statsIeAgeWorkingShareEd" | "statsIeAgeWorkingShareLa" | "statsIeAgeYoungShareEd" | "statsIeAgeYoungShareLa" | "statsIeAverageRentLa" | "statsIeDegreeShareEd" | "statsIeDegreeShareLa" | "statsIeEmploymentRateEd" | "statsIeEmploymentRateLa" | "statsIeHouseholdsEd" | "statsIeHouseholdsLa" | "statsIeOwnerOccupiedEd" | "statsIeOwnerOccupiedLa" | "statsIeParticipationRateEd" | "statsIeParticipationRateLa" | "statsIePopulationDensityEd" | "statsIePopulationDensityLa" | "statsIePopulationEd" | "statsIePopulationLa" | "statsIePrivateRentedEd" | "statsIePrivateRentedLa" | "statsIeSocialRentedEd" | "statsIeSocialRentedLa" | "statsIeUnemploymentRateEd" | "statsIeUnemploymentRateLa" | "statsIeUrbanShareEd" | "statsIeUrbanShareLa">, LayerManifestEntry>;

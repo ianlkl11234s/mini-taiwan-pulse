@@ -71,4 +71,16 @@ export type KrPopupType =
   | "krSkiLifts"
   | "krSkiRuns"
   | "krSkiAreasSkimap"
-  | "krForestOsm";
+  | "krForestOsm"
+  | "krFishingPorts"
+  | "krArtificialReefs"
+  | "krCoastline"
+  | "krErosionShoreline"
+  | "krErosionZones"
+  | "krSurveySites"
+  | "krEezZones"
+  | "krHsZones"
+  | "krNpShelters"
+  | "krPeaks100"
+  | "krUlvAirspace"
+  | "krHeritageAreas";

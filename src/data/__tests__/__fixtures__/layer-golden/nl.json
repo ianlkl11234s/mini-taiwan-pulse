@@ -1,5 +1,5 @@
 {
-  "count": 38,
+  "count": 46,
   "gisLayers": {
     "nlAdminBoundaries": {
       "layers": [
@@ -23,6 +23,12 @@
         "nl-bathing-circle"
       ],
       "type": "nlBathingSites"
+    },
+    "nlBrabantFaults": {
+      "layers": [
+        "nl-brabant-faults-line"
+      ],
+      "type": "nlBrabantFaults"
     },
     "nlCemeteries": {
       "layers": [
@@ -53,6 +59,12 @@
         "nl-ev-charging-circle"
       ],
       "type": "nlEvCharging"
+    },
+    "nlFerryRoutes": {
+      "layers": [
+        "nl-ferry-routes-line"
+      ],
+      "type": "nlFerryRoutes"
     },
     "nlFireStations": {
       "layers": [
@@ -98,6 +110,12 @@
       ],
       "type": "nlIndustrialFacilities"
     },
+    "nlLighthouses": {
+      "layers": [
+        "nl-lighthouses-circle"
+      ],
+      "type": "nlLighthouses"
+    },
     "nlMainRoads": {
       "layers": [
         "nl-main-roads-prov-line",
@@ -128,6 +146,19 @@
         "nl-natura2000-fill"
       ],
       "type": "nlNatura2000"
+    },
+    "nlNavMarks": {
+      "layers": [
+        "nl-nav-marks-circle"
+      ],
+      "type": "nlNavMarks"
+    },
+    "nlOffshoreWind": {
+      "layers": [
+        "nl-offshore-wind-permits-fill",
+        "nl-offshore-wind-zones-fill"
+      ],
+      "type": "nlOffshoreWind"
     },
     "nlOilGas": {
       "layers": [
@@ -204,6 +235,12 @@
       ],
       "type": "nlRamsarWetlands"
     },
+    "nlRegionalDikes": {
+      "layers": [
+        "nl-regional-dikes-line"
+      ],
+      "type": "nlRegionalDikes"
+    },
     "nlRoadStructures": {
       "layers": [
         "nl-road-structures-fill"
@@ -222,6 +259,13 @@
         "nl-safety-regions-fill"
       ],
       "type": "nlSafetyRegions"
+    },
+    "nlShellfishHabitats": {
+      "layers": [
+        "nl-shellfish-hab-seeds-fill",
+        "nl-shellfish-hab-beds-fill"
+      ],
+      "type": "nlShellfishHabitats"
     },
     "nlShellfishPlots": {
       "layers": [
@@ -258,6 +302,12 @@
         "nl-water-boards-fill"
       ],
       "type": "nlWaterBoards"
+    },
+    "nlWaterStations": {
+      "layers": [
+        "nl-water-stations-circle"
+      ],
+      "type": "nlWaterStations"
     },
     "nlWaterways": {
       "layers": [
@@ -344,6 +394,40 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "nlBrabantFaults": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "深層斷層",
+            "value": "deep"
+          },
+          {
+            "label": "淺層斷層",
+            "value": "shallow"
+          },
+          {
+            "label": "其他斷層",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "deep",
+          "shallow",
+          "other"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
       }
     ],
     "nlCemeteries": [
@@ -582,6 +666,30 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "nlFerryRoutes": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "渡輪航線（示意）",
+            "value": "route"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "route"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
       }
     ],
     "nlFireStations": [
@@ -879,6 +987,39 @@
         "valueText": "1.0"
       }
     ],
+    "nlLighthouses": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "燈塔",
+            "value": "lighthouse"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "lighthouse"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "nlMainRoads": [
       {
         "label": "類別",
@@ -1142,6 +1283,83 @@
         "step": 0.05,
         "value": 0.5,
         "valueText": "0.50"
+      }
+    ],
+    "nlNavMarks": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "浮標",
+            "value": "float"
+          },
+          {
+            "label": "固定標（柱、樁、標桿）",
+            "value": "fixed"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "float",
+          "fixed"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "nlOffshoreWind": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "營運中的風場地塊",
+            "value": "operating"
+          },
+          {
+            "label": "開發中的風場地塊",
+            "value": "developing"
+          },
+          {
+            "label": "設計階段的風場地塊",
+            "value": "design"
+          },
+          {
+            "label": "國家劃設的風能區外框",
+            "value": "zone"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "operating",
+          "developing",
+          "design",
+          "zone"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
       }
     ],
     "nlOilGas": [
@@ -1604,6 +1822,35 @@
         "valueText": "0.50"
       }
     ],
+    "nlRegionalDikes": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "區域堤防",
+            "value": "regional"
+          },
+          {
+            "label": "其他堤防與未分類",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "regional",
+          "other"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
     "nlRoadStructures": [
       {
         "label": "類別",
@@ -1680,6 +1927,45 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
+      }
+    ],
+    "nlShellfishHabitats": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "貽貝棲地",
+            "value": "mussel"
+          },
+          {
+            "label": "牡蠣棲地",
+            "value": "oyster"
+          },
+          {
+            "label": "貽貝與牡蠣混合棲地",
+            "value": "both"
+          },
+          {
+            "label": "貽貝採苗設施",
+            "value": "seed"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "mussel",
+          "oyster",
+          "both",
+          "seed"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
       }
     ],
     "nlShellfishPlots": [
@@ -2020,6 +2306,59 @@
         "step": 0.05,
         "value": 0.8,
         "valueText": "0.80"
+      }
+    ],
+    "nlWaterStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "水質（濃度、pH、鹽度、導電度、濁度等）",
+            "value": "quality"
+          },
+          {
+            "label": "水位與流量",
+            "value": "level_flow"
+          },
+          {
+            "label": "底泥與生物",
+            "value": "sediment_biota"
+          },
+          {
+            "label": "波浪",
+            "value": "wave"
+          },
+          {
+            "label": "氣象與其他",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "quality",
+          "level_flow",
+          "sediment_biota",
+          "wave",
+          "other"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "nlWaterways": [

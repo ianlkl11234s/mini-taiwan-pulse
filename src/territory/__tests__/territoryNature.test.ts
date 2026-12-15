@@ -1,6 +1,6 @@
 /**
  * 領土格屬性性質（強度型／組成型／原始量）、大類、三種等級狀態與組成型上色的契約測試。
- * attributes.json 在 gitignored 的 public/ 底下，這裡用 20261214 版的 key／kind／group 清單當 fixture（資料換版時一起更新）。
+ * attributes.json 在 gitignored 的 public/ 底下，這裡用 20261215 版的 key／kind／group 清單當 fixture（資料換版時一起更新）。
  */
 import { describe, expect, it } from "vitest";
 import {
@@ -14,55 +14,67 @@ import { paintCell } from "../territoryFixedPaint";
 
 const INDUSTRY_CODES = "ABCDEFGHIJKLMNOPQRS".split("");
 
-// [key, kind, group]（attributes_20261214.json 全部 161 個屬性，依檔案順序；由檔案產生，資料換版時重產）
-const KEYS_20261214: [string, AttrKind, string][] = [
+// [key, kind, group]（attributes_20261215.json 全部 174 個屬性，依檔案順序；由檔案產生，資料換版時重產）
+const KEYS_20261215: [string, AttrKind, string][] = [
   ["station_count", "count", "交通"], ["rail_len_m", "length", "交通"], ["forest_ratio", "ratio", "資源"], ["farm_ratio", "ratio", "資源"],
   ["lake_ratio", "ratio", "資源"], ["company_count", "count", "產業"], ["biz_div_A", "count", "產業"], ["biz_div_B", "count", "產業"],
-  ["biz_div_C", "count", "產業"], ["biz_div_D", "count", "產業"], ["biz_div_E", "count", "產業"], ["biz_div_F", "count", "產業"],
-  ["biz_div_G", "count", "產業"], ["biz_div_H", "count", "產業"], ["biz_div_I", "count", "產業"], ["biz_div_J", "count", "產業"],
-  ["biz_div_K", "count", "產業"], ["biz_div_L", "count", "產業"], ["biz_div_M", "count", "產業"], ["biz_div_N", "count", "產業"],
-  ["biz_div_O", "count", "產業"], ["biz_div_P", "count", "產業"], ["biz_div_Q", "count", "產業"], ["biz_div_R", "count", "產業"],
-  ["biz_div_S", "count", "產業"], ["biz_top_div", "category", "產業"], ["spec_div", "category", "產業"], ["spec_lq", "ratio", "產業"],
-  ["spec_n", "count", "產業"], ["sale_unit_price_median", "median", "地價"], ["sale_count", "count", "地價"], ["school_count", "count", "生活機能"],
-  ["medical_count", "count", "生活機能"], ["cvs_count", "count", "生活機能"], ["fire_dist_m", "distance", "應變"], ["police_dist_m", "distance", "應變"],
-  ["ghsl_pop_2020", "count", "人口"], ["elev_mean_m", "mean", "地形"], ["slope_mean_deg", "mean", "地形"], ["vil_pop_density", "village_value", "人口"],
-  ["vil_elderly_ratio", "village_value", "人口"], ["aed_dist_m", "distance", "應變"], ["er_hospital_dist_m", "distance", "應變"], ["conv_access", "weighted_sum", "生活機能"],
-  ["prosper_access", "weighted_sum", "產業"], ["score_response", "score", "應變"], ["score_wealth", "score", "地價"], ["sale_median_src_res", "category", "地價"],
-  ["score_convenience", "score", "生活機能"], ["score_prosperity", "score", "產業"], ["tour_attraction_count", "count", "觀光文化"], ["tour_heritage_count", "count", "觀光文化"],
+  ["biz_div_C", "count", "產業"], ["biz_div_D", "count", "產業"], ["biz_div_E", "count", "產業"], ["biz_div_F", "count", "產業"], ["biz_div_G", "count", "產業"],
+  ["biz_div_H", "count", "產業"], ["biz_div_I", "count", "產業"], ["biz_div_J", "count", "產業"], ["biz_div_K", "count", "產業"], ["biz_div_L", "count", "產業"],
+  ["biz_div_M", "count", "產業"], ["biz_div_N", "count", "產業"], ["biz_div_O", "count", "產業"], ["biz_div_P", "count", "產業"], ["biz_div_Q", "count", "產業"],
+  ["biz_div_R", "count", "產業"], ["biz_div_S", "count", "產業"], ["biz_top_div", "category", "產業"], ["spec_div", "category", "產業"],
+  ["spec_lq", "ratio", "產業"], ["spec_n", "count", "產業"], ["sale_unit_price_median", "median", "地價"], ["sale_count", "count", "地價"],
+  ["school_count", "count", "生活機能"], ["medical_count", "count", "生活機能"], ["cvs_count", "count", "生活機能"], ["fire_dist_m", "distance", "應變"],
+  ["police_dist_m", "distance", "應變"], ["ghsl_pop_2020", "count", "人口"], ["elev_mean_m", "mean", "地形"], ["slope_mean_deg", "mean", "地形"],
+  ["vil_pop_density", "village_value", "人口"], ["vil_elderly_ratio", "village_value", "人口"], ["aed_dist_m", "distance", "應變"],
+  ["er_hospital_dist_m", "distance", "應變"], ["conv_access", "weighted_sum", "生活機能"], ["prosper_access", "weighted_sum", "產業"],
+  ["score_response", "score", "應變"], ["score_wealth", "score", "地價"], ["sale_median_src_res", "category", "地價"], ["score_convenience", "score", "生活機能"],
+  ["score_prosperity", "score", "產業"], ["tour_attraction_count", "count", "觀光文化"], ["tour_heritage_count", "count", "觀光文化"],
   ["tour_lodging_count", "count", "觀光文化"], ["tour_camp_count", "count", "觀光文化"], ["temple_count", "count", "觀光文化"], ["church_count", "count", "觀光文化"],
-  ["tour_access", "weighted_sum", "觀光文化"], ["score_tourism", "score", "觀光文化"], ["landslide_hist_ratio", "ratio", "災害"], ["landslide_114_ratio", "ratio", "災害"],
-  ["landslide_growing", "flag", "災害"], ["debris_flow_ratio", "ratio", "災害"], ["flood650_ratio", "ratio", "災害"], ["flood350_ratio", "ratio", "災害"],
-  ["score_stability", "score", "災害"], ["accident_count", "count", "交通"], ["accident_per_km2", "density", "交通"], ["fin_count", "count", "生活機能"],
-  ["fin_access", "weighted_sum", "生活機能"], ["edu_count", "count", "生活機能"], ["edu_access", "weighted_sum", "生活機能"], ["fish_ratio", "ratio", "資源"],
-  ["protected_ratio", "ratio", "資源"], ["factory_count", "count", "產業"], ["factory_access", "weighted_sum", "產業"], ["score_response_cty", "score", "應變"],
-  ["score_wealth_cty", "score", "地價"], ["score_convenience_cty", "score", "生活機能"], ["score_prosperity_cty", "score", "產業"], ["score_tourism_cty", "score", "觀光文化"],
-  ["score_stability_cty", "score", "災害"], ["score_response_typ", "score", "應變"], ["score_wealth_typ", "score", "地價"], ["score_convenience_typ", "score", "生活機能"],
-  ["score_prosperity_typ", "score", "產業"], ["score_tourism_typ", "score", "觀光文化"], ["score_stability_typ", "score", "災害"], ["unit_type", "category", "人口"],
-  ["unit_type_src", "category", "人口"], ["score_response_grade", "category", "應變"], ["score_wealth_grade", "category", "地價"], ["score_convenience_grade", "category", "生活機能"],
-  ["score_prosperity_grade", "category", "產業"], ["score_tourism_grade", "category", "觀光文化"], ["score_stability_grade", "category", "災害"], ["score_response_cty_grade", "category", "應變"],
-  ["score_wealth_cty_grade", "category", "地價"], ["score_convenience_cty_grade", "category", "生活機能"], ["score_prosperity_cty_grade", "category", "產業"], ["score_tourism_cty_grade", "category", "觀光文化"],
-  ["score_stability_cty_grade", "category", "災害"], ["score_response_typ_grade", "category", "應變"], ["score_wealth_typ_grade", "category", "地價"], ["score_convenience_typ_grade", "category", "生活機能"],
-  ["score_prosperity_typ_grade", "category", "產業"], ["score_tourism_typ_grade", "category", "觀光文化"], ["score_stability_typ_grade", "category", "災害"], ["reg_pop", "count", "人口"],
-  ["st_pop_growth", "town_value", "狀態"], ["st_natural_inc_permille", "town_value", "狀態"], ["st_social_inc_permille", "town_value", "狀態"], ["st_aging_index", "town_value", "狀態"],
-  ["st_pir_std", "town_value", "狀態"], ["st_rent_income_ratio", "town_value", "狀態"], ["st_income_median_kntd", "town_value", "狀態"], ["st_pir_price_src", "category", "狀態"],
-  ["st_rent_src", "category", "狀態"], ["st_jobs_ratio", "town_value", "狀態"], ["st_prod_per_worker", "town_value", "狀態"], ["st_persons_engaged", "town_value", "狀態"],
-  ["st_shelter_indoor_per100", "town_value", "狀態"], ["st_shelter_outdoor_per100", "town_value", "狀態"], ["st_shelter_unlabeled_share", "town_value", "狀態"], ["st_shelter_n", "town_value", "狀態"],
-  ["st_power_ratio", "town_value", "狀態"], ["st_power_net", "town_value", "狀態"], ["st_power_gen", "town_value", "狀態"], ["st_power_cons", "town_value", "狀態"],
-  ["st_power_loc_uncertain", "flag", "狀態"], ["st_power_ratio_src", "category", "狀態"], ["st_pop_growth_score", "score", "狀態"], ["st_pop_growth_score_cty", "score", "狀態"],
-  ["st_pop_growth_score_typ", "score", "狀態"], ["st_pir_std_score", "score", "狀態"], ["st_pir_std_score_cty", "score", "狀態"], ["st_pir_std_score_typ", "score", "狀態"],
-  ["st_shelter_indoor_per100_score", "score", "狀態"], ["st_shelter_indoor_per100_score_cty", "score", "狀態"], ["st_shelter_indoor_per100_score_typ", "score", "狀態"], ["st_pop_growth_score_grade", "category", "狀態"],
-  ["st_pop_growth_score_cty_grade", "category", "狀態"], ["st_pop_growth_score_typ_grade", "category", "狀態"], ["st_pir_std_score_grade", "category", "狀態"], ["st_pir_std_score_cty_grade", "category", "狀態"],
-  ["st_pir_std_score_typ_grade", "category", "狀態"], ["st_shelter_indoor_per100_score_grade", "category", "狀態"], ["st_shelter_indoor_per100_score_cty_grade", "category", "狀態"], ["st_shelter_indoor_per100_score_typ_grade", "category", "狀態"],
-  ["st_care_beds_per100", "town_value", "狀態"], ["st_care_beds_nbr_per100", "town_value", "狀態"], ["st_care_beds", "town_value", "狀態"], ["st_transit_share", "town_value", "狀態"],
-  ["st_transit_any_share", "town_value", "狀態"], ["st_transit_low_registry", "flag", "狀態"], ["st_transit_share_score", "score", "狀態"], ["st_transit_share_score_cty", "score", "狀態"],
-  ["st_transit_share_score_typ", "score", "狀態"], ["st_transit_share_score_grade", "category", "狀態"], ["st_transit_share_score_cty_grade", "category", "狀態"], ["st_transit_share_score_typ_grade", "category", "狀態"],
-  ["transit_level", "category", "交通"],
+  ["tour_access", "weighted_sum", "觀光文化"], ["score_tourism", "score", "觀光文化"], ["landslide_hist_ratio", "ratio", "災害"],
+  ["landslide_114_ratio", "ratio", "災害"], ["landslide_growing", "flag", "災害"], ["debris_flow_ratio", "ratio", "災害"], ["flood650_ratio", "ratio", "災害"],
+  ["flood350_ratio", "ratio", "災害"], ["score_stability", "score", "災害"], ["accident_count", "count", "交通"], ["accident_per_km2", "density", "交通"],
+  ["fin_count", "count", "生活機能"], ["fin_access", "weighted_sum", "生活機能"], ["edu_count", "count", "生活機能"], ["edu_access", "weighted_sum", "生活機能"],
+  ["fish_ratio", "ratio", "資源"], ["protected_ratio", "ratio", "資源"], ["factory_count", "count", "產業"], ["factory_access", "weighted_sum", "產業"],
+  ["score_response_cty", "score", "應變"], ["score_wealth_cty", "score", "地價"], ["score_convenience_cty", "score", "生活機能"],
+  ["score_prosperity_cty", "score", "產業"], ["score_tourism_cty", "score", "觀光文化"], ["score_stability_cty", "score", "災害"],
+  ["score_response_typ", "score", "應變"], ["score_wealth_typ", "score", "地價"], ["score_convenience_typ", "score", "生活機能"],
+  ["score_prosperity_typ", "score", "產業"], ["score_tourism_typ", "score", "觀光文化"], ["score_stability_typ", "score", "災害"],
+  ["unit_type", "category", "人口"], ["unit_type_src", "category", "人口"], ["score_response_grade", "category", "應變"],
+  ["score_wealth_grade", "category", "地價"], ["score_convenience_grade", "category", "生活機能"], ["score_prosperity_grade", "category", "產業"],
+  ["score_tourism_grade", "category", "觀光文化"], ["score_stability_grade", "category", "災害"], ["score_response_cty_grade", "category", "應變"],
+  ["score_wealth_cty_grade", "category", "地價"], ["score_convenience_cty_grade", "category", "生活機能"], ["score_prosperity_cty_grade", "category", "產業"],
+  ["score_tourism_cty_grade", "category", "觀光文化"], ["score_stability_cty_grade", "category", "災害"], ["score_response_typ_grade", "category", "應變"],
+  ["score_wealth_typ_grade", "category", "地價"], ["score_convenience_typ_grade", "category", "生活機能"], ["score_prosperity_typ_grade", "category", "產業"],
+  ["score_tourism_typ_grade", "category", "觀光文化"], ["score_stability_typ_grade", "category", "災害"], ["reg_pop", "count", "人口"],
+  ["st_pop_growth", "town_value", "狀態"], ["st_natural_inc_permille", "town_value", "狀態"], ["st_social_inc_permille", "town_value", "狀態"],
+  ["st_aging_index", "town_value", "狀態"], ["st_pir_std", "town_value", "狀態"], ["st_rent_income_ratio", "town_value", "狀態"],
+  ["st_income_median_kntd", "town_value", "狀態"], ["st_pir_price_src", "category", "狀態"], ["st_rent_src", "category", "狀態"],
+  ["st_jobs_ratio", "town_value", "狀態"], ["st_prod_per_worker", "town_value", "狀態"], ["st_persons_engaged", "town_value", "狀態"],
+  ["st_shelter_indoor_per100", "town_value", "狀態"], ["st_shelter_outdoor_per100", "town_value", "狀態"],
+  ["st_shelter_unlabeled_share", "town_value", "狀態"], ["st_shelter_n", "town_value", "狀態"], ["st_power_ratio", "town_value", "狀態"],
+  ["st_power_net", "town_value", "狀態"], ["st_power_gen", "town_value", "狀態"], ["st_power_cons", "town_value", "狀態"],
+  ["st_power_loc_uncertain", "flag", "狀態"], ["st_power_ratio_src", "category", "狀態"], ["st_pop_growth_score", "score", "狀態"],
+  ["st_pop_growth_score_cty", "score", "狀態"], ["st_pop_growth_score_typ", "score", "狀態"], ["st_pir_std_score", "score", "狀態"],
+  ["st_pir_std_score_cty", "score", "狀態"], ["st_pir_std_score_typ", "score", "狀態"], ["st_shelter_indoor_per100_score", "score", "狀態"],
+  ["st_shelter_indoor_per100_score_cty", "score", "狀態"], ["st_shelter_indoor_per100_score_typ", "score", "狀態"],
+  ["st_pop_growth_score_grade", "category", "狀態"], ["st_pop_growth_score_cty_grade", "category", "狀態"],
+  ["st_pop_growth_score_typ_grade", "category", "狀態"], ["st_pir_std_score_grade", "category", "狀態"], ["st_pir_std_score_cty_grade", "category", "狀態"],
+  ["st_pir_std_score_typ_grade", "category", "狀態"], ["st_shelter_indoor_per100_score_grade", "category", "狀態"],
+  ["st_shelter_indoor_per100_score_cty_grade", "category", "狀態"], ["st_shelter_indoor_per100_score_typ_grade", "category", "狀態"],
+  ["st_care_beds_per100", "town_value", "狀態"], ["st_care_beds_nbr_per100", "town_value", "狀態"], ["st_care_beds", "town_value", "狀態"],
+  ["st_transit_share", "town_value", "狀態"], ["st_transit_any_share", "town_value", "狀態"], ["st_transit_low_registry", "flag", "狀態"],
+  ["st_transit_share_score", "score", "狀態"], ["st_transit_share_score_cty", "score", "狀態"], ["st_transit_share_score_typ", "score", "狀態"],
+  ["st_transit_share_score_grade", "category", "狀態"], ["st_transit_share_score_cty_grade", "category", "狀態"],
+  ["st_transit_share_score_typ_grade", "category", "狀態"], ["transit_level", "category", "交通"], ["commute_out", "town_value", "交通"],
+  ["unused_housing", "town_value", "地價"], ["gfr", "town_value", "人口"], ["solo_hh", "town_value", "人口"], ["kwh_hh", "town_value", "資源"],
+  ["crop_top", "category", "產業"], ["crop_top_share", "town_value", "產業"], ["debris_red", "town_value", "災害"], ["night_vs_reg", "town_value", "人口"],
+  ["weekend_ratio", "town_value", "觀光文化"], ["smr", "town_value", "人口"], ["complaint_top", "category", "狀態"], ["complaint_top_share", "town_value", "狀態"],
 ];
-const LIST: TerritoryAttribute[] = KEYS_20261214.map(([key, kind, group]) => ({ key, kind, group, label: key, tag: group }));
+const LIST: TerritoryAttribute[] = KEYS_20261215.map(([key, kind, group]) => ({ key, kind, group, label: key, tag: group }));
 const names = { resource: "土地組成", forest: "森林", farm: "農地", lake: "水域" };
 
 describe("屬性性質：每個列在面板上的屬性都明確登記", () => {
-  it("20261214 版的每個列出屬性都在 ATTR_NATURE（不靠預設規則猜），ATTR_NATURE 也沒有檔案裡不存在的 key", () => {
+  it("20261215 版的每個列出屬性都在 ATTR_NATURE（不靠預設規則猜），ATTR_NATURE 也沒有檔案裡不存在的 key", () => {
     const listed = LIST.filter(isListed).map((a) => a.key);
     expect(listed.filter((k) => !(k in ATTR_NATURE))).toEqual([]);
     expect(Object.keys(ATTR_NATURE).filter((k) => !listed.includes(k))).toEqual([]);
@@ -98,7 +110,7 @@ describe("大類", () => {
   });
   it("災害：安穩度在前，其餘依檔案順序（旗標跟著崩塌比）", () => {
     expect(groupItems(LIST, "災害").main.map((a) => a.key)).toEqual([
-      "score_stability", "landslide_hist_ratio", "landslide_114_ratio", "landslide_growing", "debris_flow_ratio", "flood650_ratio", "flood350_ratio",
+      "score_stability", "landslide_hist_ratio", "landslide_114_ratio", "landslide_growing", "debris_flow_ratio", "flood650_ratio", "flood350_ratio", "debris_red",
     ]);
     expect(groupItems(LIST, "觀光文化").main[0]!.key).toBe("score_tourism");
   });
@@ -106,12 +118,12 @@ describe("大類", () => {
     const list = withCompositionAttrs(LIST, names);
     const ind = groupItems(list, "產業");
     // 特產（spec_div）是產業組成的另一種看法，不另列
-    expect(ind.main.map((a) => a.key)).toEqual(["score_prosperity", "biz_top_div", "company_count", "spec_lq", "spec_n", "prosper_access", "factory_count", "factory_access"]);
+    expect(ind.main.map((a) => a.key)).toEqual(["score_prosperity", "biz_top_div", "company_count", "spec_lq", "spec_n", "prosper_access", "factory_count", "factory_access", "crop_top", "crop_top_share"]);
     expect(ind.parts.get("biz_top_div")).toHaveLength(19);
     const res = groupItems(list, "資源");
-    expect(res.main.map((a) => a.key)).toEqual([RESOURCE_COMPOSITION_KEY, "fish_ratio", "protected_ratio"]);
+    expect(res.main.map((a) => a.key)).toEqual([RESOURCE_COMPOSITION_KEY, "fish_ratio", "protected_ratio", "kwh_hh"]);
     expect(res.parts.get(RESOURCE_COMPOSITION_KEY)?.map((a) => a.key)).toEqual(["forest_ratio", "farm_ratio", "lake_ratio"]);
-    expect(groupItems(list, "人口").main.map((a) => a.key)).toEqual(["unit_type", "ghsl_pop_2020", "vil_pop_density", "vil_elderly_ratio", "reg_pop"]);
+    expect(groupItems(list, "人口").main.map((a) => a.key)).toEqual(["unit_type", "ghsl_pop_2020", "vil_pop_density", "vil_elderly_ratio", "reg_pop", "gfr", "solo_hh", "night_vs_reg", "smr"]);
   });
 });
 
@@ -334,9 +346,9 @@ describe("20261201 狀態大類：鄉鎮值、固定級距、方向相反的等�
   const power = st("st_power_ratio", { unit: "倍", unit_en: "×", format: "number", scale: "diverging", center: 1, higher_is: "neutral", breaks: [0.01, 0.1, 0.5, 1.0, 2.0, 10.0], graded: false });
   const mains = [pop, pir, jobs, shelter, power];
 
-  it("面板：七個主屬性依檔案順序；輔助數字掛在主屬性底下；分數、等級、來源層級不列", () => {
+  it("面板：七個主屬性依檔案順序（20261215 起後面接兩個公害陳情屬性）；輔助數字掛在主屬性底下；分數、等級、來源層級不列", () => {
     const g = groupItems(LIST, "狀態");
-    expect(g.main.map((a) => a.key)).toEqual(["st_pop_growth", "st_pir_std", "st_jobs_ratio", "st_shelter_indoor_per100", "st_power_ratio", "st_care_beds_per100", "st_transit_share"]);
+    expect(g.main.map((a) => a.key)).toEqual(["st_pop_growth", "st_pir_std", "st_jobs_ratio", "st_shelter_indoor_per100", "st_power_ratio", "st_care_beds_per100", "st_transit_share", "complaint_top", "complaint_top_share"]);
     expect(g.parts.get("st_care_beds_per100")?.map((a) => a.key)).toEqual(["st_care_beds_nbr_per100", "st_care_beds"]);
     expect(g.parts.get("st_transit_share")?.map((a) => a.key)).toEqual(["st_transit_any_share", "st_transit_low_registry"]);
     expect(g.parts.get("st_pop_growth")?.map((a) => a.key)).toEqual(["st_natural_inc_permille", "st_social_inc_permille", "st_aging_index"]);

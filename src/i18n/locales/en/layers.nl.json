@@ -1,0 +1,10 @@
+{
+  "layer.nlOffshoreWind": "Offshore Wind Areas",
+  "layer.nlShellfishHabitats": "Mussel & Oyster Habitats",
+  "layer.nlRegionalDikes": "Regional Flood Defences",
+  "layer.nlWaterStations": "Hydrology & Water-Quality Stations",
+  "layer.nlBrabantFaults": "Noord-Brabant Area Faults",
+  "layer.nlNavMarks": "Official Navigation Marks",
+  "layer.nlLighthouses": "Lighthouses (OSM)",
+  "layer.nlFerryRoutes": "Ferry Routes (OSM)"
+}

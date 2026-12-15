@@ -5,6 +5,7 @@ import type { FC } from "react";
 import type { PanelProps } from "../../components/featureInfo/registry";
 import { GbRailReplayPanel } from "./gbRailReplayPanel";
 import { GbAdminBoundariesPanel, GbAquaculturePanel, GbArtsVenuesPanel, GbBathingWatersPanel, GbBridgesTunnelsPanel, GbBrownfieldPanel, GbBuiltUpAreasPanel, GbCareHomesPanel, GbCareServicesPanel, GbCemeteriesPanel, GbCoastalErosionRiskPanel, GbCompaniesPanel, GbCourtsPanel, GbCulturalFacilitiesPanel, GbEarthquakesPanel, GbFireStationsPanel, GbFloodDefenceAssetsPanel, GbForestRecreationPanel, GbFuelStationsPanel, GbFuneralPanel, GbGolfCoursesPanel, GbGreenspacePanel, GbGroundStabilityPanel, GbHealthFacilitiesPanel, GbHydroStationsPanel, GbLandslidePanel, GbLondonBikePointsPanel, GbLondonChargingZonesPanel, GbLondonJamCamsPanel, GbLondonRailLinesPanel, GbLondonStationsPanel, GbMajorRoadsPanel, GbManufacturingPanel, GbMarineProtectedAreasPanel, GbMaritimeLimitsPanel, GbNoisePanel, GbOilGasFieldsPanel, GbOpenAccessLandPanel, GbPlacesOfWorshipPanel, GbPlanningConstraintsPanel, GbPollutionInventoryEnglandPanel, GbPollutionInventoryPanel, GbPowerLinesPanel, GbPowerPlantsPanel, GbProtectedAreasPanel, GbPublicFacilitiesPanel, GbRadiationPanel, GbRadonPanel, GbRecyclingCentresPanel, GbRenewablesPanel, GbRiversPanel, GbRoadFacilitiesPanel, GbSchoolsPanel, GbSmallAreaBoundariesPanel, GbSoilParentMaterialPanel, GbSportsFacilitiesPanel, GbStationUsagePanel, GbSubstationsPanel, GbSurplusLandPanel, GbTrafficCountsAadfPanel, GbTrailsPanel, GbTransportHubsPanel, GbTreeProtectionPanel, GbVisitorExperiencePanel, GbWastePermitsPanel, GbWoodlandPanel } from "./ukPanels";
+import { GB_FILL_PANELS } from "./gbFillLayers";
 
 export const GB_PACK_PANELS = {
   gbAdminBoundaries: GbAdminBoundariesPanel,
@@ -74,5 +75,6 @@ export const GB_PACK_PANELS = {
   gbRadon: GbRadonPanel,
   gbRadiation: GbRadiationPanel,
   gbEarthquakes: GbEarthquakesPanel,
+  ...GB_FILL_PANELS,
   // <codemod:append GB_PACK_PANELS>
 } satisfies Partial<Record<GbPopupType, FC<PanelProps>>>;
