@@ -8,8 +8,14 @@
 ## 2026-12-14：v2.63.0
 
 - 範圍：develop 領先 master 的全部（#1478 地方輪廓；#1472 週巡檢文件）。
-- 資料 20261214 共 9 檔已先上 S3 與 R2，舊版 20261201 保留。
-- 手機只用模擬寬度測，沒有實機；owner-local `layerRegistryCoverage` 仍有 3 項既有登記缺口（統計圖層），與本版無關。
+
+| build | contract/wire | stage | upload | readback | pull | deploy | HTTP | browser |
+|---|---|---|---|---|---|---|---|---|
+| done：CI 全綠 | done：lock 9 筆、verify 4,475 過 | N/A | done：S3 9 檔、R2 9 檔 | done：公開網址大小 9/9，sha256 抽 3 檔相符 | N/A | done：deploy-workers 49300497548 | done：version 2.63.0、資料檔 206 | done：中山、埔里 × 1440／390 寬，真滑鼠 4/4 |
+
+- 資料 20261214；舊版 20261201 保留，可退回 v2.62.0。
+- 未驗：實體手機。既有登記缺口見 BACKLOG TERR-12，與本版無關。
+- 下一步：BACKLOG TERR-1（盤點其餘面向並試算）。
 
 ## 2026-12-14：v2.62.0（已發布）
 

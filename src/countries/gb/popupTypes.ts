@@ -66,4 +66,13 @@ export type GbPopupType =
   | "gbTreeProtection"
   | "gbVisitorExperience"
   | "gbWastePermits"
-  | "gbWoodland";
+  | "gbWoodland"
+  | "gbAirfields"
+  | "gbBrmaSco"
+  | "gbFerryOsm"
+  | "gbHarbourLimits"
+  | "gbNavMarks"
+  | "gbNiSettlements"
+  | "gbOnshoreWells"
+  | "gbPortsOsm"
+  | "gbUrbanRuralSco";

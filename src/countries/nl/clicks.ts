@@ -7,6 +7,12 @@ export const NL_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   1: [
   // 荷蘭（2026-12-01，38 層）：點、線在前，面最後（轄區→水利會→人口→行政界）
   { layers: ["nl-admin-wijk-line", "nl-admin-gemeente-line", "nl-admin-provincie-line", "nl-admin-country-line"], type: "nlAdminBoundaries" },
+  { layers: ["nl-lighthouses-circle"], type: "nlLighthouses" },
+  { layers: ["nl-nav-marks-circle"], type: "nlNavMarks" },
+  { layers: ["nl-water-stations-circle"], type: "nlWaterStations" },
+  { layers: ["nl-ferry-routes-line"], type: "nlFerryRoutes" },
+  { layers: ["nl-brabant-faults-line"], type: "nlBrabantFaults" },
+  { layers: ["nl-regional-dikes-line"], type: "nlRegionalDikes" },
   { layers: ["nl-transit-stops-circle"], type: "nlTransitStops" },
   { layers: ["nl-main-roads-prov-line", "nl-main-roads-rijk-line"], type: "nlMainRoads" },
   { layers: ["nl-railways-line", "nl-railways-stations-circle"], type: "nlRailways" },
@@ -39,6 +45,8 @@ export const NL_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   { layers: ["nl-industrial-circle"], type: "nlIndustrialFacilities" },
   { layers: ["nl-airports-fill", "nl-ports-fill"], type: "nlPortsAirports" },
   { layers: ["nl-road-structures-fill"], type: "nlRoadStructures" },
+  { layers: ["nl-offshore-wind-permits-fill", "nl-offshore-wind-zones-fill"], type: "nlOffshoreWind" },
+  { layers: ["nl-shellfish-hab-seeds-fill", "nl-shellfish-hab-beds-fill"], type: "nlShellfishHabitats" },
   { layers: ["nl-natura2000-fill"], type: "nlNatura2000" },
   { layers: ["nl-national-parks-fill"], type: "nlNationalParks" },
   { layers: ["nl-ramsar-fill"], type: "nlRamsarWetlands" },

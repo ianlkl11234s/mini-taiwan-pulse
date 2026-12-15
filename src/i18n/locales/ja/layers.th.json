@@ -56,5 +56,12 @@
   "layer.thSoilPh": "土壌 pH・約 1 km（タイ）",
   "layer.thSoilOrganicCarbon": "土壌有機炭素・約 1 km（タイ）",
   "layer.thCrops": "主要作物の範囲・一般化（タイ）",
-  "layer.thVeterinary": "獣医（タイ）"
+  "layer.thVeterinary": "獣医（タイ）",
+  "layer.thLocalWetlands": "地方の重要湿地の点（タイ）",
+  "layer.thLargeReservoirs": "大規模貯水池（タイ）",
+  "layer.thTrafficSensors": "国道の交通量計測器の位置・交通量値なし（タイ）",
+  "layer.thFioPlantations": "FIO 植林地（タイ）",
+  "layer.thBathymetry": "沿岸の海底等深線・タイ湾（タイ）",
+  "layer.thLighthouses": "灯台と航路標識・OSM（タイ）",
+  "layer.thFerryRoutes": "フェリー航路・OSM（タイ）"
 }

@@ -22,6 +22,18 @@ export type KrDataKey = (typeof KR_DATA_KEYS)[number];
 export const KR_LAYER_KEYS = [
   "krAdminBoundaries",
   "krAirports",
+  "krArtificialReefs",
+  "krCoastline",
+  "krEezZones",
+  "krErosionShoreline",
+  "krErosionZones",
+  "krFishingPorts",
+  "krHeritageAreas",
+  "krHsZones",
+  "krNpShelters",
+  "krPeaks100",
+  "krSurveySites",
+  "krUlvAirspace",
   "krAnimalHospitals",
   "krBicycleParking",
   "krBridges",
@@ -151,3 +163,10 @@ export type KrLayerKey = (typeof KR_LAYER_KEYS)[number];
 /** 滑雪圖層 key（2026-12-01，規格在 data/skiLayerShared.ts、國家檔 krSkiLayers.tsx）。 */
 export const KR_SKI_KEYS = ["krSkiAreas", "krSkiLifts", "krSkiRuns"] as const;
 export type KrSkiKey = (typeof KR_SKI_KEYS)[number];
+
+/** 補洞 12 層 key（2026-12-15，規格在 krFillSpecs.ts、登記在 krFillLayers.tsx）。 */
+export const KR_FILL_KEYS = [
+  "krFishingPorts", "krArtificialReefs", "krCoastline", "krErosionShoreline", "krErosionZones", "krSurveySites",
+  "krEezZones", "krHsZones", "krNpShelters", "krPeaks100", "krUlvAirspace", "krHeritageAreas",
+] as const;
+export type KrFillKey = (typeof KR_FILL_KEYS)[number];

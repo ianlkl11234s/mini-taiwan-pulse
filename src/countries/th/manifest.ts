@@ -6,7 +6,7 @@ import { layerName } from "../../data/layerManifest";
 import { type ThDataKey, type ThRasterKey } from "./keys";
 import { TH_DATA_SPECS } from "./thDataLayers";
 import { TH_RASTER_SPECS } from "./thWavesLayers";
-import { AlertTriangle, Anchor, Baby, BedDouble, Car, Castle, Church, Cloud, Droplet, Droplets, Factory, FerrisWheel, Flag, Footprints, Fuel, Gauge, Gavel, GraduationCap, House, Landmark, Leaf, Library, type LucideIcon, Mail, Map, MapPin, Mountain, Plane, Route, Siren, Spline, Sprout, Stethoscope, Store, Sun, Tent, Theater, TrainFront, Trash2, TreePine, Trees, Users, Waves, Wind, Zap } from "lucide-react";
+import { LampWallDown, Ship, AlertTriangle, Anchor, Baby, BedDouble, Car, Castle, Church, Cloud, Droplet, Droplets, Factory, FerrisWheel, Flag, Footprints, Fuel, Gauge, Gavel, GraduationCap, House, Landmark, Leaf, Library, type LucideIcon, Mail, Map, MapPin, Mountain, Plane, Route, Siren, Spline, Sprout, Stethoscope, Store, Sun, Tent, Theater, TrainFront, Trash2, TreePine, Trees, Users, Waves, Wind, Zap } from "lucide-react";
 
 /** 泰國第 1 波規格驅動 8 層（規格 SSOT 在 thDataLayers.ts；畫法重用 usePhDataLayer；主題與群組比照菲律賓、越南）。 */
 const TH_DATA_ENTRY_META: Record<ThDataKey, { theme: string; group: string; zh: string; alt: string; icon: LucideIcon; dataset: string; description: string; topics: string[]; processing: string; note: string }> = {
@@ -114,6 +114,21 @@ const TH_DATA_ENTRY_META: Record<ThDataKey, { theme: string; group: string; zh: 
     description: "泰國六種作物範圍（稻 43.5 萬塊、木薯 17.9 萬、玉米、甘蔗、橡膠、油棕）；一般化低解析版，不可用於面積計算", processing: "GISTDA Hosted 作物面 → 稻等簡化 0.003°（約 330 m）丟棄 <1.2 km² 碎片；橡膠、油棕 0.001°；PMTiles rice、cassava、maize、sugarcane z6、rubber、palm z9", note: "授權未明示；單檔 145.9 MB；單位未標；疑為行政區聚合多邊形" },
   thVeterinary: { theme: "農業", group: "獸醫", zh: "獸醫與動物診所（Overture＋GISTDA）", alt: "Veterinary Clinics (Overture + GISTDA)", icon: Stethoscope, dataset: "th_veterinary", topics: ["泰國", "農業", "獸醫", "動物診所", "Overture", "GISTDA"],
     description: "泰國獸醫 3,642 處（Overture 補缺 3,350＋GISTDA 292；商用 POI，不分公私立）", processing: "Overture veterinarian＋GISTDA 獸醫圖層 → 4326；PMTiles overture、gistda z6–14（-r1）", note: "CDLA／GISTDA 授權未明示；官方獸醫名冊無" },
+  // 補洞（2026-12-15）
+  thLocalWetlands: { theme: "自然保育", group: "濕地", zh: "地方重要濕地點", alt: "Local Important Wetlands", icon: Droplet, dataset: "th_local_wetlands", topics: ["泰國", "自然保育", "濕地", "地方濕地", "DWR"],
+    description: "泰國 DWR 地方重要濕地點 36,408 點（76/77 府；只有位置，名稱與類型欄位來源亂碼不顯示；低縮放為熱區）", processing: "DWR gis.dwr.go.th MapServer 依物件編號分批抓全（36,408，對帳相符）→ 4326（與 UTM 座標欄互驗，誤差 <0.02 m）；行政區名取 COD-AB tambon 空間判定；PMTiles wetlands z4–14；analytics pipelines/base_map/th/fill/build_fill_th.py", note: "Open Data Common（推定，條款全文未讀到）；名稱、類型欄位來源編碼損壞不輸出；與拉姆薩濕地是不同資料集" },
+  thLargeReservoirs: { theme: "水資源", group: "水庫", zh: "大型水庫", alt: "Large Reservoirs", icon: Waves, dataset: "th_large_reservoirs", topics: ["泰國", "水資源", "水庫", "蓄水量", "thaiwater"],
+    description: "泰國大型水庫 35 座（thaiwater 名冊；最大與正常蓄水量、流域；圓大小依最大蓄水量；不含每日值）", processing: "thaiwater 公開 API（2026-12-14 報表快照）只取靜態欄位 → 77 府空間判定；PMTiles reservoirs z4–14；analytics pipelines/base_map/th/fill/build_fill_th.py", note: "授權未明示；容量單位來源未標（百萬立方公尺為判定）；只有大型水庫；不是即時資料" },
+  thTrafficSensors: { theme: "交通", group: "道路設施", zh: "公路交通量偵測器位置", alt: "Highway Traffic-Counter Locations", icon: Gauge, dataset: "th_traffic_sensors", topics: ["泰國", "交通", "交通量", "偵測器", "DOH"],
+    description: "泰國 DOH 永久式交通量偵測器位置 234 處（來源 465 筆為各方向一筆，同位置合併；71/77 府；沒有交通量數值）", processing: "DOH Traffic_Sensor_Pnt_2568 WFS GML（2026-05-21）→ 4326（gml:pos 為緯度在前，已與經緯度欄互驗）；同站碼同座標合併方向；PMTiles sensors z5–14；analytics pipelines/base_map/th/fill/build_fill_th.py", note: "授權未明示；只有位置，沒有交通量；只含 DOH 國道" },
+  thFioPlantations: { theme: "自然保育", group: "林地", zh: "森林工業組織造林地", alt: "FIO Plantations", icon: Sprout, dataset: "th_fio_plantations", topics: ["泰國", "自然保育", "造林地", "FIO", "NGIS"],
+    description: "泰國森林工業組織（FIO）造林地邊界 229 面（約 1,761 km²；54/77 府）", processing: "NGIS Hosted/Forest_Park_Boundary FeatureServer（229，對帳相符）→ 4326；面積依橢球重算；PMTiles plantations z4–13；analytics pipelines/base_map/th/fill/build_fill_th.py", note: "授權未明示；FIO 經營的造林地，不是全國森林；另有 245 位置點未取" },
+  thBathymetry: { theme: "海洋", group: "水深", zh: "近岸海底等深線", alt: "Nearshore Depth Contours", icon: Waves, dataset: "th_bathymetry", topics: ["泰國", "海洋", "等深線", "水深", "DMR"],
+    description: "泰國近岸海底等深線 5,657 條（DMR，暹羅灣沿岸 15 府；依水深分 6 色；檔案日期 2022-02-28）", processing: "DMR bathymetry.zip（SHP，EPSG:32647）→ 4326，簡化 0.0002°；來源省別錯字對回 COD-AB；PMTiles contours z5–12；analytics pipelines/base_map/th/fill/build_fill_th.py", note: "CC BY（版本未標）；只涵蓋暹羅灣沿岸，不含安達曼海；水深基準面未標；非航海用" },
+  thLighthouses: { theme: "交通", group: "航道", zh: "燈塔與航標（OSM）", alt: "Lighthouses & Navigation Marks (OSM)", icon: LampWallDown, dataset: "th_lighthouses_osm", topics: ["泰國", "交通", "燈塔", "航標", "OSM"],
+    description: "泰國 OpenStreetMap 志工標註的燈塔 38、航標燈 75、浮標與標桿 29（非官方，不可用於航行）", processing: "OSM（Overpass 鏡像 2026-12-14）man_made=lighthouse 與 seamark:type；100 m 內合併；只留泰國府界內或距陸地 10 km 內；PMTiles lighthouses z4–14；analytics pipelines/base_map/th/fill/", note: "ODbL 1.0；非官方；官方航標資料未找到；浮標與標桿 OSM 上很少" },
+  thFerryRoutes: { theme: "交通", group: "航道", zh: "渡輪航線", alt: "Ferry Routes", icon: Ship, dataset: "th_ferries_osm", topics: ["泰國", "交通", "渡輪", "航線", "OSM"],
+    description: "泰國 OpenStreetMap 志工標註的渡輪航線 383 條（往返合併；跨國航線整條保留；示意線，不是時刻表或航道）", processing: "OSM（Overpass 鏡像 2026-12-14）route=ferry 的 relation 與獨立 way；往返合併；起訖任一端在泰國府內或距陸地 10 km 內才收；PMTiles routes z4–12；analytics pipelines/base_map/th/fill/", note: "ODbL 1.0；覆蓋依 OSM 社群" },
 };
 
 const TH_DATA_MANIFEST_ENTRIES = Object.fromEntries(TH_DATA_SPECS.map((spec) => {

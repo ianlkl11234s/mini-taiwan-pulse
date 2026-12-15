@@ -61,3 +61,11 @@ export const EePostAtmHost = makeEeDataHost("eePostAtm");
 export const EeProtectedAreasHost = makeEeDataHost("eeProtectedAreas");
 export const EeKeyHabitatsHost = makeEeDataHost("eeKeyHabitats");
 export const EeMiresHost = makeEeDataHost("eeMires");
+
+// 補洞（2026-12-15）
+export const EeFireWaterPointsHost = makeEeDataHost("eeFireWaterPoints");
+export const EeMonitoringStationsHost = makeEeDataHost("eeMonitoringStations");
+export const EeNatura2000Host = makeEeDataHost("eeNatura2000");
+export const EeNavMarksHost = makeEeDataHost("eeNavMarks");
+export const EeFerriesTimetableHost = makeEeDataHost("eeFerriesTimetable");
+export const EeFerriesOsmHost = makeEeDataHost("eeFerriesOsm");

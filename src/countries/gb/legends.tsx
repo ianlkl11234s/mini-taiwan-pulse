@@ -13,6 +13,7 @@ import { GbBridgesTunnelsLegend, GbPlacesOfWorshipLegend, GbPublicFacilitiesLege
 import { GbLondonBikePointsLegend, GbLondonChargingZonesLegend, GbLondonJamCamsLegend, GbLondonRailLinesLegend, GbLondonStationsLegend, GbMajorRoadsLegend, GbRailReplayLegend, GbStationUsageLegend, GbTrafficCountsAadfLegend, GbTransportHubsLegend } from "./gbTransportLegends";
 import { GbAdminBoundariesLegend, GbBuiltUpAreasLegend, GbGreenspaceLegend, GbMaritimeLimitsLegend, GbSmallAreaBoundariesLegend } from "./gbUrbanFormLegends";
 import { GbBathingWatersLegend, GbCoastalErosionRiskLegend, GbFloodDefenceAssetsLegend, GbHydroStationsLegend, GbRiversLegend } from "./gbWaterSharedLegends";
+import { GB_FILL_LEGENDS } from "./gbFillLayers";
 
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("GB", n)。 */
 export const GB_PACK_LEGEND_SLOTS: Readonly<Record<number, readonly LegendEntry[]>> = {
@@ -88,6 +89,7 @@ export const GB_PACK_LEGEND_SLOTS: Readonly<Record<number, readonly LegendEntry[
   { id: "gbRadon", render: () => <GbRadonLegend /> },
   { id: "gbRadiation", render: () => <GbRadiationLegend /> },
   { id: "gbEarthquakes", render: () => <GbEarthquakesLegend /> },
+  ...GB_FILL_LEGENDS,
   ],
   // <codemod:append GB_PACK_LEGEND_SLOTS>
 };

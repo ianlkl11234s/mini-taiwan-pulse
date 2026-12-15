@@ -2,6 +2,7 @@
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
 import type { IeLayerKey } from "./keys";
 import type { LayerSourceInfo } from "../../data/layerSourceInfo";
+import { IE_FILL_SOURCE_INFO } from "./ieFillLayers";
 
 export const IE_PACK_SOURCE_INFO = {
   ieActivityLocations: { org: "Sport Ireland, Get Ireland Active", license: "CC BY 4.0", url: "https://data.gov.ie/dataset/getirelandactive_activitylocations", asOf: "2026-11-07", from: "popup" },
@@ -78,5 +79,6 @@ export const IE_PACK_SOURCE_INFO = {
   ieWildAtlanticWay: { org: "Fáilte Ireland — Wild Atlantic Way Route, via National Marine Planning Framework (DHLGH)", license: "CC BY 4.0", url: "https://data.gov.ie/dataset/wild-atlantic-way-route1", asOf: "2026-11-08", from: "popup" },
   ieWindFarms: { org: "Sustainable Energy Authority of Ireland (SEAI), Wind Farms in Ireland", license: "CC BY 4.0", url: "https://data.gov.ie/dataset/wind-farms-in-ireland", asOf: "2026-11-08", from: "popup" },
   ieZoning: { org: "Department of Housing, Local Government and Heritage, MyPlan — Generalised Zoning Types (Current Plan)", license: "CC BY 4.0", url: "https://data.gov.ie/dataset/generalised-zoning-plans1", asOf: "2026-11-08", from: "popup" },
+  ...IE_FILL_SOURCE_INFO,
   // <codemod:append IE_PACK_SOURCE_INFO>
 } satisfies Partial<Record<IeLayerKey, LayerSourceInfo>>;
