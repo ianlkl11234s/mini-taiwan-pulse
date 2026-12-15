@@ -171,6 +171,9 @@ const SHORT_KEYS: Record<string, StaticMessageKey> = {
 export const shortName = (t: T, id: string): string | null => (SHORT_KEYS[id] ? t(SHORT_KEYS[id]!) : null);
 
 export interface ProfileRow {
+  /** 主面板比較文字與交通中位數，沿用原始排名母體。 */
+  comparison?: string;
+  median?: string;
   id: string; name: string;
   /** null＝未涵蓋（不畫位置、不排名） */
   value: string | null; unit: string;
@@ -420,6 +423,23 @@ export function leadSentence(town: TownProfile, ctx: ProfileCtx, code: string): 
   const sep = t("territory.profile.lead.sep");
   const body = clauses.length ? t("territory.profile.lead.open") + clauses.join(sep) : "";
   return base + body + t("territory.profile.lead.end");
+}
+
+/** 每個地方的簡介使用戶籍人口、七年變化、兩個跨面向事實。只引用已核對的明細值，不推論因果。 */
+export function profileParagraph(town: TownProfile, ctx: ProfileCtx, code: string, picks: ProfileRow[]): string {
+  const { t, fmt, lang } = ctx;
+  const pop = val(town, "reg_pop"), growth = val(town, "growth");
+  if (pop === null) return leadSentence(town, ctx, code);
+  const name = lang === "en" ? town.en : town.tw;
+  const change = growth === null ? "" : t("territory.profile.lead.sep") + (Math.abs(growth) < 0.05
+    ? t("territory.profile.lead.growthFlat")
+    : t(growth < 0 ? "territory.profile.lead.growthDown" : "territory.profile.lead.growthUp", { pct: fixed(fmt, Math.abs(growth), 1) }));
+  const opening = t("territory.profile.story.start", { name, pop: popText(pop, ctx), change });
+  const facts = picks.filter((r) => r.id !== "reg_pop" && r.id !== "growth" && r.value !== null && r.rank)
+    .slice(0, 2).map((r) => t("territory.profile.story.fact", {
+      label: r.name, value: rowValueText(r)!, rank: r.rank!, year: r.year ? r.year + " " : "",
+    }));
+  return [opening, ...facts].join(lang === "en" ? " " : "");
 }
 
 /** 名次最前面的一件事實（旅宿、房價、避難容量三選一）：值 >0、排在前 30%、沒有大量並列才寫；沒有就不寫 */
@@ -697,3 +717,55 @@ export function townTitle(town: TownProfile, code: string, ctx: Pick<ProfileCtx,
 
 /** 由鄉鎮代碼找檔案；找不到（代碼不在 368 個內，例：金門以外的新代碼）回 null */
 export const profileOf = (file: TownProfilesFile, code: string | null | undefined): TownProfile | null => (code ? file.towns[code] ?? null : null);
+
+// 交通五題的中位數以鄉鎮為單位，不按人口加權。資料物件換版後自動失效。
+const transitMedians = new WeakMap<ProfileCtx["towns"], Map<string, number>>();
+function transitMedian(ctx: ProfileCtx, id: string, total: number) {
+  let cache = transitMedians.get(ctx.towns);
+  if (!cache) { cache = new Map(); transitMedians.set(ctx.towns, cache); }
+  if (cache.has(id)) return cache.get(id);
+  const values = Object.values(ctx.towns).flatMap((town) => {
+    const x = town.ind[id];
+    return x && x[1] != null && Number.isFinite(x[0]) ? [x[0]] : [];
+  }).sort((a, b) => a - b);
+  if (!values.length || values.length !== total) return undefined;
+  const mid = (total - 1) / 2;
+  const median = (values[Math.floor(mid)]! + values[Math.ceil(mid)]!) / 2;
+  cache.set(id, median);
+  return median;
+}
+
+/** 明細呈現用。保留排名原文與完整名稱，避免短標題或顯示精度改變排名。 */
+export function detailSections(town: TownProfile, ctx: ProfileCtx): SectionModel[] {
+  const { t, fmt } = ctx;
+  const sections = buildSections(town, ctx);
+  for (const s of sections) {
+    for (const r of [...s.rows, ...s.more]) {
+      const ind = town.ind[r.id];
+      if (r.id === "bus" || r.id === "stop") {
+        r.notes = [r.name, ...r.notes];
+        r.name = r.id === "bus" ? t("territory.profile.detailView.bus") : t("territory.profile.detailView.stop");
+        if (ind && r.value !== null) r.value = indText(fmt, r.id, ind[0], 1);
+      }
+      if (!ind || r.value === null || !r.bar || !r.rank || ind[0] === 0 || ind[1] == null || ind[3] == null) {
+        r.position = null;
+        continue;
+      }
+      const ends = rankFromEnds(ind, ctx.schema.indicators[r.id]?.direction ?? 0);
+      const above = ind[3] >= 0.5;
+      const n = (above ? ends.low : ends.high) - 1;
+      const phrase = above ? t("territory.profile.detailView.above", { n }) : t("territory.profile.detailView.below", { n });
+      r.comparison = ind[6] > 1 ? `${phrase} · ${t("territory.profile.detailView.tie")}` : phrase;
+      if (s.id === "transport") {
+        const median = transitMedian(ctx, r.id, ind[2]);
+        if (median !== undefined) r.median = fixed(fmt, median, 1) + (r.tight ? "" : " ") + r.unit;
+      }
+    }
+    if (s.id === "transport") {
+      const bus = s.rows.find((r) => r.id === "bus")?.value;
+      const stop = s.rows.find((r) => r.id === "stop")?.value;
+      if (bus && stop) s.intro = t("territory.profile.detailView.transit", { bus, stop });
+    }
+  }
+  return sections;
+}

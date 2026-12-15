@@ -7,7 +7,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { translate } from "../../i18n/translate";
 import { territoryStore } from "../territoryStore";
 import {
-  SECTION_DEFS, MAIN_MAX, buildRow, buildSections, enMoney, rowValueText, similarRow, shortName, hiLoRows, leadSentence, popText, rankLabel, scoreState, sectionIntro, similarTowns, townTitle,
+  SECTION_DEFS, MAIN_MAX, buildRow, buildSections, detailSections, enMoney, rowValueText, similarRow, shortName, hiLoRows, leadSentence, profileParagraph, popText, rankLabel, scoreState, sectionIntro, similarTowns, townTitle,
   type IndTuple, type ProfileCtx, type TownProfile, type TownProfilesFile,
 } from "../townProfileModel";
 import { HAZARD_MIN_RATIO, POP_BREAKS, ZOOM_MAX, ZOOM_MIN, cameraZoom, fitZoom, tileZoomFor } from "../townProfileHexLayer";
@@ -48,6 +48,39 @@ const make = (lang: "zh-TW" | "en" | "ja", towns: TownProfilesFile["towns"] = {}
   const fmt = ((n: number, o?: Intl.NumberFormatOptions) => new Intl.NumberFormat(INTL[lang], o).format(n)) as ProfileCtx["fmt"];
   return { t, fmt, lang, schema: SCHEMA, towns, bizName: (c) => SCHEMA.industry_div[c] ?? c, countyName: (zh) => zh };
 };
+
+describe("鄉鎮明細比較", () => {
+  it("簡介使用當地實值，保留年份與名次方向，跳過重複的人口和缺值", () => {
+    const town = baseTown();
+    for (const lang of ["zh-TW", "en", "ja"] as const) {
+      const ctx = make(lang);
+      const row = { ...buildRow("old", town, ctx), year: "2025" };
+      const summary = profileParagraph(town, ctx, "10008020", [buildRow("reg_pop", town, ctx), { ...row, value: null, name: "MISSING" }, row]);
+      expect(summary).toContain(lang === "en" ? town.en : town.tw);
+      expect(summary).toContain("2025");
+      expect(summary).toContain(row.rank!);
+      expect(summary).not.toMatch(/MISSING|territory\.|[{}]/);
+    }
+  });
+
+  it("不跨次累積說明，名次與白話排除同值，中位數採各鄉鎮等權", () => {
+    const t = baseTown();
+    t.ind.bus = ind(84.49, 1, 4, 0.83, 2);
+    t.ind.stop = ind(99.51, 1, 4, 1);
+    t.ind.flood = ind(2, 1, 4, 0.16, 2);
+    t.ind.debris = ind(0, 1, 4, 0.16, 2);
+    const ctx = make("zh-TW", { a: t, b: baseTown(), c: baseTown(), d: t });
+    const get = () => detailSections(t, ctx).flatMap((s) => s.rows);
+    const rows = get();
+    const bus = rows.find((r) => r.id === "bus")!;
+    expect(bus).toMatchObject({ value: "84.5", comparison: "高於 2 個鄉鎮 · 並列", median: "62.2%", notes: ["公車鐵路服務"] });
+    expect(get().find((r) => r.id === "bus")!.notes).toEqual(bus.notes);
+    expect(buildRow("reg_pop", t, ctx).notes).toEqual([]);
+    expect(rows.find((r) => r.id === "stop")!.value).toBe("99.5");
+    expect(rows.find((r) => r.id === "flood")!.comparison).toContain("低於 2 個鄉鎮");
+    expect(rows.find((r) => r.id === "debris")!.position).toBeNull();
+  });
+});
 
 describe("鄉鎮檔案：句子", () => {
   it("三語定位句都有句號、沒有未替換的 {x}、沒有 key 字串", () => {

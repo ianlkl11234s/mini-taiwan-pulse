@@ -7,7 +7,7 @@
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import type { Map as MapboxMap } from "mapbox-gl";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ChevronRight, Star } from "lucide-react";
 import { DARK_FEATURE, FeatureThemeProvider, LIGHT_FEATURE, useFeatureTheme } from "../components/featureInfo/featureTheme";
 import { DARK_LEGEND, LIGHT_LEGEND, LegendRow, LegendThemeCtx, SwatchHatch, SwatchSquare } from "../components/legend/legendKit";
 import { COLORS, FONT_CJK, FONT_DATA, FONT_SIZE, FONT_WEIGHT, LIGHT, RADIUS, SPACING, SURFACE } from "../styles/designTokens";
@@ -19,7 +19,7 @@ import { PROFILE_LAYERS, territoryStore, useTerritory, type ProfileLayer } from 
 import { useTerritoryText, type TerritoryText } from "./territoryText";
 import { useTerritoryModel } from "./useTerritoryAttributes";
 import {
-  buildSections, enMoney, hiLoRows, leadSentence, loadTownProfiles, profileOf, rowValueText, scoreState, shortName, similarRow, similarTowns, townTitle,
+  detailSections, enMoney, hiLoRows, profileParagraph, loadTownProfiles, profileOf, rowValueText, scoreState, shortName, similarRow, similarTowns, townTitle,
   type BlockModel, type TableModel, type ProfileCtx, type ProfileRow, type TownProfile, type TownProfilesFile,
 } from "./townProfileModel";
 import { POP_BREAKS, cellMetersOf, hexColors, fallbackTransitAttr, useTownProfileHexLayer, type CameraPadding } from "./townProfileHexLayer";
@@ -28,6 +28,8 @@ import { LONG_TERM_BAR_RESERVE_VAR } from "../components/longTermBar/longTermBar
 import { LEFT_DOCK_X, PROFILE_WIDTH, barTop, dockTop, bestPadding, mobilePadding, paddingCandidates, type BarSize } from "./townProfileLayout";
 import { BlockView, VitalSpark } from "./TownProfileCharts";
 import { NoteBody, NoteButton, useNoteToggle } from "./TownProfileNotes";
+import { PROFILE_GROUPS } from "./townProfileSections";
+import { sectionHighlight, townHighlights } from "./townProfileHighlights";
 import "./territory.css";
 
 /** 雷達：256 px 寬（兩側各留 70 px 放標籤，英日文最長軸名也放得下）、標籤 11 px */
@@ -86,37 +88,44 @@ function useProfileCtx(data: TownProfilesFile | null): ProfileCtx | null {
 }
 
 // ── 版面小件 ──────────────────────────────────────────────────────
-export function Row({ row, t, defaultOpen }: { row: ProfileRow; t: ReturnType<typeof useFeatureTheme>; /** 測試用：說明預設展開 */ defaultOpen?: boolean }) {
+export function Row({ row, t, defaultOpen, plain, focus }: {
+  row: ProfileRow; t: ReturnType<typeof useFeatureTheme>; defaultOpen?: boolean; plain?: boolean; focus?: boolean;
+}) {
   const T = useTerritoryText();
-  const na = row.value === null;
-  const text = rowValueText(row);
-  const reason = na ? row.missing : null;
   const note = useNoteToggle(defaultOpen);
+  const rank = plain && row.comparison ? row.comparison : row.rank;
+  const notes = row.rankTitle && row.position !== null ? [row.rankTitle, ...row.notes] : row.notes;
+  const meter = row.value !== null && row.bar && row.position !== null && rank;
   return (
-    <>
-      <div className={`tp-row${reason ? " tp-row-na" : ""}`} role="group" aria-label={`${row.name}${row.year ? `（${row.year}）` : ""}：${na ? (reason ?? T.uncovered) : `${text}${row.rank ? `，${row.rank}` : ""}`}`}>
-        <span style={{ color: t.textMuted }} title={row.hint ?? undefined}>
+    <div className="tp-row" data-indicator={row.id} role="group" aria-label={row.name}>
+      <div className="tp-reading">
+        <div className="tp-label" style={{ color: t.textStrong }} title={row.hint ?? undefined}>
+          {focus && <span className="tp-focus-mark" title={T.profileKey}><Star size={12} fill="currentColor" role="img" aria-label={T.profileKey} /></span>}
           {row.name}
-          {row.year && <small className="tp-year" style={{ color: t.textDim }}>{row.year}</small>}
-          {row.notes.length > 0 && <NoteButton open={note.open} id={note.id} onToggle={note.toggle} name={row.name} color={t.textDim} />}
-        </span>
-        {reason ? (
-          <span className="tp-reason" style={{ color: t.textDim }}>{reason}</span>
-        ) : (
-          <span className={row.bar ? undefined : "tp-val-wide"} style={{ textAlign: "right", fontWeight: na ? FONT_WEIGHT.regular : FONT_WEIGHT.semibold, color: na ? t.textDim : t.textStrong, fontFamily: na || !row.unit && /[^\d.,\-−±<%]/.test(row.value ?? "") ? FONT_CJK : FONT_DATA, fontVariantNumeric: "tabular-nums" }}>
-            {na ? T.uncovered : <>{row.value}{row.unit && <small style={{ fontFamily: FONT_CJK, fontWeight: FONT_WEIGHT.regular, color: t.textMuted, fontSize: FONT_SIZE.sm, marginLeft: row.tight ? 0 : 2 }}>{row.unit}</small>}</>}
-          </span>
+          {notes.length > 0 && <NoteButton open={note.open} id={note.id} onToggle={note.toggle} name={row.name} color={t.textMuted} />}
+          {row.year && <small className="tp-period" style={{ color: t.textMuted }}>{row.year}</small>}
+        </div>
+        {row.value !== null && (
+          <div className="tp-value" style={{ color: t.textStrong, fontFamily: !row.unit && /[^\d.,\-−±<%]/.test(row.value) ? FONT_CJK : FONT_DATA }}>
+            {row.value}{row.unit && <small style={{ color: t.textDefault }}>{row.tight ? "" : " "}{row.unit}</small>}
+          </div>
         )}
-        {/* 位置橫條：固定欄寬（每列同起點同長度）；左低右高、中線是全台中位數；未涵蓋與中性數字不畫位置 */}
-        {!reason && row.bar && (
-          <span aria-hidden className="tp-track" title={na ? undefined : T.profilePosTitle} style={{ background: t.bgStrong }}>
-            {!na && <><i className="tp-tick" style={{ background: t.border }} /><i className="tp-dot" style={{ left: `${(row.position ?? 0) * 100}%` }} /></>}
-          </span>
-        )}
-        {!reason && row.bar && <span title={row.rankTitle ?? undefined} style={{ fontSize: FONT_SIZE.sm, color: t.textMuted, textAlign: "right", lineHeight: 1.25 }}>{na ? "" : row.rank}</span>}
       </div>
-      {row.notes.length > 0 && <NoteBody open={note.open} id={note.id}>{row.notes.map((n) => <div key={n} className="tp-rownote" style={{ color: t.textDim }}>{n}</div>)}</NoteBody>}
-    </>
+      {row.value === null ? <div className="tp-reason" style={{ color: t.textMuted }}>{row.missing ?? T.uncovered}</div>
+        : rank && <div className="tp-ranking">{rank}</div>}
+      {meter && (
+        <div className="tp-meter" title={T.profilePosTitle}>
+          <span className="tp-track" aria-hidden style={{ background: t.bgStrong }}>
+            <i className="tp-tick" style={{ background: t.textMuted }} />
+            <i className="tp-dot" style={{ left: `${row.position! * 100}%` }} />
+          </span>
+          <div className="tp-axis" style={{ color: t.textMuted }}>
+            <span>{T.profileLow}</span><span>{T.profileMiddle}{row.median && ` ${row.median}`}</span><span>{T.profileHigh}</span>
+          </div>
+        </div>
+      )}
+      {notes.length > 0 && <NoteBody open={note.open} id={note.id}>{notes.map((n) => <div key={n} className="tp-rownote" style={{ color: t.textDefault }}>{n}</div>)}</NoteBody>}
+    </div>
   );
 }
 
@@ -307,12 +316,16 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
   useEffect(() => { bodyRef.current?.scrollTo({ top: 0 }); if (variant === "sheet") headRef.current?.scrollIntoView({ block: "start" }); }, [profileCode, variant]);
 
   const town: TownProfile | null = data ? profileOf(data, profileCode) : null;
+  const [plain, setPlain] = useState(false);
   const model = useMemo(() => {
     if (!town || !ctx || !profileCode) return null;
+    const sections = detailSections(town, ctx);
+    const highlights = townHighlights(sections, town);
     return {
       title: townTitle(town, profileCode, ctx),
-      lead: leadSentence(town, ctx, profileCode),
-      sections: buildSections(town, ctx),
+      lead: profileParagraph(town, ctx, profileCode, highlights.map(({ row }) => row)),
+      sections,
+      highlights,
       hi: hiLoRows(town.hi, town, ctx),
       lo: hiLoRows(town.lo, town, ctx),
       sim: similarTowns(town, ctx),
@@ -366,25 +379,37 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
   const lang = territoryLang(i18n.active);
   const fmtPing = (v: number) => (lang === "en" ? enMoney(i18n.t, i18n.formatNumber, v, true) : `${fmt1(v)} ${i18n.t("territory.profile.unit.wanPing")}`);
   const fmtMoney = (v: number) => (lang === "en" ? enMoney(i18n.t, i18n.formatNumber, v, false) : `${fmt1(v)} ${i18n.t("territory.profile.unit.wan")}`);
-  const rowWithSpark = (r: ProfileRow) => (
+  const rowWithSpark = (r: ProfileRow, focus = false) => (
     <Fragment key={r.id}>
-      <Row row={r} t={palette} />
+      <Row row={r} t={palette} plain={plain} focus={focus} />
       {r.spark && profileCode && <VitalSpark kind={r.spark} last={r.sparkLast} name={r.name} code={profileCode} theme={palette} isDark={isDark} lang={lang} fmtValue={(v) => `${fmt1(v)}‰`} />}
     </Fragment>
   );
   const tableView = (tb: TableModel) => <TableBlock key={tb.id} tb={tb} palette={palette} />;
   const blockView = (b: BlockModel) => profileCode ? <BlockView key={b.id} block={b} code={profileCode} theme={palette} isDark={isDark} lang={lang} fmt={fmt1} fmtMoney={fmtMoney} fmtPing={fmtPing} /> : null;
-  const sectionBlock = (s: NonNullable<typeof model>["sections"][number]) => (
-    <section key={s.id} id={`tp-s-${s.id}`} className="tp-sec" aria-labelledby={`tp-h-${s.id}`} style={{ borderTop: `1px solid ${palette.border}` }}>
-      <h3 id={`tp-h-${s.id}`} style={{ margin: "0 0 4px", fontSize: FONT_SIZE.lg, fontWeight: FONT_WEIGHT.bold, color: palette.textStrong }}>{s.heading}</h3>
-      {s.intro && <p style={{ margin: "0 0 6px", fontSize: FONT_SIZE.md, lineHeight: 1.6, color: palette.textDefault }}>{s.intro}</p>}
-      {s.rows.map(rowWithSpark)}
-      {s.tables.map(tableView)}
-      {s.blocks.map(blockView)}
-      {s.more.length + s.moreBlocks.length + s.moreTables.length > 0 && <CardDisclosure label={T.profileMore(s.more.length + s.moreBlocks.length + s.moreTables.length)}>{s.more.map(rowWithSpark)}{s.moreTables.map(tableView)}{s.moreBlocks.map(blockView)}</CardDisclosure>}
-      <SectionNotes notes={s.notes} name={s.heading} palette={palette} />
-    </section>
-  );
+  const sectionBlock = (s: NonNullable<typeof model>["sections"][number]) => {
+    const groups = PROFILE_GROUPS[s.id];
+    const pick = town && sectionHighlight(s, town);
+    const main = (r: ProfileRow) => rowWithSpark(r, r.id === pick?.id);
+    return (
+      <section key={`${profileCode}-${s.id}`} id={`tp-s-${s.id}`} className="tp-sec" aria-labelledby={`tp-h-${s.id}`} style={{ borderTop: `1px solid ${palette.border}` }}>
+        <h3 id={`tp-h-${s.id}`} style={{ margin: "0 0 4px", fontSize: FONT_SIZE.lg, fontWeight: FONT_WEIGHT.bold, color: palette.textStrong }}>{s.heading}</h3>
+        {s.intro && <p style={{ margin: "0 0 6px", fontSize: FONT_SIZE.md, lineHeight: 1.6, color: palette.textDefault }}>{s.intro}</p>}
+        {groups && s.rows.length >= 2 ? (
+          <>
+            <h4 className="tp-group">{i18n.t(groups[0])}</h4>
+            <div className="tp-duo">{s.rows.slice(0, 2).map(main)}</div>
+            {s.rows.length > 2 && <h4 className="tp-group">{i18n.t(groups[1])}</h4>}
+            {s.rows.slice(2).map(main)}
+          </>
+        ) : s.rows.map(main)}
+        {s.tables.map(tableView)}
+        {s.blocks.map(blockView)}
+        {s.more.length + s.moreBlocks.length + s.moreTables.length > 0 && <CardDisclosure label={T.profileMore(s.more.length + s.moreBlocks.length + s.moreTables.length)}>{s.more.map((r) => rowWithSpark(r))}{s.moreTables.map(tableView)}{s.moreBlocks.map(blockView)}</CardDisclosure>}
+        <SectionNotes notes={s.notes} name={s.heading} palette={palette} />
+      </section>
+    );
+  };
   /** 章節跳轉：只列有顯示的段；點了把該段捲到上緣（減少動態時不平滑） */
   const jumpTo = (id: string) => {
     const el = document.getElementById(`tp-s-${id}`);
@@ -410,7 +435,7 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
   const content = (
     <FeatureThemeProvider palette={palette}>
       <section
-        className={`territory-profile tp-${variant}`} aria-label={T.profileAria}
+        className={`territory-profile tp-${variant}${isDark ? "" : " tp-light"}`} aria-label={T.profileAria}
         style={{
           ...box, display: "flex", flexDirection: "column", fontFamily: FONT_CJK, color: palette.textDefault,
           background: isDark ? SURFACE.solid : LIGHT.surfacePanel, border: `1px solid ${isDark ? "rgba(100, 170, 255, 0.25)" : LIGHT.border}`, borderRadius: RADIUS.xl,
@@ -428,7 +453,7 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
             {model?.title ?? (state.status === "loading" ? T.profileLoading : T.profileAria)}
             {town?.ty && <span style={{ marginLeft: 8, verticalAlign: 3, fontSize: FONT_SIZE.sm, fontWeight: FONT_WEIGHT.regular, color: palette.textMuted, border: `1px solid ${palette.border}`, borderRadius: RADIUS.md, padding: "1px 6px" }}>{T.unitType(town.ty)}</span>}
           </h2>
-          {model && <p style={{ margin: "6px 0 0", fontSize: FONT_SIZE.lg, lineHeight: 1.6, color: palette.textStrong }}>{model.lead}</p>}
+
         </header>
 
         {model && model.sections.length > 0 && navBlock(model)}
@@ -449,6 +474,24 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
           {data && !town && <div role="status" style={{ fontSize: FONT_SIZE.md, color: palette.textDim }}>{T.profileNotFound}</div>}
           {model && axes && town && (
             <>
+              <p className="tp-intro" style={{ color: palette.textStrong }}>{model.lead}</p>
+              <div className="tp-summary" key={profileCode}>
+                <div className="tp-headrow">
+                  <h3>{T.profileFocus}</h3>
+                  <div className="tp-switch">
+                    <button type="button" className="territory-btn tp-layer" aria-pressed={!plain} onClick={() => setPlain(false)}>{T.profileRank}</button>
+                    <button type="button" className="territory-btn tp-layer" aria-pressed={plain} onClick={() => setPlain(true)}>{T.profilePlain}</button>
+                  </div>
+                </div>
+                {model.highlights.map(({ section, row }) => (
+                  <button type="button" className="territory-btn tp-highlight" key={section.id} data-tp={`highlight-${section.id}`} onClick={() => jumpTo(section.id)}>
+                    <span><small>{section.heading}</small>{row.name}</span>
+                    <span><b>{rowValueText(row)}</b><small>{plain ? row.comparison ?? row.rank : row.rank}</small></span>
+                    <ChevronRight size={14} aria-hidden />
+                  </button>
+                ))}
+                <SectionNotes notes={[T.profileMethod]} name={T.profileFocus} palette={palette} />
+              </div>
               {topBlock(model, axes)}
               {model.sections.map(sectionBlock)}
               {simSection(model)}
