@@ -1,9 +1,15 @@
 # Status
 
-**最後更新**：2026-12-14 v2.63.0 發版（地方輪廓兩題與鄉鎮檔案）。最近一次發版：2026-12-14 v2.63.0（前一版 v2.62.0 於 2026-12-14）。
+**最後更新**：2026-12-15 v2.64.0 發版（鄉鎮檔案十一段、人口校正、九國補層）。最近一次發版：2026-12-15 v2.64.0（前一版 v2.63.0 於 2026-12-14）。
 
 > 本檔只留**最近一次發版**的 checkpoint；發下一版時整段換掉，舊段移到 `docs/archive/<日期>/STATUS-history.md`。最近的歷史：[`docs/archive/2026-11-30/STATUS-history.md`](../../docs/archive/2026-11-30/STATUS-history.md)（11-17～11-29，v2.38.0～v2.49.0）、[`docs/archive/2026-11-08/STATUS-history.md`](../../docs/archive/2026-11-08/STATUS-history.md)（10-28～11-16，含 v2.37.1）、[`docs/archive/2026-10-27/STATUS-history.md`](../../docs/archive/2026-10-27/STATUS-history.md)。
 > 現況入口是 [`docs/PROJECTS.md`](../../docs/PROJECTS.md)；單一任務看 [`BACKLOG.md`](./BACKLOG.md) 對應主題群。
+
+## 2026-12-15：v2.64.0
+
+- 範圍：develop 領先 master 的全部（#1497 地方輪廓十一段＋12 題＋人口校正；#1480 atlas 建置；#1482 英國、#1485 南韓、#1486 荷蘭、#1487 愛爾蘭、#1488 愛沙尼亞、#1489 加拿大、#1490 泰國、#1491 美國、#1492 越南補層；記憶 PR）。
+- 地方輪廓資料 20261215 九檔已上 S3＋R2（data.itsmigu.com/site 大小核對一致）；analytics #598 已合。
+- 下一步：鄉鎮檔案第 2–6 批（資料 20261216–20261220 在 analytics 分支 feat/place-profile-b2～b6 未 push；前端 feat/place-profiles-b2 製作中），完成後給站主看截圖再上傳。
 
 ## 2026-12-14：v2.63.0
 
