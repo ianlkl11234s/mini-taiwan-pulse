@@ -1,9 +1,14 @@
 # Status
 
-**最後更新**：2026-12-15 v2.65.0 發版（鄉鎮檔案第 2–6 批）。最近一次發版：2026-12-15 v2.65.0（前一版 v2.64.0 於 2026-12-15）。
+**最後更新**：2026-12-15 v2.66.0 發版（鄉鎮檔案第 7 批、印尼補層）。最近一次發版：2026-12-15 v2.66.0（前一版 v2.65.0 於 2026-12-15）。
 
 > 本檔只留**最近一次發版**的 checkpoint；發下一版時整段換掉，舊段移到 `docs/archive/<日期>/STATUS-history.md`。最近的歷史：[`docs/archive/2026-11-30/STATUS-history.md`](../../docs/archive/2026-11-30/STATUS-history.md)（11-17～11-29，v2.38.0～v2.49.0）、[`docs/archive/2026-11-08/STATUS-history.md`](../../docs/archive/2026-11-08/STATUS-history.md)（10-28～11-16，含 v2.37.1）、[`docs/archive/2026-10-27/STATUS-history.md`](../../docs/archive/2026-10-27/STATUS-history.md)。
 > 現況入口是 [`docs/PROJECTS.md`](../../docs/PROJECTS.md)；單一任務看 [`BACKLOG.md`](./BACKLOG.md) 對應主題群。
+
+## 2026-12-15：v2.66.0
+
+- 範圍：#1505 鄉鎮檔案第 7 批（資料 20261221，analytics #609；兩檔已上 S3＋R2）、#1493 印尼補層（他 session，站主同意一起發）、#1498／#1504 文件。
+- 下一步：analytics intermediate tw_h3_grid_20261220／20261221 可刪（需要時重跑約 8 分鐘）；109–112 年房價回補待站主；TERR-13 政治分類待站主；town_profiles 3 MB，再加題先拆檔。
 
 ## 2026-12-15：v2.65.0
 
