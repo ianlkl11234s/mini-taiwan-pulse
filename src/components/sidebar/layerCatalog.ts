@@ -4314,6 +4314,8 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "ID",
     defaultCollapsed: true,
     groups: [
+      { title: "渡輪航線", layers: [fromManifest("idFerries")] },
+      { title: "燈塔與航標", layers: [fromManifest("idLighthouses"), fromManifest("idNavMarks")] },
       { title: "場站", layers: [fromManifest("idStations")] },
       { title: "樞紐節點", layers: [fromManifest("idTransportHubs")] },
       { title: "路網", layers: [fromManifest("idRailLines")] },
@@ -4337,6 +4339,7 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "ID",
     defaultCollapsed: true,
     groups: [
+      { title: "歷史地震", layers: [fromManifest("idHistQuakes")] },
       { title: "斷層", layers: [fromManifest("idFaults")] },
       { title: "InaRISK 危害指數", layers: [fromManifest("idInariskLandslide"), fromManifest("idInariskFlood"), fromManifest("idInariskMulti")] },
       { title: "水文氣象災害", layers: [fromManifest("idDibiHydromet")] },
@@ -4349,6 +4352,8 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "ID",
     defaultCollapsed: true,
     groups: [
+      { title: "水壩與水庫", layers: [fromManifest("idDams")] },
+      { title: "河川", layers: [fromManifest("idRivers")] },
       { title: "水利設施", layers: [fromManifest("idWaterFacilities")] },
       { title: "流域", layers: [fromManifest("idWatersheds")] },
     ],
@@ -4364,6 +4369,7 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "ID",
     defaultCollapsed: true,
     groups: [
+      { title: "觀光村", layers: [fromManifest("idVillageTourism")] },
       { title: "玩・自然", layers: [fromManifest("idNatureSpots")] },
       { title: "營地與山屋", layers: [fromManifest("idCamps")] },
       { title: "體驗", layers: [fromManifest("idExperiences")] },

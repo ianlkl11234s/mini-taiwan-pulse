@@ -4,10 +4,10 @@
 > 依據 [ADR-0014](../../../../.gis-agent-system/decisions/0014-pulse-analysis-warehouse.md)：L1 可操作、L2 可分析、L3 位置精度（屬性，不是關卡）。
 > L2 欄來自倉庫 catalog（`catalog.json 2026-11-21，倉庫 20261119T011401Z`；TH／ID／US／PR／GU／NO／EE／NL／CH／LU 與高公局六層取自倉庫 `20261201T080321Z`；雨水下水道取自 `20261202T142051Z`）；入倉狀態欄來自 pulse-data 登記簿（ADR-0023 成員清單 SSOT），兩者口徑不同時以入倉狀態為準。
 
-- 圖層總數：**2854**；L1 可操作：**2854/2854**
-- L2 倉庫可分析（spatial＋statistics＋attribute）：**1910/2854**（66.9%）
+- 圖層總數：**2861**；L1 可操作：**2861/2861**
+- L2 倉庫可分析（spatial＋statistics＋attribute）：**1910/2861**（66.8%）
 - 共用混合幾何表但缺逐層 rowFilter（不計入上列）：30
-- 只有舊瀏覽器 reader：6；尚不可分析：888
+- 只有舊瀏覽器 reader：6；尚不可分析：895
 
 ## 各國入倉狀態（AG-14；以 pulse-data 登記簿為準）
 
@@ -23,7 +23,7 @@
 | PH | 63 | 55 | 0 | 0 | 8 | 0 | 87.3% |
 | VN | 50 | 46 | 0 | 0 | 4 | 0 | 92.0% |
 | TH | 65 | 61 | 0 | 0 | 4 | 0 | 93.8% |
-| ID | 53 | 47 | 0 | 0 | 6 | 0 | 88.7% |
+| ID | 60 | 54 | 0 | 0 | 6 | 0 | 90.0% |
 | PR | 10 | 10 | 0 | 0 | 0 | 0 | 100.0% |
 | GU | 10 | 10 | 0 | 0 | 0 | 0 | 100.0% |
 | US | 17 | 17 | 0 | 0 | 0 | 0 | 100.0% |
@@ -40,7 +40,7 @@
 | WORLD | 27 | 5 | 0 | 1 | 3 | 18 | 18.5% |
 | SIM | 44 | 0 | 0 | 2 | 21 | 21 | 0.0% |
 
-- 合計：入倉 2363/2854（warehouse 1515、statistics 848）；DISPLAY_ONLY 96；外部圖磚等無上游 16；未入倉（在只減不增基準）378；未登記 1（法國 34 層 2026-12-05 發包，pulse-data #195；倉庫尚未組裝，L2 暫為 none；奧地利 50 層同日發包，倉庫尚未組裝；芬蘭 48 層同日發包（pulse-data #197），倉庫尚未組裝；丹麥 47 層同日發包（pulse-data #198），倉庫尚未組裝；馬爾他 53 層 2026-12-12 待發包（pulse-data #210），倉庫尚未組裝；挪威補洞 14 層 2026-12-14 發包（pulse-data #211），倉庫尚未組裝；芬蘭補洞 20 層待發包（pulse-data #212），倉庫尚未組裝；瑞士補洞 25 層待發包（pulse-data #213），倉庫尚未組裝；日本補洞 9 層待發包，倉庫尚未組裝；日本巴士路段 1 層待發包，倉庫尚未組裝）
+- 合計：入倉 2370/2861（warehouse 1522、statistics 848）；DISPLAY_ONLY 96；外部圖磚等無上游 16；未入倉（在只減不增基準）378；未登記 1（法國 34 層 2026-12-05 發包，pulse-data #195；倉庫尚未組裝，L2 暫為 none；奧地利 50 層同日發包，倉庫尚未組裝；芬蘭 48 層同日發包（pulse-data #197），倉庫尚未組裝；丹麥 47 層同日發包（pulse-data #198），倉庫尚未組裝；馬爾他 53 層 2026-12-12 待發包（pulse-data #210），倉庫尚未組裝；挪威補洞 14 層 2026-12-14 發包（pulse-data #211），倉庫尚未組裝；芬蘭補洞 20 層待發包（pulse-data #212），倉庫尚未組裝；瑞士補洞 25 層待發包（pulse-data #213），倉庫尚未組裝；日本補洞 9 層待發包，倉庫尚未組裝；日本巴士路段 1 層待發包，倉庫尚未組裝）
 - `warehouse`：登記條目有 warehouse 區塊；`statistics`：dataset 在 stats_observations；`no_upstream`：registry/_no_upstream.yaml；`display_only`：registry/_display_only.yaml（附解鎖條件）；`missing`：registry/_warehouse_baseline.yaml（AG-13 基準）
 - WORLD＝跨國圖層，SIM＝模擬面板圖層。國別取 manifest `country`（未寫＝TW）。
 

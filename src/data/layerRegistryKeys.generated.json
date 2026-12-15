@@ -5146,6 +5146,13 @@
   ]
  },
  {
+  "key": "idDams",
+  "country": "ID",
+  "datasets": [
+   "id_dams"
+  ]
+ },
+ {
   "key": "idDibiHydromet",
   "country": "ID",
   "datasets": [
@@ -5181,6 +5188,13 @@
   ]
  },
  {
+  "key": "idFerries",
+  "country": "ID",
+  "datasets": [
+   "id_ferries_osm"
+  ]
+ },
+ {
   "key": "idFireStations",
   "country": "ID",
   "datasets": [
@@ -5206,6 +5220,13 @@
   "country": "ID",
   "datasets": [
    "id_heritage_sites"
+  ]
+ },
+ {
+  "key": "idHistQuakes",
+  "country": "ID",
+  "datasets": [
+   "id_usgs_quakes"
   ]
  },
  {
@@ -5244,6 +5265,13 @@
   ]
  },
  {
+  "key": "idLighthouses",
+  "country": "ID",
+  "datasets": [
+   "id_lighthouses_osm"
+  ]
+ },
+ {
   "key": "idMarkets",
   "country": "ID",
   "datasets": [
@@ -5262,6 +5290,13 @@
   "country": "ID",
   "datasets": [
    "id_nature_spots"
+  ]
+ },
+ {
+  "key": "idNavMarks",
+  "country": "ID",
+  "datasets": [
+   "id_nav_marks_osm"
   ]
  },
  {
@@ -5349,6 +5384,13 @@
   ]
  },
  {
+  "key": "idRivers",
+  "country": "ID",
+  "datasets": [
+   "id_rivers"
+  ]
+ },
+ {
   "key": "idRuralDevelopment",
   "country": "ID",
   "datasets": [
@@ -5423,6 +5465,13 @@
   "country": "ID",
   "datasets": [
    "id_veterinary"
+  ]
+ },
+ {
+  "key": "idVillageTourism",
+  "country": "ID",
+  "datasets": [
+   "id_village_tourism"
   ]
  },
  {
