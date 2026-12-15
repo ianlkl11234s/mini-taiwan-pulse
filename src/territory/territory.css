@@ -77,17 +77,23 @@
 .tp-top { display: grid; grid-template-columns: 256px minmax(0, 1fr); gap: var(--space-md); align-items: center; padding-bottom: 10px; }
 .tp-top .territory-radar { display: block; width: 256px; max-width: 256px; max-height: none; margin: 0; }
 .tp-hilo { display: flex; flex-direction: column; justify-content: center; gap: var(--space-md); min-width: 0; align-self: stretch; }
+.tp-nav { display: flex; flex-wrap: nowrap; gap: var(--space-sm); padding: 6px 16px; overflow-x: auto; overscroll-behavior-x: contain; flex-shrink: 0; scrollbar-width: thin; }
+.tp-navbtn { flex: 0 0 auto; white-space: nowrap; }
 .tp-sec { padding: 10px 0 4px; margin-top: 6px; }
 .tp-row {
   display: grid; grid-template-columns: minmax(0, 1fr) 72px 56px 104px; gap: var(--space-sm); align-items: center;
   padding: 3px 0; font-size: var(--font-md); line-height: 1.35;
 }
+.tp-year { margin-left: var(--space-sm); font-size: var(--font-xs); white-space: nowrap; }
+.tp-row .tp-val-wide { grid-column: 2 / 4; }
+.tp-row .tp-reason { grid-column: 2 / -1; text-align: right; font-size: var(--font-sm); line-height: 1.3; }
+.tp-rownote { font-size: var(--font-sm); line-height: 1.5; padding: 0 0 3px; }
 .tp-track { position: relative; height: 6px; border-radius: var(--radius-pill); display: block; }
 .tp-tick { position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; }
 .tp-dot { position: absolute; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--accent); }
 .tp-layer { padding: 3px 10px; border: 1px solid var(--control-border); border-radius: var(--radius-md); background: var(--control-bg); color: inherit; cursor: pointer; font: var(--font-weight-regular) var(--font-md) / 1.2 var(--font-cjk); }
 .tp-layer[aria-pressed="true"] { background: var(--accent-faint); border-color: var(--accent); color: var(--accent); font-weight: var(--font-weight-semibold); }
-@media (max-width: 767px) { .tp-top { grid-template-columns: 1fr; } .tp-row { grid-template-columns: minmax(0, 1fr) auto; } .tp-track { grid-column: 1 / -1; } }
+@media (max-width: 767px) { .tp-top { grid-template-columns: 1fr; } .tp-row { grid-template-columns: minmax(0, 1fr) auto; } .tp-track { grid-column: 1 / -1; } .tp-row .tp-val-wide { grid-column: 2; } .tp-row .tp-reason { grid-column: 1 / -1; text-align: left; } }
 /* 極矮視窗（≤640）才讓雷達退場，前三／後三並排 */
 @media (max-height: 640px) { .tp-top { grid-template-columns: 1fr; } .tp-top .territory-radar { display: none; } .tp-hilo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg); } }
 @media (prefers-reduced-motion: reduce) { .territory-profile-open { transition: none; } }

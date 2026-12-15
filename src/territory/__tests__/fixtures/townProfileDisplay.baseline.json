@@ -1,0 +1,4109 @@
+{
+ "zh-TW/63000040": {
+  "title": "臺北市 中山區",
+  "lead": "臺北市的都會型鄉鎮，戶籍 21.6 萬人，七年來減少 7.5%，房屋成交單價中位數每坪 80.5 萬元，全台第 5 高。",
+  "sections": [
+   {
+    "id": "population",
+    "intro": "出生減死亡，每年每千人少 1.5 人；遷入減遷出，每年每千人少 9.3 人。",
+    "notes": [],
+    "rows": [
+     {
+      "id": "reg_pop",
+      "name": "戶籍人口",
+      "value": "216,346 人",
+      "rank": "第 22 多",
+      "rankTitle": "全台 368 個鄉鎮中的名次",
+      "position": 0.942
+     },
+     {
+      "id": "growth",
+      "name": "七年人口變化",
+      "value": "-7.5%",
+      "rank": "第 131 低",
+      "rankTitle": "全台 368 個鄉鎮中的名次",
+      "position": 0.355
+     },
+     {
+      "id": "old",
+      "name": "65 歲以上人口比例",
+      "value": "23.1%",
+      "rank": "並列第 101 高",
+      "rankTitle": "全台 368 個鄉鎮中，有 2 個鄉鎮同值",
+      "position": 0.726
+     }
+    ]
+   },
+   {
+    "id": "care",
+    "intro": "每百位老人有 0.8 張住宿照顧床位，含相鄰鄉鎮是 0.9 床；老人住宿機構入住率 98%。",
+    "notes": [
+     "床位只算住宿型，不含居家照顧與日間照顧。"
+    ],
+    "rows": [
+     {
+      "id": "bed",
+      "name": "每百位老人的照顧床位",
+      "value": "0.8 床",
+      "rank": "第 114 少",
+      "rankTitle": "全台 367 個鄉鎮中的名次",
+      "position": 0.309
+     },
+     {
+      "id": "bed_nb",
+      "name": "含鄰近鄉鎮的照顧床位",
+      "value": "0.9 床",
+      "rank": "第 21 少",
+      "rankTitle": "全台 357 個鄉鎮中的名次",
+      "position": 0.057
+     },
+     {
+      "id": "er",
+      "name": "到急救責任醫院的平均距離",
+      "value": "1.8 公里",
+      "rank": "第 33 近",
+      "rankTitle": "全台 368 個鄉鎮中的名次",
+      "position": 0.088
+     },
+     {
+      "id": "cvs",
+      "name": "每萬人便利商店",
+      "value": "10.7 家",
+      "rank": "第 5 多",
+      "rankTitle": "全台 368 個鄉鎮中的名次",
+      "position": 0.988
+     }
+    ]
+   },
+   {
+    "id": "transport",
+    "intro": "100% 的人走得到約每小時一班的公車或火車。",
+    "notes": [
+     "平日、走路約 600 公尺內，所有路線加總單向約 18 班以上。"
+    ],
+    "rows": [
+     {
+      "id": "bus",
+      "name": "住在班次夠多站牌 600 公尺內的人口比例",
+      "value": "100%",
+      "rank": "第 18 高",
+      "rankTitle": "全台 317 個鄉鎮中的名次",
+      "position": 0.945
+     },
+     {
+      "id": "stop",
+      "name": "附近有站牌或車站的人口比例",
+      "value": "100%",
+      "rank": "第 24 高",
+      "rankTitle": "全台 368 個鄉鎮中的名次",
+      "position": 0.936
+     },
+     {
+      "id": "accident_per_km2",
+      "name": "每平方公里道路事故",
+      "value": "155.7 件",
+      "rank": "第 24 高",
+      "rankTitle": "全台 368 個鄉鎮中的名次",
+      "position": 0.936
+     }
+    ]
+   },
+   {
+    "id": "work",
+    "intro": "31,046 家公司，最多的是批發及零售業（39%）；出版、影音及資通訊業的占比是全台平均的 1.9 倍（2,010 家）。",
+    "notes": [
+     "在地工作量＝在這裡工作的人 ÷ 15–64 歲居民。"
+    ],
+    "rows": [
+     {
+      "id": "st_jobs_ratio",
+      "name": "在地工作量",
+      "value": "2.42 倍",
+      "rank": "第 2 高",
+      "rankTitle": "全台 367 個鄉鎮中的名次",
+      "position": 0.996
+     },
+     {
+      "id": "st_prod_per_worker",
+      "name": "每位工作者產值",
+      "value": "499 萬元",
+      "rank": "第 46 高",
+      "rankTitle": "全台 367 個鄉鎮中的名次",
+      "position": 0.876
+     },
+     {
+      "id": "tour_lodging_count",
+      "name": "合法旅宿",
+      "value": "137 家",
+      "rank": "第 23 多",
+      "rankTitle": "全台 368 個鄉鎮中的名次",
+      "position": 0.939
+     }
+    ]
+   },
+   {
+    "id": "housing",
+    "intro": "買 30 坪房子，約要 35.6 年的家戶所得。",
+    "notes": [],
+    "rows": [
+     {
+      "id": "st_pir_std",
+      "name": "30 坪房子要幾年所得",
+      "value": "35.6 年",
+      "rank": "第 4 高",
+      "rankTitle": "全台 364 個鄉鎮中的名次",
+      "position": 0.99
+     },
+     {
+      "id": "inc",
+      "name": "家戶所得中位數",
+      "value": "68 萬元",
+      "rank": "第 8 高",
+      "rankTitle": "全台 368 個鄉鎮中的名次",
+      "position": 0.98
+     },
+     {
+      "id": "price",
+      "name": "成交單價中位數",
+      "value": "80.5 萬元／坪",
+      "rank": "第 5 高",
+      "rankTitle": "全台 288 個鄉鎮中的名次",
+      "position": 0.984
+     }
+    ]
+   },
+   {
+    "id": "hazard",
+    "intro": "森林占 8%，有 10.9% 的土地在淹水潛勢範圍。",
+    "notes": [
+     "土石流只計官方劃設的影響範圍；部分潛勢溪流沒有劃設。"
+    ],
+    "rows": [
+     {
+      "id": "forest",
+      "name": "森林占比",
+      "value": "8%",
+      "rank": "第 143 低",
+      "rankTitle": "全台 352 個鄉鎮中的名次",
+      "position": 0.405
+     },
+     {
+      "id": "flood",
+      "name": "淹水潛勢範圍（650 mm）",
+      "value": "10.9%",
+      "rank": "第 133 高",
+      "rankTitle": "全台 352 個鄉鎮中的名次",
+      "position": 0.624
+     },
+     {
+      "id": "debris",
+      "name": "土石流影響範圍",
+      "value": "0%",
+      "rank": "未劃設影響範圍",
+      "rankTitle": "全台 349 個鄉鎮中，有 183 個鄉鎮同值",
+      "position": 0
+     },
+     {
+      "id": "st_shelter_indoor_per100",
+      "name": "每百人室內避難容量",
+      "value": "1.4 人",
+      "rank": "第 25 少",
+      "rankTitle": "全台 329 個鄉鎮中的名次",
+      "position": 0.074
+     }
+    ]
+   }
+  ],
+  "hi": [
+   [
+    "st_jobs_ratio",
+    "2.42 倍",
+    "第 2 高"
+   ],
+   [
+    "cvs",
+    "10.7 家",
+    "第 5 多"
+   ],
+   [
+    "inc",
+    "68 萬元",
+    "第 8 高"
+   ]
+  ],
+  "lo": [
+   [
+    "st_pir_std",
+    "35.6 年",
+    "第 4 高"
+   ],
+   [
+    "st_shelter_indoor_per100",
+    "1.4 人",
+    "第 25 少"
+   ],
+   [
+    "growth",
+    "-7.5%",
+    "第 131 低"
+   ]
+  ],
+  "sim": [
+   {
+    "code": "63000050",
+    "name": "臺北市 中正區",
+    "pop": "15.0 萬人",
+    "old": "21.7%",
+    "bed": "1.0",
+    "bus": "100%",
+    "pir": "34.1"
+   },
+   {
+    "code": "63000010",
+    "name": "臺北市 松山區",
+    "pop": "19.3 萬人",
+    "old": "23.1%",
+    "bed": "0.5",
+    "bus": "100%",
+    "pir": "34.1"
+   },
+   {
+    "code": "63000020",
+    "name": "臺北市 信義區",
+    "pop": "20.7 萬人",
+    "old": "23.9%",
+    "bed": "0.3",
+    "bus": "100%",
+    "pir": "38.6"
+   }
+  ]
+ },
+ "zh-TW/10008020": {
+  "title": "南投縣 埔里鎮",
+  "lead": "南投縣的鄉村型鄉鎮，戶籍 7.7 萬人，七年來減少 5.9%，合法旅宿 325 家，全台第 11 多。",
+  "sections": [
+   {
+    "id": "population",
+    "intro": "出生減死亡，每年每千人少 6.4 人；遷入減遷出，每年每千人少 2.8 人。",
+    "notes": [],
+    "rows": [
+     {
+      "id": "reg_pop",
+      "name": "戶籍人口",
+      "value": "77,035 人",
+      "rank": "第 96 多",
+      "rankTitle": "全台 368 個鄉鎮中的名次",
+      "position": 0.74
+     },
+     {
+      "id": "growth",
+      "name": "七年人口變化",
+      "value": "-5.9%",
+      "rank": "第 161 低",
+      "rankTitle": "全台 368 個鄉鎮中的名次",
+      "position": 0.436
+     },
+     {
+      "id": "old",
+      "name": "65 歲以上人口比例",
+      "value": "20.8%",
+      "rank": "並列第 157 高",
+      "rankTitle": "全台 368 個鄉鎮中，有 2 個鄉鎮同值",
+      "position": 0.573
+     }
+    ]
+   },
+   {
+    "id": "care",
+    "intro": "每百位老人有 5.1 張住宿照顧床位，含相鄰鄉鎮是 3.2 床；老人住宿機構入住率 63%。",
+    "notes": [
+     "床位只算住宿型，不含居家照顧與日間照顧。"
+    ],
+    "rows": [
+     {
+      "id": "bed",
+      "name": "每百位老人的照顧床位",
+      "value": "5.1 床",
+      "rank": "第 46 多",
+      "rankTitle": "全台 367 個鄉鎮中的名次",
+      "position": 0.876
+     },
+     {
+      "id": "bed_nb",
+      "name": "含鄰近鄉鎮的照顧床位",
+      "value": "3.2 床",
+      "rank": "並列第 134 多",
+      "rankTitle": "全台 357 個鄉鎮中，有 5 個鄉鎮同值",
+      "position": 0.62
+     },
+     {
+      "id": "er",
+      "name": "到急救責任醫院的平均距離",
+      "value": "4.2 公里",
+      "rank": "第 124 近",
+      "rankTitle": "全台 368 個鄉鎮中的名次",
+      "position": 0.336
+     },
+     {
+      "id": "cvs",
+      "name": "每萬人便利商店",
+      "value": "6.4 家",
+      "rank": "第 57 多",
+      "rankTitle": "全台 368 個鄉鎮中的名次",
+      "position": 0.846
+     }
+    ]
+   },
+   {
+    "id": "transport",
+    "intro": "53% 的人走得到約每小時一班的公車或火車；23% 的人附近有站，但班次較少或不明。",
+    "notes": [
+     "平日、走路約 600 公尺內，所有路線加總單向約 18 班以上。",
+     "這個縣市的公車班表可能登錄不全，實際可能更高"
+    ],
+    "rows": [
+     {
+      "id": "bus",
+      "name": "住在班次夠多站牌 600 公尺內的人口比例",
+      "value": "53%",
+      "rank": "第 138 低",
+      "rankTitle": "全台 317 個鄉鎮中的名次",
+      "position": 0.434
+     },
+     {
+      "id": "stop",
+      "name": "附近有站牌或車站的人口比例",
+      "value": "76%",
+      "rank": "第 88 低",
+      "rankTitle": "全台 368 個鄉鎮中的名次",
+      "position": 0.238
+     },
+     {
+      "id": "accident_per_km2",
+      "name": "每平方公里道路事故",
+      "value": "6.5 件",
+      "rank": "第 180 高",
+      "rankTitle": "全台 368 個鄉鎮中的名次",
+      "position": 0.512
+     }
+    ]
+   },
+   {
+    "id": "work",
+    "intro": "738 家公司，最多的是批發及零售業（37%）；農林漁牧業的占比是全台平均的 7.5 倍（22 家）。",
+    "notes": [
+     "在地工作量＝在這裡工作的人 ÷ 15–64 歲居民。"
+    ],
+    "rows": [
+     {
+      "id": "st_jobs_ratio",
+      "name": "在地工作量",
+      "value": "0.30 倍",
+      "rank": "並列第 180 低",
+      "rankTitle": "全台 367 個鄉鎮中，有 2 個鄉鎮同值",
+      "position": 0.49
+     },
+     {
+      "id": "st_prod_per_worker",
+      "name": "每位工作者產值",
+      "value": "161 萬元",
+      "rank": "並列第 77 低",
+      "rankTitle": "全台 367 個鄉鎮中，有 5 個鄉鎮同值",
+      "position": 0.214
+     },
+     {
+      "id": "tour_lodging_count",
+      "name": "合法旅宿",
+      "value": "325 家",
+      "rank": "第 11 多",
+      "rankTitle": "全台 368 個鄉鎮中的名次",
+      "position": 0.971
+     }
+    ]
+   },
+   {
+    "id": "housing",
+    "intro": "買 30 坪房子，約要 16.6 年的家戶所得。",
+    "notes": [],
+    "rows": [
+     {
+      "id": "st_pir_std",
+      "name": "30 坪房子要幾年所得",
+      "value": "16.6 年",
+      "rank": "第 80 高",
+      "rankTitle": "全台 364 個鄉鎮中的名次",
+      "position": 0.782
+     },
+     {
+      "id": "inc",
+      "name": "家戶所得中位數",
+      "value": "40 萬元",
+      "rank": "並列第 63 低",
+      "rankTitle": "全台 368 個鄉鎮中，有 2 個鄉鎮同值",
+      "position": 0.171
+     },
+     {
+      "id": "price",
+      "name": "成交單價中位數",
+      "value": "22.4 萬元／坪",
+      "rank": "第 120 高",
+      "rankTitle": "全台 288 個鄉鎮中的名次",
+      "position": 0.585
+     }
+    ]
+   },
+   {
+    "id": "hazard",
+    "intro": "森林占 53%，有 3.0% 的土地在淹水潛勢範圍。",
+    "notes": [
+     "土石流只計官方劃設的影響範圍；部分潛勢溪流沒有劃設。"
+    ],
+    "rows": [
+     {
+      "id": "forest",
+      "name": "森林占比",
+      "value": "53%",
+      "rank": "第 95 高",
+      "rankTitle": "全台 352 個鄉鎮中的名次",
+      "position": 0.732
+     },
+     {
+      "id": "flood",
+      "name": "淹水潛勢範圍（650 mm）",
+      "value": "3.0%",
+      "rank": "並列第 135 低",
+      "rankTitle": "全台 352 個鄉鎮中，有 2 個鄉鎮同值",
+      "position": 0.384
+     },
+     {
+      "id": "debris",
+      "name": "土石流影響範圍",
+      "value": "1.7%",
+      "rank": "第 2 高",
+      "rankTitle": "全台 349 個鄉鎮中的名次",
+      "position": 0.996
+     },
+     {
+      "id": "st_shelter_indoor_per100",
+      "name": "每百人室內避難容量",
+      "value": "6.3 人",
+      "rank": "第 147 少",
+      "rankTitle": "全台 329 個鄉鎮中的名次",
+      "position": 0.445
+     }
+    ]
+   }
+  ],
+  "hi": [
+   [
+    "tour_lodging_count",
+    "325 家",
+    "第 11 多"
+   ],
+   [
+    "cvs",
+    "6.4 家",
+    "第 57 多"
+   ],
+   [
+    "er",
+    "4.2 公里",
+    "第 124 近"
+   ]
+  ],
+  "lo": [
+   [
+    "inc",
+    "40 萬元",
+    "並列第 63 低"
+   ],
+   [
+    "st_prod_per_worker",
+    "161 萬元",
+    "並列第 77 低"
+   ],
+   [
+    "st_pir_std",
+    "16.6 年",
+    "第 80 高"
+   ]
+  ],
+  "sim": [
+   {
+    "code": "10008040",
+    "name": "南投縣 竹山鎮",
+    "pop": "5.1 萬人",
+    "old": "22.4%",
+    "bed": "7.4",
+    "bus": "64%",
+    "pir": "10.3"
+   },
+   {
+    "code": "65000120",
+    "name": "新北市 瑞芳區",
+    "pop": "3.7 萬人",
+    "old": "21.6%",
+    "bed": "1.4",
+    "bus": "95%",
+    "pir": "9.5"
+   },
+   {
+    "code": "10002070",
+    "name": "宜蘭縣 員山鄉",
+    "pop": "3.2 萬人",
+    "old": "19.0%",
+    "bed": "6.4",
+    "bus": "24%",
+    "pir": "15.3"
+   }
+  ]
+ },
+ "zh-TW/09020060": {
+  "title": "金門縣 烏坵鄉",
+  "lead": "金門縣的鄉村型鄉鎮，戶籍 664 人，七年來減少 13.1%。",
+  "sections": [
+   {
+    "id": "population",
+    "intro": "出生減死亡，每年每千人少 0.9 人；遷入減遷出，每年每千人少 20.1 人。",
+    "notes": [],
+    "rows": [
+     {
+      "id": "reg_pop",
+      "name": "戶籍人口",
+      "value": "664 人",
+      "rank": "第 1 少",
+      "rankTitle": "全台 368 個鄉鎮中的名次",
+      "position": 0.001
+     },
+     {
+      "id": "growth",
+      "name": "七年人口變化",
+      "value": "-13.1%",
+      "rank": "第 22 低",
+      "rankTitle": "全台 368 個鄉鎮中的名次",
+      "position": 0.058
+     },
+     {
+      "id": "old",
+      "name": "65 歲以上人口比例",
+      "value": "11.9%",
+      "rank": "第 13 低",
+      "rankTitle": "全台 368 個鄉鎮中的名次",
+      "position": 0.034
+     }
+    ]
+   },
+   {
+    "id": "care",
+    "intro": "鄉鎮內沒有住宿型照顧機構。",
+    "notes": [
+     "床位只算住宿型，不含居家照顧與日間照顧。"
+    ],
+    "rows": [
+     {
+      "id": "bed",
+      "name": "每百位老人的照顧床位",
+      "value": "0 床",
+      "rank": "99 個鄉鎮相同",
+      "rankTitle": "全台 367 個鄉鎮中，有 99 個鄉鎮同值",
+      "position": 0
+     },
+     {
+      "id": "bed_nb",
+      "name": "含鄰近鄉鎮的照顧床位",
+      "value": null,
+      "rank": null,
+      "rankTitle": null,
+      "position": null
+     },
+     {
+      "id": "er",
+      "name": "到急救責任醫院的平均距離",
+      "value": "121.7 公里",
+      "rank": "第 1 遠",
+      "rankTitle": "全台 368 個鄉鎮中的名次",
+      "position": 0.999
+     },
+     {
+      "id": "cvs",
+      "name": "每萬人便利商店",
+      "value": "0 家",
+      "rank": "3 個鄉鎮相同",
+      "rankTitle": "全台 368 個鄉鎮中，有 3 個鄉鎮同值",
+      "position": 0
+     }
+    ]
+   },
+   {
+    "id": "transport",
+    "intro": "0% 的人走得到約每小時一班的公車或火車。",
+    "notes": [
+     "平日、走路約 600 公尺內，所有路線加總單向約 18 班以上。"
+    ],
+    "rows": [
+     {
+      "id": "bus",
+      "name": "住在班次夠多站牌 600 公尺內的人口比例",
+      "value": "0%",
+      "rank": "13 個鄉鎮相同",
+      "rankTitle": "全台 317 個鄉鎮中，有 13 個鄉鎮同值",
+      "position": 0
+     },
+     {
+      "id": "stop",
+      "name": "附近有站牌或車站的人口比例",
+      "value": "0%",
+      "rank": "5 個鄉鎮相同",
+      "rankTitle": "全台 368 個鄉鎮中，有 5 個鄉鎮同值",
+      "position": 0
+     },
+     {
+      "id": "accident_per_km2",
+      "name": "每平方公里道路事故",
+      "value": "0 件",
+      "rank": "4 個鄉鎮相同",
+      "rankTitle": "全台 368 個鄉鎮中，有 4 個鄉鎮同值",
+      "position": 0
+     }
+    ]
+   },
+   {
+    "id": "work",
+    "intro": null,
+    "notes": [
+     "在地工作量＝在這裡工作的人 ÷ 15–64 歲居民。"
+    ],
+    "rows": [
+     {
+      "id": "st_jobs_ratio",
+      "name": "在地工作量",
+      "value": "0.01 倍",
+      "rank": "第 1 低",
+      "rankTitle": "全台 367 個鄉鎮中的名次",
+      "position": 0.001
+     },
+     {
+      "id": "st_prod_per_worker",
+      "name": "每位工作者產值",
+      "value": "168 萬元",
+      "rank": "並列第 88 低",
+      "rankTitle": "全台 367 個鄉鎮中，有 3 個鄉鎮同值",
+      "position": 0.241
+     },
+     {
+      "id": "tour_lodging_count",
+      "name": "合法旅宿",
+      "value": "0 家",
+      "rank": "19 個鄉鎮相同",
+      "rankTitle": "全台 368 個鄉鎮中，有 19 個鄉鎮同值",
+      "position": 0
+     }
+    ]
+   },
+   {
+    "id": "housing",
+    "intro": "買 30 坪房子，約要 9.4 年的家戶所得（成交太少，房價用全縣的值）。",
+    "notes": [],
+    "rows": [
+     {
+      "id": "st_pir_std",
+      "name": "30 坪房子要幾年所得",
+      "value": "9.4 年",
+      "rank": "第 44 低",
+      "rankTitle": "全台 364 個鄉鎮中的名次",
+      "position": 0.12
+     },
+     {
+      "id": "inc",
+      "name": "家戶所得中位數",
+      "value": "66 萬元",
+      "rank": "第 12 高",
+      "rankTitle": "全台 368 個鄉鎮中的名次",
+      "position": 0.969
+     },
+     {
+      "id": "price",
+      "name": "成交單價中位數",
+      "value": null,
+      "rank": null,
+      "rankTitle": null,
+      "position": null
+     }
+    ]
+   },
+   {
+    "id": "hazard",
+    "intro": "環境與災害：未涵蓋。",
+    "notes": [
+     "土石流只計官方劃設的影響範圍；部分潛勢溪流沒有劃設。"
+    ],
+    "rows": [
+     {
+      "id": "forest",
+      "name": "森林占比",
+      "value": null,
+      "rank": null,
+      "rankTitle": null,
+      "position": null
+     },
+     {
+      "id": "flood",
+      "name": "淹水潛勢範圍（650 mm）",
+      "value": null,
+      "rank": null,
+      "rankTitle": null,
+      "position": null
+     },
+     {
+      "id": "debris",
+      "name": "土石流影響範圍",
+      "value": null,
+      "rank": null,
+      "rankTitle": null,
+      "position": null
+     },
+     {
+      "id": "st_shelter_indoor_per100",
+      "name": "每百人室內避難容量",
+      "value": null,
+      "rank": null,
+      "rankTitle": null,
+      "position": null
+     }
+    ]
+   }
+  ],
+  "hi": [
+   [
+    "inc",
+    "66 萬元",
+    "第 12 高"
+   ],
+   [
+    "st_pir_std",
+    "9.4 年",
+    "第 44 低"
+   ],
+   [
+    "st_prod_per_worker",
+    "168 萬元",
+    "並列第 88 低"
+   ]
+  ],
+  "lo": [
+   [
+    "st_jobs_ratio",
+    "0.01 倍",
+    "第 1 低"
+   ],
+   [
+    "cvs",
+    "0 家",
+    "3 個鄉鎮相同"
+   ],
+   [
+    "bus",
+    "0%",
+    "13 個鄉鎮相同"
+   ]
+  ],
+  "sim": []
+ },
+ "zh-TW/10013280": {
+  "title": "屏東縣 瑪家鄉",
+  "lead": "屏東縣的鄉村型鄉鎮，戶籍 4,316 人，七年來減少 2.7%。",
+  "sections": [
+   {
+    "id": "population",
+    "intro": "出生減死亡，每年每千人少 4.8 人；遷入減遷出，每年每千人多 1.2 人。",
+    "notes": [],
+    "rows": [
+     {
+      "id": "reg_pop",
+      "name": "戶籍人口",
+      "value": "4,316 人",
+      "rank": "第 19 少",
+      "rankTitle": "全台 368 個鄉鎮中的名次",
+      "position": 0.05
+     },
+     {
+      "id": "growth",
+      "name": "七年人口變化",
+      "value": "-2.7%",
+      "rank": "第 130 高",
+      "rankTitle": "全台 368 個鄉鎮中的名次",
+      "position": 0.648
+     },
+     {
+      "id": "old",
+      "name": "65 歲以上人口比例",
+      "value": "13.5%",
+      "rank": "第 24 低",
+      "rankTitle": "全台 368 個鄉鎮中的名次",
+      "position": 0.064
+     }
+    ]
+   },
+   {
+    "id": "care",
+    "intro": "鄉鎮內沒有住宿型照顧機構；把相鄰鄉鎮算進來，每百位老人有 5.6 床。",
+    "notes": [
+     "床位只算住宿型，不含居家照顧與日間照顧。"
+    ],
+    "rows": [
+     {
+      "id": "bed",
+      "name": "每百位老人的照顧床位",
+      "value": "0 床",
+      "rank": "99 個鄉鎮相同",
+      "rankTitle": "全台 367 個鄉鎮中，有 99 個鄉鎮同值",
+      "position": 0
+     },
+     {
+      "id": "bed_nb",
+      "name": "含鄰近鄉鎮的照顧床位",
+      "value": "5.6 床",
+      "rank": "並列第 4 多",
+      "rankTitle": "全台 357 個鄉鎮中，有 2 個鄉鎮同值",
+      "position": 0.989
+     },
+     {
+      "id": "er",
+      "name": "到急救責任醫院的平均距離",
+      "value": "8.6 公里",
+      "rank": "第 110 遠",
+      "rankTitle": "全台 368 個鄉鎮中的名次",
+      "position": 0.702
+     },
+     {
+      "id": "cvs",
+      "name": "每萬人便利商店",
+      "value": "0 家",
+      "rank": "3 個鄉鎮相同",
+      "rankTitle": "全台 368 個鄉鎮中，有 3 個鄉鎮同值",
+      "position": 0
+     }
+    ]
+   },
+   {
+    "id": "transport",
+    "intro": "1% 的人走得到約每小時一班的公車或火車；81% 的人附近有站，但班次較少或不明。",
+    "notes": [
+     "平日、走路約 600 公尺內，所有路線加總單向約 18 班以上。"
+    ],
+    "rows": [
+     {
+      "id": "bus",
+      "name": "住在班次夠多站牌 600 公尺內的人口比例",
+      "value": "1%",
+      "rank": "第 20 低",
+      "rankTitle": "全台 317 個鄉鎮中的名次",
+      "position": 0.062
+     },
+     {
+      "id": "stop",
+      "name": "附近有站牌或車站的人口比例",
+      "value": "82%",
+      "rank": "第 129 低",
+      "rankTitle": "全台 368 個鄉鎮中的名次",
+      "position": 0.349
+     },
+     {
+      "id": "accident_per_km2",
+      "name": "每平方公里道路事故",
+      "value": "0.1 件",
+      "rank": "並列第 26 低",
+      "rankTitle": "全台 368 個鄉鎮中，有 3 個鄉鎮同值",
+      "position": 0.072
+     }
+    ]
+   },
+   {
+    "id": "work",
+    "intro": "3 家公司，最多的是住宿及餐飲業（33%）。",
+    "notes": [
+     "在地工作量＝在這裡工作的人 ÷ 15–64 歲居民。"
+    ],
+    "rows": [
+     {
+      "id": "st_jobs_ratio",
+      "name": "在地工作量",
+      "value": "0.08 倍",
+      "rank": "第 20 低",
+      "rankTitle": "全台 367 個鄉鎮中的名次",
+      "position": 0.053
+     },
+     {
+      "id": "st_prod_per_worker",
+      "name": "每位工作者產值",
+      "value": "89 萬元",
+      "rank": "並列第 12 低",
+      "rankTitle": "全台 367 個鄉鎮中，有 2 個鄉鎮同值",
+      "position": 0.033
+     },
+     {
+      "id": "tour_lodging_count",
+      "name": "合法旅宿",
+      "value": "1 家",
+      "rank": "並列第 20 少",
+      "rankTitle": "全台 368 個鄉鎮中，有 30 個鄉鎮同值",
+      "position": 0.092
+     }
+    ]
+   },
+   {
+    "id": "housing",
+    "intro": "買 30 坪房子，約要 11.7 年的家戶所得（成交太少，房價用全縣的值）。",
+    "notes": [],
+    "rows": [
+     {
+      "id": "st_pir_std",
+      "name": "30 坪房子要幾年所得",
+      "value": "11.7 年",
+      "rank": "第 100 低",
+      "rankTitle": "全台 364 個鄉鎮中的名次",
+      "position": 0.273
+     },
+     {
+      "id": "inc",
+      "name": "家戶所得中位數",
+      "value": "46 萬元",
+      "rank": "並列第 163 高",
+      "rankTitle": "全台 368 個鄉鎮中，有 8 個鄉鎮同值",
+      "position": 0.549
+     },
+     {
+      "id": "price",
+      "name": "成交單價中位數",
+      "value": null,
+      "rank": null,
+      "rankTitle": null,
+      "position": null
+     }
+    ]
+   },
+   {
+    "id": "hazard",
+    "intro": "森林占 86%，有 0% 的土地在淹水潛勢範圍。",
+    "notes": [
+     "土石流只計官方劃設的影響範圍；部分潛勢溪流沒有劃設。"
+    ],
+    "rows": [
+     {
+      "id": "forest",
+      "name": "森林占比",
+      "value": "86%",
+      "rank": "第 22 高",
+      "rankTitle": "全台 352 個鄉鎮中的名次",
+      "position": 0.939
+     },
+     {
+      "id": "flood",
+      "name": "淹水潛勢範圍（650 mm）",
+      "value": "0%",
+      "rank": "沒有淹水潛勢範圍",
+      "rankTitle": "全台 352 個鄉鎮中，有 31 個鄉鎮同值",
+      "position": 0
+     },
+     {
+      "id": "debris",
+      "name": "土石流影響範圍",
+      "value": "0.2%",
+      "rank": "並列第 66 高",
+      "rankTitle": "全台 349 個鄉鎮中，有 5 個鄉鎮同值",
+      "position": 0.807
+     },
+     {
+      "id": "st_shelter_indoor_per100",
+      "name": "每百人室內避難容量",
+      "value": "6.9 人",
+      "rank": "第 164 多",
+      "rankTitle": "全台 329 個鄉鎮中的名次",
+      "position": 0.503
+     }
+    ]
+   }
+  ],
+  "hi": [
+   [
+    "st_pir_std",
+    "11.7 年",
+    "第 100 低"
+   ],
+   [
+    "growth",
+    "-2.7%",
+    "第 130 高"
+   ],
+   [
+    "inc",
+    "46 萬元",
+    "並列第 163 高"
+   ]
+  ],
+  "lo": [
+   [
+    "cvs",
+    "0 家",
+    "3 個鄉鎮相同"
+   ],
+   [
+    "st_prod_per_worker",
+    "89 萬元",
+    "並列第 12 低"
+   ],
+   [
+    "st_jobs_ratio",
+    "0.08 倍",
+    "第 20 低"
+   ]
+  ],
+  "sim": [
+   {
+    "code": "10013310",
+    "name": "屏東縣 春日鄉",
+    "pop": "4,874 人",
+    "old": "14.4%",
+    "bed": "4.2",
+    "bus": null,
+    "pir": "12.5"
+   },
+   {
+    "code": "10013300",
+    "name": "屏東縣 來義鄉",
+    "pop": "7,390 人",
+    "old": "13.8%",
+    "bed": "0.0",
+    "bus": null,
+    "pir": "12.8"
+   },
+   {
+    "code": "10013320",
+    "name": "屏東縣 獅子鄉",
+    "pop": "4,777 人",
+    "old": "15.9%",
+    "bed": "0.0",
+    "bus": null,
+    "pir": "12.1"
+   }
+  ]
+ },
+ "zh-TW/10014060": {
+  "title": "臺東縣 池上鄉",
+  "lead": "臺東縣的鄉村型鄉鎮，戶籍 7,858 人，七年來減少 8.2%，室內避難空間每百人可收容 25.1 人，全台第 28 多。",
+  "sections": [
+   {
+    "id": "population",
+    "intro": "出生減死亡，每年每千人少 7.7 人；遷入減遷出，每年每千人少 6.1 人。",
+    "notes": [],
+    "rows": [
+     {
+      "id": "reg_pop",
+      "name": "戶籍人口",
+      "value": "7,858 人",
+      "rank": "第 52 少",
+      "rankTitle": "全台 368 個鄉鎮中的名次",
+      "position": 0.14
+     },
+     {
+      "id": "growth",
+      "name": "七年人口變化",
+      "value": "-8.2%",
+      "rank": "第 119 低",
+      "rankTitle": "全台 368 個鄉鎮中的名次",
+      "position": 0.322
+     },
+     {
+      "id": "old",
+      "name": "65 歲以上人口比例",
+      "value": "24.8%",
+      "rank": "第 55 高",
+      "rankTitle": "全台 368 個鄉鎮中的名次",
+      "position": 0.852
+     }
+    ]
+   },
+   {
+    "id": "care",
+    "intro": "鄉鎮內沒有住宿型照顧機構；把相鄰鄉鎮算進來，每百位老人有 1.5 床。",
+    "notes": [
+     "床位只算住宿型，不含居家照顧與日間照顧。"
+    ],
+    "rows": [
+     {
+      "id": "bed",
+      "name": "每百位老人的照顧床位",
+      "value": "0 床",
+      "rank": "99 個鄉鎮相同",
+      "rankTitle": "全台 367 個鄉鎮中，有 99 個鄉鎮同值",
+      "position": 0
+     },
+     {
+      "id": "bed_nb",
+      "name": "含鄰近鄉鎮的照顧床位",
+      "value": "1.5 床",
+      "rank": "並列第 55 少",
+      "rankTitle": "全台 357 個鄉鎮中，有 2 個鄉鎮同值",
+      "position": 0.154
+     },
+     {
+      "id": "er",
+      "name": "到急救責任醫院的平均距離",
+      "value": "7.5 公里",
+      "rank": "第 133 遠",
+      "rankTitle": "全台 368 個鄉鎮中的名次",
+      "position": 0.64
+     },
+     {
+      "id": "cvs",
+      "name": "每萬人便利商店",
+      "value": "6.4 家",
+      "rank": "第 55 多",
+      "rankTitle": "全台 368 個鄉鎮中的名次",
+      "position": 0.852
+     }
+    ]
+   },
+   {
+    "id": "transport",
+    "intro": "33% 的人走得到約每小時一班的公車或火車；36% 的人附近有站，但班次較少或不明。",
+    "notes": [
+     "平日、走路約 600 公尺內，所有路線加總單向約 18 班以上。",
+     "這個縣市的公車班表可能登錄不全，實際可能更高"
+    ],
+    "rows": [
+     {
+      "id": "bus",
+      "name": "住在班次夠多站牌 600 公尺內的人口比例",
+      "value": "33%",
+      "rank": "第 71 低",
+      "rankTitle": "全台 317 個鄉鎮中的名次",
+      "position": 0.222
+     },
+     {
+      "id": "stop",
+      "name": "附近有站牌或車站的人口比例",
+      "value": "69%",
+      "rank": "第 60 低",
+      "rankTitle": "全台 368 個鄉鎮中的名次",
+      "position": 0.162
+     },
+     {
+      "id": "accident_per_km2",
+      "name": "每平方公里道路事故",
+      "value": "1.0 件",
+      "rank": "第 78 低",
+      "rankTitle": "全台 368 個鄉鎮中的名次",
+      "position": 0.211
+     }
+    ]
+   },
+   {
+    "id": "work",
+    "intro": "39 家公司，最多的是批發及零售業（31%）。",
+    "notes": [
+     "在地工作量＝在這裡工作的人 ÷ 15–64 歲居民。"
+    ],
+    "rows": [
+     {
+      "id": "st_jobs_ratio",
+      "name": "在地工作量",
+      "value": "0.26 倍",
+      "rank": "第 160 低",
+      "rankTitle": "全台 367 個鄉鎮中的名次",
+      "position": 0.435
+     },
+     {
+      "id": "st_prod_per_worker",
+      "name": "每位工作者產值",
+      "value": "174 萬元",
+      "rank": "第 97 低",
+      "rankTitle": "全台 367 個鄉鎮中的名次",
+      "position": 0.263
+     },
+     {
+      "id": "tour_lodging_count",
+      "name": "合法旅宿",
+      "value": "99 家",
+      "rank": "第 32 多",
+      "rankTitle": "全台 368 個鄉鎮中的名次",
+      "position": 0.914
+     }
+    ]
+   },
+   {
+    "id": "housing",
+    "intro": "買 30 坪房子，約要 15.2 年的家戶所得（成交太少，房價用全縣的值）。",
+    "notes": [],
+    "rows": [
+     {
+      "id": "st_pir_std",
+      "name": "30 坪房子要幾年所得",
+      "value": "15.2 年",
+      "rank": "並列第 131 高",
+      "rankTitle": "全台 364 個鄉鎮中，有 2 個鄉鎮同值",
+      "position": 0.64
+     },
+     {
+      "id": "inc",
+      "name": "家戶所得中位數",
+      "value": "39 萬元",
+      "rank": "並列第 22 低",
+      "rankTitle": "全台 368 個鄉鎮中，有 2 個鄉鎮同值",
+      "position": 0.06
+     },
+     {
+      "id": "price",
+      "name": "成交單價中位數",
+      "value": null,
+      "rank": null,
+      "rankTitle": null,
+      "position": null
+     }
+    ]
+   },
+   {
+    "id": "hazard",
+    "intro": "森林占 52%，有 3.2% 的土地在淹水潛勢範圍。",
+    "notes": [
+     "土石流只計官方劃設的影響範圍；部分潛勢溪流沒有劃設。"
+    ],
+    "rows": [
+     {
+      "id": "forest",
+      "name": "森林占比",
+      "value": "52%",
+      "rank": "第 103 高",
+      "rankTitle": "全台 352 個鄉鎮中的名次",
+      "position": 0.709
+     },
+     {
+      "id": "flood",
+      "name": "淹水潛勢範圍（650 mm）",
+      "value": "3.2%",
+      "rank": "第 137 低",
+      "rankTitle": "全台 352 個鄉鎮中的名次",
+      "position": 0.388
+     },
+     {
+      "id": "debris",
+      "name": "土石流影響範圍",
+      "value": "0.1%",
+      "rank": "並列第 139 高",
+      "rankTitle": "全台 349 個鄉鎮中，有 7 個鄉鎮同值",
+      "position": 0.595
+     },
+     {
+      "id": "st_shelter_indoor_per100",
+      "name": "每百人室內避難容量",
+      "value": "25.1 人",
+      "rank": "第 28 多",
+      "rankTitle": "全台 329 個鄉鎮中的名次",
+      "position": 0.916
+     }
+    ]
+   }
+  ],
+  "hi": [
+   [
+    "st_shelter_indoor_per100",
+    "25.1 人",
+    "第 28 多"
+   ],
+   [
+    "tour_lodging_count",
+    "99 家",
+    "第 32 多"
+   ],
+   [
+    "cvs",
+    "6.4 家",
+    "第 55 多"
+   ]
+  ],
+  "lo": [
+   [
+    "inc",
+    "39 萬元",
+    "並列第 22 低"
+   ],
+   [
+    "bus",
+    "33%",
+    "第 71 低"
+   ],
+   [
+    "st_prod_per_worker",
+    "174 萬元",
+    "第 97 低"
+   ]
+  ],
+  "sim": [
+   {
+    "code": "10015090",
+    "name": "花蓮縣 瑞穗鄉",
+    "pop": "1.1 萬人",
+    "old": "26.0%",
+    "bed": "0.0",
+    "bus": "36%",
+    "pir": "9.0"
+   },
+   {
+    "code": "10014050",
+    "name": "臺東縣 鹿野鄉",
+    "pop": "7,193 人",
+    "old": "24.2%",
+    "bed": "0.0",
+    "bus": "24%",
+    "pir": "15.0"
+   },
+   {
+    "code": "10010160",
+    "name": "嘉義縣 番路鄉",
+    "pop": "1.1 萬人",
+    "old": "23.8%",
+    "bed": "3.2",
+    "bus": "15%",
+    "pir": "12.9"
+   }
+  ]
+ },
+ "en/63000040": {
+  "title": "Zhongshan District, 臺北市",
+  "lead": "Urban township in 臺北市: 216,346 registered residents, down 7.5% since 2018, median sale price about NT$805k per ping, no. 5 nationwide.",
+  "sections": [
+   {
+    "id": "population",
+    "intro": "Births minus deaths subtract 1.5 per 1,000 residents a year; moves in minus moves out subtract 9.3 per 1,000 a year.",
+    "notes": [],
+    "rows": [
+     {
+      "id": "reg_pop",
+      "name": "Registered population",
+      "value": "216,346 people",
+      "rank": "22nd most",
+      "rankTitle": "Rank among 368 townships",
+      "position": 0.942
+     },
+     {
+      "id": "growth",
+      "name": "Pop. change 2018–25",
+      "value": "-7.5%",
+      "rank": "131st lowest",
+      "rankTitle": "Rank among 368 townships",
+      "position": 0.355
+     },
+     {
+      "id": "old",
+      "name": "Share aged 65+",
+      "value": "23.1%",
+      "rank": "Tied 101st highest",
+      "rankTitle": "2 of 368 townships share this value",
+      "position": 0.726
+     }
+    ]
+   },
+   {
+    "id": "care",
+    "intro": "0.8 residential care beds per 100 residents aged 65+, or 0.9 counting adjacent townships; occupancy of elderly welfare facilities is 98%.",
+    "notes": [
+     "Only residential beds are counted, not home care or day care."
+    ],
+    "rows": [
+     {
+      "id": "bed",
+      "name": "Care beds per 100 residents aged 65+",
+      "value": "0.8 beds",
+      "rank": "114th fewest",
+      "rankTitle": "Rank among 367 townships",
+      "position": 0.309
+     },
+     {
+      "id": "bed_nb",
+      "name": "Care beds per 100 residents aged 65+ (incl. adjacent townships)",
+      "value": "0.9 beds",
+      "rank": "21st fewest",
+      "rankTitle": "Rank among 357 townships",
+      "position": 0.057
+     },
+     {
+      "id": "er",
+      "name": "Distance to nearest emergency hospital",
+      "value": "1.8 km",
+      "rank": "33rd nearest",
+      "rankTitle": "Rank among 368 townships",
+      "position": 0.088
+     },
+     {
+      "id": "cvs",
+      "name": "Convenience stores per 10,000 residents",
+      "value": "10.7 places",
+      "rank": "5th most",
+      "rankTitle": "Rank among 368 townships",
+      "position": 0.988
+     }
+    ]
+   },
+   {
+    "id": "transport",
+    "intro": "100% of residents can walk to a bus or train that runs about hourly.",
+    "notes": [
+     "Weekdays, within about 600 m on foot, all routes added together, about 18 or more departures per direction."
+    ],
+    "rows": [
+     {
+      "id": "bus",
+      "name": "Population with frequent public transport within 600 m",
+      "value": "100%",
+      "rank": "18th highest",
+      "rankTitle": "Rank among 317 townships",
+      "position": 0.945
+     },
+     {
+      "id": "stop",
+      "name": "Population with any stop or station within 600 m",
+      "value": "100%",
+      "rank": "24th highest",
+      "rankTitle": "Rank among 368 townships",
+      "position": 0.936
+     },
+     {
+      "id": "accident_per_km2",
+      "name": "Road accidents per km²",
+      "value": "155.7 cases",
+      "rank": "24th highest",
+      "rankTitle": "Rank among 368 townships",
+      "position": 0.936
+     }
+    ]
+   },
+   {
+    "id": "work",
+    "intro": "31,046 registered companies, mostly 批發及零售業 (39%); 出版、影音及資通訊業 is 1.9× the national share (2,010 companies).",
+    "notes": [
+     "Local jobs = people working here ÷ residents aged 15–64."
+    ],
+    "rows": [
+     {
+      "id": "st_jobs_ratio",
+      "name": "Local jobs per working-age resident",
+      "value": "2.42 ×",
+      "rank": "2nd highest",
+      "rankTitle": "Rank among 367 townships",
+      "position": 0.996
+     },
+     {
+      "id": "st_prod_per_worker",
+      "name": "Output per employed person",
+      "value": "NT$5.0M",
+      "rank": "46th highest",
+      "rankTitle": "Rank among 367 townships",
+      "position": 0.876
+     },
+     {
+      "id": "tour_lodging_count",
+      "name": "Licensed lodgings",
+      "value": "137 places",
+      "rank": "23rd most",
+      "rankTitle": "Rank among 368 townships",
+      "position": 0.939
+     }
+    ]
+   },
+   {
+    "id": "housing",
+    "intro": "A 30-ping home costs about 35.6 years of household income.",
+    "notes": [],
+    "rows": [
+     {
+      "id": "st_pir_std",
+      "name": "Years of income for a 30-ping home",
+      "value": "35.6 yrs",
+      "rank": "4th highest",
+      "rankTitle": "Rank among 364 townships",
+      "position": 0.99
+     },
+     {
+      "id": "inc",
+      "name": "Median declared income",
+      "value": "NT$679k",
+      "rank": "8th highest",
+      "rankTitle": "Rank among 368 townships",
+      "position": 0.98
+     },
+     {
+      "id": "price",
+      "name": "Median sale price per ping",
+      "value": "NT$805k/ping",
+      "rank": "5th highest",
+      "rankTitle": "Rank among 288 townships",
+      "position": 0.984
+     }
+    ]
+   },
+   {
+    "id": "hazard",
+    "intro": "Forest covers 8% and 10.9% of the land is in the flood-prone zone.",
+    "notes": [
+     "Debris flow counts only officially mapped impact areas; some designated debris-flow streams have none mapped."
+    ],
+    "rows": [
+     {
+      "id": "forest",
+      "name": "Forest share",
+      "value": "8%",
+      "rank": "143rd lowest",
+      "rankTitle": "Rank among 352 townships",
+      "position": 0.405
+     },
+     {
+      "id": "flood",
+      "name": "Flood-prone area (650 mm)",
+      "value": "10.9%",
+      "rank": "133rd highest",
+      "rankTitle": "Rank among 352 townships",
+      "position": 0.624
+     },
+     {
+      "id": "debris",
+      "name": "Debris-flow impact area",
+      "value": "0%",
+      "rank": "None mapped",
+      "rankTitle": "183 of 349 townships share this value",
+      "position": 0
+     },
+     {
+      "id": "st_shelter_indoor_per100",
+      "name": "Indoor shelter capacity per 100 residents",
+      "value": "1.4 people",
+      "rank": "25th fewest",
+      "rankTitle": "Rank among 329 townships",
+      "position": 0.074
+     }
+    ]
+   }
+  ],
+  "hi": [
+   [
+    "st_jobs_ratio",
+    "2.42 ×",
+    "2nd highest"
+   ],
+   [
+    "cvs",
+    "10.7 places",
+    "5th most"
+   ],
+   [
+    "inc",
+    "NT$679k",
+    "8th highest"
+   ]
+  ],
+  "lo": [
+   [
+    "st_pir_std",
+    "35.6 yrs",
+    "4th highest"
+   ],
+   [
+    "st_shelter_indoor_per100",
+    "1.4 people",
+    "25th fewest"
+   ],
+   [
+    "growth",
+    "-7.5%",
+    "131st lowest"
+   ]
+  ],
+  "sim": [
+   {
+    "code": "63000050",
+    "name": "Zhongzheng District, 臺北市",
+    "pop": "150,155",
+    "old": "21.7%",
+    "bed": "1.0",
+    "bus": "100%",
+    "pir": "34.1"
+   },
+   {
+    "code": "63000010",
+    "name": "Songshan District, 臺北市",
+    "pop": "193,399",
+    "old": "23.1%",
+    "bed": "0.5",
+    "bus": "100%",
+    "pir": "34.1"
+   },
+   {
+    "code": "63000020",
+    "name": "Xinyi District, 臺北市",
+    "pop": "206,759",
+    "old": "23.9%",
+    "bed": "0.3",
+    "bus": "100%",
+    "pir": "38.6"
+   }
+  ]
+ },
+ "en/10008020": {
+  "title": "Puli Township, 南投縣",
+  "lead": "Rural township in 南投縣: 77,035 registered residents, down 5.9% since 2018, 325 licensed lodgings, no. 11 nationwide.",
+  "sections": [
+   {
+    "id": "population",
+    "intro": "Births minus deaths subtract 6.4 per 1,000 residents a year; moves in minus moves out subtract 2.8 per 1,000 a year.",
+    "notes": [],
+    "rows": [
+     {
+      "id": "reg_pop",
+      "name": "Registered population",
+      "value": "77,035 people",
+      "rank": "96th most",
+      "rankTitle": "Rank among 368 townships",
+      "position": 0.74
+     },
+     {
+      "id": "growth",
+      "name": "Pop. change 2018–25",
+      "value": "-5.9%",
+      "rank": "161st lowest",
+      "rankTitle": "Rank among 368 townships",
+      "position": 0.436
+     },
+     {
+      "id": "old",
+      "name": "Share aged 65+",
+      "value": "20.8%",
+      "rank": "Tied 157th highest",
+      "rankTitle": "2 of 368 townships share this value",
+      "position": 0.573
+     }
+    ]
+   },
+   {
+    "id": "care",
+    "intro": "5.1 residential care beds per 100 residents aged 65+, or 3.2 counting adjacent townships; occupancy of elderly welfare facilities is 63%.",
+    "notes": [
+     "Only residential beds are counted, not home care or day care."
+    ],
+    "rows": [
+     {
+      "id": "bed",
+      "name": "Care beds per 100 residents aged 65+",
+      "value": "5.1 beds",
+      "rank": "46th most",
+      "rankTitle": "Rank among 367 townships",
+      "position": 0.876
+     },
+     {
+      "id": "bed_nb",
+      "name": "Care beds per 100 residents aged 65+ (incl. adjacent townships)",
+      "value": "3.2 beds",
+      "rank": "Tied 134th most",
+      "rankTitle": "5 of 357 townships share this value",
+      "position": 0.62
+     },
+     {
+      "id": "er",
+      "name": "Distance to nearest emergency hospital",
+      "value": "4.2 km",
+      "rank": "124th nearest",
+      "rankTitle": "Rank among 368 townships",
+      "position": 0.336
+     },
+     {
+      "id": "cvs",
+      "name": "Convenience stores per 10,000 residents",
+      "value": "6.4 places",
+      "rank": "57th most",
+      "rankTitle": "Rank among 368 townships",
+      "position": 0.846
+     }
+    ]
+   },
+   {
+    "id": "transport",
+    "intro": "53% of residents can walk to a bus or train that runs about hourly; another 23% live near a stop with fewer or unknown departures.",
+    "notes": [
+     "Weekdays, within about 600 m on foot, all routes added together, about 18 or more departures per direction.",
+     "Bus timetables for this county may be incomplete, so the real figure may be higher"
+    ],
+    "rows": [
+     {
+      "id": "bus",
+      "name": "Population with frequent public transport within 600 m",
+      "value": "53%",
+      "rank": "138th lowest",
+      "rankTitle": "Rank among 317 townships",
+      "position": 0.434
+     },
+     {
+      "id": "stop",
+      "name": "Population with any stop or station within 600 m",
+      "value": "76%",
+      "rank": "88th lowest",
+      "rankTitle": "Rank among 368 townships",
+      "position": 0.238
+     },
+     {
+      "id": "accident_per_km2",
+      "name": "Road accidents per km²",
+      "value": "6.5 cases",
+      "rank": "180th highest",
+      "rankTitle": "Rank among 368 townships",
+      "position": 0.512
+     }
+    ]
+   },
+   {
+    "id": "work",
+    "intro": "738 registered companies, mostly 批發及零售業 (37%); 農林漁牧業 is 7.5× the national share (22 companies).",
+    "notes": [
+     "Local jobs = people working here ÷ residents aged 15–64."
+    ],
+    "rows": [
+     {
+      "id": "st_jobs_ratio",
+      "name": "Local jobs per working-age resident",
+      "value": "0.30 ×",
+      "rank": "Tied 180th lowest",
+      "rankTitle": "2 of 367 townships share this value",
+      "position": 0.49
+     },
+     {
+      "id": "st_prod_per_worker",
+      "name": "Output per employed person",
+      "value": "NT$1.6M",
+      "rank": "Tied 77th lowest",
+      "rankTitle": "5 of 367 townships share this value",
+      "position": 0.214
+     },
+     {
+      "id": "tour_lodging_count",
+      "name": "Licensed lodgings",
+      "value": "325 places",
+      "rank": "11th most",
+      "rankTitle": "Rank among 368 townships",
+      "position": 0.971
+     }
+    ]
+   },
+   {
+    "id": "housing",
+    "intro": "A 30-ping home costs about 16.6 years of household income.",
+    "notes": [],
+    "rows": [
+     {
+      "id": "st_pir_std",
+      "name": "Years of income for a 30-ping home",
+      "value": "16.6 yrs",
+      "rank": "80th highest",
+      "rankTitle": "Rank among 364 townships",
+      "position": 0.782
+     },
+     {
+      "id": "inc",
+      "name": "Median declared income",
+      "value": "NT$404k",
+      "rank": "Tied 63rd lowest",
+      "rankTitle": "2 of 368 townships share this value",
+      "position": 0.171
+     },
+     {
+      "id": "price",
+      "name": "Median sale price per ping",
+      "value": "NT$224k/ping",
+      "rank": "120th highest",
+      "rankTitle": "Rank among 288 townships",
+      "position": 0.585
+     }
+    ]
+   },
+   {
+    "id": "hazard",
+    "intro": "Forest covers 53% and 3.0% of the land is in the flood-prone zone.",
+    "notes": [
+     "Debris flow counts only officially mapped impact areas; some designated debris-flow streams have none mapped."
+    ],
+    "rows": [
+     {
+      "id": "forest",
+      "name": "Forest share",
+      "value": "53%",
+      "rank": "95th highest",
+      "rankTitle": "Rank among 352 townships",
+      "position": 0.732
+     },
+     {
+      "id": "flood",
+      "name": "Flood-prone area (650 mm)",
+      "value": "3.0%",
+      "rank": "Tied 135th lowest",
+      "rankTitle": "2 of 352 townships share this value",
+      "position": 0.384
+     },
+     {
+      "id": "debris",
+      "name": "Debris-flow impact area",
+      "value": "1.7%",
+      "rank": "2nd highest",
+      "rankTitle": "Rank among 349 townships",
+      "position": 0.996
+     },
+     {
+      "id": "st_shelter_indoor_per100",
+      "name": "Indoor shelter capacity per 100 residents",
+      "value": "6.3 people",
+      "rank": "147th fewest",
+      "rankTitle": "Rank among 329 townships",
+      "position": 0.445
+     }
+    ]
+   }
+  ],
+  "hi": [
+   [
+    "tour_lodging_count",
+    "325 places",
+    "11th most"
+   ],
+   [
+    "cvs",
+    "6.4 places",
+    "57th most"
+   ],
+   [
+    "er",
+    "4.2 km",
+    "124th nearest"
+   ]
+  ],
+  "lo": [
+   [
+    "inc",
+    "NT$404k",
+    "Tied 63rd lowest"
+   ],
+   [
+    "st_prod_per_worker",
+    "NT$1.6M",
+    "Tied 77th lowest"
+   ],
+   [
+    "st_pir_std",
+    "16.6 yrs",
+    "80th highest"
+   ]
+  ],
+  "sim": [
+   {
+    "code": "10008040",
+    "name": "Zhushan Township, 南投縣",
+    "pop": "51,450",
+    "old": "22.4%",
+    "bed": "7.4",
+    "bus": "64%",
+    "pir": "10.3"
+   },
+   {
+    "code": "65000120",
+    "name": "Ruifang District, 新北市",
+    "pop": "37,197",
+    "old": "21.6%",
+    "bed": "1.4",
+    "bus": "95%",
+    "pir": "9.5"
+   },
+   {
+    "code": "10002070",
+    "name": "Yuanshan Township, 宜蘭縣",
+    "pop": "32,138",
+    "old": "19.0%",
+    "bed": "6.4",
+    "bus": "24%",
+    "pir": "15.3"
+   }
+  ]
+ },
+ "en/09020060": {
+  "title": "Wuqiu Township, 金門縣",
+  "lead": "Rural township in 金門縣: 664 registered residents, down 13.1% since 2018.",
+  "sections": [
+   {
+    "id": "population",
+    "intro": "Births minus deaths subtract 0.9 per 1,000 residents a year; moves in minus moves out subtract 20.1 per 1,000 a year.",
+    "notes": [],
+    "rows": [
+     {
+      "id": "reg_pop",
+      "name": "Registered population",
+      "value": "664 people",
+      "rank": "1st fewest",
+      "rankTitle": "Rank among 368 townships",
+      "position": 0.001
+     },
+     {
+      "id": "growth",
+      "name": "Pop. change 2018–25",
+      "value": "-13.1%",
+      "rank": "22nd lowest",
+      "rankTitle": "Rank among 368 townships",
+      "position": 0.058
+     },
+     {
+      "id": "old",
+      "name": "Share aged 65+",
+      "value": "11.9%",
+      "rank": "13th lowest",
+      "rankTitle": "Rank among 368 townships",
+      "position": 0.034
+     }
+    ]
+   },
+   {
+    "id": "care",
+    "intro": "There is no residential care facility in the township.",
+    "notes": [
+     "Only residential beds are counted, not home care or day care."
+    ],
+    "rows": [
+     {
+      "id": "bed",
+      "name": "Care beds per 100 residents aged 65+",
+      "value": "0 beds",
+      "rank": "Shared by 99",
+      "rankTitle": "99 of 367 townships share this value",
+      "position": 0
+     },
+     {
+      "id": "bed_nb",
+      "name": "Care beds per 100 residents aged 65+ (incl. adjacent townships)",
+      "value": null,
+      "rank": null,
+      "rankTitle": null,
+      "position": null
+     },
+     {
+      "id": "er",
+      "name": "Distance to nearest emergency hospital",
+      "value": "121.7 km",
+      "rank": "1st farthest",
+      "rankTitle": "Rank among 368 townships",
+      "position": 0.999
+     },
+     {
+      "id": "cvs",
+      "name": "Convenience stores per 10,000 residents",
+      "value": "0 places",
+      "rank": "Shared by 3",
+      "rankTitle": "3 of 368 townships share this value",
+      "position": 0
+     }
+    ]
+   },
+   {
+    "id": "transport",
+    "intro": "0% of residents can walk to a bus or train that runs about hourly.",
+    "notes": [
+     "Weekdays, within about 600 m on foot, all routes added together, about 18 or more departures per direction."
+    ],
+    "rows": [
+     {
+      "id": "bus",
+      "name": "Population with frequent public transport within 600 m",
+      "value": "0%",
+      "rank": "Shared by 13",
+      "rankTitle": "13 of 317 townships share this value",
+      "position": 0
+     },
+     {
+      "id": "stop",
+      "name": "Population with any stop or station within 600 m",
+      "value": "0%",
+      "rank": "Shared by 5",
+      "rankTitle": "5 of 368 townships share this value",
+      "position": 0
+     },
+     {
+      "id": "accident_per_km2",
+      "name": "Road accidents per km²",
+      "value": "0 cases",
+      "rank": "Shared by 4",
+      "rankTitle": "4 of 368 townships share this value",
+      "position": 0
+     }
+    ]
+   },
+   {
+    "id": "work",
+    "intro": null,
+    "notes": [
+     "Local jobs = people working here ÷ residents aged 15–64."
+    ],
+    "rows": [
+     {
+      "id": "st_jobs_ratio",
+      "name": "Local jobs per working-age resident",
+      "value": "0.01 ×",
+      "rank": "1st lowest",
+      "rankTitle": "Rank among 367 townships",
+      "position": 0.001
+     },
+     {
+      "id": "st_prod_per_worker",
+      "name": "Output per employed person",
+      "value": "NT$1.7M",
+      "rank": "Tied 88th lowest",
+      "rankTitle": "3 of 367 townships share this value",
+      "position": 0.241
+     },
+     {
+      "id": "tour_lodging_count",
+      "name": "Licensed lodgings",
+      "value": "0 places",
+      "rank": "Shared by 19",
+      "rankTitle": "19 of 368 townships share this value",
+      "position": 0
+     }
+    ]
+   },
+   {
+    "id": "housing",
+    "intro": "A 30-ping home costs about 9.4 years of household income (too few sales here, so the county-wide price is used).",
+    "notes": [],
+    "rows": [
+     {
+      "id": "st_pir_std",
+      "name": "Years of income for a 30-ping home",
+      "value": "9.4 yrs",
+      "rank": "44th lowest",
+      "rankTitle": "Rank among 364 townships",
+      "position": 0.12
+     },
+     {
+      "id": "inc",
+      "name": "Median declared income",
+      "value": "NT$658k",
+      "rank": "12th highest",
+      "rankTitle": "Rank among 368 townships",
+      "position": 0.969
+     },
+     {
+      "id": "price",
+      "name": "Median sale price per ping",
+      "value": null,
+      "rank": null,
+      "rankTitle": null,
+      "position": null
+     }
+    ]
+   },
+   {
+    "id": "hazard",
+    "intro": "Environment and hazards: not covered.",
+    "notes": [
+     "Debris flow counts only officially mapped impact areas; some designated debris-flow streams have none mapped."
+    ],
+    "rows": [
+     {
+      "id": "forest",
+      "name": "Forest share",
+      "value": null,
+      "rank": null,
+      "rankTitle": null,
+      "position": null
+     },
+     {
+      "id": "flood",
+      "name": "Flood-prone area (650 mm)",
+      "value": null,
+      "rank": null,
+      "rankTitle": null,
+      "position": null
+     },
+     {
+      "id": "debris",
+      "name": "Debris-flow impact area",
+      "value": null,
+      "rank": null,
+      "rankTitle": null,
+      "position": null
+     },
+     {
+      "id": "st_shelter_indoor_per100",
+      "name": "Indoor shelter capacity per 100 residents",
+      "value": null,
+      "rank": null,
+      "rankTitle": null,
+      "position": null
+     }
+    ]
+   }
+  ],
+  "hi": [
+   [
+    "inc",
+    "NT$658k",
+    "12th highest"
+   ],
+   [
+    "st_pir_std",
+    "9.4 yrs",
+    "44th lowest"
+   ],
+   [
+    "st_prod_per_worker",
+    "NT$1.7M",
+    "Tied 88th lowest"
+   ]
+  ],
+  "lo": [
+   [
+    "st_jobs_ratio",
+    "0.01 ×",
+    "1st lowest"
+   ],
+   [
+    "cvs",
+    "0 places",
+    "Shared by 3"
+   ],
+   [
+    "bus",
+    "0%",
+    "Shared by 13"
+   ]
+  ],
+  "sim": []
+ },
+ "en/10013280": {
+  "title": "Majia Township, 屏東縣",
+  "lead": "Rural township in 屏東縣: 4,316 registered residents, down 2.7% since 2018.",
+  "sections": [
+   {
+    "id": "population",
+    "intro": "Births minus deaths subtract 4.8 per 1,000 residents a year; moves in minus moves out add 1.2 per 1,000 a year.",
+    "notes": [],
+    "rows": [
+     {
+      "id": "reg_pop",
+      "name": "Registered population",
+      "value": "4,316 people",
+      "rank": "19th fewest",
+      "rankTitle": "Rank among 368 townships",
+      "position": 0.05
+     },
+     {
+      "id": "growth",
+      "name": "Pop. change 2018–25",
+      "value": "-2.7%",
+      "rank": "130th highest",
+      "rankTitle": "Rank among 368 townships",
+      "position": 0.648
+     },
+     {
+      "id": "old",
+      "name": "Share aged 65+",
+      "value": "13.5%",
+      "rank": "24th lowest",
+      "rankTitle": "Rank among 368 townships",
+      "position": 0.064
+     }
+    ]
+   },
+   {
+    "id": "care",
+    "intro": "There is no residential care facility in the township; counting adjacent townships, 5.6 beds per 100 residents aged 65+.",
+    "notes": [
+     "Only residential beds are counted, not home care or day care."
+    ],
+    "rows": [
+     {
+      "id": "bed",
+      "name": "Care beds per 100 residents aged 65+",
+      "value": "0 beds",
+      "rank": "Shared by 99",
+      "rankTitle": "99 of 367 townships share this value",
+      "position": 0
+     },
+     {
+      "id": "bed_nb",
+      "name": "Care beds per 100 residents aged 65+ (incl. adjacent townships)",
+      "value": "5.6 beds",
+      "rank": "Tied 4th most",
+      "rankTitle": "2 of 357 townships share this value",
+      "position": 0.989
+     },
+     {
+      "id": "er",
+      "name": "Distance to nearest emergency hospital",
+      "value": "8.6 km",
+      "rank": "110th farthest",
+      "rankTitle": "Rank among 368 townships",
+      "position": 0.702
+     },
+     {
+      "id": "cvs",
+      "name": "Convenience stores per 10,000 residents",
+      "value": "0 places",
+      "rank": "Shared by 3",
+      "rankTitle": "3 of 368 townships share this value",
+      "position": 0
+     }
+    ]
+   },
+   {
+    "id": "transport",
+    "intro": "1% of residents can walk to a bus or train that runs about hourly; another 81% live near a stop with fewer or unknown departures.",
+    "notes": [
+     "Weekdays, within about 600 m on foot, all routes added together, about 18 or more departures per direction."
+    ],
+    "rows": [
+     {
+      "id": "bus",
+      "name": "Population with frequent public transport within 600 m",
+      "value": "1%",
+      "rank": "20th lowest",
+      "rankTitle": "Rank among 317 townships",
+      "position": 0.062
+     },
+     {
+      "id": "stop",
+      "name": "Population with any stop or station within 600 m",
+      "value": "82%",
+      "rank": "129th lowest",
+      "rankTitle": "Rank among 368 townships",
+      "position": 0.349
+     },
+     {
+      "id": "accident_per_km2",
+      "name": "Road accidents per km²",
+      "value": "0.1 cases",
+      "rank": "Tied 26th lowest",
+      "rankTitle": "3 of 368 townships share this value",
+      "position": 0.072
+     }
+    ]
+   },
+   {
+    "id": "work",
+    "intro": "3 registered companies, mostly 住宿及餐飲業 (33%).",
+    "notes": [
+     "Local jobs = people working here ÷ residents aged 15–64."
+    ],
+    "rows": [
+     {
+      "id": "st_jobs_ratio",
+      "name": "Local jobs per working-age resident",
+      "value": "0.08 ×",
+      "rank": "20th lowest",
+      "rankTitle": "Rank among 367 townships",
+      "position": 0.053
+     },
+     {
+      "id": "st_prod_per_worker",
+      "name": "Output per employed person",
+      "value": "NT$890k",
+      "rank": "Tied 12th lowest",
+      "rankTitle": "2 of 367 townships share this value",
+      "position": 0.033
+     },
+     {
+      "id": "tour_lodging_count",
+      "name": "Licensed lodgings",
+      "value": "1 places",
+      "rank": "Tied 20th fewest",
+      "rankTitle": "30 of 368 townships share this value",
+      "position": 0.092
+     }
+    ]
+   },
+   {
+    "id": "housing",
+    "intro": "A 30-ping home costs about 11.7 years of household income (too few sales here, so the county-wide price is used).",
+    "notes": [],
+    "rows": [
+     {
+      "id": "st_pir_std",
+      "name": "Years of income for a 30-ping home",
+      "value": "11.7 yrs",
+      "rank": "100th lowest",
+      "rankTitle": "Rank among 364 townships",
+      "position": 0.273
+     },
+     {
+      "id": "inc",
+      "name": "Median declared income",
+      "value": "NT$457k",
+      "rank": "Tied 163rd highest",
+      "rankTitle": "8 of 368 townships share this value",
+      "position": 0.549
+     },
+     {
+      "id": "price",
+      "name": "Median sale price per ping",
+      "value": null,
+      "rank": null,
+      "rankTitle": null,
+      "position": null
+     }
+    ]
+   },
+   {
+    "id": "hazard",
+    "intro": "Forest covers 86% and 0% of the land is in the flood-prone zone.",
+    "notes": [
+     "Debris flow counts only officially mapped impact areas; some designated debris-flow streams have none mapped."
+    ],
+    "rows": [
+     {
+      "id": "forest",
+      "name": "Forest share",
+      "value": "86%",
+      "rank": "22nd highest",
+      "rankTitle": "Rank among 352 townships",
+      "position": 0.939
+     },
+     {
+      "id": "flood",
+      "name": "Flood-prone area (650 mm)",
+      "value": "0%",
+      "rank": "No flood-prone area",
+      "rankTitle": "31 of 352 townships share this value",
+      "position": 0
+     },
+     {
+      "id": "debris",
+      "name": "Debris-flow impact area",
+      "value": "0.2%",
+      "rank": "Tied 66th highest",
+      "rankTitle": "5 of 349 townships share this value",
+      "position": 0.807
+     },
+     {
+      "id": "st_shelter_indoor_per100",
+      "name": "Indoor shelter capacity per 100 residents",
+      "value": "6.9 people",
+      "rank": "164th most",
+      "rankTitle": "Rank among 329 townships",
+      "position": 0.503
+     }
+    ]
+   }
+  ],
+  "hi": [
+   [
+    "st_pir_std",
+    "11.7 yrs",
+    "100th lowest"
+   ],
+   [
+    "growth",
+    "-2.7%",
+    "130th highest"
+   ],
+   [
+    "inc",
+    "NT$457k",
+    "Tied 163rd highest"
+   ]
+  ],
+  "lo": [
+   [
+    "cvs",
+    "0 places",
+    "Shared by 3"
+   ],
+   [
+    "st_prod_per_worker",
+    "NT$890k",
+    "Tied 12th lowest"
+   ],
+   [
+    "st_jobs_ratio",
+    "0.08 ×",
+    "20th lowest"
+   ]
+  ],
+  "sim": [
+   {
+    "code": "10013310",
+    "name": "Chunri Township, 屏東縣",
+    "pop": "4,874",
+    "old": "14.4%",
+    "bed": "4.2",
+    "bus": null,
+    "pir": "12.5"
+   },
+   {
+    "code": "10013300",
+    "name": "Laiyi Township, 屏東縣",
+    "pop": "7,390",
+    "old": "13.8%",
+    "bed": "0.0",
+    "bus": null,
+    "pir": "12.8"
+   },
+   {
+    "code": "10013320",
+    "name": "Shizi Township, 屏東縣",
+    "pop": "4,777",
+    "old": "15.9%",
+    "bed": "0.0",
+    "bus": null,
+    "pir": "12.1"
+   }
+  ]
+ },
+ "en/10014060": {
+  "title": "Chishang Township, 臺東縣",
+  "lead": "Rural township in 臺東縣: 7,858 registered residents, down 8.2% since 2018, indoor shelter space for 25.1 people per 100 residents, no. 28 nationwide.",
+  "sections": [
+   {
+    "id": "population",
+    "intro": "Births minus deaths subtract 7.7 per 1,000 residents a year; moves in minus moves out subtract 6.1 per 1,000 a year.",
+    "notes": [],
+    "rows": [
+     {
+      "id": "reg_pop",
+      "name": "Registered population",
+      "value": "7,858 people",
+      "rank": "52nd fewest",
+      "rankTitle": "Rank among 368 townships",
+      "position": 0.14
+     },
+     {
+      "id": "growth",
+      "name": "Pop. change 2018–25",
+      "value": "-8.2%",
+      "rank": "119th lowest",
+      "rankTitle": "Rank among 368 townships",
+      "position": 0.322
+     },
+     {
+      "id": "old",
+      "name": "Share aged 65+",
+      "value": "24.8%",
+      "rank": "55th highest",
+      "rankTitle": "Rank among 368 townships",
+      "position": 0.852
+     }
+    ]
+   },
+   {
+    "id": "care",
+    "intro": "There is no residential care facility in the township; counting adjacent townships, 1.5 beds per 100 residents aged 65+.",
+    "notes": [
+     "Only residential beds are counted, not home care or day care."
+    ],
+    "rows": [
+     {
+      "id": "bed",
+      "name": "Care beds per 100 residents aged 65+",
+      "value": "0 beds",
+      "rank": "Shared by 99",
+      "rankTitle": "99 of 367 townships share this value",
+      "position": 0
+     },
+     {
+      "id": "bed_nb",
+      "name": "Care beds per 100 residents aged 65+ (incl. adjacent townships)",
+      "value": "1.5 beds",
+      "rank": "Tied 55th fewest",
+      "rankTitle": "2 of 357 townships share this value",
+      "position": 0.154
+     },
+     {
+      "id": "er",
+      "name": "Distance to nearest emergency hospital",
+      "value": "7.5 km",
+      "rank": "133rd farthest",
+      "rankTitle": "Rank among 368 townships",
+      "position": 0.64
+     },
+     {
+      "id": "cvs",
+      "name": "Convenience stores per 10,000 residents",
+      "value": "6.4 places",
+      "rank": "55th most",
+      "rankTitle": "Rank among 368 townships",
+      "position": 0.852
+     }
+    ]
+   },
+   {
+    "id": "transport",
+    "intro": "33% of residents can walk to a bus or train that runs about hourly; another 36% live near a stop with fewer or unknown departures.",
+    "notes": [
+     "Weekdays, within about 600 m on foot, all routes added together, about 18 or more departures per direction.",
+     "Bus timetables for this county may be incomplete, so the real figure may be higher"
+    ],
+    "rows": [
+     {
+      "id": "bus",
+      "name": "Population with frequent public transport within 600 m",
+      "value": "33%",
+      "rank": "71st lowest",
+      "rankTitle": "Rank among 317 townships",
+      "position": 0.222
+     },
+     {
+      "id": "stop",
+      "name": "Population with any stop or station within 600 m",
+      "value": "69%",
+      "rank": "60th lowest",
+      "rankTitle": "Rank among 368 townships",
+      "position": 0.162
+     },
+     {
+      "id": "accident_per_km2",
+      "name": "Road accidents per km²",
+      "value": "1.0 cases",
+      "rank": "78th lowest",
+      "rankTitle": "Rank among 368 townships",
+      "position": 0.211
+     }
+    ]
+   },
+   {
+    "id": "work",
+    "intro": "39 registered companies, mostly 批發及零售業 (31%).",
+    "notes": [
+     "Local jobs = people working here ÷ residents aged 15–64."
+    ],
+    "rows": [
+     {
+      "id": "st_jobs_ratio",
+      "name": "Local jobs per working-age resident",
+      "value": "0.26 ×",
+      "rank": "160th lowest",
+      "rankTitle": "Rank among 367 townships",
+      "position": 0.435
+     },
+     {
+      "id": "st_prod_per_worker",
+      "name": "Output per employed person",
+      "value": "NT$1.7M",
+      "rank": "97th lowest",
+      "rankTitle": "Rank among 367 townships",
+      "position": 0.263
+     },
+     {
+      "id": "tour_lodging_count",
+      "name": "Licensed lodgings",
+      "value": "99 places",
+      "rank": "32nd most",
+      "rankTitle": "Rank among 368 townships",
+      "position": 0.914
+     }
+    ]
+   },
+   {
+    "id": "housing",
+    "intro": "A 30-ping home costs about 15.2 years of household income (too few sales here, so the county-wide price is used).",
+    "notes": [],
+    "rows": [
+     {
+      "id": "st_pir_std",
+      "name": "Years of income for a 30-ping home",
+      "value": "15.2 yrs",
+      "rank": "Tied 131st highest",
+      "rankTitle": "2 of 364 townships share this value",
+      "position": 0.64
+     },
+     {
+      "id": "inc",
+      "name": "Median declared income",
+      "value": "NT$387k",
+      "rank": "Tied 22nd lowest",
+      "rankTitle": "2 of 368 townships share this value",
+      "position": 0.06
+     },
+     {
+      "id": "price",
+      "name": "Median sale price per ping",
+      "value": null,
+      "rank": null,
+      "rankTitle": null,
+      "position": null
+     }
+    ]
+   },
+   {
+    "id": "hazard",
+    "intro": "Forest covers 52% and 3.2% of the land is in the flood-prone zone.",
+    "notes": [
+     "Debris flow counts only officially mapped impact areas; some designated debris-flow streams have none mapped."
+    ],
+    "rows": [
+     {
+      "id": "forest",
+      "name": "Forest share",
+      "value": "52%",
+      "rank": "103rd highest",
+      "rankTitle": "Rank among 352 townships",
+      "position": 0.709
+     },
+     {
+      "id": "flood",
+      "name": "Flood-prone area (650 mm)",
+      "value": "3.2%",
+      "rank": "137th lowest",
+      "rankTitle": "Rank among 352 townships",
+      "position": 0.388
+     },
+     {
+      "id": "debris",
+      "name": "Debris-flow impact area",
+      "value": "0.1%",
+      "rank": "Tied 139th highest",
+      "rankTitle": "7 of 349 townships share this value",
+      "position": 0.595
+     },
+     {
+      "id": "st_shelter_indoor_per100",
+      "name": "Indoor shelter capacity per 100 residents",
+      "value": "25.1 people",
+      "rank": "28th most",
+      "rankTitle": "Rank among 329 townships",
+      "position": 0.916
+     }
+    ]
+   }
+  ],
+  "hi": [
+   [
+    "st_shelter_indoor_per100",
+    "25.1 people",
+    "28th most"
+   ],
+   [
+    "tour_lodging_count",
+    "99 places",
+    "32nd most"
+   ],
+   [
+    "cvs",
+    "6.4 places",
+    "55th most"
+   ]
+  ],
+  "lo": [
+   [
+    "inc",
+    "NT$387k",
+    "Tied 22nd lowest"
+   ],
+   [
+    "bus",
+    "33%",
+    "71st lowest"
+   ],
+   [
+    "st_prod_per_worker",
+    "NT$1.7M",
+    "97th lowest"
+   ]
+  ],
+  "sim": [
+   {
+    "code": "10015090",
+    "name": "Ruisui Township, 花蓮縣",
+    "pop": "10,755",
+    "old": "26.0%",
+    "bed": "0.0",
+    "bus": "36%",
+    "pir": "9.0"
+   },
+   {
+    "code": "10014050",
+    "name": "Luye Township, 臺東縣",
+    "pop": "7,193",
+    "old": "24.2%",
+    "bed": "0.0",
+    "bus": "24%",
+    "pir": "15.0"
+   },
+   {
+    "code": "10010160",
+    "name": "Fanlu Township, 嘉義縣",
+    "pop": "10,867",
+    "old": "23.8%",
+    "bed": "3.2",
+    "bus": "15%",
+    "pir": "12.9"
+   }
+  ]
+ },
+ "ja/63000040": {
+  "title": "臺北市 中山區",
+  "lead": "臺北市の都市型郷鎮。戸籍人口 21.6万人、7年間で7.5%減少、住宅の成約単価の中央値は1坪あたり80.5万元、全国5位。",
+  "sections": [
+   {
+    "id": "population",
+    "intro": "出生から死亡を引くと毎年1,000人あたり1.5人減；転入から転出を引くと毎年1,000人あたり9.3人減。",
+    "notes": [],
+    "rows": [
+     {
+      "id": "reg_pop",
+      "name": "戸籍人口",
+      "value": "216,346 人",
+      "rank": "多い順 22 位",
+      "rankTitle": "全368郷鎮中の順位",
+      "position": 0.942
+     },
+     {
+      "id": "growth",
+      "name": "7年の人口変化",
+      "value": "-7.5%",
+      "rank": "低い順 131 位",
+      "rankTitle": "全368郷鎮中の順位",
+      "position": 0.355
+     },
+     {
+      "id": "old",
+      "name": "65歳以上の割合",
+      "value": "23.1%",
+      "rank": "高い順 101 位タイ",
+      "rankTitle": "全368郷鎮のうち2郷鎮が同値",
+      "position": 0.726
+     }
+    ]
+   },
+   {
+    "id": "care",
+    "intro": "65歳以上100人あたり入所ケアのベッドは0.8床、隣接郷鎮を含めると0.9床；高齢者福祉施設の入所率は98%。",
+    "notes": [
+     "ベッドは入所型のみで、在宅ケアやデイケアは含みません。"
+    ],
+    "rows": [
+     {
+      "id": "bed",
+      "name": "65歳以上100人あたりケアベッド数",
+      "value": "0.8 床",
+      "rank": "少ない順 114 位",
+      "rankTitle": "全367郷鎮中の順位",
+      "position": 0.309
+     },
+     {
+      "id": "bed_nb",
+      "name": "隣接郷鎮を含むケアベッド数",
+      "value": "0.9 床",
+      "rank": "少ない順 21 位",
+      "rankTitle": "全357郷鎮中の順位",
+      "position": 0.057
+     },
+     {
+      "id": "er",
+      "name": "救急責任病院までの距離",
+      "value": "1.8 km",
+      "rank": "近い順 33 位",
+      "rankTitle": "全368郷鎮中の順位",
+      "position": 0.088
+     },
+     {
+      "id": "cvs",
+      "name": "人口1万人あたりコンビニ数",
+      "value": "10.7 軒",
+      "rank": "多い順 5 位",
+      "rankTitle": "全368郷鎮中の順位",
+      "position": 0.988
+     }
+    ]
+   },
+   {
+    "id": "transport",
+    "intro": "100%の人が約1時間に1本以上のバスまたは鉄道に徒歩で行けます。",
+    "notes": [
+     "平日、徒歩約600m以内で全路線を合算し、片道約18本以上。"
+    ],
+    "rows": [
+     {
+      "id": "bus",
+      "name": "本数の十分な公共交通が600m圏内にある人口の割合",
+      "value": "100%",
+      "rank": "高い順 18 位",
+      "rankTitle": "全317郷鎮中の順位",
+      "position": 0.945
+     },
+     {
+      "id": "stop",
+      "name": "600m圏内に停留所・駅がある人口の割合",
+      "value": "100%",
+      "rank": "高い順 24 位",
+      "rankTitle": "全368郷鎮中の順位",
+      "position": 0.936
+     },
+     {
+      "id": "accident_per_km2",
+      "name": "1km²あたり交通事故件数",
+      "value": "155.7 件",
+      "rank": "高い順 24 位",
+      "rankTitle": "全368郷鎮中の順位",
+      "position": 0.936
+     }
+    ]
+   },
+   {
+    "id": "work",
+    "intro": "登記会社は31,046社、最多は批發及零售業（39%）；出版、影音及資通訊業の比率は全国平均の1.9倍（2,010社）。",
+    "notes": [
+     "地元の仕事量＝ここで働く人÷15～64歳の住民。"
+    ],
+    "rows": [
+     {
+      "id": "st_jobs_ratio",
+      "name": "地元の雇用量",
+      "value": "2.42 倍",
+      "rank": "高い順 2 位",
+      "rankTitle": "全367郷鎮中の順位",
+      "position": 0.996
+     },
+     {
+      "id": "st_prod_per_worker",
+      "name": "従業者1人あたり生産額",
+      "value": "499 万元",
+      "rank": "高い順 46 位",
+      "rankTitle": "全367郷鎮中の順位",
+      "position": 0.876
+     },
+     {
+      "id": "tour_lodging_count",
+      "name": "合法宿泊施設",
+      "value": "137 軒",
+      "rank": "多い順 23 位",
+      "rankTitle": "全368郷鎮中の順位",
+      "position": 0.939
+     }
+    ]
+   },
+   {
+    "id": "housing",
+    "intro": "30坪の住宅は世帯所得の約35.6年分です。",
+    "notes": [],
+    "rows": [
+     {
+      "id": "st_pir_std",
+      "name": "30坪の住宅に必要な所得年数",
+      "value": "35.6 年",
+      "rank": "高い順 4 位",
+      "rankTitle": "全364郷鎮中の順位",
+      "position": 0.99
+     },
+     {
+      "id": "inc",
+      "name": "申告所得の中央値",
+      "value": "68 万元",
+      "rank": "高い順 8 位",
+      "rankTitle": "全368郷鎮中の順位",
+      "position": 0.98
+     },
+     {
+      "id": "price",
+      "name": "成約単価の中央値",
+      "value": "80.5 万元/坪",
+      "rank": "高い順 5 位",
+      "rankTitle": "全288郷鎮中の順位",
+      "position": 0.984
+     }
+    ]
+   },
+   {
+    "id": "hazard",
+    "intro": "森林が8%を占め、10.9%の土地が浸水想定範囲にあります。",
+    "notes": [
+     "土石流は公式に設定された影響範囲のみ集計します。影響範囲が設定されていない土石流危険渓流もあります。"
+    ],
+    "rows": [
+     {
+      "id": "forest",
+      "name": "森林面積比率",
+      "value": "8%",
+      "rank": "低い順 143 位",
+      "rankTitle": "全352郷鎮中の順位",
+      "position": 0.405
+     },
+     {
+      "id": "flood",
+      "name": "浸水想定区域（650mm）",
+      "value": "10.9%",
+      "rank": "高い順 133 位",
+      "rankTitle": "全352郷鎮中の順位",
+      "position": 0.624
+     },
+     {
+      "id": "debris",
+      "name": "土石流影響範囲",
+      "value": "0%",
+      "rank": "影響範囲の設定なし",
+      "rankTitle": "全349郷鎮のうち183郷鎮が同値",
+      "position": 0
+     },
+     {
+      "id": "st_shelter_indoor_per100",
+      "name": "住民100人あたり屋内避難収容量",
+      "value": "1.4 人",
+      "rank": "少ない順 25 位",
+      "rankTitle": "全329郷鎮中の順位",
+      "position": 0.074
+     }
+    ]
+   }
+  ],
+  "hi": [
+   [
+    "st_jobs_ratio",
+    "2.42 倍",
+    "高い順 2 位"
+   ],
+   [
+    "cvs",
+    "10.7 軒",
+    "多い順 5 位"
+   ],
+   [
+    "inc",
+    "68 万元",
+    "高い順 8 位"
+   ]
+  ],
+  "lo": [
+   [
+    "st_pir_std",
+    "35.6 年",
+    "高い順 4 位"
+   ],
+   [
+    "st_shelter_indoor_per100",
+    "1.4 人",
+    "少ない順 25 位"
+   ],
+   [
+    "growth",
+    "-7.5%",
+    "低い順 131 位"
+   ]
+  ],
+  "sim": [
+   {
+    "code": "63000050",
+    "name": "臺北市 中正區",
+    "pop": "15.0万人",
+    "old": "21.7%",
+    "bed": "1.0",
+    "bus": "100%",
+    "pir": "34.1"
+   },
+   {
+    "code": "63000010",
+    "name": "臺北市 松山區",
+    "pop": "19.3万人",
+    "old": "23.1%",
+    "bed": "0.5",
+    "bus": "100%",
+    "pir": "34.1"
+   },
+   {
+    "code": "63000020",
+    "name": "臺北市 信義區",
+    "pop": "20.7万人",
+    "old": "23.9%",
+    "bed": "0.3",
+    "bus": "100%",
+    "pir": "38.6"
+   }
+  ]
+ },
+ "ja/10008020": {
+  "title": "南投縣 埔里鎮",
+  "lead": "南投縣の農村型郷鎮。戸籍人口 7.7万人、7年間で5.9%減少、合法の宿泊施設は325軒、全国11位。",
+  "sections": [
+   {
+    "id": "population",
+    "intro": "出生から死亡を引くと毎年1,000人あたり6.4人減；転入から転出を引くと毎年1,000人あたり2.8人減。",
+    "notes": [],
+    "rows": [
+     {
+      "id": "reg_pop",
+      "name": "戸籍人口",
+      "value": "77,035 人",
+      "rank": "多い順 96 位",
+      "rankTitle": "全368郷鎮中の順位",
+      "position": 0.74
+     },
+     {
+      "id": "growth",
+      "name": "7年の人口変化",
+      "value": "-5.9%",
+      "rank": "低い順 161 位",
+      "rankTitle": "全368郷鎮中の順位",
+      "position": 0.436
+     },
+     {
+      "id": "old",
+      "name": "65歳以上の割合",
+      "value": "20.8%",
+      "rank": "高い順 157 位タイ",
+      "rankTitle": "全368郷鎮のうち2郷鎮が同値",
+      "position": 0.573
+     }
+    ]
+   },
+   {
+    "id": "care",
+    "intro": "65歳以上100人あたり入所ケアのベッドは5.1床、隣接郷鎮を含めると3.2床；高齢者福祉施設の入所率は63%。",
+    "notes": [
+     "ベッドは入所型のみで、在宅ケアやデイケアは含みません。"
+    ],
+    "rows": [
+     {
+      "id": "bed",
+      "name": "65歳以上100人あたりケアベッド数",
+      "value": "5.1 床",
+      "rank": "多い順 46 位",
+      "rankTitle": "全367郷鎮中の順位",
+      "position": 0.876
+     },
+     {
+      "id": "bed_nb",
+      "name": "隣接郷鎮を含むケアベッド数",
+      "value": "3.2 床",
+      "rank": "多い順 134 位タイ",
+      "rankTitle": "全357郷鎮のうち5郷鎮が同値",
+      "position": 0.62
+     },
+     {
+      "id": "er",
+      "name": "救急責任病院までの距離",
+      "value": "4.2 km",
+      "rank": "近い順 124 位",
+      "rankTitle": "全368郷鎮中の順位",
+      "position": 0.336
+     },
+     {
+      "id": "cvs",
+      "name": "人口1万人あたりコンビニ数",
+      "value": "6.4 軒",
+      "rank": "多い順 57 位",
+      "rankTitle": "全368郷鎮中の順位",
+      "position": 0.846
+     }
+    ]
+   },
+   {
+    "id": "transport",
+    "intro": "53%の人が約1時間に1本以上のバスまたは鉄道に徒歩で行けます；さらに23%は近くに停留所があるものの本数が少ないか不明です。",
+    "notes": [
+     "平日、徒歩約600m以内で全路線を合算し、片道約18本以上。",
+     "この県市のバス時刻表は登録が不完全な可能性があり、実際はもっと高い場合があります"
+    ],
+    "rows": [
+     {
+      "id": "bus",
+      "name": "本数の十分な公共交通が600m圏内にある人口の割合",
+      "value": "53%",
+      "rank": "低い順 138 位",
+      "rankTitle": "全317郷鎮中の順位",
+      "position": 0.434
+     },
+     {
+      "id": "stop",
+      "name": "600m圏内に停留所・駅がある人口の割合",
+      "value": "76%",
+      "rank": "低い順 88 位",
+      "rankTitle": "全368郷鎮中の順位",
+      "position": 0.238
+     },
+     {
+      "id": "accident_per_km2",
+      "name": "1km²あたり交通事故件数",
+      "value": "6.5 件",
+      "rank": "高い順 180 位",
+      "rankTitle": "全368郷鎮中の順位",
+      "position": 0.512
+     }
+    ]
+   },
+   {
+    "id": "work",
+    "intro": "登記会社は738社、最多は批發及零售業（37%）；農林漁牧業の比率は全国平均の7.5倍（22社）。",
+    "notes": [
+     "地元の仕事量＝ここで働く人÷15～64歳の住民。"
+    ],
+    "rows": [
+     {
+      "id": "st_jobs_ratio",
+      "name": "地元の雇用量",
+      "value": "0.30 倍",
+      "rank": "低い順 180 位タイ",
+      "rankTitle": "全367郷鎮のうち2郷鎮が同値",
+      "position": 0.49
+     },
+     {
+      "id": "st_prod_per_worker",
+      "name": "従業者1人あたり生産額",
+      "value": "161 万元",
+      "rank": "低い順 77 位タイ",
+      "rankTitle": "全367郷鎮のうち5郷鎮が同値",
+      "position": 0.214
+     },
+     {
+      "id": "tour_lodging_count",
+      "name": "合法宿泊施設",
+      "value": "325 軒",
+      "rank": "多い順 11 位",
+      "rankTitle": "全368郷鎮中の順位",
+      "position": 0.971
+     }
+    ]
+   },
+   {
+    "id": "housing",
+    "intro": "30坪の住宅は世帯所得の約16.6年分です。",
+    "notes": [],
+    "rows": [
+     {
+      "id": "st_pir_std",
+      "name": "30坪の住宅に必要な所得年数",
+      "value": "16.6 年",
+      "rank": "高い順 80 位",
+      "rankTitle": "全364郷鎮中の順位",
+      "position": 0.782
+     },
+     {
+      "id": "inc",
+      "name": "申告所得の中央値",
+      "value": "40 万元",
+      "rank": "低い順 63 位タイ",
+      "rankTitle": "全368郷鎮のうち2郷鎮が同値",
+      "position": 0.171
+     },
+     {
+      "id": "price",
+      "name": "成約単価の中央値",
+      "value": "22.4 万元/坪",
+      "rank": "高い順 120 位",
+      "rankTitle": "全288郷鎮中の順位",
+      "position": 0.585
+     }
+    ]
+   },
+   {
+    "id": "hazard",
+    "intro": "森林が53%を占め、3.0%の土地が浸水想定範囲にあります。",
+    "notes": [
+     "土石流は公式に設定された影響範囲のみ集計します。影響範囲が設定されていない土石流危険渓流もあります。"
+    ],
+    "rows": [
+     {
+      "id": "forest",
+      "name": "森林面積比率",
+      "value": "53%",
+      "rank": "高い順 95 位",
+      "rankTitle": "全352郷鎮中の順位",
+      "position": 0.732
+     },
+     {
+      "id": "flood",
+      "name": "浸水想定区域（650mm）",
+      "value": "3.0%",
+      "rank": "低い順 135 位タイ",
+      "rankTitle": "全352郷鎮のうち2郷鎮が同値",
+      "position": 0.384
+     },
+     {
+      "id": "debris",
+      "name": "土石流影響範囲",
+      "value": "1.7%",
+      "rank": "高い順 2 位",
+      "rankTitle": "全349郷鎮中の順位",
+      "position": 0.996
+     },
+     {
+      "id": "st_shelter_indoor_per100",
+      "name": "住民100人あたり屋内避難収容量",
+      "value": "6.3 人",
+      "rank": "少ない順 147 位",
+      "rankTitle": "全329郷鎮中の順位",
+      "position": 0.445
+     }
+    ]
+   }
+  ],
+  "hi": [
+   [
+    "tour_lodging_count",
+    "325 軒",
+    "多い順 11 位"
+   ],
+   [
+    "cvs",
+    "6.4 軒",
+    "多い順 57 位"
+   ],
+   [
+    "er",
+    "4.2 km",
+    "近い順 124 位"
+   ]
+  ],
+  "lo": [
+   [
+    "inc",
+    "40 万元",
+    "低い順 63 位タイ"
+   ],
+   [
+    "st_prod_per_worker",
+    "161 万元",
+    "低い順 77 位タイ"
+   ],
+   [
+    "st_pir_std",
+    "16.6 年",
+    "高い順 80 位"
+   ]
+  ],
+  "sim": [
+   {
+    "code": "10008040",
+    "name": "南投縣 竹山鎮",
+    "pop": "5.1万人",
+    "old": "22.4%",
+    "bed": "7.4",
+    "bus": "64%",
+    "pir": "10.3"
+   },
+   {
+    "code": "65000120",
+    "name": "新北市 瑞芳區",
+    "pop": "3.7万人",
+    "old": "21.6%",
+    "bed": "1.4",
+    "bus": "95%",
+    "pir": "9.5"
+   },
+   {
+    "code": "10002070",
+    "name": "宜蘭縣 員山鄉",
+    "pop": "3.2万人",
+    "old": "19.0%",
+    "bed": "6.4",
+    "bus": "24%",
+    "pir": "15.3"
+   }
+  ]
+ },
+ "ja/09020060": {
+  "title": "金門縣 烏坵鄉",
+  "lead": "金門縣の農村型郷鎮。戸籍人口 664人、7年間で13.1%減少。",
+  "sections": [
+   {
+    "id": "population",
+    "intro": "出生から死亡を引くと毎年1,000人あたり0.9人減；転入から転出を引くと毎年1,000人あたり20.1人減。",
+    "notes": [],
+    "rows": [
+     {
+      "id": "reg_pop",
+      "name": "戸籍人口",
+      "value": "664 人",
+      "rank": "少ない順 1 位",
+      "rankTitle": "全368郷鎮中の順位",
+      "position": 0.001
+     },
+     {
+      "id": "growth",
+      "name": "7年の人口変化",
+      "value": "-13.1%",
+      "rank": "低い順 22 位",
+      "rankTitle": "全368郷鎮中の順位",
+      "position": 0.058
+     },
+     {
+      "id": "old",
+      "name": "65歳以上の割合",
+      "value": "11.9%",
+      "rank": "低い順 13 位",
+      "rankTitle": "全368郷鎮中の順位",
+      "position": 0.034
+     }
+    ]
+   },
+   {
+    "id": "care",
+    "intro": "郷鎮内に入所型ケア施設はありません。",
+    "notes": [
+     "ベッドは入所型のみで、在宅ケアやデイケアは含みません。"
+    ],
+    "rows": [
+     {
+      "id": "bed",
+      "name": "65歳以上100人あたりケアベッド数",
+      "value": "0 床",
+      "rank": "99郷鎮が同値",
+      "rankTitle": "全367郷鎮のうち99郷鎮が同値",
+      "position": 0
+     },
+     {
+      "id": "bed_nb",
+      "name": "隣接郷鎮を含むケアベッド数",
+      "value": null,
+      "rank": null,
+      "rankTitle": null,
+      "position": null
+     },
+     {
+      "id": "er",
+      "name": "救急責任病院までの距離",
+      "value": "121.7 km",
+      "rank": "遠い順 1 位",
+      "rankTitle": "全368郷鎮中の順位",
+      "position": 0.999
+     },
+     {
+      "id": "cvs",
+      "name": "人口1万人あたりコンビニ数",
+      "value": "0 軒",
+      "rank": "3郷鎮が同値",
+      "rankTitle": "全368郷鎮のうち3郷鎮が同値",
+      "position": 0
+     }
+    ]
+   },
+   {
+    "id": "transport",
+    "intro": "0%の人が約1時間に1本以上のバスまたは鉄道に徒歩で行けます。",
+    "notes": [
+     "平日、徒歩約600m以内で全路線を合算し、片道約18本以上。"
+    ],
+    "rows": [
+     {
+      "id": "bus",
+      "name": "本数の十分な公共交通が600m圏内にある人口の割合",
+      "value": "0%",
+      "rank": "13郷鎮が同値",
+      "rankTitle": "全317郷鎮のうち13郷鎮が同値",
+      "position": 0
+     },
+     {
+      "id": "stop",
+      "name": "600m圏内に停留所・駅がある人口の割合",
+      "value": "0%",
+      "rank": "5郷鎮が同値",
+      "rankTitle": "全368郷鎮のうち5郷鎮が同値",
+      "position": 0
+     },
+     {
+      "id": "accident_per_km2",
+      "name": "1km²あたり交通事故件数",
+      "value": "0 件",
+      "rank": "4郷鎮が同値",
+      "rankTitle": "全368郷鎮のうち4郷鎮が同値",
+      "position": 0
+     }
+    ]
+   },
+   {
+    "id": "work",
+    "intro": null,
+    "notes": [
+     "地元の仕事量＝ここで働く人÷15～64歳の住民。"
+    ],
+    "rows": [
+     {
+      "id": "st_jobs_ratio",
+      "name": "地元の雇用量",
+      "value": "0.01 倍",
+      "rank": "低い順 1 位",
+      "rankTitle": "全367郷鎮中の順位",
+      "position": 0.001
+     },
+     {
+      "id": "st_prod_per_worker",
+      "name": "従業者1人あたり生産額",
+      "value": "168 万元",
+      "rank": "低い順 88 位タイ",
+      "rankTitle": "全367郷鎮のうち3郷鎮が同値",
+      "position": 0.241
+     },
+     {
+      "id": "tour_lodging_count",
+      "name": "合法宿泊施設",
+      "value": "0 軒",
+      "rank": "19郷鎮が同値",
+      "rankTitle": "全368郷鎮のうち19郷鎮が同値",
+      "position": 0
+     }
+    ]
+   },
+   {
+    "id": "housing",
+    "intro": "30坪の住宅は世帯所得の約9.4年分です（取引が少ないため県全体の価格を使用）。",
+    "notes": [],
+    "rows": [
+     {
+      "id": "st_pir_std",
+      "name": "30坪の住宅に必要な所得年数",
+      "value": "9.4 年",
+      "rank": "低い順 44 位",
+      "rankTitle": "全364郷鎮中の順位",
+      "position": 0.12
+     },
+     {
+      "id": "inc",
+      "name": "申告所得の中央値",
+      "value": "66 万元",
+      "rank": "高い順 12 位",
+      "rankTitle": "全368郷鎮中の順位",
+      "position": 0.969
+     },
+     {
+      "id": "price",
+      "name": "成約単価の中央値",
+      "value": null,
+      "rank": null,
+      "rankTitle": null,
+      "position": null
+     }
+    ]
+   },
+   {
+    "id": "hazard",
+    "intro": "環境と災害：対象外。",
+    "notes": [
+     "土石流は公式に設定された影響範囲のみ集計します。影響範囲が設定されていない土石流危険渓流もあります。"
+    ],
+    "rows": [
+     {
+      "id": "forest",
+      "name": "森林面積比率",
+      "value": null,
+      "rank": null,
+      "rankTitle": null,
+      "position": null
+     },
+     {
+      "id": "flood",
+      "name": "浸水想定区域（650mm）",
+      "value": null,
+      "rank": null,
+      "rankTitle": null,
+      "position": null
+     },
+     {
+      "id": "debris",
+      "name": "土石流影響範囲",
+      "value": null,
+      "rank": null,
+      "rankTitle": null,
+      "position": null
+     },
+     {
+      "id": "st_shelter_indoor_per100",
+      "name": "住民100人あたり屋内避難収容量",
+      "value": null,
+      "rank": null,
+      "rankTitle": null,
+      "position": null
+     }
+    ]
+   }
+  ],
+  "hi": [
+   [
+    "inc",
+    "66 万元",
+    "高い順 12 位"
+   ],
+   [
+    "st_pir_std",
+    "9.4 年",
+    "低い順 44 位"
+   ],
+   [
+    "st_prod_per_worker",
+    "168 万元",
+    "低い順 88 位タイ"
+   ]
+  ],
+  "lo": [
+   [
+    "st_jobs_ratio",
+    "0.01 倍",
+    "低い順 1 位"
+   ],
+   [
+    "cvs",
+    "0 軒",
+    "3郷鎮が同値"
+   ],
+   [
+    "bus",
+    "0%",
+    "13郷鎮が同値"
+   ]
+  ],
+  "sim": []
+ },
+ "ja/10013280": {
+  "title": "屏東縣 瑪家鄉",
+  "lead": "屏東縣の農村型郷鎮。戸籍人口 4,316人、7年間で2.7%減少。",
+  "sections": [
+   {
+    "id": "population",
+    "intro": "出生から死亡を引くと毎年1,000人あたり4.8人減；転入から転出を引くと毎年1,000人あたり1.2人増。",
+    "notes": [],
+    "rows": [
+     {
+      "id": "reg_pop",
+      "name": "戸籍人口",
+      "value": "4,316 人",
+      "rank": "少ない順 19 位",
+      "rankTitle": "全368郷鎮中の順位",
+      "position": 0.05
+     },
+     {
+      "id": "growth",
+      "name": "7年の人口変化",
+      "value": "-2.7%",
+      "rank": "高い順 130 位",
+      "rankTitle": "全368郷鎮中の順位",
+      "position": 0.648
+     },
+     {
+      "id": "old",
+      "name": "65歳以上の割合",
+      "value": "13.5%",
+      "rank": "低い順 24 位",
+      "rankTitle": "全368郷鎮中の順位",
+      "position": 0.064
+     }
+    ]
+   },
+   {
+    "id": "care",
+    "intro": "郷鎮内に入所型ケア施設はありません；隣接郷鎮を含めると65歳以上100人あたり5.6床。",
+    "notes": [
+     "ベッドは入所型のみで、在宅ケアやデイケアは含みません。"
+    ],
+    "rows": [
+     {
+      "id": "bed",
+      "name": "65歳以上100人あたりケアベッド数",
+      "value": "0 床",
+      "rank": "99郷鎮が同値",
+      "rankTitle": "全367郷鎮のうち99郷鎮が同値",
+      "position": 0
+     },
+     {
+      "id": "bed_nb",
+      "name": "隣接郷鎮を含むケアベッド数",
+      "value": "5.6 床",
+      "rank": "多い順 4 位タイ",
+      "rankTitle": "全357郷鎮のうち2郷鎮が同値",
+      "position": 0.989
+     },
+     {
+      "id": "er",
+      "name": "救急責任病院までの距離",
+      "value": "8.6 km",
+      "rank": "遠い順 110 位",
+      "rankTitle": "全368郷鎮中の順位",
+      "position": 0.702
+     },
+     {
+      "id": "cvs",
+      "name": "人口1万人あたりコンビニ数",
+      "value": "0 軒",
+      "rank": "3郷鎮が同値",
+      "rankTitle": "全368郷鎮のうち3郷鎮が同値",
+      "position": 0
+     }
+    ]
+   },
+   {
+    "id": "transport",
+    "intro": "1%の人が約1時間に1本以上のバスまたは鉄道に徒歩で行けます；さらに81%は近くに停留所があるものの本数が少ないか不明です。",
+    "notes": [
+     "平日、徒歩約600m以内で全路線を合算し、片道約18本以上。"
+    ],
+    "rows": [
+     {
+      "id": "bus",
+      "name": "本数の十分な公共交通が600m圏内にある人口の割合",
+      "value": "1%",
+      "rank": "低い順 20 位",
+      "rankTitle": "全317郷鎮中の順位",
+      "position": 0.062
+     },
+     {
+      "id": "stop",
+      "name": "600m圏内に停留所・駅がある人口の割合",
+      "value": "82%",
+      "rank": "低い順 129 位",
+      "rankTitle": "全368郷鎮中の順位",
+      "position": 0.349
+     },
+     {
+      "id": "accident_per_km2",
+      "name": "1km²あたり交通事故件数",
+      "value": "0.1 件",
+      "rank": "低い順 26 位タイ",
+      "rankTitle": "全368郷鎮のうち3郷鎮が同値",
+      "position": 0.072
+     }
+    ]
+   },
+   {
+    "id": "work",
+    "intro": "登記会社は3社、最多は住宿及餐飲業（33%）。",
+    "notes": [
+     "地元の仕事量＝ここで働く人÷15～64歳の住民。"
+    ],
+    "rows": [
+     {
+      "id": "st_jobs_ratio",
+      "name": "地元の雇用量",
+      "value": "0.08 倍",
+      "rank": "低い順 20 位",
+      "rankTitle": "全367郷鎮中の順位",
+      "position": 0.053
+     },
+     {
+      "id": "st_prod_per_worker",
+      "name": "従業者1人あたり生産額",
+      "value": "89 万元",
+      "rank": "低い順 12 位タイ",
+      "rankTitle": "全367郷鎮のうち2郷鎮が同値",
+      "position": 0.033
+     },
+     {
+      "id": "tour_lodging_count",
+      "name": "合法宿泊施設",
+      "value": "1 軒",
+      "rank": "少ない順 20 位タイ",
+      "rankTitle": "全368郷鎮のうち30郷鎮が同値",
+      "position": 0.092
+     }
+    ]
+   },
+   {
+    "id": "housing",
+    "intro": "30坪の住宅は世帯所得の約11.7年分です（取引が少ないため県全体の価格を使用）。",
+    "notes": [],
+    "rows": [
+     {
+      "id": "st_pir_std",
+      "name": "30坪の住宅に必要な所得年数",
+      "value": "11.7 年",
+      "rank": "低い順 100 位",
+      "rankTitle": "全364郷鎮中の順位",
+      "position": 0.273
+     },
+     {
+      "id": "inc",
+      "name": "申告所得の中央値",
+      "value": "46 万元",
+      "rank": "高い順 163 位タイ",
+      "rankTitle": "全368郷鎮のうち8郷鎮が同値",
+      "position": 0.549
+     },
+     {
+      "id": "price",
+      "name": "成約単価の中央値",
+      "value": null,
+      "rank": null,
+      "rankTitle": null,
+      "position": null
+     }
+    ]
+   },
+   {
+    "id": "hazard",
+    "intro": "森林が86%を占め、0%の土地が浸水想定範囲にあります。",
+    "notes": [
+     "土石流は公式に設定された影響範囲のみ集計します。影響範囲が設定されていない土石流危険渓流もあります。"
+    ],
+    "rows": [
+     {
+      "id": "forest",
+      "name": "森林面積比率",
+      "value": "86%",
+      "rank": "高い順 22 位",
+      "rankTitle": "全352郷鎮中の順位",
+      "position": 0.939
+     },
+     {
+      "id": "flood",
+      "name": "浸水想定区域（650mm）",
+      "value": "0%",
+      "rank": "浸水想定区域なし",
+      "rankTitle": "全352郷鎮のうち31郷鎮が同値",
+      "position": 0
+     },
+     {
+      "id": "debris",
+      "name": "土石流影響範囲",
+      "value": "0.2%",
+      "rank": "高い順 66 位タイ",
+      "rankTitle": "全349郷鎮のうち5郷鎮が同値",
+      "position": 0.807
+     },
+     {
+      "id": "st_shelter_indoor_per100",
+      "name": "住民100人あたり屋内避難収容量",
+      "value": "6.9 人",
+      "rank": "多い順 164 位",
+      "rankTitle": "全329郷鎮中の順位",
+      "position": 0.503
+     }
+    ]
+   }
+  ],
+  "hi": [
+   [
+    "st_pir_std",
+    "11.7 年",
+    "低い順 100 位"
+   ],
+   [
+    "growth",
+    "-2.7%",
+    "高い順 130 位"
+   ],
+   [
+    "inc",
+    "46 万元",
+    "高い順 163 位タイ"
+   ]
+  ],
+  "lo": [
+   [
+    "cvs",
+    "0 軒",
+    "3郷鎮が同値"
+   ],
+   [
+    "st_prod_per_worker",
+    "89 万元",
+    "低い順 12 位タイ"
+   ],
+   [
+    "st_jobs_ratio",
+    "0.08 倍",
+    "低い順 20 位"
+   ]
+  ],
+  "sim": [
+   {
+    "code": "10013310",
+    "name": "屏東縣 春日鄉",
+    "pop": "4,874人",
+    "old": "14.4%",
+    "bed": "4.2",
+    "bus": null,
+    "pir": "12.5"
+   },
+   {
+    "code": "10013300",
+    "name": "屏東縣 來義鄉",
+    "pop": "7,390人",
+    "old": "13.8%",
+    "bed": "0.0",
+    "bus": null,
+    "pir": "12.8"
+   },
+   {
+    "code": "10013320",
+    "name": "屏東縣 獅子鄉",
+    "pop": "4,777人",
+    "old": "15.9%",
+    "bed": "0.0",
+    "bus": null,
+    "pir": "12.1"
+   }
+  ]
+ },
+ "ja/10014060": {
+  "title": "臺東縣 池上鄉",
+  "lead": "臺東縣の農村型郷鎮。戸籍人口 7,858人、7年間で8.2%減少、屋内避難スペースは100人あたり25.1人分、全国28位。",
+  "sections": [
+   {
+    "id": "population",
+    "intro": "出生から死亡を引くと毎年1,000人あたり7.7人減；転入から転出を引くと毎年1,000人あたり6.1人減。",
+    "notes": [],
+    "rows": [
+     {
+      "id": "reg_pop",
+      "name": "戸籍人口",
+      "value": "7,858 人",
+      "rank": "少ない順 52 位",
+      "rankTitle": "全368郷鎮中の順位",
+      "position": 0.14
+     },
+     {
+      "id": "growth",
+      "name": "7年の人口変化",
+      "value": "-8.2%",
+      "rank": "低い順 119 位",
+      "rankTitle": "全368郷鎮中の順位",
+      "position": 0.322
+     },
+     {
+      "id": "old",
+      "name": "65歳以上の割合",
+      "value": "24.8%",
+      "rank": "高い順 55 位",
+      "rankTitle": "全368郷鎮中の順位",
+      "position": 0.852
+     }
+    ]
+   },
+   {
+    "id": "care",
+    "intro": "郷鎮内に入所型ケア施設はありません；隣接郷鎮を含めると65歳以上100人あたり1.5床。",
+    "notes": [
+     "ベッドは入所型のみで、在宅ケアやデイケアは含みません。"
+    ],
+    "rows": [
+     {
+      "id": "bed",
+      "name": "65歳以上100人あたりケアベッド数",
+      "value": "0 床",
+      "rank": "99郷鎮が同値",
+      "rankTitle": "全367郷鎮のうち99郷鎮が同値",
+      "position": 0
+     },
+     {
+      "id": "bed_nb",
+      "name": "隣接郷鎮を含むケアベッド数",
+      "value": "1.5 床",
+      "rank": "少ない順 55 位タイ",
+      "rankTitle": "全357郷鎮のうち2郷鎮が同値",
+      "position": 0.154
+     },
+     {
+      "id": "er",
+      "name": "救急責任病院までの距離",
+      "value": "7.5 km",
+      "rank": "遠い順 133 位",
+      "rankTitle": "全368郷鎮中の順位",
+      "position": 0.64
+     },
+     {
+      "id": "cvs",
+      "name": "人口1万人あたりコンビニ数",
+      "value": "6.4 軒",
+      "rank": "多い順 55 位",
+      "rankTitle": "全368郷鎮中の順位",
+      "position": 0.852
+     }
+    ]
+   },
+   {
+    "id": "transport",
+    "intro": "33%の人が約1時間に1本以上のバスまたは鉄道に徒歩で行けます；さらに36%は近くに停留所があるものの本数が少ないか不明です。",
+    "notes": [
+     "平日、徒歩約600m以内で全路線を合算し、片道約18本以上。",
+     "この県市のバス時刻表は登録が不完全な可能性があり、実際はもっと高い場合があります"
+    ],
+    "rows": [
+     {
+      "id": "bus",
+      "name": "本数の十分な公共交通が600m圏内にある人口の割合",
+      "value": "33%",
+      "rank": "低い順 71 位",
+      "rankTitle": "全317郷鎮中の順位",
+      "position": 0.222
+     },
+     {
+      "id": "stop",
+      "name": "600m圏内に停留所・駅がある人口の割合",
+      "value": "69%",
+      "rank": "低い順 60 位",
+      "rankTitle": "全368郷鎮中の順位",
+      "position": 0.162
+     },
+     {
+      "id": "accident_per_km2",
+      "name": "1km²あたり交通事故件数",
+      "value": "1.0 件",
+      "rank": "低い順 78 位",
+      "rankTitle": "全368郷鎮中の順位",
+      "position": 0.211
+     }
+    ]
+   },
+   {
+    "id": "work",
+    "intro": "登記会社は39社、最多は批發及零售業（31%）。",
+    "notes": [
+     "地元の仕事量＝ここで働く人÷15～64歳の住民。"
+    ],
+    "rows": [
+     {
+      "id": "st_jobs_ratio",
+      "name": "地元の雇用量",
+      "value": "0.26 倍",
+      "rank": "低い順 160 位",
+      "rankTitle": "全367郷鎮中の順位",
+      "position": 0.435
+     },
+     {
+      "id": "st_prod_per_worker",
+      "name": "従業者1人あたり生産額",
+      "value": "174 万元",
+      "rank": "低い順 97 位",
+      "rankTitle": "全367郷鎮中の順位",
+      "position": 0.263
+     },
+     {
+      "id": "tour_lodging_count",
+      "name": "合法宿泊施設",
+      "value": "99 軒",
+      "rank": "多い順 32 位",
+      "rankTitle": "全368郷鎮中の順位",
+      "position": 0.914
+     }
+    ]
+   },
+   {
+    "id": "housing",
+    "intro": "30坪の住宅は世帯所得の約15.2年分です（取引が少ないため県全体の価格を使用）。",
+    "notes": [],
+    "rows": [
+     {
+      "id": "st_pir_std",
+      "name": "30坪の住宅に必要な所得年数",
+      "value": "15.2 年",
+      "rank": "高い順 131 位タイ",
+      "rankTitle": "全364郷鎮のうち2郷鎮が同値",
+      "position": 0.64
+     },
+     {
+      "id": "inc",
+      "name": "申告所得の中央値",
+      "value": "39 万元",
+      "rank": "低い順 22 位タイ",
+      "rankTitle": "全368郷鎮のうち2郷鎮が同値",
+      "position": 0.06
+     },
+     {
+      "id": "price",
+      "name": "成約単価の中央値",
+      "value": null,
+      "rank": null,
+      "rankTitle": null,
+      "position": null
+     }
+    ]
+   },
+   {
+    "id": "hazard",
+    "intro": "森林が52%を占め、3.2%の土地が浸水想定範囲にあります。",
+    "notes": [
+     "土石流は公式に設定された影響範囲のみ集計します。影響範囲が設定されていない土石流危険渓流もあります。"
+    ],
+    "rows": [
+     {
+      "id": "forest",
+      "name": "森林面積比率",
+      "value": "52%",
+      "rank": "高い順 103 位",
+      "rankTitle": "全352郷鎮中の順位",
+      "position": 0.709
+     },
+     {
+      "id": "flood",
+      "name": "浸水想定区域（650mm）",
+      "value": "3.2%",
+      "rank": "低い順 137 位",
+      "rankTitle": "全352郷鎮中の順位",
+      "position": 0.388
+     },
+     {
+      "id": "debris",
+      "name": "土石流影響範囲",
+      "value": "0.1%",
+      "rank": "高い順 139 位タイ",
+      "rankTitle": "全349郷鎮のうち7郷鎮が同値",
+      "position": 0.595
+     },
+     {
+      "id": "st_shelter_indoor_per100",
+      "name": "住民100人あたり屋内避難収容量",
+      "value": "25.1 人",
+      "rank": "多い順 28 位",
+      "rankTitle": "全329郷鎮中の順位",
+      "position": 0.916
+     }
+    ]
+   }
+  ],
+  "hi": [
+   [
+    "st_shelter_indoor_per100",
+    "25.1 人",
+    "多い順 28 位"
+   ],
+   [
+    "tour_lodging_count",
+    "99 軒",
+    "多い順 32 位"
+   ],
+   [
+    "cvs",
+    "6.4 軒",
+    "多い順 55 位"
+   ]
+  ],
+  "lo": [
+   [
+    "inc",
+    "39 万元",
+    "低い順 22 位タイ"
+   ],
+   [
+    "bus",
+    "33%",
+    "低い順 71 位"
+   ],
+   [
+    "st_prod_per_worker",
+    "174 万元",
+    "低い順 97 位"
+   ]
+  ],
+  "sim": [
+   {
+    "code": "10015090",
+    "name": "花蓮縣 瑞穗鄉",
+    "pop": "1.1万人",
+    "old": "26.0%",
+    "bed": "0.0",
+    "bus": "36%",
+    "pir": "9.0"
+   },
+   {
+    "code": "10014050",
+    "name": "臺東縣 鹿野鄉",
+    "pop": "7,193人",
+    "old": "24.2%",
+    "bed": "0.0",
+    "bus": "24%",
+    "pir": "15.0"
+   },
+   {
+    "code": "10010160",
+    "name": "嘉義縣 番路鄉",
+    "pop": "1.1万人",
+    "old": "23.8%",
+    "bed": "3.2",
+    "bus": "15%",
+    "pir": "12.9"
+   }
+  ]
+ }
+}
