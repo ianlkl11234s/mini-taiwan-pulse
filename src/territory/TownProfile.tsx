@@ -4,7 +4,7 @@
  * 內容照站主核可的示意：標題、一句定位句、六軸雷達與前三／後三、六段（每項數字＋位置橫條＋名次）、相似鄉鎮、收合的資料來源。
  * 文字全是三語 i18n 模板加數字（townProfileModel.ts），這裡只排版。
  */
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import type { Map as MapboxMap } from "mapbox-gl";
 import { ArrowLeft } from "lucide-react";
@@ -19,8 +19,8 @@ import { PROFILE_LAYERS, territoryStore, useTerritory, type ProfileLayer } from 
 import { useTerritoryText, type TerritoryText } from "./territoryText";
 import { useTerritoryModel } from "./useTerritoryAttributes";
 import {
-  buildSections, hiLoRows, leadSentence, loadTownProfiles, profileOf, rowValueText, scoreState, shortName, similarRow, similarTowns, townTitle,
-  type ProfileCtx, type ProfileRow, type TownProfile, type TownProfilesFile,
+  buildSections, getTownProfilesState, hiLoRows, leadSentence, profileOf, retryTownProfiles, subscribeTownProfiles, rowValueText, scoreState, shortName, similarRow, similarTowns, townTitle,
+  type ProfileCtx, type ProfileRow, type TownProfile, type TownProfilesFile, type TownProfilesState,
 } from "./townProfileModel";
 import { POP_BREAKS, cellMetersOf, hexColors, fallbackTransitAttr, useTownProfileHexLayer, type CameraPadding } from "./townProfileHexLayer";
 import { LAYOUT } from "../styles/designTokens";
@@ -45,24 +45,18 @@ function useViewport(): { w: number; h: number } {
 }
 
 // ── 資料 ──────────────────────────────────────────────────────────
-type ProfilesState = { status: "loading" } | { status: "ready"; data: TownProfilesFile } | { status: "error" };
+type ProfilesState = TownProfilesState;
 
-/** 第一次用到才抓 town_profiles（模組層快取，失敗可重試） */
+/** 第一次用到才抓 town_profiles（模組層快取與狀態；面板與地圖共用，重試兩邊同步） */
 function useTownProfiles(): { state: ProfilesState; retry: () => void } {
   const T = useTerritoryText();
-  const [state, setState] = useState<ProfilesState>({ status: "loading" });
-  const [attempt, setAttempt] = useState(0);
-  useEffect(() => {
-    let cancelled = false;
-    setState({ status: "loading" });
-    loadTownProfiles(T.profileLoadingLabel).then(
-      (data) => { if (!cancelled) setState({ status: "ready", data }); },
-      () => { if (!cancelled) setState({ status: "error" }); },
-    );
-    return () => { cancelled = true; };
-    // 標籤只用在 loading 提示：換語系不必重抓
-  }, [attempt]);
-  return { state, retry: useCallback(() => setAttempt((n) => n + 1), []) };
+  const state = useSyncExternalStore(subscribeTownProfiles, getTownProfilesState, getTownProfilesState);
+  const label = T.profileLoadingLabel;
+  const labelRef = useRef(label);
+  labelRef.current = label;
+  // 標籤只用在 loading 提示：換語系不必重抓
+  useEffect(() => { if (getTownProfilesState().status !== "ready") retryTownProfiles(labelRef.current); }, []);
+  return { state, retry: useCallback(() => retryTownProfiles(labelRef.current), []) };
 }
 
 /** 句子與列用的語境：語系函式、行業名（英日文取 attributes 的 biz_div_*）、縣市名 */
