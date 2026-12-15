@@ -14361,6 +14361,13 @@
    "s3_key": "deploy-assets/world/vn_angiang_aquaculture_v3.pmtiles"
   },
   {
+   "path": "public/world/vn_angiang_crops.pmtiles",
+   "bytes": 6149016,
+   "sha256": "d4aaa00fb7577b8512c2626b27f0bd40ac4dfe4e4c871a0f2479cc1b8d691267",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/vn_angiang_crops.pmtiles"
+  },
+  {
    "path": "public/world/vn_angiang_demo_v2.pmtiles",
    "bytes": 110584,
    "sha256": "6fa25688215a1ae5cd2e15014150efeb2dc23456368f7f4b8551e0be2351e1fe",
@@ -14415,6 +14422,13 @@
    "sha256": "4ab2e74ca16a29a588e4c3abe4664ff655e92dada59eb3ef17f019a6242c996b",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/vn_farm_tracks.pmtiles"
+  },
+  {
+   "path": "public/world/vn_ferries_osm.pmtiles",
+   "bytes": 395192,
+   "sha256": "b055b872fa899843731fed53646319be715eddc69334365f21f3f07b27607339",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/vn_ferries_osm.pmtiles"
   },
   {
    "path": "public/world/vn_field_boundaries.pmtiles",
@@ -14485,6 +14499,13 @@
    "sha256": "6caf841be439d6fdeccdae9fc57b1f018930cef7303678fecd25a5aa667f3adc",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/vn_nature_spots.pmtiles"
+  },
+  {
+   "path": "public/world/vn_nav_aids_osm.pmtiles",
+   "bytes": 157819,
+   "sha256": "5fd8228c51c9ee8f0f19a4cec6e7c016135551d22584060105c1223cc0493421",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/vn_nav_aids_osm.pmtiles"
   },
   {
    "path": "public/world/vn_oil_gas_gem_v2.pmtiles",

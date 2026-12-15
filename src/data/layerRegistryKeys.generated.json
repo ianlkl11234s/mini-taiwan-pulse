@@ -18422,6 +18422,13 @@
   ]
  },
  {
+  "key": "vnAngiangCrops",
+  "country": "VN",
+  "datasets": [
+   "vn_angiang_crops"
+  ]
+ },
+ {
   "key": "vnAngiangDemo",
   "country": "VN",
   "datasets": [
@@ -18475,6 +18482,13 @@
   "country": "VN",
   "datasets": [
    "vn_farm_tracks"
+  ]
+ },
+ {
+  "key": "vnFerryRoutes",
+  "country": "VN",
+  "datasets": [
+   "vn_ferries_osm"
   ]
  },
  {
@@ -18538,6 +18552,13 @@
   "country": "VN",
   "datasets": [
    "vn_national_tourist_areas"
+  ]
+ },
+ {
+  "key": "vnNavAids",
+  "country": "VN",
+  "datasets": [
+   "vn_nav_aids_osm"
   ]
  },
  {
