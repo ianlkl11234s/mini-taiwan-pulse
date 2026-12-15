@@ -53,4 +53,11 @@ export type ThPopupType =
   | "thStations"
   | "thTransportHubs"
   | "thVeterinary"
-  | "thWeatherStations";
+  | "thWeatherStations"
+  | "thLocalWetlands"
+  | "thLargeReservoirs"
+  | "thTrafficSensors"
+  | "thFioPlantations"
+  | "thBathymetry"
+  | "thLighthouses"
+  | "thFerryRoutes";

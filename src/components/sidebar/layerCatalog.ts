@@ -4103,7 +4103,8 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "場站", layers: [fromManifest("thStations")] },
       { title: "樞紐節點", layers: [fromManifest("thTransportHubs")] },
       { title: "路網", layers: [fromManifest("thMajorRoads")] },
-      { title: "道路設施", layers: [fromManifest("thFootbridges"), fromManifest("thRailCrossings")] },
+      { title: "道路設施", layers: [fromManifest("thFootbridges"), fromManifest("thRailCrossings"), fromManifest("thTrafficSensors")] },
+      { title: "航道", layers: [fromManifest("thLighthouses"), fromManifest("thFerryRoutes")] },
       { title: "交通事故", layers: [fromManifest("thRoadAccidents")] },
     ],
   },
@@ -4146,6 +4147,7 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "流域", layers: [fromManifest("thBasins")] },
       { title: "灌溉", layers: [fromManifest("thIrrigationProjects")] },
+      { title: "水庫", layers: [fromManifest("thLargeReservoirs")] },
     ],
   },
   {
@@ -4205,8 +4207,8 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "保護區", layers: [fromManifest("thNationalParks")] },
-      { title: "林地", layers: [fromManifest("thNationalReservedForests"), fromManifest("thForestParks")] },
-      { title: "濕地", layers: [fromManifest("thRamsarSites")] },
+      { title: "林地", layers: [fromManifest("thNationalReservedForests"), fromManifest("thForestParks"), fromManifest("thFioPlantations")] },
+      { title: "濕地", layers: [fromManifest("thRamsarSites"), fromManifest("thLocalWetlands")] },
     ],
   },
   {
@@ -4255,6 +4257,7 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "保護區", layers: [fromManifest("thMarineProtectedAreas")] },
       { title: "潮位", layers: [fromManifest("thSeaLevelStations")] },
       { title: "海岸", layers: [fromManifest("thCoastalChange")] },
+      { title: "水深", layers: [fromManifest("thBathymetry")] },
     ],
   },
   {

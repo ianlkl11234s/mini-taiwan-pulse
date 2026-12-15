@@ -17547,6 +17547,13 @@
   ]
  },
  {
+  "key": "thBathymetry",
+  "country": "TH",
+  "datasets": [
+   "th_bathymetry"
+  ]
+ },
+ {
   "key": "thCoastalChange",
   "country": "TH",
   "datasets": [
@@ -17600,6 +17607,20 @@
   "country": "TH",
   "datasets": [
    "th_farm_markets"
+  ]
+ },
+ {
+  "key": "thFerryRoutes",
+  "country": "TH",
+  "datasets": [
+   "th_ferries_osm"
+  ]
+ },
+ {
+  "key": "thFioPlantations",
+  "country": "TH",
+  "datasets": [
+   "th_fio_plantations"
   ]
  },
  {
@@ -17684,6 +17705,27 @@
   "country": "TH",
   "datasets": [
    "th_landslide_safe_points"
+  ]
+ },
+ {
+  "key": "thLargeReservoirs",
+  "country": "TH",
+  "datasets": [
+   "th_large_reservoirs"
+  ]
+ },
+ {
+  "key": "thLighthouses",
+  "country": "TH",
+  "datasets": [
+   "th_lighthouses_osm"
+  ]
+ },
+ {
+  "key": "thLocalWetlands",
+  "country": "TH",
+  "datasets": [
+   "th_local_wetlands"
   ]
  },
  {
@@ -17887,6 +17929,13 @@
   "country": "TH",
   "datasets": [
    "th_terrain"
+  ]
+ },
+ {
+  "key": "thTrafficSensors",
+  "country": "TH",
+  "datasets": [
+   "th_traffic_sensors"
   ]
  },
  {

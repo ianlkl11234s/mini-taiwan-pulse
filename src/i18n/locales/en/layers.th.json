@@ -56,5 +56,12 @@
   "layer.thSoilPh": "Soil pH, about 1 km (Thailand)",
   "layer.thSoilOrganicCarbon": "Soil Organic Carbon, about 1 km (Thailand)",
   "layer.thCrops": "Major Crop Extents, Generalized (Thailand)",
-  "layer.thVeterinary": "Veterinary Clinics (Thailand)"
+  "layer.thVeterinary": "Veterinary Clinics (Thailand)",
+  "layer.thLocalWetlands": "Local Important Wetlands (Thailand)",
+  "layer.thLargeReservoirs": "Large Reservoirs (Thailand)",
+  "layer.thTrafficSensors": "Highway Traffic-Counter Locations, No Counts (Thailand)",
+  "layer.thFioPlantations": "FIO Plantations (Thailand)",
+  "layer.thBathymetry": "Nearshore Depth Contours, Gulf of Thailand",
+  "layer.thLighthouses": "Lighthouses & Navigation Marks, OSM (Thailand)",
+  "layer.thFerryRoutes": "Ferry Routes, OSM (Thailand)"
 }
