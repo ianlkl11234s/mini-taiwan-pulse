@@ -2175,6 +2175,13 @@
   ]
  },
  {
+  "key": "dkAfforestationSubsidy",
+  "country": "DK",
+  "datasets": [
+   "dk_afforestation_subsidy"
+  ]
+ },
+ {
   "key": "dkAirports",
   "country": "DK",
   "datasets": [
@@ -2235,6 +2242,13 @@
   "country": "DK",
   "datasets": [
    "dk_cycle_routes_osm"
+  ]
+ },
+ {
+  "key": "dkDsoSubstations",
+  "country": "DK",
+  "datasets": [
+   "dk_dso_substations"
   ]
  },
  {
@@ -2308,6 +2322,13 @@
   ]
  },
  {
+  "key": "dkLighthouses",
+  "country": "DK",
+  "datasets": [
+   "dk_lighthouses"
+  ]
+ },
+ {
   "key": "dkMarinePlan",
   "country": "DK",
   "datasets": [
@@ -2333,6 +2354,20 @@
   "country": "DK",
   "datasets": [
    "dk_oil_gas"
+  ]
+ },
+ {
+  "key": "dkOsmPower",
+  "country": "DK",
+  "datasets": [
+   "dk_osm_power"
+  ]
+ },
+ {
+  "key": "dkOsmWaterWorks",
+  "country": "DK",
+  "datasets": [
+   "dk_osm_water_works"
   ]
  },
  {
@@ -2406,6 +2441,13 @@
   ]
  },
  {
+  "key": "dkRiverBasins",
+  "country": "DK",
+  "datasets": [
+   "dk_river_basins"
+  ]
+ },
+ {
   "key": "dkRivers",
   "country": "DK",
   "datasets": [
@@ -2462,10 +2504,24 @@
   ]
  },
  {
+  "key": "dkWaterWells",
+  "country": "DK",
+  "datasets": [
+   "dk_water_wells"
+  ]
+ },
+ {
   "key": "dkWindChargingOsm",
   "country": "DK",
   "datasets": [
    "dk_wind_charging_osm"
+  ]
+ },
+ {
+  "key": "dkWindFarms",
+  "country": "DK",
+  "datasets": [
+   "dk_wind_farms"
   ]
  },
  {

@@ -66,3 +66,13 @@ export const DkFinancePostOsmHost = makeDkDataHost("dkFinancePostOsm");
 export const DkAnimalCareOsmHost = makeDkDataHost("dkAnimalCareOsm");
 export const DkRecyclingOsmHost = makeDkDataHost("dkRecyclingOsm");
 export const DkWasteFacilitiesOsmHost = makeDkDataHost("dkWasteFacilitiesOsm");
+
+// 補洞（2026-12-16）
+export const DkLighthousesHost = makeDkDataHost("dkLighthouses");
+export const DkWindFarmsHost = makeDkDataHost("dkWindFarms");
+export const DkDsoSubstationsHost = makeDkDataHost("dkDsoSubstations");
+export const DkWaterWellsHost = makeDkDataHost("dkWaterWells");
+export const DkRiverBasinsHost = makeDkDataHost("dkRiverBasins");
+export const DkAfforestationSubsidyHost = makeDkDataHost("dkAfforestationSubsidy");
+export const DkOsmPowerHost = makeDkDataHost("dkOsmPower");
+export const DkOsmWaterWorksHost = makeDkDataHost("dkOsmWaterWorks");
