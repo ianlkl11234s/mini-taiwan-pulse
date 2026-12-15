@@ -2726,3 +2726,11 @@ DATA_SCOPE（12 assets＋coverage＋privacy boundary）／PRINCIPLES（wrap-up v
 ### Memory output
 
 - PROJECTS 倉庫重組列納入十國；本段。教訓寫回 analytics `country-landing.md`（#608）。
+
+## 2026-12-15：地方輪廓鄉鎮檔案七批一天上線
+
+- 做法有效：先盤點總表（89 題）→ 站主一次拍板章節與口徑 → 資料端每批一個新 tag、只改 town_profiles／town_details（格網沿用舊 tag，不重傳 260 MB）→ 每批跑逐欄回歸（舊欄位 0 變動）＋手算回原始檔。
+- 踩坑：`describe.skipIf` 本體仍會執行，CI 沒有 gitignored 資料檔時直接 ENOENT（第二次出現；#1497 CI 紅）。資料測試的讀檔要包在 existsSync 判斷裡。
+- 踩坑：每版 INTER 用 cp -cR 複製，du 看起來 4 GB×8，實際只有重跑那版占空間；留著任何一份 clone 都不會釋放。只加鄉鎮題時 16／19 不讀 INTER，不必複製。
+- 站主偏好再確認：側欄每列只留名稱、年份、數字、名次，說明一律預設收合；資料有疑慮時傾向照樣呈現並註明限制，不因樣本少就不上。
+- 發版前 develop 會被其他 session 持續合入（本日兩次出現範圍外 PR）；每次發版前重列 `origin/master..origin/develop` 並對站主說明。
