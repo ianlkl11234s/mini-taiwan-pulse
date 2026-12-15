@@ -342,6 +342,13 @@ idAquaculture,養殖池 Aquaculture Ponds,ID,印尼,農業,custom,verified,id_aq
 idFarmland,農地面（OSM 派生） Farmland (OSM-derived),ID,印尼,農業,custom,verified,id_farmland,,ds_agriculture_id_farmland,MULTIPOLYGON+POLYGON,2026-11-24,unknown,yes,spatial,warehouse,warehouse,official,,,,,,"印尼農地面 95,084 處（OSM 派生：農地、果園、農場院落；z8 起顯示）"
 idVeterinary,獸醫院 Veterinary Clinics,ID,印尼,農業,custom,verified,id_veterinary,,ds_animal_welfare_id_veterinary,POINT,2026-11-24,unknown,yes,spatial,warehouse,warehouse,official,,,,,,印尼獸醫院 763 處（Overture，非官方）
 idIkn,新首都 IKN 範圍與規劃 New Capital (IKN) Boundaries & Planning,ID,印尼,底圖,custom,verified,id_ikn,,ds_planning_id_ikn,POLYGON,2026-11-24,unknown,yes,spatial,warehouse,warehouse,unknown,,,,,,印尼新首都 IKN 四個互相重疊的範圍（IKN 範圍、RDTR 4、BWP 北部 1、BWP 六分區）
+idRivers,河川 Rivers,ID,印尼,水資源,custom,verified,id_rivers,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"印尼河川線 70,587 條與河川面 2,395（BNPB，授權未明示；等級依線長）"
+idDams,水壩與水庫 Dams & Reservoirs,ID,印尼,水資源,custom,verified,id_dams,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"印尼水壩 124 座與水庫範圍 83 面（Global Dam Watch v1.0，CC BY）"
+idVillageTourism,觀光村 Tourism Villages,ID,印尼,觀光,custom,verified,id_village_tourism,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"Jadesta 觀光村 2,533 處（已剔除共用預設座標；各村自行登錄、授權未明示）"
+idLighthouses,燈塔 Lighthouses,ID,印尼,交通,custom,verified,id_lighthouses_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"印尼燈塔與航行燈 876 處（OSM，不可用於航行）"
+idNavMarks,航標 Navigation Marks,ID,印尼,交通,custom,verified,id_nav_marks_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"印尼立標與浮標 523 處（OSM，覆蓋不均，不可用於航行）"
+idFerries,渡輪航線 Ferry Routes,ID,印尼,交通,custom,verified,id_ferries_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"印尼渡輪航線 951 條（OSM，往返合併）"
+idHistQuakes,歷史地震（USGS，M4.5 以上） Historical Earthquakes (USGS),ID,印尼,災害,custom,verified,id_usgs_quakes,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"印尼周邊歷史地震 44,395 筆（USGS ComCat，M4.5 以上，靜態快照）"
 vnTerrainHillshade,山體陰影 Hillshade,VN,越南,底圖,custom,verified,vn_terrain,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,越南山體陰影（Copernicus DEM GLO-90，約 90 m；只保留陸域）
 vnTerrainRelief,色別標高 Elevation Tint,VN,越南,底圖,custom,verified,vn_terrain,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"越南色別標高（0–3,147 m 九段色帶，≤0 m 透明）"
 vnLandslideSusceptibility,崩塌潛勢（區域模型圖） Landslide Susceptibility (regional model),VN,越南,災害,custom,verified,vn_landslide_susceptibility,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,越南崩塌潛勢（低、中、高三級；極低不畫；區域模型圖，只有圖、不能分析）
@@ -1654,7 +1661,7 @@ ieCoillteRecreation,國有林遊憩點與森林入口 Coillte Recreation Sites &
 ieCoillteForestRoads,國有林林道與遊憩步道 Coillte Forest Roads & Recreation Trails（Coillte）,IE,愛爾蘭,林業,supabase,verified,ie_coillte_forest_roads,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"站主限定。愛爾蘭 Coillte 國有林林道 15,877 條與遊憩步道 1,199 條；授權限私人研究，不公開"
 caAdminBoundaries,行政區界 Administrative Boundaries,CA,加拿大,底圖,custom,verified,ca_admin_boundaries,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"加拿大行政區界（省／地區 13、普查區 293、普查分區 5,161；Statistics Canada 2021 Census）"
 caTransitStops,公共運輸站點 Transit Stops (GTFS),CA,加拿大,交通,custom,verified,ca_transit_stops,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"加拿大公共運輸站點 133,029 站（135 個 GTFS feed，經 Mobility Database）"
-caAirportsPorts,機場與港口 Airports & Ports,CA,加拿大,交通,custom,verified,ca_airports_ports,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"加拿大機場 2,295 處與港口 1,395 處（StatCan Open Database of Infrastructure v2）"
+caAirportsPorts,機場與港口 Airports & Ports,CA,加拿大,交通,custom,verified,ca_airports_ports,,ds_transportation_ca_airports_ports,POINT,2026-12-15,unknown,yes,spatial,warehouse,warehouse,unknown,,,,,,"加拿大機場 2,295 處與港口 1,395 處（StatCan Open Database of Infrastructure v2）"
 caMajorRoads,主要道路 Major Roads (NRN),CA,加拿大,交通,custom,verified,ca_major_roads,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,加拿大主要道路（高速、快速、有編號的省道級幹道；Statistics Canada NRN）
 caRailways,鐵道 Railways,CA,加拿大,交通,custom,verified,ca_railways,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,加拿大鐵道軌道與車站（NRCan CanVec 2023，經 StatCan ODI v2）
 caPowerPlants,電廠 Power Plants,CA,加拿大,能源,custom,verified,ca_power_plants,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"加拿大電廠 1,125 座（NRCan NACEI 2017；依燃料分色、容量分 4 級大小）"

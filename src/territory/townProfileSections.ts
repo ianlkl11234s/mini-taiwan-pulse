@@ -35,14 +35,14 @@ export const MAIN_MAX = 6;
 /** 十一段，依序。輔助指標 bed_nb、stop、flood、debris 也列，但不進前三／後三 */
 export const SECTION_DEFS: readonly SectionDef[] = [
   { id: "population", titleKey: "territory.profile.sec.population", main: ["reg_pop", "growth", "old", "solo_hh", "gfr"], more: ["birth_rate", "death_rate"], introIsData: true, blocks: { main: ["pyramid"], more: ["marital", "edu"] } },
-  { id: "flow", titleKey: "territory.profile.sec.flow", main: ["night_vs_reg", "commute_out", "weekend_ratio"], more: [] },
-  { id: "care", titleKey: "territory.profile.sec.care", main: ["bed", "bed_nb", "cvs", "smr", "doctors"], more: ["clinic_peds", "clinic_obgyn", "bed_acute", "bed_chronic", "bed_psych", "finance_branch", "home_death"], tables: { main: ["dist"] } },
-  { id: "transport", titleKey: "territory.profile.sec.transport", main: ["bus", "stop", "accident_per_km2"], more: [] },
-  { id: "work", titleKey: "territory.profile.sec.work", main: ["st_jobs_ratio", "st_prod_per_worker", "tour_lodging_count", "work_pop", "biz_age", "factory"], more: [], introIsData: true, blocks: { main: ["industry"] } },
-  { id: "agri", titleKey: "territory.profile.sec.agri", main: ["farmland", "crop_top", "soil_top", "aqua_land"], more: ["crop_top#2", "crop_top#3", "soil_ph"], tables: { main: ["livestock"] } },
-  { id: "housing", titleKey: "territory.profile.sec.housing", main: ["st_pir_std", "inc", "price", "unused_housing", "kwh_hh", "income_spread"], more: [], blocks: { more: ["income"] } },
-  { id: "hazard", titleKey: "territory.profile.sec.hazard", main: ["forest", "flood", "debris", "st_shelter_indoor_per100", "debris_red", "debris_streams"], more: [] },
-  { id: "pollution", titleKey: "territory.profile.sec.pollution", main: ["complaint_top", "pm25", "soilgw"], more: ["complaint_top#2", "complaint_top#3", "penalty", "livestock_water"] },
-  { id: "ethnic", titleKey: "territory.profile.sec.ethnic", main: ["indigenous", "nrc", "foreign_origin", "surname"], more: [] },
+  { id: "flow", titleKey: "territory.profile.sec.flow", main: ["night_vs_reg", "commute_out", "weekend_ratio", "day_night"], more: [] },
+  { id: "care", titleKey: "territory.profile.sec.care", main: ["bed", "bed_nb", "cvs", "smr", "doctors", "fire"], more: ["fire_resp", "clinic_peds", "clinic_obgyn", "bed_acute", "bed_chronic", "bed_psych", "finance_branch", "home_death", "uninsured", "kg_public"], tables: { main: ["dist"] } },
+  { id: "transport", titleKey: "territory.profile.sec.transport", main: ["bus", "stop", "accident_per_km2", "acc_casualty", "ped_share"], more: [] },
+  { id: "work", titleKey: "territory.profile.sec.work", main: ["st_jobs_ratio", "st_prod_per_worker", "tour_lodging_count", "work_pop", "biz_age", "factory"], more: ["biz_new3", "rooms_100"], introIsData: true, blocks: { main: ["industry"] } },
+  { id: "agri", titleKey: "territory.profile.sec.agri", main: ["farmland", "crop_top", "soil_top", "aqua_land", "rice_share", "chicken_pp"], more: ["crop_top#2", "crop_top#3", "soil_ph"], tables: { main: ["livestock"] } },
+  { id: "housing", titleKey: "territory.profile.sec.housing", main: ["st_pir_std", "inc", "price", "unused_housing", "kwh_hh", "income_spread"], more: ["asset_income", "price_yoy"], blocks: { more: ["income"] } },
+  { id: "hazard", titleKey: "territory.profile.sec.hazard", main: ["forest", "flood", "debris", "st_shelter_indoor_per100", "debris_red", "debris_streams"], more: ["big_slide", "flood_years", "green_m2", "eco_core"] },
+  { id: "pollution", titleKey: "territory.profile.sec.pollution", main: ["complaint_top", "pm25", "soilgw", "complaint_rate", "river_rpi"], more: ["complaint_top#2", "complaint_top#3", "penalty", "livestock_water"] },
+  { id: "ethnic", titleKey: "territory.profile.sec.ethnic", main: ["indigenous", "nrc", "foreign_origin", "surname", "deity_top"], more: [] },
   { id: "politics", titleKey: "territory.profile.sec.politics", main: ["turnout26"], more: [], tables: { main: ["pres24", "party24", "mayor26"] }, blocks: { more: ["pres"] } },
 ];

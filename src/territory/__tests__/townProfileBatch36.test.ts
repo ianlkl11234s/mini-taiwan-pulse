@@ -15,8 +15,8 @@ import { SECTION_DEFS } from "../townProfileSections";
 import { buildSections, rowsOf, rowValueText, type ProfileCtx, type TownProfilesFile } from "../townProfileModel";
 
 const root = join(__dirname, "..", "..", "..");
-const PROFILES = join(root, "public/geo/h3_territory/town_profiles_20261220.json");
-const DETAILS = join(root, "public/geo/h3_territory/town_details_20261220.json");
+const PROFILES = join(root, "public/geo/h3_territory/town_profiles_20261221.json");
+const DETAILS = join(root, "public/geo/h3_territory/town_details_20261221.json");
 const load = (lang: string): Record<string, string> => JSON.parse(readFileSync(join(root, "src/i18n/locales", lang, "territory.json"), "utf8"));
 const INTL = { "zh-TW": "zh-TW", en: "en-US", ja: "ja-JP" } as const;
 const CJK = /[　-〿㐀-鿿豈-﫿＀-￯]/;
@@ -201,7 +201,7 @@ describe.skipIf(!HAS)("鄉鎮檔案第 3–6 批：實際資料（本機有檔�
 
   it("族群：原住民占比＋最大族、新住民子女、外來入籍、第一大姓；只有數字與名稱，沒有名次", () => {
     const e = secs(XIULIN).find((s) => s.id === "ethnic")!;
-    expect(e.rows.map((r) => r.id)).toEqual(["indigenous", "nrc", "foreign_origin", "surname"]);
+    expect(e.rows.map((r) => r.id)).toEqual(["indigenous", "nrc", "foreign_origin", "surname", "deity_top"]);
     for (const r of e.rows) expect(r.rank, r.id).toBeNull();
     expect(e.rows[0]!.notes.join("")).toContain("太魯閣族");
     expect(rowOf(UWU, "indigenous")!.notes.join("")).toContain("不列最多的族");

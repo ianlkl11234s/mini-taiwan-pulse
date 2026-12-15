@@ -173,7 +173,7 @@ describe("鄉鎮檔案：列、名次、並列", () => {
     for (const s of SECTION_DEFS) {
       expect(MAIN_MAX).toBe(6);
       expect(s.main.length, s.id).toBeLessThanOrEqual(6);
-      const ASPECTS = ["commute_out", "unused_housing", "gfr", "solo_hh", "kwh_hh", "crop_top", "debris_red", "night_vs_reg", "weekend_ratio", "smr", "complaint_top", "turnout26", "birth_rate", "death_rate", "home_death", "income_spread", "work_pop", "biz_age", "doctors", "clinic_peds", "clinic_obgyn", "bed_acute", "bed_chronic", "bed_psych", "finance_branch", "farmland", "soil_top", "soil_ph", "aqua_land", "factory", "debris_streams", "pm25", "soilgw", "penalty", "livestock_water", "indigenous", "nrc", "foreign_origin", "surname"];
+      const ASPECTS = ["commute_out", "unused_housing", "gfr", "solo_hh", "kwh_hh", "crop_top", "debris_red", "night_vs_reg", "weekend_ratio", "smr", "complaint_top", "turnout26", "birth_rate", "death_rate", "home_death", "income_spread", "work_pop", "biz_age", "doctors", "clinic_peds", "clinic_obgyn", "bed_acute", "bed_chronic", "bed_psych", "finance_branch", "farmland", "soil_top", "soil_ph", "aqua_land", "factory", "debris_streams", "pm25", "soilgw", "penalty", "livestock_water", "indigenous", "nrc", "foreign_origin", "surname", "day_night", "fire", "fire_resp", "asset_income", "rice_share", "uninsured", "ped_share", "kg_public", "acc_casualty", "biz_new3", "rooms_100", "chicken_pp", "big_slide", "flood_years", "green_m2", "eco_core", "complaint_rate", "deity_top", "price_yoy", "river_rpi"];
       for (const id of [...s.main, ...s.more]) {
         const base = id.split("#")[0]!; // key#n＝該題第 n 名項目
         expect(!!SCHEMA.indicators[base] || ASPECTS.includes(base), id).toBe(true);
@@ -326,7 +326,7 @@ describe("鄉鎮檔案：開關與還原", () => {
   });
 });
 
-const REAL = join(root, "public/geo/h3_territory/town_profiles_20261220.json");
+const REAL = join(root, "public/geo/h3_territory/town_profiles_20261221.json");
 describe.skipIf(!existsSync(REAL))("鄉鎮檔案：資料契約（本機有檔才跑）", () => {
   const data: TownProfilesFile = existsSync(REAL) ? JSON.parse(readFileSync(REAL, "utf8")) : ({} as never);
   it("368 個鄉鎮，每個都有 bbox、sim 代碼存在、ind 是 7 欄", () => {
@@ -362,7 +362,7 @@ describe.skipIf(!existsSync(REAL))("鄉鎮檔案：資料契約（本機有檔�
   it("368 鄉鎮 × 全指標：名次方向用原始值獨立重算（高／低、並列），0 值不出現名次、非 0 不顯示成 0", () => {
     const ctx = realCtx("zh-TW");
     const all: Record<string, number[]> = {};
-    for (const id of Object.keys(data._schema.indicators)) all[id] = Object.values(data.towns).map((t) => t.ind[id]?.[0]).filter((v): v is number => typeof v === "number" && !(["debris_red", "aqua_land", "factory", "farmland"].includes(id) && v === 0)); // 這幾題 0 不排名，名次只在值 > 0 之間
+    for (const id of Object.keys(data._schema.indicators)) all[id] = Object.values(data.towns).map((t) => t.ind[id]?.[0]).filter((v): v is number => typeof v === "number" && !(["debris_red", "aqua_land", "factory", "farmland", "big_slide", "flood_years", "eco_core", "rooms_100"].includes(id) && v === 0)); // 這幾題 0 不排名，名次只在值 > 0 之間
     let checked = 0;
     for (const [code, t] of Object.entries(data.towns)) {
       for (const [id, def] of Object.entries(data._schema.indicators)) {
@@ -376,7 +376,7 @@ describe.skipIf(!existsSync(REAL))("鄉鎮檔案：資料契約（本機有檔�
         const tie = vals.filter((x) => x === v).length;
         if (v === 0) {
           expect(row.rank ?? "", `${code} ${id} 0 值`).not.toMatch(/第|\d+ 高|\d+ 低/);
-          expect(row.value, `${code} ${id}`).toBe("0");
+          expect(row.value, `${code} ${id}`).toBe(["big_slide", "flood_years", "green_m2", "eco_core"].includes(id) ? "沒有" : "0"); // 環境與災害四題 0 寫「沒有」
           expect(row.position).toBe(0);
           continue;
         }
