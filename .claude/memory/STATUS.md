@@ -1,9 +1,15 @@
 # Status
 
-**最後更新**：2026-12-15 v2.66.0 發版（鄉鎮檔案第 7 批、印尼補層）。最近一次發版：2026-12-15 v2.66.0（前一版 v2.65.0 於 2026-12-15）。
+**最後更新**：2026-12-15 收尾（v2.66.0 後 develop 另有 #1510 未發版）。最近一次發版：2026-12-15 v2.66.0（前一版 v2.65.0 於 2026-12-15）。
 
 > 本檔只留**最近一次發版**的 checkpoint；發下一版時整段換掉，舊段移到 `docs/archive/<日期>/STATUS-history.md`。最近的歷史：[`docs/archive/2026-11-30/STATUS-history.md`](../../docs/archive/2026-11-30/STATUS-history.md)（11-17～11-29，v2.38.0～v2.49.0）、[`docs/archive/2026-11-08/STATUS-history.md`](../../docs/archive/2026-11-08/STATUS-history.md)（10-28～11-16，含 v2.37.1）、[`docs/archive/2026-10-27/STATUS-history.md`](../../docs/archive/2026-10-27/STATUS-history.md)。
 > 現況入口是 [`docs/PROJECTS.md`](../../docs/PROJECTS.md)；單一任務看 [`BACKLOG.md`](./BACKLOG.md) 對應主題群。
+
+## 2026-12-15：v2.66.0 之後（develop，未發版）
+
+- #1510：英文介面輪廓卡與鄉鎮檔案英譯、各列說明預設收合（TownProfileNotes）、房價五年變化＋逐年折線（資料 20261222，analytics #612；兩檔已上 S3＋R2，大小核對）。站主：先到 dev，下次發版帶上。
+- analytics intermediate 的 tw_h3_grid_* 已全部刪除（站主同意）；只加鄉鎮題時 16／19 不讀 INTER。
+- 下一步：TERR-14（2025 房價筆數）、TERR-15（town_profiles 拆檔）、TERR-13（政治分類，等站主）。
 
 ## 2026-12-15：v2.66.0
 
