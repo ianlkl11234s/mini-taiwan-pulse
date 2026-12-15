@@ -1,5 +1,5 @@
 {
-  "count": 12,
+  "count": 17,
   "gisLayers": {
     "usAdminBoundaries": {
       "layers": [
@@ -7,6 +7,24 @@
         "us-admin-state-fill"
       ],
       "type": "usAdminBoundaries"
+    },
+    "usAirspace": {
+      "layers": [
+        "us-airspace-fill"
+      ],
+      "type": "usAirspace"
+    },
+    "usAmtrakRoutes": {
+      "layers": [
+        "us-amtrak-routes-line"
+      ],
+      "type": "usAmtrakRoutes"
+    },
+    "usFerryRoutes": {
+      "layers": [
+        "us-ferry-routes-line"
+      ],
+      "type": "usFerryRoutes"
     },
     "usFuelStations": {
       "layers": [
@@ -19,6 +37,22 @@
         "us-highways-line"
       ],
       "type": "usHighways"
+    },
+    "usNavAids": {
+      "layers": [
+        "us-aton-major-lights-circle",
+        "us-aton-lights-circle",
+        "us-aton-lighted-buoys-circle",
+        "us-aton-buoys-circle",
+        "us-aton-marks-circle"
+      ],
+      "type": "usNavAids"
+    },
+    "usOceanStations": {
+      "layers": [
+        "us-ocean-stations-circle"
+      ],
+      "type": "usOceanStations"
     },
     "usOilGas": {
       "layers": [
@@ -99,6 +133,123 @@
         ],
         "type": "select",
         "value": "state"
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "usAirspace": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "B 級管制空域（大型機場，369）",
+            "value": "class_b"
+          },
+          {
+            "label": "C 級管制空域（中型機場，333）",
+            "value": "class_c"
+          },
+          {
+            "label": "D 級管制空域（有塔台機場，568）",
+            "value": "class_d"
+          },
+          {
+            "label": "限制區 R（549）",
+            "value": "restricted"
+          },
+          {
+            "label": "禁航區 P（13）",
+            "value": "prohibited"
+          },
+          {
+            "label": "軍事作業區 MOA（711）",
+            "value": "moa"
+          },
+          {
+            "label": "警告區 W（201）",
+            "value": "warning"
+          },
+          {
+            "label": "警戒 A、危險 D 區（39）",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "class_b",
+          "class_c",
+          "class_d",
+          "restricted",
+          "prohibited",
+          "moa",
+          "warning",
+          "other"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "usAmtrakRoutes": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "Amtrak 客運路線（49 條）",
+            "value": "amtrak"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "amtrak"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "usFerryRoutes": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "載車航線（汽車渡輪，197）",
+            "value": "vehicle"
+          },
+          {
+            "label": "僅載客航線（169）",
+            "value": "passenger"
+          },
+          {
+            "label": "載車數未回報（168）",
+            "value": "unknown"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "vehicle",
+          "passenger",
+          "unknown"
+        ]
       },
       {
         "label": "透明度 0.85",
@@ -215,6 +366,122 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
+      }
+    ],
+    "usNavAids": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "燈塔與固定燈（14,635；z3 起只畫燈程 ≥ 10 海浬的 407 處）",
+            "value": "light"
+          },
+          {
+            "label": "燈浮標（6,990；z7 起）",
+            "value": "lighted_buoy"
+          },
+          {
+            "label": "浮標（10,757；z8 起）",
+            "value": "buoy"
+          },
+          {
+            "label": "無燈標誌（15,967；z9 起）",
+            "value": "daybeacon"
+          },
+          {
+            "label": "其他（風機、雷達標、AIS、橋梁標誌等，1,114；z9 起）",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "light",
+          "lighted_buoy",
+          "buoy",
+          "daybeacon",
+          "other"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usOceanStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "潮位站（NOAA CO-OPS，225）",
+            "value": "tide"
+          },
+          {
+            "label": "五大湖水位站（NOAA CO-OPS，50）",
+            "value": "lake"
+          },
+          {
+            "label": "浮標站（285）",
+            "value": "buoy"
+          },
+          {
+            "label": "岸基、固定觀測站（469）",
+            "value": "fixed"
+          },
+          {
+            "label": "油氣平台上的站（31）",
+            "value": "platform"
+          },
+          {
+            "label": "海嘯監測浮標（DART，12）",
+            "value": "dart"
+          },
+          {
+            "label": "其他（20）",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "tide",
+          "lake",
+          "buoy",
+          "fixed",
+          "platform",
+          "dart",
+          "other"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "usOilGas": [

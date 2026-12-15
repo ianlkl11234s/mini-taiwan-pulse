@@ -114,3 +114,12 @@ export const ThCropsHost = W("thCrops");
 export const ThVeterinaryHost = W("thVeterinary");
 export const ThSoilPhHost = makeThRasterHost("thSoilPh");
 export const ThSoilOrganicCarbonHost = makeThRasterHost("thSoilOrganicCarbon");
+
+// 補洞（2026-12-15）：規格在 thFillSpecs.ts
+export const ThLocalWetlandsHost = W("thLocalWetlands");
+export const ThLargeReservoirsHost = W("thLargeReservoirs");
+export const ThTrafficSensorsHost = W("thTrafficSensors");
+export const ThFioPlantationsHost = W("thFioPlantations");
+export const ThBathymetryHost = W("thBathymetry");
+export const ThLighthousesHost = W("thLighthouses");
+export const ThFerryRoutesHost = W("thFerryRoutes");

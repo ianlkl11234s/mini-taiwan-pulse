@@ -14,10 +14,10 @@ import { categoricalColor, categoricalNeutral } from "../map/mapStyleScale";
 import { TERRITORY_LOADING_LABEL } from "./territoryText";
 
 // 一對資產一起換版（S3／R2 只寫不覆蓋）：資料重產時兩個檔名的日期一起改
-export const TERRITORY_ATTRIBUTES_URL = "./geo/h3_territory/attributes_20261214.json";
-export const TERRITORY_PMTILES_URL = "./geo/h3_territory/tw_h3_grid_20261214.pmtiles";
+export const TERRITORY_ATTRIBUTES_URL = "./geo/h3_territory/attributes_20261215.json";
+export const TERRITORY_PMTILES_URL = "./geo/h3_territory/tw_h3_grid_20261215.pmtiles";
 /** 鄉鎮／村里界面（圖層 town、village），和格子 PMTiles 同版一起換 */
-export const TERRITORY_ADMIN_PMTILES_URL = "./geo/h3_territory/tw_h3_admin_20261214.pmtiles";
+export const TERRITORY_ADMIN_PMTILES_URL = "./geo/h3_territory/tw_h3_admin_20261215.pmtiles";
 export const TERRITORY_SOURCE_LAYER = "cells";
 export const TERRITORY_RESOLUTIONS = [5, 6, 7, 8, 9] as const;
 export type TerritoryRes = (typeof TERRITORY_RESOLUTIONS)[number];
@@ -255,6 +255,11 @@ export const ATTR_NATURE: Readonly<Record<string, AttrNature>> = {
   landslide_growing: "flag",
   // 20261214 交通：公共運輸班次等級（格心類別，只有 res9、res8）
   transit_level: "raw",
+  // 20261215 鄉鎮值（只有鄉鎮層級）：數字與類別都是原始量，不排名（排名只在鄉鎮檔案）
+  ...Object.fromEntries(
+    ["commute_out", "unused_housing", "gfr", "solo_hh", "kwh_hh", "crop_top", "crop_top_share", "debris_red", "night_vs_reg", "weekend_ratio", "smr", "complaint_top", "complaint_top_share"]
+      .map((k) => [k, "raw" as AttrNature]),
+  ),
   // 20261201 狀態大類：主屬性與輔助數字都是原始量（主屬性用固定級距上色，有等級者另讀 score_keys），位置未確認是旗標
   ...Object.fromEntries(
     STATE_FAMILIES_KEYS().map((k) => [k, (k === "st_power_loc_uncertain" || k === "st_transit_low_registry" ? "flag" : "raw") as AttrNature]),

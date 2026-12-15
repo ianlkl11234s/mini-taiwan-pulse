@@ -37,4 +37,12 @@ export type NlPopupType =
   | "nlWastewaterPlants"
   | "nlWaterBoards"
   | "nlWaterways"
-  | "nlWindTurbines";
+  | "nlWindTurbines"
+  | "nlOffshoreWind"
+  | "nlShellfishHabitats"
+  | "nlRegionalDikes"
+  | "nlWaterStations"
+  | "nlBrabantFaults"
+  | "nlNavMarks"
+  | "nlLighthouses"
+  | "nlFerryRoutes";

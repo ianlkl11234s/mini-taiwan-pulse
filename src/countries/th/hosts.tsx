@@ -1,7 +1,7 @@
 // 泰國國家包：hosts.tsx（B1 P5a；由 scripts/layers/move-country-pack.ts 從中央登記簿搬來，之後就在這裡維護）。
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
 import type { LayerHookEntry } from "../../layers/layerHookRegistry";
-import { ThAccommodationHost, ThAdminHost, ThAirQualityStationsHost, ThArtsEventsHost, ThBanksHost, ThBasinsHost, ThCoastalChangeHost, ThCropsHost, ThEecHost, ThElderlyHousingHost, ThElectionConstituenciesHost, ThExperiencesHost, ThFactoriesHost, ThFarmMarketsHost, ThFloodHistoryHost, ThFootbridgesHost, ThForestParksHost, ThFuelStationsHost, ThHealthFacilitiesHost, ThHighlandVillagesHost, ThHistoricSitesHost, ThIrrigationProjectsHost, ThJailsCourtsHost, ThKindergartensHost, ThLandfillsHost, ThLandslideSafePointsHost, ThMajorRoadsHost, ThMarineHabitatsHost, ThMarineProtectedAreasHost, ThMuseumsLibrariesHost, ThNationalParksHost, ThNationalReservedForestsHost, ThNatureSpotsHost, ThParksHost, ThPipelinesHost, ThPlaceNamesHost, ThPlacesOfWorshipHost, ThPoliceStationsHost, ThPopulationHost, ThPostOfficesHost, ThPowerGridHost, ThPowerPlantsHost, ThProvinceSocioeconomicHost, ThRailCrossingsHost, ThRamsarSitesHost, ThRenewablesHost, ThRoadAccidentsHost, ThSchoolsHost, ThSeaLevelStationsHost, ThSoilOrganicCarbonHost, ThSoilPhHost, ThSportsVenuesHost, ThStationsHost, ThTerrainHillshadeHost, ThTerrainReliefHost, ThTransportHubsHost, ThVeterinaryHost, ThWeatherStationsHost } from "./thailandHosts";
+import { ThLocalWetlandsHost, ThLargeReservoirsHost, ThTrafficSensorsHost, ThFioPlantationsHost, ThBathymetryHost, ThLighthousesHost, ThFerryRoutesHost, ThAccommodationHost, ThAdminHost, ThAirQualityStationsHost, ThArtsEventsHost, ThBanksHost, ThBasinsHost, ThCoastalChangeHost, ThCropsHost, ThEecHost, ThElderlyHousingHost, ThElectionConstituenciesHost, ThExperiencesHost, ThFactoriesHost, ThFarmMarketsHost, ThFloodHistoryHost, ThFootbridgesHost, ThForestParksHost, ThFuelStationsHost, ThHealthFacilitiesHost, ThHighlandVillagesHost, ThHistoricSitesHost, ThIrrigationProjectsHost, ThJailsCourtsHost, ThKindergartensHost, ThLandfillsHost, ThLandslideSafePointsHost, ThMajorRoadsHost, ThMarineHabitatsHost, ThMarineProtectedAreasHost, ThMuseumsLibrariesHost, ThNationalParksHost, ThNationalReservedForestsHost, ThNatureSpotsHost, ThParksHost, ThPipelinesHost, ThPlaceNamesHost, ThPlacesOfWorshipHost, ThPoliceStationsHost, ThPopulationHost, ThPostOfficesHost, ThPowerGridHost, ThPowerPlantsHost, ThProvinceSocioeconomicHost, ThRailCrossingsHost, ThRamsarSitesHost, ThRenewablesHost, ThRoadAccidentsHost, ThSchoolsHost, ThSeaLevelStationsHost, ThSoilOrganicCarbonHost, ThSoilPhHost, ThSportsVenuesHost, ThStationsHost, ThTerrainHillshadeHost, ThTerrainReliefHost, ThTransportHubsHost, ThVeterinaryHost, ThWeatherStationsHost } from "./thailandHosts";
 
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("TH", n)。 */
 export const TH_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry[]>> = {
@@ -67,6 +67,14 @@ export const TH_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry
   { id: "useThVeterinaryLayer", keys: ["thVeterinary"], Host: ThVeterinaryHost },
   { id: "useThSoilPhLayer", keys: ["thSoilPh"], Host: ThSoilPhHost },
   { id: "useThSoilOrganicCarbonLayer", keys: ["thSoilOrganicCarbon"], Host: ThSoilOrganicCarbonHost },
+  // 補洞（2026-12-15）
+  { id: "useThLocalWetlandsLayer", keys: ["thLocalWetlands"], Host: ThLocalWetlandsHost },
+  { id: "useThLargeReservoirsLayer", keys: ["thLargeReservoirs"], Host: ThLargeReservoirsHost },
+  { id: "useThTrafficSensorsLayer", keys: ["thTrafficSensors"], Host: ThTrafficSensorsHost },
+  { id: "useThFioPlantationsLayer", keys: ["thFioPlantations"], Host: ThFioPlantationsHost },
+  { id: "useThBathymetryLayer", keys: ["thBathymetry"], Host: ThBathymetryHost },
+  { id: "useThLighthousesLayer", keys: ["thLighthouses"], Host: ThLighthousesHost },
+  { id: "useThFerryRoutesLayer", keys: ["thFerryRoutes"], Host: ThFerryRoutesHost },
   ],
   // <codemod:append TH_PACK_HOST_SLOTS>
 };

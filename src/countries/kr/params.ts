@@ -8,6 +8,7 @@ import { KR_DATA_SPECS } from "./krDataLayers";
 import { KR_SKI_PARAMS } from "./krSkiSpecs";
 import { KR_SKIMAP_PARAMS } from "./krSkimapOwnerSpecs";
 import { KR_FOREST_PARAMS } from "./krForestOsmSpecs";
+import { KR_FILL_PARAMS } from "./krFillSpecs";
 
 const KR_OPT_RAIL_NETWORK: KrOpt = [["korail_only", "KORAIL 幹線車站"], ["urban_only", "都市鐵道車站"], ["both", "KORAIL 與都市鐵道共站"]];
 
@@ -65,5 +66,6 @@ export const KR_PACK_PARAMS = {
   ...KR_SKI_PARAMS,
   ...KR_SKIMAP_PARAMS,
   ...KR_FOREST_PARAMS,
+  ...KR_FILL_PARAMS,
   // <codemod:append KR_PACK_PARAMS>
 } satisfies Partial<Record<KrLayerKey, LayerParamSpec[]>>;

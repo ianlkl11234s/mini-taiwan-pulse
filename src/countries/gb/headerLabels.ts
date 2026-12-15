@@ -1,6 +1,7 @@
 // 英國國家包：headerLabels.ts（B1 P5a；由 scripts/layers/move-country-pack.ts 從中央登記簿搬來，之後就在這裡維護）。
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
 import type { GbPopupType } from "./popupTypes";
+import { GB_FILL_HEADER_LABELS } from "./gbFillLayers";
 
 export const GB_PACK_HEADER_LABELS = {
   gbAdminBoundaries: "地方政府區 LAD",
@@ -70,5 +71,6 @@ export const GB_PACK_HEADER_LABELS = {
   gbRadon: "氡氣指示圖 Radon",
   gbRadiation: "環境輻射 Gamma Dose",
   gbEarthquakes: "地震目錄 Earthquakes",
+  ...GB_FILL_HEADER_LABELS,
   // <codemod:append GB_PACK_HEADER_LABELS>
 } satisfies Record<GbPopupType, string>;

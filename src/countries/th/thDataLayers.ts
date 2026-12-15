@@ -12,6 +12,7 @@ import type { ThDataKey } from "./keys";
 import { TH_WAVE_SPECS } from "./thWavesLayers";
 import { TH_WAVE5_SPECS } from "./thWaves5Layers";
 import { TH_WAVE8_SPECS } from "./thWaves8Layers";
+import { TH_FILL_SPECS } from "./thFillSpecs";
 import type { L3, PhCat, PhCatGetter, PhField, PhLayerSpec, PhNote, PhSizeBands } from "../../data/intlLayerShared";
 
 export type { L3 } from "../../data/intlLayerShared";
@@ -521,6 +522,6 @@ const TH_W1_SPECS: readonly ThLayerSpec[] = [
 ];
 
 // 第 2–4 波（2026-11-22）：規格在 thWavesLayers.ts
-export const TH_DATA_SPECS: readonly ThLayerSpec[] = [...TH_W1_SPECS, ...TH_WAVE_SPECS, ...TH_WAVE5_SPECS, ...TH_WAVE8_SPECS];
+export const TH_DATA_SPECS: readonly ThLayerSpec[] = [...TH_W1_SPECS, ...TH_WAVE_SPECS, ...TH_WAVE5_SPECS, ...TH_WAVE8_SPECS, ...TH_FILL_SPECS];
 
 export const TH_SPEC_BY_KEY: Readonly<Record<ThDataKey, ThLayerSpec>> = Object.fromEntries(TH_DATA_SPECS.map((s) => [s.key, s])) as Record<ThDataKey, ThLayerSpec>;
