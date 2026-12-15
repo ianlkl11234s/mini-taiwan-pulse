@@ -2,6 +2,7 @@
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
 import type { LayerHookEntry } from "../../layers/layerHookRegistry";
 import { GbAdminHost, GbAquacultureHost, GbArtsVenuesHost, GbBathingWatersHost, GbBridgesTunnelsHost, GbBrownfieldHost, GbCareHomesHost, GbCareServicesHost, GbCoastalErosionHost, GbCompaniesHost, GbCourtsHost, GbCulturalFacilitiesHost, GbEarthquakesHost, GbFireStationsHost, GbFloodDefencesHost, GbForestRecreationHost, GbFuelStationsHost, GbFuneralHost, GbGroundStabilityHost, GbHealthFacilitiesHost, GbHydroStationsHost, GbLandslideHost, GbLondonBikePointsHost, GbLondonChargingZonesHost, GbLondonJamCamsHost, GbLondonRailHost, GbMajorRoadsHost, GbManufacturingHost, GbMarineProtectedAreasHost, GbMaritimeLimitsHost, GbNoiseHost, GbOilGasFieldsHost, GbOpenAccessLandHost, GbOpenSpaceHost, GbPlacesOfWorshipHost, GbPlanningConstraintsHost, GbPollutionInventoryEnglandHost, GbPollutionInventoryHost, GbPowerLinesHost, GbPowerPlantsHost, GbProtectedAreasHost, GbPublicFacilitiesHost, GbRadiationHost, GbRadonHost, GbRailReplayHost, GbRecyclingCentresHost, GbRenewablesHost, GbRiversHost, GbRoadFacilitiesHost, GbSchoolsHost, GbSoilParentMaterialHost, GbSubstationsHost, GbSurplusLandHost, GbTerrainHost, GbTrafficCountsAadfHost, GbTrailsHost, GbTransportHubsHost, GbTreeProtectionHost, GbVisitorExperienceHost, GbWastePermitsHost, GbWoodlandHost } from "./ukHosts";
+import { GB_FILL_HOSTS } from "./gbFillLayers";
 
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("GB", n)。 */
 export const GB_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry[]>> = {
@@ -83,6 +84,8 @@ export const GB_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry
   { id: "useGbRadonLayer", keys: ["gbRadon"], Host: GbRadonHost },
   { id: "useGbRadiationLayer", keys: ["gbRadiation"], Host: GbRadiationHost },
   { id: "useGbEarthquakesLayer", keys: ["gbEarthquakes"], Host: GbEarthquakesHost },
+  // 補洞 9 層（2026-12-14）
+  ...GB_FILL_HOSTS,
   ],
   // <codemod:append GB_PACK_HOST_SLOTS>
 };

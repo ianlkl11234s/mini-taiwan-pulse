@@ -279,6 +279,13 @@ thTerrainHillshade,山體陰影 Hillshade,TH,泰國,底圖,custom,verified,th_te
 thTerrainRelief,色別標高 Elevation Tint,TH,泰國,底圖,custom,verified,th_terrain,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"泰國色別標高（0–2,565 m 色帶，≤0 m 與海面、鄰國透明）"
 thAdminBoundaries,行政區界 Administrative Boundaries,TH,泰國,底圖,custom,verified,th_admin_boundaries,,ds_base_map_th_admin_boundaries,MULTIPOLYGON+POLYGON,2026-11-22,unknown,yes,spatial,warehouse,warehouse,official,,,,,,"泰國行政區界（國界、府 77、縣 928、區 7,425；OCHA COD-AB，泰文＋英文名）"
 thPopulation,人口密度 Population Density（2025 登記）,TH,泰國,人口社經,custom,verified,th_population,,ds_demographics_th_population,MULTIPOLYGON+POLYGON,2026-11-22,unknown,yes,spatial,warehouse,warehouse,unknown,,,,,,泰國 2025 年戶籍人口與人口密度（府、amphoe 兩層級；2021–2025 五年人口見 popup）
+thLocalWetlands,地方重要濕地點 Local Important Wetlands,TH,泰國,自然保育,custom,verified,th_local_wetlands,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,泰國 DWR 地方重要濕地點 36,408 點（76/77 府；只有位置）
+thLargeReservoirs,大型水庫 Large Reservoirs,TH,泰國,水資源,custom,verified,th_large_reservoirs,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,泰國大型水庫 35 座（thaiwater 名冊；靜態容量欄位，非即時）
+thTrafficSensors,公路交通量偵測器位置 Highway Traffic-Counter Locations,TH,泰國,交通,custom,verified,th_traffic_sensors,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"泰國 DOH 交通量偵測器位置 234 處（沒有交通量值）"
+thFioPlantations,森林工業組織造林地 FIO Plantations,TH,泰國,自然保育,custom,verified,th_fio_plantations,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,泰國 FIO 造林地邊界 229 面（約 1761 km2）
+thBathymetry,近岸海底等深線 Nearshore Depth Contours,TH,泰國,海洋,custom,verified,th_bathymetry,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"泰國 DMR 近岸海底等深線 5,657 條（暹羅灣 15 府，無安達曼海側）"
+thLighthouses,燈塔與航標 Lighthouses & Navigation Marks,TH,泰國,交通,custom,verified,th_lighthouses_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,泰國燈塔 38、航標燈 75、浮標與標桿 29（OSM，不可用於航行）
+thFerryRoutes,渡輪航線 Ferry Routes,TH,泰國,交通,custom,verified,th_ferries_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,泰國渡輪航線 383 條（OSM，示意線）
 idStations,鐵道站 Railway Stations,ID,印尼,交通,custom,verified,id_stations,,ds_transportation_id_stations,POINT,2026-11-23,unknown,yes,spatial,warehouse,warehouse,official,,,,,,印尼鐵道站 681 處（OSM 補缺，非官方；KAI 無開放站表）
 idRailLines,鐵道線 Railway Lines,ID,印尼,交通,custom,verified,id_rail_lines,,ds_transportation_id_rail_lines,LINESTRING,2026-11-23,unknown,yes,spatial,warehouse,warehouse,official,,,,,,"印尼鐵道線 14,144 段（OSM，非官方；爪哇、蘇門答臘、南蘇拉威西）"
 idTransportHubs,機場與港口 Airports & Ports,ID,印尼,交通,custom,verified,id_transport_hubs,,ds_transportation_id_transport_hubs,POINT,2026-11-23,unknown,yes,spatial,warehouse,warehouse,official,,,,,,印尼機場 678、港口 396、渡輪碼頭 775（OSM；無名機場 32 處不顯示，不猜名；機場補名取 OurAirports）
@@ -2391,11 +2398,11 @@ eeKeyHabitats,森林關鍵棲地 Woodland Key Habitats,EE,愛沙尼亞,自然保
 eeMires,沼澤 Mires,EE,愛沙尼亞,自然保育,custom,verified,ee_mires,,ds_conservation_ee_mires,MULTIPOLYGON+POLYGON,2026-12-01,unknown,yes,spatial,warehouse,warehouse,unknown,,,,,,"愛沙尼亞EELIS 沼澤調查 11,514 處（2009–2012 年為主）：依整體評價 A–D 分色；調查員姓名不輸出"
 usAdminBoundaries,行政區界 Administrative Boundaries,US,美國,底圖,custom,verified,us_admin_boundaries,,ds_base_map_us_admin_boundaries,MULTIPOLYGON+POLYGON,2026-11-25,unknown,yes,spatial,warehouse,warehouse,official,,,,,,"美國行政區界（51 州、3,144 郡；Census CB 2025）"
 usPopulation,人口密度 Population Density（ACS 2020–2024）,US,美國,人口社經,custom,verified,us_population,,ds_demographics_us_population,MULTIPOLYGON+POLYGON,2026-11-25,unknown,yes,spatial,warehouse,warehouse,official,,,,,,美國人口與人口密度（ACS 2020–2024 5 年估計；州、郡、普查區三層級）
-usNavAids,航標 Aids to Navigation,US,美國,交通,custom,verified,us_aton,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"USCG 航標 49,463 處（燈塔、燈浮標、浮標、無燈標誌；僅供檢視，不可用於航行）"
-usOceanStations,潮位站與浮標站 Tide & Buoy Stations,US,美國,海洋,custom,verified,us_ocean_stations,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"NOAA 潮位與五大湖水位站、NDBC 浮標與固定觀測站共 1,092 站（只有站點）"
-usFerryRoutes,渡輪航線 Ferry Routes,US,美國,交通,custom,verified,us_ferry_routes,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"BTS 渡輪營運者普查 534 條航線（936 筆去程回程合併；2019 年載客載車為去回程合計）"
-usAmtrakRoutes,Amtrak 路線 Amtrak Routes,US,美國,交通,custom,verified,us_amtrak_routes,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"Amtrak 客運路線 49 條（BTS／FRA）"
-usAirspace,FAA 管制與特殊用途空域 FAA Controlled & Special-Use Airspace,US,美國,交通,custom,verified,us_airspace,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"FAA B／C／D 級管制空域與特殊用途空域 2,783 面（僅供檢視，不可用於飛行）"
+usNavAids,航標 Aids to Navigation,US,美國,交通,custom,verified,us_aton,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"USCG 航標 49,463 處（燈塔、燈浮標、浮標、無燈標誌；僅供檢視，不可用於航行）"
+usOceanStations,潮位站與浮標站 Tide & Buoy Stations,US,美國,海洋,custom,verified,us_ocean_stations,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"NOAA 潮位與五大湖水位站、NDBC 浮標與固定觀測站共 1,092 站（只有站點）"
+usFerryRoutes,渡輪航線 Ferry Routes,US,美國,交通,custom,verified,us_ferry_routes,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"BTS 渡輪營運者普查 534 條航線（936 筆去程回程合併；2019 年載客載車為去回程合計）"
+usAmtrakRoutes,Amtrak 路線 Amtrak Routes,US,美國,交通,custom,verified,us_amtrak_routes,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"Amtrak 客運路線 49 條（BTS／FRA）"
+usAirspace,FAA 管制與特殊用途空域 FAA Controlled & Special-Use Airspace,US,美國,交通,custom,verified,us_airspace,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"FAA B／C／D 級管制空域與特殊用途空域 2,783 面（僅供檢視，不可用於飛行）"
 nlAdminBoundaries,行政區界 Administrative Boundaries,NL,荷蘭,底圖,custom,verified,nl_admin_boundaries,,ds_base_map_nl_admin_boundaries,MULTIPOLYGON+POLYGON,2026-12-01,unknown,yes,spatial,warehouse,warehouse,official,,,,,,"荷蘭CBS Gebiedsindelingen 2026：省 12、市鎮 342（陸域面）；區（wijk）用 2025 版 3,423 個"
 nlBathingSites,游泳水域 Bathing Sites,NL,荷蘭,觀光,custom,verified,nl_bathing_sites,,ds_environment_nl_bathing_sites,POINT,2026-12-01,unknown,yes,spatial,warehouse,warehouse,official,,,,,,荷蘭省與國管水域的官方游泳地點 739 處（歐盟游泳水指令登記）
 nlCemeteries,墓園 Cemeteries,NL,荷蘭,宗教,custom,verified,nl_cemeteries,,ds_culture_nl_cemeteries,POINT,2026-12-01,unknown,yes,spatial,warehouse,warehouse,unknown,,,,,,"荷蘭RCE 地景圖集「荷蘭墓園」4,285 處；z9 起；攝影者姓名不輸出"
@@ -2790,3 +2797,47 @@ jpLandslidePrevention,地滑防止區域 Landslide Prevention Areas,JP,日本,�
 jpSteepSlope,急傾斜地崩壞危險區域 Steep-slope Hazard Areas,JP,日本,災害,custom,verified,jp_steep_slope,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"範圍 26,674 處、只有點的 2,933 處；未涵蓋：宮城、福井、山梨、愛知、京都、奈良、山口、香川、福岡、大分、宮崎"
 jpDisasterRisk,災害危險區域（建築限制） Disaster Hazard Zones,JP,日本,災害,custom,verified,jp_disaster_risk,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"依建築基準法第 39 條限制建築的 21,088 區；多數縣直接沿用急傾斜地指定，兩層會重疊"
 krForestOsm,森林分布（OSM） Forest (OSM),KR,南韓,林業,custom,verified,kr_forest_osm,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"南韓 OSM 畫成森林的面 51,755 塊（OSM 2026-10-30）；OSM 沒畫不等於沒有森林"
+gbOnshoreWells,陸上油氣井 Onshore Oil & Gas Wells,GB,英國,能源,custom,verified,gb_onshore_wells,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"英格蘭陸上油氣井口 1,787 處（NSTA）；只有英格蘭，非商用授權"
+gbHarbourLimits,蘇格蘭法定港界 Scottish Statutory Harbour Limits,GB,英國,底圖,custom,verified,gb_harbour_limits,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,蘇格蘭法定港界 199 處；只有蘇格蘭
+gbAirfields,小型機場與直升機場 Airfields & Heliports,GB,英國,交通,custom,verified,gb_airfields,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"英國小型機場、直升機場、停用機場 1,574 處（OurAirports）"
+gbNavMarks,燈塔與助航標記 Lighthouses & Navigation Marks,GB,英國,交通,custom,verified,gb_nav_marks_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"英國近岸 12 km 內燈塔、燈、燈標、浮標 6,744 處（OSM，不可用於航行）"
+gbPortsOsm,港口與遊艇港（OSM） Ports & Marinas (OSM),GB,英國,交通,custom,verified,gb_ports_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"英國港口、港灣、遊艇港 1,139 處（OSM）"
+gbFerryOsm,渡輪航線（OSM） Ferry Routes (OSM),GB,英國,交通,custom,verified,gb_ferry_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,英國渡輪航線 113 條（OSM）；威爾斯沒有
+gbUrbanRuralSco,蘇格蘭城鄉分類 Scottish Urban Rural Classification,GB,英國,人口社經,custom,verified,gb_urban_rural_sco,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,蘇格蘭城鄉分類 2022 八級；只有蘇格蘭
+gbNiSettlements,北愛聚落分級 Northern Ireland Settlements,GB,英國,人口社經,custom,verified,gb_ni_settlements,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,北愛 527 個聚落界與分級（2015）；只有北愛
+gbBrmaSco,蘇格蘭租屋市場區 Scottish Broad Rental Market Areas,GB,英國,房地產,custom,verified,gb_brma_sco,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,蘇格蘭 18 個租屋市場區邊界；沒有租金數字
+krFishingPorts,漁港 Fishing Ports,KR,南韓,海洋,custom,verified,kr_fishing_ports,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,南韓漁港名冊 113 港（海洋水產部）；座標只到小數 2 位
+krArtificialReefs,人工魚礁 Artificial Reefs,KR,南韓,海洋,custom,verified,kr_artificial_reefs,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"南韓人工魚礁設置點 7,958 筆（五個道市；釜山無座標、仁川京畿忠南蔚山濟州無檔）"
+krCoastline,海岸線（自然與人工） Coastline (natural / artificial),KR,南韓,底圖,custom,verified,kr_coastline,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"南韓海岸線（國立海洋調查院 2026）合併為 2,668 條"
+krErosionShoreline,海岸侵蝕線 Erosion-affected Shoreline,KR,南韓,災害,custom,verified,kr_erosion_shoreline,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"南韓海岸侵蝕影響海岸線 5,313 段；無等級"
+krErosionZones,海岸侵蝕管理區 Coastal Erosion Management Zones,KR,南韓,災害,custom,verified,kr_erosion_zones,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,南韓海岸侵蝕管理區 14 處（點）
+krSurveySites,濕地與海洋保護區調查定點 Wetland & MPA Survey Sites,KR,南韓,海洋,custom,verified,kr_survey_sites,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"南韓海岸濕地調查 2,177 點＋海洋保護區調查 83 點"
+krEezZones,韓日中間水域與韓中過渡水域 Joint Fishery & Transitional Zones,KR,南韓,底圖,custom,verified,kr_eez_zones,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,南韓漁業協定水域 2 面
+krHsZones,高中共同學區 High-school Group Zones,KR,南韓,教育,custom,verified,kr_hs_zones,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,南韓高中共同學區 73 區
+krNpShelters,國立公園避難所 National Park Shelters,KR,南韓,林業,custom,verified,kr_np_shelters,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,南韓國立公園避難所 22 處
+krPeaks100,百大名山 100 Famous Mountains,KR,南韓,林業,custom,verified,kr_mountains100,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,南韓山林廳百大名山 100 座
+krUlvAirspace,超輕型載具空域 Ultralight Aircraft Airspace,KR,南韓,交通,custom,verified,kr_ulv_airspace,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,南韓超輕型載具飛行空域 34 處
+krHeritageAreas,指定遺產範圍 Heritage Extents,KR,南韓,觀光,custom,verified,kr_heritage_areas,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"南韓指定遺產範圍面 11,678 筆（本體與保護區）"
+nlOffshoreWind,離岸風場 Offshore Wind Areas,NL,荷蘭,能源,custom,verified,nl_offshore_wind_areas,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,荷蘭北海風場地塊 24 塊與劃設風能區 13 塊
+nlShellfishHabitats,貽貝與牡蠣棲地 Mussel & Oyster Habitats,NL,荷蘭,海洋,custom,verified,nl_shellfish_habitats,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,貽貝牡蠣棲地 671 面與採苗設施 80 面
+nlRegionalDikes,區域堤防 Regional Flood Defences,NL,荷蘭,水資源,custom,verified,nl_regional_dikes,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"21 個水利會登記的區域堤防 24,188 段；各會詳細度不同"
+nlWaterStations,水文水質測站 Hydrology & Water-Quality Stations,NL,荷蘭,水資源,custom,verified,nl_water_stations,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"Waterinfo 測站目錄 2,489 點；只有位置與量測項目、授權未明示"
+nlBrabantFaults,北布拉邦周邊斷層 Noord-Brabant Faults,NL,荷蘭,災害,custom,verified,nl_brabant_faults,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,北布拉邦及鄰近斷層線 268 條（TNO 2020）
+nlNavMarks,官方航標 Official Navigation Marks,NL,荷蘭,交通,custom,verified,nl_nav_marks,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"RWS 浮標 10,065、固定標 8,292"
+nlLighthouses,燈塔 Lighthouses,NL,荷蘭,交通,custom,verified,nl_lighthouses_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,荷蘭燈塔 78 處（OSM，不可用於航行）
+nlFerryRoutes,渡輪航線 Ferry Routes,NL,荷蘭,交通,custom,verified,nl_ferries_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,荷蘭渡輪航線 558 條（OSM）
+ieNavMarks,燈塔與助航標記 Lighthouses & Navigation Marks,IE,愛爾蘭,交通,custom,verified,ie_nav_marks,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"愛爾蘭燈塔委員會管理的助航標記 165 處（燈塔 53、浮標 100、燈標 12）；不含北愛與港務局管理的標記"
+ieMarineObsStations,海洋觀測站 Marine Observation Stations,IE,愛爾蘭,海洋,custom,verified,ie_marine_obs_stations,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"Marine Institute 潮位站、氣象浮標、波浪浮標 41 站；只有站點與觀測日期，近 30 天無觀測者 17 站"
+ieFerryOsm,渡輪航線（OSM） Ferry Routes (OSM),IE,愛爾蘭,交通,custom,verified,ie_ferry_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"愛爾蘭渡輪航線 13 條（OSM）；跨海航線整條保留"
+ieFrsBenefitingAreas,防洪計畫受益區 Flood Relief Scheme Benefiting Areas,IE,愛爾蘭,災害,custom,verified,ie_frs_benefiting_areas,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"OPW 防洪計畫受益區 133 面（37 項計畫）；不是淹水潛勢"
+ieDrainageDistricts,排水區渠道與堤防 Drainage District Channels & Embankments,IE,愛爾蘭,水資源,custom,verified,ie_drainage_districts,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"OPW 排水區渠道 3,251 段、堤防 142 段；與幹線排水計畫不同系統"
+ieHeritageTrees,老樹 Heritage Trees,IE,愛爾蘭,林業,custom,verified,ie_heritage_trees,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"2009 年調查的老樹 718 筆；座標精度 100 m"
+ieSportsClubs,運動社團 Sports Clubs,IE,愛爾蘭,運動休閒,custom,verified,ie_sports_clubs,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"Get Ireland Active 運動社團 7,533 筆；不輸出地址與網站"
+ieUasZones,無人機空域限制 UAS Geographical Zones,IE,愛爾蘭,交通,custom,verified,ie_uas_zones,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"IAA 無人機空域 72 面（不含有起訖日期的臨時空域）（共和國）；來源未標示授權，不可作為飛航依據"
+iePostOfficesOsm,郵局（OSM） Post Offices (OSM),IE,愛爾蘭,基礎建設,custom,verified,ie_post_offices_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"OSM 郵局 795 處（共和國）；An Post 官方清單無授權，改用 OSM"
+eeFireWaterPoints,消防取水點 Fire-water Points,EE,愛沙尼亞,執法治安,custom,verified,ee_fire_water_points,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"消防栓 17,483、取水點 2,266；取水點只給代碼 LVK／VVK、授權未明示"
+eeMonitoringStations,水文與氣象測站 Hydrology & Weather Stations,EE,愛沙尼亞,水資源,custom,verified,ee_monitoring_stations,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"測站目錄 153 站；只有位置與觀測項目、授權未明示"
+eeNatura2000,Natura 2000 Natura 2000,EE,愛沙尼亞,自然保育,custom,verified,ee_natura2000,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,鳥類區 66、棲地區 539（40 處兩者皆是）
+eeNavMarks,航標與燈塔 Navigation Marks & Lighthouses,EE,愛沙尼亞,交通,custom,verified,ee_nav_marks,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"官方航標 1,680 筆（燈塔 55）；授權未明示"
+eeFerriesTimetable,渡輪航線（時刻表） Ferry Routes (Timetable),EE,愛沙尼亞,交通,custom,verified,ee_ferries_timetable,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,GTFS 渡輪 5 條航線；授權未明示
+eeFerriesOsm,渡輪航線（OpenStreetMap） Ferry Routes (OSM),EE,愛沙尼亞,交通,custom,verified,ee_ferries_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,OSM 渡輪航線 24 條（含跨國 8 條）

@@ -41,4 +41,10 @@ export type EePopupType =
   | "eeWasteFacilities"
   | "eeWastewaterPlants"
   | "eeWaterIntakes"
-  | "eeWindTurbines";
+  | "eeWindTurbines"
+  | "eeFireWaterPoints"
+  | "eeMonitoringStations"
+  | "eeNatura2000"
+  | "eeNavMarks"
+  | "eeFerriesTimetable"
+  | "eeFerriesOsm";

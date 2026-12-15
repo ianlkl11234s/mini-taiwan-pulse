@@ -1,7 +1,7 @@
 // 荷蘭國家包：hosts.tsx（2026-12-01；比照愛沙尼亞國家包）。
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
 import type { LayerHookEntry } from "../../layers/layerHookRegistry";
-import { NlAdminBoundariesHost, NlBathingSitesHost, NlCemeteriesHost, NlCoastlineHost, NlCyclingNetworkHost, NlEarthquakesHost, NlEvChargingHost, NlFireStationsHost, NlFisheriesMeasuresHost, NlFuelStationsHost, NlGroundwaterWellsHost, NlHospitalsHost, NlIndustrialFacilitiesHost, NlMainRoadsHost, NlMonumentsHost, NlMuseumsHost, NlNationalParksHost, NlNatura2000Host, NlOilGasHost, NlPoliceStationsHost, NlPopulationHost, NlPortsAirportsHost, NlPostAtmHost, NlPowerGridHost, NlPowerPlantsHost, NlPrimaryDikesHost, NlPumpingStationsHost, NlRailwaysHost, NlRamsarWetlandsHost, NlRoadStructuresHost, NlSafetyRegionsHost, NlShellfishPlotsHost, NlTrafficAccidentsHost, NlTransitStopsHost, NlWastewaterPlantsHost, NlWaterBoardsHost, NlWaterwaysHost, NlWindTurbinesHost } from "./netherlandsHosts";
+import { NlOffshoreWindHost, NlShellfishHabitatsHost, NlRegionalDikesHost, NlWaterStationsHost, NlBrabantFaultsHost, NlNavMarksHost, NlLighthousesHost, NlFerryRoutesHost, NlAdminBoundariesHost, NlBathingSitesHost, NlCemeteriesHost, NlCoastlineHost, NlCyclingNetworkHost, NlEarthquakesHost, NlEvChargingHost, NlFireStationsHost, NlFisheriesMeasuresHost, NlFuelStationsHost, NlGroundwaterWellsHost, NlHospitalsHost, NlIndustrialFacilitiesHost, NlMainRoadsHost, NlMonumentsHost, NlMuseumsHost, NlNationalParksHost, NlNatura2000Host, NlOilGasHost, NlPoliceStationsHost, NlPopulationHost, NlPortsAirportsHost, NlPostAtmHost, NlPowerGridHost, NlPowerPlantsHost, NlPrimaryDikesHost, NlPumpingStationsHost, NlRailwaysHost, NlRamsarWetlandsHost, NlRoadStructuresHost, NlSafetyRegionsHost, NlShellfishPlotsHost, NlTrafficAccidentsHost, NlTransitStopsHost, NlWastewaterPlantsHost, NlWaterBoardsHost, NlWaterwaysHost, NlWindTurbinesHost } from "./netherlandsHosts";
 
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("NL", n)。 */
 export const NL_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry[]>> = {
@@ -45,6 +45,14 @@ export const NL_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry
   { id: "useNlCemeteriesLayer", keys: ["nlCemeteries"], Host: NlCemeteriesHost },
   { id: "useNlPostAtmLayer", keys: ["nlPostAtm"], Host: NlPostAtmHost },
   { id: "useNlIndustrialFacilitiesLayer", keys: ["nlIndustrialFacilities"], Host: NlIndustrialFacilitiesHost },
+  { id: "useNlOffshoreWindLayer", keys: ["nlOffshoreWind"], Host: NlOffshoreWindHost },
+  { id: "useNlShellfishHabitatsLayer", keys: ["nlShellfishHabitats"], Host: NlShellfishHabitatsHost },
+  { id: "useNlRegionalDikesLayer", keys: ["nlRegionalDikes"], Host: NlRegionalDikesHost },
+  { id: "useNlWaterStationsLayer", keys: ["nlWaterStations"], Host: NlWaterStationsHost },
+  { id: "useNlBrabantFaultsLayer", keys: ["nlBrabantFaults"], Host: NlBrabantFaultsHost },
+  { id: "useNlNavMarksLayer", keys: ["nlNavMarks"], Host: NlNavMarksHost },
+  { id: "useNlLighthousesLayer", keys: ["nlLighthouses"], Host: NlLighthousesHost },
+  { id: "useNlFerryRoutesLayer", keys: ["nlFerryRoutes"], Host: NlFerryRoutesHost },
   ],
   // <codemod:append NL_PACK_HOST_SLOTS>
 };

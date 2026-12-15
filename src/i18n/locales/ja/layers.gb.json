@@ -89,5 +89,14 @@
   "layer.gbFuneral": "火葬場・葬儀社",
   "layer.gbAquaculture": "養殖場",
   "layer.gbSoilParentMaterial": "土壌母材",
-  "layer.gbRailReplay": "列車リプレイ"
+  "layer.gbRailReplay": "列車リプレイ",
+  "layer.gbOnshoreWells": "陸上油ガス井（イングランド）",
+  "layer.gbHarbourLimits": "スコットランドの法定港界",
+  "layer.gbAirfields": "小規模飛行場・ヘリポート",
+  "layer.gbNavMarks": "灯台・航路標識（OSM）",
+  "layer.gbPortsOsm": "港・マリーナ（OSM）",
+  "layer.gbFerryOsm": "フェリー航路（OSM）",
+  "layer.gbUrbanRuralSco": "スコットランドの都市・農村分類",
+  "layer.gbNiSettlements": "北アイルランドの集落区分",
+  "layer.gbBrmaSco": "スコットランドの賃貸市場区域（BRMA）"
 }
