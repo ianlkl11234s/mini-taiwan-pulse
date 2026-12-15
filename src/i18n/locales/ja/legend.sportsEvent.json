@@ -1,0 +1,17 @@
+{
+  "legend.sportsEvent.title": "イベントの種類",
+  "legend.sportsEvent.type.marathon": "マラソン",
+  "legend.sportsEvent.type.road": "ロードレース",
+  "legend.sportsEvent.type.cycling": "サイクリング",
+  "legend.sportsEvent.type.ultra": "ウルトラマラソン",
+  "legend.sportsEvent.type.trail": "トレイルラン",
+  "legend.sportsEvent.type.triathlon": "トライアスロン",
+  "legend.sportsEvent.type.walk": "ウォーキング",
+  "legend.sportsEvent.lowPrecision": "中抜きの点：低精度の位置（町村レベルや道路レベルまで）{count} 件",
+  "legend.sportsEvent.note": "名簿 {total} 件のうち {unlocated} 件は位置を特定できず、地図に表示していません。スタート地点の座標は会場または住所のジオコーディングによるもので、主催者の提供ではありません。",
+  "legend.sportsEvent.routesTitle": "ルートの信頼度",
+  "legend.sportsEvent.grade.high": "高：道路名とルート図が一致",
+  "legend.sportsEvent.grade.mid": "中：文章の道路名から一部をトレース",
+  "legend.sportsEvent.routesNote": "ルートは大会要項をもとにトレースしたもので、公式の軌跡ではありません。現在 {count} 本を表示。ほかの大会のルートは準備中で、スタート地点のみ表示します。",
+  "legend.sportsEvent.routesCriteria": "信頼度が高または中で、公式距離との差が {pct}% 以内のルートのみ描画します。イベントを選択すると対応するルートを強調表示します。"
+}

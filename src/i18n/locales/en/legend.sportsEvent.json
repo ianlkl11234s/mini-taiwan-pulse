@@ -1,0 +1,17 @@
+{
+  "legend.sportsEvent.title": "Event type",
+  "legend.sportsEvent.type.marathon": "Marathon",
+  "legend.sportsEvent.type.road": "Road race",
+  "legend.sportsEvent.type.cycling": "Cycling",
+  "legend.sportsEvent.type.ultra": "Ultramarathon",
+  "legend.sportsEvent.type.trail": "Trail run",
+  "legend.sportsEvent.type.triathlon": "Triathlon",
+  "legend.sportsEvent.type.walk": "Walk",
+  "legend.sportsEvent.lowPrecision": "Hollow dot: low-precision location (may be only township or road level), {count} events",
+  "legend.sportsEvent.note": "{total} events listed; {unlocated} could not be located and are not shown. Start coordinates are geocoded from the venue or address, not supplied by organizers.",
+  "legend.sportsEvent.routesTitle": "Route confidence",
+  "legend.sportsEvent.grade.high": "High: road names match the route map",
+  "legend.sportsEvent.grade.mid": "Medium: partly traced from road names in text",
+  "legend.sportsEvent.routesNote": "Routes are traced from event guidelines, not official tracks. {count} routes shown for now; other events' routes are pending and show only the start point.",
+  "legend.sportsEvent.routesCriteria": "Only routes with high or medium confidence and a length within {pct}% of the official distance are drawn. Selecting an event highlights its route."
+}

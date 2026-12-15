@@ -1,0 +1,17 @@
+{
+  "legend.sportsEvent.title": "活動類型",
+  "legend.sportsEvent.type.marathon": "馬拉松",
+  "legend.sportsEvent.type.road": "路跑",
+  "legend.sportsEvent.type.cycling": "單車",
+  "legend.sportsEvent.type.ultra": "超馬",
+  "legend.sportsEvent.type.trail": "越野",
+  "legend.sportsEvent.type.triathlon": "鐵人",
+  "legend.sportsEvent.type.walk": "健走",
+  "legend.sportsEvent.lowPrecision": "空心點：低精度定位（可能只到鄉鎮或路段）{count} 場",
+  "legend.sportsEvent.note": "名冊 {total} 場，{unlocated} 場無法定位，未上圖。起點座標由場地或地址地理編碼而得，非主辦單位提供。",
+  "legend.sportsEvent.routesTitle": "路線信心",
+  "legend.sportsEvent.grade.high": "高：路名與路線圖一致",
+  "legend.sportsEvent.grade.mid": "中：部分依文字路名描繪",
+  "legend.sportsEvent.routesNote": "路線為依簡章描繪，非官方軌跡。目前上圖 {count} 條；其他賽事路線待補，只標起點。",
+  "legend.sportsEvent.routesCriteria": "只畫信心為高或中、且與官方里程差 {pct}% 以內的路線。點選活動點時，對應路線會高亮。"
+}

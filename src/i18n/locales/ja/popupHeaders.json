@@ -149,5 +149,7 @@
   "popupHeader.mapchallengeDay15Quadrant": "4 象限と接触帯",
   "popupHeader.largeLandslideSites": "大規模崩壊地点（2004–2025）",
   "popupHeader.operaDistEvents": "台湾全域の植生攪乱イベント（NASA OPERA）",
-  "popupHeader.operaDistQuake": "花蓮 0403 地震の崩壊と回復"
+  "popupHeader.operaDistQuake": "花蓮 0403 地震の崩壊と回復",
+  "popupHeader.sportsEvent": "ランニング・サイクリング大会",
+  "popupHeader.sportsEventRoute": "大会ルート（試作）"
 }
