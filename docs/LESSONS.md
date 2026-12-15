@@ -190,6 +190,7 @@
 7. **修資料前先確認寫入端已部署新版**，否則修完又被壞資料蓋回去。→ [PRINCIPLES「跨主題工作原則」](../.claude/memory/PRINCIPLES.md#跨主題工作原則2026-10-16-從-reflections-升級)
 8. **新增 `public/` 子目錄要三處接線**（upload 腳本、pull 腳本、nginx），漏一處就是容器上 404、本機正常。→ [PRINCIPLES「部署資產三處接線」](../.claude/memory/PRINCIPLES.md#部署資產三處接線2026-06-12林班事件)
 9. **交給站主跑的遠端指令，先確認它用到的檔已在遠端**（`ssh <host> 'ls -l <路徑>'`）；部署腳本用寫死清單打包時，新腳本要確認在清單內。→ [REFLECTIONS 2026-11-18～20 資料來源追蹤](../.claude/memory/REFLECTIONS.md)
+10. **重送佇列要能拆小、要有擱置出口**：固定順序成批重送時，一則壞資料會永久卡住整批（新聞標註 3 則拖住 60 則）。失敗批次對切，單則仍失敗就換備援或擱置。→ [INCIDENTS 2026-12-14](../.claude/memory/INCIDENTS.md)
 
 ## 9. 工作流程、git 與發布
 
