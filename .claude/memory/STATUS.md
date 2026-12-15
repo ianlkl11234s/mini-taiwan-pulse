@@ -1,9 +1,14 @@
 # Status
 
-**最後更新**：2026-12-15 v2.64.0 發版（鄉鎮檔案十一段、人口校正、九國補層）。最近一次發版：2026-12-15 v2.64.0（前一版 v2.63.0 於 2026-12-14）。
+**最後更新**：2026-12-15 v2.65.0 發版（鄉鎮檔案第 2–6 批）。最近一次發版：2026-12-15 v2.65.0（前一版 v2.64.0 於 2026-12-15）。
 
 > 本檔只留**最近一次發版**的 checkpoint；發下一版時整段換掉，舊段移到 `docs/archive/<日期>/STATUS-history.md`。最近的歷史：[`docs/archive/2026-11-30/STATUS-history.md`](../../docs/archive/2026-11-30/STATUS-history.md)（11-17～11-29，v2.38.0～v2.49.0）、[`docs/archive/2026-11-08/STATUS-history.md`](../../docs/archive/2026-11-08/STATUS-history.md)（10-28～11-16，含 v2.37.1）、[`docs/archive/2026-10-27/STATUS-history.md`](../../docs/archive/2026-10-27/STATUS-history.md)。
 > 現況入口是 [`docs/PROJECTS.md`](../../docs/PROJECTS.md)；單一任務看 [`BACKLOG.md`](./BACKLOG.md) 對應主題群。
+
+## 2026-12-15：v2.65.0
+
+- 範圍：#1501 鄉鎮檔案第 2–6 批（資料 20261220，analytics #604；兩檔已上 S3＋R2，大小核對一致）。
+- 下一步：第 7 批（先定口徑的題、房價季檔、河川），逐題給站主看兩種算法；TERR-13 政治分類待站主。
 
 ## 2026-12-15：v2.64.0
 
