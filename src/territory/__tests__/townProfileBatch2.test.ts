@@ -16,8 +16,8 @@ import { loadTownDetails, pyramidModel, resetTownDetailsCache, sparkModel, stack
 import { rowsOf, buildSections, rowValueText, type ProfileCtx, type TownProfilesFile } from "../townProfileModel";
 
 const root = join(__dirname, "..", "..", "..");
-const PROFILES = join(root, "public/geo/h3_territory/town_profiles_20261221.json");
-const DETAILS = join(root, "public/geo/h3_territory/town_details_20261221.json");
+const PROFILES = join(root, "public/geo/h3_territory/town_profiles_20261222.json");
+const DETAILS = join(root, "public/geo/h3_territory/town_details_20261222.json");
 const load = (lang: string): Record<string, string> => JSON.parse(readFileSync(join(root, "src/i18n/locales", lang, "territory.json"), "utf8"));
 const INTL = { "zh-TW": "zh-TW", en: "en-US", ja: "ja-JP" } as const;
 const CJK = /[　-〿㐀-鿿豈-﫿＀-￯]/;
@@ -34,7 +34,7 @@ describe("鄉鎮檔案圖表資料：載入", () => {
     await expect(loadTownDetails("x")).resolves.toBeTruthy();
     await loadTownDetails("x");
     expect(fetchMock).toHaveBeenCalledTimes(2);
-    expect(String(fetchMock.mock.calls[0]![0])).toContain("town_details_20261221.json");
+    expect(String(fetchMock.mock.calls[0]![0])).toContain("town_details_20261222.json");
   });
   it("HTTP 錯誤與契約不符都算失敗", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, status: 404, json: async () => ({}) }));
@@ -165,7 +165,7 @@ describe.skipIf(!HAS)("鄉鎮檔案第 2 批：實際資料（本機有檔才跑
     expect(by("work").rows.map((r) => r.id)).toEqual(expect.arrayContaining(["work_pop", "biz_age"]));
     expect(by("work").blocks[0]!.caption).toContain("批發及零售業");
     expect(by("housing").rows.map((r) => r.id)).toContain("income_spread");
-    expect(by("housing").moreBlocks.map((b) => b.id)).toEqual(["income"]);
+    expect(by("housing").moreBlocks.map((b) => b.id)).toEqual(["hp", "income"]);
     expect(by("population").blocks[0]!.year).toBe("2025 年 6 月");
   });
   it("烏坵：行業有主值照樣出區塊；沒有主值的題整塊不出現（不畫 0）", () => {
