@@ -2162,7 +2162,6 @@
   "param.水上飛機基地": "Seaplane base",
   "param.油氣井（部分，非全量）": "Oil and gas wells (partial)",
   "param.港口": "Port",
-  "param.港口類型": "Port type",
   "param.潮汐／其他": "Tidal / other",
   "param.生質能": "Biomass",
   "param.直升機場": "Heliport",
@@ -2171,7 +2170,6 @@
   "param.站型": "Stop type",
   "param.站牌／月台": "Stop / platform",
   "param.管線附屬設施（riser、valve…）": "Pipeline fittings (risers, valves…)",
-  "param.綜合港（含漁港）": "Mixed port (incl. fishing)",
   "param.聯絡線": "Connecting track",
   "param.規模": "Size class",
   "param.變電站": "Substation",
@@ -3277,5 +3275,10 @@
   "param.仍大多裸露": "Mostly bare",
   "param.部分長回": "Partly regrown",
   "param.大致長回": "Mostly regrown",
-  "param.接近周邊森林": "Close to surrounding forest"
+  "param.接近周邊森林": "Close to surrounding forest",
+  "param.港口分類": "Port class",
+  "param.核心漁港": "Core fishing harbour",
+  "param.非核心漁港": "Non-core fishing harbour",
+  "param.遊憩港": "Recreational harbour",
+  "param.其他港口（不在小船港名冊）": "Other ports (not in the Small Craft Harbours list)"
 }

@@ -713,6 +713,8 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     "底圖",
     "人口社經",
     "交通",
+    // 2026-12-15 補洞：海象觀測站
+    "海洋",
     "能源",
   ],
    GB: [
@@ -3200,7 +3202,8 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "行政邊界", layers: [fromManifest("krAdminBoundaries")] },
       // 第 6 波：比照台灣「底圖 › 海域界線」（陸域行政界之外的海域法定界線）
-      { title: "海域界線", layers: [fromManifest("krTerritorialSea")] },
+      { title: "海域界線", layers: [fromManifest("krTerritorialSea"), fromManifest("krEezZones")] },
+      { title: "海岸線 Coastline", layers: [fromManifest("krCoastline")] },
       // 第 10 波 C005：首爾用途地域比照台灣 urbanZoning*、日本 jpZoningUseDistricts 的「底圖 › 土地使用分區 Zoning」（DISPLAY_ONLY）
       { title: "土地使用分區 Zoning", layers: [fromManifest("krSeoulZoning")] },
     ],
@@ -3219,7 +3222,7 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "KR",
     defaultCollapsed: true,
     groups: [
-      { title: "海岸侵蝕", layers: [fromManifest("krCoastalErosionFacilities")] },
+      { title: "海岸侵蝕", layers: [fromManifest("krCoastalErosionFacilities"), fromManifest("krErosionShoreline"), fromManifest("krErosionZones")] },
       // 第 7 波 C074：比照日本 jpEvacuationSites 的「災害 › 避難設施」
       { title: "避難設施", layers: [fromManifest("krCivilDefenseShelters"), fromManifest("krCivilDefenseWater")] },
     ],
@@ -3229,8 +3232,8 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "KR",
     defaultCollapsed: true,
     groups: [
-      { title: "海域環境", layers: [fromManifest("krMarinePollutionIncidents"), fromManifest("krMarineEnvSites")] },
-      { title: "海域保護與漁業 Protected Areas & Fisheries", layers: [fromManifest("krMarineProtectedAreas"), fromManifest("krFishingGrounds")] },
+      { title: "海域環境", layers: [fromManifest("krMarinePollutionIncidents"), fromManifest("krMarineEnvSites"), fromManifest("krSurveySites")] },
+      { title: "海域保護與漁業 Protected Areas & Fisheries", layers: [fromManifest("krMarineProtectedAreas"), fromManifest("krFishingGrounds"), fromManifest("krFishingPorts"), fromManifest("krArtificialReefs")] },
     ],
   },
   {
@@ -3250,7 +3253,7 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "場站", layers: [fromManifest("krBusStops"), fromManifest("krRailStations"), fromManifest("krPublicBicycleStations"), fromManifest("krSeoulSubwayCongestion"), fromManifest("krParkingLots"), fromManifest("krBicycleParking")] },
       { title: "路網", layers: [fromManifest("krNationalRoads"), fromManifest("krRailLines"), fromManifest("krBridges"), fromManifest("krSpeedCameras"), fromManifest("krChildProtectionZones")] },
-      { title: "樞紐節點", layers: [fromManifest("krAirports"), fromManifest("krPorts")] },
+      { title: "樞紐節點", layers: [fromManifest("krAirports"), fromManifest("krPorts"), fromManifest("krUlvAirspace")] },
     ],
   },
   {
@@ -3300,7 +3303,7 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "學校 Schools", layers: [fromManifest("krSchools")] },
-      { title: "學區 District", layers: [fromManifest("krSchoolDistricts")] },
+      { title: "學區 District", layers: [fromManifest("krSchoolDistricts"), fromManifest("krHsZones")] },
     ],
   },
   {
@@ -3339,7 +3342,7 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "KR",
     defaultCollapsed: true,
     groups: [
-      { title: "玩・人文 Heritage", layers: [fromManifest("krHeritage")] },
+      { title: "玩・人文 Heritage", layers: [fromManifest("krHeritage"), fromManifest("krHeritageAreas")] },
       { title: "玩・體驗 Experience", layers: [fromManifest("krFestivals"), fromManifest("krRuralExperienceVillages")] },
       { title: "住・食 Stay & Eat", layers: [fromManifest("krLodging")] },
     ],
@@ -3400,7 +3403,7 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       // KRH-1 C117：生態自然圖（全國等級面，z10 起）
       { title: "分區", layers: [fromManifest("krNationalParks"), fromManifest("krEcologyNaturalness"), fromManifest("krForestOsm")] },
-      { title: "點位", layers: [fromManifest("krNpLocationSigns")] },
+      { title: "點位", layers: [fromManifest("krNpLocationSigns"), fromManifest("krNpShelters"), fromManifest("krPeaks100")] },
       { title: "線", layers: [fromManifest("krNpTrails")] },
     ],
   },
@@ -3433,6 +3436,7 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "場站", layers: [fromManifest("caTransitStops")] },
       { title: "路網", layers: [fromManifest("caMajorRoads"), fromManifest("caRailways")] },
       { title: "樞紐節點", layers: [fromManifest("caAirportsPorts")] },
+      { title: "助航設施", layers: [fromManifest("caNavAids")] },
       // 第 4 波：比照越南、菲律賓「交通 › 路網結構」；渡輪、交通事故比照台灣
       { title: "路網結構", layers: [fromManifest("caBridgesTunnels")] },
       { title: "渡輪", layers: [fromManifest("caFerryRoutes")] },
@@ -3449,7 +3453,8 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "再生能源", layers: [fromManifest("caWindTurbines")] },
       { title: "石化 · 油氣", layers: [fromManifest("caOilGas")] },
       // 第 7 波 X005：比照越南「能源 › 礦業」
-      { title: "礦業", layers: [fromManifest("caMines")] },
+      { title: "礦業", layers: [fromManifest("caMines"), fromManifest("caCriticalMinerals")] },
+      { title: "充電", layers: [fromManifest("caEvCharging")] },
     ],
   },
   {
@@ -3478,12 +3483,12 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "CA",
     defaultCollapsed: true,
     groups: [
-      { title: "氣象", layers: [fromManifest("caClimateStations")] },
-      { title: "空品", layers: [fromManifest("caAqhiStations")] },
-      { title: "環境污染", layers: [fromManifest("caNpriFacilities"), fromManifest("caRadiationStations")] },
-      { title: "水質與污水 Water Quality", layers: [fromManifest("caWastewaterSystems")] },
+      { title: "氣象", layers: [fromManifest("caClimateStations"), fromManifest("caMarineWeatherStations")] },
+      { title: "空品", layers: [fromManifest("caAqhiStations"), fromManifest("caNapsStations")] },
+      { title: "環境污染", layers: [fromManifest("caNpriFacilities"), fromManifest("caRadiationStations"), fromManifest("caFederalContaminatedSites")] },
+      { title: "水質與污水 Water Quality", layers: [fromManifest("caWastewaterSystems"), fromManifest("caCsoSystems"), fromManifest("caWaterQualitySites")] },
       // 第 3 波 C093
-      { title: "廢棄物", layers: [fromManifest("caRecyclingDepots")] },
+      { title: "廢棄物", layers: [fromManifest("caRecyclingDepots"), fromManifest("caWasteSites")] },
     ],
   },
   {
@@ -3631,6 +3636,7 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "運動場館", layers: [fromManifest("ieActivityLocations")] },
       { title: "公園 Parks", layers: [fromManifest("ieParks")] },
+      { title: "運動社團", layers: [fromManifest("ieSportsClubs")] },
     ],
   },
   {
@@ -3658,7 +3664,7 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "點位", layers: [fromManifest("ieHydrometricStations")] },
       { title: "水質與污水 Water Quality", layers: [fromManifest("ieWaterMonitoring")] },
-      { title: "面 / 線", layers: [fromManifest("ieRiverWaterBodies"), fromManifest("ieLakeWaterBodies"), fromManifest("ieArterialDrainage")] },
+      { title: "面 / 線", layers: [fromManifest("ieRiverWaterBodies"), fromManifest("ieLakeWaterBodies"), fromManifest("ieArterialDrainage"), fromManifest("ieDrainageDistricts")] },
     ],
   },
   {
@@ -3667,7 +3673,7 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "IE",
     defaultCollapsed: true,
     groups: [
-      { title: "淹水", layers: [fromManifest("ieRiverFloodExtents"), fromManifest("ieGroundwaterFlooding"), fromManifest("ieFloodZones")] },
+      { title: "淹水", layers: [fromManifest("ieRiverFloodExtents"), fromManifest("ieGroundwaterFlooding"), fromManifest("ieFloodZones"), fromManifest("ieFrsBenefitingAreas")] },
       { title: "海岸侵蝕", layers: [fromManifest("ieCoastalErosion")] },
       // 第 5 波 C070：比照台灣 landslideAnnual、英國 gbLandslide 的「災害 › 崩塌 Landslide」
       { title: "崩塌 Landslide", layers: [fromManifest("ieLandslideEvents"), fromManifest("ieLandslideExtents")] },
@@ -3682,7 +3688,7 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "海域環境", layers: [fromManifest("ieBathingWaters")] },
-      { title: "調查站網 Survey Sites", layers: [fromManifest("ieMarineSurveyStations"), fromManifest("ieSeabedSurveyCoverage")] },
+      { title: "調查站網 Survey Sites", layers: [fromManifest("ieMarineSurveyStations"), fromManifest("ieSeabedSurveyCoverage"), fromManifest("ieMarineObsStations")] },
       { title: "海域保護與漁業 Protected Areas & Fisheries", layers: [fromManifest("ieProtectedMarineSites")] },
       { title: "再生能源", layers: [fromManifest("ieOffshoreRenewables")] },
     ],
@@ -3694,8 +3700,9 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "場站", layers: [fromManifest("ieTransitStops"), fromManifest("ieDublinbikesStations")] },
-      { title: "路網", layers: [fromManifest("ieRoadRailNetwork"), fromManifest("ieRoadMarkers"), fromManifest("ieTrafficCounters")] },
-      { title: "樞紐節點", layers: [fromManifest("ieAirportsPorts")] },
+      { title: "路網", layers: [fromManifest("ieRoadRailNetwork"), fromManifest("ieRoadMarkers"), fromManifest("ieTrafficCounters"), fromManifest("ieFerryOsm")] },
+      { title: "樞紐節點", layers: [fromManifest("ieAirportsPorts"), fromManifest("ieNavMarks")] },
+      { title: "空域限制", layers: [fromManifest("ieUasZones")] },
     ],
   },
   {
@@ -3729,7 +3736,7 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     // 第 5c 波 C115／C116：Coillte 國有林（站主限定）比照英國 gbForestRecreation「林業 › 點位」、gbTrails「林業 › 線」
     groups: [
-      { title: "點位", layers: [fromManifest("ieCoillteRecreation")] },
+      { title: "點位", layers: [fromManifest("ieCoillteRecreation"), fromManifest("ieHeritageTrees")] },
       { title: "線", layers: [fromManifest("ieNationalTrails"), fromManifest("ieCoillteForestRoads")] },
     ],
   },
@@ -3777,7 +3784,7 @@ const THEME_CATALOG: ThemeDef[] = [
     title: "基礎建設",
     country: "IE",
     defaultCollapsed: true,
-    groups: [{ title: "公共設施", layers: [fromManifest("iePublicFacilities")] }],
+    groups: [{ title: "公共設施", layers: [fromManifest("iePublicFacilities"), fromManifest("iePostOfficesOsm")] }],
   },
   // 第 7b 波：醫療照護、消防警政、司法（主題與群組比照英國 gbCareHomes／gbHealthFacilities／gbFireStations／gbCourts、南韓 krPoliceBoxes）
   {
@@ -4100,7 +4107,8 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "場站", layers: [fromManifest("thStations")] },
       { title: "樞紐節點", layers: [fromManifest("thTransportHubs")] },
       { title: "路網", layers: [fromManifest("thMajorRoads")] },
-      { title: "道路設施", layers: [fromManifest("thFootbridges"), fromManifest("thRailCrossings")] },
+      { title: "道路設施", layers: [fromManifest("thFootbridges"), fromManifest("thRailCrossings"), fromManifest("thTrafficSensors")] },
+      { title: "航道", layers: [fromManifest("thLighthouses"), fromManifest("thFerryRoutes")] },
       { title: "交通事故", layers: [fromManifest("thRoadAccidents")] },
     ],
   },
@@ -4143,6 +4151,7 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "流域", layers: [fromManifest("thBasins")] },
       { title: "灌溉", layers: [fromManifest("thIrrigationProjects")] },
+      { title: "水庫", layers: [fromManifest("thLargeReservoirs")] },
     ],
   },
   {
@@ -4202,8 +4211,8 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "保護區", layers: [fromManifest("thNationalParks")] },
-      { title: "林地", layers: [fromManifest("thNationalReservedForests"), fromManifest("thForestParks")] },
-      { title: "濕地", layers: [fromManifest("thRamsarSites")] },
+      { title: "林地", layers: [fromManifest("thNationalReservedForests"), fromManifest("thForestParks"), fromManifest("thFioPlantations")] },
+      { title: "濕地", layers: [fromManifest("thRamsarSites"), fromManifest("thLocalWetlands")] },
     ],
   },
   {
@@ -4252,6 +4261,7 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "保護區", layers: [fromManifest("thMarineProtectedAreas")] },
       { title: "潮位", layers: [fromManifest("thSeaLevelStations")] },
       { title: "海岸", layers: [fromManifest("thCoastalChange")] },
+      { title: "水深", layers: [fromManifest("thBathymetry")] },
     ],
   },
   {
@@ -4480,8 +4490,20 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "場站", layers: [fromManifest("usStations")] },
       { title: "機場與港口", layers: [fromManifest("usTransportHubs")] },
-      { title: "鐵路", layers: [fromManifest("usRailLines")] },
+      { title: "鐵路", layers: [fromManifest("usRailLines"), fromManifest("usAmtrakRoutes")] },
       { title: "公路", layers: [fromManifest("usHighways")] },
+      // 2026-12-15 補洞：海事
+      { title: "航標", layers: [fromManifest("usNavAids")] },
+      { title: "渡輪", layers: [fromManifest("usFerryRoutes")] },
+      { title: "空域", layers: [fromManifest("usAirspace")] },
+    ],
+  },
+  {
+    title: "海洋",
+    country: "US",
+    defaultCollapsed: true,
+    groups: [
+      { title: "海象觀測站", layers: [fromManifest("usOceanStations")] },
     ],
   },
   {
@@ -4647,7 +4669,7 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "公車", layers: [fromManifest("eeBusStops")] },
       { title: "橋梁", layers: [fromManifest("eeBridges")] },
       { title: "停車", layers: [fromManifest("eeParking")] },
-      { title: "機場與港口", layers: [fromManifest("eePortsAirports")] },
+      { title: "機場與港口", layers: [fromManifest("eePortsAirports"), fromManifest("eeNavMarks"), fromManifest("eeFerriesTimetable"), fromManifest("eeFerriesOsm")] },
       { title: "交通事故", layers: [fromManifest("eeTrafficAccidents")] },
     ],
   },
@@ -4693,6 +4715,7 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "水利設施", layers: [fromManifest("eeDams")] },
       { title: "自來水", layers: [fromManifest("eeWaterIntakes")] },
       { title: "水質與污水", layers: [fromManifest("eeWastewaterPlants")] },
+      { title: "水文測站", layers: [fromManifest("eeMonitoringStations")] },
     ],
   },
   {
@@ -4718,7 +4741,7 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "EE",
     defaultCollapsed: true,
     groups: [
-      { title: "消防", layers: [fromManifest("eeRescueStations")] },
+      { title: "消防", layers: [fromManifest("eeRescueStations"), fromManifest("eeFireWaterPoints")] },
       { title: "警政", layers: [fromManifest("eePoliceBorder")] },
     ],
   },
@@ -4770,7 +4793,7 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "EE",
     defaultCollapsed: true,
     groups: [
-      { title: "保護區", layers: [fromManifest("eeProtectedAreas")] },
+      { title: "保護區", layers: [fromManifest("eeProtectedAreas"), fromManifest("eeNatura2000")] },
       { title: "關鍵棲地", layers: [fromManifest("eeKeyHabitats")] },
       { title: "濕地", layers: [fromManifest("eeMires")] },
     ],
@@ -4807,7 +4830,7 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "交通事故", layers: [fromManifest("nlTrafficAccidents")] },
       { title: "橋梁", layers: [fromManifest("nlRoadStructures")] },
       { title: "自行車", layers: [fromManifest("nlCyclingNetwork")] },
-      { title: "航道", layers: [fromManifest("nlWaterways")] },
+      { title: "航道", layers: [fromManifest("nlWaterways"), fromManifest("nlNavMarks"), fromManifest("nlLighthouses"), fromManifest("nlFerryRoutes")] },
     ],
   },
   {
@@ -4825,7 +4848,7 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "發電", layers: [fromManifest("nlPowerPlants")] },
       { title: "電網", layers: [fromManifest("nlPowerGrid")] },
-      { title: "再生能源", layers: [fromManifest("nlWindTurbines")] },
+      { title: "再生能源", layers: [fromManifest("nlWindTurbines"), fromManifest("nlOffshoreWind")] },
       { title: "充電站", layers: [fromManifest("nlEvCharging")] },
       { title: "加油站", layers: [fromManifest("nlFuelStations")] },
       { title: "油氣", layers: [fromManifest("nlOilGas")] },
@@ -4836,7 +4859,8 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "NL",
     defaultCollapsed: true,
     groups: [
-      { title: "水利設施", layers: [fromManifest("nlWaterBoards"), fromManifest("nlPrimaryDikes"), fromManifest("nlPumpingStations")] },
+      { title: "水利設施", layers: [fromManifest("nlWaterBoards"), fromManifest("nlPrimaryDikes"), fromManifest("nlRegionalDikes"), fromManifest("nlPumpingStations")] },
+      { title: "水文測站", layers: [fromManifest("nlWaterStations")] },
       { title: "水質與污水", layers: [fromManifest("nlWastewaterPlants")] },
     ],
   },
@@ -4846,6 +4870,7 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "地震", layers: [fromManifest("nlEarthquakes")] },
+      { title: "斷層", layers: [fromManifest("nlBrabantFaults")] },
     ],
   },
   {
@@ -4880,7 +4905,7 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "NL",
     defaultCollapsed: true,
     groups: [
-      { title: "漁業", layers: [fromManifest("nlFisheriesMeasures"), fromManifest("nlShellfishPlots")] },
+      { title: "漁業", layers: [fromManifest("nlFisheriesMeasures"), fromManifest("nlShellfishPlots"), fromManifest("nlShellfishHabitats")] },
       { title: "海岸", layers: [fromManifest("nlCoastline")] },
     ],
   },
@@ -5987,6 +6012,7 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "路網結構", layers: [fromManifest("vnBridges")] },
       { title: "共享運具", layers: [fromManifest("vnBicycleRental")] },
       { title: "停車", layers: [fromManifest("vnParking")] },
+      { title: "航道", layers: [fromManifest("vnNavAids"), fromManifest("vnFerryRoutes")] },
     ],
   },
   {
@@ -6105,7 +6131,7 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "養殖漁業", layers: [fromManifest("vnAngiangAquaculture")] },
-      { title: "農地與農路", layers: [fromManifest("vnFieldBoundaries"), fromManifest("vnFarmTracks")] },
+      { title: "農地與農路", layers: [fromManifest("vnFieldBoundaries"), fromManifest("vnFarmTracks"), fromManifest("vnAngiangCrops")] },
       { title: "土壤", layers: [fromManifest("vnSoil")] },
     ],
   },
@@ -6845,6 +6871,7 @@ const THEME_MACRO_GROUPS: Readonly<Record<ThemeScope, Readonly<Record<string, La
     "底圖": "baseline",
     "人口社經": "city",
     "交通": "city",
+    "海洋": "environment",
     "能源": "environment",
   },
   GU: {
@@ -7390,6 +7417,7 @@ const THEME_NAMES: Readonly<Record<ThemeScope, Readonly<Record<string, ThemeName
     "底圖": { zh: "底圖", sub: "Base Map" },
     "人口社經": { zh: "人口社經", sub: "People" },
     "交通": { zh: "交通", sub: "Transport" },
+    "海洋": { zh: "海洋", sub: "Marine" },
     "能源": { zh: "能源", sub: "Energy" },
   },
   GU: {

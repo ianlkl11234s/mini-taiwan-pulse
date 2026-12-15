@@ -2,6 +2,7 @@
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
 import type { LayerHookEntry } from "../../layers/layerHookRegistry";
 import { IeActivityLocationsHost, IeAdminHost, IeAirportsPortsHost, IeAquacultureHost, IeArterialDrainageHost, IeArtsVenuesHost, IeBathingWatersHost, IeBathymetryHost, IeCareHomesHost, IeChildcareServicesHost, IeCoastalErosionHost, IeCoillteForestRoadsHost, IeCoillteRecreationHost, IeCommercialValuationsHost, IeCourtsHost, IeDefibrillatorsHost, IeDublinbikesStationsHost, IeEvChargingHost, IeFireStationsHost, IeFloodZonesHost, IeFuelStationsHost, IeGaeltachtHost, IeGardaStationsHost, IeGraveyardsHost, IeGroundwaterFloodingHost, IeHealthFacilitiesHost, IeHeritageSitesHost, IeHydrometricStationsHost, IeIndustrialFacilitiesHost, IeLakeWaterBodiesHost, IeLandslideEventsHost, IeLandslideExtentsHost, IeMarineSurveyStationsHost, IeMaritimeBoundariesHost, IeMuseumsHost, IeNationalParksHost, IeNationalTrailsHost, IeNoiseMapsHost, IeOffshoreRenewablesHost, IeParksHost, IePeatExtractionBogsHost, IePeatSoilsHost, IePlaceNamesHost, IePlanningApplicationsHost, IePowerLinesHost, IePowerPlantsHost, IePrisonsHost, IeProposedNhaHost, IeProtectedMarineSitesHost, IeProtectedSitesHost, IePrtrFacilitiesHost, IePublicFacilitiesHost, IeRadiationStationsHost, IeRadonRiskHost, IeRecyclingPointsHost, IeReligiousSitesHost, IeRiverFloodExtentsHost, IeRiverWaterBodiesHost, IeRoadMarkersHost, IeRoadRailNetworkHost, IeSchoolPlanningAreasHost, IeSchoolsHost, IeSeabedSurveyCoverageHost, IeSoilsHost, IeStateAssetsHost, IeStreetTreesHost, IeSubstationsHost, IeTrafficCountersHost, IeTransitStopsHost, IeWasteFacilitiesHost, IeWaterMonitoringHost, IeWildAtlanticWayHost, IeWindFarmsHost, IeZoningHost } from "./irelandHosts";
+import { IE_FILL_HOSTS } from "./ieFillLayers";
 
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("IE", n)。 */
 export const IE_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry[]>> = {
@@ -81,6 +82,8 @@ export const IE_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry
   { id: "useIeFloodZonesLayer", keys: ["ieFloodZones"], Host: IeFloodZonesHost },
   { id: "useIeGroundwaterFloodingLayer", keys: ["ieGroundwaterFlooding"], Host: IeGroundwaterFloodingHost },
   { id: "useIePeatExtractionBogsLayer", keys: ["iePeatExtractionBogs"], Host: IePeatExtractionBogsHost },
+  // 補洞 7 層（2026-12-15）
+  ...IE_FILL_HOSTS,
   ],
   // <codemod:append IE_PACK_HOST_SLOTS>
 };

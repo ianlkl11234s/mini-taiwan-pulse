@@ -5,6 +5,7 @@ import { DenseHeatmapLegendRow } from "../../components/legend/legendShared";
 import { IE_COILLTE_FOREST_ROADS, IE_COILLTE_RECREATION } from "./ieCoillteTypes";
 import { IeAdminBoundariesLegend, IeBathymetryLegend, IeDataLegend, IeSpecLegend } from "./ieLegends";
 import { IE_DATA_KEYS } from "./keys";
+import { IE_FILL_LEGENDS } from "./ieFillLayers";
 
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("IE", n)。 */
 export const IE_PACK_LEGEND_SLOTS: Readonly<Record<number, readonly LegendEntry[]>> = {
@@ -17,6 +18,7 @@ export const IE_PACK_LEGEND_SLOTS: Readonly<Record<number, readonly LegendEntry[
   { id: "ieCoillteRecreation", render: () => <IeSpecLegend layerKey="ieCoillteRecreation" spec={IE_COILLTE_RECREATION}><DenseHeatmapLegendRow layers={["ieCoillteRecreation"]} /></IeSpecLegend> },
   { id: "ieCoillteForestRoads", render: () => <IeSpecLegend layerKey="ieCoillteForestRoads" spec={IE_COILLTE_FOREST_ROADS} /> },
   { id: "ieBathymetry", render: () => <IeBathymetryLegend /> },
+  ...IE_FILL_LEGENDS,
   ],
   // <codemod:append IE_PACK_LEGEND_SLOTS>
 };

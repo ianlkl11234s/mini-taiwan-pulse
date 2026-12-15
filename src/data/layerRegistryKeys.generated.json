@@ -832,6 +832,20 @@
   ]
  },
  {
+  "key": "caCriticalMinerals",
+  "country": "CA",
+  "datasets": [
+   "ca_critical_minerals"
+  ]
+ },
+ {
+  "key": "caCsoSystems",
+  "country": "CA",
+  "datasets": [
+   "ca_cso_systems"
+  ]
+ },
+ {
   "key": "caDams",
   "country": "CA",
   "datasets": [
@@ -871,6 +885,20 @@
   "country": "CA",
   "datasets": [
    "ca_ecozones"
+  ]
+ },
+ {
+  "key": "caEvCharging",
+  "country": "CA",
+  "datasets": [
+   "ca_ev_charging"
+  ]
+ },
+ {
+  "key": "caFederalContaminatedSites",
+  "country": "CA",
+  "datasets": [
+   "ca_fcsi_sites"
   ]
  },
  {
@@ -972,6 +1000,13 @@
   ]
  },
  {
+  "key": "caMarineWeatherStations",
+  "country": "CA",
+  "datasets": [
+   "ca_marine_weather_stations"
+  ]
+ },
+ {
   "key": "caMaritimeZones",
   "country": "CA",
   "datasets": [
@@ -983,6 +1018,20 @@
   "country": "CA",
   "datasets": [
    "ca_mines"
+  ]
+ },
+ {
+  "key": "caNapsStations",
+  "country": "CA",
+  "datasets": [
+   "ca_naps_stations"
+  ]
+ },
+ {
+  "key": "caNavAids",
+  "country": "CA",
+  "datasets": [
+   "ca_nav_aids_canvec"
   ]
  },
  {
@@ -1154,10 +1203,24 @@
   ]
  },
  {
+  "key": "caWasteSites",
+  "country": "CA",
+  "datasets": [
+   "ca_solid_waste_sites"
+  ]
+ },
+ {
   "key": "caWastewaterSystems",
   "country": "CA",
   "datasets": [
    "ca_wastewater_systems"
+  ]
+ },
+ {
+  "key": "caWaterQualitySites",
+  "country": "CA",
+  "datasets": [
+   "ca_wq_sites"
   ]
  },
  {
@@ -2679,6 +2742,27 @@
   ]
  },
  {
+  "key": "eeFerriesOsm",
+  "country": "EE",
+  "datasets": [
+   "ee_ferries_osm"
+  ]
+ },
+ {
+  "key": "eeFerriesTimetable",
+  "country": "EE",
+  "datasets": [
+   "ee_ferries_timetable"
+  ]
+ },
+ {
+  "key": "eeFireWaterPoints",
+  "country": "EE",
+  "datasets": [
+   "ee_fire_water_points"
+  ]
+ },
+ {
   "key": "eeFloodZones",
   "country": "EE",
   "datasets": [
@@ -2735,10 +2819,31 @@
   ]
  },
  {
+  "key": "eeMonitoringStations",
+  "country": "EE",
+  "datasets": [
+   "ee_monitoring_stations"
+  ]
+ },
+ {
   "key": "eeMonuments",
   "country": "EE",
   "datasets": [
    "ee_monuments"
+  ]
+ },
+ {
+  "key": "eeNatura2000",
+  "country": "EE",
+  "datasets": [
+   "ee_natura2000"
+  ]
+ },
+ {
+  "key": "eeNavMarks",
+  "country": "EE",
+  "datasets": [
+   "ee_nav_marks"
   ]
  },
  {
@@ -5454,6 +5559,13 @@
   ]
  },
  {
+  "key": "ieDrainageDistricts",
+  "country": "IE",
+  "datasets": [
+   "ie_drainage_districts"
+  ]
+ },
+ {
   "key": "ieDublinbikesStations",
   "country": "IE",
   "datasets": [
@@ -5468,6 +5580,13 @@
   ]
  },
  {
+  "key": "ieFerryOsm",
+  "country": "IE",
+  "datasets": [
+   "ie_ferry_osm"
+  ]
+ },
+ {
   "key": "ieFireStations",
   "country": "IE",
   "datasets": [
@@ -5479,6 +5598,13 @@
   "country": "IE",
   "datasets": [
    "ie_flood_zones"
+  ]
+ },
+ {
+  "key": "ieFrsBenefitingAreas",
+  "country": "IE",
+  "datasets": [
+   "ie_frs_benefiting_areas"
   ]
  },
  {
@@ -5531,6 +5657,13 @@
   ]
  },
  {
+  "key": "ieHeritageTrees",
+  "country": "IE",
+  "datasets": [
+   "ie_heritage_trees"
+  ]
+ },
+ {
   "key": "ieHydrometricStations",
   "country": "IE",
   "datasets": [
@@ -5566,6 +5699,13 @@
   ]
  },
  {
+  "key": "ieMarineObsStations",
+  "country": "IE",
+  "datasets": [
+   "ie_marine_obs_stations"
+  ]
+ },
+ {
   "key": "ieMarineSurveyStations",
   "country": "IE",
   "datasets": [
@@ -5598,6 +5738,13 @@
   "country": "IE",
   "datasets": [
    "ie_national_trails"
+  ]
+ },
+ {
+  "key": "ieNavMarks",
+  "country": "IE",
+  "datasets": [
+   "ie_nav_marks"
   ]
  },
  {
@@ -5647,6 +5794,13 @@
   "country": "IE",
   "datasets": [
    "ie_planning_applications"
+  ]
+ },
+ {
+  "key": "iePostOfficesOsm",
+  "country": "IE",
+  "datasets": [
+   "ie_post_offices_osm"
   ]
  },
  {
@@ -5790,6 +5944,13 @@
   ]
  },
  {
+  "key": "ieSportsClubs",
+  "country": "IE",
+  "datasets": [
+   "ie_sports_clubs"
+  ]
+ },
+ {
   "key": "ieStateAssets",
   "country": "IE",
   "datasets": [
@@ -5822,6 +5983,13 @@
   "country": "IE",
   "datasets": [
    "ie_transit_stops"
+  ]
+ },
+ {
+  "key": "ieUasZones",
+  "country": "IE",
+  "datasets": [
+   "ie_uas_zones"
   ]
  },
  {
@@ -6782,6 +6950,13 @@
   ]
  },
  {
+  "key": "krArtificialReefs",
+  "country": "KR",
+  "datasets": [
+   "kr_artificial_reefs"
+  ]
+ },
+ {
   "key": "krBicycleParking",
   "country": "KR",
   "datasets": [
@@ -6845,6 +7020,13 @@
   ]
  },
  {
+  "key": "krCoastline",
+  "country": "KR",
+  "datasets": [
+   "kr_coastline"
+  ]
+ },
+ {
   "key": "krEcologyNaturalness",
   "country": "KR",
   "datasets": [
@@ -6852,10 +7034,31 @@
   ]
  },
  {
+  "key": "krEezZones",
+  "country": "KR",
+  "datasets": [
+   "kr_eez_zones"
+  ]
+ },
+ {
   "key": "krEmergencyBells",
   "country": "KR",
   "datasets": [
    "kr_emergency_bells"
+  ]
+ },
+ {
+  "key": "krErosionShoreline",
+  "country": "KR",
+  "datasets": [
+   "kr_erosion_shoreline"
+  ]
+ },
+ {
+  "key": "krErosionZones",
+  "country": "KR",
+  "datasets": [
+   "kr_erosion_zones"
   ]
  },
  {
@@ -6880,6 +7083,13 @@
   ]
  },
  {
+  "key": "krFishingPorts",
+  "country": "KR",
+  "datasets": [
+   "kr_fishing_ports"
+  ]
+ },
+ {
   "key": "krForestOsm",
   "country": "KR",
   "datasets": [
@@ -6901,10 +7111,24 @@
   ]
  },
  {
+  "key": "krHeritageAreas",
+  "country": "KR",
+  "datasets": [
+   "kr_heritage_areas"
+  ]
+ },
+ {
   "key": "krHospitalsPharmacies",
   "country": "KR",
   "datasets": [
    "kr_hospitals_pharmacies"
+  ]
+ },
+ {
+  "key": "krHsZones",
+  "country": "KR",
+  "datasets": [
+   "kr_hs_zones"
   ]
  },
  {
@@ -6992,6 +7216,13 @@
   ]
  },
  {
+  "key": "krNpShelters",
+  "country": "KR",
+  "datasets": [
+   "kr_np_shelters"
+  ]
+ },
+ {
   "key": "krNpTrails",
   "country": "KR",
   "datasets": [
@@ -7010,6 +7241,13 @@
   "country": "KR",
   "datasets": [
    "kr_parking_lots"
+  ]
+ },
+ {
+  "key": "krPeaks100",
+  "country": "KR",
+  "datasets": [
+   "kr_mountains100"
   ]
  },
  {
@@ -7221,6 +7459,13 @@
   ]
  },
  {
+  "key": "krSurveySites",
+  "country": "KR",
+  "datasets": [
+   "kr_survey_sites"
+  ]
+ },
+ {
   "key": "krTerritorialSea",
   "country": "KR",
   "datasets": [
@@ -7232,6 +7477,13 @@
   "country": "KR",
   "datasets": [
    "kr_traditional_temples"
+  ]
+ },
+ {
+  "key": "krUlvAirspace",
+  "country": "KR",
+  "datasets": [
+   "kr_ulv_airspace"
   ]
  },
  {
@@ -8551,6 +8803,13 @@
   ]
  },
  {
+  "key": "nlBrabantFaults",
+  "country": "NL",
+  "datasets": [
+   "nl_brabant_faults"
+  ]
+ },
+ {
   "key": "nlCemeteries",
   "country": "NL",
   "datasets": [
@@ -8583,6 +8842,13 @@
   "country": "NL",
   "datasets": [
    "nl_ev_charging"
+  ]
+ },
+ {
+  "key": "nlFerryRoutes",
+  "country": "NL",
+  "datasets": [
+   "nl_ferries_osm"
   ]
  },
  {
@@ -8628,6 +8894,13 @@
   ]
  },
  {
+  "key": "nlLighthouses",
+  "country": "NL",
+  "datasets": [
+   "nl_lighthouses_osm"
+  ]
+ },
+ {
   "key": "nlMainRoads",
   "country": "NL",
   "datasets": [
@@ -8660,6 +8933,20 @@
   "country": "NL",
   "datasets": [
    "nl_natura2000"
+  ]
+ },
+ {
+  "key": "nlNavMarks",
+  "country": "NL",
+  "datasets": [
+   "nl_nav_marks"
+  ]
+ },
+ {
+  "key": "nlOffshoreWind",
+  "country": "NL",
+  "datasets": [
+   "nl_offshore_wind_areas"
   ]
  },
  {
@@ -8740,6 +9027,13 @@
   ]
  },
  {
+  "key": "nlRegionalDikes",
+  "country": "NL",
+  "datasets": [
+   "nl_regional_dikes"
+  ]
+ },
+ {
   "key": "nlRoadStructures",
   "country": "NL",
   "datasets": [
@@ -8751,6 +9045,13 @@
   "country": "NL",
   "datasets": [
    "nl_safety_regions"
+  ]
+ },
+ {
+  "key": "nlShellfishHabitats",
+  "country": "NL",
+  "datasets": [
+   "nl_shellfish_habitats"
   ]
  },
  {
@@ -8786,6 +9087,13 @@
   "country": "NL",
   "datasets": [
    "nl_water_boards"
+  ]
+ },
+ {
+  "key": "nlWaterStations",
+  "country": "NL",
+  "datasets": [
+   "nl_water_stations"
   ]
  },
  {
@@ -17302,6 +17610,13 @@
   ]
  },
  {
+  "key": "thBathymetry",
+  "country": "TH",
+  "datasets": [
+   "th_bathymetry"
+  ]
+ },
+ {
   "key": "thCoastalChange",
   "country": "TH",
   "datasets": [
@@ -17355,6 +17670,20 @@
   "country": "TH",
   "datasets": [
    "th_farm_markets"
+  ]
+ },
+ {
+  "key": "thFerryRoutes",
+  "country": "TH",
+  "datasets": [
+   "th_ferries_osm"
+  ]
+ },
+ {
+  "key": "thFioPlantations",
+  "country": "TH",
+  "datasets": [
+   "th_fio_plantations"
   ]
  },
  {
@@ -17439,6 +17768,27 @@
   "country": "TH",
   "datasets": [
    "th_landslide_safe_points"
+  ]
+ },
+ {
+  "key": "thLargeReservoirs",
+  "country": "TH",
+  "datasets": [
+   "th_large_reservoirs"
+  ]
+ },
+ {
+  "key": "thLighthouses",
+  "country": "TH",
+  "datasets": [
+   "th_lighthouses_osm"
+  ]
+ },
+ {
+  "key": "thLocalWetlands",
+  "country": "TH",
+  "datasets": [
+   "th_local_wetlands"
   ]
  },
  {
@@ -17642,6 +17992,13 @@
   "country": "TH",
   "datasets": [
    "th_terrain"
+  ]
+ },
+ {
+  "key": "thTrafficSensors",
+  "country": "TH",
+  "datasets": [
+   "th_traffic_sensors"
   ]
  },
  {
@@ -17965,6 +18322,27 @@
   ]
  },
  {
+  "key": "usAirspace",
+  "country": "US",
+  "datasets": [
+   "us_airspace"
+  ]
+ },
+ {
+  "key": "usAmtrakRoutes",
+  "country": "US",
+  "datasets": [
+   "us_amtrak_routes"
+  ]
+ },
+ {
+  "key": "usFerryRoutes",
+  "country": "US",
+  "datasets": [
+   "us_ferry_routes"
+  ]
+ },
+ {
   "key": "usFuelStations",
   "country": "US",
   "datasets": [
@@ -17976,6 +18354,20 @@
   "country": "US",
   "datasets": [
    "us_highways"
+  ]
+ },
+ {
+  "key": "usNavAids",
+  "country": "US",
+  "datasets": [
+   "us_aton"
+  ]
+ },
+ {
+  "key": "usOceanStations",
+  "country": "US",
+  "datasets": [
+   "us_ocean_stations"
   ]
  },
  {
@@ -18093,6 +18485,13 @@
   ]
  },
  {
+  "key": "vnAngiangCrops",
+  "country": "VN",
+  "datasets": [
+   "vn_angiang_crops"
+  ]
+ },
+ {
   "key": "vnAngiangDemo",
   "country": "VN",
   "datasets": [
@@ -18146,6 +18545,13 @@
   "country": "VN",
   "datasets": [
    "vn_farm_tracks"
+  ]
+ },
+ {
+  "key": "vnFerryRoutes",
+  "country": "VN",
+  "datasets": [
+   "vn_ferries_osm"
   ]
  },
  {
@@ -18209,6 +18615,13 @@
   "country": "VN",
   "datasets": [
    "vn_national_tourist_areas"
+  ]
+ },
+ {
+  "key": "vnNavAids",
+  "country": "VN",
+  "datasets": [
+   "vn_nav_aids_osm"
   ]
  },
  {

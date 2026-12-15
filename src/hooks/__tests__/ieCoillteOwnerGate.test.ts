@@ -3,7 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 // 愛爾蘭 Coillte 國有林兩層（站主限定）：Coillte 條款限研究或私人學習、不得轉供他人或用於其他網站。
 // 守門兩層：(1) 非站主上鎖（GATED_LAYERS／isLayerLocked），toggle 不會讓 visible 變 true；
 // (2) hook 只在 visible 時呼叫 owner-only RPC → 非站主永遠不會打 RPC。資料不得有任何公開靜態資產。
-vi.mock("react", async () => (await import("./hookHarness")).reactMock);
+// 國家包 manifest 會連到圖例元件（createContext），所以保留 react 原有匯出，只覆蓋 hook
+vi.mock("react", async (importOriginal) => ({ ...(await importOriginal<typeof import("react")>()), ...(await import("./hookHarness")).reactMock }));
 const rpc = vi.fn();
 vi.mock("../../lib/supabase", () => ({ supabase: { rpc: (...args: unknown[]) => rpc(...args) } }));
 

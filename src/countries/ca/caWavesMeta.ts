@@ -6,6 +6,7 @@ import type { LucideIcon } from "lucide-react";
 import {
   Anchor, Baby, Beef, Bird, CarFront, Construction, Droplets, Dumbbell, Flame, Gavel, Hospital, Layers, Leaf, MountainSnow,
   Pickaxe, Recycle, School, Shield, Ship, Snowflake, Store, Sun, Tent, Theater, TriangleAlert, Trees, Warehouse, Waves, Waypoints, Wifi, Fish, KeyRound,
+  FlaskConical, Gauge, Gem, Navigation, PlugZap, Trash2,
 } from "lucide-react";
 import type { CaWaveKey } from "./keys";
 
@@ -91,5 +92,24 @@ export const CA_WAVE_ENTRY_META: Record<CaWaveKey, CaWaveEntryMeta> = {
     description: "加拿大部分城市營業執照 312,097 筆（依 NAICS 大類上色；不含名稱與地址）", processing: PROC("w07", "StatCan ODBus v1.0 → 名稱、地址、執照號不輸出；PMTiles z6–13"), note: "OGL-Canada；7／13；無座標 13.4 萬筆未上圖" },
   caTorontoDevApplications: { theme: "底圖", group: "土地使用分區 Zoning", zh: "多倫多開發申請", alt: "Toronto Development Applications", icon: Construction, dataset: "ca_toronto_dev_applications", topics: T("開發申請", "都市計畫", "多倫多", "營建"),
     description: "多倫多市開發申請位置 8,592 筆（授權未明示，只上位置；快照 2026-11-17）", processing: PROC("w08", "Toronto Open Data Development Applications → 只輸出位置；PMTiles z9–14"), note: "授權未明示（CKAN notspecified）；只上位置" },
+  // ── 補洞（2026-12-15）
+  caNavAids: { theme: "交通", group: "助航設施", zh: "助航設施（航行燈與標，CanVec 舊版）", alt: "Aids to Navigation (CanVec, historical)", icon: Navigation, dataset: "ca_nav_aids_canvec", topics: T("助航", "燈塔", "航行燈", "CanVec"),
+    description: "CanVec 50K 航行燈 1,946、航行標 219（無浮標；位置年代 1949–2002，不是現行燈標表）", processing: PROC("fill", "NRCan CanVec 50K navigational_aid 各省圖幅 → 去重；PMTiles z4–13"), note: "OGL-Canada；13／13 但圖幅涵蓋不均；非現行資料，不可用於航行" },
+  caMarineWeatherStations: { theme: "環境氣候", group: "氣象", zh: "海洋氣象站（SWOB）", alt: "Marine Weather Stations (SWOB)", icon: Waves, dataset: "ca_marine_weather_stations", topics: T("海洋氣象", "浮標", "ECCC", "SWOB"),
+    description: "ECCC SWOB 海洋氣象站名冊 42 處（只有站點，不含即時值）", processing: PROC("fill", "MSC GeoMet swob-marine-stations → 站點；PMTiles z2–10"), note: "ECCC Data Services End-use Licence；屬性另寫 All rights reserved；離岸站不歸省" },
+  caEvCharging: { theme: "能源", group: "充電", zh: "電動車充電站", alt: "EV Charging Stations", icon: PlugZap, dataset: "ca_ev_charging", topics: T("充電站", "電動車", "ZEVIP", "ODI"),
+    description: "政府名冊與補助案充電站 11,046 站（公共 ＋ 職場、多戶住宅、車隊補助案；不是全國全量）", processing: PROC("fill", "StatCan ODI low_carbon ＋ NRCan ZEVIP 補助案合併去重；PMTiles z3–13"), note: "OGL-Canada；12／13（NU 未涵蓋）；NRCan 即時充電站查詢需金鑰，未使用" },
+  caFederalContaminatedSites: { theme: "環境氣候", group: "環境污染", zh: "聯邦污染場址（FCSI）", alt: "Federal Contaminated Sites (FCSI)", icon: TriangleAlert, dataset: "ca_fcsi_sites", topics: T("污染場址", "聯邦", "FCSI", "環境"),
+    description: "聯邦污染場址名錄 23,463 處（現行、疑似、已結案；含處理優先序）", processing: PROC("fill", "TBS FCSI XML → 場址點（污染物、經費不輸出）；PMTiles z3–12"), note: "OGL-Canada；13／13；無座標 924 與境外 46 筆未上圖" },
+  caWasteSites: { theme: "環境氣候", group: "廢棄物", zh: "廢棄物場址（掩埋、傾倒、處理）", alt: "Waste Sites (Landfill, Dump, Treatment)", icon: Trash2, dataset: "ca_solid_waste_sites", topics: T("廢棄物", "掩埋場", "傾倒場", "ODI"),
+    description: "廢棄物場址 6,989 處（掩埋 426、傾倒 234、處理 153、轉運與回收 114、未細分 6,062）", processing: PROC("fill", "StatCan ODI solid_waste → 去除回收投放點層 50 m 內重複；PMTiles z3–12"), note: "OGL-Canada；13／13；約 87% 來源未標名稱與性質" },
+  caCsoSystems: { theme: "環境氣候", group: "水質與污水 Water Quality", zh: "合流制溢流（CSO）系統", alt: "Combined Sewer Overflow Systems", icon: Droplets, dataset: "ca_cso_systems", topics: T("CSO", "溢流", "污水", "WSER"),
+    description: "2025 年度 844 個污水系統的合流制溢流申報（有溢流 454、無 390；點位是系統座標，不是逐個溢流口）", processing: PROC("fill", "ECCC WSER CSO 逐年表 → 取 2025 年、依系統彙整；PMTiles z3–11"), note: "OGL-Canada；9／13（PE、YT、NT、NU 未涵蓋）；約 88% 與污水處理系統層同設施" },
+  caNapsStations: { theme: "環境氣候", group: "空品", zh: "NAPS 空品測站", alt: "NAPS Air Pollution Stations", icon: Gauge, dataset: "ca_naps_stations", topics: T("空品", "NAPS", "測站", "ECCC"),
+    description: "NAPS 測站名冊 636 站（現役 275、歷史 361；量測項目、起訖年）", processing: PROC("fill", "ECCC NAPS 2024 測站清單 → 地址不輸出；PMTiles z3–11"), note: "OGL-Canada；13／13；與 AQHI 地點是不同概念" },
+  caWaterQualitySites: { theme: "環境氣候", group: "水質與污水 Water Quality", zh: "長期水質監測站", alt: "Long-term Water Quality Sites", icon: FlaskConical, dataset: "ca_wq_sites", topics: T("水質", "監測站", "ECCC", "河川"),
+    description: "ECCC 全國長期水質監測站 395 站（河川 332、湖泊與其他 63；不含量測值）", processing: PROC("fill", "ECCC 水質站名冊 CSV → 站點；座標基準面混用；PMTiles z3–11"), note: "OGL-Canada；13／13；名冊不代表現在仍在採樣" },
+  caCriticalMinerals: { theme: "能源", group: "礦業", zh: "關鍵礦物計畫與設施", alt: "Critical Minerals Projects & Facilities", icon: Gem, dataset: "ca_critical_minerals", topics: T("關鍵礦物", "礦業", "NRCan", "加工"),
+    description: "NRCan 關鍵礦物進階探勘 160、礦場 69、進階加工 32、加工設施 31（共 292）", processing: PROC("fill", "NRCan critical_minerals.shp → 4326；與 caMines 逐點比對；PMTiles z3–11"), note: "OGL-Canada；12／13（PE 未涵蓋）；39% 與礦場層 1 km 內重疊" },
 };
 

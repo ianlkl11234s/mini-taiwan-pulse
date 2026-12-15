@@ -4,7 +4,7 @@ import type { NlDataKey } from "./keys";
 import type { LayerManifestEntry } from "../../data/layerManifest";
 import { layerName } from "../../data/layerManifest";
 import { NL_DATA_SPECS } from "./nlDataLayers";
-import { Activity, Bike, Bird, Bus, Cable, CarFront, Church, Construction, Droplet, Droplets, Factory, Fish, Flame, Fuel, Hospital, Landmark, Mail, Map, Plane, PlugZap, Route, Shell, Shield, Ship, Siren, TrainTrack, Trees, Users, Waves, Wind, type LucideIcon } from "lucide-react";
+import { LampWallDown, Gauge, GitBranch, Activity, Bike, Bird, Bus, Cable, CarFront, Church, Construction, Droplet, Droplets, Factory, Fish, Flame, Fuel, Hospital, Landmark, Mail, Map, Plane, PlugZap, Route, Shell, Shield, Ship, Siren, TrainTrack, Trees, Users, Waves, Wind, type LucideIcon } from "lucide-react";
 
 /** 荷蘭第 0–13 波 38 層（2026-12-01）：規格在 nlDataLayers.ts，本表只放側欄分類、名稱、上游說明。範圍：歐洲本土，12 省、342 市鎮。 */
 const NL_DATA_ENTRY_META: Record<NlDataKey, { theme: string; group: string; zh: string; alt: string; icon: LucideIcon; description: string; topics: string[]; processing: string; note: string }> = {
@@ -84,6 +84,23 @@ const NL_DATA_ENTRY_META: Record<NlDataKey, { theme: string; group: string; zh: 
     description: "荷蘭OpenStreetMap 郵局 483、ATM 4,853、銀行 496（只取點）；PostNL 代辦點多標在商店，覆蓋率依 OSM", processing: "© OpenStreetMap contributors（Geofabrik netherlands-latest.osm.pbf），ODbL 1.0；PDOK／來源 API 擷取，gemeente 歸屬以 BRK 含水域市鎮面空間判定（analytics pipelines/base_map/nl/build_waves.py）", note: "OpenStreetMap ODbL 1.0；衍生資料庫須同條款、顯名 © OpenStreetMap contributors" },
   nlIndustrialFacilities: { theme: "環境氣候", group: "工業污染源", zh: "工業設施", alt: "Industrial Facilities", icon: Factory, topics: ["荷蘭", "工廠", "工業", "INSPIRE"],
     description: "荷蘭Rijkswaterstaat 生產與工業設施（INSPIRE PF）445 處；z8 起；個人商號名稱不顯示", processing: "© Rijkswaterstaat — Productie en industrie (INSPIRE PF)；PDOK／來源 API 擷取，gemeente 歸屬以 BRK 含水域市鎮面空間判定（analytics pipelines/base_map/nl/build_waves.py）", note: "PDOK RWS 生產設施 collection 未讀到授權；依偏好照上" },
+  // 補洞（2026-12-15）
+  nlOffshoreWind: { theme: "能源", group: "再生能源", zh: "離岸風場", alt: "Offshore Wind Areas", icon: Wind, topics: ["荷蘭", "離岸風電", "風場", "北海", "風能區"],
+    description: "荷蘭Rijkswaterstaat 北海離岸風場：風場地塊 24 塊（營運中、開發中、設計階段）與國家劃設風能區 13 塊", processing: "© Rijkswaterstaat — Windenergiegebieden Noordzee（WFS，CC0 1.0）；面積依幾何計算；analytics pipelines/base_map/nl/build_fill.py", note: "CC0 1.0" },
+  nlShellfishHabitats: { theme: "海洋", group: "漁業", zh: "貽貝與牡蠣棲地", alt: "Mussel & Oyster Habitats", icon: Shell, topics: ["荷蘭", "貽貝", "牡蠣", "棲地", "採苗"],
+    description: "荷蘭RVO 貽貝與牡蠣棲地 671 面與貽貝採苗設施 80 面；多數面積小於 0.1 平方公里，拉遠時以模糊外框標示", processing: "© RVO — Mossel- en oesterhabitats／Mosselzaadinvanginstallaties（PDOK，CC0 1.0）；analytics pipelines/base_map/nl/build_fill.py", note: "CC0 1.0" },
+  nlRegionalDikes: { theme: "水資源", group: "水利設施", zh: "區域堤防", alt: "Regional Flood Defences", icon: Waves, topics: ["荷蘭", "堤防", "水利會", "區域堤防", "防洪"],
+    description: "荷蘭21 個水利會登記的區域堤防與其他水防設施 24,188 段（不含主要堤防）；各水利會登記詳細度不同，不可跨會比較", processing: "© Het Waterschapshuis — Keringen IMWA（PDOK hwh，CC0 1.0）；排除 primair 與已移除；analytics pipelines/base_map/nl/build_fill.py", note: "CC0 1.0" },
+  nlWaterStations: { theme: "水資源", group: "水文測站", zh: "水文水質測站", alt: "Hydrology & Water-Quality Stations", icon: Gauge, topics: ["荷蘭", "測站", "水質", "水位", "Waterinfo"],
+    description: "荷蘭Rijkswaterstaat Waterinfo 測站目錄 2,489 點（水質、水位流量、波浪、氣象、底泥）；只有位置與量測項目，沒有即時值；授權未明示", processing: "© Rijkswaterstaat — Waterwebservices DD-API 2.0 目錄；analytics pipelines/base_map/nl/build_fill.py", note: "授權未明示" },
+  nlBrabantFaults: { theme: "災害", group: "斷層", zh: "北布拉邦周邊斷層", alt: "Noord-Brabant Faults", icon: GitBranch, topics: ["荷蘭", "斷層", "北布拉邦", "TNO", "地質"],
+    description: "荷蘭北布拉邦省發布的斷層線 268 條（深層、淺層、其他），範圍含林堡等鄰近地區；分類只依深淺，沒有活動性欄位", processing: "© Provincie Noord-Brabant／TNO 2020（CC0 1.0）；EPSG:28992 轉 WGS84；analytics pipelines/base_map/nl/build_fill.py", note: "CC0 1.0" },
+  nlNavMarks: { theme: "交通", group: "航道", zh: "官方航標", alt: "Official Navigation Marks", icon: Ship, topics: ["荷蘭", "航標", "浮標", "航道", "Rijkswaterstaat"],
+    description: "荷蘭Rijkswaterstaat 官方航標：浮標 10,065、固定標 8,292（含北海航道）；不可用於航行", processing: "© Rijkswaterstaat — Vaarwegmarkeringen Nederland（PDOK，CC0 1.0）；analytics pipelines/base_map/nl/build_fill.py", note: "CC0 1.0" },
+  nlLighthouses: { theme: "交通", group: "航道", zh: "燈塔", alt: "Lighthouses", icon: LampWallDown, topics: ["荷蘭", "燈塔", "OSM", "航標"],
+    description: "荷蘭OpenStreetMap 志工標註的燈塔 78 處；非官方，不可用於航行", processing: "© OpenStreetMap contributors（Overpass 鏡像 2026-12-14），ODbL 1.0；150 m 內合併；analytics pipelines/base_map/nl/build_fill.py", note: "ODbL 1.0" },
+  nlFerryRoutes: { theme: "交通", group: "航道", zh: "渡輪航線", alt: "Ferry Routes", icon: Ship, topics: ["荷蘭", "渡輪", "航線", "OSM"],
+    description: "荷蘭OpenStreetMap 渡輪航線 558 條（往返合併；跨國航線整條保留）；覆蓋依 OSM 社群", processing: "© OpenStreetMap contributors（Overpass 鏡像 2026-12-14），ODbL 1.0；analytics pipelines/base_map/nl/build_fill.py", note: "ODbL 1.0" },
 };
 
 const NL_DATA_MANIFEST_ENTRIES = Object.fromEntries(NL_DATA_SPECS.map((spec) => {

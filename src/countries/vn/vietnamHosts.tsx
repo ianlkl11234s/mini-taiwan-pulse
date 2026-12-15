@@ -98,6 +98,10 @@ export const VnFinancialServicesHost = W("vnFinancialServices");
 export const VnPlacesOfWorshipHost = W("vnPlacesOfWorship");
 export const VnParksHost = W("vnParks");
 export const VnProtectedAreasOdmHost = W("vnProtectedAreasOdm");
+// 補洞（2026-12-15）
+export const VnNavAidsHost = W("vnNavAids");
+export const VnFerryRoutesHost = W("vnFerryRoutes");
+export const VnAngiangCropsHost = W("vnAngiangCrops");
 export const VnAngiangAquacultureHost = W("vnAngiangAquaculture");
 export const VnFieldBoundariesHost = W("vnFieldBoundaries");
 export const VnSoilHost = W("vnSoil");

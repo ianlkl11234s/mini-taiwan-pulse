@@ -5,11 +5,13 @@ import type { FC } from "react";
 import type { PanelProps } from "../../components/featureInfo/registry";
 import { IE_COILLTE_FOREST_ROADS, IE_COILLTE_RECREATION } from "./ieCoillteTypes";
 import { IE_DATA_PANELS, IeAdminBoundariesPanel, makeIePanel } from "./iePanels";
+import { IE_FILL_PANELS } from "./ieFillLayers";
 
 export const IE_PACK_PANELS = {
   ieAdminBoundaries: IeAdminBoundariesPanel,
   ...IE_DATA_PANELS,
   ieCoillteRecreation: makeIePanel(IE_COILLTE_RECREATION),
   ieCoillteForestRoads: makeIePanel(IE_COILLTE_FOREST_ROADS),
+  ...IE_FILL_PANELS,
   // <codemod:append IE_PACK_PANELS>
 } satisfies Partial<Record<IePopupType, FC<PanelProps>>>;
