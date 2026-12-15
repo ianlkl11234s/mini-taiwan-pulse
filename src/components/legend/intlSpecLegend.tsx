@@ -18,7 +18,7 @@ function catSwatch(spec: PhLayerSpec<string>, c: PhCat | null, color: string): R
   const parts = c?.parts ? spec.parts.filter((p) => c.parts!.includes(p.id)) : spec.parts;
   const part = parts[0]!;
   if (part.geom === "fill") return <SwatchSquare color={color} outline={part.fillOpacity === 0} />;
-  if (part.geom === "point" && part.hollow && !part.hollow.when) return <SwatchDot color={color} opacity={0} stroke={color} strokeWidth={1.5} />;
+  if (part.geom === "point" && part.hollow && !part.hollow.when) return <SwatchDot color="transparent" opacity={1} stroke={color} strokeWidth={1.5} />;
   if (part.geom === "point" && part.largeOnTop) return <SwatchDot color={`color-mix(in srgb, ${color} ${part.largeOnTop.fillOpacity * 100}%, transparent)`} opacity={1} stroke={color} strokeWidth={1.5} />;
   if (part.geom === "line") return <SwatchLine color={color} width={LINE_WIDTH.standard[1]} dash={part.dashed ? [2, 1.5] : undefined} />;
   return <SwatchDot color={color} />;
@@ -39,7 +39,7 @@ export function PhSpecLegend({ spec, extraParts = [] }: { spec: PhLayerSpec<stri
     {spec.otherLabel ? <LegendRow swatch={catSwatch(all, null, spec.otherColor ?? spec.color)}>{pickL3(spec.otherLabel, locale)}</LegendRow> : null}
     {dashed && spec.dashLabel !== null ? <LegendRow swatch={<SwatchLine color={spec.color} width={LINE_WIDTH.standard[1]} dash={[2, 1.5]} />}>{pickL3(spec.dashLabel ?? { zh: "虛線：地下、海底電纜", en: "Dashed: underground / submarine cable", ja: "破線：地中・海底ケーブル" }, locale)}</LegendRow> : null}
     {spec.sizeLegend?.map((s) => <LegendSizeRow key={s.prop} title={pickL3(s.title, locale)} items={s.bands.map((b) => ({ r: b.radius, label: typeof b.label === "string" ? b.label : pickL3(b.label, locale) }))} fill={spec.color} numeric={s.bands.every((b) => typeof b.label === "string")} />)}
-    {hollow ? <LegendRow swatch={<SwatchDot color={spec.color} opacity={0} stroke={spec.color} strokeWidth={1.5} />}>{pickL3(hollow.label, locale)}</LegendRow> : null}
+    {hollow ? <LegendRow swatch={<SwatchDot color="transparent" opacity={1} stroke={spec.color} strokeWidth={1.5} />}>{pickL3(hollow.label, locale)}</LegendRow> : null}
     {ring ? <LegendRow swatch={<SwatchDot color={spec.color} stroke="#ffffff" strokeWidth={2} />}>{pickL3(ring.label, locale)}</LegendRow> : null}
     {spec.legendNotes.map((n, i) => <LegendNote key={i}>{pickL3(n, locale)}</LegendNote>)}
     <LegendRestrictions layers={[spec.key]} />

@@ -10,6 +10,7 @@ import { GB_ARTS_COLOR, GB_CULTURAL_COLOR, GB_VISITOR_COLOR } from "./gbCultureT
 import { GB_GAMMA_COLOR, GB_GEOSURE_COLOR, GB_LANDSLIDE_COLOR, GB_QUAKE_COLOR, GB_RADON_COLOR } from "./gbHazardTypes";
 import { GB_SURPLUS_COLOR, GB_TERRAIN_LEGEND_COLOR, GB_TERRAIN_RELIEF_COLOR } from "./gbLandTypes";
 import { Activity, Atom, Ban, BedDouble, Bike, Building2, Cable, Camera, Church, CircleDot, Coffee, Construction, Cross, Factory, Fish, Flag, Flame, Flower, Footprints, Fuel, Gauge, Gavel, GitBranch, HeartHandshake, Hospital, Landmark, LandPlot, Layers, Mail, Map, MapPinned, Mountain, Radiation, Recycle, Route, School, Shield, Sun, Theater, TrainFront, TrainTrack, Trash2, TreeDeciduous, TreePine, Trees, TrendingDown, Truck, Users, Video, Volume2, Waves, Zap } from "lucide-react";
+import { GB_FILL_MANIFEST } from "./gbFillLayers";
 
 export const GB_PACK_MANIFEST = {
   // ══════════════════════════════════════════════════════════════
@@ -1774,5 +1775,7 @@ export const GB_PACK_MANIFEST = {
     description: "英國土壤母質模型（BGS 1 km），依土層深度淺到深 5 級上色，點選可看母質、質地、土壤群與碳酸鹽；北愛未涵蓋",
     topics: ["英國", "土壤", "母質", "地質", "農業", "BGS"],
   },
+  // 補洞 9 層（2026-12-14）
+  ...GB_FILL_MANIFEST,
   // <codemod:append GB_PACK_MANIFEST>
 } satisfies Record<Exclude<GbLayerKey, "statsGbCropArableShare" | "statsGbCropCerealsShare" | "statsGbCropFruitVegArea" | "statsGbCropGrasslandShare" | "statsGbFarFromTownShareEw" | "statsGbHousePrice" | "statsGbHousePriceChange" | "statsGbImdScoreEng" | "statsGbImdShare10Eng" | "statsGbMedianAge" | "statsGbNimdmShare10" | "statsGbNimdmShare20" | "statsGbPopulation" | "statsGbPopulationDensity" | "statsGbPrivateRent" | "statsGbPrivateRentChange" | "statsGbRuralShareEw" | "statsGbRuralShareSco" | "statsGbSimdShare10" | "statsGbSimdShare20" | "statsGbWimdShare10" | "statsGbWimdShare20">, LayerManifestEntry>;

@@ -161,6 +161,8 @@ export function territoryText(t: LocaleSnapshot["t"]) {
     profileTableAria: t("territory.profile.table.aria"),
     profileTableSelf: t("territory.profile.table.self"),
     profileOpenAria: (name: string) => t("territory.profile.openAria", { name }),
+    profileNavAria: t("territory.profile.nav.aria"),
+    profileMore: (n: number) => t("territory.profile.more", { n }),
     profileSimGo: (name: string) => t("territory.profile.sim.go", { name }),
     profileSrcRank: (n: number) => t("territory.profile.src.rank", { n }),
     stateGradeLabel: t("territory.stateGradeLabel"),

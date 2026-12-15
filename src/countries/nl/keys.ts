@@ -38,5 +38,14 @@ export const NL_DATA_KEYS = [
   "nlCemeteries",
   "nlPostAtm",
   "nlIndustrialFacilities",
+  // 補洞（2026-12-15，規格在 nlFillSpecs.ts）
+  "nlOffshoreWind",
+  "nlShellfishHabitats",
+  "nlRegionalDikes",
+  "nlWaterStations",
+  "nlBrabantFaults",
+  "nlNavMarks",
+  "nlLighthouses",
+  "nlFerryRoutes",
 ] as const;
 export type NlDataKey = (typeof NL_DATA_KEYS)[number];

@@ -57,3 +57,13 @@ export const NlMonumentsHost = makeNlDataHost("nlMonuments");
 export const NlCemeteriesHost = makeNlDataHost("nlCemeteries");
 export const NlPostAtmHost = makeNlDataHost("nlPostAtm");
 export const NlIndustrialFacilitiesHost = makeNlDataHost("nlIndustrialFacilities");
+
+// 補洞（2026-12-15）
+export const NlOffshoreWindHost = makeNlDataHost("nlOffshoreWind");
+export const NlShellfishHabitatsHost = makeNlDataHost("nlShellfishHabitats");
+export const NlRegionalDikesHost = makeNlDataHost("nlRegionalDikes");
+export const NlWaterStationsHost = makeNlDataHost("nlWaterStations");
+export const NlBrabantFaultsHost = makeNlDataHost("nlBrabantFaults");
+export const NlNavMarksHost = makeNlDataHost("nlNavMarks");
+export const NlLighthousesHost = makeNlDataHost("nlLighthouses");
+export const NlFerryRoutesHost = makeNlDataHost("nlFerryRoutes");
