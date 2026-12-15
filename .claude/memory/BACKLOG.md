@@ -124,6 +124,7 @@
 | SEC-14 | 底線:資安 | P1 | blocked | 私有 repo 有一處寫死的資料庫憑證，待站主輪換；細節見站主本機掃描報告。來源：docs/audit/weekly/2026-W49.md（R3） | 〔2026-11-30 站主決定：先記著、之後再換；程式端已改成缺連線設定就報錯，不再內建預設值〕Blocked：等站主排時間輪換（可與 SEC-6／SEC-13 一起換）；要同步更新的位置見站主本機掃描報告。 | 憑證已輪換或站主決定不換；程式不再寫死憑證。 |
 | FB-139 | 底線:資安 | P2 | ready | 〔urban-zoning〕UZ-2 新北官方站 TLS 憑證，排程不再用 --insecure | 原檔：[urban-zoning](../../docs/archive/2026-11-09/features/urban-zoning/backlog.md)。依據：未見紀錄 | 原檔所寫的驗收條件；未寫則完成後附 PR／正式站證據。 |
 | FB-170 | 底線:授權 | P2 | ready | 〔agent-research-workbench〕Google geocoder quota／成本 ledger／circuit breaker 與條款 review（P0-D、地址 fallback 共 4 項） | 原檔：[agent-research-workbench](../../docs/archive/2026-11-09/features/agent-research-workbench/backlog.md)。依據：MCP 規則仍要求逐次 externalConsent，條款 review 未見紀錄 | 原檔所寫的驗收條件；未寫則完成後附 PR／正式站證據。 |
+| SEC-16 | 底線:資料正確 | P3 | ready | pulse-host 收集器的 `GEMINI_API_KEY` 已失效（2026-12-14 實打 401：綁定的服務帳號被刪除或停用）。新聞標註走 OpenRouter 不受影響；其他程式是否還在用這把金鑰沒查。 | First action：各 repo 搜 `GEMINI_API_KEY` 讀者，確認哪些排程仍啟用。 | 仍在用的改走 OpenRouter 或換新金鑰；沒人用就從設定移除，並更新 SETUP-INVENTORY。 |
 
 ## E. collector 與資料健康
 
@@ -155,6 +156,7 @@
 | FB-186 | 底線:資料正確 | P2 | ready | 〔waste-collection〕Phase 4.4／4.5 PBF 月更與 hwms 月更自動化 | 原檔：[waste-collection](../../docs/features/waste-collection/research/roadmap.md)。依據：handoff：靜態資料無自動排程（301 註明）；可交給 pulse-data 更新清單 | 原檔所寫的驗收條件；未寫則完成後附 PR／正式站證據。 |
 | NEWS-1 | 底線:資料正確 | P3 | ready | 自由時報 RSS 在新主機是否可抓（原 news feature backlog 的 NEWS-1，2026-11-09 封存時未搬成列，2026-11-10 補登）。 | 原題：確認自由時報 RSS 在 production 是否仍被 Zeabur cloud IP 403；collector 已搬 pulse-host（Linode 東京），改在 pulse-host 驗。原檔：[news](../../docs/archive/2026-11-09/features/news/backlog.md)。 | pulse-host 上抓得到（記錄 HTTP 狀態），或確認仍被擋並決定替代來源。 |
 | METOBS-1 | 底線:資料正確 | P3 | ready | 英國 Met Office 觀測：已知站抓取的重試沒帶保留額度，單站最多用 3 次額度，可能擠掉同日其他站；上游全面 5xx 時整輪 raise、額度消耗約 3 倍。 | 來源：2026-11-22 collectors #219 審查（已合併、已部署 pulse-host `2fb26dcb`）。每日上限仍 fail-closed，不會超過 API 上限。First action：看一週 `collector_run_daily` 的 metoffice 列，有沒有站因額度被跳過；有才改 `collectors/metoffice_obs.py` 已知站路徑帶 `reserve`。 | 一週內沒有站因重試額度被擠掉，或已改成帶保留額度。 |
+| COL-VM-1 | 底線:資料正確 | P3 | in_progress | 12-14 Codex 修正的部署收尾：pulse-host（`4b324f3`）、HiCloud 國道與道路挖掘（`e8782e3`）已換版，道路挖掘 18:53 一輪成功；國道還沒跑過正式排程。共用的 `base.py`、`alerting.py`、`slack_notify.py` 也有修改，急診／臺中微感測、農業部、台電、水利署的 VM 目錄還是舊版。 | First action：12-15 早上看國道三支排程的紀錄；其他 VM 等下次換版時一起帶上（要站主同意）。 | 國道三支排程成功；五個 VM 目錄的共用檔與 main 一致。 |
 
 ## F. 站主資料、舊 RPC／舊路徑撤除
 
@@ -177,11 +179,11 @@
 | AUDIT-6 | 北極星:開發系統 | P2 | ready | 〔2026-12-14：12-13 VM 排程因同一 ISO 週已有報告而跳過、仍記 exit 0；prompt 要改成同週已有報告時另存 `-vm2` 或只補 blocked 項〕 週巡檢在 VM 的剩餘問題（W50）：(1) 215 張按日期分表的舊表被 A1 判成斷更，是口徑雜訊；(2) D1 收集器算出 419 主題／2,450 開關，與 CI 守門 `check:doc-numbers`（382／2,352、0 不一致）口徑不同，需查哪個才對；(3) 報告的紅黃綠總數是 agent 估的，沒有逐項統計；(4) A7 亂碼掃描 5 張表失敗、`rclone size r2:mini-tw-pulse` 60 秒逾時、`terrain-tiles` AccessDenied；(5) `run_all.sh` 對 `ok:false` 的收集器仍印成功。已修：`jq` 參數過長導致 A1 空檔（mini #1430，12-09 VM 重跑 A1 有 436 張表的結果）。盲區（站主 12-09 決定不動 DB 權限）：pg_cron／慢查詢／孤兒 RPC 由每日系統巡檢涵蓋；圖層畫面與 `public/` 資產類在 VM 查不了。來源：docs/audit/weekly/2026-W50.md | First action：A1 把 `_YYYYMMDD` 分表依母表合併判斷（只看最新一張），再處理 D1 口徑。 | 週報 A1 的紅燈不含預期中的舊分表；D1 與 `check:doc-numbers` 數字一致或文件寫明差異原因。 |
 | FLOW-1 | 北極星:開發系統 | P2 | blocked | 2026-11-30 大掃除提出的流程改進待站主看內容：P1 收集器斷更告警（站主 11-30 確認 Telegram 有收到 → 要補「通知變成行動」，並讓巡檢看觀測時間而非只看寫入時間，COL-MICRO-1 就是漏在這裡）；P2 全域規則「不允許每天要人手動跑」；P3 SessionStart 自動 ff 乾淨主 checkout；P4 wt-triage 唯讀腳本（✅ 12-05 做成 `~/.local/bin/wt-sweep`）；P5 wrap-up 查證記憶裡的「待發版／#NNNN」；P7 草稿 PR 每月清單併進 repo-sweep；11-27 三組提案只做建議範圍（✅ 12-05 做完：ketchup、bro、wrap-up 預設套用 #1395、交付檢查、cd hook）；secret-guard 補擋「另寫設定讓程式自己讀 env」的繞法（11-30 worker 截圖時發生，未讀值）。細節：.gis-agent-system/projects/2026-11-30-overnight-cleanup/REPORT.md 第四節＋FOLLOWUP.md | Blocked on owner decision：每項先給站主看 diff 摘要再套用（改 hook、全域 CLAUDE.md、skill 屬紅線） | 站主逐項拍板，採用的已套用並驗證 hook 有載入 |
 | ASSET-1 | 底線:資料正確 | P2 | ready | 被前端引用但不在 lock 的資料檔補進 lock。 | mini #999 已上 `asset-lock-audit.yml`（每日 lock 596 筆 HEAD、輪替抽 sha、反向列 lock 外被引用的檔）並手動跑過成功；lock 外被引用的 216 個列入只減不增基準 `deploy/public-assets-not-in-lock.txt`。剩：其中 R2 供應的 215 個（約 5.5 GB）用 `build-public-assets-lock.py add` 補進 lock。 | `public-assets-not-in-lock.txt` 清空。 |
-| ASSET-3 | 底線:資料正確 | P1 | merged | 〔2026-12-14：13 檔已救回並上正式站（sha256 相符），lock 與防呆測試 mini #1474 已合 develop〕 12-02 ASSET-2 誤刪 13 個程式組字串引用的圖磚，正式站 404（淹水情境代表點 9、日本 DID 1995／2000／2005／2010）。 | First action：淹水 9 個從本機 `public/geo/` 重傳；日本 4 個在 2027-01-01 前從 S3 舊版本還原（逾期改重跑 analytics `pipelines/world/jp_did_ksj`）；lock 加回 13 筆，並讓 lock 孤兒判定認得組字串網址（`floodScenarios.ts`、`jpNatureR2Types.ts`）。證據：docs/audit/weekly/2026-W51-mac.md。 | 13 個網址正式站回 200；刪除工具對這兩組樣板有測試。 |
 | SQLL-2 | 底線:期限 | P3 | ready | ADR-0026 §6 與 mini `docs/supabase-optimization.md` §0 補寫 sql-lint L3。 | gis-platform #238 已上 L3（編號 ≥550）；兩份文件還沒提。 | 兩份文件寫明 L3 規則與豁免寫法。 |
 | BOARD-1 | 北極星:開發系統 | P3 | in_progress | 任務看板試行：私人 repo `ianlkl11234s/pulse-board`＋GitHub Project（`users/ianlkl11234s/projects/2`），領票指令 `~/.local/bin/ticket`。 **2026-11-24**：看板已有 117 張票，近期多為「國家盤點」票（南美洲 56–63 號）；試行仍在進行。 | 試行期 BACKLOG 仍是待辦正本，票上寫 BACKLOG ID；試行一段時間後再決定是否取代。 | 決定採用或放棄看板，並記進本檔。 |
 | BOARD-2 | 北極星:開發系統 | P3 | ready | `ticket` 指令與看板（GitHub Project）狀態欄未同步（2026-11-23 發現）。 2026-11-24 未重新驗證。 | First action：重現不同步的情形（領票後看板欄位有沒有動），補上同步或在文件寫明手動步驟。 | `ticket` 領票或結案後，看板狀態欄與票的實際狀態一致。 |
 | EXT-WATCH | 北極星:開發系統 | P3 | waiting_external | 等外部清單：28 項在等政府上游、站主本人申請、事件發生或第三方平台，已收成一份清單，不再各自一列。 | 每月掃一次 [清單](../../docs/audit/external-wait/2026-11-30.md)：上游有動靜或事件發生的項目，拉出來另開列處理；其餘維持等待。 | 清單內每項有每月檢查紀錄；有結果的移出清單。 |
+| DEP-2 | 北極星:開發系統 | P3 | ready | 2026-12-14 週清理留下的相依升級 PR：跨大版本 data-collectors #256（Python 3.11→3.15）、gis-platform #273（Node 24→26）；CI 紅 data-collectors #246（numpy 版本裝不到）、pulse-data #166、MCP #124／#125（duckdb 2.0）；gis-platform #275（portal 19 個套件，CI 沒測 portal）。 | First action：先修 #246 的版本限制；#275 本機 build portal 再合。 | 每支都已合併，或加進 dependabot ignore 並寫原因後關閉。 |
 
 ## H1. 台灣圖層
 
@@ -345,6 +347,12 @@
 
 > CCTV 長期目標（**保留中的長期目標，非放棄**，不排時程）：目標 2 衛星圖＋道路模型、目標 3 路口還原、緊急車輛裁切分類器，正本在 [cctv-finetune-roadmap §5、§6、§10.5](../../docs/research/cctv-finetune-roadmap-2026-09-29.md)；依賴標註累積，排入時再開列。
 
+
+## 已關閉（2026-12-14 週清理：附證據）
+
+- **ASSET-3**：12-02 誤刪的 13 個圖磚已救回，S3／R2 上傳後正式站整檔 sha256 與原登記相符；mini #1474 補回 lock，並加測試檢查每個換檔選項都有登記。
+- 新聞標註卡住（未開過 ID）：data-collectors #277 已合併並部署 pulse-host `4b324f3`；12-14 22:08 一輪寫入 69 則、失敗 0 批、待標註清空。
+- 14 支 Codex 修正 PR 與 10 支其他 PR 已合併、10 支舊草稿已關閉（分支保留）；gis-platform mig 582 已套用（兩個唯讀角色可執行 `get_micro_sensors_latest`），research-gateway 已換 `b34d21e`。
 
 ## 已關閉（2026-12-09 delegate-box 週巡檢接線：附證據）
 
