@@ -5,7 +5,6 @@
  * `docs/topic-research/france_opendata/fill_20261216/outcomes_notes.md` 與各 `_manifest.json`。
  * 不 import frDataLayers 的值（它 import 本檔）；色盤與輔助函式在此各寫一份。不 import mapStyleScale。
  */
-import { lineWidthByCatValues } from "../../data/intlLayerShared";
 import type { L3, PhCat, PhCatGetter, PhField, PhNote, PhPart } from "../../data/intlLayerShared";
 import type { FrLayerSpec } from "./frDataLayers";
 
@@ -69,29 +68,29 @@ const TRAFFIC_CATS: readonly PhCat[] = [
 const LIB_CATS: readonly PhCat[] = [
   idc("municipal", BLUE, "市鎮圖書館", "Municipal library", "市町村図書館"),
   idc("intercommunal", CYAN, "跨市鎮圖書館", "Inter-municipal library", "広域（市町村連合）図書館"),
-  idc("classified", AMBER, "分級市立圖書館（municipale classée）", "Classified municipal library", "分級市立図書館（municipale classée）"),
+  idc("classified", AMBER, "分級市立圖書館", "Classified municipal library", "分級市立図書館"),
   idc("departmental", VIOLET, "省圖書館", "Departmental library", "県立図書館"),
-  idc("other", GREY, "其他（協會圖書館、SIVOM）", "Other (associative, SIVOM)", "その他（協会図書館・SIVOM）"),
+  idc("other", GREY, "其他（協會圖書館、市鎮聯合組織圖書館）", "Other (associative, SIVOM)", "その他（協会図書館・SIVOM）"),
 ];
 const LIB_STATUS = {
   "Bibliothèque municipale": l3("市鎮圖書館", "Municipal library", "市町村図書館"),
   "Bibliothèque intercommunale": l3("跨市鎮圖書館", "Inter-municipal library", "広域図書館"),
   "Bibliothèque municipale classée": l3("分級市立圖書館", "Classified municipal library", "分級市立図書館"),
   "Bibliothèque associative": l3("協會圖書館", "Associative library", "協会図書館"),
-  "Bibliothèque SIVOM": l3("SIVOM 圖書館", "SIVOM library", "SIVOM 図書館"),
+  "Bibliothèque SIVOM": l3("市鎮聯合組織圖書館", "SIVOM library", "SIVOM 図書館"),
   "Département": l3("省", "Department", "県"),
 } as const;
 const LIB_PREMISES = {
   "Bâtiment ouvert": l3("對外開放的館舍", "Building open to the public", "一般に開放された建物"),
   "Lieu uniquement administratif": l3("僅行政辦公地點", "Administrative site only", "事務所のみ"),
-  "Bibliobus": l3("巡迴書車（Bibliobus）", "Mobile library (bibliobus)", "移動図書館"),
+  "Bibliobus": l3("巡迴書車", "Mobile library (bibliobus)", "移動図書館"),
   "Réserve de documents non ouverte au public": l3("不對外開放的書庫", "Document store closed to the public", "非公開書庫"),
 } as const;
 
 const VENUE_CATS: readonly PhCat[] = [
   idc("cinema", BLUE, "電影院", "Cinema", "映画館"),
-  idc("performing", ORANGE, "劇場與表演場地（劇院、Scène、歌劇院、創作中心）", "Theatres and performing-arts venues", "劇場・舞台芸術施設"),
-  idc("conservatoire", AMBER, "音樂與戲劇學院（Conservatoire）", "Conservatoire", "コンセルヴァトワール"),
+  idc("performing", ORANGE, "劇場與表演場地（劇院、表演舞台、歌劇院、創作中心）", "Theatres and performing-arts venues", "劇場・舞台芸術施設"),
+  idc("conservatoire", AMBER, "音樂與戲劇學院", "Conservatoire", "コンセルヴァトワール"),
   idc("archives", TEAL, "檔案館", "Archives", "文書館"),
   idc("bookstore", GREEN, "書店", "Bookshop", "書店"),
   idc("press", MAGENTA, "報刊店與文具店（零售）", "Newsagent / stationer (retail)", "新聞・文具店（小売）"),
@@ -101,22 +100,22 @@ const VENUE_CATS: readonly PhCat[] = [
 ];
 
 const HERITAGE_CATS: readonly PhCat[] = [
-  idc("mh", ORANGE, "歷史建築（Monument historique）", "Listed historic monument", "歴史的建造物（Monument historique）"),
-  idc("acr", CYAN, "當代建築遺產（Architecture contemporaine remarquable）", "Remarkable contemporary architecture", "傑出した現代建築"),
-  idc("unesco", AMBER, "世界遺產（Patrimoine mondial）", "UNESCO World Heritage", "世界遺産"),
-  idc("national", MAGENTA, "國家紀念物（Monument national）", "National monument", "国立記念物（Monument national）"),
-  idc("spr", VIOLET, "傑出文化遺產區（Site patrimonial remarquable）", "Remarkable heritage site (area)", "傑出した遺産地区（Site patrimonial remarquable）"),
+  idc("mh", ORANGE, "歷史建築", "Listed historic monument", "歴史的建造物"),
+  idc("acr", CYAN, "當代建築遺產", "Remarkable contemporary architecture", "傑出した現代建築"),
+  idc("unesco", AMBER, "世界遺產", "UNESCO World Heritage", "世界遺産"),
+  idc("national", MAGENTA, "國家紀念物", "National monument", "国立記念物"),
+  idc("spr", VIOLET, "傑出文化遺產區", "Remarkable heritage site (area)", "傑出した遺産地区"),
   idc("archaeo", TEAL, "考古遺址", "Archaeological site", "考古遺跡"),
-  idc("garden", GREEN, "著名庭園（Jardin remarquable）", "Remarkable garden", "傑出した庭園（Jardin remarquable）"),
-  idc("other", GREY, "歐洲文化路徑（Itinéraire culturel européen）", "European cultural route", "欧州文化の道"),
+  idc("garden", GREEN, "著名庭園", "Remarkable garden", "傑出した庭園"),
+  idc("other", GREY, "歐洲文化路徑", "European cultural route", "欧州文化の道"),
 ];
 
 // ═════════════════════════ 教育／社福 ═════════════════════════
 
 const ESR_CATS: readonly PhCat[] = [
   cat("university", ["Université"], BLUE, "大學", "University", "大学"),
-  cat("school", ["École", "Ecole"], ORANGE, "學院（École，含工程師學院）", "École (incl. engineering schools)", "エコール（グランゼコールなど）"),
-  cat("grande", ["Grand établissement"], MAGENTA, "大型機構（Grand établissement）", "Grand établissement", "グラン・ゼタブリスマン"),
+  cat("school", ["École", "Ecole"], ORANGE, "專門學院（含工程師學院）", "École (incl. engineering schools)", "エコール（グランゼコールなど）"),
+  cat("grande", ["Grand établissement"], MAGENTA, "大型高教機構", "Grand établissement", "グラン・ゼタブリスマン"),
   cat("other", ["Autre établissement"], GREY, "其他機構", "Other institution", "その他の機関"),
 ];
 
@@ -169,7 +168,6 @@ export const FR_FILL_SPECS: readonly FrLayerSpec[] = [
   {
     key: "frTrafficCounts", file: "fr_traffic_counts.pmtiles", sourceId: "fr-traffic-counts", srcMinzoom: 4, srcMaxzoom: 12, color: TRAFFIC_COLORS[3], count: 1_100,
     parts: [line("fr-traffic-counts-line", "segments", 4, bandGetter("aadt", [5000, 10000, 20000, 50000, 100000], TRAFFIC_IDS), {
-      lineWidth: lineWidthByCatValues(TRAFFIC_CATS, { t0: [1, 1.6], t1: [1.2, 2], t2: [1.5, 2.6], t3: [1.9, 3.2], t4: [2.3, 3.8], t5: [2.8, 4.6] }),
     })],
     cats: TRAFFIC_CATS,
     title: { props: ["road"], fallback: l3("高速公路計數路段", "Motorway count segment", "高速道路の計測区間") },
@@ -189,7 +187,7 @@ export const FR_FILL_SPECS: readonly FrLayerSpec[] = [
     license: LOFR_L, fetchedAt: AT, loading: loading("高速公路交通量", "motorway traffic counts", "高速道路の交通量"),
   },
   {
-    key: "frLibraries", file: "fr_libraries.pmtiles", sourceId: "fr-libraries", srcMinzoom: 4, srcMaxzoom: 12, color: BLUE, count: 15_515, heat: { intensity: 3 },
+    key: "frLibraries", file: "fr_libraries.pmtiles", sourceId: "fr-libraries", srcMinzoom: 4, srcMaxzoom: 12, color: BLUE, count: 15_515, heat: { intensity: 7 },
     parts: [point("fr-libraries-circle", "libraries", 4, propGetter("kind"), { small: true })],
     cats: LIB_CATS,
     title: { props: ["name"], fallback: l3("公共圖書館", "Public library", "公共図書館") },
@@ -288,7 +286,7 @@ export const FR_FILL_SPECS: readonly FrLayerSpec[] = [
     license: LOFR_L, fetchedAt: AT, loading: loading("社福機構", "social-care facilities", "社会福祉施設"),
   },
   {
-    key: "frGroundwaterStations", file: "fr_groundwater_stations.pmtiles", sourceId: "fr-groundwater-stations", srcMinzoom: 4, srcMaxzoom: 14, color: CYAN, count: 23_414, heat: { intensity: 2.5 },
+    key: "frGroundwaterStations", file: "fr_groundwater_stations.pmtiles", sourceId: "fr-groundwater-stations", srcMinzoom: 4, srcMaxzoom: 14, color: CYAN, count: 23_414,
     parts: [point("fr-groundwater-stations-circle", "stations", 4, propGetter("status"), { small: true })],
     cats: GW_CATS, defaultCats: ["active"],
     title: { props: ["code"], fallback: l3("地下水位站", "Groundwater-level station", "地下水位観測所") },

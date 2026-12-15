@@ -785,11 +785,11 @@
             "value": "cinema"
           },
           {
-            "label": "劇場與表演場地（劇院、Scène、歌劇院、創作中心）",
+            "label": "劇場與表演場地（劇院、表演舞台、歌劇院、創作中心）",
             "value": "performing"
           },
           {
-            "label": "音樂與戲劇學院（Conservatoire）",
+            "label": "音樂與戲劇學院",
             "value": "conservatoire"
           },
           {
@@ -1341,83 +1341,6 @@
         ]
       },
       {
-        "defaultValue": "PuBuGn",
-        "label": "熱區顏色",
-        "options": [
-          {
-            "label": "岩漿",
-            "value": "magma"
-          },
-          {
-            "label": "翠綠",
-            "value": "viridis"
-          },
-          {
-            "label": "黃橙褐",
-            "value": "YlOrBr"
-          },
-          {
-            "label": "紫藍綠",
-            "value": "PuBuGn"
-          },
-          {
-            "label": "酒紅",
-            "value": "Burg"
-          },
-          {
-            "label": "流速",
-            "value": "speed"
-          },
-          {
-            "label": "巴特洛",
-            "value": "batlow"
-          },
-          {
-            "label": "藍紫",
-            "value": "BuPu"
-          },
-          {
-            "label": "畢爾包",
-            "value": "bilbao"
-          },
-          {
-            "label": "黃綠藍",
-            "value": "YlGnBu"
-          },
-          {
-            "label": "阿克頓",
-            "value": "acton"
-          },
-          {
-            "label": "東京",
-            "value": "tokyo"
-          },
-          {
-            "label": "火箭",
-            "value": "rocket"
-          },
-          {
-            "label": "紫藍",
-            "value": "PuBu"
-          },
-          {
-            "label": "圖爾庫",
-            "value": "turku"
-          },
-          {
-            "label": "色盲友善",
-            "value": "cividis"
-          },
-          {
-            "label": "奧斯陸",
-            "value": "oslo"
-          }
-        ],
-        "role": "heatmap",
-        "type": "palette",
-        "value": "PuBuGn"
-      },
-      {
         "label": "透明度 0.75",
         "max": 1,
         "min": 0.1,
@@ -1489,23 +1412,23 @@
         "label": "類別",
         "options": [
           {
-            "label": "歷史建築（Monument historique）",
+            "label": "歷史建築",
             "value": "mh"
           },
           {
-            "label": "當代建築遺產（Architecture contemporaine remarquable）",
+            "label": "當代建築遺產",
             "value": "acr"
           },
           {
-            "label": "世界遺產（Patrimoine mondial）",
+            "label": "世界遺產",
             "value": "unesco"
           },
           {
-            "label": "國家紀念物（Monument national）",
+            "label": "國家紀念物",
             "value": "national"
           },
           {
-            "label": "傑出文化遺產區（Site patrimonial remarquable）",
+            "label": "傑出文化遺產區",
             "value": "spr"
           },
           {
@@ -1513,11 +1436,11 @@
             "value": "archaeo"
           },
           {
-            "label": "著名庭園（Jardin remarquable）",
+            "label": "著名庭園",
             "value": "garden"
           },
           {
-            "label": "歐洲文化路徑（Itinéraire culturel européen）",
+            "label": "歐洲文化路徑",
             "value": "other"
           }
         ],
@@ -1638,11 +1561,11 @@
             "value": "university"
           },
           {
-            "label": "學院（École，含工程師學院）",
+            "label": "專門學院（含工程師學院）",
             "value": "school"
           },
           {
-            "label": "大型機構（Grand établissement）",
+            "label": "大型高教機構",
             "value": "grande"
           },
           {
@@ -1900,7 +1823,7 @@
             "value": "intercommunal"
           },
           {
-            "label": "分級市立圖書館（municipale classée）",
+            "label": "分級市立圖書館",
             "value": "classified"
           },
           {
@@ -1908,7 +1831,7 @@
             "value": "departmental"
           },
           {
-            "label": "其他（協會圖書館、SIVOM）",
+            "label": "其他（協會圖書館、市鎮聯合組織圖書館）",
             "value": "other"
           }
         ],
@@ -2061,11 +1984,11 @@
         "label": "類別",
         "options": [
           {
-            "label": "Musée de France 認證博物館",
+            "label": "「法國博物館」認證館",
             "value": "mdf"
           },
           {
-            "label": "其他博物館（IGN BD TOPO 區域，未對應到認證名冊）",
+            "label": "其他博物館（IGN 地形資料庫區域，未對應到認證名冊）",
             "value": "other"
           }
         ],

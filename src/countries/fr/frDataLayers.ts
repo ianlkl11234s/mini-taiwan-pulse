@@ -821,8 +821,8 @@ export const FR_DATA_SPECS: readonly FrLayerSpec[] = [
     key: "frMuseums", file: "fr_museums_v2.pmtiles", sourceId: "fr-museums", srcMinzoom: 4, srcMaxzoom: 14, color: "#d749c7", count: 2_140,
     parts: [point("fr-museums-circle", "museums", 4, propGetter("kind"))],
     cats: [
-      idc("mdf", MAGENTA, "Musée de France 認證博物館", "Musée de France (accredited museum)", "Musée de France（認定博物館）"),
-      idc("other", VIOLET, "其他博物館（IGN BD TOPO 區域，未對應到認證名冊）", "Other museums (IGN BD TOPO areas not matched to the accredited register)", "その他の博物館（BD TOPO 区域、認定名簿と未対応）"),
+      idc("mdf", MAGENTA, "「法國博物館」認證館", "Musée de France (accredited museum)", "Musée de France（認定博物館）"),
+      idc("other", VIOLET, "其他博物館（IGN 地形資料庫區域，未對應到認證名冊）", "Other museums (IGN BD TOPO areas not matched to the accredited register)", "その他の博物館（BD TOPO 区域、認定名簿と未対応）"),
     ],
     title: { props: ["name"], fallback: l3("博物館", "Museum", "博物館") },
     fields: [

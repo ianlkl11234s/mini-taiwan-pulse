@@ -47,7 +47,7 @@ const FR_DATA_ENTRY_META: Record<FrDataKey, { theme: string; group: string; zh: 
   frCultureVenues: { theme: "文化", group: "文化場所", zh: "文化場所", alt: "Cultural Venues", icon: Theater, topics: ["法國", "電影院", "劇場", "檔案館", "書店", "Basilic"] },
   frHeritage: { theme: "文化", group: "文化資產", zh: "受保護文化資產", alt: "Protected Heritage", icon: Castle, topics: ["法國", "歷史建築", "文化資產", "世界遺產", "Monument historique", "Mérimée"] },
   frHigherEd: { theme: "教育", group: "高等教育", zh: "高等教育機構", alt: "Higher-education Institutions", icon: GraduationCap, topics: ["法國", "大學", "高等教育", "grandes écoles"] },
-  frSocialCare: { theme: "社福長照", group: "社福機構", zh: "社福與長照機構（FINESS）", alt: "Social-care Facilities (FINESS)", icon: HeartHandshake, topics: ["法國", "長照", "安養", "身心障礙", "兒少保護", "FINESS", "EHPAD"] },
+  frSocialCare: { theme: "社福長照", group: "社福機構", zh: "社福與長照機構", alt: "Social-care Facilities (FINESS)", icon: HeartHandshake, topics: ["法國", "長照", "安養", "身心障礙", "兒少保護", "FINESS", "EHPAD"] },
   frGroundwaterStations: { theme: "水資源", group: "地下水", zh: "地下水位站", alt: "Groundwater-level Stations", icon: Droplet, topics: ["法國", "地下水", "水位", "ADES", "Hub'Eau"] },
   frWaterIntakes: { theme: "水資源", group: "取水", zh: "取水設施", alt: "Water Intakes", icon: Pipette, topics: ["法國", "取水", "水井", "BNPE", "Hub'Eau"] },
   frSeismicZones: { theme: "災害", group: "地震", zh: "地震分區", alt: "Seismic Zones", icon: Activity, topics: ["法國", "地震", "分區", "zonage sismique", "Géorisques"] },
