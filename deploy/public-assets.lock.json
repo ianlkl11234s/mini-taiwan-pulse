@@ -9300,6 +9300,13 @@
    "s3_key": "deploy-assets/world/gb_admin_small_areas_z5_7.pmtiles"
   },
   {
+   "path": "public/world/gb_airfields.pmtiles",
+   "bytes": 2123320,
+   "sha256": "7ca669ead9e8386f855d49249b6f30974e39ce91c4c10cdb339bad91c67ab662",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/gb_airfields.pmtiles"
+  },
+  {
    "path": "public/world/gb_aquaculture.pmtiles",
    "bytes": 2657642,
    "sha256": "53fa0b1d1cea3ea215c2d9b07567ee782f205517065afbc7a1264eedda6179bf",
@@ -9326,6 +9333,13 @@
    "sha256": "69adc70e77c6684683d64be9aeaa539b2344cffe60d27285ae34d9eeabe67fbe",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/gb_bridges_tunnels.pmtiles"
+  },
+  {
+   "path": "public/world/gb_brma_sco.pmtiles",
+   "bytes": 1816694,
+   "sha256": "1b35e170d39306ff04be2433caeca1c658bc2ff3b311e960cd8f83ac531b32c7",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/gb_brma_sco.pmtiles"
   },
   {
    "path": "public/world/gb_brownfield_lt2.pmtiles",
@@ -9398,6 +9412,13 @@
    "s3_key": "deploy-assets/world/gb_earthquakes.pmtiles"
   },
   {
+   "path": "public/world/gb_ferry_osm.pmtiles",
+   "bytes": 1156426,
+   "sha256": "e060ddf7660af674abcde7431de4a379a3e2976c52976a0ca1385fc748079821",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/gb_ferry_osm.pmtiles"
+  },
+  {
    "path": "public/world/gb_fire_stations.pmtiles",
    "bytes": 1857461,
    "sha256": "1a0bc0c81e07ae7a03a64259fccc7cc0b8bd8800bb91df02dcb872406871efe3",
@@ -9452,6 +9473,13 @@
    "sha256": "9f35e29f1f11657bf0359745fe8c00d423b04e486f8fb3ad9bb1a1362f1b92fe",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/gb_greenspace_points_lt2.pmtiles"
+  },
+  {
+   "path": "public/world/gb_harbour_limits.pmtiles",
+   "bytes": 1623547,
+   "sha256": "cd241a0d75d4e8b7cceebdcabf6795bd39d336027b07f15e0227eccbd050220a",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/gb_harbour_limits.pmtiles"
   },
   {
    "path": "public/world/gb_health_facilities_v2.pmtiles",
@@ -9545,6 +9573,20 @@
    "s3_key": "deploy-assets/world/gb_maritime_limits.pmtiles"
   },
   {
+   "path": "public/world/gb_nav_marks_osm.pmtiles",
+   "bytes": 3407441,
+   "sha256": "b87398a3d4980d3d2347bec4aed449c47807e34c7d202e8a3ddcd1a780e8cb85",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/gb_nav_marks_osm.pmtiles"
+  },
+  {
+   "path": "public/world/gb_ni_settlements.pmtiles",
+   "bytes": 990569,
+   "sha256": "c7a44fb1416f99270b74114f6138f4b1addfd4752237ec03d8d560a5eb2a36f3",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/gb_ni_settlements.pmtiles"
+  },
+  {
    "path": "public/world/gb_oil_gas.pmtiles",
    "bytes": 1503900,
    "sha256": "a7eb4b07e09a9e80c4e5d240efb123c7314bcc69c0f2e9880d74b53934764d87",
@@ -9557,6 +9599,13 @@
    "sha256": "d6469a1c877d5cda2190ac0efd568203209b7e0d40169e3358c4a360e209fdcf",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/gb_oil_gas_points.pmtiles"
+  },
+  {
+   "path": "public/world/gb_onshore_wells.pmtiles",
+   "bytes": 1435612,
+   "sha256": "40ff86e5f384fcec9a313162abad5cc5c192db9a39abf3c7df72b274f16de7da",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/gb_onshore_wells.pmtiles"
   },
   {
    "path": "public/world/gb_open_access_land_points.pmtiles",
@@ -9592,6 +9641,13 @@
    "sha256": "20911749324011ba14982690fd3da68ede30df64e446907d575d6f48ea98e80b",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/gb_pollution_inventory_sepa.pmtiles"
+  },
+  {
+   "path": "public/world/gb_ports_osm.pmtiles",
+   "bytes": 1117649,
+   "sha256": "ab7adcb1d05ca874099d6ac2b6e573f26c430f98f5ffeeafe77f1febcdc079ab",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/gb_ports_osm.pmtiles"
   },
   {
    "path": "public/world/gb_power_plants.pmtiles",
@@ -9697,6 +9753,13 @@
    "sha256": "939e2927205e361e8d909a309a1840f538185105fa68fb7bb51fc6614887c6dd",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/gb_tree_protection_points.pmtiles"
+  },
+  {
+   "path": "public/world/gb_urban_rural_sco.pmtiles",
+   "bytes": 4213583,
+   "sha256": "c847ce821b183f86054a797c5dc2acfe7f154c35b423ffcc9f7821b544a6c072",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/gb_urban_rural_sco.pmtiles"
   },
   {
    "path": "public/world/gb_visitor_experience.pmtiles",

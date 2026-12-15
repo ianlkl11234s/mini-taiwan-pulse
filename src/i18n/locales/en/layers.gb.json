@@ -89,5 +89,14 @@
   "layer.gbFuneral": "Crematoria and Funeral Directors",
   "layer.gbAquaculture": "Aquaculture Sites",
   "layer.gbSoilParentMaterial": "Soil Parent Material",
-  "layer.gbRailReplay": "Rail Replay"
+  "layer.gbRailReplay": "Rail Replay",
+  "layer.gbOnshoreWells": "Onshore Oil & Gas Wells (England)",
+  "layer.gbHarbourLimits": "Scottish Statutory Harbour Limits",
+  "layer.gbAirfields": "Airfields & Heliports",
+  "layer.gbNavMarks": "Lighthouses & Navigation Marks (OSM)",
+  "layer.gbPortsOsm": "Ports & Marinas (OSM)",
+  "layer.gbFerryOsm": "Ferry Routes (OSM)",
+  "layer.gbUrbanRuralSco": "Scottish Urban Rural Classification",
+  "layer.gbNiSettlements": "Northern Ireland Settlements",
+  "layer.gbBrmaSco": "Scottish Rental Market Areas (BRMA)"
 }

@@ -5,10 +5,12 @@
  */
 export const GB_LAYER_KEYS = [
   "gbAdminBoundaries",
+  "gbAirfields",
   "gbAquaculture",
   "gbArtsVenues",
   "gbBathingWaters",
   "gbBridgesTunnels",
+  "gbBrmaSco",
   "gbBrownfield",
   "gbBuiltUpAreas",
   "gbCareHomes",
@@ -19,6 +21,7 @@ export const GB_LAYER_KEYS = [
   "gbCourts",
   "gbCulturalFacilities",
   "gbEarthquakes",
+  "gbFerryOsm",
   "gbFireStations",
   "gbFloodDefenceAssets",
   "gbForestRecreation",
@@ -27,6 +30,7 @@ export const GB_LAYER_KEYS = [
   "gbGolfCourses",
   "gbGreenspace",
   "gbGroundStability",
+  "gbHarbourLimits",
   "gbHealthFacilities",
   "gbHydroStations",
   "gbLandslide",
@@ -39,13 +43,17 @@ export const GB_LAYER_KEYS = [
   "gbManufacturing",
   "gbMarineProtectedAreas",
   "gbMaritimeLimits",
+  "gbNavMarks",
+  "gbNiSettlements",
   "gbNoise",
   "gbOilGasFields",
+  "gbOnshoreWells",
   "gbOpenAccessLand",
   "gbPlacesOfWorship",
   "gbPlanningConstraints",
   "gbPollutionInventory",
   "gbPollutionInventoryEngland",
+  "gbPortsOsm",
   "gbPowerLines",
   "gbPowerPlants",
   "gbProtectedAreas",
@@ -70,6 +78,7 @@ export const GB_LAYER_KEYS = [
   "gbTrails",
   "gbTransportHubs",
   "gbTreeProtection",
+  "gbUrbanRuralSco",
   "gbVisitorExperience",
   "gbWastePermits",
   "gbWoodland",
@@ -97,3 +106,17 @@ export const GB_LAYER_KEYS = [
   "statsGbWimdShare20",
 ] as const;
 export type GbLayerKey = (typeof GB_LAYER_KEYS)[number];
+
+/** 補洞 9 層 key（2026-12-14，規格在 gbFillSpecs.ts、登記在 gbFillLayers.tsx）。 */
+export const GB_FILL_KEYS = [
+  "gbOnshoreWells",
+  "gbHarbourLimits",
+  "gbAirfields",
+  "gbNavMarks",
+  "gbPortsOsm",
+  "gbFerryOsm",
+  "gbUrbanRuralSco",
+  "gbNiSettlements",
+  "gbBrmaSco",
+] as const;
+export type GbFillKey = (typeof GB_FILL_KEYS)[number];

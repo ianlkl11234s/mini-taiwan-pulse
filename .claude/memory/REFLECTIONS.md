@@ -2693,3 +2693,19 @@ DATA_SCOPE（12 assets＋coverage＋privacy boundary）／PRINCIPLES（wrap-up v
 ### Memory output
 
 - PROJECTS（國道首輪檢查、ASSET-3 結案）、BACKLOG（COL-VM-1、DEP-2、SEC-16）、INCIDENTS 2026-12-14、本段。
+
+## 2026-12-14 地方輪廓：兩題、鄉鎮檔案、改名、v2.63.0
+
+- 範圍：analytics #582（q7 老人照顧床位、q8 公共運輸服務、16_town_profile）；mini #1478（鄉鎮檔案、改名、版面 B）、#1479／#1481（v2.63.0）。9 個資料檔先上 S3、R2，再合併、發版；正式站用真滑鼠座標開中山、埔里（桌機與手機寬度）通過。沒有實體手機測試。
+- 站主糾正兩次：「上面的部分點不到」（先前只用鍵盤驗）、「為何中山區土石流是第一」（低值排前的指標只寫名次、沒寫方向）。
+
+### Lessons
+
+- 名次要讓人不看說明就知道是高還是低；大量同值的 0 不給名次。使用者質疑數字時，顯示方式與來源口徑兩邊都查：中山區確實有 1 條潛勢溪流，只是沒劃設影響範圍。
+- `describe.skipIf` 的函式本體仍會執行，讀 gitignored 資料檔要各自判斷；推 PR 前把資料夾暫時移開跑一次，等於模擬 CI。
+- 版面檢查腳本要核對開到的是哪個鄉鎮，並用 Read 看截圖：手機案例曾開錯鄉鎮仍回 PASS（`scripts/qa/tp_layout_check.py` 已加核對）。
+- 災害用 200 m 格，500 m 會把小崩塌平均掉（池上 18 格變 1 格）。
+
+### Memory output
+
+- BACKLOG TERR-1 更新、TERR-12 新增；PROJECTS 地方輪廓列日期；STATUS 發版結果；本段。

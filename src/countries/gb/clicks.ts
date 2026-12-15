@@ -1,6 +1,7 @@
 // 英國國家包：clicks.ts（B1 P5a；由 scripts/layers/move-country-pack.ts 從中央登記簿搬來，之後就在這裡維護）。
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
 import type { GisLayerEntry } from "../../map/gisClickRegistry";
+import { GB_FILL_AREA_CLICKS, GB_FILL_POINT_CLICKS } from "./gbFillLayers";
 
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("GB", n)。 */
 export const GB_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry[]>> = {
@@ -12,6 +13,7 @@ export const GB_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   // 英國第 4 波：倫敦車站排在樞紐前（King's Cross 等共站），點 → 線 → 收費區大面
   // 英國第 5 波：點（TPO 單株、森林遊憩）→ 線（步道）排最前；小面（TPO 範圍、開放進入地、古老林地、林地）→ 海洋保護區 → 保護區大面
   // 英國第 7 波：公共服務點（消防站、法院、醫院 → GP／藥局 → 學校 → 照護）排在 GB 點層最前
+  ...GB_FILL_POINT_CLICKS, // 航標、油氣井、小機場、港口、渡輪（2026-12-14 補洞）
   { layers: ["gb-fire-stations-circle"], type: "gbFireStations" },
   { layers: ["gb-courts-circle"], type: "gbCourts" },
   { layers: ["gb-health-hospital-circle", "gb-health-primary-circle"], type: "gbHealthFacilities" },
@@ -87,6 +89,7 @@ export const GB_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   { layers: ["gb-marine-protected-areas-points-circle", "gb-marine-protected-areas-line", "gb-marine-protected-areas-fill"], type: "gbMarineProtectedAreas" },
   { layers: ["gb-protected-areas-points-circle", "gb-protected-areas-line", "gb-protected-areas-fill"], type: "gbProtectedAreas" },
   { layers: ["gb-oil-gas-points-circle", "gb-oil-gas-fields-line", "gb-oil-gas-fields-fill"], type: "gbOilGasFields" },
+  ...GB_FILL_AREA_CLICKS, // 港界、北愛聚落、租屋市場區、蘇格蘭城鄉分類：小面，排在建成區與行政界大面之前
   { layers: ["gb-built-up-areas-points-circle", "gb-built-up-areas-fill"], type: "gbBuiltUpAreas" },
   // 英國：小區（細）排在 LAD（大面積背景）前面；北愛 DZ／SDZ 只會有一個可見
   { layers: ["gb-small-areas-fill", "gb-ni-sdz-fill", "gb-small-areas-low-fill", "gb-ni-sdz-low-fill"], type: "gbSmallAreaBoundaries" },
