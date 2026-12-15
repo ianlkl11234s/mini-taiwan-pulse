@@ -2794,3 +2794,15 @@ gbFerryOsm,渡輪航線（OSM） Ferry Routes (OSM),GB,英國,交通,custom,veri
 gbUrbanRuralSco,蘇格蘭城鄉分類 Scottish Urban Rural Classification,GB,英國,人口社經,custom,verified,gb_urban_rural_sco,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,蘇格蘭城鄉分類 2022 八級；只有蘇格蘭
 gbNiSettlements,北愛聚落分級 Northern Ireland Settlements,GB,英國,人口社經,custom,verified,gb_ni_settlements,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,北愛 527 個聚落界與分級（2015）；只有北愛
 gbBrmaSco,蘇格蘭租屋市場區 Scottish Broad Rental Market Areas,GB,英國,房地產,custom,verified,gb_brma_sco,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,蘇格蘭 18 個租屋市場區邊界；沒有租金數字
+krFishingPorts,漁港 Fishing Ports,KR,南韓,海洋,custom,verified,kr_fishing_ports,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,南韓漁港名冊 113 港（海洋水產部）；座標只到小數 2 位
+krArtificialReefs,人工魚礁 Artificial Reefs,KR,南韓,海洋,custom,verified,kr_artificial_reefs,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"南韓人工魚礁設置點 7,958 筆（五個道市；釜山無座標、仁川京畿忠南蔚山濟州無檔）"
+krCoastline,海岸線（自然與人工） Coastline (natural / artificial),KR,南韓,底圖,custom,verified,kr_coastline,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"南韓海岸線（國立海洋調查院 2026）合併為 2,668 條"
+krErosionShoreline,海岸侵蝕線 Erosion-affected Shoreline,KR,南韓,災害,custom,verified,kr_erosion_shoreline,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"南韓海岸侵蝕影響海岸線 5,313 段；無等級"
+krErosionZones,海岸侵蝕管理區 Coastal Erosion Management Zones,KR,南韓,災害,custom,verified,kr_erosion_zones,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,南韓海岸侵蝕管理區 14 處（點）
+krSurveySites,濕地與海洋保護區調查定點 Wetland & MPA Survey Sites,KR,南韓,海洋,custom,verified,kr_survey_sites,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"南韓海岸濕地調查 2,177 點＋海洋保護區調查 83 點"
+krEezZones,韓日中間水域與韓中過渡水域 Joint Fishery & Transitional Zones,KR,南韓,底圖,custom,verified,kr_eez_zones,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,南韓漁業協定水域 2 面
+krHsZones,高中共同學區 High-school Group Zones,KR,南韓,教育,custom,verified,kr_hs_zones,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,南韓高中共同學區 73 區
+krNpShelters,國立公園避難所 National Park Shelters,KR,南韓,林業,custom,verified,kr_np_shelters,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,南韓國立公園避難所 22 處
+krPeaks100,百大名山 100 Famous Mountains,KR,南韓,林業,custom,verified,kr_mountains100,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,南韓山林廳百大名山 100 座
+krUlvAirspace,超輕型載具空域 Ultralight Aircraft Airspace,KR,南韓,交通,custom,verified,kr_ulv_airspace,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,南韓超輕型載具飛行空域 34 處
+krHeritageAreas,指定遺產範圍 Heritage Extents,KR,南韓,觀光,custom,verified,kr_heritage_areas,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"南韓指定遺產範圍面 11,678 筆（本體與保護區）"

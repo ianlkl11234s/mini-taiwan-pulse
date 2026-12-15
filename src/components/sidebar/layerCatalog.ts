@@ -3200,7 +3200,8 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "行政邊界", layers: [fromManifest("krAdminBoundaries")] },
       // 第 6 波：比照台灣「底圖 › 海域界線」（陸域行政界之外的海域法定界線）
-      { title: "海域界線", layers: [fromManifest("krTerritorialSea")] },
+      { title: "海域界線", layers: [fromManifest("krTerritorialSea"), fromManifest("krEezZones")] },
+      { title: "海岸線 Coastline", layers: [fromManifest("krCoastline")] },
       // 第 10 波 C005：首爾用途地域比照台灣 urbanZoning*、日本 jpZoningUseDistricts 的「底圖 › 土地使用分區 Zoning」（DISPLAY_ONLY）
       { title: "土地使用分區 Zoning", layers: [fromManifest("krSeoulZoning")] },
     ],
@@ -3219,7 +3220,7 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "KR",
     defaultCollapsed: true,
     groups: [
-      { title: "海岸侵蝕", layers: [fromManifest("krCoastalErosionFacilities")] },
+      { title: "海岸侵蝕", layers: [fromManifest("krCoastalErosionFacilities"), fromManifest("krErosionShoreline"), fromManifest("krErosionZones")] },
       // 第 7 波 C074：比照日本 jpEvacuationSites 的「災害 › 避難設施」
       { title: "避難設施", layers: [fromManifest("krCivilDefenseShelters"), fromManifest("krCivilDefenseWater")] },
     ],
@@ -3229,8 +3230,8 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "KR",
     defaultCollapsed: true,
     groups: [
-      { title: "海域環境", layers: [fromManifest("krMarinePollutionIncidents"), fromManifest("krMarineEnvSites")] },
-      { title: "海域保護與漁業 Protected Areas & Fisheries", layers: [fromManifest("krMarineProtectedAreas"), fromManifest("krFishingGrounds")] },
+      { title: "海域環境", layers: [fromManifest("krMarinePollutionIncidents"), fromManifest("krMarineEnvSites"), fromManifest("krSurveySites")] },
+      { title: "海域保護與漁業 Protected Areas & Fisheries", layers: [fromManifest("krMarineProtectedAreas"), fromManifest("krFishingGrounds"), fromManifest("krFishingPorts"), fromManifest("krArtificialReefs")] },
     ],
   },
   {
@@ -3250,7 +3251,7 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "場站", layers: [fromManifest("krBusStops"), fromManifest("krRailStations"), fromManifest("krPublicBicycleStations"), fromManifest("krSeoulSubwayCongestion"), fromManifest("krParkingLots"), fromManifest("krBicycleParking")] },
       { title: "路網", layers: [fromManifest("krNationalRoads"), fromManifest("krRailLines"), fromManifest("krBridges"), fromManifest("krSpeedCameras"), fromManifest("krChildProtectionZones")] },
-      { title: "樞紐節點", layers: [fromManifest("krAirports"), fromManifest("krPorts")] },
+      { title: "樞紐節點", layers: [fromManifest("krAirports"), fromManifest("krPorts"), fromManifest("krUlvAirspace")] },
     ],
   },
   {
@@ -3300,7 +3301,7 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "學校 Schools", layers: [fromManifest("krSchools")] },
-      { title: "學區 District", layers: [fromManifest("krSchoolDistricts")] },
+      { title: "學區 District", layers: [fromManifest("krSchoolDistricts"), fromManifest("krHsZones")] },
     ],
   },
   {
@@ -3339,7 +3340,7 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "KR",
     defaultCollapsed: true,
     groups: [
-      { title: "玩・人文 Heritage", layers: [fromManifest("krHeritage")] },
+      { title: "玩・人文 Heritage", layers: [fromManifest("krHeritage"), fromManifest("krHeritageAreas")] },
       { title: "玩・體驗 Experience", layers: [fromManifest("krFestivals"), fromManifest("krRuralExperienceVillages")] },
       { title: "住・食 Stay & Eat", layers: [fromManifest("krLodging")] },
     ],
@@ -3400,7 +3401,7 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       // KRH-1 C117：生態自然圖（全國等級面，z10 起）
       { title: "分區", layers: [fromManifest("krNationalParks"), fromManifest("krEcologyNaturalness"), fromManifest("krForestOsm")] },
-      { title: "點位", layers: [fromManifest("krNpLocationSigns")] },
+      { title: "點位", layers: [fromManifest("krNpLocationSigns"), fromManifest("krNpShelters"), fromManifest("krPeaks100")] },
       { title: "線", layers: [fromManifest("krNpTrails")] },
     ],
   },
