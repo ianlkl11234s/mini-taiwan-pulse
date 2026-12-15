@@ -502,5 +502,10 @@
   "theme.海象觀測站": "Ocean Observation Stations",
   "theme.空域": "Airspace",
   "theme.充電": "EV Charging",
-  "theme.助航設施": "Aids to Navigation"
+  "theme.助航設施": "Aids to Navigation",
+  "theme.水壩與水庫": "Dams and Reservoirs",
+  "theme.渡輪航線": "Ferry Routes",
+  "theme.燈塔與航標": "Lighthouses and Navigation Marks",
+  "theme.觀光村": "Tourism Villages",
+  "theme.歷史地震": "Historical Earthquakes"
 }

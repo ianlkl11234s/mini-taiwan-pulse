@@ -6,7 +6,7 @@ import { layerName } from "../../data/layerManifest";
 import { ID_DATA_SPECS } from "./idDataLayers";
 import { ID_RASTER_SPECS } from "./idWavesLayers";
 import { type IdDataKey, type IdRasterKey } from "./keys";
-import { Activity, Anchor, BedDouble, Building2, Bus, Castle, Church, CloudRain, Construction, Droplets, Factory, FerrisWheel, Fish, Flower2, Fuel, Gavel, GraduationCap, Hospital, Landmark, type LucideIcon, Mail, Map, MapPin, Mountain, PawPrint, Plane, RadioTower, Route, Shield, ShieldAlert, Siren, Sprout, Store, Sun, Tent, Theater, Thermometer, TrainFront, TreePine, Trees, Users, Waves, Zap } from "lucide-react";
+import { Activity, Anchor, BedDouble, Building2, Bus, Castle, Church, CloudRain, Construction, Droplets, Factory, FerrisWheel, Fish, Flower2, Fuel, Gavel, GraduationCap, Hospital, Landmark, Lighthouse, type LucideIcon, Mail, Map, MapPin, Mountain, PawPrint, Plane, RadioTower, Route, Shield, ShieldAlert, Ship, Siren, Spline, Sprout, Store, Sun, Tent, Theater, Thermometer, TrainFront, TreePalm, TreePine, Trees, Users, Waves, Zap } from "lucide-react";
 
 /** 印尼第 1–4 波（2026-11-23）規格驅動 19 層的中介資料；規格 SSOT 在 idWavesLayers.ts，畫法重用 usePhDataLayer。 */
 const ID_DATA_ENTRY_META: Record<IdDataKey, { theme: string; group: string; zh: string; alt: string; icon: LucideIcon; dataset: string; description: string; topics: string[]; processing: string; note: string }> = {
@@ -100,6 +100,20 @@ const ID_DATA_ENTRY_META: Record<IdDataKey, { theme: string; group: string; zh: 
     description: "印尼農地面 95,084 處（OSM 派生：農地、果園、農場院落；z8 起顯示）", processing: "Overture base/land_use agriculture／horticulture（OSM 來源）；PMTiles areas z8–14", note: "ODbL 1.0；OSM 登記的農地，涵蓋不均，非農地普查；官方 ATR/BPN 需印尼 IP" },
   idVeterinary: { theme: "農業", group: "獸醫", zh: "獸醫院", alt: "Veterinary Clinics", icon: PawPrint, dataset: "id_veterinary", topics: ["印尼", "農業", "獸醫院"],
     description: "印尼獸醫院 763 處（Overture，非官方）", processing: "Overture places veterinarian；PMTiles points z5–14", note: "CDLA-Permissive-2.0；非官方" },
+  idRivers: { theme: "水資源", group: "河川", zh: "河川", alt: "Rivers", icon: Spline, dataset: "id_rivers", topics: ["印尼", "水資源", "河川", "BNPB"],
+    description: "印尼河川線 70,587 條與河川面 2,395（BNPB 轉存基本地形圖；來源無河序，依單一線段長度分 4 個級距）", processing: "BNPB ArcGIS Basemap／Sungai 線＋面 → 4326；剔除零長度與重複；依單一線段長度分 4 個級距；線中點判縣市；PMTiles lines z4–11、areas z6–11", note: "授權未明示；來源等級欄全為 0，級距是本站依單一線段長度計算；不是河川等級、也不是河長" },
+  idDams: { theme: "水資源", group: "水壩與水庫", zh: "水壩與水庫", alt: "Dams & Reservoirs", icon: Droplets, dataset: "id_dams", topics: ["印尼", "水資源", "水壩", "水庫", "GDW"],
+    description: "印尼水壩 124 座與水庫範圍 83 面（Global Dam Watch v1.0；圓大小＝水庫容量）", processing: "Global Dam Watch v1.0 GDW_barriers／reservoirs 濾印尼（縣市面判定）；-99 轉空值；省縣判定；PMTiles dams、reservoirs z3–12", note: "CC BY（網站標示，未標版本）；全球資料庫非印尼全名冊；有名稱僅 20 座；與 OSM 水壩部分重疊" },
+  idVillageTourism: { theme: "觀光", group: "觀光村", zh: "觀光村", alt: "Tourism Villages", icon: TreePalm, dataset: "id_village_tourism", topics: ["印尼", "觀光", "觀光村", "Jadesta"],
+    description: "印尼觀光村 2,533 處（Jadesta 分布圖登錄；已剔除共用預設座標與離縣市過遠者）", processing: "Jadesta 分布圖公開 JSON 逐縣市抓取 6,340 筆；剔除共用座標 2,503、離登錄縣市 >5 km 1,250、縣市外 54；清地址電話與人名；省縣判定；PMTiles z4–14", note: "授權未明示；各村自行登錄、位置未逐一查證；不含管理者姓名電話" },
+  idLighthouses: { theme: "交通", group: "燈塔與航標", zh: "燈塔", alt: "Lighthouses", icon: Lighthouse, dataset: "id_lighthouses_osm", topics: ["印尼", "交通", "燈塔", "海事", "OSM"],
+    description: "印尼燈塔與航行燈 876 處（OpenStreetMap，Geofabrik 2026-12-13；官方開放檔查無名冊）", processing: "Geofabrik indonesia-latest.osm.pbf（pyosmium 抽 man_made=lighthouse 與 seamark 燈類）；150 m 合併；縣市 5 km 外剔除；PMTiles z3–14", note: "OSM 志工繪製，覆蓋不均，不可用於航行；ODbL" },
+  idNavMarks: { theme: "交通", group: "燈塔與航標", zh: "航標", alt: "Navigation Marks", icon: Anchor, dataset: "id_nav_marks_osm", topics: ["印尼", "交通", "航標", "浮標", "OSM"],
+    description: "印尼 OSM 立標與浮標 523 處（Geofabrik 2026-12-13；覆蓋遠少於實際）", processing: "Geofabrik indonesia-latest.osm.pbf（pyosmium 抽 seamark beacon_*／buoy_*／light_float／light_vessel）；縣市 5 km 外剔除；PMTiles z4–14", note: "OSM 志工繪製，覆蓋不均，不可用於航行；ODbL" },
+  idFerries: { theme: "交通", group: "渡輪航線", zh: "渡輪航線", alt: "Ferry Routes", icon: Ship, dataset: "id_ferries_osm", topics: ["印尼", "交通", "渡輪", "航線", "OSM"],
+    description: "印尼渡輪航線 951 條（OpenStreetMap route=ferry，往返合併；Geofabrik 2026-12-13）", processing: "Geofabrik indonesia-latest.osm.pbf（pyosmium 抽 route=ferry 關聯與 way）；成員合併、往返合併；PMTiles z3–12", note: "切自印尼範圍檔，跨國航線可能被切斷（1 條缺成員標不完整）；停航航線可能仍在 OSM；ODbL" },
+  idHistQuakes: { theme: "災害", group: "歷史地震", zh: "歷史地震（USGS，M4.5 以上）", alt: "Historical Earthquakes (USGS)", icon: Activity, dataset: "id_usgs_quakes", topics: ["印尼", "災害", "地震", "歷史地震", "USGS"],
+    description: "印尼周邊 1976–2026-12-14 規模 4.5 以上地震 44,395 筆（USGS ComCat；範圍框含鄰國與外海；規模分大小、深度分色；靜態快照）", processing: "USGS ComCat FDSN event（緯度 -12～8、經度 94～142、M≥4.5、type=earthquake）依年份分段抓取並逐段核對 count；留時間、規模、規模類型、深度、地點、事件 id；低縮放只放較大規模；PMTiles z3–10", note: "USGS 公有領域；不是 BMKG 官方目錄（BMKG 擋連線）；範圍框內的震央含鄰國與外海；M4.5 以下不收；靜態快照不更新；與站上全球地震（近期、會動）不同" },
 };
 
 const ID_DATA_MANIFEST_ENTRIES = Object.fromEntries(ID_DATA_SPECS.map((spec) => {

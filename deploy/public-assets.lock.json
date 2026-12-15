@@ -10049,6 +10049,13 @@
    "s3_key": "deploy-assets/world/id_cultural_facilities.pmtiles"
   },
   {
+   "path": "public/world/id_dams.pmtiles",
+   "bytes": 413834,
+   "sha256": "43677f3c5b2ceefabaecfe4c10215b5977ce473513c12f89f8c05a05f77a1fb0",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/id_dams.pmtiles"
+  },
+  {
    "path": "public/world/id_dibi_hydromet.pmtiles",
    "bytes": 13107243,
    "sha256": "bbb1b9d23b2de58b3949debc8ad223140516d86f74c5dc113a7186c8beab974c",
@@ -10082,6 +10089,13 @@
    "sha256": "e2e8ae6ec54d3ff83bac7d283aa654c4b8ad8839ef8e3275e5afb29598092887",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/id_faults.pmtiles"
+  },
+  {
+   "path": "public/world/id_ferries_osm.pmtiles",
+   "bytes": 8368897,
+   "sha256": "7ec8b8b13ad415eac897ad14508fddc2a236e86180a49ed67b5754b2eb492aae",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/id_ferries_osm.pmtiles"
   },
   {
    "path": "public/world/id_fire_stations.pmtiles",
@@ -10147,6 +10161,13 @@
    "s3_key": "deploy-assets/world/id_inarisk_multi.pmtiles"
   },
   {
+   "path": "public/world/id_lighthouses_osm.pmtiles",
+   "bytes": 1316651,
+   "sha256": "70d6ca9aaddbc315482f0cab98c15bf6ef1c5368373c9fb5de3903b1db15e17e",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/id_lighthouses_osm.pmtiles"
+  },
+  {
    "path": "public/world/id_markets.pmtiles",
    "bytes": 3630819,
    "sha256": "0ef2380ce2612ef1c09141d32dcaeba5973ddfea08ac6b967206e8526e73dd9f",
@@ -10166,6 +10187,13 @@
    "sha256": "eb7d2695a9ba532188a4be13eac3c628c21fe0f9a282c35f52b03f44f8de8c8a",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/id_nature_spots.pmtiles"
+  },
+  {
+   "path": "public/world/id_nav_marks_osm.pmtiles",
+   "bytes": 495928,
+   "sha256": "38bbfb0c6981b34cfeb3101aa5e94e292dc41bd641add15d1fc9835959291975",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/id_nav_marks_osm.pmtiles"
   },
   {
    "path": "public/world/id_outer_islands.pmtiles",
@@ -10252,6 +10280,13 @@
    "s3_key": "deploy-assets/world/id_renewables.pmtiles"
   },
   {
+   "path": "public/world/id_rivers.pmtiles",
+   "bytes": 19658448,
+   "sha256": "1dafa01561a7d92d398301abed8fbab8dfe6aef9237b8e5ddd843ce7d8f6dd61",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/id_rivers.pmtiles"
+  },
+  {
    "path": "public/world/id_rural_development.pmtiles",
    "bytes": 17511744,
    "sha256": "af9d9582f8067aaaf69362258f8ac82246adf431d656badad0edd96dd0981c13",
@@ -10322,11 +10357,25 @@
    "s3_key": "deploy-assets/world/id_transport_hubs.pmtiles"
   },
   {
+   "path": "public/world/id_usgs_quakes.pmtiles",
+   "bytes": 9383626,
+   "sha256": "0955cb7719ac7e5f57981a68d1dd9ed6719eb1375cac260ccabdfa444d9ec166",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/id_usgs_quakes.pmtiles"
+  },
+  {
    "path": "public/world/id_veterinary.pmtiles",
    "bytes": 1210942,
    "sha256": "9210f9e38b6e955b3f818765fe8a894ae3c29ecf99c54a7e5e2592ec35aee13b",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/id_veterinary.pmtiles"
+  },
+  {
+   "path": "public/world/id_village_tourism.pmtiles",
+   "bytes": 3273243,
+   "sha256": "67c37466114743ccb76348d4939a840498f1053f05cf9d044c983bb69444b501",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/id_village_tourism.pmtiles"
   },
   {
    "path": "public/world/id_water_facilities.pmtiles",

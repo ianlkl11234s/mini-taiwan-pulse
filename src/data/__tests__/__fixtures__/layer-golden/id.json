@@ -1,5 +1,5 @@
 {
-  "count": 53,
+  "count": 60,
   "gisLayers": {
     "idAccommodation": {
       "layers": [
@@ -65,6 +65,13 @@
       ],
       "type": "idCulturalFacilities"
     },
+    "idDams": {
+      "layers": [
+        "id-dams-circle",
+        "id-dams-reservoir-fill"
+      ],
+      "type": "idDams"
+    },
     "idDibiHydromet": {
       "layers": [
         "id-dibi-fill"
@@ -96,6 +103,12 @@
       ],
       "type": "idFaults"
     },
+    "idFerries": {
+      "layers": [
+        "id-ferries-line"
+      ],
+      "type": "idFerries"
+    },
     "idFireStations": {
       "layers": [
         "id-fire-circle"
@@ -120,6 +133,12 @@
       ],
       "type": "idHeritageSites"
     },
+    "idHistQuakes": {
+      "layers": [
+        "id-hist-quakes-circle"
+      ],
+      "type": "idHistQuakes"
+    },
     "idIkn": {
       "layers": [
         "id-ikn-bwp-fill",
@@ -134,6 +153,12 @@
         "id-immigration-circle"
       ],
       "type": "idImmigrationOffices"
+    },
+    "idLighthouses": {
+      "layers": [
+        "id-lighthouses-circle"
+      ],
+      "type": "idLighthouses"
     },
     "idMarkets": {
       "layers": [
@@ -152,6 +177,12 @@
         "id-nature-spots-circle"
       ],
       "type": "idNatureSpots"
+    },
+    "idNavMarks": {
+      "layers": [
+        "id-nav-marks-circle"
+      ],
+      "type": "idNavMarks"
     },
     "idOuterIslands": {
       "layers": [
@@ -231,6 +262,13 @@
       ],
       "type": "idRenewables"
     },
+    "idRivers": {
+      "layers": [
+        "id-rivers-line",
+        "id-rivers-area-fill"
+      ],
+      "type": "idRivers"
+    },
     "idRuralDevelopment": {
       "layers": [
         "id-rural-kabkota-fill",
@@ -286,6 +324,12 @@
         "id-veterinary-circle"
       ],
       "type": "idVeterinary"
+    },
+    "idVillageTourism": {
+      "layers": [
+        "id-village-tourism-circle"
+      ],
+      "type": "idVillageTourism"
     },
     "idWaterFacilities": {
       "layers": [
@@ -945,6 +989,44 @@
         "valueText": "1.0"
       }
     ],
+    "idDams": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "水壩（124；圓大小＝水庫容量）",
+            "value": "dam"
+          },
+          {
+            "label": "水庫範圍（83）",
+            "value": "reservoir"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "dam",
+          "reservoir"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "idDibiHydromet": [
       {
         "label": "類別",
@@ -1156,6 +1238,30 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
+      }
+    ],
+    "idFerries": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "渡輪航線（951 條；往返合併）",
+            "value": "route"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "route"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
       }
     ],
     "idFireStations": [
@@ -1427,6 +1533,59 @@
         "valueText": "1.0"
       }
     ],
+    "idHistQuakes": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "深度 0–30 km（9,734）",
+            "value": "d0"
+          },
+          {
+            "label": "30–70 km（20,921）",
+            "value": "d30"
+          },
+          {
+            "label": "70–150 km（8,202）",
+            "value": "d70"
+          },
+          {
+            "label": "150–300 km（3,777）",
+            "value": "d150"
+          },
+          {
+            "label": "300 km 以上（1,761）",
+            "value": "d300"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "d0",
+          "d30",
+          "d70",
+          "d150",
+          "d300"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "idIkn": [
       {
         "label": "類別",
@@ -1577,6 +1736,39 @@
         "valueText": "0.60"
       }
     ],
+    "idLighthouses": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "燈塔與航行燈（876）",
+            "value": "lighthouse"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "lighthouse"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "idMarkets": [
       {
         "label": "類別",
@@ -1695,6 +1887,44 @@
         "step": 0.05,
         "value": 0.8,
         "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "idNavMarks": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "立標（固定在岸邊或淺灘，346）",
+            "value": "beacon"
+          },
+          {
+            "label": "浮標（漂在水面，176）",
+            "value": "buoy"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "beacon",
+          "buoy"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
       },
       {
         "label": "大小 1.0",
@@ -2341,6 +2571,50 @@
         "valueText": "1.0"
       }
     ],
+    "idRivers": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "60 km 以上（單一線段；660）",
+            "value": "major"
+          },
+          {
+            "label": "20–60 km（3,601）",
+            "value": "trunk"
+          },
+          {
+            "label": "5–20 km（18,983）",
+            "value": "branch"
+          },
+          {
+            "label": "未滿 5 km（47,343）",
+            "value": "small"
+          },
+          {
+            "label": "河川面（寬河道、河口；2,395）",
+            "value": "area"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "major",
+          "trunk",
+          "branch",
+          "small",
+          "area"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
     "idRuralDevelopment": [
       {
         "label": "行政層級",
@@ -2769,6 +3043,39 @@
         "type": "multiSelect",
         "value": [
           "veterinarian"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "idVillageTourism": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "觀光村（Jadesta 登錄，2,533）",
+            "value": "village"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "village"
         ]
       },
       {

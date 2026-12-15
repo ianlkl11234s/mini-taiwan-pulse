@@ -25,6 +25,14 @@ export const ID_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   { layers: ["id-weather-circle"], type: "idWeatherStations" },
   { layers: ["id-factories-circle"], type: "idFactories" },
   { layers: ["id-veterinary-circle"], type: "idVeterinary" },
+  // 印尼補洞（2026-12-15）
+  { layers: ["id-rivers-line", "id-rivers-area-fill"], type: "idRivers" },
+  { layers: ["id-dams-circle", "id-dams-reservoir-fill"], type: "idDams" },
+  { layers: ["id-village-tourism-circle"], type: "idVillageTourism" },
+  { layers: ["id-lighthouses-circle"], type: "idLighthouses" },
+  { layers: ["id-nav-marks-circle"], type: "idNavMarks" },
+  { layers: ["id-ferries-line"], type: "idFerries" },
+  { layers: ["id-hist-quakes-circle"], type: "idHistQuakes" },
   // 印尼（2026-11-23 第 0–4 波）：點、線在前，面（人口、IDM、行政界）最後
   { layers: ["id-stations-circle"], type: "idStations" },
   { layers: ["id-rail-lines-line"], type: "idRailLines" },

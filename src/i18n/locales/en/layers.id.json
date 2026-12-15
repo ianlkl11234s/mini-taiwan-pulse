@@ -51,5 +51,12 @@
   "layer.idAquaculture": "Aquaculture Ponds (Indonesia)",
   "layer.idFarmland": "Farmland (OSM-derived) (Indonesia)",
   "layer.idVeterinary": "Veterinary Clinics (Indonesia)",
-  "layer.idIkn": "New Capital (IKN) Boundaries & Planning (Indonesia)"
+  "layer.idIkn": "New Capital (IKN) Boundaries & Planning (Indonesia)",
+  "layer.idRivers": "Rivers (Indonesia)",
+  "layer.idDams": "Dams & Reservoirs (Indonesia)",
+  "layer.idVillageTourism": "Tourism Villages (Indonesia)",
+  "layer.idLighthouses": "Lighthouses (Indonesia)",
+  "layer.idNavMarks": "Navigation Marks (Indonesia)",
+  "layer.idFerries": "Ferry Routes (Indonesia)",
+  "layer.idHistQuakes": "Historical Earthquakes, USGS (Indonesia region)"
 }
