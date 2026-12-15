@@ -749,6 +749,8 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     "宗教",
     "殯葬",
     "農業",
+    // 英國補洞（2026-12-14）：城鄉分類（蘇格蘭、北愛）；比照台灣「人口社經 People」
+    "人口社經",
     // 英國統計（完整目錄；統計分頁另有「人口／社經／住宅」，見 GB_STATISTICS_TAB_THEMES）
     ...GB_STATISTICS_DATA_THEME_TITLES,
   ],
@@ -6210,7 +6212,7 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "行政邊界", layers: [fromManifest("gbAdminBoundaries"), fromManifest("gbSmallAreaBoundaries")] },
       // 第 1 波 C002（UKHO）；第 3 波由「海洋」搬來，對齊台灣 maritimeBoundary 的「底圖 › 海域界線」
-      { title: "海域界線", layers: [fromManifest("gbMaritimeLimits")] },
+      { title: "海域界線", layers: [fromManifest("gbMaritimeLimits"), fromManifest("gbHarbourLimits")] },
       // 第 1 波：建成區比照台灣「底圖 › 建成環境」（buildingsGba）
       { title: "建成環境", layers: [fromManifest("gbBuiltUpAreas")] },
       // 第 1 波：OS Open Greenspace 同一檔三層。台灣同類分在「運動休閒」（parksTaipei、sports*）與「殯葬」（cemeteryOsm），
@@ -6269,8 +6271,8 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "場站", layers: [fromManifest("gbLondonStations"), fromManifest("gbStationUsage"), fromManifest("gbLondonBikePoints")] },
-      { title: "路網", layers: [fromManifest("gbMajorRoads"), fromManifest("gbBridgesTunnels"), fromManifest("gbRoadFacilities"), fromManifest("gbTrafficCountsAadf"), fromManifest("gbLondonRailLines"), fromManifest("gbLondonJamCams")] },
-      { title: "樞紐節點", layers: [fromManifest("gbTransportHubs")] },
+      { title: "路網", layers: [fromManifest("gbMajorRoads"), fromManifest("gbBridgesTunnels"), fromManifest("gbRoadFacilities"), fromManifest("gbTrafficCountsAadf"), fromManifest("gbLondonRailLines"), fromManifest("gbLondonJamCams"), fromManifest("gbFerryOsm")] },
+      { title: "樞紐節點", layers: [fromManifest("gbTransportHubs"), fromManifest("gbAirfields"), fromManifest("gbPortsOsm"), fromManifest("gbNavMarks")] },
       // 英國列車重播（本機預覽）：前一日 Darwin 實際／預估時刻，不是即時，所以不叫「即時運具」
       { title: "列車重播", layers: [fromManifest("gbRailReplay")] },
       { title: "收費與低排放區", layers: [fromManifest("gbLondonChargingZones")] },
@@ -6325,7 +6327,7 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "電力 · 電網", layers: [fromManifest("gbPowerLines"), fromManifest("gbSubstations")] },
       { title: "再生能源", layers: [fromManifest("gbRenewables")] },
       { title: "石化 · 加油站", layers: [fromManifest("gbFuelStations")] },
-      { title: "石化 · 油氣", layers: [fromManifest("gbOilGasFields")] },
+      { title: "石化 · 油氣", layers: [fromManifest("gbOilGasFields"), fromManifest("gbOnshoreWells")] },
     ],
   },
   // 第 7 波：公共服務，主題與群組比照台灣同類圖層位置——schools 等（教育 › 學校 Schools）、
@@ -6388,7 +6390,8 @@ const THEME_CATALOG: ThemeDef[] = [
     title: "房地產",
     country: "GB",
     defaultCollapsed: true,
-    groups: [{ title: "公有財產標售", layers: [fromManifest("gbSurplusLand")] }],
+    groups: [{ title: "公有財產標售", layers: [fromManifest("gbSurplusLand")] },
+      { title: "租賃", layers: [fromManifest("gbBrmaSco")] }],
   },
   {
     // 第 12 波 C029／C030：比照台灣「工商登記 Business Registry」的「整體公司」（companyPoints）與「製造業」（manufacturingCompanyPoints）
@@ -6430,6 +6433,12 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "養殖漁業 Aquaculture", layers: [fromManifest("gbAquaculture")] },
       { title: "土壤", layers: [fromManifest("gbSoilParentMaterial")] },
     ],
+  },
+  {
+    title: "人口社經",
+    country: "GB",
+    defaultCollapsed: true,
+    groups: [{ title: "城鄉分類", layers: [fromManifest("gbUrbanRuralSco"), fromManifest("gbNiSettlements")] }],
   },
 
 ];
@@ -6967,6 +6976,7 @@ const THEME_MACRO_GROUPS: Readonly<Record<ThemeScope, Readonly<Record<string, La
     "人口統計": "city",
     "社經統計": "city",
     "住宅統計": "city",
+    "人口社經": "city",
     // 第 12 波：作物面積，同台灣「農業統計」歸環境與資源
     "農業統計": "environment",
   },
@@ -7506,6 +7516,7 @@ const THEME_NAMES: Readonly<Record<ThemeScope, Readonly<Record<string, ThemeName
     "人口統計": { zh: "人口統計", sub: "Population Statistics" },
     "社經統計": { zh: "社經統計", sub: "Socio-economic Statistics" },
     "住宅統計": { zh: "住宅統計", sub: "Housing Statistics" },
+    "人口社經": { zh: "人口社經", sub: "Population & Society" },
     "人口": { zh: "人口", sub: "Population" },
     "社經": { zh: "社經", sub: "Socio-economic" },
     "住宅": { zh: "住宅", sub: "Housing" },

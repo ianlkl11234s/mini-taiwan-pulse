@@ -18,7 +18,7 @@ function catSwatch(spec: PhLayerSpec<string>, c: PhCat | null, color: string): R
   const parts = c?.parts ? spec.parts.filter((p) => c.parts!.includes(p.id)) : spec.parts;
   const part = parts[0]!;
   if (part.geom === "fill") return <SwatchSquare color={color} outline={part.fillOpacity === 0} />;
-  if (part.geom === "point" && part.hollow && !part.hollow.when) return <SwatchDot color={color} opacity={0} stroke={color} strokeWidth={1.5} />;
+  if (part.geom === "point" && part.hollow && !part.hollow.when) return <SwatchDot color="transparent" opacity={1} stroke={color} strokeWidth={1.5} />;
   if (part.geom === "point" && part.largeOnTop) return <SwatchDot color={`color-mix(in srgb, ${color} ${part.largeOnTop.fillOpacity * 100}%, transparent)`} opacity={1} stroke={color} strokeWidth={1.5} />;
   if (part.geom === "line") return <SwatchLine color={color} width={LINE_WIDTH.standard[1]} dash={part.dashed ? [2, 1.5] : undefined} />;
   return <SwatchDot color={color} />;
