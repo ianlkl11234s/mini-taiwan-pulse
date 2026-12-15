@@ -159,6 +159,51 @@ export function SparkChart({ years, values, name, lang, theme, isDark, fmtValue,
   );
 }
 
+// ── 總統選舉三屆折線（只畫黨名與得票率；顏色是中性類別色，避開藍綠，不代表立場）──
+const PRES_PARTIES = ["dpp", "kmt", "tpp"] as const;
+const PRES_COLOR_IDX: Record<(typeof PRES_PARTIES)[number], number> = { dpp: 3, kmt: 4, tpp: 7 };
+export function PresChart({ detail, file, name, lang, theme, isDark, fmt }: { detail: TownDetail | null; file: TownDetailsFile; name: string; lang: TerritoryLang; theme: FeaturePalette; isDark: boolean; fmt: (n: number) => string }) {
+  const T = useTerritoryText();
+  const p = detail?.pres;
+  if (!p || !p.years.length) return NONE(theme, T.profileDetailNone);
+  const W = 150, H = 64, padX = 8, top = 6, base = H - 6;
+  const all = PRES_PARTIES.flatMap((k) => p[k]).filter((v): v is number => typeof v === "number");
+  if (!all.length) return NONE(theme, T.profileDetailNone);
+  const max = Math.max(...all);
+  const n = p.years.length;
+  const x = (i: number) => padX + (n === 1 ? (W - 2 * padX) / 2 : (i / (n - 1)) * (W - 2 * padX));
+  const y = (v: number) => base - (max > 0 ? (v / max) * (base - top) : 0); // 底線＝0
+  const labelOf = (k: string) => { const l = file._schema.pres_labels?.[k]; return l ? (lang === "en" ? l.en : lang === "ja" ? l.ja : l.zh) : k; };
+  const f1 = (v: number) => `${fmt(Math.round(v * 10) / 10)}%`;
+  return (
+    <figure className="tp-chart">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${name}：${PRES_PARTIES.map((k) => `${labelOf(k)} ${p[k].map((v) => (v === null ? "—" : f1(v))).join(" → ")}`).join("；")}`} className="tp-svg-pres">
+        <line x1={padX} x2={W - padX} y1={base} y2={base} stroke={theme.border} strokeWidth={1} />
+        {p.years.map((yr, i) => <text key={yr} x={x(i)} y={H - 0.5} fontSize={5} textAnchor="middle" fill={theme.textDim}>{yr}</text>)}
+        {PRES_PARTIES.map((k) => {
+          const c = categoricalColor(PRES_COLOR_IDX[k], isDark);
+          const pts = p[k].map((v, i) => (v === null ? null : { i, v }));
+          const runs: { i: number; v: number }[][] = [];
+          pts.forEach((q) => { if (q === null) { runs.push([]); return; } if (!runs.length) runs.push([]); runs[runs.length - 1]!.push(q); });
+          return (
+            <g key={k}>
+              {runs.filter((r) => r.length > 1).map((r) => <polyline key={r[0]!.i} points={r.map((q) => `${x(q.i)},${y(q.v)}`).join(" ")} fill="none" stroke={c} strokeWidth={1.5} />)}
+              {pts.map((q) => q === null ? null : <circle key={q.i} cx={x(q.i)} cy={y(q.v)} r={2} fill={c}><title>{`${labelOf(k)} ${p.years[q.i]}: ${f1(q.v)}`}</title></circle>)}
+            </g>
+          );
+        })}
+      </svg>
+      <ul className="tp-stack-legend" style={{ color: theme.textMuted }}>
+        {PRES_PARTIES.map((k) => (
+          <li key={k}><i style={{ background: categoricalColor(PRES_COLOR_IDX[k], isDark) }} />{labelOf(k)}　
+            <b style={{ color: theme.textStrong, fontFamily: FONT_DATA, fontWeight: FONT_WEIGHT.semibold }}>{p[k].map((v) => (v === null ? "—" : f1(v))).join(" / ")}</b>
+          </li>
+        ))}
+      </ul>
+    </figure>
+  );
+}
+
 // ── 區塊（標題、年份、一句話、圖）────────────────────────────────────
 export function BlockView({ block, code, theme, isDark, lang, fmt, fmtMoney }: {
   block: BlockModel; code: string; theme: FeaturePalette; isDark: boolean; lang: TerritoryLang; fmt: (n: number) => string; fmtMoney: (v: number) => string;
@@ -172,6 +217,7 @@ export function BlockView({ block, code, theme, isDark, lang, fmt, fmtMoney }: {
       <DetailSlot code={code} theme={theme} isDark={isDark}>
         {(d, file) => block.id === "pyramid" ? <PyramidChart detail={d} name={block.title} theme={theme} isDark={isDark} fmt={fmt} />
           : block.id === "income" ? <SparkChart years={d?.income?.years} values={d?.income?.median_wan} name={block.title} lang={lang} theme={theme} isDark={isDark} fmtValue={fmtMoney} calendarYears />
+          : block.id === "pres" ? <PresChart detail={d} file={file} name={block.title} lang={lang} theme={theme} isDark={isDark} fmt={fmt} />
           : <StackChart id={block.id} detail={d} file={file} lang={lang} theme={theme} isDark={isDark} fmt={fmt} />}
       </DetailSlot>
     </div>

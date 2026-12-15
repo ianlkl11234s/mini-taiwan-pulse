@@ -11,10 +11,10 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { translate } from "../../i18n/translate";
 import { COMPLAINT_TYPES, CROPS, MISSING_REASONS, NOTES } from "../townProfileGlossary";
-import { buildSections, hiLoRows, leadSentence, rowValueText, similarTowns, townTitle, type ProfileCtx, type TownProfilesFile } from "../townProfileModel";
+import { rowsOf, buildSections, hiLoRows, leadSentence, rowValueText, similarTowns, townTitle, type ProfileCtx, type TownProfilesFile } from "../townProfileModel";
 
 const root = join(__dirname, "..", "..", "..");
-const DATA = join(root, "public/geo/h3_territory/town_profiles_20261216.json");
+const DATA = join(root, "public/geo/h3_territory/town_profiles_20261220.json");
 const load = (lang: string): Record<string, string> => JSON.parse(readFileSync(join(root, "src/i18n/locales", lang, "territory.json"), "utf8"));
 const INTL = { "zh-TW": "zh-TW", en: "en-US", ja: "ja-JP" } as const;
 const CODES = { 臺北中山: "63000040", 埔里: "10008020", 烏坵: "09020060", 瑪家: "10013280", 池上: "10014060" };
@@ -59,7 +59,7 @@ describe.skipIf(!HAS_DATA)("鄉鎮檔案：十一段改版前後的顯示值", (
           }
           if (b.id !== "transport") expect(s.intro, `${b.id} intro`).toBe(b.intro);
           expect(s.notes, `${b.id} notes`).toEqual(b.notes);
-          const rows = [...s.rows, ...s.more].filter((r) => b.rows.some((o) => o.id === r.id)).map((r) => ({ id: r.id, name: r.name, value: rowValueText(r), rank: r.rank, rankTitle: r.rankTitle, position: r.position }));
+          const rows = rowsOf(s).filter((r) => b.rows.some((o) => o.id === r.id)).map((r) => ({ id: r.id, name: r.name, value: rowValueText(r), rank: r.rank, rankTitle: r.rankTitle, position: r.position })).sort((p, q) => b.rows.findIndex((o) => o.id === p.id) - b.rows.findIndex((o) => o.id === q.id)); // 改版後 er 在距離表裡，順序不比
           // 公車（bus）與附近有站（stop）：人口校正後數字、名次、位置會變，其餘欄位（名稱）仍須相同
           const keep = (rs: typeof rows) => rs.map((r) => (r.id === "bus" || r.id === "stop" ? { id: r.id, name: r.name } : r));
           expect(keep(rows), `${b.id} rows`).toEqual(keep(b.rows));
@@ -67,7 +67,7 @@ describe.skipIf(!HAS_DATA)("鄉鎮檔案：十一段改版前後的顯示值", (
         // 所有顯示值清單（含名次）：舊版所有有值列，新版一個不少
         const flat = (rows: { id: string; value: string | null; rank: string | null }[]) => rows.filter((r) => r.value !== null && r.id !== "bus" && r.id !== "stop").map((r) => `${r.id}|${r.value}|${r.rank ?? ""}`).sort();
         const oldIds = new Set(base.sections.flatMap((s) => s.rows.map((r) => r.id)));
-        expect(flat(now.flatMap((s) => [...s.rows, ...s.more].filter((r) => oldIds.has(r.id)).map((r) => ({ id: r.id, value: rowValueText(r), rank: r.rank }))))).toEqual(flat(base.sections.flatMap((s) => s.rows)));
+        expect(flat(now.flatMap((s) => rowsOf(s).filter((r) => oldIds.has(r.id)).map((r) => ({ id: r.id, value: rowValueText(r), rank: r.rank }))))).toEqual(flat(base.sections.flatMap((s) => s.rows)));
       });
     }
   }
@@ -80,7 +80,7 @@ describe.skipIf(!HAS_DATA)("鄉鎮檔案：十一段改版前後的顯示值", (
         lang, schema: file._schema, towns: file.towns, bizName: (c) => file._schema.industry_div[c] ?? c, countyName: (z) => z,
       };
     };
-    const row = (code: string, id: string, lang: "zh-TW" | "en" | "ja" = "zh-TW") => buildSections(file.towns[code]!, mk(lang)).flatMap((s) => [...s.rows, ...s.more]).find((r) => r.id === id);
+    const row = (code: string, id: string, lang: "zh-TW" | "en" | "ja" = "zh-TW") => buildSections(file.towns[code]!, mk(lang)).flatMap((s) => rowsOf(s)).find((r) => r.id === id);
     const ids = (code: string) => buildSections(file.towns[code]!, mk()).map((s) => s.id);
 
     it("烏坵每戶用電：顯示缺值原因，不顯示 0", () => {
@@ -102,8 +102,8 @@ describe.skipIf(!HAS_DATA)("鄉鎮檔案：十一段改版前後的顯示值", (
       expect(rowValueText(r)).toBe("稻 89%");
       expect(r.rank).toBeNull();
       const sec = buildSections(file.towns["10014060"]!, mk()).find((s) => s.id === "agri")!;
-      expect(sec.rows.map((x) => x.id)).toEqual(["crop_top"]);
-      expect(sec.more.map((x) => rowValueText(x))).toEqual(["梅", "檳榔"]);
+      expect(sec.rows.map((x) => x.id)).toEqual(["farmland", "crop_top", "soil_top", "aqua_land"]);
+      expect(sec.more.filter((x) => x.id.startsWith("crop_top#")).map((x) => rowValueText(x))).toEqual(["梅", "檳榔"]);
     });
     it("中山標準化死亡比：只有數字與「全國＝100」，沒有名次與橫條", () => {
       const r = row("63000040", "smr")!;
@@ -139,16 +139,18 @@ describe.skipIf(!HAS_DATA)("鄉鎮檔案：十一段改版前後的顯示值", (
     it("污染：類型＋占比，不排名；件數不足顯示原因", () => {
       expect(rowValueText(row("63000040", "complaint_top")!)).toBe("吵 52%");
       expect(row("63000040", "complaint_top")!.rank).toBeNull();
-      expect(buildSections(file.towns["10014160"]!, mk()).some((s) => s.id === "pollution")).toBe(false);
+      // 蘭嶼：陳情件數不足，沒有主值、寫原因（不畫成 0）
+      const lan = row("10014160", "complaint_top")!;
+      expect(lan.value).toBeNull();
+      expect(lan.missing).toBeTruthy();
     });
     it("沒有資料的段落整段隱藏：中山沒有農漁牧；有資料的段落依序出現", () => {
-      expect(ids("63000040")).not.toContain("agri");
-      expect(ids("63000040")).toEqual(["population", "flow", "care", "transport", "work", "housing", "hazard", "pollution", "politics"]);
+      expect(ids("63000040")).toEqual(["population", "flow", "care", "transport", "work", "agri", "housing", "hazard", "pollution", "ethnic", "politics"]);
       expect(ids("10014060")).toContain("agri");
     });
     it("三語都不出現 key 字串、undefined、NaN", () => {
       for (const lang of ["zh-TW", "en", "ja"] as const) for (const code of Object.values(CODES)) for (const s of buildSections(file.towns[code]!, mk(lang)))
-        for (const r of [...s.rows, ...s.more]) expect([r.name, r.value ?? "", r.year ?? "", ...r.notes].join("|"), `${lang} ${code} ${r.id}`).not.toMatch(/undefined|NaN|territory\.profile|\{/);
+        for (const r of rowsOf(s)) expect([r.name, r.value ?? "", r.year ?? "", ...r.notes].join("|"), `${lang} ${code} ${r.id}`).not.toMatch(/undefined|NaN|territory\.profile|\{/);
     });
   });
 
@@ -170,7 +172,7 @@ describe.skipIf(!HAS_DATA)("鄉鎮檔案：十一段改版前後的顯示值", (
       for (const sec of buildSections(town, ctx)) {
         out.push(sec.heading, sec.intro ?? "", ...sec.notes);
         for (const b of [...sec.blocks, ...sec.moreBlocks]) out.push(b.title, b.year ?? "", b.caption ?? "", b.hint ?? "");
-        for (const r of [...sec.rows, ...sec.more]) out.push(r.name, r.value ?? "", r.unit, r.year ?? "", r.missing ?? "", r.rank ?? "", r.rankTitle ?? "", r.hint ?? "", ...r.notes);
+        for (const r of rowsOf(sec)) out.push(r.name, r.value ?? "", r.unit, r.year ?? "", r.missing ?? "", r.rank ?? "", r.rankTitle ?? "", r.hint ?? "", ...r.notes);
       }
       return out;
     };
@@ -191,7 +193,7 @@ describe.skipIf(!HAS_DATA)("鄉鎮檔案：十一段改版前後的顯示值", (
       // 含數字的註記走樣板：en／ja 翻出來不能還是原文
       for (const lang of ["en", "ja"] as const) {
         const ctx = ctxOf(lang);
-        for (const code of Object.keys(file.towns)) for (const r of buildSections(file.towns[code]!, ctx).flatMap((s) => [...s.rows, ...s.more])) for (const n of r.notes) expect(lang === "en" ? CJK.test(n) : /人數少|兩份官方|原鄉|僅註記/.test(n), `${lang} ${code} ${r.id} ${n}`).toBe(false);
+        for (const code of Object.keys(file.towns)) for (const r of buildSections(file.towns[code]!, ctx).flatMap((s) => rowsOf(s))) for (const n of r.notes) expect(lang === "en" ? CJK.test(n) : /人數少|兩份官方|原鄉|僅註記/.test(n), `${lang} ${code} ${r.id} ${n}`).toBe(false);
       }
     });
 
@@ -206,13 +208,15 @@ describe.skipIf(!HAS_DATA)("鄉鎮檔案：十一段改版前後的顯示值", (
       const banned = [...zhKeys([MISSING_REASONS, NOTES, CROPS, COMPLAINT_TYPES]), "不適用", "來源無資料"];
       // 先把句子裡的日文譯文（長的先）拿掉，剩下的才檢查中文原文（譯文本身可能含原文字，例：青大豆含「大豆」）
       const ja = [MISSING_REASONS, NOTES, CROPS, COMPLAINT_TYPES].flatMap((t) => Object.values(t).map((p) => p[1])).sort((a, b) => b.length - a.length);
+      const ja2 = [...Object.values(file._schema.aspects6_names?.surname ?? {}), ...Object.values(file._schema.aspects6_names?.tribe ?? {}), ...Object.values(file._schema.aspects4_names?.soil ?? {}), ...Object.values(file._schema.aspects4_names?.factory ?? {})].map((p) => p.ja);
+      ja.push(...ja2); ja.sort((a, b) => b.length - a.length);
       const strip = (str: string) => ja.reduce((acc, j) => acc.split(j).join("□"), str);
       for (const code of Object.keys(file.towns)) for (const s of textOf(code, ctx)) { if (!banned.some((b) => s.includes(b))) continue; const rest = strip(s); for (const b of banned) expect(rest.includes(b), `ja ${code}: 「${s}」含中文原文「${b}」`).toBe(false); }
       for (const code of Object.values(CODES)) expect(textOf(code, ctx).join("")).not.toMatch(/undefined|NaN|territory\.profile/);
     }, 30000);
 
     it("翻譯抽查：烏坵缺值原因、池上作物、中山陳情、蘭嶼原鄉註記", () => {
-      const row = (code: string, id: string, lang: "en" | "ja") => buildSections(file.towns[code]!, ctxOf(lang)).flatMap((s) => [...s.rows, ...s.more]).find((r) => r.id === id)!;
+      const row = (code: string, id: string, lang: "en" | "ja") => buildSections(file.towns[code]!, ctxOf(lang)).flatMap((s) => rowsOf(s)).find((r) => r.id === id)!;
       expect(row("09020060", "kwh_hh", "en").missing).toBe("Customer count withheld");
       expect(row("09020060", "kwh_hh", "ja").missing).toBe("契約数が非公開");
       expect(rowValueText(row("10014060", "crop_top", "en"))).toBe("Rice 89%");
@@ -224,7 +228,7 @@ describe.skipIf(!HAS_DATA)("鄉鎮檔案：十一段改版前後的顯示值", (
 
   it("烏坵：沒有有值欄位的段落整段隱藏", () => {
     const ids = buildSections(file.towns[CODES.烏坵]!, { t: ((k: string) => k) as ProfileCtx["t"], fmt: ((n: number) => String(n)) as ProfileCtx["fmt"], lang: "zh-TW", schema: file._schema, towns: file.towns, bizName: (c) => c, countyName: (z) => z }).map((s) => s.id);
-    expect(ids).not.toContain("hazard");
+    expect(ids).toContain("hazard"); // 潛勢溪流 0 條寫 0（不是缺值）
     expect(ids).not.toContain("flow");
     expect(ids).toContain("politics"); // 投票率有值
   });

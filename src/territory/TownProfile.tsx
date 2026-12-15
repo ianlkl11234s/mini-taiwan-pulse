@@ -20,7 +20,7 @@ import { useTerritoryText, type TerritoryText } from "./territoryText";
 import { useTerritoryModel } from "./useTerritoryAttributes";
 import {
   buildSections, enMoney, hiLoRows, leadSentence, loadTownProfiles, profileOf, rowValueText, scoreState, shortName, similarRow, similarTowns, townTitle,
-  type BlockModel, type ProfileCtx, type ProfileRow, type TownProfile, type TownProfilesFile,
+  type BlockModel, type TableModel, type ProfileCtx, type ProfileRow, type TownProfile, type TownProfilesFile,
 } from "./townProfileModel";
 import { POP_BREAKS, cellMetersOf, hexColors, fallbackTransitAttr, useTownProfileHexLayer, type CameraPadding } from "./townProfileHexLayer";
 import { LAYOUT } from "../styles/designTokens";
@@ -320,14 +320,31 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
       {r.spark && profileCode && <VitalSpark kind={r.spark} last={r.sparkLast} name={r.name} code={profileCode} theme={palette} isDark={isDark} lang={lang} fmtValue={(v) => `${fmt1(v)}‰`} />}
     </Fragment>
   );
+  const tableView = (tb: TableModel) => (
+    <div key={tb.id} className="tp-tbl" data-tp={`table-${tb.id}`} style={{ borderTop: `1px dashed ${palette.border}` }}>
+      <div className="tp-tbl-head" style={{ color: palette.textMuted }}>{tb.title}{tb.year && <small className="tp-year" style={{ color: palette.textDim }}> {tb.year}</small>}</div>
+      {tb.rows.map((r) => (
+        <div key={r.id} className="tp-tbl-row" data-tp={`trow-${r.id}`} style={{ borderColor: palette.border }}>
+          <span style={{ color: palette.textMuted, fontSize: FONT_SIZE.md }}>{r.name}</span>
+          <span className="tp-tbl-val" style={{ color: r.value === null ? palette.textDim : palette.textStrong, fontFamily: r.value === null ? FONT_CJK : FONT_DATA, fontSize: FONT_SIZE.md, fontWeight: FONT_WEIGHT.semibold }}>{r.value ?? "—"}</span>
+          {r.aux && <span className="tp-tbl-aux" style={{ color: palette.textDim }}>{r.aux}</span>}
+          {r.rank && <span className="tp-tbl-rank" title={r.rankTitle ?? undefined} style={{ color: palette.textMuted }}>{r.rank}</span>}
+          {r.value === null && r.missing && <span className="tp-tbl-why" style={{ color: palette.textDim }}>{r.missing}</span>}
+          {r.notes.map((n) => <span key={n} className="tp-tbl-why" style={{ color: palette.textDim }}>{n}</span>)}
+        </div>
+      ))}
+      {tb.notes.map((n) => <div key={n} style={{ fontSize: FONT_SIZE.sm, color: palette.textDim, lineHeight: 1.5, marginTop: 2 }}>{n}</div>)}
+    </div>
+  );
   const blockView = (b: BlockModel) => profileCode ? <BlockView key={b.id} block={b} code={profileCode} theme={palette} isDark={isDark} lang={lang} fmt={fmt1} fmtMoney={fmtMoney} /> : null;
   const sectionBlock = (s: NonNullable<typeof model>["sections"][number]) => (
     <section key={s.id} id={`tp-s-${s.id}`} className="tp-sec" aria-labelledby={`tp-h-${s.id}`} style={{ borderTop: `1px solid ${palette.border}` }}>
       <h3 id={`tp-h-${s.id}`} style={{ margin: "0 0 4px", fontSize: FONT_SIZE.lg, fontWeight: FONT_WEIGHT.bold, color: palette.textStrong }}>{s.heading}</h3>
       {s.intro && <p style={{ margin: "0 0 6px", fontSize: FONT_SIZE.md, lineHeight: 1.6, color: palette.textDefault }}>{s.intro}</p>}
       {s.rows.map(rowWithSpark)}
+      {s.tables.map(tableView)}
       {s.blocks.map(blockView)}
-      {s.more.length + s.moreBlocks.length > 0 && <CardDisclosure label={T.profileMore(s.more.length + s.moreBlocks.length)}>{s.more.map(rowWithSpark)}{s.moreBlocks.map(blockView)}</CardDisclosure>}
+      {s.more.length + s.moreBlocks.length + s.moreTables.length > 0 && <CardDisclosure label={T.profileMore(s.more.length + s.moreBlocks.length + s.moreTables.length)}>{s.more.map(rowWithSpark)}{s.moreTables.map(tableView)}{s.moreBlocks.map(blockView)}</CardDisclosure>}
       {s.notes.map((n) => <div key={n} style={{ fontSize: FONT_SIZE.sm, color: palette.textDim, lineHeight: 1.5, marginTop: 3 }}>{n}</div>)}
     </section>
   );

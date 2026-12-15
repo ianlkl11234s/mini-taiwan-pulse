@@ -1,14 +1,14 @@
 /**
- * 鄉鎮檔案的圖表資料（town_details_20261216.json，約 690 KB）：人口金字塔、出生與死亡率年序列、婚姻與教育與行業組成、所得趨勢。
+ * 鄉鎮檔案的圖表資料（town_details_20261220.json，約 690 KB）：人口金字塔、出生與死亡率年序列、婚姻與教育與行業組成、所得趨勢。
  * 只有展開或捲到圖表時才載入（TownProfileCharts 的 DetailSlot），不跟 town_profiles 一起抓；失敗要顯示錯誤、不能變成 0。
  * 這裡只放契約、載入與把陣列變成圖表模型的純函式；畫圖在 TownProfileCharts.tsx。
- * 契約正本：taipei-gis-analytics …/tw_h3_grid_20261216/FRONTEND_HANDOFF.md §9。
+ * 契約正本：taipei-gis-analytics …/tw_h3_grid_20261216/FRONTEND_HANDOFF.md §9、§13（pres）。
  */
 import { withLoading } from "../lib/loadingRegistry";
 import type { TerritoryLang } from "./territoryAttributes";
 
 /** 鄉鎮檔案（小檔）與六角格（大檔）各有自己的版本標籤：第 2 批只換了鄉鎮檔案，格子仍用 20261215 */
-export const TOWN_DETAILS_URL = "./geo/h3_territory/town_details_20261216.json";
+export const TOWN_DETAILS_URL = "./geo/h3_territory/town_details_20261220.json";
 
 export interface TrilingualLabel { zh: string; en: string; ja: string }
 export interface PyramidData { m: number[]; f: number[] }
@@ -16,14 +16,17 @@ export interface VitalData { years: number[]; birth_rate: (number | null)[]; dea
 export interface CompositionData<K extends string> { n15: number; pct: Record<K, number | null>; n: Record<K, number | null> }
 export interface IncomeData { years: number[]; median_wan: (number | null)[] }
 export interface IndustryData { emp: number; pct: Record<"agri" | "industry" | "service", number> | null; detail_pct: Record<string, number> | null }
+/** 總統選舉三屆：各黨得票率（%）；民眾黨 2016、2020 沒有候選人＝null；other 每屆名單不同，不畫 */
+export interface PresData { years: number[]; dpp: (number | null)[]; kmt: (number | null)[]; tpp: (number | null)[]; other: (number | null)[] }
 export interface TownDetail {
   pyramid: PyramidData | null; vital: VitalData | null;
   marital: CompositionData<"single" | "married" | "divorced" | "widowed"> | null;
   edu: CompositionData<"grad" | "univ" | "college" | "senior" | "junior" | "primary" | "none"> | null;
   income: IncomeData | null; industry: IndustryData | null;
+  pres: PresData | null;
 }
 export interface TownDetailsFile {
-  _schema: { version: string; labels: Record<string, Record<string, TrilingualLabel>> };
+  _schema: { version: string; labels: Record<string, Record<string, TrilingualLabel>>; pres_labels?: Record<string, TrilingualLabel> };
   towns: Record<string, TownDetail>;
 }
 

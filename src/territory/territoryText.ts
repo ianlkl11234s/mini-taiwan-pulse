@@ -171,6 +171,7 @@ export function territoryText(t: LocaleSnapshot["t"]) {
     profilePyramidNote: t("territory.profile.block.pyramidNote"),
     profilePyramidAria: (name: string, m: string, f: string) => t("territory.profile.block.pyramidAria", { name, m, f }),
     profileSparkAria: (name: string, y1: number, v1: string, y2: number, v2: string) => t("territory.profile.block.sparkAria", { name, y1, v1, y2, v2 }),
+    profilePresNote: t("territory.profile.block.presNote"),
     profileMore: (n: number) => t("territory.profile.more", { n }),
     profileSimGo: (name: string) => t("territory.profile.sim.go", { name }),
     profileSrcRank: (n: number) => t("territory.profile.src.rank", { n }),
