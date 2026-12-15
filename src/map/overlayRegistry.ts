@@ -3582,14 +3582,14 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
   },
 
   // ── 2026 路跑與單車活動（草稿）：路線排在點之前（z-order：點在上）──
-  // 路線高亮子圖層的 filter 由 useSportsEventRouteHighlight 依點選的活動／路線換成 event_id（平時空篩選＝不畫）
+  // 路線強調子圖層（suffix 不可含 highlight／glow：pointSpec 會把裝飾子圖層透明度壓成 0）的 filter 由 useSportsEventRouteHighlight 依點選的活動／路線換成 event_id（平時空篩選＝不畫）
   {
     id: "sportsEventRoutes",
     opacityParam: "sportsEventRoutesOpacity",
     sourceUrl: "./sports_events/routes_2026_trial.geojson",
     sourceId: "sports-event-routes",
     attribution: "路線為依各活動簡章描繪，非官方軌跡",
-    rebuildOnParamChange: ["line-high", "line-mid", "line-low", "highlight-glow", "highlight-line"],
+    rebuildOnParamChange: ["line-high", "line-mid", "line-low", "focus-wide", "focus-core"],
     layers: [
       ...SPORTS_ROUTE_GRADES.map((grade): OverlayConfig["layers"][number] => ({
         suffix: `line-${grade.id}`,
@@ -3604,14 +3604,14 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
         }),
       })),
       {
-        suffix: "highlight-glow",
+        suffix: "focus-wide",
         type: "line",
         layout: { "line-cap": "round", "line-join": "round" },
         filter: ["==", ["get", "event_id"], SPORTS_ROUTE_HIGHLIGHT_NONE],
         paint: (isDark) => ({ "line-color": categoricalColor(3, isDark), "line-width": 12, "line-blur": 6, "line-opacity": 0.45 }),
       },
       {
-        suffix: "highlight-line",
+        suffix: "focus-core",
         type: "line",
         layout: { "line-cap": "round", "line-join": "round" },
         filter: ["==", ["get", "event_id"], SPORTS_ROUTE_HIGHLIGHT_NONE],

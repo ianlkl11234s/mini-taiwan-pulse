@@ -9,7 +9,7 @@ import { SPORTS_ROUTE_HIGHLIGHT_NONE } from "../data/sportsEventTypes";
  * 臨時高亮，不受側欄開關控制：路線圖層沒開（沒有 highlight 子圖層）或沒有對應路線就什麼都不做。
  * 做法同 useLandOfficeHighlight：只換 highlight 子圖層的 filter。
  */
-export const SPORTS_ROUTE_HIGHLIGHT_LAYERS = ["sports-event-routes-highlight-glow", "sports-event-routes-highlight-line"] as const;
+export const SPORTS_ROUTE_HIGHLIGHT_LAYERS = ["sports-event-routes-focus-wide", "sports-event-routes-focus-core"] as const;
 
 /** 這筆點擊要高亮哪個活動的路線（不是活動點或路線回 null） */
 export function sportsRouteHighlightEventId(featureInfo: Pick<FeatureInfo, "layerType" | "properties"> | null): string | null {

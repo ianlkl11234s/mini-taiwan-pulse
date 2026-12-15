@@ -1032,18 +1032,18 @@
           "paint": {
             "dark": {
               "line-blur": 6,
-              "line-color": "#ffa41b",
-              "line-opacity": 0,
+              "line-color": "#ffc789",
+              "line-opacity": 0.45,
               "line-width": 12
             },
             "light": {
               "line-blur": 6,
               "line-color": "#652800",
-              "line-opacity": 0,
+              "line-opacity": 0.45,
               "line-width": 12
             }
           },
-          "suffix": "highlight-glow",
+          "suffix": "focus-wide",
           "type": "line"
         },
         {
@@ -1063,16 +1063,16 @@
           "paint": {
             "dark": {
               "line-color": "#fde047",
-              "line-opacity": 0,
+              "line-opacity": 1,
               "line-width": 4
             },
             "light": {
               "line-color": "#a16207",
-              "line-opacity": 0,
+              "line-opacity": 1,
               "line-width": 4
             }
           },
-          "suffix": "highlight-line",
+          "suffix": "focus-core",
           "type": "line"
         }
       ],
@@ -1081,8 +1081,8 @@
         "line-high",
         "line-mid",
         "line-low",
-        "highlight-glow",
-        "highlight-line"
+        "focus-wide",
+        "focus-core"
       ],
       "sourceId": "sports-event-routes",
       "sourceUrl": "./sports_events/routes_2026_trial.geojson"
