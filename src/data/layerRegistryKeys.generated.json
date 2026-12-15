@@ -18259,6 +18259,27 @@
   ]
  },
  {
+  "key": "usAirspace",
+  "country": "US",
+  "datasets": [
+   "us_airspace"
+  ]
+ },
+ {
+  "key": "usAmtrakRoutes",
+  "country": "US",
+  "datasets": [
+   "us_amtrak_routes"
+  ]
+ },
+ {
+  "key": "usFerryRoutes",
+  "country": "US",
+  "datasets": [
+   "us_ferry_routes"
+  ]
+ },
+ {
   "key": "usFuelStations",
   "country": "US",
   "datasets": [
@@ -18270,6 +18291,20 @@
   "country": "US",
   "datasets": [
    "us_highways"
+  ]
+ },
+ {
+  "key": "usNavAids",
+  "country": "US",
+  "datasets": [
+   "us_aton"
+  ]
+ },
+ {
+  "key": "usOceanStations",
+  "country": "US",
+  "datasets": [
+   "us_ocean_stations"
   ]
  },
  {
