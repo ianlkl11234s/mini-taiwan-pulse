@@ -8,6 +8,8 @@ import { RESERVOIR_ALERT_LEGEND, RESERVOIR_CAPACITY_LEGEND_WAN, RESERVOIR_WATER_
 import { DRINKING_WATER_ZONE_TYPES, ENVIRONMENT_LAYER_COLORS, RIVER_RPI_CLASSES, RIVER_RPI_NO_DATA_COLOR, WATER_QUALITY_STATION_TYPES } from "../../data/environmentLayerTypes";
 import { floodScenarioAt, floodScenarioLabel } from "../../data/floodScenarios";
 import { useLocale } from "../../state/localeStore";
+import { usePrecipRasterStatus } from "../../data/precipRasterStatus";
+import { formatTaiwanTime } from "../featureInfo/shared";
 import { enumLabel } from "../../i18n/dataText";
 import { localizeLayerName } from "../../i18n/layerText";
 import { LAYER_MANIFEST } from "../../data/layerManifest";
@@ -350,6 +352,35 @@ export function RainGaugeLegend() {
       <LegendNote style={{ marginTop: 4, lineHeight: 1.3 }}>
         {i18n.t("legend.water.rainNote")}
       </LegendNote>
+    </div>
+  );
+}
+
+// ── 累積雨量柵格：色階燒在水利署 PNG 裡，圖例只放資料狀態（FB-067、COL-PRECIP-1）──
+export function PrecipRasterLegend() {
+  const t = useLegendTheme();
+  const i18n = useLocale();
+  const st = usePrecipRasterStatus();
+  const warn = st.kind === "beforeStart" || st.kind === "empty" || st.kind === "stale" || st.kind === "error";
+  const line = (() => {
+    switch (st.kind) {
+      case "beforeStart": return i18n.t("legend.water.precipBeforeStart");
+      case "empty": return i18n.t("legend.water.precipEmpty");
+      case "error": return i18n.t("legend.water.precipError");
+      case "idle":
+      case "loading": return i18n.t("legend.water.precipLoading");
+      default: return null;
+    }
+  })();
+  return (
+    <div>
+      <LegendTitle zh={layerTitle("precipRaster", i18n)} en="Precip Raster" />
+      <div style={{ fontSize: FONT_SIZE.xs, color: t.textMuted, marginBottom: 3 }}>{i18n.t("legend.water.precipSub")}</div>
+      <div role="status" style={{ fontSize: FONT_SIZE.xs, color: warn ? "#f59e0b" : t.textMuted }}>
+        {line ?? <>{i18n.t("legend.water.precipObserved")} {st.observedAtIso ? formatTaiwanTime(st.observedAtIso) : "—"}</>}
+        {st.kind === "stale" && <div>{i18n.t("legend.water.precipStale", { hours: st.staleHours ?? 0 })}</div>}
+      </div>
+      <LegendNote style={{ marginTop: 4, lineHeight: 1.3 }}>{i18n.t("legend.water.precipNote")}</LegendNote>
     </div>
   );
 }

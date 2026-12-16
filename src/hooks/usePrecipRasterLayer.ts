@@ -3,6 +3,7 @@ import type { Map as MapboxMap } from "mapbox-gl";
 import { fetchPrecipRasterFrames, type PrecipRasterFrame } from "../data/precipRasterLoader";
 import { createCwaImageryLayer, type CwaImageryLayerHandle } from "../map/cwaImageryLayer";
 import { timeStore } from "../state/timeStore";
+import { classifyPrecipRaster, PRECIP_RASTER_START_DATE, setPrecipRasterStatus } from "../data/precipRasterStatus";
 import { useMapReadyTick } from "./useMapReadyTick";
 
 /**
@@ -15,6 +16,8 @@ import { useMapReadyTick } from "./useMapReadyTick";
  *    更新頻率不規律（1h 產品約每小時、24h 產品約一天一張），設門檻會
  *    把 24h 產品永遠隱藏
  *  - subscribeDate 切日重載；今天每 60 分鐘 refresh 補新 frame
+ *  - 資料狀態（觀測時間／起始日前／空窗／逾時）寫進 precipRasterStatus，
+ *    由圖例顯示（FB-067、COL-PRECIP-1）
  */
 
 const SOURCE_ID = "precip-raster";
@@ -66,6 +69,7 @@ export function usePrecipRasterLayer(
     if (!visible) {
       handleRef.current?.setVisible(false);
       currentIsoRef.current = null;
+      setPrecipRasterStatus({ kind: "idle", observedAtIso: null, staleHours: null });
       return;
     }
     const map = mapRef.current;
@@ -128,10 +132,28 @@ export function usePrecipRasterLayer(
         handleRef.current?.setVisible(false);
         currentIsoRef.current = null;
       }
+      // 把「畫了哪張／為什麼沒畫」交給圖例（空窗不可畫成 0 或留舊圖）
+      const frames = framesRef.current;
+      setPrecipRasterStatus(classifyPrecipRaster({
+        dateKey: timeStore.getDateKey(),
+        todayKey: todayKey(),
+        nowMs: Date.now(),
+        frameCount: frames.length,
+        latestFrameMs: frames.length > 0 ? frames[frames.length - 1]!.observedAtMs : null,
+        chosenFrameMs: chosen?.observedAtMs ?? null,
+        chosenFrameIso: chosen?.observedAtIso ?? null,
+      }));
     };
 
     const load = async (dateKey: string) => {
       const seq = ++loadSeq;
+      if (dateKey < PRECIP_RASTER_START_DATE) {
+        // collector 還沒開始收：不打 API，清掉舊影格並明講原因
+        revokeFrames(framesRef.current);
+        framesRef.current = [];
+        pick(timeStore.getTime());
+        return;
+      }
       const { sinceIso, untilIso } = windowForDate(dateKey);
       try {
         const frames = await fetchPrecipRasterFrames(cumulativeHours, sinceIso, untilIso);
@@ -145,9 +167,15 @@ export function usePrecipRasterLayer(
         pick(timeStore.getTime());
       } catch (err) {
         console.warn("[PrecipRaster] fetch failed:", err);
+        if (!cancelled && seq === loadSeq) {
+          handleRef.current?.setVisible(false);
+          currentIsoRef.current = null;
+          setPrecipRasterStatus({ kind: "error", observedAtIso: null, staleHours: null });
+        }
       }
     };
 
+    setPrecipRasterStatus({ kind: "loading", observedAtIso: null, staleHours: null });
     load(timeStore.getDateKey());
     const unsubDate = timeStore.subscribeDate((dk) => void load(dk));
     // frame 粒度 1h，60x 播放下 1 模擬小時 = 1 分鐘真實時間，5s 節流足夠

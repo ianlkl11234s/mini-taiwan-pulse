@@ -165,9 +165,9 @@ const NO_LEGEND_LEDGER = new Set([
   // 皆為屬性驅動多色，已接 LEGEND_REGISTRY。
   // R6 段 2：waterReservoirs 已有即時水情圖例（ReservoirStatusLegend），移出 ledger
   "waterDetentionBasins",
-  // groundwaterWells（靜態井位 backdrop，單色灰點）／precipRaster（IoW 上游已把色階
-  // 燒進 PNG 的 image source）→ 鐵則 2 不適用。
-  "groundwaterWells", "precipRaster",
+  // groundwaterWells（靜態井位 backdrop，單色灰點）→ 鐵則 2 不適用。
+  // precipRaster（IoW 上游已把色階燒進 PNG）：圖例只放資料狀態（FB-067），已移出 ledger。
+  "groundwaterWells",
   "medICUBeds", "agriculture", "agriSoil", "agriLeisureFarmZones",
   "agriRuralRegen", "farmRoads", "wasteSchedule", // wasteTruck：R6 段 3 補圖例，移出 ledger
   "wasteScheduleNote", "wasteCleaningSquads",
