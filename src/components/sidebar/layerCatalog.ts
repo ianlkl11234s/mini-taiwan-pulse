@@ -5254,6 +5254,7 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "機場與港口", layers: [fromManifest("dkAirports"), fromManifest("dkPorts")] },
       { title: "橋梁隧道", layers: [fromManifest("dkRailStructures")] },
       { title: "自行車", layers: [fromManifest("dkCycleRoutesOsm")] },
+      { title: "燈塔", layers: [fromManifest("dkLighthouses")] },
     ],
   },
   {
@@ -5261,11 +5262,11 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "DK",
     defaultCollapsed: true,
     groups: [
-      { title: "電網", layers: [fromManifest("dkSubstations")] },
+      { title: "電網", layers: [fromManifest("dkSubstations"), fromManifest("dkDsoSubstations")] },
       { title: "電廠", layers: [fromManifest("dkPowerPlantsJrc")] },
       { title: "管線與儲槽", layers: [fromManifest("dkOilGas")] },
       { title: "分區", layers: [fromManifest("dkHeatPlan")] },
-      { title: "再生能源", layers: [fromManifest("dkWindChargingOsm")] },
+      { title: "再生能源", layers: [fromManifest("dkWindChargingOsm"), fromManifest("dkWindFarms"), fromManifest("dkOsmPower")] },
       { title: "加油站", layers: [fromManifest("dkFuelStationsOsm")] },
     ],
   },
@@ -5277,7 +5278,9 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "水質與污水", layers: [fromManifest("dkWastewaterPlants"), fromManifest("dkBathingWaters")] },
       { title: "河川", layers: [fromManifest("dkRivers")] },
       { title: "水源保護", layers: [fromManifest("dkBnbo")] },
-      { title: "自來水", layers: [fromManifest("dkWaterSupplyAreas")] },
+      { title: "自來水", layers: [fromManifest("dkWaterSupplyAreas"), fromManifest("dkOsmWaterWorks")] },
+      { title: "取水井", layers: [fromManifest("dkWaterWells")] },
+      { title: "流域", layers: [fromManifest("dkRiverBasins")] },
     ],
   },
   {
@@ -5304,7 +5307,7 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "保護區", layers: [fromManifest("dkProtectedAreas"), fromManifest("dkNatura2000")] },
-      { title: "林地", layers: [fromManifest("dkAfforestation")] },
+      { title: "林地", layers: [fromManifest("dkAfforestation"), fromManifest("dkAfforestationSubsidy")] },
     ],
   },
   {

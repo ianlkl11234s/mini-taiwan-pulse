@@ -367,3 +367,11 @@ public/world/lu_sports_leisure.pmtiles
 public/world/lu_transit_routes.pmtiles
 public/world/lu_uas_zones_v2.pmtiles
 public/world/lu_water_quality.pmtiles
+public/world/dk_lighthouses.pmtiles
+public/world/dk_wind_farms.pmtiles
+public/world/dk_dso_substations.pmtiles
+public/world/dk_water_wells.pmtiles
+public/world/dk_river_basins.pmtiles
+public/world/dk_afforestation_subsidy.pmtiles
+public/world/dk_osm_power.pmtiles
+public/world/dk_osm_water_works.pmtiles
