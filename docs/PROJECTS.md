@@ -33,6 +33,9 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 
 | 期限 | 事項 | 誰 | BACKLOG |
 |---|---|---|---|
+| 2026-12-17～19 每天 03:45 後 | 台電歸檔三晚觀察：HiCloud VM `/var/log/taipower/archive.log` 03:29 那輪有沒有逾時（以前上限 120 秒，每晚實際花 60～110 秒）。只要有一晚逾時，就啟用已同意的臨時作法：先備份 crontab，再只在 03:29 那行加 `TAIPOWER_CHILD_TIMEOUT_SEC=840`。collectors #281 合併並換檔後改看新版 | 主 agent | COL-PWR-ARCH-1 |
+| collectors #285／#287／#288 部署到 pulse-host 後隔天 | 看 collector_status：satellite_passes_daily 沒有 statement timeout；parking_ref、waste_match、global_climate_bake 有心跳；precip 的錯誤數不會暴增（#288 合併前要先確認上游平常回不回非 2xx） | 主 agent | with-conn-timeout、COL-ZERO-2、COL-PRECIP-1 |
+| pulse-data #238 合併後下一次週一偵測 | 更新清單出現「上游沒新資料」區，確認列進去的 dataset 是真的停更，事件型、季節外沒有被誤列 | 主 agent | SRCT-4 |
 | 下次發版前（日期未定） | 地球總覽補實測四項（開海流點台灣、地震＋風場點地震點、私人畫面與 AI 移鏡頭時不出現、真機開風場點國碼標籤）；mini #1341 已合 develop | 主 agent／站主 | GLOBE-1 |
 | 2026-12-28（S3 舊版本約 2027-01-01 永久消失） | 救回 12-02 誤刪的 13 個圖磚（淹水情境 9、日本 DID 4），正式站目前 404；〔結果 2026-12-14：13 個都已救回，S3／R2 已上傳，正式站整檔 sha256 與原登記相符；清單與防呆測試 mini #1474 已合 develop，結案〕 | 主 agent（上傳與合併要站主同意） | 已關閉 |
 | 2026-11-23 | 巡檢放行後第一次排程（台北 07:45）：(1) 全程在當天 worktree 跑、用 `patrol-merge-report` 自己合併報告，VM 主 checkout 停在 master 且乾淨；(2) 有待站主決定時 Telegram 有發；(3) 帳本的 pr_open 有重查（#211、#221 不再寫等審）；(4) HiCloud VM 03:21 歸檔把 `correctional_daily_snapshot/2026/11/07` 另存並清掉；(5) S3 指紋那則照預期再「新」一次。11-22 已完成：pulse-host 更新到 collectors `2fb26dcb`（#209／#219／#221／#222，不含 #220）、gp mig 559 已套正式庫且測試通過、3 個慢查詢已對出（船舶軌跡，站主決定不動）；(6) 日報與巡檢的 fire119 歸檔誤報消失。站主決定先不實測 18 個換底圖沒把握的圖層（清查表 gis-agent-system `reports/code-review/2026-11-22/AUDIT-style-reload.md`）。待站主：WHDB-2 舊版本到期規則是否存在；急診即時上游停更見 ERH-1 〔結果 2026-11-23：(3)(4)(5) 確認、(6) 巡檢側確認，日報側待 pulse-host 更新後隔日消失；(1)(2) 需看 delegate-box 的 cron.log，待站主或 VM session 回報〕 〔結果 2026-11-24：(1) delegate-box cron.log 11-21～11-24 每天 07:45 送出（session 皆 idle），11-23、11-24 報告 PR #84／#87 由 `patrol-merge-report` 自行合併；(2) Telegram 是否有發未查〕 | Claude＋使用者 | system-patrol |
