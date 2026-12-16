@@ -239,7 +239,7 @@ export function GlobeOverview({
   const labelPressRef = useRef<{ code: CountryCode; at: number } | null>(null);
   // 「各國資料總覽」開關（圖層面板那一列＋說明列「收起」，§5.47）；關掉就不出現
   const { on: toggleOn } = useGlobeOverviewToggle();
-  const { shown, countries, edge } = useGlobeOverview({
+  const { shown, countries, edge, hasUnknownTerritory } = useGlobeOverview({
     map, enabled: enabled && toggleOn, isPrivateView, isDark: isDarkTheme, selected, compactLabels: isMobile,
     onLabelPress: (code) => { labelPressRef.current = { code, at: Date.now() }; },
   });
@@ -322,6 +322,12 @@ export function GlobeOverview({
             </span>
           ))}
           {!isMobile && <span className="globe-ov-bar__unit">{t("globe.layersUnit")}</span>}
+          {!isMobile && hasUnknownTerritory && (
+            <span className="globe-ov-bar__tier" title={t("globe.unverifiedTitle")}>
+              <span className="globe-ov-bar__swatch globe-ov-bar__swatch--dashed" style={{ borderColor: accent }} />
+              {t("globe.unverified")}
+            </span>
+          )}
           <button
             type="button"
             className="globe-ov-bar__collapse"

@@ -3,12 +3,13 @@ import { createRequire } from "node:module";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { COUNTRIES } from "../../constants/countries";
+import { GLOBE_TERRITORIES } from "../globeTerritories";
 import { GLOBE_SHAPES_PATH, NATURAL_EARTH_IDS, WORLD_ATLAS_FILE, buildGlobeShapes, renderGlobeShapes, type Topology } from "./globeShapesCodegen";
 
 const root = join(import.meta.dirname, "..", "..", "..");
 const topology = JSON.parse(readFileSync(createRequire(import.meta.url).resolve(WORLD_ATLAS_FILE), "utf8")) as Topology;
 const generatedText = readFileSync(join(root, GLOBE_SHAPES_PATH), "utf8");
-const generated = JSON.parse(generatedText) as { features: { properties: { code: string } }[] };
+const generated = JSON.parse(generatedText) as { features: { properties: { code: string; territory?: string } }[] };
 
 describe("地球總覽國土形狀（spec §5.47）", () => {
   it("國家清單裡每一國都對得到 Natural Earth 的形狀", () => {
@@ -30,7 +31,13 @@ describe("地球總覽國土形狀（spec §5.47）", () => {
     expect(generatedText).toBe(expected);
   });
 
-  it("產生檔每國恰好一個 feature", () => {
-    expect(generated.features.map((f) => f.properties.code).sort()).toEqual(COUNTRIES.map((c) => c.code).sort());
+  it("產生檔每國恰好一個本土 feature；海外領地另成 feature，且都在領地表裡、歸對母國（GLOBE-6）", () => {
+    const mainland = generated.features.filter((f) => !f.properties.territory);
+    expect(mainland.map((f) => f.properties.code).sort()).toEqual(COUNTRIES.map((c) => c.code).sort());
+    const parts = generated.features.filter((f) => f.properties.territory);
+    for (const { properties: { code, territory } } of parts) {
+      expect(GLOBE_TERRITORIES.find((t) => t.id === territory)?.parent, territory).toBe(code);
+    }
+    expect(new Set(parts.map((f) => f.properties.territory)).size).toBe(parts.length);
   });
 });
