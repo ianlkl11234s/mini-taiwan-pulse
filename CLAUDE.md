@@ -8,7 +8,13 @@
 
 ## 日常開發入口
 
-先跑 `npm run guide` 或讀 [開發方法索引](docs/WORKFLOWS.md)。找資料用 search、新來源用 data、國家盤點用 country、接線與調整用 layer、訓練與回測用 ml、VM 巡檢用 ops、模型分工用 team。每次只取相關節。
+在 Mini 根目錄，Claude Code、Codex、Antigravity 共用以下流程。使用者只需描述需求，由 agent 選方法和查詢詞，直接執行。純問答免跑開發流程。
+
+1. 開發或接手先跑 `npm run pulse -- start <方法> "<ID 或主題>"`。一般修改用 dev，其他方法見下方。核實命中、關單和差異，先重用再動手。全盤盤點改用 `npm run pulse -- portfolio`，追期限用 `npm run pulse -- due`。
+2. 中斷或換工具前用 `npm run pulse -- pause "<同一 ID 或主題>" "<進度與證據位置>" "<阻礙與下一步>"`，不放秘密。跨機交接仍更新任務正本。
+3. 跑任務專項驗收，交付前跑 `npm run pulse -- finish`，有資料交付清單時在最後加檔名。回報證據和未驗項目。重複出錯先補失敗測試，再改工具。明確收尾、提交與發布仍依下文。
+
+沒有 hook 或特定模型時照常用終端與檔案。詳見 [共用流程](.claude/HARNESS.md#跨工具開發)。查方法用 `npm run guide` 或讀 [開發方法索引](docs/WORKFLOWS.md)。找資料用 search、新來源用 data、國家盤點用 country、接線與調整用 layer、訓練與回測用 ml、VM 巡檢用 ops、模型分工用 team。每次只取相關節。
 
 ## Session 記憶迴圈
 

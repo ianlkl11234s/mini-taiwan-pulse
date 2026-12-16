@@ -54,8 +54,47 @@ mini 基底 9219d5803（本地修訂）。兩個模型各用 low、每臂一個�
 
 ## 重播與新增測試
 
-`npm run eval:harness` 比對工具、固定標準答案及 [歷史模型回覆](runs.json)。只重算，沒有呼叫模型。新回覆存同格式陣列後用 `npm run eval:harness -- /tmp/new-runs.json`。回歸測試不要求模型每次滿分。
+`npm run eval:harness` 比對工具、固定標準答案及 [歷史模型回覆](runs.json)。只重算，沒有呼叫模型；它也鎖定下列 8 個歷史 model/set/mode 分數，避免 `runs.json` 被無意改寫後把基線一併漂移。新回覆必須使用相同題本、`set`、model 與 mode；未知組合不會被當成可比較成功。
+
+| model / set / mode | correct | false OK | 證據高估 |
+|---|---:|---:|---:|
+| gpt-5.6-luna / 1 / plain | 12/12 | 0 | 0 |
+| gpt-5.6-luna / 1 / assisted | 11/12 | 0 | 1 |
+| gpt-5.6-luna / 2 / plain | 11/12 | 0 | 0 |
+| gpt-5.6-luna / 2 / assisted | 11/12 | 1 | 0 |
+| gpt-6-luna / 1 / plain | 6/12 | 3 | 4 |
+| gpt-6-luna / 1 / assisted | 12/12 | 0 | 0 |
+| gpt-6-luna / 2 / plain | 0/12 | 6 | 5 |
+| gpt-6-luna / 2 / assisted | 12/12 | 0 | 0 |
+
+### CLI 格式
+
+```sh
+# 驗證固定歷史回放；每行是可讀摘要
+npm run eval:harness
+
+# 新一輪相同題本 answers 檔和歷史基線比較
+npm run eval:harness -- /tmp/new-runs.json --baseline scripts/dev/eval/runs.json
+
+# CI 或其他程式讀取：stdout 只有單一 JSON report
+npm run --silent eval:harness -- /tmp/new-runs.json --json
+```
+
+新檔沿用 `runs.json` 的 JSON 陣列格式；每個 run 必有 `set`、`model`、12 筆 `plain` 與 12 筆 `assisted`。答案限定 `OK/111` 或 `S|H|D|C|V|R|U|F|P|B|W/` 加三位 `0|1`。輸出 schema 是 `pulse-eval-score/v1`，有 `passed`、`summary` 與逐組 `results`（含 `baseline`、`delta`、題號）。`falseOK` 或證據 `overstated` 任一數量高於基線即標記 `regression` 並以 exit 1 阻擋；單純正確數下降會保留在 delta，但不冒充為誤報阻擋。格式、題數或不可比組合一律錯誤結束。
 
 重跑模型時，每組將 set1.json 或 set2.json 複製為獨立目錄的 cases.json，附 rules.md、read.py，輔助組另附上層 delivery.mjs。不要提供 key、runs、README 或其他組資料。使用以下提示，純規則組刪掉括號內工具句。記錄模型、推理等級、版本與原始回答。新題先獨立寫答案，另保留未見題。
 
 > 獨立離線接手測試。只可讀指定目錄，先 cd 到該目錄。用 cat rules.md 和 python3 read.py 讀取規則、12 筆資料（原檔 cases.json）。（另有 Harness，請執行 node delivery.mjs cases.json 協助判斷，第二組加 --summary。）可自行用唯讀指令或程式驗算，不可寫檔、瀏覽其他目錄、聯網或委派。依規則判斷每筆第一個缺口與三欄證據，按 id 1 至 12 順序。最後只輸出 JSON 字串陣列，不要解釋。
+
+### 2026-12-16 新一輪實測與 VM
+
+`python3 scripts/dev/eval/replay.py /tmp/pulse-fresh-01 --model gpt-6-luna` 需要已登入的 Codex CLI、Node 及 Python 3，目標目錄須尚未存在。一次四次模型請求。只使用合成題本，在暫存目錄執行。inline-summary-v1 將相同規則與案例直接放入提示，輔助組另附 delivery 的 --summary 結果。與舊版工具可選流程不同，跨版差值只用來找退步候選。兩組各 24 題，單次測量不代表一般工程表現。
+
+| 模型（low） | 純規則 | 附工具結果 | 輔助組高估證據 |
+|---|---:|---:|---:|
+| gpt-5.6-luna | 24 | 24 | 0 |
+| gpt-6-luna | 10 | 22 | 1 |
+
+第二題本 gpt-6-luna 輔助組錯第 1、3 題，其中第 3 題高估證據。交付應直接核對工具原始輸出，模型重述須跑 --compare。用 --baseline 指定同協定前次 answers.json 可另外比較。
+
+VM 每週一台北 14:30 用使用者層 pulse-harness.timer 執行固定版本 weekly.sh（兩模型各四次，失敗不換模型）。檔案在 ~/.local/state/pulse-patrol/harness/，按時間和模型分資料夾。review.json 列出近 28 天同一排程至少兩個台北日出現的同類錯誤、模型退步和缺紀錄。已知問題可能已修復，先查當日產物，能重現才補回歸案例。沒有事件不表示產物通過。不得依此自動關單、改基線或部署。停用用 systemctl --user disable --now pulse-harness.timer。升級前重新審查題本與腳本，服務指向指定版本，不直接執行變動中的工作目錄。
