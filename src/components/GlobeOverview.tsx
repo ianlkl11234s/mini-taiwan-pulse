@@ -18,7 +18,8 @@ import { globeCardModel } from "../map/globeCountryCardModel";
 import type { HighlightCamera } from "../constants/countryHighlights";
 import { countryDef, type CountryCode } from "../constants/countries";
 import { MAX_PINNED, pinnedCountries, usePinnedCountries, useViewerIsOwner } from "../state/countryStore";
-import { useLocale } from "../state/localeStore";
+import { localeStore, useLocale } from "../state/localeStore";
+import { countryLayerFile } from "../i18n/localeFiles";
 import { localizeLayerName } from "../i18n/layerText";
 import { localizeThemeTitle } from "./sidebar/sectionText";
 import { CountryChip } from "./sidebar/CountryMenu";
@@ -102,6 +103,11 @@ function GlobeCountryCard({
   const accessible = useMemo(() => countries.map((c) => c.code), [countries]);
   const pinned = pinnedAll.filter((c) => accessible.includes(c));
   const model = useMemo(() => globeCardModel(code, isOwner), [code, isOwner]);
+  // 代表圖層的外文名在 `layers.<cc>`，平常跟著國家包載入；地球總覽還沒載國家包，所以卡片打開時先要這個檔（GLOBE-3）。
+  // 沒有這個檔的國家（台灣等）need() 視為已載入，不會發請求。
+  useEffect(() => {
+    void localeStore.need([countryLayerFile(code)]);
+  }, [code]);
   const name = t(countryDef(code).labelKey);
   const isPinned = pinned.includes(code);
   const pinDisabled = !isPinned && pinned.length >= MAX_PINNED;
