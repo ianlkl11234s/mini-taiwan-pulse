@@ -4,6 +4,8 @@ import { toMercator, getAltOffset, setAltOffset, getAltExaggeration, setAltExagg
 export interface StationPillarData {
   position: [number, number]; // [lng, lat]
   height: number;             // 正規化 (大站=1, 小站=0.4)
+  /** 類別值（港口＝port_class）；有 categoryFilter 的群組才用，供圖例類別篩選 */
+  category?: string;
 }
 
 const BASE_HEIGHT = 0.0004; // Mercator 單位中的基礎高度（≈ 14km 視覺高度）
