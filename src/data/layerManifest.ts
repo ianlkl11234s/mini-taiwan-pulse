@@ -100,6 +100,7 @@ import { FREEWAY_TDCS_SIM_COLOR } from "./freewayTdcsSimTypes";
 import { FREEWAY_GANTRY_COLOR } from "./freewayGantryReplayTypes";
 import { FREEWAY_CMS_COLOR } from "./freewayCmsReplayTypes";
 import { TRANSIT_ACCESS_COLOR } from "./transitAccessTypes";
+import { SPORTS_EVENTS_LAYER_COLOR, SPORTS_EVENT_ROUTES_LAYER_COLOR } from "./sportsEventTypes";
 import { MAPCHALLENGE_DAY04_COLOR } from "./mapchallengeDay04Types";
 import { MAPCHALLENGE_DAY05_COLOR } from "./mapchallengeDay05Types";
 import { MAPCHALLENGE_DAY06_COLOR } from "./mapchallengeDay06Types";
@@ -3650,6 +3651,49 @@ const STATIC_LAYER_MANIFEST = {
     legend: "waterRecreationRestrictedAreas", popup: "waterRecreationRestrictedAreas", params: { count: 4, kinds: ["select", "multiSelect", "slider", "slider"] },
     description: "交通部觀光署各國家風景區公告的禁止或限制水域遊憩活動區域（21 則公告、33 區）；範圍為依公告頂點的示意，以公告附圖為準。",
     topics: ["運動休閒", "水域遊憩", "海域", "觀光", "禁止"],
+  },
+  // 運動賽事：場館點（一館一點，場數依篩選在前端重算）＋賽事路線（部分賽事）。
+  // 公開靜態檔 sports/sports_event_{venues,routes}_<日期>.geojson（lock 資產、R2 供應；手動更新的快照，換資料換檔名）。
+  // 場館層由 hook 讀檔後依篩選 setData（dynamicData），source kind 沿用 electionEvents2026 的寫法（supabase＝空起手由 loader 餵入）。
+  sportsEvents: {
+    key: "sportsEvents",
+    country: "TW", section: { theme: "運動休閒 Sports & Leisure", group: "賽事活動 Events" },
+    ...layerName({ zh: "運動賽事場館", alt: "Sports Event Venues" }),
+    expandable: true,
+    color: SPORTS_EVENTS_LAYER_COLOR,
+    icon: Footprints,
+    upstream: {
+      status: "catalog_missing", datasets: [],
+      processing: "taipei-gis-analytics activity-sourcing（sports_events）：彙整政府開放資料與公開賽事平台列表的路跑、馬拉松、單車等活動，依起點地名或地址定位後合併成場館（venues_latest.geojson）→ mini scripts/preprocess/build-sports-events-public.py 精簡成公開靜態檔。手動更新的快照，尚無排程。",
+      note: "收錄公開列表上找得到的活動，不是全部；狀態是快照當天的狀態。只定位到鄉鎮等粗略位置的以空心點標示（大概位置，不是場館）；部分場館座標待確認；無法定位的活動未上圖。",
+    },
+    dataClass: "C",
+    source: { kind: "supabase", sourceId: "sports-event-venues", fallbackUrl: "./geo/_empty.geojson" },
+    legend: "sportsEvents",
+    popup: "sportsEventVenue",
+    params: { count: 6, kinds: ["multiSelect", "multiSelect", "select", "multiSelect", "slider", "slider"] },
+    description: "全台路跑、馬拉松、單車、鐵人等運動賽事，一個場館一個點，點的大小＝依目前篩選（類別、狀態、期間、月份）算出的場數；空心點＝只知道大概位置。點開列出該場館的活動並連回原始頁面。",
+    topics: ["運動休閒", "路跑", "馬拉松", "單車", "賽事", "活動"],
+  },
+  sportsEventRoutes: {
+    key: "sportsEventRoutes",
+    country: "TW", section: { theme: "運動休閒 Sports & Leisure", group: "賽事活動 Events" },
+    ...layerName({ zh: "賽事路線", alt: "Race Routes" }),
+    expandable: true,
+    color: SPORTS_EVENT_ROUTES_LAYER_COLOR,
+    icon: Route,
+    upstream: {
+      status: "catalog_missing", datasets: [],
+      processing: "taipei-gis-analytics activity-sourcing（sports_events）：依主辦公開路線圖、簡章路線圖或文字路名描繪部分賽事路線（routes_latest.geojson）→ mini scripts/preprocess/build-sports-events-public.py。手動更新的快照，尚無排程。",
+      note: "路線為描繪結果，非官方軌跡；只含部分賽事。popup 標示描線依據等級、信心與描線里程對官方里程的差距。",
+    },
+    dataClass: "A",
+    source: { kind: "geojson", sourceId: "sports-event-routes", url: "./sports/sports_event_routes_20261216.geojson" },
+    legend: "sportsEventRoutes",
+    popup: "sportsEventRoute",
+    params: { count: 2, kinds: ["slider", "slider"] },
+    description: "部分運動賽事的路線（依主辦公開路線圖或簡章描繪，非官方軌跡）；滑過或點選場館時，該場館的路線會高亮。",
+    topics: ["運動休閒", "路跑", "馬拉松", "賽事", "路線"],
   },
   // ══════════════════════════════════════════════════════════════
   //  Phase 2 批 2 —— 觀光 Tourism 11 層

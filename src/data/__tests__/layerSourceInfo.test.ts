@@ -58,7 +58,7 @@ const LICENSE_UNSTATED = new Set<string>([
   "mapchallengeDay17DarkSky", "mapchallengeDay17LedShare", "mapchallengeDay19Complaints", "mapchallengeDay19Penalties",
   "mapchallengeDay19Potential", "mapchallengeDay21OsmRoads", "nationalParks", "navNotices", "pbsRoadEventsLive", "phTerrainHillshade",
   "phTerrainRelief", "pollutionPenaltyCritical", "pollutionPenaltyGeneral", "pollutionPenaltyMobile", "popCount", "powerPoles",
-  "ripeAtlasProbes", "satellitesBeidou", "satellitesFrance", "satellitesGaofen", "satellitesGermany", "satellitesIndia",
+  "ripeAtlasProbes", "sportsEventRoutes", "sportsEvents", "satellitesBeidou", "satellitesFrance", "satellitesGaofen", "satellitesGermany", "satellitesIndia",
   "satellitesIsrael", "satellitesItaly", "satellitesJapan", "satellitesJilin", "satellitesKorea", "satellitesRussia", "satellitesShiyan",
   "satellitesTJS", "satellitesTaiwan", "satellitesUSA", "satellitesYaogan", "siteStudyM", "siteStudyMParcels", "siteStudyMPast", "siteStudyMRanges", "taipeiPumb", "transitAccessPlayback", "vnTerrainHillshade",
   "vnTerrainRelief", "youbikeFullness",

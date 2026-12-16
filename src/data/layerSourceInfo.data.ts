@@ -439,6 +439,8 @@ export const LAYER_SOURCE_INFO_DATA: Record<string, LayerSourceInfo> = extensibl
   soilLiquefactionPotential: { org: "經濟部地質調查及礦業管理中心", license: "重利用條款未明示（僅站主研究用，不公開散布）", url: "https://liquefaction.gsmma.gov.tw/cgs/Web/Map.aspx", from: "popup" },
   soundCameraLocations: { org: "彰化縣環境保護局、臺南市政府環境保護局", license: "政府資料開放授權條款第 1 版", url: "https://www.chepb.gov.tw/opendata/", from: "catalog" },
   sportsCenter: { org: "運動部（原教育部體育署）", license: "OGDL-Taiwan-1.0（政府資料開放授權條款 1.0）", from: "catalog" },
+  sportsEventRoutes: { org: { key: "popup.sportsEvent.routeSource" }, from: "popup" },
+  sportsEvents: { org: { key: "popup.sportsEvent.layerSource" }, from: "popup" },
   sportsPark: { org: "運動部（原教育部體育署）", license: "OGDL-Taiwan-1.0（政府資料開放授權條款 1.0）", from: "catalog" },
   sportsPrivate: { org: "運動部（原教育部體育署）", license: "OGDL-Taiwan-1.0（政府資料開放授權條款 1.0）", from: "catalog" },
   sportsPublicOther: { org: "運動部（原教育部體育署）", license: "OGDL-Taiwan-1.0（政府資料開放授權條款 1.0）", from: "catalog" },

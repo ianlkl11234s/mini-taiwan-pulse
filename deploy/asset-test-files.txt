@@ -386,3 +386,5 @@ public/world/fr_odre_departement.pmtiles
 public/world/fr_seismic_zones.pmtiles
 public/world/fr_traffic_counts.pmtiles
 public/world/fr_water_intakes.pmtiles
+public/sports/sports_event_routes_20261216.geojson
+public/sports/sports_event_venues_20261216.geojson

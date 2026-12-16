@@ -90,6 +90,7 @@ import {
   SocioeconomicHost, SpatialEconomyHost, YoubikeHost,
 } from "./hosts/gridHosts";
 import { AnimalAdoptionHost, AnimalShelterPressureHost, AnimalWelfarePointsHost } from "./hosts/animalWelfareHosts";
+import { SportsEventRouteHighlightHost, SportsEventsHost } from "./hosts/sportsEventsHosts";
 
 export interface LayerHookEntry {
   /** hook 名（同名多次呼叫加 `:後綴` 區分）—— 也是 `window.__layerRenderCounts` 的 key */
@@ -126,6 +127,8 @@ export const LAYER_HOOK_REGISTRY: readonly LayerHookEntry[] = slottedList<LayerH
   { id: "useSelectedFeatureHalo", keys: [], Host: SelectedFeatureHaloHost },
   // 台灣圖層延伸 B3：點地政事務所點 → 高亮轄區面（跨 govServiceOffices 與 landOfficeJurisdiction）
   { id: "useLandOfficeHighlight", keys: [], Host: LandOfficeHighlightHost },
+  // 運動賽事：hover／點選場館 → 高亮該場館的賽事路線（跨 sportsEvents 與 sportsEventRoutes）
+  { id: "useSportsEventRouteHighlight", keys: [], Host: SportsEventRouteHighlightHost },
 
   // ── 水資源 / 水利（L784-897）──
   { id: "useReservoirStatusLayer", keys: ["waterReservoirs"], Host: ReservoirStatusHost },
@@ -392,6 +395,8 @@ export const LAYER_HOOK_REGISTRY: readonly LayerHookEntry[] = slottedList<LayerH
   { id: "useAnimalAdoptionLayer", keys: ["animalAdoption"], Host: AnimalAdoptionHost },
   { id: "useAnimalShelterPressureLayer", keys: ["animalShelterPressure"], Host: AnimalShelterPressureHost },
   { id: "useAnimalWelfarePointsLayer", keys: ["animalWelfarePoints"], Host: AnimalWelfarePointsHost },
+  // 運動賽事場館（公開靜態檔；依篩選逐館重算場數後 setData）
+  { id: "useSportsEventsLayer", keys: ["sportsEvents"], Host: SportsEventsHost },
   // 政治：2026 選舉活動（owner-only RPC；時間軸只改資料的 _past，不改 paint）
   { id: "useElectionEventsLayer", keys: ["electionEvents2026"], Host: ElectionEventsHost },
   // 設施研究 M 四層（站主限定，owner-data 私人檔；同一支 hook，各讀自己的檔）
