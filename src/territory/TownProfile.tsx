@@ -1,21 +1,21 @@
 /**
- * 鄉鎮檔案：地圖內展開的大面板（桌機停靠在右側欄、手機放進底部面板）＋六角格切換與圖例。
+ * 鄉鎮檔案：地圖內展開的大面板（桌機停靠在左側欄、手機放進底部面板）＋六角格切換與圖例。
  * 本檔整支由 App 以 React.lazy 載入（第一次開檔案才下載程式與 town_profiles），不增加首屏。
- * 內容照站主核可的示意：標題、一句定位句、六軸雷達與前三／後三、六段（每項數字＋位置橫條＋名次）、相似鄉鎮、收合的資料來源。
+ * 內容照站主核可的示意：標題、一句定位句、六軸雷達與前三／後三、十一段（每項數字＋位置橫條＋名次）、相似鄉鎮、收合的資料來源。
  * 文字全是三語 i18n 模板加數字（townProfileModel.ts），這裡只排版。
  */
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import type { Map as MapboxMap } from "mapbox-gl";
-import { ArrowLeft, ChevronRight, Star } from "lucide-react";
+import { ArrowLeft, ChevronRight, Hexagon, Star } from "lucide-react";
 import { DARK_FEATURE, FeatureThemeProvider, LIGHT_FEATURE, useFeatureTheme } from "../components/featureInfo/featureTheme";
-import { DARK_LEGEND, LIGHT_LEGEND, LegendRow, LegendThemeCtx, SwatchHatch, SwatchSquare } from "../components/legend/legendKit";
-import { COLORS, FONT_CJK, FONT_DATA, FONT_SIZE, FONT_WEIGHT, LIGHT, RADIUS, SPACING, SURFACE } from "../styles/designTokens";
+import { DARK_LEGEND, LIGHT_LEGEND, LegendFillOpacityCtx, LegendRow, LegendThemeCtx, SwatchHatch, SwatchSquare } from "../components/legend/legendKit";
+import { BORDER, COLORS, ELEVATION, FONT_CJK, FONT_DATA, FONT_SIZE, FONT_WEIGHT, LIGHT, RADIUS, SPACING, SURFACE } from "../styles/designTokens";
 import { useLocale } from "../state/localeStore";
 import { placeName } from "../i18n/placeText";
 import { CardDisclosure, Radar, type RadarAxis } from "./TerritoryCard";
-import { SCORE_KEYS, TRANSIT_LEVEL_KEY, territoryLang } from "./territoryAttributes";
-import { PROFILE_LAYERS, territoryStore, useTerritory, type ProfileLayer } from "./territoryStore";
+import { attrName, attrHint, type TerritoryAttribute, SCORE_KEYS, TRANSIT_LEVEL_KEY, territoryLang } from "./territoryAttributes";
+import { territoryStore, useTerritory, type ProfileLayer } from "./territoryStore";
 import { useTerritoryText, type TerritoryText } from "./territoryText";
 import { useTerritoryModel } from "./useTerritoryAttributes";
 import {
@@ -30,6 +30,9 @@ import { BlockView, VitalSpark } from "./TownProfileCharts";
 import { NoteBody, NoteButton, useNoteToggle } from "./TownProfileNotes";
 import { PROFILE_GROUPS } from "./townProfileSections";
 import { sectionHighlight, townHighlights } from "./townProfileHighlights";
+import { gridAttribute, profilePins, rowLayer, SECTION_MAPS } from "./townProfileThemes";
+import { TerritoryLegend } from "./TerritoryLegend";
+import { SOURCE_LABEL_I18N } from "./sourceLabelTranslations";
 import "./territory.css";
 
 /** 雷達：256 px 寬（兩側各留 70 px 放標籤，英日文最長軸名也放得下）、標籤 11 px */
@@ -88,8 +91,8 @@ function useProfileCtx(data: TownProfilesFile | null): ProfileCtx | null {
 }
 
 // ── 版面小件 ──────────────────────────────────────────────────────
-export function Row({ row, t, defaultOpen, plain, focus }: {
-  row: ProfileRow; t: ReturnType<typeof useFeatureTheme>; defaultOpen?: boolean; plain?: boolean; focus?: boolean;
+export function Row({ row, t, defaultOpen, plain, focus, mapButton }: {
+  row: ProfileRow; t: ReturnType<typeof useFeatureTheme>; defaultOpen?: boolean; plain?: boolean; focus?: boolean; mapButton?: ReactNode;
 }) {
   const T = useTerritoryText();
   const note = useNoteToggle(defaultOpen);
@@ -124,6 +127,7 @@ export function Row({ row, t, defaultOpen, plain, focus }: {
           </div>
         </div>
       )}
+      {mapButton}
       {notes.length > 0 && <NoteBody open={note.open} id={note.id}>{notes.map((n) => <div key={n} className="tp-rownote" style={{ color: t.textDefault }}>{n}</div>)}</NoteBody>}
     </div>
   );
@@ -197,22 +201,68 @@ function HiLo({ heading, rows, t }: { heading: string; rows: ProfileRow[]; t: Re
 }
 
 // ── 六角格切換與圖例 ──────────────────────────────────────────────
-function LayerSwitch({ T, layer, t }: { T: TerritoryText; layer: ProfileLayer; t: { muted: string } }) {
-  const names: Record<ProfileLayer, string> = { pop: T.profileLayerPop, transit: T.profileLayerTransit, hazard: T.profileLayerHazard };
+function profilePaintAttr(list: readonly TerritoryAttribute[], layer: ProfileLayer) {
+  if (layer === "pop" || layer === "transit" || layer === "hazard") {
+    return list.find((a) => a.key === TRANSIT_LEVEL_KEY) ?? fallbackTransitAttr();
+  }
+  return gridAttribute(list, layer);
+}
+
+function MapButton({ layer, list, pinned = false }: { layer: ProfileLayer; list: readonly TerritoryAttribute[]; pinned?: boolean }) {
+  const T = useTerritoryText();
+  const { profileLayer } = useTerritory();
+  const lang = territoryLang(useLocale().active);
+  const attr = gridAttribute(list, layer);
+  const name = layer === "pop" ? T.profileLayerPop : layer === "transit" ? T.profileLayerTransit
+    : layer === "hazard" ? T.profileLayerHazard : attr && attrName(attr, lang);
+  if (!name) return null;
   return (
-    <div role="group" aria-label={T.profileLayersAria} style={{ display: "flex", alignItems: "center", gap: SPACING.sm, flexWrap: "wrap" }}>
-      <span style={{ fontSize: FONT_SIZE.sm, color: t.muted, whiteSpace: "nowrap" }}>{T.profileLayersLabel}</span>
-      {PROFILE_LAYERS.map((k) => (
-        <button key={k} type="button" data-tp={`layer-${k}`} className="territory-btn tp-layer" aria-pressed={k === layer} onClick={() => territoryStore.setProfileLayer(k)}>{names[k]}</button>
-      ))}
+    <button type="button" className={`territory-btn tp-layer${pinned ? "" : " tp-map-choice"}`}
+      data-tp={`${pinned ? "layer" : "detail-map"}-${layer}`} aria-label={T.profileMapAction(name)}
+      aria-pressed={profileLayer === layer} onClick={(event) => {
+        territoryStore.setProfileLayer(layer);
+        if (!pinned) event.currentTarget.closest(".tp-sheet")?.scrollIntoView({ block: "start" });
+      }}>
+      {!pinned && <Hexagon size={12} aria-hidden />}{name}
+    </button>
+  );
+}
+
+function LayerSwitch({ list }: { list: readonly TerritoryAttribute[] }) {
+  const T = useTerritoryText();
+  const { profilePins: pins } = useTerritory();
+  if (!pins.length) return null;
+  return (
+    <div role="group" aria-label={T.profileLayersAria} className="tp-map-choices">
+      <span>{T.profileFocus} · {T.profileLayersLabel}</span>
+      {pins.map((layer) => <MapButton key={layer} layer={layer} list={list} pinned />)}
     </div>
   );
 }
 
-function HexLegend({ layer, isDark, T, fmt, transitAttr, cellMeters }: { cellMeters: number; layer: ProfileLayer; isDark: boolean; T: TerritoryText; fmt: (n: number) => string; transitAttr: ReturnType<typeof fallbackTransitAttr> }) {
-  const c = useMemo(() => hexColors(isDark, transitAttr), [isDark, transitAttr]);
-  const scale = c.transit;
+function GridLegend({ attr, isDark }: { attr: TerritoryAttribute; isDark: boolean }) {
+  const lang = territoryLang(useLocale().active);
+  const T = useTerritoryText();
+  const source = attr.source_label;
+  const label = source && (lang === "zh-TW" ? source : SOURCE_LABEL_I18N[source]?.[lang]);
+  const hint = attrHint(attr, 8, lang);
+  return (
+    <LegendThemeCtx.Provider value={isDark ? DARK_LEGEND : LIGHT_LEGEND}>
+      <LegendFillOpacityCtx.Provider value={0.85}>
+        <div className="tp-grid-legend" data-grid={attr.key}>
+          <TerritoryLegend attr={{ ...attr, label: attrName(attr, lang) }} isDark={isDark} level={8} fixed cardOpen />
+          {(label || hint) && <details key={attr.key}><summary>{T.stateExplain}</summary>{label && <div>{label}</div>}{hint}</details>}
+        </div>
+      </LegendFillOpacityCtx.Provider>
+    </LegendThemeCtx.Provider>
+  );
+}
+
+function HexLegend({ layer, isDark, T, fmt, paintAttr, cellMeters }: { cellMeters: number; layer: ProfileLayer; isDark: boolean; T: TerritoryText; fmt: (n: number) => string; paintAttr: ReturnType<typeof fallbackTransitAttr> }) {
+  const c = useMemo(() => hexColors(isDark, paintAttr), [isDark, paintAttr]);
+  const scale = c.scale;
   const popLabels = [`${fmt(POP_BREAKS[0])}–${fmt(POP_BREAKS[1] - 1)}`, `${fmt(POP_BREAKS[1])}–${fmt(POP_BREAKS[2] - 1)}`, `${fmt(POP_BREAKS[2])}–${fmt(POP_BREAKS[3] - 1)}`, `${fmt(POP_BREAKS[3])}–${fmt(POP_BREAKS[4] - 1)}`, `${fmt(POP_BREAKS[4])}+`];
+  if (layer !== "pop" && layer !== "transit" && layer !== "hazard") return <GridLegend attr={paintAttr} isDark={isDark} />;
   const title = layer === "pop" ? T.profileLegendPopTitle : layer === "transit" ? T.profileLegendTransitTitle : T.profileLegendHazardTitle;
   return (
     <LegendThemeCtx.Provider value={isDark ? DARK_LEGEND : LIGHT_LEGEND}>
@@ -249,7 +299,7 @@ export default function TownProfileMap({ mapRef, styleId, isDark, isMobile }: { 
   const vp = useViewport();
   const data = state.status === "ready" ? state.data : null;
   const town = data ? profileOf(data, profileCode) : null;
-  const transitAttr = useMemo(() => list.find((a) => a.key === TRANSIT_LEVEL_KEY) ?? null, [list]);
+  const paintAttr = useMemo(() => profilePaintAttr(list, profileLayer), [list, profileLayer]);
   const bbox = town?.bbox ?? null;
 
   // 切換列實際大小（鏡頭留白用）
@@ -275,17 +325,17 @@ export default function TownProfileMap({ mapRef, styleId, isDark, isMobile }: { 
   const barStyle: CSSProperties = { left: LEFT_DOCK_X + PROFILE_WIDTH + 12, top: barTop(vp.w) };
   return (
     <>
-      {bbox && profileCode && <HexEffects mapRef={mapRef} styleId={styleId} code={profileCode} bbox={bbox} layer={profileLayer} isDark={isDark} transitAttr={transitAttr} padding={padding} />}
+      {bbox && profileCode && paintAttr && <HexEffects mapRef={mapRef} styleId={styleId} code={profileCode} bbox={bbox} layer={profileLayer} isDark={isDark} paintAttr={paintAttr} padding={padding} />}
       {hasBar && createPortal(
-        <div ref={barRef} className="tp-mapbar" style={{ ...barStyle, background: isDark ? SURFACE.strong : LIGHT.surfacePanel, borderColor: isDark ? COLORS.borderMid ?? "rgba(255,255,255,0.18)" : LIGHT.border, color: isDark ? COLORS.textStrong : LIGHT.textStrong }}>
-          <LayerSwitch T={T} layer={profileLayer} t={{ muted: isDark ? COLORS.textMuted : LIGHT.textMuted }} />
-          <HexLegend cellMeters={cellMetersOf(profileLayer)} layer={profileLayer} isDark={isDark} T={T} fmt={(n) => i18n.formatNumber(n, { maximumFractionDigits: 0 })} transitAttr={transitAttr ?? fallbackTransitAttr()} />
+        <div ref={barRef} className={`tp-mapbar${isDark ? "" : " tp-light"}`} style={{ ...barStyle, background: isDark ? SURFACE.strong : LIGHT.surfacePanel, borderColor: isDark ? BORDER.panel : LIGHT.border, color: isDark ? COLORS.textStrong : LIGHT.textStrong }}>
+          <LayerSwitch list={list} />
+          {paintAttr && <HexLegend cellMeters={cellMetersOf(profileLayer)} layer={profileLayer} isDark={isDark} T={T} fmt={(n) => i18n.formatNumber(n, { maximumFractionDigits: 0 })} paintAttr={paintAttr} />}
         </div>, document.body)}
     </>
   );
 }
 
-function HexEffects(props: { mapRef: React.RefObject<MapboxMap | null>; styleId: string; code: string; bbox: [number, number, number, number]; layer: ProfileLayer; isDark: boolean; transitAttr: ReturnType<typeof fallbackTransitAttr> | null; padding: CameraPadding }) {
+function HexEffects(props: { mapRef: React.RefObject<MapboxMap | null>; styleId: string; code: string; bbox: [number, number, number, number]; layer: ProfileLayer; isDark: boolean; paintAttr: TerritoryAttribute; padding: CameraPadding }) {
   useTownProfileHexLayer(props.mapRef, props.styleId, props);
   return null;
 }
@@ -304,7 +354,7 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
   const bodyRef = useRef<HTMLDivElement>(null);
   const headRef = useRef<HTMLHeadingElement>(null);
   const close = useCallback(() => territoryStore.closeProfile(), []);
-  const transitAttr = useMemo(() => list.find((a) => a.key === TRANSIT_LEVEL_KEY) ?? fallbackTransitAttr(), [list]);
+  const paintAttr = useMemo(() => profilePaintAttr(list, profileLayer), [list, profileLayer]);
   // Esc 回到地方輪廓；開啟時把焦點移到標題，鍵盤與讀屏使用者直接進到檔案
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape" && !e.defaultPrevented) { e.preventDefault(); close(); } };
@@ -333,6 +383,12 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
       cols: (["reg_pop", "old", "bed", "bus", "st_pir_std"] as const).map((id) => shortName(ctx.t, id) ?? id),
     };
   }, [town, ctx, profileCode]);
+
+  useLayoutEffect(() => {
+    if (!profileCode || !model || !list.length) return;
+    const pins = profilePins(model.highlights.map(({ row }) => row.id));
+    territoryStore.setProfilePins(profileCode, pins.filter((key) => key === "pop" || key === "transit" || gridAttribute(list, key)));
+  }, [profileCode, model, list]);
 
   const axes: RadarAxis[] | null = useMemo(() => (town ? SCORE_KEYS.map((key, i) => ({ key, label: T.scoreLabel(key), state: scoreState(town.sc[i] ?? [null, null]) })) : null), [town, T]);
 
@@ -379,9 +435,10 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
   const lang = territoryLang(i18n.active);
   const fmtPing = (v: number) => (lang === "en" ? enMoney(i18n.t, i18n.formatNumber, v, true) : `${fmt1(v)} ${i18n.t("territory.profile.unit.wanPing")}`);
   const fmtMoney = (v: number) => (lang === "en" ? enMoney(i18n.t, i18n.formatNumber, v, false) : `${fmt1(v)} ${i18n.t("territory.profile.unit.wan")}`);
+  const mapButton = (layer?: ProfileLayer) => layer && <MapButton key={layer} list={list} layer={layer} />;
   const rowWithSpark = (r: ProfileRow, focus = false) => (
     <Fragment key={r.id}>
-      <Row row={r} t={palette} plain={plain} focus={focus} />
+      <Row row={r} t={palette} plain={plain} focus={focus} mapButton={mapButton(rowLayer(r.id))} />
       {r.spark && profileCode && <VitalSpark kind={r.spark} last={r.sparkLast} name={r.name} code={profileCode} theme={palette} isDark={isDark} lang={lang} fmtValue={(v) => `${fmt1(v)}‰`} />}
     </Fragment>
   );
@@ -403,6 +460,7 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
             {s.rows.slice(2).map(main)}
           </>
         ) : s.rows.map(main)}
+        {SECTION_MAPS[s.id] && <div className="tp-map-choices"><span>{T.profileRelated}</span>{SECTION_MAPS[s.id]?.map(mapButton)}</div>}
         {s.tables.map(tableView)}
         {s.blocks.map(blockView)}
         {s.more.length + s.moreBlocks.length + s.moreTables.length > 0 && <CardDisclosure label={T.profileMore(s.more.length + s.moreBlocks.length + s.moreTables.length)}>{s.more.map((r) => rowWithSpark(r))}{s.moreTables.map(tableView)}{s.moreBlocks.map(blockView)}</CardDisclosure>}
@@ -438,8 +496,9 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
         className={`territory-profile tp-${variant}${isDark ? "" : " tp-light"}`} aria-label={T.profileAria}
         style={{
           ...box, display: "flex", flexDirection: "column", fontFamily: FONT_CJK, color: palette.textDefault,
-          background: isDark ? SURFACE.solid : LIGHT.surfacePanel, border: `1px solid ${isDark ? "rgba(100, 170, 255, 0.25)" : LIGHT.border}`, borderRadius: RADIUS.xl,
-          backdropFilter: desktop ? "blur(14px)" : undefined,
+          background: isDark ? SURFACE.strong : LIGHT.surfacePanel, border: `1px solid ${isDark ? BORDER.panel : LIGHT.border}`, borderRadius: RADIUS.xl,
+          boxShadow: desktop ? (isDark ? ELEVATION.lg : LIGHT.elevationLg) : undefined,
+          backdropFilter: desktop ? "blur(12px)" : undefined,
         }}
       >
         <header style={{ padding: "10px 16px 10px", borderBottom: `1px solid ${palette.border}`, flexShrink: 0 }}>
@@ -460,8 +519,8 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
         <div ref={bodyRef} className="layer-sidebar-scroll tp-body">
           {!desktop && town && (
             <div style={{ marginBottom: SPACING.lg, display: "flex", flexDirection: "column", gap: SPACING.sm }}>
-              <LayerSwitch T={T} layer={profileLayer} t={{ muted: palette.textMuted }} />
-              <HexLegend cellMeters={cellMetersOf(profileLayer)} layer={profileLayer} isDark={isDark} T={T} fmt={(n) => i18n.formatNumber(n, { maximumFractionDigits: 0 })} transitAttr={transitAttr} />
+              <LayerSwitch list={list} />
+              {paintAttr && <HexLegend cellMeters={cellMetersOf(profileLayer)} layer={profileLayer} isDark={isDark} T={T} fmt={(n) => i18n.formatNumber(n, { maximumFractionDigits: 0 })} paintAttr={paintAttr} />}
             </div>
           )}
           {state.status === "loading" && <div role="status" style={{ fontSize: FONT_SIZE.md, color: palette.textDim }}>{T.profileLoading}</div>}
@@ -483,6 +542,7 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
                     <button type="button" className="territory-btn tp-layer" aria-pressed={plain} onClick={() => setPlain(true)}>{T.profilePlain}</button>
                   </div>
                 </div>
+                <div className="tp-map-guide" style={{ color: palette.textMuted }}>{T.profileMapGuide}</div>
                 {model.highlights.map(({ section, row }) => (
                   <button type="button" className="territory-btn tp-highlight" key={section.id} data-tp={`highlight-${section.id}`} onClick={() => jumpTo(section.id)}>
                     <span><small>{section.heading}</small>{row.name}</span>

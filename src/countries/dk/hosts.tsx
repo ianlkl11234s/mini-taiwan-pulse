@@ -1,7 +1,7 @@
 // 丹麥國家包：hosts.tsx（2026-12-05；比照芬蘭國家包）。
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
 import type { LayerHookEntry } from "../../layers/layerHookRegistry";
-import { DkAccommodationOsmHost, DkAdminBoundariesHost, DkAfforestationHost, DkAirportsHost, DkAnimalCareOsmHost, DkBathingWatersHost, DkBnboHost, DkCareHomesOsmHost, DkChildcareOsmHost, DkCoastalZoneHost, DkCultureOsmHost, DkCycleRoutesOsmHost, DkEarthquakesHost, DkFinancePostOsmHost, DkFireStationsOsmHost, DkFuelStationsOsmHost, DkHealthFacilitiesHost, DkHeatPlanHost, DkHeritageHost, DkIndustrialZonesHost, DkJusticeOsmHost, DkLevelCrossingsHost, DkMarinePlanHost, DkMaritimeZonesHost, DkNatura2000Host, DkOilGasHost, DkParksOsmHost, DkPoliceOsmHost, DkPopulationHost, DkPortsHost, DkPowerPlantsJrcHost, DkProtectedAreasHost, DkRailStationsOsmHost, DkRailStructuresHost, DkRailwaysHost, DkRecyclingOsmHost, DkRiversHost, DkRoadsHost, DkSchoolsHost, DkSportsOsmHost, DkSubstationsHost, DkWasteFacilitiesOsmHost, DkWastewaterPlantsHost, DkWaterSupplyAreasHost, DkWindChargingOsmHost, DkWorshipOsmHost, DkZoningHost } from "./denmarkHosts";
+import { DkAccommodationOsmHost, DkAdminBoundariesHost, DkAfforestationHost, DkAirportsHost, DkAnimalCareOsmHost, DkBathingWatersHost, DkBnboHost, DkCareHomesOsmHost, DkChildcareOsmHost, DkCoastalZoneHost, DkCultureOsmHost, DkCycleRoutesOsmHost, DkEarthquakesHost, DkFinancePostOsmHost, DkFireStationsOsmHost, DkFuelStationsOsmHost, DkHealthFacilitiesHost, DkHeatPlanHost, DkHeritageHost, DkIndustrialZonesHost, DkJusticeOsmHost, DkLevelCrossingsHost, DkMarinePlanHost, DkMaritimeZonesHost, DkNatura2000Host, DkOilGasHost, DkParksOsmHost, DkPoliceOsmHost, DkPopulationHost, DkPortsHost, DkPowerPlantsJrcHost, DkProtectedAreasHost, DkRailStationsOsmHost, DkRailStructuresHost, DkRailwaysHost, DkRecyclingOsmHost, DkRiversHost, DkRoadsHost, DkSchoolsHost, DkSportsOsmHost, DkSubstationsHost, DkWasteFacilitiesOsmHost, DkWastewaterPlantsHost, DkWaterSupplyAreasHost, DkWindChargingOsmHost, DkWorshipOsmHost, DkZoningHost, DkLighthousesHost, DkWindFarmsHost, DkDsoSubstationsHost, DkWaterWellsHost, DkRiverBasinsHost, DkAfforestationSubsidyHost, DkOsmPowerHost, DkOsmWaterWorksHost } from "./denmarkHosts";
 
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("DK", n)。 */
 export const DK_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry[]>> = {
@@ -54,6 +54,15 @@ export const DK_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry
   { id: "useDkAnimalCareOsmLayer", keys: ["dkAnimalCareOsm"], Host: DkAnimalCareOsmHost },
   { id: "useDkRecyclingOsmLayer", keys: ["dkRecyclingOsm"], Host: DkRecyclingOsmHost },
   { id: "useDkWasteFacilitiesOsmLayer", keys: ["dkWasteFacilitiesOsm"], Host: DkWasteFacilitiesOsmHost },
+  // 補洞（2026-12-16）
+  { id: "useDkLighthousesLayer", keys: ["dkLighthouses"], Host: DkLighthousesHost },
+  { id: "useDkWindFarmsLayer", keys: ["dkWindFarms"], Host: DkWindFarmsHost },
+  { id: "useDkDsoSubstationsLayer", keys: ["dkDsoSubstations"], Host: DkDsoSubstationsHost },
+  { id: "useDkWaterWellsLayer", keys: ["dkWaterWells"], Host: DkWaterWellsHost },
+  { id: "useDkRiverBasinsLayer", keys: ["dkRiverBasins"], Host: DkRiverBasinsHost },
+  { id: "useDkAfforestationSubsidyLayer", keys: ["dkAfforestationSubsidy"], Host: DkAfforestationSubsidyHost },
+  { id: "useDkOsmPowerLayer", keys: ["dkOsmPower"], Host: DkOsmPowerHost },
+  { id: "useDkOsmWaterWorksLayer", keys: ["dkOsmWaterWorks"], Host: DkOsmWaterWorksHost },
   ],
   // <codemod:append DK_PACK_HOST_SLOTS>
 };

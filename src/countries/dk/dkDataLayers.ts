@@ -12,6 +12,7 @@ import { PH_CAT_OTHER_ID } from "../../data/intlLayerShared";
 import type { L3, PhCat, PhCatGetter, PhField, PhLayerSpec, PhNote, PhPart } from "../../data/intlLayerShared";
 import type { DkDataKey } from "./keys";
 import type { LayerSourceInfo } from "../../data/layerSourceInfo";
+import { DK_FILL_SPECS } from "./dkFillSpecs";
 
 export type { L3 } from "../../data/intlLayerShared";
 export { pickL3, phText } from "../../data/intlLayerShared";
@@ -772,6 +773,7 @@ export const DK_DATA_SPECS: readonly DkLayerSpec[] = [
     legendNotes: [l3("OSM 廢棄物轉運站與掩埋場 60 處", "OSM waste transfer stations and landfills: 60", "OSM 中継施設・埋立地 60"), OSM_NOTE],
     popupNotes: [NEAREST], sourceOrg: OSM, sourceUrl: OSM_URL, license: ODBL, fetchedAt: DK_FETCHED_AT, opacity: 0.6, loading: loading("廢棄物設施", "waste facilities", "廃棄物施設"),
   },
+  ...DK_FILL_SPECS, // 補洞 8 層（2026-12-16）
 ];
 /** 類別多選選項（zh 標籤；layerParamsSpec 用）。 */
 export const dkCatOptions = (spec: PhLayerSpec<string>): { value: string; label: string }[] =>
@@ -783,6 +785,6 @@ export const DK_SPEC_BY_KEY: Readonly<Record<DkDataKey, DkLayerSpec>> = Object.f
 const st = (t: string | L3) => (typeof t === "string" ? t : { "zh-TW": t.zh, en: t.en, ja: t.ja });
 /** 丹麥各層來源表；sourceInfo.ts 展開進國家包。 */
 export const DK_SOURCE_INFO: Record<string, LayerSourceInfo> = Object.fromEntries(DK_DATA_SPECS.map((sp) => [sp.key, {
-  org: st(sp.sourceOrg), license: st(sp.license), url: sp.sourceUrl, asOf: DK_FETCHED_AT,
+  org: st(sp.sourceOrg), license: st(sp.license), url: sp.sourceUrl, asOf: sp.fetchedAt,
   ...(sp.sourceNotes?.length ? { notes: sp.sourceNotes.map((n) => st(n) as never) } : {}), from: "popup",
 } satisfies LayerSourceInfo]));
