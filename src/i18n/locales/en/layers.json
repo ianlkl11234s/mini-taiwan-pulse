@@ -1510,5 +1510,8 @@
   "layer.operaDistAnnual": "Annual Vegetation Disturbance (NASA OPERA)",
   "layer.operaDistAlert": "Daily Vegetation Disturbance Alert (NASA OPERA)",
   "layer.operaDistEvents": "Vegetation Disturbance Events (NASA OPERA)",
-  "layer.operaDistQuake": "Hualien 0403 Quake Landslides & Recovery"
+  "layer.operaDistQuake": "Hualien 0403 Quake Landslides & Recovery",
+  "layer.usStateWells": "State Oil & Gas Wells",
+  "layer.usOilGas": "Oil & Gas Infrastructure",
+  "layer.usRenewables": "Wind Turbines & Utility Solar"
 }

@@ -1510,5 +1510,8 @@
   "layer.operaDistAnnual": "年間植生攪乱（NASA OPERA）",
   "layer.operaDistAlert": "日次植生攪乱アラート（NASA OPERA）",
   "layer.operaDistEvents": "台湾全域の植生攪乱イベント（NASA OPERA）",
-  "layer.operaDistQuake": "花蓮 0403 地震の崩壊と回復"
+  "layer.operaDistQuake": "花蓮 0403 地震の崩壊と回復",
+  "layer.usStateWells": "州の石油・ガス井",
+  "layer.usOilGas": "石油・ガス施設とパイプライン",
+  "layer.usRenewables": "風力発電機と大規模太陽光"
 }
