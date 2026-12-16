@@ -121,7 +121,9 @@
  {
   "key": "aisstreamVessels",
   "country": "WORLD",
-  "datasets": []
+  "datasets": [
+   "aisstream_vessels_current"
+  ]
  },
  {
   "key": "allenCoralAtlas",
@@ -1308,7 +1310,9 @@
  {
   "key": "cemsStackLive",
   "country": "TW",
-  "datasets": []
+  "datasets": [
+   "cems_realtime"
+  ]
  },
  {
   "key": "cetaceanStrandings",
@@ -2137,7 +2141,9 @@
  {
   "key": "cwaUvDaily",
   "country": "TW",
-  "datasets": []
+  "datasets": [
+   "uv_index_daily_max"
+  ]
  },
  {
   "key": "cyclingRoutes",
@@ -3113,7 +3119,9 @@
  {
   "key": "erHospital",
   "country": "TW",
-  "datasets": []
+  "datasets": [
+   "er_hospital_realtime"
+  ]
  },
  {
   "key": "etcGantry",
@@ -4904,27 +4912,37 @@
  {
   "key": "gfwDarkVessels",
   "country": "WORLD",
-  "datasets": []
+  "datasets": [
+   "gfw_sar_unmatched_hourly"
+  ]
  },
  {
   "key": "gfwFishingEffort",
   "country": "WORLD",
-  "datasets": []
+  "datasets": [
+   "gfw_fishing_effort_daily"
+  ]
  },
  {
   "key": "gfwHourlyGrid",
   "country": "WORLD",
-  "datasets": []
+  "datasets": [
+   "gfw_hourly_grid"
+  ]
  },
  {
   "key": "gfwHourlyTracks",
   "country": "WORLD",
-  "datasets": []
+  "datasets": [
+   "gfw_hourly_tracks"
+  ]
  },
  {
   "key": "gfwVesselPresence",
   "country": "WORLD",
-  "datasets": []
+  "datasets": [
+   "gfw_vessel_presence_daily"
+  ]
  },
  {
   "key": "gibsNightLights",
@@ -7819,7 +7837,9 @@
  {
   "key": "librarySeats",
   "country": "TW",
-  "datasets": []
+  "datasets": [
+   "tpml_seat"
+  ]
  },
  {
   "key": "lifelineAlerts",
@@ -9811,7 +9831,9 @@
  {
   "key": "nuscGammaRadiation",
   "country": "TW",
-  "datasets": []
+  "datasets": [
+   "radiation_realtime_nusc"
+  ]
  },
  {
   "key": "oceanCurrents",
@@ -19272,7 +19294,9 @@
  {
   "key": "waterEffluentLive",
   "country": "TW",
-  "datasets": []
+  "datasets": [
+   "effluent_auto_monitoring"
+  ]
  },
  {
   "key": "waterFacilities",
