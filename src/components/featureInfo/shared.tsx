@@ -94,8 +94,8 @@ export function Row({ label, field, value, color, mono, title }: { label?: strin
   const shown = popupText(value);
   return (
     <div className="fi-row" style={{ display: "flex", gap: 8, padding: "3px 0", fontSize: FONT_SIZE.base, lineHeight: 1.3 }}>
-      {/* 名稱可換行、最多佔 45%；數值優先保持一行（英文、日文長屬性名不再把主值擠成兩行，TERR-11） */}
-      <span style={{ color: t.textMuted, flex: "0 1 auto", minWidth: 56, maxWidth: "45%", overflowWrap: "anywhere", fontSize: FONT_SIZE.sm }}>{shownLabel}</span>
+      {/* 名稱可換行、最多佔 55%；數值優先保持一行（英文、日文長屬性名不再把主值擠成兩行，TERR-11） */}
+      <span style={{ color: t.textMuted, flex: "0 1 auto", minWidth: 56, maxWidth: "55%", overflowWrap: "anywhere", fontSize: FONT_SIZE.sm }}>{shownLabel}</span>
       <span
         title={title}
         lang={mono ? undefined : shown.lang}
