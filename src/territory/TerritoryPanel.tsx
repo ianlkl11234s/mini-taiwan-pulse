@@ -7,7 +7,7 @@
  */
 import { useMemo, useState, type ReactNode } from "react";
 import {
-  Mountain, Trees, Users, Factory, Coins, Store, TrainFront, Siren, TriangleAlert, Landmark, Gauge, Hexagon, ChevronRight, type LucideIcon,
+  Mountain, Trees, Users, Factory, Coins, Store, TrainFront, Siren, TriangleAlert, Landmark, Gauge, Hexagon, Info, ChevronRight, type LucideIcon,
 } from "lucide-react";
 import { PanelHeader } from "../components/sidebar/PanelHeader";
 import { ControlSegmented } from "../components/sidebar/LayerParamControls";
@@ -25,6 +25,7 @@ import {
 import { territoryStore, useTerritory, type GridSize } from "./territoryStore";
 import { useIsMobile } from "../hooks/useIsMobile";
 import { compositionLabel, useTerritoryModel } from "./useTerritoryAttributes";
+import { NoteBody, useNoteToggle } from "./TownProfileNotes";
 import "./territory.css";
 
 /** 手機版最細只到 res8（500 公尺）：res9 全台 39 萬格對手機記憶體與 GPU 太重 */
@@ -172,7 +173,7 @@ function Divider({ color }: { color: string }) {
   return <div aria-hidden style={{ height: 1, background: color }} />;
 }
 
-/** 細項一列：圓點＋名稱（強度型帶一行說明）＋性質小標＋單位；這一級沒有資料時虛線圓點、灰字，提示寫在 title */
+/** 細項一列：圓點＋名稱（強度型帶一行說明）＋性質小標＋單位；這一級沒有資料時虛線圓點、灰字，說明由獨立按鈕展開 */
 function ItemRow({ attr: a, label, on, level, rankScope, indent = false }: {
   attr: TerritoryAttribute; label: string; on: boolean; level: TerritoryLevel; rankScope: RankScope; indent?: boolean;
 }) {
@@ -188,22 +189,41 @@ function ItemRow({ attr: a, label, on, level, rankScope, indent = false }: {
     zoomIn: T.zoomIn, zoomInOrTown: T.zoomInOrTown, zoomOut: T.zoomOut,
     fixed: T.gridSizeNotAtSize, fixedOrTown: T.gridSizeNotAtSizeOrTown, notAtLevel: T.notAtLevel,
   })[hint];
-  const title = [attrHint(a, level, lang), cov ? T.coverageOnly(cov) : null, reasonText].filter(Boolean).join("\n") || undefined;
+  const note = useNoteToggle();
+  const detail = attrHint(a, level, lang);
+  const brief = T.hazardBrief(a.key);
+  const extra = <>{cov && <div>{T.coverageOnly(cov)}</div>}{detail && <div>{detail}</div>}</>;
   const unit = nature === "raw" ? displayUnit(a, lang) : "";
   return (
-    <button type="button" aria-pressed={on} className="territory-it" data-off={!here}
-      title={title} onClick={() => territoryStore.setActiveKey(on ? null : a.key)} style={indent ? { paddingLeft: 22 } : undefined}>
-      <span className="territory-rd" aria-hidden />
-      <span style={{ flex: 1, minWidth: 0 }}>
-        {label}
-        {nature === "strength" && isScoreKey(a.key) && <span className="territory-sub">{T.scoreBlurb(a.key as ScoreKey, rankScope === "county")}</span>}
-        {reasonText && <span className="territory-sub">{reasonText}</span>}
-      </span>
-      {nature === "composition" && !indent && <span className="territory-tag">{T.compBadge}</span>}
-      {a.kind === "village_value" && typeof level === "number" && <span className="territory-tag">{T.villageValue}</span>}
-      {isTownValue(a) && level !== "town" && here && <span className="territory-tag">{T.townValue}</span>}
-      {unit && <span className="territory-unit">{unit}</span>}
-    </button>
+    <div className="territory-item">
+      <div className="territory-item-line">
+        <button type="button" aria-pressed={on} className="territory-it" data-off={!here}
+          onClick={() => territoryStore.setActiveKey(on ? null : a.key)} style={indent ? { paddingLeft: 22 } : undefined}>
+          <span className="territory-rd" aria-hidden />
+          <span style={{ flex: 1, minWidth: 0 }}>
+            {label}
+            {nature === "strength" && isScoreKey(a.key) && <span className="territory-sub">{T.scoreBlurb(a.key as ScoreKey, rankScope === "county")}</span>}
+            {reasonText && <span className="territory-sub">{reasonText}</span>}
+          </span>
+          {nature === "composition" && !indent && <span className="territory-tag">{T.compBadge}</span>}
+          {a.kind === "village_value" && typeof level === "number" && <span className="territory-tag">{T.villageValue}</span>}
+          {isTownValue(a) && level !== "town" && here && <span className="territory-tag">{T.townValue}</span>}
+          {unit && <span className="territory-unit">{unit}</span>}
+        </button>
+        {(brief || detail || cov) && (
+          <button type="button" className="territory-btn territory-explain" aria-expanded={note.open}
+            aria-label={T.stateExplainAria(label)} aria-controls={note.id} onClick={note.toggle}>
+            <Info size={14} aria-hidden />
+          </button>
+        )}
+      </div>
+      <NoteBody id={note.id} open={note.open}>
+        <div className="territory-item-note">
+          {brief && <div>{brief}</div>}
+          {brief && (cov || detail) ? <details><summary>{T.stateExplain}</summary>{extra}</details> : extra}
+        </div>
+      </NoteBody>
+    </div>
   );
 }
 

@@ -1,5 +1,7 @@
 # Handoff — environment-statistics
 
+> 上游 `taipei-gis-analytics/docs/handoff/environment-statistics-frontend.md`（環境、廢棄物及水資源統計）。
+
 上游：taipei-gis-analytics worktree `env-stats-20261002`，`data/intermediate/regional_statistics/moenv/frontend_recipes.json`（37 layers）與 `data/processed/{environment,waste_management,water_resources}/*/releases/*.json`。之後的 SSOT handoff 為 analytics `docs/handoff/environment-statistics-recipes.json`（本輪接線時尚未產出）。
 
 本 repo：`src/data/environmentStatisticsRecipes.{json,catalog.json,ts}`；呈現設定（分組、toggle 標籤、位置口徑、資料限制、小數位）寫在 generator 的 `PRESENTATION`，數值、期別、來源一律來自交付。

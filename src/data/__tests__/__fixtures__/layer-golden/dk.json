@@ -1,5 +1,5 @@
 {
-  "count": 47,
+  "count": 55,
   "gisLayers": {
     "dkAccommodationOsm": {
       "layers": [
@@ -21,6 +21,12 @@
         "dk-afforestation-fill"
       ],
       "type": "dkAfforestation"
+    },
+    "dkAfforestationSubsidy": {
+      "layers": [
+        "dk-afforestation-subsidy-fill"
+      ],
+      "type": "dkAfforestationSubsidy"
     },
     "dkAirports": {
       "layers": [
@@ -76,6 +82,12 @@
         "dk-cycle-routes-osm-line"
       ],
       "type": "dkCycleRoutesOsm"
+    },
+    "dkDsoSubstations": {
+      "layers": [
+        "dk-dso-substations-circle"
+      ],
+      "type": "dkDsoSubstations"
     },
     "dkEarthquakes": {
       "layers": [
@@ -138,6 +150,12 @@
       ],
       "type": "dkLevelCrossings"
     },
+    "dkLighthouses": {
+      "layers": [
+        "dk-lighthouses-circle"
+      ],
+      "type": "dkLighthouses"
+    },
     "dkMarinePlan": {
       "layers": [
         "dk-marine-plan-fill"
@@ -164,6 +182,18 @@
         "dk-oil-gas-pipelines-line"
       ],
       "type": "dkOilGas"
+    },
+    "dkOsmPower": {
+      "layers": [
+        "dk-osm-power-circle"
+      ],
+      "type": "dkOsmPower"
+    },
+    "dkOsmWaterWorks": {
+      "layers": [
+        "dk-osm-water-works-circle"
+      ],
+      "type": "dkOsmWaterWorks"
     },
     "dkParksOsm": {
       "layers": [
@@ -228,6 +258,12 @@
       ],
       "type": "dkRecyclingOsm"
     },
+    "dkRiverBasins": {
+      "layers": [
+        "dk-river-basins-fill"
+      ],
+      "type": "dkRiverBasins"
+    },
     "dkRivers": {
       "layers": [
         "dk-rivers-line"
@@ -277,12 +313,24 @@
       ],
       "type": "dkWaterSupplyAreas"
     },
+    "dkWaterWells": {
+      "layers": [
+        "dk-water-wells-circle"
+      ],
+      "type": "dkWaterWells"
+    },
     "dkWindChargingOsm": {
       "layers": [
         "dk-wind-charging-osm-charging-circle",
         "dk-wind-charging-osm-wind-circle"
       ],
       "type": "dkWindChargingOsm"
+    },
+    "dkWindFarms": {
+      "layers": [
+        "dk-wind-farms-circle"
+      ],
+      "type": "dkWindFarms"
     },
     "dkWorshipOsm": {
       "layers": [
@@ -404,6 +452,45 @@
         "step": 0.05,
         "value": 0.55,
         "valueText": "0.55"
+      }
+    ],
+    "dkAfforestationSubsidy": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "已設置（43）",
+            "value": "established"
+          },
+          {
+            "label": "設置承諾已發（307）",
+            "value": "committed"
+          },
+          {
+            "label": "申請中（216）",
+            "value": "applied"
+          },
+          {
+            "label": "公聽中（8）",
+            "value": "consultation"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "established",
+          "committed",
+          "applied",
+          "consultation"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
       }
     ],
     "dkAirports": [
@@ -759,6 +846,54 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
+      }
+    ],
+    "dkDsoSubstations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "最高電壓 ≥132 kV（87）",
+            "value": "kv_high"
+          },
+          {
+            "label": "最高電壓 50–60 kV（842）",
+            "value": "kv_mid"
+          },
+          {
+            "label": "最高電壓 ≤30 kV（4）",
+            "value": "kv_low"
+          },
+          {
+            "label": "電壓未填",
+            "value": "nodata"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "kv_high",
+          "kv_mid",
+          "kv_low",
+          "nodata"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "dkEarthquakes": [
@@ -1143,6 +1278,44 @@
         "valueText": "1.0"
       }
     ],
+    "dkLighthouses": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "海岸線內（112）",
+            "value": "land"
+          },
+          {
+            "label": "海上或離岸（119）",
+            "value": "sea"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "land",
+          "sea"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "dkMarinePlan": [
       {
         "label": "類別",
@@ -1312,6 +1485,107 @@
         "step": 0.05,
         "value": 0.6,
         "valueText": "0.60"
+      }
+    ],
+    "dkOsmPower": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "光電（305）",
+            "value": "solar"
+          },
+          {
+            "label": "燃氣、燃油、燃煤（212）",
+            "value": "fossil"
+          },
+          {
+            "label": "生質、沼氣、廢棄物（111）",
+            "value": "bio"
+          },
+          {
+            "label": "水力（22）",
+            "value": "hydro"
+          },
+          {
+            "label": "電池儲能（18）",
+            "value": "storage"
+          },
+          {
+            "label": "其他來源（39）",
+            "value": "other"
+          },
+          {
+            "label": "未標註能源（58）",
+            "value": "nodata"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "solar",
+          "fossil",
+          "bio",
+          "hydro",
+          "storage",
+          "other",
+          "nodata"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "dkOsmWaterWorks": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "水廠（182）",
+            "value": "water_works"
+          },
+          {
+            "label": "水塔（142）",
+            "value": "water_tower"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "water_works",
+          "water_tower"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "dkParksOsm": [
@@ -1716,6 +1990,45 @@
         "valueText": "1.0"
       }
     ],
+    "dkRiverBasins": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "DK1 日德蘭與菲英",
+            "value": "DK1"
+          },
+          {
+            "label": "DK2 西蘭",
+            "value": "DK2"
+          },
+          {
+            "label": "DK3 博恩霍爾姆",
+            "value": "DK3"
+          },
+          {
+            "label": "DK4 國際流域區",
+            "value": "DK4"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "DK1",
+          "DK2",
+          "DK3",
+          "DK4"
+        ]
+      },
+      {
+        "label": "透明度 0.40",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.4,
+        "valueText": "0.40"
+      }
+    ],
     "dkRivers": [
       {
         "label": "類別",
@@ -2022,6 +2335,49 @@
         "valueText": "0.50"
       }
     ],
+    "dkWaterWells": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "取水井（5,284）",
+            "value": "supply"
+          },
+          {
+            "label": "監測、水位觀測井（140）",
+            "value": "monitoring"
+          },
+          {
+            "label": "其他或用途未填（428）",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "supply",
+          "monitoring",
+          "other"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "dkWindChargingOsm": [
       {
         "label": "類別",
@@ -2054,6 +2410,49 @@
         "step": 0.05,
         "value": 0.8,
         "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "dkWindFarms": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "運轉中（2）",
+            "value": "production"
+          },
+          {
+            "label": "規劃中（38）",
+            "value": "planned"
+          },
+          {
+            "label": "已拆除（1）",
+            "value": "dismantled"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "production",
+          "planned",
+          "dismantled"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
       },
       {
         "label": "大小 1.0",

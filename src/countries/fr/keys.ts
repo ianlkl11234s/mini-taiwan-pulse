@@ -39,6 +39,17 @@ export const FR_DATA_KEYS = [
   "frJustice",
   "frMuseums",
   "frCemeteries",
+  // 補洞（2026-12-16，規格在 frFillSpecs.ts）
+  "frTrafficCounts",
+  "frLibraries",
+  "frCultureVenues",
+  "frHeritage",
+  "frHigherEd",
+  "frSocialCare",
+  "frGroundwaterStations",
+  "frWaterIntakes",
+  "frSeismicZones",
+  "frPowerCapacity",
 ] as const;
 export type FrDataKey = (typeof FR_DATA_KEYS)[number];
 

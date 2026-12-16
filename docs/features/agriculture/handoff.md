@@ -1,6 +1,6 @@
 # Handoff — agriculture（下游視角）
 
-> **上游 SSOT**：`../../../taipei-gis-analytics/docs/handoff/agriculture.md`（尚未建，待補）
+> **上游 SSOT**：`../../../taipei-gis-analytics/docs/handoff/agriculture.md`
 > 上游現有 handoff doc（Phase 3 用）：`taipei-gis-analytics/docs/topic-research/agriculture/FRONTEND_HANDOFF.md`
 >
 > 本檔只放前端接線簡表。契約細節看上游。
@@ -65,12 +65,11 @@
 
 ## 已知不對稱
 
-- 上游尚未建 `docs/handoff/agriculture.md`（現在用的是 `docs/topic-research/agriculture/FRONTEND_HANDOFF.md`）— 下次同步時要建 SSOT
+- 已有上游契約（analytics eda0a8ff2）；同步前核對欄位與現行產物，文件存在不代表上線。
 - 農企業 3 層前端資產 eager 載入 34MB，上游未 trim；共識是「瘦身要在上游做，不要前端偷偷分叉 artifact」
 - 農企業 3 層都指向同 Supabase table `spatial.agri_business_registrations`，但 Supabase 匯入尚未做（前端目前吃 geojson 靜態檔）
 - 農企業 3 層是否已 commit / push、Phase 3 Batch 1 三 commit 是否 push — memory 未講清楚
 
 ## TBD
 
-- 上游 handoff SSOT `docs/handoff/agriculture.md` 何時建
 - Supabase table `spatial.agri_business_registrations` 上線後前端要不要改吃 RPC（現在直接吃 geojson）

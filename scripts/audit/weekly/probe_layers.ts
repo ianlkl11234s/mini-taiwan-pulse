@@ -343,16 +343,17 @@ async function main() {
   let assetResults: AssetCheckResult[] = [];
   try {
     assetResults = await pMap(checkUrlList, HEAD_CONCURRENCY, async (assetPath) => {
-      const prodUrl = `${PROD_BASE}/${assetPath}`;
+      const external = /^https?:\/\//i.test(assetPath);
+      const prodUrl = external ? assetPath : `${PROD_BASE}/${assetPath.replace(/^\/+/, "")}`;
       const { status, contentLength, error } = await headWithRetry(prodUrl);
 
       const localFull = path.join(PUBLIC_DIR, assetPath);
-      const localExists = existsSync(localFull);
+      const localExists = !external && existsSync(localFull);
       const localSize = localExists ? statSync(localFull).size : null;
-      const localGitIgnored = !localExists ? isGitIgnored(path.join("public", assetPath)) : false;
+      const localGitIgnored = !external && !localExists ? isGitIgnored(path.join("public", assetPath)) : false;
 
       let sizeMismatch = false;
-      if (status === 200) {
+      if (!external && status === 200) {
         if (localExists && contentLength != null) {
           sizeMismatch = localSize !== contentLength;
         } else if (!localExists && !localGitIgnored) {
@@ -370,7 +371,9 @@ async function main() {
   const assets404 = assetResults.filter((r) => r.status !== 200);
   const assetsSizeMismatch = assetResults.filter((r) => r.status === 200 && r.sizeMismatch);
 
-  if (assets404.length > 0) {
+  if (assetResults.length !== checkUrlList.length) {
+    errors.push({ step: "A3_A4", message: "資產檢查未完成" });
+  } else if (assets404.length > 0) {
     findings.push({
       id: "A3",
       level: "red",
@@ -391,7 +394,10 @@ async function main() {
     });
   }
 
-  if (assetsSizeMismatch.length > 0) {
+  const comparable = assetResults.filter(r => r.status === 200 && r.localExists && r.contentLength != null);
+  if (!comparable.length && !assetsSizeMismatch.length) {
+    findings.push({ id: "A4", level: "yellow", title: "沒有可比較的本地資產", detail: "不判為同步", evidence: "可比較檔案數 0" });
+  } else if (assetsSizeMismatch.length > 0) {
     findings.push({
       id: "A4",
       level: "yellow",
@@ -411,7 +417,7 @@ async function main() {
     findings.push({
       id: "A4",
       level: "green",
-      title: "本機與線上同步：無落差",
+      title: `可比對的 ${comparable.length} 個本地檔案大小一致`,
       detail: "所有可比對的資產本機／線上 size 一致",
       evidence: "",
     });
@@ -468,7 +474,7 @@ async function main() {
   const output = {
     collector: "layers",
     collected_at: new Date().toISOString(),
-    ok: true,
+    ok: assetResults.length === checkUrlList.length,
     duration_sec: Math.round(durationSec * 10) / 10,
     metrics: {
       layer_count: layerCount,

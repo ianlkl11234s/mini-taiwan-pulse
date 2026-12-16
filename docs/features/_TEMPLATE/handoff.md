@@ -4,6 +4,8 @@
 >
 > 本檔只放**前端接線的簡表 + 上游約定的差異點**。契約細節不重複寫，只反向引用。
 
+若 analytics 正本有 `-frontend.md` 後綴，引用原檔。純前端填 N/A 與原因；若使用平台 migration 或 catalog，直接註明真實路徑。交接資料版本、首次缺口、下一步與驗收指標見 [交付清單](../../../scripts/dev/eval/README.md)。
+
 ## 上游 handoff 摘要
 
 - 產物路徑：<S3 path / RPC 名稱>

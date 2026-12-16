@@ -3,7 +3,7 @@
 #
 # 用法：bash scripts/audit/weekly/run_all.sh [--skip-network] [--only <name>]
 #
-# 六支收集器各自獨立、互不依賴；任何一支失敗都不中斷其他支，
+# 八支收集器各自獨立、互不依賴；任何一支失敗都不中斷其他支，
 # 失敗事實會記進 _all.json 的 failed[]，由 skill 判讀時據實寫進報告（不靜默補勾）。
 #
 # ⚠️ 建議執行時段：週日晚上或週一早上。避開台灣 10:00-20:00 餐期尖峰，
@@ -61,6 +61,15 @@ COLLECTORS=(
   "hygiene|bash|scripts/audit/weekly/check_hygiene.sh|0"
 )
 
+if [ -n "$ONLY" ]; then
+  case " ${COLLECTORS[*]} " in
+    *" $ONLY|"*) ;;
+    *) echo "未知收集器 $ONLY" >&2; exit 2 ;;
+  esac
+fi
+signature() {
+  python3 -c 'import os,sys; p=sys.argv[1]; print((os.stat(p).st_ino,os.stat(p).st_mtime_ns) if os.path.isfile(p) else None)' "$1"
+}
 STARTED_AT="$(date -Iseconds)"
 OK=(); FAILED=(); SKIPPED=()
 
@@ -72,9 +81,10 @@ for entry in "${COLLECTORS[@]}"; do
     echo ",skip  $name (--skip-network)"; SKIPPED+=("$name"); continue
   fi
   if [ ! -f "$script" ]; then
-    echo "skip  $name (腳本不存在: $script)"; SKIPPED+=("$name"); continue
+    echo "FAIL  $name (腳本不存在: $script)"; FAILED+=("$name"); continue
   fi
 
+  before=$(signature "$CACHE_DIR/$name.json") || exit 1
   echo ">>  $name ..."
   t0=$(date +%s)
   # check_docs／probe_layers 會 import THEMES／國家包 → localeStore 的 import.meta.glob，tsx 不支援，改用 vite-node
@@ -87,7 +97,12 @@ for entry in "${COLLECTORS[@]}"; do
   t1=$(date +%s)
 
   if [ $rc -eq 0 ]; then
-    echo "ok   $name ($((t1-t0))s)"; OK+=("$name")
+    after=$(signature "$CACHE_DIR/$name.json") || exit 1
+    if [ "$before" = "$after" ]; then
+      echo "FAIL $name 缺本輪輸出"; FAILED+=("$name")
+    else
+      OK+=("$name")
+    fi
   else
     echo "FAIL $name exit=$rc ($((t1-t0))s)"; FAILED+=("$name")
   fi
@@ -98,13 +113,20 @@ import json, sys, pathlib, datetime
 cache, started = pathlib.Path(sys.argv[1]), sys.argv[2]
 ok, failed, skipped = sys.argv[3].split(), sys.argv[4].split(), sys.argv[5].split()
 collectors = {}
-for name in ok:
+for name in ok.copy():
     f = cache / f"{name}.json"
-    if f.exists():
-        try:
-            collectors[name] = json.loads(f.read_text(encoding="utf-8"))
-        except Exception as e:
-            collectors[name] = {"ok": False, "errors": [f"JSON parse failed: {e}"]}
+    try:
+        value = json.loads(f.read_text(encoding="utf-8"))
+        if not isinstance(value, dict) or not isinstance(value.get("findings"), list) or not all(isinstance(x, dict) for x in value["findings"]):
+            raise ValueError("格式不符")
+    except (OSError, ValueError) as e:
+        value = {"ok": False, "errors": [f"收集結果不可讀: {type(e).__name__}"], "findings": []}
+    collectors[name] = value
+    if value.get("ok") is not True:
+        ok.remove(name)
+        failed.append(name)
+    else:
+        print(f"ok   {name}")
 out = {
     "run_started_at": started,
     "run_finished_at": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
@@ -121,7 +143,6 @@ print(f"findings: RED {tally['red']} / YELLOW {tally['yellow']} / GREEN {tally['
 if failed:
     print(f"!! 失敗的收集器: {', '.join(failed)} -- 報告必須據實記為 blocked，不可當作無異常")
 print(f"-> {cache/'_all.json'}")
+sys.exit(1 if failed else 0)
 PY
-
-if [ ${#FAILED[@]} -gt 0 ]; then exit 1; fi
-exit 0
+exit $?

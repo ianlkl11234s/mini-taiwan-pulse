@@ -135,7 +135,8 @@ describe("R7 顏色解析器", () => {
     // 2026-12-05 +7 法國第 0–6 波：交通事故、充電站、學校、AED、坡地災害、水質測站、墓園（點熱區）
     // 2026-12-09 +1 衛星植被擾動（實驗）全台事件代表點（48 萬點）
     // 2026-12-15 +1 泰國補洞：地方重要濕地點（3.6 萬點）
-    expect(HEATMAP_PALETTE_KEYS).toHaveLength(184);
+    // 2026-12-16 +4 法國補洞：圖書館、文化場所、受保護文化資產、FINESS 社福機構（點熱區）
+    expect(HEATMAP_PALETTE_KEYS).toHaveLength(188);
     for (const key of HEATMAP_PALETTE_KEYS) {
       const spec = getParamsSpec(key)!.find((s) => s.kind === "palette" && s.role === "heatmap")!;
       const theme = layerHeatmapTheme(key);

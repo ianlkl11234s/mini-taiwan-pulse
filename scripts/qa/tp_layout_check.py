@@ -111,7 +111,7 @@ def check_desktop(bbox):
         for j in range(i + 1, len(names)):
             if inter(comps[names[i]], comps[names[j]]): probs.append(f"重疊 {names[i]}×{names[j]}")
     if not m["leftPanelHidden"]: probs.append("左側地方輪廓面板未收起")
-    if len(m["layers"]) != 3: probs.append(f"六角格按鈕數 {len(m['layers'])}")
+    if len(m["layers"]) > 5: probs.append(f"六角格捷徑超過特色數上限 {len(m['layers'])}")
     for l in m["layers"]:
         if not l["hit"]: probs.append(f"按鈕「{l['t']}」點不到")
     bb = bbox_px(bbox)
@@ -167,9 +167,9 @@ def pick_town(name, lng, lat, z, mobile):
 
 def flow_layers(tag, rows_flow):
     for k in ("pop", "transit", "hazard"):
-        click_el(q(f"[data-tp=layer-{k}]"), f"六角格 {k}", pause=2.5)
-        pr = ev("[...document.querySelectorAll('[data-tp^=layer-][aria-pressed=true]')].map(b=>b.dataset.tp).join(',')")
-        rows_flow.append(f"{k}:" + ("OK" if f"layer-{k}" in str(pr) else f"NG({pr})"))
+        click_el(q(f"[data-tp=detail-map-{k}]"), f"六角格 {k}", pause=2.5)
+        pr = ev("[...document.querySelectorAll('[data-tp^=detail-map-][aria-pressed=true]')].map(b=>b.dataset.tp).join(',')")
+        rows_flow.append(f"{k}:" + ("OK" if f"detail-map-{k}" in str(pr) else f"NG({pr})"))
         shot(f"{tag}_{k}")
 
 def main():

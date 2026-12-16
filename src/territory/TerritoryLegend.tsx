@@ -40,7 +40,7 @@ export function TerritoryLegendSection({ isDark }: { isDark: boolean }) {
 }
 
 /** cardOpen：領土卡開著時圖例高度有上限（App 40%），註記縮短（不列涵蓋範圍長句，卡片的未涵蓋狀態已標示），全文才放得下（TERR-4） */
-function TerritoryLegend({ attr, isDark, level, fixed, cardOpen }: { attr: TerritoryAttribute; isDark: boolean; level: TerritoryLevel; fixed: boolean; cardOpen: boolean }) {
+export function TerritoryLegend({ attr, isDark, level, fixed, cardOpen }: { attr: TerritoryAttribute; isDark: boolean; level: TerritoryLevel; fixed: boolean; cardOpen: boolean }) {
   const { formatNumber, active: locale } = useLocale();
   const lang = territoryLang(locale);
   const T = useTerritoryText();

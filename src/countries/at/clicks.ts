@@ -6,6 +6,8 @@ import type { GisLayerEntry } from "../../map/gisClickRegistry";
 export const AT_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry[]>> = {
   1: [
   // 奧地利（2026-12-05，50 層）：點、線在前，面最後（功能區劃面在面群最前、行政界最後；法院／勞動市場區的面蓋全國，不可排在 POI 前）
+  { layers: ["at-culture-state-sbg-circle", "at-culture-state-stmk-circle", "at-culture-state-vbg-circle"], type: "atCultureState" },
+  { layers: ["at-geodetic-tp-circle"], type: "atGeodeticPoints" },
   { layers: ["at-places-circle"], type: "atPlaces" },
   { layers: ["at-wien-transit-stops-circle"], type: "atWienTransitStops" },
   { layers: ["at-transit-stops-osm-rail-circle", "at-transit-stops-osm-tram-circle", "at-transit-stops-osm-bus-circle"], type: "atTransitStopsOsm" },
@@ -55,6 +57,9 @@ export const AT_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   { layers: ["at-ramsar-fill"], type: "atRamsar" },
   { layers: ["at-bannwald-fill"], type: "atBannwald" },
   { layers: ["at-natural-monuments-fill"], type: "atNaturalMonuments" },
+  { layers: ["at-moor-inventory-fill"], type: "atMoorInventory" },
+  { layers: ["at-wlv-lawine-fill", "at-wlv-wildbach-fill"], type: "atWlvCatchments" },
+  { layers: ["at-schutzwald-hint-fill"], type: "atSchutzwaldHint" },
   { layers: ["at-admin-gemeinde-line", "at-admin-wien-bezirk-line", "at-admin-bezirk-line", "at-admin-bundesland-line", "at-admin-country-line", "at-admin-gemeinde-fill"], type: "atAdminBoundaries" },
   ],
   // <codemod:append AT_PACK_CLICK_SLOTS>
