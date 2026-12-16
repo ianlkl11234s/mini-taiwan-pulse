@@ -10,6 +10,7 @@ import {
   GLOBE_TIER_FILL_OPACITY,
   GLOBE_TIER_MIN,
   edgeFlyZoom,
+  mobileCardFlyOffset,
   type GlobeCountry,
 } from "../map/globeOverviewModel";
 import { globeCountryAt } from "../map/globeOverviewLayers";
@@ -83,6 +84,7 @@ function GlobeCountryCard({
   onPick,
   onSwitch,
   onOpenLayer,
+  cardRef,
 }: {
   code: CountryCode;
   current: CountryCode;
@@ -94,6 +96,8 @@ function GlobeCountryCard({
   onPick: (code: CountryCode) => void;
   onSwitch: (code: CountryCode) => void;
   onOpenLayer: (code: CountryCode, key: keyof LayerVisibility, camera?: HighlightCamera) => void;
+  /** 卡片元素（手機轉國家時量高度，讓國家落在卡片上方） */
+  cardRef: RefObject<HTMLElement | null>;
 }) {
   const i18n = useLocale();
   const { t } = i18n;
@@ -107,7 +111,6 @@ function GlobeCountryCard({
   const pinDisabled = !isPinned && pinned.length >= MAX_PINNED;
   const chipColor = isDark ? COLORS.textStrong : LIGHT.textStrong;
   const chipsRef = useRef<HTMLDivElement>(null);
-  const cardRef = useRef<HTMLElement>(null);
   const belowHint = useHintClearance(cardRef, !isMobile);
   // 手機：換國家時把目前那顆 chip 捲進畫面
   useEffect(() => {
@@ -245,10 +248,12 @@ export function GlobeOverview({
   });
   const selectedValid = selected && shown && countries.some((c) => c.code === selected) ? selected : null;
 
-  // 總覽收起或資料 popup 打開：國家卡關閉
+  const cardRef = useRef<HTMLElement>(null);
+
+  // 總覽收起或資料 popup 打開：國家卡關閉。
+  // 手機底部面板展開（hideCard）只是暫時藏起來（render 時擋），不清掉選取：收回面板後同一張卡回來（GLOBE-5）
   useEffect(() => { if (!shown) setSelected(null); }, [shown]);
   useEffect(() => { if (featureInfoOpen) setSelected(null); }, [featureInfoOpen]);
-  useEffect(() => { if (hideCard) setSelected(null); }, [hideCard]);
 
   // 地圖點擊（沒有資料圖層接手時）：點到國家開卡，點空白關卡。
   // 全畫面讀值圖層（風場、海流…）開著時，點擊流程先用 peek 問「點到有資料的國家嗎」，是就走 handler 開卡（§5.47 點擊優先順序）。
@@ -298,7 +303,9 @@ export function GlobeOverview({
 
   const rotateTo = (code: CountryCode) => {
     if (!map) return;
-    map.flyTo({ center: countryDef(code).camera.center, zoom: edgeFlyZoom(map.getZoom()), speed: 1.2 });
+    // 手機：卡片從底部升起蓋住下半部，國家放到卡片上方（中心往上偏卡片高度一半，GLOBE-5）
+    const offset = isMobile ? mobileCardFlyOffset(cardRef.current?.getBoundingClientRect().height ?? 0) : undefined;
+    map.flyTo({ center: countryDef(code).camera.center, zoom: edgeFlyZoom(map.getZoom()), speed: 1.2, ...(offset ? { offset } : {}) });
     setSelected(code);
   };
 
@@ -364,6 +371,7 @@ export function GlobeOverview({
           onPick={rotateTo}
           onSwitch={onSwitchCountry}
           onOpenLayer={onOpenLayer}
+          cardRef={cardRef}
         />
       )}
     </>
