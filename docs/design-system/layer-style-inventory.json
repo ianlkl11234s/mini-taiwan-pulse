@@ -18,19 +18,19 @@
   ]
  },
  "summary": {
-  "layerKeys": 2908,
-  "overlayConfigs": 609,
-  "runtimeSublayers": 1199,
+  "layerKeys": 2910,
+  "overlayConfigs": 611,
+  "runtimeSublayers": 1203,
   "byResolution": {
-   "runtime": 499,
+   "runtime": 501,
    "static-scan": 354,
    "unresolved": 1083,
    "shared-renderer": 972
   },
   "byGeometry": {
-   "point": 691,
+   "point": 692,
    "heatmap": 253,
-   "line": 404,
+   "line": 405,
    "polygon": 1341,
    "raster": 89,
    "label": 63,
@@ -43,10 +43,10 @@
    "有渲染檔但無 paint 字面值": 23,
    "Three.js／WebGL CustomLayer": 11
   },
-  "legendEntries": 2657,
+  "legendEntries": 2659,
   "legendTypes": {
    "square-swatch": 366,
-   "svg-icon": 174,
+   "svg-icon": 175,
    "dot-swatch": 763,
    "gradient+dot-swatch": 94,
    "dot-swatch+hatch(missing)": 3,
@@ -56,7 +56,7 @@
    "hatch(missing)": 3,
    "size+dot-swatch+svg-icon": 2,
    "dot-swatch+square-swatch": 41,
-   "size+dot-swatch": 50,
+   "size+dot-swatch": 51,
    "dot-swatch+svg-icon": 46,
    "text-only": 35,
    "square-swatch+line-swatch+hatch(missing)+svg-icon": 1,
@@ -79,8 +79,8 @@
    "gradient+size+dot-swatch+square-swatch+line-swatch": 1
   },
   "legendResolution": {
-   "ssr": 1642,
-   "static": 1015
+   "ssr": 1643,
+   "static": 1016
   },
   "legendsWithIssues": 171,
   "ironRules": {
@@ -130,7 +130,7 @@
     ],
     "dataDrivenCounted": 47,
     "notSet": 0,
-    "unresolved": 21,
+    "unresolved": 22,
     "decorationExcluded": 200
    },
    "circle-radius@z14": {
@@ -152,11 +152,11 @@
     ],
     "dataDrivenCounted": 47,
     "notSet": 0,
-    "unresolved": 21,
+    "unresolved": 22,
     "decorationExcluded": 200
    },
    "circle-stroke-width@z14": {
-    "n": 441,
+    "n": 442,
     "min": 0,
     "p25": 1,
     "median": 1,
@@ -165,20 +165,20 @@
     "mostCommon": [
      "1×306",
      "1.2×92",
-     "1.4×10",
+     "1.4×11",
      "1.5×5",
      "1.3×4",
      "1.25×3",
      "1.7×3",
      "0.6×2"
     ],
-    "dataDrivenCounted": 38,
+    "dataDrivenCounted": 39,
     "notSet": 0,
     "unresolved": 0,
     "decorationExcluded": 200
    },
    "circle-opacity": {
-    "n": 437,
+    "n": 438,
     "min": 0,
     "p25": 0.75,
     "median": 0.85,
@@ -194,20 +194,20 @@
      "0.54×7",
      "0.95×7"
     ],
-    "dataDrivenCounted": 44,
+    "dataDrivenCounted": 45,
     "notSet": 0,
     "unresolved": 4,
     "decorationExcluded": 200
    },
    "line-width@z10": {
-    "n": 188,
+    "n": 191,
     "min": 0.15,
     "p25": 0.733,
     "median": 1,
     "p75": 1,
-    "max": 3,
+    "max": 12,
     "mostCommon": [
-     "1×71",
+     "1×72",
      "0.5×34",
      "0.733×32",
      "2×11",
@@ -222,17 +222,17 @@
     "decorationExcluded": 31
    },
    "line-width@z14": {
-    "n": 188,
+    "n": 191,
     "min": 0.15,
     "p25": 1,
     "median": 1.2,
-    "p75": 1.8,
-    "max": 5,
+    "p75": 2,
+    "max": 12,
     "mostCommon": [
      "1×53",
      "1.4×33",
      "0.5×28",
-     "2×25",
+     "2×26",
      "3.5×10",
      "1.2×8",
      "0.7×4",
@@ -244,7 +244,7 @@
     "decorationExcluded": 31
    },
    "line-opacity": {
-    "n": 191,
+    "n": 194,
     "min": 0.04,
     "p25": 0.6,
     "median": 0.8,
@@ -253,9 +253,9 @@
     "mostCommon": [
      "0.6×59",
      "0.8×40",
-     "0.85×38",
+     "0.85×39",
+     "1×11",
      "0.65×11",
-     "1×10",
      "0.75×10",
      "0.9×9",
      "0.55×4"
@@ -442,6 +442,8 @@
     "mapchallengeDay23TastePlaces/origin=0"
    ],
    "line-width@z10": [
+    "sportsEventRoutes/focus-wide=12",
+    "sportsEventRoutes/focus-core=4",
     "provincialRoadEmergencyBays/line=3",
     "provincialRoadMonitored/line=3",
     "mapchallengeDay05SeaViewRuns/line=2.5(資料驅動中點)",
@@ -459,10 +461,12 @@
     "policeIsoSubstation/line=0.15"
    ],
    "line-width@z14": [
+    "sportsEventRoutes/focus-wide=12",
     "provincialRoadEmergencyBays/line=5",
     "provincialRoadMonitored/line=5",
     "mapchallengeDay05SeaViewRuns/line=4.25(資料驅動中點)",
     "mapchallengeDay06Coast/line=4.2(資料驅動中點)",
+    "sportsEventRoutes/focus-core=4",
     "railRoutes/line=3.533",
     "bridgeComparisonNewTaipei/line=3.5",
     "countyBoundary/line=3.5",
@@ -543,7 +547,7 @@
    "text-halo-width": []
   },
   "circleStroke": {
-   "隨底圖切換": 437,
+   "隨底圖切換": 438,
    "資料驅動": 2,
    "固定 #c2410c": 1,
    "無描邊（未設或寬 0）": 1
@@ -584,18 +588,18 @@
   ],
   "lineCapJoin": {
    "cap=(預設 butt) join=(預設 miter)": 135,
-   "cap=round join=round": 48,
+   "cap=round join=round": 51,
    "cap=butt join=miter": 6,
    "cap=(預設 butt) join=round": 2
   },
   "themeDiff": {
-   "sublayersWithDiff": 899,
-   "of": 1199,
+   "sublayersWithDiff": 903,
+   "of": 1203,
    "byProperty": {
-    "circle-stroke-color": 437,
-    "circle-stroke-opacity": 341,
+    "circle-stroke-color": 438,
+    "circle-stroke-opacity": 342,
     "circle-color": 274,
-    "line-color": 164,
+    "line-color": 167,
     "fill-opacity": 95,
     "heatmap-color": 83,
     "text-color": 64,
@@ -610,8 +614,8 @@
   },
   "colorEncoding": {
    "circle:categorical": 340,
-   "circle:constant": 271,
-   "line:constant": 151,
+   "circle:constant": 272,
+   "line:constant": 154,
    "heatmap:sequential": 87,
    "fill:categorical": 84,
    "line:categorical": 64,
@@ -2162,6 +2166,8 @@
   {"id":"soilLiquefactionPotential","members":["soilLiquefactionPotential"],"components":["SoilLiquefactionPotentialLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"square-swatch+hatch(missing)","features":{"dot":0,"square":3,"line":0,"dashed":0,"gradient":0,"hatch":1,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["12x10"],"swatchColorCount":3,"paintComparable":false},
   {"id":"soundCameraLocations","members":["soundCameraLocations"],"components":["SoundCameraLocationsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":3,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":3,"paintComparable":true},
   {"id":"spatialEconomy","members":["spatialEconomy"],"components":["H3RampLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"gradient","features":{"dot":0,"square":0,"line":0,"dashed":0,"gradient":1,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchColorCount":5,"paintComparable":false},
+  {"id":"sportsEventRoutes","members":["sportsEventRoutes"],"components":["SportsEventRoutesLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"svg-icon","features":{"dot":0,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":2,"sizeSeries":false},"fontSizes":[9,10],"swatchColorCount":2,"paintComparable":true},
+  {"id":"sportsEvents","members":["sportsEvents"],"components":["SportsEventsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"size+dot-swatch","features":{"dot":2,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":true},"fontSizes":[],"swatchColorCount":0,"paintComparable":true},
   {"id":"sportsSchool","members":["sportsCenter","sportsPark","sportsPrivate","sportsPublicOther","sportsSchool"],"components":["SportsVenueLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"gradient+dot-swatch","features":{"dot":27,"square":0,"line":0,"dashed":0,"gradient":1,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":34,"paintComparable":true,"issues":["圖層主色暗／淡不同，但圖例輸出完全相同"]},
   {"id":"statePropertyTenderListings","members":["statePropertyTenderListings"],"components":["AtlasLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":2,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":2,"paintComparable":true},
   {"id":"stationsMetro","members":["stationsMetro"],"components":["MetroStationsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":16,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":16,"paintComparable":true,"colorsNotInPaint":["#0070c0","#008659","#06b8e6","#0cab2c","#43aa8b","#6db7d0","#8246af","#8cc540","#a4ce4e","#c48c31","#d90023","#e2211c"],"issues":["15/16 個色票不在圖層 paint 中","圖層主色暗／淡不同，但圖例輸出完全相同"]},
@@ -5015,6 +5021,8 @@
   "speedCamera": {"label":"測速照相 Speed Camera","theme":"執法治安 Law & Order","dataClass":"A","color":"#dc2626","legend":"policeStation","legendType":"gradient+size+dot-swatch+square-swatch+line-swatch","popup":"speedCamera","params":{"opacity":{"name":"speedCameraOpacity","default":0.8,"min":0.1,"max":1},"size":{"name":"speedCameraScale","default":1,"min":0.3,"max":3},"controls":3},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":{"min":2.1,"max":4.5},"z14":{"min":3.5,"max":7.5}},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":0.8,"circle-stroke-opacity":0.45},"colors":{"circle-color":{"kind":"categorical","count":4,"lightDiffers":true},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-color","circle-stroke-color","circle-stroke-opacity"]}],"geometry":["point"],"render":["circle"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "speedZoneSegment": {"label":"區間測速 Speed Zone","theme":"執法治安 Law & Order","dataClass":"A","color":"#b91c1c","legend":"policeStation","legendType":"gradient+size+dot-swatch+square-swatch+line-swatch","popup":"speedZoneSegment","params":{"opacity":{"name":"speedZoneSegmentOpacity","default":0.85,"min":0.1,"max":1},"lineWidth":{"name":"speedZoneSegmentWidth","default":1,"min":0.3,"max":5},"controls":2},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"line","type":"line","role":"main","geometry":"line","render":"line","values":{"line-width":{"z10":2,"z14":3.5},"line-opacity":0.85,"line-cap":"round","line-join":"round"},"colors":{"line-color":{"kind":"constant","count":1,"dark":["#e64d44"]}}}],"geometry":["line"],"render":["line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "sportsCenter": {"label":"國民運動中心 Sports Center","theme":"運動休閒 Sports & Leisure","dataClass":"A","color":"#ec407a","legend":"sportsSchool","legendType":"gradient+dot-swatch","popup":"sportsVenue","params":{"opacity":{"name":"sportsCenterOpacity","default":0.85,"min":0.1,"max":1},"size":{"name":"sportsCenterScale","default":0.9,"min":0.3,"max":3},"controls":3},"resolution":"runtime","evidence":[],"sublayers":[{"suffix":"center","type":"circle","role":"main","geometry":"point","render":"circle","minzoom":7,"values":{"circle-radius":{"z10":{"min":2.7,"max":14.4},"z14":{"min":2.7,"max":14.4}},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":{"min":0.298,"max":0.85},"circle-stroke-opacity":{"min":0.238,"max":0.45}},"colors":{"circle-color":{"kind":"categorical","count":28,"lightDiffers":true},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-color","circle-stroke-color","circle-stroke-opacity"]}],"geometry":["point"],"render":["circle"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
+  "sportsEventRoutes": {"label":"賽事路線 Race Routes","theme":"運動休閒 Sports & Leisure","dataClass":"A","color":"#e2e8f0","legend":"sportsEventRoutes","legendType":"svg-icon","popup":"sportsEventRoute","params":{"opacity":{"name":"sportsEventRoutesOpacity","default":0.85,"min":0.1,"max":1},"lineWidth":{"name":"sportsEventRoutesWidth","default":1,"min":0.5,"max":3},"controls":2},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"line","type":"line","role":"main","geometry":"line","render":"line","values":{"line-width":{"z10":1,"z14":2},"line-opacity":0.85,"line-cap":"round","line-join":"round"},"colors":{"line-color":{"kind":"constant","count":1,"dark":["#e2e8f0"],"lightDiffers":true,"light":["#1e293b"]}},"themeDiff":["line-color"]},{"suffix":"focus-wide","type":"line","role":"main","geometry":"line","render":"line","values":{"line-width":{"z10":12,"z14":12},"line-blur":{"z10":6,"z14":6},"line-opacity":0.45,"line-cap":"round","line-join":"round"},"colors":{"line-color":{"kind":"constant","count":1,"dark":["#fde047"],"lightDiffers":true,"light":["#a16207"]}},"themeDiff":["line-color"]},{"suffix":"focus-core","type":"line","role":"main","geometry":"line","render":"line","values":{"line-width":{"z10":4,"z14":4},"line-opacity":1,"line-cap":"round","line-join":"round"},"colors":{"line-color":{"kind":"constant","count":1,"dark":["#fde047"],"lightDiffers":true,"light":["#a16207"]}},"themeDiff":["line-color"]}],"geometry":["line"],"render":["line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
+  "sportsEvents": {"label":"運動賽事場館 Sports Event Venues","theme":"運動休閒 Sports & Leisure","dataClass":"C","color":"#2d82ff","legend":"sportsEvents","legendType":"size+dot-swatch","popup":"sportsEventVenue","params":{"opacity":{"name":"sportsEventsOpacity","default":0.9,"min":0.1,"max":1},"size":{"name":"sportsEventsScale","default":1,"min":0.3,"max":3},"controls":6},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":"unresolved:[\"get\",\"n\"]","z14":"unresolved:[\"get\",\"n\"]"},"circle-stroke-width":{"z10":{"min":1,"max":1.8},"z14":{"min":1,"max":1.8}},"circle-opacity":{"min":0.08,"max":0.85},"circle-stroke-opacity":{"min":0.889,"max":1}},"colors":{"circle-color":{"kind":"constant","count":1,"dark":["#2d82ff"]},"circle-stroke-color":{"kind":"categorical","count":2,"dark":["#2d82ff","#0a0a14"],"lightDiffers":true,"light":["#2d82ff","#ffffff"]}},"themeDiff":["circle-stroke-color","circle-stroke-opacity"]}],"geometry":["point"],"render":["circle"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "sportsPark": {"label":"運動公園/開放空間 Park","theme":"運動休閒 Sports & Leisure","dataClass":"A","color":"#66bb6a","legend":"sportsSchool","legendType":"gradient+dot-swatch","popup":"sportsVenue","params":{"opacity":{"name":"sportsParkOpacity","default":0.8,"min":0.1,"max":1},"size":{"name":"sportsParkScale","default":0.7,"min":0.3,"max":3},"controls":3},"resolution":"runtime","evidence":[],"sublayers":[{"suffix":"park","type":"circle","role":"main","geometry":"point","render":"circle","minzoom":7,"values":{"circle-radius":{"z10":{"min":2.1,"max":11.2},"z14":{"min":2.1,"max":11.2}},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":{"min":0.28,"max":0.8},"circle-stroke-opacity":{"min":0.224,"max":0.45}},"colors":{"circle-color":{"kind":"categorical","count":28,"lightDiffers":true},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-color","circle-stroke-color","circle-stroke-opacity"]}],"geometry":["point"],"render":["circle"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "sportsPrivate": {"label":"民營場館 Private Venues","theme":"運動休閒 Sports & Leisure","dataClass":"A","color":"#ef6c00","legend":"sportsSchool","legendType":"gradient+dot-swatch","popup":"sportsVenue","params":{"opacity":{"name":"sportsPrivateOpacity","default":0.8,"min":0.1,"max":1},"size":{"name":"sportsPrivateScale","default":0.5,"min":0.3,"max":3},"controls":3},"resolution":"runtime","evidence":[],"sublayers":[{"suffix":"private","type":"circle","role":"main","geometry":"point","render":"circle","minzoom":7,"values":{"circle-radius":{"z10":{"min":1.5,"max":8},"z14":{"min":1.5,"max":8}},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":{"min":0.28,"max":0.8},"circle-stroke-opacity":{"min":0.224,"max":0.45}},"colors":{"circle-color":{"kind":"categorical","count":28,"lightDiffers":true},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-color","circle-stroke-color","circle-stroke-opacity"]}],"geometry":["point"],"render":["circle"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "sportsPublicOther": {"label":"其他公共場館 Other Public Venues","theme":"運動休閒 Sports & Leisure","dataClass":"A","color":"#26a69a","legend":"sportsSchool","legendType":"gradient+dot-swatch","popup":"sportsVenue","params":{"opacity":{"name":"sportsPublicOtherOpacity","default":0.8,"min":0.1,"max":1},"size":{"name":"sportsPublicOtherScale","default":0.5,"min":0.3,"max":3},"controls":3},"resolution":"runtime","evidence":[],"sublayers":[{"suffix":"public-other","type":"circle","role":"main","geometry":"point","render":"circle","minzoom":7,"values":{"circle-radius":{"z10":{"min":1.5,"max":8},"z14":{"min":1.5,"max":8}},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":{"min":0.28,"max":0.8},"circle-stroke-opacity":{"min":0.224,"max":0.45}},"colors":{"circle-color":{"kind":"categorical","count":28,"lightDiffers":true},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-color","circle-stroke-color","circle-stroke-opacity"]}],"geometry":["point"],"render":["circle"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
