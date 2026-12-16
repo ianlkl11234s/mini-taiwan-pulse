@@ -1,6 +1,6 @@
 # Handoff — fire-rescue（下游視角）
 
-> **上游 SSOT**：`../../../taipei-gis-analytics/docs/handoff/fire-rescue.md`（尚未建，待補）
+> **上游 SSOT**：`../../../taipei-gis-analytics/docs/handoff/fire-rescue.md`
 >
 > 契約細節看上游，本檔只放前端接線簡表。
 
@@ -52,13 +52,12 @@
 
 ## 已知不對稱
 
-- 上游 `docs/handoff/fire-rescue.md` **尚未建**（memory 只提 `data/processed/fire/` 目錄）
+- 已有上游契約（analytics eda0a8ff2）；同步前核對欄位與現行產物，文件存在不代表上線。
 - `fireEvents` **僅歷史模式**、`fireLatest` **任何模式可見** — 兩者角色分工的完整理由 memory 未記
 - 前端已完成 wire 但 **尚未 commit / push / S3 部署**
 - 分支 `feat/fire-rescue` 從 `feat/water-extensions` 切出，與 agriculture business layers 在同分支上（見 agriculture 段）
 
 ## TBD
 
-- 上游 handoff 何時建 SSOT
 - 等時圈 PMTiles 上游產出腳本路徑（memory 未點名）
 - fireIsochrone 是否已進 sidebar catalog SECTIONS（memory 未提）

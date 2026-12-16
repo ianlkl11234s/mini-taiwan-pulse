@@ -56,6 +56,8 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
+      - name: Exercise skill routes, session hook and handoff fixtures
+        run: npm run check:harness
       - name: Entry docs consistency (PROJECTS ↔ BACKLOG)
         run: npm run check:entry-docs
 

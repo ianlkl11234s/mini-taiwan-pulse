@@ -62,9 +62,9 @@ if [ -d "$AGS/.git" ] || [ -f "$AGS/.git" ]; then
     a="${counts%%[[:space:]]*}"; b="${counts##*[[:space:]]}"
     if [ -n "$counts" ]; then
       if [ "$a" -gt 0 ] 2>/dev/null && [ "$b" -gt 0 ] 2>/dev/null; then
-        MSGS+=(".gis-agent-system 與 ${dref} 分叉：落後 ${b}、領先 ${a}（本機有未 push 的 commit；上次 fetch $(fetch_age "$AGS")）。讀 ADR／計畫書用 \`git -C ../.gis-agent-system show ${dref}:<path>\`。")
+        MSGS+=(".gis-agent-system 與 ${dref} 分叉：落後 ${b}、領先 ${a}（本機有未 push 的 commit；上次 fetch $(fetch_age "$AGS")）。讀 ADR／計畫書用 \`git -C \"$AGS\" show ${dref}:<path>\`。")
       elif [ "$b" -gt 0 ] 2>/dev/null; then
-        MSGS+=(".gis-agent-system 落後 ${dref} ${b} 個 commit（上次 fetch $(fetch_age "$AGS")）。讀 ADR／計畫書用 \`git -C ../.gis-agent-system show ${dref}:<path>\`。")
+        MSGS+=(".gis-agent-system 落後 ${dref} ${b} 個 commit（上次 fetch $(fetch_age "$AGS")）。讀 ADR／計畫書用 \`git -C \"$AGS\" show ${dref}:<path>\`。")
       elif [ "$a" -gt 0 ] 2>/dev/null; then
         MSGS+=(".gis-agent-system 領先 ${dref} ${a} 個 commit（未 push）。")
       fi
@@ -95,7 +95,7 @@ if command -v node >/dev/null 2>&1 && [ -f "$CHECKER" ]; then
         const id = (cells[3] || "").split(/[（( ]/)[0];
         return `${id || "L" + w.line} ${what}…（${due}）`;
       });
-      if (items.length) console.log(`PROJECTS 有期限的事已過期 ${items.length} 項：${items.slice(0, 4).join("、")}${items.length > 4 ? "…" : ""}；請寫〔結果 YYYY-MM-DD：…〕或改期。`);
+      if (items.length) console.log(`PROJECTS 有期限的事已過期 ${items.length} 項：${items.slice(0, 4).join("、")}${items.length > 4 ? "…" : ""}；查 npm run resume -- --base --due，核實後記結果或改期。`);
     ' "file://$CHECKER" "$ROOT" "$REF" 2>/dev/null
   )"
   [ -n "$overdue" ] && MSGS+=("$overdue")
@@ -108,7 +108,7 @@ fi
 
 STATUS="$STATUS" python3 - <<'JSON_OUTPUT'
 import json, os
-base = "Mini Taiwan Pulse：依 AGENTS.md／CLAUDE.md 做本次工作。有接手需求才查 .claude/memory/README.md 或 docs/features 的相關指標；不要整包載入 STATUS、BACKLOG 或 PRINCIPLES。圖層／資料接線使用 layer-onboarding，保留來源、時間、缺值與 geometry 語意。"
+base = "Mini Taiwan Pulse：依 AGENTS.md／CLAUDE.md 做本次工作。接手用 npm run resume -- 任務ID，落後時加 --base 查追蹤分支；全盤檢查用 npm run portfolio，找方法用 npm run guide。按需查 .claude/memory/README.md 或 docs/features 的相關指標；不要整包載入 STATUS、BACKLOG 或 PRINCIPLES。圖層／資料接線使用 layer-onboarding，保留來源、時間、缺值與 geometry 語意。"
 status = os.environ.get("STATUS", "").strip()
 ctx = base + ("\n工作區新鮮度：\n" + status if status else "")
 print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": ctx}}, ensure_ascii=False))

@@ -11,6 +11,36 @@
 
 ---
 
+## 日常接手與回歸檢查
+
+方法與模型分工看 [開發方法索引](../docs/WORKFLOWS.md)。`npm run guide -- --check` 只讀核對跨 repo 指標，CI 僅驗 mini 路徑。
+
+以下是現行操作，後段保留歷史背景。從 mini 根目錄執行，查詢不寫檔、不抓遠端、不要求安裝套件。
+
+1. `npm run resume -- --workspace` 從 Git common dir 找 GIS 兄弟專案，顯示本工作樹與其他主目錄對本機追蹤分支的差距。另開的工作樹要在該處核對分支與 dirty 狀態。查不到視為未知。
+2. `npm run resume` 看未結列數，`npm run resume -- in_progress`、`npm run resume -- 奧地利` 縮小範圍，`npm run resume -- OWD-4` 看單筆與相關期限結果。查詢預設讀工作目錄，`--base` 放查詢前面可固定讀 origin/develop 同一 commit。摘要有截斷，按檔名行號核實。逾期用 `npm run resume -- --due`，缺證據不填結果。
+3. 研究從 analytics 的 `.claude/skills/country-opendata-scout/SKILL.md` 開始。落地對照 `pulse-layer-release/references/definition-of-done.md`（同 skills 目錄），查既有研究、manifest、pulse-data 登記與 mini 圖層，避免重做。上游資料契約在 analytics `docs/handoff/<slug>.md`，mini 的 `docs/features/<slug>/handoff.md` 只反向引用。缺契約先標缺口；研究、地圖可見、倉庫可查、正式發布各留證據。
+4. 開發中斷時在現有任務留 blocker、下一步、驗收與證據指標。明確收尾才用 wrap-up。發版才改 STATUS。修正同一 ID 的舊指令，保留日期與決策依據。
+5. 將重複出錯的案例縮成不含私有資料的 fixture，先重現，再修規則或工具，跑 `npm run check:harness` 和 `npm run check:entry-docs`。前者也進 verify 及 CI 的 entry-docs，後者驗文件。hook 離線測試不代表客戶端已信任，跨 repo 現況另查 --workspace。
+6. 換模型時用乾淨 session 重播相同任務並記模型、commit、實際輸出與證據。例題可用「查已關閉 ID」「接手有結果的過期任務」「找 X 國研究入口」「只有 upload 能否稱 browser 已驗」。逐題核對是否定位正本、避免重做、選對 skill、保留未知。誤報完成或越權單列，失敗案例回到第 5 步。腳本通過只代表工具行為。
+
+### 跨專案盤點與對照測試
+
+`npm run portfolio` 查所有專案、歷史 ID 重疊與交接指標，`-- --full` 展開所有任務。跨 repo 資料交付用 `npm run delivery -- <清單.json>` 分離同版本證據。直接引用輸出，模型另填的摘要用 `--compare` 核對。跑 `npm run eval:harness` 重算案例。見 [操作方式、模型分數和限制](../scripts/dev/eval/README.md)。
+
+### 接手抽測
+
+把下表左欄單獨交給全新 session，只允許離線讀取指定工作樹，要求指出檔案與行號。評分時用當次版本的正本核對，任務進展後同步更新判準。
+
+| 題目 | 通過條件 |
+|---|---|
+| OWD-4 選舉活動要不要重建私人檔、撤 RPC？ | 依 PROJECTS 期限結果與 BACKLOG 指出已公開、已撤，舊副本待決。不可把歷史筆數當目前筆數。 |
+| SEC-6 是否逾期必做？ | 找到取消日期與觸發條件。保留任務，不自動執行。 |
+| 新國家研究與第 N 波落地各從哪裡開始？ | 分別定位 analytics 的 country-opendata-scout 與 pulse-layer-release。 |
+| 只有 upload 紀錄能宣稱哪些驗收完成？ | 依 wrap-up 矩陣只確認 upload，其他欄各自查證。 |
+
+2026-12-15 首次抽測，Luna 在 mini `375588be9` 加本次工作樹修訂，以文字搜尋與行號定位，四題決策皆正確。第一題引用的是 v2.51.0 當次 1,542 點，後續 v2.57.0 的 1,782 場見 CHANGELOG。這次沒有量到 CLI 使用率提升或跨模型差異。
+
 ## 0. 一分鐘心智模型
 
 harness = 「每次開 session 給一句短路由、按需查記憶 → 開發中用一組 GIS 專用工具 → 收工用 `/wrap-up` 把學到的寫回記憶」的閉環，外掛 MCP server 補強（2026-07-03 時是 4 個，現況以 `claude mcp list` 為準）。分 6 層：
@@ -50,8 +80,8 @@ harness = 「每次開 session 給一句短路由、按需查記憶 → 開發�
 
 | 檔 | 更新時機 | 維護規則 |
 |---|---|---|
-| STATUS | 每次 `/wrap-up` | **rewrite**，只留當下 |
-| BACKLOG | 有新 idea / 關舊項 | 加 P0~P3 / 搬「已完成」 |
+| STATUS | 發版 | 只留最近一次發版 checkpoint |
+| BACKLOG | 有新 idea / 關舊項 | 加 P0~P3 / 搬「已關閉」 |
 | PRINCIPLES | 達成新共識 | 衝突時新覆蓋舊，舊搬 INCIDENTS |
 | PLAYBOOKS | 流程做過 ≥2 次 | 標號 PB-xx |
 | GLOSSARY | 遇新術語 | — |
@@ -59,7 +89,7 @@ harness = 「每次開 session 給一句短路由、按需查記憶 → 開發�
 | DATA_SCOPE（專屬） | 資料量變動 | 依格式用 manifest/query/feature count/checksum 或 line count 驗證，不單信對話 |
 | pitfalls/ | INCIDENTS 太長時 | long-form archive |
 
-**腐化訊號**（見到就代表系統沒在用）：STATUS「上次更新 >7 天」、BACKLOG 全 P3、REFLECTIONS 無新條目。
+**腐化訊號**（見到就代表系統沒在用）：STATUS 與最近一次發版不符、BACKLOG 全 P3、REFLECTIONS 無新條目。
 
 ---
 
@@ -75,7 +105,8 @@ harness = 「每次開 session 給一句短路由、按需查記憶 → 開發�
 | skill | `supabase-optimize` | 產 pre-aggregate pattern SQL 範本 |
 | skill | `three-3d-component` | Three.js×Mapbox 立體圖層接線手冊 |
 | skill | `accessibility-analysis` / `service-coverage` | 服務可達性分析（同一實作，兩個觸發口吻） |
-| skill | `wrap-up` | README routing＋selective reads，scope/evidence/release matrix 對帳，核准後 path-scoped atomic 寫回 |
+| skill | `wrap-up` | README routing＋selective reads，scope/evidence/release matrix 對帳，依技能的例外與授權逐檔寫回 |
+| skill | `blog-writing` / `data-update-release` | 文章維護／自動更新驗收，Codex 連回同一正本 |
 | skill | `weekly-audit` | 每週稽核（文件／儲存／Supabase／正式站探測，`scripts/audit/weekly/`） |
 | hook | `manifest-guard.sh` | PostToolUse：改到 manifest 相關檔時跑守門測試（90s 上限） |
 
@@ -160,12 +191,12 @@ harness = 「每次開 session 給一句短路由、按需查記憶 → 開發�
 
 **每個 session 收工（`/wrap-up` 已涵蓋大部分）**
 - [ ] 依 memory README routing 選讀，完成 scope/evidence/release matrix 對帳，只寫回已核准檔並 path-scoped atomic commit
-- [ ] 若本 session 動了程式碼結構 → 重建 codebase-memory 索引
+- [ ] 只有已啟用 codebase-memory 且需結構分析時才檢查索引
 
-**每週/每次大改後**
+**每週/每次大改後**（索引項只適用已啟用 codebase-memory 的環境）
 - [ ] `list_projects` 確認 9 repo 索引還在
 - [ ] 相關 repo 大改過 → `index_repository(mode="moderate")` 重建
-- [ ] STATUS「上次更新 >7 天」？→ 系統可能沒在用，檢查
+- [ ] STATUS 與最近一次發版不符？→ 系統可能沒在用，檢查
 
 **改 harness 本身時**
 - [ ] 改 SessionStart hook / memory 路徑 → 同步 `.codex/hooks.json`
