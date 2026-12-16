@@ -1636,7 +1636,7 @@ frHeritage,受保護文化資產 Protected Heritage,FR,法國,文化,custom,veri
 frHigherEd,高等教育機構 Higher-education Institutions,FR,法國,教育,custom,verified,fr_higher_ed,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"法國高教研究部主要高等教育機構 239 所（含註冊人數）"
 frSocialCare,社福與長照機構 Social-care Facilities (FINESS),FR,法國,社福長照,custom,verified,fr_finess_social,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"法國 FINESS 現行社會與醫療社會領域機構 49,479 處"
 frGroundwaterStations,地下水位站 Groundwater-level Stations,FR,法國,水資源,custom,verified,fr_groundwater_stations,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"法國 Hub'Eau 地下水位站 23,414 站（只有站點與量測期間）"
-frWaterIntakes,取水設施 Water Intakes,FR,法國,水資源,custom,verified,fr_water_intakes,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"法國 Hub'Eau BNPE 取水設施 67,379 處（座標精度公分到公里級者）"
+frWaterIntakes,取水設施 Water Intakes,FR,法國,水資源,custom,verified,fr_water_intakes,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"法國 Hub'Eau BNPE 取水設施 84,056 點（精確位置 67,379＋市鎮中心點 16,677，後者位置只到市鎮）"
 frSeismicZones,地震分區 Seismic Zones,FR,法國,災害,custom,verified,fr_seismic_zones,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"法國市鎮級法定地震分區 1–5 級溶合成 5 組面（Géorisques）"
 frPowerCapacity,發電與儲能容量（依省） Generation & Storage Capacity (by Department),FR,法國,能源,custom,verified,fr_odre_departement,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"法國 ODRÉ 登記簿 143,712 筆依省加總的裝置容量（MW，不等於發電量）"
 gbAdminBoundaries,地方政府區 LAD Local Authority Districts,GB,英國,底圖,custom,verified,gb_admin_lad,,ds_base_map_gb_admin_lad,MULTIPOLYGON+POLYGON,2026-10-29,unknown,yes,spatial,warehouse,warehouse,official,,,,,,英國四地地方政府區界（ONS LAD May 2026，361 區）

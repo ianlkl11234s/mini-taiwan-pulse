@@ -9469,8 +9469,8 @@
   },
   {
    "path": "public/world/fr_water_intakes.pmtiles",
-   "bytes": 16855745,
-   "sha256": "213b685808c3d7ece5740f188d3565f7076a071e16cbb31b112a2521b5c529a1",
+   "bytes": 22353325,
+   "sha256": "5ec8009d506fc008ee806dcd5b2c31100dd4cb2d0959940e80c746e7212a07ba",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/fr_water_intakes.pmtiles"
   },

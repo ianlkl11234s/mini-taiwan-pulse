@@ -264,7 +264,8 @@
     },
     "frWaterIntakes": {
       "layers": [
-        "fr-water-intakes-circle"
+        "fr-water-intakes-circle",
+        "fr-water-intakes-center-circle"
       ],
       "type": "frWaterIntakes"
     },
@@ -3078,101 +3079,29 @@
         "label": "類別",
         "options": [
           {
-            "label": "地下水取水（井、泉）",
+            "label": "精確位置：地下水取水（井、泉）",
             "value": "groundwater"
           },
           {
-            "label": "地表水取水（河川、湖泊、水庫）",
+            "label": "精確位置：地表水取水（河川、湖泊、水庫）",
             "value": "surface"
           },
           {
-            "label": "海岸取水（僅 6 處）",
+            "label": "精確位置：海岸取水（僅 6 處）",
             "value": "coastal"
+          },
+          {
+            "label": "市鎮中心點（空心）：位置只到市鎮，非實際位置",
+            "value": "center"
           }
         ],
         "type": "multiSelect",
         "value": [
           "groundwater",
           "surface",
-          "coastal"
+          "coastal",
+          "center"
         ]
-      },
-      {
-        "defaultValue": "viridis",
-        "label": "熱區顏色",
-        "options": [
-          {
-            "label": "岩漿",
-            "value": "magma"
-          },
-          {
-            "label": "翠綠",
-            "value": "viridis"
-          },
-          {
-            "label": "黃橙褐",
-            "value": "YlOrBr"
-          },
-          {
-            "label": "紫藍綠",
-            "value": "PuBuGn"
-          },
-          {
-            "label": "酒紅",
-            "value": "Burg"
-          },
-          {
-            "label": "流速",
-            "value": "speed"
-          },
-          {
-            "label": "巴特洛",
-            "value": "batlow"
-          },
-          {
-            "label": "藍紫",
-            "value": "BuPu"
-          },
-          {
-            "label": "畢爾包",
-            "value": "bilbao"
-          },
-          {
-            "label": "黃綠藍",
-            "value": "YlGnBu"
-          },
-          {
-            "label": "阿克頓",
-            "value": "acton"
-          },
-          {
-            "label": "東京",
-            "value": "tokyo"
-          },
-          {
-            "label": "火箭",
-            "value": "rocket"
-          },
-          {
-            "label": "紫藍",
-            "value": "PuBu"
-          },
-          {
-            "label": "圖爾庫",
-            "value": "turku"
-          },
-          {
-            "label": "色盲友善",
-            "value": "cividis"
-          },
-          {
-            "label": "奧斯陸",
-            "value": "oslo"
-          }
-        ],
-        "role": "heatmap",
-        "type": "palette",
-        "value": "viridis"
       },
       {
         "label": "透明度 0.75",

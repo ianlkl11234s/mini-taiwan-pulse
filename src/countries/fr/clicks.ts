@@ -14,7 +14,7 @@ export const FR_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   { layers: ["fr-higher-ed-circle"], type: "frHigherEd" },
   { layers: ["fr-finess-social-circle"], type: "frSocialCare" },
   { layers: ["fr-groundwater-stations-circle"], type: "frGroundwaterStations" },
-  { layers: ["fr-water-intakes-circle"], type: "frWaterIntakes" },
+  { layers: ["fr-water-intakes-circle", "fr-water-intakes-center-circle"], type: "frWaterIntakes" },
   { layers: ["fr-sncf-stations-circle"], type: "frSncfStations" },
   { layers: ["fr-railways-line"], type: "frRailways" },
   { layers: ["fr-airports-circle"], type: "frAirports" },

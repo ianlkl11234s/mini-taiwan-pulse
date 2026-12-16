@@ -136,9 +136,10 @@ const GW_CATS: readonly PhCat[] = [
 ];
 
 const INTAKE_CATS: readonly PhCat[] = [
-  idc("groundwater", BLUE, "地下水取水（井、泉）", "Groundwater intake (wells, springs)", "地下水の取水（井戸・泉）"),
-  idc("surface", TEAL, "地表水取水（河川、湖泊、水庫）", "Surface-water intake (rivers, lakes, reservoirs)", "表流水の取水（河川・湖沼・貯水池）"),
-  idc("coastal", AMBER, "海岸取水（僅 6 處）", "Coastal intake (only 6)", "沿岸の取水（6 件のみ）"),
+  idc("groundwater", BLUE, "精確位置：地下水取水（井、泉）", "Exact location: groundwater intake (wells, springs)", "正確な位置：地下水の取水（井戸・泉）"),
+  idc("surface", TEAL, "精確位置：地表水取水（河川、湖泊、水庫）", "Exact location: surface-water intake (rivers, lakes, reservoirs)", "正確な位置：表流水の取水（河川・湖沼・貯水池）"),
+  idc("coastal", AMBER, "精確位置：海岸取水（僅 6 處）", "Exact location: coastal intake (only 6)", "正確な位置：沿岸の取水（6 件のみ）"),
+  idc("center", GREY, "市鎮中心點（空心）：位置只到市鎮，非實際位置", "Commune-centre point (hollow): location only to the commune, not the real position", "市町村中心点（白抜き）：位置は市町村までで実際の位置ではない"),
 ];
 
 // ═════════════════════════ 災害／能源 ═════════════════════════
@@ -307,12 +308,20 @@ export const FR_FILL_SPECS: readonly FrLayerSpec[] = [
     license: UNSTATED, fetchedAt: AT, loading: loading("地下水位站", "groundwater stations", "地下水位観測所"), sourceNotes: [HUBEAU_NOTE],
   },
   {
-    key: "frWaterIntakes", file: "fr_water_intakes.pmtiles", sourceId: "fr-water-intakes", srcMinzoom: 4, srcMaxzoom: 14, color: TEAL, count: 67_379, heat: { intensity: 2 },
-    parts: [point("fr-water-intakes-circle", "intakes", 4, propGetter("kind"), { small: true })],
+    key: "frWaterIntakes", file: "fr_water_intakes.pmtiles", sourceId: "fr-water-intakes", srcMinzoom: 4, srcMaxzoom: 14, color: TEAL, count: 84_056,
+    parts: [
+      point("fr-water-intakes-circle", "intakes", 4, propGetter("kind"), { small: true, filter: ["==", ["get", "loc_precision"], "exact"] }),
+      point("fr-water-intakes-center-circle", "intakes", 7, propGetter("kind"), { filter: ["==", ["get", "loc_precision"], "commune_center"],
+        hollow: { label: l3("市鎮中心點（位置只到市鎮）", "Commune-centre point (location only to the commune)", "市町村中心点（位置は市町村まで）") } }),
+    ],
     cats: INTAKE_CATS,
     title: { props: ["name"], fallback: l3("取水設施", "Water intake", "取水施設") },
     fields: [
       { prop: "code", label: l3("設施編號", "Facility ID", "施設番号"), kind: "code" },
+      { prop: "loc_precision", label: l3("位置性質", "Location type", "位置の性質"), map: { exact: l3("設施位置（精度見下）", "Facility location (precision below)", "施設の位置（精度は下記）"), commune_center: l3("市鎮中心點（位置只到市鎮）", "Commune-centre point (location only to the commune)", "市町村中心点（位置は市町村まで）") } },
+      { prop: "n_total", label: l3("此市鎮中心共有取水設施", "Intakes at this commune centre", "この市町村中心の取水施設数"), kind: "num", unit: l3("處", "", "件") },
+      { prop: "n_groundwater", label: l3("其中地下水", "of which groundwater", "うち地下水"), kind: "num" },
+      { prop: "n_surface", label: l3("其中地表水", "of which surface water", "うち表流水"), kind: "num" },
       { prop: "city", label: l3("市鎮", "Commune", "コミューン") },
       { prop: "since", label: l3("啟用年", "In operation since", "供用開始年"), kind: "year" },
       { prop: "precision", label: l3("座標精度", "Coordinate precision", "座標精度"), map: {
@@ -321,11 +330,11 @@ export const FR_FILL_SPECS: readonly FrLayerSpec[] = [
       ...DEP_FIELDS,
     ],
     legendNotes: [
-      l3("BNPE 取水設施參考表 178,750 筆中，只收座標精度到公里級以內（公分到公里，有結束日者除外）的 67,379 處：地下水 40,778、地表水 26,712、海岸 6；91,036 筆座標只是市鎮質心、20,035 筆精度未知、4 筆為市鎮行政中心，不是設施位置，一律不收；已停用 83 筆也不收", "BNPE water-intake reference table: of 178,750 records only the 67,379 with coordinate precision from centimetre to kilometre are shown (groundwater 40,778, surface water 26,712, coastal 6); 91,036 records have only a commune centroid, 20,035 unknown precision and 4 the commune's administrative centre — not facility locations — and are excluded, as are 83 closed intakes", "BNPE 取水施設参照表 178,750 件のうち、座標精度が cm〜km 級の 67,379 件のみ表示（地下水 40,778・表流水 26,712・沿岸 6）。コミューン重心のみの 91,036 件、精度不明 20,035 件、行政中心 4 件は施設位置ではないため除外。廃止済み 83 件も除外"),
-      l3("取水量與用途不在本層；座標精度見彈窗", "Abstraction volumes and uses are not in this layer; coordinate precision is in the popup", "取水量・用途は本レイヤーに含まない。座標精度はポップアップに表示"),
+      l3("BNPE 取水設施參考表 178,750 筆，收進 157,220 處（已停用 1,260 筆、精度未知 20,035 筆不收）：精確位置（精度公分到公里級）67,379 處逐筆成點（地下水 40,751、地表水 26,622、海岸 6）；座標只到市鎮中心的 89,841 處，依市鎮合併成 16,677 個空心點，每點帶該市鎮中心的設施數（最多 196 處）。市鎮中心點＝位置只到市鎮，非設施實際位置，不要拿來量距離或做空間分析", "BNPE water-intake table, 178,750 records, 157,220 kept (1,260 closed and 20,035 of unknown precision excluded): 67,379 intakes with exact locations (centimetre to kilometre precision) as individual points (groundwater 40,751, surface water 26,622, coastal 6); 89,841 intakes whose coordinates are only the commune centre are merged per commune into 16,677 hollow points, each carrying the number of intakes at that centre (up to 196). A commune-centre point means the location is only known to the commune, not the real position — do not use it for distance or spatial analysis", "BNPE 取水施設参照表 178,750 件のうち 157,220 件を収録（廃止 1,260 件・精度不明 20,035 件は除外）：正確な位置（cm〜km 級）の 67,379 件を 1 件 1 点で表示（地下水 40,751・表流水 26,622・沿岸 6）。座標が市町村中心のみの 89,841 件は市町村ごとに 16,677 の白抜き点へ統合し、各点にその中心の施設数（最大 196）を付与。市町村中心点は位置が市町村までで実際の位置ではないため、距離計算や空間分析には使わないこと"),
+      l3("全國縮放（z7 以下）只畫精確位置的點，市鎮中心的空心點從 z7 起才顯示，避免 1.7 萬個市鎮中心在全國視野疊成假的密集區；取水量與用途不在本層，座標精度見彈窗", "At national zoom (below z7) only exact-location points are drawn; hollow commune-centre points appear from z7 so that 16,677 commune centres do not form false dense areas; abstraction volumes and uses are not in this layer, precision is in the popup", "全国表示（z7 未満）では正確な位置の点のみ描画し、市町村中心の白抜き点は z7 以上で表示（1.7 万の市町村中心が偽の密集域になるのを避ける）。取水量・用途は本レイヤーに含まない。精度はポップアップに表示"),
       l3("同一位置常有多筆（最多 87 筆，共 13,615 筆與他筆同座標），地圖上只看得到一個點", "Several intakes often share one location (up to 87; 13,615 share coordinates with another), so only one dot is visible", "同じ位置に複数の取水施設が重なる（最大 87 件・計 13,615 件が他と同座標）ため地図上では 1 点に見える"),
     ],
-    popupNotes: [NEAREST], sourceOrg: "OFB／Eaufrance — Hub'Eau 取水（BNPE）", sourceUrl: "https://hubeau.eaufrance.fr/page/api-prelevements-eau",
+    popupNotes: [{ text: l3("這是市鎮中心點：BNPE 只記到市鎮，設施實際位置未知（同市鎮的設施合併為此一點）", "Commune-centre point: BNPE records only the commune; the real positions are unknown (all intakes of this commune are merged into this point)", "市町村中心点：BNPE は市町村までしか記録しておらず、実際の位置は不明（この市町村の施設を 1 点に統合）"), when: (p) => str(p.loc_precision) === "commune_center" }, NEAREST], sourceOrg: "OFB／Eaufrance — Hub'Eau 取水（BNPE）", sourceUrl: "https://hubeau.eaufrance.fr/page/api-prelevements-eau",
     license: UNSTATED, fetchedAt: AT, loading: loading("取水設施", "water intakes", "取水施設"), sourceNotes: [HUBEAU_NOTE],
   },
   {
