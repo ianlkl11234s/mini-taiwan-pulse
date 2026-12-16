@@ -80,9 +80,9 @@
 | 原因 | 圖層數 |
 |---|---|
 | dataset_not_in_warehouse | 543 |
-| upstream_catalog_missing | 95 |
+| upstream_catalog_missing | 80 |
 | unfiltered_shared_table | 30 |
-| derived_layer | 19 |
+| derived_layer | 34 |
 | warehouse_SKIPPED_FORMAT | 15 |
 | warehouse_SKIPPED_DISPLAY_ONLY | 8 |
 | warehouse_FAILED | 7 |
