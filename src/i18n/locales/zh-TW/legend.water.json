@@ -58,7 +58,7 @@
   "legend.water.precipSub": "累積雨量柵格（水利署 IoT）",
   "legend.water.precipObserved": "目前畫面觀測時間",
   "legend.water.precipBeforeStart": "這天無資料（雨量自 2026-06-05 起收）",
-  "legend.water.precipEmpty": "這段時間無資料",
+  "legend.water.precipEmpty": "這段時間沒有可顯示的影格（可能沒下雨，或尚未收到）",
   "legend.water.precipStale": "已 {hours} 小時未更新（最新影格距今）",
   "legend.water.precipLoading": "載入中…",
   "legend.water.precipError": "載入失敗，地圖未畫雨量",

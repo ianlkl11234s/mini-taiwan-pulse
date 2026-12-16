@@ -58,7 +58,7 @@
   "legend.water.precipSub": "Accumulated rainfall raster (WRA IoT)",
   "legend.water.precipObserved": "Observed at (frame on screen)",
   "legend.water.precipBeforeStart": "No data for this day (rainfall collected since 2026-06-05)",
-  "legend.water.precipEmpty": "No data for this time window",
+  "legend.water.precipEmpty": "No frame to show for this time window (no rain, or not received yet)",
   "legend.water.precipStale": "Not updated for {hours} h (latest frame)",
   "legend.water.precipLoading": "Loading…",
   "legend.water.precipError": "Load failed; no rainfall drawn",

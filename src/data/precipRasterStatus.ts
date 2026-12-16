@@ -8,8 +8,20 @@ import { useSyncExternalStore } from "react";
 
 /** collector 開始收累積雨量柵格的日期（Asia/Taipei）；更早的日子沒有資料 */
 export const PRECIP_RASTER_START_DATE = "2026-06-05";
-/** 即時模式：最新影格距今超過這麼久就標「已 N 小時未更新」 */
-export const PRECIP_RASTER_STALE_HOURS = 3;
+/**
+ * 即時模式：最新影格距今超過門檻就標「已 N 小時未更新」。
+ * 門檻依累積時距放寬（時距＋3～6 小時）：1h→3、3h→6、6h→9、24h→30（站主拍板 2026-12-17；
+ * 24h 產品約一天才一張，固定 3 小時會永遠被標逾時）。
+ */
+export function precipStaleThresholdHours(cumulativeHours: number): number {
+  switch (cumulativeHours) {
+    case 1: return 3;
+    case 3: return 6;
+    case 6: return 9;
+    case 24: return 30;
+    default: return cumulativeHours + 6;
+  }
+}
 
 export type PrecipRasterStatusKind = "idle" | "loading" | "ok" | "stale" | "empty" | "beforeStart" | "error";
 
@@ -22,6 +34,8 @@ export interface PrecipRasterStatus {
 }
 
 export interface ClassifyInput {
+  /** 累積時距（1／3／6／24 小時），決定逾時門檻 */
+  cumulativeHours: number;
   /** 時間軸選到的日期 YYYY-MM-DD（Asia/Taipei） */
   dateKey: string;
   /** 今天的 YYYY-MM-DD（Asia/Taipei）；dateKey 與它相同才算即時模式 */
@@ -36,6 +50,10 @@ export interface ClassifyInput {
   chosenFrameIso: string | null;
 }
 
+/**
+ * 注意：frameCount=0 的 empty 不等於「沒資料」。collector 不把空圖（沒下雨）寫進 manifest，
+ * 從現有的 manifest／RPC 結果分不出「全是空圖」與「沒收到」，所以 empty 只陳述「沒有可顯示的影格」。
+ */
 export function classifyPrecipRaster(i: ClassifyInput): PrecipRasterStatus {
   if (i.dateKey < PRECIP_RASTER_START_DATE) return { kind: "beforeStart", observedAtIso: null, staleHours: null };
   if (i.frameCount === 0 || i.chosenFrameMs == null || i.latestFrameMs == null) {
@@ -43,7 +61,7 @@ export function classifyPrecipRaster(i: ClassifyInput): PrecipRasterStatus {
   }
   if (i.dateKey === i.todayKey) {
     const ageHours = (i.nowMs - i.latestFrameMs) / 3_600_000;
-    if (ageHours > PRECIP_RASTER_STALE_HOURS) {
+    if (ageHours > precipStaleThresholdHours(i.cumulativeHours)) {
       return { kind: "stale", observedAtIso: i.chosenFrameIso, staleHours: Math.floor(ageHours) };
     }
   }

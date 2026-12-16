@@ -135,6 +135,7 @@ export function usePrecipRasterLayer(
       // 把「畫了哪張／為什麼沒畫」交給圖例（空窗不可畫成 0 或留舊圖）
       const frames = framesRef.current;
       setPrecipRasterStatus(classifyPrecipRaster({
+        cumulativeHours,
         dateKey: timeStore.getDateKey(),
         todayKey: todayKey(),
         nowMs: Date.now(),

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { classifyPrecipRaster, PRECIP_RASTER_START_DATE, type ClassifyInput } from "../precipRasterStatus";
+import { classifyPrecipRaster, precipStaleThresholdHours, PRECIP_RASTER_START_DATE, type ClassifyInput } from "../precipRasterStatus";
 
 const NOW = Date.parse("2026-12-17T08:00:00Z");
 const H = 3_600_000;
@@ -7,6 +7,7 @@ const H = 3_600_000;
 function input(over: Partial<ClassifyInput> = {}): ClassifyInput {
   const t = NOW - H;
   return {
+    cumulativeHours: 1,
     dateKey: "2026-12-17",
     todayKey: "2026-12-17",
     nowMs: NOW,
@@ -52,6 +53,19 @@ describe("classifyPrecipRaster（FB-067／COL-PRECIP-1）", () => {
     const t = NOW - 3 * H;
     expect(classifyPrecipRaster(input({ latestFrameMs: t, chosenFrameMs: t })).kind).toBe("ok");
   });
+
+  it("逾時門檻依時距：1h→3、3h→6、6h→9、24h→30", () => {
+    expect([1, 3, 6, 24].map(precipStaleThresholdHours)).toEqual([3, 6, 9, 30]);
+  });
+
+  it.each([[1, 3.5, "stale"], [3, 5.5, "ok"], [3, 6.5, "stale"], [6, 8, "ok"], [6, 10, "stale"], [24, 26, "ok"], [24, 31, "stale"]] as const)(
+    "%ih 產品最新影格 %f 小時前 → %s",
+    (ch, ageH, kind) => {
+      const t = NOW - ageH * H;
+      const r = classifyPrecipRaster(input({ cumulativeHours: ch, latestFrameMs: t, chosenFrameMs: t, chosenFrameIso: new Date(t).toISOString() }));
+      expect(r.kind).toBe(kind);
+    },
+  );
 
   it("非即時（看過去的日子）不判逾時", () => {
     const t = NOW - 30 * H;
