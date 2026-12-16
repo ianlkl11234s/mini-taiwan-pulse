@@ -639,7 +639,7 @@ export const CH_DATA_SPECS: readonly ChLayerSpec[] = [
     fields: [...GD_FIELDS],
     legendNotes: [l3("BAFU SilvaProtect-CH 全國一致的模擬危險範圍 97,831 面（落石、崩塌、土石流、雪崩、河岸）；這是提示圖，不是各州法定危險圖；z8 起", "BAFU SilvaProtect-CH nationally consistent modelled hazard areas: 97,831 polygons (rockfall, landslide, debris flow, avalanche, bank erosion); an indication map, not the cantonal legal hazard maps; from z8", "BAFU SilvaProtect-CH 全国一律のモデル危険範囲 97,831 面（落石・崩壊・土石流・雪崩・河岸）。参考図であり各州の法定ハザードマップではない。z8 以上")],
     popupNotes: [], sourceOrg: "Bundesamt für Umwelt BAFU — SilvaProtect-CH", sourceUrl: GEOADMIN_URL,
-    license: OGD_OPEN_L, fetchedAt: CH_FETCHED_AT, opacity: 0.3, loading: loading("危險提示圖", "hazard indication", "危険表示図"),
+    license: OGD_OPEN_L, fetchedAt: CH_FETCHED_AT, opacity: 0.45, loading: loading("危險提示圖", "hazard indication", "危険表示図"),
   },
   {
     key: "chAvalancheAccidents", file: "ch_avalanche_accidents.pmtiles", sourceId: "ch-avalanche-accidents", srcMinzoom: 6, srcMaxzoom: 14, color: "#00daff", count: 4_863,
