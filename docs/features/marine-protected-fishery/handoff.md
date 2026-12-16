@@ -1,4 +1,5 @@
 # Handoff — marine-protected-fishery（下游視角）
+<!-- portfolio-contract: analytics:data/processed/marine/nature_reserves/_manifest.json | analytics:data/processed/marine/wildlife_protected_areas/_manifest.json | analytics:data/processed/marine/open_fishing_locations/_manifest.json | analytics:data/processed/marine/coastal_area_extents/_manifest.json | analytics:data/processed/marine/artificial_reef_areas/_manifest.json | analytics:data/processed/marine/protected_reef_areas/_manifest.json | analytics:data/processed/marine/set_net_fishing_areas/_manifest.json -->
 
 > **上游 SSOT**：taipei-gis-analytics `data/processed/marine/<dataset>/_manifest.json`（G08 資料層，analytics PR #177）。本檔只列前端依賴的 dataset、檔案與欄位；細節以上游 manifest 為準。
 > 共通交付流程與其他 atlas 圖層見 [`../atlas-layers/handoff.md`](../atlas-layers/handoff.md)（該檔總覽 26 個 dataset，本主題 7 個在此展開）。

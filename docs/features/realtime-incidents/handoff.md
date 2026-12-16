@@ -1,4 +1,5 @@
 # realtime-incidents（即時 119 案件／警廣即時路況）前端交接
+<!-- portfolio-contract: analytics:docs/topic-research/realtime_incidents/PLAN.md | platform:migrations/555_fire119_pbs_live_owner.sql -->
 
 - 圖層：`fire119Live`（消防 › 事件）、`pbsRoadEventsLive`（交通 › 即時監控），皆站主限定（manifest `OWNER_ONLY`＋gis-platform `public.gated_layers`）。
 - 上游（反向引用）：

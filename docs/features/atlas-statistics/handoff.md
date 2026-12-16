@@ -1,4 +1,5 @@
 # Handoff — atlas-statistics（下游視角）
+<!-- portfolio-contract: analytics:docs/handoff/atlas-statistics-recipes.json -->
 
 > **上游 SSOT**：taipei-gis-analytics `docs/handoff/atlas-statistics-recipes.json`（66 recipe、2,278 option，與 R2 current 一致）與各軌 `docs/topic-research/{medical,socioeconomic,indigenous_rural,landslide,rain-impact,marine}/layer-plan.md`（體育在 indigenous_rural）。
 

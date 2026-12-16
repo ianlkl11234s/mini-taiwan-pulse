@@ -1,4 +1,5 @@
 # 統計圖層施工與交付
+<!-- portfolio-contract: platform:migrations/407_statistics_foundation_draft.sql -->
 
 2026-09-06：統計 PR #219 已合併；已依使用者正式 DB／merge 授權套用 migration407、匯入並發布 8 指標／14 releases／1,346 values。152 missing 保留原值；anon catalog、逐版 values/sources/geometry RPC 回讀完成。會員整合版 PR #220；排程尚未啟用。
 

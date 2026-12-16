@@ -1,4 +1,5 @@
 # Handoff — Vessel Watch
+<!-- portfolio-contract: platform:migrations/339_vessel_watch.sql | platform:migrations/340_vessel_watch_rpc.sql | platform:migrations/341_vessel_watch_mmsi_guard.sql | platform:migrations/342_vessel_watch_reclassify.sql | platform:migrations/343_vessel_watch_verification.sql | platform:migrations/344_vessel_watch_verdict_semantics.sql | platform:migrations/345_vessel_watch_confidence.sql | platform:migrations/346_vessel_watch_rule_strength.sql -->
 
 ## 跨 repo 契約
 

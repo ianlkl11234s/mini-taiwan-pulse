@@ -1,4 +1,5 @@
 # Handoff — 台灣好行 tourist_shuttle（下游視角）
+<!-- portfolio-contract: analytics:pipelines/transportation/bus/08_build_tourist_shuttle_routes.py | platform:migrations/284_tourist_shuttle_rpcs.sql -->
 
 > 契約定義在 gis-platform migration `284_tourist_shuttle_rpcs.sql` + route JSON pipeline。
 > 中游 route JSON pipeline：`taipei-gis-analytics/pipelines/transportation/bus/08_build_tourist_shuttle_routes.py`
