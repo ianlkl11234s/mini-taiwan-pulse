@@ -433,6 +433,8 @@ export const LU_FILL_SPECS: readonly LuLayerSpec[] = [
       idc("SUDenergie", TEAL, "SUDenergie 供應區", "SUDenergie supply area", "SUDenergie 供給区域"),
       idc("Dudelange", MAGENTA, "Dudelange 供應區", "Dudelange supply area", "Dudelange 供給区域"),
     ],
+    // 526 面中只有 233 面來源有填供應商（Creos 176、SUDenergie 54、Dudelange 3）；其餘 293 面以中性灰另列，不可被當成 Creos 範圍（Codex review 2026-12-16）
+    otherColor: GREY, otherLabel: l3("供應商未標註", "Supplier not recorded", "供給事業者不明"),
     title: { props: ["section"], fallback: l3("天然氣供應區", "Gas supply area", "天然ガス供給区域") },
     fields: [
       { prop: "operator", label: l3("供應商", "Supplier", "供給事業者") },
