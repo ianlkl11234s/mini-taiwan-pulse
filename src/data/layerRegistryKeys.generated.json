@@ -305,6 +305,13 @@
   ]
  },
  {
+  "key": "atCultureState",
+  "country": "AT",
+  "datasets": [
+   "at_culture_state"
+  ]
+ },
+ {
   "key": "atFireStations",
   "country": "AT",
   "datasets": [
@@ -323,6 +330,13 @@
   "country": "AT",
   "datasets": [
    "at_functional_districts"
+  ]
+ },
+ {
+  "key": "atGeodeticPoints",
+  "country": "AT",
+  "datasets": [
+   "at_geodetic_tp"
   ]
  },
  {
@@ -351,6 +365,13 @@
   "country": "AT",
   "datasets": [
    "at_mass_movements"
+  ]
+ },
+ {
+  "key": "atMoorInventory",
+  "country": "AT",
+  "datasets": [
+   "at_moor_inventory"
   ]
  },
  {
@@ -487,6 +508,13 @@
   ]
  },
  {
+  "key": "atSchutzwaldHint",
+  "country": "AT",
+  "datasets": [
+   "at_schutzwald_hint"
+  ]
+ },
+ {
   "key": "atSportsLeisure",
   "country": "AT",
   "datasets": [
@@ -603,6 +631,13 @@
   "country": "AT",
   "datasets": [
    "at_wind_turbines"
+  ]
+ },
+ {
+  "key": "atWlvCatchments",
+  "country": "AT",
+  "datasets": [
+   "at_wlv_catchments"
   ]
  },
  {

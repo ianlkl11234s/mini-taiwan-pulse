@@ -2688,6 +2688,11 @@ fiNetMigration,淨遷移 Net Migration,FI,芬蘭,人口社經,custom,verified,fi
 fiVacantDwellings,非常住住宅占比 Dwellings without Permanent Residents,FI,芬蘭,人口社經,custom,verified,fi_municipal_stats,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,芬蘭292 市鎮沒有人設籍常住的住宅占比（2025）；包含空屋與當第二住宅使用者，夏季小屋（kesämökki）不算住宅、不在內
 atWindTurbines,風機 Wind Turbines,AT,奧地利,能源,custom,verified,at_wind_turbines,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"奧地利BEV DLM 風機 1,499 座（下奧地利、布爾根蘭最多）"
 atWlvEvents,溪流與雪崩災害事件 Torrent & Avalanche Events,AT,奧地利,災害,custom,verified,at_wlv_events,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"奧地利林業技術局溪流與雪崩防治處（WLV）事件紀錄 36,581 筆：溪流洪水土砂 25,509、雪崩 8,715、地滑 1,742、落石 615；拉遠時改熱區"
+atWlvCatchments,溪流與雪崩集水區 Torrent & Avalanche Catchments,AT,奧地利,災害,custom,verified,at_wlv_catchments,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"奧地利 WLV 溪流集水區 12,468 面與雪崩集水區 8,233 面（集水範圍，不是危險區）"
+atMoorInventory,泥炭地名冊 Mire Inventory,AT,奧地利,自然保育,custom,verified,at_moor_inventory,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"奧地利環境署泥炭地名冊 55,761 面（每筆附空間精度與資料狀態）"
+atSchutzwaldHint,潛在保安林指示圖 Protection-forest Hint Map,AT,奧地利,自然保育,custom,verified,at_schutzwald_hint,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"奧地利 Hinweiskarte Schutzwald 有保護功能兩類 103,973 面（指示圖，非法定公告）"
+atCultureState,邦級博物館與圖書館 State Museums & Libraries,AT,奧地利,文化,custom,verified,at_culture_state,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,薩爾茲堡、施泰爾馬克、福拉爾貝格三邦博物館 300 與圖書館 306
+atGeodeticPoints,三角點（BEV 測量標點） Triangulation Points (BEV),AT,奧地利,底圖,custom,verified,at_geodetic_tp,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"BEV 三角點 88,640 點（Stichtag 2026-04-01，等級 1–5）"
 dkAccommodationOsm,旅宿與露營（OSM） Accommodation & Camping (OSM),DK,丹麥,觀光,custom,verified,dk_accommodation_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"丹麥OSM 旅宿與露營 5,837 處"
 dkAdminBoundaries,行政區界 Administrative Boundaries,DK,丹麥,底圖,custom,verified,dk_admin_boundaries,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,丹麥INSPIRE 行政區（DAGI 衍生）：5 個 region、98 個 kommune＋Christiansø（國家直轄的小島，不屬任何 kommune）；人口為 Danmarks Statistik 2026 Q4
 dkAfforestation,造林區 Afforestation Areas,DK,丹麥,自然保育,custom,verified,dk_afforestation,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"丹麥Plandata.dk 市鎮計畫指定的造林區 8,094 面（92 個市鎮填報）；是規劃意向，不是已造林"
