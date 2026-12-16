@@ -29,6 +29,7 @@ import { useMapReadyTick } from "./useMapReadyTick";
 import { hookLineLayout, hookLineOpacity, hookLinePaint, hookLineWidth } from "../map/lineFillSpec";
 import { GLOBAL_EVENT_ICON_RADIUS, GLOBAL_EVENT_LABEL_MIN_ZOOM, filterGlobalEvents, firstPointFeatureByEvent, globalEventShortLabel, globalEventRelations, layoutGlobalEventPoints, recentGlobalEventWindow, selectGlobalEventsOverview, type GlobalEventsView } from "../data/globalEventsPresentation";
 import { globalEventsViewStore } from "../state/globalEventsViewStore";
+import { fetchGlobalEventMonth, globalEventMonthRange, globalEventMonthToRecords } from "../data/globalEventMonths";
 import { startThrottledRaf } from "../utils/throttledRaf";
 import { badgeLabelLayout, labelHaloPaint, poiLabelLayout } from "../map/mapStyleScale";
 
@@ -289,6 +290,8 @@ export function useGlobalEventsLayer(
   isDarkTheme = true,
   showNoise = false,
   storiesOnly = false,
+  /** 每月回看（view="monthly"）的月份 YYYY-MM（台北時間）。其他時間範圍不用 */
+  month = "",
 ) {
   const mapTick = useMapReadyTick(mapRef, visible);
   const allEventsRef = useRef<GlobalEventRecord[]>([]);
@@ -492,13 +495,16 @@ export function useGlobalEventsLayer(
 
     const renderAt = (timelineSeconds: number) => {
       const previousTime = previousTimeRef.current;
-      const published = view === "recent7d" ? selectGlobalEventsOverview(allEventsRef.current) : timeMode === "live"
+      const monthly = view === "monthly" ? globalEventMonthRange(month) : null;
+      // 每月回看：只有月檔的 AI 初判候選，視窗＝整個月（asOf 取月底），不跟時間軸、不看「過去 N 天」
+      const published = view === "monthly" ? [] : view === "recent7d" ? selectGlobalEventsOverview(allEventsRef.current) : timeMode === "live"
         ? allEventsRef.current
         : selectGlobalEventPlacesAt(allEventsRef.current, timelineSeconds);
-      const asOf = view === "recent7d" || timeMode === "live" ? Date.now() / 1000 : timelineSeconds;
+      const asOf = monthly ? monthly.endSec : view === "recent7d" || timeMode === "live" ? Date.now() / 1000 : timelineSeconds;
+      const windowDays = monthly ? monthly.days : days;
       const entries = selectGlobalSituationEntries(
-        filterGlobalEvents(published, asOf, days, category, minSeverity, taiwanOnly),
-        filterGlobalEvents(includeAI ? candidatesRef.current : [], asOf, days, category, minSeverity, taiwanOnly), asOf);
+        filterGlobalEvents(published, asOf, windowDays, category, minSeverity, taiwanOnly),
+        filterGlobalEvents(includeAI || view === "monthly" ? candidatesRef.current : [], asOf, windowDays, category, minSeverity, taiwanOnly), asOf);
       const located = entries.filter((entry): entry is GlobalEventPoint => entry.coordinates !== null && !entry.mapSuppressed);
       // 站主 11-23（D4）：地圖預設不畫 AI 判為雜訊的報導；INTEL 列表不受影響（它讀自己的 feed store）。
       const events = showNoise ? located : located.filter((entry) => entry.decision !== "drop_noise");
@@ -682,8 +688,47 @@ export function useGlobalEventsLayer(
     };
     map.on("zoomend", onZoom);
 
+    // 每月回看（GNEWS-6）：讀 static-rpc 月檔一次，不輪詢、不跟時間軸。
+    // 月檔 404＝該月尚無資料（訊息照實寫，不把空地圖當 0 筆）；其他失敗顯示錯誤並保留空圖。
+    const loadMonth = () => {
+      const request = ++requestRef.current;
+      allEventsRef.current = [];
+      candidatesRef.current = [];
+      linksRef.current = null;
+      linksGenerationRef.current += 1;
+      expandedStoriesRef.current.clear();
+      globalEventStoriesStore.set({ status: "unavailable" });
+      signatureRef.current = "";
+      listSignatureRef.current = "";
+      feed([]);
+      const windowLabel = `每月回看・${month}`;
+      if (!globalEventMonthRange(month)) {
+        globalEventsViewStore.set({ entries: [], status: "error", message: `月份格式不正確：${month}`, windowLabel, noiseHidden: 0 });
+        return;
+      }
+      globalEventsViewStore.set({ entries: [], status: "loading", message: null, windowLabel, noiseHidden: 0 });
+      fetchGlobalEventMonth(month).then((result) => {
+        if (cancelled || request !== requestRef.current) return;
+        if (result.status === "missing") {
+          globalEventsViewStore.set({ entries: [], status: "ready", message: "該月尚無資料", windowLabel, noiseHidden: 0 });
+          return;
+        }
+        candidatesRef.current = globalEventMonthToRecords(result.month);
+        serverNoiseRef.current = result.month.noiseExcluded;
+        const notes = [result.month.partial ? "本月尚未結束，資料持續更新" : null,
+          result.month.noLocation > 0 ? `另有 ${result.month.noLocation} 則沒有可畫的地點` : null].filter(Boolean).join("；");
+        globalEventsViewStore.set({ entries: [], status: "ready", message: notes || null, windowLabel, noiseHidden: 0 });
+        acceptRows([], `month/${month}`);
+      }).catch((error: unknown) => {
+        if (cancelled || request !== requestRef.current) return;
+        globalEventsViewStore.set({ entries: [], status: "error", message: `每月回看載入失敗：${error instanceof Error ? error.message : "未知錯誤"}`, windowLabel, noiseHidden: 0 });
+      });
+    };
+
     let refreshTimer: ReturnType<typeof setInterval> | undefined;
-    if (view === "recent7d") {
+    if (view === "monthly") {
+      loadMonth();
+    } else if (view === "recent7d") {
       loadWindow([]);
       refreshTimer = setInterval(() => loadWindow([]), 5 * 60_000);
     } else if (timeMode === "live") {
@@ -717,7 +762,7 @@ export function useGlobalEventsLayer(
       stopPulse(map);
       setLayerVisibility(map, false);
     };
-  }, [mapRef, mapTick, startPulse, stopPulse, timeMode, view, visible, applyPaint, includeAI, days, category, minSeverity, taiwanOnly, showNoise, storiesOnly]);
+  }, [mapRef, mapTick, startPulse, stopPulse, timeMode, view, visible, applyPaint, includeAI, days, category, minSeverity, taiwanOnly, showNoise, storiesOnly, month]);
 
   useEffect(() => {
     const map = mapRef.current;
