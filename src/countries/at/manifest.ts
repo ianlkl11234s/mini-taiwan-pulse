@@ -57,6 +57,11 @@ const AT_DATA_ENTRY_META: Record<AtDataKey, { theme: string; group: string; zh: 
   atSportsLeisure: { theme: "運動休閒", group: "運動場館", zh: "運動、游泳與露營", alt: "Sports, Pools & Campsites", icon: Trophy, topics: ["奧地利", "運動場", "游泳池", "動物園", "露營"] },
   atCemeteries: { theme: "殯葬", group: "點位", zh: "墓園", alt: "Cemeteries", icon: Cross, topics: ["奧地利", "墓園", "公墓"] },
   atWienPublicAmenities: { theme: "基礎建設", group: "公共設施", zh: "維也納飲水機、廁所與遊戲場", alt: "Vienna Fountains, Toilets & Playgrounds", icon: GlassWater, topics: ["奧地利", "維也納", "飲水機", "公廁", "遊戲場"] },
+  atWlvCatchments: { theme: "災害", group: "坡地災害", zh: "溪流與雪崩集水區", alt: "Torrent & Avalanche Catchments", icon: Mountain, topics: ["奧地利", "集水區", "溪流", "雪崩", "土石流", "WLV"] },
+  atMoorInventory: { theme: "自然保育", group: "濕地", zh: "泥炭地名冊", alt: "Mire Inventory", icon: Bird, topics: ["奧地利", "泥炭地", "沼澤", "濕地", "Moor"] },
+  atSchutzwaldHint: { theme: "自然保育", group: "保安林", zh: "潛在保安林指示圖", alt: "Protection-forest Hint Map", icon: TreePine, topics: ["奧地利", "保安林", "保護林", "Schutzwald", "森林"] },
+  atCultureState: { theme: "文化", group: "博物館", zh: "邦級博物館與圖書館", alt: "State Museums & Libraries", icon: Landmark, topics: ["奧地利", "博物館", "圖書館", "薩爾茲堡", "施泰爾馬克", "福拉爾貝格"] },
+  atGeodeticPoints: { theme: "底圖", group: "測量標點", zh: "三角點（BEV 測量標點）", alt: "Triangulation Points (BEV)", icon: MapPin, topics: ["奧地利", "三角點", "測量", "大地控制點", "Festpunkte", "BEV"] },
   atWienWaste: { theme: "廢棄物", group: "回收點", zh: "維也納資源回收點", alt: "Vienna Recycling Points", icon: Recycle, topics: ["奧地利", "維也納", "回收", "垃圾"] },
 };
 

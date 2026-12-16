@@ -5415,7 +5415,7 @@ const THEME_CATALOG: ThemeDef[] = [
   },
 
   // ───────────────────────────────────────────────────────────────
-  // 🇦🇹 奧地利（2026-12-05 第 1–5 波，50 層；9 Bundesländer、2,092 Gemeinden）
+  // 🇦🇹 奧地利（2026-12-05 第 1–5 波 50 層＋2026-12-16 補洞；9 Bundesländer、2,092 Gemeinden）
   // ───────────────────────────────────────────────────────────────
   {
     title: "底圖",
@@ -5424,6 +5424,7 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "行政邊界", layers: [fromManifest("atAdminBoundaries"), fromManifest("atFunctionalDistricts")] },
       { title: "地名", layers: [fromManifest("atPlaces")] },
+      { title: "測量標點", layers: [fromManifest("atGeodeticPoints")] },
     ],
   },
   {
@@ -5476,7 +5477,7 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "AT",
     defaultCollapsed: true,
     groups: [
-      { title: "坡地災害", layers: [fromManifest("atMassMovements"), fromManifest("atWlvEvents")] },
+      { title: "坡地災害", layers: [fromManifest("atMassMovements"), fromManifest("atWlvEvents"), fromManifest("atWlvCatchments")] },
       { title: "警報", layers: [fromManifest("atWienSirens")] },
     ],
   },
@@ -5494,8 +5495,8 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "保護區", layers: [fromManifest("atProtectedAreas")] },
-      { title: "濕地", layers: [fromManifest("atRamsar")] },
-      { title: "保安林", layers: [fromManifest("atBannwald")] },
+      { title: "濕地", layers: [fromManifest("atRamsar"), fromManifest("atMoorInventory")] },
+      { title: "保安林", layers: [fromManifest("atBannwald"), fromManifest("atSchutzwaldHint")] },
       { title: "自然紀念物", layers: [fromManifest("atNaturalMonuments")] },
     ],
   },
@@ -5541,7 +5542,7 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "宗教", layers: [fromManifest("atReligiousSites")] },
       { title: "古蹟", layers: [fromManifest("atCastlesHeritage")] },
-      { title: "博物館", layers: [fromManifest("atWienCulture")] },
+      { title: "博物館", layers: [fromManifest("atWienCulture"), fromManifest("atCultureState")] },
     ],
   },
   {
