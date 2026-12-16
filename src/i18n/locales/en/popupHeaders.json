@@ -60,6 +60,8 @@
   "popupHeader.fireHydrant": "Fire Hydrants",
   "popupHeader.livestockFarm": "Livestock and Poultry Farms",
   "popupHeader.sportsVenue": "Sports Venues",
+  "popupHeader.sportsEventVenue": "Sports Event Venue",
+  "popupHeader.sportsEventRoute": "Race Route",
   "popupHeader.medicalPOI": "Medical Facilities",
   "popupHeader.emergencyHospitalLevel": "Emergency Responsibility Hospital",
   "popupHeader.medicalIsochrone": "Medical Access Isochrones",

@@ -1,0 +1,14 @@
+{
+  "legend.sportsEvent.title": "運動賽事場館",
+  "legend.sportsEvent.venue": "場館（依地點或地址定位）",
+  "legend.sportsEvent.approximate": "大概位置（只定位到鄉鎮等，不是場館）",
+  "legend.sportsEvent.sizeTitle": "點的大小＝目前篩選下的場數",
+  "legend.sportsEvent.filtered": "目前篩選：{venues} 處、{activities} 場。",
+  "legend.sportsEvent.snapshot": "資料日期 {date}（狀態為當天狀態）。",
+  "legend.sportsEvent.unlocated": "另有 {count} 場無法定位，未上圖。",
+  "legend.sportsEvent.source": "彙整自政府開放資料與公開賽事平台列表，逐場連回原始頁面；收錄公開列表找得到的活動，不是全部。",
+  "legend.sportsEvent.routesTitle": "賽事路線",
+  "legend.sportsEvent.route": "路線（依路線圖或簡章描繪）",
+  "legend.sportsEvent.routeFocus": "滑過或點選場館時的該館路線",
+  "legend.sportsEvent.routesNote": "只含部分賽事；非官方軌跡，描線依據與里程差距見點選資訊。"
+}
