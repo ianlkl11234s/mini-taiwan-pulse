@@ -6563,6 +6563,20 @@
    "s3_key": "deploy-assets/religion/top100.geojson"
   },
   {
+   "path": "public/sports/sports_event_routes_20261216.geojson",
+   "bytes": 120804,
+   "sha256": "635f73758dcd9a9e56d1554e54b251e3eb038fd1d44d46a26e9398df4f39b996",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/sports/sports_event_routes_20261216.geojson"
+  },
+  {
+   "path": "public/sports/sports_event_venues_20261216.geojson",
+   "bytes": 445687,
+   "sha256": "a6f77695c170eeda1226096a1d9a242ad795ada9bbf9daf3d66e80d032d22086",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/sports/sports_event_venues_20261216.geojson"
+  },
+  {
    "path": "public/state_assets/state_property_tender_listings.geojson",
    "bytes": 1082309,
    "sha256": "997d7c42c4f58c0af9b9f89930dadfaafe4678d64bfd264a4d1175134d7a5ee7",
