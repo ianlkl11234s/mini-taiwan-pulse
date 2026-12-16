@@ -11,6 +11,12 @@
 
 ---
 
+## 開發治理看板
+
+在最新 Mini 工作樹執行 `npm run dashboard`，輸出 `.claude/.cache/pulse-dashboard.html`，可離線篩選工作、專案、交接、期限與版本。檔案含本機內部工作紀錄，不放入 public 或提交。需要排程與分數時執行 `npm run dashboard -- --vm`。這會透過本機 delegate 唯讀查詢，不觸發評測。VM 查詢失敗仍產生本機報告並回傳非零。看板不自動連線或 fetch，開發前核對追蹤版本。同層的同 repo 工作樹優先。
+
+交接文件使用標準 handoff 路徑，其他契約可加 `<!-- portfolio-contract: platform:migrations/example.sql | analytics:docs/example.md -->`。只檢查檔案存在。純前端或本地素材用 `frontend`，缺證據用 `pending`。若實作、發布或授權有疑義，另留待辦。
+
 ## 跨工具開發
 
 以 Mini 為工作區根目錄。Claude Code 讀 CLAUDE.md，Codex 與 Antigravity 從 AGENTS.md 指向同一份規則。工具可用時由 agent 執行，不需要使用者記指令。沒有終端就標明未執行。只開其他 repo 時，從 Mini 路徑執行 `npm --prefix <Mini路徑> run pulse -- …`，各 repo 的修改仍在當地驗收。

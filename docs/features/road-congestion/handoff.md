@@ -1,4 +1,5 @@
 # Handoff — 路況 road_congestion（下游視角）
+<!-- portfolio-contract: platform:migrations/285_road_congestion_daily.sql -->
 
 > 契約定義在 gis-platform migration `285_road_congestion_daily.sql` + PMTiles pipeline。
 > 幾何 PMTiles pipeline：`taipei-gis-analytics/pipelines/transportation/road/06_export_highway_congestion_pmtiles.sh`

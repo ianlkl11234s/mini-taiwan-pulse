@@ -1,4 +1,5 @@
 # Handoff — 監看模式分割版面
+<!-- portfolio-contract: platform:migrations/348_lightning_nuclear_daily_rpc.sql -->
 
 ## 上游 RPC（2026-08-16 已 apply ✅）
 

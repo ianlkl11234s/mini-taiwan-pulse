@@ -22,7 +22,7 @@
 
 跨 repo 接手先用 `npm run resume -- --workspace` 查各 repo 路徑、版本差與入口缺漏。研究新國家用 analytics 的 `country-opendata-scout`，既有資料查 `catalog-search`，一整波落地從 `pulse-layer-release` 開始，只接前端用 `layer-onboarding`。記憶與技能維護見 [HARNESS](.claude/HARNESS.md#日常接手與回歸檢查)。
 
-整體盤點用 `npm run portfolio`（跨 repo，本地追蹤版本）。資料交接用 [交付清單與模型評測](scripts/dev/eval/README.md)，先核對來源證據，再用 `npm run delivery -- <清單.json> --strict` 找出缺項。清單齊備不會授權部署或自動關單。
+治理看板用 `npm run dashboard`，需要 VM 時用 `npm run dashboard -- --vm`。只在本機產生 HTML 快照，含內部待辦，不發布。整體盤點用 `npm run portfolio`（跨 repo，本地追蹤版本）。資料交接用 [交付清單與模型評測](scripts/dev/eval/README.md)，先核對來源證據，再用 `npm run delivery -- <清單.json> --strict` 找出缺項。清單齊備不會授權部署或自動關單。
 
 ## 常用指令
 

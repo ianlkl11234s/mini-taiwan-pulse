@@ -1,4 +1,5 @@
 # Handoff — 雙北國道逐車模擬 freewayTdcsSim（下游視角）
+<!-- portfolio-contract: analytics:docs/topic-research/freeway_tdcs/_status.md | analytics:pipelines/analysis/freeway_tdcs/README.md -->
 
 > **上游 SSOT**：`../../../taipei-gis-analytics/docs/topic-research/freeway_tdcs/_status.md`（研究狀態、模擬規則、已知限制）
 > 與 `../../../taipei-gis-analytics/pipelines/analysis/freeway_tdcs/README.md`（pipeline）。

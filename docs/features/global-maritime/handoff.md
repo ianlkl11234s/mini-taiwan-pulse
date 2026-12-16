@@ -1,4 +1,5 @@
 # Global Maritime handoff
+<!-- portfolio-contract: platform:migrations/371_aisstream_gfw_independent_contract.sql -->
 
 ## 2026-09-18 safe refresh follow-up (local repair; release pending)
 

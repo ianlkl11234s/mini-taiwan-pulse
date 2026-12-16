@@ -25,6 +25,7 @@ import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { LAYER_MANIFEST, MANIFEST_KEYS } from "../../src/data/layerManifest.ts";
+import { loadAllPacks } from "../../src/countries/packs.ts";
 import { COUNTRIES } from "../../src/constants/countries.ts";
 import { ensureStatisticsResearchDatasets, registeredDatasetsForLayer } from "../../src/research/researchDatasets.ts";
 import { panelForExplorationLayers } from "../../src/research/explorationNavigation.ts";
@@ -32,6 +33,7 @@ import { layerAlias, sharedTableWarning } from "./layer-status-helpers.mjs";
 import { checkWarehouseGate, indexRegistry } from "./layer-warehouse-status.mjs";
 
 // PF-7: statistics-recipe datasets register after their lazily imported details load.
+await loadAllPacks();
 await ensureStatisticsResearchDatasets();
 
 const root = resolve(fileURLToPath(new URL("../..", import.meta.url)));

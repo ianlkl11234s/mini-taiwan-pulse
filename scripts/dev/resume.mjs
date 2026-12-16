@@ -1,6 +1,6 @@
 // 唯讀。沿用入口檢查的 ID、封存界線、期限與台北日期規則。
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { BACKLOG_PATH, PROJECTS_PATH, STATE_WHITELIST, checkEntryDocs, extractIds, parseBacklog, taipeiToday } from "./check-entry-docs.mjs";
@@ -73,7 +73,15 @@ export function workspace(cwd) {
   const gis = dirname(dirname(git(cwd, "rev-parse", "--path-format=absolute", "--git-common-dir")));
   const report = ["本機追蹤分支快照，未 fetch。落後時按列出的路徑與 ref 用 git -C <路徑> show <ref>:<檔案>。"];
   for (const [name, [branch, ...paths]] of Object.entries(repos)) {
-    const dir = name === "mini-taiwan-pulse" ? resolve(cwd) : join(gis, name);
+    let dir = name === "mini-taiwan-pulse" ? resolve(cwd) : join(gis, name);
+    const sibling = resolve(cwd, "..", name);
+    // 同一組 worktree 優先，但不能誤用剛好同名的其他 repo。
+    if (dir !== sibling && existsSync(join(sibling, ".git"))) {
+      const common = path => git(path, "rev-parse", "--path-format=absolute", "--git-common-dir");
+      try {
+        if (common(dir) === common(sibling)) dir = sibling;
+      } catch { /* 回到既有主目錄，仍由下方檢查版本。 */ }
+    }
     const ref = "origin/" + branch;
     try {
       if (git(dir, "rev-parse", "--show-prefix")) throw Error();

@@ -2,12 +2,12 @@
 
 > 由 `scripts/research/build-layer-status.mjs` 產生，請勿手改；逐層明細見 [layer-status.csv](./layer-status.csv)。
 > 依據 [ADR-0014](../../../../.gis-agent-system/decisions/0014-pulse-analysis-warehouse.md)：L1 可操作、L2 可分析、L3 位置精度（屬性，不是關卡）。
-> L2 欄來自倉庫 catalog（`catalog.json 2026-11-21，倉庫 20261119T011401Z`；TH／ID／US／PR／GU／NO／EE／NL／CH／LU 與高公局六層取自倉庫 `20261201T080321Z`；雨水下水道取自 `20261202T142051Z`）；入倉狀態欄來自 pulse-data 登記簿（ADR-0023 成員清單 SSOT），兩者口徑不同時以入倉狀態為準。
+> L2 欄來自倉庫 catalog（`catalog.json 2026-11-21，倉庫 20261119T011401Z`；TH／ID／US／PR／GU／NO／EE／NL／CH／LU 與高公局六層取自倉庫 `20261201T080321Z`；雨水下水道、公司與房價十層取自 `20261202T142051Z`）；入倉狀態欄來自 pulse-data 登記簿（ADR-0023 成員清單 SSOT），兩者口徑不同時以入倉狀態為準。
 
 - 圖層總數：**2908**；L1 可操作：**2908/2908**
-- L2 倉庫可分析（spatial＋statistics＋attribute）：**1911/2908**（65.7%）
+- L2 倉庫可分析（spatial＋statistics＋attribute）：**1921/2908**（66.1%）
 - 共用混合幾何表但缺逐層 rowFilter（不計入上列）：30
-- 只有舊瀏覽器 reader：6；尚不可分析：941
+- 只有舊瀏覽器 reader：6；尚不可分析：931
 
 ## 各國入倉狀態（AG-14；以 pulse-data 登記簿為準）
 
@@ -71,7 +71,7 @@
 | 丹麥 | 55 | 0 | 0 | 0 | 0 | 55 | 0 |
 | 馬爾他 | 53 | 0 | 0 | 0 | 0 | 53 | 0 |
 | 中國 | 24 | 0 | 0 | 0 | 0 | 24 | 0 |
-| 統計 | 886 | 0 | 822 | 3 | 0 | 61 | 0 |
+| 統計 | 886 | 0 | 832 | 3 | 0 | 51 | 0 |
 | 世界 | 27 | 5 | 0 | 0 | 1 | 18 | 3 |
 | 模擬 | 44 | 0 | 0 | 0 | 0 | 44 | 0 |
 
@@ -79,7 +79,7 @@
 
 | 原因 | 圖層數 |
 |---|---|
-| dataset_not_in_warehouse | 553 |
+| dataset_not_in_warehouse | 543 |
 | upstream_catalog_missing | 93 |
 | unfiltered_shared_table | 30 |
 | derived_layer | 19 |

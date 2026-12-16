@@ -49,20 +49,31 @@ export function inventory(projects, backlog, today = taipeiToday()) {
   return {today,projectCounts:count(list,"state"),taskCounts:count(tasks,"state"),projects:list,tasks,deadlines,overlaps};
 }
 
-export function auditLinks(upstream, files, platform = []) {
+// 非標準交接要明寫 machine-readable contract；不可只因提到 repo 名稱就視為有效。
+// 格式：<!-- portfolio-contract: frontend | analytics:docs/path | platform:migrations/path -->
+export function auditLinks(upstream, files, platform = [], sources = {}) {
   const names = new Set(upstream);
   return files.map(({slug,text}) => {
+    const marker = text.match(/<!--\s*portfolio-contract:\s*([^>]+?)\s*-->/)?.[1]
+      ?.split("|").map(s => s.trim()).filter(Boolean) ?? [];
+    const contracts = marker.filter(s => s !== "frontend" && s !== "pending").map(s => {
+      const i = s.indexOf(":"); return i > 0 ? {repo:s.slice(0,i),path:s.slice(i+1)} : {repo:"",path:s};
+    });
+    const invalidContracts = contracts.filter(({repo,path}) => !Object.hasOwn(sources,repo) || !sources[repo].includes(path))
+      .map(({repo,path}) => (repo ? repo+":" : "")+path);
     const platformRefs = [...text.matchAll(/gis-platform\/docs\/handoff\/([\w.-]+\.md)\b/g)].map(m => m[1]);
     text = text.replace(/gis-platform\/docs\/handoff\/[\w.-]+\.md/g, "");
     const refs = [...new Set([...text.matchAll(/docs\/handoff\/([\w.-]+\.md)\b/g)].map(m => m[1]))];
     const missing = refs.filter(path => !names.has(path));
     missing.push(...platformRefs.filter(path => !platform.includes(path)).map(p => "gis-platform/" + p));
     const candidates = [slug+".md",slug+"-frontend.md"].filter(p => names.has(p));
-    const status = missing.length ? "引用不存在" : refs.length ? "已找到引用" :
+    const status = missing.length ? "引用不存在" : invalidContracts.length || marker.includes("pending") ? "非標準契約待確認" : refs.length ? "已找到引用" :
       platformRefs.length ? "平台引用存在" :
+      marker.includes("frontend") ? "純前端或本地資產" :
+      contracts.length ? "非標準引用路徑存在" :
       /N\/A：純前端|N\/A：既有|無上游新契約|純前端內部重構|純視覺實驗|無上游 handoff/.test(text) ? "沿用既有或純前端" :
       candidates.length ? "同名候選待確認" : "未找到標準引用";
-    return {slug,status,refs,platformRefs,missing,candidates};
+    return {slug,status,refs,platformRefs,missing,candidates,contracts,invalidContracts};
   });
 }
 
@@ -76,7 +87,18 @@ function handoffs() {
     .map(p => ({slug:p.split("/")[2],text:readFileSync(join(root,p),"utf8")}));
   const platform = join(gis, "gis-platform");
   const platformSha = git(platform, "rev-parse", "--verify", "origin/main^{commit}");
-  const links = auditLinks(upstream, files, git(platform, "ls-tree", "--name-only", platformSha+":docs/handoff").split("\n"));
+  // Do not enumerate an entire analytics checkout: its tree exceeds execSync's default buffer.
+  const platformFiles = git(platform, "ls-tree", "--name-only", platformSha+":docs/handoff").split("\n");
+  const contracts = auditLinks(upstream, files, platformFiles).flatMap(l => l.contracts);
+  const tracked = (name, dir, ref) => {
+    const paths = contracts.filter(c => c.repo === name).map(c => c.path)
+      .filter(p => /^[a-zA-Z0-9_./-]+$/.test(p) && !p.startsWith("/") && !p.split("/").includes(".."));
+    if (!paths.length) return [];
+    return git(dir, "--literal-pathspecs", "ls-tree", "--name-only", "-r", ref, "--", ...paths).split("\n");
+  };
+  const links = auditLinks(upstream, files, platformFiles, {
+    analytics:tracked("analytics",analytics,sha), platform:tracked("platform",platform,platformSha),
+  });
   return {analytics:sha,platform:platformSha,linkCounts:count(links,"status"),links};
 }
 
@@ -96,9 +118,9 @@ export function report(data, full) {
     "", "## 開放與歷史同 ID（需核對範圍）", "",
     ...overlaps.map(r => "- "+r.id+" BACKLOG L"+r.open+" / L"+r.closed),
     "", "## 交接需確認（部分採 catalog、migration 或研究文件）", "",
-    ...links.filter(r => ["未找到標準引用","引用不存在","同名候選待確認"].includes(r.status)).map(r => "- "+r.slug+" · "+r.status+" "+[...r.missing,...r.candidates].join(", "))];
+    ...links.filter(r => ["未找到標準引用","引用不存在","同名候選待確認","非標準契約待確認"].includes(r.status)).map(r => "- "+r.slug+" · "+r.status+" "+[...r.missing,...r.invalidContracts,...r.candidates].join(", "))];
   if (full) lines.push("", "## 全部交接", "",
-    ...links.map(l => "- "+l.slug+" · "+l.status+" "+[...l.refs,...l.platformRefs].join(", ")),
+    ...links.map(l => "- "+l.slug+" · "+l.status+" "+[...l.refs,...l.platformRefs,...l.contracts.map(c=>c.repo+":"+c.path)].join(", ")),
     "", "## 全部專案", "",
     ...projects.map(p => "- L"+p.line+" "+p.state+" "+p.name+" · "+p.date+" · "+short(p.next)),
     "", "## 全部任務（按狀態）", "",

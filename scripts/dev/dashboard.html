@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Pulse｜開發治理</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#182e31;font:15px/1.65 "PingFang TC","Microsoft JhengHei",sans-serif}
+header{background:#113b3c;color:white;border-bottom:5px solid #acf184}
+main,header>div{width:min(1180px,93%);margin:auto}header>div{display:flex;justify-content:space-between;align-items:center;padding:26px 0}
+h1,h2,p{margin:0}h1{font-size:clamp(24px,4vw,36px);letter-spacing:.05em}small,.meta{font:13px/1.65 ui-monospace,monospace;color:#516667}
+header small{color:#b7f693;letter-spacing:.14em}header .meta{color:#dfede8;text-align:right}
+section{border:1px solid #cedad3;border-radius:14px;background:white;margin:20px 0;padding:22px}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}.grid section{margin:0;min-width:0}
+h2{font-size:18px;margin-bottom:12px}#tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:22px 0}
+button,input,select{font:inherit;color:inherit;border:1px solid #bdd0c8;border-radius:8px;background:white;padding:8px 13px}
+button,summary,select{cursor:pointer}button:hover,button[aria-selected=true]{background:#184f4b;color:white}
+#tiles button{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:16px}
+b{font:600 32px/1.1 ui-monospace,monospace}nav,.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}input{flex:1;min-width:130px}
+.bar{display:flex;border-radius:5px;overflow:hidden;height:12px;margin:14px 0}.bar i{min-width:2px}
+#legend{display:grid;grid-template-columns:1fr 1fr;gap:6px}#legend button{font-size:14px;padding:5px 9px;display:flex;align-items:center;gap:9px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%}em{margin-left:auto;font:600 15px monospace}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #e5ece8}
+details{border-top:1px solid #dde6e1;overflow-wrap:anywhere}summary{padding:13px 5px;display:grid;gap:10px;grid-template-columns:140px 140px 1fr}
+summary:before{content:"＋";color:#187563;position:absolute}summary strong{padding-left:24px}details[open] summary:before{content:"－"}
+details[open]{background:#f3f8f5}article{padding:5px 18px 20px;white-space:pre-wrap}article h3{font-size:14px;color:#056958;margin:12px 0 2px}
+.warn{color:#a34a1c}output{display:block;margin-bottom:8px}footer{padding-bottom:35px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}#tiles{grid-template-columns:1fr 1fr;gap:6px}#tiles button{padding:10px;font-size:13px}b{font-size:24px}section{padding:13px}header>div{display:block}header .meta{text-align:left}summary{grid-template-columns:1fr 1fr}summary span:last-child{grid-column:1/-1}.row{flex-wrap:wrap}}
+</style>
+<header><div><div><small>MINI TAIWAN PULSE　/　HARNESS</small><h1>開發治理總覽</h1></div><div class="meta" id="stamp"></div></div></header>
+<main>
+<div id="tiles"></div>
+<div class="grid">
+<section><h2>任務分布</h2><div id="bar" class="bar"></div><div id="legend"></div></section>
+<section><h2>VM 與模型表現</h2><div id="summary"></div></section>
+</div>
+<section id="list"><nav></nav><div class="filters"><input type="search" aria-label="搜尋" placeholder="搜尋編號、主題、下一步"><select aria-label="狀態"></select><button id="reset">重設</button></div>
+<output class="meta" aria-live="polite"></output><div id="items"></div></section>
+<footer class="meta">僅供本機使用。資料取自工作樹與本機追蹤分支，未自動 fetch。重新產生含 VM 的快照用 npm run dashboard -- --vm。排程啟用與任務完成分開驗收。</footer>
+</main>
+<script>
+const d=/*SNAPSHOT*/;
+const $=s=>document.querySelector(s);
+const add=(parent,tag,text,cls='')=>{
+  const el=document.createElement(tag);el.textContent=text;el.className=cls;parent.append(el);return el
+};
+const stamp=t=>t?new Date(t).toLocaleString('zh-TW',{hour12:false,timeZone:'Asia/Taipei'}):'無紀錄';
+const state={ready:'待做',blocked:'受阻',conditional:'等條件',in_progress:'進行中',verifying:'待驗收',waiting_external:'等外部'};
+const colors=['#116b66','#cf6533','#905593','#4277b6','#74962f','#927020'];
+const data={
+  任務:d.tasks.map(t=>[t.id,state[t.state]+' · '+t.priority,t.item,{'下一步與阻礙':t.next,'驗收':t.acceptance,'來源':'BACKLOG.md L'+t.line},state[t.state]]),
+  專案:d.projects.map(p=>[p.name,p.state,p.next,{'最後進展':p.date,'來源':'PROJECTS.md L'+p.line},p.state]),
+  交接:d.links.map(l=>[l.slug,l.status,[...l.refs,...l.platformRefs,...l.contracts.map(c=>c.repo+":"+c.path),...l.missing,...l.candidates].join('、')||'請核對交接原文',{'來源':'docs/features/'+l.slug+'/handoff.md'},l.status]),
+  逾期:d.deadlines.map(t=>[t.id,t.date,t.task,{'負責':t.owner,'來源':'PROJECTS.md L'+t.line},t.owner]),
+  版本:d.workspace.map(s=>[s.split(' ')[0],'本機快照',s,{'提醒':'落後時先核對追蹤分支與未提交變更。'},'快照']),
+  自動化:[]
+};
+$('#stamp').textContent='台北時間 '+stamp(d.time)+' ／ '+d.mini.slice(0,9);
+const panel=$('#summary'), vm=d.vm;
+function metric(label,value,warn=false){
+ const r=add(panel,'div','','row');add(r,'span',label);add(r,'strong',value,warn?'warn':'');
+}
+if(vm){
+ const active=vm.jobs.filter(j=>j.count===1).length;
+ metric('必要排程各一條',active+' / '+vm.jobs.length,active!==vm.jobs.length);
+ metric('改善候選',vm.review?vm.review.count+' 筆':'未驗',!vm.review||vm.review.count>0);
+ const seen=new Set();
+ for(const job of vm.jobs)data.自動化.push([job.name,job.count+' 條排程','最近日誌 '+stamp(job.last),{'說明':'日誌時間不能證明產物已交付。'},'排程']);
+ data.自動化.push(['每週 Eval',vm.timer.ActiveState,vm.timer.NextElapseUSecRealtime||'下次未驗',{'報告時間':stamp(vm.review?.at),'缺紀錄數':vm.review?.missing??'未驗'},'排程']);
+ for(const r of vm.runs){
+   const model=r.id.split("Z-").at(-1), label=r.summary?r.summary.plain+' → '+r.summary.assisted+' / 24':'資料不完整';
+   if(!seen.has(model)){metric(model,label,!r.summary);seen.add(model)}
+   data.自動化.push([model,'模型評測',label,{'執行時間與模型（UTC）':r.id,'逐組結果':r.rows.map(x=>'題本 '+x.set+' '+x.mode+' '+x.correct+'/'+x.total+' · 高估 '+x.overstated.length+' · 誤報 '+x.falseOK.length+' · '+x.status).join('\n')},'評測']);
+ }
+ add(panel,'small','純規則 → 附工具結果。最近一次報告可能包含手動試跑。');
+}else add(panel,'p','VM 未驗，未取得排程及模型結果。','warn');
+let tab='任務';
+function btn(parent,label,action){const b=add(parent,'button',label);b.onclick=action;return b}
+for(const name of ['任務','專案','交接','逾期']){
+ const b=btn($('#tiles'),name,()=>choose(name));add(b,'b',data[name].length);
+}
+for(const [i,[key,label]] of Object.entries(state).entries()){
+ const count=d.taskCounts[key]||0;
+ if(count){const piece=add($('#bar'),'i','');piece.style.flex=count;piece.style.background=colors[i]}
+ const b=btn($('#legend'),'',()=>choose('任務',label));add(b,'i','','dot').style.background=colors[i];add(b,'span',label);add(b,'em',count);
+}
+for(const k in data)btn($('nav'),k,()=>choose(k));
+function choose(k,filter='',scroll=true){
+ tab=k;$('input').value='';
+ for(const b of $('nav').children)b.setAttribute('aria-selected',b.textContent===tab);
+ const s=$('select');s.replaceChildren(new Option('全部狀態',''));
+ for(const val of new Set(data[tab].map(x=>x[4])))s.add(new Option(val,val));
+ s.value=filter;show();if(scroll)$('#list').scrollIntoView()
+}
+function show(){
+ const q=$('input').value.trim().toLowerCase(), status=$('select').value;
+ const rows=data[tab].filter(r=>(!status||r[4]===status)&&JSON.stringify(r).toLowerCase().includes(q));
+ $('output').textContent=rows.length+' / '+data[tab].length+' 筆'+(rows.length?'　點選展開':'　目前無符合項目');
+ $('#items').replaceChildren();
+ for(const [id,label,title,parts] of rows){
+   const row=add($('#items'),'details',''), summary=add(row,'summary','');
+   add(summary,'strong',id);add(summary,'span',label);add(summary,'span',title.length>72?title.slice(0,72)+'…':title);
+   const body=add(row,'article',title);
+   for(const [key,val] of Object.entries(parts)){add(body,'h3',key);add(body,'div',val)}
+ }
+}
+$('input').oninput=show;$('select').onchange=show;$('#reset').onclick=()=>choose(tab);choose(tab,'',false);
+</script>
+</html>
