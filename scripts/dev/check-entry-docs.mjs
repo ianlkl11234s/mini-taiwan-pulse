@@ -26,6 +26,7 @@ export const RULES = {
   unknownId: "unknown-id",
   deadline: "deadline",
   state: "state",
+  handoff: "handoff",
   link: "link",
   archive: "archive-link",
 };
@@ -129,7 +130,10 @@ export function parseBacklog(text) {
       continue;
     }
     const id = cells[0];
-    if (!id) continue;
+    if (!id) {
+      if (inOpen) rows.push({ line: i + 1, raw: line, id, header, cells });
+      continue;
+    }
     // 列首複合 ID（AR-12/13、AR-14/15）展開後每個都登記，PROJECTS 引用 AR-13 才找得到（review F084）
     const rowIds = [id, ...extractIds(id)];
     if (inOpen) {
@@ -189,7 +193,22 @@ export function checkEntryDocs({ projects, backlog, today, fileExists = () => tr
   }
 
   // ── BACKLOG 未關閉段：State 白名單、連結存在
+  const seen = new Set();
   for (const r of bl.rows) {
+    if (r.header[0] !== "ID" || !r.header.includes("State")) {
+      push(BACKLOG_PATH, r.line, RULES.handoff, "缺 ID 或 State 表頭", r.raw);
+    } else {
+      const missing = ["Item", "Next action / blocker", "Acceptance"].filter(k => !r.cells[r.header.indexOf(k)]);
+      const why = [];
+      if (!r.id) why.push("列首 ID 不可空白");
+      for (const id of new Set([r.id, ...extractIds(r.id)])) {
+        if (seen.has(id)) why.push("任務 ID 重複 " + id);
+        seen.add(id);
+      }
+      if (r.cells.length !== r.header.length) why.push("欄數與表頭不符");
+      if (missing.length) why.push("缺 " + missing.join("、"));
+      if (why.length) push(BACKLOG_PATH, r.line, RULES.handoff, r.id + " " + why.join("；"), r.raw);
+    }
     const si = r.header.indexOf("State");
     if (si >= 0) {
       const state = (r.cells[si] ?? "").replace(/`/g, "");

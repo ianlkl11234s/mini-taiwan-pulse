@@ -1,6 +1,6 @@
 # Handoff — bus（下游視角）
 
-> **上游 SSOT**：`../../../taipei-gis-analytics/docs/handoff/bus.md`（尚未建，待補）
+> **上游 SSOT**：`../../../taipei-gis-analytics/docs/handoff/bus.md`
 >
 > 契約細節看上游，本檔只放前端接線簡表。
 
@@ -37,7 +37,7 @@
 
 ## 已知不對稱
 
-- 上游 `docs/handoff/bus.md` **尚未建** — 路線 shape 產出流程、`routeKey` 定義都散在其他文件
+- 已有上游契約（analytics eda0a8ff2）；同步前核對欄位與現行產物，文件存在不代表上線。
 - 全台擴展前 `MAX_INSTANCES` 上限、路線 JSON 是否切檔 by city — memory 只列「要點」未定案
 - 預處理腳本 `scripts/preprocess/build_bus_routes.py` **尚未建**
 

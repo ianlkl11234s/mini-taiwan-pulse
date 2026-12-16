@@ -18,7 +18,7 @@ Wrap-up 只處理記憶與收尾 commit；不因此取得 upload、deploy、push
 - 非本 session 的 dirty files 或 commits；標示後保留，不代為整理。
 
 然後讀 `.claude/memory/README.md` 的 routing。依本 session 事件**選讀**可能要更新的 memory；
-選中的檔案要讀完，但不固定讀 9 檔，也不整包讀 `.claude/memory/`。
+大型清單用 `npm run resume -- <ID>` 定位，讀完整命中列與相關段落。核對 PROJECTS 的期限結果、目前下一步與 BACKLOG 驗收，清掉已被新決定取代的指令。不要整包讀取。
 
 證據只來自本 session 對話、repo 現況、實際命令與已維護文件。不跨 session 臆測，不把 commit message 當 runtime 證明。
 
@@ -36,6 +36,7 @@ Wrap-up 只處理記憶與收尾 commit；不因此取得 upload、deploy、push
 - upload 後要分開記 readback（checksum / size / metadata）。
 - 自動測試記指令、範圍與結果；不把 tsc/unit tests 寫成視覺驗收。
 - browser 或 network 工具不可用時寫 `blocked`，不改用代碼推斷補勾。
+- 跨 repo 資料交付若有機讀清單，依 `scripts/dev/eval/README.md` 核對版本、首次缺口與證據。引用工具原始輸出；模型重述的摘要先用 `--compare` 核對。不能由清單推定 HTTP、stage、pull 或權限。
 - 非 release 任務可省略此矩陣。
 
 ### Contradiction gate
@@ -51,12 +52,14 @@ Wrap-up 只處理記憶與收尾 commit；不因此取得 upload、deploy、push
 依 `memory/README.md` 的當前定義分流，不為了「全更」而碰無關檔案。
 
 - `docs/PROJECTS.md`：更新相關專案列與「最後盤點」日期（發版時 `docsFreshness` 測試會檢查）。
-- `STATUS.md`：rewrite，只保留當前 touched repos、release truth、blockers 與下一步。
+- `STATUS.md`：僅發版時重寫最近一次發版 checkpoint。未發版工作留在 PROJECTS／BACKLOG 或 feature handoff。
 - `DATA_SCOPE.md`：數字必須直接從 canonical data、DB query、artifact metadata、`wc`/parser 或同等第一手來源驗證；不單信對話摘要或舊文件。
 - `BACKLOG.md`：每個未完成項都要有 blocker、next step 與 acceptance criteria；不以「待處理」結案。
 - `INCIDENTS.md` / `REFLECTIONS.md`：append-only；沒有新證據不回寫舊條目。
 - `PRINCIPLES.md`：新舊原則衝突時，明確取代舊原則並留演進原因。
 - `PLAYBOOKS.md`：只記已重複實證的流程。單次做法放 feature docs 或 reflection。
+
+改入口後跑 `npm run check:entry-docs`，再以受影響 ID 重查。期限取消只記原決策與日期，保留未結案任務。
 
 收尾必須留下 **next-session entry**：目標 repo/branch、當前 blocker、第一個可執行步驟、驗收條件。
 
