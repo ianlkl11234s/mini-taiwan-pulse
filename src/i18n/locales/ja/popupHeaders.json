@@ -60,6 +60,8 @@
   "popupHeader.fireHydrant": "消火栓",
   "popupHeader.livestockFarm": "畜産農場",
   "popupHeader.sportsVenue": "スポーツ施設",
+  "popupHeader.sportsEventVenue": "スポーツ大会の会場",
+  "popupHeader.sportsEventRoute": "大会コース",
   "popupHeader.medicalPOI": "医療機関",
   "popupHeader.emergencyHospitalLevel": "救急責任病院",
   "popupHeader.medicalIsochrone": "医療等時間圏",

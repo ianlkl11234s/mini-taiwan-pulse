@@ -1639,6 +1639,13 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("waterRecreationRestrictedAreas"),
         ],
       },
+      {
+        title: "賽事活動 Events",
+        layers: [
+          fromManifest("sportsEvents"),
+          fromManifest("sportsEventRoutes"),
+        ],
+      },
     ],
   },
 
