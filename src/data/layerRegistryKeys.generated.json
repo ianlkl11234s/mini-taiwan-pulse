@@ -305,6 +305,13 @@
   ]
  },
  {
+  "key": "atCultureState",
+  "country": "AT",
+  "datasets": [
+   "at_culture_state"
+  ]
+ },
+ {
   "key": "atFireStations",
   "country": "AT",
   "datasets": [
@@ -323,6 +330,13 @@
   "country": "AT",
   "datasets": [
    "at_functional_districts"
+  ]
+ },
+ {
+  "key": "atGeodeticPoints",
+  "country": "AT",
+  "datasets": [
+   "at_geodetic_tp"
   ]
  },
  {
@@ -351,6 +365,13 @@
   "country": "AT",
   "datasets": [
    "at_mass_movements"
+  ]
+ },
+ {
+  "key": "atMoorInventory",
+  "country": "AT",
+  "datasets": [
+   "at_moor_inventory"
   ]
  },
  {
@@ -487,6 +508,13 @@
   ]
  },
  {
+  "key": "atSchutzwaldHint",
+  "country": "AT",
+  "datasets": [
+   "at_schutzwald_hint"
+  ]
+ },
+ {
   "key": "atSportsLeisure",
   "country": "AT",
   "datasets": [
@@ -603,6 +631,13 @@
   "country": "AT",
   "datasets": [
    "at_wind_turbines"
+  ]
+ },
+ {
+  "key": "atWlvCatchments",
+  "country": "AT",
+  "datasets": [
+   "at_wlv_catchments"
   ]
  },
  {
@@ -2175,6 +2210,13 @@
   ]
  },
  {
+  "key": "dkAfforestationSubsidy",
+  "country": "DK",
+  "datasets": [
+   "dk_afforestation_subsidy"
+  ]
+ },
+ {
   "key": "dkAirports",
   "country": "DK",
   "datasets": [
@@ -2235,6 +2277,13 @@
   "country": "DK",
   "datasets": [
    "dk_cycle_routes_osm"
+  ]
+ },
+ {
+  "key": "dkDsoSubstations",
+  "country": "DK",
+  "datasets": [
+   "dk_dso_substations"
   ]
  },
  {
@@ -2308,6 +2357,13 @@
   ]
  },
  {
+  "key": "dkLighthouses",
+  "country": "DK",
+  "datasets": [
+   "dk_lighthouses"
+  ]
+ },
+ {
   "key": "dkMarinePlan",
   "country": "DK",
   "datasets": [
@@ -2333,6 +2389,20 @@
   "country": "DK",
   "datasets": [
    "dk_oil_gas"
+  ]
+ },
+ {
+  "key": "dkOsmPower",
+  "country": "DK",
+  "datasets": [
+   "dk_osm_power"
+  ]
+ },
+ {
+  "key": "dkOsmWaterWorks",
+  "country": "DK",
+  "datasets": [
+   "dk_osm_water_works"
   ]
  },
  {
@@ -2406,6 +2476,13 @@
   ]
  },
  {
+  "key": "dkRiverBasins",
+  "country": "DK",
+  "datasets": [
+   "dk_river_basins"
+  ]
+ },
+ {
   "key": "dkRivers",
   "country": "DK",
   "datasets": [
@@ -2462,10 +2539,24 @@
   ]
  },
  {
+  "key": "dkWaterWells",
+  "country": "DK",
+  "datasets": [
+   "dk_water_wells"
+  ]
+ },
+ {
   "key": "dkWindChargingOsm",
   "country": "DK",
   "datasets": [
    "dk_wind_charging_osm"
+  ]
+ },
+ {
+  "key": "dkWindFarms",
+  "country": "DK",
+  "datasets": [
+   "dk_wind_farms"
   ]
  },
  {
@@ -3818,6 +3909,13 @@
   ]
  },
  {
+  "key": "frCultureVenues",
+  "country": "FR",
+  "datasets": [
+   "fr_culture_venues"
+  ]
+ },
+ {
   "key": "frDefibrillators",
   "country": "FR",
   "datasets": [
@@ -3860,10 +3958,31 @@
   ]
  },
  {
+  "key": "frGroundwaterStations",
+  "country": "FR",
+  "datasets": [
+   "fr_groundwater_stations"
+  ]
+ },
+ {
   "key": "frHealthFacilities",
   "country": "FR",
   "datasets": [
    "fr_health_facilities"
+  ]
+ },
+ {
+  "key": "frHeritage",
+  "country": "FR",
+  "datasets": [
+   "fr_heritage"
+  ]
+ },
+ {
+  "key": "frHigherEd",
+  "country": "FR",
+  "datasets": [
+   "fr_higher_ed"
   ]
  },
  {
@@ -3888,6 +4007,13 @@
   ]
  },
  {
+  "key": "frLibraries",
+  "country": "FR",
+  "datasets": [
+   "fr_libraries"
+  ]
+ },
+ {
   "key": "frMainRoads",
   "country": "FR",
   "datasets": [
@@ -3898,7 +4024,7 @@
   "key": "frMuseums",
   "country": "FR",
   "datasets": [
-   "fr_museums"
+   "fr_museums_v2"
   ]
  },
  {
@@ -3951,6 +4077,13 @@
   ]
  },
  {
+  "key": "frPowerCapacity",
+  "country": "FR",
+  "datasets": [
+   "fr_odre_departement"
+  ]
+ },
+ {
   "key": "frPowerGrid",
   "country": "FR",
   "datasets": [
@@ -3993,10 +4126,38 @@
   ]
  },
  {
+  "key": "frSeismicZones",
+  "country": "FR",
+  "datasets": [
+   "fr_seismic_zones"
+  ]
+ },
+ {
   "key": "frSncfStations",
   "country": "FR",
   "datasets": [
    "fr_sncf_stations"
+  ]
+ },
+ {
+  "key": "frSocialCare",
+  "country": "FR",
+  "datasets": [
+   "fr_finess_social"
+  ]
+ },
+ {
+  "key": "frTrafficCounts",
+  "country": "FR",
+  "datasets": [
+   "fr_traffic_counts"
+  ]
+ },
+ {
+  "key": "frWaterIntakes",
+  "country": "FR",
+  "datasets": [
+   "fr_water_intakes"
   ]
  },
  {

@@ -14,7 +14,7 @@ mini-taiwan-pulse 是整個 Pulse 生態系的總 PM，現況只看三份，各�
 | 任務層 | [BACKLOG.md](BACKLOG.md) | 一列一個可關閉的 ID，依主題群分段（A 正式站目視包 … N 模擬實驗），每列標 Tier（底線／北極星／內容／待討論） |
 | 發版層 | [STATUS.md](STATUS.md) | 只留最近一次發版 checkpoint；舊段在 `docs/archive/<日期>/STATUS-history.md` |
 
-**開場讀法**：先讀 PROJECTS 上半部 → 需要細節才查 BACKLOG 對應主題群 → STATUS 只看最近發版。`.gis-agent-system` 只放 ADR（`decisions/`）與跨 repo 計畫書（`projects/<slug>/`），不放進度。
+**開場讀法**：`npm run resume` 看數量，`npm run resume -- <ID 或主題>` 看命中列。過期查 `npm run resume -- --due`，落後時在查詢參數前加 `--base` 讀 origin/develop。依行號核對正本 → STATUS 只看最近發版。`.gis-agent-system` 只放 ADR（`decisions/`）與跨 repo 計畫書（`projects/<slug>/`），不放進度。
 
 **已停更的狀態文件**（不要再更新，也不要從它們判斷現況）：
 
@@ -61,6 +61,7 @@ mini-taiwan-pulse 是整個 Pulse 生態系的總 PM，現況只看三份，各�
 | `closed-id` | PROJECTS 表格的「下一步」「正本」「BACKLOG」三欄引用的 ID 若只在 BACKLOG 已關閉段 → 紅。已完成的事寫在「做到哪」欄，或不寫 ID。縮寫（`SEC-3／4`、`DEV-2～6`、`VP-1～VP-13`）會展開比對。FB 列 Item 內〔slug〕後的原 ID（例 FB-023 的 BC-3）算未關閉。 |
 | `unknown-id` | 「BACKLOG」欄、其他欄「BACKLOG 」字樣之後（到「；」為止）、以及「下一步」欄以「ID：」開頭的子句，引用了 BACKLOG 查無的 ID → 紅（要先開列）。 |
 | `deadline` | 「有期限的事」表的期限早於今天（Asia/Taipei）且該列沒有結果標記 → **只警告**（本機列出、CI 輸出 `::warning::`，exit code 仍為 0）。檢查結果不該只因日期前進就讓 develop 與無關 PR 一起紅；**過期提醒的主要出口是開場 hook**（BACKLOG DEV-6：開場順便印出本檢查的過期清單），不要靠 CI 紅燈。期限取格內第一個日期（改期時新日期寫在前、原日期放括號）：`~2026-11-12～14` 取 14 日、`2027-03 前`／`約 2027-05` 取月底、`持續留意` 不檢查。**結果標記**寫在該列任一格：`〔結果 YYYY-MM-DD：一句結果〕`；〔待確認〕不算結果。處理方式：寫結果、刪列，或期限真的改了才改期（期限欄寫新日期並註明原日期與理由）；不要只為了消警告改期。 |
+| `handoff` | 未關閉任務的列首 ID 不重複，欄數與表頭一致，Item、下一步或阻因、驗收條件都需有內容。 |
 | `state` | BACKLOG 未關閉段的 State 必須在上面的 7 個白名單內。 |
 | `link` | 兩檔未關閉段的 markdown 相對連結（`[…](路徑)`）必須指向 repo 內存在的檔；連到 repo 外（`../../../.gis-agent-system/…` 這類跨 repo 路徑）與純文字路徑不檢查。 |
 | `archive-link` | PROJECTS「正本」欄不得連到 `docs/archive/`（封存檔不是正本）。BACKLOG FB 列的「原檔」連 archive 是刻意的，不受此限。 |
@@ -90,18 +91,7 @@ mini-taiwan-pulse 是整個 Pulse 生態系的總 PM，現況只看三份，各�
 
 使用者喊 `/wrap-up` 時觸發同名 skill，詳見 `.claude/skills/wrap-up/SKILL.md`：
 
-1. **README routing**：先讀本檔，確認核心檔、選讀檔與寫回邊界，不靠固定檔案數。
-2. **Selective reads**：用 `STATUS` 最新區段、`BACKLOG` / `PRINCIPLES` 標題索引做初步路由；確定要寫回的檔後，編輯前完整讀該檔。不整包讀 `memory/`，也不讀與本 session 無關的選讀檔。
-3. **Scope**：建立 scope ledger，列出 touched repos 的 current branch、upstream、intended base、commit range、worktree 狀態，external side effects，以及必須保留的平行 session dirty files / commits。
-4. **Evidence**：用對話、當前 repo 現況、path-scoped status/diff/log、測試、checksum／manifest／query 等第一手證據驗證數字與完成宣稱；commit message 不等於 runtime 證明。
-5. **Release matrix**：只要涉及 artifact 或 release，對每個 release unit 依 `build / contract/wire / stage / upload / readback / pull / deploy / HTTP / browser` 分開對帳；每格只能是 `done` / `failed` / `blocked` / `unknown` / `not run` / `N/A` 並附證據。`unknown` 只限證據不足、無法判定真實狀態；已知卡點用 `blocked`，尚未執行用 `not run`。非 release 任務可省略。
-6. **Contradiction**：memory、git、artifact 或 release state 互相衝突時，先列出證據與未解決點，不自行用單一來源覆寫。
-7. **Draft**：只提出「檔案／變動類型／證據／一句摘要」的可審核總表；使用者要求時才展開單檔草稿。
-8. **Confirm**：使用者明確選擇全採用、查看細節或 skip 哪些檔後，才寫回與 commit。
-9. **Atomic**：commit 前先記錄 `git diff --cached --name-only` 的 cached path set，辨識並保留 unrelated pre-staged paths。每個已核准 `.claude/memory/<file>` 先做 path-scoped diff-check 與 `git add <exact-path>`，再用 `git commit --only -m "..." -- <exact-path>` 建立一檔一個 `memory:` commit，`STATUS` 最後；不用 `git add -A`、不 amend、不 push。若同一 target memory file 混有平行 session hunks，path-scoped commit 無法隔離；必須停止並請使用者協調，不得整檔代 commit。hook 失敗而 commit 未產生時，修正後重跑同一 commit。
-10. **Closeout**：只確認 target memory paths clean，並列出仍保留的 unrelated staged 與 dirty state；留下 next-session entry（repo/branch、blocker、第一個可執行步驟、驗收條件）。回報 current branch/upstream/ahead-behind 與 release matrix 未竟事項；push/PR/deploy 需另行授權。
-
-Release matrix 的最小格式：
+執行順序與例外只維護在 [wrap-up](../skills/wrap-up/SKILL.md)。大型清單定位後讀完整相關列；發版才改 STATUS。保留無關修改，提交與外部操作依當次授權。
 
 | release unit | build | contract/wire | stage | upload | readback | pull | deploy | HTTP | browser |
 |---|---|---|---|---|---|---|---|---|---|
@@ -110,7 +100,7 @@ Release matrix 的最小格式：
 ## 記憶腐化檢查
 
 - `INCIDENTS` / `REFLECTIONS` 只 append，不刪除
-- `STATUS` 每次重寫，只保留當下狀態
+- `STATUS` 只在發版時重寫，保留最近一次發版 checkpoint
 - `PRINCIPLES` 衝突時：新原則覆蓋舊，舊的搬去 `INCIDENTS` 記錄演進
 - `/wrap-up` 跑完第 10 次後，回頭掃 `DATA_SCOPE` 是否過期
 

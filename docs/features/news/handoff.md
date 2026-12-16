@@ -1,6 +1,6 @@
 # Handoff — news（下游視角）
 
-> **上游 SSOT**：`../../../taipei-gis-analytics/docs/handoff/news.md`（尚未建，待補）
+> **上游 SSOT**：`../../../taipei-gis-analytics/docs/handoff/news.md`
 > 三 repo 契約散在：`data-collectors/collectors/news_events.py` + `gis-platform` migration 162~165 + 本 repo
 >
 > 契約細節看上游，本檔只放前端接線簡表。
@@ -52,12 +52,11 @@ Cluster RPC 每筆額外含：`event_count` / `latest_category` / `events`（jso
 
 ## 已知不對稱
 
-- 上游 `docs/handoff/news.md` **尚未建** — 三 repo 契約散在 collector code / migrations / 本 changelog
+- 已有上游契約（analytics eda0a8ff2）；同步前核對欄位與現行產物，文件存在不代表上線。
 - Zeabur env 狀態：memory 說已設，MEMORY.md 說「待設」— 待確認
 - 自由時報 RSS 在 Zeabur 雲端 IP 被 403（本地正常）— 若持續，改 UA 偽裝或走 Google News 間接
 - LLM 大規模失敗回收：url_norm 去重會讓「LLM 失敗的 URL 永遠不被重處理」— 6/12 已踩過（`google-genai` 沒裝），修法是 TRUNCATE 重跑；日後應寫 backfill
 
 ## TBD
 
-- 上游 handoff SSOT 何時建（三 repo 契約合流）
 - POI 級精度（北科大/台大醫院）路線 A+B 詳細規劃 — 參 session 紀錄

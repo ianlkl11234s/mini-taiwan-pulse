@@ -1,5 +1,7 @@
 # Handoff — 日本水資源
 
+> 上游 `taipei-gis-analytics/docs/handoff/jp-water.md`（第一批交付歷史，私人圖層依下方 2026-09-19 修訂與現行權限規則，舊授權不延用）。
+
 ## Immutable artifact contract
 
 Root pointer：`public/world/jp_water/release.json`，前端 URL 為 `/world/jp_water/release.json`。

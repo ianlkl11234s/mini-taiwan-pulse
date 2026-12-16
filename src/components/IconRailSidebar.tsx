@@ -346,6 +346,18 @@ export function IconRailSidebar({
           tooltip={t("panel.simulation.title")}
         />
 
+        {/* 地方輪廓 */}
+        <RailIcon
+          icon={Hexagon}
+          active={activePanel === "territory"}
+          onClick={() => {
+            // 鄉鎮檔案模式：點六角形＝離開檔案回到地方輪廓面板（不關掉 territory）
+            if (activePanel === "territory" && territoryStore.getSnapshot().profileCode) territoryStore.closeProfile();
+            else togglePanel("territory");
+          }}
+          tooltip={t("territory.rail")}
+        />
+
         {/* Locations */}
         <RailIcon
           icon={MapPin}
@@ -360,18 +372,6 @@ export function IconRailSidebar({
           active={activePanel === "datasource"}
           onClick={() => togglePanel("datasource")}
           tooltip={t("rail.datasource")}
-        />
-
-        {/* 領土格（原型）：灰色六角格底＋標籤上色＋點格看領土卡 */}
-        <RailIcon
-          icon={Hexagon}
-          active={activePanel === "territory"}
-          onClick={() => {
-            // 鄉鎮檔案模式：點六角形＝離開檔案回到地方輪廓面板（不關掉 territory）
-            if (activePanel === "territory" && territoryStore.getSnapshot().profileCode) territoryStore.closeProfile();
-            else togglePanel("territory");
-          }}
-          tooltip={t("territory.rail")}
         />
 
         {agentAvailable && onAgentToggle && (

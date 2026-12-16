@@ -29,4 +29,4 @@
 1. 決定要**取代**哪個原生 layer（可能是「發電廠 主要 Primary」+「高壓輸電線 Power Lines」）
 2. 補 legend + featureInfo panel（現在純視覺無 popup）
 3. 效能實測（zoom 5 全台 209 廠 + 2305 線 fps 要達 55+）
-4. **若換掉正式 layer**，才需要通知 `taipei-gis-analytics/docs/handoff/energy.md`（現階段不用）
+4. **若換掉正式 layer**，才需確認正式圖層的上游 owner 與現行資料契約（現階段不用）

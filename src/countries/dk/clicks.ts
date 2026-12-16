@@ -6,6 +6,12 @@ import type { GisLayerEntry } from "../../map/gisClickRegistry";
 export const DK_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry[]>> = {
   1: [
   // 丹麥（2026-12-05，47 層）：點、線在前，面最後（行政界最後；大範圍的面不可排在 POI 前，混合小面條目 dkAirports／dkParksOsm／dkWasteFacilitiesOsm 例外）
+  { layers: ["dk-lighthouses-circle"], type: "dkLighthouses" },
+  { layers: ["dk-wind-farms-circle"], type: "dkWindFarms" },
+  { layers: ["dk-dso-substations-circle"], type: "dkDsoSubstations" },
+  { layers: ["dk-water-wells-circle"], type: "dkWaterWells" },
+  { layers: ["dk-osm-power-circle"], type: "dkOsmPower" },
+  { layers: ["dk-osm-water-works-circle"], type: "dkOsmWaterWorks" },
   { layers: ["dk-roads-line"], type: "dkRoads" },
   { layers: ["dk-railways-tracks-line", "dk-railways-stations-circle"], type: "dkRailways" },
   { layers: ["dk-rail-stations-osm-circle"], type: "dkRailStationsOsm" },
@@ -52,6 +58,8 @@ export const DK_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   { layers: ["dk-maritime-zones-fill"], type: "dkMaritimeZones" },
   { layers: ["dk-coastal-zone-fill"], type: "dkCoastalZone" },
   { layers: ["dk-population-kommune-fill"], type: "dkPopulation" },
+  { layers: ["dk-afforestation-subsidy-fill"], type: "dkAfforestationSubsidy" },
+  { layers: ["dk-river-basins-fill"], type: "dkRiverBasins" },
   { layers: ["dk-admin-kommune-line", "dk-admin-region-line", "dk-admin-country-line", "dk-admin-kommune-fill"], type: "dkAdminBoundaries" },
   ],
   // <codemod:append DK_PACK_CLICK_SLOTS>
