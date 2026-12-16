@@ -8,6 +8,7 @@ export declare const RULES: {
   unknownId: string;
   deadline: string;
   state: string;
+  handoff: string;
   link: string;
   archive: string;
 };
