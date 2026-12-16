@@ -433,9 +433,9 @@ async function _fetchPlaActivityHistoryRaw(): Promise<PlaActivityDayPoint[]> {
 }
 export const fetchPlaActivityHistory = cachedOnce(_fetchPlaActivityHistoryRaw, TTL_DAILY);
 
-/** CDC 公衛週報 — realtime.public_health_weekly（最新 ISO 週的 3 個指標） */
+/** CDC 公衛週報 — realtime.public_health_weekly（最新 ISO 週的 2 個指標：類流感、腸病毒） */
 export interface CdcDisease {
-  id: "flu" | "dengue" | "entero";
+  id: "flu" | "entero";
   label: string;
   en: string;
   value: string;
@@ -459,7 +459,6 @@ const EMPTY_HEALTH: PublicHealthWeek = { week: 0, diseases: [] };
 
 const HEALTH_DEFAULTS: Record<CdcDisease["id"], { label: string; en: string; unit: string; color: string }> = {
   flu:    { label: "類流感", en: "ILI",         unit: "門急診/週", color: "#22c55e" },
-  dengue: { label: "登革熱", en: "DENGUE",      unit: "本週確診",  color: "#f97316" },
   entero: { label: "腸病毒", en: "ENTEROVIRUS", unit: "急診人次",  color: "#eab308" },
 };
 
@@ -469,11 +468,11 @@ const HEALTH_DEFAULTS: Record<CdcDisease["id"], { label: string; en: string; uni
  *
  * ⚠️ 2026-08-21 修的 bug：少了這張對照表，下面的 `if (!def) continue` 會把
  * 類流感與腸病毒兩張卡**默默丟掉**，畫面上只剩登革熱一張（RPC 其實一直回 3 筆）。
+ * 2026-12 起前端不再顯示登革熱（疾管署撤掉來源，PH-2）：RPC 若仍回 dengue 列，這裡查不到定義就丟棄。
  * 只對照不改前端 id —— `CdcDisease["id"]` 是元件的 React key 與色盤鍵，改名要動到別處。
  */
 const HEALTH_ID_ALIAS: Record<string, CdcDisease["id"]> = {
   influenza:   "flu",
-  dengue:      "dengue",
   enterovirus: "entero",
 };
 

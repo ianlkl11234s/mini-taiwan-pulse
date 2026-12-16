@@ -37,7 +37,6 @@
   "enum.pressureLevel.alert": "警戒",
   "enum.pressureLevel.emergency": "緊急",
   "enum.cdcDisease.flu": "インフルエンザ様疾患",
-  "enum.cdcDisease.dengue": "デング熱",
   "enum.cdcDisease.entero": "エンテロウイルス",
   "enum.cdcUnit.門急診/週": "外来・救急受診数/週",
   "enum.cdcUnit.本週確診": "今週の確定数",
