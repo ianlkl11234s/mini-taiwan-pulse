@@ -9,7 +9,7 @@
  * 上色時依領地自己的資料涵蓋判斷（GLOBE-6）。
  */
 import type { CountryCode } from "../../constants/countries.generated";
-import { territoryForPolygon } from "../globeTerritories";
+import { territoryForPolygon } from "../../constants/globeTerritories";
 
 export const GLOBE_SHAPES_PATH = "src/map/globeCountryShapes.generated.json";
 export const WORLD_ATLAS_FILE = "world-atlas/countries-50m.json";

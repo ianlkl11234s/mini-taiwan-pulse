@@ -13,7 +13,7 @@
  * 逐層結果見 GLOBE-6 的 PR 描述。新增或移除母國圖層後重查，更新本表。
  * 沒列在這裡的外島（加拿大北極群島、日本、印尼、菲律賓、丹麥 Bornholm 等）是本土的一部分，跟著母國。
  */
-import type { CountryCode } from "../constants/countries.generated";
+import type { CountryCode } from "./countries.generated";
 
 export type TerritoryCoverage = "data" | "none" | "unknown";
 

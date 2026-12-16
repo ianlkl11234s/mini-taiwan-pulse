@@ -3,7 +3,7 @@ import { createRequire } from "node:module";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { COUNTRIES } from "../../constants/countries";
-import { GLOBE_TERRITORIES } from "../globeTerritories";
+import { GLOBE_TERRITORIES } from "../../constants/globeTerritories";
 import { GLOBE_SHAPES_PATH, NATURAL_EARTH_IDS, WORLD_ATLAS_FILE, buildGlobeShapes, renderGlobeShapes, type Topology } from "./globeShapesCodegen";
 
 const root = join(import.meta.dirname, "..", "..", "..");

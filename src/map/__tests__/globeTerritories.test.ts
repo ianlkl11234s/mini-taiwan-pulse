@@ -5,7 +5,7 @@ import type { Map as MapboxMap } from "mapbox-gl";
 import type { CountryCode } from "../../constants/countries";
 import { countryLayerKeys } from "../../components/sidebar/layerPanels";
 import { GATED_LAYERS } from "../../components/sidebar/layerCatalog";
-import { GLOBE_TERRITORIES, globeTerritoryStates, layerSetSignature, territoryCoverage, territoryForPolygon, type GlobeTerritory } from "../globeTerritories";
+import { GLOBE_TERRITORIES, globeTerritoryStates, layerSetSignature, territoryCoverage, territoryForPolygon, type GlobeTerritory } from "../../constants/globeTerritories";
 import { applyGlobePaint } from "../globeOverviewLayers";
 import type { GlobeCountry } from "../globeOverviewModel";
 

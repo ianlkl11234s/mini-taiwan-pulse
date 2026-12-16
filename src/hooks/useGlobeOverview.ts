@@ -10,7 +10,7 @@ import mapboxgl, { type Map as MapboxMap } from "mapbox-gl";
 import { useViewerIsOwner, useVisibleCountries } from "../state/countryStore";
 import { countryLayerCounts } from "../components/sidebar/countryLayerCounts";
 import { countryLayerKeys } from "../components/sidebar/layerPanels";
-import { globeTerritoryStates } from "../map/globeTerritories";
+import { globeTerritoryStates } from "../constants/globeTerritories";
 import type { CountryCode } from "../constants/countries";
 import { globeCountries, globeEdgeCountries, resolveLabelCollisions, type GlobeCountry } from "../map/globeOverviewModel";
 import { applyGlobePaint, ensureGlobeLayers, globeLayersPresent, keepGlobeLayersBelowData, removeGlobeLayers, type GlobeShapes } from "../map/globeOverviewLayers";
