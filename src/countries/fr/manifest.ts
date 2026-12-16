@@ -3,7 +3,7 @@
 import type { FrDataKey, FrLayerKey } from "./keys";
 import type { LayerManifestEntry } from "../../data/layerManifest";
 import { layerName } from "../../data/layerManifest";
-import { Radio, Activity, Anchor, Bird, Cable, Cross, Droplets, Factory, Flame, Fuel, Gauge, HeartPulse, Hospital, Landmark, Layers, Leaf, Map, Mountain, Plane, PlugZap, Radiation, Route, Scale, School, Shield, Siren, TrainFront, TrainTrack, TreeDeciduous, Trees, Users, Waves, Wind, type LucideIcon } from "lucide-react";
+import { Activity, Car, Castle, Droplet, GraduationCap, HeartHandshake, Library, Pipette, Theater, Zap, Radio, Anchor, Bird, Cable, Cross, Droplets, Factory, Flame, Fuel, Gauge, HeartPulse, Hospital, Landmark, Layers, Leaf, Map, Mountain, Plane, PlugZap, Radiation, Route, Scale, School, Shield, Siren, TrainFront, TrainTrack, TreeDeciduous, Trees, Users, Waves, Wind, type LucideIcon } from "lucide-react";
 import { FR_DATA_SPECS, phText } from "./frDataLayers";
 
 /** 法國第 0–6 波 34 層（2026-12-05）：規格在 frDataLayers.ts，本表只放側欄分類、名稱、關鍵字；說明取規格圖例第一句。範圍：本土＋5 海外省，101 省。 */
@@ -41,6 +41,17 @@ const FR_DATA_ENTRY_META: Record<FrDataKey, { theme: string; group: string; zh: 
   frPolice: { theme: "執法治安", group: "警政", zh: "警察局與憲兵隊", alt: "Police & Gendarmerie", icon: Shield, topics: ["法國", "警察", "憲兵", "Gendarmerie"] },
   frJustice: { theme: "執法治安", group: "司法", zh: "法院與監所", alt: "Courts & Prisons", icon: Scale, topics: ["法國", "法院", "監獄", "監所"] },
   frMuseums: { theme: "文化", group: "博物館", zh: "博物館", alt: "Museums", icon: Landmark, topics: ["法國", "博物館", "美術館", "羅浮宮"] },
+  // 補洞（2026-12-16）
+  frTrafficCounts: { theme: "交通", group: "道路", zh: "高速公路交通量", alt: "Motorway Traffic Counts", icon: Car, topics: ["法國", "高速公路", "交通量", "TMJA", "AADT"] },
+  frLibraries: { theme: "文化", group: "圖書館", zh: "公共圖書館", alt: "Public Libraries", icon: Library, topics: ["法國", "圖書館", "bibliothèque", "閱讀"] },
+  frCultureVenues: { theme: "文化", group: "文化場所", zh: "文化場所", alt: "Cultural Venues", icon: Theater, topics: ["法國", "電影院", "劇場", "檔案館", "書店", "Basilic"] },
+  frHeritage: { theme: "文化", group: "文化資產", zh: "受保護文化資產", alt: "Protected Heritage", icon: Castle, topics: ["法國", "歷史建築", "文化資產", "世界遺產", "Monument historique", "Mérimée"] },
+  frHigherEd: { theme: "教育", group: "高等教育", zh: "高等教育機構", alt: "Higher-education Institutions", icon: GraduationCap, topics: ["法國", "大學", "高等教育", "grandes écoles"] },
+  frSocialCare: { theme: "社福長照", group: "社福機構", zh: "社福與長照機構", alt: "Social-care Facilities (FINESS)", icon: HeartHandshake, topics: ["法國", "長照", "安養", "身心障礙", "兒少保護", "FINESS", "EHPAD"] },
+  frGroundwaterStations: { theme: "水資源", group: "地下水", zh: "地下水位站", alt: "Groundwater-level Stations", icon: Droplet, topics: ["法國", "地下水", "水位", "ADES", "Hub'Eau"] },
+  frWaterIntakes: { theme: "水資源", group: "取水", zh: "取水設施", alt: "Water Intakes", icon: Pipette, topics: ["法國", "取水", "水井", "BNPE", "Hub'Eau"] },
+  frSeismicZones: { theme: "災害", group: "地震", zh: "地震分區", alt: "Seismic Zones", icon: Activity, topics: ["法國", "地震", "分區", "zonage sismique", "Géorisques"] },
+  frPowerCapacity: { theme: "能源", group: "發電", zh: "發電與儲能容量（依省）", alt: "Generation & Storage Capacity (by Department)", icon: Zap, topics: ["法國", "裝置容量", "發電", "儲能", "ODRÉ"] },
   frCemeteries: { theme: "殯葬", group: "點位", zh: "墓園", alt: "Cemeteries", icon: Cross, topics: ["法國", "墓園", "公墓"] },
 };
 

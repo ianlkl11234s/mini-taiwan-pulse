@@ -1612,7 +1612,7 @@ frHydroStations,水文測站 Hydrometric Stations,FR,法國,水資源,custom,ver
 frJustice,法院與監所 Courts & Prisons,FR,法國,執法治安,custom,verified,fr_justice,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,法國IGN BD TOPO 法院 479 處與監所 199 處（面轉代表點）
 frLandslides,坡地災害事件 Ground Movements,FR,法國,災害,custom,verified,fr_landslides,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"法國BRGM BDMvt 坡地災害事件 67,527 件（塌陷 25,771、滑動 18,450、落石 15,373、河岸侵蝕 4,786、流動 3,147）；類別由來源代碼 1–5 對照，約三成沒有發生日"
 frMainRoads,主要道路 Main Roads,FR,法國,交通,custom,verified,fr_main_roads,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"法國IGN BD TOPO 重要度 1 的路段 68,587 段（高速公路與主幹國道）；全量 2,057 萬段屬大檔，未上"
-frMuseums,博物館 Museums,FR,法國,文化,custom,verified,fr_museums,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"法國IGN BD TOPO「博物館」區域 1,468 處（面轉代表點）"
+frMuseums,博物館 Museums,FR,法國,文化,custom,verified,fr_museums_v2,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"法國博物館 2,140 處（文化部 Musée de France 認證館 1,214＋IGN BD TOPO 博物館區域 926）"
 frNatura2000,Natura 2000 Natura 2000,FR,法國,自然保育,custom,verified,fr_natura2000,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"法國INPN Natura 2000：棲地指令區（SIC／ZSC）1,308 處與鳥類指令區（ZPS）375 處，兩者常重疊"
 frNatureReserves,自然保留區 Nature Reserves,FR,法國,自然保育,custom,verified,fr_nature_reserves,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,法國INPN 國家自然保留區（RNN）183 處與區域自然保留區（RNR）195 處
 frNuclearSites,核設施 Nuclear Installations,FR,法國,災害,custom,verified,fr_nuclear_sites,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,法國Géorisques 核設施 85 處：核電廠 19、燃料循環 16、除役中 15、廢棄物管理 11、研究 11；未與 ASNR 官方清單逐一核對
@@ -2892,3 +2892,13 @@ luRivers,河川水體 River Water Bodies,LU,盧森堡,水資源,custom,verified,
 luForestDistricts,森林分區與自然步道 Forest Districts & Nature Trails,LU,盧森堡,自然保育,custom,verified,lu_forest_anf,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"盧森堡森林分區 64 個與自然教學步道 42 條"
 luBiosphere,Minett 生物圈 Minett Biosphere Zones,LU,盧森堡,自然保育,custom,verified,lu_biosphere,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"盧森堡 Minett 生物圈核心、緩衝、過渡區 59 面"
 luSettlementCores,居住核心 Settlement Cores,LU,盧森堡,人口社經,custom,verified,lu_settlement_cores,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"盧森堡居住密集聚落 308 個（附人口）"
+frTrafficCounts,高速公路交通量 Motorway Traffic Counts,FR,法國,交通,custom,verified,fr_traffic_counts,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"法國特許經營高速公路網 1,100 個計數路段的年平均日交通量（TMJA，2021／2022／2024 計數年）"
+frLibraries,公共圖書館 Public Libraries,FR,法國,文化,custom,verified,fr_libraries,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"法國文化部市鎮與跨市鎮圖書館名冊 15,515 處（含面積、座位、館藏、借閱等活動數據）"
+frCultureVenues,文化場所 Cultural Venues,FR,法國,文化,custom,verified,fr_culture_venues,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"法國文化部 Basilic 名冊的電影院、劇場、檔案館、書店、報刊店、Microfolie 等 18,021 處"
+frHeritage,受保護文化資產 Protected Heritage,FR,法國,文化,custom,verified,fr_heritage,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"法國文化部 Basilic 名冊的歷史建築、考古遺址、庭園、世界遺產等 51,330 處"
+frHigherEd,高等教育機構 Higher-education Institutions,FR,法國,教育,custom,verified,fr_higher_ed,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"法國高教研究部主要高等教育機構 239 所（含註冊人數）"
+frSocialCare,社福與長照機構 Social-care Facilities (FINESS),FR,法國,社福長照,custom,verified,fr_finess_social,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"法國 FINESS 現行社會與醫療社會領域機構 49,479 處"
+frGroundwaterStations,地下水位站 Groundwater-level Stations,FR,法國,水資源,custom,verified,fr_groundwater_stations,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"法國 Hub'Eau 地下水位站 23,414 站（只有站點與量測期間）"
+frWaterIntakes,取水設施 Water Intakes,FR,法國,水資源,custom,verified,fr_water_intakes,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"法國 Hub'Eau BNPE 取水設施 84,056 點（精確位置 67,379＋市鎮中心點 16,677，後者位置只到市鎮）"
+frSeismicZones,地震分區 Seismic Zones,FR,法國,災害,custom,verified,fr_seismic_zones,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"法國市鎮級法定地震分區 1–5 級溶合成 5 組面（Géorisques）"
+frPowerCapacity,發電與儲能容量（依省） Generation & Storage Capacity (by Department),FR,法國,能源,custom,verified,fr_odre_departement,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"法國 ODRÉ 登記簿 143,712 筆依省加總的裝置容量（MW，不等於發電量）"

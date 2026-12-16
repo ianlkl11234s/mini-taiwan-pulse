@@ -9279,6 +9279,13 @@
    "s3_key": "deploy-assets/world/fr_coastal_structures.pmtiles"
   },
   {
+   "path": "public/world/fr_culture_venues.pmtiles",
+   "bytes": 11034133,
+   "sha256": "41162cd36b954835d7edbbd8bb67e970f706a11bc6661f9164a3ec486b41e466",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/fr_culture_venues.pmtiles"
+  },
+  {
    "path": "public/world/fr_defibrillators.pmtiles",
    "bytes": 47188043,
    "sha256": "5dc069b8eb6c749e00ef0f0ef0fc1115aaad825cd29f7fdb3fbe27e01df66f5f",
@@ -9298,6 +9305,13 @@
    "sha256": "4d1bc1c65a09314fb32c6551de66da4dbcfc34b7ce33d0f380cbbf328e6d24f8",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/fr_ev_charging.pmtiles"
+  },
+  {
+   "path": "public/world/fr_finess_social.pmtiles",
+   "bytes": 20169773,
+   "sha256": "24578f7fc0fb8bbf2eabd97b8388863d4fe48a37bca4c65dab01d5085ac75609",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/fr_finess_social.pmtiles"
   },
   {
    "path": "public/world/fr_fire_stations.pmtiles",
@@ -9321,11 +9335,32 @@
    "s3_key": "deploy-assets/world/fr_gas_pipelines.pmtiles"
   },
   {
+   "path": "public/world/fr_groundwater_stations.pmtiles",
+   "bytes": 16014181,
+   "sha256": "624bdf29fb941f65efbbb01e8f7fb1ed0023f8254aabee0c57ec2a38f93c3dbb",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/fr_groundwater_stations.pmtiles"
+  },
+  {
    "path": "public/world/fr_health_facilities.pmtiles",
    "bytes": 7916065,
    "sha256": "e2e2fea37febb6a4997b530ad6d3064d5c799824eaaab1b7d50892346f5a90ad",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/fr_health_facilities.pmtiles"
+  },
+  {
+   "path": "public/world/fr_heritage.pmtiles",
+   "bytes": 24769508,
+   "sha256": "2ade291900e83e1c94c09ed263f71fc4d26294dbd20d77630f13d73e0080dbed",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/fr_heritage.pmtiles"
+  },
+  {
+   "path": "public/world/fr_higher_ed.pmtiles",
+   "bytes": 343930,
+   "sha256": "ba04faed484525f70aac95d8ca5091876eaaa9dfa6e228ac1d4c839519a00058",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/fr_higher_ed.pmtiles"
   },
   {
    "path": "public/world/fr_hydro_stations.pmtiles",
@@ -9349,6 +9384,13 @@
    "s3_key": "deploy-assets/world/fr_landslides.pmtiles"
   },
   {
+   "path": "public/world/fr_libraries.pmtiles",
+   "bytes": 10552363,
+   "sha256": "d80bd147b79f488e2f7c14cdcf72ed53b00ebe6c92096cb5221f93e2bf4f2a0f",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/fr_libraries.pmtiles"
+  },
+  {
    "path": "public/world/fr_main_roads.pmtiles",
    "bytes": 9196540,
    "sha256": "afb38ffa96b625707fcddf81d8fe47bd33cce4758e44a4b3c5ad49f8255acd4d",
@@ -9361,6 +9403,13 @@
    "sha256": "ff9182871a85b3a278686e35e82b8f9a8b478f98c5f1e659cd1c1158fa83a24a",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/fr_museums.pmtiles"
+  },
+  {
+   "path": "public/world/fr_museums_v2.pmtiles",
+   "bytes": 2707466,
+   "sha256": "46dad800600d7afc3cac0e004562b5fe67757d61b75c4936b28b4449f53d22b2",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/fr_museums_v2.pmtiles"
   },
   {
    "path": "public/world/fr_natura2000.pmtiles",
@@ -9382,6 +9431,13 @@
    "sha256": "82e319d63989f7e92e08a6e23e09f645205b4427b2514d24c6d2b14b8df37235",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/fr_nuclear_sites.pmtiles"
+  },
+  {
+   "path": "public/world/fr_odre_departement.pmtiles",
+   "bytes": 973660,
+   "sha256": "bcae1a67006dfda2b176abda486a9e2fcf33ee6eb0db3f379d70d8ae6592443f",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/fr_odre_departement.pmtiles"
   },
   {
    "path": "public/world/fr_parks.pmtiles",
@@ -9447,11 +9503,32 @@
    "s3_key": "deploy-assets/world/fr_schools.pmtiles"
   },
   {
+   "path": "public/world/fr_seismic_zones.pmtiles",
+   "bytes": 5933928,
+   "sha256": "f9220f52361910fe7add9174a3323c7ed706ba3e840d6e49c5eaaa94e7249a3e",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/fr_seismic_zones.pmtiles"
+  },
+  {
    "path": "public/world/fr_sncf_stations.pmtiles",
    "bytes": 5914046,
    "sha256": "a28d6f3cb0b2b8f9c76ea7df2d7c20b0171b3af4db5f9782896022c159276f0c",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/fr_sncf_stations.pmtiles"
+  },
+  {
+   "path": "public/world/fr_traffic_counts.pmtiles",
+   "bytes": 1394772,
+   "sha256": "82c026911321d69ca409cebf54ee10b01ade5e35ac4d1966908515d4a321443d",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/fr_traffic_counts.pmtiles"
+  },
+  {
+   "path": "public/world/fr_water_intakes.pmtiles",
+   "bytes": 22353325,
+   "sha256": "5ec8009d506fc008ee806dcd5b2c31100dd4cb2d0959940e80c746e7212a07ba",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/fr_water_intakes.pmtiles"
   },
   {
    "path": "public/world/fr_water_quality_stations.pmtiles",

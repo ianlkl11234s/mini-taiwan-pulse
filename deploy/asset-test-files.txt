@@ -375,3 +375,14 @@ public/world/dk_river_basins.pmtiles
 public/world/dk_afforestation_subsidy.pmtiles
 public/world/dk_osm_power.pmtiles
 public/world/dk_osm_water_works.pmtiles
+public/world/fr_culture_venues.pmtiles
+public/world/fr_finess_social.pmtiles
+public/world/fr_groundwater_stations.pmtiles
+public/world/fr_heritage.pmtiles
+public/world/fr_higher_ed.pmtiles
+public/world/fr_libraries.pmtiles
+public/world/fr_museums_v2.pmtiles
+public/world/fr_odre_departement.pmtiles
+public/world/fr_seismic_zones.pmtiles
+public/world/fr_traffic_counts.pmtiles
+public/world/fr_water_intakes.pmtiles
