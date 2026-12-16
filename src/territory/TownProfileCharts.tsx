@@ -225,7 +225,25 @@ export function BlockView({ block, code, theme, isDark, lang, fmt, fmtMoney, fmt
       <DetailSlot code={code} theme={theme} isDark={isDark}>
         {(d, file) => block.id === "pyramid" ? <PyramidChart detail={d} name={block.title} theme={theme} isDark={isDark} fmt={fmt} />
           : block.id === "income" ? <SparkChart years={d?.income?.years} values={d?.income?.median_wan} name={block.title} lang={lang} theme={theme} isDark={isDark} fmtValue={fmtMoney} calendarYears />
-          : block.id === "hp" ? <SparkChart years={d?.hp?.years} values={d?.hp?.med} name={block.title} lang={lang} theme={theme} isDark={isDark} fmtValue={fmtPing} partial={{ year: HP_PARTIAL_YEAR, label: T.profilePartialYear }} />
+          : block.id === "hp" ? <>
+            <SparkChart years={d?.hp?.years} values={d?.hp?.med} name={block.title} lang={lang} theme={theme} isDark={isDark} fmtValue={fmtPing} partial={{ year: HP_PARTIAL_YEAR, label: T.profilePartialYear }} />
+            {note.open && d?.hp?.n.some((n) => n !== null && n > 0) && (
+              <div className="tp-rownote" style={{ color: theme.textMuted }}>
+                <div>{T.profileHpCounts}</div>
+                <div className="tp-samples">
+                  {d.hp.years.map((year, i) => {
+                    const n = d.hp?.n[i];
+                    return (
+                      <span key={year}>
+                        <span>{year}{year === HP_PARTIAL_YEAR ? ` (${T.profilePartialYear})` : ""}</span>
+                        <b>{n == null ? T.uncovered : fmt(n)}</b>
+                      </span>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </>
           : block.id === "pres" ? <PresChart detail={d} file={file} name={block.title} lang={lang} theme={theme} isDark={isDark} fmt={fmt} />
           : <StackChart id={block.id} detail={d} file={file} lang={lang} theme={theme} isDark={isDark} fmt={fmt} />}
       </DetailSlot>

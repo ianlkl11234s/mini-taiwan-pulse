@@ -5,9 +5,10 @@ import Pbf from "pbf";
 import { join } from "node:path";
 import { beforeEach, describe, expect, it } from "vitest";
 import { translate } from "../../i18n/translate";
+import { GRID_FIELDS, gridAttribute, profilePins, rowLayer } from "../townProfileThemes";
 import { territoryStore } from "../territoryStore";
 import {
-  SECTION_DEFS, MAIN_MAX, buildRow, buildSections, enMoney, rowValueText, similarRow, shortName, hiLoRows, leadSentence, popText, rankLabel, scoreState, sectionIntro, similarTowns, townTitle,
+  SECTION_DEFS, MAIN_MAX, buildRow, buildSections, detailSections, enMoney, rowValueText, similarRow, shortName, hiLoRows, leadSentence, profileParagraph, popText, rankLabel, scoreState, sectionIntro, similarTowns, townTitle,
   type IndTuple, type ProfileCtx, type TownProfile, type TownProfilesFile,
 } from "../townProfileModel";
 import { HAZARD_MIN_RATIO, POP_BREAKS, ZOOM_MAX, ZOOM_MIN, cameraZoom, fitZoom, tileZoomFor } from "../townProfileHexLayer";
@@ -48,6 +49,39 @@ const make = (lang: "zh-TW" | "en" | "ja", towns: TownProfilesFile["towns"] = {}
   const fmt = ((n: number, o?: Intl.NumberFormatOptions) => new Intl.NumberFormat(INTL[lang], o).format(n)) as ProfileCtx["fmt"];
   return { t, fmt, lang, schema: SCHEMA, towns, bizName: (c) => SCHEMA.industry_div[c] ?? c, countyName: (zh) => zh };
 };
+
+describe("鄉鎮明細比較", () => {
+  it("簡介使用當地實值，保留年份與名次方向，跳過重複的人口和缺值", () => {
+    const town = baseTown();
+    for (const lang of ["zh-TW", "en", "ja"] as const) {
+      const ctx = make(lang);
+      const row = { ...buildRow("old", town, ctx), year: "2025" };
+      const summary = profileParagraph(town, ctx, "10008020", [buildRow("reg_pop", town, ctx), { ...row, value: null, name: "MISSING" }, row]);
+      expect(summary).toContain(lang === "en" ? town.en : town.tw);
+      expect(summary).toContain("2025");
+      expect(summary).toContain(row.rank!);
+      expect(summary).not.toMatch(/MISSING|territory\.|[{}]/);
+    }
+  });
+
+  it("不跨次累積說明，名次與白話排除同值，中位數採各鄉鎮等權", () => {
+    const t = baseTown();
+    t.ind.bus = ind(84.49, 1, 4, 0.83, 2);
+    t.ind.stop = ind(99.51, 1, 4, 1);
+    t.ind.flood = ind(2, 1, 4, 0.16, 2);
+    t.ind.debris = ind(0, 1, 4, 0.16, 2);
+    const ctx = make("zh-TW", { a: t, b: baseTown(), c: baseTown(), d: t });
+    const get = () => detailSections(t, ctx).flatMap((s) => s.rows);
+    const rows = get();
+    const bus = rows.find((r) => r.id === "bus")!;
+    expect(bus).toMatchObject({ value: "84.5", comparison: "高於 2 個鄉鎮 · 並列", median: "62.2%", notes: ["公車鐵路服務"] });
+    expect(get().find((r) => r.id === "bus")!.notes).toEqual(bus.notes);
+    expect(buildRow("reg_pop", t, ctx).notes).toEqual([]);
+    expect(rows.find((r) => r.id === "stop")!.value).toBe("99.5");
+    expect(rows.find((r) => r.id === "flood")!.comparison).toContain("低於 2 個鄉鎮");
+    expect(rows.find((r) => r.id === "debris")!.position).toBeNull();
+  });
+});
 
 describe("鄉鎮檔案：句子", () => {
   it("三語定位句都有句號、沒有未替換的 {x}、沒有 key 字串", () => {
@@ -279,6 +313,34 @@ describe("鄉鎮檔案：地圖", () => {
 
 describe("鄉鎮檔案：開關與還原", () => {
   beforeEach(() => { territoryStore.setOpen(false); territoryStore.setOpen(true); });
+  it("只釘選特色對應的真實格網，不把死傷、假日人流、火災或空屋率冒充格內值", () => {
+    expect(profilePins(["acc_casualty", "weekend_ratio", "fire", "unused_housing", "forest"])).toEqual(["forest_ratio"]);
+    expect(profilePins(["inc", "old", "work_pop", "cvs", "stop", "bus"])).toEqual(["cvs_count", "transit"]);
+    expect(rowLayer("price")).toBe("sale_count");
+    expect(profilePins(["income_spread", "growth"])).toEqual([]);
+    expect(rowLayer("acc_casualty")).toBeUndefined();
+    expect(GRID_FIELDS.every((key) => tileZoomFor(key) === 11)).toBe(true);
+  });
+  it("切換明細不覆蓋捷徑，切換鄉鎮不沿用前一地的選項", () => {
+    territoryStore.openProfile("10005090");
+    territoryStore.setProfilePins("10005090", ["forest_ratio"]);
+    expect(territoryStore.getSnapshot().profileLayer).toBe("forest_ratio");
+    territoryStore.setProfileLayer("slope_mean_deg");
+    territoryStore.setProfilePins("10005090", ["forest_ratio"]);
+    expect(territoryStore.getSnapshot()).toMatchObject({ profilePins: ["forest_ratio"], profileLayer: "slope_mean_deg" });
+    territoryStore.openProfile("10004010");
+    territoryStore.setProfilePins("10005090", ["forest_ratio"]);
+    expect(territoryStore.getSnapshot()).toMatchObject({ profilePins: [], profileLayer: "pop" });
+  });
+  const attributesPath = join(root, "public/geo/h3_territory/attributes_20261215.json");
+  it.skipIf(!existsSync(attributesPath))("逐格欄位均有 res8 統計和多語名稱", () => {
+    const list = JSON.parse(readFileSync(attributesPath, "utf8")).attributes;
+    for (const field of GRID_FIELDS) {
+      const attr = gridAttribute(list, field);
+      expect(attr?.stats?.["8"], field).toBeTruthy();
+      expect(attr?.name_en && attr.name_ja, field).toBeTruthy();
+    }
+  });
   it("開檔案不動地圖上色與選取；關閉回到原狀", () => {
     territoryStore.setMode("town");
     territoryStore.select({ town_code: "10008010", res: 7 } as never);
@@ -420,24 +482,22 @@ describe.skipIf(!existsSync(REAL))("鄉鎮檔案：資料契約（本機有檔�
     expect(buildRow("inc", pl, ctx).rank).toMatch(/^(並列)?第 \d+ 低$/);
     expect(buildRow("er", pl, ctx).rank).toMatch(/^第 \d+ (遠|近)$/);
   });
-  it("句子與列的數字一致：森林、淹水、避難容量、床位、買房年數、公車比例（全部鄉鎮、三語）", () => {
-    for (const lang of ["zh-TW", "en", "ja"] as const) {
-      const ctx = realCtx(lang);
-      for (const [code, t] of Object.entries(data.towns)) {
-        const secs = buildSections(t, ctx);
-        const row = (id: string) => secs.flatMap((x) => x.rows).find((r) => r.id === id) ?? { value: null, unit: "" };
-        const hz = secs.find((x) => x.id === "hazard");
-        for (const id of ["forest", "flood"]) { const r = row(id); if (r.value !== null) expect(hz?.intro, `${lang} ${code} ${id}`).toContain(`${r.value}${r.unit}`); }
-        const care = secs.find((x) => x.id === "care");
-        const bed = row("bed"); if (bed.value !== null && bed.value !== "0") expect(care?.intro, `${lang} ${code} bed`).toContain(bed.value);
-        const hs = secs.find((x) => x.id === "housing");
-        const pir = row("st_pir_std"); if (pir.value !== null) expect(hs?.intro, `${lang} ${code} pir`).toContain(pir.value);
-        const tr = secs.find((x) => x.id === "transport");
-        const bus = row("bus"); if (bus.value !== null && tr?.intro) expect(tr.intro, `${lang} ${code} bus`).toContain(bus.value);
-        const lead = leadSentence(t, ctx, code);
-        const sh = row("st_shelter_indoor_per100");
-        if (sh.value !== null && /避難|shelter|避難/i.test(lead)) expect(lead, `${lang} ${code} 避難`).toContain(sh.value);
-      }
+  it.each(["zh-TW", "en", "ja"] as const)("句子與列的數字一致：森林、淹水、避難容量、床位、買房年數、公車比例（全部鄉鎮、%s）", (lang) => {
+    const ctx = realCtx(lang);
+    for (const [code, t] of Object.entries(data.towns)) {
+      const secs = buildSections(t, ctx);
+      const row = (id: string) => secs.flatMap((x) => x.rows).find((r) => r.id === id) ?? { value: null, unit: "" };
+      const hz = secs.find((x) => x.id === "hazard");
+      for (const id of ["forest", "flood"]) { const r = row(id); if (r.value !== null) expect(hz?.intro, `${lang} ${code} ${id}`).toContain(`${r.value}${r.unit}`); }
+      const care = secs.find((x) => x.id === "care");
+      const bed = row("bed"); if (bed.value !== null && bed.value !== "0") expect(care?.intro, `${lang} ${code} bed`).toContain(bed.value);
+      const hs = secs.find((x) => x.id === "housing");
+      const pir = row("st_pir_std"); if (pir.value !== null) expect(hs?.intro, `${lang} ${code} pir`).toContain(pir.value);
+      const tr = secs.find((x) => x.id === "transport");
+      const bus = row("bus"); if (bus.value !== null && tr?.intro) expect(tr.intro, `${lang} ${code} bus`).toContain(bus.value);
+      const lead = leadSentence(t, ctx, code);
+      const sh = row("st_shelter_indoor_per100");
+      if (sh.value !== null && /避難|shelter|避難/i.test(lead)) expect(lead, `${lang} ${code} 避難`).toContain(sh.value);
     }
   });
   it("缺值鄉鎮（金沙鎮、烏坵鄉、萬榮鄉）與少於 3 個相似的鄉鎮，三語都組得出句子", () => {

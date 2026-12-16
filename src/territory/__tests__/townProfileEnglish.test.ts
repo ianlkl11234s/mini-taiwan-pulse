@@ -53,6 +53,7 @@ describe.skipIf(!existsSync(PROFILES))("鄉鎮英文名（本機有檔才跑）"
     const entries = Object.entries(profiles.towns);
     expect(entries.length).toBe(368);
     for (const [code, t] of entries) {
+      expect(places[`enum.place.${code}`], code).toBe(t.en);
       expect(t.en, code).toBeTruthy();
       expect(t.en, code).not.toMatch(CJK);
     }
