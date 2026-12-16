@@ -1,7 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { readFileSync, realpathSync, readdirSync } from "node:fs";
+import { mkdirSync, copyFileSync, mkdtempSync, rmSync, writeFileSync, readFileSync, realpathSync, readdirSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { main, needsManifest, snapshot } from "./pulse.mjs";
 import { resolve } from "node:path";
 import { checkEntryDocs } from "./check-entry-docs.mjs";
 import { inventory, auditLinks } from "./portfolio.mjs";
@@ -88,10 +90,11 @@ test("兩端 SessionStart 共用可執行腳本，離線只回短路由", () => 
     assert.ok(hooks.some(h => h.type === "command" && h.command === script), path);
   }
   const out = JSON.parse(execFileSync(resolve(script), [], { encoding: "utf8", timeout: 8000,
-    env: { ...process.env, CLAUDE_PROJECT_DIR: process.cwd(), PULSE_HOOK_NO_FETCH: "1" },
+    env: { ...process.env, CLAUDE_PROJECT_DIR: process.cwd(), PULSE_HOOK_NO_FETCH: "1", PULSE_HOOK_NO_AGS_SYNC: "1" },
   })).hookSpecificOutput;
   assert.equal(out.hookEventName, "SessionStart");
   assert.match(out.additionalContext, /npm run resume/);
+  assert.match(out.additionalContext, /npm run pulse -- start/);
   assert.match(out.additionalContext, /layer-onboarding/);
   assert.ok(out.additionalContext.length < 1800);
 });
@@ -151,4 +154,68 @@ test("沒有 ID、未填契約與標示禁止公開不放行", () => {
   assert.equal(inspectDelivery({...row, handoff: "?", backlink: "?"}).first, "H");
   assert.equal(inspectDelivery({...row, rights: "restricted"}).first, "S");
   assert.equal(inspectDelivery({...row, license: "禁止公開"}).first, "S");
+});
+
+test("Codex、Antigravity 和 Claude Code 共用開工與交付指令", () => {
+  assert.match(read("AGENTS.md"), /CLAUDE\.md/);
+  for (const path of ["AGENTS.md", "CLAUDE.md"]) {
+    for (const command of ["start", "finish"]) assert.ok(read(path).includes("npm run pulse -- " + command), path);
+  }
+  const scripts = JSON.parse(read("package.json")).scripts;
+  assert.equal(scripts.pulse, "node scripts/dev/pulse.mjs");
+  assert.match(read(".claude/hooks/manifest-guard.sh"), /npm run --silent test:manifest/);
+  for (const file of scripts["test:manifest"].split(" ").slice(2)) assert.ok(read(file).length);
+  assert.throws(() => main(["start", "--check", "AT"]), /npm run pulse/);
+  assert.throws(() => main(["pause", "A-1", "只有進度"]), /npm run pulse/);
+  assert.throws(() => main(["finish", "--skip"]), /npm run pulse/);
+});
+
+test("追蹤分支落後時查同一提交，無追蹤版本時明示未驗", () => {
+  assert.equal(snapshot("local", "base", 3).ref, "base");
+  assert.equal(snapshot("local", "base", 0).ref, undefined);
+  assert.match(snapshot("local").label, /未驗/);
+});
+
+test("不同程序接手同一主題，舊交接不覆蓋任務正本，無相鄰 repo 仍可用", t => {
+  const dir = mkdtempSync(resolve(tmpdir(), "pulse-handoff-"));
+  t.after(() => rmSync(dir, {recursive: true, force: true}));
+  const run = (cmd, ...args) => execFileSync(cmd, args, {cwd:dir, encoding:"utf8"});
+  const pulse = (...args) => run(process.execPath, "scripts/dev/pulse.mjs", ...args);
+  for (const path of ["scripts/dev", "docs", ".claude/memory"]) mkdirSync(resolve(dir, path), {recursive:true});
+  for (const file of ["pulse", "resume", "check-entry-docs", "check-doc-numbers"]) {
+    const path = "scripts/dev/" + file + ".mjs";
+    copyFileSync(path, resolve(dir,path));
+  }
+  writeFileSync(resolve(dir,"docs/WORKFLOWS.md"), "## layer 圖層驗收\n");
+  writeFileSync(resolve(dir,"docs/PROJECTS.md"), projects);
+  writeFileSync(resolve(dir,".claude/memory/BACKLOG.md"), tasks);
+  run("git", "init", "-q");
+  run("git", "add", ".");
+  run("git", "-c", "user.name=Fixture", "-c", "user.email=test@example.invalid",
+    "-c", "commit.gpgSign=false", "commit", "-qm", "fixture");
+  pulse("pause", "a-1", "初查", "舊交接");
+  pulse("pause", "A-1", "已比對", "等待讀回");
+  pulse("pause", "../A-1", "另一工作", "不可混入");
+  const out = pulse("start", "layer", "A-1");
+  assert.match(out, /圖層驗收/);
+  assert.match(out, /等待讀回/);
+  assert.match(out, /Acceptance → 點數一致/);
+  assert.match(out, /無 origin\/develop/);
+  assert.doesNotMatch(out, /舊交接|不可混入/);
+  assert.equal(readdirSync(resolve(dir, ".claude/.cache/pulse-handoffs")).length, 2);
+});
+
+test("圖層共用守門涵蓋國家 manifest，文件變更不觸發", () => {
+  for (const file of ["data/layerManifest", "data/layerParamsSpec", "countries/at/manifest"])
+    assert.ok(needsManifest(["README.md", "src/" + file + ".ts"]));
+  assert.equal(needsManifest(["docs/manifest.ts"]), false);
+});
+
+test("交付缺證據時嚴格檢查結束碼非零", t => {
+  const dir = mkdtempSync(resolve(tmpdir(), "pulse-delivery-"));
+  t.after(() => rmSync(dir, {recursive: true, force: true}));
+  const file = resolve(dir, "incomplete.json");
+  writeFileSync(file, JSON.stringify({id:"AT", version:"1", kind:"static", goal:"display", evidence:[]}));
+  assert.throws(() => execFileSync(process.execPath, ["scripts/dev/delivery.mjs", file, "--strict"]),
+    err => err.status === 1 && JSON.parse(err.stdout)[0].first === "S");
 });

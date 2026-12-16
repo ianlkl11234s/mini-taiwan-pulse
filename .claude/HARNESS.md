@@ -1,6 +1,6 @@
-# HARNESS — 本專案的 Claude Code 運作系統
+# HARNESS — Mini Taiwan Pulse 開發工作流
 
-> 這份是「**我的 Claude Code harness 怎麼組起來、怎麼維護**」的操作手冊。
+> 共用入口適用 Codex、Claude Code 和 Antigravity。下方標有客戶端名稱的 hook 與設定只適用該工具。
 >
 > 與相鄰文件的分工：
 > - [`FRAMEWORK.md`](./FRAMEWORK.md) = **可移植的記憶框架** spec（搬去別的專案照抄用）
@@ -10,6 +10,24 @@
 > 最後校準：2026-07-03（全文）；2026-10-16 只更新 L1 開場注入、L3 工具表與 hooks。§4 MCP、§5 體檢表仍是 2026-07-03 快照，MCP 現況（例如 pulse-research）以 `claude mcp list` 為準。
 
 ---
+
+## 跨工具開發
+
+以 Mini 為工作區根目錄。Claude Code 讀 CLAUDE.md，Codex 與 Antigravity 從 AGENTS.md 指向同一份規則。工具可用時由 agent 執行，不需要使用者記指令。沒有終端就標明未執行。只開其他 repo 時，從 Mini 路徑執行 `npm --prefix <Mini路徑> run pulse -- …`，各 repo 的修改仍在當地驗收。
+
+例如交接奧地利圖層，三端可在同一工作樹依次執行以下步驟。
+
+```sh
+npm run pulse -- start country 奧地利
+npm run pulse -- pause 奧地利 "已核對 src/countries/at/manifest.ts" "待比對來源更新時間"
+npm run pulse -- start layer 奧地利
+npm run pulse -- finish
+```
+
+- start 使用本地追蹤快照，不 fetch。落後時依同一提交查方法、任務與檔案，另看本地差異。字面查重可能漏同義詞。方法與 skill 依 docs/WORKFLOWS.md 正本，讀不到相鄰 repo 就列未驗。依 team 分工選可用能力，單一模型可依序執行。
+- pause 在忽略的 `.claude/.cache/pulse-handoffs/` 只留每個主題最近一筆。優先用固定 ID，同主題並行請分開 ID。下次 start 顯示時間、提交和交接，須重驗，不能當成現況。切換工作樹或機器時用 BACKLOG 的進度、下一步與驗收欄。不要複製整段對話或憑證。
+- finish 執行 diff 空白檢查、Harness 回歸與入口文件檢查。涉及 manifest 或 layerParamsSpec 時加跑三組圖層測試。資料驗收用 `npm run pulse -- finish path/to/delivery.json` 加跑嚴格檢查，未附清單不能推論資料已交付。失敗要修正或留阻礙。瀏覽器、正式讀回、PR 與部署各自列證據。
+- 開場 hook 只提示，Claude 編輯時另有即時守門。CI 的 check:harness 檢查入口與回歸案例，無法證明每個客戶端實際讀取規則。換工具抽驗時開新對話，要求接續同 ID 並比對路徑、下一步與未驗項。
 
 ## 日常接手與回歸檢查
 

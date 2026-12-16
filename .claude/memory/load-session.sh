@@ -140,7 +140,7 @@ fi
 
 STATUS="$STATUS" python3 - <<'JSON_OUTPUT'
 import json, os
-base = "Mini Taiwan Pulse：依 AGENTS.md／CLAUDE.md 做本次工作。接手用 npm run resume -- 任務ID，落後時加 --base 查追蹤分支；全盤檢查用 npm run portfolio，找方法用 npm run guide。按需查 .claude/memory/README.md 或 docs/features 的相關指標；不要整包載入 STATUS、BACKLOG 或 PRINCIPLES。圖層／資料接線使用 layer-onboarding，保留來源、時間、缺值與 geometry 語意。"
+base = "Mini Taiwan Pulse：依 AGENTS.md／CLAUDE.md 做本次工作。開發用 npm run pulse -- start <方法> <主題>，交付前用 npm run pulse -- finish。單查用 npm run resume -- 任務ID，落後時加 --base 查追蹤分支；全盤檢查用 npm run portfolio，找方法用 npm run guide。按需查 .claude/memory/README.md 或 docs/features 的相關指標；不要整包載入 STATUS、BACKLOG 或 PRINCIPLES。圖層／資料接線使用 layer-onboarding，保留來源、時間、缺值與 geometry 語意。"
 status = os.environ.get("STATUS", "").strip()
 ctx = base + ("\n工作區新鮮度：\n" + status if status else "")
 print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": ctx}}, ensure_ascii=False))
