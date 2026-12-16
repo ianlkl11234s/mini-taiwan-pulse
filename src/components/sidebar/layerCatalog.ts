@@ -309,6 +309,7 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     "執法治安",
     "文化",
     "殯葬",
+    "社福長照",
     FRANCE_TELECOM_THEME_TITLE,
   ],
   KR: [
@@ -3089,7 +3090,7 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "鐵路", layers: [fromManifest("frSncfStations"), fromManifest("frRailways")] },
       { title: "機場與港口", layers: [fromManifest("frAirports"), fromManifest("frPorts")] },
-      { title: "道路", layers: [fromManifest("frMainRoads")] },
+      { title: "道路", layers: [fromManifest("frMainRoads"), fromManifest("frTrafficCounts")] },
       { title: "交通事故", layers: [fromManifest("frRoadAccidents")] },
     ],
   },
@@ -3098,7 +3099,7 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "FR",
     defaultCollapsed: true,
     groups: [
-      { title: "發電", layers: [fromManifest("frPowerPlants")] },
+      { title: "發電", layers: [fromManifest("frPowerPlants"), fromManifest("frPowerCapacity")] },
       { title: "電網", layers: [fromManifest("frPowerGrid")] },
       { title: "再生能源", layers: [fromManifest("frWindTurbines")] },
       { title: "油氣", layers: [fromManifest("frGasPipelines")] },
@@ -3112,7 +3113,7 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "核能", layers: [fromManifest("frNuclearSites")] },
-      { title: "地震", layers: [fromManifest("frEarthquakes")] },
+      { title: "地震", layers: [fromManifest("frEarthquakes"), fromManifest("frSeismicZones")] },
       { title: "坡地災害", layers: [fromManifest("frLandslides")] },
       { title: "地層下陷", layers: [fromManifest("frClayShrinkSwell")] },
     ],
@@ -3125,6 +3126,8 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "水文測站", layers: [fromManifest("frHydroStations")] },
       { title: "水質與污水", layers: [fromManifest("frWaterQualityStations")] },
       { title: "水利設施", layers: [fromManifest("frCoastalStructures")] },
+      { title: "地下水", layers: [fromManifest("frGroundwaterStations")] },
+      { title: "取水", layers: [fromManifest("frWaterIntakes")] },
     ],
   },
   {
@@ -3143,6 +3146,7 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "學校", layers: [fromManifest("frSchools")] },
+      { title: "高等教育", layers: [fromManifest("frHigherEd")] },
     ],
   },
   {
@@ -3152,6 +3156,14 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "醫療院所", layers: [fromManifest("frHealthFacilities")] },
       { title: "急救", layers: [fromManifest("frDefibrillators")] },
+    ],
+  },
+  {
+    title: "社福長照",
+    country: "FR",
+    defaultCollapsed: true,
+    groups: [
+      { title: "社福機構", layers: [fromManifest("frSocialCare")] },
     ],
   },
   {
@@ -3170,6 +3182,9 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "博物館", layers: [fromManifest("frMuseums")] },
+      { title: "圖書館", layers: [fromManifest("frLibraries")] },
+      { title: "文化場所", layers: [fromManifest("frCultureVenues")] },
+      { title: "文化資產", layers: [fromManifest("frHeritage")] },
     ],
   },
   {
@@ -5254,6 +5269,7 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "機場與港口", layers: [fromManifest("dkAirports"), fromManifest("dkPorts")] },
       { title: "橋梁隧道", layers: [fromManifest("dkRailStructures")] },
       { title: "自行車", layers: [fromManifest("dkCycleRoutesOsm")] },
+      { title: "燈塔", layers: [fromManifest("dkLighthouses")] },
     ],
   },
   {
@@ -5261,11 +5277,11 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "DK",
     defaultCollapsed: true,
     groups: [
-      { title: "電網", layers: [fromManifest("dkSubstations")] },
+      { title: "電網", layers: [fromManifest("dkSubstations"), fromManifest("dkDsoSubstations")] },
       { title: "電廠", layers: [fromManifest("dkPowerPlantsJrc")] },
       { title: "管線與儲槽", layers: [fromManifest("dkOilGas")] },
       { title: "分區", layers: [fromManifest("dkHeatPlan")] },
-      { title: "再生能源", layers: [fromManifest("dkWindChargingOsm")] },
+      { title: "再生能源", layers: [fromManifest("dkWindChargingOsm"), fromManifest("dkWindFarms"), fromManifest("dkOsmPower")] },
       { title: "加油站", layers: [fromManifest("dkFuelStationsOsm")] },
     ],
   },
@@ -5277,7 +5293,9 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "水質與污水", layers: [fromManifest("dkWastewaterPlants"), fromManifest("dkBathingWaters")] },
       { title: "河川", layers: [fromManifest("dkRivers")] },
       { title: "水源保護", layers: [fromManifest("dkBnbo")] },
-      { title: "自來水", layers: [fromManifest("dkWaterSupplyAreas")] },
+      { title: "自來水", layers: [fromManifest("dkWaterSupplyAreas"), fromManifest("dkOsmWaterWorks")] },
+      { title: "取水井", layers: [fromManifest("dkWaterWells")] },
+      { title: "流域", layers: [fromManifest("dkRiverBasins")] },
     ],
   },
   {
@@ -5304,7 +5322,7 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "保護區", layers: [fromManifest("dkProtectedAreas"), fromManifest("dkNatura2000")] },
-      { title: "林地", layers: [fromManifest("dkAfforestation")] },
+      { title: "林地", layers: [fromManifest("dkAfforestation"), fromManifest("dkAfforestationSubsidy")] },
     ],
   },
   {
@@ -5397,7 +5415,7 @@ const THEME_CATALOG: ThemeDef[] = [
   },
 
   // ───────────────────────────────────────────────────────────────
-  // 🇦🇹 奧地利（2026-12-05 第 1–5 波，50 層；9 Bundesländer、2,092 Gemeinden）
+  // 🇦🇹 奧地利（2026-12-05 第 1–5 波 50 層＋2026-12-16 補洞；9 Bundesländer、2,092 Gemeinden）
   // ───────────────────────────────────────────────────────────────
   {
     title: "底圖",
@@ -5406,6 +5424,7 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "行政邊界", layers: [fromManifest("atAdminBoundaries"), fromManifest("atFunctionalDistricts")] },
       { title: "地名", layers: [fromManifest("atPlaces")] },
+      { title: "測量標點", layers: [fromManifest("atGeodeticPoints")] },
     ],
   },
   {
@@ -5458,7 +5477,7 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "AT",
     defaultCollapsed: true,
     groups: [
-      { title: "坡地災害", layers: [fromManifest("atMassMovements"), fromManifest("atWlvEvents")] },
+      { title: "坡地災害", layers: [fromManifest("atMassMovements"), fromManifest("atWlvEvents"), fromManifest("atWlvCatchments")] },
       { title: "警報", layers: [fromManifest("atWienSirens")] },
     ],
   },
@@ -5476,8 +5495,8 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "保護區", layers: [fromManifest("atProtectedAreas")] },
-      { title: "濕地", layers: [fromManifest("atRamsar")] },
-      { title: "保安林", layers: [fromManifest("atBannwald")] },
+      { title: "濕地", layers: [fromManifest("atRamsar"), fromManifest("atMoorInventory")] },
+      { title: "保安林", layers: [fromManifest("atBannwald"), fromManifest("atSchutzwaldHint")] },
       { title: "自然紀念物", layers: [fromManifest("atNaturalMonuments")] },
     ],
   },
@@ -5523,7 +5542,7 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "宗教", layers: [fromManifest("atReligiousSites")] },
       { title: "古蹟", layers: [fromManifest("atCastlesHeritage")] },
-      { title: "博物館", layers: [fromManifest("atWienCulture")] },
+      { title: "博物館", layers: [fromManifest("atWienCulture"), fromManifest("atCultureState")] },
     ],
   },
   {
@@ -6586,6 +6605,7 @@ const THEME_MACRO_GROUPS: Readonly<Record<ThemeScope, Readonly<Record<string, La
     "執法治安": "safety",
     "文化": "publicLife",
     "殯葬": "publicLife",
+    "社福長照": "publicLife",
     [FRANCE_TELECOM_THEME_TITLE]: "publicLife",
   },
   KR: {
@@ -7137,6 +7157,7 @@ const THEME_NAMES: Readonly<Record<ThemeScope, Readonly<Record<string, ThemeName
     "執法治安": { zh: "執法治安", sub: "Sécurité" },
     "文化": { zh: "文化", sub: "Culture" },
     "殯葬": { zh: "殯葬", sub: "Cimetières" },
+    "社福長照": { zh: "社福長照", sub: "Action sociale" },
     [FRANCE_TELECOM_THEME_TITLE]: { zh: "通訊", sub: "Télécommunications" },
   },
   KR: {

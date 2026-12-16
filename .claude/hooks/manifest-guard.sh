@@ -16,10 +16,7 @@ case "$f" in
   *) exit 0 ;;
 esac
 cd "${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)}" || exit 0
-out=$(npx vitest run \
-  src/components/sidebar/__tests__/layerConsistency.test.ts \
-  src/data/__tests__/layerManifest.test.ts \
-  src/state/__tests__/layerParamsStore.test.ts 2>&1)
+out=$(npm run --silent test:manifest 2>&1)
 if [ $? -ne 0 ]; then
   {
     echo "⛔ manifest 守門測試紅燈（$(basename "$f") 剛被編輯，修好前別繼續往下做）："

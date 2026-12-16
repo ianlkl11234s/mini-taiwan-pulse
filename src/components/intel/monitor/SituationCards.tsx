@@ -196,16 +196,15 @@ export function SituationCards({ health }: Props) {
           {i18n.t("monitor.health.cdcAsOf", { week: health.week > 0 ? health.week : "—" })}
         </span>
       </div>}
-      {/* auto-fit + minmax：只有一種疾病時（目前 RPC 只回登革熱）整張卡撐滿欄寬，
-          不再固定切三格讓單卡縮成 1/3；三種都回來時窄欄自動折成兩排，
-          每格仍有 200px 以上讀得到 sparkline（固定 3 格在 split 的 w6 只剩 ~130px）。 */}
+      {/* auto-fit + minmax：只有一種疾病時整張卡撐滿欄寬，
+          不固定切格讓單卡縮成一小格；兩種都回來時窄欄自動折成兩排，
+          每格仍有 200px 以上讀得到 sparkline（固定多格在 split 的 w6 只剩 ~130px）。 */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 10 }}>
         {health.diseases.map((d) => (
           <DiseaseCard key={d.id} d={d} week={d.week ?? health.week} muted={fresh.muted || diseaseFresh(d, health.week).muted} />
         ))}
         {health.diseases.length === 0 && (
           <>
-            <div style={emptyCardStyle(v2, theme)}>{i18n.t("monitor.health.waiting")}</div>
             <div style={emptyCardStyle(v2, theme)}>{i18n.t("monitor.health.waiting")}</div>
             <div style={emptyCardStyle(v2, theme)}>{i18n.t("monitor.health.waiting")}</div>
           </>

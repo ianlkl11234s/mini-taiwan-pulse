@@ -1,4 +1,5 @@
 # HANDOFF — 共機通報資料 + 航跡圖向量化
+<!-- portfolio-contract: analytics:docs/topic-research/defense_pla/shape-extraction-methodology.md -->
 
 > **2026-08-02 更新：本檔記錄的待辦已全部完成，保留作為決策軌跡。**
 > 現況請看 [`README.md`](./README.md)（feature 全貌）與 [`changelog.md`](./changelog.md)（時序）；

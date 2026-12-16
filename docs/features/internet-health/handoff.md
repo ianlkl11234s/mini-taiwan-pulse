@@ -1,4 +1,5 @@
 # Handoff — 臺灣 RIPE NCC 網路觀察
+<!-- portfolio-contract: platform:migrations/379_internet_health_core.sql | platform:migrations/379_reference_world_jp_admin_boundaries.sql | platform:migrations/384_internet_health_public_ripe_measurements.sql -->
 
 ## 產品目的
 

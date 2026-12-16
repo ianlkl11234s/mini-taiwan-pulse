@@ -1,7 +1,7 @@
 /**
- * 鄉鎮檔案開著時的地圖：只顯示（並突出）該鄉鎮的六角格，三種看法（人住在哪／公車與鐵路／災害潛勢），鏡頭帶到鄉鎮全境。
+ * 鄉鎮檔案開著時的地圖：只顯示（並突出）該鄉鎮的六角格，依地方特色或明細切換逐格主題，鏡頭帶到鄉鎮全境。
  *
- * 格子資料：townProfileCells.ts 只取該鄉鎮 bbox 內的 PMTiles 磚（res8＝z11 的 500 m 格；班次／災害在小鄉鎮用 res9＝z12 的 200 m 格），
+ * 格子資料：townProfileCells.ts 只取該鄉鎮 bbox 內的 PMTiles 磚（res8＝z11 的 500 m 格；災害綜合圖用 res9＝z12 的 200 m 格），
  * 解碼成小 GeoJSON。原本想直接用 PMTiles 來源，但磚解析度跟地圖縮放走，大鄉鎮縮小看全境只拿到 1.2 km 以上的粗格（班次等級更是沒有）；
  * 欄位包要整級 ids＋幾何，另下載整包 res9（163 MB）不可。所以：不論縮放，一律畫 500 m 或 200 m 的真格。
  * 鄉鎮界線與遮罩仍用 admin PMTiles。關閉（元件卸載）即移除全部圖層與 source，地方輪廓原本的上色與選取不受影響。
@@ -70,21 +70,21 @@ export const slideExpr = (): ExpressionSpecification => ["any", [">=", num("debr
 export const floodExpr = (): ExpressionSpecification => [">=", num("flood650_ratio"), HAZARD_MIN_RATIO];
 
 /** 圖例與地圖共用的顏色（全部來自統計色系與類別色，不新增色票） */
-export function hexColors(isDark: boolean, transitAttr: TerritoryAttribute) {
+export function hexColors(isDark: boolean, paintAttr: TerritoryAttribute) {
   const pop = [...rampFor({ key: "ghsl_pop_2020", label: "pop", tag: "人口", group: "交通", kind: "count" }, isDark)];
   const sch = STATISTICS_SEQUENTIAL_SCHEMES;
-  return { pop, slide: sch.security.accent as string, flood: sch.transport.accent as string, transit: buildColorScale(transitAttr, isDark, "grid") };
+  return { pop, slide: sch.security.accent as string, flood: sch.transport.accent as string, scale: buildColorScale(paintAttr, isDark, "grid") };
 }
 
 /** 班次等級屬性（沒有從 attributes.json 取到時用最小定義，上色只看 key） */
 export const fallbackTransitAttr = (): TerritoryAttribute => ({ key: TRANSIT_LEVEL_KEY, label: "transit_level", tag: "交通", group: "交通", kind: "category", levels: ["9", "8"] });
 
-interface PaintArgs { layer: ProfileLayer; isDark: boolean; transitAttr: TerritoryAttribute }
+interface PaintArgs { layer: ProfileLayer; isDark: boolean; paintAttr: TerritoryAttribute }
 
-function applyPaint(map: MapboxMap, code: string, { layer, isDark, transitAttr }: PaintArgs) {
+function applyPaint(map: MapboxMap, code: string, { layer, isDark, paintAttr }: PaintArgs) {
   if (!map.getLayer(L_FILL)) return;
   const base = gridBase(isDark);
-  const colors = hexColors(isDark, transitAttr);
+  const colors = hexColors(isDark, paintAttr);
   const T = townFilter(code);
   let color: unknown = base.fill;
   let opacity: unknown = 0;
@@ -96,11 +96,11 @@ function applyPaint(map: MapboxMap, code: string, { layer, isDark, transitAttr }
     for (let i = 1; i < POP_BREAKS.length; i++) e.push(POP_BREAKS[i], ramp[i]);
     color = e;
     opacity = ["case", ["all", ["has", "ghsl_pop_2020"], [">=", num("ghsl_pop_2020"), POP_BREAKS[0]]], 0.85, 0];
-  } else if (layer === "transit") {
-    const scale = colors.transit;
-    color = fillColorExpr(transitAttr, scale, isDark, "grid");
-    opacity = fillOpacityExpr(transitAttr, 0.85, isDark);
-    hatch = ["all", T, uncoveredFilter(transitAttr)];
+  } else if (layer !== "hazard") {
+    const scale = colors.scale;
+    color = fillColorExpr(paintAttr, scale, isDark, "grid");
+    opacity = fillOpacityExpr(paintAttr, 0.85, isDark);
+    hatch = ["all", T, uncoveredFilter(paintAttr)];
   } else {
     color = ["case", slideExpr(), colors.slide, floodExpr(), colors.flood, base.fill];
     opacity = ["case", ["any", slideExpr(), floodExpr()], 0.85, 0];
@@ -110,7 +110,7 @@ function applyPaint(map: MapboxMap, code: string, { layer, isDark, transitAttr }
   map.setFilter(L_FILL, T);
   map.setFilter(L_LINE, T);
   map.setFilter(L_HATCH, hatch as ExpressionSpecification);
-  map.setLayoutProperty(L_HATCH, "visibility", layer === "transit" ? "visible" : "none");
+  map.setLayoutProperty(L_HATCH, "visibility", layer !== "pop" && layer !== "hazard" ? "visible" : "none");
   map.setPaintProperty(L_LINE, "line-color", base.line);
   map.setPaintProperty(L_LINE, "line-opacity", LINE_OPACITY);
   map.setPaintProperty(L_MASK, "fill-color", mapSeamColor(isDark));
@@ -146,10 +146,10 @@ export function flyToTown(map: MapboxMap, bbox: [number, number, number, number]
  */
 export function useTownProfileHexLayer(
   mapRef: React.RefObject<MapboxMap | null>, styleId: string,
-  args: { code: string; bbox: [number, number, number, number]; layer: ProfileLayer; isDark: boolean; transitAttr: TerritoryAttribute | null; padding: CameraPadding },
+  args: { code: string; bbox: [number, number, number, number]; layer: ProfileLayer; isDark: boolean; paintAttr: TerritoryAttribute | null; padding: CameraPadding },
 ) {
   const { code, bbox, layer, isDark, padding } = args;
-  const transitAttr = args.transitAttr ?? fallbackTransitAttr();
+  const paintAttr = args.paintAttr ?? fallbackTransitAttr();
   const mapTick = useMapReadyTick(mapRef, true);
   const [cells, setCells] = useState<TownCells>(EMPTY_CELLS);
   const cellsRef = useRef<TownCells>(EMPTY_CELLS);
@@ -162,8 +162,8 @@ export function useTownProfileHexLayer(
     loadTownCells(code, bbox, tileZ, "town cells").then((fc) => { if (!stale) setCells(fc); }, () => { /* 失敗由 loadingRegistry 標記；留空圖層 */ });
     return () => { stale = true; };
   }, [code, bbox, tileZ]);
-  const paintRef = useRef({ code, layer, isDark, transitAttr });
-  paintRef.current = { code, layer, isDark, transitAttr };
+  const paintRef = useRef({ code, layer, isDark, paintAttr });
+  paintRef.current = { code, layer, isDark, paintAttr };
   const padKey = `${padding.top},${padding.bottom},${padding.left},${padding.right}`;
   const padRef = useRef(padding);
   padRef.current = padding;
@@ -222,9 +222,9 @@ export function useTownProfileHexLayer(
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
-    try { applyPaint(map, code, { layer, isDark, transitAttr }); } catch { /* 圖層建好前：ensure 會補 */ }
-    // transitAttr 只在載入完成時換一次
-  }, [mapRef, code, layer, isDark, mapTick, transitAttr]);
+    try { applyPaint(map, code, { layer, isDark, paintAttr }); } catch { /* 圖層建好前：ensure 會補 */ }
+    // 共用同一解析度時只換色階，不重新抓磚。
+  }, [mapRef, code, layer, isDark, mapTick, paintAttr]);
 
   // 鏡頭：鄉鎮或看法變更時
   useEffect(() => {

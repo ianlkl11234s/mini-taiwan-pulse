@@ -6,9 +6,23 @@
 >
 > **與全域準則的優先級**：全域 `~/.claude/CLAUDE.md` 已含通用開發準則（Think Before Coding / Simplicity / Surgical / Goal-Driven）；本檔為專案具體化規則，衝突時以下方為準（特別是 Simplicity 對「新增 Layer 7 步驟 + UX 四鐵則」、Surgical 對「跨檔 register 多處」的例外）。不確定算不算違反專案鐵則時，先問用戶。
 
+## 日常開發入口
+
+在 Mini 根目錄，Claude Code、Codex、Antigravity 共用以下流程。使用者只需描述需求，由 agent 選方法和查詢詞，直接執行。純問答免跑開發流程。
+
+1. 開發或接手先跑 `npm run pulse -- start <方法> "<ID 或主題>"`。一般修改用 dev，其他方法見下方。核實命中、關單和差異，先重用再動手。全盤盤點改用 `npm run pulse -- portfolio`，追期限用 `npm run pulse -- due`。
+2. 中斷或換工具前用 `npm run pulse -- pause "<同一 ID 或主題>" "<進度與證據位置>" "<阻礙與下一步>"`，不放秘密。跨機交接仍更新任務正本。
+3. 跑任務專項驗收，交付前跑 `npm run pulse -- finish`，有資料交付清單時在最後加檔名。回報證據和未驗項目。重複出錯先補失敗測試，再改工具。明確收尾、提交與發布仍依下文。
+
+沒有 hook 或特定模型時照常用終端與檔案。詳見 [共用流程](.claude/HARNESS.md#跨工具開發)。查方法用 `npm run guide` 或讀 [開發方法索引](docs/WORKFLOWS.md)。找資料用 search、新來源用 data、國家盤點用 country、接線與調整用 layer、訓練與回測用 ml、VM 巡檢用 ops、模型分工用 team。每次只取相關節。
+
 ## Session 記憶迴圈
 
-**主題經驗總集（踩坑、best practice、網站哲學、小實驗）先看 [`docs/LESSONS.md`](./docs/LESSONS.md)**，新教訓寫進正本後在那裡加一行。SessionStart hook 只提供短路由，不預載 STATUS／BACKLOG／PRINCIPLES。有接手需求才依 [`.claude/memory/README.md`](./.claude/memory/README.md) 查相關段落；似曾相識的 bug 搜 [`.claude/pitfalls/`](./.claude/pitfalls/)。明確收尾時依 wrap-up 的 scope/evidence/release matrix 留本次紀錄，提交／發布沿用各自授權。框架機制按需查 [`.claude/FRAMEWORK.md`](./.claude/FRAMEWORK.md)。**新規則或教訓先問「怎麼保證會發生」**：能用 hook／腳本擋就不寫文字，任務步驟進 skill，分流表在 [`.claude/memory/README.md`](./.claude/memory/README.md)「先問怎麼保證會發生」。**現況入口是 [`docs/PROJECTS.md`](./docs/PROJECTS.md)**（先讀上半部的進行中／待拍板，細節再查 BACKLOG 對應主題群）。
+**主題經驗總集（踩坑、best practice、網站哲學、小實驗）先看 [`docs/LESSONS.md`](./docs/LESSONS.md)**，新教訓寫進正本後在那裡加一行。SessionStart hook 只提供短路由，不預載 STATUS／BACKLOG／PRINCIPLES。有接手需求才依 [`.claude/memory/README.md`](./.claude/memory/README.md) 查相關段落；似曾相識的 bug 搜 [`.claude/pitfalls/`](./.claude/pitfalls/)。明確收尾時依 wrap-up 的 scope/evidence/release matrix 留本次紀錄，提交／發布沿用各自授權。框架機制按需查 [`.claude/FRAMEWORK.md`](./.claude/FRAMEWORK.md)。**新規則或教訓先問「怎麼保證會發生」**：能用 hook／腳本擋就不寫文字，任務步驟進 skill，分流表在 [`.claude/memory/README.md`](./.claude/memory/README.md)「先問怎麼保證會發生」。**現況入口是 [`docs/PROJECTS.md`](./docs/PROJECTS.md)**（先用 `npm run resume -- <ID 或主題>` 定位，落後時用 `npm run resume -- --base <ID>`；按行號核對原文）。
+
+跨 repo 接手先用 `npm run resume -- --workspace` 查各 repo 路徑、版本差與入口缺漏。研究新國家用 analytics 的 `country-opendata-scout`，既有資料查 `catalog-search`，一整波落地從 `pulse-layer-release` 開始，只接前端用 `layer-onboarding`。記憶與技能維護見 [HARNESS](.claude/HARNESS.md#日常接手與回歸檢查)。
+
+治理看板用 `npm run dashboard`，需要 VM 時用 `npm run dashboard -- --vm`。只在本機產生 HTML 快照，含內部待辦，不發布。整體盤點用 `npm run portfolio`（跨 repo，本地追蹤版本）。資料交接用 [交付清單與模型評測](scripts/dev/eval/README.md)，先核對來源證據，再用 `npm run delivery -- <清單.json> --strict` 找出缺項。清單齊備不會授權部署或自動關單。
 
 ## 常用指令
 
@@ -76,7 +90,8 @@ RPC >1s 或 >10k rows 必套 pre-aggregate → [`docs/supabase-optimization.md`]
 1. taipei-gis-analytics：pipeline 改 + `docs/handoff/<slug>.md` 更新 + push
 2. gis-platform：migration 補 + push
 3. data-collectors：若涉 collector 改 + push
-4. mini-taiwan-pulse：前端接線 + `docs/features/<slug>/handoff.md` 反向引用 + PR 到 `develop`（上游部署完才發布到 master）
+4. pulse-data：生產資料更新契約、registry 與倉庫交付按 §5b 核對，保留來源、時間、授權、缺值和幾何精度。
+5. mini-taiwan-pulse：前端接線 + `docs/features/<slug>/handoff.md` 反向引用 + PR 到 `develop`（上游部署完才發布到 master）
 
 反向亂序會造成「上線時前端硬依賴的欄位不存在」。
 

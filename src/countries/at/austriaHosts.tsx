@@ -69,3 +69,10 @@ export const AtSportsLeisureHost = makeAtDataHost("atSportsLeisure");
 export const AtCemeteriesHost = makeAtDataHost("atCemeteries");
 export const AtWienPublicAmenitiesHost = makeAtDataHost("atWienPublicAmenities");
 export const AtWienWasteHost = makeAtDataHost("atWienWaste");
+
+// 補洞（2026-12-16）
+export const AtWlvCatchmentsHost = makeAtDataHost("atWlvCatchments");
+export const AtMoorInventoryHost = makeAtDataHost("atMoorInventory");
+export const AtSchutzwaldHintHost = makeAtDataHost("atSchutzwaldHint");
+export const AtCultureStateHost = makeAtDataHost("atCultureState");
+export const AtGeodeticPointsHost = makeAtDataHost("atGeodeticPoints");

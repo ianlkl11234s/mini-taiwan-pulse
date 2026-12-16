@@ -1,4 +1,5 @@
 # Handoff — Mini Taiwan Pulse UI/UX 統一施工
+<!-- portfolio-contract: frontend -->
 
 > 給接手這項工作的下一個 session／協作者。本檔目的是讓你不用重跑一次盤點就能接著討論與動工。
 > 背景 session 只做了**唯讀盤點 + 草案**，`src/` 內沒有任何檔案被改動。

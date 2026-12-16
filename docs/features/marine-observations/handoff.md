@@ -1,4 +1,5 @@
 # Handoff
+<!-- portfolio-contract: platform:migrations/378_marine_observation_core.sql -->
 
 ## Backend contract
 

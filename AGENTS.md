@@ -1,6 +1,6 @@
 # AGENTS
 
-本專案規則 SSOT 是 [`CLAUDE.md`](./CLAUDE.md)，請直接讀它。
+本專案規則 SSOT 是 [`CLAUDE.md`](./CLAUDE.md)，Codex 與 Antigravity 開發時先讀它的「日常開發入口」，依任務執行 `npm run pulse -- start` 與 `npm run pulse -- finish`。
 本檔不維護一般開發規則副本；下方 `Code Review Rules` 是原生 Codex GitHub review 的必要整合入口，只保留高風險檢查。
 
 ## Astra／Terra／Luna 協作

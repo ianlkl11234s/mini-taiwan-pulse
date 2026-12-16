@@ -1,4 +1,5 @@
 # Handoff — rail-routes 軌道路線（靜態圖層）
+<!-- portfolio-contract: frontend -->
 
 > 2026-10-04。獨立的靜態圖層 `railRoutes`，與即時列車圖層 `rail`（Three.js RailScene + 時刻表）完全分離；`rail` 與 `RailTracksHost` 未動。
 

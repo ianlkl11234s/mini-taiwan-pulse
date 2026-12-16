@@ -1,4 +1,5 @@
 # Handoff — atlas-layers（下游視角）
+<!-- portfolio-contract: analytics:docs/topic-research/atlas-batch-2026-10/release-evidence-layers.md -->
 
 > **上游 SSOT**：taipei-gis-analytics `data/processed/<theme>/<dataset>/_manifest.json`、`docs/topic-research/atlas-batch-2026-10/release-evidence-layers.md`（Supabase reference schema mig 446–450）與各軌 `layer-plan.md`（indigenous_rural、road_facilities、landslide、rain-impact、marine、gazetteer、water_facilities）。
 

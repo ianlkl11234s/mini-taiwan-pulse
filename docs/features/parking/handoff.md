@@ -1,4 +1,5 @@
 # Handoff — 停車 parking（下游視角）
+<!-- portfolio-contract: platform:migrations/286_parking_ref_tables.sql -->
 
 > 契約定義在 gis-platform migration `286_parking_ref_tables.sql`（參考表）+ `287_parking_current_rpcs.sql`（join RPC）。
 > 座標 collector：`data-collectors/collectors/parking_ref.py`（月更手動，灌 spatial.*_ref）。

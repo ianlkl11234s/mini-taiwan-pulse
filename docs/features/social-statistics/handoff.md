@@ -1,5 +1,7 @@
 # Social Statistics 前端交付
 
+> 上游 `taipei-gis-analytics/docs/handoff/social-statistics-frontend.md`（教育、醫療長照及住宅，復原先查正本，勿依賴歷史暫存路徑）。
+
 ## 上游與硬依賴
 
 完整執行入口：`/Users/migu/Desktop/資料庫/gen_ai_try/ichef_工作用/GIS/taipei-gis-analytics/output/social-statistics/20260915/FRONTEND_HANDOFF.md`。

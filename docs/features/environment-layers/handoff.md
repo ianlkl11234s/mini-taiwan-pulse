@@ -1,4 +1,5 @@
 # Handoff — environment-layers（第二波）
+<!-- portfolio-contract: platform:migrations/419_live_nusc_gamma_radiation.sql | platform:migrations/420_live_water_effluent_monitoring.sql | platform:migrations/421_live_cems_stack_monitoring.sql | platform:migrations/422_live_cwa_uv_daily.sql | analytics:docs/data-catalog/environment/sea_water_quality_stations.md | analytics:docs/data-catalog/environment/pm25_manual_stations.md | analytics:docs/data-catalog/environment/dioxin_stations.md | analytics:docs/data-catalog/environment/incinerator_emissions.md | analytics:docs/data-catalog/water_resources/river_rpi_segments.md -->
 
 上游：
 - 靜態 5 層：taipei-gis-analytics worktree `env-wave2-20261002` 的 `data/processed/environment/{sea_water_quality_stations,pm25_manual_stations,dioxin_stations,incinerator_emissions}/*_20261002.geojson` ；RPI 河段 2026-10-03 起改用 worktree `rpi-kaoping` 的 `data/processed/water_resources/river_rpi_segments/river_rpi_segments_20261003.geojson`（全台 301 段，analytics PR #135）；欄位與旗標說明在各 `docs/data-catalog/<theme>/<id>.md`。本 repo 只做 minify 複製到 `public/environment/`（檔名去日期戳；URL 為契約）。
