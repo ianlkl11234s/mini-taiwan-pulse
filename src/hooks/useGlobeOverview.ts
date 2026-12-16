@@ -2,7 +2,7 @@
  * 地球總覽（spec §5.47，第一階段）的接線：何時出現、第一次出現時載入國土形狀、掛圖層與國碼標籤、換底圖重掛。
  *
  * 出現規則：地圖停穩 600ms（同 §5.42 的 `createViewportSettleWatcher`）後縮放 < 3.0 才出現；縮放一過 3.0 立刻收起。
- * 不出現：`enabled=false`（拍攝模式、並排比較）、私人畫面（判斷當下讀 ref）、Agent 移動鏡頭的那一段。
+ * 不出現：`enabled=false`（拍攝模式、並排比較）、私人畫面（判斷當下讀 ref）、Agent 移動鏡頭途中（停穩後照常出現，GLOBE-4）。
  * 狀態留在本 hook（由 `GlobeOverview` 元件呼叫），縮放不會讓 App 重繪。
  */
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -12,9 +12,9 @@ import { countryLayerCounts } from "../components/sidebar/countryLayerCounts";
 import { countryLayerKeys } from "../components/sidebar/layerPanels";
 import { globeTerritoryStates } from "../map/globeTerritories";
 import type { CountryCode } from "../constants/countries";
-import { GLOBE_OVERVIEW_MAX_ZOOM, GLOBE_OVERVIEW_SETTLE_MS, globeCountries, globeEdgeCountries, globeOverviewVisible, resolveLabelCollisions, type GlobeCountry } from "../map/globeOverviewModel";
+import { globeCountries, globeEdgeCountries, resolveLabelCollisions, type GlobeCountry } from "../map/globeOverviewModel";
 import { applyGlobePaint, ensureGlobeLayers, globeLayersPresent, keepGlobeLayersBelowData, removeGlobeLayers, type GlobeShapes } from "../map/globeOverviewLayers";
-import { createViewportSettleWatcher } from "./useViewportCountry";
+import { watchGlobeOverviewVisibility } from "./globeOverviewVisibility";
 import { isResearchMotionActive, prefersReducedMotion } from "../research/researchMotion";
 import { withLoading } from "../lib/loadingRegistry";
 
@@ -112,24 +112,12 @@ export function useGlobeOverview({
       setShown(false);
       return;
     }
-    const settle = (_center: [number, number], zoom: number) => setShown(globeOverviewVisible(zoom, isPrivateViewRef.current()));
-    const dispose = createViewportSettleWatcher({
+    return watchGlobeOverviewVisibility({
       map,
-      settleMs: GLOBE_OVERVIEW_SETTLE_MS,
       isAgentMotion: () => isResearchMotionActive(map),
-      onSettle: settle,
-      onSkip: () => setShown(false),
+      isSuppressed: () => isPrivateViewRef.current(),
+      onChange: setShown,
     });
-    const onZoom = () => { if (map.getZoom() >= GLOBE_OVERVIEW_MAX_ZOOM) setShown(false); };
-    const onStart = () => { if (isResearchMotionActive(map)) setShown(false); };
-    map.on("zoom", onZoom);
-    map.on("movestart", onStart);
-    if (!map.isMoving()) settle([0, 0], map.getZoom());
-    return () => {
-      dispose();
-      map.off("zoom", onZoom);
-      map.off("movestart", onStart);
-    };
   }, [map, enabled]);
 
   // 第一次出現才載入形狀
