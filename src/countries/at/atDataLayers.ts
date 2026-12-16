@@ -10,6 +10,7 @@ import { PH_CAT_OTHER_ID, lineWidthByCatValues } from "../../data/intlLayerShare
 import type { L3, PhCat, PhCatGetter, PhField, PhLayerSpec, PhNote, PhPart } from "../../data/intlLayerShared";
 import type { AtDataKey } from "./keys";
 import type { LayerSourceInfo } from "../../data/layerSourceInfo";
+import { AT_FILL_SPECS } from "./atFillSpecs";
 
 export type { L3 } from "../../data/intlLayerShared";
 export { pickL3, phText } from "../../data/intlLayerShared";
@@ -1220,6 +1221,7 @@ export const AT_DATA_SPECS: readonly AtLayerSpec[] = [
     popupNotes: [], sourceOrg: "Stadt Wien — data.wien.gv.at（MA 48）", sourceUrl: WIEN_URL,
     license: CCBY4, fetchedAt: AT_FETCHED_AT, loading: loading("維也納回收點", "Vienna recycling points", "ウィーンの回収拠点"),
   },
+  ...AT_FILL_SPECS, // 補洞（2026-12-16）
 ];
 /** 類別多選選項（zh 標籤；layerParamsSpec 用）。 */
 export const atCatOptions = (spec: PhLayerSpec<string>): { value: string; label: string }[] =>
@@ -1231,6 +1233,6 @@ export const AT_SPEC_BY_KEY: Readonly<Record<AtDataKey, AtLayerSpec>> = Object.f
 const st = (t: string | L3) => (typeof t === "string" ? t : { "zh-TW": t.zh, en: t.en, ja: t.ja });
 /** 奧地利各層來源表；sourceInfo.ts 展開進國家包。 */
 export const AT_SOURCE_INFO: Record<string, LayerSourceInfo> = Object.fromEntries(AT_DATA_SPECS.map((sp) => [sp.key, {
-  org: st(sp.sourceOrg), license: st(sp.license), url: sp.sourceUrl, asOf: AT_FETCHED_AT,
+  org: st(sp.sourceOrg), license: st(sp.license), url: sp.sourceUrl, asOf: sp.fetchedAt,
   ...(sp.sourceNotes?.length ? { notes: sp.sourceNotes.map((n) => st(n) as never) } : {}), from: "popup",
 } satisfies LayerSourceInfo]));

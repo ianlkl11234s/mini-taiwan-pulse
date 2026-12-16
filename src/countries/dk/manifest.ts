@@ -4,7 +4,7 @@ import type { DkDataKey } from "./keys";
 import type { LayerManifestEntry } from "../../data/layerManifest";
 import { layerName } from "../../data/layerManifest";
 import { DK_DATA_SPECS, phText } from "./dkDataLayers";
-import { Activity, Anchor, Baby, Bike, Cable, Castle, Church, Construction, Droplet, Droplets, Factory, Flame, Fuel, HeartPulse, Hospital, Hotel, Landmark, Layers, Library, Map, PawPrint, Plane, Recycle, Route, Scale, School, Shield, ShieldCheck, Ship, Siren, TrainTrack, Trash2, TreePine, Trees, Trophy, Users, Waves, Wind, type LucideIcon } from "lucide-react";
+import { Activity, Anchor, Baby, Bike, Cable, Castle, Church, Construction, Droplet, Droplets, Factory, Flame, Fuel, HeartPulse, Hospital, Hotel, Lamp, Landmark, Layers, Library, Map, PawPrint, Plane, PlugZap, Recycle, Route, Scale, School, Shield, ShieldCheck, Ship, Siren, TrainTrack, Trash2, TreePine, Trees, Trophy, Users, Waves, Wind, type LucideIcon } from "lucide-react";
 
 /** 丹麥第 0–11 波 47 層（2026-12-05）：規格在 dkDataLayers.ts，本表只放側欄分類、名稱、關鍵字；說明取規格圖例第一句。範圍：本土 5 region、98 kommune＋Christiansø（不含格陵蘭、法羅）。 */
 const DK_DATA_ENTRY_META: Record<DkDataKey, { theme: string; group: string; zh: string; alt: string; icon: LucideIcon; topics: string[] }> = {
@@ -55,6 +55,15 @@ const DK_DATA_ENTRY_META: Record<DkDataKey, { theme: string; group: string; zh: 
   dkAnimalCareOsm: { theme: "動物福利", group: "獸醫", zh: "獸醫與動物收容所（OSM）", alt: "Vets & Animal Shelters (OSM)", icon: PawPrint, topics: ["丹麥", "獸醫", "動物收容", "OSM"] },
   dkRecyclingOsm: { theme: "廢棄物", group: "回收點", zh: "資源回收點（OSM）", alt: "Recycling Points (OSM)", icon: Recycle, topics: ["丹麥", "回收", "genbrugsplads", "OSM"] },
   dkWasteFacilitiesOsm: { theme: "廢棄物", group: "垃圾場址", zh: "轉運站與掩埋場（OSM）", alt: "Transfer Stations & Landfills (OSM)", icon: Trash2, topics: ["丹麥", "掩埋場", "轉運站", "廢棄物", "OSM"] },
+  // 補洞（2026-12-16）
+  dkLighthouses: { theme: "交通", group: "燈塔", zh: "燈塔", alt: "Lighthouses", icon: Lamp, topics: ["丹麥", "燈塔", "航標", "ARLHS", "EMODnet"] },
+  dkWindFarms: { theme: "能源", group: "再生能源", zh: "風場名冊", alt: "Wind Farm Register", icon: Wind, topics: ["丹麥", "風場", "離岸風電", "規劃中", "EMODnet"] },
+  dkDsoSubstations: { theme: "能源", group: "電網", zh: "配電變電站與可併網容量", alt: "Distribution Substations & Capacity", icon: Cable, topics: ["丹麥", "配電", "變電站", "併網", "Energinet", "DSO"] },
+  dkWaterWells: { theme: "水資源", group: "取水井", zh: "公共供水取水井", alt: "Public Water-Supply Wells", icon: Droplet, topics: ["丹麥", "取水井", "水廠", "地下水", "Jupiter", "GEUS"] },
+  dkRiverBasins: { theme: "水資源", group: "流域", zh: "流域區", alt: "River Basin Districts", icon: Waves, topics: ["丹麥", "流域區", "水框架指令", "WFD"] },
+  dkAfforestationSubsidy: { theme: "自然保育", group: "林地", zh: "造林補助計畫", alt: "Afforestation Grant Projects", icon: Trees, topics: ["丹麥", "造林", "補助", "MARS", "Landbrugsstyrelsen"] },
+  dkOsmPower: { theme: "能源", group: "再生能源", zh: "發電設施（OSM）", alt: "Generation Units (OSM)", icon: PlugZap, topics: ["丹麥", "光電", "沼氣", "水力", "發電", "OSM"] },
+  dkOsmWaterWorks: { theme: "水資源", group: "自來水", zh: "水廠與水塔（OSM）", alt: "Waterworks & Water Towers (OSM)", icon: Droplets, topics: ["丹麥", "水廠", "水塔", "OSM"] },
 };
 
 const DK_DATA_MANIFEST_ENTRIES = Object.fromEntries(DK_DATA_SPECS.map((spec) => {

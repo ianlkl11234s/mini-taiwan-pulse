@@ -54,9 +54,7 @@ const OUT_FILE = path.join(OUT_DIR, "docs.json");
 
 const FEATURES_DIR = path.join(ROOT, "docs/features");
 const README_PATH = path.join(ROOT, "README.md");
-const GLOBAL_MEMORY_PATH =
-  "/Users/migu/.claude-migu/projects/-Users-migu-Desktop-----gen-ai-try-ichef-----GIS-mini-taiwan-pulse/memory/MEMORY.md";
-
+const GLOBAL_MEMORY_PATH = process.env.PULSE_AUDIT_MEMORY_PATH;
 const STALE_DAYS_D3 = 60;
 const STALE_DAYS_D4 = 60;
 const FEATURE_FILES = ["README.md", "backlog.md", "changelog.md", "handoff.md"] as const;
@@ -255,7 +253,7 @@ async function main() {
       // 1) 圖層規模表：layer key 總數＋資料路徑 A/B/C/D（同一格）
       {
         const hint = "README §功能總覽／圖層規模 表 vs LAYER_MANIFEST";
-        const m = readme.match(/\|\s*manifest 登記的 layer key\s*\|\s*(\d+)（資料路徑\s*A\s*(\d+)／B\s*(\d+)／C\s*(\d+)／D\s*(\d+)）/);
+        const m = readme.match(/\|\s*manifest 登記的 layer key\s*\|\s*(\d+)（資料路徑\s*A\s*(\d+)／B\s*(\d+)／C\s*(\d+)／D\s*(\d+)(?:；[^）\n]*)?）/);
         if (!m) {
           mismatch("layer key 總數與資料路徑 A/B/C/D", hint);
         } else {
@@ -497,7 +495,7 @@ async function main() {
       { label: "CLAUDE.md", path: path.join(ROOT, "CLAUDE.md") },
       { label: "README.md", path: README_PATH },
       { label: "docs/development-rules.md", path: path.join(ROOT, "docs/development-rules.md") },
-      { label: "全域 MEMORY.md", path: GLOBAL_MEMORY_PATH },
+      ...(GLOBAL_MEMORY_PATH ? [{ label: "全域 MEMORY.md", path: GLOBAL_MEMORY_PATH }] : []),
     ];
     let memoryDirFiles: string[] = [];
     try {
@@ -565,7 +563,7 @@ async function main() {
       global_memory_scan_included: globalMemoryReadable,
     };
 
-    const biasNote = globalMemoryReadable ? "" : "\n⚠️ 連結掃描不含全域 memory，此分類可能偏誤（見 errors[]）。";
+    const biasNote = globalMemoryReadable ? "" : "\n⚠️ 連結掃描不含全域 memory，此分類可能偏誤（未指定 PULSE_AUDIT_MEMORY_PATH 或檔案無法讀取）。";
     if (orphanOld.length === 0) {
       findings.push({
         id: "D4",

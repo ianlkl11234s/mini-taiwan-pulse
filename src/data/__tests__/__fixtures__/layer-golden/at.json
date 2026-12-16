@@ -1,5 +1,5 @@
 {
-  "count": 50,
+  "count": 55,
   "gisLayers": {
     "atAdminBoundaries": {
       "layers": [
@@ -43,6 +43,14 @@
       ],
       "type": "atCemeteries"
     },
+    "atCultureState": {
+      "layers": [
+        "at-culture-state-sbg-circle",
+        "at-culture-state-stmk-circle",
+        "at-culture-state-vbg-circle"
+      ],
+      "type": "atCultureState"
+    },
     "atFireStations": {
       "layers": [
         "at-fire-stations-fire-circle",
@@ -64,6 +72,12 @@
         "at-functional-districts-labour-fill"
       ],
       "type": "atFunctionalDistricts"
+    },
+    "atGeodeticPoints": {
+      "layers": [
+        "at-geodetic-tp-circle"
+      ],
+      "type": "atGeodeticPoints"
     },
     "atHealthFacilities": {
       "layers": [
@@ -91,6 +105,12 @@
         "at-mass-movements-circle"
       ],
       "type": "atMassMovements"
+    },
+    "atMoorInventory": {
+      "layers": [
+        "at-moor-inventory-fill"
+      ],
+      "type": "atMoorInventory"
     },
     "atMotorways": {
       "layers": [
@@ -218,6 +238,12 @@
       ],
       "type": "atSchools"
     },
+    "atSchutzwaldHint": {
+      "layers": [
+        "at-schutzwald-hint-fill"
+      ],
+      "type": "atSchutzwaldHint"
+    },
     "atSportsLeisure": {
       "layers": [
         "at-sports-leisure-sports-circle",
@@ -332,6 +358,13 @@
         "at-wind-turbines-circle"
       ],
       "type": "atWindTurbines"
+    },
+    "atWlvCatchments": {
+      "layers": [
+        "at-wlv-lawine-fill",
+        "at-wlv-wildbach-fill"
+      ],
+      "type": "atWlvCatchments"
     },
     "atWlvEvents": {
       "layers": [
@@ -608,6 +641,44 @@
         "valueText": "1.0"
       }
     ],
+    "atCultureState": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "博物館",
+            "value": "museum"
+          },
+          {
+            "label": "圖書館",
+            "value": "library"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "museum",
+          "library"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "atFireStations": [
       {
         "label": "類別",
@@ -720,6 +791,59 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
+      }
+    ],
+    "atGeodeticPoints": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "第 1 等三角點（694）",
+            "value": "o1"
+          },
+          {
+            "label": "第 2 等（1,646）",
+            "value": "o2"
+          },
+          {
+            "label": "第 3 等（3,427）",
+            "value": "o3"
+          },
+          {
+            "label": "第 4 等（16,331）",
+            "value": "o4"
+          },
+          {
+            "label": "第 5 等（66,542）",
+            "value": "o5"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "atHealthFacilities": [
@@ -902,6 +1026,50 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "atMoorInventory": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "低位泥炭地（含貧鹼性、富鹼性）",
+            "value": "fen"
+          },
+          {
+            "label": "高位、覆蓋、過渡與冷凝水泥炭地",
+            "value": "bog"
+          },
+          {
+            "label": "泥炭地森林與沼澤林",
+            "value": "wood"
+          },
+          {
+            "label": "泉水濕地植被",
+            "value": "spring"
+          },
+          {
+            "label": "其他疑似泥炭地（需複查）",
+            "value": "suspect"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "fen",
+          "bog",
+          "wood",
+          "spring",
+          "suspect"
+        ]
+      },
+      {
+        "label": "透明度 0.50",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.5,
+        "valueText": "0.50"
       }
     ],
     "atMotorways": [
@@ -1790,6 +1958,35 @@
         "valueText": "1.0"
       }
     ],
+    "atSchutzwaldHint": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "有保護功能：物件保護或立地保護",
+            "value": "object_or_site"
+          },
+          {
+            "label": "有保護功能：僅物件保護",
+            "value": "object"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "object_or_site",
+          "object"
+        ]
+      },
+      {
+        "label": "透明度 0.30",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.3,
+        "valueText": "0.30"
+      }
+    ],
     "atSportsLeisure": [
       {
         "label": "類別",
@@ -2492,6 +2689,55 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "atWlvCatchments": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "溪流集水區：洪水為主",
+            "value": "flood"
+          },
+          {
+            "label": "溪流集水區：河川式輸砂",
+            "value": "fluvial"
+          },
+          {
+            "label": "溪流集水區：類土石流輸砂",
+            "value": "debris_like"
+          },
+          {
+            "label": "溪流集水區：土石流",
+            "value": "debris"
+          },
+          {
+            "label": "溪流集水區：來源未標型態",
+            "value": "unclassified"
+          },
+          {
+            "label": "雪崩集水區",
+            "value": "avalanche"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "flood",
+          "fluvial",
+          "debris_like",
+          "debris",
+          "unclassified",
+          "avalanche"
+        ]
+      },
+      {
+        "label": "透明度 0.30",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.3,
+        "valueText": "0.30"
       }
     ],
     "atWlvEvents": [

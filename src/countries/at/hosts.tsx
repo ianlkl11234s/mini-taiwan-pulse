@@ -1,7 +1,7 @@
 // 奧地利國家包：hosts.tsx（2026-12-05；比照盧森堡國家包）。
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
 import type { LayerHookEntry } from "../../layers/layerHookRegistry";
-import { AtAdminBoundariesHost, AtAerialwaysHost, AtBannwaldHost, AtBathingWatersHost, AtCastlesHeritageHost, AtCemeteriesHost, AtFireStationsHost, AtFuelStationsHost, AtFunctionalDistrictsHost, AtHealthFacilitiesHost, AtHydroStationsHost, AtIndustrialSitesHost, AtMassMovementsHost, AtMotorwaysHost, AtMountainHutsHost, AtNaturalMonumentsHost, AtNoeWindPermitsHost, AtParkingHost, AtPipelinesOsmHost, AtPlacesHost, AtPoliceHost, AtPopulationHost, AtPowerGridOsmHost, AtPowerPlantsHost, AtPowerPlantsJrcHost, AtProtectedAreasHost, AtRailwaysHost, AtRamsarHost, AtReligiousSitesHost, AtRiverBarriersHost, AtRiverNetworkHost, AtSchoolsHost, AtSportsLeisureHost, AtTransitStopsOsmHost, AtTransmittersHost, AtTransportHubsHost, AtWastewaterPlantsHost, AtWaterProtectionHost, AtWaterQualityStationsHost, AtWaterworksOsmHost, AtWeatherStationsHost, AtWienCultureHost, AtWienKindergartensHost, AtWienParkingChargingHost, AtWienPublicAmenitiesHost, AtWienSirensHost, AtWienTransitStopsHost, AtWienWasteHost, AtWindTurbinesHost, AtWlvEventsHost } from "./austriaHosts";
+import { AtAdminBoundariesHost, AtAerialwaysHost, AtBannwaldHost, AtBathingWatersHost, AtCastlesHeritageHost, AtCemeteriesHost, AtFireStationsHost, AtFuelStationsHost, AtFunctionalDistrictsHost, AtHealthFacilitiesHost, AtHydroStationsHost, AtIndustrialSitesHost, AtMassMovementsHost, AtMotorwaysHost, AtMountainHutsHost, AtNaturalMonumentsHost, AtNoeWindPermitsHost, AtParkingHost, AtPipelinesOsmHost, AtPlacesHost, AtPoliceHost, AtPopulationHost, AtPowerGridOsmHost, AtPowerPlantsHost, AtPowerPlantsJrcHost, AtProtectedAreasHost, AtRailwaysHost, AtRamsarHost, AtReligiousSitesHost, AtRiverBarriersHost, AtRiverNetworkHost, AtSchoolsHost, AtSportsLeisureHost, AtTransitStopsOsmHost, AtTransmittersHost, AtTransportHubsHost, AtWastewaterPlantsHost, AtWaterProtectionHost, AtWaterQualityStationsHost, AtWaterworksOsmHost, AtWeatherStationsHost, AtWienCultureHost, AtWienKindergartensHost, AtWienParkingChargingHost, AtWienPublicAmenitiesHost, AtWienSirensHost, AtWienTransitStopsHost, AtWienWasteHost, AtWindTurbinesHost, AtWlvEventsHost, AtWlvCatchmentsHost, AtMoorInventoryHost, AtSchutzwaldHintHost, AtCultureStateHost, AtGeodeticPointsHost } from "./austriaHosts";
 
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("AT", n)。 */
 export const AT_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry[]>> = {
@@ -57,6 +57,11 @@ export const AT_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry
   { id: "useAtCemeteriesLayer", keys: ["atCemeteries"], Host: AtCemeteriesHost },
   { id: "useAtWienPublicAmenitiesLayer", keys: ["atWienPublicAmenities"], Host: AtWienPublicAmenitiesHost },
   { id: "useAtWienWasteLayer", keys: ["atWienWaste"], Host: AtWienWasteHost },
+  { id: "useAtWlvCatchmentsLayer", keys: ["atWlvCatchments"], Host: AtWlvCatchmentsHost },
+  { id: "useAtMoorInventoryLayer", keys: ["atMoorInventory"], Host: AtMoorInventoryHost },
+  { id: "useAtSchutzwaldHintLayer", keys: ["atSchutzwaldHint"], Host: AtSchutzwaldHintHost },
+  { id: "useAtCultureStateLayer", keys: ["atCultureState"], Host: AtCultureStateHost },
+  { id: "useAtGeodeticPointsLayer", keys: ["atGeodeticPoints"], Host: AtGeodeticPointsHost },
   ],
   // <codemod:append AT_PACK_HOST_SLOTS>
 };
