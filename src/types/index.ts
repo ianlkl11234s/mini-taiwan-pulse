@@ -141,6 +141,7 @@ export type ExpandableLayerKey =
   | "convenienceStores"
   | "postOffices" | "iPostBoxes" | "communityCenters" | "govServiceOffices"
   | "publicLibraries" | "welfareCenters" | "retailMarkets" | "publicToilets"
+  | "sportsEvents" | "sportsEventRoutes"
   | "harmReductionNeedle" | "harmReductionTreatment" | "harmReductionHivSelftest" | "harmReductionHivTesting" | "harmReductionPreventionCenters"
   | "harmReductionAlcohol" | "harmReductionPrep" | "harmReductionInternetAddiction" | "harmReductionAftercare" | "harmReductionSmokingCessation" | "harmReductionAntiDrugPharmacies" | "harmReductionCondomOutlets" | "harmReductionTherapeuticCommunities" | "harmReductionDuiCrashes"
   | "drinkingWaterPoints" | "publicWasteBaskets" | "materialRecyclingPoints" | "disasterShelters"
@@ -865,6 +866,7 @@ export interface FeatureInfo {
   layerType: "regionalStatistic" | "submarineCable" | "landingStation" | "internetExchangePoint" | "anfrWirelessSite" | "osmCommunicationSite" | "ripeAtlasProbe" | "ooklaMobileGrid" | "ooklaFixedGrid" | "school" | "convenienceStore"
     | "postOffice" | "iPostBox" | "communityCenter" | "govServiceOffice" | "householdRegistrationBranch"
     | "publicLibrary" | "welfareCenter" | "retailMarket" | "publicToilet"
+    | "sportsEventVenue" | "sportsEventRoute"
     | "harmReductionNeedle" | "harmReductionTreatment" | "harmReductionHivSelftest" | "harmReductionHivTesting" | "harmReductionPreventionCenters"
     | "harmReductionAlcohol" | "harmReductionPrep" | "harmReductionInternetAddiction" | "harmReductionAftercare" | "harmReductionSmokingCessation" | "harmReductionAntiDrugPharmacies" | "harmReductionCondomOutlets" | "harmReductionTherapeuticCommunities" | "harmReductionDuiCrashes"
     | "drinkingWaterPoints" | "publicWasteBaskets" | "materialRecyclingPoints" | "disasterShelters"
@@ -1321,6 +1323,10 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   animalWelfarePoints: boolean;
   retailMarkets: boolean;
   publicToilets: boolean;
+  /** 運動賽事場館點（一館一點，大小＝依篩選重算的場數；公開靜態檔） */
+  sportsEvents: boolean;
+  /** 賽事路線（依簡章或主辦公開路線圖描繪，非官方軌跡） */
+  sportsEventRoutes: boolean;
   // 減害服務（清潔針具／替代療法與藥癮戒治／愛滋自我篩檢／愛滋篩檢與指定醫療／毒品危害防制中心）
   harmReductionNeedle: boolean;
   harmReductionTreatment: boolean;

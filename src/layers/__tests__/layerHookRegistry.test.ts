@@ -169,7 +169,7 @@ const NO_HOOK_LEDGER = new Set<string>([
   "ooklaMobileTaiwan", "ooklaFixedTaiwan", "investigationBureau", "landingStations", "livestockFeed",
   "disasterResourceSites", "emergencyHospitals", "firingNoticeAreas", "livestockMarket", "nuclearEpzEvacuation", "trafficAccidents2025", "trafficAccidents2026", "trafficAccidentsTaichungA3", "jpTrafficAccidents2025", "tsunamiSirens", "medHospital", "mountainHuts", "mountainRescueIncidents", "parksTaipei",
   "performingVenues", "policeStation", "postOffices", "prosecutorsOffice",
-  "protectedTreesNational", "publicLibraries", "publicToilets", "religionAncestralHalls",
+  "protectedTreesNational", "publicLibraries", "publicToilets", "sportsEventRoutes", "religionAncestralHalls",
   "religionChurches", "religionFoundations", "religionOtherWorship", "religionTop100",
   "retailMarkets", "riversideTreesTaipei", "schools", "serviceArea", "serviceAreaPolygon",
   "speedCamera", "speedZoneSegment", "sportsCenter", "sportsPark", "sportsPrivate",
