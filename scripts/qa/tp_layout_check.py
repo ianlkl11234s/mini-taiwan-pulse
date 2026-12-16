@@ -30,7 +30,9 @@ ap.add_argument("--bottom", action="store_true", help="另截一張檔案捲到�
 ap.add_argument("--focus", default="", help="逗號分隔的段落 id（如 population,work）：展開該段的收合、捲到上緣、等圖表載入後截圖，並檢查圖表有畫出、沒有載入失敗")
 ap.add_argument("--sections", action="store_true", help="章節跳轉：真滑鼠點章節列的「環境與災害」，驗證該段捲到上緣；桌機另分段捲動截圖（每張一頁高）")
 ap.add_argument("--selftest", action="store_true", help="自我檢驗：故意把 body 右內距加大 150px，應該偵測到文字超出（應出現 FAIL）")
-ap.add_argument("--profiles", default="public/geo/h3_territory/town_profiles_20261221.json")
+ap.add_argument("--cjk", action="store_true", help="英日文介面殘留中文掃描：逐一切換輪廓卡各大類、展開鄉鎮檔案各段，列出畫面文字與 title／aria-label 內仍含中文的字串（en 不得有任何漢字；底圖地名不算）")
+ap.add_argument("--notes", action="store_true", help="搭配 --focus：驗說明鈕預設全收合，點開後全展開，並多拍一張展開圖")
+ap.add_argument("--profiles", default="public/geo/h3_territory/town_profiles_20261222.json")
 opt = ap.parse_args()
 
 def ab(*a, timeout=90):
@@ -44,6 +46,7 @@ def ev(js):
 
 VIS = "(x=>{const r=x.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(x).visibility!=='hidden'})"
 failures = []
+CJK_ACC = {}
 
 def click_el(expr, what, pause=1.0):
     """expr：回傳元素的 JS 表達式（可用 V 判斷可見）。真實滑鼠：先確認 elementFromPoint 命中才點"""
@@ -108,7 +111,7 @@ def check_desktop(bbox):
         for j in range(i + 1, len(names)):
             if inter(comps[names[i]], comps[names[j]]): probs.append(f"重疊 {names[i]}×{names[j]}")
     if not m["leftPanelHidden"]: probs.append("左側地方輪廓面板未收起")
-    if len(m["layers"]) != 3: probs.append(f"六角格按鈕數 {len(m['layers'])}")
+    if len(m["layers"]) > 5: probs.append(f"六角格捷徑超過特色數上限 {len(m['layers'])}")
     for l in m["layers"]:
         if not l["hit"]: probs.append(f"按鈕「{l['t']}」點不到")
     bb = bbox_px(bbox)
@@ -121,6 +124,28 @@ def check_desktop(bbox):
     return probs
 
 PANEL_TEXT = "(document.querySelector('[data-boot-part=panel]')||document.querySelector('[data-testid=mobile-territory-panel]')||document.body).innerText"
+
+CJK_JS = ("(()=>{const out=new Set();const R=/[\\u3400-\\u9fff]/;"
+          "const root=document.querySelector('.territory-card,.territory-profile')||document.body;"
+          "const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){const t=n.textContent.trim();if(t&&R.test(t)&&!n.parentElement.closest('canvas,script,style'))out.add('T:'+t.slice(0,80))}"
+          "root.querySelectorAll('[title],[aria-label],[alt]').forEach(e=>{for(const a of ['title','aria-label','alt']){const v=e.getAttribute(a);if(v&&R.test(v))out.add(a+':'+v.slice(0,80))}});"
+          "return [...out]})()")
+
+def cjk_scan(tag, acc):
+    r = ev(CJK_JS)
+    if isinstance(r, list): acc.setdefault(tag, set()).update(r)
+    else: acc.setdefault(tag, set()).add("SCAN-ERR " + str(r)[:80])
+
+def cjk_card(tn, acc):
+    """輪廓卡：逐一切換各大類（.territory-ic 為卡片外的大類鈕）並展開所有收合"""
+    ev("(()=>{document.querySelectorAll('.territory-card button[aria-expanded=false]').forEach(b=>b.click());return 1})()"); time.sleep(0.6)
+    cjk_scan(f"{tn} 卡片", acc)
+    n = ev("document.querySelectorAll('.territory-ic').length") or 0
+    for i in range(int(n) if isinstance(n, int) else 0):
+        ev("(()=>{const b=[...document.querySelectorAll('.territory-ic')].filter(x=>x.getBoundingClientRect().width>0)[%d];b&&b.click();return 1})()" % i); time.sleep(0.7)
+        ev("(()=>{document.querySelectorAll('.territory-card button[aria-expanded=false]').forEach(b=>b.click());return 1})()"); time.sleep(0.4)
+        cjk_scan(f"{tn} 卡片/大類{i}", acc)
+    cjk_scan(f"{tn} 面板", acc)
 
 def setup_territory(mobile):
     if opt.light:
@@ -142,9 +167,9 @@ def pick_town(name, lng, lat, z, mobile):
 
 def flow_layers(tag, rows_flow):
     for k in ("pop", "transit", "hazard"):
-        click_el(q(f"[data-tp=layer-{k}]"), f"六角格 {k}", pause=2.5)
-        pr = ev("[...document.querySelectorAll('[data-tp^=layer-][aria-pressed=true]')].map(b=>b.dataset.tp).join(',')")
-        rows_flow.append(f"{k}:" + ("OK" if f"layer-{k}" in str(pr) else f"NG({pr})"))
+        click_el(q(f"[data-tp=detail-map-{k}]"), f"六角格 {k}", pause=2.5)
+        pr = ev("[...document.querySelectorAll('[data-tp^=detail-map-][aria-pressed=true]')].map(b=>b.dataset.tp).join(',')")
+        rows_flow.append(f"{k}:" + ("OK" if f"detail-map-{k}" in str(pr) else f"NG({pr})"))
         shot(f"{tag}_{k}")
 
 def main():
@@ -166,6 +191,8 @@ def main():
                 ab("open", "about:blank"); ab("open", opt.url + "/?lang=" + opt.lang); time.sleep(14); setup_territory(mobile)
             pick_town(name, lng, lat, z, mobile)
             before_panel = ev(PANEL_TEXT)
+            shot(f"{opt.lang}_{vp}_{tn}_輪廓卡")
+            if opt.cjk: cjk_card(tn, CJK_ACC)
             label = f"{vp} {tn}"
             tag = f"{opt.lang}{'_light' if opt.light else ''}_{vp}_{tn}"
             if not click_el(q("[data-tp=open]"), f"{tn} 開檔案", pause=9):
@@ -180,6 +207,9 @@ def main():
                 st = ev("(()=>{const sheet=document.querySelector('.territory-profile');const seg=document.querySelector('.territory-seg');const sr=seg&&seg.getBoundingClientRect();const hidden=!seg||getComputedStyle(seg).visibility==='hidden'||!sr.height;const pr=sheet.getBoundingClientRect();return {hidden,profTop:Math.round(pr.top),vh:innerHeight}})()")
                 if not (isinstance(st, dict) and st.get("hidden")): probs.append(f"原面板內容未收起 {st}")
                 shot(f"{tag}_檔案頂端")
+            if opt.cjk:
+                ev("(()=>{document.querySelectorAll('.territory-profile button[aria-expanded=false]').forEach(b=>b.click());return 1})()"); time.sleep(2)
+                cjk_scan(f"{tn} 檔案", CJK_ACC)
             flow_layers(tag, flow)
             if opt.env:
                 ev("(()=>{const h=document.getElementById('tp-h-hazard');const b=document.querySelector('.tp-body');if(h&&b){b.scrollTo({top:h.offsetTop-b.offsetTop-8});if(innerWidth<768)h.scrollIntoView({block:'start'})}return 1})()"); time.sleep(1.5); shot(f"{tag}_環境段")
@@ -191,11 +221,17 @@ def main():
                 if mobile:  # 抽屜要拉到最高一階（full）才會捲動：再點一次把手（半高→全高）
                     click_el("[...document.querySelectorAll('button')].find(b=>/圖層與搜尋|layers? (and|&) search|レイヤーと検索/i.test((b.getAttribute('aria-label')||'')+(b.innerText||'')))", "抽屜拉到最高", pause=2)
                 for sid in opt.focus.split(","):
-                    ev("(()=>{const e=document.getElementById('tp-s-%s');if(e)e.querySelectorAll('button[aria-expanded=false]').forEach(b=>b.click());return !!e})()" % sid); time.sleep(0.8)
+                    ev("(()=>{const e=document.getElementById('tp-s-%s');if(e)e.querySelectorAll('button[aria-expanded=false]:not([data-tp=note-toggle])').forEach(b=>b.click());return !!e})()" % sid); time.sleep(0.8)
                     SC = "const sc=(e)=>{let p=e.parentElement;while(p&&p!==document.body&&!/(auto|scroll)/.test(getComputedStyle(p).overflowY))p=p.parentElement;return p&&p!==document.body?p:document.scrollingElement};"
                     if mobile: click_el(q(f"[data-tp=nav-{sid}]"), f"章節列 {sid}", pause=1.5)  # 手機面板是底部抽屜：先用章節列的真實點擊跳段，再在抽屜裡捲到該段上緣
                     ev("(()=>{%s const e=document.getElementById('tp-s-%s');if(!e)return 0;const p=sc(e);const pr=p===document.scrollingElement?{top:0}:p.getBoundingClientRect();p.scrollTop+=e.getBoundingClientRect().top-pr.top-4;return 1})()" % (SC, sid)); time.sleep(3.0)
-                    shot(f"{tag}_{sid}")
+                    shot(f"{tag}_{sid}_收合")
+                    if opt.notes:  # 說明預設收合：點開該段所有說明鈕再拍一張，並確認 aria-expanded 變 true
+                        nb = ev("(()=>{const e=document.getElementById('tp-s-%s');const bs=e?[...e.querySelectorAll('[data-tp=note-toggle]')]:[];const before=bs.filter(b=>b.getAttribute('aria-expanded')==='true').length;bs.forEach(b=>b.click());return {n:bs.length,before}})()" % sid); time.sleep(0.8)
+                        na = ev("(()=>{const e=document.getElementById('tp-s-%s');return e?[...e.querySelectorAll('[data-tp=note-toggle]')].filter(b=>b.getAttribute('aria-expanded')==='true').length:-1})()" % sid)
+                        flow.append(f"說明{sid}:{nb}→{na}")
+                        if not isinstance(nb, dict) or nb.get("before") != 0 or na != nb.get("n"): probs.append(f"說明鈕預設應全收合、點開後全展開：{nb}→{na}")
+                        shot(f"{tag}_{sid}_展開")
                     ev("(()=>{%s const e=document.getElementById('tp-s-%s');if(!e)return 0;const p=sc(e);p.scrollTop+=Math.round((p===document.scrollingElement?innerHeight:p.clientHeight)*0.6);return 1})()" % (SC, sid)); time.sleep(1.2)
                     shot(f"{tag}_{sid}_下")
                     ev("(()=>{%s const e=document.getElementById('tp-s-%s');if(!e)return 0;const p=sc(e);p.scrollTop+=Math.round((p===document.scrollingElement?innerHeight:p.clientHeight)*0.6);return 1})()" % (SC, sid)); time.sleep(3.0)
@@ -251,6 +287,12 @@ def main():
         ok = not r["probs"]; bad += 0 if ok else 1
         print("%-22s %-5s %s" % (r["label"], "PASS" if ok else "FAIL", "; ".join(r["probs"]) or " ".join(r.get("flow", []))))
     for f in failures: print("點擊失敗:", f)
+    if opt.cjk:
+        left = {k: sorted(v) for k, v in CJK_ACC.items() if v}
+        print("\nCJK 殘留（lang=%s）：%s" % (opt.lang, "無" if not left else ""))
+        for k, v in left.items():
+            for x in v: print("  [%s] %s" % (k, x))
+        if opt.lang == "en" and left: bad += 1
     print(f"\n共 {len(rows)} 項，失敗 {bad} 項；點擊失敗 {len(failures)}")
     sys.exit(1 if bad or failures else 0)
 

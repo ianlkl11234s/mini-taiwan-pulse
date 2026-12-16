@@ -2709,3 +2709,28 @@ DATA_SCOPE（12 assets＋coverage＋privacy boundary）／PRINCIPLES（wrap-up v
 ### Memory output
 
 - BACKLOG TERR-1 更新、TERR-12 新增；PROJECTS 地方輪廓列日期；STATUS 發版結果；本段。
+
+## 2026-12-15 第二輪十國補洞（76 層）
+
+- 範圍：英國 9、南韓 12、荷蘭 8、愛爾蘭 9、愛沙尼亞 6、加拿大 9＋港口改版、泰國 7、美國 5、越南 3、印尼 7；每國 analytics／pulse-data／mini 三個 PR 都已合（mini #1482～#1493、pulse-data #219～#229），圖磚上 S3／R2 並逐檔核對公開大小，發包逐檔對 sha 與筆數。九國隨別的 session 發的 v2.65.0 上正式站；印尼合 develop 時，正式站仍是 2.65.0。計畫正本 `.gis-agent-system` 分支 plan/country-fill-20261212。
+- 站主決定：十國都上；愛爾蘭運動社團、南韓協定水域留；加拿大小船港不另成層，併入「機場與港口」港口分四類（新檔 `ca_airports_ports_v2`，舊檔不動）。
+- 主 agent 驗收退修：截圖是載入畫面、FAA 空域檔含墨西哥與加拿大管制區、臨時空域、渡輪去回程未合、河川長度級距誤名「主幹、支流」、越南南海點（主 agent 派工說明寫錯）。查重表也列錯過：泰國鐵路、美國太陽能與離岸油氣早已在站上。
+
+### Lessons
+
+- worker 說「每張截圖都看過」不可信，主 agent 要自己拼板看全部；國界空間檢查也要自己重跑。
+- 清磁碟只能搬 raw 與快取；manifest 列的 processed 檔被搬走，發包就 SOURCE_MISSING（印尼河川重下載重建）。
+- 重疊圖層不要只給「留／撤」，先提「整合進既有層並加分類」。
+- 「次要來源漏上」只靠文件提醒擋不住，要做成提交時的守門（analytics 檢查器 `--strict`，本 session 另開 PR）。
+
+### Memory output
+
+- PROJECTS 倉庫重組列納入十國；本段。教訓寫回 analytics `country-landing.md`（#608）。
+
+## 2026-12-15：地方輪廓鄉鎮檔案七批一天上線
+
+- 做法有效：先盤點總表（89 題）→ 站主一次拍板章節與口徑 → 資料端每批一個新 tag、只改 town_profiles／town_details（格網沿用舊 tag，不重傳 260 MB）→ 每批跑逐欄回歸（舊欄位 0 變動）＋手算回原始檔。
+- 踩坑：`describe.skipIf` 本體仍會執行，CI 沒有 gitignored 資料檔時直接 ENOENT（第二次出現；#1497 CI 紅）。資料測試的讀檔要包在 existsSync 判斷裡。
+- 踩坑：每版 INTER 用 cp -cR 複製，du 看起來 4 GB×8，實際只有重跑那版占空間；留著任何一份 clone 都不會釋放。只加鄉鎮題時 16／19 不讀 INTER，不必複製。
+- 站主偏好再確認：側欄每列只留名稱、年份、數字、名次，說明一律預設收合；資料有疑慮時傾向照樣呈現並註明限制，不因樣本少就不上。
+- 發版前 develop 會被其他 session 持續合入（本日兩次出現範圍外 PR）；每次發版前重列 `origin/master..origin/develop` 並對站主說明。

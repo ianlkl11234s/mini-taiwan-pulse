@@ -1,5 +1,5 @@
 /**
- * 鄉鎮檔案（town_profiles_20261221.json）：資料契約、延遲載入，以及把數字組成句子與列的純函式。
+ * 鄉鎮檔案（town_profiles_20261222.json）：資料契約、延遲載入，以及把數字組成句子與列的純函式。
  * 檔案只有數字、代碼、旗標（null＝未涵蓋、0＝真的 0）；顯示文字全由三語 i18n 模板加數字組成，不寫死在元件。
  * 只寫事實，不加評價。契約正本：taipei-gis-analytics …/tw_h3_grid_20261215/FRONTEND_HANDOFF.md §7.4。
  */
@@ -11,7 +11,7 @@ import { SECTION_DEFS, type BlockId, type SectionId, type TableId } from "./town
 import { trComplaint, trCrop, trIndustry, trMissing, trNote, type Aspects2Text } from "./townProfileGlossary";
 
 /** 鄉鎮檔案與六角格各有自己的版本標籤（第 2 批只換了鄉鎮檔案；格子在 territoryAttributes 仍是 20261215） */
-export const TOWN_PROFILES_URL = "./geo/h3_territory/town_profiles_20261221.json";
+export const TOWN_PROFILES_URL = "./geo/h3_territory/town_profiles_20261222.json";
 
 /** ind 的值：[value, rank, rank_total, position, rank_type, type_total, tie] */
 export type IndTuple = [number, number, number, number, number | null, number | null, number];
@@ -171,6 +171,9 @@ const SHORT_KEYS: Record<string, StaticMessageKey> = {
 export const shortName = (t: T, id: string): string | null => (SHORT_KEYS[id] ? t(SHORT_KEYS[id]!) : null);
 
 export interface ProfileRow {
+  /** 主面板比較文字與交通中位數，沿用原始排名母體。 */
+  comparison?: string;
+  median?: string;
   id: string; name: string;
   /** null＝未涵蓋（不畫位置、不排名） */
   value: string | null; unit: string;
@@ -343,7 +346,7 @@ function buildAspectRow(id: string, town: TownProfile, ctx: ProfileCtx, short: b
   else if ((base === "soilgw" || base === "clinic_peds" || base === "clinic_obgyn") && v === 0) { value = t("territory.profile.asp.none"); unit = ""; }
   // 第 7 批：0 的寫法、帶號的變化、神系名稱
   if ((base === "big_slide" || base === "flood_years" || base === "green_m2" || base === "eco_core") && v === 0) { value = t("territory.profile.asp.none"); unit = ""; }
-  else if (base === "price_yoy") value = `${v > 0 ? "+" : v < 0 ? "−" : ""}${fixed(fmt, Math.abs(v), 1)}`;
+  else if (base === "price_yoy" || base === "price5y") value = `${v > 0 ? "+" : v < 0 ? "−" : ""}${fixed(fmt, Math.abs(v), 1)}`;
   else if (base === "deity_top" && typeof x.top === "string") { const dn = ctx.schema.aspects7_names?.deity?.[x.top]; value = `${dn ? (lang === "en" ? dn.en : lang === "ja" ? dn.ja : dn.zh) : x.top} ${f1b(v)}%`; unit = ""; }
   // 補充事實（只寫數字與名稱，不評價）
   const nz = (key: StaticMessageKey, q: Record<string, string | number>) => { notes.push(t(key, q)); };
@@ -422,6 +425,23 @@ export function leadSentence(town: TownProfile, ctx: ProfileCtx, code: string): 
   return base + body + t("territory.profile.lead.end");
 }
 
+/** 每個地方的簡介使用戶籍人口、七年變化、兩個跨面向事實。只引用已核對的明細值，不推論因果。 */
+export function profileParagraph(town: TownProfile, ctx: ProfileCtx, code: string, picks: ProfileRow[]): string {
+  const { t, fmt, lang } = ctx;
+  const pop = val(town, "reg_pop"), growth = val(town, "growth");
+  if (pop === null) return leadSentence(town, ctx, code);
+  const name = lang === "en" ? town.en : town.tw;
+  const change = growth === null ? "" : t("territory.profile.lead.sep") + (Math.abs(growth) < 0.05
+    ? t("territory.profile.lead.growthFlat")
+    : t(growth < 0 ? "territory.profile.lead.growthDown" : "territory.profile.lead.growthUp", { pct: fixed(fmt, Math.abs(growth), 1) }));
+  const opening = t("territory.profile.story.start", { name, pop: popText(pop, ctx), change });
+  const facts = picks.filter((r) => r.id !== "reg_pop" && r.id !== "growth" && r.value !== null && r.rank)
+    .slice(0, 2).map((r) => t("territory.profile.story.fact", {
+      label: r.name, value: rowValueText(r)!, rank: r.rank!, year: r.year ? r.year + " " : "",
+    }));
+  return [opening, ...facts].join(lang === "en" ? " " : "");
+}
+
 /** 名次最前面的一件事實（旅宿、房價、避難容量三選一）：值 >0、排在前 30%、沒有大量並列才寫；沒有就不寫 */
 function extremeFact(town: TownProfile, ctx: ProfileCtx): string | null {
   const { t, fmt } = ctx;
@@ -442,13 +462,13 @@ function extremeFact(town: TownProfile, ctx: ProfileCtx): string | null {
 
 /** rows＝主畫面；more＝收合的列（展開才看） */
 /** 圖表區塊的標題、年份與一句話（只用鄉鎮檔案本身就有的數字；圖要等圖表資料）；沒有主值的題整塊不出現 */
-export interface BlockModel { id: BlockId; title: string; year: string | null; caption: string | null; hint: string | null }
+export interface BlockModel { id: BlockId; title: string; year: string | null; caption: string | null; hint: string | null; /** 圖下的註記（逐年房價：成交筆數偏少、2026 未滿年） */ footnotes?: string[] }
 /** 小表的一列：名稱、值、一行補充（鄉鎮內幾處、和全國差、場數）、方向名次；缺值寫原因 */
 export interface TableRow { id: string; name: string; value: string | null; aux: string | null; rank: string | null; rankTitle: string | null; missing: string | null; notes: string[]; /** 距離表的列：同一題的完整列（名次文字、位置） */ row: ProfileRow | null }
 export interface TableModel { id: TableId; title: string; year: string | null; rows: TableRow[]; notes: string[] }
 export interface SectionModel { id: SectionId; heading: string; intro: string | null; rows: ProfileRow[]; more: ProfileRow[]; blocks: BlockModel[]; moreBlocks: BlockModel[]; tables: TableModel[]; moreTables: TableModel[]; notes: string[] }
 
-const BLOCK_ASPECT: Record<BlockId, string> = { pyramid: "pyramid", marital: "marital", edu: "edu", industry: "industry", income: "income_spread", pres: "pres24" };
+const BLOCK_ASPECT: Record<BlockId, string> = { pyramid: "pyramid", marital: "marital", edu: "edu", industry: "industry", income: "income_spread", pres: "pres24", hp: "price5y" };
 const num = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
 const pct1 = (fmt: Fmt, v: number) => fixed(fmt, v, 1);
 const PM_SRC_KEYS: Record<string, StaticMessageKey> = { point: "territory.profile.asp.src.point", line: "territory.profile.asp.src.line", area: "territory.profile.asp.src.area" };
@@ -524,6 +544,8 @@ export function buildBlock(id: BlockId, town: TownProfile, ctx: ProfileCtx): Blo
   const key = BLOCK_ASPECT[id];
   const def = ctx.schema.aspects?.[key];
   const asp = town.asp?.[key];
+  // 逐年房價折線：五年變化可能是 null（成交不足、新竹市嘉義市），折線仍可畫其他年份，所以不看 price5y 的值
+  if (id === "hp") return def ? { id, title: t("territory.profile.block.hp"), year: null, caption: null, hint: null, footnotes: [t("territory.profile.block.hpNote1"), t("territory.profile.block.hpNote2")] } : null;
   if (!def || !asp || asp.v === null || asp.v === undefined) return null;
   const x = (asp.x ?? {}) as Record<string, unknown>;
   const pick = (k: "zh" | "formula") => (lang === "en" ? def[k === "zh" ? "en" : "formula_en"] : lang === "ja" ? def[k === "zh" ? "ja" : "formula_ja"] : def[k]) as string | undefined;
@@ -695,3 +717,55 @@ export function townTitle(town: TownProfile, code: string, ctx: Pick<ProfileCtx,
 
 /** 由鄉鎮代碼找檔案；找不到（代碼不在 368 個內，例：金門以外的新代碼）回 null */
 export const profileOf = (file: TownProfilesFile, code: string | null | undefined): TownProfile | null => (code ? file.towns[code] ?? null : null);
+
+// 交通五題的中位數以鄉鎮為單位，不按人口加權。資料物件換版後自動失效。
+const transitMedians = new WeakMap<ProfileCtx["towns"], Map<string, number>>();
+function transitMedian(ctx: ProfileCtx, id: string, total: number) {
+  let cache = transitMedians.get(ctx.towns);
+  if (!cache) { cache = new Map(); transitMedians.set(ctx.towns, cache); }
+  if (cache.has(id)) return cache.get(id);
+  const values = Object.values(ctx.towns).flatMap((town) => {
+    const x = town.ind[id];
+    return x && x[1] != null && Number.isFinite(x[0]) ? [x[0]] : [];
+  }).sort((a, b) => a - b);
+  if (!values.length || values.length !== total) return undefined;
+  const mid = (total - 1) / 2;
+  const median = (values[Math.floor(mid)]! + values[Math.ceil(mid)]!) / 2;
+  cache.set(id, median);
+  return median;
+}
+
+/** 明細呈現用。保留排名原文與完整名稱，避免短標題或顯示精度改變排名。 */
+export function detailSections(town: TownProfile, ctx: ProfileCtx): SectionModel[] {
+  const { t, fmt } = ctx;
+  const sections = buildSections(town, ctx);
+  for (const s of sections) {
+    for (const r of [...s.rows, ...s.more]) {
+      const ind = town.ind[r.id];
+      if (r.id === "bus" || r.id === "stop") {
+        r.notes = [r.name, ...r.notes];
+        r.name = r.id === "bus" ? t("territory.profile.detailView.bus") : t("territory.profile.detailView.stop");
+        if (ind && r.value !== null) r.value = indText(fmt, r.id, ind[0], 1);
+      }
+      if (!ind || r.value === null || !r.bar || !r.rank || ind[0] === 0 || ind[1] == null || ind[3] == null) {
+        r.position = null;
+        continue;
+      }
+      const ends = rankFromEnds(ind, ctx.schema.indicators[r.id]?.direction ?? 0);
+      const above = ind[3] >= 0.5;
+      const n = (above ? ends.low : ends.high) - 1;
+      const phrase = above ? t("territory.profile.detailView.above", { n }) : t("territory.profile.detailView.below", { n });
+      r.comparison = ind[6] > 1 ? `${phrase} · ${t("territory.profile.detailView.tie")}` : phrase;
+      if (s.id === "transport") {
+        const median = transitMedian(ctx, r.id, ind[2]);
+        if (median !== undefined) r.median = fixed(fmt, median, 1) + (r.tight ? "" : " ") + r.unit;
+      }
+    }
+    if (s.id === "transport") {
+      const bus = s.rows.find((r) => r.id === "bus")?.value;
+      const stop = s.rows.find((r) => r.id === "stop")?.value;
+      if (bus && stop) s.intro = t("territory.profile.detailView.transit", { bus, stop });
+    }
+  }
+  return sections;
+}

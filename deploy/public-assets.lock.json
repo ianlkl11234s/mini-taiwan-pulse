@@ -3900,11 +3900,11 @@
    "s3_key": "deploy-assets/geo/h3_territory/attributes_20261215.json"
   },
   {
-   "path": "public/geo/h3_territory/town_details_20261221.json",
-   "bytes": 734967,
-   "sha256": "9400fa217974cd42befa27264db4b5dfeaa6a3773e269297f1b4661749c06797",
+   "path": "public/geo/h3_territory/town_details_20261222.json",
+   "bytes": 781581,
+   "sha256": "56ac6441828f25243e7aa9efb64981a4c63cd34dea216bc6ab3f23b5d02948de",
    "delivery": "r2",
-   "s3_key": "deploy-assets/geo/h3_territory/town_details_20261221.json"
+   "s3_key": "deploy-assets/geo/h3_territory/town_details_20261222.json"
   },
   {
    "path": "public/geo/h3_territory/town_profiles_20261214.json",
@@ -3921,11 +3921,11 @@
    "s3_key": "deploy-assets/geo/h3_territory/town_profiles_20261215.json"
   },
   {
-   "path": "public/geo/h3_territory/town_profiles_20261221.json",
-   "bytes": 2992801,
-   "sha256": "579ade73fb44b0595ccf11ff3aad56b70f29eca84fef6479e43d3758905ea003",
+   "path": "public/geo/h3_territory/town_profiles_20261222.json",
+   "bytes": 3008598,
+   "sha256": "75b2c8558f3d618551ceabe2b7810c47375a339866c59447159a63799a7dfeec",
    "delivery": "r2",
-   "s3_key": "deploy-assets/geo/h3_territory/town_profiles_20261221.json"
+   "s3_key": "deploy-assets/geo/h3_territory/town_profiles_20261222.json"
   },
   {
    "path": "public/geo/h3_territory/tw_h3_admin_20261130.pmtiles",
@@ -12121,6 +12121,20 @@
    "s3_key": "deploy-assets/world/lu_bathing_water.pmtiles"
   },
   {
+   "path": "public/world/lu_biosphere.pmtiles",
+   "bytes": 125941,
+   "sha256": "93c92219165464b53e4f5e0fd143718ff9ed43fb343f7351d7d28cd31bd8d731",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/lu_biosphere.pmtiles"
+  },
+  {
+   "path": "public/world/lu_biowaste.pmtiles",
+   "bytes": 28150,
+   "sha256": "4fd992680c46ec48c8c636a8a7df9321848e88ad19103caf2b642ec32189f6b5",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/lu_biowaste.pmtiles"
+  },
+  {
    "path": "public/world/lu_buildings.pmtiles",
    "bytes": 10540639,
    "sha256": "8de149d2fd5ac7db0a89ad7590b5c95cb6384c905f039028a0b3bc506293d3c1",
@@ -12140,6 +12154,20 @@
    "sha256": "68a2ae51974e6557cd36dc8e41a943ddc5ef2da085bd96ecfb48902a335daa6a",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/lu_cemeteries.pmtiles"
+  },
+  {
+   "path": "public/world/lu_city_facilities.pmtiles",
+   "bytes": 49033,
+   "sha256": "90c2a1b7d8f695770d486450f5b785a200858627688a3dc65e461e786287b3bb",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/lu_city_facilities.pmtiles"
+  },
+  {
+   "path": "public/world/lu_cycle_network.pmtiles",
+   "bytes": 220209,
+   "sha256": "6be0dacea294f66243909fe6169d29de92c3d2f1d6851f6b1892a2a00b211db8",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/lu_cycle_network.pmtiles"
   },
   {
    "path": "public/world/lu_drinking_fountains.pmtiles",
@@ -12191,6 +12219,20 @@
    "s3_key": "deploy-assets/world/lu_flood_1995.pmtiles"
   },
   {
+   "path": "public/world/lu_flood_hazard.pmtiles",
+   "bytes": 1284720,
+   "sha256": "4b4a19e182063424a1df0e1fc39d8bac74c003ccf1ed9772a46b72bece68542c",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/lu_flood_hazard.pmtiles"
+  },
+  {
+   "path": "public/world/lu_forest_anf.pmtiles",
+   "bytes": 529789,
+   "sha256": "7257358e2fd84b2b956c733fdb64444ce402bf02f0627d0a933c5677dcfd8888",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/lu_forest_anf.pmtiles"
+  },
+  {
    "path": "public/world/lu_fuel_stations.pmtiles",
    "bytes": 97345,
    "sha256": "cf4b5917d37708d76b591c6809c898cf2ce6efe58bc0fdc1cd6afeed8695719e",
@@ -12205,6 +12247,27 @@
    "s3_key": "deploy-assets/world/lu_gas_pipelines.pmtiles"
   },
   {
+   "path": "public/world/lu_gas_zones.pmtiles",
+   "bytes": 931152,
+   "sha256": "cf9dabfd3c80af422211d138b363321f1caa941766d551aa6d257e2f10a34f78",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/lu_gas_zones.pmtiles"
+  },
+  {
+   "path": "public/world/lu_groundwater_points.pmtiles",
+   "bytes": 1060573,
+   "sha256": "876bf5d9aa4a2d84ccc957132dcb6b36f7b613bbb2b1bee3053a8c042a7bdee3",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/lu_groundwater_points.pmtiles"
+  },
+  {
+   "path": "public/world/lu_hazard_sites.pmtiles",
+   "bytes": 44163,
+   "sha256": "1d8c847331e3633245566217a305f99ad4bdd7153d8378d1d6a341608885036c",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/lu_hazard_sites.pmtiles"
+  },
+  {
    "path": "public/world/lu_hiking_trails.pmtiles",
    "bytes": 2441990,
    "sha256": "be5d0105bafb1a1c81aaab14a2b228f06d9475cd7af2becc92d588472012e1b6",
@@ -12217,6 +12280,13 @@
    "sha256": "75420504ae51b03f2e273c6ffea4a94963d1e549333509ae8856d10d3cd1b033",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/lu_industrial_ied.pmtiles"
+  },
+  {
+   "path": "public/world/lu_medium_combustion.pmtiles",
+   "bytes": 97266,
+   "sha256": "1d27fe48a4ce19b93a46f67ad0c08882c8a00ed734d7e1e5df450a38b02e4266",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/lu_medium_combustion.pmtiles"
   },
   {
    "path": "public/world/lu_mines.pmtiles",
@@ -12240,11 +12310,39 @@
    "s3_key": "deploy-assets/world/lu_natura2000.pmtiles"
   },
   {
+   "path": "public/world/lu_osm_amenities.pmtiles",
+   "bytes": 707305,
+   "sha256": "6c481135f122ace1ff7c535ae121259984ee6d1864cf38ca67e27d7bfb6f03b0",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/lu_osm_amenities.pmtiles"
+  },
+  {
+   "path": "public/world/lu_osm_power.pmtiles",
+   "bytes": 121498,
+   "sha256": "1fcfec8b2177b834413ddd9d18b43b5c58e6413af3b1f402662c8ff83726cf3f",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/lu_osm_power.pmtiles"
+  },
+  {
+   "path": "public/world/lu_parcel_lockers.pmtiles",
+   "bytes": 106060,
+   "sha256": "c2ac3b63b3b03052aaba1174e43c81fbbe490569034e36f1ff7d52d4740c062c",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/lu_parcel_lockers.pmtiles"
+  },
+  {
    "path": "public/world/lu_park_ride.pmtiles",
    "bytes": 56479,
    "sha256": "bb2ebcfa71ac1259c696c95353224c1201bb4fc86b23e40159cce973fce34028",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/lu_park_ride.pmtiles"
+  },
+  {
+   "path": "public/world/lu_planning_areas.pmtiles",
+   "bytes": 869176,
+   "sha256": "ee92ffce12cd75091fa3da01768ac11e8e077c0d1ce5a4b298f51071b325a002",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/lu_planning_areas.pmtiles"
   },
   {
    "path": "public/world/lu_population.pmtiles",
@@ -12268,6 +12366,13 @@
    "s3_key": "deploy-assets/world/lu_power_grid.pmtiles"
   },
   {
+   "path": "public/world/lu_power_masts.pmtiles",
+   "bytes": 575101,
+   "sha256": "e1a60c58e59407f4f9af44d7a64ef194009a86c3a675b036563a2edb9cb299cf",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/lu_power_masts.pmtiles"
+  },
+  {
    "path": "public/world/lu_power_plants.pmtiles",
    "bytes": 7058,
    "sha256": "56feace12947d4a8fa3790f8e0b7fa5743c45c93bc7a53c6cc5e227a8f99ee86",
@@ -12280,6 +12385,13 @@
    "sha256": "b1bd7baffcc88f922bbb407af06f02bafc035cc2626c8f45238edee1881b9416",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/lu_public_forests.pmtiles"
+  },
+  {
+   "path": "public/world/lu_radio_measure.pmtiles",
+   "bytes": 161662,
+   "sha256": "642118c8b1231679b61aac150bc991468c7e4835a1d36722698d1e3c49eb0525",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/lu_radio_measure.pmtiles"
   },
   {
    "path": "public/world/lu_radon.pmtiles",
@@ -12317,11 +12429,32 @@
    "s3_key": "deploy-assets/world/lu_renewables.pmtiles"
   },
   {
+   "path": "public/world/lu_rescue_points.pmtiles",
+   "bytes": 559042,
+   "sha256": "8dc78504f20137d7cc771148cfb86c78beef29de8209ec924df5afd1df224558",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/lu_rescue_points.pmtiles"
+  },
+  {
+   "path": "public/world/lu_restaurants.pmtiles",
+   "bytes": 181084,
+   "sha256": "c0775a02a6cb28dbd74717bbf624f221fcde2656ee89d3e73cb01a7009fe48b3",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/lu_restaurants.pmtiles"
+  },
+  {
    "path": "public/world/lu_river_barriers.pmtiles",
    "bytes": 214153,
    "sha256": "0b361ed782eeb0db5f6948573a7ee73eee90b133e0e61695f374027c5d095c6e",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/lu_river_barriers.pmtiles"
+  },
+  {
+   "path": "public/world/lu_rivers.pmtiles",
+   "bytes": 282526,
+   "sha256": "e626037b8fa243e85ce6d6fea1515a5b1bb21bcd4b6c74175748326c79e20277",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/lu_rivers.pmtiles"
   },
   {
    "path": "public/world/lu_road_accidents.pmtiles",
@@ -12331,6 +12464,20 @@
    "s3_key": "deploy-assets/world/lu_road_accidents.pmtiles"
   },
   {
+   "path": "public/world/lu_road_classes.pmtiles",
+   "bytes": 475874,
+   "sha256": "5d8d43cf4ac2ab3f96df1d9492628b5c755ca4fa685ea00dc26b3af2b1d92ffe",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/lu_road_classes.pmtiles"
+  },
+  {
+   "path": "public/world/lu_settlement_cores.pmtiles",
+   "bytes": 282376,
+   "sha256": "ae552f5287154cd64320b2f7c88a5594caca8545de28bdcb15c3d1d0df97cf49",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/lu_settlement_cores.pmtiles"
+  },
+  {
    "path": "public/world/lu_speed_cameras.pmtiles",
    "bytes": 45190,
    "sha256": "1de7332bc8899712fe22131f97843fca7709105e25162f56645ca48f3acb6c94",
@@ -12338,11 +12485,25 @@
    "s3_key": "deploy-assets/world/lu_speed_cameras.pmtiles"
   },
   {
+   "path": "public/world/lu_sports_leisure.pmtiles",
+   "bytes": 38538,
+   "sha256": "4feb7b6a1ea05d1153d78f224032c3ef8bc8102ef90f6e89266ed13748a57fa4",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/lu_sports_leisure.pmtiles"
+  },
+  {
    "path": "public/world/lu_tourism.pmtiles",
    "bytes": 110508,
    "sha256": "bbce777be1787b4dee05449e64d95646e5cab93e23bfe70883fbb4b379e7ef19",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/lu_tourism.pmtiles"
+  },
+  {
+   "path": "public/world/lu_transit_routes.pmtiles",
+   "bytes": 1975700,
+   "sha256": "7da76730aef240044d211f3b6a8d66a09d45469b87a8e56f23238e553ab3b8a2",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/lu_transit_routes.pmtiles"
   },
   {
    "path": "public/world/lu_transit_stops.pmtiles",
@@ -12357,6 +12518,13 @@
    "sha256": "c31c3daeb679f834b09d5a88a970c82a56366de7721934475b2da6faf006acd3",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/lu_uas_zones.pmtiles"
+  },
+  {
+   "path": "public/world/lu_uas_zones_v2.pmtiles",
+   "bytes": 47764,
+   "sha256": "a1775fc20c70ef33c78b0f22dbca9311e9b2ccc9382fddfb0bfc8cf378a67a89",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/lu_uas_zones_v2.pmtiles"
   },
   {
    "path": "public/world/lu_vineyards.pmtiles",
@@ -12392,6 +12560,13 @@
    "sha256": "66de6ae58f057c4a554a75ff5fc444a3ce0c1198e027f5080a6f0a5893f981f6",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/lu_water_protection.pmtiles"
+  },
+  {
+   "path": "public/world/lu_water_quality.pmtiles",
+   "bytes": 134949,
+   "sha256": "5ac1ea791b28ce2baa5b539c0b8d862ebb16b31021a01bdca0b416381d914ba8",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/lu_water_quality.pmtiles"
   },
   {
    "path": "public/world/lu_watersheds.pmtiles",

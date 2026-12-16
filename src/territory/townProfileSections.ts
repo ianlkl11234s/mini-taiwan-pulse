@@ -27,7 +27,7 @@ export interface SectionDef {
 export type TableId = "dist" | "livestock" | "pres24" | "party24" | "mayor26";
 
 /** 圖表區塊：人口金字塔、婚姻與教育與行業組成橫條、所得中位數趨勢（出生率、死亡率的年序列接在列下，不算區塊） */
-export type BlockId = "pyramid" | "marital" | "edu" | "industry" | "income" | "pres";
+export type BlockId = "pyramid" | "marital" | "edu" | "industry" | "income" | "pres" | "hp";
 
 /** 主畫面每段最多幾個數字 */
 export const MAIN_MAX = 6;
@@ -40,9 +40,23 @@ export const SECTION_DEFS: readonly SectionDef[] = [
   { id: "transport", titleKey: "territory.profile.sec.transport", main: ["bus", "stop", "accident_per_km2", "acc_casualty", "ped_share"], more: [] },
   { id: "work", titleKey: "territory.profile.sec.work", main: ["st_jobs_ratio", "st_prod_per_worker", "tour_lodging_count", "work_pop", "biz_age", "factory"], more: ["biz_new3", "rooms_100"], introIsData: true, blocks: { main: ["industry"] } },
   { id: "agri", titleKey: "territory.profile.sec.agri", main: ["farmland", "crop_top", "soil_top", "aqua_land", "rice_share", "chicken_pp"], more: ["crop_top#2", "crop_top#3", "soil_ph"], tables: { main: ["livestock"] } },
-  { id: "housing", titleKey: "territory.profile.sec.housing", main: ["st_pir_std", "inc", "price", "unused_housing", "kwh_hh", "income_spread"], more: ["asset_income", "price_yoy"], blocks: { more: ["income"] } },
+  { id: "housing", titleKey: "territory.profile.sec.housing", main: ["st_pir_std", "inc", "price", "unused_housing", "kwh_hh", "income_spread"], more: ["asset_income", "price_yoy", "price5y"], blocks: { more: ["hp", "income"] } },
   { id: "hazard", titleKey: "territory.profile.sec.hazard", main: ["forest", "flood", "debris", "st_shelter_indoor_per100", "debris_red", "debris_streams"], more: ["big_slide", "flood_years", "green_m2", "eco_core"] },
   { id: "pollution", titleKey: "territory.profile.sec.pollution", main: ["complaint_top", "pm25", "soilgw", "complaint_rate", "river_rpi"], more: ["complaint_top#2", "complaint_top#3", "penalty", "livestock_water"] },
   { id: "ethnic", titleKey: "territory.profile.sec.ethnic", main: ["indigenous", "nrc", "foreign_origin", "surname", "deity_top"], more: [] },
   { id: "politics", titleKey: "territory.profile.sec.politics", main: ["turnout26"], more: [], tables: { main: ["pres24", "party24", "mayor26"] }, blocks: { more: ["pres"] } },
 ];
+
+/** 主列依既有順序分為前兩項與其餘項目。政治只有一列，保留原表格。 */
+export const PROFILE_GROUPS: Partial<Record<SectionId, readonly [StaticMessageKey, StaticMessageKey]>> = {
+  population: ["territory.profile.detailView.population0", "territory.profile.detailView.population1"],
+  flow: ["territory.profile.detailView.flow0", "territory.profile.detailView.flow1"],
+  care: ["territory.profile.detailView.care0", "territory.profile.detailView.care1"],
+  transport: ["territory.profile.detailView.transport0", "territory.profile.detailView.transport1"],
+  work: ["territory.profile.detailView.work0", "territory.profile.detailView.work1"],
+  agri: ["territory.profile.detailView.agri0", "territory.profile.detailView.agri1"],
+  housing: ["territory.profile.detailView.housing0", "territory.profile.detailView.housing1"],
+  hazard: ["territory.profile.detailView.hazard0", "territory.profile.detailView.hazard1"],
+  pollution: ["territory.profile.detailView.pollution0", "territory.profile.detailView.pollution1"],
+  ethnic: ["territory.profile.detailView.ethnic0", "territory.profile.detailView.ethnic1"],
+};
