@@ -18447,6 +18447,342 @@
   ]
  },
  {
+  "key": "tlAdminBoundaries",
+  "country": "TL",
+  "datasets": [
+   "tl_admin_boundaries"
+  ]
+ },
+ {
+  "key": "tlAirportsOurairports",
+  "country": "TL",
+  "datasets": [
+   "tl_airports_ourairports"
+  ]
+ },
+ {
+  "key": "tlAnpOilGasFields",
+  "country": "TL",
+  "datasets": [
+   "tl_anp_oil_gas_fields"
+  ]
+ },
+ {
+  "key": "tlBanksAtm",
+  "country": "TL",
+  "datasets": [
+   "tl_banks_atm"
+  ]
+ },
+ {
+  "key": "tlBridgesTunnels",
+  "country": "TL",
+  "datasets": [
+   "tl_bridges_tunnels"
+  ]
+ },
+ {
+  "key": "tlBuildings",
+  "country": "TL",
+  "datasets": [
+   "tl_buildings"
+  ]
+ },
+ {
+  "key": "tlCemeteries",
+  "country": "TL",
+  "datasets": [
+   "tl_cemeteries"
+  ]
+ },
+ {
+  "key": "tlCensusSocioeconomic",
+  "country": "TL",
+  "datasets": [
+   "tl_census_socioeconomic"
+  ]
+ },
+ {
+  "key": "tlCulturalVenues",
+  "country": "TL",
+  "datasets": [
+   "tl_cultural_venues"
+  ]
+ },
+ {
+  "key": "tlEarthquakes",
+  "country": "TL",
+  "datasets": [
+   "tl_earthquakes"
+  ]
+ },
+ {
+  "key": "tlFerryRoutes",
+  "country": "TL",
+  "datasets": [
+   "tl_ferry_routes"
+  ]
+ },
+ {
+  "key": "tlFloodExposure",
+  "country": "TL",
+  "datasets": [
+   "tl_flood_exposure"
+  ]
+ },
+ {
+  "key": "tlFuelStations",
+  "country": "TL",
+  "datasets": [
+   "tl_fuel_stations"
+  ]
+ },
+ {
+  "key": "tlGar15Exposure",
+  "country": "TL",
+  "datasets": [
+   "tl_gar15_exposure"
+  ]
+ },
+ {
+  "key": "tlGmwMangroves",
+  "country": "TL",
+  "datasets": [
+   "tl_gmw_mangroves"
+  ]
+ },
+ {
+  "key": "tlHazardEvents",
+  "country": "TL",
+  "datasets": [
+   "tl_hazard_events"
+  ]
+ },
+ {
+  "key": "tlHealthFacilities",
+  "country": "TL",
+  "datasets": [
+   "tl_health_facilities"
+  ]
+ },
+ {
+  "key": "tlHeigitAccess",
+  "country": "TL",
+  "datasets": [
+   "tl_heigit_access"
+  ]
+ },
+ {
+  "key": "tlHeritageSites",
+  "country": "TL",
+  "datasets": [
+   "tl_heritage_sites"
+  ]
+ },
+ {
+  "key": "tlIatiAidLocations",
+  "country": "TL",
+  "datasets": [
+   "tl_iati_aid_locations"
+  ]
+ },
+ {
+  "key": "tlLandCover",
+  "country": "TL",
+  "datasets": [
+   "tl_land_cover"
+  ]
+ },
+ {
+  "key": "tlMarineEez",
+  "country": "TL",
+  "datasets": [
+   "tl_marine_eez"
+  ]
+ },
+ {
+  "key": "tlMpiPoverty",
+  "country": "TL",
+  "datasets": [
+   "tl_mpi_poverty"
+  ]
+ },
+ {
+  "key": "tlNatureAttractions",
+  "country": "TL",
+  "datasets": [
+   "tl_nature_attractions"
+  ]
+ },
+ {
+  "key": "tlNdviPost",
+  "country": "TL",
+  "datasets": [
+   "tl_ndvi_post"
+  ]
+ },
+ {
+  "key": "tlOilGasFacilities",
+  "country": "TL",
+  "datasets": [
+   "tl_oil_gas_facilities"
+  ]
+ },
+ {
+  "key": "tlParking",
+  "country": "TL",
+  "datasets": [
+   "tl_parking"
+  ]
+ },
+ {
+  "key": "tlPlaces",
+  "country": "TL",
+  "datasets": [
+   "tl_places"
+  ]
+ },
+ {
+  "key": "tlPopulation",
+  "country": "TL",
+  "datasets": [
+   "tl_admin_boundaries"
+  ]
+ },
+ {
+  "key": "tlPopulationSuco",
+  "country": "TL",
+  "datasets": [
+   "tl_population_suco"
+  ]
+ },
+ {
+  "key": "tlPortsAirports",
+  "country": "TL",
+  "datasets": [
+   "tl_ports_airports"
+  ]
+ },
+ {
+  "key": "tlPostalServices",
+  "country": "TL",
+  "datasets": [
+   "tl_postal_services"
+  ]
+ },
+ {
+  "key": "tlPowerGeneration",
+  "country": "TL",
+  "datasets": [
+   "tl_power_generation"
+  ]
+ },
+ {
+  "key": "tlPowerGrid",
+  "country": "TL",
+  "datasets": [
+   "tl_power_grid"
+  ]
+ },
+ {
+  "key": "tlProtectedAreas",
+  "country": "TL",
+  "datasets": [
+   "tl_protected_areas"
+  ]
+ },
+ {
+  "key": "tlPublicWorksProjects",
+  "country": "TL",
+  "datasets": [
+   "tl_public_works_projects"
+  ]
+ },
+ {
+  "key": "tlRoads",
+  "country": "TL",
+  "datasets": [
+   "tl_roads"
+  ]
+ },
+ {
+  "key": "tlSchoolGrounds",
+  "country": "TL",
+  "datasets": [
+   "tl_school_grounds"
+  ]
+ },
+ {
+  "key": "tlSchools",
+  "country": "TL",
+  "datasets": [
+   "tl_schools"
+  ]
+ },
+ {
+  "key": "tlSpeciesOccurrences",
+  "country": "TL",
+  "datasets": [
+   "tl_species_occurrences"
+  ]
+ },
+ {
+  "key": "tlSportsVenues",
+  "country": "TL",
+  "datasets": [
+   "tl_sports_venues"
+  ]
+ },
+ {
+  "key": "tlStayEat",
+  "country": "TL",
+  "datasets": [
+   "tl_stay_eat"
+  ]
+ },
+ {
+  "key": "tlTrailsTracks",
+  "country": "TL",
+  "datasets": [
+   "tl_trails_tracks"
+  ]
+ },
+ {
+  "key": "tlUrbanTrees",
+  "country": "TL",
+  "datasets": [
+   "tl_urban_trees"
+  ]
+ },
+ {
+  "key": "tlWaterFacilitiesOsm",
+  "country": "TL",
+  "datasets": [
+   "tl_water_facilities_osm"
+  ]
+ },
+ {
+  "key": "tlWaterNetwork",
+  "country": "TL",
+  "datasets": [
+   "tl_water_network"
+  ]
+ },
+ {
+  "key": "tlWfpMarkets",
+  "country": "TL",
+  "datasets": [
+   "tl_wfp_markets"
+  ]
+ },
+ {
+  "key": "tlWorshipPlaces",
+  "country": "TL",
+  "datasets": [
+   "tl_worship_places"
+  ]
+ },
+ {
   "key": "tourAmusementParks",
   "country": "TW",
   "datasets": [
