@@ -25,7 +25,7 @@ import { layerParamsStore } from '../../state/layerParamsStore';
 import { statisticsPresentationMode } from '../../state/statisticsPresentationStore';
 import { statisticsPresentationOptions } from '../../data/statisticsPresentation';
 import { statisticsFillOpacity } from '../../data/statisticsVisuals';
-import { boundaryVersionLabel, statisticsPeriodLabel } from '../../data/statisticsLabels';
+import { boundaryVersionLabel, statisticsPeriodLabel, statisticsLegendNote } from '../../data/statisticsLabels';
 import { demographicsPeriodLabel, getDemographicsRecipe } from '../../data/demographicsStatisticsRecipes';
 import { getSocialRecipe } from '../../data/socialStatisticsRecipes';
 import { getAgriRecipe } from '../../data/agriStatisticsRecipes';
@@ -36,7 +36,6 @@ import { getLandslideRecipe } from '../../data/landslideStatisticsRecipes';
 import { atlasBinaryLegendRows, atlasCategoryLegendRows, atlasCategoryRows, atlasStatusLegendRows, getAtlasRecipe } from '../../data/atlasStatisticsRecipes';
 import { STATISTICS_CATEGORY_NOT_APPLICABLE_COLOR } from '../../data/statisticsFillColor';
 import { statisticsTitle, statisticsUnit } from '../../i18n/statisticsText';
-import { enumLabel } from '../../i18n/dataText';
 import { placeName } from '../../i18n/placeText';
 import { useLocale, type LocaleSnapshot } from '../../state/localeStore';
 import { DARK_LEGEND, LIGHT_LEGEND, LegendFillOpacityCtx, LegendRow, LegendThemeCtx, LegendTitle, SwatchHatch, SwatchSquare } from '../legend/legendKit';
@@ -132,8 +131,8 @@ function legendModel(baseKey: string, recipe: RenderRecipe, i18n: LocaleSnapshot
   const addiction = getAddictionRecipe(baseKey);
   const landslide = getLandslideRecipe(baseKey);
   const atlas = getAtlasRecipe(baseKey);
-  const atlasBinary = atlas ? atlasBinaryLegendRows(atlas, recipe.colors)?.map(row => ({ ...row, label: enumLabel('statLegendNote', row.label, row.label, i18n) })) ?? null : null;
-  const atlasCategories = atlas ? atlasCategoryLegendRows(atlas)?.map(row => ({ color: row.color, label: enumLabel('statLegendNote', row.label, row.label, i18n) })) ?? null : null;
+  const atlasBinary = atlas ? atlasBinaryLegendRows(atlas, recipe.colors)?.map(row => ({ ...row, label: statisticsLegendNote(row.label, i18n) })) ?? null : null;
+  const atlasCategories = atlas ? atlasCategoryLegendRows(atlas)?.map(row => ({ color: row.color, label: statisticsLegendNote(row.label, i18n) })) ?? null : null;
   const special = (environment ? environmentLegendRows(environment, recipe.colors) : null) ?? atlasBinary ?? atlasCategories;
   const format = social?.format ?? labor?.format ?? environment?.format ?? demographics?.format ?? addiction?.format ?? landslide?.format ?? atlas?.format;
   return {
@@ -141,9 +140,9 @@ function legendModel(baseKey: string, recipe: RenderRecipe, i18n: LocaleSnapshot
     rows: special ?? statisticsLegendRows(recipe, format, i18n),
     special: Boolean(special),
     categorical: Boolean('categories' in recipe && recipe.categories?.length),
-    categoryRows: (atlas ? atlasCategoryRows(atlas) : null)?.map(row => ({ value: row.value, label: enumLabel('statLegendNote', row.label, row.label, i18n) })) ?? [],
+    categoryRows: (atlas ? atlasCategoryRows(atlas) : null)?.map(row => ({ value: row.value, label: statisticsLegendNote(row.label, i18n) })) ?? [],
     statusRows: addiction ? addictionStatusLegendRows(addiction)
-      : atlas ? atlasStatusLegendRows(atlas).map(row => ({ ...row, label: enumLabel('statLegendNote', row.label, row.label, i18n) }))
+      : atlas ? atlasStatusLegendRows(atlas).map(row => ({ ...row, label: statisticsLegendNote(row.label, i18n) }))
       : landslide?.status_labels.missing ? [{ kind: 'missing', hatch: 'missing' as const, label: i18n.t('statistics.legend.hatchLabel', { label: landslide.status_labels.missing }) }]
       : [],
   };
