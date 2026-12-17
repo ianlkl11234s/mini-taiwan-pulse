@@ -208,8 +208,8 @@
   "legend.transport.gbRailNow": "再生中：英国時間 {time}",
   "legend.transport.gbRailTimeMap": "タイムラインの日付にかかわらず常に 2026-11-21 を再生：タイムラインの英国現地時刻を同日の同じ時刻に対応（英国 00:00–03:59 は翌日未明）",
   "legend.transport.gbRailTestLayer": "テストレイヤー（サイト管理者のみ表示）：現在は 2026-11-21 の 1 日分のみ",
-  "legend.transport.gbRailAttr1": "Train times and real-time data: National Rail Enquiries / Darwin (obtained via the Rail Data Marketplace and used under its data licence terms).",
-  "legend.transport.gbRailAttr2": "Rail lines: © OpenStreetMap contributors, ODbL 1.0.",
-  "legend.transport.gbRailAttr3": "Station coordinates: NaPTAN, Department for Transport, Open Government Licence v3.0.",
-  "legend.transport.gbRailAttr4": "Some timing-point coordinates: Jnction/YA_Tiploc_List (https://github.com/Jnction/YA_Tiploc_List); rows keep their source licences, mainly CC BY-SA 4.0 (woodpecker, GB Railway Data), and include Network Rail data (OGL). The coordinate table derived from it in this data package is released under CC BY-SA 4.0."
+  "legend.transport.gbRailAttr1": "列車時刻とリアルタイムデータ：National Rail Enquiries／Darwin（Rail Data Marketplace 経由で取得し、そのデータライセンス条件に従って使用）。",
+  "legend.transport.gbRailAttr2": "線路：© OpenStreetMap contributors、ODbL 1.0。",
+  "legend.transport.gbRailAttr3": "駅の座標：NaPTAN、Department for Transport、Open Government Licence v3.0。",
+  "legend.transport.gbRailAttr4": "一部のタイミングポイント座標：Jnction/YA_Tiploc_List（https://github.com/Jnction/YA_Tiploc_List）。各行は出典のライセンスを引き継ぎ、主に CC BY-SA 4.0（woodpecker、GB Railway Data）で、Network Rail のデータ（OGL）を含む。本データパッケージでこれから派生した座標表は CC BY-SA 4.0 で公開する。"
 }
