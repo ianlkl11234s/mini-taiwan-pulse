@@ -709,6 +709,391 @@
   ]
  },
  {
+  "key": "bnAdminBoundaries",
+  "country": "BN",
+  "datasets": [
+   "bn_admin_boundaries"
+  ]
+ },
+ {
+  "key": "bnAirports",
+  "country": "BN",
+  "datasets": [
+   "bn_airports"
+  ]
+ },
+ {
+  "key": "bnAquaculture",
+  "country": "BN",
+  "datasets": [
+   "bn_aquaculture"
+  ]
+ },
+ {
+  "key": "bnBanksOsm",
+  "country": "BN",
+  "datasets": [
+   "bn_banks_osm"
+  ]
+ },
+ {
+  "key": "bnBridges",
+  "country": "BN",
+  "datasets": [
+   "bn_bridges"
+  ]
+ },
+ {
+  "key": "bnBuildings",
+  "country": "BN",
+  "datasets": [
+   "bn_buildings"
+  ]
+ },
+ {
+  "key": "bnBusStops",
+  "country": "BN",
+  "datasets": [
+   "bn_bus_stops"
+  ]
+ },
+ {
+  "key": "bnCadastre",
+  "country": "BN",
+  "datasets": [
+   "bn_cadastre"
+  ]
+ },
+ {
+  "key": "bnCemeteriesOsm",
+  "country": "BN",
+  "datasets": [
+   "bn_cemeteries_osm"
+  ]
+ },
+ {
+  "key": "bnCivicBuildings",
+  "country": "BN",
+  "datasets": [
+   "bn_civic_buildings"
+  ]
+ },
+ {
+  "key": "bnContours",
+  "country": "BN",
+  "datasets": [
+   "bn_contours"
+  ]
+ },
+ {
+  "key": "bnCoralReefs",
+  "country": "BN",
+  "datasets": [
+   "bn_coral_reefs"
+  ]
+ },
+ {
+  "key": "bnDistplan",
+  "country": "BN",
+  "datasets": [
+   "bn_distplan"
+  ]
+ },
+ {
+  "key": "bnDrainageStructures",
+  "country": "BN",
+  "datasets": [
+   "bn_drainage_structures"
+  ]
+ },
+ {
+  "key": "bnEarthquakes",
+  "country": "BN",
+  "datasets": [
+   "bn_earthquakes"
+  ]
+ },
+ {
+  "key": "bnEmissionSources",
+  "country": "BN",
+  "datasets": [
+   "bn_emission_sources"
+  ]
+ },
+ {
+  "key": "bnFireStations",
+  "country": "BN",
+  "datasets": [
+   "bn_fire_stations"
+  ]
+ },
+ {
+  "key": "bnFuelOsm",
+  "country": "BN",
+  "datasets": [
+   "bn_fuel_osm"
+  ]
+ },
+ {
+  "key": "bnGbifOccurrences",
+  "country": "BN",
+  "datasets": [
+   "bn_gbif_occurrences"
+  ]
+ },
+ {
+  "key": "bnGeology",
+  "country": "BN",
+  "datasets": [
+   "bn_geology"
+  ]
+ },
+ {
+  "key": "bnHealthFacilities",
+  "country": "BN",
+  "datasets": [
+   "bn_health_facilities"
+  ]
+ },
+ {
+  "key": "bnHeritageOsm",
+  "country": "BN",
+  "datasets": [
+   "bn_heritage_osm"
+  ]
+ },
+ {
+  "key": "bnHouseAddress",
+  "country": "BN",
+  "datasets": [
+   "bn_house_address"
+  ]
+ },
+ {
+  "key": "bnHubsOsm",
+  "country": "BN",
+  "datasets": [
+   "bn_hubs_osm"
+  ]
+ },
+ {
+  "key": "bnHydro",
+  "country": "BN",
+  "datasets": [
+   "bn_hydro"
+  ]
+ },
+ {
+  "key": "bnLandCover",
+  "country": "BN",
+  "datasets": [
+   "bn_land_cover"
+  ]
+ },
+ {
+  "key": "bnMarineProtected",
+  "country": "BN",
+  "datasets": [
+   "bn_marine_protected"
+  ]
+ },
+ {
+  "key": "bnMuseumsOsm",
+  "country": "BN",
+  "datasets": [
+   "bn_museums_osm"
+  ]
+ },
+ {
+  "key": "bnOffshoreOil",
+  "country": "BN",
+  "datasets": [
+   "bn_offshore_oil"
+  ]
+ },
+ {
+  "key": "bnParkingOsm",
+  "country": "BN",
+  "datasets": [
+   "bn_parking_osm"
+  ]
+ },
+ {
+  "key": "bnPoliceStations",
+  "country": "BN",
+  "datasets": [
+   "bn_police_stations"
+  ]
+ },
+ {
+  "key": "bnPopulation",
+  "country": "BN",
+  "datasets": [
+   "bn_population"
+  ]
+ },
+ {
+  "key": "bnPowerGrid",
+  "country": "BN",
+  "datasets": [
+   "bn_power_grid"
+  ]
+ },
+ {
+  "key": "bnPowerOsm",
+  "country": "BN",
+  "datasets": [
+   "bn_power_osm"
+  ]
+ },
+ {
+  "key": "bnPowerPlants",
+  "country": "BN",
+  "datasets": [
+   "bn_power_plants"
+  ]
+ },
+ {
+  "key": "bnRecyclingOsm",
+  "country": "BN",
+  "datasets": [
+   "bn_recycling_osm"
+  ]
+ },
+ {
+  "key": "bnReligiousSites",
+  "country": "BN",
+  "datasets": [
+   "bn_religious_sites"
+  ]
+ },
+ {
+  "key": "bnRoadAccidents",
+  "country": "BN",
+  "datasets": [
+   "bn_road_accidents"
+  ]
+ },
+ {
+  "key": "bnRoadFacilities",
+  "country": "BN",
+  "datasets": [
+   "bn_road_facilities"
+  ]
+ },
+ {
+  "key": "bnRoads",
+  "country": "BN",
+  "datasets": [
+   "bn_roads"
+  ]
+ },
+ {
+  "key": "bnSchoolBuildings",
+  "country": "BN",
+  "datasets": [
+   "bn_school_buildings"
+  ]
+ },
+ {
+  "key": "bnSchools",
+  "country": "BN",
+  "datasets": [
+   "bn_schools"
+  ]
+ },
+ {
+  "key": "bnSewerFacilities",
+  "country": "BN",
+  "datasets": [
+   "bn_sewer_facilities"
+  ]
+ },
+ {
+  "key": "bnSoilBorings",
+  "country": "BN",
+  "datasets": [
+   "bn_soil_borings"
+  ]
+ },
+ {
+  "key": "bnSoilProperties",
+  "country": "BN",
+  "datasets": [
+   "bn_soil_properties"
+  ]
+ },
+ {
+  "key": "bnSolarOsm",
+  "country": "BN",
+  "datasets": [
+   "bn_solar_osm"
+  ]
+ },
+ {
+  "key": "bnSportsOsm",
+  "country": "BN",
+  "datasets": [
+   "bn_sports_osm"
+  ]
+ },
+ {
+  "key": "bnStayEatOsm",
+  "country": "BN",
+  "datasets": [
+   "bn_stay_eat_osm"
+  ]
+ },
+ {
+  "key": "bnTourismOsm",
+  "country": "BN",
+  "datasets": [
+   "bn_tourism_osm"
+  ]
+ },
+ {
+  "key": "bnTracksOsm",
+  "country": "BN",
+  "datasets": [
+   "bn_tracks_osm"
+  ]
+ },
+ {
+  "key": "bnTreesOsm",
+  "country": "BN",
+  "datasets": [
+   "bn_trees_osm"
+  ]
+ },
+ {
+  "key": "bnWasteOsm",
+  "country": "BN",
+  "datasets": [
+   "bn_waste_osm"
+  ]
+ },
+ {
+  "key": "bnWaterReservoirs",
+  "country": "BN",
+  "datasets": [
+   "bn_water_reservoirs"
+  ]
+ },
+ {
+  "key": "bnWaterVillageFires",
+  "country": "BN",
+  "datasets": [
+   "bn_water_village_fires"
+  ]
+ },
+ {
+  "key": "bnWaterwayTransportOsm",
+  "country": "BN",
+  "datasets": [
+   "bn_waterway_transport_osm"
+  ]
+ },
+ {
   "key": "bridgeComparisonNewTaipei",
   "country": "TW",
   "datasets": [
