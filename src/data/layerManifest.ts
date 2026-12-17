@@ -3665,7 +3665,7 @@ const STATIC_LAYER_MANIFEST = {
     icon: Footprints,
     upstream: {
       status: "pulse_only", datasets: [], derivationType: "aggregate",
-      processing: "taipei-gis-analytics activity-sourcing（sports_events）：彙整政府開放資料與公開賽事平台列表的路跑、馬拉松、單車等活動，依起點地名或地址定位後合併成場館（venues_latest.geojson）→ mini scripts/preprocess/build-sports-events-public.py 精簡成公開靜態檔。手動更新的快照，尚無排程。",
+      processing: "taipei-gis-analytics activity-sourcing（sports_events）：彙整政府開放資料與公開賽事平台列表的路跑、馬拉松、單車等活動，依起點地名或地址定位後合併成場館（venues_latest.geojson）→ mini scripts/preprocess/build-sports-events-public.py 精簡成公開靜態檔。收集端 2026-12-17 起在 HiCloud VM 每日排程（見 docs/PROJECTS.md 運動賽事列）；網站用的公開靜態檔仍是手動產生的快照，換資料換檔名。",
       processingText: "彙整政府開放資料與公開賽事平台列出的路跑、馬拉松、單車等活動，依起點地名或地址定位，同一地點的活動合併成一個場館。",
       note: "收錄公開列表上找得到的活動，不是全部；狀態是快照當天的狀態。只定位到鄉鎮等粗略位置的以空心點標示（大概位置，不是場館）；部分場館座標待確認；無法定位的活動未上圖。",
     },
@@ -3686,7 +3686,7 @@ const STATIC_LAYER_MANIFEST = {
     icon: Route,
     upstream: {
       status: "pulse_only", datasets: [], derivationType: "aggregate",
-      processing: "taipei-gis-analytics activity-sourcing（sports_events）：依主辦公開路線圖、簡章路線圖或文字路名描繪部分賽事路線（routes_latest.geojson）→ mini scripts/preprocess/build-sports-events-public.py。手動更新的快照，尚無排程。",
+      processing: "taipei-gis-analytics activity-sourcing（sports_events）：依主辦公開路線圖、簡章路線圖或文字路名描繪部分賽事路線（routes_latest.geojson）→ mini scripts/preprocess/build-sports-events-public.py。收集端 2026-12-17 起在 HiCloud VM 每日排程（見 docs/PROJECTS.md 運動賽事列）；網站用的公開靜態檔仍是手動產生的快照，換資料換檔名。",
       processingText: "依主辦單位公開的路線圖、簡章路線圖或文字路名描繪部分賽事路線，不是官方軌跡。",
       note: "路線為描繪結果，非官方軌跡；只含部分賽事。popup 標示描線依據等級、信心與描線里程對官方里程的差距。",
     },
