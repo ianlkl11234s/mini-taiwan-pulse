@@ -74,7 +74,8 @@ button.fi-btn[aria-pressed="true"] {
 }
 
 .fi-seg button:focus-visible,
-button.fi-btn:focus-visible {
+button.fi-btn:focus-visible,
+a.fi-link:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
 }

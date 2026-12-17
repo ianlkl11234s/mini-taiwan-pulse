@@ -7,7 +7,7 @@ import type { SportsActivity } from "./sportsEventTypes";
  * 檔案形狀：{ type: "FeatureCollection", meta: { snapshot_date, venues, activities, unlocated_activities, source }, features: [Point…] }
  * 每個 feature 是一個場館：venue_id、name、county、kind（venue／approximate）、coord_suspect（選填）、activities[]。
  */
-export const SPORTS_EVENT_VENUES_URL = "./sports/sports_event_venues_20261216.geojson";
+export const SPORTS_EVENT_VENUES_URL = "./sports/sports_event_venues_20261217.geojson";
 
 export interface SportsVenue {
   venueId: string;
