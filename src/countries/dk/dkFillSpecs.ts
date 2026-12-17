@@ -265,7 +265,7 @@ export const DK_FILL_SPECS: readonly DkLayerSpec[] = [
       ...KO_FIELDS,
     ],
     legendNotes: [
-      l3("OSM man_made=water_works／water_tower 324 處（水廠 182、水塔 142）；面取代表點；公共供水區面與取水井看『公共供水區』『公共供水取水井』層，三者不同", "OSM man_made=water_works / water_tower: 324 (182 waterworks, 142 water towers); polygons shown at a representative point; see the 'Water Supply Areas' and 'Public Supply Wells' layers for supply areas and wells — they are different data", "OSM man_made=water_works／water_tower 324（水道施設 182・給水塔 142）。面は代表点で表示。給水区域と取水井は『公共給水区域』『公共給水の取水井』レイヤ参照（別データ）"),
+      l3("開放街圖的水廠與水塔 324 處（水廠 182、水塔 142）；面取代表點；公共供水區面與取水井看『公共供水區』『公共供水取水井』層，三者不同", "OSM man_made=water_works / water_tower: 324 (182 waterworks, 142 water towers); polygons shown at a representative point; see the 'Water Supply Areas' and 'Public Supply Wells' layers for supply areas and wells — they are different data", "OSM man_made=water_works／water_tower 324（水道施設 182・給水塔 142）。面は代表点で表示。給水区域と取水井は『公共給水区域』『公共給水の取水井』レイヤ参照（別データ）"),
       OSM_NOTE,
     ],
     popupNotes: [missing("name", "名稱", "Name", "名称")], sourceOrg: OSM_ORG, sourceUrl: OSM_URL,
