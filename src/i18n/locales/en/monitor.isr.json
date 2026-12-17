@@ -45,7 +45,7 @@
   "monitor.isr.legendAria": "ISR relative pass-volume color scale",
   "monitor.isr.dataNoteV2": "Data through {day} · updated {time} · v1 Yaogan / Gaofen / Jilin scope, not a full China ISR census",
   "monitor.isr.coverWarn": "; coverage incomplete, figures indicative only",
-  "monitor.isr.noteGround": "A ground-projection crossing is not actual intelligence collection; missing days and null are not filled with 0; the color scale is recomputed per selected period and is not a threat assessment.",
+  "monitor.isr.noteGround": "A ground-projection crossing is not actual intelligence collection; missing days and null are not filled with 0; the color scale is recomputed per selected period and is not a threat assessment. The territorial-sea area includes Kinmen and Matsu from 2026-11-18; earlier days exclude them.",
   "monitor.isr.legacyHeader": "China ISR satellites · TERRITORIAL PASS MONITOR",
   "monitor.isr.uniqSats": "{day} · {n} unique satellites",
   "monitor.isr.medianLegacy": "{w}D median {median} / day",
