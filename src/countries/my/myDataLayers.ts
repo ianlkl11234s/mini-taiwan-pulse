@@ -124,7 +124,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
   {
     key: "myPlacesGeonames", file: "my_places_geonames.pmtiles", sourceId: "my-places-geonames", srcMinzoom: 4, srcMaxzoom: 14, color: "#ef4614", count: 71_780,
     parts: [
-      point("my-places-geonames-places-circle", "places", 4, raw("fclass"), { small: true }),
+      point("my-places-geonames-places-circle", "places", 4, raw("fclass"), { small: true, lowZoomPoint: { zoom: [4, 10], radius: 0.25, opacity: 0.4, stroke: 0 } }),
     ],
     cats: [
       cat("populated", ["P"], "#ef4614", "聚落（P）", "Populated place (P)", "集落（P）", { radius: 5 }),
@@ -146,7 +146,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
   {
     key: "myPlacesOsm", file: "my_places_osm.pmtiles", sourceId: "my-places-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#ffa41b", count: 14_128,
     parts: [
-      point("my-places-osm-places-circle", "places", 4, raw("kind"), { small: true }),
+      point("my-places-osm-places-circle", "places", 4, raw("kind"), { small: true, lowZoomPoint: { zoom: [4, 10], radius: 0.35, opacity: 0.5, stroke: 0 } }),
     ],
     cats: [
       cat("city", ["place=city"], "#ef4614", "市", "City", "市", { radius: 7 }),
@@ -267,7 +267,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
   {
     key: "myRoadsOsm", file: "my_roads_osm.pmtiles", sourceId: "my-roads-osm", srcMinzoom: 4, srcMaxzoom: 13, color: "#ef4614", count: 1_496_513,
     parts: [
-      line("my-roads-osm-roads-line", "roads", 4, raw("highway"), { lowZoomLine: { zoom: 8, width: 0.4, opacity: 0.6 }, lineWidth: { "motorway": [1.2, 2.8], "motorway_link": [1.2, 2.8], "trunk": [1, 2.4], "trunk_link": [1, 2.4], "primary": [0.9, 2], "primary_link": [0.9, 2], "secondary": [0.7, 1.6], "secondary_link": [0.7, 1.6], "tertiary": [0.6, 1.3], "tertiary_link": [0.6, 1.3], "unclassified": [0.3, 0.9], "residential": [0.3, 0.9], "living_street": [0.3, 0.9], "pedestrian": [0.3, 0.9], "service": [0.25, 0.7] } }),
+      line("my-roads-osm-roads-line", "roads", 4, raw("highway"), { lowZoomLine: { zoom: 8, width: 0.75, opacity: 0.9 }, lineWidth: { "motorway": [1.2, 2.8], "motorway_link": [1.2, 2.8], "trunk": [1, 2.4], "trunk_link": [1, 2.4], "primary": [0.9, 2], "primary_link": [0.9, 2], "secondary": [0.7, 1.6], "secondary_link": [0.7, 1.6], "tertiary": [0.6, 1.3], "tertiary_link": [0.6, 1.3], "unclassified": [0.3, 0.9], "residential": [0.3, 0.9], "living_street": [0.3, 0.9], "pedestrian": [0.3, 0.9], "service": [0.25, 0.7] } }),
     ],
     cats: [
       cat("motorway", ["motorway", "motorway_link"], "#ef4614", "高速公路", "Motorway", "高速道路"),
@@ -316,7 +316,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
     otherColor: GREY, otherLabel: l3("其他或未填", "Other or not recorded", "その他・未記入"),
     title: { props: ["name"], fallback: l3("橋梁", "Bridge", "橋") },
     fields: [{ prop: "kind", label: l3("類型（原文）", "Type (original)", "種別（原文）"), kind: "code" }, { prop: "highway", label: l3("道路等級（原文）", "Highway class (original)", "道路種別（原文）") }, { prop: "railway", label: l3("鐵路類型（原文）", "Railway type (original)", "鉄道種別（原文）") }, { prop: "layer", label: l3("層級", "Layer", "レイヤ") }, { prop: "maxweight", label: l3("限重", "Max weight", "重量制限") }, { prop: "structure", label: l3("結構", "Structure", "構造") }, ...LOC_FIELDS],
-    legendNotes: [l3("OSM 橋梁 55,399 筆：橋段 55,384 段（含 bridge=yes 54,458）與 15 處 man_made=bridge 結構；橋段是道路、鐵路上有 bridge 標記的線段，不是一座橋一筆", "OSM bridges: 55,399 features, 55,384 spans (bridge=yes 54,458) and 15 man_made=bridge structures; a span is a bridge-tagged road or rail segment, not one record per bridge", "OSM 橋 55,399 件：橋区間 55,384（bridge=yes 54,458 を含む）と man_made=bridge 構造物 15。橋区間は bridge タグ付き道路・鉄道の線分で、橋 1 本 1 件ではない"), OSM_NOTE],
+    legendNotes: [l3("OSM 橋梁 55,399 筆：橋段 55,384 段（含 bridge=yes 54,458）與 15 處 man_made=bridge 結構；橋段是道路、鐵路上有 bridge 標記的線段，不是一座橋一筆", "OSM bridges: 55,399 features, 55,384 spans (bridge=yes 54,458) and 15 man_made=bridge structures; a span is a bridge-tagged road or rail segment, not one record per bridge", "OSM 橋 55,399 件：橋区間 55,384（bridge=yes 54,458 を含む）と man_made=bridge 構造物 15。橋区間は bridge タグ付き道路・鉄道の線分で、橋 1 本 1 件ではない"), l3("全國縮放看不到，放大到城市層級（約 z9 以上）才顯示", "Not visible at country zoom; zoom in to city level (about z9 or higher) to see it", "国全体のズームでは見えません。市街地レベル（約 z9 以上）に拡大すると表示されます"), OSM_NOTE],
     popupNotes: [NEAREST, OFFSHORE],
     sourceOrg: OSM, sourceUrl: OSM_URL,
     license: ODBL, fetchedAt: MY_FETCHED_AT, loading: loading("橋梁", "bridges", "橋"),
@@ -331,7 +331,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
     ],
     title: { props: ["name"], fallback: l3("自行車道", "Cycleway", "自転車道") },
     fields: [{ prop: "surface", label: l3("路面、地面", "Surface", "路面") }, { prop: "foot", label: l3("步行", "Foot", "徒歩") }, { prop: "segregated", label: l3("人車分離", "Segregated", "分離") }, ...LOC_FIELDS],
-    legendNotes: [l3("OSM highway=cycleway 1,576 段；只含專用自行車道，不含共用車道", "OSM highway=cycleway: 1,576 segments; dedicated cycleways only, not shared lanes", "OSM highway=cycleway 1,576 区間。専用自転車道のみで共用レーンは含まない"), OSM_NOTE],
+    legendNotes: [l3("OSM highway=cycleway 1,576 段；只含專用自行車道，不含共用車道", "OSM highway=cycleway: 1,576 segments; dedicated cycleways only, not shared lanes", "OSM highway=cycleway 1,576 区間。専用自転車道のみで共用レーンは含まない"), l3("全國縮放看不到，放大到城市層級（約 z9 以上）才顯示", "Not visible at country zoom; zoom in to city level (about z9 or higher) to see it", "国全体のズームでは見えません。市街地レベル（約 z9 以上）に拡大すると表示されます"), OSM_NOTE],
     popupNotes: [NEAREST, OFFSHORE],
     sourceOrg: OSM, sourceUrl: OSM_URL,
     license: ODBL, fetchedAt: MY_FETCHED_AT, loading: loading("自行車道", "cycleways", "自転車道"),
@@ -364,7 +364,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
     ],
     title: { props: ["shape_id"], fallback: l3("捷運線形", "Rail shape", "鉄道線形") },
     fields: [{ prop: "shape_id", label: l3("線形編號", "Shape ID", "線形 ID"), kind: "code" }],
-    legendNotes: [l3("Prasarana rapid-rail-kl GTFS shapes 16 條（8 條線，雙向各一）；只涵蓋 Klang Valley 捷運，KTMB 無線形檔", "Prasarana rapid-rail-kl GTFS shapes: 16 (8 lines, one per direction); Klang Valley rail only, KTMB has no shapes file", "Prasarana rapid-rail-kl の GTFS shapes 16 本（8 路線、方向別）。クランバレーの鉄道のみで、KTMB には線形ファイルがない")],
+    legendNotes: [l3("Prasarana rapid-rail-kl GTFS shapes 16 條（8 條線，雙向各一）；只涵蓋 Klang Valley 捷運，KTMB 無線形檔", "Prasarana rapid-rail-kl GTFS shapes: 16 (8 lines, one per direction); Klang Valley rail only, KTMB has no shapes file", "Prasarana rapid-rail-kl の GTFS shapes 16 本（8 路線、方向別）。クランバレーの鉄道のみで、KTMB には線形ファイルがない"), l3("全國縮放看不到，放大到城市層級（約 z9 以上）才顯示", "Not visible at country zoom; zoom in to city level (about z9 or higher) to see it", "国全体のズームでは見えません。市街地レベル（約 z9 以上）に拡大すると表示されます")],
     popupNotes: [],
     sourceOrg: "© data.gov.my／Prasarana（GTFS static rapid-rail-kl shapes.txt）", sourceUrl: "https://api.data.gov.my/gtfs-static/prasarana?category=rapid-rail-kl",
     license: CCBY4, fetchedAt: MY_FETCHED_AT, loading: loading("捷運線形", "rail shapes", "鉄道線形"),
@@ -372,7 +372,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
   {
     key: "myTransitStopsGtfs", file: "my_transit_stops_gtfs.pmtiles", sourceId: "my-transit-stops-gtfs", srcMinzoom: 4, srcMaxzoom: 14, color: "#00daff", count: 9_087,
     parts: [
-      point("my-transit-stops-gtfs-stops-circle", "stops", 4, raw("feed"), { small: true }),
+      point("my-transit-stops-gtfs-stops-circle", "stops", 4, raw("feed"), { small: true, lowZoomPoint: { zoom: [4, 10], radius: 0.35, opacity: 0.5, stroke: 0 } }),
     ],
     cats: [
       cat("rail", ["ktmb", "rapid-rail-kl"], "#ef4614", "鐵路與捷運站（KTMB、Rapid Rail）", "Rail and metro stations (KTMB, Rapid Rail)", "鉄道・メトロ駅（KTMB・Rapid Rail）", { radius: 6 }),
@@ -390,7 +390,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
   {
     key: "myTransitStopsOsm", file: "my_transit_stops_osm.pmtiles", sourceId: "my-transit-stops-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#2d82ff", count: 16_225,
     parts: [
-      point("my-transit-stops-osm-stops-circle", "stops", 4, raw("kind"), { small: true }),
+      point("my-transit-stops-osm-stops-circle", "stops", 4, raw("kind"), { small: true, lowZoomPoint: { zoom: [4, 10], radius: 0.35, opacity: 0.5, stroke: 0 } }),
     ],
     cats: [
       cat("bus", ["highway=bus_stop"], "#2d82ff", "公車站", "Bus stop", "バス停"),
@@ -445,7 +445,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
     key: "myFerryOsm", file: "my_ferry_osm.pmtiles", sourceId: "my-ferry-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#00daff", count: 512,
     parts: [
       line("my-ferry-osm-routes-line", "routes", 4, constGetter("route"), { dashed: true, lineWidth: { "route": [0.8, 1.8] } }),
-      point("my-ferry-osm-terminals-circle", "terminals", 4, constGetter("terminal")),
+      point("my-ferry-osm-terminals-circle", "terminals", 4, constGetter("terminal"), { lowZoomPoint: { zoom: [4, 10], radius: 0.6, opacity: 0.75, stroke: 0 } }),
     ],
     cats: [
       cat("route", ["route"], "#00daff", "渡輪航線", "Ferry route", "フェリー航路", { parts: ["my-ferry-osm-routes-line"] }),
@@ -477,7 +477,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
   {
     key: "myParkingOsm", file: "my_parking_osm.pmtiles", sourceId: "my-parking-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#2d82ff", count: 18_607,
     parts: [
-      point("my-parking-osm-parking-circle", "parking", 4, raw("kind"), { small: true }),
+      point("my-parking-osm-parking-circle", "parking", 4, raw("kind"), { small: true, lowZoomPoint: { zoom: [4, 10], radius: 0.35, opacity: 0.5, stroke: 0 } }),
     ],
     cats: [
       cat("lot", ["amenity=parking"], "#2d82ff", "停車場", "Parking lot", "駐車場"),
@@ -495,7 +495,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
   {
     key: "myTollOsm", file: "my_toll_osm.pmtiles", sourceId: "my-toll-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#ffa41b", count: 587,
     parts: [
-      point("my-toll-osm-toll-circle", "toll", 4, raw("kind")),
+      point("my-toll-osm-toll-circle", "toll", 4, raw("kind"), { lowZoomPoint: { zoom: [4, 10], radius: 0.6, opacity: 0.75, stroke: 0 } }),
     ],
     cats: [
       cat("booth", ["barrier=toll_booth"], "#ffa41b", "收費站", "Toll booth", "料金所"),
@@ -511,7 +511,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
   {
     key: "myRoadFacilitiesOsm", file: "my_road_facilities_osm.pmtiles", sourceId: "my-road-facilities-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#d749c7", count: 690,
     parts: [
-      point("my-road-facilities-osm-facilities-circle", "facilities", 4, raw("kind")),
+      point("my-road-facilities-osm-facilities-circle", "facilities", 4, raw("kind"), { lowZoomPoint: { zoom: [4, 10], radius: 0.6, opacity: 0.75, stroke: 0 } }),
     ],
     cats: [
       cat("cam", ["highway=speed_camera"], "#d749c7", "測速照相", "Speed camera", "速度違反取締カメラ"),
@@ -550,8 +550,8 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
     parts: [
       line("my-power-osm-lines-line", "lines", 4, raw("kind"), { lowZoomLine: { zoom: 8, width: 0.5, opacity: 0.6 }, lineWidth: { "power=line": [0.8, 1.8], "power=cable": [0.8, 1.8], "power=minor_line": [0.4, 1] } }),
       point("my-power-osm-plants-circle", "plants", 4, constGetter("plant")),
-      point("my-power-osm-substations-circle", "substations", 4, constGetter("substation"), { small: true }),
-      point("my-power-osm-towers-circle", "towers", 7, constGetter("tower"), { small: true }),
+      point("my-power-osm-substations-circle", "substations", 4, constGetter("substation"), { small: true, lowZoomPoint: { zoom: [4, 10], radius: 0.35, opacity: 0.5, stroke: 0 } }),
+      point("my-power-osm-towers-circle", "towers", 7, constGetter("tower"), { small: true, lowZoomPoint: { zoom: [4, 10], radius: 0.25, opacity: 0.4, stroke: 0 } }),
     ],
     cats: [
       cat("plant", ["plant"], "#ef4614", "電廠（power=plant）", "Power plant (power=plant)", "発電所（power=plant）", { radius: 6, parts: ["my-power-osm-plants-circle"] }),
@@ -571,7 +571,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
   {
     key: "myRenewablesOsm", file: "my_renewables_osm.pmtiles", sourceId: "my-renewables-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#ffa41b", count: 660,
     parts: [
-      point("my-renewables-osm-generators-circle", "generators", 4, raw("source")),
+      point("my-renewables-osm-generators-circle", "generators", 4, raw("source"), { lowZoomPoint: { zoom: [4, 10], radius: 0.6, opacity: 0.75, stroke: 0 } }),
     ],
     cats: [
       cat("solar", ["solar"], "#ffa41b", "太陽光電", "Solar PV", "太陽光発電"),
@@ -588,7 +588,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
   {
     key: "myFuelOsm", file: "my_fuel_osm.pmtiles", sourceId: "my-fuel-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#ef4614", count: 3_936,
     parts: [
-      point("my-fuel-osm-fuel-circle", "fuel", 4, raw("brand"), { small: true }),
+      point("my-fuel-osm-fuel-circle", "fuel", 4, raw("brand"), { small: true, lowZoomPoint: { zoom: [4, 10], radius: 0.5, opacity: 0.65, stroke: 0 } }),
     ],
     cats: [
       cat("petronas", ["Petronas", "PETRONAS", "Petronas Taman Fu Yen"], "#0c9743", "Petronas", "Petronas", "Petronas"),
@@ -691,7 +691,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
     ],
     title: { props: ["name"], fallback: l3("畜牧設施", "Livestock facility", "畜産施設"), fallbackBy: { prop: "kind", map: { "building=farm_auxiliary": l3("農場附屬建物", "Farm auxiliary building", "農場付属建物"), "building=barn": l3("穀倉、畜舍", "Barn", "納屋"), "building=farm": l3("農舍", "Farm building", "農家"), "building=stable": l3("馬廄", "Stable", "馬小屋"), "building=cowshed": l3("牛舍", "Cowshed", "牛舎"), "landuse=farmyard": l3("農場院落", "Farmyard", "農場の敷地") } } },
     fields: [{ prop: "kind", label: l3("類型（原文）", "Type (original)", "種別（原文）"), kind: "code" }, ...LOC_FIELDS],
-    legendNotes: [l3("OSM 畜牧相關 933 面：農場院落 588、農場附屬建物與畜舍 345；OSM 稀疏，不代表全國畜牧場數量", "OSM livestock-related: 933 polygons: 588 farmyards and 345 farm buildings and sheds; OSM is sparse and does not represent the national number of farms", "OSM 畜産関連 933 面：農場敷地 588・農場付属建物と畜舎 345。OSM は疎で全国の農場数を表さない"), OSM_SPARSE],
+    legendNotes: [l3("OSM 畜牧相關 933 面：農場院落 588、農場附屬建物與畜舍 345；OSM 稀疏，不代表全國畜牧場數量", "OSM livestock-related: 933 polygons: 588 farmyards and 345 farm buildings and sheds; OSM is sparse and does not represent the national number of farms", "OSM 畜産関連 933 面：農場敷地 588・農場付属建物と畜舎 345。OSM は疎で全国の農場数を表さない"), l3("全國縮放看不到，放大到城市層級（約 z9 以上）才顯示", "Not visible at country zoom; zoom in to city level (about z9 or higher) to see it", "国全体のズームでは見えません。市街地レベル（約 z9 以上）に拡大すると表示されます"), OSM_SPARSE],
     popupNotes: [NEAREST, OFFSHORE],
     sourceOrg: OSM, sourceUrl: OSM_URL,
     license: ODBL, fetchedAt: MY_FETCHED_AT, opacity: 0.7, loading: loading("畜牧設施", "livestock", "畜産施設"),
@@ -706,7 +706,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
     ],
     title: { props: ["name"], fallback: l3("養殖場", "Aquaculture site", "養殖場") },
     fields: [{ prop: "aquaculture", label: l3("養殖種類", "Species group", "養殖種類") }, ...LOC_FIELDS],
-    legendNotes: [l3("OSM landuse=aquaculture 1,438 面；養殖種類僅 29 筆有填（魚 27、蝦 1、藻 1）", "OSM landuse=aquaculture: 1,438 polygons; the species group is recorded for only 29 (fish 27, shrimp 1, algae 1)", "OSM landuse=aquaculture 1,438 面。養殖種類は 29 件のみ記入（魚 27・エビ 1・藻 1）"), OSM_NOTE],
+    legendNotes: [l3("OSM landuse=aquaculture 1,438 面；養殖種類僅 29 筆有填（魚 27、蝦 1、藻 1）", "OSM landuse=aquaculture: 1,438 polygons; the species group is recorded for only 29 (fish 27, shrimp 1, algae 1)", "OSM landuse=aquaculture 1,438 面。養殖種類は 29 件のみ記入（魚 27・エビ 1・藻 1）"), l3("全國縮放看不到，放大到城市層級（約 z9 以上）才顯示", "Not visible at country zoom; zoom in to city level (about z9 or higher) to see it", "国全体のズームでは見えません。市街地レベル（約 z9 以上）に拡大すると表示されます"), OSM_NOTE],
     popupNotes: [NEAREST, OFFSHORE],
     sourceOrg: OSM, sourceUrl: OSM_URL,
     license: ODBL, fetchedAt: MY_FETCHED_AT, opacity: 0.7, loading: loading("養殖場", "aquaculture", "養殖場"),
@@ -735,7 +735,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
   {
     key: "myAnimalOsm", file: "my_animal_osm.pmtiles", sourceId: "my-animal-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#ffa41b", count: 616,
     parts: [
-      point("my-animal-osm-animal-circle", "animal", 4, raw("kind")),
+      point("my-animal-osm-animal-circle", "animal", 4, raw("kind"), { lowZoomPoint: { zoom: [4, 10], radius: 0.6, opacity: 0.75, stroke: 0 } }),
     ],
     cats: [
       cat("shelter", ["amenity=animal_shelter", "amenity=animal_boarding", "amenity=animal_breeding"], "#ef4614", "收容所、寄宿、繁殖場", "Shelter, boarding, breeding", "保護施設・ホテル・繁殖", { radius: 5 }),
@@ -752,7 +752,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
   {
     key: "myPublicFacilitiesOsm", file: "my_public_facilities_osm.pmtiles", sourceId: "my-public-facilities-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#00daff", count: 2_600,
     parts: [
-      point("my-public-facilities-osm-facilities-circle", "facilities", 4, raw("kind")),
+      point("my-public-facilities-osm-facilities-circle", "facilities", 4, raw("kind"), { lowZoomPoint: { zoom: [4, 10], radius: 0.5, opacity: 0.65, stroke: 0 } }),
     ],
     cats: [
       cat("wc", ["amenity=toilets"], "#00daff", "公廁", "Public toilet", "公衆トイレ"),
@@ -769,7 +769,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
   {
     key: "myServicesOsm", file: "my_services_osm.pmtiles", sourceId: "my-services-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#ffa41b", count: 8_515,
     parts: [
-      point("my-services-osm-services-circle", "services", 4, raw("kind"), { small: true }),
+      point("my-services-osm-services-circle", "services", 4, raw("kind"), { small: true, lowZoomPoint: { zoom: [4, 10], radius: 0.35, opacity: 0.5, stroke: 0 } }),
     ],
     cats: [
       cat("conv", ["shop=convenience"], "#ffa41b", "便利商店", "Convenience store", "コンビニ"),
@@ -787,7 +787,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
   {
     key: "myFinanceOsm", file: "my_finance_osm.pmtiles", sourceId: "my-finance-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#ffa41b", count: 3_624,
     parts: [
-      point("my-finance-osm-finance-circle", "finance", 4, raw("kind"), { small: true }),
+      point("my-finance-osm-finance-circle", "finance", 4, raw("kind"), { small: true, lowZoomPoint: { zoom: [4, 10], radius: 0.5, opacity: 0.65, stroke: 0 } }),
     ],
     cats: [
       cat("bank", ["amenity=bank"], "#ffa41b", "銀行", "Bank", "銀行", { radius: 5 }),
@@ -803,7 +803,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
   {
     key: "myCommTowersOsm", file: "my_comm_towers_osm.pmtiles", sourceId: "my-comm-towers-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#d749c7", count: 1_138,
     parts: [
-      point("my-comm-towers-osm-towers-circle", "towers", 4, raw("kind")),
+      point("my-comm-towers-osm-towers-circle", "towers", 4, raw("kind"), { lowZoomPoint: { zoom: [4, 10], radius: 0.6, opacity: 0.75, stroke: 0 } }),
     ],
     cats: [
       cat("comm", ["man_made=communications_tower"], "#d749c7", "通訊塔", "Communications tower", "通信塔", { radius: 5 }),
@@ -820,7 +820,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
   {
     key: "myFactoriesOsm", file: "my_factories_osm.pmtiles", sourceId: "my-factories-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#978fff", count: 1_731,
     parts: [
-      point("my-factories-osm-works-circle", "works", 4, constGetter("works")),
+      point("my-factories-osm-works-circle", "works", 4, constGetter("works"), { lowZoomPoint: { zoom: [4, 10], radius: 0.5, opacity: 0.65, stroke: 0 } }),
     ],
     cats: [
       cat("works", ["works"], "#978fff", "工廠、工業設施（man_made=works）", "Factory or works (man_made=works)", "工場・工業施設（man_made=works）"),
@@ -882,7 +882,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
   {
     key: "myEducationOsm", file: "my_education_osm.pmtiles", sourceId: "my-education-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#ffa41b", count: 9_419,
     parts: [
-      point("my-education-osm-schools-circle", "schools", 4, raw("kind"), { small: true }),
+      point("my-education-osm-schools-circle", "schools", 4, raw("kind"), { small: true, lowZoomPoint: { zoom: [4, 10], radius: 0.35, opacity: 0.5, stroke: 0 } }),
     ],
     cats: [
       cat("school", ["amenity=school"], "#ffa41b", "學校", "School", "学校"),
@@ -909,7 +909,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
     ],
     title: { props: ["name"], fallback: l3("校地", "Campus", "キャンパス"), fallbackBy: { prop: "kind", map: { "amenity=school": l3("學校", "School", "学校"), "amenity=college": l3("學院", "College", "カレッジ"), "amenity=university": l3("大學", "University", "大学"), "landuse=education": l3("教育用地", "Education land", "教育用地") } } },
     fields: [{ prop: "kind", label: l3("類型（原文）", "Type (original)", "種別（原文）"), kind: "code" }, { prop: "operator", label: l3("營運者", "Operator", "運営者") }, ...LOC_FIELDS],
-    legendNotes: [l3("OSM 校地面 7,987 筆（學校 7,141、學院 466、大學 212、教育用地 168）", "OSM campus polygons: 7,987 (schools 7,141, colleges 466, universities 212, education land 168)", "OSM キャンパス面 7,987 件（学校 7,141・カレッジ 466・大学 212・教育用地 168）"), OSM_NOTE],
+    legendNotes: [l3("OSM 校地面 7,987 筆（學校 7,141、學院 466、大學 212、教育用地 168）", "OSM campus polygons: 7,987 (schools 7,141, colleges 466, universities 212, education land 168)", "OSM キャンパス面 7,987 件（学校 7,141・カレッジ 466・大学 212・教育用地 168）"), l3("全國縮放看不到，放大到城市層級（約 z9 以上）才顯示", "Not visible at country zoom; zoom in to city level (about z9 or higher) to see it", "国全体のズームでは見えません。市街地レベル（約 z9 以上）に拡大すると表示されます"), OSM_NOTE],
     popupNotes: [NEAREST, OFFSHORE],
     sourceOrg: OSM, sourceUrl: OSM_URL,
     license: ODBL, fetchedAt: MY_FETCHED_AT, opacity: 0.7, loading: loading("校地", "campuses", "キャンパス"),
@@ -917,7 +917,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
   {
     key: "myChildcareOsm", file: "my_childcare_osm.pmtiles", sourceId: "my-childcare-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#d749c7", count: 1_462,
     parts: [
-      point("my-childcare-osm-childcare-circle", "childcare", 4, raw("kind")),
+      point("my-childcare-osm-childcare-circle", "childcare", 4, raw("kind"), { lowZoomPoint: { zoom: [4, 10], radius: 0.6, opacity: 0.75, stroke: 0 } }),
     ],
     cats: [
       cat("kg", ["amenity=kindergarten"], "#d749c7", "幼兒園", "Kindergarten", "幼稚園"),
@@ -934,7 +934,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
   {
     key: "myHealthOsm", file: "my_health_osm.pmtiles", sourceId: "my-health-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#ef4614", count: 5_825,
     parts: [
-      point("my-health-osm-health-circle", "health", 4, raw("kind"), { small: true }),
+      point("my-health-osm-health-circle", "health", 4, raw("kind"), { small: true, lowZoomPoint: { zoom: [4, 10], radius: 0.35, opacity: 0.5, stroke: 0 } }),
     ],
     cats: [
       cat("hospital", ["amenity=hospital", "healthcare=hospital"], "#ef4614", "醫院", "Hospital", "病院", { radius: 6 }),
@@ -954,7 +954,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
   {
     key: "mySocialOsm", file: "my_social_osm.pmtiles", sourceId: "my-social-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#d749c7", count: 1_914,
     parts: [
-      point("my-social-osm-social-circle", "social", 4, raw("social_facility")),
+      point("my-social-osm-social-circle", "social", 4, raw("social_facility"), { lowZoomPoint: { zoom: [4, 10], radius: 0.5, opacity: 0.65, stroke: 0 } }),
     ],
     cats: [
       cat("elder", ["nursing_home", "assisted_living"], "#978fff", "護理之家、輔助生活", "Nursing home, assisted living", "介護施設・サービス付き住宅", { radius: 5 }),
@@ -973,7 +973,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
   {
     key: "myPoliceOsm", file: "my_police_osm.pmtiles", sourceId: "my-police-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#2d82ff", count: 1_020,
     parts: [
-      point("my-police-osm-police-circle", "police", 4, raw("kind")),
+      point("my-police-osm-police-circle", "police", 4, raw("kind"), { lowZoomPoint: { zoom: [4, 10], radius: 0.6, opacity: 0.75, stroke: 0 } }),
     ],
     cats: [
       cat("police", ["amenity=police"], "#2d82ff", "警察局", "Police station", "警察署", { radius: 5 }),
@@ -1004,7 +1004,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
   {
     key: "myBorderOsm", file: "my_border_osm.pmtiles", sourceId: "my-border-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#ffa41b", count: 320,
     parts: [
-      point("my-border-osm-border-circle", "border", 4, raw("kind")),
+      point("my-border-osm-border-circle", "border", 4, raw("kind"), { lowZoomPoint: { zoom: [4, 10], radius: 0.6, opacity: 0.75, stroke: 0 } }),
     ],
     cats: [
       cat("bc", ["barrier=border_control"], "#ffa41b", "邊境管制站", "Border control", "国境検問所"),
@@ -1020,7 +1020,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
   {
     key: "myFireOsm", file: "my_fire_osm.pmtiles", sourceId: "my-fire-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#ef4614", count: 873,
     parts: [
-      point("my-fire-osm-fire-circle", "fire", 4, raw("kind")),
+      point("my-fire-osm-fire-circle", "fire", 4, raw("kind"), { lowZoomPoint: { zoom: [4, 10], radius: 0.6, opacity: 0.75, stroke: 0 } }),
     ],
     cats: [
       cat("fs", ["amenity=fire_station"], "#ef4614", "消防局", "Fire station", "消防署", { radius: 6 }),
@@ -1081,6 +1081,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
       cat("m5", ["m5"], "#ef4614", "M4.5–5.4", "M4.5–5.4", "M4.5–5.4", { radius: 5 }),
       cat("m6", ["m6"], "#d749c7", "M5.5 以上", "M5.5 and above", "M5.5 以上", { radius: 8 }),
     ],
+    otherColor: GREY, otherLabel: l3("規模未填", "Magnitude not recorded", "規模未記入"),
     title: { props: ["place"], fallback: l3("地震", "Earthquake", "地震") },
     fields: [{ prop: "time", label: l3("時間（UTC）", "Time (UTC)", "時刻（UTC）") }, { prop: "magnitude", label: l3("規模", "Magnitude", "規模"), kind: "num", digits: 1 }, { prop: "mag_type", label: l3("規模類型", "Magnitude type", "規模の種類"), kind: "code" }, { prop: "depth_km", label: l3("深度", "Depth", "深さ"), kind: "num", unit: "km", digits: 1 }, ...LOC_FIELDS],
     legendNotes: [l3("USGS 2000 年起 M3.8 以上地震 65 筆（最大 M7.1），含近海；2015 年沙巴 Ranau 地震在其中；MET Malaysia 的地震警告未收", "USGS earthquakes M3.8 and above since 2000: 65 events (max M7.1), including offshore; the 2015 Ranau, Sabah earthquake is among them; MET Malaysia warnings are not included", "USGS 2000 年以降 M3.8 以上の地震 65 件（最大 M7.1、沖合含む）。2015 年サバ・ラナウ地震を含む。MET Malaysia の地震警報は未収録")],
@@ -1213,7 +1214,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
     otherColor: GREY, otherLabel: l3("其他或未填", "Other or not recorded", "その他・未記入"),
     title: { props: ["name"], fallback: l3("濕地", "Wetland", "湿地") },
     fields: [{ prop: "wetland", label: l3("濕地類型（原文）", "Wetland type (original)", "湿地種別（原文）") }, { prop: "name_ms", label: l3("馬來文名稱", "Malay name", "マレー語名") }, ...LOC_FIELDS],
-    legendNotes: [l3("OSM natural=wetland 1,542 面（紅樹林 894、沼澤 78、草澤 36、潮灘 32 等）；類型 447 筆未填", "OSM natural=wetland: 1,542 polygons (mangrove 894, swamp 78, marsh 36, tidal flat 32 and others); the type is missing for 447", "OSM natural=wetland 1,542 面（マングローブ 894・湿地林 78・草本湿地 36・干潟 32 ほか）。種別は 447 件が未記入"), OSM_NOTE],
+    legendNotes: [l3("OSM natural=wetland 1,542 面（紅樹林 894、沼澤 78、草澤 36、潮灘 32 等）；類型 447 筆未填", "OSM natural=wetland: 1,542 polygons (mangrove 894, swamp 78, marsh 36, tidal flat 32 and others); the type is missing for 447", "OSM natural=wetland 1,542 面（マングローブ 894・湿地林 78・草本湿地 36・干潟 32 ほか）。種別は 447 件が未記入"), l3("全國縮放看不到，放大到城市層級（約 z9 以上）才顯示", "Not visible at country zoom; zoom in to city level (about z9 or higher) to see it", "国全体のズームでは見えません。市街地レベル（約 z9 以上）に拡大すると表示されます"), OSM_NOTE],
     popupNotes: [NEAREST, OFFSHORE],
     sourceOrg: OSM, sourceUrl: OSM_URL,
     license: ODBL, fetchedAt: MY_FETCHED_AT, opacity: 0.7, loading: loading("濕地", "wetlands", "湿地"),
@@ -1237,7 +1238,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
   {
     key: "myForestPointsOsm", file: "my_forest_points_osm.pmtiles", sourceId: "my-forest-points-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#0c9743", count: 870,
     parts: [
-      point("my-forest-points-osm-points-circle", "points", 4, raw("kind")),
+      point("my-forest-points-osm-points-circle", "points", 4, raw("kind"), { lowZoomPoint: { zoom: [4, 10], radius: 0.6, opacity: 0.75, stroke: 0 } }),
     ],
     cats: [
       cat("camp", ["tourism=camp_site"], "#ffa41b", "露營地", "Camp site", "キャンプ場"),
@@ -1255,7 +1256,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
   {
     key: "myTreesOsm", file: "my_trees_osm.pmtiles", sourceId: "my-trees-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#0c9743", count: 46_624,
     parts: [
-      point("my-trees-osm-trees-circle", "trees", 4, raw("leaf_type"), { small: true }),
+      point("my-trees-osm-trees-circle", "trees", 4, raw("leaf_type"), { small: true, lowZoomPoint: { zoom: [4, 10], radius: 0.25, opacity: 0.4, stroke: 0 } }),
     ],
     cats: [
       cat("broad", ["broadleaved"], "#0c9743", "闊葉樹", "Broadleaved", "広葉樹"),
@@ -1329,7 +1330,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
   {
     key: "myWaterInfraOsm", file: "my_water_infra_osm.pmtiles", sourceId: "my-water-infra-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#00daff", count: 4_642,
     parts: [
-      point("my-water-infra-osm-facilities-circle", "facilities", 4, raw("kind"), { small: true }),
+      point("my-water-infra-osm-facilities-circle", "facilities", 4, raw("kind"), { small: true, lowZoomPoint: { zoom: [4, 10], radius: 0.5, opacity: 0.65, stroke: 0 } }),
     ],
     cats: [
       cat("ww", ["man_made=wastewater_plant"], "#978fff", "污水處理廠", "Wastewater plant", "下水処理場", { radius: 5 }),
@@ -1358,7 +1359,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
     ],
     title: { props: ["name"], fallback: l3("海岸構造物", "Coastal structure", "海岸構造物") },
     fields: [{ prop: "kind", label: l3("類型（原文）", "Type (original)", "種別（原文）"), kind: "code" }, ...LOC_FIELDS],
-    legendNotes: [l3("OSM 堤防 1,302、防波堤 36、突堤 7、海堤 5，共 1,350 段", "OSM embankments 1,302, breakwaters 36, groynes 7 and dykes 5: 1,350 segments", "OSM 堤防 1,302・防波堤 36・突堤 7・護岸 5、計 1,350 区間"), OSM_NOTE],
+    legendNotes: [l3("OSM 堤防 1,302、防波堤 36、突堤 7、海堤 5，共 1,350 段", "OSM embankments 1,302, breakwaters 36, groynes 7 and dykes 5: 1,350 segments", "OSM 堤防 1,302・防波堤 36・突堤 7・護岸 5、計 1,350 区間"), l3("全國縮放看不到，放大到城市層級（約 z9 以上）才顯示", "Not visible at country zoom; zoom in to city level (about z9 or higher) to see it", "国全体のズームでは見えません。市街地レベル（約 z9 以上）に拡大すると表示されます"), OSM_NOTE],
     popupNotes: [NEAREST, OFFSHORE],
     sourceOrg: OSM, sourceUrl: OSM_URL,
     license: ODBL, fetchedAt: MY_FETCHED_AT, loading: loading("海岸構造物", "coastal structures", "海岸構造物"),
@@ -1367,7 +1368,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
     key: "myWasteOsm", file: "my_waste_osm.pmtiles", sourceId: "my-waste-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#0c9743", count: 707,
     parts: [
       fill("my-waste-osm-landfill-fill", "landfill", 4, constGetter("landfill"), { fillOpacity: 0.5 }),
-      point("my-waste-osm-points-circle", "points", 4, raw("kind")),
+      point("my-waste-osm-points-circle", "points", 4, raw("kind"), { lowZoomPoint: { zoom: [4, 10], radius: 0.6, opacity: 0.75, stroke: 0 } }),
     ],
     cats: [
       cat("rec", ["amenity=recycling"], "#0c9743", "資源回收點", "Recycling point", "リサイクル拠点", { parts: ["my-waste-osm-points-circle"] }),
@@ -1385,7 +1386,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
   {
     key: "myCultureOsm", file: "my_culture_osm.pmtiles", sourceId: "my-culture-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#d749c7", count: 979,
     parts: [
-      point("my-culture-osm-culture-circle", "culture", 4, raw("kind")),
+      point("my-culture-osm-culture-circle", "culture", 4, raw("kind"), { lowZoomPoint: { zoom: [4, 10], radius: 0.6, opacity: 0.75, stroke: 0 } }),
     ],
     cats: [
       cat("lib", ["amenity=library"], "#00daff", "圖書館", "Library", "図書館"),
@@ -1403,7 +1404,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
   {
     key: "myHeritageOsm", file: "my_heritage_osm.pmtiles", sourceId: "my-heritage-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#ffa41b", count: 1_711,
     parts: [
-      point("my-heritage-osm-heritage-circle", "heritage", 4, raw("kind")),
+      point("my-heritage-osm-heritage-circle", "heritage", 4, raw("kind"), { lowZoomPoint: { zoom: [4, 10], radius: 0.5, opacity: 0.65, stroke: 0 } }),
     ],
     cats: [
       cat("bld", ["historic=building"], "#ffa41b", "歷史建築", "Historic building", "歴史的建造物"),
@@ -1422,7 +1423,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
   {
     key: "myTourismOsm", file: "my_tourism_osm.pmtiles", sourceId: "my-tourism-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#ef4614", count: 3_006,
     parts: [
-      point("my-tourism-osm-tourism-circle", "tourism", 4, raw("kind")),
+      point("my-tourism-osm-tourism-circle", "tourism", 4, raw("kind"), { lowZoomPoint: { zoom: [4, 10], radius: 0.5, opacity: 0.65, stroke: 0 } }),
     ],
     cats: [
       cat("att", ["tourism=attraction"], "#ef4614", "景點", "Attraction", "観光名所"),
@@ -1442,7 +1443,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
   {
     key: "myStayEatOsm", file: "my_stay_eat_osm.pmtiles", sourceId: "my-stay-eat-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#ffa41b", count: 35_703,
     parts: [
-      point("my-stay-eat-osm-stay-eat-circle", "stay_eat", 4, raw("kind"), { small: true }),
+      point("my-stay-eat-osm-stay-eat-circle", "stay_eat", 4, raw("kind"), { small: true, lowZoomPoint: { zoom: [4, 10], radius: 0.25, opacity: 0.4, stroke: 0 } }),
     ],
     cats: [
       cat("rest", ["amenity=restaurant", "amenity=food_court"], "#ef4614", "餐廳、美食廣場", "Restaurant, food court", "レストラン・フードコート"),
@@ -1462,7 +1463,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
   {
     key: "myHalalOsm", file: "my_halal_osm.pmtiles", sourceId: "my-halal-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#0c9743", count: 1_556,
     parts: [
-      point("my-halal-osm-halal-circle", "halal", 4, raw("kind")),
+      point("my-halal-osm-halal-circle", "halal", 4, raw("kind"), { lowZoomPoint: { zoom: [4, 10], radius: 0.5, opacity: 0.65, stroke: 0 } }),
     ],
     cats: [
       cat("yes", ["diet:halal=yes"], "#0c9743", "有清真選項", "Halal available", "ハラール対応"),
@@ -1496,7 +1497,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
   {
     key: "myWorshipOsm", file: "my_worship_osm.pmtiles", sourceId: "my-worship-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#978fff", count: 10_788,
     parts: [
-      point("my-worship-osm-worship-circle", "worship", 4, raw("religion"), { small: true }),
+      point("my-worship-osm-worship-circle", "worship", 4, raw("religion"), { small: true, lowZoomPoint: { zoom: [4, 10], radius: 0.35, opacity: 0.5, stroke: 0 } }),
     ],
     cats: [
       cat("muslim", ["muslim"], "#0c9743", "伊斯蘭（清真寺、禮拜堂）", "Muslim (mosques, surau)", "イスラム（モスク・スラウ）"),
@@ -1516,7 +1517,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
   {
     key: "mySportsOsm", file: "my_sports_osm.pmtiles", sourceId: "my-sports-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#0c9743", count: 15_692,
     parts: [
-      point("my-sports-osm-sports-circle", "sports", 4, raw("kind"), { small: true }),
+      point("my-sports-osm-sports-circle", "sports", 4, raw("kind"), { small: true, lowZoomPoint: { zoom: [4, 10], radius: 0.35, opacity: 0.5, stroke: 0 } }),
     ],
     cats: [
       cat("pitch", ["leisure=pitch", "leisure=track"], "#0c9743", "球場、跑道", "Pitch, track", "競技場・トラック"),
@@ -1538,7 +1539,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
     key: "myParksOsm", file: "my_parks_osm.pmtiles", sourceId: "my-parks-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#0c9743", count: 8_333,
     parts: [
       fill("my-parks-osm-areas-fill", "areas", 4, raw("kind"), { fillOpacity: 0.4 }),
-      point("my-parks-osm-points-circle", "points", 4, raw("kind"), { small: true }),
+      point("my-parks-osm-points-circle", "points", 4, raw("kind"), { small: true, lowZoomPoint: { zoom: [4, 10], radius: 0.6, opacity: 0.75, stroke: 0 } }),
     ],
     cats: [
       cat("park", ["leisure=park", "leisure=recreation_ground"], "#0c9743", "公園、休閒場地", "Park, recreation ground", "公園・レクリエーション用地"),
@@ -1565,7 +1566,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
     otherColor: GREY, otherLabel: l3("登山難度未填", "Difficulty not recorded", "難易度未記入"),
     title: { props: ["name"], fallback: l3("步道", "Trail", "遊歩道") },
     fields: [{ prop: "sac_scale", label: l3("登山難度", "SAC scale", "SAC 難易度") }, { prop: "surface", label: l3("路面、地面", "Surface", "路面") }, { prop: "trail_visibility", label: l3("步道清晰度", "Trail visibility", "道の視認性") }, { prop: "foot", label: l3("步行", "Foot", "徒歩") }, { prop: "bicycle", label: l3("自行車", "Bicycle", "自転車") }, ...LOC_FIELDS],
-    legendNotes: [l3("OSM highway=path 22,928 段；登山難度（SAC）只有約 550 段有填，其餘多為都市與公園步道", "OSM highway=path: 22,928 segments; the SAC difficulty is recorded for about 550, most of the rest are urban and park paths", "OSM highway=path 22,928 区間。SAC 難易度は約 550 区間のみ記入、残りは多くが都市・公園内の小道"), OSM_NOTE],
+    legendNotes: [l3("OSM highway=path 22,928 段；登山難度（SAC）只有約 550 段有填，其餘多為都市與公園步道", "OSM highway=path: 22,928 segments; the SAC difficulty is recorded for about 550, most of the rest are urban and park paths", "OSM highway=path 22,928 区間。SAC 難易度は約 550 区間のみ記入、残りは多くが都市・公園内の小道"), l3("全國縮放看不到，放大到城市層級（約 z9 以上）才顯示", "Not visible at country zoom; zoom in to city level (about z9 or higher) to see it", "国全体のズームでは見えません。市街地レベル（約 z9 以上）に拡大すると表示されます"), OSM_NOTE],
     popupNotes: [NEAREST, OFFSHORE],
     sourceOrg: OSM, sourceUrl: OSM_URL,
     license: ODBL, fetchedAt: MY_FETCHED_AT, loading: loading("步道", "trails", "遊歩道"),

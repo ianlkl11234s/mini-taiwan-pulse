@@ -1354,13 +1354,18 @@
           {
             "label": "M5.5 以上",
             "value": "m6"
+          },
+          {
+            "label": "規模未填",
+            "value": "other_brand"
           }
         ],
         "type": "multiSelect",
         "value": [
           "m4",
           "m5",
-          "m6"
+          "m6",
+          "other_brand"
         ]
       },
       {
