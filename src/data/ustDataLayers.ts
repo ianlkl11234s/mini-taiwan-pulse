@@ -225,7 +225,7 @@ function specsFor(cc: UstCc): UstLayerSpec[] {
       title: { props: ["name"], fallback: l3("大眾運輸站點", "Transit stop", "公共交通の停留所") },
       fields: [{ prop: "mode", label: l3("類型", "Mode", "種別"), map: MODE_MAP }, { prop: "ntd_id", label: l3("NTD 業者代碼", "NTD operator ID", "NTD 事業者コード"), kind: "code" }, { prop: "gtfs_date", label: l3("GTFS 下載日", "GTFS download date", "GTFS 取得日"), kind: "code" }, ...A],
       legendNotes: [pr
-        ? l3("National Transit Map 彙整各業者 GTFS：5,550 站（Tren Urbano 16、渡輪 6）；z7 起顯示", "National Transit Map aggregates operators' GTFS: 5,550 stops (Tren Urbano 16, ferry 6); shown from z7", "National Transit Map が事業者 GTFS を集約：5,550 停留所（Tren Urbano 16・フェリー 6）。z7 以上")
+        ? l3("National Transit Map 彙整各業者 GTFS：5,550 站（Tren Urbano 16、渡輪 6）；放大後顯示", "National Transit Map aggregates operators' GTFS: 5,550 stops (Tren Urbano 16, ferry 6); shown when zoomed in", "National Transit Map が事業者 GTFS を集約：5,550 停留所（Tren Urbano 16・フェリー 6）。拡大時に表示")
         : l3("關島 GRTA 公車 124 站（靜態 GTFS，站名可能與現況不符）", "Guam GRTA bus, 124 stops (static GTFS; names may be outdated)", "グアム GRTA バス 124 停留所（静的 GTFS、名称が古い可能性）")],
       popupNotes: [NEAREST], sourceOrg: l3("U.S. DOT BTS，National Transit Map Stops（NTAD）", "U.S. DOT BTS, National Transit Map Stops (NTAD)", "U.S. DOT BTS、National Transit Map Stops（NTAD）"),
       sourceUrl: "https://geodata.bts.gov/datasets/usdot::national-transit-map-stops", license: PD, fetchedAt: UST_FETCHED_AT,

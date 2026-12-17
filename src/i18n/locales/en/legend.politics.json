@@ -38,5 +38,5 @@
   "legend.politics.polling.heatNone": "none (all three off)",
   "legend.politics.council.area": "Electoral district (outline + light fill)",
   "legend.politics.council.noIndigenous": "Indigenous constituencies (plains / mountain) are not shown: they have no mapped boundary",
-  "legend.politics.precision.venueGroup": "2+ events at one exact venue: zoomed out, a split circle with the count; from z13, each event as its own dot"
+  "legend.politics.precision.venueGroup": "2+ events at one exact venue: zoomed out, a split circle with the count; shown when zoomed in, each event as its own dot"
 }

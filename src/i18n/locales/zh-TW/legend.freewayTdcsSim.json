@@ -16,7 +16,7 @@
   "legend.freewayTdcsSim.customTypeColor": "自訂車種色：{name}",
   "legend.freewayTdcsSim.resetColors": "還原預設顏色",
   "legend.freewayTdcsSim.trailNote": "拖尾＝過去 N 秒的行經路線（N 與線寬在圖層設定調整）；點車看上下交流道，可跟隨（Esc 取消）。",
-  "legend.freewayTdcsSim.nearNote": "放大到 z15 以上畫 3D 車（依車種大小、朝行進方向）。傾斜地圖開 3D 地形時，車貼地形、高架用資料路面高程，隧道裡的車被山體擋住；平面地圖時隧道內不畫。",
+  "legend.freewayTdcsSim.nearNote": "放大後畫 3D 車（依車種大小、朝行進方向）。傾斜地圖開 3D 地形時，車貼地形、高架用資料路面高程，隧道裡的車被山體擋住；平面地圖時隧道內不畫。",
   "legend.freewayTdcsSim.source": "資料：交通部高速公路局「交通資料庫」（TDCS M06A，2026-09-28）；門架之間位置與車道為推算",
   "legend.freewayTdcsSim.followEnd.window": "時間離開資料時段，已結束跟隨",
   "legend.freewayTdcsSim.followEnd.before": "時間早於這台車上國道，已結束跟隨",

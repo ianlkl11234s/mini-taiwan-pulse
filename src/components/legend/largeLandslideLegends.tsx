@@ -18,7 +18,7 @@ export function LargeLandslideSitesLegend() {
       ring="#64748b"
       numeric={false}
     />
-    <LegendNote>縮小時是點，放大到 10 級起看範圍多邊形（該處全部紀錄的聯集）。</LegendNote>
+    <LegendNote>縮小時是點，放大後看範圍多邊形（該處全部紀錄的聯集）。</LegendNote>
     <LegendNote>恢復程度是 2025 年 10 月至 2026 年 3 月的單一時點，不是時間序列；影像日期不是事件發生日；「之後又被記錄」不等於再次崩塌。</LegendNote>
     <LegendNote>來源：農業部農村發展及水土保持署事件型崩塌目錄（政府資料開放授權條款第 1 版）；Contains modified Copernicus Sentinel data 2025–2026。</LegendNote>
   </div>;

@@ -24,7 +24,7 @@ export function UsAdminBoundariesLegend() {
   return <div>
     <LegendTitle zh={title} />
     <LegendRow swatch={<SwatchLine color={color} width={LINE_WIDTH.standard[1]} />}>{pickL3({ zh: "州界（51）", en: "State boundary (51)", ja: "州境（51）" }, locale)}</LegendRow>
-    <LegendRow swatch={<SwatchLine color={color} width={LINE_WIDTH.standard[1] * 0.7} />}>{pickL3({ zh: "郡界（3,144，z4 起）", en: "County boundary (3,144, from z4)", ja: "郡境（3,144、z4 以上）" }, locale)}</LegendRow>
+    <LegendRow swatch={<SwatchLine color={color} width={LINE_WIDTH.standard[1] * 0.7} />}>{pickL3({ zh: "郡界（3,144，放大後顯示）", en: "County boundary (3,144, shown when zoomed in)", ja: "郡境（3,144、拡大時に表示）" }, locale)}</LegendRow>
     {US_ADMIN_NOTES.map((n, i) => <LegendNote key={i}>{pickL3(n, locale)}</LegendNote>)}
   </div>;
 }
@@ -32,7 +32,7 @@ export function UsAdminBoundariesLegend() {
 const LEVEL_TITLES = {
   state: { zh: "州層級（51）", en: "State level (51)", ja: "州レベル（51）" },
   county: { zh: "郡層級（3,144）", en: "County level (3,144)", ja: "郡レベル（3,144）" },
-  tract: { zh: "普查區層級（84,119，z7 起）", en: "Census tract level (84,119, from z7)", ja: "国勢調査区レベル（84,119、z7 以上）" },
+  tract: { zh: "普查區層級（84,119，放大後顯示）", en: "Census tract level (84,119, shown when zoomed in)", ja: "国勢調査区レベル（84,119、拡大時に表示）" },
 } as const;
 
 export function UsPopulationLegend() {

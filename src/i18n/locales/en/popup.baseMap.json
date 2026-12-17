@@ -8,7 +8,7 @@
   "popup.baseMap.sheet": "Map sheet",
   "popup.baseMap.releasePeriod": "Release period",
   "popup.baseMap.contour25kSource": "Economic Construction edition 1:25,000 topographic map (10 m accuracy)",
-  "popup.baseMap.contourDtmSource": "DTM 20 m contour lines (gdal_contour, island-wide)",
+  "popup.baseMap.contourDtmSource": "DTM 20 m contour lines (island-wide)",
   "popup.baseMap.slopeClass": "Slope class",
   "popup.baseMap.slopeSource": "Six slope classes of the Building Technical Regulations (computed from DTM 20 m)",
   "popup.baseMap.aspect": "Aspect",

@@ -29,8 +29,8 @@ export function osmForestSpec<K extends string>(cc: ForestCountry, key: K, count
       { id: `${low}-forest-osm-fill`, sourceLayer: "forest", geom: "fill", minzoom: 4, cat: kind, fillOpacity: 0.45 },
     ],
     cats: [
-      { id: "forest", values: ["forest"], color: FOREST, label: l3("森林（landuse=forest）", "Forest (landuse=forest)", "森林（landuse=forest）") },
-      { id: "wood", values: ["wood"], color: WOOD, label: l3("林地（natural=wood）", "Wood (natural=wood)", "樹林（natural=wood）") },
+      { id: "forest", values: ["forest"], color: FOREST, label: l3("森林（土地利用標為森林）", "Forest (tagged as forest land use)", "森林（土地利用標為森林）") },
+      { id: "wood", values: ["wood"], color: WOOD, label: l3("林地（自然林地）", "Wood (tagged as natural woodland)", "樹林（自然の樹林）") },
       { id: "both", values: ["both"], color: BOTH, label: l3("兩種標籤都有", "Both tags", "両方のタグ") },
     ],
     otherColor: FOREST, otherLabel: l3("其他", "Other", "その他"),

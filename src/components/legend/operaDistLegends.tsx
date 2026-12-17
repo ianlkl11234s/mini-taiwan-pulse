@@ -71,7 +71,7 @@ export function OperaDistEventsLegend() {
     <LegendRow swatch={<SwatchSquare color={OPERA_DIST_SEVERITY_COLORS.high} />}>最大損失 ≥50%（強）</LegendRow>
     <LegendRow swatch={<SwatchSquare color={OPERA_DIST_SEVERITY_COLORS.low} />}>最大損失 &lt;50%（弱）</LegendRow>
     <LegendNote>平地事件大多是農作收割、翻耕與魚塭（臺南、屏東、嘉義、雲林、高雄最多）；拉高「最短持續天數」或只看 ≥50% 可減少農作變化。</LegendNote>
-    <LegendNote>縮小時是代表點，放大到 z8 起看面。東沙、南沙、釣魚臺未涵蓋。</LegendNote>
+    <LegendNote>縮小時是代表點，放大後看面。東沙、南沙、釣魚臺未涵蓋。</LegendNote>
     <CommonNotes />
   </div>;
 }
@@ -84,7 +84,7 @@ export function OperaDistQuakeLegend() {
     <LegendTitle zh="花蓮 0403 地震崩塌與恢復" en="Hualien 0403 quake landslides" />
     <LegendNote>現在（2026-11-05）比地震前（2024-02-14）少了多少植被</LegendNote>
     {OPERA_DIST_RECOVERY_CLASSES.map((c) => <LegendRow key={c.value} swatch={<SwatchSquare color={c.color} />}>{c.label}</LegendRow>)}
-    <LegendNote>底圖影像：<LegendNum>{img.label}</LegendNum>（Sentinel-2 真彩，太魯閣一帶，z9 起）</LegendNote>
+    <LegendNote>底圖影像：<LegendNum>{img.label}</LegendNum>（Sentinel-2 真彩，太魯閣一帶，放大後顯示）</LegendNote>
     <LegendNote>3,096 塊、2,012.8 公頃；排除雲遮未知後，已恢復約 56%、仍裸露約 3%。</LegendNote>
     <LegendNote>{OPERA_DIST_S2_ATTRIBUTION}</LegendNote>
     <CommonNotes />
