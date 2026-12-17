@@ -349,7 +349,8 @@ export function DataSourceCard({
   const baseBlocks: SourceBlock[] = useMemo(() => {
     const lineageBlock: SourceBlock = {
       title: t("dataSources.block.lineage"),
-      desc: ref?.processing ?? null,
+      // 只顯示給讀者看的白話說明；技術版 processing 留給搜尋、MCP 與稽核，不回退顯示
+      desc: ref?.processingText ? resolveSourceText(ref.processingText, i18n) : null,
       facts: facts(
         { k: t("dataSources.fact.type"), v: t(DERIVATION_LABEL_KEYS[ref?.derivationType ?? "custom"]) },
         ref?.derivedFromLayers?.length ? { k: t("dataSources.fact.derivedFrom"), v: ref.derivedFromLayers.map((key) => layerDisplayName(key as keyof LayerVisibility)).join("、") } : null,
