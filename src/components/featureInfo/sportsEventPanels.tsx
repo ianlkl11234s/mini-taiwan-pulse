@@ -68,7 +68,7 @@ export function SportsEventVenuePanel({ props }: { props: Record<string, unknown
               <div role="listitem" key={`${a.activity_id}:${i}`} style={{ padding: "3px 0", borderTop: i > 0 ? `1px solid ${t.borderSoft}` : "none" }}>
                 <div style={{ fontFamily: FONT_DATA, fontVariantNumeric: "tabular-nums", color: t.textDim, fontSize: FONT_SIZE.sm }}>{dateText(a)}</div>
                 <div style={{ fontSize: FONT_SIZE.base, color: t.textStrong, lineHeight: 1.3 }}>
-                  {a.url ? <a href={a.url} target="_blank" rel="noreferrer" style={linkStyle}>{title}</a> : title}
+                  {a.url ? <a className="fi-link" href={a.url} target="_blank" rel="noreferrer" style={linkStyle}>{title}</a> : title}
                 </div>
                 {meta && <div style={{ fontSize: FONT_SIZE.sm, color: t.textMuted }}>{meta}</div>}
               </div>
