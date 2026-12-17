@@ -6,5 +6,8 @@
   "layer.nlBrabantFaults": "Noord-Brabant Area Faults",
   "layer.nlNavMarks": "Official Navigation Marks",
   "layer.nlLighthouses": "Lighthouses (OSM)",
-  "layer.nlFerryRoutes": "Ferry Routes (OSM)"
+  "layer.nlFerryRoutes": "Ferry Routes (OSM)",
+  "layer.nlPrimaryDikes": "Primary Flood Defences",
+  "layer.nlPumpingStations": "Pumping Stations",
+  "layer.nlCyclingNetwork": "Cycle Network"
 }

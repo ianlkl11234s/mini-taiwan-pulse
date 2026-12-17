@@ -20,7 +20,7 @@
 - 色票／值域 SSOT：新檔 `src/data/urbanHeatTypes.ts`（圖例與圖層同源）
 - ⚠️ 已推翻（2026-07-30 畫面實測後改回 ×255 正規化寫法，現行寫法見 [handoff.md](./handoff.md)「係數基準」，不要照下一行做）：`raster-color-mix` 採「係數作用在 0–255 原始 DN」的寫法（`[0.2,0,0,-30]` / `[0,0.25,0,10]`），
   與上游 handoff §3.4 的正規化寫法不同 — 依據 mapbox-gl 3.9 `computeRasterColorMix()` 原始碼，
-  詳見 [handoff.md](./handoff.md)「已知不對稱」
+  （此推導與其「已知不對稱」舊說法**已推翻**，見 [handoff.md](./handoff.md)「已知不對稱」第 1 點的實測定案）
 - 部署：`upload-deploy-assets.sh` 新增 `public/environment/*.pmtiles` 上傳段；
   `.gitignore` 忽略 `public/environment/*.pmtiles`（nginx / pull 腳本的 `environment/` 早已就位）
 - 預設關閉。Breaking：無
