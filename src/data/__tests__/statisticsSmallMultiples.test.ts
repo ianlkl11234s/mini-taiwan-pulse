@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
-  SERIES_DIMENSION_KEYS, TIME_DIMENSION_KEYS, compareArrangement, defaultComparison, periodNote, periodPhrase, pickYearlyPeriods,
+  SERIES_DIMENSION_KEYS, TIME_DIMENSION_KEYS, compareArrangement, townNameWithCounty, defaultComparison, periodNote, periodPhrase, pickYearlyPeriods,
   categoryLabelOf, isUncoveredStatus, smallMultipleFill, smallMultiplesPlan, stepColor, toggleComparison,
   type SmallMultipleCandidate,
 } from '../statisticsSmallMultiples';
@@ -203,5 +203,19 @@ describe('類別型讀數：依數值查完整類別表（#1117 review）', () =
     expect(categoryLabelOf(categories, '1')).toBe('陳');
     expect(categoryLabelOf(categories, 99)).toBeUndefined();
     expect(categoryLabelOf(categories, null)).toBeUndefined();
+  });
+});
+
+describe('townNameWithCounty（VIZ-13 區名補縣市）', () => {
+  it('同名鄉鎮靠縣市分辨', () => {
+    expect(townNameWithCounty('東區', '10018010', 'township')).toBe('新竹市東區');
+    expect(townNameWithCounty('東區', '67000320', 'township')).toBe('臺南市東區');
+  });
+  it('縣市層、沒代碼、查不到或名稱對不上時退回原名，不猜縣市', () => {
+    expect(townNameWithCounty('臺北市', '63000', 'county')).toBe('臺北市');
+    expect(townNameWithCounty('東區', null, 'township')).toBe('東區');
+    expect(townNameWithCounty('東區', '99999999', 'township')).toBe('東區');
+    expect(townNameWithCounty('大安區', '10018010', 'township')).toBe('大安區');
+    expect(townNameWithCounty(undefined, '10018010', 'township')).toBeNull();
   });
 });

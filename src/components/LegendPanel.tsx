@@ -64,7 +64,7 @@ import { Fire119LiveLegend, PbsRoadEventsLiveLegend } from "./legend/liveInciden
 import { DengueClustersLegend, NavNoticesLegend, TideSwellAlertsLegend } from "./legend/twLiveLegends";
 import { RoadExcavationLegend } from "./legend/roadExcavationLegends";
 import { AgriCompanyLegend, AgriPOILegend, CommonRegistrationAddressesLegend, CompanyAgeStructureLegend, CompanyCapitalGridLegend, CompanyIndustryDistributionLegend, CompanyPointsLegend, CropSuitabilityLegend, FactoryLocationsLegend, ForestryLegend, IndustrialDensityGridLegend, IndustrialParkBoundariesLegend, IndustrialParkComparisonLegend, LivestockFacilityLegend, LivestockFarmLegend, RegulatedFacilitiesLegend, SoilFertilityLegend } from "./legend/agriIndustryLegends";
-import { DrinkingWaterProtectionZonesLegend, GroundwaterLegend, IotRiverLegend, IotStructureLegend, LakesPondsLegend, RainGaugeLegend, ReservoirStatusLegend, ReservoirStaticLegend, RiverLevelLegend, RiverRpiStationsLegend, SewageTreatmentPlantsLegend, TaipeiEvacuateLegend, TaipeiPumbLegend, TaipeiSewerLegend, StormDrainageLegend, WaterCanalLegend, WaterFacilityLegend, WaterFloodExtremeLegend, WaterMonitorStationLegend, WaterProtectionZoneLegend, WaterQualityStationsLegend } from "./legend/waterLegends";
+import { DrinkingWaterProtectionZonesLegend, GroundwaterLegend, IotRiverLegend, IotStructureLegend, LakesPondsLegend, PrecipRasterLegend, RainGaugeLegend, ReservoirStatusLegend, ReservoirStaticLegend, RiverLevelLegend, RiverRpiStationsLegend, SewageTreatmentPlantsLegend, TaipeiEvacuateLegend, TaipeiPumbLegend, TaipeiSewerLegend, StormDrainageLegend, WaterCanalLegend, WaterFacilityLegend, WaterFloodExtremeLegend, WaterMonitorStationLegend, WaterProtectionZoneLegend, WaterQualityStationsLegend } from "./legend/waterLegends";
 import { CoverageLegend, EnergyFuelLegend, EnergyReserveLegend, EnergySpecialtyLegend, FacOffshoreLegend, FacilityFuelLegend, FossilFuelLegend, InternetExchangePointsLegend, LandingStationLegend, NetworkStructuresLegend, OoklaPerformanceGridLegend, OsmCommunicationSitesLegend, PowerGridLegend, PowerPolesLegend, RenewablePoiLegend, RipeAtlasProbesLegend, SubmarineCableLegend, SubstationEhvLegend, SubstationLocalLegend } from "./legend/energyTelecomLegends";
 import { AccessibleParkLegend, AnimalAdoptionLegend, AnimalShelterPressureLegend, AnimalWelfarePointsLegend, BicycleSupportLegend, EducationLegend, GovServiceOfficeLegend, GovernmentLifeLegend, JpMedicalLegend, EmergencyHospitalLegend, MedicalIsochroneLegend, MedicalLegend, PoliceIsochroneLegend, PoliceJusticeLegend, PublicLifeCoverageLegend, PublicLifeOsmLegend, PublicToiletLegend, WelfareLegend } from "./legend/civicServiceLegends";
 import { CountyMigrationFlowsLegend } from "./legend/countyMigrationLegends";
@@ -480,8 +480,8 @@ export const LEGEND_REGISTRY: LegendEntry[] = slottedList<LegendEntry>("legends"
   countrySlot("JP", 7), // 日本國家包（src/countries/jp/）
   { id: "canopyGiants", render: () => <CanopyGiantsLegend /> },
   { id: "sportsSchool", render: ({ visibility }) => <SportsVenueLegend visibility={visibility} /> },
-  { id: "sportsEvents", render: () => <SportsEventsLegend /> },
-  { id: "sportsEventRoutes", render: ({ isDark }) => <SportsEventRoutesLegend isDark={isDark} /> },
+  { id: "sportsEvents", render: ({ overlayParams }) => <SportsEventsLegend scale={overlayParams.sportsEventsScale ?? 1} /> },
+  { id: "sportsEventRoutes", render: ({ isDark, overlayParams }) => <SportsEventRoutesLegend isDark={isDark} width={overlayParams.sportsEventRoutesWidth ?? 1} /> },
   { id: "culturalFacilities", render: () => <CulturalFacilitiesLegend /> },
   { id: "culturalMuseums", render: () => <CulturalMuseumsLegend /> },
   { id: "artsEvents", render: () => <ArtsEventsLegend /> },
@@ -541,6 +541,7 @@ export const LEGEND_REGISTRY: LegendEntry[] = slottedList<LegendEntry>("legends"
   { id: "waterMonitorStations", render: () => <WaterMonitorStationLegend /> },
   { id: "waterFacilities", render: () => <WaterFacilityLegend /> },
   { id: "rainGauge", render: () => <RainGaugeLegend /> },
+  { id: "precipRaster", render: () => <PrecipRasterLegend /> },
   { id: "riverLevel", render: () => <RiverLevelLegend /> },
   { id: "marineObservationCwa", render: () => <MarineObservationLegend network="cwa" /> },
   { id: "marineObservationIsohe", render: () => <MarineObservationLegend network="isohe" /> },

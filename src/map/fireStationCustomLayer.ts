@@ -1,5 +1,6 @@
 import type { CustomLayerInterface, Map as MapboxMap } from "mapbox-gl";
 import { FireStationScene, type FireStationRow } from "../three/FireStationScene";
+import { filterRowsByCategory } from "../data/categoryFilter3d";
 
 /**
  * 消防分隊 3D Custom Layer — 光柱（高度依階級）+ 向外擴張漣漪。
@@ -16,6 +17,8 @@ export interface FireStationLayerOptions {
   getIsVisible: () => boolean;
   getOpacity?: () => number;
   getScale?: () => number;
+  /** 圖例「類別」篩選的 bitmask（RV-F039）；undefined＝全選。每幀讀 store 現值，不進 React deps */
+  getCategoryMask?: () => number | undefined;
   onSceneReady?: (scene: FireStationScene) => void;
 }
 
@@ -25,6 +28,16 @@ export function createFireStationLayer(opts: FireStationLayerOptions): CustomLay
   let loaded = false;
   let lastOpacity = -1;
   let lastScale = -1;
+  let allRows: FireStationRow[] = [];
+  let appliedMask: number | undefined | null = null; // null＝尚未套用
+
+  /** mask 變了才重建（柱／帽／漣漪三個 InstancedMesh 跟 2D 點同步少掉被取消的類別） */
+  const applyCategory = () => {
+    const mask = opts.getCategoryMask?.();
+    if (mask === appliedMask) return;
+    appliedMask = mask;
+    scene.setRows(filterRowsByCategory("fireStations", allRows, (r) => r.cat, mask) as FireStationRow[]);
+  };
 
   const loadData = async () => {
     try {
@@ -36,7 +49,9 @@ export function createFireStationLayer(opts: FireStationLayerOptions): CustomLay
         const [lng, lat] = f.geometry.coordinates as [number, number];
         rows.push({ lng, lat, cat: String(f.properties?.cat ?? "其他") });
       }
-      scene.setRows(rows);
+      allRows = rows;
+      appliedMask = null;
+      applyCategory();
       loaded = true;
       map?.triggerRepaint();
     } catch {
@@ -60,6 +75,7 @@ export function createFireStationLayer(opts: FireStationLayerOptions): CustomLay
       const show = opts.getIsVisible() && loaded;
       scene.setVisible(show);
       if (!show) return;
+      applyCategory();
       const op = opts.getOpacity?.() ?? 0.85;
       if (op !== lastOpacity) { lastOpacity = op; scene.setOpacity(op); }
       const sc = opts.getScale?.() ?? 1;

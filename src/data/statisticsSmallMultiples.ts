@@ -22,6 +22,7 @@ import { getAtlasRecipe } from './atlasStatisticsRecipes';
 import { statisticsColorStops } from './statisticsColorScale';
 import { CATEGORY_FALLBACK_COLOR } from './atlasStatisticsRecipes';
 import { STATISTICS_CATEGORY_NOT_APPLICABLE_COLOR } from './statisticsFillColor';
+import townPoints from './townRepresentativePoints.json';
 
 /** 同時最多比較幾期（使用者 2026-11-12 選定版面 b：上方年份勾選列＋大圖）。 */
 export const SMALL_MULTIPLES_MAX = 4;
@@ -311,4 +312,16 @@ export function stepColor(value: number, breaks: readonly number[], colors: read
   let color = colors[0]!;
   for (const stop of statisticsColorStops(breaks, colors)) if (value >= stop.value) color = stop.color;
   return color;
+}
+
+/**
+ * 鄉鎮層的區名帶縣市（「臺南市東區」），同名鄉鎮才分得出來。縣市取自既有的鄉鎮代表點對照
+ * （`townRepresentativePoints.json`，代碼 → 「縣市＋鄉鎮」全名；與統計 area_code 同一套 8 碼）。
+ * 查不到、或全名不是以該區名結尾（邊界與對照版本不同）時退回原區名，不猜縣市。
+ */
+export function townNameWithCounty(areaName: string | null | undefined, areaCode: string | null | undefined, level: string): string | null {
+  if (areaName == null) return null;
+  if (level !== 'township' || !areaCode) return areaName;
+  const full = (townPoints as unknown as Record<string, [number, number, string]>)[areaCode]?.[2];
+  return full && full.endsWith(areaName) && full.length > areaName.length ? full : areaName;
 }
