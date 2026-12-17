@@ -23,7 +23,7 @@ const KR_DATA_ENTRY_META: Record<KrDataKey, { theme: string; group: string; zh: 
   krWaterQualityStations: { theme: "水資源", group: "點位", zh: "水質測站", alt: "Water Quality Stations", icon: Droplets, dataset: "kr_water_quality_stations", topics: ["南韓", "水質", "水資源", "測站"],
     description: "南韓水質測定網 1,181 站（2025 年各站最新實測月的 DO、BOD、COD、TN、TP 等）", processing: "SHP 逐月檔取 2025 年；pH=0 視為未測、整列值改 null；PMTiles z0–14", note: "平台標籤；16/16 시·도；未測顯示『未測』，不當 0" },
   krRiversOsm: { theme: "水資源", group: "面 / 線", zh: "河川", alt: "Rivers (OSM)", icon: GitBranch, dataset: "kr_rivers_osm", topics: ["南韓", "河川", "水系", "OSM"],
-    description: "南韓河川 33,341 線段（OSM waterway=river/stream/canal 補缺）", processing: "Geofabrik south-korea-261030 以 GDAL OSM driver 抽取；每筆 source=osm；PMTiles z4–12", note: "ODbL 1.0；OSM 補缺（官方河川網境外不可得）；16/16 시·도" },
+    description: "南韓河川 33,341 線段（以開放街圖的河川、溪流、運河補缺）", processing: "Geofabrik south-korea-261030 以 GDAL OSM driver 抽取；每筆 source=osm；PMTiles z4–12", note: "ODbL 1.0；OSM 補缺（官方河川網境外不可得）；16/16 시·도" },
   krCoastalErosionFacilities: { theme: "災害", group: "海岸侵蝕", zh: "海岸型態調查點", alt: "Coastal Condition Survey Points", icon: Waves, dataset: "kr_coastal_erosion_facilities", topics: ["南韓", "海岸", "侵蝕", "護岸"],
     description: "南韓沿岸型態調查點 1,982 筆（直立護岸、石砌護岸、自然海岸等；해양수산부 연안침식시설물）", processing: "SHP 點、EPSG:5179 → 4326；PMTiles z0–14", note: "平台標籤；11/16 시·도（沿海）；點位為調查點非結構線形" },
   krMarinePollutionIncidents: { theme: "海洋", group: "海域環境", zh: "海洋污染事故", alt: "Marine Pollution Incidents", icon: AlertTriangle, dataset: "kr_marine_pollution_incidents", topics: ["南韓", "海洋", "污染", "海警"],
@@ -60,7 +60,7 @@ const KR_DATA_ENTRY_META: Record<KrDataKey, { theme: string; group: string; zh: 
   krSportsFacilities: { theme: "運動休閒", group: "運動場館", zh: "綜合體育設施", alt: "Sports Complexes", icon: Activity, dataset: "kr_sports_facilities", topics: ["南韓", "體育", "運動場館", "LOCALDATA"],
     description: "南韓民營綜合體育設施業 346 處（營業中 334、休業 12；LOCALDATA）", processing: "EPSG:5174 → 4326；排除歇業 214、取消 43、無座標 18；電話欄排除；PMTiles z0–14", note: "平台標籤；16/16 시·도；公營體育中心與學校設施未涵蓋" },
   krCemeteriesOsm: { theme: "殯葬", group: "墓區範圍", zh: "墓地（OSM）", alt: "Cemeteries (OSM)", icon: Flower, dataset: "kr_cemeteries_osm", topics: ["南韓", "墓地", "殯葬", "OSM"],
-    description: "南韓 OSM 墓地 16,565 面（landuse=cemetery／amenity=grave_yard；代表點 16,842）", processing: "Geofabrik 2026-10-31 PBF，GDAL OSM driver 抽取；buffer(0) 修環；面 PMTiles z5–13（z9 以下只畫細外框）＋代表點 z0–14", note: "ODbL；16/16 시·도但密度極不均；官方都計墓地境外不可取" },
+    description: "南韓 OSM 墓地 16,565 面（開放街圖標為墓園或墓地者；代表點 16,842）", processing: "Geofabrik 2026-10-31 PBF，GDAL OSM driver 抽取；buffer(0) 修環；面 PMTiles z5–13（z9 以下只畫細外框）＋代表點 z0–14", note: "ODbL；16/16 시·도但密度極不均；官方都計墓地境外不可取" },
   krPopulationH3: { theme: "人口社經", group: "人口分布", zh: "人口網格（GHSL）", alt: "Population Grid (GHSL)", icon: Grid3x3, dataset: "ghsl_pop_h3_kr", topics: ["南韓", "人口", "網格", "H3", "GHSL"],
     description: "南韓 2020 人口 H3 網格（GHSL 模型推估，第 7 級 28,436 格／第 8 級 160,048 格，合計 51,850,602 人）", processing: "GHS-POP R2023A 3 弧秒 → H3 r8（r7 為父格加總）；逐格面積算密度；PMTiles r7 z4–8、r8 z9–12", note: "CC BY 4.0；模型推估、非戶籍（住民登錄 2026-09 為 51,082,431）" },
   // 第 7 波（2026-11-07）
@@ -227,7 +227,7 @@ export const KR_PACK_MANIFEST = {
     legend: "krEcologyNaturalness",
     popup: "krEcologyNaturalness",
     params: { count: 1, kinds: ["slider"] },
-    description: "南韓生態自然圖（국립생태원，1／2／3 等級＋별도관리지역；依 시·도 17 檔，放大到 z10 起顯示）",
+    description: "南韓生態自然圖（국립생태원，1／2／3 等級＋별도관리지역；依 17 個市道分區，放大後顯示）",
     topics: ["南韓", "生態自然圖", "생태자연도", "保育", "生態", "自然度"],
   },
   krWasteDisposalRules: {
@@ -555,7 +555,7 @@ export const KR_PACK_MANIFEST = {
     legend: "krPowerTowers",
     popup: "krPowerTowers",
     params: { count: 2, kinds: ["slider", "slider"] },
-    description: "南韓高壓鐵塔（OpenStreetMap，z11 起）",
+    description: "南韓高壓鐵塔（OpenStreetMap，放大後顯示）",
     topics: ["南韓", "鐵塔", "電網", "能源", "OSM"],
   },
   krOilGas: {

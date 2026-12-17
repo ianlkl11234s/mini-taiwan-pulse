@@ -105,9 +105,9 @@ export function skiSpecs<K extends string>(cc: SkiCountry, keys: SkiKeys<K>, cou
       OSM_ID,
     ],
     legendNotes: [
-      l3(`${COUNTRY[cc].zh} OSM 有畫範圍的雪場 ${counts.areas.toLocaleString()} 處；拉遠為代表點，z10 起看範圍面`,
-        `${counts.areas.toLocaleString()} ski areas with an OSM boundary; points when zoomed out, polygons from z10`,
-        `OSM に範囲があるスキー場 ${counts.areas.toLocaleString()} か所。縮小時は代表点、z10 から範囲`),
+      l3(`${COUNTRY[cc].zh} OSM 有畫範圍的雪場 ${counts.areas.toLocaleString()} 處；拉遠為代表點，放大後看範圍面`,
+        `${counts.areas.toLocaleString()} ski areas with an OSM boundary; points when zoomed out, polygons when zoomed in`,
+        `OSM に範囲があるスキー場 ${counts.areas.toLocaleString()} か所。縮小時は代表点、拡大すると範囲`),
       l3("只有 Skimap.org 收錄、OSM 沒畫範圍的雪場（含大多數已廢棄雪場）授權不允許公開，不在本層；OSM 沒畫不等於沒有雪場",
         "Ski areas listed only by Skimap.org (incl. most abandoned ones) are not openly licensed and are excluded; absence here does not mean no ski area",
         "Skimap.org にしかないスキー場（廃止スキー場の大半を含む）はライセンス上公開できず未収録。表示がなくてもスキー場がないとは限らない"),
