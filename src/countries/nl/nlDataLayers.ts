@@ -631,7 +631,7 @@ export const NL_DATA_SPECS: readonly NlLayerSpec[] = [
       { prop: "event_type", label: l3("事件類型", "Event type", "イベント種別"), map: QUAKE_TYPE },
       ...GM_FIELDS,
     ],
-    legendNotes: [l3("KNMI 地震目錄 5,514 筆（1911 起），Groningen 天然氣田一帶以誘發地震為主；爆炸、採石、音爆預設不開；點大小＝規模", "KNMI seismic catalogue: 5,514 events since 1911; around the Groningen gas field most are induced; explosions, quarry blasts and sonic booms off by default; size = magnitude", "KNMI 地震カタログ 5,514 件（1911 年以降）。Groningen ガス田周辺は誘発地震が中心。爆発・採石発破・ソニックブームは既定で非表示。点の大きさ＝マグニチュード")],
+    legendNotes: [l3("KNMI 地震目錄 5,514 筆（1911 起），Groningen 天然氣田一帶以誘發地震為主；爆炸、採石、音爆預設不開；目錄也收錄德國、比利時邊境一帶事件；點大小＝規模", "KNMI seismic catalogue: 5,514 events since 1911; around the Groningen gas field most are induced; explosions, quarry blasts and sonic booms off by default; the catalogue also includes events in the German and Belgian border areas; size = magnitude", "KNMI 地震カタログ 5,514 件（1911 年以降）。Groningen ガス田周辺は誘発地震が中心。爆発・採石発破・ソニックブームは既定で非表示。ドイツ・ベルギー国境付近の地震も含む。点の大きさ＝マグニチュード")],
     popupNotes: [OFFSHORE], sourceOrg: "KNMI — FDSN event catalogue", sourceUrl: "https://rdsa.knmi.nl/fdsnws/event/1/",
     license: UNSTATED, fetchedAt: NL_FETCHED_AT, loading: loading("地震", "earthquakes", "地震"),
   },
