@@ -88,8 +88,6 @@ const FOOTER_SELF_MANAGED_LAYER_TYPES = new Set<string>([
   "roadExcavation",
   // 2026 選舉活動（站主限定）：RPC feature 只有逐場來源連結，panel 補圖層層級的來源說明並自掛 SourceFooter
   "electionEvents2026",
-  // 運動賽事場館／賽事路線：逐場原始頁面連結在清單內，panel 補圖層層級的來源說明並自掛 SourceFooter
-  "sportsEventVenue", "sportsEventRoute",
   "chatHighlight",
   // VPB-4：feature／tile 無來源欄，panel 補官方出處並自掛 SourceFooter（原本顯示「來源資訊待補」）
   "immigrationOffice", "pollutionPenalty", "youbikeFullness", "groundwater",
@@ -441,6 +439,8 @@ export function FeatureInfoPanel({ feature, onClose, reservoirContext, isDarkThe
         backdropFilter: "blur(14px)",
         WebkitBackdropFilter: "blur(14px)",
         border: `1px solid ${c.border}`,
+        // 開啟時程式 focus 只為了接 Esc；容器不是可操作控制項，不畫瀏覽器預設 focus 外框（設計規範 §5.2 框色固定）
+        outline: "none",
         borderRadius: RADIUS.xl,
         padding: "12px 14px",
         fontFamily: FONT_CJK,
@@ -450,6 +450,7 @@ export function FeatureInfoPanel({ feature, onClose, reservoirContext, isDarkThe
       {/* Close button */}
       <button
         type="button"
+        className="fi-close"
         aria-label={i18n.t("popup.common.close")}
         title={i18n.t("popup.common.close")}
         onClick={onClose}

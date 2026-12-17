@@ -33,6 +33,7 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 
 | 期限 | 事項 | 誰 | BACKLOG |
 |---|---|---|---|
+| 2026-12-18 早上；2026-12-21（週一）09:00 後 | 運動賽事收集 HiCloud VM（`/opt/activity-sports`，analytics `0552367c`＋collectors `1dad428`，12-17 換版）：(1) 12-18 05:13 第一次新時段排程——`/var/log/activity-sports/daily.log` 有 `daily: ok`、開頭記的可用記憶體 ≥250 MB、diff 只剩真變更（不再是 900 多筆「今天日期」假變更）；07:00 健康報告 `activity_sports_daily` 不是黃／紅燈；(2) 12-21 週一 09:00 weekly——Slack `pulse-活動收集`（`C0CU2R52JBS`）收到待查通知、`weekly.log` 無錯、S3 `activity-sports/gazetteer/places_latest.sqlite` 更新；10:30 Mac launchd `com.gis.activity_gazetteer_pull` 拉回成功（`~/Library/Logs` 對應 log）。失敗或被跳過：crontab 備份 `/root/crontab.bak_20261217b_activity`、健康報告備份 `/opt/external-health/health_report.py.bak_20261217` | 主 agent | TWL-25 |
 | 2026-12-17 早上（07:45 巡檢後） | gis-agent-system #152 合併後的第一輪巡檢：reports/system-patrol/2026-12-17 裡 pla_tracks_vectorize 不再報「S3 歸檔缺日」（12-09、12-11、12-12 是國防部沒有航跡圖的日子）；如果還報，就查 EXPECTED_GAP_SOURCES 的 SQL 段有沒有跑到 | 主 agent | COL-PLA-1 |
 | 2026-12-17～19 每天 03:45 後 | 台電歸檔三晚觀察：HiCloud VM `/var/log/taipower/archive.log` 03:29 那輪有沒有逾時（以前上限 120 秒，每晚實際花 60～110 秒）。只要有一晚逾時，就啟用已同意的臨時作法：先備份 crontab，再只在 03:29 那行加 `TAIPOWER_CHILD_TIMEOUT_SEC=840`。collectors #281 合併並換檔後改看新版 | 主 agent | COL-PWR-ARCH-1 |
 | collectors #285／#287／#288 部署到 pulse-host 後隔天 | 看 collector_status：satellite_passes_daily 沒有 statement timeout；parking_ref、waste_match、global_climate_bake 有心跳；precip 的錯誤數不會暴增（#288 合併前要先確認上游平常回不回非 2xx） | 主 agent | with-conn-timeout、COL-ZERO-2、COL-PRECIP-1 |

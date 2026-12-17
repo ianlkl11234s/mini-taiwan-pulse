@@ -3282,5 +3282,22 @@
   "param.核心漁港": "Core fishing harbour",
   "param.非核心漁港": "Non-core fishing harbour",
   "param.遊憩港": "Recreational harbour",
-  "param.其他港口（不在小船港名冊）": "Other ports (not in the Small Craft Harbours list)"
+  "param.其他港口（不在小船港名冊）": "Other ports (not in the Small Craft Harbours list)",
+  "param.月份（不分年）": "Month (any year)",
+  "param.馬拉松": "Marathon",
+  "param.路跑": "Road run",
+  "param.超馬": "Ultramarathon",
+  "param.越野": "Trail",
+  "param.健走": "Walk",
+  "param.鐵人": "Triathlon",
+  "param.單車": "Cycling",
+  "param.其他運動": "Other sports",
+  "param.報名中": "Registration open",
+  "param.報名截止": "Registration closed",
+  "param.已結束": "Finished",
+  "param.狀態未知": "Status unknown",
+  "param.今天以後": "From today",
+  "param.未來 30 天": "Next 30 days",
+  "param.未來 90 天": "Next 90 days",
+  "param.已舉辦": "Already held"
 }

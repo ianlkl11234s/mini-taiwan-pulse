@@ -6570,11 +6570,25 @@
    "s3_key": "deploy-assets/sports/sports_event_routes_20261216.geojson"
   },
   {
+   "path": "public/sports/sports_event_routes_20261217.geojson",
+   "bytes": 120804,
+   "sha256": "0636c3b6503807a9526f1e45a7f1e99593c91daf20558a2f603f5a692fae35b1",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/sports/sports_event_routes_20261217.geojson"
+  },
+  {
    "path": "public/sports/sports_event_venues_20261216.geojson",
    "bytes": 445687,
    "sha256": "a6f77695c170eeda1226096a1d9a242ad795ada9bbf9daf3d66e80d032d22086",
    "delivery": "r2",
    "s3_key": "deploy-assets/sports/sports_event_venues_20261216.geojson"
+  },
+  {
+   "path": "public/sports/sports_event_venues_20261217.geojson",
+   "bytes": 445835,
+   "sha256": "219f64054d86a0001ca025c59dadbd37233ec0b2416986b3815dd4c189df3587",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/sports/sports_event_venues_20261217.geojson"
   },
   {
    "path": "public/state_assets/state_property_tender_listings.geojson",

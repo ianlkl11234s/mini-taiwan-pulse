@@ -480,8 +480,8 @@ export const LEGEND_REGISTRY: LegendEntry[] = slottedList<LegendEntry>("legends"
   countrySlot("JP", 7), // 日本國家包（src/countries/jp/）
   { id: "canopyGiants", render: () => <CanopyGiantsLegend /> },
   { id: "sportsSchool", render: ({ visibility }) => <SportsVenueLegend visibility={visibility} /> },
-  { id: "sportsEvents", render: () => <SportsEventsLegend /> },
-  { id: "sportsEventRoutes", render: ({ isDark }) => <SportsEventRoutesLegend isDark={isDark} /> },
+  { id: "sportsEvents", render: ({ overlayParams }) => <SportsEventsLegend scale={overlayParams.sportsEventsScale ?? 1} /> },
+  { id: "sportsEventRoutes", render: ({ isDark, overlayParams }) => <SportsEventRoutesLegend isDark={isDark} width={overlayParams.sportsEventRoutesWidth ?? 1} /> },
   { id: "culturalFacilities", render: () => <CulturalFacilitiesLegend /> },
   { id: "culturalMuseums", render: () => <CulturalMuseumsLegend /> },
   { id: "artsEvents", render: () => <ArtsEventsLegend /> },

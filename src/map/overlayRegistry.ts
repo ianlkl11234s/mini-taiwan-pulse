@@ -3582,15 +3582,15 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
   },
 
   // ── 運動賽事：路線排在場館點之前（z-order：點在上）──
-  // focus-* 子圖層平時空篩選（不畫），由 useSportsEventRouteHighlight 依 hover／點選的場館（venue_id）或路線（activity_id）換 filter；
-  // suffix 不可含 highlight／glow（pointSpec 會把裝飾子圖層透明度壓成 0）。
+  // focus 子圖層平時空篩選（不畫），點選場館時由 useSportsEventRouteHighlight 換成該館 venue_id（P-6 例外：跨圖層關聯，無光暈）。
+  // suffix 仍不可用 highlight／selected 等裝飾字（withPointSpec 會把裝飾子圖層的 line-opacity 壓成 0）。
   {
     id: "sportsEventRoutes",
     opacityParam: "sportsEventRoutesOpacity",
-    sourceUrl: "./sports/sports_event_routes_20261216.geojson",
+    sourceUrl: "./sports/sports_event_routes_20261217.geojson",
     sourceId: "sports-event-routes",
-    attribution: "路線為依主辦公開路線圖或簡章描繪，非官方軌跡",
-    rebuildOnParamChange: ["line", "focus-wide", "focus-core"],
+    attribution: "彙整自主辦公開路線圖與賽事簡章",
+    rebuildOnParamChange: ["line", "focus"],
     layers: [
       {
         suffix: "line",
@@ -3603,18 +3603,15 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
         }),
       },
       {
-        suffix: "focus-wide",
+        suffix: "focus",
         type: "line",
         layout: { "line-cap": "round", "line-join": "round" },
         filter: sportsRouteFocusFilter(null),
-        paint: (isDark) => ({ "line-color": sportsRouteFocusColor(isDark), "line-width": 12, "line-blur": 6, "line-opacity": 0.45 }),
-      },
-      {
-        suffix: "focus-core",
-        type: "line",
-        layout: { "line-cap": "round", "line-join": "round" },
-        filter: sportsRouteFocusFilter(null),
-        paint: (isDark) => ({ "line-color": sportsRouteFocusColor(isDark), "line-width": 4, "line-opacity": 1 }),
+        paint: (isDark, params) => ({
+          "line-color": sportsRouteFocusColor(isDark),
+          "line-width": lineWidthExpr("emphasis", params?.sportsEventRoutesWidth ?? 1),
+          "line-opacity": 1,
+        }),
       },
     ],
   },
@@ -3625,6 +3622,7 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
     opacityParam: "sportsEventsOpacity",
     sourceUrl: "./geo/_empty.geojson",
     sourceId: "sports-event-venues",
+    attribution: "彙整自政府開放資料與公開賽事平台",
     dynamicData: true,
     layers: [
       {

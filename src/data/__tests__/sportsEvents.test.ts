@@ -70,11 +70,12 @@ describe("運動賽事場館", () => {
     expect(taipeiToday(new Date("2026-12-16T16:30:00Z"))).toBe("2026-12-17");
   });
 
-  it("路線高亮：場館依 venue_id（一館多條）、路線依 activity_id、其他不亮", () => {
-    expect(sportsRouteFocusOf({ layerType: "sportsEventVenue", properties: { venue_id: "V1" } })).toEqual({ venueId: "V1" });
-    expect(sportsRouteFocusOf({ layerType: "sportsEventRoute", properties: { activity_id: "a1" } })).toEqual({ activityId: "a1" });
+  it("路線高亮：只有點選場館才亮（venue_id，一館多條）；點路線本身、其他圖層不亮", () => {
+    expect(sportsRouteFocusOf({ layerType: "sportsEventVenue", properties: { venue_id: "V1" } })).toBe("V1");
+    expect(sportsRouteFocusOf({ layerType: "sportsEventRoute", properties: { activity_id: "a1", venue_id: "V1" } })).toBeNull();
     expect(sportsRouteFocusOf({ layerType: "publicToilet", properties: {} })).toBeNull();
-    expect(sportsRouteFocusFilter({ venueId: "V1" })).toEqual(["==", ["get", "venue_id"], "V1"]);
+    expect(sportsRouteFocusOf(null)).toBeNull();
+    expect(sportsRouteFocusFilter("V1")).toEqual(["==", ["get", "venue_id"], "V1"]);
     expect(sportsRouteFocusFilter(null)).toEqual(["==", ["get", "venue_id"], "__none__"]);
   });
 });

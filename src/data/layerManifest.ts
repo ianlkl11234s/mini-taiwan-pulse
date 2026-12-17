@@ -120,7 +120,7 @@ import { MAPCHALLENGE_DAY19_COMPLAINTS_COLOR, MAPCHALLENGE_DAY19_PENALTIES_COLOR
  *
  *   A 靜態 GeoJSON —— public/*.geojson 全量 fetch，OVERLAY_REGISTRY 驅動。
  *                     體積上限約 5MB，超過要改切 PMTiles。
- *   B 靜態切片 PMTiles —— HTTP Range 按需載入。⚠️ 必須同步 nginx.conf +
+ *   B 靜態切片 PMTiles —— HTTP Range 按需載入。⚠️ 必須同步 deploy/cloudflare/src/worker.js 目錄清單 +
  *                     deploy 腳本清單（觸點 #20，PT-1 曾因漏此步 13 層全站 404）。
  *   C 動態資料 —— Supabase RPC / 即時 API 餵 setData。必須註冊 loadingRegistry
  *                （規則 3），且時間相依一律走 timeStore 訂閱（規則 6）。
@@ -3663,7 +3663,7 @@ const STATIC_LAYER_MANIFEST = {
     color: SPORTS_EVENTS_LAYER_COLOR,
     icon: Footprints,
     upstream: {
-      status: "catalog_missing", datasets: [],
+      status: "pulse_only", datasets: [], derivationType: "aggregate",
       processing: "taipei-gis-analytics activity-sourcing（sports_events）：彙整政府開放資料與公開賽事平台列表的路跑、馬拉松、單車等活動，依起點地名或地址定位後合併成場館（venues_latest.geojson）→ mini scripts/preprocess/build-sports-events-public.py 精簡成公開靜態檔。手動更新的快照，尚無排程。",
       note: "收錄公開列表上找得到的活動，不是全部；狀態是快照當天的狀態。只定位到鄉鎮等粗略位置的以空心點標示（大概位置，不是場館）；部分場館座標待確認；無法定位的活動未上圖。",
     },
@@ -3683,16 +3683,16 @@ const STATIC_LAYER_MANIFEST = {
     color: SPORTS_EVENT_ROUTES_LAYER_COLOR,
     icon: Route,
     upstream: {
-      status: "catalog_missing", datasets: [],
+      status: "pulse_only", datasets: [], derivationType: "aggregate",
       processing: "taipei-gis-analytics activity-sourcing（sports_events）：依主辦公開路線圖、簡章路線圖或文字路名描繪部分賽事路線（routes_latest.geojson）→ mini scripts/preprocess/build-sports-events-public.py。手動更新的快照，尚無排程。",
       note: "路線為描繪結果，非官方軌跡；只含部分賽事。popup 標示描線依據等級、信心與描線里程對官方里程的差距。",
     },
     dataClass: "A",
-    source: { kind: "geojson", sourceId: "sports-event-routes", url: "./sports/sports_event_routes_20261216.geojson" },
+    source: { kind: "geojson", sourceId: "sports-event-routes", url: "./sports/sports_event_routes_20261217.geojson" },
     legend: "sportsEventRoutes",
     popup: "sportsEventRoute",
     params: { count: 2, kinds: ["slider", "slider"] },
-    description: "部分運動賽事的路線（依主辦公開路線圖或簡章描繪，非官方軌跡）；滑過或點選場館時，該場館的路線會高亮。",
+    description: "部分運動賽事的路線（依主辦公開路線圖或簡章描繪，非官方軌跡）；點選場館時，該場館的路線會高亮。",
     topics: ["運動休閒", "路跑", "馬拉松", "賽事", "路線"],
   },
   // ══════════════════════════════════════════════════════════════
