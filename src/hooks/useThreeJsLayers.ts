@@ -14,6 +14,7 @@ import type { StationPillarData } from "../three/StationPillarScene";
 // AR-22 P4：參數鏡像改吃模組級 ref（由 layerParamsStore 的訂閱者維護），
 // 不再由 App 經 props 傳入 —— Three.js 的 RAF 迴圈本來就不需要 render 才拿得到新值。
 import { layerParamRefs as paramRefs } from "../state/layerParamRefs";
+import { layerCategoryMask } from "../data/categoryFilter3d";
 import { effectiveRailTrackMode } from "../map/railTracks";
 import type {
   createWasteFacilityLayer,
@@ -520,6 +521,7 @@ export function useThreeJsLayers({
           getPillarHeight: () => paramRefs.portPillarHeight.current,
           getOpacity: () => paramRefs.portOpacity.current,
           getIsVisible: () => layerVisibilityRef.current.ports && paramRefs.portPillarVisible.current,
+          categoryFilter: { layerKey: "ports", getMask: () => layerCategoryMask("ports") },
         },
       },
     });
@@ -536,6 +538,7 @@ export function useThreeJsLayers({
       getIsVisible: () => layerVisibilityRef.current.fireStations && paramRefs.fireStations3D.current,
       getOpacity: () => paramRefs.fireStationsOpacity.current,
       getScale: () => paramRefs.fireStationsScale.current,
+      getCategoryMask: () => layerCategoryMask("fireStations"),
       onSceneReady: (scene) => { fireStationSceneRef.current = scene; },
     });
     map.addLayer(layer, beforeId);

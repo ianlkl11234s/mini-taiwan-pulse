@@ -19,6 +19,7 @@ import { timeStore } from "../state/timeStore";
 import { feedDynamicSource } from "../map/dynamicSourceFeed";
 import { useMapReadyTick } from "./useMapReadyTick";
 import { registerOwnerGateReset } from "../lib/ownerGateRevoke";
+import { createCategoryFilterMemo } from "../data/categoryFilter3d";
 
 /**
  * 平面圓點＋透明 hit-test 共用的 source（R6 段 2：registry `circle` 子層把它畫成可見的平面版）。
@@ -66,6 +67,8 @@ export function usePowerGenerationBeamLayer(
   heightScale: number,
   sizeScale: number,
   stereo: boolean,
+  /** 圖例「燃料」類別篩選 bitmask（RV-F045）；undefined＝全選 */
+  categoryMask?: number,
 ) {
   /** map 就緒通知：mapRef 是 ref，.current 變動不觸發 re-render（見 useMapReadyTick） */
   const mapTick = useMapReadyTick(mapRef, visible);
@@ -82,14 +85,18 @@ export function usePowerGenerationBeamLayer(
   heightScaleRef.current = heightScale;
   const sizeScaleRef = useRef(sizeScale);
   sizeScaleRef.current = sizeScale;
+  const categoryMaskRef = useRef(categoryMask);
+  categoryMaskRef.current = categoryMask;
   const plantsRef = useRef<PowerGenerationRow[] | null>(null);
+  // 光柱只畫圖例勾選的燃料類別；同一份 rows＋同一 mask 回同一陣列（beam 以 identity 判斷是否換資料）
+  const filterPlantsRef = useRef(createCategoryFilterMemo<PowerGenerationRow>("powerGenerationUnit", (r) => r.fuel_type));
   // 撤權（review F088）：module cache 由 energyLoader 清；這裡清 hook 暫存
   useEffect(() => registerOwnerGateReset(["powerGenerationUnit"], () => { plantsRef.current = null; }), []);
 
   // Slider 值走 ref 給 CustomLayer；值變動仍需主動要求 Mapbox 再 render 一幀。
   useEffect(() => {
     mapRef.current?.triggerRepaint();
-  }, [mapRef, beamOn, opacity, heightScale, sizeScale, mapTick]);
+  }, [mapRef, beamOn, opacity, heightScale, sizeScale, categoryMask, mapTick]);
 
   // Mount layer — toggle ON 時保證 effect 重跑（mapRef.current 初始可能 null）
   //
@@ -123,7 +130,7 @@ export function usePowerGenerationBeamLayer(
           getOpacity: () => opacityRef.current,
           getHeightScale: () => heightScaleRef.current,
           getSizeScale: () => sizeScaleRef.current,
-          getPlants: () => plantsRef.current,
+          getPlants: () => (plantsRef.current ? (filterPlantsRef.current(plantsRef.current, categoryMaskRef.current) as PowerGenerationRow[]) : null),
         }), () => beamOnRef.current);
       } catch (e) {
         console.log("[PowerBeam] addLayer 失敗（style 還在 load）→ idle 後重試", e);
