@@ -39,5 +39,8 @@
   "popup.sportsEvent.grade.B": "Race guide map or street list",
   "popup.sportsEvent.grade.C": "Traffic control notice streets",
   "popup.sportsEvent.routeDisclaimer": "Traced from public information; not an official track. The organizer's notice prevails.",
-  "popup.sportsEvent.routeSource": "Traced from organizer course maps or race guides"
+  "popup.sportsEvent.routeSource": "Traced from organizer course maps or race guides",
+  "popup.sportsEvent.emptyFiltered": "No activities at this venue match the current filters.",
+  "popup.sportsEvent.routeEvidence": "Tracing sources",
+  "popup.sportsEvent.routeEvidenceItem": "Source {n} ({host})"
 }

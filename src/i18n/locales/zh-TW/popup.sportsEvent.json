@@ -39,5 +39,8 @@
   "popup.sportsEvent.grade.B": "簡章路線圖或路名",
   "popup.sportsEvent.grade.C": "交通管制公告路名",
   "popup.sportsEvent.routeDisclaimer": "路線為依公開資料描繪，非官方軌跡，以主辦公告為準。",
-  "popup.sportsEvent.routeSource": "依主辦公開路線圖或簡章描繪"
+  "popup.sportsEvent.routeSource": "依主辦公開路線圖或簡章描繪",
+  "popup.sportsEvent.emptyFiltered": "目前篩選下，這個場館沒有符合的活動。",
+  "popup.sportsEvent.routeEvidence": "描線依據",
+  "popup.sportsEvent.routeEvidenceItem": "來源 {n}（{host}）"
 }
