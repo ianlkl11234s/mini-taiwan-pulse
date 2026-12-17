@@ -95,7 +95,7 @@ export const LU_FILL_SPECS: readonly LuLayerSpec[] = [
       ...CM_FIELDS,
     ],
     legendNotes: [
-      l3("全國 GTFS 的路線線型 2,083 條（鐵路 203、輕軌 26、公車 1,854）：同一幾何（含反向）合併成一條，拉遠時變細；跨境路線只畫境內；z6 起", "GTFS route shapes: 2,083 (203 rail, 26 tram, 1,854 bus); identical alignments including reverse are merged into one; thinner when zoomed out; cross-border routes clipped to Luxembourg; from z6", "GTFS の路線形状 2,083（鉄道 203・トラム 26・バス 1,854）。同一形状（逆方向を含む）は 1 本に統合。縮小時は細く表示。越境路線は国内のみ。z6 以上"),
+      l3("全國 GTFS 的路線線型 2,083 條（鐵路 203、輕軌 26、公車 1,854）：同一幾何（含反向）合併成一條，拉遠時變細；跨境路線只畫境內；放大後顯示", "GTFS route shapes: 2,083 (203 rail, 26 tram, 1,854 bus); identical alignments including reverse are merged into one; thinner when zoomed out; cross-border routes clipped to Luxembourg; from z6", "GTFS の路線形状 2,083（鉄道 203・トラム 26・バス 1,854）。同一形状（逆方向を含む）は 1 本に統合。縮小時は細く表示。越境路線は国内のみ。z6 以上"),
       l3("每條線代表一個線型，名稱取其中一條路線；班次數是時刻表加總、不是即時資訊", "Each line is one alignment named after one of its routes; trip counts are timetable totals, not real-time", "各線は 1 つの線形で、名称は含まれる路線の 1 つ。便数は時刻表の合計でリアルタイムではない"),
     ],
     popupNotes: [], sourceOrg: "Administration des transports publics (ATP) — GTFS（data.public.lu）", sourceUrl: "https://data.public.lu/en/datasets/horaires-et-arrets-des-transports-publics-gtfs/",
@@ -113,7 +113,7 @@ export const LU_FILL_SPECS: readonly LuLayerSpec[] = [
       ...CM_FIELDS,
     ],
     legendNotes: [
-      l3("Géoportail 國家級自行車道（Pistes cyclables nationales）592 段；只有國家 PC 路線，區域與市鎮級自行車道不在本層；z6 起", "Géoportail national cycle paths: 592 sections; national PC routes only, regional and municipal cycle paths are not in this layer; from z6", "Géoportail 国のサイクリングロード 592 区間。国の PC ルートのみで、広域・市町村レベルは含まない。z6 以上"),
+      l3("Géoportail 國家級自行車道（Pistes cyclables nationales）592 段；只有國家 PC 路線，區域與市鎮級自行車道不在本層；放大後顯示", "Géoportail national cycle paths: 592 sections; national PC routes only, regional and municipal cycle paths are not in this layer; from z6", "Géoportail 国のサイクリングロード 592 区間。国の PC ルートのみで、広域・市町村レベルは含まない。z6 以上"),
     ],
     popupNotes: [NEAREST], sourceOrg: `${GP} — Administration du cadastre et de la topographie`, sourceUrl: GP_URL,
     license: UNSTATED, fetchedAt: AT, opacity: 0.85, dashLabel: null, loading: loading("自行車道", "cycle paths", "サイクリングロード"), sourceNotes: [UNSTATED_NOTE],
@@ -133,7 +133,7 @@ export const LU_FILL_SPECS: readonly LuLayerSpec[] = [
     title: { props: ["type_fr"], fallback: l3("國道", "State road", "国道") },
     fields: [{ prop: "road_class", label: l3("功能分類", "Functional class", "機能分類"), map: ROAD_CLASS }, ...CM_FIELDS],
     legendNotes: [
-      l3("橋梁與道路局 2025 年國道功能分類 771 段（高速 9、國際連絡 35、國家連絡 151、高交通量分配 208、低交通量分配 368）；只含國道，不含市鎮道路；z6 起", "Roads and Bridges Administration 2025 functional classification of state roads: 771 segments (9 motorway, 35 international link, 151 national link, 208 high-traffic and 368 low-traffic distribution); state roads only, no municipal roads; from z6", "道路橋梁局 2025 年の国道機能分類 771 区間（高速 9・国際連絡 35・国内連絡 151・交通量多 208・少 368）。国道のみで市町村道は含まない。z6 以上"),
+      l3("橋梁與道路局 2025 年國道功能分類 771 段（高速 9、國際連絡 35、國家連絡 151、高交通量分配 208、低交通量分配 368）；只含國道，不含市鎮道路；放大後顯示", "Roads and Bridges Administration 2025 functional classification of state roads: 771 segments (9 motorway, 35 international link, 151 national link, 208 high-traffic and 368 low-traffic distribution); state roads only, no municipal roads; from z6", "道路橋梁局 2025 年の国道機能分類 771 区間（高速 9・国際連絡 35・国内連絡 151・交通量多 208・少 368）。国道のみで市町村道は含まない。z6 以上"),
     ],
     popupNotes: [NEAREST], sourceOrg: `${GP} — Administration des ponts et chaussées`, sourceUrl: GP_URL,
     license: UNSTATED, fetchedAt: AT, opacity: 0.85, dashLabel: null, loading: loading("國道分類", "road classes", "国道分類"), sourceNotes: [UNSTATED_NOTE],
@@ -213,7 +213,7 @@ export const LU_FILL_SPECS: readonly LuLayerSpec[] = [
       ...CM_FIELDS,
     ],
     legendNotes: [
-      l3("環境局 2025-07-01 名冊：熱功率 1–50 MW 的中型燃燒設施 117 處（燃料多為燃油與天然氣）；營運者名稱、地址、許可編號不輸出；z7 起", "Environment Administration register of 2025-07-01: 117 medium combustion plants of 1–50 MW thermal power (mostly oil and gas); operator, address and permit numbers omitted; from z7", "環境局 2025-07-01 名簿：熱出力 1–50 MW の中規模燃焼施設 117（燃料は主に重油とガス）。運営者名・住所・許可番号は出力しない。z7 以上"),
+      l3("環境局 2025-07-01 名冊：熱功率 1–50 MW 的中型燃燒設施 117 處（燃料多為燃油與天然氣）；營運者名稱、地址、許可編號不輸出；放大後顯示", "Environment Administration register of 2025-07-01: 117 medium combustion plants of 1–50 MW thermal power (mostly oil and gas); operator, address and permit numbers omitted; from z7", "環境局 2025-07-01 名簿：熱出力 1–50 MW の中規模燃焼施設 117（燃料は主に重油とガス）。運営者名・住所・許可番号は出力しない。z7 以上"),
     ],
     popupNotes: [missing("nace", "NACE 行業碼", "NACE code", "NACE コード"), NEAREST], sourceOrg: `${GP} — Administration de l'environnement (AEV)`, sourceUrl: "https://data.public.lu/en/datasets/installations-de-combustion-moyennes/",
     license: CC0_L, fetchedAt: AT, opacity: 0.9, loading: loading("中型燃燒設施", "medium combustion plants", "中規模燃焼施設"),
@@ -240,7 +240,7 @@ export const LU_FILL_SPECS: readonly LuLayerSpec[] = [
     title: { props: [], fallback: l3("包裹櫃", "Parcel locker", "宅配ロッカー") },
     fields: [{ prop: "operator", label: l3("營運商代碼（來源原值）", "Operator code (as in source)", "運営者コード（出典の値）"), kind: "code" }, ...CM_FIELDS],
     legendNotes: [
-      l3("通訊管理局（ILR）登記的包裹自動櫃機 226 處（多營運商共用的位置以代碼合併）；z8 起", "Parcel lockers registered by the regulator ILR: 226 (shared sites combine operator codes); from z8", "規制当局 ILR 登録の宅配ロッカー 226（共用地点は事業者コードを併記）。z8 以上"),
+      l3("通訊管理局（ILR）登記的包裹自動櫃機 226 處（多營運商共用的位置以代碼合併）；放大後顯示", "Parcel lockers registered by the regulator ILR: 226 (shared sites combine operator codes); from z8", "規制当局 ILR 登録の宅配ロッカー 226（共用地点は事業者コードを併記）。z8 以上"),
       LOCKER_NOTE,
     ],
     popupNotes: [NEAREST], sourceOrg: `${GP} — Institut Luxembourgeois de Régulation (ILR)`, sourceUrl: GP_URL,
@@ -256,7 +256,7 @@ export const LU_FILL_SPECS: readonly LuLayerSpec[] = [
     title: { props: ["name"], fallback: l3("市設施", "City facility", "市の施設") },
     fields: [...CM_FIELDS],
     legendNotes: [
-      l3("只涵蓋盧森堡市（首都）：遊戲場 142、分類回收容器 56；其他市鎮沒有同類開放資料；z9 起", "Luxembourg City only: 142 playgrounds and 56 recycling containers; other communes have no comparable open data; from z9", "ルクセンブルク市のみ：遊び場 142・分別回収コンテナ 56。他のコミューンに同種のオープンデータはない。z9 以上"),
+      l3("只涵蓋盧森堡市（首都）：遊戲場 142、分類回收容器 56；其他市鎮沒有同類開放資料；放大後顯示", "Luxembourg City only: 142 playgrounds and 56 recycling containers; other communes have no comparable open data; from z9", "ルクセンブルク市のみ：遊び場 142・分別回収コンテナ 56。他のコミューンに同種のオープンデータはない。z9 以上"),
     ],
     popupNotes: [], sourceOrg: "Ville de Luxembourg — Service Topographie et géomatique（data.public.lu）", sourceUrl: "https://data.public.lu/en/organizations/ville-de-luxembourg/",
     license: CC0_L, fetchedAt: AT, opacity: 0.9, loading: loading("市設施", "city facilities", "市の施設"),
@@ -281,7 +281,7 @@ export const LU_FILL_SPECS: readonly LuLayerSpec[] = [
       ...CM_FIELDS,
     ],
     legendNotes: [
-      l3("OSM 的公廁 293、飲水點 153、回收點 217、垃圾桶 3,836；垃圾桶太密，預設不顯示、要自己勾選；z9 起", "OSM public toilets 293, drinking water 153, recycling points 217 and waste baskets 3,836; waste baskets are very dense and off by default; from z9", "OSM の公衆トイレ 293・給水所 153・リサイクル拠点 217・ごみ箱 3,836。ごみ箱は密集するため初期は非表示。z9 以上"),
+      l3("OSM 的公廁 293、飲水點 153、回收點 217、垃圾桶 3,836；垃圾桶太密，預設不顯示、要自己勾選；放大後顯示", "OSM public toilets 293, drinking water 153, recycling points 217 and waste baskets 3,836; waste baskets are very dense and off by default; from z9", "OSM の公衆トイレ 293・給水所 153・リサイクル拠点 217・ごみ箱 3,836。ごみ箱は密集するため初期は非表示。z9 以上"),
       OSM_NOTE,
     ],
     popupNotes: [NEAREST], sourceOrg: OSM_ORG, sourceUrl: OSM_URL,
@@ -299,7 +299,7 @@ export const LU_FILL_SPECS: readonly LuLayerSpec[] = [
       ...CM_FIELDS,
     ],
     legendNotes: [
-      l3("只涵蓋 Our 自然公園範圍的北部市鎮 85 處（遊戲場、運動館、網球場等）；不是全國名冊；電話、email、門牌不輸出；z8 起", "Only the northern communes of the Our Nature Park: 85 sites (playgrounds, sports halls, tennis courts…); not a national register; phone, email and street omitted; from z8", "Our 自然公園の北部コミューンのみ 85 件（遊び場・体育館・テニスコートなど）。全国の名簿ではない。電話・メール・番地は出力しない。z8 以上"),
+      l3("只涵蓋 Our 自然公園範圍的北部市鎮 85 處（遊戲場、運動館、網球場等）；不是全國名冊；電話、email、門牌不輸出；放大後顯示", "Only the northern communes of the Our Nature Park: 85 sites (playgrounds, sports halls, tennis courts…); not a national register; phone, email and street omitted; from z8", "Our 自然公園の北部コミューンのみ 85 件（遊び場・体育館・テニスコートなど）。全国の名簿ではない。電話・メール・番地は出力しない。z8 以上"),
     ],
     popupNotes: [NEAREST], sourceOrg: `${GP} — Parc naturel de l'Our`, sourceUrl: GP_URL,
     license: UNSTATED, fetchedAt: AT, opacity: 0.9, loading: loading("運動休閒設施", "sports and leisure sites", "スポーツ・レジャー施設"), sourceNotes: [UNSTATED_NOTE],
@@ -311,7 +311,7 @@ export const LU_FILL_SPECS: readonly LuLayerSpec[] = [
     title: { props: ["name"], fallback: l3("餐廳", "Restaurant", "レストラン") },
     fields: [{ prop: "city", label: l3("城鎮", "Town", "町") }, ...CM_FIELDS],
     legendNotes: [
-      l3("盧森堡旅遊局（Visit Luxembourg）觀光資料庫登錄的餐廳 475 家（來源 485 筆、座標為 0,0 的 10 筆剔除），遠少於實際餐廳數；電話、email、門牌、聯絡人不輸出；z8 起", "Restaurants in the Visit Luxembourg tourism database: 475 (485 in the source, 10 with coordinates 0,0 dropped), far fewer than actually exist; phone, email, street and contact names omitted; from z8", "Visit Luxembourg 観光データベース登録のレストラン 475（出典 485 件、座標 0,0 の 10 件を除外）。実際の店舗数よりはるかに少ない。電話・メール・番地・担当者名は出力しない。z8 以上"),
+      l3("盧森堡旅遊局（Visit Luxembourg）觀光資料庫登錄的餐廳 475 家（來源 485 筆、座標為 0,0 的 10 筆剔除），遠少於實際餐廳數；電話、email、門牌、聯絡人不輸出；放大後顯示", "Restaurants in the Visit Luxembourg tourism database: 475 (485 in the source, 10 with coordinates 0,0 dropped), far fewer than actually exist; phone, email, street and contact names omitted; from z8", "Visit Luxembourg 観光データベース登録のレストラン 475（出典 485 件、座標 0,0 の 10 件を除外）。実際の店舗数よりはるかに少ない。電話・メール・番地・担当者名は出力しない。z8 以上"),
     ],
     popupNotes: [missing("name", "名稱", "Name", "名称"), NEAREST], sourceOrg: `${GP} — Luxembourg for Tourism`, sourceUrl: GP_URL,
     license: UNSTATED, fetchedAt: AT, opacity: 0.9, loading: loading("餐廳", "restaurants", "レストラン"), sourceNotes: [UNSTATED_NOTE],
@@ -333,7 +333,7 @@ export const LU_FILL_SPECS: readonly LuLayerSpec[] = [
       ...CM_FIELDS,
     ],
     legendNotes: [
-      l3("環境部電波地籍：電磁場量測點 1,473 處（只有位置與點號，量測值在來源 PDF、不在本層）與小功率（<50 W）基地台 20 站；≥50 W 基地台在「行動通訊基地台」層；z8 起", "Environment ministry radio cadastre: 1,473 EMF measurement points (position and ID only; readings are in the source PDFs, not here) and 20 small-cell (<50 W) stations; ≥50 W stations are in the Mobile base stations layer; from z8", "環境省 電波台帳：電磁界測定点 1,473（位置と番号のみ。測定値は出典 PDF にあり本層には無い）と小電力（<50 W）基地局 20。≥50 W は「携帯基地局」層。z8 以上"),
+      l3("環境部電波地籍：電磁場量測點 1,473 處（只有位置與點號，量測值在來源 PDF、不在本層）與小功率（<50 W）基地台 20 站；≥50 W 基地台在「行動通訊基地台」層；放大後顯示", "Environment ministry radio cadastre: 1,473 EMF measurement points (position and ID only; readings are in the source PDFs, not here) and 20 small-cell (<50 W) stations; ≥50 W stations are in the Mobile base stations layer; from z8", "環境省 電波台帳：電磁界測定点 1,473（位置と番号のみ。測定値は出典 PDF にあり本層には無い）と小電力（<50 W）基地局 20。≥50 W は「携帯基地局」層。z8 以上"),
     ],
     popupNotes: [NEAREST], sourceOrg: `${GP} — Ministère de l'Environnement (cadastre hertzien)`, sourceUrl: "https://data.public.lu/en/datasets/cadastre-gsm/",
     license: CC0_L, fetchedAt: AT, opacity: 0.9, loading: loading("電波量測點", "radio measurement points", "電波測定点"),
@@ -350,7 +350,7 @@ export const LU_FILL_SPECS: readonly LuLayerSpec[] = [
       ...CM_FIELDS,
     ],
     legendNotes: [
-      l3("CGDIS 與自然森林局設在森林裡、供救護車對位的集合點 2,029 處（編號加地名）；z8 起", "Rescue points in forests where ambulances meet callers, set by CGDIS and the Nature and Forest Agency: 2,029 (number plus place name); from z8", "CGDIS と自然森林局が森林内に設けた救急車の合流点 2,029（番号と地名）。z8 以上"),
+      l3("CGDIS 與自然森林局設在森林裡、供救護車對位的集合點 2,029 處（編號加地名）；放大後顯示", "Rescue points in forests where ambulances meet callers, set by CGDIS and the Nature and Forest Agency: 2,029 (number plus place name); from z8", "CGDIS と自然森林局が森林内に設けた救急車の合流点 2,029（番号と地名）。z8 以上"),
     ],
     popupNotes: [NEAREST], sourceOrg: `${GP} — CGDIS／Administration de la nature et des forêts`, sourceUrl: "https://data.public.lu/en/datasets/rettungspunkte-fur-forststrassen/",
     license: ODBL_DB, fetchedAt: AT, opacity: 0.9, loading: loading("森林急救點", "forest rescue points", "森林救急点"),
@@ -396,7 +396,7 @@ export const LU_FILL_SPECS: readonly LuLayerSpec[] = [
     title: { props: [], fallback: l3("電力設施", "Electricity asset", "電力設備") },
     fields: [...CM_FIELDS],
     legendNotes: [
-      l3("INSPIRE 公用事業：電桿鐵塔 2,529、配電變壓器 971；來源沒有電壓與編號，原本因低縮放糊成一片，沒放進「電力網」層，本層從 z9 起顯示", "INSPIRE utilities: 2,529 masts and poles and 971 distribution transformers; the source has no voltage or ID; they blur together when zoomed out, which is why they are not in the Power grid layer; shown from z9", "INSPIRE 公益事業：鉄塔・電柱 2,529・配電用変圧器 971。出典に電圧と ID はない。縮小時に潰れるため「電力網」層には入れず、z9 以上で表示"),
+      l3("INSPIRE 公用事業：電桿鐵塔 2,529、配電變壓器 971；來源沒有電壓與編號，原本因低縮放糊成一片，沒放進「電力網」層，本層放大後才顯示", "INSPIRE utilities: 2,529 masts and poles and 971 distribution transformers; the source has no voltage or ID; they blur together when zoomed out, which is why they are not in the Power grid layer; shown from z9", "INSPIRE 公益事業：鉄塔・電柱 2,529・配電用変圧器 971。出典に電圧と ID はない。縮小時に潰れるため「電力網」層には入れず、z9 以上で表示"),
     ],
     popupNotes: [NEAREST], sourceOrg: "ACT — INSPIRE Utility and Governmental Services（BD-L-TC）", sourceUrl: "https://data.public.lu/en/datasets/inspire-utility-and-governmental-services/",
     license: CC0_L, fetchedAt: AT, opacity: 0.85, loading: loading("輸配電鐵塔", "electricity masts", "鉄塔・変圧器"),
@@ -419,7 +419,7 @@ export const LU_FILL_SPECS: readonly LuLayerSpec[] = [
       ...CM_FIELDS,
     ],
     legendNotes: [
-      l3("OSM 標註的小型發電設施 270 處（光電 148、風力 79、水力 28、其他 15）；面取代表點；官方名冊只有大型機組與風機，兩者不同，OSM 不完整也不一定即時；z8 起", "OSM-tagged small generation units: 270 (148 solar, 79 wind, 28 hydro, 15 other); polygons shown at a representative point; the official registers only list large units and wind turbines, and OSM is incomplete and may be out of date; from z8", "OSM でタグ付けされた小規模発電設備 270（太陽光 148・風力 79・水力 28・その他 15）。面は代表点で表示。公式名簿は大型機と風車のみで別物。OSM は不完全で最新とは限らない。z8 以上"),
+      l3("OSM 標註的小型發電設施 270 處（光電 148、風力 79、水力 28、其他 15）；面取代表點；官方名冊只有大型機組與風機，兩者不同，OSM 不完整也不一定即時；放大後顯示", "OSM-tagged small generation units: 270 (148 solar, 79 wind, 28 hydro, 15 other); polygons shown at a representative point; the official registers only list large units and wind turbines, and OSM is incomplete and may be out of date; from z8", "OSM でタグ付けされた小規模発電設備 270（太陽光 148・風力 79・水力 28・その他 15）。面は代表点で表示。公式名簿は大型機と風車のみで別物。OSM は不完全で最新とは限らない。z8 以上"),
       OSM_NOTE,
     ],
     popupNotes: [NEAREST, missing("output_kw", "標註出力", "Tagged output", "タグ出力")], sourceOrg: OSM_ORG, sourceUrl: OSM_URL,
@@ -463,7 +463,7 @@ export const LU_FILL_SPECS: readonly LuLayerSpec[] = [
       ...CM_FIELDS,
     ],
     legendNotes: [
-      l3("水管理局水框架指令（2021–2026）地表水監測站 154 站；只有位置與水體對照，水質數值在 AGE 另發的表格、不在本層；z7 起", "Water Management Agency surface-water monitoring stations under the Water Framework Directive (2021–2026): 154; positions and water-body links only, readings are in separate AGE tables and not in this layer; from z7", "水管理局 水枠組指令（2021–2026）の地表水観測所 154。位置と水体の対応のみで、水質値は AGE の別表にあり本層には無い。z7 以上"),
+      l3("水管理局水框架指令（2021–2026）地表水監測站 154 站；只有位置與水體對照，水質數值在 AGE 另發的表格、不在本層；放大後顯示", "Water Management Agency surface-water monitoring stations under the Water Framework Directive (2021–2026): 154; positions and water-body links only, readings are in separate AGE tables and not in this layer; from z7", "水管理局 水枠組指令（2021–2026）の地表水観測所 154。位置と水体の対応のみで、水質値は AGE の別表にあり本層には無い。z7 以上"),
     ],
     popupNotes: [NEAREST, missing("water_body", "所屬水體", "Water body", "水体")], sourceOrg: `${GP} — Administration de la gestion de l'eau (AGE)`, sourceUrl: GP_URL,
     license: l3("CC0 1.0（AGE 其他水資料集授權；本層未逐頁確認授權欄）", "CC0 1.0 (as other AGE water datasets; this layer's own licence field not checked)", "CC0 1.0（AGE の他の水データセットに準拠。本層のライセンス欄は未確認）"), fetchedAt: AT, opacity: 0.9, loading: loading("水質監測站", "water-quality stations", "水質観測所"),
@@ -484,7 +484,7 @@ export const LU_FILL_SPECS: readonly LuLayerSpec[] = [
       ...CM_FIELDS,
     ],
     legendNotes: [
-      l3("水管理局地下水點位 3,564：水文地質鑽孔與觀測井 1,631、泉水 1,068、飲用水取水點 865；取水點與「飲用水蓄水池」層（753 處）不是同一批；只有位置，沒有水位或水質；z7 起", "Water Management Agency groundwater points: 3,564 (1,631 boreholes and monitoring wells, 1,068 springs, 865 drinking-water intakes); intakes are not the same set as the Drinking-water reservoirs layer (753); positions only, no levels or quality; from z7", "水管理局の地下水地点 3,564（ボーリング・観測井 1,631・湧水 1,068・飲用水取水点 865）。取水点は「飲用水貯水池」層（753）と別セット。位置のみで水位・水質は無い。z7 以上"),
+      l3("水管理局地下水點位 3,564：水文地質鑽孔與觀測井 1,631、泉水 1,068、飲用水取水點 865；取水點與「飲用水蓄水池」層（753 處）不是同一批；只有位置，沒有水位或水質；放大後顯示", "Water Management Agency groundwater points: 3,564 (1,631 boreholes and monitoring wells, 1,068 springs, 865 drinking-water intakes); intakes are not the same set as the Drinking-water reservoirs layer (753); positions only, no levels or quality; from z7", "水管理局の地下水地点 3,564（ボーリング・観測井 1,631・湧水 1,068・飲用水取水点 865）。取水点は「飲用水貯水池」層（753）と別セット。位置のみで水位・水質は無い。z7 以上"),
     ],
     popupNotes: [NEAREST], sourceOrg: `${GP} — Administration de la gestion de l'eau (AGE)`, sourceUrl: "https://data.public.lu/en/datasets/forages-hydrogeologiques/",
     license: CC0_L, fetchedAt: AT, opacity: 0.9, loading: loading("地下水點位", "groundwater points", "地下水地点"),
@@ -503,7 +503,7 @@ export const LU_FILL_SPECS: readonly LuLayerSpec[] = [
       ...CM_FIELDS,
     ],
     legendNotes: [
-      l3("水框架指令劃定的河川水體 106 個（2021 版；不是全部河道，小溪多半未列）；z6 起", "Rivers delineated as water bodies under the Water Framework Directive: 106 (2021; not every watercourse, small streams are mostly absent); from z6", "水枠組指令で区分された河川水体 106（2021 年版。全河道ではなく小川の多くは含まれない）。z6 以上"),
+      l3("水框架指令劃定的河川水體 106 個（2021 版；不是全部河道，小溪多半未列）；放大後顯示", "Rivers delineated as water bodies under the Water Framework Directive: 106 (2021; not every watercourse, small streams are mostly absent); from z6", "水枠組指令で区分された河川水体 106（2021 年版。全河道ではなく小川の多くは含まれない）。z6 以上"),
     ],
     popupNotes: [NEAREST], sourceOrg: `${GP} — Administration de la gestion de l'eau (AGE)`, sourceUrl: "https://data.public.lu/en/datasets/cours-deau/",
     license: CC0_L, fetchedAt: AT, opacity: 0.85, dashLabel: null, loading: loading("河川水體", "river water bodies", "河川水体"),
@@ -526,7 +526,7 @@ export const LU_FILL_SPECS: readonly LuLayerSpec[] = [
       ...CM_FIELDS,
     ],
     legendNotes: [
-      l3("自然森林局森林分區 64 個（Triage）與自然教學步道 42 條（其中 26 條與「健行步道」層同一路線，整份保留以維持完整）；森林員姓名、住址、手機不輸出；z6 起", "Nature and Forest Agency forest districts: 64 (Triage) and 42 nature trails (26 of them the same routes as the Hiking trails layer, kept whole for completeness); forest ranger names, addresses and mobile numbers omitted; from z6", "自然森林局の森林区 64（Triage）と自然学習歩道 42（うち 26 は「ハイキング歩道」層と同ルートだが、完全性のため全件保持）。森林官の氏名・住所・携帯番号は出力しない。z6 以上"),
+      l3("自然森林局森林分區 64 個（Triage）與自然教學步道 42 條（其中 26 條與「健行步道」層同一路線，整份保留以維持完整）；森林員姓名、住址、手機不輸出；放大後顯示", "Nature and Forest Agency forest districts: 64 (Triage) and 42 nature trails (26 of them the same routes as the Hiking trails layer, kept whole for completeness); forest ranger names, addresses and mobile numbers omitted; from z6", "自然森林局の森林区 64（Triage）と自然学習歩道 42（うち 26 は「ハイキング歩道」層と同ルートだが、完全性のため全件保持）。森林官の氏名・住所・携帯番号は出力しない。z6 以上"),
     ],
     popupNotes: [NEAREST], sourceOrg: `${GP} — Administration de la nature et des forêts (ANF)`, sourceUrl: "https://data.public.lu/en/datasets/local-nature-and-forest-districts/",
     license: CC0_L, fetchedAt: AT, opacity: 0.7, dashLabel: null, loading: loading("森林分區", "forest districts", "森林区"),
