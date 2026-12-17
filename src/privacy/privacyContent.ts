@@ -5,7 +5,7 @@
  * - 登入：src/lib/auth.ts（Google OAuth only，經 Supabase Auth）
  * - 使用紀錄：src/lib/sessionTracker.ts＋gis-platform migrations/472（不帶帳號、保留 90 天）
  * - AI 金鑰：src/lib/keyVault.ts（記憶體／sessionStorage／localStorage）
- * - 第三方：nginx.conf 主站 CSP（Report-Only）connect-src／img-src／frame-src，
+ * - 第三方：deploy/cloudflare/src/worker.js 的主站 CSP（Report-Only，CSP_MAIN_RO）connect-src／img-src／frame-src，
  *   以及直接向日本機關伺服器請求的圖層（src/data/jmaTypes.ts、src/countries/jp/useJpWaterLayers.ts）
  * - 刪除帳號：gis-platform `delete_my_account()` RPC
  *

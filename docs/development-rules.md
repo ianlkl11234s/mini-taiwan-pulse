@@ -152,7 +152,7 @@ useEffect(() => {
 | 18a | pulse-data `registry/<dataset>.yaml`（私有 repo） | 圖層 key 加進對應登記的 `consumers.pulse_layers`；真的沒有上游才加進 `registry/_no_upstream.yaml`（ADR-0024） | 🔒 `layerRegistryCoverage.test.ts`（owner-local：`npm run test:owner`，CI 不跑） |
 | 18b | pulse-data 入倉（AG-13） | **圖層上線即入倉**：登記條目要有 `warehouse` 區塊（`publish_package.py` 發包），統計層的 dataset 要進 `stats_observations`；真的只做展示（純視覺特效、連續 raster）才加進 `registry/_display_only.yaml` 並寫 `reason`＋`unlock`（解鎖條件）。既有未入倉層在 `registry/_warehouse_baseline.yaml`，**只減不增**，新層不可加進去 | 🔒 `layerRegistryCoverage.test.ts` AG-13 case（owner-local）＋ pulse-data `check_layer_coverage.py` (d)(e) |
 | 19 | `src/chat/tools/datasets.ts` | 選配：若是點狀＋有分類欄位的靜態 GeoJSON，想讓 BYOK 對話查詢，加進 `DATASET_WHITELIST` | ⚠️ 人工（非強制） |
-| 20 | `nginx.conf` + `scripts/deploy/upload-deploy-assets.sh` / `pull-deploy-assets.sh` | 僅 PMTiles／大型靜態檔層：nginx location 對應 + deploy 腳本清單加檔名 | ⚠️ 人工——PT-1 曾因漏此步，13 層全站 404 |
+| 20 | `deploy/cloudflare/src/worker.js` + `scripts/deploy/upload-deploy-assets.sh` / `pull-deploy-assets.sh` | 僅 PMTiles／大型靜態檔層：Worker 的 DATA_THEN_DIST／DATA_ONLY 目錄清單 + deploy 腳本清單加檔名 | ⚠️ 人工——PT-1 曾因漏此步，13 層全站 404 |
 
 **條件觸發（並非每層都要）**：#4（無多色分類可省）、#10（非預設開可省）、#12-15（無可 popup 屬性可省）、#19（不想開放對話查詢可省）、#20（非 PMTiles/純 Supabase 動態層可省）。
 

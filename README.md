@@ -275,7 +275,7 @@ mini-taiwan-pulse/
 
 `master` 有新 commit 時，[`.github/workflows/deploy-workers.yml`](.github/workflows/deploy-workers.yml) 會 build 並部署 Cloudflare Worker：**merge 進 `master` ＝ 直接上線**。網頁走 Workers 靜態資產，圖層大檔走 R2，`/api/*` 轉回 pulse-host（research-gateway、私有研究 sidecar）。路由、標頭與資產同步見 [`deploy/cloudflare/README.md`](deploy/cloudflare/README.md)。
 
-`nginx.conf` 是 Zeabur 時代的路由，目前只剩測試把它當標頭／快取／路由契約讀；2026-11 起 Dockerfile、`entrypoint.sh`、`docker-compose.yml` 已移除。
+Zeabur 時代的 `nginx.conf`、`.dockerignore`、Dockerfile、`entrypoint.sh`、`docker-compose.yml` 已全數移除（ZB-1，2026-12-17）；路由、標頭與快取政策以 `deploy/cloudflare/src/worker.js` 為準，契約測試在 `deploy/cloudflare/worker.test.mjs` 與 `src/map/__tests__/deployContract.test.ts`。
 
 ---
 
