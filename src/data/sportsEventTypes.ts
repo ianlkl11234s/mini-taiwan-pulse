@@ -32,14 +32,14 @@ export const SPORTS_EVENT_CATEGORIES = [
 ] as const;
 export const SPORTS_EVENT_CATEGORY_OTHER = "其他運動";
 
-/** 報名／舉辦狀態（資料快照當天的狀態）；最後一項「未知」同時收不在清單內的新值 */
+/** 報名／舉辦狀態（資料快照當天的狀態）；最後一項「狀態未知」同時收不在清單內的新值 */
 export const SPORTS_EVENT_STATUSES = [
   { value: "announced", label: "已公告", labelKey: "popup.sportsEvent.status.announced" },
   { value: "registration_open", label: "報名中", labelKey: "popup.sportsEvent.status.registration_open" },
   { value: "registration_closed", label: "報名截止", labelKey: "popup.sportsEvent.status.registration_closed" },
   { value: "ongoing", label: "進行中", labelKey: "popup.sportsEvent.status.ongoing" },
   { value: "finished", label: "已結束", labelKey: "popup.sportsEvent.status.finished" },
-  { value: "unknown", label: "未知", labelKey: "popup.sportsEvent.status.unknown" },
+  { value: "unknown", label: "狀態未知", labelKey: "popup.sportsEvent.status.unknown" },
 ] as const;
 export const SPORTS_EVENT_STATUS_OTHER = "unknown";
 
@@ -147,8 +147,7 @@ export function taipeiToday(now: Date = new Date()): string {
 
 // ── 路線高亮 ──
 export const SPORTS_ROUTE_FOCUS_NONE = "__none__";
-/** 高亮哪些路線：場館（venue_id，一館可對多條）或單一路線（activity_id）；都沒有＝不畫 */
-export function sportsRouteFocusFilter(focus: { venueId?: string | null; activityId?: string | null } | null): unknown[] {
-  if (focus?.activityId) return ["==", ["get", "activity_id"], focus.activityId];
-  return ["==", ["get", "venue_id"], focus?.venueId || SPORTS_ROUTE_FOCUS_NONE];
+/** 高亮點選場館的路線（venue_id，一館可對多條）；沒有點選場館＝不畫 */
+export function sportsRouteFocusFilter(venueId: string | null): unknown[] {
+  return ["==", ["get", "venue_id"], venueId || SPORTS_ROUTE_FOCUS_NONE];
 }

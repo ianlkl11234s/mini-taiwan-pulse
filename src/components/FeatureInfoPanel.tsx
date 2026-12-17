@@ -88,8 +88,6 @@ const FOOTER_SELF_MANAGED_LAYER_TYPES = new Set<string>([
   "roadExcavation",
   // 2026 選舉活動（站主限定）：RPC feature 只有逐場來源連結，panel 補圖層層級的來源說明並自掛 SourceFooter
   "electionEvents2026",
-  // 運動賽事場館／賽事路線：逐場原始頁面連結在清單內，panel 補圖層層級的來源說明並自掛 SourceFooter
-  "sportsEventVenue", "sportsEventRoute",
   "chatHighlight",
   // VPB-4：feature／tile 無來源欄，panel 補官方出處並自掛 SourceFooter（原本顯示「來源資訊待補」）
   "immigrationOffice", "pollutionPenalty", "youbikeFullness", "groundwater",
