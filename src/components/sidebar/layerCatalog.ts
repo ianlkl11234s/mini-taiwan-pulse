@@ -688,6 +688,31 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     "廢棄物",
     "基礎建設",
   ],
+  KH: [
+    // 柬埔寨（2026-12-18 第 0–7 波；title 沿用台灣主題中文短名，比照馬爾他）
+    "底圖",
+    "人口社經",
+    "交通",
+    "能源",
+    "水資源",
+    "海洋",
+    "災害",
+    "環境氣候",
+    "自然保育",
+    "農業",
+    "林業",
+    "房地產",
+    "工商登記",
+    "觀光",
+    "教育",
+    "醫療",
+    "宗教",
+    "文化",
+    "政治",
+    "原民與農村",
+    "基礎建設",
+    "都市分析",
+  ],
   DK: [
     // 丹麥（2026-12-05 第 0–11 波；title 沿用台灣主題中文短名，比照芬蘭）
     "底圖",
@@ -5247,6 +5272,220 @@ const THEME_CATALOG: ThemeDef[] = [
   },
 
   // ───────────────────────────────────────────────────────────────
+  // 🇰🇭 柬埔寨（2026-12-18 第 0–7 波，77 層；25 省、203 郡）
+  // ───────────────────────────────────────────────────────────────
+  {
+    title: "底圖",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "行政區界", layers: [fromManifest("khAdminBoundaries")] },
+      { title: "地名", layers: [fromManifest("khPlaceNames"), fromManifest("khPlacesOsm")] },
+      { title: "地形", layers: [fromManifest("khTerrainHillshade"), fromManifest("khTerrainRelief")] },
+    ],
+  },
+  {
+    title: "人口社經",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "人口分布", layers: [fromManifest("khPopulation"), fromManifest("khPopulationKontur")] },
+      { title: "貧困", layers: [fromManifest("khPovertyOdc")] },
+    ],
+  },
+  {
+    title: "交通",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "機場", layers: [fromManifest("khAirports")] },
+      { title: "橋梁", layers: [fromManifest("khBridgesOsm")] },
+      { title: "充電", layers: [fromManifest("khEvChargingOdc")] },
+      { title: "港埠", layers: [fromManifest("khHubsOsm")] },
+      { title: "鐵路", layers: [fromManifest("khRailwaysOdc"), fromManifest("khRailwaysOsm")] },
+      { title: "公路", layers: [fromManifest("khRoadFacilitiesOsm"), fromManifest("khRoadsOsm")] },
+      { title: "車站與碼頭", layers: [fromManifest("khStationsOsm")] },
+    ],
+  },
+  {
+    title: "能源",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "供電", layers: [fromManifest("khElectricityLicensesOdc")] },
+      { title: "燃料", layers: [fromManifest("khFuelOsm")] },
+      { title: "油氣", layers: [fromManifest("khOilGasBlocksOdc")] },
+      { title: "電網", layers: [fromManifest("khPowerOsm"), fromManifest("khSubstationsOdc"), fromManifest("khTransmissionLinesOdc")] },
+      { title: "電廠", layers: [fromManifest("khPowerPlantsOdc")] },
+    ],
+  },
+  {
+    title: "水資源",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "運河", layers: [fromManifest("khCanalsOdc")] },
+      { title: "堤防與水壩", layers: [fromManifest("khDamsLeveesOdc")] },
+      { title: "水系", layers: [fromManifest("khHydroOsm"), fromManifest("khRiversOdc")] },
+      { title: "觀測站", layers: [fromManifest("khRainfallStationsOdc")] },
+      { title: "水務設施", layers: [fromManifest("khWaterFacilitiesOsm")] },
+    ],
+  },
+  {
+    title: "海洋",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "漁業", layers: [fromManifest("khAquaculture2011"), fromManifest("khFisheriesAreasOdc"), fromManifest("khMarineFisheriesAreas")] },
+    ],
+  },
+  {
+    title: "災害",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "戰史紀錄", layers: [fromManifest("khBombing19651975")] },
+      { title: "未爆彈", layers: [fromManifest("khErwBaseline"), fromManifest("khErwCasualtiesKhet")] },
+      { title: "洪水", layers: [fromManifest("khFloodDisastersKhet"), fromManifest("khFloodExtentWfp")] },
+    ],
+  },
+  {
+    title: "環境氣候",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "空氣污染", layers: [fromManifest("khEmissionSourcesClimateTrace")] },
+      { title: "氣象站", layers: [fromManifest("khWeatherStationsIsd")] },
+    ],
+  },
+  {
+    title: "自然保育",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "保護區", layers: [fromManifest("khBiodiversityCorridorsOdc"), fromManifest("khProtectedAreasOdc")] },
+      { title: "物種紀錄", layers: [fromManifest("khIrrawaddyDolphinGbif")] },
+      { title: "濕地與紅樹林", layers: [fromManifest("khMangrovesOdc"), fromManifest("khWetlandsOdc"), fromManifest("khWetlandsOsm")] },
+    ],
+  },
+  {
+    title: "農業",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "農地", layers: [fromManifest("khCroplandOdc")] },
+      { title: "畜牧", layers: [fromManifest("khLivestock2011")] },
+      { title: "土壤", layers: [fromManifest("khSoilsOdc")] },
+      { title: "農林道路", layers: [fromManifest("khTracksOsm")] },
+      { title: "市場與設施", layers: [fromManifest("khMarketsOsm")] },
+    ],
+  },
+  {
+    title: "林業",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "社區林", layers: [fromManifest("khCommunityForestsOdc")] },
+    ],
+  },
+  {
+    title: "房地產",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "土地租讓", layers: [fromManifest("khEconomicLandConcessions"), fromManifest("khSocialLandConcessions")] },
+      { title: "土地登記", layers: [fromManifest("khLandRegistrationProgress")] },
+      { title: "地價", layers: [fromManifest("khLandPricesPp")] },
+    ],
+  },
+  {
+    title: "工商登記",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "金融與郵政", layers: [fromManifest("khPostBanksOsm")] },
+      { title: "工業", layers: [fromManifest("khFactoriesOsm"), fromManifest("khIndustrialZonesOsm"), fromManifest("khSpecialEconomicZones")] },
+      { title: "礦業", layers: [fromManifest("khMiningConcessions")] },
+    ],
+  },
+  {
+    title: "觀光",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "旅宿與餐飲", layers: [fromManifest("khStayEatOsm")] },
+      { title: "景點", layers: [fromManifest("khTourismOsm")] },
+    ],
+  },
+  {
+    title: "教育",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "學前教育", layers: [fromManifest("khPreschoolsOdc")] },
+      { title: "學校", layers: [fromManifest("khSchoolsOsm"), fromManifest("khSchoolsRoap")] },
+    ],
+  },
+  {
+    title: "醫療",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "醫療院所", layers: [fromManifest("khHealthOdc"), fromManifest("khHealthOsm")] },
+    ],
+  },
+  {
+    title: "宗教",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "宗教場所", layers: [fromManifest("khReligiousOsm")] },
+    ],
+  },
+  {
+    title: "文化",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "文化設施", layers: [fromManifest("khCultureOsm")] },
+      { title: "古蹟遺址", layers: [fromManifest("khHeritageOsm")] },
+    ],
+  },
+  {
+    title: "政治",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "選舉", layers: [fromManifest("khElection2023"), fromManifest("khPollingStationsPp")] },
+    ],
+  },
+  {
+    title: "原民與農村",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "原住民", layers: [fromManifest("khIndigenousKhet")] },
+    ],
+  },
+  {
+    title: "基礎建設",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "公共服務", layers: [fromManifest("khPostOffices")] },
+      { title: "通訊", layers: [fromManifest("khTelecomTowersOsm")] },
+    ],
+  },
+  {
+    title: "都市分析",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "土地使用", layers: [fromManifest("khLanduseOsm")] },
+    ],
+  },
+
+  // ───────────────────────────────────────────────────────────────
   // 🇩🇰 丹麥（2026-12-05 第 0–11 波，47 層；本土 5 region、98 kommune＋Christiansø，格陵蘭、法羅不含）
   // ───────────────────────────────────────────────────────────────
   {
@@ -6848,6 +7087,31 @@ const THEME_MACRO_GROUPS: Readonly<Record<ThemeScope, Readonly<Record<string, La
     "廢棄物": "environment",
     "基礎建設": "publicLife",
   },
+  KH: {
+    // 柬埔寨主題 title＝台灣主題中文短名，大分類同台灣對應主題（比照馬爾他）。
+    "底圖": "baseline",
+    "人口社經": "city",
+    "交通": "city",
+    "能源": "environment",
+    "水資源": "environment",
+    "海洋": "environment",
+    "災害": "safety",
+    "環境氣候": "environment",
+    "自然保育": "environment",
+    "農業": "environment",
+    "林業": "environment",
+    "房地產": "city",
+    "工商登記": "city",
+    "觀光": "publicLife",
+    "教育": "publicLife",
+    "醫療": "safety",
+    "宗教": "publicLife",
+    "文化": "publicLife",
+    "政治": "city",
+    "原民與農村": "publicLife",
+    "基礎建設": "publicLife",
+    "都市分析": "city",
+  },
   DK: {
     // 丹麥主題 title＝台灣主題中文短名，大分類同芬蘭（2026-12-05）。
     "底圖": "baseline",
@@ -7394,6 +7658,31 @@ const THEME_NAMES: Readonly<Record<ThemeScope, Readonly<Record<string, ThemeName
     "運動休閒": { zh: "運動休閒", sub: "Leisure" },
     "廢棄物": { zh: "廢棄物", sub: "Waste" },
     "基礎建設": { zh: "基礎建設", sub: "Infrastructure" },
+  },
+  KH: {
+    // 柬埔寨主題副標用英文（比照菲律賓、馬爾他）
+    "底圖": { zh: "底圖", sub: "Base Map" },
+    "人口社經": { zh: "人口社經", sub: "People" },
+    "交通": { zh: "交通", sub: "Transport" },
+    "能源": { zh: "能源", sub: "Energy" },
+    "水資源": { zh: "水資源", sub: "Water" },
+    "海洋": { zh: "海洋", sub: "Marine" },
+    "災害": { zh: "災害", sub: "Hazard" },
+    "環境氣候": { zh: "環境氣候", sub: "Environment" },
+    "自然保育": { zh: "自然保育", sub: "Conservation" },
+    "農業": { zh: "農業", sub: "Agriculture" },
+    "林業": { zh: "林業", sub: "Forestry" },
+    "房地產": { zh: "房地產", sub: "Real Estate" },
+    "工商登記": { zh: "工商登記", sub: "Business Registry" },
+    "觀光": { zh: "觀光", sub: "Tourism" },
+    "教育": { zh: "教育", sub: "Education" },
+    "醫療": { zh: "醫療", sub: "Medical" },
+    "宗教": { zh: "宗教", sub: "Religion" },
+    "文化": { zh: "文化", sub: "Culture" },
+    "政治": { zh: "政治", sub: "Politics" },
+    "原民與農村": { zh: "原民與農村", sub: "Indigenous & Rural" },
+    "基礎建設": { zh: "基礎建設", sub: "Infrastructure" },
+    "都市分析": { zh: "都市分析", sub: "Urban Analysis" },
   },
   DK: {
     // 丹麥主題副標用丹麥文（比照芬蘭用芬蘭文）

@@ -47,4 +47,6 @@ export const COUNTRY_HIGHLIGHTS: Readonly<Partial<Record<CountryCode, readonly C
   NL: [{ key: "nlPrimaryDikes" }, { key: "nlPumpingStations", camera: at(4.71, 52.8, 8.5) }, { key: "nlCyclingNetwork", camera: at(4.5, 51.9, 8.5) }],
   // 州油氣井：us_state_wells 檔頭 center（加州）、z6 起
   US: [{ key: "usStateWells", camera: at(-119.75, 35.5, 6.5) }, { key: "usOilGas" }, { key: "usRenewables" }],
+  // 轟炸紀錄、土地租讓、經濟特區：全國可見（轟炸為熱區、其餘外框與點 z4 起）
+  KH: [{ key: "khBombing19651975" }, { key: "khEconomicLandConcessions" }, { key: "khSpecialEconomicZones" }],
 };

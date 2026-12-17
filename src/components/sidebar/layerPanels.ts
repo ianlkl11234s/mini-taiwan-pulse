@@ -202,6 +202,10 @@ export const DENMARK_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(DENMARK
 export const MALTA_THEMES = withoutStatisticsLayers(scopeThemes("MT"));
 /** 馬爾他：沿用全站大分類。 */
 export const MALTA_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(MALTA_THEMES);
+/** 柬埔寨（2026-12-18 第 0–7 波，25 省、203 郡）：統計不涵蓋。 */
+export const CAMBODIA_THEMES = withoutStatisticsLayers(scopeThemes("KH"));
+/** 柬埔寨：沿用全站大分類。 */
+export const CAMBODIA_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(CAMBODIA_THEMES);
 /** 中國：沿用全站大分類。 */
 export const CHINA_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(CHINA_THEMES);
 export const PUERTO_RICO_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(PUERTO_RICO_THEMES);
@@ -236,6 +240,7 @@ const COUNTRY_LAYER_THEMES: Record<CountryCode, { themes: ThemeDef[]; macroGroup
   FI: { themes: FINLAND_THEMES, macroGroups: FINLAND_MACRO_GROUPS },
   DK: { themes: DENMARK_THEMES, macroGroups: DENMARK_MACRO_GROUPS },
   MT: { themes: MALTA_THEMES, macroGroups: MALTA_MACRO_GROUPS },
+  KH: { themes: CAMBODIA_THEMES, macroGroups: CAMBODIA_MACRO_GROUPS },
   CN: { themes: CHINA_THEMES, macroGroups: CHINA_MACRO_GROUPS },
   PR: { themes: PUERTO_RICO_THEMES, macroGroups: PUERTO_RICO_MACRO_GROUPS },
   GU: { themes: GUAM_THEMES, macroGroups: GUAM_MACRO_GROUPS },
