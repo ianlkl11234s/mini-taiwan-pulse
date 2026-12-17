@@ -15,7 +15,9 @@ const RULES: readonly (readonly [string, RegExp])[] = [
   ["程式路徑", /\b(?:pipelines|scripts|src|docs|public|output)\/|taipei-gis-analytics|\banalytics\b/],
   ["縮放級數", /PMTiles|\bz\d{1,2}\s*(?:[–\-~～]\s*z?\d{1,2}|起|以上|以下|\+)|\b(?:min|max)zoom\b/i],
   ["程式術語", /\b(?:bbox|GeoJSON|RPC|SQL|EPSG|tippecanoe|ogr2ogr|centroid|dissolve|buffer|fallback|null|true|false)\b/],
-  ["流程箭頭", /→|->|=>/],
+  // 數字或地名之間的「→」（2024 年 77 → 2025 年 124、台西→臺西）讀者看得懂；
+  // 擋的是貼著英文的流程箭頭（GeoJSON → PMTiles）與 ASCII 箭頭
+  ["流程箭頭", /[A-Za-z][^→\s]{0,3}\s*→|→\s*[A-Za-z]|->|=>/],
   ["欄位運算式", /\b[A-Za-z_][A-Za-z0-9_]*\s*(?:==|!=|>=|<=|=)\s*["'A-Za-z0-9]/],
   ["整句英文", /(?:\b[A-Za-z]{2,}\b[ ,;:]+){6,}/],
 ];

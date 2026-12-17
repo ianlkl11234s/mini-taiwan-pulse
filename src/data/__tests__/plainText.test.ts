@@ -6,7 +6,7 @@
  *
  * 技術版 `upstream.processing` 不受限：搜尋、MCP、capability-audit 讀它。
  * 不在圖層清單的 orphan（section === null）讀者看不到，不檢查。
- * 判準見 `src/data/plainTextGuard.ts`；還沒改完的列在 PENDING，改好就要移出（測試會擋）。
+ * 判準見 `src/data/plainTextGuard.ts`；統計說明的欄位名與檔名在 humanizeStatisticsText 顯示前換掉。
  */
 import { describe, expect, it } from "vitest";
 import { LAYER_MANIFEST } from "../layerManifest";
@@ -18,142 +18,12 @@ import { technicalTerms } from "../plainTextGuard";
 
 await loadAllPacks();
 
-/** 尚待改寫（只減不增）。 */
-const PENDING_DESCRIPTION = new Set<string>([
-  "statsCrimeCarTheftCasesCounty",
-  "statsCrimeCarTheftCasesTownship",
-  "statsCrimeCarTheftPer100kCounty",
-  "statsCrimeCarTheftPer100kTownship",
-  "statsCrimeDrugCasesCounty",
-  "statsCrimeDrugCasesTownship",
-  "statsCrimeDrugPer100kCounty",
-  "statsCrimeDrugPer100kTownship",
-  "statsCrimeMotorcycleTheftCasesTownship",
-  "statsCrimeMotorcycleTheftPer100kTownship",
-  "statsCrimeRobberyCasesCounty",
-  "statsCrimeRobberyCasesTownship",
-  "statsCrimeRobberyPer100kCounty",
-  "statsCrimeRobberyPer100kTownship",
-  "statsCrimeSexualAssaultCasesCounty",
-  "statsCrimeSexualAssaultCasesTownship",
-  "statsCrimeSexualAssaultPer100kCounty",
-  "statsCrimeSexualAssaultPer100kTownship",
-  "statsCrimeSnatchingCasesCounty",
-  "statsCrimeSnatchingCasesTownship",
-  "statsCrimeSnatchingPer100kCounty",
-  "statsCrimeSnatchingPer100kTownship",
-  "statsCultureStreetPerformersCounty",
-  "statsCultureStreetPerformersTown",
-  "statsDebitMerchantAddresses",
-  "statsDebitMerchants",
-  "statsDebitMerchantsExclBulk",
-  "statsDebitMerchantsPer10k",
-  "statsDemographicsCountyAgingIndex",
-  "statsDemographicsCountyCrudeBirthRate",
-  "statsDemographicsCountyCrudeDeathRate",
-  "statsDemographicsCountyCrudeDivorceRate",
-  "statsDemographicsCountyCrudeMarriageRate",
-  "statsDemographicsCountyForeignOriginShare",
-  "statsDemographicsCountyHouseholdSize",
-  "statsDemographicsCountyIndigenousShare",
-  "statsDemographicsCountyMedianAge",
-  "statsDemographicsCountyNaturalIncreaseRate",
-  "statsDemographicsCountyNetMigrationRate",
-  "statsDemographicsCountyPopulationDensity",
-  "statsDemographicsTownshipAgingIndex",
-  "statsDemographicsTownshipCrudeBirthRate",
-  "statsDemographicsTownshipCrudeDeathRate",
-  "statsDemographicsTownshipCrudeDivorceRate",
-  "statsDemographicsTownshipCrudeMarriageRate",
-  "statsDemographicsTownshipForeignOriginShare",
-  "statsDemographicsTownshipHouseholdSize",
-  "statsDemographicsTownshipIndigenousShare",
-  "statsDemographicsTownshipMedianAge",
-  "statsDemographicsTownshipNaturalIncreaseRate",
-  "statsDemographicsTownshipNetMigrationRate",
-  "statsDemographicsTownshipPopulationDensity",
-  "statsDemographicsVillageAgingIndex",
-  "statsDemographicsVillageHouseholdSize",
-  "statsDemographicsVillageIndigenousShare",
-  "statsDemographicsVillageMedianAge",
-  "statsDemographicsVillagePopulationDensity",
-  "statsEducationCountyClassCount",
-  "statsEducationCountyInstitutionCount",
-  "statsEducationCountySmallSchoolCount",
-  "statsEducationCountySmallSchoolSharePct",
-  "statsEducationCountyStaffCount",
-  "statsEducationCountyStudentCount",
-  "statsEducationCountyStudentTeacherRatio",
-  "statsEducationCountyStudentYearChange",
-  "statsEducationCountyStudentYearChangePct",
-  "statsEducationCountyStudentsPerClass",
-  "statsEducationCountyTeacherCount",
-  "statsFinanceEstablishments",
-  "statsFinanceEstablishmentsPer10k",
-  "statsFinanceUnderserved",
-  "statsFinanceUnderservedInstitutions",
-  "statsFinancialBranches",
-  "statsFinancialBranchesPer10k",
-  "statsGbHousePrice",
-  "statsGbHousePriceChange",
-  "statsGbPrivateRent",
-  "statsGbPrivateRentChange",
-  "statsIeAgeOldShareEd",
-  "statsIeAgeOldShareLa",
-  "statsIeAgeWorkingShareEd",
-  "statsIeAgeWorkingShareLa",
-  "statsIeAgeYoungShareEd",
-  "statsIeAgeYoungShareLa",
-  "statsIeDegreeShareEd",
-  "statsIeDegreeShareLa",
-  "statsIeEmploymentRateEd",
-  "statsIeEmploymentRateLa",
-  "statsIeOwnerOccupiedEd",
-  "statsIeOwnerOccupiedLa",
-  "statsIeParticipationRateEd",
-  "statsIeParticipationRateLa",
-  "statsIePrivateRentedEd",
-  "statsIePrivateRentedLa",
-  "statsIeSocialRentedEd",
-  "statsIeSocialRentedLa",
-  "statsIeUnemploymentRateEd",
-  "statsIeUnemploymentRateLa",
-  "statsIncomeTaxMean",
-  "statsIncomeTaxMedian",
-  "statsIncomeTaxQ1",
-  "statsIncomeTaxQ3",
-  "statsIncomeTaxTotal",
-  "statsIncomeTaxUnits",
-  "statsLandslideAreaCounty",
-  "statsLandslideCountCounty",
-  "statsLivestockFarmCountTownship",
-  "statsLivestockHeadCountTownship",
-  "statsOpenDataCoordDatasets",
-  "statsOpenDataCoordShare",
-  "statsOpenDataDatasets",
-  "statsOpenDataSpatialShare",
-  "statsOpenDataThemesWithCoords",
-  "statsSlopeWorksCostCounty",
-  "statsSwcDisasterLossCounty",
-  "statsTaisugarAnnouncedArea",
-  "statsTaisugarAnnouncedListings",
-  "statsTaisugarAnnouncedParcels",
-  "statsTaisugarRentableArea",
-  "statsTaisugarRentableParcels",
-  "statsTelecomFraudCasesTownship",
-  "statsTelecomFraudPer100kTownship",
-]);
-const PENDING_PROCESSING_TEXT = new Set<string>([]);
-
 const zh = { active: "zh-TW" as const, lookup: () => null };
 const visible = Object.entries(LAYER_MANIFEST as Record<string, { section: unknown; description?: string }>)
   .filter(([, e]) => e.section !== null);
 
-function check(problems: Map<string, string[]>, pending: Set<string>) {
-  const unexpected = [...problems].filter(([key]) => !pending.has(key)).map(([key, hits]) => `${key}：${hits.join("、")}`);
-  const fixed = [...pending].filter((key) => !problems.has(key));
-  expect(unexpected, "讀者看得到的說明含技術字眼").toEqual([]);
-  expect(fixed, "已改好，請從 PENDING 移除").toEqual([]);
+function check(problems: Map<string, string[]>) {
+  expect([...problems].map(([key, hits]) => `${key}：${hits.join("、")}`), "讀者看得到的說明含技術字眼").toEqual([]);
 }
 
 describe("讀者看得到的圖層說明是白話", () => {
@@ -163,7 +33,7 @@ describe("讀者看得到的圖層說明是白話", () => {
       const hits = technicalTerms(humanizeStatisticsText(e.description ?? ""));
       if (hits.length) problems.set(key, hits);
     }
-    check(problems, PENDING_DESCRIPTION);
+    check(problems);
   });
 
   it("派生分析區塊顯示的 processingText 必填且不含技術字眼", () => {
@@ -178,6 +48,23 @@ describe("讀者看得到的圖層說明是白話", () => {
       const hits = technicalTerms(resolveSourceText(ref.processingText, zh));
       if (hits.length) problems.set(key, hits);
     }
-    check(problems, PENDING_PROCESSING_TEXT);
+    check(problems);
   });
+});
+
+describe("technicalTerms 判準", () => {
+  it.each([
+    "NTAD National Transit Map Stops（bbox）→ mode 依 GTFS stop_type；PMTiles stops z7–14",
+    "依 port_class 分級上色",
+    "見 forestReserveTypes.ts",
+    "OSM railway=station／halt",
+    "與 facPrimary 互補",
+  ])("擋下「%s」", (text) => expect(technicalTerms(text)).not.toEqual([]));
+  it.each([
+    "全國件數 2024 年 77 → 2025 年 124，原因未查明",
+    "台西→臺西已正規化",
+    "Allen Coral Atlas 快照；© Allen Coral Atlas Partnership and Arizona State University，僅限非商業研究。",
+    "OpenStreetMap 校地面 49,456 個（放大後顯示）",
+    "架空電力線（330、110、35 kV）",
+  ])("放行「%s」", (text) => expect(technicalTerms(text)).toEqual([]));
 });

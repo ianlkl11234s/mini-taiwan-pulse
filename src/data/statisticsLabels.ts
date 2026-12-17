@@ -230,9 +230,35 @@ function warnMissingDisclosure(zh: string, locale: string): void {
   console.warn(`[i18n] enum.statDisclosure 缺 ${locale} 譯文，退回中文：${zh.slice(0, 40)}…`);
 }
 
-/** 說明文字裡夾帶的邊界代碼換成中文描述（其餘文字不動）。 */
+/**
+ * 統計說明（配方 disclosure，正本隨 analytics release 產生）裡夾帶的欄位名、檔名與英文工程句，
+ * 顯示前換成白話。原句仍是 en／ja 譯文的 key，所以只在顯示時換，不改配方（spec §6.3）。
+ */
+const PLAIN_REPLACEMENTS: readonly (readonly [RegExp, string])[] = [
+  [/\s*display geometry is (.+?) local reference; source has no native geometry id\./g, "（地圖以$1為參考邊界，來源本身沒有圖形）"],
+  [/幼兒園 legacy\/current schema 分開選擇，不跨 schema 計算年增減/g, "幼兒園新舊兩種統計表分開選擇，不跨表計算年增減"],
+  [/`\*` 為 suppressed；`-` 為 not_reported/g, "「*」為來源隱匿、「-」為未回報"],
+  [/為 not_applicable/g, "不計算（不適用）"],
+  [/值為 null/g, "不給值"],
+  [/(即|為|標) missing/g, "$1缺值"],
+  [/reference boundary 在 EPSG:3826 的平面面積/g, "參考邊界的平面面積"],
+  [/（household_registration_population population_total）/g, ""],
+  [/取自 household_registration_population（ODRP014）/g, "取自內政部戶籍人口統計"],
+  [/取自 household_registration_population/g, "取自內政部戶籍人口統計"],
+  [/category 為(.+?)、subCategory 為/g, "分類為$1、子分類為"],
+  [/SHP／KML／GeoJSON／WMS 等圖資格式/g, "各種圖資格式"],
+  [/，https?:\/\/[^）\s]+）/g, "）"],
+  [/[，、]\s*[\w-]+\.csv(?=[，）])/g, ""],
+  [/取 Average-prices-(\d{4})-(\d{2})\.csv/g, "取 $1-$2 平均房價表"],
+  [/ONS 的 (Price Index of Private Rents, UK: monthly price statistics)/g, "ONS 的「$1」"],
+  [/表 (T\d+)_(\d+)/g, "表 $1.$2"],
+  [/與 (T\d+)_(\d+)/g, "與 $1.$2"],
+];
+
+/** 說明文字裡夾帶的邊界代碼換成中文描述，欄位名與檔名換成白話（其餘文字不動）。 */
 export function humanizeStatisticsText(text: string, i18n?: I18nContext): string;
 export function humanizeStatisticsText(text: string | undefined, i18n?: I18nContext): string | undefined;
 export function humanizeStatisticsText(text: string | undefined, i18n?: I18nContext): string | undefined {
-  return text?.replace(BOUNDARY_CODE, (code) => BOUNDARY_VERSION_LABELS[code] ? boundaryVersionLabel(code, i18n) : code);
+  const humanized = text?.replace(BOUNDARY_CODE, (code) => BOUNDARY_VERSION_LABELS[code] ? boundaryVersionLabel(code, i18n) : code);
+  return humanized === undefined ? undefined : PLAIN_REPLACEMENTS.reduce((acc, [re, to]) => acc.replace(re, to), humanized);
 }
