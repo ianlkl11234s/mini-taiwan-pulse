@@ -98,6 +98,11 @@
   height: 8px;
   border-radius: var(--radius-sm);
 }
+/* 未確認的海外領地（GLOBE-6）：地圖上是虛線外框、不上色，圖例同款 */
+.globe-ov-bar__swatch--dashed {
+  box-sizing: border-box;
+  border: 1px dashed;
+}
 .globe-ov-bar__unit {
   color: var(--text-muted);
 }

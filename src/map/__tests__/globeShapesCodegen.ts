@@ -4,9 +4,12 @@
  * 來源：npm `world-atlas` 2.x 的 countries-50m.json（Natural Earth 1:50m admin-0，公有領域）。
  * 只取 `COUNTRIES` 清單裡的國家；座標四捨五入到 `PRECISION` 位小數、去掉重複點與退化的環，
  * 地球總覽只在縮放 < 3 出現（1px 約 40km 以上），這個精度看不出差別。
- * 國界照 Natural Earth 現行畫法（台灣、中國大陸、波多黎各、關島各自一個面；海外領地跟著母國面，例：法屬圭亞那）。
+ * 國界照 Natural Earth 現行畫法（台灣、中國大陸、波多黎各、關島各自一個面）。海外領地（`globeTerritories.ts` 的表：
+ * 阿拉斯加、夏威夷、法國海外省、荷屬加勒比、斯瓦巴、揚馬延）從母國的面切出來，另成一個帶 `territory` 的 feature，
+ * 上色時依領地自己的資料涵蓋判斷（GLOBE-6）。
  */
 import type { CountryCode } from "../../constants/countries.generated";
+import { territoryForPolygon } from "../../constants/globeTerritories";
 
 export const GLOBE_SHAPES_PATH = "src/map/globeCountryShapes.generated.json";
 export const WORLD_ATLAS_FILE = "world-atlas/countries-50m.json";
@@ -54,7 +57,8 @@ export interface Topology {
 
 export interface GlobeShapeFeature {
   type: "Feature";
-  properties: { code: CountryCode };
+  /** `territory`：海外領地 id（`globeTerritories.ts`）；本土沒有這個屬性 */
+  properties: { code: CountryCode; territory?: string };
   geometry: { type: "MultiPolygon"; coordinates: number[][][][] };
 }
 export interface GlobeShapesFile {
@@ -137,7 +141,17 @@ export function buildGlobeShapes(topology: Topology, codes: readonly CountryCode
     const polygons = countryPolygons(topology, NATURAL_EARTH_IDS[code]);
     if (!polygons) throw new Error(`world-atlas 找不到 ${code}（Natural Earth id ${NATURAL_EARTH_IDS[code]}）`);
     if (polygons.length === 0) throw new Error(`${code} 簡化後沒有任何面，請提高 PRECISION`);
-    features.push({ type: "Feature", properties: { code }, geometry: { type: "MultiPolygon", coordinates: polygons } });
+    // 海外領地切成各自的 feature（本土在前，領地依多邊形出現順序）
+    const parts = new Map<string, number[][][][]>([["", []]]);
+    for (const polygon of polygons) {
+      const id = territoryForPolygon(code, polygon[0]!)?.id ?? "";
+      if (!parts.has(id)) parts.set(id, []);
+      parts.get(id)!.push(polygon);
+    }
+    for (const [id, coordinates] of [...parts].sort(([a], [b]) => (a === "" ? -1 : b === "" ? 1 : 0))) {
+      if (coordinates.length === 0) continue;
+      features.push({ type: "Feature", properties: id ? { code, territory: id } : { code }, geometry: { type: "MultiPolygon", coordinates } });
+    }
   }
   return {
     _generated: `自動產生，請勿手改：npx vite-node scripts/countries/gen-globe-shapes.ts（來源 ${WORLD_ATLAS_FILE}，Natural Earth 公有領域；精度 ${PRECISION} 位小數）`,

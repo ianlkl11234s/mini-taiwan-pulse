@@ -428,6 +428,8 @@ export type GeneratedStaticKey =
   | "globe.toggleHint"
   | "globe.toggleRow"
   | "globe.unpin"
+  | "globe.unverified"
+  | "globe.unverifiedTitle"
   | "globe.viewLayers"
   | "globe.withData"
   | "intel.card.confidence"

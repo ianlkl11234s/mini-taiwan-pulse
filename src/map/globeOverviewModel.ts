@@ -151,6 +151,15 @@ export function edgeFlyZoom(currentZoom: number): number {
   return Math.min(currentZoom, GLOBE_OVERVIEW_MAX_ZOOM - 0.2);
 }
 
+/**
+ * 手機點卡片底部國家 chip 轉過去時的 `flyTo` offset（px）：國家中心往上偏卡片高度的一半，落在卡片上方而不是被卡片蓋住（GLOBE-5）。
+ * 卡片量不到高度（0 或非數字）時不偏移。
+ */
+export function mobileCardFlyOffset(cardHeight: number): [number, number] | undefined {
+  if (!(cardHeight > 0)) return undefined;
+  return [0, -Math.round(cardHeight / 2)];
+}
+
 /** 標籤避讓（第三輪）：一個標籤在螢幕上的矩形（左上角＋寬高，px）與圖層數。 */
 export interface GlobeLabelBox {
   code: CountryCode;
