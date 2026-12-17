@@ -1,4 +1,7 @@
 {
+  "layer.luTransitStops": "Public Transport Stops",
+  "layer.luRailways": "Railways & Stations",
+  "layer.luAirports": "Airports & Helipads",
   "layer.luTransitRoutes": "Public Transport Routes",
   "layer.luCycleNetwork": "National Cycle Paths",
   "layer.luRoadClasses": "State Road Classes",

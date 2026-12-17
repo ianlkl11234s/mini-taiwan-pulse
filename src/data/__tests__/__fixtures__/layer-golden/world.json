@@ -2126,6 +2126,10 @@
           {
             "label": "跟隨時間軸",
             "value": "timeline"
+          },
+          {
+            "label": "每月回看",
+            "value": "monthly"
           }
         ],
         "type": "select",

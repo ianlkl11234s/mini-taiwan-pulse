@@ -103,6 +103,10 @@ import { RIVER_RPI_FILTER_OPTIONS, RIVER_RPI_SEGMENT_MODES, WATER_QUALITY_STATIO
 import { TRANSPORT_HUB_DISPLAY_MODES } from "./transportHubTypes";
 import { CARRIER_KINDS, MATCH_STATUSES } from "./networkStructuresTypes";
 import { GLOBAL_EVENT_CATEGORIES, GLOBAL_EVENT_SEVERITIES } from "./globalEventsTypes";
+import { globalEventMonthOptions } from "./globalEventMonths";
+
+/** 每月回看可選的月份（模組載入當下的台北當月為止） */
+const GLOBAL_EVENT_MONTH_OPTIONS = globalEventMonthOptions(Date.now());
 import { FLOOD_SCENARIOS, FLOOD_SCENARIO_DEFAULT, floodScenarioLabel } from "./floodScenarios";
 import { REP_POINT_LAYERS, repPointDense } from "./repPointLayers";
 import {
@@ -2203,8 +2207,14 @@ const STATIC_LAYER_PARAMS_SPEC = {
       out: "globalEventsDays", encodeNumeric: true,
     },
     { kind: "select", name: "globalEventsView", label: "時間範圍", default: "recent7d", options: [
-      { label: "最近範圍", value: "recent7d" }, { label: "跟隨時間軸", value: "timeline" },
-    ], out: "globalEventsViewIdx", encode: ["recent7d", "timeline"] },
+      { label: "最近範圍", value: "recent7d" }, { label: "跟隨時間軸", value: "timeline" }, { label: "每月回看", value: "monthly" },
+    ], out: "globalEventsViewIdx", encode: ["recent7d", "timeline", "monthly"] },
+    // GNEWS-6（站主 11-30 選甲）：選「每月回看」才出現；讀 static-rpc 月檔，選項到台北時間的當月（缺檔顯示「該月尚無資料」）
+    {
+      kind: "select", category: "data", name: "globalEventsMonth", label: "回看月份", default: GLOBAL_EVENT_MONTH_OPTIONS[GLOBAL_EVENT_MONTH_OPTIONS.length - 1]!,
+      options: GLOBAL_EVENT_MONTH_OPTIONS.map((month) => ({ label: month, value: month })),
+      showWhen: { param: "globalEventsView", equals: "monthly" }, out: null,
+    },
     { kind: "toggle", name: "globalEventsRelations", label: "關聯線（非移動或因果）", default: true },
     { kind: "toggle", name: "globalEventsIncludeAI", label: "包含 AI 初判／待判斷", default: true },
     { kind: "toggle", name: "globalEventsTaiwanOnly", label: "僅顯示臺灣相關（直接／間接）", default: false },

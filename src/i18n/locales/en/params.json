@@ -402,6 +402,8 @@
   "param.過去": "Past",
   "param.1 天": "1 day",
   "param.時間範圍": "Time range",
+  "param.每月回看": "Monthly lookback",
+  "param.回看月份": "Month",
   "param.最近範圍": "Recent range",
   "param.跟隨時間軸": "Follow timeline",
   "param.關聯線（非移動或因果）": "Related-event links (not movement or cause)",

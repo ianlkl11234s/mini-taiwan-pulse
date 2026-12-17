@@ -246,6 +246,8 @@
   "mobileSheet.expand": "Expand layers and search",
   "globe.withData": "{count} countries with data",
   "globe.layersUnit": "layers",
+  "globe.unverified": "Territory unverified",
+  "globe.unverifiedTitle": "Dashed outline: whether this overseas territory has data is not yet verified",
   "globe.cardAria": "{country} overview",
   "globe.cardSummary": "{layers} layers · {themes} themes",
   "globe.highlights": "Highlights",

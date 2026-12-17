@@ -15,7 +15,7 @@ import { Check, MapPinned, X } from 'lucide-react';
 import { loadRegionalStatistics, type StatisticsRecipe } from '../../data/regionalStatisticsLoader';
 import { isStatisticsRenderLayer, statisticsBaseKey, statisticsRenderRecipe, type StatisticsRenderKey } from '../../data/regionalStatisticsRecipes';
 import {
-  categoryLabelOf, compareArrangement, defaultComparison, periodNote, isUncoveredStatus, smallMultipleFill, smallMultiplesPlan, toggleComparison, SMALL_MULTIPLES_MAX,
+  categoryLabelOf, compareArrangement, townNameWithCounty, defaultComparison, periodNote, isUncoveredStatus, smallMultipleFill, smallMultiplesPlan, toggleComparison, SMALL_MULTIPLES_MAX,
   type PeriodPhrase, type SmallMultiplesPlan,
 } from '../../data/statisticsSmallMultiples';
 import type { PreparedBoundary, PreparedShape } from '../../map/smallMultiplesGeometry';
@@ -53,6 +53,8 @@ const MAP_GAP = 12;
 /** 每張大圖上方標題列（26）＋間距（2×4）＋下方數值列（約 38）的高度。 */
 const MAP_CHROME = 26 + 8 + 38;
 const MOBILE_QUERY = '(max-width: 640px)';
+/** 視窗高度上限（與 CSS `.sm-dialog` 的 max-height 同值） */
+const DIALOG_MAX_VH = 0.92;
 /** 開啟按鈕的標記（關窗時按鈕可能因主地圖切期別而重繪，用它找回來還焦點）。 */
 export const SMALL_MULTIPLES_OPENER_ATTR = 'data-small-multiples-open';
 
@@ -261,7 +263,7 @@ function SmallMultiplesDialog({ layerKey, isDark }: { layerKey: StatisticsRender
   const level = plan?.level ?? 'county';
   const firstReady = selected.map(index => tiles[index]).find((tile): tile is ReadyTile => tile?.status === 'ready');
   const prepared = firstReady ? preparedBoundary(firstReady.features, level, firstReady.boundaryVersion, BIG_BASE_WIDTH) : null;
-  const undrawnNames = prepared?.undrawnCodes.map(code => String(firstReady!.features.find(f => f.properties?.area_code === code)?.properties?.area_name ?? code)) ?? [];
+  const undrawnNames = prepared?.undrawnCodes.map(code => String(townNameWithCounty(firstReady!.features.find(f => f.properties?.area_code === code)?.properties?.area_name, code, level) ?? code)) ?? [];
   const anySuppressed = tiles.some(tile => tile.status === 'ready' && tile.features.some(f => f.properties?.status === 'suppressed'));
   const sentence = periodSentence(periods, i18n);
 
@@ -404,11 +406,22 @@ function CompareMaps(props: CompareMapsProps) {
   useEffect(() => {
     const node = areaRef.current;
     if (!node) return;
-    const update = () => setSize({ width: node.clientWidth, height: node.clientHeight, mobile: window.matchMedia(MOBILE_QUERY).matches });
+    const dialog = node.closest<HTMLElement>('.sm-dialog');
+    const update = () => {
+      const mobile = window.matchMedia(MOBILE_QUERY).matches;
+      // 桌機：視窗高度跟著內容走（上限 92vh），所以大圖可用高度＝92vh 扣掉視窗內「大圖以外」的部分；
+      // 不能直接量大圖區，否則大圖縮小→視窗縮小→大圖區縮小會互相追著跑
+      const height = !mobile && dialog
+        ? Math.max(0, Math.floor(window.innerHeight * DIALOG_MAX_VH) - (dialog.offsetHeight - node.offsetHeight))
+        : node.clientHeight;
+      setSize(prev => prev.width === node.clientWidth && prev.height === height && prev.mobile === mobile ? prev : { width: node.clientWidth, height, mobile });
+    };
     update();
     const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(update);
     observer?.observe(node);
-    return () => observer?.disconnect();
+    if (dialog) observer?.observe(dialog);
+    window.addEventListener('resize', update);
+    return () => { observer?.disconnect(); window.removeEventListener('resize', update); };
   }, []);
   // 滑鼠指到的區（暫時）與點一下固定的區（觸控、再點取消）；指到優先
   const [hoverCode, setHoverCode] = useState<string | null>(null);
@@ -421,12 +434,17 @@ function CompareMaps(props: CompareMapsProps) {
   const { cols, mapWidth } = size.mobile
     ? { cols: 1, mapWidth: size.width }
     : compareArrangement(selected.length, size.width, size.height, aspect, MAP_CHROME, MAP_GAP);
+  // 桌機：大圖區高度剛好等於排好的圖（寬度先到頂時不留上下空白，視窗跟著縮短）
+  const rowCount = Math.ceil(selected.length / Math.max(cols, 1));
+  const fitHeight = !size.mobile && selected.length > 0 && mapWidth > 0
+    ? rowCount * (Math.round(mapWidth * aspect) + MAP_CHROME) + MAP_GAP * (rowCount - 1)
+    : undefined;
   const baselineIndex = selected[0];
   const baselineTile = readyOf(baselineIndex);
   const baselineProps = activeCode && baselineTile ? baselineTile.features.find(f => f.properties?.area_code === activeCode)?.properties ?? null : null;
 
   return (
-    <div className="sm-area" ref={areaRef} onMouseLeave={() => setHoverCode(null)}>
+    <div className="sm-area" ref={areaRef} style={fitHeight === undefined ? undefined : { height: fitHeight }} onMouseLeave={() => setHoverCode(null)}>
       {selected.length === 0 ? (
         <div className="sm-empty">{t('smallMultiples.empty', { max: SMALL_MULTIPLES_MAX })}</div>
       ) : mapWidth > 0 && (
@@ -494,7 +512,7 @@ function valueState(props: GeoJSON.GeoJsonProperties | undefined, recipe: Render
   return { kind: 'value', value: Number(props?.value) };
 }
 
-function BigMap({ index, period, state, prepared, mapWidth, aspect, activeCode, pinned, onHover, onPin, recipe, opacity, isDark, legend, referenceBoundary, fullLabel, onSwitch, onRetry, baseline }: BigMapProps) {
+function BigMap({ level, index, period, state, prepared, mapWidth, aspect, activeCode, pinned, onHover, onPin, recipe, opacity, isDark, legend, referenceBoundary, fullLabel, onSwitch, onRetry, baseline }: BigMapProps) {
   const i18n = useLocale();
   const { t } = i18n;
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -569,8 +587,9 @@ function BigMap({ index, period, state, prepared, mapWidth, aspect, activeCode, 
   if (activeCode && features) {
     const props = features.find(f => f.properties?.area_code === activeCode)?.properties;
     const format = props?.format as { locale?: string; maximumFractionDigits?: number } | undefined;
-    // 參考邊界只有區名（沒有縣市欄）；外文介面依代碼翻譯（`placeName`）
-    const name = props?.area_name == null ? activeCode : placeName(String(props.area_name), i18n, activeCode);
+    // 參考邊界只有區名（沒有縣市欄）→ 鄉鎮層用代表點對照補縣市（`townNameWithCounty`）；外文介面再翻譯（`placeName`）
+    const zhName = townNameWithCounty(props?.area_name, activeCode, level);
+    const name = zhName == null ? activeCode : placeName(String(zhName), i18n, level === 'township' ? null : activeCode);
     const value = valueState(props, recipe, legend);
     const statusText = (kind: ValueState['kind']) => t(kind === 'suppressed' ? 'smallMultiples.valueSuppressed' : kind === 'notApplicable' ? 'smallMultiples.valueNotApplicable' : 'smallMultiples.valueMissing');
     const valueText: ReactNode = value.kind === 'value' ? <>{formatNumber(value.value, format)}<small> {legend.unit}</small></>
