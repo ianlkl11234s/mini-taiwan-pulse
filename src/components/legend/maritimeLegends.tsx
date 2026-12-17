@@ -334,6 +334,9 @@ export function GfwHourlyGridLegend() {
       <div style={{ fontSize: FONT_SIZE.xs, color: COLORS.textFaint, marginTop: 2 }}>
         {i18n.t("legend.maritime.gridNote2")}
       </div>
+      <LegendNote style={{ fontWeight: 600, marginTop: 2 }}>
+        {i18n.t("legend.maritime.hourlyStopped")}
+      </LegendNote>
       {dataWindow && (
         <div style={{ fontSize: FONT_SIZE.xs, color: COLORS.textFaint, marginTop: 2 }}>
           {i18n.t("legend.maritime.dataWindow", { range: dataWindow.utcDateLabel })}
@@ -387,6 +390,9 @@ export function GfwHourlyTracksLegend({ isDark }: { isDark: boolean }) {
       <div style={{ fontSize: FONT_SIZE.xs, color: COLORS.textFaint, marginTop: 4, lineHeight: 1.4 }}>
         {i18n.t("legend.maritime.tracksNote3")}
       </div>
+      <LegendNote style={{ fontWeight: 600, marginTop: 2 }}>
+        {i18n.t("legend.maritime.hourlyStopped")}
+      </LegendNote>
       {dataWindow.status !== "unknown" && dataWindow.startUtcDate && (
         <div style={{ fontSize: FONT_SIZE.xs, color: COLORS.textFaint, marginTop: 4 }}>
           {i18n.t("legend.maritime.dataWindow", { range: dataWindow.startUtcDate === dataWindow.endUtcDate ? dataWindow.startUtcDate : `${dataWindow.startUtcDate} ~ ${dataWindow.endUtcDate}` })}

@@ -805,6 +805,8 @@ mapbox-gl 3.x 的 `raster-color-mix` 係數作用在「正規化 0–1 的 textu
 **mix = 物理 decode 斜率 ×255**（canopy `6.375=255/40`、urbanHeat `51=255/5` / `63.75=255/4`），
 offset 不變；`["raster-value"]` 與 `raster-color` stop 一律寫物理值。
 
+- **現況例外（待辦 RCM-1）**：`canopyHeight` 樹高圖層目前把 mix 輸出正規化到 0–1（係數 6.375＝255/40、range `[0,1]`），stop 不是物理值。改成物理值寫法（mix `[255/k,0,0,min]`、range `[min,max]`、stop 寫公尺）列為 RCM-1 待辦；改它要先做像素比對，所以暫不動程式。地表溫度（urbanHeat）已是物理值。
+
 - **禁止**依 mapbox-gl 原始碼片段推導改用未 ×255 的物理斜率——2026-07-30 實測會讓整層飽和在
   range 下限、單色無漸層（shader 換算鏈太長，片段推導必翻車）。
 - **驗收鐵則**：raster / shader 類實作一律以「畫面像素取樣」定案——多點 RGB 彼此相異＝有漸層、
