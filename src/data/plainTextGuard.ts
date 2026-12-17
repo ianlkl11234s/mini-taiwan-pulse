@@ -22,10 +22,16 @@ const RULES: readonly (readonly [string, RegExp])[] = [
 
 const LOWER_CAMEL = /\b[a-z]+[A-Z][A-Za-z]*\b/g;
 
+/**
+ * 「整句英文」不檢查的部分（spec §5.3：授權要求照原文標示的署名不可改寫）：
+ * © 開頭的版權行、OGL 的「Contains … licensed under …」署名，以及「」裡的官方出版品標題。
+ */
+const VERBATIM = /©[^。；]*|Contains [^。；]*?licen[cs]ed under[^。；]*|「[^」]*」/g;
+
 /** 回傳命中的規則與命中字串；空陣列＝可以給讀者看。 */
 export function technicalTerms(text: string): string[] {
   const hits = RULES.flatMap(([name, re]) => {
-    const m = text.match(re);
+    const m = (name === "整句英文" ? text.replace(VERBATIM, "") : text).match(re);
     return m ? [`${name}「${m[0]}」`] : [];
   });
   for (const word of text.match(LOWER_CAMEL) ?? []) {

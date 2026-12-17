@@ -645,7 +645,7 @@ const UST_AREA_MANIFEST_ENTRIES: Record<UstAreaKey, LayerManifestEntry> = {
 /** 美國第 1 波 9 層（2026-11-25）：規格在 usDataLayers.ts，本表只放側欄分類、名稱、上游說明。 */
 const US_DATA_ENTRY_META: Record<UsDataKey, { theme: string; group: string; zh: string; alt: string; icon: LucideIcon; dataset: string; description: string; topics: string[]; processing: string; note: string }> = {
   usStations: { theme: "交通", group: "場站", zh: "大眾運輸站", alt: "Transit Stops", icon: Bus, dataset: "us_stations", topics: ["美國", "交通", "公車站", "地鐵", "Amtrak", "GTFS"],
-    description: "美國大眾運輸站 582,087 處（BTS National Transit Map 各業者 GTFS 彙整＋Amtrak 1,022 站；公車站 z9 起）", processing: "NTM Stops CSV（location_type 0／1）＋NTAD Amtrak Stations；郡面空間判定；PMTiles stops z5–11（z5–8 只留軌道、渡輪、Amtrak）", note: "NTM CC BY 3.0 US／Amtrak 公有領域；未上傳 GTFS 的業者未涵蓋" },
+    description: "美國大眾運輸站 582,087 處（BTS National Transit Map 各業者 GTFS 彙整＋Amtrak 1,022 站；公車站要放大後才顯示）", processing: "NTM Stops CSV（location_type 0／1）＋NTAD Amtrak Stations；郡面空間判定；PMTiles stops z5–11（z5–8 只留軌道、渡輪、Amtrak）", note: "NTM CC BY 3.0 US／Amtrak 公有領域；未上傳 GTFS 的業者未涵蓋" },
   usRailLines: { theme: "交通", group: "鐵路", zh: "鐵路網", alt: "Rail Network", icon: TrainTrack, dataset: "us_rail_lines", topics: ["美國", "交通", "鐵路", "FRA", "NARN"],
     description: "美國鐵路網 235,645 段（FRA North American Rail Network；幹線、支線、調車場、停駛線）", processing: "NTAD NARN Lines 只收 COUNTRY=US、50 州＋DC；州郡取來源欄位；PMTiles rail z3–12（z3–6 只畫幹線）", note: "公有領域；STFIPS 填州縮寫的 57 段丟棄" },
   usHighways: { theme: "交通", group: "公路", zh: "國家公路系統", alt: "National Highway System", icon: Route, dataset: "us_highways", topics: ["美國", "交通", "公路", "州際公路", "NHS", "FHWA", "AADT"],
@@ -655,9 +655,9 @@ const US_DATA_ENTRY_META: Record<UsDataKey, { theme: string; group: string; zh: 
   usPowerPlants: { theme: "能源", group: "電廠", zh: "電廠", alt: "Power Plants", icon: Factory, dataset: "us_power_plants", topics: ["美國", "能源", "電廠", "EIA-860"],
     description: "美國運轉中電廠 14,325 座（EIA-860 2025；依最大容量能源分色、容量分級大小）", processing: "EIA-860 2025 Plant＋Generator（Operable）彙總到電廠；郡面空間判定；PMTiles plants z3–10", note: "公有領域；≥1 MW；退役與規劃中機組不含" },
   usPowerGrid: { theme: "能源", group: "電網", zh: "輸電網", alt: "Transmission Lines", icon: Cable, dataset: "us_power_grid", topics: ["美國", "能源", "輸電線", "變電所", "HIFLD", "OSM"],
-    description: "美國輸電線 94,339 段（HIFLD 存檔 2025-08；依電壓分色）＋變電所 73,586 處（OSM，z7 起）", processing: "SeerAI HIFLD 存檔 GeoParquet＋Overture base/infrastructure class=substation；郡面空間判定；PMTiles lines z3–11（z3–6 只畫 ≥220 kV 與直流）、substations z7–12", note: "輸電線 CC BY 4.0（HIFLD 存檔，不再更新）；變電所 ODbL（OSM，非官方）" },
+    description: "美國輸電線 94,339 段（HIFLD 存檔 2025-08；依電壓分色）＋變電所 73,586 處（OSM，放大後顯示）", processing: "SeerAI HIFLD 存檔 GeoParquet＋Overture base/infrastructure class=substation；郡面空間判定；PMTiles lines z3–11（z3–6 只畫 ≥220 kV 與直流）、substations z7–12", note: "輸電線 CC BY 4.0（HIFLD 存檔，不再更新）；變電所 ODbL（OSM，非官方）" },
   usRenewables: { theme: "能源", group: "再生能源", zh: "風機與大型太陽能", alt: "Wind Turbines & Utility Solar", icon: Wind, dataset: "us_renewables", topics: ["美國", "能源", "風機", "太陽能", "USWTDB", "USPVDB"],
-    description: "美國風機 77,649 座（USWTDB v9.1）＋大型地面型太陽能 6,611 處（USPVDB v4.0，z8 起畫範圍）", processing: "USWTDB CSV、USPVDB GeoJSON；郡面空間判定；PMTiles turbines z4–10／solar_points z3–10／solar z8–13", note: "公有領域；屋頂型太陽能不含" },
+    description: "美國風機 77,649 座（USWTDB v9.1）＋大型地面型太陽能 6,611 處（USPVDB v4.0，放大後畫範圍）", processing: "USWTDB CSV、USPVDB GeoJSON；郡面空間判定；PMTiles turbines z4–10／solar_points z3–10／solar z8–13", note: "公有領域；屋頂型太陽能不含" },
   usOilGas: { theme: "能源", group: "石化 · 油氣", zh: "油氣設施與管線", alt: "Oil & Gas Infrastructure", icon: Flame, dataset: "us_oil_gas", topics: ["美國", "能源", "煉油廠", "天然氣", "管線", "外海", "BOEM", "HIFLD"],
     description: "美國煉油廠 132、天然氣處理廠 478、LNG 站 8、外海平台 1,303、外海井 56,495、管線 49,165 段", processing: "HIFLD 存檔（EIA 層）＋BOEM／BSEE MMC_Layers 0–2；外海標 offshore 保留；PMTiles facilities z3–10／wells z6–10／pipelines z3–11", note: "逐列：HIFLD 存檔 CC BY 4.0／BOEM 聯邦作品；陸域油氣井見「州油氣井」（18 州）" },
   usStateWells: { theme: "能源", group: "石化 · 油氣", zh: "州油氣井", alt: "State Oil & Gas Wells", icon: Flame, dataset: "us_state_wells", topics: ["美國", "能源", "油氣井", "州"],
@@ -673,7 +673,7 @@ const US_DATA_ENTRY_META: Record<UsDataKey, { theme: string; group: string; zh: 
   usAirspace: { theme: "交通", group: "空域", zh: "FAA 管制與特殊用途空域", alt: "FAA Controlled & Special-Use Airspace", icon: Radar, dataset: "us_airspace", topics: ["美國", "交通", "空域", "航空", "FAA", "禁航", "限制區", "MOA"],
     description: "美國 B／C／D 級管制空域 1,270 面與禁航、限制、軍事作業、警告、警戒、危險區 1,513 面，共 2,783 面（FAA AIS 2026-12-15 擷取；僅供檢視，不可用於飛行）", processing: "FAA Class_Airspace（取 B／C／D，不含 E 級 4,336 筆與重複的特殊用途型別）與 Special_Use_Airspace；排除屬地、加拿大、墨西哥、巴哈馬等外國空域（B／C／D 只收 CLASS 型）；座標簡化 0.0005 度（約 50 m）；PMTiles areas z3–11", note: "授權未明示（聯邦政府作品）；不含 E 級與臨時空域" },
   usFuelStations: { theme: "能源", group: "加油站", zh: "加油站", alt: "Gas Stations", icon: Fuel, dataset: "us_fuel_stations", topics: ["美國", "能源", "加油站", "Overture"],
-    description: "美國加油站 170,712 處（Overture Places，非官方；z6 起）", processing: "Overture places gas_station／fueling_station／truck_gas_station；郡面空間判定；PMTiles stations z6–12", note: "CDLA-Permissive-2.0；非官方" },
+    description: "美國加油站 170,712 處（Overture Places，非官方；放大後顯示）", processing: "Overture places gas_station／fueling_station／truck_gas_station；郡面空間判定；PMTiles stations z6–12", note: "CDLA-Permissive-2.0；非官方" },
 };
 const US_DATA_MANIFEST_ENTRIES = Object.fromEntries(US_DATA_SPECS.map((spec) => {
   const m = US_DATA_ENTRY_META[spec.key];
@@ -1008,7 +1008,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "electionEvents2026",
     popup: "electionEvents2026",
     params: { count: 5, kinds: ["multiSelect", "slider", "slider", "select", "select"] },
-    description: "研究中。2026 地方選舉（投票日 11/28）各陣營公開預告或報導過的造勢、掃街、座談等活動。色＝陣營、大小＝規模；相對時間軸時間，已過的活動變淡，未來的照常顯示。有外環＝只知道在某聚落／鄉鎮市區／縣市的代表點，不是活動地點；同一代表點 2 場以上合成一個標場次數的圖示；同一確切地點 2 場以上拉遠時也合成（實心分色圓），拉近到 z13 起展開成各場自己的點。",
+    description: "研究中。2026 地方選舉（投票日 11/28）各陣營公開預告或報導過的造勢、掃街、座談等活動。色＝陣營、大小＝規模；相對時間軸時間，已過的活動變淡，未來的照常顯示。有外環＝只知道在某聚落／鄉鎮市區／縣市的代表點，不是活動地點；同一代表點 2 場以上合成一個標場次數的圖示；同一確切地點 2 場以上拉遠時也合成（實心分色圓），放大到街區時展開成各場自己的點。",
     topics: ["政治", "選舉", "活動", "研究中"],
   },
 
@@ -1191,7 +1191,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "urbanZoning",
     popup: "urbanZoningTaipei",
     params: { count: 5, kinds: ["select", "multiSelect", "slider", "palette", "slider"] },
-    description: "臺北市都市計畫土地使用分區（zone_category 9 類分色）",
+    description: "臺北市都市計畫土地使用分區（分 9 類上色）",
     topics: ["土地使用", "都市計畫", "底圖"],
   },
 
@@ -1456,7 +1456,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "religionTemples",
     popup: "religionTop100",
     params: { count: 2, kinds: ["slider", "slider"] },
-    description: "內政部宗教百景 100 處精選（2026-08 由 tourReligion 更名歸位）",
+    description: "內政部宗教百景 100 處精選",
     topics: ["宗教", "觀光", "精選"],
   },
   // ══════════════════════════════════════════════════════════════
@@ -1725,7 +1725,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "fireStations",
     popup: "fireStation",
     params: { count: 6, kinds: ["multiSelect", "toggle", "toggle", "slider", "slider", "slider"] },
-    description: "全台消防分隊據點（fireIsochrone 等時圈的計算起點）",
+    description: "全台消防分隊據點（也是「救援等時圈」的計算起點）",
     topics: ["消防", "緊急應變"],
   },
 
@@ -2035,7 +2035,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "fireHydrants",
     popup: "fireHydrant",
     params: { count: 5, kinds: ["multiSelect", "slider", "palette", "slider", "slider"] },
-    description: "全台消防栓點位：臺北、高雄與新北部分區為縣市來源，其餘 17 縣市與新北台水供水區為台灣自來水公司資料；金門、連江未涵蓋（量體大走 PMTiles 按需載入）",
+    description: "全台消防栓點位：臺北、高雄與新北部分區為縣市來源，其餘 17 縣市與新北台水供水區為台灣自來水公司資料；金門、連江未涵蓋（資料量大，放大時才分區載入）",
     topics: ["消防", "基礎設施"],
   },
 
@@ -2234,7 +2234,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "policeStation",
     popup: "civilDefenseShelter",
     params: { count: 3, kinds: ["palette", "slider", "slider"] },
-    description: "全台防空避難處所（z7 起載入；低縮放為抽稀圖磚）",
+    description: "全台防空避難處所（放大後載入；拉遠時只顯示部分點位）",
     topics: ["民防", "避難", "防災"],
   },
 
@@ -2357,7 +2357,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "worldSkiRuns",
     popup: "worldSkiRuns",
     params: { count: 2, kinds: ['multiSelect', 'slider'] },
-    description: "全球滑雪道（OSM 經 OpenSkiMap 整理），依難度分類上色；z7 起顯示",
+    description: "全球滑雪道（OSM 經 OpenSkiMap 整理），依難度分類上色；放大後顯示",
     topics: ["世界", "滑雪", "雪道", "滑雪道", "OSM", "OpenSkiMap"],
   },
 
@@ -2383,7 +2383,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "worldSkiLifts",
     popup: "worldSkiLifts",
     params: { count: 2, kinds: ['multiSelect', 'slider'] },
-    description: "全球纜車與索道（OSM 經 OpenSkiMap 整理），依類型分色；z6 起顯示",
+    description: "全球纜車與索道（OSM 經 OpenSkiMap 整理），依類型分色；放大後顯示",
     topics: ["世界", "滑雪", "纜車", "吊椅", "索道", "OSM", "OpenSkiMap"],
   },
 
@@ -2827,7 +2827,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "busCrowdingSim",
     popup: ["busCrowdingSimVehicle", "busCrowdingSim"],
     params: { count: 4, kinds: ["slider", "select", "select", "select"] },
-    description: "研究中；站主限定。臺北市 307 走廊周邊 257 條公車路線（新北市區公車未涵蓋）平日 7–9 時各路段「超載班次比例」：離開該站的班次中，負載達容量（假設 65 人）的比例。可切參數版本（7–9 時佔全日 13.7% 較寬鬆／18.0% 較擁擠）與方案（基準＋7 個調度情境）。班次 < 5 的路段不畫。資料日 2026-10-14；模擬推估，非實測，數字只看範圍。來源：TDX 公車路線與班表、taipei-gis-analytics 公車擁擠模型。",
+    description: "研究中；站主限定。臺北市 307 走廊周邊 257 條公車路線（新北市區公車未涵蓋）平日 7–9 時各路段「超載班次比例」：離開該站的班次中，負載達容量（假設 65 人）的比例。可切參數版本（7–9 時佔全日 13.7% 較寬鬆／18.0% 較擁擠）與方案（基準＋7 個調度情境）。班次 < 5 的路段不畫。資料日 2026-10-14；模擬推估，非實測，數字只看範圍。來源：TDX 公車路線與班表、本站公車擁擠模型。",
     topics: ["交通", "公車", "擁擠", "模擬", "推估", "研究中", "OWNER_ONLY"],
   },
   transitReachGrid: {
@@ -3375,7 +3375,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: null,
     popup: "publicLibrary",
     params: { count: 2, kinds: ["slider", "slider"] },
-    description: "公共圖書館全國 634 處（含分館；與同主題的 librarySeats 即時座位不同層）",
+    description: "公共圖書館全國 634 處（含分館；與「圖書館即時座位」是不同圖層）",
     topics: ["基礎建設", "圖書館", "公共服務"],
   },
 
@@ -3783,7 +3783,7 @@ const STATIC_LAYER_MANIFEST = {
     popup: "tourHotSpringZones",
     // 面層：fill + line + glow 三個 layer，只有透明度可調（預設 0.50），無「大小」
     params: { count: 3, kinds: ["select", "slider", "slider"] },
-    description: "溫泉露頭區 16 面（面層；與點狀的 tourHotSprings 是兩份資料）",
+    description: "溫泉露頭區 16 面（面狀範圍；與點狀的「溫泉露頭」是兩份資料）",
     topics: ["觀光", "溫泉", "土地使用"],
   },
 
@@ -4215,7 +4215,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "schools",
     popup: "school",
     params: { count: 2, kinds: ["slider", "slider"] },
-    description: "國小 2,656 校（含附設國小 42；schools.geojson 依學制 filter 切出）",
+    description: "國小 2,656 校（含附設國小 42；從各級學校資料依學制篩出）",
     topics: ["教育", "學校", "國小"],
   },
 
@@ -4321,7 +4321,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "schools",
     popup: "school",
     params: { count: 2, kinds: ["slider", "slider"] },
-    description: "偏遠地區學校 1,152 校（偏遠 830／特偏 192／極偏 130；非偏遠是 JSON null 不是 0）",
+    description: "偏遠地區學校 1,152 校（偏遠 830／特偏 192／極偏 130；非偏遠學校沒有等級，不是 0）",
     topics: ["教育", "學校", "偏鄉"],
   },
 
@@ -4346,7 +4346,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "schools",
     popup: "eduUniversityStudents",
     params: { count: 2, kinds: ["slider", "slider"] },
-    description: "大專校別學生數 159 點 bubble（半徑隨學生數；21 筆為 null 不可當 0）",
+    description: "大專校別學生數 159 點，圓的大小代表學生數；21 校沒有學生數資料，不可當 0",
     topics: ["教育", "大專", "統計"],
   },
 
@@ -4377,7 +4377,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "schools",
     popup: "eduCampus",
     params: { count: 4, kinds: ["select", "multiSelect", "slider", "slider"] },
-    description: "校地範圍面 4,324（依學制分色；與 eduCampusArea 同一份切片的兩種讀法）",
+    description: "校地範圍面 4,324（依學制分色；與「校地面積」是同一份資料的兩種呈現）",
     topics: ["教育", "校地", "土地使用"],
   },
 
@@ -4462,7 +4462,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "schools",
     popup: "eduDistrictK12",
     params: { count: 2, kinds: ["multiSelect", "slider"] },
-    description: "國中學區 239 面（village_partial 654 面為整里近似）",
+    description: "國中學區 239 面（其中 654 面以整個村里近似）",
     topics: ["教育", "學區", "里界"],
   },
 
@@ -4685,7 +4685,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "welfareNursingHomes",
     popup: "welfareLtcInstitutions",
     params: { count: 4, kinds: ["select", "select", "slider", "slider"] },
-    description: "長照服務法立案機構全國 3,117 點（居家式／社區式／住宿式／綜合式四分色；與 medLTC 特約單位不同體系）",
+    description: "長照服務法立案機構全國 3,117 點（居家式／社區式／住宿式／綜合式四分色；與「長照機構」的特約單位不同體系）",
     topics: ["社福", "長照", "立案機構"],
   },
 
@@ -4748,7 +4748,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "welfareNursingHomes",
     popup: "welfareGovOffices",
     params: { count: 3, kinds: ["select", "slider", "slider"] },
-    description: "公部門社福據點全國 151 點（局處／防治中心／長照管理中心／公所；已排除既有 welfareCenters 的 162 筆社福中心）",
+    description: "公部門社福據點全國 151 點（局處／防治中心／長照管理中心／公所；已排除「社福中心」圖層既有的 162 筆）",
     topics: ["社福", "公部門", "公共服務"],
   },
 
@@ -4887,7 +4887,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "forestCompartments",
     popup: "forestryPolygon",
     params: { count: 6, kinds: ["select", "multiSelect", "slider", "slider", "toggle", "slider"] },
-    description: "保安林編號區（依保安林種類分色，見 forestReserveTypes.ts）",
+    description: "保安林編號區（依保安林種類分色）",
     topics: ["林業", "保安林", "土地使用"],
   },
 
@@ -5001,7 +5001,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "canopyGiants",
     popup: "canopyGiants",
     params: { count: 2, kinds: ["slider", "slider"] },
-    description: "樹冠 45m 以上巨木點位（依離步道距離帶分色，見 canopyGiantsTypes.ts）",
+    description: "樹冠 45 公尺以上巨木點位（依離步道的距離分色）",
     topics: ["林業", "巨木", "衍生分析"],
   },
 
@@ -5170,7 +5170,7 @@ const STATIC_LAYER_MANIFEST = {
     // 本批唯一的 forestryLine（線層專屬 layerType）
     popup: "forestryLine",
     params: { count: 2, kinds: ["slider", "slider"] },
-    description: "全台林道線形（切片，z0-14）",
+    description: "全台林道線形",
     topics: ["林業", "林道", "路網"],
   },
 
@@ -5573,7 +5573,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "propertyValueGrid",
     popup: "propertyValueGrid",
     params: { count: 5, kinds: ["select", "select", "palette", "slider", "toggle"] },
-    description: "全台不動產總市值網格，150m / 450m / 1.5km 三尺度（v_mkt 萬元，全台 204.1 兆）",
+    description: "全台不動產總市值網格，150 公尺／450 公尺／1.5 公里三種尺度（單位萬元，全台合計 204.1 兆）",
     topics: ["房地產", "總市值", "網格", "3D"],
   },
   // ══════════════════════════════════════════════════════════════
@@ -6573,7 +6573,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "companyPoints",
     popup: "companyPoints",
     params: { count: 12, kinds: ["palette", "slider", "slider", "select", "select", "select", "slider", "slider", "select", "select", "select", "select"] },
-    description: "202608 公司登記快照；z4–9 為 1.5km、z10–11 為 450m 的公司密度（家／km²）概覽，z12+ 為可點擊個別公司。設定篩選條件時概覽隱藏，請放大至 z12。",
+    description: "2026 年 8 月公司登記快照；拉遠時顯示每 1.5 公里或 450 公尺方格的公司密度（家／平方公里）概覽，放大到街區才可點選個別公司。設定篩選條件時概覽隱藏，請放大到街區。",
     topics: ["工商登記", "公司", "資本額", "行業"],
   },
 
@@ -6686,7 +6686,7 @@ const STATIC_LAYER_MANIFEST = {
     upstream: { status: "verified", datasets: [{ datasetId: "factory_locations", confidence: "HIGH" }], processing: "202606 生產中工廠登記，有座標 records 密度；不代表產能。" },
     dataClass: "B", source: industrialDensitySources("factoryDensityGrid"),
     legend: "factoryDensityGrid", popup: "factoryDensityGrid", params: { count: 2, kinds: ["palette", "slider"] },
-    description: "202606 生產中工廠登記，有座標 records 密度；不代表產能。 z4–<10 為 1.5km，z10+ 為 450m 固定網格；每 km² 記錄數，同色階跨尺度可比。",
+    description: "2026 年 6 月生產中的工廠登記，以有座標的筆數算密度，不代表產能。拉遠時用 1.5 公里方格、放大後用 450 公尺方格，單位是每平方公里筆數，兩種尺度色階相同可以互比。",
     topics: ["工商登記", "密度", "網格"],
   },
 
@@ -6696,7 +6696,7 @@ const STATIC_LAYER_MANIFEST = {
     upstream: { status: "verified", datasets: [{ datasetId: "manufacturing_company_points", confidence: "HIGH" }], processing: "202608 製造業公司登記地址密度，不代表實際工廠位置。" },
     dataClass: "B", source: industrialDensitySources("manufacturingCompanyDensityGrid"),
     legend: "manufacturingCompanyDensityGrid", popup: "manufacturingCompanyDensityGrid", params: { count: 2, kinds: ["palette", "slider"] },
-    description: "202608 製造業公司登記地址密度，不代表實際工廠位置。 z4–<10 為 1.5km，z10+ 為 450m 固定網格；每 km² 記錄數，同色階跨尺度可比。",
+    description: "2026 年 8 月製造業公司登記地址的密度，不代表實際工廠位置。拉遠時用 1.5 公里方格、放大後用 450 公尺方格，單位是每平方公里筆數，兩種尺度色階相同可以互比。",
     topics: ["工商登記", "密度", "網格"],
   },
 
@@ -6706,7 +6706,7 @@ const STATIC_LAYER_MANIFEST = {
     upstream: { status: "verified", datasets: [{ datasetId: "regulated_facilities", confidence: "HIGH" }], processing: "20260818 active 列管設施密度，不代表排放、裁罰或風險。" },
     dataClass: "B", source: industrialDensitySources("regulatedFacilityDensityGrid"),
     legend: "regulatedFacilityDensityGrid", popup: "regulatedFacilityDensityGrid", params: { count: 2, kinds: ["palette", "slider"] },
-    description: "20260818 active 列管設施密度，不代表排放、裁罰或風險。 z4–<10 為 1.5km，z10+ 為 450m 固定網格；每 km² 記錄數，同色階跨尺度可比。",
+    description: "2026 年 8 月 18 日仍在列管的設施密度，不代表排放、裁罰或風險。拉遠時用 1.5 公里方格、放大後用 450 公尺方格，單位是每平方公里筆數，兩種尺度色階相同可以互比。",
     topics: ["工商登記", "密度", "網格"],
   },
 
@@ -7027,7 +7027,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: null,
     popup: "villageBoundary",
     params: { count: 2, kinds: ["slider", "slider"] },
-    description: "內政部村里界（最細一級行政區，z8 以上才切片）",
+    description: "內政部村里界（最細一級行政區，放大後才顯示）",
     topics: ["底圖", "行政區", "邊界"],
   },
 
@@ -7170,7 +7170,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "slopeVector",
     popup: "slopeVector",
     params: { count: 1, kinds: ["slider"] },
-    description: "建管六級坡分級面（slope_class 1-6 分色）",
+    description: "建管六級坡分級面（依坡度 1–6 級分色）",
     topics: ["底圖", "地形", "坡度"],
   },
 
@@ -7257,7 +7257,7 @@ const STATIC_LAYER_MANIFEST = {
     // ⚠️ 現況出入（照抄不夾帶修正）：upstream.note 寫的檔名是 `buildings_3d_taiwan.pmtiles`，
     //    OVERLAY_REGISTRY 實際載的是 `buildings_value_taiwan.pmtiles`（含房價欄位的後續版本）。
     //    同批 3 forestAlishanRail / 批 4 medDesert 的處理方式：就地註明，修對應是另一件事。
-    description: "全台建物輪廓（高度 / 來源 / 夜光三種著色模式，z14 起 fill-extrusion）",
+    description: "全台建物輪廓（可依高度、來源、夜光三種方式著色，放大到街區才以立體顯示）",
     topics: ["底圖", "建物", "都市"],
   },
 
@@ -7293,7 +7293,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "urbanZoning",
     popup: "urbanZoningNewTaipei",
     params: { count: 5, kinds: ["select", "multiSelect", "slider", "palette", "slider"] },
-    description: "新北市都市計畫土地使用分區（與北市同一組 zone_category 分色）",
+    description: "新北市都市計畫土地使用分區（與臺北市同一套分類上色）",
     topics: ["土地使用", "都市計畫", "底圖"],
   },
 
@@ -7396,7 +7396,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "lifelineAlerts",
     popup: "disasterAlert",
     params: { count: 2, kinds: ["multiSelect", "slider"] },
-    description: "NCDR 民生中斷示警（停水停電停氣等，依 event_term 分色）",
+    description: "國家災害防救科技中心民生中斷示警（停水停電停氣等，依事件類別分色）",
     topics: ["災害", "示警", "民生"],
   },
 
@@ -7543,7 +7543,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "earthquakeReplay",
     popup: ["earthquakeReplayStation", "earthquakeReplayTown"],
     params: { count: 1, kinds: ["slider"] },
-    description: "單一地震事件回放（震央→P/S 波前→逐站 PGA→鄉鎮震度面→沙灘球）",
+    description: "單一地震事件回放：依序顯示震央、P 波與 S 波波前、各測站最大地動加速度、鄉鎮震度與震源機制（沙灘球）",
     topics: ["災害", "地震", "回放"],
   },
 
@@ -11138,7 +11138,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "agriRetail",
     popup: "agriRetail",
     params: { count: 3, kinds: ["palette", "slider", "slider"] },
-    description: "農產零售商登記點位（PT-1 後由 geojson 切成 PMTiles）",
+    description: "農產零售商登記點位",
     topics: ["農業", "商業", "點位"],
   },
 
@@ -11916,7 +11916,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "ports",
     popup: "port",
     params: { count: 7, kinds: ["multiSelect", "slider", "select", "slider", "slider", "toggle", "slider"] },
-    description: "港口實際範圍／代表點切換，依 port_class 分級上色，可另開 3D 光柱",
+    description: "港口實際範圍／代表點切換，依港口等級上色，可另開 3D 光柱",
     topics: ["交通", "港口", "樞紐"],
   },
 
@@ -11962,7 +11962,7 @@ const STATIC_LAYER_MANIFEST = {
     // ⚠️ 有 registry entry（→ A）但**同時**有 Three.js `LighthouseScene` 的旋轉光束
     //    （Beam toggle 控制它）。兩套渲染並存不改變體質判準：有 entry 就派生得動。
     //    同批 6 `waterDam`（GIS_LAYERS 條目與 raycast 並存）的鏡像。
-    description: "燈塔點位（雙圓 glow ＋ 可切 Three.js 旋轉光束與照射距離）",
+    description: "燈塔點位（雙圓光暈，可切換立體旋轉光束與照射距離）",
     topics: ["交通", "航海", "樞紐"],
   },
 
@@ -12165,7 +12165,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "busStationsCity",
     popup: "busStation",
     params: { count: 3, kinds: ["slider", "palette", "slider"] },
-    description: "市區公車站牌點位（PMTiles 切片，雙圓 glow）",
+    description: "市區公車站牌點位（雙圓光暈）",
     topics: ["交通", "公車", "場站"],
   },
 
@@ -12642,7 +12642,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "freewayGantryReplay",
     popup: "freewayGantryReplay",
     params: { count: 5, kinds: ["slider", "slider", "select", "select", "toggle"] },
-    description: "國道 ETC 門架間每 5 分鐘車速回放（綠→紅），可切車種、看門架車流量；點一段看車速、車流與推算的通過時間。資料：交通部高速公路局「交通資料庫」；線形 © OpenStreetMap contributors。",
+    description: "國道 ETC 門架間每 5 分鐘車速回放（由綠到紅），可切車種、看門架車流量；點一段看車速、車流與推算的通過時間。資料：交通部高速公路局「交通資料庫」；線形 © OpenStreetMap contributors。",
     topics: ["交通", "國道", "車速", "壅塞", "時間軸"],
     longTerm: {
       kind: "dailyValue",
@@ -12774,7 +12774,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "mapchallengeDay04Population",
     popup: "mapchallengeDay04Population",
     params: { count: 1, kinds: ["slider"] },
-    description: "30 天地圖挑戰 Day 4 群聚：全台 H3 r7 網格（每格約 5.2 km²，只畫人口密度 ≥100 人/km² 的 2,773 格）人口密度 5 級；人口為 GHSL 2020 模型推估（2020），不是戶籍。點格看格內人口、是否人口核心格（前 10%）與六類設施數。來源：GHSL GHS-POP R2023A 2020（CC BY 4.0）、經濟部工廠登記 2026-06、內政部寺廟登記、教育部學校名錄、衛福部醫事機構、補習班名錄（政府資料開放授權）、OpenStreetMap（ODbL，超商）；taipei-gis-analytics Day 4 群聚分析。",
+    description: "30 天地圖挑戰 Day 4 群聚：全台六角形網格（每格約 5.2 km²，只畫人口密度 ≥100 人/km² 的 2,773 格）人口密度 5 級；人口為 GHSL 2020 模型推估（2020），不是戶籍。點格看格內人口、是否人口核心格（前 10%）與六類設施數。來源：GHSL GHS-POP R2023A 2020（CC BY 4.0）、經濟部工廠登記 2026-06、內政部寺廟登記、教育部學校名錄、衛福部醫事機構、補習班名錄（政府資料開放授權）、OpenStreetMap（ODbL，超商）；本站 Day 4 群聚分析。",
     topics: ["人口", "群聚", "熱區", "網格", "30 天地圖挑戰"],
   },
   mapchallengeDay04Facility: {
@@ -12799,7 +12799,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "mapchallengeDay04Facility",
     popup: "mapchallengeDay04Facility",
     params: { count: 2, kinds: ["slider", "select"] },
-    description: "30 天地圖挑戰 Day 4 群聚：全台 H3 r7 有人住的格內，便利商店、補習班、診所、工廠、寺廟、國中小六類設施的每格數量 5 級（可切設施，每類一組色階；數量 0 的格畫淡灰）。設施資料約 2026 年（國中小名錄約 2024）。來源：GHSL GHS-POP R2023A 2020（CC BY 4.0）、經濟部工廠登記 2026-06、內政部寺廟登記、教育部學校名錄、衛福部醫事機構、補習班名錄（政府資料開放授權）、OpenStreetMap（ODbL，超商）；taipei-gis-analytics Day 4 群聚分析。",
+    description: "30 天地圖挑戰 Day 4 群聚：全台六角形網格中有人住的格內，便利商店、補習班、診所、工廠、寺廟、國中小六類設施的每格數量 5 級（可切設施，每類一組色階；數量 0 的格畫淡灰）。設施資料約 2026 年（國中小名錄約 2024）。來源：GHSL GHS-POP R2023A 2020（CC BY 4.0）、經濟部工廠登記 2026-06、內政部寺廟登記、教育部學校名錄、衛福部醫事機構、補習班名錄（政府資料開放授權）、OpenStreetMap（ODbL，超商）；本站 Day 4 群聚分析。",
     topics: ["群聚", "便利商店", "補習班", "診所", "工廠", "寺廟", "學校", "網格", "30 天地圖挑戰"],
   },
   mapchallengeDay04Overlap: {
@@ -12824,7 +12824,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "mapchallengeDay04Overlap",
     popup: "mapchallengeDay04Overlap",
     params: { count: 3, kinds: ["slider", "select", "multiSelect"] },
-    description: "30 天地圖挑戰 Day 4 群聚：人口熱區（有人住的格中人口前 10%）與設施熱區（設施數前 10%）是否重疊，四類可篩選；重疊率＝人口熱區裡也是設施熱區的比例（超商 82%、補習班 75%、診所 77%、工廠 41%、寺廟 41%、國中小 72%）。來源：GHSL GHS-POP R2023A 2020（CC BY 4.0）、經濟部工廠登記 2026-06、內政部寺廟登記、教育部學校名錄、衛福部醫事機構、補習班名錄（政府資料開放授權）、OpenStreetMap（ODbL，超商）；taipei-gis-analytics Day 4 群聚分析。",
+    description: "30 天地圖挑戰 Day 4 群聚：人口熱區（有人住的格中人口前 10%）與設施熱區（設施數前 10%）是否重疊，四類可篩選；重疊率＝人口熱區裡也是設施熱區的比例（超商 82%、補習班 75%、診所 77%、工廠 41%、寺廟 41%、國中小 72%）。來源：GHSL GHS-POP R2023A 2020（CC BY 4.0）、經濟部工廠登記 2026-06、內政部寺廟登記、教育部學校名錄、衛福部醫事機構、補習班名錄（政府資料開放授權）、OpenStreetMap（ODbL，超商）；本站 Day 4 群聚分析。",
     topics: ["群聚", "熱區", "人口", "設施", "網格", "30 天地圖挑戰"],
   },
   mapchallengeDay04ScaleTcCh: {
@@ -12849,7 +12849,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "mapchallengeDay04ScaleTcCh",
     popup: "mapchallengeDay04ScaleTcCh",
     params: { count: 2, kinds: ["slider", "multiSelect"] },
-    description: "30 天地圖挑戰 Day 4 群聚：臺中市與彰化縣 H3 r8 細格（每格約 0.74 km²，2,652 格）的人口熱區 × 工廠熱區，熱區由兩縣市各自取前 10%、兩縣市不互相比較；重疊率臺中 18%、彰化 45%。來源：GHSL GHS-POP R2023A 2020（CC BY 4.0）、經濟部工廠登記 2026-06、內政部寺廟登記、教育部學校名錄、衛福部醫事機構、補習班名錄（政府資料開放授權）、OpenStreetMap（ODbL，超商）；taipei-gis-analytics Day 4 群聚分析。",
+    description: "30 天地圖挑戰 Day 4 群聚：臺中市與彰化縣較細的六角形網格（每格約 0.74 km²，2,652 格）的人口熱區 × 工廠熱區，熱區由兩縣市各自取前 10%、兩縣市不互相比較；重疊率臺中 18%、彰化 45%。來源：GHSL GHS-POP R2023A 2020（CC BY 4.0）、經濟部工廠登記 2026-06、內政部寺廟登記、教育部學校名錄、衛福部醫事機構、補習班名錄（政府資料開放授權）、OpenStreetMap（ODbL，超商）；本站 Day 4 群聚分析。",
     topics: ["群聚", "熱區", "工廠", "臺中", "彰化", "網格", "30 天地圖挑戰"],
   },
 
@@ -12951,7 +12951,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "mapchallengeDay06Taipei1932",
     popup: "mapchallengeDay06Taipei1932",
     params: { count: 2, kinds: ["slider", "multiSelect"] },
-    description: "30 天地圖挑戰 Day 6 復古：1932 年臺北市 74 個町與大字的範圍，分「町名今天仍在里名」（13 個，例如西門、東門、南門、新起、永樂、蓬萊、圓山）與「已消失」，z12 起顯示町名。點面看今天大致對應的區與里。來源：中央研究院《臺灣歷史文化地圖系統》（CC BY-NC-SA 3.0 臺灣版，本層為衍生資料）；內政部村里界（2026-06-26）。",
+    description: "30 天地圖挑戰 Day 6 復古：1932 年臺北市 74 個町與大字的範圍，分「町名今天仍在里名」（13 個，例如西門、東門、南門、新起、永樂、蓬萊、圓山）與「已消失」，放大後顯示町名。點面看今天大致對應的區與里。來源：中央研究院《臺灣歷史文化地圖系統》（CC BY-NC-SA 3.0 臺灣版，本層為衍生資料）；內政部村里界（2026-06-26）。",
     topics: ["町", "日治", "古地圖", "臺北", "地名", "30 天地圖挑戰"],
   },
   mapchallengeDay06Temples1921: {
@@ -13027,7 +13027,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "mapchallengeDay08Access",
     popup: "mapchallengeDay08Access",
     params: { count: 3, kinds: ["slider", "select", "select"] },
-    description: "30 天地圖挑戰 Day 8 烏托邦：中和＋永和 2,673 個最小統計區，走到最近一座 ≥1 ha 公園（含河濱公園，河濱公園只能從穿堤入口進入）要幾分鐘（≤5／5–10／10–15／>15）。可切方案（現況、A 效率、B 公平、B2 長幼優先、C 未開闢公園地、D 1955 七公園、Dfull 1955 公園＋綠地）與步速（一般 4.8 km/h、長幼 3.6 km/h）。10 分鐘內可達人口：現況 85.7%，A 方案 99.3%。點面看人口與現況→方案後分鐘。研究推估，非法定查估；固定 2024 人口。來源：內政部最小統計區人口、OpenStreetMap（ODbL）；臺北市疏散門開放資料（data.gov.tw 143891）。河濱入口新北沒有開放清單，由 OSM 推定，OSM 沒標的門會漏，是偏保守的下限；颱風期疏散門關閉未模擬。D／Dfull 方案的用地數化自 1955 中和鄉都市計畫圖（國家文化記憶庫，CC BY-NC 3.0 TW，僅限非商業使用）。",
+    description: "30 天地圖挑戰 Day 8 烏托邦：中和＋永和 2,673 個最小統計區，走到最近一座 ≥1 ha 公園（含河濱公園，河濱公園只能從穿堤入口進入）要幾分鐘（≤5／5–10／10–15／>15）。可切方案（現況、A 效率、B 公平、B2 長幼優先、C 未開闢公園地、D 1955 七公園、Dfull 1955 公園＋綠地）與步速（一般 4.8 km/h、長幼 3.6 km/h）。10 分鐘內可達人口：現況 85.7%，A 方案 99.3%。點面看人口與現況、方案後的分鐘數。研究推估，非法定查估；固定 2024 人口。來源：內政部最小統計區人口、OpenStreetMap（ODbL）；臺北市疏散門開放資料（data.gov.tw 143891）。河濱入口新北沒有開放清單，由 OSM 推定，OSM 沒標的門會漏，是偏保守的下限；颱風期疏散門關閉未模擬。D／Dfull 方案的用地數化自 1955 中和鄉都市計畫圖（國家文化記憶庫，CC BY-NC 3.0 TW，僅限非商業使用）。",
     topics: ["公園", "步行", "可及性", "中和", "永和", "都市計畫", "30 天地圖挑戰"],
   },
   mapchallengeDay08Parks: {
@@ -13127,7 +13127,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "mapchallengeDay09UrbanRural",
     popup: "mapchallengeDay09UrbanRural",
     params: { count: 2, kinds: ["slider", "select"] },
-    description: "30 天地圖挑戰 Day 9 城鄉：全台 368 鄉鎮依人口密度分五等份，比較 9 類設施每萬人分到幾處。公共服務（國小、派出所、郵局、衛生所）越偏遠每人分到越多：派出所每萬人從最稀疏組 5.37 到最密集組 0.34；市場服務（補習班、診所、藥局、銀行）跟著人走：補習班 0.82 → 9.10；超商是例外，4.43 → 6.18 幾乎持平。可切指標；顏色是相對全國平均（越亮每人分到越多），深灰＝鄉鎮內一個都沒有。點面看人口、密度、9 類設施數與每萬人數。城鄉分組自訂、非官方分類。來源：內政部、教育部、警政署、中華郵政、健保署、財金公司。",
+    description: "30 天地圖挑戰 Day 9 城鄉：全台 368 鄉鎮依人口密度分五等份，比較 9 類設施每萬人分到幾處。公共服務（國小、派出所、郵局、衛生所）越偏遠每人分到越多：派出所每萬人從最稀疏組 5.37 到最密集組 0.34；市場服務（補習班、診所、藥局、銀行）跟著人走：補習班從 0.82 到 9.10；超商是例外，從 4.43 到 6.18 幾乎持平。可切指標；顏色是相對全國平均（越亮每人分到越多），深灰＝鄉鎮內一個都沒有。點面看人口、密度、9 類設施數與每萬人數。城鄉分組自訂、非官方分類。來源：內政部、教育部、警政署、中華郵政、健保署、財金公司。",
     topics: ["城鄉", "人口密度", "公共服務", "派出所", "補習班", "超商", "鄉鎮", "30 天地圖挑戰"],
   },
   mapchallengeDay17DarkSky: {
@@ -13238,7 +13238,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "mapchallengeDay17LedShare",
     popup: "mapchallengeDay17LedShare",
     params: { count: 2, kinds: ["slider", "select"] },
-    description: "30 天地圖挑戰 Day 17 光與暗：各縣市路燈的 LED 用電占比（LED 用電 ÷ 路燈總用電）。全台從 2021 年 42.1% 升到 2025 年 52.2%；2025 年最高金門 95.3%、臺北 89.0%，最低連江 5.2%、花蓮 12.6%；5 年增幅最大是臺南（29.8% → 72.5%）。可切 2021–2025 年；琥珀＝LED 少（鈉燈色）、冷白＝LED 多。點縣市看 LED 用電量、總用電量、LED 契約戶數與總戶數。台電契約戶一戶可含多盞燈，LED 較省電，用電占比會低估燈數占比；不含私設路燈。來源：台灣電力公司各縣市路燈用電量統計（data.gov.tw 152419，政府資料開放授權條款第 1 版）。",
+    description: "30 天地圖挑戰 Day 17 光與暗：各縣市路燈的 LED 用電占比（LED 用電 ÷ 路燈總用電）。全台從 2021 年 42.1% 升到 2025 年 52.2%；2025 年最高金門 95.3%、臺北 89.0%，最低連江 5.2%、花蓮 12.6%；5 年增幅最大是臺南（從 29.8% 到 72.5%）。可切 2021–2025 年；琥珀＝LED 少（鈉燈色）、冷白＝LED 多。點縣市看 LED 用電量、總用電量、LED 契約戶數與總戶數。台電契約戶一戶可含多盞燈，LED 較省電，用電占比會低估燈數占比；不含私設路燈。來源：台灣電力公司各縣市路燈用電量統計（data.gov.tw 152419，政府資料開放授權條款第 1 版）。",
     topics: ["路燈", "LED", "節能", "光害", "台電", "縣市", "30 天地圖挑戰"],
   },
   mapchallengeDay19Complaints: {
@@ -13298,7 +13298,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "mapchallengeDay19Potential",
     popup: "mapchallengeDay19Potential",
     params: { count: 5, kinds: ["slider", "select", "toggle", "toggle", "toggle"] },
-    description: "30 天地圖挑戰 Day 19 氣味：哪裡比較可能聞到設施散出的氣味。以 500 m 格推估畜牧（TEDS 13.0 氨排放）與掩埋場、公共污水廠、焚化廠、屠宰場、飼料廠的氣味潛勢，離設施越遠越淡（1.2 km 衰減、6 km 截斷），分 4 級（陸地格前 25%／10%／3%／1%）。可切不計風、冬季風（1–3、10–12 月）或夏季風（6–8 月），有風版把氣味推往下風；可疊設施點、盛行風箭頭與列管廢棄物棄置場址。驗證：潛勢前 10% 的格子落了 31% 的畜牧與堆肥類陳情，餐飲油煙類只有 1.1%，所以這張圖抓的是畜牧與設施，不是人多的地方。設施權重為假設值，潛勢是相對排序、不是實測濃度；離島未涵蓋。點設施、棄置場址、風箭頭看細節。來源：TEDS 13.0、ERA5（Copernicus／ECMWF，經 Open-Meteo）、各設施來源（掩埋場、焚化廠、公共污水廠、屠宰場、飼料廠）、列管廢棄物棄置場址（WR_P_244），政府資料開放授權條款第 1 版。",
+    description: "30 天地圖挑戰 Day 19 氣味：哪裡比較可能聞到設施散出的氣味。以 500 m 格推估畜牧（TEDS 13.0 氨排放）與掩埋場、公共污水廠、焚化廠、屠宰場、飼料廠的氣味潛勢，離設施越遠越淡（1.2 km 衰減、6 km 截斷），分 4 級（陸地格前 25%／10%／3%／1%）。可切不計風、冬季風（1–3、10–12 月）或夏季風（6–8 月），有風版把氣味推往下風；可疊設施點、盛行風箭頭與列管廢棄物棄置場址。驗證：潛勢前 10% 的格子落了 31% 的畜牧與堆肥類陳情，餐飲油煙類只有 1.1%，所以這張圖抓的是畜牧與設施，不是人多的地方。設施權重為假設值，潛勢是相對排序、不是實測濃度；離島未涵蓋。點設施、棄置場址、風箭頭看細節。來源：TEDS 13.0、ERA5（Copernicus／ECMWF，經 Open-Meteo）、各設施來源（掩埋場、焚化廠、公共污水廠、屠宰場、飼料廠）、列管廢棄物棄置場址，政府資料開放授權條款第 1 版。",
     topics: ["氣味", "異味", "空氣污染", "畜牧", "掩埋場", "風向", "陳情", "30 天地圖挑戰"],
   },
   mapchallengeDay19Penalties: {
@@ -13439,7 +13439,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "operaDistAlert",
     popup: null,
     params: { count: 1, kinds: ["slider"] },
-    description: "站主限定實驗。NASA 衛星逐日植被擾動警報，跟著時間軸日期換圖：只顯示當天衛星拍到的地方（其餘透明），依「首次偵測→暫定→已確認」與損失比例上色。不分原因；雲多的地方偵測會延遲，0.1 公頃以下的小崩塌常抓不到。",
+    description: "站主限定實驗。NASA 衛星逐日植被擾動警報，跟著時間軸日期換圖：只顯示當天衛星拍到的地方（其餘透明），依「首次偵測、暫定、已確認」與損失比例上色。不分原因；雲多的地方偵測會延遲，0.1 公頃以下的小崩塌常抓不到。",
     topics: ["衛星", "植被", "崩塌", "遙測", "NASA", "實驗", "OWNER_ONLY"],
   },
   operaDistEvents: {
@@ -13693,7 +13693,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "mapchallengeDay23TasteJp",
     popup: "mapchallengeDay23TasteJp",
     params: { count: 3, kinds: ["slider", "slider", "select"] },
-    description: "30 天地圖挑戰 Day 23 味覺：日本的店名裡含某個料理詞的店家數。資料只涵蓋日本，要把地圖移到日本才看得到圓點。資料是 OpenStreetMap（Overpass 擷取日 2026-11-22）amenity＝restaurant／fast_food／cafe／food_court／pub／bar、落在 47 都道府縣內的 204,709 處，彙總到 H3 六角格、畫在格心。選單可選：うどん（烏龍麵）、お好み焼（御好燒（大阪燒／廣島燒））、たこ焼（章魚燒）、そば（蕎麥麵）、牛たん（牛舌）、ジンギスカン（成吉思汗烤羊肉）、もつ鍋（牛腸鍋）、もんじゃ（文字燒）。圓面積正比於該格家數，只有 1–2 家也照畫；家數多的詞整體畫得比較小，大格與小格的比例也不同，不同詞、不同國家、不同縮放之間不能用圓的大小互比。縮小時每格約 253 平方公里，放大到 8 級以上換成約 5.2 平方公里的小格。點圓點看該詞、該格家數與資料日期。只計店名含該詞的店；不代表口味偏好。OSM 為志願者繪製，非全國名冊，都會區與觀光地收錄較完整，數字不宜與其他國家並列。圓點是格子中心，不是店家位置，不顯示店名與地址。來源：© OpenStreetMap contributors（ODbL）。",
+    description: "30 天地圖挑戰 Day 23 味覺：日本的店名裡含某個料理詞的店家數。資料只涵蓋日本，要把地圖移到日本才看得到圓點。資料是 OpenStreetMap（Overpass 擷取日 2026-11-22）的餐廳、速食、咖啡店、美食街、酒館與酒吧，落在 47 都道府縣內的 204,709 處，彙總到 H3 六角格、畫在格心。選單可選：うどん（烏龍麵）、お好み焼（御好燒（大阪燒／廣島燒））、たこ焼（章魚燒）、そば（蕎麥麵）、牛たん（牛舌）、ジンギスカン（成吉思汗烤羊肉）、もつ鍋（牛腸鍋）、もんじゃ（文字燒）。圓面積正比於該格家數，只有 1–2 家也照畫；家數多的詞整體畫得比較小，大格與小格的比例也不同，不同詞、不同國家、不同縮放之間不能用圓的大小互比。縮小時每格約 253 平方公里，放大到 8 級以上換成約 5.2 平方公里的小格。點圓點看該詞、該格家數與資料日期。只計店名含該詞的店；不代表口味偏好。OSM 為志願者繪製，非全國名冊，都會區與觀光地收錄較完整，數字不宜與其他國家並列。圓點是格子中心，不是店家位置，不顯示店名與地址。來源：© OpenStreetMap contributors（ODbL）。",
     topics: ["味覺", "店名", "餐飲", "日本", "OpenStreetMap", "OSM", "30 天地圖挑戰"],
   },
 
@@ -13719,7 +13719,7 @@ const STATIC_LAYER_MANIFEST = {
     // 命中率極差），GIS_LAYERS 收的就是它 —— 不是渲染層。
     popup: "roadCongestion",
     params: { count: 2, kinds: ["slider", "slider"] },
-    description: "省道 TDX live_highway 路況（5 分鐘槽，feature-state 染色）",
+    description: "省道即時路況（交通部 TDX，以 5 分鐘為一段，依車速上色）",
     topics: ["交通", "即時", "壅塞", "省道"],
   },
 
@@ -14116,7 +14116,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: null,
     popup: null,
     params: { count: 2, kinds: ["slider", "slider"] },
-    description: "發電廠 additive bloom 視覺實驗層（疊在 facPrimary 上）",
+    description: "發電廠光暈視覺實驗層（疊在「發電廠 主要・運轉中」上）",
     topics: ["能源", "電力", "視覺實驗", "OWNER_ONLY"],
   },
 
@@ -14271,7 +14271,7 @@ const STATIC_LAYER_MANIFEST = {
     // 兩百多萬點刻意不接點擊（GIS_LAYERS 無條目）—— legend 有、popup 沒有，兩者無關。
     popup: null,
     params: { count: 5, kinds: ["multiSelect", "slider", "slider", "slider", "slider"] },
-    description: "台電全國電桿 296 萬點（pole_type 5 類分色，熱區與全台顯示可切）",
+    description: "台電全國電桿 296 萬點（依電桿類型分 5 類上色，熱區與全台顯示可切）",
     topics: ["能源", "電網", "電桿"],
   },
 
@@ -14295,7 +14295,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: null,
     popup: null,
     params: { count: 2, kinds: ["slider", "slider"] },
-    description: "輸電線 bloom 視覺實驗層（Mapbox 4-pass line-blur，對照 Three.js additive）",
+    description: "輸電線光暈視覺實驗層（以多層模糊線條呈現，與立體光暈版對照）",
     topics: ["能源", "電網", "視覺實驗", "OWNER_ONLY"],
   },
 
@@ -14319,7 +14319,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: null,
     popup: null,
     params: { count: 2, kinds: ["slider", "slider"] },
-    description: "EHV 變電所 additive bloom 視覺實驗層（疊在 osmSubstationsEhv 上）",
+    description: "超高壓變電所光暈視覺實驗層（疊在「變電所 超高壓」上）",
     topics: ["能源", "電網", "視覺實驗", "OWNER_ONLY"],
   },
   // ══════════════════════════════════════════════════════════════════
@@ -14652,7 +14652,7 @@ const STATIC_LAYER_MANIFEST = {
     //    （8 個 layer 共用的那個）是**不同的 layerType**。名字像但 panel 不同。
     popup: "industrialPowerPlant",
     params: { count: 3, kinds: ["slider", "toggle", "slider"] },
-    description: "OSM 火力發電廠廠區面（與 SSOT 的點位 facPrimary 互補）",
+    description: "開放街圖的火力發電廠廠區面（與「發電廠 主要・運轉中」的點位互補）",
     topics: ["能源", "石化", "工業", "發電廠", "OWNER_ONLY"],
   },
 
@@ -15257,13 +15257,13 @@ const STATIC_LAYER_MANIFEST = {
   },
 
   // ══════════ 公共生活 Public life（OSM snapshot；非完整官方清冊）══════════
-  drinkingWaterPoints: { key: "drinkingWaterPoints", country: "TW", section: { theme: "基礎建設 Infrastructure", group: "公共生活 Public Life" }, ...layerName({ zh: "飲水點", alt: "Drinking Water" }), expandable: true, color: PUBLIC_LIFE_COLORS.drinkingWaterPoints, icon: Droplet, upstream: { status: "verified", datasets: [{ datasetId: "poi.public_life_osm", confidence: "MED" }], note: "OpenStreetMap snapshot exploration；非完整官方清冊。" }, dataClass: "B", source: { kind: "pmtiles", sourceId: "drinking-water-points", url: "./public_life/drinking_water_points.pmtiles", sourceLayer: "drinking_water_points", minzoom: 0, maxzoom: 14 }, legend: "drinkingWaterPoints", popup: "drinkingWaterPoints", params: { count: 2, kinds: ["slider", "slider"] }, description: "OSM 標記飲水點的 snapshot exploration，非完整官方清冊；z0–z14 保留每筆可定位實體。", topics: ["公共生活", "OSM", "飲水"] },
+  drinkingWaterPoints: { key: "drinkingWaterPoints", country: "TW", section: { theme: "基礎建設 Infrastructure", group: "公共生活 Public Life" }, ...layerName({ zh: "飲水點", alt: "Drinking Water" }), expandable: true, color: PUBLIC_LIFE_COLORS.drinkingWaterPoints, icon: Droplet, upstream: { status: "verified", datasets: [{ datasetId: "poi.public_life_osm", confidence: "MED" }], note: "OpenStreetMap snapshot exploration；非完整官方清冊。" }, dataClass: "B", source: { kind: "pmtiles", sourceId: "drinking-water-points", url: "./public_life/drinking_water_points.pmtiles", sourceLayer: "drinking_water_points", minzoom: 0, maxzoom: 14 }, legend: "drinkingWaterPoints", popup: "drinkingWaterPoints", params: { count: 2, kinds: ["slider", "slider"] }, description: "開放街圖標記的飲水點快照，探索用，不是完整官方清冊；任何縮放都保留每一筆可定位的點。", topics: ["公共生活", "OSM", "飲水"] },
   publicWasteBaskets: { key: "publicWasteBaskets", country: "TW", section: { theme: "基礎建設 Infrastructure", group: "公共生活 Public Life" }, ...layerName({ zh: "公共垃圾桶", alt: "Waste Baskets" }), expandable: true, color: PUBLIC_LIFE_COLORS.publicWasteBaskets, icon: Trash2, upstream: { status: "verified", datasets: [{ datasetId: "poi.public_life_osm", confidence: "MED" }], note: "OpenStreetMap snapshot exploration；非完整官方清冊。" }, dataClass: "A", source: { kind: "geojson", sourceId: "public-waste-baskets", url: "./public_life/public_waste_baskets.geojson" }, legend: "publicWasteBaskets", popup: "publicWasteBaskets", params: { count: 2, kinds: ["slider", "slider"] }, description: "OSM 標記公共垃圾桶的 snapshot exploration，非完整官方清冊。", topics: ["公共生活", "OSM", "廢棄物"] },
   materialRecyclingPoints: { key: "materialRecyclingPoints", country: "TW", section: { theme: "基礎建設 Infrastructure", group: "公共生活 Public Life" }, ...layerName({ zh: "資源回收點", alt: "Recycling" }), expandable: true, color: PUBLIC_LIFE_COLORS.materialRecyclingPoints, icon: Recycle, upstream: { status: "verified", datasets: [{ datasetId: "poi.public_life_osm", confidence: "MED" }], note: "OpenStreetMap snapshot exploration；materials 未標註時不推論可回收材料。" }, dataClass: "A", source: { kind: "geojson", sourceId: "material-recycling-points", url: "./public_life/material_recycling_points.geojson" }, legend: "materialRecyclingPoints", popup: "materialRecyclingPoints", params: { count: 3, kinds: ["multiSelect", "slider", "slider"] }, description: "OSM 標記資源回收點；僅顯示來源明列的材料。", topics: ["公共生活", "OSM", "回收"] },
-  disasterShelters: { key: "disasterShelters", country: "TW", section: { theme: "民防避難 Civil Defense", group: "避難設施" }, ...layerName({ zh: "預定收容處所", alt: "Disaster Shelters" }), expandable: true, color: PUBLIC_LIFE_COLORS.disasterShelters, icon: ShieldAlert, upstream: { status: "verified", datasets: [{ datasetId: "emergency_response.shelters", confidence: "HIGH" }], note: "內政部消防署 73242 預定收容處所；不代表目前已開設。" }, dataClass: "B", source: { kind: "pmtiles", sourceId: "disaster-shelters", url: "./public_life/disaster_shelters.pmtiles", sourceLayer: "disaster_shelters", minzoom: 0, maxzoom: 14 }, legend: "disasterShelters", popup: "disasterShelters", params: { count: 3, kinds: ["multiSelect", "slider", "slider"] }, description: "全國預定天災收容處所；不代表目前已開設；z0–z14 保留每筆有效座標。", topics: ["公共生活", "災害", "政府開放資料"] },
+  disasterShelters: { key: "disasterShelters", country: "TW", section: { theme: "民防避難 Civil Defense", group: "避難設施" }, ...layerName({ zh: "預定收容處所", alt: "Disaster Shelters" }), expandable: true, color: PUBLIC_LIFE_COLORS.disasterShelters, icon: ShieldAlert, upstream: { status: "verified", datasets: [{ datasetId: "emergency_response.shelters", confidence: "HIGH" }], note: "內政部消防署 73242 預定收容處所；不代表目前已開設。" }, dataClass: "B", source: { kind: "pmtiles", sourceId: "disaster-shelters", url: "./public_life/disaster_shelters.pmtiles", sourceLayer: "disaster_shelters", minzoom: 0, maxzoom: 14 }, legend: "disasterShelters", popup: "disasterShelters", params: { count: 3, kinds: ["multiSelect", "slider", "slider"] }, description: "全國預定天災收容處所；不代表目前已開設；任何縮放都保留每一筆有效座標。", topics: ["公共生活", "災害", "政府開放資料"] },
   playgrounds: { key: "playgrounds", country: "TW", section: { theme: "運動休閒 Sports & Leisure", group: "公園 Parks" }, ...layerName({ zh: "遊戲場", alt: "Playgrounds" }), expandable: true, color: PUBLIC_LIFE_COLORS.playgrounds, icon: PartyPopper, upstream: { status: "verified", datasets: [{ datasetId: "poi.public_life_osm", confidence: "MED" }], note: "OpenStreetMap snapshot exploration；非完整官方清冊。" }, dataClass: "A", source: { kind: "geojson", sourceId: "playgrounds", url: "./public_life/playgrounds.geojson" }, legend: "playgrounds", popup: "playgrounds", params: { count: 2, kinds: ["slider", "slider"] }, description: "OSM 遊戲場 snapshot exploration，非完整官方清冊。", topics: ["公共生活", "公園", "OSM"] },
-  accessibleParkFacilities: { key: "accessibleParkFacilities", country: "TW", section: { theme: "基礎建設 Infrastructure", group: "公共生活 Public Life" }, ...layerName({ zh: "無障礙設施探索", alt: "Accessibility" }), expandable: true, color: PUBLIC_LIFE_COLORS.accessibleParkFacilities, icon: Accessibility, upstream: { status: "verified", datasets: [{ datasetId: "poi.public_life_osm", confidence: "MED" }], note: "wheelchair=yes/limited/no/unknown 依 OSM 標記；unknown 不等於 false。" }, dataClass: "B", source: { kind: "pmtiles", sourceId: "accessible-park-facilities", url: "./public_life/accessible_park_facilities.pmtiles", sourceLayer: "accessible_park_facilities", minzoom: 0, maxzoom: 14 }, legend: "accessibleParkFacilities", popup: "accessibleParkFacilities", params: { count: 5, kinds: ["multiSelect", "multiSelect", "palette", "slider", "slider"] }, description: "OSM 廣義無障礙標記設施 snapshot，含出入口、公廁、遊戲場、路徑與其他 POI；unknown 不等於無障礙否；z0–z14 保留每筆實體。", topics: ["公共生活", "無障礙", "OSM"] },
-  bicycleSupport: { key: "bicycleSupport", country: "TW", section: { theme: "交通 Move", group: "共享運具" }, ...layerName({ zh: "自行車支援", alt: "Bicycle Support" }), expandable: true, color: PUBLIC_LIFE_COLORS.bicycleSupport, icon: Bike, upstream: { status: "verified", datasets: [{ datasetId: "poi.public_life_osm", confidence: "MED" }], note: "OpenStreetMap snapshot exploration；非完整官方清冊。" }, dataClass: "B", source: { kind: "pmtiles", sourceId: "bicycle-support", url: "./public_life/bicycle_support.pmtiles", sourceLayer: "bicycle_support", minzoom: 0, maxzoom: 14 }, legend: "bicycleSupport", popup: "bicycleSupport", params: { count: 4, kinds: ["multiSelect", "palette", "slider", "slider"] }, description: "OSM 自行車支援設施 snapshot exploration，非完整官方清冊；z0–z14 保留每筆實體。", topics: ["公共生活", "自行車", "OSM"] },
+  accessibleParkFacilities: { key: "accessibleParkFacilities", country: "TW", section: { theme: "基礎建設 Infrastructure", group: "公共生活 Public Life" }, ...layerName({ zh: "無障礙設施探索", alt: "Accessibility" }), expandable: true, color: PUBLIC_LIFE_COLORS.accessibleParkFacilities, icon: Accessibility, upstream: { status: "verified", datasets: [{ datasetId: "poi.public_life_osm", confidence: "MED" }], note: "wheelchair=yes/limited/no/unknown 依 OSM 標記；unknown 不等於 false。" }, dataClass: "B", source: { kind: "pmtiles", sourceId: "accessible-park-facilities", url: "./public_life/accessible_park_facilities.pmtiles", sourceLayer: "accessible_park_facilities", minzoom: 0, maxzoom: 14 }, legend: "accessibleParkFacilities", popup: "accessibleParkFacilities", params: { count: 5, kinds: ["multiSelect", "multiSelect", "palette", "slider", "slider"] }, description: "開放街圖廣義無障礙標記設施快照，含出入口、公廁、遊戲場、路徑與其他地點；標記不明不等於沒有無障礙；任何縮放都保留每一筆。", topics: ["公共生活", "無障礙", "OSM"] },
+  bicycleSupport: { key: "bicycleSupport", country: "TW", section: { theme: "交通 Move", group: "共享運具" }, ...layerName({ zh: "自行車支援", alt: "Bicycle Support" }), expandable: true, color: PUBLIC_LIFE_COLORS.bicycleSupport, icon: Bike, upstream: { status: "verified", datasets: [{ datasetId: "poi.public_life_osm", confidence: "MED" }], note: "OpenStreetMap snapshot exploration；非完整官方清冊。" }, dataClass: "B", source: { kind: "pmtiles", sourceId: "bicycle-support", url: "./public_life/bicycle_support.pmtiles", sourceLayer: "bicycle_support", minzoom: 0, maxzoom: 14 }, legend: "bicycleSupport", popup: "bicycleSupport", params: { count: 4, kinds: ["multiSelect", "palette", "slider", "slider"] }, description: "開放街圖自行車支援設施快照，探索用，不是完整官方清冊；任何縮放都保留每一筆。", topics: ["公共生活", "自行車", "OSM"] },
   nationalParks: { key: "nationalParks", country: "TW", section: { theme: "自然保育 Conservation", group: "保護區 Protected Areas" }, ...layerName({ zh: "國家（自然）公園", alt: "National Parks" }), expandable: true, color: "#15803d", icon: TreePine, upstream: { status: "verified", datasets: [{ datasetId: "tourism.national_park_boundaries", confidence: "HIGH" }], note: "官方計畫邊界；各園版次不同，不代表即時開放或管制狀態。" }, dataClass: "B", source: [
       { kind: "pmtiles", sourceId: "national-parks", url: "./public_life/national_parks.pmtiles", sourceLayer: "national_parks", minzoom: 4, maxzoom: 12 },
       { kind: "pmtiles", sourceId: "national-parks-points", url: "./public_life/national_parks_points.pmtiles", sourceLayer: "national_parks_points", minzoom: 4, maxzoom: 10 },
