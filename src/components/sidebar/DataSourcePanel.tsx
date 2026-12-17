@@ -23,7 +23,8 @@ import { SubGroupLabel } from "./ThemeBanner";
 import { LAYER_ICONS } from "./layerIcons";
 import { railPalette, RailThemeContext } from "./railTheme";
 import { THEMES, LAYER_COLORS, layerDisplayName, themeKey, themeName, type ThemeRef } from "./layerCatalog";
-import { UPSTREAM_REGISTRY, resolveUpstreamDatasets, type UpstreamStatus } from "../../data/upstreamRegistry";
+import { UPSTREAM_REGISTRY, resolveUpstreamDatasets, type DerivationType, type UpstreamStatus } from "../../data/upstreamRegistry";
+import type { MessageKey } from "../../i18n/keys";
 import { getLayerNotes, getLayerSourceInfo, resolveSourceText } from "../../data/layerSourceInfo";
 import { useDataCatalogForLayer } from "../../hooks/useDataCatalog";
 import { searchLayers } from "../../lib/layerSearch";
@@ -33,6 +34,18 @@ import { loadRegionalStatisticsValues, type StatisticsSource } from "../../data/
 import { COLORS, BORDER, CONTROL, LIGHT, FONT_CJK, FONT_DATA, FONT_SIZE, RADIUS } from "../../styles/designTokens";
 import type { LayerVisibility } from "../../types";
 import { useAllCountryPacks } from "../../countries/packs";
+
+/** 派生類型顯示名（§6.3：不印內部代碼） */
+const DERIVATION_LABEL_KEYS: Readonly<Record<DerivationType, MessageKey>> = {
+  isochrone: "dataSources.derivation.isochrone",
+  coverage: "dataSources.derivation.coverage",
+  inverse: "dataSources.derivation.inverse",
+  aggregate: "dataSources.derivation.aggregate",
+  ratio: "dataSources.derivation.ratio",
+  intersect: "dataSources.derivation.intersect",
+  temporal_diff: "dataSources.derivation.temporal_diff",
+  custom: "dataSources.derivation.custom",
+};
 
 function comparisonInputUrl(value: unknown): string | undefined {
   if (typeof value !== "string") return undefined;
@@ -338,7 +351,7 @@ export function DataSourceCard({
       title: t("dataSources.block.lineage"),
       desc: ref?.processing ?? null,
       facts: facts(
-        { k: t("dataSources.fact.type"), v: ref?.derivationType ?? "custom" },
+        { k: t("dataSources.fact.type"), v: t(DERIVATION_LABEL_KEYS[ref?.derivationType ?? "custom"]) },
         ref?.derivedFromLayers?.length ? { k: t("dataSources.fact.derivedFrom"), v: ref.derivedFromLayers.map((key) => layerDisplayName(key as keyof LayerVisibility)).join("、") } : null,
       ),
       tooltip: upstreamIds.join("、") || null,

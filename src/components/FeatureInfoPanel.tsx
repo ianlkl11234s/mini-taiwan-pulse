@@ -439,6 +439,8 @@ export function FeatureInfoPanel({ feature, onClose, reservoirContext, isDarkThe
         backdropFilter: "blur(14px)",
         WebkitBackdropFilter: "blur(14px)",
         border: `1px solid ${c.border}`,
+        // 開啟時程式 focus 只為了接 Esc；容器不是可操作控制項，不畫瀏覽器預設 focus 外框（設計規範 §5.2 框色固定）
+        outline: "none",
         borderRadius: RADIUS.xl,
         padding: "12px 14px",
         fontFamily: FONT_CJK,
@@ -448,6 +450,7 @@ export function FeatureInfoPanel({ feature, onClose, reservoirContext, isDarkThe
       {/* Close button */}
       <button
         type="button"
+        className="fi-close"
         aria-label={i18n.t("popup.common.close")}
         title={i18n.t("popup.common.close")}
         onClick={onClose}
