@@ -99,6 +99,27 @@ test("兩端 SessionStart 共用可執行腳本，離線只回短路由", () => 
   assert.ok(out.additionalContext.length < 1800);
 });
 
+test("load-session 自動快轉：journal 有 staged 改動時不動，只有未暫存時照常快轉並保留內容", () => {
+  const dir = mkdtempSync(resolve(tmpdir(), "ags-ff-"));
+  const sh = (cmd) => execFileSync("bash", ["-c", cmd], { cwd: dir, encoding: "utf8" });
+  const fn = read(".claude/memory/load-session.sh").match(/^ags_ff\(\) \{[\s\S]*?^\}/m)[0];
+  writeFileSync(resolve(dir, "ff.sh"), `${fn}\nags_ff "$PWD" origin/main; echo "rc=$? $AGS_BLOCK"\n`);
+  const id = "-c user.email=t@t -c user.name=t";
+  try {
+    sh([`git init -q -b main up && cd up && mkdir journal && echo "journal/*.md merge=union" > .gitattributes`,
+      `echo a > journal/j.md && git add -A && git ${id} commit -qm init && cd .. && git clone -q up local`,
+      `cd up && echo b >> journal/j.md && git ${id} commit -qam up && cd ../local && git fetch -q`,
+      `echo c >> journal/j.md && git add journal/j.md && echo d >> journal/j.md`].join(" && "));
+    assert.match(sh("cd local && bash ../ff.sh"), /rc=1 .*staged/);
+    assert.equal(sh("cd local && git status --short"), "MM journal/j.md\n");
+    sh("cd local && git reset -q journal/j.md");
+    assert.match(sh("cd local && bash ../ff.sh"), /rc=0/);
+    assert.equal(sh("cd local && git status --short && cat journal/j.md"), " M journal/j.md\na\nb\nc\nd\n");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("盤點保留停用專案、同 ID 歷史和過期無 ID 列，不把封存當現況", () => {
   const text = projects.replace("A-10 |", "— |").replace("## 已結案", [
     "| 專案 | 狀態 | 下一步 | 正本 | 最後進展 |",
