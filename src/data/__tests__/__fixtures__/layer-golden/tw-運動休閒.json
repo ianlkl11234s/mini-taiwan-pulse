@@ -838,56 +838,48 @@
           "minzoom": null,
           "paint": {
             "dark": {
-              "line-blur": 6,
-              "line-color": "#fde047",
-              "line-opacity": 0.45,
-              "line-width": 12
-            },
-            "light": {
-              "line-blur": 6,
-              "line-color": "#a16207",
-              "line-opacity": 0.45,
-              "line-width": 12
-            }
-          },
-          "suffix": "focus-wide",
-          "type": "line"
-        },
-        {
-          "filter": [
-            "==",
-            [
-              "get",
-              "venue_id"
-            ],
-            "__none__"
-          ],
-          "layout": {
-            "line-cap": "round",
-            "line-join": "round"
-          },
-          "minzoom": null,
-          "paint": {
-            "dark": {
               "line-color": "#fde047",
               "line-opacity": 1,
-              "line-width": 4
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                10,
+                2,
+                14,
+                3.5
+              ]
             },
             "light": {
               "line-color": "#a16207",
               "line-opacity": 1,
-              "line-width": 4
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                10,
+                2,
+                14,
+                3.5
+              ]
             }
           },
-          "suffix": "focus-core",
+          "suffix": "focus",
           "type": "line"
         }
       ],
       "pmtiles": null,
       "rebuildOnParamChange": [
         "line",
-        "focus-wide",
-        "focus-core"
+        "focus"
       ],
       "sourceId": "sports-event-routes",
       "sourceUrl": "./sports/sports_event_routes_20261217.geojson"
@@ -3068,7 +3060,7 @@
             "value": "finished"
           },
           {
-            "label": "未知",
+            "label": "狀態未知",
             "value": "unknown"
           }
         ],
