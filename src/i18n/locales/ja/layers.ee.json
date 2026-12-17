@@ -4,5 +4,8 @@
   "layer.eeNatura2000": "Natura 2000",
   "layer.eeNavMarks": "航路標識・灯台",
   "layer.eeFerriesTimetable": "フェリー航路（時刻表）",
-  "layer.eeFerriesOsm": "フェリー航路（OSM）"
+  "layer.eeFerriesOsm": "フェリー航路（OSM）",
+  "layer.eeRailBaltica": "レール・バルティカ計画ルート",
+  "layer.eeMires": "湿原",
+  "layer.eeSpringsKarst": "湧水・カルスト"
 }

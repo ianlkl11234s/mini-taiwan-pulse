@@ -246,6 +246,8 @@
   "mobileSheet.expand": "レイヤーと検索を開く",
   "globe.withData": "{count} か国にデータあり",
   "globe.layersUnit": "レイヤー",
+  "globe.unverified": "領土未確認",
+  "globe.unverifiedTitle": "破線の枠：この海外領土にデータがあるかは未確認",
   "globe.cardAria": "{country}の概要",
   "globe.cardSummary": "{layers} レイヤー · {themes} テーマ",
   "globe.highlights": "代表レイヤー",

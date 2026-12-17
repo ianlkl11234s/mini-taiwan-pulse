@@ -10577,7 +10577,7 @@ const STATIC_LAYER_MANIFEST = {
       kind: "custom",
       note: "usePrecipRasterLayer：Supabase RPC get_latest_precipitation_raster / get_precipitation_raster_frames 取柵格影像 frames → image source + raster layer（precip-raster / precip-raster-layer），依 timeStore 換 frame —— 非 OVERLAY_REGISTRY",
     },
-    legend: null,
+    legend: "precipRaster",
     popup: null,
     params: { count: 2, kinds: ["slider", "select"] },
     description: "累積雨量柵格圖（多時距累積，隨時間軸播放）",

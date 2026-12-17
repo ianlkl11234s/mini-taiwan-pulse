@@ -223,6 +223,7 @@ export const PowerGenerationBeamHost: LayerHostComponent = ({ deps }) => {
     p.powerGenerationHeight ?? 1,
     p.powerGenerationScale ?? 1,
     paramBool(values, "powerGenerationUnit", "powerGenerationUnit3D"),
+    p.powerGenerationUnitCatMask,
   );
   return null;
 };

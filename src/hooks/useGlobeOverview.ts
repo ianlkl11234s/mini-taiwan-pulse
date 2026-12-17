@@ -2,17 +2,19 @@
  * 地球總覽（spec §5.47，第一階段）的接線：何時出現、第一次出現時載入國土形狀、掛圖層與國碼標籤、換底圖重掛。
  *
  * 出現規則：地圖停穩 600ms（同 §5.42 的 `createViewportSettleWatcher`）後縮放 < 3.0 才出現；縮放一過 3.0 立刻收起。
- * 不出現：`enabled=false`（拍攝模式、並排比較）、私人畫面（判斷當下讀 ref）、Agent 移動鏡頭的那一段。
+ * 不出現：`enabled=false`（拍攝模式、並排比較）、私人畫面（判斷當下讀 ref）、Agent 移動鏡頭途中（停穩後照常出現，GLOBE-4）。
  * 狀態留在本 hook（由 `GlobeOverview` 元件呼叫），縮放不會讓 App 重繪。
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import mapboxgl, { type Map as MapboxMap } from "mapbox-gl";
 import { useViewerIsOwner, useVisibleCountries } from "../state/countryStore";
 import { countryLayerCounts } from "../components/sidebar/countryLayerCounts";
+import { countryLayerKeys } from "../components/sidebar/layerPanels";
+import { globeTerritoryStates } from "../constants/globeTerritories";
 import type { CountryCode } from "../constants/countries";
-import { GLOBE_OVERVIEW_MAX_ZOOM, GLOBE_OVERVIEW_SETTLE_MS, globeCountries, globeEdgeCountries, globeOverviewVisible, resolveLabelCollisions, type GlobeCountry } from "../map/globeOverviewModel";
+import { globeCountries, globeEdgeCountries, resolveLabelCollisions, type GlobeCountry } from "../map/globeOverviewModel";
 import { applyGlobePaint, ensureGlobeLayers, globeLayersPresent, keepGlobeLayersBelowData, removeGlobeLayers, type GlobeShapes } from "../map/globeOverviewLayers";
-import { createViewportSettleWatcher } from "./useViewportCountry";
+import { watchGlobeOverviewVisibility } from "./globeOverviewVisibility";
 import { isResearchMotionActive, prefersReducedMotion } from "../research/researchMotion";
 import { withLoading } from "../lib/loadingRegistry";
 
@@ -81,7 +83,7 @@ export function useGlobeOverview({
   compactLabels?: boolean;
   /** 標籤被按下（pointerdown）：呼叫端記下國碼，等地圖 click 確認沒被資料圖層接手 */
   onLabelPress?: (code: CountryCode) => void;
-}): { shown: boolean; countries: GlobeCountry[]; edge: CountryCode[] } {
+}): { shown: boolean; countries: GlobeCountry[]; edge: CountryCode[]; hasUnknownTerritory: boolean } {
   const isOwner = useViewerIsOwner();
   const visible = useVisibleCountries();
   // `useVisibleCountries` 每次重繪都回新陣列：用國碼串當 key，否則標籤 effect 每次重繪都重掛（第二階段加了 setEdge 會變無限迴圈）
@@ -90,6 +92,8 @@ export function useGlobeOverview({
     () => globeCountries(visible, isOwner, countryLayerCounts(visible.map((c) => c.code), isOwner)),
     [visibleKey, isOwner],
   );
+  // 海外領地依自己的資料涵蓋上色（GLOBE-6）：確定無資料、未確認的不跟母國上色
+  const territories = useMemo(() => globeTerritoryStates(countries.map((c) => c.code), countryLayerKeys), [countries]);
   const [shown, setShown] = useState(false);
   const [shapes, setShapes] = useState<GlobeShapes | null>(null);
   const [edge, setEdge] = useState<CountryCode[]>([]);
@@ -108,24 +112,12 @@ export function useGlobeOverview({
       setShown(false);
       return;
     }
-    const settle = (_center: [number, number], zoom: number) => setShown(globeOverviewVisible(zoom, isPrivateViewRef.current()));
-    const dispose = createViewportSettleWatcher({
+    return watchGlobeOverviewVisibility({
       map,
-      settleMs: GLOBE_OVERVIEW_SETTLE_MS,
       isAgentMotion: () => isResearchMotionActive(map),
-      onSettle: settle,
-      onSkip: () => setShown(false),
+      isSuppressed: () => isPrivateViewRef.current(),
+      onChange: setShown,
     });
-    const onZoom = () => { if (map.getZoom() >= GLOBE_OVERVIEW_MAX_ZOOM) setShown(false); };
-    const onStart = () => { if (isResearchMotionActive(map)) setShown(false); };
-    map.on("zoom", onZoom);
-    map.on("movestart", onStart);
-    if (!map.isMoving()) settle([0, 0], map.getZoom());
-    return () => {
-      dispose();
-      map.off("zoom", onZoom);
-      map.off("movestart", onStart);
-    };
   }, [map, enabled]);
 
   // 第一次出現才載入形狀
@@ -137,8 +129,8 @@ export function useGlobeOverview({
   }, [shown, shapes]);
 
   // 地圖圖層：掛上後一直留著（隱藏＝不透明度 0、maxzoom 3 以上不畫），換底圖重掛
-  const paintRef = useRef({ countries, isDark, shown, reducedMotion: false, selected });
-  paintRef.current = { countries, isDark, shown, reducedMotion: prefersReducedMotion(), selected };
+  const paintRef = useRef({ countries, isDark, shown, reducedMotion: false, selected, hiddenTerritories: territories.hidden, unknownTerritories: territories.unknown });
+  paintRef.current = { countries, isDark, shown, reducedMotion: prefersReducedMotion(), selected, hiddenTerritories: territories.hidden, unknownTerritories: territories.unknown };
   useEffect(() => {
     if (!map || !shapes) return;
     const ensure = () => { try { ensureGlobeLayers(map, shapes, paintRef.current); } catch { /* 樣式重載中：下一次 idle 再掛 */ } };
@@ -169,7 +161,7 @@ export function useGlobeOverview({
       applyGlobePaint(map, paintRef.current);
       if (shown) keepGlobeLayersBelowData(map);
     } catch { /* 樣式重載中：style.load 會重掛 */ }
-  }, [map, shapes, countries, isDark, shown, selected]);
+  }, [map, shapes, countries, territories, isDark, shown, selected]);
 
   // 國碼標籤（Marker）：只在總覽出現時存在；地球背面由 Mapbox 自動隱藏
   useEffect(() => {
@@ -243,5 +235,5 @@ export function useGlobeOverview({
 
   useEffect(() => { recrowdRef.current?.(); }, [selected]);
 
-  return { shown: shown && shapes !== null, countries, edge };
+  return { shown: shown && shapes !== null, countries, edge, hasUnknownTerritory: territories.unknown.length > 0 };
 }

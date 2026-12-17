@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { COUNTRIES, visibleCountries } from "../../constants/countries";
 import { countryLayerCounts } from "../../components/sidebar/countryLayerCounts";
 import {
+  mobileCardFlyOffset,
   GLOBE_EDGE_MAX_ANGLE, GLOBE_OVERVIEW_MAX_ZOOM, isLabelFacing, globeEdgeCountries, GLOBE_TIER_FILL_OPACITY, GLOBE_TIER_MIN, globeBeforeId, globeCountries, globeLayersInOrder, globeOverviewVisible, globeTier, isSmallCountry,
   type GlobeCountry,
   type GlobeLabelBox,
@@ -154,5 +155,16 @@ describe("點擊優先順序：國家卡 vs 全畫面讀值圖層", () => {
     expect(globeClaimsFieldClick(true, true, false)).toBe(false);
     expect(globeClaimsFieldClick(true, false, true)).toBe(false);
     expect(globeClaimsFieldClick(false, true, true)).toBe(false);
+  });
+});
+
+describe("手機轉國家的鏡頭偏移（GLOBE-5）", () => {
+  it("國家中心往上偏卡片高度一半，落在卡片上方", () => {
+    expect(mobileCardFlyOffset(300)).toEqual([0, -150]);
+    expect(mobileCardFlyOffset(301)).toEqual([0, -151]);
+  });
+  it("量不到卡片高度時不偏移", () => {
+    expect(mobileCardFlyOffset(0)).toBeUndefined();
+    expect(mobileCardFlyOffset(Number.NaN)).toBeUndefined();
   });
 });

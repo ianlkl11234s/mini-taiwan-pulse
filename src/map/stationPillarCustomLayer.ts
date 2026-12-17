@@ -2,6 +2,7 @@ import type { CustomLayerInterface, Map as MapboxMap } from "mapbox-gl";
 import * as THREE from "three";
 import { StationPillarScene } from "../three/StationPillarScene";
 import type { StationPillarData } from "../three/StationPillarScene";
+import { filterRowsByCategory } from "../data/categoryFilter3d";
 
 export interface StationPillarGroupOptions {
   pillarColor: { dark: number; light: number };
@@ -11,6 +12,8 @@ export interface StationPillarGroupOptions {
   /** 同一個 layer 的 Mapbox 與 Three.js 光柱共用的透明度倍率。未提供時維持 1。 */
   getOpacity?: () => number;
   getIsVisible: () => boolean;
+  /** 吃圖例類別篩選（RV-F039）：layerKey＝規格表的圖層 key、getMask＝目前 bitmask（undefined＝全選） */
+  categoryFilter?: { layerKey: string; getMask: () => number | undefined };
 }
 
 export interface CombinedStationPillarLayerOptions {
@@ -29,6 +32,7 @@ export function createCombinedStationPillarLayer(
     key,
     scene: new StationPillarScene(group.pillarColor.dark, group.pillarColor.light),
     initialized: false,
+    appliedMask: undefined as number | undefined,
     group,
   }));
 
@@ -56,11 +60,14 @@ export function createCombinedStationPillarLayer(
 
       for (const entry of entries) {
         // 延遲初始化：等 positions 準備好
-        if (!entry.initialized) {
+        const cf = entry.group.categoryFilter;
+        const mask = cf?.getMask();
+        if (!entry.initialized || (cf && mask !== entry.appliedMask)) {
           const positions = entry.group.getPositions();
           if (positions.length > 0) {
-            entry.scene.setPositions(positions);
+            entry.scene.setPositions(cf ? (filterRowsByCategory(cf.layerKey, positions, (p) => p.category, mask) as StationPillarData[]) : positions);
             entry.initialized = true;
+            entry.appliedMask = mask;
           }
         }
 

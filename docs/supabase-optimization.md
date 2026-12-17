@@ -16,6 +16,7 @@
 | **R3** | 排程只算增量：比每小時密的 refresh 一律 `refresh_<x>_incremental`，整天全量只允許夜間一次（`refresh-<x>-yesterday`）當安全網；頻率不可快於資料實際更新 | gis-platform CI L1；每週體檢列「單一 SQL 每天磁碟讀 >1 GB」 |
 | **R4** | 監控不可掃資料表：用收集器自己記的時間或輕量狀態表 | data-collectors handbook `operations.md` §8；code review |
 | R5 | 收集器批次寫入用固定形狀 SQL（每張表一種 queryid）；2026-11-12 由建議升為必須 | data-collectors handbook `operations.md` §8 |
+| R6 | 新表必登記保留期限（`metadata.retention_policies`）與 S3 正本（`-- s3: <前綴>`；不累積的表 `-- s3: na <理由>`），正本 ADR-0026 §6 | gis-platform CI `lint_migration_efficiency.py` L3（編號 ≥550；豁免 `-- lint: retention-na <理由>`／`-- lint: retention-ok <理由>`） |
 
 ### R1 前端只讀預先算好的結果
 
