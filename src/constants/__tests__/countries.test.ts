@@ -481,6 +481,20 @@ describe("countries", () => {
   ] as const)("%s 不屬於馬爾他", (_name, lng, lat) => {
     expect(countryForPoint(lng, lat)).not.toBe("MT");
   });
+  // 東帝汶第 0 波（2026-12-18）：判國框 32 個（99.84%）；首都、四極、離島、飛地判成 TL；印尼西帝汶與 Alor 島的邊境城鎮不判成 TL。TL 排在 ID 之前（判國依順序，第一個命中就算）
+  it.each([
+    ["Dili（首都）", 125.5736, -8.5569], ["Baucau", 126.4583, -8.4667], ["Suai（南岸）", 125.2569, -9.3167], ["Same", 125.6, -9.0],
+    ["Pante Macassar（Oecusse 飛地）", 124.3786, -9.2], ["Atauro 島北端", 125.57, -8.15], ["Tutuala（東端）", 127.24, -8.41], ["Jaco 島", 127.31, -8.46],
+    ["Batugade（西北邊界）", 125.0, -8.93], ["Maliana", 125.2, -8.99],
+  ] as const)("%s 屬於東帝汶", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).toBe("TL");
+  });
+  it.each([
+    ["Atambua（印尼，邊界西側）", 124.8928, -9.1061], ["Kefamenanu（印尼）", 124.4781, -9.4467], ["Kupang（印尼）", 123.6, -10.17], ["Kalabahi（印尼 Alor 島）", 124.5167, -8.2167],
+    ["Betun（印尼）", 124.8833, -9.6], ["Darwin（澳洲）", 130.8456, -12.4634],
+  ] as const)("%s 不屬於東帝汶", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).not.toBe("TL");
+  });
 
   // 挪威第 0 波（2026-12-01）：本土歸挪威；瑞典、芬蘭、俄羅斯邊境與 Svalbard、Jan Mayen 不在 NO
   it.each([
@@ -593,13 +607,20 @@ describe("countries", () => {
 
   it("印尼矩形不與其他國家矩形重疊（只可共用邊）", () => {
     const id = COUNTRIES.find((c) => c.code === "ID")!.bboxes;
-    for (const other of COUNTRIES.filter((c) => c.code !== "ID")) {
+    // 東帝汶（TL）例外：印尼西帝汶的矩形整片罩住 Oecusse 飛地與東帝汶西部，兩國矩形必然重疊；判國依順序第一個命中就算，所以 TL 排在 ID 之前（下一個測試守住順序）
+    for (const other of COUNTRIES.filter((c) => c.code !== "ID" && c.code !== "TL")) {
       for (const [w1, s1, e1, n1] of id) {
         for (const [w2, s2, e2, n2] of other.bboxes) {
           expect(w1 < e2 && w2 < e1 && s1 < n2 && s2 < n1, `ID ${[w1, s1, e1, n1]} × ${other.code} ${[w2, s2, e2, n2]}`).toBe(false);
         }
       }
     }
+  });
+
+  it("東帝汶排在印尼之前（兩國矩形重疊，判國先中 TL）", () => {
+    const codes = COUNTRIES.map((c) => c.code);
+    expect(codes.indexOf("TL")).toBeGreaterThanOrEqual(0);
+    expect(codes.indexOf("TL")).toBeLessThan(codes.indexOf("ID"));
   });
 
   it("印尼有三個時區", () => {

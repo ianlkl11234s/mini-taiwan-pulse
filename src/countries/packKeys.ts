@@ -24,6 +24,7 @@ import type { AtDataKey } from "./at/keys";
 import type { FiDataKey } from "./fi/keys";
 import type { DkDataKey } from "./dk/keys";
 import type { MtDataKey } from "./mt/keys";
+import type { TlDataKey } from "./tl/keys";
 import type { FrLayerKey } from "./fr/keys";
 export type PackLayerKey =
   | never
@@ -46,7 +47,8 @@ export type PackLayerKey =
   | AtDataKey
   | FiDataKey
   | DkDataKey
-  | MtDataKey;
+  | MtDataKey
+  | TlDataKey;
 
 import type { CnPopupType } from "./cn/popupTypes";
 import type { GbPopupType } from "./gb/popupTypes";
@@ -67,6 +69,7 @@ import type { AtPopupType } from "./at/popupTypes";
 import type { FiPopupType } from "./fi/popupTypes";
 import type { DkPopupType } from "./dk/popupTypes";
 import type { MtPopupType } from "./mt/popupTypes";
+import type { TlPopupType } from "./tl/popupTypes";
 import type { FrPopupType } from "./fr/popupTypes";
 export type PackPopupType =
   | never
@@ -89,4 +92,5 @@ export type PackPopupType =
   | AtPopupType
   | FiPopupType
   | DkPopupType
-  | MtPopupType;
+  | MtPopupType
+  | TlPopupType;

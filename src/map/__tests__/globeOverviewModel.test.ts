@@ -43,7 +43,7 @@ describe("標籤位置", () => {
   it("台灣與小國標籤放右側，其他置中", () => {
     const list = globeCountries(COUNTRIES, true, countryLayerCounts(COUNTRIES.map((c) => c.code), true));
     const side = list.filter((c) => c.labelSide).map((c) => c.code).sort();
-    expect(side).toEqual(["GU", "LU", "MT", "PR", "TW"]);
+    expect(side).toEqual(["GU", "LU", "MT", "PR", "TL", "TW"]);
   });
 });
 

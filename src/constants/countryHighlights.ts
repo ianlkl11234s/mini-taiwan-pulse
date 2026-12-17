@@ -45,6 +45,8 @@ export const COUNTRY_HIGHLIGHTS: Readonly<Partial<Record<CountryCode, readonly C
   EE: [{ key: "eeRailBaltica" }, { key: "eeMires", camera: at(23.8, 59.05, 7.5) }, { key: "eeSpringsKarst", camera: at(26.05, 59.25, 7.5) }],
   // 抽水站、自行車路網：檔頭 center、z8 起
   NL: [{ key: "nlPrimaryDikes" }, { key: "nlPumpingStations", camera: at(4.71, 52.8, 8.5) }, { key: "nlCyclingNetwork", camera: at(4.5, 51.9, 8.5) }],
+  // 帝汶海油氣田、物種紀錄、專屬經濟海域：全國或海域可見，不需另飛鏡頭
+  TL: [{ key: "tlAnpOilGasFields" }, { key: "tlSpeciesOccurrences" }, { key: "tlMarineEez" }],
   // 州油氣井：us_state_wells 檔頭 center（加州）、z6 起
   US: [{ key: "usStateWells", camera: at(-119.75, 35.5, 6.5) }, { key: "usOilGas" }, { key: "usRenewables" }],
 };

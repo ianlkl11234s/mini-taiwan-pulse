@@ -688,6 +688,26 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     "廢棄物",
     "基礎建設",
   ],
+  TL: [
+    // 東帝汶（2026-12-18 第 0–8 波；title 沿用台灣主題中文短名，比照印尼）
+    "底圖",
+    "人口社經",
+    "交通",
+    "能源",
+    "水資源",
+    "海洋",
+    "災害",
+    "環境氣候",
+    "自然保育",
+    "農業",
+    "觀光",
+    "教育",
+    "醫療",
+    "基礎建設",
+    "文化",
+    "宗教",
+    "運動休閒",
+  ],
   DK: [
     // 丹麥（2026-12-05 第 0–11 波；title 沿用台灣主題中文短名，比照芬蘭）
     "底圖",
@@ -5247,6 +5267,172 @@ const THEME_CATALOG: ThemeDef[] = [
   },
 
   // ───────────────────────────────────────────────────────────────
+  // 🇹🇱 東帝汶（2026-12-18 第 0–8 波，48 層；14 municipality、65 administrative post、442 suco）
+  // ───────────────────────────────────────────────────────────────
+  {
+    title: "底圖",
+    country: "TL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "行政邊界", layers: [fromManifest("tlAdminBoundaries")] },
+      { title: "地名", layers: [fromManifest("tlPlaces")] },
+    ],
+  },
+  {
+    title: "人口社經",
+    country: "TL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "人口分布", layers: [fromManifest("tlPopulation"), fromManifest("tlPopulationSuco")] },
+      { title: "建物", layers: [fromManifest("tlBuildings")] },
+      { title: "土地利用", layers: [fromManifest("tlLandCover")] },
+      { title: "社經指標", layers: [fromManifest("tlCensusSocioeconomic")] },
+      { title: "貧窮", layers: [fromManifest("tlMpiPoverty")] },
+    ],
+  },
+  {
+    title: "交通",
+    country: "TL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "公路", layers: [fromManifest("tlRoads")] },
+      { title: "步道", layers: [fromManifest("tlTrailsTracks")] },
+      { title: "橋梁與隧道", layers: [fromManifest("tlBridgesTunnels")] },
+      { title: "機場與港口", layers: [fromManifest("tlFerryRoutes"), fromManifest("tlPortsAirports"), fromManifest("tlAirportsOurairports")] },
+      { title: "停車", layers: [fromManifest("tlParking")] },
+    ],
+  },
+  {
+    title: "能源",
+    country: "TL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "油氣", layers: [fromManifest("tlAnpOilGasFields")] },
+      { title: "加油站", layers: [fromManifest("tlFuelStations")] },
+      { title: "管線與儲槽", layers: [fromManifest("tlOilGasFacilities")] },
+      { title: "電廠", layers: [fromManifest("tlPowerGeneration")] },
+      { title: "電網", layers: [fromManifest("tlPowerGrid")] },
+    ],
+  },
+  {
+    title: "水資源",
+    country: "TL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "河川", layers: [fromManifest("tlWaterNetwork")] },
+      { title: "水利設施", layers: [fromManifest("tlWaterFacilitiesOsm")] },
+    ],
+  },
+  {
+    title: "海洋",
+    country: "TL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "海域", layers: [fromManifest("tlMarineEez")] },
+    ],
+  },
+  {
+    title: "災害",
+    country: "TL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "地震", layers: [fromManifest("tlEarthquakes")] },
+      { title: "淹水", layers: [fromManifest("tlFloodExposure")] },
+      { title: "暴露", layers: [fromManifest("tlGar15Exposure")] },
+      { title: "災害事件", layers: [fromManifest("tlHazardEvents")] },
+    ],
+  },
+  {
+    title: "環境氣候",
+    country: "TL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "植被", layers: [fromManifest("tlNdviPost")] },
+      { title: "樹木", layers: [fromManifest("tlUrbanTrees")] },
+    ],
+  },
+  {
+    title: "自然保育",
+    country: "TL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "物種", layers: [fromManifest("tlSpeciesOccurrences")] },
+      { title: "紅樹林", layers: [fromManifest("tlGmwMangroves")] },
+      { title: "保護區", layers: [fromManifest("tlProtectedAreas")] },
+    ],
+  },
+  {
+    title: "農業",
+    country: "TL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "糧價市場", layers: [fromManifest("tlWfpMarkets")] },
+    ],
+  },
+  {
+    title: "觀光",
+    country: "TL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "自然景點", layers: [fromManifest("tlNatureAttractions")] },
+      { title: "旅宿與餐飲", layers: [fromManifest("tlStayEat")] },
+    ],
+  },
+  {
+    title: "教育",
+    country: "TL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "學校", layers: [fromManifest("tlSchools"), fromManifest("tlSchoolGrounds")] },
+    ],
+  },
+  {
+    title: "醫療",
+    country: "TL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "醫療院所", layers: [fromManifest("tlHealthFacilities")] },
+      { title: "可及性", layers: [fromManifest("tlHeigitAccess")] },
+    ],
+  },
+  {
+    title: "基礎建設",
+    country: "TL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "援助專案", layers: [fromManifest("tlIatiAidLocations")] },
+      { title: "公共工程", layers: [fromManifest("tlPublicWorksProjects")] },
+      { title: "銀行與郵局", layers: [fromManifest("tlBanksAtm"), fromManifest("tlPostalServices")] },
+    ],
+  },
+  {
+    title: "文化",
+    country: "TL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "墓區", layers: [fromManifest("tlCemeteries")] },
+      { title: "文化場館", layers: [fromManifest("tlCulturalVenues")] },
+      { title: "歷史與紀念地", layers: [fromManifest("tlHeritageSites")] },
+    ],
+  },
+  {
+    title: "宗教",
+    country: "TL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "宗教場所", layers: [fromManifest("tlWorshipPlaces")] },
+    ],
+  },
+  {
+    title: "運動休閒",
+    country: "TL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "運動場館", layers: [fromManifest("tlSportsVenues")] },
+    ],
+  },
+
+  // ───────────────────────────────────────────────────────────────
   // 🇩🇰 丹麥（2026-12-05 第 0–11 波，47 層；本土 5 region、98 kommune＋Christiansø，格陵蘭、法羅不含）
   // ───────────────────────────────────────────────────────────────
   {
@@ -6848,6 +7034,26 @@ const THEME_MACRO_GROUPS: Readonly<Record<ThemeScope, Readonly<Record<string, La
     "廢棄物": "environment",
     "基礎建設": "publicLife",
   },
+  TL: {
+    // 東帝汶主題 title＝台灣主題中文短名，大分類同印尼（2026-12-18）。
+    "底圖": "baseline",
+    "人口社經": "city",
+    "交通": "city",
+    "能源": "environment",
+    "水資源": "environment",
+    "海洋": "environment",
+    "災害": "safety",
+    "環境氣候": "environment",
+    "自然保育": "environment",
+    "農業": "environment",
+    "觀光": "publicLife",
+    "教育": "publicLife",
+    "醫療": "safety",
+    "基礎建設": "publicLife",
+    "文化": "publicLife",
+    "宗教": "publicLife",
+    "運動休閒": "publicLife",
+  },
   DK: {
     // 丹麥主題 title＝台灣主題中文短名，大分類同芬蘭（2026-12-05）。
     "底圖": "baseline",
@@ -7394,6 +7600,26 @@ const THEME_NAMES: Readonly<Record<ThemeScope, Readonly<Record<string, ThemeName
     "運動休閒": { zh: "運動休閒", sub: "Leisure" },
     "廢棄物": { zh: "廢棄物", sub: "Waste" },
     "基礎建設": { zh: "基礎建設", sub: "Infrastructure" },
+  },
+  TL: {
+    // 東帝汶主題副標用英文（比照印尼）
+    "底圖": { zh: "底圖", sub: "Base Map" },
+    "人口社經": { zh: "人口社經", sub: "People" },
+    "交通": { zh: "交通", sub: "Transport" },
+    "能源": { zh: "能源", sub: "Energy" },
+    "水資源": { zh: "水資源", sub: "Water" },
+    "海洋": { zh: "海洋", sub: "Marine" },
+    "災害": { zh: "災害", sub: "Hazard" },
+    "環境氣候": { zh: "環境氣候", sub: "Environment" },
+    "自然保育": { zh: "自然保育", sub: "Conservation" },
+    "農業": { zh: "農業", sub: "Agriculture" },
+    "觀光": { zh: "觀光", sub: "Tourism" },
+    "教育": { zh: "教育", sub: "Education" },
+    "醫療": { zh: "醫療", sub: "Medical" },
+    "基礎建設": { zh: "基礎建設", sub: "Infrastructure" },
+    "文化": { zh: "文化", sub: "Culture" },
+    "宗教": { zh: "宗教", sub: "Religion" },
+    "運動休閒": { zh: "運動休閒", sub: "Sports & Leisure" },
   },
   DK: {
     // 丹麥主題副標用丹麥文（比照芬蘭用芬蘭文）

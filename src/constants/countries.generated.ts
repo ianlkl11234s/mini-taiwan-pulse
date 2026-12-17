@@ -1,12 +1,12 @@
 // ⚠️ 自動產生，請勿手改：PULSE_DATA_ROOT=<pulse-data> npx tsx scripts/countries/gen-countries.ts
 // 正本：pulse-data countries/countries.json（網站與 MCP 共用；陣列順序是語意，判國先比國家順序、再比框順序）
-// source-sha256: 3938cce1a86ba37a56b07bc09769e577172eb79c2734fc6b21c2d7908e078234
-// payload-sha256: b6f70d49d7c0e80bc335460210a51b28b7486e7ba90dd5aa6576459a7c08ea35
+// source-sha256: cdda10a2c9b4f2fb1e207ba615c361f66cdecd44b67e7816cb295fe2c4997c4f
+// payload-sha256: 30ebf7e1a1cb64bb11d1822e209d78727fb31dc89b1c1439946bd3461ea4940e
 
-export type CountryCode = "TW" | "JP" | "FR" | "GB" | "KR" | "CA" | "IE" | "PH" | "VN" | "TH" | "ID" | "CN" | "PR" | "GU" | "US" | "NO" | "EE" | "NL" | "CH" | "LU" | "AT" | "FI" | "DK" | "MT";
+export type CountryCode = "TW" | "JP" | "FR" | "GB" | "KR" | "CA" | "IE" | "PH" | "VN" | "TH" | "TL" | "ID" | "CN" | "PR" | "GU" | "US" | "NO" | "EE" | "NL" | "CH" | "LU" | "AT" | "FI" | "DK" | "MT";
 
 /** 國名 i18n 鍵（common.json 的 country.*）；寫成字面值，i18n 的「沒人用的 key」檢查才找得到。 */
-export const COUNTRY_LABEL_KEYS = { TW: "country.TW", JP: "country.JP", FR: "country.FR", GB: "country.GB", KR: "country.KR", CA: "country.CA", IE: "country.IE", PH: "country.PH", VN: "country.VN", TH: "country.TH", ID: "country.ID", CN: "country.CN", PR: "country.PR", GU: "country.GU", US: "country.US", NO: "country.NO", EE: "country.EE", NL: "country.NL", CH: "country.CH", LU: "country.LU", AT: "country.AT", FI: "country.FI", DK: "country.DK", MT: "country.MT" } as const;
+export const COUNTRY_LABEL_KEYS = { TW: "country.TW", JP: "country.JP", FR: "country.FR", GB: "country.GB", KR: "country.KR", CA: "country.CA", IE: "country.IE", PH: "country.PH", VN: "country.VN", TH: "country.TH", TL: "country.TL", ID: "country.ID", CN: "country.CN", PR: "country.PR", GU: "country.GU", US: "country.US", NO: "country.NO", EE: "country.EE", NL: "country.NL", CH: "country.CH", LU: "country.LU", AT: "country.AT", FI: "country.FI", DK: "country.DK", MT: "country.MT" } as const;
 
 export type CountryRegion = "east_asia" | "southeast_asia" | "south_asia" | "oceania" | "western_europe" | "northern_europe" | "southern_europe" | "eastern_europe" | "north_america" | "latin_america_caribbean" | "middle_east" | "africa";
 
@@ -654,6 +654,48 @@ export const GENERATED_COUNTRIES: readonly GeneratedCountry[] =
       [104.6,16.9,104.8,17.6],
       [98.6,9.6,98.75,10.4],
       [99.8,20.25,100,20.44]
+    ]
+  },
+  {
+    "code": "TL",
+    "name": {"zh":"東帝汶","en":"Timor-Leste","local":"Timor-Leste"},
+    "region": "southeast_asia",
+    "chip": "TL",
+    "timeZone": "Asia/Dili",
+    "camera": {"center":[125.7,-8.8],"zoom":7.2,"pitch":0,"bearing":0},
+    "bboxes": [
+      [124.95,-8.98,127.11,-8.41],
+      [125.2,-9.38,126.14,-8.2],
+      [125.17,-8.8,127.34,-8.32],
+      [124.06,-9.37,124.37,-9.2],
+      [125.07,-9.43,125.23,-9.2],
+      [123.8,-9.3,124.45,-9.17],
+      [124.99,-9.3,125.08,-9.19],
+      [124.28,-9.48,124.34,-9.37],
+      [124.93,-9.04,125.04,-8.98],
+      [125.18,-9.36,126.17,-8.98],
+      [125.22,-9.51,125.64,-8.13],
+      [124.1,-9.42,124.16,-9.37],
+      [124.26,-9.42,124.36,-9.37],
+      [124.06,-9.33,124.43,-9.3],
+      [125.02,-9.33,125.07,-9.18],
+      [124.94,-9.02,125.07,-8.97],
+      [124.94,-9.06,125,-9.04],
+      [125.13,-9.76,125.18,-9.18],
+      [125.13,-9,125.18,-8.98],
+      [124.04,-9.35,124.4,-9.33],
+      [123.8,-9.25,124.46,-9.17],
+      [124.07,-9.39,124.17,-9.37],
+      [125.05,-9.38,125.07,-9.33],
+      [124.24,-9.4,124.37,-9.37],
+      [124.28,-9.48,124.35,-9.43],
+      [125.08,-9.47,125.11,-9.43],
+      [124.98,-9.26,124.99,-9.2],
+      [124.27,-9.49,124.32,-9.48],
+      [124.93,-9,125.09,-8.98],
+      [123.8,-9.2,124.47,-9.17],
+      [125.17,-9.15,125.18,-9.1],
+      [125.16,-9.02,125.18,-9]
     ]
   },
   {
