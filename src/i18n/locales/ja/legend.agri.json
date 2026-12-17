@@ -15,7 +15,7 @@
   "legend.agri.capitalQuantile": "個別の会社：資本金の分位",
   "legend.agri.capitalMissing": "資本金の欠損",
   "legend.agri.manufacturingNote": "全台スケールから座標のある全地点を表示し、間引きやクラスタリングはしません。座標ありは 184,944 件。地点は会社の登記住所であり、工場の実際の稼働住所ではありません。",
-  "legend.agri.filtersNote": "フィルターを設定中です。フィルターなしの概観グリッドは非表示です。z12 まで拡大すると絞り込んだ個別の会社を表示します。",
+  "legend.agri.filtersNote": "フィルターを設定中です。フィルターなしの概観グリッドは非表示です。拡大すると絞り込んだ個別の会社を表示します。",
   "legend.agri.overviewNote": "縮小時は 1.5km、拡大すると 450m のグリッド密度、さらに拡大するとクリック可能な個別の会社を表示します。",
   "legend.agri.factoryDot": "公開可能な座標を持つ工場登記ポイント",
   "legend.agri.factoryNote": "全台スケールから座標のある全地点を表示し、間引きやクラスタリングはしません。90,652／100,624 件を位置特定できます。",

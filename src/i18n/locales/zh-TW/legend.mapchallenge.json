@@ -26,7 +26,7 @@
   "legend.mapchallenge.tcchTitle": "人口熱區 × 工廠熱區",
   "legend.mapchallenge.tcchRate": "臺中 {tc}%｜彰化 {ch}%",
   "legend.mapchallenge.tcchNote": "熱區＝各縣市自己的前 10%（約 0.74 km² 細格），兩縣市不互相比較。",
-  "legend.mapchallenge.source": "GHSL GHS-POP R2023A 2020（CC BY 4.0）、經濟部工廠登記 2026-06、內政部寺廟登記、教育部學校名錄、衛福部醫事機構、補習班名錄、OpenStreetMap（ODbL，超商）；taipei-gis-analytics Day 4 群聚分析",
+  "legend.mapchallenge.source": "GHSL GHS-POP R2023A 2020（CC BY 4.0）、經濟部工廠登記 2026-06、內政部寺廟登記、教育部學校名錄、衛福部醫事機構、補習班名錄、OpenStreetMap（ODbL，超商）；本站 Day 4 群聚分析",
   "legend.mapchallenge.day05.method": "地形＋建物＋樹冠視線推估；連續 ≥500 m、中斷 ≤200 m 視為連續；綠島、小琉球、澎湖、金門、馬祖未涵蓋",
   "legend.mapchallenge.day05.source": "地形：內政部 20 m 數值地形模型（2024）；建物高度：GBA／OSM 融合；樹冠高度：Meta／WRI（CC BY 4.0）；路線：OpenStreetMap（ODbL）",
   "legend.mapchallenge.day05.seaViewTitle": "路段的海景判定",
@@ -213,7 +213,7 @@
   "legend.mapchallenge.day19.dumping": "列管廢棄物棄置場址（不進潛勢）",
   "legend.mapchallenge.day19.validation": "驗證：潛勢前 10% 的格子落了 31% 的畜牧與堆肥類陳情，餐飲油煙類只有 1.1%。",
   "legend.mapchallenge.day19.islands": "潛勢是相對排序、不是實測濃度；離島未涵蓋。",
-  "legend.mapchallenge.day19.potentialSource": "來源：TEDS 13.0、ERA5（Copernicus／ECMWF，經 Open-Meteo）、掩埋場、焚化廠、公共污水廠、屠宰場、飼料廠、列管廢棄物棄置場址（WR_P_244）· 政府資料開放授權條款第 1 版",
+  "legend.mapchallenge.day19.potentialSource": "來源：TEDS 13.0、ERA5（Copernicus／ECMWF，經 Open-Meteo）、掩埋場、焚化廠、公共污水廠、屠宰場、飼料廠、列管廢棄物棄置場址 · 政府資料開放授權條款第 1 版",
   "legend.mapchallenge.day19.penaltiesTitle": "異味裁罰設施",
   "legend.mapchallenge.day19.penaltiesSub": "{f} 處設施、{n} 件裁罰（2017 年起）；顏色＝最高超標倍數",
   "legend.mapchallenge.day19.ratioLow": "超標 ≤2 倍",
@@ -381,5 +381,5 @@
   "legend.mapchallenge.day15.grid": "H3 r8 網格，每格約 {km2} km²；核心＝各自前 25%；接觸帶＝兩種核心格心距離都 ≤3 km。",
   "legend.mapchallenge.day15.warning": "生態分數衡量的是山區森林型棲地的完整程度，不是物種多樣性；低地與濕地幾乎不會得高分。雙低不代表沒有生態價值。",
   "legend.mapchallenge.day15.years": "資料年份：人口 2020-11 電信信令、夜光 2025 NASA Black Marble、道路 OSM 2026-06、土地覆蓋 2014–2026 混合（含 ESA WorldCover 2021）、樹冠 Meta×WRI、林型 林業及自然保育署、建物 Global Building Atlas（非商用）。",
-  "legend.mapchallenge.day15.source": "來源：電信信令人口、NASA Black Marble、OpenStreetMap（ODbL）、ESA WorldCover（CC BY 4.0）、Meta×WRI 樹冠（CC BY 4.0）、林業及自然保育署林型、Global Building Atlas（非商用）；taipei-gis-analytics Day 15 分析"
+  "legend.mapchallenge.day15.source": "來源：電信信令人口、NASA Black Marble、OpenStreetMap（ODbL）、ESA WorldCover（CC BY 4.0）、Meta×WRI 樹冠（CC BY 4.0）、林業及自然保育署林型、Global Building Atlas（非商用）；本站 Day 15 分析"
 }

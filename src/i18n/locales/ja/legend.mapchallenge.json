@@ -26,7 +26,7 @@
   "legend.mapchallenge.tcchTitle": "人口ホットスポット × 工場ホットスポット",
   "legend.mapchallenge.tcchRate": "台中 {tc}%｜彰化 {ch}%",
   "legend.mapchallenge.tcchNote": "ホットスポット＝各県市内の上位 10%（約 0.74 km² の細かいセル）。2 県市間の比較はしません。",
-  "legend.mapchallenge.source": "GHSL GHS-POP R2023A 2020（CC BY 4.0）、経済部工場登記 2026-06、内政部寺廟登記、教育部学校名簿、衛生福利部医療機関、学習塾名簿、OpenStreetMap（ODbL、コンビニ）；taipei-gis-analytics Day 4 クラスター分析",
+  "legend.mapchallenge.source": "GHSL GHS-POP R2023A 2020（CC BY 4.0）、経済部工場登記 2026-06、内政部寺廟登記、教育部学校名簿、衛生福利部医療機関、学習塾名簿、OpenStreetMap（ODbL、コンビニ）；本サイトの Day 4 クラスター分析",
   "legend.mapchallenge.day05.method": "地形＋建物＋樹冠による視線推定。500 m 以上、途切れ 200 m 以下を連続とみなす。緑島・小琉球・澎湖・金門・馬祖は対象外",
   "legend.mapchallenge.day05.source": "地形：内政部 20 m 数値地形モデル（2024）；建物高さ：GBA／OSM 統合；樹冠高さ：Meta／WRI（CC BY 4.0）；路線：OpenStreetMap（ODbL）",
   "legend.mapchallenge.day05.seaViewTitle": "区間ごとの海の眺め",
@@ -213,7 +213,7 @@
   "legend.mapchallenge.day19.dumping": "登録された廃棄物不法投棄地（ポテンシャル対象外）",
   "legend.mapchallenge.day19.validation": "検証：上位 10% のメッシュに畜産・堆肥の苦情の 31% があり、飲食店の油煙は 1.1% のみ。",
   "legend.mapchallenge.day19.islands": "ポテンシャルは相対順位で実測濃度ではありません。離島は対象外。",
-  "legend.mapchallenge.day19.potentialSource": "出典：TEDS 13.0、ERA5（Copernicus／ECMWF、Open-Meteo 経由）、埋立処分場・焼却施設・公共下水処理場・食肉処理場・飼料工場、登録廃棄物不法投棄地（WR_P_244）· 政府資料開放授權條款第 1 版",
+  "legend.mapchallenge.day19.potentialSource": "出典：TEDS 13.0、ERA5（Copernicus／ECMWF、Open-Meteo 経由）、埋立処分場・焼却施設・公共下水処理場・食肉処理場・飼料工場、登録廃棄物不法投棄地 · 政府資料開放授權條款第 1 版",
   "legend.mapchallenge.day19.penaltiesTitle": "悪臭による処分施設",
   "legend.mapchallenge.day19.penaltiesSub": "{f} 施設・処分 {n} 件（2017 年以降）。色＝最大超過倍率",
   "legend.mapchallenge.day19.ratioLow": "基準の 2 倍以下",
@@ -381,5 +381,5 @@
   "legend.mapchallenge.day15.grid": "H3 r8 グリッド、1 セル約 {km2} km²。コア＝それぞれ上位 25%。接触帯＝両方のコアまでセル中心距離がともに 3 km 以内。",
   "legend.mapchallenge.day15.warning": "生態スコアは山地の森林型生息地がどれだけ保たれているかを示すもので、種の多様性ではありません。低地や湿地はほとんど高得点になりません。両方低いことは生態的価値がないことを意味しません。",
   "legend.mapchallenge.day15.years": "データ年：人口 2020-11 携帯電話シグナリング、夜間光 2025 NASA Black Marble、道路 OSM 2026-06、土地被覆 2014–2026 混合（ESA WorldCover 2021 を含む）、樹冠 Meta×WRI、林型 林業及自然保育署、建物 Global Building Atlas（非商用）。",
-  "legend.mapchallenge.day15.source": "出典：携帯電話シグナリング人口、NASA Black Marble、OpenStreetMap（ODbL）、ESA WorldCover（CC BY 4.0）、Meta×WRI 樹冠（CC BY 4.0）、林業及自然保育署 林型、Global Building Atlas（非商用）；taipei-gis-analytics Day 15 分析"
+  "legend.mapchallenge.day15.source": "出典：携帯電話シグナリング人口、NASA Black Marble、OpenStreetMap（ODbL）、ESA WorldCover（CC BY 4.0）、Meta×WRI 樹冠（CC BY 4.0）、林業及自然保育署 林型、Global Building Atlas（非商用）；本站 Day 15 分析"
 }

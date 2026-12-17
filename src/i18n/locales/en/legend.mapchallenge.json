@@ -26,7 +26,7 @@
   "legend.mapchallenge.tcchTitle": "Population hotspots × factory hotspots",
   "legend.mapchallenge.tcchRate": "Taichung {tc}% | Changhua {ch}%",
   "legend.mapchallenge.tcchNote": "Hotspot = top 10% within each county (about 0.74 km² fine cells); the two counties are not compared with each other.",
-  "legend.mapchallenge.source": "GHSL GHS-POP R2023A 2020 (CC BY 4.0), MOEA factory registry 2026-06, MOI temple registry, MOE school directory, MOHW medical facilities, cram school directory, OpenStreetMap (ODbL, convenience stores); taipei-gis-analytics Day 4 cluster analysis",
+  "legend.mapchallenge.source": "GHSL GHS-POP R2023A 2020 (CC BY 4.0), MOEA factory registry 2026-06, MOI temple registry, MOE school directory, MOHW medical facilities, cram school directory, OpenStreetMap (ODbL, convenience stores); this site's Day 4 cluster analysis",
   "legend.mapchallenge.day05.method": "Estimated from terrain + buildings + tree canopy; a view counts as continuous at ≥500 m with gaps ≤200 m; Green Island, Xiaoliuqiu, Penghu, Kinmen and Matsu not covered",
   "legend.mapchallenge.day05.source": "Terrain: MOI 20 m digital terrain model (2024); building height: GBA/OSM fusion; canopy height: Meta/WRI (CC BY 4.0); routes: OpenStreetMap (ODbL)",
   "legend.mapchallenge.day05.seaViewTitle": "Sea view along each segment",
@@ -213,7 +213,7 @@
   "legend.mapchallenge.day19.dumping": "Registered waste dumping site (not in potential)",
   "legend.mapchallenge.day19.validation": "Check: the top 10% cells hold 31% of livestock & compost complaints but only 1.1% of cooking-fume complaints.",
   "legend.mapchallenge.day19.islands": "Potential is a relative ranking, not measured concentration; outlying islands not covered.",
-  "legend.mapchallenge.day19.potentialSource": "Sources: TEDS 13.0, ERA5 (Copernicus/ECMWF via Open-Meteo), landfills, incinerators, public sewage plants, slaughterhouses, feed mills, registered waste dumping sites (WR_P_244) · Open Government Data License v1.0",
+  "legend.mapchallenge.day19.potentialSource": "Sources: TEDS 13.0, ERA5 (Copernicus/ECMWF via Open-Meteo), landfills, incinerators, public sewage plants, slaughterhouses, feed mills, registered waste dumping sites · Open Government Data License v1.0",
   "legend.mapchallenge.day19.penaltiesTitle": "Odor penalties",
   "legend.mapchallenge.day19.penaltiesSub": "{f} facilities, {n} penalties (since 2017); colour = highest exceedance ratio",
   "legend.mapchallenge.day19.ratioLow": "≤2× the standard",
@@ -381,5 +381,5 @@
   "legend.mapchallenge.day15.grid": "H3 r8 grid, about {km2} km² per cell; core = top 25% of each; contact zone = within 3 km of both cores (cell centres).",
   "legend.mapchallenge.day15.warning": "The ecology score measures how intact mountain forest-type habitat is, not species diversity; lowlands and wetlands almost never score high. Both-low does not mean no ecological value.",
   "legend.mapchallenge.day15.years": "Data years: population from Nov 2020 mobile signalling; night lights 2025 NASA Black Marble; roads OSM Jun 2026; land cover 2014–2026 mixed (incl. ESA WorldCover 2021); tree canopy Meta×WRI; forest type Forestry and Nature Conservation Agency; buildings Global Building Atlas (non-commercial).",
-  "legend.mapchallenge.day15.source": "Source: mobile-signalling population, NASA Black Marble, OpenStreetMap (ODbL), ESA WorldCover (CC BY 4.0), Meta×WRI canopy (CC BY 4.0), Forestry and Nature Conservation Agency forest type, Global Building Atlas (non-commercial); taipei-gis-analytics Day 15 analysis"
+  "legend.mapchallenge.day15.source": "Source: mobile-signalling population, NASA Black Marble, OpenStreetMap (ODbL), ESA WorldCover (CC BY 4.0), Meta×WRI canopy (CC BY 4.0), Forestry and Nature Conservation Agency forest type, Global Building Atlas (non-commercial); this site's Day 15 analysis"
 }

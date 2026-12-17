@@ -4200,7 +4200,7 @@ const STATIC_LAYER_PARAMS_SPEC = {
       kind: "select", name: "propertyValueAdminLevel", label: "行政層級", default: "county",
       options: [
         { label: "縣市（19 / 22）", value: "county" },
-        { label: "鄉鎮市區（352 / 368，z6+）", value: "township" },
+        { label: "鄉鎮市區（352 / 368，放大後顯示）", value: "township" },
       ],
       out: "propertyValueAdminLevelIdx", encode: ["county", "township"],
     },
