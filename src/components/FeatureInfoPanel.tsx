@@ -452,6 +452,7 @@ export function FeatureInfoPanel({ feature, onClose, reservoirContext, isDarkThe
       {/* Close button */}
       <button
         type="button"
+        className="fi-close"
         aria-label={i18n.t("popup.common.close")}
         title={i18n.t("popup.common.close")}
         onClick={onClose}
