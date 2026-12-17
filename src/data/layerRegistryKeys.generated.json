@@ -9145,6 +9145,601 @@
   ]
  },
  {
+  "key": "myAdminBoundaries",
+  "country": "MY",
+  "datasets": [
+   "my_admin_boundaries"
+  ]
+ },
+ {
+  "key": "myAirports",
+  "country": "MY",
+  "datasets": [
+   "my_airports"
+  ]
+ },
+ {
+  "key": "myAnimalOsm",
+  "country": "MY",
+  "datasets": [
+   "my_animal_osm"
+  ]
+ },
+ {
+  "key": "myAquacultureOsm",
+  "country": "MY",
+  "datasets": [
+   "my_aquaculture_osm"
+  ]
+ },
+ {
+  "key": "myBorderOsm",
+  "country": "MY",
+  "datasets": [
+   "my_border_osm"
+  ]
+ },
+ {
+  "key": "myBridgesOsm",
+  "country": "MY",
+  "datasets": [
+   "my_bridges_osm"
+  ]
+ },
+ {
+  "key": "myCampusesOsm",
+  "country": "MY",
+  "datasets": [
+   "my_campuses_osm"
+  ]
+ },
+ {
+  "key": "myCemeteriesOsm",
+  "country": "MY",
+  "datasets": [
+   "my_cemeteries_osm"
+  ]
+ },
+ {
+  "key": "myChildcareOsm",
+  "country": "MY",
+  "datasets": [
+   "my_childcare_osm"
+  ]
+ },
+ {
+  "key": "myCoastalStructuresOsm",
+  "country": "MY",
+  "datasets": [
+   "my_coastal_structures_osm"
+  ]
+ },
+ {
+  "key": "myCommTowersOsm",
+  "country": "MY",
+  "datasets": [
+   "my_comm_towers_osm"
+  ]
+ },
+ {
+  "key": "myConstituenciesDun",
+  "country": "MY",
+  "datasets": [
+   "my_constituencies_dun"
+  ]
+ },
+ {
+  "key": "myConstituenciesParlimen",
+  "country": "MY",
+  "datasets": [
+   "my_constituencies_parlimen"
+  ]
+ },
+ {
+  "key": "myCultureOsm",
+  "country": "MY",
+  "datasets": [
+   "my_culture_osm"
+  ]
+ },
+ {
+  "key": "myCyclewaysOsm",
+  "country": "MY",
+  "datasets": [
+   "my_cycleways_osm"
+  ]
+ },
+ {
+  "key": "myDistrictAmenities",
+  "country": "MY",
+  "datasets": [
+   "my_district_amenities"
+  ]
+ },
+ {
+  "key": "myDistrictCrime",
+  "country": "MY",
+  "datasets": [
+   "my_district_crime"
+  ]
+ },
+ {
+  "key": "myDistrictCrops",
+  "country": "MY",
+  "datasets": [
+   "my_district_crops"
+  ]
+ },
+ {
+  "key": "myDistrictSocioeconomics",
+  "country": "MY",
+  "datasets": [
+   "my_district_socioeconomics"
+  ]
+ },
+ {
+  "key": "myEarthquakesUsgs",
+  "country": "MY",
+  "datasets": [
+   "my_earthquakes_usgs"
+  ]
+ },
+ {
+  "key": "myEducationOsm",
+  "country": "MY",
+  "datasets": [
+   "my_education_osm"
+  ]
+ },
+ {
+  "key": "myEmissionSourcesCt",
+  "country": "MY",
+  "datasets": [
+   "my_emission_sources_ct"
+  ]
+ },
+ {
+  "key": "myEvChargingOsm",
+  "country": "MY",
+  "datasets": [
+   "my_ev_charging_osm"
+  ]
+ },
+ {
+  "key": "myFactoriesOsm",
+  "country": "MY",
+  "datasets": [
+   "my_factories_osm"
+  ]
+ },
+ {
+  "key": "myFarmlandOsm",
+  "country": "MY",
+  "datasets": [
+   "my_farmland_osm"
+  ]
+ },
+ {
+  "key": "myFerryOsm",
+  "country": "MY",
+  "datasets": [
+   "my_ferry_osm"
+  ]
+ },
+ {
+  "key": "myFinanceOsm",
+  "country": "MY",
+  "datasets": [
+   "my_finance_osm"
+  ]
+ },
+ {
+  "key": "myFireOsm",
+  "country": "MY",
+  "datasets": [
+   "my_fire_osm"
+  ]
+ },
+ {
+  "key": "myFloodsSelangor",
+  "country": "MY",
+  "datasets": [
+   "my_floods_selangor"
+  ]
+ },
+ {
+  "key": "myForestLandOsm",
+  "country": "MY",
+  "datasets": [
+   "my_forest_land_osm"
+  ]
+ },
+ {
+  "key": "myForestPointsOsm",
+  "country": "MY",
+  "datasets": [
+   "my_forest_points_osm"
+  ]
+ },
+ {
+  "key": "myFuelOsm",
+  "country": "MY",
+  "datasets": [
+   "my_fuel_osm"
+  ]
+ },
+ {
+  "key": "myFuneralOsm",
+  "country": "MY",
+  "datasets": [
+   "my_funeral_osm"
+  ]
+ },
+ {
+  "key": "myHalalOsm",
+  "country": "MY",
+  "datasets": [
+   "my_halal_osm"
+  ]
+ },
+ {
+  "key": "myHealthOsm",
+  "country": "MY",
+  "datasets": [
+   "my_health_osm"
+  ]
+ },
+ {
+  "key": "myHeritageOsm",
+  "country": "MY",
+  "datasets": [
+   "my_heritage_osm"
+  ]
+ },
+ {
+  "key": "myHubsOsm",
+  "country": "MY",
+  "datasets": [
+   "my_hubs_osm"
+  ]
+ },
+ {
+  "key": "myIndustrialLandOsm",
+  "country": "MY",
+  "datasets": [
+   "my_industrial_land_osm"
+  ]
+ },
+ {
+  "key": "myJusticeOsm",
+  "country": "MY",
+  "datasets": [
+   "my_justice_osm"
+  ]
+ },
+ {
+  "key": "myLivestockOsm",
+  "country": "MY",
+  "datasets": [
+   "my_livestock_osm"
+  ]
+ },
+ {
+  "key": "myMangrovesGmw",
+  "country": "MY",
+  "datasets": [
+   "my_mangroves_gmw"
+  ]
+ },
+ {
+  "key": "myMarineProtectedWdpca",
+  "country": "MY",
+  "datasets": [
+   "my_marine_protected_wdpca"
+  ]
+ },
+ {
+  "key": "myMiningMaus",
+  "country": "MY",
+  "datasets": [
+   "my_mining_maus"
+  ]
+ },
+ {
+  "key": "myOilGasOsm",
+  "country": "MY",
+  "datasets": [
+   "my_oil_gas_osm"
+  ]
+ },
+ {
+  "key": "myParkingOsm",
+  "country": "MY",
+  "datasets": [
+   "my_parking_osm"
+  ]
+ },
+ {
+  "key": "myParksOsm",
+  "country": "MY",
+  "datasets": [
+   "my_parks_osm"
+  ]
+ },
+ {
+  "key": "myPlacesGeonames",
+  "country": "MY",
+  "datasets": [
+   "my_places_geonames"
+  ]
+ },
+ {
+  "key": "myPlacesOsm",
+  "country": "MY",
+  "datasets": [
+   "my_places_osm"
+  ]
+ },
+ {
+  "key": "myPlantsWri",
+  "country": "MY",
+  "datasets": [
+   "my_plants_wri"
+  ]
+ },
+ {
+  "key": "myPoliceOsm",
+  "country": "MY",
+  "datasets": [
+   "my_police_osm"
+  ]
+ },
+ {
+  "key": "myPopulation",
+  "country": "MY",
+  "datasets": [
+   "my_admin_boundaries"
+  ]
+ },
+ {
+  "key": "myPopulationGhs",
+  "country": "MY",
+  "datasets": [
+   "my_population_ghs"
+  ]
+ },
+ {
+  "key": "myPortsPortwatch",
+  "country": "MY",
+  "datasets": [
+   "my_ports_portwatch"
+  ]
+ },
+ {
+  "key": "myPowerOsm",
+  "country": "MY",
+  "datasets": [
+   "my_power_osm"
+  ]
+ },
+ {
+  "key": "myProtectedAreasOsm",
+  "country": "MY",
+  "datasets": [
+   "my_protected_areas_osm"
+  ]
+ },
+ {
+  "key": "myPublicFacilitiesOsm",
+  "country": "MY",
+  "datasets": [
+   "my_public_facilities_osm"
+  ]
+ },
+ {
+  "key": "myQuarriesOsm",
+  "country": "MY",
+  "datasets": [
+   "my_quarries_osm"
+  ]
+ },
+ {
+  "key": "myRailOsm",
+  "country": "MY",
+  "datasets": [
+   "my_rail_osm"
+  ]
+ },
+ {
+  "key": "myRailShapesGtfs",
+  "country": "MY",
+  "datasets": [
+   "my_rail_shapes_gtfs"
+  ]
+ },
+ {
+  "key": "myRenewablesOsm",
+  "country": "MY",
+  "datasets": [
+   "my_renewables_osm"
+  ]
+ },
+ {
+  "key": "myReservoirsOsm",
+  "country": "MY",
+  "datasets": [
+   "my_reservoirs_osm"
+  ]
+ },
+ {
+  "key": "myRoadFacilitiesOsm",
+  "country": "MY",
+  "datasets": [
+   "my_road_facilities_osm"
+  ]
+ },
+ {
+  "key": "myRoadsOsm",
+  "country": "MY",
+  "datasets": [
+   "my_roads_osm"
+  ]
+ },
+ {
+  "key": "myServicesOsm",
+  "country": "MY",
+  "datasets": [
+   "my_services_osm"
+  ]
+ },
+ {
+  "key": "mySheltersOsm",
+  "country": "MY",
+  "datasets": [
+   "my_shelters_osm"
+  ]
+ },
+ {
+  "key": "mySocialOsm",
+  "country": "MY",
+  "datasets": [
+   "my_social_osm"
+  ]
+ },
+ {
+  "key": "mySportsOsm",
+  "country": "MY",
+  "datasets": [
+   "my_sports_osm"
+  ]
+ },
+ {
+  "key": "myStateAquaculture",
+  "country": "MY",
+  "datasets": [
+   "my_state_aquaculture"
+  ]
+ },
+ {
+  "key": "myStayEatOsm",
+  "country": "MY",
+  "datasets": [
+   "my_stay_eat_osm"
+  ]
+ },
+ {
+  "key": "myTideGaugesPsmsl",
+  "country": "MY",
+  "datasets": [
+   "my_tide_gauges_psmsl"
+  ]
+ },
+ {
+  "key": "myTollOsm",
+  "country": "MY",
+  "datasets": [
+   "my_toll_osm"
+  ]
+ },
+ {
+  "key": "myTourismOsm",
+  "country": "MY",
+  "datasets": [
+   "my_tourism_osm"
+  ]
+ },
+ {
+  "key": "myTracksOsm",
+  "country": "MY",
+  "datasets": [
+   "my_tracks_osm"
+  ]
+ },
+ {
+  "key": "myTrailsOsm",
+  "country": "MY",
+  "datasets": [
+   "my_trails_osm"
+  ]
+ },
+ {
+  "key": "myTransitStopsGtfs",
+  "country": "MY",
+  "datasets": [
+   "my_transit_stops_gtfs"
+  ]
+ },
+ {
+  "key": "myTransitStopsOsm",
+  "country": "MY",
+  "datasets": [
+   "my_transit_stops_osm"
+  ]
+ },
+ {
+  "key": "myTreesOsm",
+  "country": "MY",
+  "datasets": [
+   "my_trees_osm"
+  ]
+ },
+ {
+  "key": "myWasteOsm",
+  "country": "MY",
+  "datasets": [
+   "my_waste_osm"
+  ]
+ },
+ {
+  "key": "myWaterBodiesOsm",
+  "country": "MY",
+  "datasets": [
+   "my_water_bodies_osm"
+  ]
+ },
+ {
+  "key": "myWaterInfraOsm",
+  "country": "MY",
+  "datasets": [
+   "my_water_infra_osm"
+  ]
+ },
+ {
+  "key": "myWaterRecreationOsm",
+  "country": "MY",
+  "datasets": [
+   "my_water_recreation_osm"
+  ]
+ },
+ {
+  "key": "myWaterwaysOsm",
+  "country": "MY",
+  "datasets": [
+   "my_waterways_osm"
+  ]
+ },
+ {
+  "key": "myWeatherStationsIsd",
+  "country": "MY",
+  "datasets": [
+   "my_weather_stations_isd"
+  ]
+ },
+ {
+  "key": "myWetlandsOsm",
+  "country": "MY",
+  "datasets": [
+   "my_wetlands_osm"
+  ]
+ },
+ {
+  "key": "myWorshipOsm",
+  "country": "MY",
+  "datasets": [
+   "my_worship_osm"
+  ]
+ },
+ {
   "key": "namrBuoys",
   "country": "TW",
   "datasets": [

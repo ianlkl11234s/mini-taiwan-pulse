@@ -688,6 +688,30 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     "廢棄物",
     "基礎建設",
   ],
+  MY: [
+    // 馬來西亞（2026-12-18 第 0–12 波；title 沿用台灣主題中文短名，比照泰國、馬爾他）
+    "底圖",
+    "人口社經",
+    "交通",
+    "能源",
+    "水資源",
+    "廢棄物",
+    "災害",
+    "環境氣候",
+    "自然保育",
+    "農業",
+    "動物福利",
+    "教育",
+    "醫療",
+    "社福長照",
+    "執法治安",
+    "文化",
+    "觀光",
+    "宗教",
+    "運動休閒",
+    "基礎建設",
+    "殯葬",
+  ],
   DK: [
     // 丹麥（2026-12-05 第 0–11 波；title 沿用台灣主題中文短名，比照芬蘭）
     "底圖",
@@ -5247,6 +5271,221 @@ const THEME_CATALOG: ThemeDef[] = [
   },
 
   // ───────────────────────────────────────────────────────────────
+  // 🇲🇾 馬來西亞（2026-12-18 第 0–12 波，85 層；16 州、160 district、1,858 mukim）
+  // ───────────────────────────────────────────────────────────────
+  {
+    title: "底圖",
+    country: "MY",
+    defaultCollapsed: true,
+    groups: [
+      { title: "行政邊界", layers: [fromManifest("myAdminBoundaries")] },
+      { title: "地名", layers: [fromManifest("myPlacesGeonames"), fromManifest("myPlacesOsm")] },
+    ],
+  },
+  {
+    title: "人口社經",
+    country: "MY",
+    defaultCollapsed: true,
+    groups: [
+      { title: "人口分布", layers: [fromManifest("myPopulation"), fromManifest("myPopulationGhs")] },
+      { title: "選區", layers: [fromManifest("myConstituenciesParlimen"), fromManifest("myConstituenciesDun")] },
+      { title: "家戶設施", layers: [fromManifest("myDistrictAmenities")] },
+      { title: "所得與貧窮", layers: [fromManifest("myDistrictSocioeconomics")] },
+    ],
+  },
+  {
+    title: "交通",
+    country: "MY",
+    defaultCollapsed: true,
+    groups: [
+      { title: "公路", layers: [fromManifest("myRoadsOsm"), fromManifest("myTracksOsm"), fromManifest("myBridgesOsm"), fromManifest("myCyclewaysOsm")] },
+      { title: "鐵路", layers: [fromManifest("myRailOsm"), fromManifest("myRailShapesGtfs")] },
+      { title: "大眾運輸", layers: [fromManifest("myTransitStopsGtfs"), fromManifest("myTransitStopsOsm")] },
+      { title: "機場與港口", layers: [fromManifest("myAirports"), fromManifest("myHubsOsm"), fromManifest("myFerryOsm"), fromManifest("myPortsPortwatch")] },
+      { title: "停車", layers: [fromManifest("myParkingOsm")] },
+      { title: "道路設施", layers: [fromManifest("myTollOsm"), fromManifest("myRoadFacilitiesOsm")] },
+    ],
+  },
+  {
+    title: "能源",
+    country: "MY",
+    defaultCollapsed: true,
+    groups: [
+      { title: "電廠", layers: [fromManifest("myPlantsWri"), fromManifest("myPowerOsm")] },
+      { title: "再生能源", layers: [fromManifest("myRenewablesOsm")] },
+      { title: "加油站", layers: [fromManifest("myFuelOsm")] },
+      { title: "充電", layers: [fromManifest("myEvChargingOsm")] },
+      { title: "管線與儲槽", layers: [fromManifest("myOilGasOsm")] },
+    ],
+  },
+  {
+    title: "水資源",
+    country: "MY",
+    defaultCollapsed: true,
+    groups: [
+      { title: "水體", layers: [fromManifest("myWaterBodiesOsm")] },
+      { title: "水庫", layers: [fromManifest("myReservoirsOsm")] },
+      { title: "河川", layers: [fromManifest("myWaterwaysOsm")] },
+      { title: "水設施", layers: [fromManifest("myWaterInfraOsm")] },
+      { title: "海岸", layers: [fromManifest("myCoastalStructuresOsm")] },
+    ],
+  },
+  {
+    title: "廢棄物",
+    country: "MY",
+    defaultCollapsed: true,
+    groups: [
+      { title: "回收與廢棄物", layers: [fromManifest("myWasteOsm")] },
+    ],
+  },
+  {
+    title: "災害",
+    country: "MY",
+    defaultCollapsed: true,
+    groups: [
+      { title: "避難", layers: [fromManifest("mySheltersOsm")] },
+      { title: "地震", layers: [fromManifest("myEarthquakesUsgs")] },
+      { title: "淹水", layers: [fromManifest("myFloodsSelangor")] },
+      { title: "海平面", layers: [fromManifest("myTideGaugesPsmsl")] },
+    ],
+  },
+  {
+    title: "環境氣候",
+    country: "MY",
+    defaultCollapsed: true,
+    groups: [
+      { title: "氣象", layers: [fromManifest("myWeatherStationsIsd")] },
+      { title: "排放", layers: [fromManifest("myEmissionSourcesCt")] },
+    ],
+  },
+  {
+    title: "自然保育",
+    country: "MY",
+    defaultCollapsed: true,
+    groups: [
+      { title: "紅樹林", layers: [fromManifest("myMangrovesGmw")] },
+      { title: "保護區", layers: [fromManifest("myMarineProtectedWdpca"), fromManifest("myProtectedAreasOsm")] },
+      { title: "濕地", layers: [fromManifest("myWetlandsOsm")] },
+      { title: "林地", layers: [fromManifest("myForestLandOsm"), fromManifest("myForestPointsOsm")] },
+      { title: "樹木", layers: [fromManifest("myTreesOsm")] },
+    ],
+  },
+  {
+    title: "農業",
+    country: "MY",
+    defaultCollapsed: true,
+    groups: [
+      { title: "作物", layers: [fromManifest("myDistrictCrops"), fromManifest("myFarmlandOsm")] },
+      { title: "畜牧", layers: [fromManifest("myLivestockOsm")] },
+      { title: "漁業", layers: [fromManifest("myAquacultureOsm"), fromManifest("myStateAquaculture")] },
+    ],
+  },
+  {
+    title: "動物福利",
+    country: "MY",
+    defaultCollapsed: true,
+    groups: [
+      { title: "動物設施", layers: [fromManifest("myAnimalOsm")] },
+    ],
+  },
+  {
+    title: "教育",
+    country: "MY",
+    defaultCollapsed: true,
+    groups: [
+      { title: "學校", layers: [fromManifest("myEducationOsm"), fromManifest("myCampusesOsm")] },
+      { title: "幼兒", layers: [fromManifest("myChildcareOsm")] },
+    ],
+  },
+  {
+    title: "醫療",
+    country: "MY",
+    defaultCollapsed: true,
+    groups: [
+      { title: "醫療院所", layers: [fromManifest("myHealthOsm")] },
+    ],
+  },
+  {
+    title: "社福長照",
+    country: "MY",
+    defaultCollapsed: true,
+    groups: [
+      { title: "社福據點", layers: [fromManifest("mySocialOsm")] },
+    ],
+  },
+  {
+    title: "執法治安",
+    country: "MY",
+    defaultCollapsed: true,
+    groups: [
+      { title: "警政", layers: [fromManifest("myPoliceOsm")] },
+      { title: "司法矯正", layers: [fromManifest("myJusticeOsm")] },
+      { title: "邊境", layers: [fromManifest("myBorderOsm")] },
+      { title: "消防", layers: [fromManifest("myFireOsm")] },
+      { title: "犯罪", layers: [fromManifest("myDistrictCrime")] },
+    ],
+  },
+  {
+    title: "文化",
+    country: "MY",
+    defaultCollapsed: true,
+    groups: [
+      { title: "文化設施", layers: [fromManifest("myCultureOsm")] },
+      { title: "文化資產", layers: [fromManifest("myHeritageOsm")] },
+    ],
+  },
+  {
+    title: "觀光",
+    country: "MY",
+    defaultCollapsed: true,
+    groups: [
+      { title: "景點", layers: [fromManifest("myTourismOsm")] },
+      { title: "旅宿餐飲", layers: [fromManifest("myStayEatOsm"), fromManifest("myHalalOsm")] },
+      { title: "海灘戲水", layers: [fromManifest("myWaterRecreationOsm")] },
+    ],
+  },
+  {
+    title: "宗教",
+    country: "MY",
+    defaultCollapsed: true,
+    groups: [
+      { title: "宗教場所", layers: [fromManifest("myWorshipOsm")] },
+    ],
+  },
+  {
+    title: "運動休閒",
+    country: "MY",
+    defaultCollapsed: true,
+    groups: [
+      { title: "運動場館", layers: [fromManifest("mySportsOsm")] },
+      { title: "公園", layers: [fromManifest("myParksOsm")] },
+      { title: "步道", layers: [fromManifest("myTrailsOsm")] },
+    ],
+  },
+  {
+    title: "基礎建設",
+    country: "MY",
+    defaultCollapsed: true,
+    groups: [
+      { title: "公共設施", layers: [fromManifest("myPublicFacilitiesOsm"), fromManifest("myServicesOsm")] },
+      { title: "金融", layers: [fromManifest("myFinanceOsm")] },
+      { title: "通訊", layers: [fromManifest("myCommTowersOsm")] },
+      { title: "工業", layers: [fromManifest("myFactoriesOsm"), fromManifest("myIndustrialLandOsm")] },
+      { title: "礦業", layers: [fromManifest("myMiningMaus"), fromManifest("myQuarriesOsm")] },
+    ],
+  },
+  {
+    title: "殯葬",
+    country: "MY",
+    defaultCollapsed: true,
+    groups: [
+      { title: "墓區", layers: [fromManifest("myCemeteriesOsm")] },
+      { title: "殯葬設施", layers: [fromManifest("myFuneralOsm")] },
+    ],
+  },
+
+
+  // ───────────────────────────────────────────────────────────────
   // 🇩🇰 丹麥（2026-12-05 第 0–11 波，47 層；本土 5 region、98 kommune＋Christiansø，格陵蘭、法羅不含）
   // ───────────────────────────────────────────────────────────────
   {
@@ -6848,6 +7087,30 @@ const THEME_MACRO_GROUPS: Readonly<Record<ThemeScope, Readonly<Record<string, La
     "廢棄物": "environment",
     "基礎建設": "publicLife",
   },
+  MY: {
+    // 馬來西亞主題 title＝台灣主題中文短名，大分類同台灣對應主題（2026-12-18）。
+    "底圖": "baseline",
+    "人口社經": "city",
+    "交通": "city",
+    "能源": "environment",
+    "水資源": "environment",
+    "廢棄物": "environment",
+    "災害": "safety",
+    "環境氣候": "environment",
+    "自然保育": "environment",
+    "農業": "environment",
+    "動物福利": "environment",
+    "教育": "publicLife",
+    "醫療": "safety",
+    "社福長照": "publicLife",
+    "執法治安": "safety",
+    "文化": "publicLife",
+    "觀光": "publicLife",
+    "宗教": "publicLife",
+    "運動休閒": "publicLife",
+    "基礎建設": "publicLife",
+    "殯葬": "publicLife",
+  },
   DK: {
     // 丹麥主題 title＝台灣主題中文短名，大分類同芬蘭（2026-12-05）。
     "底圖": "baseline",
@@ -7394,6 +7657,30 @@ const THEME_NAMES: Readonly<Record<ThemeScope, Readonly<Record<string, ThemeName
     "運動休閒": { zh: "運動休閒", sub: "Leisure" },
     "廢棄物": { zh: "廢棄物", sub: "Waste" },
     "基礎建設": { zh: "基礎建設", sub: "Infrastructure" },
+  },
+  MY: {
+    // 馬來西亞主題副標用英文（比照馬爾他、泰國）
+    "底圖": { zh: "底圖", sub: "Base Map" },
+    "人口社經": { zh: "人口社經", sub: "Population" },
+    "交通": { zh: "交通", sub: "Transport" },
+    "能源": { zh: "能源", sub: "Energy" },
+    "水資源": { zh: "水資源", sub: "Water" },
+    "廢棄物": { zh: "廢棄物", sub: "Waste" },
+    "災害": { zh: "災害", sub: "Hazards" },
+    "環境氣候": { zh: "環境氣候", sub: "Environment" },
+    "自然保育": { zh: "自然保育", sub: "Conservation" },
+    "農業": { zh: "農業", sub: "Agriculture" },
+    "動物福利": { zh: "動物福利", sub: "Animals" },
+    "教育": { zh: "教育", sub: "Education" },
+    "醫療": { zh: "醫療", sub: "Health" },
+    "社福長照": { zh: "社福長照", sub: "Care" },
+    "執法治安": { zh: "執法治安", sub: "Safety" },
+    "文化": { zh: "文化", sub: "Culture" },
+    "觀光": { zh: "觀光", sub: "Tourism" },
+    "宗教": { zh: "宗教", sub: "Religion" },
+    "運動休閒": { zh: "運動休閒", sub: "Sports & Leisure" },
+    "基礎建設": { zh: "基礎建設", sub: "Infrastructure" },
+    "殯葬": { zh: "殯葬", sub: "Funeral" },
   },
   DK: {
     // 丹麥主題副標用丹麥文（比照芬蘭用芬蘭文）
