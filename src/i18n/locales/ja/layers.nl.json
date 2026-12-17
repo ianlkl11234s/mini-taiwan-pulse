@@ -6,5 +6,8 @@
   "layer.nlBrabantFaults": "北ブラバント周辺の断層",
   "layer.nlNavMarks": "公式航路標識",
   "layer.nlLighthouses": "灯台（OSM）",
-  "layer.nlFerryRoutes": "フェリー航路（OSM）"
+  "layer.nlFerryRoutes": "フェリー航路（OSM）",
+  "layer.nlPrimaryDikes": "主要堤防",
+  "layer.nlPumpingStations": "排水ポンプ場",
+  "layer.nlCyclingNetwork": "自転車道ネットワーク"
 }

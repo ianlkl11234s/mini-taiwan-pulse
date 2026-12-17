@@ -1,3 +1,6 @@
 {
+  "layer.frSncfStations": "Railway Stations (SNCF)",
+  "layer.frRailways": "Railway Lines",
+  "layer.frAirports": "Airports & Heliports",
   "layer.anfrWirelessSites": "France ANFR 5G 3500 MHz Wireless Sites Overview"
 }

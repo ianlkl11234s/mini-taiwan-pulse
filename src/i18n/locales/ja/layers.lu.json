@@ -1,4 +1,7 @@
 {
+  "layer.luTransitStops": "公共交通の停留所",
+  "layer.luRailways": "鉄道と駅",
+  "layer.luAirports": "空港・ヘリポート",
   "layer.luTransitRoutes": "公共交通路線",
   "layer.luCycleNetwork": "国のサイクリングロード",
   "layer.luRoadClasses": "国道機能分類",

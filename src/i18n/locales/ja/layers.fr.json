@@ -1,3 +1,6 @@
 {
+  "layer.frSncfStations": "鉄道駅（SNCF）",
+  "layer.frRailways": "鉄道路線",
+  "layer.frAirports": "空港・ヘリポート",
   "layer.anfrWirelessSites": "フランスANFR 5G 3500 無線局の概要"
 }
