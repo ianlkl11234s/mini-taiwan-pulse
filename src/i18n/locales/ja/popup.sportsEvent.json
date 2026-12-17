@@ -39,5 +39,8 @@
   "popup.sportsEvent.grade.B": "大会要項のコース図・道路名",
   "popup.sportsEvent.grade.C": "交通規制告知の道路名",
   "popup.sportsEvent.routeDisclaimer": "公開情報から作図したもので、公式の軌跡ではありません。主催者の告知が優先します。",
-  "popup.sportsEvent.routeSource": "主催者のコース図・大会要項から作図"
+  "popup.sportsEvent.routeSource": "主催者のコース図・大会要項から作図",
+  "popup.sportsEvent.emptyFiltered": "現在の絞り込みでは、この会場に該当する活動はありません。",
+  "popup.sportsEvent.routeEvidence": "ルート作成の根拠",
+  "popup.sportsEvent.routeEvidenceItem": "出典 {n}（{host}）"
 }

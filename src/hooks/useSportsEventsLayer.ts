@@ -8,7 +8,7 @@ import {
   type SportsEventsData,
   type SportsVenue,
 } from "../data/sportsEventsLoader";
-import { sportsActivityPredicate, taipeiToday, type SportsEventFilter } from "../data/sportsEventTypes";
+import { sportsActivityPredicate, taipeiToday, type SportsActivity, type SportsEventFilter } from "../data/sportsEventTypes";
 
 /**
  * 運動賽事場館點（公開靜態檔）。
@@ -46,6 +46,7 @@ export interface SportsVenueDisplay {
   venues: number;
   activities: number;
   maxN: number;
+  actsByVenue: Map<string, SportsActivity[]>;
 }
 
 /** 依篩選重算各館場數（純函式，測試用）；活動依開始日排序 */
@@ -54,10 +55,12 @@ export function buildSportsVenueDisplay(venues: readonly SportsVenue[], filter: 
   const features: GeoJSON.Feature[] = [];
   let activities = 0;
   let maxN = 0;
+  const actsByVenue = new Map<string, SportsActivity[]>();
   for (const v of venues) {
     const acts = v.activities.filter(keep).sort((a, b) => (a.start_date ?? "").localeCompare(b.start_date ?? ""));
     if (acts.length === 0) continue;
     activities += acts.length;
+    actsByVenue.set(v.venueId, acts);
     maxN = Math.max(maxN, acts.length);
     features.push({
       type: "Feature",
@@ -73,7 +76,7 @@ export function buildSportsVenueDisplay(venues: readonly SportsVenue[], filter: 
       },
     });
   }
-  return { fc: { type: "FeatureCollection", features }, venues: features.length, activities, maxN };
+  return { fc: { type: "FeatureCollection", features }, venues: features.length, activities, maxN, actsByVenue };
 }
 
 export function useSportsEventsLayer(
@@ -102,7 +105,7 @@ export function useSportsEventsLayer(
     const feed = feedDynamicSource(map, SPORTS_EVENTS_SOURCE_ID);
     const next = buildSportsVenueDisplay(data.venues, { categoryMask, statusMask, monthMask, period }, taipeiToday());
     feed.set(next.fc);
-    setSportsEventsSummary({ meta: data.meta, venues: next.venues, activities: next.activities, maxN: next.maxN });
+    setSportsEventsSummary({ meta: data.meta, venues: next.venues, activities: next.activities, maxN: next.maxN, actsByVenue: next.actsByVenue });
     return () => { feed.dispose(); };
   }, [mapRef, mapTick, visible, data, categoryMask, statusMask, monthMask, period]);
 }
