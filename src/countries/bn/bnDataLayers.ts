@@ -246,7 +246,7 @@ export const BN_DATA_SPECS: readonly BnLayerSpec[] = [
     fields: [{ prop: "zone_zh", label: l3("分區（中文對照）", "Zone (Chinese)", "ゾーン（中国語）") }, ORIG("zone", "分區（來源原文）", "Zone (source)", "ゾーン（原文）"), ORIG("landuse", "來源土地使用原字", "Land use (source)", "土地利用（原文）"), { prop: "plan_id", label: l3("計畫編號", "Plan ID", "計画番号"), kind: "code" }, ...MK_FIELDS],
     legendNotes: [l3("區域計畫的規劃分區（不是實際使用，也不是地籍邊界）：分區面 3,033 筆含 22 個都市結構面（虛線）；計畫版本無日期；分區面 z8 起半透明，z11 起加外框，放大後看得最清楚", "District plan zoning (not actual use and not cadastral boundaries): 3,033 polygons including 22 urban-structure areas (dashed); the plan has no version date; zones are translucent from z8 with outlines from z11", "地域計画のゾーニング（実際の利用でも地籍境界でもない）：3,033 面（都市構造面 22 を含む、破線）。計画版の日付なし。ゾーンは z8 以上で半透明、z11 以上で輪郭"), l3("類別為本站歸組：住宅；商業；政府、社區與公用設施；工業；開放與遊憩；農業與養殖；保育與保護；成長與未來市區；其他（礦產、開發區等）。來源 36 種原文分區見 popup", "Classes are grouped here: residential; commercial; government, community and utilities; industrial; open space and recreation; agriculture and aquaculture; conservation and protection; growth and future urban; other (minerals, development areas). The 36 source zones are in the popup", "分類は本サイトの集約：住宅、商業、政府・コミュニティ・公共設備、工業、オープンスペース・レクリエーション、農業・養殖、保全・保護、成長・将来市街地、その他。原文 36 区分はポップアップ"), FETCH_NOTE],
     popupNotes: LOC_NOTES, sourceOrg: SURVEY, sourceUrl: "https://survey.gov.bn/server/rest/services/G10_DISTPLAN/MapServer/79",
-    license: UNSTATED, fetchedAt: BN_FETCHED_AT, opacity: 0.8, loading: loading("規劃分區", "planning zones", "計画ゾーン"),
+    license: UNSTATED, fetchedAt: BN_FETCHED_AT, opacity: 0.6, loading: loading("規劃分區", "planning zones", "計画ゾーン"),
   },
   {
     key: "bnLandCover", file: "bn_land_cover.pmtiles", sourceId: "bn-land-cover", srcMinzoom: 4, srcMaxzoom: 14, color: "#0c9743", count: 39,
@@ -882,6 +882,7 @@ export const BN_DATA_SPECS: readonly BnLayerSpec[] = [
       idc("s1", "#d9a441", "105–114", "105–114", "105–114"),
       idc("s2", "#a16207", "115–124", "115–124", "115–124"),
       idc("s3", "#5b3a0a", "125 以上", "125 and above", "125 以上"),
+      idc("nodata", GREY, "無資料", "No data", "データなし"),
     ],
     title: { props: ["mukim_name"], fallback: l3("表土性質", "Topsoil properties", "表土の性質") },
     fields: [{ prop: "soc_g_per_kg", label: l3("有機碳", "Organic carbon", "有機炭素"), kind: "num", digits: 1, unit: "g/kg" }, { prop: "clay_pct", label: l3("黏土", "Clay", "粘土"), kind: "num", digits: 1, unit: "%" }, { prop: "sand_pct", label: l3("砂", "Sand", "砂"), kind: "num", digits: 1, unit: "%" }, { prop: "ph_h2o", label: l3("酸鹼值（水）", "pH (water)", "pH（水）"), kind: "num", digits: 1 }, { prop: "daerah_name", label: l3("Daerah（縣）", "Daerah (district)", "ダエラ（県）") }],
@@ -998,7 +999,7 @@ export const BN_DATA_SPECS: readonly BnLayerSpec[] = [
   {
     key: "bnHydro", file: "bn_hydro.pmtiles", sourceId: "bn-hydro", srcMinzoom: 4, srcMaxzoom: 14, color: "#2d82ff", count: 32_256,
     parts: [
-      fill("bn-hydro-water-fill", "water_bodies", 6, constGetter("water"), { fillOpacity: 0.6 }),
+      fill("bn-hydro-water-fill", "water_bodies", 6, constGetter("water"), { fillOpacity: 0.35, filter: ["!=", ["get", "f_code"], 80011800] }),
       line("bn-hydro-streams-line", "streams", 9, constGetter("stream"), { lineWidth: { stream: [0.3, 1.2] } }),
     ],
     cats: [
@@ -1007,7 +1008,7 @@ export const BN_DATA_SPECS: readonly BnLayerSpec[] = [
     ],
     title: { props: ["name"], fallback: l3("水體與河流", "Water body or stream", "水域・河川") },
     fields: [NAME, FCODE, ...MK_FIELDS],
-    legendNotes: [l3("測量局水體 2,525 面與河溪 29,731 條；河溪放大到 z9 後才顯示；來源沒有代碼表，不分類", "Survey Department water bodies (2,525 polygons) and streams (29,731 lines); streams are shown from z9; the source has no code table, so no classes are made", "測量局の水域 2,525 面と河川 29,731 本。河川は z9 以上で表示。コード表がなく分類はしない"), NOT_NAMED, FETCH_NOTE],
+    legendNotes: [l3("測量局水體 2,525 面與河溪 29,731 條；河溪放大到 z9 後才顯示；來源沒有代碼表，不分類；整片南海（LAUT CHINA SELATAN）大面不畫在圖上", "Survey Department water bodies (2,525 polygons) and streams (29,731 lines); streams are shown from z9; the source has no code table, so no classes are made; the whole-sea polygon (LAUT CHINA SELATAN) is not drawn", "測量局の水域 2,525 面と河川 29,731 本。河川は z9 以上で表示。コード表がなく分類はしない。南シナ海の全域ポリゴンは描画しない"), NOT_NAMED, FETCH_NOTE],
     popupNotes: LOC_NOTES, sourceOrg: SURVEY, sourceUrl: "https://survey.gov.bn/server/rest/services/G2_GDBD_BR10/MapServer/16",
     license: UNSTATED, fetchedAt: BN_FETCHED_AT, opacity: 0.85, loading: loading("水體與河流", "water bodies and streams", "水域・河川"),
   },
