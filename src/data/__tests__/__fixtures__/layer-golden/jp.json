@@ -6706,11 +6706,11 @@
         "label": "類別",
         "options": [
           {
-            "label": "森林（landuse=forest）",
+            "label": "森林（土地利用標為森林）",
             "value": "forest"
           },
           {
-            "label": "林地（natural=wood）",
+            "label": "林地（自然林地）",
             "value": "wood"
           },
           {

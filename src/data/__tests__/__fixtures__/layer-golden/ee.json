@@ -407,11 +407,11 @@
             "value": "maakond"
           },
           {
-            "label": "地方政府界（78，z5 起）",
+            "label": "地方政府界（78，放大後顯示）",
             "value": "omavalitsus"
           },
           {
-            "label": "村鎮界（4,707，z9 起）",
+            "label": "村鎮界（4,707，放大後顯示）",
             "value": "asustusyksus"
           }
         ],
@@ -548,11 +548,11 @@
         "label": "類別",
         "options": [
           {
-            "label": "巴士總站（20，z6 起）",
+            "label": "巴士總站（20，放大後顯示）",
             "value": "bussijaam"
           },
           {
-            "label": "公車站（16,388，z9 起）",
+            "label": "公車站（16,388，放大後顯示）",
             "value": "bussipeatus"
           }
         ],
@@ -830,11 +830,11 @@
             "value": "cinema"
           },
           {
-            "label": "圖書館（629，z8 起）",
+            "label": "圖書館（629，放大後顯示）",
             "value": "library"
           },
           {
-            "label": "文化中心、青少年中心（675，z8 起）",
+            "label": "文化中心、青少年中心（675，放大後顯示）",
             "value": "centre"
           }
         ],
@@ -1057,7 +1057,7 @@
             "value": "gaasitankla"
           },
           {
-            "label": "電動車快充站（465，z8 起）",
+            "label": "電動車快充站（465，放大後顯示）",
             "value": "laadimispunkt"
           }
         ],
@@ -1186,7 +1186,7 @@
             "value": "other"
           },
           {
-            "label": "救護站（62，z7 起）",
+            "label": "救護站（62，放大後顯示）",
             "value": "ambulance"
           }
         ],
@@ -1260,11 +1260,11 @@
             "value": "20"
           },
           {
-            "label": "次要公路（Kõrvalmaantee，z8 起）",
+            "label": "次要公路（Kõrvalmaantee，放大後顯示）",
             "value": "30"
           },
           {
-            "label": "匝道、連絡道（z8 起）",
+            "label": "匝道、連絡道（放大後顯示）",
             "value": "40"
           }
         ],
@@ -1722,7 +1722,7 @@
             "value": "port"
           },
           {
-            "label": "小型港、非正式港（218，z8 起）",
+            "label": "小型港、非正式港（218，放大後顯示）",
             "value": "small"
           }
         ],
@@ -1814,11 +1814,11 @@
             "value": "35"
           },
           {
-            "label": "6–20 kV 配電線（z8 起）",
+            "label": "6–20 kV 配電線（放大後顯示）",
             "value": "mv"
           },
           {
-            "label": "電壓未標（z8 起）",
+            "label": "電壓未標（放大後顯示）",
             "value": "unknown"
           }
         ],
@@ -1935,7 +1935,7 @@
             "value": "tram"
           },
           {
-            "label": "火車站（z6 起）",
+            "label": "火車站（放大後顯示）",
             "value": "station"
           }
         ],
@@ -2249,7 +2249,7 @@
         "label": "類別",
         "options": [
           {
-            "label": "泉（1,953，z8 起）",
+            "label": "泉（1,953，放大後顯示）",
             "value": "spring"
           },
           {
@@ -2426,7 +2426,7 @@
             "value": "jäätmejaam"
           },
           {
-            "label": "廢棄物處理許可場址（1,254，z8 起）",
+            "label": "廢棄物處理許可場址（1,254，放大後顯示）",
             "value": "facility"
           }
         ],

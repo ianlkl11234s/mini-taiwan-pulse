@@ -885,11 +885,11 @@
         "label": "類別",
         "options": [
           {
-            "label": "收費（OSM toll=yes）",
+            "label": "收費（OSM）",
             "value": "toll"
           },
           {
-            "label": "不收費（OSM toll=no）",
+            "label": "不收費（OSM）",
             "value": "free"
           },
           {

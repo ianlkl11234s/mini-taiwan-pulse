@@ -482,11 +482,11 @@
             "value": "region"
           },
           {
-            "label": "省界（Département 101，z5 起）",
+            "label": "省界（Département 101，放大後顯示）",
             "value": "departement"
           },
           {
-            "label": "市鎮界（Commune 34,875，z9 起）",
+            "label": "市鎮界（Commune 34,875，放大後顯示）",
             "value": "commune"
           }
         ],
@@ -1299,7 +1299,7 @@
             "value": "natran"
           },
           {
-            "label": "油品管線（BD TOPO，z6 起）",
+            "label": "油品管線（BD TOPO，放大後顯示）",
             "value": "oil"
           }
         ],
@@ -2393,7 +2393,7 @@
             "value": "low"
           },
           {
-            "label": "變電所（z7 起）",
+            "label": "變電所（放大後顯示）",
             "value": "substation"
           }
         ],
