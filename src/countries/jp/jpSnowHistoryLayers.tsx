@@ -185,7 +185,7 @@ const LEGEND_T = {
   stationSrc: l3("出典：気象庁ホームページ（過去の気象データ）を加工して作成", "Source: JMA website (past weather data), processed", "出典：気象庁ホームページ（過去の気象データ）を加工して作成"),
   normalsNote: l3("1991–2020 平年值，不是某年實況。", "1991–2020 normals, not a particular year.", "1991〜2020 年の平年値で、特定の年の実況ではない。"),
   normalsGap: l3("無色＝平年無積雪，或原始資料未涵蓋（約北緯 34.7 度以南，含四國全域、紀伊半島、九州、近畿南部等，原始資料未提供；未涵蓋，不是沒有雪）", "No colour = no snow in the normal, or not covered by the source (not covered south of about 34.7°N: Shikoku, Kii Peninsula, Kyushu…; not “no snow”)", "無色＝平年は積雪なし、または原典未収録（北緯34.7度付近以南は原典未収録。未涵蓋であり雪がないわけではない）"),
-  normalsLicense: l3("国土数値情報（平年値メッシュ）：非商用　僅展示（DISPLAY_ONLY）", "National Land Numerical Information (normals mesh): non-commercial — display only", "国土数値情報（平年値メッシュ）：非商用　表示のみ（DISPLAY_ONLY）"),
+  normalsLicense: l3("国土数値情報（平年値メッシュ）：非商用　僅展示", "National Land Numerical Information (normals mesh): non-commercial — display only", "国土数値情報（平年値メッシュ）：非商用　表示のみ"),
   normalsSrc: l3("出典：国土交通省 国土数値情報（平年値メッシュデータ G02-22）を加工して作成", "Source: MLIT National Land Numerical Information (normals mesh G02-22), processed", "出典：国土交通省 国土数値情報（平年値メッシュデータ G02-22）を加工して作成"),
 };
 const bands = JP_SNOW_BANDS.map((b) => ({ ...b })).reverse();

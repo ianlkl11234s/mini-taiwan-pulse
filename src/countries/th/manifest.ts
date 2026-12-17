@@ -161,9 +161,9 @@ const TH_RASTER_META: Record<string, { theme: string; group: string; zh: string;
   thTerrainRelief: { theme: "底圖", group: "地形", zh: "色別標高", alt: "Elevation Tint", icon: Mountain, dataset: "th_terrain", topics: ["泰國", "底圖", "地形", "標高", "Copernicus DEM"],
     description: "泰國色別標高（0–2,565 m 色帶，≤0 m 與海面、鄰國透明）", processing: "Copernicus DEM GLO-90 → gdaldem color-relief（≤0 m 透明）→ 泰國陸域遮罩 → PNG raster PMTiles z5–10", note: "Copernicus DEM（免費、要署名）；DSM；沒有 feature 屬性與 popup" },
   thSoilPh: { theme: "農業", group: "土壤", zh: "土壤酸鹼值 pH（約 1 km）", alt: "Soil pH (about 1 km)", icon: Sprout, dataset: "th_soils", topics: ["泰國", "農業", "土壤", "pH", "SoilGrids"],
-    description: "泰國表土 pH（SoilGrids 2.0 模型預測，約 1 km；4.0–8.5 色階，0 值透明；最大 z7）", processing: "SoilGrids WCS phh2o_0-5cm → 泰國陸域遮罩 → gdaldem color-relief → PNG raster PMTiles z4–7", note: "CC BY 4.0（推定）；模型預測，非實測，非 LDD 土壤分類" },
+    description: "泰國表土 pH（SoilGrids 2.0 模型預測，約 1 km；4.0–8.5 色階，0 值透明；放大後不再增加細節）", processing: "SoilGrids WCS phh2o_0-5cm → 泰國陸域遮罩 → gdaldem color-relief → PNG raster PMTiles z4–7", note: "CC BY 4.0（推定）；模型預測，非實測，非 LDD 土壤分類" },
   thSoilOrganicCarbon: { theme: "農業", group: "土壤", zh: "土壤有機碳（約 1 km）", alt: "Soil Organic Carbon (about 1 km)", icon: Sprout, dataset: "th_soils", topics: ["泰國", "農業", "土壤", "有機碳", "SoilGrids"],
-    description: "泰國表土有機碳（SoilGrids 2.0 模型預測，約 1 km；0–80 g/kg 色階；最大 z7）", processing: "SoilGrids WCS soc_0-5cm → 泰國陸域遮罩 → gdaldem color-relief → PNG raster PMTiles z4–7", note: "CC BY 4.0（推定）；模型預測，非實測" },
+    description: "泰國表土有機碳（SoilGrids 2.0 模型預測，約 1 km；0–80 g/kg 色階；放大後不再增加細節）", processing: "SoilGrids WCS soc_0-5cm → 泰國陸域遮罩 → gdaldem color-relief → PNG raster PMTiles z4–7", note: "CC BY 4.0（推定）；模型預測，非實測" },
 };
 
 const TH_RASTER_MANIFEST_ENTRIES = Object.fromEntries(TH_RASTER_SPECS.map((spec) => {

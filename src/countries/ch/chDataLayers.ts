@@ -78,8 +78,8 @@ const OBJ_NO: PhField = { prop: "obj_no", label: l3("清冊編號", "Inventory n
 const ADMIN_CATS: readonly PhCat[] = [
   cat("country", ["country"], "#cbd5e1", "國界", "National boundary", "国境", { parts: ["ch-admin-country-line"] }),
   cat("kanton", ["kanton"], "#94a3b8", "州界（26）", "Canton boundary (26)", "州境（26）", { parts: ["ch-admin-kanton-line", "ch-admin-kanton-fill"] }),
-  cat("bezirk", ["bezirk"], "#64748b", "區界（Bezirk 135，z7 起）", "District boundary (Bezirk, 135, from z7)", "郡境（Bezirk 135、z7 以上）", { parts: ["ch-admin-bezirk-line"] }),
-  cat("gemeinde", ["gemeinde"], "#475569", "市鎮界（2,110，z6 起）", "Municipal boundary (2,110, from z6)", "自治体境界（2,110、z6 以上）", { parts: ["ch-admin-gemeinde-line", "ch-admin-gemeinde-fill"] }),
+  cat("bezirk", ["bezirk"], "#64748b", "區界（Bezirk 135，放大後顯示）", "District boundary (Bezirk, 135, shown when zoomed in)", "郡境（Bezirk 135、拡大時に表示）", { parts: ["ch-admin-bezirk-line"] }),
+  cat("gemeinde", ["gemeinde"], "#475569", "市鎮界（2,110，放大後顯示）", "Municipal boundary (2,110, shown when zoomed in)", "自治体境界（2,110、拡大時に表示）", { parts: ["ch-admin-gemeinde-line", "ch-admin-gemeinde-fill"] }),
 ];
 export const CH_DENSITY_BREAKS = [50, 100, 250, 500, 1500] as const;
 /** 序列色（暗底越亮越多）。 */
@@ -157,7 +157,7 @@ const GRID_CATS: readonly PhCat[] = [
   idc("hv", ORANGE, "110–150 kV", "110–150 kV", "110–150 kV", { parts: ["ch-power-grid-line", "ch-power-grid-cable-line"] }),
   idc("mv", AMBER, "36–66 kV", "36–66 kV", "36–66 kV", { parts: ["ch-power-grid-line", "ch-power-grid-cable-line"] }),
   idc("unk", GREY, "其他電壓（Andere）", "Other voltage (Andere)", "その他の電圧（Andere）", { parts: ["ch-power-grid-line", "ch-power-grid-cable-line"] }),
-  idc("station", CYAN, "變電所、開閉所（z8 起）", "Substation / switching station (from z8)", "変電所・開閉所（z8 以上）", { parts: ["ch-power-grid-stations-circle"] }),
+  idc("station", CYAN, "變電所、開閉所（放大後顯示）", "Substation / switching station (when zoomed in)", "変電所・開閉所（拡大時に表示）", { parts: ["ch-power-grid-stations-circle"] }),
 ];
 const RENEW_CATS: readonly PhCat[] = [
   cat("wind", ["wind"], CYAN, "風機", "Wind turbine", "風車"),
@@ -185,7 +185,7 @@ const SEISMIC_CATS: readonly PhCat[] = [
   cat("Z2", ["Z2"], ORANGE, "地震分區 Z2", "Seismic zone Z2", "地震区分 Z2", { parts: ["ch-seismic-zones-fill"] }),
   cat("Z3a", ["Z3a"], "#dc2626", "地震分區 Z3a", "Seismic zone Z3a", "地震区分 Z3a", { parts: ["ch-seismic-zones-fill"] }),
   cat("Z3b", ["Z3b"], "#991b1b", "地震分區 Z3b（最高，Valais）", "Seismic zone Z3b (highest, Valais)", "地震区分 Z3b（最高、Valais）", { parts: ["ch-seismic-zones-fill"] }),
-  cat("A", ["A"], TEAL, "地盤 A（岩盤，z9 起）", "Ground class A (rock, from z9)", "地盤 A（岩盤、z9 以上）", { parts: ["ch-seismic-ground-fill"] }),
+  cat("A", ["A"], TEAL, "地盤 A（岩盤，放大後顯示）", "Ground class A (rock, shown when zoomed in)", "地盤 A（岩盤、拡大時に表示）", { parts: ["ch-seismic-ground-fill"] }),
   cat("B", ["B"], CYAN, "地盤 B", "Ground class B", "地盤 B", { parts: ["ch-seismic-ground-fill"] }),
   cat("C", ["C"], BLUE, "地盤 C", "Ground class C", "地盤 C", { parts: ["ch-seismic-ground-fill"] }),
   cat("D", ["D"], VIOLET, "地盤 D", "Ground class D", "地盤 D", { parts: ["ch-seismic-ground-fill"] }),
@@ -230,7 +230,7 @@ const MAJOR_CATS: readonly PhCat[] = [
 
 const RIVER_CATS: readonly PhCat[] = [
   cat("Fluss", ["Fluss"], BLUE, "河川", "River", "河川", { parts: ["ch-rivers-line"] }),
-  cat("Fluss_U", ["Fluss_U"], CYAN, "地下、暗渠段（虛線，z8 起）", "Underground / culverted (dashed, from z8)", "地下・暗渠区間（破線、z8 以上）", { parts: ["ch-rivers-underground-line"] }),
+  cat("Fluss_U", ["Fluss_U"], CYAN, "地下、暗渠段（虛線，放大後顯示）", "Underground / culverted (dashed, shown when zoomed in)", "地下・暗渠区間（破線、拡大時に表示）", { parts: ["ch-rivers-underground-line"] }),
   cat("Seeachse", ["Seeachse"], GREY, "湖中流路軸線", "Flow axis through lakes", "湖内の流路軸", { parts: ["ch-rivers-line"] }),
   cat("See", ["See"], "#1e40af", "湖泊", "Lake", "湖", { parts: ["ch-lakes-fill"] }),
   cat("Stausee", ["Stausee"], TEAL, "水庫", "Reservoir", "貯水池", { parts: ["ch-lakes-fill"] }),
@@ -341,7 +341,7 @@ const FED_KBS_FIELDS: readonly PhField[] = [
   { prop: "sector", label: l3("主管", "Register", "台帳"), map: { rail: l3("聯邦交通局（鐵路）", "Federal Office of Transport (railways)", "連邦交通局（鉄道）"), airport: l3("聯邦民航局（機場）", "Federal Office of Civil Aviation (airports)", "連邦民間航空局（空港）"), military: l3("國防部", "Defence department", "国防省") } },
   ...GD_FIELDS,
 ];
-const FED_KBS_NOTE = l3("與各州名冊的「污染場址」層分開登記；z10 起畫出場址範圍", "Registered separately from the cantonal contaminated sites layer; site outlines from z10", "各州台帳の「汚染サイト」レイヤーとは別の登録。z10 以上で範囲を表示");
+const FED_KBS_NOTE = l3("與各州名冊的「污染場址」層分開登記；放大後畫出場址範圍", "Registered separately from the cantonal contaminated sites layer; site outlines when zoomed in", "各州台帳の「汚染サイト」レイヤーとは別の登録。拡大すると範囲を表示");
 
 // ═════════════════════════ 規格 ═════════════════════════
 
@@ -406,7 +406,7 @@ export const CH_DATA_SPECS: readonly ChLayerSpec[] = [
       { prop: "uic", label: l3("UIC 編號", "UIC number", "UIC 番号"), kind: "code" },
       ...GD_FIELDS,
     ],
-    legendNotes: [l3("BAV 站點庫（Didok）旅客站點 27,259 處：公車、火車、電車、船、纜車都在；放大後畫點、拉遠時以熱區呈現；境外 71 處不畫", "BAV stop register (Didok): 27,259 passenger stops — bus, rail, tram, boat and cableway; points from z9, heat map below; 71 stops outside Switzerland omitted", "BAV 停留所台帳（Didok）旅客停留所 27,259：バス・鉄道・路面電車・船・ロープウェイ。点は z9 以上、低ズームはヒートマップ。国外 71 は描画しない")],
+    legendNotes: [l3("BAV 站點庫（Didok）旅客站點 27,259 處：公車、火車、電車、船、纜車都在；放大後畫點、拉遠時以熱區呈現；境外 71 處不畫", "BAV stop register (Didok): 27,259 passenger stops — bus, rail, tram, boat and cableway; points when zoomed in, heat map below; 71 stops outside Switzerland omitted", "BAV 停留所台帳（Didok）旅客停留所 27,259：バス・鉄道・路面電車・船・ロープウェイ。点は拡大時に表示、低ズームはヒートマップ。国外 71 は描画しない")],
     popupNotes: [NEAREST], sourceOrg: "Bundesamt für Verkehr BAV — öV-Haltestellen (Didok)", sourceUrl: "https://data.geo.admin.ch/ch.bav.haltestellen-oev/",
     license: OGD_BY_L, fetchedAt: CH_FETCHED_AT, loading: loading("大眾運輸站", "public transport stops", "公共交通の停留所"),
   },
@@ -420,7 +420,7 @@ export const CH_DATA_SPECS: readonly ChLayerSpec[] = [
       idc("standard", ORANGE, "標準軌", "Standard gauge", "標準軌", { parts: ["ch-railways-line"] }),
       idc("metre", AMBER, "米軌（含三軌）", "Metre gauge (incl. dual gauge)", "メーターゲージ（三線軌含む）", { parts: ["ch-railways-line"] }),
       idc("other", VIOLET, "其他軌距", "Other gauge", "その他の軌間", { parts: ["ch-railways-line"] }),
-      idc("node", CYAN, "營運點（車站、分岔，z10 起）", "Operating point (station, junction; from z10)", "運転点（駅・分岐、z10 以上）", { parts: ["ch-railways-nodes-circle"] }),
+      idc("node", CYAN, "營運點（車站、分岔，放大後顯示）", "Operating point (station, junction; shown when zoomed in)", "運転点（駅・分岐、拡大時に表示）", { parts: ["ch-railways-nodes-circle"] }),
     ],
     title: { props: ["name"], fallback: l3("鐵路", "Railway", "鉄道"), fallbackBy: { prop: "gauge", map: GAUGE } },
     fields: [
@@ -443,7 +443,7 @@ export const CH_DATA_SPECS: readonly ChLayerSpec[] = [
     ],
     cats: [
       idc("national", ORANGE, "國道（Nationalstrassen）", "National roads (Nationalstrassen)", "国道（Nationalstrassen）", { parts: ["ch-main-roads-national-line"] }),
-      idc("haupt", AMBER, "主要道路（Hauptstrassen，z6 起）", "Main roads (Hauptstrassen, from z6)", "主要道路（Hauptstrassen、z6 以上）", { parts: ["ch-main-roads-haupt-line"] }),
+      idc("haupt", AMBER, "主要道路（Hauptstrassen，放大後顯示）", "Main roads (Hauptstrassen, shown when zoomed in)", "主要道路（Hauptstrassen、拡大時に表示）", { parts: ["ch-main-roads-haupt-line"] }),
     ],
     title: { props: ["name", "segment"], fallback: l3("道路", "Road", "道路") },
     fields: [
@@ -524,7 +524,7 @@ export const CH_DATA_SPECS: readonly ChLayerSpec[] = [
       { prop: "owner", label: l3("所有者", "Owner", "所有者") },
       ...GD_FIELDS,
     ],
-    legendNotes: [l3("ESTI／BFE >36 kV 電氣設施：線路 12,417 段（虛線＝地下電纜）、變電所與開閉所 888 處（放大後顯示）；含鐵路專用電網", "ESTI/BFE electrical installations above 36 kV: 12,417 line segments (dashed = underground cable) and 888 substations (from z8); includes the railway grid", "ESTI／BFE 36 kV 超の電気設備：線路 12,417 区間（破線＝地中ケーブル）・変電所 888（z8 以上）。鉄道用系統を含む")],
+    legendNotes: [l3("ESTI／BFE >36 kV 電氣設施：線路 12,417 段（虛線＝地下電纜）、變電所與開閉所 888 處（放大後顯示）；含鐵路專用電網", "ESTI/BFE electrical installations above 36 kV: 12,417 line segments (dashed = underground cable) and 888 substations (when zoomed in); includes the railway grid", "ESTI／BFE 36 kV 超の電気設備：線路 12,417 区間（破線＝地中ケーブル）・変電所 888（拡大時に表示）。鉄道用系統を含む")],
     popupNotes: [NEAREST], sourceOrg: "ESTI / BFE — Elektrische Anlagen über 36 kV (geodienste.ch)", sourceUrl: "https://geodienste.ch/services/elektrische_anlagen_ueber_36kv",
     license: OGD_BY_L, fetchedAt: CH_FETCHED_AT, loading: loading("電網", "power grid", "電力網"),
   },
@@ -590,7 +590,7 @@ export const CH_DATA_SPECS: readonly ChLayerSpec[] = [
       { prop: "cng", label: l3("CNG", "CNG", "CNG"), map: { yes: l3("有", "Yes", "あり"), no: l3("無", "No", "なし") } },
       ...GD_FIELDS,
     ],
-    legendNotes: [l3("開放街圖的加油站 3,806 處（點 2,785＋面 1,021）；瑞士沒有官方全國加油站名冊；放大後顯示", "OpenStreetMap amenity=fuel: 3,806 (2,785 nodes + 1,021 areas); no official national register; from z9", "OpenStreetMap amenity=fuel 3,806（点 2,785＋面 1,021）。公式の全国名簿はない。z9 以上"), OSM_NOTE],
+    legendNotes: [l3("開放街圖的加油站 3,806 處（點 2,785＋面 1,021）；瑞士沒有官方全國加油站名冊；放大後顯示", "OpenStreetMap fuel stations: 3,806 (2,785 nodes + 1,021 areas); no official national register; shown when zoomed in", "OpenStreetMap の給油所 3,806（点 2,785＋面 1,021）。公式の全国名簿はない。拡大時に表示"), OSM_NOTE],
     popupNotes: [NEAREST], sourceOrg: OSM_ORG, sourceUrl: OSM_URL,
     license: ODBL_L, fetchedAt: CH_FETCHED_AT, loading: loading("加油站", "fuel stations", "ガソリンスタンド"),
   },
@@ -627,7 +627,7 @@ export const CH_DATA_SPECS: readonly ChLayerSpec[] = [
       { prop: "ground_class", label: l3("地盤分類（SIA 261）", "Ground class (SIA 261)", "地盤種別（SIA 261）"), kind: "code" },
       ...GD_FIELDS,
     ],
-    legendNotes: [l3("SIA 261 建築耐震分區 5 區（Valais 最高）；放大後加畫 BAFU 地盤分類 A–F 44,861 面（只涵蓋建成區與谷地）", "SIA 261 seismic zones (5; highest in Valais); from z9 adds BAFU ground classes A–F (44,861 polygons, built-up areas and valleys only)", "SIA 261 耐震区分 5 区分（Valais が最高）。z9 以上で BAFU 地盤種別 A–F 44,861 面（市街地と谷部のみ）")],
+    legendNotes: [l3("SIA 261 建築耐震分區 5 區（Valais 最高）；放大後加畫 BAFU 地盤分類 A–F 44,861 面（只涵蓋建成區與谷地）", "SIA 261 seismic zones (5; highest in Valais); when zoomed in adds BAFU ground classes A–F (44,861 polygons, built-up areas and valleys only)", "SIA 261 耐震区分 5 区分（Valais が最高）。拡大すると BAFU 地盤種別 A–F 44,861 面（市街地と谷部のみ）")],
     popupNotes: [], sourceOrg: "BAFU — Erdbebenzonen SIA 261; Baugrundklassen", sourceUrl: GEOADMIN_URL,
     license: OGD_OPEN_L, fetchedAt: CH_FETCHED_AT, opacity: 0.4, loading: loading("地震分區", "seismic zones", "地震区分"),
   },
@@ -637,7 +637,7 @@ export const CH_DATA_SPECS: readonly ChLayerSpec[] = [
     cats: HAZARD_CATS,
     title: { props: [], fallback: l3("危險提示範圍", "Hazard indication area", "危険表示範囲"), fallbackBy: { prop: "process", map: Object.fromEntries(HAZARD_CATS.map((c) => [c.id, c.label])) } },
     fields: [...GD_FIELDS],
-    legendNotes: [l3("BAFU SilvaProtect-CH 全國一致的模擬危險範圍 97,831 面（落石、崩塌、土石流、雪崩、河岸）；這是提示圖，不是各州法定危險圖；放大後顯示", "BAFU SilvaProtect-CH nationally consistent modelled hazard areas: 97,831 polygons (rockfall, landslide, debris flow, avalanche, bank erosion); an indication map, not the cantonal legal hazard maps; from z8", "BAFU SilvaProtect-CH 全国一律のモデル危険範囲 97,831 面（落石・崩壊・土石流・雪崩・河岸）。参考図であり各州の法定ハザードマップではない。z8 以上")],
+    legendNotes: [l3("BAFU SilvaProtect-CH 全國一致的模擬危險範圍 97,831 面（落石、崩塌、土石流、雪崩、河岸）；這是提示圖，不是各州法定危險圖；放大後顯示", "BAFU SilvaProtect-CH nationally consistent modelled hazard areas: 97,831 polygons (rockfall, landslide, debris flow, avalanche, bank erosion); an indication map, not the cantonal legal hazard maps; shown when zoomed in", "BAFU SilvaProtect-CH 全国一律のモデル危険範囲 97,831 面（落石・崩壊・土石流・雪崩・河岸）。参考図であり各州の法定ハザードマップではない。拡大時に表示")],
     popupNotes: [], sourceOrg: "Bundesamt für Umwelt BAFU — SilvaProtect-CH", sourceUrl: GEOADMIN_URL,
     license: OGD_OPEN_L, fetchedAt: CH_FETCHED_AT, opacity: 0.45, loading: loading("危險提示圖", "hazard indication", "危険表示図"),
   },
@@ -788,7 +788,7 @@ export const CH_DATA_SPECS: readonly ChLayerSpec[] = [
     cats: GW_CATS,
     title: { props: [], fallback: l3("地下水保護區", "Groundwater protection zone", "地下水保護区域"), fallbackBy: { prop: "zone", map: Object.fromEntries(GW_CATS.map((c) => [c.id, c.label])) } },
     fields: [{ prop: "kt_src", label: l3("資料提供州", "Data from canton", "提供州"), kind: "code" }, ...GD_FIELDS],
-    legendNotes: [l3("geodienste.ch 跨州彙整的地下水保護區 S1 10,807、S2 7,935、S3 6,872 面與預定地 121 面（23 州有發布）；放大後顯示", "Groundwater protection zones aggregated by geodienste.ch: S1 10,807, S2 7,935, S3 6,872 and 121 protection areas (23 cantons publish); from z9", "geodienste.ch 集約の地下水保護区域 S1 10,807・S2 7,935・S3 6,872・予定地 121（23 州が公開）。z9 以上")],
+    legendNotes: [l3("geodienste.ch 跨州彙整的地下水保護區 S1 10,807、S2 7,935、S3 6,872 面與預定地 121 面（23 州有發布）；放大後顯示", "Groundwater protection zones aggregated by geodienste.ch: S1 10,807, S2 7,935, S3 6,872 and 121 protection areas (23 cantons publish); shown when zoomed in", "geodienste.ch 集約の地下水保護区域 S1 10,807・S2 7,935・S3 6,872・予定地 121（23 州が公開）。拡大時に表示")],
     popupNotes: [], sourceOrg: "Kantone — Planerischer Gewässerschutz (geodienste.ch)", sourceUrl: GEODIENSTE_URL,
     license: GDI_L, fetchedAt: CH_FETCHED_AT, opacity: 0.6, loading: loading("地下水保護區", "groundwater protection zones", "地下水保護区域"),
   },
@@ -798,7 +798,7 @@ export const CH_DATA_SPECS: readonly ChLayerSpec[] = [
     cats: WATER_FAC_CATS,
     title: { props: ["name", "operator"], fallback: l3("水務設施", "Water facility", "水道施設") },
     fields: [...NAME_OP, ...GD_FIELDS],
-    legendNotes: [l3("OpenStreetMap 淨水廠、配水池、抽水站、水塔 1,460 處（點 547＋面 913）；瑞士沒有全國官方水務設施點位；放大後顯示", "OpenStreetMap water works, covered reservoirs, pumping stations and water towers: 1,460 (547 nodes + 913 areas); no official national register; from z9", "OpenStreetMap 浄水場・配水池・ポンプ場・給水塔 1,460（点 547＋面 913）。公式の全国名簿はない。z9 以上"), OSM_NOTE],
+    legendNotes: [l3("OpenStreetMap 淨水廠、配水池、抽水站、水塔 1,460 處（點 547＋面 913）；瑞士沒有全國官方水務設施點位；放大後顯示", "OpenStreetMap water works, covered reservoirs, pumping stations and water towers: 1,460 (547 nodes + 913 areas); no official national register; shown when zoomed in", "OpenStreetMap 浄水場・配水池・ポンプ場・給水塔 1,460（点 547＋面 913）。公式の全国名簿はない。拡大時に表示"), OSM_NOTE],
     popupNotes: [NEAREST], sourceOrg: OSM_ORG, sourceUrl: OSM_URL,
     license: ODBL_L, fetchedAt: CH_FETCHED_AT, loading: loading("水務設施", "water facilities", "水道施設"),
   },
@@ -849,7 +849,7 @@ export const CH_DATA_SPECS: readonly ChLayerSpec[] = [
       { prop: "kt_src", label: l3("資料提供州", "Data from canton", "提供州"), kind: "code" },
       ...GD_FIELDS,
     ],
-    legendNotes: [l3("geodienste.ch 跨州彙整的污染場址名冊（KbS）34,448 筆（23 州）；聯邦設施（鐵路、機場、軍方）不含；地籍與 EGRID 編號不輸出；放大後顯示", "Cantonal contaminated-site registers (KbS) aggregated by geodienste.ch: 34,448 (23 cantons); federal sites (rail, airports, military) not included; parcel and EGRID numbers omitted; from z9", "geodienste.ch 集約の汚染サイト台帳（KbS）34,448 件（23 州）。連邦施設（鉄道・空港・軍）は含まない。地番・EGRID は出力しない。z9 以上")],
+    legendNotes: [l3("geodienste.ch 跨州彙整的污染場址名冊（KbS）34,448 筆（23 州）；聯邦設施（鐵路、機場、軍方）不含；地籍與 EGRID 編號不輸出；放大後顯示", "Cantonal contaminated-site registers (KbS) aggregated by geodienste.ch: 34,448 (23 cantons); federal sites (rail, airports, military) not included; parcel and EGRID numbers omitted; shown when zoomed in", "geodienste.ch 集約の汚染サイト台帳（KbS）34,448 件（23 州）。連邦施設（鉄道・空港・軍）は含まない。地番・EGRID は出力しない。拡大時に表示")],
     popupNotes: [], sourceOrg: "Kantone — Kataster der belasteten Standorte (geodienste.ch)", sourceUrl: GEODIENSTE_URL,
     license: GDI_L, fetchedAt: CH_FETCHED_AT, opacity: 0.7, loading: loading("污染場址", "contaminated sites", "汚染サイト"),
   },
@@ -939,7 +939,7 @@ export const CH_DATA_SPECS: readonly ChLayerSpec[] = [
     ],
     title: { props: ["name"], fallback: l3("沼澤", "Mire", "湿原") },
     fields: [OBJ_NO, { prop: "iucn", label: l3("IUCN 類別", "IUCN category", "IUCN 区分"), kind: "code" }, ...GD_FIELDS],
-    legendNotes: [l3("BAFU 國家級沼澤清冊（2025 修訂）：高位沼澤 3,584 面、低位沼澤 1,371 面；放大後顯示", "BAFU mire inventories (2025 revision): 3,584 raised-bog and 1,371 fen polygons; from z7", "BAFU 国の湿原目録（2025 改訂）：高層湿原 3,584 面・低層湿原 1,371 面。z7 以上")],
+    legendNotes: [l3("BAFU 國家級沼澤清冊（2025 修訂）：高位沼澤 3,584 面、低位沼澤 1,371 面；放大後顯示", "BAFU mire inventories (2025 revision): 3,584 raised-bog and 1,371 fen polygons; shown when zoomed in", "BAFU 国の湿原目録（2025 改訂）：高層湿原 3,584 面・低層湿原 1,371 面。拡大時に表示")],
     popupNotes: [], sourceOrg: "Bundesamt für Umwelt BAFU — Hochmoor- und Flachmoorinventar", sourceUrl: GEOADMIN_URL,
     license: OGD_BY_L, fetchedAt: CH_FETCHED_AT, opacity: 0.7, loading: loading("沼澤", "mires", "湿原"),
   },
@@ -957,7 +957,7 @@ export const CH_DATA_SPECS: readonly ChLayerSpec[] = [
     ],
     title: { props: ["name"], fallback: l3("兩棲類產卵地", "Amphibian breeding site", "両生類の産卵地") },
     fields: [OBJ_NO, ...GD_FIELDS],
-    legendNotes: [l3("BAFU 國家級兩棲類產卵地清冊（2025 修訂）：產卵地 1,520 面（A／B 區）、遷徙點 96 處；放大後顯示", "BAFU inventory of amphibian breeding sites (2025 revision): 1,520 polygons (zones A/B) and 96 migration crossings; from z8", "BAFU 国の両生類産卵地目録（2025 改訂）：産卵地 1,520 面（A／B 区域）・移動経路 96 か所。z8 以上")],
+    legendNotes: [l3("BAFU 國家級兩棲類產卵地清冊（2025 修訂）：產卵地 1,520 面（A／B 區）、遷徙點 96 處；放大後顯示", "BAFU inventory of amphibian breeding sites (2025 revision): 1,520 polygons (zones A/B) and 96 migration crossings; shown when zoomed in", "BAFU 国の両生類産卵地目録（2025 改訂）：産卵地 1,520 面（A／B 区域）・移動経路 96 か所。拡大時に表示")],
     popupNotes: [], sourceOrg: "Bundesamt für Umwelt BAFU — Bundesinventar der Amphibienlaichgebiete", sourceUrl: GEOADMIN_URL,
     license: OGD_BY_L, fetchedAt: CH_FETCHED_AT, opacity: 0.7, loading: loading("兩棲類產卵地", "amphibian sites", "両生類の産卵地"),
   },
@@ -967,7 +967,7 @@ export const CH_DATA_SPECS: readonly ChLayerSpec[] = [
     cats: one("tww", AMBER, "乾草原、乾牧場（TWW）", "Dry meadow / pasture (TWW)", "乾燥草地・放牧地（TWW）"),
     title: { props: ["name"], fallback: l3("乾草原", "Dry meadow", "乾燥草地") },
     fields: [OBJ_NO, ...GD_FIELDS],
-    legendNotes: [l3("BAFU 國家級乾草原與乾牧場清冊（2025 修訂）9,809 面（同一物件可分多塊）；放大後顯示", "BAFU inventory of dry meadows and pastures (2025 revision): 9,809 polygons (one object may have several parts); from z8", "BAFU 国の乾燥草地・放牧地目録（2025 改訂）9,809 面（1 物件が複数面の場合あり）。z8 以上")],
+    legendNotes: [l3("BAFU 國家級乾草原與乾牧場清冊（2025 修訂）9,809 面（同一物件可分多塊）；放大後顯示", "BAFU inventory of dry meadows and pastures (2025 revision): 9,809 polygons (one object may have several parts); shown when zoomed in", "BAFU 国の乾燥草地・放牧地目録（2025 改訂）9,809 面（1 物件が複数面の場合あり）。拡大時に表示")],
     popupNotes: [], sourceOrg: "Bundesamt für Umwelt BAFU — Inventar der Trockenwiesen und -weiden (TWW)", sourceUrl: GEOADMIN_URL,
     license: OGD_BY_L, fetchedAt: CH_FETCHED_AT, opacity: 0.7, loading: loading("乾草原", "dry meadows", "乾燥草地"),
   },

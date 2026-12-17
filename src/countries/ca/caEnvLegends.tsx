@@ -64,7 +64,7 @@ export function CaNpriFacilitiesLegend() {
   const { title, pick } = useTitle("caNpriFacilities");
   return <div>
     <LegendTitle zh={title} />
-    {SUB(pick({ zh: "產業群（z10 起點色）", en: "Sector group (point colour from z10)", ja: "業種グループ（z10 から点の色）" }))}
+    {SUB(pick({ zh: "產業群（放大後為點色）", en: "Sector group (point colour when zoomed in)", ja: "業種グループ（拡大時は点の色）" }))}
     <Cats cats={CA_NPRI_GROUPS} pick={pick} />
     <Notes notes={CA_NPRI_NOTES} source={CA_NPRI_SOURCE} pick={pick} />
     <DenseHeatmapLegendRow layers={["caNpriFacilities"]} />

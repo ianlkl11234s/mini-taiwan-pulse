@@ -40,7 +40,7 @@ const OVERTURE_FIELDS: readonly PhField[] = [
 const OVERTURE_NOTE = l3("Overture 補缺（非官方、空心）：完整度未經官方核對，筆數為登記數、可能含歇業", "Overture gap-fill (unofficial, hollow): completeness not officially verified; counts are registrations and may include closed sites", "Overture 補完（非公式・中抜き）：網羅性は公式に未確認で、件数は登録数（閉業を含む可能性）");
 const OSM_NOTE = l3("OSM 補缺（空心）：志願者繪製，完整度未經官方核對", "OSM gap-fill (hollow): volunteer-mapped, completeness not officially verified", "OSM 補完（中抜き）：ボランティア作図で、網羅性は公式に未確認");
 const HOLLOW = (zh: string, en: string, ja: string) => ({ label: l3(zh, en, ja) });
-const ZOOM_NOTE = (z: number, n: string) => l3(`低縮放為熱區，放大到 z${z} 顯示個別點（${n}）`, `Heat at low zoom; individual points from z${z} (${n})`, `低ズームはヒート表示、z${z} 以上で個別点（${n}）`);
+const ZOOM_NOTE = l3("低縮放為熱區，放大後顯示個別點", "Heat at low zoom; individual points when zoomed in", "低ズームはヒート表示、拡大すると個別点");
 const cat = (id: string, values: readonly string[], color: string, zh: string, en: string, ja: string, o: { parts?: readonly string[]; radius?: number } = {}): PhCat => ({ id, values, color, label: l3(zh, en, ja), ...o });
 const pt = (id: string, sourceLayer: string, minzoom: number, getter: PhCatGetter, extra: Partial<PhPart> = {}): PhPart => ({ id, sourceLayer, geom: "point", minzoom, cat: getter, ...extra });
 const fillPart = (id: string, sourceLayer: string, minzoom: number, getter: PhCatGetter, fillOpacity = 0.25): PhPart => ({ id, sourceLayer, geom: "fill", minzoom, cat: getter, fillOpacity });
@@ -74,7 +74,7 @@ export const TH_WAVE5_SPECS: readonly ThLayerSpec[] = [
     ],
     legendNotes: [
       l3("OBEC 2563 學年名冊 29,641 校（座標只有 3 位小數，約 100 m）＋GISTDA 非 OBEC 學校 11,802", "29,641 OBEC schools (BE 2563 register; coordinates to 3 decimals, ~100 m) + 11,802 non-OBEC schools from GISTDA ", "OBEC 2563 年度名簿 29,641 校（座標は小数 3 桁、約 100 m）＋GISTDA 非 OBEC 学校 11,802"),
-      ZOOM_NOTE(7, "OBEC z7、非 OBEC z8"),
+      ZOOM_NOTE,
       l3("大專學生數、補習班未涵蓋；電話、網站、地址不輸出", "University enrolment and cram schools not covered; no phone, website or address output", "大学の学生数・塾は未収録。電話・Web・住所は出力しない"),
     ],
     popupNotes: [REDACT_NOTE, NEAREST_NOTE],
@@ -100,7 +100,7 @@ export const TH_WAVE5_SPECS: readonly ThLayerSpec[] = [
     ],
     legendNotes: [
       l3("OBEC 學校附設幼兒班 26,418（點位＝學校位置，非獨立園所）＋Overture 補缺 4,985（空心）", "26,418 OBEC attached classes (point = school location, not stand-alone centres) + 4,985 Overture gap-fill (hollow)", "OBEC 学校併設クラス 26,418（点＝学校の位置、独立園ではない）＋Overture 補完 4,985（中抜き）"),
-      ZOOM_NOTE(7, "學校附設 z7、Overture z6"),
+      ZOOM_NOTE,
       l3("ศพด.（約 2 萬，無座標）、私立幼兒園名冊未涵蓋", "Child development centres (ศพด., ~20,000, no coordinates) and private kindergarten registers not covered", "ศพด.（約 2 万、座標なし）・私立幼稚園名簿は未収録"),
       OVERTURE_NOTE,
     ],
@@ -153,7 +153,7 @@ export const TH_WAVE5_SPECS: readonly ThLayerSpec[] = [
     ],
     legendNotes: [
       l3("GISTDA 醫療 POI 6,734（無等級欄、類型由名稱推導）＋OSM 補缺 6,747（空心）；兩來源不去重，可能重複計", "6,734 GISTDA health POIs (no tier column, kind inferred from name) + 6,747 OSM gap-fill (hollow); the two sources are not de-duplicated, so points may repeat", "GISTDA 医療 POI 6,734（等級欄なし・種別は名称から推定）＋OSM 補完 6,747（中抜き）。両者は重複排除しておらず重複あり"),
-      ZOOM_NOTE(6, "兩來源皆 z6"),
+      ZOOM_NOTE,
       l3("官方 hcode 名冊未取；รพ.สต. 在 OSM 缺漏；OSM 完整度不均", "Official hcode register not obtained; sub-district health centres are missing in OSM; OSM completeness uneven", "公式 hcode 名簿は未取得。OSM では รพ.สต. が欠落。OSM の網羅性は不均一"),
     ],
     popupNotes: [REDACT_NOTE, NEAREST_NOTE],
@@ -218,9 +218,9 @@ export const TH_WAVE5_SPECS: readonly ThLayerSpec[] = [
     ],
     cats: [
       cat("moc", ["moc"], "#22c55e", "自然景點（MOC 官方，573）", "Natural attractions (MOC official, 573)", "自然観光地（MOC 公式、573）", { parts: ["th-nature-moc-circle"], radius: 4.5 }),
-      cat("attraction", ["attraction"], "#4ade80", "景點（OSM 補缺，空心，3,648；z7 起）", "Attraction (OSM gap-fill, hollow, 3,648; from z7)", "観光地（OSM 補完、中抜き、3,648、z7 以上）", { parts: ["th-nature-osm-circle"], radius: 3 }),
+      cat("attraction", ["attraction"], "#4ade80", "景點（OSM 補缺，空心，3,648；放大後顯示）", "Attraction (OSM gap-fill, hollow, 3,648; shown when zoomed in)", "観光地（OSM 補完、中抜き、3,648、拡大時に表示）", { parts: ["th-nature-osm-circle"], radius: 3 }),
       cat("viewpoint", ["viewpoint"], "#facc15", "觀景點（OSM 補缺，空心，2,247）", "Viewpoint (OSM gap-fill, hollow, 2,247)", "展望地（OSM 補完、中抜き、2,247）", { parts: ["th-nature-osm-circle"], radius: 3 }),
-      cat("waterfall", ["waterfall"], "#38bdf8", "瀑布（Overture 補缺，空心，874；z9 起）", "Waterfall (Overture gap-fill, hollow, 874; from z9)", "滝（Overture 補完、中抜き、874、z9 以上）", { parts: ["th-nature-overture-circle"], radius: 3 }),
+      cat("waterfall", ["waterfall"], "#38bdf8", "瀑布（Overture 補缺，空心，874；放大後顯示）", "Waterfall (Overture gap-fill, hollow, 874; shown when zoomed in)", "滝（Overture 補完、中抜き、874、拡大時に表示）", { parts: ["th-nature-overture-circle"], radius: 3 }),
       cat("cave", ["cave"], "#a78bfa", "洞穴（Overture 補缺，空心，183）", "Cave (Overture gap-fill, hollow, 183)", "洞窟（Overture 補完、中抜き、183）", { parts: ["th-nature-overture-circle"], radius: 3 }),
       cat("beach", ["beach"], "#fbbf24", "海灘（Overture 補缺，空心，3,952）", "Beach (Overture gap-fill, hollow, 3,952)", "ビーチ（Overture 補完、中抜き、3,952）", { parts: ["th-nature-overture-circle"], radius: 3 }),
     ],
@@ -238,7 +238,7 @@ export const TH_WAVE5_SPECS: readonly ThLayerSpec[] = [
       ...PROVINCE_FIELDS,
     ],
     legendNotes: [
-      l3("MOC 自然景點 573（官方）實心；OSM 景點、觀景點與 Overture 瀑布、洞穴、海灘（空心）為補缺，海灘預設不開（z9 起）", "573 MOC natural attractions solid; OSM attractions/viewpoints and Overture waterfalls/caves/beaches are hollow gap-fill; beaches off by default (from z9)", "MOC 自然観光地 573は塗り。OSM の観光地・展望地と Overture の滝・洞窟・ビーチは中抜きの補完で、ビーチは既定で非表示（z9 以上）"),
+      l3("MOC 自然景點 573（官方）實心；OSM 景點、觀景點與 Overture 瀑布、洞穴、海灘（空心）為補缺，海灘預設不開（放大後顯示）", "573 MOC natural attractions solid; OSM attractions/viewpoints and Overture waterfalls/caves/beaches are hollow gap-fill; beaches off by default (when zoomed in)", "MOC 自然観光地 573は塗り。OSM の観光地・展望地と Overture の滝・洞窟・ビーチは中抜きの補完で、ビーチは既定で非表示（拡大時に表示）"),
       l3("TAT 官方景點需登入，未取；OSM 與 Overture 完整度不均、不去重", "The TAT official list needs a login and was not obtained; OSM and Overture completeness uneven and not de-duplicated", "TAT 公式一覧はログイン必須で未取得。OSM・Overture の網羅性は不均一で重複排除なし"),
     ],
     popupNotes: [REDACT_NOTE, NEAREST_NOTE],
@@ -401,7 +401,7 @@ export const TH_WAVE5_SPECS: readonly ThLayerSpec[] = [
     cats: [
       cat("moc_park", ["moc_park"], "#ef4444", "歷史公園（MOC，9）", "Historical park (MOC, 9)", "歴史公園（MOC、9）", { parts: ["th-historic-parks-circle"], radius: 6.5 }),
       cat("moc_site", ["moc_site"], "#f59e0b", "古蹟（MOC，1,855）", "Historic site (MOC, 1,855)", "史跡（MOC、1,855）", { parts: ["th-historic-moc-circle"], radius: 3.5 }),
-      cat("osm_historic", ["osm_historic"], "#fbbf24", "歷史遺跡（OSM 補缺，空心，4,442；z8 起）", "Historic feature (OSM gap-fill, hollow, 4,442; from z8)", "歴史的遺構（OSM 補完、中抜き、4,442、z8 以上）", { parts: ["th-historic-osm-circle"], radius: 3 }),
+      cat("osm_historic", ["osm_historic"], "#fbbf24", "歷史遺跡（OSM 補缺，空心，4,442；放大後顯示）", "Historic feature (OSM gap-fill, hollow, 4,442; shown when zoomed in)", "歴史的遺構（OSM 補完、中抜き、4,442、拡大時に表示）", { parts: ["th-historic-osm-circle"], radius: 3 }),
     ],
     title: { props: ["name_th", "name", "name_en"], fallback: l3("古蹟", "Historic site", "史跡"), fallbackBy: REDACTED_TITLE },
     fields: [
@@ -414,7 +414,7 @@ export const TH_WAVE5_SPECS: readonly ThLayerSpec[] = [
       ...PROVINCE_FIELDS,
     ],
     legendNotes: [
-      l3("MOC 古蹟 1,855＋歷史公園 9（官方）實心；OSM 歷史遺跡 4,442（空心，已排除路旁祠與界石，z8 起）", "1,855 MOC historic sites + 9 historical parks solid; 4,442 OSM historic features (hollow, roadside shrines and boundary stones excluded, from z8)", "MOC 史跡 1,855＋歴史公園 9は塗り。OSM 歴史的遺構 4,442（中抜き、路傍の祠・境界石を除外、z8 以上）"),
+      l3("MOC 古蹟 1,855＋歷史公園 9（官方）實心；OSM 歷史遺跡 4,442（空心，已排除路旁祠與界石，放大後顯示）", "1,855 MOC historic sites + 9 historical parks solid; 4,442 OSM historic features (hollow, roadside shrines and boundary stones excluded, shown when zoomed in)", "MOC 史跡 1,855＋歴史公園 9は塗り。OSM 歴史的遺構 4,442（中抜き、路傍の祠・境界石を除外、拡大時に表示）"),
       l3("FAD 名冊未取（MOC 古蹟 1,855，盤點估 2,470）", "FAD register not obtained (MOC has 1,855 sites vs an estimated 2,470)", "FAD 名簿は未取得（MOC 史跡 1,855、見積 2,470）"),
       OSM_NOTE,
     ],
@@ -478,7 +478,7 @@ export const TH_WAVE5_SPECS: readonly ThLayerSpec[] = [
     ],
     legendNotes: [
       l3("只含有座標者：TAT 名冊 9,309（約 1/3 有座標，17,919 列無座標未 geocode；Open Data Common）＋OSM 補缺 17,108（空心）；聯絡資訊全不輸出", "Only records with coordinates: 9,309 TAT register rows (about one third have coordinates; 17,919 rows without coordinates were not geocoded; Open Data Common) + 17,108 OSM gap-fill (hollow); no contact details output", "座標のあるもののみ：TAT 名簿 9,309（約 1/3 が座標あり、座標なし 17,919 行は未ジオコード、Open Data Common）＋OSM 補完 17,108（中抜き）。連絡先は出力しない"),
-      l3("依規模分級出現：5 星或 ≥300 房的大型旅館 z4 起、4 星或 ≥150 房 z5、3 星或 ≥60 房 z6，其餘 TAT z7、OSM z8；低縮放直接畫分級點、不用熱區", "Shown by tier: 5-star or ≥300-room hotels from z4, 4-star or ≥150 rooms z5, 3-star or ≥60 rooms z6, the rest TAT z7 / OSM z8; points are drawn directly at low zoom, no heat", "規模別に表示：5 つ星または 300 室以上は z4 以上、4 つ星または 150 室以上は z5、3 つ星または 60 室以上は z6、他は TAT z7・OSM z8。低ズームでは分級した点を直接表示（ヒートなし）"),
+      l3("依規模分級出現：越大的旅館越早出現（5 星或 ≥300 房、4 星或 ≥150 房、3 星或 ≥60 房），其餘 TAT、OSM 要再放大；低縮放直接畫分級點、不用熱區", "Shown by tier: larger hotels appear first (5-star or ≥300 rooms, then 4-star or ≥150, 3-star or ≥60); the rest (TAT / OSM) when zoomed in further; points are drawn directly at low zoom, no heat", "規模別に表示：大きい宿ほど先に表示（5 つ星または 300 室以上、4 つ星または 150 室以上、3 つ星または 60 室以上の順）、他（TAT・OSM）はさらに拡大。低ズームでは分級した点を直接表示（ヒートなし）"),
       l3("Overture hotel／resort（6 萬＋）不取；官方與 OSM 不去重", "Overture hotels/resorts (60,000+) not used; official and OSM points not de-duplicated", "Overture の hotel／resort（6 万超）は不使用。公式と OSM は重複排除なし"),
     ],
     popupNotes: [REDACT_NOTE, NEAREST_NOTE],
@@ -497,7 +497,7 @@ export const TH_WAVE5_SPECS: readonly ThLayerSpec[] = [
     cats: [
       cat("bank_overture", ["bank_overture"], "#3b82f6", "銀行分行（Overture，非官方，8,637）", "Bank branch (Overture, unofficial, 8,637)", "銀行支店（Overture、非公式、8,637）", { parts: ["th-banks-overture-circle"] }),
       cat("bank_osm", ["bank_osm"], "#60a5fa", "銀行（OSM 補缺，空心，2,644）", "Bank (OSM gap-fill, hollow, 2,644)", "銀行（OSM 補完、中抜き、2,644）", { parts: ["th-banks-osm-circle"] }),
-      cat("atm", ["atm"], "#22c55e", "ATM（OSM 補缺，空心，3,371；z8 起，完整度不均）", "ATM (OSM gap-fill, hollow, 3,371; from z8, uneven completeness)", "ATM（OSM 補完、中抜き、3,371、z8 以上、網羅性は不均一）", { parts: ["th-atms-osm-circle"] }),
+      cat("atm", ["atm"], "#22c55e", "ATM（OSM 補缺，空心，3,371；放大後顯示，完整度不均）", "ATM (OSM gap-fill, hollow, 3,371; shown when zoomed in, uneven completeness)", "ATM（OSM 補完、中抜き、3,371、拡大時に表示、網羅性は不均一）", { parts: ["th-atms-osm-circle"] }),
     ],
     defaultCats: ["bank_overture", "bank_osm"],
     heat: { intensity: 2.5 },
@@ -513,7 +513,7 @@ export const TH_WAVE5_SPECS: readonly ThLayerSpec[] = [
     ],
     legendNotes: [
       l3("無官方名冊：Overture 補缺銀行分行 8,637 ＋ OSM 銀行 2,644（空心）；ATM（OSM，3,371）預設不開；證券期貨、保險、外幣經辦局未涵蓋", "No official register: 8,637 Overture gap-fill bank branches + 2,644 OSM banks (hollow); ATMs (OSM, 3,371) off by default; securities, insurance and FX offices not covered", "公式名簿なし：Overture 補完の銀行支店 8,637＋OSM 銀行 2,644（中抜き）。ATM（OSM、3,371）は既定で非表示。証券・保険・両替は未収録"),
-      ZOOM_NOTE(7, "銀行 z7、ATM z8"),
+      ZOOM_NOTE,
       OVERTURE_NOTE,
     ],
     popupNotes: [NEAREST_NOTE],
@@ -534,8 +534,8 @@ export const TH_WAVE5_SPECS: readonly ThLayerSpec[] = [
       cat("christian", ["christian"], "#38bdf8", "教堂（名稱推導，130）", "Church (inferred from name, 130)", "教会（名称から推定、130）", { parts: ["th-worship-moc-circle"] }),
       cat("chinese_shrine", ["chinese_shrine"], "#ef4444", "中式神祠（名稱推導，254）", "Chinese shrine (inferred from name, 254)", "中国式祠（名称から推定、254）", { parts: ["th-worship-moc-circle"] }),
       cat("worship_other", ["worship_other"], "#94a3b8", "其他、未判定（名稱推導，705）", "Other / undetermined (inferred from name, 705)", "その他・判定不能（名称から推定、705）", { parts: ["th-worship-moc-circle"] }),
-      cat("osm", ["osm"], "#fcd34d", "OSM 補缺宗教場所（空心，26,657；z8 起）", "OSM gap-fill places of worship (hollow, 26,657; from z8)", "OSM 補完の宗教施設（中抜き、26,657、z8 以上）", { parts: ["th-worship-osm-circle"] }),
-      cat("overture", ["overture"], "#fde68a", "Overture 補缺宗教場所（空心，70,441；z9 起）", "Overture gap-fill places of worship (hollow, 70,441; from z9)", "Overture 補完の宗教施設（中抜き、70,441、z9 以上）", { parts: ["th-worship-overture-circle"] }),
+      cat("osm", ["osm"], "#fcd34d", "OSM 補缺宗教場所（空心，26,657；放大後顯示）", "OSM gap-fill places of worship (hollow, 26,657; shown when zoomed in)", "OSM 補完の宗教施設（中抜き、26,657、拡大時に表示）", { parts: ["th-worship-osm-circle"] }),
+      cat("overture", ["overture"], "#fde68a", "Overture 補缺宗教場所（空心，70,441；放大後顯示）", "Overture gap-fill places of worship (hollow, 70,441; shown when zoomed in)", "Overture 補完の宗教施設（中抜き、70,441、拡大時に表示）", { parts: ["th-worship-overture-circle"] }),
     ],
     defaultCats: ["buddhist", "muslim", "christian", "chinese_shrine", "worship_other"],
     heat: { intensity: 4 },
@@ -555,7 +555,7 @@ export const TH_WAVE5_SPECS: readonly ThLayerSpec[] = [
     legendNotes: [
       l3("Overture／OSM 補缺，不是官方寺院名冊（官方僧寺約 4.4 萬）：MOC 宗教場所 12,262（實心）預設顯示；OSM 26,657、Overture 70,441（空心）預設不開", "Overture/OSM gap-fill, NOT an official temple register (official monasteries about 44,000): 12,262 MOC places (solid) shown by default; 26,657 OSM and 70,441 Overture (hollow) off by default", "Overture／OSM 補完で、公式の寺院名簿ではない（公式の僧院は約 4.4 万）：MOC 宗教施設 12,262（塗り）を既定表示。OSM 26,657・Overture 70,441（中抜き）は既定で非表示"),
       l3("MOC 宗教別由名稱推導（佛教 10,337、伊斯蘭 836、中式神祠 254…），不是官方登記", "MOC religion is inferred from names (Buddhist 10,337, Muslim 836, Chinese shrine 254…), not an official registration", "MOC の宗教は名称からの推定（仏教 10,337・イスラム 836・中国式祠 254…）で、公式登録ではない"),
-      ZOOM_NOTE(7, "MOC z7、OSM z8、Overture z9"),
+      ZOOM_NOTE,
       l3("DRA 清真寺名冊被擋，未取", "The DRA mosque register was blocked and not obtained", "DRA モスク名簿はアクセス不可で未取得"),
     ],
     popupNotes: [REDACT_NOTE, NEAREST_NOTE],

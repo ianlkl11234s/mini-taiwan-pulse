@@ -118,8 +118,8 @@ const STATE: PhField = { prop: "state", label: l3("狀態", "Status", "状態"),
 const ADMIN_CATS: readonly PhCat[] = [
   cat("country", ["country"], "#cbd5e1", "國界", "National boundary", "国境", { parts: ["fr-admin-country-line"] }),
   cat("region", ["region"], "#94a3b8", "大區界（Région 18）", "Region boundary (18)", "地域圏境界（18）", { parts: ["fr-admin-region-line"] }),
-  cat("departement", ["departement"], "#64748b", "省界（Département 101，z5 起）", "Department boundary (101, from z5)", "県境界（101、z5 以上）", { parts: ["fr-admin-departement-line", "fr-admin-departement-fill"] }),
-  cat("commune", ["commune"], "#475569", "市鎮界（Commune 34,875，z9 起）", "Commune boundary (34,875, from z9)", "コミューン境界（34,875、z9 以上）", { parts: ["fr-admin-commune-line", "fr-admin-commune-fill"] }),
+  cat("departement", ["departement"], "#64748b", "省界（Département 101，放大後顯示）", "Department boundary (101, shown when zoomed in)", "県境界（101、拡大時に表示）", { parts: ["fr-admin-departement-line", "fr-admin-departement-fill"] }),
+  cat("commune", ["commune"], "#475569", "市鎮界（Commune 34,875，放大後顯示）", "Commune boundary (34,875, shown when zoomed in)", "コミューン境界（34,875、拡大時に表示）", { parts: ["fr-admin-commune-line", "fr-admin-commune-fill"] }),
 ];
 export const FR_DENSITY_BREAKS = [20, 50, 150, 500, 2000] as const;
 /** 序列色（暗底越亮越密）。 */
@@ -212,7 +212,7 @@ const GRID_CATS: readonly PhCat[] = [
   cat("225", ["225 kV"], AMBER, "225 kV", "225 kV", "225 kV", { parts: ["fr-power-grid-lines-line"] }),
   cat("150", ["150 kV", "90 kV", "63 kV"], BLUE, "63–150 kV", "63–150 kV", "63–150 kV", { parts: ["fr-power-grid-lines-line"] }),
   cat("low", ["<63 kV", "Hors tension", "Inconnue"], GREY, "<63 kV、斷電、未知", "<63 kV / de-energised / unknown", "63 kV 未満・休止・不明", { parts: ["fr-power-grid-lines-line"] }),
-  cat("substation", ["substation"], CYAN, "變電所（z7 起）", "Substation (from z7)", "変電所（z7 以上）", { parts: ["fr-power-grid-substations-circle"] }),
+  cat("substation", ["substation"], CYAN, "變電所（放大後顯示）", "Substation (when zoomed in)", "変電所（拡大時に表示）", { parts: ["fr-power-grid-substations-circle"] }),
 ];
 const EV_CATS: readonly PhCat[] = [
   idc("ultra", MAGENTA, "超快充（≥150 kW）", "Ultra-fast (≥150 kW)", "超急速（150 kW 以上）", { radius: 5 }),
@@ -227,7 +227,7 @@ const FUEL_CATS: readonly PhCat[] = [
 ];
 const GAS_CATS: readonly PhCat[] = [
   cat("natran", ["natran"], ORANGE, "天然氣輸送幹線（NaTran，約 250 m 精度）", "Gas transmission network (NaTran, ~250 m accuracy)", "ガス幹線（NaTran、精度約 250 m）", { parts: ["fr-gas-pipelines-natran-line"] }),
-  cat("oil", ["Hydrocarbures"], MAGENTA, "油品管線（BD TOPO，z6 起）", "Oil pipeline (BD TOPO, from z6)", "石油パイプライン（BD TOPO、z6 以上）", { parts: ["fr-gas-pipelines-bdtopo-line"] }),
+  cat("oil", ["Hydrocarbures"], MAGENTA, "油品管線（BD TOPO，放大後顯示）", "Oil pipeline (BD TOPO, shown when zoomed in)", "石油パイプライン（BD TOPO、拡大時に表示）", { parts: ["fr-gas-pipelines-bdtopo-line"] }),
 ];
 
 // ═════════════════════════ 災害 ═════════════════════════
@@ -360,7 +360,7 @@ export const FR_DATA_SPECS: readonly FrLayerSpec[] = [
       fill("fr-population-departement-fill", "departement", 4, ratioBandGetter("population", "area_km2", FR_DENSITY_BREAKS, DENSITY_BANDS), { filter: ["<", ["zoom"], 8] }),
       fill("fr-population-commune-fill", "commune", 8, bandGetter("density_per_km2", FR_DENSITY_BREAKS, DENSITY_BANDS)),
     ],
-    cats: POP_CATS, legendTitleNote: l3("人口密度（人／km²；z8 前為省、z8 起為市鎮）", "Population density (people/km²; departments below z8, communes from z8)", "人口密度（人／km²。z8 未満は県、z8 以上はコミューン）"),
+    cats: POP_CATS, legendTitleNote: l3("人口密度（人／km²；拉遠為省、放大後為市鎮）", "Population density (people/km²; departments when zoomed out, communes when zoomed in)", "人口密度（人／km²。縮小時は県、拡大するとコミューン）"),
     title: { props: ["com_name", "dep_name"], fallback: l3("人口密度", "Population density", "人口密度") },
     fields: [
       { prop: "density_per_km2", label: l3("人口密度", "Density", "人口密度"), kind: "num", digits: 1, unit: l3("人／km²", "people/km²", "人／km²") },
@@ -370,7 +370,7 @@ export const FR_DATA_SPECS: readonly FrLayerSpec[] = [
       { prop: "dep_name", label: l3("省（Département）", "Department", "県（デパルトマン）"), unlessSameAs: "com_name" },
     ],
     legendNotes: [
-      l3("INSEE 法定人口÷面積（以等積投影計算面積）：101 省、34,875 市鎮，全國 6,835 萬人；INSEE 200 m 格網（Filosofi）下載點 2026-12-05 失效，暫用市鎮", "INSEE legal population ÷ area (equal-area EPSG:6933): 101 departments and 34,875 communes, 68.35 million people in total; the INSEE 200 m grid (Filosofi) download failed on 2026-12-05, so communes are used for now", "INSEE 法定人口÷面積（正積図法 EPSG:6933）：101 県・34,875 コミューン、全国 6,835 万人。INSEE 200 m メッシュ（Filosofi）は 2026-12-05 時点で取得不可のためコミューン単位"),
+      l3("INSEE 法定人口÷面積（以等積投影計算面積）：101 省、34,875 市鎮，全國 6,835 萬人；INSEE 200 m 格網（Filosofi）下載點 2026-12-05 失效，暫用市鎮", "INSEE legal population ÷ area (equal-area projection): 101 departments and 34,875 communes, 68.35 million people in total; the INSEE 200 m grid (Filosofi) download failed on 2026-12-05, so communes are used for now", "INSEE 法定人口÷面積（正積図法）：101 県・34,875 コミューン、全国 6,835 万人。INSEE 200 m メッシュ（Filosofi）は 2026-12-05 時点で取得不可のためコミューン単位"),
     ],
     popupNotes: [], sourceOrg: "INSEE — Populations légales；IGN ADMIN EXPRESS", sourceUrl: "https://www.insee.fr/fr/statistiques/zones/7725600",
     license: LO2_L, fetchedAt: FR_FETCHED_AT, opacity: 0.7, loading: loading("人口密度", "population density", "人口密度"),
@@ -571,7 +571,7 @@ export const FR_DATA_SPECS: readonly FrLayerSpec[] = [
       STATE,
       ...DEP_FIELDS,
     ],
-    legendNotes: [l3("NaTran 天然氣輸送網 11,615 段（約 250 m 精度，只到 z12）＋IGN BD TOPO 輸油管 1,174 段；西南部 Térega 網未併", "NaTran gas transmission network (~250 m accuracy, up to z12) plus IGN BD TOPO oil and gas pipelines; the Térega network in the south-west is not included", "NaTran ガス幹線（精度約 250 m、z12 まで）と IGN BD TOPO の石油・ガス管。南西部の Térega 網は未収録")],
+    legendNotes: [l3("NaTran 天然氣輸送網 11,615 段（約 250 m 精度）＋IGN BD TOPO 輸油管 1,174 段；西南部 Térega 網未併", "NaTran gas transmission network (~250 m accuracy) plus IGN BD TOPO oil and gas pipelines; the Térega network in the south-west is not included", "NaTran ガス幹線（精度約 250 m）と IGN BD TOPO の石油・ガス管。南西部の Térega 網は未収録")],
     popupNotes: [], sourceOrg: "NaTran（ODRÉ）；IGN BD TOPO", sourceUrl: "https://odre.opendatasoft.com/explore/dataset/trace-du-reseau-grt-250/",
     license: LO2_L, fetchedAt: FR_FETCHED_AT, loading: loading("油氣管線", "pipelines", "パイプライン"),
   },

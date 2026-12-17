@@ -77,7 +77,7 @@ export const PH_POPULATION_SOURCE = {
   short: "PSA 2024 Census of Population（OpenSTAT）",
 } as const;
 export const PH_POPULATION_NOTES: readonly L3[] = [
-  l3("2024 年普查（普查日 2024-07-01）；密度＝人口 ÷ 面積（EPSG:6933）", "2024 Census (reference date 2024-07-01); density = population ÷ area (EPSG:6933)", "2024 年国勢調査（調査日 2024-07-01）。密度＝人口 ÷ 面積（EPSG:6933）"),
+  l3("2024 年普查（普查日 2024-07-01）；密度＝人口 ÷ 面積（等面積投影）", "2024 Census (reference date 2024-07-01); density = population ÷ area (equal-area projection)", "2024 年国勢調査（調査日 2024-07-01）。密度＝人口 ÷ 面積（等面積投影）"),
   l3("灰色＝未涵蓋：普查表名稱對不到的面（111 個 barangay，例 Taguig EMBO、Bacoor 改號、新設 barangay），不是 0 人", "Grey = not covered: units whose census name could not be matched (111 barangays, e.g. Taguig EMBO, renumbered Bacoor, new barangays), not zero people", "灰色＝未収録：国勢調査表と名称を照合できない区域（111 バランガイ。Taguig EMBO、Bacoor の番号変更、新設など）で、0 人ではない"),
 ];
 export const PH_POP_STATUS: Record<string, L3> = {
@@ -314,8 +314,8 @@ const tollCat: PhCatGetter = {
   js: (p) => { const t = str(p.toll); return t === "yes" || t === "no" ? t : "untagged"; },
 };
 const TOLL_CATS: readonly PhCat[] = [
-  { id: "toll", values: ["yes"], color: TOLL_COLOR, label: l3("收費（OSM toll=yes）", "Toll road (OSM toll=yes)", "有料（OSM toll=yes）") },
-  { id: "free", values: ["no"], color: "#60a5fa", label: l3("不收費（OSM toll=no）", "Toll-free (OSM toll=no)", "無料（OSM toll=no）") },
+  { id: "toll", values: ["yes"], color: TOLL_COLOR, label: l3("收費（OSM）", "Toll road (OSM)", "有料（OSM）") },
+  { id: "free", values: ["no"], color: "#60a5fa", label: l3("不收費（OSM）", "Toll-free (OSM)", "無料（OSM）") },
   { id: "untagged", values: ["untagged"], color: "#cbd5e1", label: l3("未標示是否收費（不等於免費）", "Toll not tagged (not necessarily free)", "有料・無料の記載なし（無料とは限らない）") },
 ];
 
@@ -398,7 +398,7 @@ export const PH_DATA_SPECS: readonly PhLayerSpec[] = [
     ],
     legendNotes: [OSM_NOTE,
       l3("motorway、trunk、primary 共 46,794 段，匝道與連絡道併入同級；鐵道 635 段（PNR 系統）", "46,794 motorway, trunk and primary segments (links merged into their class); 635 railway segments (PNR network)", "motorway・trunk・primary 計 46,794 区間（ランプ類は同級に統合）。鉄道 635 区間（PNR 系統）"),
-      l3("LRT、MRT 路線不在本層（來源分類檔沒有 light_rail／subway）；DPWH 官方高速公路未出圖", "LRT/MRT lines not included (no light_rail/subway in the source extract); official DPWH expressways not mapped", "LRT・MRT の路線は含まない（出典の分類に light_rail／subway がない）。DPWH 公式の高速道路は未収録")],
+      l3("LRT、MRT 路線不在本層（來源分類檔沒有輕軌與地鐵）；DPWH 官方高速公路未出圖", "LRT/MRT lines not included (the source extract has no light rail or subway); official DPWH expressways not mapped", "LRT・MRT の路線は含まない（出典の分類にライトレール・地下鉄がない）。DPWH 公式の高速道路は未収録")],
     popupNotes: [],
     sourceOrg: OSM_HOT, sourceUrl: OSM_COPYRIGHT, license: ODBL, fetchedAt: PH_FETCHED_AT,
     loading: l3("菲律賓主要道路載入中", "Loading Philippines major roads", "フィリピンの主要道路を読み込み中"),
@@ -513,8 +513,8 @@ export const PH_DATA_SPECS: readonly PhLayerSpec[] = [
       REGION_FIELD,
     ],
     legendNotes: [OSM_NOTE,
-      l3("amenity=fuel 共 10,100 站；8 個主要品牌各一色，其餘 13 個小品牌與未標品牌併「其他／未知」", "10,100 amenity=fuel stations; 8 major brands coloured, 13 smaller brands and untagged stations grouped as 'other / unknown'", "amenity=fuel 計 10,100 か所。主要 8 ブランドを色分けし、小規模 13 ブランドと未記載は「その他・不明」"),
-      l3("拉遠（z10 以下）為熱區", "Heatmap when zoomed out (below z10)", "縮小時（z10 未満）はヒートマップ")],
+      l3("加油站共 10,100 站；8 個主要品牌各一色，其餘 13 個小品牌與未標品牌併「其他／未知」", "10,100 fuel stations; 8 major brands coloured, 13 smaller brands and untagged stations grouped as 'other / unknown'", "給油所 計 10,100 か所。主要 8 ブランドを色分けし、小規模 13 ブランドと未記載は「その他・不明」"),
+      l3("拉遠拉遠時為熱區", "Heatmap when zoomed out (when zoomed out)", "縮小時（縮小時）はヒートマップ")],
     popupNotes: [],
     sourceOrg: OSM_HOT, sourceUrl: OSM_COPYRIGHT, license: ODBL, fetchedAt: PH_FETCHED_AT,
     loading: l3("菲律賓加油站載入中", "Loading Philippines fuel stations", "フィリピンのガソリンスタンドを読み込み中"),
@@ -594,7 +594,7 @@ export const PH_DATA_SPECS: readonly PhLayerSpec[] = [
       REGION_FIELD,
     ],
     legendNotes: [OSM_NOTE,
-      l3("營運中的 LRT-1、LRT-2、MRT-3：軌道 523 段（機廠軌不畫）、車站 51 站（LRT-1 25、LRT-2 13、MRT-3 13；z9 起顯示）", "Operating LRT-1, LRT-2 and MRT-3: 523 track segments (depot tracks not drawn) and 51 stations (LRT-1 25, LRT-2 13, MRT-3 13; shown from z9)", "営業中の LRT-1・LRT-2・MRT-3：線路 523 区間（車両基地の線路は描かない）と駅 51（LRT-1 25・LRT-2 13・MRT-3 13、z9 以上で表示）"),
+      l3("營運中的 LRT-1、LRT-2、MRT-3：軌道 523 段（機廠軌不畫）、車站 51 站（LRT-1 25、LRT-2 13、MRT-3 13；放大後顯示）", "Operating LRT-1, LRT-2 and MRT-3: 523 track segments (depot tracks not drawn) and 51 stations (LRT-1 25, LRT-2 13, MRT-3 13; shown when zoomed in)", "営業中の LRT-1・LRT-2・MRT-3：線路 523 区間（車両基地の線路は描かない）と駅 51（LRT-1 25・LRT-2 13・MRT-3 13、拡大すると表示）"),
       l3("MRT-7 與 Metro Manila Subway 尚未通車、未納入（2026-11-14 查證：DOTr 目標 MRT-7 2027 年第 2 季、Subway 2028 年部分營運）；North Triangle Common Station 未開放，一併未納入", "MRT-7 and the Metro Manila Subway are not yet open and not included (checked 2026-11-14: DOTr targets MRT-7 in Q2 2027 and partial Subway operation in 2028); North Triangle Common Station is not open and also excluded", "MRT-7 とマニラ首都圏地下鉄は未開業のため含まない（2026-11-14 確認：DOTr の目標は MRT-7 が 2027 年第 2 四半期、地下鉄は 2028 年に一部開業）。North Triangle Common Station も未開業のため除外"),
       l3("PNR 通勤鐵路在「主要道路與鐵道」與「鐵路車站與渡輪碼頭」層", "PNR commuter rail is in the 'Major Roads & Railways' and 'Rail Stations & Ferry Terminals' layers", "PNR 通勤鉄道は「主要道路と鉄道」「鉄道駅とフェリーターミナル」レイヤーにある"),
     ],
@@ -611,7 +611,7 @@ export const PH_DATA_SPECS: readonly PhLayerSpec[] = [
       fallbackBy: { prop: "highway", map: { motorway_link: l3("高速公路匝道", "Expressway ramp", "高速道路ランプ") } } },
     fields: [
       { prop: "ref", label: l3("路線編號", "Route number", "路線番号"), kind: "code" },
-      { prop: "toll", label: l3("收費", "Toll", "有料"), map: { yes: l3("收費", "Toll road", "有料"), no: l3("不收費（OSM 標 toll=no）", "Toll-free (OSM toll=no)", "無料（OSM toll=no）") } },
+      { prop: "toll", label: l3("收費", "Toll", "有料"), map: { yes: l3("收費", "Toll road", "有料"), no: l3("不收費（OSM 標 toll=no）", "Toll-free (OSM)", "無料（OSM）") } },
       { prop: "highway", label: l3("道路等級（OSM）", "Road class (OSM)", "道路等級（OSM）"), map: {
         motorway: l3("高速公路", "Motorway", "高速道路"), motorway_link: l3("高速公路匝道", "Motorway link", "高速道路ランプ"),
         trunk: l3("幹道", "Trunk", "幹線道路"), primary_link: l3("主要道路連絡道", "Primary link", "主要道路連絡路"),
@@ -625,7 +625,7 @@ export const PH_DATA_SPECS: readonly PhLayerSpec[] = [
     ],
     legendNotes: [OSM_NOTE,
       l3("路線編號：E1 北呂宋（NLEX、SCTEX、TPLEX）、E2 南呂宋（SLEX、Skyway、STAR）、E3 甲米地（CAVITEX、CALAX）、E4 蘇比克（SCTEX、SFEX）、E5 NLEX 連絡線與 C-5 Link、E6 NAIA 高速公路；約 356 km 未標編號", "Route numbers: E1 North Luzon (NLEX, SCTEX, TPLEX), E2 South Luzon (SLEX, Skyway, STAR), E3 Cavite (CAVITEX, CALAX), E4 Subic (SCTEX, SFEX), E5 NLEX links and C-5 Link, E6 NAIA Expressway; about 356 km have no route number", "路線番号：E1 北ルソン（NLEX・SCTEX・TPLEX）、E2 南ルソン（SLEX・Skyway・STAR）、E3 カビテ（CAVITEX・CALAX）、E4 スービック（SCTEX・SFEX）、E5 NLEX 連絡線と C-5 Link、E6 NAIA 高速道路。約 356 km は番号なし"),
-      l3("motorway 與匝道全收，加上標 toll=yes 的其他道路；共 5,550 段、1,417 km（收費 1,239 km）", "All motorways and ramps plus other roads tagged toll=yes; 5,550 segments, 1,417 km (1,239 km toll)", "motorway とランプをすべて収録し、toll=yes の他の道路を追加。計 5,550 区間・1,417 km（有料 1,239 km）"),
+      l3("motorway 與匝道全收，加上標為收費的其他道路；共 5,550 段、1,417 km（收費 1,239 km）", "All motorways and ramps plus other roads tagged as toll roads; 5,550 segments, 1,417 km (1,239 km toll)", "motorway とランプをすべて収録し、有料と記載された他の道路を追加。計 5,550 区間・1,417 km（有料 1,239 km）"),
       l3("「未標示」是 OSM 沒標收費與否，不等於免費；規劃中的收費路不收", "'Not tagged' means OSM has no toll tag, not that the road is free; planned toll roads not included", "「未記載」は OSM に有料の記載がないだけで、無料という意味ではない。計画中の有料道路は含まない"),
       l3("只有呂宋 4 個 region 與中米沙鄢（宿霧）有路段，其餘 13 個 region 未涵蓋", "Segments only in 4 Luzon regions and Central Visayas (Cebu); the other 13 regions are not covered", "ルソンの 4 地方と中部ビサヤ（セブ）のみ。ほかの 13 地方は未収録"),
       l3("與「主要道路與鐵道」的高速公路約 98% 重疊，兩層同開會疊線", "About 98% overlaps the motorways in 'Major Roads & Railways'; lines stack when both are on", "「主要道路と鉄道」の高速道路と約 98% 重なり、両方表示すると線が重なる"),

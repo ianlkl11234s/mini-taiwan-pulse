@@ -317,7 +317,7 @@ export const KR_FILL_SPECS: readonly PhLayerSpec<KrFillKey>[] = [
     ],
     legendNotes: [
       l3("國家遺產廳公開的遺產範圍面 11,678 筆：遺產本體（深色）與保護區（淺色）；國家與市道、指定與登錄分色", "11,678 heritage extent polygons published by the Korea Heritage Service: the property (solid) and its protection zone (light), coloured by national / provincial and designated / registered", "国家遺産庁公開の遺産範囲 11,678 件。遺産本体（濃）と保護区域（淡）を、国家・市道、指定・登録で色分け"),
-      l3("放大到約 z8 才看得到面，拉遠時顯示遺產本體的代表點；與既有「國家遺產」點層互補（那層是點、這層是範圍）", "Polygons appear from about z8 and zoomed out only a representative dot per property is shown; this complements the existing Heritage point layer (points there, extents here)", "z8 付近から面が表示され、縮小時は遺産本体の代表点のみ。既存の「国家遺産」点レイヤーを補完（あちらは点、こちらは範囲）"),
+      l3("放大後看得到面，拉遠時顯示遺產本體的代表點；與既有「國家遺產」點層互補（那層是點、這層是範圍）", "Polygons appear when zoomed in, and zoomed out only a representative dot per property is shown; this complements the existing Heritage point layer (points there, extents here)", "拡大すると面が表示され、縮小時は遺産本体の代表点のみ。既存の「国家遺産」点レイヤーを補完（あちらは点、こちらは範囲）"),
       l3("無形遺產、已解除指定者不在來源內；部分極小的本體在低縮放看不見", "Intangible heritage and de-listed items are not in the source; some very small properties are invisible at low zoom", "無形遺産と指定解除分は出典にない。ごく小さい遺産は低縮尺では見えない"),
     ],
     popupNotes: [{ text: l3("面積：來源為 0（未量測）", "Area: 0 in the source (not measured)", "面積：出典で 0（未測定）"), when: (p) => p.area_m2 == null }],

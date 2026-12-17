@@ -99,7 +99,7 @@ export const ID_FILL_SPECS: readonly IdLayerSpec[] = [
     legendNotes: [
       l3("BNPB 轉存的基本地形圖河川：線 70,587 條（來源 70,593；剔除零長度 2、完全相同 4）＋河川面 2,395，線長合計約 458,000 km", "BNPB-hosted base topographic map rivers: 70,587 lines (70,593 in the source; 2 zero-length and 4 exact duplicates removed) plus 2,395 river areas, about 458,000 km of lines in total", "BNPB 転載の基本地形図の河川：線 70,587（出典 70,593。長さ 0 の 2 と完全重複の 4 を除外）と河川面 2,395。線の総延長は約 458,000 km"),
       l3("來源沒有河序或等級（等級欄全為 0）。依來源單一線段長度分色，不是河川等級；一條河可能由多條線接成，所以長度不等於河長", "The source has no stream order or class (class fields are all 0). Colours follow the length of each single source line; this is not a river class. A river may consist of several lines, so length is not river length", "出典に河川次数や等級はない（等級欄はすべて 0）。色は出典の 1 本の線の長さによる区分で、河川の等級ではない。1 本の河川が複数の線でできていることがあり、長さは河川の長さではない"),
-      l3("拉近才出現：60 km 以上 z4 起、20–60 km z5、5–20 km z7、未滿 5 km z10；河川面 z6 起", "Appears as you zoom in: 60 km or longer from z4, 20–60 km z5, 5–20 km z7, under 5 km z10; river areas from z6", "拡大すると現れる：60 km 以上は z4、20–60 km は z5、5–20 km は z7、5 km 未満は z10。河川面は z6 から"),
+      l3("越長的河越早出現，短河段要放大才出現；河川面放大後顯示", "Longer rivers appear first and shorter ones as you zoom in; river areas when zoomed in", "長い川ほど先に表示され、短い川は拡大につれて表示。河川面は拡大すると表示"),
       l3("11,082 條線有名稱，其餘來源空白，不補", "11,082 lines have a name; the rest are blank in the source and not filled in", "名称があるのは 11,082 本。残りは出典が空白で補わない"),
     ],
     popupNotes: [NEAREST], sourceOrg: l3("BNPB Basemap／Sungai（原資料 BIG 基本地形圖），存取 2026-12-15", "BNPB Basemap / Sungai (original data: BIG base topographic map), accessed 2026-12-15", "BNPB Basemap／Sungai（原データ BIG 基本地形図）、2026-12-15 取得"),
@@ -171,7 +171,7 @@ export const ID_FILL_SPECS: readonly IdLayerSpec[] = [
       ...KAB_FIELDS,
     ],
     legendNotes: [
-      l3("OSM 燈塔與航行燈 876 處（man_made=lighthouse，或 seamark 燈塔、主燈、副燈）；150 m 內重複合併 29 處、標示廢棄 1 處與印尼縣市 5 km 外 80 處（鄰國、公海）已排除", "876 OSM lighthouses and navigation lights (man_made=lighthouse or seamark lighthouse/major/minor light); 29 duplicates within 150 m merged, 1 disused and 80 more than 5 km from any Indonesian regency (neighbouring countries, open sea) excluded", "OSM の灯台・航路灯 876 件（man_made=lighthouse または seamark の灯台・主要灯・副灯）。150 m 以内の重複 29 件を統合、廃止 1 件とインドネシアの県市から 5 km 超の 80 件（隣国・公海）を除外"),
+      l3("OSM 燈塔與航行燈 876 處（標為燈塔，或海圖標記的燈塔、主燈、副燈）；150 m 內重複合併 29 處、標示廢棄 1 處與印尼縣市 5 km 外 80 處（鄰國、公海）已排除", "876 OSM lighthouses and navigation lights (tagged as lighthouses, or nautical-chart lighthouses and major/minor lights); 29 duplicates within 150 m merged, 1 disused and 80 more than 5 km from any Indonesian regency (neighbouring countries, open sea) excluded", "OSM の灯台・航路灯 876 件（灯台、または海図記号の灯台・主要灯・副灯）。150 m 以内の重複 29 件を統合、廃止 1 件とインドネシアの県市から 5 km 超の 80 件（隣国・公海）を除外"),
       l3("官方開放檔案查無燈塔名冊（BIG 海事服務只有外圍小島、BNPB 只有機場與港口），所以用 OSM；名稱只有 625 處", "No official open lighthouse list was found (BIG's maritime service has only outer islands, BNPB only airports and ports), so OSM is used; 625 have a name", "公式のオープンデータに灯台名簿は見つからず（BIG の海事サービスは外縁島のみ、BNPB は空港と港のみ）、OSM を使用。名称があるのは 625 件"),
       l3("OSM 志工繪製，覆蓋不均，不可用於航行", "Volunteer-mapped OSM data with uneven coverage; not for navigation", "ボランティアが作成した OSM データで網羅性にばらつきあり。航行には使用不可"),
     ],
@@ -215,7 +215,7 @@ export const ID_FILL_SPECS: readonly IdLayerSpec[] = [
       ...KAB_FIELDS,
     ],
     legendNotes: [
-      l3("OSM route=ferry 951 條：384 條關聯（成員線段合併）加上沒掛在關聯下的線；往返兩條幾何相同者 177 條已合併；碰不到印尼的 4 條已排除", "951 OSM route=ferry routes: 384 relations (member segments merged) plus lines not in any relation; 177 round-trip duplicates with identical geometry merged; 4 not touching Indonesia excluded", "OSM route=ferry 951 本：関係 384（メンバー線分を結合）と関係に属さない線。幾何が同一の往復 177 本を統合、インドネシアに接しない 4 本を除外"),
+      l3("OSM 渡輪航線 951 條：384 條關聯（成員線段合併）加上沒掛在關聯下的線；往返兩條幾何相同者 177 條已合併；碰不到印尼的 4 條已排除", "951 OSM ferry routes: 384 relations (member segments merged) plus lines not in any relation; 177 round-trip duplicates with identical geometry merged; 4 not touching Indonesia excluded", "OSM のフェリー航路 951 本：関係 384（メンバー線分を結合）と関係に属さない線。幾何が同一の往復 177 本を統合、インドネシアに接しない 4 本を除外"),
       l3("資料取自 Geofabrik 的印尼裁切檔：跨國航線可能在國界被切斷，11 條端點在印尼陸地 22 km 外已標「跨國航線」；1 條缺成員線段，標「航線不完整」，沒有補線", "From Geofabrik's Indonesia-clipped extract: cross-border routes may be cut at the clip edge; 11 routes with an end more than 22 km from Indonesian land are marked cross-border; 1 route is missing member segments and marked incomplete, with no lines added", "Geofabrik のインドネシア切り出しファイル由来：国際航路は切り出し境界で途切れることがある。端点がインドネシアの陸地から 22 km 超の 11 本を国際航路と表示、メンバー線分が欠けた 1 本は不完全と表示し、線は補っていない"),
       l3("停航的航線可能仍留在 OSM；OSM 志工繪製，不可用於航行", "Discontinued routes may remain in OSM; volunteer-mapped, not for navigation", "運休した航路が OSM に残ることがある。ボランティア作成で航行には使用不可"),
     ],
@@ -237,7 +237,7 @@ export const ID_FILL_SPECS: readonly IdLayerSpec[] = [
     legendNotes: [
       l3("USGS ComCat 目錄，規模 4.5 以上，1976-01-01 至 2026-12-14（UTC）共 44,395 筆；小於 4.5 不收。這是靜態快照，不會更新；不是 BMKG 官方目錄（BMKG 擋連線）", "USGS ComCat catalogue, magnitude 4.5 and above, 1976-01-01 to 2026-12-14 (UTC), 44,395 events; below 4.5 not included. A static snapshot that is not updated; not the official BMKG catalogue (BMKG blocks connections)", "USGS ComCat カタログ、M4.5 以上、1976-01-01〜2026-12-14（UTC）の 44,395 件。4.5 未満は収録しない。更新されない静的スナップショットで、BMKG 公式カタログではない（BMKG は接続を遮断）"),
       l3("範圍框（緯度 -12～8、經度 94～142）內的震央，含鄰國與外海，不是印尼境內", "Epicentres inside a bounding box (lat -12 to 8, lon 94 to 142), including neighbouring countries and open sea; not limited to Indonesia", "範囲枠（緯度 -12〜8、経度 94〜142）内の震央で、隣国や沖合を含む。インドネシア国内に限らない"),
-      l3("拉近才出現：M6.0 以上 z3 起、M5.5 以上 z4、M5.0 以上 z5、M4.5–4.9 要 z6 起", "Appears as you zoom in: M6.0+ from z3, M5.5+ z4, M5.0+ z5, M4.5–4.9 from z6", "拡大すると現れる：M6.0 以上は z3、M5.5 以上は z4、M5.0 以上は z5、M4.5〜4.9 は z6 から"),
+      l3("規模越大越早出現，M4.5–4.9 的小地震要放大才出現", "Larger quakes appear first; M4.5–4.9 events only when zoomed in", "規模の大きい地震ほど先に表示され、M4.5〜4.9 は拡大すると表示"),
       l3("和站上「全球地震」（近期、會動）不同：這層是 1976 年以來的歷史目錄，靜態不更新", "Unlike the site's Global Earthquakes layer (recent, live), this is a historical catalogue since 1976 and is static", "サイトの「世界の地震」（直近・更新あり）と違い、1976 年以降の履歴カタログで更新されない"),
     ],
     popupNotes: [], sourceOrg: l3("U.S. Geological Survey, ANSS ComCat（FDSN event 服務）", "U.S. Geological Survey, ANSS ComCat (FDSN event service)", "U.S. Geological Survey, ANSS ComCat（FDSN event サービス）"),
