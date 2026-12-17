@@ -6,9 +6,9 @@
  * 3. 斷點與細節分層落在涵蓋內
  * 4. 宣告的檔案有部署路徑：
  *    - `./dir/file` 必須是本層 manifest source 已宣告的檔（url／staticAssets／companionAssets），
- *      於是由 deployContract 測試逐檔驗 nginx、上傳與拉取清單。
+ *      於是由 deployContract 測試逐檔驗 Worker 路由、上傳與拉取清單。
  *    - `/static-rpc/…` 快照不在 lock 清單（S3 整夾同步、檔案不進 git），能驗的只有：
- *      export 腳本會產生該檔族、nginx 有 /static-rpc/ location、上傳腳本整夾上傳、
+ *      export 腳本會產生該檔族、Worker 有 /static-rpc/ 路由、上傳腳本整夾上傳、
  *      loader 以完整路徑樣板引用（site_manifest.py 才認得、同步到 R2）。檔案實際在不在 S3 驗不到。
  *    - `https://data.itsmigu.com/<前綴>/…`：pipeline 另外發布到 R2 的資料（不是網站資產，不進 lock／deployContract）。
  *      能驗的只有：src 有一個 export 的常數剛好等於該前綴（loader 以這個常數為根）。檔案實際在不在 R2 驗不到。
@@ -101,7 +101,7 @@ function companionAssetsOf(entry: LayerManifestEntry): Set<string> {
 const R2_DATA_ORIGIN = "https://data.itsmigu.com/";
 
 const exportScript = readFileSync("scripts/export/export-static-rpc-snapshots.sh", "utf8");
-const nginxConf = readFileSync("nginx.conf", "utf8");
+const workerSource = readFileSync("deploy/cloudflare/src/worker.js", "utf8");
 const uploadScript = readFileSync("scripts/deploy/upload-deploy-assets.sh", "utf8");
 function srcFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
@@ -212,8 +212,8 @@ describe("長期時間欄位（manifest longTerm）", () => {
     expect(d.note.trim()).not.toBe("");
   });
 
-  it("static-rpc 的部署管線：nginx location ＋上傳腳本整夾上傳", () => {
-    expect(nginxConf).toMatch(/location \/static-rpc\/ \{/);
+  it("static-rpc 的部署管線：Worker 路由（純 R2）＋上傳腳本整夾上傳", () => {
+    expect(workerSource).toMatch(/const DATA_ONLY = \{[^}]*'static-rpc'/);
     expect(uploadScript).toContain("for f in public/static-rpc/*.json");
   });
 

@@ -120,7 +120,7 @@ import { MAPCHALLENGE_DAY19_COMPLAINTS_COLOR, MAPCHALLENGE_DAY19_PENALTIES_COLOR
  *
  *   A 靜態 GeoJSON —— public/*.geojson 全量 fetch，OVERLAY_REGISTRY 驅動。
  *                     體積上限約 5MB，超過要改切 PMTiles。
- *   B 靜態切片 PMTiles —— HTTP Range 按需載入。⚠️ 必須同步 nginx.conf +
+ *   B 靜態切片 PMTiles —— HTTP Range 按需載入。⚠️ 必須同步 deploy/cloudflare/src/worker.js 目錄清單 +
  *                     deploy 腳本清單（觸點 #20，PT-1 曾因漏此步 13 層全站 404）。
  *   C 動態資料 —— Supabase RPC / 即時 API 餵 setData。必須註冊 loadingRegistry
  *                （規則 3），且時間相依一律走 timeStore 訂閱（規則 6）。
