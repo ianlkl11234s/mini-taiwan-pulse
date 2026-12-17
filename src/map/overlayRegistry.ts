@@ -3587,7 +3587,7 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
   {
     id: "sportsEventRoutes",
     opacityParam: "sportsEventRoutesOpacity",
-    sourceUrl: "./sports/sports_event_routes_20261216.geojson",
+    sourceUrl: "./sports/sports_event_routes_20261217.geojson",
     sourceId: "sports-event-routes",
     attribution: "路線為依主辦公開路線圖或簡章描繪，非官方軌跡",
     rebuildOnParamChange: ["line", "focus-wide", "focus-core"],

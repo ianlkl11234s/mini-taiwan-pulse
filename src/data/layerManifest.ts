@@ -3688,7 +3688,7 @@ const STATIC_LAYER_MANIFEST = {
       note: "路線為描繪結果，非官方軌跡；只含部分賽事。popup 標示描線依據等級、信心與描線里程對官方里程的差距。",
     },
     dataClass: "A",
-    source: { kind: "geojson", sourceId: "sports-event-routes", url: "./sports/sports_event_routes_20261216.geojson" },
+    source: { kind: "geojson", sourceId: "sports-event-routes", url: "./sports/sports_event_routes_20261217.geojson" },
     legend: "sportsEventRoutes",
     popup: "sportsEventRoute",
     params: { count: 2, kinds: ["slider", "slider"] },
