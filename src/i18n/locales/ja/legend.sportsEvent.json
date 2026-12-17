@@ -4,11 +4,10 @@
   "legend.sportsEvent.approximate": "おおよその位置（郷鎮レベル、会場ではない）",
   "legend.sportsEvent.sizeTitle": "点の大きさ＝現在の絞り込みでの大会数",
   "legend.sportsEvent.filtered": "現在の絞り込み：{venues} か所、{activities} 大会。",
-  "legend.sportsEvent.snapshot": "データ日付 {date}（状態は当日時点）。",
   "legend.sportsEvent.unlocated": "ほかに位置を特定できない {count} 大会は表示していません。",
-  "legend.sportsEvent.source": "政府オープンデータと公開大会サイトの一覧から集約し、各大会は元ページにリンク。公開一覧で見つかった大会のみで、全件ではありません。",
+  "legend.sportsEvent.source": "公開一覧で見つかった大会のみで、全件ではありません。",
   "legend.sportsEvent.routesTitle": "大会コース",
   "legend.sportsEvent.route": "コース（コース図・要項から作図）",
-  "legend.sportsEvent.routeFocus": "ホバー・選択中の会場のコース",
-  "legend.sportsEvent.routesNote": "一部の大会のみ。公式の軌跡ではありません。作図根拠と距離差はポップアップを参照。"
+  "legend.sportsEvent.routeFocus": "選択中の会場のコース",
+  "legend.sportsEvent.routesNote": "一部の大会のみ。"
 }
