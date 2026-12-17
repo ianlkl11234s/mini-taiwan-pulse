@@ -33,6 +33,10 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 
 | 期限 | 事項 | 誰 | BACKLOG |
 |---|---|---|---|
+| 2026-12-17 早上（07:45 巡檢後） | gis-agent-system #152 合併後的第一輪巡檢：reports/system-patrol/2026-12-17 裡 pla_tracks_vectorize 不再報「S3 歸檔缺日」（12-09、12-11、12-12 是國防部沒有航跡圖的日子）；如果還報，就查 EXPECTED_GAP_SOURCES 的 SQL 段有沒有跑到 | 主 agent | COL-PLA-1 |
+| 2026-12-17～19 每天 03:45 後 | 台電歸檔三晚觀察：HiCloud VM `/var/log/taipower/archive.log` 03:29 那輪有沒有逾時（以前上限 120 秒，每晚實際花 60～110 秒）。只要有一晚逾時，就啟用已同意的臨時作法：先備份 crontab，再只在 03:29 那行加 `TAIPOWER_CHILD_TIMEOUT_SEC=840`。collectors #281 合併並換檔後改看新版 | 主 agent | COL-PWR-ARCH-1 |
+| collectors #285／#287／#288 部署到 pulse-host 後隔天 | 看 collector_status：satellite_passes_daily 沒有 statement timeout；parking_ref、waste_match、global_climate_bake 有心跳；precip 的錯誤數不會暴增（#288 合併前要先確認上游平常回不回非 2xx） | 主 agent | with-conn-timeout、COL-ZERO-2、COL-PRECIP-1 |
+| pulse-data #238 合併後下一次週一偵測 | 更新清單出現「上游沒新資料」區，確認列進去的 dataset 是真的停更，事件型、季節外沒有被誤列 | 主 agent | SRCT-4 |
 | 下次發版前（日期未定） | 地球總覽補實測四項（開海流點台灣、地震＋風場點地震點、私人畫面與 AI 移鏡頭時不出現、真機開風場點國碼標籤）；mini #1341 已合 develop | 主 agent／站主 | GLOBE-1 |
 | 2026-12-28（S3 舊版本約 2027-01-01 永久消失） | 救回 12-02 誤刪的 13 個圖磚（淹水情境 9、日本 DID 4），正式站目前 404；〔結果 2026-12-14：13 個都已救回，S3／R2 已上傳，正式站整檔 sha256 與原登記相符；清單與防呆測試 mini #1474 已合 develop，結案〕 | 主 agent（上傳與合併要站主同意） | 已關閉 |
 | 2026-11-23 | 巡檢放行後第一次排程（台北 07:45）：(1) 全程在當天 worktree 跑、用 `patrol-merge-report` 自己合併報告，VM 主 checkout 停在 master 且乾淨；(2) 有待站主決定時 Telegram 有發；(3) 帳本的 pr_open 有重查（#211、#221 不再寫等審）；(4) HiCloud VM 03:21 歸檔把 `correctional_daily_snapshot/2026/11/07` 另存並清掉；(5) S3 指紋那則照預期再「新」一次。11-22 已完成：pulse-host 更新到 collectors `2fb26dcb`（#209／#219／#221／#222，不含 #220）、gp mig 559 已套正式庫且測試通過、3 個慢查詢已對出（船舶軌跡，站主決定不動）；(6) 日報與巡檢的 fire119 歸檔誤報消失。站主決定先不實測 18 個換底圖沒把握的圖層（清查表 gis-agent-system `reports/code-review/2026-11-22/AUDIT-style-reload.md`）。待站主：WHDB-2 舊版本到期規則是否存在；急診即時上游停更見 ERH-1 〔結果 2026-11-23：(3)(4)(5) 確認、(6) 巡檢側確認，日報側待 pulse-host 更新後隔日消失；(1)(2) 需看 delegate-box 的 cron.log，待站主或 VM session 回報〕 〔結果 2026-11-24：(1) delegate-box cron.log 11-21～11-24 每天 07:45 送出（session 皆 idle），11-23、11-24 報告 PR #84／#87 由 `patrol-merge-report` 自行合併；(2) Telegram 是否有發未查〕 | Claude＋使用者 | system-patrol |
@@ -121,7 +125,7 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 
 | 專案 | 狀態 | Tier | 做到哪 | 下一步 | 正本 | 最後進展 |
 |---|---|---|---|---|---|---|
-| Agent 分析能力（ADR-0022 A→B→C） | 🟡 | 北極星:AI | A（空間統計）10-21、B 10-23 上線；多國議題 2 P0–P5 10-29 上線；framingCheck（#881）隨 v2.27.0 上線；11-10：MCP #107 部署、發版關卡（#108～#111）、入倉守門接 CI（#999）、DuckDB 1.5.3 重發（pulse-data #104）；**12-01 AI 跨夜**：新核心工具讀即時資料（`pulse_live_read`）、比較操作（`pulse_set_compare`）、最佳設點與設施停擺（`pulse_location_allocation`，ADR-0022 C 第一期），取景預設 auto、畫不出時回報原因、指定分頁不改接；核心 27 支；正式 MCP 已更新到 2826be0；站主限定 119／警廣經站主分頁代取（ADR-0028，gateway 已部署） | 倉庫重組已完成：倉庫 `20261117T052230Z`（11-17） 上線（新增菲 55／越 43／韓 10／英 5 表、個資表重發、南韓與愛爾蘭口徑已生效；殘留題站主 11-30 決定維持（已關閉））；WHDB-2 舊版清理（等使用者驗收，重組時不碰 S3 舊版歸檔）；MCPD-2 wh-N 重連後覆寫（analysis-prod 已於 12-01 更新到含 #118 的 main，待正式分頁實測，見 AI-1201）；AG-15 外國入倉基礎（英國已完成，剩英國第 1 層與加拿大）；南韓、愛爾蘭排名人均 12-01 實跑通過； 口徑兩批（pulse-data #106、#112；KR 20／52、IE 24／70）已合，已隨倉庫 `20261117T052230Z` 生效（11-17）；FR-WH ANFR 表國別；OWNV-1 開放他人使用前的條件；Agent 截圖自檢排 gateway 部署（已移候選池）；C（p-median）未動工。（倉庫 20261110T084641Z 已含愛爾蘭 70、南韓 52、英國 1 張表與四國統計；圖層總表涵蓋全部國家已隨 v2.35.0 上線（#976）；搜尋排序 key 11-10 換新已恢復）；AI 跨夜後續見 BACKLOG AI-1201、WH-NEXT | ADR-0022；`../.gis-agent-system/roadmap/status/agent-analysis-runbook.md`；BACKLOG I 群；`../.gis-agent-system` 分支 journal/ai-overnight-20261201 `projects/2026-12-01-ai-overnight/PLAN.md` | 2026-12-01 |
+| Agent 分析能力（ADR-0022 A→B→C） | 🟡 | 北極星:AI | A（空間統計）10-21、B 10-23 上線；多國議題 2 P0–P5 10-29 上線；framingCheck（#881）隨 v2.27.0 上線；11-10：MCP #107 部署、發版關卡（#108～#111）、入倉守門接 CI（#999）、DuckDB 1.5.3 重發（pulse-data #104）；**12-01 AI 跨夜**：新核心工具讀即時資料（`pulse_live_read`）、比較操作（`pulse_set_compare`）、最佳設點與設施停擺（`pulse_location_allocation`，ADR-0022 C 第一期），取景預設 auto、畫不出時回報原因、指定分頁不改接；核心 27 支；正式 MCP 已更新到 2826be0；站主限定 119／警廣經站主分頁代取（ADR-0028，gateway 已部署） | 倉庫重組已完成：倉庫 `20261117T052230Z`（11-17） 上線（新增菲 55／越 43／韓 10／英 5 表、個資表重發、南韓與愛爾蘭口徑已生效；殘留題站主 11-30 決定維持（已關閉））；MCPD-2 wh-N 重連後覆寫（analysis-prod 已於 12-01 更新到含 #118 的 main，待正式分頁實測，見 AI-1201）；AG-15 外國入倉基礎（英國已完成，剩英國第 1 層與加拿大）；南韓、愛爾蘭排名人均 12-01 實跑通過； 口徑兩批（pulse-data #106、#112；KR 20／52、IE 24／70）已合，已隨倉庫 `20261117T052230Z` 生效（11-17）；FR-WH ANFR 表國別；OWNV-1 開放他人使用前的條件；Agent 截圖自檢排 gateway 部署（已移候選池）；C（p-median）未動工。（倉庫 20261110T084641Z 已含愛爾蘭 70、南韓 52、英國 1 張表與四國統計；圖層總表涵蓋全部國家已隨 v2.35.0 上線（#976）；搜尋排序 key 11-10 換新已恢復）；AI 跨夜後續見 BACKLOG AI-1201、WH-NEXT | ADR-0022；`../.gis-agent-system/roadmap/status/agent-analysis-runbook.md`；BACKLOG I 群；`../.gis-agent-system` 分支 journal/ai-overnight-20261201 `projects/2026-12-01-ai-overnight/PLAN.md` | 2026-12-01 |
 | 站上 AI 接分析倉庫 | 🟡 | 北極星:AI | 設計文件 mini #1136；站主 2026-11-23 決定最低限度（3–4 個參數化工具、訪客自備金鑰、先只開站主、不開自由 SQL） | 實作未開始；先等 D1 技術路線決定（見「站主待決」），再依 DESIGN.md 開第一個工具 | BACKLOG SAI-1；[`features/site-ai-warehouse/DESIGN.md`](./features/site-ai-warehouse/DESIGN.md) | 2026-11-23 |
 | BYOK 對話預設模型 | 🔵 | 北極星:AI | — | 決定預設是否改中階檔（原 BC-3） | BACKLOG SAI-1；[`features/byok-chat/`](./features/byok-chat/) | 2026-10-16 |
 
@@ -179,8 +183,8 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 
 | 專案 | 狀態 | Tier | 做到哪 | 下一步 | 正本 | 最後進展 |
 |---|---|---|---|---|---|---|
-| City Sound Atlas 城市聲景（實驗） | 🟡 | 內容:研究專題 | 前端在本機分支 `feat/city-sound-atlas-mvp`（未 push）；即時管線 data-collectors #205 已合併、已隨 `efd4c2d6` 部署；11-16 開每日 dry-run（`SOUND_ATLAS_DAILY_ENABLED`，只寫主機本機），其餘開關仍關 | 每日 dry-run 已開（11-16，UPLOAD 仍關）；SND-2～SND-4 依序開即時 dry-run → 上傳 → 前端接線（每步站主在該 session 視窗確認）；SND-2 站主待決 | `../.gis-agent-system/projects/2026-11-11-city-sound-atlas/PLAN.md`；設計 data-collectors `docs/sound-atlas-live/DESIGN.md`；BACKLOG SND-2～4 | 2026-11-16 |
-| 雙北大眾運輸可及性（含臺中、臺南、高雄） | 🟡 | 北極星:AI | 雙北 #810 上正式站；三市 11-04 算完、analytics #323 已合；雙北重算 P1 完成、P2／P3 未跑；11-12 正式站目視通過（v2.36.1） | TA-3 三市上網站形式（待決定）； TA-2 雙北雲端重算（已移候選池；TA-6 已併入，待使用者說跑） | `../taipei-gis-analytics/docs/topic-research/transit_access/_status.md`；BACKLOG N 群 | 2026-11-06 |
+| City Sound Atlas 城市聲景（實驗） | 🟡 | 內容:研究專題 | 前端在本機分支 `feat/city-sound-atlas-mvp`（未 push）；即時管線 data-collectors #205 已合併、已隨 `efd4c2d6` 部署；11-16 開每日 dry-run；12-16 已開即時、航空試跑並產出首輪，UPLOAD 未開 | 12-17 查 SND-2 全日試跑，通過後再問站主 SND-3 上傳，後續 SND-4 前端接線 | `../.gis-agent-system/projects/2026-11-11-city-sound-atlas/PLAN.md`；設計 data-collectors `docs/sound-atlas-live/DESIGN.md`；BACKLOG SND-2～4 | 2026-12-16 |
+| 雙北大眾運輸可及性（含臺中、臺南、高雄） | 🟡 | 北極星:AI | 雙北 #810 上正式站；三市 11-04 算完、analytics #323 已合；雙北重算 P1 完成、P2／P3 未跑；11-12 正式站目視通過（v2.36.1） | TA-3 三市單層、下拉切換（已定，待細部設計）； TA-2 雙北雲端重算（已移候選池；TA-6 已併入，待使用者說跑） | `../taipei-gis-analytics/docs/topic-research/transit_access/_status.md`；BACKLOG N 群 | 2026-11-06 |
 
 ## 已上線待收尾、暫停、構想
 
@@ -251,7 +255,7 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 |---|---|---|---|---|---|---|
 | SEO／AEO 實質內容頁 | ⚪ | 內容:部落格 | 11-08 實測 GPTBot 取首頁回 200（舊表寫 403 已不成立；搬 Cloudflare 後需再看 AI Crawl 設定） | 等收錄結果（已併入 VIS-PACK-1；SEO-6 已移候選池）；SEO-4 補 og:image | BACKLOG SEO-4 | 2026-11-08 |
 | Monitor 小項（警報序列增量、TRA 格座標、匯率卡、聊天釘選） | ⚪ | 待討論 | 只有定位，未動工（OG-5 已決定維持現狀） | （匯率卡、聊天釘選已於 11-08 決定不做、關閉；其餘已移候選池） | BACKLOG 同 ID | 2026-11-10 |
-| 分析倉庫收尾小項 | ⚪ | 北極星:AI | — | AG-2、AG-11、RV27-4（等新倉庫上傳後再重產 L2，已併入 EXT-WATCH）、JMA 入倉延後；MCP #27 土壤液化題庫 draft 保留 | BACKLOG I 群 | 2026-10-29 |
+| 分析倉庫收尾小項 | ⚪ | 北極星:AI | — | AG-2、RV27-4（等新倉庫上傳後再重產 L2，已併入 EXT-WATCH）、JMA 入倉延後；MCP #27 土壤液化題庫 draft 保留 | BACKLOG I 群 | 2026-10-29 |
 | 靜態 LST 更新 | ⚪ | 底線:資料正確 | 已過 10-01 門檻，可做 | 重跑 LST pipeline | BACKLOG MC-5 | 2026-10-05 |
 | G30 災情、避難與民防 | ⚪ | 北極星:好用 | 研究完成；避難容量衍生層排在 TWL-5 | B 部分需 collector（TWL-6，可排） | candidates/G30 | 2026-11-08 |
 | G31 飲用水源與污染 | ⚪ | 北極星:好用 | queued | 照 G31「下一步」 | candidates/G31 | 未查證 |
