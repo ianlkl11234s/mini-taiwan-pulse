@@ -186,7 +186,7 @@ export const BN_DATA_SPECS: readonly BnLayerSpec[] = [
     fields: [{ prop: "mukim_name", label: l3("Mukim（次級行政區）", "Mukim", "ムキム") }, { prop: "mukim_code", label: l3("Mukim 代碼", "Mukim code", "ムキムコード"), kind: "code" }, { prop: "daerah_name", label: l3("Daerah（縣）", "Daerah (district)", "ダエラ（県）") }, { prop: "daerah_name_zh", label: l3("Daerah 中文名", "Daerah (Chinese)", "ダエラ（中国語）") }, { prop: "island", label: l3("所在島嶼", "Island", "島") }, { prop: "mukim_count", label: l3("所轄 mukim 數", "Mukim count", "ムキム数"), kind: "num" }, { prop: "area_km2", label: l3("面積", "Area", "面積"), kind: "area" }],
     legendNotes: [l3("測量局行政邊界：4 個 daerah、39 個 mukim、491 個 kampung、4 個市政區（Bandar Seri Begawan 另有市政範圍）；Limbang 屬砂拉越，不在汶萊面內", "Survey Department boundaries: 4 daerah, 39 mukim, 491 kampung and 4 municipal areas; Limbang belongs to Sarawak and is outside the Brunei polygons", "測量局の行政境界：4 ダエラ・39 ムキム・491 カンポン・4 市区。リンバンはサラワク州でブルネイの面には含まれない"), BN_SCOPE_NOTE, FETCH_NOTE],
     popupNotes: [], sourceOrg: SURVEY, sourceUrl: "https://survey.gov.bn/server/rest/services/G2_GDBD_BR10/MapServer/12",
-    license: UNSTATED, fetchedAt: BN_FETCHED_AT, opacity: 0.85, loading: loading("行政邊界", "boundaries", "行政境界"),
+    license: UNSTATED, fetchedAt: BN_FETCHED_AT, opacity: 0.85, dashLabel: null, loading: loading("行政邊界", "boundaries", "行政境界"),
   },
   {
     key: "bnPopulation", file: "bn_population.pmtiles", sourceId: "bn-population", srcMinzoom: 4, srcMaxzoom: 14, color: "#f59e0b", count: 39,
@@ -236,17 +236,17 @@ export const BN_DATA_SPECS: readonly BnLayerSpec[] = [
   {
     key: "bnDistplan", file: "bn_distplan.pmtiles", sourceId: "bn-distplan", srcMinzoom: 4, srcMaxzoom: 14, color: "#ffa41b", count: 3_033,
     parts: [
-      fill("bn-distplan-zones-fill", "zones", 8, mapGetter("zone", DISTPLAN_MAP), { fillOpacity: 0.3 }),
-      line("bn-distplan-zones-line", "zones", 11, mapGetter("zone", DISTPLAN_MAP), { lineWidth: { residential: [0.3, 0.8], commercial: [0.3, 0.8], public: [0.3, 0.8], industrial: [0.3, 0.8], open: [0.3, 0.8], agri: [0.3, 0.8], conserve: [0.3, 0.8], future: [0.3, 0.8], other: [0.3, 0.8] } }),
+      fill("bn-distplan-zones-fill", "zones", 10, mapGetter("zone", DISTPLAN_MAP), { fillOpacity: 0.3 }),
+      line("bn-distplan-zones-line", "zones", 8, mapGetter("zone", DISTPLAN_MAP), { lineWidth: { residential: [0.3, 0.8], commercial: [0.3, 0.8], public: [0.3, 0.8], industrial: [0.3, 0.8], open: [0.3, 0.8], agri: [0.3, 0.8], conserve: [0.3, 0.8], future: [0.3, 0.8], other: [0.3, 0.8] } }),
       line("bn-distplan-structure-line", "urban_structure", 6, constGetter("structure"), { lineWidth: { structure: [0.8, 1.6] }, dashed: true }),
       fill("bn-distplan-structure-fill", "urban_structure", 6, constGetter("structure"), { fillOpacity: 0 }),
     ],
     cats: DISTPLAN_CATS,
     title: { props: ["zone_zh", "zone"], fallback: l3("規劃分區", "Planning zone", "計画ゾーン") },
     fields: [{ prop: "zone_zh", label: l3("分區（中文對照）", "Zone (Chinese)", "ゾーン（中国語）") }, ORIG("zone", "分區（來源原文）", "Zone (source)", "ゾーン（原文）"), ORIG("landuse", "來源土地使用原字", "Land use (source)", "土地利用（原文）"), { prop: "plan_id", label: l3("計畫編號", "Plan ID", "計画番号"), kind: "code" }, ...MK_FIELDS],
-    legendNotes: [l3("區域計畫的規劃分區（不是實際使用，也不是地籍邊界）：分區面 3,033 筆含 22 個都市結構面（虛線）；計畫版本無日期；分區面 z8 起半透明，z11 起加外框，放大後看得最清楚", "District plan zoning (not actual use and not cadastral boundaries): 3,033 polygons including 22 urban-structure areas (dashed); the plan has no version date; zones are translucent from z8 with outlines from z11", "地域計画のゾーニング（実際の利用でも地籍境界でもない）：3,033 面（都市構造面 22 を含む、破線）。計画版の日付なし。ゾーンは z8 以上で半透明、z11 以上で輪郭"), l3("類別為本站歸組：住宅；商業；政府、社區與公用設施；工業；開放與遊憩；農業與養殖；保育與保護；成長與未來市區；其他（礦產、開發區等）。來源 36 種原文分區見 popup", "Classes are grouped here: residential; commercial; government, community and utilities; industrial; open space and recreation; agriculture and aquaculture; conservation and protection; growth and future urban; other (minerals, development areas). The 36 source zones are in the popup", "分類は本サイトの集約：住宅、商業、政府・コミュニティ・公共設備、工業、オープンスペース・レクリエーション、農業・養殖、保全・保護、成長・将来市街地、その他。原文 36 区分はポップアップ"), FETCH_NOTE],
+    legendNotes: [l3("區域計畫的規劃分區（不是實際使用，也不是地籍邊界）：分區面 3,033 筆含 22 個都市結構面（虛線）；計畫版本無日期；分區 z8 起只畫外框，z10 起加淡色填色", "District plan zoning (not actual use and not cadastral boundaries): 3,033 polygons including 22 urban-structure areas (dashed); the plan has no version date; zones show outlines only from z8, with a light fill from z10", "地域計画のゾーニング（実際の利用でも地籍境界でもない）：3,033 面（都市構造面 22 を含む、破線）。計画版の日付なし。ゾーンは z8 以上で輪郭のみ、z10 以上で淡い塗りを追加"), l3("類別為本站歸組：住宅；商業；政府、社區與公用設施；工業；開放與遊憩；農業與養殖；保育與保護；成長與未來市區；其他（礦產、開發區等）。來源 36 種原文分區見 popup", "Classes are grouped here: residential; commercial; government, community and utilities; industrial; open space and recreation; agriculture and aquaculture; conservation and protection; growth and future urban; other (minerals, development areas). The 36 source zones are in the popup", "分類は本サイトの集約：住宅、商業、政府・コミュニティ・公共設備、工業、オープンスペース・レクリエーション、農業・養殖、保全・保護、成長・将来市街地、その他。原文 36 区分はポップアップ"), FETCH_NOTE],
     popupNotes: LOC_NOTES, sourceOrg: SURVEY, sourceUrl: "https://survey.gov.bn/server/rest/services/G10_DISTPLAN/MapServer/79",
-    license: UNSTATED, fetchedAt: BN_FETCHED_AT, opacity: 0.6, loading: loading("規劃分區", "planning zones", "計画ゾーン"),
+    license: UNSTATED, fetchedAt: BN_FETCHED_AT, opacity: 0.5, dashLabel: null, loading: loading("規劃分區", "planning zones", "計画ゾーン"),
   },
   {
     key: "bnLandCover", file: "bn_land_cover.pmtiles", sourceId: "bn-land-cover", srcMinzoom: 4, srcMaxzoom: 14, color: "#0c9743", count: 39,
@@ -322,7 +322,7 @@ export const BN_DATA_SPECS: readonly BnLayerSpec[] = [
     fields: [ORIG("highway"), ORIG("tracktype", "路況等級（原文）", "Track grade (original)", "道路等級（原文）"), ORIG("surface", "路面（原文）", "Surface (original)", "路面（原文）"), ORIG("sac_scale", "難度（原文）", "Difficulty (original)", "難易度（原文）"), ...MK_FIELDS],
     legendNotes: [l3("OSM 農路／林道 604 段、步道 142 段；路況、路面欄大多空白。放大到 z8 後才顯示", "OSM tracks (604) and trails (142); grade and surface are mostly blank; shown from z8", "OSM の農道・林道 604 本と歩道 142 本。等級・路面はほぼ空欄。z8 以上で表示"), OSM_NOTE, FETCH_NOTE],
     popupNotes: LOC_NOTES, sourceOrg: OSM, sourceUrl: OSM_URL,
-    license: ODBL, fetchedAt: BN_FETCHED_AT, loading: loading("農路與步道", "tracks and trails", "農道・歩道"),
+    license: ODBL, fetchedAt: BN_FETCHED_AT, dashLabel: null, loading: loading("農路與步道", "tracks and trails", "農道・歩道"),
   },
   {
     key: "bnBusStops", file: "bn_bus_stops.pmtiles", sourceId: "bn-bus-stops", srcMinzoom: 4, srcMaxzoom: 14, color: "#2d82ff", count: 306,
@@ -433,7 +433,7 @@ export const BN_DATA_SPECS: readonly BnLayerSpec[] = [
     fields: [NAME, ORIG("operator", "營運者", "Operator", "運営者"), ...MK_FIELDS],
     legendNotes: [l3("OSM 渡輪航線 3 條（含 Bandar Seri Begawan–Bangar）、跨水橋 12 座、碼頭 5 處", "OSM ferry routes 3 (incl. Bandar Seri Begawan–Bangar), bridges over water 12, terminals 5", "OSM のフェリー航路 3（バンダルスリブガワン–バンガール含む）・水上の橋 12・ターミナル 5"), OSM_NOTE, FETCH_NOTE],
     popupNotes: LOC_NOTES, sourceOrg: OSM, sourceUrl: OSM_URL,
-    license: ODBL, fetchedAt: BN_FETCHED_AT, loading: loading("渡輪與跨水橋", "ferries and bridges", "フェリー・水上橋"),
+    license: ODBL, fetchedAt: BN_FETCHED_AT, dashLabel: null, loading: loading("渡輪與跨水橋", "ferries and bridges", "フェリー・水上橋"),
   },
   {
     key: "bnRoadAccidents", file: "bn_road_accidents.pmtiles", sourceId: "bn-road-accidents", srcMinzoom: 4, srcMaxzoom: 14, color: "#ef4614", count: 4,
@@ -471,9 +471,9 @@ export const BN_DATA_SPECS: readonly BnLayerSpec[] = [
     license: UNSTATED, fetchedAt: BN_FETCHED_AT, loading: loading("學校", "schools", "学校"),
   },
   {
-    key: "bnSchoolBuildings", file: "bn_school_buildings.pmtiles", sourceId: "bn-school-buildings", srcMinzoom: 4, srcMaxzoom: 14, color: "#2d82ff", count: 1_976,
+    key: "bnSchoolBuildings", file: "bn_school_buildings.pmtiles", sourceId: "bn-school-buildings", srcMinzoom: 4, srcMaxzoom: 14, color: "#2d82ff", count: 1_959,
     parts: [
-      fill("bn-school-buildings-fill", "buildings", 10, mapGetter("kind", {"Sekolah Kerajaan": "school", "Sekolah Swasta": "school", "Bangunan Kerajaan": "govt", "Bangunan Swasta": "govt", "Dewan Serbaguna": "govt", "Masjid": "religious", "Surau": "religious", "Balai Ibadat": "religious", "Balai Polis": "safety", "Pos Polis": "safety", "Balai Bomba": "safety", "Klinik Kerajaan": "health", "Klinik Swasta": "health", "Hospital": "health"}, "other"), { fillOpacity: 0.7, filter: ["!=", ["get", "kind"], "Rumah Panjang"] }),
+      fill("bn-school-buildings-fill", "buildings", 10, mapGetter("kind", {"Sekolah Kerajaan": "school", "Sekolah Swasta": "school", "Bangunan Kerajaan": "govt", "Bangunan Swasta": "govt", "Dewan Serbaguna": "govt", "Masjid": "religious", "Surau": "religious", "Balai Ibadat": "religious", "Balai Polis": "safety", "Pos Polis": "safety", "Balai Bomba": "safety", "Klinik Kerajaan": "health", "Klinik Swasta": "health", "Hospital": "health"}, "other"), { fillOpacity: 0.7 }),
     ],
     cats: [
       idc("school", BLUE, "學校建物", "School buildings", "学校の建物"),
@@ -484,7 +484,7 @@ export const BN_DATA_SPECS: readonly BnLayerSpec[] = [
     ], otherColor: GREY, otherLabel: l3("類型未填", "Type not recorded", "種別未記入"),
     title: { props: ["name"], fallback: l3("公共建物", "Public building", "公共建物") },
     fields: [ORIG("kind", "建物類型（來源）", "Building type (source)", "建物種別（ソース）"), ORIG("level", "學制（原文）", "Level (original)", "学校段階（原文）"), ORIG("ministry", "主管部會（原文）", "Ministry (original)", "所管省庁（原文）"), KAMPUNG, ...MK_FIELDS],
-    legendNotes: [l3("測量局學校與公共建物外框 1,976 面；放大到 z10 後才顯示。來源標為 Rumah Panjang（長屋）的 16 面不畫在圖上", "Survey Department outlines of schools and public buildings: 1,976 polygons; shown from z10. The 16 polygons the source labels Rumah Panjang (longhouse) are not drawn", "測量局の学校・公共建物の輪郭 1,976 面。z10 以上で表示。ソースで Rumah Panjang（ロングハウス）とされる 16 面は描画しない"), FETCH_NOTE],
+    legendNotes: [l3("測量局學校與公共建物外框 1,959 面；放大到 z10 後才顯示", "Survey Department outlines of schools and public buildings: 1,959 polygons; shown from z10", "測量局の学校・公共建物の輪郭 1,959 面。z10 以上で表示"), FETCH_NOTE],
     popupNotes: LOC_NOTES, sourceOrg: SURVEY, sourceUrl: "https://survey.gov.bn/server/rest/services/G14_GEOPORTAL/MapServer/122",
     license: UNSTATED, fetchedAt: BN_FETCHED_AT, opacity: 0.75, loading: loading("公共建物", "public buildings", "公共建物"),
   },
@@ -619,7 +619,7 @@ export const BN_DATA_SPECS: readonly BnLayerSpec[] = [
     fields: [...MK_FIELDS],
     legendNotes: [l3("OSM 墓區範圍 42 面、點位 1 處", "OSM cemetery areas 42 and 1 point", "OSM の墓地 42 面と 1 点"), OSM_NOTE, FETCH_NOTE],
     popupNotes: LOC_NOTES, sourceOrg: OSM, sourceUrl: OSM_URL,
-    license: ODBL, fetchedAt: BN_FETCHED_AT, opacity: 0.75, loading: loading("墓區", "cemeteries", "墓地"),
+    license: ODBL, fetchedAt: BN_FETCHED_AT, opacity: 0.5, loading: loading("墓區", "cemeteries", "墓地"),
   },
   {
     key: "bnFuelOsm", file: "bn_fuel_osm.pmtiles", sourceId: "bn-fuel-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#ef4614", count: 38,
@@ -653,7 +653,7 @@ export const BN_DATA_SPECS: readonly BnLayerSpec[] = [
     fields: [NAME, { prop: "company", label: l3("公司", "Company", "会社") }, ORIG("type", "類型（原文）", "Type (original)", "種別（原文）"), ...MK_FIELDS],
     legendNotes: [l3("測量局離岸平台 218 座與海底管線（BSP 598 段、BMC 2 段、Total 4 段）；離岸資料不套陸地容差，不歸 mukim", "Survey Department offshore platforms (218) and subsea pipelines (BSP 598 segments, BMC 2, Total 4); offshore data are not snapped to land and not assigned to mukim", "測量局の沖合プラットフォーム 218 と海底パイプライン（BSP 598・BMC 2・Total 4）。沖合データは陸地補正なし、ムキムにも属さない"), FETCH_NOTE],
     popupNotes: LOC_NOTES, sourceOrg: SURVEY, sourceUrl: "https://survey.gov.bn/server/rest/services/G3_MSDI/MapServer/26",
-    license: UNSTATED, fetchedAt: BN_FETCHED_AT, loading: loading("離岸油氣設施", "offshore oil and gas", "沖合石油・ガス施設"),
+    license: UNSTATED, fetchedAt: BN_FETCHED_AT, dashLabel: null, loading: loading("離岸油氣設施", "offshore oil and gas", "沖合石油・ガス施設"),
   },
   {
     key: "bnPowerGrid", file: "bn_power_grid.pmtiles", sourceId: "bn-power-grid", srcMinzoom: 4, srcMaxzoom: 14, color: "#ffa41b", count: 338,
@@ -781,7 +781,7 @@ export const BN_DATA_SPECS: readonly BnLayerSpec[] = [
     fields: [{ prop: "formation", label: l3("地層", "Formation", "地層") }, ...MK_FIELDS],
     legendNotes: [l3("測量局（JKR）地質圖三個地層：Belait 209 面、Setap 55 面、Seria 50 面；只有這三層，其餘地層不在來源內，空白處不代表沒有地層", "Survey Department (JKR) geology, three formations only: Belait 209, Setap 55, Seria 50 polygons; other formations are not in the source, so blank areas do not mean no formation", "測量局（JKR）の地質図：Belait 209・Setap 55・Seria 50 面の 3 層のみ。他の地層はソースになく、空白は地層なしを意味しない"), FETCH_NOTE],
     popupNotes: LOC_NOTES, sourceOrg: SURVEY, sourceUrl: "https://survey.gov.bn/server/rest/services/G5_JKR_BKT/MapServer/23",
-    license: UNSTATED, fetchedAt: BN_FETCHED_AT, opacity: 0.75, loading: loading("地質", "geology", "地質"),
+    license: UNSTATED, fetchedAt: BN_FETCHED_AT, opacity: 0.5, loading: loading("地質", "geology", "地質"),
   },
   {
     key: "bnSoilBorings", file: "bn_soil_borings.pmtiles", sourceId: "bn-soil-borings", srcMinzoom: 4, srcMaxzoom: 14, color: "#a16207", count: 1_822,
@@ -870,7 +870,7 @@ export const BN_DATA_SPECS: readonly BnLayerSpec[] = [
     fields: [NAME, { prop: "status", label: l3("狀態（原文）", "Status (original)", "状態（原文）") }, ...MK_FIELDS],
     legendNotes: [l3("測量局 G3_MSDI 養殖場 6 面，狀態皆為 Proposed（規劃中）", "Survey Department G3_MSDI aquaculture: 6 polygons, all with status Proposed", "測量局 G3_MSDI の養殖場 6 面、状態はすべて Proposed（計画中）"), FETCH_NOTE],
     popupNotes: LOC_NOTES, sourceOrg: SURVEY, sourceUrl: "https://survey.gov.bn/server/rest/services/G3_MSDI/MapServer/73",
-    license: UNSTATED, fetchedAt: BN_FETCHED_AT, opacity: 0.75, loading: loading("養殖場", "aquaculture sites", "養殖場"),
+    license: UNSTATED, fetchedAt: BN_FETCHED_AT, opacity: 0.5, loading: loading("養殖場", "aquaculture sites", "養殖場"),
   },
   {
     key: "bnSoilProperties", file: "bn_soil_properties.pmtiles", sourceId: "bn-soil-properties", srcMinzoom: 4, srcMaxzoom: 14, color: "#a16207", count: 39,

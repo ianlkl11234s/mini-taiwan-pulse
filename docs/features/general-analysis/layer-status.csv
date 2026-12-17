@@ -2815,7 +2815,7 @@ bnCemeteriesOsm,墓區（OSM） Cemeteries (OSM),BN,汶萊,殯葬,custom,verifie
 bnCivicBuildings,政府與社區建物 Government & Community Buildings,BN,汶萊,基礎建設,custom,verified,bn_civic_buildings,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,汶萊測量局 POI 政府建物 536、社區活動中心 27（共 563）；監獄、法院、移民局的分類由名稱關鍵字推得，不是來源欄
 bnContours,等高線（100 m） Contours (100 m),BN,汶萊,底圖,custom,verified,bn_contours,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"汶萊測量局 100 公尺倍數等高線 32,881 條（沒有 10 公尺線）；放大到 z9 後才顯示"
 bnCoralReefs,珊瑚礁站位 Coral Reef Sites,BN,汶萊,海洋,custom,verified,bn_coral_reefs,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,汶萊測量局 MSDI 珊瑚礁站位 48 處；只有站位點，沒有珊瑚覆蓋率或健康狀態
-bnDistplan,規劃分區 Planning Zones,BN,汶萊,人口社經,custom,verified,bn_distplan,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"汶萊區域計畫的規劃分區（不是實際使用，也不是地籍邊界）：分區面 3,033 筆含 22 個都市結構面（虛線）；計畫版本無日期；分區面 z8 起半透明，z11 起加外框，放大後看得最清楚"
+bnDistplan,規劃分區 Planning Zones,BN,汶萊,人口社經,custom,verified,bn_distplan,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"汶萊區域計畫的規劃分區（不是實際使用，也不是地籍邊界）：分區面 3,033 筆含 22 個都市結構面（虛線）；計畫版本無日期；分區 z8 起只畫外框，z10 起加淡色填色"
 bnDrainageStructures,排水結構 Drainage Structures,BN,汶萊,水資源,custom,verified,bn_drainage_structures,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"汶萊測量局 POI 排水結構 1,271 處：涵洞 1,097、排水口 102、跌水 66、攔污柵 4、止回閥 2"
 bnEarthquakes,周邊地震（USGS） Earthquakes (USGS),BN,汶萊,災害,custom,verified,bn_earthquakes,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,汶萊USGS 汶萊周邊 300 公里內地震 30 筆（1900 年起，M4.1 以上，最大 M7.1；深度 7–667 km）；多數震央在砂巴與外海，不在汶萊境內
 bnEmissionSources,溫室氣體排放源（Climate TRACE） GHG Emission Sources (Climate TRACE),BN,汶萊,環境氣候,custom,verified,bn_emission_sources,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,汶萊Climate TRACE 2025 年點源 15 處（發電 5、運輸 9、製造 1）；點大小＝排放量；海運與航空點位為估計的港口、機場位置
@@ -2843,7 +2843,7 @@ bnReligiousSites,清真寺與宗教場所 Mosques & Religious Sites,BN,汶萊,�
 bnRoadAccidents,道路事故（各 daerah） Road Accidents (by Daerah),BN,汶萊,交通,custom,verified,bn_road_accidents,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"汶萊DEPS 各 daerah 道路事故件數與死亡人數（年表 2013–2025；圖面著色為 2025 年件數，其他年度見 popup）；Brunei-Muara 2025 年件數 3,074 為 2024 年（1,279）的 2.4 倍，來源未說明，原樣呈現"
 bnRoadFacilities,道路設施 Road Facilities,BN,汶萊,交通,custom,verified,bn_road_facilities,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,汶萊測量局 POI 道路設施 327 處：迴轉道 114、圓環 94、路口 90、標誌架 27、隧道 2
 bnRoads,道路中心線 Road Centrelines,BN,汶萊,交通,custom,verified,bn_roads,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"汶萊測量局道路中心線 34,189 段（約三成有名稱）；來源沒有代碼表，不分等級。OSM 道路不重複上線"
-bnSchoolBuildings,學校與公共建物外框 School & Public Building Outlines,BN,汶萊,教育,custom,verified,bn_school_buildings,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"汶萊測量局學校與公共建物外框 1,976 面；放大到 z10 後才顯示。來源標為 Rumah Panjang（長屋）的 16 面不畫在圖上"
+bnSchoolBuildings,學校與公共建物外框 School & Public Building Outlines,BN,汶萊,教育,custom,verified,bn_school_buildings,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"汶萊測量局學校與公共建物外框 1,959 面；放大到 z10 後才顯示"
 bnSchools,學校 Schools,BN,汶萊,教育,custom,verified,bn_schools,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"汶萊測量局 POI 學校 1,037 所（公立 884、私立 153）：小學 460、宗教學校 258、中學 192、大學 27、幼兒園 12、技職 12；學制未填 69 所歸「其他、未填」"
 bnSewerFacilities,污水設施 Sewer Facilities,BN,汶萊,水資源,custom,verified,bn_sewer_facilities,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,汶萊測量局 POI 污水網絡設施 91 處；只有點位，沒有處理量或類型
 bnSoilBorings,鑽探黏土層紀錄 Boring Clay-layer Records,BN,汶萊,災害,custom,verified,bn_soil_borings,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"汶萊JKR 鑽探黏土層紀錄 1,822 筆；有 9 筆厚度為負值，來源原樣，未修正"

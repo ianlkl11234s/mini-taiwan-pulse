@@ -7586,8 +7586,8 @@
   },
   {
    "path": "public/world/bn_school_buildings.pmtiles",
-   "bytes": 848061,
-   "sha256": "b7cb9ddd4578a2e98a37e54b7ffa33bdd8cfa09f4dd53eb537347161a961bb69",
+   "bytes": 832728,
+   "sha256": "6fba9b391f04808524d2a24214bbbdd351a6e3c70bcb89e570444c3810f00b68",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/bn_school_buildings.pmtiles"
   },
