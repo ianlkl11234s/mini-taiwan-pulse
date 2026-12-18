@@ -101,10 +101,10 @@ const CONST_POINT = (key: KhDataKey, slug: string, layer: string, color: string,
 // ═════════════════════════ 行政邊界與人口 ═════════════════════════
 
 const ADMIN_CATS: readonly PhCat[] = [
-  idc("country", "#cbd5e1", "國界（z2 起）", "National boundary (from z2)", "国境（z2 以上）", { parts: ["kh-admin-country-line"] }),
-  idc("khet", "#94a3b8", "省界（khet 25，z3 起）", "Province boundary (khet, 25; from z3)", "州境界（khet 25、z3 以上）", { parts: ["kh-admin-khet-line", "kh-admin-khet-fill"] }),
-  idc("district", "#64748b", "郡界（district 203，z6 起）", "District boundary (203; from z6)", "郡境界（203、z6 以上）", { parts: ["kh-admin-district-line", "kh-admin-district-fill"] }),
-  idc("khum", "#475569", "鄉界（khum 1,646，z9 起）", "Commune boundary (khum, 1,646; from z9)", "コミューン境界（khum 1,646、z9 以上）", { parts: ["kh-admin-khum-line", "kh-admin-khum-fill"] }),
+  idc("country", "#cbd5e1", "國界", "National boundary", "国境", { parts: ["kh-admin-country-line"] }),
+  idc("khet", "#94a3b8", "省界（khet 25）", "Province boundary (khet, 25)", "州境界（khet 25）", { parts: ["kh-admin-khet-line", "kh-admin-khet-fill"] }),
+  idc("district", "#64748b", "郡界（district 203）", "District boundary (203)", "郡境界（203）", { parts: ["kh-admin-district-line", "kh-admin-district-fill"] }),
+  idc("khum", "#475569", "鄉界（khum 1,646）", "Commune boundary (khum, 1,646)", "コミューン境界（khum 1,646）", { parts: ["kh-admin-khum-line", "kh-admin-khum-fill"] }),
 ];
 export const KH_DENSITY_BREAKS = [20, 50, 100, 200, 400] as const;
 /** 序列色（暗底越亮越密）。 */
@@ -265,7 +265,7 @@ const A_PLACE_CATS: readonly PhCat[] = [
 const A_PLACE_OSM_CATS: readonly PhCat[] = [
   cat("city", ["city", "town"], ORANGE, "城市、鎮（city、town）", "City or town", "市・町（city・town）", { radius: 6 }),
   cat("village", ["village"], AMBER, "村（village）", "Village", "村（village）"),
-  cat("hamlet", ["hamlet", "isolated_dwelling"], CYAN, "小聚落、孤立住戶（hamlet、isolated_dwelling）", "Hamlet or isolated dwelling", "小集落・孤立住居"),
+  cat("hamlet", ["hamlet", "isolated_dwelling"], CYAN, "小聚落、孤立住戶", "Hamlet or isolated dwelling", "小集落・孤立住居"),
   cat("urban", ["suburb", "quarter", "neighbourhood"], MAGENTA, "市區內區域（suburb、quarter、neighbourhood）", "Urban subdivision (suburb, quarter, neighbourhood)", "市街地内の区域（suburb・quarter・neighbourhood）"),
   cat("locality", ["locality"], GREY, "地點（locality）", "Locality", "地点（locality）"),
 ];
@@ -312,10 +312,10 @@ const A_CULTURE_CATS: readonly PhCat[] = [
   cat("stage", ["amenity=theatre", "amenity=cinema", "amenity=arts_centre"], VIOLET, "劇場、電影院、藝術中心", "Theatre, cinema or arts centre", "劇場・映画館・アートセンター"),
 ];
 const A_HERITAGE_CATS: readonly PhCat[] = [
-  cat("ruins", ["ruins", "archaeological_site"], AMBER, "遺跡、考古遺址（ruins、archaeological_site）", "Ruins and archaeological sites", "遺跡・考古遺跡"),
+  cat("ruins", ["ruins", "archaeological_site"], AMBER, "遺跡、考古遺址", "Ruins and archaeological sites", "遺跡・考古遺跡"),
   cat("monument", ["monument", "memorial"], MAGENTA, "紀念碑、紀念物（monument、memorial）", "Monuments and memorials", "記念碑・記念物"),
-  cat("shrine", ["wayside_shrine", "wayside_cross"], VIOLET, "路邊神龕、十字架（wayside_shrine、wayside_cross）", "Wayside shrines and crosses", "路傍の祠・十字架"),
-  cat("fort", ["city_gate", "castle"], ORANGE, "城門、城堡（city_gate、castle）", "City gates and castles", "城門・城"),
+  cat("shrine", ["wayside_shrine", "wayside_cross"], VIOLET, "路邊神龕、十字架", "Wayside shrines and crosses", "路傍の祠・十字架"),
+  cat("fort", ["city_gate", "castle"], ORANGE, "城門、城堡", "City gates and castles", "城門・城"),
   cat("tomb", ["tomb", "grave"], TEAL, "墓葬（tomb、grave）", "Tombs and graves", "墓（tomb・grave）"),
 ];
 const A_ROAP_MAP: Readonly<Record<string, string>> = { Primary: "primary", "Pre school": "preschool", College: "college", "Lycee G7-12": "lycee", "Lycee G10-12": "lycee" };
@@ -369,8 +369,8 @@ const A_ELEC_CATS: readonly PhCat[] = [
   idc("notop", GREY, "2016 年未運作", "Not operated in 2016", "2016 年は未稼働", { parts: A_ELEC_PARTS }),
 ];
 const A_FUEL_CATS: readonly PhCat[] = [
-  idc("fuel", ORANGE, "加油站（amenity=fuel）", "Fuel station (amenity=fuel)", "ガソリンスタンド（amenity=fuel）", { parts: ["kh-fuel-osm-fuel-circle"] }),
-  idc("pipeline", CYAN, "管線（man_made=pipeline）", "Pipeline (man_made=pipeline)", "パイプライン（man_made=pipeline）", { parts: ["kh-fuel-osm-pipelines-line"] }),
+  idc("fuel", ORANGE, "加油站", "Fuel station", "ガソリンスタンド", { parts: ["kh-fuel-osm-fuel-circle"] }),
+  idc("pipeline", CYAN, "管線", "Pipeline", "パイプライン", { parts: ["kh-fuel-osm-pipelines-line"] }),
 ];
 const A_OILGAS_PARTS = ["kh-oil-gas-blocks-odc-fill", "kh-oil-gas-blocks-odc-line"] as const;
 const A_OILGAS_CATS: readonly PhCat[] = [
@@ -487,10 +487,10 @@ const KH_SPECS_A: readonly KhLayerSpec[] = [
     fields: [A_NUM("area_m2", l3("面積", "Area", "面積"), "m²"), ...DT_FIELDS],
     legendNotes: [
       l3("ODC 轉載農地圖與稻作生態系圖，合計 16,091 面（農地 15,941、稻作生態系 150）；農地約 2002–2006 年、稻作生態系 2014 年上傳", "Cropland and rice ecosystem maps republished by ODC: 16,091 polygons (cropland 15,941; rice ecosystems 150); cropland about 2002–2006, rice ecosystems uploaded 2014", "ODC 転載の農地図と稲作生態系図：計 16,091 面（農地 15,941・稲作生態系 150）。農地は約 2002–2006 年、稲作生態系は 2014 年掲載"),
-      l3("放大到 z6 起畫外框、z8 起填色；稻作生態系預設不開，須另外勾選", "Outlines from z6, fill from z8; rice ecosystems are off by default", "z6 から輪郭、z8 から塗りつぶし。稲作生態系は既定で非表示"),
+      l3("拉遠只畫外框，放大後填色；稻作生態系預設不開，須另外勾選", "Outline only when zoomed out, filled when zoomed in; rice ecosystems are off by default", "引くと輪郭のみ、拡大すると塗りつぶし。稲作生態系は既定で非表示"),
     ],
     popupNotes: LOC_NOTES, sourceOrg: A_ODC("Cropland、Rice ecosystem"), sourceUrl: A_WFS("cropland"),
-    sourceNotes: [l3("稻作生態系圖來源：ODCambodia:Map_rice_ecosystem（2014 年上傳）", "Rice ecosystem map source: ODCambodia:Map_rice_ecosystem (uploaded 2014)", "稲作生態系図の出典：ODCambodia:Map_rice_ecosystem（2014 年掲載）")],
+    sourceNotes: [l3("稻作生態系圖來源：ODC 稻作生態系圖（2014 年上傳）", "Rice ecosystem map source: ODC rice ecosystem map (uploaded 2014)", "稲作生態系図の出典：ODC 稲作生態系図（2014 年掲載）")],
     license: UNSTATED, fetchedAt: KH_FETCHED_AT, opacity: 0.85, loading: loading("農地", "cropland", "農地"),
   },
   {
@@ -530,13 +530,13 @@ const KH_SPECS_A: readonly KhLayerSpec[] = [
       l3("ODC 土壤三張圖：FAO 土壤單元 153 面（依優勢單元分 4 類）、肥力 235 面、土壤類型 17 面；年份來源未標（土壤圖 2014 年上傳），三張圖範圍相互重疊，預設只開 FAO 土壤單元", "Three ODC soil maps: FAO soil units 153 polygons (grouped by dominant unit), fertility 235, soil types 17; years not stated (soil maps uploaded 2014); the maps overlap, so only FAO units are on by default", "ODC の土壌図 3 枚：FAO 土壌単位 153 面（優占単位で 4 分類）・肥沃度 235 面・土壌タイプ 17 面。年次は不明（土壌図は 2014 年掲載）。範囲が重なるため既定は FAO 土壌単位のみ"),
     ],
     popupNotes: LOC_NOTES, sourceOrg: A_ODC("Map_soil_type、Map_soil_fertility、khmgmssoil（FAO 土壤）"), sourceUrl: A_WFS("khmgmssoil"),
-    sourceNotes: [l3("土壤類型：ODCambodia:Map_soil_type；肥力：ODCambodia:Map_soil_fertility", "Soil types: ODCambodia:Map_soil_type; fertility: ODCambodia:Map_soil_fertility", "土壌タイプ：ODCambodia:Map_soil_type。肥沃度：ODCambodia:Map_soil_fertility")],
+    sourceNotes: [l3("土壤類型與肥力：ODC 土壤類型圖、土壤肥力圖", "Soil types and fertility: ODC soil type and soil fertility maps", "土壌タイプと肥沃度：ODC の土壌タイプ図・土壌肥沃度図")],
     license: UNSTATED, fetchedAt: KH_FETCHED_AT, opacity: 0.8, loading: loading("土壤", "soils", "土壌"),
   },
   {
     key: "khTracksOsm", file: "kh_tracks_osm.pmtiles", sourceId: "kh-tracks-osm", srcMinzoom: 4, srcMaxzoom: 14, color: TEAL, count: 22518,
     parts: [line("kh-tracks-osm-line", "tracks", 8, constGetter("track"), { lineWidth: { track: [0.4, 1.1] } })],
-    cats: [idc("track", TEAL, "農林產業道路（highway=track）", "Agricultural and forest track (highway=track)", "農林業用道路（highway=track）")],
+    cats: [idc("track", TEAL, "農林產業道路", "Agricultural and forest track", "農林業用道路")],
     dashLabel: null,
     title: { props: ["name"], fallback: l3("農林道路", "Track", "農林道") },
     fields: [
@@ -544,7 +544,7 @@ const KH_SPECS_A: readonly KhLayerSpec[] = [
       { prop: "surface", label: l3("路面（原文）", "Surface (original)", "路面（原文）"), kind: "code" }, ...DT_FIELDS,
     ],
     legendNotes: [
-      l3("OSM 農路小徑 22,518 段，放大後才顯示；不是官方林道或防火線資料（官方未見），沒有線不代表沒有道路", "OSM highway=track: 22,518 segments, shown from z8; not an official forest-road or fire-break dataset (none found), so a missing line does not mean no road", "OSM highway=track 22,518 区間、z8 以上で表示。公式の林道・防火線データではない（未確認）。線がなくても道路がないとは限らない"),
+      l3("OSM 農路小徑 22,518 段，放大後才顯示；不是官方林道或防火線資料（官方未見），沒有線不代表沒有道路", "OSM farm and forest tracks: 22,518 segments, shown when zoomed in; not an official forest-road or fire-break dataset (none found), so a missing line does not mean no road", "OSM の農林業用道路 22,518 区間、拡大すると表示。公式の林道・防火線データではない（未確認）。線がなくても道路がないとは限らない"),
       OSM_NOTE,
     ],
     popupNotes: LOC_NOTES, sourceOrg: OSM, sourceUrl: OSM_URL, license: ODBL, fetchedAt: KH_FETCHED_AT, opacity: 0.85, loading: loading("農林道路", "tracks", "農林道"),
@@ -560,7 +560,7 @@ const KH_SPECS_A: readonly KhLayerSpec[] = [
       A_NUM("elevation_m", l3("標高", "Elevation", "標高"), "m"), A_NUM("population", l3("人口（GeoNames）", "Population (GeoNames)", "人口（GeoNames）")), ...DT_FIELDS,
     ],
     legendNotes: [
-      l3("GeoNames 柬埔寨地名 17,549 筆（聚落 11,218、水文 3,788、山丘 1,625、設施 881、區域與道路鐵路 37）；放大後才顯示，拉遠為密度熱區；行政單位類不收（已有行政邊界）", "GeoNames Cambodia: 17,549 names (populated 11,218, hydrographic 3,788, mountains 1,625, spots 881, areas and roads 37); shown from z8 with a density heat layer when zoomed out; administrative units are excluded (see boundaries)", "GeoNames カンボジア地名 17,549 件（集落 11,218・水文 3,788・山 1,625・施設 881・地域と道路鉄道 37）。z8 以上で表示、引くと密度ヒート。行政単位は含まない（行政境界あり）"),
+      l3("GeoNames 柬埔寨地名 17,549 筆（聚落 11,218、水文 3,788、山丘 1,625、設施 881、區域與道路鐵路 37）；放大後才顯示，拉遠為密度熱區；行政單位類不收（已有行政邊界）", "GeoNames Cambodia: 17,549 names (populated 11,218, hydrographic 3,788, mountains 1,625, spots 881, areas and roads 37); shown when zoomed in with a density heat layer when zoomed out; administrative units are excluded (see boundaries)", "GeoNames カンボジア地名 17,549 件（集落 11,218・水文 3,788・山 1,625・施設 881・地域と道路鉄道 37）。拡大すると表示、引くと密度ヒート。行政単位は含まない（行政境界あり）"),
       l3("官方村（phum）名冊不存在，聚落以 GeoNames 補缺，不是官方村名冊", "No official village (phum) register exists; GeoNames fills the gap and is not an official register", "公式の村（phum）名簿は存在せず、集落は GeoNames で補完（公式名簿ではない）"),
     ],
     popupNotes: LOC_NOTES, sourceOrg: "GeoNames", sourceUrl: "https://download.geonames.org/export/dump/KH.zip", license: CCBY4, fetchedAt: KH_FETCHED_AT, loading: loading("地名", "place names", "地名"),
@@ -572,7 +572,7 @@ const KH_SPECS_A: readonly KhLayerSpec[] = [
     title: { props: ["name"], fallback: l3("聚落", "Settlement", "集落") },
     fields: [{ prop: "place", label: l3("聚落類型（place）", "Place type (place)", "集落種別（place）"), kind: "code" }, A_NUM("population", l3("人口（OSM 標註）", "Population (tagged in OSM)", "人口（OSM 記載）")), ...DT_FIELDS],
     legendNotes: [
-      l3("OSM 聚落地名點 1,991 處（村 1,030、小聚落 570、鎮 200、城市 28 等）；放大後才顯示；與 GeoNames 地名重疊，兩層授權不同所以分開", "OSM place=* nodes: 1,991 (villages 1,030, hamlets 570, towns 200, cities 28 and others); shown from z6; overlaps the GeoNames layer, kept apart because the licences differ", "OSM place=* ノード 1,991（村 1,030・小集落 570・町 200・市 28 ほか）。z6 以上で表示。GeoNames と重なるが、ライセンスが異なるため別レイヤ"),
+      l3("OSM 聚落地名點 1,991 處（村 1,030、小聚落 570、鎮 200、城市 28 等）；放大後才顯示；與 GeoNames 地名重疊，兩層授權不同所以分開", "OSM settlement points: 1,991 (villages 1,030, hamlets 570, towns 200, cities 28 and others); shown when zoomed in; overlaps the GeoNames layer, kept apart because the licences differ", "OSM の集落地点 1,991（村 1,030・小集落 570・町 200・市 28 ほか）。拡大すると表示。GeoNames と重なるが、ライセンスが異なるため別レイヤ"),
       OSM_NOTE,
     ],
     popupNotes: LOC_NOTES, sourceOrg: OSM, sourceUrl: OSM_URL, license: ODBL, fetchedAt: KH_FETCHED_AT, loading: loading("聚落地名", "settlements", "集落地名"),
@@ -603,7 +603,7 @@ const KH_SPECS_A: readonly KhLayerSpec[] = [
     ],
     legendNotes: [
       l3("ODC 經濟土地租讓（ELC）290 面；MAFF 與 LICADHO 彙整，更新多止於 2015 年；只輸出範圍與合約屬性，公司名、負責人、國籍、地址、投資額不輸出", "ODC economic land concessions (ELC): 290 polygons, compiled by MAFF and LICADHO, mostly updated up to 2015; only extents and contract attributes are published, not company names, directors, nationality, addresses or investment amounts", "ODC の経済的土地コンセッション（ELC）290 面。MAFF と LICADHO の集成で更新は主に 2015 年まで。範囲と契約属性のみ掲載し、企業名・代表者・国籍・住所・投資額は掲載しない"),
-      l3("放大到 z6 起填色，z4 起畫外框", "Fill from z6, outline from z4", "z6 から塗りつぶし、z4 から輪郭"),
+      l3("放大後填色，拉遠只畫外框", "Filled when zoomed in, outline only when zoomed out", "拡大すると塗りつぶし、引くと輪郭のみ"),
     ],
     popupNotes: LOC_NOTES, sourceOrg: A_ODC("all_elc_en（MAFF、LICADHO 彙整）"), sourceUrl: A_WFS("all_elc_en"),
     license: CCBY4, fetchedAt: KH_FETCHED_AT, opacity: 0.85, loading: loading("經濟土地租讓", "economic land concessions", "経済的土地コンセッション"),
@@ -620,7 +620,7 @@ const KH_SPECS_A: readonly KhLayerSpec[] = [
     fields: [{ prop: "comm_code", label: l3("Commune 代碼", "Commune code", "Commune コード"), kind: "code" }, { prop: "last_update", label: l3("來源更新時間（原文）", "Source update time (original)", "出典更新日時（原文）") }, ...DT_FIELDS],
     legendNotes: [
       l3("2014 年 3 月進度：349 個 commune；來源狀態欄全為「進行中或已完成」，兩者不分；沒有畫到的 commune 不代表未登記（舊版圖層只含 349 個 commune）", "Progress as of March 2014: 349 communes; the status field has one value (underway or finished), so the two are not distinguished; communes not drawn are not necessarily unregistered", "2014 年 3 月時点：349 commune。状態欄は「進行中または完了」の 1 値のみで両者は区別できない。描かれていない commune が未登記とは限らない"),
-      l3("放大到 z6 起填色，z5 起畫外框", "Fill from z6, outline from z5", "z6 から塗りつぶし、z5 から輪郭"),
+      l3("放大後填色，拉遠只畫外框", "Filled when zoomed in, outline only when zoomed out", "拡大すると塗りつぶし、引くと輪郭のみ"),
     ],
     popupNotes: LOC_NOTES, sourceOrg: A_ODC("Map_systematic_land_registration_ongoing_or_finished"), sourceUrl: A_WFS("Map_systematic_land_registration_ongoing_or_finished"),
     license: UNSTATED, fetchedAt: KH_FETCHED_AT, opacity: 0.85, loading: loading("土地登記進度", "land registration progress", "土地登記の進捗"),
@@ -648,10 +648,10 @@ const KH_SPECS_A: readonly KhLayerSpec[] = [
     ],
     legendNotes: [
       l3("ODC 社會土地租讓（SLC）：已分配 27 面、預留 68 面（合計 95）；次法令登記，最新 2016 年；只輸出範圍，村名與受益人欄位不輸出", "ODC social land concessions (SLC): 27 allocated and 68 reserved polygons (95 in total), registered by sub-decree, latest 2016; only extents are published, not village names or recipient fields", "ODC の社会的土地コンセッション（SLC）：配分済み 27 面・留保 68 面（計 95）。政令登録で最新は 2016 年。範囲のみ掲載し、村名と受益者欄は掲載しない"),
-      l3("放大到 z6 起填色，z4 起畫外框", "Fill from z6, outline from z4", "z6 から塗りつぶし、z4 から輪郭"),
+      l3("放大後填色，拉遠只畫外框", "Filled when zoomed in, outline only when zoomed out", "拡大すると塗りつぶし、引くと輪郭のみ"),
     ],
     popupNotes: LOC_NOTES, sourceOrg: A_ODC("en_allocated_slc、en_reserved_land_slc"), sourceUrl: A_WFS("en_allocated_slc"),
-    sourceNotes: [l3("預留土地來源：ODCambodia:en_reserved_land_slc", "Reserved land source: ODCambodia:en_reserved_land_slc", "留保地の出典：ODCambodia:en_reserved_land_slc")],
+    sourceNotes: [l3("預留土地來源：ODC 社會土地特許預留地圖", "Reserved land source: ODC social land concession reserve map", "留保地の出典：ODC 社会的土地コンセッション留保地図")],
     license: CCBY4, fetchedAt: KH_FETCHED_AT, opacity: 0.85, loading: loading("社會土地租讓", "social land concessions", "社会的土地コンセッション"),
   },
   // ───────── 自然保育 ─────────
@@ -673,7 +673,7 @@ const KH_SPECS_A: readonly KhLayerSpec[] = [
     ],
     legendNotes: [
       l3("環境部 2019 年版：生物多樣性保育廊道 33 面（預設顯示）與自然保護區 89 面（與「自然保護區」圖層為不同年份版本，範圍重疊，預設不開）；合計 122 面", "Ministry of Environment 2019 edition: 33 biodiversity conservation corridors (on by default) and 89 natural protected areas (a different edition of the protected areas layer, overlapping, off by default); 122 polygons in total", "環境省 2019 年版：生物多様性保全回廊 33 面（既定で表示）と自然保護区 89 面（「自然保護区」レイヤとは年版が異なり重なるため既定は非表示）。計 122 面"),
-      l3("放大到 z6 起填色，z4 起畫外框", "Fill from z6, outline from z4", "z6 から塗りつぶし、z4 から輪郭"),
+      l3("放大後填色，拉遠只畫外框", "Filled when zoomed in, outline only when zoomed out", "拡大すると塗りつぶし、引くと輪郭のみ"),
     ],
     popupNotes: LOC_NOTES, sourceOrg: A_ODC("Natural protected areas and biodiversity conservation corridor 2019"), sourceUrl: A_WFS("natural-protected-areas-and-biodiversity-conservation-corridor-2019"),
     license: CCBY4, fetchedAt: KH_FETCHED_AT, opacity: 0.85, loading: loading("保育廊道", "conservation corridors", "保全回廊"),
@@ -706,7 +706,7 @@ const KH_SPECS_A: readonly KhLayerSpec[] = [
     title: { props: [], fallback: l3("紅樹林", "Mangrove", "マングローブ") },
     fields: [A_NUM("area_km2", l3("面積", "Area", "面積"), "km²"), ...DT_FIELDS],
     legendNotes: [
-      l3("USGS 全球紅樹林 2011（ODC 轉載）3,791 面；2011 年資料，現況林面已有變動；放大後才填色，拉遠只畫外框", "USGS Global Mangrove 2011 (republished by ODC): 3,791 polygons; 2011 data, current extent has changed; fill from z7, outline from z5", "USGS 全球マングローブ 2011（ODC 転載）3,791 面。2011 年データで現況とは異なる。z7 から塗りつぶし、z5 から輪郭"),
+      l3("USGS 全球紅樹林 2011（ODC 轉載）3,791 面；2011 年資料，現況林面已有變動；放大後才填色，拉遠只畫外框", "USGS Global Mangrove 2011 (republished by ODC): 3,791 polygons; 2011 data, current extent has changed; filled when zoomed in, outline only when zoomed out", "USGS 全球マングローブ 2011（ODC 転載）3,791 面。2011 年データで現況とは異なる。拡大すると塗りつぶし、引くと輪郭のみ"),
     ],
     popupNotes: LOC_NOTES, sourceOrg: A_ODC("mangrove2011（USGS 全球紅樹林 2011）"), sourceUrl: A_WFS("mangrove2011"),
     license: CCBY4, fetchedAt: KH_FETCHED_AT, opacity: 0.85, loading: loading("紅樹林", "mangroves", "マングローブ"),
@@ -731,7 +731,7 @@ const KH_SPECS_A: readonly KhLayerSpec[] = [
     ],
     legendNotes: [
       l3("ODC 自然保護區 89 區（野生動物保護區 23、保護景觀區 18、自然遺產地 17、國家公園 12、多用途管理區 12、拉姆薩爾 5 等）；2016 年次法令登記範圍，非實地測量；名稱欄被來源截斷為 25 字元", "ODC natural protected areas: 89 areas (wildlife sanctuaries 23, protected landscapes 18, natural heritage sites 17, national parks 12, multiple use areas 12, Ramsar 5 and others); extents registered by sub-decree (2016), not surveyed; names truncated to 25 characters by the source", "ODC の自然保護区 89 区（野生生物保護区 23・保護景観地 18・自然遺産地 17・国立公園 12・多目的管理地域 12・ラムサール 5 ほか）。2016 年の政令登録範囲で実測ではない。名称は出典側で 25 文字に切り詰め"),
-      l3("放大到 z6 起填色，z4 起畫外框", "Fill from z6, outline from z4", "z6 から塗りつぶし、z4 から輪郭"),
+      l3("放大後填色，拉遠只畫外框", "Filled when zoomed in, outline only when zoomed out", "拡大すると塗りつぶし、引くと輪郭のみ"),
     ],
     popupNotes: LOC_NOTES, sourceOrg: A_ODC("Natural protected areas（npa_en）"), sourceUrl: A_WFS("npa_en"),
     license: CCBY4, fetchedAt: KH_FETCHED_AT, opacity: 0.85, loading: loading("自然保護區", "protected areas", "自然保護区"),
@@ -768,7 +768,7 @@ const KH_SPECS_A: readonly KhLayerSpec[] = [
     title: { props: ["name"], fallback: l3("濕地", "Wetland", "湿地") },
     fields: [{ prop: "wetland", label: l3("濕地類型（wetland）", "Wetland type (wetland)", "湿地種別（wetland）"), kind: "code" }, ...DT_FIELDS],
     legendNotes: [
-      l3("OSM 濕地面 743 處（沼澤 144、紅樹林 137、潮灘 123、林澤 122 等）；放大後才填色，拉遠只畫外框", "OSM natural=wetland polygons: 743 (marsh 144, mangrove 137, tidal flat 123, swamp 122 and others); fill from z7, outline from z5", "OSM natural=wetland 面 743（湿地 144・マングローブ 137・干潟 123・スワンプ 122 ほか）。z7 から塗りつぶし、z5 から輪郭"),
+      l3("OSM 濕地面 743 處（沼澤 144、紅樹林 137、潮灘 123、林澤 122 等）；放大後才填色，拉遠只畫外框", "OSM wetland polygons: 743 (marsh 144, mangrove 137, tidal flat 123, swamp 122 and others); filled when zoomed in, outline only when zoomed out", "OSM の湿地 743 面（湿地 144・マングローブ 137・干潟 123・スワンプ 122 ほか）。拡大すると塗りつぶし、引くと輪郭のみ"),
       OSM_NOTE,
     ],
     popupNotes: LOC_NOTES, sourceOrg: OSM, sourceUrl: OSM_URL, license: ODBL, fetchedAt: KH_FETCHED_AT, opacity: 0.85, loading: loading("濕地", "wetlands", "湿地"),
@@ -793,7 +793,7 @@ const KH_SPECS_A: readonly KhLayerSpec[] = [
     title: { props: ["name"], fallback: l3("古蹟或遺址", "Heritage site", "史跡・遺跡") },
     fields: [{ prop: "historic", label: l3("類型（historic）", "Type (historic)", "種別（historic）"), kind: "code" }, ...DT_FIELDS],
     legendNotes: [
-      l3("OSM historic=* 927 處（紀念碑 311、遺跡 252、紀念物 71、路邊神龕 51、考古遺址 49、城門 43 等，含吳哥一帶寺院與遺址）；官方吳哥考古公園分區面與 UNESCO 範圍本輪未取", "OSM historic=*: 927 (monuments 311, ruins 252, memorials 71, wayside shrines 51, archaeological sites 49, city gates 43 and others, including temples and ruins around Angkor); official Angkor archaeological park zoning and the UNESCO boundary are not included this round", "OSM historic=* 927（記念碑 311・遺跡 252・記念物 71・路傍の祠 51・考古遺跡 49・城門 43 ほか。アンコール周辺の寺院・遺跡を含む）。公式のアンコール考古公園ゾーニングと UNESCO 範囲は今回含まない"),
+      l3("OSM 歷史古蹟點 927 處（紀念碑 311、遺跡 252、紀念物 71、路邊神龕 51、考古遺址 49、城門 43 等，含吳哥一帶寺院與遺址）；官方吳哥考古公園分區面與 UNESCO 範圍本輪未取", "OSM historic sites: 927 (monuments 311, ruins 252, memorials 71, wayside shrines 51, archaeological sites 49, city gates 43 and others, including temples and ruins around Angkor); official Angkor archaeological park zoning and the UNESCO boundary are not included this round", "OSM の史跡 927（記念碑 311・遺跡 252・記念物 71・路傍の祠 51・考古遺跡 49・城門 43 ほか。アンコール周辺の寺院・遺跡を含む）。公式のアンコール考古公園ゾーニングと UNESCO 範囲は今回含まない"),
       OSM_NOTE,
     ],
     popupNotes: LOC_NOTES, sourceOrg: OSM, sourceUrl: OSM_URL, license: ODBL, fetchedAt: KH_FETCHED_AT, loading: loading("古蹟與遺址", "heritage sites", "史跡・遺跡"),
@@ -808,7 +808,7 @@ const KH_SPECS_A: readonly KhLayerSpec[] = [
       A_NUM("enrolment", l3("學生數", "Enrolment", "児童数")), A_NUM("teachers", l3("教師數", "Teachers", "教員数")), A_NUM("classes", l3("班級數", "Classes", "学級数")), A_NUM("rooms", l3("教室數", "Rooms", "教室数")), ...DT_FIELDS,
     ],
     legendNotes: [
-      l3("MoEYS 2012 年幼兒園名冊（ODC 轉載）2,559 所；放大後才顯示；學生數、教師數為 2012 年；村名與學校代碼不輸出", "MoEYS 2012 pre-school register (via ODC): 2,559 schools, shown from z7; enrolment and teacher counts are 2012; village names and school codes are not published", "MoEYS 2012 年の幼稚園名簿（ODC 転載）2,559 校。z7 以上で表示。児童数・教員数は 2012 年。村名と学校コードは掲載しない"),
+      l3("MoEYS 2012 年幼兒園名冊（ODC 轉載）2,559 所；放大後才顯示；學生數、教師數為 2012 年；村名與學校代碼不輸出", "MoEYS 2012 pre-school register (via ODC): 2,559 schools, shown when zoomed in; enrolment and teacher counts are 2012; village names and school codes are not published", "MoEYS 2012 年の幼稚園名簿（ODC 転載）2,559 校。拡大すると表示。児童数・教員数は 2012 年。村名と学校コードは掲載しない"),
     ],
     popupNotes: LOC_NOTES, sourceOrg: A_ODC("Pre_school（MoEYS 2012）"), sourceUrl: A_WFS("Pre_school"),
     license: UNSTATED, fetchedAt: KH_FETCHED_AT, loading: loading("幼兒園", "pre-schools", "幼稚園"),
@@ -817,14 +817,14 @@ const KH_SPECS_A: readonly KhLayerSpec[] = [
     key: "khSchoolsOsm", file: "kh_schools_osm.pmtiles", sourceId: "kh-schools-osm", srcMinzoom: 4, srcMaxzoom: 14, color: TEAL, count: 2661,
     parts: [point("kh-schools-osm-circle", "schools", 6, raw("kind"), { small: true })],
     cats: [
-      cat("school", ["amenity=school"], TEAL, "學校（amenity=school）", "School (amenity=school)", "学校（amenity=school）"),
+      cat("school", ["amenity=school"], TEAL, "學校", "School", "学校"),
       cat("higher", ["amenity=university", "amenity=college"], MAGENTA, "大學、學院（university、college）", "University or college", "大学・カレッジ", { radius: 5 }),
       cat("kindergarten", ["amenity=kindergarten"], CYAN, "幼兒園（kindergarten）", "Kindergarten", "幼稚園（kindergarten）"),
     ],
     title: { props: ["name"], fallback: l3("學校", "School", "学校") },
     fields: [{ prop: "kind", label: l3("類型（OSM 標籤）", "Type (OSM tag)", "種別（OSM タグ）"), kind: "code" }, { prop: "isced", label: l3("ISCED 層級（OSM 標註）", "ISCED level (OSM)", "ISCED 段階（OSM）"), kind: "code" }, ...DT_FIELDS],
     legendNotes: [
-      l3("OSM 學校 2,661 處（學校 2,528、大學 59、學院 50、幼兒園 24）；比 2012 年官方名冊新，但只收有人標註的學校；放大後才顯示", "OSM schools: 2,661 (schools 2,528, universities 59, colleges 50, kindergartens 24); newer than the 2012 official register but limited to mapped schools; shown from z6", "OSM 学校 2,661（学校 2,528・大学 59・カレッジ 50・幼稚園 24）。2012 年の公式名簿より新しいが、登録済みの学校のみ。z6 以上で表示"),
+      l3("OSM 學校 2,661 處（學校 2,528、大學 59、學院 50、幼兒園 24）；比 2012 年官方名冊新，但只收有人標註的學校；放大後才顯示", "OSM schools: 2,661 (schools 2,528, universities 59, colleges 50, kindergartens 24); newer than the 2012 official register but limited to mapped schools; shown when zoomed in", "OSM 学校 2,661（学校 2,528・大学 59・カレッジ 50・幼稚園 24）。2012 年の公式名簿より新しいが、登録済みの学校のみ。拡大すると表示"),
       OSM_NOTE,
     ],
     popupNotes: LOC_NOTES, sourceOrg: OSM, sourceUrl: OSM_URL, license: ODBL, fetchedAt: KH_FETCHED_AT, loading: loading("學校（OSM）", "schools (OSM)", "学校（OSM）"),
@@ -843,7 +843,7 @@ const KH_SPECS_A: readonly KhLayerSpec[] = [
       A_NUM("classes", l3("班級數", "Classes", "学級数")), A_NUM("rooms", l3("教室數", "Rooms", "教室数")), ...DT_FIELDS,
     ],
     legendNotes: [
-      l3("HDX 學校名冊（資料日期 2012 年）10,987 校（小學 6,813、幼兒園 2,559、初中 1,191、高中 424）；幼兒園另有圖層，本層預設不開；放大後才顯示，拉遠為密度熱區", "HDX school register (data date 2012): 10,987 schools (primary 6,813, pre-school 2,559, lower secondary 1,191, upper secondary 424); pre-schools have their own layer and are off here by default; shown from z8 with a density heat layer when zoomed out", "HDX の学校名簿（データ日付 2012 年）10,987 校（小学校 6,813・幼稚園 2,559・前期中等 1,191・後期中等 424）。幼稚園は別レイヤがあり既定で非表示。z8 以上で表示、引くと密度ヒート"),
+      l3("HDX 學校名冊（資料日期 2012 年）10,987 校（小學 6,813、幼兒園 2,559、初中 1,191、高中 424）；幼兒園另有圖層，本層預設不開；放大後才顯示，拉遠為密度熱區", "HDX school register (data date 2012): 10,987 schools (primary 6,813, pre-school 2,559, lower secondary 1,191, upper secondary 424); pre-schools have their own layer and are off here by default; shown when zoomed in with a density heat layer when zoomed out", "HDX の学校名簿（データ日付 2012 年）10,987 校（小学校 6,813・幼稚園 2,559・前期中等 1,191・後期中等 424）。幼稚園は別レイヤがあり既定で非表示。拡大すると表示、引くと密度ヒート"),
       A_SCHOOL_SIZE_NOTE,
       l3("2012 年舊版名冊；座標由 Indian 1960 UTM 48N 轉換，已以 ODC 幼兒園與 OSM 學校對照驗證；村名與學校代碼不輸出", "2012 edition; coordinates converted from Indian 1960 UTM 48N and checked against ODC pre-schools and OSM schools; village names and school codes are not published", "2012 年版の名簿。座標は Indian 1960 UTM 48N から変換し、ODC 幼稚園と OSM 学校で照合済み。村名と学校コードは掲載しない"),
     ],
@@ -881,7 +881,7 @@ const KH_SPECS_A: readonly KhLayerSpec[] = [
       { prop: "commune", label: l3("Commune（原文）", "Commune (original)", "Commune（原文）") }, A_NUM("voters_2012", l3("登記選民數（2012）", "Registered voters (2012)", "登録有権者数（2012）")), ...DT_FIELDS,
     ],
     legendNotes: [
-      l3("2013 年國會選舉金邊投票所 1,690 站（ODC 轉載）；只含金邊，全國投票所名冊未見；放大後才顯示；選民數為 2012 年登記", "Phnom Penh polling stations for the 2013 election: 1,690 (via ODC); Phnom Penh only, no national register found; shown from z8; voter counts are 2012 registrations", "2013 年選挙のプノンペン投票所 1,690（ODC 転載）。プノンペンのみで全国名簿は未確認。z8 以上で表示。有権者数は 2012 年登録"),
+      l3("2013 年國會選舉金邊投票所 1,690 站（ODC 轉載）；只含金邊，全國投票所名冊未見；放大後才顯示；選民數為 2012 年登記", "Phnom Penh polling stations for the 2013 election: 1,690 (via ODC); Phnom Penh only, no national register found; shown when zoomed in; voter counts are 2012 registrations", "2013 年選挙のプノンペン投票所 1,690（ODC 転載）。プノンペンのみで全国名簿は未確認。拡大すると表示。有権者数は 2012 年登録"),
     ],
     popupNotes: LOC_NOTES, sourceOrg: A_ODC("phnom_penh_polling_stations_2013"), sourceUrl: A_WFS("phnom_penh_polling_stations_2013"),
     license: UNSTATED, fetchedAt: KH_FETCHED_AT, loading: loading("投票所", "polling stations", "投票所"),
@@ -906,7 +906,7 @@ const KH_SPECS_A: readonly KhLayerSpec[] = [
     ],
     legendNotes: [
       l3("EAC 2018 年報：供電執照涵蓋範圍 366 面（併入電網 303、獨立供電系統 27、2016 年未運作 4）；執照持有人名不輸出；電價資料未見", "EAC 2018 annual report: electricity licence coverage, 366 polygons (grid connected 303, isolated systems 27, not operated in 2016: 4); licence-holder names are not published; no tariff data found", "EAC 2018 年報：電力ライセンスの範囲 366 面（系統連系 303・独立系統 27・2016 年未稼働 4）。ライセンス保有者名は掲載しない。料金データは未確認"),
-      l3("放大到 z7 起填色，z5 起畫外框", "Fill from z7, outline from z5", "z7 から塗りつぶし、z5 から輪郭"),
+      l3("放大後填色，拉遠只畫外框", "Filled when zoomed in, outline only when zoomed out", "拡大すると塗りつぶし、引くと輪郭のみ"),
     ],
     popupNotes: LOC_NOTES, sourceOrg: A_ODC("Electricity license coverage by status（EAC 2018 年報）"), sourceUrl: A_WFS("Electricity license coverage by status"),
     license: UNSTATED, fetchedAt: KH_FETCHED_AT, opacity: 0.85, loading: loading("供電執照範圍", "electricity licence areas", "電力ライセンス区域"),
@@ -923,7 +923,7 @@ const KH_SPECS_A: readonly KhLayerSpec[] = [
       { prop: "brand", label: l3("品牌", "Brand", "ブランド") }, { prop: "substance", label: l3("輸送物質（OSM 標註）", "Substance (OSM)", "輸送物質（OSM 記載）"), kind: "code" }, ...DT_FIELDS,
     ],
     legendNotes: [
-      l3("OSM 加油站 1,653 處與 管線 35 段（合計 1,688；輸送物質多未標註，有標註者皆為水）；官方無加油站位置資料，OSM 為補缺；放大後才顯示", "OSM fuel stations 1,653 and man_made=pipeline segments 35 (1,688 in total; substance mostly untagged, tagged ones are water); no official fuel-station locations exist, OSM fills the gap; shown from z7", "OSM ガソリンスタンド 1,653 と man_made=pipeline 35 区間（計 1,688。輸送物質は多くが未記載で、記載ありは水）。公式のスタンド位置データはなく OSM で補完。z7 以上で表示"),
+      l3("OSM 加油站 1,653 處與 管線 35 段（合計 1,688；輸送物質多未標註，有標註者皆為水）；官方無加油站位置資料，OSM 為補缺；放大後才顯示", "OSM fuel stations 1,653 and pipeline segments 35 (1,688 in total; substance mostly untagged, tagged ones are water); no official fuel-station locations exist, OSM fills the gap; shown when zoomed in", "OSM ガソリンスタンド 1,653 と パイプライン 35 区間（計 1,688。輸送物質は多くが未記載で、記載ありは水）。公式のスタンド位置データはなく OSM で補完。拡大すると表示"),
       OSM_NOTE,
     ],
     popupNotes: LOC_NOTES, sourceOrg: OSM, sourceUrl: OSM_URL, license: ODBL, fetchedAt: KH_FETCHED_AT, loading: loading("加油站", "fuel stations", "ガソリンスタンド"),
@@ -943,7 +943,7 @@ const KH_SPECS_A: readonly KhLayerSpec[] = [
     ],
     legendNotes: [
       l3("ODC 油氣區塊 29 個（陸域 19、海域 10）；是礦權區塊範圍，不是石化設施；資料 2007–2020 年，作業者欄多為來源未填；海域區塊不歸屬任何郡", "ODC oil and gas blocks: 29 (onshore 19, offshore 10); these are licence block extents, not petroleum facilities; data from 2007–2020, and the operator field is mostly blank in the source; offshore blocks are not assigned to a district", "ODC の石油・ガスブロック 29（陸域 19・海域 10）。鉱区の範囲であり石油関連施設ではない。データは 2007–2020 年で、オペレーター欄は出典で空欄が多い。海域ブロックは郡に属さない"),
-      l3("放大到 z5 起填色，z4 起畫外框", "Fill from z5, outline from z4", "z5 から塗りつぶし、z4 から輪郭"),
+      l3("放大後填色，拉遠只畫外框", "Filled when zoomed in, outline only when zoomed out", "拡大すると塗りつぶし、引くと輪郭のみ"),
     ],
     popupNotes: LOC_NOTES, sourceOrg: A_ODC("Oil_gas_block"), sourceUrl: A_WFS("Oil_gas_block"),
     license: l3("CC BY（ODC 資料集頁標示）", "CC BY (stated on the ODC dataset page)", "CC BY（ODC データセットページの記載）"), fetchedAt: KH_FETCHED_AT, opacity: 0.85, loading: loading("油氣區塊", "oil and gas blocks", "石油・ガスブロック"),
@@ -1049,7 +1049,7 @@ const KH_SPECS_A: readonly KhLayerSpec[] = [
     title: { props: ["name", "brand"], fallback: l3("金融或郵政據點", "Bank or post point", "金融・郵便拠点") },
     fields: [{ prop: "brand", label: l3("品牌", "Brand", "ブランド") }, { prop: "kind", label: l3("類型（OSM 標籤）", "Type (OSM tag)", "種別（OSM タグ）"), kind: "code" }, ...DT_FIELDS],
     legendNotes: [
-      l3("OSM 銀行 571、ATM 488、外幣兌換 146、郵局 48、匯款 5（合計 1,258）；官方銀行分行名冊（NBC）未見，OSM 較稀疏；放大後才顯示", "OSM banks 571, ATMs 488, currency exchange 146, post offices 48, money transfer 5 (1,258 in total); no official NBC branch register found and OSM is sparse; shown from z7", "OSM 銀行 571・ATM 488・両替 146・郵便局 48・送金 5（計 1,258）。公式の銀行支店名簿（NBC）は未確認で OSM は疎。z7 以上で表示"),
+      l3("OSM 銀行 571、ATM 488、外幣兌換 146、郵局 48、匯款 5（合計 1,258）；官方銀行分行名冊（NBC）未見，OSM 較稀疏；放大後才顯示", "OSM banks 571, ATMs 488, currency exchange 146, post offices 48, money transfer 5 (1,258 in total); no official NBC branch register found and OSM is sparse; shown when zoomed in", "OSM 銀行 571・ATM 488・両替 146・郵便局 48・送金 5（計 1,258）。公式の銀行支店名簿（NBC）は未確認で OSM は疎。拡大すると表示"),
       OSM_NOTE,
     ],
     popupNotes: LOC_NOTES, sourceOrg: OSM, sourceUrl: OSM_URL, license: ODBL, fetchedAt: KH_FETCHED_AT, loading: loading("銀行與郵局", "banks and post offices", "銀行・郵便局"),
@@ -1089,7 +1089,7 @@ const KH_SPECS_A: readonly KhLayerSpec[] = [
     ],
     legendNotes: [
       l3("FiA 漁業區 354 面（社區漁業 343：內陸 299、海洋 44；漁業保護區 10；氾濫林 1，洞里薩湖 64.7 萬公頃）；來源更新至 2014 年", "FiA fishery areas: 354 polygons (community fisheries 343: inland 299, marine 44; fish sanctuaries 10; flooded forest 1, Tonle Sap, 647,406 ha); source updated up to 2014", "FiA の漁業区域 354 面（コミュニティ漁業 343：内水面 299・海面 44、漁業保護区 10、冠水林 1＝トンレサップ湖 64.7 万 ha）。出典の更新は 2014 年まで"),
-      l3("放大到 z7 起填色，z5 起畫外框", "Fill from z7, outline from z5", "z7 から塗りつぶし、z5 から輪郭"),
+      l3("放大後填色，拉遠只畫外框", "Filled when zoomed in, outline only when zoomed out", "拡大すると塗りつぶし、引くと輪郭のみ"),
     ],
     popupNotes: LOC_NOTES, sourceOrg: A_ODC("fca_en（Fisheries Administration）"), sourceUrl: A_WFS("fca_en"),
     license: UNSTATED, fetchedAt: KH_FETCHED_AT, opacity: 0.85, loading: loading("漁業區", "fishery areas", "漁業区域"),
@@ -1111,7 +1111,7 @@ const KH_SPECS_A: readonly KhLayerSpec[] = [
     ],
     legendNotes: [
       l3("海洋漁業管理區 56 面（休閒潛水與研究 17、保育 16、多用途 13、漁業避難所 5、社區漁業 3、漁業保護 2）；Prakas 364（2016）與 Prakas 193（2018）；來源分區欄為高棉文，已對照成英文；英文版圖層只有 47 面，取高棉文完整版；海上面不裁到陸地界線", "Marine fisheries management areas: 56 polygons (diving and research 17, conservation 16, multiple use 13, refugia 5, community 3, protection 2); Prakas 364 (2016) and Prakas 193 (2018); the source zone field was Khmer and is mapped to English; the English layer has only 47 polygons so the complete Khmer version is used; sea polygons are not clipped to land boundaries", "海洋漁業管理区域 56 面（ダイビング・調査 17・保全 16・多目的 13・リフュジア 5・コミュニティ 3・保護 2）。Prakas 364（2016）と Prakas 193（2018）。出典の区分欄はクメール語で英語に対応づけた。英語版は 47 面のみのため完全なクメール語版を採用。海上の面は陸地境界で切らない"),
-      l3("放大到 z6 起填色，z4 起畫外框", "Fill from z6, outline from z4", "z6 から塗りつぶし、z4 から輪郭"),
+      l3("放大後填色，拉遠只畫外框", "Filled when zoomed in, outline only when zoomed out", "拡大すると塗りつぶし、引くと輪郭のみ"),
     ],
     popupNotes: LOC_NOTES, sourceOrg: A_ODC("Marine fisheries management area（Prakas 364）"), sourceUrl: A_WFS("marine-fisheries-management-area"),
     license: UNSTATED, fetchedAt: KH_FETCHED_AT, opacity: 0.85, loading: loading("海洋漁業管理區", "marine fisheries areas", "海洋漁業管理区域"),
@@ -1133,10 +1133,10 @@ const KH_SPECS_A: readonly KhLayerSpec[] = [
     ],
     legendNotes: [
       l3("ODC 社區林 348 面（更新至 2014 年）與社區保護區 99 面（2026 年 3 月更新），合計 447；兩者為不同的法定類別，分開成層；只輸出範圍與地名、公告文號，不輸出社區組織資料", "ODC community forestry 348 polygons (updated to 2014) and community protected areas 99 polygons (updated March 2026), 447 in total; two separate legal categories, kept apart; only extents, place names and proclamation references are published, not community organisation data", "ODC のコミュニティ林 348 面（2014 年更新）とコミュニティ保護区 99 面（2026 年 3 月更新）、計 447。法的に別カテゴリのため別レイヤ。範囲・地名・公示文書のみ掲載し、コミュニティ組織のデータは掲載しない"),
-      l3("放大到 z6–7 起填色，z5 起畫外框", "Fill from z6–7, outline from z5", "z6–7 から塗りつぶし、z5 から輪郭"),
+      l3("放大後填色，拉遠只畫外框", "Filled when zoomed in, outline only when zoomed out", "拡大すると塗りつぶし、引くと輪郭のみ"),
     ],
     popupNotes: LOC_NOTES, sourceOrg: A_ODC("communityforestry_en、CPAs_en"), sourceUrl: A_WFS("communityforestry_en"),
-    sourceNotes: [l3("社區保護區來源：ODCambodia:CPAs_en", "Community protected areas source: ODCambodia:CPAs_en", "コミュニティ保護区の出典：ODCambodia:CPAs_en")],
+    sourceNotes: [l3("社區保護區來源：ODC 社區保護區圖", "Community protected areas source: ODC community protected area map", "コミュニティ保護区の出典：ODC コミュニティ保護区図")],
     license: CCBY4, fetchedAt: KH_FETCHED_AT, opacity: 0.85, loading: loading("社區林", "community forests", "コミュニティ林"),
   },
 ];
@@ -1277,9 +1277,9 @@ const B_TOURISM_MAP: Readonly<Record<string, string>> = {
   "tourism=camp_site": "camp", "tourism=picnic_site": "camp", "tourism=theme_park": "park", "tourism=zoo": "park",
 };
 const B_AIRPORT_CATS: readonly PhCat[] = [
-  cat("large", ["large_airport"], CYAN, "大型機場（large_airport）", "Large airport", "大型空港（large_airport）", { radius: 7 }),
-  cat("medium", ["medium_airport"], BLUE, "中型機場（medium_airport）", "Medium airport", "中型空港（medium_airport）", { radius: 6 }),
-  cat("small", ["small_airport"], TEAL, "小型機場（small_airport）", "Small airport", "小型空港（small_airport）", { radius: 5 }),
+  cat("large", ["large_airport"], CYAN, "大型機場", "Large airport", "大型空港", { radius: 7 }),
+  cat("medium", ["medium_airport"], BLUE, "中型機場", "Medium airport", "中型空港", { radius: 6 }),
+  cat("small", ["small_airport"], TEAL, "小型機場", "Small airport", "小型空港", { radius: 5 }),
   cat("heliport", ["heliport"], VIOLET, "直升機場（heliport）", "Heliport", "ヘリポート（heliport）"),
 ];
 const B_BRIDGE_CATS: readonly PhCat[] = [
@@ -1334,18 +1334,18 @@ const B_ROAD_CATS: readonly PhCat[] = [
   idc("primary", AMBER, "主要道路（primary）", "Primary road", "主要道路（primary）", { parts: ["kh-roads-osm-major-line"] }),
   idc("secondary", CYAN, "次要道路（secondary）", "Secondary road", "二級道路（secondary）", { parts: ["kh-roads-osm-major-line"] }),
   idc("tertiary", TEAL, "三級道路（tertiary）", "Tertiary road", "三級道路（tertiary）", { parts: ["kh-roads-osm-major-line"] }),
-  idc("minor", GREY, "地方道路、住宅區街道（z9 起）", "Local and residential streets (from z9)", "地方道路・住宅街（z9 以上）", { parts: ["kh-roads-osm-minor-line"] }),
+  idc("minor", GREY, "地方道路、住宅區街道", "Local and residential streets", "地方道路・住宅街", { parts: ["kh-roads-osm-minor-line"] }),
 ];
 const B_ROAD_MINOR = ["unclassified", "residential", "living_street"] as const;
 const B_STATION_CATS: readonly PhCat[] = [
   idc("rail", ORANGE, "鐵道站（station、halt）", "Railway station or halt", "鉄道駅（station、halt）", { parts: ["kh-stations-osm-rail-circle"], radius: 6 }),
-  idc("bus_stop", CYAN, "公車站牌（bus_stop）", "Bus stop", "バス停（bus_stop）", { parts: ["kh-stations-osm-bus-circle"] }),
-  idc("bus_station", BLUE, "客運站（bus_station）", "Bus station", "バスターミナル（bus_station）", { parts: ["kh-stations-osm-bus-circle"], radius: 5 }),
+  idc("bus_stop", CYAN, "公車站牌", "Bus stop", "バス停", { parts: ["kh-stations-osm-bus-circle"] }),
+  idc("bus_station", BLUE, "客運站", "Bus station", "バスターミナル", { parts: ["kh-stations-osm-bus-circle"], radius: 5 }),
   idc("ferry", TEAL, "渡輪碼頭", "Ferry terminal", "フェリーターミナル", { parts: ["kh-stations-osm-ferry-circle"], radius: 5 }),
 ];
 const B_CANAL_CATS: readonly PhCat[] = [
   idc("large", TEAL, "大運河（Canal Large）", "Large canal", "大運河（Canal Large）", { parts: ["kh-canals-odc-large-line"] }),
-  idc("small", CYAN, "小運河（Canal Small，z8 起）", "Small canal (from z8)", "小運河（Canal Small、z8 以上）", { parts: ["kh-canals-odc-small-line"] }),
+  idc("small", CYAN, "小運河（Canal Small）", "Small canal", "小運河（Canal Small）", { parts: ["kh-canals-odc-small-line"] }),
   idc("abandoned", GREY, "廢棄運河（虛線）", "Abandoned canal (dashed)", "廃運河（破線）", { parts: ["kh-canals-odc-abandoned-line"] }),
 ];
 const B_DAM_CATS: readonly PhCat[] = [
@@ -1354,10 +1354,10 @@ const B_DAM_CATS: readonly PhCat[] = [
 ];
 const B_HYDRO_CATS: readonly PhCat[] = [
   idc("river", BLUE, "河（river）", "River", "河川（river）", { parts: ["kh-hydro-osm-river-line"] }),
-  idc("stream", CYAN, "溪（stream，z8 起）", "Stream (from z8)", "小川（stream、z8 以上）", { parts: ["kh-hydro-osm-minor-line"] }),
-  idc("canal", TEAL, "運河（canal，z8 起）", "Canal (from z8)", "運河（canal、z8 以上）", { parts: ["kh-hydro-osm-minor-line"] }),
-  idc("lake", "#3b82f6", "湖、水庫、蓄水池（z8 起填色）", "Lake, reservoir, basin (filled from z8)", "湖・貯水池・水槽（z8 以上で塗り）", { parts: ["kh-hydro-osm-water-fill", "kh-hydro-osm-water-line"] }),
-  idc("other", "#38bdf8", "池塘、河道及未標類型的水體（z8 起填色）", "Ponds, channels and untyped water (filled from z8)", "池・水路・種別なしの水域（z8 以上で塗り）", { parts: ["kh-hydro-osm-water-fill", "kh-hydro-osm-water-line"] }),
+  idc("stream", CYAN, "溪（stream）", "Stream", "小川（stream）", { parts: ["kh-hydro-osm-minor-line"] }),
+  idc("canal", TEAL, "運河（canal）", "Canal", "運河（canal）", { parts: ["kh-hydro-osm-minor-line"] }),
+  idc("lake", "#3b82f6", "湖、水庫、蓄水池（放大後填色）", "Lake, reservoir, basin (filled when zoomed in)", "湖・貯水池・水槽（拡大すると塗り）", { parts: ["kh-hydro-osm-water-fill", "kh-hydro-osm-water-line"] }),
+  idc("other", "#38bdf8", "池塘、河道及未標類型的水體（放大後填色）", "Ponds, channels and untyped water (filled when zoomed in)", "池・水路・種別なしの水域（拡大すると塗り）", { parts: ["kh-hydro-osm-water-fill", "kh-hydro-osm-water-line"] }),
 ];
 const B_HYDRO_WATER_MAP: Readonly<Record<string, string>> = { lake: "lake", reservoir: "lake", basin: "lake" };
 const B_RIVER_CATS: readonly PhCat[] = [
@@ -1392,7 +1392,7 @@ const KH_SPECS_B: readonly KhLayerSpec[] = [
     ],
     legendNotes: [
       l3("美軍投彈紀錄 115,267 筆，涵蓋期間 1965–1975；圖例依紀錄的彈種分類（category）", "US bombing records: 115,267 entries covering 1965–1975; legend follows the record's munition category", "米軍の投弾記録 115,267 件、対象期間 1965–1975。凡例は記録の弾種区分（category）による"),
-      l3("座標是紀錄中的目標位置，不是實際落彈位置；落在國界外 3 km 容差以外的紀錄已剔除；z12 起顯示個別點，拉遠為密度熱區", "Coordinates are the target positions in the records, not impact points; records beyond a 3 km tolerance outside the border were dropped; individual points from z12, a density heatmap when zoomed out", "座標は記録上の目標位置で、実際の着弾点ではない。国境外 3 km の許容を超える記録は除外。z12 以上で個別点、縮小時は密度ヒートマップ"),
+      l3("座標是紀錄中的目標位置，不是實際落彈位置；落在國界外 3 km 容差以外的紀錄已剔除；放大後顯示個別點，拉遠為密度熱區", "Coordinates are the target positions in the records, not impact points; records beyond a 3 km tolerance outside the border were dropped; individual points when zoomed in, a density heatmap when zoomed out", "座標は記録上の目標位置で、実際の着弾点ではない。国境外 3 km の許容を超える記録は除外。拡大すると個別点、縮小時は密度ヒートマップ"),
     ],
     popupNotes: LOC_NOTES, sourceOrg: "Open Development Mekong（ODMekong）轉載之美國政府投彈紀錄", sourceUrl: "https://data.opendevelopmentmekong.net/geoserver/ODMekong/wfs?typeNames=ODMekong:cambodia-sites-targeted-in-us-bombing-1965-1975",
     license: l3("公有領域（美國政府資料；ODMekong 授權欄未標）", "Public domain (US government data; licence field not filled on ODMekong)", "パブリックドメイン（米国政府データ。ODMekong の許諾欄は未記入）"), fetchedAt: KH_FETCHED_AT, opacity: 0.8,
@@ -1413,7 +1413,7 @@ const KH_SPECS_B: readonly KhLayerSpec[] = [
     ],
     legendNotes: [
       l3("未爆彈（ERW）基線調查的村中心點 16,224 個，調查年 2009–2014（ODC 中繼資料 2020）；顏色是調查表的「恐懼程度」欄", "ERW baseline survey village centroids: 16,224 points, surveyed 2009–2014 (ODC metadata 2020); colour follows the survey's fear-level field", "不発弾（ERW）ベースライン調査の村中心点 16,224 点、調査年 2009–2014（ODC メタデータ 2020）。色は調査票の fear level 欄による"),
-      l3("點位是村中心，不是污染位置；只輸出到 commune 級的地名，不輸出村名；調查之後的清除與變動不在資料內，只能當歷史基線；z10 起顯示個別點，拉遠為密度熱區", "Points are village centres, not contamination locations; place names only down to commune level, no village names; later clearance is not reflected, so this is a historical baseline; individual points from z10, a density heatmap when zoomed out", "点は村の中心で汚染位置ではない。地名はコミューン級まで（村名は出力しない）。調査後の除去・変化は反映されず、過去のベースライン。z10 以上で個別点、縮小時は密度ヒートマップ"),
+      l3("點位是村中心，不是污染位置；只輸出到 commune 級的地名，不輸出村名；調查之後的清除與變動不在資料內，只能當歷史基線；放大後顯示個別點，拉遠為密度熱區", "Points are village centres, not contamination locations; place names only down to commune level, no village names; later clearance is not reflected, so this is a historical baseline; individual points when zoomed in, a density heatmap when zoomed out", "点は村の中心で汚染位置ではない。地名はコミューン級まで（村名は出力しない）。調査後の除去・変化は反映されず、過去のベースライン。拡大すると個別点、縮小時は密度ヒートマップ"),
     ],
     popupNotes: LOC_NOTES, sourceOrg: `${ODC_ORG}：未爆彈基線調查`, sourceUrl: "https://data.opendevelopmentcambodia.net/datastore/dump/26fddd90-5f4c-412c-93c3-6c6566554fda",
     license: CCBY4, fetchedAt: KH_FETCHED_AT, opacity: 0.8, loading: loading("未爆彈調查村落", "ERW survey villages", "不発弾調査の村"),
@@ -1468,7 +1468,7 @@ const KH_SPECS_B: readonly KhLayerSpec[] = [
     title: { props: [], fallback: l3("歷史洪水最大範圍", "Historical maximum flood extent", "過去の最大洪水範囲") },
     fields: [...DT_FIELDS],
     legendNotes: [
-      l3("WFP 歷史洪水最大範圍 65 面，HDX 資料日期 2011；是過去的範圍，不代表現在的淹水狀況；放大後才填色，拉遠只畫外框", "WFP historical maximum flood extent: 65 polygons, HDX data date 2011; a past extent, not current flooding; filled from z5, outline only at z4", "WFP の過去の最大洪水範囲 65 面、HDX データ日付 2011。過去の範囲で現在の浸水状況ではない。z5 以上で塗り、z4 は輪郭のみ"),
+      l3("WFP 歷史洪水最大範圍 65 面，HDX 資料日期 2011；是過去的範圍，不代表現在的淹水狀況；放大後才填色，拉遠只畫外框", "WFP historical maximum flood extent: 65 polygons, HDX data date 2011; a past extent, not current flooding; filled when zoomed in, outline only when zoomed out", "WFP の過去の最大洪水範囲 65 面、HDX データ日付 2011。過去の範囲で現在の浸水状況ではない。拡大すると塗り、引くと輪郭のみ"),
     ],
     popupNotes: LOC_NOTES, sourceOrg: "WFP（World Food Programme）via HDX", sourceUrl: "https://data.humdata.org/dataset/e7113a40-f9be-41d6-8753-18790d0ab0cc",
     license: UNSTATED, fetchedAt: KH_FETCHED_AT, opacity: 0.8, loading: loading("歷史洪水範圍", "historical flood extent", "過去の洪水範囲"),
@@ -1515,7 +1515,7 @@ const KH_SPECS_B: readonly KhLayerSpec[] = [
   {
     key: "khLandPricesPp", file: "kh_land_prices_pp.pmtiles", sourceId: "kh-land-prices-pp", srcMinzoom: 4, srcMaxzoom: 14, color: "#f59e0b", count: 1_465,
     parts: [line("kh-land-prices-pp-line", "land_price", 8, bandGetter("price_usd_per_sqm", [100, 300, 750, 1500], B_BANDS5), { lineWidth: { b0: [1, 2.4], b1: [1, 2.4], b2: [1, 2.4], b3: [1, 2.4], b4: [1, 2.4], nodata: [1, 2.4] } })],
-    cats: B_LANDPRICE_CATS, legendTitleNote: l3("金邊公告地價（美元／m²，z8 起顯示）", "Phnom Penh official land price (USD/m², from z8)", "プノンペン公示地価（米ドル／m²、z8 以上）"),
+    cats: B_LANDPRICE_CATS, legendTitleNote: l3("金邊公告地價（美元／m²）", "Phnom Penh official land price (USD/m²)", "プノンペン公示地価（米ドル／m²）"),
     title: { props: ["district"], fallback: l3("路段", "Road segment", "路線区間") },
     fields: [
       { prop: "price_usd_per_sqm", label: l3("公告地價", "Official land price", "公示地価"), kind: "num", unit: l3("美元／m²", "USD/m²", "米ドル／m²") },
@@ -1533,7 +1533,7 @@ const KH_SPECS_B: readonly KhLayerSpec[] = [
     title: { props: ["name"], fallback: l3("工廠", "Factory", "工場") },
     fields: [ORIG("kind"), { prop: "product", label: l3("產品（原文）", "Product (original)", "製品（原文）") }, ...DT_FIELDS],
     legendNotes: [
-      l3("OSM 標為工廠的地點 92 處；官方工廠名冊（成衣廠 BFC、勞動部）沒有座標，未納入；OSM 稀疏，只能補缺", "OSM man_made=works / industrial=factory sites: 92; the official factory registers (garment factories, BFC, MoLVT) have no coordinates and are not included; OSM is sparse and only fills gaps", "OSM の man_made=works／industrial=factory の工場 92 件。公式の工場名簿（縫製工場 BFC・労働省）は座標がなく未収録。OSM は疎で補完用"),
+      l3("OSM 標為工廠的地點 92 處；官方工廠名冊（成衣廠 BFC、勞動部）沒有座標，未納入；OSM 稀疏，只能補缺", "OSM factory sites: 92; the official factory registers (garment factories, BFC, MoLVT) have no coordinates and are not included; OSM is sparse and only fills gaps", "OSM の工場 92 件。公式の工場名簿（縫製工場 BFC・労働省）は座標がなく未収録。OSM は疎で補完用"),
       OSM_NOTE,
     ],
     popupNotes: LOC_NOTES, sourceOrg: OSM, sourceUrl: OSM_URL,
@@ -1545,11 +1545,11 @@ const KH_SPECS_B: readonly KhLayerSpec[] = [
       fill("kh-industrial-zones-osm-fill", "industrial", 8, constGetter("all"), { fillOpacity: 0.25 }),
       line("kh-industrial-zones-osm-line", "industrial", 5, constGetter("all"), { lineWidth: { all: [0.6, 1.4] } }),
     ],
-    cats: [idc("all", VIOLET, "工業用地（landuse=industrial）", "Industrial land (landuse=industrial)", "工業用地（landuse=industrial）")],
+    cats: [idc("all", VIOLET, "工業用地", "Industrial land", "工業用地")],
     title: { props: ["name"], fallback: l3("工業用地", "Industrial land", "工業用地") },
     fields: [...DT_FIELDS],
     legendNotes: [
-      l3("OSM 工業用地面 194 處；現況用地標註，不是法定工業區；放大後才填色，拉遠只畫外框", "OSM landuse=industrial polygons: 194; a mapped land-use tag, not statutory industrial zoning; filled from z8, outline only at z5–7", "OSM の landuse=industrial 面 194 件。現況の土地利用タグで法定の工業地域ではない。z8 以上で塗り、z5〜7 は輪郭のみ"),
+      l3("OSM 工業用地面 194 處；現況用地標註，不是法定工業區；放大後才填色，拉遠只畫外框", "OSM industrial land polygons: 194; a mapped land-use tag, not statutory industrial zoning; filled when zoomed in, outline only when zoomed out", "OSM の工業用地 194 面。現況の土地利用タグで法定の工業地域ではない。拡大すると塗り、引くと輪郭のみ"),
       OSM_NOTE,
     ],
     popupNotes: LOC_NOTES, sourceOrg: OSM, sourceUrl: OSM_URL,
@@ -1573,7 +1573,7 @@ const KH_SPECS_B: readonly KhLayerSpec[] = [
       { prop: "duration", label: l3("期間（原文）", "Duration (original)", "期間（原文）") },
     ],
     legendNotes: [
-      l3("MIME 礦權範圍 55 面（ODC 更新 2020-03；最新狀態日期到 2021-12）；只輸出範圍與狀態，公司名、負責人、地址不輸出；放大後才填色，拉遠只畫外框", "MIME mining concession areas: 55 polygons (ODC updated 2020-03; latest status date 2021-12); only extent and status are published, no company names, directors or addresses; filled from z7, outline only at z4–6", "MIME の鉱業権区域 55 面（ODC 更新 2020-03、最新の状況日付 2021-12）。範囲と状況のみ出力し、会社名・代表者・住所は出さない。z7 以上で塗り、z4〜6 は輪郭のみ"),
+      l3("MIME 礦權範圍 55 面（ODC 更新 2020-03；最新狀態日期到 2021-12）；只輸出範圍與狀態，公司名、負責人、地址不輸出；放大後才填色，拉遠只畫外框", "MIME mining concession areas: 55 polygons (ODC updated 2020-03; latest status date 2021-12); only extent and status are published, no company names, directors or addresses; filled when zoomed in, outline only when zoomed out", "MIME の鉱業権区域 55 面（ODC 更新 2020-03、最新の状況日付 2021-12）。範囲と状況のみ出力し、会社名・代表者・住所は出さない。拡大すると塗り、引くと輪郭のみ"),
     ],
     popupNotes: [], sourceOrg: `${ODC_ORG}（礦產能源部 MIME）`, sourceUrl: "https://data.opendevelopmentcambodia.net/geoserver/ODCambodia/wfs?typeNames=ODCambodia:mining_data_complete_en",
     license: CCBY4, fetchedAt: KH_FETCHED_AT, opacity: 0.85, loading: loading("礦權範圍", "mining concessions", "鉱業権区域"),
@@ -1587,7 +1587,7 @@ const KH_SPECS_B: readonly KhLayerSpec[] = [
     ],
     cats: [
       idc("point", MAGENTA, "經濟特區位置（點）", "Special economic zone (point)", "経済特区の位置（点）", { parts: ["kh-special-economic-zones-point-circle"], radius: 5 }),
-      idc("area", MAGENTA, "經濟特區範圍（面，z7 起填色）", "Special economic zone (area, filled from z7)", "経済特区の範囲（面、z7 以上で塗り）", { parts: ["kh-special-economic-zones-area-fill", "kh-special-economic-zones-area-line"] }),
+      idc("area", MAGENTA, "經濟特區範圍（面，放大後填色）", "Special economic zone (area, filled when zoomed in)", "経済特区の範囲（面、拡大すると塗り）", { parts: ["kh-special-economic-zones-area-fill", "kh-special-economic-zones-area-line"] }),
     ],
     title: { props: ["name"], fallback: l3("經濟特區", "Special economic zone", "経済特区") },
     fields: [
@@ -1614,7 +1614,7 @@ const KH_SPECS_B: readonly KhLayerSpec[] = [
     title: { props: ["name"], fallback: l3("用地", "Land use", "土地利用") },
     fields: [ORIG("landuse"), ...DT_FIELDS],
     legendNotes: [
-      l3("OSM landuse 面 5,759 處（住宅 2,653、農地 1,644、森林 397、宗教 237、零售 223、工業 194 等）；是 OSM 標註的現況用地，不是法定土地使用規劃；放大後才填色，拉遠只畫外框", "OSM landuse polygons: 5,759 (residential 2,653, farmland 1,644, forest 397, religious 237, retail 223, industrial 194, etc.); mapped current land use, not statutory land-use planning; filled from z8, outline only at z6–7", "OSM の landuse 面 5,759 件（住宅 2,653・農地 1,644・森林 397・宗教 237・小売 223・工業 194 ほか）。OSM に記載された現況の土地利用で法定の土地利用計画ではない。z8 以上で塗り、z6〜7 は輪郭のみ"),
+      l3("OSM landuse 面 5,759 處（住宅 2,653、農地 1,644、森林 397、宗教 237、零售 223、工業 194 等）；是 OSM 標註的現況用地，不是法定土地使用規劃；放大後才填色，拉遠只畫外框", "OSM landuse polygons: 5,759 (residential 2,653, farmland 1,644, forest 397, religious 237, retail 223, industrial 194, etc.); mapped current land use, not statutory land-use planning; filled when zoomed in, outline only when zoomed out", "OSM の landuse 面 5,759 件（住宅 2,653・農地 1,644・森林 397・宗教 237・小売 223・工業 194 ほか）。OSM に記載された現況の土地利用で法定の土地利用計画ではない。拡大すると塗り、引くと輪郭のみ"),
       l3("官方土地使用規劃只有 6 個市省的掃描圖（授權多未標），本輪未收", "Official land-use plans exist only as scanned maps for 6 cities/provinces (licences mostly not stated) and are not included this round", "公式の土地利用計画は 6 市州のスキャン図のみ（許諾は多くが未記載）で、今回は未収録"),
       OSM_NOTE,
     ],
@@ -1655,7 +1655,7 @@ const KH_SPECS_B: readonly KhLayerSpec[] = [
       ...DT_FIELDS,
     ],
     legendNotes: [
-      l3("OSM 宗教場所：佛教 2,481、印度教 348、伊斯蘭 96、基督宗教 88、其他 357，合計 3,370 處；放大後才顯示；官方寺院名冊（宗教部）未見，OSM 稀疏", "OSM amenity=place_of_worship: Buddhist 2,481, Hindu 348, Muslim 96, Christian 88, other and untagged 357, 3,370 in total; shown from z6; the official pagoda register (Ministry of Cults and Religion) was not found and OSM is sparse", "OSM の amenity=place_of_worship：仏教 2,481・ヒンドゥー教 348・イスラム教 96・キリスト教 88・その他 357、合計 3,370。z6 以上で表示。公式の寺院名簿（宗教省）は見当たらず、OSM は疎"),
+      l3("OSM 宗教場所：佛教 2,481、印度教 348、伊斯蘭 96、基督宗教 88、其他 357，合計 3,370 處；放大後才顯示；官方寺院名冊（宗教部）未見，OSM 稀疏", "OSM places of worship: Buddhist 2,481, Hindu 348, Muslim 96, Christian 88, other and untagged 357, 3,370 in total; shown when zoomed in; the official pagoda register (Ministry of Cults and Religion) was not found and OSM is sparse", "OSM の宗教施設：仏教 2,481・ヒンドゥー教 348・イスラム教 96・キリスト教 88・その他 357、合計 3,370。拡大すると表示。公式の寺院名簿（宗教省）は見当たらず、OSM は疎"),
       OSM_NOTE,
     ],
     popupNotes: LOC_NOTES, sourceOrg: OSM, sourceUrl: OSM_URL,
@@ -1703,11 +1703,11 @@ const KH_SPECS_B: readonly KhLayerSpec[] = [
   {
     key: "khTelecomTowersOsm", file: "kh_telecom_towers_osm.pmtiles", sourceId: "kh-telecom-towers-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#ffa41b", count: 61,
     parts: [point("kh-telecom-towers-osm-circle", "towers", 4, constGetter("all"))],
-    cats: [idc("all", AMBER, "通訊塔、桅桿（man_made=tower／mast）", "Tower or mast (man_made=tower/mast)", "通信塔・マスト（man_made=tower／mast）")],
+    cats: [idc("all", AMBER, "通訊塔、桅桿", "Tower or mast", "通信塔・マスト")],
     title: { props: ["name"], fallback: l3("塔、桅桿", "Tower or mast", "塔・マスト") },
     fields: [ORIG("kind"), { prop: "height", label: l3("高度（原文）", "Height (original)", "高さ（原文）"), unit: "m" }, B_OP, ...DT_FIELDS],
     legendNotes: [
-      l3("OSM 塔與桅桿 61 處（桅桿 32、塔 29），只是站點代理；官方基地台名冊未見，三家業者涵蓋範圍（raster）授權未標，本輪未收；OSM 稀疏", "OSM man_made=tower/mast: 61 (masts 32, towers 29), a proxy for sites only; no official base-station register found, and the operators' coverage rasters have no stated licence and are not included this round; OSM is sparse", "OSM の man_made=tower／mast 61 件（マスト 32・塔 29）。局の代替にすぎない。公式の基地局名簿は見当たらず、事業者のカバレッジ（ラスター）は許諾未記載のため今回は未収録。OSM は疎"),
+      l3("OSM 塔與桅桿 61 處（桅桿 32、塔 29），只是站點代理；官方基地台名冊未見，三家業者涵蓋範圍（raster）授權未標，本輪未收；OSM 稀疏", "OSM towers and masts: 61 (masts 32, towers 29), a proxy for sites only; no official base-station register found, and the operators' coverage rasters have no stated licence and are not included this round; OSM is sparse", "OSM の塔・マスト 61 件（マスト 32・塔 29）。局の代替にすぎない。公式の基地局名簿は見当たらず、事業者のカバレッジ（ラスター）は許諾未記載のため今回は未収録。OSM は疎"),
       OSM_NOTE,
     ],
     popupNotes: LOC_NOTES, sourceOrg: OSM, sourceUrl: OSM_URL,
@@ -1721,7 +1721,7 @@ const KH_SPECS_B: readonly KhLayerSpec[] = [
     title: { props: ["name"], fallback: l3("旅宿、餐飲", "Lodging or eating place", "宿泊・飲食") },
     fields: [ORIG("kind"), { prop: "stars", label: l3("星級（OSM 標註）", "Stars (OSM tag)", "星の数（OSM タグ）"), kind: "num" }, ...DT_FIELDS],
     legendNotes: [
-      l3("OSM 旅宿與餐飲 8,423 處（餐廳 3,471、旅館 1,378、咖啡館 1,296、民宿 1,103、酒吧 438 等）；放大後顯示個別點，拉遠為密度熱區；電話、網站、營業時間不輸出", "OSM lodging and eating places: 8,423 (restaurants 3,471, hotels 1,378, cafes 1,296, guest houses 1,103, bars 438 and others); individual points from z8, a density heatmap when zoomed out; phone, website and opening hours not published", "OSM の宿泊・飲食 8,423 件（レストラン 3,471・ホテル 1,378・カフェ 1,296・ゲストハウス 1,103・バー 438 ほか）。z8 以上で個別点、縮小時は密度ヒートマップ。電話・サイト・営業時間は出力しない"),
+      l3("OSM 旅宿與餐飲 8,423 處（餐廳 3,471、旅館 1,378、咖啡館 1,296、民宿 1,103、酒吧 438 等）；放大後顯示個別點，拉遠為密度熱區；電話、網站、營業時間不輸出", "OSM lodging and eating places: 8,423 (restaurants 3,471, hotels 1,378, cafes 1,296, guest houses 1,103, bars 438 and others); individual points when zoomed in, a density heatmap when zoomed out; phone, website and opening hours not published", "OSM の宿泊・飲食 8,423 件（レストラン 3,471・ホテル 1,378・カフェ 1,296・ゲストハウス 1,103・バー 438 ほか）。拡大すると個別点、縮小時は密度ヒートマップ。電話・サイト・営業時間は出力しない"),
       l3("官方旅宿名冊（觀光部）未見；OSM 稀疏，旅宿與餐飲多集中在觀光區", "No official lodging register (Ministry of Tourism) found; OSM is sparse and mostly covers tourist areas", "公式の宿泊施設名簿（観光省）は見当たらない。OSM は疎で観光地に偏る"),
       OSM_NOTE,
     ],
@@ -1772,7 +1772,7 @@ const KH_SPECS_B: readonly KhLayerSpec[] = [
       ...DT_FIELDS,
     ],
     legendNotes: [
-      l3("OSM 橋梁與隧道路段 9,134 段（逐段，不是逐座橋）；涵洞 1,568、隧道與穿越通道 317、鐵路橋 76；官方橋梁名冊（MPWT）未見，這份 OSM 路段也是橋梁研究的代理資料，沒有官方檢測資料；放大後才顯示", "OSM bridge=* / tunnel=* segments: 9,134 (per segment, not per bridge); culverts 1,568, tunnels and passages 317, rail bridges 76; no official bridge register (MPWT) found and these OSM segments serve as a proxy with no official inspection data; shown from z6", "OSM の bridge=*／tunnel=* 区間 9,134 件（区間単位で橋 1 本ごとではない）。カルバート 1,568・トンネルと通路 317・鉄道橋 76。公式の橋梁名簿（MPWT）は見当たらず、OSM 区間は代替で公式の点検データはない。z6 以上で表示"),
+      l3("OSM 橋梁與隧道路段 9,134 段（逐段，不是逐座橋）；涵洞 1,568、隧道與穿越通道 317、鐵路橋 76；官方橋梁名冊（MPWT）未見，這份 OSM 路段也是橋梁研究的代理資料，沒有官方檢測資料；放大後才顯示", "OSM bridge=* / tunnel=* segments: 9,134 (per segment, not per bridge); culverts 1,568, tunnels and passages 317, rail bridges 76; no official bridge register (MPWT) found and these OSM segments serve as a proxy with no official inspection data; shown when zoomed in", "OSM の bridge=*／tunnel=* 区間 9,134 件（区間単位で橋 1 本ごとではない）。カルバート 1,568・トンネルと通路 317・鉄道橋 76。公式の橋梁名簿（MPWT）は見当たらず、OSM 区間は代替で公式の点検データはない。拡大すると表示"),
       OSM_NOTE,
     ],
     popupNotes: LOC_NOTES, sourceOrg: OSM, sourceUrl: OSM_URL,
@@ -1786,7 +1786,7 @@ const KH_SPECS_B: readonly KhLayerSpec[] = [
       ...DT_FIELDS,
     ],
     legendNotes: [
-      l3("ODC 電動車充電站 104 站（插頭類型：GB/T 與 CCS2 為主）；不輸出營運商聯絡欄", "ODC ev_station_2025 EV charging stations: 104 (plug types mostly GB/T and CCS2); operator contact columns not published", "ODC ev_station_2025 の EV 充電ステーション 104 か所（プラグは GB/T と CCS2 が中心）。事業者の連絡先の列は出力しない"),
+      l3("ODC 電動車充電站 104 站（插頭類型：GB/T 與 CCS2 為主）；不輸出營運商聯絡欄", "ODC 2025 EV charging stations: 104 (plug types mostly GB/T and CCS2); operator contact columns not published", "ODC 2025 年版の EV 充電ステーション 104 か所（プラグは GB/T と CCS2 が中心）。事業者の連絡先の列は出力しない"),
     ],
     popupNotes: LOC_NOTES, sourceOrg: `${ODC_ORG}（ev_station_2025）`, sourceUrl: "https://data.opendevelopmentcambodia.net/geoserver/ODCambodia/wfs?typeNames=ODCambodia:ev_station_2025",
     license: UNSTATED, fetchedAt: KH_FETCHED_AT, loading: loading("電動車充電站", "EV charging stations", "EV 充電ステーション"),
@@ -1838,7 +1838,7 @@ const KH_SPECS_B: readonly KhLayerSpec[] = [
     title: { props: ["name"], fallback: l3("鐵道路段", "Railway segment", "鉄道区間") },
     fields: [ORIG("railway"), { prop: "service", label: l3("用途（service，原文）", "Service (original)", "用途（service、原文）") }, B_OP, ...DT_FIELDS],
     legendNotes: [
-      l3("OSM 鐵路與廢線 237 段（營運中鐵路 231、廢線 6；其中調車場、側線等 69 段）；營運者標註為柬埔寨皇家鐵路公司（Royal Railway）", "OSM railway=rail and abandoned: 237 segments (rail 231, abandoned 6; 69 of them yard, siding and similar); operator tagged as Royal Railway", "OSM の railway=rail と廃線 237 区間（rail 231・廃線 6、うち操車場・側線など 69 区間）。運営者タグはカンボジア王立鉄道（Royal Railway）"),
+      l3("OSM 鐵路與廢線 237 段（營運中鐵路 231、廢線 6；其中調車場、側線等 69 段）；營運者標註為柬埔寨皇家鐵路公司（Royal Railway）", "OSM railways, active and abandoned: 237 segments (active 231, abandoned 6; 69 of them yard, siding and similar); operator tagged as Royal Railway", "OSM の鉄道と廃線 237 区間（現役 231・廃線 6、うち操車場・側線など 69 区間）。運営者タグはカンボジア王立鉄道（Royal Railway）"),
       OSM_NOTE,
     ],
     popupNotes: LOC_NOTES, sourceOrg: OSM, sourceUrl: OSM_URL,
@@ -1851,7 +1851,7 @@ const KH_SPECS_B: readonly KhLayerSpec[] = [
     title: { props: ["name"], fallback: l3("道路設施", "Road facility", "道路施設") },
     fields: [ORIG("kind"), ...DT_FIELDS],
     legendNotes: [
-      l3("OSM 紅綠燈 498、收費站 41、休息區 23、測速照相 3，合計 565 處；多在金邊與暹粒；官方道路設施名冊未見，OSM 稀疏；放大後才顯示", "OSM traffic signals 498, toll booths 41, rest areas 23, speed cameras 3: 565 in total; mostly in Phnom Penh and Siem Reap; no official road facility register found, OSM is sparse; shown from z7", "OSM の信号機 498・料金所 41・休憩エリア 23・速度カメラ 3、合計 565。プノンペンとシェムリアップに集中。公式の道路施設名簿は見当たらず、OSM は疎。z7 以上で表示"),
+      l3("OSM 紅綠燈 498、收費站 41、休息區 23、測速照相 3，合計 565 處；多在金邊與暹粒；官方道路設施名冊未見，OSM 稀疏；放大後才顯示", "OSM traffic signals 498, toll booths 41, rest areas 23, speed cameras 3: 565 in total; mostly in Phnom Penh and Siem Reap; no official road facility register found, OSM is sparse; shown when zoomed in", "OSM の信号機 498・料金所 41・休憩エリア 23・速度カメラ 3、合計 565。プノンペンとシェムリアップに集中。公式の道路施設名簿は見当たらず、OSM は疎。拡大すると表示"),
       OSM_NOTE,
     ],
     popupNotes: LOC_NOTES, sourceOrg: OSM, sourceUrl: OSM_URL,
@@ -1873,8 +1873,8 @@ const KH_SPECS_B: readonly KhLayerSpec[] = [
     title: { props: ["name", "ref"], fallback: l3("道路", "Road", "道路") },
     fields: [{ prop: "ref", label: l3("道路編號", "Road number", "道路番号"), kind: "code" }, ORIG("highway"), { prop: "surface", label: l3("路面（原文）", "Surface (original)", "路面（原文）") }, ...DT_FIELDS],
     legendNotes: [
-      l3("OSM highway 道路 148,094 段（住宅區街道 115,723、一般道路 18,557、三級 5,400、次要 2,846、主要 2,289、幹道 2,031、高速 194 等），只含高速到住宅區街道，不含服務道路、土路、步道；預設只開高速到次要，其餘在圖例勾選；地方道路放大後才顯示", "OSM highways: 148,094 segments (residential 115,723, unclassified 18,557, tertiary 5,400, secondary 2,846, primary 2,289, trunk 2,031, motorway 194 and others), motorway to residential only, no service roads, tracks or paths; only motorway to secondary are on by default, others via the legend; local roads from z9", "OSM の道路 148,094 区間（住宅街 115,723・unclassified 18,557・三級 5,400・二級 2,846・主要 2,289・幹線 2,031・高速 194 ほか）。高速から住宅街までで、サービス道路・未舗装路・歩道は含まない。既定は高速〜二級のみで、他は凡例で選択。地方道路は z9 以上"),
-      l3("官方道路 GIS 未取得（MPWT 逾時；ODC main_road_2022 為 2022 年 OSM 衍生而較舊）；國道分級依 OSM 的 highway 與 ref，不是官方分級", "No official road GIS obtained (MPWT timed out; ODC main_road_2022 is derived from OSM in 2022 and older); road classes follow OSM highway and ref tags, not the official classification", "公式の道路 GIS は未入手（MPWT はタイムアウト。ODC の main_road_2022 は 2022 年の OSM 由来で古い）。道路の区分は OSM の highway と ref による公式分類ではない"),
+      l3("OSM highway 道路 148,094 段（住宅區街道 115,723、一般道路 18,557、三級 5,400、次要 2,846、主要 2,289、幹道 2,031、高速 194 等），只含高速到住宅區街道，不含服務道路、土路、步道；預設只開高速到次要，其餘在圖例勾選；地方道路放大後才顯示", "OSM highways: 148,094 segments (residential 115,723, unclassified 18,557, tertiary 5,400, secondary 2,846, primary 2,289, trunk 2,031, motorway 194 and others), motorway to residential only, no service roads, tracks or paths; only motorway to secondary are on by default, others via the legend; local roads when zoomed in", "OSM の道路 148,094 区間（住宅街 115,723・unclassified 18,557・三級 5,400・二級 2,846・主要 2,289・幹線 2,031・高速 194 ほか）。高速から住宅街までで、サービス道路・未舗装路・歩道は含まない。既定は高速〜二級のみで、他は凡例で選択。地方道路は拡大すると表示"),
+      l3("官方道路 GIS 未取得（MPWT 逾時；ODC 的 2022 年主要道路圖由 2022 年 OSM 衍生而較舊）；國道分級依 OSM 的 highway 與 ref，不是官方分級", "No official road GIS obtained (MPWT timed out; ODC's 2022 main-road map is derived from 2022 OSM and is older); road classes follow OSM highway and ref tags, not the official classification", "公式の道路 GIS は未入手（MPWT はタイムアウト。ODC の 2022 年主要道路図は 2022 年の OSM 由来で古い）。道路の区分は OSM の highway と ref による公式分類ではない"),
       OSM_NOTE,
     ],
     popupNotes: LOC_NOTES, sourceOrg: OSM, sourceUrl: OSM_URL,
@@ -1893,7 +1893,7 @@ const KH_SPECS_B: readonly KhLayerSpec[] = [
     title: { props: ["name"], fallback: l3("車站、碼頭", "Station or terminal", "駅・ターミナル") },
     fields: [ORIG("kind"), B_OP, ...DT_FIELDS],
     legendNotes: [
-      l3("OSM 鐵道站 19、公車站牌 490、客運站 214、渡輪碼頭 208（另有 1 筆誤標餐廳的公車站資料不畫），合計 932 處；公車站牌與渡輪碼頭放大後才顯示；官方站點 GIS 未見（MPWT 逾時），金邊公車路線圖只有 PDF、沒有座標", "OSM railway stations 19, bus stops 490, bus stations 214, ferry terminals 208 (1 more record tagged as a restaurant in the bus layer is not drawn), 932 in total; bus stops from z7, ferry terminals from z6; no official station GIS found (MPWT timed out) and the Phnom Penh bus route map is PDF-only without coordinates", "OSM の鉄道駅 19・バス停 490・バスターミナル 214・フェリーターミナル 208（バス層でレストランと誤記された 1 件は描画しない）、合計 932。バス停は z7 以上、フェリーは z6 以上で表示。公式の駅・停留所 GIS は見当たらず（MPWT はタイムアウト）、プノンペンのバス路線図は PDF のみで座標なし"),
+      l3("OSM 鐵道站 19、公車站牌 490、客運站 214、渡輪碼頭 208（另有 1 筆誤標餐廳的公車站資料不畫），合計 932 處；公車站牌與渡輪碼頭放大後才顯示；官方站點 GIS 未見（MPWT 逾時），金邊公車路線圖只有 PDF、沒有座標", "OSM railway stations 19, bus stops 490, bus stations 214, ferry terminals 208 (1 more record tagged as a restaurant in the bus layer is not drawn), 932 in total; bus stops and ferry terminals appear when zoomed in; no official station GIS found (MPWT timed out) and the Phnom Penh bus route map is PDF-only without coordinates", "OSM の鉄道駅 19・バス停 490・バスターミナル 214・フェリーターミナル 208（バス層でレストランと誤記された 1 件は描画しない）、合計 932。バス停とフェリー乗り場は拡大すると表示。公式の駅・停留所 GIS は見当たらず（MPWT はタイムアウト）、プノンペンのバス路線図は PDF のみで座標なし"),
       OSM_NOTE,
     ],
     popupNotes: LOC_NOTES, sourceOrg: OSM, sourceUrl: OSM_URL,
@@ -1940,7 +1940,7 @@ const KH_SPECS_B: readonly KhLayerSpec[] = [
     title: { props: ["name"], fallback: l3("水系", "Waterway or water body", "水系") },
     fields: [ORIG("waterway"), { prop: "water", label: l3("水體類型（原文）", "Water type (original)", "水域種別（原文）") }, ...DT_FIELDS],
     legendNotes: [
-      l3("OSM 水系 25,946 筆：河、溪、運河等水道 10,142 段與 水體 15,804 面（池塘 4,309、水庫與蓄水池 791、湖 197 等；9,796 面未標類型）；水體 放大後才填色、拉遠只畫外框，溪與運河也要放大後才顯示；排水溝（ditch、drain）排除", "OSM hydrography: 25,946 features, 10,142 waterway segments (river, stream, canal) and 15,804 natural=water polygons (ponds 4,309, reservoirs and basins 791, lakes 197; 9,796 untyped); water bodies filled from z8 with outline only at z6–7, streams and canals from z8; ditches and drains excluded", "OSM の水系 25,946 件：河川・小川・運河などの水路 10,142 区間と natural=water の水域 15,804 面（池 4,309・貯水池と水槽 791・湖 197、種別なし 9,796）。水域は z8 以上で塗り、z6〜7 は輪郭のみ、小川と運河は z8 以上。排水路（ditch、drain）は除外"),
+      l3("OSM 水系 25,946 筆：河、溪、運河等水道 10,142 段與 水體 15,804 面（池塘 4,309、水庫與蓄水池 791、湖 197 等；9,796 面未標類型）；水體 放大後才填色、拉遠只畫外框，溪與運河也要放大後才顯示；排水溝（ditch、drain）排除", "OSM hydrography: 25,946 features, 10,142 waterway segments (river, stream, canal) and 15,804 water-body polygons (ponds 4,309, reservoirs and basins 791, lakes 197; 9,796 untyped); water bodies are filled when zoomed in with outline only when zoomed out, and streams and canals appear when zoomed in; ditches and drains excluded", "OSM の水系 25,946 件：河川・小川・運河などの水路 10,142 区間と水域 15,804 面（池 4,309・貯水池と水槽 791・湖 197、種別なし 9,796）。水域は拡大すると塗り、引くと輪郭のみ、小川と運河は拡大すると表示。排水路（ditch、drain）は除外"),
       OSM_NOTE,
     ],
     popupNotes: LOC_NOTES, sourceOrg: OSM, sourceUrl: OSM_URL,
@@ -2001,7 +2001,7 @@ const KH_SPECS_B: readonly KhLayerSpec[] = [
       ...DT_FIELDS,
     ],
     legendNotes: [
-      l3("NOAA ISD 柬埔寨氣象站 23 站（isd-history 2026-12 下載）；是站表，沒有觀測值，紀錄起訖日見點選資訊", "NOAA ISD stations for Cambodia (CTRY=CB): 23 (isd-history downloaded 2026-12); a station list without observations, record start and end dates are in the popup", "NOAA ISD のカンボジア（CTRY=CB）観測所 23 か所（isd-history を 2026-12 に取得）。観測所の一覧で観測値はなく、記録の開始・終了日はポップアップに表示"),
+      l3("NOAA ISD 柬埔寨氣象站 23 站（isd-history 2026-12 下載）；是站表，沒有觀測值，紀錄起訖日見點選資訊", "NOAA ISD stations for Cambodia: 23 (isd-history downloaded 2026-12); a station list without observations, record start and end dates are in the popup", "NOAA ISD のカンボジア観測所 23 か所（isd-history を 2026-12 に取得）。観測所の一覧で観測値はなく、記録の開始・終了日はポップアップに表示"),
     ],
     popupNotes: LOC_NOTES, sourceOrg: "NOAA National Centers for Environmental Information — Integrated Surface Database 站表", sourceUrl: "https://www.ncei.noaa.gov/pub/data/noaa/isd-history.csv",
     license: l3("公有領域（NOAA）", "Public domain (NOAA)", "パブリックドメイン（NOAA）"), fetchedAt: KH_FETCHED_AT, loading: loading("氣象站", "weather stations", "気象観測所"),
