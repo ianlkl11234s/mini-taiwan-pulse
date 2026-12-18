@@ -658,7 +658,7 @@ describe("countries", () => {
 
   it("印尼矩形不與其他國家矩形重疊（只可共用邊）", () => {
     const id = COUNTRIES.find((c) => c.code === "ID")!.bboxes;
-    // 新加坡（2026-12-18）南緣框到 1.115°N，與印尼框（北界 1.15°N）有 0.035° 帶狀重疊；判國取清單第一個命中，這條帶判印尼（此帶沒有新加坡資料點），故新加坡不在此檢查
+    // 新加坡（2026-12-18）南緣框到 1.115°N，與印尼框（北界 1.15°N）有 0.035° 帶狀重疊；SG 排在 ID 之前（2026-12-18 判國重排），這條帶判新加坡（帶內是新加坡海峽水面，Batam、Bintan 仍判印尼，見「不屬於新加坡」測試），故新加坡不在此檢查
     // 東帝汶（TL）例外：印尼西帝汶的矩形整片罩住 Oecusse 飛地與東帝汶西部，兩國矩形必然重疊；判國依順序第一個命中就算，所以 TL 排在 ID 之前（下一個測試守住順序）
     // 馬來西亞（判國順序在前，重疊處先判 MY）與印尼框在邊界沿線有極小重疊（約 1–10 km 的海峽與邊界帶），不列入此檢查
     for (const other of COUNTRIES.filter((c) => c.code !== "ID" && c.code !== "SG" && c.code !== "TL" && c.code !== "MY")) {
@@ -674,6 +674,14 @@ describe("countries", () => {
     const codes = COUNTRIES.map((c) => c.code);
     expect(codes.indexOf("TL")).toBeGreaterThanOrEqual(0);
     expect(codes.indexOf("TL")).toBeLessThan(codes.indexOf("ID"));
+  });
+
+  it("新加坡、汶萊排在馬來西亞之前（MY 框蓋到新加坡東北角與汶萊邊緣，判國先中 SG／BN）", () => {
+    const codes = COUNTRIES.map((c) => c.code);
+    expect(codes.indexOf("SG")).toBeGreaterThanOrEqual(0);
+    expect(codes.indexOf("BN")).toBeGreaterThanOrEqual(0);
+    expect(codes.indexOf("SG")).toBeLessThan(codes.indexOf("MY"));
+    expect(codes.indexOf("BN")).toBeLessThan(codes.indexOf("MY"));
   });
 
   it("印尼有三個時區", () => {
