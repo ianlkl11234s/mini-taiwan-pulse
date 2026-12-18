@@ -14121,6 +14121,20 @@
   ]
  },
  {
+  "key": "statsCommercialKwhCounty",
+  "country": "TW",
+  "datasets": [
+   "taipower_township_tariff_kwh"
+  ]
+ },
+ {
+  "key": "statsCommercialKwhTownship",
+  "country": "TW",
+  "datasets": [
+   "taipower_township_tariff_kwh"
+  ]
+ },
+ {
   "key": "statsCompanyDissolvedCounty",
   "country": "TW",
   "datasets": [
@@ -15138,6 +15152,20 @@
   ]
  },
  {
+  "key": "statsContractCapacityCounty",
+  "country": "TW",
+  "datasets": [
+   "taipower_township_tariff_kwh"
+  ]
+ },
+ {
+  "key": "statsContractCapacityTownship",
+  "country": "TW",
+  "datasets": [
+   "taipower_township_tariff_kwh"
+  ]
+ },
+ {
   "key": "statsCountyOdInMigration",
   "country": "TW",
   "datasets": [
@@ -15670,6 +15698,13 @@
   ]
  },
  {
+  "key": "statsDemographicsCountyIlliteracyRate",
+  "country": "TW",
+  "datasets": [
+   "education_attainment"
+  ]
+ },
+ {
   "key": "statsDemographicsCountyInMigration",
   "country": "TW",
   "datasets": [
@@ -15866,6 +15901,27 @@
   ]
  },
  {
+  "key": "statsDemographicsCountyTertiaryGenderGap",
+  "country": "TW",
+  "datasets": [
+   "education_attainment"
+  ]
+ },
+ {
+  "key": "statsDemographicsCountyTertiaryShare",
+  "country": "TW",
+  "datasets": [
+   "education_attainment"
+  ]
+ },
+ {
+  "key": "statsDemographicsCountyTertiaryShareByAge",
+  "country": "TW",
+  "datasets": [
+   "education_attainment"
+  ]
+ },
+ {
   "key": "statsDemographicsTownshipAgingIndex",
   "country": "TW",
   "datasets": [
@@ -16010,6 +16066,13 @@
   "country": "TW",
   "datasets": [
    "household_registration_population"
+  ]
+ },
+ {
+  "key": "statsDemographicsTownshipIlliteracyRate",
+  "country": "TW",
+  "datasets": [
+   "education_attainment"
   ]
  },
  {
@@ -16202,6 +16265,13 @@
   ]
  },
  {
+  "key": "statsDemographicsTownshipTertiaryShare",
+  "country": "TW",
+  "datasets": [
+   "education_attainment"
+  ]
+ },
+ {
   "key": "statsDemographicsVillageAgingIndex",
   "country": "TW",
   "datasets": [
@@ -16234,6 +16304,13 @@
   "country": "TW",
   "datasets": [
    "household_registration_population"
+  ]
+ },
+ {
+  "key": "statsDemographicsVillageIlliteracyRate",
+  "country": "TW",
+  "datasets": [
+   "education_attainment"
   ]
  },
  {
@@ -16339,6 +16416,13 @@
   "country": "TW",
   "datasets": [
    "population_age_structure"
+  ]
+ },
+ {
+  "key": "statsDemographicsVillageTertiaryShare",
+  "country": "TW",
+  "datasets": [
+   "education_attainment"
   ]
  },
  {
@@ -16612,6 +16696,48 @@
   "country": "TW",
   "datasets": [
    "einvoice_b2c_county"
+  ]
+ },
+ {
+  "key": "statsElecAgriKwhCounty",
+  "country": "TW",
+  "datasets": [
+   "taipower_sector_electricity_county_monthly"
+  ]
+ },
+ {
+  "key": "statsElecGovShareCounty",
+  "country": "TW",
+  "datasets": [
+   "taipower_sector_share_county_annual"
+  ]
+ },
+ {
+  "key": "statsElecIndustryKwhCounty",
+  "country": "TW",
+  "datasets": [
+   "taipower_sector_electricity_county_monthly"
+  ]
+ },
+ {
+  "key": "statsElecSectorShareCounty",
+  "country": "TW",
+  "datasets": [
+   "taipower_sector_electricity_county_monthly"
+  ]
+ },
+ {
+  "key": "statsElecServicesKwhCounty",
+  "country": "TW",
+  "datasets": [
+   "taipower_sector_electricity_county_monthly"
+  ]
+ },
+ {
+  "key": "statsElecVillageNonbusinessKwh",
+  "country": "TW",
+  "datasets": [
+   "taipower_village_nonbusiness_kwh"
   ]
  },
  {
@@ -17116,6 +17242,20 @@
   "country": "TW",
   "datasets": [
    "environment_ratios_county"
+  ]
+ },
+ {
+  "key": "statsEvTariffKwhCounty",
+  "country": "TW",
+  "datasets": [
+   "taipower_township_tariff_kwh"
+  ]
+ },
+ {
+  "key": "statsEvTariffKwhTownship",
+  "country": "TW",
+  "datasets": [
+   "taipower_township_tariff_kwh"
   ]
  },
  {
@@ -19125,6 +19265,20 @@
   "country": "TW",
   "datasets": [
    "land_use_township_statistics"
+  ]
+ },
+ {
+  "key": "statsPowerUseKwhCounty",
+  "country": "TW",
+  "datasets": [
+   "taipower_township_tariff_kwh"
+  ]
+ },
+ {
+  "key": "statsPowerUseKwhTownship",
+  "country": "TW",
+  "datasets": [
+   "taipower_township_tariff_kwh"
   ]
  },
  {

@@ -315,5 +315,9 @@
   "enum.statVariant.村里": "村・里（最小行政区）",
   "enum.statVariant.每人面積": "住民1人あたり",
   "enum.statVariant.每千人": "人口千人あたり",
-  "enum.statVariant.執照數": "免許数"
+  "enum.statVariant.執照數": "免許数",
+  "enum.statVariant.服務業・用電度數": "サービス業：販売電力量",
+  "enum.statVariant.工業・用電度數": "工業：販売電力量",
+  "enum.statVariant.農林漁牧・用電度數": "農林水産・畜産：販売電力量",
+  "enum.statVariant.各部門占比（%）": "部門別構成比（%）"
 }

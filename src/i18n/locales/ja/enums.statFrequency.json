@@ -64,5 +64,8 @@
   "enum.statFrequency.93 個已交付期別": "提供済み93期間",
   "enum.statFrequency.177 個已交付期別": "177 期分を提供",
   "enum.statFrequency.20 個已交付期別": "20 期分を提供済み",
-  "enum.statFrequency.22 個已交付期別": "提供済み22期間"
+  "enum.statFrequency.22 個已交付期別": "提供済み22期間",
+  "enum.statFrequency.131 個已交付期別": "131 期分を提供",
+  "enum.statFrequency.29 個已交付期別": "29 期分を提供",
+  "enum.statFrequency.13 個已交付期別": "13 期分を提供"
 }

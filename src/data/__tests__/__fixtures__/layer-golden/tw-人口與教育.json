@@ -1,5 +1,5 @@
 {
-  "count": 175,
+  "count": 183,
   "gisLayers": {},
   "overlays": {},
   "params": {
@@ -2225,6 +2225,45 @@
         "valueText": "0.55"
       }
     ],
+    "statsDemographicsCountyIlliteracyRate": [
+      {
+        "label": "地理層級／口徑",
+        "options": [
+          {
+            "label": "縣市",
+            "value": "statsDemographicsCountyIlliteracyRate"
+          },
+          {
+            "label": "鄉鎮",
+            "value": "statsDemographicsTownshipIlliteracyRate"
+          },
+          {
+            "label": "村里",
+            "value": "statsDemographicsVillageIlliteracyRate"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsDemographicsCountyIlliteracyRate"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
     "statsDemographicsCountyInMigration": [
       {
         "label": "指標／地理層級",
@@ -3895,6 +3934,83 @@
         "valueText": "0.55"
       }
     ],
+    "statsDemographicsCountyTertiaryGenderGap": [
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsDemographicsCountyTertiaryShare": [
+      {
+        "label": "地理層級／口徑",
+        "options": [
+          {
+            "label": "縣市",
+            "value": "statsDemographicsCountyTertiaryShare"
+          },
+          {
+            "label": "鄉鎮",
+            "value": "statsDemographicsTownshipTertiaryShare"
+          },
+          {
+            "label": "村里",
+            "value": "statsDemographicsVillageTertiaryShare"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsDemographicsCountyTertiaryShare"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsDemographicsCountyTertiaryShareByAge": [
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
     "statsDemographicsTownshipAgingIndex": [
       {
         "label": "指標／地理層級",
@@ -5375,6 +5491,45 @@
         "status": "ready",
         "type": "linkedSelect",
         "value": "statsDemographicsTownshipHouseholdSize"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsDemographicsTownshipIlliteracyRate": [
+      {
+        "label": "地理層級／口徑",
+        "options": [
+          {
+            "label": "縣市",
+            "value": "statsDemographicsCountyIlliteracyRate"
+          },
+          {
+            "label": "鄉鎮",
+            "value": "statsDemographicsTownshipIlliteracyRate"
+          },
+          {
+            "label": "村里",
+            "value": "statsDemographicsVillageIlliteracyRate"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsDemographicsTownshipIlliteracyRate"
       },
       {
         "label": "資料期別",
@@ -7074,6 +7229,45 @@
         "valueText": "0.55"
       }
     ],
+    "statsDemographicsTownshipTertiaryShare": [
+      {
+        "label": "地理層級／口徑",
+        "options": [
+          {
+            "label": "縣市",
+            "value": "statsDemographicsCountyTertiaryShare"
+          },
+          {
+            "label": "鄉鎮",
+            "value": "statsDemographicsTownshipTertiaryShare"
+          },
+          {
+            "label": "村里",
+            "value": "statsDemographicsVillageTertiaryShare"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsDemographicsTownshipTertiaryShare"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
     "statsDemographicsVillageAgingIndex": [
       {
         "label": "指標／地理層級",
@@ -7377,6 +7571,45 @@
         "status": "ready",
         "type": "linkedSelect",
         "value": "statsDemographicsVillageHouseholdSize"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsDemographicsVillageIlliteracyRate": [
+      {
+        "label": "地理層級／口徑",
+        "options": [
+          {
+            "label": "縣市",
+            "value": "statsDemographicsCountyIlliteracyRate"
+          },
+          {
+            "label": "鄉鎮",
+            "value": "statsDemographicsTownshipIlliteracyRate"
+          },
+          {
+            "label": "村里",
+            "value": "statsDemographicsVillageIlliteracyRate"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsDemographicsVillageIlliteracyRate"
       },
       {
         "label": "資料期別",
@@ -8347,6 +8580,45 @@
         "status": "ready",
         "type": "linkedSelect",
         "value": "statsDemographicsVillageShareAge65Plus"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsDemographicsVillageTertiaryShare": [
+      {
+        "label": "地理層級／口徑",
+        "options": [
+          {
+            "label": "縣市",
+            "value": "statsDemographicsCountyTertiaryShare"
+          },
+          {
+            "label": "鄉鎮",
+            "value": "statsDemographicsTownshipTertiaryShare"
+          },
+          {
+            "label": "村里",
+            "value": "statsDemographicsVillageTertiaryShare"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsDemographicsVillageTertiaryShare"
       },
       {
         "label": "資料期別",
