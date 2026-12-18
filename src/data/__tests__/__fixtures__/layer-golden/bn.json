@@ -355,23 +355,23 @@
         "label": "類別",
         "options": [
           {
-            "label": "國界（z2 起）",
+            "label": "國界",
             "value": "country"
           },
           {
-            "label": "Daerah 縣界（4，z3 起）",
+            "label": "Daerah 縣界（4）",
             "value": "daerah"
           },
           {
-            "label": "Mukim 界（39，z4 起）",
+            "label": "Mukim 界（39）",
             "value": "mukim"
           },
           {
-            "label": "Kampung 村界（491，z8 起）",
+            "label": "Kampung 村界（491）",
             "value": "kampung"
           },
           {
-            "label": "市政區（4，虛線，z8 起）",
+            "label": "市政區（4，虛線）",
             "value": "municipal"
           }
         ],
@@ -532,7 +532,7 @@
         "label": "類別",
         "options": [
           {
-            "label": "建物外框（z11 起）",
+            "label": "建物外框",
             "value": "all"
           }
         ],
@@ -589,7 +589,7 @@
         "label": "類別",
         "options": [
           {
-            "label": "地籍地塊外框（z12 起）",
+            "label": "地籍地塊外框",
             "value": "all"
           }
         ],
@@ -807,7 +807,7 @@
             "value": "other"
           },
           {
-            "label": "都市結構面（22，虛線，z6 起）",
+            "label": "都市結構面（22，虛線）",
             "value": "structure"
           }
         ],
@@ -1342,7 +1342,7 @@
             "value": "water"
           },
           {
-            "label": "河溪（線，z9 起）",
+            "label": "河溪（線）",
             "value": "stream"
           }
         ],
@@ -2272,7 +2272,7 @@
             "value": "stay"
           },
           {
-            "label": "景點標記（tourism=attraction）",
+            "label": "景點標記",
             "value": "other_brand"
           }
         ],
@@ -2357,7 +2357,7 @@
         "label": "類別",
         "options": [
           {
-            "label": "農路、林道（highway=track）",
+            "label": "農路、林道",
             "value": "track"
           },
           {
