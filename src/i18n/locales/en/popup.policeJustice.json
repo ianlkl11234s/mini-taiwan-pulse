@@ -111,5 +111,6 @@
   "popup.policeJustice.taichungA3Vehicle": "Vehicle",
   "popup.policeJustice.taichungA3HitRun": "Hit and run",
   "popup.policeJustice.taichungA3Undecoded": "{code} (not decoded)",
-  "popup.policeJustice.taichungA3Note": "Period {period}; A3 = property damage only, no casualties; many fields are blank and hidden when empty. Decoded values are shown in Chinese as in the official code table"
+  "popup.policeJustice.taichungA3Note": "Period {period}; A3 = property damage only, no casualties; many fields are blank and hidden when empty. Decoded values are shown in Chinese as in the official code table",
+  "popup.policeJustice.accidentLocationNote": "Some crash locations are approximate positions recorded by police and may differ from the actual spot"
 }

@@ -40,6 +40,9 @@ function TrafficAccidentsPanel({ props, period, source }: Props & { period: stri
     <div style={{ fontSize: FONT_SIZE.xs, color: t.textDim, marginTop: 6, lineHeight: 1.4 }}>
       {tr("popup.policeJustice.accidentNote", { period })}
     </div>
+    <div style={{ fontSize: FONT_SIZE.xs, color: t.textDim, marginTop: 4, lineHeight: 1.4 }}>
+      {tr("popup.policeJustice.accidentLocationNote")}
+    </div>
     <SourceFooter props={source} />
   </>;
 }

@@ -3,7 +3,7 @@ import { useLocale } from "../../state/localeStore";
 import { LAYER_MANIFEST } from "../../data/layerManifest";
 import { enumLabel } from "../../i18n/dataText";
 import { localizeLayerName } from "../../i18n/layerText";
-import { LegendNote, LegendRow, LegendTitle, SwatchDot, SwatchLine } from "./legendKit";
+import { LegendNote, LegendNotesDisclosure, LegendRow, LegendTitle, SwatchDot, SwatchLine } from "./legendKit";
 import { DenseHeatmapLegendRow } from "./legendShared";
 import {
   DISASTER_RESOURCE_HOLDER_OPTIONS, FIRING_AGENCY_OPTIONS, NUCLEAR_EPZ_KIND_OPTIONS, TRAFFIC_ACCIDENT_CLASS_OPTIONS,
@@ -29,6 +29,9 @@ export function TrafficAccidents2025Legend() {
       {i18n.t("legend.civic.trafficAccidents2025Period", { period: TRAFFIC_ACCIDENT_PERIOD })}<br />
       {i18n.t("legend.civic.trafficAccidents2025Note")}
     </LegendNote>
+    <LegendNotesDisclosure resetKey="trafficAccidents2025">
+      <LegendNote>{i18n.t("legend.civic.trafficAccidentsLocationNote")}</LegendNote>
+    </LegendNotesDisclosure>
   </div>;
 }
 
@@ -42,6 +45,9 @@ export function TrafficAccidents2026Legend() {
       {i18n.t("legend.civic.trafficAccidents2026Period", { period: TRAFFIC_ACCIDENT_2026_PERIOD })}<br />
       {i18n.t("legend.civic.trafficAccidents2026Note")}
     </LegendNote>
+    <LegendNotesDisclosure resetKey="trafficAccidents2026">
+      <LegendNote>{i18n.t("legend.civic.trafficAccidentsLocationNote")}</LegendNote>
+    </LegendNotesDisclosure>
   </div>;
 }
 

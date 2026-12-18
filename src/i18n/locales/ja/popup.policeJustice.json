@@ -111,5 +111,6 @@
   "popup.policeJustice.taichungA3Vehicle": "当事者の車種",
   "popup.policeJustice.taichungA3HitRun": "ひき逃げ",
   "popup.policeJustice.taichungA3Undecoded": "{code}（未解読）",
-  "popup.policeJustice.taichungA3Note": "データ期間 {period}；A3 は物損のみで死傷なし。未記入の項目が多く、空欄は表示しません。コード解読後の値は公式コード表どおり中国語で表示"
+  "popup.policeJustice.taichungA3Note": "データ期間 {period}；A3 は物損のみで死傷なし。未記入の項目が多く、空欄は表示しません。コード解読後の値は公式コード表どおり中国語で表示",
+  "popup.policeJustice.accidentLocationNote": "一部の事故位置は警察が登録した概略位置で、実際の地点と異なる場合があります"
 }
