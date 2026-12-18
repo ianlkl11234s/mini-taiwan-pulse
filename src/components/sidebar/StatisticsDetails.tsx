@@ -256,7 +256,7 @@ export function StatisticsLegendView({ layerKey, storeKey = layerKey, part }: { 
   const atlasBinaryRows = atlas ? atlasBinaryLegendRows(atlas, recipe.colors)?.map(row => ({ ...row, label: statisticsLegendNote(row.label, i18n) })) ?? null : null;
   // 類別型（最高黨）：每類一列、用類別名（不顯示門檻區間與「淺 → 深」）。
   const atlasCategoryLegend = atlas ? atlasCategoryLegendRows(atlas)?.map(row => ({ color: row.color, label: statisticsLegendNote(row.label, i18n) })) ?? null : null;
-  const binaryRows = (environment ? environmentLegendRows(environment, recipe.colors) : null) ?? atlasBinaryRows ?? atlasCategoryLegend;
+  const binaryRows = (environment ? environmentLegendRows(environment, recipe.colors)?.map(row => ({ ...row, label: statisticsLegendNote(row.label, i18n) })) : null) ?? atlasBinaryRows ?? atlasCategoryLegend;
   // 呈現方式＝比例圓：色階列換成三圓套疊；點密度：換成「一點＝N」（圖例只負責顯示，切換在圖層控制區）；缺值斜線等狀態列照舊
   const presentation = statisticsPresentationMode(layerKey);
   const circle = presentation === 'circle';
@@ -293,12 +293,12 @@ export function StatisticsLegendView({ layerKey, storeKey = layerKey, part }: { 
     {!sized && scaleNote && <span>{scaleNote}</span>}
     {rows}
     </>}
-    {addiction?.level === 'prosecutor_district' && <span>{PROSECUTOR_DISTRICT_LEGEND_NOTE}</span>}
-    {addiction?.legend.zero_note && <span>{addiction.legend.zero_note}</span>}
-    {addiction && addictionStatusLegendRows(addiction).map(({ kind, hatch, label }) => <LegendRow key={kind} swatch={<SwatchHatch kind={hatch} />}>{label}</LegendRow>)}
-    {landslide?.legend.zero_note && <span>{landslide.legend.zero_note}</span>}
-    {landslide?.legend.display_note && <span>{landslide.legend.display_note}</span>}
-    {landslide?.status_labels.missing && <LegendRow swatch={<SwatchHatch kind="missing" />}>{tr('statistics.legend.hatchLabel', { label: landslide.status_labels.missing })}</LegendRow>}
+    {addiction?.level === 'prosecutor_district' && <span>{statisticsLegendNote(PROSECUTOR_DISTRICT_LEGEND_NOTE, i18n)}</span>}
+    {addiction?.legend.zero_note && <span>{statisticsLegendNote(addiction.legend.zero_note, i18n)}</span>}
+    {addiction && addictionStatusLegendRows(addiction).map(({ kind, hatch, label }) => <LegendRow key={kind} swatch={<SwatchHatch kind={hatch} />}>{statisticsLegendNote(label, i18n)}</LegendRow>)}
+    {landslide?.legend.zero_note && <span>{statisticsLegendNote(landslide.legend.zero_note, i18n)}</span>}
+    {landslide?.legend.display_note && <span>{statisticsLegendNote(landslide.legend.display_note, i18n)}</span>}
+    {landslide?.status_labels.missing && <LegendRow swatch={<SwatchHatch kind="missing" />}>{tr('statistics.legend.hatchLabel', { label: statisticsLegendNote(landslide.status_labels.missing, i18n) })}</LegendRow>}
     {atlas?.legend.zero_note && <span>{statisticsLegendNote(atlas.legend.zero_note, i18n)}</span>}
     {atlas?.legend.display_note && <span>{statisticsLegendNote(atlas.legend.display_note, i18n)}</span>}
     {atlas?.legend.notes?.map((note) => <span key={note}>{statisticsLegendNote(note, i18n)}</span>)}

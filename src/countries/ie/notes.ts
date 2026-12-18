@@ -5,8 +5,8 @@ import type { SourceText } from "../../data/layerSourceInfo";
 
 export const IE_PACK_NOTES = {
   ieCareHomes: [{ "zh-TW": "名冊 2026-11-08 下載", en: "Register downloaded 2026-11-08", ja: "名簿 2026-11-08 取得" }],
-  ieCoillteForestRoads: ["Coillte Teoranta — Forest Road Dataset; Recreation Trails（Coillte 使用條款：僅限研究或私人學習、不得轉供他人或用於其他網站（站主限定））"],
-  ieCoillteRecreation: ["Coillte Teoranta — Recreation Information; Forest Entrances（Coillte 使用條款：僅限研究或私人學習、不得轉供他人或用於其他網站（站主限定））"],
+  ieCoillteForestRoads: [{ "zh-TW": "Coillte Teoranta — Forest Road Dataset; Recreation Trails（Coillte 使用條款：僅限研究或私人學習、不得轉供他人或用於其他網站（站主限定））", en: "Coillte Teoranta — Forest Road Dataset; Recreation Trails (Coillte terms of use: research or private study only; may not be passed on or used on other websites (owner-only))", ja: "Coillte Teoranta — Forest Road Dataset; Recreation Trails（Coillte 利用規約：研究または私的学習に限る、第三者への提供や他サイトでの利用は不可（サイト管理者限定））" }],
+  ieCoillteRecreation: [{ "zh-TW": "Coillte Teoranta — Recreation Information; Forest Entrances（Coillte 使用條款：僅限研究或私人學習、不得轉供他人或用於其他網站（站主限定））", en: "Coillte Teoranta — Recreation Information; Forest Entrances (Coillte terms of use: research or private study only; may not be passed on or used on other websites (owner-only))", ja: "Coillte Teoranta — Recreation Information; Forest Entrances（Coillte 利用規約：研究または私的学習に限る、第三者への提供や他サイトでの利用は不可（サイト管理者限定））" }],
   ieEvCharging: [{ "zh-TW": "2024-12 快照", en: "December 2024 snapshot", ja: "2024年12月時点" }],
   ieFuelStations: [{ "zh-TW": "Geofabrik 2026-11-05 快照", en: "Geofabrik snapshot 2026-11-05", ja: "Geofabrik 2026-11-05 時点" }],
   ieHealthFacilities: [{ "zh-TW": "Geofabrik 2026-11-05 快照", en: "Geofabrik snapshot 2026-11-05", ja: "Geofabrik 2026-11-05 時点" }],

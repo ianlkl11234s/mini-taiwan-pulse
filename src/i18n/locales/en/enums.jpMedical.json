@@ -9,5 +9,6 @@
   "enum.jpMedicalCareGroup.jpCareDayServices": "Day services",
   "enum.jpMedicalCareGroup.jpCareResidential": "Residential / short-stay",
   "enum.jpMedicalCareGroup.jpCareCombined": "Combined services",
-  "enum.jpMedicalCareGroup.jpCareEquipment": "Welfare equipment"
+  "enum.jpMedicalCareGroup.jpCareEquipment": "Welfare equipment",
+  "enum.jpMedicalStatus.loading": "Loading data catalog…"
 }

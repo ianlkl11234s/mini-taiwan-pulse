@@ -373,7 +373,7 @@ const NUCLEAR_CATS: readonly PhCat[] = [
 ];
 const CN_NUCLEAR_OUTPUT_BANDS: PhSizeBands = {
   prop: "output_mw", title: l3("發電容量（OSM，MW）", "Capacity (OSM, MW)", "出力（OSM、MW）"),
-  bands: [{ min: 0, radius: 4.5, label: "未標示或 <1,000" }, { min: 1000, radius: 6.5, label: "1,000–4,000" }, { min: 4000, radius: 9, label: "≥4,000" }],
+  bands: [{ min: 0, radius: 4.5, label: l3("未標示或 <1,000", "Not stated or <1,000", "記載なしまたは <1,000") }, { min: 1000, radius: 6.5, label: "1,000–4,000" }, { min: 4000, radius: 9, label: "≥4,000" }],
 };
 
 /** 第 2–5 波向量層（12 層；地形、養殖、土壤是 raster，見 CN_RASTER_SPECS）。 */
