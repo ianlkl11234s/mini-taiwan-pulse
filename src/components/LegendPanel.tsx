@@ -64,10 +64,11 @@ import { Fire119LiveLegend, PbsRoadEventsLiveLegend } from "./legend/liveInciden
 import { DengueClustersLegend, NavNoticesLegend, TideSwellAlertsLegend } from "./legend/twLiveLegends";
 import { RoadExcavationLegend } from "./legend/roadExcavationLegends";
 import { AgriCompanyLegend, AgriPOILegend, CommonRegistrationAddressesLegend, CompanyAgeStructureLegend, CompanyCapitalGridLegend, CompanyIndustryDistributionLegend, CompanyPointsLegend, CropSuitabilityLegend, FactoryLocationsLegend, ForestryLegend, IndustrialDensityGridLegend, IndustrialParkBoundariesLegend, IndustrialParkComparisonLegend, LivestockFacilityLegend, LivestockFarmLegend, RegulatedFacilitiesLegend, SoilFertilityLegend } from "./legend/agriIndustryLegends";
-import { DrinkingWaterProtectionZonesLegend, GroundwaterLegend, IotRiverLegend, IotStructureLegend, LakesPondsLegend, RainGaugeLegend, ReservoirStatusLegend, ReservoirStaticLegend, RiverLevelLegend, RiverRpiStationsLegend, SewageTreatmentPlantsLegend, TaipeiEvacuateLegend, TaipeiPumbLegend, TaipeiSewerLegend, StormDrainageLegend, WaterCanalLegend, WaterFacilityLegend, WaterFloodExtremeLegend, WaterMonitorStationLegend, WaterProtectionZoneLegend, WaterQualityStationsLegend } from "./legend/waterLegends";
+import { DrinkingWaterProtectionZonesLegend, GroundwaterLegend, IotRiverLegend, IotStructureLegend, LakesPondsLegend, PrecipRasterLegend, RainGaugeLegend, ReservoirStatusLegend, ReservoirStaticLegend, RiverLevelLegend, RiverRpiStationsLegend, SewageTreatmentPlantsLegend, TaipeiEvacuateLegend, TaipeiPumbLegend, TaipeiSewerLegend, StormDrainageLegend, WaterCanalLegend, WaterFacilityLegend, WaterFloodExtremeLegend, WaterMonitorStationLegend, WaterProtectionZoneLegend, WaterQualityStationsLegend } from "./legend/waterLegends";
 import { CoverageLegend, EnergyFuelLegend, EnergyReserveLegend, EnergySpecialtyLegend, FacOffshoreLegend, FacilityFuelLegend, FossilFuelLegend, InternetExchangePointsLegend, LandingStationLegend, NetworkStructuresLegend, OoklaPerformanceGridLegend, OsmCommunicationSitesLegend, PowerGridLegend, PowerPolesLegend, RenewablePoiLegend, RipeAtlasProbesLegend, SubmarineCableLegend, SubstationEhvLegend, SubstationLocalLegend } from "./legend/energyTelecomLegends";
 import { AccessibleParkLegend, AnimalAdoptionLegend, AnimalShelterPressureLegend, AnimalWelfarePointsLegend, BicycleSupportLegend, EducationLegend, GovServiceOfficeLegend, GovernmentLifeLegend, JpMedicalLegend, EmergencyHospitalLegend, MedicalIsochroneLegend, MedicalLegend, PoliceIsochroneLegend, PoliceJusticeLegend, PublicLifeCoverageLegend, PublicLifeOsmLegend, PublicToiletLegend, WelfareLegend } from "./legend/civicServiceLegends";
 import { CountyMigrationFlowsLegend } from "./legend/countyMigrationLegends";
+import { SportsEventRoutesLegend, SportsEventsLegend } from "./legend/sportsEventLegends";
 import { HistoricalMapLegend, BuildingsGbaLegend, CanopyGiantsLegend, CanopyHeightLegend, EcoNetworkZonesLegend, NonUrbanZoningLegend, ParksTaipeiLegend, PropertyValueAdminLegend, PropertyValueGridLegend, ProtectedTreesNationalLegend, RealEstateLegend, RiversideTreesTaipeiLegend, StreetTrees3epochLegend, StreetTreesNationalLegend, StreetTreesTaipeiDiffLegend, TreePitsTaipeiLegend, UrbanFormGridLegend, UrbanZoningLegend } from "./legend/urbanFormLegends";
 import { ArtsEventsLegend, CulturalFacilitiesLegend, CulturalMuseumsLegend, FuneralLegend, JpAccommodationDensityLegend, LibrarySeatsLegend, PerformingVenuesLegend, ReligionLegend, SportsVenueLegend, TourAttractionsLegend, TourEventsLegend, TourHeritageLegend, TourHotelsLegend } from "./legend/cultureLegends";
 import { DenseSingleColorLegend } from "./legend/legendShared";
@@ -346,6 +347,11 @@ export const LEGEND_REGISTRY: LegendEntry[] = slottedList<LegendEntry>("legends"
   countrySlot("FI", 1), // 芬蘭國家包（src/countries/fi/）
   countrySlot("DK", 1), // 丹麥國家包（src/countries/dk/）
   countrySlot("MT", 1), // 馬爾他國家包（src/countries/mt/）
+  countrySlot("SG", 1), // 新加坡國家包（src/countries/sg/）
+  countrySlot("KH", 1), // 柬埔寨國家包（src/countries/kh/）
+  countrySlot("TL", 1), // 東帝汶國家包（src/countries/tl/）
+  countrySlot("BN", 1), // 汶萊國家包（src/countries/bn/）
+  countrySlot("MY", 1), // 馬來西亞國家包（src/countries/my/）
   // 美國屬地（2026-11-25 波多黎各、關島第 0–1 波）
   { id: "prAdminBoundaries", render: () => <UstAdminBoundariesLegend cc="pr" /> },
   { id: "prPopulation", render: () => <UstPopulationLegend cc="pr" /> },
@@ -479,6 +485,8 @@ export const LEGEND_REGISTRY: LegendEntry[] = slottedList<LegendEntry>("legends"
   countrySlot("JP", 7), // 日本國家包（src/countries/jp/）
   { id: "canopyGiants", render: () => <CanopyGiantsLegend /> },
   { id: "sportsSchool", render: ({ visibility }) => <SportsVenueLegend visibility={visibility} /> },
+  { id: "sportsEvents", render: ({ overlayParams }) => <SportsEventsLegend scale={overlayParams.sportsEventsScale ?? 1} /> },
+  { id: "sportsEventRoutes", render: ({ isDark, overlayParams }) => <SportsEventRoutesLegend isDark={isDark} width={overlayParams.sportsEventRoutesWidth ?? 1} /> },
   { id: "culturalFacilities", render: () => <CulturalFacilitiesLegend /> },
   { id: "culturalMuseums", render: () => <CulturalMuseumsLegend /> },
   { id: "artsEvents", render: () => <ArtsEventsLegend /> },
@@ -538,6 +546,7 @@ export const LEGEND_REGISTRY: LegendEntry[] = slottedList<LegendEntry>("legends"
   { id: "waterMonitorStations", render: () => <WaterMonitorStationLegend /> },
   { id: "waterFacilities", render: () => <WaterFacilityLegend /> },
   { id: "rainGauge", render: () => <RainGaugeLegend /> },
+  { id: "precipRaster", render: () => <PrecipRasterLegend /> },
   { id: "riverLevel", render: () => <RiverLevelLegend /> },
   { id: "marineObservationCwa", render: () => <MarineObservationLegend network="cwa" /> },
   { id: "marineObservationIsohe", render: () => <MarineObservationLegend network="isohe" /> },

@@ -53,3 +53,14 @@ export const FrPoliceHost = makeFrDataHost("frPolice");
 export const FrJusticeHost = makeFrDataHost("frJustice");
 export const FrMuseumsHost = makeFrDataHost("frMuseums");
 export const FrCemeteriesHost = makeFrDataHost("frCemeteries");
+// 補洞（2026-12-16）
+export const FrTrafficCountsHost = makeFrDataHost("frTrafficCounts");
+export const FrLibrariesHost = makeFrDataHost("frLibraries");
+export const FrCultureVenuesHost = makeFrDataHost("frCultureVenues");
+export const FrHeritageHost = makeFrDataHost("frHeritage");
+export const FrHigherEdHost = makeFrDataHost("frHigherEd");
+export const FrSocialCareHost = makeFrDataHost("frSocialCare");
+export const FrGroundwaterStationsHost = makeFrDataHost("frGroundwaterStations");
+export const FrWaterIntakesHost = makeFrDataHost("frWaterIntakes");
+export const FrSeismicZonesHost = makeFrDataHost("frSeismicZones");
+export const FrPowerCapacityHost = makeFrDataHost("frPowerCapacity");

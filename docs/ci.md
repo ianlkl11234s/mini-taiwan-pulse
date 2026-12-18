@@ -15,7 +15,7 @@ CI 只回答一個問題：**這次合併會不會讓 develop 壞掉**。由此�
 ## 2. 結構
 
 ```
-entry-docs（PROJECTS ↔ BACKLOG 一致性＋已發布 CHANGELOG 段落凍結；不看 changes，永遠跑）
+entry-docs（Harness 回歸＋PROJECTS ↔ BACKLOG 一致性＋已發布 CHANGELOG 段落凍結；不看 changes，永遠跑）
 changes ──┬─ quick（lint → 樣式盤點 → coral → worker → 監測腳本測試 → 入倉守門 → lock 外引用；sparse-checkout 跳過 public/）
           ├─ build（tsc -b ＋ vite build）
           ├─ test ×4 片（vitest --shard；sparse-checkout 只取 public/ 的網站素材）
@@ -24,7 +24,7 @@ changes ──┬─ quick（lint → 樣式盤點 → coral → worker → 監�
 ```
 
 - **四個 job 平行跑**，牆鐘時間等於最慢的那一個。每個 job 自己付 checkout 與 `npm ci` 的成本，`npm ci` 有 setup-node 的 npm 快取，約 5 秒。
-- **檢查的順序以 package.json 的 `check` 為準**：entry-docs → changelog → lint → inventory → coral → worker → monitor → warehouse-gate → asset-refs → build → test → assets，快的放前面，本機可以早點失敗。ci.yml 由上而下出現的 `npm run check:*` 必須是同一順序，`src/test/ciCheckParity.test.ts` 會檢查。
+- **檢查的順序以 package.json 的 `check` 為準**：harness → entry-docs → changelog → lint → inventory → coral → worker → monitor → warehouse-gate → asset-refs → build → test → assets，快的放前面，本機可以早點失敗。ci.yml 由上而下出現的 `npm run check:*` 必須是同一順序，`src/test/ciCheckParity.test.ts` 會檢查。
 - **`ci-ok`** 用 `if: always()` 接住所有 job，只要有任何一個不是 success 或 skipped 就紅。之後如果要設 required status check，只設這一個。
 - **每個 job 都有 `timeout-minutes`**。沒設的話，卡住會跑滿 6 小時。
 
@@ -32,7 +32,7 @@ changes ──┬─ quick（lint → 樣式盤點 → coral → worker → 監�
 
 - **只有 PR 會跳過**：push 到 develop／master 一律完整跑。原因是兩個各自綠燈的 PR 交會後仍可能紅，例如 layer-golden 快照。
 - PR 只動到 `.claude/**`（memory、pitfalls、skills、hooks）時，quick、build、test、assets 會顯示 skipped，`ci-ok` 仍是綠的。
-- **`entry-docs` job 永遠跑**（2026-11-10）：它檢查 `docs/PROJECTS.md` 與 `.claude/memory/BACKLOG.md` 互不矛盾，最常改這兩檔的正是只動 `.claude/**` 的 `memory:` PR，放進 quick 會被跳過。腳本零相依、不跑 `npm ci`。規則見 `.claude/memory/README.md`「入口文件自動檢查」。其中「有期限的事」過期規則和日期有關，所以**只輸出 `::warning::`、不讓 CI 紅**（2026-11-10 主 agent 決定）；過期提醒靠開場 hook（BACKLOG DEV-6）。
+- **`entry-docs` job 永遠跑**（2026-11-10）：先以 `npm run check:harness` 驗證接手案例、技能指標與離線 SessionStart，再檢查 `docs/PROJECTS.md` 與 `.claude/memory/BACKLOG.md` 互不矛盾，最常改這兩檔的正是只動 `.claude/**` 的 `memory:` PR，放進 quick 會被跳過。腳本零相依、不跑 `npm ci`。規則見 `.claude/memory/README.md`「入口文件自動檢查」。其中「有期限的事」過期規則和日期有關，所以**只輸出 `::warning::`、不讓 CI 紅**（2026-11-10 主 agent 決定）；過期提醒靠開場 hook（BACKLOG DEV-6）。
 - **跳過名單只放「確定沒有任何檢查會讀」的路徑**。`docs/` 與 `CHANGELOG.md` 不能加：`CHANGELOG.md` 會被 `src/data/changelog.ts` 打包進網站；`docsFreshness.test.ts`、`deployContract.test.ts`、樣式盤點、ESLint 規則都會讀 docs。要新增路徑前，先在 `src/`、`eslint-rules/`、`scripts/design/` 搜尋有沒有程式讀它。
 - **不用 workflow 層級的 `paths-ignore`**：被過濾掉的 workflow 不會產生任何 check。這會讓 required check 一直停在 pending，也會讓「等 CI 出現再合併」的流程永遠等不到。改用 `dorny/paths-filter` 在 job 層判斷，job 用 `if:` 跳過時會顯示 skipped，check 照樣存在。
 - **同一個 PR 連推多次時，舊的那輪會被取消**（`concurrency` 搭配 `cancel-in-progress`，只對 pull_request 生效）。
@@ -55,7 +55,7 @@ changes ──┬─ quick（lint → 樣式盤點 → coral → worker → 監�
 
 **2026-11-08 使用者決定**：本機只跑快速、和改動相關的檢查，全套交給 CI，不再兩邊各跑一次。
 
-- **commit 前**：`npm run verify`，依序跑 `tsc -b`、lint、樣式盤點、已發布 CHANGELOG 段落檢查（要有 `origin/master`），再用 `vitest run --changed origin/develop` 只跑和改動相關的測試。
+- **commit 前**：`npm run verify`，依序跑 `check:harness`、`tsc -b`、lint、樣式盤點、已發布 CHANGELOG 段落檢查（要有 `origin/master`），再用 `vitest run --changed origin/develop` 只跑和改動相關的測試。
 - **改到 manifest 時**：PostToolUse hook（`.claude/hooks/manifest-guard.sh`）會立刻跑三道 manifest 守門測試。
 - **合併前**：等 PR 的 CI 綠。
 - **CI 紅燈時**：在本機單跑紅燈的檔，或用 `npm run check` 重現，不要盲目重推。
@@ -67,7 +67,7 @@ changes ──┬─ quick（lint → 樣式盤點 → coral → worker → 監�
 ## 6. 測試要測行為，不要掃原始碼
 
 - **本專案的決定**（development-rules §6「自訂 ESLint 規則」）：「讀原始碼再用 regex 比對」的禁用型檢查，一律寫成 ESLint 規則，不再新增這類測試。這是專案自己的取捨，不是業界共識；可參考 Google Testing Blog 對 change-detector test 的批評。
-- 2026-11-08 盤點到約 19 個測試檔還有讀 `src/` 原始碼的斷言，分類與後續處理記在 BACKLOG（CI-2）。其中讀 JSON、nginx.conf、tokens.css、產出物的屬於資料契約，不在此列。
+- 2026-11-08 盤點到約 19 個測試檔還有讀 `src/` 原始碼的斷言，分類與後續處理記在 BACKLOG（CI-2）。其中讀 JSON、worker.js、tokens.css、產出物的屬於資料契約，不在此列。
 
 ## 6a. public/ 資料檔與測試（CI-4）
 

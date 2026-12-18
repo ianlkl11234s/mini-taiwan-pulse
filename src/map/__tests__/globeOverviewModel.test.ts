@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { COUNTRIES, visibleCountries } from "../../constants/countries";
 import { countryLayerCounts } from "../../components/sidebar/countryLayerCounts";
 import {
+  mobileCardFlyOffset,
   GLOBE_EDGE_MAX_ANGLE, GLOBE_OVERVIEW_MAX_ZOOM, isLabelFacing, globeEdgeCountries, GLOBE_TIER_FILL_OPACITY, GLOBE_TIER_MIN, globeBeforeId, globeCountries, globeLayersInOrder, globeOverviewVisible, globeTier, isSmallCountry,
   type GlobeCountry,
   type GlobeLabelBox,
@@ -33,8 +34,8 @@ describe("分級", () => {
 });
 
 describe("小國判定", () => {
-  it("關島、波多黎各、盧森堡、馬爾他是小國；其他國家（含台灣）不是", () => {
-    expect(COUNTRIES.filter(isSmallCountry).map((c) => c.code).sort()).toEqual(["GU", "LU", "MT", "PR"]);
+  it("關島、波多黎各、盧森堡、馬爾他、新加坡、汶萊是小國；其他國家（含台灣）不是", () => {
+    expect(COUNTRIES.filter(isSmallCountry).map((c) => c.code).sort()).toEqual(["BN", "GU", "LU", "MT", "PR", "SG"]);
   });
 });
 
@@ -42,7 +43,7 @@ describe("標籤位置", () => {
   it("台灣與小國標籤放右側，其他置中", () => {
     const list = globeCountries(COUNTRIES, true, countryLayerCounts(COUNTRIES.map((c) => c.code), true));
     const side = list.filter((c) => c.labelSide).map((c) => c.code).sort();
-    expect(side).toEqual(["GU", "LU", "MT", "PR", "TW"]);
+    expect(side).toEqual(["BN", "GU", "LU", "MT", "PR", "SG", "TL", "TW"]);
   });
 });
 
@@ -154,5 +155,16 @@ describe("點擊優先順序：國家卡 vs 全畫面讀值圖層", () => {
     expect(globeClaimsFieldClick(true, true, false)).toBe(false);
     expect(globeClaimsFieldClick(true, false, true)).toBe(false);
     expect(globeClaimsFieldClick(false, true, true)).toBe(false);
+  });
+});
+
+describe("手機轉國家的鏡頭偏移（GLOBE-5）", () => {
+  it("國家中心往上偏卡片高度一半，落在卡片上方", () => {
+    expect(mobileCardFlyOffset(300)).toEqual([0, -150]);
+    expect(mobileCardFlyOffset(301)).toEqual([0, -151]);
+  });
+  it("量不到卡片高度時不偏移", () => {
+    expect(mobileCardFlyOffset(0)).toBeUndefined();
+    expect(mobileCardFlyOffset(Number.NaN)).toBeUndefined();
   });
 });

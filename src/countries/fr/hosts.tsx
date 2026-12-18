@@ -1,7 +1,7 @@
 // 法國國家包：hosts.tsx（2026-12-05；比照盧森堡國家包）。
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
 import type { LayerHookEntry } from "../../layers/layerHookRegistry";
-import { FrAdminBoundariesHost, FrPopulationHost, FrSncfStationsHost, FrRailwaysHost, FrAirportsHost, FrPortsHost, FrMainRoadsHost, FrRoadAccidentsHost, FrPowerPlantsHost, FrPowerGridHost, FrWindTurbinesHost, FrEvChargingHost, FrFuelStationsHost, FrGasPipelinesHost, FrNuclearSitesHost, FrEarthquakesHost, FrLandslidesHost, FrClayShrinkSwellHost, FrHydroStationsHost, FrWaterQualityStationsHost, FrCoastalStructuresHost, FrParksHost, FrNatureReservesHost, FrNatura2000Host, FrRamsarHost, FrBiotopeProtectionHost, FrSchoolsHost, FrHealthFacilitiesHost, FrDefibrillatorsHost, FrFireStationsHost, FrPoliceHost, FrJusticeHost, FrMuseumsHost, FrCemeteriesHost } from "./franceHosts";
+import { FrAdminBoundariesHost, FrPopulationHost, FrSncfStationsHost, FrRailwaysHost, FrAirportsHost, FrPortsHost, FrMainRoadsHost, FrRoadAccidentsHost, FrPowerPlantsHost, FrPowerGridHost, FrWindTurbinesHost, FrEvChargingHost, FrFuelStationsHost, FrGasPipelinesHost, FrNuclearSitesHost, FrEarthquakesHost, FrLandslidesHost, FrClayShrinkSwellHost, FrHydroStationsHost, FrWaterQualityStationsHost, FrCoastalStructuresHost, FrParksHost, FrNatureReservesHost, FrNatura2000Host, FrRamsarHost, FrBiotopeProtectionHost, FrSchoolsHost, FrHealthFacilitiesHost, FrDefibrillatorsHost, FrFireStationsHost, FrPoliceHost, FrJusticeHost, FrMuseumsHost, FrCemeteriesHost, FrTrafficCountsHost, FrLibrariesHost, FrCultureVenuesHost, FrHeritageHost, FrHigherEdHost, FrSocialCareHost, FrGroundwaterStationsHost, FrWaterIntakesHost, FrSeismicZonesHost, FrPowerCapacityHost } from "./franceHosts";
 
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("FR", n)。 */
 export const FR_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry[]>> = {
@@ -41,6 +41,17 @@ export const FR_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry
   { id: "useFrJusticeLayer", keys: ["frJustice"], Host: FrJusticeHost },
   { id: "useFrMuseumsLayer", keys: ["frMuseums"], Host: FrMuseumsHost },
   { id: "useFrCemeteriesLayer", keys: ["frCemeteries"], Host: FrCemeteriesHost },
+  // 補洞（2026-12-16）
+  { id: "useFrTrafficCountsLayer", keys: ["frTrafficCounts"], Host: FrTrafficCountsHost },
+  { id: "useFrLibrariesLayer", keys: ["frLibraries"], Host: FrLibrariesHost },
+  { id: "useFrCultureVenuesLayer", keys: ["frCultureVenues"], Host: FrCultureVenuesHost },
+  { id: "useFrHeritageLayer", keys: ["frHeritage"], Host: FrHeritageHost },
+  { id: "useFrHigherEdLayer", keys: ["frHigherEd"], Host: FrHigherEdHost },
+  { id: "useFrSocialCareLayer", keys: ["frSocialCare"], Host: FrSocialCareHost },
+  { id: "useFrGroundwaterStationsLayer", keys: ["frGroundwaterStations"], Host: FrGroundwaterStationsHost },
+  { id: "useFrWaterIntakesLayer", keys: ["frWaterIntakes"], Host: FrWaterIntakesHost },
+  { id: "useFrSeismicZonesLayer", keys: ["frSeismicZones"], Host: FrSeismicZonesHost },
+  { id: "useFrPowerCapacityLayer", keys: ["frPowerCapacity"], Host: FrPowerCapacityHost },
   ],
   // <codemod:append FR_PACK_HOST_SLOTS>
 };

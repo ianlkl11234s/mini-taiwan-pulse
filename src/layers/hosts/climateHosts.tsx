@@ -18,7 +18,7 @@ import {
   WIND_FIELD_RAMP, WIND_SPEED_MAX, OCEAN_CURRENTS_RAMP, OCEAN_SPEED_MAX,
 } from "../../map/climateRamps";
 import { bumpHostRender, type LayerHostComponent } from "../layerHostDeps";
-import { paramBool, paramNum, useKeyOverlayParams, useLayerParams } from "../layerParamsAccess";
+import { paramBool, paramNum, paramStr, useKeyOverlayParams, useLayerParams } from "../layerParamsAccess";
 import { RASTER } from "../../map/mapStyleScale";
 
 /** 全球地震（USGS） */
@@ -82,12 +82,13 @@ export const WorldTrashDebrisHost: LayerHostComponent = ({ deps }) => {
 export const GlobalEventsHost: LayerHostComponent = ({ deps }) => {
   bumpHostRender("useGlobalEventsLayer");
   const p = useKeyOverlayParams("globalEvents");
+  const values = useLayerParams("globalEvents");
   useGlobalEventsLayer(
     deps.mapRef,
     deps.layerVisibility.globalEvents,
     p.globalEventsOpacity ?? 0.9,
     deps.appMode === "historical" ? "replay" : deps.timeMode,
-    p.globalEventsViewIdx === 1 ? "timeline" : "recent7d",
+    p.globalEventsViewIdx === 2 ? "monthly" : p.globalEventsViewIdx === 1 ? "timeline" : "recent7d",
     (p.globalEventsRelations ?? 1) === 1,
     deps.featureInfo?.layerType === "globalEvent" ? String(deps.featureInfo.properties.event_id ?? "") : null,
     (p.globalEventsIncludeAI ?? 1) === 1,
@@ -98,6 +99,7 @@ export const GlobalEventsHost: LayerHostComponent = ({ deps }) => {
     deps.isDarkTheme,
     (p.globalEventsShowNoise ?? 0) === 1,
     (p.globalEventsStoriesOnly ?? 0) === 1,
+    paramStr(values, "globalEvents", "globalEventsMonth"),
   );
   return null;
 };

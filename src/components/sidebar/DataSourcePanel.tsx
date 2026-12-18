@@ -23,7 +23,8 @@ import { SubGroupLabel } from "./ThemeBanner";
 import { LAYER_ICONS } from "./layerIcons";
 import { railPalette, RailThemeContext } from "./railTheme";
 import { THEMES, LAYER_COLORS, layerDisplayName, themeKey, themeName, type ThemeRef } from "./layerCatalog";
-import { UPSTREAM_REGISTRY, resolveUpstreamDatasets, type UpstreamStatus } from "../../data/upstreamRegistry";
+import { UPSTREAM_REGISTRY, resolveUpstreamDatasets, type DerivationType, type UpstreamStatus } from "../../data/upstreamRegistry";
+import type { MessageKey } from "../../i18n/keys";
 import { getLayerNotes, getLayerSourceInfo, resolveSourceText } from "../../data/layerSourceInfo";
 import { useDataCatalogForLayer } from "../../hooks/useDataCatalog";
 import { searchLayers } from "../../lib/layerSearch";
@@ -33,6 +34,18 @@ import { loadRegionalStatisticsValues, type StatisticsSource } from "../../data/
 import { COLORS, BORDER, CONTROL, LIGHT, FONT_CJK, FONT_DATA, FONT_SIZE, RADIUS } from "../../styles/designTokens";
 import type { LayerVisibility } from "../../types";
 import { useAllCountryPacks } from "../../countries/packs";
+
+/** 派生類型顯示名（§6.3：不印內部代碼） */
+const DERIVATION_LABEL_KEYS: Readonly<Record<DerivationType, MessageKey>> = {
+  isochrone: "dataSources.derivation.isochrone",
+  coverage: "dataSources.derivation.coverage",
+  inverse: "dataSources.derivation.inverse",
+  aggregate: "dataSources.derivation.aggregate",
+  ratio: "dataSources.derivation.ratio",
+  intersect: "dataSources.derivation.intersect",
+  temporal_diff: "dataSources.derivation.temporal_diff",
+  custom: "dataSources.derivation.custom",
+};
 
 function comparisonInputUrl(value: unknown): string | undefined {
   if (typeof value !== "string") return undefined;
@@ -336,9 +349,10 @@ export function DataSourceCard({
   const baseBlocks: SourceBlock[] = useMemo(() => {
     const lineageBlock: SourceBlock = {
       title: t("dataSources.block.lineage"),
-      desc: ref?.processing ?? null,
+      // 只顯示給讀者看的白話說明；技術版 processing 留給搜尋、MCP 與稽核，不回退顯示
+      desc: ref?.processingText ? resolveSourceText(ref.processingText, i18n) : null,
       facts: facts(
-        { k: t("dataSources.fact.type"), v: ref?.derivationType ?? "custom" },
+        { k: t("dataSources.fact.type"), v: t(DERIVATION_LABEL_KEYS[ref?.derivationType ?? "custom"]) },
         ref?.derivedFromLayers?.length ? { k: t("dataSources.fact.derivedFrom"), v: ref.derivedFromLayers.map((key) => layerDisplayName(key as keyof LayerVisibility)).join("、") } : null,
       ),
       tooltip: upstreamIds.join("、") || null,
@@ -518,6 +532,18 @@ export function LayerInfoSourceCard({ layerKey, isDarkTheme }: { layerKey: strin
 
 // ── 主面板 ──
 
+/** 各狀態圖層數（只算資料來源瀏覽會列出的圖層）；國家包載入後 UPSTREAM_REGISTRY 會增加，需重算。 */
+export function computeStatusTotals(): Record<StatusFilter, number> {
+  let v = 0, po = 0, cm = 0;
+  for (const key of Object.keys(UPSTREAM_REGISTRY)) {
+    if (!isDataSourceBrowserVisible(key)) continue;
+    const s = statusOf(key);
+    if (s === "verified") v++; else if (s === "pulse_only") po++; else cm++;
+  }
+  return { all: v + po + cm, verified: v, pulse_only: po, catalog_missing: cm };
+}
+
+
 interface DataSourcePanelProps {
   isDarkTheme?: boolean;
   onClose: () => void;
@@ -537,19 +563,11 @@ export function DataSourcePanel({ isDarkTheme = true, onClose, lockedKeys, onAct
 
   const toggleExpand = (key: keyof LayerVisibility) => setExpandedKey((cur) => (cur === key ? null : key));
 
-  const totals = useMemo(() => {
-    let v = 0, po = 0, cm = 0;
-    for (const key of Object.keys(UPSTREAM_REGISTRY)) {
-      if (!isDataSourceBrowserVisible(key)) continue;
-      const s = statusOf(key);
-      if (s === "verified") v++; else if (s === "pulse_only") po++; else cm++;
-    }
-    return { all: v + po + cm, verified: v, pulse_only: po, catalog_missing: cm } as Record<StatusFilter, number>;
-  }, []);
+  // 資料來源總覽列全部國家的圖層（B1 P5a）：開面板就載入全部國家包，載完（packVersion 變）重新計數與重排
+  const packVersion = useAllCountryPacks(true);
+  const totals = useMemo(() => computeStatusTotals(), [packVersion]);
 
   const q = search.trim().toLowerCase();
-  // 資料來源總覽列全部國家的圖層（B1 P5a）：開面板就載入全部國家包，載完重新 render
-  const packVersion = useAllCountryPacks(true);
   const matchesFilter = (key: string) => statusFilter === "all" || statusOf(key) === statusFilter;
 
   const themedLayers = useMemo(() => {
@@ -567,7 +585,7 @@ export function DataSourcePanel({ isDarkTheme = true, onClose, lockedKeys, onAct
       if (groups.length > 0) out.push({ theme, groups });
     }
     return out;
-  }, [q, statusFilter]);
+  }, [q, statusFilter, packVersion]);
 
   const searchResults = useMemo(
     () => (q ? searchLayers(search, { excludeLocked: false }).filter((r) => isDataSourceBrowserVisible(r.key) && matchesFilter(r.key)) : []),

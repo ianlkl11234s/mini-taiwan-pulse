@@ -1,4 +1,5 @@
 # Handoff — 畜牧 Livestock（下游視角）
+<!-- portfolio-contract: analytics:docs/topic-research/livestock/HANDOFF_mini-taiwan-pulse.md -->
 
 > **上游 SSOT**：`../../../taipei-gis-analytics/docs/topic-research/livestock/HANDOFF_mini-taiwan-pulse.md`（詳細契約看那份）
 >

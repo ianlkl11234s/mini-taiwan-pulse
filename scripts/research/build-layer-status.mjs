@@ -25,6 +25,7 @@ import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { LAYER_MANIFEST, MANIFEST_KEYS } from "../../src/data/layerManifest.ts";
+import { loadAllPacks } from "../../src/countries/packs.ts";
 import { COUNTRIES } from "../../src/constants/countries.ts";
 import { ensureStatisticsResearchDatasets, registeredDatasetsForLayer } from "../../src/research/researchDatasets.ts";
 import { panelForExplorationLayers } from "../../src/research/explorationNavigation.ts";
@@ -32,6 +33,7 @@ import { layerAlias, sharedTableWarning } from "./layer-status-helpers.mjs";
 import { checkWarehouseGate, indexRegistry } from "./layer-warehouse-status.mjs";
 
 // PF-7: statistics-recipe datasets register after their lazily imported details load.
+await loadAllPacks();
 await ensureStatisticsResearchDatasets();
 
 const root = resolve(fileURLToPath(new URL("../..", import.meta.url)));
@@ -93,7 +95,7 @@ for (const key of MANIFEST_KEYS) {
 }
 const PANEL_LABEL = { statistics: "統計", world: "世界", simulation: "模擬" };
 /** 「圖層」入口依國家主體分欄（2026-10-28 國家主體化；舊「日本」入口併入圖層入口的日本）。 */
-const COUNTRY_PANEL_LABEL = { TW: "臺灣圖層", JP: "日本", FR: "法國", GB: "英國", KR: "南韓", CA: "加拿大", IE: "愛爾蘭", PH: "菲律賓", VN: "越南", TH: "泰國", ID: "印尼", CN: "中國", US: "美國", NO: "挪威", EE: "愛沙尼亞", NL: "荷蘭", CH: "瑞士", LU: "盧森堡", AT: "奧地利", FI: "芬蘭", DK: "丹麥", MT: "馬爾他", PR: "波多黎各", GU: "關島" };
+const COUNTRY_PANEL_LABEL = { TW: "臺灣圖層", JP: "日本", FR: "法國", GB: "英國", KR: "南韓", CA: "加拿大", IE: "愛爾蘭", PH: "菲律賓", VN: "越南", TH: "泰國", TL: "東帝汶", ID: "印尼", CN: "中國", US: "美國", NO: "挪威", EE: "愛沙尼亞", NL: "荷蘭", CH: "瑞士", LU: "盧森堡", AT: "奧地利", FI: "芬蘭", DK: "丹麥", MT: "馬爾他", MY: "馬來西亞", SG: "新加坡", KH: "柬埔寨", PR: "波多黎各", GU: "關島", BN: "汶萊" };
 /** 國別順序取自 COUNTRIES（pulse-data 國家清單正本的產生檔），之後是跨國與模擬。 */
 const COUNTRY_ORDER = [...COUNTRIES.map(country => country.code), "WORLD", "SIM"];
 function panelLabel(target) {

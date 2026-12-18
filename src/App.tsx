@@ -542,7 +542,7 @@ export default function App() {
             : geom.coordinates[0]!;
           const lng = coords.reduce((s, c) => s + c[0]!, 0) / coords.length;
           const lat = coords.reduce((s, c) => s + c[1]!, 0) / coords.length;
-          return { position: [lng, lat], height: 1 };
+          return { position: [lng, lat], height: 1, category: String(f.properties?.port_class ?? "") };
         });
         setPortPillarData(data);
       })

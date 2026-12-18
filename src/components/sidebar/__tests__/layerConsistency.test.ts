@@ -165,9 +165,9 @@ const NO_LEGEND_LEDGER = new Set([
   // 皆為屬性驅動多色，已接 LEGEND_REGISTRY。
   // R6 段 2：waterReservoirs 已有即時水情圖例（ReservoirStatusLegend），移出 ledger
   "waterDetentionBasins",
-  // groundwaterWells（靜態井位 backdrop，單色灰點）／precipRaster（IoW 上游已把色階
-  // 燒進 PNG 的 image source）→ 鐵則 2 不適用。
-  "groundwaterWells", "precipRaster",
+  // groundwaterWells（靜態井位 backdrop，單色灰點）→ 鐵則 2 不適用。
+  // precipRaster（IoW 上游已把色階燒進 PNG）：圖例只放資料狀態（FB-067），已移出 ledger。
+  "groundwaterWells",
   "medICUBeds", "agriculture", "agriSoil", "agriLeisureFarmZones",
   "agriRuralRegen", "farmRoads", "wasteSchedule", // wasteTruck：R6 段 3 補圖例，移出 ledger
   "wasteScheduleNote", "wasteCleaningSquads",
@@ -271,6 +271,8 @@ const NO_POPUP_LEDGER = new Set([
   "ieBathymetry",
   // 菲律賓第 2、6 波：Copernicus DEM 山體陰影／色別標高、GHSL 建成面積、Hansen 樹冠流失（PNG raster，無 feature 屬性；2026-11-16）
   "phTerrainHillshade", "phTerrainRelief", "phBuiltSurface", "phForestLoss",
+  // 柬埔寨 raster（2026-12-18）：Copernicus DEM 山體陰影、色別標高（PNG PMTiles，無 feature 屬性）
+  "khTerrainHillshade", "khTerrainRelief",
   // 泰國 raster（2026-11-22）：山體陰影、色別標高（PNG PMTiles，無 feature 屬性）
   "thTerrainHillshade", "thTerrainRelief", "thSoilPh", "thSoilOrganicCarbon",
   // 印尼 raster（2026-11-23）：山體陰影、色別標高、InaRISK 崩塌／淹水／多災種（PNG PMTiles，無 feature 屬性；DISPLAY_ONLY）
@@ -628,10 +630,10 @@ describe("主題顯示名稱與大分類（面板統一 B 段 P3／P4）", () =>
     expect(tw.has("jpStations")).toBe(false);
     expect(tw.has("ooklaMobileTaiwan")).toBe(true);
     expect(countryLayerKeys("JP")).toContain("jpStations");
-    // 法國：ANFR＋第 0–6 波 34 層（2026-12-05）
+    // 法國：ANFR＋第 0–6 波 34 層（2026-12-05）＋補洞 10 層（2026-12-16）
     expect(countryLayerKeys("FR")).toContain("anfrWirelessSites");
     expect(countryLayerKeys("FR")).toContain("frAdminBoundaries");
-    expect(countryLayerKeys("FR")).toHaveLength(35);
+    expect(countryLayerKeys("FR")).toHaveLength(45);
     expect(countryLayerKeys("GB")).toEqual(["gbAdminBoundaries", "gbSmallAreaBoundaries", "gbMaritimeLimits", "gbHarbourLimits", "gbBuiltUpAreas", "gbGreenspace", "gbSportsFacilities", "gbGolfCourses", "gbCemeteries", "gbTerrainHillshade", "gbTerrainRelief", "gbPlanningConstraints", "gbBrownfield", "gbLondonStations", "gbStationUsage", "gbLondonBikePoints", "gbMajorRoads", "gbBridgesTunnels", "gbRoadFacilities", "gbTrafficCountsAadf", "gbLondonRailLines", "gbLondonJamCams", "gbFerryOsm", "gbTransportHubs", "gbAirfields", "gbPortsOsm", "gbNavMarks", "gbRailReplay", "gbLondonChargingZones", "gbSurplusLand", "gbBrmaSco", "gbCompanies", "gbManufacturing", "gbUrbanRuralSco", "gbNiSettlements", "gbSchools", "gbCareHomes", "gbCareServices", "gbCulturalFacilities", "gbArtsVenues", "gbVisitorExperience", "gbPublicFacilities", "gbPlacesOfWorship", "gbFuneral", "gbEarthquakes", "gbGroundStability", "gbRadon", "gbLandslide", "gbCoastalErosionRisk", "gbHealthFacilities", "gbFireStations", "gbCourts", "gbBathingWaters", "gbMarineProtectedAreas", "gbHydroStations", "gbRivers", "gbFloodDefenceAssets", "gbProtectedAreas", "gbTreeProtection", "gbRadiation", "gbPollutionInventory", "gbPollutionInventoryEngland", "gbNoise", "gbWoodland", "gbOpenAccessLand", "gbForestRecreation", "gbTrails", "gbPowerPlants", "gbPowerLines", "gbSubstations", "gbRenewables", "gbFuelStations", "gbOilGasFields", "gbOnshoreWells", "gbRecyclingCentres", "gbWastePermits", "gbAquaculture", "gbSoilParentMaterial"]);
     expect(tw.has("gbAdminBoundaries")).toBe(false);
     expect([...countryLayerKeys("KR")].sort()).toEqual(["krAdminBoundaries", "krAirports", "krAnimalHospitals", "krArtificialReefs", "krBicycleParking", "krBridges", "krBusStops", "krCemeteriesOsm", "krChildProtectionZones", "krCivilDefenseShelters", "krCivilDefenseWater", "krClothingBins", "krCoastalErosionFacilities", "krCoastline", "krEcologyNaturalness", "krEezZones", "krEmergencyBells", "krErosionShoreline", "krErosionZones", "krFestivals", "krFireStations", "krFishingGrounds", "krFishingPorts", "krForestOsm", "krFuelStations", "krHeritage", "krHeritageAreas", "krHospitalsPharmacies", "krHsZones", "krIndustrialComplexes", "krLibraries", "krLocalCultureCenters", "krLodging", "krMarineEnvSites", "krMarinePollutionIncidents", "krMarineProtectedAreas", "krMuseums", "krNationalParks", "krNationalRoads", "krNoiseSites", "krNpLocationSigns", "krNpShelters", "krNpTrails", "krOilGas", "krParkingLots", "krPeaks100", "krPerformances", "krPoliceBoxes", "krPopulationH3", "krPorts", "krPowerLines", "krPowerPlants", "krPowerTowers", "krProtectedTrees", "krPublicBicycleStations", "krRailLines", "krRailStations", "krRenewables", "krRiversOsm", "krRuralExperienceVillages", "krSafeDeliveryBoxes", "krSchoolDistricts", "krSchools", "krSeniorCenters", "krSeoulSubwayCongestion", "krSeoulZoning", "krSkiAreas", "krSkiAreasSkimap", "krSkiLifts", "krSkiRuns", "krSlaughterhouses", "krSluiceGates", "krSpeedCameras", "krSportsFacilities", "krStreetTrees", "krSubstations", "krSurveySites", "krTerritorialSea", "krTraditionalTemples", "krUlvAirspace", "krUrbanParks", "krWasteDisposalRules", "krWaterLevelStations", "krWaterQualityStations"]);

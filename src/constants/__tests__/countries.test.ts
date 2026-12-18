@@ -293,22 +293,12 @@ describe("countries", () => {
     ["St Peter Port（根西）", -2.54, 49.46],
     ["Alderney", -2.2, 49.71],
     ["Tórshavn（法羅群島）", -6.77, 62.01],
-    ["Kota Kinabalu（馬來西亞）", 116.0735, 5.9804],
-    ["Sandakan（馬來西亞，在菲律賓外框內）", 118.073, 5.8402],
-    ["Kudat（馬來西亞）", 116.84, 6.88],
-    ["Banggi 島北端（馬來西亞）", 117.1, 7.3],
-    ["Semporna（馬來西亞）", 118.61, 4.48],
-    ["Mataking 島（馬來西亞）", 118.95, 4.58],
-    ["Lahad Datu（馬來西亞）", 118.33, 5.03],
-    ["Selingan 島（馬來西亞）", 118.06, 6.18],
     ["黃岩島", 117.76, 15.15],
     // 越南外框內的鄰國城市（FRONTEND_SPEC §1；國界面判定為非越南）與南海島礁
     ["東興 Dongxing（距國界約 0.7 km）", 107.972, 21.547],
     ["河口 Hekou（距國界約 0.4 km）", 103.9393, 22.5296],
     ["Vientiane（寮國）", 102.6331, 17.9757],
     ["Luang Prabang（寮國）", 102.1347, 19.8856],
-    ["Phnom Penh（柬埔寨）", 104.9282, 11.5564],
-    ["Kampot（柬埔寨）", 104.181, 10.6104],
     ["西沙 Hoàng Sa（永興島一帶）", 112.33, 16.83],
     ["南沙 Trường Sa 西南礁群", 111.92, 8.64],
     ["Pag-asa（卡拉延群島）", 114.28, 11.05],
@@ -481,6 +471,80 @@ describe("countries", () => {
   ] as const)("%s 不屬於馬爾他", (_name, lng, lat) => {
     expect(countryForPoint(lng, lat)).not.toBe("MT");
   });
+  // 新加坡第 0 波（2026-12-18）：判國框 27 個（南北約 1.19–1.47°N、西 103.6°E 到東 104.1°E）；首都、四個端點、離島判成 SG，柔佛與巴淡島不判成 SG
+  // 已知限制：Pedra Branca（104.40°E）在框外、西北岸 Sarimbun 一帶未涵蓋（紀錄在 analytics admin_boundaries manifest notes）
+  it.each([
+    ["Marina Bay（首都）", 103.8545, 1.2834], ["Changi 機場（東）", 103.9915, 1.3644], ["Tuas（西）", 103.64, 1.3], ["Admiralty（北）", 103.8, 1.44], ["Raffles Lighthouse（南）", 103.7439, 1.1597],
+    ["Pulau Ubin", 103.96, 1.405], ["Pulau Tekong", 104.05, 1.41], ["Sentosa", 103.8303, 1.2494], ["Jurong Island", 103.7, 1.265], ["Pulau Semakau", 103.758, 1.211], ["Woodlands（邊境）", 103.787, 1.437], ["Kranji（邊境）", 103.762, 1.4254],
+  ] as const)("%s 屬於新加坡", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).toBe("SG");
+  });
+  it.each([
+    ["Johor Bahru（馬來西亞）", 103.7414, 1.4927], ["Danga Bay（柔佛）", 103.727, 1.4785], ["Pasir Gudang（柔佛）", 103.9, 1.47], ["Batam Centre（印尼）", 104.0305, 1.1262], ["Bintan（印尼）", 104.5, 1.1],
+  ] as const)("%s 不屬於新加坡", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).not.toBe("SG");
+  });
+  // 柬埔寨第 0 波（2026-12-18）：判國框 132 個、插在 VN 之前（框由 0.01° 格網貪婪矩形產生，覆蓋 99.58%）；首都、四端、離島、邊境城鎮判成 KH，鄰國邊境城鎮不判成 KH
+  it.each([
+    ["金邊", 104.9282, 11.5564], ["暹粒", 103.8567, 13.3633], ["馬德望", 103.1986, 13.0957], ["西哈努克市", 103.5273, 10.6275],
+    ["白馬", 104.325, 10.4829], ["貢布", 104.181, 10.6104], ["上丁", 105.969, 13.5259], ["班隆（臘塔納基里）", 106.9873, 13.7394],
+    ["波貝（泰國邊境）", 102.5617, 13.6575], ["巴韋（越南邊境）", 106.133, 11.07], ["奧斯瑪（泰國邊境）", 103.705, 14.313],
+    ["占耶姆（泰國邊境）", 102.93, 11.68], ["戈公", 102.983, 11.6153], ["戈龍島", 103.284, 10.722], ["戈當島（外海）", 103.139, 10.299],
+    ["Poulo Wai（最南離島）", 102.8883, 9.9235], ["安隆文（北端）", 104.064, 14.257],
+  ] as const)("%s 屬於柬埔寨", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).toBe("KH");
+  });
+  it.each([
+    ["Aranyaprathet（泰國）", 102.503, 13.689], ["Trat（泰國）", 102.513, 12.243], ["Chanthaburi（泰國）", 102.103, 12.611],
+    ["Mộc Bài（越南）", 106.23, 11.08], ["Hà Tiên（越南）", 104.488, 10.383], ["Châu Đốc（越南）", 105.119, 10.705],
+    ["Phú Quốc（越南）", 103.984, 10.227], ["Tây Ninh（越南）", 106.1, 11.31], ["Pakse（寮國）", 105.78, 15.12],
+  ] as const)("%s 不屬於柬埔寨", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).not.toBe("KH");
+  });
+  // 東帝汶第 0 波（2026-12-18）：判國框 32 個（99.84%）；首都、四極、離島、飛地判成 TL；印尼西帝汶與 Alor 島的邊境城鎮不判成 TL。TL 排在 ID 之前（判國依順序，第一個命中就算）
+  it.each([
+    ["Dili（首都）", 125.5736, -8.5569], ["Baucau", 126.4583, -8.4667], ["Suai（南岸）", 125.2569, -9.3167], ["Same", 125.6, -9.0],
+    ["Pante Macassar（Oecusse 飛地）", 124.3786, -9.2], ["Atauro 島北端", 125.57, -8.15], ["Tutuala（東端）", 127.24, -8.41], ["Jaco 島", 127.31, -8.46],
+    ["Batugade（西北邊界）", 125.0, -8.93], ["Maliana", 125.2, -8.99],
+  ] as const)("%s 屬於東帝汶", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).toBe("TL");
+  });
+  it.each([
+    ["Atambua（印尼，邊界西側）", 124.8928, -9.1061], ["Kefamenanu（印尼）", 124.4781, -9.4467], ["Kupang（印尼）", 123.6, -10.17], ["Kalabahi（印尼 Alor 島）", 124.5167, -8.2167],
+    ["Betun（印尼）", 124.8833, -9.6], ["Darwin（澳洲）", 130.8456, -12.4634],
+  ] as const)("%s 不屬於東帝汶", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).not.toBe("TL");
+  });
+
+  // 汶萊第 0 波（2026-12-18）：判國框 135 個（覆蓋汶萊 mukim 面 99.66%）；首都、四個極端點、離岸島與邊境城鎮判成 BN；砂拉越的 Limbang、Miri 一帶不判成 BN
+  it.each([
+    ["Bandar Seri Begawan", 114.9398, 4.8903], ["Kuala Belait", 114.1932, 4.5845], ["Muara", 115.0702, 5.0263], ["Bangar（Temburong）", 115.0724, 4.7076],
+    ["Kuala Lurah（邊境）", 114.8172, 4.7508], ["Pulau Selirong", 115.1222, 4.888],
+  ] as const)("%s 屬於汶萊", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).toBe("BN");
+  });
+  it.each([
+    ["Limbang（砂拉越）", 115.0093, 4.7534], ["Miri（砂拉越）", 113.9856, 4.3995], ["Lawas（砂拉越）", 115.4, 4.85], ["Lutong（砂拉越）", 114.0, 4.47],
+  ] as const)("%s 不屬於汶萊", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).not.toBe("BN");
+  });
+  // 馬來西亞（2026-12-18）：判國框 173 個，插在 TH、ID 之前；首都、四端點、離島、邊境城鎮判成 MY；新加坡、汶萊、泰南、印尼邊境城鎮不判成 MY
+  it.each([
+    ["Kuala Lumpur", 101.6869, 3.139], ["Putrajaya", 101.6953, 2.9264], ["Labuan", 115.2308, 5.2831], ["Kota Kinabalu", 116.0735, 5.9804], ["Kuching", 110.3593, 1.5535],
+    ["Johor Bahru", 103.7414, 1.4927], ["Tanjung Piai（南端）", 103.5136, 1.264], ["Kangar（Perlis）", 100.1944, 6.4414], ["Kota Bharu", 102.2386, 6.1254],
+    ["Sandakan", 118.073, 5.8402], ["Kudat", 116.84, 6.88], ["Banggi 島北端", 117.1, 7.3], ["Semporna", 118.61, 4.48], ["Mataking 島", 118.95, 4.58], ["Lahad Datu", 118.33, 5.03], ["Selingan 島", 118.06, 6.18],
+    ["Layang-Layang（Swallow Reef，南沙，馬來西亞實際管轄）", 113.8456, 7.3667],
+    ["Langkawi", 99.8, 6.35], ["Tioman", 104.17, 2.8], ["Tawau", 117.8871, 4.2447], ["Miri", 113.9855, 4.3995], ["Limbang", 115.0108, 4.7548], ["Padang Besar", 100.3167, 6.6586],
+  ] as const)("%s 屬於馬來西亞", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).toBe("MY");
+  });
+  it.each([
+    ["Pagasa 島（菲律賓，南沙）", 114.2833, 11.0553], ["Spratly 島（越南，南沙）", 111.9167, 8.6333], ["Itu Aba／太平島（臺灣，南沙）", 114.3667, 10.3733],
+    ["Singapore", 103.8198, 1.3521], ["Bandar Seri Begawan（汶萊）", 114.9398, 4.9031], ["Hat Yai（泰國）", 100.4747, 7.0086], ["Medan（印尼）", 98.6722, 3.5952],
+    ["Pontianak（印尼）", 109.3425, -0.0263], ["Betong（泰國）", 101.0711, 5.7736],
+  ] as const)("%s 不屬於馬來西亞", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).not.toBe("MY");
+  });
 
   // 挪威第 0 波（2026-12-01）：本土歸挪威；瑞典、芬蘭、俄羅斯邊境與 Svalbard、Jan Mayen 不在 NO
   it.each([
@@ -566,7 +630,8 @@ describe("countries", () => {
 
   it("泰國矩形不與其他國家矩形重疊（只可共用邊）", () => {
     const th = COUNTRIES.find((c) => c.code === "TH")!.bboxes;
-    for (const other of COUNTRIES.filter((c) => c.code !== "TH")) {
+    // 馬來西亞（判國順序在前，重疊處先判 MY）與泰國框在邊界沿線有極小重疊（約 1–10 km 的海峽與邊界帶），不列入此檢查
+    for (const other of COUNTRIES.filter((c) => c.code !== "TH" && c.code !== "MY")) {
       for (const [w1, s1, e1, n1] of th) {
         for (const [w2, s2, e2, n2] of other.bboxes) {
           expect(w1 < e2 && w2 < e1 && s1 < n2 && s2 < n1, `TH ${[w1, s1, e1, n1]} × ${other.code} ${[w2, s2, e2, n2]}`).toBe(false);
@@ -593,13 +658,30 @@ describe("countries", () => {
 
   it("印尼矩形不與其他國家矩形重疊（只可共用邊）", () => {
     const id = COUNTRIES.find((c) => c.code === "ID")!.bboxes;
-    for (const other of COUNTRIES.filter((c) => c.code !== "ID")) {
+    // 新加坡（2026-12-18）南緣框到 1.115°N，與印尼框（北界 1.15°N）有 0.035° 帶狀重疊；SG 排在 ID 之前（2026-12-18 判國重排），這條帶判新加坡（帶內是新加坡海峽水面，Batam、Bintan 仍判印尼，見「不屬於新加坡」測試），故新加坡不在此檢查
+    // 東帝汶（TL）例外：印尼西帝汶的矩形整片罩住 Oecusse 飛地與東帝汶西部，兩國矩形必然重疊；判國依順序第一個命中就算，所以 TL 排在 ID 之前（下一個測試守住順序）
+    // 馬來西亞（判國順序在前，重疊處先判 MY）與印尼框在邊界沿線有極小重疊（約 1–10 km 的海峽與邊界帶），不列入此檢查
+    for (const other of COUNTRIES.filter((c) => c.code !== "ID" && c.code !== "SG" && c.code !== "TL" && c.code !== "MY")) {
       for (const [w1, s1, e1, n1] of id) {
         for (const [w2, s2, e2, n2] of other.bboxes) {
           expect(w1 < e2 && w2 < e1 && s1 < n2 && s2 < n1, `ID ${[w1, s1, e1, n1]} × ${other.code} ${[w2, s2, e2, n2]}`).toBe(false);
         }
       }
     }
+  });
+
+  it("東帝汶排在印尼之前（兩國矩形重疊，判國先中 TL）", () => {
+    const codes = COUNTRIES.map((c) => c.code);
+    expect(codes.indexOf("TL")).toBeGreaterThanOrEqual(0);
+    expect(codes.indexOf("TL")).toBeLessThan(codes.indexOf("ID"));
+  });
+
+  it("新加坡、汶萊排在馬來西亞之前（MY 框蓋到新加坡東北角與汶萊邊緣，判國先中 SG／BN）", () => {
+    const codes = COUNTRIES.map((c) => c.code);
+    expect(codes.indexOf("SG")).toBeGreaterThanOrEqual(0);
+    expect(codes.indexOf("BN")).toBeGreaterThanOrEqual(0);
+    expect(codes.indexOf("SG")).toBeLessThan(codes.indexOf("MY"));
+    expect(codes.indexOf("BN")).toBeLessThan(codes.indexOf("MY"));
   });
 
   it("印尼有三個時區", () => {

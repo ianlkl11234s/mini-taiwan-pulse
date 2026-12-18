@@ -62,9 +62,12 @@ CI 在 PR 時跑、`layer-onboarding` 在接線時跑、`wrap-up` 在 session �
 
 ```bash
 bash scripts/audit/weekly/run_all.sh
+# 非零時也核對本輪 _all.json；過期、空檔、格式錯誤、ok:false 一律列 blocked。
+# 跨 repo 接手與期限彙整（缺 sibling 或 ref 時記錄盲區）
+npm run portfolio
 ```
 
-六支收集器依序跑，任一支失敗不中斷其他支，結果彙整到 `.claude/.cache/weekly-audit/_all.json`。
+八支收集器依序跑，任一支失敗不中斷其他支，結果彙整到 `.claude/.cache/weekly-audit/_all.json`。
 
 | 收集器 | 蓋到的檢查項 |
 |---|---|
@@ -171,6 +174,7 @@ A1 能抓到**動態表**斷更，半動態／靜態資料的過期只能靠 F2 
 
 ## 腳本實作陷阱（改收集器前必讀）
 
+0. A3 對絕對網址保留原 URL，A4 只比較本機相對資產。D1 讀完整國家包，README 的 A–D 可能有後註；CI 的總數與 L2 檢查不含側欄主題統計。D4 只在有設定 PULSE_AUDIT_MEMORY_PATH 時掃全域記憶。週中已有報告時，另存 -vm2 或下一號，勿用舊報告抵週日巡檢。
 1. `src/data/layerParamsSpec.ts` 含非文字位元組，**BSD grep 會判成 binary 並靜默回空**（不報錯）。
    用 import 讀，或 `grep -a`。
 2. **資料夾層級 `git log -1` 會被批次 commit 洗掉**（一個 `docs(backlog): reorganize…`

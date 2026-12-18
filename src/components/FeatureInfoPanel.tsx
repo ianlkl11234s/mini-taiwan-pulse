@@ -21,6 +21,11 @@ import { AT_DATA_KEYS } from "../countries/at/keys";
 import { FI_DATA_KEYS } from "../countries/fi/keys";
 import { DK_DATA_KEYS } from "../countries/dk/keys";
 import { MT_DATA_KEYS } from "../countries/mt/keys";
+import { SG_DATA_KEYS } from "../countries/sg/keys";
+import { KH_DATA_KEYS } from "../countries/kh/keys";
+import { TL_DATA_KEYS } from "../countries/tl/keys";
+import { BN_DATA_KEYS } from "../countries/bn/keys";
+import { MY_DATA_KEYS } from "../countries/my/keys";
 import { FR_DATA_KEYS } from "../countries/fr/keys";
 import { CA_WAVE_KEYS } from "../countries/ca/keys";
 import { G53_SELF_FOOTER_KEYS } from "../data/atlasLayerTypes";
@@ -66,6 +71,11 @@ const FOOTER_SELF_MANAGED_LAYER_TYPES = new Set<string>([
   ...FI_DATA_KEYS,
   ...DK_DATA_KEYS,
   ...MT_DATA_KEYS,
+  ...SG_DATA_KEYS,
+  ...KH_DATA_KEYS,
+  ...TL_DATA_KEYS,
+  ...BN_DATA_KEYS,
+  ...MY_DATA_KEYS,
   ...FR_DATA_KEYS,
   "usAdminBoundaries",
   "usPopulation",
@@ -439,6 +449,8 @@ export function FeatureInfoPanel({ feature, onClose, reservoirContext, isDarkThe
         backdropFilter: "blur(14px)",
         WebkitBackdropFilter: "blur(14px)",
         border: `1px solid ${c.border}`,
+        // 開啟時程式 focus 只為了接 Esc；容器不是可操作控制項，不畫瀏覽器預設 focus 外框（設計規範 §5.2 框色固定）
+        outline: "none",
         borderRadius: RADIUS.xl,
         padding: "12px 14px",
         fontFamily: FONT_CJK,
@@ -448,6 +460,7 @@ export function FeatureInfoPanel({ feature, onClose, reservoirContext, isDarkThe
       {/* Close button */}
       <button
         type="button"
+        className="fi-close"
         aria-label={i18n.t("popup.common.close")}
         title={i18n.t("popup.common.close")}
         onClick={onClose}

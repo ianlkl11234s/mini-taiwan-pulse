@@ -178,11 +178,152 @@ test('flight-trails 指標檔維持 no-store', async () => {
   assert.equal(res.headers.get('cache-control'), 'no-store');
 });
 
-// 內部工具頁正式站不公開：dist 裡有檔也要 404（nginx.conf 同規則，但正式站走 Worker，nginx 那份不會生效）
+// 內部工具頁正式站不公開：dist 裡有檔也要 404（原 nginx.conf 同規則，已於 ZB-1 刪除）
 for (const p of ['/tools', '/tools/', '/tools/design-system.html', '/three-showcase.html', '/statistics-accessibility-review.html']) {
   test(`內部工具頁回 404：${p}`, async () => {
     const { res, hits } = await route(p, { dist: { [p]: 'x', '/index.html': '<html></html>' } });
     assert.equal(res.status, 404);
     assert.equal(hits.length, 0);
+  });
+}
+
+// ── ZB-1：nginx.conf 退役後，安全標頭／快取政策／SPA fallback／blog 轉址的契約改由 Worker 守（原 nginx*.test.ts 的等價斷言）──
+const HSTS_VALUE = 'max-age=31536000'; // 不帶 includeSubDomains／preload（itsmigu.com 底下還有其他子網域）
+const MUTABLE = 'public, max-age=300, must-revalidate';
+const IMMUTABLE = 'public, max-age=31536000, immutable';
+const ONE_DAY = 'public, max-age=86400';
+const SWR = 'public,max-age=60,s-maxage=60,stale-while-revalidate=300';
+const hdr = (res, k) => res.headers.get(k);
+
+test('主站 /：只允許同源嵌入，並強制 object-src／base-uri；HSTS 不帶 includeSubDomains', async () => {
+  for (const p of ['/', '/about', '/map/taiwan']) {
+    const { res } = await route(p, { dist: { '/index.html': '<html></html>' } });
+    assert.equal(res.status, 200, p);
+    assert.equal(hdr(res, 'x-frame-options'), 'SAMEORIGIN', p);
+    assert.equal(hdr(res, 'content-security-policy'), "frame-ancestors 'self'; object-src 'none'; base-uri 'self'", p);
+    assert.equal(hdr(res, 'strict-transport-security'), HSTS_VALUE, p);
+    assert.equal(hdr(res, 'cache-control'), 'no-cache', p);
+    assert.ok(!hdr(res, 'content-security-policy').includes('frame-ancestors *'), p);
+  }
+});
+
+test('/embed 與 /embed.html：可被任意網站嵌入，不送 X-Frame-Options', async () => {
+  for (const p of ['/embed', '/embed.html']) {
+    const { res } = await route(p, { dist: { '/embed.html': '<html></html>' } });
+    assert.equal(res.status, 200, p);
+    assert.equal(hdr(res, 'content-security-policy'), "frame-ancestors *; object-src 'none'; base-uri 'self'", p);
+    assert.equal(hdr(res, 'x-frame-options'), null, p);
+    assert.equal(hdr(res, 'strict-transport-security'), HSTS_VALUE, p);
+  }
+});
+
+test('/privacy 與 /privacy.html：不給 iframe、每次 revalidate、可被收錄', async () => {
+  for (const p of ['/privacy', '/privacy.html']) {
+    const { res } = await route(p, { dist: { '/privacy.html': '<html></html>' } });
+    assert.equal(res.status, 200, p);
+    assert.match(hdr(res, 'content-security-policy'), /frame-ancestors 'none'/, p);
+    assert.equal(hdr(res, 'cache-control'), 'no-cache', p);
+    assert.equal(hdr(res, 'x-content-type-options'), 'nosniff', p);
+    assert.equal(hdr(res, 'strict-transport-security'), HSTS_VALUE, p);
+    assert.equal(hdr(res, 'x-robots-tag'), null, p);
+  }
+});
+
+test('/card/<slug> 回 card.html：不給 iframe、不快取、不收錄、CSP 只開必要來源；/card 本身 404', async () => {
+  const { res } = await route('/card/abc', { dist: { '/card.html': '<html></html>' } });
+  assert.equal(res.status, 200);
+  const csp = hdr(res, 'content-security-policy');
+  assert.match(csp, /frame-ancestors 'none'/);
+  assert.ok(!csp.includes('frame-ancestors *'));
+  assert.equal(hdr(res, 'cache-control'), 'no-store');
+  assert.equal(hdr(res, 'x-robots-tag'), 'noindex');
+  assert.equal(hdr(res, 'x-content-type-options'), 'nosniff');
+  for (const host of ['https://utcmcikhvxnohbxchbrs.supabase.co', 'https://data.itsmigu.com', 'https://protomaps.github.io']) assert.ok(csp.includes(host), host);
+  const bare = await route('/card', { dist: { '/card.html': '<html></html>' } });
+  assert.equal(bare.res.status, 404);
+});
+
+test('dotfile 一律 404，不回 SPA index.html', async () => {
+  for (const p of ['/.well-known/x', '/.git/config', '/geo/.hidden.json']) {
+    const { res, hits } = await route(p, { dist: { [p]: 'x', '/index.html': '<html></html>' } });
+    assert.equal(res.status, 404, p);
+    assert.equal(hits.length, 0, p);
+  }
+});
+
+test('/assets/ 一年 immutable', async () => {
+  const { res } = await route('/assets/main-abc123.js', { dist: { '/assets/main-abc123.js': 'x' } });
+  assert.equal(res.status, 200);
+  assert.equal(hdr(res, 'cache-control'), IMMUTABLE);
+});
+
+// 靜態資料快取政策（原 nginx map $uri $static_cache_control）：manifest／_current 指標短快取、帶日期或內容雜湊檔名 immutable、其餘一天
+for (const [p, expected] of [
+  ['/world/jp_accommodation_density_450m_20260910.pmtiles', IMMUTABLE],
+  ['/network_structures/official_bridges_hsinchu_20260924.pmtiles', IMMUTABLE],
+  ['/embed-rail/rail_slim.0a1b2c3d4e.json.gz', IMMUTABLE],
+  ['/public_life/manifest.json', MUTABLE],
+  ['/police_justice/speed_zone_segments/_manifest.json', MUTABLE],
+  ['/world/jp_world_heritage_unesco_current.geojson', MUTABLE],
+  ['/x/manifest_20260101.json', MUTABLE], // 指標規則優先於日期規則
+  ['/world/jp_railways.pmtiles', ONE_DAY],
+  ['/world/jp_wildlife_protection_moe_202504.pmtiles', ONE_DAY],
+  ['/geo/h3_8a2a1072b59ffff.json', ONE_DAY],
+]) {
+  test(`快取政策：${p} → ${expected}`, async () => {
+    const { res } = await route(p, { r2: { [p]: 'x' }, dist: { [p]: 'x' } });
+    assert.equal(res.status, 200);
+    assert.equal(hdr(res, 'cache-control'), expected);
+  });
+}
+
+// SPA fallback 不產生 soft-404（SEO-3）：無副檔名 → index.html 200；有副檔名找不到 → 404
+test('SPA fallback：缺的檔（有副檔名）回 404，路由（無副檔名）回 index.html 200', async () => {
+  const dist = { '/index.html': '<html></html>' };
+  for (const missing of ['/robots.txt', '/sitemap.xml', '/llms.txt', '/foo.png', '/a/b.geojson']) {
+    const { res } = await route(missing, { dist });
+    assert.equal(res.status, 404, missing);
+  }
+  for (const spa of ['/', '/about', '/map/taiwan', '/some-route']) {
+    const { res } = await route(spa, { dist });
+    assert.equal(res.status, 200, spa);
+  }
+});
+
+test('/blog：無斜線 301、舊 /blog/rail/… 301 到新網址、缺頁 404、安全標頭 script-src 只開 self', async () => {
+  const loc = async (p) => { const { res } = await route(p); return [res.status, hdr(res, 'location')]; };
+  assert.deepEqual(await loc('/blog'), [301, '/blog/']);
+  assert.deepEqual(await loc('/blog/foo'), [301, '/blog/foo/']);
+  assert.deepEqual(await loc('/blog/layers/bar'), [301, '/blog/layers/bar/']);
+  assert.deepEqual(await loc('/blog/rail'), [301, '/blog/layers/']);
+  assert.deepEqual(await loc('/blog/rail/foo'), [301, '/blog/foo']);
+  const ok = await route('/blog/foo/', { dist: { '/blog/foo/index.html': '<html></html>' } });
+  assert.equal(ok.res.status, 200);
+  const csp = hdr(ok.res, 'content-security-policy');
+  assert.match(csp, /script-src 'self';/);
+  assert.equal(hdr(ok.res, 'cache-control'), 'no-cache');
+  assert.equal(hdr(ok.res, 'x-content-type-options'), 'nosniff');
+  assert.equal(hdr(ok.res, 'strict-transport-security'), HSTS_VALUE);
+  const miss = await route('/blog/nope/');
+  assert.equal(miss.res.status, 404);
+});
+
+// R2 純供應家族與 GFW 的 Cache-Control（原 deployContract 對 nginx location 的斷言）
+for (const [p, expected] of [
+  ['/jp-heights/assets/a.bin', IMMUTABLE],
+  ['/jp-medical/releases/a.json', IMMUTABLE],
+  ['/flight-trails/releases/20260918-v1/a.geojson', IMMUTABLE],
+  ['/global-maritime/gfw-hourly/manifest.json', SWR],
+  ['/global-maritime/gfw-hourly/v3-shadow/manifest.json', SWR],
+  ['/global-maritime/gfw-hourly/v4/manifest.json', SWR],
+  ['/global-maritime/gfw-hourly/releases/r1/a.bin', 'public,max-age=604800,s-maxage=604800,immutable'],
+  ['/global-maritime/gfw-hourly/v3-shadow/releases/r1/a.bin', 'public,max-age=604800,s-maxage=604800,immutable'],
+  ['/global-maritime/gfw-hourly/v4/releases/r1/a.bin', 'public,max-age=604800,s-maxage=604800,immutable'],
+]) {
+  test(`R2 供應的 Cache-Control：${p}`, async () => {
+    const { res, toOrigin } = await route(p, { r2: { [p]: 'x' } });
+    assert.equal(res.status, 200);
+    assert.equal(hdr(res, 'cache-control'), expected);
+    assert.equal(toOrigin, false);
   });
 }

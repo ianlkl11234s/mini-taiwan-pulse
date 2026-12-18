@@ -10,6 +10,7 @@ import { PH_CAT_OTHER_ID, lineWidthByCatValues } from "../../data/intlLayerShare
 import type { L3, PhCat, PhCatGetter, PhField, PhLayerSpec, PhNote, PhPart } from "../../data/intlLayerShared";
 import type { FrDataKey } from "./keys";
 import type { LayerSourceInfo } from "../../data/layerSourceInfo";
+import { FR_FILL_SPECS } from "./frFillSpecs";
 
 export type { L3 } from "../../data/intlLayerShared";
 export { pickL3, phText } from "../../data/intlLayerShared";
@@ -369,7 +370,7 @@ export const FR_DATA_SPECS: readonly FrLayerSpec[] = [
       { prop: "dep_name", label: l3("省（Département）", "Department", "県（デパルトマン）"), unlessSameAs: "com_name" },
     ],
     legendNotes: [
-      l3("INSEE 法定人口÷面積（EPSG:6933 等積投影）：101 省、34,875 市鎮，全國 6,835 萬人；INSEE 200 m 格網（Filosofi）下載點 2026-12-05 失效，暫用市鎮", "INSEE legal population ÷ area (equal-area EPSG:6933): 101 departments and 34,875 communes, 68.35 million people in total; the INSEE 200 m grid (Filosofi) download failed on 2026-12-05, so communes are used for now", "INSEE 法定人口÷面積（正積図法 EPSG:6933）：101 県・34,875 コミューン、全国 6,835 万人。INSEE 200 m メッシュ（Filosofi）は 2026-12-05 時点で取得不可のためコミューン単位"),
+      l3("INSEE 法定人口÷面積（以等積投影計算面積）：101 省、34,875 市鎮，全國 6,835 萬人；INSEE 200 m 格網（Filosofi）下載點 2026-12-05 失效，暫用市鎮", "INSEE legal population ÷ area (equal-area EPSG:6933): 101 departments and 34,875 communes, 68.35 million people in total; the INSEE 200 m grid (Filosofi) download failed on 2026-12-05, so communes are used for now", "INSEE 法定人口÷面積（正積図法 EPSG:6933）：101 県・34,875 コミューン、全国 6,835 万人。INSEE 200 m メッシュ（Filosofi）は 2026-12-05 時点で取得不可のためコミューン単位"),
     ],
     popupNotes: [], sourceOrg: "INSEE — Populations légales；IGN ADMIN EXPRESS", sourceUrl: "https://www.insee.fr/fr/statistiques/zones/7725600",
     license: LO2_L, fetchedAt: FR_FETCHED_AT, opacity: 0.7, loading: loading("人口密度", "population density", "人口密度"),
@@ -817,14 +818,26 @@ export const FR_DATA_SPECS: readonly FrLayerSpec[] = [
     license: LO2_L, fetchedAt: FR_FETCHED_AT, loading: loading("法院、監所", "courts and prisons", "裁判所・刑務所"), sourceNotes: [AREA_NOTE],
   },
   {
-    key: "frMuseums", file: "fr_museums.pmtiles", sourceId: "fr-museums", srcMinzoom: 5, srcMaxzoom: 14, color: "#d749c7", count: 1_468,
-    parts: [point("fr-museums-circle", "museums", 5, constGetter("museum"))],
-    cats: one("museum", MAGENTA, "博物館", "Museum", "博物館"),
+    key: "frMuseums", file: "fr_museums_v2.pmtiles", sourceId: "fr-museums", srcMinzoom: 4, srcMaxzoom: 14, color: "#d749c7", count: 2_140,
+    parts: [point("fr-museums-circle", "museums", 4, propGetter("kind"))],
+    cats: [
+      idc("mdf", MAGENTA, "「法國博物館」認證館", "Musée de France (accredited museum)", "Musée de France（認定博物館）"),
+      idc("other", VIOLET, "其他博物館（IGN 地形資料庫區域，未對應到認證名冊）", "Other museums (IGN BD TOPO areas not matched to the accredited register)", "その他の博物館（BD TOPO 区域、認定名簿と未対応）"),
+    ],
     title: { props: ["name"], fallback: l3("博物館", "Museum", "博物館") },
-    fields: [...DEP_FIELDS],
-    legendNotes: [l3("IGN BD TOPO「博物館」區域 1,468 處（面轉代表點）", "IGN BD TOPO museum areas (polygons as points)", "IGN BD TOPO の博物館区域（面を代表点に変換）")],
-    popupNotes: [NEAREST], sourceOrg: IGN, sourceUrl: IGN_URL,
-    license: LO2_L, fetchedAt: FR_FETCHED_AT, loading: loading("博物館", "museums", "博物館"), sourceNotes: [AREA_NOTE],
+    fields: [
+      { prop: "domain", label: l3("主題領域（第一項）", "Main subject area", "主分野"), map: {
+        archaeology: l3("考古", "Archaeology", "考古学"), decorative: l3("裝飾藝術", "Decorative arts", "装飾美術"), fine_arts: l3("美術", "Fine arts", "美術"),
+        ethnology: l3("民族學", "Ethnology", "民族学"), history: l3("歷史", "History", "歴史"), modern_art: l3("現當代藝術", "Modern and contemporary art", "近現代美術"),
+        nature_science: l3("自然科學", "Natural sciences", "自然科学"), technology: l3("技術與產業", "Technology and industry", "技術・産業"), photo: l3("攝影", "Photography", "写真"),
+        science: l3("基礎科學", "Basic sciences", "基礎科学"), other: l3("其他", "Other", "その他") } },
+      { prop: "city", label: l3("市鎮", "Commune", "コミューン") },
+      { prop: "appellation_date", label: l3("獲認證日期", "Accreditation date", "認定日") },
+      ...DEP_FIELDS,
+    ],
+    legendNotes: [l3("博物館 2,140 處（v2）：文化部 Muséofile 的 Musée de France 認證博物館 1,214 處（含主題領域），加上 IGN BD TOPO 博物館區域中 300 m 內沒有認證館者 926 處（BD TOPO 另有 542 處與認證館同址，不重複收）；取代 2026-12-05 版（只有 BD TOPO 1,468 處、無分類）；電話不輸出", "Museums v2: 2,140 — 1,214 Musées de France accredited museums from the Ministry of Culture's Muséofile (with subject area) plus 926 IGN BD TOPO museum areas with no accredited museum within 300 m (another 542 BD TOPO areas coincide with accredited museums and are not repeated); replaces the 2026-12-05 version (BD TOPO only, 1,468, no categories); phone omitted", "博物館 v2：2,140 件。文化省 Muséofile の Musée de France 認定博物館 1,214 件（主分野つき）と、認定館が 300 m 以内にない IGN BD TOPO 博物館区域 926 件（認定館と同地点の 542 件は重複として除外）。2026-12-05 版（BD TOPO のみ 1,468 件・分類なし）を置換。電話は出力しない")],
+    popupNotes: [NEAREST], sourceOrg: "Ministère de la Culture — Muséofile；IGN — BD TOPO®", sourceUrl: "https://www.data.gouv.fr/datasets/musees-de-france-base-museofile",
+    license: LO2_L, fetchedAt: "2026-12-16", loading: loading("博物館", "museums", "博物館"), sourceNotes: [AREA_NOTE],
   },
   {
     key: "frCemeteries", file: "fr_cemeteries.pmtiles", sourceId: "fr-cemeteries", srcMinzoom: 5, srcMaxzoom: 14, color: "#94a3b8", count: 49_860, heat: { intensity: 2.5 },
@@ -841,6 +854,7 @@ export const FR_DATA_SPECS: readonly FrLayerSpec[] = [
     popupNotes: [NEAREST], sourceOrg: IGN, sourceUrl: IGN_URL,
     license: LO2_L, fetchedAt: FR_FETCHED_AT, loading: loading("墓園", "cemeteries", "墓地"), sourceNotes: [AREA_NOTE],
   },
+  ...FR_FILL_SPECS, // 補洞 10 層（2026-12-16）
 ];
 /** 類別多選選項（zh 標籤；layerParamsSpec 用）。 */
 export const frCatOptions = (spec: PhLayerSpec<string>): { value: string; label: string }[] =>
@@ -852,6 +866,6 @@ export const FR_SPEC_BY_KEY: Readonly<Record<FrDataKey, FrLayerSpec>> = Object.f
 const st = (t: string | L3) => (typeof t === "string" ? t : { "zh-TW": t.zh, en: t.en, ja: t.ja });
 /** 法國各層來源表；sourceInfo.ts 展開進國家包。 */
 export const FR_SOURCE_INFO: Record<string, LayerSourceInfo> = Object.fromEntries(FR_DATA_SPECS.map((sp) => [sp.key, {
-  org: st(sp.sourceOrg), license: st(sp.license), url: sp.sourceUrl, asOf: FR_FETCHED_AT,
+  org: st(sp.sourceOrg), license: st(sp.license), url: sp.sourceUrl, asOf: sp.fetchedAt,
   ...(sp.sourceNotes?.length ? { notes: sp.sourceNotes.map((n) => st(n) as never) } : {}), from: "popup",
 } satisfies LayerSourceInfo]));

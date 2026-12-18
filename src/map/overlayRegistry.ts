@@ -344,6 +344,7 @@ import {
 } from "../data/businessDemographicsTypes";
 import { IXP_REGION_COLOR_EXPR } from "../data/telecomTypes";
 import { allMultiSelectBitmask, multiSelectFilter, multiSelectOpacityExpression } from "../data/multiSelectMapbox";
+import { SPORTS_EVENTS_LAYER_COLOR, sportsRouteColor, sportsRouteFocusColor, sportsRouteFocusFilter } from "../data/sportsEventTypes";
 import {
   accessibleFacilityFilter, bicycleSupportServiceFilter, disasterShelterTypeFilter,
   publicToiletTypeFilter, recyclingMaterialFilter,
@@ -3576,6 +3577,74 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
           ...labelHaloPaint(isDark),
           "text-opacity": params?.publicToiletsOpacity ?? 0.75,
         }),
+      },
+    ],
+  },
+
+  // ── 運動賽事：路線排在場館點之前（z-order：點在上）──
+  // focus 子圖層平時空篩選（不畫），點選場館時由 useSportsEventRouteHighlight 換成該館 venue_id（P-6 例外：跨圖層關聯，無光暈）。
+  // suffix 仍不可用 highlight／selected 等裝飾字（withPointSpec 會把裝飾子圖層的 line-opacity 壓成 0）。
+  {
+    id: "sportsEventRoutes",
+    opacityParam: "sportsEventRoutesOpacity",
+    sourceUrl: "./sports/sports_event_routes_20261217.geojson",
+    sourceId: "sports-event-routes",
+    attribution: "彙整自主辦公開路線圖與賽事簡章",
+    rebuildOnParamChange: ["line", "focus"],
+    layers: [
+      {
+        suffix: "line",
+        type: "line",
+        layout: { "line-cap": "round", "line-join": "round" },
+        paint: (isDark, params) => ({
+          "line-color": sportsRouteColor(isDark),
+          "line-width": lineWidthExpr("standard", params?.sportsEventRoutesWidth ?? 1),
+          "line-opacity": 0.85,
+        }),
+      },
+      {
+        suffix: "focus",
+        type: "line",
+        layout: { "line-cap": "round", "line-join": "round" },
+        filter: sportsRouteFocusFilter(null),
+        paint: (isDark, params) => ({
+          "line-color": sportsRouteFocusColor(isDark),
+          "line-width": lineWidthExpr("emphasis", params?.sportsEventRoutesWidth ?? 1),
+          "line-opacity": 1,
+        }),
+      },
+    ],
+  },
+  // 運動賽事場館：hook 依篩選逐館重算 n 後 setData（0 場不輸出）；半徑依 n 開根號（泡泡 B），大概位置（kind=approximate）空心。
+  // 描邊色寫在 case 分支（approximate＝圖層色）：withPointSpec 只把 fallback 換成標準描邊。
+  {
+    id: "sportsEvents",
+    opacityParam: "sportsEventsOpacity",
+    sourceUrl: "./geo/_empty.geojson",
+    sourceId: "sports-event-venues",
+    attribution: "彙整自政府開放資料與公開賽事平台",
+    dynamicData: true,
+    layers: [
+      {
+        suffix: "circle",
+        type: "circle",
+        layout: {
+          // 小的、場館級的畫在上面（大圈與大概位置不擋住小點）
+          "circle-sort-key": ["+", ["case", ["==", ["get", "kind"], "approximate"], 0, 1000], ["-", 0, ["coalesce", ["get", "n"], 1]]],
+        },
+        paint: (_isDark, params) => {
+          const scale = params?.sportsEventsScale ?? 1;
+          const approx = ["==", ["get", "kind"], "approximate"];
+          const base = ["+", 2.5, ["*", 2.2, ["sqrt", ["max", 1, ["coalesce", ["get", "n"], 1]]]]];
+          return {
+            "circle-radius": ["interpolate", ["linear"], ["zoom"], 6, ["*", base, 0.8 * scale], 12, ["*", base, 1.25 * scale]] as unknown as number,
+            "circle-color": SPORTS_EVENTS_LAYER_COLOR,
+            "circle-opacity": ["case", approx, 0.08, 0.85] as unknown as number,
+            "circle-stroke-color": ["case", approx, SPORTS_EVENTS_LAYER_COLOR, "#ffffff"] as unknown as string,
+            "circle-stroke-width": ["case", approx, 1.8, 1] as unknown as number,
+            "circle-stroke-opacity": ["case", approx, 1, 0.9] as unknown as number,
+          };
+        },
       },
     ],
   },

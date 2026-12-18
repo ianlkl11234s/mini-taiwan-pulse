@@ -65,6 +65,8 @@ export const THEME_HEATMAP_PALETTE: Readonly<Record<string, PaletteId>> = {
 export const HEATMAP_PALETTE_OVERRIDES: Readonly<Record<string, PaletteId>> = {
   // 衛星植被擾動（實驗）事件代表點（模擬面板主題不在主題表；同災害語意用紅）（2026-12-09）
   operaDistEvents: "rocket",
+  // 柬埔寨（2026-12-18）：轟炸與未爆彈同為「災害」主題的熱區，錯開
+  khErwBaseline: "YlOrBr",
   // 泰國第 5 波：學校與幼兒班同為「教育」主題，錯開（2026-11-22）
   thKindergartens: "PuBuGn",
   // 愛沙尼亞：交通事故與公車站同為「交通」主題，錯開（2026-12-01）
@@ -73,6 +75,9 @@ export const HEATMAP_PALETTE_OVERRIDES: Readonly<Record<string, PaletteId>> = {
   nlTrafficAccidents: "YlOrBr",
   // 印尼：橋梁與地名同為大點層，錯開（2026-11-23）
   idPlaceNames: "PuBuGn",
+  // 法國補洞（2026-12-16）：同國同主題的大點層錯開（文化三層、水資源（取水設施改用點，無熱區））
+  frCultureVenues: "batlow",
+  frHeritage: "bilbao",
   // 英國（使用者點名）
   gbGreenspace: "viridis",
   gbSportsFacilities: "PuBuGn",

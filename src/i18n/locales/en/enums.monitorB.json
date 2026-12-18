@@ -37,7 +37,6 @@
   "enum.pressureLevel.alert": "Alert",
   "enum.pressureLevel.emergency": "Emergency",
   "enum.cdcDisease.flu": "Influenza-like illness",
-  "enum.cdcDisease.dengue": "Dengue fever",
   "enum.cdcDisease.entero": "Enterovirus",
   "enum.cdcUnit.門急診/週": "Outpatient/ER visits per week",
   "enum.cdcUnit.本週確診": "Confirmed this week",

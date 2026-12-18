@@ -1,0 +1,120 @@
+import { FONT_DATA, FONT_SIZE } from "../../styles/designTokens";
+import { Row, Title, PopupScroll } from "./shared";
+import { useFeatureTheme, LIGHT_FEATURE } from "./featureTheme";
+import { useLocale } from "../../state/localeStore";
+import { placeName } from "../../i18n/placeText";
+import {
+  SPORTS_EVENTS_LAYER_COLOR, SPORTS_EVENT_CATEGORIES, SPORTS_EVENT_STATUSES, SPORTS_ROUTE_GRADE_KEYS,
+  sportsCategoryBucket, sportsRouteColor, sportsStatusBucket, type SportsActivity,
+} from "../../data/sportsEventTypes";
+import type { MessageKey } from "../../i18n/keys";
+
+// ── 運動賽事場館 popup：先放數字（目前篩選下的場數），再列活動。
+// 篩選說明、資料日期、來源在圖層「說明・來源」（layerSourceInfo.data.ts），popup 只放逐館不同的內容（§5.2）。
+
+function parseActs(v: unknown): SportsActivity[] {
+  if (typeof v !== "string") return Array.isArray(v) ? (v as SportsActivity[]) : [];
+  try {
+    const arr = JSON.parse(v) as unknown;
+    return Array.isArray(arr) ? (arr as SportsActivity[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+/** 「2026-03-15」或「2026-03-15–03-16」 */
+function dateText(a: SportsActivity): string {
+  const s = a.start_date ?? "";
+  const e = a.end_date ?? "";
+  if (!s) return "";
+  if (!e || e === s) return s;
+  return `${s}–${e.slice(0, 4) === s.slice(0, 4) ? e.slice(5) : e}`;
+}
+
+function distanceText(km: number[] | null): string {
+  return (km ?? []).map((x) => `${x}K`).join("／");
+}
+
+export function SportsEventVenuePanel({ props }: { props: Record<string, unknown> }) {
+  const t = useFeatureTheme();
+  const i18n = useLocale();
+  const { t: tr } = i18n;
+  const acts = parseActs(props.acts);
+  const approx = props.kind === "approximate";
+  const suspect = props.coord_suspect === 1 || props.coord_suspect === "1" || props.coord_suspect === true;
+  const linkStyle = { color: t.link, textDecoration: "none" } as const;
+  const catLabel = (c: string | null) => {
+    const def = SPORTS_EVENT_CATEGORIES.find((x) => x.value === sportsCategoryBucket(c));
+    return def ? tr(def.labelKey) : (c ?? "");
+  };
+  const statusLabel = (st: string | null) => {
+    const def = SPORTS_EVENT_STATUSES.find((x) => x.value === sportsStatusBucket(st));
+    return def ? tr(def.labelKey) : (st ?? "");
+  };
+  return (
+    <>
+      <Title color={SPORTS_EVENTS_LAYER_COLOR}>{String(props.name || "") || tr("popup.sportsEvent.untitledVenue")}</Title>
+      <Row label={tr("popup.sportsEvent.count")} value={String(acts.length)} mono />
+      <Row field="county" value={placeName(String(props.county ?? ""), i18n)} />
+      {approx && <Row label={tr("popup.sportsEvent.position")} value={tr("popup.sportsEvent.approximate")} color={t.warn} />}
+      {suspect && <Row label={tr("popup.sportsEvent.position")} value={tr("popup.sportsEvent.coordSuspect")} color={t.warn} />}
+      {approx && <div style={{ padding: "3px 0", fontSize: FONT_SIZE.sm, color: t.textMuted }}>{tr("popup.sportsEvent.aboutApproximate")}</div>}
+      <PopupScroll>
+        <div role="list" aria-label={tr("popup.sportsEvent.listLabel")} style={{ display: "flex", flexDirection: "column", marginTop: 4 }}>
+          {acts.map((a, i) => {
+            const title = a.title || tr("popup.sportsEvent.untitled");
+            const meta = [catLabel(a.category), statusLabel(a.status), distanceText(a.distances_km)].filter(Boolean).join(" · ");
+            return (
+              <div role="listitem" key={`${a.activity_id}:${i}`} style={{ padding: "3px 0", borderTop: i > 0 ? `1px solid ${t.borderSoft}` : "none" }}>
+                <div style={{ fontFamily: FONT_DATA, fontVariantNumeric: "tabular-nums", color: t.textDim, fontSize: FONT_SIZE.sm }}>{dateText(a)}</div>
+                <div style={{ fontSize: FONT_SIZE.base, color: t.textStrong, lineHeight: 1.3 }}>
+                  {a.url ? <a className="fi-link" href={a.url} target="_blank" rel="noreferrer" style={linkStyle}>{title}</a> : title}
+                </div>
+                {meta && <div style={{ fontSize: FONT_SIZE.sm, color: t.textMuted }}>{meta}</div>}
+              </div>
+            );
+          })}
+        </div>
+      </PopupScroll>
+    </>
+  );
+}
+
+const CONFIDENCE_KEYS: Readonly<Record<string, MessageKey>> = {
+  high: "popup.sportsEvent.confidence.high",
+  medium: "popup.sportsEvent.confidence.medium",
+  low: "popup.sportsEvent.confidence.low",
+};
+
+// ── 賽事路線 popup：等級與信心放這裡（線色中性，不分級上色）──
+export function SportsEventRoutePanel({ props }: { props: Record<string, unknown> }) {
+  const t = useFeatureTheme();
+  const { t: tr } = useLocale();
+  const isDark = t !== LIGHT_FEATURE;
+  const num = (v: unknown) => (v === null || v === undefined || v === "" || !Number.isFinite(Number(v)) ? null : Number(v));
+  const km = (v: unknown) => { const n = num(v); return n === null ? "" : `${n} km`; };
+  const diff = num(props.diff_pct);
+  const diffText = diff === null ? "" : `${diff > 0 ? "+" : ""}${diff}%`;
+  const confidence = String(props.confidence ?? "");
+  const confidenceKey = CONFIDENCE_KEYS[confidence];
+  // 對照表查不到的代碼不印出來（§6.3），該列不顯示
+  const confidenceText = confidenceKey ? tr(confidenceKey) : "";
+  const grade = String(props.grade ?? "");
+  const gradeText = grade
+    .split("+")
+    .map((g) => (SPORTS_ROUTE_GRADE_KEYS[g.trim()] ? tr(SPORTS_ROUTE_GRADE_KEYS[g.trim()]!) : ""))
+    .filter(Boolean)
+    .join("＋");
+  return (
+    <>
+      <Title color={sportsRouteColor(isDark)}>{String(props.title || "") || tr("popup.sportsEvent.untitledRoute")}</Title>
+      <Row field="date" value={String(props.start_date ?? "")} mono />
+      <Row label={tr("popup.sportsEvent.raceCategory")} value={String(props.race_category ?? "")} />
+      <Row label={tr("popup.sportsEvent.officialKm")} value={km(props.official_km)} mono />
+      <Row label={tr("popup.sportsEvent.tracedKm")} value={km(props.traced_km)} mono />
+      <Row label={tr("popup.sportsEvent.diffPct")} value={diffText} mono />
+      <Row label={tr("popup.sportsEvent.grade")} value={gradeText} />
+      <Row label={tr("popup.sportsEvent.confidence")} value={confidenceText} />
+    </>
+  );
+}

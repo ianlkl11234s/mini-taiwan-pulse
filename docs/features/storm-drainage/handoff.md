@@ -1,4 +1,5 @@
 # Handoff — 雨水下水道（真實管徑）stormDrainage（下游視角）
+<!-- portfolio-contract: analytics:docs/data-catalog/water_resources/storm_drainage_pipes.md -->
 
 > **上游 SSOT**：`../../../../taipei-gis-analytics/docs/data-catalog/water_resources/storm_drainage_pipes.md`、`storm_drainage_manholes.md`（欄位語意、各市規則、已知陷阱）。
 > 本檔只放前端接線簡表。來源：roadmap G29 方向 C／BACKLOG TWL-5；30 天地圖挑戰 Day 14（Borgesian 1:1 地圖）。

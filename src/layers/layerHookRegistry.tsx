@@ -90,6 +90,7 @@ import {
   SocioeconomicHost, SpatialEconomyHost, YoubikeHost,
 } from "./hosts/gridHosts";
 import { AnimalAdoptionHost, AnimalShelterPressureHost, AnimalWelfarePointsHost } from "./hosts/animalWelfareHosts";
+import { SportsEventRouteHighlightHost, SportsEventsHost } from "./hosts/sportsEventsHosts";
 
 export interface LayerHookEntry {
   /** hook 名（同名多次呼叫加 `:後綴` 區分）—— 也是 `window.__layerRenderCounts` 的 key */
@@ -126,6 +127,8 @@ export const LAYER_HOOK_REGISTRY: readonly LayerHookEntry[] = slottedList<LayerH
   { id: "useSelectedFeatureHalo", keys: [], Host: SelectedFeatureHaloHost },
   // 台灣圖層延伸 B3：點地政事務所點 → 高亮轄區面（跨 govServiceOffices 與 landOfficeJurisdiction）
   { id: "useLandOfficeHighlight", keys: [], Host: LandOfficeHighlightHost },
+  // 運動賽事：hover／點選場館 → 高亮該場館的賽事路線（跨 sportsEvents 與 sportsEventRoutes）
+  { id: "useSportsEventRouteHighlight", keys: [], Host: SportsEventRouteHighlightHost },
 
   // ── 水資源 / 水利（L784-897）──
   { id: "useReservoirStatusLayer", keys: ["waterReservoirs"], Host: ReservoirStatusHost },
@@ -293,6 +296,11 @@ export const LAYER_HOOK_REGISTRY: readonly LayerHookEntry[] = slottedList<LayerH
   countrySlot("FI", 1), // 芬蘭國家包（src/countries/fi/）
   countrySlot("DK", 1), // 丹麥國家包（src/countries/dk/）
   countrySlot("MT", 1), // 馬爾他國家包（src/countries/mt/）
+  countrySlot("SG", 1), // 新加坡國家包（src/countries/sg/）
+  countrySlot("KH", 1), // 柬埔寨國家包（src/countries/kh/）
+  countrySlot("TL", 1), // 東帝汶國家包（src/countries/tl/）
+  countrySlot("BN", 1), // 汶萊國家包（src/countries/bn/）
+  countrySlot("MY", 1), // 馬來西亞國家包（src/countries/my/）
   countrySlot("FR", 1), // 法國國家包（src/countries/fr/）
   // 美國屬地（2026-11-25 波多黎各、關島第 0–1 波）：行政邊界、人口、規格驅動 8×2 層
   { id: "usePrAdminLayers", keys: ["prAdminBoundaries"], Host: PrAdminHost },
@@ -392,6 +400,8 @@ export const LAYER_HOOK_REGISTRY: readonly LayerHookEntry[] = slottedList<LayerH
   { id: "useAnimalAdoptionLayer", keys: ["animalAdoption"], Host: AnimalAdoptionHost },
   { id: "useAnimalShelterPressureLayer", keys: ["animalShelterPressure"], Host: AnimalShelterPressureHost },
   { id: "useAnimalWelfarePointsLayer", keys: ["animalWelfarePoints"], Host: AnimalWelfarePointsHost },
+  // 運動賽事場館（公開靜態檔；依篩選逐館重算場數後 setData）
+  { id: "useSportsEventsLayer", keys: ["sportsEvents"], Host: SportsEventsHost },
   // 政治：2026 選舉活動（owner-only RPC；時間軸只改資料的 _past，不改 paint）
   { id: "useElectionEventsLayer", keys: ["electionEvents2026"], Host: ElectionEventsHost },
   // 設施研究 M 四層（站主限定，owner-data 私人檔；同一支 hook，各讀自己的檔）

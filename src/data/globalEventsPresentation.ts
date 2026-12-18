@@ -1,7 +1,7 @@
 import { globalEventsToGeoJSON, type GlobalEventPoint, type GlobalEventRecord } from "./globalEventsLoader";
 import { GLOBAL_EVENT_SEVERITIES } from "./globalEventsTypes";
 
-export type GlobalEventsView = "recent7d" | "timeline";
+export type GlobalEventsView = "recent7d" | "timeline" | "monthly";
 export const GLOBAL_EVENT_ICON_RADIUS = 8;
 
 /**

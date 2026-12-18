@@ -12,6 +12,7 @@ import { PH_CAT_OTHER_ID } from "../../data/intlLayerShared";
 import type { L3, PhCat, PhCatGetter, PhField, PhLayerSpec, PhNote, PhPart } from "../../data/intlLayerShared";
 import type { DkDataKey } from "./keys";
 import type { LayerSourceInfo } from "../../data/layerSourceInfo";
+import { DK_FILL_SPECS } from "./dkFillSpecs";
 
 export type { L3 } from "../../data/intlLayerShared";
 export { pickL3, phText } from "../../data/intlLayerShared";
@@ -243,7 +244,7 @@ export const DK_DATA_SPECS: readonly DkLayerSpec[] = [
       { prop: "rg_name", label: l3("區（region）", "Region", "地域（region）"), unlessSameAs: "ko_name" },
     ],
     legendNotes: [
-      l3("Danmarks Statistik FOLK1A 2026 Q4 人口÷市鎮面積（陸地，EPSG:25832 計算）：99 單位合計 6,044,001 人，等於全國總數", "Statistics Denmark FOLK1A, 2026 Q4 population ÷ municipal area (land, computed in EPSG:25832): 99 units total 6,044,001, equal to the national total", "デンマーク統計局 FOLK1A 2026 年第 4 四半期の人口÷自治体面積（陸地、EPSG:25832 で計算）：99 単位の合計 6,044,001 人で全国総数と一致"),
+      l3("Danmarks Statistik FOLK1A 2026 Q4 人口÷市鎮陸地面積：99 單位合計 6,044,001 人，等於全國總數", "Statistics Denmark FOLK1A, 2026 Q4 population ÷ municipal area (land, computed in EPSG:25832): 99 units total 6,044,001, equal to the national total", "デンマーク統計局 FOLK1A 2026 年第 4 四半期の人口÷自治体面積（陸地、EPSG:25832 で計算）：99 単位の合計 6,044,001 人で全国総数と一致"),
     ],
     popupNotes: [], sourceOrg: DST, sourceUrl: "https://www.statbank.dk/FOLK1A",
     license: CCBY4, fetchedAt: DK_FETCHED_AT, opacity: 0.7, loading: loading("人口密度", "population density", "人口密度"),
@@ -281,7 +282,7 @@ export const DK_DATA_SPECS: readonly DkLayerSpec[] = [
     cats: STATION_CATS,
     title: { props: ["name"], fallback: l3("車站", "Station", "駅") },
     fields: [OP, { prop: "network", label: l3("路網", "Network", "路線網") }, ...KO_FIELDS],
-    legendNotes: [l3("OSM railway=station／halt 625 處（含哥本哈根地鐵、Aarhus／Odense 輕軌）", "OSM railway=station/halt: 625 (incl. Copenhagen Metro and Aarhus/Odense light rail)", "OSM railway=station／halt 625（コペンハーゲン地下鉄、オーフス・オーデンセのライトレール含む）"), OSM_ALT, OSM_NOTE],
+    legendNotes: [l3("開放街圖的火車站與招呼站 625 處（含哥本哈根地鐵、Aarhus／Odense 輕軌）", "OSM railway=station/halt: 625 (incl. Copenhagen Metro and Aarhus/Odense light rail)", "OSM railway=station／halt 625（コペンハーゲン地下鉄、オーフス・オーデンセのライトレール含む）"), OSM_ALT, OSM_NOTE],
     popupNotes: [NEAREST], sourceOrg: OSM, sourceUrl: OSM_URL,
     license: ODBL, fetchedAt: DK_FETCHED_AT, loading: loading("火車站", "stations", "駅"),
   },
@@ -621,7 +622,7 @@ export const DK_DATA_SPECS: readonly DkLayerSpec[] = [
     otherColor: GREY, otherLabel: l3("層級未標", "Network not tagged", "階層未記入"),
     title: { props: ["name", "ref"], fallback: l3("自行車路線", "Cycle route", "自転車ルート") },
     fields: [{ prop: "ref", label: l3("路線編號", "Route no.", "路線番号"), kind: "code" }, { prop: "network", label: l3("層級", "Network", "階層"), kind: "code" }],
-    legendNotes: [l3("OSM route=bicycle 自行車路線 900 段（國家、區域、地方路線）；官方超級自行車道只有 Aarhus 開放", "OSM route=bicycle cycle routes: 900 segments (national, regional, local); the official cycle superhighways are open only for Aarhus", "OSM route=bicycle の自転車ルート 900 区間（国・地域・地方）。公式スーパーサイクルハイウェイはオーフスのみ公開"), OSM_NOTE],
+    legendNotes: [l3("開放街圖的自行車路線 900 段（國家、區域、地方路線）；官方超級自行車道只有 Aarhus 開放", "OSM route=bicycle cycle routes: 900 segments (national, regional, local); the official cycle superhighways are open only for Aarhus", "OSM route=bicycle の自転車ルート 900 区間（国・地域・地方）。公式スーパーサイクルハイウェイはオーフスのみ公開"), OSM_NOTE],
     popupNotes: [], sourceOrg: OSM, sourceUrl: OSM_URL,
     license: ODBL, fetchedAt: DK_FETCHED_AT, loading: loading("自行車路線", "cycle routes", "自転車ルート"),
   },
@@ -772,6 +773,7 @@ export const DK_DATA_SPECS: readonly DkLayerSpec[] = [
     legendNotes: [l3("OSM 廢棄物轉運站與掩埋場 60 處", "OSM waste transfer stations and landfills: 60", "OSM 中継施設・埋立地 60"), OSM_NOTE],
     popupNotes: [NEAREST], sourceOrg: OSM, sourceUrl: OSM_URL, license: ODBL, fetchedAt: DK_FETCHED_AT, opacity: 0.6, loading: loading("廢棄物設施", "waste facilities", "廃棄物施設"),
   },
+  ...DK_FILL_SPECS, // 補洞 8 層（2026-12-16）
 ];
 /** 類別多選選項（zh 標籤；layerParamsSpec 用）。 */
 export const dkCatOptions = (spec: PhLayerSpec<string>): { value: string; label: string }[] =>
@@ -783,6 +785,6 @@ export const DK_SPEC_BY_KEY: Readonly<Record<DkDataKey, DkLayerSpec>> = Object.f
 const st = (t: string | L3) => (typeof t === "string" ? t : { "zh-TW": t.zh, en: t.en, ja: t.ja });
 /** 丹麥各層來源表；sourceInfo.ts 展開進國家包。 */
 export const DK_SOURCE_INFO: Record<string, LayerSourceInfo> = Object.fromEntries(DK_DATA_SPECS.map((sp) => [sp.key, {
-  org: st(sp.sourceOrg), license: st(sp.license), url: sp.sourceUrl, asOf: DK_FETCHED_AT,
+  org: st(sp.sourceOrg), license: st(sp.license), url: sp.sourceUrl, asOf: sp.fetchedAt,
   ...(sp.sourceNotes?.length ? { notes: sp.sourceNotes.map((n) => st(n) as never) } : {}), from: "popup",
 } satisfies LayerSourceInfo]));

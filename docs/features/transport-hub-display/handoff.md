@@ -1,4 +1,5 @@
 # Handoff — 交通場站顯示模式
+<!-- portfolio-contract: frontend -->
 
 ## 下游資料契約
 

@@ -50,5 +50,11 @@ export const AT_DATA_KEYS = [
   "atCemeteries",
   "atWienPublicAmenities",
   "atWienWaste",
+  // 補洞（2026-12-16，規格在 atFillSpecs.ts）
+  "atWlvCatchments",
+  "atMoorInventory",
+  "atSchutzwaldHint",
+  "atCultureState",
+  "atGeodeticPoints",
 ] as const;
 export type AtDataKey = (typeof AT_DATA_KEYS)[number];

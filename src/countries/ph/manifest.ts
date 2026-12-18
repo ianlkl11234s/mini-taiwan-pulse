@@ -71,7 +71,7 @@ const PH_RASTER_META: Record<string, { theme: string; group: string; zh: string;
   phBuiltSurface: { theme: "都市分析", group: "都市紋理", zh: "建成面積比例", alt: "Built-up Surface", icon: Building2, dataset: "ph_built_surface", topics: ["菲律賓", "都市", "建成區", "GHSL"],
     description: "菲律賓建成面積比例（JRC GHSL 2025 推估，100 m；<1% 透明）", processing: "GHS-BUILT-S E2025 R2023A（HDX 菲律賓裁切）Mollweide → 4326 → 3857；color-relief → PNG raster PMTiles z5–11", note: "CC BY 4.0；衛星分類推估，不是建物普查；30.4 MB 走 deploy-assets" },
   phForestLoss: { theme: "自然保育", group: "森林保育", zh: "樹冠流失年份", alt: "Tree Cover Loss Year", icon: Trees, dataset: "ph_forest_loss", topics: ["菲律賓", "自然保育", "森林", "毀林", "Hansen"],
-    description: "菲律賓樹冠流失年份 2001–2024（Hansen GFC，30 m；淡黃→深紅）", processing: "Hansen GFC v1.12 lossyear 菲律賓圖幅 → -r max 降採樣 → color-relief（0 透明）→ PNG raster PMTiles z5–12", note: "CC BY 4.0；樹冠流失≠毀林；59.8 MB 走 deploy-assets" },
+    description: "菲律賓樹冠流失年份 2001–2024（Hansen GFC，30 m；由淡黃到深紅）", processing: "Hansen GFC v1.12 lossyear 菲律賓圖幅 → -r max 降採樣 → color-relief（0 透明）→ PNG raster PMTiles z5–12", note: "CC BY 4.0；樹冠流失≠毀林；59.8 MB 走 deploy-assets" },
 };
 
 const PH_RASTER_MANIFEST_ENTRIES = Object.fromEntries(PH_RASTER_SPECS.map((spec) => {

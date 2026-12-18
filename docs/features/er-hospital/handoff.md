@@ -1,4 +1,5 @@
 # Handoff — 急診壅塞 er_hospital（下游視角）
+<!-- portfolio-contract: platform:migrations/283_er_hospital_rpcs.sql -->
 
 > **上游 SSOT**：尚未建立 taipei-gis-analytics catalog 條目（**待補**，見 backlog）。
 > 目前契約直接定義在 gis-platform migration `283_er_hospital_rpcs.sql`。

@@ -1,6 +1,6 @@
 # Handoff — imagery（下游視角）
 
-> **上游 SSOT**：`../../../taipei-gis-analytics/docs/handoff/imagery.md`（尚未建，待補）
+> **上游 SSOT**：`../../../taipei-gis-analytics/docs/handoff/imagery.md`
 >
 > 契約細節看上游，本檔只放前端接線簡表。
 
@@ -46,7 +46,7 @@
 
 ## 已知不對稱
 
-- 上游 `docs/handoff/imagery.md` **尚未建**
+- 已有上游契約（analytics eda0a8ff2）；同步前核對欄位與現行產物，文件存在不代表上線。
 - 雨量 collector 起始日期 2026-06-05，之前的日期是「無資料」還是「未收集」— 前端目前僅「顯示最近一張」，不區分
 - 雷達歷史 vs 今天用不同策略（抽稀 vs 全解析度） — 是否有邊界日切換的坑（跨日重載時？）未在 memory 記錄
 

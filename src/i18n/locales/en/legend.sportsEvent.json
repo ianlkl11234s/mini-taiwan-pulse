@@ -1,0 +1,13 @@
+{
+  "legend.sportsEvent.title": "Sports Event Venues",
+  "legend.sportsEvent.venue": "Venue (located by place or address)",
+  "legend.sportsEvent.approximate": "Approximate location (town level, not a venue)",
+  "legend.sportsEvent.sizeTitle": "Size = events under current filters",
+  "legend.sportsEvent.filtered": "Current filters: {venues} places, {activities} events.",
+  "legend.sportsEvent.unlocated": "{count} more events could not be located and are not shown.",
+  "legend.sportsEvent.source": "Covers events found in public listings, not all events.",
+  "legend.sportsEvent.routesTitle": "Race Routes",
+  "legend.sportsEvent.route": "Route (traced from course maps or race guides)",
+  "legend.sportsEvent.routeFocus": "Routes of the selected venue",
+  "legend.sportsEvent.routesNote": "Selected races only."
+}

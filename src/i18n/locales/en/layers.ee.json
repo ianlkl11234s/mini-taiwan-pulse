@@ -4,5 +4,8 @@
   "layer.eeNatura2000": "Natura 2000",
   "layer.eeNavMarks": "Navigation Marks & Lighthouses",
   "layer.eeFerriesTimetable": "Ferry Routes (Timetable)",
-  "layer.eeFerriesOsm": "Ferry Routes (OSM)"
+  "layer.eeFerriesOsm": "Ferry Routes (OSM)",
+  "layer.eeRailBaltica": "Rail Baltica Planned Corridor",
+  "layer.eeMires": "Mires",
+  "layer.eeSpringsKarst": "Springs & Karst"
 }

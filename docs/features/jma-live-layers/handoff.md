@@ -1,4 +1,5 @@
 # Handoff — 日本氣象廳即時圖層（下游視角）
+<!-- portfolio-contract: analytics:docs/topic-research/japan_opendata/jma-collectors-plan.md -->
 
 > **上游 SSOT**：data-collectors JMA collector（C1–C3）＋ gis-platform migration 435；規劃見
 > `../../../taipei-gis-analytics/docs/topic-research/japan_opendata/jma-collectors-plan.md`、`docs/api-platforms/jma/`。

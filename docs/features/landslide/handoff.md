@@ -1,4 +1,5 @@
 # Handoff — landslide（下游視角）
+<!-- portfolio-contract: analytics:docs/data-catalog/hazards/landslide_area_county.md | analytics:docs/data-catalog/hazards/landslide_dod_areas.md | analytics:docs/data-catalog/hazards/landslide_dod_impact.md | analytics:docs/data-catalog/hazards/highway_disaster_history.md | analytics:docs/data-catalog/hazards/landslide_annual_swcb.md -->
 
 > **上游 SSOT**：taipei-gis-analytics `docs/data-catalog/hazards/{landslide_area_county,landslide_dod_areas,landslide_dod_impact,highway_disaster_history,landslide_annual_swcb}.md` 與各 dataset `_manifest.json`。
 > analytics `docs/handoff/` 目前沒有 landslide 專檔（2026-10-06 查無），本檔只反向引用 data-catalog。

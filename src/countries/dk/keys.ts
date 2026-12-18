@@ -47,5 +47,14 @@ export const DK_DATA_KEYS = [
   "dkAnimalCareOsm",
   "dkRecyclingOsm",
   "dkWasteFacilitiesOsm",
+  // 補洞（2026-12-16，規格在 dkFillSpecs.ts）
+  "dkLighthouses",
+  "dkWindFarms",
+  "dkDsoSubstations",
+  "dkWaterWells",
+  "dkRiverBasins",
+  "dkAfforestationSubsidy",
+  "dkOsmPower",
+  "dkOsmWaterWorks",
 ] as const;
 export type DkDataKey = (typeof DK_DATA_KEYS)[number];

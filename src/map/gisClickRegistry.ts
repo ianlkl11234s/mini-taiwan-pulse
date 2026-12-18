@@ -178,6 +178,9 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   { layers: ["animal-welfare-points-circle", "animal-welfare-points-glow"], type: "animalWelfarePoints" },
   { layers: ["retail-markets-circle", "retail-markets-glow"], type: "retailMarket" },
   { layers: ["public-toilets-circle", "public-toilets-glow"], type: "publicToilet" },
+  // 運動賽事：場館點排在路線前（小範圍優先）
+  { layers: ["sports-event-venues-circle"], type: "sportsEventVenue" },
+  { layers: ["sports-event-routes-line"], type: "sportsEventRoute" },
   { layers: ["weather-stations-circle", "weather-stations-glow"], type: "weatherStation" },
   { layers: ["bike-stations-circle", "bike-stations-glow"], type: "bikeStation" },
   { layers: ["bus-stations-city-circle", "bus-stations-city-glow"], type: "busStation" },
@@ -319,6 +322,11 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   countrySlot("FI", 1), // 芬蘭國家包（src/countries/fi/）
   countrySlot("DK", 1), // 丹麥國家包（src/countries/dk/）
   countrySlot("MT", 1), // 馬爾他國家包（src/countries/mt/）
+  countrySlot("SG", 1), // 新加坡國家包（src/countries/sg/）
+  countrySlot("KH", 1), // 柬埔寨國家包（src/countries/kh/）
+  countrySlot("TL", 1), // 東帝汶國家包（src/countries/tl/）
+  countrySlot("BN", 1), // 汶萊國家包（src/countries/bn/）
+  countrySlot("MY", 1), // 馬來西亞國家包（src/countries/my/）
   // 美國屬地（2026-11-25 波多黎各、關島第 0–1 波）：點、線在前，人口面、行政界最後
   { layers: ["pr-transit-stops-circle"], type: "prTransitStops" },
   { layers: ["pr-transport-hubs-circle"], type: "prTransportHubs" },

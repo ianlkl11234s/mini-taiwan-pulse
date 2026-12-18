@@ -1,4 +1,5 @@
 # Handoff — 垃圾清運（下游視角）
+<!-- portfolio-contract: platform:migrations/301_waste_schedule_pre_aggregate.sql | analytics:docs/data-catalog/environment/waste_collection_routes.md | analytics:docs/data-catalog/environment/waste_collection_stops.md -->
 
 > **狀態**：shipped（見 [README.md](./README.md)）；契約內容最後查證 **2026-10-17**
 > **查證基準**：mini-taiwan-pulse 本 worktree；gis-platform `origin/main`（7df0de9）；data-collectors `origin/main`（7c94bee）。

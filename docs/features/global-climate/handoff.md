@@ -1,4 +1,5 @@
 # Global Climate — 跨 repo 資料契約（下游反向引用）
+<!-- portfolio-contract: analytics:docs/systems/global_climate_tic.md -->
 
 > 上游 SSOT：`taipei-gis-analytics/docs/systems/global_climate_tic.md` +
 > `taipei-gis-analytics/docs/data-catalog/global_climate/`（6 dataset .md）。

@@ -38,7 +38,7 @@ Step 7  收尾 (changelog + BACKLOG 關閉對應列)
 - 開 downstream feature 資料夾：`cp -r docs/features/_TEMPLATE docs/features/<slug>`
 - 開 worktree 與 branch（不碰主 checkout）：`git worktree add -b feat/<slug> .worktrees/<slug> origin/develop`，進去 `npm ci`；需要的 gitignored 大檔從主 checkout `ln -f` hardlink
 - **先判斷放哪個儲存**（ADR-0026 §5.1，正本 GIS `.gis-agent-system/decisions/0026-pulse-architecture-and-data-placement.md`）：資料不會變或只會整批替換（選舉、選區、普查、季／年更）→ PMTiles／GeoJSON 走 S3 deploy-assets → R2，**不進 Supabase、不寫 RPC**；要伺服器端依時間／範圍篩選的即時資料才進 Supabase，且新表要同時登記保留期限（≤ 180 天）與 S3 正本路徑
-- 檔案放哪：國外圖層一律 `public/world/<cc>_*.pmtiles`（既有家族，免改 `deploy/cloudflare/site_manifest.py`、`nginx.conf`、`scripts/deploy/pull-deploy-assets.sh`）。**資料檔一律不進 git**（不論大小，CI-4）：放本機 `public/` 後跑 `python3 scripts/deploy/build-public-assets-lock.py add <路徑>` 登記 lock，再由 `scripts/deploy/upload-deploy-assets.sh` 上傳 S3 deploy-assets，發版時同步到 R2；commit 進 public/ 會被 deployContract 的 ratchet 擋下。**順序：先上傳 S3 再開 PR**——CI `assets` 會 HEAD 核對 lock 這次新增的每一筆，公開空間與 S3 都沒有同大小的檔就紅（CI-11，docs/ci.md §6a）
+- 檔案放哪：國外圖層一律 `public/world/<cc>_*.pmtiles`（既有家族，免改 `deploy/cloudflare/site_manifest.py`、`deploy/cloudflare/src/worker.js`、`scripts/deploy/pull-deploy-assets.sh`）。**資料檔一律不進 git**（不論大小，CI-4）：放本機 `public/` 後跑 `python3 scripts/deploy/build-public-assets-lock.py add <路徑>` 登記 lock，再由 `scripts/deploy/upload-deploy-assets.sh` 上傳 S3 deploy-assets，發版時同步到 R2；commit 進 public/ 會被 deployContract 的 ratchet 擋下。**順序：先上傳 S3 再開 PR**——CI `assets` 會 HEAD 核對 lock 這次新增的每一筆，公開空間與 S3 都沒有同大小的檔就紅（CI-11，docs/ci.md §6a）
 - 授權限內部使用的資料：**不放 `public/`**；不會變或整批替換的站主資料放私有 S3 `private-research/owner-data/<sha256>/<檔名>`，經 pulse-host coral-private sidecar 的 owner-data 家族提供（`src/lib/ownerData.ts` fetchOwnerJson、白名單 `server/coral-private/owner-data-assets.mjs`，計畫 `.gis-agent-system/projects/2026-10-zeabur-migration/owner-only-storage-plan.md`）；只有需伺服器端依時間查詢的即時資料才留 Supabase owner-only RPC（`docs/features/owner-gated-layers/`）；只加 `GATED_LAYERS` 而檔案公開＝散布
 
 ## Step 1 — 資料完整性驗收（⚠️ 最常漏的地方）
@@ -160,7 +160,7 @@ EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM public.get_xxx(...);
 | 3 | 可選取物件必接 click popup | `useMapInteraction.ts` + `featureInfo/registry.tsx` 有加？ |
 | 4 | Select options ≥ 4 用原生 `<select>` | `ctrl.options.length > 3` 自動切 dropdown？ |
 
-`layerConsistency` test 會擋 #2，但 #1/#3/#4 靠自檢。
+`layerConsistency` 與 `layerManifest` 會擋部分宣告與接線缺漏。實際開關、透明度、圖例同步、點選、篩選與關閉清理仍需瀏覽器驗收。清單用 `npm run guide -- layer`。
 
 **全國視角可見性（map-layers §3.8）**：新圖層照 V-1～V-7 檢查——國家全覽縮放（台 z7／日 z5／英 z5.5／韓 z6）看得到點或熱區、layer minzoom 不比圖磚晚超過 1 級、分類圖例 ≥2 類要有類別篩選、面圖層有點／面切換（區劃面除外）；熱區色不用寫，預設依主題（同主題撞色時在 `heatmapPaletteDefaults.ts` 覆寫表錯開）。`visibilityContract.test.ts`（V-2／V-4 ratchet）與 `layerPalette.test.ts` 會擋。
 

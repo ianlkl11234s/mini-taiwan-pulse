@@ -246,6 +246,8 @@
   "mobileSheet.expand": "展開圖層與搜尋",
   "globe.withData": "{count} 國有資料",
   "globe.layersUnit": "個圖層",
+  "globe.unverified": "領地未確認",
+  "globe.unverifiedTitle": "虛線外框：這塊海外領地有沒有資料還沒確認",
   "globe.cardAria": "{country}概況",
   "globe.cardSummary": "{layers} 個圖層 · {themes} 個主題",
   "globe.highlights": "代表圖層",
@@ -266,5 +268,10 @@
   "globe.collapseAria": "收起各國資料總覽（可在圖層面板重新打開）",
   "globe.toggleHint": "拉遠到地球尺度時顯示",
   "country.DK": "丹麥",
-  "country.MT": "馬爾他"
+  "country.MT": "馬爾他",
+  "country.SG": "新加坡",
+  "country.KH": "柬埔寨",
+  "country.TL": "東帝汶",
+  "country.BN": "汶萊",
+  "country.MY": "馬來西亞"
 }

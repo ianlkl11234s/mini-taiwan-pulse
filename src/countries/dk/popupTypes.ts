@@ -46,4 +46,12 @@ export type DkPopupType =
   | "dkWaterSupplyAreas"
   | "dkWindChargingOsm"
   | "dkWorshipOsm"
-  | "dkZoning";
+  | "dkZoning"
+  | "dkLighthouses"
+  | "dkWindFarms"
+  | "dkDsoSubstations"
+  | "dkWaterWells"
+  | "dkRiverBasins"
+  | "dkAfforestationSubsidy"
+  | "dkOsmPower"
+  | "dkOsmWaterWorks";

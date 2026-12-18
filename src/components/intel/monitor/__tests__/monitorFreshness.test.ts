@@ -82,9 +82,9 @@ describe("diseaseFresh 各疾病各自判斷", () => {
   const mk = (id: CdcDisease["id"], week?: number): CdcDisease => ({ id, label: id, en: id, value: "1", unit: "", spark: [], yoy: 0, note: "", color: "#fff", week });
   it("同批資料中落後的疾病單獨被標過期，最新的不受影響", () => {
     expect(diseaseFresh(mk("flu", 41), 41, NOW).muted).toBe(false);
-    expect(diseaseFresh(mk("dengue", 32), 41, NOW).muted).toBe(true);
+    expect(diseaseFresh(mk("entero", 32), 41, NOW).muted).toBe(true);
   });
   it("沒有自己的 week 時沿用整批 week", () => {
-    expect(diseaseFresh(mk("entero"), 41, NOW).muted).toBe(false);
+    expect(diseaseFresh(mk("flu"), 41, NOW).muted).toBe(false);
   });
 });

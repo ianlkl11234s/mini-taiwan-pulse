@@ -2,22 +2,22 @@
  * 部署契約 ratchet — 防止「林班事件」（2026-06-10/12）重演。
  *
  * 事件回顧：FORESTRY 圖層上傳端（upload-deploy-assets.sh）6/7 就有，但
- * pull-deploy-assets.sh 與 nginx.conf 漏接 /forestry/ → 容器上大檔全 404；
+ * pull-deploy-assets.sh 與（當時的）nginx 設定漏接 /forestry/ → 容器上大檔全 404；
  * 又因 registry 指向已 gitignore 且本機刪除的 219MB geojson，本機 dev 也 404。
  * 兩個洞疊在一起 = 「林班資料不見了」且無人察覺。
  *
  * 本測試固化三個不變量：
- *   1. 前端引用的每個 public/ 子目錄，nginx.conf 必須有對應 location
+ *   1. 前端引用的每個 public/ 子目錄，Worker（deploy/cloudflare/src/worker.js）必須有對應路由
  *   2. 同子目錄，pull-deploy-assets.sh 必須有對應同步（S3 → /data）
  *   3. 引用的檔案若本機不存在（gitignored 大檔），其子目錄必須已被
  *      1+2 涵蓋（即確定由 S3 deploy-assets 管理），否則 fail
  *
- * 新增資產子目錄時：upload 腳本（自己跑會發現）、pull 腳本、nginx.conf
+ * 新增資產子目錄時：upload 腳本（自己跑會發現）、pull 腳本、worker.js
  * 三處都要接 — 漏任何一處本測試直接紅。
  *
  * ── 2026-08-12 升級：目錄級 → 逐檔級（觸點 #20）────────────────────────
  *
- * 上面三條**只到目錄層級**（`nginxCovers` / `pullCovers` 是子字串比對），
+ * 上面三條**只到目錄層級**（`workerCovers` / `pullCovers` 是子字串比對），
  * 而 upload 腳本是**逐檔清單**。「目錄接了但那一檔沒進清單」整類缺口
  * 因此完全在射程外 —— 5 個真缺口（hillshade / flood / fishery×3 /
  * power_poles，加上建立本斷言時多抓到的 real_estate_points_buffer.bin）
@@ -43,7 +43,6 @@ await loadAllPacks();
 
 const forestReceipt = JSON.parse(readFileSync("docs/features/data-lifecycle-lean/r2-pilot.json", "utf8"));
 const registrySource = readFileSync("src/map/overlayRegistry.ts", "utf8");
-const nginxConf = readFileSync("nginx.conf", "utf8");
 const pullScript = readFileSync("scripts/deploy/pull-deploy-assets.sh", "utf8");
 const uploadScript = readFileSync("scripts/deploy/upload-deploy-assets.sh", "utf8");
 const gfwTracksLoader = readFileSync("src/data/gfwHourlyTracksLoader.ts", "utf8");
@@ -53,7 +52,6 @@ const gfwManifestContract = readFileSync("src/data/gfwHourlyReleaseManifest.ts",
 const gfwRefreshScript = readFileSync("scripts/deploy/refresh-gfw-hourly.sh", "utf8");
 const gfwV4LocalInstall = readFileSync("scripts/deploy/install-gfw-v4-local-release.sh", "utf8");
 const viteConfig = readFileSync("vite.config.ts", "utf8");
-const dockerIgnore = readFileSync(".dockerignore", "utf8");
 const jpHeightPublisher = readFileSync("scripts/deploy/publish-jp-height-assets.py", "utf8");
 const privateResearchServer = readFileSync("server/coral-private/coral-private-server.mjs", "utf8");
 const historicalFlightPublisher = readFileSync("scripts/deploy/publish_historical_flight_trails.py", "utf8");
@@ -84,12 +82,8 @@ const referencedDirs = new Set<string>([
   ...factoryDirs,
 ]);
 
-function nginxCovers(dir: string): boolean {
-  // `^~` 也是前綴 location（語意相同，只是命中後不再比對正則、優先序更高）
-  return (
-    nginxConf.includes(`location /${dir}/`) ||
-    nginxConf.includes(`location ^~ /${dir}/`)
-  );
+function workerCovers(dir: string): boolean {
+  return WORKER_LOCS.some((l) => l.prefix === `/${dir}/`);
 }
 
 function pullCovers(dir: string): boolean {
@@ -134,53 +128,41 @@ function manifestAssets(): Map<string, string[]> {
 const ASSETS = manifestAssets();
 
 // ══════════════════════════════════════════════════════════════════
-//  nginx 行為建模（最長前綴匹配）
+//  Worker 路由建模（deploy/cloudflare/src/worker.js 的目錄清單；ZB-1 起取代 nginx location 模型）
 // ══════════════════════════════════════════════════════════════════
 
-interface NginxLoc {
+interface WorkerLoc {
   /** 前綴，含頭尾斜線，例：`/base_map/` */
   prefix: string;
-  /** body 有 `root /data;` → 從 persistent volume 供檔 */
+  /** Worker 會讀 R2（S3 同步鏡像） */
   readsData: boolean;
-  /** body 有 `try_files $uri @dist` → volume 找不到時退回 dist（git 小檔） */
+  /** R2 沒有時退回 dist（DATA_THEN_DIST；git 小檔） */
   distFallback: boolean;
 }
 
 /**
- * ⚠️ **脆弱點（刻意的簡化，改 nginx.conf 時請一起看這裡）**：
- *   1. 只解析「前綴 location」——`location /<dir>/ {` 與 `location ^~ /<dir>/ {` 兩種寫法
- *      （`^~` 語意同前綴，差別在命中後不再比對正則、優先序更高）。
- *      **不解析** `location = ` 精確匹配與 `location ~ ` 正則匹配。
- *      真實 nginx 的正則 location 優先序**高於**無修飾符的前綴，例如檔尾那條
- *      `~* \.(js|css|png|…)$` 會截走 `/base_map/hillshade.png` 並從 dist 供檔。
- *      本模型刻意不含它 —— 那條只設快取 header 不換 root 的意圖，靠它來供大檔
- *      是意外行為不是契約。
- *      📌 2026-08-14 實例：`/climate/*.png` 就是這樣被截走的，dist 的 build 快照
- *      遮蔽了 `/data` 的 S3 新版，`refresh-climate.sh` 每輪更新使用者永遠拿不到
- *      （實測 dust_latest.png 線上 17,649B vs S3 18,027B），還被加上 7 天 immutable。
- *      修法是把該 location 改成 `^~`（治本，不必依賴「PNG 補進 upload 清單」）。
- *      `base_map/hillshade.png` 同樣被截，但 dist 與 S3 逐位元相同且為不變的靜態
- *      底圖，保留 dist fallback 較穩健，故維持無修飾符。
- *   2. location body 假設**沒有巢狀大括號**（現況成立）。
- *   3. 沒有任何前綴命中 → 落到 SPA root `location /`（`try_files $uri …`），
- *      等同 dist 供檔。
+ * ⚠️ **脆弱點**：從 worker.js 的 const 清單用 regex 取目錄名，清單改寫法（不再是 `const NAME = [...]`／`{...}`）要來改這裡。
+ *   - DATA_THEN_DIST：先 R2 再 dist（readsData＋distFallback）
+ *   - DATA_ONLY：純 R2（readsData，無 dist fallback）
+ *   - R2_FAMILY：jp-heights／jp-medical／flight-trails，純 R2
+ *   - climate／global-maritime／network_structures：worker.js 內以 `seg === '<dir>'` 直接路由到 R2
+ * 靜態副檔名規則（.png 等）與 LOCKED_DATA_* 的特例由「public 資料檔 lock」段另外把關。
  */
-const NGINX_LOCS: NginxLoc[] = [
-  ...nginxConf.matchAll(/location\s+(?:\^~\s*)?(\/[A-Za-z0-9_.-]+\/)\s*\{([^}]*)\}/g),
-].map((m) => ({
-  prefix: m[1] as string,
-  readsData: /root\s+\/data\s*;/.test(m[2] as string),
-  distFallback: (m[2] as string).includes("@dist"),
-}));
+const workerList = (name: string) =>
+  [...(workerSource.match(new RegExp(`const ${name} = [\\[{]([\\s\\S]*?)[\\]}];`))?.[1] ?? "").matchAll(/'([a-z0-9_-]+)'|([a-z0-9_]+):/g)]
+    .map((m) => (m[1] ?? m[2]) as string);
+const R2_FIRST = new Set(workerList("DATA_THEN_DIST"));
+const R2_ONLY = new Set(workerList("DATA_ONLY"));
+const R2_FAMILY_DIRS = workerList("R2_FAMILY");
+const R2_SEG_ROUTES = ["climate", "global-maritime", "network_structures"].filter((d) => workerSource.includes(`seg === '${d}'`));
+const WORKER_LOCS: WorkerLoc[] = [
+  ...[...R2_FIRST].map((d) => ({ prefix: `/${d}/`, readsData: true, distFallback: true })),
+  ...[...R2_ONLY, ...R2_FAMILY_DIRS, ...R2_SEG_ROUTES].map((d) => ({ prefix: `/${d}/`, readsData: true, distFallback: false })),
+];
 
-/** 最長前綴匹配；沒有命中回 null（= 落到 SPA root，從 dist 供檔） */
-function locationFor(path: string): NginxLoc | null {
-  let best: NginxLoc | null = null;
-  for (const loc of NGINX_LOCS) {
-    if (!`/${path}`.startsWith(loc.prefix)) continue;
-    if (!best || loc.prefix.length > best.prefix.length) best = loc;
-  }
-  return best;
+/** 沒有命中回 null（= 落到 location /，從 dist 供檔） */
+function locationFor(path: string): WorkerLoc | null {
+  return WORKER_LOCS.find((l) => `/${path}`.startsWith(l.prefix)) ?? null;
 }
 
 // ══════════════════════════════════════════════════════════════════
@@ -303,7 +285,7 @@ const DEPLOY_EXEMPT_LEDGER = new Set<string>([
 /**
  * **推送端不在本 repo** —— 檔案確實上得了 S3，但推它的管線不是
  * `scripts/deploy/upload-deploy-assets.sh`，所以檔案級斷言在這裡拿不到證據。
- * 目錄為單位；pull + nginx 兩端仍照常斷言（那兩端在本 repo 內）。
+ * 目錄為單位；pull + Worker 兩端仍照常斷言（那兩端在本 repo 內）。
  * 哪天上傳段搬進本腳本，下方雙向斷言會叫你把它移除。
  */
 const EXTERNAL_UPLOAD_LEDGER = new Set<string>([
@@ -320,48 +302,13 @@ function isEmptyShell(path: string): boolean {
 
 // ══════════════════════════════════════════════════════════════════
 
-describe("deploy 契約（nginx + pull script）", () => {
-  it("research gateway 結果通道（P1）有獨立上傳／下載 location，且 vite 不再有本機結果中介層", () => {
-    const block = (prefix: string) => nginxConf.match(new RegExp(`location \\^~ ${prefix.replace(/\//g, "\\/")} \\{([\\s\\S]*?)\\n    \\}`))?.[1] ?? "";
-    const general = block("/api/research/v1/");
-    const upload = block("/api/research/v1/agent/results/");
-    const download = block("/api/research/v1/browser/results/");
-    // prefix location 不繼承 proxy_pass：每個都要自帶 resolver／gateway／header，否則落到 SPA fallback。
-    for (const location of [general, upload, download]) {
-      expect(location).toContain("include /etc/nginx/research-resolver.conf;");
-      expect(location).toContain('set $research_gateway "research-gateway.zeabur.internal:8080";');
-      expect(location).toContain("proxy_pass http://$research_gateway;");
-      expect(location).toContain("proxy_set_header Authorization $http_authorization;");
-      expect(location).toContain("proxy_set_header X-Real-IP $remote_addr;");
-      expect(location).toContain('proxy_set_header X-Forwarded-For "";');
-      expect(location).toContain('proxy_set_header Cookie "";');
-      expect(location).toContain('add_header Cache-Control "private, no-store" always;');
-      expect(location).toContain('add_header X-Content-Type-Options "nosniff" always;');
-      expect(location).toContain("access_log off;");
-      expect(location).not.toMatch(/root |alias |try_files/);
-    }
-    // timeout 鏈（SPEC §2.8）：一般 30 s（> bridge wait 27 s）、上傳 24m／不緩衝／90 s、下載 60 s。
-    expect(general).toContain("client_max_body_size 32k;");
-    expect(general).toContain("proxy_read_timeout 30s;");
-    expect(upload).toContain("client_max_body_size 24m;");
-    expect(upload).toContain("proxy_request_buffering off;");
-    expect(upload).toContain("proxy_read_timeout 90s;");
-    expect(upload).toContain("proxy_send_timeout 90s;");
-    expect(download).toContain("proxy_read_timeout 60s;");
-    expect(download).toContain("client_max_body_size 32k;");
+describe("deploy 契約（Worker + pull script）", () => {
+  it("vite 不再有本機 research 結果中介層（結果通道由 Worker 轉 /api）", () => {
     expect(viteConfig).not.toContain("__warehouse-results");
     expect(viteConfig).not.toContain("serveWarehouseResults");
   });
 
   it("Japan water 只走 owner-authenticated Range sidecar，不落入公開 static/CDN", () => {
-    const location = nginxConf.match(/location ~ \^\/api\/private-research\/jp-water\/\(water\|extra-water\)\$ \{([\s\S]*?)\n    \}/)?.[1] ?? "";
-    expect(location).toContain("proxy_pass http://127.0.0.1:8796;");
-    expect(location).toContain("proxy_set_header Authorization $http_authorization;");
-    expect(location).toContain("proxy_set_header Range $http_range;");
-    expect(location).toContain("proxy_cache off;");
-    expect(location).toContain('Cache-Control "private, no-store"');
-    expect(location).not.toMatch(/root |alias |try_files/);
-    expect(nginxConf).toMatch(/location \/api\/private-research\/jp-water \{\s*return 404;/);
     expect(viteConfig).toContain('"/api/private-research/jp-water"');
     expect(privateResearchServer).toContain('const JP_WATER_S3_PREFIX = "private-research/jp-water"');
     expect(privateResearchServer).toContain('const JP_WATER_S3_BUCKET = "migu-private-research-ap-southeast-2"');
@@ -372,82 +319,31 @@ describe("deploy 契約（nginx + pull script）", () => {
   });
 
   it("土壤液化只走 owner-authenticated Range sidecar，不落入 SPA fallback", () => {
-    const location = nginxConf.match(/location ~ \^\/api\/private-research\/soil-liquefaction\/tiles\$ \{([\s\S]*?)\n    \}/)?.[1] ?? "";
-    expect(location).toContain("proxy_pass http://127.0.0.1:8796;");
-    expect(location).toContain("proxy_set_header Authorization $http_authorization;");
-    expect(location).toContain("proxy_set_header Range $http_range;");
-    expect(location).toContain("proxy_cache off;");
-    expect(location).toContain('Cache-Control "private, no-store"');
-    expect(location).not.toMatch(/root |alias |try_files/);
-    expect(nginxConf).toMatch(/location \/api\/private-research\/soil-liquefaction \{\s*return 404;/);
     expect(viteConfig).toContain('"/api/private-research/soil-liquefaction"');
     expect(privateResearchServer).toContain('const SOIL_LIQUEFACTION_S3_PREFIX = "private-research/soil-liquefaction"');
     expect(pullScript).not.toContain("private-research/soil-liquefaction");
   });
 
   it("BSS 橋梁只走 owner-authenticated Range sidecar，不落入 SPA fallback", () => {
-    const location = nginxConf.match(/location ~ \^\/api\/private-research\/bss-bridge\/tiles\$ \{([\s\S]*?)\n    \}/)?.[1] ?? "";
-    expect(location).toContain("proxy_pass http://127.0.0.1:8796;");
-    expect(location).toContain("proxy_set_header Authorization $http_authorization;");
-    expect(location).toContain("proxy_set_header Range $http_range;");
-    expect(location).toContain("proxy_cache off;");
-    expect(location).toContain('Cache-Control "private, no-store"');
-    expect(location).not.toMatch(/root |alias |try_files/);
-    expect(nginxConf).toMatch(/location \/api\/private-research\/bss-bridge \{\s*return 404;/);
     expect(viteConfig).toContain('"/api/private-research/bss-bridge"');
     expect(privateResearchServer).toContain('const BSS_BRIDGE_S3_PREFIX = "private-research/bss-bridge"');
     expect(pullScript).not.toContain("private-research/bss-bridge");
   });
 
   it("橋梁韌性只走 owner-authenticated Range sidecar，不落入 SPA fallback", () => {
-    const location = nginxConf.match(/location ~ \^\/api\/private-research\/bridge-resilience\/\(tiles\|summary\|impacts\|destinations\|decay-impacts\|decay-summary\|fingerprint\)\$ \{([\s\S]*?)\n    \}/)?.[1] ?? "";
-    expect(location).toContain("proxy_pass http://127.0.0.1:8796;");
-    expect(location).toContain("proxy_set_header Authorization $http_authorization;");
-    expect(location).toContain("proxy_set_header Range $http_range;");
-    expect(location).toContain("proxy_cache off;");
-    expect(location).toContain('Cache-Control "private, no-store"');
-    expect(location).not.toMatch(/root |alias |try_files/);
-    expect(nginxConf).toMatch(/location \/api\/private-research\/bridge-resilience \{\s*return 404;/);
     expect(viteConfig).toContain('"/api/private-research/bridge-resilience"');
     expect(privateResearchServer).toContain('const BRIDGE_RESILIENCE_S3_PREFIX = "private-research/bridge-resilience"');
     expect(pullScript).not.toContain("private-research/bridge-resilience");
   });
 
   it("公車擁擠模擬只走 owner-authenticated Range sidecar，不落入 SPA fallback", () => {
-    const match = nginxConf.match(/location ~ (\^\/api\/private-research\/bus-crowding\/[^ ]+\$) \{([\s\S]*?)\n    \}/);
-    const location = match?.[2] ?? "";
-    expect(location).toContain("proxy_pass http://127.0.0.1:8796;");
-    expect(location).toContain("proxy_set_header Authorization $http_authorization;");
-    expect(location).toContain("proxy_set_header Range $http_range;");
-    expect(location).toContain("proxy_cache off;");
-    expect(location).toContain('Cache-Control "private, no-store"');
-    expect(location).not.toMatch(/root |alias |try_files/);
-    // nginx 白名單與 sidecar 白名單一致：34 個 key 全中，meta／路徑／原型屬性都不中
-    const allow = new RegExp(match?.[1] ?? "^$");
-    for (const key of Object.keys(BUS_CROWDING_SIM_ASSETS)) expect(allow.test(`/api/private-research/bus-crowding/${key}`), key).toBe(true);
-    for (const bad of ["meta", "constructor", "v137/base", "segments.geojson", "v137-base/x"]) expect(allow.test(`/api/private-research/bus-crowding/${bad}`), bad).toBe(false);
-    expect(nginxConf).toMatch(/location \/api\/private-research\/bus-crowding \{\s*return 404;/);
     expect(viteConfig).toContain('"/api/private-research/bus-crowding"');
     expect(privateResearchServer).toContain('const BUS_CROWDING_S3_PREFIX = "private-research/bus-crowding"');
     expect(pullScript).not.toContain("private-research/bus-crowding");
     expect(uploadScript).not.toContain("bus-crowding");
-    expect(dockerIgnore).toMatch(/^\*\.local$/m);
   });
 
   it("站主私人檔 owner-data 只走 owner-authenticated Range sidecar，不落入 SPA fallback", () => {
-    const match = nginxConf.match(/location ~ (\^\/api\/private-research\/owner-data\/[^ ]+\$) \{([\s\S]*?)\n    \}/);
-    const location = match?.[2] ?? "";
-    expect(location).toContain("proxy_pass http://127.0.0.1:8796;");
-    expect(location).toContain("proxy_set_header Authorization $http_authorization;");
-    expect(location).toContain("proxy_set_header Range $http_range;");
-    expect(location).toContain("proxy_cache off;");
-    expect(location).toContain('Cache-Control "private, no-store"');
-    expect(location).not.toMatch(/root |alias |try_files/);
-    // 正規式只放行 key 形狀；每個白名單 key 都要中，路徑／檔名／大寫都不中（未知 key 由 sidecar 回 404）
-    const allow = new RegExp(match?.[1] ?? "^$");
-    for (const key of Object.keys(OWNER_DATA_ASSETS)) expect(allow.test(`/api/private-research/owner-data/${key}`), key).toBe(true);
-    for (const bad of ["livestock_farms.geojson", "livestock-farms/x", "../x", "LIVESTOCK", ""]) expect(allow.test(`/api/private-research/owner-data/${bad}`), bad).toBe(false);
-    expect(nginxConf).toMatch(/location \/api\/private-research\/owner-data \{\s*return 404;/);
     expect(viteConfig).toContain('"/api/private-research/owner-data"');
     expect(privateResearchServer).toContain('const OWNER_DATA_S3_PREFIX = "private-research/owner-data"');
     expect(pullScript).not.toContain("private-research/owner-data");
@@ -456,28 +352,12 @@ describe("deploy 契約（nginx + pull script）", () => {
     for (const { filename } of Object.values(OWNER_DATA_ASSETS)) expect(uploadScript, filename).not.toMatch(new RegExp(`^[^#]*(?<![A-Za-z0-9_])${filename.replace(".", "\\.")}`, "m"));
   });
 
-  it("公開 @dist fallback 保留 cache、GeoJSON MIME 與壓縮契約", () => {
-    const match = nginxConf.match(/location @dist \{([\s\S]*?)\n    \}/);
-    expect(match, "public dist fallback missing").not.toBeNull();
-    const body = match?.[1] ?? "";
-    expect(body).toContain("root /usr/share/nginx/html;");
-    expect(nginxConf).toMatch(/server \{[\s\S]*?include mime\.types;[\s\S]*?application\/geo\+json geojson;[\s\S]*?application\/vnd\.pmtiles pmtiles;/);
-    expect(body).toContain("add_header Cache-Control $static_cache_control;");
-    expect(body).not.toMatch(/^\s*expires\s/m);
-    expect(body).not.toContain("/index.html");
-    const gzipTypes = nginxConf.match(/^\s*gzip_types\s+([^;]*);/m)?.[1] ?? "";
-    expect(gzipTypes).toContain("application/geo+json");
-    expect(gzipTypes).not.toContain("application/vnd.pmtiles");
-    // CI-4：ookla 不再只走 dist，改跟 /geo/ 一樣先 /data 再 dist（內容由 public-assets.lock.json 把關）
-    expect(nginxConf).not.toMatch(/location ~ \^\/geo\/ookla_/);
-  });
-
-  it("前端引用的每個 public/ 子目錄都有 nginx location", () => {
-    const missing = [...referencedDirs].filter((d) => !nginxCovers(d));
+  it("前端引用的每個 public/ 子目錄，Worker 都有對應路由", () => {
+    const missing = [...referencedDirs].filter((d) => !workerCovers(d));
     expect(
       missing,
-      `這些目錄缺 nginx location（容器上會走 SPA fallback → 大檔 404）：` +
-      `${missing.join(", ")}\n→ nginx.conf 加 "location /<dir>/ { root /data; try_files $uri @dist; }"`,
+      `這些目錄缺 Worker 路由（會走 SPA fallback → 大檔 404）：` +
+      `${missing.join(", ")}\n→ deploy/cloudflare/src/worker.js 的 DATA_THEN_DIST（有 git 小檔）或 DATA_ONLY（純 R2）加上該目錄`,
     ).toEqual([]);
   });
 
@@ -495,17 +375,17 @@ describe("deploy 契約（nginx + pull script）", () => {
       // 本機有 → OK（git 小檔或已 sync）；登記在 lock → 由「public 資料檔 lock」段把關（CI-4：移出 git 後本機沒有實體檔）
       if (existsSync(`public/${u}`) || lockedAsset(u)) return false;
       const dir = u.includes("/") ? (u.split("/")[0] as string) : "";
-      // 本機沒有 → 必須是 nginx+pull 已涵蓋的子目錄（S3 deploy-assets 管理）
-      return !(dir && nginxCovers(dir) && pullCovers(dir));
+      // 本機沒有 → 必須是 Worker＋pull 已涵蓋的子目錄（S3 deploy-assets 管理）
+      return !(dir && workerCovers(dir) && pullCovers(dir));
     });
     expect(
       orphans,
       `這些 sourceUrl 本機不存在且不屬於任何 S3 管理目錄（dev 與容器都會 404）：` +
-      `${orphans.join(", ")}\n→ 不是檔案忘了產，就是部署管線（nginx/pull）漏接`,
+      `${orphans.join(", ")}\n→ 不是檔案忘了產，就是部署管線（Worker/pull）漏接`,
     ).toEqual([]);
   });
 
-  it("Japan medical exact publisher/install/nginx are connected without broad upload", () => {
+  it("Japan medical exact publisher/install/Worker are connected without broad upload", () => {
     expect(uploadCovers("jp-medical/current.json")).toBe(true);
     expect(uploadCovers("jp-medical/raw/private.json")).toBe(false);
     expect(medicalPlan.entries[medicalPlan.entries.length - 1]?.relative_path).toBe("current.json");
@@ -516,35 +396,25 @@ describe("deploy 契約（nginx + pull script）", () => {
     // fire 同步只收根層 pmtiles，子前綴（例 global-maritime/）不可遞迴灌進 /data/fire/
     const fireSync = pullScript.split("\n").find((line: string) => line.includes('"$DATA_DIR/fire/"'));
     expect(fireSync).toContain('--exclude "*/*"');
-    expect(dockerIgnore).toContain('public/jp-medical');
-    expect(nginxConf).toMatch(/location \^~ \/jp-medical\/releases\/ \{\s*types \{\s*application\/vnd\.pmtiles pmtiles;\s*application\/geo\+json geojson;\s*application\/json json;/);
     expect(existsSync("scripts/deploy/publish-jp-medical-assets.py")).toBe(true);
   });
 
-  it("Japan height catalog publisher/install/nginx are connected without legacy broad upload", () => {
+  it("Japan height catalog publisher/install/Worker are connected without legacy broad upload", () => {
     expect(pullCovers("jp-heights")).toBe(true);
     expect(pullScript).toContain("python3 /usr/local/bin/install-jp-height-assets.py");
-    expect(dockerIgnore).toContain("public/jp-heights");
     expect(jpHeightPublisher).toContain('write_order": "last"');
     expect(jpHeightPublisher).toContain("IfNoneMatch=\"*\"");
     expect(jpHeightPublisher).toContain("S3 readback mismatch");
     expect(uploadScript).not.toMatch(/^\s*"public\/jp-heights\//m);
-    expect(nginxConf).toContain("location = /jp-heights/catalog.json");
-    expect(nginxConf).toContain("location ^~ /jp-heights/assets/");
-    expect(nginxConf).toContain('Cache-Control "public,max-age=31536000,immutable"');
   });
 
-  it("historical flight exact publisher/pull/nginx supply immutable releases before the manifest", () => {
+  it("historical flight exact publisher/pull/Worker supply immutable releases before the manifest", () => {
     expect(uploadCovers("flight-trails/manifest.json")).toBe(true);
     expect(uploadCovers("flight-trails/private.json")).toBe(false);
     expect(pullCovers("flight-trails")).toBe(true);
     expect(locationFor("flight-trails/releases/20260918-v1/tw_RCTP_2026-02-20.geojson")?.readsData).toBe(true);
     expect(pullScript.indexOf('$S3/flight-trails/releases/')).toBeLessThan(pullScript.indexOf('$S3/flight-trails/manifest.json'));
     expect(pullScript).toContain('mv -f "$FLIGHT_TRAILS_MANIFEST_TMP" "$DATA_DIR/flight-trails/manifest.json"');
-    expect(nginxConf).toContain("location = /flight-trails/manifest.json");
-    expect(nginxConf).toContain("location ^~ /flight-trails/releases/");
-    expect(nginxConf).toContain('Cache-Control "public,max-age=31536000,immutable"');
-    expect(nginxConf).toContain('Cache-Control "public,max-age=60,s-maxage=60,stale-while-revalidate=300"');
     expect(historicalFlightPublisher).toContain('IfNoneMatch="*"');
     expect(historicalFlightPublisher).toContain('max_workers=MAX_WORKERS');
   });
@@ -607,15 +477,6 @@ describe("deploy 契約（manifest 逐檔）", () => {
   });
 
   it("GFW same-origin cache headers 符合 root 60s/SWR300 與 release 7d immutable", () => {
-    expect(nginxConf).toContain("location = /global-maritime/gfw-hourly/manifest.json");
-    expect(nginxConf).toContain("location = /global-maritime/gfw-hourly/v3-shadow/manifest.json");
-    expect(nginxConf).toContain("location = /global-maritime/gfw-hourly/v4/manifest.json");
-    expect(nginxConf).toContain('Cache-Control "public,max-age=60,s-maxage=60,stale-while-revalidate=300"');
-    expect(nginxConf).toContain("location ^~ /global-maritime/gfw-hourly/releases/");
-    expect(nginxConf).toContain("location ^~ /global-maritime/gfw-hourly/v3-shadow/releases/");
-    expect(nginxConf).toContain("location ^~ /global-maritime/gfw-hourly/v4/releases/");
-    expect(nginxConf).toContain('Cache-Control "public,max-age=604800,s-maxage=604800,immutable"');
-    expect(nginxConf).toContain("gzip off;");
     expect(gfwManifestContract).toContain('root_manifest !== "public,max-age=60,s-maxage=60,stale-while-revalidate=300"');
     expect(gfwManifestContract).toContain('immutable_release !== "public,max-age=604800,s-maxage=604800,immutable"');
   });
@@ -627,7 +488,7 @@ describe("deploy 契約（manifest 逐檔）", () => {
     expect(uploadCovers("business_registry/company_filters_202608_r2.json")).toBe(true);
   });
 
-  it("industrial_zone immutable PMTiles 有 upload / pull / nginx 完整供應鏈", () => {
+  it("industrial_zone immutable PMTiles 有 upload / pull / Worker 完整供應鏈", () => {
     expect(uploadCovers("industrial_zone/industrial_park_boundaries_20260818.pmtiles")).toBe(true);
     expect(pullCovers("industrial_zone")).toBe(true);
     expect(locationFor("industrial_zone/industrial_park_boundaries_20260818.pmtiles")?.readsData).toBe(true);
@@ -661,7 +522,6 @@ describe("deploy 契約（manifest 逐檔）", () => {
     expect(uploadScript).toContain("refusing to replace world/$name");
     for (const asset of [...production, ...researchOnly]) {
       expect(viteConfig, `Vite build strip 缺 ${asset}`).toContain(`\"${asset}\"`);
-      expect(dockerIgnore, `.dockerignore 缺 ${asset}`).toContain(`public/${asset}`);
     }
   });
 
@@ -673,14 +533,13 @@ describe("deploy 契約（manifest 逐檔）", () => {
       "geo/waste_stops_static.geojson", // PF-14：聊天改讀 waste_stops_chat_<date>.json
     ];
     for (const asset of stripped) {
-      expect(dockerIgnore, `.dockerignore 缺 ${asset}`).toContain(`public/${asset}`);
       expect(ASSETS.has(`./${asset}`), `${asset} 仍被 manifest 當 runtime 資產引用`).toBe(false);
     }
   });
 
   it("sanity：三個解析器都有掃到東西（空轉 = 假綠，比缺口更危險）", () => {
     expect(ASSETS.size, "manifest 靜態資產枚舉為空 → 收集器壞了").toBeGreaterThan(150);
-    expect(NGINX_LOCS.length, "nginx location 解析為空").toBeGreaterThan(20);
+    expect(WORKER_LOCS.length, "Worker 路由清單解析為空").toBeGreaterThan(20);
     expect(UPLOAD.globs.length, "upload 清單解析為空").toBeGreaterThan(50);
     expect(TRACKED.size, "git ls-files public 為空").toBeGreaterThan(50);
     // 解析器至少要認得出這幾種形狀，否則後面的斷言是空轉
@@ -700,7 +559,7 @@ describe("deploy 契約（manifest 逐檔）", () => {
   });
 
   /**
-   * 正向：manifest 引用的每個檔，照 nginx 實際會怎麼供它，去對應的那一端要證據。
+   * 正向：manifest 引用的每個檔，照 Worker 實際會怎麼供它，去對應的那一端要證據。
    *   純 volume location（無 dist fallback）→ 必須 upload 有該檔 ＋ pull 有該目錄
    *   有 dist fallback              → upload 有該檔 **或** git 追蹤（兩條路活一條即可）
    *   沒有 location（SPA root）      → 只能靠 dist ⇒ 必須 git 追蹤
@@ -737,17 +596,17 @@ describe("deploy 契約（manifest 逐檔）", () => {
       } else if (loc.distFallback) {
         if (!uploadCovers(path) && !gitTracked(path)) {
           broken.push(
-            `${who}: nginx ${loc.prefix} 有 dist fallback，但 upload 清單沒有它、git 也沒追蹤 ⇒ 兩條路都空`,
+            `${who}: Worker ${loc.prefix} 有 dist fallback，但 upload 清單沒有它、git 也沒追蹤 ⇒ 兩條路都空`,
           );
         }
       } else {
         if (!uploadCovers(path)) {
           broken.push(
-            `${who}: nginx ${loc.prefix} 是純 volume（無 dist fallback）⇒ 只能從 S3 來，` +
+            `${who}: Worker ${loc.prefix} 是純 R2（無 dist fallback）⇒ 只能從 S3 來，` +
             `但 upload 清單沒有它`,
           );
         } else if (!pullCovers(dir)) {
-          broken.push(`${who}: nginx ${loc.prefix} 是純 volume，但 pull 沒同步 ${dir}/`);
+          broken.push(`${who}: Worker ${loc.prefix} 是純 R2，但 pull 沒同步 ${dir}/`);
         }
       }
     }
@@ -755,7 +614,7 @@ describe("deploy 契約（manifest 逐檔）", () => {
       broken,
       `這些 manifest 引用的靜態檔在 prod 拿不到（404）：\n  ${broken.join("\n  ")}\n` +
       `→ 純 volume 目錄：把檔案加進 upload-deploy-assets.sh 的清單/glob\n` +
-      `→ 要走 dist：檔案得 git 追蹤，且 nginx location 要有 try_files $uri @dist\n` +
+      `→ 要走 dist：檔案得 git 追蹤，且 worker.js 要把該目錄列進 DATA_THEN_DIST\n` +
       `→ 真的刻意不部署：加進本檔的 DEPLOY_EXEMPT_LEDGER 並寫下理由`,
     ).toEqual([]);
   });
@@ -796,11 +655,11 @@ describe("deploy 契約（manifest 逐檔）", () => {
   });
 
   /**
-   * 反向：deploy 腳本推到 /data/<dir>/ 的每個目錄，nginx 都要有讀 /data 的 location。
+   * 反向：deploy 腳本推到 /data/<dir>/ 的每個目錄，Worker 都要有讀 R2 的路由。
    * 沒有的話那條 S3 路徑整條是死的 —— 檔案躺在 volume 上但沒人服務它
-   * （`/flood/` 修復前正是這個形狀：upload/pull 都推了，nginx 沒有 location）。
+   * （`/flood/` 修復前正是這個形狀：upload/pull 都推了，Worker 沒有路由）。
    */
-  it("deploy 腳本推送的每個目錄，nginx 都有讀 /data 的 location", () => {
+  it("deploy 腳本推送的每個目錄，Worker 都有讀 R2 的路由", () => {
     const pushed = new Set([
       ...[...uploadScript.matchAll(/\$PREFIX\/([A-Za-z0-9_-]+)\//g)].map((m) => m[1] as string),
       ...[...pullScript.matchAll(/\$DATA_DIR\/([A-Za-z0-9_-]+)\//g)].map((m) => m[1] as string),
@@ -808,15 +667,15 @@ describe("deploy 契約（manifest 逐檔）", () => {
     ]);
     const orphanDirs = [...pushed]
       .filter((d) => {
-        const loc = NGINX_LOCS.find((l) => l.prefix === `/${d}/`);
+        const loc = WORKER_LOCS.find((l) => l.prefix === `/${d}/`);
         return !loc || !loc.readsData;
       })
       .sort();
     expect(
       orphanDirs,
-      `deploy 管線把檔案推進 /data/<dir>/ 但 nginx 沒有讀得到它的 location ` +
+      `deploy 管線把檔案推進 /data/<dir>/ 但 Worker 沒有讀得到它的路由 ` +
       `⇒ 那條 S3 路徑整條死掉（檔案躺在 volume 上沒人服務）：${orphanDirs.join(", ")}\n` +
-      `→ nginx.conf 加 "location /<dir>/ { root /data; … }"（有 git 小檔就再加 try_files $uri @dist）`,
+      `→ worker.js 的 DATA_THEN_DIST（有 git 小檔）或 DATA_ONLY 加上該目錄`,
     ).toEqual([]);
     expect(pushed.size, "反向枚舉為空 → 腳本解析壞了").toBeGreaterThan(15);
   });
@@ -828,11 +687,6 @@ describe("deploy 契約（manifest 逐檔）", () => {
  * 內容 sha256 由 `npm run check:assets` 對 R2 整檔核對。計畫：docs/features/public-assets-r2/PLAN.md。
  */
 describe("public 資料檔 lock（CI-4）", () => {
-  const workerList = (name: string) =>
-    [...(workerSource.match(new RegExp(`const ${name} = [\\[{]([\\s\\S]*?)[\\]}];`))?.[1] ?? "").matchAll(/'([a-z0-9_-]+)'|([a-z0-9_]+):/g)]
-      .map((m) => (m[1] ?? m[2]) as string);
-  const R2_FIRST = new Set(workerList("DATA_THEN_DIST"));
-  const R2_ONLY = new Set(workerList("DATA_ONLY"));
   const R2_FILES = new Set([...(workerSource.match(/const LOCKED_DATA_FILES = \[([^\]]*)\]/)?.[1] ?? "").matchAll(/'([^']+)'/g)].map((m) => m[1] as string));
   const R2_DIRS = [...(workerSource.match(/const LOCKED_DATA_DIRS = \[([^\]]*)\]/)?.[1] ?? "").matchAll(/'([^']+)'/g)].map((m) => m[1] as string);
   const lockedR2File = (p: string) => R2_FILES.has(p) || R2_DIRS.some((d) => p.startsWith(d));

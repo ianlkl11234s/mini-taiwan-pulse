@@ -346,7 +346,7 @@ R8 面板統一（#509／#511／#513／#514）後，桌機四個入口（台灣�
 - 每個邏輯單位一個 commit
 - 要 commit 前 stage 特定檔案（`git add src/x.ts`），**不要** `git add -A` 或 `.`
 - Memory 系統 commit 用 `memory:` prefix，一檔一 commit。使用者 Confirm 後，先記錄原 cached path set，再以 exact-path `git add <path>` 與 `git commit --only ... -- <exact-path>` 提交；若同一 target memory file 混有平行 session hunks，path scope 無法隔離，必須停止並請使用者協調，不得整檔代 commit
-- 不自動 push，push 由用戶決定
+- 一般工作不自動 push，push 由用戶決定。**例外（2026-12-18 站主取代舊規則）**：使用者說「收尾」即授權 push 本 session 的 memory 分支、開 PR、用 pr-land 合併；原因是站主希望收尾後 session 完整結束、不留要記得做的事。說「現在立刻停止」「先不要推」時回到只做本機 commit（正本 wrap-up skill §0、§Push 與合併邊界）
 
 ## 記憶系統原則
 
@@ -804,6 +804,8 @@ Python `json` 與 `jq` 都接受 `Infinity` / `-Infinity` / `NaN` 非標準 lite
 mapbox-gl 3.x 的 `raster-color-mix` 係數作用在「正規化 0–1 的 texture 取樣值」上：
 **mix = 物理 decode 斜率 ×255**（canopy `6.375=255/40`、urbanHeat `51=255/5` / `63.75=255/4`），
 offset 不變；`["raster-value"]` 與 `raster-color` stop 一律寫物理值。
+
+- **現況例外（待辦 RCM-1）**：`canopyHeight` 樹高圖層目前把 mix 輸出正規化到 0–1（係數 6.375＝255/40、range `[0,1]`），stop 不是物理值。改成物理值寫法（mix `[255/k,0,0,min]`、range `[min,max]`、stop 寫公尺）列為 RCM-1 待辦；改它要先做像素比對，所以暫不動程式。地表溫度（urbanHeat）已是物理值。
 
 - **禁止**依 mapbox-gl 原始碼片段推導改用未 ×255 的物理斜率——2026-07-30 實測會讓整層飽和在
   range 下限、單色無漸層（shader 換算鏈太長，片段推導必翻車）。

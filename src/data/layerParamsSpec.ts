@@ -17,6 +17,7 @@ import { statisticsPresentationSpec } from './statisticsPresentation';
 import { GIBS_NIGHT_LIGHTS_PRODUCTS } from "./gibsNightLightsTypes";
 import { OPERA_DIST_ANNUAL_DEFAULT_YEAR, OPERA_DIST_ANNUAL_YEARS, OPERA_DIST_EVENT_DEFAULT_YEAR, OPERA_DIST_EVENT_MIN_DURATION_DEFAULT, OPERA_DIST_EVENT_SEVERITIES, OPERA_DIST_EVENT_YEARS, OPERA_DIST_QUAKE_IMAGERY, OPERA_DIST_QUAKE_IMAGERY_DEFAULT } from "./operaDistTypes";
 import { LIVE_INCIDENT_WINDOWS } from "./liveIncidentsTypes";
+import { SPORTS_EVENT_CATEGORIES, SPORTS_EVENT_MONTHS, SPORTS_EVENT_PERIODS, SPORTS_EVENT_STATUSES } from "./sportsEventTypes";
 import { TW_CRW_BAA_LEVELS, TW_CRW_DHW_CLASSES, TW_CRW_VIEWS, TW_MARINE_HEAT_MONTHS, TW_MARINE_HEAT_PRODUCTS, TW_MHW_LEVELS, type TwMarineHeatLayerKey } from "./twMarineHeatTypes";
 import { JP_TRAFFIC_ACCIDENT_SEVERITY_OPTIONS, JP_TRAFFIC_ACCIDENT_TOTAL, JP_TRAFFIC_ACCIDENT_TYPE_OPTIONS } from "./jpTrafficAccidentsTypes";
 import type { BusGroup, LayerVisibility } from "../types";
@@ -102,6 +103,10 @@ import { RIVER_RPI_FILTER_OPTIONS, RIVER_RPI_SEGMENT_MODES, WATER_QUALITY_STATIO
 import { TRANSPORT_HUB_DISPLAY_MODES } from "./transportHubTypes";
 import { CARRIER_KINDS, MATCH_STATUSES } from "./networkStructuresTypes";
 import { GLOBAL_EVENT_CATEGORIES, GLOBAL_EVENT_SEVERITIES } from "./globalEventsTypes";
+import { globalEventMonthOptions } from "./globalEventMonths";
+
+/** 每月回看可選的月份（模組載入當下的台北當月為止） */
+const GLOBAL_EVENT_MONTH_OPTIONS = globalEventMonthOptions(Date.now());
 import { FLOOD_SCENARIOS, FLOOD_SCENARIO_DEFAULT, floodScenarioLabel } from "./floodScenarios";
 import { REP_POINT_LAYERS, repPointDense } from "./repPointLayers";
 import {
@@ -2202,8 +2207,14 @@ const STATIC_LAYER_PARAMS_SPEC = {
       out: "globalEventsDays", encodeNumeric: true,
     },
     { kind: "select", name: "globalEventsView", label: "時間範圍", default: "recent7d", options: [
-      { label: "最近範圍", value: "recent7d" }, { label: "跟隨時間軸", value: "timeline" },
-    ], out: "globalEventsViewIdx", encode: ["recent7d", "timeline"] },
+      { label: "最近範圍", value: "recent7d" }, { label: "跟隨時間軸", value: "timeline" }, { label: "每月回看", value: "monthly" },
+    ], out: "globalEventsViewIdx", encode: ["recent7d", "timeline", "monthly"] },
+    // GNEWS-6（站主 11-30 選甲）：選「每月回看」才出現；讀 static-rpc 月檔，選項到台北時間的當月（缺檔顯示「該月尚無資料」）
+    {
+      kind: "select", category: "data", name: "globalEventsMonth", label: "回看月份", default: GLOBAL_EVENT_MONTH_OPTIONS[GLOBAL_EVENT_MONTH_OPTIONS.length - 1]!,
+      options: GLOBAL_EVENT_MONTH_OPTIONS.map((month) => ({ label: month, value: month })),
+      showWhen: { param: "globalEventsView", equals: "monthly" }, out: null,
+    },
     { kind: "toggle", name: "globalEventsRelations", label: "關聯線（非移動或因果）", default: true },
     { kind: "toggle", name: "globalEventsIncludeAI", label: "包含 AI 初判／待判斷", default: true },
     { kind: "toggle", name: "globalEventsTaiwanOnly", label: "僅顯示臺灣相關（直接／間接）", default: false },
@@ -3719,6 +3730,31 @@ const STATIC_LAYER_PARAMS_SPEC = {
     { kind: "slider", name: "riversideTreesTaipeiRadius", labelPrefix: "點位大小", digits: 2, default: 1, min: 0.5, max: 3.0, step: 0.25 },
   ],
   waterRecreationRestrictedAreas: [opacitySlider("waterRecreationRestrictedAreasOpacity", 0.35)],
+  // 運動賽事場館：四組篩選都在 hook 消化（逐館重算場數，0 場不上圖）；多選 bitmask 順序＝data/sportsEventTypes.ts 的 options 順序
+  sportsEvents: [
+    {
+      kind: "multiSelect", name: "sportsEventsCategory", label: "類別", default: MULTI_SELECT_ALL,
+      options: SPORTS_EVENT_CATEGORIES.map((c) => ({ label: c.value, value: c.value })), out: "sportsEventsCategoryMask",
+    },
+    {
+      kind: "multiSelect", name: "sportsEventsStatus", label: "狀態", default: MULTI_SELECT_ALL,
+      options: SPORTS_EVENT_STATUSES.map((st) => ({ label: st.label, value: st.value })), out: "sportsEventsStatusMask",
+    },
+    {
+      kind: "select", name: "sportsEventsPeriod", label: "期間", default: "all", category: "data",
+      options: SPORTS_EVENT_PERIODS.map((o) => ({ label: o.label, value: o.value })), out: null,
+    },
+    {
+      kind: "multiSelect", name: "sportsEventsMonth", label: "月份（不分年）", default: MULTI_SELECT_ALL,
+      options: SPORTS_EVENT_MONTHS.map((m) => ({ label: m.label, value: m.value })), out: "sportsEventsMonthMask",
+    },
+    opacitySlider("sportsEventsOpacity", 0.9),
+    scaleSlider("sportsEventsScale", 1),
+  ],
+  sportsEventRoutes: [
+    opacitySlider("sportsEventRoutesOpacity", 0.85),
+    { kind: "slider", name: "sportsEventRoutesWidth", labelPrefix: "線寬", digits: 1, default: 1, min: 0.5, max: 3, step: 0.1 },
+  ],
   parksTaipei: [
     {
       kind: "multiSelect", name: "parksTaipeiCategory", label: "分類", default: MULTI_SELECT_ALL,

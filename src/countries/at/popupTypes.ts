@@ -49,4 +49,9 @@ export type AtPopupType =
   | "atWienTransitStops"
   | "atWienWaste"
   | "atWindTurbines"
-  | "atWlvEvents";
+  | "atWlvEvents"
+  | "atWlvCatchments"
+  | "atMoorInventory"
+  | "atSchutzwaldHint"
+  | "atCultureState"
+  | "atGeodeticPoints";

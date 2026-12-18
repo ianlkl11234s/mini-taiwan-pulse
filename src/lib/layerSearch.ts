@@ -27,6 +27,11 @@ export const LAYER_SEARCH_ALIASES: Partial<Record<ManifestKey, readonly string[]
   jpAirports: ["日本機場", "japan airport"],
   historicalFlightTrails: ["歷史航班", "歷史飛行", "飛行軌跡", "flight trail", "RCTP"],
   jpHistoricalFlightTrails: ["日本歷史航班", "歷史飛行", "飛行軌跡", "flight trail", "RJTT"],
+  // 2026-12-17 說明改白話後，從 description 移來的來源縮寫（processing／note 也沒有，不補會搜不到）
+  lifelineAlerts: ["NCDR"],
+  industrialPowerPlant: ["OSM", "OpenStreetMap"],
+  drinkingWaterPoints: ["OSM", "OpenStreetMap"],
+  bicycleSupport: ["OSM", "OpenStreetMap"],
 };
 
 export interface LayerSearchResult {
