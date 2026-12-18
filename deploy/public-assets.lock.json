@@ -4364,6 +4364,20 @@
    "s3_key": "deploy-assets/geo/traffic_accidents_2026_v1.pmtiles"
   },
   {
+   "path": "public/geo/traffic_accidents_pedestrian_2025_v1.pmtiles",
+   "bytes": 3346141,
+   "sha256": "e8f3aede2d71d8650a32c2424e09a8fd9a799a09968ef9cd80e8416ebff7857a",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/traffic_accidents_pedestrian_2025_v1.pmtiles"
+  },
+  {
+   "path": "public/geo/traffic_accidents_pedestrian_2026_v1.pmtiles",
+   "bytes": 2629480,
+   "sha256": "66337e5d85eced92bf070b152b591ddf53dd228598ffc13cbf6ccd15310344cd",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/traffic_accidents_pedestrian_2026_v1.pmtiles"
+  },
+  {
    "path": "public/geo/triangulation_points_moi.geojson",
    "bytes": 2111799,
    "sha256": "7868998646c39146b2a372414a019f6a955ae7c2bfa5efcb535bb5addc70beba",

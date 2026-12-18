@@ -290,5 +290,6 @@
   "legend.civic.twHotspotNoteMany": "事故件数が多いことを示すのみ。交通量がなくリスク順位ではありません。",
   "legend.civic.twHotspotNote2026": "2026 は現時点までの月のみ（A1 は 11-23、A2 は 11-02 まで）。2025 通年と直接比較できません。",
   "legend.civic.twHotspotNoteCompare": "県市間の比較には不向き。新北・高雄は代用座標の除外が多く、過小評価の可能性があります。",
-  "legend.civic.twHotspotNoteCoord": "一部の事故は同一座標を共有（既定点の可能性）。情報カードに注記します。"
+  "legend.civic.twHotspotNoteCoord": "一部の事故は同一座標を共有（既定点の可能性）。情報カードに注記します。",
+  "legend.civic.trafficAccidentsPedestrianNote": "「歩行者と車両の事故のみ」は事故類型が「人対車両」の A1／A2 だけで、歩行者が当事者でも類型が異なるものは含みません。「歩行者がはねられた」という意味ではありません。"
 }

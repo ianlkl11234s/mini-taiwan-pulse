@@ -142,5 +142,7 @@
   "popup.policeJustice.twHotspotPeriod": "期別",
   "popup.policeJustice.twHotspotUnit": "主要轄區",
   "popup.policeJustice.twHotspotSameCoord": "多筆事故共用同一座標，位置可能是預設點",
-  "popup.policeJustice.twHotspotNote": "只表示事故件數多，不是風險排名；不適合跨縣市比較"
+  "popup.policeJustice.twHotspotNote": "只表示事故件數多，不是風險排名；不適合跨縣市比較",
+  "popup.policeJustice.accidentSub": "事故型態",
+  "popup.policeJustice.accidentCoordSuspect": "此點座標與所寫路名不符，位置可能不精確"
 }

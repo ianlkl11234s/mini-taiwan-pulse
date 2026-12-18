@@ -3323,5 +3323,16 @@
   "param.行政區域（村里，放大後顯示）": "Administrative areas (villages, shown when zoomed in)",
   "param.都市軌道（放大後顯示）": "Urban rail (shown when zoomed in)",
   "param.電壓未知（放大後顯示）": "Voltage unknown (shown when zoomed in)",
-  "param.風機（USWTDB，77,649；放大後顯示）": "Wind turbines (USWTDB, 77,649; shown when zoomed in)"
+  "param.風機（USWTDB，77,649；放大後顯示）": "Wind turbines (USWTDB, 77,649; shown when zoomed in)",
+  "param.取締項目": "Enforced items",
+  "param.只看行人與車輛的事故": "Pedestrian–vehicle crashes only",
+  "param.闖紅燈": "Running red lights",
+  "param.超速": "Speeding",
+  "param.區間測速": "Section speed",
+  "param.違停": "Illegal parking",
+  "param.不停讓行人": "Failing to yield to pedestrians",
+  "param.違規轉彎／標誌標線": "Illegal turns / signs and markings",
+  "param.禁行車種": "Restricted vehicle types",
+  "param.來源未載": "Not stated in source",
+  "param.2026 到現有月份": "2026, months so far"
 }

@@ -142,5 +142,7 @@
   "popup.policeJustice.twHotspotPeriod": "期間",
   "popup.policeJustice.twHotspotUnit": "主な管轄",
   "popup.policeJustice.twHotspotSameCoord": "複数の事故が同一座標を共有しており、位置は既定点の可能性があります",
-  "popup.policeJustice.twHotspotNote": "事故件数が多いことを示すのみでリスク順位ではなく、県市間の比較には不向き"
+  "popup.policeJustice.twHotspotNote": "事故件数が多いことを示すのみでリスク順位ではなく、県市間の比較には不向き",
+  "popup.policeJustice.accidentSub": "事故の態様",
+  "popup.policeJustice.accidentCoordSuspect": "この点の座標は記載された道路名と一致せず、位置が不正確な可能性があります"
 }

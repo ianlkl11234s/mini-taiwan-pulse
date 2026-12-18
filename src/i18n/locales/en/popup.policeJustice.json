@@ -142,5 +142,7 @@
   "popup.policeJustice.twHotspotPeriod": "Period",
   "popup.policeJustice.twHotspotUnit": "Main police unit",
   "popup.policeJustice.twHotspotSameCoord": "Many crashes share one coordinate; the position may be a default point",
-  "popup.policeJustice.twHotspotNote": "Only means many recorded crashes, not a risk ranking; unsuitable for county comparison"
+  "popup.policeJustice.twHotspotNote": "Only means many recorded crashes, not a risk ranking; unsuitable for county comparison",
+  "popup.policeJustice.accidentSub": "Crash pattern",
+  "popup.policeJustice.accidentCoordSuspect": "This point does not match the road named in its description; the position may be inexact"
 }

@@ -7,6 +7,8 @@
               （v1 traffic_accidents_2025.pmtiles 是 2025-12 從 12197 月檔做的，只到 2025-11-17，保留不覆寫）
   accidents2026  analytics transportation/npa_accident_incidents_2026/traffic_accident_by_incident_2026.geojson（57023＋57024）
               → public/geo/traffic_accidents_2026_v1.pmtiles（同上；來源是滾動檔，重做時用 v2、v3…新檔名，不覆寫）
+  pedestrian2025／pedestrian2026  analytics police_justice/tw_pedestrian_vehicle_incidents_<年>/pedestrian_vehicle_incidents_<年>.geojson（C31 行人與車輛的事故，19,163／14,664 起）
+              → public/geo/traffic_accidents_pedestrian_<年>_v1.pmtiles（gitignored；tile layer 名與主檔相同，供 sourceUrlByParam 換檔）
   taichunga3  analytics transportation/taichung_a3_accident_2026/taichung_a3_by_incident_2026.geojson（臺中 115 年 1–9 月 A3）
               → public/geo/taichung_a3_accidents_2026_v1.pmtiles（gitignored；來源月檔會續發布，重做用 v2、v3…新檔名）
   hydrants    analytics fire/hydrants/hydrants.csv（臺北自來水事業處＋高雄市消防局，既有 69,839 點）
@@ -148,6 +150,40 @@ def build_accidents_2025(analytics: Path, _raw: Path) -> None:
 
 def build_accidents_2026(analytics: Path, _raw: Path) -> None:
     build_accidents(analytics, 2026, "traffic_accidents_2026_v1.pmtiles")
+
+
+def build_pedestrian(analytics: Path, year: int, out_name: str) -> None:
+    """行人與車輛的事故（C31）：第二個 source，圖層「只看行人」開關時換檔。
+    tile layer 名、zoom、欄位名與主檔相同（cat／cause／cause_sub／date／time／dead／inj／parties／unit），另帶 sub（事故型態細項）與 coord_suspect。
+    來源沒有車種欄 → 不帶 veh（popup 該列自動不顯示）。主檔與資料不動。"""
+    src = analytics / f"police_justice/tw_pedestrian_vehicle_incidents_{year}/pedestrian_vehicle_incidents_{year}.geojson"
+    data = json.loads(src.read_text(encoding="utf-8"))
+    features = []
+    for i, feat in enumerate(data["features"]):
+        p = feat["properties"]
+        lng, lat = feat["geometry"]["coordinates"]
+        if not in_taiwan(lng, lat):
+            raise SystemExit(f"行人事故座標在台灣外：{lng},{lat}")
+        if p["accident_category"] not in ("A1", "A2"):
+            raise SystemExit(f"未知事故類別 {p['accident_category']}")
+        ts = p["timestamp"]
+        props = {
+            "id": i, "cat": p["accident_category"], "date": ts[:10], "time": ts[11:16],
+            "dead": p["death_count"], "inj": p["injury_count"], "parties": p["party_count"],
+            "cause": p["cause_main"], "cause_sub": p["cause_sub"], "unit": p["police_station"],
+            "sub": p.get("crash_subtype") or "", "coord_suspect": bool(p.get("coord_suspect")),
+        }
+        features.append(point(lng, lat, {k: v for k, v in props.items() if v not in (None, "")}))
+    print(f"[pedestrian{year}] 共 {len(features)}")
+    tippecanoe_points(features, ROOT / "public/geo" / out_name, f"traffic_accidents_{year}", 5, 12, 12, max_tile_bytes=700_000)
+
+
+def build_pedestrian_2025(analytics: Path, _raw: Path) -> None:
+    build_pedestrian(analytics, 2025, "traffic_accidents_pedestrian_2025_v1.pmtiles")
+
+
+def build_pedestrian_2026(analytics: Path, _raw: Path) -> None:
+    build_pedestrian(analytics, 2026, "traffic_accidents_pedestrian_2026_v1.pmtiles")
 
 
 def build_taichung_a3(analytics: Path, _raw: Path) -> None:
@@ -484,7 +520,7 @@ def build_firing(_analytics: Path, raw: Path) -> None:
     write_collection(ROOT / "public/marine/firing_notice_areas.geojson", feats)
 
 
-BUILDERS = {"accidents2025": build_accidents_2025, "accidents2026": build_accidents_2026, "taichunga3": build_taichung_a3, "hydrants": build_hydrants, "tsunami": build_tsunami,
+BUILDERS = {"pedestrian2025": build_pedestrian_2025, "pedestrian2026": build_pedestrian_2026, "accidents2025": build_accidents_2025, "accidents2026": build_accidents_2026, "taichunga3": build_taichung_a3, "hydrants": build_hydrants, "tsunami": build_tsunami,
             "nuclear": build_nuclear, "resources": build_resources, "firing": build_firing}
 
 if __name__ == "__main__":

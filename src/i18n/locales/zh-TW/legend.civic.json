@@ -290,5 +290,6 @@
   "legend.civic.twHotspotNoteMany": "只表示事故件數多；沒有車流量，不是風險排名。",
   "legend.civic.twHotspotNote2026": "2026 只到現有月份（A1 到 11-23、A2 到 11-02），不能與 2025 全年直接比。",
   "legend.civic.twHotspotNoteCompare": "不適合跨縣市比較；新北與高雄因代用座標被剔除較多，可能被低估。",
-  "legend.civic.twHotspotNoteCoord": "部分事故共用同一座標（位置可能是預設點），資訊卡會註明。"
+  "legend.civic.twHotspotNoteCoord": "部分事故共用同一座標（位置可能是預設點），資訊卡會註明。",
+  "legend.civic.trafficAccidentsPedestrianNote": "「只看行人與車輛的事故」＝事故型態為「人與車」的 A1／A2，不含當事者含行人但型態不同者；是行人與車輛的事故，不是「行人被撞」。"
 }

@@ -2975,6 +2975,8 @@ const STATIC_LAYER_PARAMS_SPEC = {
     opacitySlider("a1AccidentRealtimeOpacity", 0.95),
   ],
   trafficAccidents2025: [
+    // 只看行人與車輛的事故（人與車）：換成第二個 PMTiles（同 tile layer 與欄位），不新增側欄項目、不動主檔。
+    { kind: "toggle", name: "trafficAccidents2025PedestrianOnly", label: "只看行人與車輛的事故", default: false, out: "trafficAccidents2025PedestrianOnly" },
     {
       kind: "multiSelect", name: "trafficAccidents2025Class", label: "事故類別", default: MULTI_SELECT_ALL,
       options: toParamOptions(TRAFFIC_ACCIDENT_CLASS_OPTIONS), out: "trafficAccidents2025ClassMask",
@@ -2986,6 +2988,8 @@ const STATIC_LAYER_PARAMS_SPEC = {
     opacitySlider("trafficAccidents2025Opacity", densePointOpacity(TRAFFIC_ACCIDENT_TOTAL)), scaleSlider("trafficAccidents2025Scale", 1),
   ],
   trafficAccidents2026: [
+    // 只看行人與車輛的事故（人與車）：換成第二個 PMTiles（同 tile layer 與欄位），不新增側欄項目、不動主檔。
+    { kind: "toggle", name: "trafficAccidents2026PedestrianOnly", label: "只看行人與車輛的事故", default: false, out: "trafficAccidents2026PedestrianOnly" },
     {
       kind: "multiSelect", name: "trafficAccidents2026Class", label: "事故類別", default: MULTI_SELECT_ALL,
       options: toParamOptions(TRAFFIC_ACCIDENT_2026_CLASS_OPTIONS), out: "trafficAccidents2026ClassMask",
