@@ -172,7 +172,7 @@ const NO_HOOK_LEDGER = new Set<string>([
   "protectedTreesNational", "publicLibraries", "publicToilets", "sportsEventRoutes", "religionAncestralHalls",
   "religionChurches", "religionFoundations", "religionOtherWorship", "religionTop100",
   "retailMarkets", "riversideTreesTaipei", "schools", "serviceArea", "serviceAreaPolygon",
-  "speedCamera", "speedZoneSegment", "techEnforcement", "sportsCenter", "sportsPark", "sportsPrivate",
+  "speedCamera", "speedZoneSegment", "techEnforcement", "twTaoyuanReportGrid", "twAccidentHotspots", "sportsCenter", "sportsPark", "sportsPrivate",
   "sportsPublicOther", "sportsSchool", "submarineCables", "taxiStand", "theftTaoyuan",
   "tourAmusementParks", "tourAttractions", "tourCamping", "tourEvents", "tourFactories",
   "tourHeritage", "tourHotSpringZones", "tourHotSprings", "tourHotels", "tourRestaurants",

@@ -11,6 +11,7 @@ import { CORAL_REEF_COLOR } from "./coralReefTypes";
 import { ELECTION_LAYER_COLOR } from "./electionEventsTypes";
 import { JP_TRAFFIC_ACCIDENT_SEVERITY_OPTIONS } from "./jpTrafficAccidentsTypes";
 import { TECH_ENFORCEMENT_EQUIP_OPTIONS, TECH_ENFORCEMENT_URL } from "./techEnforcementTypes";
+import { HOTSPOT_COLOR, HOTSPOT_URLS, TAOYUAN_REPORT_CLASSES, TAOYUAN_REPORT_URL } from "./trafficEnforcementTypes";
 import { DISASTER_RESOURCE_HOLDER_OPTIONS, FIRING_AGENCY_OPTIONS, NUCLEAR_EPZ_KIND_OPTIONS, TAICHUNG_A3_VEHICLE_OPTIONS, TRAFFIC_ACCIDENT_CLASS_OPTIONS, TSUNAMI_SIREN_COLOR } from "./safetyG36Types";
 import { WASTE_FACILITY_COLORS } from "./wasteFacilityColors";
 import { AGRI_ENABLED_STATISTICS_RECIPES, type AgriStatisticsLayerKey } from "./agriStatisticsRecipes";
@@ -5931,6 +5932,52 @@ const STATIC_LAYER_MANIFEST = {
     params: { count: 3, kinds: ["multiSelect", "slider", "slider"] },
     description: "各縣市警察局公布的科技執法設備清單（路口多功能、違規停車、不停讓行人、區間測速等），可依取締項目篩選；來源未載不代表沒有執法，連江縣未涵蓋",
     topics: ["治安", "交通執法", "POI"],
+  },
+
+  // 2026-12-19：桃園市民眾檢舉交通違規（250 m 格網）。反映「檢舉行為」，不是違規多寡；<5 件或地點過度集中的格子被遮蔽＝無資料，不是 0。
+  twTaoyuanReportGrid: {
+    key: "twTaoyuanReportGrid",
+    country: "TW", section: { theme: "執法治安 Law & Order", group: "警政" },
+    ...layerName({ zh: "桃園民眾檢舉格網", alt: "Taoyuan Citizen Reports", qualifier: "250 m" }),
+    expandable: true,
+    color: TAOYUAN_REPORT_CLASSES[2].color,
+    icon: Grid3x3,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "tw_taoyuan_citizen_report_grid", confidence: "MED" }],
+      processing: "analytics tw_taoyuan_citizen_report_grid（桃園市警察局民眾檢舉違規資料，依地點落入 250 m 格；每格每年少於 5 件或地點過度集中者遮蔽）",
+      note: "件數反映民眾檢舉行為與執法量，不是違規多寡；遮蔽格是無資料，不是 0",
+    },
+    dataClass: "A",
+    source: { kind: "geojson", sourceId: "tw-taoyuan-report-grid", url: TAOYUAN_REPORT_URL },
+    legend: "twTaoyuanReportGrid",
+    popup: "twTaoyuanReportGrid",
+    params: { count: 3, kinds: ["select", "select", "slider"] },
+    description: "桃園市 250 m 格網的民眾檢舉交通違規件數，可選年度與類別（全部／停車）；件數反映檢舉行為，不是違規多寡，遮蔽格為無資料",
+    topics: ["治安", "交通執法", "桃園"],
+  },
+
+  // 2026-12-19：A1＋A2 事故在 40 m 內群聚成的路口。只表示「事故件數多」，沒有車流量，不是風險排名。
+  twAccidentHotspots: {
+    key: "twAccidentHotspots",
+    country: "TW", section: { theme: "執法治安 Law & Order", group: "交通事故" },
+    ...layerName({ zh: "事故路口群聚", alt: "Crash Hotspots", qualifier: "40 m" }),
+    expandable: true,
+    color: HOTSPOT_COLOR,
+    icon: Siren,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "tw_accident_hotspots_2025", confidence: "MED" }, { datasetId: "tw_accident_hotspots_2026", confidence: "MED" }],
+      processing: "analytics tw_accident_hotspots_2025／2026（npa_accident_incidents A1＋A2，剔除代用座標後以 40 m 半徑群聚；≥8 件的群）",
+      note: "只表示事故件數多，沒有車流量，不是風險排名；2026 只到現有月份，不能與 2025 全年直接比；不適合跨縣市比較，新北與高雄可能被低估",
+    },
+    dataClass: "A",
+    source: { kind: "geojson", sourceId: "tw-accident-hotspots", url: HOTSPOT_URLS[2025] },
+    legend: "twAccidentHotspots",
+    popup: "twAccidentHotspots",
+    params: { count: 3, kinds: ["select", "slider", "slider"] },
+    description: "A1＋A2 交通事故在 40 m 內群聚的路口，圓越大事故件數越多；2025 全年與 2026 到現有月份可切換，只表示事故件數多，不是風險排名",
+    topics: ["治安", "交通事故", "道路安全"],
   },
 
   policeIsoSubstation: {

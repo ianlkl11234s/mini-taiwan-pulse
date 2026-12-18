@@ -1548,5 +1548,7 @@
   "layer.statsDemographicsVillageIlliteracyRate": "Illiteracy rate, registered population (village)",
   "layer.statsDemographicsCountyTertiaryGenderGap": "Tertiary-education gender gap, women minus men (county)",
   "layer.statsDemographicsCountyTertiaryShareByAge": "Tertiary-educated share by age group (county)",
-  "layer.techEnforcement": "Tech Enforcement Equipment"
+  "layer.techEnforcement": "Tech Enforcement Equipment",
+  "layer.twTaoyuanReportGrid": "Taoyuan Citizen Reports",
+  "layer.twAccidentHotspots": "Crash Hotspots"
 }

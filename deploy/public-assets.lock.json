@@ -6486,11 +6486,32 @@
    "s3_key": "deploy-assets/police_justice/speed_zone_segments/speed_zone_segments_20260626.geojson"
   },
   {
+   "path": "public/police_justice/tw_accident_hotspots_2025/accident_hotspots_2025_r40.geojson",
+   "bytes": 377938,
+   "sha256": "cc0210472d0149395d18f8687697265fe3520564f8a800d990700c4aa3c4051b",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/police_justice/tw_accident_hotspots_2025/accident_hotspots_2025_r40.geojson"
+  },
+  {
+   "path": "public/police_justice/tw_accident_hotspots_2026/accident_hotspots_2026_r40.geojson",
+   "bytes": 380050,
+   "sha256": "714fa70c7bbc5d4503929c2b24551108cb5841e6794dee1a1ecc4feb7f957923",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/police_justice/tw_accident_hotspots_2026/accident_hotspots_2026_r40.geojson"
+  },
+  {
    "path": "public/police_justice/tw_section_speed_segments/tw_section_speed_segments_20261218.geojson",
    "bytes": 265035,
    "sha256": "94c6a54b0b74dd704a7f01dd0ec18f5a9b6fa22b7bc5d5bc6ef1856e008f2ff6",
    "delivery": "r2",
    "s3_key": "deploy-assets/police_justice/tw_section_speed_segments/tw_section_speed_segments_20261218.geojson"
+  },
+  {
+   "path": "public/police_justice/tw_taoyuan_citizen_report_grid/taoyuan_citizen_report_grid_250m.geojson",
+   "bytes": 1591842,
+   "sha256": "39ce18e13ac224ade24aa555e73476d171ee1e36b77f9c25cd06b422584be01f",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/police_justice/tw_taoyuan_citizen_report_grid/taoyuan_citizen_report_grid_250m.geojson"
   },
   {
    "path": "public/police_justice/tw_tech_enforcement/tw_tech_enforcement_20261218.geojson",

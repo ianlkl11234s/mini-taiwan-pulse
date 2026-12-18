@@ -462,7 +462,7 @@ export type ExpandableLayerKey =
   | "osmExpressway" | "hillshade"
   | "slopeVector" | "aspectVector"
   // 警政司法民防 17 layer（slider 接 useLayerParamsRuntime）
-  | "policeStation" | "womenChildWarning" | "speedCamera" | "speedZoneSegment" | "techEnforcement"
+  | "policeStation" | "womenChildWarning" | "speedCamera" | "speedZoneSegment" | "techEnforcement" | "twTaoyuanReportGrid" | "twAccidentHotspots"
   | "court" | "prosecutorsOffice" | "correctionalFacility" | "courtJurisdiction"
   | "theftTaoyuan" | "trafficAccidentYearly" | "accidentTaipei"
   | "a1AccidentRealtime"
@@ -1055,7 +1055,7 @@ export interface FeatureInfo {
     | "slopeVector" | "aspectVector"
     | "isobathLine" | "isobathBand"
     // 警政司法民防 17 layer
-    | "policeStation" | "womenChildWarning" | "speedCamera" | "speedZoneSegment" | "techEnforcement"
+    | "policeStation" | "womenChildWarning" | "speedCamera" | "speedZoneSegment" | "techEnforcement" | "twTaoyuanReportGrid" | "twAccidentHotspots"
     | "court" | "prosecutorsOffice" | "correctionalFacility" | "courtJurisdiction"
     | "theftTaoyuan" | "trafficAccidentYearly" | "accidentTaipei"
     | "a1AccidentRealtime"
@@ -2049,6 +2049,8 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   womenChildWarning: boolean;         // 185 婦幼警示點
   speedCamera: boolean;               // 2,805 測速照相
   speedZoneSegment: boolean;          // 區間測速路段（線）與設備位置（點）
+  twTaoyuanReportGrid: boolean;       // 桃園民眾檢舉交通違規 250 m 格網（年度、停車／全部；遮蔽格＝無資料）
+  twAccidentHotspots: boolean;        // 事故路口群聚（A1＋A2，40 m 半徑；2025 全年／2026 到現有月份）
   techEnforcement: boolean;           // 科技執法設備（路口多功能、違停、不停讓行人、區間測速等；21 縣市與雪山隧道）
   court: boolean;                     // 35 法院（最高/高/地方/行政/智慧財產/少年及家事）
   prosecutorsOffice: boolean;         // 29 檢察署

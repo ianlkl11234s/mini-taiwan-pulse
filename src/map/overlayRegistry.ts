@@ -360,6 +360,7 @@ import {
   treatmentCategoryFilter,
 } from "../data/harmReductionTypes";
 import { TECH_ENFORCEMENT_EQUIP_OPTIONS, TECH_ENFORCEMENT_URL, techEnforcementFilter } from "../data/techEnforcementTypes";
+import { HOTSPOT_COLOR, HOTSPOT_URLS, TAOYUAN_REPORT_URL, hotspotRadius, hotspotYearInFile, taoyuanReportColor, taoyuanReportHasValue } from "../data/trafficEnforcementTypes";
 import {
   DISASTER_RESOURCE_HOLDER_OPTIONS, FIRING_AGENCY_OPTIONS, NUCLEAR_EPZ_KIND_OPTIONS, TAICHUNG_A3_VEHICLE_OPTIONS, TRAFFIC_ACCIDENT_CLASS_OPTIONS, TSUNAMI_SIREN_COLOR,
   disasterResourceHolderFilter, firingAgencyFilter, g36ColorExpression, nuclearEpzKindFilter, taichungA3Filter, trafficAccidentFilter,
@@ -9469,6 +9470,42 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
       },
     }],
   },
+  {
+    id: "twTaoyuanReportGrid",
+    sourceUrl: TAOYUAN_REPORT_URL,
+    sourceId: "tw-taoyuan-report-grid",
+    attribution: "桃園市政府警察局 民眾檢舉交通違規（250 m 格網，本站衍生）· 政府資料開放授權條款第1版",
+    rebuildOnParamChange: ["fill", "outline"],
+    // 遮蔽格（<5 件或地點過度集中）＝無資料，畫淡灰、不當 0；有值才依 5 級上色。
+    layers: [
+      { suffix: "fill", type: "fill", paint: (_dark, p) => ({
+        "fill-color": taoyuanReportColor(p?.twTaoyuanReportGridYearIdx, p?.twTaoyuanReportGridCategoryIdx) as unknown as string,
+        "fill-opacity": ["case", taoyuanReportHasValue(p?.twTaoyuanReportGridYearIdx, p?.twTaoyuanReportGridCategoryIdx), p?.twTaoyuanReportGridOpacity ?? 0.6, (p?.twTaoyuanReportGridOpacity ?? 0.6) * 0.3] as unknown as number,
+      }) },
+      { suffix: "outline", type: "line", minzoom: 12, paint: (dark, p) => ({
+        "line-color": dark ? "#e2e8f0" : "#475569",
+        "line-width": 0.4,
+        "line-opacity": Math.min(1, (p?.twTaoyuanReportGridOpacity ?? 0.6) * 0.8),
+      }) },
+    ],
+  },
+  ...([2025, 2026] as const).map((year): OverlayConfig => ({
+    id: "twAccidentHotspots",
+    sourceUrl: HOTSPOT_URLS[year],
+    sourceId: year === 2025 ? "tw-accident-hotspots" : "tw-accident-hotspots-2026",
+    attribution: `內政部警政署 A1／A2 交通事故（${year}），40 m 群聚，本站衍生 · 政府資料開放授權條款第1版`,
+    rebuildOnParamChange: ["circle"],
+    layers: [{
+      suffix: "circle", type: "circle",
+      layout: (_dark: boolean, p?: Record<string, number>) => ({ visibility: hotspotYearInFile(p?.twAccidentHotspotsYearIdx, year) ? "visible" : "none" }),
+      paint: (_dark, p) => ({
+        "circle-color": HOTSPOT_COLOR,
+        "circle-radius": hotspotRadius(p?.twAccidentHotspotsScale ?? 1) as unknown as number,
+        "circle-opacity": p?.twAccidentHotspotsOpacity ?? 0.75,
+        "circle-stroke-color": "#fff", "circle-stroke-width": 0.6,
+      }),
+    }],
+  })),
   {
     id: "speedZoneSegment",
     sourceUrl: "./police_justice/tw_section_speed_segments/tw_section_speed_segments_20261218.geojson",

@@ -277,5 +277,18 @@
   "legend.civic.pjSpeedZoneCoverage": "15 counties/cities; New Taipei redrawn",
   "legend.civic.pjSpeedZoneNoteLine": "Lines are traced from provincial-road mileposts or along roads, not official alignments.",
   "legend.civic.pjSpeedZoneNotePoint": "Points are only the equipment locations given by the source; use the location text for the extent.",
-  "legend.civic.pjSpeedZoneNoteTaoyuan": "Taoyuan comes from a 2024 H2 list and current status is unverified; absence does not mean no section enforcement."
+  "legend.civic.pjSpeedZoneNoteTaoyuan": "Taoyuan comes from a 2024 H2 list and current status is unverified; absence does not mean no section enforcement.",
+  "legend.civic.twReportUnit": "Unit: reports per cell per year (250 m)",
+  "legend.civic.twReportMasked": "No data (masked, not 0)",
+  "legend.civic.twReportCoverage": "Taoyuan City, 13 districts; cells shown only with 5+ reports a year",
+  "legend.civic.twReportNoteBehavior": "Counts reflect citizen reporting and enforcement effort, not how much violation occurs.",
+  "legend.civic.twReportNoteMask": "Cells with fewer than 5 reports, or overly concentrated locations, are masked: no data, not 0.",
+  "legend.civic.twReportNoteParking": "\"Parking\" has a value only when both parking and non-parking reach 5; otherwise no data.",
+  "legend.civic.twHotspotUnit": "Unit: A1+A2 crashes within 40 m",
+  "legend.civic.twHotspotSize": "{n} crashes",
+  "legend.civic.twHotspotCoverage": "Nationwide; not suited to county comparison",
+  "legend.civic.twHotspotNoteMany": "Only means many recorded crashes; no traffic volume, so not a risk ranking.",
+  "legend.civic.twHotspotNote2026": "2026 covers only months so far (A1 to 11-23, A2 to 11-02); do not compare directly with 2025.",
+  "legend.civic.twHotspotNoteCompare": "Not suited to county comparison; New Taipei and Kaohsiung may be underestimated because more substitute-coordinate crashes were removed.",
+  "legend.civic.twHotspotNoteCoord": "Some crashes share one coordinate (possibly a default point); the info card says so."
 }

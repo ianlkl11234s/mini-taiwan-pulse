@@ -152,5 +152,7 @@
   "popupHeader.largeLandslideSites": "大規模崩壊地点（2004–2025）",
   "popupHeader.operaDistEvents": "台湾全域の植生攪乱イベント（NASA OPERA）",
   "popupHeader.operaDistQuake": "花蓮 0403 地震の崩壊と回復",
-  "popupHeader.techEnforcement": "科学的取締設備"
+  "popupHeader.techEnforcement": "科学的取締設備",
+  "popupHeader.twTaoyuanReportGrid": "桃園市 市民通報メッシュ",
+  "popupHeader.twAccidentHotspots": "事故多発地点"
 }

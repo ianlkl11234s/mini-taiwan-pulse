@@ -128,5 +128,19 @@
   "popup.policeJustice.speedZoneLineNote": "路線依省道里程牌（或沿道路）推算，非官方公布線形",
   "popup.policeJustice.speedZoneBasis": "描線依據",
   "popup.policeJustice.speedZoneVintage": "清單年份",
-  "popup.policeJustice.speedZonePointTitle": "區間測速設備位置"
+  "popup.policeJustice.speedZonePointTitle": "區間測速設備位置",
+  "popup.policeJustice.twReportTitle": "桃園民眾檢舉格（250 m）",
+  "popup.policeJustice.twReportMasked": "未公布（少於 5 件或地點過度集中）",
+  "popup.policeJustice.twReportSplit": "{total} 件（停車 {parking}、非停車 {other}）",
+  "popup.policeJustice.twReportTotalOnly": "{total} 件",
+  "popup.policeJustice.twReportNote": "件數反映民眾檢舉行為，不是違規多寡；未公布不是 0",
+  "popup.policeJustice.twHotspotTitle": "事故路口群聚",
+  "popup.policeJustice.twHotspotCases": "事故件數（A1＋A2）",
+  "popup.policeJustice.twHotspotDeaths": "死亡",
+  "popup.policeJustice.twHotspotInjuries": "受傷",
+  "popup.policeJustice.twHotspotPedestrian": "行人與車輛的事故",
+  "popup.policeJustice.twHotspotPeriod": "期別",
+  "popup.policeJustice.twHotspotUnit": "主要轄區",
+  "popup.policeJustice.twHotspotSameCoord": "多筆事故共用同一座標，位置可能是預設點",
+  "popup.policeJustice.twHotspotNote": "只表示事故件數多，不是風險排名；不適合跨縣市比較"
 }

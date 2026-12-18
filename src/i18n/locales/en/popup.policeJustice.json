@@ -128,5 +128,19 @@
   "popup.policeJustice.speedZoneLineNote": "Line traced from provincial-road mileposts (or along roads), not an official alignment",
   "popup.policeJustice.speedZoneBasis": "Tracing basis",
   "popup.policeJustice.speedZoneVintage": "List year",
-  "popup.policeJustice.speedZonePointTitle": "Section speed equipment location"
+  "popup.policeJustice.speedZonePointTitle": "Section speed equipment location",
+  "popup.policeJustice.twReportTitle": "Taoyuan citizen report cell (250 m)",
+  "popup.policeJustice.twReportMasked": "Not published (fewer than 5, or overly concentrated)",
+  "popup.policeJustice.twReportSplit": "{total} (parking {parking}, other {other})",
+  "popup.policeJustice.twReportTotalOnly": "{total}",
+  "popup.policeJustice.twReportNote": "Counts reflect citizen reporting, not how much violation occurs; \"not published\" is not 0",
+  "popup.policeJustice.twHotspotTitle": "Crash hotspot",
+  "popup.policeJustice.twHotspotCases": "Crashes (A1+A2)",
+  "popup.policeJustice.twHotspotDeaths": "Deaths",
+  "popup.policeJustice.twHotspotInjuries": "Injuries",
+  "popup.policeJustice.twHotspotPedestrian": "Pedestrian–vehicle crashes",
+  "popup.policeJustice.twHotspotPeriod": "Period",
+  "popup.policeJustice.twHotspotUnit": "Main police unit",
+  "popup.policeJustice.twHotspotSameCoord": "Many crashes share one coordinate; the position may be a default point",
+  "popup.policeJustice.twHotspotNote": "Only means many recorded crashes, not a risk ranking; unsuitable for county comparison"
 }
