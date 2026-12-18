@@ -765,6 +765,58 @@ TW_EDU_LAYERS = [
        unit="%", value_transform="times_100", tuple_breaks={"65歲以上": [5, 10, 15, 20, 30]}, defaults={"age_group": "25-34歲"}, dim_values=["25-34歲", "65歲以上"], dim_labels={"age_group": "年齡層"}),
 ]
 
+# ── 交通違規舉發（twTraffic）（2026-12-19；analytics tw-traffic-enforcement-stats；先用 stage_tw_traffic_enforcement_handoff.py 整理）──
+# 一個側欄入口、30 個 key：項目×指標攤成 30 筆 recipe，同一個 group，用既有群組選單切換。門檻取交付的固定分級。
+TR_TAB = "犯罪與治安 Crime & Safety"
+TR_GROUP = "交通違規舉發（縣市）"
+TR_UNSTATED = "未載明（警政署統計查詢網未標示授權；依站主政策照常上線，登記為『授權未明示』）"
+TR_ITEMS = {
+    "total": ("Total", "舉發總件數"), "speeding_new": ("SpeedingNew", "超速（新定義，2024 起）"), "speeding_legacy": ("SpeedingLegacy", "超速（舊定義，2003–2022）"),
+    "dangerous_new": ("DangerousNew", "危險駕車（新定義，2024 起）"), "dangerous_legacy": ("DangerousLegacy", "危險駕車（舊定義，2003–2022）"),
+    "cat_parking": ("CatParking", "2025 類別：違規停車與臨停"), "cat_speeding": ("CatSpeeding", "2025 類別：超速（移送監理）"),
+    "cat_dangerous": ("CatDangerous", "2025 類別：危險駕車"), "cat_red_light": ("CatRedLight", "2025 類別：闖紅燈"),
+    "cat_pedestrian": ("CatPedestrian", "2025 類別：不暫停讓行人"), "cat_helmet": ("CatHelmet", "2025 類別：未戴安全帽"),
+    "cat_drunk_drug": ("CatDrunkDrug", "2025 類別：酒駕、毒駕與拒測"), "cat_license_plate": ("CatLicensePlate", "2025 類別：無照、駕照與牌照"),
+    "cat_road_rules": ("CatRoadRules", "2025 類別：行車規則與管制"), "cat_seatbelt_phone": ("CatSeatbeltPhone", "2025 類別：安全帶、手機等"),
+    "cat_other": ("CatOther", "2025 類別：其他"),
+}
+TR_MEASURES = {"count": ("Count", "件數", 0), "per1000": ("Per1000", "每千輛", 1), "share": ("Share", "占比（%）", 1)}
+TR_STATUS = {"missing": "無資料（來源寫「－」，不是 0）"}
+
+
+def tr_notes(item: str, measure: str) -> list[str]:
+    notes = ["舉發是警察開出的違規紀錄，反映執法量，不是違規多寡。", "署所屬機關（國道警察等）不歸縣市，不在圖上。"]
+    if item.endswith("_new"):
+        notes.append("2023-07 起定義改變：新舊定義分開，不可直接比；2023 為混合年，未上圖。")
+    if item.endswith("_legacy"):
+        notes.append("2023-07 以前的舊定義，與新定義不可直接比。")
+    if item == "speeding_legacy":
+        notes.append("2007 年來源缺值，未上圖。")
+    if item.startswith("cat_"):
+        notes.append("類別為 2025 年表：約 76 個條款合併成 10 類加其他。")
+    if measure == "per1000":
+        notes.append("每千輛＝舉發件數÷年底汽機車登記數×1000，只有 2023、2024 年。")
+    if measure == "share":
+        notes.append("占該縣市 2025 年舉發總件數；各類合計為 100%。")
+    return notes
+
+
+def tr_layer(item: str, measure: str) -> dict:
+    item_key, item_label = TR_ITEMS[item]
+    measure_key, measure_label, digits = TR_MEASURES[measure]
+    return dict(key=f"statsTraffic{item_key}{measure_key}County", from_handoff=True, annual=True, group="trafficCitations", group_label=TR_GROUP,
+                option_label=f"{item_label}・{measure_label}", label=f"{item_label}舉發{measure_label}（執法量）", subgroup=TR_GROUP, tab_group=TR_GROUP,
+                visual="security", theme_dir="police_justice", digits=digits, notes=tr_notes(item, measure), status=TR_STATUS, license=TR_UNSTATED if not item.startswith("cat_") else "政府資料開放授權條款-第1版",
+                disclosure="舉發件數反映執法量與執法重點，不是違規多寡；署所屬機關不歸縣市。", location_semantics="舉發機關所在縣市",
+                source_title="內政部警政署統計查詢網／違規類別統計（data.gov.tw 39362）／主計總處汽機車登記數")
+
+
+TW_TRAFFIC_LAYERS = [tr_layer(item, measure) for item, measure in [
+    ("total", "count"), ("total", "per1000"), ("speeding_new", "count"), ("speeding_new", "per1000"), ("speeding_legacy", "count"),
+    ("dangerous_new", "count"), ("dangerous_new", "per1000"), ("dangerous_legacy", "count"),
+    *[(i, m) for i in TR_ITEMS if i.startswith("cat_") for m in ("count", "share")],
+]]
+
 FAMILIES: dict[str, dict] = {
     "financeAccess": {
         "file": "financeAccessStatisticsRecipes",
@@ -848,6 +900,15 @@ FAMILIES: dict[str, dict] = {
         "tab_theme": AR_TAB_CO,
         "observation_policy": {"observed_zero": "status observed and value 0 (the area is covered and has no company or no sale in the period)", "missing": "value null; Kinmen and Lienchiang not covered, no resident population, fewer than 30 companies or 10 sales; no zero fill", "not_applicable": "not used", "suppressed": "not used"},
         "layers": TW_ADMIN_ROLLUP_LAYERS,
+    },
+    "twTraffic": {
+        "file": "twTrafficStatisticsRecipes",
+        "handoff": "docs/handoff/tw-traffic-enforcement-layers.json",
+        "theme_dir": "police_justice",
+        "data_theme": "治安統計 Crime Statistics",
+        "tab_theme": TR_TAB,
+        "observation_policy": {"observed_zero": "status observed and value 0", "missing": "value null; the source writes a dash (new-definition speeding and dangerous driving, some legacy years); no zero fill", "not_applicable": "not used", "suppressed": "not used"},
+        "layers": TW_TRAFFIC_LAYERS,
     },
     "twElec": {
         "file": "twElecStatisticsRecipes",
@@ -984,6 +1045,8 @@ def build_family(name: str, config: dict, root: Path) -> dict:
             spec = {"notes": el_notes(legend["notes"]) if layer["layer_key"].startswith("statsElec") or layer["layer_key"].startswith(("statsCommercial", "statsPower", "statsContract", "statsEv")) else legend["notes"], "breaks": legend["breaks"], "status": layer.get("status_labels") or {}, "zero_note": next((v for k, v in EL_ZERO_REPL.items() if (legend.get("zero_note") or "").startswith(k)), legend.get("zero_note")),
                     "digits": layer["format"]["maximumFractionDigits"], "location_semantics": layer["location_semantics"], "source_title": layer["source_title"],
                     "tuple_breaks": {k: v["breaks"] for k, v in (legend.get("by_dimension") or {}).items()}, **spec}
+        if spec.get("from_handoff"):
+            spec = {**spec, "breaks": layer["legend"]["breaks"]}
         if not layer["enabled"]:
             raise SystemExit(f"{key}: disabled in handoff")
         level = layer["level"]

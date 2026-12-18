@@ -1,0 +1,2313 @@
+{
+  "version": 1,
+  "scope": "production_r2",
+  "family": "twTraffic",
+  "generated_from": {
+    "recipes": "tw-traffic-enforcement-layers.json",
+    "bundles": "taipei-gis-analytics data/processed/police_justice/<dataset_id>/releases/<release_id>.json"
+  },
+  "release_selector": {
+    "type": "exact_whitelist",
+    "identity_fields": [
+      "dataset_id",
+      "indicator_id",
+      "release_id",
+      "period_start",
+      "period_end",
+      "boundary_version",
+      "dimensions"
+    ],
+    "unknown_release": "reject"
+  },
+  "observation_policy": {
+    "observed_zero": "status observed and value 0",
+    "missing": "value null; the source writes a dash (new-definition speeding and dangerous driving, some legacy years); no zero fill",
+    "not_applicable": "not used",
+    "suppressed": "not used"
+  },
+  "recipes": [
+    {
+      "layer_key": "statsTrafficTotalCountCounty",
+      "enabled": true,
+      "family": "twTraffic",
+      "label": "舉發總件數舉發件數（執法量）",
+      "group": "trafficCitations",
+      "group_label": "交通違規舉發（縣市）",
+      "option_label": "舉發總件數・件數",
+      "subgroup": "交通違規舉發（縣市）",
+      "data_theme": "治安統計 Crime Statistics",
+      "tab_theme": "犯罪與治安 Crime & Safety",
+      "tab_group": "交通違規舉發（縣市）",
+      "visual_theme": "security",
+      "dataset_id": "tw_traffic_citations_county_annual",
+      "indicator_id": "citations_total",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "件",
+      "aggregation": "sum",
+      "default_release_id": "2025-citations_total-county-v1-7ccf3ab10a23",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "2003-citations_total-county-v1-d93a72ff963e",
+          "period_start": "2003-01-01",
+          "period_end": "2003-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2004-citations_total-county-v1-de71280bacd3",
+          "period_start": "2004-01-01",
+          "period_end": "2004-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2005-citations_total-county-v1-55f95d0bd7a0",
+          "period_start": "2005-01-01",
+          "period_end": "2005-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2006-citations_total-county-v1-f349a51b764f",
+          "period_start": "2006-01-01",
+          "period_end": "2006-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2007-citations_total-county-v1-6901d2aa8d84",
+          "period_start": "2007-01-01",
+          "period_end": "2007-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2008-citations_total-county-v1-c42bfad32799",
+          "period_start": "2008-01-01",
+          "period_end": "2008-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2009-citations_total-county-v1-ed58ef5d8401",
+          "period_start": "2009-01-01",
+          "period_end": "2009-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2010-citations_total-county-v1-ed5d0918ac12",
+          "period_start": "2010-01-01",
+          "period_end": "2010-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2011-citations_total-county-v1-8b05da2aedef",
+          "period_start": "2011-01-01",
+          "period_end": "2011-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2012-citations_total-county-v1-988366ff310f",
+          "period_start": "2012-01-01",
+          "period_end": "2012-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2013-citations_total-county-v1-c14d4c860208",
+          "period_start": "2013-01-01",
+          "period_end": "2013-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2014-citations_total-county-v1-81506c189bec",
+          "period_start": "2014-01-01",
+          "period_end": "2014-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2015-citations_total-county-v1-1d10aad63482",
+          "period_start": "2015-01-01",
+          "period_end": "2015-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2016-citations_total-county-v1-7343fd78c563",
+          "period_start": "2016-01-01",
+          "period_end": "2016-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2017-citations_total-county-v1-bd6b64ef335e",
+          "period_start": "2017-01-01",
+          "period_end": "2017-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2018-citations_total-county-v1-d172a5c78aae",
+          "period_start": "2018-01-01",
+          "period_end": "2018-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2019-citations_total-county-v1-beb8ab0718d2",
+          "period_start": "2019-01-01",
+          "period_end": "2019-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2020-citations_total-county-v1-967f950ea875",
+          "period_start": "2020-01-01",
+          "period_end": "2020-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2021-citations_total-county-v1-db5482986c82",
+          "period_start": "2021-01-01",
+          "period_end": "2021-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2022-citations_total-county-v1-f3b41e17cbff",
+          "period_start": "2022-01-01",
+          "period_end": "2022-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2023-citations_total-county-v1-857c77d47ae6",
+          "period_start": "2023-01-01",
+          "period_end": "2023-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2024-citations_total-county-v1-b803e4a863a1",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2025-citations_total-county-v1-7ccf3ab10a23",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          130000,
+          226000,
+          400000,
+          1700000
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "舉發是警察開出的違規紀錄，反映執法量，不是違規多寡。",
+          "署所屬機關（國道警察等）不歸縣市，不在圖上。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {},
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 0
+      },
+      "derived": false,
+      "location_semantics": "舉發機關所在縣市",
+      "disclosure": "舉發件數反映執法量與執法重點，不是違規多寡；署所屬機關不歸縣市。",
+      "publisher": "內政部警政署",
+      "license": "未載明（警政署統計查詢網未標示授權；依站主政策照常上線，登記為『授權未明示』）",
+      "source_landing_url": "https://ba.npa.gov.tw/statis/webMain.aspx?sys=220",
+      "source_download_url": "https://ba.npa.gov.tw/statis/webMain.aspx?sys=220&kind=21&type=1&cycle=41&outmode=12&utf=1&compmode=0&outkind=3&ym=09200&ymt=11400&fldspc=0,4,&codspc0=0,33,&funid=q06020101",
+      "source_title": "內政部警政署統計查詢網／違規類別統計（data.gov.tw 39362）／主計總處汽機車登記數"
+    },
+    {
+      "layer_key": "statsTrafficTotalPer1000County",
+      "enabled": true,
+      "family": "twTraffic",
+      "label": "舉發總件數舉發每千輛（執法量）",
+      "group": "trafficCitations",
+      "group_label": "交通違規舉發（縣市）",
+      "option_label": "舉發總件數・每千輛",
+      "subgroup": "交通違規舉發（縣市）",
+      "data_theme": "治安統計 Crime Statistics",
+      "tab_theme": "犯罪與治安 Crime & Safety",
+      "tab_group": "交通違規舉發（縣市）",
+      "visual_theme": "security",
+      "dataset_id": "tw_traffic_citations_county_annual",
+      "indicator_id": "citations_per_1000_vehicles",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "件/千輛",
+      "aggregation": "ratio",
+      "default_release_id": "2024-citations_per_1000_vehicles-county-v1-56761bee11e3",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "2023-citations_per_1000_vehicles-county-v1-b63dd119f9e4",
+          "period_start": "2023-01-01",
+          "period_end": "2023-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2024-citations_per_1000_vehicles-county-v1-56761bee11e3",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          200,
+          420,
+          457,
+          737
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "舉發是警察開出的違規紀錄，反映執法量，不是違規多寡。",
+          "署所屬機關（國道警察等）不歸縣市，不在圖上。",
+          "每千輛＝舉發件數÷年底汽機車登記數×1000，只有 2023、2024 年。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {},
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 1
+      },
+      "derived": true,
+      "location_semantics": "舉發機關所在縣市",
+      "disclosure": "舉發件數反映執法量與執法重點，不是違規多寡；署所屬機關不歸縣市。",
+      "publisher": "內政部警政署",
+      "license": "未載明（警政署統計查詢網未標示授權；依站主政策照常上線，登記為『授權未明示』）",
+      "source_landing_url": "https://ba.npa.gov.tw/statis/webMain.aspx?sys=220",
+      "source_download_url": "https://ba.npa.gov.tw/statis/webMain.aspx?sys=220&kind=21&type=1&cycle=41&outmode=12&utf=1&compmode=0&outkind=3&ym=09200&ymt=11400&fldspc=0,4,&codspc0=0,33,&funid=q06020101",
+      "source_title": "內政部警政署統計查詢網／違規類別統計（data.gov.tw 39362）／主計總處汽機車登記數"
+    },
+    {
+      "layer_key": "statsTrafficSpeedingNewCountCounty",
+      "enabled": true,
+      "family": "twTraffic",
+      "label": "超速（新定義，2024 起）舉發件數（執法量）",
+      "group": "trafficCitations",
+      "group_label": "交通違規舉發（縣市）",
+      "option_label": "超速（新定義，2024 起）・件數",
+      "subgroup": "交通違規舉發（縣市）",
+      "data_theme": "治安統計 Crime Statistics",
+      "tab_theme": "犯罪與治安 Crime & Safety",
+      "tab_group": "交通違規舉發（縣市）",
+      "visual_theme": "security",
+      "dataset_id": "tw_traffic_speeding_dangerous_county_annual",
+      "indicator_id": "speeding_le40_cases",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "件",
+      "aggregation": "sum",
+      "default_release_id": "2025-speeding_le40_cases-county-v1-c290de29f524",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "2024-speeding_le40_cases-county-v1-34c8981bfd88",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2025-speeding_le40_cases-county-v1-c290de29f524",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          10000,
+          48000,
+          100000,
+          200000
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "舉發是警察開出的違規紀錄，反映執法量，不是違規多寡。",
+          "署所屬機關（國道警察等）不歸縣市，不在圖上。",
+          "2023-07 起定義改變：新舊定義分開，不可直接比；2023 為混合年，未上圖。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {},
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 0
+      },
+      "derived": false,
+      "location_semantics": "舉發機關所在縣市",
+      "disclosure": "舉發件數反映執法量與執法重點，不是違規多寡；署所屬機關不歸縣市。",
+      "publisher": "內政部警政署",
+      "license": "未載明（警政署統計查詢網未標示授權；依站主政策照常上線，登記為『授權未明示』）",
+      "source_landing_url": "https://ba.npa.gov.tw/statis/webMain.aspx?sys=220",
+      "source_download_url": "https://ba.npa.gov.tw/statis/webMain.aspx?sys=220&kind=21&type=1&cycle=41&outmode=12&utf=1&compmode=0&outkind=3&ym=09200&ymt=11400&fldspc=0,4,&codspc0=0,33,&funid=q06020201",
+      "source_title": "內政部警政署統計查詢網／違規類別統計（data.gov.tw 39362）／主計總處汽機車登記數"
+    },
+    {
+      "layer_key": "statsTrafficSpeedingNewPer1000County",
+      "enabled": true,
+      "family": "twTraffic",
+      "label": "超速（新定義，2024 起）舉發每千輛（執法量）",
+      "group": "trafficCitations",
+      "group_label": "交通違規舉發（縣市）",
+      "option_label": "超速（新定義，2024 起）・每千輛",
+      "subgroup": "交通違規舉發（縣市）",
+      "data_theme": "治安統計 Crime Statistics",
+      "tab_theme": "犯罪與治安 Crime & Safety",
+      "tab_group": "交通違規舉發（縣市）",
+      "visual_theme": "security",
+      "dataset_id": "tw_traffic_speeding_dangerous_county_annual",
+      "indicator_id": "speeding_le40_per_1000_vehicles",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "件/千輛",
+      "aggregation": "ratio",
+      "default_release_id": "2024-speeding_le40_per_1000_vehicles-county-v1-8eb7c917f966",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "2024-speeding_le40_per_1000_vehicles-county-v1-8eb7c917f966",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          27,
+          70,
+          120,
+          190
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "舉發是警察開出的違規紀錄，反映執法量，不是違規多寡。",
+          "署所屬機關（國道警察等）不歸縣市，不在圖上。",
+          "2023-07 起定義改變：新舊定義分開，不可直接比；2023 為混合年，未上圖。",
+          "每千輛＝舉發件數÷年底汽機車登記數×1000，只有 2023、2024 年。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {},
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 1
+      },
+      "derived": true,
+      "location_semantics": "舉發機關所在縣市",
+      "disclosure": "舉發件數反映執法量與執法重點，不是違規多寡；署所屬機關不歸縣市。",
+      "publisher": "內政部警政署",
+      "license": "未載明（警政署統計查詢網未標示授權；依站主政策照常上線，登記為『授權未明示』）",
+      "source_landing_url": "https://ba.npa.gov.tw/statis/webMain.aspx?sys=220",
+      "source_download_url": "https://ba.npa.gov.tw/statis/webMain.aspx?sys=220&kind=21&type=1&cycle=41&outmode=12&utf=1&compmode=0&outkind=3&ym=09200&ymt=11400&fldspc=0,4,&codspc0=0,33,&funid=q06020201",
+      "source_title": "內政部警政署統計查詢網／違規類別統計（data.gov.tw 39362）／主計總處汽機車登記數"
+    },
+    {
+      "layer_key": "statsTrafficSpeedingLegacyCountCounty",
+      "enabled": true,
+      "family": "twTraffic",
+      "label": "超速（舊定義，2003–2022）舉發件數（執法量）",
+      "group": "trafficCitations",
+      "group_label": "交通違規舉發（縣市）",
+      "option_label": "超速（舊定義，2003–2022）・件數",
+      "subgroup": "交通違規舉發（縣市）",
+      "data_theme": "治安統計 Crime Statistics",
+      "tab_theme": "犯罪與治安 Crime & Safety",
+      "tab_group": "交通違規舉發（縣市）",
+      "visual_theme": "security",
+      "dataset_id": "tw_traffic_speeding_dangerous_county_annual",
+      "indicator_id": "speeding_le60_legacy_cases",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "件",
+      "aggregation": "sum",
+      "default_release_id": "2022-speeding_le60_legacy_cases-county-v1-3782b0016f4c",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "2003-speeding_le60_legacy_cases-county-v1-335afe6e843e",
+          "period_start": "2003-01-01",
+          "period_end": "2003-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2004-speeding_le60_legacy_cases-county-v1-dc264b58c978",
+          "period_start": "2004-01-01",
+          "period_end": "2004-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2005-speeding_le60_legacy_cases-county-v1-25469e7b230c",
+          "period_start": "2005-01-01",
+          "period_end": "2005-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2006-speeding_le60_legacy_cases-county-v1-296b52c6fb54",
+          "period_start": "2006-01-01",
+          "period_end": "2006-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2008-speeding_le60_legacy_cases-county-v1-fe5cc9625bf5",
+          "period_start": "2008-01-01",
+          "period_end": "2008-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2009-speeding_le60_legacy_cases-county-v1-875b5b73c7ab",
+          "period_start": "2009-01-01",
+          "period_end": "2009-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2010-speeding_le60_legacy_cases-county-v1-f72cace033ed",
+          "period_start": "2010-01-01",
+          "period_end": "2010-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2011-speeding_le60_legacy_cases-county-v1-0ba4bd93f52d",
+          "period_start": "2011-01-01",
+          "period_end": "2011-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2012-speeding_le60_legacy_cases-county-v1-1f03747bd42f",
+          "period_start": "2012-01-01",
+          "period_end": "2012-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2013-speeding_le60_legacy_cases-county-v1-bd3f99fe4103",
+          "period_start": "2013-01-01",
+          "period_end": "2013-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2014-speeding_le60_legacy_cases-county-v1-06c7c9915e6a",
+          "period_start": "2014-01-01",
+          "period_end": "2014-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2015-speeding_le60_legacy_cases-county-v1-2769b96a9f47",
+          "period_start": "2015-01-01",
+          "period_end": "2015-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2016-speeding_le60_legacy_cases-county-v1-1aa2f86b5338",
+          "period_start": "2016-01-01",
+          "period_end": "2016-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2017-speeding_le60_legacy_cases-county-v1-a3ec219519ab",
+          "period_start": "2017-01-01",
+          "period_end": "2017-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2018-speeding_le60_legacy_cases-county-v1-fc8bd438ff2f",
+          "period_start": "2018-01-01",
+          "period_end": "2018-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2019-speeding_le60_legacy_cases-county-v1-03e346a925d8",
+          "period_start": "2019-01-01",
+          "period_end": "2019-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2020-speeding_le60_legacy_cases-county-v1-bb74c69458c0",
+          "period_start": "2020-01-01",
+          "period_end": "2020-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2021-speeding_le60_legacy_cases-county-v1-af7689841306",
+          "period_start": "2021-01-01",
+          "period_end": "2021-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2022-speeding_le60_legacy_cases-county-v1-3782b0016f4c",
+          "period_start": "2022-01-01",
+          "period_end": "2022-12-31",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          30000,
+          75000,
+          100000,
+          289000
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "舉發是警察開出的違規紀錄，反映執法量，不是違規多寡。",
+          "署所屬機關（國道警察等）不歸縣市，不在圖上。",
+          "2023-07 以前的舊定義，與新定義不可直接比。",
+          "2007 年來源缺值，未上圖。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {
+        "missing": "無資料（來源寫「－」，不是 0）"
+      },
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 0
+      },
+      "derived": false,
+      "location_semantics": "舉發機關所在縣市",
+      "disclosure": "舉發件數反映執法量與執法重點，不是違規多寡；署所屬機關不歸縣市。",
+      "publisher": "內政部警政署",
+      "license": "未載明（警政署統計查詢網未標示授權；依站主政策照常上線，登記為『授權未明示』）",
+      "source_landing_url": "https://ba.npa.gov.tw/statis/webMain.aspx?sys=220",
+      "source_download_url": "https://ba.npa.gov.tw/statis/webMain.aspx?sys=220&kind=21&type=1&cycle=41&outmode=12&utf=1&compmode=0&outkind=3&ym=09200&ymt=11400&fldspc=0,4,&codspc0=0,33,&funid=q06020201",
+      "source_title": "內政部警政署統計查詢網／違規類別統計（data.gov.tw 39362）／主計總處汽機車登記數"
+    },
+    {
+      "layer_key": "statsTrafficDangerousNewCountCounty",
+      "enabled": true,
+      "family": "twTraffic",
+      "label": "危險駕車（新定義，2024 起）舉發件數（執法量）",
+      "group": "trafficCitations",
+      "group_label": "交通違規舉發（縣市）",
+      "option_label": "危險駕車（新定義，2024 起）・件數",
+      "subgroup": "交通違規舉發（縣市）",
+      "data_theme": "治安統計 Crime Statistics",
+      "tab_theme": "犯罪與治安 Crime & Safety",
+      "tab_group": "交通違規舉發（縣市）",
+      "visual_theme": "security",
+      "dataset_id": "tw_traffic_speeding_dangerous_county_annual",
+      "indicator_id": "dangerous_driving_new_cases",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "件",
+      "aggregation": "sum",
+      "default_release_id": "2025-dangerous_driving_new_cases-county-v1-dc2ee37c6abe",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "2024-dangerous_driving_new_cases-county-v1-0cdb4a839f96",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2025-dangerous_driving_new_cases-county-v1-dc2ee37c6abe",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          590,
+          900,
+          2000,
+          3500
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "舉發是警察開出的違規紀錄，反映執法量，不是違規多寡。",
+          "署所屬機關（國道警察等）不歸縣市，不在圖上。",
+          "2023-07 起定義改變：新舊定義分開，不可直接比；2023 為混合年，未上圖。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {
+        "missing": "無資料（來源寫「－」，不是 0）"
+      },
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 0
+      },
+      "derived": false,
+      "location_semantics": "舉發機關所在縣市",
+      "disclosure": "舉發件數反映執法量與執法重點，不是違規多寡；署所屬機關不歸縣市。",
+      "publisher": "內政部警政署",
+      "license": "未載明（警政署統計查詢網未標示授權；依站主政策照常上線，登記為『授權未明示』）",
+      "source_landing_url": "https://ba.npa.gov.tw/statis/webMain.aspx?sys=220",
+      "source_download_url": "https://ba.npa.gov.tw/statis/webMain.aspx?sys=220&kind=21&type=1&cycle=41&outmode=12&utf=1&compmode=0&outkind=3&ym=09200&ymt=11400&fldspc=0,4,&codspc0=0,33,&funid=q06020301",
+      "source_title": "內政部警政署統計查詢網／違規類別統計（data.gov.tw 39362）／主計總處汽機車登記數"
+    },
+    {
+      "layer_key": "statsTrafficDangerousNewPer1000County",
+      "enabled": true,
+      "family": "twTraffic",
+      "label": "危險駕車（新定義，2024 起）舉發每千輛（執法量）",
+      "group": "trafficCitations",
+      "group_label": "交通違規舉發（縣市）",
+      "option_label": "危險駕車（新定義，2024 起）・每千輛",
+      "subgroup": "交通違規舉發（縣市）",
+      "data_theme": "治安統計 Crime Statistics",
+      "tab_theme": "犯罪與治安 Crime & Safety",
+      "tab_group": "交通違規舉發（縣市）",
+      "visual_theme": "security",
+      "dataset_id": "tw_traffic_speeding_dangerous_county_annual",
+      "indicator_id": "dangerous_driving_new_per_1000_vehicles",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "件/千輛",
+      "aggregation": "ratio",
+      "default_release_id": "2024-dangerous_driving_new_per_1000_vehicles-county-v1-c35ca37a134a",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "2024-dangerous_driving_new_per_1000_vehicles-county-v1-c35ca37a134a",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          1.2,
+          1.86,
+          2.6,
+          3.4
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "舉發是警察開出的違規紀錄，反映執法量，不是違規多寡。",
+          "署所屬機關（國道警察等）不歸縣市，不在圖上。",
+          "2023-07 起定義改變：新舊定義分開，不可直接比；2023 為混合年，未上圖。",
+          "每千輛＝舉發件數÷年底汽機車登記數×1000，只有 2023、2024 年。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {},
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 1
+      },
+      "derived": true,
+      "location_semantics": "舉發機關所在縣市",
+      "disclosure": "舉發件數反映執法量與執法重點，不是違規多寡；署所屬機關不歸縣市。",
+      "publisher": "內政部警政署",
+      "license": "未載明（警政署統計查詢網未標示授權；依站主政策照常上線，登記為『授權未明示』）",
+      "source_landing_url": "https://ba.npa.gov.tw/statis/webMain.aspx?sys=220",
+      "source_download_url": "https://ba.npa.gov.tw/statis/webMain.aspx?sys=220&kind=21&type=1&cycle=41&outmode=12&utf=1&compmode=0&outkind=3&ym=09200&ymt=11400&fldspc=0,4,&codspc0=0,33,&funid=q06020301",
+      "source_title": "內政部警政署統計查詢網／違規類別統計（data.gov.tw 39362）／主計總處汽機車登記數"
+    },
+    {
+      "layer_key": "statsTrafficDangerousLegacyCountCounty",
+      "enabled": true,
+      "family": "twTraffic",
+      "label": "危險駕車（舊定義，2003–2022）舉發件數（執法量）",
+      "group": "trafficCitations",
+      "group_label": "交通違規舉發（縣市）",
+      "option_label": "危險駕車（舊定義，2003–2022）・件數",
+      "subgroup": "交通違規舉發（縣市）",
+      "data_theme": "治安統計 Crime Statistics",
+      "tab_theme": "犯罪與治安 Crime & Safety",
+      "tab_group": "交通違規舉發（縣市）",
+      "visual_theme": "security",
+      "dataset_id": "tw_traffic_speeding_dangerous_county_annual",
+      "indicator_id": "dangerous_driving_legacy_cases",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "件",
+      "aggregation": "sum",
+      "default_release_id": "2022-dangerous_driving_legacy_cases-county-v1-8eb7bcaaf5bd",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "2003-dangerous_driving_legacy_cases-county-v1-95720a14e3aa",
+          "period_start": "2003-01-01",
+          "period_end": "2003-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2004-dangerous_driving_legacy_cases-county-v1-138b3bca04fe",
+          "period_start": "2004-01-01",
+          "period_end": "2004-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2005-dangerous_driving_legacy_cases-county-v1-fdf662fac22f",
+          "period_start": "2005-01-01",
+          "period_end": "2005-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2006-dangerous_driving_legacy_cases-county-v1-7fd8235bd4b3",
+          "period_start": "2006-01-01",
+          "period_end": "2006-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2007-dangerous_driving_legacy_cases-county-v1-9faf8c265827",
+          "period_start": "2007-01-01",
+          "period_end": "2007-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2008-dangerous_driving_legacy_cases-county-v1-c0ba83e22318",
+          "period_start": "2008-01-01",
+          "period_end": "2008-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2009-dangerous_driving_legacy_cases-county-v1-3a5f2412c8ea",
+          "period_start": "2009-01-01",
+          "period_end": "2009-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2010-dangerous_driving_legacy_cases-county-v1-adec35e21656",
+          "period_start": "2010-01-01",
+          "period_end": "2010-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2011-dangerous_driving_legacy_cases-county-v1-ee22135cd84f",
+          "period_start": "2011-01-01",
+          "period_end": "2011-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2012-dangerous_driving_legacy_cases-county-v1-053075218192",
+          "period_start": "2012-01-01",
+          "period_end": "2012-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2013-dangerous_driving_legacy_cases-county-v1-d3dc05909ef7",
+          "period_start": "2013-01-01",
+          "period_end": "2013-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2014-dangerous_driving_legacy_cases-county-v1-b6374317feab",
+          "period_start": "2014-01-01",
+          "period_end": "2014-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2015-dangerous_driving_legacy_cases-county-v1-4804cbc17eed",
+          "period_start": "2015-01-01",
+          "period_end": "2015-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2016-dangerous_driving_legacy_cases-county-v1-761c2c706fc9",
+          "period_start": "2016-01-01",
+          "period_end": "2016-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2017-dangerous_driving_legacy_cases-county-v1-275a74b81701",
+          "period_start": "2017-01-01",
+          "period_end": "2017-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2018-dangerous_driving_legacy_cases-county-v1-a5fe9b48e7a6",
+          "period_start": "2018-01-01",
+          "period_end": "2018-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2019-dangerous_driving_legacy_cases-county-v1-048eaf0bc3d0",
+          "period_start": "2019-01-01",
+          "period_end": "2019-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2020-dangerous_driving_legacy_cases-county-v1-15b098b85460",
+          "period_start": "2020-01-01",
+          "period_end": "2020-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2021-dangerous_driving_legacy_cases-county-v1-6651ef9b4062",
+          "period_start": "2021-01-01",
+          "period_end": "2021-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "2022-dangerous_driving_legacy_cases-county-v1-8eb7bcaaf5bd",
+          "period_start": "2022-01-01",
+          "period_end": "2022-12-31",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          160,
+          290,
+          500,
+          1000
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "舉發是警察開出的違規紀錄，反映執法量，不是違規多寡。",
+          "署所屬機關（國道警察等）不歸縣市，不在圖上。",
+          "2023-07 以前的舊定義，與新定義不可直接比。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {
+        "missing": "無資料（來源寫「－」，不是 0）"
+      },
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 0
+      },
+      "derived": false,
+      "location_semantics": "舉發機關所在縣市",
+      "disclosure": "舉發件數反映執法量與執法重點，不是違規多寡；署所屬機關不歸縣市。",
+      "publisher": "內政部警政署",
+      "license": "未載明（警政署統計查詢網未標示授權；依站主政策照常上線，登記為『授權未明示』）",
+      "source_landing_url": "https://ba.npa.gov.tw/statis/webMain.aspx?sys=220",
+      "source_download_url": "https://ba.npa.gov.tw/statis/webMain.aspx?sys=220&kind=21&type=1&cycle=41&outmode=12&utf=1&compmode=0&outkind=3&ym=09200&ymt=11400&fldspc=0,4,&codspc0=0,33,&funid=q06020301",
+      "source_title": "內政部警政署統計查詢網／違規類別統計（data.gov.tw 39362）／主計總處汽機車登記數"
+    },
+    {
+      "layer_key": "statsTrafficCatParkingCountCounty",
+      "enabled": true,
+      "family": "twTraffic",
+      "label": "2025 類別：違規停車與臨停舉發件數（執法量）",
+      "group": "trafficCitations",
+      "group_label": "交通違規舉發（縣市）",
+      "option_label": "2025 類別：違規停車與臨停・件數",
+      "subgroup": "交通違規舉發（縣市）",
+      "data_theme": "治安統計 Crime Statistics",
+      "tab_theme": "犯罪與治安 Crime & Safety",
+      "tab_group": "交通違規舉發（縣市）",
+      "visual_theme": "security",
+      "dataset_id": "tw_traffic_citations_by_violation_county_2025",
+      "indicator_id": "cat_parking_cases",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "件",
+      "aggregation": "sum",
+      "default_release_id": "2025-cat_parking_cases-county-v1-119a58fe3023",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "2025-cat_parking_cases-county-v1-119a58fe3023",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          20000,
+          60000,
+          90000,
+          500000
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "舉發是警察開出的違規紀錄，反映執法量，不是違規多寡。",
+          "署所屬機關（國道警察等）不歸縣市，不在圖上。",
+          "類別為 2025 年表：約 76 個條款合併成 10 類加其他。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {},
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 0
+      },
+      "derived": false,
+      "location_semantics": "舉發機關所在縣市",
+      "disclosure": "舉發件數反映執法量與執法重點，不是違規多寡；署所屬機關不歸縣市。",
+      "publisher": "內政部警政署",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://data.gov.tw/dataset/39362",
+      "source_download_url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/E50B15E8-DB32-4202-B165-58BA4A0BD68B/resource/39D246DF-E4BC-4A34-8BCB-5279F62AE17D/download",
+      "source_title": "內政部警政署統計查詢網／違規類別統計（data.gov.tw 39362）／主計總處汽機車登記數"
+    },
+    {
+      "layer_key": "statsTrafficCatParkingShareCounty",
+      "enabled": true,
+      "family": "twTraffic",
+      "label": "2025 類別：違規停車與臨停舉發占比（%）（執法量）",
+      "group": "trafficCitations",
+      "group_label": "交通違規舉發（縣市）",
+      "option_label": "2025 類別：違規停車與臨停・占比（%）",
+      "subgroup": "交通違規舉發（縣市）",
+      "data_theme": "治安統計 Crime Statistics",
+      "tab_theme": "犯罪與治安 Crime & Safety",
+      "tab_group": "交通違規舉發（縣市）",
+      "visual_theme": "security",
+      "dataset_id": "tw_traffic_citations_by_violation_county_2025",
+      "indicator_id": "cat_parking_share_pct",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "%",
+      "aggregation": "ratio",
+      "default_release_id": "2025-cat_parking_share_pct-county-v1-b7de4835f62e",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "2025-cat_parking_share_pct-county-v1-b7de4835f62e",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          16,
+          24,
+          27.9,
+          33.9
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "舉發是警察開出的違規紀錄，反映執法量，不是違規多寡。",
+          "署所屬機關（國道警察等）不歸縣市，不在圖上。",
+          "類別為 2025 年表：約 76 個條款合併成 10 類加其他。",
+          "占該縣市 2025 年舉發總件數；各類合計為 100%。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {},
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 1
+      },
+      "derived": true,
+      "location_semantics": "舉發機關所在縣市",
+      "disclosure": "舉發件數反映執法量與執法重點，不是違規多寡；署所屬機關不歸縣市。",
+      "publisher": "內政部警政署",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://data.gov.tw/dataset/39362",
+      "source_download_url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/E50B15E8-DB32-4202-B165-58BA4A0BD68B/resource/39D246DF-E4BC-4A34-8BCB-5279F62AE17D/download",
+      "source_title": "內政部警政署統計查詢網／違規類別統計（data.gov.tw 39362）／主計總處汽機車登記數"
+    },
+    {
+      "layer_key": "statsTrafficCatSpeedingCountCounty",
+      "enabled": true,
+      "family": "twTraffic",
+      "label": "2025 類別：超速（移送監理）舉發件數（執法量）",
+      "group": "trafficCitations",
+      "group_label": "交通違規舉發（縣市）",
+      "option_label": "2025 類別：超速（移送監理）・件數",
+      "subgroup": "交通違規舉發（縣市）",
+      "data_theme": "治安統計 Crime Statistics",
+      "tab_theme": "犯罪與治安 Crime & Safety",
+      "tab_group": "交通違規舉發（縣市）",
+      "visual_theme": "security",
+      "dataset_id": "tw_traffic_citations_by_violation_county_2025",
+      "indicator_id": "cat_speeding_cases",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "件",
+      "aggregation": "sum",
+      "default_release_id": "2025-cat_speeding_cases-county-v1-af12cfe5a759",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "2025-cat_speeding_cases-county-v1-af12cfe5a759",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          10000,
+          43800,
+          100000,
+          180000
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "舉發是警察開出的違規紀錄，反映執法量，不是違規多寡。",
+          "署所屬機關（國道警察等）不歸縣市，不在圖上。",
+          "類別為 2025 年表：約 76 個條款合併成 10 類加其他。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {},
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 0
+      },
+      "derived": false,
+      "location_semantics": "舉發機關所在縣市",
+      "disclosure": "舉發件數反映執法量與執法重點，不是違規多寡；署所屬機關不歸縣市。",
+      "publisher": "內政部警政署",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://data.gov.tw/dataset/39362",
+      "source_download_url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/E50B15E8-DB32-4202-B165-58BA4A0BD68B/resource/39D246DF-E4BC-4A34-8BCB-5279F62AE17D/download",
+      "source_title": "內政部警政署統計查詢網／違規類別統計（data.gov.tw 39362）／主計總處汽機車登記數"
+    },
+    {
+      "layer_key": "statsTrafficCatSpeedingShareCounty",
+      "enabled": true,
+      "family": "twTraffic",
+      "label": "2025 類別：超速（移送監理）舉發占比（%）（執法量）",
+      "group": "trafficCitations",
+      "group_label": "交通違規舉發（縣市）",
+      "option_label": "2025 類別：超速（移送監理）・占比（%）",
+      "subgroup": "交通違規舉發（縣市）",
+      "data_theme": "治安統計 Crime Statistics",
+      "tab_theme": "犯罪與治安 Crime & Safety",
+      "tab_group": "交通違規舉發（縣市）",
+      "visual_theme": "security",
+      "dataset_id": "tw_traffic_citations_by_violation_county_2025",
+      "indicator_id": "cat_speeding_share_pct",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "%",
+      "aggregation": "ratio",
+      "default_release_id": "2025-cat_speeding_share_pct-county-v1-da4cde662f96",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "2025-cat_speeding_share_pct-county-v1-da4cde662f96",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          7,
+          15,
+          22,
+          28.9
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "舉發是警察開出的違規紀錄，反映執法量，不是違規多寡。",
+          "署所屬機關（國道警察等）不歸縣市，不在圖上。",
+          "類別為 2025 年表：約 76 個條款合併成 10 類加其他。",
+          "占該縣市 2025 年舉發總件數；各類合計為 100%。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {},
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 1
+      },
+      "derived": true,
+      "location_semantics": "舉發機關所在縣市",
+      "disclosure": "舉發件數反映執法量與執法重點，不是違規多寡；署所屬機關不歸縣市。",
+      "publisher": "內政部警政署",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://data.gov.tw/dataset/39362",
+      "source_download_url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/E50B15E8-DB32-4202-B165-58BA4A0BD68B/resource/39D246DF-E4BC-4A34-8BCB-5279F62AE17D/download",
+      "source_title": "內政部警政署統計查詢網／違規類別統計（data.gov.tw 39362）／主計總處汽機車登記數"
+    },
+    {
+      "layer_key": "statsTrafficCatDangerousCountCounty",
+      "enabled": true,
+      "family": "twTraffic",
+      "label": "2025 類別：危險駕車舉發件數（執法量）",
+      "group": "trafficCitations",
+      "group_label": "交通違規舉發（縣市）",
+      "option_label": "2025 類別：危險駕車・件數",
+      "subgroup": "交通違規舉發（縣市）",
+      "data_theme": "治安統計 Crime Statistics",
+      "tab_theme": "犯罪與治安 Crime & Safety",
+      "tab_group": "交通違規舉發（縣市）",
+      "visual_theme": "security",
+      "dataset_id": "tw_traffic_citations_by_violation_county_2025",
+      "indicator_id": "cat_dangerous_cases",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "件",
+      "aggregation": "sum",
+      "default_release_id": "2025-cat_dangerous_cases-county-v1-6003f63e66b0",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "2025-cat_dangerous_cases-county-v1-6003f63e66b0",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          500,
+          900,
+          1400,
+          3500
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": "最淺色含 0（該區為 0，不是無資料）。",
+        "display_note": null,
+        "notes": [
+          "舉發是警察開出的違規紀錄，反映執法量，不是違規多寡。",
+          "署所屬機關（國道警察等）不歸縣市，不在圖上。",
+          "類別為 2025 年表：約 76 個條款合併成 10 類加其他。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {},
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 0
+      },
+      "derived": false,
+      "location_semantics": "舉發機關所在縣市",
+      "disclosure": "舉發件數反映執法量與執法重點，不是違規多寡；署所屬機關不歸縣市。",
+      "publisher": "內政部警政署",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://data.gov.tw/dataset/39362",
+      "source_download_url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/E50B15E8-DB32-4202-B165-58BA4A0BD68B/resource/39D246DF-E4BC-4A34-8BCB-5279F62AE17D/download",
+      "source_title": "內政部警政署統計查詢網／違規類別統計（data.gov.tw 39362）／主計總處汽機車登記數"
+    },
+    {
+      "layer_key": "statsTrafficCatDangerousShareCounty",
+      "enabled": true,
+      "family": "twTraffic",
+      "label": "2025 類別：危險駕車舉發占比（%）（執法量）",
+      "group": "trafficCitations",
+      "group_label": "交通違規舉發（縣市）",
+      "option_label": "2025 類別：危險駕車・占比（%）",
+      "subgroup": "交通違規舉發（縣市）",
+      "data_theme": "治安統計 Crime Statistics",
+      "tab_theme": "犯罪與治安 Crime & Safety",
+      "tab_group": "交通違規舉發（縣市）",
+      "visual_theme": "security",
+      "dataset_id": "tw_traffic_citations_by_violation_county_2025",
+      "indicator_id": "cat_dangerous_share_pct",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "%",
+      "aggregation": "ratio",
+      "default_release_id": "2025-cat_dangerous_share_pct-county-v1-ad633595e8c4",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "2025-cat_dangerous_share_pct-county-v1-ad633595e8c4",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          0.2,
+          0.3,
+          0.4,
+          0.5
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": "最淺色含 0（該區為 0，不是無資料）。",
+        "display_note": null,
+        "notes": [
+          "舉發是警察開出的違規紀錄，反映執法量，不是違規多寡。",
+          "署所屬機關（國道警察等）不歸縣市，不在圖上。",
+          "類別為 2025 年表：約 76 個條款合併成 10 類加其他。",
+          "占該縣市 2025 年舉發總件數；各類合計為 100%。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {},
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 1
+      },
+      "derived": true,
+      "location_semantics": "舉發機關所在縣市",
+      "disclosure": "舉發件數反映執法量與執法重點，不是違規多寡；署所屬機關不歸縣市。",
+      "publisher": "內政部警政署",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://data.gov.tw/dataset/39362",
+      "source_download_url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/E50B15E8-DB32-4202-B165-58BA4A0BD68B/resource/39D246DF-E4BC-4A34-8BCB-5279F62AE17D/download",
+      "source_title": "內政部警政署統計查詢網／違規類別統計（data.gov.tw 39362）／主計總處汽機車登記數"
+    },
+    {
+      "layer_key": "statsTrafficCatRedLightCountCounty",
+      "enabled": true,
+      "family": "twTraffic",
+      "label": "2025 類別：闖紅燈舉發件數（執法量）",
+      "group": "trafficCitations",
+      "group_label": "交通違規舉發（縣市）",
+      "option_label": "2025 類別：闖紅燈・件數",
+      "subgroup": "交通違規舉發（縣市）",
+      "data_theme": "治安統計 Crime Statistics",
+      "tab_theme": "犯罪與治安 Crime & Safety",
+      "tab_group": "交通違規舉發（縣市）",
+      "visual_theme": "security",
+      "dataset_id": "tw_traffic_citations_by_violation_county_2025",
+      "indicator_id": "cat_red_light_cases",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "件",
+      "aggregation": "sum",
+      "default_release_id": "2025-cat_red_light_cases-county-v1-58fba0862b77",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "2025-cat_red_light_cases-county-v1-58fba0862b77",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          10000,
+          20900,
+          30000,
+          170000
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": "最淺色含 0（該區為 0，不是無資料）。",
+        "display_note": null,
+        "notes": [
+          "舉發是警察開出的違規紀錄，反映執法量，不是違規多寡。",
+          "署所屬機關（國道警察等）不歸縣市，不在圖上。",
+          "類別為 2025 年表：約 76 個條款合併成 10 類加其他。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {},
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 0
+      },
+      "derived": false,
+      "location_semantics": "舉發機關所在縣市",
+      "disclosure": "舉發件數反映執法量與執法重點，不是違規多寡；署所屬機關不歸縣市。",
+      "publisher": "內政部警政署",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://data.gov.tw/dataset/39362",
+      "source_download_url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/E50B15E8-DB32-4202-B165-58BA4A0BD68B/resource/39D246DF-E4BC-4A34-8BCB-5279F62AE17D/download",
+      "source_title": "內政部警政署統計查詢網／違規類別統計（data.gov.tw 39362）／主計總處汽機車登記數"
+    },
+    {
+      "layer_key": "statsTrafficCatRedLightShareCounty",
+      "enabled": true,
+      "family": "twTraffic",
+      "label": "2025 類別：闖紅燈舉發占比（%）（執法量）",
+      "group": "trafficCitations",
+      "group_label": "交通違規舉發（縣市）",
+      "option_label": "2025 類別：闖紅燈・占比（%）",
+      "subgroup": "交通違規舉發（縣市）",
+      "data_theme": "治安統計 Crime Statistics",
+      "tab_theme": "犯罪與治安 Crime & Safety",
+      "tab_group": "交通違規舉發（縣市）",
+      "visual_theme": "security",
+      "dataset_id": "tw_traffic_citations_by_violation_county_2025",
+      "indicator_id": "cat_red_light_share_pct",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "%",
+      "aggregation": "ratio",
+      "default_release_id": "2025-cat_red_light_share_pct-county-v1-cb0cf9c2b368",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "2025-cat_red_light_share_pct-county-v1-cb0cf9c2b368",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          6,
+          8,
+          10.4,
+          14
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": "最淺色含 0（該區為 0，不是無資料）。",
+        "display_note": null,
+        "notes": [
+          "舉發是警察開出的違規紀錄，反映執法量，不是違規多寡。",
+          "署所屬機關（國道警察等）不歸縣市，不在圖上。",
+          "類別為 2025 年表：約 76 個條款合併成 10 類加其他。",
+          "占該縣市 2025 年舉發總件數；各類合計為 100%。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {},
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 1
+      },
+      "derived": true,
+      "location_semantics": "舉發機關所在縣市",
+      "disclosure": "舉發件數反映執法量與執法重點，不是違規多寡；署所屬機關不歸縣市。",
+      "publisher": "內政部警政署",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://data.gov.tw/dataset/39362",
+      "source_download_url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/E50B15E8-DB32-4202-B165-58BA4A0BD68B/resource/39D246DF-E4BC-4A34-8BCB-5279F62AE17D/download",
+      "source_title": "內政部警政署統計查詢網／違規類別統計（data.gov.tw 39362）／主計總處汽機車登記數"
+    },
+    {
+      "layer_key": "statsTrafficCatPedestrianCountCounty",
+      "enabled": true,
+      "family": "twTraffic",
+      "label": "2025 類別：不暫停讓行人舉發件數（執法量）",
+      "group": "trafficCitations",
+      "group_label": "交通違規舉發（縣市）",
+      "option_label": "2025 類別：不暫停讓行人・件數",
+      "subgroup": "交通違規舉發（縣市）",
+      "data_theme": "治安統計 Crime Statistics",
+      "tab_theme": "犯罪與治安 Crime & Safety",
+      "tab_group": "交通違規舉發（縣市）",
+      "visual_theme": "security",
+      "dataset_id": "tw_traffic_citations_by_violation_county_2025",
+      "indicator_id": "cat_pedestrian_cases",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "件",
+      "aggregation": "sum",
+      "default_release_id": "2025-cat_pedestrian_cases-county-v1-d45f2928b5b8",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "2025-cat_pedestrian_cases-county-v1-d45f2928b5b8",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          290,
+          1300,
+          2820,
+          10000
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "舉發是警察開出的違規紀錄，反映執法量，不是違規多寡。",
+          "署所屬機關（國道警察等）不歸縣市，不在圖上。",
+          "類別為 2025 年表：約 76 個條款合併成 10 類加其他。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {},
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 0
+      },
+      "derived": false,
+      "location_semantics": "舉發機關所在縣市",
+      "disclosure": "舉發件數反映執法量與執法重點，不是違規多寡；署所屬機關不歸縣市。",
+      "publisher": "內政部警政署",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://data.gov.tw/dataset/39362",
+      "source_download_url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/E50B15E8-DB32-4202-B165-58BA4A0BD68B/resource/39D246DF-E4BC-4A34-8BCB-5279F62AE17D/download",
+      "source_title": "內政部警政署統計查詢網／違規類別統計（data.gov.tw 39362）／主計總處汽機車登記數"
+    },
+    {
+      "layer_key": "statsTrafficCatPedestrianShareCounty",
+      "enabled": true,
+      "family": "twTraffic",
+      "label": "2025 類別：不暫停讓行人舉發占比（%）（執法量）",
+      "group": "trafficCitations",
+      "group_label": "交通違規舉發（縣市）",
+      "option_label": "2025 類別：不暫停讓行人・占比（%）",
+      "subgroup": "交通違規舉發（縣市）",
+      "data_theme": "治安統計 Crime Statistics",
+      "tab_theme": "犯罪與治安 Crime & Safety",
+      "tab_group": "交通違規舉發（縣市）",
+      "visual_theme": "security",
+      "dataset_id": "tw_traffic_citations_by_violation_county_2025",
+      "indicator_id": "cat_pedestrian_share_pct",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "%",
+      "aggregation": "ratio",
+      "default_release_id": "2025-cat_pedestrian_share_pct-county-v1-6b859867089a",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "2025-cat_pedestrian_share_pct-county-v1-6b859867089a",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          0.3,
+          0.5,
+          0.7,
+          1.1
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "舉發是警察開出的違規紀錄，反映執法量，不是違規多寡。",
+          "署所屬機關（國道警察等）不歸縣市，不在圖上。",
+          "類別為 2025 年表：約 76 個條款合併成 10 類加其他。",
+          "占該縣市 2025 年舉發總件數；各類合計為 100%。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {},
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 1
+      },
+      "derived": true,
+      "location_semantics": "舉發機關所在縣市",
+      "disclosure": "舉發件數反映執法量與執法重點，不是違規多寡；署所屬機關不歸縣市。",
+      "publisher": "內政部警政署",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://data.gov.tw/dataset/39362",
+      "source_download_url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/E50B15E8-DB32-4202-B165-58BA4A0BD68B/resource/39D246DF-E4BC-4A34-8BCB-5279F62AE17D/download",
+      "source_title": "內政部警政署統計查詢網／違規類別統計（data.gov.tw 39362）／主計總處汽機車登記數"
+    },
+    {
+      "layer_key": "statsTrafficCatHelmetCountCounty",
+      "enabled": true,
+      "family": "twTraffic",
+      "label": "2025 類別：未戴安全帽舉發件數（執法量）",
+      "group": "trafficCitations",
+      "group_label": "交通違規舉發（縣市）",
+      "option_label": "2025 類別：未戴安全帽・件數",
+      "subgroup": "交通違規舉發（縣市）",
+      "data_theme": "治安統計 Crime Statistics",
+      "tab_theme": "犯罪與治安 Crime & Safety",
+      "tab_group": "交通違規舉發（縣市）",
+      "visual_theme": "security",
+      "dataset_id": "tw_traffic_citations_by_violation_county_2025",
+      "indicator_id": "cat_helmet_cases",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "件",
+      "aggregation": "sum",
+      "default_release_id": "2025-cat_helmet_cases-county-v1-16e9a9283db3",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "2025-cat_helmet_cases-county-v1-16e9a9283db3",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          900,
+          2100,
+          5800,
+          20000
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "舉發是警察開出的違規紀錄，反映執法量，不是違規多寡。",
+          "署所屬機關（國道警察等）不歸縣市，不在圖上。",
+          "類別為 2025 年表：約 76 個條款合併成 10 類加其他。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {},
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 0
+      },
+      "derived": false,
+      "location_semantics": "舉發機關所在縣市",
+      "disclosure": "舉發件數反映執法量與執法重點，不是違規多寡；署所屬機關不歸縣市。",
+      "publisher": "內政部警政署",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://data.gov.tw/dataset/39362",
+      "source_download_url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/E50B15E8-DB32-4202-B165-58BA4A0BD68B/resource/39D246DF-E4BC-4A34-8BCB-5279F62AE17D/download",
+      "source_title": "內政部警政署統計查詢網／違規類別統計（data.gov.tw 39362）／主計總處汽機車登記數"
+    },
+    {
+      "layer_key": "statsTrafficCatHelmetShareCounty",
+      "enabled": true,
+      "family": "twTraffic",
+      "label": "2025 類別：未戴安全帽舉發占比（%）（執法量）",
+      "group": "trafficCitations",
+      "group_label": "交通違規舉發（縣市）",
+      "option_label": "2025 類別：未戴安全帽・占比（%）",
+      "subgroup": "交通違規舉發（縣市）",
+      "data_theme": "治安統計 Crime Statistics",
+      "tab_theme": "犯罪與治安 Crime & Safety",
+      "tab_group": "交通違規舉發（縣市）",
+      "visual_theme": "security",
+      "dataset_id": "tw_traffic_citations_by_violation_county_2025",
+      "indicator_id": "cat_helmet_share_pct",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "%",
+      "aggregation": "ratio",
+      "default_release_id": "2025-cat_helmet_share_pct-county-v1-45bbc778f297",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "2025-cat_helmet_share_pct-county-v1-45bbc778f297",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          0.4,
+          1,
+          1.9,
+          4
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "舉發是警察開出的違規紀錄，反映執法量，不是違規多寡。",
+          "署所屬機關（國道警察等）不歸縣市，不在圖上。",
+          "類別為 2025 年表：約 76 個條款合併成 10 類加其他。",
+          "占該縣市 2025 年舉發總件數；各類合計為 100%。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {},
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 1
+      },
+      "derived": true,
+      "location_semantics": "舉發機關所在縣市",
+      "disclosure": "舉發件數反映執法量與執法重點，不是違規多寡；署所屬機關不歸縣市。",
+      "publisher": "內政部警政署",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://data.gov.tw/dataset/39362",
+      "source_download_url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/E50B15E8-DB32-4202-B165-58BA4A0BD68B/resource/39D246DF-E4BC-4A34-8BCB-5279F62AE17D/download",
+      "source_title": "內政部警政署統計查詢網／違規類別統計（data.gov.tw 39362）／主計總處汽機車登記數"
+    },
+    {
+      "layer_key": "statsTrafficCatDrunkDrugCountCounty",
+      "enabled": true,
+      "family": "twTraffic",
+      "label": "2025 類別：酒駕、毒駕與拒測舉發件數（執法量）",
+      "group": "trafficCitations",
+      "group_label": "交通違規舉發（縣市）",
+      "option_label": "2025 類別：酒駕、毒駕與拒測・件數",
+      "subgroup": "交通違規舉發（縣市）",
+      "data_theme": "治安統計 Crime Statistics",
+      "tab_theme": "犯罪與治安 Crime & Safety",
+      "tab_group": "交通違規舉發（縣市）",
+      "visual_theme": "security",
+      "dataset_id": "tw_traffic_citations_by_violation_county_2025",
+      "indicator_id": "cat_drunk_drug_cases",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "件",
+      "aggregation": "sum",
+      "default_release_id": "2025-cat_drunk_drug_cases-county-v1-3cae5b27f17f",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "2025-cat_drunk_drug_cases-county-v1-3cae5b27f17f",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          700,
+          1280,
+          1600,
+          5600
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "舉發是警察開出的違規紀錄，反映執法量，不是違規多寡。",
+          "署所屬機關（國道警察等）不歸縣市，不在圖上。",
+          "類別為 2025 年表：約 76 個條款合併成 10 類加其他。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {},
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 0
+      },
+      "derived": false,
+      "location_semantics": "舉發機關所在縣市",
+      "disclosure": "舉發件數反映執法量與執法重點，不是違規多寡；署所屬機關不歸縣市。",
+      "publisher": "內政部警政署",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://data.gov.tw/dataset/39362",
+      "source_download_url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/E50B15E8-DB32-4202-B165-58BA4A0BD68B/resource/39D246DF-E4BC-4A34-8BCB-5279F62AE17D/download",
+      "source_title": "內政部警政署統計查詢網／違規類別統計（data.gov.tw 39362）／主計總處汽機車登記數"
+    },
+    {
+      "layer_key": "statsTrafficCatDrunkDrugShareCounty",
+      "enabled": true,
+      "family": "twTraffic",
+      "label": "2025 類別：酒駕、毒駕與拒測舉發占比（%）（執法量）",
+      "group": "trafficCitations",
+      "group_label": "交通違規舉發（縣市）",
+      "option_label": "2025 類別：酒駕、毒駕與拒測・占比（%）",
+      "subgroup": "交通違規舉發（縣市）",
+      "data_theme": "治安統計 Crime Statistics",
+      "tab_theme": "犯罪與治安 Crime & Safety",
+      "tab_group": "交通違規舉發（縣市）",
+      "visual_theme": "security",
+      "dataset_id": "tw_traffic_citations_by_violation_county_2025",
+      "indicator_id": "cat_drunk_drug_share_pct",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "%",
+      "aggregation": "ratio",
+      "default_release_id": "2025-cat_drunk_drug_share_pct-county-v1-46cb1f6e60b8",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "2025-cat_drunk_drug_share_pct-county-v1-46cb1f6e60b8",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          0.3,
+          0.5,
+          0.6,
+          0.9
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "舉發是警察開出的違規紀錄，反映執法量，不是違規多寡。",
+          "署所屬機關（國道警察等）不歸縣市，不在圖上。",
+          "類別為 2025 年表：約 76 個條款合併成 10 類加其他。",
+          "占該縣市 2025 年舉發總件數；各類合計為 100%。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {},
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 1
+      },
+      "derived": true,
+      "location_semantics": "舉發機關所在縣市",
+      "disclosure": "舉發件數反映執法量與執法重點，不是違規多寡；署所屬機關不歸縣市。",
+      "publisher": "內政部警政署",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://data.gov.tw/dataset/39362",
+      "source_download_url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/E50B15E8-DB32-4202-B165-58BA4A0BD68B/resource/39D246DF-E4BC-4A34-8BCB-5279F62AE17D/download",
+      "source_title": "內政部警政署統計查詢網／違規類別統計（data.gov.tw 39362）／主計總處汽機車登記數"
+    },
+    {
+      "layer_key": "statsTrafficCatLicensePlateCountCounty",
+      "enabled": true,
+      "family": "twTraffic",
+      "label": "2025 類別：無照、駕照與牌照舉發件數（執法量）",
+      "group": "trafficCitations",
+      "group_label": "交通違規舉發（縣市）",
+      "option_label": "2025 類別：無照、駕照與牌照・件數",
+      "subgroup": "交通違規舉發（縣市）",
+      "data_theme": "治安統計 Crime Statistics",
+      "tab_theme": "犯罪與治安 Crime & Safety",
+      "tab_group": "交通違規舉發（縣市）",
+      "visual_theme": "security",
+      "dataset_id": "tw_traffic_citations_by_violation_county_2025",
+      "indicator_id": "cat_license_plate_cases",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "件",
+      "aggregation": "sum",
+      "default_release_id": "2025-cat_license_plate_cases-county-v1-059d0962d655",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "2025-cat_license_plate_cases-county-v1-059d0962d655",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          2000,
+          3800,
+          6000,
+          18900
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "舉發是警察開出的違規紀錄，反映執法量，不是違規多寡。",
+          "署所屬機關（國道警察等）不歸縣市，不在圖上。",
+          "類別為 2025 年表：約 76 個條款合併成 10 類加其他。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {},
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 0
+      },
+      "derived": false,
+      "location_semantics": "舉發機關所在縣市",
+      "disclosure": "舉發件數反映執法量與執法重點，不是違規多寡；署所屬機關不歸縣市。",
+      "publisher": "內政部警政署",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://data.gov.tw/dataset/39362",
+      "source_download_url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/E50B15E8-DB32-4202-B165-58BA4A0BD68B/resource/39D246DF-E4BC-4A34-8BCB-5279F62AE17D/download",
+      "source_title": "內政部警政署統計查詢網／違規類別統計（data.gov.tw 39362）／主計總處汽機車登記數"
+    },
+    {
+      "layer_key": "statsTrafficCatLicensePlateShareCounty",
+      "enabled": true,
+      "family": "twTraffic",
+      "label": "2025 類別：無照、駕照與牌照舉發占比（%）（執法量）",
+      "group": "trafficCitations",
+      "group_label": "交通違規舉發（縣市）",
+      "option_label": "2025 類別：無照、駕照與牌照・占比（%）",
+      "subgroup": "交通違規舉發（縣市）",
+      "data_theme": "治安統計 Crime Statistics",
+      "tab_theme": "犯罪與治安 Crime & Safety",
+      "tab_group": "交通違規舉發（縣市）",
+      "visual_theme": "security",
+      "dataset_id": "tw_traffic_citations_by_violation_county_2025",
+      "indicator_id": "cat_license_plate_share_pct",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "%",
+      "aggregation": "ratio",
+      "default_release_id": "2025-cat_license_plate_share_pct-county-v1-c5820904faf5",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "2025-cat_license_plate_share_pct-county-v1-c5820904faf5",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          1.1,
+          1.6,
+          2,
+          2.7
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "舉發是警察開出的違規紀錄，反映執法量，不是違規多寡。",
+          "署所屬機關（國道警察等）不歸縣市，不在圖上。",
+          "類別為 2025 年表：約 76 個條款合併成 10 類加其他。",
+          "占該縣市 2025 年舉發總件數；各類合計為 100%。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {},
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 1
+      },
+      "derived": true,
+      "location_semantics": "舉發機關所在縣市",
+      "disclosure": "舉發件數反映執法量與執法重點，不是違規多寡；署所屬機關不歸縣市。",
+      "publisher": "內政部警政署",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://data.gov.tw/dataset/39362",
+      "source_download_url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/E50B15E8-DB32-4202-B165-58BA4A0BD68B/resource/39D246DF-E4BC-4A34-8BCB-5279F62AE17D/download",
+      "source_title": "內政部警政署統計查詢網／違規類別統計（data.gov.tw 39362）／主計總處汽機車登記數"
+    },
+    {
+      "layer_key": "statsTrafficCatRoadRulesCountCounty",
+      "enabled": true,
+      "family": "twTraffic",
+      "label": "2025 類別：行車規則與管制舉發件數（執法量）",
+      "group": "trafficCitations",
+      "group_label": "交通違規舉發（縣市）",
+      "option_label": "2025 類別：行車規則與管制・件數",
+      "subgroup": "交通違規舉發（縣市）",
+      "data_theme": "治安統計 Crime Statistics",
+      "tab_theme": "犯罪與治安 Crime & Safety",
+      "tab_group": "交通違規舉發（縣市）",
+      "visual_theme": "security",
+      "dataset_id": "tw_traffic_citations_by_violation_county_2025",
+      "indicator_id": "cat_road_rules_cases",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "件",
+      "aggregation": "sum",
+      "default_release_id": "2025-cat_road_rules_cases-county-v1-e35bc6b57bf1",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "2025-cat_road_rules_cases-county-v1-e35bc6b57bf1",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          20000,
+          60000,
+          130000,
+          550000
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "舉發是警察開出的違規紀錄，反映執法量，不是違規多寡。",
+          "署所屬機關（國道警察等）不歸縣市，不在圖上。",
+          "類別為 2025 年表：約 76 個條款合併成 10 類加其他。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {},
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 0
+      },
+      "derived": false,
+      "location_semantics": "舉發機關所在縣市",
+      "disclosure": "舉發件數反映執法量與執法重點，不是違規多寡；署所屬機關不歸縣市。",
+      "publisher": "內政部警政署",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://data.gov.tw/dataset/39362",
+      "source_download_url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/E50B15E8-DB32-4202-B165-58BA4A0BD68B/resource/39D246DF-E4BC-4A34-8BCB-5279F62AE17D/download",
+      "source_title": "內政部警政署統計查詢網／違規類別統計（data.gov.tw 39362）／主計總處汽機車登記數"
+    },
+    {
+      "layer_key": "statsTrafficCatRoadRulesShareCounty",
+      "enabled": true,
+      "family": "twTraffic",
+      "label": "2025 類別：行車規則與管制舉發占比（%）（執法量）",
+      "group": "trafficCitations",
+      "group_label": "交通違規舉發（縣市）",
+      "option_label": "2025 類別：行車規則與管制・占比（%）",
+      "subgroup": "交通違規舉發（縣市）",
+      "data_theme": "治安統計 Crime Statistics",
+      "tab_theme": "犯罪與治安 Crime & Safety",
+      "tab_group": "交通違規舉發（縣市）",
+      "visual_theme": "security",
+      "dataset_id": "tw_traffic_citations_by_violation_county_2025",
+      "indicator_id": "cat_road_rules_share_pct",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "%",
+      "aggregation": "ratio",
+      "default_release_id": "2025-cat_road_rules_share_pct-county-v1-f60e87aa3bd4",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "2025-cat_road_rules_share_pct-county-v1-f60e87aa3bd4",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          19,
+          29.5,
+          32.5,
+          38.8
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "舉發是警察開出的違規紀錄，反映執法量，不是違規多寡。",
+          "署所屬機關（國道警察等）不歸縣市，不在圖上。",
+          "類別為 2025 年表：約 76 個條款合併成 10 類加其他。",
+          "占該縣市 2025 年舉發總件數；各類合計為 100%。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {},
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 1
+      },
+      "derived": true,
+      "location_semantics": "舉發機關所在縣市",
+      "disclosure": "舉發件數反映執法量與執法重點，不是違規多寡；署所屬機關不歸縣市。",
+      "publisher": "內政部警政署",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://data.gov.tw/dataset/39362",
+      "source_download_url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/E50B15E8-DB32-4202-B165-58BA4A0BD68B/resource/39D246DF-E4BC-4A34-8BCB-5279F62AE17D/download",
+      "source_title": "內政部警政署統計查詢網／違規類別統計（data.gov.tw 39362）／主計總處汽機車登記數"
+    },
+    {
+      "layer_key": "statsTrafficCatSeatbeltPhoneCountCounty",
+      "enabled": true,
+      "family": "twTraffic",
+      "label": "2025 類別：安全帶、手機等舉發件數（執法量）",
+      "group": "trafficCitations",
+      "group_label": "交通違規舉發（縣市）",
+      "option_label": "2025 類別：安全帶、手機等・件數",
+      "subgroup": "交通違規舉發（縣市）",
+      "data_theme": "治安統計 Crime Statistics",
+      "tab_theme": "犯罪與治安 Crime & Safety",
+      "tab_group": "交通違規舉發（縣市）",
+      "visual_theme": "security",
+      "dataset_id": "tw_traffic_citations_by_violation_county_2025",
+      "indicator_id": "cat_seatbelt_phone_cases",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "件",
+      "aggregation": "sum",
+      "default_release_id": "2025-cat_seatbelt_phone_cases-county-v1-9054d9aa7d69",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "2025-cat_seatbelt_phone_cases-county-v1-9054d9aa7d69",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          200,
+          1000,
+          1600,
+          4000
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "舉發是警察開出的違規紀錄，反映執法量，不是違規多寡。",
+          "署所屬機關（國道警察等）不歸縣市，不在圖上。",
+          "類別為 2025 年表：約 76 個條款合併成 10 類加其他。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {},
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 0
+      },
+      "derived": false,
+      "location_semantics": "舉發機關所在縣市",
+      "disclosure": "舉發件數反映執法量與執法重點，不是違規多寡；署所屬機關不歸縣市。",
+      "publisher": "內政部警政署",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://data.gov.tw/dataset/39362",
+      "source_download_url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/E50B15E8-DB32-4202-B165-58BA4A0BD68B/resource/39D246DF-E4BC-4A34-8BCB-5279F62AE17D/download",
+      "source_title": "內政部警政署統計查詢網／違規類別統計（data.gov.tw 39362）／主計總處汽機車登記數"
+    },
+    {
+      "layer_key": "statsTrafficCatSeatbeltPhoneShareCounty",
+      "enabled": true,
+      "family": "twTraffic",
+      "label": "2025 類別：安全帶、手機等舉發占比（%）（執法量）",
+      "group": "trafficCitations",
+      "group_label": "交通違規舉發（縣市）",
+      "option_label": "2025 類別：安全帶、手機等・占比（%）",
+      "subgroup": "交通違規舉發（縣市）",
+      "data_theme": "治安統計 Crime Statistics",
+      "tab_theme": "犯罪與治安 Crime & Safety",
+      "tab_group": "交通違規舉發（縣市）",
+      "visual_theme": "security",
+      "dataset_id": "tw_traffic_citations_by_violation_county_2025",
+      "indicator_id": "cat_seatbelt_phone_share_pct",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "%",
+      "aggregation": "ratio",
+      "default_release_id": "2025-cat_seatbelt_phone_share_pct-county-v1-5f1a6a777fb4",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "2025-cat_seatbelt_phone_share_pct-county-v1-5f1a6a777fb4",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          0.2,
+          0.4,
+          0.5,
+          1.5
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "舉發是警察開出的違規紀錄，反映執法量，不是違規多寡。",
+          "署所屬機關（國道警察等）不歸縣市，不在圖上。",
+          "類別為 2025 年表：約 76 個條款合併成 10 類加其他。",
+          "占該縣市 2025 年舉發總件數；各類合計為 100%。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {},
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 1
+      },
+      "derived": true,
+      "location_semantics": "舉發機關所在縣市",
+      "disclosure": "舉發件數反映執法量與執法重點，不是違規多寡；署所屬機關不歸縣市。",
+      "publisher": "內政部警政署",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://data.gov.tw/dataset/39362",
+      "source_download_url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/E50B15E8-DB32-4202-B165-58BA4A0BD68B/resource/39D246DF-E4BC-4A34-8BCB-5279F62AE17D/download",
+      "source_title": "內政部警政署統計查詢網／違規類別統計（data.gov.tw 39362）／主計總處汽機車登記數"
+    },
+    {
+      "layer_key": "statsTrafficCatOtherCountCounty",
+      "enabled": true,
+      "family": "twTraffic",
+      "label": "2025 類別：其他舉發件數（執法量）",
+      "group": "trafficCitations",
+      "group_label": "交通違規舉發（縣市）",
+      "option_label": "2025 類別：其他・件數",
+      "subgroup": "交通違規舉發（縣市）",
+      "data_theme": "治安統計 Crime Statistics",
+      "tab_theme": "犯罪與治安 Crime & Safety",
+      "tab_group": "交通違規舉發（縣市）",
+      "visual_theme": "security",
+      "dataset_id": "tw_traffic_citations_by_violation_county_2025",
+      "indicator_id": "cat_other_cases",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "件",
+      "aggregation": "sum",
+      "default_release_id": "2025-cat_other_cases-county-v1-9f005820d455",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "2025-cat_other_cases-county-v1-9f005820d455",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          10000,
+          24000,
+          40000,
+          99000
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "舉發是警察開出的違規紀錄，反映執法量，不是違規多寡。",
+          "署所屬機關（國道警察等）不歸縣市，不在圖上。",
+          "類別為 2025 年表：約 76 個條款合併成 10 類加其他。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {},
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 0
+      },
+      "derived": false,
+      "location_semantics": "舉發機關所在縣市",
+      "disclosure": "舉發件數反映執法量與執法重點，不是違規多寡；署所屬機關不歸縣市。",
+      "publisher": "內政部警政署",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://data.gov.tw/dataset/39362",
+      "source_download_url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/E50B15E8-DB32-4202-B165-58BA4A0BD68B/resource/39D246DF-E4BC-4A34-8BCB-5279F62AE17D/download",
+      "source_title": "內政部警政署統計查詢網／違規類別統計（data.gov.tw 39362）／主計總處汽機車登記數"
+    },
+    {
+      "layer_key": "statsTrafficCatOtherShareCounty",
+      "enabled": true,
+      "family": "twTraffic",
+      "label": "2025 類別：其他舉發占比（%）（執法量）",
+      "group": "trafficCitations",
+      "group_label": "交通違規舉發（縣市）",
+      "option_label": "2025 類別：其他・占比（%）",
+      "subgroup": "交通違規舉發（縣市）",
+      "data_theme": "治安統計 Crime Statistics",
+      "tab_theme": "犯罪與治安 Crime & Safety",
+      "tab_group": "交通違規舉發（縣市）",
+      "visual_theme": "security",
+      "dataset_id": "tw_traffic_citations_by_violation_county_2025",
+      "indicator_id": "cat_other_share_pct",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "%",
+      "aggregation": "ratio",
+      "default_release_id": "2025-cat_other_share_pct-county-v1-ff2176a958a1",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "2025-cat_other_share_pct-county-v1-ff2176a958a1",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          5.6,
+          7.1,
+          7.9,
+          15
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "舉發是警察開出的違規紀錄，反映執法量，不是違規多寡。",
+          "署所屬機關（國道警察等）不歸縣市，不在圖上。",
+          "類別為 2025 年表：約 76 個條款合併成 10 類加其他。",
+          "占該縣市 2025 年舉發總件數；各類合計為 100%。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {},
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 1
+      },
+      "derived": true,
+      "location_semantics": "舉發機關所在縣市",
+      "disclosure": "舉發件數反映執法量與執法重點，不是違規多寡；署所屬機關不歸縣市。",
+      "publisher": "內政部警政署",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://data.gov.tw/dataset/39362",
+      "source_download_url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/E50B15E8-DB32-4202-B165-58BA4A0BD68B/resource/39D246DF-E4BC-4A34-8BCB-5279F62AE17D/download",
+      "source_title": "內政部警政署統計查詢網／違規類別統計（data.gov.tw 39362）／主計總處汽機車登記數"
+    }
+  ],
+  "catalog_generated_from": "twTrafficStatisticsRecipes.json",
+  "catalog_generator": "src/data/statisticsRecipeCatalog.ts via scripts/statistics/build_statistics_recipe_catalogs.ts"
+}

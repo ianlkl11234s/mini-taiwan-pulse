@@ -358,6 +358,8 @@ const ATLAS_KEY_ICONS: ReadonlyArray<readonly [RegExp, ThemeName, LucideIcon]> =
   [/^statsMarineDebrisFishingGear/, 'fishery', Anchor],
   [/^statsMarineDebris/, 'fishery', Waves],
   // 治安（G17，取代 crimeAreaMonthly）：沿用治安 Reds 色票（同成癮統計的查緝類），icon 依案類。
+  // 交通違規舉發（2026-12-19）：沿用治安 security 色票，不新增色票。
+  [/^statsTraffic/, 'security', Car],
   [/^statsCrimeDrug/, 'security', Pill],
   [/^statsCrimeResidentialBurglary/, 'security', House],
   [/^statsCrimeMotorcycleTheft/, 'security', Bike],
