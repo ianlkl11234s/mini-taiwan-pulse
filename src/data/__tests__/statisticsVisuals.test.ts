@@ -192,8 +192,9 @@ describe('getStatisticsVisual', () => {
     // 2026-12-01: +6 領土格缺口補資料（國土利用公園綠地廣場面積／每人面積／一級用地、健保第五六類身障人數／每千人、行動通信基地臺執照數，皆鄉鎮）。
     // 2026-12-18: +22 用電（部門月、機關、營業／電力／契約容量／電動車、村里）14＋教育程度（戶籍）8。
     // 2026-12-19: +30 交通違規舉發（縣市；項目×指標一個側欄入口）。
-    expect(STATISTICS_KEYS).toHaveLength(1012);
-    expect(STATISTICS_RENDER_KEYS).toHaveLength(1024);
+    // 2026-12-19: +9 學校與升學（國小學生數、高中職畢業生升學率／未升學未就業比率）3＋終身學習（社區大學 4、補習班 2）6。
+    expect(STATISTICS_KEYS).toHaveLength(1021);
+    expect(STATISTICS_RENDER_KEYS).toHaveLength(1033);
     const uncoveredRenderKeys = STATISTICS_RENDER_KEYS.filter(key => {
       const recipe = statisticsRenderRecipe(key);
       return getStatisticsVisual(key, recipe.label).icon === ChartNoAxesCombined;

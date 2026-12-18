@@ -134,5 +134,6 @@
   "enum.statUnit.人/千人": "人／千人",
   "enum.statUnit.張": "件",
   "enum.statUnit.%": "%",
-  "enum.statUnit.件/千輛": "件／1,000台"
+  "enum.statUnit.件/千輛": "件／1,000台",
+  "enum.statUnit.人次/千人": "延べ人数/千人"
 }

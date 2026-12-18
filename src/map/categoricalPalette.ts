@@ -12,3 +12,11 @@ export const MAP_CATEGORICAL = {
   light: ["#216bff", "#d93c0f", "#003e5d", "#652800", "#c23fb4", "#006057", "#07873a", "#4840e0"],
   neutral: { dark: "#94a3b8", light: "#64748b" },
 } as const;
+
+/**
+ * 以 0 為界的雙向色階（ColorBrewer PuOr 6 級，棕橘負、紫正；兩端離 0 最遠＝最深）。統計面（statisticsVisuals 的 diverging）與點圖層（學校十年增減）共用，
+ * 不另造色號。暗底版 α 0.75 疊暗陸對比約 2.55／4.62／7.86｜7.85／4.59／2.50。
+ */
+export const DIVERGING_PU_OR_6 = { light: ["#b35806", "#f1a340", "#fee0b6", "#d8daeb", "#998ec3", "#542788"], dark: ["#c85d03", "#efa448", "#feedd4", "#f0edfe", "#b9a6fe", "#935dde"] } as const;
+/** 教育主題 Purples（ColorBrewer，淺→深 5 階；暗底版另有一組）。學校原住民學生占比級距取後四階。與 statisticsVisuals 的 THEMES.education 同值（測試守）。 */
+export const EDUCATION_PURPLES = { light: ["#f2f0f7", "#cbc9e2", "#9e9ac8", "#756bb1", "#54278f"], dark: ["#eeedfe", "#cec9ff", "#aea4fc", "#9280f2", "#8953de"] } as const;

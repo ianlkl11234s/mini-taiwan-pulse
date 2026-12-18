@@ -222,7 +222,7 @@
   "enum.statVariant.每萬人台數": "Machines per 10,000 people",
   "enum.statVariant.名單鄉鎮": "Listed townships",
   "enum.statVariant.名單內各類機構家數": "Institutions in listed townships",
-  "enum.statVariant.家數": "Institutions",
+  "enum.statVariant.家數": "Number of schools",
   "enum.statVariant.分支數": "Branches",
   "enum.statVariant.每萬人分支數": "Branches per 10,000 people",
   "enum.statVariant.裝設點數": "Sites",
@@ -349,5 +349,13 @@
   "enum.statVariant.2025 類別：安全帶、手機等・件數": "2025 category: Seat belt, phone use and similar · count",
   "enum.statVariant.2025 類別：安全帶、手機等・占比（%）": "2025 category: Seat belt, phone use and similar · share (%)",
   "enum.statVariant.2025 類別：其他・件數": "2025 category: Other · count",
-  "enum.statVariant.2025 類別：其他・占比（%）": "2025 category: Other · share (%)"
+  "enum.statVariant.2025 類別：其他・占比（%）": "2025 category: Other · share (%)",
+  "enum.statVariant.升學率": "Progression rate",
+  "enum.statVariant.未升學未就業比率": "Neither studying nor working rate",
+  "enum.statVariant.全年・修課人次": "Full year · enrolments",
+  "enum.statVariant.全年・每千人人次": "Full year · per 1,000 people",
+  "enum.statVariant.春季班・修課人次": "Spring term · enrolments",
+  "enum.statVariant.春季班・每千人人次": "Spring term · per 1,000 people",
+  "enum.statVariant.每千名學齡人口家數": "Schools per 1,000 school-age people",
+  "enum.statVariant.國小學生數": "Elementary school pupils"
 }

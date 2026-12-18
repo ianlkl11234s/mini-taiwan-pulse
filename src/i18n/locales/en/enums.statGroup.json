@@ -243,5 +243,18 @@
   "enum.statGroup.不識字率（戶籍）": "Illiteracy rate (registered population)",
   "enum.statGroup.大專以上占比性別差（女減男）": "Tertiary-education gender gap (women minus men)",
   "enum.statGroup.大專以上占比（依年齡層）": "Tertiary-educated share by age group",
-  "enum.statGroup.交通違規舉發（縣市）": "Traffic citations (county)"
+  "enum.statGroup.交通違規舉發（縣市）": "Traffic citations (county)",
+  "enum.statGroup.國小學生數（鄉鎮）": "Elementary school pupils (township)",
+  "enum.statGroup.高中職應屆畢業生去向（縣市）": "Senior-secondary graduates' next steps (county)",
+  "enum.statGroup.社區大學修課人次（縣市）": "Community college enrolments (county)",
+  "enum.statGroup.補習班（鄉鎮）": "Cram schools (township)",
+  "enum.statGroup.高中職應屆畢業生升學率": "Senior-secondary graduates: progression rate",
+  "enum.statGroup.高中職應屆畢業生未升學未就業比率": "Senior-secondary graduates: neither studying nor working",
+  "enum.statGroup.國小學生數": "Elementary school pupils",
+  "enum.statGroup.社區大學全年修課人次": "Community college enrolments, full year",
+  "enum.statGroup.社區大學全年每千人修課人次": "Community college enrolments per 1,000 adults, full year",
+  "enum.statGroup.社區大學春季班修課人次": "Community college enrolments, spring term",
+  "enum.statGroup.社區大學春季班每千人修課人次": "Community college enrolments per 1,000 adults, spring term",
+  "enum.statGroup.補習班家數": "Cram schools",
+  "enum.statGroup.補習班每千名 5～17 歲人口家數": "Cram schools per 1,000 people aged 5–17"
 }

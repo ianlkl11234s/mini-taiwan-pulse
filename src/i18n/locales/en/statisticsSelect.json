@@ -21,5 +21,6 @@
   "statisticsSelect.variantPopCompare": "{label} (population comparison)",
   "statisticsSelect.notice.disjoint": "The two bases have no overlapping period; switched to the closest one, {period}.",
   "statisticsSelect.notice.villageOnly": "The village level has only one period ({period}); period switched.",
-  "statisticsSelect.notice.villageOnlyNoPeriod": "The village level has only one period; period switched."
+  "statisticsSelect.notice.villageOnlyNoPeriod": "The village level has only one period; period switched.",
+  "statisticsSelect.notice.sameYear": "The full-year and spring-term periods differ; switched to the same year, {period}."
 }

@@ -9431,6 +9431,7 @@ export type GeneratedStaticKey =
   | "statisticsSelect.metricPerResidents"
   | "statisticsSelect.month"
   | "statisticsSelect.notice.disjoint"
+  | "statisticsSelect.notice.sameYear"
   | "statisticsSelect.notice.villageOnly"
   | "statisticsSelect.notice.villageOnlyNoPeriod"
   | "statisticsSelect.partSep"

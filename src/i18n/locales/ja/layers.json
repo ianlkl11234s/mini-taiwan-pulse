@@ -1580,5 +1580,14 @@
   "layer.statsTrafficCatSeatbeltPhoneCountCounty": "シートベルト・携帯電話使用などの取締件数",
   "layer.statsTrafficCatSeatbeltPhoneShareCounty": "シートベルト・携帯電話使用などの取締構成比",
   "layer.statsTrafficCatOtherCountCounty": "その他の取締件数",
-  "layer.statsTrafficCatOtherShareCounty": "その他の取締構成比"
+  "layer.statsTrafficCatOtherShareCounty": "その他の取締構成比",
+  "layer.statsEducationTownshipElementaryStudents": "小学校児童数（郷鎮）",
+  "layer.statsEducationCountySeniorProgression": "高校・職業学校卒業生の進学率",
+  "layer.statsEducationCountySeniorNeither": "高校・職業学校卒業生の進学も就業もしていない割合",
+  "layer.statsCommunityCollegeEnrolAnnualTotalCounty": "コミュニティカレッジ通年受講延べ人数",
+  "layer.statsCommunityCollegeEnrolAnnualPer1000County": "コミュニティカレッジ通年受講延べ人数（成人千人あたり）",
+  "layer.statsCommunityCollegeEnrolSpringTotalCounty": "コミュニティカレッジ春学期受講延べ人数",
+  "layer.statsCommunityCollegeEnrolSpringPer1000County": "コミュニティカレッジ春学期受講延べ人数（成人千人あたり）",
+  "layer.statsCramSchoolCountTownship": "補習班の軒数",
+  "layer.statsCramSchoolPer1000Township": "補習班の軒数（5～17歳千人あたり）"
 }

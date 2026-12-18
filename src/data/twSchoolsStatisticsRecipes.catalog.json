@@ -1,0 +1,1101 @@
+{
+  "version": 1,
+  "scope": "production_r2",
+  "family": "twSchools",
+  "generated_from": {
+    "recipes": "tw-schools-layers.json",
+    "bundles": "taipei-gis-analytics data/processed/education/<dataset_id>/releases/<release_id>.json"
+  },
+  "release_selector": {
+    "type": "exact_whitelist",
+    "identity_fields": [
+      "dataset_id",
+      "indicator_id",
+      "release_id",
+      "period_start",
+      "period_end",
+      "boundary_version",
+      "dimensions"
+    ],
+    "unknown_release": "reject"
+  },
+  "observation_policy": {
+    "observed_zero": "status observed and value 0",
+    "missing": "value null; the source has no row for the county and ownership; no zero fill",
+    "not_applicable": "township with no elementary school in the school year, or county with no graduates (not zero)",
+    "suppressed": "graduates below 30"
+  },
+  "recipes": [
+    {
+      "layer_key": "statsEducationTownshipElementaryStudents",
+      "enabled": true,
+      "family": "twSchools",
+      "label": "國小學生數",
+      "group": "schoolElementary",
+      "group_label": "國小學生數（鄉鎮）",
+      "option_label": "國小學生數",
+      "subgroup": "學校與升學（學年）",
+      "data_theme": "教育統計 Education Statistics",
+      "tab_theme": "人口與教育 Population & Education",
+      "tab_group": "學校與升學（學年）",
+      "visual_theme": "education",
+      "dataset_id": "school_statistics",
+      "indicator_id": "elementary_students_by_township",
+      "level": "township",
+      "boundary_version": "TOWN_MOI_1140318",
+      "unit": "人",
+      "aggregation": "sum",
+      "default_release_id": "sch114-elementary_students_by_township-township-v1-2f4a603e92ce",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "sch103-elementary_students_by_township-township-v1-ba2f83e41241",
+          "period_start": "2014-08-01",
+          "period_end": "2015-07-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "sch104-elementary_students_by_township-township-v1-a77e9072bcb1",
+          "period_start": "2015-08-01",
+          "period_end": "2016-07-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "sch105-elementary_students_by_township-township-v1-ffaa7374bf59",
+          "period_start": "2016-08-01",
+          "period_end": "2017-07-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "sch106-elementary_students_by_township-township-v1-6c82caad2663",
+          "period_start": "2017-08-01",
+          "period_end": "2018-07-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "sch107-elementary_students_by_township-township-v1-119a63b2b1ea",
+          "period_start": "2018-08-01",
+          "period_end": "2019-07-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "sch108-elementary_students_by_township-township-v1-078bcf66612d",
+          "period_start": "2019-08-01",
+          "period_end": "2020-07-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "sch109-elementary_students_by_township-township-v1-ab7000a56db4",
+          "period_start": "2020-08-01",
+          "period_end": "2021-07-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "sch110-elementary_students_by_township-township-v1-c739e73dc49d",
+          "period_start": "2021-08-01",
+          "period_end": "2022-07-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "sch111-elementary_students_by_township-township-v1-8da9dc293131",
+          "period_start": "2022-08-01",
+          "period_end": "2023-07-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "sch112-elementary_students_by_township-township-v1-2d8598842cfe",
+          "period_start": "2023-08-01",
+          "period_end": "2024-07-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "sch113-elementary_students_by_township-township-v1-0be6972108e2",
+          "period_start": "2024-08-01",
+          "period_end": "2025-07-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "sch114-elementary_students_by_township-township-v1-2f4a603e92ce",
+          "period_start": "2025-08-01",
+          "period_end": "2026-07-31",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          150,
+          400,
+          1200,
+          4000,
+          9000
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "學年為民國學年：114 學年＝2025 學年。",
+          "學校所在地，不是學生住處。",
+          "該學年沒有國小的鄉鎮顯示未涵蓋，不是 0 人。",
+          "舊學年少數已消失學校無法判定鄉鎮，未計入。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {
+        "not_applicable": "未涵蓋（該學年該鄉鎮沒有國小；不是 0 人）"
+      },
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 0
+      },
+      "derived": false,
+      "location_semantics": "學校所在鄉鎮市區",
+      "disclosure": "教育部統計處校別資料；學年為民國學年（114 學年＝2025 學年）。該學年該鄉鎮沒有國小者顯示未涵蓋，不是 0 人。",
+      "publisher": "教育部統計處",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://data.gov.tw/dataset/6240",
+      "source_download_url": "https://stats.moe.gov.tw/files/detail/114/114_basec.csv",
+      "source_title": "教育部統計處國民小學校別資料（data.gov.tw 6240）"
+    },
+    {
+      "layer_key": "statsEducationCountySeniorProgression",
+      "enabled": true,
+      "family": "twSchools",
+      "label": "高中職應屆畢業生升學率",
+      "value_transform": "times_100",
+      "source_unit": "比率（0–1）",
+      "group": "schoolGrad",
+      "group_label": "高中職應屆畢業生去向（縣市）",
+      "option_label": "升學率",
+      "subgroup": "學校與升學（學年）",
+      "data_theme": "教育統計 Education Statistics",
+      "tab_theme": "人口與教育 Population & Education",
+      "tab_group": "學校與升學（學年）",
+      "visual_theme": "education",
+      "dataset_id": "school_statistics",
+      "indicator_id": "senior_grad_progression_rate",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "%",
+      "aggregation": "ratio",
+      "default_release_id": "sch113-senior_grad_progression_rate-county-v1-86939c03c256",
+      "dimensions": [
+        {
+          "key": "ownership",
+          "label": "設立別",
+          "default": "all",
+          "options": [
+            {
+              "value": "all",
+              "label": "全部"
+            },
+            {
+              "value": "national",
+              "label": "國立"
+            },
+            {
+              "value": "county_city",
+              "label": "縣市立"
+            },
+            {
+              "value": "private",
+              "label": "私立"
+            }
+          ]
+        }
+      ],
+      "release_options": [
+        {
+          "release_id": "sch103-senior_grad_progression_rate-county-v1-acfe93f7f1cf",
+          "period_start": "2014-08-01",
+          "period_end": "2015-07-31",
+          "dimensions": {
+            "ownership": "all"
+          }
+        },
+        {
+          "release_id": "sch103-senior_grad_progression_rate-county-v1-acfe93f7f1cf",
+          "period_start": "2014-08-01",
+          "period_end": "2015-07-31",
+          "dimensions": {
+            "ownership": "national"
+          }
+        },
+        {
+          "release_id": "sch103-senior_grad_progression_rate-county-v1-acfe93f7f1cf",
+          "period_start": "2014-08-01",
+          "period_end": "2015-07-31",
+          "dimensions": {
+            "ownership": "county_city"
+          }
+        },
+        {
+          "release_id": "sch103-senior_grad_progression_rate-county-v1-acfe93f7f1cf",
+          "period_start": "2014-08-01",
+          "period_end": "2015-07-31",
+          "dimensions": {
+            "ownership": "private"
+          }
+        },
+        {
+          "release_id": "sch104-senior_grad_progression_rate-county-v1-a6335f63e568",
+          "period_start": "2015-08-01",
+          "period_end": "2016-07-31",
+          "dimensions": {
+            "ownership": "all"
+          }
+        },
+        {
+          "release_id": "sch104-senior_grad_progression_rate-county-v1-a6335f63e568",
+          "period_start": "2015-08-01",
+          "period_end": "2016-07-31",
+          "dimensions": {
+            "ownership": "national"
+          }
+        },
+        {
+          "release_id": "sch104-senior_grad_progression_rate-county-v1-a6335f63e568",
+          "period_start": "2015-08-01",
+          "period_end": "2016-07-31",
+          "dimensions": {
+            "ownership": "county_city"
+          }
+        },
+        {
+          "release_id": "sch104-senior_grad_progression_rate-county-v1-a6335f63e568",
+          "period_start": "2015-08-01",
+          "period_end": "2016-07-31",
+          "dimensions": {
+            "ownership": "private"
+          }
+        },
+        {
+          "release_id": "sch105-senior_grad_progression_rate-county-v1-90412f4ab268",
+          "period_start": "2016-08-01",
+          "period_end": "2017-07-31",
+          "dimensions": {
+            "ownership": "all"
+          }
+        },
+        {
+          "release_id": "sch105-senior_grad_progression_rate-county-v1-90412f4ab268",
+          "period_start": "2016-08-01",
+          "period_end": "2017-07-31",
+          "dimensions": {
+            "ownership": "national"
+          }
+        },
+        {
+          "release_id": "sch105-senior_grad_progression_rate-county-v1-90412f4ab268",
+          "period_start": "2016-08-01",
+          "period_end": "2017-07-31",
+          "dimensions": {
+            "ownership": "county_city"
+          }
+        },
+        {
+          "release_id": "sch105-senior_grad_progression_rate-county-v1-90412f4ab268",
+          "period_start": "2016-08-01",
+          "period_end": "2017-07-31",
+          "dimensions": {
+            "ownership": "private"
+          }
+        },
+        {
+          "release_id": "sch106-senior_grad_progression_rate-county-v1-5072ce9769db",
+          "period_start": "2017-08-01",
+          "period_end": "2018-07-31",
+          "dimensions": {
+            "ownership": "all"
+          }
+        },
+        {
+          "release_id": "sch106-senior_grad_progression_rate-county-v1-5072ce9769db",
+          "period_start": "2017-08-01",
+          "period_end": "2018-07-31",
+          "dimensions": {
+            "ownership": "national"
+          }
+        },
+        {
+          "release_id": "sch106-senior_grad_progression_rate-county-v1-5072ce9769db",
+          "period_start": "2017-08-01",
+          "period_end": "2018-07-31",
+          "dimensions": {
+            "ownership": "county_city"
+          }
+        },
+        {
+          "release_id": "sch106-senior_grad_progression_rate-county-v1-5072ce9769db",
+          "period_start": "2017-08-01",
+          "period_end": "2018-07-31",
+          "dimensions": {
+            "ownership": "private"
+          }
+        },
+        {
+          "release_id": "sch107-senior_grad_progression_rate-county-v1-9d9aacd231e5",
+          "period_start": "2018-08-01",
+          "period_end": "2019-07-31",
+          "dimensions": {
+            "ownership": "all"
+          }
+        },
+        {
+          "release_id": "sch107-senior_grad_progression_rate-county-v1-9d9aacd231e5",
+          "period_start": "2018-08-01",
+          "period_end": "2019-07-31",
+          "dimensions": {
+            "ownership": "national"
+          }
+        },
+        {
+          "release_id": "sch107-senior_grad_progression_rate-county-v1-9d9aacd231e5",
+          "period_start": "2018-08-01",
+          "period_end": "2019-07-31",
+          "dimensions": {
+            "ownership": "county_city"
+          }
+        },
+        {
+          "release_id": "sch107-senior_grad_progression_rate-county-v1-9d9aacd231e5",
+          "period_start": "2018-08-01",
+          "period_end": "2019-07-31",
+          "dimensions": {
+            "ownership": "private"
+          }
+        },
+        {
+          "release_id": "sch108-senior_grad_progression_rate-county-v1-518dc08d8399",
+          "period_start": "2019-08-01",
+          "period_end": "2020-07-31",
+          "dimensions": {
+            "ownership": "all"
+          }
+        },
+        {
+          "release_id": "sch108-senior_grad_progression_rate-county-v1-518dc08d8399",
+          "period_start": "2019-08-01",
+          "period_end": "2020-07-31",
+          "dimensions": {
+            "ownership": "national"
+          }
+        },
+        {
+          "release_id": "sch108-senior_grad_progression_rate-county-v1-518dc08d8399",
+          "period_start": "2019-08-01",
+          "period_end": "2020-07-31",
+          "dimensions": {
+            "ownership": "county_city"
+          }
+        },
+        {
+          "release_id": "sch108-senior_grad_progression_rate-county-v1-518dc08d8399",
+          "period_start": "2019-08-01",
+          "period_end": "2020-07-31",
+          "dimensions": {
+            "ownership": "private"
+          }
+        },
+        {
+          "release_id": "sch109-senior_grad_progression_rate-county-v1-062c2c98ec77",
+          "period_start": "2020-08-01",
+          "period_end": "2021-07-31",
+          "dimensions": {
+            "ownership": "all"
+          }
+        },
+        {
+          "release_id": "sch109-senior_grad_progression_rate-county-v1-062c2c98ec77",
+          "period_start": "2020-08-01",
+          "period_end": "2021-07-31",
+          "dimensions": {
+            "ownership": "national"
+          }
+        },
+        {
+          "release_id": "sch109-senior_grad_progression_rate-county-v1-062c2c98ec77",
+          "period_start": "2020-08-01",
+          "period_end": "2021-07-31",
+          "dimensions": {
+            "ownership": "county_city"
+          }
+        },
+        {
+          "release_id": "sch109-senior_grad_progression_rate-county-v1-062c2c98ec77",
+          "period_start": "2020-08-01",
+          "period_end": "2021-07-31",
+          "dimensions": {
+            "ownership": "private"
+          }
+        },
+        {
+          "release_id": "sch110-senior_grad_progression_rate-county-v1-64679da2c6f4",
+          "period_start": "2021-08-01",
+          "period_end": "2022-07-31",
+          "dimensions": {
+            "ownership": "all"
+          }
+        },
+        {
+          "release_id": "sch110-senior_grad_progression_rate-county-v1-64679da2c6f4",
+          "period_start": "2021-08-01",
+          "period_end": "2022-07-31",
+          "dimensions": {
+            "ownership": "national"
+          }
+        },
+        {
+          "release_id": "sch110-senior_grad_progression_rate-county-v1-64679da2c6f4",
+          "period_start": "2021-08-01",
+          "period_end": "2022-07-31",
+          "dimensions": {
+            "ownership": "county_city"
+          }
+        },
+        {
+          "release_id": "sch110-senior_grad_progression_rate-county-v1-64679da2c6f4",
+          "period_start": "2021-08-01",
+          "period_end": "2022-07-31",
+          "dimensions": {
+            "ownership": "private"
+          }
+        },
+        {
+          "release_id": "sch111-senior_grad_progression_rate-county-v1-41fab4e1699a",
+          "period_start": "2022-08-01",
+          "period_end": "2023-07-31",
+          "dimensions": {
+            "ownership": "all"
+          }
+        },
+        {
+          "release_id": "sch111-senior_grad_progression_rate-county-v1-41fab4e1699a",
+          "period_start": "2022-08-01",
+          "period_end": "2023-07-31",
+          "dimensions": {
+            "ownership": "national"
+          }
+        },
+        {
+          "release_id": "sch111-senior_grad_progression_rate-county-v1-41fab4e1699a",
+          "period_start": "2022-08-01",
+          "period_end": "2023-07-31",
+          "dimensions": {
+            "ownership": "county_city"
+          }
+        },
+        {
+          "release_id": "sch111-senior_grad_progression_rate-county-v1-41fab4e1699a",
+          "period_start": "2022-08-01",
+          "period_end": "2023-07-31",
+          "dimensions": {
+            "ownership": "private"
+          }
+        },
+        {
+          "release_id": "sch112-senior_grad_progression_rate-county-v1-621e25aa12ce",
+          "period_start": "2023-08-01",
+          "period_end": "2024-07-31",
+          "dimensions": {
+            "ownership": "all"
+          }
+        },
+        {
+          "release_id": "sch112-senior_grad_progression_rate-county-v1-621e25aa12ce",
+          "period_start": "2023-08-01",
+          "period_end": "2024-07-31",
+          "dimensions": {
+            "ownership": "national"
+          }
+        },
+        {
+          "release_id": "sch112-senior_grad_progression_rate-county-v1-621e25aa12ce",
+          "period_start": "2023-08-01",
+          "period_end": "2024-07-31",
+          "dimensions": {
+            "ownership": "county_city"
+          }
+        },
+        {
+          "release_id": "sch112-senior_grad_progression_rate-county-v1-621e25aa12ce",
+          "period_start": "2023-08-01",
+          "period_end": "2024-07-31",
+          "dimensions": {
+            "ownership": "private"
+          }
+        },
+        {
+          "release_id": "sch113-senior_grad_progression_rate-county-v1-86939c03c256",
+          "period_start": "2024-08-01",
+          "period_end": "2025-07-31",
+          "dimensions": {
+            "ownership": "all"
+          }
+        },
+        {
+          "release_id": "sch113-senior_grad_progression_rate-county-v1-86939c03c256",
+          "period_start": "2024-08-01",
+          "period_end": "2025-07-31",
+          "dimensions": {
+            "ownership": "national"
+          }
+        },
+        {
+          "release_id": "sch113-senior_grad_progression_rate-county-v1-86939c03c256",
+          "period_start": "2024-08-01",
+          "period_end": "2025-07-31",
+          "dimensions": {
+            "ownership": "county_city"
+          }
+        },
+        {
+          "release_id": "sch113-senior_grad_progression_rate-county-v1-86939c03c256",
+          "period_start": "2024-08-01",
+          "period_end": "2025-07-31",
+          "dimensions": {
+            "ownership": "private"
+          }
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          80,
+          84,
+          88,
+          92
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "學校所在地別，不是畢業生戶籍。",
+          "占比不可跨縣市平均；分級依「全部」設定。",
+          "設立別有改隸斷點，預設看「全部」。",
+          "畢業生少於 100 人的縣市比率不穩。"
+        ],
+        "by_dimension": {
+          "county_city": {
+            "breaks": [
+              80,
+              84,
+              88,
+              92
+            ],
+            "direction": "ascending"
+          },
+          "national": {
+            "breaks": [
+              80,
+              84,
+              88,
+              92
+            ],
+            "direction": "ascending"
+          },
+          "private": {
+            "breaks": [
+              80,
+              84,
+              88,
+              92
+            ],
+            "direction": "ascending"
+          }
+        },
+        "dimension_notes": null
+      },
+      "status_labels": {
+        "missing": "無資料（來源沒有該縣市該設立別；不是 0）",
+        "suppressed": "遮蔽（畢業生少於 30 人）",
+        "not_applicable": "未涵蓋（沒有畢業生）"
+      },
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 1
+      },
+      "derived": true,
+      "location_semantics": "學校所在縣市",
+      "disclosure": "分母為應屆畢業生人數；畢業生少於 30 人遮蔽、30–99 人照算。比率不可跨縣市平均。學年為民國學年。",
+      "publisher": "教育部統計處",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://data.gov.tw/dataset/9628",
+      "source_download_url": "https://stats.moe.gov.tw/files/opendata/1_2_5.csv",
+      "source_title": "教育部統計處高級中等學校應屆畢業生升學情形（data.gov.tw 9628）"
+    },
+    {
+      "layer_key": "statsEducationCountySeniorNeither",
+      "enabled": true,
+      "family": "twSchools",
+      "label": "高中職應屆畢業生未升學未就業比率",
+      "value_transform": "times_100",
+      "source_unit": "比率（0–1）",
+      "group": "schoolGrad",
+      "group_label": "高中職應屆畢業生去向（縣市）",
+      "option_label": "未升學未就業比率",
+      "subgroup": "學校與升學（學年）",
+      "data_theme": "教育統計 Education Statistics",
+      "tab_theme": "人口與教育 Population & Education",
+      "tab_group": "學校與升學（學年）",
+      "visual_theme": "education",
+      "dataset_id": "school_statistics",
+      "indicator_id": "senior_grad_neither_rate",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "%",
+      "aggregation": "ratio",
+      "default_release_id": "sch113-senior_grad_neither_rate-county-v1-6c464257f3cb",
+      "dimensions": [
+        {
+          "key": "ownership",
+          "label": "設立別",
+          "default": "all",
+          "options": [
+            {
+              "value": "all",
+              "label": "全部"
+            },
+            {
+              "value": "national",
+              "label": "國立"
+            },
+            {
+              "value": "county_city",
+              "label": "縣市立"
+            },
+            {
+              "value": "private",
+              "label": "私立"
+            }
+          ]
+        }
+      ],
+      "release_options": [
+        {
+          "release_id": "sch103-senior_grad_neither_rate-county-v1-8ee577329304",
+          "period_start": "2014-08-01",
+          "period_end": "2015-07-31",
+          "dimensions": {
+            "ownership": "all"
+          }
+        },
+        {
+          "release_id": "sch103-senior_grad_neither_rate-county-v1-8ee577329304",
+          "period_start": "2014-08-01",
+          "period_end": "2015-07-31",
+          "dimensions": {
+            "ownership": "national"
+          }
+        },
+        {
+          "release_id": "sch103-senior_grad_neither_rate-county-v1-8ee577329304",
+          "period_start": "2014-08-01",
+          "period_end": "2015-07-31",
+          "dimensions": {
+            "ownership": "county_city"
+          }
+        },
+        {
+          "release_id": "sch103-senior_grad_neither_rate-county-v1-8ee577329304",
+          "period_start": "2014-08-01",
+          "period_end": "2015-07-31",
+          "dimensions": {
+            "ownership": "private"
+          }
+        },
+        {
+          "release_id": "sch104-senior_grad_neither_rate-county-v1-7de5bbf61b03",
+          "period_start": "2015-08-01",
+          "period_end": "2016-07-31",
+          "dimensions": {
+            "ownership": "all"
+          }
+        },
+        {
+          "release_id": "sch104-senior_grad_neither_rate-county-v1-7de5bbf61b03",
+          "period_start": "2015-08-01",
+          "period_end": "2016-07-31",
+          "dimensions": {
+            "ownership": "national"
+          }
+        },
+        {
+          "release_id": "sch104-senior_grad_neither_rate-county-v1-7de5bbf61b03",
+          "period_start": "2015-08-01",
+          "period_end": "2016-07-31",
+          "dimensions": {
+            "ownership": "county_city"
+          }
+        },
+        {
+          "release_id": "sch104-senior_grad_neither_rate-county-v1-7de5bbf61b03",
+          "period_start": "2015-08-01",
+          "period_end": "2016-07-31",
+          "dimensions": {
+            "ownership": "private"
+          }
+        },
+        {
+          "release_id": "sch105-senior_grad_neither_rate-county-v1-6c25a1e47ba3",
+          "period_start": "2016-08-01",
+          "period_end": "2017-07-31",
+          "dimensions": {
+            "ownership": "all"
+          }
+        },
+        {
+          "release_id": "sch105-senior_grad_neither_rate-county-v1-6c25a1e47ba3",
+          "period_start": "2016-08-01",
+          "period_end": "2017-07-31",
+          "dimensions": {
+            "ownership": "national"
+          }
+        },
+        {
+          "release_id": "sch105-senior_grad_neither_rate-county-v1-6c25a1e47ba3",
+          "period_start": "2016-08-01",
+          "period_end": "2017-07-31",
+          "dimensions": {
+            "ownership": "county_city"
+          }
+        },
+        {
+          "release_id": "sch105-senior_grad_neither_rate-county-v1-6c25a1e47ba3",
+          "period_start": "2016-08-01",
+          "period_end": "2017-07-31",
+          "dimensions": {
+            "ownership": "private"
+          }
+        },
+        {
+          "release_id": "sch106-senior_grad_neither_rate-county-v1-61b169864c93",
+          "period_start": "2017-08-01",
+          "period_end": "2018-07-31",
+          "dimensions": {
+            "ownership": "all"
+          }
+        },
+        {
+          "release_id": "sch106-senior_grad_neither_rate-county-v1-61b169864c93",
+          "period_start": "2017-08-01",
+          "period_end": "2018-07-31",
+          "dimensions": {
+            "ownership": "national"
+          }
+        },
+        {
+          "release_id": "sch106-senior_grad_neither_rate-county-v1-61b169864c93",
+          "period_start": "2017-08-01",
+          "period_end": "2018-07-31",
+          "dimensions": {
+            "ownership": "county_city"
+          }
+        },
+        {
+          "release_id": "sch106-senior_grad_neither_rate-county-v1-61b169864c93",
+          "period_start": "2017-08-01",
+          "period_end": "2018-07-31",
+          "dimensions": {
+            "ownership": "private"
+          }
+        },
+        {
+          "release_id": "sch107-senior_grad_neither_rate-county-v1-dffdec5a7fa6",
+          "period_start": "2018-08-01",
+          "period_end": "2019-07-31",
+          "dimensions": {
+            "ownership": "all"
+          }
+        },
+        {
+          "release_id": "sch107-senior_grad_neither_rate-county-v1-dffdec5a7fa6",
+          "period_start": "2018-08-01",
+          "period_end": "2019-07-31",
+          "dimensions": {
+            "ownership": "national"
+          }
+        },
+        {
+          "release_id": "sch107-senior_grad_neither_rate-county-v1-dffdec5a7fa6",
+          "period_start": "2018-08-01",
+          "period_end": "2019-07-31",
+          "dimensions": {
+            "ownership": "county_city"
+          }
+        },
+        {
+          "release_id": "sch107-senior_grad_neither_rate-county-v1-dffdec5a7fa6",
+          "period_start": "2018-08-01",
+          "period_end": "2019-07-31",
+          "dimensions": {
+            "ownership": "private"
+          }
+        },
+        {
+          "release_id": "sch108-senior_grad_neither_rate-county-v1-c5f6b822e3f5",
+          "period_start": "2019-08-01",
+          "period_end": "2020-07-31",
+          "dimensions": {
+            "ownership": "all"
+          }
+        },
+        {
+          "release_id": "sch108-senior_grad_neither_rate-county-v1-c5f6b822e3f5",
+          "period_start": "2019-08-01",
+          "period_end": "2020-07-31",
+          "dimensions": {
+            "ownership": "national"
+          }
+        },
+        {
+          "release_id": "sch108-senior_grad_neither_rate-county-v1-c5f6b822e3f5",
+          "period_start": "2019-08-01",
+          "period_end": "2020-07-31",
+          "dimensions": {
+            "ownership": "county_city"
+          }
+        },
+        {
+          "release_id": "sch108-senior_grad_neither_rate-county-v1-c5f6b822e3f5",
+          "period_start": "2019-08-01",
+          "period_end": "2020-07-31",
+          "dimensions": {
+            "ownership": "private"
+          }
+        },
+        {
+          "release_id": "sch109-senior_grad_neither_rate-county-v1-501ef5907026",
+          "period_start": "2020-08-01",
+          "period_end": "2021-07-31",
+          "dimensions": {
+            "ownership": "all"
+          }
+        },
+        {
+          "release_id": "sch109-senior_grad_neither_rate-county-v1-501ef5907026",
+          "period_start": "2020-08-01",
+          "period_end": "2021-07-31",
+          "dimensions": {
+            "ownership": "national"
+          }
+        },
+        {
+          "release_id": "sch109-senior_grad_neither_rate-county-v1-501ef5907026",
+          "period_start": "2020-08-01",
+          "period_end": "2021-07-31",
+          "dimensions": {
+            "ownership": "county_city"
+          }
+        },
+        {
+          "release_id": "sch109-senior_grad_neither_rate-county-v1-501ef5907026",
+          "period_start": "2020-08-01",
+          "period_end": "2021-07-31",
+          "dimensions": {
+            "ownership": "private"
+          }
+        },
+        {
+          "release_id": "sch110-senior_grad_neither_rate-county-v1-897bcc4c7a9f",
+          "period_start": "2021-08-01",
+          "period_end": "2022-07-31",
+          "dimensions": {
+            "ownership": "all"
+          }
+        },
+        {
+          "release_id": "sch110-senior_grad_neither_rate-county-v1-897bcc4c7a9f",
+          "period_start": "2021-08-01",
+          "period_end": "2022-07-31",
+          "dimensions": {
+            "ownership": "national"
+          }
+        },
+        {
+          "release_id": "sch110-senior_grad_neither_rate-county-v1-897bcc4c7a9f",
+          "period_start": "2021-08-01",
+          "period_end": "2022-07-31",
+          "dimensions": {
+            "ownership": "county_city"
+          }
+        },
+        {
+          "release_id": "sch110-senior_grad_neither_rate-county-v1-897bcc4c7a9f",
+          "period_start": "2021-08-01",
+          "period_end": "2022-07-31",
+          "dimensions": {
+            "ownership": "private"
+          }
+        },
+        {
+          "release_id": "sch111-senior_grad_neither_rate-county-v1-c9c72359c9e5",
+          "period_start": "2022-08-01",
+          "period_end": "2023-07-31",
+          "dimensions": {
+            "ownership": "all"
+          }
+        },
+        {
+          "release_id": "sch111-senior_grad_neither_rate-county-v1-c9c72359c9e5",
+          "period_start": "2022-08-01",
+          "period_end": "2023-07-31",
+          "dimensions": {
+            "ownership": "national"
+          }
+        },
+        {
+          "release_id": "sch111-senior_grad_neither_rate-county-v1-c9c72359c9e5",
+          "period_start": "2022-08-01",
+          "period_end": "2023-07-31",
+          "dimensions": {
+            "ownership": "county_city"
+          }
+        },
+        {
+          "release_id": "sch111-senior_grad_neither_rate-county-v1-c9c72359c9e5",
+          "period_start": "2022-08-01",
+          "period_end": "2023-07-31",
+          "dimensions": {
+            "ownership": "private"
+          }
+        },
+        {
+          "release_id": "sch112-senior_grad_neither_rate-county-v1-67f8febbcc8f",
+          "period_start": "2023-08-01",
+          "period_end": "2024-07-31",
+          "dimensions": {
+            "ownership": "all"
+          }
+        },
+        {
+          "release_id": "sch112-senior_grad_neither_rate-county-v1-67f8febbcc8f",
+          "period_start": "2023-08-01",
+          "period_end": "2024-07-31",
+          "dimensions": {
+            "ownership": "national"
+          }
+        },
+        {
+          "release_id": "sch112-senior_grad_neither_rate-county-v1-67f8febbcc8f",
+          "period_start": "2023-08-01",
+          "period_end": "2024-07-31",
+          "dimensions": {
+            "ownership": "county_city"
+          }
+        },
+        {
+          "release_id": "sch112-senior_grad_neither_rate-county-v1-67f8febbcc8f",
+          "period_start": "2023-08-01",
+          "period_end": "2024-07-31",
+          "dimensions": {
+            "ownership": "private"
+          }
+        },
+        {
+          "release_id": "sch113-senior_grad_neither_rate-county-v1-6c464257f3cb",
+          "period_start": "2024-08-01",
+          "period_end": "2025-07-31",
+          "dimensions": {
+            "ownership": "all"
+          }
+        },
+        {
+          "release_id": "sch113-senior_grad_neither_rate-county-v1-6c464257f3cb",
+          "period_start": "2024-08-01",
+          "period_end": "2025-07-31",
+          "dimensions": {
+            "ownership": "national"
+          }
+        },
+        {
+          "release_id": "sch113-senior_grad_neither_rate-county-v1-6c464257f3cb",
+          "period_start": "2024-08-01",
+          "period_end": "2025-07-31",
+          "dimensions": {
+            "ownership": "county_city"
+          }
+        },
+        {
+          "release_id": "sch113-senior_grad_neither_rate-county-v1-6c464257f3cb",
+          "period_start": "2024-08-01",
+          "period_end": "2025-07-31",
+          "dimensions": {
+            "ownership": "private"
+          }
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          3,
+          4,
+          4.5,
+          5
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": "最淺色含 0（該區為 0，不是無資料）。",
+        "display_note": null,
+        "notes": [
+          "學校所在地別，不是畢業生戶籍。",
+          "占比不可跨縣市平均；分級依「全部」設定。",
+          "設立別有改隸斷點，預設看「全部」。",
+          "畢業生少於 100 人的縣市比率不穩。"
+        ],
+        "by_dimension": {
+          "county_city": {
+            "breaks": [
+              3,
+              4,
+              4.5,
+              5
+            ],
+            "direction": "ascending"
+          },
+          "national": {
+            "breaks": [
+              3,
+              4,
+              4.5,
+              5
+            ],
+            "direction": "ascending"
+          },
+          "private": {
+            "breaks": [
+              3,
+              4,
+              4.5,
+              5
+            ],
+            "direction": "ascending"
+          }
+        },
+        "dimension_notes": null
+      },
+      "status_labels": {
+        "missing": "無資料（來源沒有該縣市該設立別；不是 0）",
+        "suppressed": "遮蔽（畢業生少於 30 人）",
+        "not_applicable": "未涵蓋（沒有畢業生）"
+      },
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 1
+      },
+      "derived": true,
+      "location_semantics": "學校所在縣市",
+      "disclosure": "含補習、服役、受訓、待業等七類，不是失業率。升學、就業與未升學未就業相加不等於畢業生人數（來源未歸類約 0.4–0.7%）。學年為民國學年。",
+      "publisher": "教育部統計處",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://data.gov.tw/dataset/9630",
+      "source_download_url": "https://stats.moe.gov.tw/files/opendata/1_2_7.csv",
+      "source_title": "教育部統計處高級中等學校應屆畢業生未升學未就業情形（data.gov.tw 9630）"
+    }
+  ],
+  "catalog_generated_from": "twSchoolsStatisticsRecipes.json",
+  "catalog_generator": "src/data/statisticsRecipeCatalog.ts via scripts/statistics/build_statistics_recipe_catalogs.ts"
+}

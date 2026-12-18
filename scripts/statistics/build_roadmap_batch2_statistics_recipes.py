@@ -825,6 +825,65 @@ TW_TRAFFIC_LAYERS = [tr_layer(item, measure) for item, measure in [
     *[(i, m) for i in TR_ITEMS if i.startswith("cat_") for m in ("count", "share")],
 ]]
 
+# ── 學校與升學（twSchools）、終身學習（twLifelong1）（2026-12-19；analytics tw-stats-schools／tw-lifelong-learning；先用 stage_tw_schools_lifelong_handoff.py 整理）──
+SC_DATA = "教育統計 Education Statistics"
+SC_TAB_GROUP = "學校與升學（學年）"
+LL_TAB_GROUP = "終身學習與補習班"
+SC_OWNERSHIP = {"ownership": {"all": "全部", "national": "國立", "county_city": "縣市立", "private": "私立"}}
+SC_BASE_NOTE = "學年為民國學年：114 學年＝2025 學年。"
+SC_GRAD_NOTES = ["學校所在地別，不是畢業生戶籍。", "占比不可跨縣市平均；分級依「全部」設定。", "設立別有改隸斷點，預設看「全部」。", "畢業生少於 100 人的縣市比率不穩。"]
+SC_GRAD_STATUS = {"missing": "無資料（來源沒有該縣市該設立別；不是 0）", "suppressed": "遮蔽（畢業生少於 30 人）", "not_applicable": "未涵蓋（沒有畢業生）"}
+LL_CC_NOTES = ["人次不是人數：同一人修幾門課就算幾次。", "全年＝春季班＋秋季班；缺一期的縣市無資料。", "春季班只與各年春季班比；2026 只有春季。", "每千人＝人次÷同年 18 歲以上人口。"]
+LL_CC_STATUS = {"missing": "無資料（來源缺該縣市該期；不是 0）", "not_applicable": "未涵蓋（連江縣）"}
+LL_CC_SOURCE = "教育部終身教育司社區大學學員年度統計（data.gov.tw 15949）；分母：內政部戶政司 RIS 單一年齡人口（授權待確認）"
+LL_CRAM_SOURCE = "教育部終身教育司全國立案短期補習班基本資料（data.gov.tw 16461）；分母：內政部戶政司 RIS 單一年齡人口（授權待確認）"
+
+
+def sc_layer(key, group, group_label, option, label, level, digits, notes, status, source_title, disclosure, **extra):
+    return dict(key=key, from_handoff=True, group=group, group_label=group_label, option_label=option, label=label, subgroup=SC_TAB_GROUP, tab_group=SC_TAB_GROUP,
+                visual="education", theme_dir="education", digits=digits, notes=notes, status=status, disclosure=disclosure, source_title=source_title,
+                location_semantics={"county": "學校所在縣市", "township": "學校所在鄉鎮市區"}[level], **extra)
+
+
+def sc_grad(key, option, label, source_title, disclosure):
+    return sc_layer(key, "schoolGrad", "高中職應屆畢業生去向（縣市）", option, label, "county", 1, SC_GRAD_NOTES, SC_GRAD_STATUS, source_title, disclosure,
+                    unit="%", value_transform="times_100", defaults={"ownership": "all"}, dim_values=list(SC_OWNERSHIP["ownership"]), value_labels=SC_OWNERSHIP, dim_labels={"ownership": "設立別"})
+
+
+TW_SCHOOLS_LAYERS = [
+    sc_layer("statsEducationTownshipElementaryStudents", "schoolElementary", "國小學生數（鄉鎮）", "國小學生數", "國小學生數", "township", 0,
+             [SC_BASE_NOTE, "學校所在地，不是學生住處。", "該學年沒有國小的鄉鎮顯示未涵蓋，不是 0 人。", "舊學年少數已消失學校無法判定鄉鎮，未計入。"],
+             {"not_applicable": "未涵蓋（該學年該鄉鎮沒有國小；不是 0 人）"},
+             "教育部統計處國民小學校別資料（data.gov.tw 6240）", "教育部統計處校別資料；學年為民國學年（114 學年＝2025 學年）。該學年該鄉鎮沒有國小者顯示未涵蓋，不是 0 人。"),
+    sc_grad("statsEducationCountySeniorProgression", "升學率", "高中職應屆畢業生升學率", "教育部統計處高級中等學校應屆畢業生升學情形（data.gov.tw 9628）",
+            "分母為應屆畢業生人數；畢業生少於 30 人遮蔽、30–99 人照算。比率不可跨縣市平均。學年為民國學年。"),
+    sc_grad("statsEducationCountySeniorNeither", "未升學未就業比率", "高中職應屆畢業生未升學未就業比率", "教育部統計處高級中等學校應屆畢業生未升學未就業情形（data.gov.tw 9630）",
+            "含補習、服役、受訓、待業等七類，不是失業率。升學、就業與未升學未就業相加不等於畢業生人數（來源未歸類約 0.4–0.7%）。學年為民國學年。"),
+]
+
+
+def ll_layer(key, group, group_label, option, label, level, digits, notes, status, source_title, disclosure):
+    return dict(key=key, from_handoff=True, group=group, group_label=group_label, option_label=option, label=label, subgroup=LL_TAB_GROUP, tab_group=LL_TAB_GROUP,
+                visual="education", theme_dir="education", digits=digits, notes=notes, status=status, disclosure=disclosure, source_title=source_title,
+                location_semantics={"county": "社區大學所在縣市", "township": "補習班立案地址所在鄉鎮市區"}[level])
+
+
+def ll_cc(period, measure, option, label, digits):
+    suffix = {("annual", "total"): "AnnualTotal", ("annual", "per1000"): "AnnualPer1000", ("spring", "total"): "SpringTotal", ("spring", "per1000"): "SpringPer1000"}[(period, measure)]
+    return ll_layer(f"statsCommunityCollegeEnrol{suffix}County", "communityCollege", "社區大學修課人次（縣市）", option, label, "county", digits, LL_CC_NOTES, LL_CC_STATUS, LL_CC_SOURCE,
+                    "人次不是人數；每千人以同年 18 歲以上人口為分母（授權待確認）；連江縣來源未涵蓋。")
+
+
+TW_LIFELONG1_LAYERS = [
+    ll_cc("annual", "total", "全年・修課人次", "社區大學全年修課人次", 0), ll_cc("annual", "per1000", "全年・每千人人次", "社區大學全年每千人修課人次", 1),
+    ll_cc("spring", "total", "春季班・修課人次", "社區大學春季班修課人次", 0), ll_cc("spring", "per1000", "春季班・每千人人次", "社區大學春季班每千人修課人次", 1),
+    ll_layer("statsCramSchoolCountTownship", "cramSchool", "補習班（鄉鎮）", "家數", "補習班家數", "township", 0,
+             ["只算立案短期補習班，不含規模。", "沒有補習班的鄉鎮是 0 家，不是缺值。", "名冊 2026-08-07 的快照。"], {}, LL_CRAM_SOURCE, "立案短期補習班名冊快照（2026-08-07），不含規模；0 家是真零。"),
+    ll_layer("statsCramSchoolPer1000Township", "cramSchool", "補習班（鄉鎮）", "每千名學齡人口家數", "補習班每千名 5～17 歲人口家數", "township", 2,
+             ["每千人＝家數÷5～17 歲戶籍人口×1000。", "5～17 歲不足 300 人的鄉鎮不顯示比率。", "名冊 2026-08-07、人口 2026-08，差 24 天。"], {"suppressed": "人口不足 300 人，不顯示比率"}, LL_CRAM_SOURCE,
+             "家數÷5～17 歲戶籍人口；人口不足 300 人遮蔽，授權待確認。"),
+]
+
 FAMILIES: dict[str, dict] = {
     "financeAccess": {
         "file": "financeAccessStatisticsRecipes",
@@ -917,6 +976,24 @@ FAMILIES: dict[str, dict] = {
         "tab_theme": TR_TAB,
         "observation_policy": {"observed_zero": "status observed and value 0", "missing": "value null; the source writes a dash (new-definition speeding and dangerous driving, some legacy years); no zero fill", "not_applicable": "not used", "suppressed": "not used"},
         "layers": TW_TRAFFIC_LAYERS,
+    },
+    "twSchools": {
+        "file": "twSchoolsStatisticsRecipes",
+        "handoff": "docs/handoff/tw-schools-layers.json",
+        "theme_dir": "education",
+        "data_theme": SC_DATA,
+        "tab_theme": ED_TAB,
+        "observation_policy": {"observed_zero": "status observed and value 0", "missing": "value null; the source has no row for the county and ownership; no zero fill", "not_applicable": "township with no elementary school in the school year, or county with no graduates (not zero)", "suppressed": "graduates below 30"},
+        "layers": TW_SCHOOLS_LAYERS,
+    },
+    "twLifelong1": {
+        "file": "twLifelongStatisticsRecipes",
+        "handoff": "docs/handoff/tw-lifelong-layers.json",
+        "theme_dir": "education",
+        "data_theme": SC_DATA,
+        "tab_theme": ED_TAB,
+        "observation_policy": {"observed_zero": "status observed and value 0 (a township with no registered cram school)", "missing": "value null; no period row for the county; no zero fill", "not_applicable": "Lienchiang is not covered by the community college source", "suppressed": "5-17 population below 300"},
+        "layers": TW_LIFELONG1_LAYERS,
     },
     "twElec": {
         "file": "twElecStatisticsRecipes",
