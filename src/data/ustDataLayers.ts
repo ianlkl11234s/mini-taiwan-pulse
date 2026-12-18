@@ -11,6 +11,7 @@ import type { UstAreaKey, UstDataKey } from "./ustDataKeys";
 import type { LayerSourceInfo } from "./layerSourceInfo";
 import type { PhPart } from "./intlLayerShared";
 import { PH_CAT_OTHER_ID } from "./intlLayerShared";
+import { l3Option } from "./intlLayerShared";
 
 // 規格小工具（B1 P5b 後印尼的同名工具搬進 src/countries/id/，中央模組不能 import 國家包，所以這裡自備）
 const l3 = (zh: string, en: string, ja: string): L3 => ({ zh, en, ja });
@@ -23,7 +24,7 @@ const cat = (id: string, values: readonly string[], color: string, zh: string, e
 const point = (id: string, sourceLayer: string, minzoom: number, c: PhCatGetter, extra: Partial<PhPart> = {}): PhPart => ({ id, sourceLayer, geom: "point", minzoom, cat: c, ...extra });
 /** 類別多選選項（zh 標籤；layerParamsSpec 用）。 */
 export const ustCatOptions = (spec: PhLayerSpec<string>): { value: string; label: string }[] =>
-  [...spec.cats.map((c) => ({ value: c.id, label: c.label.zh })), ...(spec.otherLabel ? [{ value: PH_CAT_OTHER_ID, label: spec.otherLabel.zh }] : [])];
+  [...spec.cats.map((c) => l3Option(c.id, c.label)), ...(spec.otherLabel ? [l3Option(PH_CAT_OTHER_ID, spec.otherLabel)] : [])];
 
 export type { L3 } from "./intlLayerShared";
 export { pickL3, phText } from "./intlLayerShared";

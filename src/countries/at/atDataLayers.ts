@@ -6,7 +6,7 @@
  * 資料、處理、授權原句見 taipei-gis-analytics `docs/topic-research/austria_opendata/waves/PLAN.md` 與各 `_manifest.json`。
  * 類別色取共用類別色盤 C-5（`MAP_CATEGORICAL`），中性灰＝其他、未知。地名照來源語言（德文），欄位與類別標籤放中英日。
  */
-import { PH_CAT_OTHER_ID, lineWidthByCatValues } from "../../data/intlLayerShared";
+import { l3Option, PH_CAT_OTHER_ID, lineWidthByCatValues } from "../../data/intlLayerShared";
 import type { L3, PhCat, PhCatGetter, PhField, PhLayerSpec, PhNote, PhPart } from "../../data/intlLayerShared";
 import type { AtDataKey } from "./keys";
 import type { LayerSourceInfo } from "../../data/layerSourceInfo";
@@ -1225,7 +1225,7 @@ export const AT_DATA_SPECS: readonly AtLayerSpec[] = [
 ];
 /** 類別多選選項（zh 標籤；layerParamsSpec 用）。 */
 export const atCatOptions = (spec: PhLayerSpec<string>): { value: string; label: string }[] =>
-  [...spec.cats.map((c) => ({ value: c.id, label: c.label.zh })), ...(spec.otherLabel ? [{ value: PH_CAT_OTHER_ID, label: spec.otherLabel.zh }] : [])];
+  [...spec.cats.map((c) => l3Option(c.id, c.label)), ...(spec.otherLabel ? [l3Option(PH_CAT_OTHER_ID, spec.otherLabel)] : [])];
 export const AT_SPEC_BY_KEY: Readonly<Record<AtDataKey, AtLayerSpec>> = Object.fromEntries(AT_DATA_SPECS.map((s) => [s.key, s])) as Record<AtDataKey, AtLayerSpec>;
 
 // ═════════════════════════ 圖層來源表（「說明・來源」） ═════════════════════════
