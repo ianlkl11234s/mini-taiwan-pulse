@@ -72,6 +72,8 @@ export interface AtlasRecipe {
   /** 選填：Statistics 分頁要併入既有小群組時的群組標題（缺省用 subgroup）；Layers 完整目錄不看此欄。 */
   tab_group?: string;
   visual_theme: string;
+  /** 來源值是 0–1 比率、圖例與 popup 用 %：載入時 ×100（unit 寫 %、breaks 也用 %）。 */
+  value_transform?: "times_100";
   dataset_id: string;
   indicator_id: string;
   level: StatisticsLevel;
