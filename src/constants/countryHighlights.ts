@@ -37,6 +37,8 @@ export const COUNTRY_HIGHLIGHTS: Readonly<Partial<Record<CountryCode, readonly C
   // 高地村全國可見；淹水：layerCoverage 中部平原框中心、z6；
   // 作物 z6 起：th_crops 檔頭 center（南部 99.47, 7.69）畫面上只有 36 個面，改用實測 5.1 萬個面的東北部（2026-12-01）
   TH: [{ key: "thHighlandVillages" }, { key: "thFloodHistory", camera: at(101.15, 13.7, 6.5) }, { key: "thCrops", camera: at(101.5, 15.5, 6.5) }],
+  // 馬來西亞（2026-12-18）：三層都是全國範圍，縮小就看得到（人口格網、紅樹林、礦區）
+  MY: [{ key: "myPopulationGhs" }, { key: "myMangrovesGmw" }, { key: "myMiningMaus" }],
   // IKN：layerCoverage ikn 框中心、z5；雅加達下陷：jakarta 框中心、z8
   ID: [{ key: "idIkn", camera: at(116.9, -0.875, 5.5) }, { key: "idSubsidence", camera: at(106.825, -6.25, 8.5) }, { key: "idFaults" }],
   // 快黏土、山屋：檔頭 center、z6 起
