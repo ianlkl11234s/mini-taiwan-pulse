@@ -375,7 +375,7 @@ async function resolveStatisticsRecipe(recipe: StatisticsRecipe, signal?: AbortS
       if (!option) throw new Error('統計尚無已公開且通過交付白名單的期別');
       release = releases.find(item => item.release_id === option.releaseId);
       effectiveRecipe = { ...recipe, releaseId: option.releaseId, dimensions: option.dimensions, allowReleaseFallback: false };
-    } else release = recipe.releaseId ? releases.find(r => r.release_id === recipe.releaseId) : releases[0];
+    } else release = recipe.releaseId ? releases.find(r => r.release_id === recipe.releaseId) : compatibleReleases()[0]?.release; // 無 releaseId 取最新期別（增量發布後清單順序不保證新到舊）
     if (!agri && !social && !labor && !environment && !demographics && !addiction && !landslide && !atlas && !recipe.releaseId && recipe.releaseFallback) {
       const requested = recipe.dimensions ?? {};
       const matched = compatibleReleases().find(candidate => Object.entries(requested).every(([key, value]) => candidate.dimensions[key] === value));
