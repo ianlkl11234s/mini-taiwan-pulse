@@ -10,7 +10,7 @@ fi
 BUCKET=$(grep '^S3_BUCKET=' .env | cut -d'=' -f2 || echo "migu-gis-data-collector")
 PREFIX="deploy-assets"
 
-# 靜態資料 Cache-Control 政策（與 nginx.conf 的 `map $uri $static_cache_control` 同一套規則）：
+# 靜態資料 Cache-Control 政策（與 worker.js 的 ccMap（原 nginx.conf `map $uri $static_cache_control`）同一套規則）：
 #   可變指標（*manifest*.json、*_current.*）   → 300s + must-revalidate
 #   檔名含 _YYYYMMDD 或 .<hex8+>.<ext> 雜湊     → 一年 immutable
 #   其他未版本化資料                            → 1 天
@@ -472,7 +472,7 @@ done
 #      正是因為沒有這個 metadata）。
 #   2. 前端 `src/embed/replayLayers.ts` 的 `fetchMaybeGzipJson()` 用 magic byte(0x1f 0x8b)
 #      判斷、兩種都吃得下 → 不設才能讓 dev（vite 直接送檔）與 prod 行為**完全一致**。
-#   3. nginx 端 `.gz` 的 MIME 不在 `gzip_types` 內 → 不會被二次壓縮（見 nginx.conf 同段註解）。
+#   3. nginx 端 `.gz` 的 MIME 不在 `gzip_types` 內 → 不會被二次壓縮（歷史：原 nginx.conf 同段註解）。
 #   結論：當成不透明二進位原樣上傳，解壓責任單一地留在前端。
 # 附記：AWS CLI 會依副檔名猜 metadata，把 `.gz` 當成 encoding suffix 剝掉後給
 #   `Content-Type: application/json`（但**不會**設 Content-Encoding，已 head-object 確認）。
@@ -486,7 +486,7 @@ if [ -d public/embed-snapshots ]; then
 fi
 
 # EM-16 嵌入用鐵路幾何 bundle：整夾鏡像 deploy-assets/embed-rail/
-# 夾內兩種檔（見 nginx.conf `location /embed-rail/`）：
+# 夾內兩種檔（Worker 的 embed-rail 路由；原 nginx.conf `location /embed-rail/`）：
 #   rail_slim.<hash>.json.gz  幾何本體 367KB，**檔名帶內容雜湊** → nginx 給 1y immutable
 #   rail-manifest.json        指標檔，前端先讀它才知道 bundle 檔名 → nginx 給 max-age=60
 # 整夾 sync 對雜湊檔名**零改動即可運作**：新 hash = 新 key，直接新增上去。

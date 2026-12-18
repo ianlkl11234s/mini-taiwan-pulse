@@ -62,7 +62,7 @@ for file in "${FILES[@]}"; do
     *.geojson) content_type="application/geo+json" ;;
     *) echo "ERROR: unsupported asset type: $name" >&2; exit 1 ;;
   esac
-  # 與 nginx.conf / upload-deploy-assets.sh 同一政策：*_current.* 是可變指標，其餘帶日期檔名才 immutable。
+  # 與 worker.js（ccMap）/ upload-deploy-assets.sh 同一政策：*_current.* 是可變指標，其餘帶日期檔名才 immutable。
   case "$name" in
     *_current.*) cache_control="public,max-age=300,must-revalidate" ;;
     *) cache_control="public,max-age=31536000,immutable" ;;

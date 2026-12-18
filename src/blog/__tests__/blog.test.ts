@@ -143,35 +143,6 @@ describe("文章頁", () => {
   });
 });
 
-describe("nginx /blog", () => {
-  const nginx = read("nginx.conf");
-  const start = nginx.indexOf("location ^~ /blog/ {");
-  const block = nginx.slice(start, nginx.indexOf("\n    }", start));
-
-  it("在 SPA fallback 之前，缺頁回 404、無斜線 301", () => {
-    expect(start).toBeGreaterThan(0);
-    expect(start).toBeLessThan(nginx.indexOf("    location / {"));
-    expect(block).toContain("try_files $uri $uri/ =404;");
-    expect(block).toContain('rewrite "^(/blog(?:/[a-z0-9-]+){1,2})$" $1/ permanent;');
-    expect(nginx).toContain("location = /blog { absolute_redirect off; return 301 /blog/; }");
-    expect(block).toContain("absolute_redirect off;");
-  });
-
-  it("v2.13.0 已發布的 /blog/rail/… 舊網址 301 到新網址（在通用斜線規則之前）", () => {
-    const old = block.indexOf('rewrite "^/blog/rail/([a-z0-9-]+)(/.*)?$" /blog/$1$2 permanent;');
-    expect(block).toContain('rewrite "^/blog/rail/?$" /blog/layers/ permanent;');
-    expect(old).toBeGreaterThan(0);
-    expect(old).toBeLessThan(block.indexOf('rewrite "^(/blog(?:/[a-z0-9-]+){1,2})$"'));
-  });
-
-  it("重寫安全標頭：一條 Cache-Control、CSP script-src 只開 self", () => {
-    expect(block.match(/add_header Cache-Control/g)?.length).toBe(1);
-    expect(block).toContain("X-Content-Type-Options");
-    expect(block).toContain("Strict-Transport-Security");
-    expect(block).toMatch(/Content-Security-Policy "[^"]*script-src 'self';/);
-  });
-});
-
 describe("封面與圖片", () => {
   const base = (extra: string) => toPost(`---\nslug: one\ntopic: layers\ntitle: t\ndescription: d\ndate: 2026-01-01\n${extra}---\n內文\n`);
 

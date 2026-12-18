@@ -67,7 +67,7 @@ changes ──┬─ quick（lint → 樣式盤點 → coral → worker → 監�
 ## 6. 測試要測行為，不要掃原始碼
 
 - **本專案的決定**（development-rules §6「自訂 ESLint 規則」）：「讀原始碼再用 regex 比對」的禁用型檢查，一律寫成 ESLint 規則，不再新增這類測試。這是專案自己的取捨，不是業界共識；可參考 Google Testing Blog 對 change-detector test 的批評。
-- 2026-11-08 盤點到約 19 個測試檔還有讀 `src/` 原始碼的斷言，分類與後續處理記在 BACKLOG（CI-2）。其中讀 JSON、nginx.conf、tokens.css、產出物的屬於資料契約，不在此列。
+- 2026-11-08 盤點到約 19 個測試檔還有讀 `src/` 原始碼的斷言，分類與後續處理記在 BACKLOG（CI-2）。其中讀 JSON、worker.js、tokens.css、產出物的屬於資料契約，不在此列。
 
 ## 6a. public/ 資料檔與測試（CI-4）
 
