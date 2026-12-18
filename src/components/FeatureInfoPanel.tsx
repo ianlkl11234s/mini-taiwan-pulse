@@ -21,6 +21,8 @@ import { AT_DATA_KEYS } from "../countries/at/keys";
 import { FI_DATA_KEYS } from "../countries/fi/keys";
 import { DK_DATA_KEYS } from "../countries/dk/keys";
 import { MT_DATA_KEYS } from "../countries/mt/keys";
+import { SG_DATA_KEYS } from "../countries/sg/keys";
+import { KH_DATA_KEYS } from "../countries/kh/keys";
 import { TL_DATA_KEYS } from "../countries/tl/keys";
 import { FR_DATA_KEYS } from "../countries/fr/keys";
 import { CA_WAVE_KEYS } from "../countries/ca/keys";
@@ -67,6 +69,8 @@ const FOOTER_SELF_MANAGED_LAYER_TYPES = new Set<string>([
   ...FI_DATA_KEYS,
   ...DK_DATA_KEYS,
   ...MT_DATA_KEYS,
+  ...SG_DATA_KEYS,
+  ...KH_DATA_KEYS,
   ...TL_DATA_KEYS,
   ...FR_DATA_KEYS,
   "usAdminBoundaries",

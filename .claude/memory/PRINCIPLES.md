@@ -346,7 +346,7 @@ R8 面板統一（#509／#511／#513／#514）後，桌機四個入口（台灣�
 - 每個邏輯單位一個 commit
 - 要 commit 前 stage 特定檔案（`git add src/x.ts`），**不要** `git add -A` 或 `.`
 - Memory 系統 commit 用 `memory:` prefix，一檔一 commit。使用者 Confirm 後，先記錄原 cached path set，再以 exact-path `git add <path>` 與 `git commit --only ... -- <exact-path>` 提交；若同一 target memory file 混有平行 session hunks，path scope 無法隔離，必須停止並請使用者協調，不得整檔代 commit
-- 不自動 push，push 由用戶決定
+- 一般工作不自動 push，push 由用戶決定。**例外（2026-12-18 站主取代舊規則）**：使用者說「收尾」即授權 push 本 session 的 memory 分支、開 PR、用 pr-land 合併；原因是站主希望收尾後 session 完整結束、不留要記得做的事。說「現在立刻停止」「先不要推」時回到只做本機 commit（正本 wrap-up skill §0、§Push 與合併邊界）
 
 ## 記憶系統原則
 
