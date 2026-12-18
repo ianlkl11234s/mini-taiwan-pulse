@@ -127,13 +127,30 @@ export function SpeedCameraPanel({ props }: PanelProps) {
 export function SpeedZoneSegmentPanel({ props }: PanelProps) {
   const i18n = useLocale();
   const { t } = i18n;
+  // 欄位契約：舊檔（新北 25 條）limit_kph 是字串「40公里」；新檔 limit_kph 為數字或 null、新北原文在 limit_text。缺欄位一律不顯示，不補 0。
+  const isPoint = props.shape === "point";
+  const rawLimit = props.limit_kph;
+  const numericLimit = typeof rawLimit === "number" ? rawLimit : Number(rawLimit);
+  const limit = String(props.limit_text ?? "") || (typeof rawLimit === "number" && Number.isFinite(numericLimit) ? `${numericLimit} km/h` : String(rawLimit ?? ""));
+  const county = String(props.county ?? props.city ?? "");
+  const vintage = String(props.version_note ?? "");
+  const basis = String(props.geometry_basis ?? "");
+  const hasShape = props.shape === "line" || isPoint;
   return (
     <>
-      <Header color="#b91c1c" name={t("popup.policeJustice.speedZoneTitle")} />
+      <Header color="#b91c1c" name={isPoint ? t("popup.policeJustice.speedZonePointTitle") : t("popup.policeJustice.speedZoneTitle")} />
       <Row field="location" value={String(props.location ?? "")} />
-      <Row label={t("popup.policeJustice.speedLimit")} value={String(props.limit_kph ?? "")} />
+      <Row label={t("popup.policeJustice.speedLimit")} value={limit === "null" ? "" : limit} />
       <Row label={t("popup.policeJustice.enforcementItem")} value={String(props.enforcement_item ?? "")} />
-      <Row field="county" value={placeName(String(props.city ?? ""), i18n)} />
+      <Row field="county" value={`${placeName(county, i18n)} ${String(props.district ?? "")}`.trim()} />
+      <Row label={t("popup.policeJustice.speedZoneVintage")} value={county === "桃園市" ? vintage : ""} />
+      {hasShape && <Note>{isPoint ? t("popup.policeJustice.speedZonePointNote") : t("popup.policeJustice.speedZoneLineNote")}</Note>}
+      {!isPoint && basis && (
+        <details style={{ marginTop: 4 }}>
+          <summary style={{ fontSize: FONT_SIZE.xs, cursor: "pointer" }}>{t("popup.policeJustice.speedZoneBasis")}</summary>
+          <Note>{basis}</Note>
+        </details>
+      )}
     </>
   );
 }

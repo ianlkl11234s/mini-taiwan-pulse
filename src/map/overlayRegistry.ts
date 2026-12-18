@@ -9471,11 +9471,13 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
   },
   {
     id: "speedZoneSegment",
-    sourceUrl: "./police_justice/speed_zone_segments/speed_zone_segments_20260626.geojson",
+    sourceUrl: "./police_justice/tw_section_speed_segments/tw_section_speed_segments_20261218.geojson",
     sourceId: "speed-zone-segment",
     rebuildOnParamChange: ["speedZoneSegmentOpacity", "speedZoneSegmentWidth"],
+    // 2026-12-19：同一檔含線（推算路段）與點（來源只給設備位置）。circle 會在線的每個頂點畫圓，故兩個子圖層都用 geometry-type 限定。
     layers: [{
       suffix: "line", type: "line",
+      filter: () => ["==", ["geometry-type"], "LineString"],
       paint: (_isDark, p) => {
         const w = p?.speedZoneSegmentWidth ?? 1;
         const op = p?.speedZoneSegmentOpacity ?? 0.85;
@@ -9483,6 +9485,19 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
           "line-color": "#b91c1c",
           "line-width": ["interpolate", ["linear"], ["zoom"], 8, 1.5 * w, 14, 4 * w] as unknown as number,
           "line-opacity": op,
+        };
+      },
+    }, {
+      suffix: "circle", type: "circle",
+      filter: () => ["==", ["geometry-type"], "Point"],
+      paint: (_isDark, p) => {
+        const w = p?.speedZoneSegmentWidth ?? 1;
+        const op = p?.speedZoneSegmentOpacity ?? 0.85;
+        return {
+          "circle-color": "#b91c1c",
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 2.5 * w, 14, 6 * w] as unknown as number,
+          "circle-stroke-color": "#fff", "circle-stroke-width": 1,
+          "circle-opacity": op,
         };
       },
     }],

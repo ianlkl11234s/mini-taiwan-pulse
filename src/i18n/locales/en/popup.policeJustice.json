@@ -123,5 +123,10 @@
   "popup.policeJustice.techEnfLocMilepost": "Section start (milepost interpolation), not the camera position",
   "popup.policeJustice.techEnfNearFixed": "A fixed speed camera is within 30 m",
   "popup.policeJustice.techEnfMerged": "{n} source records merged at this site",
-  "popup.policeJustice.techEnfNote": "\"Not stated\" does not mean no enforcement; Lienchiang is not covered"
+  "popup.policeJustice.techEnfNote": "\"Not stated\" does not mean no enforcement; Lienchiang is not covered",
+  "popup.policeJustice.speedZonePointNote": "The source gives only the equipment location; see the location text for the section extent",
+  "popup.policeJustice.speedZoneLineNote": "Line traced from provincial-road mileposts (or along roads), not an official alignment",
+  "popup.policeJustice.speedZoneBasis": "Tracing basis",
+  "popup.policeJustice.speedZoneVintage": "List year",
+  "popup.policeJustice.speedZonePointTitle": "Section speed equipment location"
 }

@@ -80,7 +80,7 @@
   "legend.civic.pjPoliceStation": "警察機関",
   "legend.civic.pjWomenChildWarning": "女性・児童の警戒地点",
   "legend.civic.pjSpeedCamera": "速度取締カメラ",
-  "legend.civic.pjSpeedZoneSegment": "区間速度取締区間",
+  "legend.civic.pjSpeedZoneSegment": "区間速度取締区間（推定）",
   "legend.civic.pjCourt": "裁判所",
   "legend.civic.pjProsecutorsOffice": "検察署",
   "legend.civic.pjCorrectionalFacility": "矯正施設",
@@ -272,5 +272,10 @@
   "legend.civic.techEnfNoteUnspecified": "「記載なし」は一覧に書かれていないだけで、取締がないという意味ではありません。",
   "legend.civic.techEnfNoteLocation": "一部の位置は交差点名から推定（約 ±50～100 m）。同一地点の複数件は 1 点に統合。",
   "legend.civic.techEnfNoteTaoyuan": "桃園の区間速度は 2024 年下期の一覧で、点は区間起点（里程標から補間）でカメラ位置ではありません。",
-  "legend.civic.techEnfNoteMissing": "連江県は公開一覧が見つからず未収録（0 か所ではない）。座標が得られない 15 か所は未表示。"
+  "legend.civic.techEnfNoteMissing": "連江県は公開一覧が見つからず未収録（0 か所ではない）。座標が得られない 15 か所は未表示。",
+  "legend.civic.pjSpeedZoneSegmentPoint": "区間速度取締の設備位置（起終点なし）",
+  "legend.civic.pjSpeedZoneCoverage": "15県市を収録、新北は描き直し版",
+  "legend.civic.pjSpeedZoneNoteLine": "線は省道の里程標または道路沿いに推定したもので、公式の線形ではありません。",
+  "legend.civic.pjSpeedZoneNotePoint": "点は出典が示す設備位置のみで、区間の範囲は地点の原文を参照してください。",
+  "legend.civic.pjSpeedZoneNoteTaoyuan": "桃園は 2024 年下期の一覧で現況未確認。掲載がなくても区間取締がないとは限りません。"
 }

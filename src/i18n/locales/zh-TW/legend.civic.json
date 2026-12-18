@@ -80,7 +80,7 @@
   "legend.civic.pjPoliceStation": "警察機關",
   "legend.civic.pjWomenChildWarning": "婦幼警示點",
   "legend.civic.pjSpeedCamera": "測速照相",
-  "legend.civic.pjSpeedZoneSegment": "區間測速路段",
+  "legend.civic.pjSpeedZoneSegment": "區間測速路段（推算）",
   "legend.civic.pjCourt": "法院",
   "legend.civic.pjProsecutorsOffice": "檢察署",
   "legend.civic.pjCorrectionalFacility": "矯正機關",
@@ -272,5 +272,10 @@
   "legend.civic.techEnfNoteUnspecified": "「來源未載」是清單沒寫取締項目或設備類型，不代表沒有執法。",
   "legend.civic.techEnfNoteLocation": "部分位置由路口名稱推定，約 ±50～100 m；同址多筆合併成一點。",
   "legend.civic.techEnfNoteTaoyuan": "桃園區間測速是 2024 下半年清單，點為路段起點（里程牌內插），不是相機位置。",
-  "legend.civic.techEnfNoteMissing": "連江縣未找到公開清單（未涵蓋，不是 0 處）；另有 15 處無法取得座標未上圖。"
+  "legend.civic.techEnfNoteMissing": "連江縣未找到公開清單（未涵蓋，不是 0 處）；另有 15 處無法取得座標未上圖。",
+  "legend.civic.pjSpeedZoneSegmentPoint": "區間測速設備位置（來源未附起訖）",
+  "legend.civic.pjSpeedZoneCoverage": "涵蓋 15 縣市；新北為重畫版",
+  "legend.civic.pjSpeedZoneNoteLine": "線依省道里程牌或沿道路推算，不是官方公布線形。",
+  "legend.civic.pjSpeedZoneNotePoint": "點只是來源提供的設備位置，路段範圍以地點原文為準。",
+  "legend.civic.pjSpeedZoneNoteTaoyuan": "桃園為 2024 下半年清單，現況未確認；未列入的路段不代表沒有區間測速。"
 }

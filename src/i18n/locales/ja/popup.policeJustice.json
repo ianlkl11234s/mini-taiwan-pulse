@@ -123,5 +123,10 @@
   "popup.policeJustice.techEnfLocMilepost": "区間起点（里程標から補間）で、カメラ位置ではありません",
   "popup.policeJustice.techEnfNearFixed": "30 m 以内に固定式速度カメラあり",
   "popup.policeJustice.techEnfMerged": "同一地点の {n} 件を統合",
-  "popup.policeJustice.techEnfNote": "「記載なし」は取締がないという意味ではありません。連江県は未収録"
+  "popup.policeJustice.techEnfNote": "「記載なし」は取締がないという意味ではありません。連江県は未収録",
+  "popup.policeJustice.speedZonePointNote": "出典は設備位置のみで、区間の範囲は地点の原文を参照",
+  "popup.policeJustice.speedZoneLineNote": "線は省道の里程標（または道路沿い）から推定で、公式の線形ではありません",
+  "popup.policeJustice.speedZoneBasis": "描線の根拠",
+  "popup.policeJustice.speedZoneVintage": "一覧の年",
+  "popup.policeJustice.speedZonePointTitle": "区間速度取締の設備位置"
 }

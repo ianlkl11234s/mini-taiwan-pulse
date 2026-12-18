@@ -123,5 +123,10 @@
   "popup.policeJustice.techEnfLocMilepost": "區間起點（里程牌內插），非相機位置",
   "popup.policeJustice.techEnfNearFixed": "附近 30 m 有固定測速照相",
   "popup.policeJustice.techEnfMerged": "同址合併 {n} 筆來源",
-  "popup.policeJustice.techEnfNote": "「來源未載」不代表沒有執法；連江縣未涵蓋"
+  "popup.policeJustice.techEnfNote": "「來源未載」不代表沒有執法；連江縣未涵蓋",
+  "popup.policeJustice.speedZonePointNote": "來源僅提供設備位置，路段範圍以地點原文為準",
+  "popup.policeJustice.speedZoneLineNote": "路線依省道里程牌（或沿道路）推算，非官方公布線形",
+  "popup.policeJustice.speedZoneBasis": "描線依據",
+  "popup.policeJustice.speedZoneVintage": "清單年份",
+  "popup.policeJustice.speedZonePointTitle": "區間測速設備位置"
 }

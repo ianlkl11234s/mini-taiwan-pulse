@@ -5901,11 +5901,12 @@ const STATIC_LAYER_MANIFEST = {
       datasets: [{ datasetId: "speed_zone_segments", confidence: "MED" }],
     },
     dataClass: "A",
-    source: { kind: "geojson", sourceId: "speed-zone-segment", url: "./police_justice/speed_zone_segments/speed_zone_segments_20260626.geojson" },
+    source: { kind: "geojson", sourceId: "speed-zone-segment", url: "./police_justice/tw_section_speed_segments/tw_section_speed_segments_20261218.geojson" },
     legend: "policeStation",
     popup: "speedZoneSegment",
     params: { count: 2, kinds: ["slider", "slider"] },
-    description: "區間測速路段起訖點",
+    // 2026-12-19：由新北 25 條擴充為 15 縣市 95 筆（77 條推算線＋18 處設備位置點）；線是依里程牌或道路推算，不是官方線形。
+    description: "區間測速：77 條推算路段（線）與 18 處來源只給位置的設備點；15 縣市，新北為重畫版",
     topics: ["治安", "交通執法", "POI"],
   },
 

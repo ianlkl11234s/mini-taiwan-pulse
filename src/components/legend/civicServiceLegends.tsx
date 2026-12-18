@@ -15,7 +15,7 @@ import { JP_ZONING_CLASSES, JP_ZONING_FEATURE_COUNT } from "../../data/jpZoningU
 import { JP_FOREST_FUNCTION_TYPES, JP_FOREST_BLANK_COLOR } from "../../data/jpNationalForestTypes";
 import { JP_WELFARE_LAYER_MAJOR, jpWelfareCategoriesOf, jpWelfareGroupsOf, type JpWelfareLayerKey } from "../../data/jpWelfareFacilityTypes";
 import { JP_INLAND_FLOOD_DEPTH_CLASSES, JP_INLAND_FLOOD_STEPS } from "../../data/jpInlandFloodTypes";
-import { LegendNote, LegendRow, LegendTitle, SwatchDot, SwatchSquare, useLegendColorMapper, useLegendTheme, LegendRestrictions } from "./legendKit";
+import { LegendNote, LegendNotesDisclosure, LegendRow, LegendTitle, SwatchDot, SwatchSquare, useLegendColorMapper, useLegendTheme, LegendRestrictions } from "./legendKit";
 import { RADIUS, FONT_SIZE } from "../../styles/designTokens";
 import { type LayerVisibility } from "../../types";
 import { MEDICAL_POI_TYPES, medicalPoiColor } from "../../data/medicalPOITypes";
@@ -670,6 +670,22 @@ export function PoliceJusticeLegend({ visibility }: { visibility: LayerVisibilit
           </div>
         ))}
       </div>
+
+      {/* 區間測速：線（推算路段）與點（來源只給設備位置）分開列，點不可稱路段 */}
+      {visibility.speedZoneSegment && (
+        <>
+          <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 3 }}>
+            <span style={{ width: 10, height: 10, background: lift(pjColor("#b91c1c", t.isDark)), borderRadius: RADIUS.full, border: "1px solid rgba(255,255,255,0.4)", boxSizing: "border-box", flexShrink: 0 }} />
+            <span style={{ fontSize: FONT_SIZE.xs, color: t.textMuted }}>{i18n.t("legend.civic.pjSpeedZoneSegmentPoint")}</span>
+          </div>
+          <LegendNote>{i18n.t("legend.civic.pjSpeedZoneCoverage")}</LegendNote>
+          <LegendNotesDisclosure resetKey="speedZoneSegment">
+            <LegendNote>{i18n.t("legend.civic.pjSpeedZoneNoteLine")}</LegendNote>
+            <LegendNote>{i18n.t("legend.civic.pjSpeedZoneNotePoint")}</LegendNote>
+            <LegendNote>{i18n.t("legend.civic.pjSpeedZoneNoteTaoyuan")}</LegendNote>
+          </LegendNotesDisclosure>
+        </>
+      )}
 
       {/* 防空避難熱區（§3.8 V-1：z<10 畫密度熱區） */}
       {visibility.civilDefenseShelter && <DenseHeatmapLegendRow layers={["civilDefenseShelter"]} />}

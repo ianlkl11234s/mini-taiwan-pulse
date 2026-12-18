@@ -80,7 +80,7 @@
   "legend.civic.pjPoliceStation": "Police agencies",
   "legend.civic.pjWomenChildWarning": "Women and children warning points",
   "legend.civic.pjSpeedCamera": "Speed cameras",
-  "legend.civic.pjSpeedZoneSegment": "Section speed enforcement segments",
+  "legend.civic.pjSpeedZoneSegment": "Section speed segments (estimated)",
   "legend.civic.pjCourt": "Courts",
   "legend.civic.pjProsecutorsOffice": "Prosecutors' offices",
   "legend.civic.pjCorrectionalFacility": "Correctional facilities",
@@ -272,5 +272,10 @@
   "legend.civic.techEnfNoteUnspecified": "\"Not stated\" means the list does not say; it does not mean no enforcement.",
   "legend.civic.techEnfNoteLocation": "Some positions are inferred from intersection names (about ±50–100 m); same-site records are merged into one point.",
   "legend.civic.techEnfNoteTaoyuan": "Taoyuan section-speed sites come from a 2024 H2 list; the point is the section start (milepost interpolation), not the camera.",
-  "legend.civic.techEnfNoteMissing": "No public list was found for Lienchiang (not covered, not zero); 15 sites without coordinates are not mapped."
+  "legend.civic.techEnfNoteMissing": "No public list was found for Lienchiang (not covered, not zero); 15 sites without coordinates are not mapped.",
+  "legend.civic.pjSpeedZoneSegmentPoint": "Section speed equipment locations (no start/end given)",
+  "legend.civic.pjSpeedZoneCoverage": "15 counties/cities; New Taipei redrawn",
+  "legend.civic.pjSpeedZoneNoteLine": "Lines are traced from provincial-road mileposts or along roads, not official alignments.",
+  "legend.civic.pjSpeedZoneNotePoint": "Points are only the equipment locations given by the source; use the location text for the extent.",
+  "legend.civic.pjSpeedZoneNoteTaoyuan": "Taoyuan comes from a 2024 H2 list and current status is unverified; absence does not mean no section enforcement."
 }
