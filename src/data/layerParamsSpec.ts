@@ -130,6 +130,8 @@ import {
 import { MAPCHALLENGE_DAY09_DEFAULT_METRIC, MAPCHALLENGE_DAY09_METRIC_ENCODE, MAPCHALLENGE_DAY09_METRIC_OPTIONS } from "./mapchallengeDay09Types";
 import { MAPCHALLENGE_DAY04_DEFAULT_FACILITY, MAPCHALLENGE_DAY04_FACILITIES, MAPCHALLENGE_DAY04_FACILITY_KEYS, MAPCHALLENGE_DAY04_HOTSPOT_CLASSES } from "./mapchallengeDay04Types";
 import { TECH_ENFORCEMENT_TAG_OPTIONS, TECH_ENFORCEMENT_TOTAL } from "./techEnforcementTypes";
+import { SCHOOL_ENROLLMENT_POINTS, SCHOOL_LEVEL_DEFAULT, SCHOOL_LEVEL_OPTIONS, SCHOOL_MODE_OPTIONS, SCHOOL_SCOPE_OPTIONS, SCHOOL_YEAR_DEFAULT, SCHOOL_YEAR_OPTIONS } from "./schoolEnrollmentTypes";
+import { LEARNING_KIND_OPTIONS, LEARNING_SITES_LOCATED } from "./learningSitesTypes";
 import { HOTSPOT_YEAR_OPTIONS, TAOYUAN_REPORT_CATEGORY_OPTIONS, TAOYUAN_REPORT_DEFAULT_YEAR, TAOYUAN_REPORT_YEAR_OPTIONS } from "./trafficEnforcementTypes";
 import { DISASTER_RESOURCE_HOLDER_OPTIONS, FIRING_AGENCY_OPTIONS, NUCLEAR_EPZ_KIND_OPTIONS, TRAFFIC_ACCIDENT_CAUSE_OPTIONS, TRAFFIC_ACCIDENT_CLASS_OPTIONS, TRAFFIC_ACCIDENT_TOTAL, TRAFFIC_ACCIDENT_2026_CLASS_OPTIONS, TRAFFIC_ACCIDENT_2026_TOTAL, TAICHUNG_A3_VEHICLE_OPTIONS, TAICHUNG_A3_TOTAL } from "./safetyG36Types";
 import { COUNTY_IDS, PIPE_GROUP_IDS, PIPE_GROUP_LABEL, STATUS_DEFAULT_IDS, STATUS_IDS, STATUS_LABEL } from "./roadExcavationTypes";
@@ -2920,6 +2922,32 @@ const STATIC_LAYER_PARAMS_SPEC = {
       options: TECH_ENFORCEMENT_TAG_OPTIONS.map(({ value, label }) => ({ value, label })), out: "techEnforcementTagMask",
     },
     scaleSlider("techEnforcementScale", 1), opacitySlider("techEnforcementOpacity", densePointOpacity(TECH_ENFORCEMENT_TOTAL)),
+  ],
+  eduSchoolEnrollment: [
+    {
+      kind: "select", category: "data", name: "schoolEnrollmentMode", label: "顯示", default: "enrolment",
+      options: SCHOOL_MODE_OPTIONS.map(({ value, label }) => ({ value, label })), out: "schoolEnrollmentModeIdx", encode: SCHOOL_MODE_OPTIONS.map((option) => option.value),
+    },
+    {
+      kind: "select", category: "data", name: "schoolEnrollmentYear", label: "學年", default: String(SCHOOL_YEAR_DEFAULT),
+      options: SCHOOL_YEAR_OPTIONS, out: "schoolEnrollmentYearIdx", encode: SCHOOL_YEAR_OPTIONS.map((option) => option.value),
+    },
+    {
+      kind: "multiSelect", category: "data", name: "schoolEnrollmentLevel", label: "學制", default: serializeMultiSelectValues([...SCHOOL_LEVEL_DEFAULT]),
+      options: SCHOOL_LEVEL_OPTIONS.map(({ value, label }) => ({ value, label })), out: "schoolEnrollmentLevelMask",
+    },
+    {
+      kind: "select", category: "data", name: "schoolEnrollmentScope", label: "範圍", default: "all",
+      options: SCHOOL_SCOPE_OPTIONS.map(({ value, label }) => ({ value, label })), out: "schoolEnrollmentScopeIdx", encode: SCHOOL_SCOPE_OPTIONS.map((option) => option.value),
+    },
+    scaleSlider("schoolEnrollmentScale", 1), opacitySlider("schoolEnrollmentOpacity", densePointOpacity(SCHOOL_ENROLLMENT_POINTS)),
+  ],
+  learningSites: [
+    {
+      kind: "multiSelect", category: "data", name: "learningSitesKind", label: "類型", default: MULTI_SELECT_ALL,
+      options: LEARNING_KIND_OPTIONS.map(({ value, label }) => ({ value, label })), out: "learningSitesKindMask",
+    },
+    scaleSlider("learningSitesScale", 1), opacitySlider("learningSitesOpacity", densePointOpacity(LEARNING_SITES_LOCATED)),
   ],
   speedZoneSegment: [
     { kind: "slider", name: "speedZoneSegmentWidth", labelPrefix: "線寬", digits: 1, default: 1, min: 0.3, max: 5, step: 0.1 },

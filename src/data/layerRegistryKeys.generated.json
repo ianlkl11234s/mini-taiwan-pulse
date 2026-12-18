@@ -3105,6 +3105,13 @@
   ]
  },
  {
+  "key": "eduSchoolEnrollment",
+  "country": "TW",
+  "datasets": [
+   "school_statistics"
+  ]
+ },
+ {
   "key": "eduSchoolJunior",
   "country": "TW",
   "datasets": [
@@ -8752,6 +8759,13 @@
   ]
  },
  {
+  "key": "learningSites",
+  "country": "TW",
+  "datasets": [
+   "tw_lifelong_learning"
+  ]
+ },
+ {
   "key": "librarySeats",
   "country": "TW",
   "datasets": [
@@ -14135,6 +14149,34 @@
   ]
  },
  {
+  "key": "statsCommunityCollegeEnrolAnnualPer1000County",
+  "country": "TW",
+  "datasets": [
+   "tw_community_college_enrolment_county"
+  ]
+ },
+ {
+  "key": "statsCommunityCollegeEnrolAnnualTotalCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_community_college_enrolment_county"
+  ]
+ },
+ {
+  "key": "statsCommunityCollegeEnrolSpringPer1000County",
+  "country": "TW",
+  "datasets": [
+   "tw_community_college_enrolment_county"
+  ]
+ },
+ {
+  "key": "statsCommunityCollegeEnrolSpringTotalCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_community_college_enrolment_county"
+  ]
+ },
+ {
   "key": "statsCompanyDissolvedCounty",
   "country": "TW",
   "datasets": [
@@ -15191,6 +15233,20 @@
   "country": "TW",
   "datasets": [
    "county_net_migration_od"
+  ]
+ },
+ {
+  "key": "statsCramSchoolCountTownship",
+  "country": "TW",
+  "datasets": [
+   "tw_cram_schools_township"
+  ]
+ },
+ {
+  "key": "statsCramSchoolPer1000Township",
+  "country": "TW",
+  "datasets": [
+   "tw_cram_schools_township"
   ]
  },
  {
@@ -16545,6 +16601,20 @@
   ]
  },
  {
+  "key": "statsEducationCountySeniorNeither",
+  "country": "TW",
+  "datasets": [
+   "school_statistics"
+  ]
+ },
+ {
+  "key": "statsEducationCountySeniorProgression",
+  "country": "TW",
+  "datasets": [
+   "school_statistics"
+  ]
+ },
+ {
   "key": "statsEducationCountySmallSchoolCount",
   "country": "TW",
   "datasets": [
@@ -16689,6 +16759,13 @@
   "country": "TW",
   "datasets": [
    "education_county_statistics"
+  ]
+ },
+ {
+  "key": "statsEducationTownshipElementaryStudents",
+  "country": "TW",
+  "datasets": [
+   "school_statistics"
   ]
  },
  {

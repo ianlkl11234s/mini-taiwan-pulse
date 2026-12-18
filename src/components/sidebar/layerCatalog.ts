@@ -1639,6 +1639,7 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("eduSchoolUniversity"),
           fromManifest("eduSchoolSpecial"),
           fromManifest("eduRemoteSchools"),
+          fromManifest("eduSchoolEnrollment"),
           fromManifest("eduUniversityStudents"),
         ],
       },
@@ -1663,6 +1664,10 @@ const THEME_CATALOG: ThemeDef[] = [
       },
       // 🔴 補習班是**每日更新**的資料源（此為快照），且點數 17,137 為四層之最 → 切片走 PMTiles，
       //    透明度／大小 slider 與其餘三層分開（見 useLayerParamsRuntime 的 eduCramSchool* param）。
+      {
+        title: "終身學習 Lifelong Learning",
+        layers: [fromManifest("learningSites")],
+      },
       {
         title: "幼托補習 Childcare & Cram",
         layers: [

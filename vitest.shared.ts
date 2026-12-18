@@ -16,6 +16,7 @@ export const ASSET_TESTS = [
   "src/data/__tests__/noiseLayersContract.test.ts",
   "src/data/__tests__/pmtilesClassificationCoverage.test.ts",
   "src/data/__tests__/railRoutesTypes.test.ts",
+  "src/data/__tests__/schoolEnrollmentAsset.test.ts",
   "src/data/__tests__/staticDataContract.test.ts",
   "src/data/transportHubTypes.test.ts",
   "src/map/__tests__/pmtilesContract.test.ts",

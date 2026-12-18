@@ -2995,6 +2995,20 @@
    "s3_key": "deploy-assets/education/swc_outdoor_classrooms_108030.pmtiles"
   },
   {
+   "path": "public/education/tw_lifelong_learning/lifelong_learning_sites_20261218.geojson",
+   "bytes": 675424,
+   "sha256": "77520a997cd94187d2df9cd8dbb397b49105680859785a358a66d239fb973c64",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/education/tw_lifelong_learning/lifelong_learning_sites_20261218.geojson"
+  },
+  {
+   "path": "public/education/tw_school_enrollment/schools_enrollment_20261218.geojson",
+   "bytes": 3140824,
+   "sha256": "647edb3bcf93e3f391e1d854014c5bbadf75ca5464fb8ba4b47a3899c509b8dd",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/education/tw_school_enrollment/schools_enrollment_20261218.geojson"
+  },
+  {
    "path": "public/embed-snapshots/flights/2026-08-06.json.gz",
    "bytes": 522150,
    "sha256": "2838020423694a846b7c777d40499ff0fec9d703363a24746c2e4fe493f2d02d",

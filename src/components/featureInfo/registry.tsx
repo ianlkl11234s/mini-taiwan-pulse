@@ -112,6 +112,7 @@ import {
 } from "./tourismPanels";
 import { DisasterResourceSitesPanel, FiringNoticeAreasPanel, NuclearEpzEvacuationPanel, TrafficAccidents2025Panel, TrafficAccidents2026Panel, TaichungA3Panel, TsunamiSirensPanel } from "./g36SafetyPanels";
 import { TechEnforcementPanel } from "./techEnforcementPanel";
+import { LearningSitePanel, SchoolEnrollmentPanel } from "./schoolEnrollmentPanels";
 import { TwAccidentHotspotsPanel, TwTaoyuanReportGridPanel } from "./trafficEnforcementPanels";
 import { JpTrafficAccidents2025Panel } from "./jpSafetyPanels";
 import { MedicalPOIPanel, MedicalIsochronePanel, EmergencyHospitalPanel, EmergencyHospitalLevelPanel } from "./medicalPanels";
@@ -515,6 +516,8 @@ export const PANEL_REGISTRY: Partial<Record<FeatureInfo["layerType"], FC<PanelPr
   speedCamera: SpeedCameraPanel,
   speedZoneSegment: SpeedZoneSegmentPanel,
   techEnforcement: TechEnforcementPanel,
+  eduSchoolEnrollment: SchoolEnrollmentPanel,
+  learningSites: LearningSitePanel,
   twTaoyuanReportGrid: TwTaoyuanReportGridPanel,
   twAccidentHotspots: TwAccidentHotspotsPanel,
   court: CourtPanel,
@@ -1060,6 +1063,8 @@ export const HEADER_LABELS = extensibleRecord("featureHeaderLabels", {
   trafficAccidents2026: "交通事故",
   trafficAccidentsTaichungA3: "臺中 A3 財損事故",
   techEnforcement: "科技執法設備",
+  eduSchoolEnrollment: "學校學生數",
+  learningSites: "終身學習據點",
   twTaoyuanReportGrid: "桃園民眾檢舉格網",
   twAccidentHotspots: "事故路口群聚",
   jpTrafficAccidents2025: "人身交通事故 人身事故",

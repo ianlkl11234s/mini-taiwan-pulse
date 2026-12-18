@@ -1589,5 +1589,7 @@
   "layer.statsCommunityCollegeEnrolSpringTotalCounty": "コミュニティカレッジ春学期受講延べ人数",
   "layer.statsCommunityCollegeEnrolSpringPer1000County": "コミュニティカレッジ春学期受講延べ人数（成人千人あたり）",
   "layer.statsCramSchoolCountTownship": "補習班の軒数",
-  "layer.statsCramSchoolPer1000Township": "補習班の軒数（5～17歳千人あたり）"
+  "layer.statsCramSchoolPer1000Township": "補習班の軒数（5～17歳千人あたり）",
+  "layer.eduSchoolEnrollment": "学校の児童・生徒数",
+  "layer.learningSites": "生涯学習拠点"
 }

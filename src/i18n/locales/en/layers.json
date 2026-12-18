@@ -1589,5 +1589,7 @@
   "layer.statsCommunityCollegeEnrolSpringTotalCounty": "Community college enrolments, spring term",
   "layer.statsCommunityCollegeEnrolSpringPer1000County": "Community college enrolments per 1,000 adults, spring term",
   "layer.statsCramSchoolCountTownship": "Cram schools",
-  "layer.statsCramSchoolPer1000Township": "Cram schools per 1,000 people aged 5–17"
+  "layer.statsCramSchoolPer1000Township": "Cram schools per 1,000 people aged 5–17",
+  "layer.eduSchoolEnrollment": "School Enrolment",
+  "layer.learningSites": "Lifelong Learning Sites"
 }

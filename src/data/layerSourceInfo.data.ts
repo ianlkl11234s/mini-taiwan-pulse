@@ -487,6 +487,8 @@ export const LAYER_SOURCE_INFO_DATA: Record<string, LayerSourceInfo> = extensibl
   trafficAccidents2026: { org: "內政部警政署（即時交通事故資料 A1／A2）", license: "政府資料開放授權條款第1版", url: "https://data.gov.tw/dataset/57024", asOf: "2026-11-30", from: "popup" },
   twTaoyuanReportGrid: { org: "桃園市政府警察局（民眾檢舉交通違規，格網化）", license: "政府資料開放授權條款第1版", from: "popup" },
   twAccidentHotspots: { org: "內政部警政署（A1／A2 交通事故，40 m 群聚，本站衍生）", license: "政府資料開放授權條款第1版", url: "https://data.gov.tw/dataset/177136", from: "popup" },
+  eduSchoolEnrollment: { org: "教育部統計處（各級學校校別資料、偏遠地區學校名錄、原住民學生名冊）；座標：教育部 EduGis 113 學年學校名錄（授權未確認）", license: "政府資料開放授權條款第1版", url: "https://data.gov.tw/dataset/6240", asOf: "2026-12-18", from: "popup" },
+  learningSites: { org: "教育部終身教育司（樂齡學習中心、新住民學習中心、社區大學）", license: "政府資料開放授權條款-第1版", url: "https://data.gov.tw/dataset/163769", asOf: "2026-12-18", from: "popup" },
   techEnforcement: { org: "各縣市政府警察局（科技執法設備清單）", license: "政府資料開放授權條款第1版", url: "https://data.gov.tw/", asOf: "2026-12-18", from: "popup" },
   trafficAccidentsTaichungA3: { org: "臺中市政府警察局（115 年各月交通事故資料）", license: "政府資料開放授權條款第1版", url: "https://data.gov.tw/dataset/179120", asOf: "2026-12-02", from: "popup" },
   transitAccessGrid: { org: { key: "popup.transitAccess.source" }, license: "ODbL 1.0（OSM）；CC BY 4.0（GHSL）", from: "popup" },

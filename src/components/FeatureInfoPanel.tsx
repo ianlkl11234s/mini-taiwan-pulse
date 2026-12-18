@@ -117,6 +117,7 @@ const FOOTER_SELF_MANAGED_LAYER_TYPES = new Set<string>([
   "trafficAccidentsTaichungA3",
   "twTaoyuanReportGrid", "twAccidentHotspots", // 衍生資料，panel 自掛來源頁腳
   "speedZoneSegment", // 區間測速推算路段：每筆帶 src_url、無 source_org，panel 自掛來源頁腳
+  "eduSchoolEnrollment", "learningSites", // 學校學生數、終身學習據點：panel 自掛來源頁腳（GeoJSON 不帶 source_org）
   "techEnforcement", // 科技執法設備：panel 自掛來源頁腳（GeoJSON 每點帶 src_urls，不帶 source_org）
   "jpTrafficAccidents2025", // 日本 C083：PMTiles tile 無來源欄，panel 自掛 SourceFooter
   // 全球重大事件：來源是逐筆報導網址，panel 自己列「位置來源／報導來源」，沒有就不顯示（不放「來源資訊待補」）

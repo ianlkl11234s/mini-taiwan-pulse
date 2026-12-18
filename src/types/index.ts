@@ -257,7 +257,7 @@ export type ExpandableLayerKey =
   | "cemeteryOsm" | "cemeteryZoning"
   // 🎓 教育 Education（第 38 主題；6 個點層共用同一份 schools.geojson，sourceId edu-schools）
   | "schools" | "eduSchoolElementary" | "eduSchoolJunior" | "eduSchoolSenior"
-  | "eduSchoolUniversity" | "eduSchoolSpecial" | "eduRemoteSchools" | "eduCampusPolygon"
+  | "eduSchoolUniversity" | "eduSchoolSpecial" | "eduRemoteSchools" | "eduSchoolEnrollment" | "learningSites" | "eduCampusPolygon"
   | "eduDistrictElementary" | "eduDistrictJunior" | "eduDistrictSenior"
   | "eduKindergarten" | "eduCramSchool" | "eduAfterschoolCare" | "eduMutualCare"
   | "eduUniversityStudents" | "eduCampusArea"
@@ -923,6 +923,8 @@ export interface FeatureInfo {
     // 幼托補習（⚠️ 原始中文欄位名）＋ 大專學生數（英文欄位）
     | "eduKindergarten" | "eduCramSchool" | "eduAfterschoolCare" | "eduMutualCare"
     | "eduUniversityStudents"
+    // 2026-12-19：學校學生數、終身學習據點（layerType = layer key 同名）
+    | "eduSchoolEnrollment" | "learningSites"
     // 🤝 社福長照 Welfare（layerType = layer key 同名，9 個；欄位契約 9 層共通但
     //    各層專屬欄位不同 → panel 各寫一個，不共用）
     | "welfareNursingHomes" | "welfareElderlyHomes" | "welfareDisability"
@@ -1853,6 +1855,8 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   eduSchoolSenior: boolean;        // 高中職 508
   eduSchoolUniversity: boolean;    // 大專 159（含空大進修 10、宗教研修 9）
   eduSchoolSpecial: boolean;       // 特教 28
+  eduSchoolEnrollment: boolean;    // 學校學生數（國小／國中／高中職 4,152 點，103–114 學年；與學校總覽並存）
+  learningSites: boolean;          // 終身學習據點（樂齡、新住民、社區大學上課地點 1,066 處）
   eduRemoteSchools: boolean;       // 偏遠標記 1,152（偏遠 830／特偏 192／極偏 130；⚠️ 非偏遠是 JSON null）
   eduCampusPolygon: boolean;       // 校地面 4,324（4,336 濾除 non_school 12；⚠️ zoom<8 不顯示、澎金無資料）
   eduCampusArea: boolean;          // 校地面積面量圖（同一份切片，改按 area_ha 分 5 級著色）
