@@ -276,11 +276,11 @@ const TIDE_CATS: readonly PhCat[] = [
 const ECOZONE_NAMES = ["Arctic Cordillera", "Northern Arctic", "Southern Arctic", "Taiga Plains", "Taiga Shield", "Boreal Shield", "Atlantic Maritime", "Mixedwood Plains",
   "Boreal Plains", "Prairies", "Taiga Cordillera", "Boreal Cordillera", "Pacific Maritime", "Montane Cordillera", "Hudson Plains"] as const;
 const ECOZONE_ZH: Record<(typeof ECOZONE_NAMES)[number], [string, string, string]> = {
-  "Arctic Cordillera": ["北極山脈", "#e0f2fe", "北極山脈"], "Northern Arctic": ["北北極", "#bae6fd", "北部北極"], "Southern Arctic": ["南北極", "#7dd3fc", "南部北極"],
+  "Arctic Cordillera": ["北極山脈", "#e0f2fe", "北極山地"], "Northern Arctic": ["北北極", "#bae6fd", "北部北極"], "Southern Arctic": ["南北極", "#7dd3fc", "南部北極"],
   "Taiga Plains": ["泰加平原", "#a7f3d0", "タイガ平原"], "Taiga Shield": ["泰加地盾", "#6ee7b7", "タイガ楯状地"], "Boreal Shield": ["北方地盾", "#34d399", "北方楯状地"],
   "Atlantic Maritime": ["大西洋濱海", "#2dd4bf", "大西洋沿岸"], "Mixedwood Plains": ["混交林平原", "#a3e635", "混交林平原"], "Boreal Plains": ["北方平原", "#4ade80", "北方平原"],
-  Prairies: ["草原", "#fde68a", "プレーリー"], "Taiga Cordillera": ["泰加山脈", "#c4b5fd", "タイガ山脈"], "Boreal Cordillera": ["北方山脈", "#a78bfa", "北方山脈"],
-  "Pacific Maritime": ["太平洋濱海", "#22d3ee", "太平洋沿岸"], "Montane Cordillera": ["山地山脈", "#f9a8d4", "山地山脈"], "Hudson Plains": ["哈德遜平原", "#fdba74", "ハドソン平原"],
+  Prairies: ["草原", "#fde68a", "プレーリー"], "Taiga Cordillera": ["泰加山脈", "#c4b5fd", "タイガ山脈"], "Boreal Cordillera": ["北方山脈", "#a78bfa", "北方山地"],
+  "Pacific Maritime": ["太平洋濱海", "#22d3ee", "太平洋沿岸"], "Montane Cordillera": ["山地山脈", "#f9a8d4", "山地"], "Hudson Plains": ["哈德遜平原", "#fdba74", "ハドソン平原"],
 };
 const ECOZONE_CATS: readonly PhCat[] = [
   ...ECOZONE_NAMES.map((n) => ({ id: n.toLowerCase().replace(/ /g, "_"), values: [n], color: ECOZONE_ZH[n][1], label: l3(ECOZONE_ZH[n][0], n, ECOZONE_ZH[n][2]), parts: ["ca-ecozones-fill"] })),

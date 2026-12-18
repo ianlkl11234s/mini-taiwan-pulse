@@ -418,6 +418,7 @@ export const LOCALE_FILE_INDEX: Readonly<Record<string, readonly string[]>> = {
   "enum.statLevel": ["enums.statistics"],
   "enum.statMetric": ["enums.statistics"],
   "enum.streetTreeCity": ["enums.urban"],
+  "enum.taichungA3Period": ["enums.legendCivic"],
   "enum.taichungA3Vehicle": ["enums.legendCivic"],
   "enum.taipeiWicPump": ["enums.taipeiWic"],
   "enum.toxicActivity": ["enums.atlas"],
