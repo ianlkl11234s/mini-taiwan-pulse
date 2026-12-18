@@ -1547,5 +1547,6 @@
   "layer.statsDemographicsTownshipIlliteracyRate": "Illiteracy rate, registered population (township)",
   "layer.statsDemographicsVillageIlliteracyRate": "Illiteracy rate, registered population (village)",
   "layer.statsDemographicsCountyTertiaryGenderGap": "Tertiary-education gender gap, women minus men (county)",
-  "layer.statsDemographicsCountyTertiaryShareByAge": "Tertiary-educated share by age group (county)"
+  "layer.statsDemographicsCountyTertiaryShareByAge": "Tertiary-educated share by age group (county)",
+  "layer.techEnforcement": "Tech Enforcement Equipment"
 }

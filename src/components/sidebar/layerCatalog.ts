@@ -2169,6 +2169,7 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("womenChildWarning"),
           fromManifest("speedCamera"),
           fromManifest("speedZoneSegment"),
+          fromManifest("techEnforcement"),
         ],
       },
       {

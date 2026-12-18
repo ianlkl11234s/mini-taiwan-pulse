@@ -1547,5 +1547,6 @@
   "layer.statsDemographicsTownshipIlliteracyRate": "非識字率・戸籍人口（郷鎮）",
   "layer.statsDemographicsVillageIlliteracyRate": "非識字率・戸籍人口（村里）",
   "layer.statsDemographicsCountyTertiaryGenderGap": "大学・専門学校以上の割合の男女差（女性−男性・県市）",
-  "layer.statsDemographicsCountyTertiaryShareByAge": "年齢層別の大学・専門学校以上の割合（県市）"
+  "layer.statsDemographicsCountyTertiaryShareByAge": "年齢層別の大学・専門学校以上の割合（県市）",
+  "layer.techEnforcement": "科学的取締設備"
 }

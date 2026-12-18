@@ -6486,6 +6486,20 @@
    "s3_key": "deploy-assets/police_justice/speed_zone_segments/speed_zone_segments_20260626.geojson"
   },
   {
+   "path": "public/police_justice/tw_section_speed_segments/tw_section_speed_segments_20261218.geojson",
+   "bytes": 265035,
+   "sha256": "94c6a54b0b74dd704a7f01dd0ec18f5a9b6fa22b7bc5d5bc6ef1856e008f2ff6",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/police_justice/tw_section_speed_segments/tw_section_speed_segments_20261218.geojson"
+  },
+  {
+   "path": "public/police_justice/tw_tech_enforcement/tw_tech_enforcement_20261218.geojson",
+   "bytes": 1665521,
+   "sha256": "6384759118e24a3556e72c0cb8f6eda3e232a3e3b047edbdf28c79d390d32b54",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/police_justice/tw_tech_enforcement/tw_tech_enforcement_20261218.geojson"
+  },
+  {
    "path": "public/public_life/manifest.json",
    "bytes": 4816,
    "sha256": "4131c6089e7e9cb6bd2e2ea3e3fdce534076383a508648137306035b83d5991a",

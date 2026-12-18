@@ -266,5 +266,11 @@
   "legend.civic.govServiceHroNote": "戸政事務所の出張所：戸政司 7437 の戸政事務所傘下の事務室・事務所 158 か所。位置は住所からの推定で、143 か所を表示し、15 か所は位置を特定できず非表示です。本所は従来の機関名簿のままです。",
   "legend.civic.taichungA3Period": "データ期間 {period}（台中市警察局の月次ファイル、A3＝物損のみ）",
   "legend.civic.taichungA3Note": "台中市のみで、他の県市には座標付きデータがありません。事故類別コード 4（月約 300 件）は公式コード表に定義がなく対象外。A3 は未記入の項目が多く、空欄は補っていません。",
-  "legend.civic.trafficAccidentsLocationNote": "一部の事故位置は警察が登録した概略位置で、実際の地点と異なる場合があります。すべての事故は元の座標のまま表示し、除外はしていません。"
+  "legend.civic.trafficAccidentsLocationNote": "一部の事故位置は警察が登録した概略位置で、実際の地点と異なる場合があります。すべての事故は元の座標のまま表示し、除外はしていません。",
+  "legend.civic.techEnfUnit": "単位：か所（設備位置）",
+  "legend.civic.techEnfCoverage": "21県市と雪山トンネルを収録、連江県は未収録",
+  "legend.civic.techEnfNoteUnspecified": "「記載なし」は一覧に書かれていないだけで、取締がないという意味ではありません。",
+  "legend.civic.techEnfNoteLocation": "一部の位置は交差点名から推定（約 ±50～100 m）。同一地点の複数件は 1 点に統合。",
+  "legend.civic.techEnfNoteTaoyuan": "桃園の区間速度は 2024 年下期の一覧で、点は区間起点（里程標から補間）でカメラ位置ではありません。",
+  "legend.civic.techEnfNoteMissing": "連江県は公開一覧が見つからず未収録（0 か所ではない）。座標が得られない 15 か所は未表示。"
 }

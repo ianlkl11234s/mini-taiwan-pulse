@@ -112,5 +112,16 @@
   "popup.policeJustice.taichungA3HitRun": "肇事逃逸",
   "popup.policeJustice.taichungA3Undecoded": "{code}（未解碼）",
   "popup.policeJustice.taichungA3Note": "資料期間 {period}；A3 為僅財損事故，無死傷；欄位多半未填，空白不顯示",
-  "popup.policeJustice.accidentLocationNote": "部分事故位置為警方登錄的概略位置，可能與實際地點不同"
+  "popup.policeJustice.accidentLocationNote": "部分事故位置為警方登錄的概略位置，可能與實際地點不同",
+  "popup.policeJustice.techEnfItems": "取締項目",
+  "popup.policeJustice.techEnfItemsUnspecified": "來源未載取締項目",
+  "popup.policeJustice.techEnfEffective": "啟用日",
+  "popup.policeJustice.techEnfAnnounced": "公告日",
+  "popup.policeJustice.techEnfVintage": "資料期別",
+  "popup.policeJustice.techEnfLocInferred": "位置由路口名稱推定，約 ±50～100 m",
+  "popup.policeJustice.techEnfLocLandmark": "地標附近，約 ±100–200 m",
+  "popup.policeJustice.techEnfLocMilepost": "區間起點（里程牌內插），非相機位置",
+  "popup.policeJustice.techEnfNearFixed": "附近 30 m 有固定測速照相",
+  "popup.policeJustice.techEnfMerged": "同址合併 {n} 筆來源",
+  "popup.policeJustice.techEnfNote": "「來源未載」不代表沒有執法；連江縣未涵蓋"
 }

@@ -10,6 +10,7 @@ import { COMPARISON_ENABLED_RECIPES, type ComparisonStatisticsLayerKey } from '.
 import { CORAL_REEF_COLOR } from "./coralReefTypes";
 import { ELECTION_LAYER_COLOR } from "./electionEventsTypes";
 import { JP_TRAFFIC_ACCIDENT_SEVERITY_OPTIONS } from "./jpTrafficAccidentsTypes";
+import { TECH_ENFORCEMENT_EQUIP_OPTIONS, TECH_ENFORCEMENT_URL } from "./techEnforcementTypes";
 import { DISASTER_RESOURCE_HOLDER_OPTIONS, FIRING_AGENCY_OPTIONS, NUCLEAR_EPZ_KIND_OPTIONS, TAICHUNG_A3_VEHICLE_OPTIONS, TRAFFIC_ACCIDENT_CLASS_OPTIONS, TSUNAMI_SIREN_COLOR } from "./safetyG36Types";
 import { WASTE_FACILITY_COLORS } from "./wasteFacilityColors";
 import { AGRI_ENABLED_STATISTICS_RECIPES, type AgriStatisticsLayerKey } from "./agriStatisticsRecipes";
@@ -5905,6 +5906,29 @@ const STATIC_LAYER_MANIFEST = {
     popup: "speedZoneSegment",
     params: { count: 2, kinds: ["slider", "slider"] },
     description: "區間測速路段起訖點",
+    topics: ["治安", "交通執法", "POI"],
+  },
+
+  // 2026-12-19：各縣市警察局公布的科技執法設備清單（路口多功能、違停、不停讓行人、區間測速…）。「來源未載」不等於沒有執法；連江縣未涵蓋（不是 0）。
+  techEnforcement: {
+    key: "techEnforcement",
+    country: "TW", section: { theme: "執法治安 Law & Order", group: "警政" },
+    ...layerName({ zh: "科技執法設備", alt: "Tech Enforcement", qualifier: "2026" }),
+    expandable: true,
+    color: TECH_ENFORCEMENT_EQUIP_OPTIONS[0].color,
+    icon: Camera,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "tw_tech_enforcement", confidence: "MED" }],
+      processing: "analytics tw_tech_enforcement（40 個 data.gov.tw 清單與縣市平台；座標以來源為主，缺座標者由路口名稱、里程牌離線定位）→ 同址去重 → GeoJSON",
+      note: "來源未載取締項目者標「來源未載」，不代表沒有執法；連江縣未找到公開清單（未涵蓋）；另有 15 處無法取得座標未上圖；桃園區間測速為 2024 下半年清單，點為路段起點（里程牌內插）",
+    },
+    dataClass: "A",
+    source: { kind: "geojson", sourceId: "tech-enforcement", url: TECH_ENFORCEMENT_URL },
+    legend: "techEnforcement",
+    popup: "techEnforcement",
+    params: { count: 3, kinds: ["multiSelect", "slider", "slider"] },
+    description: "各縣市警察局公布的科技執法設備清單（路口多功能、違規停車、不停讓行人、區間測速等），可依取締項目篩選；來源未載不代表沒有執法，連江縣未涵蓋",
     topics: ["治安", "交通執法", "POI"],
   },
 

@@ -112,5 +112,16 @@
   "popup.policeJustice.taichungA3HitRun": "ひき逃げ",
   "popup.policeJustice.taichungA3Undecoded": "{code}（未解読）",
   "popup.policeJustice.taichungA3Note": "データ期間 {period}；A3 は物損のみで死傷なし。未記入の項目が多く、空欄は表示しません。コード解読後の値は公式コード表どおり中国語で表示",
-  "popup.policeJustice.accidentLocationNote": "一部の事故位置は警察が登録した概略位置で、実際の地点と異なる場合があります"
+  "popup.policeJustice.accidentLocationNote": "一部の事故位置は警察が登録した概略位置で、実際の地点と異なる場合があります",
+  "popup.policeJustice.techEnfItems": "取締項目",
+  "popup.policeJustice.techEnfItemsUnspecified": "取締項目の記載なし",
+  "popup.policeJustice.techEnfEffective": "運用開始",
+  "popup.policeJustice.techEnfAnnounced": "公告日",
+  "popup.policeJustice.techEnfVintage": "データ期別",
+  "popup.policeJustice.techEnfLocInferred": "位置は交差点名から推定、約 ±50～100 m",
+  "popup.policeJustice.techEnfLocLandmark": "ランドマーク付近、約 ±100～200 m",
+  "popup.policeJustice.techEnfLocMilepost": "区間起点（里程標から補間）で、カメラ位置ではありません",
+  "popup.policeJustice.techEnfNearFixed": "30 m 以内に固定式速度カメラあり",
+  "popup.policeJustice.techEnfMerged": "同一地点の {n} 件を統合",
+  "popup.policeJustice.techEnfNote": "「記載なし」は取締がないという意味ではありません。連江県は未収録"
 }

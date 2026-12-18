@@ -726,6 +726,7 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   { layers: ["women-child-warning-circle"], type: "womenChildWarning" },
   { layers: ["speed-camera-circle"], type: "speedCamera" },
   { layers: ["speed-zone-segment-line"], type: "speedZoneSegment" },
+  { layers: ["tech-enforcement-circle", "tech-enforcement-glow"], type: "techEnforcement" },
   { layers: ["court-circle"], type: "court" },
   { layers: ["prosecutors-office-circle"], type: "prosecutorsOffice" },
   { layers: ["correctional-facility-circle"], type: "correctionalFacility" },

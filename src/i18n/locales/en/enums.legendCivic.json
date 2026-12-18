@@ -57,5 +57,22 @@
   "enum.taichungA3Vehicle.機車": "Motorcycle",
   "enum.taichungA3Vehicle.小貨車": "Light truck",
   "enum.taichungA3Vehicle.大型車": "Heavy vehicle (bus, truck, trailer)",
-  "enum.taichungA3Vehicle.其他": "Other or not recorded"
+  "enum.taichungA3Vehicle.其他": "Other or not recorded",
+  "enum.techEnforcementEquip.intersection_multi": "Multi-function intersection",
+  "enum.techEnforcementEquip.light_rail": "Light rail corridor",
+  "enum.techEnforcementEquip.parking": "Illegal parking",
+  "enum.techEnforcementEquip.pedestrian": "Failing to yield to pedestrians",
+  "enum.techEnforcementEquip.vehicle_ban": "Restricted vehicle types",
+  "enum.techEnforcementEquip.section_speed": "Section speed",
+  "enum.techEnforcementEquip.tunnel": "Hsuehshan Tunnel",
+  "enum.techEnforcementEquip.unspecified": "Equipment type not stated",
+  "enum.techEnforcementTag.tag_red_light": "Running red lights",
+  "enum.techEnforcementTag.tag_speeding": "Speeding",
+  "enum.techEnforcementTag.tag_section_speed": "Section speed",
+  "enum.techEnforcementTag.tag_parking": "Illegal parking",
+  "enum.techEnforcementTag.tag_yield_pedestrian": "Failing to yield to pedestrians",
+  "enum.techEnforcementTag.tag_turn_marking": "Illegal turns / signs and markings",
+  "enum.techEnforcementTag.tag_vehicle_ban": "Restricted vehicle types",
+  "enum.techEnforcementTag.tag_other": "Other",
+  "enum.techEnforcementTag.tag_unspecified": "Not stated in source"
 }

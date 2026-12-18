@@ -266,5 +266,11 @@
   "legend.civic.govServiceHroNote": "戶政辦公據點：戶政司 7437 的戶政事務所轄下辦公室、辦公處 158 處，位置依地址推定，143 處上圖，另 15 處無法定位未上圖；主所仍以原機關名冊為準。",
   "legend.civic.taichungA3Period": "資料期間 {period}（臺中市警察局月檔，A3＝僅財損）",
   "legend.civic.taichungA3Note": "只有臺中市，其他縣市沒有座標資料。事故類別代碼 4（每月約 300 筆）官方代碼表未定義，未納入；A3 多數欄位沒填，空白不補。",
-  "legend.civic.trafficAccidentsLocationNote": "部分事故位置為警方登錄的概略位置，可能與實際地點不同；所有事故都照原座標顯示，沒有刪減。"
+  "legend.civic.trafficAccidentsLocationNote": "部分事故位置為警方登錄的概略位置，可能與實際地點不同；所有事故都照原座標顯示，沒有刪減。",
+  "legend.civic.techEnfUnit": "單位：處（設備位置）",
+  "legend.civic.techEnfCoverage": "涵蓋 21 縣市與雪山隧道，連江縣未涵蓋",
+  "legend.civic.techEnfNoteUnspecified": "「來源未載」是清單沒寫取締項目或設備類型，不代表沒有執法。",
+  "legend.civic.techEnfNoteLocation": "部分位置由路口名稱推定，約 ±50～100 m；同址多筆合併成一點。",
+  "legend.civic.techEnfNoteTaoyuan": "桃園區間測速是 2024 下半年清單，點為路段起點（里程牌內插），不是相機位置。",
+  "legend.civic.techEnfNoteMissing": "連江縣未找到公開清單（未涵蓋，不是 0 處）；另有 15 處無法取得座標未上圖。"
 }

@@ -112,5 +112,16 @@
   "popup.policeJustice.taichungA3HitRun": "Hit and run",
   "popup.policeJustice.taichungA3Undecoded": "{code} (not decoded)",
   "popup.policeJustice.taichungA3Note": "Period {period}; A3 = property damage only, no casualties; many fields are blank and hidden when empty. Decoded values are shown in Chinese as in the official code table",
-  "popup.policeJustice.accidentLocationNote": "Some crash locations are approximate positions recorded by police and may differ from the actual spot"
+  "popup.policeJustice.accidentLocationNote": "Some crash locations are approximate positions recorded by police and may differ from the actual spot",
+  "popup.policeJustice.techEnfItems": "Enforced items",
+  "popup.policeJustice.techEnfItemsUnspecified": "Items not stated in source",
+  "popup.policeJustice.techEnfEffective": "In service since",
+  "popup.policeJustice.techEnfAnnounced": "Announced",
+  "popup.policeJustice.techEnfVintage": "Data period",
+  "popup.policeJustice.techEnfLocInferred": "Position inferred from the intersection name, about ±50–100 m",
+  "popup.policeJustice.techEnfLocLandmark": "Near a landmark, about ±100–200 m",
+  "popup.policeJustice.techEnfLocMilepost": "Section start (milepost interpolation), not the camera position",
+  "popup.policeJustice.techEnfNearFixed": "A fixed speed camera is within 30 m",
+  "popup.policeJustice.techEnfMerged": "{n} source records merged at this site",
+  "popup.policeJustice.techEnfNote": "\"Not stated\" does not mean no enforcement; Lienchiang is not covered"
 }
