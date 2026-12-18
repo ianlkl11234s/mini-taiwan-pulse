@@ -4,7 +4,7 @@ import {
   schoolEnrollmentRadius, schoolEnrollmentStroke, schoolNeutral, NEUTRAL_RADIUS, NEUTRAL_FILL, schoolIndigenousColors, schoolLegendRadius, schoolModeAt, schoolYearAt,
 } from "../schoolEnrollmentTypes";
 import { LEARNING_KIND_OPTIONS, LEARNING_SITES_UNLOCATED, learningSitesFilter } from "../learningSitesTypes";
-import { DIVERGING_SCHOOL_CHANGE_6, EDUCATION_PURPLES, MAP_CATEGORICAL } from "../../map/categoricalPalette";
+import { DIVERGING_SCHOOL_CHANGE_6, SCHOOL_INDIGENOUS_SHARE_4, MAP_CATEGORICAL } from "../../map/categoricalPalette";
 import { STATISTICS_SEQUENTIAL_SCHEMES } from "../statisticsVisuals";
 
 describe("學校學生數：缺值不當 0、對照表以外的索引不畫", () => {
@@ -50,8 +50,10 @@ describe("學校學生數：缺值不當 0、對照表以外的索引不畫", ()
   });
   it("色票只來自設計系統色盤：學制＝類別色盤、增減＝PuOr、占比級距＝教育 Purples；學制色與據點類型色兩兩不同", () => {
     expect(schoolChangeColors(true)).toEqual(DIVERGING_SCHOOL_CHANGE_6.dark);
-    expect(schoolIndigenousColors(false)).toEqual(EDUCATION_PURPLES.light.slice(1));
-    expect(EDUCATION_PURPLES).toEqual({ light: STATISTICS_SEQUENTIAL_SCHEMES.education.colors, dark: STATISTICS_SEQUENTIAL_SCHEMES.education.darkColors });
+    expect(schoolIndigenousColors(false)).toEqual(SCHOOL_INDIGENOUS_SHARE_4.light);
+    const income = STATISTICS_SEQUENTIAL_SCHEMES.income;
+    expect(SCHOOL_INDIGENOUS_SHARE_4.light).toEqual([1, 3, 5, 7].map((i) => income.colors[i]));
+    expect(SCHOOL_INDIGENOUS_SHARE_4.dark).toEqual([1, 3, 5, 7].map((i) => income.darkColors[i]));
     const categorical = new Set<string>(MAP_CATEGORICAL.dark);
     const all = [...SCHOOL_LEVEL_OPTIONS.map((o) => o.color.dark), ...LEARNING_KIND_OPTIONS.map((o) => o.color.dark)];
     for (const color of all) expect(categorical.has(color)).toBe(true);
@@ -83,6 +85,13 @@ describe("學校學生數：缺值不當 0、對照表以外的索引不畫", ()
       const colors = schoolChangeColors(dark);
       for (let i = 1; i < colors.length; i += 1) expect(dist(colors[i - 1]!, colors[i]!), `${dark} ${i}`).toBeGreaterThan(60);
       for (const color of colors) expect(dist(color, schoolNeutral(dark)), `${dark} ${color}`).toBeGreaterThan(40);
+    }
+  });
+  it("原住民占比 4 級：相鄰級明度（亮度）逐級下降且差距 > 0.08，暗／亮底都一樣", () => {
+    const lum = (hex: string) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255); return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!; };
+    for (const dark of [true, false]) {
+      const colors = schoolIndigenousColors(dark);
+      for (let i = 1; i < colors.length; i += 1) expect(lum(colors[i - 1]!) - lum(colors[i]!), `${dark} ${i}`).toBeGreaterThan(0.08);
     }
   });
 });

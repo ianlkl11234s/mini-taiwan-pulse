@@ -6,7 +6,7 @@
  * 本層只有國小／國中／高中職，每點帶 103–114 學年學生數、十年增減與原住民學生占比級距。
  * 缺值規則：n<學年>／ib<學年>／chg_pct 缺鍵＝來源沒有這個值，不是 0；每一處讀值都先判斷 typeof number。
  */
-import { DIVERGING_SCHOOL_CHANGE_6, EDUCATION_PURPLES, MAP_CATEGORICAL } from "../map/categoricalPalette";
+import { DIVERGING_SCHOOL_CHANGE_6, SCHOOL_INDIGENOUS_SHARE_4, MAP_CATEGORICAL } from "../map/categoricalPalette";
 import { selectedMultiSelectValues } from "./multiSelectMapbox";
 
 export const SCHOOL_ENROLLMENT_URL = "./education/tw_school_enrollment/schools_enrollment_20261218.geojson";
@@ -128,7 +128,7 @@ export const SCHOOL_INDIGENOUS_CLASSES = [
 const themeOf = (dark: boolean) => (dark ? "dark" : "light");
 export const schoolNeutral = (dark: boolean) => MAP_CATEGORICAL.neutral[themeOf(dark)];
 export const schoolChangeColors = (dark: boolean) => DIVERGING_SCHOOL_CHANGE_6[themeOf(dark)];
-export const schoolIndigenousColors = (dark: boolean) => EDUCATION_PURPLES[themeOf(dark)].slice(1);
+export const schoolIndigenousColors = (dark: boolean) => SCHOOL_INDIGENOUS_SHARE_4[themeOf(dark)];
 
 export function schoolEnrollmentColor(dark: boolean, params: SchoolParams = {}): unknown {
   const mode = schoolModeAt(params.mode);

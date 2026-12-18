@@ -49,6 +49,9 @@ def schools(handoff: Path, processed: Path) -> list[dict]:
         breaks = recipe["legend"]["breaks"]
         if bundle["indicator"]["aggregation"] == "ratio":
             breaks = [round(b * 100, 4) for b in breaks]  # 比率 0–1 → 百分比（前端 value_transform=times_100）
+        if recipe["layer_key"] == "statsEducationCountySeniorNeither":
+            # 未升學未就業比率：四個設立別共用同一組分級（依 880 筆縣市×學年×設立別合併分布；原 3／4／4.5／5 讓私立多數擠在最高級）
+            breaks = [2, 3.5, 5, 7.5]
         layers.append(layer_doc(key=recipe["layer_key"], family="twSchools", dataset_id=recipe["dataset_id"], indicator_id=recipe["indicator_id"], level=recipe["level"],
                                 boundary_version=recipe["boundary_version"], unit=bundle["indicator"]["unit"], aggregation=bundle["indicator"]["aggregation"], label=bundle["indicator"]["name"],
                                 default_release_id=latest, options=options, breaks=breaks, disclosure=recipe["disclosure"]))
