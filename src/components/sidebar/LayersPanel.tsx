@@ -15,6 +15,7 @@ import { countryDef, DEFAULT_COUNTRY, type CountryCode } from "../../constants/c
 import { PanelHeader as SharedPanelHeader } from "./PanelHeader";
 import { StatisticsModeControl } from "./StatisticsModeControl";
 import { MedicalStatisticsGroupControls } from "./MedicalStatisticsGroupControls";
+import { getMedicalStatisticsGroup, resolveMedicalStatisticsGroupKey } from "../../data/medicalStatisticsGroups";
 import { ExpandedControls } from "./ExpandedControls";
 import { LayerRow, ListRow, RailToggle } from "./LayerRow";
 import { setGlobeOverviewOn, useGlobeOverviewToggle } from "../../map/globeOverviewToggle";
@@ -353,7 +354,8 @@ export function LayersPanel({
                     />
                     {isExpanded && (
                       <ExpandedControls
-                        layerKey={result.key as ExpandableLayerKey}
+                        // 搜尋結果是逐層列：群組選單（地理層級／口徑）切換後，期別與細項要作用在目前可見的成員，不是這一列自己的 key。
+                        layerKey={((() => { const group = getMedicalStatisticsGroup(result.key); return (group && resolveMedicalStatisticsGroupKey(group, visibility, result.key)) || result.key; })()) as ExpandableLayerKey}
                         isTransport={result.key in TRANSPORT_LABELS}
                         displayMode={displayMode}
                         onDisplayModeChange={onDisplayModeChange}

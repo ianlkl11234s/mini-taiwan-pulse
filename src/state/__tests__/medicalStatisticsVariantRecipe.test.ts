@@ -4,7 +4,7 @@ import { regionalStatisticsStore } from '../regionalStatisticsStore';
 import { layerVisibilityStore, buildDefaultVisibility } from '../layerVisibilityStore';
 import { statisticsDisplayModeStore } from '../statisticsDisplayModeStore';
 import { ensureStatisticsRecipeDetails } from '../../data/statisticsRecipeDetails';
-import { STATISTICS_TOGGLE_GROUPS } from '../../data/medicalStatisticsGroups';
+import { STATISTICS_TOGGLE_GROUPS, getMedicalStatisticsGroup, resolveMedicalStatisticsGroupKey } from '../../data/medicalStatisticsGroups';
 import { STATISTICS_RECIPES, type StatisticsRenderKey } from '../../data/regionalStatisticsRecipes';
 import { statisticsRecipe } from '../../data/statisticsSelection';
 
@@ -51,5 +51,14 @@ describe('toggle-group variant switch keeps the target recipe own transform', ()
       return selectMedicalStatisticsVariant(from as never, to as never, keys as never);
     });
     expect(switched.length).toBeGreaterThan(0);
+  });
+});
+
+describe('search-result row controls follow the visible group member', () => {
+  it('county row expanded + village visible -> controls target the village layer', () => {
+    const county = 'statsDemographicsCountyTertiaryShare';
+    const village = 'statsDemographicsVillageTertiaryShare';
+    const group = getMedicalStatisticsGroup(county)!;
+    expect(resolveMedicalStatisticsGroupKey(group, { ...buildDefaultVisibility(), [village]: true }, county)).toBe(village);
   });
 });
