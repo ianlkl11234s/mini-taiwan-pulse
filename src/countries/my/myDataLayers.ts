@@ -355,16 +355,16 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
     license: ODBL, fetchedAt: MY_FETCHED_AT, loading: loading("鐵路線", "railways", "鉄道路線"),
   },
   {
-    key: "myRailShapesGtfs", file: "my_rail_shapes_gtfs.pmtiles", sourceId: "my-rail-shapes-gtfs", srcMinzoom: 4, srcMaxzoom: 14, color: "#00daff", count: 16,
+    key: "myRailShapesGtfs", file: "my_rail_shapes_gtfs_v2.pmtiles", sourceId: "my-rail-shapes-gtfs", srcMinzoom: 4, srcMaxzoom: 14, color: "#00daff", count: 8,
     parts: [
       line("my-rail-shapes-gtfs-shapes-line", "shapes", 4, constGetter("shape"), { lineWidth: { "shape": [1.2, 2.4] } }),
     ],
     cats: [
-      cat("shape", ["shape"], "#00daff", "Prasarana 捷運線形（雙向各一條）", "Prasarana rail shapes (one per direction)", "Prasarana 鉄道線形（方向別）"),
+      cat("shape", ["shape"], "#00daff", "Prasarana 捷運線形（雙向合併為一條）", "Prasarana rail shapes (both directions merged)", "Prasarana 鉄道線形（双方向を統合）"),
     ],
     title: { props: ["shape_id"], fallback: l3("捷運線形", "Rail shape", "鉄道線形") },
     fields: [{ prop: "shape_id", label: l3("線形編號", "Shape ID", "線形 ID"), kind: "code" }],
-    legendNotes: [l3("Prasarana rapid-rail-kl GTFS shapes 16 條（8 條線，雙向各一）；只涵蓋 Klang Valley 捷運，KTMB 無線形檔", "Prasarana rapid-rail-kl GTFS shapes: 16 (8 lines, one per direction); Klang Valley rail only, KTMB has no shapes file", "Prasarana rapid-rail-kl の GTFS shapes 16 本（8 路線、方向別）。クランバレーの鉄道のみで、KTMB には線形ファイルがない"), l3("全國縮放看不到，放大到城市層級（約 z9 以上）才顯示", "Not visible at country zoom; zoom in to city level (about z9 or higher) to see it", "国全体のズームでは見えません。市街地レベル（約 z9 以上）に拡大すると表示されます")],
+    legendNotes: [l3("Prasarana rapid-rail-kl GTFS shapes 8 條（8 條線；雙向座標相同者已合併，n_records＝2）；只涵蓋 Klang Valley 捷運，KTMB 無線形檔", "Prasarana rapid-rail-kl GTFS shapes: 8 (8 lines; opposite directions with identical coordinates are merged, n_records = 2); Klang Valley rail only, KTMB has no shapes file", "Prasarana rapid-rail-kl の GTFS shapes 8 本（8 路線。座標が同じ逆方向は統合、n_records＝2）。クランバレーの鉄道のみで、KTMB には線形ファイルがない"), l3("全國縮放看不到，放大到城市層級（約 z9 以上）才顯示", "Not visible at country zoom; zoom in to city level (about z9 or higher) to see it", "国全体のズームでは見えません。市街地レベル（約 z9 以上）に拡大すると表示されます")],
     popupNotes: [],
     sourceOrg: "© data.gov.my／Prasarana（GTFS static rapid-rail-kl shapes.txt）", sourceUrl: "https://api.data.gov.my/gtfs-static/prasarana?category=rapid-rail-kl",
     license: CCBY4, fetchedAt: MY_FETCHED_AT, loading: loading("捷運線形", "rail shapes", "鉄道線形"),
@@ -493,7 +493,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
     license: ODBL, fetchedAt: MY_FETCHED_AT, loading: loading("停車場", "parking", "駐車場"),
   },
   {
-    key: "myTollOsm", file: "my_toll_osm.pmtiles", sourceId: "my-toll-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#ffa41b", count: 587,
+    key: "myTollOsm", file: "my_toll_osm_v2.pmtiles", sourceId: "my-toll-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#ffa41b", count: 586,
     parts: [
       point("my-toll-osm-toll-circle", "toll", 4, raw("kind"), { lowZoomPoint: { zoom: [4, 10], radius: 0.6, opacity: 0.75, stroke: 0 } }),
     ],
@@ -503,7 +503,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
     ],
     title: { props: ["name"], fallback: l3("收費站", "Toll", "料金所"), fallbackBy: { prop: "kind", map: { "barrier=toll_booth": l3("收費站", "Toll booth", "料金所"), "highway=toll_gantry": l3("電子收費門架", "Toll gantry", "料金ゲート") } } },
     fields: [{ prop: "kind", label: l3("類型（原文）", "Type (original)", "種別（原文）"), kind: "code" }, { prop: "operator", label: l3("營運者", "Operator", "運営者") }, { prop: "charge", label: l3("費率（原文）", "Charge (original)", "料金（原文）") }, ...LOC_FIELDS],
-    legendNotes: [l3("OSM 收費站 587 處（收費亭 586、電子門架 1）；費率欄為原文，未解析", "OSM toll points: 587 (booths 586, gantry 1); the charge field is the original text and not parsed", "OSM 料金所 587 か所（料金ブース 586・ゲート 1）。料金欄は原文のまま未解析"), OSM_NOTE],
+    legendNotes: [l3("OSM 收費站 586 處（收費亭 585、電子門架 1）；費率欄為原文，未解析", "OSM toll points: 586 (booths 585, gantry 1); the charge field is the original text and not parsed", "OSM 料金所 586 か所（料金ブース 585・ゲート 1）。料金欄は原文のまま未解析"), OSM_NOTE],
     popupNotes: [NEAREST, OFFSHORE],
     sourceOrg: OSM, sourceUrl: OSM_URL,
     license: ODBL, fetchedAt: MY_FETCHED_AT, loading: loading("收費站", "toll points", "料金所"),
@@ -880,7 +880,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
     license: ODBL, fetchedAt: MY_FETCHED_AT, opacity: 0.7, loading: loading("採石場", "quarries", "採石場"),
   },
   {
-    key: "myEducationOsm", file: "my_education_osm.pmtiles", sourceId: "my-education-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#ffa41b", count: 9_419,
+    key: "myEducationOsm", file: "my_education_osm_v2.pmtiles", sourceId: "my-education-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#ffa41b", count: 9_418,
     parts: [
       point("my-education-osm-schools-circle", "schools", 4, raw("kind"), { small: true, lowZoomPoint: { zoom: [4, 10], radius: 0.35, opacity: 0.5, stroke: 0 } }),
     ],
@@ -891,7 +891,7 @@ export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
     ],
     title: { props: ["name"], fallback: l3("學校", "School", "学校"), fallbackBy: { prop: "kind", map: { "amenity=school": l3("學校", "School", "学校"), "amenity=college": l3("學院", "College", "カレッジ"), "amenity=university": l3("大學", "University", "大学") } } },
     fields: [{ prop: "kind", label: l3("類型（原文）", "Type (original)", "種別（原文）"), kind: "code" }, { prop: "operator", label: l3("營運者", "Operator", "運営者") }, { prop: "operator_type", label: l3("營運類型", "Operator type", "運営種別") }, { prop: "isced", label: l3("ISCED 學制", "ISCED level", "ISCED 段階") }, ...LOC_FIELDS],
-    legendNotes: [l3("OSM 學校 8,388、學院 710、大學 321，共 9,419 處（已合併同座標同名）；ISCED 學制欄僅少數有填", "OSM schools 8,388, colleges 710 and universities 321: 9,419 in total (same-name same-coordinate duplicates merged); the ISCED field is filled for few", "OSM 学校 8,388・カレッジ 710・大学 321、計 9,419（同座標同名は統合）。ISCED 欄は少数のみ記入"), OSM_NOTE],
+    legendNotes: [l3("OSM 學校 8,388、學院 710、大學 321，共 9,418 處（已合併同座標同名）；ISCED 學制欄僅少數有填", "OSM schools 8,388, colleges 710 and universities 321: 9,418 in total (same-name same-coordinate duplicates merged); the ISCED field is filled for few", "OSM 学校 8,388・カレッジ 710・大学 321、計 9,418（同座標同名は統合）。ISCED 欄は少数のみ記入"), OSM_NOTE],
     popupNotes: [NEAREST, OFFSHORE],
     sourceOrg: OSM, sourceUrl: OSM_URL,
     license: ODBL, fetchedAt: MY_FETCHED_AT, loading: loading("學校", "schools", "学校"),

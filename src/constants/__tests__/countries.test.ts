@@ -478,11 +478,13 @@ describe("countries", () => {
     ["Kuala Lumpur", 101.6869, 3.139], ["Putrajaya", 101.6953, 2.9264], ["Labuan", 115.2308, 5.2831], ["Kota Kinabalu", 116.0735, 5.9804], ["Kuching", 110.3593, 1.5535],
     ["Johor Bahru", 103.7414, 1.4927], ["Tanjung Piai（南端）", 103.5136, 1.264], ["Kangar（Perlis）", 100.1944, 6.4414], ["Kota Bharu", 102.2386, 6.1254],
     ["Sandakan", 118.073, 5.8402], ["Kudat", 116.84, 6.88], ["Banggi 島北端", 117.1, 7.3], ["Semporna", 118.61, 4.48], ["Mataking 島", 118.95, 4.58], ["Lahad Datu", 118.33, 5.03], ["Selingan 島", 118.06, 6.18],
+    ["Layang-Layang（Swallow Reef，南沙，馬來西亞實際管轄）", 113.8456, 7.3667],
     ["Langkawi", 99.8, 6.35], ["Tioman", 104.17, 2.8], ["Tawau", 117.8871, 4.2447], ["Miri", 113.9855, 4.3995], ["Limbang", 115.0108, 4.7548], ["Padang Besar", 100.3167, 6.6586],
   ] as const)("%s 屬於馬來西亞", (_name, lng, lat) => {
     expect(countryForPoint(lng, lat)).toBe("MY");
   });
   it.each([
+    ["Pagasa 島（菲律賓，南沙）", 114.2833, 11.0553], ["Spratly 島（越南，南沙）", 111.9167, 8.6333], ["Itu Aba／太平島（臺灣，南沙）", 114.3667, 10.3733],
     ["Singapore", 103.8198, 1.3521], ["Bandar Seri Begawan（汶萊）", 114.9398, 4.9031], ["Hat Yai（泰國）", 100.4747, 7.0086], ["Medan（印尼）", 98.6722, 3.5952],
     ["Pontianak（印尼）", 109.3425, -0.0263], ["Betong（泰國）", 101.0711, 5.7736],
   ] as const)("%s 不屬於馬來西亞", (_name, lng, lat) => {

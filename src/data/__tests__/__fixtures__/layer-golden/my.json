@@ -2946,7 +2946,7 @@
         "label": "類別",
         "options": [
           {
-            "label": "Prasarana 捷運線形（雙向各一條）",
+            "label": "Prasarana 捷運線形（雙向合併為一條）",
             "value": "shape"
           }
         ],

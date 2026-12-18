@@ -108,7 +108,7 @@ const MY_DATA_MANIFEST_ENTRIES = Object.fromEntries(MY_DATA_SPECS.map((spec) => 
     expandable: true,
     color: spec.color,
     icon: m.icon,
-    upstream: { status: "verified", datasets: [{ datasetId: spec.file.replace(/\.pmtiles$/, ""), confidence: "HIGH" }], processing: `${phText(spec.sourceOrg)}；analytics pipelines/base_map/my/build_waves.py；district 歸屬以 geoBoundaries ADM2 面空間判定`, note: lic },
+    upstream: { status: "verified", datasets: [{ datasetId: spec.file.replace(/(_v2)?\.pmtiles$/, ""), confidence: "HIGH" }], processing: `${phText(spec.sourceOrg)}；analytics pipelines/base_map/my/build_waves.py；district 歸屬以 geoBoundaries ADM2 面空間判定`, note: lic },
     dataClass: "D",
     source: { kind: "custom", note: `usePhDataLayer（馬來西亞規格）自建 mapbox-pmtiles source；source-layer=${layers}`, staticAssets: [`./world/${spec.file}`] },
     legend: spec.key,

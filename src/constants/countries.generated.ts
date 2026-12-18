@@ -1,7 +1,7 @@
 // ⚠️ 自動產生，請勿手改：PULSE_DATA_ROOT=<pulse-data> npx tsx scripts/countries/gen-countries.ts
 // 正本：pulse-data countries/countries.json（網站與 MCP 共用；陣列順序是語意，判國先比國家順序、再比框順序）
-// source-sha256: 0ff609478affd5fc56f039035e614bbf72ad7895289d2c584dd468721f78606e
-// payload-sha256: 862c925b420321d3aa255d6a43ddbf26901d01ce19d16acde0c360f479ab173b
+// source-sha256: 8d75bda073c1ed1b960444a2210528cd416e42c2d14e3143c1196e7697706a75
+// payload-sha256: 62398dd782e81435b6dd2e6a04ab3818de9ff3b4618289c9f9706dc32086ef52
 
 export type CountryCode = "TW" | "JP" | "FR" | "GB" | "KR" | "CA" | "IE" | "PH" | "VN" | "MY" | "TH" | "ID" | "CN" | "PR" | "GU" | "US" | "NO" | "EE" | "NL" | "CH" | "LU" | "AT" | "FI" | "DK" | "MT";
 
@@ -774,7 +774,8 @@ export const GENERATED_COUNTRIES: readonly GeneratedCountry[] =
       [110.28,1.03,111.05,1.05],
       [100.3221,6.6623,100.3241,6.6643],
       [101.9733,6.0164,101.9773,6.0204],
-      [103.4817,4.34,103.4827,4.341]
+      [103.4817,4.34,103.4827,4.341],
+      [113.8,7.33,113.89,7.42]
     ]
   },
   {

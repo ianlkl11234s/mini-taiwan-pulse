@@ -13297,11 +13297,11 @@
    "s3_key": "deploy-assets/world/my_earthquakes_usgs.pmtiles"
   },
   {
-   "path": "public/world/my_education_osm.pmtiles",
-   "bytes": 3817014,
-   "sha256": "be0bd7592b5e6224b4bf399f159b64e53b14fd71eb4a7fb6edb80f5bc7294b83",
+   "path": "public/world/my_education_osm_v2.pmtiles",
+   "bytes": 3817249,
+   "sha256": "ffc44f89a3ed4465085d634bcf74dead45f645b5a218bf9b4efb367bd3dd5e0b",
    "delivery": "r2",
-   "s3_key": "deploy-assets/world/my_education_osm.pmtiles"
+   "s3_key": "deploy-assets/world/my_education_osm_v2.pmtiles"
   },
   {
    "path": "public/world/my_emission_sources_ct.pmtiles",
@@ -13556,11 +13556,11 @@
    "s3_key": "deploy-assets/world/my_rail_osm.pmtiles"
   },
   {
-   "path": "public/world/my_rail_shapes_gtfs.pmtiles",
-   "bytes": 74422,
-   "sha256": "f6f3c7945fc0854cc1efbf259745a2615cb5c55d63fadd378ce1b01d246ab2dc",
+   "path": "public/world/my_rail_shapes_gtfs_v2.pmtiles",
+   "bytes": 54243,
+   "sha256": "d9404d5d516a326b409007b4c62ce4b9f4eb3ed2b303c1fc536fad48fd5c1d1d",
    "delivery": "r2",
-   "s3_key": "deploy-assets/world/my_rail_shapes_gtfs.pmtiles"
+   "s3_key": "deploy-assets/world/my_rail_shapes_gtfs_v2.pmtiles"
   },
   {
    "path": "public/world/my_renewables_osm.pmtiles",
@@ -13640,11 +13640,11 @@
    "s3_key": "deploy-assets/world/my_tide_gauges_psmsl.pmtiles"
   },
   {
-   "path": "public/world/my_toll_osm.pmtiles",
-   "bytes": 258813,
-   "sha256": "ca3a848d23e68aebf04ba632252c42dc23e5a389e4673d7d3eed905883bf552e",
+   "path": "public/world/my_toll_osm_v2.pmtiles",
+   "bytes": 258997,
+   "sha256": "4701188caccfc504bae632952cb54a77b6adc22acba6c861d92986e282c616a2",
    "delivery": "r2",
-   "s3_key": "deploy-assets/world/my_toll_osm.pmtiles"
+   "s3_key": "deploy-assets/world/my_toll_osm_v2.pmtiles"
   },
   {
    "path": "public/world/my_tourism_osm.pmtiles",
