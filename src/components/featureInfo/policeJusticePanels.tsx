@@ -1,4 +1,4 @@
-import { Row, SourceFooter } from "./shared";
+import { PopupDetails, Row, SourceFooter } from "./shared";
 import { RADIUS, FONT_SIZE } from "../../styles/designTokens";
 import { LIGHT_FEATURE, useFeatureTheme } from "./featureTheme";
 import { categoricalColor, categoricalNeutral } from "../../map/mapStyleScale";
@@ -147,10 +147,9 @@ export function SpeedZoneSegmentPanel({ props }: PanelProps) {
       <Row label={t("popup.policeJustice.speedZoneVintage")} value={vintage} />
       {hasShape && <Note>{isPoint ? t("popup.policeJustice.speedZonePointNote") : t("popup.policeJustice.speedZoneLineNote")}</Note>}
       {!isPoint && basis && (
-        <details style={{ marginTop: 4 }}>
-          <summary style={{ fontSize: FONT_SIZE.xs, cursor: "pointer" }}>{t("popup.policeJustice.speedZoneBasis")}</summary>
+        <PopupDetails summary={t("popup.policeJustice.speedZoneBasis")}>
           <Note>{basis}</Note>
-        </details>
+        </PopupDetails>
       )}
       <SourceFooter props={{ ...SPEED_ZONE_SEGMENT_SOURCE, source_url: String(props.src_url ?? ""), fetched_at: String(props.fetched_at ?? SPEED_ZONE_SEGMENT_SOURCE.fetched_at) }} />
     </>

@@ -29,21 +29,33 @@ export const TAOYUAN_REPORT_SOURCE = {
   fetched_at: "2026-12-18",
 } as const;
 
-/** 目前年份／類別索引 → 讀取的屬性名。 */
-export function taoyuanReportProperty(yearIdx = TAOYUAN_REPORT_YEARS.indexOf(TAOYUAN_REPORT_DEFAULT_YEAR), categoryIdx = 0): string {
-  const year = TAOYUAN_REPORT_YEARS[yearIdx] ?? TAOYUAN_REPORT_DEFAULT_YEAR;
-  return `${categoryIdx === 1 ? "parking" : "reports"}_${year}`;
+const DEFAULT_YEAR_IDX = TAOYUAN_REPORT_YEARS.indexOf(TAOYUAN_REPORT_DEFAULT_YEAR);
+/** 類別索引 → 欄位前綴（明確對照；0＝全部、1＝停車，其他索引不認得）。 */
+const TAOYUAN_CATEGORY_PREFIX: Readonly<Record<number, string>> = { 0: "reports", 1: "parking" };
+
+/** 目前年份／類別索引 → 讀取的屬性名；未設定用預設，認不得的索引回 null（不默默退回預設年）。 */
+export function taoyuanReportProperty(yearIdx: number = DEFAULT_YEAR_IDX, categoryIdx = 0): string | null {
+  const year = TAOYUAN_REPORT_YEARS[yearIdx];
+  const prefix = TAOYUAN_CATEGORY_PREFIX[categoryIdx];
+  return year === undefined || prefix === undefined ? null : `${prefix}_${year}`;
 }
-/** 有值（數字）才上色；null／缺＝遮蔽，畫成「無資料」灰，不當 0。 */
-export function taoyuanReportColor(yearIdx?: number, categoryIdx?: number): unknown[] {
+/** 有值（數字）才上色；null／缺＝遮蔽，畫成「無資料」灰，不當 0。索引認不得時整層不畫。 */
+export function taoyuanReportColor(yearIdx?: number, categoryIdx?: number): unknown[] | string {
   const prop = taoyuanReportProperty(yearIdx, categoryIdx);
+  if (!prop) return TAOYUAN_REPORT_NODATA_COLOR;
   const steps = TAOYUAN_REPORT_CLASSES.slice(1).flatMap((c) => [c.min, c.color]);
   return ["case", ["==", ["typeof", ["get", prop]], "number"],
     ["step", ["get", prop], TAOYUAN_REPORT_CLASSES[0].color, ...steps],
     TAOYUAN_REPORT_NODATA_COLOR];
 }
 export function taoyuanReportHasValue(yearIdx?: number, categoryIdx?: number): unknown[] {
-  return ["==", ["typeof", ["get", taoyuanReportProperty(yearIdx, categoryIdx)]], "number"];
+  const prop = taoyuanReportProperty(yearIdx, categoryIdx);
+  return prop ? ["==", ["typeof", ["get", prop]], "number"] : ["literal", false];
+}
+/** 填色不透明度：認得的索引才畫；認不得＝0（不顯示）。 */
+export function taoyuanReportFillOpacity(yearIdx: number | undefined, categoryIdx: number | undefined, opacity: number): unknown {
+  if (!taoyuanReportProperty(yearIdx, categoryIdx)) return 0;
+  return ["case", taoyuanReportHasValue(yearIdx, categoryIdx), opacity, opacity * 0.3];
 }
 
 // ── 事故路口群聚（C30）──────────────────────────────────────────

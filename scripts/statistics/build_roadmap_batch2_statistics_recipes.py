@@ -802,10 +802,11 @@ def tr_notes(item: str, measure: str) -> list[str]:
 
 
 def tr_label(item: str, item_label: str, measure_label: str) -> str:
-    """圖層標題（圖例標題）：去掉選單用的「2025 類別：」前綴；總件數不重複「舉發」。"""
+    """圖層標題（圖例標題）：去掉選單用的「2025 類別：」前綴；總件數不重複「舉發」；單位（%）與「執法量」口徑放圖例單位與說明，不進標題。"""
+    measure = measure_label.split("（")[0]
     if item == "total":
-        return "舉發總件數（執法量）" if measure_label == "件數" else f"舉發{measure_label}（執法量）"
-    return f"{item_label.replace('2025 類別：', '')}舉發{measure_label}（執法量）"
+        return "舉發總件數" if measure == "件數" else f"舉發{measure}"
+    return f"{item_label.replace('2025 類別：', '')}舉發{measure}"
 
 
 def tr_layer(item: str, measure: str) -> dict:

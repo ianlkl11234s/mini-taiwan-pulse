@@ -360,7 +360,7 @@ import {
   treatmentCategoryFilter,
 } from "../data/harmReductionTypes";
 import { TECH_ENFORCEMENT_EQUIP_OPTIONS, TECH_ENFORCEMENT_URL, techEnforcementFilter } from "../data/techEnforcementTypes";
-import { HOTSPOT_COLOR, HOTSPOT_URLS, TAOYUAN_REPORT_URL, hotspotRadius, hotspotYearInFile, taoyuanReportColor, taoyuanReportHasValue } from "../data/trafficEnforcementTypes";
+import { HOTSPOT_COLOR, HOTSPOT_URLS, TAOYUAN_REPORT_URL, hotspotRadius, hotspotYearInFile, taoyuanReportColor, taoyuanReportFillOpacity, taoyuanReportProperty } from "../data/trafficEnforcementTypes";
 import {
   DISASTER_RESOURCE_HOLDER_OPTIONS, FIRING_AGENCY_OPTIONS, NUCLEAR_EPZ_KIND_OPTIONS, TAICHUNG_A3_VEHICLE_OPTIONS, TRAFFIC_ACCIDENT_CLASS_OPTIONS, TSUNAMI_SIREN_COLOR,
   disasterResourceHolderFilter, firingAgencyFilter, g36ColorExpression, nuclearEpzKindFilter, taichungA3Filter, trafficAccidentFilter,
@@ -9480,12 +9480,12 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
     layers: [
       { suffix: "fill", type: "fill", paint: (_dark, p) => ({
         "fill-color": taoyuanReportColor(p?.twTaoyuanReportGridYearIdx, p?.twTaoyuanReportGridCategoryIdx) as unknown as string,
-        "fill-opacity": ["case", taoyuanReportHasValue(p?.twTaoyuanReportGridYearIdx, p?.twTaoyuanReportGridCategoryIdx), p?.twTaoyuanReportGridOpacity ?? 0.8, (p?.twTaoyuanReportGridOpacity ?? 0.8) * 0.3] as unknown as number,
+        "fill-opacity": taoyuanReportFillOpacity(p?.twTaoyuanReportGridYearIdx, p?.twTaoyuanReportGridCategoryIdx, p?.twTaoyuanReportGridOpacity ?? 0.8) as unknown as number,
       }) },
       { suffix: "outline", type: "line", minzoom: 12, paint: (dark, p) => ({
         "line-color": dark ? "#e2e8f0" : "#475569",
         "line-width": 0.4,
-        "line-opacity": Math.min(1, (p?.twTaoyuanReportGridOpacity ?? 0.8) * 0.8),
+        "line-opacity": taoyuanReportProperty(p?.twTaoyuanReportGridYearIdx, p?.twTaoyuanReportGridCategoryIdx) ? Math.min(1, (p?.twTaoyuanReportGridOpacity ?? 0.8) * 0.8) : 0,
       }) },
     ],
   },

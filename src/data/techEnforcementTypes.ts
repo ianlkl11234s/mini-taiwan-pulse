@@ -5,20 +5,23 @@
  * 色票是資料語意色（design-system spec §3.16），刻意不進 designTokens。
  * 圖例不放件數：件數由檔案決定，寫死會和資料脫節（handoff 圖例件數合計 1,110，檔內實為 1,157）。
  */
+import { MAP_CATEGORICAL } from "../map/categoricalPalette";
 import { allMultiSelectBitmask, selectedMultiSelectValues } from "./multiSelectMapbox";
 
 const OGDL_TW = "政府資料開放授權條款第1版";
 
 /** 圖例＝設備類型 equip_primary（取締項目可多選，不適合當圖例分類）。 */
+// 色取 MAP_CATEGORICAL（C-5 類別色盤，暗底版；色相分明、色弱模擬已驗證），不自挑 hex；未載設備類型用中性色。
+const EQUIP_COLOR = (index: number) => MAP_CATEGORICAL.dark[index]!;
 export const TECH_ENFORCEMENT_EQUIP_OPTIONS = [
-  { value: "intersection_multi", label: "路口多功能", color: "#e11d48" },
-  { value: "light_rail", label: "輕軌沿線", color: "#0ea5e9" },
-  { value: "parking", label: "違規停車", color: "#f59e0b" },
-  { value: "pedestrian", label: "不停讓行人", color: "#22c55e" },
-  { value: "vehicle_ban", label: "禁行車種", color: "#8b5cf6" },
-  { value: "section_speed", label: "區間測速", color: "#b91c1c" },
-  { value: "tunnel", label: "雪山隧道", color: "#0f766e" },
-  { value: "unspecified", label: "來源未載設備類型", color: "#94a3b8" },
+  { value: "intersection_multi", label: "路口多功能", color: EQUIP_COLOR(0) },
+  { value: "light_rail", label: "輕軌沿線", color: EQUIP_COLOR(2) },
+  { value: "parking", label: "違規停車", color: EQUIP_COLOR(3) },
+  { value: "pedestrian", label: "不停讓行人", color: EQUIP_COLOR(6) },
+  { value: "vehicle_ban", label: "禁行車種", color: EQUIP_COLOR(4) },
+  { value: "section_speed", label: "區間測速", color: EQUIP_COLOR(1) },
+  { value: "tunnel", label: "雪山隧道", color: EQUIP_COLOR(5) },
+  { value: "unspecified", label: "來源未載設備類型", color: MAP_CATEGORICAL.neutral.dark },
 ] as const;
 
 /** 取締項目篩選：value 即 GeoJSON 的平面布林欄名（tag_*）。選項順序＝bitmask 位元，不可任意調動。 */
