@@ -370,7 +370,7 @@ export const FR_DATA_SPECS: readonly FrLayerSpec[] = [
       { prop: "dep_name", label: l3("省（Département）", "Department", "県（デパルトマン）"), unlessSameAs: "com_name" },
     ],
     legendNotes: [
-      l3("INSEE 法定人口÷面積（EPSG:6933 等積投影）：101 省、34,875 市鎮，全國 6,835 萬人；INSEE 200 m 格網（Filosofi）下載點 2026-12-05 失效，暫用市鎮", "INSEE legal population ÷ area (equal-area EPSG:6933): 101 departments and 34,875 communes, 68.35 million people in total; the INSEE 200 m grid (Filosofi) download failed on 2026-12-05, so communes are used for now", "INSEE 法定人口÷面積（正積図法 EPSG:6933）：101 県・34,875 コミューン、全国 6,835 万人。INSEE 200 m メッシュ（Filosofi）は 2026-12-05 時点で取得不可のためコミューン単位"),
+      l3("INSEE 法定人口÷面積（以等積投影計算面積）：101 省、34,875 市鎮，全國 6,835 萬人；INSEE 200 m 格網（Filosofi）下載點 2026-12-05 失效，暫用市鎮", "INSEE legal population ÷ area (equal-area EPSG:6933): 101 departments and 34,875 communes, 68.35 million people in total; the INSEE 200 m grid (Filosofi) download failed on 2026-12-05, so communes are used for now", "INSEE 法定人口÷面積（正積図法 EPSG:6933）：101 県・34,875 コミューン、全国 6,835 万人。INSEE 200 m メッシュ（Filosofi）は 2026-12-05 時点で取得不可のためコミューン単位"),
     ],
     popupNotes: [], sourceOrg: "INSEE — Populations légales；IGN ADMIN EXPRESS", sourceUrl: "https://www.insee.fr/fr/statistiques/zones/7725600",
     license: LO2_L, fetchedAt: FR_FETCHED_AT, opacity: 0.7, loading: loading("人口密度", "population density", "人口密度"),

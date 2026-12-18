@@ -14,6 +14,7 @@
 
 import { onRecordExtended } from "../countries/slots";
 import type { LayerVisibility } from '../types';
+import type { SourceText } from './layerSourceInfo';
 import { manifestUpstream, type ManifestKey } from './layerManifest';
 
 export type UpstreamStatus = 'verified' | 'pulse_only' | 'catalog_missing';
@@ -50,8 +51,11 @@ export interface UpstreamRef {
   derivedFromDatasets?: string[];
   /** Classification of the derivation operation — for UI grouping and future-proofing compound analyses. */
   derivationType?: DerivationType;
-  /** Short human-readable description of how the data is generated/processed. */
+  /** 技術版處理紀錄（程式、檔名、欄位、縮放級數都可以寫）：給搜尋、MCP、capability-audit 用，面板不顯示。 */
   processing?: string;
+  /** 給讀者看的白話處理說明：資料從哪來、做了什麼，一兩句；不寫程式名、檔名、欄位名、縮放級數、更新頻率。
+   *  「說明・來源」的派生分析區塊只顯示這一欄（pulse_only 必填，`plainText.test.ts` 守門）。 */
+  processingText?: SourceText;
 
   /** Free-form reason when status != 'verified' */
   note?: string;
