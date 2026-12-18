@@ -73,7 +73,7 @@ export function attachRegionalStatistics(map: mapboxgl.Map, getIsDark: () => boo
   if (primary) for (const key of STATISTICS_RENDER_KEYS) {
     const recipe = statisticsRenderRecipe(key);
     const fallback = statisticsReleaseFallback(key);
-    regionalStatisticsStore.registerRecipe(key, { layerKey: key, datasetId: recipe.dataset_id, indicatorId: recipe.indicator_id, level: recipe.level, label: recipe.label, dimensions: recipe.dimensions, ...('releaseId' in recipe ? { releaseId: recipe.releaseId, allowReleaseFallback: true } : {}), ...(fallback ? { releaseFallback: fallback } : {}), ...('includeHealth' in recipe ? { includeHealth: recipe.includeHealth } : {}) });
+    regionalStatisticsStore.registerRecipe(key, { layerKey: key, datasetId: recipe.dataset_id, indicatorId: recipe.indicator_id, level: recipe.level, label: recipe.label, dimensions: recipe.dimensions, ...('releaseId' in recipe ? { releaseId: recipe.releaseId, allowReleaseFallback: true } : {}), ...(fallback ? { releaseFallback: fallback } : {}), ...('includeHealth' in recipe ? { includeHealth: recipe.includeHealth } : {}), ...('valueTransform' in recipe ? { valueTransform: recipe.valueTransform } : {}) });
   }
   /**
    * @param fromStyleLoad 換底圖（setStyle）後的 style.load：此時 `isStyleLoaded()` 可能仍為 false，

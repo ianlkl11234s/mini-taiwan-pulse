@@ -6,15 +6,14 @@
  *   色階門檻與配色相同只畫一組色票，不同就「左側」「右側」兩排並列；狀態列、出典與註記只出現一次，預設收合成「說明 ›」。
  * 由 `StatisticsDetails.tsx` 的 `StatisticsLegend` 包著用；`View` 由它傳入（避免兩檔互相 import）。
  */
-import { useState, useSyncExternalStore, type ComponentType, type ReactNode } from "react";
-import { ChevronRight } from "lucide-react";
-import { LegendNote, useLegendTheme } from "../legend/legendKit";
+import { useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentType, type CSSProperties, type ReactNode } from "react";
+import { LegendNote, LegendNotesDisclosure, useLegendTheme } from "../legend/legendKit";
 import { useLocale } from "../../state/localeStore";
 import { compareSideOf, useCompareSideState } from "../../state/compareStore";
 import { compareLegendSplit, compareSplitActive, statisticsRightStoreKey } from "../../state/compareStatistics";
 import { regionalStatisticsStore } from "../../state/regionalStatisticsStore";
 import { isStatisticsRenderLayer, type StatisticsRenderKey } from "../../data/regionalStatisticsRecipes";
-import { FONT_CJK, FONT_SIZE, FONT_WEIGHT } from "../../styles/designTokens";
+import { FONT_SIZE, FONT_WEIGHT } from "../../styles/designTokens";
 
 export type StatisticsLegendPart = "title" | "period" | "rows" | "notes" | "status";
 
@@ -54,7 +53,6 @@ export function CompareStatisticsLegend({ layerKey, View, children }: { layerKey
 export function MergedCompareLegend({ layerKey, rightKey, View, splitRows }: { layerKey: StatisticsRenderKey; rightKey: string; View: ComponentType<StatisticsLegendViewProps>; splitRows: boolean }) {
   const { t } = useLocale();
   const theme = useLegendTheme();
-  const [notesOpen, setNotesOpen] = useState(false);
   const heading = { fontSize: FONT_SIZE.xs, fontWeight: FONT_WEIGHT.semibold, color: theme.textStrong, flex: "none" } as const;
   const sideLine = (label: string, key: string) => (
     <div style={{ display: "flex", gap: 4, fontSize: FONT_SIZE.sm, color: theme.textDefault }}>
@@ -77,23 +75,25 @@ export function MergedCompareLegend({ layerKey, rightKey, View, splitRows }: { l
     {splitRows
       ? <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>{column(t("compare.legendLeft"), layerKey)}{column(t("compare.legendRight"), rightKey)}</div>
       : <View layerKey={layerKey} part="rows" />}
-    <div>
-      <button
-        type="button"
-        aria-expanded={notesOpen}
-        onClick={() => setNotesOpen((open) => !open)}
-        style={{ display: "inline-flex", alignItems: "center", gap: 4, padding: "2px 0", border: 0, background: "transparent", color: theme.textMuted, cursor: "pointer", fontSize: FONT_SIZE.sm, fontFamily: FONT_CJK }}
-      >
-        {t("compare.legendNotes")}
-        <ChevronRight size={10} aria-hidden="true" style={{ transform: notesOpen ? "rotate(90deg)" : "none", transition: "transform 0.15s" }} />
-      </button>
-      {notesOpen && <div style={{ display: "grid", gap: 4 }}>
-        {/* 左右各自的出典／涵蓋註記（期別不同時健康度與來源可能不同） */}
-        <span style={heading}>{t("compare.legendLeftLabel")}</span>
-        <View layerKey={layerKey} part="notes" />
-        <span style={heading}>{t("compare.legendRightLabel")}</span>
-        <View layerKey={layerKey} storeKey={rightKey} part="notes" />
-      </div>}
-    </div>
+    <LegendNotesDisclosure resetKey={layerKey}>
+      <SideNotes layerKey={layerKey} rightKey={rightKey} View={View} heading={heading} />
+    </LegendNotesDisclosure>
   </div>;
+}
+
+/** 左右各自的涵蓋註記（期別不同時健康度可能不同）；兩側文字完全相同就只顯示一份，不重複 */
+function SideNotes({ layerKey, rightKey, View, heading }: { layerKey: StatisticsRenderKey; rightKey: string; View: ComponentType<StatisticsLegendViewProps>; heading: CSSProperties }) {
+  const { t } = useLocale();
+  const leftRef = useRef<HTMLDivElement>(null);
+  const rightRef = useRef<HTMLDivElement>(null);
+  const [same, setSame] = useState(false);
+  useLayoutEffect(() => {
+    setSame(Boolean(leftRef.current && rightRef.current) && leftRef.current!.textContent === rightRef.current!.textContent);
+  });
+  return <>
+    {!same && <span style={heading}>{t("compare.legendLeftLabel")}</span>}
+    <div ref={leftRef}><View layerKey={layerKey} part="notes" /></div>
+    {!same && <span style={heading}>{t("compare.legendRightLabel")}</span>}
+    <div ref={rightRef} style={same ? { display: "none" } : undefined}><View layerKey={layerKey} storeKey={rightKey} part="notes" /></div>
+  </>;
 }

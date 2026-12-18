@@ -331,6 +331,16 @@ describe('regional statistics R2 CDN contract', () => {
     expect(result.effectiveRecipe).toMatchObject({ releaseId: 'r-113', dimensions: { roc_year: '113' }, allowReleaseFallback: false });
   });
 
+  it('without a releaseId the default is the latest period even when the manifest lists releases out of order', async () => {
+    const jun = { ...release, release_id: 'r-2026-06', period_start: '2026-06-01', period_end: '2026-06-30' };
+    const may = { ...release, release_id: 'r-2026-05', period_start: '2026-05-01', period_end: '2026-05-31' };
+    const nov = { ...release, release_id: 'r-2026-11', period_start: '2026-11-01', period_end: '2026-11-30' };
+    const jan = { ...release, release_id: 'r-2016-01', period_start: '2016-01-01', period_end: '2016-01-31' };
+    install({ releases: [jun, may, nov, jan], responseRelease: nov });
+    const result = await loadRegionalStatistics(recipe);
+    expect(result.values.release.release_id).toBe('r-2026-11');
+  });
+
   it('does not replace explicit user choices and errors without a compatible fallback', async () => {
     install({ releases: [release] });
     await expect(loadRegionalStatistics({ ...recipe, releaseId: 'withdrawn-user-choice', allowReleaseFallback: false })).rejects.toThrow('指定統計期別尚未公開或已撤回');

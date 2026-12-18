@@ -172,7 +172,8 @@ function buildModel(key: string, side: 'left' | 'right' = 'left'): StatisticsMod
   // 環境／人口／成癮與減害／崩塌／atlas 統計的期別即 exact tuple（含 dimensions），必須走白名單分支，不可列原始 releases。
   if (!hasDims && hasRelease && !environment && !demographics && !addiction && !landslide && !atlas) {
     // 沒有 exact tuple 維度的 recipe：直接列公開期別（舊版「資料期別」單選）。
-    tuples = state.releases.map((release) => ({
+    // 增量發布後清單順序不保證新到舊：選單固定由新到舊（與 loader 預設取最新期別一致）
+    tuples = [...state.releases].sort((a, b) => b.period_end.localeCompare(a.period_end) || b.period_start.localeCompare(a.period_start) || b.release_id.localeCompare(a.release_id)).map((release) => ({
       values: tupleValues(specs, { releaseId: release.release_id, dimensions: {} }),
       apply: () => {
         regionalStatisticsStore.setSelection(storeKey, { ...(state.selection ?? statisticsRecipe(layerKey)), releaseId: release.release_id, allowReleaseFallback: false });

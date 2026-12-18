@@ -231,5 +231,16 @@
   "enum.statGroup.公園綠地廣場": "Parks, green space and plazas",
   "enum.statGroup.國土利用一級用地": "Land use by primary class",
   "enum.statGroup.健保第五、六類身心障礙者": "NHI Category 5 and 6 people with disabilities",
-  "enum.statGroup.行動通信基地臺執照數": "Mobile base station licences"
+  "enum.statGroup.行動通信基地臺執照數": "Mobile base station licences",
+  "enum.statGroup.各部門用電（月）": "Electricity by sector (monthly)",
+  "enum.statGroup.機關用電占比（年）": "Institutional electricity share (annual)",
+  "enum.statGroup.營業用電（年）": "Commercial electricity (annual)",
+  "enum.statGroup.電力用電（年）": "Power-tariff electricity (annual)",
+  "enum.statGroup.契約容量（年底）": "Contract capacity (year-end)",
+  "enum.statGroup.電動車專用電價用電（年）": "EV-tariff electricity (annual)",
+  "enum.statGroup.非營業用電（村里，2023）": "Non-business electricity (village, 2023)",
+  "enum.statGroup.大專以上人口占比（戶籍）": "Tertiary-educated share (registered population)",
+  "enum.statGroup.不識字率（戶籍）": "Illiteracy rate (registered population)",
+  "enum.statGroup.大專以上占比性別差（女減男）": "Tertiary-education gender gap (women minus men)",
+  "enum.statGroup.大專以上占比（依年齡層）": "Tertiary-educated share by age group"
 }

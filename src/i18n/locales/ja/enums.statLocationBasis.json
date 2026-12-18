@@ -107,5 +107,10 @@
   "enum.statLocationBasis.房屋座落地址 geocode 後所在的鄉鎮市區": "物件所在地住所のジオコード後の所在郷鎮市区",
   "enum.statLocationBasis.土地所在鄉鎮市區（國土利用現況調查，111–112、113–114 年）": "土地の所在する郷鎮市区（土地利用現況調査、2022～2023年・2024～2025年）",
   "enum.statLocationBasis.被保險人身心障礙者所屬鄉鎮市區（健保署統計；來源未說明依戶籍或投保地）": "障害のある被保険者の所属する郷鎮市区（健保署統計。戸籍地か加入地かは出典に明記なし）",
-  "enum.statLocationBasis.基地臺執照所載鄉鎮市區": "基地局免許に記載された郷鎮市区"
+  "enum.statLocationBasis.基地臺執照所載鄉鎮市區": "基地局免許に記載された郷鎮市区",
+  "enum.statLocationBasis.縣市": "県市",
+  "enum.statLocationBasis.台電電表所在村里（舊村里碼對到現行村里；非營業用戶）": "台電の電力メーターがある村里（旧村里コードを現行村里に対応；非営業用）",
+  "enum.statLocationBasis.戶籍所在縣市": "戸籍所在の県市",
+  "enum.statLocationBasis.戶籍所在鄉鎮市區（由村里列加總）": "戸籍所在の郷鎮市区（村里の合計）",
+  "enum.statLocationBasis.戶籍所在村里（現行界線的身分對應）": "戸籍所在の村里（現行境界への対応）"
 }

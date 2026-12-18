@@ -111,5 +111,6 @@
   "popup.policeJustice.taichungA3Vehicle": "當事車種",
   "popup.policeJustice.taichungA3HitRun": "肇事逃逸",
   "popup.policeJustice.taichungA3Undecoded": "{code}（未解碼）",
-  "popup.policeJustice.taichungA3Note": "資料期間 {period}；A3 為僅財損事故，無死傷；欄位多半未填，空白不顯示"
+  "popup.policeJustice.taichungA3Note": "資料期間 {period}；A3 為僅財損事故，無死傷；欄位多半未填，空白不顯示",
+  "popup.policeJustice.accidentLocationNote": "部分事故位置為警方登錄的概略位置，可能與實際地點不同"
 }

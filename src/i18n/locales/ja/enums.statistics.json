@@ -607,5 +607,13 @@
   "enum.statDimValue.insurance_category.第六類（地區人口）": "第6類（地域人口）",
   "enum.statDim.generation": "通信世代",
   "enum.statDimValue.generation.4G": "4G",
-  "enum.statDimValue.generation.5G": "5G"
+  "enum.statDimValue.generation.5G": "5G",
+  "enum.statDimValue.sector.services": "サービス業",
+  "enum.statDimValue.sector.industry": "工業",
+  "enum.statDimValue.sector.agri_forestry_fishery_animal": "農林水産・畜産",
+  "enum.statDimValue.age_group.25-34歲": "25〜34歳",
+  "enum.statDimValue.age_group.65歲以上": "65歳以上",
+  "enum.statMetric.不識字率（戶籍）": "非識字率（戸籍人口）",
+  "enum.statMetric.大專以上占比（依年齡層，戶籍）": "大学・専門学校以上の割合・年齢層別（戸籍人口）",
+  "enum.statMetric.大專以上人口占比（戶籍）": "大学・専門学校以上の割合（戸籍人口）"
 }

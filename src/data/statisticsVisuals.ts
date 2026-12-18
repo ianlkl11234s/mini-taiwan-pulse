@@ -312,6 +312,9 @@ const ATLAS_KEY_ICONS: ReadonlyArray<readonly [RegExp, ThemeName, LucideIcon]> =
   [/^statsCensusMovedFrom/, 'population', ArrowLeftRight],
   [/^statsIndigenousTribe/, 'population', Feather],
   [/^statsResidentialKwh/, 'utilities', Zap],
+  // 用電（2026-12-18）：部門、機關、營業、電力、契約容量、電動車、村里非營業用電＝公用事業 GnBu；教育程度（戶籍）＝教育 Purples，不新增色票。
+  [/^statsElec|^statsCommercialKwh|^statsPowerUseKwh|^statsContractCapacity|^statsEvTariffKwh/, 'utilities', Zap],
+  [/^statsDemographics(?:County|Township|Village)(?:Tertiary|IlliteracyRate)/, 'education', GraduationCap],
   [/^statsCompany/, 'labor', Building2],
   // 村里／鄉鎮公司登記與實價登錄彙總（2026-11-27）：公司＝財稅與消費 labor 色票、買賣＝住宅 Oranges，不新增色票。
   [/^stats(?:Village|Township)Company/, 'labor', Building2],

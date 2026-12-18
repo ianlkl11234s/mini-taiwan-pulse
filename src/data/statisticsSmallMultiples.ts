@@ -57,6 +57,7 @@ export const SERIES_DIMENSION_KEYS: ReadonlySet<string> = new Set([
   '分類', '拍賣類別', '管理區分', '計畫區別', 'build_type', 'industry_code', 'industry_name',
   '主題', 'surname', 'origin', 'tribe',
   'land_use_class', 'insurance_category', 'age_group', 'generation',
+  'sector',
 ]);
 
 export interface SmallMultipleCandidate {

@@ -627,6 +627,144 @@ TW_GAPFILL_LAYERS = [
        disclosure="執照數，不是涵蓋率。114-12-31 起 4G 不含「4G 一般型基地臺」，不可與之前比較。", location_semantics="基地臺執照所載鄉鎮市區", source_title="行動通信業務基地臺統計數（區分鄉鎮，data.gov.tw 41256）"),
 ]
 
+# ── 用電（twElec）與教育程度（twEdu）（2026-12-18；analytics tw-stats-electricity／tw-stats-education；先用 stage_tw_elec_edu_handoff.py 整理）──
+# 用電的圖例說明、門檻、狀態標籤沿用 analytics 交付（passthrough）；群組、選項名稱與維度中文名由這裡決定。
+EL_DATA = "用電統計 Electricity Statistics"
+EL_TAB = "環境與資源 Environment & Resources"
+EL_TAB_A = "用電：部門與機關"
+EL_TAB_B = "用電：契約別（年）"
+EL_SECTOR_LABELS = {"residential": "住宅", "services": "服務業", "industry": "工業", "agri_forestry_fishery_animal": "農林漁牧"}
+EL_VILLAGE_SRC = "出典：台灣電力公司 各縣市非營業用戶售電量（data.gov.tw 83418 等 19 份）；政府資料開放授權條款-第1版。"
+EL_VILLAGE_NOTES = [
+    "只有 2023 年一年，不可當趨勢；非營業用戶不等於住宅，沒有戶數。",
+    "台電舊村里碼以同鄉鎮同名比對到現行村里；有值的村里度數占 83.2%。",
+    "臺南市（有值約 30%）與嘉義市（全部留空）留空最多。",
+    "澎湖縣、金門縣、連江縣台電沒有村里檔：未涵蓋，不是 0。",
+    "村里合計只有鄉鎮檔表燈非營業用的 88.0%～94.1%，兩者不可混用。",
+]
+EL_VILLAGE_DISC = "2023 年一年；村里碼對得上現行村里者才有值（82.7%），同鄉鎮有對不上者整鄉留空，不是 0。"
+EL_VILLAGE_STATUS = {"missing": "無資料（對不上現行村里，或同鄉鎮疑為里整併而整鄉留空；不是 0）", "not_applicable": "未涵蓋（台電沒有澎湖、金門、連江的村里檔；不是 0）"}
+
+
+EL_DISC = {
+    "statsElecServicesKwhCounty": "各部門每月售電量（度），不含機關用電；與年度機關占比口徑不同。",
+    "statsElecIndustryKwhCounty": "各部門每月售電量（度），不含機關用電；與年度機關占比口徑不同。",
+    "statsElecAgriKwhCounty": "各部門每月售電量（度），不含機關用電；與年度機關占比口徑不同。",
+    "statsElecSectorShareCounty": "占比分母是四部門合計（不含機關），與年度機關占比口徑不同，不可混用。",
+    "statsElecGovShareCounty": "機關含政府、路燈與大專院校；分母是縣市總用電，不可與部門占比混用。",
+    "statsCommercialKwhTownship": "營業用＝表燈營業用加低壓綜合營業用；不含電動車營業用。新竹市、嘉義市鄉鎮層未涵蓋。",
+    "statsCommercialKwhCounty": "營業用＝表燈營業用加低壓綜合營業用；不含電動車營業用。",
+    "statsPowerUseKwhTownship": "電力用電＝低壓電力加高壓及特高壓電力，不等於工業。新竹市、嘉義市鄉鎮層未涵蓋。",
+    "statsPowerUseKwhCounty": "電力用電＝低壓電力加高壓及特高壓電力，不等於工業。",
+    "statsContractCapacityTownship": "契約容量是約定上限，不是實際尖峰負載；取每年 12 月值。新竹市、嘉義市鄉鎮層未涵蓋。",
+    "statsContractCapacityCounty": "契約容量是約定上限，不是實際尖峰負載；取每年 12 月值。",
+    "statsEvTariffKwhTownship": "只含電動車專用電價用戶，不等於充電量；0 是來源列 0，斜線是未涵蓋。",
+    "statsEvTariffKwhCounty": "只含電動車專用電價用戶，不等於充電量（家用充電混在表燈）。",
+}
+
+
+EL_NOTE_REPL = [  # 前綴 → 新句（None＝刪）：出典在「說明・來源」；去掉 data.gov.tw 代號，每則 ≤2 行
+    ("出典：", None),
+    ("與 38959", "與年度用電比例（另列機關）口徑不同，不可混用。"),
+    ("分母是該縣市總用電", "分母是縣市總用電，與各部門占比口徑不同，不可混用。"),
+    ("新竹市（東、北、香山區）", "新竹市、嘉義市鄉鎮層未涵蓋（缺值，不是 0）。"),
+    ("按電表所在郵遞區", "鄉鎮依電表郵遞區對應；非現行鄉鎮的數值列未分配。"),
+    ("只含申請電動車專用電價", "只含電動車專用電價用戶；2022-09 起才有，2023 起整年。"),
+]
+EL_ZERO_REPL = {"0＝來源列 0（該區無電動車專用電價用電，有資料）；斜線＝未涵蓋": "0＝來源列 0（該區無電動車專用電價用電，有資料）。"}
+
+
+def el_notes(notes):
+    out = []
+    for note in notes:
+        for prefix, new in EL_NOTE_REPL:
+            if note.startswith(prefix):
+                note = new
+                break
+        if note:
+            out.append(note)
+    return out
+
+
+def el(key, group, group_label, option, tab_group, **extra):
+    extra.setdefault("disclosure", EL_DISC[key])
+    return dict(key=key, passthrough=True, group=group, group_label=group_label, option_label=option, subgroup=tab_group, tab_group=tab_group,
+                visual="utilities", theme_dir="infrastructure", **extra)
+
+
+TW_ELEC_LAYERS = [
+    el("statsElecServicesKwhCounty", "elecSector", "各部門用電（月）", "服務業・用電度數", EL_TAB_A),
+    el("statsElecIndustryKwhCounty", "elecSector", "各部門用電（月）", "工業・用電度數", EL_TAB_A),
+    el("statsElecAgriKwhCounty", "elecSector", "各部門用電（月）", "農林漁牧・用電度數", EL_TAB_A),
+    el("statsElecSectorShareCounty", "elecSector", "各部門用電（月）", "各部門占比（%）", EL_TAB_A, defaults={"sector": "residential"},
+       dim_values=["residential", "services", "industry", "agri_forestry_fishery_animal"], value_labels={"sector": EL_SECTOR_LABELS}, dim_labels={"sector": "部門"}),
+    el("statsElecGovShareCounty", "elecGov", "機關用電占比（年）", "縣市", EL_TAB_A),
+    el("statsCommercialKwhTownship", "tariffCommercial", "營業用電（年）", "鄉鎮", EL_TAB_B),
+    el("statsCommercialKwhCounty", "tariffCommercial", "營業用電（年）", "縣市", EL_TAB_B),
+    el("statsPowerUseKwhTownship", "tariffPower", "電力用電（年）", "鄉鎮", EL_TAB_B),
+    el("statsPowerUseKwhCounty", "tariffPower", "電力用電（年）", "縣市", EL_TAB_B),
+    el("statsContractCapacityTownship", "tariffCapacity", "契約容量（年底）", "鄉鎮", EL_TAB_B),
+    el("statsContractCapacityCounty", "tariffCapacity", "契約容量（年底）", "縣市", EL_TAB_B),
+    el("statsEvTariffKwhTownship", "tariffEv", "電動車專用電價用電（年）", "鄉鎮", EL_TAB_B, first_class_label="0（沒有這類用電）"),
+    el("statsEvTariffKwhCounty", "tariffEv", "電動車專用電價用電（年）", "縣市", EL_TAB_B),
+    dict(key="statsElecVillageNonbusinessKwh", group="tariffNonbusiness", group_label="非營業用電（村里，2023）", option_label="村里", subgroup=EL_TAB_B, tab_group=EL_TAB_B,
+         visual="utilities", theme_dir="infrastructure", digits=0, notes=EL_VILLAGE_NOTES, breaks=[2000000, 3000000, 5000000, 9000000], status=EL_VILLAGE_STATUS,
+         disclosure=EL_VILLAGE_DISC, location_semantics="台電電表所在村里（舊村里碼對到現行村里；非營業用戶）",
+         source_title="台灣電力公司各縣市非營業用戶售電量（data.gov.tw 83418 等 19 份）"),
+]
+
+ED_DATA = "教育程度統計 Education Attainment Statistics"
+ED_TAB = "人口與教育 Population & Education"
+ED_TAB_GROUP = "教育程度（戶籍）"
+ED_BASE = ["戶籍登記人口、15 歲以上、年底，不是普查常住口徑；比率由人數重算，不可平均或加總子區比率。"]
+ED_YEARS = {"county": "1997–2025 年。", "township": "2013–2025 年；2013、2014 年來源沒有性別。", "village": "2018–2025 年。"}
+ED_TERTIARY_DEF = "大專以上＝研究所＋大學＋專科（含五專後二年），不含五專前三年。"
+ED_TERTIARY_COUNTY_NOTE = "固定門檻以 2025 年可讀為準；早年多在最淺級（低於 20%）。"
+ED_VILLAGE_NOTE = ["村里是現行界線的身分對應，不是當年原生界線。", "分母少於 30 人遮蔽（交叉斜線）；30–99 人照算但比率不穩定。"]
+ED_STATUS = {"county": {"missing": "無資料（桃園 1997–2009 來源缺值；不是 0）", "suppressed": "遮蔽（分母少於 30 人）"},
+             "township": {"missing": "無資料（來源缺值；不是 0）", "suppressed": "遮蔽（分母少於 30 人）"},
+             "village": {"missing": "無資料（該年該鄉鎮有村里對不到現行界線而整鄉留空，或無此村里資料；不是 0）", "suppressed": "遮蔽（分母少於 30 人）"}}
+ED_GAP_NOTE = "性別差＝女性占比減男性占比（百分點）；顏色越深＝女性相對越低，不代表好壞。"
+ED_GAP_TOP = "−2 以上（含 0 與正值；0 以上＝女性較高）"
+ED_SEX = {"sex": {"total": "全部", "male": "男", "female": "女"}}
+
+
+ED_DISC = {
+    "tertiary": "戶籍 15 歲以上、年底；大專以上含專科（五專後二年），不是普查常住口徑。",
+    "illiteracy": "戶籍 15 歲以上、年底；不識字率＝不識字人數 ÷ 15 歲以上人口。",
+    "gap": "女性大專以上占比減男性占比（百分點）；負值＝女性較低。",
+    "age": "戶籍、年底；該年齡層大專以上人數 ÷ 該年齡層人口。",
+}
+ED_DISC_VILLAGE = " 村里為現行界線對應，對不上的鄉鎮整鄉留空。"
+
+
+def ed(key, group, group_label, option, label, level, digits, breaks, notes, **extra):
+    kind = "tertiary" if "Tertiary" in key and "Gap" not in key and "ByAge" not in key else "illiteracy" if "Illiteracy" in key else "gap" if "Gap" in key else "age"
+    extra.setdefault("disclosure", ED_DISC[kind] + (ED_DISC_VILLAGE if level == "village" else ""))
+    return dict(key=key, group=group, group_label=group_label, option_label=option, label=label, subgroup=ED_TAB_GROUP, tab_group=ED_TAB_GROUP, visual="education",
+                theme_dir="demographics", digits=digits, breaks=breaks, notes=[*ED_BASE, *([ED_TERTIARY_DEF] if kind != "illiteracy" else []), ED_YEARS[level], *notes], status=ED_STATUS[level],
+                location_semantics={"county": "戶籍所在縣市", "township": "戶籍所在鄉鎮市區（由村里列加總）", "village": "戶籍所在村里（現行界線的身分對應）"}[level],
+                source_title="內政部戶籍登記教育程度（縣市：統計查詢網；鄉鎮、村里：戶政司 RIS，data.gov.tw 8409）", **extra)
+
+
+def ed_pct(level):
+    return dict(unit="%", value_transform="times_100", defaults={"sex": "total"}, dim_values=["total", "male", "female"], value_labels=ED_SEX, dim_labels={"sex": "性別"})
+
+
+TW_EDU_LAYERS = [
+    ed("statsDemographicsCountyTertiaryShare", "eduTertiary", "大專以上人口占比（戶籍）", "縣市", "大專以上人口占比（戶籍）", "county", 1, [20, 32, 40, 48, 55], ["縣市依現行 22 縣市回溯合併。", ED_TERTIARY_COUNTY_NOTE], **ed_pct("county")),
+    ed("statsDemographicsTownshipTertiaryShare", "eduTertiary", "大專以上人口占比（戶籍）", "鄉鎮", "大專以上人口占比（戶籍）", "township", 1, [25, 30, 36, 42, 50], ["鄉鎮由村里列加總人數。"], **ed_pct("township")),
+    ed("statsDemographicsVillageTertiaryShare", "eduTertiary", "大專以上人口占比（戶籍）", "村里", "大專以上人口占比（戶籍）", "village", 1, [30, 36, 42, 48, 56], ED_VILLAGE_NOTE, **ed_pct("village")),
+    ed("statsDemographicsCountyIlliteracyRate", "eduIlliteracy", "不識字率（戶籍）", "縣市", "不識字率（戶籍）", "county", 1, [0.4, 0.8, 1.6, 3.2, 6.4], ["不識字率＝不識字人數 ÷ 15 歲以上人口。"], **ed_pct("county")),
+    ed("statsDemographicsTownshipIlliteracyRate", "eduIlliteracy", "不識字率（戶籍）", "鄉鎮", "不識字率（戶籍）", "township", 1, [0.2, 0.4, 0.8, 1.5, 3], ["不識字率＝不識字人數 ÷ 15 歲以上人口。"], **ed_pct("township")),
+    ed("statsDemographicsVillageIlliteracyRate", "eduIlliteracy", "不識字率（戶籍）", "村里", "不識字率（戶籍）", "village", 1, [0.1, 0.3, 0.6, 1.2, 2.5], ["不識字率＝不識字人數 ÷ 15 歲以上人口；小村里的 0% 多半是真零。", *ED_VILLAGE_NOTE], **ed_pct("village")),
+    ed("statsDemographicsCountyTertiaryGenderGap", "eduGap", "大專以上占比性別差（女減男）", "縣市", "大專以上占比性別差（戶籍，女減男）", "county", 1, [-6, -5, -4, -3, -2], [],
+       direction="descending", scale_note=ED_GAP_NOTE, last_class_label=ED_GAP_TOP),
+    ed("statsDemographicsCountyTertiaryShareByAge", "eduAge", "大專以上占比（依年齡層）", "縣市", "大專以上占比（依年齡層，戶籍）", "county", 1, [30, 50, 70, 78, 84],
+       ["年齡層占比＝該年齡層大專以上人數 ÷ 該年齡層人口。"],
+       unit="%", value_transform="times_100", tuple_breaks={"65歲以上": [5, 10, 15, 20, 30]}, defaults={"age_group": "25-34歲"}, dim_values=["25-34歲", "65歲以上"], dim_labels={"age_group": "年齡層"}),
+]
+
 FAMILIES: dict[str, dict] = {
     "financeAccess": {
         "file": "financeAccessStatisticsRecipes",
@@ -710,6 +848,24 @@ FAMILIES: dict[str, dict] = {
         "tab_theme": AR_TAB_CO,
         "observation_policy": {"observed_zero": "status observed and value 0 (the area is covered and has no company or no sale in the period)", "missing": "value null; Kinmen and Lienchiang not covered, no resident population, fewer than 30 companies or 10 sales; no zero fill", "not_applicable": "not used", "suppressed": "not used"},
         "layers": TW_ADMIN_ROLLUP_LAYERS,
+    },
+    "twElec": {
+        "file": "twElecStatisticsRecipes",
+        "handoff": "docs/handoff/tw-electricity-recipes.json",
+        "theme_dir": "infrastructure",
+        "data_theme": EL_DATA,
+        "tab_theme": EL_TAB,
+        "observation_policy": {"observed_zero": "status observed and value 0 (the source row lists 0)", "missing": "value null; Hsinchu City and Chiayi City townships (Taipower reports only the city), village codes that cannot be matched, whole townships with unmatched villages; no zero fill", "not_applicable": "village layer only: Penghu, Kinmen and Lienchiang have no Taipower village file", "suppressed": "not used"},
+        "layers": TW_ELEC_LAYERS,
+    },
+    "twEdu": {
+        "file": "twEduStatisticsRecipes",
+        "handoff": "docs/handoff/tw-education-attainment-recipes.json",
+        "theme_dir": "demographics",
+        "data_theme": ED_DATA,
+        "tab_theme": ED_TAB,
+        "observation_policy": {"observed_zero": "status observed and value 0 (illiteracy rate zero is a real zero)", "missing": "value null; Taoyuan 1997-2009 source gap, townships with unmatched villages (whole township), no row; no zero fill", "not_applicable": "not used", "suppressed": "denominator below 30 people"},
+        "layers": TW_EDU_LAYERS,
     },
     "twGapfill": {
         "file": "twGapfillStatisticsRecipes",
@@ -823,6 +979,11 @@ def build_family(name: str, config: dict, root: Path) -> dict:
     for spec in config["layers"]:
         key = spec["key"]
         layer = by_key[key]
+        if spec.get("passthrough"):
+            legend = layer["legend"]
+            spec = {"notes": el_notes(legend["notes"]) if layer["layer_key"].startswith("statsElec") or layer["layer_key"].startswith(("statsCommercial", "statsPower", "statsContract", "statsEv")) else legend["notes"], "breaks": legend["breaks"], "status": layer.get("status_labels") or {}, "zero_note": next((v for k, v in EL_ZERO_REPL.items() if (legend.get("zero_note") or "").startswith(k)), legend.get("zero_note")),
+                    "digits": layer["format"]["maximumFractionDigits"], "location_semantics": layer["location_semantics"], "source_title": layer["source_title"],
+                    "tuple_breaks": {k: v["breaks"] for k, v in (legend.get("by_dimension") or {}).items()}, **spec}
         if not layer["enabled"]:
             raise SystemExit(f"{key}: disabled in handoff")
         level = layer["level"]
@@ -909,7 +1070,8 @@ def build_family(name: str, config: dict, root: Path) -> dict:
                     raise SystemExit(f"{key}: no label for {sorted(set(present) - set(labels))}")
                 dimensions.append({"key": dim, "label": TW_EXT_B1_DIM_LABELS[dim], "default": defaults[dim], "options": [{"value": v, "label": labels[v]} for v in ordered]})
                 continue
-            dimensions.append({"key": dim, "label": spec.get("dim_labels", {}).get(dim, dim), "default": defaults[dim], "options": [{"value": v, "label": v} for v in ordered]})
+            value_labels = spec.get("value_labels", {}).get(dim, {})
+            dimensions.append({"key": dim, "label": spec.get("dim_labels", {}).get(dim, dim), "default": defaults[dim], "options": [{"value": v, "label": value_labels.get(v, v)} for v in ordered]})
 
         full = [o for o in options if "partial_period_label" not in o and all(o["dimensions"][d] == defaults[d] for d in dim_keys)]
         default_option = max(full, key=lambda o: (o["period_end"], o["period_start"]))
@@ -930,7 +1092,7 @@ def build_family(name: str, config: dict, root: Path) -> dict:
                         source_values = values[period][tuple_key]
                         break
             if tuple_key != default_tuple:
-                by_dimension[tuple_key] = {"breaks": spec.get("breaks") or make_breaks(source_values or [], counts, spec.get("qs")), "direction": "diverging" if spec.get("diverging") else "ascending"}
+                by_dimension[tuple_key] = {"breaks": spec.get("tuple_breaks", {}).get(tuple_key) or spec.get("breaks") or make_breaks(source_values or [], counts, spec.get("qs")), "direction": "diverging" if spec.get("diverging") else spec.get("direction", "ascending")}
         binary = spec.get("binary")
         categorical = spec.get("categorical")
         if categorical:
@@ -963,12 +1125,17 @@ def build_family(name: str, config: dict, root: Path) -> dict:
             breaks = spec.get("default_breaks") or spec.get("breaks") or make_breaks(default_values, counts, spec.get("qs"))
         for scale in [] if categorical else [{"breaks": breaks}, *by_dimension.values()]:
             b = scale["breaks"]
+            if spec.get("direction") == "descending":
+                # 門檻全為負值的反向序列色階（教育性別差）：值越低越深，不以 0 為界；說明由 scale_note 寫明
+                if len(b) != 5 or sorted(set(b)) != b:
+                    raise SystemExit(f"{key}: bad descending breaks {b}")
+                continue
             if spec.get("diverging"):
                 # 以 0 為界的雙向色階：breaks 必為 [a, b, 0, c, d]（a<b<0<c<d）
                 if len(b) != 5 or b[2] != 0 or sorted(set(b)) != b:
                     raise SystemExit(f"{key}: diverging breaks must be [a, b, 0, c, d], got {b}")
                 continue
-            if sorted(set(b)) != b or not (len(b) == 1 if binary else 2 <= len(b) <= 4) or b[0] <= 0:
+            if sorted(set(b)) != b or not (len(b) == 1 if binary else 2 <= len(b) <= 5) or b[0] <= 0:
                 raise SystemExit(f"{key}: bad breaks {b}")
         zero_note = spec.get("zero_note")
         if zero_note is None and zero:
@@ -983,20 +1150,20 @@ def build_family(name: str, config: dict, root: Path) -> dict:
             raise SystemExit(f"{key}: unexpected licence {release['license']}")
         recipes.append({
             "layer_key": key, "enabled": True, "family": name,
-            "label": spec.get("label") or layer["label"], "group": spec["group"], "group_label": spec["group_label"],
+            "label": spec.get("label") or layer["label"], **({"value_transform": spec["value_transform"], "source_unit": layer["unit"]} if spec.get("value_transform") else {}), "group": spec["group"], "group_label": spec["group_label"],
             "option_label": spec["option_label"], "subgroup": spec["subgroup"],
             "data_theme": spec.get("data_theme", config["data_theme"]), "tab_theme": spec.get("tab_theme", config["tab_theme"]), **({"tab_group": spec["tab_group"]} if spec.get("tab_group") else {}),
             "visual_theme": spec["visual"],
             "dataset_id": layer["dataset_id"], "indicator_id": layer["indicator_id"], "level": level,
-            "boundary_version": layer["boundary_version"], "unit": layer["unit"], "aggregation": meta["indicator"]["aggregation"],
+            "boundary_version": layer["boundary_version"], "unit": spec.get("unit", layer["unit"]), "aggregation": meta["indicator"]["aggregation"],
             "default_release_id": default_option["release_id"],
             "dimensions": dimensions,
             "release_options": options,
             "legend": {
-                "method": "categorical" if categorical else "binary" if binary else "fixed_breaks", "breaks": breaks, "direction": "diverging" if spec.get("diverging") else "ascending",
+                "method": "categorical" if categorical else "binary" if binary else "fixed_breaks", "breaks": breaks, "direction": "diverging" if spec.get("diverging") else spec.get("direction", "ascending"),
                 **({"binary_labels": list(binary)} if binary else {}),
                 **({"categories": categories} if categorical else {}),
-                "scale_note": None, "zero_note": zero_note if zero else None, "display_note": None,
+                "scale_note": spec.get("scale_note"), **({"last_class_label": spec["last_class_label"]} if spec.get("last_class_label") else {}), **({"first_class_label": spec["first_class_label"]} if spec.get("first_class_label") else {}), "zero_note": zero_note if zero else None, "display_note": None,
                 "notes": notes,
                 "by_dimension": by_dimension or None, "dimension_notes": None,
             },
