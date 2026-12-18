@@ -599,9 +599,9 @@ export const TL_DATA_SPECS: readonly TlLayerSpec[] = [
     license: GBIF_LIC, opacity: 0.8, loading: loading("物種紀錄", "species records", "種の記録"),
   }),
   D("tlGmwMangroves", "gmw_mangroves", "gmw-mangroves", {
-    srcMaxzoom: 14, color: "#00cf75", count: 412,
-    parts: [fill("tl-gmw-mangroves-fill", "mangroves", 4, constGetter("all"), { fillOpacity: 0.6 })],
-    cats: [idc("all", "#00cf75", "紅樹林（2025）", "Mangroves (2025)", "マングローブ（2025）")],
+    srcMaxzoom: 14, color: "#10d98a", count: 412,
+    parts: [fill("tl-gmw-mangroves-fill", "mangroves", 4, constGetter("all"), { fillOpacity: 0.85 })],
+    cats: [idc("all", "#10d98a", "紅樹林（2025）", "Mangroves (2025)", "マングローブ（2025）")],
     title: { props: [], fallback: l3("紅樹林", "Mangrove", "マングローブ") },
     fields: [{ prop: "year", label: l3("年份", "Year", "年"), kind: "year" }],
     legendNotes: [l3("Global Mangrove Watch v4.1.12 的 2025 年紅樹林範圍 412 塊；單塊面積小，低縮放時看起來只是細點", "Global Mangrove Watch v4.1.12 mangrove extent for 2025: 412 polygons; each is small and looks like a thin speck at low zoom", "Global Mangrove Watch v4.1.12 の 2025 年マングローブ範囲 412 ポリゴン。1 件が小さく、低ズームでは細い点に見える")],
@@ -609,12 +609,12 @@ export const TL_DATA_SPECS: readonly TlLayerSpec[] = [
     license: CCBY4, opacity: 0.85, loading: loading("紅樹林", "mangroves", "マングローブ"),
   }),
   D("tlProtectedAreas", "protected_areas", "protected-areas", {
-    srcMinzoom: 3, srcMaxzoom: 12, color: "#0c9743", count: 47,
+    srcMinzoom: 3, srcMaxzoom: 12, color: "#4fe38a", count: 47,
     parts: [
-      line("tl-protected-areas-line", "areas", 3, constGetter("all"), { lineWidth: { all: [0.8, 1.6] } }),
+      line("tl-protected-areas-line", "areas", 3, constGetter("all"), { lineWidth: { all: [1.4, 2.4] } }),
       fill("tl-protected-areas-fill", "areas", 3, constGetter("all"), { fillOpacity: 0.7 }),
     ],
-    cats: [idc("all", GREEN, "WDPCA 保護區（非商用）", "WDPCA protected area (non-commercial)", "WDPCA 保護地域（非営利）")],
+    cats: [idc("all", "#4fe38a", "WDPCA 保護區（非商用）", "WDPCA protected area (non-commercial)", "WDPCA 保護地域（非営利）")],
     title: { props: ["name", "name_local"], fallback: l3("保護區", "Protected area", "保護地域") },
     fields: [
       { prop: "designation", label: l3("指定類型", "Designation", "指定種別") }, { prop: "designation_type", label: l3("指定層級", "Designation level", "指定レベル") },
