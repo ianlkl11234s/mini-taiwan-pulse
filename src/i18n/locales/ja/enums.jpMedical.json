@@ -9,5 +9,6 @@
   "enum.jpMedicalCareGroup.jpCareDayServices": "施設に通う",
   "enum.jpMedicalCareGroup.jpCareResidential": "施設で生活・宿泊",
   "enum.jpMedicalCareGroup.jpCareCombined": "訪問・通い・宿泊の組合せ",
-  "enum.jpMedicalCareGroup.jpCareEquipment": "福祉用具"
+  "enum.jpMedicalCareGroup.jpCareEquipment": "福祉用具",
+  "enum.jpMedicalStatus.loading": "データ目録を読み込み中…"
 }

@@ -75,8 +75,8 @@ const YES_NO: Record<string, L3> = { yes: l3("是", "Yes", "はい"), no: l3("�
 const ADMIN_CATS: readonly PhCat[] = [
   cat("country", ["country"], "#cbd5e1", "國界", "National boundary", "国境", { parts: ["nl-admin-country-line"] }),
   cat("provincie", ["provincie"], "#94a3b8", "省界（12）", "Province boundary (12)", "州境（12）", { parts: ["nl-admin-provincie-line", "nl-admin-provincie-fill"] }),
-  cat("gemeente", ["gemeente"], "#64748b", "市鎮界（342，z5 起）", "Municipal boundary (342, from z5)", "自治体境界（342、z5 以上）", { parts: ["nl-admin-gemeente-line", "nl-admin-gemeente-fill"] }),
-  cat("wijk", ["wijk"], "#475569", "區界（wijk 3,423，z9 起）", "District boundary (wijk, 3,423, from z9)", "地区境界（wijk 3,423、z9 以上）", { parts: ["nl-admin-wijk-line", "nl-admin-wijk-fill"] }),
+  cat("gemeente", ["gemeente"], "#64748b", "市鎮界（342，放大後顯示）", "Municipal boundary (342, shown when zoomed in)", "自治体境界（342、拡大時に表示）", { parts: ["nl-admin-gemeente-line", "nl-admin-gemeente-fill"] }),
+  cat("wijk", ["wijk"], "#475569", "區界（wijk 3,423，放大後顯示）", "District boundary (wijk, 3,423, shown when zoomed in)", "地区境界（wijk 3,423、拡大時に表示）", { parts: ["nl-admin-wijk-line", "nl-admin-wijk-fill"] }),
 ];
 export const NL_DENSITY_BREAKS = [150, 300, 600, 1000, 2000] as const;
 /** 序列色（暗底越亮越多）。 */
@@ -119,7 +119,7 @@ const STOP_TYPE: Record<string, L3> = {
 };
 const ROAD_CATS: readonly PhCat[] = [
   cat("R", ["R"], ORANGE, "國道（Rijkswaterstaat 管）", "National road (Rijkswaterstaat)", "国道（Rijkswaterstaat 管理）", { parts: ["nl-main-roads-rijk-line"] }),
-  cat("P", ["P"], AMBER, "省道（z6 起）", "Provincial road (from z6)", "州道（z6 以上）", { parts: ["nl-main-roads-prov-line"] }),
+  cat("P", ["P"], AMBER, "省道（放大後顯示）", "Provincial road (when zoomed in)", "州道（拡大時に表示）", { parts: ["nl-main-roads-prov-line"] }),
 ];
 const ROAD_TYPE: Record<string, L3> = {
   HR: l3("主車道（HR）", "Main carriageway (HR)", "本線（HR）"), AFR: l3("出口匝道（AFR）", "Exit ramp (AFR)", "出口ランプ（AFR）"), OPR: l3("入口匝道（OPR）", "Entry ramp (OPR)", "入口ランプ（OPR）"),
@@ -128,7 +128,7 @@ const ROAD_TYPE: Record<string, L3> = {
 };
 const RAIL_CATS: readonly PhCat[] = [
   cat("line", ["line"], VIOLET, "鐵路線（ProRail）", "Railway line (ProRail)", "鉄道線（ProRail）", { parts: ["nl-railways-line"] }),
-  cat("station", ["station"], CYAN, "車站（z6 起）", "Station (from z6)", "駅（z6 以上）", { parts: ["nl-railways-stations-circle"], radius: 4 }),
+  cat("station", ["station"], CYAN, "車站（放大後顯示）", "Station (when zoomed in)", "駅（拡大時に表示）", { parts: ["nl-railways-stations-circle"], radius: 4 }),
 ];
 const ACC_CATS: readonly PhCat[] = [
   cat("Dodelijk", ["Dodelijk"], MAGENTA, "死亡", "Fatal", "死亡", { radius: 5 }),
@@ -164,7 +164,7 @@ const GRID_CATS: readonly PhCat[] = [
   cat("hv", ["hv"], MAGENTA, "380／220 kV 輸電線", "380 / 220 kV transmission", "380／220 kV 送電線", { parts: ["nl-power-grid-line", "nl-power-grid-cable-line"] }),
   cat("mv", ["mv"], ORANGE, "150／110 kV 輸電線", "150 / 110 kV transmission", "150／110 kV 送電線", { parts: ["nl-power-grid-line", "nl-power-grid-cable-line"] }),
   cat("lv", ["lv"], GREY, "其他電壓、未標", "Other / unknown voltage", "その他・不明電圧", { parts: ["nl-power-grid-line", "nl-power-grid-cable-line"] }),
-  cat("substation", ["substation"], CYAN, "變電所（z9 起）", "Substation (from z9)", "変電所（z9 以上）", { parts: ["nl-power-substations-circle", "nl-power-substations-pt-circle"] }),
+  cat("substation", ["substation"], CYAN, "變電所（放大後顯示）", "Substation (when zoomed in)", "変電所（拡大時に表示）", { parts: ["nl-power-substations-circle", "nl-power-substations-pt-circle"] }),
 ];
 const vmax = ["to-number", ["slice", ["concat", ["coalesce", ["get", "voltage"], "0"], ";"], 0, ["index-of", ";", ["concat", ["coalesce", ["get", "voltage"], "0"], ";"]]], 0];
 const gridLineGetter: PhCatGetter = {
@@ -253,9 +253,9 @@ const monGetter = mapGetter("category", {
   "Bestuursgebouwen, rechtsgebouwen en overheidsgebouwen": "Bestuur", "Openbare gebouwen": "Bestuur", "Verdedigingswerken en militaire gebouwen": "Verdedigingswerken", "Archeologie (N)": "Archeologie", "Kastelen, landhuizen en parken": "Kastelen",
 });
 const POST_CATS: readonly PhCat[] = [
-  cat("post", ["post"], AMBER, "郵局（z9 起）", "Post office (from z9)", "郵便局（z9 以上）", { parts: ["nl-post-circle"] }),
-  cat("atm", ["atm"], GREEN, "ATM（z10 起）", "ATM (from z10)", "ATM（z10 以上）", { parts: ["nl-atm-circle"] }),
-  cat("bank", ["bank"], BLUE, "銀行（z10 起）", "Bank (from z10)", "銀行（z10 以上）", { parts: ["nl-bank-circle"] }),
+  cat("post", ["post"], AMBER, "郵局（放大後顯示）", "Post office (when zoomed in)", "郵便局（拡大時に表示）", { parts: ["nl-post-circle"] }),
+  cat("atm", ["atm"], GREEN, "ATM（放大後顯示）", "ATM (when zoomed in)", "ATM（拡大時に表示）", { parts: ["nl-atm-circle"] }),
+  cat("bank", ["bank"], BLUE, "銀行（放大後顯示）", "Bank (when zoomed in)", "銀行（拡大時に表示）", { parts: ["nl-bank-circle"] }),
 ];
 
 // ═════════════════════════ 規格 ═════════════════════════
@@ -323,7 +323,7 @@ export const NL_DATA_SPECS: readonly NlLayerSpec[] = [
       { prop: "stop_code", label: l3("站碼（CHB）", "Stop code (CHB)", "停留所コード（CHB）"), kind: "code" },
       ...GM_FIELDS,
     ],
-    legendNotes: [l3("NDOV Loket 全國站點庫（CHB）營運中站點 23,421 處（一站一點，座標＝各月台平均）；z9 起畫點、低縮放熱區；火車站看「鐵路與車站」", "NDOV Loket national stop database (CHB): 23,421 stops in service (one point per stop place, averaged over platforms); points from z9, heat map below; for railway stations see Railways", "NDOV Loket 全国停留所データベース（CHB）：運行中 23,421 か所（1 停留所 1 点、乗り場の平均座標）。点は z9 以上、低ズームはヒートマップ。鉄道駅は「鉄道と駅」")],
+    legendNotes: [l3("NDOV Loket 全國站點庫（CHB）營運中站點 23,421 處（一站一點，座標＝各月台平均）；放大後畫點、低縮放熱區；火車站看「鐵路與車站」", "NDOV Loket national stop database (CHB): 23,421 stops in service (one point per stop place, averaged over platforms); points when zoomed in, heat map below; for railway stations see Railways", "NDOV Loket 全国停留所データベース（CHB）：運行中 23,421 か所（1 停留所 1 点、乗り場の平均座標）。点は拡大時に表示、低ズームはヒートマップ。鉄道駅は「鉄道と駅」")],
     popupNotes: [NEAREST], sourceOrg: "NDOV Loket — Centraal Haltebestand (CHB)", sourceUrl: "https://data.ndovloket.nl/haltes/",
     license: UNSTATED, fetchedAt: NL_FETCHED_AT, loading: loading("大眾運輸站", "public transport stops", "公共交通の停留所"),
   },
@@ -335,7 +335,7 @@ export const NL_DATA_SPECS: readonly NlLayerSpec[] = [
     ],
     cats: [
       cat("airport", ["airport"], BLUE, "機場、飛行場（含軍用）", "Airport / airfield (incl. military)", "空港・飛行場（軍用含む）", { parts: ["nl-airports-fill"] }),
-      cat("port", ["port"], CYAN, "港區（含遊艇港，z8 起）", "Port area (incl. marinas, from z8)", "港湾区域（マリーナ含む、z8 以上）", { parts: ["nl-ports-fill"] }),
+      cat("port", ["port"], CYAN, "港區（含遊艇港，放大後顯示）", "Port area (incl. marinas, shown when zoomed in)", "港湾区域（マリーナ含む、拡大時に表示）", { parts: ["nl-ports-fill"] }),
     ],
     title: { props: ["name"], fallback: l3("機場或港區", "Airport or port", "空港・港湾") },
     fields: [...GM_FIELDS],
@@ -395,7 +395,7 @@ export const NL_DATA_SPECS: readonly NlLayerSpec[] = [
       { prop: "light", label: l3("路燈", "Street lighting", "街灯"), map: { Brandend: l3("有，亮著", "Present, on", "あり（点灯）"), "Niet brandend": l3("有，未亮", "Present, off", "あり（消灯）"), "Niet aanwezig": l3("無", "None", "なし") } },
       ...GM_FIELDS,
     ],
-    legendNotes: [l3("Rijkswaterstaat BRON 2024 年事故 126,380 件（死亡、受傷、只有財損）；財損預設不開；z10 起畫點、低縮放熱區", "Rijkswaterstaat BRON 2024: 126,380 accidents (fatal, injury, damage only); damage-only off by default; points from z10, heat map below", "Rijkswaterstaat BRON 2024 年の事故 126,380 件（死亡・負傷・物損のみ）。物損は既定で非表示。点は z10 以上、低ズームはヒートマップ")],
+    legendNotes: [l3("Rijkswaterstaat BRON 2024 年事故 126,380 件（死亡、受傷、只有財損）；財損預設不開；放大後畫點、低縮放熱區", "Rijkswaterstaat BRON 2024: 126,380 accidents (fatal, injury, damage only); damage-only off by default; points when zoomed in, heat map below", "Rijkswaterstaat BRON 2024 年の事故 126,380 件（死亡・負傷・物損のみ）。物損は既定で非表示。点は拡大時に表示、低ズームはヒートマップ")],
     popupNotes: [NEAREST], sourceOrg: "Rijkswaterstaat — Verkeersongevallen Nederland (BRON) 2024", sourceUrl: "https://www.rijkswaterstaat.nl/apps/geoservices/geodata/dmc/bron/",
     license: CC0_L, fetchedAt: NL_FETCHED_AT, loading: loading("交通事故", "traffic accidents", "交通事故"),
   },
@@ -411,7 +411,7 @@ export const NL_DATA_SPECS: readonly NlLayerSpec[] = [
       { prop: "manager", label: l3("管理單位（原文）", "Manager (source)", "管理者（原文）") },
       ...GM_FIELDS,
     ],
-    legendNotes: [l3("Rijkswaterstaat 地理資產登記（GRAR）橋、高架橋、隧道、水工等 57,583 面，以國道與國有航道沿線為主（部分由市、省、水利會管理）；z11 起", "Rijkswaterstaat asset register (GRAR): 57,583 bridges, viaducts, tunnels, water works etc., mainly along national roads and waterways (some managed by municipalities, provinces or water boards); from z11", "Rijkswaterstaat 資産登録（GRAR）：橋・高架橋・トンネル・水工など 57,583。国道・国管理航路沿いが中心（一部は市・州・水管理組合の管理）。z11 以上")],
+    legendNotes: [l3("Rijkswaterstaat 地理資產登記（GRAR）橋、高架橋、隧道、水工等 57,583 面，以國道與國有航道沿線為主（部分由市、省、水利會管理）；放大後顯示", "Rijkswaterstaat asset register (GRAR): 57,583 bridges, viaducts, tunnels, water works etc., mainly along national roads and waterways (some managed by municipalities, provinces or water boards); shown when zoomed in", "Rijkswaterstaat 資産登録（GRAR）：橋・高架橋・トンネル・水工など 57,583。国道・国管理航路沿いが中心（一部は市・州・水管理組合の管理）。拡大時に表示")],
     popupNotes: [], sourceOrg: "Rijkswaterstaat — Geografische Areaalregistratie (GRAR)", sourceUrl: "https://www.rijkswaterstaat.nl/apps/geoservices/geodata/dmc/",
     license: CC0_L, fetchedAt: NL_FETCHED_AT, opacity: 0.8, loading: loading("橋梁與隧道", "structures", "橋・トンネル"),
   },
@@ -421,7 +421,7 @@ export const NL_DATA_SPECS: readonly NlLayerSpec[] = [
     cats: one("network", GREEN, "自行車節點網路線段", "Cycle node-network segment", "自転車ノードネットワーク区間"),
     title: { props: ["region"], fallback: l3("自行車路網", "Cycle network", "自転車ネットワーク") },
     fields: [{ prop: "province", label: l3("省（原文）", "Province (source)", "州（原文）") }],
-    legendNotes: [l3("Rijkswaterstaat 自行車資產（fietsareaal）節點網路線段 19,099 段；節點編號點位無開放向量；z8 起", "Rijkswaterstaat cycling assets: 19,099 node-network segments; node numbers not available as open vectors; from z8", "Rijkswaterstaat 自転車資産：ノードネットワーク区間 19,099。ノード番号の点データは非公開。z8 以上")],
+    legendNotes: [l3("Rijkswaterstaat 自行車資產（fietsareaal）節點網路線段 19,099 段；節點編號點位無開放向量；放大後顯示", "Rijkswaterstaat cycling assets: 19,099 node-network segments; node numbers not available as open vectors; shown when zoomed in", "Rijkswaterstaat 自転車資産：ノードネットワーク区間 19,099。ノード番号の点データは非公開。拡大時に表示")],
     popupNotes: [], sourceOrg: "Rijkswaterstaat — Fietsareaal (fietsnetwerken)", sourceUrl: "https://www.rijkswaterstaat.nl/apps/geoservices/geodata/dmc/",
     license: CC0_L, fetchedAt: NL_FETCHED_AT, loading: loading("自行車路網", "cycle network", "自転車ネットワーク"),
   },
@@ -450,7 +450,7 @@ export const NL_DATA_SPECS: readonly NlLayerSpec[] = [
       { prop: "output", label: l3("裝置容量（原文）", "Capacity (tag)", "設備容量（タグ）"), kind: "code" },
       ...NAME_OP, ...GM_FIELDS,
     ],
-    legendNotes: [l3("OpenStreetMap power=plant 872 處（含太陽能場、生質、燃氣、Borssele 核電廠）；官方電廠點位找不到開放資料", "OpenStreetMap power=plant: 872 plants (solar farms, biomass, gas, Borssele nuclear); no open official plant register found", "OpenStreetMap power=plant：872（太陽光発電所・バイオマス・ガス・Borssele 原発を含む）。公式の発電所点データは見つからない"), OSM_NOTE],
+    legendNotes: [l3("OpenStreetMap 電廠 872 處（含太陽能場、生質、燃氣、Borssele 核電廠）；官方電廠點位找不到開放資料", "OpenStreetMap power plants: 872 (solar farms, biomass, gas, Borssele nuclear); no open official plant register found", "OpenStreetMap の発電所：872（太陽光発電所・バイオマス・ガス・Borssele 原発を含む）。公式の発電所点データは見つからない"), OSM_NOTE],
     popupNotes: [NEAREST], sourceOrg: OSM_ORG, sourceUrl: OSM_URL,
     license: ODBL_L, fetchedAt: NL_FETCHED_AT, loading: loading("發電廠", "power plants", "発電所"),
   },
@@ -470,7 +470,7 @@ export const NL_DATA_SPECS: readonly NlLayerSpec[] = [
       { prop: "substation", label: l3("變電所類型（原文）", "Substation type (tag)", "変電所種別（タグ）"), kind: "code" },
       ...NAME_OP,
     ],
-    legendNotes: [l3("OpenStreetMap 輸電線與電纜 20,276 段（虛線＝地下、海底電纜）、變電所 6,173 處（z9 起）；TenneT 官方網路圖不開放", "OpenStreetMap power lines and cables: 20,276 segments (dashed = underground / submarine) and 6,173 substations (from z9); TenneT's official grid map is not open", "OpenStreetMap 送電線・ケーブル 20,276 区間（破線＝地中・海底）、変電所 6,173（z9 以上）。TenneT 公式系統図は非公開"), OSM_NOTE],
+    legendNotes: [l3("OpenStreetMap 輸電線與電纜 20,276 段（虛線＝地下、海底電纜）、變電所 6,173 處（放大後顯示）；TenneT 官方網路圖不開放", "OpenStreetMap power lines and cables: 20,276 segments (dashed = underground / submarine) and 6,173 substations (when zoomed in); TenneT's official grid map is not open", "OpenStreetMap 送電線・ケーブル 20,276 区間（破線＝地中・海底）、変電所 6,173（拡大時に表示）。TenneT 公式系統図は非公開"), OSM_NOTE],
     popupNotes: [], sourceOrg: OSM_ORG, sourceUrl: OSM_URL,
     license: ODBL_L, fetchedAt: NL_FETCHED_AT, dashLabel: l3("地下、海底電纜", "Underground / submarine cable", "地中・海底ケーブル"), loading: loading("電網", "power grid", "電力網"),
   },
@@ -503,7 +503,7 @@ export const NL_DATA_SPECS: readonly NlLayerSpec[] = [
       { prop: "updated", label: l3("資料更新", "Updated", "更新日"), kind: "code" },
       ...GM_FIELDS,
     ],
-    legendNotes: [l3("NDW 公共充電點（AFIR 開放資料）75,409 處（一地點一點）；z10 起畫點、低縮放熱區；地址不輸出", "NDW public charging locations (AFIR open data): 75,409 locations; points from z10, heat map below; addresses omitted", "NDW 公共充電スポット（AFIR オープンデータ）75,409 か所。点は z10 以上、低ズームはヒートマップ。住所は出力しない")],
+    legendNotes: [l3("NDW 公共充電點（AFIR 開放資料）75,409 處（一地點一點）；放大後畫點、低縮放熱區；地址不輸出", "NDW public charging locations (AFIR open data): 75,409 locations; points when zoomed in, heat map below; addresses omitted", "NDW 公共充電スポット（AFIR オープンデータ）75,409 か所。点は拡大時に表示、低ズームはヒートマップ。住所は出力しない")],
     popupNotes: [NEAREST], sourceOrg: "NDW — charging_point_locations (AFIR)", sourceUrl: "https://opendata.ndw.nu/",
     license: CC0_L, fetchedAt: NL_FETCHED_AT, loading: loading("充電站", "charging locations", "充電スポット"),
   },
@@ -519,7 +519,7 @@ export const NL_DATA_SPECS: readonly NlLayerSpec[] = [
       { prop: "h2", label: l3("氫氣", "Hydrogen", "水素"), map: YES_NO },
       ...NAME_OP, ...GM_FIELDS,
     ],
-    legendNotes: [l3("OpenStreetMap amenity=fuel 4,060 處；無官方全國名冊", "OpenStreetMap amenity=fuel: 4,060 stations; no official national register", "OpenStreetMap amenity=fuel：4,060 か所。公式の全国名簿はない"), OSM_NOTE],
+    legendNotes: [l3("OpenStreetMap 加油站 4,060 處；無官方全國名冊", "OpenStreetMap fuel stations: 4,060; no official national register", "OpenStreetMap の給油所：4,060 か所。公式の全国名簿はない"), OSM_NOTE],
     popupNotes: [NEAREST], sourceOrg: OSM_ORG, sourceUrl: OSM_URL,
     license: ODBL_L, fetchedAt: NL_FETCHED_AT, loading: loading("加油站", "fuel stations", "ガソリンスタンド"),
   },
@@ -578,7 +578,7 @@ export const NL_DATA_SPECS: readonly NlLayerSpec[] = [
       { prop: "capacity", label: l3("最大抽水量（m³／分，原文）", "Max capacity (m³/min, source)", "最大排水量（m³／分、原文）"), kind: "num", digits: 2 },
       ...GM_FIELDS,
     ],
-    legendNotes: [l3("水利會資產（IMWA）抽水站 8,563 座；z8 起", "Water-board assets (IMWA): 8,563 pumping stations; from z8", "水管理組合資産（IMWA）排水機場 8,563。z8 以上")],
+    legendNotes: [l3("水利會資產（IMWA）抽水站 8,563 座；放大後顯示", "Water-board assets (IMWA): 8,563 pumping stations; shown when zoomed in", "水管理組合資産（IMWA）排水機場 8,563。拡大時に表示")],
     popupNotes: [NEAREST], sourceOrg: "Het Waterschapshuis — Waterschappen Kunstwerken IMWA", sourceUrl: PDOK_URL,
     license: CC_BY_SA_L, fetchedAt: NL_FETCHED_AT, loading: loading("抽水站", "pumping stations", "排水機場"),
   },
@@ -611,7 +611,7 @@ export const NL_DATA_SPECS: readonly NlLayerSpec[] = [
       { prop: "removed", label: l3("拆除日", "Removed", "撤去日"), kind: "code" },
       ...GM_FIELDS,
     ],
-    legendNotes: [l3("BRO 地下水監測井（GMW）98,629 口（含已拆除，預設不開）；z11 起畫點、低縮放熱區；所有權人不輸出", "BRO groundwater monitoring wells (GMW): 98,629 wells (removed wells off by default); points from z11, heat map below; owners omitted", "BRO 地下水観測井（GMW）98,629 本（撤去済みは既定で非表示）。点は z11 以上、低ズームはヒートマップ。所有者は出力しない")],
+    legendNotes: [l3("BRO 地下水監測井（GMW）98,629 口（含已拆除，預設不開）；放大後畫點、低縮放熱區；所有權人不輸出", "BRO groundwater monitoring wells (GMW): 98,629 wells (removed wells off by default); points when zoomed in, heat map below; owners omitted", "BRO 地下水観測井（GMW）98,629 本（撤去済みは既定で非表示）。点は拡大時に表示、低ズームはヒートマップ。所有者は出力しない")],
     popupNotes: [NEAREST], sourceOrg: "TNO / BRO — Grondwatermonitoringput (GMW)", sourceUrl: "https://www.broloket.nl/",
     license: CC0_L, fetchedAt: NL_FETCHED_AT, loading: loading("地下水監測井", "groundwater wells", "地下水観測井"),
   },
@@ -662,7 +662,7 @@ export const NL_DATA_SPECS: readonly NlLayerSpec[] = [
     cats: one("fire", ORANGE, "消防站", "Fire station", "消防署"),
     title: { props: ["name"], fallback: l3("消防站", "Fire station", "消防署") },
     fields: [...NAME_OP, ...GM_FIELDS],
-    legendNotes: [l3("OpenStreetMap amenity=fire_station 1,014 處；NIPV 官方消防站名冊沒有下載管道", "OpenStreetMap amenity=fire_station: 1,014 stations; the official NIPV list has no download", "OpenStreetMap amenity=fire_station：1,014。NIPV の公式一覧はダウンロード不可"), OSM_NOTE],
+    legendNotes: [l3("OpenStreetMap 消防站 1,014 處；NIPV 官方消防站名冊沒有下載管道", "OpenStreetMap fire stations: 1,014; the official NIPV list has no download", "OpenStreetMap の消防署：1,014。NIPV の公式一覧はダウンロード不可"), OSM_NOTE],
     popupNotes: [NEAREST], sourceOrg: OSM_ORG, sourceUrl: OSM_URL,
     license: ODBL_L, fetchedAt: NL_FETCHED_AT, loading: loading("消防站", "fire stations", "消防署"),
   },
@@ -672,7 +672,7 @@ export const NL_DATA_SPECS: readonly NlLayerSpec[] = [
     cats: one("police", BLUE, "警察局", "Police station", "警察署"),
     title: { props: ["name"], fallback: l3("警察局", "Police station", "警察署") },
     fields: [...NAME_OP, ...GM_FIELDS],
-    legendNotes: [l3("OpenStreetMap amenity=police 463 處；警方官方 API 從本機連線被拒（403），先用 OSM", "OpenStreetMap amenity=police: 463 stations; the official Politie API refused our connection (403)", "OpenStreetMap amenity=police：463。警察の公式 API は接続拒否（403）のため OSM を使用"), OSM_NOTE],
+    legendNotes: [l3("OpenStreetMap 警察局 463 處；警方官方 API 從本機連線被拒（403），先用 OSM", "OpenStreetMap police stations: 463; the official Politie API refused our connection (403)", "OpenStreetMap の警察署：463。警察の公式 API は接続拒否（403）のため OSM を使用"), OSM_NOTE],
     popupNotes: [NEAREST], sourceOrg: OSM_ORG, sourceUrl: OSM_URL,
     license: ODBL_L, fetchedAt: NL_FETCHED_AT, loading: loading("警察局", "police stations", "警察署"),
   },
@@ -780,7 +780,7 @@ export const NL_DATA_SPECS: readonly NlLayerSpec[] = [
     ],
     title: { props: ["name"], fallback: l3("貝類養殖地塊", "Shellfish plot", "貝類養殖区画") },
     fields: [{ prop: "plot", label: l3("類型", "Type", "種別"), map: { MSL: l3("淡菜", "Mussel", "ムール貝"), OTR: l3("牡蠣", "Oyster", "カキ"), VWR: l3("暫養", "Relaying", "畜養") } }, ...GM_FIELDS],
-    legendNotes: [l3("RVO 貝類（淡菜、牡蠣）養殖租用地塊 1,477 塊，多在 Oosterschelde 與 Waddenzee；z8 起", "RVO shellfish (mussel, oyster) culture plots: 1,477, mostly in the Oosterschelde and Wadden Sea; from z8", "RVO 貝類（ムール貝・カキ）養殖区画 1,477（主に Oosterschelde と Waddenzee）。z8 以上")],
+    legendNotes: [l3("RVO 貝類（淡菜、牡蠣）養殖租用地塊 1,477 塊，多在 Oosterschelde 與 Waddenzee；放大後顯示", "RVO shellfish (mussel, oyster) culture plots: 1,477, mostly in the Oosterschelde and Wadden Sea; shown when zoomed in", "RVO 貝類（ムール貝・カキ）養殖区画 1,477（主に Oosterschelde と Waddenzee）。拡大時に表示")],
     popupNotes: [], sourceOrg: "RVO — Schelpdierpercelen", sourceUrl: PDOK_URL,
     license: CC0_L, fetchedAt: NL_FETCHED_AT, opacity: 0.7, loading: loading("貝類養殖地塊", "shellfish plots", "貝類養殖区画"),
   },
@@ -817,7 +817,7 @@ export const NL_DATA_SPECS: readonly NlLayerSpec[] = [
       { prop: "url", label: l3("登錄頁", "Register page", "登録ページ"), kind: "code" },
       ...GM_FIELDS,
     ],
-    legendNotes: [l3("RCE 國定古蹟（rijksmonument）63,118 筆；z11 起畫點、低縮放熱區", "RCE national monuments (rijksmonumenten): 63,118; points from z11, heat map below", "RCE 国指定記念物（rijksmonument）63,118 件。点は z11 以上、低ズームはヒートマップ")],
+    legendNotes: [l3("RCE 國定古蹟（rijksmonument）63,118 筆；放大後畫點、低縮放熱區", "RCE national monuments (rijksmonumenten): 63,118; points when zoomed in, heat map below", "RCE 国指定記念物（rijksmonument）63,118 件。点は拡大時に表示、低ズームはヒートマップ")],
     popupNotes: [], sourceOrg: "Rijksdienst voor het Cultureel Erfgoed — Rijksmonumenten", sourceUrl: "https://monumentenregister.cultureelerfgoed.nl/",
     license: CC0_L, fetchedAt: NL_FETCHED_AT, loading: loading("國定古蹟", "national monuments", "国指定記念物"),
   },
@@ -832,7 +832,7 @@ export const NL_DATA_SPECS: readonly NlLayerSpec[] = [
       { prop: "protected", label: l3("受保護", "Protected", "保護対象"), map: { Ja: l3("是", "Yes", "はい"), Nee: l3("否", "No", "いいえ") } },
       ...GM_FIELDS,
     ],
-    legendNotes: [l3("RCE 地景圖集「荷蘭墓園」4,285 處；z9 起；攝影者姓名不輸出", "RCE Landscape Atlas — cemeteries in the Netherlands: 4,285; from z9; photographer names omitted", "RCE 景観アトラス「オランダの墓地」4,285。z9 以上。撮影者名は出力しない")],
+    legendNotes: [l3("RCE 地景圖集「荷蘭墓園」4,285 處；放大後顯示；攝影者姓名不輸出", "RCE Landscape Atlas — cemeteries in the Netherlands: 4,285; shown when zoomed in; photographer names omitted", "RCE 景観アトラス「オランダの墓地」4,285。拡大時に表示。撮影者名は出力しない")],
     popupNotes: [NEAREST], sourceOrg: "Rijksdienst voor het Cultureel Erfgoed — Begraafplaatsen in Nederland", sourceUrl: "https://www.cultureelerfgoed.nl/onderwerpen/bronnen-en-kaarten",
     license: CC0_L, fetchedAt: NL_FETCHED_AT, loading: loading("墓園", "cemeteries", "墓地"),
   },
@@ -856,7 +856,7 @@ export const NL_DATA_SPECS: readonly NlLayerSpec[] = [
     cats: one("facility", VIOLET, "工業設施", "Industrial facility", "産業施設"),
     title: { props: ["name"], fallback: l3("工業設施", "Industrial facility", "産業施設") },
     fields: [{ prop: "activity", label: l3("行業（NACE，原文）", "Activity (NACE, source)", "業種（NACE、原文）"), kind: "code" }, ...GM_FIELDS],
-    legendNotes: [l3("Rijkswaterstaat 生產與工業設施（INSPIRE PF）445 處；z8 起；個人商號名稱不顯示", "Rijkswaterstaat production and industrial facilities (INSPIRE PF): 445; from z8; sole-trader names omitted", "Rijkswaterstaat 生産・産業施設（INSPIRE PF）445。z8 以上。個人事業者名は非表示")],
+    legendNotes: [l3("Rijkswaterstaat 生產與工業設施（INSPIRE PF）445 處；放大後顯示；個人商號名稱不顯示", "Rijkswaterstaat production and industrial facilities (INSPIRE PF): 445; shown when zoomed in; sole-trader names omitted", "Rijkswaterstaat 生産・産業施設（INSPIRE PF）445。拡大時に表示。個人事業者名は非表示")],
     popupNotes: [NEAREST], sourceOrg: "Rijkswaterstaat — Productie en industrie (INSPIRE PF)", sourceUrl: PDOK_URL,
     license: UNSTATED, fetchedAt: NL_FETCHED_AT, loading: loading("工業設施", "industrial facilities", "産業施設"),
   },

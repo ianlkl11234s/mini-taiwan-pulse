@@ -110,9 +110,9 @@ const KOMMUNE_SRC: PhField = { prop: "kommune", label: l3("填報市鎮（原文
 // ═════════════════════════ 行政邊界與人口 ═════════════════════════
 
 const ADMIN_CATS: readonly PhCat[] = [
-  idc("country", "#cbd5e1", "國界（z2–8）", "National boundary (z2–8)", "国境（z2–8）", { parts: ["dk-admin-country-line"] }),
-  idc("region", "#94a3b8", "區界（region 5，z3–10）", "Region boundary (5, z3–10)", "地域境界（5、z3–10）", { parts: ["dk-admin-region-line"] }),
-  idc("kommune", "#64748b", "市鎮界（kommune 98＋Christiansø，z4 起）", "Municipality boundary (98 + Christiansø, from z4)", "自治体境界（98＋クリスチャンソー、z4 以上）", { parts: ["dk-admin-kommune-line", "dk-admin-kommune-fill"] }),
+  idc("country", "#cbd5e1", "國界", "National boundary", "国境", { parts: ["dk-admin-country-line"] }),
+  idc("region", "#94a3b8", "區界（region 5）", "Region boundary (5)", "地域境界（5）", { parts: ["dk-admin-region-line"] }),
+  idc("kommune", "#64748b", "市鎮界（kommune 98＋Christiansø，放大後顯示）", "Municipality boundary (98 + Christiansø, shown when zoomed in)", "自治体境界（98＋クリスチャンソー、拡大時に表示）", { parts: ["dk-admin-kommune-line", "dk-admin-kommune-fill"] }),
 ];
 export const DK_DENSITY_BREAKS = [50, 100, 200, 500, 2000] as const;
 /** 序列色（暗底越亮越密）。 */
@@ -132,24 +132,24 @@ const PCT = (prop: string, zh: string, en: string, ja: string): PhField => ({ pr
 // ═════════════════════════ 交通 ═════════════════════════
 
 const ROAD_CATS: readonly PhCat[] = [
-  idc("mainRoad", ORANGE, "主幹道（mainRoad，高速公路等）", "Main road (motorways etc.)", "幹線（mainRoad、高速道路など）"),
-  idc("firstClass", AMBER, "一級道路（firstClass）", "First-class road", "1 級道路（firstClass）"),
-  idc("secondClass", CYAN, "二級道路（secondClass）", "Second-class road", "2 級道路（secondClass）"),
-  idc("thirdClass", GREY, "三級道路（thirdClass）", "Third-class road", "3 級道路（thirdClass）"),
+  idc("mainRoad", ORANGE, "主幹道（高速公路等）", "Main road (motorways etc.)", "幹線（高速道路など）"),
+  idc("firstClass", AMBER, "一級道路", "First-class road", "1 級道路"),
+  idc("secondClass", CYAN, "二級道路", "Second-class road", "2 級道路"),
+  idc("thirdClass", GREY, "三級道路", "Third-class road", "3 級道路"),
 ];
 const RAIL_CATS: readonly PhCat[] = [
   idc("track", BLUE, "鐵路線", "Railway line", "鉄道線", { parts: ["dk-railways-tracks-line"] }),
   idc("stop", ORANGE, "車站節點（INSPIRE，無站名）", "Station node (INSPIRE, unnamed)", "駅ノード（INSPIRE、駅名なし）", { parts: ["dk-railways-stations-circle"] }),
 ];
 const STATION_CATS: readonly PhCat[] = [
-  idc("rail", ORANGE, "火車站（railway=station）", "Railway station", "鉄道駅", { radius: 5 }),
+  idc("rail", ORANGE, "火車站", "Railway station", "鉄道駅", { radius: 5 }),
   idc("halt", AMBER, "停靠站（halt）", "Halt", "停留所（halt）"),
   idc("subway", MAGENTA, "地鐵站（Metro）", "Metro station", "地下鉄駅（Metro）"),
   idc("light_rail", CYAN, "輕軌站", "Light rail station", "ライトレール駅"),
 ];
 const AIRPORT_CATS: readonly PhCat[] = [
   idc("aerodrome", CYAN, "機場範圍（代表點）", "Aerodrome (representative point)", "空港（代表点）", { parts: ["dk-airports-aerodromes-circle"], radius: 6 }),
-  idc("runway", GREY, "跑道（z8 起）", "Runway (from z8)", "滑走路（z8 以上）", { parts: ["dk-airports-runways-fill"] }),
+  idc("runway", GREY, "跑道（放大後顯示）", "Runway (when zoomed in)", "滑走路（拡大時に表示）", { parts: ["dk-airports-runways-fill"] }),
 ];
 const LEVEL_CROSSING_CATS: readonly PhCat[] = [
   idc("half", AMBER, "半柵欄（1/2 bom）", "Half barrier", "半遮断機（1/2 bom）"),
@@ -244,7 +244,7 @@ export const DK_DATA_SPECS: readonly DkLayerSpec[] = [
       { prop: "rg_name", label: l3("區（region）", "Region", "地域（region）"), unlessSameAs: "ko_name" },
     ],
     legendNotes: [
-      l3("Danmarks Statistik FOLK1A 2026 Q4 人口÷市鎮陸地面積：99 單位合計 6,044,001 人，等於全國總數", "Statistics Denmark FOLK1A, 2026 Q4 population ÷ municipal area (land, computed in EPSG:25832): 99 units total 6,044,001, equal to the national total", "デンマーク統計局 FOLK1A 2026 年第 4 四半期の人口÷自治体面積（陸地、EPSG:25832 で計算）：99 単位の合計 6,044,001 人で全国総数と一致"),
+      l3("Danmarks Statistik FOLK1A 2026 Q4 人口÷市鎮陸地面積：99 單位合計 6,044,001 人，等於全國總數", "Statistics Denmark FOLK1A, 2026 Q4 population ÷ municipal area (land area): 99 units total 6,044,001, equal to the national total", "デンマーク統計局 FOLK1A 2026 年第 4 四半期の人口÷自治体面積（陸地）：99 単位の合計 6,044,001 人で全国総数と一致"),
     ],
     popupNotes: [], sourceOrg: DST, sourceUrl: "https://www.statbank.dk/FOLK1A",
     license: CCBY4, fetchedAt: DK_FETCHED_AT, opacity: 0.7, loading: loading("人口密度", "population density", "人口密度"),
@@ -282,7 +282,7 @@ export const DK_DATA_SPECS: readonly DkLayerSpec[] = [
     cats: STATION_CATS,
     title: { props: ["name"], fallback: l3("車站", "Station", "駅") },
     fields: [OP, { prop: "network", label: l3("路網", "Network", "路線網") }, ...KO_FIELDS],
-    legendNotes: [l3("開放街圖的火車站與招呼站 625 處（含哥本哈根地鐵、Aarhus／Odense 輕軌）", "OSM railway=station/halt: 625 (incl. Copenhagen Metro and Aarhus/Odense light rail)", "OSM railway=station／halt 625（コペンハーゲン地下鉄、オーフス・オーデンセのライトレール含む）"), OSM_ALT, OSM_NOTE],
+    legendNotes: [l3("開放街圖的火車站與招呼站 625 處（含哥本哈根地鐵、Aarhus／Odense 輕軌）", "OSM stations and halts: 625 (incl. Copenhagen Metro and Aarhus/Odense light rail)", "OSM の駅・停留場 625（コペンハーゲン地下鉄、オーフス・オーデンセのライトレール含む）"), OSM_ALT, OSM_NOTE],
     popupNotes: [NEAREST], sourceOrg: OSM, sourceUrl: OSM_URL,
     license: ODBL, fetchedAt: DK_FETCHED_AT, loading: loading("火車站", "stations", "駅"),
   },
@@ -622,7 +622,7 @@ export const DK_DATA_SPECS: readonly DkLayerSpec[] = [
     otherColor: GREY, otherLabel: l3("層級未標", "Network not tagged", "階層未記入"),
     title: { props: ["name", "ref"], fallback: l3("自行車路線", "Cycle route", "自転車ルート") },
     fields: [{ prop: "ref", label: l3("路線編號", "Route no.", "路線番号"), kind: "code" }, { prop: "network", label: l3("層級", "Network", "階層"), kind: "code" }],
-    legendNotes: [l3("開放街圖的自行車路線 900 段（國家、區域、地方路線）；官方超級自行車道只有 Aarhus 開放", "OSM route=bicycle cycle routes: 900 segments (national, regional, local); the official cycle superhighways are open only for Aarhus", "OSM route=bicycle の自転車ルート 900 区間（国・地域・地方）。公式スーパーサイクルハイウェイはオーフスのみ公開"), OSM_NOTE],
+    legendNotes: [l3("開放街圖的自行車路線 900 段（國家、區域、地方路線）；官方超級自行車道只有 Aarhus 開放", "OSM cycle routes: 900 segments (national, regional, local); the official cycle superhighways are open only for Aarhus", "OSM の自転車ルート 900 区間（国・地域・地方）。公式スーパーサイクルハイウェイはオーフスのみ公開"), OSM_NOTE],
     popupNotes: [], sourceOrg: OSM, sourceUrl: OSM_URL,
     license: ODBL, fetchedAt: DK_FETCHED_AT, loading: loading("自行車路線", "cycle routes", "自転車ルート"),
   },

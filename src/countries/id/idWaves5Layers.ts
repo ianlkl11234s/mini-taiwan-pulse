@@ -63,11 +63,11 @@ function areas(o: Omit<PoiOpts, "heat" | "small" | "getter"> & { fillOpacity?: n
     cats: o.cats,
     title: { props: o.nameProps ?? TITLE_PROPS, fallback: o.fallback, fallbackBy: { prop: "kind", map: km } },
     fields: [...((o.nameProps ?? TITLE_PROPS).includes("name_en") ? nameFields : []), { prop: "kind", label: l3("類別", "Type", "種別"), map: km }, AREA_FIELD, ...KAB_FIELDS],
-    legendNotes: o.haloBelow ? [...o.legend, haloNote(o.haloBelow)] : o.legend, popupNotes: [NEAREST], sourceNotes: [o.reg],
+    legendNotes: o.haloBelow ? [...o.legend, HALO_NOTE] : o.legend, popupNotes: [NEAREST], sourceNotes: [o.reg],
     sourceOrg: o.org, sourceUrl: o.url, license: o.license, fetchedAt: F, loading: o.loadingText,
   };
 }
-const haloNote = (z: number) => l3(`面積小，z${z} 以下以同色光暈標出位置，放大後畫實際範圍`, `Small areas: below z${z} a soft halo of the same colour marks where they are; zoom in for the actual shape`, `面積が小さいため z${z} 未満は同色のぼかし枠で位置を示し、拡大すると実際の範囲を表示`);
+const HALO_NOTE = l3("面積小，拉遠時以同色光暈標出位置，放大後畫實際範圍", "Small areas: when zoomed out a soft halo of the same colour marks where they are; zoom in for the actual shape", "面積が小さいため縮小時は同色のぼかし枠で位置を示し、拡大すると実際の範囲を表示");
 /** 小面光暈畫到哪個縮放（不含）：公園、運動場、墓區中位數約 0.001 km²（約 30 m 見方），z13 起才有幾個像素 */
 const SMALL_AREA_HALO_BELOW = 13;
 const mono = (id: string, color: string, zh: string, en: string, ja: string, radius = 3.5): PhCat[] => [cat(id, [id], color, zh, en, ja, { radius })];
@@ -101,7 +101,7 @@ const TJ_CATS: PhCat[] = [
   cat("tjbd", ["Transjabodetabek"], "#f59e0b", "Transjabodetabek 都會區（80）", "Transjabodetabek metropolitan (80)", "Transjabodetabek 都市圏（80）", { parts: ["id-tj-routes-line"] }),
   cat("tjother", ["Rusun", "Royaltrans", "Bus Wisata"], "#a78bfa", "Rusun、Royaltrans、觀光巴士（59）", "Rusun, Royaltrans, tour bus (59)", "Rusun・Royaltrans・観光バス（59）", { parts: ["id-tj-routes-line"] }),
   cat("station", ["station"], "#f97316", "站（station）", "Station", "駅（station）", { parts: ["id-tj-stops-circle"], radius: 4 }),
-  cat("stop", ["stop"], "#fdba74", "站位（stop；z9 起）", "Stop (from z9)", "停留所（stop。z9 以上）", { parts: ["id-tj-stops-circle"], radius: 2.2 }),
+  cat("stop", ["stop"], "#fdba74", "站位（stop；放大後顯示）", "Stop (when zoomed in)", "停留所（stop。拡大時に表示）", { parts: ["id-tj-stops-circle"], radius: 2.2 }),
 ];
 const WHEEL_MAP = { "0": l3("來源未標", "Not stated", "記載なし"), "1": l3("可輪椅上下", "Wheelchair accessible", "車いす対応"), "2": l3("不可輪椅上下", "Not wheelchair accessible", "車いす非対応") };
 const CULT_CATS: PhCat[] = [
@@ -178,7 +178,7 @@ const AQUA_CATS: PhCat[] = [cat("aquaculture", ["aquaculture"], "#2dd4bf", "養�
 export const ID_WAVE5_SPECS: readonly IdLayerSpec[] = [
   // ───────── 第 5 波：教育、醫療、消防、警政、監所法院、移民 ─────────
   poi({ key: "idSchools", file: "id_schools.pmtiles", id: "id-schools", pid: "id-schools-circle", layer: "points", minzoom: 7, color: "#38bdf8", count: 63_083, cats: SCHOOL_CATS, heat: 3, small: true,
-    fallback: l3("學校", "School", "学校"), legend: [l3("放大至 z7 才顯示；OSM（非官方，官方 Dapodik 未納入）；無名 8,880", "Shown from z7; OSM (unofficial, official Dapodik not included); 8,880 unnamed", "z7 以上で表示。OSM（非公式、公式 Dapodik は未収録）。名称なし 8,880")],
+    fallback: l3("學校", "School", "学校"), legend: [l3("放大後顯示；OSM（非官方，官方 Dapodik 未納入）；無名 8,880", "Shown when zoomed in; OSM (unofficial, official Dapodik not included); 8,880 unnamed", "拡大すると表示。OSM（非公式、公式 Dapodik は未収録）。名称なし 8,880")],
     ...OSM, loadingText: loading("印尼學校", "Indonesia schools", "インドネシアの学校") }),
   poi({ key: "idHealthFacilities", file: "id_health_facilities.pmtiles", id: "id-health", pid: "id-health-circle", layer: "points", minzoom: 6, color: "#ef4444", count: 17_998, cats: HEALTH_CATS, heat: 2, small: true,
     fallback: l3("醫療設施", "Health facility", "医療施設"), legend: [l3("OSM（非官方名冊）；17,998 處，涵蓋縣市 462/514", "OSM (not an official register); 17,998 facilities in 462 of 514 regencies", "OSM（公式名簿ではない）。17,998 件、514 県市中 462")],
@@ -215,7 +215,7 @@ export const ID_WAVE5_SPECS: readonly IdLayerSpec[] = [
     ],
     legendNotes: [
       l3("TransJakarta 靜態 GTFS（2026-11-20）：694 條路線形狀、8,149 站位；無即時資料；僅雅加達都會區（Jabodetabek）", "TransJakarta static GTFS (2026-11-20): 694 route shapes, 8,149 stops; no real-time data; Jakarta metropolitan area only", "TransJakarta 静的 GTFS（2026-11-20）：路線形状 694・停留所 8,149。リアルタイムなし。ジャカルタ首都圏のみ"),
-      l3("路線依類型分色（不使用 GTFS 路線色）；放大至 z8 顯示路線、z9 顯示站位", "Routes coloured by type (GTFS route colours not used); routes from z8, stops from z9", "路線は種別で色分け（GTFS の路線色は不使用）。z8 から路線、z9 から停留所"),
+      l3("路線依類型分色（不使用 GTFS 路線色）；放大後依序顯示路線與站位", "Routes coloured by type (GTFS route colours not used); routes and then stops appear as you zoom in", "路線は種別で色分け（GTFS の路線色は不使用）。拡大につれて路線、停留所の順に表示"),
     ],
     popupNotes: [NEAREST],
     sourceOrg: l3("PT Transportasi Jakarta，GTFS 靜態，存取 2026-11-24", "PT Transportasi Jakarta, static GTFS, accessed 2026-11-24", "PT Transportasi Jakarta、静的 GTFS、2026-11-24 取得"), sourceUrl: "https://transjakarta.co.id/", license: UNSTATED, fetchedAt: F,
@@ -248,8 +248,8 @@ export const ID_WAVE5_SPECS: readonly IdLayerSpec[] = [
     fallback: l3("市場", "Marketplace", "市場"), legend: [l3("OSM（非官方）；涵蓋縣市 415/514", "OSM (unofficial); 415 of 514 regencies", "OSM（非公式）。514 県市中 415")], ...OSM, loadingText: loading("印尼市場", "Indonesia marketplaces", "インドネシアの市場") }),
   {
     ...poi({ key: "idBanks", file: "id_banks.pmtiles", id: "id-banks", pid: "id-banks-circle", layer: "points", minzoom: 6, color: "#38bdf8", count: 14_590, heat: 1.5, small: true,
-      cats: [cat("bank", ["bank"], "#38bdf8", "銀行（8,984）", "Bank (8,984)", "銀行（8,984）", { radius: 3 }), cat("atm", ["atm"], "#f59e0b", "ATM（5,606；z8 起）", "ATM (5,606; from z8)", "ATM（5,606。z8 以上）", { radius: 2.4 })],
-      fallback: l3("銀行或 ATM", "Bank or ATM", "銀行・ATM"), legend: [l3("OSM（非官方）；銀行 z6 起、ATM z8 起；14,590 處", "OSM (unofficial); banks from z6, ATMs from z8; 14,590 sites", "OSM（非公式）。銀行は z6、ATM は z8 から。14,590 件")], ...OSM, loadingText: loading("印尼銀行與 ATM", "Indonesia banks and ATMs", "インドネシアの銀行・ATM") }),
+      cats: [cat("bank", ["bank"], "#38bdf8", "銀行（8,984）", "Bank (8,984)", "銀行（8,984）", { radius: 3 }), cat("atm", ["atm"], "#f59e0b", "ATM（5,606；放大後顯示）", "ATM (5,606; shown when zoomed in)", "ATM（5,606。拡大時に表示）", { radius: 2.4 })],
+      fallback: l3("銀行或 ATM", "Bank or ATM", "銀行・ATM"), legend: [l3("OSM（非官方）；銀行與 ATM 放大後依序出現；14,590 處", "OSM (unofficial); banks and then ATMs appear as you zoom in; 14,590 sites", "OSM（非公式）。拡大につれて銀行、ATM の順に表示。14,590 件")], ...OSM, loadingText: loading("印尼銀行與 ATM", "Indonesia banks and ATMs", "インドネシアの銀行・ATM") }),
     parts: [
       point("id-banks-bank-circle", "points", 6, propGetter("kind"), { small: true, filter: ["==", ["get", "kind"], "bank"] }),
       point("id-banks-atm-circle", "points", 8, propGetter("kind"), { small: true, filter: ["==", ["get", "kind"], "atm"] }),
@@ -265,7 +265,7 @@ export const ID_WAVE5_SPECS: readonly IdLayerSpec[] = [
     fallback: l3("通訊塔", "Communications tower", "通信塔"), legend: [l3("OSM（非官方）；不是電信業者基地台名冊", "OSM (unofficial); not an operator cell-site register", "OSM（非公式）。通信事業者の基地局名簿ではない")], ...OSM, loadingText: loading("印尼通訊塔", "Indonesia communications towers", "インドネシアの通信塔"), getter: constGetter("communications_tower") }),
   poi({ nameProps: ["name"], key: "idPlacesOfWorship", file: "id_places_of_worship.pmtiles", id: "id-worship", pid: "id-worship-circle", layer: "points", minzoom: 7, color: "#22c55e", count: 82_202, cats: WORSHIP_CATS, other: l3("其他宗教（錫克教等）", "Other religions (Sikh etc.)", "その他の宗教（シク教等）"), heat: 4, small: true,
     fallback: l3("宗教場所", "Place of worship", "宗教施設"),
-    legend: [l3("放大至 z7 才顯示；宗教別是場所分類，不是信徒統計；非官方 SIMAS 名冊", "Shown from z7; the religion is a place category, not a count of believers; not the official SIMAS register", "z7 以上で表示。宗教は場所の分類で信者数ではない。公式 SIMAS 名簿ではない")],
+    legend: [l3("放大後顯示；宗教別是場所分類，不是信徒統計；非官方 SIMAS 名冊", "Shown when zoomed in; the religion is a place category, not a count of believers; not the official SIMAS register", "拡大すると表示。宗教は場所の分類で信者数ではない。公式 SIMAS 名簿ではない")],
     ...OVT, loadingText: loading("印尼宗教場所", "Indonesia places of worship", "インドネシアの宗教施設"),
     extra: { fields: [{ prop: "kind", label: l3("宗教別（場所分類）", "Religion (place category)", "宗教（場所の分類）"), map: WORSHIP_MAP }, { prop: "locality", label: l3("地區", "Locality", "地域") }, ...KAB_FIELDS], title: { props: ["name"], fallback: l3("宗教場所", "Place of worship", "宗教施設"), fallbackBy: REDACT_TITLE } } }),
   poi({ nameProps: ["name"], key: "idExperiences", file: "id_experiences.pmtiles", id: "id-experiences", pid: "id-experiences-circle", layer: "points", minzoom: 6, color: "#f472b6", count: 3_040, cats: EXP_CATS,
@@ -273,7 +273,7 @@ export const ID_WAVE5_SPECS: readonly IdLayerSpec[] = [
     ...OVT, loadingText: loading("印尼遊樂與露營", "Indonesia amusement and camping", "インドネシアの遊園地・キャンプ"),
     extra: { title: { props: ["name"], fallback: l3("遊樂與露營", "Amusement or camping", "遊園地・キャンプ"), fallbackBy: REDACT_TITLE } } }),
   poi({ nameProps: ["name"], key: "idAccommodation", file: "id_accommodation.pmtiles", id: "id-accommodation", pid: "id-accommodation-circle", layer: "points", minzoom: 7, color: "#38bdf8", count: 67_917, cats: ACCOM_CATS, other: l3("其他住宿", "Other accommodation", "その他の宿泊施設"), heat: 3, small: true,
-    fallback: l3("住宿", "Accommodation", "宿泊施設"), legend: [l3("放大至 z7 才顯示；Overture（非官方），67,917 處", "Shown from z7; Overture (unofficial), 67,917 sites", "z7 以上で表示。Overture（非公式）、67,917 件")],
+    fallback: l3("住宿", "Accommodation", "宿泊施設"), legend: [l3("放大後顯示；Overture（非官方），67,917 處", "Shown when zoomed in; Overture (unofficial), 67,917 sites", "拡大すると表示。Overture（非公式）、67,917 件")],
     ...OVT, loadingText: loading("印尼住宿", "Indonesia accommodation", "インドネシアの宿泊施設"),
     extra: { title: { props: ["name"], fallback: l3("住宿", "Accommodation", "宿泊施設"), fallbackBy: REDACT_TITLE } } }),
   // ───────── 第 7 波 ─────────
@@ -296,18 +296,18 @@ export const ID_WAVE5_SPECS: readonly IdLayerSpec[] = [
   poi({ key: "idFactories", file: "id_factories.pmtiles", id: "id-factories", pid: "id-factories-circle", layer: "points", minzoom: 6, color: "#a78bfa", count: 3_048, cats: FACT_CAT,
     fallback: l3("工廠、工場", "Factory or works", "工場"), legend: [l3("OSM（非官方），不等於工業登記名冊；3,048 處", "OSM (unofficial), not an industrial register; 3,048 sites", "OSM（非公式）。工業登録名簿ではない。3,048 件")], ...OSM, loadingText: loading("印尼工廠", "Indonesia factories", "インドネシアの工場"), getter: constGetter("works") }),
   areas({ haloBelow: SMALL_AREA_HALO_BELOW, key: "idSportsVenues", file: "id_sports_venues.pmtiles", id: "id-sports", pid: "id-sports-fill", layer: "areas", minzoom: 8, color: "#34d399", count: 18_785, cats: SPORT_CATS,
-    fallback: l3("運動場地", "Sports venue", "運動施設"), legend: [l3("OSM 面（簡化約 10 m）；放大至 z8 才顯示；非官方", "OSM polygons (simplified ~10 m); shown from z8; unofficial", "OSM の面（約 10 m に簡略化）。z8 以上で表示。非公式")], ...OSM_AREA, loadingText: loading("印尼運動場地", "Indonesia sports venues", "インドネシアの運動施設") }),
+    fallback: l3("運動場地", "Sports venue", "運動施設"), legend: [l3("OSM 面（簡化約 10 m）；放大後顯示；非官方", "OSM polygons (simplified ~10 m); shown when zoomed in; unofficial", "OSM の面（約 10 m に簡略化）。拡大すると表示。非公式")], ...OSM_AREA, loadingText: loading("印尼運動場地", "Indonesia sports venues", "インドネシアの運動施設") }),
   areas({ haloBelow: SMALL_AREA_HALO_BELOW, key: "idParks", file: "id_parks.pmtiles", id: "id-parks", pid: "id-parks-fill", layer: "areas", minzoom: 7, color: "#22c55e", count: 9_241, cats: PARK_CATS,
-    fallback: l3("公園", "Park", "公園"), legend: [l3("OSM 面（非官方）；放大至 z7 才顯示", "OSM polygons (unofficial); shown from z7", "OSM の面（非公式）。z7 以上で表示")], ...OSM_AREA, loadingText: loading("印尼公園", "Indonesia parks", "インドネシアの公園") }),
+    fallback: l3("公園", "Park", "公園"), legend: [l3("OSM 面（非官方）；放大後顯示", "OSM polygons (unofficial); shown when zoomed in", "OSM の面（非公式）。拡大すると表示")], ...OSM_AREA, loadingText: loading("印尼公園", "Indonesia parks", "インドネシアの公園") }),
   {
     ...areas({ haloBelow: SMALL_AREA_HALO_BELOW, key: "idCemeteries", file: "id_cemeteries.pmtiles", id: "id-cemeteries", pid: "id-cemeteries-fill", layer: "areas", minzoom: 8, color: "#cbd5e1", count: 8_052, cats: CEM_CATS, opacity: 0.55,
-      fallback: l3("墓區", "Cemetery", "墓地"), legend: [l3("只有墓區範圍，無個別墓位；OSM（非官方）；放大至 z8 才顯示", "Cemetery areas only, no individual graves; OSM (unofficial); shown from z8", "墓地の範囲のみで個別の墓はない。OSM（非公式）。z8 以上で表示")], ...OSM_AREA, loadingText: loading("印尼墓區", "Indonesia cemeteries", "インドネシアの墓地") }),
+      fallback: l3("墓區", "Cemetery", "墓地"), legend: [l3("只有墓區範圍，無個別墓位；OSM（非官方）；放大後顯示", "Cemetery areas only, no individual graves; OSM (unofficial); shown when zoomed in", "墓地の範囲のみで個別の墓はない。OSM（非公式）。拡大すると表示")], ...OSM_AREA, loadingText: loading("印尼墓區", "Indonesia cemeteries", "インドネシアの墓地") }),
     fields: [...nameFields, { prop: "kind", label: l3("類別", "Type", "種別"), map: CEM_MAP }, AREA_FIELD, ...KAB_FIELDS],
   },
   areas({ haloBelow: 12, nameProps: ["name", "name_en"], key: "idAquaculture", file: "id_aquaculture.pmtiles", id: "id-aquaculture", pid: "id-aquaculture-fill", layer: "areas", minzoom: 6, color: "#2dd4bf", count: 4_642, cats: AQUA_CATS,
     fallback: l3("養殖池", "Aquaculture pond", "養殖池"), legend: [l3("OSM 面（非官方）；4,642 處", "OSM polygons (unofficial); 4,642 sites", "OSM の面（非公式）。4,642 件")], ...OSM_AREA, loadingText: loading("印尼養殖池", "Indonesia aquaculture ponds", "インドネシアの養殖池") }),
   areas({ key: "idFarmland", file: "id_farmland.pmtiles", id: "id-farmland", pid: "id-farmland-fill", layer: "areas", minzoom: 8, color: "#a3e635", count: 95_084, cats: FARM_CATS, opacity: 0.5,
-    fallback: l3("農地", "Farmland", "農地"), legend: [l3("OSM 登記的農地，涵蓋不均，非農地普查；放大至 z8 才顯示", "Farmland registered in OSM, uneven coverage, not an agricultural census; shown from z8", "OSM に登録された農地。網羅性にばらつきがあり、農地センサスではない。z8 以上で表示")], ...OSM_AREA, loadingText: loading("印尼農地", "Indonesia farmland", "インドネシアの農地") }),
+    fallback: l3("農地", "Farmland", "農地"), legend: [l3("OSM 登記的農地，涵蓋不均，非農地普查；放大後顯示", "Farmland registered in OSM, uneven coverage, not an agricultural census; shown when zoomed in", "OSM に登録された農地。網羅性にばらつきがあり、農地センサスではない。拡大すると表示")], ...OSM_AREA, loadingText: loading("印尼農地", "Indonesia farmland", "インドネシアの農地") }),
   poi({ nameProps: ["name"], key: "idVeterinary", file: "id_veterinary.pmtiles", id: "id-veterinary", pid: "id-veterinary-circle", layer: "points", minzoom: 5, color: "#34d399", count: 763, cats: mono("veterinarian", "#34d399", "獸醫院（Overture，763）", "Veterinary clinic (Overture, 763)", "動物病院（Overture、763）", 3.5),
     fallback: l3("獸醫院", "Veterinary clinic", "動物病院"), legend: [l3("Overture 補缺（非官方）", "Overture gap-fill (unofficial)", "Overture 補完（非公式）")], ...OVT, loadingText: loading("印尼獸醫院", "Indonesia veterinary clinics", "インドネシアの動物病院"), getter: constGetter("veterinarian"),
     extra: { title: { props: ["name"], fallback: l3("獸醫院", "Veterinary clinic", "動物病院"), fallbackBy: REDACT_TITLE } } }),

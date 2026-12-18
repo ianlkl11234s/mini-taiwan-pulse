@@ -32,7 +32,7 @@ export interface KhRasterSpec {
 export const KH_RASTER_SPECS: readonly KhRasterSpec[] = [
   {
     key: "khTerrainHillshade", file: "kh_terrain_hillshade.pmtiles", sourceId: "kh-terrain-hillshade", layerId: "kh-terrain-hillshade-raster", minzoom: 6, maxzoom: 10, opacity: 0.5,
-    notes: [l3("Copernicus DEM GLO-90（約 90 m，數值地表模型 DSM）山體陰影；只保留柬埔寨陸域，z10 以上放大沿用；2021 版，約 2011–2015 年取像", "Copernicus DEM GLO-90 (about 90 m, digital surface model) hillshade; Cambodian land only; overzoomed above z10; 2021 release, imagery from about 2011–2015", "Copernicus DEM GLO-90（約 90 m、数値表層モデル）の陰影起伏。カンボジア陸域のみ、z10 以上は拡大表示。2021 年版、2011–2015 年頃の取得")],
+    notes: [l3("Copernicus DEM GLO-90（約 90 m，數值地表模型 DSM）山體陰影；只保留柬埔寨陸域，再放大時沿用最細一層；2021 版，約 2011–2015 年取像", "Copernicus DEM GLO-90 (about 90 m, digital surface model) hillshade; Cambodian land only; the finest tiles are stretched when zoomed in further; 2021 release, imagery from about 2011–2015", "Copernicus DEM GLO-90（約 90 m、数値表層モデル）の陰影起伏。カンボジア陸域のみ、さらに拡大すると最も細かいタイルを引き伸ばして表示。2021 年版、2011–2015 年頃の取得")],
     sourceShort: "© DLR／Airbus，Copernicus DEM GLO-90（ESA／EU，AWS Open Data）", loading: "柬埔寨山體陰影載入中",
   },
   {

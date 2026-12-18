@@ -257,7 +257,7 @@ export function JmaImageryLegend({ layerKey }: { layerKey: JmaImageryLayerKey })
         ]} />
         {scalar.zeroColor && <LegendRow swatch={<SwatchSquare color={scalar.zeroColor} stroke={JMA_MISSING_COLOR} />}>{i18n.t("legend.jma.sstIce")}</LegendRow>}
       </>
-      : (spec.levels ?? []).map((lv) => <LegendRow key={lv.level} swatch={<SwatchSquare color={jmaRgb(lv.rgb)} />}><LegendNum>{lv.label}</LegendNum></LegendRow>)}
+      : (spec.levels ?? []).map((lv) => <LegendRow key={lv.level} swatch={<SwatchSquare color={jmaRgb(lv.rgb)} />}><LegendNum>{enumLabel("jmaImageryLevel", lv.label, lv.label, i18n)}</LegendNum></LegendRow>)}
     {/* 灰階雲圖沒有缺測等級（0、255 都是有效灰階），地圖上不會出現未涵蓋灰 */}
     {!gray && <LegendRow swatch={<SwatchSquare color={JMA_IMAGERY_UNCOVERED_COLOR} />}>{i18n.t("legend.jma.imageryUncovered")}</LegendRow>}
     <ImageryStatus product={productId} />

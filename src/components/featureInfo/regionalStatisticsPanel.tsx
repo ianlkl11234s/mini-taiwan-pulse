@@ -5,7 +5,7 @@ import { placeName, placeNameList } from '../../i18n/placeText';
 import { statisticsLicense, statisticsPublisher } from '../../i18n/agencyText';
 import { statisticsTitle, statisticsUnit } from '../../i18n/statisticsText';
 import type { LocaleSnapshot } from "../../state/localeStore";
-import { boundaryVersionLabel, humanizeStatisticsText, statisticsAvailabilityLabel, statisticsDisclosure, statisticsLocationBasis, statisticsPeriodLabel } from '../../data/statisticsLabels';
+import { boundaryVersionLabel, humanizeStatisticsText, statisticsAvailabilityLabel, statisticsDisclosure, statisticsLocationBasis, statisticsPeriodLabel, statisticsLegendNote } from '../../data/statisticsLabels';
 import { demographicsIndicatorNoteText, demographicsYtdText, type DemographicsYtdParts } from '../../data/demographicsStatisticsRecipes';
 import { atlasCategoryLabel } from '../../data/atlasStatisticsRecipes';
 import { useCompareState } from '../../state/compareStore';
@@ -83,7 +83,7 @@ export function RegionalStatisticsPanel({ props }: { props: Record<string, unkno
     const national = gbNation ? NATIONAL_INPUT_LABELS[key] : undefined;
     return national ? enumLabel('regionalStatisticsInput', national[0], national[1], i18n) : enumLabel('regionalStatisticsInput', key, INPUT_LABELS[key]!, i18n);
   };
-  const missingLabel = typeof props.status_label === 'string' ? enumLabel('statLegendNote', props.status_label, props.status_label, i18n)
+  const missingLabel = typeof props.status_label === 'string' ? statisticsLegendNote(props.status_label, i18n)
     : props.status === 'suppressed' ? t('popup.regionalStatistics.suppressed')
     : props.source_status === 'not_reported' ? t('popup.regionalStatistics.notReported')
       : t('popup.regionalStatistics.missingData', { status: String(props.status ?? 'missing') });
@@ -97,7 +97,7 @@ export function RegionalStatisticsPanel({ props }: { props: Record<string, unkno
     {typeof props.sido_name === 'string' && props.sido_code !== props.area_code && <Row label={t('popup.baseMap.krSido')} value={props.sido_name} />}
     {typeof props.area_name_en === 'string' && typeof props.sido_name === 'string' && <Row label={t('popup.baseMap.krNameEnglish')} value={props.area_name_en} />}
     <Row label={t('popup.regionalStatistics.indicator')} value={props.indicator_name == null ? '—' : typeof (props.title_layer_key ?? props.layer_key) === 'string' ? statisticsTitle(String(props.title_layer_key ?? props.layer_key), String(props.indicator_name), i18n, props.title_is_presentation === true) : String(props.indicator_name)} />
-    <Row label={t('popup.regionalStatistics.value')} value={categoryLabel !== undefined ? enumLabel('statLegendNote', categoryLabel, categoryLabel, i18n) : observed ? `${Number(props.value).toLocaleString(numericFormat?.locale, { maximumFractionDigits: numericFormat?.maximumFractionDigits ?? 3 })} ${props.unit == null ? '' : statisticsUnit(String(props.unit), i18n)}` : props.status === 'not_applicable' && typeof props.status_label === 'string' ? missingLabel : t('popup.regionalStatistics.notZero', { label: missingLabel })} />
+    <Row label={t('popup.regionalStatistics.value')} value={categoryLabel !== undefined ? statisticsLegendNote(categoryLabel, i18n) : observed ? `${Number(props.value).toLocaleString(numericFormat?.locale, { maximumFractionDigits: numericFormat?.maximumFractionDigits ?? 3 })} ${props.unit == null ? '' : statisticsUnit(String(props.unit), i18n)}` : props.status === 'not_applicable' && typeof props.status_label === 'string' ? missingLabel : t('popup.regionalStatistics.notZero', { label: missingLabel })} />
     {props.source_status != null && <Row label={t('popup.regionalStatistics.sourceStatus')} value={String(props.source_status)} />}
     {props.source_token != null && <Row label={t('popup.regionalStatistics.sourceToken')} value={String(props.source_token)} />}
     {props.missing_reason != null && <Row label={t('popup.regionalStatistics.missingReason')} value={String(props.missing_reason)} />}

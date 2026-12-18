@@ -25,7 +25,7 @@ export const MAPCHALLENGE_DAY19_DUMPING_URL = "./mapchallenge/day19_dumping_site
 export const MAPCHALLENGE_DAY19_PENALTIES_URL = "./mapchallenge/day19_odor_penalties.geojson";
 
 export const MAPCHALLENGE_DAY19_COMPLAINTS_ATTRIBUTION = "環境部公害陳情案件分佈圖（data.gov.tw 6390）· 政府資料開放授權條款第 1 版";
-export const MAPCHALLENGE_DAY19_POTENTIAL_ATTRIBUTION = "TEDS 13.0 氨排放；掩埋場、焚化廠、公共污水廠、屠宰場、飼料廠；ERA5（Copernicus／ECMWF，經 Open-Meteo）；列管廢棄物棄置場址（WR_P_244）· 政府資料開放授權條款第 1 版";
+export const MAPCHALLENGE_DAY19_POTENTIAL_ATTRIBUTION = "TEDS 13.0 氨排放；掩埋場、焚化廠、公共污水廠、屠宰場、飼料廠；ERA5（Copernicus／ECMWF，經 Open-Meteo）；列管廢棄物棄置場址 · 政府資料開放授權條款第 1 版";
 export const MAPCHALLENGE_DAY19_PENALTIES_ATTRIBUTION = "環境部環保裁處 · 政府資料開放授權條款第 1 版";
 
 // ── 代表色（sidebar） ──────────────────────────────────────────

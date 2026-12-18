@@ -647,19 +647,19 @@
         "label": "類別",
         "options": [
           {
-            "label": "國界（z2 起）",
+            "label": "國界",
             "value": "country"
           },
           {
-            "label": "區域界（Region 5，z2 起）",
+            "label": "區域界（Region 5）",
             "value": "region"
           },
           {
-            "label": "規劃區界（Planning Area 55，z3 起）",
+            "label": "規劃區界（Planning Area 55）",
             "value": "pa"
           },
           {
-            "label": "子區界（Subzone 332，z4 起）",
+            "label": "子區界（Subzone 332）",
             "value": "subzone"
           }
         ],
@@ -3991,7 +3991,7 @@
         "label": "類別",
         "options": [
           {
-            "label": "<3.5 萬 kWac",
+            "label": "<3.5 萬千瓦（交流）",
             "value": "b0"
           },
           {

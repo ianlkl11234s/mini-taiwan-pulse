@@ -77,7 +77,7 @@ const KDLQG_STATUS: Record<string, L3> = {
 };
 const TIER_NOTES: readonly L3[] = [
   l3("知名度依 UNESCO、國家級旅遊區、保護區與 Wikidata 條目數分級，不代表遊客量", "Prominence from UNESCO, national tourist areas, protected areas and Wikidata sitelinks; not visitor numbers", "知名度は UNESCO・国家観光区・保護区・Wikidata の言語版数による区分で、来訪者数ではない"),
-  l3("拉遠只顯示重要條目（z4 起第 1 級、z7 起 Wikidata 熱門、z10 起有名稱、z12 起未命名）", "Zoomed out shows only prominent items (tier 1 from z4, popular Wikidata items from z7, named from z10, unnamed from z12)", "縮小時は重要項目のみ（z4 から第 1 級、z7 から Wikidata 人気、z10 から名称あり、z12 から名称なし）"),
+  l3("拉遠只顯示重要條目，越放大越多（依序為第 1 級、Wikidata 熱門、有名稱、未命名）", "Zoomed out shows only prominent items; more appear as you zoom in (tier 1, then popular Wikidata items, named, unnamed)", "縮小時は重要項目のみ、拡大するほど増える（第 1 級、Wikidata 人気、名称あり、名称なしの順）"),
 ];
 const TOURISM_FIELDS = (cats: readonly PhCat[]): PhField[] => [
   NAME_EN, CATEGORY(cats),
@@ -148,7 +148,7 @@ const TOURISM_SPECS: Spec[] = [
     loading("景點", "attractions")),
   tourismSpec("vnTourNature", "vn-tour-nature-circle", "vn_nature_spots.pmtiles", "nature_spots", "#38bdf8", 1967, NATURE_CATS, propGetter("category"),
     l3("未命名自然景點", "Unnamed natural site", "名称不明の自然景観"),
-    [l3("潛水點併入本層；未命名海灘與小島 z12 起才出現", "Dive sites are in this layer; unnamed beaches and islets appear from z12", "ダイビングスポットを含む。名称のないビーチ・小島は z12 から"),
+    [l3("潛水點併入本層；未命名海灘與小島放大後顯示", "Dive sites are in this layer; unnamed beaches and islets appear when zoomed in", "ダイビングスポットを含む。名称のないビーチ・小島は拡大時に表示"),
       SPARSE("Hà Nội、Điện Biên、Bắc Ninh、Hưng Yên、Nghệ An、Đồng Nai、Tây Ninh、Cần Thơ")],
     loading("自然景點", "natural sites")),
   tourismSpec("vnTourServices", "vn-tour-services-circle", "vn_tourism_services.pmtiles", "tourism_services", "#c084fc", 8490, SERVICE_CATS, propGetter("category"),
@@ -214,7 +214,7 @@ const W2_SPECS: Spec[] = [
     fields: [NAME_EN, { prop: "name_vi", label: l3("越南文名", "Vietnamese name", "ベトナム語名"), unlessSameAs: "name" }, CATEGORY(PLACE_CATS),
       { prop: "population", label: l3("人口（OSM 標籤）", "Population (OSM tag)", "人口（OSM タグ）"), kind: "num" }, PROV],
     legendNotes: [OSM_NOTE,
-      l3("依等級逐級出現：城市 z5、市鎮 z8、城區與村 z10、其餘 z12；名稱在彈窗（不畫文字標籤）", "Appears by rank: cities z5, towns z8, suburbs and villages z10, others z12; names in the popup (no text labels)", "等級ごとに表示：都市 z5、町 z8、市街区・村 z10、その他 z12。名称はポップアップ（文字ラベルなし）"),
+      l3("依等級逐級出現：越放大越多，依序為城市、市鎮、城區與村、其餘；名稱在彈窗（不畫文字標籤）", "Appears by rank as you zoom in: cities, then towns, suburbs and villages, others; names in the popup (no text labels)", "拡大につれて等級ごとに表示：都市、町、市街区・村、その他の順。名称はポップアップ（文字ラベルなし）"),
       SPARSE("Phú Thọ、Cần Thơ")],
     popupNotes: [NEAREST],
     sourceOrg: OSM_SRC, sourceUrl: OSM_URL, license: ODBL, fetchedAt: VN_WAVES_FETCHED_AT, loading: loading("地名", "place names"),
@@ -236,7 +236,7 @@ const W2_SPECS: Spec[] = [
       { prop: "railway", label: l3("鐵路（OSM 原文）", "Railway (OSM tag)", "鉄道（OSM 原文）"), kind: "code" },
       { prop: "ref", label: l3("路線編號", "Route ref", "路線番号"), kind: "code" }, PROV],
     legendNotes: [OSM_NOTE,
-      l3("13.8 萬段橋梁（含高架）；主要道路與鐵路橋 z8 起、其餘 z12 起", "138,000 bridge segments (incl. viaducts); major road and railway bridges from z8, others from z12", "橋梁 13.8 万区間（高架含む）。主要道路・鉄道橋は z8 から、その他は z12 から")],
+      l3("13.8 萬段橋梁（含高架）；主要道路與鐵路橋先出現，其餘要再放大才出現", "138,000 bridge segments (incl. viaducts); major road and railway bridges when zoomed in, others when zoomed in", "橋梁 13.8 万区間（高架含む）。主要道路・鉄道橋は拡大時に表示、その他は拡大時に表示")],
     popupNotes: [NEAREST],
     sourceOrg: OSM_SRC, sourceUrl: OSM_URL, license: ODBL, fetchedAt: VN_WAVES_FETCHED_AT, loading: loading("橋梁", "bridges"),
   },
@@ -398,7 +398,7 @@ const W4_SPECS: Spec[] = [
     ],
     cats: CAMPUS_CATS, title: { props: ["name", "name_en"], fallback: l3("校地", "Campus", "校地") },
     fields: [NAME_EN, CATEGORY(CAMPUS_CATS), OP_TYPE, OPERATOR, PROV],
-    legendNotes: [OSM_NOTE, l3("校地面 9,695 個；z11 起顯示", "9,695 campus polygons; shown from z11", "校地 9,695 面。z11 から表示"), SPARSE("Sơn La、Nghệ An")],
+    legendNotes: [OSM_NOTE, l3("校地面 9,695 個；放大後顯示", "9,695 campus polygons; shown when zoomed in", "校地 9,695 面。拡大すると表示"), SPARSE("Sơn La、Nghệ An")],
     popupNotes: [NEAREST],
     sourceOrg: OSM_SRC, sourceUrl: OSM_URL, license: ODBL, fetchedAt: VN_WAVES_FETCHED_AT, loading: loading("校地", "school campuses"),
   },
@@ -476,7 +476,7 @@ const W6_SPECS: Spec[] = [
     ],
     cats: PARK_CATS, title: { props: ["name", "name_en"], fallback: l3("公園", "Park", "公園") },
     fields: [NAME_EN, CATEGORY(PARK_CATS), { prop: "access", label: l3("開放（OSM 原文）", "Access (OSM tag)", "利用（OSM 原文）"), kind: "code" }, OPERATOR, PROV],
-    legendNotes: [OSM_NOTE, l3("公園、庭園、遊戲場面 5,669＋只有點的 392；z9 起顯示", "5,669 park / garden / playground polygons + 392 point-only; shown from z9", "公園・庭園・遊び場の面 5,669＋点のみ 392。z9 から表示"),
+    legendNotes: [OSM_NOTE, l3("公園、庭園、遊戲場面 5,669＋只有點的 392；放大後顯示", "5,669 park / garden / playground polygons + 392 point-only; shown when zoomed in", "公園・庭園・遊び場の面 5,669＋点のみ 392。拡大すると表示"),
       SPARSE("Tuyên Quang、Sơn La、Thái Nguyên、Lạng Sơn、Nghệ An、Cà Mau")],
     popupNotes: [NEAREST],
     sourceOrg: OSM_SRC, sourceUrl: OSM_URL, license: ODBL, fetchedAt: VN_WAVES_FETCHED_AT, loading: loading("公園", "parks"),
@@ -576,7 +576,7 @@ const W7_SPECS: Spec[] = [
     ],
     legendNotes: [
       l3("30 個樣本圖磚（約 5×5 km），非全國；12.1 萬塊田", "30 sample tiles (about 5×5 km each), not nationwide; 121,000 fields", "サンプル 30 タイル（各約 5×5 km）で全国ではない。農地 12.1 万区画"),
-      l3("涵蓋省數只代表樣本落點；z10 起顯示", "Province coverage reflects sample locations only; shown from z10", "省のカバーはサンプル位置のみ。z10 から表示"),
+      l3("涵蓋省數只代表樣本落點；放大後顯示", "Province coverage reflects sample locations only; shown when zoomed in", "省のカバーはサンプル位置のみ。拡大すると表示"),
     ],
     popupNotes: [],
     sourceOrg: "Fields of The World（Kerner Lab et al.），AI4SmallFarms Vietnam subset", sourceUrl: "https://fieldsofthe.world/", license: "CC BY 4.0", fetchedAt: VN_WAVES_FETCHED_AT,
@@ -605,7 +605,7 @@ const W7_SPECS: Spec[] = [
     fields: [NAME_EN, CATEGORY(TRACK_CATS),
       { prop: "surface", label: l3("路面（OSM 原文）", "Surface (OSM tag)", "路面（OSM 原文）"), kind: "code" },
       { prop: "access", label: l3("通行（OSM 原文）", "Access (OSM tag)", "通行（OSM 原文）"), kind: "code" }, PROV],
-    legendNotes: [OSM_NOTE, l3("highway=track 14.6 萬段（96% 未標等級）；z10 起顯示", "146,000 highway=track segments (96% without grade); shown from z10", "highway=track 14.6 万区間（96% は等級なし）。z10 から表示"),
+    legendNotes: [OSM_NOTE, l3("農路、林道 14.6 萬段（96% 未標等級）；放大後顯示", "146,000 farm and forest track segments (96% without grade); shown when zoomed in", "農道・林道 14.6 万区間（96% は等級なし）。拡大すると表示"),
       SPARSE("Thái Nguyên、Hưng Yên、Ninh Bình、Thanh Hóa、Hồ Chí Minh、Tây Ninh、Vĩnh Long、An Giang、Cần Thơ、Cà Mau")],
     popupNotes: [NEAREST],
     sourceOrg: OSM_SRC, sourceUrl: OSM_URL, license: ODBL, fetchedAt: VN_WAVES_FETCHED_AT, loading: loading("農林道", "farm tracks"),
@@ -674,7 +674,7 @@ const COPERNICUS = "© DLR e.V. 2010-2014／© Airbus Defence and Space GmbH 201
 export const VN_RASTER_SPECS: readonly VnRasterSpec[] = [
   {
     key: "vnTerrainHillshade", kind: "pmtiles", file: "vn_terrain_hillshade.pmtiles", sourceId: "vn-terrain-hillshade", layerId: "vn-terrain-hillshade-raster", minzoom: 5, maxzoom: 10, opacity: 0.5,
-    notes: [l3("Copernicus DEM GLO-90（約 90 m）山體陰影；只保留越南陸域（鄰國、海面、南海島礁透明），z10 以上放大沿用", "Copernicus DEM GLO-90 (about 90 m) hillshade; Vietnamese land only (neighbours, sea and South China Sea islands transparent); overzoomed above z10", "Copernicus DEM GLO-90（約 90 m）陰影起伏。ベトナム陸域のみ（隣国・海面・南シナ海の島は透明）、z10 以上は拡大表示")],
+    notes: [l3("Copernicus DEM GLO-90（約 90 m）山體陰影；只保留越南陸域（鄰國、海面、南海島礁透明），放大後不再增加細節", "Copernicus DEM GLO-90 (about 90 m) hillshade; Vietnamese land only (neighbours, sea and South China Sea islands transparent); no extra detail when zoomed in further", "Copernicus DEM GLO-90（約 90 m）陰影起伏。ベトナム陸域のみ（隣国・海面・南シナ海の島は透明）、拡大しても細部は増えない")],
     sourceShort: COPERNICUS, loading: "越南山體陰影載入中",
   },
   {

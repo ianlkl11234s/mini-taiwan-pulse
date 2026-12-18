@@ -71,7 +71,7 @@ export const ID_DENSITY_LABELS_BY_LEVEL = {
 export const ID_POPULATION_NOTES: readonly L3[] = [
   l3("2020 年推估（UNFPA／BPS COD-PS），不是 SP2020 普查或最新年度；密度＝人口 ÷ 面積", "2020 estimate (UNFPA / BPS COD-PS), not the SP2020 census or the latest year; density = population ÷ area", "2020 年推計（UNFPA／BPS COD-PS）で、SP2020 国勢調査や最新年ではない。密度＝人口 ÷ 面積"),
   l3("級距依印尼分布（省、縣市各自取百分位），與其他國家不可直接比色", "Classes follow Indonesia's own distribution (percentiles for provinces and regencies separately); colors cannot be compared directly with other countries", "区分はインドネシア国内の分布による（州・県市それぞれ百分位）。他国と色を直接比較しないこと"),
-  l3("省層 z3–10、縣市層 z5–12", "Province level z3–10, regency level z5–12", "州レベル z3–10、県市レベル z5–12"),
+  l3("拉遠為省層、放大後為縣市層", "Province level when zoomed out, regency level when zoomed in", "縮小時は州レベル、拡大すると県市レベル"),
   ID_BOUNDARY_NOTE,
 ];
 

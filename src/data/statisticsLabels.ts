@@ -213,6 +213,14 @@ export function statisticsLocationBasis(zh: string, i18n: I18nContext): string {
 }
 
 /**
+ * 統計圖例備註（配方 legend 的 notes、zero_note、類別名）：同位置口徑，中文原句是 key，查 `enum.statLegendNote.<原句>`；
+ * 查不到退回中文原文（欄位名、檔名、邊界代碼照 humanizeStatisticsText 換成白話）。
+ */
+export function statisticsLegendNote(zh: string, i18n: I18nContext): string {
+  return enumLabel('statLegendNote', zh, humanizeStatisticsText(zh), i18n);
+}
+
+/**
  * 統計「資料限制」（配方的 disclosure）：同位置口徑，中文原句是 key，查 `enum.statDisclosure.<原句>`；
  * 查不到退回中文原文（參考界代碼換成可讀名稱）。
  */
@@ -251,6 +259,9 @@ const PLAIN_REPLACEMENTS: readonly (readonly [RegExp, string])[] = [
   [/[，、]\s*[\w-]+\.csv(?=[，）])/g, ""],
   [/取 Average-prices-(\d{4})-(\d{2})\.csv/g, "取 $1-$2 平均房價表"],
   [/ONS 的 (Price Index of Private Rents, UK: monthly price statistics)/g, "ONS 的「$1」"],
+  [/（SHP、KML、GeoJSON 等）/g, "（如 SHP、KML 等）"],
+  [/選舉資料庫 votedata\.zip/g, "選舉資料庫正式檔"],
+  [/^school_location_township$/, "學校所在鄉鎮市區"],
   [/表 (T\d+)_(\d+)/g, "表 $1.$2"],
   [/與 (T\d+)_(\d+)/g, "與 $1.$2"],
 ];

@@ -97,9 +97,9 @@ export const OOKLA_GRID_META = {
 
 /** 全球層的三段解析度：z6 約 500km、z8 約 156km、z10 約 78km（同一份 GeoJSON，靠 `z` 過濾）。 */
 export const OOKLA_GLOBAL_ZOOMS = [
-  { value: 6, label: "粗 z6（約 500 km）" },
-  { value: 8, label: "中 z8（約 156 km）" },
-  { value: 10, label: "細 z10（約 78 km）" },
+  { value: 6, label: "粗（約 500 km）" },
+  { value: 8, label: "中（約 156 km）" },
+  { value: 10, label: "細（約 78 km）" },
 ] as const;
 
 /**

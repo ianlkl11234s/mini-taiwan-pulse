@@ -1085,7 +1085,7 @@ export const GB_PACK_MANIFEST = {
     legend: "gbHealthFacilities",
     popup: "gbHealthFacilities",
     params: { count: 4, kinds: ["palette", "slider", "slider", "multiSelect"] },
-    description: "英國醫院、GP 診所、藥局（英格蘭、蘇格蘭、威爾斯；GP 診所與藥局拉遠時以熱區顯示、縮放 10 級起畫點）",
+    description: "英國醫院、GP 診所、藥局（英格蘭、蘇格蘭、威爾斯；GP 診所與藥局拉遠時以熱區顯示、放大後畫點）",
     topics: ["英國", "醫院", "診所", "藥局", "NHS", "醫療"],
   },
   gbCareHomes: {

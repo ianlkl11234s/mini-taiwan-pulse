@@ -255,7 +255,7 @@ export const CA_POP_GRID_SOURCE: CaSource = {
 export const CA_POP_GRID_NOTES: readonly L3[] = [
   l3("GHSL 2020 模型推估、非普查；全國合計與 2021 普查 36,991,981 人的差異見圖層說明", "GHSL 2020 model estimate, not census counts; see layer notes for the gap to the 2021 Census (36,991,981)", "GHSL 2020 のモデル推計で国勢調査値ではない（2021 年国勢調査 36,991,981 人との差は説明参照）"),
   l3("只畫有人口的格；沒有格＝推估無人居住，不是缺資料", "Only populated cells are drawn; no cell = estimated uninhabited, not missing data", "人口のあるセルのみ表示。セルなし＝推計で無人（欠損ではない）"),
-  l3("拉遠 H3 第 5 級（約 252 km²）、z5 起第 6 級（約 36 km²）、z7 起第 7 級（約 5 km²）", "H3 res 5 (~252 km²) when zoomed out, res 6 (~36 km²) from z5, res 7 (~5 km²) from z7", "縮小時 H3 第 5 級（約 252 km²）、z5 から第 6 級（約 36 km²）、z7 から第 7 級（約 5 km²）"),
+  l3("拉遠用約 252 km² 的六角格，放大後依序換成約 36 km²、約 5 km² 的格", "hexagons of about 252 km² when zoomed out, switching to about 36 km² and then about 5 km² as you zoom in", "縮小時は約 252 km² の六角形、拡大につれて約 36 km²、約 5 km² の六角形に切り替わる"),
 ];
 export const CA_POP_GRID_POPUP: CaPopupSpec = {
   title: { props: [], fallback: l3("人口網格", "Population grid", "人口グリッド") },

@@ -43,7 +43,7 @@ export const TH_RASTER_SPECS: readonly ThRasterSpec[] = [
   {
     key: "thTerrainHillshade", file: "th_terrain_hillshade.pmtiles", sourceId: "th-terrain-hillshade", layerId: "th-terrain-hillshade-raster", minzoom: 5, maxzoom: 10, opacity: 0.5,
     notes: [
-      l3("Copernicus DEM GLO-90（約 90 m）山體陰影；只保留泰國陸域（海面與鄰國透明），z10 以上放大沿用", "Copernicus DEM GLO-90 (about 90 m) hillshade; Thai land only (sea and neighbours transparent); overzoomed above z10", "Copernicus DEM GLO-90（約 90 m）陰影起伏。タイ陸域のみ（海面・隣国は透明）、z10 以上は拡大表示"),
+      l3("Copernicus DEM GLO-90（約 90 m）山體陰影；只保留泰國陸域（海面與鄰國透明），放大後不再增加細節", "Copernicus DEM GLO-90 (about 90 m) hillshade; Thai land only (sea and neighbours transparent); no extra detail when zoomed in further", "Copernicus DEM GLO-90（約 90 m）陰影起伏。タイ陸域のみ（海面・隣国は透明）、拡大しても細部は増えない"),
       l3("DSM（含樹冠與建物）；GLO-30 待主機搬遷後再換", "DSM (includes canopy and buildings); GLO-30 to follow after the host move", "DSM（樹冠・建物を含む）。GLO-30 はホスト移転後に差し替え予定"),
     ],
     sourceShort: TERRAIN_SOURCE, loading: "泰國山體陰影載入中",
@@ -56,7 +56,7 @@ export const TH_RASTER_SPECS: readonly ThRasterSpec[] = [
     ],
     notes: [
       l3("色別標高（m，0–2,565）；≤0 m 與海面、鄰國透明（平地不遮底圖）", "Elevation tint (m, 0–2,565); ≤0 m, sea and neighbouring countries transparent (flat land does not hide the basemap)", "段彩標高（m、0–2,565）。0 m 以下・海面・隣国は透明（平地は底図を隠さない）"),
-      l3("DSM（含樹冠與建物），GLO-90 最大 z10", "DSM (includes canopy and buildings); GLO-90, max z10", "DSM（樹冠・建物を含む）。GLO-90、最大 z10"),
+      l3("DSM（含樹冠與建物），GLO-90，放大後不再增加細節", "DSM (includes canopy and buildings); GLO-90; no extra detail when zoomed in further", "DSM（樹冠・建物を含む）。GLO-90。拡大しても細部は増えない"),
     ],
     sourceShort: TERRAIN_SOURCE, loading: "泰國色別標高載入中",
   },
@@ -187,7 +187,7 @@ export const TH_WAVE_SPECS: readonly ThLayerSpec[] = [
       ...PROVINCE_FIELDS,
     ],
     legendNotes: [
-      l3("OSM 聚落名稱 32,514 筆，非官方村里名冊；依等級逐級出現：城市 z4、鎮 z6、村 z8、小聚落 z10（低縮放刻意只有城市）", "32,514 OSM place names, not an official village register; shown by class: city z4, town z6, village z8, hamlet z10 (low zooms deliberately show cities only)", "OSM 集落名 32,514 件、公式の村名簿ではない。区分ごとに表示：city z4・town z6・village z8・hamlet z10（低ズームは意図的に都市のみ）"),
+      l3("OSM 聚落名稱 32,514 筆，非官方村里名冊；依等級逐級出現：越放大越多，依序為城市、鎮、村、小聚落（低縮放刻意只有城市）", "32,514 OSM place names, not an official village register; shown by class as you zoom in: cities, then towns, villages and hamlets (zoomed out deliberately shows cities only)", "OSM 集落名 32,514 件、公式の村名簿ではない。拡大につれて区分ごとに表示：都市、町、村、小集落の順（縮小時は意図的に都市のみ）"),
       l3("只畫點，名稱在彈窗；三角點未涵蓋；77/77 府", "Points only, names in the popup; trig points not covered; 77/77 provinces", "点のみで名称はポップアップ。三角点は未収録。77/77 県"),
     ],
     popupNotes: [NEAREST_NOTE],
@@ -354,7 +354,7 @@ export const TH_WAVE_SPECS: readonly ThLayerSpec[] = [
     ],
     legendNotes: [
       l3("2025-01-01～12-12 的事故 23,543 件（非全年）；嚴重度為本層依死傷數分級，不是 A1／A2 分級", "23,543 accidents from 2025-01-01 to 12-12 (not a full year); severity is this layer's own class by casualties, not the A1/A2 classification", "2025-01-01～12-12 の事故 23,543 件（通年ではない）。重大度は死傷者数による本レイヤー独自の区分で、A1／A2 ではない"),
-      l3("低縮放為密度熱區，放大到 z8 起顯示逐點；彈窗不含個人可識別欄位（無姓名、車牌、年齡）", "Density heat at low zoom, individual points from z8; the popup has no personally identifiable fields (no names, plates, ages)", "低ズームは密度ヒート、z8 以上で個別点。ポップアップに個人識別項目（氏名・ナンバー・年齢）はない"),
+      l3("低縮放為密度熱區，放大後顯示逐點；彈窗不含個人可識別欄位（無姓名、車牌、年齡）", "Density heat at low zoom, individual points when zoomed in; the popup has no personally identifiable fields (no names, plates, ages)", "低ズームは密度ヒート、拡大すると個別点。ポップアップに個人識別項目（氏名・ナンバー・年齢）はない"),
     ],
     popupNotes: [NEAREST_NOTE],
     sourceOrg: GISTDA_ORG, sourceUrl: "https://gistdaportal.gistda.or.th/", license: UNSTATED, fetchedAt: FETCHED,
@@ -405,7 +405,7 @@ export const TH_WAVE_SPECS: readonly ThLayerSpec[] = [
     legendNotes: [
       l3("2005–2012 歷史淹水範圍（衛星判釋、一般化）；只涵蓋 16/77 府，其餘是未涵蓋，不是沒淹過；近年重複淹水未涵蓋", "Historical flood extent 2005–2012 (satellite-derived, generalized); only 16 of 77 provinces covered — the rest are not covered, not flood-free; recent repeat flooding not covered", "2005–2012 の浸水履歴範囲（衛星判読・一般化）。77 県中 16 県のみで、他は未収録（浸水がなかったという意味ではない）。近年の繰り返し浸水は未収録"),
       l3("「淹水頻率」與「逐年旗標」來源計法不同，兩者可能不一致；popup 並列、不擇一", "'Frequency' and the per-year flags are counted differently in the source and may disagree; the popup shows both without choosing", "「浸水頻度」と「年次フラグ」は出典で数え方が異なり一致しないことがある。ポップアップは両方を並記し、どちらも採らない"),
-      l3("z6 起顯示（11.9 萬塊面）", "Shown from z6 (118,727 polygons)", "z6 以上で表示（118,727 面）"),
+      l3("放大後顯示（11.9 萬塊面）", "Shown when zoomed in (118,727 polygons)", "拡大すると表示（118,727 面）"),
     ],
     popupNotes: [{ text: l3("淹水頻率與逐年旗標加總可能不一致，兩者並列、不擇一", "Frequency and the sum of per-year flags may disagree; both shown, neither preferred", "浸水頻度と年次フラグの合計は一致しないことがあり、両方を並記"), when: () => true }],
     sourceOrg: GISTDA_ORG, sourceUrl: "https://gistdaportal.gistda.or.th/", license: UNSTATED, fetchedAt: FETCHED,
@@ -430,7 +430,7 @@ export const TH_WAVE_SPECS: readonly ThLayerSpec[] = [
       { prop: "area_km2", label: l3("面積", "Area", "面積"), kind: "num", unit: "km²", digits: 1 },
     ],
     legendNotes: [
-      l3("DWR 25 主流域（z3 起）各色＋254 子流域邊界（z5 起）；與 ONWR 22 流域是不同分法", "DWR 25 main basins (from z3, one color each) plus 254 sub-basin boundaries (from z5); not the same split as ONWR's 22 basins", "DWR の 25 主流域（z3 以上、各色）＋254 支流域境界（z5 以上）。ONWR の 22 流域とは別の区分"),
+      l3("DWR 25 主流域（放大後顯示）各色＋254 子流域邊界（放大後顯示）；與 ONWR 22 流域是不同分法", "DWR 25 main basins (shown when zoomed in, one color each) plus 254 sub-basin boundaries (when zoomed in); not the same split as ONWR's 22 basins", "DWR の 25 主流域（拡大時に表示、各色）＋254 支流域境界（拡大時に表示）。ONWR の 22 流域とは別の区分"),
       l3("河線與水體面未涵蓋（資料量過大，本輪不做）", "River lines and water-body polygons not covered (too large, not in this round)", "河川線と水域ポリゴンは未収録（データ量が大きく今回は対象外）"),
     ],
     popupNotes: [],
@@ -506,7 +506,7 @@ export const TH_WAVE_SPECS: readonly ThLayerSpec[] = [
     ],
     legendNotes: [
       l3("兩份調查分開畫、不可相加：垃圾場址調查 3,129 處（實心）、PCD 設施 2,609 處（空心）；調查年約 2010–2014", "Two surveys drawn separately and not additive: 3,129 landfill-survey sites (solid) and 2,609 PCD facilities (hollow); survey years about 2010–2014", "2 つの調査は別々に描画し合算しない：処分場調査 3,129（塗り）・PCD 施設 2,609（中抜き）。調査年は 2010–2014 年頃"),
-      l3("調查從 z6、PCD 設施從 z7 起顯示（低縮放兩者合計 5,700 點會糊成一片）；涵蓋 76/77 府；PCD 2566 年新版連線失敗，未涵蓋", "Survey shown from z6, PCD facilities from z7 (5,700 points would blur at lower zooms); 76/77 provinces covered; the newer PCD 2566 list could not be fetched, not covered", "調査は z6、PCD 施設は z7 以上で表示（低ズームでは 5,700 点が潰れる）。76/77 県。PCD 2566 年版は取得に失敗し未収録"),
+      l3("調查與 PCD 設施放大後依序顯示（低縮放兩者合計 5,700 點會糊成一片）；涵蓋 76/77 府；PCD 2566 年新版連線失敗，未涵蓋", "Survey sites and then PCD facilities appear as you zoom in (5,700 points would blur at lower zooms); 76/77 provinces covered; the newer PCD 2566 list could not be fetched, not covered", "調査地点、PCD 施設の順に拡大すると表示（低ズームでは 5,700 点が潰れる）。76/77 県。PCD 2566 年版は取得に失敗し未収録"),
     ],
     popupNotes: [NEAREST_NOTE],
     sourceOrg: l3("GISTDA Hosted（垃圾場址調查）與 กรมควบคุมมลพิษ（Pollution Control Department，PCD）設施（授權未明示，存取 2026-11-22）", "GISTDA Hosted (landfill survey) and Pollution Control Department (PCD) facilities (license not stated, accessed 2026-11-22)", "GISTDA Hosted（処分場調査）と Pollution Control Department（PCD）施設（ライセンス未明示、2026-11-22 取得）"),

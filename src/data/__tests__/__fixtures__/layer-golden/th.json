@@ -598,7 +598,7 @@
             "value": "bank_osm"
           },
           {
-            "label": "ATM（OSM 補缺，空心，3,371；z8 起，完整度不均）",
+            "label": "ATM（OSM 補缺，空心，3,371；放大後顯示，完整度不均）",
             "value": "atm"
           }
         ],
@@ -946,27 +946,27 @@
         "label": "類別",
         "options": [
           {
-            "label": "稻米（434,798 塊，z6 起）",
+            "label": "稻米（434,798 塊，放大後顯示）",
             "value": "rice"
           },
           {
-            "label": "木薯（178,703，z6 起）",
+            "label": "木薯（178,703，放大後顯示）",
             "value": "cassava"
           },
           {
-            "label": "玉米（30,827，z6 起）",
+            "label": "玉米（30,827，放大後顯示）",
             "value": "maize"
           },
           {
-            "label": "甘蔗（10,238，z6 起）",
+            "label": "甘蔗（10,238，放大後顯示）",
             "value": "sugarcane"
           },
           {
-            "label": "橡膠（7,255，z9 起）",
+            "label": "橡膠（7,255，放大後顯示）",
             "value": "rubber"
           },
           {
-            "label": "油棕（4,080，z9 起）",
+            "label": "油棕（4,080，放大後顯示）",
             "value": "palm"
           }
         ],
@@ -1142,7 +1142,7 @@
             "value": "operating"
           },
           {
-            "label": "已註銷（12,591；z9 起，預設關）",
+            "label": "已註銷（12,591；放大後顯示，預設關）",
             "value": "deregistered"
           },
           {
@@ -1818,7 +1818,7 @@
             "value": "moc_site"
           },
           {
-            "label": "歷史遺跡（OSM 補缺，空心，4,442；z8 起）",
+            "label": "歷史遺跡（OSM 補缺，空心，4,442；放大後顯示）",
             "value": "osm_historic"
           }
         ],
@@ -2568,7 +2568,7 @@
             "value": "moc"
           },
           {
-            "label": "景點（OSM 補缺，空心，3,648；z7 起）",
+            "label": "景點（OSM 補缺，空心，3,648；放大後顯示）",
             "value": "attraction"
           },
           {
@@ -2576,7 +2576,7 @@
             "value": "viewpoint"
           },
           {
-            "label": "瀑布（Overture 補缺，空心，874；z9 起）",
+            "label": "瀑布（Overture 補缺，空心，874；放大後顯示）",
             "value": "waterfall"
           },
           {
@@ -2801,11 +2801,11 @@
             "value": "worship_other"
           },
           {
-            "label": "OSM 補缺宗教場所（空心，26,657；z8 起）",
+            "label": "OSM 補缺宗教場所（空心，26,657；放大後顯示）",
             "value": "osm"
           },
           {
-            "label": "Overture 補缺宗教場所（空心，70,441；z9 起）",
+            "label": "Overture 補缺宗教場所（空心，70,441；放大後顯示）",
             "value": "overture"
           }
         ],
@@ -3353,7 +3353,7 @@
             "value": "geothermal"
           },
           {
-            "label": "風機機組點（OSM 補缺，z9 起）",
+            "label": "風機機組點（OSM 補缺，放大後顯示）",
             "value": "wind_turbine"
           }
         ],
@@ -3719,7 +3719,7 @@
             "value": "golf"
           },
           {
-            "label": "一般運動休閒（最模糊，3,789；z9 起，預設關）",
+            "label": "一般運動休閒（最模糊，3,789；放大後顯示，預設關）",
             "value": "general"
           }
         ],
@@ -3849,7 +3849,7 @@
             "value": "ferry"
           },
           {
-            "label": "公車站（z11 起顯示）",
+            "label": "公車站（放大後顯示）",
             "value": "bus_stop"
           },
           {

@@ -334,19 +334,19 @@
         "label": "類別",
         "options": [
           {
-            "label": "州際公路（z3 起）",
+            "label": "州際公路（放大後顯示）",
             "value": "interstate"
           },
           {
-            "label": "其他高速、快速道路（z6 起）",
+            "label": "其他高速、快速道路（放大後顯示）",
             "value": "freeway"
           },
           {
-            "label": "主要幹道（z6 起）",
+            "label": "主要幹道（放大後顯示）",
             "value": "principal_arterial"
           },
           {
-            "label": "其他 NHS 路段（z6 起）",
+            "label": "其他 NHS 路段（放大後顯示）",
             "value": "other"
           }
         ],
@@ -373,23 +373,23 @@
         "label": "類別",
         "options": [
           {
-            "label": "燈塔與固定燈（14,635；z3 起只畫燈程 ≥ 10 海浬的 407 處）",
+            "label": "燈塔與固定燈（14,635；拉遠只畫燈程 ≥ 10 海浬的 407 處）",
             "value": "light"
           },
           {
-            "label": "燈浮標（6,990；z7 起）",
+            "label": "燈浮標（6,990；放大後顯示）",
             "value": "lighted_buoy"
           },
           {
-            "label": "浮標（10,757；z8 起）",
+            "label": "浮標（10,757；放大後顯示）",
             "value": "buoy"
           },
           {
-            "label": "無燈標誌（15,967；z9 起）",
+            "label": "無燈標誌（15,967；放大後顯示）",
             "value": "daybeacon"
           },
           {
-            "label": "其他（風機、雷達標、AIS、橋梁標誌等，1,114；z9 起）",
+            "label": "其他（風機、雷達標、AIS、橋梁標誌等，1,114；放大後顯示）",
             "value": "other"
           }
         ],
@@ -505,7 +505,7 @@
             "value": "platform"
           },
           {
-            "label": "外海油氣井（56,495，z6 起）",
+            "label": "外海油氣井（56,495，放大後顯示）",
             "value": "well"
           },
           {
@@ -612,7 +612,7 @@
             "value": "100_161"
           },
           {
-            "label": "100 kV 以下（z7 起）",
+            "label": "100 kV 以下（放大後顯示）",
             "value": "lt100"
           },
           {
@@ -620,7 +620,7 @@
             "value": "dc"
           },
           {
-            "label": "電壓未知（z7 起）",
+            "label": "電壓未知（放大後顯示）",
             "value": "unknown"
           }
         ],
@@ -743,19 +743,19 @@
         "label": "類別",
         "options": [
           {
-            "label": "幹線（z3 起）",
+            "label": "幹線（放大後顯示）",
             "value": "main"
           },
           {
-            "label": "都市軌道（z7 起）",
+            "label": "都市軌道（放大後顯示）",
             "value": "transit"
           },
           {
-            "label": "支線、工業線、調車場（z7 起）",
+            "label": "支線、工業線、調車場（放大後顯示）",
             "value": "branch"
           },
           {
-            "label": "其他（z7 起）",
+            "label": "其他（放大後顯示）",
             "value": "other"
           },
           {
@@ -786,11 +786,11 @@
         "label": "類別",
         "options": [
           {
-            "label": "大型太陽能場（USPVDB，6,611；z8 起畫範圍）",
+            "label": "大型太陽能場（USPVDB，6,611；放大後畫範圍）",
             "value": "solar"
           },
           {
-            "label": "風機（USWTDB，77,649；z4 起）",
+            "label": "風機（USWTDB，77,649；放大後顯示）",
             "value": "wind"
           }
         ],
@@ -976,11 +976,11 @@
             "value": "ferry"
           },
           {
-            "label": "公車站（555,233，z9 起）",
+            "label": "公車站（555,233，放大後顯示）",
             "value": "bus"
           },
           {
-            "label": "未標運具的站（z9 起）",
+            "label": "未標運具的站（放大後顯示）",
             "value": "other"
           }
         ],

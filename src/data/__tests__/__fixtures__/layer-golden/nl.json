@@ -337,11 +337,11 @@
             "value": "provincie"
           },
           {
-            "label": "市鎮界（342，z5 起）",
+            "label": "市鎮界（342，放大後顯示）",
             "value": "gemeente"
           },
           {
-            "label": "區界（wijk 3,423，z9 起）",
+            "label": "區界（wijk 3,423，放大後顯示）",
             "value": "wijk"
           }
         ],
@@ -1029,7 +1029,7 @@
             "value": "R"
           },
           {
-            "label": "省道（z6 起）",
+            "label": "省道（放大後顯示）",
             "value": "P"
           }
         ],
@@ -1509,7 +1509,7 @@
             "value": "airport"
           },
           {
-            "label": "港區（含遊艇港，z8 起）",
+            "label": "港區（含遊艇港，放大後顯示）",
             "value": "port"
           }
         ],
@@ -1534,15 +1534,15 @@
         "label": "類別",
         "options": [
           {
-            "label": "郵局（z9 起）",
+            "label": "郵局（放大後顯示）",
             "value": "post"
           },
           {
-            "label": "ATM（z10 起）",
+            "label": "ATM（放大後顯示）",
             "value": "atm"
           },
           {
-            "label": "銀行（z10 起）",
+            "label": "銀行（放大後顯示）",
             "value": "bank"
           }
         ],
@@ -1589,7 +1589,7 @@
             "value": "lv"
           },
           {
-            "label": "變電所（z9 起）",
+            "label": "變電所（放大後顯示）",
             "value": "substation"
           }
         ],
@@ -1769,7 +1769,7 @@
             "value": "line"
           },
           {
-            "label": "車站（z6 起）",
+            "label": "車站（放大後顯示）",
             "value": "station"
           }
         ],

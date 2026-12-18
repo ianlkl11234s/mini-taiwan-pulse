@@ -519,19 +519,19 @@
         "label": "類別",
         "options": [
           {
-            "label": "國界（z2 起）",
+            "label": "國界",
             "value": "country"
           },
           {
-            "label": "省界（khet 25，z3 起）",
+            "label": "省界（khet 25）",
             "value": "khet"
           },
           {
-            "label": "郡界（district 203，z6 起）",
+            "label": "郡界（district 203）",
             "value": "district"
           },
           {
-            "label": "鄉界（khum 1,646，z9 起）",
+            "label": "鄉界（khum 1,646）",
             "value": "khum"
           }
         ],
@@ -558,15 +558,15 @@
         "label": "類別",
         "options": [
           {
-            "label": "大型機場（large_airport）",
+            "label": "大型機場",
             "value": "large"
           },
           {
-            "label": "中型機場（medium_airport）",
+            "label": "中型機場",
             "value": "medium"
           },
           {
-            "label": "小型機場（small_airport）",
+            "label": "小型機場",
             "value": "small"
           },
           {
@@ -861,7 +861,7 @@
             "value": "large"
           },
           {
-            "label": "小運河（Canal Small，z8 起）",
+            "label": "小運河（Canal Small）",
             "value": "small"
           },
           {
@@ -1557,11 +1557,11 @@
         "label": "類別",
         "options": [
           {
-            "label": "加油站（amenity=fuel）",
+            "label": "加油站",
             "value": "fuel"
           },
           {
-            "label": "管線（man_made=pipeline）",
+            "label": "管線",
             "value": "pipeline"
           }
         ],
@@ -1686,7 +1686,7 @@
         "label": "類別",
         "options": [
           {
-            "label": "遺跡、考古遺址（ruins、archaeological_site）",
+            "label": "遺跡、考古遺址",
             "value": "ruins"
           },
           {
@@ -1694,11 +1694,11 @@
             "value": "monument"
           },
           {
-            "label": "路邊神龕、十字架（wayside_shrine、wayside_cross）",
+            "label": "路邊神龕、十字架",
             "value": "shrine"
           },
           {
-            "label": "城門、城堡（city_gate、castle）",
+            "label": "城門、城堡",
             "value": "fort"
           },
           {
@@ -1806,19 +1806,19 @@
             "value": "river"
           },
           {
-            "label": "溪（stream，z8 起）",
+            "label": "溪（stream）",
             "value": "stream"
           },
           {
-            "label": "運河（canal，z8 起）",
+            "label": "運河（canal）",
             "value": "canal"
           },
           {
-            "label": "湖、水庫、蓄水池（z8 起填色）",
+            "label": "湖、水庫、蓄水池（放大後填色）",
             "value": "lake"
           },
           {
-            "label": "池塘、河道及未標類型的水體（z8 起填色）",
+            "label": "池塘、河道及未標類型的水體（放大後填色）",
             "value": "other"
           }
         ],
@@ -1890,7 +1890,7 @@
         "label": "類別",
         "options": [
           {
-            "label": "工業用地（landuse=industrial）",
+            "label": "工業用地",
             "value": "all"
           }
         ],
@@ -2444,7 +2444,7 @@
             "value": "village"
           },
           {
-            "label": "小聚落、孤立住戶（hamlet、isolated_dwelling）",
+            "label": "小聚落、孤立住戶",
             "value": "hamlet"
           },
           {
@@ -3220,7 +3220,7 @@
             "value": "tertiary"
           },
           {
-            "label": "地方道路、住宅區街道（z9 起）",
+            "label": "地方道路、住宅區街道",
             "value": "minor"
           }
         ],
@@ -3247,7 +3247,7 @@
         "label": "類別",
         "options": [
           {
-            "label": "學校（amenity=school）",
+            "label": "學校",
             "value": "school"
           },
           {
@@ -3507,7 +3507,7 @@
             "value": "point"
           },
           {
-            "label": "經濟特區範圍（面，z7 起填色）",
+            "label": "經濟特區範圍（面，放大後填色）",
             "value": "area"
           }
         ],
@@ -3545,11 +3545,11 @@
             "value": "rail"
           },
           {
-            "label": "公車站牌（bus_stop）",
+            "label": "公車站牌",
             "value": "bus_stop"
           },
           {
-            "label": "客運站（bus_station）",
+            "label": "客運站",
             "value": "bus_station"
           },
           {
@@ -3762,7 +3762,7 @@
         "label": "類別",
         "options": [
           {
-            "label": "通訊塔、桅桿（man_made=tower／mast）",
+            "label": "通訊塔、桅桿",
             "value": "all"
           }
         ],
@@ -3875,7 +3875,7 @@
         "label": "類別",
         "options": [
           {
-            "label": "農林產業道路（highway=track）",
+            "label": "農林產業道路",
             "value": "track"
           }
         ],

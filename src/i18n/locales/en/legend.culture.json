@@ -75,7 +75,7 @@
   "legend.culture.gbConcertHall": "Concert halls",
   "legend.culture.gbArtsNote": "Concert halls are tagged inconsistently in OSM; many are tagged as theatres or arts centres, so the count is low",
   "legend.culture.gbOsmOnly": "Source: OpenStreetMap (not a complete official register); covers England, Scotland, Wales and Northern Ireland",
-  "legend.culture.gbZoom5": "Shown from zoom 5",
+  "legend.culture.gbZoom5": "Shown when zoomed in",
   "legend.culture.gbAttraction": "Attractions",
   "legend.culture.gbVisitorCentre": "Visitor centres",
   "legend.culture.gbThemePark": "Theme parks",
@@ -84,7 +84,7 @@
   "legend.culture.gbVisitorNote": "Animal exhibits and rides inside parks are not listed separately; campsites are not included; zoos and aquariums share one colour",
   "legend.culture.gbFunCrematorium": "Crematorium",
   "legend.culture.gbFunDirectors": "Funeral directors",
-  "legend.culture.gbFunRow": "{label} ({n}, from z{z})",
+  "legend.culture.gbFunRow": "{label} ({n}, shown when zoomed in)",
   "legend.culture.gbFunOsmNote": "OSM gap-fill: the whole layer comes from OpenStreetMap ({time}); completeness varies by area",
   "legend.culture.gbFunNations": "England {e} · Scotland {s} · Wales {w} · Northern Ireland {ni} (4/4 covered)",
   "legend.culture.gbFunCemNote": "Cemeteries: see the Cemeteries and Religious Grounds layer under Base Map › Green & open space"

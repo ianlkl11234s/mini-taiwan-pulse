@@ -386,15 +386,15 @@ export function FacilityFuelLegend({ visibility }: { visibility: LayerVisibility
   const t = useLegendTheme();
   const i18n = useLocale();
   const fuels: { c: string; code: string; label: string }[] = [
-    { c: FACILITY_FUEL_COLORS.coal!, code: "coal", label: "燃煤 coal" },
-    { c: FACILITY_FUEL_COLORS.oil_gas!, code: "oil_gas", label: "油氣 oil_gas" },
-    { c: FACILITY_FUEL_COLORS.nuclear!, code: "nuclear", label: "核能 nuclear" },
-    { c: FACILITY_FUEL_COLORS.hydro!, code: "hydro", label: "水力 hydro" },
-    { c: FACILITY_FUEL_COLORS.solar!, code: "solar", label: "光電 solar" },
-    { c: FACILITY_FUEL_COLORS.wind!, code: "wind", label: "風力 wind" },
-    { c: FACILITY_FUEL_COLORS.bioenergy!, code: "bioenergy", label: "生質 bioenergy" },
-    { c: FACILITY_FUEL_COLORS.geothermal!, code: "geothermal", label: "地熱 geothermal" },
-    { c: FACILITY_FUEL_COLORS.waste!, code: "waste", label: "焚化 waste" },
+    { c: FACILITY_FUEL_COLORS.coal!, code: "coal", label: "燃煤" },
+    { c: FACILITY_FUEL_COLORS.oil_gas!, code: "oil_gas", label: "油氣" },
+    { c: FACILITY_FUEL_COLORS.nuclear!, code: "nuclear", label: "核能" },
+    { c: FACILITY_FUEL_COLORS.hydro!, code: "hydro", label: "水力" },
+    { c: FACILITY_FUEL_COLORS.solar!, code: "solar", label: "光電" },
+    { c: FACILITY_FUEL_COLORS.wind!, code: "wind", label: "風力" },
+    { c: FACILITY_FUEL_COLORS.bioenergy!, code: "bioenergy", label: "生質" },
+    { c: FACILITY_FUEL_COLORS.geothermal!, code: "geothermal", label: "地熱" },
+    { c: FACILITY_FUEL_COLORS.waste!, code: "waste", label: "焚化" },
   ];
   const showStatus = visibility.facPlanned || visibility.facHistorical;
   return (

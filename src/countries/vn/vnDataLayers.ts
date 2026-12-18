@@ -403,7 +403,7 @@ export const VN_DATA_SPECS: readonly VnLayerSpec[] = [
       PROVINCE_FIELD,
     ],
     legendNotes: [OSM_NOTE,
-      l3("amenity=fuel 共 4,902 站；Petrolimex 1,186、PVOIL 386，品牌未知 2,040", "4,902 amenity=fuel stations; Petrolimex 1,186, PVOIL 386, brand unknown 2,040", "amenity=fuel 計 4,902 か所。Petrolimex 1,186・PVOIL 386、ブランド不明 2,040")],
+      l3("加油站共 4,902 站；Petrolimex 1,186、PVOIL 386，品牌未知 2,040", "4,902 fuel stations; Petrolimex 1,186, PVOIL 386, brand unknown 2,040", "給油所 計 4,902 か所。Petrolimex 1,186・PVOIL 386、ブランド不明 2,040")],
     popupNotes: [NEAREST_NOTE],
     sourceOrg: OSM_GEOFABRIK, sourceUrl: OSM_COPYRIGHT, license: ODBL, fetchedAt: VN_FETCHED_AT,
     loading: l3("越南加油站載入中", "Loading Vietnam fuel stations", "ベトナムのガソリンスタンドを読み込み中"),

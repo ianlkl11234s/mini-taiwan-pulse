@@ -1,7 +1,7 @@
 {
   "popup.regionalStatistics.notComputable": "計算可能な値なし（{value}）",
   "popup.regionalStatistics.suppressed": "秘匿 suppressed（*）",
-  "popup.regionalStatistics.notReported": "未報告 not_reported（-）",
+  "popup.regionalStatistics.notReported": "未報告（-）",
   "popup.regionalStatistics.missingData": "データ欠損（{status}）",
   "popup.regionalStatistics.prosecutorDistrict": "地方検察署管轄区",
   "popup.regionalStatistics.coveredCounties": "管轄区の対象県市",

@@ -1038,11 +1038,11 @@
         "label": "類別",
         "options": [
           {
-            "label": "墓地（landuse=cemetery）",
+            "label": "墓地",
             "value": "cemetery"
           },
           {
-            "label": "墓園（amenity=grave_yard）",
+            "label": "墓園（附屬於教堂等）",
             "value": "grave_yard"
           }
         ],
@@ -2127,11 +2127,11 @@
         "label": "類別",
         "options": [
           {
-            "label": "森林（landuse=forest）",
+            "label": "森林（土地利用標為森林）",
             "value": "forest"
           },
           {
-            "label": "林地（natural=wood）",
+            "label": "林地（自然林地）",
             "value": "wood"
           },
           {

@@ -22,5 +22,9 @@
   "enum.jmaVolcanoLevel.3": "レベル3（入山規制）",
   "enum.jmaVolcanoLevel.4": "レベル4（高齢者等避難）",
   "enum.jmaVolcanoLevel.5": "レベル5（避難）",
-  "enum.jmaVolcanoLevel.none": "警戒レベル未導入（警報名を参照）"
+  "enum.jmaVolcanoLevel.none": "警戒レベル未導入（警報名を参照）",
+  "enum.jmaImageryLevel.注意（警戒レベル2相当）": "注意（警戒レベル2相当）",
+  "enum.jmaImageryLevel.警戒（警戒レベル3相当）": "警戒（警戒レベル3相当）",
+  "enum.jmaImageryLevel.危険（警戒レベル4相当）": "危険（警戒レベル4相当）",
+  "enum.jmaImageryLevel.災害切迫（警戒レベル5相当）": "災害切迫（警戒レベル5相当）"
 }

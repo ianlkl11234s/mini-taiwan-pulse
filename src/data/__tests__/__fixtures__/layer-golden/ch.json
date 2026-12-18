@@ -477,11 +477,11 @@
             "value": "kanton"
           },
           {
-            "label": "區界（Bezirk 135，z7 起）",
+            "label": "區界（Bezirk 135，放大後顯示）",
             "value": "bezirk"
           },
           {
-            "label": "市鎮界（2,110，z6 起）",
+            "label": "市鎮界（2,110，放大後顯示）",
             "value": "gemeinde"
           }
         ],
@@ -1817,7 +1817,7 @@
             "value": "national"
           },
           {
-            "label": "主要道路（Hauptstrassen，z6 起）",
+            "label": "主要道路（Hauptstrassen，放大後顯示）",
             "value": "haupt"
           }
         ],
@@ -2226,7 +2226,7 @@
             "value": "unk"
           },
           {
-            "label": "變電所、開閉所（z8 起）",
+            "label": "變電所、開閉所（放大後顯示）",
             "value": "station"
           }
         ],
@@ -2361,7 +2361,7 @@
             "value": "other"
           },
           {
-            "label": "營運點（車站、分岔，z10 起）",
+            "label": "營運點（車站、分岔，放大後顯示）",
             "value": "node"
           }
         ],
@@ -2497,7 +2497,7 @@
             "value": "Fluss"
           },
           {
-            "label": "地下、暗渠段（虛線，z8 起）",
+            "label": "地下、暗渠段（虛線，放大後顯示）",
             "value": "Fluss_U"
           },
           {
@@ -2556,7 +2556,7 @@
             "value": "Z3b"
           },
           {
-            "label": "地盤 A（岩盤，z9 起）",
+            "label": "地盤 A（岩盤，放大後顯示）",
             "value": "A"
           },
           {

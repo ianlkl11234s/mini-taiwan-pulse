@@ -2,6 +2,8 @@ import { useSyncExternalStore } from "react";
 import { getJpMedicalRuntime, retryJpMedicalCatalog, subscribeJpMedicalRuntime } from "../data/jpMedicalLoader";
 import { JP_MEDICAL_CATEGORIES } from "../data/jpMedicalTypes";
 import { Z_INDEX } from "../styles/designTokens";
+import { useLocale } from "../state/localeStore";
+import { enumLabel } from "../i18n/dataText";
 
 const number = (value: unknown) => typeof value === "number" && Number.isFinite(value) ? value.toLocaleString() : "未提供";
 const date = (value: unknown) => typeof value === "string" ? value.replace(/^(\d{4})(\d{2})(\d{2})$/, "$1-$2-$3") : "未提供";
@@ -9,7 +11,8 @@ const adaptiveNote = <div style={{ marginTop: 5 }}>zoom &lt; 8 顯示目前開�
 
 export function JpMedicalStatus({ kind, layerKey }: { kind: "facilities" | "care" | "areas"; layerKey?: string }) {
   const runtime = useSyncExternalStore(subscribeJpMedicalRuntime, getJpMedicalRuntime, getJpMedicalRuntime);
-  if (runtime.status === "idle" || runtime.status === "loading") return <span>資料目錄載入中…</span>;
+  const i18n = useLocale();
+  if (runtime.status === "idle" || runtime.status === "loading") return <span>{enumLabel("jpMedicalStatus", "loading", "資料目錄載入中…", i18n)}</span>;
   if (runtime.status === "error") return <div role="alert">資料載入失敗：{runtime.error ?? "未知錯誤"}<br /><button onClick={retryJpMedicalCatalog}>重試醫療資料</button></div>;
   const dataset = runtime.catalog?.datasets?.[kind === "facilities" ? "navii" : kind === "care" ? "h17" : "a38"];
   const totals = dataset?.national_totals;

@@ -2002,7 +2002,7 @@ const STATIC_LAYER_MANIFEST = {
       { kind: "pmtiles", sourceId: "county-streetlights", url: "./civic_facilities/county_streetlights_v1.pmtiles", sourceLayer: "county_streetlights", minzoom: 12, maxzoom: 14 },
     ],
     legend: "countyStreetlights", popup: "countyStreetlights", params: { count: 4, kinds: ["multiSelect", "palette", "slider", "slider"] },
-    description: "各縣市政府公開的路燈點位清冊 95 萬點（臺北、新北、臺中、新竹市、嘉義市完整；高雄、彰化、桃園部分；其餘縣市畫斜線）。拉遠為 0.01° 方格點位數，放大到 12 級起逐點，可依燈具類型是否為 LED 篩選。",
+    description: "各縣市政府公開的路燈點位清冊 95 萬點（臺北、新北、臺中、新竹市、嘉義市完整；高雄、彰化、桃園部分；其餘縣市畫斜線）。拉遠為 0.01° 方格點位數，放大後逐點顯示，可依燈具類型是否為 LED 篩選。",
     topics: ["路燈", "照明", "LED", "基礎建設", "縣市政府"],
   },
   fireHydrants: {
@@ -3077,7 +3077,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "submarineCables",
     popup: "submarineCable",
     params: null,
-    description: "OSM crowd 海纜世界概覽 104 條；OpenInfraMap z2 概化線位，非完整清冊或工程圖",
+    description: "OSM 志工繪製的海纜世界概覽 104 條；OpenInfraMap 簡化線位，非完整清冊或工程圖",
     topics: ["基礎建設", "通訊", "海纜"],
   },
 
@@ -3183,7 +3183,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "ooklaPerformanceGrid",
     popup: "ooklaMobileGrid",
     params: { count: 3, kinds: ["select", "select", "slider"] },
-    description: "全球格網可切 z6（約 500 km）／z8（約 156 km）／z10（約 78 km）；Ookla Speedtest 行動網路下載／上傳／延遲聚合格網；使用者樣本，不代表覆蓋範圍",
+    description: "全球格網可切三種大小（約 500 km／156 km／78 km）；Ookla Speedtest 行動網路下載／上傳／延遲聚合格網；使用者樣本，不代表覆蓋範圍",
     topics: ["通訊", "網路效能", "Ookla", "全球"],
   },
 
@@ -3204,7 +3204,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "ooklaPerformanceGrid",
     popup: "ooklaFixedGrid",
     params: { count: 3, kinds: ["select", "select", "slider"] },
-    description: "全球格網可切 z6（約 500 km）／z8（約 156 km）／z10（約 78 km）；Ookla Speedtest 固定網路下載／上傳／延遲聚合格網；使用者樣本，不代表覆蓋範圍",
+    description: "全球格網可切三種大小（約 500 km／156 km／78 km）；Ookla Speedtest 固定網路下載／上傳／延遲聚合格網；使用者樣本，不代表覆蓋範圍",
     topics: ["通訊", "網路效能", "Ookla", "全球"],
   },
 
@@ -3228,7 +3228,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "ooklaPerformanceGrid",
     popup: "ooklaMobileGrid",
     params: { count: 2, kinds: ["select", "slider"] },
-    description: "台灣範圍行動網路細格：z14（約 2.4 km）拉近自動換 z16 原生格（610 m）；使用者樣本，不代表覆蓋範圍",
+    description: "台灣範圍行動網路細格：約 2.4 km，放大後自動換成 610 m 原始格；使用者樣本，不代表覆蓋範圍",
     topics: ["通訊", "網路效能", "Ookla", "台灣"],
   },
 
@@ -3252,7 +3252,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "ooklaPerformanceGrid",
     popup: "ooklaFixedGrid",
     params: { count: 2, kinds: ["select", "slider"] },
-    description: "台灣範圍固定網路細格：z14（約 2.4 km）拉近自動換 z16 原生格（610 m）；WiFi／乙太連線的測速樣本",
+    description: "台灣範圍固定網路細格：約 2.4 km，放大後自動換成 610 m 原始格；WiFi／乙太連線的測速樣本",
     topics: ["通訊", "網路效能", "Ookla", "台灣"],
   },
 
@@ -4828,7 +4828,7 @@ const STATIC_LAYER_MANIFEST = {
       { kind: "pmtiles", sourceId: "forest-types-4th-survey", url: "./forestry/forest_types_4th_survey.pmtiles", sourceLayer: "forest_types_4th_survey", minzoom: 11, maxzoom: 14 },
     ],
     legend: "vegetationForestTypes", popup: "vegetationForestTypes", params: { count: 3, kinds: ["select", "multiSelect", "slider"] },
-    description: "天然植群圖（2014）與第四次森林資源調查林型，可切換資料集；放大到 11 級可點選看植群型與林型。",
+    description: "天然植群圖（2014）與第四次森林資源調查林型，可切換資料集；放大後可點選看植群型與林型。",
     topics: ["林業", "植群", "植被", "森林", "林型", "土地覆蓋", "林保署"],
   },
   forestCompartments: {
@@ -6611,7 +6611,7 @@ const STATIC_LAYER_MANIFEST = {
     source: COMPANY_DEMOGRAPHICS_SCALES.slice().reverse().map((scale) => ({ kind: "pmtiles" as const, sourceId: scale.sourceId, url: scale.sourceUrl, sourceLayer: scale.sourceLayer, minzoom: scale.minzoom, maxzoom: scale.maxzoom })),
     legend: "companyIndustryDistribution", popup: "companyIndustryDistribution",
     params: { count: 4, kinds: ["select", "multiSelect", "select", "slider"] },
-    description: "202608 公司登記第一順位行業中類；z4–<10 為 1.5km、z≥10 為 450m 網格，預設依所選群組中家數最多者分色，可切換每 km² 合計密度。缺失欄位不視為 0。",
+    description: "202608 公司登記第一順位行業中類；拉遠為 1.5km、放大後為 450m 網格，預設依所選群組中家數最多者分色，可切換每 km² 合計密度。缺失欄位不視為 0。",
     topics: ["工商登記", "公司", "行業", "網格"],
   },
 
@@ -7351,7 +7351,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "osmRoadDrive",
     popup: "osmRoadDrive",
     params: { count: 4, kinds: ["multiSelect", "slider", "slider", "slider"] },
-    description: "OSM 可行車道路網（依 highway 分級著色，含 z5 揭露門檻）",
+    description: "OSM 可行車道路網（依道路等級著色，小路放大後才顯示）",
     topics: ["底圖", "道路", "OSM"],
   },
 
@@ -7710,7 +7710,7 @@ const STATIC_LAYER_MANIFEST = {
       { kind: "pmtiles", sourceId: "landslide-annual-2025-points", url: "./hazards/landslide_annual_swcb_2025_20261120_points.pmtiles", sourceLayer: "landslide_annual_points", minzoom: 4, maxzoom: 10 },
     ],
     legend: "landslideAnnual", popup: "landslideAnnual", params: { count: 5, kinds: ["select", "select", "slider", "palette", "slider"] },
-    description: "年度全島崩塌地範圍（只有 2017、2018、2023、2024、2025 五年；放大到 10 級以上才顯示）",
+    description: "年度全島崩塌地範圍（只有 2017、2018、2023、2024、2025 五年；放大後顯示）",
     topics: ["災害", "崩塌", "衛星判釋"],
   },
 
@@ -7779,7 +7779,7 @@ const STATIC_LAYER_MANIFEST = {
       { kind: "pmtiles", sourceId: "agri-rural-community-villages-points", url: "./indigenous_rural/rural_community_villages_points.pmtiles", sourceLayer: "rural_community_villages_points", minzoom: 4, maxzoom: 10 },
     ],
     legend: "agriRuralCommunityVillages", popup: "agriRuralCommunityVillages", params: { count: 4, kinds: ["select", "multiSelect", "slider", "slider"] },
-    description: "依村里分平地、丘陵、高山三類農村社區（放大到 7 級以上顯示）。",
+    description: "依村里分平地、丘陵、高山三類農村社區（放大後顯示）。",
     topics: ["農村", "農村社區", "村里"],
   },
   traLevelCrossings: {
@@ -7797,7 +7797,7 @@ const STATIC_LAYER_MANIFEST = {
     upstream: { status: "verified", datasets: [{ datasetId: "provincial_road_signs", confidence: "HIGH" }], note: "交通部公路局 省道標誌清查（data.gov.tw 146233 等 9 筆）；22,522 點，9 類（速限、測速取締、限高、限重、彎路、險坡、行人、兒童、交流道名稱）。PMTiles z9–14 逐 zoom 完整。" },
     dataClass: "B", source: { kind: "pmtiles", sourceId: "provincial-road-signs", url: "./geo/provincial_road_signs_v2.pmtiles", sourceLayer: "provincial_road_signs", minzoom: 7, maxzoom: 14 },
     legend: "provincialRoadSigns", popup: "provincialRoadSigns", params: { count: 3, kinds: ["multiSelect", "slider", "slider"] },
-    description: "省道速限、測速取締、限高限重等標誌位置（放大到 11 級顯示點位，較低縮放以熱區顯示）。",
+    description: "省道速限、測速取締、限高限重等標誌位置（放大後顯示點位，較低縮放以熱區顯示）。",
     topics: ["交通", "省道", "標誌", "速限", "限高"],
   },
   provincialRoadMileposts: {
@@ -7806,7 +7806,7 @@ const STATIC_LAYER_MANIFEST = {
     upstream: { status: "verified", datasets: [{ datasetId: "provincial_road_mileposts", confidence: "HIGH" }], note: "交通部公路局 省道里程牌（data.gov.tw 7040）；30,098 點，PMTiles z11–14 逐 zoom 完整。" },
     dataClass: "B", source: { kind: "pmtiles", sourceId: "provincial-road-mileposts", url: "./geo/provincial_road_mileposts_v2.pmtiles", sourceLayer: "provincial_road_mileposts", minzoom: 7, maxzoom: 14 },
     legend: "provincialRoadMileposts", popup: "provincialRoadMileposts", params: { count: 3, kinds: ["palette", "slider", "slider"] },
-    description: "省道里程牌（線性參考用，放大到 11 級以上顯示）。",
+    description: "省道里程牌（線性參考用，放大後顯示）。",
     topics: ["交通", "省道", "里程"],
   },
   freewayTrafficSigns: {
@@ -7815,7 +7815,7 @@ const STATIC_LAYER_MANIFEST = {
     upstream: { status: "verified", datasets: [{ datasetId: "freeway_traffic_signs", confidence: "HIGH" }], note: "交通部高速公路局 交通標誌（data.gov.tw 98447）；51,405 點，約 1／4 來源未給標誌代碼名稱。PMTiles z10–14 逐 zoom 完整。" },
     dataClass: "B", source: { kind: "pmtiles", sourceId: "freeway-traffic-signs", url: "./geo/freeway_traffic_signs_v2.pmtiles", sourceLayer: "freeway_traffic_signs", minzoom: 7, maxzoom: 14 },
     legend: "freewayTrafficSigns", popup: "freewayTrafficSigns", params: { count: 4, kinds: ["palette", "multiSelect", "slider", "slider"] },
-    description: "國道里程牌與各類交通標誌（放大到 10 級以上顯示）。",
+    description: "國道里程牌與各類交通標誌（放大後顯示）。",
     topics: ["交通", "國道", "標誌", "里程"],
   },
   freewayInterchanges: {
@@ -8363,7 +8363,7 @@ const STATIC_LAYER_MANIFEST = {
       { kind: "pmtiles", sourceId: "large-landslide-sites-points", url: "./hazards/large_landslide_sites_2004_2025_points.pmtiles", sourceLayer: "large_landslide_sites_points", minzoom: 4, maxzoom: 12 },
     ],
     legend: "largeLandslideSites", popup: "largeLandslideSites", params: { count: 4, kinds: ["select", "multiSelect", "slider", "slider"] },
-    description: "水保署事件型崩塌目錄（2004–2025）中面積 10 公頃以上的崩塌，合併成 919 處：縮小時是點（點越大，記錄到的最大面積越大），放大到 10 級起換成範圍多邊形。顏色是現在（2025 年 10 月至 2026 年 3 月衛星影像）崩塌地的綠度占周邊森林的比例：仍大多裸露（不到 4 成）、部分長回（4–7 成）、大致長回（7–9 成）、接近周邊森林（9 成以上）。點開看首次記錄事件、面積、之後又被記錄的事件、高程坡度與恢復程度。日期是判釋影像的日期，不是發生日；「之後又被記錄」不等於再次崩塌；現況是單一時點，不是時間序列。來源：農業部農村發展及水土保持署（政府資料開放授權條款第 1 版）；Contains modified Copernicus Sentinel data 2025–2026。",
+    description: "水保署事件型崩塌目錄（2004–2025）中面積 10 公頃以上的崩塌，合併成 919 處：縮小時是點（點越大，記錄到的最大面積越大），放大後換成範圍多邊形。顏色是現在（2025 年 10 月至 2026 年 3 月衛星影像）崩塌地的綠度占周邊森林的比例：仍大多裸露（不到 4 成）、部分長回（4–7 成）、大致長回（7–9 成）、接近周邊森林（9 成以上）。點開看首次記錄事件、面積、之後又被記錄的事件、高程坡度與恢復程度。日期是判釋影像的日期，不是發生日；「之後又被記錄」不等於再次崩塌；現況是單一時點，不是時間序列。來源：農業部農村發展及水土保持署（政府資料開放授權條款第 1 版）；Contains modified Copernicus Sentinel data 2025–2026。",
     topics: ["災害", "崩塌", "大規模崩塌", "莫拉克", "水保署", "Sentinel-2", "植生恢復", "衛星"],
   },
   pollutionControlZones: {
@@ -13543,7 +13543,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "mapchallengeDay23TasteTerms",
     popup: "mapchallengeDay23TasteTerms",
     params: { count: 3, kinds: ["slider", "slider", "select"] },
-    description: "30 天地圖挑戰 Day 23 味覺：登記餐飲店的店名裡含某個小吃詞的家數。資料是財政部稅籍登記（2026-08-16）營業中、主要行業為餐飲業的 181,255 家，彙總到 H3 六角格、畫在格心。選單可選 24 個詞：牛肉湯、爌肉、火雞肉飯、飯湯、意麵、鱔魚、肉燥飯、粄條／板條、肉圓、碗粿、甕（甕缸雞類）、活魚、米干、綠豆湯、外省麵、現炒、大麵、蝦仁、虱目魚粥、切仔麵、春捲、塩水雞／鹽水雞、燉品、扁食；每個詞一個顏色。圓面積正比於該格家數，只有 1–2 家也照畫；縮小時每格約 36 平方公里，放大到 9 級以上換成約 5.2 平方公里的小格。點圓點看該詞、該格家數與資料日期。只計店名含該詞的登記餐飲店；攤販與店名未寫品項者不在內；不代表口味偏好。圓點是格子中心，不是店家位置，不顯示店名與地址。來源：財政部財政資訊中心全國營業（稅籍）登記資料（政府資料開放授權條款第 1 版）。",
+    description: "30 天地圖挑戰 Day 23 味覺：登記餐飲店的店名裡含某個小吃詞的家數。資料是財政部稅籍登記（2026-08-16）營業中、主要行業為餐飲業的 181,255 家，彙總到 H3 六角格、畫在格心。選單可選 24 個詞：牛肉湯、爌肉、火雞肉飯、飯湯、意麵、鱔魚、肉燥飯、粄條／板條、肉圓、碗粿、甕（甕缸雞類）、活魚、米干、綠豆湯、外省麵、現炒、大麵、蝦仁、虱目魚粥、切仔麵、春捲、塩水雞／鹽水雞、燉品、扁食；每個詞一個顏色。圓面積正比於該格家數，只有 1–2 家也照畫；縮小時每格約 36 平方公里，放大後換成約 5.2 平方公里的小格。點圓點看該詞、該格家數與資料日期。只計店名含該詞的登記餐飲店；攤販與店名未寫品項者不在內；不代表口味偏好。圓點是格子中心，不是店家位置，不顯示店名與地址。來源：財政部財政資訊中心全國營業（稅籍）登記資料（政府資料開放授權條款第 1 版）。",
     topics: ["味覺", "小吃", "店名", "餐飲", "稅籍登記", "30 天地圖挑戰"],
   },
   mapchallengeDay23TasteVariants: {
@@ -13568,7 +13568,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "mapchallengeDay23TasteVariants",
     popup: "mapchallengeDay23TasteVariants",
     params: { count: 3, kinds: ["slider", "slider", "select"] },
-    description: "30 天地圖挑戰 Day 23 味覺：同一種食物在登記餐飲店店名裡的不同寫法。資料是財政部稅籍登記（2026-08-16）營業中、主要行業為餐飲業的 181,255 家，彙總到 H3 六角格、畫在格心。選單可選三組：魯肉飯／滷肉飯／肉燥飯、粄條／板條、爌肉／焢肉／控肉；同組內每種寫法一個顏色、同時顯示，圓面積正比於該格用這種寫法的家數，只有 1–2 家也照畫。縮小時每格約 36 平方公里，放大到 9 級以上換成約 5.2 平方公里的小格。點圓點看該格各寫法的家數與資料日期。只計店名含該詞的登記餐飲店；攤販與店名未寫品項者不在內；不代表口味偏好。店名同時含兩種寫法會各算一次；圓點是格子中心，不是店家位置，不顯示店名與地址。來源：財政部財政資訊中心全國營業（稅籍）登記資料（政府資料開放授權條款第 1 版）。",
+    description: "30 天地圖挑戰 Day 23 味覺：同一種食物在登記餐飲店店名裡的不同寫法。資料是財政部稅籍登記（2026-08-16）營業中、主要行業為餐飲業的 181,255 家，彙總到 H3 六角格、畫在格心。選單可選三組：魯肉飯／滷肉飯／肉燥飯、粄條／板條、爌肉／焢肉／控肉；同組內每種寫法一個顏色、同時顯示，圓面積正比於該格用這種寫法的家數，只有 1–2 家也照畫。縮小時每格約 36 平方公里，放大後換成約 5.2 平方公里的小格。點圓點看該格各寫法的家數與資料日期。只計店名含該詞的登記餐飲店；攤販與店名未寫品項者不在內；不代表口味偏好。店名同時含兩種寫法會各算一次；圓點是格子中心，不是店家位置，不顯示店名與地址。來源：財政部財政資訊中心全國營業（稅籍）登記資料（政府資料開放授權條款第 1 版）。",
     topics: ["味覺", "小吃", "店名", "用字", "寫法", "餐飲", "稅籍登記", "30 天地圖挑戰"],
   },
   mapchallengeDay23TastePlaces: {
@@ -13593,7 +13593,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "mapchallengeDay23TastePlaces",
     popup: "mapchallengeDay23TastePlaces",
     params: { count: 3, kinds: ["slider", "slider", "select"] },
-    description: "30 天地圖挑戰 Day 23 味覺：店名裡掛著地名的登記餐飲店開在哪裡。資料是財政部稅籍登記（2026-08-16）營業中、主要行業為餐飲業的 181,255 家。選單可選 8 個招牌：池上＋飯包／便當、嘉義＋雞肉飯、臺南＋虱目魚、岡山＋羊肉、彰化＋肉圓、東石／布袋＋蚵、北港＋任何品項、美濃＋粄條；店名要同時含地名與品項才算（北港不限品項）。圖上只畫登記在原產縣市以外的店，彙總到 H3 六角格、畫在格心：一個空心圈標出店名裡那個地名的位置，發光圓點是外縣市有這個招牌的格子（圓面積正比於該格家數，只有 1–2 家也照畫），弧線把地名和每個格子連起來、線越粗該格家數越多。縮小時每格約 36 平方公里，放大到 9 級以上換成約 5.2 平方公里的小格。點圓點看招牌、該格家數與資料日期。弧線只是把店名裡的地名和店的所在格連起來，不代表人或貨的移動。圓點是格子中心，不是店家位置，不顯示店名與地址。來源：財政部財政資訊中心全國營業（稅籍）登記資料（政府資料開放授權條款第 1 版）。",
+    description: "30 天地圖挑戰 Day 23 味覺：店名裡掛著地名的登記餐飲店開在哪裡。資料是財政部稅籍登記（2026-08-16）營業中、主要行業為餐飲業的 181,255 家。選單可選 8 個招牌：池上＋飯包／便當、嘉義＋雞肉飯、臺南＋虱目魚、岡山＋羊肉、彰化＋肉圓、東石／布袋＋蚵、北港＋任何品項、美濃＋粄條；店名要同時含地名與品項才算（北港不限品項）。圖上只畫登記在原產縣市以外的店，彙總到 H3 六角格、畫在格心：一個空心圈標出店名裡那個地名的位置，發光圓點是外縣市有這個招牌的格子（圓面積正比於該格家數，只有 1–2 家也照畫），弧線把地名和每個格子連起來、線越粗該格家數越多。縮小時每格約 36 平方公里，放大後換成約 5.2 平方公里的小格。點圓點看招牌、該格家數與資料日期。弧線只是把店名裡的地名和店的所在格連起來，不代表人或貨的移動。圓點是格子中心，不是店家位置，不顯示店名與地址。來源：財政部財政資訊中心全國營業（稅籍）登記資料（政府資料開放授權條款第 1 版）。",
     topics: ["味覺", "小吃", "店名", "地名", "招牌", "餐飲", "稅籍登記", "30 天地圖挑戰"],
   },
   mapchallengeDay23TasteForeign: {
@@ -13618,7 +13618,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "mapchallengeDay23TasteForeign",
     popup: "mapchallengeDay23TasteForeign",
     params: { count: 3, kinds: ["slider", "slider", "select"] },
-    description: "30 天地圖挑戰 Day 23 味覺：登記餐飲店的店名裡含外來料理用詞的家數。資料是財政部稅籍登記（2026-08-16）營業中、主要行業為餐飲業的 181,255 家，彙總到 H3 六角格、畫在格心。選單可選九組：越南、泰、印尼、雲南／滇緬、日、韓、港、義、美；每組有一串比對用詞（例：越南＝越南、越式、河粉、越娘、西貢、河內），店名含任一個就算，圖例與說明框會列出該組全部用詞。「美」這組約八成是店名含「漢堡」的店，「港」這組約一半是含「燒臘」的店。圓面積正比於該格家數，只有 1–2 家也照畫；家數多的組整體畫得比較小，不同組之間不能用圓的大小互比。縮小時每格約 36 平方公里，放大到 9 級以上換成約 5.2 平方公里的小格。點圓點看該組、該格家數與資料日期。只計店名含這些用詞的登記餐飲店；攤販與店名沒寫的不在內；不代表店主國籍，也不代表口味偏好。圓點是格子中心，不是店家位置，不顯示店名與地址。來源：財政部財政資訊中心全國營業（稅籍）登記資料（政府資料開放授權條款第 1 版）。",
+    description: "30 天地圖挑戰 Day 23 味覺：登記餐飲店的店名裡含外來料理用詞的家數。資料是財政部稅籍登記（2026-08-16）營業中、主要行業為餐飲業的 181,255 家，彙總到 H3 六角格、畫在格心。選單可選九組：越南、泰、印尼、雲南／滇緬、日、韓、港、義、美；每組有一串比對用詞（例：越南＝越南、越式、河粉、越娘、西貢、河內），店名含任一個就算，圖例與說明框會列出該組全部用詞。「美」這組約八成是店名含「漢堡」的店，「港」這組約一半是含「燒臘」的店。圓面積正比於該格家數，只有 1–2 家也照畫；家數多的組整體畫得比較小，不同組之間不能用圓的大小互比。縮小時每格約 36 平方公里，放大後換成約 5.2 平方公里的小格。點圓點看該組、該格家數與資料日期。只計店名含這些用詞的登記餐飲店；攤販與店名沒寫的不在內；不代表店主國籍，也不代表口味偏好。圓點是格子中心，不是店家位置，不顯示店名與地址。來源：財政部財政資訊中心全國營業（稅籍）登記資料（政府資料開放授權條款第 1 版）。",
     topics: ["味覺", "外來料理", "異國料理", "店名", "餐飲", "稅籍登記", "30 天地圖挑戰"],
   },
 
@@ -13643,7 +13643,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "mapchallengeDay23TasteKr",
     popup: "mapchallengeDay23TasteKr",
     params: { count: 3, kinds: ["slider", "slider", "select"] },
-    description: "30 天地圖挑戰 Day 23 味覺：南韓的店名裡含某個料理詞的店家數。資料只涵蓋南韓，要把地圖移到南韓才看得到圓點。資料是小商工人市場振興公團「商街（商圈）資訊」（基準日 2026-09-30）業種大分類「음식」（餐飲，含咖啡店、酒館、員工餐廳）的 815,570 家，彙總到 H3 六角格、畫在格心。選單可選：。圓面積正比於該格家數，只有 1–2 家也照畫；家數多的詞整體畫得比較小，大格與小格的比例也不同，不同詞、不同國家、不同縮放之間不能用圓的大小互比。縮小時每格約 36 平方公里，放大到 9 級以上換成約 5.2 平方公里的小格。點圓點看該詞、該格家數與資料日期。只計店名含該詞的店；不代表口味偏好。分母含咖啡店與酒館；2026 年起光州與全南合併，行政區是 16 個市道。圓點是格子中心，不是店家位置，不顯示店名與地址。來源：資料：小商工人市場振興公團「商街（商圈）資訊」（2026-09-30），公共資料入口 data.go.kr；授權「이용허락범위 제한 없음」（利用許可範圍：無限制）。",
+    description: "30 天地圖挑戰 Day 23 味覺：南韓的店名裡含某個料理詞的店家數。資料只涵蓋南韓，要把地圖移到南韓才看得到圓點。資料是小商工人市場振興公團「商街（商圈）資訊」（基準日 2026-09-30）業種大分類「음식」（餐飲，含咖啡店、酒館、員工餐廳）的 815,570 家，彙總到 H3 六角格、畫在格心。選單可選：。圓面積正比於該格家數，只有 1–2 家也照畫；家數多的詞整體畫得比較小，大格與小格的比例也不同，不同詞、不同國家、不同縮放之間不能用圓的大小互比。縮小時每格約 36 平方公里，放大後換成約 5.2 平方公里的小格。點圓點看該詞、該格家數與資料日期。只計店名含該詞的店；不代表口味偏好。分母含咖啡店與酒館；2026 年起光州與全南合併，行政區是 16 個市道。圓點是格子中心，不是店家位置，不顯示店名與地址。來源：資料：小商工人市場振興公團「商街（商圈）資訊」（2026-09-30），公共資料入口 data.go.kr；授權「이용허락범위 제한 없음」（利用許可範圍：無限制）。",
     topics: ["味覺", "店名", "餐飲", "南韓", "韓國", "30 天地圖挑戰"],
   },
 
@@ -13668,7 +13668,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "mapchallengeDay23TasteGb",
     popup: "mapchallengeDay23TasteGb",
     params: { count: 3, kinds: ["slider", "slider", "select"] },
-    description: "30 天地圖挑戰 Day 23 味覺：英國的店名裡含某個料理詞的店家數。資料只涵蓋英國，要把地圖移到英國才看得到圓點。資料是英國食品標準局 Food Hygiene Rating Scheme 開放資料（API 擷取日 2026-11-22）業態為 Restaurant/Cafe/Canteen、Takeaway/sandwich shop、Pub/bar/nightclub 的 254,817 家，其中 226,649 家有座標，彙總到 H3 六角格、畫在格心。選單可選：fisheries（炸魚薯條店（約克夏叫法））、chippy（炸魚薯條店（口語））、fish bar（炸魚薯條店）、balti（巴蒂咖哩）、pasty（康瓦爾餡餅）、cob（麵包捲（東密德蘭叫法））、butty（三明治（西北英格蘭叫法））、pie & mash（派與薯泥）、jerk（牙買加烤肉）。圓面積正比於該格家數，只有 1–2 家也照畫；家數多的詞整體畫得比較小，大格與小格的比例也不同，不同詞、不同國家、不同縮放之間不能用圓的大小互比。縮小時每格約 253 平方公里，放大到 8 級以上換成約 5.2 平方公里的小格。點圓點看該詞、該格家數與資料日期。只計店名含該詞的店；不代表口味偏好。約 11% 的店 API 沒給座標，不在地圖上；分母含酒館。圓點是格子中心，不是店家位置，不顯示店名與地址。來源：Contains Food Standards Agency data (Food Hygiene Rating Scheme), licensed under the Open Government Licence v3.0. © Crown copyright",
+    description: "30 天地圖挑戰 Day 23 味覺：英國的店名裡含某個料理詞的店家數。資料只涵蓋英國，要把地圖移到英國才看得到圓點。資料是英國食品標準局 Food Hygiene Rating Scheme 開放資料（API 擷取日 2026-11-22）業態為 Restaurant/Cafe/Canteen、Takeaway/sandwich shop、Pub/bar/nightclub 的 254,817 家，其中 226,649 家有座標，彙總到 H3 六角格、畫在格心。選單可選：fisheries（炸魚薯條店（約克夏叫法））、chippy（炸魚薯條店（口語））、fish bar（炸魚薯條店）、balti（巴蒂咖哩）、pasty（康瓦爾餡餅）、cob（麵包捲（東密德蘭叫法））、butty（三明治（西北英格蘭叫法））、pie & mash（派與薯泥）、jerk（牙買加烤肉）。圓面積正比於該格家數，只有 1–2 家也照畫；家數多的詞整體畫得比較小，大格與小格的比例也不同，不同詞、不同國家、不同縮放之間不能用圓的大小互比。縮小時每格約 253 平方公里，放大後換成約 5.2 平方公里的小格。點圓點看該詞、該格家數與資料日期。只計店名含該詞的店；不代表口味偏好。約 11% 的店 API 沒給座標，不在地圖上；分母含酒館。圓點是格子中心，不是店家位置，不顯示店名與地址。來源：Contains Food Standards Agency data (Food Hygiene Rating Scheme), licensed under the Open Government Licence v3.0. © Crown copyright",
     topics: ["味覺", "店名", "餐飲", "英國", "30 天地圖挑戰"],
   },
 
@@ -13693,7 +13693,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "mapchallengeDay23TasteJp",
     popup: "mapchallengeDay23TasteJp",
     params: { count: 3, kinds: ["slider", "slider", "select"] },
-    description: "30 天地圖挑戰 Day 23 味覺：日本的店名裡含某個料理詞的店家數。資料只涵蓋日本，要把地圖移到日本才看得到圓點。資料是 OpenStreetMap（Overpass 擷取日 2026-11-22）的餐廳、速食、咖啡店、美食街、酒館與酒吧，落在 47 都道府縣內的 204,709 處，彙總到 H3 六角格、畫在格心。選單可選：うどん（烏龍麵）、お好み焼（御好燒（大阪燒／廣島燒））、たこ焼（章魚燒）、そば（蕎麥麵）、牛たん（牛舌）、ジンギスカン（成吉思汗烤羊肉）、もつ鍋（牛腸鍋）、もんじゃ（文字燒）。圓面積正比於該格家數，只有 1–2 家也照畫；家數多的詞整體畫得比較小，大格與小格的比例也不同，不同詞、不同國家、不同縮放之間不能用圓的大小互比。縮小時每格約 253 平方公里，放大到 8 級以上換成約 5.2 平方公里的小格。點圓點看該詞、該格家數與資料日期。只計店名含該詞的店；不代表口味偏好。OSM 為志願者繪製，非全國名冊，都會區與觀光地收錄較完整，數字不宜與其他國家並列。圓點是格子中心，不是店家位置，不顯示店名與地址。來源：© OpenStreetMap contributors（ODbL）。",
+    description: "30 天地圖挑戰 Day 23 味覺：日本的店名裡含某個料理詞的店家數。資料只涵蓋日本，要把地圖移到日本才看得到圓點。資料是 OpenStreetMap（Overpass 擷取日 2026-11-22）的餐廳、速食、咖啡店、美食街、酒館與酒吧，落在 47 都道府縣內的 204,709 處，彙總到 H3 六角格、畫在格心。選單可選：うどん（烏龍麵）、お好み焼（御好燒（大阪燒／廣島燒））、たこ焼（章魚燒）、そば（蕎麥麵）、牛たん（牛舌）、ジンギスカン（成吉思汗烤羊肉）、もつ鍋（牛腸鍋）、もんじゃ（文字燒）。圓面積正比於該格家數，只有 1–2 家也照畫；家數多的詞整體畫得比較小，大格與小格的比例也不同，不同詞、不同國家、不同縮放之間不能用圓的大小互比。縮小時每格約 253 平方公里，放大後換成約 5.2 平方公里的小格。點圓點看該詞、該格家數與資料日期。只計店名含該詞的店；不代表口味偏好。OSM 為志願者繪製，非全國名冊，都會區與觀光地收錄較完整，數字不宜與其他國家並列。圓點是格子中心，不是店家位置，不顯示店名與地址。來源：© OpenStreetMap contributors（ODbL）。",
     topics: ["味覺", "店名", "餐飲", "日本", "OpenStreetMap", "OSM", "30 天地圖挑戰"],
   },
 

@@ -2310,15 +2310,15 @@
         "label": "解析度",
         "options": [
           {
-            "label": "粗 z6（約 500 km）",
+            "label": "粗（約 500 km）",
             "value": "6"
           },
           {
-            "label": "中 z8（約 156 km）",
+            "label": "中（約 156 km）",
             "value": "8"
           },
           {
-            "label": "細 z10（約 78 km）",
+            "label": "細（約 78 km）",
             "value": "10"
           }
         ],
@@ -2355,15 +2355,15 @@
         "label": "解析度",
         "options": [
           {
-            "label": "粗 z6（約 500 km）",
+            "label": "粗（約 500 km）",
             "value": "6"
           },
           {
-            "label": "中 z8（約 156 km）",
+            "label": "中（約 156 km）",
             "value": "8"
           },
           {
-            "label": "細 z10（約 78 km）",
+            "label": "細（約 78 km）",
             "value": "10"
           }
         ],

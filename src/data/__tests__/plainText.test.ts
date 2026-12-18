@@ -67,4 +67,23 @@ describe("technicalTerms 判準", () => {
     "OpenStreetMap 校地面 49,456 個（放大後顯示）",
     "架空電力線（330、110、35 kV）",
   ])("放行「%s」", (text) => expect(technicalTerms(text)).toEqual([]));
+  it.each([
+    ["en", "Shown from z8"],
+    ["en", "Polygons from zoom 10; heat map below"],
+    ["en", "OSM amenity=hospital"],
+    ["en", "Mode from the GTFS route_type"],
+    ["en", "Reuses the pollution_penalties PMTiles"],
+    ["ja", "z8 以上で表示"],
+    ["ja", "ズーム 11 未満では中点を表示"],
+    ["ja", "OSM の man_made=lighthouse"],
+    ["zh", "醫院縮放 5 級起"],
+  ] as const)("%s 擋下「%s」", (lang, text) => expect(technicalTerms(text, lang)).not.toEqual([]));
+  it.each([
+    ["en", "Shown when zoomed in; a heat map when zoomed out"],
+    ["en", "Green = dense canopy, blue = water; Low → High"],
+    ["en", "Point is the centre of the site, shown with a 500 m buffer"],
+    ["en", "Mapped by OpenStreetMap contributors, completeness not officially verified"],
+    ["ja", "拡大すると表示（OpenStreetMap、完全性は未検証）"],
+    ["ja", "出典：Statistics Netherlands (CBS) Kerncijfers wijken en buurten 2024"],
+  ] as const)("%s 放行「%s」", (lang, text) => expect(technicalTerms(text, lang)).toEqual([]));
 });
