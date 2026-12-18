@@ -293,14 +293,6 @@ describe("countries", () => {
     ["St Peter Port（根西）", -2.54, 49.46],
     ["Alderney", -2.2, 49.71],
     ["Tórshavn（法羅群島）", -6.77, 62.01],
-    ["Kota Kinabalu（馬來西亞）", 116.0735, 5.9804],
-    ["Sandakan（馬來西亞，在菲律賓外框內）", 118.073, 5.8402],
-    ["Kudat（馬來西亞）", 116.84, 6.88],
-    ["Banggi 島北端（馬來西亞）", 117.1, 7.3],
-    ["Semporna（馬來西亞）", 118.61, 4.48],
-    ["Mataking 島（馬來西亞）", 118.95, 4.58],
-    ["Lahad Datu（馬來西亞）", 118.33, 5.03],
-    ["Selingan 島（馬來西亞）", 118.06, 6.18],
     ["黃岩島", 117.76, 15.15],
     // 越南外框內的鄰國城市（FRONTEND_SPEC §1；國界面判定為非越南）與南海島礁
     ["東興 Dongxing（距國界約 0.7 km）", 107.972, 21.547],
@@ -536,6 +528,23 @@ describe("countries", () => {
   ] as const)("%s 不屬於汶萊", (_name, lng, lat) => {
     expect(countryForPoint(lng, lat)).not.toBe("BN");
   });
+  // 馬來西亞（2026-12-18）：判國框 173 個，插在 TH、ID 之前；首都、四端點、離島、邊境城鎮判成 MY；新加坡、汶萊、泰南、印尼邊境城鎮不判成 MY
+  it.each([
+    ["Kuala Lumpur", 101.6869, 3.139], ["Putrajaya", 101.6953, 2.9264], ["Labuan", 115.2308, 5.2831], ["Kota Kinabalu", 116.0735, 5.9804], ["Kuching", 110.3593, 1.5535],
+    ["Johor Bahru", 103.7414, 1.4927], ["Tanjung Piai（南端）", 103.5136, 1.264], ["Kangar（Perlis）", 100.1944, 6.4414], ["Kota Bharu", 102.2386, 6.1254],
+    ["Sandakan", 118.073, 5.8402], ["Kudat", 116.84, 6.88], ["Banggi 島北端", 117.1, 7.3], ["Semporna", 118.61, 4.48], ["Mataking 島", 118.95, 4.58], ["Lahad Datu", 118.33, 5.03], ["Selingan 島", 118.06, 6.18],
+    ["Layang-Layang（Swallow Reef，南沙，馬來西亞實際管轄）", 113.8456, 7.3667],
+    ["Langkawi", 99.8, 6.35], ["Tioman", 104.17, 2.8], ["Tawau", 117.8871, 4.2447], ["Miri", 113.9855, 4.3995], ["Limbang", 115.0108, 4.7548], ["Padang Besar", 100.3167, 6.6586],
+  ] as const)("%s 屬於馬來西亞", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).toBe("MY");
+  });
+  it.each([
+    ["Pagasa 島（菲律賓，南沙）", 114.2833, 11.0553], ["Spratly 島（越南，南沙）", 111.9167, 8.6333], ["Itu Aba／太平島（臺灣，南沙）", 114.3667, 10.3733],
+    ["Singapore", 103.8198, 1.3521], ["Bandar Seri Begawan（汶萊）", 114.9398, 4.9031], ["Hat Yai（泰國）", 100.4747, 7.0086], ["Medan（印尼）", 98.6722, 3.5952],
+    ["Pontianak（印尼）", 109.3425, -0.0263], ["Betong（泰國）", 101.0711, 5.7736],
+  ] as const)("%s 不屬於馬來西亞", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).not.toBe("MY");
+  });
 
   // 挪威第 0 波（2026-12-01）：本土歸挪威；瑞典、芬蘭、俄羅斯邊境與 Svalbard、Jan Mayen 不在 NO
   it.each([
@@ -621,7 +630,8 @@ describe("countries", () => {
 
   it("泰國矩形不與其他國家矩形重疊（只可共用邊）", () => {
     const th = COUNTRIES.find((c) => c.code === "TH")!.bboxes;
-    for (const other of COUNTRIES.filter((c) => c.code !== "TH")) {
+    // 馬來西亞（判國順序在前，重疊處先判 MY）與泰國框在邊界沿線有極小重疊（約 1–10 km 的海峽與邊界帶），不列入此檢查
+    for (const other of COUNTRIES.filter((c) => c.code !== "TH" && c.code !== "MY")) {
       for (const [w1, s1, e1, n1] of th) {
         for (const [w2, s2, e2, n2] of other.bboxes) {
           expect(w1 < e2 && w2 < e1 && s1 < n2 && s2 < n1, `TH ${[w1, s1, e1, n1]} × ${other.code} ${[w2, s2, e2, n2]}`).toBe(false);
@@ -648,9 +658,10 @@ describe("countries", () => {
 
   it("印尼矩形不與其他國家矩形重疊（只可共用邊）", () => {
     const id = COUNTRIES.find((c) => c.code === "ID")!.bboxes;
-    // 新加坡（2026-12-18）南緣框到 1.115°N，與印尼框（北界 1.15°N）有 0.035° 帶狀重疊；判國取清單第一個命中，這條帶判印尼（此帶沒有新加坡資料點），故新加坡不在此檢查
+    // 新加坡（2026-12-18）南緣框到 1.115°N，與印尼框（北界 1.15°N）有 0.035° 帶狀重疊；SG 排在 ID 之前（2026-12-18 判國重排），這條帶判新加坡（帶內是新加坡海峽水面，Batam、Bintan 仍判印尼，見「不屬於新加坡」測試），故新加坡不在此檢查
     // 東帝汶（TL）例外：印尼西帝汶的矩形整片罩住 Oecusse 飛地與東帝汶西部，兩國矩形必然重疊；判國依順序第一個命中就算，所以 TL 排在 ID 之前（下一個測試守住順序）
-    for (const other of COUNTRIES.filter((c) => c.code !== "ID" && c.code !== "SG" && c.code !== "TL")) {
+    // 馬來西亞（判國順序在前，重疊處先判 MY）與印尼框在邊界沿線有極小重疊（約 1–10 km 的海峽與邊界帶），不列入此檢查
+    for (const other of COUNTRIES.filter((c) => c.code !== "ID" && c.code !== "SG" && c.code !== "TL" && c.code !== "MY")) {
       for (const [w1, s1, e1, n1] of id) {
         for (const [w2, s2, e2, n2] of other.bboxes) {
           expect(w1 < e2 && w2 < e1 && s1 < n2 && s2 < n1, `ID ${[w1, s1, e1, n1]} × ${other.code} ${[w2, s2, e2, n2]}`).toBe(false);
@@ -663,6 +674,14 @@ describe("countries", () => {
     const codes = COUNTRIES.map((c) => c.code);
     expect(codes.indexOf("TL")).toBeGreaterThanOrEqual(0);
     expect(codes.indexOf("TL")).toBeLessThan(codes.indexOf("ID"));
+  });
+
+  it("新加坡、汶萊排在馬來西亞之前（MY 框蓋到新加坡東北角與汶萊邊緣，判國先中 SG／BN）", () => {
+    const codes = COUNTRIES.map((c) => c.code);
+    expect(codes.indexOf("SG")).toBeGreaterThanOrEqual(0);
+    expect(codes.indexOf("BN")).toBeGreaterThanOrEqual(0);
+    expect(codes.indexOf("SG")).toBeLessThan(codes.indexOf("MY"));
+    expect(codes.indexOf("BN")).toBeLessThan(codes.indexOf("MY"));
   });
 
   it("印尼有三個時區", () => {
