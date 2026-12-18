@@ -490,7 +490,7 @@ export const MT_DATA_SPECS: readonly MtLayerSpec[] = [
     dashLabel: null,
     title: { props: ["name"], fallback: l3("渡輪", "Ferry", "フェリー") },
     fields: [OP, ...LC_FIELDS],
-    legendNotes: [l3("OSM route=ferry 航線 18 條（Gozo Channel、Valletta–Sliema、港灣遊船等）與碼頭 35 處；Transport Malta 官方航線在 403 入口網站，本輪 HOLD", "OSM route=ferry: 18 routes (Gozo Channel, Valletta–Sliema, harbour cruises) and 35 terminals; official Transport Malta routes are on a 403 portal and on hold this round", "OSM route=ferry 航路 18（ゴゾ海峡・バレッタ–スリーマ・港内遊覧など）とターミナル 35。Transport Malta の公式航路は 403 ポータルで今回保留"), OSM_ALT, OSM_NOTE],
+    legendNotes: [l3("開放街圖的渡輪航線 18 條（Gozo Channel、Valletta–Sliema、港灣遊船等）與碼頭 35 處；Transport Malta 官方航線在 403 入口網站，本次未收錄", "OSM route=ferry: 18 routes (Gozo Channel, Valletta–Sliema, harbour cruises) and 35 terminals; official Transport Malta routes are on a 403 portal and on hold this round", "OSM route=ferry 航路 18（ゴゾ海峡・バレッタ–スリーマ・港内遊覧など）とターミナル 35。Transport Malta の公式航路は 403 ポータルで今回保留"), OSM_ALT, OSM_NOTE],
     popupNotes: [NEAREST], sourceOrg: OSM, sourceUrl: OSM_URL,
     license: ODBL, fetchedAt: MT_FETCHED_AT, loading: loading("渡輪", "ferries", "フェリー"),
   },

@@ -29,7 +29,7 @@ const NO_DATA_ENTRY_META: Record<NoDataKey, { theme: string; group: string; zh: 
   noPetroleum: { theme: "能源", group: "石化 · 油氣", zh: "海上油氣", alt: "Offshore Petroleum", icon: Flame, topics: ["挪威", "能源", "油田", "天然氣", "管線", "北海", "Sokkeldirektoratet"],
     description: "挪威大陸棚油氣田 141 處、海上固定設施 784 處、油氣管線（營運中）", processing: "Sokkeldirektoratet FactMaps WFS 油氣田面、設施點、管線；投產年由毫秒時間戳轉年；PMTiles fields z3–12／facilities z3–13／pipelines z3–12", note: "NLOD 1.0；232 處浮動設施無固定座標未收；海域不屬任何市鎮" },
   noFuelCharging: { theme: "能源", group: "加油站", zh: "加油站與充電站", alt: "Fuel & EV Charging Stations", icon: Fuel, topics: ["挪威", "能源", "加油站", "充電站", "電動車", "OSM"],
-    description: "挪威加油站 2,377 處、電動車充電站 2,897 處（OpenStreetMap，非官方；z6 起）", processing: "Geofabrik norway-latest（2026-11-30）amenity=fuel／charging_station，面轉代表點；市鎮空間判定；PMTiles fuel、charging z6–14", note: "ODbL（© OpenStreetMap contributors）；官方名冊無座標、NOBIL 需金鑰，以 OSM 補缺" },
+    description: "挪威加油站 2,377 處、電動車充電站 2,897 處（OpenStreetMap，非官方；放大後顯示）", processing: "Geofabrik norway-latest（2026-11-30）amenity=fuel／charging_station，面轉代表點；市鎮空間判定；PMTiles fuel、charging z6–14", note: "ODbL（© OpenStreetMap contributors）；官方名冊無座標、NOBIL 需金鑰，以 OSM 補缺" },
   noSchools: { theme: "教育", group: "學校", zh: "中小學", alt: "Schools", icon: School, topics: ["挪威", "教育", "學校", "國中小", "高中", "Udir"],
     description: "挪威學校 3,723 所（國中小 3,128、高中 595；Udir 學校名冊）", processing: "Udir Grunnskoler、Videregående skoler 服務；市鎮空間判定；PMTiles schools z6–14", note: "國中小 CC BY 4.0／高中 NLOD 1.0；地址欄不輸出" },
   noKindergartens: { theme: "教育", group: "幼兒教育", zh: "幼兒園", alt: "Kindergartens", icon: Baby, topics: ["挪威", "教育", "幼兒園", "Udir"],

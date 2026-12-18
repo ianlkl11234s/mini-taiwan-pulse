@@ -53,7 +53,7 @@ export const VN_WAVE_ENTRY_META: Record<W, VnEntryMeta> = {
   vnSchools: { theme: "教育", group: "學校 Schools", zh: "學校", alt: "Schools", icon: School, dataset: "vn_schools", topics: T("教育", "學校", "大學", "OSM"),
     description: "越南學校 9,879 處（中小學、學院專科、大學三色；OSM）", processing: OSM_PROC("amenity=school／college／university", "schools z7–14"), note: "ODbL 1.0；官方學校名冊未公開" },
   vnSchoolCampuses: { theme: "教育", group: "校地 Campus", zh: "校地範圍", alt: "School Campuses", icon: GraduationCap, dataset: "vn_school_campuses", topics: T("教育", "校地", "學校", "OSM"),
-    description: "越南校地面 9,695 個（中小學、幼兒園、學院、大學；z11 起顯示）", processing: "Geofabrik vietnam-latest.osm.pbf（2026-11-12）取 amenity=school 等的面；34 省空間判定；PMTiles school_campuses z11–15", note: "ODbL 1.0" },
+    description: "越南校地面 9,695 個（中小學、幼兒園、學院、大學；放大後顯示）", processing: "Geofabrik vietnam-latest.osm.pbf（2026-11-12）取 amenity=school 等的面；34 省空間判定；PMTiles school_campuses z11–15", note: "ODbL 1.0" },
   vnKindergartens: { theme: "教育", group: "學校 Schools", zh: "幼兒園與托育", alt: "Kindergartens & Childcare", icon: School, dataset: "vn_kindergartens", topics: T("教育", "幼兒園", "托育", "OSM"),
     description: "越南幼兒園與托育 1,729 處（OSM；33/34 省有資料）", processing: OSM_PROC("amenity=kindergarten／childcare", "kindergartens z9–14"), note: "ODbL 1.0" },
   vnHealthFacilities: { theme: "醫療", group: "點位", zh: "醫療院所", alt: "Health Facilities", icon: Hospital, dataset: "vn_health_facilities", topics: T("醫療", "醫院", "診所", "藥局", "牙科", "OSM"),
@@ -84,7 +84,7 @@ export const VN_WAVE_ENTRY_META: Record<W, VnEntryMeta> = {
   vnSoil: { theme: "農業", group: "土壤", zh: "土壤類型", alt: "Soil Types", icon: Layers, dataset: "vn_soil", topics: T("農業", "土壤", "FAO", "ODM"),
     description: "越南土壤類型 230 面（FAO 九大類；小比例尺參考圖）", processing: "ODM CKAN Soil types of Vietnam → 4326；PMTiles soil z4–11", note: "授權未明示（ODM 標 CC BY-SA 4.0）；不適合地塊判讀" },
   vnFarmTracks: { theme: "農業", group: "農地與農路", zh: "農林道", alt: "Farm & Forest Tracks", icon: Tractor, dataset: "vn_farm_tracks", topics: T("農業", "農路", "林道", "OSM"),
-    description: "越南農林道 145,862 段（highway=track，依 tracktype 1–5 級分色；96% 未標等級）", processing: OSM_PROC("highway=track（線）", "farm_tracks z10–14"), note: "ODbL 1.0；32.4 MB 走 deploy-assets" },
+    description: "越南農林道 145,862 段（開放街圖的農林道，依路面等級 1–5 級分色；96% 未標等級）", processing: OSM_PROC("highway=track（線）", "farm_tracks z10–14"), note: "ODbL 1.0；32.4 MB 走 deploy-assets" },
   vnCoalMines: { theme: "能源", group: "礦業", zh: "煤礦", alt: "Coal Mines", icon: Pickaxe, dataset: "vn_coal_mines", topics: T("能源", "礦業", "煤礦", "GEM"),
     description: "越南煤礦 32 處（Global Energy Monitor；運轉中、提案、封存、取消；6/34 省）", processing: "GEM Global Coal Mine Tracker（2026-05）濾越南；34 省空間判定；PMTiles coal_mines z5–14", note: "CC BY 4.0；其他礦區與礦業權圖資未找到" },
   // ── 補洞（2026-12-15）
