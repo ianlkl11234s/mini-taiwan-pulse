@@ -269,5 +269,8 @@
   "globe.toggleHint": "Shows when zoomed out to the globe",
   "country.DK": "Denmark",
   "country.MT": "Malta",
+  "country.SG": "Singapore",
+  "country.KH": "Cambodia",
+  "country.TL": "Timor-Leste",
   "country.BN": "Brunei"
 }

@@ -688,6 +688,76 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     "廢棄物",
     "基礎建設",
   ],
+  SG: [
+    // 新加坡（2026-12-18 第 0–10 波；title 沿用台灣主題中文短名，比照馬爾他）
+    "底圖",
+    "人口社經",
+    "房地產",
+    "工商登記",
+    "交通",
+    "能源",
+    "水資源",
+    "海洋",
+    "災害",
+    "環境氣候",
+    "自然保育",
+    "農業",
+    "教育",
+    "醫療",
+    "社福長照",
+    "消防",
+    "執法治安",
+    "文化",
+    "觀光",
+    "殯葬",
+    "運動休閒",
+    "廢棄物",
+  ],
+  KH: [
+    // 柬埔寨（2026-12-18 第 0–7 波；title 沿用台灣主題中文短名，比照馬爾他）
+    "底圖",
+    "人口社經",
+    "交通",
+    "能源",
+    "水資源",
+    "海洋",
+    "災害",
+    "環境氣候",
+    "自然保育",
+    "農業",
+    "林業",
+    "房地產",
+    "工商登記",
+    "觀光",
+    "教育",
+    "醫療",
+    "宗教",
+    "文化",
+    "政治",
+    "原民與農村",
+    "基礎建設",
+    "都市分析",
+  ],
+  TL: [
+    // 東帝汶（2026-12-18 第 0–8 波；title 沿用台灣主題中文短名，比照印尼）
+    "底圖",
+    "人口社經",
+    "交通",
+    "能源",
+    "水資源",
+    "海洋",
+    "災害",
+    "環境氣候",
+    "自然保育",
+    "農業",
+    "觀光",
+    "教育",
+    "醫療",
+    "基礎建設",
+    "文化",
+    "宗教",
+    "運動休閒",
+  ],
   BN: [
     // 汶萊（2026-12-18 第 0–10 波；title 沿用台灣主題中文短名，比照馬爾他）
     "底圖",
@@ -5104,6 +5174,226 @@ const THEME_CATALOG: ThemeDef[] = [
   },
 
   // ───────────────────────────────────────────────────────────────
+  // 🇸🇬 新加坡（2026-12-18 第 0–10 波，96 層；本島與離島，5 Region、55 Planning Area、332 Subzone）
+  // ───────────────────────────────────────────────────────────────
+  {
+    title: "底圖",
+    country: "SG",
+    defaultCollapsed: true,
+    groups: [
+      { title: "行政邊界", layers: [fromManifest("sgAdminBoundaries")] },
+      { title: "地名", layers: [fromManifest("sgPlacesGeonames")] },
+    ],
+  },
+  {
+    title: "人口社經",
+    country: "SG",
+    defaultCollapsed: true,
+    groups: [
+      { title: "人口分布", layers: [fromManifest("sgPopulation"), fromManifest("sgHouseholds")] },
+      { title: "社區據點", layers: [fromManifest("sgCommunityClubsPa"), fromManifest("sgCommunityClubsPassion"), fromManifest("sgConstituencyOffices"), fromManifest("sgHdbBranches"), fromManifest("sgNeaOffices"), fromManifest("sgResidentsNetworksPa")] },
+      { title: "選區", layers: [fromManifest("sgElectoral2025")] },
+      { title: "土地利用", layers: [fromManifest("sgLandUseMp2025")] },
+      { title: "建物", layers: [fromManifest("sgBuildingsMp2025"), fromManifest("sgHdbBuildings"), fromManifest("sgGreenRoofsOsm")] },
+    ],
+  },
+  {
+    title: "房地產",
+    country: "SG",
+    defaultCollapsed: true,
+    groups: [
+      { title: "HDB 價格", layers: [fromManifest("sgHdbResaleTown"), fromManifest("sgHdbRentalTown")] },
+      { title: "工業用地", layers: [fromManifest("sgIndustrialLandSalesJtc")] },
+    ],
+  },
+  {
+    title: "工商登記",
+    country: "SG",
+    defaultCollapsed: true,
+    groups: [
+      { title: "金融", layers: [fromManifest("sgBanksAtmsOverture"), fromManifest("sgMoneyChangersMas"), fromManifest("sgRemittanceMas")] },
+    ],
+  },
+  {
+    title: "交通",
+    country: "SG",
+    defaultCollapsed: true,
+    groups: [
+      { title: "機場", layers: [fromManifest("sgAirports")] },
+      { title: "公車", layers: [fromManifest("sgBusStopsLta")] },
+      { title: "捷運", layers: [fromManifest("sgMrtExits")] },
+      { title: "軌道", layers: [fromManifest("sgRailLines")] },
+      { title: "公路", layers: [fromManifest("sgRoads")] },
+      { title: "橋梁", layers: [fromManifest("sgBridgesOsm"), fromManifest("sgBridgesLta")] },
+      { title: "自行車", layers: [fromManifest("sgCyclingPathsLta"), fromManifest("sgParkConnectorsTracks"), fromManifest("sgBikeRental")] },
+      { title: "停車", layers: [fromManifest("sgHdbCarparks")] },
+      { title: "安全區", layers: [fromManifest("sgSafetyZones")] },
+      { title: "計程車", layers: [fromManifest("sgTaxiStops")] },
+    ],
+  },
+  {
+    title: "能源",
+    country: "SG",
+    defaultCollapsed: true,
+    groups: [
+      { title: "加油站", layers: [fromManifest("sgFuelStations")] },
+      { title: "油氣設施", layers: [fromManifest("sgOilGas")] },
+      { title: "電網", layers: [fromManifest("sgPowerGrid")] },
+      { title: "電廠", layers: [fromManifest("sgPowerPlants")] },
+      { title: "再生能源", layers: [fromManifest("sgSolarPvRegion")] },
+    ],
+  },
+  {
+    title: "水資源",
+    country: "SG",
+    defaultCollapsed: true,
+    groups: [
+      { title: "水體", layers: [fromManifest("sgWaterbodiesMp2025")] },
+      { title: "ABC 水域", layers: [fromManifest("sgAbcWatersSites"), fromManifest("sgAbcWatersCompleted")] },
+    ],
+  },
+  {
+    title: "海洋",
+    country: "SG",
+    defaultCollapsed: true,
+    groups: [
+      { title: "海域範圍", layers: [fromManifest("sgEezSingapore")] },
+    ],
+  },
+  {
+    title: "災害",
+    country: "SG",
+    defaultCollapsed: true,
+    groups: [
+      { title: "排水", layers: [fromManifest("sgWaterLevelSensors")] },
+      { title: "地震", layers: [fromManifest("sgEarthquakesUsgs")] },
+    ],
+  },
+  {
+    title: "環境氣候",
+    country: "SG",
+    defaultCollapsed: true,
+    groups: [
+      { title: "設施排放", layers: [fromManifest("sgEmissionsClimateTrace")] },
+    ],
+  },
+  {
+    title: "自然保育",
+    country: "SG",
+    defaultCollapsed: true,
+    groups: [
+      { title: "保護區", layers: [fromManifest("sgNatureAreasMp2025"), fromManifest("sgNatureReservesGazette"), fromManifest("sgMarineProtectedWdpca")] },
+      { title: "公園", layers: [fromManifest("sgParksNparks"), fromManifest("sgParkFacilitiesNparks")] },
+      { title: "樹木", layers: [fromManifest("sgHeritageTrees"), fromManifest("sgHeritageRoadBuffers"), fromManifest("sgTreeConservationAreas")] },
+      { title: "紅樹林", layers: [fromManifest("sgMangrovesGmw2010")] },
+    ],
+  },
+  {
+    title: "農業",
+    country: "SG",
+    defaultCollapsed: true,
+    groups: [
+      { title: "農場", layers: [fromManifest("sgFarmsOverture")] },
+    ],
+  },
+  {
+    title: "教育",
+    country: "SG",
+    defaultCollapsed: true,
+    groups: [
+      { title: "學校", layers: [fromManifest("sgSchoolsMoe")] },
+      { title: "學前", layers: [fromManifest("sgChildcareEcda"), fromManifest("sgStudentCareCentres")] },
+    ],
+  },
+  {
+    title: "醫療",
+    country: "SG",
+    defaultCollapsed: true,
+    groups: [
+      { title: "診所", layers: [fromManifest("sgChasClinics")] },
+      { title: "藥局", layers: [fromManifest("sgPharmaciesHsa")] },
+    ],
+  },
+  {
+    title: "社福長照",
+    country: "SG",
+    defaultCollapsed: true,
+    groups: [
+      { title: "社福設施", layers: [fromManifest("sgSocialFacilitiesOsm")] },
+      { title: "身心障礙", layers: [fromManifest("sgDisabilityServices")] },
+      { title: "社會服務", layers: [fromManifest("sgSocialServiceOffices")] },
+      { title: "長者照護", layers: [fromManifest("sgEldercareMoh"), fromManifest("sgDementiaGoToPoints")] },
+    ],
+  },
+  {
+    title: "消防",
+    country: "SG",
+    defaultCollapsed: true,
+    groups: [
+      { title: "消防", layers: [fromManifest("sgFireStations"), fromManifest("sgFirePosts")] },
+      { title: "民防避難", layers: [fromManifest("sgCivilShelters")] },
+      { title: "公共 AED", layers: [fromManifest("sgAedPublic")] },
+    ],
+  },
+  {
+    title: "執法治安",
+    country: "SG",
+    defaultCollapsed: true,
+    groups: [
+      { title: "警政", layers: [fromManifest("sgPoliceEstablishments")] },
+    ],
+  },
+  {
+    title: "文化",
+    country: "SG",
+    defaultCollapsed: true,
+    groups: [
+      { title: "古蹟", layers: [fromManifest("sgMonumentsNhb"), fromManifest("sgHistoricSites"), fromManifest("sgConservationAreasMp2025"), fromManifest("sgConservedBuildingsMp2025")] },
+      { title: "圖書館", layers: [fromManifest("sgLibrariesNlb")] },
+      { title: "表演場館", layers: [fromManifest("sgTheatresNac"), fromManifest("sgArtsVenuesOsm")] },
+    ],
+  },
+  {
+    title: "觀光",
+    country: "SG",
+    defaultCollapsed: true,
+    groups: [
+      { title: "景點", layers: [fromManifest("sgTouristAttractions")] },
+      { title: "住宿", layers: [fromManifest("sgHotelsHlb")] },
+      { title: "遊客資訊", layers: [fromManifest("sgInfoPointsOsm")] },
+      { title: "美食", layers: [fromManifest("sgFoodCentresMarketsNea"), fromManifest("sgHawkerCentres")] },
+    ],
+  },
+  {
+    title: "殯葬",
+    country: "SG",
+    defaultCollapsed: true,
+    groups: [
+      { title: "殯葬設施", layers: [fromManifest("sgAfterDeathFacilities"), fromManifest("sgAshScatteringGardens"), fromManifest("sgCemeteriesActive"), fromManifest("sgCrematoria")] },
+    ],
+  },
+  {
+    title: "運動休閒",
+    country: "SG",
+    defaultCollapsed: true,
+    groups: [
+      { title: "健身", layers: [fromManifest("sgGymsHpb")] },
+      { title: "運動設施", layers: [fromManifest("sgSportFacilities")] },
+      { title: "運動中心", layers: [fromManifest("sgSportsgCentres")] },
+      { title: "水上運動", layers: [fromManifest("sgWaterActivityCentres")] },
+    ],
+  },
+  {
+    title: "廢棄物",
+    country: "SG",
+    defaultCollapsed: true,
+    groups: [
+      { title: "回收", layers: [fromManifest("sgEwasteRecycling"), fromManifest("sgHazardousWasteCollectors"), fromManifest("sgLightbulbRecycling"), fromManifest("sgRecyclingBins")] },
+      { title: "處置場", layers: [fromManifest("sgWasteDisposalSites")] },
+    ],
+  },
+
+  // ───────────────────────────────────────────────────────────────
   // 🇲🇹 馬爾他（2026-12-12 第 0–8 波，53 層；Malta、Gozo、Comino 三島，6 region、68 local council）
   // ───────────────────────────────────────────────────────────────
   {
@@ -5267,6 +5557,386 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "礦場", layers: [fromManifest("mtQuarries")] },
+    ],
+  },
+
+  // ───────────────────────────────────────────────────────────────
+  // 🇰🇭 柬埔寨（2026-12-18 第 0–7 波，77 層；25 省、203 郡）
+  // ───────────────────────────────────────────────────────────────
+  {
+    title: "底圖",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "行政區界", layers: [fromManifest("khAdminBoundaries")] },
+      { title: "地名", layers: [fromManifest("khPlaceNames"), fromManifest("khPlacesOsm")] },
+      { title: "地形", layers: [fromManifest("khTerrainHillshade"), fromManifest("khTerrainRelief")] },
+    ],
+  },
+  {
+    title: "人口社經",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "人口分布", layers: [fromManifest("khPopulation"), fromManifest("khPopulationKontur")] },
+      { title: "貧困", layers: [fromManifest("khPovertyOdc")] },
+    ],
+  },
+  {
+    title: "交通",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "機場", layers: [fromManifest("khAirports")] },
+      { title: "橋梁", layers: [fromManifest("khBridgesOsm")] },
+      { title: "充電", layers: [fromManifest("khEvChargingOdc")] },
+      { title: "港埠", layers: [fromManifest("khHubsOsm")] },
+      { title: "鐵路", layers: [fromManifest("khRailwaysOdc"), fromManifest("khRailwaysOsm")] },
+      { title: "公路", layers: [fromManifest("khRoadFacilitiesOsm"), fromManifest("khRoadsOsm")] },
+      { title: "車站與碼頭", layers: [fromManifest("khStationsOsm")] },
+    ],
+  },
+  {
+    title: "能源",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "供電", layers: [fromManifest("khElectricityLicensesOdc")] },
+      { title: "燃料", layers: [fromManifest("khFuelOsm")] },
+      { title: "油氣", layers: [fromManifest("khOilGasBlocksOdc")] },
+      { title: "電網", layers: [fromManifest("khPowerOsm"), fromManifest("khSubstationsOdc"), fromManifest("khTransmissionLinesOdc")] },
+      { title: "電廠", layers: [fromManifest("khPowerPlantsOdc")] },
+    ],
+  },
+  {
+    title: "水資源",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "運河", layers: [fromManifest("khCanalsOdc")] },
+      { title: "堤防與水壩", layers: [fromManifest("khDamsLeveesOdc")] },
+      { title: "水系", layers: [fromManifest("khHydroOsm"), fromManifest("khRiversOdc")] },
+      { title: "觀測站", layers: [fromManifest("khRainfallStationsOdc")] },
+      { title: "水務設施", layers: [fromManifest("khWaterFacilitiesOsm")] },
+    ],
+  },
+  {
+    title: "海洋",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "漁業", layers: [fromManifest("khAquaculture2011"), fromManifest("khFisheriesAreasOdc"), fromManifest("khMarineFisheriesAreas")] },
+    ],
+  },
+  {
+    title: "災害",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "戰史紀錄", layers: [fromManifest("khBombing19651975")] },
+      { title: "未爆彈", layers: [fromManifest("khErwBaseline"), fromManifest("khErwCasualtiesKhet")] },
+      { title: "洪水", layers: [fromManifest("khFloodDisastersKhet"), fromManifest("khFloodExtentWfp")] },
+    ],
+  },
+  {
+    title: "環境氣候",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "空氣污染", layers: [fromManifest("khEmissionSourcesClimateTrace")] },
+      { title: "氣象站", layers: [fromManifest("khWeatherStationsIsd")] },
+    ],
+  },
+  {
+    title: "自然保育",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "保護區", layers: [fromManifest("khBiodiversityCorridorsOdc"), fromManifest("khProtectedAreasOdc")] },
+      { title: "物種紀錄", layers: [fromManifest("khIrrawaddyDolphinGbif")] },
+      { title: "濕地與紅樹林", layers: [fromManifest("khMangrovesOdc"), fromManifest("khWetlandsOdc"), fromManifest("khWetlandsOsm")] },
+    ],
+  },
+  {
+    title: "農業",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "農地", layers: [fromManifest("khCroplandOdc")] },
+      { title: "畜牧", layers: [fromManifest("khLivestock2011")] },
+      { title: "土壤", layers: [fromManifest("khSoilsOdc")] },
+      { title: "農林道路", layers: [fromManifest("khTracksOsm")] },
+      { title: "市場與設施", layers: [fromManifest("khMarketsOsm")] },
+    ],
+  },
+  {
+    title: "林業",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "社區林", layers: [fromManifest("khCommunityForestsOdc")] },
+    ],
+  },
+  {
+    title: "房地產",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "土地租讓", layers: [fromManifest("khEconomicLandConcessions"), fromManifest("khSocialLandConcessions")] },
+      { title: "土地登記", layers: [fromManifest("khLandRegistrationProgress")] },
+      { title: "地價", layers: [fromManifest("khLandPricesPp")] },
+    ],
+  },
+  {
+    title: "工商登記",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "金融與郵政", layers: [fromManifest("khPostBanksOsm")] },
+      { title: "工業", layers: [fromManifest("khFactoriesOsm"), fromManifest("khIndustrialZonesOsm"), fromManifest("khSpecialEconomicZones")] },
+      { title: "礦業", layers: [fromManifest("khMiningConcessions")] },
+    ],
+  },
+  {
+    title: "觀光",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "旅宿與餐飲", layers: [fromManifest("khStayEatOsm")] },
+      { title: "景點", layers: [fromManifest("khTourismOsm")] },
+    ],
+  },
+  {
+    title: "教育",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "學前教育", layers: [fromManifest("khPreschoolsOdc")] },
+      { title: "學校", layers: [fromManifest("khSchoolsOsm"), fromManifest("khSchoolsRoap")] },
+    ],
+  },
+  {
+    title: "醫療",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "醫療院所", layers: [fromManifest("khHealthOdc"), fromManifest("khHealthOsm")] },
+    ],
+  },
+  {
+    title: "宗教",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "宗教場所", layers: [fromManifest("khReligiousOsm")] },
+    ],
+  },
+  {
+    title: "文化",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "文化設施", layers: [fromManifest("khCultureOsm")] },
+      { title: "古蹟遺址", layers: [fromManifest("khHeritageOsm")] },
+    ],
+  },
+  {
+    title: "政治",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "選舉", layers: [fromManifest("khElection2023"), fromManifest("khPollingStationsPp")] },
+    ],
+  },
+  {
+    title: "原民與農村",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "原住民", layers: [fromManifest("khIndigenousKhet")] },
+    ],
+  },
+  {
+    title: "基礎建設",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "公共服務", layers: [fromManifest("khPostOffices")] },
+      { title: "通訊", layers: [fromManifest("khTelecomTowersOsm")] },
+    ],
+  },
+  {
+    title: "都市分析",
+    country: "KH",
+    defaultCollapsed: true,
+    groups: [
+      { title: "土地使用", layers: [fromManifest("khLanduseOsm")] },
+    ],
+  },
+
+  // ───────────────────────────────────────────────────────────────
+  // 🇹🇱 東帝汶（2026-12-18 第 0–8 波，48 層；14 municipality、65 administrative post、442 suco）
+  // ───────────────────────────────────────────────────────────────
+  {
+    title: "底圖",
+    country: "TL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "行政邊界", layers: [fromManifest("tlAdminBoundaries")] },
+      { title: "地名", layers: [fromManifest("tlPlaces")] },
+    ],
+  },
+  {
+    title: "人口社經",
+    country: "TL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "人口分布", layers: [fromManifest("tlPopulation"), fromManifest("tlPopulationSuco")] },
+      { title: "建物", layers: [fromManifest("tlBuildings")] },
+      { title: "土地利用", layers: [fromManifest("tlLandCover")] },
+      { title: "社經指標", layers: [fromManifest("tlCensusSocioeconomic")] },
+      { title: "貧窮", layers: [fromManifest("tlMpiPoverty")] },
+    ],
+  },
+  {
+    title: "交通",
+    country: "TL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "公路", layers: [fromManifest("tlRoads")] },
+      { title: "步道", layers: [fromManifest("tlTrailsTracks")] },
+      { title: "橋梁與隧道", layers: [fromManifest("tlBridgesTunnels")] },
+      { title: "機場與港口", layers: [fromManifest("tlFerryRoutes"), fromManifest("tlPortsAirports"), fromManifest("tlAirportsOurairports")] },
+      { title: "停車", layers: [fromManifest("tlParking")] },
+    ],
+  },
+  {
+    title: "能源",
+    country: "TL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "油氣", layers: [fromManifest("tlAnpOilGasFields")] },
+      { title: "加油站", layers: [fromManifest("tlFuelStations")] },
+      { title: "管線與儲槽", layers: [fromManifest("tlOilGasFacilities")] },
+      { title: "電廠", layers: [fromManifest("tlPowerGeneration")] },
+      { title: "電網", layers: [fromManifest("tlPowerGrid")] },
+    ],
+  },
+  {
+    title: "水資源",
+    country: "TL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "河川", layers: [fromManifest("tlWaterNetwork")] },
+      { title: "水利設施", layers: [fromManifest("tlWaterFacilitiesOsm")] },
+    ],
+  },
+  {
+    title: "海洋",
+    country: "TL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "海域", layers: [fromManifest("tlMarineEez")] },
+    ],
+  },
+  {
+    title: "災害",
+    country: "TL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "地震", layers: [fromManifest("tlEarthquakes")] },
+      { title: "淹水", layers: [fromManifest("tlFloodExposure")] },
+      { title: "暴露", layers: [fromManifest("tlGar15Exposure")] },
+      { title: "災害事件", layers: [fromManifest("tlHazardEvents")] },
+    ],
+  },
+  {
+    title: "環境氣候",
+    country: "TL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "植被", layers: [fromManifest("tlNdviPost")] },
+      { title: "樹木", layers: [fromManifest("tlUrbanTrees")] },
+    ],
+  },
+  {
+    title: "自然保育",
+    country: "TL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "物種", layers: [fromManifest("tlSpeciesOccurrences")] },
+      { title: "紅樹林", layers: [fromManifest("tlGmwMangroves")] },
+      { title: "保護區", layers: [fromManifest("tlProtectedAreas")] },
+    ],
+  },
+  {
+    title: "農業",
+    country: "TL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "糧價市場", layers: [fromManifest("tlWfpMarkets")] },
+    ],
+  },
+  {
+    title: "觀光",
+    country: "TL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "自然景點", layers: [fromManifest("tlNatureAttractions")] },
+      { title: "旅宿與餐飲", layers: [fromManifest("tlStayEat")] },
+    ],
+  },
+  {
+    title: "教育",
+    country: "TL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "學校", layers: [fromManifest("tlSchools"), fromManifest("tlSchoolGrounds")] },
+    ],
+  },
+  {
+    title: "醫療",
+    country: "TL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "醫療院所", layers: [fromManifest("tlHealthFacilities")] },
+      { title: "可及性", layers: [fromManifest("tlHeigitAccess")] },
+    ],
+  },
+  {
+    title: "基礎建設",
+    country: "TL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "援助專案", layers: [fromManifest("tlIatiAidLocations")] },
+      { title: "公共工程", layers: [fromManifest("tlPublicWorksProjects")] },
+      { title: "銀行與郵局", layers: [fromManifest("tlBanksAtm"), fromManifest("tlPostalServices")] },
+    ],
+  },
+  {
+    title: "文化",
+    country: "TL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "墓區", layers: [fromManifest("tlCemeteries")] },
+      { title: "文化場館", layers: [fromManifest("tlCulturalVenues")] },
+      { title: "歷史與紀念地", layers: [fromManifest("tlHeritageSites")] },
+    ],
+  },
+  {
+    title: "宗教",
+    country: "TL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "宗教場所", layers: [fromManifest("tlWorshipPlaces")] },
+    ],
+  },
+  {
+    title: "運動休閒",
+    country: "TL",
+    defaultCollapsed: true,
+    groups: [
+      { title: "運動場館", layers: [fromManifest("tlSportsVenues")] },
     ],
   },
 
@@ -7068,6 +7738,76 @@ const THEME_MACRO_GROUPS: Readonly<Record<ThemeScope, Readonly<Record<string, La
     "廢棄物": "environment",
     "基礎建設": "publicLife",
   },
+  SG: {
+    // 新加坡主題 title＝台灣主題中文短名，大分類同馬爾他（2026-12-18）。
+    "底圖": "baseline",
+    "人口社經": "city",
+    "房地產": "city",
+    "工商登記": "city",
+    "交通": "city",
+    "能源": "environment",
+    "水資源": "environment",
+    "海洋": "environment",
+    "災害": "safety",
+    "環境氣候": "environment",
+    "自然保育": "environment",
+    "農業": "environment",
+    "教育": "publicLife",
+    "醫療": "safety",
+    "社福長照": "publicLife",
+    "消防": "safety",
+    "執法治安": "safety",
+    "文化": "publicLife",
+    "觀光": "publicLife",
+    "殯葬": "publicLife",
+    "運動休閒": "publicLife",
+    "廢棄物": "environment",
+  },
+  KH: {
+    // 柬埔寨主題 title＝台灣主題中文短名，大分類同台灣對應主題（比照馬爾他）。
+    "底圖": "baseline",
+    "人口社經": "city",
+    "交通": "city",
+    "能源": "environment",
+    "水資源": "environment",
+    "海洋": "environment",
+    "災害": "safety",
+    "環境氣候": "environment",
+    "自然保育": "environment",
+    "農業": "environment",
+    "林業": "environment",
+    "房地產": "city",
+    "工商登記": "city",
+    "觀光": "publicLife",
+    "教育": "publicLife",
+    "醫療": "safety",
+    "宗教": "publicLife",
+    "文化": "publicLife",
+    "政治": "city",
+    "原民與農村": "publicLife",
+    "基礎建設": "publicLife",
+    "都市分析": "city",
+  },
+  TL: {
+    // 東帝汶主題 title＝台灣主題中文短名，大分類同印尼（2026-12-18）。
+    "底圖": "baseline",
+    "人口社經": "city",
+    "交通": "city",
+    "能源": "environment",
+    "水資源": "environment",
+    "海洋": "environment",
+    "災害": "safety",
+    "環境氣候": "environment",
+    "自然保育": "environment",
+    "農業": "environment",
+    "觀光": "publicLife",
+    "教育": "publicLife",
+    "醫療": "safety",
+    "基礎建設": "publicLife",
+    "文化": "publicLife",
+    "宗教": "publicLife",
+    "運動休閒": "publicLife",
+  },
   BN: {
     // 汶萊主題 title＝台灣主題中文短名，大分類同馬爾他（2026-12-18）。
     "底圖": "baseline",
@@ -7638,6 +8378,76 @@ const THEME_NAMES: Readonly<Record<ThemeScope, Readonly<Record<string, ThemeName
     "運動休閒": { zh: "運動休閒", sub: "Leisure" },
     "廢棄物": { zh: "廢棄物", sub: "Waste" },
     "基礎建設": { zh: "基礎建設", sub: "Infrastructure" },
+  },
+  SG: {
+    // 新加坡主題副標用英文（新加坡官方語言之一）
+    "底圖": { zh: "底圖", sub: "Base map" },
+    "人口社經": { zh: "人口社經", sub: "Population" },
+    "房地產": { zh: "房地產", sub: "Real estate" },
+    "工商登記": { zh: "工商登記", sub: "Business" },
+    "交通": { zh: "交通", sub: "Transport" },
+    "能源": { zh: "能源", sub: "Energy" },
+    "水資源": { zh: "水資源", sub: "Water" },
+    "海洋": { zh: "海洋", sub: "Marine" },
+    "災害": { zh: "災害", sub: "Hazards" },
+    "環境氣候": { zh: "環境氣候", sub: "Environment" },
+    "自然保育": { zh: "自然保育", sub: "Nature" },
+    "農業": { zh: "農業", sub: "Agriculture" },
+    "教育": { zh: "教育", sub: "Education" },
+    "醫療": { zh: "醫療", sub: "Health" },
+    "社福長照": { zh: "社福長照", sub: "Care" },
+    "消防": { zh: "消防", sub: "Fire and rescue" },
+    "執法治安": { zh: "執法治安", sub: "Safety" },
+    "文化": { zh: "文化", sub: "Culture" },
+    "觀光": { zh: "觀光", sub: "Tourism" },
+    "殯葬": { zh: "殯葬", sub: "Funeral" },
+    "運動休閒": { zh: "運動休閒", sub: "Leisure" },
+    "廢棄物": { zh: "廢棄物", sub: "Waste" },
+  },
+  KH: {
+    // 柬埔寨主題副標用英文（比照菲律賓、馬爾他）
+    "底圖": { zh: "底圖", sub: "Base Map" },
+    "人口社經": { zh: "人口社經", sub: "People" },
+    "交通": { zh: "交通", sub: "Transport" },
+    "能源": { zh: "能源", sub: "Energy" },
+    "水資源": { zh: "水資源", sub: "Water" },
+    "海洋": { zh: "海洋", sub: "Marine" },
+    "災害": { zh: "災害", sub: "Hazard" },
+    "環境氣候": { zh: "環境氣候", sub: "Environment" },
+    "自然保育": { zh: "自然保育", sub: "Conservation" },
+    "農業": { zh: "農業", sub: "Agriculture" },
+    "林業": { zh: "林業", sub: "Forestry" },
+    "房地產": { zh: "房地產", sub: "Real Estate" },
+    "工商登記": { zh: "工商登記", sub: "Business Registry" },
+    "觀光": { zh: "觀光", sub: "Tourism" },
+    "教育": { zh: "教育", sub: "Education" },
+    "醫療": { zh: "醫療", sub: "Medical" },
+    "宗教": { zh: "宗教", sub: "Religion" },
+    "文化": { zh: "文化", sub: "Culture" },
+    "政治": { zh: "政治", sub: "Politics" },
+    "原民與農村": { zh: "原民與農村", sub: "Indigenous & Rural" },
+    "基礎建設": { zh: "基礎建設", sub: "Infrastructure" },
+    "都市分析": { zh: "都市分析", sub: "Urban Analysis" },
+  },
+  TL: {
+    // 東帝汶主題副標用英文（比照印尼）
+    "底圖": { zh: "底圖", sub: "Base Map" },
+    "人口社經": { zh: "人口社經", sub: "People" },
+    "交通": { zh: "交通", sub: "Transport" },
+    "能源": { zh: "能源", sub: "Energy" },
+    "水資源": { zh: "水資源", sub: "Water" },
+    "海洋": { zh: "海洋", sub: "Marine" },
+    "災害": { zh: "災害", sub: "Hazard" },
+    "環境氣候": { zh: "環境氣候", sub: "Environment" },
+    "自然保育": { zh: "自然保育", sub: "Conservation" },
+    "農業": { zh: "農業", sub: "Agriculture" },
+    "觀光": { zh: "觀光", sub: "Tourism" },
+    "教育": { zh: "教育", sub: "Education" },
+    "醫療": { zh: "醫療", sub: "Medical" },
+    "基礎建設": { zh: "基礎建設", sub: "Infrastructure" },
+    "文化": { zh: "文化", sub: "Culture" },
+    "宗教": { zh: "宗教", sub: "Religion" },
+    "運動休閒": { zh: "運動休閒", sub: "Sports & Leisure" },
   },
   BN: {
     // 汶萊主題副標用英文（英語通行）
