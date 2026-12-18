@@ -78,7 +78,7 @@ const OSM_URL = "https://download.geofabrik.de/asia/malaysia-singapore-brunei.ht
 
 const FETCH_NOTE = l3("資料取得日 2026-12-18；測量局圖層本身沒有資料日期（現行服務）", "Retrieved 2026-12-18; Survey Department layers carry no data date (current service)", "取得日 2026-12-18。測量局のレイヤにはデータ日付がない（現行サービス）");
 const OSM_NOTE = l3("OSM 快照（Geofabrik 2026-12-16）依汶萊 mukim 面裁切；ODbL 與官方來源分開成層，只收到有人標註的地點", "OSM snapshot (Geofabrik 2026-12-16) clipped to the Brunei mukim polygons; kept separate from official sources because of ODbL; only mapped places are included", "OSM スナップショット（Geofabrik 2026-12-16）をブルネイの ムキム面で切り出し。ODbL のため公式データとは別レイヤ。マップ済みの場所のみ");
-const NOT_NAMED = l3("f_code 是來源類別碼，來源沒有代碼表，這裡不自行命名等級", "f_code is the source class code; the source has no code table, so no class names are invented", "f_code はソースの分類コード。コード表がないため、区分名は付けない");
+const NOT_NAMED = l3("類別碼沿用來源，來源沒有代碼表，這裡不自行命名等級", "Class codes come from the source; the source has no code table, so no class names are invented", "分類コードはソースのまま。コード表がないため、区分名は付けない");
 
 const MK_FIELDS: readonly PhField[] = [
   { prop: "mukim_name", label: l3("Mukim（次級行政區）", "Mukim", "ムキム") },
@@ -142,7 +142,7 @@ const DISTPLAN_CATS: readonly PhCat[] = [
   idc("conserve", "#0c9743", "保育與保護（山脊、紅樹林、保護林、國家公園等）", "Conservation and protection (ridge, mangrove, protected forest, national parks, etc.)", "保全・保護（尾根・マングローブ・保安林・国立公園など）", { parts: ["bn-distplan-zones-fill", "bn-distplan-zones-line"] }),
   idc("future", "#ef4614", "成長中心與未來市區", "Growth centres and future urban", "成長拠点・将来市街地", { parts: ["bn-distplan-zones-fill", "bn-distplan-zones-line"] }),
   idc("other", "#94a3b8", "其他（矽砂、礦產、Labu 開發區等）", "Other (silica sand, minerals, Labu development area, etc.)", "その他（珪砂・鉱物・ラブ開発区など）", { parts: ["bn-distplan-zones-fill", "bn-distplan-zones-line"] }),
-  idc("structure", "#e5e7eb", "都市結構面（22，虛線，z6 起）", "Urban-structure areas (22, dashed, from z6)", "都市構造面（22、破線、z6 以上）", { parts: ["bn-distplan-structure-line", "bn-distplan-structure-fill"] }),
+  idc("structure", "#e5e7eb", "都市結構面（22，虛線）", "Urban-structure areas (22, dashed)", "都市構造面（22、破線）", { parts: ["bn-distplan-structure-line", "bn-distplan-structure-fill"] }),
 ];
 export const BN_DENSITY_BREAKS = [10, 50, 200, 500, 1500] as const;
 const BANDS6 = ["p0", "p1", "p2", "p3", "p4", "p5"] as const;
@@ -176,11 +176,11 @@ export const BN_DATA_SPECS: readonly BnLayerSpec[] = [
       fill("bn-admin-boundaries-kampung-fill", "kampung", 8, constGetter("kampung"), { fillOpacity: 0 }),
     ],
     cats: [
-      idc("country", "#cbd5e1", "國界（z2 起）", "National boundary (from z2)", "国境（z2 以上）", { parts: ["bn-admin-boundaries-country-line"] }),
-      idc("daerah", "#94a3b8", "Daerah 縣界（4，z3 起）", "Daerah boundary (4, from z3)", "ダエラ境界（4、z3 以上）", { parts: ["bn-admin-boundaries-daerah-line"] }),
-      idc("mukim", "#64748b", "Mukim 界（39，z4 起）", "Mukim boundary (39, from z4)", "ムキム境界（39、z4 以上）", { parts: ["bn-admin-boundaries-mukim-line", "bn-admin-boundaries-mukim-fill"] }),
-      idc("kampung", "#475569", "Kampung 村界（491，z8 起）", "Kampung boundary (491, from z8)", "カンポン境界（491、z8 以上）", { parts: ["bn-admin-boundaries-kampung-line", "bn-admin-boundaries-kampung-fill"] }),
-      idc("municipal", "#f59e0b", "市政區（4，虛線，z8 起）", "Municipal area (4, dashed, from z8)", "市区（4、破線、z8 以上）", { parts: ["bn-admin-boundaries-municipal-line"] }),
+      idc("country", "#cbd5e1", "國界", "National boundary", "国境", { parts: ["bn-admin-boundaries-country-line"] }),
+      idc("daerah", "#94a3b8", "Daerah 縣界（4）", "Daerah boundary (4)", "ダエラ境界（4）", { parts: ["bn-admin-boundaries-daerah-line"] }),
+      idc("mukim", "#64748b", "Mukim 界（39）", "Mukim boundary (39)", "ムキム境界（39）", { parts: ["bn-admin-boundaries-mukim-line", "bn-admin-boundaries-mukim-fill"] }),
+      idc("kampung", "#475569", "Kampung 村界（491）", "Kampung boundary (491)", "カンポン境界（491）", { parts: ["bn-admin-boundaries-kampung-line", "bn-admin-boundaries-kampung-fill"] }),
+      idc("municipal", "#f59e0b", "市政區（4，虛線）", "Municipal area (4, dashed)", "市区（4、破線）", { parts: ["bn-admin-boundaries-municipal-line"] }),
     ],
     title: { props: ["kampung_name", "mukim_name", "municipal_name", "daerah_name"], fallback: l3("行政區", "Administrative area", "行政区域") },
     fields: [{ prop: "mukim_name", label: l3("Mukim（次級行政區）", "Mukim", "ムキム") }, { prop: "mukim_code", label: l3("Mukim 代碼", "Mukim code", "ムキムコード"), kind: "code" }, { prop: "daerah_name", label: l3("Daerah（縣）", "Daerah (district)", "ダエラ（県）") }, { prop: "daerah_name_zh", label: l3("Daerah 中文名", "Daerah (Chinese)", "ダエラ（中国語）") }, { prop: "island", label: l3("所在島嶼", "Island", "島") }, { prop: "mukim_count", label: l3("所轄 mukim 數", "Mukim count", "ムキム数"), kind: "num" }, { prop: "area_km2", label: l3("面積", "Area", "面積"), kind: "area" }],
@@ -207,11 +207,11 @@ export const BN_DATA_SPECS: readonly BnLayerSpec[] = [
       fill("bn-cadastre-fill", "lots", 12, constGetter("all"), { fillOpacity: 0 }),
     ],
     cats: [
-      idc("all", "#94a3b8", "地籍地塊外框（z12 起）", "Cadastral lot outlines (from z12)", "地籍区画の輪郭（z12 以上）"),
+      idc("all", "#94a3b8", "地籍地塊外框", "Cadastral lot outlines", "地籍区画の輪郭"),
     ],
     title: { props: ["lot_number"], fallback: l3("地籍地塊", "Cadastral lot", "地籍区画") },
     fields: [{ prop: "lot_number", label: l3("地塊編號", "Lot number", "区画番号"), kind: "code" }, { prop: "book_code", label: l3("簿冊代碼（來源）", "Book code (source)", "台帳コード（ソース）"), kind: "code" }, { prop: "district_code", label: l3("區代碼（來源）", "District code (source)", "地区コード（ソース）"), kind: "code" }, ...MK_FIELDS],
-    legendNotes: [l3("測量局 CADAS 地籍地塊 112,938 筆，只畫外框；放大到 z12 後才顯示", "Survey Department CADAS lots: 112,938 polygons, outlines only; shown from z12", "測量局 CADAS 地籍区画 112,938 筆、輪郭のみ。z12 以上で表示"), FETCH_NOTE],
+    legendNotes: [l3("測量局 CADAS 地籍地塊 112,938 筆，只畫外框；放大後才顯示", "Survey Department CADAS lots: 112,938 polygons, outlines only; shown when zoomed in", "測量局 CADAS 地籍区画 112,938 筆、輪郭のみ。拡大すると表示"), FETCH_NOTE],
     popupNotes: LOC_NOTES, sourceOrg: SURVEY, sourceUrl: "https://survey.gov.bn/server/rest/services/G1_GDBD/MapServer/3",
     license: UNSTATED, fetchedAt: BN_FETCHED_AT, opacity: 0.7, loading: loading("地籍", "cadastre", "地籍"),
   },
@@ -229,7 +229,7 @@ export const BN_DATA_SPECS: readonly BnLayerSpec[] = [
     ],
     title: { props: ["elevation_m"], fallback: l3("等高線", "Contour", "等高線") },
     fields: [{ prop: "elevation_m", label: l3("高程", "Elevation", "標高"), kind: "num", unit: "m" }, ...MK_FIELDS],
-    legendNotes: [l3("測量局 100 公尺倍數等高線 32,881 條（沒有 10 公尺線）；放大到 z9 後才顯示", "Survey Department contours at multiples of 100 m: 32,881 lines (no 10 m contours); shown from z9", "測量局の 100 m 刻み等高線 32,881 本（10 m 線はない）。z9 以上で表示"), FETCH_NOTE],
+    legendNotes: [l3("測量局 100 公尺倍數等高線 32,881 條（沒有 10 公尺線）；放大後才顯示", "Survey Department contours at multiples of 100 m: 32,881 lines (no 10 m contours); shown when zoomed in", "測量局の 100 m 刻み等高線 32,881 本（10 m 線はない）。拡大すると表示"), FETCH_NOTE],
     popupNotes: LOC_NOTES, sourceOrg: SURVEY, sourceUrl: "https://survey.gov.bn/server/rest/services/G6_GDBD_BR1/MapServer/31",
     license: UNSTATED, fetchedAt: BN_FETCHED_AT, opacity: 0.75, loading: loading("等高線", "contours", "等高線"),
   },
@@ -244,7 +244,7 @@ export const BN_DATA_SPECS: readonly BnLayerSpec[] = [
     cats: DISTPLAN_CATS,
     title: { props: ["zone_zh", "zone"], fallback: l3("規劃分區", "Planning zone", "計画ゾーン") },
     fields: [{ prop: "zone_zh", label: l3("分區（中文對照）", "Zone (Chinese)", "ゾーン（中国語）") }, ORIG("zone", "分區（來源原文）", "Zone (source)", "ゾーン（原文）"), ORIG("landuse", "來源土地使用原字", "Land use (source)", "土地利用（原文）"), { prop: "plan_id", label: l3("計畫編號", "Plan ID", "計画番号"), kind: "code" }, ...MK_FIELDS],
-    legendNotes: [l3("區域計畫的規劃分區（不是實際使用，也不是地籍邊界）：分區面 3,033 筆含 22 個都市結構面（虛線）；計畫版本無日期；分區拉遠只畫外框，放大後才加淡色填色", "District plan zoning (not actual use and not cadastral boundaries): 3,033 polygons including 22 urban-structure areas (dashed); the plan has no version date; zones show outlines only from z8, with a light fill from z10", "地域計画のゾーニング（実際の利用でも地籍境界でもない）：3,033 面（都市構造面 22 を含む、破線）。計画版の日付なし。ゾーンは z8 以上で輪郭のみ、z10 以上で淡い塗りを追加"), l3("類別為本站歸組：住宅；商業；政府、社區與公用設施；工業；開放與遊憩；農業與養殖；保育與保護；成長與未來市區；其他（礦產、開發區等）。來源 36 種原文分區見 popup", "Classes are grouped here: residential; commercial; government, community and utilities; industrial; open space and recreation; agriculture and aquaculture; conservation and protection; growth and future urban; other (minerals, development areas). The 36 source zones are in the popup", "分類は本サイトの集約：住宅、商業、政府・コミュニティ・公共設備、工業、オープンスペース・レクリエーション、農業・養殖、保全・保護、成長・将来市街地、その他。原文 36 区分はポップアップ"), FETCH_NOTE],
+    legendNotes: [l3("區域計畫的規劃分區（不是實際使用，也不是地籍邊界）：分區面 3,033 筆含 22 個都市結構面（虛線）；計畫版本無日期；分區拉遠只畫外框，放大後才加淡色填色", "District plan zoning (not actual use and not cadastral boundaries): 3,033 polygons including 22 urban-structure areas (dashed); the plan has no version date; zones show outlines when zoomed in, with a light fill when zoomed in further", "地域計画のゾーニング（実際の利用でも地籍境界でもない）：3,033 面（都市構造面 22 を含む、破線）。計画版の日付なし。ゾーンは拡大すると輪郭、さらに拡大すると淡い塗りを追加"), l3("類別為本站歸組：住宅；商業；政府、社區與公用設施；工業；開放與遊憩；農業與養殖；保育與保護；成長與未來市區；其他（礦產、開發區等）。來源 36 種原文分區見 popup", "Classes are grouped here: residential; commercial; government, community and utilities; industrial; open space and recreation; agriculture and aquaculture; conservation and protection; growth and future urban; other (minerals, development areas). The 36 source zones are in the popup", "分類は本サイトの集約：住宅、商業、政府・コミュニティ・公共設備、工業、オープンスペース・レクリエーション、農業・養殖、保全・保護、成長・将来市街地、その他。原文 36 区分はポップアップ"), FETCH_NOTE],
     popupNotes: LOC_NOTES, sourceOrg: SURVEY, sourceUrl: "https://survey.gov.bn/server/rest/services/G10_DISTPLAN/MapServer/79",
     license: UNSTATED, fetchedAt: BN_FETCHED_AT, opacity: 0.5, dashLabel: null, loading: loading("規劃分區", "planning zones", "計画ゾーン"),
   },
@@ -272,11 +272,11 @@ export const BN_DATA_SPECS: readonly BnLayerSpec[] = [
       fill("bn-buildings-fill", "buildings", 11, constGetter("all"), { fillOpacity: 0.6 }),
     ],
     cats: [
-      idc("all", AMBER, "建物外框（z11 起）", "Building footprints (from z11)", "建物の輪郭（z11 以上）"),
+      idc("all", AMBER, "建物外框", "Building footprints", "建物の輪郭"),
     ],
     title: { props: ["f_code"], fallback: l3("建物", "Building", "建物") },
     fields: [FCODE, ...MK_FIELDS],
-    legendNotes: [l3("測量局建物外框 73,329 筆；來源名稱、樓高欄位全空，只留類別碼。放大到 z11 後才顯示", "Survey Department building footprints: 73,329 polygons; name and height fields are empty in the source, only the class code is kept; shown from z11", "測量局の建物輪郭 73,329 面。名称・階高欄は空で分類コードのみ。z11 以上で表示"), NOT_NAMED, FETCH_NOTE],
+    legendNotes: [l3("測量局建物外框 73,329 筆；來源名稱、樓高欄位全空，只留類別碼。放大後才顯示", "Survey Department building footprints: 73,329 polygons; name and height fields are empty in the source, only the class code is kept; shown when zoomed in", "測量局の建物輪郭 73,329 面。名称・階高欄は空で分類コードのみ。拡大すると表示"), NOT_NAMED, FETCH_NOTE],
     popupNotes: LOC_NOTES, sourceOrg: SURVEY, sourceUrl: "https://survey.gov.bn/server/rest/services/G2_GDBD_BR10/MapServer/63",
     license: UNSTATED, fetchedAt: BN_FETCHED_AT, opacity: 0.75, loading: loading("建物", "buildings", "建物"),
   },
@@ -301,12 +301,12 @@ export const BN_DATA_SPECS: readonly BnLayerSpec[] = [
       line("bn-tracks-osm-trails-line", "trails", 8, constGetter("trail"), { lineWidth: { trail: [0.5, 1.2] }, dashed: true }),
     ],
     cats: [
-      idc("track", AMBER, "農路、林道（highway=track）", "Farm and forest tracks (highway=track)", "農道・林道（highway=track）", { parts: ["bn-tracks-osm-tracks-line"] }),
+      idc("track", AMBER, "農路、林道", "Farm and forest tracks", "農道・林道", { parts: ["bn-tracks-osm-tracks-line"] }),
       idc("trail", TEAL, "步道（footway、path，虛線）", "Trails (footway, path; dashed)", "歩道（footway・path、破線）", { parts: ["bn-tracks-osm-trails-line"] }),
     ],
     title: { props: ["name"], fallback: l3("農路或步道", "Track or trail", "農道・歩道") },
     fields: [ORIG("highway"), ORIG("tracktype", "路況等級（原文）", "Track grade (original)", "道路等級（原文）"), ORIG("surface", "路面（原文）", "Surface (original)", "路面（原文）"), ORIG("sac_scale", "難度（原文）", "Difficulty (original)", "難易度（原文）"), ...MK_FIELDS],
-    legendNotes: [l3("OSM 農路／林道 604 段、步道 142 段；路況、路面欄大多空白。放大到 z8 後才顯示", "OSM tracks (604) and trails (142); grade and surface are mostly blank; shown from z8", "OSM の農道・林道 604 本と歩道 142 本。等級・路面はほぼ空欄。z8 以上で表示"), OSM_NOTE, FETCH_NOTE],
+    legendNotes: [l3("OSM 農路／林道 604 段、步道 142 段；路況、路面欄大多空白。放大後才顯示", "OSM tracks (604) and trails (142); grade and surface are mostly blank; shown when zoomed in", "OSM の農道・林道 604 本と歩道 142 本。等級・路面はほぼ空欄。拡大すると表示"), OSM_NOTE, FETCH_NOTE],
     popupNotes: LOC_NOTES, sourceOrg: OSM, sourceUrl: OSM_URL,
     license: ODBL, fetchedAt: BN_FETCHED_AT, dashLabel: null, loading: loading("農路與步道", "tracks and trails", "農道・歩道"),
   },
@@ -470,7 +470,7 @@ export const BN_DATA_SPECS: readonly BnLayerSpec[] = [
     ], otherColor: GREY, otherLabel: l3("類型未填", "Type not recorded", "種別未記入"),
     title: { props: ["name"], fallback: l3("公共建物", "Public building", "公共建物") },
     fields: [ORIG("kind", "建物類型（來源）", "Building type (source)", "建物種別（ソース）"), ORIG("level", "學制（原文）", "Level (original)", "学校段階（原文）"), ORIG("ministry", "主管部會（原文）", "Ministry (original)", "所管省庁（原文）"), KAMPUNG, ...MK_FIELDS],
-    legendNotes: [l3("測量局學校與公共建物外框 1,959 面；放大到 z10 後才顯示", "Survey Department outlines of schools and public buildings: 1,959 polygons; shown from z10", "測量局の学校・公共建物の輪郭 1,959 面。z10 以上で表示"), FETCH_NOTE],
+    legendNotes: [l3("測量局學校與公共建物外框 1,959 面；放大後才顯示", "Survey Department outlines of schools and public buildings: 1,959 polygons; shown when zoomed in", "測量局の学校・公共建物の輪郭 1,959 面。拡大すると表示"), FETCH_NOTE],
     popupNotes: LOC_NOTES, sourceOrg: SURVEY, sourceUrl: "https://survey.gov.bn/server/rest/services/G14_GEOPORTAL/MapServer/122",
     license: UNSTATED, fetchedAt: BN_FETCHED_AT, opacity: 0.75, loading: loading("公共建物", "public buildings", "公共建物"),
   },
@@ -549,7 +549,7 @@ export const BN_DATA_SPECS: readonly BnLayerSpec[] = [
       idc("cafe", TEAL, "咖啡館", "Cafes", "カフェ"),
       idc("fast", ORANGE, "速食、美食廣場", "Fast food and food courts", "ファストフード・フードコート"),
       idc("stay", BLUE, "旅宿（旅館、民宿、青旅、汽車旅館、公寓）", "Accommodation (hotels, guest houses, hostels, motels, apartments)", "宿泊（ホテル・ゲストハウス・ホステル・モーテル・アパート）", { radius: 6 }),
-    ], otherColor: GREY, otherLabel: l3("景點標記（tourism=attraction）", "Attraction tag (tourism=attraction)", "観光スポットのタグ（tourism=attraction）"),
+    ], otherColor: GREY, otherLabel: l3("景點標記", "Attraction tag", "観光スポットのタグ"),
     title: { props: ["name"], fallback: l3("旅宿與餐飲", "Stay or eat", "宿泊・飲食") },
     fields: [KIND, ORIG("cuisine", "料理（原文）", "Cuisine (original)", "料理（原文）"), ...MK_FIELDS],
     legendNotes: [l3("OSM 旅宿與餐飲 1,399 處：餐廳 881、咖啡館 301、速食與美食廣場 139、旅宿 77；OSM 只收有人標註的店家", "OSM stay and eat: 1,399 — restaurants 881, cafes 301, fast food and food courts 139, accommodation 77; OSM holds only mapped venues", "OSM の宿泊・飲食 1,399：レストラン 881・カフェ 301・ファストフード等 139・宿泊 77。OSM はマップ済みの店のみ"), OSM_NOTE, FETCH_NOTE],
@@ -854,7 +854,7 @@ export const BN_DATA_SPECS: readonly BnLayerSpec[] = [
     ],
     title: { props: ["name"], fallback: l3("養殖場", "Aquaculture site", "養殖場") },
     fields: [NAME, { prop: "status", label: l3("狀態（原文）", "Status (original)", "状態（原文）") }, ...MK_FIELDS],
-    legendNotes: [l3("測量局 養殖場 6 面，狀態皆為 Proposed（規劃中）", "Survey Department G3_MSDI aquaculture: 6 polygons, all with status Proposed", "測量局 G3_MSDI の養殖場 6 面、状態はすべて Proposed（計画中）"), FETCH_NOTE],
+    legendNotes: [l3("測量局 養殖場 6 面，狀態皆為 Proposed（規劃中）", "Survey Department (MSDI) aquaculture: 6 polygons, all with status Proposed", "測量局（MSDI）の養殖場 6 面、状態はすべて Proposed（計画中）"), FETCH_NOTE],
     popupNotes: LOC_NOTES, sourceOrg: SURVEY, sourceUrl: "https://survey.gov.bn/server/rest/services/G3_MSDI/MapServer/73",
     license: UNSTATED, fetchedAt: BN_FETCHED_AT, opacity: 0.5, loading: loading("養殖場", "aquaculture sites", "養殖場"),
   },
@@ -990,11 +990,11 @@ export const BN_DATA_SPECS: readonly BnLayerSpec[] = [
     ],
     cats: [
       idc("water", BLUE, "水體（面）", "Water bodies", "水域（面）", { parts: ["bn-hydro-water-fill"] }),
-      idc("stream", CYAN, "河溪（線，z9 起）", "Streams (lines, from z9)", "河川（線、z9 以上）", { parts: ["bn-hydro-streams-line"] }),
+      idc("stream", CYAN, "河溪（線）", "Streams (lines)", "河川（線）", { parts: ["bn-hydro-streams-line"] }),
     ],
     title: { props: ["name"], fallback: l3("水體與河流", "Water body or stream", "水域・河川") },
     fields: [NAME, FCODE, ...MK_FIELDS],
-    legendNotes: [l3("測量局水體 2,525 面與河溪 29,731 條；河溪放大到 z9 後才顯示；來源沒有代碼表，不分類；整片南海（LAUT CHINA SELATAN）大面不畫在圖上", "Survey Department water bodies (2,525 polygons) and streams (29,731 lines); streams are shown from z9; the source has no code table, so no classes are made; the whole-sea polygon (LAUT CHINA SELATAN) is not drawn", "測量局の水域 2,525 面と河川 29,731 本。河川は z9 以上で表示。コード表がなく分類はしない。南シナ海の全域ポリゴンは描画しない"), NOT_NAMED, FETCH_NOTE],
+    legendNotes: [l3("測量局水體 2,525 面與河溪 29,731 條；河溪放大後才顯示；來源沒有代碼表，不分類；整片南海（LAUT CHINA SELATAN）大面不畫在圖上", "Survey Department water bodies (2,525 polygons) and streams (29,731 lines); streams are shown when zoomed in; the source has no code table, so no classes are made; the whole-sea polygon (LAUT CHINA SELATAN) is not drawn", "測量局の水域 2,525 面と河川 29,731 本。河川は拡大すると表示。コード表がなく分類はしない。南シナ海の全域ポリゴンは描画しない"), NOT_NAMED, FETCH_NOTE],
     popupNotes: LOC_NOTES, sourceOrg: SURVEY, sourceUrl: "https://survey.gov.bn/server/rest/services/G2_GDBD_BR10/MapServer/16",
     license: UNSTATED, fetchedAt: BN_FETCHED_AT, opacity: 0.85, loading: loading("水體與河流", "water bodies and streams", "水域・河川"),
   },
