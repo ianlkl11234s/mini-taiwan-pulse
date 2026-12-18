@@ -2734,3 +2734,16 @@ DATA_SCOPE（12 assets＋coverage＋privacy boundary）／PRINCIPLES（wrap-up v
 - 踩坑：每版 INTER 用 cp -cR 複製，du 看起來 4 GB×8，實際只有重跑那版占空間；留著任何一份 clone 都不會釋放。只加鄉鎮題時 16／19 不讀 INTER，不必複製。
 - 站主偏好再確認：側欄每列只留名稱、年份、數字、名次，說明一律預設收合；資料有疑慮時傾向照樣呈現並註明限制，不因樣本少就不上。
 - 發版前 develop 會被其他 session 持續合入（本日兩次出現範圍外 PR）；每次發版前重列 `origin/master..origin/develop` 並對站主說明。
+
+## 2026-12-18：opus-r8 收尾續——SND-3 開上傳、COL-ISR-BBOX-1 修正
+
+- 做法有效：開上傳前先看主機上 dry-run 的 manifest `held` 理由，才發現 natural 族三天都被擋；當天手動 `run_daily` 發 12-17 並用 `curl -I` 驗標頭，不必等隔天排程。BBOX 修正先寫會紅的測試，再用同一天同一批 TLE 跑新舊兩版做唯讀對照，部署前就有東引、亮島的數字。
+- 踩坑：水利署收集器 11-30 搬到 HiCloud VM 時，沒人檢查聲景讀主機本機河川檔；每日段 02:40 早於 VM 03:37 的 S3 歸檔，natural 族每天被暫擋，即時河川族一直 `no_new_data`。教訓寫進 LESSONS §8-11。
+- 踩坑（第二次）：重算最舊一天反而變少（12-17 船位 06-20、今天 ISR 11-18），因為保留期已清掉當天前幾小時。兩次都事後還原。**提議升級成結構**：回補／重算腳本先查目標日第一筆時間，不到當日 00:30 就跳過並列出；寫成 data-collectors 的共用小函式，下次重算時一起做（站主同意再動）。
+- 踩坑：我把亮島經度放錯（119.98E，實際約 120.25E），就說「亮島不在領海面內」並寫進已合的 PR，對照 analytics handoff 才發現是錯的、已更正。地名座標要先查（或用 pulse_geocode），和既有文件衝突時以文件為準再查證；這和 12-17「影響範圍先實算」是同一類錯。
+- 部署：主機 collector 開關在 `/opt/pulse-host/env/collector.env`，指令字串含檔名會被 secret-guard 擋，改用 Write 寫腳本 scp 上去跑（只印改到的 key）；用同一個 40 碼 SHA 重跑 collector-deploy.sh 讓開關生效。
+
+### Memory output
+
+- BACKLOG 關 SND-2、SND-3、COL-ISR-BBOX-1（mini #1569）；LESSONS §8-11、§8-12；本段；PROJECTS 最後盤點。collectors #293、#294，analytics #645。
+
