@@ -1,7 +1,7 @@
 // 汶萊國家包：hosts.tsx（2026-12-18；比照丹麥國家包）。
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
 import type { LayerHookEntry } from "../../layers/layerHookRegistry";
-import { BnAdminBoundariesHost, BnAirportsHost, BnAquacultureHost, BnBanksOsmHost, BnBridgesHost, BnBuildingsHost, BnBusStopsHost, BnCadastreHost, BnCemeteriesOsmHost, BnCivicBuildingsHost, BnContoursHost, BnCoralReefsHost, BnDistplanHost, BnDrainageStructuresHost, BnEarthquakesHost, BnEmissionSourcesHost, BnFireStationsHost, BnFuelOsmHost, BnGbifOccurrencesHost, BnGeologyHost, BnHealthFacilitiesHost, BnHeritageOsmHost, BnHouseAddressHost, BnHubsOsmHost, BnHydroHost, BnLandCoverHost, BnMarineProtectedHost, BnMuseumsOsmHost, BnOffshoreOilHost, BnParkingOsmHost, BnPoliceStationsHost, BnPopulationHost, BnPowerGridHost, BnPowerOsmHost, BnPowerPlantsHost, BnRecyclingOsmHost, BnReligiousSitesHost, BnRoadAccidentsHost, BnRoadFacilitiesHost, BnRoadsHost, BnSchoolBuildingsHost, BnSchoolsHost, BnSewerFacilitiesHost, BnSoilBoringsHost, BnSoilPropertiesHost, BnSolarOsmHost, BnSportsOsmHost, BnStayEatOsmHost, BnTourismOsmHost, BnTracksOsmHost, BnTreesOsmHost, BnWasteOsmHost, BnWaterReservoirsHost, BnWaterVillageFiresHost, BnWaterwayTransportOsmHost } from "./bruneiHosts";
+import { BnAdminBoundariesHost, BnAirportsHost, BnAquacultureHost, BnBanksOsmHost, BnBridgesHost, BnBuildingsHost, BnBusStopsHost, BnCadastreHost, BnCemeteriesOsmHost, BnCivicBuildingsHost, BnContoursHost, BnCoralReefsHost, BnDistplanHost, BnDrainageStructuresHost, BnEarthquakesHost, BnEmissionSourcesHost, BnFireStationsHost, BnFuelOsmHost, BnGbifOccurrencesHost, BnGeologyHost, BnHealthFacilitiesHost, BnHeritageOsmHost, BnHubsOsmHost, BnHydroHost, BnLandCoverHost, BnMarineProtectedHost, BnMuseumsOsmHost, BnOffshoreOilHost, BnParkingOsmHost, BnPoliceStationsHost, BnPopulationHost, BnPowerGridHost, BnPowerOsmHost, BnPowerPlantsHost, BnRecyclingOsmHost, BnReligiousSitesHost, BnRoadAccidentsHost, BnRoadFacilitiesHost, BnRoadsHost, BnSchoolBuildingsHost, BnSchoolsHost, BnSewerFacilitiesHost, BnSoilBoringsHost, BnSoilPropertiesHost, BnSolarOsmHost, BnSportsOsmHost, BnStayEatOsmHost, BnTourismOsmHost, BnTracksOsmHost, BnTreesOsmHost, BnWasteOsmHost, BnWaterReservoirsHost, BnWaterVillageFiresHost, BnWaterwayTransportOsmHost } from "./bruneiHosts";
 
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("BN", n)。 */
 export const BN_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry[]>> = {
@@ -14,7 +14,6 @@ export const BN_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry
   { id: "useBnDistplanLayer", keys: ["bnDistplan"], Host: BnDistplanHost },
   { id: "useBnLandCoverLayer", keys: ["bnLandCover"], Host: BnLandCoverHost },
   { id: "useBnBuildingsLayer", keys: ["bnBuildings"], Host: BnBuildingsHost },
-  { id: "useBnHouseAddressLayer", keys: ["bnHouseAddress"], Host: BnHouseAddressHost },
   { id: "useBnRoadsLayer", keys: ["bnRoads"], Host: BnRoadsHost },
   { id: "useBnTracksOsmLayer", keys: ["bnTracksOsm"], Host: BnTracksOsmHost },
   { id: "useBnBusStopsLayer", keys: ["bnBusStops"], Host: BnBusStopsHost },

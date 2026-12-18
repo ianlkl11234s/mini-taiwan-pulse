@@ -7459,13 +7459,6 @@
    "s3_key": "deploy-assets/world/bn_heritage_osm.pmtiles"
   },
   {
-   "path": "public/world/bn_house_address.pmtiles",
-   "bytes": 710486,
-   "sha256": "a08152b97ced469d8b26b08d93fef2b94cbefe73a61d5cf1bdc6faeade6d32ff",
-   "delivery": "r2",
-   "s3_key": "deploy-assets/world/bn_house_address.pmtiles"
-  },
-  {
    "path": "public/world/bn_hubs_osm.pmtiles",
    "bytes": 14462,
    "sha256": "2f1401a41934a2a1a3bb13f59f2ce2754e39f7ec90de2ac2e011412a318454b3",

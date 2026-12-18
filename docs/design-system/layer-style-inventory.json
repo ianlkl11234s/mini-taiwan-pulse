@@ -18,13 +18,13 @@
   ]
  },
  "summary": {
-  "layerKeys": 2965,
+  "layerKeys": 2964,
   "overlayConfigs": 611,
   "runtimeSublayers": 1202,
   "byResolution": {
    "runtime": 501,
    "static-scan": 354,
-   "unresolved": 1138,
+   "unresolved": 1137,
    "shared-renderer": 972
   },
   "byGeometry": {
@@ -39,13 +39,13 @@
    "point/label": 8
   },
   "unresolvedReasons": {
-   "無 hook／factory（App 掛載或尚無實作）": 1104,
+   "無 hook／factory（App 掛載或尚無實作）": 1103,
    "有渲染檔但無 paint 字面值": 23,
    "Three.js／WebGL CustomLayer": 11
   },
-  "legendEntries": 2715,
+  "legendEntries": 2714,
   "legendTypes": {
-   "square-swatch": 377,
+   "square-swatch": 376,
    "svg-icon": 181,
    "dot-swatch": 794,
    "gradient+dot-swatch": 94,
@@ -79,7 +79,7 @@
    "gradient+size+dot-swatch+square-swatch+line-swatch": 1
   },
   "legendResolution": {
-   "ssr": 1698,
+   "ssr": 1697,
    "static": 1017
   },
   "legendsWithIssues": 171,
@@ -802,7 +802,6 @@
   {"id":"bnGeology","members":["bnGeology"],"components":["BnDataLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"square-swatch","features":{"dot":0,"square":3,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["12x10"],"swatchColorCount":3,"paintComparable":false},
   {"id":"bnHealthFacilities","members":["bnHealthFacilities"],"components":["BnDataLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":3,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":3,"paintComparable":false},
   {"id":"bnHeritageOsm","members":["bnHeritageOsm"],"components":["BnDataLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":4,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":4,"paintComparable":false},
-  {"id":"bnHouseAddress","members":["bnHouseAddress"],"components":["BnDataLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"square-swatch","features":{"dot":0,"square":1,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["12x10"],"swatchColorCount":1,"paintComparable":false},
   {"id":"bnHubsOsm","members":["bnHubsOsm"],"components":["BnDataLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":4,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":4,"paintComparable":false},
   {"id":"bnHydro","members":["bnHydro"],"components":["BnDataLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"square-swatch+svg-icon","features":{"dot":0,"square":1,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":1,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["12x10"],"swatchColorCount":2,"paintComparable":false},
   {"id":"bnLandCover","members":["bnLandCover"],"components":["BnDataLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"square-swatch","features":{"dot":0,"square":5,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["12x10"],"swatchColorCount":5,"paintComparable":false},
@@ -3537,7 +3536,6 @@
   "bnGeology": {"label":"地質地層 Geological Formations","theme":"災害","dataClass":"D","color":"#a16207","legend":"bnGeology","legendType":"square-swatch","popup":"bnGeology","params":{"opacity":{"name":"bnGeologyOpacity","default":0.5,"min":0.1,"max":1},"controls":2},"hooks":["useBnGeologyLayer"],"siblings":[],"resolution":"unresolved","unresolvedReason":"hook 名無對應 export（Host 直接呼叫 factory），且 src/map 無引用本 key 的檔","evidence":[],"geometry":[],"render":["unknown"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "bnHealthFacilities": {"label":"診所與醫院 Clinics & Hospitals","theme":"醫療","dataClass":"D","color":"#d749c7","legend":"bnHealthFacilities","legendType":"dot-swatch","popup":"bnHealthFacilities","params":{"opacity":{"name":"bnHealthFacilitiesOpacity","default":0.85,"min":0.1,"max":1},"size":{"name":"bnHealthFacilitiesScale","default":1,"min":0.3,"max":3},"controls":3},"hooks":["useBnHealthFacilitiesLayer"],"siblings":[],"resolution":"unresolved","unresolvedReason":"hook 名無對應 export（Host 直接呼叫 factory），且 src/map 無引用本 key 的檔","evidence":[],"geometry":[],"render":["unknown"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "bnHeritageOsm": {"label":"歷史與文化地點（OSM） Heritage Places (OSM)","theme":"文化","dataClass":"D","color":"#ffa41b","legend":"bnHeritageOsm","legendType":"dot-swatch","popup":"bnHeritageOsm","params":{"opacity":{"name":"bnHeritageOsmOpacity","default":0.85,"min":0.1,"max":1},"size":{"name":"bnHeritageOsmScale","default":1,"min":0.3,"max":3},"controls":3},"hooks":["useBnHeritageOsmLayer"],"siblings":[],"resolution":"unresolved","unresolvedReason":"hook 名無對應 export（Host 直接呼叫 factory），且 src/map 無引用本 key 的檔","evidence":[],"geometry":[],"render":["unknown"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
-  "bnHouseAddress": {"label":"門牌地址面 Address Polygons","theme":"人口社經","dataClass":"D","color":"#d749c7","legend":"bnHouseAddress","legendType":"square-swatch","popup":"bnHouseAddress","params":{"opacity":{"name":"bnHouseAddressOpacity","default":0.75,"min":0.1,"max":1},"controls":2},"hooks":["useBnHouseAddressLayer"],"siblings":[],"resolution":"unresolved","unresolvedReason":"hook 名無對應 export（Host 直接呼叫 factory），且 src/map 無引用本 key 的檔","evidence":[],"geometry":[],"render":["unknown"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "bnHubsOsm": {"label":"渡輪碼頭、燈塔與港區（OSM） Ferry Terminals, Lighthouses & Ports (OSM)","theme":"交通","dataClass":"D","color":"#2d82ff","legend":"bnHubsOsm","legendType":"dot-swatch","popup":"bnHubsOsm","params":{"opacity":{"name":"bnHubsOsmOpacity","default":0.85,"min":0.1,"max":1},"size":{"name":"bnHubsOsmScale","default":1,"min":0.3,"max":3},"controls":3},"hooks":["useBnHubsOsmLayer"],"siblings":[],"resolution":"unresolved","unresolvedReason":"hook 名無對應 export（Host 直接呼叫 factory），且 src/map 無引用本 key 的檔","evidence":[],"geometry":[],"render":["unknown"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "bnHydro": {"label":"水體與河流 Water Bodies & Streams","theme":"水資源","dataClass":"D","color":"#2d82ff","legend":"bnHydro","legendType":"square-swatch+svg-icon","popup":"bnHydro","params":{"opacity":{"name":"bnHydroOpacity","default":0.85,"min":0.1,"max":1},"controls":2},"hooks":["useBnHydroLayer"],"siblings":[],"resolution":"unresolved","unresolvedReason":"hook 名無對應 export（Host 直接呼叫 factory），且 src/map 無引用本 key 的檔","evidence":[],"geometry":[],"render":["unknown"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "bnLandCover": {"label":"土地覆蓋占比（WorldCover） Land Cover Share (WorldCover)","theme":"人口社經","dataClass":"D","color":"#0c9743","legend":"bnLandCover","legendType":"square-swatch","popup":"bnLandCover","params":{"opacity":{"name":"bnLandCoverOpacity","default":0.7,"min":0.1,"max":1},"controls":2},"hooks":["useBnLandCoverLayer"],"siblings":[],"resolution":"unresolved","unresolvedReason":"hook 名無對應 export（Host 直接呼叫 factory），且 src/map 無引用本 key 的檔","evidence":[],"geometry":[],"render":["unknown"],"ironRules":{"opacity":true,"legend":true,"popup":true}},

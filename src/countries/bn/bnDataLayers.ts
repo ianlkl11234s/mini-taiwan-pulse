@@ -281,20 +281,6 @@ export const BN_DATA_SPECS: readonly BnLayerSpec[] = [
     license: UNSTATED, fetchedAt: BN_FETCHED_AT, opacity: 0.75, loading: loading("建物", "buildings", "建物"),
   },
   {
-    key: "bnHouseAddress", file: "bn_house_address.pmtiles", sourceId: "bn-house-address", srcMinzoom: 4, srcMaxzoom: 14, color: "#d749c7", count: 9_298,
-    parts: [
-      fill("bn-house-address-fill", "addresses", 13, constGetter("all"), { fillOpacity: 0.5 }),
-    ],
-    cats: [
-      idc("all", MAGENTA, "門牌地址面（z13 起）", "Address polygons (from z13)", "住所ポリゴン（z13 以上）"),
-    ],
-    title: { props: ["street"], fallback: l3("門牌地址面", "Address polygon", "住所ポリゴン") },
-    fields: [{ prop: "street", label: l3("街道", "Street", "通り") }, KAMPUNG, { prop: "postcode", label: l3("郵遞區號", "Postcode", "郵便番号"), kind: "code" }, ...MK_FIELDS],
-    legendNotes: [l3("測量局門牌地址面 9,298 筆；屋主姓名與完整門牌號不輸出，只留街道、kampung、郵遞區號。放大到 z13 後才顯示", "Survey Department address polygons: 9,298; owner names and full house numbers are removed, only street, kampung and postcode remain; shown from z13", "測量局の住所ポリゴン 9,298 面。所有者名・番地は除外し、通り・カンポン・郵便番号のみ。z13 以上で表示"), FETCH_NOTE],
-    popupNotes: LOC_NOTES, sourceOrg: SURVEY, sourceUrl: "https://survey.gov.bn/server/rest/services/G14_GEOPORTAL/MapServer/105",
-    license: UNSTATED, fetchedAt: BN_FETCHED_AT, opacity: 0.75, loading: loading("門牌地址", "addresses", "住所"),
-  },
-  {
     key: "bnRoads", file: "bn_roads.pmtiles", sourceId: "bn-roads", srcMinzoom: 4, srcMaxzoom: 14, color: "#ef4614", count: 34_189,
     parts: [
       line("bn-roads-line", "roads", 4, constGetter("all"), { lineWidth: { all: [0.25, 1.4] }, lowZoomLine: { zoom: 9, width: 0.3, opacity: 0.45 } }),

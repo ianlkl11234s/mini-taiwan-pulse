@@ -1,5 +1,5 @@
 {
-  "count": 55,
+  "count": 54,
   "gisLayers": {
     "bnAdminBoundaries": {
       "layers": [
@@ -145,12 +145,6 @@
         "bn-heritage-osm-circle"
       ],
       "type": "bnHeritageOsm"
-    },
-    "bnHouseAddress": {
-      "layers": [
-        "bn-house-address-fill"
-      ],
-      "type": "bnHouseAddress"
     },
     "bnHubsOsm": {
       "layers": [
@@ -1289,30 +1283,6 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
-      }
-    ],
-    "bnHouseAddress": [
-      {
-        "label": "類別",
-        "options": [
-          {
-            "label": "門牌地址面（z13 起）",
-            "value": "all"
-          }
-        ],
-        "type": "multiSelect",
-        "value": [
-          "all"
-        ]
-      },
-      {
-        "label": "透明度 0.75",
-        "max": 1,
-        "min": 0.1,
-        "name": "透明度",
-        "step": 0.05,
-        "value": 0.75,
-        "valueText": "0.75"
       }
     ],
     "bnHubsOsm": [

@@ -5,7 +5,7 @@ import type { GisLayerEntry } from "../../map/gisClickRegistry";
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("BN", n)。 */
 export const BN_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry[]>> = {
   1: [
-  // 汶萊（2026-12-18，55 層）：點、線在前，點面混合其次，純面再後，人口、行政界最後
+  // 汶萊（2026-12-18，54 層）：點、線在前，點面混合其次，純面再後，人口、行政界最後
   { layers: ["bn-contours-line"], type: "bnContours" },
   { layers: ["bn-roads-line"], type: "bnRoads" },
   { layers: ["bn-tracks-osm-tracks-line", "bn-tracks-osm-trails-line"], type: "bnTracksOsm" },
@@ -51,7 +51,6 @@ export const BN_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   { layers: ["bn-hydro-water-fill", "bn-hydro-streams-line"], type: "bnHydro" },
   { layers: ["bn-land-cover-fill"], type: "bnLandCover" },
   { layers: ["bn-buildings-fill"], type: "bnBuildings" },
-  { layers: ["bn-house-address-fill"], type: "bnHouseAddress" },
   { layers: ["bn-road-accidents-fill"], type: "bnRoadAccidents" },
   { layers: ["bn-school-buildings-fill"], type: "bnSchoolBuildings" },
   { layers: ["bn-geology-belait-fill", "bn-geology-setap-fill", "bn-geology-seria-fill"], type: "bnGeology" },

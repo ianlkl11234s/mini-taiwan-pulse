@@ -22,7 +22,6 @@ export type BnPopupType =
   | "bnGeology"
   | "bnHealthFacilities"
   | "bnHeritageOsm"
-  | "bnHouseAddress"
   | "bnHubsOsm"
   | "bnHydro"
   | "bnLandCover"

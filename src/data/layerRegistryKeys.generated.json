@@ -863,13 +863,6 @@
   ]
  },
  {
-  "key": "bnHouseAddress",
-  "country": "BN",
-  "datasets": [
-   "bn_house_address"
-  ]
- },
- {
   "key": "bnHubsOsm",
   "country": "BN",
   "datasets": [

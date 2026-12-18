@@ -26,7 +26,6 @@ export const BnContoursHost = makeBnDataHost("bnContours");
 export const BnDistplanHost = makeBnDataHost("bnDistplan");
 export const BnLandCoverHost = makeBnDataHost("bnLandCover");
 export const BnBuildingsHost = makeBnDataHost("bnBuildings");
-export const BnHouseAddressHost = makeBnDataHost("bnHouseAddress");
 export const BnRoadsHost = makeBnDataHost("bnRoads");
 export const BnTracksOsmHost = makeBnDataHost("bnTracksOsm");
 export const BnBusStopsHost = makeBnDataHost("bnBusStops");

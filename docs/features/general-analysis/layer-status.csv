@@ -2825,7 +2825,6 @@ bnGbifOccurrences,物種出現紀錄（GBIF） Species Occurrences (GBIF),BN,汶
 bnGeology,地質地層 Geological Formations,BN,汶萊,災害,custom,verified,bn_geology,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,汶萊測量局（JKR）地質圖三個地層：Belait 209 面、Setap 55 面、Seria 50 面；只有這三層，其餘地層不在來源內，空白處不代表沒有地層
 bnHealthFacilities,診所與醫院 Clinics & Hospitals,BN,汶萊,醫療,custom,verified,bn_health_facilities,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,汶萊測量局 POI 醫院 4 所、公立診所 34、私立診所 30（共 68）
 bnHeritageOsm,歷史與文化地點（OSM） Heritage Places (OSM),BN,汶萊,文化,custom,verified,bn_heritage_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,汶萊OSM 歷史與文化地點 45 處：紀念碑 16、藝術品 13、城堡 5、陵墓 5、其他 6
-bnHouseAddress,門牌地址面 Address Polygons,BN,汶萊,人口社經,custom,verified,bn_house_address,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"汶萊測量局門牌地址面 9,298 筆；屋主姓名與完整門牌號不輸出，只留街道、kampung、郵遞區號。放大到 z13 後才顯示"
 bnHubsOsm,"渡輪碼頭、燈塔與港區（OSM） Ferry Terminals, Lighthouses & Ports (OSM)",BN,汶萊,交通,custom,verified,bn_hubs_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,汶萊OSM 補缺：渡輪碼頭 4、飛行場 4、燈塔 3、碼頭與港區 4；與官方機場層重疊者各有出處，不合併
 bnHydro,水體與河流 Water Bodies & Streams,BN,汶萊,水資源,custom,verified,bn_hydro,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"汶萊測量局水體 2,525 面與河溪 29,731 條；河溪放大到 z9 後才顯示；來源沒有代碼表，不分類；整片南海（LAUT CHINA SELATAN）大面不畫在圖上"
 bnLandCover,土地覆蓋占比（WorldCover） Land Cover Share (WorldCover),BN,汶萊,人口社經,custom,verified,bn_land_cover,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,汶萊ESA WorldCover 2021（10 m）依 mukim 統計各類占比；圖面著色為「樹木覆蓋占比」，其他類別占比見 popup

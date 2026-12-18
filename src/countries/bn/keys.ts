@@ -7,7 +7,6 @@ export const BN_DATA_KEYS = [
   "bnDistplan",
   "bnLandCover",
   "bnBuildings",
-  "bnHouseAddress",
   "bnRoads",
   "bnTracksOsm",
   "bnBusStops",

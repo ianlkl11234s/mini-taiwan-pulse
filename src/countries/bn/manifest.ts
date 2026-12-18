@@ -4,9 +4,9 @@ import type { BnDataKey } from "./keys";
 import type { LayerManifestEntry } from "../../data/layerManifest";
 import { layerName } from "../../data/layerManifest";
 import { BN_DATA_SPECS, phText } from "./bnDataLayers";
-import { Activity, Anchor, Banknote, BookOpen, Bug, Building, Building2, Bus, Cable, Camera, Church, Container, Droplet, Droplets, Dumbbell, Factory, Fish, Flame, Flower, Footprints, Fuel, Grid3x3, Home, Hospital, Landmark, Layers, LayoutGrid, Map, Mountain, ParkingSquare, Pickaxe, Pipette, Plane, Recycle, Route, School, Shell, Shield, ShieldCheck, Ship, Siren, Sprout, Sun, TrafficCone, Trash2, TreePine, TriangleAlert, Users, Utensils, Waypoints, Wind, Zap, type LucideIcon } from "lucide-react";
+import { Activity, Anchor, Banknote, BookOpen, Bug, Building, Building2, Bus, Cable, Camera, Church, Container, Droplet, Droplets, Dumbbell, Factory, Fish, Flame, Flower, Footprints, Fuel, Grid3x3, Hospital, Landmark, Layers, LayoutGrid, Map, Mountain, ParkingSquare, Pickaxe, Pipette, Plane, Recycle, Route, School, Shell, Shield, ShieldCheck, Ship, Siren, Sprout, Sun, TrafficCone, Trash2, TreePine, TriangleAlert, Users, Utensils, Waypoints, Wind, Zap, type LucideIcon } from "lucide-react";
 
-/** 汶萊第 0–10 波 55 層（2026-12-18）：規格在 bnDataLayers.ts，本表只放側欄分類、名稱、關鍵字；說明取規格圖例第一句。範圍：汶萊本土與 Temburong，4 daerah、39 mukim。 */
+/** 汶萊第 0–10 波 54 層（2026-12-18）：規格在 bnDataLayers.ts，本表只放側欄分類、名稱、關鍵字；說明取規格圖例第一句。範圍：汶萊本土與 Temburong，4 daerah、39 mukim。 */
 const BN_DATA_ENTRY_META: Record<BnDataKey, { theme: string; group: string; zh: string; alt: string; icon: LucideIcon; topics: string[] }> = {
   bnAdminBoundaries: { theme: "底圖", group: "行政邊界", zh: "行政區界", alt: "Administrative Boundaries", icon: Map, topics: ["汶萊", "行政區", "邊界", "daerah", "mukim", "kampung"] },
   bnPopulation: { theme: "人口社經", group: "人口分布", zh: "人口密度", alt: "Population Density", icon: Users, topics: ["汶萊", "人口", "人口密度", "GHSL"] },
@@ -15,7 +15,6 @@ const BN_DATA_ENTRY_META: Record<BnDataKey, { theme: string; group: string; zh: 
   bnDistplan: { theme: "人口社經", group: "土地利用", zh: "規劃分區", alt: "Planning Zones", icon: LayoutGrid, topics: ["汶萊", "規劃分區", "分區", "DISTPLAN", "都市結構"] },
   bnLandCover: { theme: "人口社經", group: "土地利用", zh: "土地覆蓋占比（WorldCover）", alt: "Land Cover Share (WorldCover)", icon: Layers, topics: ["汶萊", "土地覆蓋", "樹木", "WorldCover"] },
   bnBuildings: { theme: "人口社經", group: "建物", zh: "建物外框", alt: "Building Footprints", icon: Building2, topics: ["汶萊", "建物", "建築"] },
-  bnHouseAddress: { theme: "人口社經", group: "建物", zh: "門牌地址面", alt: "Address Polygons", icon: Home, topics: ["汶萊", "門牌", "地址", "郵遞區號"] },
   bnRoads: { theme: "交通", group: "公路", zh: "道路中心線", alt: "Road Centrelines", icon: Route, topics: ["汶萊", "公路", "道路", "測量局"] },
   bnTracksOsm: { theme: "交通", group: "公路", zh: "農路、林道與步道（OSM）", alt: "Tracks & Trails (OSM)", icon: Footprints, topics: ["汶萊", "農路", "林道", "步道", "OSM"] },
   bnBusStops: { theme: "交通", group: "公車", zh: "公車站", alt: "Bus Stops", icon: Bus, topics: ["汶萊", "公車", "公車站"] },

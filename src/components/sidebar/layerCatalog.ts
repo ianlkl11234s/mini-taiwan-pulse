@@ -5290,7 +5290,7 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "人口分布", layers: [fromManifest("bnPopulation")] },
       { title: "土地利用", layers: [fromManifest("bnDistplan"), fromManifest("bnLandCover")] },
-      { title: "建物", layers: [fromManifest("bnBuildings"), fromManifest("bnHouseAddress")] },
+      { title: "建物", layers: [fromManifest("bnBuildings")] },
       { title: "銀行", layers: [fromManifest("bnBanksOsm")] },
     ],
   },
