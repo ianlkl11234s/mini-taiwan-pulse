@@ -1,0 +1,4144 @@
+{
+  "count": 85,
+  "gisLayers": {
+    "myAdminBoundaries": {
+      "layers": [
+        "my-admin-boundaries-country-line",
+        "my-admin-boundaries-state-line",
+        "my-admin-boundaries-district-line",
+        "my-admin-boundaries-mukim-line",
+        "my-admin-boundaries-district-hit-fill"
+      ],
+      "type": "myAdminBoundaries"
+    },
+    "myAirports": {
+      "layers": [
+        "my-airports-airports-circle"
+      ],
+      "type": "myAirports"
+    },
+    "myAnimalOsm": {
+      "layers": [
+        "my-animal-osm-animal-circle"
+      ],
+      "type": "myAnimalOsm"
+    },
+    "myAquacultureOsm": {
+      "layers": [
+        "my-aquaculture-osm-areas-fill"
+      ],
+      "type": "myAquacultureOsm"
+    },
+    "myBorderOsm": {
+      "layers": [
+        "my-border-osm-border-circle"
+      ],
+      "type": "myBorderOsm"
+    },
+    "myBridgesOsm": {
+      "layers": [
+        "my-bridges-osm-spans-line",
+        "my-bridges-osm-structures-circle"
+      ],
+      "type": "myBridgesOsm"
+    },
+    "myCampusesOsm": {
+      "layers": [
+        "my-campuses-osm-campuses-fill"
+      ],
+      "type": "myCampusesOsm"
+    },
+    "myCemeteriesOsm": {
+      "layers": [
+        "my-cemeteries-osm-areas-fill",
+        "my-cemeteries-osm-points-circle"
+      ],
+      "type": "myCemeteriesOsm"
+    },
+    "myChildcareOsm": {
+      "layers": [
+        "my-childcare-osm-childcare-circle"
+      ],
+      "type": "myChildcareOsm"
+    },
+    "myCoastalStructuresOsm": {
+      "layers": [
+        "my-coastal-structures-osm-structures-line"
+      ],
+      "type": "myCoastalStructuresOsm"
+    },
+    "myCommTowersOsm": {
+      "layers": [
+        "my-comm-towers-osm-towers-circle"
+      ],
+      "type": "myCommTowersOsm"
+    },
+    "myConstituenciesDun": {
+      "layers": [
+        "my-constituencies-dun-dun-line",
+        "my-constituencies-dun-dun-hit-fill"
+      ],
+      "type": "myConstituenciesDun"
+    },
+    "myConstituenciesParlimen": {
+      "layers": [
+        "my-constituencies-parlimen-parlimen-line",
+        "my-constituencies-parlimen-parlimen-hit-fill"
+      ],
+      "type": "myConstituenciesParlimen"
+    },
+    "myCultureOsm": {
+      "layers": [
+        "my-culture-osm-culture-circle"
+      ],
+      "type": "myCultureOsm"
+    },
+    "myCyclewaysOsm": {
+      "layers": [
+        "my-cycleways-osm-cycleways-line"
+      ],
+      "type": "myCyclewaysOsm"
+    },
+    "myDistrictAmenities": {
+      "layers": [
+        "my-district-amenities-district-fill"
+      ],
+      "type": "myDistrictAmenities"
+    },
+    "myDistrictCrime": {
+      "layers": [
+        "my-district-crime-district-fill"
+      ],
+      "type": "myDistrictCrime"
+    },
+    "myDistrictCrops": {
+      "layers": [
+        "my-district-crops-district-fill"
+      ],
+      "type": "myDistrictCrops"
+    },
+    "myDistrictSocioeconomics": {
+      "layers": [
+        "my-district-socioeconomics-district-fill"
+      ],
+      "type": "myDistrictSocioeconomics"
+    },
+    "myEarthquakesUsgs": {
+      "layers": [
+        "my-earthquakes-usgs-quakes-circle"
+      ],
+      "type": "myEarthquakesUsgs"
+    },
+    "myEducationOsm": {
+      "layers": [
+        "my-education-osm-schools-circle"
+      ],
+      "type": "myEducationOsm"
+    },
+    "myEmissionSourcesCt": {
+      "layers": [
+        "my-emission-sources-ct-sources-circle"
+      ],
+      "type": "myEmissionSourcesCt"
+    },
+    "myEvChargingOsm": {
+      "layers": [
+        "my-ev-charging-osm-charging-circle"
+      ],
+      "type": "myEvChargingOsm"
+    },
+    "myFactoriesOsm": {
+      "layers": [
+        "my-factories-osm-works-circle"
+      ],
+      "type": "myFactoriesOsm"
+    },
+    "myFarmlandOsm": {
+      "layers": [
+        "my-farmland-osm-farmland-fill"
+      ],
+      "type": "myFarmlandOsm"
+    },
+    "myFerryOsm": {
+      "layers": [
+        "my-ferry-osm-routes-line",
+        "my-ferry-osm-terminals-circle"
+      ],
+      "type": "myFerryOsm"
+    },
+    "myFinanceOsm": {
+      "layers": [
+        "my-finance-osm-finance-circle"
+      ],
+      "type": "myFinanceOsm"
+    },
+    "myFireOsm": {
+      "layers": [
+        "my-fire-osm-fire-circle"
+      ],
+      "type": "myFireOsm"
+    },
+    "myFloodsSelangor": {
+      "layers": [
+        "my-floods-selangor-flood-points-circle"
+      ],
+      "type": "myFloodsSelangor"
+    },
+    "myForestLandOsm": {
+      "layers": [
+        "my-forest-land-osm-forest-fill"
+      ],
+      "type": "myForestLandOsm"
+    },
+    "myForestPointsOsm": {
+      "layers": [
+        "my-forest-points-osm-points-circle"
+      ],
+      "type": "myForestPointsOsm"
+    },
+    "myFuelOsm": {
+      "layers": [
+        "my-fuel-osm-fuel-circle"
+      ],
+      "type": "myFuelOsm"
+    },
+    "myFuneralOsm": {
+      "layers": [
+        "my-funeral-osm-funeral-circle"
+      ],
+      "type": "myFuneralOsm"
+    },
+    "myHalalOsm": {
+      "layers": [
+        "my-halal-osm-halal-circle"
+      ],
+      "type": "myHalalOsm"
+    },
+    "myHealthOsm": {
+      "layers": [
+        "my-health-osm-health-circle"
+      ],
+      "type": "myHealthOsm"
+    },
+    "myHeritageOsm": {
+      "layers": [
+        "my-heritage-osm-heritage-circle"
+      ],
+      "type": "myHeritageOsm"
+    },
+    "myHubsOsm": {
+      "layers": [
+        "my-hubs-osm-hubs-circle"
+      ],
+      "type": "myHubsOsm"
+    },
+    "myIndustrialLandOsm": {
+      "layers": [
+        "my-industrial-land-osm-industrial-fill"
+      ],
+      "type": "myIndustrialLandOsm"
+    },
+    "myJusticeOsm": {
+      "layers": [
+        "my-justice-osm-justice-circle"
+      ],
+      "type": "myJusticeOsm"
+    },
+    "myLivestockOsm": {
+      "layers": [
+        "my-livestock-osm-farmyards-yard-fill",
+        "my-livestock-osm-buildings-fill"
+      ],
+      "type": "myLivestockOsm"
+    },
+    "myMangrovesGmw": {
+      "layers": [
+        "my-mangroves-gmw-mangrove-fill"
+      ],
+      "type": "myMangrovesGmw"
+    },
+    "myMarineProtectedWdpca": {
+      "layers": [
+        "my-marine-protected-wdpca-main-fill",
+        "my-marine-protected-wdpca-main-edge-line"
+      ],
+      "type": "myMarineProtectedWdpca"
+    },
+    "myMiningMaus": {
+      "layers": [
+        "my-mining-maus-mining-fill"
+      ],
+      "type": "myMiningMaus"
+    },
+    "myOilGasOsm": {
+      "layers": [
+        "my-oil-gas-osm-pipelines-line",
+        "my-oil-gas-osm-tanks-circle",
+        "my-oil-gas-osm-wells-industrial-circle"
+      ],
+      "type": "myOilGasOsm"
+    },
+    "myParkingOsm": {
+      "layers": [
+        "my-parking-osm-parking-circle"
+      ],
+      "type": "myParkingOsm"
+    },
+    "myParksOsm": {
+      "layers": [
+        "my-parks-osm-areas-fill",
+        "my-parks-osm-points-circle"
+      ],
+      "type": "myParksOsm"
+    },
+    "myPlacesGeonames": {
+      "layers": [
+        "my-places-geonames-places-circle"
+      ],
+      "type": "myPlacesGeonames"
+    },
+    "myPlacesOsm": {
+      "layers": [
+        "my-places-osm-places-circle"
+      ],
+      "type": "myPlacesOsm"
+    },
+    "myPlantsWri": {
+      "layers": [
+        "my-plants-wri-plants-circle"
+      ],
+      "type": "myPlantsWri"
+    },
+    "myPoliceOsm": {
+      "layers": [
+        "my-police-osm-police-circle"
+      ],
+      "type": "myPoliceOsm"
+    },
+    "myPopulation": {
+      "layers": [
+        "my-population-district-fill"
+      ],
+      "type": "myPopulation"
+    },
+    "myPopulationGhs": {
+      "layers": [
+        "my-population-ghs-h3-res7-fill",
+        "my-population-ghs-h3-res8-res8-fill"
+      ],
+      "type": "myPopulationGhs"
+    },
+    "myPortsPortwatch": {
+      "layers": [
+        "my-ports-portwatch-ports-circle"
+      ],
+      "type": "myPortsPortwatch"
+    },
+    "myPowerOsm": {
+      "layers": [
+        "my-power-osm-lines-line",
+        "my-power-osm-plants-circle",
+        "my-power-osm-substations-circle",
+        "my-power-osm-towers-circle"
+      ],
+      "type": "myPowerOsm"
+    },
+    "myProtectedAreasOsm": {
+      "layers": [
+        "my-protected-areas-osm-areas-fill"
+      ],
+      "type": "myProtectedAreasOsm"
+    },
+    "myPublicFacilitiesOsm": {
+      "layers": [
+        "my-public-facilities-osm-facilities-circle"
+      ],
+      "type": "myPublicFacilitiesOsm"
+    },
+    "myQuarriesOsm": {
+      "layers": [
+        "my-quarries-osm-areas-fill",
+        "my-quarries-osm-points-circle"
+      ],
+      "type": "myQuarriesOsm"
+    },
+    "myRailOsm": {
+      "layers": [
+        "my-rail-osm-rail-line"
+      ],
+      "type": "myRailOsm"
+    },
+    "myRailShapesGtfs": {
+      "layers": [
+        "my-rail-shapes-gtfs-shapes-line"
+      ],
+      "type": "myRailShapesGtfs"
+    },
+    "myRenewablesOsm": {
+      "layers": [
+        "my-renewables-osm-generators-circle"
+      ],
+      "type": "myRenewablesOsm"
+    },
+    "myReservoirsOsm": {
+      "layers": [
+        "my-reservoirs-osm-reservoirs-fill",
+        "my-reservoirs-osm-dams-circle"
+      ],
+      "type": "myReservoirsOsm"
+    },
+    "myRoadFacilitiesOsm": {
+      "layers": [
+        "my-road-facilities-osm-facilities-circle"
+      ],
+      "type": "myRoadFacilitiesOsm"
+    },
+    "myRoadsOsm": {
+      "layers": [
+        "my-roads-osm-roads-line"
+      ],
+      "type": "myRoadsOsm"
+    },
+    "myServicesOsm": {
+      "layers": [
+        "my-services-osm-services-circle"
+      ],
+      "type": "myServicesOsm"
+    },
+    "mySheltersOsm": {
+      "layers": [
+        "my-shelters-osm-shelters-circle"
+      ],
+      "type": "mySheltersOsm"
+    },
+    "mySocialOsm": {
+      "layers": [
+        "my-social-osm-social-circle"
+      ],
+      "type": "mySocialOsm"
+    },
+    "mySportsOsm": {
+      "layers": [
+        "my-sports-osm-sports-circle"
+      ],
+      "type": "mySportsOsm"
+    },
+    "myStateAquaculture": {
+      "layers": [
+        "my-state-aquaculture-state-fill"
+      ],
+      "type": "myStateAquaculture"
+    },
+    "myStayEatOsm": {
+      "layers": [
+        "my-stay-eat-osm-stay-eat-circle"
+      ],
+      "type": "myStayEatOsm"
+    },
+    "myTideGaugesPsmsl": {
+      "layers": [
+        "my-tide-gauges-psmsl-stations-circle"
+      ],
+      "type": "myTideGaugesPsmsl"
+    },
+    "myTollOsm": {
+      "layers": [
+        "my-toll-osm-toll-circle"
+      ],
+      "type": "myTollOsm"
+    },
+    "myTourismOsm": {
+      "layers": [
+        "my-tourism-osm-tourism-circle"
+      ],
+      "type": "myTourismOsm"
+    },
+    "myTracksOsm": {
+      "layers": [
+        "my-tracks-osm-tracks-line"
+      ],
+      "type": "myTracksOsm"
+    },
+    "myTrailsOsm": {
+      "layers": [
+        "my-trails-osm-trails-line"
+      ],
+      "type": "myTrailsOsm"
+    },
+    "myTransitStopsGtfs": {
+      "layers": [
+        "my-transit-stops-gtfs-stops-circle"
+      ],
+      "type": "myTransitStopsGtfs"
+    },
+    "myTransitStopsOsm": {
+      "layers": [
+        "my-transit-stops-osm-stops-circle"
+      ],
+      "type": "myTransitStopsOsm"
+    },
+    "myTreesOsm": {
+      "layers": [
+        "my-trees-osm-trees-circle"
+      ],
+      "type": "myTreesOsm"
+    },
+    "myWasteOsm": {
+      "layers": [
+        "my-waste-osm-landfill-fill",
+        "my-waste-osm-points-circle"
+      ],
+      "type": "myWasteOsm"
+    },
+    "myWaterBodiesOsm": {
+      "layers": [
+        "my-water-bodies-osm-water-fill"
+      ],
+      "type": "myWaterBodiesOsm"
+    },
+    "myWaterInfraOsm": {
+      "layers": [
+        "my-water-infra-osm-facilities-circle"
+      ],
+      "type": "myWaterInfraOsm"
+    },
+    "myWaterRecreationOsm": {
+      "layers": [
+        "my-water-recreation-osm-areas-fill",
+        "my-water-recreation-osm-points-circle"
+      ],
+      "type": "myWaterRecreationOsm"
+    },
+    "myWaterwaysOsm": {
+      "layers": [
+        "my-waterways-osm-waterways-line"
+      ],
+      "type": "myWaterwaysOsm"
+    },
+    "myWeatherStationsIsd": {
+      "layers": [
+        "my-weather-stations-isd-stations-circle"
+      ],
+      "type": "myWeatherStationsIsd"
+    },
+    "myWetlandsOsm": {
+      "layers": [
+        "my-wetlands-osm-wetlands-fill"
+      ],
+      "type": "myWetlandsOsm"
+    },
+    "myWorshipOsm": {
+      "layers": [
+        "my-worship-osm-worship-circle"
+      ],
+      "type": "myWorshipOsm"
+    }
+  },
+  "overlays": {},
+  "params": {
+    "myAdminBoundaries": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "國界",
+            "value": "country"
+          },
+          {
+            "label": "州界（13 州＋3 聯邦直轄區）",
+            "value": "state"
+          },
+          {
+            "label": "district 界（160）",
+            "value": "district"
+          },
+          {
+            "label": "mukim 界（1,858，放大後顯示；沙巴、砂拉越單位對照未驗）",
+            "value": "mukim"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "country",
+          "state",
+          "district",
+          "mukim"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "myAirports": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "大型機場",
+            "value": "large"
+          },
+          {
+            "label": "中型機場",
+            "value": "medium"
+          },
+          {
+            "label": "小型機場、機場跑道",
+            "value": "small"
+          },
+          {
+            "label": "直升機場",
+            "value": "heli"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "large",
+          "medium",
+          "small",
+          "heli"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myAnimalOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "收容所、寄宿、繁殖場",
+            "value": "shelter"
+          },
+          {
+            "label": "獸醫",
+            "value": "vet"
+          },
+          {
+            "label": "寵物店、寵物美容",
+            "value": "shop"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "shelter",
+          "vet",
+          "shop"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myAquacultureOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "水產養殖場",
+            "value": "aqua"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "aqua"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "myBorderOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "邊境管制站",
+            "value": "bc"
+          },
+          {
+            "label": "政府辦公室（海關、移民）",
+            "value": "gov"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "bc",
+          "gov"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myBridgesOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "道路、鐵路橋段（含高架橋）",
+            "value": "span"
+          },
+          {
+            "label": "木棧道、人行橋",
+            "value": "board"
+          },
+          {
+            "label": "橋梁結構",
+            "value": "struct"
+          },
+          {
+            "label": "其他或未填",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "span",
+          "board",
+          "struct",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myCampusesOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "學校校地",
+            "value": "school"
+          },
+          {
+            "label": "學院校地",
+            "value": "college"
+          },
+          {
+            "label": "大學校地",
+            "value": "uni"
+          },
+          {
+            "label": "教育用地",
+            "value": "edu"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "school",
+          "college",
+          "uni",
+          "edu"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "myCemeteriesOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "伊斯蘭",
+            "value": "muslim"
+          },
+          {
+            "label": "華人（民間信仰、佛、道）",
+            "value": "chinese"
+          },
+          {
+            "label": "基督教",
+            "value": "christian"
+          },
+          {
+            "label": "印度教",
+            "value": "hindu"
+          },
+          {
+            "label": "宗教未填或其他",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "muslim",
+          "chinese",
+          "christian",
+          "hindu",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myChildcareOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "幼兒園",
+            "value": "kg"
+          },
+          {
+            "label": "預備學校",
+            "value": "prep"
+          },
+          {
+            "label": "托育",
+            "value": "care"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "kg",
+          "prep",
+          "care"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myCoastalStructuresOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "堤防",
+            "value": "emb"
+          },
+          {
+            "label": "防波堤",
+            "value": "bw"
+          },
+          {
+            "label": "突堤",
+            "value": "gr"
+          },
+          {
+            "label": "海堤",
+            "value": "dk"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "emb",
+          "bw",
+          "gr",
+          "dk"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "myCommTowersOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "通訊塔",
+            "value": "comm"
+          },
+          {
+            "label": "塔",
+            "value": "tower"
+          },
+          {
+            "label": "桅杆",
+            "value": "mast"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "comm",
+          "tower",
+          "mast"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myConstituenciesDun": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "半島 2018 版（445 席）",
+            "value": "pen"
+          },
+          {
+            "label": "沙巴 2019 版（73 席）",
+            "value": "sbh"
+          },
+          {
+            "label": "砂拉越 2026 版（99 席）",
+            "value": "swk"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "pen",
+          "sbh",
+          "swk"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "myConstituenciesParlimen": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "半島 2018 版（166 席）",
+            "value": "pen"
+          },
+          {
+            "label": "沙巴 2019 版（25 席）",
+            "value": "sbh"
+          },
+          {
+            "label": "砂拉越 2026 版（31 席）",
+            "value": "swk"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "pen",
+          "sbh",
+          "swk"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "myCultureOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "圖書館",
+            "value": "lib"
+          },
+          {
+            "label": "博物館",
+            "value": "mus"
+          },
+          {
+            "label": "美術館、藝文中心",
+            "value": "gal"
+          },
+          {
+            "label": "電影院、劇院",
+            "value": "perf"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "lib",
+          "mus",
+          "gal",
+          "perf"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myCyclewaysOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "自行車道",
+            "value": "cycle"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "cycle"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "myDistrictAmenities": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "<50%",
+            "value": "a0"
+          },
+          {
+            "label": "50–80%",
+            "value": "a1"
+          },
+          {
+            "label": "80–95%",
+            "value": "a2"
+          },
+          {
+            "label": "95–99.9%",
+            "value": "a3"
+          },
+          {
+            "label": "≥99.9%",
+            "value": "a4"
+          },
+          {
+            "label": "未涵蓋（不是 0）",
+            "value": "nodata"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "nodata"
+        ]
+      },
+      {
+        "label": "透明度 0.65",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.65,
+        "valueText": "0.65"
+      }
+    ],
+    "myDistrictCrime": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "<25 件",
+            "value": "k0"
+          },
+          {
+            "label": "25–75 件",
+            "value": "k1"
+          },
+          {
+            "label": "75–150 件",
+            "value": "k2"
+          },
+          {
+            "label": "150–300 件",
+            "value": "k3"
+          },
+          {
+            "label": "300–700 件",
+            "value": "k4"
+          },
+          {
+            "label": "≥700 件",
+            "value": "k5"
+          },
+          {
+            "label": "無資料（46 個 district，不是 0）",
+            "value": "nodata"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "k0",
+          "k1",
+          "k2",
+          "k3",
+          "k4",
+          "k5",
+          "nodata"
+        ]
+      },
+      {
+        "label": "透明度 0.65",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.65,
+        "valueText": "0.65"
+      }
+    ],
+    "myDistrictCrops": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "<50 ha",
+            "value": "c0"
+          },
+          {
+            "label": "50–200 ha",
+            "value": "c1"
+          },
+          {
+            "label": "200–750 ha",
+            "value": "c2"
+          },
+          {
+            "label": "750–1,750 ha",
+            "value": "c3"
+          },
+          {
+            "label": "≥1,750 ha",
+            "value": "c4"
+          },
+          {
+            "label": "未涵蓋（不是 0）",
+            "value": "nodata"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "c0",
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "nodata"
+        ]
+      },
+      {
+        "label": "透明度 0.65",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.65,
+        "valueText": "0.65"
+      }
+    ],
+    "myDistrictSocioeconomics": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "<3,000 令吉",
+            "value": "i0"
+          },
+          {
+            "label": "3,000–3,750 令吉",
+            "value": "i1"
+          },
+          {
+            "label": "3,750–4,500 令吉",
+            "value": "i2"
+          },
+          {
+            "label": "4,500–5,500 令吉",
+            "value": "i3"
+          },
+          {
+            "label": "5,500–7,000 令吉",
+            "value": "i4"
+          },
+          {
+            "label": "≥7,000 令吉",
+            "value": "i5"
+          },
+          {
+            "label": "未涵蓋（不是 0）",
+            "value": "nodata"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "i0",
+          "i1",
+          "i2",
+          "i3",
+          "i4",
+          "i5",
+          "nodata"
+        ]
+      },
+      {
+        "label": "透明度 0.65",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.65,
+        "valueText": "0.65"
+      }
+    ],
+    "myEarthquakesUsgs": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "M4.5 以下",
+            "value": "m4"
+          },
+          {
+            "label": "M4.5–5.4",
+            "value": "m5"
+          },
+          {
+            "label": "M5.5 以上",
+            "value": "m6"
+          },
+          {
+            "label": "規模未填",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "m4",
+          "m5",
+          "m6",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myEducationOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "學校",
+            "value": "school"
+          },
+          {
+            "label": "學院",
+            "value": "college"
+          },
+          {
+            "label": "大學",
+            "value": "uni"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "school",
+          "college",
+          "uni"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myEmissionSourcesCt": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "電力",
+            "value": "power"
+          },
+          {
+            "label": "製造",
+            "value": "mfg"
+          },
+          {
+            "label": "礦業",
+            "value": "mine"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "power",
+          "mfg",
+          "mine"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myEvChargingOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "電動車充電站",
+            "value": "ev"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "ev"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myFactoriesOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "工廠、工業設施",
+            "value": "works"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "works"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myFarmlandOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "果園、種植園（多為油棕）",
+            "value": "orchard"
+          },
+          {
+            "label": "農田、稻田",
+            "value": "farmland"
+          },
+          {
+            "label": "溫室、葡萄園",
+            "value": "green"
+          },
+          {
+            "label": "農場院落、家禽場、其他種植園",
+            "value": "yard"
+          },
+          {
+            "label": "其他或未填",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "orchard",
+          "farmland",
+          "green",
+          "yard",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "myFerryOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "渡輪航線",
+            "value": "route"
+          },
+          {
+            "label": "渡輪碼頭",
+            "value": "terminal"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "route",
+          "terminal"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myFinanceOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "銀行",
+            "value": "bank"
+          },
+          {
+            "label": "提款機",
+            "value": "atm"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "bank",
+          "atm"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myFireOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "消防局",
+            "value": "fs"
+          },
+          {
+            "label": "消防栓",
+            "value": "fh"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "fs",
+          "fh"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myFloodsSelangor": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "歷年淹水點（只涵蓋雪蘭莪 1/16 州）",
+            "value": "flood"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "flood"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myForestLandOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "樹林",
+            "value": "wood"
+          },
+          {
+            "label": "林地",
+            "value": "forest"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "wood",
+          "forest"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "myForestPointsOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "露營地",
+            "value": "camp"
+          },
+          {
+            "label": "路標、資訊牌",
+            "value": "guide"
+          },
+          {
+            "label": "野外避難小屋",
+            "value": "hut"
+          },
+          {
+            "label": "森林管理站",
+            "value": "ranger"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "camp",
+          "guide",
+          "hut",
+          "ranger"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myFuelOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "Petronas",
+            "value": "petronas"
+          },
+          {
+            "label": "Shell",
+            "value": "shell"
+          },
+          {
+            "label": "Petron",
+            "value": "petron"
+          },
+          {
+            "label": "Caltex",
+            "value": "caltex"
+          },
+          {
+            "label": "BHPetrol",
+            "value": "bhp"
+          },
+          {
+            "label": "其他品牌或未填",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "petronas",
+          "shell",
+          "petron",
+          "caltex",
+          "bhp",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myFuneralOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "殯葬業者",
+            "value": "dir"
+          },
+          {
+            "label": "火葬場",
+            "value": "crem"
+          },
+          {
+            "label": "殯儀館",
+            "value": "hall"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "dir",
+          "crem",
+          "hall"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myHalalOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "有清真選項",
+            "value": "yes"
+          },
+          {
+            "label": "僅供清真",
+            "value": "only"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "yes",
+          "only"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myHealthOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "醫院",
+            "value": "hospital"
+          },
+          {
+            "label": "診所、醫療中心",
+            "value": "clinic"
+          },
+          {
+            "label": "醫師診間",
+            "value": "doctors"
+          },
+          {
+            "label": "牙醫",
+            "value": "dentist"
+          },
+          {
+            "label": "藥局",
+            "value": "pharm"
+          },
+          {
+            "label": "檢驗所",
+            "value": "lab"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "hospital",
+          "clinic",
+          "doctors",
+          "dentist",
+          "pharm",
+          "lab"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myHeritageOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "歷史建築",
+            "value": "bld"
+          },
+          {
+            "label": "紀念物、紀念碑",
+            "value": "mem"
+          },
+          {
+            "label": "古墓、路邊神龕",
+            "value": "tomb"
+          },
+          {
+            "label": "城堡、堡壘、遺跡",
+            "value": "fort"
+          },
+          {
+            "label": "沉船、歷史船舶",
+            "value": "ship"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "bld",
+          "mem",
+          "tomb",
+          "fort",
+          "ship"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myHubsOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "遊艇港",
+            "value": "marina"
+          },
+          {
+            "label": "燈塔",
+            "value": "lh"
+          },
+          {
+            "label": "機場（OSM）",
+            "value": "aero"
+          },
+          {
+            "label": "港口",
+            "value": "harbour"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "marina",
+          "lh",
+          "aero",
+          "harbour"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myIndustrialLandOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "工業用地",
+            "value": "ind"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "ind"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "myJusticeOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "法院",
+            "value": "court"
+          },
+          {
+            "label": "監獄",
+            "value": "prison"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "court",
+          "prison"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myLivestockOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "農場附屬建物、畜舍",
+            "value": "bld"
+          },
+          {
+            "label": "農場院落",
+            "value": "yard"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "bld",
+          "yard"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "myMangrovesGmw": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "紅樹林（2010 年衛星判釋）",
+            "value": "mg"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "mg"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "myMarineProtectedWdpca": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "WDPCA 保護區（陸域與海域，485 筆）",
+            "value": "pa"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "pa"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "myMiningMaus": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "衛星判釋採礦區（錫礦池、採石、露天礦）",
+            "value": "mine"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "mine"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "myOilGasOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "天然氣（管線、儲槽）",
+            "value": "gas"
+          },
+          {
+            "label": "石油與油品（管線、儲槽）",
+            "value": "oil"
+          },
+          {
+            "label": "油井、石油設施",
+            "value": "well"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "gas",
+          "oil",
+          "well"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myParkingOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "停車場",
+            "value": "lot"
+          },
+          {
+            "label": "停車格",
+            "value": "space"
+          },
+          {
+            "label": "停車場出入口",
+            "value": "ent"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "lot",
+          "ent"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myParksOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "公園、休閒場地",
+            "value": "park"
+          },
+          {
+            "label": "遊戲場",
+            "value": "pg"
+          },
+          {
+            "label": "花園",
+            "value": "garden"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "park",
+          "pg",
+          "garden"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myPlacesGeonames": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "聚落（P）",
+            "value": "populated"
+          },
+          {
+            "label": "行政區（A）",
+            "value": "admin"
+          },
+          {
+            "label": "建物、設施（S）",
+            "value": "spot"
+          },
+          {
+            "label": "水文（H：河、溪、海灣）",
+            "value": "hydro"
+          },
+          {
+            "label": "地形、植被、道路、海底（T／V／R／U）",
+            "value": "terrain"
+          },
+          {
+            "label": "地區、區域（L）",
+            "value": "local"
+          },
+          {
+            "label": "其他或未填",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "populated",
+          "admin",
+          "spot",
+          "terrain"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myPlacesOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "市",
+            "value": "city"
+          },
+          {
+            "label": "鎮",
+            "value": "town"
+          },
+          {
+            "label": "街區、郊區",
+            "value": "suburb"
+          },
+          {
+            "label": "村、小村落、農莊",
+            "value": "village"
+          },
+          {
+            "label": "地點（locality）",
+            "value": "locality"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "city",
+          "town",
+          "suburb",
+          "village"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myPlantsWri": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "天然氣",
+            "value": "gas"
+          },
+          {
+            "label": "燃煤",
+            "value": "coal"
+          },
+          {
+            "label": "水力",
+            "value": "hydro"
+          },
+          {
+            "label": "太陽光電",
+            "value": "solar"
+          },
+          {
+            "label": "燃油",
+            "value": "oil"
+          },
+          {
+            "label": "生質能",
+            "value": "bio"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "gas",
+          "coal",
+          "hydro",
+          "solar",
+          "oil",
+          "bio"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myPoliceOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "警察局",
+            "value": "police"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "police"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myPopulation": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "<50 人／km²",
+            "value": "p0"
+          },
+          {
+            "label": "50–200 人／km²",
+            "value": "p1"
+          },
+          {
+            "label": "200–800 人／km²",
+            "value": "p2"
+          },
+          {
+            "label": "800–2,000 人／km²",
+            "value": "p3"
+          },
+          {
+            "label": "2,000–5,000 人／km²",
+            "value": "p4"
+          },
+          {
+            "label": "≥5,000 人／km²",
+            "value": "p5"
+          },
+          {
+            "label": "未涵蓋（不是 0）",
+            "value": "nodata"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "p0",
+          "p1",
+          "p2",
+          "p3",
+          "p4",
+          "p5",
+          "nodata"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "myPopulationGhs": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "極少",
+            "value": "p0"
+          },
+          {
+            "label": "少",
+            "value": "p1"
+          },
+          {
+            "label": "中",
+            "value": "p2"
+          },
+          {
+            "label": "多",
+            "value": "p3"
+          },
+          {
+            "label": "很多",
+            "value": "p4"
+          },
+          {
+            "label": "最多",
+            "value": "p5"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "p0",
+          "p1",
+          "p2",
+          "p3",
+          "p4",
+          "p5"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      }
+    ],
+    "myPortsPortwatch": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "港口代表點",
+            "value": "port"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "port"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myPowerOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "電廠",
+            "value": "plant"
+          },
+          {
+            "label": "變電所",
+            "value": "sub"
+          },
+          {
+            "label": "輸電線與電纜",
+            "value": "hv"
+          },
+          {
+            "label": "配電線",
+            "value": "minor"
+          },
+          {
+            "label": "輸電鐵塔（放大後顯示，預設關）",
+            "value": "tower"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "plant",
+          "sub",
+          "hv",
+          "minor"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myProtectedAreasOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "國家公園",
+            "value": "np"
+          },
+          {
+            "label": "自然保護區",
+            "value": "nr"
+          },
+          {
+            "label": "保護區、森林保留區",
+            "value": "pa"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "np",
+          "nr",
+          "pa"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "myPublicFacilitiesOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "公廁",
+            "value": "wc"
+          },
+          {
+            "label": "飲水點",
+            "value": "water"
+          },
+          {
+            "label": "垃圾桶",
+            "value": "bin"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "wc",
+          "water",
+          "bin"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myQuarriesOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "採石場（面）",
+            "value": "quarry"
+          },
+          {
+            "label": "礦井、橫坑、採石場代表點",
+            "value": "qpt"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "quarry",
+          "qpt"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myRailOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "鐵路（含 KTM 通勤、ETS）",
+            "value": "rail"
+          },
+          {
+            "label": "輕軌（LRT）",
+            "value": "light"
+          },
+          {
+            "label": "地鐵（MRT）",
+            "value": "subway"
+          },
+          {
+            "label": "單軌",
+            "value": "mono"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "rail",
+          "light",
+          "subway",
+          "mono"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "myRailShapesGtfs": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "Prasarana 捷運線形（雙向合併為一條）",
+            "value": "shape"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "shape"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "myRenewablesOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "太陽光電",
+            "value": "solar"
+          },
+          {
+            "label": "水力",
+            "value": "hydro"
+          },
+          {
+            "label": "風力",
+            "value": "wind"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "solar",
+          "hydro",
+          "wind"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myReservoirsOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "水庫",
+            "value": "res"
+          },
+          {
+            "label": "湖泊",
+            "value": "lake"
+          },
+          {
+            "label": "水壩",
+            "value": "dam"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "res",
+          "lake",
+          "dam"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myRoadFacilitiesOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "測速照相",
+            "value": "cam"
+          },
+          {
+            "label": "鐵路平交道",
+            "value": "lc"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "cam",
+          "lc"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myRoadsOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "高速公路",
+            "value": "motorway"
+          },
+          {
+            "label": "幹道（trunk）",
+            "value": "trunk"
+          },
+          {
+            "label": "主要道路（primary）",
+            "value": "primary"
+          },
+          {
+            "label": "次要道路（secondary）",
+            "value": "secondary"
+          },
+          {
+            "label": "三級道路（tertiary）",
+            "value": "tertiary"
+          },
+          {
+            "label": "地方道路、住宅區街道",
+            "value": "minor"
+          },
+          {
+            "label": "服務道路",
+            "value": "service"
+          },
+          {
+            "label": "其他或未填",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "motorway",
+          "trunk",
+          "primary",
+          "secondary"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "myServicesOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "便利商店",
+            "value": "conv"
+          },
+          {
+            "label": "社區中心",
+            "value": "cc"
+          },
+          {
+            "label": "郵局",
+            "value": "po"
+          },
+          {
+            "label": "郵筒",
+            "value": "pb"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "conv",
+          "cc",
+          "po",
+          "pb"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "mySheltersOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "緊急集合點",
+            "value": "ap"
+          },
+          {
+            "label": "防空洞、軍事掩體",
+            "value": "bk"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "ap",
+          "bk"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "mySocialOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "護理之家、輔助生活",
+            "value": "elder"
+          },
+          {
+            "label": "團體家屋、庇護、日照、孤兒院等",
+            "value": "group"
+          },
+          {
+            "label": "戒癮機構",
+            "value": "rehab"
+          },
+          {
+            "label": "食物銀行、施餐",
+            "value": "food"
+          },
+          {
+            "label": "社區中心與其他",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "elder",
+          "group",
+          "rehab",
+          "food",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "mySportsOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "球場、跑道",
+            "value": "pitch"
+          },
+          {
+            "label": "游泳池",
+            "value": "pool"
+          },
+          {
+            "label": "運動中心、體育館、體育場",
+            "value": "centre"
+          },
+          {
+            "label": "健身房",
+            "value": "fit"
+          },
+          {
+            "label": "高爾夫球場",
+            "value": "golf"
+          },
+          {
+            "label": "馬術、溜冰",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "pitch",
+          "pool",
+          "centre",
+          "fit",
+          "golf",
+          "other"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myStateAquaculture": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "<500 噸",
+            "value": "q0"
+          },
+          {
+            "label": "500–5,000 噸",
+            "value": "q1"
+          },
+          {
+            "label": "5,000–15,000 噸",
+            "value": "q2"
+          },
+          {
+            "label": "15,000–50,000 噸",
+            "value": "q3"
+          },
+          {
+            "label": "≥50,000 噸",
+            "value": "q4"
+          },
+          {
+            "label": "未涵蓋（不是 0）",
+            "value": "nodata"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "q0",
+          "q1",
+          "q2",
+          "q3",
+          "q4",
+          "nodata"
+        ]
+      },
+      {
+        "label": "透明度 0.65",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.65,
+        "valueText": "0.65"
+      }
+    ],
+    "myStayEatOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "餐廳、美食廣場",
+            "value": "rest"
+          },
+          {
+            "label": "咖啡廳",
+            "value": "cafe"
+          },
+          {
+            "label": "速食店",
+            "value": "fast"
+          },
+          {
+            "label": "旅館、度假村",
+            "value": "hotel"
+          },
+          {
+            "label": "民宿、青旅、公寓、小屋、汽車旅館",
+            "value": "lodge"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "rest",
+          "cafe",
+          "fast",
+          "hotel",
+          "lodge"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myTideGaugesPsmsl": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "PSMSL RLR 測站（歷史月均，部分已停測）",
+            "value": "tg"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "tg"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myTollOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "收費站",
+            "value": "booth"
+          },
+          {
+            "label": "電子收費門架",
+            "value": "gantry"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "booth",
+          "gantry"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myTourismOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "景點",
+            "value": "att"
+          },
+          {
+            "label": "觀景台",
+            "value": "view"
+          },
+          {
+            "label": "露營、野餐地",
+            "value": "camp"
+          },
+          {
+            "label": "公共藝術",
+            "value": "art"
+          },
+          {
+            "label": "動物園、主題樂園、水族館",
+            "value": "park"
+          },
+          {
+            "label": "山屋、避難小屋",
+            "value": "hut"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "att",
+          "view",
+          "camp",
+          "art",
+          "park",
+          "hut"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myTracksOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "農路、林道",
+            "value": "track"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "track"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "myTrailsOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "健行（hiking）",
+            "value": "hike"
+          },
+          {
+            "label": "山地健行",
+            "value": "mtn"
+          },
+          {
+            "label": "高山路線",
+            "value": "alp"
+          },
+          {
+            "label": "登山難度未填",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "hike",
+          "mtn",
+          "alp",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "myTransitStopsGtfs": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "鐵路與捷運站（KTMB、Rapid Rail）",
+            "value": "rail"
+          },
+          {
+            "label": "公車站：吉隆坡（Rapid Bus KL）",
+            "value": "klbus"
+          },
+          {
+            "label": "公車站：檳城（Rapid Bus Penang）",
+            "value": "penang"
+          },
+          {
+            "label": "公車站：MyBAS（新山、馬六甲、怡保、古晉）",
+            "value": "mybas"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "rail",
+          "klbus",
+          "penang",
+          "mybas"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myTransitStopsOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "公車站",
+            "value": "bus"
+          },
+          {
+            "label": "公車轉運站",
+            "value": "busst"
+          },
+          {
+            "label": "鐵路站與小站",
+            "value": "rail"
+          },
+          {
+            "label": "捷運出入口",
+            "value": "sub"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "bus",
+          "busst",
+          "rail",
+          "sub"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myTreesOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "闊葉樹",
+            "value": "broad"
+          },
+          {
+            "label": "棕櫚類",
+            "value": "palm"
+          },
+          {
+            "label": "針葉樹",
+            "value": "needle"
+          },
+          {
+            "label": "葉型未填",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "broad",
+          "palm",
+          "needle",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myWasteOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "資源回收點",
+            "value": "rec"
+          },
+          {
+            "label": "垃圾收集點",
+            "value": "disp"
+          },
+          {
+            "label": "廢棄物轉運站",
+            "value": "ts"
+          },
+          {
+            "label": "垃圾掩埋場（面）",
+            "value": "landfill"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "rec",
+          "disp",
+          "ts",
+          "landfill"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myWaterBodiesOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "池塘、魚塭",
+            "value": "pond"
+          },
+          {
+            "label": "湖泊、潟湖、牛軛湖",
+            "value": "lake"
+          },
+          {
+            "label": "水庫、蓄水池",
+            "value": "res"
+          },
+          {
+            "label": "河川、運河、溪流",
+            "value": "river"
+          },
+          {
+            "label": "污水池、灰塘",
+            "value": "waste"
+          },
+          {
+            "label": "類型未填",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "pond",
+          "lake",
+          "res",
+          "river",
+          "waste",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "myWaterInfraOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "污水處理廠",
+            "value": "ww"
+          },
+          {
+            "label": "自來水廠",
+            "value": "works"
+          },
+          {
+            "label": "水塔、有蓋蓄水池",
+            "value": "tower"
+          },
+          {
+            "label": "堰、水閘、船閘、水壩",
+            "value": "gate"
+          },
+          {
+            "label": "抽水站、水井、監測站",
+            "value": "pump"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "ww",
+          "works",
+          "tower",
+          "gate",
+          "pump"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myWaterRecreationOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "海灘",
+            "value": "beach"
+          },
+          {
+            "label": "水上樂園",
+            "value": "wp"
+          },
+          {
+            "label": "游泳區、戲水處",
+            "value": "swim"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "beach",
+          "wp",
+          "swim"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myWaterwaysOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "河川",
+            "value": "river"
+          },
+          {
+            "label": "運河、渠道",
+            "value": "canal"
+          },
+          {
+            "label": "排水溝",
+            "value": "drain"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "river",
+          "canal"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "myWeatherStationsIsd": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "NOAA ISD 氣象站（2024 年後仍有紀錄）",
+            "value": "ws"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "ws"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "myWetlandsOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "紅樹林濕地",
+            "value": "mangrove"
+          },
+          {
+            "label": "沼澤、泥炭沼",
+            "value": "swamp"
+          },
+          {
+            "label": "草澤、鹽沼",
+            "value": "marsh"
+          },
+          {
+            "label": "潮間帶泥灘",
+            "value": "tidal"
+          },
+          {
+            "label": "其他或未填",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "mangrove",
+          "swamp",
+          "marsh",
+          "tidal",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "myWorshipOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "伊斯蘭（清真寺、禮拜堂）",
+            "value": "muslim"
+          },
+          {
+            "label": "基督教",
+            "value": "christian"
+          },
+          {
+            "label": "道教、民間信仰",
+            "value": "chinese"
+          },
+          {
+            "label": "印度教、錫克教",
+            "value": "hindu"
+          },
+          {
+            "label": "佛教",
+            "value": "buddhist"
+          },
+          {
+            "label": "其他或宗教未填",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "muslim",
+          "christian",
+          "chinese",
+          "hindu",
+          "buddhist",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ]
+  }
+}
