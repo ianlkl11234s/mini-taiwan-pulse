@@ -9316,6 +9316,8 @@ export type GeneratedStaticKey =
   | "statistics.legend.circleNoPositive"
   | "statistics.legend.circleReference"
   | "statistics.legend.circleReferenceSource"
+  | "statistics.legend.coveragePartial"
+  | "statistics.legend.coverageShort"
   | "statistics.legend.crossHatch"
   | "statistics.legend.diverging"
   | "statistics.legend.dotNoPositive"

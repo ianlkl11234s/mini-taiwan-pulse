@@ -110,5 +110,7 @@
   "statistics.legend.dotReference": "1 点あたりの量は今期の全体合計から 1／2／5×10ⁿ で決め、期を切り替えても合計が段階をまたぐときだけ変わります",
   "statistics.legend.dotReferenceSource": "1 点あたりの量は今期の全体合計から 1／2／5×10ⁿ で決め、期を切り替えても合計が段階をまたぐときだけ変わります；出典：{provider}",
   "statistics.legend.dotNoPositive": "この期間は 0 を超える観測値がないため、点を打ちません",
-  "statistics.legend.hatchDots": "斜線：missing／出典の対象外。0 ではない（点を打たない）"
+  "statistics.legend.hatchDots": "斜線：missing／出典の対象外。0 ではない（点を打たない）",
+  "statistics.legend.coverageShort": "カバー {numerator} / {denominator} {area}",
+  "statistics.legend.coveragePartial": "カバー範囲は一部のみ"
 }

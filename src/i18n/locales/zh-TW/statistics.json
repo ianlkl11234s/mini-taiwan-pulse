@@ -110,5 +110,7 @@
   "statistics.legend.dotReference": "一點代表的數量依本期全圖總量取 1／2／5×10ⁿ，換期別跨級距才會改變",
   "statistics.legend.dotReferenceSource": "一點代表的數量依本期全圖總量取 1／2／5×10ⁿ，換期別跨級距才會改變；來源：{provider}",
   "statistics.legend.dotNoPositive": "本期沒有大於 0 的觀測值，不撒點",
-  "statistics.legend.hatchDots": "斜線：missing／來源未涵蓋，不等於 0（不撒點）"
+  "statistics.legend.hatchDots": "斜線：missing／來源未涵蓋，不等於 0（不撒點）",
+  "statistics.legend.coverageShort": "涵蓋 {numerator} / {denominator} {area}",
+  "statistics.legend.coveragePartial": "涵蓋不完整"
 }

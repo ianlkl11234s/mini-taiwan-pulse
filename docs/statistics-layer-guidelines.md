@@ -15,6 +15,7 @@
 
 - observed 0 是真零，使用數值色階；null、來源「-」、not_reported、suppressed 不得補 0。
 - 缺值（null、未發布、not_reported）用**透明底＋單向 45° 細斜線**，遮蔽（suppressed）用**透明底＋交叉斜線**，兩者都不上色、不畫成 0；圖例同時提供文字（2026-09-28 地圖圖層規格 F-3 A，對齊 viz-library N1；見 `design-system-map-layers.md` §3.3）。不可反推遮蔽資料。recipe 的 `legend.missing_color` 已不用於地圖與圖例。
+- **圖例精簡**（design-system spec §5.32）：預設只留標題、期別、單位、色階、實際出現的缺值色票與不完整涵蓋；口徑、門檻、缺值原因收進「說明 ›」，出典與授權在圖層「說明・來源」。新圖層的 notes 不放出典、不放 data.gov.tw 代號，每則約兩行內；`StatisticsLegendCompact` 測試會擋。
 - `PARTIAL`、`STALE`、分子／分母 coverage、未分配量和來源限定範圍必須保留。有值的地區先顯示，不等全臺完整。
 - 讀取失敗顯示錯誤及重試，不能改成「沒有資料」或宣稱全區為零。
 

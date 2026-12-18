@@ -96,6 +96,8 @@ export interface AtlasRecipe {
     zero_note: string | null;
     /** 取代最高一級的圖例標籤（例：性別差最淺一級「−2 以上」要寫明含 0 與正值）。 */
     last_class_label?: string | null;
+    /** 取代最低一級的圖例標籤（例：電動車專用電價「低於 1」＝來源列 0，要寫成「0（沒有這類用電）」）。 */
+    first_class_label?: string | null;
     /** 金額門檻換算、自然值等附註。 */
     display_note: string | null;
     /** 非預設維度組合各自的固定門檻／方向；鍵為 dimensions 依 `dimensions[]` 順序以 `|` 串接。 */

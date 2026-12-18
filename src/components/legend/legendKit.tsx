@@ -6,7 +6,8 @@
  */
 
 import { useLocale } from "../../state/localeStore";
-import { createContext, useContext, useState, type CSSProperties, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { ChevronRight } from "lucide-react";
 import { COLORS, FONT_CJK, FONT_DATA, FONT_SIZE, FONT_WEIGHT, LIGHT, RADIUS } from "../../styles/designTokens";
 import { MAP_SEAM, MISSING_HATCH, MOVING_POINT, POINT_STROKE, basemapLandColor } from "../../map/mapStyleScale";
 import { compositeHex, normalizeColor, parseColor } from "../../map/colorContrast";
@@ -134,6 +135,26 @@ export function LegendRow({ swatch, children }: { swatch: ReactNode; children: R
 }
 
 /** 註記、方法、來源（LG-9：compact 時不顯示）。 */
+/** 圖例「說明 ›」收合鈕（spec §5.32：口徑、門檻規則、缺值原因預設收合）；一般與比較模式共用，`resetKey` 變了（換圖層）就回到收合。 */
+export function LegendNotesDisclosure({ children, resetKey }: { children: ReactNode; resetKey?: string }) {
+  const { t } = useLocale();
+  const theme = useLegendTheme();
+  const [open, setOpen] = useState(false);
+  useEffect(() => { setOpen(false); }, [resetKey]);
+  return <div>
+    <button
+      type="button"
+      aria-expanded={open}
+      onClick={() => setOpen((value) => !value)}
+      style={{ display: "inline-flex", alignItems: "center", gap: 4, padding: "2px 0", border: 0, background: "transparent", color: theme.textMuted, cursor: "pointer", fontSize: FONT_SIZE.sm, fontFamily: FONT_CJK }}
+    >
+      {t("compare.legendNotes")}
+      <ChevronRight size={10} aria-hidden="true" style={{ transform: open ? "rotate(90deg)" : "none", transition: "transform 0.15s" }} />
+    </button>
+    {open && <div style={{ display: "grid", gap: 4 }}>{children}</div>}
+  </div>;
+}
+
 export function LegendNote({ children, style }: { children: ReactNode; style?: CSSProperties }) {
   const t = useLegendTheme();
   if (useLegendCompact()) return null;

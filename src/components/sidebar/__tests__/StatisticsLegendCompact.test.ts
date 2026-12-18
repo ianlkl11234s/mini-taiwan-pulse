@@ -1,0 +1,35 @@
+import { describe, expect, it } from 'vitest';
+import { createElement as h } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { StatisticsLegendView, SOURCE_NOTE } from '../StatisticsDetails';
+import { STATISTICS_RENDER_KEYS } from '../../../data/regionalStatisticsRecipes';
+import { ATLAS_ENABLED_STATISTICS_RECIPES } from '../../../data/atlasStatisticsRecipes';
+import elec from '../../../data/twElecStatisticsRecipes.catalog.json';
+import edu from '../../../data/twEduStatisticsRecipes.catalog.json';
+
+/** spec §5.32：一般模式圖例預設只留標題、期別、單位、色階、缺值色票；出典、授權、data.gov.tw 代號與註記收進「說明 ›」（機關、授權在圖層「說明・來源」§5.22）。 */
+const batch = new Set([...elec.recipes, ...edu.recipes].map(r => r.layer_key));
+describe('統計圖例預設精簡（spec §5.32）', () => {
+  it('全部統計 render key：預設輸出不含出典、授權條款、data.gov.tw，且有收合的「說明」鈕', () => {
+    expect(STATISTICS_RENDER_KEYS.length).toBeGreaterThan(900);
+    for (const key of STATISTICS_RENDER_KEYS) {
+      const html = renderToStaticMarkup(h(StatisticsLegendView, { layerKey: key }));
+      expect(html, key).not.toMatch(/出典|授權條款|data\.gov\.tw|CURRENT|COMPLETE|PARTIAL/);
+      expect(html, key).toMatch(/<button[^>]*aria-expanded="false"[^>]*>說明/);
+    }
+  });
+
+  it('atlas 圖層的註記不再帶出典行（說明・來源已有機關、授權與連結）', () => {
+    expect(SOURCE_NOTE.test('出典：台灣電力公司')).toBe(true);
+    expect(SOURCE_NOTE.test('只含電動車專用電價用戶')).toBe(false);
+    // 這批 22 層：notes 每則 ≤ 48 字（約兩行）、不含資料集代號
+    expect(batch.size).toBe(22);
+    for (const recipe of ATLAS_ENABLED_STATISTICS_RECIPES.filter(r => batch.has(r.layer_key))) {
+      for (const note of recipe.legend.notes ?? []) {
+        expect(SOURCE_NOTE.test(note), `${recipe.layer_key}: ${note}`).toBe(false);
+        expect(note.length, `${recipe.layer_key}: ${note}`).toBeLessThanOrEqual(48);
+        expect(note, recipe.layer_key).not.toMatch(/data\.gov\.tw|\b\d{5}\b/);
+      }
+    }
+  });
+});
