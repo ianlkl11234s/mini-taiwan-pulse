@@ -45,7 +45,7 @@
   "monitor.isr.legendAria": "ISR相対通過量の色階",
   "monitor.isr.dataNoteV2": "データは{day}まで · 更新 {time} · v1 YAOGAN／GAOFEN／JILINの範囲であり、中国全体のISR census（全数調査）ではありません",
   "monitor.isr.coverWarn": "。カバー範囲が不完全なため、数値は参考値です",
-  "monitor.isr.noteGround": "地表投影の通過は実際の情報収集を意味しません。欠落日とnullは0で補いません。色階は選択期間ごとに再計算され、脅威判定ではありません。",
+  "monitor.isr.noteGround": "地表投影の通過は実際の情報収集を意味しません。欠落日とnullは0で補いません。色階は選択期間ごとに再計算され、脅威判定ではありません。領海範囲は2026-11-18以降は金門・馬祖を含み、それ以前は含みません。",
   "monitor.isr.legacyHeader": "中国ISR衛星 · TERRITORIAL PASS MONITOR",
   "monitor.isr.uniqSats": "{day} · ユニーク衛星 {n} 機",
   "monitor.isr.medianLegacy": "{w}D 中央値 {median} 回／日",
