@@ -192,7 +192,7 @@
 9. **交給站主跑的遠端指令，先確認它用到的檔已在遠端**（`ssh <host> 'ls -l <路徑>'`）；部署腳本用寫死清單打包時，新腳本要確認在清單內。→ [REFLECTIONS 2026-11-18～20 資料來源追蹤](../.claude/memory/REFLECTIONS.md)
 10. **重送佇列要能拆小、要有擱置出口**：固定順序成批重送時，一則壞資料會永久卡住整批（新聞標註 3 則拖住 60 則）。失敗批次對切，單則仍失敗就換備援或擱置。→ [INCIDENTS 2026-12-14](../.claude/memory/INCIDENTS.md)
 11. **收集器換機器（主機 → HiCloud VM）時，要找出讀它本機原始檔的下游**：聲景每日段讀主機 `/data/river_water_level/`，水利署收集器 11-30 搬走後，每日檔 natural 族連續被暫擋、即時河川族一直是 `no_new_data`，只有一行 WARNING。搬機前 `git grep` 收集器名稱找 `RawSource`／`LOCAL_DATA_DIR` 讀者；下游改讀 S3 歸檔時，排程要晚於 VM 的歸檔時間（03:37 → 每日段改 04:10）。→ [REFLECTIONS 2026-12-18](../.claude/memory/REFLECTIONS.md)
-12. **重算最舊的一天前，先看那天的資料是不是已被保留期吃掉一部分**：12-17 船位 06-20、12-18 ISR 11-18 兩次都是「重算反而變少」，因為那天最早幾小時已被清掉。重算腳本先查該日第一筆時間，不完整的日子保留舊值。→ [REFLECTIONS 2026-12-18](../.claude/memory/REFLECTIONS.md)
+12. **重算最舊的一天前，先看那天的資料是不是已被保留期吃掉一部分**：12-17 船位 06-20、12-18 ISR 11-18 兩次都是「重算反而變少」，因為那天最早幾小時已被清掉。重算前跑 data-collectors `scripts/check_day_complete.py --table <表> --ts <時間欄> --start … --end …`（有不完整日 exit 1）；衛星過境回補 `backfill_satellite_passes.py` 已內建跳過（`--refresh-isr` 連 ISR 一起重算）。不完整的日子保留舊值。→ [REFLECTIONS 2026-12-18](../.claude/memory/REFLECTIONS.md)
 
 ## 9. 工作流程、git 與發布
 
