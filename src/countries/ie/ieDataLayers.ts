@@ -106,7 +106,7 @@ const ROAD_CLASS_CATS: readonly KrCat[] = [
   { id: "motorway", values: ["motorway"], color: "#ef4444", label: l3("高速公路", "Motorway", "高速道路") },
   { id: "primary", values: ["primary"], color: "#f59e0b", label: l3("主要道路", "Primary route", "主要道路") },
   { id: "secondary", values: ["secondary"], color: "#facc15", label: l3("次要道路", "Secondary route", "準主要道路") },
-  { id: "local", values: ["local"], color: "#94a3b8", label: l3("地方道路", "Local road", "地方道路") },
+  { id: "local", values: ["local"], color: "#94a3b8", label: l3("地方道路", "Local road", "地方道") },
   { id: "unknown", values: ["unknown"], color: "#64748b", label: l3("來源未分類", "Unclassified in source", "出典で未分類") },
   { id: "railway", values: ["railway"], color: "#a78bfa", label: l3("鐵路", "Railway", "鉄道") },
 ];

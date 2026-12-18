@@ -1065,7 +1065,7 @@ export const NO_DATA_SPECS: readonly NoLayerSpec[] = [
     [l3("動工戶數 ÷ 2026-01-01 人口；人口少的市鎮一個建案就會讓數值大幅變動", "Dwellings started ÷ population on 1 Jan 2026; in small municipalities a single project can move the rate a lot", "着工戸数 ÷ 2026-01-01 人口。人口の少ない自治体では一件の事業で大きく変動する")],
     "table 05940", "https://www.ssb.no/statbank/table/05940", loading("挪威住宅動工載入中", "Loading Norway housing starts", "ノルウェーの住宅着工を読み込み中")),
   statsSpec("noCentrality", "no-centrality", "no-centrality-fill", "#7b2382", propGetter("centrality"), CENTRALITY_CATS,
-    l3("SSB 中心性分類 2020", "SSB centrality classification 2020", "SSB 中心性分類 2020"),
+    l3("SSB 中心性分類 2020", "SSB centrality classification 2020", "SSB 中心性区分 2020"),
     [l3("依居民在 90 分鐘內可到達的工作與服務數量分 6 級；2020 年分類對應到現行市鎮", "Six levels based on jobs and services residents can reach within 90 minutes; the 2020 classification mapped to current municipalities", "住民が 90 分以内に到達できる雇用とサービスの数による 6 段階。2020 年分類を現行自治体に対応")],
     "Sentralitet 2020", "https://www.ssb.no/klass/klassifikasjoner/128", loading("挪威中心性載入中", "Loading Norway centrality", "ノルウェーの中心性を読み込み中")),
 ];

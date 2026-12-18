@@ -57,7 +57,7 @@
   "enum.largeLandslideLegend.size": "点の大きさ＝記録された最大面積",
   "enum.largeLandslideLegend.zoom": "縮小時は点、拡大すると範囲のポリゴン（その地点の全記録の和集合）。",
   "enum.largeLandslideLegend.caveat": "回復度は 2025 年 10 月〜2026 年 3 月の一時点で、時系列ではない；画像の日付は発生日ではない；「その後も記録あり」は再崩壊を意味しない。",
-  "enum.largeLandslideLegend.source": "出典：農業部農村発展及水土保持署 事象別崩壊目録（政府資料開放授權條款 第 1 版）；Contains modified Copernicus Sentinel data 2025–2026。",
+  "enum.largeLandslideLegend.source": "出典：農業部農村発展及水土保持署 事象別崩壊目録（政府データ公開ライセンス 第 1 版）；Contains modified Copernicus Sentinel data 2025–2026。",
   "enum.largeLandslideRecovery.bare": "まだほぼ裸地（周辺森林の 4 割未満）",
   "enum.largeLandslideRecovery.partial": "一部回復（周辺森林の 4〜7 割）",
   "enum.largeLandslideRecovery.mostly": "ほぼ回復（周辺森林の 7〜9 割）",
