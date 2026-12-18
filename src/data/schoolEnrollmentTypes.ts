@@ -6,7 +6,7 @@
  * 本層只有國小／國中／高中職，每點帶 103–114 學年學生數、十年增減與原住民學生占比級距。
  * 缺值規則：n<學年>／ib<學年>／chg_pct 缺鍵＝來源沒有這個值，不是 0；每一處讀值都先判斷 typeof number。
  */
-import { DIVERGING_PU_OR_6, EDUCATION_PURPLES, MAP_CATEGORICAL } from "../map/categoricalPalette";
+import { DIVERGING_SCHOOL_CHANGE_6, EDUCATION_PURPLES, MAP_CATEGORICAL } from "../map/categoricalPalette";
 import { selectedMultiSelectValues } from "./multiSelectMapbox";
 
 export const SCHOOL_ENROLLMENT_URL = "./education/tw_school_enrollment/schools_enrollment_20261218.geojson";
@@ -17,6 +17,7 @@ export const SCHOOL_ENROLLMENT_UNLOCATED = SCHOOL_ENROLLMENT_UNITS - SCHOOL_ENRO
 export const SCHOOL_ENROLLMENT_SOURCE = {
   source_org: "教育部統計處（各級學校校別資料、偏遠地區學校名錄、原住民學生名冊）；座標：教育部 EduGis 113 學年學校名錄",
   license: "政府資料開放授權條款第1版（座標來源名錄授權未確認）",
+  source_url: "https://data.gov.tw/dataset/6240",
   fetched_at: "2026-12-18",
 } as const;
 
@@ -95,6 +96,11 @@ export function schoolLegendRadius(n: number, scale = 1): number {
   return Math.round(r * scale * 10) / 10;
 }
 const FALLBACK_RADIUS = 3;
+/** 無分級（灰色空心）圈的半徑（px，z12）。 */
+export const NEUTRAL_RADIUS = 2.6;
+const stepsBySize = (r: unknown, scale: number): unknown => ["interpolate", ["linear"], ["zoom"], 5, ["*", 0.45 * scale, r], 12, ["*", scale, r]];
+const changeComparable = (): unknown => ["all", ["==", ["get", "chg_status"], "ok"], hasNumber("chg_pct")];
+const indigenousKnown = (year: number): unknown => ["all", hasNumber(`ib${year}`), [">", ["get", `ib${year}`], 0]];
 export function schoolEnrollmentRadius(params: SchoolParams = {}): unknown {
   const mode = schoolModeAt(params.mode);
   const year = schoolYearAt(params.year);
@@ -103,6 +109,9 @@ export function schoolEnrollmentRadius(params: SchoolParams = {}): unknown {
   const property = sizeProperty(mode, year);
   // 缺值（沒有該學年的數字）用固定小半徑，不當 0 人畫成最小點
   const byN = ["case", hasNumber(property), ["interpolate", ["linear"], ["get", property], ...SCHOOL_SIZE_STOPS.flat()], FALLBACK_RADIUS];
+  // 十年增減、原住民級距模式：沒有分級的點（不可比、無基期、無資料）固定小圈，不依學生數放大去蓋住有資料的學校
+  if (mode === "change") return stepsBySize(["case", changeComparable(), byN, NEUTRAL_RADIUS], scale);
+  if (mode === "indigenous") return stepsBySize(["case", indigenousKnown(year), byN, NEUTRAL_RADIUS], scale);
   return ["interpolate", ["linear"], ["zoom"], 5, ["*", 0.45 * scale, byN], 12, ["*", scale, byN]];
 }
 
@@ -118,7 +127,7 @@ export const SCHOOL_INDIGENOUS_CLASSES = [
 ] as const;
 const themeOf = (dark: boolean) => (dark ? "dark" : "light");
 export const schoolNeutral = (dark: boolean) => MAP_CATEGORICAL.neutral[themeOf(dark)];
-export const schoolChangeColors = (dark: boolean) => DIVERGING_PU_OR_6[themeOf(dark)];
+export const schoolChangeColors = (dark: boolean) => DIVERGING_SCHOOL_CHANGE_6[themeOf(dark)];
 export const schoolIndigenousColors = (dark: boolean) => EDUCATION_PURPLES[themeOf(dark)].slice(1);
 
 export function schoolEnrollmentColor(dark: boolean, params: SchoolParams = {}): unknown {
@@ -132,13 +141,32 @@ export function schoolEnrollmentColor(dark: boolean, params: SchoolParams = {}):
   if (mode === "change") {
     // 只有 chg_status＝ok 才有增減；不可比、無基期、基期 0 人、高中職（不做十年增減）一律中性灰，不當 0%
     const colors = schoolChangeColors(dark);
-    return ["case", ["all", ["==", ["get", "chg_status"], "ok"], hasNumber("chg_pct")],
+    return ["case", changeComparable(),
       ["step", ["get", "chg_pct"], colors[0], CHANGE_BREAKS[0], colors[1], CHANGE_BREAKS[1], colors[2], CHANGE_BREAKS[2], colors[3], CHANGE_BREAKS[3], colors[4], CHANGE_BREAKS[4], colors[5]],
-      neutral];
+      NEUTRAL_FILL];
   }
   const purples = schoolIndigenousColors(dark);
   const property = `ib${year}`;
   return ["case", hasNumber(property),
-    ["match", ["get", property], 1, purples[0], 2, purples[1], 3, purples[2], 4, purples[3], neutral],
-    neutral];
+    ["match", ["get", property], 1, purples[0], 2, purples[1], 3, purples[2], 4, purples[3], NEUTRAL_FILL],
+    NEUTRAL_FILL];
 }
+
+/** 無分級的點：填色全透明，只留灰色細框（空心），疊在有資料的點下面也不擋。 */
+export const NEUTRAL_FILL = "rgba(0,0,0,0)";
+/** 描邊：無分級的點用灰色細框，其餘維持白／深色框。 */
+export function schoolEnrollmentStroke(dark: boolean, params: SchoolParams = {}): { color: unknown; width: unknown } {
+  const mode = schoolModeAt(params.mode);
+  const year = schoolYearAt(params.year);
+  const normal = dark ? "#0f172a" : "#fff";
+  // zoom 只能當最外層 interpolate 的輸入：先依 zoom 插值，兩端各放一個 case
+  const widthBy = (known: unknown) => ["interpolate", ["linear"], ["zoom"], 5, ["case", known, 0.3, 0.8], 12, ["case", known, 0.8, 1.2]];
+  if (mode === "change") return { color: ["case", changeComparable(), normal, schoolNeutral(dark)], width: widthBy(changeComparable()) };
+  if (mode === "indigenous" && year !== null) return { color: ["case", indigenousKnown(year), normal, schoolNeutral(dark)], width: widthBy(indigenousKnown(year)) };
+  return { color: normal, width: ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8] };
+}
+/** 繪製順序：有分級的畫在上、無分級的在下；同組內學生數大的在下，小校不被大校蓋住（circle-sort-key，值大者在上）。 */
+export const SCHOOL_SORT_KEY = ["+",
+  ["case", ["all", ["==", ["get", "chg_status"], "ok"], ["==", ["typeof", ["get", "chg_pct"]], "number"]], 1000, 0],
+  ["case", ["==", ["typeof", ["get", "ib114"]], "number"], ["case", [">", ["get", "ib114"], 0], 500, 0], 0],
+  ["-", 0, ["case", ["==", ["typeof", ["get", "n114"]], "number"], ["get", "n114"], 0]]] as const;

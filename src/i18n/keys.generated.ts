@@ -5318,6 +5318,7 @@ export type GeneratedStaticKey =
   | "popup.education.lsRows"
   | "popup.education.lsScopeCenter"
   | "popup.education.lsScopeCollege"
+  | "popup.education.lsUnits"
   | "popup.education.lsVenue"
   | "popup.education.lsVenueSchool"
   | "popup.education.lsYes"

@@ -3,7 +3,7 @@ import { useLocale } from "../../state/localeStore";
 import { LAYER_MANIFEST } from "../../data/layerManifest";
 import { enumLabel } from "../../i18n/dataText";
 import { localizeLayerName } from "../../i18n/layerText";
-import { LegendNote, LegendNotesDisclosure, LegendRow, LegendSizeRow, LegendTitle, SwatchDot, SwatchSquare, useLegendTheme } from "./legendKit";
+import { LegendNote, LegendNotesDisclosure, LegendRow, LegendSizeRow, LegendTitle, SwatchDot, useLegendTheme } from "./legendKit";
 import { useKeyOverlayParams } from "../../layers/layerParamsAccess";
 import {
   SCHOOL_CHANGE_CLASSES, SCHOOL_ENROLLMENT_POINTS, SCHOOL_ENROLLMENT_UNLOCATED, SCHOOL_INDIGENOUS_CLASSES, SCHOOL_LEVEL_OPTIONS, SCHOOL_SIZE_CLASSES,
@@ -39,13 +39,13 @@ export function SchoolEnrollmentLegend() {
     {mode === "change" && (
       <>
         {SCHOOL_CHANGE_CLASSES.map((c, i) => <LegendRow key={c.label} swatch={<SwatchDot color={schoolChangeColors(t.isDark)[i]!} />}>{c.label}</LegendRow>)}
-        <LegendRow swatch={<SwatchDot color={neutral} />}>{i18n.t("legend.civic.schoolEnrNotComparable")}</LegendRow>
+        <LegendRow swatch={<SwatchDot color="rgba(0,0,0,0)" stroke={neutral} strokeWidth={1.5} opacity={1} />}>{i18n.t("legend.civic.schoolEnrNotComparable")}</LegendRow>
       </>
     )}
     {mode === "indigenous" && (
       <>
-        {SCHOOL_INDIGENOUS_CLASSES.map((c, i) => <LegendRow key={c.code} swatch={<SwatchSquare color={schoolIndigenousColors(t.isDark)[i]!} />}>{i18n.t(IB_LEGEND_KEYS[c.code - 1]!)}</LegendRow>)}
-        <LegendRow swatch={<SwatchSquare color={neutral} />}>{i18n.t("legend.civic.schoolEnrIb0")}</LegendRow>
+        {SCHOOL_INDIGENOUS_CLASSES.map((c, i) => <LegendRow key={c.code} swatch={<SwatchDot color={schoolIndigenousColors(t.isDark)[i]!} />}>{i18n.t(IB_LEGEND_KEYS[c.code - 1]!)}</LegendRow>)}
+        <LegendRow swatch={<SwatchDot color="rgba(0,0,0,0)" stroke={neutral} strokeWidth={1.5} opacity={1} />}>{i18n.t("legend.civic.schoolEnrIb0")}</LegendRow>
       </>
     )}
     <LegendNote>{i18n.t("legend.civic.schoolEnrCoverage", { points: i18n.formatNumber(SCHOOL_ENROLLMENT_POINTS), unlocated: SCHOOL_ENROLLMENT_UNLOCATED })}</LegendNote>

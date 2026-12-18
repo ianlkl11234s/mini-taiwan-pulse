@@ -311,7 +311,7 @@
   "legend.civic.learningPeriod": "高齢者・新住民センター：2026-12-18取得。コミュニティカレッジ：115年春学期",
   "legend.civic.learningCoverage": "位置特定済み {located}／{total} か所",
   "legend.civic.learningNoteScope": "高齢者・新住民センターは本部のみで、村里の拠点は含みません。",
-  "legend.civic.learningNoteCollege": "コミュニティカレッジの点は115年春学期の授業住所で、同じ住所の複数校は1点にまとめています。出典に講座数はなく、拠点行数のみです。",
+  "legend.civic.learningNoteCollege": "コミュニティカレッジの点は115年春学期の授業住所で、同じ住所の複数校は1点にまとめています。出典に講座の詳細はありません。",
   "legend.civic.learningNoteUnlocated": "{n} か所は位置が特定できず地図にありません。",
   "legend.civic.learningNotePrecision": "精度：番地、番地補間（概略）、校名照合。情報カードに明記します。"
 }

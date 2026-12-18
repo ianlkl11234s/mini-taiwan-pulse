@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
   SCHOOL_ENROLLMENT_UNLOCATED, SCHOOL_LEVEL_OPTIONS, SCHOOL_SIZE_STOPS, SCHOOL_YEARS, schoolChangeColors, schoolEnrollmentColor, schoolEnrollmentFilter,
-  schoolEnrollmentRadius, schoolIndigenousColors, schoolLegendRadius, schoolModeAt, schoolYearAt,
+  schoolEnrollmentRadius, schoolEnrollmentStroke, schoolNeutral, NEUTRAL_RADIUS, NEUTRAL_FILL, schoolIndigenousColors, schoolLegendRadius, schoolModeAt, schoolYearAt,
 } from "../schoolEnrollmentTypes";
 import { LEARNING_KIND_OPTIONS, LEARNING_SITES_UNLOCATED, learningSitesFilter } from "../learningSitesTypes";
-import { DIVERGING_PU_OR_6, EDUCATION_PURPLES, MAP_CATEGORICAL } from "../../map/categoricalPalette";
+import { DIVERGING_SCHOOL_CHANGE_6, EDUCATION_PURPLES, MAP_CATEGORICAL } from "../../map/categoricalPalette";
 import { STATISTICS_SEQUENTIAL_SCHEMES } from "../statisticsVisuals";
 
 describe("學校學生數：缺值不當 0、對照表以外的索引不畫", () => {
@@ -46,10 +46,10 @@ describe("學校學生數：缺值不當 0、對照表以外的索引不畫", ()
     expect(change).toContain('["==",["typeof",["get","chg_pct"]],"number"]');
     const ib = JSON.stringify(schoolEnrollmentColor(true, { mode: 2, year: 0 }));
     expect(ib).toContain('["==",["typeof",["get","ib114"]],"number"]');
-    expect(ib).toContain(MAP_CATEGORICAL.neutral.dark);
+    expect(ib).toContain(NEUTRAL_FILL);
   });
   it("色票只來自設計系統色盤：學制＝類別色盤、增減＝PuOr、占比級距＝教育 Purples；學制色與據點類型色兩兩不同", () => {
-    expect(schoolChangeColors(true)).toEqual(DIVERGING_PU_OR_6.dark);
+    expect(schoolChangeColors(true)).toEqual(DIVERGING_SCHOOL_CHANGE_6.dark);
     expect(schoolIndigenousColors(false)).toEqual(EDUCATION_PURPLES.light.slice(1));
     expect(EDUCATION_PURPLES).toEqual({ light: STATISTICS_SEQUENTIAL_SCHEMES.education.colors, dark: STATISTICS_SEQUENTIAL_SCHEMES.education.darkColors });
     const categorical = new Set<string>(MAP_CATEGORICAL.dark);
@@ -67,5 +67,22 @@ describe("學校學生數：缺值不當 0、對照表以外的索引不畫", ()
     expect(learningSitesFilter(0b111)).toEqual(["has", "kind"]);
     expect(JSON.stringify(learningSitesFilter(0))).toContain("__multi_select_none__");
     expect(JSON.stringify(learningSitesFilter(0b001))).toContain('["literal",["elder_center"]]');
+  });
+  it("十年增減：不可比／無基期的點是小的灰色空心圈（不依學生數放大）；有增減的點才用分級色", () => {
+    const radius = JSON.stringify(schoolEnrollmentRadius({ mode: 1, year: 0 }));
+    expect(radius).toContain(String(NEUTRAL_RADIUS));
+    expect(radius).toContain('"chg_status"');
+    expect(JSON.stringify(schoolEnrollmentColor(true, { mode: 1, year: 0 }))).toContain(NEUTRAL_FILL);
+    const stroke = JSON.stringify(schoolEnrollmentStroke(true, { mode: 1, year: 0 }).color);
+    expect(stroke).toContain(schoolNeutral(true));
+  });
+  it("十年增減 6 級色：相鄰級拉開（RGB 距離 > 60），與灰色框 > 40（灰色另以空心小圈區隔）", () => {
+    const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+    const dist = (a: string, b: string) => Math.hypot(...rgb(a).map((v, i) => v - rgb(b)[i]!));
+    for (const dark of [true, false]) {
+      const colors = schoolChangeColors(dark);
+      for (let i = 1; i < colors.length; i += 1) expect(dist(colors[i - 1]!, colors[i]!), `${dark} ${i}`).toBeGreaterThan(60);
+      for (const color of colors) expect(dist(color, schoolNeutral(dark)), `${dark} ${color}`).toBeGreaterThan(40);
+    }
   });
 });

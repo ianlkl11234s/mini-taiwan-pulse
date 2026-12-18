@@ -18,5 +18,10 @@ export const MAP_CATEGORICAL = {
  * 不另造色號。暗底版 α 0.75 疊暗陸對比約 2.55／4.62／7.86｜7.85／4.59／2.50。
  */
 export const DIVERGING_PU_OR_6 = { light: ["#b35806", "#f1a340", "#fee0b6", "#d8daeb", "#998ec3", "#542788"], dark: ["#c85d03", "#efa448", "#feedd4", "#f0edfe", "#b9a6fe", "#935dde"] } as const;
+/**
+ * 學校十年增減（6 級）：橘＝減、紫＝增。與 DIVERGING_PU_OR_6 不同：拿掉近白的兩個中間級，改用有色相的淡橘／淡紫，
+ * 暗底上「−10～0%」與「0～+10%」一眼分得出來，也不會和不可比的灰撞色。色票出自 ColorBrewer PuOr 11 級（#fdb863、#b2abd2 等），不另造。
+ */
+export const DIVERGING_SCHOOL_CHANGE_6 = { light: ["#b35806", "#e08214", "#fdb863", "#b2abd2", "#8073ac", "#542788"], dark: ["#c85d03", "#efa448", "#fbd09a", "#c9c0f5", "#9b8de0", "#6f45c4"] } as const;
 /** 教育主題 Purples（ColorBrewer，淺→深 5 階；暗底版另有一組）。學校原住民學生占比級距取後四階。與 statisticsVisuals 的 THEMES.education 同值（測試守）。 */
 export const EDUCATION_PURPLES = { light: ["#f2f0f7", "#cbc9e2", "#9e9ac8", "#756bb1", "#54278f"], dark: ["#eeedfe", "#cec9ff", "#aea4fc", "#9280f2", "#8953de"] } as const;

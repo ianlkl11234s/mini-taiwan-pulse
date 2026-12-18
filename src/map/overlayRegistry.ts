@@ -360,7 +360,7 @@ import {
   treatmentCategoryFilter,
 } from "../data/harmReductionTypes";
 import { TECH_ENFORCEMENT_EQUIP_OPTIONS, TECH_ENFORCEMENT_URL, techEnforcementFilter } from "../data/techEnforcementTypes";
-import { SCHOOL_ENROLLMENT_URL, schoolEnrollmentColor, schoolEnrollmentFilter, schoolEnrollmentRadius } from "../data/schoolEnrollmentTypes";
+import { SCHOOL_ENROLLMENT_URL, schoolEnrollmentColor, schoolEnrollmentFilter, schoolEnrollmentRadius, schoolEnrollmentStroke, SCHOOL_SORT_KEY } from "../data/schoolEnrollmentTypes";
 import { LEARNING_SITES_URL, learningSitesColor, learningSitesFilter } from "../data/learningSitesTypes";
 import { HOTSPOT_COLOR, HOTSPOT_URLS, TAOYUAN_REPORT_URL, hotspotRadius, hotspotYearInFile, taoyuanReportColor, taoyuanReportFillOpacity, taoyuanReportProperty } from "../data/trafficEnforcementTypes";
 import {
@@ -9500,15 +9500,17 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
     // 圓大小＝所選學年學生數（十年增減模式用 2025 學年）；缺值用固定小半徑、學生數模式不畫，不當 0 人。顏色依模式：學制／增減分級／原住民占比級距。
     layers: [{
       suffix: "circle", type: "circle",
+      layout: { "circle-sort-key": SCHOOL_SORT_KEY as unknown as never },
       filter: (p?: Record<string, number>) => schoolEnrollmentFilter({ mode: p?.schoolEnrollmentModeIdx, year: p?.schoolEnrollmentYearIdx, scope: p?.schoolEnrollmentScopeIdx, levelMask: p?.schoolEnrollmentLevelMask }),
       paint: (dark, p) => {
         const params = { mode: p?.schoolEnrollmentModeIdx, year: p?.schoolEnrollmentYearIdx, scale: p?.schoolEnrollmentScale };
         const opacity = p?.schoolEnrollmentOpacity ?? 0.8;
+        const stroke = schoolEnrollmentStroke(dark, params);
         return {
           "circle-color": schoolEnrollmentColor(dark, params) as unknown as string,
           "circle-radius": schoolEnrollmentRadius(params) as unknown as number,
           "circle-opacity": opacity,
-          "circle-stroke-color": dark ? "#0f172a" : "#fff", "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8] as unknown as number, "circle-stroke-opacity": opacity,
+          "circle-stroke-color": stroke.color as unknown as string, "circle-stroke-width": stroke.width as unknown as number, "circle-stroke-opacity": opacity,
         };
       },
     }],

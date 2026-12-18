@@ -13,6 +13,7 @@ export const LEARNING_SITES_UNLOCATED = LEARNING_SITES_TOTAL - LEARNING_SITES_LO
 export const LEARNING_SITES_SOURCE = {
   source_org: "教育部終身教育司（樂齡學習中心、新住民學習中心、社區大學）",
   license: "政府資料開放授權條款-第1版",
+  source_url: "https://data.gov.tw/dataset/163769",
   fetched_at: "2026-12-18",
 } as const;
 

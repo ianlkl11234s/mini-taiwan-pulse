@@ -71,7 +71,7 @@
   "popup.education.enrCoord_manual_fill": "座標由人工補查",
   "popup.education.lsColleges": "社區大學",
   "popup.education.lsCount": "{n} 所",
-  "popup.education.lsRows": "據點列數",
+  "popup.education.lsRows": "同址登記的上課單位",
   "popup.education.lsKind": "類型",
   "popup.education.lsAddress": "地址",
   "popup.education.lsCollegeNames": "社大名稱",
@@ -81,7 +81,7 @@
   "popup.education.lsNotStated": "未標示",
   "popup.education.lsOperator": "承辦單位",
   "popup.education.lsPhone": "機關電話",
-  "popup.education.lsScopeCollege": "社大點位＝115 春季班上課地址；課程數來源沒有，只給據點列數",
+  "popup.education.lsScopeCollege": "社大點位＝115 春季班上課地址；來源沒有課程明細",
   "popup.education.lsScopeCenter": "中心本部，不含村里據點",
   "popup.education.lsPrecision": "定位精度：{precision}",
   "popup.education.lsPrecision_address_door": "門牌",
@@ -94,5 +94,6 @@
   "popup.education.lsPrecision_source_coordinates": "來源自帶座標",
   "popup.education.enrRemote_remote": "偏遠",
   "popup.education.enrRemote_special": "特偏",
-  "popup.education.enrRemote_extreme": "極偏"
+  "popup.education.enrRemote_extreme": "極偏",
+  "popup.education.lsUnits": "{n} 個"
 }

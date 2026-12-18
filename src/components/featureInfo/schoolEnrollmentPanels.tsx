@@ -104,11 +104,11 @@ export function LearningSitePanel({ props }: Props) {
   return <>
     <Title color={color}>{str(props.name)}</Title>
     {isCollege && <Row label={tr("popup.education.lsColleges")} value={colleges === null ? "" : tr("popup.education.lsCount", { n: colleges })} mono />}
-    {isCollege && <Row label={tr("popup.education.lsRows")} value={rows === null ? "" : String(rows)} mono />}
+    {isCollege && rows !== null && rows > 1 && <Row label={tr("popup.education.lsRows")} value={tr("popup.education.lsUnits", { n: rows })} mono />}
     <Row label={tr("popup.education.lsKind")} value={enumLabel("learningKind", kind, str(props.kind_label), i18n)} />
     <Row label={tr("popup.education.enrPlace")} value={`${placeName(county, i18n)} ${placeTown(county, str(props.town), i18n)}`.trim()} />
     <Row label={tr("popup.education.lsAddress")} value={str(props.address)} />
-    {isCollege && <Row label={tr("popup.education.lsCollegeNames")} value={str(props.colleges)} />}
+    {isCollege && str(props.colleges) !== str(props.name) && <Row label={tr("popup.education.lsCollegeNames")} value={str(props.colleges)} />}
     {isCollege && <Row label={tr("popup.education.lsVenue")} value={str(props.venue_names)} />}
     {isCollege && <Row label={tr("popup.education.lsVenueSchool")} value={venueSchool.startsWith("是") ? tr("popup.education.lsYes") : venueSchool ? tr("popup.education.lsNotStated") : ""} />}
     {kind === "elder_center" && <Row label={tr("popup.education.lsOperator")} value={str(props.operator)} />}

@@ -125,6 +125,8 @@ export function layerSourceCovered(layerKey: string): boolean {
  */
 export const POPUP_PER_FEATURE_SOURCE = new Set<string>([
   // 台灣：逐筆資料集／機關／授權
+  // 學校學生數（座標來源逐校不同）、終身學習據點（定位方式逐點不同）：留一行機關＋連結
+  "eduSchoolEnrollment", "learningSites",
   "regionalStatistic", "councilDistricts2026", "tideSwellAlert", "landslideEventCatalog", "countyWelfarePoints",
   "evMotorcycleCharging", "countyStreetlights", "waterQualityStations", "disasterShelters", "nationalParks", "medicalPOI",
   // 多源 provenance／逐筆機關

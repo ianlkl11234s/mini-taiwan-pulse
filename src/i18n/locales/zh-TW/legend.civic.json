@@ -311,7 +311,7 @@
   "legend.civic.learningPeriod": "樂齡、新住民：2026-12-18 取得；社大：115 春季班",
   "legend.civic.learningCoverage": "已定位 {located}／{total} 處",
   "legend.civic.learningNoteScope": "樂齡與新住民是中心本部，不含村里據點。",
-  "legend.civic.learningNoteCollege": "社大點位＝115 春季班上課地址，同址多校合併成一點；來源沒有課程數，只給據點列數。",
+  "legend.civic.learningNoteCollege": "社大點位＝115 春季班上課地址，同址多校合併成一點；來源沒有課程明細。",
   "legend.civic.learningNoteUnlocated": "{n} 處尚未定位，不在圖上。",
   "legend.civic.learningNotePrecision": "精度：門牌、門牌內插（近似）、校名比對，資訊卡會標明。"
 }

@@ -311,7 +311,7 @@
   "legend.civic.learningPeriod": "Elder and new-resident centres: retrieved 2026-12-18; community colleges: 115 spring term",
   "legend.civic.learningCoverage": "{located} of {total} sites located",
   "legend.civic.learningNoteScope": "Elder and new-resident centres are the main centres, not village-level sub-sites.",
-  "legend.civic.learningNoteCollege": "Community college points are 115 spring-term class addresses; several colleges at one address share a point. The source has no course counts, only site rows.",
+  "legend.civic.learningNoteCollege": "Community college points are 115 spring-term class addresses; several colleges at one address share a point. The source has no course details.",
   "legend.civic.learningNoteUnlocated": "{n} sites are not located and not on the map.",
   "legend.civic.learningNotePrecision": "Precision: street address, interpolated address (approximate) or school-name match; the info card says which."
 }

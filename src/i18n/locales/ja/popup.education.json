@@ -71,7 +71,7 @@
   "popup.education.enrCoord_manual_fill": "座標は手作業で補完",
   "popup.education.lsColleges": "コミュニティカレッジ",
   "popup.education.lsCount": "{n} 校",
-  "popup.education.lsRows": "拠点行数",
+  "popup.education.lsRows": "同じ住所に登録された授業単位",
   "popup.education.lsKind": "種類",
   "popup.education.lsAddress": "住所",
   "popup.education.lsCollegeNames": "大学名",
@@ -81,7 +81,7 @@
   "popup.education.lsNotStated": "記載なし",
   "popup.education.lsOperator": "運営団体",
   "popup.education.lsPhone": "電話",
-  "popup.education.lsScopeCollege": "コミュニティカレッジの点は115年春学期の授業住所です。講座数は出典になく、拠点行数のみです",
+  "popup.education.lsScopeCollege": "コミュニティカレッジの点は115年春学期の授業住所です。出典に講座の詳細はありません",
   "popup.education.lsScopeCenter": "本部のみで村里の拠点は含みません",
   "popup.education.lsPrecision": "位置精度：{precision}",
   "popup.education.lsPrecision_address_door": "番地",
@@ -94,5 +94,6 @@
   "popup.education.lsPrecision_source_coordinates": "出典の座標",
   "popup.education.enrRemote_remote": "へき地",
   "popup.education.enrRemote_special": "特別へき地",
-  "popup.education.enrRemote_extreme": "極へき地"
+  "popup.education.enrRemote_extreme": "極へき地",
+  "popup.education.lsUnits": "{n} 件"
 }

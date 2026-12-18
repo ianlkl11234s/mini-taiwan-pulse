@@ -71,7 +71,7 @@
   "popup.education.enrCoord_manual_fill": "Coordinates were filled in manually",
   "popup.education.lsColleges": "Community colleges",
   "popup.education.lsCount": "{n}",
-  "popup.education.lsRows": "Site rows",
+  "popup.education.lsRows": "Class units registered at this address",
   "popup.education.lsKind": "Type",
   "popup.education.lsAddress": "Address",
   "popup.education.lsCollegeNames": "College names",
@@ -81,7 +81,7 @@
   "popup.education.lsNotStated": "Not stated",
   "popup.education.lsOperator": "Operator",
   "popup.education.lsPhone": "Office phone",
-  "popup.education.lsScopeCollege": "Community college points are 115 spring-term class addresses; the source has no course counts, only site rows",
+  "popup.education.lsScopeCollege": "Community college points are 115 spring-term class addresses; the source has no course details",
   "popup.education.lsScopeCenter": "Main centre only; village-level sub-sites are not included",
   "popup.education.lsPrecision": "Location precision: {precision}",
   "popup.education.lsPrecision_address_door": "street address",
@@ -94,5 +94,6 @@
   "popup.education.lsPrecision_source_coordinates": "coordinates given by the source",
   "popup.education.enrRemote_remote": "Remote",
   "popup.education.enrRemote_special": "Very remote",
-  "popup.education.enrRemote_extreme": "Extremely remote"
+  "popup.education.enrRemote_extreme": "Extremely remote",
+  "popup.education.lsUnits": "{n}"
 }
