@@ -9,6 +9,7 @@ import type { LayerParamSpec } from "../../data/layerParamsSpec";
 import { categoryMultiSelect, opacitySlider, scaleSlider } from "../../data/layerParamsSpec";
 import type { L3, PhCat, PhCatGetter, PhField, PhLayerSpec, PhPart, PhNote } from "../../data/intlLayerShared";
 import type { IeFillKey } from "./keys";
+import { l3Option } from "../../data/intlLayerShared";
 
 const l3 = (zh: string, en: string, ja: string): L3 => ({ zh, en, ja });
 const str = (v: unknown) => (v == null ? "" : String(v));
@@ -323,7 +324,7 @@ export const IE_FILL_SPECS: readonly PhLayerSpec<IeFillKey>[] = [
   },
 ];
 
-const catOptions = (spec: PhLayerSpec<IeFillKey>) => spec.cats.map((c) => ({ value: c.id, label: c.label.zh }));
+const catOptions = (spec: PhLayerSpec<IeFillKey>) => spec.cats.map((c) => l3Option(c.id, c.label));
 export const IE_FILL_PARAMS = Object.fromEntries(IE_FILL_SPECS.map((spec) => [spec.key, [
   categoryMultiSelect(spec.key, catOptions(spec)),
   opacitySlider(`${spec.key}Opacity`, spec.opacity ?? 0.85),

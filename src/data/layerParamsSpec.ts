@@ -38,7 +38,8 @@ import { MAPCHALLENGE_DAY21_YEAR_MAX, MAPCHALLENGE_DAY21_YEAR_MIN } from "./mapc
 import { MAPCHALLENGE_DAY23_INTL, mapchallengeDay23IntlOptionLabel, MAPCHALLENGE_DAY23_FOREIGN, MAPCHALLENGE_DAY23_PLACES, MAPCHALLENGE_DAY23_TERMS, MAPCHALLENGE_DAY23_VARIANT_GROUPS } from "./mapchallengeDay23Types";
 import { MAPCHALLENGE_DAY19_CATEGORY_OPTIONS, MAPCHALLENGE_DAY19_PENALTY_SCOPES, MAPCHALLENGE_DAY19_PERIODS, MAPCHALLENGE_DAY19_WINDS } from "./mapchallengeDay19Types";
 import { CATEGORY_FILTERS, categoryDefs, categoryMaskKey, categoryParamName, categoryParamOptions } from "./categoryFilters";
-import { krCatOptionIds, type KrLayerSpec } from "./intlLayerShared";
+import { krCatOptionIds, l3Option, type KrLayerSpec, type L3 } from "./intlLayerShared";
+import type { I18nContext } from "../i18n/layerText";
 import { PALETTE_IDS, type PaletteId } from "../map/palettes";
 import { defaultHeatmapPalette } from "../map/heatmapPaletteDefaults";
 import { URBAN_HEAT_MODES } from "./urbanHeatTypes";
@@ -141,6 +142,11 @@ export interface ParamSelectOption {
   label: string;
   value: string;
   disabled?: boolean;
+  /**
+   * 外文顯示文字（各國圖層規格已寫好的英日文，見 `intlLayerShared.l3Option`）。`label` 永遠是中文；
+   * 只在面板傳 i18n 時讀（`paramOptionLabel`），Agent 與黃金快照拿到的選項會拿掉這個欄位。
+   */
+  localize?: (i18n: I18nContext) => string;
 }
 
 /**
@@ -746,9 +752,10 @@ export function krMulti(out: string, label: string, options: KrOpt): MultiSelect
 /** 規格驅動的南韓層（第 3–5 波）：cats＋「其他」→ 多選；zh 標籤取規格 `label.zh`。 */
 export function krCatFilterSpecs(spec: KrLayerSpec): MultiSelectParamSpec[] {
   if (!spec.cats) return [];
-  const labels: Record<string, string> = Object.fromEntries(spec.cats.map((c) => [c.id, c.label.zh]));
-  if (spec.otherLabel) labels.other = spec.otherLabel.zh;
-  return [krMulti(`${spec.key}CatMask`, "類別", krCatOptionIds(spec).map((id) => [id, labels[id]!] as const))];
+  const labels: Record<string, L3> = Object.fromEntries(spec.cats.map((c) => [c.id, c.label]));
+  if (spec.otherLabel) labels.other = spec.otherLabel;
+  const out = `${spec.key}CatMask`;
+  return [{ ...krMulti(out, "類別", []), options: krCatOptionIds(spec).map((id) => l3Option(id, labels[id]!)) }];
 }
 
 export function heatmapPalette(key: string): PaletteParamSpec {
@@ -5365,13 +5372,13 @@ export function resolveSelectOptions(
   spec: SelectParamSpec,
   resolved: LayerParamValues,
   /** 顯示層翻譯（面板傳 `paramText`）；省略＝原中文，Agent 與黃金快照走這條 */
-  tx?: (zh: string) => string,
+  tx?: (zh: string, localize?: ParamSelectOption["localize"]) => string,
 ): ParamSelectOption[] {
   const dyn = spec.optionsByParam;
   const source = dyn
     ? (dyn.byValue[String(resolved[dyn.param] ?? "")] ?? dyn.byValue[dyn.fallback] ?? spec.options)
     : spec.options;
-  const options = tx ? source.map((o) => ({ ...o, label: tx(o.label) })) : source;
+  const options = source.map(({ localize, ...o }) => tx ? { ...o, label: tx(o.label, localize) } : o);
   const rule = spec.disableRule;
   if (!rule) return options;
   const enabled = rule.enabledWhenIn.includes(String(resolved[rule.param] ?? ""));

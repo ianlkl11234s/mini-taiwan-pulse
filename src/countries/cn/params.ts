@@ -5,6 +5,7 @@ import type { LayerParamSpec } from "../../data/layerParamsSpec";
 import { categoryMultiSelect, heatmapPalette, opacitySlider, scaleSlider, serializeMultiSelectValues } from "../../data/layerParamsSpec";
 import { densePointOpacity } from "../../map/mapStyleScale";
 import { CN_ADMIN_LEVELS, CN_DATA_SPECS, CN_PLANT_SCOPES, CN_PLANT_STATUS_DEFAULT, CN_PLANT_STATUSES, CN_RASTER_SPECS, cnCatOptions } from "./cnDataLayers";
+import { l3Option } from "../../data/intlLayerShared";
 
 export const CN_PACK_PARAMS = {
   // 中國第 0–1 波（2026-11-13，站主限定）：選項順序＝`data/cnDataLayers.ts` CN_ADMIN_LEVELS；行政邊界、人口預設省級（國家全覽 z3.4 有圖磚）
@@ -35,7 +36,7 @@ export const CN_PACK_PARAMS = {
       ...(spec.cats.length >= 2 ? [categoryMultiSelect(spec.key, cnCatOptions(spec))] : []),
       ...(spec.key === "cnPowerPlants" ? [{
         kind: "multiSelect" as const, name: "cnPowerPlantsStatus", label: "狀態", default: serializeMultiSelectValues([...CN_PLANT_STATUS_DEFAULT]),
-        options: CN_PLANT_STATUSES.map((x) => ({ label: x.label.zh, value: x.id })), out: "cnPowerPlantsStatusMask",
+        options: CN_PLANT_STATUSES.map((x) => l3Option(x.id, x.label)), out: "cnPowerPlantsStatusMask",
       }, {
         kind: "select" as const, category: "data" as const, name: "cnPowerPlantsScope", label: "範圍", default: "all",
         options: CN_PLANT_SCOPES.map((x) => ({ label: x.label, value: x.id })), out: "cnPowerPlantsScopeIdx", encode: CN_PLANT_SCOPES.map((x) => x.id),

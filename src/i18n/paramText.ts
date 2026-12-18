@@ -24,6 +24,25 @@ export function paramText(
   return (target && i18n.lookup(`param.${target.layerKey}.${target.name}`)) ?? i18n.lookup(`param.${zh}`) ?? zh;
 }
 
+/**
+ * 選項文字 → 目前語系：先用各國圖層規格的英日文（選項的 `localize`，與圖例同一份），
+ * 再查 params.json（`param.<layerKey>.<中文>` → `param.<中文>`），最後顯示中文。
+ * 英文槽仍含中日文字、或與中文完全相同時視為沒有譯文，往下一層找。
+ */
+export function paramOptionLabel(
+  zh: string,
+  localize: ((i18n: I18nContext) => string) | undefined,
+  i18n: I18nContext | undefined,
+  layerKey?: string,
+): string {
+  if (!i18n || i18n.active === "zh-TW") return zh;
+  const own = localize?.(i18n);
+  if (own && own !== zh && !(i18n.active === "en" && CJK.test(own))) return own;
+  const fromParams = paramText(zh, i18n, layerKey ? { layerKey, name: zh } : undefined);
+  // params.json 也沒有：寧可顯示各國的半譯文，也不退回整句中文
+  return fromParams !== zh ? fromParams : own || zh;
+}
+
 /** 色盤名（palettes.ts 的 `zh`）→ 目前語系，key = `enum.palette.<id>` */
 export function paletteName(id: string, zh: string, i18n: I18nContext | undefined): string {
   if (!i18n || i18n.active === "zh-TW") return zh;

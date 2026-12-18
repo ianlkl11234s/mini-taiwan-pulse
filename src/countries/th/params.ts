@@ -7,6 +7,7 @@ import { phCatOptions } from "../ph/phDataLayers";
 import { densePointOpacity, RASTER } from "../../map/mapStyleScale";
 import { TH_ADMIN_LEVELS, TH_DATA_SPECS, TH_POP_LEVELS, TH_STATUSES } from "./thDataLayers";
 import { TH_RASTER_SPECS } from "./thWavesLayers";
+import { l3Option } from "../../data/intlLayerShared";
 
 export const TH_PACK_PARAMS = {
   // 泰國第 0–1 波（2026-11-22）：選項順序＝`data/thDataLayers.ts` TH_ADMIN_LEVELS／TH_POP_LEVELS；行政邊界、人口預設 province（國家全覽 z5 有圖磚）
@@ -34,7 +35,7 @@ export const TH_PACK_PARAMS = {
       categoryMultiSelect(spec.key, phCatOptions(spec), spec.defaultCats ? serializeMultiSelectValues([...spec.defaultCats]) : undefined),
       ...(spec.statusDefault ? [{
         kind: "multiSelect" as const, name: `${spec.key}Status`, label: "狀態", default: serializeMultiSelectValues([...spec.statusDefault]),
-        options: TH_STATUSES.map((x) => ({ label: x.label.zh, value: x.id })), out: `${spec.key}StatusMask`,
+        options: TH_STATUSES.map((x) => l3Option(x.id, x.label)), out: `${spec.key}StatusMask`,
       }] : []),
       ...(spec.heat ? [heatmapPalette(spec.key)] : []),
       opacitySlider(`${spec.key}Opacity`, spec.opacity ?? (pointOnly ? densePointOpacity(spec.count) : 0.85)),

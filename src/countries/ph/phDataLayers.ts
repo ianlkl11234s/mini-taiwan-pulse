@@ -15,6 +15,7 @@ import {
   type L3, type PhCat, type PhCatGetter, type PhField, type PhLayerSpec as IntlPhLayerSpec, type PhSizeBands,
 } from "../../data/intlLayerShared";
 import { PH_WAVE_SPECS } from "./phWavesLayers";
+import { l3Option } from "../../data/intlLayerShared";
 
 export { pickL3, phCatOf, phCatOptionIds, phFileSpecs, phText, PH_CAT_OTHER_ID } from "../../data/intlLayerShared";
 export type { L3, PhCat, PhCatGetter, PhField, PhNote, PhPart, PhSizeBands } from "../../data/intlLayerShared";
@@ -642,5 +643,5 @@ export const PH_SPEC_BY_KEY: Readonly<Record<PhDataKey, PhLayerSpec>> = Object.f
 
 /** 類別多選選項（zh 標籤；layerParamsSpec 用）。 */
 export const phCatOptions = (spec: PhLayerSpec<string>): { value: string; label: string }[] =>
-  [...spec.cats.map((c) => ({ value: c.id, label: c.label.zh })), ...(spec.otherLabel ? [{ value: PH_CAT_OTHER_ID, label: spec.otherLabel.zh }] : [])];
+  [...spec.cats.map((c) => l3Option(c.id, c.label)), ...(spec.otherLabel ? [l3Option(PH_CAT_OTHER_ID, spec.otherLabel)] : [])];
 
