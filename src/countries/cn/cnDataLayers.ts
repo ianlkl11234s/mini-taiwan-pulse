@@ -10,6 +10,7 @@
 import type { CnDataKey, CnRasterKey } from "./keys";
 import { CN_PREFECTURE_NAMES } from "./cnPrefectureNames";
 import type { L3, PhCat, PhCatGetter, PhField, PhLayerSpec, PhNote, PhPart, PhSizeBands } from "../../data/intlLayerShared";
+import { l3Option } from "../../data/intlLayerShared";
 
 export type { L3 } from "../../data/intlLayerShared";
 export { pickL3 } from "../../data/intlLayerShared";
@@ -898,4 +899,4 @@ export const CN_DATA_SPECS: readonly CnLayerSpec[] = [
 export const CN_SPEC_BY_KEY: Readonly<Record<CnDataKey, CnLayerSpec>> = Object.fromEntries(CN_DATA_SPECS.map((s) => [s.key, s])) as Record<CnDataKey, CnLayerSpec>;
 
 /** 類別多選選項（zh 標籤；layerParamsSpec 用）。中國層沒有「其他」選項。 */
-export const cnCatOptions = (spec: CnLayerSpec): { value: string; label: string }[] => spec.cats.map((c) => ({ value: c.id, label: c.label.zh }));
+export const cnCatOptions = (spec: CnLayerSpec): { value: string; label: string }[] => spec.cats.map((c) => l3Option(c.id, c.label));

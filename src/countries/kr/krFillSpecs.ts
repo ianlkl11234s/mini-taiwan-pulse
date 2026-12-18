@@ -8,6 +8,7 @@ import type { LayerParamSpec } from "../../data/layerParamsSpec";
 import { categoryMultiSelect, opacitySlider, scaleSlider } from "../../data/layerParamsSpec";
 import type { L3, PhCat, PhCatGetter, PhField, PhLayerSpec, PhPart } from "../../data/intlLayerShared";
 import type { KrFillKey } from "./keys";
+import { l3Option } from "../../data/intlLayerShared";
 
 const l3 = (zh: string, en: string, ja: string): L3 => ({ zh, en, ja });
 const str = (v: unknown) => (v == null ? "" : String(v));
@@ -57,7 +58,7 @@ const periodGetter: PhCatGetter = {
 };
 const ZONE = { core: l3("核心管理區", "Core management zone", "核心管理区域"), buffer: l3("緩衝管理區", "Buffer management zone", "緩衝管理区域") };
 const SITE = { wetland: l3("海岸濕地基礎調查定點", "Coastal wetland survey site", "沿岸湿地基礎調査地点"), mpa: l3("海洋保護區調查觀察定點", "Marine protected area survey site", "海洋保護区調査観察地点") };
-const EEZ = { kr_jp_median: l3("韓日中間水域", "Korea–Japan Joint Fishery Zone", "韓日中間水域"), kr_cn_transition: l3("韓中過渡水域", "Korea–China Transitional Zone", "韓中過渡水域") };
+const EEZ = { kr_jp_median: l3("韓日中間水域", "Korea–Japan Joint Fishery Zone", "日韓中間水域"), kr_cn_transition: l3("韓中過渡水域", "Korea–China Transitional Zone", "韓中過渡水域") };
 const HEIGHT = { h0: l3("低於 1,000 m", "Under 1,000 m", "1,000 m 未満"), h1: l3("1,000–1,499 m", "1,000–1,499 m", "1,000–1,499 m"), h2: l3("1,500 m 以上", "1,500 m or higher", "1,500 m 以上") };
 const heightGetter: PhCatGetter = {
   expr: ["step", ["to-number", ["get", "height_m"], 0], "h0", 1000, "h1", 1500, "h2"],
@@ -326,7 +327,7 @@ export const KR_FILL_SPECS: readonly PhLayerSpec<KrFillKey>[] = [
 ];
 
 const catOptions = (spec: PhLayerSpec<KrFillKey>) =>
-  [...spec.cats.map((c) => ({ value: c.id, label: c.label.zh })), ...(spec.otherLabel ? [{ value: "other_brand", label: spec.otherLabel.zh }] : [])];
+  [...spec.cats.map((c) => l3Option(c.id, c.label)), ...(spec.otherLabel ? [l3Option("other_brand", spec.otherLabel)] : [])];
 export const KR_FILL_PARAMS = Object.fromEntries(KR_FILL_SPECS.map((spec) => [spec.key, [
   categoryMultiSelect(spec.key, catOptions(spec)),
   opacitySlider(`${spec.key}Opacity`, spec.opacity ?? 0.85),

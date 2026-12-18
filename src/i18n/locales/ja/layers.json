@@ -1513,5 +1513,17 @@
   "layer.operaDistQuake": "花蓮 0403 地震の崩壊と回復",
   "layer.usStateWells": "州の石油・ガス井",
   "layer.usOilGas": "石油・ガス施設とパイプライン",
-  "layer.usRenewables": "風力発電機と大規模太陽光"
+  "layer.usRenewables": "風力発電機と大規模太陽光",
+  "layer.usAirspace": "FAA 管制・特別用途空域",
+  "layer.usFuelStations": "ガソリンスタンド",
+  "layer.usHighways": "国道網",
+  "layer.usStations": "公共交通の駅・停留所",
+  "layer.usTransportHubs": "空港・港",
+  "layer.usFerryRoutes": "フェリー航路",
+  "layer.usOceanStations": "潮位観測所・ブイ観測所",
+  "layer.usNavAids": "航路標識",
+  "layer.usAdminBoundaries": "行政界",
+  "layer.usPowerGrid": "送電網",
+  "layer.usRailLines": "鉄道網",
+  "layer.usPowerPlants": "発電所"
 }

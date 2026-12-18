@@ -7,7 +7,7 @@
  * 類別色取共用類別色盤 C-5（`MAP_CATEGORICAL`），中性灰＝其他、未知。分區類面層預設透明度 ≤0.3（多層疊在一起時不遮底圖）。地名照來源語言（葡語、德頓語），欄位與類別標籤放中英日。
  * 缺值規則：null、無資料顯示「無資料」，不畫成 0（例：Atauro 的 MPI、人口未對上的 suco 與 post）。
  */
-import { PH_CAT_OTHER_ID } from "../../data/intlLayerShared";
+import { l3Option, PH_CAT_OTHER_ID } from "../../data/intlLayerShared";
 import type { L3, PhCat, PhCatGetter, PhField, PhLayerSpec, PhNote, PhPart } from "../../data/intlLayerShared";
 import type { TlDataKey } from "./keys";
 import type { LayerSourceInfo } from "../../data/layerSourceInfo";
@@ -1048,7 +1048,7 @@ export const TL_DATA_SPECS: readonly TlLayerSpec[] = [
 ];
 /** 類別多選選項（zh 標籤；layerParamsSpec 用）。 */
 export const tlCatOptions = (spec: PhLayerSpec<string>): { value: string; label: string }[] =>
-  [...spec.cats.map((c) => ({ value: c.id, label: c.label.zh })), ...(spec.otherLabel ? [{ value: PH_CAT_OTHER_ID, label: spec.otherLabel.zh }] : [])];
+  [...spec.cats.map((c) => l3Option(c.id, c.label)), ...(spec.otherLabel ? [l3Option(PH_CAT_OTHER_ID, spec.otherLabel)] : [])];
 export const TL_SPEC_BY_KEY: Readonly<Record<TlDataKey, TlLayerSpec>> = Object.fromEntries(TL_DATA_SPECS.map((s) => [s.key, s])) as Record<TlDataKey, TlLayerSpec>;
 
 // ═════════════════════════ 圖層來源表（「說明・來源」） ═════════════════════════
