@@ -3,11 +3,11 @@
 
 重現 `scripts/deploy/pull-deploy-assets.sh`（aws s3 sync include/exclude：後面的規則優先、`*` 會匹配斜線）、
 rail.tar.gz 解包、bus gunzip 與 jp-medical／jp-heights／flight-trails／embed-rail 的 install 邏輯，
-算出每個 S3 key 落地的 /data 路徑；再依 nginx.conf 判斷哪些路徑真的由 nginx 供應，最後與前端 src 的引用交集。
+算出每個 S3 key 落地的 /data 路徑；再依原 nginx.conf 的路由表（NGINX_DATA，現與 worker.js 目錄清單對齊）判斷哪些路徑真的由站台供應，最後與前端 src 的引用交集。
 
 與原版差異：輸入改成記憶體物件（由 sync_site_assets.py 從 S3 取得）；不讀 GFW manifest、不比對舊版 tree
 （輪替家族 climate／global-maritime 由 sync-rotating.mjs 負責，這裡一律排除）。
-⚠️ SYNCS／NGINX_DATA 是 nginx.conf 與 pull-deploy-assets.sh 的手抄版，那兩個檔改了要同步改這裡。
+⚠️ SYNCS／NGINX_DATA 是 pull-deploy-assets.sh 與 worker.js 目錄清單（原 nginx.conf，ZB-1 已刪）的手抄版，那兩處改了要同步改這裡。
 """
 from __future__ import annotations
 
@@ -89,7 +89,7 @@ RM_AFTER = {"/agriculture/livestock_farms.geojson", "/agriculture/slaughterhouse
 BUS_GUNZIP = ["taipei_bus_routes_v2.json", "intercity_bus_routes_v2.json",
               "pingtungcounty_bus_routes_v2.json", "tourist_shuttle_routes_v2.json"]
 
-# ── nginx.conf（origin/master）：prefix → (模式, 是否 ^~) ──
+# ── 原 nginx.conf 路由表（已刪，現以 worker.js 為準）：prefix → (模式, 是否 ^~) ──
 # data = root /data 無 fallback；fallback = root /data + try_files $uri @dist
 NGINX_DATA = {
     "geo": ("fallback", False), "h3": ("fallback", False), "bus": ("fallback", False),
@@ -107,7 +107,7 @@ NGINX_DATA = {
     "road": ("data", False), "rail": ("data", False), "embed-snapshots": ("data", False),
     "embed-rail": ("data", False), "jp-heights": ("data", True), "jp-medical": ("data", True),
     "flight-trails": ("data", True),
-    # CI-4：worker.js DATA_THEN_DIST 新增的目錄（nginx.conf 同步加 location）
+    # CI-4：worker.js DATA_THEN_DIST 新增的目錄（這裡同步加）
     "finance": ("fallback", False), "energy": ("fallback", False), "mapchallenge": ("fallback", False),
     "statistics": ("fallback", False), "state_assets": ("fallback", False),
     # 門牌搜尋公開分片：worker.js DATA_ONLY（只讀 R2）

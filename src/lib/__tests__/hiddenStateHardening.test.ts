@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Map as MapboxMap } from "mapbox-gl";
 
@@ -178,12 +177,5 @@ describe("hidden-state hardening", () => {
     // 再移除左圖時，左圖自身的 handler 仍可成對 off
     removeWasteMapboxLayers(left.map);
     expect(left.offCalls.length).toBe(left.listeners.length);
-  });
-
-  it("nginx.conf 正式站阻擋內部工具 HTML（回傳 404）", () => {
-    const nginx = readFileSync("nginx.conf", "utf8");
-    expect(nginx).toMatch(/location\s+\^~\s+\/tools\/\s*\{\s*return\s+404;\s*\}/);
-    expect(nginx).toMatch(/location\s+=\s+\/three-showcase\.html\s*\{\s*return\s+404;\s*\}/);
-    expect(nginx).toMatch(/location\s+=\s+\/statistics-accessibility-review\.html\s*\{\s*return\s+404;\s*\}/);
   });
 });

@@ -271,6 +271,8 @@ const NO_POPUP_LEDGER = new Set([
   "ieBathymetry",
   // 菲律賓第 2、6 波：Copernicus DEM 山體陰影／色別標高、GHSL 建成面積、Hansen 樹冠流失（PNG raster，無 feature 屬性；2026-11-16）
   "phTerrainHillshade", "phTerrainRelief", "phBuiltSurface", "phForestLoss",
+  // 柬埔寨 raster（2026-12-18）：Copernicus DEM 山體陰影、色別標高（PNG PMTiles，無 feature 屬性）
+  "khTerrainHillshade", "khTerrainRelief",
   // 泰國 raster（2026-11-22）：山體陰影、色別標高（PNG PMTiles，無 feature 屬性）
   "thTerrainHillshade", "thTerrainRelief", "thSoilPh", "thSoilOrganicCarbon",
   // 印尼 raster（2026-11-23）：山體陰影、色別標高、InaRISK 崩塌／淹水／多災種（PNG PMTiles，無 feature 屬性；DISPLAY_ONLY）

@@ -33,17 +33,6 @@ function cacheKey(resolution: number, date: string): string {
 
 // ── Supabase RPC ──
 
-/** 取得可用日期清單 */
-async function fetchAvailableDates(): Promise<string[]> {
-  const { data, error } = await withLoading(
-    "youbike-h3:dates",
-    "YouBike 網格日期",
-    supabase.rpc("get_youbike_h3_dates"),
-  );
-  if (error || !data) return [];
-  return (data as { date: string }[]).map((d) => d.date);
-}
-
 /** 從 Supabase RPC 載入單日 H3 聚合。失敗 / 空資料 throw（讓快取不留失敗結果） */
 async function fetchFromSupabase(
   resolution: number,
@@ -119,12 +108,4 @@ export async function loadYoubikeH3(
     console.warn(`[YouBike-H3] Failed to load res${resolution} for ${targetDate}:`, err);
     return empty;
   }
-}
-
-/**
- * Get available dates from Supabase (for multi-day navigation).
- * Returns empty array in legacy mode.
- */
-export async function getYoubikeH3Dates(): Promise<string[]> {
-  return fetchAvailableDates();
 }
