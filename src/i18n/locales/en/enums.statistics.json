@@ -612,5 +612,8 @@
   "enum.statDimValue.sector.industry": "Industry",
   "enum.statDimValue.sector.agri_forestry_fishery_animal": "Agriculture, forestry, fishery and livestock",
   "enum.statDimValue.age_group.25-34歲": "Aged 25–34",
-  "enum.statDimValue.age_group.65歲以上": "Aged 65 and over"
+  "enum.statDimValue.age_group.65歲以上": "Aged 65 and over",
+  "enum.statMetric.不識字率（戶籍）": "Illiteracy rate (registered population)",
+  "enum.statMetric.大專以上占比（依年齡層，戶籍）": "Tertiary-educated share by age group (registered population)",
+  "enum.statMetric.大專以上人口占比（戶籍）": "Tertiary-educated share (registered population)"
 }

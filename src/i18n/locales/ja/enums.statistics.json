@@ -612,5 +612,8 @@
   "enum.statDimValue.sector.industry": "工業",
   "enum.statDimValue.sector.agri_forestry_fishery_animal": "農林水産・畜産",
   "enum.statDimValue.age_group.25-34歲": "25〜34歳",
-  "enum.statDimValue.age_group.65歲以上": "65歳以上"
+  "enum.statDimValue.age_group.65歲以上": "65歳以上",
+  "enum.statMetric.不識字率（戶籍）": "非識字率（戸籍人口）",
+  "enum.statMetric.大專以上占比（依年齡層，戶籍）": "大学・専門学校以上の割合・年齢層別（戸籍人口）",
+  "enum.statMetric.大專以上人口占比（戶籍）": "大学・専門学校以上の割合（戸籍人口）"
 }

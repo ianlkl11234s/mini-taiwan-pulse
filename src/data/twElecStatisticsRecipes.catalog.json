@@ -7827,16 +7827,16 @@
       "tab_group": "用電：契約別（年）",
       "visual_theme": "utilities",
       "dataset_id": "taipower_village_nonbusiness_kwh",
-      "indicator_id": "nonbusiness_kwh_2023",
+      "indicator_id": "nonbusiness_kwh",
       "level": "village",
       "boundary_version": "VILLAGE_NLSC_1150119",
       "unit": "度",
       "aggregation": "sum",
-      "default_release_id": "y112-nonbusiness_kwh_2023-village-v1-0f5bec0e1614",
+      "default_release_id": "y112-nonbusiness_kwh-village-v1-6edc7926f422",
       "dimensions": [],
       "release_options": [
         {
-          "release_id": "y112-nonbusiness_kwh_2023-village-v1-0f5bec0e1614",
+          "release_id": "y112-nonbusiness_kwh-village-v1-6edc7926f422",
           "period_start": "2023-01-01",
           "period_end": "2023-12-31",
           "dimensions": {}
@@ -7878,7 +7878,7 @@
       "publisher": "台灣電力股份有限公司",
       "license": "政府資料開放授權條款-第1版",
       "source_landing_url": "https://data.gov.tw/dataset/83418",
-      "source_download_url": "https://data.gov.tw/dataset/83418",
+      "source_download_url": "https://service.taipower.com.tw/data/opendata/apply/file/d007021/001.csv",
       "source_title": "台灣電力公司各縣市非營業用戶售電量（data.gov.tw 83418 等 19 份）"
     }
   ],
