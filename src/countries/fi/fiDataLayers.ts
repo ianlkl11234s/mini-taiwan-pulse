@@ -1069,7 +1069,7 @@ export const FI_DATA_SPECS: readonly FiLayerSpec[] = [
     cats: [
       idc("esker", AMBER, "蛇丘（harju）", "Esker (harju)", "エスカー（harju）"),
       idc("marginal", ORANGE, "冰緣堆積（reunamuodostuma）", "Ice-marginal formation", "氷縁堆積（reunamuodostuma）"),
-      idc("shore", CYAN, "古海岸堆積", "Shore deposit", "古海岸堆積"),
+      idc("shore", CYAN, "古海岸堆積", "Shore deposit", "古海岸の堆積物"),
       idc("delta", TEAL, "三角洲", "Delta", "三角州"),
     ],
     otherColor: GREY, otherLabel: l3("其他、未分類", "Other or unclassified", "その他・未分類"),

@@ -52,7 +52,7 @@ export function TaichungA3Legend() {
     <CountRows domain="taichungA3Vehicle" options={TAICHUNG_A3_VEHICLE_OPTIONS} />
     <DenseHeatmapLegendRow layers={["trafficAccidentsTaichungA3"]} />
     <LegendNote>
-      {i18n.t("legend.civic.taichungA3Period", { period: TAICHUNG_A3_PERIOD })}<br />
+      {i18n.t("legend.civic.taichungA3Period", { period: enumLabel("taichungA3Period", TAICHUNG_A3_PERIOD, TAICHUNG_A3_PERIOD, i18n) })}<br />
       {i18n.t("legend.civic.taichungA3Note")}
     </LegendNote>
   </div>;
