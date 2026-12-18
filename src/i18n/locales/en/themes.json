@@ -585,5 +585,20 @@
   "theme.農林道路": "Farm & Forest Tracks",
   "theme.運河": "Canals",
   "theme.金融與郵政": "Finance & Post",
-  "theme.政治": "Politics"
+  "theme.政治": "Politics",
+  "theme.公共工程": "Public Works",
+  "theme.可及性": "Accessibility",
+  "theme.援助專案": "Aid Projects",
+  "theme.文化場館": "Cultural Venues",
+  "theme.暴露": "Exposure",
+  "theme.植被": "Vegetation",
+  "theme.橋梁與隧道": "Bridges & Tunnels",
+  "theme.步道": "Trails",
+  "theme.歷史與紀念地": "Historic Sites",
+  "theme.物種": "Species",
+  "theme.社經指標": "Socioeconomic Indicators",
+  "theme.糧價市場": "Food-price Markets",
+  "theme.自然景點": "Natural Attractions",
+  "theme.貧窮": "Poverty",
+  "theme.銀行與郵局": "Banks & Post"
 }

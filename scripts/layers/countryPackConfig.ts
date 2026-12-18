@@ -271,6 +271,13 @@ export const COUNTRY_PACK_CONFIG: Record<string, CountryPackConfig> = {
     rename: {},
     keyType: "KhDataKey",
   },
+  TL: {
+    dir: "tl",
+    nameZh: "東帝汶",
+    dedicated: [],
+    rename: {},
+    keyType: "TlDataKey",
+  },
   JP: {
     dir: "jp",
     nameZh: "日本",

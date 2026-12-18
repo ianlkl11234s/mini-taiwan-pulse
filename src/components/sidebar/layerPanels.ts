@@ -210,6 +210,10 @@ export const SINGAPORE_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(SINGA
 export const CAMBODIA_THEMES = withoutStatisticsLayers(scopeThemes("KH"));
 /** 柬埔寨：沿用全站大分類。 */
 export const CAMBODIA_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(CAMBODIA_THEMES);
+/** 東帝汶（2026-12-18 第 0–8 波，全境含 Oecusse 飛地與 Atauro 島）：統計不涵蓋。 */
+export const TIMOR_LESTE_THEMES = withoutStatisticsLayers(scopeThemes("TL"));
+/** 東帝汶：沿用全站大分類。 */
+export const TIMOR_LESTE_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(TIMOR_LESTE_THEMES);
 /** 中國：沿用全站大分類。 */
 export const CHINA_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(CHINA_THEMES);
 export const PUERTO_RICO_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(PUERTO_RICO_THEMES);
@@ -246,6 +250,7 @@ const COUNTRY_LAYER_THEMES: Record<CountryCode, { themes: ThemeDef[]; macroGroup
   MT: { themes: MALTA_THEMES, macroGroups: MALTA_MACRO_GROUPS },
   SG: { themes: SINGAPORE_THEMES, macroGroups: SINGAPORE_MACRO_GROUPS },
   KH: { themes: CAMBODIA_THEMES, macroGroups: CAMBODIA_MACRO_GROUPS },
+  TL: { themes: TIMOR_LESTE_THEMES, macroGroups: TIMOR_LESTE_MACRO_GROUPS },
   CN: { themes: CHINA_THEMES, macroGroups: CHINA_MACRO_GROUPS },
   PR: { themes: PUERTO_RICO_THEMES, macroGroups: PUERTO_RICO_MACRO_GROUPS },
   GU: { themes: GUAM_THEMES, macroGroups: GUAM_MACRO_GROUPS },
