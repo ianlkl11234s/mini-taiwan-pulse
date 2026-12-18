@@ -6,7 +6,7 @@
  * 類別色取共用類別色盤 C-5（`MAP_CATEGORICAL`），中性灰＝其他、未知。f_code 等來源類別碼沒有代碼表，不自行命名等級。
  * 資料、處理、授權原句見 taipei-gis-analytics `docs/topic-research/brunei_opendata/waves/PLAN.md` 與各 `_manifest.json`。
  */
-import { PH_CAT_OTHER_ID } from "../../data/intlLayerShared";
+import { l3Option, PH_CAT_OTHER_ID } from "../../data/intlLayerShared";
 import type { L3, PhCat, PhCatGetter, PhField, PhLayerSpec, PhNote, PhPart, PhSizeBands } from "../../data/intlLayerShared";
 import type { BnDataKey } from "./keys";
 import type { LayerSourceInfo } from "../../data/layerSourceInfo";
@@ -1029,7 +1029,7 @@ export const BN_DATA_SPECS: readonly BnLayerSpec[] = [
 ];
 /** 類別多選選項（zh 標籤；layerParamsSpec 用）。 */
 export const bnCatOptions = (spec: PhLayerSpec<string>): { value: string; label: string }[] =>
-  [...spec.cats.map((c) => ({ value: c.id, label: c.label.zh })), ...(spec.otherLabel ? [{ value: PH_CAT_OTHER_ID, label: spec.otherLabel.zh }] : [])];
+  [...spec.cats.map((c) => l3Option(c.id, c.label)), ...(spec.otherLabel ? [l3Option(PH_CAT_OTHER_ID, spec.otherLabel)] : [])];
 export const BN_SPEC_BY_KEY: Readonly<Record<BnDataKey, BnLayerSpec>> = Object.fromEntries(BN_DATA_SPECS.map((s) => [s.key, s])) as Record<BnDataKey, BnLayerSpec>;
 
 // ═════════════════════════ 圖層來源表（「說明・來源」） ═════════════════════════
