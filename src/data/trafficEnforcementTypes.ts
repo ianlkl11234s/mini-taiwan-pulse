@@ -70,9 +70,10 @@ export const HOTSPOT_SOURCE = {
   license: OGDL_TW,
   fetched_at: "2026-12-18",
 } as const;
+/** 年份選單索引 → 檔案年份（明確對照；對照表以外的索引兩年都不顯示，不默默當成某一年）。 */
+export const HOTSPOT_YEAR_BY_INDEX: Readonly<Record<number, 2025 | 2026>> = { 0: 2025, 1: 2026 };
 export function hotspotYearInFile(idx: number | undefined, year: 2025 | 2026): boolean {
-  // 2025＝索引 0；其餘索引一律當 2026（只有兩個選項）
-  return year === 2025 ? (idx ?? 0) === 0 : (idx ?? 0) >= 1;
+  return HOTSPOT_YEAR_BY_INDEX[idx ?? 0] === year;
 }
 export const hotspotRadius = (scale: number): unknown[] => ["interpolate", ["linear"], ["zoom"],
   5, ["*", scale, ["interpolate", ["linear"], ["sqrt", ["to-number", ["get", "cases"], 1]], 4, 1.5, 9, 3]],
