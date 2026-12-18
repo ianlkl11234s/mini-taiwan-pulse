@@ -27,8 +27,7 @@ import { compareCircleReference, compareDotUnit, statisticsRightStoreKey } from 
 import { dataDotUnit, dotTotal } from '../../map/statisticsDots';
 import { CompareStatisticsLegend, type StatisticsLegendPart } from '../compare/CompareStatisticsLegend';
 import { useStatisticsRecipeDetails } from '../../hooks/useStatisticsRecipeDetails';
-import { enumLabel } from '../../i18n/dataText';
-import { STATISTICS_CATEGORY_CODE_UNIT, boundaryVersionLabel, humanizeStatisticsText, statisticsDimensionSummary, statisticsDisclosure, statisticsLocationBasis, statisticsPeriodLabel, statisticsAvailabilityLabel } from '../../data/statisticsLabels';
+import { STATISTICS_CATEGORY_CODE_UNIT, boundaryVersionLabel, humanizeStatisticsText, statisticsDimensionSummary, statisticsDisclosure, statisticsLocationBasis, statisticsPeriodLabel, statisticsAvailabilityLabel, statisticsLegendNote } from '../../data/statisticsLabels';
 import { unparseableStatisticsReleaseCount } from '../../data/statisticsSelection';
 import { localeStore, useLocale, type LocaleSnapshot } from '../../state/localeStore';
 import type { MessageKey } from '../../i18n/keys';
@@ -259,12 +258,12 @@ export function StatisticsLegendView({ layerKey, storeKey = layerKey, part }: { 
   const landslide = getLandslideRecipe(baseKey);
   const atlas = getAtlasRecipe(baseKey);
   const atlasScaleRaw = atlas ? atlasScaleNote(baseKey, state.selection?.dimensions) : undefined;
-  const atlasScale = atlasScaleRaw ? enumLabel('statLegendNote', atlasScaleRaw, atlasScaleRaw, i18n) : undefined;
+  const atlasScale = atlasScaleRaw ? statisticsLegendNote(atlasScaleRaw, i18n) : undefined;
   // 二元圖例（自來水不合格：有／無；金融服務欠缺鄉鎮：名單內／外）不是連續色階，不顯示「淺 → 深」通用說明。
-  const atlasBinaryRows = atlas ? atlasBinaryLegendRows(atlas, recipe.colors)?.map(row => ({ ...row, label: enumLabel('statLegendNote', row.label, row.label, i18n) })) ?? null : null;
+  const atlasBinaryRows = atlas ? atlasBinaryLegendRows(atlas, recipe.colors)?.map(row => ({ ...row, label: statisticsLegendNote(row.label, i18n) })) ?? null : null;
   // 類別型（最高黨）：每類一列、用類別名（不顯示門檻區間與「淺 → 深」）。
-  const atlasCategoryLegend = atlas ? atlasCategoryLegendRows(atlas)?.map(row => ({ color: row.color, label: enumLabel('statLegendNote', row.label, row.label, i18n) })) ?? null : null;
-  const binaryRows = (environment ? environmentLegendRows(environment, recipe.colors) : null) ?? atlasBinaryRows ?? atlasCategoryLegend;
+  const atlasCategoryLegend = atlas ? atlasCategoryLegendRows(atlas)?.map(row => ({ color: row.color, label: statisticsLegendNote(row.label, i18n) })) ?? null : null;
+  const binaryRows = (environment ? environmentLegendRows(environment, recipe.colors)?.map(row => ({ ...row, label: statisticsLegendNote(row.label, i18n) })) : null) ?? atlasBinaryRows ?? atlasCategoryLegend;
   // 呈現方式＝比例圓：色階列換成三圓套疊；點密度：換成「一點＝N」（圖例只負責顯示，切換在圖層控制區）；缺值斜線等狀態列照舊
   const presentation = statisticsPresentationMode(layerKey);
   const circle = presentation === 'circle';
@@ -278,7 +277,7 @@ export function StatisticsLegendView({ layerKey, storeKey = layerKey, part }: { 
   const loadState = <>{state.loading && <span>{tr('statistics.legend.loading')}</span>}{state.error && <span role="alert" title={i18n.active === 'zh-TW' ? undefined : state.error}>{i18n.active === 'zh-TW' ? state.error : tr('statistics.loadFailed')}</span>}</>;
   const rows = dots ? <StatisticsDotLegend layerKey={layerKey} data={state.data} unit={statisticsUnit(recipe.unit, i18n)} color={recipe.colors[recipe.colors.length - 1]!} />
     : circle ? <StatisticsCircleLegend layerKey={layerKey} data={state.data} level={recipe.level} unit={statisticsUnit(recipe.unit, i18n)} color={recipe.colors[recipe.colors.length - 1]!} isDark={t.isDark} />
-    : (binaryRows || statisticsLegendRows(recipe, social?.format ?? labor?.format ?? environment?.format ?? demographics?.format ?? addiction?.format ?? landslide?.format ?? atlas?.format, i18n)).map((row, index, all) => { const own = index === all.length - 1 ? atlas?.legend.last_class_label : index === 0 ? atlas?.legend.first_class_label : null; return own ? { ...row, label: enumLabel('statLegendNote', own, own, i18n) } : row; }).map(({ color, label }) => <LegendRow key={`${color}:${label}`} swatch={<SwatchSquare color={color} />}>{label}</LegendRow>);
+    : (binaryRows || statisticsLegendRows(recipe, social?.format ?? labor?.format ?? environment?.format ?? demographics?.format ?? addiction?.format ?? landslide?.format ?? atlas?.format, i18n)).map((row, index, all) => { const own = index === all.length - 1 ? atlas?.legend.last_class_label : index === 0 ? atlas?.legend.first_class_label : null; return own ? { ...row, label: statisticsLegendNote(own, i18n) } : row; }).map(({ color, label }) => <LegendRow key={`${color}:${label}`} swatch={<SwatchSquare color={color} />}>{label}</LegendRow>);
   // 比較合成圖例：右側載入中／失敗要單獨顯示（共用色階時只畫左側 rows，右側狀態不能被吞掉）
   if (part === 'status') return state.loading || state.error ? <div style={{ fontSize: FONT_SIZE.sm, color: t.textDefault, display: 'grid', gap: 4 }}>{loadState}</div> : null;
   if (part === 'period') return <span>{(state.release ? statisticsDimensionSummary(state.selection?.dimensions, state.release, recipe.dataset_id, i18n) : '') || period}</span>;
@@ -292,7 +291,7 @@ export function StatisticsLegendView({ layerKey, storeKey = layerKey, part }: { 
   const features = state.data?.features ?? [];
   const present = (kind: string) => features.some(feature => feature.properties?.status === kind);
   const shortLabel = (text: string) => text.split(/[（(]/)[0]!.trim() || text;
-  const atlasStatus = atlas ? atlasStatusLegendRows(atlas).filter(({ kind }) => part === 'notes' || present(kind)).map(row => ({ ...row, full: enumLabel('statLegendNote', row.label, row.label, i18n) })) : [];
+  const atlasStatus = atlas ? atlasStatusLegendRows(atlas).filter(({ kind }) => part === 'notes' || present(kind)).map(row => ({ ...row, full: statisticsLegendNote(row.label, i18n) })) : [];
   const availability = state.health?.availability;
   const health = state.health;
   const coverageIncomplete = Boolean(health?.coverage_status) && health!.coverage_status !== 'COMPLETE'
@@ -301,8 +300,8 @@ export function StatisticsLegendView({ layerKey, storeKey = layerKey, part }: { 
     ? tr('statistics.legend.coverageShort', { numerator: health!.coverage_numerator.toLocaleString(i18n.active), denominator: health!.coverage_denominator.toLocaleString(i18n.active), area: statisticsCoverageAreaLabel(recipe, i18n) })
     : coverageIncomplete ? tr('statistics.legend.coveragePartial') : null;
   const fullSwatchRows = <>
-    {addiction && addictionStatusLegendRows(addiction).map(({ kind, hatch, label }) => <LegendRow key={kind} swatch={<SwatchHatch kind={hatch} />}>{label}</LegendRow>)}
-    {landslide?.status_labels.missing && <LegendRow swatch={<SwatchHatch kind="missing" />}>{tr('statistics.legend.hatchLabel', { label: landslide.status_labels.missing })}</LegendRow>}
+    {addiction && addictionStatusLegendRows(addiction).map(({ kind, hatch, label }) => <LegendRow key={kind} swatch={<SwatchHatch kind={hatch} />}>{statisticsLegendNote(label, i18n)}</LegendRow>)}
+    {landslide?.status_labels.missing && <LegendRow swatch={<SwatchHatch kind="missing" />}>{tr('statistics.legend.hatchLabel', { label: statisticsLegendNote(landslide.status_labels.missing, i18n) })}</LegendRow>}
     {atlasStatus.map(({ kind, hatch, solid, full }) => <LegendRow key={kind} swatch={solid ? <SwatchSquare color={STATISTICS_CATEGORY_NOT_APPLICABLE_COLOR} /> : <SwatchHatch kind={hatch} />}>{part === 'notes' ? full : shortLabel(full)}</LegendRow>)}
     {!addiction && !landslide && !atlas && <LegendRow swatch={<SwatchHatch kind="missing" />}>{tr(dots && (social || labor || environment || demographics) ? 'statistics.legend.hatchDots' : circle && (social || labor || environment || demographics) ? 'statistics.legend.hatchCircle' : social || labor || environment || demographics ? 'statistics.legend.hatchSocial' : 'statistics.legend.hatchDefault')}</LegendRow>}
     {(agri || social) && <LegendRow swatch={<SwatchHatch kind="suppressed" />}>{tr('statistics.legend.crossHatch')}</LegendRow>}
@@ -317,21 +316,21 @@ export function StatisticsLegendView({ layerKey, storeKey = layerKey, part }: { 
     {'freshness' in recipe && <span>{tr('statistics.legend.freshness', { value: String(recipe.freshness), frequency: statisticsFrequency(recipe.frequency, i18n) })}</span>}
     {/* 比較模式的合成圖例標題已有「淺 → 深」，notes 不重複 */}
     {!sized && part !== 'notes' && scaleNote && <span>{scaleNote}</span>}
-    {addiction?.level === 'prosecutor_district' && <span>{PROSECUTOR_DISTRICT_LEGEND_NOTE}</span>}
-    {addiction?.legend.zero_note && <span>{addiction.legend.zero_note}</span>}
-    {landslide?.legend.zero_note && <span>{landslide.legend.zero_note}</span>}
-    {landslide?.legend.display_note && <span>{landslide.legend.display_note}</span>}
-    {atlas?.legend.zero_note && <span>{enumLabel('statLegendNote', atlas.legend.zero_note, atlas.legend.zero_note, i18n)}</span>}
-    {atlas?.legend.display_note && <span>{enumLabel('statLegendNote', atlas.legend.display_note, atlas.legend.display_note, i18n)}</span>}
-    {atlas?.legend.notes?.filter(note => !SOURCE_NOTE.test(note)).map((note) => <span key={note}>{enumLabel('statLegendNote', note, note, i18n)}</span>)}
+    {addiction?.level === 'prosecutor_district' && <span>{statisticsLegendNote(PROSECUTOR_DISTRICT_LEGEND_NOTE, i18n)}</span>}
+    {addiction?.legend.zero_note && <span>{statisticsLegendNote(addiction.legend.zero_note, i18n)}</span>}
+    {landslide?.legend.zero_note && <span>{statisticsLegendNote(landslide.legend.zero_note, i18n)}</span>}
+    {landslide?.legend.display_note && <span>{statisticsLegendNote(landslide.legend.display_note, i18n)}</span>}
+    {atlas?.legend.zero_note && <span>{statisticsLegendNote(atlas.legend.zero_note, i18n)}</span>}
+    {atlas?.legend.display_note && <span>{statisticsLegendNote(atlas.legend.display_note, i18n)}</span>}
+    {atlas?.legend.notes?.filter(note => !SOURCE_NOTE.test(note)).map((note) => <span key={note}>{statisticsLegendNote(note, i18n)}</span>)}
     {part !== 'notes' && atlasStatus.filter(({ full }) => shortLabel(full) !== full).map(({ kind, full }) => <span key={kind}>{full}</span>)}
-    {agri && <span>{tr('statistics.legend.notReported', { label: agri.legend.not_reported_label })}</span>}
+    {agri && <span>{tr('statistics.legend.notReported', { label: statisticsLegendNote(agri.legend.not_reported_label, i18n) })}</span>}
     {labor && <><span>{tr('statistics.legend.locationBasis', { value: statisticsLocationBasis(laborLocationSemantics(labor), i18n) })}</span><span>{tr('statistics.legend.boundaryDisclosed', { boundary: boundaryVersionLabel(labor.boundary_version, i18n) })}</span></>}
     {/* 比例圓不用固定色階門檻：改說明最大圓的參考值會隨期別變（人口類照舊帶來源） */}
     {circle && <span>{demographics ? tr('statistics.legend.circleReferenceSource', { provider: demographicsSource(demographics).provider }) : tr('statistics.legend.circleReference')}</span>}
     {dots && <span>{demographics ? tr('statistics.legend.dotReferenceSource', { provider: demographicsSource(demographics).provider }) : tr('statistics.legend.dotReference')}</span>}
     {sized && (addiction ?? atlas) && <span>{tr('statistics.legend.locationBasis', { value: statisticsLocationBasis((addiction ?? atlas)!.location_semantics, i18n) })}</span>}
-    {!sized && demographics && <span>{tr('statistics.legend.fixedDemographics', { provider: demographicsSource(demographics).provider })}</span>}
+    {!sized && demographics && <span>{tr('statistics.legend.fixedDemographics', { provider: statisticsPublisher(demographicsSource(demographics).provider, i18n) })}</span>}
     {!sized && addiction && <span>{tr('statistics.legend.fixedAddiction', { value: statisticsLocationBasis(addiction.location_semantics, i18n) })}</span>}
     {!sized && landslide && <span>{tr('statistics.legend.fixedLandslide')}</span>}
     {!sized && atlas && <span>{tr('statistics.legend.fixedAtlas', { dims: atlas.dimensions.length && atlas.legend.by_dimension ? tr('statistics.legend.perDimensionThresholds') : '', value: statisticsLocationBasis(atlas.location_semantics, i18n) })}</span>}

@@ -4,7 +4,7 @@
  * 資料、處理、授權原句見 taipei-gis-analytics `docs/topic-research/estonia_opendata/waves/PLAN.md` 與各 `_manifest.json`。
  * 類別色取共用類別色盤 C-5（`MAP_CATEGORICAL`），中性灰＝其他、未知。來源欄位多為愛沙尼亞文原文，popup 以「（原文）」標示，主要類別另附中英日對照。
  */
-import { PH_CAT_OTHER_ID } from "../../data/intlLayerShared";
+import { l3Option, PH_CAT_OTHER_ID } from "../../data/intlLayerShared";
 import type { L3, PhCat, PhCatGetter, PhField, PhLayerSpec, PhNote, PhPart } from "../../data/intlLayerShared";
 import type { EeDataKey } from "./keys";
 import type { LayerSourceInfo } from "../../data/layerSourceInfo";
@@ -74,8 +74,8 @@ const YES_NO: Record<string, L3> = { Jah: l3("是", "Yes", "はい"), Ei: l3("�
 const ADMIN_CATS: readonly PhCat[] = [
   cat("country", ["country"], "#cbd5e1", "國界", "National boundary", "国境", { parts: ["ee-admin-country-line"] }),
   cat("maakond", ["maakond"], "#94a3b8", "縣界（15）", "County boundary (15)", "県境（15）", { parts: ["ee-admin-maakond-line", "ee-admin-maakond-fill"] }),
-  cat("omavalitsus", ["omavalitsus"], "#64748b", "地方政府界（78，z5 起）", "Municipal boundary (78, from z5)", "自治体境界（78、z5 以上）", { parts: ["ee-admin-omavalitsus-line", "ee-admin-omavalitsus-fill"] }),
-  cat("asustusyksus", ["asustusyksus"], "#475569", "村鎮界（4,707，z9 起）", "Settlement boundary (4,707, from z9)", "集落境界（4,707、z9 以上）", { parts: ["ee-admin-asustusyksus-line", "ee-admin-asustusyksus-fill"] }),
+  cat("omavalitsus", ["omavalitsus"], "#64748b", "地方政府界（78，放大後顯示）", "Municipal boundary (78, shown when zoomed in)", "自治体境界（78、拡大時に表示）", { parts: ["ee-admin-omavalitsus-line", "ee-admin-omavalitsus-fill"] }),
+  cat("asustusyksus", ["asustusyksus"], "#475569", "村鎮界（4,707，放大後顯示）", "Settlement boundary (4,707, shown when zoomed in)", "集落境界（4,707、拡大時に表示）", { parts: ["ee-admin-asustusyksus-line", "ee-admin-asustusyksus-fill"] }),
 ];
 const AY_TYPE: Record<string, L3> = {
   küla: l3("村（küla）", "Village (küla)", "村（küla）"), alevik: l3("小鎮（alevik）", "Small borough (alevik)", "小町（alevik）"), alev: l3("鎮（alev）", "Borough (alev)", "町（alev）"),
@@ -108,8 +108,8 @@ const DENSITY_CATS: readonly PhCat[] = [
 const ROAD_CATS: readonly PhCat[] = [
   cat("10", ["10"], ORANGE, "主要幹道（Põhimaantee）", "Main road (Põhimaantee)", "主要幹線道路（Põhimaantee）"),
   cat("20", ["20"], AMBER, "基本公路（Tugimaantee）", "Basic road (Tugimaantee)", "基幹道路（Tugimaantee）"),
-  cat("30", ["30"], GREY, "次要公路（Kõrvalmaantee，z8 起）", "Secondary road (Kõrvalmaantee, from z8)", "副道路（Kõrvalmaantee、z8 以上）"),
-  cat("40", ["40"], CYAN, "匝道、連絡道（z8 起）", "Ramp / connector (from z8)", "ランプ・連絡路（z8 以上）"),
+  cat("30", ["30"], GREY, "次要公路（Kõrvalmaantee，放大後顯示）", "Secondary road (Kõrvalmaantee, shown when zoomed in)", "副道路（Kõrvalmaantee、拡大時に表示）"),
+  cat("40", ["40"], CYAN, "匝道、連絡道（放大後顯示）", "Ramp / connector (when zoomed in)", "ランプ・連絡路（拡大時に表示）"),
 ];
 const SURFACE: Record<string, L3> = { Püsikate: l3("鋪面", "Paved", "舗装"), Kruuskate: l3("碎石", "Gravel", "砂利"), Pinnas: l3("土路", "Earth", "土") };
 const RAIL_CATS: readonly PhCat[] = [
@@ -117,7 +117,7 @@ const RAIL_CATS: readonly PhCat[] = [
   cat("Harutee", ["Harutee"], BLUE, "支線、站場線（Harutee）", "Branch / yard track (Harutee)", "支線・構内線（Harutee）", { parts: ["ee-railways-line"] }),
   cat("Kõrvaltee", ["Kõrvaltee", "other"], GREY, "側線、其他", "Siding / other", "側線・その他", { parts: ["ee-railways-line"] }),
   cat("tram", ["tram"], AMBER, "電車、纜車", "Tram / cableway", "路面電車・索道", { parts: ["ee-railways-line"] }),
-  cat("station", ["rongipeatus"], CYAN, "火車站（z6 起）", "Railway stop (from z6)", "駅（z6 以上）", { parts: ["ee-railways-stations-circle"] }),
+  cat("station", ["rongipeatus"], CYAN, "火車站（放大後顯示）", "Railway stop (when zoomed in)", "駅（拡大時に表示）", { parts: ["ee-railways-stations-circle"] }),
 ];
 const railGetter: PhCatGetter = {
   expr: ["match", ["coalesce", ["get", "gauge"], ""], ["Trammitee", "Köistee"], "tram", ["match", ["coalesce", ["get", "importance"], ""], "Põhitee", "Põhitee", "Harutee", "Harutee", "Kõrvaltee", "Kõrvaltee", "other"]],
@@ -132,8 +132,8 @@ const IMPORTANCE: Record<string, L3> = {
   Põhitee: l3("主線", "Main line", "本線"), Harutee: l3("支線、站場線", "Branch / yard track", "支線・構内線"), Kõrvaltee: l3("側線", "Siding", "側線"), "Ei ole rakendatav": l3("不適用", "Not applicable", "該当なし"),
 };
 const BUS_CATS: readonly PhCat[] = [
-  cat("bussijaam", ["bussijaam"], AMBER, "巴士總站（20，z6 起）", "Bus station (20, from z6)", "バスターミナル（20、z6 以上）", { radius: 5 }),
-  cat("bussipeatus", ["bussipeatus"], BLUE, "公車站（16,388，z9 起）", "Bus stop (16,388, from z9)", "バス停（16,388、z9 以上）"),
+  cat("bussijaam", ["bussijaam"], AMBER, "巴士總站（20，放大後顯示）", "Bus station (20, shown when zoomed in)", "バスターミナル（20、拡大時に表示）", { radius: 5 }),
+  cat("bussipeatus", ["bussipeatus"], BLUE, "公車站（16,388，放大後顯示）", "Bus stop (16,388, shown when zoomed in)", "バス停（16,388、拡大時に表示）"),
 ];
 const SCHOOL_TYPE: Record<string, L3> = {
   "põhikool või gümnaasium": l3("中小學、高中", "Basic school / gymnasium", "小中学校・高校"), "koolieelne lasteasutus": l3("幼兒園（學前機構）", "Pre-school institution", "就学前施設"),
@@ -157,20 +157,20 @@ const HOSP_CATS: readonly PhCat[] = [
   cat("central", ["keskhaigla"], AMBER, "中央醫院（23）", "Central hospital (23)", "中央病院（23）", { radius: 5 }),
   cat("general", ["üldhaigla"], BLUE, "一般醫院（24）", "General hospital (24)", "一般病院（24）", { radius: 4.5 }),
   cat("other", ["muu haigla, määratlemata", "taastusravihaigla"], VIOLET, "其他、復健醫院（22）", "Other / rehabilitation (22)", "その他・リハビリ（22）"),
-  cat("ambulance", ["kiirabibaas"], CYAN, "救護站（62，z7 起）", "Ambulance base (62, from z7)", "救急ステーション（62、z7 以上）"),
+  cat("ambulance", ["kiirabibaas"], CYAN, "救護站（62，放大後顯示）", "Ambulance base (62, shown when zoomed in)", "救急ステーション（62、拡大時に表示）"),
 ];
 const voltGetter = mapGetter("voltage_kv", { "330": "330", "110": "110", "35": "35", "20": "mv", "15": "mv", "10": "mv", "6": "mv" }, "unknown");
 const POWER_CATS: readonly PhCat[] = [
   cat("330", ["330"], MAGENTA, "330 kV", "330 kV", "330 kV"),
   cat("110", ["110"], ORANGE, "110 kV", "110 kV", "110 kV"),
   cat("35", ["35"], AMBER, "35 kV", "35 kV", "35 kV"),
-  cat("mv", ["mv"], BLUE, "6–20 kV 配電線（z8 起）", "6–20 kV distribution (from z8)", "6–20 kV 配電線（z8 以上）"),
-  cat("unknown", ["unknown"], GREY, "電壓未標（z8 起）", "Voltage not recorded (from z8)", "電圧未記載（z8 以上）"),
+  cat("mv", ["mv"], BLUE, "6–20 kV 配電線（放大後顯示）", "6–20 kV distribution (when zoomed in)", "6–20 kV 配電線（拡大時に表示）"),
+  cat("unknown", ["unknown"], GREY, "電壓未標（放大後顯示）", "Voltage not recorded (when zoomed in)", "電圧未記載（拡大時に表示）"),
 ];
 const FUEL_CATS: readonly PhCat[] = [
   cat("tankla", ["tankla"], AMBER, "加油站（497）", "Fuel station (497)", "ガソリンスタンド（497）", { parts: ["ee-fuel-circle"] }),
   cat("gaasitankla", ["gaasitankla"], ORANGE, "瓦斯加氣站（80）", "Gas station (LPG / CNG, 80)", "ガススタンド（LPG／CNG、80）", { parts: ["ee-gas-circle"] }),
-  cat("laadimispunkt", ["laadimispunkt"], CYAN, "電動車快充站（465，z8 起）", "EV charging point (465, from z8)", "EV 充電スポット（465、z8 以上）", { parts: ["ee-charging-circle"] }),
+  cat("laadimispunkt", ["laadimispunkt"], CYAN, "電動車快充站（465，放大後顯示）", "EV charging point (465, shown when zoomed in)", "EV 充電スポット（465、拡大時に表示）", { parts: ["ee-charging-circle"] }),
 ];
 const FUEL_TYPE: Record<string, L3> = {
   tankla: l3("加油站", "Fuel station", "ガソリンスタンド"), "autonoomse elektritoitega tankla": l3("加油站（獨立供電）", "Fuel station (off-grid power)", "ガソリンスタンド（独立電源）"),
@@ -190,7 +190,7 @@ const PORT_CATS: readonly PhCat[] = [
   cat("air_former", ["air_former"], GREY, "舊機場、停用（18）", "Former / disused airfield (18)", "旧・使用停止飛行場（18）", { parts: ["ee-airfields-circle"] }),
   cat("ferry", ["ferry"], CYAN, "渡輪碼頭（26）", "Ferry terminal (26)", "フェリーターミナル（26）", { parts: ["ee-ferry-circle"], radius: 5 }),
   cat("port", ["port"], BLUE, "港口（48）", "Port (48)", "港（48）", { parts: ["ee-ports-circle"], radius: 4.5 }),
-  cat("small", ["small"], TEAL, "小型港、非正式港（218，z8 起）", "Small / unofficial harbour (218, from z8)", "小型港・非公式港（218、z8 以上）", { parts: ["ee-ports-circle"] }),
+  cat("small", ["small"], TEAL, "小型港、非正式港（218，放大後顯示）", "Small / unofficial harbour (218, shown when zoomed in)", "小型港・非公式港（218、拡大時に表示）", { parts: ["ee-ports-circle"] }),
 ];
 const ACC_KIND: Record<string, L3> = {
   Kokkupõrge: l3("碰撞", "Collision", "衝突"), Ühesõidukiõnnetus: l3("單車事故", "Single-vehicle", "単独事故"), Jalakäijaõnnetus: l3("行人事故", "Pedestrian", "歩行者事故"),
@@ -255,7 +255,7 @@ const FLOOD_CATS: readonly PhCat[] = [
   cat("inland", ["2"], BLUE, "河川、降雨融雪洪水（9）", "River / rain and snowmelt flooding (9)", "河川・降雨融雪洪水（9）"),
 ];
 const KARST_CATS: readonly PhCat[] = [
-  cat("spring", ["spring"], CYAN, "泉（1,953，z8 起）", "Spring (1,953, from z8)", "湧水（1,953、z8 以上）", { parts: ["ee-springs-circle"] }),
+  cat("spring", ["spring"], CYAN, "泉（1,953，放大後顯示）", "Spring (1,953, shown when zoomed in)", "湧水（1,953、拡大時に表示）", { parts: ["ee-springs-circle"] }),
   cat("karst_area", ["Karstiala", "Piiritlemata karstiala"], AMBER, "喀斯特區（139）", "Karst area (139)", "カルスト地域（139）", { parts: ["ee-karst-fill", "ee-karst-circle"] }),
   cat("karst_form", ["Karstivorm", "Karstijärvik", "Määratlemata karstivorm"], ORANGE, "喀斯特地形、溶蝕湖（813）", "Karst landform / karst lake (813)", "カルスト地形・溶食湖（813）", { parts: ["ee-karst-fill", "ee-karst-circle"] }),
 ];
@@ -272,7 +272,7 @@ const GW_CATS: readonly PhCat[] = [
 ];
 const WASTE_CATS: readonly PhCat[] = [
   cat("jäätmejaam", ["jäätmejaam"], GREEN, "資源回收站（173）", "Recycling centre (173)", "リサイクルステーション（173）", { parts: ["ee-recycling-circle"], radius: 4.5 }),
-  cat("facility", ["facility"], AMBER, "廢棄物處理許可場址（1,254，z8 起）", "Licensed waste facility (1,254, from z8)", "廃棄物処理許可施設（1,254、z8 以上）", { parts: ["ee-waste-facilities-circle"] }),
+  cat("facility", ["facility"], AMBER, "廢棄物處理許可場址（1,254，放大後顯示）", "Licensed waste facility (1,254, shown when zoomed in)", "廃棄物処理許可施設（1,254、拡大時に表示）", { parts: ["ee-waste-facilities-circle"] }),
 ];
 const contamGetter = mapGetter("category", { "1. kateogooria": "c12", "2. kateogooria": "c12", "3. kateogooria": "c3", "4. kateogooria": "c45", "5. kateogooria": "c45", "Ei ole ohtlik": "safe" }, "other");
 const CONTAM_CATS: readonly PhCat[] = [
@@ -327,8 +327,8 @@ const CULTURE_CATS: readonly PhCat[] = [
   cat("museum", ["museum"], AMBER, "博物館（292）", "Museum (292)", "博物館（292）", { parts: ["ee-culture-museums-circle"], radius: 4.5 }),
   cat("stage", ["stage"], MAGENTA, "劇院、音樂廳（55）", "Theatre / concert hall (55)", "劇場・コンサートホール（55）", { parts: ["ee-culture-theatres-circle", "ee-culture-concert-circle"], radius: 5 }),
   cat("cinema", ["cinema"], VIOLET, "電影院（43）", "Cinema (43)", "映画館（43）", { parts: ["ee-culture-cinemas-circle"] }),
-  cat("library", ["library"], BLUE, "圖書館（629，z8 起）", "Library (629, from z8)", "図書館（629、z8 以上）", { parts: ["ee-culture-libraries-circle"] }),
-  cat("centre", ["centre"], TEAL, "文化中心、青少年中心（675，z8 起）", "Culture / youth centre (675, from z8)", "文化・青少年センター（675、z8 以上）", { parts: ["ee-culture-centres-circle"] }),
+  cat("library", ["library"], BLUE, "圖書館（629，放大後顯示）", "Library (629, shown when zoomed in)", "図書館（629、拡大時に表示）", { parts: ["ee-culture-libraries-circle"] }),
+  cat("centre", ["centre"], TEAL, "文化中心、青少年中心（675，放大後顯示）", "Culture / youth centre (675, shown when zoomed in)", "文化・青少年センター（675、拡大時に表示）", { parts: ["ee-culture-centres-circle"] }),
 ];
 const CULTURE_TYPE: Record<string, L3> = {
   muuseum: l3("博物館", "Museum", "博物館"), teater: l3("劇院", "Theatre", "劇場"), kontserdimaja: l3("音樂廳", "Concert hall", "コンサートホール"), kino: l3("電影院", "Cinema", "映画館"),
@@ -450,7 +450,7 @@ export const EE_DATA_SPECS: readonly EeLayerSpec[] = [
       { prop: "height_m", label: l3("高度", "Height", "高さ"), kind: "num", unit: "m" },
     ],
     legendNotes: [
-      l3("ETAK 建物輪廓 845,000 棟（住宅公共、附屬生產、施工中；地基、廢墟不收）；只在 z13 以上顯示", "ETAK building footprints: 845,000 (residential/public, auxiliary/production, under construction; foundations and ruins excluded); shown from z13", "ETAK 建物輪郭 845,000（住宅・公共、付属・生産、建設中。基礎・廃墟は除外）。z13 以上で表示"),
+      l3("ETAK 建物輪廓 845,000 棟（住宅公共、附屬生產、施工中；地基、廢墟不收）；只在放大後顯示", "ETAK building footprints: 845,000 (residential/public, auxiliary/production, under construction; foundations and ruins excluded); shown when zoomed in", "ETAK 建物輪郭 845,000（住宅・公共、付属・生産、建設中。基礎・廃墟は除外）。拡大すると表示"),
       l3("高度只有約一半建物有值，缺值不顯示", "Height is available for about half of the buildings; missing values are not shown", "高さは約半数の建物のみ。欠測は表示しない"),
     ],
     popupNotes: [], sourceOrg: `${MAA} — ETAK (Eesti topograafia andmekogu): hooned`, sourceUrl: ETAK_URL,
@@ -472,7 +472,7 @@ export const EE_DATA_SPECS: readonly EeLayerSpec[] = [
       { prop: "ownership_form", label: l3("所有權形式", "Ownership form", "所有形態"), map: OWNERSHIP },
     ],
     legendNotes: [
-      l3("Maa- ja Ruumiamet 地籍 779,492 筆（現行地號），依主要用途分色；只在 z13 以上顯示", "Maa- ja Ruumiamet cadastre: 779,492 current parcels, coloured by main purpose; shown from z13", "Maa- ja Ruumiamet 地籍 779,492 筆（現行）。主用途で色分け。z13 以上で表示"),
+      l3("Maa- ja Ruumiamet 地籍 779,492 筆（現行地號），依主要用途分色；只在放大後顯示", "Maa- ja Ruumiamet cadastre: 779,492 current parcels, coloured by main purpose; shown when zoomed in", "Maa- ja Ruumiamet 地籍 779,492 筆（現行）。主用途で色分け。拡大すると表示"),
       l3("地址、不動產登記號不輸出；所有權只到類別（私有、國有、市有），沒有所有人", "Addresses and land-register numbers omitted; ownership is the form only (private, state, municipal), no owners", "住所・不動産登記番号は出力しない。所有は形態のみ（私有・国有・市有）、所有者なし"),
     ],
     popupNotes: [], sourceOrg: `${MAA} — Kinnistusraamat / maakataster (kehtivad katastriüksused)`, sourceUrl: "https://geoportaal.maaamet.ee/est/Ruumiandmed/Maakatastri-andmed-p112.html",
@@ -580,7 +580,7 @@ export const EE_DATA_SPECS: readonly EeLayerSpec[] = [
       { prop: "address", label: l3("地址", "Address", "住所") },
       ...OV_FIELDS,
     ],
-    legendNotes: [l3("Huvipunktid 公車站 16,388、巴士總站 20；站牌 z9 起，低縮放以熱區呈現", "Huvipunktid: 16,388 bus stops and 20 bus stations; stops from z9, heat map at low zoom", "Huvipunktid：バス停 16,388・バスターミナル 20。停留所は z9 以上、低ズームはヒートマップ")],
+    legendNotes: [l3("Huvipunktid 公車站 16,388、巴士總站 20；站牌放大後顯示，低縮放以熱區呈現", "Huvipunktid: 16,388 bus stops and 20 bus stations; stops when zoomed in, heat map at low zoom", "Huvipunktid：バス停 16,388・バスターミナル 20。停留所は拡大時に表示、低ズームはヒートマップ")],
     popupNotes: [NEAREST], sourceOrg: HP_ORG, sourceUrl: HP_URL,
     license: MAA_LIC, fetchedAt: EE_FETCHED_AT, loading: loading("愛沙尼亞公車站載入中", "Loading Estonia bus stops", "エストニアのバス停を読み込み中"),
   },
@@ -591,7 +591,7 @@ export const EE_DATA_SPECS: readonly EeLayerSpec[] = [
     title: { props: ["name"], fallback: l3("學校", "School", "学校") },
     fields: hpFields(SCHOOL_TYPE),
     legendNotes: [
-      l3("Huvipunktid 教育機構 2,878 處；才藝學校預設不開；托育（lastehoid）與成人進修業者不收（多為私人住址）；z7 起", "Huvipunktid: 2,878 education institutions; hobby schools off by default; childminders (lastehoid) and adult-training providers excluded (mostly private addresses); from z7", "Huvipunktid：教育機関 2,878。習い事学校は既定で非表示。託児（lastehoid）と成人向け研修業者は収録しない（多くが個人住所）。z7 以上"),
+      l3("Huvipunktid 教育機構 2,878 處；才藝學校預設不開；托育（lastehoid）與成人進修業者不收（多為私人住址）；放大後顯示", "Huvipunktid: 2,878 education institutions; hobby schools off by default; childminders (lastehoid) and adult-training providers excluded (mostly private addresses); shown when zoomed in", "Huvipunktid：教育機関 2,878。習い事学校は既定で非表示。託児（lastehoid）と成人向け研修業者は収録しない（多くが個人住所）。拡大時に表示"),
     ],
     popupNotes: [NEAREST], sourceOrg: HP_ORG, sourceUrl: HP_URL,
     license: MAA_LIC, fetchedAt: EE_FETCHED_AT, loading: loading("愛沙尼亞學校載入中", "Loading Estonia schools", "エストニアの学校を読み込み中"),
@@ -622,7 +622,7 @@ export const EE_DATA_SPECS: readonly EeLayerSpec[] = [
       { prop: "status", label: l3("資料狀態（原文）", "Record status (source)", "データ状態（原文）") },
       ...OV_FIELDS,
     ],
-    legendNotes: [l3("ETAK 架空電力線 15,992 段（330、110、35 kV 輸電與 6–20 kV 配電）；地下電纜不含；配電線與電壓未標者 z8 起", "ETAK overhead power lines: 15,992 segments (330/110/35 kV transmission and 6–20 kV distribution); underground cables excluded; distribution and unlabelled lines from z8", "ETAK 架空送電線 15,992 区間（330・110・35 kV 送電と 6–20 kV 配電）。地中ケーブルは含まない。配電線・電圧未記載は z8 以上")],
+    legendNotes: [l3("ETAK 架空電力線 15,992 段（330、110、35 kV 輸電與 6–20 kV 配電）；地下電纜不含；配電線與電壓未標者放大後顯示", "ETAK overhead power lines: 15,992 segments (330/110/35 kV transmission and 6–20 kV distribution); underground cables excluded; distribution and unlabelled lines when zoomed in", "ETAK 架空送電線 15,992 区間（330・110・35 kV 送電と 6–20 kV 配電）。地中ケーブルは含まない。配電線・電圧未記載は拡大時に表示")],
     popupNotes: [], sourceOrg: `${MAA} — ETAK e_601_elektriliin_j`, sourceUrl: ETAK_URL,
     license: MAA_LIC, fetchedAt: EE_FETCHED_AT, loading: loading("愛沙尼亞電力線載入中", "Loading Estonia power lines", "エストニアの送電線を読み込み中"),
   },
@@ -653,7 +653,7 @@ export const EE_DATA_SPECS: readonly EeLayerSpec[] = [
     cats: [cat("sild", ["sild"], TEAL, "橋梁（2,620；有名稱 1,007）", "Bridge (2,620; 1,007 named)", "橋梁（2,620、名称あり 1,007）")],
     title: { props: ["name"], fallback: l3("橋梁", "Bridge", "橋梁") },
     fields: hpFields(undefined, false),
-    legendNotes: [l3("Huvipunktid 橋梁 2,620 座（以點表示）；z8 起", "Huvipunktid: 2,620 bridges (as points); from z8", "Huvipunktid：橋梁 2,620（点）。z8 以上")],
+    legendNotes: [l3("Huvipunktid 橋梁 2,620 座（以點表示）；放大後顯示", "Huvipunktid: 2,620 bridges (as points); shown when zoomed in", "Huvipunktid：橋梁 2,620（点）。拡大時に表示")],
     popupNotes: [NEAREST], sourceOrg: HP_ORG, sourceUrl: HP_URL,
     license: MAA_LIC, fetchedAt: EE_FETCHED_AT, loading: loading("愛沙尼亞橋梁載入中", "Loading Estonia bridges", "エストニアの橋梁を読み込み中"),
   },
@@ -667,7 +667,7 @@ export const EE_DATA_SPECS: readonly EeLayerSpec[] = [
     ],
     title: { props: ["name"], fallback: l3("停車場", "Car park", "駐車場") },
     fields: hpFields(),
-    legendNotes: [l3("Huvipunktid 停車場 1,533 處；z9 起", "Huvipunktid: 1,533 car parks; from z9", "Huvipunktid：駐車場 1,533。z9 以上")],
+    legendNotes: [l3("Huvipunktid 停車場 1,533 處；放大後顯示", "Huvipunktid: 1,533 car parks; shown when zoomed in", "Huvipunktid：駐車場 1,533。拡大時に表示")],
     popupNotes: [NEAREST], sourceOrg: HP_ORG, sourceUrl: HP_URL,
     license: MAA_LIC, fetchedAt: EE_FETCHED_AT, loading: loading("愛沙尼亞停車場載入中", "Loading Estonia car parks", "エストニアの駐車場を読み込み中"),
   },
@@ -687,7 +687,7 @@ export const EE_DATA_SPECS: readonly EeLayerSpec[] = [
       { prop: "address", label: l3("地址", "Address", "住所") },
       ...OV_FIELDS,
     ],
-    legendNotes: [l3("Huvipunktid 機場 40（舊機場、停用預設不開）、渡輪碼頭 26、港口 266；小型港 z8 起", "Huvipunktid: 40 airfields (former/disused off by default), 26 ferry terminals, 266 harbours; small harbours from z8", "Huvipunktid：飛行場 40（旧・使用停止は既定で非表示）・フェリー 26・港 266。小型港は z8 以上")],
+    legendNotes: [l3("Huvipunktid 機場 40（舊機場、停用預設不開）、渡輪碼頭 26、港口 266；小型港放大後顯示", "Huvipunktid: 40 airfields (former/disused off by default), 26 ferry terminals, 266 harbours; small harbours when zoomed in", "Huvipunktid：飛行場 40（旧・使用停止は既定で非表示）・フェリー 26・港 266。小型港は拡大時に表示")],
     popupNotes: [NEAREST], sourceOrg: HP_ORG, sourceUrl: HP_URL,
     license: MAA_LIC, fetchedAt: EE_FETCHED_AT, loading: loading("愛沙尼亞港口機場載入中", "Loading Estonia ports and airfields", "エストニアの港・空港を読み込み中"),
   },
@@ -729,7 +729,7 @@ export const EE_DATA_SPECS: readonly EeLayerSpec[] = [
       ...OV_FIELDS,
     ],
     legendNotes: [
-      l3("Transpordiamet 受傷事故 22,794 件（2011 年起；原始 24,028 件中 1,222 件無座標未畫）；z9 起畫點、低縮放熱區", "Transpordiamet injury accidents: 22,794 (since 2011; 1,222 of 24,028 have no coordinates and are not drawn); points from z9, heat map below", "Transpordiamet 人身事故 22,794 件（2011 年以降。24,028 件中 1,222 件は座標なしで未描画）。z9 以上で点、低ズームはヒートマップ"),
+      l3("Transpordiamet 受傷事故 22,794 件（2011 年起；原始 24,028 件中 1,222 件無座標未畫）；放大後畫點、低縮放熱區", "Transpordiamet injury accidents: 22,794 (since 2011; 1,222 of 24,028 have no coordinates and are not drawn); points when zoomed in, heat map below", "Transpordiamet 人身事故 22,794 件（2011 年以降。24,028 件中 1,222 件は座標なしで未描画）。拡大すると点、低ズームはヒートマップ"),
     ],
     popupNotes: [], sourceOrg: "Transpordiamet — Liiklusõnnetuste andmed", sourceUrl: "https://www.transpordiamet.ee/liiklusohutus/liiklusonnetuste-statistika",
     license: UNSTATED, fetchedAt: EE_FETCHED_AT, loading: loading("愛沙尼亞交通事故載入中", "Loading Estonia traffic accidents", "エストニアの交通事故を読み込み中"),
@@ -790,7 +790,7 @@ export const EE_DATA_SPECS: readonly EeLayerSpec[] = [
       { prop: "water_body", label: l3("水體（原文）", "Water body (source)", "水域（原文）") },
       ...OV_FIELDS,
     ],
-    legendNotes: [l3("EELIS 取水口 2,973 處（地下水 2,802、地表水 166、海水 5）；z8 起", "EELIS water intakes: 2,973 (groundwater 2,802, surface 166, sea 5); from z8", "EELIS 取水口 2,973（地下水 2,802・表流水 166・海水 5）。z8 以上")],
+    legendNotes: [l3("EELIS 取水口 2,973 處（地下水 2,802、地表水 166、海水 5）；放大後顯示", "EELIS water intakes: 2,973 (groundwater 2,802, surface 166, sea 5); shown when zoomed in", "EELIS 取水口 2,973（地下水 2,802・表流水 166・海水 5）。拡大時に表示")],
     popupNotes: [NEAREST], sourceOrg: "Keskkonnaagentuur — Keskkonnaregister (EELIS): veehaarded", sourceUrl: EELIS_URL,
     license: MAA_LIC, fetchedAt: EE_FETCHED_AT, loading: loading("愛沙尼亞取水口載入中", "Loading Estonia water intakes", "エストニアの取水口を読み込み中"),
   },
@@ -857,7 +857,7 @@ export const EE_DATA_SPECS: readonly EeLayerSpec[] = [
     cats: GW_CATS, dashLabel: null,
     title: { props: ["class"], fallback: l3("地下水保護程度", "Groundwater protection", "地下水の防護度") },
     fields: [{ prop: "class", label: l3("保護程度（原文）", "Protection class (source)", "防護度（原文）") }, ...OV_FIELDS],
-    legendNotes: [l3("Maa- ja Ruumiamet 地下水受保護程度圖（1:400,000）2,206 面：表層地質越薄、越容易被地表污染；z8 起填色", "Maa- ja Ruumiamet groundwater protection map (1:400,000), 2,206 polygons: thinner cover means groundwater is more exposed to surface pollution; filled from z8", "Maa- ja Ruumiamet 地下水防護度図（1:400,000）2,206 面：被覆層が薄いほど地表汚染を受けやすい。z8 以上で塗り")],
+    legendNotes: [l3("Maa- ja Ruumiamet 地下水受保護程度圖（1:400,000）2,206 面：表層地質越薄、越容易被地表污染；放大後填色", "Maa- ja Ruumiamet groundwater protection map (1:400,000), 2,206 polygons: thinner cover means groundwater is more exposed to surface pollution; filled when zoomed in", "Maa- ja Ruumiamet 地下水防護度図（1:400,000）2,206 面：被覆層が薄いほど地表汚染を受けやすい。拡大すると塗り")],
     popupNotes: [], sourceOrg: `${MAA} — Põhjavee kaitstus`, sourceUrl: GS_URL,
     license: MAA_LIC, fetchedAt: EE_FETCHED_AT, opacity: 0.7, loading: loading("愛沙尼亞地下水保護載入中", "Loading Estonia groundwater protection", "エストニアの地下水防護度を読み込み中"),
   },
@@ -924,7 +924,7 @@ export const EE_DATA_SPECS: readonly EeLayerSpec[] = [
       { prop: "website", label: l3("網站", "Website", "ウェブサイト"), kind: "code" },
       ...OV_FIELDS,
     ],
-    legendNotes: [l3("Huvipunktid 社福服務據點 1,026 處（Sotsiaalkindlustusamet 營業登記；同一機構多項服務各一點）；寄養家庭不收、地址不輸出；z8 起", "Huvipunktid: 1,026 social-service points (Social Insurance Board activity register; one point per service); foster families excluded and addresses omitted; from z8", "Huvipunktid：福祉サービス拠点 1,026（社会保険庁の事業登録。同一機関でもサービスごとに 1 点）。里親家庭は収録せず住所も出力しない。z8 以上")],
+    legendNotes: [l3("Huvipunktid 社福服務據點 1,026 處（Sotsiaalkindlustusamet 營業登記；同一機構多項服務各一點）；寄養家庭不收、地址不輸出；放大後顯示", "Huvipunktid: 1,026 social-service points (Social Insurance Board activity register; one point per service); foster families excluded and addresses omitted; shown when zoomed in", "Huvipunktid：福祉サービス拠点 1,026（社会保険庁の事業登録。同一機関でもサービスごとに 1 点）。里親家庭は収録せず住所も出力しない。拡大時に表示")],
     popupNotes: [NEAREST], sourceOrg: HP_ORG, sourceUrl: HP_URL,
     license: MAA_LIC, fetchedAt: EE_FETCHED_AT, loading: loading("愛沙尼亞社福服務載入中", "Loading Estonia social services", "エストニアの福祉サービスを読み込み中"),
   },
@@ -949,7 +949,7 @@ export const EE_DATA_SPECS: readonly EeLayerSpec[] = [
     cats: [cat("shelter", ["shelter"], AMBER, "公共避難處（303）", "Public shelter (303)", "公共避難場所（303）")],
     title: { props: ["name"], fallback: l3("避難處", "Shelter", "避難場所") },
     fields: hpFields(),
-    legendNotes: [l3("Huvipunktid 公共避難處（avalik varjumiskoht）303 處（Päästeamet）；z7 起", "Huvipunktid: 303 public shelters (avalik varjumiskoht, Päästeamet); from z7", "Huvipunktid：公共避難場所 303（Päästeamet）。z7 以上")],
+    legendNotes: [l3("Huvipunktid 公共避難處（avalik varjumiskoht）303 處（Päästeamet）；放大後顯示", "Huvipunktid: 303 public shelters (avalik varjumiskoht, Päästeamet); shown when zoomed in", "Huvipunktid：公共避難場所 303（Päästeamet）。拡大時に表示")],
     popupNotes: [NEAREST], sourceOrg: HP_ORG, sourceUrl: HP_URL,
     license: MAA_LIC, fetchedAt: EE_FETCHED_AT, loading: loading("愛沙尼亞避難處載入中", "Loading Estonia shelters", "エストニアの避難場所を読み込み中"),
   },
@@ -987,7 +987,7 @@ export const EE_DATA_SPECS: readonly EeLayerSpec[] = [
       { prop: "website", label: l3("網站", "Website", "ウェブサイト"), kind: "code" },
       ...OV_FIELDS,
     ],
-    legendNotes: [l3("Huvipunktid 運動場館 1,447 處（Eesti Spordiregister）；z8 起", "Huvipunktid: 1,447 sports facilities (Estonian Sports Register); from z8", "Huvipunktid：スポーツ施設 1,447（エストニア・スポーツ登録簿）。z8 以上")],
+    legendNotes: [l3("Huvipunktid 運動場館 1,447 處（Eesti Spordiregister）；放大後顯示", "Huvipunktid: 1,447 sports facilities (Estonian Sports Register); shown when zoomed in", "Huvipunktid：スポーツ施設 1,447（エストニア・スポーツ登録簿）。拡大時に表示")],
     popupNotes: [NEAREST], sourceOrg: HP_ORG, sourceUrl: HP_URL,
     license: MAA_LIC, fetchedAt: EE_FETCHED_AT, loading: loading("愛沙尼亞運動場館載入中", "Loading Estonia sports facilities", "エストニアのスポーツ施設を読み込み中"),
   },
@@ -1014,7 +1014,7 @@ export const EE_DATA_SPECS: readonly EeLayerSpec[] = [
     cats: ACCOM_CATS,
     title: { props: ["name"], fallback: l3("住宿", "Accommodation", "宿泊施設") },
     fields: hpFields(ACCOM_TYPE, false),
-    legendNotes: [l3("Huvipunktid 住宿 1,424 處（營業登記）；地址不輸出（多為私人住宅）；z8 起", "Huvipunktid: 1,424 accommodation businesses (activity register); addresses omitted (often private homes); from z8", "Huvipunktid：宿泊 1,424（事業登録）。住所は出力しない（多くが個人宅）。z8 以上")],
+    legendNotes: [l3("Huvipunktid 住宿 1,424 處（營業登記）；地址不輸出（多為私人住宅）；放大後顯示", "Huvipunktid: 1,424 accommodation businesses (activity register); addresses omitted (often private homes); shown when zoomed in", "Huvipunktid：宿泊 1,424（事業登録）。住所は出力しない（多くが個人宅）。拡大時に表示")],
     popupNotes: [NEAREST], sourceOrg: HP_ORG, sourceUrl: HP_URL,
     license: MAA_LIC, fetchedAt: EE_FETCHED_AT, loading: loading("愛沙尼亞住宿載入中", "Loading Estonia accommodation", "エストニアの宿泊施設を読み込み中"),
   },
@@ -1046,7 +1046,7 @@ export const EE_DATA_SPECS: readonly EeLayerSpec[] = [
       { prop: "register_no", label: l3("登記號", "Register no.", "登録番号"), kind: "code" },
       ...OV_FIELDS,
     ],
-    legendNotes: [l3("Muinsuskaitseamet 文化紀念物登記 12,509 筆（考古 6,091、建築 4,981…）；面與點並存；z8 起", "Muinsuskaitseamet register: 12,509 cultural monuments (6,091 archaeological, 4,981 architectural…), polygons and points; from z8", "Muinsuskaitseamet 登録：文化財 12,509（考古 6,091・建造物 4,981 など）。面と点が混在。z8 以上")],
+    legendNotes: [l3("Muinsuskaitseamet 文化紀念物登記 12,509 筆（考古 6,091、建築 4,981…）；面與點並存；放大後顯示", "Muinsuskaitseamet register: 12,509 cultural monuments (6,091 archaeological, 4,981 architectural…), polygons and points; shown when zoomed in", "Muinsuskaitseamet 登録：文化財 12,509（考古 6,091・建造物 4,981 など）。面と点が混在。拡大時に表示")],
     popupNotes: [], sourceOrg: "Muinsuskaitseamet — Kultuurimälestiste register", sourceUrl: "https://register.muinas.ee/",
     license: MAA_LIC, fetchedAt: EE_FETCHED_AT, loading: loading("愛沙尼亞文化紀念物載入中", "Loading Estonia cultural monuments", "エストニアの文化財を読み込み中"),
   },
@@ -1064,7 +1064,7 @@ export const EE_DATA_SPECS: readonly EeLayerSpec[] = [
       { prop: "note", label: l3("保護區", "Protected area", "保護区") },
       ...OV_FIELDS,
     ],
-    legendNotes: [l3("Huvipunktid：RMK（國家林業局）森林遊憩設施 724 處＋環境局保護區設施 20 處；z8 起", "Huvipunktid: 724 RMK (State Forest Management Centre) recreation sites + 20 Environmental Board protected-area sites; from z8", "Huvipunktid：RMK（国有林管理センター）の森林レクリエーション施設 724＋環境庁の保護区施設 20。z8 以上")],
+    legendNotes: [l3("Huvipunktid：RMK（國家林業局）森林遊憩設施 724 處＋環境局保護區設施 20 處；放大後顯示", "Huvipunktid: 724 RMK (State Forest Management Centre) recreation sites + 20 Environmental Board protected-area sites; shown when zoomed in", "Huvipunktid：RMK（国有林管理センター）の森林レクリエーション施設 724＋環境庁の保護区施設 20。拡大時に表示")],
     popupNotes: [NEAREST], sourceOrg: HP_ORG, sourceUrl: HP_URL,
     license: MAA_LIC, fetchedAt: EE_FETCHED_AT, loading: loading("愛沙尼亞森林遊憩載入中", "Loading Estonia forest recreation", "エストニアの森林レクリエーションを読み込み中"),
   },
@@ -1099,7 +1099,7 @@ export const EE_DATA_SPECS: readonly EeLayerSpec[] = [
       { prop: "status", label: l3("保護契約（原文）", "Protection contract (source)", "保護契約（原文）") },
       ...OV_FIELDS,
     ],
-    legendNotes: [l3("EELIS 森林關鍵棲地（vääriselupaik）17,480 處：多為小面積，z9 起；只是調查登記，不是法定保護區", "EELIS woodland key habitats (vääriselupaik): 17,480, mostly small; from z9; a survey register, not statutory protection", "EELIS 森林の重要生息地（vääriselupaik）17,480。多くは小面積、z9 以上。調査登録であり法的保護区ではない")],
+    legendNotes: [l3("EELIS 森林關鍵棲地（vääriselupaik）17,480 處：多為小面積，放大後顯示；只是調查登記，不是法定保護區", "EELIS woodland key habitats (vääriselupaik): 17,480, mostly small; shown when zoomed in; a survey register, not statutory protection", "EELIS 森林の重要生息地（vääriselupaik）17,480。多くは小面積、拡大時に表示。調査登録であり法的保護区ではない")],
     popupNotes: [], sourceOrg: "Keskkonnaagentuur — Keskkonnaregister (EELIS): vääriselupaigad", sourceUrl: EELIS_URL,
     license: MAA_LIC, fetchedAt: EE_FETCHED_AT, loading: loading("愛沙尼亞森林關鍵棲地載入中", "Loading Estonia key habitats", "エストニアの重要生息地を読み込み中"),
   },
@@ -1120,7 +1120,7 @@ export const EE_DATA_SPECS: readonly EeLayerSpec[] = [
       { prop: "address", label: l3("地址", "Address", "住所") },
       ...OV_FIELDS,
     ],
-    legendNotes: [l3("Huvipunktid 教堂 559 處、墓園 506 處；z8 起", "Huvipunktid: 559 churches and 506 cemeteries; from z8", "Huvipunktid：教会 559・墓地 506。z8 以上")],
+    legendNotes: [l3("Huvipunktid 教堂 559 處、墓園 506 處；放大後顯示", "Huvipunktid: 559 churches and 506 cemeteries; shown when zoomed in", "Huvipunktid：教会 559・墓地 506。拡大時に表示")],
     popupNotes: [NEAREST], sourceOrg: HP_ORG, sourceUrl: HP_URL,
     license: MAA_LIC, fetchedAt: EE_FETCHED_AT, loading: loading("愛沙尼亞教堂墓園載入中", "Loading Estonia churches and cemeteries", "エストニアの教会・墓地を読み込み中"),
   },
@@ -1143,7 +1143,7 @@ export const EE_DATA_SPECS: readonly EeLayerSpec[] = [
       { prop: "address", label: l3("地址", "Address", "住所") },
       ...OV_FIELDS,
     ],
-    legendNotes: [l3("Huvipunktid 郵局與包裹櫃 1,319 處、提款機 738 台（Swedbank、SEB、LHV、Luminor）；z9 起", "Huvipunktid: 1,319 post offices and parcel lockers, 738 ATMs (Swedbank, SEB, LHV, Luminor); from z9", "Huvipunktid：郵便・宅配ロッカー 1,319、ATM 738（Swedbank・SEB・LHV・Luminor）。z9 以上")],
+    legendNotes: [l3("Huvipunktid 郵局與包裹櫃 1,319 處、提款機 738 台（Swedbank、SEB、LHV、Luminor）；放大後顯示", "Huvipunktid: 1,319 post offices and parcel lockers, 738 ATMs (Swedbank, SEB, LHV, Luminor); shown when zoomed in", "Huvipunktid：郵便・宅配ロッカー 1,319、ATM 738（Swedbank・SEB・LHV・Luminor）。拡大時に表示")],
     popupNotes: [NEAREST], sourceOrg: HP_ORG, sourceUrl: HP_URL,
     license: MAA_LIC, fetchedAt: EE_FETCHED_AT, loading: loading("愛沙尼亞郵政提款機載入中", "Loading Estonia post and ATMs", "エストニアの郵便・ATM を読み込み中"),
   },
@@ -1175,7 +1175,7 @@ export const EE_DATA_SPECS: readonly EeLayerSpec[] = [
 ];
 /** 類別多選選項（zh 標籤；layerParamsSpec 用）。 */
 export const eeCatOptions = (spec: PhLayerSpec<string>): { value: string; label: string }[] =>
-  [...spec.cats.map((c) => ({ value: c.id, label: c.label.zh })), ...(spec.otherLabel ? [{ value: PH_CAT_OTHER_ID, label: spec.otherLabel.zh }] : [])];
+  [...spec.cats.map((c) => l3Option(c.id, c.label)), ...(spec.otherLabel ? [l3Option(PH_CAT_OTHER_ID, spec.otherLabel)] : [])];
 export const EE_SPEC_BY_KEY: Readonly<Record<EeDataKey, EeLayerSpec>> = Object.fromEntries(EE_DATA_SPECS.map((s) => [s.key, s])) as Record<EeDataKey, EeLayerSpec>;
 
 // ═════════════════════════ 圖層來源表（「說明・來源」） ═════════════════════════

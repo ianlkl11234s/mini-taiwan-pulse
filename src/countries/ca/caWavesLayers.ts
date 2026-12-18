@@ -276,15 +276,15 @@ const TIDE_CATS: readonly PhCat[] = [
 const ECOZONE_NAMES = ["Arctic Cordillera", "Northern Arctic", "Southern Arctic", "Taiga Plains", "Taiga Shield", "Boreal Shield", "Atlantic Maritime", "Mixedwood Plains",
   "Boreal Plains", "Prairies", "Taiga Cordillera", "Boreal Cordillera", "Pacific Maritime", "Montane Cordillera", "Hudson Plains"] as const;
 const ECOZONE_ZH: Record<(typeof ECOZONE_NAMES)[number], [string, string, string]> = {
-  "Arctic Cordillera": ["北極山脈", "#e0f2fe", "北極山脈"], "Northern Arctic": ["北北極", "#bae6fd", "北部北極"], "Southern Arctic": ["南北極", "#7dd3fc", "南部北極"],
+  "Arctic Cordillera": ["北極山脈", "#e0f2fe", "北極山地"], "Northern Arctic": ["北北極", "#bae6fd", "北部北極"], "Southern Arctic": ["南北極", "#7dd3fc", "南部北極"],
   "Taiga Plains": ["泰加平原", "#a7f3d0", "タイガ平原"], "Taiga Shield": ["泰加地盾", "#6ee7b7", "タイガ楯状地"], "Boreal Shield": ["北方地盾", "#34d399", "北方楯状地"],
   "Atlantic Maritime": ["大西洋濱海", "#2dd4bf", "大西洋沿岸"], "Mixedwood Plains": ["混交林平原", "#a3e635", "混交林平原"], "Boreal Plains": ["北方平原", "#4ade80", "北方平原"],
-  Prairies: ["草原", "#fde68a", "プレーリー"], "Taiga Cordillera": ["泰加山脈", "#c4b5fd", "タイガ山脈"], "Boreal Cordillera": ["北方山脈", "#a78bfa", "北方山脈"],
-  "Pacific Maritime": ["太平洋濱海", "#22d3ee", "太平洋沿岸"], "Montane Cordillera": ["山地山脈", "#f9a8d4", "山地山脈"], "Hudson Plains": ["哈德遜平原", "#fdba74", "ハドソン平原"],
+  Prairies: ["草原", "#fde68a", "プレーリー"], "Taiga Cordillera": ["泰加山脈", "#c4b5fd", "タイガ山脈"], "Boreal Cordillera": ["北方山脈", "#a78bfa", "北方山地"],
+  "Pacific Maritime": ["太平洋濱海", "#22d3ee", "太平洋沿岸"], "Montane Cordillera": ["山地山脈", "#f9a8d4", "山地"], "Hudson Plains": ["哈德遜平原", "#fdba74", "ハドソン平原"],
 };
 const ECOZONE_CATS: readonly PhCat[] = [
   ...ECOZONE_NAMES.map((n) => ({ id: n.toLowerCase().replace(/ /g, "_"), values: [n], color: ECOZONE_ZH[n][1], label: l3(ECOZONE_ZH[n][0], n, ECOZONE_ZH[n][2]), parts: ["ca-ecozones-fill"] })),
-  { id: "ecoregion", values: ["ecoregion"], color: "#e5e7eb", label: l3("生態區界（z5 起）", "Ecoregion boundary (from z5)", "生態地域境界（z5 から）"), parts: ["ca-ecoregions-line"] },
+  { id: "ecoregion", values: ["ecoregion"], color: "#e5e7eb", label: l3("生態區界（放大後顯示）", "Ecoregion boundary (when zoomed in)", "生態地域境界（拡大時に表示）"), parts: ["ca-ecoregions-line"] },
 ];
 const FOREST_CATS: readonly PhCat[] = [
   cat("11", "#16a34a", "皇家林：長期林權", "Crown: long-term timber dispositions", "公有林：長期伐採権"),
@@ -379,7 +379,7 @@ const W4: CaWaveSpec[] = [
     cats: ECOZONE_CATS,
     title: { props: ["name"], fallback: l3("生態帶", "Ecozone", "生態帯") },
     fields: [{ prop: "name_fr", label: l3("法文名", "French name", "フランス語名") }],
-    legendNotes: [l3("15 個生態帶（面）＋生態區界（線，z5 起）", "15 ecozones (areas) + ecoregion boundaries (lines, from z5)", "15 の生態帯（面）＋生態地域境界（線、z5 から）"), COVER_ALL],
+    legendNotes: [l3("15 個生態帶（面）＋生態區界（線，放大後顯示）", "15 ecozones (areas) + ecoregion boundaries (lines, shown when zoomed in)", "15 の生態帯（面）＋生態地域境界（線、拡大時に表示）"), COVER_ALL],
     popupNotes: [],
     sourceOrg: "Agriculture and Agri-Food Canada, National Ecological Framework for Canada v2.2", sourceUrl: "https://open.canada.ca/data/en/dataset/7ad7ea01-eb23-4824-bccc-66adb7c5bdf8", license: OGL_CA,
     fetchedAt: CA_WAVES_FETCHED_AT, loading: loading("生態分區", "ecozones"),
@@ -764,7 +764,7 @@ const W78: CaWaveSpec[] = [
       { prop: "status", label: l3("狀態", "Status", "状態"), map: { Issued: l3("核發", "Issued", "発行済み"), "Issued Experimental": l3("核發（試驗）", "Issued (experimental)", "発行済み（試験）") } },
       { prop: "hectares", label: l3("面積", "Area", "面積"), kind: "num", digits: 2, unit: "ha" }, { prop: "county", label: l3("郡", "County", "郡") }],
     legendNotes: [l3("只有新斯科細亞省（1／13）；NB、PE、NL 等未涵蓋", "Nova Scotia only (1 of 13); NB, PE, NL and others not covered", "ノバスコシア州のみ（13 中 1）。NB・PE・NL などは未収録"), l3("租約持有人不輸出", "Leaseholder names not shown", "リース保有者名は表示しない"),
-      l3("縮放 10 以下租約面太小，外圍加光暈標出位置；放大後畫實際範圍", "Below zoom 10 leases are too small to see, so a glow marks their location; zoom in for the actual extent", "ズーム 10 未満は区画が小さいため光彩で位置を示す。拡大すると実際の範囲を表示")],
+      l3("拉遠時租約面太小，外圍加光暈標出位置；放大後畫實際範圍", "When zoomed out leases are too small to see, so a glow marks their location; zoom in for the actual extent", "縮小時は区画が小さいため光彩で位置を示す。拡大すると実際の範囲を表示")],
     popupNotes: [],
     sourceOrg: "NS Department of Fisheries and Aquaculture", sourceUrl: "https://data.novascotia.ca/datasets/h57h-p9mm", license: "Open Government Licence – Nova Scotia",
     fetchedAt: CA_WAVES_FETCHED_AT, loading: loading("新斯科細亞養殖", "Nova Scotia aquaculture"),

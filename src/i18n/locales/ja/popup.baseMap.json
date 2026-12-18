@@ -8,7 +8,7 @@
   "popup.baseMap.sheet": "図幅",
   "popup.baseMap.releasePeriod": "期別",
   "popup.baseMap.contour25kSource": "経建版1:25000地形図（精度10m）",
-  "popup.baseMap.contourDtmSource": "DTM 20m等高線（gdal_contour、台湾全域）",
+  "popup.baseMap.contourDtmSource": "DTM 20m等高線（台湾全域）",
   "popup.baseMap.slopeClass": "傾斜区分",
   "popup.baseMap.slopeSource": "建築技術規則の6段階傾斜区分（DTM 20mから算出）",
   "popup.baseMap.aspect": "斜面方位",

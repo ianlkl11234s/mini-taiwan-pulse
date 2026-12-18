@@ -8,6 +8,7 @@ import { JP_MEDICAL_AREA_LEVELS, JP_MEDICAL_CARE_GROUPS, JP_MEDICAL_CATEGORIES }
 import { StatisticsLegend } from "./sidebar/StatisticsDetails";
 import { memo, useEffect, useState } from "react";
 import { useLocale, type LocaleSnapshot } from "../state/localeStore";
+import { enumLabel } from "../i18n/dataText";
 import { DARK_LEGEND, LIGHT_LEGEND, LegendCompactCtx, LegendFillOpacityCtx, LegendLiftCtx, LegendThemeCtx } from "./legend/legendKit";
 import { legendFillOpacity, legendLiftMap } from "../map/legendLayerOpacity";
 import { ChevronDown, ChevronRight } from "lucide-react";
@@ -262,10 +263,10 @@ export const LEGEND_REGISTRY: LegendEntry[] = slottedList<LegendEntry>("legends"
   ...JP_MEDICAL_CARE_GROUPS.map(({ key }) => ({ id: key, render: () => <JpMedicalLegend layerKey={key} /> })),
   ...JP_MEDICAL_AREA_LEVELS.map(({ key }) => ({ id: key, render: () => <JpMedicalLegend layerKey={key} /> })),
   countrySlot("JP", 1), // 日本國家包（src/countries/jp/）
-  { id: "osmBridgeCarriers", render: ({ i18n }) => <NetworkStructuresLegend title={i18n.t("legend.registry.bridgeCarriers")} rows={CARRIER_KINDS} line /> },
+  { id: "osmBridgeCarriers", render: ({ i18n }) => <NetworkStructuresLegend title={i18n.t("legend.registry.bridgeCarriers")} rows={CARRIER_KINDS.map((r) => ({ ...r, label: enumLabel("networkCarrierKind", r.value, r.label, i18n) }))} line /> },
   { id: "osmBridgeFootprints", render: ({ i18n }) => <NetworkStructuresLegend title={i18n.t("legend.registry.bridgeFootprints")} rows={[{ label: i18n.t("legend.registry.bridgeFootprintsRow"), color: NETWORK_STRUCTURES_COLORS.footprint }]} /> },
   { id: "officialBridgesNewTaipei", render: ({ i18n }) => <NetworkStructuresLegend title={i18n.t("legend.registry.newTaipeiBridges")} rows={[{ label: i18n.t("legend.registry.newTaipeiBridgesRow1"), color: NETWORK_STRUCTURES_COLORS.official }, { label: i18n.t("legend.registry.newTaipeiBridgesRow2"), color: NETWORK_STRUCTURES_COLORS.official }]} /> },
-  { id: "bridgeComparisonNewTaipei", render: ({ i18n }) => <NetworkStructuresLegend title={i18n.t("legend.registry.bridgeComparison")} rows={MATCH_STATUSES} /> },
+  { id: "bridgeComparisonNewTaipei", render: ({ i18n }) => <NetworkStructuresLegend title={i18n.t("legend.registry.bridgeComparison")} rows={MATCH_STATUSES.map((r) => ({ ...r, label: enumLabel("networkMatchStatus", r.value, r.label, i18n) }))} /> },
   { id: "tainanBridgeInspections", render: ({ i18n }) => <NetworkStructuresLegend title={i18n.t("legend.registry.tainanInspections")} rows={[{ label: i18n.t("legend.registry.tainanInspectionsRow"), color: "#a855f7" }]} /> },
   { id: "officialBridgesHsinchu", render: ({ i18n }) => <NetworkStructuresLegend title={i18n.t("legend.registry.hsinchuBridges")} rows={[{ label: i18n.t("legend.registry.hsinchuBridgesRow"), color: "#22d3ee" }]} /> },
   { id: "taipeiRoadTunnels", render: ({ i18n }) => <NetworkStructuresLegend title={i18n.t("legend.registry.taipeiTunnels")} rows={[{ label: i18n.t("legend.registry.taipeiTunnelsRow"), color: "#f59e0b" }]} /> },

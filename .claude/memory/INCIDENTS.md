@@ -8,6 +8,10 @@
 
 ---
 
+## 2026-12-18 新收集器在主程序寫 NetCDF，整個 collector 容器 segfault 重啟
+
+- **現象**：`cwa_model_grids` 部署到 pulse-host 後，首輪寫到第 46 個海流檔時容器 exit 139，約 78 個收集器一起重啟一次（15:10）。log 沒有 Traceback，`healthy` 也很快恢復，只有 `RestartCount` 從 0 變 1 看得出來。**根因（推定，未證實）**：netCDF4／HDF5 不是 thread-safe，主程序其他執行緒（climate_bake 等）也會讀寫 NetCDF；本機多執行緒模擬出現 HDF5 讀檔錯誤，沒有重現 segfault。**對策**：collectors #298 改用 `utils.isolated_task` 在子行程跑，最壞只失敗該輪；測試擋住「主程序內直接處理」。部署後自動輪正常，但那輪沒有新檔可寫，真正寫入待 12-19 複驗（PROJECTS「有期限的事」）。**教訓**：用原生函式庫（HDF5、eccodes、GDAL）的收集器一律放子行程；部署後要比對 `RestartCount` 與 exit code，不能只看 healthy 和 Traceback 數。
+
 ## 2026-12-14 週清理四則：內容審查拖住整批新聞、過期測試樣本、誤刪的動態資產、部署出空檔
 
 - **新聞標註 60 則一直卡住**。現象：`news_events` 每輪都有 4 批失敗（403 或 JSON 中斷），當天到 19 時累計 137 批。根因：供應商阿里雲會審查輸出，一批 15 則有一則中國政治相關就整批退回（`data_inspection_failed`）；待標註又依固定順序分批，每輪重送的都是同一批。真正被擋的只有 3 則。對策：data-collectors #277 失敗批次對切，單則仍被擋的改送 Gemini，再失敗 3 次就擱置。教訓：重送佇列如果用固定順序成批處理，一則壞資料就會永久卡住整批，要能拆小並有擱置出口。今天以前的資料對這類新聞有缺漏，沒有回補。

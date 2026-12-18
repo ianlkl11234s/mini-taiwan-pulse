@@ -85,7 +85,7 @@ export const US_DENSITY_LABELS_BY_LEVEL = {
 export const US_POPULATION_NOTES: readonly L3[] = [
   l3("ACS 2020–2024 5 年估計（B01003 總人口）是抽樣估計，不是 2020 普查；密度＝人口 ÷ 陸地面積", "ACS 2020–2024 5-year estimates (B01003 total population) are survey estimates, not the 2020 census; density = population ÷ land area", "ACS 2020–2024 5 年推計（B01003 総人口）は標本推計で 2020 年国勢調査ではない。密度＝人口 ÷ 陸地面積"),
   l3("級距依美國分布（州、郡、普查區各自取百分位），與其他國家不可直接比色", "Classes follow the U.S. distribution (percentiles per level); colors cannot be compared with other countries", "区分は米国内の分布（階層ごとの百分位）。他国と色を直接比較しないこと"),
-  l3("灰色＝未涵蓋（無 ACS 值或全水域普查區），不是 0；普查區 z7 起", "Grey = not covered (no ACS value or all-water tract), not zero; tracts from z7", "灰色＝未収録（ACS 値なし・全水域の区）で 0 ではない。国勢調査区は z7 以上"),
+  l3("灰色＝未涵蓋（無 ACS 值或全水域普查區），不是 0；普查區放大後顯示", "Grey = not covered (no ACS value or all-water tract), not zero; tracts when zoomed in", "灰色＝未収録（ACS 値なし・全水域の区）で 0 ではない。国勢調査区は拡大時に表示"),
   US_SCOPE_NOTE,
 ];
 
@@ -119,9 +119,9 @@ const VOLT_CATS: readonly PhCat[] = [
   cat("345", ["345"], "#f97316", "345 kV", "345 kV", "345 kV"),
   cat("220_287", ["220_287"], "#facc15", "220–287 kV", "220–287 kV", "220–287 kV"),
   cat("100_161", ["100_161"], "#38bdf8", "100–161 kV", "100–161 kV", "100–161 kV"),
-  cat("lt100", ["lt100"], "#64748b", "100 kV 以下（z7 起）", "Below 100 kV (from z7)", "100 kV 未満（z7 以上）"),
+  cat("lt100", ["lt100"], "#64748b", "100 kV 以下（放大後顯示）", "Below 100 kV (when zoomed in)", "100 kV 未満（拡大時に表示）"),
   cat("dc", ["dc"], "#a78bfa", "直流（HVDC）", "Direct current (HVDC)", "直流（HVDC）"),
-  cat("unknown", ["unknown"], "#94a3b8", "電壓未知（z7 起）", "Voltage unknown (from z7)", "電圧不明（z7 以上）"),
+  cat("unknown", ["unknown"], "#94a3b8", "電壓未知（放大後顯示）", "Voltage unknown (when zoomed in)", "電圧不明（拡大時に表示）"),
 ];
 const VOLT_WIDTH: Record<string, readonly [number, number]> = {
   "735plus": [2, 3.2], "500": [1.8, 3], "345": [1.4, 2.4], "220_287": [1.1, 2], "100_161": [0.7, 1.4], lt100: [0.5, 1.1], dc: [1.4, 2.4], unknown: [0.5, 1.1],
@@ -132,7 +132,7 @@ const OG_FAC_CATS: readonly PhCat[] = [
   cat("gas_processing", ["gas_processing"], "#f59e0b", "天然氣處理廠（478）", "Natural gas processing plant (478)", "天然ガス処理プラント（478）", { parts: ["us-oil-gas-facilities-circle"], radius: 3.5 }),
   cat("lng", ["lng"], "#22d3ee", "LNG 進出口站（8）", "LNG import / export terminal (8)", "LNG 輸出入基地（8）", { parts: ["us-oil-gas-facilities-circle"], radius: 6 }),
   cat("platform", ["platform"], "#e879f9", "外海鑽井平台（1,303）", "Offshore platform (1,303)", "海洋プラットフォーム（1,303）", { parts: ["us-oil-gas-facilities-circle"], radius: 3 }),
-  cat("well", ["well"], "#94a3b8", "外海油氣井（56,495，z6 起）", "Offshore well (56,495, from z6)", "海洋油ガス井（56,495、z6 以上）", { parts: ["us-oil-gas-wells-circle"] }),
+  cat("well", ["well"], "#94a3b8", "外海油氣井（56,495，放大後顯示）", "Offshore well (56,495, shown when zoomed in)", "海洋油ガス井（56,495、拡大時に表示）", { parts: ["us-oil-gas-wells-circle"] }),
   cat("ng_interstate", ["ng_interstate"], "#fb923c", "天然氣州際管線", "Interstate natural gas pipeline", "天然ガス州際パイプライン", { parts: ["us-oil-gas-pipelines-line"] }),
   cat("ng_intrastate", ["ng_intrastate", "ng_other"], "#fdba74", "天然氣州內管線", "Intrastate natural gas pipeline", "天然ガス州内パイプライン", { parts: ["us-oil-gas-pipelines-line"] }),
   cat("hgl", ["hgl"], "#a3e635", "液態烴（HGL）管線", "Hydrocarbon gas liquids pipeline", "炭化水素ガス液（HGL）パイプライン", { parts: ["us-oil-gas-pipelines-line"] }),
@@ -172,16 +172,16 @@ const STATION_CATS: readonly PhCat[] = [
   cat("rail", ["rail"], "#fb923c", "通勤鐵路站", "Commuter rail", "通勤鉄道", { radius: 3.2 }),
   cat("light_rail", ["light_rail"], "#a78bfa", "輕軌、路面電車、纜車", "Light rail / streetcar / cable car", "ライトレール・路面電車・ケーブルカー", { radius: 2.8 }),
   cat("ferry", ["ferry"], "#38bdf8", "渡輪碼頭", "Ferry", "フェリー", { radius: 3.2 }),
-  cat("bus", ["bus"], "#f59e0b", "公車站（555,233，z9 起）", "Bus stop (555,233, from z9)", "バス停（555,233、z9 以上）", { radius: 1.8 }),
-  cat("other", ["other"], "#94a3b8", "未標運具的站（z9 起）", "Mode not stated (from z9)", "モード不明（z9 以上）", { radius: 1.8 }),
+  cat("bus", ["bus"], "#f59e0b", "公車站（555,233，放大後顯示）", "Bus stop (555,233, shown when zoomed in)", "バス停（555,233、拡大時に表示）", { radius: 1.8 }),
+  cat("other", ["other"], "#94a3b8", "未標運具的站（放大後顯示）", "Mode not stated (when zoomed in)", "モード不明（拡大時に表示）", { radius: 1.8 }),
 ];
 const STATION_MODE_MAP = Object.fromEntries(STATION_CATS.map((c) => [c.id, l3(c.label.zh.replace(/（.*）$/, ""), c.label.en.replace(/ \(.*\)$/, ""), c.label.ja.replace(/（.*）$/, ""))]));
 
 const RAIL_CATS: readonly PhCat[] = [
-  cat("main", ["main"], "#a78bfa", "幹線（z3 起）", "Main line (from z3)", "幹線（z3 以上）"),
-  cat("transit", ["transit"], "#f472b6", "都市軌道（z7 起）", "Transit (from z7)", "都市鉄道（z7 以上）"),
-  cat("branch", ["branch"], "#818cf8", "支線、工業線、調車場（z7 起）", "Spur, industrial, yard (from z7)", "支線・工業線・操車場（z7 以上）"),
-  cat("other", ["other"], "#94a3b8", "其他（z7 起）", "Other (from z7)", "その他（z7 以上）"),
+  cat("main", ["main"], "#a78bfa", "幹線（放大後顯示）", "Main line (when zoomed in)", "幹線（拡大時に表示）"),
+  cat("transit", ["transit"], "#f472b6", "都市軌道（放大後顯示）", "Transit (when zoomed in)", "都市鉄道（拡大時に表示）"),
+  cat("branch", ["branch"], "#818cf8", "支線、工業線、調車場（放大後顯示）", "Spur, industrial, yard (when zoomed in)", "支線・工業線・操車場（拡大時に表示）"),
+  cat("other", ["other"], "#94a3b8", "其他（放大後顯示）", "Other (when zoomed in)", "その他（拡大時に表示）"),
   cat("inactive", ["inactive"], "#57534e", "停駛、廢線、鐵道步道（預設不開）", "Out of service, abandoned, rail-trail (off by default)", "休止・廃線・レールトレイル（既定で非表示）"),
 ];
 const RAIL_WIDTH: Record<string, readonly [number, number]> = { main: [1, 2], transit: [0.8, 1.6], branch: [0.6, 1.2], other: [0.6, 1.2], inactive: [0.5, 1] };
@@ -195,10 +195,10 @@ const railGetter: PhCatGetter = {
 };
 
 const ROAD_CATS: readonly PhCat[] = [
-  cat("interstate", ["interstate"], "#ef4444", "州際公路（z3 起）", "Interstate (from z3)", "州間高速道路（z3 以上）"),
-  cat("freeway", ["freeway"], "#f97316", "其他高速、快速道路（z6 起）", "Other freeway / expressway (from z6)", "その他の高速・自動車専用道路（z6 以上）"),
-  cat("principal_arterial", ["principal_arterial"], "#facc15", "主要幹道（z6 起）", "Principal arterial (from z6)", "主要幹線道路（z6 以上）"),
-  cat("other", ["other"], "#94a3b8", "其他 NHS 路段（z6 起）", "Other NHS segment (from z6)", "その他の NHS 区間（z6 以上）"),
+  cat("interstate", ["interstate"], "#ef4444", "州際公路（放大後顯示）", "Interstate (when zoomed in)", "州間高速道路（拡大時に表示）"),
+  cat("freeway", ["freeway"], "#f97316", "其他高速、快速道路（放大後顯示）", "Other freeway / expressway (when zoomed in)", "その他の高速・自動車専用道路（拡大時に表示）"),
+  cat("principal_arterial", ["principal_arterial"], "#facc15", "主要幹道（放大後顯示）", "Principal arterial (when zoomed in)", "主要幹線道路（拡大時に表示）"),
+  cat("other", ["other"], "#94a3b8", "其他 NHS 路段（放大後顯示）", "Other NHS segment (when zoomed in)", "その他の NHS 区間（拡大時に表示）"),
 ];
 const ROAD_WIDTH: Record<string, readonly [number, number]> = { interstate: [1.2, 2.6], freeway: [1, 2], principal_arterial: [0.6, 1.4], other: [0.5, 1.1] };
 const ROAD_CLASS_MAP = Object.fromEntries(ROAD_CATS.map((c) => [c.id, l3(c.label.zh.replace(/（.*）$/, ""), c.label.en.replace(/ \(.*\)$/, ""), c.label.ja.replace(/（.*）$/, ""))]));
@@ -293,8 +293,8 @@ export const US_DATA_SPECS: readonly UsLayerSpec[] = [
       ...COUNTY_FIELDS,
     ],
     legendNotes: [
-      l3("HIFLD 輸電線 94,339 段（約 69 kV 以上）；z3–6 只畫 220 kV 以上與直流", "94,339 HIFLD transmission segments (about 69 kV and above); z3–6 shows only ≥220 kV and DC", "HIFLD 送電線 94,339 区間（約 69 kV 以上）。z3–6 は 220 kV 以上と直流のみ"),
-      l3("變電所 73,586 處（z7 起）：官方無全國名冊，取自 Overture／OpenStreetMap（ODbL，非官方）；電壓取 OSM 標籤最高值，缺值歸「電壓未知」", "73,586 substations (from z7): no official national register, taken from Overture／OpenStreetMap (ODbL, unofficial); voltage is the highest OSM tag value, missing → unknown", "変電所 73,586 か所（z7 以上）：公式の全国名簿がないため Overture／OpenStreetMap（ODbL、非公式）から。電圧は OSM タグの最大値、欠損は「電圧不明」"),
+      l3("HIFLD 輸電線 94,339 段（約 69 kV 以上）；拉遠只畫 220 kV 以上與直流", "94,339 HIFLD transmission segments (about 69 kV and above); only ≥220 kV and DC when zoomed out", "HIFLD 送電線 94,339 区間（約 69 kV 以上）。縮小時は 220 kV 以上と直流のみ"),
+      l3("變電所 73,586 處（放大後顯示）：官方無全國名冊，取自 Overture／OpenStreetMap（ODbL，非官方）；電壓取 OSM 標籤最高值，缺值歸「電壓未知」", "73,586 substations (when zoomed in): no official national register, taken from Overture／OpenStreetMap (ODbL, unofficial); voltage is the highest OSM tag value, missing → unknown", "変電所 73,586 か所（拡大時に表示）：公式の全国名簿がないため Overture／OpenStreetMap（ODbL、非公式）から。電圧は OSM タグの最大値、欠損は「電圧不明」"),
       US_HIFLD_NOTE,
     ],
     popupNotes: [NEAREST], sourceOrg: "HIFLD Electric Power Transmission Lines (archive by SeerAI, CC BY 4.0)", sourceUrl: "https://source.coop/seerai/hifld",
@@ -309,8 +309,8 @@ export const US_DATA_SPECS: readonly UsLayerSpec[] = [
       point("us-wind-turbines-circle", "turbines", 4, constGetter("wind"), { small: true }),
     ],
     cats: [
-      cat("solar", ["solar"], "#facc15", "大型太陽能場（USPVDB，6,611；z8 起畫範圍）", "Utility-scale solar (USPVDB, 6,611; footprints from z8)", "大規模太陽光（USPVDB、6,611。z8 以上で範囲）", { radius: 3.5 }),
-      cat("wind", ["wind"], "#38bdf8", "風機（USWTDB，77,649；z4 起）", "Wind turbine (USWTDB, 77,649; from z4)", "風車（USWTDB、77,649。z4 以上）", { parts: ["us-wind-turbines-circle"] }),
+      cat("solar", ["solar"], "#facc15", "大型太陽能場（USPVDB，6,611；放大後畫範圍）", "Utility-scale solar (USPVDB, 6,611; footprints when zoomed in)", "大規模太陽光（USPVDB、6,611。拡大すると範囲）", { radius: 3.5 }),
+      cat("wind", ["wind"], "#38bdf8", "風機（USWTDB，77,649；放大後顯示）", "Wind turbine (USWTDB, 77,649; shown when zoomed in)", "風車（USWTDB、77,649。拡大時に表示）", { parts: ["us-wind-turbines-circle"] }),
     ],
     title: { props: ["name", "project"], fallback: l3("再生能源", "Renewables", "再生可能エネルギー") },
     fields: [
@@ -412,7 +412,7 @@ export const US_DATA_SPECS: readonly UsLayerSpec[] = [
       ...COUNTY_FIELDS,
     ],
     legendNotes: [
-      l3("BTS National Transit Map（各業者 GTFS 彙整）＋Amtrak 車站；公車站 55 萬處 z9 起才出現", "BTS National Transit Map (agency GTFS) + Amtrak stations; 555,000 bus stops appear from z9", "BTS National Transit Map（事業者 GTFS 集約）＋Amtrak 駅。バス停 55 万件は z9 以上"),
+      l3("BTS National Transit Map（各業者 GTFS 彙整）＋Amtrak 車站；公車站 55 萬處放大後顯示", "BTS National Transit Map (agency GTFS) + Amtrak stations; 555,000 bus stops appear when zoomed in", "BTS National Transit Map（事業者 GTFS 集約）＋Amtrak 駅。バス停 55 万件は拡大時に表示"),
       l3("未上傳 GTFS 的業者沒有資料（未涵蓋，不是沒有站）", "Agencies that did not submit GTFS have no data (not covered, not absent)", "GTFS 未提出の事業者はデータなし（未収録で、停留所がないわけではない）"),
     ],
     popupNotes: [NEAREST], sourceOrg: "BTS National Transit Map Stops (CC BY 3.0 US; transit agency GTFS); BTS NTAD Amtrak Stations", sourceUrl: "https://geodata.bts.gov/",
@@ -435,7 +435,7 @@ export const US_DATA_SPECS: readonly UsLayerSpec[] = [
       { prop: "miles", label: l3("段長", "Segment length", "区間長"), kind: "num", unit: "mi", digits: 2 },
       ...COUNTY_FIELDS,
     ],
-    legendNotes: [l3("FRA 北美鐵路網 235,645 段；z3–6 只畫幹線", "FRA North American Rail Network, 235,645 segments; z3–6 shows main lines only", "FRA 北米鉄道網 235,645 区間。z3–6 は幹線のみ")],
+    legendNotes: [l3("FRA 北美鐵路網 235,645 段；拉遠只畫幹線", "FRA North American Rail Network, 235,645 segments; main lines only when zoomed out", "FRA 北米鉄道網 235,645 区間。縮小時は幹線のみ")],
     popupNotes: [], sourceOrg: "FRA North American Rail Network Lines (via BTS NTAD)", sourceUrl: "https://geodata.bts.gov/datasets/usdot::north-american-rail-network-lines",
     license: US_LICENSE_PD, fetchedAt: US_FETCHED_AT, loading: loading("美國鐵路網載入中", "Loading U.S. rail network", "米国の鉄道網を読み込み中"),
   },
@@ -456,7 +456,7 @@ export const US_DATA_SPECS: readonly UsLayerSpec[] = [
       { prop: "miles", label: l3("段長", "Segment length", "区間長"), kind: "num", unit: "mi", digits: 2 },
       ...COUNTY_FIELDS,
     ],
-    legendNotes: [l3("FHWA 國家公路系統（NHS，2025-08 版）；z3–5 只畫州際公路；交通量為各州回報年份，非同一年", "FHWA National Highway System (2025-08); z3–5 shows Interstates only; traffic counts are from each state's reporting year", "FHWA 国家道路網（NHS、2025-08 版）。z3–5 は州間高速のみ。交通量は州ごとの報告年")],
+    legendNotes: [l3("FHWA 國家公路系統（NHS，2025-08 版）；拉遠只畫州際公路；交通量為各州回報年份，非同一年", "FHWA National Highway System (2025-08); only Interstates when zoomed out; traffic counts are from each state's reporting year", "FHWA 国家道路網（NHS、2025-08 版）。縮小時は州間高速のみ。交通量は州ごとの報告年")],
     popupNotes: [], sourceOrg: "FHWA National Highway System (via BTS NTAD)", sourceUrl: "https://geodata.bts.gov/datasets/usdot::national-highway-system",
     license: US_LICENSE_PD, fetchedAt: US_FETCHED_AT, loading: loading("美國國家公路系統載入中", "Loading U.S. National Highway System", "米国の国家道路網を読み込み中"),
   },
@@ -495,11 +495,11 @@ export const US_DATA_SPECS: readonly UsLayerSpec[] = [
       point("us-aton-marks-circle", "marks", 9, propGetter("kind"), { small: true }),
     ],
     cats: [
-      cat("light", ["light"], "#f59e0b", "燈塔與固定燈（14,635；z3 起只畫燈程 ≥ 10 海浬的 407 處）", "Lighthouses and fixed lights (14,635; z3 shows only the 407 with range ≥ 10 nmi)", "灯台・固定灯（14,635。z3 は光達距離 10 海里以上の 407 か所のみ）", { radius: 3.5 }),
-      cat("lighted_buoy", ["lighted_buoy"], "#fb7185", "燈浮標（6,990；z7 起）", "Lighted buoys (6,990; from z7)", "灯浮標（6,990。z7 以上）", { radius: 2.6 }),
-      cat("buoy", ["buoy"], "#2dd4bf", "浮標（10,757；z8 起）", "Buoys (10,757; from z8)", "浮標（10,757。z8 以上）", { radius: 2.4 }),
-      cat("daybeacon", ["daybeacon"], "#a78bfa", "無燈標誌（15,967；z9 起）", "Daybeacons (15,967; from z9)", "無灯標識（15,967。z9 以上）", { radius: 2.2 }),
-      cat("other", ["other"], "#94a3b8", "其他（風機、雷達標、AIS、橋梁標誌等，1,114；z9 起）", "Other (wind turbines, racons, AIS, bridge marks, etc.; 1,114; from z9)", "その他（風車・レーダービーコン・AIS・橋梁標識等、1,114。z9 以上）", { radius: 2.2 }),
+      cat("light", ["light"], "#f59e0b", "燈塔與固定燈（14,635；拉遠只畫燈程 ≥ 10 海浬的 407 處）", "Lighthouses and fixed lights (14,635; zoomed out shows only the 407 with range ≥ 10 nmi)", "灯台・固定灯（14,635。縮小時は光達距離 10 海里以上の 407 か所のみ）", { radius: 3.5 }),
+      cat("lighted_buoy", ["lighted_buoy"], "#fb7185", "燈浮標（6,990；放大後顯示）", "Lighted buoys (6,990; shown when zoomed in)", "灯浮標（6,990。拡大時に表示）", { radius: 2.6 }),
+      cat("buoy", ["buoy"], "#2dd4bf", "浮標（10,757；放大後顯示）", "Buoys (10,757; shown when zoomed in)", "浮標（10,757。拡大時に表示）", { radius: 2.4 }),
+      cat("daybeacon", ["daybeacon"], "#a78bfa", "無燈標誌（15,967；放大後顯示）", "Daybeacons (15,967; shown when zoomed in)", "無灯標識（15,967。拡大時に表示）", { radius: 2.2 }),
+      cat("other", ["other"], "#94a3b8", "其他（風機、雷達標、AIS、橋梁標誌等，1,114；放大後顯示）", "Other (wind turbines, racons, AIS, bridge marks, etc.; 1,114; shown when zoomed in)", "その他（風車・レーダービーコン・AIS・橋梁標識等、1,114。拡大時に表示）", { radius: 2.2 }),
     ],
     title: { props: ["name"], fallback: l3("航標", "Aid to navigation", "航路標識"), fallbackBy: { prop: "kind", map: NAV_KIND_MAP } },
     fields: [
@@ -640,7 +640,7 @@ export const US_DATA_SPECS: readonly UsLayerSpec[] = [
       { prop: "confidence", label: l3("Overture 信心值", "Overture confidence", "Overture 信頼度"), kind: "num", digits: 2 },
       ...COUNTY_FIELDS,
     ],
-    legendNotes: [l3("Overture Places（Meta、Microsoft 等彙整，非官方）；z6 起顯示", "Overture Places (aggregated from Meta, Microsoft, etc.; unofficial); from z6", "Overture Places（Meta・Microsoft 等の集約、非公式）。z6 以上")],
+    legendNotes: [l3("Overture Places（Meta、Microsoft 等彙整，非官方）；放大後顯示", "Overture Places (aggregated from Meta, Microsoft, etc.; unofficial); shown when zoomed in", "Overture Places（Meta・Microsoft 等の集約、非公式）。拡大時に表示")],
     popupNotes: [NEAREST], sourceOrg: "Overture Maps Foundation Places (release 2026-11-18.0)", sourceUrl: "https://overturemaps.org/",
     license: "CDLA-Permissive-2.0", fetchedAt: US_FETCHED_AT, loading: loading("美國加油站載入中", "Loading U.S. gas stations", "米国のガソリンスタンドを読み込み中"),
   },

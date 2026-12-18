@@ -28,7 +28,7 @@ export function IdAdminBoundariesLegend() {
     <LegendTitle zh={title} />
     <LegendRow swatch={<SwatchLine color={color} width={LINE_WIDTH.standard[1]} />}>{pickL3({ zh: "國界（Country）", en: "Country boundary", ja: "国境（Country）" }, locale)}</LegendRow>
     <LegendRow swatch={<SwatchLine color={color} width={LINE_WIDTH.standard[1] * 0.8} />}>{pickL3({ zh: "省界（38 省）", en: "Province boundary (38)", ja: "州境（38 州）" }, locale)}</LegendRow>
-    <LegendRow swatch={<SwatchLine color={color} width={LINE_WIDTH.standard[1] * 0.6} />}>{pickL3({ zh: "縣市界（514，z5 起）", en: "Regency / city boundary (514, from z5)", ja: "県市境（514、z5 以上）" }, locale)}</LegendRow>
+    <LegendRow swatch={<SwatchLine color={color} width={LINE_WIDTH.standard[1] * 0.6} />}>{pickL3({ zh: "縣市界（514，放大後顯示）", en: "Regency / city boundary (514, shown when zoomed in)", ja: "県市境（514、拡大時に表示）" }, locale)}</LegendRow>
     {ID_ADMIN_NOTES.map((n, i) => <LegendNote key={i}>{pickL3(n, locale)}</LegendNote>)}
   </div>;
 }
@@ -43,7 +43,7 @@ function ChoroplethLegend({ layerKey, intro, labels, colors, notes }: {
     <LegendTitle zh={title} />
     <LegendNote>{pickL3(intro, locale)}</LegendNote>
     {(["province", "kabkota"] as const).map((lv) => <div key={lv}>
-      <LegendNote>{pickL3(lv === "province" ? { zh: "省層級（38）", en: "Province level (38)", ja: "州レベル（38）" } : { zh: "縣市層級（514，z5 起）", en: "Regency / city level (514, from z5)", ja: "県市レベル（514、z5 以上）" }, locale)}</LegendNote>
+      <LegendNote>{pickL3(lv === "province" ? { zh: "省層級（38）", en: "Province level (38)", ja: "州レベル（38）" } : { zh: "縣市層級（514，放大後顯示）", en: "Regency / city level (514, shown when zoomed in)", ja: "県市レベル（514、拡大時に表示）" }, locale)}</LegendNote>
       {labels[lv].map((label, i) => <LegendRow key={label} swatch={<SwatchSquare color={colors[i]!} />}>{label}</LegendRow>)}
     </div>)}
     <LegendRow swatch={<SwatchSquare color={ID_NOT_COVERED_COLOR} />}>{pickL3({ zh: "未涵蓋（不是 0）", en: "Not covered (not zero)", ja: "未収録（0 ではない）" }, locale)}</LegendRow>

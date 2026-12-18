@@ -7,7 +7,7 @@
  * 類別色取共用類別色盤 C-5（`MAP_CATEGORICAL`），中性灰＝其他、未知。分區類面層預設透明度 ≤0.3（多層疊在一起時不遮底圖）。地名照來源語言（葡語、德頓語），欄位與類別標籤放中英日。
  * 缺值規則：null、無資料顯示「無資料」，不畫成 0（例：Atauro 的 MPI、人口未對上的 suco 與 post）。
  */
-import { PH_CAT_OTHER_ID } from "../../data/intlLayerShared";
+import { l3Option, PH_CAT_OTHER_ID } from "../../data/intlLayerShared";
 import type { L3, PhCat, PhCatGetter, PhField, PhLayerSpec, PhNote, PhPart } from "../../data/intlLayerShared";
 import type { TlDataKey } from "./keys";
 import type { LayerSourceInfo } from "../../data/layerSourceInfo";
@@ -114,9 +114,9 @@ const D = (key: TlDataKey, ds: string, slug: string, o: Omit<TlLayerSpec, "key" 
 // ═════════════════════════ 行政邊界與人口 ═════════════════════════
 
 const ADMIN_CATS: readonly PhCat[] = [
-  idc("country", "#cbd5e1", "國界（z2 起）", "National boundary (from z2)", "国境（z2 以上）", { parts: ["tl-admin-country-line"] }),
-  idc("municipality", "#94a3b8", "縣市界（municipality 14，z3 起）", "Municipality boundary (14, from z3)", "県境（municipality 14、z3 以上）", { parts: ["tl-admin-municipality-line"] }),
-  idc("post", "#64748b", "行政區界（administrative post 65，z4 起）", "Administrative post boundary (65, from z4)", "行政区境界（administrative post 65、z4 以上）", { parts: ["tl-admin-post-line", "tl-admin-post-fill"] }),
+  idc("country", "#cbd5e1", "國界", "National boundary", "国境", { parts: ["tl-admin-country-line"] }),
+  idc("municipality", "#94a3b8", "縣市界（municipality 14）", "Municipality boundary (14)", "県境（municipality 14）", { parts: ["tl-admin-municipality-line"] }),
+  idc("post", "#64748b", "行政區界（administrative post 65）", "Administrative post boundary (65)", "行政区境界（administrative post 65）", { parts: ["tl-admin-post-line", "tl-admin-post-fill"] }),
 ];
 export const TL_DENSITY_BREAKS = [25, 50, 100, 200, 1000] as const;
 /** 序列色（暗底越亮越密）。 */
@@ -250,7 +250,7 @@ const HAZ_CATS: readonly PhCat[] = [
   idc("ep", MAGENTA, "疫病（EP）", "Epidemic (EP)", "感染症（EP）", { parts: ["tl-hazard-events-events-circle"] }),
   idc("tc", ORANGE, "熱帶氣旋（TC）", "Tropical cyclone (TC)", "熱帯低気圧（TC）", { parts: ["tl-hazard-events-events-circle"] }),
   idc("other", GREY, "其他事件", "Other event", "その他", { parts: ["tl-hazard-events-events-circle"] }),
-  idc("track", VIOLET, "氣旋路徑（IBTrACS，z4–9）", "Cyclone track (IBTrACS, z4–9)", "サイクロン経路（IBTrACS、z4–9）", { parts: ["tl-hazard-events-tracks-line"] }),
+  idc("track", VIOLET, "氣旋路徑（IBTrACS）", "Cyclone track (IBTrACS)", "サイクロン経路（IBTrACS）", { parts: ["tl-hazard-events-tracks-line"] }),
 ];
 const ACCESS_BREAKS = [2500, 7500, 15000, 30000] as const;
 const ACCESS_IDS = ["a0", "a1", "a2", "a3", "a4"] as const;
@@ -381,8 +381,8 @@ const WORSHIP_CATS: readonly PhCat[] = [
   idc("other", MAGENTA, "其他宗教、未填", "Other religions or not recorded", "その他の宗教・未記入"),
 ];
 const GRID_CATS: readonly PhCat[] = [
-  idc("line", ORANGE, "輸配電線（power=line）", "Power line", "送配電線（power=line）", { parts: ["tl-power-grid-lines-line"] }),
-  idc("minor_line", AMBER, "配電線（minor_line）", "Minor line", "配電線（minor_line）", { parts: ["tl-power-grid-lines-line"] }),
+  idc("line", ORANGE, "輸配電線", "Power line", "送配電線", { parts: ["tl-power-grid-lines-line"] }),
+  idc("minor_line", AMBER, "配電線", "Minor line", "配電線", { parts: ["tl-power-grid-lines-line"] }),
   idc("substation", MAGENTA, "變電站", "Substation", "変電所", { parts: ["tl-power-grid-substations-circle"], radius: 6 }),
   idc("tower", TEAL, "鐵塔、電桿", "Tower or pole", "鉄塔・電柱", { parts: ["tl-power-grid-towers-circle"] }),
 ];
@@ -410,7 +410,7 @@ const SPECIES_CATS: readonly PhCat[] = [
   idc("lc", GREEN, "無危（LC）", "Least concern (LC)", "軽度懸念（LC）"),
   idc("unrated", GREY, "未評估、資料不足（NE、DD）", "Not evaluated or data deficient (NE, DD)", "未評価・情報不足（NE・DD）"),
 ];
-const BLD_CATS: readonly PhCat[] = [idc("all", AMBER, "建物輪廓（z10 起）", "Building footprint (from z10)", "建物の外形（z10 以上）")];
+const BLD_CATS: readonly PhCat[] = [idc("all", AMBER, "建物輪廓", "Building footprint", "建物の外形")];
 
 // ═════════════════════════ 規格 ═════════════════════════
 
@@ -435,7 +435,7 @@ export const TL_DATA_SPECS: readonly TlLayerSpec[] = [
       NUM("density_per_km2", "人口密度", "Density", "人口密度", { digits: 1, unit: l3("人／km²", "people/km²", "人／km²") }),
     ],
     legendNotes: [
-      l3("COD-AB 行政界：14 個 municipality、65 個 administrative post（拉遠只看國界，放大後依序出現縣市界、行政區界）；人口為 2022 普查，post 面積與人口對不上的 2 個 post（Hatolia、Lospalos）不顯示人口", "COD-AB boundaries: 14 municipalities and 65 administrative posts (country z2, municipality z3, post z4 and up); population is from the 2022 census, and 2 posts whose population did not match (Hatolia, Lospalos) show none", "COD-AB 行政境界：14 municipality・65 administrative post（国境 z2、県境 z3、行政区 z4 以上）。人口は 2022 国勢調査で、人口が照合できなかった 2 post（ハトリア・ロスパロス）は人口を表示しない"),
+      l3("COD-AB 行政界：14 個 municipality、65 個 administrative post（拉遠只看國界，放大後依序出現縣市界、行政區界）；人口為 2022 普查，post 面積與人口對不上的 2 個 post（Hatolia、Lospalos）不顯示人口", "COD-AB boundaries: 14 municipalities and 65 administrative posts (only the national border when zoomed out; municipality and post boundaries appear as you zoom in); population is from the 2022 census, and 2 posts whose population did not match (Hatolia, Lospalos) show none", "COD-AB 行政境界：14 municipality・65 administrative post（引くと国境のみ、拡大すると県境・行政区境界の順に表示）。人口は 2022 国勢調査で、人口が照合できなかった 2 post（ハトリア・ロスパロス）は人口を表示しない"),
       TL_SCOPE_NOTE,
     ],
     popupNotes: [], sourceOrg: "OCHA FISS／UN OCHA ROAP（HDX COD-AB Timor-Leste，CC BY-IGO）；© Ministério da Administração Estatal（MAE，municipality 邊界）；© INETL（2022 人口與住宅普查）", sourceUrl: "https://data.humdata.org/dataset/ee4a485c-9180-43db-9672-55e18dac5f96/resource/b3428788-bc80-41c4-a472-279920de22a1/download/tls_admin_boundaries.geojson.zip",
@@ -493,7 +493,7 @@ export const TL_DATA_SPECS: readonly TlLayerSpec[] = [
     cats: BLD_CATS,
     title: { props: ["name"], fallback: l3("建物", "Building", "建物") },
     fields: [ORIG("building"), { prop: "amenity", label: l3("用途（OSM amenity）", "Use (OSM amenity)", "用途（OSM amenity）") }, ID("osm_id")],
-    legendNotes: [l3("OSM 建物輪廓 429,133 棟（分西、東兩份圖磚，經度 125.62° 為界）；放大後才顯示", "OSM building footprints: 429,133 (split into west and east tilesets at 125.62°E); visible from z10 and up", "OSM 建物の外形 429,133 棟（東経 125.62° で西・東の 2 タイルに分割）。z10 以上で表示"), OSM_NOTE],
+    legendNotes: [l3("OSM 建物輪廓 429,133 棟（分西、東兩份圖磚，經度 125.62° 為界）；放大後才顯示", "OSM building footprints: 429,133 (split into west and east tilesets at 125.62°E); visible when zoomed in", "OSM 建物の外形 429,133 棟（東経 125.62° で西・東の 2 タイルに分割）。拡大すると表示"), OSM_NOTE],
     popupNotes: [], sourceOrg: "OpenStreetMap contributors（Geofabrik east-timor-261216.osm.pbf），ODbL 1.0", sourceUrl: "https://download.geofabrik.de/asia/east-timor/east-timor-261216.osm.pbf",
     license: ODBL, opacity: 0.85, loading: loading("建物", "buildings", "建物"),
   }),
@@ -571,10 +571,10 @@ export const TL_DATA_SPECS: readonly TlLayerSpec[] = [
   D("tlSchoolGrounds", "school_grounds", "school-grounds", {
     srcMaxzoom: 14, color: "#2d82ff", count: 671,
     parts: [fill("tl-school-grounds-fill", "grounds", 9, constGetter("all"), { fillOpacity: 0.55 })],
-    cats: [idc("all", BLUE, "校地範圍（z9 起）", "School grounds (from z9)", "校地の範囲（z9 以上）")],
+    cats: [idc("all", BLUE, "校地範圍", "School grounds", "校地の範囲")],
     title: { props: ["name"], fallback: l3("校地", "School grounds", "校地") },
     fields: [{ prop: "amenity", label: l3("類型（OSM amenity）", "Type (OSM amenity)", "種別（OSM amenity）") }, ID("osm_id")],
-    legendNotes: [l3("OSM 校地範圍 671 處（學校 580、幼兒園 50、大學 26、學院 15）；單一校地很小，放大後才顯示", "OSM school grounds: 671 (schools 580, kindergartens 50, universities 26, colleges 15); each is small, so they appear from z9", "OSM 校地 671 か所（学校 580・幼稚園 50・大学 26・カレッジ 15）。1 件が小さいため z9 以上で表示"), OSM_NOTE],
+    legendNotes: [l3("OSM 校地範圍 671 處（學校 580、幼兒園 50、大學 26、學院 15）；單一校地很小，放大後才顯示", "OSM school grounds: 671 (schools 580, kindergartens 50, universities 26, colleges 15); each is small, so they appear when zoomed in", "OSM 校地 671 か所（学校 580・幼稚園 50・大学 26・カレッジ 15）。1 件が小さいため拡大すると表示"), OSM_NOTE],
     popupNotes: [], sourceOrg: "OpenStreetMap contributors（Geofabrik east-timor-261216.osm.pbf），ODbL 1.0", sourceUrl: "https://download.geofabrik.de/asia/east-timor/east-timor-261216.osm.pbf",
     license: ODBL, opacity: 0.85, loading: loading("校地", "school grounds", "校地"),
   }),
@@ -591,7 +591,7 @@ export const TL_DATA_SPECS: readonly TlLayerSpec[] = [
       { prop: "record_license", label: l3("紀錄授權", "Record licence", "記録のライセンス") }, { prop: "institution", label: l3("提供機構", "Institution", "提供機関") }, { prop: "basis_of_record", label: l3("紀錄方式", "Basis of record", "記録方法") },
     ],
     legendNotes: [
-      l3("GBIF 物種出現紀錄 110,202 筆；部分紀錄為非商業授權（NC）：CC BY 4.0 約 85,347、CC0 約 6,039、CC BY-NC 4.0 約 18,816，逐筆授權見 popup；低縮放圖磚已稀疏抽點（z4 約 14,561 點）並縮小變淡，放大後才完整", "GBIF species occurrence records: 110,202; some records are non-commercial (NC): about 85,347 CC BY 4.0, 6,039 CC0 and 18,816 CC BY-NC 4.0, with each record's licence in the popup; low zoom tiles are thinned (about 14,561 points at z4) and shown small and faded, and become complete when zoomed in", "GBIF の種の出現記録 110,202 件。一部の記録は非営利（NC）：CC BY 4.0 約 85,347・CC0 約 6,039・CC BY-NC 4.0 約 18,816、記録ごとのライセンスはポップアップに表示。低ズームのタイルは間引き済み（z4 で約 14,561 点）で小さく淡く表示、拡大すると全点"),
+      l3("GBIF 物種出現紀錄 110,202 筆；部分紀錄為非商業授權（NC）：CC BY 4.0 約 85,347、CC0 約 6,039、CC BY-NC 4.0 約 18,816，逐筆授權見 popup；拉遠時只抽樣顯示部分點（全國尺度約 14,561 點）並縮小變淡，放大後才完整", "GBIF species occurrence records: 110,202; some records are non-commercial (NC): about 85,347 CC BY 4.0, 6,039 CC0 and 18,816 CC BY-NC 4.0, with each record's licence in the popup; when zoomed out, points are thinned (about 14,561 at country scale) and shown small and faded, and become complete when zoomed in", "GBIF の種の出現記録 110,202 件。一部の記録は非営利（NC）：CC BY 4.0 約 85,347・CC0 約 6,039・CC BY-NC 4.0 約 18,816、記録ごとのライセンスはポップアップに表示。引いた状態では間引いて（国全体で約 14,561 点）小さく淡く表示、拡大すると全点"),
       l3("類別色依 IUCN 紅色名錄（紅＝EN／CR／EW、橘＝VU、黃＝NT、綠＝LC、灰＝未評估或資料不足）；紀錄座標不確定度各筆不同，見 popup", "Colour follows the IUCN Red List (magenta EN/CR/EW, orange VU, amber NT, green LC, gray not evaluated or data deficient); coordinate uncertainty varies per record and is shown in the popup", "色は IUCN レッドリスト（マゼンタ EN/CR/EW・橙 VU・黄 NT・緑 LC・灰 未評価または情報不足）。座標の不確実性は記録ごとにポップアップで表示"),
     ],
     popupNotes: [{ text: l3("這筆紀錄為非商業授權（NC），僅限非商業使用", "This record is licensed for non-commercial use only (NC)", "この記録は非営利利用のみのライセンス（NC）です"), when: (p) => p.non_commercial_only === true || str(p.non_commercial_only) === "true" }],
@@ -637,7 +637,7 @@ export const TL_DATA_SPECS: readonly TlLayerSpec[] = [
     cats: CEM_CATS,
     title: { props: ["name"], fallback: l3("墓區", "Cemetery", "墓地") },
     fields: [{ prop: "religion", label: l3("宗教（OSM）", "Religion (OSM)", "宗教（OSM）") }, ID("osm_id")],
-    legendNotes: [l3("OSM 墓區 503 處（範圍面 474、點 29）；範圍面小，放大後才顯示", "OSM cemeteries: 503 (474 areas, 29 points); the areas are small and appear from z9", "OSM 墓地 503 か所（範囲 474・点 29）。範囲は小さく z9 以上で表示"), OSM_NOTE],
+    legendNotes: [l3("OSM 墓區 503 處（範圍面 474、點 29）；範圍面小，放大後才顯示", "OSM cemeteries: 503 (474 areas, 29 points); the areas are small and appear when zoomed in", "OSM 墓地 503 か所（範囲 474・点 29）。範囲は小さく拡大すると表示"), OSM_NOTE],
     popupNotes: [], sourceOrg: "OpenStreetMap contributors（Geofabrik east-timor-261216.osm.pbf），ODbL 1.0", sourceUrl: "https://download.geofabrik.de/asia/east-timor/east-timor-261216.osm.pbf",
     license: ODBL, loading: loading("墓區", "cemeteries", "墓地"),
   }),
@@ -729,7 +729,7 @@ export const TL_DATA_SPECS: readonly TlLayerSpec[] = [
     cats: GRID_CATS,
     title: { props: ["name"], fallback: l3("電網設施", "Grid asset", "電力設備") },
     fields: [NAME_F, ORIG("power"), ID("osm_id")],
-    legendNotes: [l3("OSM 電網：輸配電線 52 條、變電站 17 處、鐵塔與電桿 1,393 個（鐵塔放大後才顯示）", "OSM grid: 52 power lines, 17 substations and 1,393 towers or poles (towers appear from z9)", "OSM 電力網：送配電線 52 本・変電所 17 か所・鉄塔と電柱 1,393 本（鉄塔は z9 以上で表示）"), OSM_NOTE],
+    legendNotes: [l3("OSM 電網：輸配電線 52 條、變電站 17 處、鐵塔與電桿 1,393 個（鐵塔放大後才顯示）", "OSM grid: 52 power lines, 17 substations and 1,393 towers or poles (towers appear when zoomed in)", "OSM 電力網：送配電線 52 本・変電所 17 か所・鉄塔と電柱 1,393 本（鉄塔は拡大すると表示）"), OSM_NOTE],
     popupNotes: [], sourceOrg: "OpenStreetMap contributors（Geofabrik east-timor-261216.osm.pbf），ODbL 1.0", sourceUrl: "https://download.geofabrik.de/asia/east-timor/east-timor-261216.osm.pbf",
     license: ODBL, loading: loading("電網", "power grid", "電力網"),
   }),
@@ -757,7 +757,7 @@ export const TL_DATA_SPECS: readonly TlLayerSpec[] = [
     cats: TREE_CATS,
     title: { props: [], fallback: l3("樹木", "Tree", "樹木") },
     fields: [ID("osm_id")],
-    legendNotes: [l3("OSM 單株樹木 2,396 株與行道樹列 275 條；放大後才顯示，多集中在 Dili 一帶", "OSM single trees (2,396) and tree rows (275); visible from z9 and concentrated around Dili", "OSM 単木 2,396 本と並木 275 列。z9 以上で表示、ディリ周辺に集中"), OSM_NOTE],
+    legendNotes: [l3("OSM 單株樹木 2,396 株與行道樹列 275 條；放大後才顯示，多集中在 Dili 一帶", "OSM single trees (2,396) and tree rows (275); visible when zoomed in and concentrated around Dili", "OSM 単木 2,396 本と並木 275 列。拡大すると表示、ディリ周辺に集中"), OSM_NOTE],
     popupNotes: [], sourceOrg: "OpenStreetMap contributors（Geofabrik east-timor-261216.osm.pbf），ODbL 1.0", sourceUrl: "https://download.geofabrik.de/asia/east-timor/east-timor-261216.osm.pbf",
     license: ODBL, loading: loading("樹木", "trees", "樹木"),
   }),
@@ -820,7 +820,7 @@ export const TL_DATA_SPECS: readonly TlLayerSpec[] = [
       { prop: "month", label: l3("月", "Month", "月") }, { prop: "source", label: l3("通報來源", "Reporting source", "報告元") },
       { prop: "basin", label: l3("海盆（IBTrACS）", "Basin (IBTrACS)", "海域（IBTrACS）"), kind: "code" }, { prop: "start_time", label: l3("氣旋起始", "Cyclone start", "サイクロン開始") }, { prop: "end_time", label: l3("氣旋結束", "Cyclone end", "サイクロン終了") },
     ],
-    legendNotes: [l3("GLIDE 災害事件 13 筆（洪水 6、乾旱 2、疫病 2、暴洪 2、氣旋 1；日期為 GLIDE 登錄，缺值為空白，不補 0）與 IBTrACS 氣旋路徑 39 段；路徑只在拉遠時顯示", "GLIDE hazard events: 13 (floods 6, droughts 2, epidemics 2, flash floods 2, cyclone 1; dates as registered in GLIDE, blanks left blank and never filled with 0) and 39 IBTrACS cyclone track segments; tracks show at z4–9 only", "GLIDE 災害事象 13 件（洪水 6・干ばつ 2・感染症 2・鉄砲水 2・サイクロン 1。日付は GLIDE の登録どおりで、欠損は空欄のまま 0 で埋めない）と IBTrACS サイクロン経路 39 区間。経路は z4–9 のみ表示")],
+    legendNotes: [l3("GLIDE 災害事件 13 筆（洪水 6、乾旱 2、疫病 2、暴洪 2、氣旋 1；日期為 GLIDE 登錄，缺值為空白，不補 0）與 IBTrACS 氣旋路徑 39 段；路徑只在拉遠時顯示", "GLIDE hazard events: 13 (floods 6, droughts 2, epidemics 2, flash floods 2, cyclone 1; dates as registered in GLIDE, blanks left blank and never filled with 0) and 39 IBTrACS cyclone track segments; tracks show only at mid-range zoom", "GLIDE 災害事象 13 件（洪水 6・干ばつ 2・感染症 2・鉄砲水 2・サイクロン 1。日付は GLIDE の登録どおりで、欠損は空欄のまま 0 で埋めない）と IBTrACS サイクロン経路 39 区間。経路は中程度の縮尺でのみ表示")],
     popupNotes: [], sourceOrg: "GLIDE（ADRC）經 HDX；© NOAA NCEI IBTrACS v04r01，經 HDX", sourceUrl: "https://data.humdata.org/dataset/5ec88525-5ac7-4233-b41d-00ebfa8ab596/resource/cd28656b-5f40-46bb-b902-e0e85228759b/download/tls_glide_events.geojson",
     license: CCBY3IGO, opacity: 0.85, loading: loading("災害事件", "hazard events", "災害事象"),
   }),
@@ -957,7 +957,7 @@ export const TL_DATA_SPECS: readonly TlLayerSpec[] = [
     cats: ROAD_CATS, defaultCats: ["motorway", "trunk", "primary", "secondary", "tertiary", "minor"],
     title: { props: ["name", "ref"], fallback: l3("道路", "Road", "道路") },
     fields: [ORIG("highway"), { prop: "surface", label: l3("路面（OSM）", "Surface (OSM)", "路面（OSM）") }, ID("osm_id")],
-    legendNotes: [l3("OSM 道路 14,505 段（幹線與主次要 1,846 段、地方與服務道路 12,659 段；地方道路放大後才顯示）", "OSM roads: 14,505 segments (1,846 major segments and 12,659 local or service segments; local roads appear from z9)", "OSM 道路 14,505 区間（幹線・主要・二級 1,846 区間、地方・サービス道路 12,659 区間。地方道路は z9 以上で表示）"), OSM_NOTE],
+    legendNotes: [l3("OSM 道路 14,505 段（幹線與主次要 1,846 段、地方與服務道路 12,659 段；地方道路放大後才顯示）", "OSM roads: 14,505 segments (1,846 major segments and 12,659 local or service segments; local roads appear when zoomed in)", "OSM 道路 14,505 区間（幹線・主要・二級 1,846 区間、地方・サービス道路 12,659 区間。地方道路は拡大すると表示）"), OSM_NOTE],
     popupNotes: [], sourceOrg: "OpenStreetMap contributors（Geofabrik east-timor-261216.osm.pbf），ODbL 1.0", sourceUrl: "https://download.geofabrik.de/asia/east-timor/east-timor-261216.osm.pbf",
     license: ODBL, loading: loading("道路", "roads", "道路"),
   }),
@@ -967,7 +967,7 @@ export const TL_DATA_SPECS: readonly TlLayerSpec[] = [
     cats: TRAIL_CATS,
     title: { props: ["name"], fallback: l3("步道與林道", "Trail or track", "小道・林道") },
     fields: [ORIG("highway"), { prop: "surface", label: l3("路面（OSM）", "Surface (OSM)", "路面（OSM）") }, ID("osm_id")],
-    legendNotes: [l3("OSM 步道、林道與農路 5,554 段（小徑 2,621、林道 2,036、人行道與階梯 897）；放大後才顯示", "OSM trails, tracks and farm roads: 5,554 segments (paths 2,621, tracks 2,036, footways and steps 897); visible from z9", "OSM 小道・林道・農道 5,554 区間（小道 2,621・林道 2,036・歩道と階段 897）。z9 以上で表示"), OSM_NOTE],
+    legendNotes: [l3("OSM 步道、林道與農路 5,554 段（小徑 2,621、林道 2,036、人行道與階梯 897）；放大後才顯示", "OSM trails, tracks and farm roads: 5,554 segments (paths 2,621, tracks 2,036, footways and steps 897); visible when zoomed in", "OSM 小道・林道・農道 5,554 区間（小道 2,621・林道 2,036・歩道と階段 897）。拡大すると表示"), OSM_NOTE],
     popupNotes: [], sourceOrg: "OpenStreetMap contributors（Geofabrik east-timor-261216.osm.pbf），ODbL 1.0", sourceUrl: "https://download.geofabrik.de/asia/east-timor/east-timor-261216.osm.pbf",
     license: ODBL, loading: loading("步道與林道", "trails and tracks", "小道・林道"),
   }),
@@ -980,7 +980,7 @@ export const TL_DATA_SPECS: readonly TlLayerSpec[] = [
     cats: BRIDGE_CATS,
     title: { props: ["name"], fallback: l3("橋梁或隧道", "Bridge or tunnel", "橋・トンネル") },
     fields: [{ prop: "highway", label: l3("道路等級（OSM）", "Road class (OSM)", "道路等級（OSM）") }, { prop: "bridge", label: l3("橋型（OSM）", "Bridge type (OSM)", "橋の種類（OSM）") }, { prop: "tunnel", label: l3("隧道型（OSM）", "Tunnel type (OSM)", "トンネルの種類（OSM）") }, ID("osm_id")],
-    legendNotes: [l3("OSM 橋梁 711 段與隧道 48 段（隧道含涵洞與騎樓通道，真正的山岳隧道很少）；放大後才顯示", "OSM bridges (711 segments) and tunnels (48, including culverts and building passages, with very few real mountain tunnels); visible from z7", "OSM 橋 711 区間とトンネル 48 区間（暗渠・建物通路を含み、本格的な山岳トンネルはごく少ない）。z7 以上で表示"), OSM_NOTE],
+    legendNotes: [l3("OSM 橋梁 711 段與隧道 48 段（隧道含涵洞與騎樓通道，真正的山岳隧道很少）；放大後才顯示", "OSM bridges (711 segments) and tunnels (48, including culverts and building passages, with very few real mountain tunnels); visible when zoomed in", "OSM 橋 711 区間とトンネル 48 区間（暗渠・建物通路を含み、本格的な山岳トンネルはごく少ない）。拡大すると表示"), OSM_NOTE],
     popupNotes: [], sourceOrg: "OpenStreetMap contributors（Geofabrik east-timor-261216.osm.pbf），ODbL 1.0", sourceUrl: "https://download.geofabrik.de/asia/east-timor/east-timor-261216.osm.pbf",
     license: ODBL, loading: loading("橋梁與隧道", "bridges and tunnels", "橋・トンネル"),
   }),
@@ -1031,7 +1031,7 @@ export const TL_DATA_SPECS: readonly TlLayerSpec[] = [
     cats: WATER_CATS,
     title: { props: ["name"], fallback: l3("水體或水道", "Water body or waterway", "水域・水路") },
     fields: [{ prop: "waterway", label: l3("水道類型（OSM）", "Waterway type (OSM)", "水路の種類（OSM）") }, { prop: "water", label: l3("水體類型（OSM）", "Water type (OSM)", "水域の種類（OSM）") }, ORIG("natural"), ID("osm_id")],
-    legendNotes: [l3("OSM 水道 9,697 條（溪流 8,032、河 1,097、排水溝與渠道 568）與水體 654 塊（水體 539、濕地 112）；東帝汶多為間歇河，OSM 標註的是河道線，不代表常年有水；放大後才顯示", "OSM waterways: 9,697 (streams 8,032, rivers 1,097, drains and canals 568) and 654 water bodies (water 539, wetland 112); many rivers in Timor-Leste are intermittent and OSM maps the channel line, which does not mean year-round water; visible from z5–6", "OSM 水路 9,697 本（渓流 8,032・河川 1,097・排水路と水路 568）と水域 654 か所（水域 539・湿地 112）。東ティモールには季節河川が多く、OSM は河道の線を記載しており、年間を通じて水があるとは限らない。z5〜6 以上で表示"), OSM_NOTE],
+    legendNotes: [l3("OSM 水道 9,697 條（溪流 8,032、河 1,097、排水溝與渠道 568）與水體 654 塊（水體 539、濕地 112）；東帝汶多為間歇河，OSM 標註的是河道線，不代表常年有水；放大後才顯示", "OSM waterways: 9,697 (streams 8,032, rivers 1,097, drains and canals 568) and 654 water bodies (water 539, wetland 112); many rivers in Timor-Leste are intermittent and OSM maps the channel line, which does not mean year-round water; visible when zoomed in", "OSM 水路 9,697 本（渓流 8,032・河川 1,097・排水路と水路 568）と水域 654 か所（水域 539・湿地 112）。東ティモールには季節河川が多く、OSM は河道の線を記載しており、年間を通じて水があるとは限らない。拡大すると表示"), OSM_NOTE],
     popupNotes: [], sourceOrg: "OpenStreetMap contributors（Geofabrik east-timor-261216.osm.pbf），ODbL 1.0", sourceUrl: "https://download.geofabrik.de/asia/east-timor/east-timor-261216.osm.pbf",
     license: ODBL, opacity: 0.85, loading: loading("河川水系", "waterways", "河川水系"),
   }),
@@ -1048,7 +1048,7 @@ export const TL_DATA_SPECS: readonly TlLayerSpec[] = [
 ];
 /** 類別多選選項（zh 標籤；layerParamsSpec 用）。 */
 export const tlCatOptions = (spec: PhLayerSpec<string>): { value: string; label: string }[] =>
-  [...spec.cats.map((c) => ({ value: c.id, label: c.label.zh })), ...(spec.otherLabel ? [{ value: PH_CAT_OTHER_ID, label: spec.otherLabel.zh }] : [])];
+  [...spec.cats.map((c) => l3Option(c.id, c.label)), ...(spec.otherLabel ? [l3Option(PH_CAT_OTHER_ID, spec.otherLabel)] : [])];
 export const TL_SPEC_BY_KEY: Readonly<Record<TlDataKey, TlLayerSpec>> = Object.fromEntries(TL_DATA_SPECS.map((s) => [s.key, s])) as Record<TlDataKey, TlLayerSpec>;
 
 // ═════════════════════════ 圖層來源表（「說明・來源」） ═════════════════════════

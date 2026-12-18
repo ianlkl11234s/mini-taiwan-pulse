@@ -48,7 +48,7 @@ function jpMedicalFacilityManifest(key: JpFacilityManifestKey, index: number, ic
       note: "設施名錄不代表即時可接診；缺座標另列，助產所來源僅涵蓋 45 縣" },
     dataClass: "D", source: JP_MEDICAL_SOURCE, legend: key, popup: key,
     params: { count: 2, kinds: ["palette", "slider"] },
-    description: `${category.label}；低縮放顯示守恆密度網格，zoom 8 起自動切換完整可繪點位`, topics: ["日本", "醫療", "靜態", "設施"],
+    description: `${category.label}；拉遠時顯示密度網格，放大後自動切換成完整點位`, topics: ["日本", "醫療", "靜態", "設施"],
   };
 }
 
@@ -826,7 +826,7 @@ export const JP_PACK_MANIFEST = {
     legend: "jpMunicipalRoads",
     popup: "jpMunicipalRoads",
     params: { count: 1, kinds: ["slider"] },
-    description: "日本市町村道等道路中心線（2024-09 時點），放大到 z12 才顯示；國道與都道府縣道請開「主要道路」",
+    description: "日本市町村道等道路中心線（2024-09 時點），放大後顯示；國道與都道府縣道請開「主要道路」",
     topics: ["世界", "日本", "交通", "道路", "市町村道", "路網"],
   },
   jpExpressways: {

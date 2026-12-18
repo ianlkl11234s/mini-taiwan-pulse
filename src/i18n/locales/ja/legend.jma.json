@@ -73,7 +73,7 @@
   "legend.jma.gibsCloudNote": "雲・夜間・海・判定不能の画素は透明です。雲に隠れた場所は「雪なし」ではありません。",
   "legend.jma.gibsDate": "画像の日付（UTC）",
   "legend.jma.gibsOutOfRange": "この日付は対象外（{date}。この衛星は {start} から今日（UTC）まで）",
-  "legend.jma.gibsNote": "UTC の日ごとに 1 枚、タイムラインの日付に連動。過去の冬も表示できます。最高約 500 m、z8 を超えると粗くなります。",
+  "legend.jma.gibsNote": "UTC の日ごとに 1 枚、タイムラインの日付に連動。過去の冬も表示できます。最高約 500 m、拡大しすぎると粗くなります。",
   "legend.jma.gibsAttribution": "We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS).",
   "legend.jma.floodLevel1": "注意（警戒レベル2相当）",
   "legend.jma.floodLevel2": "警戒（警戒レベル3相当）",

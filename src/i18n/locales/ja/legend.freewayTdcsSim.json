@@ -16,7 +16,7 @@
   "legend.freewayTdcsSim.customTypeColor": "車種の色を変更：{name}",
   "legend.freewayTdcsSim.resetColors": "色を元に戻す",
   "legend.freewayTdcsSim.trailNote": "軌跡は過去 N 秒の走行経路です（N と線幅はレイヤー設定で調整）。車両をクリックすると出入りしたインターチェンジを表示し、追跡できます（Esc で終了）。",
-  "legend.freewayTdcsSim.nearNote": "z15 以上では車種ごとの大きさの 3D の箱で、進行方向を向けて描きます。地図を傾けて 3D 地形を表示すると、車両は地形に沿い、高架はデータの路面標高を使い、トンネル内の車両は山に隠れます。平面の地図ではトンネル内の車両は描きません。",
+  "legend.freewayTdcsSim.nearNote": "拡大するとは車種ごとの大きさの 3D の箱で、進行方向を向けて描きます。地図を傾けて 3D 地形を表示すると、車両は地形に沿い、高架はデータの路面標高を使い、トンネル内の車両は山に隠れます。平面の地図ではトンネル内の車両は描きません。",
   "legend.freewayTdcsSim.source": "出典：交通部高速公路局「交通資料庫」（TDCS M06A、2026-09-28）。ガントリー間の位置と車線は推定",
   "legend.freewayTdcsSim.followEnd.window": "時刻がデータの時間帯を外れたため、追跡を終了しました",
   "legend.freewayTdcsSim.followEnd.before": "この車両が国道に入る前の時刻のため、追跡を終了しました",

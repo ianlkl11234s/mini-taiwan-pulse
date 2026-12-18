@@ -498,19 +498,19 @@
         "label": "類別",
         "options": [
           {
-            "label": "國界（z2–8）",
+            "label": "國界",
             "value": "country"
           },
           {
-            "label": "區界（maakunta 18，z3–10）",
+            "label": "區界（maakunta 18）",
             "value": "maakunta"
           },
           {
-            "label": "福祉服務區界（hyvinvointialue 22，z5–10）",
+            "label": "福祉服務區界（hyvinvointialue 22）",
             "value": "hva"
           },
           {
-            "label": "市鎮界（kunta 292，z4 起）",
+            "label": "市鎮界（kunta 292，放大後顯示）",
             "value": "kunta"
           }
         ],
@@ -1208,7 +1208,7 @@
             "value": "e"
           },
           {
-            "label": "補注區界（z8 起）",
+            "label": "補注區界（放大後顯示）",
             "value": "recharge"
           }
         ],

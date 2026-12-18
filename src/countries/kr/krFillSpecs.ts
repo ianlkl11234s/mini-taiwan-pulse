@@ -8,6 +8,7 @@ import type { LayerParamSpec } from "../../data/layerParamsSpec";
 import { categoryMultiSelect, opacitySlider, scaleSlider } from "../../data/layerParamsSpec";
 import type { L3, PhCat, PhCatGetter, PhField, PhLayerSpec, PhPart } from "../../data/intlLayerShared";
 import type { KrFillKey } from "./keys";
+import { l3Option } from "../../data/intlLayerShared";
 
 const l3 = (zh: string, en: string, ja: string): L3 => ({ zh, en, ja });
 const str = (v: unknown) => (v == null ? "" : String(v));
@@ -57,7 +58,7 @@ const periodGetter: PhCatGetter = {
 };
 const ZONE = { core: l3("核心管理區", "Core management zone", "核心管理区域"), buffer: l3("緩衝管理區", "Buffer management zone", "緩衝管理区域") };
 const SITE = { wetland: l3("海岸濕地基礎調查定點", "Coastal wetland survey site", "沿岸湿地基礎調査地点"), mpa: l3("海洋保護區調查觀察定點", "Marine protected area survey site", "海洋保護区調査観察地点") };
-const EEZ = { kr_jp_median: l3("韓日中間水域", "Korea–Japan Joint Fishery Zone", "韓日中間水域"), kr_cn_transition: l3("韓中過渡水域", "Korea–China Transitional Zone", "韓中過渡水域") };
+const EEZ = { kr_jp_median: l3("韓日中間水域", "Korea–Japan Joint Fishery Zone", "日韓中間水域"), kr_cn_transition: l3("韓中過渡水域", "Korea–China Transitional Zone", "韓中過渡水域") };
 const HEIGHT = { h0: l3("低於 1,000 m", "Under 1,000 m", "1,000 m 未満"), h1: l3("1,000–1,499 m", "1,000–1,499 m", "1,000–1,499 m"), h2: l3("1,500 m 以上", "1,500 m or higher", "1,500 m 以上") };
 const heightGetter: PhCatGetter = {
   expr: ["step", ["to-number", ["get", "height_m"], 0], "h0", 1000, "h1", 1500, "h2"],
@@ -317,7 +318,7 @@ export const KR_FILL_SPECS: readonly PhLayerSpec<KrFillKey>[] = [
     ],
     legendNotes: [
       l3("國家遺產廳公開的遺產範圍面 11,678 筆：遺產本體（深色）與保護區（淺色）；國家與市道、指定與登錄分色", "11,678 heritage extent polygons published by the Korea Heritage Service: the property (solid) and its protection zone (light), coloured by national / provincial and designated / registered", "国家遺産庁公開の遺産範囲 11,678 件。遺産本体（濃）と保護区域（淡）を、国家・市道、指定・登録で色分け"),
-      l3("放大到約 z8 才看得到面，拉遠時顯示遺產本體的代表點；與既有「國家遺產」點層互補（那層是點、這層是範圍）", "Polygons appear from about z8 and zoomed out only a representative dot per property is shown; this complements the existing Heritage point layer (points there, extents here)", "z8 付近から面が表示され、縮小時は遺産本体の代表点のみ。既存の「国家遺産」点レイヤーを補完（あちらは点、こちらは範囲）"),
+      l3("放大後看得到面，拉遠時顯示遺產本體的代表點；與既有「國家遺產」點層互補（那層是點、這層是範圍）", "Polygons appear when zoomed in, and zoomed out only a representative dot per property is shown; this complements the existing Heritage point layer (points there, extents here)", "拡大すると面が表示され、縮小時は遺産本体の代表点のみ。既存の「国家遺産」点レイヤーを補完（あちらは点、こちらは範囲）"),
       l3("無形遺產、已解除指定者不在來源內；部分極小的本體在低縮放看不見", "Intangible heritage and de-listed items are not in the source; some very small properties are invisible at low zoom", "無形遺産と指定解除分は出典にない。ごく小さい遺産は低縮尺では見えない"),
     ],
     popupNotes: [{ text: l3("面積：來源為 0（未量測）", "Area: 0 in the source (not measured)", "面積：出典で 0（未測定）"), when: (p) => p.area_m2 == null }],
@@ -326,7 +327,7 @@ export const KR_FILL_SPECS: readonly PhLayerSpec<KrFillKey>[] = [
 ];
 
 const catOptions = (spec: PhLayerSpec<KrFillKey>) =>
-  [...spec.cats.map((c) => ({ value: c.id, label: c.label.zh })), ...(spec.otherLabel ? [{ value: "other_brand", label: spec.otherLabel.zh }] : [])];
+  [...spec.cats.map((c) => l3Option(c.id, c.label)), ...(spec.otherLabel ? [l3Option("other_brand", spec.otherLabel)] : [])];
 export const KR_FILL_PARAMS = Object.fromEntries(KR_FILL_SPECS.map((spec) => [spec.key, [
   categoryMultiSelect(spec.key, catOptions(spec)),
   opacitySlider(`${spec.key}Opacity`, spec.opacity ?? 0.85),

@@ -14,12 +14,12 @@
 import {
   getParamsSpec, MULTI_SELECT_ALL, MULTI_SELECT_NONE, orderedVisibleParamsSpec, resolveMultiSelectValues, resolveParamValues, resolveSelectOptions,
   serializeMultiSelectValues,
-  type LayerParamValues,
+  type LayerParamValues, type ParamSelectOption,
 } from "../data/layerParamsSpec";
 import { layerParamsStore } from "./layerParamsStore";
 import { paletteById } from "../map/palettes";
 import type { LocaleSnapshot } from "./localeStore";
-import { paletteName, paramText } from "../i18n/paramText";
+import { paletteName, paramOptionLabel, paramText } from "../i18n/paramText";
 import {
   canRetryLinkedSelect, linkedSelectHiddenFor, linkedSelectSnapshot, retryLinkedSelects, setLinkedSelect, type LinkedSelectStatus,
 } from "./linkedSelect";
@@ -176,7 +176,7 @@ export function buildParamControls(
   if (!spec) return null;
   // 選項文字也先查單一圖層覆寫 `param.<layerKey>.<中文>`：同一個中文在不同國家要不同譯法時用
   // （例：英國 gbSchools「小學」= Primary、南韓沿用通用 key 的 Elementary school）
-  const tx = (zh: string) => paramText(zh, i18n, { layerKey: key, name: zh });
+  const tx = (zh: string, localize?: ParamSelectOption["localize"]) => paramOptionLabel(zh, localize, i18n, key);
   const visible = visibleControlSpecs(key, values);
   // 每個 provider 第一個可見的連動選單負責顯示載入／錯誤狀態
   const statusCarriers = new Set<string>();
@@ -263,7 +263,7 @@ export function buildParamControls(
           type: "multiSelect" as const,
           label: paramText(s.label, i18n, { layerKey: key, name: s.name }),
           value: resolveMultiSelectValues(rawValue, s.options),
-          options: i18n ? s.options.map((o) => ({ ...o, label: tx(o.label) })) : s.options,
+          options: s.options.map(({ localize, ...o }) => i18n ? { ...o, label: tx(o.label, localize) } : o),
           onChange: (next: readonly string[]) => layerParamsStore.setParam(
             key, s.name, serializeMultiSelectValues(next),
           ),
@@ -310,7 +310,7 @@ export function buildParamControls(
           label: paramText(s.label, i18n, { layerKey: key, name: s.name }),
           value: snap.value,
           // `localize` 只給面板用：不傳 i18n（Agent、黃金快照）時拿掉，選項維持原中文與原形狀
-          options: snap.options.map(({ localize, ...o }) => i18n ? { ...o, label: localize?.(i18n) ?? paramText(o.label, i18n) } : o),
+          options: snap.options.map(({ localize, ...o }) => i18n ? { ...o, label: paramOptionLabel(o.label, localize, i18n) } : o),
           status: snap.status,
           ...(statusText ? { statusText } : {}),
           onChange: (next: string) => setLinkedSelect(key, s, next),

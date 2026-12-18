@@ -52,5 +52,10 @@
   "enum.medicalPoiType.ltc": "Long-term care facilities",
   "enum.jpMedicalAreaLevel.jpMedicalAreasPrimary": "Primary medical areas",
   "enum.jpMedicalAreaLevel.jpMedicalAreasSecondary": "Secondary medical areas",
-  "enum.jpMedicalAreaLevel.jpMedicalAreasTertiary": "Tertiary medical areas"
+  "enum.jpMedicalAreaLevel.jpMedicalAreasTertiary": "Tertiary medical areas",
+  "enum.taichungA3Vehicle.小客車": "Car",
+  "enum.taichungA3Vehicle.機車": "Motorcycle",
+  "enum.taichungA3Vehicle.小貨車": "Light truck",
+  "enum.taichungA3Vehicle.大型車": "Heavy vehicle (bus, truck, trailer)",
+  "enum.taichungA3Vehicle.其他": "Other or not recorded"
 }

@@ -51,5 +51,20 @@
   "enum.alertTerm.火災": "Fire",
   "enum.alertTerm.海洋污染": "Marine pollution",
   "enum.alertTerm.空氣品質": "Air quality",
-  "enum.alertTerm.國家森林遊樂區": "National forest recreation area"
+  "enum.alertTerm.國家森林遊樂區": "National forest recreation area",
+  "enum.largeLandslideLegend.title": "Large landslide sites (2004–2025)",
+  "enum.largeLandslideLegend.count": "{n} sites; current greenness as a share of the surrounding forest",
+  "enum.largeLandslideLegend.size": "Dot size = largest recorded area",
+  "enum.largeLandslideLegend.zoom": "Dots when zoomed out; outlines (the union of all records at the site) when zoomed in.",
+  "enum.largeLandslideLegend.caveat": "Recovery is a single snapshot (October 2025 – March 2026), not a time series; image dates are not event dates; \"recorded again later\" does not mean it slid again.",
+  "enum.largeLandslideLegend.source": "Source: Agency of Rural Development and Soil and Water Conservation, event-based landslide inventory (Open Government Data License v1.0); Contains modified Copernicus Sentinel data 2025–2026.",
+  "enum.largeLandslideRecovery.bare": "Still mostly bare (under 40% of the surrounding forest)",
+  "enum.largeLandslideRecovery.partial": "Partly regrown (40–70% of the surrounding forest)",
+  "enum.largeLandslideRecovery.mostly": "Mostly regrown (70–90% of the surrounding forest)",
+  "enum.largeLandslideRecovery.forest": "Close to the surrounding forest (90% or more)",
+  "enum.largeLandslideRecovery.unknown": "No data",
+  "enum.largeLandslideSize.0": "10–20 ha",
+  "enum.largeLandslideSize.20": "20–50 ha",
+  "enum.largeLandslideSize.50": "50–100 ha",
+  "enum.largeLandslideSize.100": "100 ha or more"
 }

@@ -6,7 +6,7 @@
  * 資料、處理、授權原句見 taipei-gis-analytics `docs/topic-research/austria_opendata/waves/PLAN.md` 與各 `_manifest.json`。
  * 類別色取共用類別色盤 C-5（`MAP_CATEGORICAL`），中性灰＝其他、未知。地名照來源語言（德文），欄位與類別標籤放中英日。
  */
-import { PH_CAT_OTHER_ID, lineWidthByCatValues } from "../../data/intlLayerShared";
+import { l3Option, PH_CAT_OTHER_ID, lineWidthByCatValues } from "../../data/intlLayerShared";
 import type { L3, PhCat, PhCatGetter, PhField, PhLayerSpec, PhNote, PhPart } from "../../data/intlLayerShared";
 import type { AtDataKey } from "./keys";
 import type { LayerSourceInfo } from "../../data/layerSourceInfo";
@@ -123,11 +123,11 @@ const YES_NO: Record<string, L3> = { true: l3("是", "Yes", "はい"), false: l3
 // ═════════════════════════ 行政邊界與人口 ═════════════════════════
 
 const ADMIN_CATS: readonly PhCat[] = [
-  idc("country", "#cbd5e1", "國界（z2–8）", "National boundary (z2–8)", "国境（z2–8）", { parts: ["at-admin-country-line"] }),
-  idc("bundesland", "#94a3b8", "邦界（Bundesland 9，z3–10）", "State boundary (9, z3–10)", "州境界（9、z3–10）", { parts: ["at-admin-bundesland-line"] }),
-  idc("bezirk", "#64748b", "政治區界（Bezirk 94，z6–12）", "District boundary (94, z6–12)", "郡境界（94、z6–12）", { parts: ["at-admin-bezirk-line"] }),
-  idc("gemeinde", "#475569", "市鎮界（Gemeinde 2,092，z8 起）", "Municipality boundary (2,092, from z8)", "市町村境界（2,092、z8 以上）", { parts: ["at-admin-gemeinde-line", "at-admin-gemeinde-fill"] }),
-  idc("wien_bezirk", "#7c8aa5", "維也納區界（23 區，z9 起）", "Vienna district boundary (23, from z9)", "ウィーン区境界（23、z9 以上）", { parts: ["at-admin-wien-bezirk-line"] }),
+  idc("country", "#cbd5e1", "國界", "National boundary", "国境", { parts: ["at-admin-country-line"] }),
+  idc("bundesland", "#94a3b8", "邦界（Bundesland 9）", "State boundary (9)", "州境界（9）", { parts: ["at-admin-bundesland-line"] }),
+  idc("bezirk", "#64748b", "政治區界（Bezirk 94）", "District boundary (94)", "郡境界（94）", { parts: ["at-admin-bezirk-line"] }),
+  idc("gemeinde", "#475569", "市鎮界（Gemeinde 2,092，放大後顯示）", "Municipality boundary (2,092, shown when zoomed in)", "市町村境界（2,092、拡大時に表示）", { parts: ["at-admin-gemeinde-line", "at-admin-gemeinde-fill"] }),
+  idc("wien_bezirk", "#7c8aa5", "維也納區界（23 區，放大後顯示）", "Vienna district boundary (23, shown when zoomed in)", "ウィーン区境界（23、拡大時に表示）", { parts: ["at-admin-wien-bezirk-line"] }),
 ];
 export const AT_DENSITY_BREAKS = [25, 50, 100, 250, 1000] as const;
 /** 序列色（暗底越亮越密）。 */
@@ -222,7 +222,7 @@ const GRID_CATS: readonly PhCat[] = [
   idc("110", BLUE, "110–150 kV", "110–150 kV", "110–150 kV", { parts: GRID_LINES }),
   idc("dist", TEAL, "配電（<110 kV）", "Distribution (<110 kV)", "配電（110 kV 未満）", { parts: GRID_LINES }),
   idc("unknown", GREY, "電壓未填", "Voltage not tagged", "電圧未記入", { parts: GRID_LINES }),
-  idc("substation", VIOLET, "變電所（z8 起）", "Substation (from z8)", "変電所（z8 以上）", { parts: ["at-power-grid-sub-areas-circle", "at-power-grid-sub-points-circle"] }),
+  idc("substation", VIOLET, "變電所（放大後顯示）", "Substation (when zoomed in)", "変電所（拡大時に表示）", { parts: ["at-power-grid-sub-areas-circle", "at-power-grid-sub-points-circle"] }),
 ];
 const PIPE_MAP: Readonly<Record<string, string>> = {
   gas: "gas", natural_gas: "gas", LNG: "gas", methane: "gas",
@@ -297,7 +297,7 @@ const RIVER_CATS: readonly PhCat[] = [
   idc("large", BLUE, "大河（集水 ≥1,000 km²）", "Large river (catchment ≥1,000 km²)", "大河川（流域 1,000 km² 以上）", { parts: ["at-river-network-rivers-line"] }),
   idc("medium", CYAN, "中型河川（100–999 km²）", "Medium river (100–999 km²)", "中河川（100–999 km²）", { parts: ["at-river-network-rivers-line"] }),
   idc("small", TEAL, "小河（10–99 km²）", "Small river (10–99 km²)", "小河川（10–99 km²）", { parts: ["at-river-network-rivers-line"] }),
-  idc("stream", "#5b8db8", "溪流（<10 km²，z10 起）", "Stream (<10 km², from z10)", "渓流（10 km² 未満、z10 以上）", { parts: ["at-river-network-streams-line"] }),
+  idc("stream", "#5b8db8", "溪流（<10 km²，放大後顯示）", "Stream (<10 km², shown when zoomed in)", "渓流（10 km² 未満、拡大時に表示）", { parts: ["at-river-network-streams-line"] }),
 ];
 const WATERWORKS_CATS: readonly PhCat[] = [
   cat("works", ["water_works"], BLUE, "淨水、供水設施", "Waterworks", "浄水・給水施設"),
@@ -438,7 +438,7 @@ const CEM_CATS: readonly PhCat[] = [
   idc("historic", AMBER, "歷史墓園", "Historic cemetery", "歴史的墓地", { parts: CEM_P }),
   idc("forest", GREEN, "森林墓園", "Woodland cemetery", "樹林墓地", { parts: CEM_P }),
   idc("pet", VIOLET, "寵物墓園", "Pet cemetery", "ペット墓地", { parts: CEM_P }),
-  idc("area", "#64748b", "墓園範圍（z11 起）", "Cemetery area (from z11)", "墓地の範囲（z11 以上）", { parts: ["at-cemeteries-area-fill"] }),
+  idc("area", "#64748b", "墓園範圍（放大後顯示）", "Cemetery area (when zoomed in)", "墓地の範囲（拡大時に表示）", { parts: ["at-cemeteries-area-fill"] }),
 ];
 const SPORT_MAP: Readonly<Record<string, string>> = {
   Sportplatz: "sports", Sportanlage: "sports", Stadion: "stadium", "Golfplatz Clubgebäude": "golf",
@@ -446,7 +446,7 @@ const SPORT_MAP: Readonly<Record<string, string>> = {
 };
 const SPORT_CATS: readonly PhCat[] = [
   idc("stadium", ORANGE, "體育場", "Stadium", "スタジアム", { radius: 6 }),
-  idc("sports", BLUE, "運動場、運動設施（z8 起）", "Sports ground or facility (from z8)", "運動場・スポーツ施設（z8 以上）", { radius: 2.5 }),
+  idc("sports", BLUE, "運動場、運動設施（放大後顯示）", "Sports ground or facility (when zoomed in)", "運動場・スポーツ施設（拡大時に表示）", { radius: 2.5 }),
   idc("golf", GREEN, "高爾夫球場", "Golf course", "ゴルフ場"),
   idc("bath", CYAN, "游泳池、浴場", "Swimming pool or lido", "プール・水浴場"),
   idc("park", TEAL, "公園、展覽場", "Park or exhibition grounds", "公園・展示場"),
@@ -482,7 +482,7 @@ export const AT_DATA_SPECS: readonly AtLayerSpec[] = [
     ],
     legendNotes: [
       l3("Statistik Austria 行政區 2026-01-01：9 邦、94 政治區、2,092 市鎮，另有維也納 23 區；人口為 2026-01-01 人口統計", "Statistik Austria boundaries as of 2026-01-01: 9 states, 94 political districts, 2,092 municipalities, plus Vienna's 23 districts; population as of 2026-01-01", "Statistik Austria 行政区域 2026-01-01：9 州・94 郡・2,092 市町村、ウィーン 23 区。人口は 2026-01-01 時点"),
-      l3("國界、邦界、政治區界只做到 z8／z10／z12 的圖磚，放大後由市鎮界接手（市鎮界與上級界重合）", "National, state and district lines are tiled up to z8, z10 and z12; beyond that the municipality lines (which coincide with them) take over", "国境・州境・郡境のタイルはそれぞれ z8・z10・z12 まで。それ以上は重なる市町村境界で表示"),
+      l3("國界、邦界、政治區界越細的層級越晚出現，放大到一定程度後由市鎮界接手（市鎮界與上級界重合）", "National, state and district lines stop at successively closer zooms; when zoomed in further the municipality lines (which coincide with them) take over", "国境・州境・郡境は細かい区分ほど近くまで表示され、さらに拡大すると重なる市町村境界で表示"),
       l3("國家選單的判國框 163 個：瑞士、列支敦斯登、德國邊境城鎮不會被當成奧地利；國界上極窄的地帶可能不會自動切到奧地利", "Country picker uses 163 boxes: Swiss, Liechtenstein and German border towns are not treated as Austria; very thin border strips may not switch automatically", "国の自動判定は 163 枠：スイス・リヒテンシュタイン・ドイツの国境の町はオーストリア扱いにならない。国境のごく細い帯は自動で切り替わらない場合がある"),
       AT_SCOPE_NOTE,
     ],
@@ -510,7 +510,7 @@ export const AT_DATA_SPECS: readonly AtLayerSpec[] = [
     ],
     legendNotes: [
       l3("Statistik Austria 2026-01-01 人口÷市鎮面積：2,092 市鎮（維也納為 1 個）；社經欄取 AEST 2024 市鎮表", "Statistik Austria population on 2026-01-01 ÷ municipality area: 2,092 municipalities (Vienna counted once); socio-economic fields from the AEST 2024 municipality table", "Statistik Austria 2026-01-01 人口÷市町村面積：2,092 市町村（ウィーンは 1）。社会経済欄は AEST 2024 市町村表"),
-      l3("z5 起才有市鎮面", "Municipality polygons start at z5", "市町村の面は z5 以上"),
+      l3("放大後才有市鎮面", "Municipality polygons appear when zoomed in", "市町村の面は拡大時に表示"),
     ],
     popupNotes: [], sourceOrg: "Statistik Austria — Bevölkerungsstand 2026；Abgestimmte Erwerbsstatistik 2024", sourceUrl: STAT_URL,
     license: CCBY4, fetchedAt: AT_FETCHED_AT, opacity: 0.7, loading: loading("人口密度", "population density", "人口密度"),
@@ -554,7 +554,7 @@ export const AT_DATA_SPECS: readonly AtLayerSpec[] = [
       { prop: "lines", label: l3("路線", "Lines", "路線") },
       { prop: "line_count", label: l3("路線數", "Lines (count)", "路線数"), kind: "num" },
     ],
-    legendNotes: [l3("Wiener Linien 站點 7,105 處（地鐵 113、電車 3,929、公車 2,865、只有夜間公車 198；每個月台一點）；放大後顯示", "Wiener Linien stops: 7,105 (U-Bahn 113, tram 3,929, bus 2,865, night-bus only 198; one point per platform); from z9", "Wiener Linien 停留所 7,105（地下鉄 113・路面電車 3,929・バス 2,865・夜行バスのみ 198、乗り場ごとに 1 点）。z9 以上"), WIEN_ONLY],
+    legendNotes: [l3("Wiener Linien 站點 7,105 處（地鐵 113、電車 3,929、公車 2,865、只有夜間公車 198；每個月台一點）；放大後顯示", "Wiener Linien stops: 7,105 (U-Bahn 113, tram 3,929, bus 2,865, night-bus only 198; one point per platform); shown when zoomed in", "Wiener Linien 停留所 7,105（地下鉄 113・路面電車 3,929・バス 2,865・夜行バスのみ 198、乗り場ごとに 1 点）。拡大時に表示"), WIEN_ONLY],
     popupNotes: [], sourceOrg: "Stadt Wien — Wiener Linien Haltestellen", sourceUrl: WIEN_URL,
     license: CCBY4, fetchedAt: AT_FETCHED_AT, loading: loading("維也納大眾運輸站點", "Vienna transit stops", "ウィーンの公共交通停留所"),
   },
@@ -568,12 +568,12 @@ export const AT_DATA_SPECS: readonly AtLayerSpec[] = [
     cats: [
       idc("station", ORANGE, "火車站（station）", "Railway station", "鉄道駅", { parts: ["at-transit-stops-osm-rail-circle"], radius: 5 }),
       idc("halt", AMBER, "鐵路招呼站（halt）", "Railway halt", "鉄道停留所", { parts: ["at-transit-stops-osm-rail-circle"] }),
-      idc("tram", MAGENTA, "電車站（z9 起）", "Tram stop (from z9)", "路面電車停留所（z9 以上）", { parts: ["at-transit-stops-osm-tram-circle"] }),
-      idc("bus", BLUE, "公車站（z9 起）", "Bus stop (from z9)", "バス停（z9 以上）", { parts: ["at-transit-stops-osm-bus-circle"] }),
+      idc("tram", MAGENTA, "電車站（放大後顯示）", "Tram stop (when zoomed in)", "路面電車停留所（拡大時に表示）", { parts: ["at-transit-stops-osm-tram-circle"] }),
+      idc("bus", BLUE, "公車站（放大後顯示）", "Bus stop (when zoomed in)", "バス停（拡大時に表示）", { parts: ["at-transit-stops-osm-bus-circle"] }),
     ],
     title: { props: ["name"], fallback: l3("大眾運輸站點", "Public transport stop", "公共交通の停留所") },
     fields: [{ prop: "operator", label: l3("營運者", "Operator", "運営者") }, ...GD_FIELDS],
-    legendNotes: [l3("OSM 全國站點 63,102 處：鐵路站 1,684、電車站 1,522、公車站 59,896；電車與公車要放大後才畫", "OSM stops nationwide: 63,102 — railway 1,684, tram 1,522, bus 59,896; tram and bus stops drawn from z9", "OSM 全国の停留所 63,102：鉄道 1,684・路面電車 1,522・バス 59,896。路面電車とバスは z9 以上"), OSM_NOTE],
+    legendNotes: [l3("OSM 全國站點 63,102 處：鐵路站 1,684、電車站 1,522、公車站 59,896；電車與公車要放大後才畫", "OSM stops nationwide: 63,102 — railway 1,684, tram 1,522, bus 59,896; tram and bus stops drawn when zoomed in", "OSM 全国の停留所 63,102：鉄道 1,684・路面電車 1,522・バス 59,896。路面電車とバスは拡大時に表示"), OSM_NOTE],
     popupNotes: [NEAREST], sourceOrg: OSM, sourceUrl: OSM_URL,
     license: ODBL, fetchedAt: AT_FETCHED_AT, loading: loading("大眾運輸站點", "public transport stops", "公共交通の停留所"),
   },
@@ -655,7 +655,7 @@ export const AT_DATA_SPECS: readonly AtLayerSpec[] = [
     ],
     title: { props: ["name", "address"], fallback: l3("停車與充電", "Parking and charging", "駐車・充電") },
     fields: [{ prop: "address", label: l3("地址", "Address", "住所") }, { prop: "evse_id", label: l3("充電樁編號（EVSE）", "Charger ID (EVSE)", "充電器 ID（EVSE）"), kind: "code" }],
-    legendNotes: [l3("維也納停車庫 373、公共充電樁 1,116（Wien Energie）；放大後顯示", "Vienna: 373 parking garages and 1,116 public chargers (Wien Energie); from z10", "ウィーン：立体駐車場 373・公共充電器 1,116（Wien Energie）。z10 以上"), WIEN_ONLY],
+    legendNotes: [l3("維也納停車庫 373、公共充電樁 1,116（Wien Energie）；放大後顯示", "Vienna: 373 parking garages and 1,116 public chargers (Wien Energie); shown when zoomed in", "ウィーン：立体駐車場 373・公共充電器 1,116（Wien Energie）。拡大時に表示"), WIEN_ONLY],
     popupNotes: [], sourceOrg: WIEN, sourceUrl: WIEN_URL,
     license: CCBY4, fetchedAt: AT_FETCHED_AT, loading: loading("維也納停車與充電", "Vienna parking and charging", "ウィーンの駐車・充電"),
   },
@@ -748,7 +748,7 @@ export const AT_DATA_SPECS: readonly AtLayerSpec[] = [
       { prop: "cables", label: l3("導線數", "Cables", "導体数"), kind: "code" },
       { prop: "operator", label: l3("營運者", "Operator", "運営者") },
     ],
-    legendNotes: [l3("OSM 架空輸電線 5,710 段（地下電纜 3,816 段不畫）、變電所 13,164 處（放大後顯示）；預設不開配電與電壓未填", "OSM overhead lines: 5,710 segments (3,816 underground cable segments not drawn); 13,164 substations (from z8); distribution and untagged lines are off by default", "OSM 架空送電線 5,710 区間（地中ケーブル 3,816 は非表示）、変電所 13,164（z8 以上）。配電と電圧未記入は既定で非表示"), OSM_NOTE],
+    legendNotes: [l3("OSM 架空輸電線 5,710 段（地下電纜 3,816 段不畫）、變電所 13,164 處（放大後顯示）；預設不開配電與電壓未填", "OSM overhead lines: 5,710 segments (3,816 underground cable segments not drawn); 13,164 substations (when zoomed in); distribution and untagged lines are off by default", "OSM 架空送電線 5,710 区間（地中ケーブル 3,816 は非表示）、変電所 13,164（拡大時に表示）。配電と電圧未記入は既定で非表示"), OSM_NOTE],
     popupNotes: [], sourceOrg: OSM, sourceUrl: OSM_URL,
     license: ODBL, fetchedAt: AT_FETCHED_AT, opacity: 0.85, loading: loading("電網", "power grid", "送電網"),
   },
@@ -772,7 +772,7 @@ export const AT_DATA_SPECS: readonly AtLayerSpec[] = [
     cats: INDUSTRIAL_CATS,
     title: { props: ["name"], fallback: l3("工業用地", "Industrial site", "産業用地") },
     fields: [{ prop: "category", label: l3("類型（BEV）", "Type (BEV)", "種別（BEV）") }, ...GD_FIELDS],
-    legendNotes: [l3("BEV DLM 土地使用面 3,970 塊：採礦砂石 1,892、污水廠 846、發電廠 629、變電所 603；放大後顯示", "BEV DLM land-use polygons: 3,970 — quarries and mining 1,892, wastewater plants 846, power plants 629, substations 603; from z9", "BEV DLM 土地利用の面 3,970：採掘・砕石 1,892・下水処理場 846・発電所 629・変電所 603。z9 以上")],
+    legendNotes: [l3("BEV DLM 土地使用面 3,970 塊：採礦砂石 1,892、污水廠 846、發電廠 629、變電所 603；放大後顯示", "BEV DLM land-use polygons: 3,970 — quarries and mining 1,892, wastewater plants 846, power plants 629, substations 603; shown when zoomed in", "BEV DLM 土地利用の面 3,970：採掘・砕石 1,892・下水処理場 846・発電所 629・変電所 603。拡大時に表示")],
     popupNotes: [], sourceOrg: BEV, sourceUrl: BEV_URL,
     license: CCBY4, fetchedAt: AT_FETCHED_AT, opacity: 0.6, loading: loading("工業用地", "industrial sites", "産業用地"),
   },
@@ -867,7 +867,7 @@ export const AT_DATA_SPECS: readonly AtLayerSpec[] = [
     cats: WPZ_CATS, otherLabel: l3("其他、未分類", "Other or unassigned", "その他・未分類"),
     title: { props: ["zone_type"], fallback: l3("水源保護區", "Water protection area", "水源保護区域") },
     fields: [{ prop: "area_id", label: l3("區域代碼", "Area ID", "区域コード"), kind: "code" }],
-    legendNotes: [l3("水源保護區與保護分區 26,847 塊（NGP，最近編修 2022）；各邦分區寫法不同，統整成三區；放大後顯示", "Water protection areas and zones: 26,847 polygons (NGP, last revised 2022); zone names differ by state and are grouped into three zones; from z7", "水源保護区域と区分 26,847（NGP、最終改訂 2022）。州ごとに表記が異なるため 3 区分に整理。z7 以上")],
+    legendNotes: [l3("水源保護區與保護分區 26,847 塊（NGP，最近編修 2022）；各邦分區寫法不同，統整成三區；放大後顯示", "Water protection areas and zones: 26,847 polygons (NGP, last revised 2022); zone names differ by state and are grouped into three zones; shown when zoomed in", "水源保護区域と区分 26,847（NGP、最終改訂 2022）。州ごとに表記が異なるため 3 区分に整理。拡大時に表示")],
     popupNotes: [], sourceOrg: UBA, sourceUrl: UBA_URL,
     license: CCBY4, fetchedAt: AT_FETCHED_AT, opacity: 0.5, loading: loading("水源保護區", "water protection areas", "水源保護区域"),
   },
@@ -884,7 +884,7 @@ export const AT_DATA_SPECS: readonly AtLayerSpec[] = [
       { prop: "length_km", label: l3("長度", "Length", "長さ"), kind: "num", digits: 1, unit: "km" },
       { prop: "basin", label: l3("流域", "Basin", "流域"), map: { Donau: l3("多瑙河", "Danube", "ドナウ川"), Rhein: l3("萊茵河", "Rhine", "ライン川"), Elbe: l3("易北河", "Elbe", "エルベ川") } },
     ],
-    legendNotes: [l3("全國河網 GGN v19（2026-06）：集水 ≥10 km² 河川 3,980 段、溪流 85,597 段（放大後顯示）", "National river network GGN v19 (2026-06): 3,980 rivers with catchment ≥10 km² and 85,597 streams (from z10)", "全国河川網 GGN v19（2026-06）：流域 10 km² 以上の河川 3,980・渓流 85,597（z10 以上）")],
+    legendNotes: [l3("全國河網 GGN v19（2026-06）：集水 ≥10 km² 河川 3,980 段、溪流 85,597 段（放大後顯示）", "National river network GGN v19 (2026-06): 3,980 rivers with catchment ≥10 km² and 85,597 streams (when zoomed in)", "全国河川網 GGN v19（2026-06）：流域 10 km² 以上の河川 3,980・渓流 85,597（拡大時に表示）")],
     popupNotes: [], sourceOrg: UBA, sourceUrl: UBA_URL,
     license: CCBY4, fetchedAt: AT_FETCHED_AT, loading: loading("河川", "rivers", "河川"),
   },
@@ -932,7 +932,7 @@ export const AT_DATA_SPECS: readonly AtLayerSpec[] = [
     cats: one("siren", ORANGE, "民防警報器", "Civil-protection siren", "防災サイレン"),
     title: { props: ["name"], fallback: l3("警報器", "Siren", "サイレン") },
     fields: [...GD_FIELDS],
-    legendNotes: [l3("維也納民防警報器 180 座；放大後顯示", "Vienna civil-protection sirens: 180; from z9", "ウィーンの防災サイレン 180。z9 以上"), WIEN_ONLY],
+    legendNotes: [l3("維也納民防警報器 180 座；放大後顯示", "Vienna civil-protection sirens: 180; shown when zoomed in", "ウィーンの防災サイレン 180。拡大時に表示"), WIEN_ONLY],
     popupNotes: [], sourceOrg: WIEN, sourceUrl: WIEN_URL,
     license: CCBY4, fetchedAt: AT_FETCHED_AT, loading: loading("維也納警報器", "Vienna sirens", "ウィーンのサイレン"),
   },
@@ -957,7 +957,7 @@ export const AT_DATA_SPECS: readonly AtLayerSpec[] = [
     cats: AERIAL_CATS,
     title: { props: ["name"], fallback: l3("纜車", "Aerial lift", "索道") },
     fields: [...GD_FIELDS],
-    legendNotes: [l3("BEV DLM 纜車與滑雪纜索 2,346 條（拖牽 1,075、吊椅 698、廂型 363）；放大後顯示", "BEV DLM aerial lifts: 2,346 (drag lifts 1,075, chairlifts 698, gondolas 363); from z7", "BEV DLM 索道 2,346（Tバー 1,075・チェア 698・ゴンドラ 363）。z7 以上")],
+    legendNotes: [l3("BEV DLM 纜車與滑雪纜索 2,346 條（拖牽 1,075、吊椅 698、廂型 363）；放大後顯示", "BEV DLM aerial lifts: 2,346 (drag lifts 1,075, chairlifts 698, gondolas 363); shown when zoomed in", "BEV DLM 索道 2,346（Tバー 1,075・チェア 698・ゴンドラ 363）。拡大時に表示")],
     popupNotes: [], sourceOrg: BEV, sourceUrl: BEV_URL,
     license: CCBY4, fetchedAt: AT_FETCHED_AT, loading: loading("纜車", "aerial lifts", "索道"),
   },
@@ -1041,7 +1041,7 @@ export const AT_DATA_SPECS: readonly AtLayerSpec[] = [
     cats: MONUMENT_CATS,
     title: { props: ["name"], fallback: l3("自然紀念物", "Natural monument", "天然記念物") },
     fields: [{ prop: "type", label: l3("類型（原文）", "Type (original)", "種別（原文）") }, ...GD_FIELDS],
-    legendNotes: [l3("BEV DLM 自然紀念物 3,945（樹木 2,973 等）、受保護景觀元素 326、UNESCO 世界遺產範圍 16；放大後顯示", "BEV DLM natural monuments 3,945 (2,973 trees etc.), protected landscape features 326, UNESCO World Heritage areas 16; from z9", "BEV DLM 天然記念物 3,945（樹木 2,973 など）・保護景観要素 326・ユネスコ世界遺産の範囲 16。z9 以上")],
+    legendNotes: [l3("BEV DLM 自然紀念物 3,945（樹木 2,973 等）、受保護景觀元素 326、UNESCO 世界遺產範圍 16；放大後顯示", "BEV DLM natural monuments 3,945 (2,973 trees etc.), protected landscape features 326, UNESCO World Heritage areas 16; shown when zoomed in", "BEV DLM 天然記念物 3,945（樹木 2,973 など）・保護景観要素 326・ユネスコ世界遺産の範囲 16。拡大時に表示")],
     popupNotes: [NEAREST], sourceOrg: BEV, sourceUrl: BEV_URL,
     license: CCBY4, fetchedAt: AT_FETCHED_AT, opacity: 0.7, loading: loading("自然紀念物", "natural monuments", "天然記念物"),
   },
@@ -1067,7 +1067,7 @@ export const AT_DATA_SPECS: readonly AtLayerSpec[] = [
     cats: KG_CATS,
     title: { props: ["name"], fallback: l3("幼兒園", "Kindergarten", "幼稚園") },
     fields: [{ prop: "operator", label: l3("營運者", "Operator", "運営者") }],
-    legendNotes: [l3("維也納幼兒園與托育 1,548 處（公立 392、私立 1,156）；放大後顯示", "Vienna kindergartens and childcare: 1,548 (public 392, private 1,156); from z10", "ウィーンの幼稚園・保育施設 1,548（公立 392・私立 1,156）。z10 以上"), WIEN_ONLY],
+    legendNotes: [l3("維也納幼兒園與托育 1,548 處（公立 392、私立 1,156）；放大後顯示", "Vienna kindergartens and childcare: 1,548 (public 392, private 1,156); shown when zoomed in", "ウィーンの幼稚園・保育施設 1,548（公立 392・私立 1,156）。拡大時に表示"), WIEN_ONLY],
     popupNotes: [], sourceOrg: WIEN, sourceUrl: WIEN_URL,
     license: CCBY4, fetchedAt: AT_FETCHED_AT, loading: loading("維也納幼兒園", "Vienna kindergartens", "ウィーンの幼稚園"),
   },
@@ -1146,7 +1146,7 @@ export const AT_DATA_SPECS: readonly AtLayerSpec[] = [
     ],
     title: { props: ["name"], fallback: l3("博物館、圖書館", "Museum or library", "博物館・図書館") },
     fields: [{ prop: "address", label: l3("地址", "Address", "住所") }, { prop: "website", label: l3("網站", "Website", "ウェブサイト") }],
-    legendNotes: [l3("維也納博物館 140、市立圖書館 37；放大後顯示", "Vienna: 140 museums and 37 public libraries; from z9", "ウィーン：博物館 140・市立図書館 37。z9 以上"), WIEN_ONLY],
+    legendNotes: [l3("維也納博物館 140、市立圖書館 37；放大後顯示", "Vienna: 140 museums and 37 public libraries; shown when zoomed in", "ウィーン：博物館 140・市立図書館 37。拡大時に表示"), WIEN_ONLY],
     popupNotes: [], sourceOrg: WIEN, sourceUrl: WIEN_URL,
     license: CCBY4, fetchedAt: AT_FETCHED_AT, loading: loading("維也納博物館與圖書館", "Vienna museums and libraries", "ウィーンの博物館・図書館"),
   },
@@ -1161,7 +1161,7 @@ export const AT_DATA_SPECS: readonly AtLayerSpec[] = [
     cats: SPORT_CATS, defaultCats: ["stadium", "golf", "bath", "zoo", "camping"],
     title: { props: ["name"], fallback: l3("運動休閒", "Sports and leisure", "スポーツ・レジャー") },
     fields: [{ prop: "type", label: l3("類型（原文）", "Type (original)", "種別（原文）") }, ...GD_FIELDS],
-    legendNotes: [l3("BEV DLM 運動場與設施 18,622（放大後顯示）、游泳池浴場 1,316、公園與動物園 1,234、露營場 509；預設不開一般運動場、公園與文化場所", "BEV DLM sports grounds and facilities 18,622 (from z8), pools and lidos 1,316, parks and zoos 1,234, campsites 509; ordinary sports grounds, parks and cultural sites are off by default", "BEV DLM 運動場・施設 18,622（z8 以上）・プールと水浴場 1,316・公園と動物園 1,234・キャンプ場 509。一般の運動場・公園・文化施設は既定で非表示")],
+    legendNotes: [l3("BEV DLM 運動場與設施 18,622（放大後顯示）、游泳池浴場 1,316、公園與動物園 1,234、露營場 509；預設不開一般運動場、公園與文化場所", "BEV DLM sports grounds and facilities 18,622 (when zoomed in), pools and lidos 1,316, parks and zoos 1,234, campsites 509; ordinary sports grounds, parks and cultural sites are off by default", "BEV DLM 運動場・施設 18,622（拡大時に表示）・プールと水浴場 1,316・公園と動物園 1,234・キャンプ場 509。一般の運動場・公園・文化施設は既定で非表示")],
     popupNotes: [NEAREST], sourceOrg: BEV, sourceUrl: BEV_URL,
     license: CCBY4, fetchedAt: AT_FETCHED_AT, loading: loading("運動休閒", "sports and leisure", "スポーツ・レジャー"), sourceNotes: [DLM_NOTE],
   },
@@ -1174,7 +1174,7 @@ export const AT_DATA_SPECS: readonly AtLayerSpec[] = [
     cats: CEM_CATS,
     title: { props: ["name"], fallback: l3("墓園", "Cemetery", "墓地") },
     fields: [{ prop: "type", label: l3("類型（原文）", "Type (original)", "種別（原文）") }, ...GD_FIELDS],
-    legendNotes: [l3("BEV DLM 墓園 3,713 處（點；歷史墓園 148、森林墓園 33），放大後另畫墓園範圍", "BEV DLM cemeteries: 3,713 (points; 148 historic, 33 woodland); cemetery outlines from z11", "BEV DLM 墓地 3,713（点。歴史的墓地 148・樹林墓地 33）。z11 以上は範囲も表示")],
+    legendNotes: [l3("BEV DLM 墓園 3,713 處（點；歷史墓園 148、森林墓園 33），放大後另畫墓園範圍", "BEV DLM cemeteries: 3,713 (points; 148 historic, 33 woodland); cemetery outlines when zoomed in", "BEV DLM 墓地 3,713（点。歴史的墓地 148・樹林墓地 33）。拡大時は範囲も表示")],
     popupNotes: [NEAREST], sourceOrg: BEV, sourceUrl: BEV_URL,
     license: CCBY4, fetchedAt: AT_FETCHED_AT, opacity: 0.6, loading: loading("墓園", "cemeteries", "墓地"), sourceNotes: [DLM_NOTE],
   },
@@ -1186,7 +1186,7 @@ export const AT_DATA_SPECS: readonly AtLayerSpec[] = [
       point("at-wien-public-amenities-playgrounds-circle", "playgrounds", 10, constGetter("playground")),
     ],
     cats: [
-      idc("water", CYAN, "飲水機、噴泉（z11 起）", "Drinking fountain (from z11)", "水飲み場・噴水（z11 以上）", { parts: ["at-wien-public-amenities-water-circle"] }),
+      idc("water", CYAN, "飲水機、噴泉（放大後顯示）", "Drinking fountain (when zoomed in)", "水飲み場・噴水（拡大時に表示）", { parts: ["at-wien-public-amenities-water-circle"] }),
       idc("toilet", AMBER, "公共廁所", "Public toilet", "公衆トイレ", { parts: ["at-wien-public-amenities-toilets-circle"] }),
       idc("playground", MAGENTA, "遊戲場", "Playground", "遊び場", { parts: ["at-wien-public-amenities-playgrounds-circle"] }),
     ],
@@ -1197,7 +1197,7 @@ export const AT_DATA_SPECS: readonly AtLayerSpec[] = [
       { prop: "opening_hours", label: l3("開放時間", "Opening hours", "利用時間") },
       { prop: "equipment", label: l3("遊具", "Equipment", "遊具") },
     ],
-    legendNotes: [l3("維也納飲水機與噴泉 2,323、公共廁所 273、遊戲場 774；放大後顯示", "Vienna: 2,323 drinking fountains, 273 public toilets, 774 playgrounds; from z10", "ウィーン：水飲み場・噴水 2,323・公衆トイレ 273・遊び場 774。z10 以上"), WIEN_ONLY],
+    legendNotes: [l3("維也納飲水機與噴泉 2,323、公共廁所 273、遊戲場 774；放大後顯示", "Vienna: 2,323 drinking fountains, 273 public toilets, 774 playgrounds; shown when zoomed in", "ウィーン：水飲み場・噴水 2,323・公衆トイレ 273・遊び場 774。拡大時に表示"), WIEN_ONLY],
     popupNotes: [], sourceOrg: WIEN, sourceUrl: WIEN_URL,
     license: CCBY4, fetchedAt: AT_FETCHED_AT, loading: loading("維也納公共設施", "Vienna public amenities", "ウィーンの公共施設"),
   },
@@ -1208,7 +1208,7 @@ export const AT_DATA_SPECS: readonly AtLayerSpec[] = [
       point("at-wien-waste-problem-circle", "problem_waste", 9, constGetter("problem")),
     ],
     cats: [
-      idc("collection", GREEN, "資源回收點（z11 起）", "Recycling point (from z11)", "資源回収拠点（z11 以上）", { parts: ["at-wien-waste-collection-circle"] }),
+      idc("collection", GREEN, "資源回收點（放大後顯示）", "Recycling point (when zoomed in)", "資源回収拠点（拡大時に表示）", { parts: ["at-wien-waste-collection-circle"] }),
       idc("problem", ORANGE, "有害廢棄物收集站", "Hazardous-waste collection", "有害廃棄物の回収拠点", { parts: ["at-wien-waste-problem-circle"], radius: 5 }),
     ],
     title: { props: ["street", "address"], fallback: l3("回收點", "Recycling point", "回収拠点") },
@@ -1225,7 +1225,7 @@ export const AT_DATA_SPECS: readonly AtLayerSpec[] = [
 ];
 /** 類別多選選項（zh 標籤；layerParamsSpec 用）。 */
 export const atCatOptions = (spec: PhLayerSpec<string>): { value: string; label: string }[] =>
-  [...spec.cats.map((c) => ({ value: c.id, label: c.label.zh })), ...(spec.otherLabel ? [{ value: PH_CAT_OTHER_ID, label: spec.otherLabel.zh }] : [])];
+  [...spec.cats.map((c) => l3Option(c.id, c.label)), ...(spec.otherLabel ? [l3Option(PH_CAT_OTHER_ID, spec.otherLabel)] : [])];
 export const AT_SPEC_BY_KEY: Readonly<Record<AtDataKey, AtLayerSpec>> = Object.fromEntries(AT_DATA_SPECS.map((s) => [s.key, s])) as Record<AtDataKey, AtLayerSpec>;
 
 // ═════════════════════════ 圖層來源表（「說明・來源」） ═════════════════════════

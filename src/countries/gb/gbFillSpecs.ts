@@ -9,6 +9,7 @@ import type { LayerParamSpec } from "../../data/layerParamsSpec";
 import { categoryMultiSelect, opacitySlider, scaleSlider } from "../../data/layerParamsSpec";
 import type { L3, PhCat, PhCatGetter, PhField, PhLayerSpec, PhPart, PhNote } from "../../data/intlLayerShared";
 import type { GbFillKey } from "./keys";
+import { l3Option } from "../../data/intlLayerShared";
 
 const l3 = (zh: string, en: string, ja: string): L3 => ({ zh, en, ja });
 const str = (v: unknown) => (v == null ? "" : String(v));
@@ -281,7 +282,7 @@ export const GB_FILL_SPECS: readonly PhLayerSpec<GbFillKey>[] = [
 ];
 
 const catOptions = (spec: PhLayerSpec<GbFillKey>) =>
-  [...spec.cats.map((c) => ({ value: c.id, label: c.label.zh })), ...(spec.otherLabel ? [{ value: "other_brand", label: spec.otherLabel.zh }] : [])];
+  [...spec.cats.map((c) => l3Option(c.id, c.label)), ...(spec.otherLabel ? [l3Option("other_brand", spec.otherLabel)] : [])];
 export const GB_FILL_PARAMS = Object.fromEntries(GB_FILL_SPECS.map((spec) => [spec.key, [
   categoryMultiSelect(spec.key, catOptions(spec)),
   opacitySlider(`${spec.key}Opacity`, spec.opacity ?? 0.85),

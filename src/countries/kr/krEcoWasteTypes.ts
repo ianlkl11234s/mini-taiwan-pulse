@@ -106,9 +106,9 @@ export const KR_ECO_TEXT = {
   legendNine: l3("별도관리지역＝國立公園、保護區等另依其他法律管理的區域，不是第 4 等級",
     "별도관리지역 = areas such as national parks and reserves managed under other laws; not a 4th grade",
     "별도관리지역＝国立公園や保護区など他の法律で管理される区域で、第 4 等級ではない"),
-  legendZoom: l3("放大到 z10 才依畫面範圍載入（依 시·도 分 17 檔）",
-    "Loads for the visible area from z10 (17 files by province)",
-    "z10 以上で表示範囲に応じて読み込み（시·도 別 17 ファイル）"),
+  legendZoom: l3("放大後依畫面範圍載入（依 시·도 分 17 檔）",
+    "Loads for the visible area when zoomed in (17 files by province)",
+    "拡大すると表示範囲に応じて読み込み（시·도 別 17 ファイル）"),
   popupUnmodified: l3("原樣未改作", "Shown as published, unmodified", "原本のまま・改変なし"),
   loading: l3("南韓生態自然圖載入中", "Loading South Korea ecological naturalness map", "韓国生態自然図を読み込み中"),
 };
@@ -165,6 +165,8 @@ export const KR_WASTE_PLACE_TYPES: Record<string, L3> = {
 export const KR_WASTE_ATTRIBUTION = "출처: 행정안전부 생활쓰레기배출정보 (공공데이터포털／LOCALDATA)";
 export const KR_WASTE_SOURCE_URL = "https://www.data.go.kr/data/15075534/fileData.do";
 export const KR_WASTE_LICENSE = "이용허락범위 제한 없음（data.go.kr 平台標籤）";
+/** 圖例用三語版（平台標籤說明要隨介面語言） */
+export const KR_WASTE_LICENSE_L3 = l3(KR_WASTE_LICENSE, "이용허락범위 제한 없음 (data.go.kr platform label)", "이용허락범위 제한 없음（data.go.kr の表示）");
 
 export const KR_WASTE_TEXT = {
   title: l3("垃圾排出規則", "Household Waste Disposal Rules", "ごみ排出ルール"),

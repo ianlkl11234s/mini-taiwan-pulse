@@ -5290,19 +5290,19 @@
         "label": "地名類別",
         "options": [
           {
-            "label": "自然地理實體（z9 起）",
+            "label": "自然地理實體（放大後顯示）",
             "value": "natural"
           },
           {
-            "label": "行政區域（村里，z12 起）",
+            "label": "行政區域（村里，放大後顯示）",
             "value": "admin"
           },
           {
-            "label": "聚落（z12 起）",
+            "label": "聚落（放大後顯示）",
             "value": "settlement"
           },
           {
-            "label": "具有地標意義公共設施（z14 起）",
+            "label": "具有地標意義公共設施（放大後顯示）",
             "value": "landmark"
           }
         ],

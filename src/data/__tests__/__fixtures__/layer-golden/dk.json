@@ -401,15 +401,15 @@
         "label": "類別",
         "options": [
           {
-            "label": "國界（z2–8）",
+            "label": "國界",
             "value": "country"
           },
           {
-            "label": "區界（region 5，z3–10）",
+            "label": "區界（region 5）",
             "value": "region"
           },
           {
-            "label": "市鎮界（kommune 98＋Christiansø，z4 起）",
+            "label": "市鎮界（kommune 98＋Christiansø，放大後顯示）",
             "value": "kommune"
           }
         ],
@@ -502,7 +502,7 @@
             "value": "aerodrome"
           },
           {
-            "label": "跑道（z8 起）",
+            "label": "跑道（放大後顯示）",
             "value": "runway"
           }
         ],
@@ -1833,7 +1833,7 @@
         "label": "類別",
         "options": [
           {
-            "label": "火車站（railway=station）",
+            "label": "火車站",
             "value": "rail"
           },
           {
@@ -2058,19 +2058,19 @@
         "label": "類別",
         "options": [
           {
-            "label": "主幹道（mainRoad，高速公路等）",
+            "label": "主幹道（高速公路等）",
             "value": "mainRoad"
           },
           {
-            "label": "一級道路（firstClass）",
+            "label": "一級道路",
             "value": "firstClass"
           },
           {
-            "label": "二級道路（secondClass）",
+            "label": "二級道路",
             "value": "secondClass"
           },
           {
-            "label": "三級道路（thirdClass）",
+            "label": "三級道路",
             "value": "thirdClass"
           }
         ],

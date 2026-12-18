@@ -52,5 +52,11 @@
   "enum.medicalPoiType.ltc": "長期介護施設",
   "enum.jpMedicalAreaLevel.jpMedicalAreasPrimary": "一次医療圏",
   "enum.jpMedicalAreaLevel.jpMedicalAreasSecondary": "二次医療圏",
-  "enum.jpMedicalAreaLevel.jpMedicalAreasTertiary": "三次医療圏"
+  "enum.jpMedicalAreaLevel.jpMedicalAreasTertiary": "三次医療圏",
+  "enum.taichungA3Vehicle.小客車": "乗用車",
+  "enum.taichungA3Vehicle.機車": "オートバイ",
+  "enum.taichungA3Vehicle.小貨車": "小型貨物車",
+  "enum.taichungA3Vehicle.大型車": "大型車（バス・大型貨物車・トレーラー）",
+  "enum.taichungA3Vehicle.其他": "その他または未記入",
+  "enum.taichungA3Period.2026-01-01～2026-09-30（僅臺中市）": "2026-01-01～2026-09-30（台中市のみ）"
 }

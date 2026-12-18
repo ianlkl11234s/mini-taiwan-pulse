@@ -291,7 +291,7 @@
             "value": "fylke"
           },
           {
-            "label": "市鎮界（357，z5 起）",
+            "label": "市鎮界（357，放大後顯示）",
             "value": "kommune"
           }
         ],
@@ -933,11 +933,11 @@
             "value": "KS"
           },
           {
-            "label": "迷你、微型水力（<1 MW，z6 起）",
+            "label": "迷你、微型水力（<1 MW，放大後顯示）",
             "value": "Mini"
           },
           {
-            "label": "調節水庫（z5 起）",
+            "label": "調節水庫（放大後顯示）",
             "value": "reservoir"
           }
         ],
@@ -1240,7 +1240,7 @@
             "value": "R"
           },
           {
-            "label": "郡道（Fylkesveg，z6 起）",
+            "label": "郡道（Fylkesveg，放大後顯示）",
             "value": "F"
           }
         ],
@@ -1352,19 +1352,19 @@
             "value": "station"
           },
           {
-            "label": "小型燈塔（1,773，z5.5 起）",
+            "label": "小型燈塔（1,773，放大後顯示）",
             "value": "light"
           },
           {
-            "label": "航行燈（3,266，z7 起）",
+            "label": "航行燈（3,266，放大後顯示）",
             "value": "lantern"
           },
           {
-            "label": "高速船標誌燈（2,301，z7 起）",
+            "label": "高速船標誌燈（2,301，放大後顯示）",
             "value": "hib"
           },
           {
-            "label": "燈浮標（253，z7 起）",
+            "label": "燈浮標（253，放大後顯示）",
             "value": "buoy"
           }
         ],
@@ -1645,7 +1645,7 @@
             "value": "sub_hi"
           },
           {
-            "label": "變電所 <300 kV（z7 起）",
+            "label": "變電所 <300 kV（放大後顯示）",
             "value": "sub_lo"
           }
         ],
@@ -1786,7 +1786,7 @@
             "value": "P"
           },
           {
-            "label": "車站（z6 起）",
+            "label": "車站（放大後顯示）",
             "value": "station"
           }
         ],
@@ -1933,7 +1933,7 @@
             "value": "air"
           },
           {
-            "label": "公車（總站 z5、站牌 z9 起）",
+            "label": "公車（總站先出現，站牌放大後顯示）",
             "value": "bus"
           },
           {
@@ -2243,11 +2243,11 @@
             "value": "park"
           },
           {
-            "label": "風場範圍（z6 起）",
+            "label": "風場範圍（放大後顯示）",
             "value": "area"
           },
           {
-            "label": "風機（1,384，z8 起）",
+            "label": "風機（1,384，放大後顯示）",
             "value": "turbine"
           }
         ],

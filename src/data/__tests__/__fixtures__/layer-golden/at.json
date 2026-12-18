@@ -380,23 +380,23 @@
         "label": "類別",
         "options": [
           {
-            "label": "國界（z2–8）",
+            "label": "國界",
             "value": "country"
           },
           {
-            "label": "邦界（Bundesland 9，z3–10）",
+            "label": "邦界（Bundesland 9）",
             "value": "bundesland"
           },
           {
-            "label": "政治區界（Bezirk 94，z6–12）",
+            "label": "政治區界（Bezirk 94）",
             "value": "bezirk"
           },
           {
-            "label": "市鎮界（Gemeinde 2,092，z8 起）",
+            "label": "市鎮界（Gemeinde 2,092，放大後顯示）",
             "value": "gemeinde"
           },
           {
-            "label": "維也納區界（23 區，z9 起）",
+            "label": "維也納區界（23 區，放大後顯示）",
             "value": "wien_bezirk"
           }
         ],
@@ -609,7 +609,7 @@
             "value": "pet"
           },
           {
-            "label": "墓園範圍（z11 起）",
+            "label": "墓園範圍（放大後顯示）",
             "value": "area"
           }
         ],
@@ -1482,7 +1482,7 @@
             "value": "unknown"
           },
           {
-            "label": "變電所（z8 起）",
+            "label": "變電所（放大後顯示）",
             "value": "substation"
           }
         ],
@@ -1878,7 +1878,7 @@
             "value": "small"
           },
           {
-            "label": "溪流（<10 km²，z10 起）",
+            "label": "溪流（<10 km²，放大後顯示）",
             "value": "stream"
           }
         ],
@@ -1996,7 +1996,7 @@
             "value": "stadium"
           },
           {
-            "label": "運動場、運動設施（z8 起）",
+            "label": "運動場、運動設施（放大後顯示）",
             "value": "sports"
           },
           {
@@ -2065,11 +2065,11 @@
             "value": "halt"
           },
           {
-            "label": "電車站（z9 起）",
+            "label": "電車站（放大後顯示）",
             "value": "tram"
           },
           {
-            "label": "公車站（z9 起）",
+            "label": "公車站（放大後顯示）",
             "value": "bus"
           }
         ],
@@ -2501,7 +2501,7 @@
         "label": "類別",
         "options": [
           {
-            "label": "飲水機、噴泉（z11 起）",
+            "label": "飲水機、噴泉（放大後顯示）",
             "value": "water"
           },
           {
@@ -2625,7 +2625,7 @@
         "label": "類別",
         "options": [
           {
-            "label": "資源回收點（z11 起）",
+            "label": "資源回收點（放大後顯示）",
             "value": "collection"
           },
           {

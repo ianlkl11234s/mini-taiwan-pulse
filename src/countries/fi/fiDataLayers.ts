@@ -7,7 +7,7 @@
  * 資料、處理、授權原句見 taipei-gis-analytics `docs/topic-research/finland_opendata/waves/PLAN.md` 與各 `_manifest.json`。
  * 類別色取共用類別色盤 C-5（`MAP_CATEGORICAL`），中性灰＝其他、未知。地名照來源語言（芬蘭語），欄位與類別標籤放中英日。
  */
-import { PH_CAT_OTHER_ID } from "../../data/intlLayerShared";
+import { l3Option, PH_CAT_OTHER_ID } from "../../data/intlLayerShared";
 import type { L3, PhCat, PhCatGetter, PhField, PhLayerSpec, PhNote, PhPart } from "../../data/intlLayerShared";
 import type { FiDataKey } from "./keys";
 import type { LayerSourceInfo } from "../../data/layerSourceInfo";
@@ -119,10 +119,10 @@ const ORIG = (prop: string): PhField => ({ prop, label: l3("類型（原文）",
 // ═════════════════════════ 行政邊界與人口 ═════════════════════════
 
 const ADMIN_CATS: readonly PhCat[] = [
-  idc("country", "#cbd5e1", "國界（z2–8）", "National boundary (z2–8)", "国境（z2–8）", { parts: ["fi-admin-country-line"] }),
-  idc("maakunta", "#94a3b8", "區界（maakunta 18，z3–10）", "Region boundary (18, z3–10)", "県境界（18、z3–10）", { parts: ["fi-admin-maakunta-line"] }),
-  idc("hva", "#7c8aa5", "福祉服務區界（hyvinvointialue 22，z5–10）", "Wellbeing services county (22, z5–10)", "福祉サービス圏（22、z5–10）", { parts: ["fi-admin-hva-line"] }),
-  idc("kunta", "#64748b", "市鎮界（kunta 292，z4 起）", "Municipality boundary (292, from z4)", "基礎自治体境界（292、z4 以上）", { parts: ["fi-admin-kunta-line", "fi-admin-kunta-fill"] }),
+  idc("country", "#cbd5e1", "國界", "National boundary", "国境", { parts: ["fi-admin-country-line"] }),
+  idc("maakunta", "#94a3b8", "區界（maakunta 18）", "Region boundary (18)", "県境界（18）", { parts: ["fi-admin-maakunta-line"] }),
+  idc("hva", "#7c8aa5", "福祉服務區界（hyvinvointialue 22）", "Wellbeing services county (22)", "福祉サービス圏（22）", { parts: ["fi-admin-hva-line"] }),
+  idc("kunta", "#64748b", "市鎮界（kunta 292，放大後顯示）", "Municipality boundary (292, shown when zoomed in)", "基礎自治体境界（292、拡大時に表示）", { parts: ["fi-admin-kunta-line", "fi-admin-kunta-fill"] }),
 ];
 export const FI_DENSITY_BREAKS = [2, 5, 10, 25, 100] as const;
 /** 序列色（暗底越亮越密）。 */
@@ -362,7 +362,7 @@ export const FI_DATA_SPECS: readonly FiLayerSpec[] = [
       fill("fi-population-grid-5km-fill", "grid5km", 3, bandGetter("population", [25, 125, 500, 2500, 12500], BANDS6)),
       fill("fi-population-grid-1km-fill", "grid1km", 8, bandGetter("population", [1, 5, 20, 100, 500], BANDS6)),
     ],
-    cats: GRID_CATS, legendTitleNote: l3("人口密度（人／km²；z3–7 為 5 km 格、z8 起 1 km 格）", "Population density (people/km²; 5 km cells at z3–7, 1 km cells from z8)", "人口密度（人／km²。z3–7 は 5 km メッシュ、z8 以上は 1 km）"),
+    cats: GRID_CATS, legendTitleNote: l3("人口密度（人／km²；拉遠為 5 km 格、放大後 1 km 格）", "Population density (people/km²; 5 km cells when zoomed out, 1 km cells when zoomed in)", "人口密度（人／km²。縮小時は 5 km メッシュ、拡大すると 1 km）"),
     title: { props: ["grid_id"], fallback: l3("人口格網", "Population grid cell", "人口メッシュ") },
     fields: [{ prop: "population", label: l3("人口（2025 年底）", "Population (end of 2025)", "人口（2025 年末）"), kind: "num" }, ...AGE_FIELDS],
     legendNotes: [
@@ -457,7 +457,7 @@ export const FI_DATA_SPECS: readonly FiLayerSpec[] = [
       { prop: "type", label: l3("站別", "Station type", "駅種別"), map: { station: l3("車站", "Station", "駅"), stop: l3("招呼站", "Stop", "停留所"), turnout: l3("號誌站（轉轍）", "Operating point (turnout)", "信号場（分岐）") } },
       ...KU_FIELDS,
     ],
-    legendNotes: [l3("Väylä 軌道 5,326 段與 Digitraffic 芬蘭車站 555 處（旅客站 209）；赫爾辛基地鐵與電車不在內", "Väylä tracks (locationtracks_simplified): 5,326 segments, plus 555 Digitraffic stations in Finland (209 with passenger service); Helsinki metro and trams are not included", "Väylä 線路（locationtracks_simplified）5,326 区間と Digitraffic のフィンランド駅 555（旅客駅 209）。ヘルシンキの地下鉄・路面電車は含まない")],
+    legendNotes: [l3("Väylä 軌道 5,326 段與 Digitraffic 芬蘭車站 555 處（旅客站 209）；赫爾辛基地鐵與電車不在內", "Väylä tracks: 5,326 segments, plus 555 Digitraffic stations in Finland (209 with passenger service); Helsinki metro and trams are not included", "Väylä 線路 5,326 区間と Digitraffic のフィンランド駅 555（旅客駅 209）。ヘルシンキの地下鉄・路面電車は含まない")],
     popupNotes: [NEAREST], sourceOrg: `${VAYLA} — ratatiedot；Fintraffic Digitraffic`, sourceUrl: VAYLA_URL,
     license: CCBY4, fetchedAt: FI_FETCHED_AT, loading: loading("鐵路", "railways", "鉄道"),
   },
@@ -606,7 +606,7 @@ export const FI_DATA_SPECS: readonly FiLayerSpec[] = [
     cats: one("industrial", AMBER, "工業用地", "Industrial land", "工業用地"),
     title: { props: ["name"], fallback: l3("工業用地", "Industrial land", "工業用地") },
     fields: [{ prop: "industrial", label: l3("子類（原文）", "Subtype (original)", "細分（原文）") }, ...KU_FIELDS],
-    legendNotes: [l3("開放街圖的工業用地面 8,976 處（奧蘭不含）；拉遠時小面以光暈標位置", "OSM landuse=industrial polygons: 8,976 (Åland excluded); small polygons are marked with a halo when zoomed out", "OSM landuse=industrial の面 8,976（オーランド除く）。縮小時は小さな面を光の輪で表示"), OSM_NOTE],
+    legendNotes: [l3("開放街圖的工業用地面 8,976 處（奧蘭不含）；拉遠時小面以光暈標位置", "OSM industrial land-use polygons: 8,976 (Åland excluded); small polygons are marked with a halo when zoomed out", "OSM の工業用地の面 8,976（オーランド除く）。縮小時は小さな面を光の輪で表示"), OSM_NOTE],
     popupNotes: [], sourceOrg: OSM, sourceUrl: OSM_URL,
     license: ODBL, fetchedAt: FI_FETCHED_AT, opacity: 0.6, loading: loading("工業用地", "industrial land", "工業用地"),
   },
@@ -840,7 +840,7 @@ export const FI_DATA_SPECS: readonly FiLayerSpec[] = [
       ...KU_FIELDS,
     ],
     legendNotes: [
-      l3("SYKE 私有地自然保護區與相關保護決定 17,028 處（放大後顯示）與荒野區 12 處（奧蘭不含）", "SYKE private nature reserves and related protection decisions: 17,028 (from z6), plus 12 wilderness areas (Åland excluded)", "SYKE 私有地自然保護区と関連の保護決定 17,028（z6 以上）と原生自然地域 12（オーランド除く）"),
+      l3("SYKE 私有地自然保護區與相關保護決定 17,028 處（放大後顯示）與荒野區 12 處（奧蘭不含）", "SYKE private nature reserves and related protection decisions: 17,028 (when zoomed in), plus 12 wilderness areas (Åland excluded)", "SYKE 私有地自然保護区と関連の保護決定 17,028（拡大時に表示）と原生自然地域 12（オーランド除く）"),
       l3("國有保護區（含國家公園）與 Natura 2000 的官方幾何過細，本輪暫緩；國家公園請看「國家公園與自然保護區（OSM）」", "State-owned reserves (incl. national parks) and Natura 2000 are on hold this round because the official geometry is too detailed; see “National Parks & Nature Reserves (OSM)” for national parks", "国有保護区（国立公園を含む）と Natura 2000 は公式形状が細かすぎるため今回保留。国立公園は「国立公園・自然保護区（OSM）」を参照"),
     ],
     popupNotes: [], sourceOrg: `${SYKE} — inspire_ps（YSA、Erämaa）`, sourceUrl: SYKE_URL,
@@ -855,7 +855,7 @@ export const FI_DATA_SPECS: readonly FiLayerSpec[] = [
     ],
     title: { props: ["name"], fallback: l3("保護區", "Protected area", "保護区") },
     fields: [{ prop: "protection_title", label: l3("保護名稱（原文）", "Protection title (original)", "保護名称（原文）") }, { prop: "protect_class", label: l3("保護等級（OSM）", "Protect class (OSM)", "保護クラス（OSM）"), kind: "code" }, OP, ...KU_FIELDS],
-    legendNotes: [l3("OSM 保護區面 7,679 處（國家公園 132 面、一般保護區 2,304、自然保留區 7,071，同一地可能重複標註；奧蘭不含）", "OSM protected-area polygons: 7,679 (national parks 132 polygons, protected_area 2,304, nature_reserve 7,071; the same place may be tagged more than once; Åland excluded)", "OSM 保護区の面 7,679（国立公園 132・protected_area 2,304・nature_reserve 7,071。同じ場所が重複登録の場合あり、オーランド除く）"), OSM_NOTE],
+    legendNotes: [l3("OSM 保護區面 7,679 處（國家公園 132 面、一般保護區 2,304、自然保留區 7,071，同一地可能重複標註；奧蘭不含）", "OSM protected-area polygons: 7,679 (national parks 132 polygons, other protected areas 2,304, nature reserves 7,071; the same place may be tagged more than once; Åland excluded)", "OSM 保護区の面 7,679（国立公園 132・その他の保護区 2,304・自然保護区 7,071。同じ場所が重複登録の場合あり、オーランド除く）"), OSM_NOTE],
     popupNotes: [], sourceOrg: OSM, sourceUrl: OSM_URL,
     license: ODBL, fetchedAt: FI_FETCHED_AT, opacity: 0.5, loading: loading("國家公園與保護區", "national parks and reserves", "国立公園・保護区"),
   },
@@ -1069,7 +1069,7 @@ export const FI_DATA_SPECS: readonly FiLayerSpec[] = [
     cats: [
       idc("esker", AMBER, "蛇丘（harju）", "Esker (harju)", "エスカー（harju）"),
       idc("marginal", ORANGE, "冰緣堆積（reunamuodostuma）", "Ice-marginal formation", "氷縁堆積（reunamuodostuma）"),
-      idc("shore", CYAN, "古海岸堆積", "Shore deposit", "古海岸堆積"),
+      idc("shore", CYAN, "古海岸堆積", "Shore deposit", "古海岸の堆積物"),
       idc("delta", TEAL, "三角洲", "Delta", "三角州"),
     ],
     otherColor: GREY, otherLabel: l3("其他、未分類", "Other or unclassified", "その他・未分類"),
@@ -1451,7 +1451,7 @@ export const FI_DATA_SPECS: readonly FiLayerSpec[] = [
       idc("c1", BLUE, "1 級：供水重要", "Class 1: important for water supply", "1 級：給水上重要", { parts: ["fi-groundwater-areas-fill"] }),
       idc("c2", CYAN, "2 級：適合供水", "Class 2: suitable for water supply", "2 級：給水に適する", { parts: ["fi-groundwater-areas-fill"] }),
       idc("e", GREEN, "E 級：地表生態系依賴", "Class E: groundwater-dependent ecosystem", "E 級：地表生態系が依存", { parts: ["fi-groundwater-areas-fill"] }),
-      idc("recharge", AMBER, "補注區界（z8 起）", "Recharge area boundary (from z8)", "涵養域の境界（z8 以上）", { parts: ["fi-groundwater-areas-recharge-line"] }),
+      idc("recharge", AMBER, "補注區界（放大後顯示）", "Recharge area boundary (when zoomed in)", "涵養域の境界（拡大時に表示）", { parts: ["fi-groundwater-areas-recharge-line"] }),
     ],
     dashLabel: null,
     title: { props: ["name", "code"], fallback: l3("地下水區", "Groundwater area", "地下水域") },
@@ -1590,7 +1590,7 @@ export const FI_DATA_SPECS: readonly FiLayerSpec[] = [
 ];
 /** 類別多選選項（zh 標籤；layerParamsSpec 用）。 */
 export const fiCatOptions = (spec: PhLayerSpec<string>): { value: string; label: string }[] =>
-  [...spec.cats.map((c) => ({ value: c.id, label: c.label.zh })), ...(spec.otherLabel ? [{ value: PH_CAT_OTHER_ID, label: spec.otherLabel.zh }] : [])];
+  [...spec.cats.map((c) => l3Option(c.id, c.label)), ...(spec.otherLabel ? [l3Option(PH_CAT_OTHER_ID, spec.otherLabel)] : [])];
 export const FI_SPEC_BY_KEY: Readonly<Record<FiDataKey, FiLayerSpec>> = Object.fromEntries(FI_DATA_SPECS.map((s) => [s.key, s])) as Record<FiDataKey, FiLayerSpec>;
 
 // ═════════════════════════ 圖層來源表（「說明・來源」） ═════════════════════════

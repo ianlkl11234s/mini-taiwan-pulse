@@ -354,15 +354,15 @@
         "label": "類別",
         "options": [
           {
-            "label": "國界（z2 起）",
+            "label": "國界（放大後顯示）",
             "value": "country"
           },
           {
-            "label": "區界（region 6，z3 起）",
+            "label": "區界（region 6，放大後顯示）",
             "value": "region"
           },
           {
-            "label": "地方議會界（local council 68，z4 起）",
+            "label": "地方議會界（local council 68，放大後顯示）",
             "value": "council"
           }
         ],
@@ -499,7 +499,7 @@
             "value": "public"
           },
           {
-            "label": "未分類（building=yes 等）",
+            "label": "未分類（只標為建物）",
             "value": "other_brand"
           }
         ],
@@ -2485,7 +2485,7 @@
             "value": "marker"
           },
           {
-            "label": "禁區範圍（z6 起）",
+            "label": "禁區範圍（放大後顯示）",
             "value": "zone"
           }
         ],

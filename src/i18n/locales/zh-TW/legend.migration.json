@@ -10,7 +10,7 @@
   "legend.migration.widthAbove": "{from} 人以上",
   "legend.migration.seat": "縣市政府所在地（弧線端點，約略位置）",
   "legend.migration.hidden": "畫出 {shown} 條；另有 {hidden} 組較小流向未畫（未滿 {min} 人一律不畫）",
-  "legend.migration.direction": "弧線由遷出縣市彎向遷入縣市；A→B 與 B→A 分在兩側",
+  "legend.migration.direction": "弧線由遷出縣市彎向遷入縣市；兩縣市間的去、回兩個方向分在兩側",
   "legend.migration.scope": "只算跨縣市的戶籍遷徙，不含國外遷入遷出、初設戶籍與縣市內跨鄉鎮；戶籍登記不等於實際搬家。與「人口遷徙（縣市）」統計口徑不同",
   "legend.migration.base": "底色可開統計「縣市間淨遷入人數」（同一份資料加總），年份會跟著連動"
 }
