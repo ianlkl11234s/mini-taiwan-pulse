@@ -698,16 +698,19 @@ ED_SRC = "出典：內政部戶政司 各村里教育程度（data.gov.tw 8409�
 ED_BASE = [
     ED_SRC,
     "戶籍登記人口、15 歲以上、年底，不是普查常住口徑；比率由人數重算，不可平均或加總子區比率。",
-    "大專以上＝研究所＋大學＋專科（含五專後二年），畢業與肄業合計，不含五專前三年。",
     "縣市 1997–2025、鄉鎮 2013–2025、村里 2018–2025 年；鄉鎮 2013、2014 年來源沒有性別，只有「全部」。",
 ]
+ED_TERTIARY_DEF = "大專以上＝研究所＋大學＋專科（含五專後二年），畢業與肄業合計，不含五專前三年。"
+ED_COUNTY_ONLY = "只做縣市層，1997–2025 年；沒有鄉鎮、村里。"
 ED_VILLAGE_NOTE = ("村里是現行界線的身分對應，不是當年原生界線。某年某鄉鎮只要有村里對不到現行界線（疑為里整併），該鄉鎮當年所有村里整鄉留空（斜線，不是 0）；"
                    "2018–2020 年屏東縣 77／463、臺東縣 35／147 個村里因此留空。分母少於 30 人遮蔽（交叉斜線）；30–99 人照算但比率不穩定。")
 ED_STATUS = {"county": {"missing": "無資料（桃園 1997–2009 來源缺值；不是 0）", "suppressed": "遮蔽（分母少於 30 人）"},
              "township": {"missing": "無資料（來源缺值；不是 0）", "suppressed": "遮蔽（分母少於 30 人）"},
              "village": {"missing": "無資料（該年該鄉鎮有村里對不到現行界線而整鄉留空，或無此村里資料；不是 0）", "suppressed": "遮蔽（分母少於 30 人）"}}
 ED_GAP_NOTE = ("性別差＝女性大專以上占比減男性占比（百分點）：負值＝女性較低、0＝相同、正值＝女性較高。全期多數縣市為負，固定門檻 −6～−2 點；"
-               "顏色越深＝負值越大（女性相對越低）；最淺一級（≥ −2 點）涵蓋 0 與正值（2025 年有 1 個縣市為正）。顏色只表示差距大小，不代表好壞。")
+               "顏色越深＝負值越大（女性相對越低），顏色只表示差距大小，不代表好壞。")
+ED_GAP_TOP = "−2 以上（含 0 與正值；0 以上＝女性較高）"
+ED_GAP_TOP_NOTE = "最淺一級涵蓋 −2 點以上，包含 0 與正值（例：2025 年臺東縣為正值，女性較高）。"
 ED_SEX = {"sex": {"total": "全部", "male": "男", "female": "女"}}
 
 
@@ -724,7 +727,7 @@ def ed(key, group, group_label, option, label, level, digits, breaks, notes, **e
     kind = "tertiary" if "Tertiary" in key and "Gap" not in key and "ByAge" not in key else "illiteracy" if "Illiteracy" in key else "gap" if "Gap" in key else "age"
     extra.setdefault("disclosure", ED_DISC[kind] + (ED_DISC_VILLAGE if level == "village" else ""))
     return dict(key=key, group=group, group_label=group_label, option_label=option, label=label, subgroup=ED_TAB_GROUP, tab_group=ED_TAB_GROUP, visual="education",
-                theme_dir="demographics", digits=digits, breaks=breaks, notes=[*ED_BASE, *notes], status=ED_STATUS[level],
+                theme_dir="demographics", digits=digits, breaks=breaks, notes=[*([ED_BASE[0], ED_BASE[1]]), *([ED_TERTIARY_DEF] if kind != "illiteracy" else []), *([ED_BASE[2]] if kind in ("tertiary", "illiteracy") else [ED_COUNTY_ONLY]), *notes], status=ED_STATUS[level],
                 location_semantics={"county": "戶籍所在縣市", "township": "戶籍所在鄉鎮市區（由村里列加總）", "village": "戶籍所在村里（現行界線的身分對應）"}[level],
                 source_title="內政部戶籍登記教育程度（縣市：統計查詢網；鄉鎮、村里：戶政司 RIS，data.gov.tw 8409）", **extra)
 
@@ -740,11 +743,11 @@ TW_EDU_LAYERS = [
     ed("statsDemographicsCountyIlliteracyRate", "eduIlliteracy", "不識字率（戶籍）", "縣市", "不識字率（戶籍）", "county", 1, [0.4, 0.8, 1.6, 3.2, 6.4], ["不識字率＝來源「不識字」人數 ÷ 15 歲以上人口；縣市為來源已按現行 22 縣市回溯合併，桃園 1997–2009 來源缺值。"], **ed_pct("county")),
     ed("statsDemographicsTownshipIlliteracyRate", "eduIlliteracy", "不識字率（戶籍）", "鄉鎮", "不識字率（戶籍）", "township", 1, [0.2, 0.4, 0.8, 1.5, 3], ["不識字率＝來源「不識字」人數 ÷ 15 歲以上人口；鄉鎮由來源村里列加總。"], **ed_pct("township")),
     ed("statsDemographicsVillageIlliteracyRate", "eduIlliteracy", "不識字率（戶籍）", "村里", "不識字率（戶籍）", "village", 1, [0.1, 0.3, 0.6, 1.2, 2.5], ["不識字率＝來源「不識字」人數 ÷ 15 歲以上人口；小村里的 0% 多半是真零。", ED_VILLAGE_NOTE], **ed_pct("village")),
-    ed("statsDemographicsCountyTertiaryGenderGap", "eduGap", "大專以上占比性別差（女減男）", "縣市", "大專以上占比性別差（戶籍，女減男）", "county", 1, [-6, -5, -4, -3, -2], [ED_GAP_NOTE],
-       direction="descending", scale_note=ED_GAP_NOTE),
-    ed("statsDemographicsCountyTertiaryShareByAge", "eduAge", "大專以上占比（依年齡層）", "縣市", "大專以上占比（依年齡層，戶籍）", "county", 1, [5, 10, 25, 50, 70],
+    ed("statsDemographicsCountyTertiaryGenderGap", "eduGap", "大專以上占比性別差（女減男）", "縣市", "大專以上占比性別差（戶籍，女減男）", "county", 1, [-6, -5, -4, -3, -2], [ED_GAP_TOP_NOTE],
+       direction="descending", scale_note=ED_GAP_NOTE, last_class_label=ED_GAP_TOP),
+    ed("statsDemographicsCountyTertiaryShareByAge", "eduAge", "大專以上占比（依年齡層）", "縣市", "大專以上占比（依年齡層，戶籍）", "county", 1, [20, 40, 60, 75, 85],
        ["年齡層占比＝該年齡層大專以上人數 ÷ 該年齡層人口；25–34 歲多數已完成學業，65 歲以上為老年世代。"],
-       unit="%", value_transform="times_100", defaults={"age_group": "25-34歲"}, dim_values=["25-34歲", "65歲以上"], dim_labels={"age_group": "年齡層"}),
+       unit="%", value_transform="times_100", tuple_breaks={"65歲以上": [5, 10, 20, 30, 40]}, defaults={"age_group": "25-34歲"}, dim_values=["25-34歲", "65歲以上"], dim_labels={"age_group": "年齡層"}),
 ]
 
 FAMILIES: dict[str, dict] = {
@@ -1132,7 +1135,7 @@ def build_family(name: str, config: dict, root: Path) -> dict:
             raise SystemExit(f"{key}: unexpected licence {release['license']}")
         recipes.append({
             "layer_key": key, "enabled": True, "family": name,
-            "label": spec.get("label") or layer["label"], **({"value_transform": spec["value_transform"]} if spec.get("value_transform") else {}), "group": spec["group"], "group_label": spec["group_label"],
+            "label": spec.get("label") or layer["label"], **({"value_transform": spec["value_transform"], "source_unit": layer["unit"]} if spec.get("value_transform") else {}), "group": spec["group"], "group_label": spec["group_label"],
             "option_label": spec["option_label"], "subgroup": spec["subgroup"],
             "data_theme": spec.get("data_theme", config["data_theme"]), "tab_theme": spec.get("tab_theme", config["tab_theme"]), **({"tab_group": spec["tab_group"]} if spec.get("tab_group") else {}),
             "visual_theme": spec["visual"],
@@ -1145,7 +1148,7 @@ def build_family(name: str, config: dict, root: Path) -> dict:
                 "method": "categorical" if categorical else "binary" if binary else "fixed_breaks", "breaks": breaks, "direction": "diverging" if spec.get("diverging") else spec.get("direction", "ascending"),
                 **({"binary_labels": list(binary)} if binary else {}),
                 **({"categories": categories} if categorical else {}),
-                "scale_note": spec.get("scale_note"), "zero_note": zero_note if zero else None, "display_note": None,
+                "scale_note": spec.get("scale_note"), **({"last_class_label": spec["last_class_label"]} if spec.get("last_class_label") else {}), "zero_note": zero_note if zero else None, "display_note": None,
                 "notes": notes,
                 "by_dimension": by_dimension or None, "dimension_notes": None,
             },

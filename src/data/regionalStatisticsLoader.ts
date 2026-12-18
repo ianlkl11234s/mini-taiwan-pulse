@@ -401,7 +401,8 @@ async function resolveStatisticsRecipe(recipe: StatisticsRecipe, signal?: AbortS
       const configured = social ?? agri ?? labor ?? environment ?? demographics ?? addiction ?? landslide ?? atlas;
       if (!configured) throw new Error('統計 recipe 與正式發布契約不符');
       if (!configured.enabled || configured.dataset_id !== recipe.datasetId || configured.indicator_id !== recipe.indicatorId || configured.level !== recipe.level || configured.boundary_version !== release.boundary_version) throw new Error('統計 recipe 與正式發布契約不符');
-      if (indicator.unit !== configured.unit) throw new Error('統計單位與已驗證 recipe 不符');
+      const expectedUnit = atlas?.value_transform && atlas.source_unit ? atlas.source_unit : configured.unit;
+      if (indicator.unit !== expectedUnit) throw new Error('統計單位與已驗證 recipe 不符');
       const resolved = social ? resolveSocialRelease(contractLayerKey!, release, (effectiveRecipe.dimensions ?? {}) as Record<string, string>)
         : agri ? resolveAgriRelease(contractLayerKey!, release, (effectiveRecipe.dimensions ?? {}) as Record<string, string>)
           : labor ? resolveLaborRelease(contractLayerKey!, release, (effectiveRecipe.dimensions ?? {}) as Record<string, string>)
