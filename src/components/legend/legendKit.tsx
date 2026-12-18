@@ -139,8 +139,11 @@ export function LegendRow({ swatch, children }: { swatch: ReactNode; children: R
 export function LegendNotesDisclosure({ children, resetKey }: { children: ReactNode; resetKey?: string }) {
   const { t } = useLocale();
   const theme = useLegendTheme();
+  const compact = useLegendCompact();
   const [open, setOpen] = useState(false);
   useEffect(() => { setOpen(false); }, [resetKey]);
+  // 精簡模式（停靠 popup 開著）下註記本身不顯示，展開會是空的：連按鈕一併隱藏。
+  if (compact) return null;
   return <div>
     <button
       type="button"

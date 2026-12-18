@@ -92,8 +92,18 @@ function sameIdentityDimensions(source: ReleaseOption | undefined, candidate: Re
   return true;
 }
 
+/** 目標圖層自己的取值轉換與來源層（例：教育占比 times_100）；選單切換重建 selection 時不能漏，否則直接開啟與切換得到不同數值。 */
+function ownTransform(key: string): Pick<StatisticsRecipe, 'valueTransform' | 'sourceLayerKey'> {
+  const own = (STATISTICS_RECIPES as Record<string, { valueTransform?: StatisticsRecipe['valueTransform']; sourceLayerKey?: string }>)[key];
+  return {
+    ...(own?.valueTransform ? { valueTransform: own.valueTransform } : {}),
+    ...(own?.sourceLayerKey ? { sourceLayerKey: own.sourceLayerKey } : {}),
+  };
+}
+
 function storeRecipe(key: keyof LayerVisibility, source: NonNullable<Recipe>): StatisticsRecipe {
   return {
+    ...ownTransform(key),
     layerKey: key, datasetId: source.dataset_id, indicatorId: source.indicator_id,
     level: source.level as StatisticsRecipe['level'], label: source.label,
     dimensions: source.dimensions ?? {}, releaseId: source.releaseId,
@@ -185,7 +195,7 @@ export function selectMedicalStatisticsVariant(from: keyof LayerVisibility, to: 
     : periodText ? { key: 'statisticsSelect.notice.villageOnly', vars: { period: periodText } }
     : { key: 'statisticsSelect.notice.villageOnlyNoPeriod' });
   setPeriodNotice(from, undefined);
-  regionalStatisticsStore.setSelection(to, { layerKey: to, datasetId: target.dataset_id, indicatorId: target.indicator_id, level: target.level as StatisticsRecipe['level'], label: target.label, releaseId: option.release_id, dimensions: option.dimensions, allowReleaseFallback: false, includeHealth: true });
+  regionalStatisticsStore.setSelection(to, { layerKey: to, datasetId: target.dataset_id, indicatorId: target.indicator_id, level: target.level as StatisticsRecipe['level'], label: target.label, releaseId: option.release_id, dimensions: option.dimensions, allowReleaseFallback: false, includeHealth: true, ...ownTransform(to) });
   const opacity = layerParamsStore.getParam(from, `${from}Opacity`);
   if (typeof opacity === 'number') layerParamsStore.setParam(to, `${to}Opacity`, opacity);
   let next = layerVisibilityStore.getAll();
