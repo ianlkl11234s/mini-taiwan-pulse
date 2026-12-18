@@ -758,6 +758,30 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     "宗教",
     "運動休閒",
   ],
+  BN: [
+    // 汶萊（2026-12-18 第 0–10 波；title 沿用台灣主題中文短名，比照馬爾他）
+    "底圖",
+    "人口社經",
+    "交通",
+    "教育",
+    "醫療",
+    "宗教",
+    "文化",
+    "觀光",
+    "運動休閒",
+    "殯葬",
+    "能源",
+    "環境氣候",
+    "災害",
+    "消防",
+    "執法治安",
+    "基礎建設",
+    "農業",
+    "海洋",
+    "自然保育",
+    "廢棄物",
+    "水資源",
+  ],
   DK: [
     // 丹麥（2026-12-05 第 0–11 波；title 沿用台灣主題中文短名，比照芬蘭）
     "底圖",
@@ -5917,6 +5941,202 @@ const THEME_CATALOG: ThemeDef[] = [
   },
 
   // ───────────────────────────────────────────────────────────────
+  // 🇧🇳 汶萊（2026-12-18 第 0–10 波，55 層；本土與 Temburong 飛地，4 daerah、39 mukim、491 kampung）
+  // ───────────────────────────────────────────────────────────────
+  {
+    title: "底圖",
+    country: "BN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "行政邊界", layers: [fromManifest("bnAdminBoundaries")] },
+      { title: "地籍", layers: [fromManifest("bnCadastre")] },
+      { title: "等高線", layers: [fromManifest("bnContours")] },
+    ],
+  },
+  {
+    title: "人口社經",
+    country: "BN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "人口分布", layers: [fromManifest("bnPopulation")] },
+      { title: "土地利用", layers: [fromManifest("bnDistplan"), fromManifest("bnLandCover")] },
+      { title: "建物", layers: [fromManifest("bnBuildings")] },
+      { title: "銀行", layers: [fromManifest("bnBanksOsm")] },
+    ],
+  },
+  {
+    title: "交通",
+    country: "BN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "公路", layers: [fromManifest("bnRoads"), fromManifest("bnTracksOsm"), fromManifest("bnBridges"), fromManifest("bnRoadFacilities")] },
+      { title: "公車", layers: [fromManifest("bnBusStops")] },
+      { title: "機場與港口", layers: [fromManifest("bnAirports"), fromManifest("bnHubsOsm"), fromManifest("bnWaterwayTransportOsm")] },
+      { title: "停車", layers: [fromManifest("bnParkingOsm")] },
+      { title: "交通事故", layers: [fromManifest("bnRoadAccidents")] },
+    ],
+  },
+  {
+    title: "教育",
+    country: "BN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "學校", layers: [fromManifest("bnSchools"), fromManifest("bnSchoolBuildings")] },
+    ],
+  },
+  {
+    title: "醫療",
+    country: "BN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "醫療院所", layers: [fromManifest("bnHealthFacilities")] },
+    ],
+  },
+  {
+    title: "宗教",
+    country: "BN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "清真寺與禮拜所", layers: [fromManifest("bnReligiousSites")] },
+    ],
+  },
+  {
+    title: "文化",
+    country: "BN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "歷史古蹟", layers: [fromManifest("bnHeritageOsm")] },
+      { title: "博物館與圖書館", layers: [fromManifest("bnMuseumsOsm")] },
+    ],
+  },
+  {
+    title: "觀光",
+    country: "BN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "旅宿與餐飲", layers: [fromManifest("bnStayEatOsm")] },
+      { title: "景點", layers: [fromManifest("bnTourismOsm")] },
+    ],
+  },
+  {
+    title: "運動休閒",
+    country: "BN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "運動場館", layers: [fromManifest("bnSportsOsm")] },
+    ],
+  },
+  {
+    title: "殯葬",
+    country: "BN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "墓區", layers: [fromManifest("bnCemeteriesOsm")] },
+    ],
+  },
+  {
+    title: "能源",
+    country: "BN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "加油站", layers: [fromManifest("bnFuelOsm")] },
+      { title: "油氣", layers: [fromManifest("bnOffshoreOil")] },
+      { title: "電網", layers: [fromManifest("bnPowerGrid")] },
+      { title: "電廠", layers: [fromManifest("bnPowerOsm"), fromManifest("bnPowerPlants")] },
+      { title: "再生能源", layers: [fromManifest("bnSolarOsm")] },
+    ],
+  },
+  {
+    title: "環境氣候",
+    country: "BN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "溫室氣體", layers: [fromManifest("bnEmissionSources")] },
+    ],
+  },
+  {
+    title: "災害",
+    country: "BN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "地震", layers: [fromManifest("bnEarthquakes")] },
+      { title: "地質", layers: [fromManifest("bnGeology"), fromManifest("bnSoilBorings")] },
+    ],
+  },
+  {
+    title: "消防",
+    country: "BN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "水上屋火災", layers: [fromManifest("bnWaterVillageFires")] },
+      { title: "消防局", layers: [fromManifest("bnFireStations")] },
+    ],
+  },
+  {
+    title: "執法治安",
+    country: "BN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "警政", layers: [fromManifest("bnPoliceStations")] },
+    ],
+  },
+  {
+    title: "基礎建設",
+    country: "BN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "政府與社區建物", layers: [fromManifest("bnCivicBuildings")] },
+    ],
+  },
+  {
+    title: "農業",
+    country: "BN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "養殖", layers: [fromManifest("bnAquaculture")] },
+      { title: "土壤", layers: [fromManifest("bnSoilProperties")] },
+    ],
+  },
+  {
+    title: "海洋",
+    country: "BN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "海洋生態", layers: [fromManifest("bnCoralReefs")] },
+    ],
+  },
+  {
+    title: "自然保育",
+    country: "BN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "保護區", layers: [fromManifest("bnMarineProtected")] },
+      { title: "物種紀錄", layers: [fromManifest("bnGbifOccurrences")] },
+      { title: "樹木", layers: [fromManifest("bnTreesOsm")] },
+    ],
+  },
+  {
+    title: "廢棄物",
+    country: "BN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "回收點", layers: [fromManifest("bnRecyclingOsm")] },
+      { title: "廢棄物設施", layers: [fromManifest("bnWasteOsm")] },
+    ],
+  },
+  {
+    title: "水資源",
+    country: "BN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "排水", layers: [fromManifest("bnDrainageStructures")] },
+      { title: "河川", layers: [fromManifest("bnHydro")] },
+      { title: "污水", layers: [fromManifest("bnSewerFacilities")] },
+      { title: "供水", layers: [fromManifest("bnWaterReservoirs")] },
+    ],
+  },
+
+  // ───────────────────────────────────────────────────────────────
   // 🇩🇰 丹麥（2026-12-05 第 0–11 波，47 層；本土 5 region、98 kommune＋Christiansø，格陵蘭、法羅不含）
   // ───────────────────────────────────────────────────────────────
   {
@@ -7588,6 +7808,30 @@ const THEME_MACRO_GROUPS: Readonly<Record<ThemeScope, Readonly<Record<string, La
     "宗教": "publicLife",
     "運動休閒": "publicLife",
   },
+  BN: {
+    // 汶萊主題 title＝台灣主題中文短名，大分類同馬爾他（2026-12-18）。
+    "底圖": "baseline",
+    "人口社經": "city",
+    "交通": "city",
+    "教育": "publicLife",
+    "醫療": "safety",
+    "宗教": "publicLife",
+    "文化": "publicLife",
+    "觀光": "publicLife",
+    "運動休閒": "publicLife",
+    "殯葬": "publicLife",
+    "能源": "environment",
+    "環境氣候": "environment",
+    "災害": "safety",
+    "消防": "safety",
+    "執法治安": "safety",
+    "基礎建設": "publicLife",
+    "農業": "environment",
+    "海洋": "environment",
+    "自然保育": "environment",
+    "廢棄物": "environment",
+    "水資源": "environment",
+  },
   DK: {
     // 丹麥主題 title＝台灣主題中文短名，大分類同芬蘭（2026-12-05）。
     "底圖": "baseline",
@@ -8204,6 +8448,30 @@ const THEME_NAMES: Readonly<Record<ThemeScope, Readonly<Record<string, ThemeName
     "文化": { zh: "文化", sub: "Culture" },
     "宗教": { zh: "宗教", sub: "Religion" },
     "運動休閒": { zh: "運動休閒", sub: "Sports & Leisure" },
+  },
+  BN: {
+    // 汶萊主題副標用英文（英語通行）
+    "底圖": { zh: "底圖", sub: "Base map" },
+    "人口社經": { zh: "人口社經", sub: "Population" },
+    "交通": { zh: "交通", sub: "Transport" },
+    "教育": { zh: "教育", sub: "Education" },
+    "醫療": { zh: "醫療", sub: "Health" },
+    "宗教": { zh: "宗教", sub: "Religion" },
+    "文化": { zh: "文化", sub: "Culture" },
+    "觀光": { zh: "觀光", sub: "Tourism" },
+    "運動休閒": { zh: "運動休閒", sub: "Leisure" },
+    "殯葬": { zh: "殯葬", sub: "Funeral" },
+    "能源": { zh: "能源", sub: "Energy" },
+    "環境氣候": { zh: "環境氣候", sub: "Environment" },
+    "災害": { zh: "災害", sub: "Hazards" },
+    "消防": { zh: "消防", sub: "Fire & rescue" },
+    "執法治安": { zh: "執法治安", sub: "Safety" },
+    "基礎建設": { zh: "基礎建設", sub: "Infrastructure" },
+    "農業": { zh: "農業", sub: "Agriculture" },
+    "海洋": { zh: "海洋", sub: "Marine" },
+    "自然保育": { zh: "自然保育", sub: "Nature" },
+    "廢棄物": { zh: "廢棄物", sub: "Waste" },
+    "水資源": { zh: "水資源", sub: "Water" },
   },
   DK: {
     // 丹麥主題副標用丹麥文（比照芬蘭用芬蘭文）

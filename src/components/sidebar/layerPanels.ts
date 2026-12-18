@@ -200,6 +200,8 @@ export const DENMARK_THEMES = withoutStatisticsLayers(scopeThemes("DK"));
 export const DENMARK_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(DENMARK_THEMES);
 /** 馬爾他（2026-12-12 第 0–8 波，Malta、Gozo、Comino 三島）：統計不涵蓋。 */
 export const MALTA_THEMES = withoutStatisticsLayers(scopeThemes("MT"));
+/** 汶萊（2026-12-18 第 0–10 波，本土與 Temburong）：統計不涵蓋。 */
+export const BRUNEI_THEMES = withoutStatisticsLayers(scopeThemes("BN"));
 /** 馬爾他：沿用全站大分類。 */
 export const MALTA_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(MALTA_THEMES);
 /** 新加坡（2026-12-18 第 0–10 波，本島與離島）：統計不涵蓋。 */
@@ -214,6 +216,8 @@ export const CAMBODIA_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(CAMBOD
 export const TIMOR_LESTE_THEMES = withoutStatisticsLayers(scopeThemes("TL"));
 /** 東帝汶：沿用全站大分類。 */
 export const TIMOR_LESTE_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(TIMOR_LESTE_THEMES);
+/** 汶萊：沿用全站大分類。 */
+export const BRUNEI_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(BRUNEI_THEMES);
 /** 中國：沿用全站大分類。 */
 export const CHINA_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(CHINA_THEMES);
 export const PUERTO_RICO_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(PUERTO_RICO_THEMES);
@@ -251,6 +255,7 @@ const COUNTRY_LAYER_THEMES: Record<CountryCode, { themes: ThemeDef[]; macroGroup
   SG: { themes: SINGAPORE_THEMES, macroGroups: SINGAPORE_MACRO_GROUPS },
   KH: { themes: CAMBODIA_THEMES, macroGroups: CAMBODIA_MACRO_GROUPS },
   TL: { themes: TIMOR_LESTE_THEMES, macroGroups: TIMOR_LESTE_MACRO_GROUPS },
+  BN: { themes: BRUNEI_THEMES, macroGroups: BRUNEI_MACRO_GROUPS },
   CN: { themes: CHINA_THEMES, macroGroups: CHINA_MACRO_GROUPS },
   PR: { themes: PUERTO_RICO_THEMES, macroGroups: PUERTO_RICO_MACRO_GROUPS },
   GU: { themes: GUAM_THEMES, macroGroups: GUAM_MACRO_GROUPS },

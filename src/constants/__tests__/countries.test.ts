@@ -524,6 +524,19 @@ describe("countries", () => {
     expect(countryForPoint(lng, lat)).not.toBe("TL");
   });
 
+  // 汶萊第 0 波（2026-12-18）：判國框 135 個（覆蓋汶萊 mukim 面 99.66%）；首都、四個極端點、離岸島與邊境城鎮判成 BN；砂拉越的 Limbang、Miri 一帶不判成 BN
+  it.each([
+    ["Bandar Seri Begawan", 114.9398, 4.8903], ["Kuala Belait", 114.1932, 4.5845], ["Muara", 115.0702, 5.0263], ["Bangar（Temburong）", 115.0724, 4.7076],
+    ["Kuala Lurah（邊境）", 114.8172, 4.7508], ["Pulau Selirong", 115.1222, 4.888],
+  ] as const)("%s 屬於汶萊", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).toBe("BN");
+  });
+  it.each([
+    ["Limbang（砂拉越）", 115.0093, 4.7534], ["Miri（砂拉越）", 113.9856, 4.3995], ["Lawas（砂拉越）", 115.4, 4.85], ["Lutong（砂拉越）", 114.0, 4.47],
+  ] as const)("%s 不屬於汶萊", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).not.toBe("BN");
+  });
+
   // 挪威第 0 波（2026-12-01）：本土歸挪威；瑞典、芬蘭、俄羅斯邊境與 Svalbard、Jan Mayen 不在 NO
   it.each([
     ["Oslo", 10.75, 59.91], ["Bergen", 5.32, 60.39], ["Stavanger", 5.73, 58.97], ["Kristiansand", 7.99, 58.15], ["Mandal", 7.46, 58.03], ["Lindesnes", 7.047, 57.983],
