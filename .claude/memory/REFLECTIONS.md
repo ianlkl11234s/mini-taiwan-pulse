@@ -2747,3 +2747,7 @@ DATA_SCOPE（12 assets＋coverage＋privacy boundary）／PRINCIPLES（wrap-up v
 
 - BACKLOG 關 SND-2、SND-3、COL-ISR-BBOX-1（mini #1569）；LESSONS §8-11、§8-12；本段；PROJECTS 最後盤點。collectors #293、#294，analytics #645。
 
+## 2026-12-18：重算最舊日檢查升級成工具
+
+- 站主同意 12-18 REFLECTIONS 的升級提議。data-collectors #295：`utils/day_coverage`（第一筆晚於 00:30 或整天沒資料＝不完整）、`scripts/check_day_complete.py`（唯讀，exit 1）、`backfill_satellite_passes.py` 預設跳過不完整日並新增 `--refresh-isr`。測試用 11-18 真實形狀先紅後綠；正式 DB 實測抓到 satellite_passes 11-18（06:28）、vessel_watch_positions 06-21（05:50）。文字規則 LESSONS §8-12 改指向工具。
+
