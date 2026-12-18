@@ -112,5 +112,7 @@
   "statistics.legend.dotNoPositive": "本期沒有大於 0 的觀測值，不撒點",
   "statistics.legend.hatchDots": "斜線：missing／來源未涵蓋，不等於 0（不撒點）",
   "statistics.legend.coverageShort": "涵蓋 {numerator} / {denominator} {area}",
-  "statistics.legend.coveragePartial": "涵蓋不完整"
+  "statistics.legend.coveragePartial": "涵蓋不完整",
+  "statistics.legend.missingShort": "無資料",
+  "statistics.legend.suppressedShort": "遮蔽"
 }

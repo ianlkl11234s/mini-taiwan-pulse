@@ -15,6 +15,7 @@ describe('統計圖例預設精簡（spec §5.32）', () => {
     for (const key of STATISTICS_RENDER_KEYS) {
       const html = renderToStaticMarkup(h(StatisticsLegendView, { layerKey: key }));
       expect(html, key).not.toMatch(/出典|授權條款|data\.gov\.tw|CURRENT|COMPLETE|PARTIAL/);
+      expect(html, key).not.toMatch(/missing|suppressed（/);
       expect(html, key).toMatch(/<button[^>]*aria-expanded="false"[^>]*>說明/);
     }
   });

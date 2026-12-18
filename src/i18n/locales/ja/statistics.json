@@ -112,5 +112,7 @@
   "statistics.legend.dotNoPositive": "この期間は 0 を超える観測値がないため、点を打ちません",
   "statistics.legend.hatchDots": "斜線：missing／出典の対象外。0 ではない（点を打たない）",
   "statistics.legend.coverageShort": "カバー {numerator} / {denominator} {area}",
-  "statistics.legend.coveragePartial": "カバー範囲は一部のみ"
+  "statistics.legend.coveragePartial": "カバー範囲は一部のみ",
+  "statistics.legend.missingShort": "データなし",
+  "statistics.legend.suppressedShort": "秘匿"
 }

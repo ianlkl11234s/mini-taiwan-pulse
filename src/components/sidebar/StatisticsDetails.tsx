@@ -294,12 +294,18 @@ export function StatisticsLegendView({ layerKey, storeKey = layerKey, part }: { 
   const coverageShort = coverageIncomplete && health!.coverage_numerator != null && health!.coverage_denominator != null
     ? tr('statistics.legend.coverageShort', { numerator: health!.coverage_numerator.toLocaleString(i18n.active), denominator: health!.coverage_denominator.toLocaleString(i18n.active), area: statisticsCoverageAreaLabel(recipe, i18n) })
     : coverageIncomplete ? tr('statistics.legend.coveragePartial') : null;
-  const swatchRows = <>
+  const fullSwatchRows = <>
     {addiction && addictionStatusLegendRows(addiction).map(({ kind, hatch, label }) => <LegendRow key={kind} swatch={<SwatchHatch kind={hatch} />}>{label}</LegendRow>)}
     {landslide?.status_labels.missing && <LegendRow swatch={<SwatchHatch kind="missing" />}>{tr('statistics.legend.hatchLabel', { label: landslide.status_labels.missing })}</LegendRow>}
     {atlasStatus.map(({ kind, hatch, solid, full }) => <LegendRow key={kind} swatch={solid ? <SwatchSquare color={STATISTICS_CATEGORY_NOT_APPLICABLE_COLOR} /> : <SwatchHatch kind={hatch} />}>{part === 'notes' ? full : shortLabel(full)}</LegendRow>)}
     {!addiction && !landslide && !atlas && <LegendRow swatch={<SwatchHatch kind="missing" />}>{tr(dots && (social || labor || environment || demographics) ? 'statistics.legend.hatchDots' : circle && (social || labor || environment || demographics) ? 'statistics.legend.hatchCircle' : social || labor || environment || demographics ? 'statistics.legend.hatchSocial' : 'statistics.legend.hatchDefault')}</LegendRow>}
     {(agri || social) && <LegendRow swatch={<SwatchHatch kind="suppressed" />}>{tr('statistics.legend.crossHatch')}</LegendRow>}
+  </>;
+  // 預設只列「這一期真的有」的缺值，用短標籤；完整說法（fullSwatchRows）留在「說明 ›」
+  const hasMissing = features.some(({ properties }) => properties?.status && !['observed', 'suppressed'].includes(String(properties.status)));
+  const shortSwatchRows = atlas ? fullSwatchRows : <>
+    {hasMissing && <LegendRow swatch={<SwatchHatch kind="missing" />}>{tr('statistics.legend.missingShort')}</LegendRow>}
+    {present('suppressed') && <LegendRow swatch={<SwatchHatch kind="suppressed" />}>{tr('statistics.legend.suppressedShort')}</LegendRow>}
   </>;
   const notesBody = <>
     {'freshness' in recipe && <span>{tr('statistics.legend.freshness', { value: String(recipe.freshness), frequency: statisticsFrequency(recipe.frequency, i18n) })}</span>}
@@ -327,7 +333,7 @@ export function StatisticsLegendView({ layerKey, storeKey = layerKey, part }: { 
     return <LegendFillOpacityCtx.Provider value={fillOpacity}><div style={{ fontSize: FONT_SIZE.sm, color: t.textDefault, display: 'grid', gap: 4 }}>
       {availability && <span>{tr('statistics.legend.availability', { value: statisticsAvailabilityLabel(availability, i18n) })}</span>}
       {health?.coverage_status && <span>{coverageLine(health, Boolean(agri), recipe, i18n)}</span>}
-      {swatchRows}
+      {fullSwatchRows}
       {notesBody}
     </div></LegendFillOpacityCtx.Provider>;
   }
@@ -338,8 +344,8 @@ export function StatisticsLegendView({ layerKey, storeKey = layerKey, part }: { 
     {coverageShort && <span>{coverageShort}</span>}
     {loadState}
     {rows}
-    {swatchRows}
-    <LegendNotesDisclosure resetKey={`${layerKey}|${state.selection?.indicatorId ?? ''}`}>{notesBody}</LegendNotesDisclosure>
+    {shortSwatchRows}
+    <LegendNotesDisclosure resetKey={`${layerKey}|${state.selection?.indicatorId ?? ''}`}>{!atlas && fullSwatchRows}{notesBody}</LegendNotesDisclosure>
   </div></LegendFillOpacityCtx.Provider>;
 }
 

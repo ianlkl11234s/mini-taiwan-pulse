@@ -112,5 +112,7 @@
   "statistics.legend.dotNoPositive": "No observed values above 0 in this period, so no dots are drawn",
   "statistics.legend.hatchDots": "Hatched: missing / not covered by the source, not 0 (no dots)",
   "statistics.legend.coverageShort": "Coverage {numerator} / {denominator} {area}",
-  "statistics.legend.coveragePartial": "Coverage incomplete"
+  "statistics.legend.coveragePartial": "Coverage incomplete",
+  "statistics.legend.missingShort": "No data",
+  "statistics.legend.suppressedShort": "Suppressed"
 }
