@@ -36,6 +36,11 @@ import { statisticsFrequency, statisticsTitle, statisticsUnit } from '../../i18n
 import { statisticsLicense, statisticsPublisher } from '../../i18n/agencyText';
 
 /** 出典行（機關、授權、data.gov.tw 代號）不進圖例：在圖層「說明・來源」（spec §5.32／§5.22） */
+/** 「STALE（歷史期別：…）」去掉英文狀態碼；short 只留冒號前的短語（預設圖例用） */
+export function availabilityPlain(label: string, short = false): string {
+  const inner = /[（(]([^）)]+)[）)]/.exec(label)?.[1] ?? label;
+  return short ? inner.split(/[：:]/)[0]!.trim() : inner;
+}
 export const SOURCE_NOTE = /^\u51fa\u5178[\uff1a:]/;
 const LIVESTOCK_TOWNSHIP_STATISTICS_DATASET = 'livestock_township_statistics';
 
@@ -309,7 +314,8 @@ export function StatisticsLegendView({ layerKey, storeKey = layerKey, part }: { 
   </>;
   const notesBody = <>
     {'freshness' in recipe && <span>{tr('statistics.legend.freshness', { value: String(recipe.freshness), frequency: statisticsFrequency(recipe.frequency, i18n) })}</span>}
-    {!sized && scaleNote && <span>{scaleNote}</span>}
+    {/* 比較模式的合成圖例標題已有「淺 → 深」，notes 不重複 */}
+    {!sized && part !== 'notes' && scaleNote && <span>{scaleNote}</span>}
     {addiction?.level === 'prosecutor_district' && <span>{PROSECUTOR_DISTRICT_LEGEND_NOTE}</span>}
     {addiction?.legend.zero_note && <span>{addiction.legend.zero_note}</span>}
     {landslide?.legend.zero_note && <span>{landslide.legend.zero_note}</span>}
@@ -331,7 +337,7 @@ export function StatisticsLegendView({ layerKey, storeKey = layerKey, part }: { 
   </>;
   if (part === 'notes') {
     return <LegendFillOpacityCtx.Provider value={fillOpacity}><div style={{ fontSize: FONT_SIZE.sm, color: t.textDefault, display: 'grid', gap: 4 }}>
-      {availability && <span>{tr('statistics.legend.availability', { value: statisticsAvailabilityLabel(availability, i18n) })}</span>}
+      {availability && <span>{tr('statistics.legend.availability', { value: availabilityPlain(statisticsAvailabilityLabel(availability, i18n)) })}</span>}
       {health?.coverage_status && <span>{coverageLine(health, Boolean(agri), recipe, i18n)}</span>}
       {fullSwatchRows}
       {notesBody}
@@ -340,7 +346,7 @@ export function StatisticsLegendView({ layerKey, storeKey = layerKey, part }: { 
   return <LegendFillOpacityCtx.Provider value={fillOpacity}><div style={{ fontSize: FONT_SIZE.sm, color: t.textDefault, display: 'grid', gap: 4 }}>
     {title}
     <span>{period} · {statisticsUnit(recipe.unit, i18n)}</span>
-    {availability && availability !== 'CURRENT' && <span>{tr('statistics.legend.availability', { value: statisticsAvailabilityLabel(availability, i18n) })}</span>}
+    {availability === 'STALE' && <span>{tr('statistics.legend.availability', { value: availabilityPlain(statisticsAvailabilityLabel(availability, i18n), true) })}</span>}
     {coverageShort && <span>{coverageShort}</span>}
     {loadState}
     {rows}
