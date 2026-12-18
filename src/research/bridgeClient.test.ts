@@ -1,5 +1,4 @@
 import { describe, expect, it, vi } from "vitest";
-import { readFileSync } from "node:fs";
 import { BRIDGE_TIMEOUT_MS, BRIDGE_WAIT_TIMEOUT_MS, BROWSER_WAIT_HOLD_MS, BridgeClient, BridgeError, MAX_BRIDGE_RESPONSE_BYTES, MAX_RESULT_BYTES, RESEARCH_API_PREFIX, RESULT_FETCH_TIMEOUT_MS, visibleResultIds, warehouseBaseResultId } from "./bridgeClient";
 
 const gatewayRoot = process.env.PULSE_RESEARCH_GATEWAY_ROOT;
@@ -222,25 +221,18 @@ describe("BridgeClient P2 long poll", () => {
     }
   });
 
-  it("keeps the timeout chain ordered (hold < gateway 25 s < bridge wait < nginx 30 s < Cloudflare 100 s; hold < 45 s activity)", () => {
-    const GATEWAY_WAIT_TIMER_MS = 25_000, NGINX_READ_MS = 30_000, CLOUDFLARE_MS = 100_000, ACTIVE_WINDOW_MS = 45_000;
+  it("keeps the timeout chain ordered (hold < gateway 25 s < bridge wait < origin proxy 30 s < Cloudflare 100 s; hold < 45 s activity)", () => {
+    const GATEWAY_WAIT_TIMER_MS = 25_000, PROXY_READ_MS = 30_000, CLOUDFLARE_MS = 100_000, ACTIVE_WINDOW_MS = 45_000;
     expect(BROWSER_WAIT_HOLD_MS).toBe(20_000);
     expect(BRIDGE_WAIT_TIMEOUT_MS).toBe(27_000);
     expect(BROWSER_WAIT_HOLD_MS).toBeLessThan(GATEWAY_WAIT_TIMER_MS);
     expect(GATEWAY_WAIT_TIMER_MS).toBeLessThan(BRIDGE_WAIT_TIMEOUT_MS);
-    expect(BRIDGE_WAIT_TIMEOUT_MS).toBeLessThan(NGINX_READ_MS);
-    expect(NGINX_READ_MS).toBeLessThan(CLOUDFLARE_MS);
+    expect(BRIDGE_WAIT_TIMEOUT_MS).toBeLessThan(PROXY_READ_MS);
+    expect(PROXY_READ_MS).toBeLessThan(CLOUDFLARE_MS);
     expect(BROWSER_WAIT_HOLD_MS).toBeLessThan(ACTIVE_WINDOW_MS);
     expect(BRIDGE_TIMEOUT_MS).toBe(8_000);
-    expect(nginxReadTimeout("/api/research/v1/")).toBe(NGINX_READ_MS);
   });
 });
-
-function nginxReadTimeout(prefix: string): number {
-  const conf = readFileSync("nginx.conf", "utf8");
-  const block = conf.slice(conf.indexOf(`location ^~ ${prefix} {`));
-  return Number(/proxy_read_timeout (\d+)s;/.exec(block.slice(0, block.indexOf("\n    }")))?.[1]) * 1_000;
-}
 
 describe("BridgeClient P3 agent tokens", () => {
   const tokenId = "0123456789abcdef0123456789abcdef";

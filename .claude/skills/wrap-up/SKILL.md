@@ -5,8 +5,17 @@ description: 只在使用者明確要求 session 收尾、整理專案記憶、�
 
 # Wrap-up v2
 
-把本 session 收成可審查、可接手、不誤報 release 狀態的 checkpoint。
-Wrap-up 只處理記憶與收尾 commit；不因此取得 upload、deploy、push、merge 或資料變更授權。
+把本 session 收成可審查、可接手、不誤報 release 狀態的 checkpoint，**並且讓這個 session 的事情真的結束**。
+
+## 0. 收尾＝做完，不是交代（站主 2026-12-18）
+
+站主說「收尾」，除非同時說「現在立刻停止」「只記錄就好」，意思都是：**把本 session 該做、現在做得到的事全部做完**，讓 session 完整結束，不留「下次記得做」的尾巴。
+
+- 先列出本 session 的後續清單（PROJECTS「有期限的事」中期限已到或今天就能驗的列、本 session 自己留下的 next step、已同意但還沒執行的部署／換檔、用完的 worktree），**能做的當場做**，結果寫回 PROJECTS／BACKLOG。
+- 寫好的記憶分支要做到底：push、開 PR、等 CI、用 `pr-land --merge` 合併（只改記憶與文件的 memory PR，收尾本身即授權）。
+- 其他動作沿用本 session 已得到的授權：站主這個 session 同意過的部署、套用、合併，收尾時把沒做完的部分做完；**沒被同意過的**程式 PR 合併、部署、migration、刪資料、花錢、權限變更，不做，列為待決。
+- next-session entry 只留真的無法現在做的：時間還沒到、要站主決定、要站主本人登入或輸入密碼。每一項寫清楚為什麼現在不能做。
+- 要站主決定的事在最後一次列完（照全域 CLAUDE.md 待決題格式），不分好幾輪問。
 
 ## 1. Gather：先定義 scope
 
@@ -61,11 +70,11 @@ Wrap-up 只處理記憶與收尾 commit；不因此取得 upload、deploy、push
 
 改入口後跑 `npm run check:entry-docs`，再以受影響 ID 重查。期限取消只記原決策與日期，保留未結案任務。
 
-收尾必須留下 **next-session entry**：目標 repo/branch、當前 blocker、第一個可執行步驟、驗收條件。
+收尾必須留下 **next-session entry**：目標 repo/branch、當前 blocker、第一個可執行步驟、驗收條件。只放第 0 節說的「現在做不到」的事；做得到的先做完再寫結果。
 
 ## 4. 直接套用（2026-12-05 起預設，不先問）
 
-使用者收尾約 45 次幾乎都回「全採用」，所以預設**直接套用、事後列清單**；使用者事後說「撤掉某檔」再用 `git revert <該檔 commit>` 撤回（本機 commit，尚未 push，可完整還原）。
+使用者收尾約 45 次幾乎都回「全採用」，所以預設**直接套用、事後列清單**；使用者事後說「撤掉某檔」再用 `git revert <該檔 commit>` 撤回（合併後同樣可用 revert PR 還原）。
 
 **例外：下列情況先停下來問，不套用**：
 - 第 5 節第 2 點：目標檔已含非本 session 的改動。
@@ -86,13 +95,15 @@ Wrap-up 只處理記憶與收尾 commit；不因此取得 upload、deploy、push
 ## 6. 事後清單（回報格式）
 
 套用後才回報，不 dump diff：
-1. memory 變更總表：每檔一行、一句摘要（≤20 字）＋ commit 短 SHA。
-2. 衝突、未完成項、不應碰的檔案。
-3. next-session entry（第 3 節）。
-4. **最後一行固定**：「可以安全關閉。下次接手說：『<一句可直接貼的話>』」。
+1. 收尾時代做完的後續：每項一行（做了什麼、證據）。
+2. memory 變更總表：每檔一行、一句摘要（≤20 字）＋ commit 短 SHA；memory PR 編號與合併結果。
+3. 衝突、不應碰的檔案。
+4. 現在做不到的事（next-session entry，第 3 節）與要站主決定的事（一次列完）；沒有就寫「無」。
+5. **最後一行固定**：「可以安全關閉。下次接手說：『<一句可直接貼的話>』」。
 
-## Push 邊界
+## Push 與合併邊界
 
-不自動 push。最後顯示 current branch、upstream 與 ahead/behind，單獨詢問 push 授權。
-只提示 current branch 的明確 refspec（例如 `git push origin HEAD:<current-branch>`），
-不寫死 `master`/`main`，不把 push 授權延伸成 PR、merge 或 deploy 授權。
+- 記憶寫在獨立的 memory 分支（從最新 base 開 worktree，不動有別人髒檔的主 checkout）。
+- 收尾即授權：push 該 memory 分支（明確 refspec，例如 `git push -u origin HEAD:<memory-branch>`，不寫死 `master`/`main`）、`gh pr create --base <intended base>`、等 CI、`pr-land <PR> --merge`。merge 前 base 有動到同檔就先 `npm run merge:develop` 再推。
+- 這個授權只涵蓋本 session 的 memory PR。程式 PR、部署、migration、刪資料照第 0 節：本 session 已同意過的才做，否則列待決。
+- 使用者說「現在立刻停止」「先不要推」時，回到舊做法：只做本機 commit，最後顯示 branch、upstream、ahead/behind 並詢問。
