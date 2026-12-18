@@ -151,7 +151,6 @@
 | METOBS-1 | 底線:資料正確 | P3 | ready | 英國 Met Office 觀測：已知站抓取的重試沒帶保留額度，單站最多用 3 次額度，可能擠掉同日其他站；上游全面 5xx 時整輪 raise、額度消耗約 3 倍。 | 來源：2026-11-22 collectors #219 審查（已合併、已部署 pulse-host `2fb26dcb`）。每日上限仍 fail-closed，不會超過 API 上限。First action：看一週 `collector_run_daily` 的 metoffice 列，有沒有站因額度被跳過；有才改 `collectors/metoffice_obs.py` 已知站路徑帶 `reserve`。 | 一週內沒有站因重試額度被擠掉，或已改成帶保留額度。 |
 | COL-VM-1 | 底線:資料正確 | P3 | in_progress | 國道部署已驗，五個 VM 目錄的共用檔同步尚待核對。 | 依 PROJECTS 12-15 列，國道三支排程成功。先核對急診、臺中微感測、農業部、台電與水利署的共用檔版本，若有差異，經站主確認後隨下次換版帶入。 | 國道三支排程成功；五個 VM 目錄的共用檔與 main 一致。 |
 | AUTOUPD-1 | 北極星:效率 | P2 | blocked | 每週資料自動更新（ADR-0029）擴大覆蓋。2026-12-15 盤點 pulse-data 登記簿 1,876 份：台灣 752 份＝不需更新 69、每週偵測 683；偵測的 683 份裡有配方能自動重建 28、理論上可無人跑但還沒接約 280（12-14 試 50 份卡 24、約 258 份沒試）、需要人或額外條件 375（轉座標 111、手動下載 70、金鑰 38、台灣 IP 35、人工 25、登記簿沒寫重建方式 96）；其中 73 份縣市統計走另一支發布器（SPEC P2 才併入）。外國 1,124 份大多一次性快照（1,066 份不偵測）。即時圖層走收集器，不在範圍內。畢業規則：每份連續放行 5 次、無退版無 block，再由站主合併 `release.auto: true` 的 PR（SPEC §5.7）；12-15 海污、中油各 1／5。 | owner decision（站主 12-15 說「下週確認」）：看完 12-21 第二輪結果後決定 (a) 先等第二輪順再擴（推薦），12-22 起每批試 50 份沒試過的；或 (b) 同時進行。之後依序：卡住的 24 份逐份修（原因見 pulse-data `docs/release-line/RECIPES-20261214.md`）→ 需要金鑰／台灣 IP 的接 pulse-secret-run／VM → 轉座標與手動下載逐份判斷值不值得自動化。另有：網站載入日本索引分片（jp_world_heritage_unesco_current）、`import` 支援多成品檔（swc_special_zones）、站內 AI 查詢直接讀舊檔的 4 份（觀光活動、文化設施、郵局、i 郵箱）。 | 站主選定擴大節奏；之後每批有試跑結果與登記簿配方 PR，覆蓋數字更新在本列。 |
-| COL-ISR-BBOX-1 | 底線:資料正確 | P3 | ready | ISR 衛星過境在馬祖北側（東引、亮島）少算：satellite_passes 每 30 秒取一點且只留 bbox（北界 26.5N）內的點，衛星 30 秒約走 200 km，靠北界的限制水域常被跳過（12-17 近 30 天每 km 寬過境：金門、烏坵、東碇約 15–18，南北竿約 7，東引約 4）。 | Next：改 data-collectors 衛星軌跡的 bbox 北界（外推到 27N 以上）或加密取樣，先估 satellite_passes 筆數增量；改完只影響之後的日子（TLE 只留 30 天）。來源：FB-070 worker 12-17 實測；紀錄 analytics docs/handoff/isr-satellite-monitor.md。 | 東引、亮島每 km 寬過境數與南北竿同量級；Monitor 卡不需再改。 |
 
 ## F. 站主資料、舊 RPC／舊路徑撤除
 
@@ -323,14 +322,15 @@
 |---|---|---|---|---|---|---|
 | TA-3 | 北極星:視覺 | P2 | ready | 三市交通可及性合為一層，以選單切換城市。 | 依站主 11-30 決定，先做設計稿，標清高雄僅 GPS、沒有時刻表版。選定細節後才發布。 | 拍板後 publish_sim_bundle 上 R2、mini 接線 PR 進 develop。 |
 | FB-179 | 內容:研究專題 | P3 | ready | 〔cctv-finetune-roadmap-2026-09-29〕階段 2–6：r2 標註批次（約 144 張）→ 切分 → 訓練 → 評估 → 主動學習 | 〔站主 2026-11-30：繼續掛在待辦〕〔併入 FB-181：不模糊影像訓練完成後才刪，站主 11-30 決定先不刪〕 原檔：[cctv-finetune-roadmap-2026-09-29](../../docs/research/cctv-finetune-roadmap-2026-09-29.md)。依據：PROJECTS.md 列 ⏸️ 保留、待討論「本機訓練或封存」；BACKLOG 無 ID；需使用者決定 〔併入 FB-180：白天資料取得後重檢驗證集，屬 CCTV 微調系列〕 | 原檔所寫的驗收條件；未寫則完成後附 PR／正式站證據。 |
-| SND-2 | 內容:研究專題 | P3 | verifying | 城市聲景即時與航空 dry-run 一天。 | **2026-12-17 opus-r8**：夜間無法複查：pulse-host SSH 需 Cloudflare 登入，分片只在主機本機。12-16 站主同意，10:52 部署、11:09 首輪產出 slot-065／066、hour-10（PROJECTS 12-17 列）。12-17 核對分片、每日檔、記憶體、耗時與告警。未核准上傳；通過後再問 SND-3。原 SND-5 樣式及預設選項仍另待確認。 | 一天 dry-run 內記憶體與耗時在預算內，告警行為符合設計。 |
-| SND-3 | 內容:研究專題 | P3 | blocked | 城市聲景：開 `SOUND_ATLAS_UPLOAD_ENABLED`（先每日後即時）。 | Blocked on SND-2。確認 R2 物件標頭與過期清理。站主要在該 session 視窗確認。 | R2 上每日與即時物件標頭正確、過期物件會被清掉。 |
-| SND-4 | 內容:研究專題 | P3 | blocked | 城市聲景前端接線：讀 R2 live／daily（經 manifest 取檔名、aviation-src 改讀 R2），再處理發布前置：pulse-data `_display_only` 登記、OSM ODbL 標示、CHANGELOG、PR 到 develop。 | Blocked on SND-3。前端在 mini 本機分支 `feat/city-sound-atlas-mvp`（未 push）；契約檔若前端再改要重跑 data-collectors `scripts/sound_atlas_build_contract.py`。站主要在該 session 視窗確認。 〔併入 SND-6：聲景即時 partial 分片顯示與重試上限，接前端時一起定〕 | 前端讀 R2 正常、發布前置齊全、PR 進 develop。 |
+| SND-4 | 內容:研究專題 | P3 | ready | 城市聲景前端接線：讀 R2 live／daily（經 manifest 取檔名、aviation-src 改讀 R2），再處理發布前置：pulse-data `_display_only` 登記、OSM ODbL 標示、CHANGELOG、PR 到 develop。 | SND-3 已於 2026-12-18 開上傳（R2 `sound-atlas/v1/live/`、`daily/`）。⚠️ 即時段河川族一直是 `no_new_data`：river_water_level 11-30 搬到 HiCloud VM 後主機沒有本機河川檔（每日段改讀 S3 歸檔、04:10 跑，沒問題）；接前端前決定即時河川改讀 DB／VM 推送，或接受只有每日檔有河川。前端在 mini 本機分支 `feat/city-sound-atlas-mvp`（未 push）；契約檔若前端再改要重跑 data-collectors `scripts/sound_atlas_build_contract.py`。站主要在該 session 視窗確認。 〔併入 SND-6：聲景即時 partial 分片顯示與重試上限，接前端時一起定〕 | 前端讀 R2 正常、發布前置齊全、PR 進 develop。 |
 
 > CCTV 長期目標（**保留中的長期目標，非放棄**，不排時程）：目標 2 衛星圖＋道路模型、目標 3 路口還原、緊急車輛裁切分類器，正本在 [cctv-finetune-roadmap §5、§6、§10.5](../../docs/research/cctv-finetune-roadmap-2026-09-29.md)；依賴標註累積，排入時再開列。
 
 
 ## 已關閉（2026-12-18 收尾：FB-070、WA-8）
+
+- **SND-2／SND-3**（2026-12-18 站主「SND-3 開」）：dry-run 12-16～18 無錯後，pulse-host `collector.env` 設 `SOUND_ATLAS_UPLOAD_ENABLED=true`（即時、每日同一開關，一起開）、`SOUND_ATLAS_DAILY_TIME=04:10`（備份 `.bak-20261218-snd3`）。natural 族 12-15～17 每天被暫擋＝河川水位搬到 VM 後主機沒有本機檔、02:40 時 VM 03:37 的 S3 歸檔還沒到，所以改 04:10。手動 `run_daily('2026-12-17')` 發到 R2：6 檔齊、held 空、river ok；標頭 JSON gzip、不可變檔 `immutable`、manifest `max-age=60`；13:19 起即時分片上 R2。collectors #294 對齊預設值與文件。過期清理要等 14 天才有東西可刪，追蹤在 PROJECTS 有期限的事。
+- **COL-ISR-BBOX-1**（2026-12-18 站主「BBOX 修」）：collectors #293（afb6fa4，已部署 pulse-host）過境軌跡前後各帶一個 bbox 外取樣點，起訖、時長、筆數不變；重算同一過境時更新 track。真資料對照（12-10、12-16）：東引 1～2 → 10～13、亮島 1～2 → 8，與南北竿（10～17）同量級；與領海相交 +8%。回補 11-18～12-17 軌跡並重算 ISR（總數 3,251 → 3,531，+8.6%，過境筆數 0 增加）；11-18 因台北 06:28 前的過境已被保留期清掉，還原成重算前的 88。腳本 GIS/_handoff/isr-bbox-*.sh。
 
 - **FB-070**：金馬併入 twmain_12nm。gis-platform #295 mig 590 已套用（國防部 (93) 猛獅字第 0930001493 號限制水域 7 塊，87,927→89,887 km²，舊面存 area_geom_moi98）；船位分帶 21,899 筆重算、vessel_zone_daily 171 天重算（06-20 因保留期還原舊值）；ISR 11-18～12-16 重算。站主 12-17 選甲：11-17 以前不重算（TLE 歷史只留 30 天），mini #1560 在 Monitor 卡註明「自 2026-11-18 起含金馬」。紀錄 analytics #639。後續少算問題另開 COL-ISR-BBOX-1。
 - **WA-8**：>5MB 追蹤檔重盤（32 個 363.5MB → 7 個 49MB）；站主 12-17 選重壓部落格影片，mini #1558 已合（6 支換新，48.8→38.9 MB，SSIM ≥0.9926；另 7 支重壓不會更小，保留原檔）。
