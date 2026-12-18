@@ -45,6 +45,14 @@ export const COUNTRY_HIGHLIGHTS: Readonly<Partial<Record<CountryCode, readonly C
   EE: [{ key: "eeRailBaltica" }, { key: "eeMires", camera: at(23.8, 59.05, 7.5) }, { key: "eeSpringsKarst", camera: at(26.05, 59.25, 7.5) }],
   // 抽水站、自行車路網：檔頭 center、z8 起
   NL: [{ key: "nlPrimaryDikes" }, { key: "nlPumpingStations", camera: at(4.71, 52.8, 8.5) }, { key: "nlCyclingNetwork", camera: at(4.5, 51.9, 8.5) }],
+  // 帝汶海油氣田、物種紀錄、專屬經濟海域：全國或海域可見，不需另飛鏡頭
+  TL: [{ key: "tlAnpOilGasFields" }, { key: "tlSpeciesOccurrences" }, { key: "tlMarineEez" }],
+  // 汶萊：離岸油氣全國可見；水上屋火災：Kampong Ayer（首都水上村）z11.5 起；清真寺：全國可見
+  BN: [{ key: "bnOffshoreOil" }, { key: "bnWaterVillageFires", camera: at(114.945, 4.889, 11.5) }, { key: "bnReligiousSites" }],
   // 州油氣井：us_state_wells 檔頭 center（加州）、z6 起
   US: [{ key: "usStateWells", camera: at(-119.75, 35.5, 6.5) }, { key: "usOilGas" }, { key: "usRenewables" }],
+  // 新加坡：全島 z10.4 即可見；小販中心、避難所為點、HDB 轉售價按鎮聚合為面（2026-12-18）
+  SG: [{ key: "sgHawkerCentres" }, { key: "sgCivilShelters" }, { key: "sgHdbResaleTown" }],
+  // 轟炸紀錄、土地租讓、經濟特區：全國可見（轟炸為熱區、其餘外框與點 z4 起）
+  KH: [{ key: "khBombing19651975" }, { key: "khEconomicLandConcessions" }, { key: "khSpecialEconomicZones" }],
 };

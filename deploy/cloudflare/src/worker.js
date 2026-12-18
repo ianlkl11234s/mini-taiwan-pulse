@@ -1,8 +1,8 @@
 // Mini Taiwan Pulse 測試站 Worker（第 ③ 關）。
-// 重現 nginx.conf 的路由：網頁走 Workers 靜態資產、圖層大檔走 R2（data.itsmigu.com/site/）、
+// 站台路由的唯一實作（承接原 nginx.conf 的路由，該檔已於 ZB-1 刪除，歷史版本看 git）：網頁走 Workers 靜態資產、圖層大檔走 R2（data.itsmigu.com/site/）、
 // 只有 /api 轉到新主機（ORIGIN）；所有圖層檔一律只讀 R2（sync_site_assets.py 每天與每次發版從 S3 補差異），
 // 氣候、GFW 由 sync-rotating.mjs 同步到 R2。新主機不供檔，所以檔案路徑絕不轉 ORIGIN（2026-11-06）。
-// 規格來源：nginx.conf（v2.22.1）；每段註解標 nginx 行號。
+// 註解中的「nginx Lxxx」是 v2.22.1 的 nginx.conf 行號，僅供對照歷史。
 
 const R2_BASE = 'https://data.itsmigu.com/site';
 
@@ -136,7 +136,7 @@ export default {
     // L32 dotfile（含 /.well-known、/.private-allen）
     if (path.includes('/.')) return notFound();
 
-    // 內部工具頁（設計系統、3D 元件展示、教育可達性試算）只給本機開發用，正式站一律 404；規則同 nginx.conf
+    // 內部工具頁（設計系統、3D 元件展示、教育可達性試算）只給本機開發用，正式站一律 404；（原 nginx.conf 也是同規則）
     if (path === '/tools' || INTERNAL_PAGES.some((p) => path.startsWith(p))) return notFound();
 
     // /api/*：research-gateway 與私有 sidecar 只能轉回正式站

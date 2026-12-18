@@ -532,6 +532,18 @@ export function LayerInfoSourceCard({ layerKey, isDarkTheme }: { layerKey: strin
 
 // ── 主面板 ──
 
+/** 各狀態圖層數（只算資料來源瀏覽會列出的圖層）；國家包載入後 UPSTREAM_REGISTRY 會增加，需重算。 */
+export function computeStatusTotals(): Record<StatusFilter, number> {
+  let v = 0, po = 0, cm = 0;
+  for (const key of Object.keys(UPSTREAM_REGISTRY)) {
+    if (!isDataSourceBrowserVisible(key)) continue;
+    const s = statusOf(key);
+    if (s === "verified") v++; else if (s === "pulse_only") po++; else cm++;
+  }
+  return { all: v + po + cm, verified: v, pulse_only: po, catalog_missing: cm };
+}
+
+
 interface DataSourcePanelProps {
   isDarkTheme?: boolean;
   onClose: () => void;
@@ -551,19 +563,11 @@ export function DataSourcePanel({ isDarkTheme = true, onClose, lockedKeys, onAct
 
   const toggleExpand = (key: keyof LayerVisibility) => setExpandedKey((cur) => (cur === key ? null : key));
 
-  const totals = useMemo(() => {
-    let v = 0, po = 0, cm = 0;
-    for (const key of Object.keys(UPSTREAM_REGISTRY)) {
-      if (!isDataSourceBrowserVisible(key)) continue;
-      const s = statusOf(key);
-      if (s === "verified") v++; else if (s === "pulse_only") po++; else cm++;
-    }
-    return { all: v + po + cm, verified: v, pulse_only: po, catalog_missing: cm } as Record<StatusFilter, number>;
-  }, []);
+  // 資料來源總覽列全部國家的圖層（B1 P5a）：開面板就載入全部國家包，載完（packVersion 變）重新計數與重排
+  const packVersion = useAllCountryPacks(true);
+  const totals = useMemo(() => computeStatusTotals(), [packVersion]);
 
   const q = search.trim().toLowerCase();
-  // 資料來源總覽列全部國家的圖層（B1 P5a）：開面板就載入全部國家包，載完重新 render
-  const packVersion = useAllCountryPacks(true);
   const matchesFilter = (key: string) => statusFilter === "all" || statusOf(key) === statusFilter;
 
   const themedLayers = useMemo(() => {
@@ -581,7 +585,7 @@ export function DataSourcePanel({ isDarkTheme = true, onClose, lockedKeys, onAct
       if (groups.length > 0) out.push({ theme, groups });
     }
     return out;
-  }, [q, statusFilter]);
+  }, [q, statusFilter, packVersion]);
 
   const searchResults = useMemo(
     () => (q ? searchLayers(search, { excludeLocked: false }).filter((r) => isDataSourceBrowserVisible(r.key) && matchesFilter(r.key)) : []),
