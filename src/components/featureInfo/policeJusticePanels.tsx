@@ -142,8 +142,8 @@ export function SpeedZoneSegmentPanel({ props }: PanelProps) {
       <Row field="location" value={String(props.location ?? "")} />
       <Row label={t("popup.policeJustice.speedLimit")} value={limit === "null" ? "" : limit} />
       <Row label={t("popup.policeJustice.enforcementItem")} value={String(props.enforcement_item ?? "")} />
-      <Row field="county" value={`${placeName(county, i18n)} ${String(props.district ?? "")}`.trim()} />
-      <Row label={t("popup.policeJustice.speedZoneVintage")} value={county === "桃園市" ? vintage : ""} />
+      <Row field="county" value={`${placeName(county, i18n)} ${placeTown(county, String(props.district ?? ""), i18n)}`.trim()} />
+      <Row label={t("popup.policeJustice.speedZoneVintage")} value={vintage} />
       {hasShape && <Note>{isPoint ? t("popup.policeJustice.speedZonePointNote") : t("popup.policeJustice.speedZoneLineNote")}</Note>}
       {!isPoint && basis && (
         <details style={{ marginTop: 4 }}>

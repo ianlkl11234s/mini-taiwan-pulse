@@ -242,5 +242,6 @@
   "enum.statGroup.大專以上人口占比（戶籍）": "Tertiary-educated share (registered population)",
   "enum.statGroup.不識字率（戶籍）": "Illiteracy rate (registered population)",
   "enum.statGroup.大專以上占比性別差（女減男）": "Tertiary-education gender gap (women minus men)",
-  "enum.statGroup.大專以上占比（依年齡層）": "Tertiary-educated share by age group"
+  "enum.statGroup.大專以上占比（依年齡層）": "Tertiary-educated share by age group",
+  "enum.statGroup.交通違規舉發（縣市）": "Traffic citations (county)"
 }

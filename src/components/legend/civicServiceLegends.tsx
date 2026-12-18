@@ -674,10 +674,7 @@ export function PoliceJusticeLegend({ visibility }: { visibility: LayerVisibilit
       {/* 區間測速：線（推算路段）與點（來源只給設備位置）分開列，點不可稱路段 */}
       {visibility.speedZoneSegment && (
         <>
-          <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 3 }}>
-            <span style={{ width: 10, height: 10, background: lift(pjColor("#b91c1c", t.isDark)), borderRadius: RADIUS.full, border: "1px solid rgba(255,255,255,0.4)", boxSizing: "border-box", flexShrink: 0 }} />
-            <span style={{ fontSize: FONT_SIZE.xs, color: t.textMuted }}>{i18n.t("legend.civic.pjSpeedZoneSegmentPoint")}</span>
-          </div>
+          <LegendRow swatch={<SwatchDot color={lift(pjColor("#b91c1c", t.isDark))} />}>{i18n.t("legend.civic.pjSpeedZoneSegmentPoint")}</LegendRow>
           <LegendNote>{i18n.t("legend.civic.pjSpeedZoneCoverage")}</LegendNote>
           <LegendNotesDisclosure resetKey="speedZoneSegment">
             <LegendNote>{i18n.t("legend.civic.pjSpeedZoneNoteLine")}</LegendNote>

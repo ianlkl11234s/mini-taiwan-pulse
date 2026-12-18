@@ -20052,6 +20052,216 @@
   ]
  },
  {
+  "key": "statsTrafficCatDangerousCountCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatDangerousShareCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatDrunkDrugCountCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatDrunkDrugShareCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatHelmetCountCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatHelmetShareCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatLicensePlateCountCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatLicensePlateShareCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatOtherCountCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatOtherShareCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatParkingCountCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatParkingShareCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatPedestrianCountCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatPedestrianShareCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatRedLightCountCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatRedLightShareCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatRoadRulesCountCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatRoadRulesShareCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatSeatbeltPhoneCountCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatSeatbeltPhoneShareCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatSpeedingCountCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatSpeedingShareCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficDangerousLegacyCountCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_speeding_dangerous_county_annual"
+  ]
+ },
+ {
+  "key": "statsTrafficDangerousNewCountCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_speeding_dangerous_county_annual"
+  ]
+ },
+ {
+  "key": "statsTrafficDangerousNewPer1000County",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_speeding_dangerous_county_annual"
+  ]
+ },
+ {
+  "key": "statsTrafficSpeedingLegacyCountCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_speeding_dangerous_county_annual"
+  ]
+ },
+ {
+  "key": "statsTrafficSpeedingNewCountCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_speeding_dangerous_county_annual"
+  ]
+ },
+ {
+  "key": "statsTrafficSpeedingNewPer1000County",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_speeding_dangerous_county_annual"
+  ]
+ },
+ {
+  "key": "statsTrafficTotalCountCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_county_annual"
+  ]
+ },
+ {
+  "key": "statsTrafficTotalPer1000County",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_county_annual"
+  ]
+ },
+ {
   "key": "statsUrbanBusOperatorCount",
   "country": "TW",
   "datasets": [
@@ -20291,6 +20501,13 @@
   "country": "TW",
   "datasets": [
    "taxi_stand"
+  ]
+ },
+ {
+  "key": "techEnforcement",
+  "country": "TW",
+  "datasets": [
+   "tw_tech_enforcement"
   ]
  },
  {
@@ -21321,6 +21538,14 @@
   "datasets": []
  },
  {
+  "key": "twAccidentHotspots",
+  "country": "TW",
+  "datasets": [
+   "tw_accident_hotspots_2025",
+   "tw_accident_hotspots_2026"
+  ]
+ },
+ {
   "key": "twCoralBleachingHeatStress",
   "country": "TW",
   "datasets": [
@@ -21339,6 +21564,13 @@
   "country": "TW",
   "datasets": [
    "marine.odb_marine_heatwave_monthly"
+  ]
+ },
+ {
+  "key": "twTaoyuanReportGrid",
+  "country": "TW",
+  "datasets": [
+   "tw_taoyuan_citizen_report_grid"
   ]
  },
  {

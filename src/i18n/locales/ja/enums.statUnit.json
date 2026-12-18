@@ -132,5 +132,7 @@
   "enum.statUnit.元/㎡": "台湾ドル/㎡",
   "enum.statUnit.㎡/人": "㎡／人",
   "enum.statUnit.人/千人": "人／千人",
-  "enum.statUnit.張": "件"
+  "enum.statUnit.張": "件",
+  "enum.statUnit.%": "%",
+  "enum.statUnit.件/千輛": "件／1,000台"
 }

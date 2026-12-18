@@ -1,5 +1,5 @@
 {
-  "count": 24,
+  "count": 27,
   "gisLayers": {
     "a1AccidentRealtime": {
       "layers": [
@@ -113,9 +113,17 @@
     },
     "speedZoneSegment": {
       "layers": [
-        "speed-zone-segment-line"
+        "speed-zone-segment-line",
+        "speed-zone-segment-circle"
       ],
       "type": "speedZoneSegment"
+    },
+    "techEnforcement": {
+      "layers": [
+        "tech-enforcement-circle",
+        "tech-enforcement-glow"
+      ],
+      "type": "techEnforcement"
     },
     "theftTaoyuan": {
       "layers": [
@@ -149,6 +157,25 @@
         "traffic-accidents-taichung-a3-glow"
       ],
       "type": "trafficAccidentsTaichungA3"
+    },
+    "twAccidentHotspots": {
+      "layers": [
+        "tw-accident-hotspots-circle"
+      ],
+      "type": "twAccidentHotspots"
+    },
+    "twAccidentHotspots#2": {
+      "layers": [
+        "tw-accident-hotspots-2026-circle"
+      ],
+      "type": "twAccidentHotspots"
+    },
+    "twTaoyuanReportGrid": {
+      "layers": [
+        "tw-taoyuan-report-grid-fill",
+        "tw-taoyuan-report-grid-outline"
+      ],
+      "type": "twTaoyuanReportGrid"
     },
     "womenChildWarning": {
       "layers": [
@@ -4674,7 +4701,13 @@
       "id": "speedZoneSegment",
       "layers": [
         {
-          "filter": null,
+          "filter": [
+            "==",
+            [
+              "geometry-type"
+            ],
+            "LineString"
+          ],
           "layout": {
             "line-cap": "round",
             "line-join": "round"
@@ -4718,15 +4751,357 @@
           },
           "suffix": "line",
           "type": "line"
+        },
+        {
+          "filter": [
+            "==",
+            [
+              "geometry-type"
+            ],
+            "Point"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": "#e64d44",
+              "circle-opacity": 0.85,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                8,
+                2.5,
+                14,
+                6
+              ],
+              "circle-stroke-color": "#e5e7eb",
+              "circle-stroke-opacity": 0.45,
+              "circle-stroke-width": 1
+            },
+            "light": {
+              "circle-color": "#e64d44",
+              "circle-opacity": 0.85,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                8,
+                2.5,
+                14,
+                6
+              ],
+              "circle-stroke-color": "#ffffff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": 1
+            }
+          },
+          "suffix": "circle",
+          "type": "circle"
         }
       ],
       "pmtiles": null,
       "rebuildOnParamChange": [
         "speedZoneSegmentOpacity",
-        "speedZoneSegmentWidth"
+        "speedZoneSegmentWidth",
+        "speedZoneSegmentScale"
       ],
       "sourceId": "speed-zone-segment",
-      "sourceUrl": "./police_justice/speed_zone_segments/speed_zone_segments_20260626.geojson"
+      "sourceUrl": "./police_justice/tw_section_speed_segments/tw_section_speed_segments_20261218.geojson"
+    },
+    "techEnforcement": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "techEnforcement",
+      "layers": [
+        {
+          "filter": [
+            "has",
+            "equip_primary"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-blur": 0.8,
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "equip_primary"
+                ],
+                "intersection_multi",
+                "#e11d48",
+                "light_rail",
+                "#0ea5e9",
+                "parking",
+                "#f59e0b",
+                "pedestrian",
+                "#22c55e",
+                "vehicle_ban",
+                "#8b5cf6",
+                "section_speed",
+                "#b91c1c",
+                "tunnel",
+                "#0f766e",
+                "unspecified",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.5,
+                5,
+                5.4,
+                12,
+                10.8
+              ]
+            },
+            "light": {
+              "circle-blur": 0.8,
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "equip_primary"
+                ],
+                "intersection_multi",
+                "#e11d48",
+                "light_rail",
+                "#0ea5e9",
+                "parking",
+                "#f59e0b",
+                "pedestrian",
+                "#22c55e",
+                "vehicle_ban",
+                "#8b5cf6",
+                "section_speed",
+                "#b91c1c",
+                "tunnel",
+                "#0f766e",
+                "unspecified",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.5,
+                5,
+                5.4,
+                12,
+                10.8
+              ]
+            }
+          },
+          "suffix": "glow",
+          "type": "circle"
+        },
+        {
+          "filter": [
+            "has",
+            "equip_primary"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "equip_primary"
+                ],
+                "intersection_multi",
+                "#ff7580",
+                "light_rail",
+                "#0ea5e9",
+                "parking",
+                "#f59e0b",
+                "pedestrian",
+                "#22c55e",
+                "vehicle_ban",
+                "#966cff",
+                "section_speed",
+                "#ed544a",
+                "tunnel",
+                "#3b958d",
+                "unspecified",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.8,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.0499999999999998,
+                5,
+                3,
+                12,
+                6
+              ],
+              "circle-stroke-color": "#e5e7eb",
+              "circle-stroke-opacity": 0.45,
+              "circle-stroke-width": 1
+            },
+            "light": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "equip_primary"
+                ],
+                "intersection_multi",
+                "#e11d48",
+                "light_rail",
+                "#0ea5e9",
+                "parking",
+                "#f59e0b",
+                "pedestrian",
+                "#22c55e",
+                "vehicle_ban",
+                "#8b5cf6",
+                "section_speed",
+                "#b91c1c",
+                "tunnel",
+                "#0f766e",
+                "unspecified",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.8,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.0499999999999998,
+                5,
+                3,
+                12,
+                6
+              ],
+              "circle-stroke-color": "#ffffff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": 1
+            }
+          },
+          "suffix": "circle",
+          "type": "circle"
+        },
+        {
+          "filter": [
+            "all",
+            [
+              "has",
+              "equip_primary"
+            ],
+            [
+              "has",
+              "name"
+            ],
+            [
+              "!=",
+              [
+                "get",
+                "name"
+              ],
+              ""
+            ]
+          ],
+          "layout": {
+            "text-allow-overlap": false,
+            "text-field": [
+              "get",
+              "name"
+            ],
+            "text-font": [
+              "DIN Pro Medium",
+              "Arial Unicode MS Regular"
+            ],
+            "text-max-width": 14,
+            "text-optional": true,
+            "text-radial-offset": 0.8,
+            "text-size": [
+              "interpolate",
+              [
+                "linear"
+              ],
+              [
+                "zoom"
+              ],
+              10,
+              10,
+              14,
+              12
+            ],
+            "text-variable-anchor": [
+              "top",
+              "bottom",
+              "left",
+              "right"
+            ]
+          },
+          "minzoom": 14,
+          "paint": {
+            "dark": {
+              "text-color": "#f8fafc",
+              "text-halo-color": "rgba(15,23,42,0.92)",
+              "text-halo-width": 1.25,
+              "text-opacity": 0.8
+            },
+            "light": {
+              "text-color": "#0f172a",
+              "text-halo-color": "rgba(255,255,255,0.94)",
+              "text-halo-width": 1.25,
+              "text-opacity": 0.8
+            }
+          },
+          "suffix": "label",
+          "type": "symbol"
+        }
+      ],
+      "pmtiles": null,
+      "rebuildOnParamChange": [
+        "glow",
+        "circle",
+        "label"
+      ],
+      "sourceId": "tech-enforcement",
+      "sourceUrl": "./police_justice/tw_tech_enforcement/tw_tech_enforcement_20261218.geojson"
     },
     "theftTaoyuan": {
       "dynamicData": null,
@@ -5765,6 +6140,476 @@
       "sourceId": "traffic-accidents-taichung-a3",
       "sourceUrl": "./geo/taichung_a3_accidents_2026_v1.pmtiles"
     },
+    "twAccidentHotspots": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "twAccidentHotspots",
+      "layers": [
+        {
+          "filter": null,
+          "layout": {
+            "dark": {
+              "visibility": "visible"
+            },
+            "light": {
+              "visibility": "visible"
+            }
+          },
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": "#ff4f69",
+              "circle-opacity": 0.75,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                5,
+                [
+                  "*",
+                  1,
+                  [
+                    "interpolate",
+                    [
+                      "linear"
+                    ],
+                    [
+                      "sqrt",
+                      [
+                        "to-number",
+                        [
+                          "get",
+                          "cases"
+                        ],
+                        1
+                      ]
+                    ],
+                    4,
+                    1.5,
+                    9,
+                    3
+                  ]
+                ],
+                12,
+                [
+                  "*",
+                  1,
+                  [
+                    "interpolate",
+                    [
+                      "linear"
+                    ],
+                    [
+                      "sqrt",
+                      [
+                        "to-number",
+                        [
+                          "get",
+                          "cases"
+                        ],
+                        1
+                      ]
+                    ],
+                    4,
+                    4,
+                    9,
+                    10
+                  ]
+                ]
+              ],
+              "circle-stroke-color": "#e5e7eb",
+              "circle-stroke-opacity": 0.45,
+              "circle-stroke-width": 1
+            },
+            "light": {
+              "circle-color": "#f43f5e",
+              "circle-opacity": 0.75,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                5,
+                [
+                  "*",
+                  1,
+                  [
+                    "interpolate",
+                    [
+                      "linear"
+                    ],
+                    [
+                      "sqrt",
+                      [
+                        "to-number",
+                        [
+                          "get",
+                          "cases"
+                        ],
+                        1
+                      ]
+                    ],
+                    4,
+                    1.5,
+                    9,
+                    3
+                  ]
+                ],
+                12,
+                [
+                  "*",
+                  1,
+                  [
+                    "interpolate",
+                    [
+                      "linear"
+                    ],
+                    [
+                      "sqrt",
+                      [
+                        "to-number",
+                        [
+                          "get",
+                          "cases"
+                        ],
+                        1
+                      ]
+                    ],
+                    4,
+                    4,
+                    9,
+                    10
+                  ]
+                ]
+              ],
+              "circle-stroke-color": "#ffffff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": 1
+            }
+          },
+          "suffix": "circle",
+          "type": "circle"
+        }
+      ],
+      "pmtiles": null,
+      "rebuildOnParamChange": [
+        "circle"
+      ],
+      "sourceId": "tw-accident-hotspots",
+      "sourceUrl": "./police_justice/tw_accident_hotspots_2025/accident_hotspots_2025_r40.geojson"
+    },
+    "twAccidentHotspots#2": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "twAccidentHotspots",
+      "layers": [
+        {
+          "filter": null,
+          "layout": {
+            "dark": {
+              "visibility": "none"
+            },
+            "light": {
+              "visibility": "none"
+            }
+          },
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": "#ff4f69",
+              "circle-opacity": 0.75,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                5,
+                [
+                  "*",
+                  1,
+                  [
+                    "interpolate",
+                    [
+                      "linear"
+                    ],
+                    [
+                      "sqrt",
+                      [
+                        "to-number",
+                        [
+                          "get",
+                          "cases"
+                        ],
+                        1
+                      ]
+                    ],
+                    4,
+                    1.5,
+                    9,
+                    3
+                  ]
+                ],
+                12,
+                [
+                  "*",
+                  1,
+                  [
+                    "interpolate",
+                    [
+                      "linear"
+                    ],
+                    [
+                      "sqrt",
+                      [
+                        "to-number",
+                        [
+                          "get",
+                          "cases"
+                        ],
+                        1
+                      ]
+                    ],
+                    4,
+                    4,
+                    9,
+                    10
+                  ]
+                ]
+              ],
+              "circle-stroke-color": "#e5e7eb",
+              "circle-stroke-opacity": 0.45,
+              "circle-stroke-width": 1
+            },
+            "light": {
+              "circle-color": "#f43f5e",
+              "circle-opacity": 0.75,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                5,
+                [
+                  "*",
+                  1,
+                  [
+                    "interpolate",
+                    [
+                      "linear"
+                    ],
+                    [
+                      "sqrt",
+                      [
+                        "to-number",
+                        [
+                          "get",
+                          "cases"
+                        ],
+                        1
+                      ]
+                    ],
+                    4,
+                    1.5,
+                    9,
+                    3
+                  ]
+                ],
+                12,
+                [
+                  "*",
+                  1,
+                  [
+                    "interpolate",
+                    [
+                      "linear"
+                    ],
+                    [
+                      "sqrt",
+                      [
+                        "to-number",
+                        [
+                          "get",
+                          "cases"
+                        ],
+                        1
+                      ]
+                    ],
+                    4,
+                    4,
+                    9,
+                    10
+                  ]
+                ]
+              ],
+              "circle-stroke-color": "#ffffff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": 1
+            }
+          },
+          "suffix": "circle",
+          "type": "circle"
+        }
+      ],
+      "pmtiles": null,
+      "rebuildOnParamChange": [
+        "circle"
+      ],
+      "sourceId": "tw-accident-hotspots-2026",
+      "sourceUrl": "./police_justice/tw_accident_hotspots_2026/accident_hotspots_2026_r40.geojson"
+    },
+    "twTaoyuanReportGrid": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "twTaoyuanReportGrid",
+      "layers": [
+        {
+          "filter": null,
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "fill-color": [
+                "case",
+                [
+                  "==",
+                  [
+                    "typeof",
+                    [
+                      "get",
+                      "reports_2025"
+                    ]
+                  ],
+                  "number"
+                ],
+                [
+                  "step",
+                  [
+                    "get",
+                    "reports_2025"
+                  ],
+                  "#fde68a",
+                  20,
+                  "#fbbf24",
+                  50,
+                  "#f97316",
+                  150,
+                  "#ef4444",
+                  500,
+                  "#be123c"
+                ],
+                "#94a3b8"
+              ],
+              "fill-opacity": [
+                "case",
+                [
+                  "==",
+                  [
+                    "typeof",
+                    [
+                      "get",
+                      "reports_2025"
+                    ]
+                  ],
+                  "number"
+                ],
+                0.8,
+                0.24
+              ]
+            },
+            "light": {
+              "fill-color": [
+                "case",
+                [
+                  "==",
+                  [
+                    "typeof",
+                    [
+                      "get",
+                      "reports_2025"
+                    ]
+                  ],
+                  "number"
+                ],
+                [
+                  "step",
+                  [
+                    "get",
+                    "reports_2025"
+                  ],
+                  "#fde68a",
+                  20,
+                  "#fbbf24",
+                  50,
+                  "#f97316",
+                  150,
+                  "#ef4444",
+                  500,
+                  "#be123c"
+                ],
+                "#94a3b8"
+              ],
+              "fill-opacity": [
+                "case",
+                [
+                  "==",
+                  [
+                    "typeof",
+                    [
+                      "get",
+                      "reports_2025"
+                    ]
+                  ],
+                  "number"
+                ],
+                0.8,
+                0.24
+              ]
+            }
+          },
+          "suffix": "fill",
+          "type": "fill"
+        },
+        {
+          "filter": null,
+          "layout": null,
+          "minzoom": 12,
+          "paint": {
+            "dark": {
+              "line-color": "#e2e8f0",
+              "line-opacity": 0.6400000000000001,
+              "line-width": 0.4
+            },
+            "light": {
+              "line-color": "#475569",
+              "line-opacity": 0.6400000000000001,
+              "line-width": 0.4
+            }
+          },
+          "suffix": "outline",
+          "type": "line"
+        }
+      ],
+      "pmtiles": null,
+      "rebuildOnParamChange": [
+        "fill",
+        "outline"
+      ],
+      "sourceId": "tw-taoyuan-report-grid",
+      "sourceUrl": "./police_justice/tw_taoyuan_citizen_report_grid/taoyuan_citizen_report_grid_250m.geojson"
+    },
     "womenChildWarning": {
       "dynamicData": null,
       "filter": null,
@@ -6618,6 +7463,88 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "techEnforcement": [
+      {
+        "label": "取締項目",
+        "options": [
+          {
+            "label": "闖紅燈",
+            "value": "tag_red_light"
+          },
+          {
+            "label": "超速",
+            "value": "tag_speeding"
+          },
+          {
+            "label": "區間測速",
+            "value": "tag_section_speed"
+          },
+          {
+            "label": "違停",
+            "value": "tag_parking"
+          },
+          {
+            "label": "不停讓行人",
+            "value": "tag_yield_pedestrian"
+          },
+          {
+            "label": "違規轉彎／標誌標線",
+            "value": "tag_turn_marking"
+          },
+          {
+            "label": "禁行車種",
+            "value": "tag_vehicle_ban"
+          },
+          {
+            "label": "其他",
+            "value": "tag_other"
+          },
+          {
+            "label": "來源未載",
+            "value": "tag_unspecified"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "tag_red_light",
+          "tag_speeding",
+          "tag_section_speed",
+          "tag_parking",
+          "tag_yield_pedestrian",
+          "tag_turn_marking",
+          "tag_vehicle_ban",
+          "tag_other",
+          "tag_unspecified"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "theftTaoyuan": [
@@ -6689,6 +7616,11 @@
       }
     ],
     "trafficAccidents2025": [
+      {
+        "label": "只看行人與車輛的事故",
+        "type": "toggle",
+        "value": false
+      },
       {
         "label": "事故類別",
         "options": [
@@ -6785,6 +7717,11 @@
       }
     ],
     "trafficAccidents2026": [
+      {
+        "label": "只看行人與車輛的事故",
+        "type": "toggle",
+        "value": false
+      },
       {
         "label": "事故類別",
         "options": [
@@ -6931,6 +7868,98 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "twAccidentHotspots": [
+      {
+        "label": "年度",
+        "options": [
+          {
+            "label": "2025 全年",
+            "value": "2025"
+          },
+          {
+            "label": "2026 到現有月份",
+            "value": "2026"
+          }
+        ],
+        "type": "select",
+        "value": "2025"
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "twTaoyuanReportGrid": [
+      {
+        "label": "年度",
+        "options": [
+          {
+            "label": "2020",
+            "value": "2020"
+          },
+          {
+            "label": "2021",
+            "value": "2021"
+          },
+          {
+            "label": "2022",
+            "value": "2022"
+          },
+          {
+            "label": "2023",
+            "value": "2023"
+          },
+          {
+            "label": "2024",
+            "value": "2024"
+          },
+          {
+            "label": "2025",
+            "value": "2025"
+          }
+        ],
+        "type": "select",
+        "value": "2025"
+      },
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "全部",
+            "value": "all"
+          },
+          {
+            "label": "停車",
+            "value": "parking"
+          }
+        ],
+        "type": "select",
+        "value": "all"
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
       }
     ],
     "womenChildWarning": [

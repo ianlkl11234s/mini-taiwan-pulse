@@ -9480,12 +9480,12 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
     layers: [
       { suffix: "fill", type: "fill", paint: (_dark, p) => ({
         "fill-color": taoyuanReportColor(p?.twTaoyuanReportGridYearIdx, p?.twTaoyuanReportGridCategoryIdx) as unknown as string,
-        "fill-opacity": ["case", taoyuanReportHasValue(p?.twTaoyuanReportGridYearIdx, p?.twTaoyuanReportGridCategoryIdx), p?.twTaoyuanReportGridOpacity ?? 0.6, (p?.twTaoyuanReportGridOpacity ?? 0.6) * 0.3] as unknown as number,
+        "fill-opacity": ["case", taoyuanReportHasValue(p?.twTaoyuanReportGridYearIdx, p?.twTaoyuanReportGridCategoryIdx), p?.twTaoyuanReportGridOpacity ?? 0.8, (p?.twTaoyuanReportGridOpacity ?? 0.8) * 0.3] as unknown as number,
       }) },
       { suffix: "outline", type: "line", minzoom: 12, paint: (dark, p) => ({
         "line-color": dark ? "#e2e8f0" : "#475569",
         "line-width": 0.4,
-        "line-opacity": Math.min(1, (p?.twTaoyuanReportGridOpacity ?? 0.6) * 0.8),
+        "line-opacity": Math.min(1, (p?.twTaoyuanReportGridOpacity ?? 0.8) * 0.8),
       }) },
     ],
   },
@@ -9510,7 +9510,7 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
     id: "speedZoneSegment",
     sourceUrl: "./police_justice/tw_section_speed_segments/tw_section_speed_segments_20261218.geojson",
     sourceId: "speed-zone-segment",
-    rebuildOnParamChange: ["speedZoneSegmentOpacity", "speedZoneSegmentWidth"],
+    rebuildOnParamChange: ["speedZoneSegmentOpacity", "speedZoneSegmentWidth", "speedZoneSegmentScale"],
     // 2026-12-19：同一檔含線（推算路段）與點（來源只給設備位置）。circle 會在線的每個頂點畫圓，故兩個子圖層都用 geometry-type 限定。
     layers: [{
       suffix: "line", type: "line",
@@ -9528,7 +9528,7 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
       suffix: "circle", type: "circle",
       filter: () => ["==", ["geometry-type"], "Point"],
       paint: (_isDark, p) => {
-        const w = p?.speedZoneSegmentWidth ?? 1;
+        const w = p?.speedZoneSegmentScale ?? 1;
         const op = p?.speedZoneSegmentOpacity ?? 0.85;
         return {
           "circle-color": "#b91c1c",

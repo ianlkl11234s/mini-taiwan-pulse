@@ -5905,7 +5905,7 @@ const STATIC_LAYER_MANIFEST = {
     source: { kind: "geojson", sourceId: "speed-zone-segment", url: "./police_justice/tw_section_speed_segments/tw_section_speed_segments_20261218.geojson" },
     legend: "policeStation",
     popup: "speedZoneSegment",
-    params: { count: 2, kinds: ["slider", "slider"] },
+    params: { count: 3, kinds: ["slider", "slider", "slider"] },
     // 2026-12-19：由新北 25 條擴充為 15 縣市 95 筆（77 條推算線＋18 處設備位置點）；線是依里程牌或道路推算，不是官方線形。
     description: "區間測速：77 條推算路段（線）與 18 處來源只給位置的設備點；15 縣市，新北為重畫版",
     topics: ["治安", "交通執法", "POI"],
@@ -5972,7 +5972,10 @@ const STATIC_LAYER_MANIFEST = {
       note: "只表示事故件數多，沒有車流量，不是風險排名；2026 只到現有月份，不能與 2025 全年直接比；不適合跨縣市比較，新北與高雄可能被低估",
     },
     dataClass: "A",
-    source: { kind: "geojson", sourceId: "tw-accident-hotspots", url: HOTSPOT_URLS[2025] },
+    source: [
+      { kind: "geojson", sourceId: "tw-accident-hotspots", url: HOTSPOT_URLS[2025] },
+      { kind: "geojson", sourceId: "tw-accident-hotspots-2026", url: HOTSPOT_URLS[2026] },
+    ],
     legend: "twAccidentHotspots",
     popup: "twAccidentHotspots",
     params: { count: 3, kinds: ["select", "slider", "slider"] },

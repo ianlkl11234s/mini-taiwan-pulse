@@ -801,11 +801,18 @@ def tr_notes(item: str, measure: str) -> list[str]:
     return notes
 
 
+def tr_label(item: str, item_label: str, measure_label: str) -> str:
+    """圖層標題（圖例標題）：去掉選單用的「2025 類別：」前綴；總件數不重複「舉發」。"""
+    if item == "total":
+        return "舉發總件數（執法量）" if measure_label == "件數" else f"舉發{measure_label}（執法量）"
+    return f"{item_label.replace('2025 類別：', '')}舉發{measure_label}（執法量）"
+
+
 def tr_layer(item: str, measure: str) -> dict:
     item_key, item_label = TR_ITEMS[item]
     measure_key, measure_label, digits = TR_MEASURES[measure]
     return dict(key=f"statsTraffic{item_key}{measure_key}County", from_handoff=True, annual=True, group="trafficCitations", group_label=TR_GROUP,
-                option_label=f"{item_label}・{measure_label}", label=f"{item_label}舉發{measure_label}（執法量）", subgroup=TR_GROUP, tab_group=TR_GROUP,
+                option_label=f"{item_label}・{measure_label}", label=tr_label(item, item_label, measure_label), subgroup=TR_GROUP, tab_group=TR_GROUP,
                 visual="security", theme_dir="police_justice", digits=digits, notes=tr_notes(item, measure), status=TR_STATUS, license=TR_UNSTATED if not item.startswith("cat_") else "政府資料開放授權條款-第1版",
                 disclosure="舉發件數反映執法量與執法重點，不是違規多寡；署所屬機關不歸縣市。", location_semantics="舉發機關所在縣市",
                 source_title="內政部警政署統計查詢網／違規類別統計（data.gov.tw 39362）／主計總處汽機車登記數")

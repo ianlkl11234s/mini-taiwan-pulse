@@ -18,8 +18,8 @@ export const TAOYUAN_REPORT_CLASSES = [
   { min: 5, label: "5–19", color: "#fde68a" },
   { min: 20, label: "20–49", color: "#fbbf24" },
   { min: 50, label: "50–149", color: "#f97316" },
-  { min: 150, label: "150–499", color: "#dc2626" },
-  { min: 500, label: "500+", color: "#7f1d1d" },
+  { min: 150, label: "150–499", color: "#ef4444" },
+  { min: 500, label: "500+", color: "#be123c" },
 ] as const;
 export const TAOYUAN_REPORT_NODATA_COLOR = "#94a3b8";
 export const TAOYUAN_REPORT_URL = "./police_justice/tw_taoyuan_citizen_report_grid/taoyuan_citizen_report_grid_250m.geojson";
@@ -71,7 +71,8 @@ export const HOTSPOT_SOURCE = {
   fetched_at: "2026-12-18",
 } as const;
 export function hotspotYearInFile(idx: number | undefined, year: 2025 | 2026): boolean {
-  return (HOTSPOT_YEARS[idx ?? 0] ?? 2025) === year;
+  // 2025＝索引 0；其餘索引一律當 2026（只有兩個選項）
+  return year === 2025 ? (idx ?? 0) === 0 : (idx ?? 0) >= 1;
 }
 export const hotspotRadius = (scale: number): unknown[] => ["interpolate", ["linear"], ["zoom"],
   5, ["*", scale, ["interpolate", ["linear"], ["sqrt", ["to-number", ["get", "cases"], 1]], 4, 1.5, 9, 3]],

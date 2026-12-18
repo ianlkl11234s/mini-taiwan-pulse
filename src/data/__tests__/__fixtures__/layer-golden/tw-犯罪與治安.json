@@ -1,5 +1,5 @@
 {
-  "count": 36,
+  "count": 66,
   "gisLayers": {},
   "overlays": {},
   "params": {
@@ -1830,6 +1830,4656 @@
         "status": "ready",
         "type": "linkedSelect",
         "value": "statsTelecomFraudPer100kTownship"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTrafficCatDangerousCountCounty": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "舉發總件數・件數",
+            "value": "statsTrafficTotalCountCounty"
+          },
+          {
+            "label": "舉發總件數・每千輛",
+            "value": "statsTrafficTotalPer1000County"
+          },
+          {
+            "label": "超速（新定義，2024 起）・件數",
+            "value": "statsTrafficSpeedingNewCountCounty"
+          },
+          {
+            "label": "超速（新定義，2024 起）・每千輛",
+            "value": "statsTrafficSpeedingNewPer1000County"
+          },
+          {
+            "label": "超速（舊定義，2003–2022）・件數",
+            "value": "statsTrafficSpeedingLegacyCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・件數",
+            "value": "statsTrafficDangerousNewCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・每千輛",
+            "value": "statsTrafficDangerousNewPer1000County"
+          },
+          {
+            "label": "危險駕車（舊定義，2003–2022）・件數",
+            "value": "statsTrafficDangerousLegacyCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・件數",
+            "value": "statsTrafficCatParkingCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・占比（%）",
+            "value": "statsTrafficCatParkingShareCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・件數",
+            "value": "statsTrafficCatSpeedingCountCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・占比（%）",
+            "value": "statsTrafficCatSpeedingShareCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・件數",
+            "value": "statsTrafficCatDangerousCountCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・占比（%）",
+            "value": "statsTrafficCatDangerousShareCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・件數",
+            "value": "statsTrafficCatRedLightCountCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・占比（%）",
+            "value": "statsTrafficCatRedLightShareCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・件數",
+            "value": "statsTrafficCatPedestrianCountCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・占比（%）",
+            "value": "statsTrafficCatPedestrianShareCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・件數",
+            "value": "statsTrafficCatHelmetCountCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・占比（%）",
+            "value": "statsTrafficCatHelmetShareCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・件數",
+            "value": "statsTrafficCatDrunkDrugCountCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・占比（%）",
+            "value": "statsTrafficCatDrunkDrugShareCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・件數",
+            "value": "statsTrafficCatLicensePlateCountCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・占比（%）",
+            "value": "statsTrafficCatLicensePlateShareCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・件數",
+            "value": "statsTrafficCatRoadRulesCountCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・占比（%）",
+            "value": "statsTrafficCatRoadRulesShareCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・件數",
+            "value": "statsTrafficCatSeatbeltPhoneCountCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・占比（%）",
+            "value": "statsTrafficCatSeatbeltPhoneShareCounty"
+          },
+          {
+            "label": "2025 類別：其他・件數",
+            "value": "statsTrafficCatOtherCountCounty"
+          },
+          {
+            "label": "2025 類別：其他・占比（%）",
+            "value": "statsTrafficCatOtherShareCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTrafficCatDangerousCountCounty"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTrafficCatDangerousShareCounty": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "舉發總件數・件數",
+            "value": "statsTrafficTotalCountCounty"
+          },
+          {
+            "label": "舉發總件數・每千輛",
+            "value": "statsTrafficTotalPer1000County"
+          },
+          {
+            "label": "超速（新定義，2024 起）・件數",
+            "value": "statsTrafficSpeedingNewCountCounty"
+          },
+          {
+            "label": "超速（新定義，2024 起）・每千輛",
+            "value": "statsTrafficSpeedingNewPer1000County"
+          },
+          {
+            "label": "超速（舊定義，2003–2022）・件數",
+            "value": "statsTrafficSpeedingLegacyCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・件數",
+            "value": "statsTrafficDangerousNewCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・每千輛",
+            "value": "statsTrafficDangerousNewPer1000County"
+          },
+          {
+            "label": "危險駕車（舊定義，2003–2022）・件數",
+            "value": "statsTrafficDangerousLegacyCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・件數",
+            "value": "statsTrafficCatParkingCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・占比（%）",
+            "value": "statsTrafficCatParkingShareCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・件數",
+            "value": "statsTrafficCatSpeedingCountCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・占比（%）",
+            "value": "statsTrafficCatSpeedingShareCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・件數",
+            "value": "statsTrafficCatDangerousCountCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・占比（%）",
+            "value": "statsTrafficCatDangerousShareCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・件數",
+            "value": "statsTrafficCatRedLightCountCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・占比（%）",
+            "value": "statsTrafficCatRedLightShareCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・件數",
+            "value": "statsTrafficCatPedestrianCountCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・占比（%）",
+            "value": "statsTrafficCatPedestrianShareCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・件數",
+            "value": "statsTrafficCatHelmetCountCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・占比（%）",
+            "value": "statsTrafficCatHelmetShareCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・件數",
+            "value": "statsTrafficCatDrunkDrugCountCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・占比（%）",
+            "value": "statsTrafficCatDrunkDrugShareCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・件數",
+            "value": "statsTrafficCatLicensePlateCountCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・占比（%）",
+            "value": "statsTrafficCatLicensePlateShareCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・件數",
+            "value": "statsTrafficCatRoadRulesCountCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・占比（%）",
+            "value": "statsTrafficCatRoadRulesShareCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・件數",
+            "value": "statsTrafficCatSeatbeltPhoneCountCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・占比（%）",
+            "value": "statsTrafficCatSeatbeltPhoneShareCounty"
+          },
+          {
+            "label": "2025 類別：其他・件數",
+            "value": "statsTrafficCatOtherCountCounty"
+          },
+          {
+            "label": "2025 類別：其他・占比（%）",
+            "value": "statsTrafficCatOtherShareCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTrafficCatDangerousShareCounty"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTrafficCatDrunkDrugCountCounty": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "舉發總件數・件數",
+            "value": "statsTrafficTotalCountCounty"
+          },
+          {
+            "label": "舉發總件數・每千輛",
+            "value": "statsTrafficTotalPer1000County"
+          },
+          {
+            "label": "超速（新定義，2024 起）・件數",
+            "value": "statsTrafficSpeedingNewCountCounty"
+          },
+          {
+            "label": "超速（新定義，2024 起）・每千輛",
+            "value": "statsTrafficSpeedingNewPer1000County"
+          },
+          {
+            "label": "超速（舊定義，2003–2022）・件數",
+            "value": "statsTrafficSpeedingLegacyCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・件數",
+            "value": "statsTrafficDangerousNewCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・每千輛",
+            "value": "statsTrafficDangerousNewPer1000County"
+          },
+          {
+            "label": "危險駕車（舊定義，2003–2022）・件數",
+            "value": "statsTrafficDangerousLegacyCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・件數",
+            "value": "statsTrafficCatParkingCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・占比（%）",
+            "value": "statsTrafficCatParkingShareCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・件數",
+            "value": "statsTrafficCatSpeedingCountCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・占比（%）",
+            "value": "statsTrafficCatSpeedingShareCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・件數",
+            "value": "statsTrafficCatDangerousCountCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・占比（%）",
+            "value": "statsTrafficCatDangerousShareCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・件數",
+            "value": "statsTrafficCatRedLightCountCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・占比（%）",
+            "value": "statsTrafficCatRedLightShareCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・件數",
+            "value": "statsTrafficCatPedestrianCountCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・占比（%）",
+            "value": "statsTrafficCatPedestrianShareCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・件數",
+            "value": "statsTrafficCatHelmetCountCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・占比（%）",
+            "value": "statsTrafficCatHelmetShareCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・件數",
+            "value": "statsTrafficCatDrunkDrugCountCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・占比（%）",
+            "value": "statsTrafficCatDrunkDrugShareCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・件數",
+            "value": "statsTrafficCatLicensePlateCountCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・占比（%）",
+            "value": "statsTrafficCatLicensePlateShareCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・件數",
+            "value": "statsTrafficCatRoadRulesCountCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・占比（%）",
+            "value": "statsTrafficCatRoadRulesShareCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・件數",
+            "value": "statsTrafficCatSeatbeltPhoneCountCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・占比（%）",
+            "value": "statsTrafficCatSeatbeltPhoneShareCounty"
+          },
+          {
+            "label": "2025 類別：其他・件數",
+            "value": "statsTrafficCatOtherCountCounty"
+          },
+          {
+            "label": "2025 類別：其他・占比（%）",
+            "value": "statsTrafficCatOtherShareCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTrafficCatDrunkDrugCountCounty"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTrafficCatDrunkDrugShareCounty": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "舉發總件數・件數",
+            "value": "statsTrafficTotalCountCounty"
+          },
+          {
+            "label": "舉發總件數・每千輛",
+            "value": "statsTrafficTotalPer1000County"
+          },
+          {
+            "label": "超速（新定義，2024 起）・件數",
+            "value": "statsTrafficSpeedingNewCountCounty"
+          },
+          {
+            "label": "超速（新定義，2024 起）・每千輛",
+            "value": "statsTrafficSpeedingNewPer1000County"
+          },
+          {
+            "label": "超速（舊定義，2003–2022）・件數",
+            "value": "statsTrafficSpeedingLegacyCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・件數",
+            "value": "statsTrafficDangerousNewCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・每千輛",
+            "value": "statsTrafficDangerousNewPer1000County"
+          },
+          {
+            "label": "危險駕車（舊定義，2003–2022）・件數",
+            "value": "statsTrafficDangerousLegacyCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・件數",
+            "value": "statsTrafficCatParkingCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・占比（%）",
+            "value": "statsTrafficCatParkingShareCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・件數",
+            "value": "statsTrafficCatSpeedingCountCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・占比（%）",
+            "value": "statsTrafficCatSpeedingShareCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・件數",
+            "value": "statsTrafficCatDangerousCountCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・占比（%）",
+            "value": "statsTrafficCatDangerousShareCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・件數",
+            "value": "statsTrafficCatRedLightCountCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・占比（%）",
+            "value": "statsTrafficCatRedLightShareCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・件數",
+            "value": "statsTrafficCatPedestrianCountCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・占比（%）",
+            "value": "statsTrafficCatPedestrianShareCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・件數",
+            "value": "statsTrafficCatHelmetCountCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・占比（%）",
+            "value": "statsTrafficCatHelmetShareCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・件數",
+            "value": "statsTrafficCatDrunkDrugCountCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・占比（%）",
+            "value": "statsTrafficCatDrunkDrugShareCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・件數",
+            "value": "statsTrafficCatLicensePlateCountCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・占比（%）",
+            "value": "statsTrafficCatLicensePlateShareCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・件數",
+            "value": "statsTrafficCatRoadRulesCountCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・占比（%）",
+            "value": "statsTrafficCatRoadRulesShareCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・件數",
+            "value": "statsTrafficCatSeatbeltPhoneCountCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・占比（%）",
+            "value": "statsTrafficCatSeatbeltPhoneShareCounty"
+          },
+          {
+            "label": "2025 類別：其他・件數",
+            "value": "statsTrafficCatOtherCountCounty"
+          },
+          {
+            "label": "2025 類別：其他・占比（%）",
+            "value": "statsTrafficCatOtherShareCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTrafficCatDrunkDrugShareCounty"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTrafficCatHelmetCountCounty": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "舉發總件數・件數",
+            "value": "statsTrafficTotalCountCounty"
+          },
+          {
+            "label": "舉發總件數・每千輛",
+            "value": "statsTrafficTotalPer1000County"
+          },
+          {
+            "label": "超速（新定義，2024 起）・件數",
+            "value": "statsTrafficSpeedingNewCountCounty"
+          },
+          {
+            "label": "超速（新定義，2024 起）・每千輛",
+            "value": "statsTrafficSpeedingNewPer1000County"
+          },
+          {
+            "label": "超速（舊定義，2003–2022）・件數",
+            "value": "statsTrafficSpeedingLegacyCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・件數",
+            "value": "statsTrafficDangerousNewCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・每千輛",
+            "value": "statsTrafficDangerousNewPer1000County"
+          },
+          {
+            "label": "危險駕車（舊定義，2003–2022）・件數",
+            "value": "statsTrafficDangerousLegacyCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・件數",
+            "value": "statsTrafficCatParkingCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・占比（%）",
+            "value": "statsTrafficCatParkingShareCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・件數",
+            "value": "statsTrafficCatSpeedingCountCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・占比（%）",
+            "value": "statsTrafficCatSpeedingShareCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・件數",
+            "value": "statsTrafficCatDangerousCountCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・占比（%）",
+            "value": "statsTrafficCatDangerousShareCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・件數",
+            "value": "statsTrafficCatRedLightCountCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・占比（%）",
+            "value": "statsTrafficCatRedLightShareCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・件數",
+            "value": "statsTrafficCatPedestrianCountCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・占比（%）",
+            "value": "statsTrafficCatPedestrianShareCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・件數",
+            "value": "statsTrafficCatHelmetCountCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・占比（%）",
+            "value": "statsTrafficCatHelmetShareCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・件數",
+            "value": "statsTrafficCatDrunkDrugCountCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・占比（%）",
+            "value": "statsTrafficCatDrunkDrugShareCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・件數",
+            "value": "statsTrafficCatLicensePlateCountCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・占比（%）",
+            "value": "statsTrafficCatLicensePlateShareCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・件數",
+            "value": "statsTrafficCatRoadRulesCountCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・占比（%）",
+            "value": "statsTrafficCatRoadRulesShareCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・件數",
+            "value": "statsTrafficCatSeatbeltPhoneCountCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・占比（%）",
+            "value": "statsTrafficCatSeatbeltPhoneShareCounty"
+          },
+          {
+            "label": "2025 類別：其他・件數",
+            "value": "statsTrafficCatOtherCountCounty"
+          },
+          {
+            "label": "2025 類別：其他・占比（%）",
+            "value": "statsTrafficCatOtherShareCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTrafficCatHelmetCountCounty"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTrafficCatHelmetShareCounty": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "舉發總件數・件數",
+            "value": "statsTrafficTotalCountCounty"
+          },
+          {
+            "label": "舉發總件數・每千輛",
+            "value": "statsTrafficTotalPer1000County"
+          },
+          {
+            "label": "超速（新定義，2024 起）・件數",
+            "value": "statsTrafficSpeedingNewCountCounty"
+          },
+          {
+            "label": "超速（新定義，2024 起）・每千輛",
+            "value": "statsTrafficSpeedingNewPer1000County"
+          },
+          {
+            "label": "超速（舊定義，2003–2022）・件數",
+            "value": "statsTrafficSpeedingLegacyCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・件數",
+            "value": "statsTrafficDangerousNewCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・每千輛",
+            "value": "statsTrafficDangerousNewPer1000County"
+          },
+          {
+            "label": "危險駕車（舊定義，2003–2022）・件數",
+            "value": "statsTrafficDangerousLegacyCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・件數",
+            "value": "statsTrafficCatParkingCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・占比（%）",
+            "value": "statsTrafficCatParkingShareCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・件數",
+            "value": "statsTrafficCatSpeedingCountCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・占比（%）",
+            "value": "statsTrafficCatSpeedingShareCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・件數",
+            "value": "statsTrafficCatDangerousCountCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・占比（%）",
+            "value": "statsTrafficCatDangerousShareCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・件數",
+            "value": "statsTrafficCatRedLightCountCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・占比（%）",
+            "value": "statsTrafficCatRedLightShareCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・件數",
+            "value": "statsTrafficCatPedestrianCountCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・占比（%）",
+            "value": "statsTrafficCatPedestrianShareCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・件數",
+            "value": "statsTrafficCatHelmetCountCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・占比（%）",
+            "value": "statsTrafficCatHelmetShareCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・件數",
+            "value": "statsTrafficCatDrunkDrugCountCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・占比（%）",
+            "value": "statsTrafficCatDrunkDrugShareCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・件數",
+            "value": "statsTrafficCatLicensePlateCountCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・占比（%）",
+            "value": "statsTrafficCatLicensePlateShareCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・件數",
+            "value": "statsTrafficCatRoadRulesCountCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・占比（%）",
+            "value": "statsTrafficCatRoadRulesShareCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・件數",
+            "value": "statsTrafficCatSeatbeltPhoneCountCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・占比（%）",
+            "value": "statsTrafficCatSeatbeltPhoneShareCounty"
+          },
+          {
+            "label": "2025 類別：其他・件數",
+            "value": "statsTrafficCatOtherCountCounty"
+          },
+          {
+            "label": "2025 類別：其他・占比（%）",
+            "value": "statsTrafficCatOtherShareCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTrafficCatHelmetShareCounty"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTrafficCatLicensePlateCountCounty": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "舉發總件數・件數",
+            "value": "statsTrafficTotalCountCounty"
+          },
+          {
+            "label": "舉發總件數・每千輛",
+            "value": "statsTrafficTotalPer1000County"
+          },
+          {
+            "label": "超速（新定義，2024 起）・件數",
+            "value": "statsTrafficSpeedingNewCountCounty"
+          },
+          {
+            "label": "超速（新定義，2024 起）・每千輛",
+            "value": "statsTrafficSpeedingNewPer1000County"
+          },
+          {
+            "label": "超速（舊定義，2003–2022）・件數",
+            "value": "statsTrafficSpeedingLegacyCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・件數",
+            "value": "statsTrafficDangerousNewCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・每千輛",
+            "value": "statsTrafficDangerousNewPer1000County"
+          },
+          {
+            "label": "危險駕車（舊定義，2003–2022）・件數",
+            "value": "statsTrafficDangerousLegacyCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・件數",
+            "value": "statsTrafficCatParkingCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・占比（%）",
+            "value": "statsTrafficCatParkingShareCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・件數",
+            "value": "statsTrafficCatSpeedingCountCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・占比（%）",
+            "value": "statsTrafficCatSpeedingShareCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・件數",
+            "value": "statsTrafficCatDangerousCountCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・占比（%）",
+            "value": "statsTrafficCatDangerousShareCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・件數",
+            "value": "statsTrafficCatRedLightCountCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・占比（%）",
+            "value": "statsTrafficCatRedLightShareCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・件數",
+            "value": "statsTrafficCatPedestrianCountCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・占比（%）",
+            "value": "statsTrafficCatPedestrianShareCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・件數",
+            "value": "statsTrafficCatHelmetCountCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・占比（%）",
+            "value": "statsTrafficCatHelmetShareCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・件數",
+            "value": "statsTrafficCatDrunkDrugCountCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・占比（%）",
+            "value": "statsTrafficCatDrunkDrugShareCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・件數",
+            "value": "statsTrafficCatLicensePlateCountCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・占比（%）",
+            "value": "statsTrafficCatLicensePlateShareCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・件數",
+            "value": "statsTrafficCatRoadRulesCountCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・占比（%）",
+            "value": "statsTrafficCatRoadRulesShareCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・件數",
+            "value": "statsTrafficCatSeatbeltPhoneCountCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・占比（%）",
+            "value": "statsTrafficCatSeatbeltPhoneShareCounty"
+          },
+          {
+            "label": "2025 類別：其他・件數",
+            "value": "statsTrafficCatOtherCountCounty"
+          },
+          {
+            "label": "2025 類別：其他・占比（%）",
+            "value": "statsTrafficCatOtherShareCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTrafficCatLicensePlateCountCounty"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTrafficCatLicensePlateShareCounty": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "舉發總件數・件數",
+            "value": "statsTrafficTotalCountCounty"
+          },
+          {
+            "label": "舉發總件數・每千輛",
+            "value": "statsTrafficTotalPer1000County"
+          },
+          {
+            "label": "超速（新定義，2024 起）・件數",
+            "value": "statsTrafficSpeedingNewCountCounty"
+          },
+          {
+            "label": "超速（新定義，2024 起）・每千輛",
+            "value": "statsTrafficSpeedingNewPer1000County"
+          },
+          {
+            "label": "超速（舊定義，2003–2022）・件數",
+            "value": "statsTrafficSpeedingLegacyCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・件數",
+            "value": "statsTrafficDangerousNewCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・每千輛",
+            "value": "statsTrafficDangerousNewPer1000County"
+          },
+          {
+            "label": "危險駕車（舊定義，2003–2022）・件數",
+            "value": "statsTrafficDangerousLegacyCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・件數",
+            "value": "statsTrafficCatParkingCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・占比（%）",
+            "value": "statsTrafficCatParkingShareCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・件數",
+            "value": "statsTrafficCatSpeedingCountCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・占比（%）",
+            "value": "statsTrafficCatSpeedingShareCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・件數",
+            "value": "statsTrafficCatDangerousCountCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・占比（%）",
+            "value": "statsTrafficCatDangerousShareCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・件數",
+            "value": "statsTrafficCatRedLightCountCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・占比（%）",
+            "value": "statsTrafficCatRedLightShareCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・件數",
+            "value": "statsTrafficCatPedestrianCountCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・占比（%）",
+            "value": "statsTrafficCatPedestrianShareCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・件數",
+            "value": "statsTrafficCatHelmetCountCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・占比（%）",
+            "value": "statsTrafficCatHelmetShareCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・件數",
+            "value": "statsTrafficCatDrunkDrugCountCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・占比（%）",
+            "value": "statsTrafficCatDrunkDrugShareCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・件數",
+            "value": "statsTrafficCatLicensePlateCountCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・占比（%）",
+            "value": "statsTrafficCatLicensePlateShareCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・件數",
+            "value": "statsTrafficCatRoadRulesCountCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・占比（%）",
+            "value": "statsTrafficCatRoadRulesShareCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・件數",
+            "value": "statsTrafficCatSeatbeltPhoneCountCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・占比（%）",
+            "value": "statsTrafficCatSeatbeltPhoneShareCounty"
+          },
+          {
+            "label": "2025 類別：其他・件數",
+            "value": "statsTrafficCatOtherCountCounty"
+          },
+          {
+            "label": "2025 類別：其他・占比（%）",
+            "value": "statsTrafficCatOtherShareCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTrafficCatLicensePlateShareCounty"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTrafficCatOtherCountCounty": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "舉發總件數・件數",
+            "value": "statsTrafficTotalCountCounty"
+          },
+          {
+            "label": "舉發總件數・每千輛",
+            "value": "statsTrafficTotalPer1000County"
+          },
+          {
+            "label": "超速（新定義，2024 起）・件數",
+            "value": "statsTrafficSpeedingNewCountCounty"
+          },
+          {
+            "label": "超速（新定義，2024 起）・每千輛",
+            "value": "statsTrafficSpeedingNewPer1000County"
+          },
+          {
+            "label": "超速（舊定義，2003–2022）・件數",
+            "value": "statsTrafficSpeedingLegacyCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・件數",
+            "value": "statsTrafficDangerousNewCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・每千輛",
+            "value": "statsTrafficDangerousNewPer1000County"
+          },
+          {
+            "label": "危險駕車（舊定義，2003–2022）・件數",
+            "value": "statsTrafficDangerousLegacyCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・件數",
+            "value": "statsTrafficCatParkingCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・占比（%）",
+            "value": "statsTrafficCatParkingShareCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・件數",
+            "value": "statsTrafficCatSpeedingCountCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・占比（%）",
+            "value": "statsTrafficCatSpeedingShareCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・件數",
+            "value": "statsTrafficCatDangerousCountCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・占比（%）",
+            "value": "statsTrafficCatDangerousShareCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・件數",
+            "value": "statsTrafficCatRedLightCountCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・占比（%）",
+            "value": "statsTrafficCatRedLightShareCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・件數",
+            "value": "statsTrafficCatPedestrianCountCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・占比（%）",
+            "value": "statsTrafficCatPedestrianShareCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・件數",
+            "value": "statsTrafficCatHelmetCountCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・占比（%）",
+            "value": "statsTrafficCatHelmetShareCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・件數",
+            "value": "statsTrafficCatDrunkDrugCountCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・占比（%）",
+            "value": "statsTrafficCatDrunkDrugShareCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・件數",
+            "value": "statsTrafficCatLicensePlateCountCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・占比（%）",
+            "value": "statsTrafficCatLicensePlateShareCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・件數",
+            "value": "statsTrafficCatRoadRulesCountCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・占比（%）",
+            "value": "statsTrafficCatRoadRulesShareCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・件數",
+            "value": "statsTrafficCatSeatbeltPhoneCountCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・占比（%）",
+            "value": "statsTrafficCatSeatbeltPhoneShareCounty"
+          },
+          {
+            "label": "2025 類別：其他・件數",
+            "value": "statsTrafficCatOtherCountCounty"
+          },
+          {
+            "label": "2025 類別：其他・占比（%）",
+            "value": "statsTrafficCatOtherShareCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTrafficCatOtherCountCounty"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTrafficCatOtherShareCounty": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "舉發總件數・件數",
+            "value": "statsTrafficTotalCountCounty"
+          },
+          {
+            "label": "舉發總件數・每千輛",
+            "value": "statsTrafficTotalPer1000County"
+          },
+          {
+            "label": "超速（新定義，2024 起）・件數",
+            "value": "statsTrafficSpeedingNewCountCounty"
+          },
+          {
+            "label": "超速（新定義，2024 起）・每千輛",
+            "value": "statsTrafficSpeedingNewPer1000County"
+          },
+          {
+            "label": "超速（舊定義，2003–2022）・件數",
+            "value": "statsTrafficSpeedingLegacyCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・件數",
+            "value": "statsTrafficDangerousNewCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・每千輛",
+            "value": "statsTrafficDangerousNewPer1000County"
+          },
+          {
+            "label": "危險駕車（舊定義，2003–2022）・件數",
+            "value": "statsTrafficDangerousLegacyCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・件數",
+            "value": "statsTrafficCatParkingCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・占比（%）",
+            "value": "statsTrafficCatParkingShareCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・件數",
+            "value": "statsTrafficCatSpeedingCountCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・占比（%）",
+            "value": "statsTrafficCatSpeedingShareCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・件數",
+            "value": "statsTrafficCatDangerousCountCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・占比（%）",
+            "value": "statsTrafficCatDangerousShareCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・件數",
+            "value": "statsTrafficCatRedLightCountCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・占比（%）",
+            "value": "statsTrafficCatRedLightShareCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・件數",
+            "value": "statsTrafficCatPedestrianCountCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・占比（%）",
+            "value": "statsTrafficCatPedestrianShareCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・件數",
+            "value": "statsTrafficCatHelmetCountCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・占比（%）",
+            "value": "statsTrafficCatHelmetShareCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・件數",
+            "value": "statsTrafficCatDrunkDrugCountCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・占比（%）",
+            "value": "statsTrafficCatDrunkDrugShareCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・件數",
+            "value": "statsTrafficCatLicensePlateCountCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・占比（%）",
+            "value": "statsTrafficCatLicensePlateShareCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・件數",
+            "value": "statsTrafficCatRoadRulesCountCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・占比（%）",
+            "value": "statsTrafficCatRoadRulesShareCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・件數",
+            "value": "statsTrafficCatSeatbeltPhoneCountCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・占比（%）",
+            "value": "statsTrafficCatSeatbeltPhoneShareCounty"
+          },
+          {
+            "label": "2025 類別：其他・件數",
+            "value": "statsTrafficCatOtherCountCounty"
+          },
+          {
+            "label": "2025 類別：其他・占比（%）",
+            "value": "statsTrafficCatOtherShareCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTrafficCatOtherShareCounty"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTrafficCatParkingCountCounty": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "舉發總件數・件數",
+            "value": "statsTrafficTotalCountCounty"
+          },
+          {
+            "label": "舉發總件數・每千輛",
+            "value": "statsTrafficTotalPer1000County"
+          },
+          {
+            "label": "超速（新定義，2024 起）・件數",
+            "value": "statsTrafficSpeedingNewCountCounty"
+          },
+          {
+            "label": "超速（新定義，2024 起）・每千輛",
+            "value": "statsTrafficSpeedingNewPer1000County"
+          },
+          {
+            "label": "超速（舊定義，2003–2022）・件數",
+            "value": "statsTrafficSpeedingLegacyCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・件數",
+            "value": "statsTrafficDangerousNewCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・每千輛",
+            "value": "statsTrafficDangerousNewPer1000County"
+          },
+          {
+            "label": "危險駕車（舊定義，2003–2022）・件數",
+            "value": "statsTrafficDangerousLegacyCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・件數",
+            "value": "statsTrafficCatParkingCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・占比（%）",
+            "value": "statsTrafficCatParkingShareCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・件數",
+            "value": "statsTrafficCatSpeedingCountCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・占比（%）",
+            "value": "statsTrafficCatSpeedingShareCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・件數",
+            "value": "statsTrafficCatDangerousCountCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・占比（%）",
+            "value": "statsTrafficCatDangerousShareCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・件數",
+            "value": "statsTrafficCatRedLightCountCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・占比（%）",
+            "value": "statsTrafficCatRedLightShareCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・件數",
+            "value": "statsTrafficCatPedestrianCountCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・占比（%）",
+            "value": "statsTrafficCatPedestrianShareCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・件數",
+            "value": "statsTrafficCatHelmetCountCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・占比（%）",
+            "value": "statsTrafficCatHelmetShareCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・件數",
+            "value": "statsTrafficCatDrunkDrugCountCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・占比（%）",
+            "value": "statsTrafficCatDrunkDrugShareCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・件數",
+            "value": "statsTrafficCatLicensePlateCountCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・占比（%）",
+            "value": "statsTrafficCatLicensePlateShareCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・件數",
+            "value": "statsTrafficCatRoadRulesCountCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・占比（%）",
+            "value": "statsTrafficCatRoadRulesShareCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・件數",
+            "value": "statsTrafficCatSeatbeltPhoneCountCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・占比（%）",
+            "value": "statsTrafficCatSeatbeltPhoneShareCounty"
+          },
+          {
+            "label": "2025 類別：其他・件數",
+            "value": "statsTrafficCatOtherCountCounty"
+          },
+          {
+            "label": "2025 類別：其他・占比（%）",
+            "value": "statsTrafficCatOtherShareCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTrafficCatParkingCountCounty"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTrafficCatParkingShareCounty": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "舉發總件數・件數",
+            "value": "statsTrafficTotalCountCounty"
+          },
+          {
+            "label": "舉發總件數・每千輛",
+            "value": "statsTrafficTotalPer1000County"
+          },
+          {
+            "label": "超速（新定義，2024 起）・件數",
+            "value": "statsTrafficSpeedingNewCountCounty"
+          },
+          {
+            "label": "超速（新定義，2024 起）・每千輛",
+            "value": "statsTrafficSpeedingNewPer1000County"
+          },
+          {
+            "label": "超速（舊定義，2003–2022）・件數",
+            "value": "statsTrafficSpeedingLegacyCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・件數",
+            "value": "statsTrafficDangerousNewCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・每千輛",
+            "value": "statsTrafficDangerousNewPer1000County"
+          },
+          {
+            "label": "危險駕車（舊定義，2003–2022）・件數",
+            "value": "statsTrafficDangerousLegacyCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・件數",
+            "value": "statsTrafficCatParkingCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・占比（%）",
+            "value": "statsTrafficCatParkingShareCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・件數",
+            "value": "statsTrafficCatSpeedingCountCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・占比（%）",
+            "value": "statsTrafficCatSpeedingShareCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・件數",
+            "value": "statsTrafficCatDangerousCountCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・占比（%）",
+            "value": "statsTrafficCatDangerousShareCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・件數",
+            "value": "statsTrafficCatRedLightCountCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・占比（%）",
+            "value": "statsTrafficCatRedLightShareCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・件數",
+            "value": "statsTrafficCatPedestrianCountCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・占比（%）",
+            "value": "statsTrafficCatPedestrianShareCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・件數",
+            "value": "statsTrafficCatHelmetCountCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・占比（%）",
+            "value": "statsTrafficCatHelmetShareCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・件數",
+            "value": "statsTrafficCatDrunkDrugCountCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・占比（%）",
+            "value": "statsTrafficCatDrunkDrugShareCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・件數",
+            "value": "statsTrafficCatLicensePlateCountCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・占比（%）",
+            "value": "statsTrafficCatLicensePlateShareCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・件數",
+            "value": "statsTrafficCatRoadRulesCountCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・占比（%）",
+            "value": "statsTrafficCatRoadRulesShareCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・件數",
+            "value": "statsTrafficCatSeatbeltPhoneCountCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・占比（%）",
+            "value": "statsTrafficCatSeatbeltPhoneShareCounty"
+          },
+          {
+            "label": "2025 類別：其他・件數",
+            "value": "statsTrafficCatOtherCountCounty"
+          },
+          {
+            "label": "2025 類別：其他・占比（%）",
+            "value": "statsTrafficCatOtherShareCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTrafficCatParkingShareCounty"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTrafficCatPedestrianCountCounty": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "舉發總件數・件數",
+            "value": "statsTrafficTotalCountCounty"
+          },
+          {
+            "label": "舉發總件數・每千輛",
+            "value": "statsTrafficTotalPer1000County"
+          },
+          {
+            "label": "超速（新定義，2024 起）・件數",
+            "value": "statsTrafficSpeedingNewCountCounty"
+          },
+          {
+            "label": "超速（新定義，2024 起）・每千輛",
+            "value": "statsTrafficSpeedingNewPer1000County"
+          },
+          {
+            "label": "超速（舊定義，2003–2022）・件數",
+            "value": "statsTrafficSpeedingLegacyCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・件數",
+            "value": "statsTrafficDangerousNewCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・每千輛",
+            "value": "statsTrafficDangerousNewPer1000County"
+          },
+          {
+            "label": "危險駕車（舊定義，2003–2022）・件數",
+            "value": "statsTrafficDangerousLegacyCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・件數",
+            "value": "statsTrafficCatParkingCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・占比（%）",
+            "value": "statsTrafficCatParkingShareCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・件數",
+            "value": "statsTrafficCatSpeedingCountCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・占比（%）",
+            "value": "statsTrafficCatSpeedingShareCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・件數",
+            "value": "statsTrafficCatDangerousCountCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・占比（%）",
+            "value": "statsTrafficCatDangerousShareCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・件數",
+            "value": "statsTrafficCatRedLightCountCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・占比（%）",
+            "value": "statsTrafficCatRedLightShareCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・件數",
+            "value": "statsTrafficCatPedestrianCountCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・占比（%）",
+            "value": "statsTrafficCatPedestrianShareCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・件數",
+            "value": "statsTrafficCatHelmetCountCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・占比（%）",
+            "value": "statsTrafficCatHelmetShareCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・件數",
+            "value": "statsTrafficCatDrunkDrugCountCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・占比（%）",
+            "value": "statsTrafficCatDrunkDrugShareCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・件數",
+            "value": "statsTrafficCatLicensePlateCountCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・占比（%）",
+            "value": "statsTrafficCatLicensePlateShareCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・件數",
+            "value": "statsTrafficCatRoadRulesCountCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・占比（%）",
+            "value": "statsTrafficCatRoadRulesShareCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・件數",
+            "value": "statsTrafficCatSeatbeltPhoneCountCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・占比（%）",
+            "value": "statsTrafficCatSeatbeltPhoneShareCounty"
+          },
+          {
+            "label": "2025 類別：其他・件數",
+            "value": "statsTrafficCatOtherCountCounty"
+          },
+          {
+            "label": "2025 類別：其他・占比（%）",
+            "value": "statsTrafficCatOtherShareCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTrafficCatPedestrianCountCounty"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTrafficCatPedestrianShareCounty": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "舉發總件數・件數",
+            "value": "statsTrafficTotalCountCounty"
+          },
+          {
+            "label": "舉發總件數・每千輛",
+            "value": "statsTrafficTotalPer1000County"
+          },
+          {
+            "label": "超速（新定義，2024 起）・件數",
+            "value": "statsTrafficSpeedingNewCountCounty"
+          },
+          {
+            "label": "超速（新定義，2024 起）・每千輛",
+            "value": "statsTrafficSpeedingNewPer1000County"
+          },
+          {
+            "label": "超速（舊定義，2003–2022）・件數",
+            "value": "statsTrafficSpeedingLegacyCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・件數",
+            "value": "statsTrafficDangerousNewCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・每千輛",
+            "value": "statsTrafficDangerousNewPer1000County"
+          },
+          {
+            "label": "危險駕車（舊定義，2003–2022）・件數",
+            "value": "statsTrafficDangerousLegacyCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・件數",
+            "value": "statsTrafficCatParkingCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・占比（%）",
+            "value": "statsTrafficCatParkingShareCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・件數",
+            "value": "statsTrafficCatSpeedingCountCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・占比（%）",
+            "value": "statsTrafficCatSpeedingShareCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・件數",
+            "value": "statsTrafficCatDangerousCountCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・占比（%）",
+            "value": "statsTrafficCatDangerousShareCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・件數",
+            "value": "statsTrafficCatRedLightCountCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・占比（%）",
+            "value": "statsTrafficCatRedLightShareCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・件數",
+            "value": "statsTrafficCatPedestrianCountCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・占比（%）",
+            "value": "statsTrafficCatPedestrianShareCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・件數",
+            "value": "statsTrafficCatHelmetCountCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・占比（%）",
+            "value": "statsTrafficCatHelmetShareCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・件數",
+            "value": "statsTrafficCatDrunkDrugCountCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・占比（%）",
+            "value": "statsTrafficCatDrunkDrugShareCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・件數",
+            "value": "statsTrafficCatLicensePlateCountCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・占比（%）",
+            "value": "statsTrafficCatLicensePlateShareCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・件數",
+            "value": "statsTrafficCatRoadRulesCountCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・占比（%）",
+            "value": "statsTrafficCatRoadRulesShareCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・件數",
+            "value": "statsTrafficCatSeatbeltPhoneCountCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・占比（%）",
+            "value": "statsTrafficCatSeatbeltPhoneShareCounty"
+          },
+          {
+            "label": "2025 類別：其他・件數",
+            "value": "statsTrafficCatOtherCountCounty"
+          },
+          {
+            "label": "2025 類別：其他・占比（%）",
+            "value": "statsTrafficCatOtherShareCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTrafficCatPedestrianShareCounty"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTrafficCatRedLightCountCounty": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "舉發總件數・件數",
+            "value": "statsTrafficTotalCountCounty"
+          },
+          {
+            "label": "舉發總件數・每千輛",
+            "value": "statsTrafficTotalPer1000County"
+          },
+          {
+            "label": "超速（新定義，2024 起）・件數",
+            "value": "statsTrafficSpeedingNewCountCounty"
+          },
+          {
+            "label": "超速（新定義，2024 起）・每千輛",
+            "value": "statsTrafficSpeedingNewPer1000County"
+          },
+          {
+            "label": "超速（舊定義，2003–2022）・件數",
+            "value": "statsTrafficSpeedingLegacyCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・件數",
+            "value": "statsTrafficDangerousNewCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・每千輛",
+            "value": "statsTrafficDangerousNewPer1000County"
+          },
+          {
+            "label": "危險駕車（舊定義，2003–2022）・件數",
+            "value": "statsTrafficDangerousLegacyCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・件數",
+            "value": "statsTrafficCatParkingCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・占比（%）",
+            "value": "statsTrafficCatParkingShareCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・件數",
+            "value": "statsTrafficCatSpeedingCountCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・占比（%）",
+            "value": "statsTrafficCatSpeedingShareCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・件數",
+            "value": "statsTrafficCatDangerousCountCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・占比（%）",
+            "value": "statsTrafficCatDangerousShareCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・件數",
+            "value": "statsTrafficCatRedLightCountCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・占比（%）",
+            "value": "statsTrafficCatRedLightShareCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・件數",
+            "value": "statsTrafficCatPedestrianCountCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・占比（%）",
+            "value": "statsTrafficCatPedestrianShareCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・件數",
+            "value": "statsTrafficCatHelmetCountCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・占比（%）",
+            "value": "statsTrafficCatHelmetShareCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・件數",
+            "value": "statsTrafficCatDrunkDrugCountCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・占比（%）",
+            "value": "statsTrafficCatDrunkDrugShareCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・件數",
+            "value": "statsTrafficCatLicensePlateCountCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・占比（%）",
+            "value": "statsTrafficCatLicensePlateShareCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・件數",
+            "value": "statsTrafficCatRoadRulesCountCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・占比（%）",
+            "value": "statsTrafficCatRoadRulesShareCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・件數",
+            "value": "statsTrafficCatSeatbeltPhoneCountCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・占比（%）",
+            "value": "statsTrafficCatSeatbeltPhoneShareCounty"
+          },
+          {
+            "label": "2025 類別：其他・件數",
+            "value": "statsTrafficCatOtherCountCounty"
+          },
+          {
+            "label": "2025 類別：其他・占比（%）",
+            "value": "statsTrafficCatOtherShareCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTrafficCatRedLightCountCounty"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTrafficCatRedLightShareCounty": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "舉發總件數・件數",
+            "value": "statsTrafficTotalCountCounty"
+          },
+          {
+            "label": "舉發總件數・每千輛",
+            "value": "statsTrafficTotalPer1000County"
+          },
+          {
+            "label": "超速（新定義，2024 起）・件數",
+            "value": "statsTrafficSpeedingNewCountCounty"
+          },
+          {
+            "label": "超速（新定義，2024 起）・每千輛",
+            "value": "statsTrafficSpeedingNewPer1000County"
+          },
+          {
+            "label": "超速（舊定義，2003–2022）・件數",
+            "value": "statsTrafficSpeedingLegacyCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・件數",
+            "value": "statsTrafficDangerousNewCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・每千輛",
+            "value": "statsTrafficDangerousNewPer1000County"
+          },
+          {
+            "label": "危險駕車（舊定義，2003–2022）・件數",
+            "value": "statsTrafficDangerousLegacyCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・件數",
+            "value": "statsTrafficCatParkingCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・占比（%）",
+            "value": "statsTrafficCatParkingShareCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・件數",
+            "value": "statsTrafficCatSpeedingCountCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・占比（%）",
+            "value": "statsTrafficCatSpeedingShareCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・件數",
+            "value": "statsTrafficCatDangerousCountCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・占比（%）",
+            "value": "statsTrafficCatDangerousShareCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・件數",
+            "value": "statsTrafficCatRedLightCountCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・占比（%）",
+            "value": "statsTrafficCatRedLightShareCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・件數",
+            "value": "statsTrafficCatPedestrianCountCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・占比（%）",
+            "value": "statsTrafficCatPedestrianShareCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・件數",
+            "value": "statsTrafficCatHelmetCountCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・占比（%）",
+            "value": "statsTrafficCatHelmetShareCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・件數",
+            "value": "statsTrafficCatDrunkDrugCountCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・占比（%）",
+            "value": "statsTrafficCatDrunkDrugShareCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・件數",
+            "value": "statsTrafficCatLicensePlateCountCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・占比（%）",
+            "value": "statsTrafficCatLicensePlateShareCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・件數",
+            "value": "statsTrafficCatRoadRulesCountCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・占比（%）",
+            "value": "statsTrafficCatRoadRulesShareCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・件數",
+            "value": "statsTrafficCatSeatbeltPhoneCountCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・占比（%）",
+            "value": "statsTrafficCatSeatbeltPhoneShareCounty"
+          },
+          {
+            "label": "2025 類別：其他・件數",
+            "value": "statsTrafficCatOtherCountCounty"
+          },
+          {
+            "label": "2025 類別：其他・占比（%）",
+            "value": "statsTrafficCatOtherShareCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTrafficCatRedLightShareCounty"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTrafficCatRoadRulesCountCounty": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "舉發總件數・件數",
+            "value": "statsTrafficTotalCountCounty"
+          },
+          {
+            "label": "舉發總件數・每千輛",
+            "value": "statsTrafficTotalPer1000County"
+          },
+          {
+            "label": "超速（新定義，2024 起）・件數",
+            "value": "statsTrafficSpeedingNewCountCounty"
+          },
+          {
+            "label": "超速（新定義，2024 起）・每千輛",
+            "value": "statsTrafficSpeedingNewPer1000County"
+          },
+          {
+            "label": "超速（舊定義，2003–2022）・件數",
+            "value": "statsTrafficSpeedingLegacyCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・件數",
+            "value": "statsTrafficDangerousNewCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・每千輛",
+            "value": "statsTrafficDangerousNewPer1000County"
+          },
+          {
+            "label": "危險駕車（舊定義，2003–2022）・件數",
+            "value": "statsTrafficDangerousLegacyCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・件數",
+            "value": "statsTrafficCatParkingCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・占比（%）",
+            "value": "statsTrafficCatParkingShareCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・件數",
+            "value": "statsTrafficCatSpeedingCountCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・占比（%）",
+            "value": "statsTrafficCatSpeedingShareCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・件數",
+            "value": "statsTrafficCatDangerousCountCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・占比（%）",
+            "value": "statsTrafficCatDangerousShareCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・件數",
+            "value": "statsTrafficCatRedLightCountCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・占比（%）",
+            "value": "statsTrafficCatRedLightShareCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・件數",
+            "value": "statsTrafficCatPedestrianCountCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・占比（%）",
+            "value": "statsTrafficCatPedestrianShareCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・件數",
+            "value": "statsTrafficCatHelmetCountCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・占比（%）",
+            "value": "statsTrafficCatHelmetShareCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・件數",
+            "value": "statsTrafficCatDrunkDrugCountCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・占比（%）",
+            "value": "statsTrafficCatDrunkDrugShareCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・件數",
+            "value": "statsTrafficCatLicensePlateCountCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・占比（%）",
+            "value": "statsTrafficCatLicensePlateShareCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・件數",
+            "value": "statsTrafficCatRoadRulesCountCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・占比（%）",
+            "value": "statsTrafficCatRoadRulesShareCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・件數",
+            "value": "statsTrafficCatSeatbeltPhoneCountCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・占比（%）",
+            "value": "statsTrafficCatSeatbeltPhoneShareCounty"
+          },
+          {
+            "label": "2025 類別：其他・件數",
+            "value": "statsTrafficCatOtherCountCounty"
+          },
+          {
+            "label": "2025 類別：其他・占比（%）",
+            "value": "statsTrafficCatOtherShareCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTrafficCatRoadRulesCountCounty"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTrafficCatRoadRulesShareCounty": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "舉發總件數・件數",
+            "value": "statsTrafficTotalCountCounty"
+          },
+          {
+            "label": "舉發總件數・每千輛",
+            "value": "statsTrafficTotalPer1000County"
+          },
+          {
+            "label": "超速（新定義，2024 起）・件數",
+            "value": "statsTrafficSpeedingNewCountCounty"
+          },
+          {
+            "label": "超速（新定義，2024 起）・每千輛",
+            "value": "statsTrafficSpeedingNewPer1000County"
+          },
+          {
+            "label": "超速（舊定義，2003–2022）・件數",
+            "value": "statsTrafficSpeedingLegacyCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・件數",
+            "value": "statsTrafficDangerousNewCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・每千輛",
+            "value": "statsTrafficDangerousNewPer1000County"
+          },
+          {
+            "label": "危險駕車（舊定義，2003–2022）・件數",
+            "value": "statsTrafficDangerousLegacyCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・件數",
+            "value": "statsTrafficCatParkingCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・占比（%）",
+            "value": "statsTrafficCatParkingShareCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・件數",
+            "value": "statsTrafficCatSpeedingCountCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・占比（%）",
+            "value": "statsTrafficCatSpeedingShareCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・件數",
+            "value": "statsTrafficCatDangerousCountCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・占比（%）",
+            "value": "statsTrafficCatDangerousShareCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・件數",
+            "value": "statsTrafficCatRedLightCountCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・占比（%）",
+            "value": "statsTrafficCatRedLightShareCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・件數",
+            "value": "statsTrafficCatPedestrianCountCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・占比（%）",
+            "value": "statsTrafficCatPedestrianShareCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・件數",
+            "value": "statsTrafficCatHelmetCountCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・占比（%）",
+            "value": "statsTrafficCatHelmetShareCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・件數",
+            "value": "statsTrafficCatDrunkDrugCountCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・占比（%）",
+            "value": "statsTrafficCatDrunkDrugShareCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・件數",
+            "value": "statsTrafficCatLicensePlateCountCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・占比（%）",
+            "value": "statsTrafficCatLicensePlateShareCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・件數",
+            "value": "statsTrafficCatRoadRulesCountCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・占比（%）",
+            "value": "statsTrafficCatRoadRulesShareCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・件數",
+            "value": "statsTrafficCatSeatbeltPhoneCountCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・占比（%）",
+            "value": "statsTrafficCatSeatbeltPhoneShareCounty"
+          },
+          {
+            "label": "2025 類別：其他・件數",
+            "value": "statsTrafficCatOtherCountCounty"
+          },
+          {
+            "label": "2025 類別：其他・占比（%）",
+            "value": "statsTrafficCatOtherShareCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTrafficCatRoadRulesShareCounty"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTrafficCatSeatbeltPhoneCountCounty": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "舉發總件數・件數",
+            "value": "statsTrafficTotalCountCounty"
+          },
+          {
+            "label": "舉發總件數・每千輛",
+            "value": "statsTrafficTotalPer1000County"
+          },
+          {
+            "label": "超速（新定義，2024 起）・件數",
+            "value": "statsTrafficSpeedingNewCountCounty"
+          },
+          {
+            "label": "超速（新定義，2024 起）・每千輛",
+            "value": "statsTrafficSpeedingNewPer1000County"
+          },
+          {
+            "label": "超速（舊定義，2003–2022）・件數",
+            "value": "statsTrafficSpeedingLegacyCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・件數",
+            "value": "statsTrafficDangerousNewCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・每千輛",
+            "value": "statsTrafficDangerousNewPer1000County"
+          },
+          {
+            "label": "危險駕車（舊定義，2003–2022）・件數",
+            "value": "statsTrafficDangerousLegacyCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・件數",
+            "value": "statsTrafficCatParkingCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・占比（%）",
+            "value": "statsTrafficCatParkingShareCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・件數",
+            "value": "statsTrafficCatSpeedingCountCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・占比（%）",
+            "value": "statsTrafficCatSpeedingShareCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・件數",
+            "value": "statsTrafficCatDangerousCountCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・占比（%）",
+            "value": "statsTrafficCatDangerousShareCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・件數",
+            "value": "statsTrafficCatRedLightCountCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・占比（%）",
+            "value": "statsTrafficCatRedLightShareCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・件數",
+            "value": "statsTrafficCatPedestrianCountCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・占比（%）",
+            "value": "statsTrafficCatPedestrianShareCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・件數",
+            "value": "statsTrafficCatHelmetCountCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・占比（%）",
+            "value": "statsTrafficCatHelmetShareCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・件數",
+            "value": "statsTrafficCatDrunkDrugCountCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・占比（%）",
+            "value": "statsTrafficCatDrunkDrugShareCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・件數",
+            "value": "statsTrafficCatLicensePlateCountCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・占比（%）",
+            "value": "statsTrafficCatLicensePlateShareCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・件數",
+            "value": "statsTrafficCatRoadRulesCountCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・占比（%）",
+            "value": "statsTrafficCatRoadRulesShareCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・件數",
+            "value": "statsTrafficCatSeatbeltPhoneCountCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・占比（%）",
+            "value": "statsTrafficCatSeatbeltPhoneShareCounty"
+          },
+          {
+            "label": "2025 類別：其他・件數",
+            "value": "statsTrafficCatOtherCountCounty"
+          },
+          {
+            "label": "2025 類別：其他・占比（%）",
+            "value": "statsTrafficCatOtherShareCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTrafficCatSeatbeltPhoneCountCounty"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTrafficCatSeatbeltPhoneShareCounty": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "舉發總件數・件數",
+            "value": "statsTrafficTotalCountCounty"
+          },
+          {
+            "label": "舉發總件數・每千輛",
+            "value": "statsTrafficTotalPer1000County"
+          },
+          {
+            "label": "超速（新定義，2024 起）・件數",
+            "value": "statsTrafficSpeedingNewCountCounty"
+          },
+          {
+            "label": "超速（新定義，2024 起）・每千輛",
+            "value": "statsTrafficSpeedingNewPer1000County"
+          },
+          {
+            "label": "超速（舊定義，2003–2022）・件數",
+            "value": "statsTrafficSpeedingLegacyCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・件數",
+            "value": "statsTrafficDangerousNewCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・每千輛",
+            "value": "statsTrafficDangerousNewPer1000County"
+          },
+          {
+            "label": "危險駕車（舊定義，2003–2022）・件數",
+            "value": "statsTrafficDangerousLegacyCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・件數",
+            "value": "statsTrafficCatParkingCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・占比（%）",
+            "value": "statsTrafficCatParkingShareCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・件數",
+            "value": "statsTrafficCatSpeedingCountCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・占比（%）",
+            "value": "statsTrafficCatSpeedingShareCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・件數",
+            "value": "statsTrafficCatDangerousCountCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・占比（%）",
+            "value": "statsTrafficCatDangerousShareCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・件數",
+            "value": "statsTrafficCatRedLightCountCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・占比（%）",
+            "value": "statsTrafficCatRedLightShareCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・件數",
+            "value": "statsTrafficCatPedestrianCountCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・占比（%）",
+            "value": "statsTrafficCatPedestrianShareCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・件數",
+            "value": "statsTrafficCatHelmetCountCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・占比（%）",
+            "value": "statsTrafficCatHelmetShareCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・件數",
+            "value": "statsTrafficCatDrunkDrugCountCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・占比（%）",
+            "value": "statsTrafficCatDrunkDrugShareCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・件數",
+            "value": "statsTrafficCatLicensePlateCountCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・占比（%）",
+            "value": "statsTrafficCatLicensePlateShareCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・件數",
+            "value": "statsTrafficCatRoadRulesCountCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・占比（%）",
+            "value": "statsTrafficCatRoadRulesShareCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・件數",
+            "value": "statsTrafficCatSeatbeltPhoneCountCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・占比（%）",
+            "value": "statsTrafficCatSeatbeltPhoneShareCounty"
+          },
+          {
+            "label": "2025 類別：其他・件數",
+            "value": "statsTrafficCatOtherCountCounty"
+          },
+          {
+            "label": "2025 類別：其他・占比（%）",
+            "value": "statsTrafficCatOtherShareCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTrafficCatSeatbeltPhoneShareCounty"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTrafficCatSpeedingCountCounty": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "舉發總件數・件數",
+            "value": "statsTrafficTotalCountCounty"
+          },
+          {
+            "label": "舉發總件數・每千輛",
+            "value": "statsTrafficTotalPer1000County"
+          },
+          {
+            "label": "超速（新定義，2024 起）・件數",
+            "value": "statsTrafficSpeedingNewCountCounty"
+          },
+          {
+            "label": "超速（新定義，2024 起）・每千輛",
+            "value": "statsTrafficSpeedingNewPer1000County"
+          },
+          {
+            "label": "超速（舊定義，2003–2022）・件數",
+            "value": "statsTrafficSpeedingLegacyCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・件數",
+            "value": "statsTrafficDangerousNewCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・每千輛",
+            "value": "statsTrafficDangerousNewPer1000County"
+          },
+          {
+            "label": "危險駕車（舊定義，2003–2022）・件數",
+            "value": "statsTrafficDangerousLegacyCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・件數",
+            "value": "statsTrafficCatParkingCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・占比（%）",
+            "value": "statsTrafficCatParkingShareCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・件數",
+            "value": "statsTrafficCatSpeedingCountCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・占比（%）",
+            "value": "statsTrafficCatSpeedingShareCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・件數",
+            "value": "statsTrafficCatDangerousCountCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・占比（%）",
+            "value": "statsTrafficCatDangerousShareCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・件數",
+            "value": "statsTrafficCatRedLightCountCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・占比（%）",
+            "value": "statsTrafficCatRedLightShareCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・件數",
+            "value": "statsTrafficCatPedestrianCountCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・占比（%）",
+            "value": "statsTrafficCatPedestrianShareCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・件數",
+            "value": "statsTrafficCatHelmetCountCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・占比（%）",
+            "value": "statsTrafficCatHelmetShareCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・件數",
+            "value": "statsTrafficCatDrunkDrugCountCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・占比（%）",
+            "value": "statsTrafficCatDrunkDrugShareCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・件數",
+            "value": "statsTrafficCatLicensePlateCountCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・占比（%）",
+            "value": "statsTrafficCatLicensePlateShareCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・件數",
+            "value": "statsTrafficCatRoadRulesCountCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・占比（%）",
+            "value": "statsTrafficCatRoadRulesShareCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・件數",
+            "value": "statsTrafficCatSeatbeltPhoneCountCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・占比（%）",
+            "value": "statsTrafficCatSeatbeltPhoneShareCounty"
+          },
+          {
+            "label": "2025 類別：其他・件數",
+            "value": "statsTrafficCatOtherCountCounty"
+          },
+          {
+            "label": "2025 類別：其他・占比（%）",
+            "value": "statsTrafficCatOtherShareCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTrafficCatSpeedingCountCounty"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTrafficCatSpeedingShareCounty": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "舉發總件數・件數",
+            "value": "statsTrafficTotalCountCounty"
+          },
+          {
+            "label": "舉發總件數・每千輛",
+            "value": "statsTrafficTotalPer1000County"
+          },
+          {
+            "label": "超速（新定義，2024 起）・件數",
+            "value": "statsTrafficSpeedingNewCountCounty"
+          },
+          {
+            "label": "超速（新定義，2024 起）・每千輛",
+            "value": "statsTrafficSpeedingNewPer1000County"
+          },
+          {
+            "label": "超速（舊定義，2003–2022）・件數",
+            "value": "statsTrafficSpeedingLegacyCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・件數",
+            "value": "statsTrafficDangerousNewCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・每千輛",
+            "value": "statsTrafficDangerousNewPer1000County"
+          },
+          {
+            "label": "危險駕車（舊定義，2003–2022）・件數",
+            "value": "statsTrafficDangerousLegacyCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・件數",
+            "value": "statsTrafficCatParkingCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・占比（%）",
+            "value": "statsTrafficCatParkingShareCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・件數",
+            "value": "statsTrafficCatSpeedingCountCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・占比（%）",
+            "value": "statsTrafficCatSpeedingShareCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・件數",
+            "value": "statsTrafficCatDangerousCountCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・占比（%）",
+            "value": "statsTrafficCatDangerousShareCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・件數",
+            "value": "statsTrafficCatRedLightCountCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・占比（%）",
+            "value": "statsTrafficCatRedLightShareCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・件數",
+            "value": "statsTrafficCatPedestrianCountCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・占比（%）",
+            "value": "statsTrafficCatPedestrianShareCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・件數",
+            "value": "statsTrafficCatHelmetCountCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・占比（%）",
+            "value": "statsTrafficCatHelmetShareCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・件數",
+            "value": "statsTrafficCatDrunkDrugCountCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・占比（%）",
+            "value": "statsTrafficCatDrunkDrugShareCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・件數",
+            "value": "statsTrafficCatLicensePlateCountCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・占比（%）",
+            "value": "statsTrafficCatLicensePlateShareCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・件數",
+            "value": "statsTrafficCatRoadRulesCountCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・占比（%）",
+            "value": "statsTrafficCatRoadRulesShareCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・件數",
+            "value": "statsTrafficCatSeatbeltPhoneCountCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・占比（%）",
+            "value": "statsTrafficCatSeatbeltPhoneShareCounty"
+          },
+          {
+            "label": "2025 類別：其他・件數",
+            "value": "statsTrafficCatOtherCountCounty"
+          },
+          {
+            "label": "2025 類別：其他・占比（%）",
+            "value": "statsTrafficCatOtherShareCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTrafficCatSpeedingShareCounty"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTrafficDangerousLegacyCountCounty": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "舉發總件數・件數",
+            "value": "statsTrafficTotalCountCounty"
+          },
+          {
+            "label": "舉發總件數・每千輛",
+            "value": "statsTrafficTotalPer1000County"
+          },
+          {
+            "label": "超速（新定義，2024 起）・件數",
+            "value": "statsTrafficSpeedingNewCountCounty"
+          },
+          {
+            "label": "超速（新定義，2024 起）・每千輛",
+            "value": "statsTrafficSpeedingNewPer1000County"
+          },
+          {
+            "label": "超速（舊定義，2003–2022）・件數",
+            "value": "statsTrafficSpeedingLegacyCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・件數",
+            "value": "statsTrafficDangerousNewCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・每千輛",
+            "value": "statsTrafficDangerousNewPer1000County"
+          },
+          {
+            "label": "危險駕車（舊定義，2003–2022）・件數",
+            "value": "statsTrafficDangerousLegacyCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・件數",
+            "value": "statsTrafficCatParkingCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・占比（%）",
+            "value": "statsTrafficCatParkingShareCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・件數",
+            "value": "statsTrafficCatSpeedingCountCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・占比（%）",
+            "value": "statsTrafficCatSpeedingShareCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・件數",
+            "value": "statsTrafficCatDangerousCountCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・占比（%）",
+            "value": "statsTrafficCatDangerousShareCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・件數",
+            "value": "statsTrafficCatRedLightCountCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・占比（%）",
+            "value": "statsTrafficCatRedLightShareCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・件數",
+            "value": "statsTrafficCatPedestrianCountCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・占比（%）",
+            "value": "statsTrafficCatPedestrianShareCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・件數",
+            "value": "statsTrafficCatHelmetCountCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・占比（%）",
+            "value": "statsTrafficCatHelmetShareCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・件數",
+            "value": "statsTrafficCatDrunkDrugCountCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・占比（%）",
+            "value": "statsTrafficCatDrunkDrugShareCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・件數",
+            "value": "statsTrafficCatLicensePlateCountCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・占比（%）",
+            "value": "statsTrafficCatLicensePlateShareCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・件數",
+            "value": "statsTrafficCatRoadRulesCountCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・占比（%）",
+            "value": "statsTrafficCatRoadRulesShareCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・件數",
+            "value": "statsTrafficCatSeatbeltPhoneCountCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・占比（%）",
+            "value": "statsTrafficCatSeatbeltPhoneShareCounty"
+          },
+          {
+            "label": "2025 類別：其他・件數",
+            "value": "statsTrafficCatOtherCountCounty"
+          },
+          {
+            "label": "2025 類別：其他・占比（%）",
+            "value": "statsTrafficCatOtherShareCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTrafficDangerousLegacyCountCounty"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTrafficDangerousNewCountCounty": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "舉發總件數・件數",
+            "value": "statsTrafficTotalCountCounty"
+          },
+          {
+            "label": "舉發總件數・每千輛",
+            "value": "statsTrafficTotalPer1000County"
+          },
+          {
+            "label": "超速（新定義，2024 起）・件數",
+            "value": "statsTrafficSpeedingNewCountCounty"
+          },
+          {
+            "label": "超速（新定義，2024 起）・每千輛",
+            "value": "statsTrafficSpeedingNewPer1000County"
+          },
+          {
+            "label": "超速（舊定義，2003–2022）・件數",
+            "value": "statsTrafficSpeedingLegacyCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・件數",
+            "value": "statsTrafficDangerousNewCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・每千輛",
+            "value": "statsTrafficDangerousNewPer1000County"
+          },
+          {
+            "label": "危險駕車（舊定義，2003–2022）・件數",
+            "value": "statsTrafficDangerousLegacyCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・件數",
+            "value": "statsTrafficCatParkingCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・占比（%）",
+            "value": "statsTrafficCatParkingShareCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・件數",
+            "value": "statsTrafficCatSpeedingCountCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・占比（%）",
+            "value": "statsTrafficCatSpeedingShareCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・件數",
+            "value": "statsTrafficCatDangerousCountCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・占比（%）",
+            "value": "statsTrafficCatDangerousShareCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・件數",
+            "value": "statsTrafficCatRedLightCountCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・占比（%）",
+            "value": "statsTrafficCatRedLightShareCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・件數",
+            "value": "statsTrafficCatPedestrianCountCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・占比（%）",
+            "value": "statsTrafficCatPedestrianShareCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・件數",
+            "value": "statsTrafficCatHelmetCountCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・占比（%）",
+            "value": "statsTrafficCatHelmetShareCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・件數",
+            "value": "statsTrafficCatDrunkDrugCountCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・占比（%）",
+            "value": "statsTrafficCatDrunkDrugShareCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・件數",
+            "value": "statsTrafficCatLicensePlateCountCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・占比（%）",
+            "value": "statsTrafficCatLicensePlateShareCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・件數",
+            "value": "statsTrafficCatRoadRulesCountCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・占比（%）",
+            "value": "statsTrafficCatRoadRulesShareCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・件數",
+            "value": "statsTrafficCatSeatbeltPhoneCountCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・占比（%）",
+            "value": "statsTrafficCatSeatbeltPhoneShareCounty"
+          },
+          {
+            "label": "2025 類別：其他・件數",
+            "value": "statsTrafficCatOtherCountCounty"
+          },
+          {
+            "label": "2025 類別：其他・占比（%）",
+            "value": "statsTrafficCatOtherShareCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTrafficDangerousNewCountCounty"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTrafficDangerousNewPer1000County": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "舉發總件數・件數",
+            "value": "statsTrafficTotalCountCounty"
+          },
+          {
+            "label": "舉發總件數・每千輛",
+            "value": "statsTrafficTotalPer1000County"
+          },
+          {
+            "label": "超速（新定義，2024 起）・件數",
+            "value": "statsTrafficSpeedingNewCountCounty"
+          },
+          {
+            "label": "超速（新定義，2024 起）・每千輛",
+            "value": "statsTrafficSpeedingNewPer1000County"
+          },
+          {
+            "label": "超速（舊定義，2003–2022）・件數",
+            "value": "statsTrafficSpeedingLegacyCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・件數",
+            "value": "statsTrafficDangerousNewCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・每千輛",
+            "value": "statsTrafficDangerousNewPer1000County"
+          },
+          {
+            "label": "危險駕車（舊定義，2003–2022）・件數",
+            "value": "statsTrafficDangerousLegacyCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・件數",
+            "value": "statsTrafficCatParkingCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・占比（%）",
+            "value": "statsTrafficCatParkingShareCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・件數",
+            "value": "statsTrafficCatSpeedingCountCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・占比（%）",
+            "value": "statsTrafficCatSpeedingShareCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・件數",
+            "value": "statsTrafficCatDangerousCountCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・占比（%）",
+            "value": "statsTrafficCatDangerousShareCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・件數",
+            "value": "statsTrafficCatRedLightCountCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・占比（%）",
+            "value": "statsTrafficCatRedLightShareCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・件數",
+            "value": "statsTrafficCatPedestrianCountCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・占比（%）",
+            "value": "statsTrafficCatPedestrianShareCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・件數",
+            "value": "statsTrafficCatHelmetCountCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・占比（%）",
+            "value": "statsTrafficCatHelmetShareCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・件數",
+            "value": "statsTrafficCatDrunkDrugCountCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・占比（%）",
+            "value": "statsTrafficCatDrunkDrugShareCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・件數",
+            "value": "statsTrafficCatLicensePlateCountCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・占比（%）",
+            "value": "statsTrafficCatLicensePlateShareCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・件數",
+            "value": "statsTrafficCatRoadRulesCountCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・占比（%）",
+            "value": "statsTrafficCatRoadRulesShareCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・件數",
+            "value": "statsTrafficCatSeatbeltPhoneCountCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・占比（%）",
+            "value": "statsTrafficCatSeatbeltPhoneShareCounty"
+          },
+          {
+            "label": "2025 類別：其他・件數",
+            "value": "statsTrafficCatOtherCountCounty"
+          },
+          {
+            "label": "2025 類別：其他・占比（%）",
+            "value": "statsTrafficCatOtherShareCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTrafficDangerousNewPer1000County"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTrafficSpeedingLegacyCountCounty": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "舉發總件數・件數",
+            "value": "statsTrafficTotalCountCounty"
+          },
+          {
+            "label": "舉發總件數・每千輛",
+            "value": "statsTrafficTotalPer1000County"
+          },
+          {
+            "label": "超速（新定義，2024 起）・件數",
+            "value": "statsTrafficSpeedingNewCountCounty"
+          },
+          {
+            "label": "超速（新定義，2024 起）・每千輛",
+            "value": "statsTrafficSpeedingNewPer1000County"
+          },
+          {
+            "label": "超速（舊定義，2003–2022）・件數",
+            "value": "statsTrafficSpeedingLegacyCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・件數",
+            "value": "statsTrafficDangerousNewCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・每千輛",
+            "value": "statsTrafficDangerousNewPer1000County"
+          },
+          {
+            "label": "危險駕車（舊定義，2003–2022）・件數",
+            "value": "statsTrafficDangerousLegacyCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・件數",
+            "value": "statsTrafficCatParkingCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・占比（%）",
+            "value": "statsTrafficCatParkingShareCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・件數",
+            "value": "statsTrafficCatSpeedingCountCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・占比（%）",
+            "value": "statsTrafficCatSpeedingShareCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・件數",
+            "value": "statsTrafficCatDangerousCountCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・占比（%）",
+            "value": "statsTrafficCatDangerousShareCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・件數",
+            "value": "statsTrafficCatRedLightCountCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・占比（%）",
+            "value": "statsTrafficCatRedLightShareCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・件數",
+            "value": "statsTrafficCatPedestrianCountCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・占比（%）",
+            "value": "statsTrafficCatPedestrianShareCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・件數",
+            "value": "statsTrafficCatHelmetCountCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・占比（%）",
+            "value": "statsTrafficCatHelmetShareCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・件數",
+            "value": "statsTrafficCatDrunkDrugCountCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・占比（%）",
+            "value": "statsTrafficCatDrunkDrugShareCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・件數",
+            "value": "statsTrafficCatLicensePlateCountCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・占比（%）",
+            "value": "statsTrafficCatLicensePlateShareCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・件數",
+            "value": "statsTrafficCatRoadRulesCountCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・占比（%）",
+            "value": "statsTrafficCatRoadRulesShareCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・件數",
+            "value": "statsTrafficCatSeatbeltPhoneCountCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・占比（%）",
+            "value": "statsTrafficCatSeatbeltPhoneShareCounty"
+          },
+          {
+            "label": "2025 類別：其他・件數",
+            "value": "statsTrafficCatOtherCountCounty"
+          },
+          {
+            "label": "2025 類別：其他・占比（%）",
+            "value": "statsTrafficCatOtherShareCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTrafficSpeedingLegacyCountCounty"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTrafficSpeedingNewCountCounty": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "舉發總件數・件數",
+            "value": "statsTrafficTotalCountCounty"
+          },
+          {
+            "label": "舉發總件數・每千輛",
+            "value": "statsTrafficTotalPer1000County"
+          },
+          {
+            "label": "超速（新定義，2024 起）・件數",
+            "value": "statsTrafficSpeedingNewCountCounty"
+          },
+          {
+            "label": "超速（新定義，2024 起）・每千輛",
+            "value": "statsTrafficSpeedingNewPer1000County"
+          },
+          {
+            "label": "超速（舊定義，2003–2022）・件數",
+            "value": "statsTrafficSpeedingLegacyCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・件數",
+            "value": "statsTrafficDangerousNewCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・每千輛",
+            "value": "statsTrafficDangerousNewPer1000County"
+          },
+          {
+            "label": "危險駕車（舊定義，2003–2022）・件數",
+            "value": "statsTrafficDangerousLegacyCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・件數",
+            "value": "statsTrafficCatParkingCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・占比（%）",
+            "value": "statsTrafficCatParkingShareCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・件數",
+            "value": "statsTrafficCatSpeedingCountCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・占比（%）",
+            "value": "statsTrafficCatSpeedingShareCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・件數",
+            "value": "statsTrafficCatDangerousCountCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・占比（%）",
+            "value": "statsTrafficCatDangerousShareCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・件數",
+            "value": "statsTrafficCatRedLightCountCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・占比（%）",
+            "value": "statsTrafficCatRedLightShareCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・件數",
+            "value": "statsTrafficCatPedestrianCountCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・占比（%）",
+            "value": "statsTrafficCatPedestrianShareCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・件數",
+            "value": "statsTrafficCatHelmetCountCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・占比（%）",
+            "value": "statsTrafficCatHelmetShareCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・件數",
+            "value": "statsTrafficCatDrunkDrugCountCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・占比（%）",
+            "value": "statsTrafficCatDrunkDrugShareCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・件數",
+            "value": "statsTrafficCatLicensePlateCountCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・占比（%）",
+            "value": "statsTrafficCatLicensePlateShareCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・件數",
+            "value": "statsTrafficCatRoadRulesCountCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・占比（%）",
+            "value": "statsTrafficCatRoadRulesShareCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・件數",
+            "value": "statsTrafficCatSeatbeltPhoneCountCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・占比（%）",
+            "value": "statsTrafficCatSeatbeltPhoneShareCounty"
+          },
+          {
+            "label": "2025 類別：其他・件數",
+            "value": "statsTrafficCatOtherCountCounty"
+          },
+          {
+            "label": "2025 類別：其他・占比（%）",
+            "value": "statsTrafficCatOtherShareCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTrafficSpeedingNewCountCounty"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTrafficSpeedingNewPer1000County": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "舉發總件數・件數",
+            "value": "statsTrafficTotalCountCounty"
+          },
+          {
+            "label": "舉發總件數・每千輛",
+            "value": "statsTrafficTotalPer1000County"
+          },
+          {
+            "label": "超速（新定義，2024 起）・件數",
+            "value": "statsTrafficSpeedingNewCountCounty"
+          },
+          {
+            "label": "超速（新定義，2024 起）・每千輛",
+            "value": "statsTrafficSpeedingNewPer1000County"
+          },
+          {
+            "label": "超速（舊定義，2003–2022）・件數",
+            "value": "statsTrafficSpeedingLegacyCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・件數",
+            "value": "statsTrafficDangerousNewCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・每千輛",
+            "value": "statsTrafficDangerousNewPer1000County"
+          },
+          {
+            "label": "危險駕車（舊定義，2003–2022）・件數",
+            "value": "statsTrafficDangerousLegacyCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・件數",
+            "value": "statsTrafficCatParkingCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・占比（%）",
+            "value": "statsTrafficCatParkingShareCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・件數",
+            "value": "statsTrafficCatSpeedingCountCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・占比（%）",
+            "value": "statsTrafficCatSpeedingShareCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・件數",
+            "value": "statsTrafficCatDangerousCountCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・占比（%）",
+            "value": "statsTrafficCatDangerousShareCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・件數",
+            "value": "statsTrafficCatRedLightCountCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・占比（%）",
+            "value": "statsTrafficCatRedLightShareCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・件數",
+            "value": "statsTrafficCatPedestrianCountCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・占比（%）",
+            "value": "statsTrafficCatPedestrianShareCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・件數",
+            "value": "statsTrafficCatHelmetCountCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・占比（%）",
+            "value": "statsTrafficCatHelmetShareCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・件數",
+            "value": "statsTrafficCatDrunkDrugCountCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・占比（%）",
+            "value": "statsTrafficCatDrunkDrugShareCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・件數",
+            "value": "statsTrafficCatLicensePlateCountCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・占比（%）",
+            "value": "statsTrafficCatLicensePlateShareCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・件數",
+            "value": "statsTrafficCatRoadRulesCountCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・占比（%）",
+            "value": "statsTrafficCatRoadRulesShareCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・件數",
+            "value": "statsTrafficCatSeatbeltPhoneCountCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・占比（%）",
+            "value": "statsTrafficCatSeatbeltPhoneShareCounty"
+          },
+          {
+            "label": "2025 類別：其他・件數",
+            "value": "statsTrafficCatOtherCountCounty"
+          },
+          {
+            "label": "2025 類別：其他・占比（%）",
+            "value": "statsTrafficCatOtherShareCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTrafficSpeedingNewPer1000County"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTrafficTotalCountCounty": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "舉發總件數・件數",
+            "value": "statsTrafficTotalCountCounty"
+          },
+          {
+            "label": "舉發總件數・每千輛",
+            "value": "statsTrafficTotalPer1000County"
+          },
+          {
+            "label": "超速（新定義，2024 起）・件數",
+            "value": "statsTrafficSpeedingNewCountCounty"
+          },
+          {
+            "label": "超速（新定義，2024 起）・每千輛",
+            "value": "statsTrafficSpeedingNewPer1000County"
+          },
+          {
+            "label": "超速（舊定義，2003–2022）・件數",
+            "value": "statsTrafficSpeedingLegacyCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・件數",
+            "value": "statsTrafficDangerousNewCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・每千輛",
+            "value": "statsTrafficDangerousNewPer1000County"
+          },
+          {
+            "label": "危險駕車（舊定義，2003–2022）・件數",
+            "value": "statsTrafficDangerousLegacyCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・件數",
+            "value": "statsTrafficCatParkingCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・占比（%）",
+            "value": "statsTrafficCatParkingShareCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・件數",
+            "value": "statsTrafficCatSpeedingCountCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・占比（%）",
+            "value": "statsTrafficCatSpeedingShareCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・件數",
+            "value": "statsTrafficCatDangerousCountCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・占比（%）",
+            "value": "statsTrafficCatDangerousShareCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・件數",
+            "value": "statsTrafficCatRedLightCountCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・占比（%）",
+            "value": "statsTrafficCatRedLightShareCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・件數",
+            "value": "statsTrafficCatPedestrianCountCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・占比（%）",
+            "value": "statsTrafficCatPedestrianShareCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・件數",
+            "value": "statsTrafficCatHelmetCountCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・占比（%）",
+            "value": "statsTrafficCatHelmetShareCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・件數",
+            "value": "statsTrafficCatDrunkDrugCountCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・占比（%）",
+            "value": "statsTrafficCatDrunkDrugShareCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・件數",
+            "value": "statsTrafficCatLicensePlateCountCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・占比（%）",
+            "value": "statsTrafficCatLicensePlateShareCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・件數",
+            "value": "statsTrafficCatRoadRulesCountCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・占比（%）",
+            "value": "statsTrafficCatRoadRulesShareCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・件數",
+            "value": "statsTrafficCatSeatbeltPhoneCountCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・占比（%）",
+            "value": "statsTrafficCatSeatbeltPhoneShareCounty"
+          },
+          {
+            "label": "2025 類別：其他・件數",
+            "value": "statsTrafficCatOtherCountCounty"
+          },
+          {
+            "label": "2025 類別：其他・占比（%）",
+            "value": "statsTrafficCatOtherShareCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTrafficTotalCountCounty"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTrafficTotalPer1000County": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "舉發總件數・件數",
+            "value": "statsTrafficTotalCountCounty"
+          },
+          {
+            "label": "舉發總件數・每千輛",
+            "value": "statsTrafficTotalPer1000County"
+          },
+          {
+            "label": "超速（新定義，2024 起）・件數",
+            "value": "statsTrafficSpeedingNewCountCounty"
+          },
+          {
+            "label": "超速（新定義，2024 起）・每千輛",
+            "value": "statsTrafficSpeedingNewPer1000County"
+          },
+          {
+            "label": "超速（舊定義，2003–2022）・件數",
+            "value": "statsTrafficSpeedingLegacyCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・件數",
+            "value": "statsTrafficDangerousNewCountCounty"
+          },
+          {
+            "label": "危險駕車（新定義，2024 起）・每千輛",
+            "value": "statsTrafficDangerousNewPer1000County"
+          },
+          {
+            "label": "危險駕車（舊定義，2003–2022）・件數",
+            "value": "statsTrafficDangerousLegacyCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・件數",
+            "value": "statsTrafficCatParkingCountCounty"
+          },
+          {
+            "label": "2025 類別：違規停車與臨停・占比（%）",
+            "value": "statsTrafficCatParkingShareCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・件數",
+            "value": "statsTrafficCatSpeedingCountCounty"
+          },
+          {
+            "label": "2025 類別：超速（移送監理）・占比（%）",
+            "value": "statsTrafficCatSpeedingShareCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・件數",
+            "value": "statsTrafficCatDangerousCountCounty"
+          },
+          {
+            "label": "2025 類別：危險駕車・占比（%）",
+            "value": "statsTrafficCatDangerousShareCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・件數",
+            "value": "statsTrafficCatRedLightCountCounty"
+          },
+          {
+            "label": "2025 類別：闖紅燈・占比（%）",
+            "value": "statsTrafficCatRedLightShareCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・件數",
+            "value": "statsTrafficCatPedestrianCountCounty"
+          },
+          {
+            "label": "2025 類別：不暫停讓行人・占比（%）",
+            "value": "statsTrafficCatPedestrianShareCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・件數",
+            "value": "statsTrafficCatHelmetCountCounty"
+          },
+          {
+            "label": "2025 類別：未戴安全帽・占比（%）",
+            "value": "statsTrafficCatHelmetShareCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・件數",
+            "value": "statsTrafficCatDrunkDrugCountCounty"
+          },
+          {
+            "label": "2025 類別：酒駕、毒駕與拒測・占比（%）",
+            "value": "statsTrafficCatDrunkDrugShareCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・件數",
+            "value": "statsTrafficCatLicensePlateCountCounty"
+          },
+          {
+            "label": "2025 類別：無照、駕照與牌照・占比（%）",
+            "value": "statsTrafficCatLicensePlateShareCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・件數",
+            "value": "statsTrafficCatRoadRulesCountCounty"
+          },
+          {
+            "label": "2025 類別：行車規則與管制・占比（%）",
+            "value": "statsTrafficCatRoadRulesShareCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・件數",
+            "value": "statsTrafficCatSeatbeltPhoneCountCounty"
+          },
+          {
+            "label": "2025 類別：安全帶、手機等・占比（%）",
+            "value": "statsTrafficCatSeatbeltPhoneShareCounty"
+          },
+          {
+            "label": "2025 類別：其他・件數",
+            "value": "statsTrafficCatOtherCountCounty"
+          },
+          {
+            "label": "2025 類別：其他・占比（%）",
+            "value": "statsTrafficCatOtherShareCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTrafficTotalPer1000County"
       },
       {
         "label": "資料期別",

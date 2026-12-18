@@ -112,5 +112,6 @@
   "enum.statLocationBasis.台電電表所在村里（舊村里碼對到現行村里；非營業用戶）": "Village of the Taipower meter (old village codes matched to current villages; non-business customers)",
   "enum.statLocationBasis.戶籍所在縣市": "County or city of household registration",
   "enum.statLocationBasis.戶籍所在鄉鎮市區（由村里列加總）": "Township of household registration (summed from villages)",
-  "enum.statLocationBasis.戶籍所在村里（現行界線的身分對應）": "Village of household registration (identity-matched to the current boundary)"
+  "enum.statLocationBasis.戶籍所在村里（現行界線的身分對應）": "Village of household registration (identity-matched to the current boundary)",
+  "enum.statLocationBasis.舉發機關所在縣市": "County of the citing agency"
 }

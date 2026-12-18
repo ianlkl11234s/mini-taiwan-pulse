@@ -108,7 +108,7 @@ export const POINT_TIERS: Partial<Record<keyof LayerVisibility, PointTierOrBubbl
   speedCamera: "B", // 測速照相 Speed Camera
   speedZoneSegment: "B", // 區間測速設備位置（點；線由 lineFillTiers 管）
   techEnforcement: "B",
-  twAccidentHotspots: "S", // 事故路口群聚（件數愈多圓愈大） // 科技執法設備 Tech Enforcement
+  twAccidentHotspots: "B", // 事故路口群聚（件數愈多圓愈大） // 科技執法設備 Tech Enforcement
   sportsCenter: "B", // 國民運動中心 Sports Center
   sportsPark: "B", // 運動公園/開放空間 Park
   sportsPrivate: "B", // 民營場館 Private Venues

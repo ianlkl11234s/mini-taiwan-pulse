@@ -132,5 +132,7 @@
   "enum.statUnit.元/㎡": "NT$ per m²",
   "enum.statUnit.㎡/人": "㎡ per person",
   "enum.statUnit.人/千人": "people per 1,000",
-  "enum.statUnit.張": "licences"
+  "enum.statUnit.張": "licences",
+  "enum.statUnit.%": "%",
+  "enum.statUnit.件/千輛": "citations per 1,000 vehicles"
 }
