@@ -75,6 +75,11 @@ export const HOTSPOT_YEAR_BY_INDEX: Readonly<Record<number, 2025 | 2026>> = { 0:
 export function hotspotYearInFile(idx: number | undefined, year: 2025 | 2026): boolean {
   return HOTSPOT_YEAR_BY_INDEX[idx ?? 0] === year;
 }
+/** 圖例用：z12 的圓半徑（px）＝ 地圖 interpolate 的 z12 端點（sqrt(cases) 4→4、9→10，線性、區間外夾住）× 大小滑桿。 */
+export function hotspotLegendRadius(cases: number, scale = 1): number {
+  const x = Math.min(9, Math.max(4, Math.sqrt(Math.max(1, cases))));
+  return Math.round((4 + ((x - 4) / 5) * 6) * scale * 10) / 10;
+}
 export const hotspotRadius = (scale: number): unknown[] => ["interpolate", ["linear"], ["zoom"],
   5, ["*", scale, ["interpolate", ["linear"], ["sqrt", ["to-number", ["get", "cases"], 1]], 4, 1.5, 9, 3]],
   12, ["*", scale, ["interpolate", ["linear"], ["sqrt", ["to-number", ["get", "cases"], 1]], 4, 4, 9, 10]],

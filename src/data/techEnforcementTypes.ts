@@ -42,6 +42,12 @@ export const TECH_ENFORCEMENT_SOURCE = {
   license: OGDL_TW,
   fetched_at: "2026-12-18",
 } as const;
+/** 區間測速推算路段（speedZoneSegment）來源：每筆帶 src_url（各縣市平台頁）；機關與授權是圖層層級常數。 */
+export const SPEED_ZONE_SEGMENT_SOURCE = {
+  source_org: "各縣市政府警察局區間測速設置地點清單（路線為本站依里程牌、道路推算）",
+  license: OGDL_TW,
+  fetched_at: "2026-12-18",
+} as const;
 export const TECH_ENFORCEMENT_URL = "./police_justice/tw_tech_enforcement/tw_tech_enforcement_20261218.geojson";
 
 /**

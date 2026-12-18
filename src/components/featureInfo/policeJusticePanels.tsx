@@ -7,6 +7,7 @@ import { useLocale } from "../../state/localeStore";
 import { enumLabel } from "../../i18n/dataText";
 import { placeName, placeTown } from "../../i18n/placeText";
 import type { StaticMessageKey } from "../../i18n/keys";
+import { SPEED_ZONE_SEGMENT_SOURCE } from "../../data/techEnforcementTypes";
 
 type PanelProps = { props: Record<string, unknown> };
 
@@ -151,6 +152,7 @@ export function SpeedZoneSegmentPanel({ props }: PanelProps) {
           <Note>{basis}</Note>
         </details>
       )}
+      <SourceFooter props={{ ...SPEED_ZONE_SEGMENT_SOURCE, source_url: String(props.src_url ?? ""), fetched_at: String(props.fetched_at ?? SPEED_ZONE_SEGMENT_SOURCE.fetched_at) }} />
     </>
   );
 }

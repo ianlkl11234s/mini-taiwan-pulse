@@ -2,9 +2,10 @@
 import { useLocale } from "../../state/localeStore";
 import { LAYER_MANIFEST } from "../../data/layerManifest";
 import { localizeLayerName } from "../../i18n/layerText";
-import { LegendNote, LegendNotesDisclosure, LegendRow, LegendTitle, SwatchDot, SwatchSquare } from "./legendKit";
+import { LegendNote, LegendNotesDisclosure, LegendRow, LegendSizeRow, LegendTitle, SwatchSquare } from "./legendKit";
+import { paramNum, useLayerParams } from "../../layers/layerParamsAccess";
 import {
-  HOTSPOT_COLOR, HOTSPOT_SIZE_CLASSES, TAOYUAN_REPORT_CLASSES, TAOYUAN_REPORT_NODATA_COLOR,
+  HOTSPOT_COLOR, HOTSPOT_SIZE_CLASSES, hotspotLegendRadius, TAOYUAN_REPORT_CLASSES, TAOYUAN_REPORT_NODATA_COLOR,
 } from "../../data/trafficEnforcementTypes";
 
 export function TwTaoyuanReportGridLegend() {
@@ -27,12 +28,15 @@ export function TwTaoyuanReportGridLegend() {
 
 export function TwAccidentHotspotsLegend() {
   const i18n = useLocale();
+  const scale = paramNum(useLayerParams("twAccidentHotspots"), "twAccidentHotspots", "twAccidentHotspotsScale");
   return <div>
     <LegendTitle zh={localizeLayerName("twAccidentHotspots", LAYER_MANIFEST.twAccidentHotspots.name, i18n).primary} en="Crash Hotspots" />
-    <LegendNote>{i18n.t("legend.civic.twHotspotUnit")}</LegendNote>
-    {HOTSPOT_SIZE_CLASSES.map((n) => (
-      <LegendRow key={n} swatch={<SwatchDot color={HOTSPOT_COLOR} />}>{i18n.t("legend.civic.twHotspotSize", { n })}</LegendRow>
-    ))}
+    <LegendSizeRow
+      title={i18n.t("legend.civic.twHotspotUnit")}
+      items={HOTSPOT_SIZE_CLASSES.map((n) => ({ r: hotspotLegendRadius(n, scale), label: i18n.t("legend.civic.twHotspotSize", { n }) }))}
+      fill={HOTSPOT_COLOR}
+      numeric={false}
+    />
     <LegendNote>{i18n.t("legend.civic.twHotspotCoverage")}</LegendNote>
     <LegendNotesDisclosure resetKey="twAccidentHotspots">
       <LegendNote>{i18n.t("legend.civic.twHotspotNoteMany")}</LegendNote>
