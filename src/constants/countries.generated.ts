@@ -1,12 +1,12 @@
 // ⚠️ 自動產生，請勿手改：PULSE_DATA_ROOT=<pulse-data> npx tsx scripts/countries/gen-countries.ts
 // 正本：pulse-data countries/countries.json（網站與 MCP 共用；陣列順序是語意，判國先比國家順序、再比框順序）
-// source-sha256: 3938cce1a86ba37a56b07bc09769e577172eb79c2734fc6b21c2d7908e078234
-// payload-sha256: b6f70d49d7c0e80bc335460210a51b28b7486e7ba90dd5aa6576459a7c08ea35
+// source-sha256: 7b6465e70946759bb9330c75738d5fefbc24e9bb8e163e94c5a390071da91a53
+// payload-sha256: f105e93f456e44b1f80b63031033dcdf6703dc69663cf3b39415cde1964bb85a
 
-export type CountryCode = "TW" | "JP" | "FR" | "GB" | "KR" | "CA" | "IE" | "PH" | "VN" | "TH" | "ID" | "CN" | "PR" | "GU" | "US" | "NO" | "EE" | "NL" | "CH" | "LU" | "AT" | "FI" | "DK" | "MT";
+export type CountryCode = "TW" | "JP" | "FR" | "GB" | "KR" | "CA" | "IE" | "PH" | "VN" | "TH" | "ID" | "CN" | "PR" | "GU" | "US" | "NO" | "EE" | "NL" | "CH" | "LU" | "AT" | "FI" | "DK" | "MT" | "SG";
 
 /** 國名 i18n 鍵（common.json 的 country.*）；寫成字面值，i18n 的「沒人用的 key」檢查才找得到。 */
-export const COUNTRY_LABEL_KEYS = { TW: "country.TW", JP: "country.JP", FR: "country.FR", GB: "country.GB", KR: "country.KR", CA: "country.CA", IE: "country.IE", PH: "country.PH", VN: "country.VN", TH: "country.TH", ID: "country.ID", CN: "country.CN", PR: "country.PR", GU: "country.GU", US: "country.US", NO: "country.NO", EE: "country.EE", NL: "country.NL", CH: "country.CH", LU: "country.LU", AT: "country.AT", FI: "country.FI", DK: "country.DK", MT: "country.MT" } as const;
+export const COUNTRY_LABEL_KEYS = { TW: "country.TW", JP: "country.JP", FR: "country.FR", GB: "country.GB", KR: "country.KR", CA: "country.CA", IE: "country.IE", PH: "country.PH", VN: "country.VN", TH: "country.TH", ID: "country.ID", CN: "country.CN", PR: "country.PR", GU: "country.GU", US: "country.US", NO: "country.NO", EE: "country.EE", NL: "country.NL", CH: "country.CH", LU: "country.LU", AT: "country.AT", FI: "country.FI", DK: "country.DK", MT: "country.MT", SG: "country.SG" } as const;
 
 export type CountryRegion = "east_asia" | "southeast_asia" | "south_asia" | "oceania" | "western_europe" | "northern_europe" | "southern_europe" | "eastern_europe" | "north_america" | "latin_america_caribbean" | "middle_east" | "africa";
 
@@ -1537,6 +1537,43 @@ export const GENERATED_COUNTRIES: readonly GeneratedCountry[] =
     "camera": {"center":[14.38,35.94],"zoom":9.6,"pitch":0,"bearing":0},
     "bboxes": [
       [14.15,35.78,14.61,36.11]
+    ]
+  },
+  {
+    "code": "SG",
+    "name": {"zh":"新加坡","en":"Singapore","local":"Singapura"},
+    "region": "southeast_asia",
+    "chip": "SG",
+    "timeZone": "Asia/Singapore",
+    "camera": {"center":[103.82,1.35],"zoom":10.4,"pitch":0,"bearing":0},
+    "bboxes": [
+      [103.67,1.21,104.08,1.415],
+      [103.7,1.115,103.875,1.445],
+      [103.625,1.21,104.085,1.335],
+      [104.015,1.2,104.07,1.435],
+      [103.79,1.11,103.855,1.46],
+      [103.605,1.115,103.625,1.285],
+      [103.65,1.1,103.67,1.38],
+      [103.675,1.16,103.95,1.425],
+      [103.975,1.375,104.085,1.42],
+      [103.64,1.11,103.65,1.36],
+      [103.8,1.105,103.845,1.465],
+      [103.68,1.115,103.885,1.435],
+      [103.66,1.1,103.67,1.405],
+      [103.62,1.11,103.625,1.32],
+      [103.765,1.11,103.865,1.45],
+      [103.67,1.205,103.97,1.42],
+      [103.705,1.1,103.73,1.45],
+      [104.025,1.195,104.045,1.44],
+      [103.81,1.1,103.83,1.47],
+      [103.635,1.11,103.64,1.35],
+      [104.005,1.205,104.075,1.43],
+      [103.665,1.385,104.09,1.41],
+      [103.78,1.1,103.79,1.455],
+      [103.645,1.105,103.65,1.37],
+      [103.655,1.1,103.66,1.385],
+      [103.675,1.1,103.68,1.43],
+      [104.04,1.19,104.085,1.345]
     ]
   }
 ]

@@ -481,6 +481,19 @@ describe("countries", () => {
   ] as const)("%s 不屬於馬爾他", (_name, lng, lat) => {
     expect(countryForPoint(lng, lat)).not.toBe("MT");
   });
+  // 新加坡第 0 波（2026-12-18）：判國框 27 個（南北約 1.19–1.47°N、西 103.6°E 到東 104.1°E）；首都、四個端點、離島判成 SG，柔佛與巴淡島不判成 SG
+  // 已知限制：Pedra Branca（104.40°E）在框外、西北岸 Sarimbun 一帶未涵蓋（紀錄在 analytics admin_boundaries manifest notes）
+  it.each([
+    ["Marina Bay（首都）", 103.8545, 1.2834], ["Changi 機場（東）", 103.9915, 1.3644], ["Tuas（西）", 103.64, 1.3], ["Admiralty（北）", 103.8, 1.44], ["Raffles Lighthouse（南）", 103.7439, 1.1597],
+    ["Pulau Ubin", 103.96, 1.405], ["Pulau Tekong", 104.05, 1.41], ["Sentosa", 103.8303, 1.2494], ["Jurong Island", 103.7, 1.265], ["Pulau Semakau", 103.758, 1.211], ["Woodlands（邊境）", 103.787, 1.437], ["Kranji（邊境）", 103.762, 1.4254],
+  ] as const)("%s 屬於新加坡", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).toBe("SG");
+  });
+  it.each([
+    ["Johor Bahru（馬來西亞）", 103.7414, 1.4927], ["Danga Bay（柔佛）", 103.727, 1.4785], ["Pasir Gudang（柔佛）", 103.9, 1.47], ["Batam Centre（印尼）", 104.0305, 1.1262], ["Bintan（印尼）", 104.5, 1.1],
+  ] as const)("%s 不屬於新加坡", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).not.toBe("SG");
+  });
 
   // 挪威第 0 波（2026-12-01）：本土歸挪威；瑞典、芬蘭、俄羅斯邊境與 Svalbard、Jan Mayen 不在 NO
   it.each([
@@ -593,7 +606,8 @@ describe("countries", () => {
 
   it("印尼矩形不與其他國家矩形重疊（只可共用邊）", () => {
     const id = COUNTRIES.find((c) => c.code === "ID")!.bboxes;
-    for (const other of COUNTRIES.filter((c) => c.code !== "ID")) {
+    // 新加坡（2026-12-18）南緣框到 1.115°N，與印尼框（北界 1.15°N）有 0.035° 帶狀重疊；判國取清單第一個命中，這條帶判印尼（此帶沒有新加坡資料點），故新加坡不在此檢查
+    for (const other of COUNTRIES.filter((c) => c.code !== "ID" && c.code !== "SG")) {
       for (const [w1, s1, e1, n1] of id) {
         for (const [w2, s2, e2, n2] of other.bboxes) {
           expect(w1 < e2 && w2 < e1 && s1 < n2 && s2 < n1, `ID ${[w1, s1, e1, n1]} × ${other.code} ${[w2, s2, e2, n2]}`).toBe(false);

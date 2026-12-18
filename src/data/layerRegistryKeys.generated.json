@@ -11228,6 +11228,678 @@
   ]
  },
  {
+  "key": "sgAbcWatersCompleted",
+  "country": "SG",
+  "datasets": [
+   "sg_abc_waters_completed"
+  ]
+ },
+ {
+  "key": "sgAbcWatersSites",
+  "country": "SG",
+  "datasets": [
+   "sg_abc_waters_sites"
+  ]
+ },
+ {
+  "key": "sgAdminBoundaries",
+  "country": "SG",
+  "datasets": [
+   "sg_admin_boundaries"
+  ]
+ },
+ {
+  "key": "sgAedPublic",
+  "country": "SG",
+  "datasets": [
+   "sg_aed_public"
+  ]
+ },
+ {
+  "key": "sgAfterDeathFacilities",
+  "country": "SG",
+  "datasets": [
+   "sg_after_death_facilities"
+  ]
+ },
+ {
+  "key": "sgAirports",
+  "country": "SG",
+  "datasets": [
+   "sg_airports"
+  ]
+ },
+ {
+  "key": "sgArtsVenuesOsm",
+  "country": "SG",
+  "datasets": [
+   "sg_arts_venues_osm"
+  ]
+ },
+ {
+  "key": "sgAshScatteringGardens",
+  "country": "SG",
+  "datasets": [
+   "sg_ash_scattering_gardens"
+  ]
+ },
+ {
+  "key": "sgBanksAtmsOverture",
+  "country": "SG",
+  "datasets": [
+   "sg_banks_atms_overture"
+  ]
+ },
+ {
+  "key": "sgBikeRental",
+  "country": "SG",
+  "datasets": [
+   "sg_bike_rental"
+  ]
+ },
+ {
+  "key": "sgBridgesLta",
+  "country": "SG",
+  "datasets": [
+   "sg_bridges_lta"
+  ]
+ },
+ {
+  "key": "sgBridgesOsm",
+  "country": "SG",
+  "datasets": [
+   "sg_bridges_osm"
+  ]
+ },
+ {
+  "key": "sgBuildingsMp2025",
+  "country": "SG",
+  "datasets": [
+   "sg_buildings_mp2025"
+  ]
+ },
+ {
+  "key": "sgBusStopsLta",
+  "country": "SG",
+  "datasets": [
+   "sg_bus_stops_lta"
+  ]
+ },
+ {
+  "key": "sgCemeteriesActive",
+  "country": "SG",
+  "datasets": [
+   "sg_cemeteries_active"
+  ]
+ },
+ {
+  "key": "sgChasClinics",
+  "country": "SG",
+  "datasets": [
+   "sg_chas_clinics"
+  ]
+ },
+ {
+  "key": "sgChildcareEcda",
+  "country": "SG",
+  "datasets": [
+   "sg_childcare_ecda"
+  ]
+ },
+ {
+  "key": "sgCivilShelters",
+  "country": "SG",
+  "datasets": [
+   "sg_civil_shelters"
+  ]
+ },
+ {
+  "key": "sgCommunityClubsPa",
+  "country": "SG",
+  "datasets": [
+   "sg_community_clubs_pa"
+  ]
+ },
+ {
+  "key": "sgCommunityClubsPassion",
+  "country": "SG",
+  "datasets": [
+   "sg_community_clubs_passion"
+  ]
+ },
+ {
+  "key": "sgConservationAreasMp2025",
+  "country": "SG",
+  "datasets": [
+   "sg_conservation_areas_mp2025"
+  ]
+ },
+ {
+  "key": "sgConservedBuildingsMp2025",
+  "country": "SG",
+  "datasets": [
+   "sg_conserved_buildings_mp2025"
+  ]
+ },
+ {
+  "key": "sgConstituencyOffices",
+  "country": "SG",
+  "datasets": [
+   "sg_constituency_offices"
+  ]
+ },
+ {
+  "key": "sgCrematoria",
+  "country": "SG",
+  "datasets": [
+   "sg_crematoria"
+  ]
+ },
+ {
+  "key": "sgCyclingPathsLta",
+  "country": "SG",
+  "datasets": [
+   "sg_cycling_paths_lta"
+  ]
+ },
+ {
+  "key": "sgDementiaGoToPoints",
+  "country": "SG",
+  "datasets": [
+   "sg_dementia_go_to_points"
+  ]
+ },
+ {
+  "key": "sgDisabilityServices",
+  "country": "SG",
+  "datasets": [
+   "sg_disability_services"
+  ]
+ },
+ {
+  "key": "sgEarthquakesUsgs",
+  "country": "SG",
+  "datasets": [
+   "sg_earthquakes_usgs"
+  ]
+ },
+ {
+  "key": "sgEezSingapore",
+  "country": "SG",
+  "datasets": [
+   "sg_eez_singapore"
+  ]
+ },
+ {
+  "key": "sgEldercareMoh",
+  "country": "SG",
+  "datasets": [
+   "sg_eldercare_moh"
+  ]
+ },
+ {
+  "key": "sgElectoral2025",
+  "country": "SG",
+  "datasets": [
+   "sg_electoral_2025"
+  ]
+ },
+ {
+  "key": "sgEmissionsClimateTrace",
+  "country": "SG",
+  "datasets": [
+   "sg_emissions_climate_trace"
+  ]
+ },
+ {
+  "key": "sgEwasteRecycling",
+  "country": "SG",
+  "datasets": [
+   "sg_ewaste_recycling"
+  ]
+ },
+ {
+  "key": "sgFarmsOverture",
+  "country": "SG",
+  "datasets": [
+   "sg_farms_overture"
+  ]
+ },
+ {
+  "key": "sgFirePosts",
+  "country": "SG",
+  "datasets": [
+   "sg_fire_posts"
+  ]
+ },
+ {
+  "key": "sgFireStations",
+  "country": "SG",
+  "datasets": [
+   "sg_fire_stations"
+  ]
+ },
+ {
+  "key": "sgFoodCentresMarketsNea",
+  "country": "SG",
+  "datasets": [
+   "sg_food_centres_markets_nea"
+  ]
+ },
+ {
+  "key": "sgFuelStations",
+  "country": "SG",
+  "datasets": [
+   "sg_fuel_stations"
+  ]
+ },
+ {
+  "key": "sgGreenRoofsOsm",
+  "country": "SG",
+  "datasets": [
+   "sg_green_roofs_osm"
+  ]
+ },
+ {
+  "key": "sgGymsHpb",
+  "country": "SG",
+  "datasets": [
+   "sg_gyms_hpb"
+  ]
+ },
+ {
+  "key": "sgHawkerCentres",
+  "country": "SG",
+  "datasets": [
+   "sg_hawker_centres"
+  ]
+ },
+ {
+  "key": "sgHazardousWasteCollectors",
+  "country": "SG",
+  "datasets": [
+   "sg_hazardous_waste_collectors"
+  ]
+ },
+ {
+  "key": "sgHdbBranches",
+  "country": "SG",
+  "datasets": [
+   "sg_hdb_branches"
+  ]
+ },
+ {
+  "key": "sgHdbBuildings",
+  "country": "SG",
+  "datasets": [
+   "sg_hdb_buildings"
+  ]
+ },
+ {
+  "key": "sgHdbCarparks",
+  "country": "SG",
+  "datasets": [
+   "sg_hdb_carparks"
+  ]
+ },
+ {
+  "key": "sgHdbRentalTown",
+  "country": "SG",
+  "datasets": [
+   "sg_hdb_rental_town"
+  ]
+ },
+ {
+  "key": "sgHdbResaleTown",
+  "country": "SG",
+  "datasets": [
+   "sg_hdb_resale_town"
+  ]
+ },
+ {
+  "key": "sgHeritageRoadBuffers",
+  "country": "SG",
+  "datasets": [
+   "sg_heritage_road_buffers"
+  ]
+ },
+ {
+  "key": "sgHeritageTrees",
+  "country": "SG",
+  "datasets": [
+   "sg_heritage_trees"
+  ]
+ },
+ {
+  "key": "sgHistoricSites",
+  "country": "SG",
+  "datasets": [
+   "sg_historic_sites"
+  ]
+ },
+ {
+  "key": "sgHotelsHlb",
+  "country": "SG",
+  "datasets": [
+   "sg_hotels_hlb"
+  ]
+ },
+ {
+  "key": "sgHouseholds",
+  "country": "SG",
+  "datasets": [
+   "sg_admin_boundaries"
+  ]
+ },
+ {
+  "key": "sgIndustrialLandSalesJtc",
+  "country": "SG",
+  "datasets": [
+   "sg_industrial_land_sales_jtc"
+  ]
+ },
+ {
+  "key": "sgInfoPointsOsm",
+  "country": "SG",
+  "datasets": [
+   "sg_info_points_osm"
+  ]
+ },
+ {
+  "key": "sgLandUseMp2025",
+  "country": "SG",
+  "datasets": [
+   "sg_land_use_mp2025"
+  ]
+ },
+ {
+  "key": "sgLibrariesNlb",
+  "country": "SG",
+  "datasets": [
+   "sg_libraries_nlb"
+  ]
+ },
+ {
+  "key": "sgLightbulbRecycling",
+  "country": "SG",
+  "datasets": [
+   "sg_lightbulb_recycling"
+  ]
+ },
+ {
+  "key": "sgMangrovesGmw2010",
+  "country": "SG",
+  "datasets": [
+   "sg_mangroves_gmw2010"
+  ]
+ },
+ {
+  "key": "sgMarineProtectedWdpca",
+  "country": "SG",
+  "datasets": [
+   "sg_marine_protected_wdpca"
+  ]
+ },
+ {
+  "key": "sgMoneyChangersMas",
+  "country": "SG",
+  "datasets": [
+   "sg_money_changers_mas"
+  ]
+ },
+ {
+  "key": "sgMonumentsNhb",
+  "country": "SG",
+  "datasets": [
+   "sg_monuments_nhb"
+  ]
+ },
+ {
+  "key": "sgMrtExits",
+  "country": "SG",
+  "datasets": [
+   "sg_mrt_exits"
+  ]
+ },
+ {
+  "key": "sgNatureAreasMp2025",
+  "country": "SG",
+  "datasets": [
+   "sg_nature_areas_mp2025"
+  ]
+ },
+ {
+  "key": "sgNatureReservesGazette",
+  "country": "SG",
+  "datasets": [
+   "sg_nature_reserves_gazette"
+  ]
+ },
+ {
+  "key": "sgNeaOffices",
+  "country": "SG",
+  "datasets": [
+   "sg_nea_offices"
+  ]
+ },
+ {
+  "key": "sgOilGas",
+  "country": "SG",
+  "datasets": [
+   "sg_oil_gas"
+  ]
+ },
+ {
+  "key": "sgParkConnectorsTracks",
+  "country": "SG",
+  "datasets": [
+   "sg_park_connectors_tracks"
+  ]
+ },
+ {
+  "key": "sgParkFacilitiesNparks",
+  "country": "SG",
+  "datasets": [
+   "sg_park_facilities_nparks"
+  ]
+ },
+ {
+  "key": "sgParksNparks",
+  "country": "SG",
+  "datasets": [
+   "sg_parks_nparks"
+  ]
+ },
+ {
+  "key": "sgPharmaciesHsa",
+  "country": "SG",
+  "datasets": [
+   "sg_pharmacies_hsa"
+  ]
+ },
+ {
+  "key": "sgPlacesGeonames",
+  "country": "SG",
+  "datasets": [
+   "sg_places_geonames"
+  ]
+ },
+ {
+  "key": "sgPoliceEstablishments",
+  "country": "SG",
+  "datasets": [
+   "sg_police_establishments"
+  ]
+ },
+ {
+  "key": "sgPopulation",
+  "country": "SG",
+  "datasets": [
+   "sg_admin_boundaries"
+  ]
+ },
+ {
+  "key": "sgPowerGrid",
+  "country": "SG",
+  "datasets": [
+   "sg_power_grid"
+  ]
+ },
+ {
+  "key": "sgPowerPlants",
+  "country": "SG",
+  "datasets": [
+   "sg_power_plants"
+  ]
+ },
+ {
+  "key": "sgRailLines",
+  "country": "SG",
+  "datasets": [
+   "sg_rail_lines"
+  ]
+ },
+ {
+  "key": "sgRecyclingBins",
+  "country": "SG",
+  "datasets": [
+   "sg_recycling_bins"
+  ]
+ },
+ {
+  "key": "sgRemittanceMas",
+  "country": "SG",
+  "datasets": [
+   "sg_remittance_mas"
+  ]
+ },
+ {
+  "key": "sgResidentsNetworksPa",
+  "country": "SG",
+  "datasets": [
+   "sg_residents_networks_pa"
+  ]
+ },
+ {
+  "key": "sgRoads",
+  "country": "SG",
+  "datasets": [
+   "sg_roads"
+  ]
+ },
+ {
+  "key": "sgSafetyZones",
+  "country": "SG",
+  "datasets": [
+   "sg_safety_zones"
+  ]
+ },
+ {
+  "key": "sgSchoolsMoe",
+  "country": "SG",
+  "datasets": [
+   "sg_schools_moe"
+  ]
+ },
+ {
+  "key": "sgSocialFacilitiesOsm",
+  "country": "SG",
+  "datasets": [
+   "sg_social_facilities_osm"
+  ]
+ },
+ {
+  "key": "sgSocialServiceOffices",
+  "country": "SG",
+  "datasets": [
+   "sg_social_service_offices"
+  ]
+ },
+ {
+  "key": "sgSolarPvRegion",
+  "country": "SG",
+  "datasets": [
+   "sg_solar_pv_region"
+  ]
+ },
+ {
+  "key": "sgSportFacilities",
+  "country": "SG",
+  "datasets": [
+   "sg_sport_facilities"
+  ]
+ },
+ {
+  "key": "sgSportsgCentres",
+  "country": "SG",
+  "datasets": [
+   "sg_sportsg_centres"
+  ]
+ },
+ {
+  "key": "sgStudentCareCentres",
+  "country": "SG",
+  "datasets": [
+   "sg_student_care_centres"
+  ]
+ },
+ {
+  "key": "sgTaxiStops",
+  "country": "SG",
+  "datasets": [
+   "sg_taxi_stops"
+  ]
+ },
+ {
+  "key": "sgTheatresNac",
+  "country": "SG",
+  "datasets": [
+   "sg_theatres_nac"
+  ]
+ },
+ {
+  "key": "sgTouristAttractions",
+  "country": "SG",
+  "datasets": [
+   "sg_tourist_attractions"
+  ]
+ },
+ {
+  "key": "sgTreeConservationAreas",
+  "country": "SG",
+  "datasets": [
+   "sg_tree_conservation_areas"
+  ]
+ },
+ {
+  "key": "sgWasteDisposalSites",
+  "country": "SG",
+  "datasets": [
+   "sg_waste_disposal_sites"
+  ]
+ },
+ {
+  "key": "sgWaterActivityCentres",
+  "country": "SG",
+  "datasets": [
+   "sg_water_activity_centres"
+  ]
+ },
+ {
+  "key": "sgWaterLevelSensors",
+  "country": "SG",
+  "datasets": [
+   "sg_water_level_sensors"
+  ]
+ },
+ {
+  "key": "sgWaterbodiesMp2025",
+  "country": "SG",
+  "datasets": [
+   "sg_waterbodies_mp2025"
+  ]
+ },
+ {
   "key": "ships",
   "country": "TW",
   "datasets": [
