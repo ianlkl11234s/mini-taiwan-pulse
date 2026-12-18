@@ -295,7 +295,8 @@ export function StatisticsLegendView({ layerKey, storeKey = layerKey, part }: { 
   const atlasStatus = atlas ? atlasStatusLegendRows(atlas).filter(({ kind }) => part === 'notes' || present(kind)).map(row => ({ ...row, full: enumLabel('statLegendNote', row.label, row.label, i18n) })) : [];
   const availability = state.health?.availability;
   const health = state.health;
-  const coverageIncomplete = Boolean(health?.coverage_status) && health!.coverage_status !== 'COMPLETE';
+  const coverageIncomplete = Boolean(health?.coverage_status) && health!.coverage_status !== 'COMPLETE'
+    && !(health!.coverage_numerator != null && health!.coverage_numerator === health!.coverage_denominator);
   const coverageShort = coverageIncomplete && health!.coverage_numerator != null && health!.coverage_denominator != null
     ? tr('statistics.legend.coverageShort', { numerator: health!.coverage_numerator.toLocaleString(i18n.active), denominator: health!.coverage_denominator.toLocaleString(i18n.active), area: statisticsCoverageAreaLabel(recipe, i18n) })
     : coverageIncomplete ? tr('statistics.legend.coveragePartial') : null;
