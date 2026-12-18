@@ -52,7 +52,7 @@ const POPUP_SOURCE_PENDING = new Set<string>([
 const LICENSE_UNSTATED = new Set<string>([
   "busCrowdingSim", "dengueClusters", "electionEvents2026", "fire119Live", "fireIsochrone", "freewayTdcsSim", "h3Population",
   "harmReductionCondomOutlets", "harmReductionTreatment", "iotWraRiver", "jpMedicalAreasPrimary", "jpMedicalAreasSecondary",
-  "jpMedicalAreasTertiary", "mapchallengeDay04Facility", "mapchallengeDay04Overlap", "mapchallengeDay04Population",
+  "jpMedicalAreasTertiary", "khTerrainHillshade", "khTerrainRelief", "mapchallengeDay04Facility", "mapchallengeDay04Overlap", "mapchallengeDay04Population",
   "mapchallengeDay04ScaleTcCh", "mapchallengeDay05SeaView", "mapchallengeDay05SeaViewRuns", "mapchallengeDay08Access",
   "mapchallengeDay08Parks", "mapchallengeDay08Sites", "mapchallengeDay09UrbanRural", "mapchallengeDay17DarkRoads",
   "mapchallengeDay17DarkSky", "mapchallengeDay17LedShare", "mapchallengeDay19Complaints", "mapchallengeDay19Penalties",

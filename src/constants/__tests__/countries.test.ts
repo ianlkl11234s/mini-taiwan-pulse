@@ -299,8 +299,6 @@ describe("countries", () => {
     ["河口 Hekou（距國界約 0.4 km）", 103.9393, 22.5296],
     ["Vientiane（寮國）", 102.6331, 17.9757],
     ["Luang Prabang（寮國）", 102.1347, 19.8856],
-    ["Phnom Penh（柬埔寨）", 104.9282, 11.5564],
-    ["Kampot（柬埔寨）", 104.181, 10.6104],
     ["西沙 Hoàng Sa（永興島一帶）", 112.33, 16.83],
     ["南沙 Trường Sa 西南礁群", 111.92, 8.64],
     ["Pag-asa（卡拉延群島）", 114.28, 11.05],
@@ -473,6 +471,63 @@ describe("countries", () => {
   ] as const)("%s 不屬於馬爾他", (_name, lng, lat) => {
     expect(countryForPoint(lng, lat)).not.toBe("MT");
   });
+  // 新加坡第 0 波（2026-12-18）：判國框 27 個（南北約 1.19–1.47°N、西 103.6°E 到東 104.1°E）；首都、四個端點、離島判成 SG，柔佛與巴淡島不判成 SG
+  // 已知限制：Pedra Branca（104.40°E）在框外、西北岸 Sarimbun 一帶未涵蓋（紀錄在 analytics admin_boundaries manifest notes）
+  it.each([
+    ["Marina Bay（首都）", 103.8545, 1.2834], ["Changi 機場（東）", 103.9915, 1.3644], ["Tuas（西）", 103.64, 1.3], ["Admiralty（北）", 103.8, 1.44], ["Raffles Lighthouse（南）", 103.7439, 1.1597],
+    ["Pulau Ubin", 103.96, 1.405], ["Pulau Tekong", 104.05, 1.41], ["Sentosa", 103.8303, 1.2494], ["Jurong Island", 103.7, 1.265], ["Pulau Semakau", 103.758, 1.211], ["Woodlands（邊境）", 103.787, 1.437], ["Kranji（邊境）", 103.762, 1.4254],
+  ] as const)("%s 屬於新加坡", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).toBe("SG");
+  });
+  it.each([
+    ["Johor Bahru（馬來西亞）", 103.7414, 1.4927], ["Danga Bay（柔佛）", 103.727, 1.4785], ["Pasir Gudang（柔佛）", 103.9, 1.47], ["Batam Centre（印尼）", 104.0305, 1.1262], ["Bintan（印尼）", 104.5, 1.1],
+  ] as const)("%s 不屬於新加坡", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).not.toBe("SG");
+  });
+  // 柬埔寨第 0 波（2026-12-18）：判國框 132 個、插在 VN 之前（框由 0.01° 格網貪婪矩形產生，覆蓋 99.58%）；首都、四端、離島、邊境城鎮判成 KH，鄰國邊境城鎮不判成 KH
+  it.each([
+    ["金邊", 104.9282, 11.5564], ["暹粒", 103.8567, 13.3633], ["馬德望", 103.1986, 13.0957], ["西哈努克市", 103.5273, 10.6275],
+    ["白馬", 104.325, 10.4829], ["貢布", 104.181, 10.6104], ["上丁", 105.969, 13.5259], ["班隆（臘塔納基里）", 106.9873, 13.7394],
+    ["波貝（泰國邊境）", 102.5617, 13.6575], ["巴韋（越南邊境）", 106.133, 11.07], ["奧斯瑪（泰國邊境）", 103.705, 14.313],
+    ["占耶姆（泰國邊境）", 102.93, 11.68], ["戈公", 102.983, 11.6153], ["戈龍島", 103.284, 10.722], ["戈當島（外海）", 103.139, 10.299],
+    ["Poulo Wai（最南離島）", 102.8883, 9.9235], ["安隆文（北端）", 104.064, 14.257],
+  ] as const)("%s 屬於柬埔寨", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).toBe("KH");
+  });
+  it.each([
+    ["Aranyaprathet（泰國）", 102.503, 13.689], ["Trat（泰國）", 102.513, 12.243], ["Chanthaburi（泰國）", 102.103, 12.611],
+    ["Mộc Bài（越南）", 106.23, 11.08], ["Hà Tiên（越南）", 104.488, 10.383], ["Châu Đốc（越南）", 105.119, 10.705],
+    ["Phú Quốc（越南）", 103.984, 10.227], ["Tây Ninh（越南）", 106.1, 11.31], ["Pakse（寮國）", 105.78, 15.12],
+  ] as const)("%s 不屬於柬埔寨", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).not.toBe("KH");
+  });
+  // 東帝汶第 0 波（2026-12-18）：判國框 32 個（99.84%）；首都、四極、離島、飛地判成 TL；印尼西帝汶與 Alor 島的邊境城鎮不判成 TL。TL 排在 ID 之前（判國依順序，第一個命中就算）
+  it.each([
+    ["Dili（首都）", 125.5736, -8.5569], ["Baucau", 126.4583, -8.4667], ["Suai（南岸）", 125.2569, -9.3167], ["Same", 125.6, -9.0],
+    ["Pante Macassar（Oecusse 飛地）", 124.3786, -9.2], ["Atauro 島北端", 125.57, -8.15], ["Tutuala（東端）", 127.24, -8.41], ["Jaco 島", 127.31, -8.46],
+    ["Batugade（西北邊界）", 125.0, -8.93], ["Maliana", 125.2, -8.99],
+  ] as const)("%s 屬於東帝汶", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).toBe("TL");
+  });
+  it.each([
+    ["Atambua（印尼，邊界西側）", 124.8928, -9.1061], ["Kefamenanu（印尼）", 124.4781, -9.4467], ["Kupang（印尼）", 123.6, -10.17], ["Kalabahi（印尼 Alor 島）", 124.5167, -8.2167],
+    ["Betun（印尼）", 124.8833, -9.6], ["Darwin（澳洲）", 130.8456, -12.4634],
+  ] as const)("%s 不屬於東帝汶", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).not.toBe("TL");
+  });
+
+  // 汶萊第 0 波（2026-12-18）：判國框 135 個（覆蓋汶萊 mukim 面 99.66%）；首都、四個極端點、離岸島與邊境城鎮判成 BN；砂拉越的 Limbang、Miri 一帶不判成 BN
+  it.each([
+    ["Bandar Seri Begawan", 114.9398, 4.8903], ["Kuala Belait", 114.1932, 4.5845], ["Muara", 115.0702, 5.0263], ["Bangar（Temburong）", 115.0724, 4.7076],
+    ["Kuala Lurah（邊境）", 114.8172, 4.7508], ["Pulau Selirong", 115.1222, 4.888],
+  ] as const)("%s 屬於汶萊", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).toBe("BN");
+  });
+  it.each([
+    ["Limbang（砂拉越）", 115.0093, 4.7534], ["Miri（砂拉越）", 113.9856, 4.3995], ["Lawas（砂拉越）", 115.4, 4.85], ["Lutong（砂拉越）", 114.0, 4.47],
+  ] as const)("%s 不屬於汶萊", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).not.toBe("BN");
+  });
   // 馬來西亞（2026-12-18）：判國框 173 個，插在 TH、ID 之前；首都、四端點、離島、邊境城鎮判成 MY；新加坡、汶萊、泰南、印尼邊境城鎮不判成 MY
   it.each([
     ["Kuala Lumpur", 101.6869, 3.139], ["Putrajaya", 101.6953, 2.9264], ["Labuan", 115.2308, 5.2831], ["Kota Kinabalu", 116.0735, 5.9804], ["Kuching", 110.3593, 1.5535],
@@ -603,14 +658,22 @@ describe("countries", () => {
 
   it("印尼矩形不與其他國家矩形重疊（只可共用邊）", () => {
     const id = COUNTRIES.find((c) => c.code === "ID")!.bboxes;
+    // 新加坡（2026-12-18）南緣框到 1.115°N，與印尼框（北界 1.15°N）有 0.035° 帶狀重疊；判國取清單第一個命中，這條帶判印尼（此帶沒有新加坡資料點），故新加坡不在此檢查
+    // 東帝汶（TL）例外：印尼西帝汶的矩形整片罩住 Oecusse 飛地與東帝汶西部，兩國矩形必然重疊；判國依順序第一個命中就算，所以 TL 排在 ID 之前（下一個測試守住順序）
     // 馬來西亞（判國順序在前，重疊處先判 MY）與印尼框在邊界沿線有極小重疊（約 1–10 km 的海峽與邊界帶），不列入此檢查
-    for (const other of COUNTRIES.filter((c) => c.code !== "ID" && c.code !== "MY")) {
+    for (const other of COUNTRIES.filter((c) => c.code !== "ID" && c.code !== "SG" && c.code !== "TL" && c.code !== "MY")) {
       for (const [w1, s1, e1, n1] of id) {
         for (const [w2, s2, e2, n2] of other.bboxes) {
           expect(w1 < e2 && w2 < e1 && s1 < n2 && s2 < n1, `ID ${[w1, s1, e1, n1]} × ${other.code} ${[w2, s2, e2, n2]}`).toBe(false);
         }
       }
     }
+  });
+
+  it("東帝汶排在印尼之前（兩國矩形重疊，判國先中 TL）", () => {
+    const codes = COUNTRIES.map((c) => c.code);
+    expect(codes.indexOf("TL")).toBeGreaterThanOrEqual(0);
+    expect(codes.indexOf("TL")).toBeLessThan(codes.indexOf("ID"));
   });
 
   it("印尼有三個時區", () => {
