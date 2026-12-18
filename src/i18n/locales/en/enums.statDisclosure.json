@@ -396,5 +396,15 @@
   "enum.statDisclosure.含補習、服役、受訓、待業等七類，不是失業率。升學、就業與未升學未就業相加不等於畢業生人數（來源未歸類約 0.4–0.7%）。學年為民國學年。": "Seven categories including cram school, military service, training and job seeking; not an unemployment rate. Progression, employment and neither do not sum to the graduate count (about 0.4–0.7% unclassified in the source). School years follow the ROC calendar.",
   "enum.statDisclosure.人次不是人數；每千人以同年 18 歲以上人口為分母（授權待確認）；連江縣來源未涵蓋。": "Enrolments, not people; per-1,000 uses the population aged 18+ of the same year (license to be confirmed); Lienchiang is not covered by the source.",
   "enum.statDisclosure.立案短期補習班名冊快照（2026-08-07），不含規模；0 家是真零。": "Snapshot of the register of licensed short-term cram schools (2026-08-07); size is not counted; 0 is a true zero.",
-  "enum.statDisclosure.家數÷5～17 歲戶籍人口；人口不足 300 人遮蔽，授權待確認。": "Schools ÷ registered population aged 5–17; suppressed below 300 people; license to be confirmed."
+  "enum.statDisclosure.家數÷5～17 歲戶籍人口；人口不足 300 人遮蔽，授權待確認。": "Schools ÷ registered population aged 5–17; suppressed below 300 people; license to be confirmed.",
+  "enum.statDisclosure.只含台電購入的再生能源，不含自用、轉供、直供；不是縣市再生能源總發電量。": "Only renewable energy purchased by Taipower; self-use, wheeling and direct supply are excluded. Not a county's total renewable generation.",
+  "enum.statDisclosure.同意備案核准容量，不是完工併網；來源空值與「-」是無資料，不是 0；資料停在 2023 年。": "Approved capacity under the permit scheme, not built or grid-connected; blank and \"-\" in the source mean no data, not 0; data stops at 2023.",
+  "enum.statDisclosure.同意備案核准容量，不是完工併網；來源累計把年度「-」計為 0，0 只能讀成「無資料或 0」。": "Approved capacity under the permit scheme, not built or grid-connected; the cumulative source counts a yearly \"-\" as 0, so 0 can only be read as \"no data or 0\".",
+  "enum.statDisclosure.當年度新核准的同意備案，不是完工併網；舊年份來源標「-」是無資料，不是 0。": "Permits newly approved in the year, not built or grid-connected; a \"-\" in earlier years means no data, not 0.",
+  "enum.statDisclosure.未列出的鄉鎮是無管線供氣，不是 0；來源檔標示 114 年，戶數與 2025 年底相同，尚未向能源署確認。": "Townships not listed have no pipeline gas supply, which is not 0; the source file is labelled ROC 114 but its household counts match end-2025 (not yet confirmed with the Energy Administration).",
+  "enum.statDisclosure.來源檔標示 115 年，戶數與 2025 年底相同，尚未向能源署確認；2023、2024 來源沒有檔，不內插；2017 分母口徑不同，未發布。": "The source file is labelled ROC 115 but its household counts match end-2025 (not yet confirmed with the Energy Administration); no source files for 2023 and 2024, not interpolated; 2017 uses a different denominator and is not published.",
+  "enum.statDisclosure.賣在哪裡，不等於車主住哪裡；每站＝同月銷量÷同檔站數，連江縣僅 1～3 站，每站數字不穩。": "Where fuel is sold, not where drivers live; per station = monthly sales ÷ stations that month, and Lienchiang has only 1–3 stations so per-station figures are unstable.",
+  "enum.statDisclosure.查報均價，不是每家實際售價；分級跨月固定，早期多落在較低級。": "Reported average, not each shop's actual price; classes are fixed across months, so early months mostly fall in lower classes.",
+  "enum.statDisclosure.包制、表制、LED 三類分開，不可直接相加；每千人＝全年度數÷年底戶籍人口×1000。": "Flat-rate, metered and LED are separate categories and cannot be added directly; per 1,000 = annual kWh ÷ year-end registered population × 1,000.",
+  "enum.statDisclosure.LED 用電量占路燈用電合計（包制＋表制＋LED）；任一類缺值則標缺。": "LED electricity as a share of total street lighting (flat-rate + metered + LED); missing if any part is missing."
 }

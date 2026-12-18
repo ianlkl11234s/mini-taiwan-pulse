@@ -17441,6 +17441,62 @@
   ]
  },
  {
+  "key": "statsFuelStationDieselPerStation",
+  "country": "TW",
+  "datasets": [
+   "tw_fuel_station_sales_county_monthly"
+  ]
+ },
+ {
+  "key": "statsFuelStationDieselSales",
+  "country": "TW",
+  "datasets": [
+   "tw_fuel_station_sales_county_monthly"
+  ]
+ },
+ {
+  "key": "statsFuelStationGasolinePerStation",
+  "country": "TW",
+  "datasets": [
+   "tw_fuel_station_sales_county_monthly"
+  ]
+ },
+ {
+  "key": "statsFuelStationGasolineSales",
+  "country": "TW",
+  "datasets": [
+   "tw_fuel_station_sales_county_monthly"
+  ]
+ },
+ {
+  "key": "statsGasCountyHouseholds",
+  "country": "TW",
+  "datasets": [
+   "tw_natural_gas_penetration_county_annual"
+  ]
+ },
+ {
+  "key": "statsGasCountyScope",
+  "country": "TW",
+  "datasets": [
+   "tw_natural_gas_penetration_county_annual"
+  ]
+ },
+ {
+  "key": "statsGasTownshipCustomers",
+  "country": "TW",
+  "datasets": [
+   "tw_natural_gas_customers_township"
+  ]
+ },
+ {
+  "key": "statsGasTownshipShare",
+  "country": "TW",
+  "datasets": [
+   "tw_natural_gas_customers_township"
+  ]
+ },
+ {
   "key": "statsGbCropArableShare",
   "country": "GB",
   "datasets": [
@@ -18918,6 +18974,13 @@
   ]
  },
  {
+  "key": "statsLpg20kgPrice",
+  "country": "TW",
+  "datasets": [
+   "tw_lpg_20kg_price_county_monthly"
+  ]
+ },
+ {
   "key": "statsMarineDebrisCleanedTonnesCounty",
   "country": "TW",
   "datasets": [
@@ -19492,6 +19555,34 @@
   ]
  },
  {
+  "key": "statsRenewableApprovedCumBiomassKw",
+  "country": "TW",
+  "datasets": [
+   "tw_other_renewable_approved_capacity_county_annual"
+  ]
+ },
+ {
+  "key": "statsRenewableApprovedCumGeothermalKw",
+  "country": "TW",
+  "datasets": [
+   "tw_other_renewable_approved_capacity_county_annual"
+  ]
+ },
+ {
+  "key": "statsRenewableApprovedCumSmallHydroKw",
+  "country": "TW",
+  "datasets": [
+   "tw_other_renewable_approved_capacity_county_annual"
+  ]
+ },
+ {
+  "key": "statsRenewableApprovedCumWasteKw",
+  "country": "TW",
+  "datasets": [
+   "tw_other_renewable_approved_capacity_county_annual"
+  ]
+ },
+ {
   "key": "statsResidentialElectricity",
   "country": "TW",
   "datasets": [
@@ -19681,6 +19772,20 @@
   ]
  },
  {
+  "key": "statsSolarApprovedCases",
+  "country": "TW",
+  "datasets": [
+   "tw_solar_approved_permits_county_annual"
+  ]
+ },
+ {
+  "key": "statsSolarApprovedKw",
+  "country": "TW",
+  "datasets": [
+   "tw_solar_approved_permits_county_annual"
+  ]
+ },
+ {
   "key": "statsSportsBudgetPerCapita",
   "country": "TW",
   "datasets": [
@@ -19790,6 +19895,55 @@
   "country": "TW",
   "datasets": [
    "state_residential_land_county"
+  ]
+ },
+ {
+  "key": "statsStreetlightFlatKwh",
+  "country": "TW",
+  "datasets": [
+   "tw_streetlight_electricity_county_annual"
+  ]
+ },
+ {
+  "key": "statsStreetlightFlatPer1000",
+  "country": "TW",
+  "datasets": [
+   "tw_streetlight_electricity_county_annual"
+  ]
+ },
+ {
+  "key": "statsStreetlightLedKwh",
+  "country": "TW",
+  "datasets": [
+   "tw_streetlight_electricity_county_annual"
+  ]
+ },
+ {
+  "key": "statsStreetlightLedPer1000",
+  "country": "TW",
+  "datasets": [
+   "tw_streetlight_electricity_county_annual"
+  ]
+ },
+ {
+  "key": "statsStreetlightLedShare",
+  "country": "TW",
+  "datasets": [
+   "tw_streetlight_electricity_county_annual"
+  ]
+ },
+ {
+  "key": "statsStreetlightMeteredKwh",
+  "country": "TW",
+  "datasets": [
+   "tw_streetlight_electricity_county_annual"
+  ]
+ },
+ {
+  "key": "statsStreetlightMeteredPer1000",
+  "country": "TW",
+  "datasets": [
+   "tw_streetlight_electricity_county_annual"
   ]
  },
  {
@@ -20129,6 +20283,34 @@
   ]
  },
  {
+  "key": "statsTpRenewableSolarKw",
+  "country": "TW",
+  "datasets": [
+   "tw_taipower_renewable_purchase_county_annual"
+  ]
+ },
+ {
+  "key": "statsTpRenewableSolarKwh",
+  "country": "TW",
+  "datasets": [
+   "tw_taipower_renewable_purchase_county_annual"
+  ]
+ },
+ {
+  "key": "statsTpRenewableWindKw",
+  "country": "TW",
+  "datasets": [
+   "tw_taipower_renewable_purchase_county_annual"
+  ]
+ },
+ {
+  "key": "statsTpRenewableWindKwh",
+  "country": "TW",
+  "datasets": [
+   "tw_taipower_renewable_purchase_county_annual"
+  ]
+ },
+ {
   "key": "statsTrafficCatDangerousCountCounty",
   "country": "TW",
   "datasets": [
@@ -20441,6 +20623,13 @@
   "country": "TW",
   "datasets": [
    "water_supply_county_historical"
+  ]
+ },
+ {
+  "key": "statsWindApprovedKw",
+  "country": "TW",
+  "datasets": [
+   "tw_wind_approved_capacity_county_annual"
   ]
  },
  {

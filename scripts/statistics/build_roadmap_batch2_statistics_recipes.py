@@ -884,6 +884,74 @@ TW_LIFELONG1_LAYERS = [
              "家數÷5～17 歲戶籍人口；人口不足 300 人遮蔽，授權待確認。"),
 ]
 
+# ── 其他能源（twEnergy1）（2026-12-19；analytics tw-energy-layers；先用 stage_tw_energy_handoff.py 整理，10 個側欄圖層、27 個選項各攤成一個 key）──
+EN_DATA = "能源統計 Energy Statistics"
+EN_TAB = "環境與資源 Environment & Resources"
+EN_TAB_A = "能源：再生能源"
+EN_TAB_B = "能源：天然氣、油品與瓦斯價格"
+EN_TAB_C = "能源：路燈用電"
+EN_MISS = "無資料（來源空值或「-」；不是 0）"
+EN_PIPE = "無管線供氣（不是 0，也不是無資料）"
+EN_PERMIT = "同意備案核准，不是完工併網。"
+EN_PER1000_NOTE = "每千人＝全年度數÷年底戶籍人口×1000。"
+
+
+def en_layer(key, group, group_label, option, label, tab, level, digits, notes, disclosure, status=None, **extra):
+    return dict(key=key, from_handoff=True, group=group, group_label=group_label, option_label=option, label=label, subgroup=tab, tab_group=tab,
+                visual="utilities", theme_dir="infrastructure", digits=digits, notes=notes, status=status or {"missing": EN_MISS}, disclosure=disclosure,
+                location_semantics={"county": "來源分縣市彙整", "township": "來源分鄉鎮市區彙整"}[level], **extra)
+
+
+EN_TP_NOTES = ["只含台電購入，不含自用、轉供、直供。", "不是縣市再生能源總發電量。"]
+EN_TP_DISC = "只含台電購入的再生能源，不含自用、轉供、直供；不是縣市再生能源總發電量。"
+EN_CUM_NOTES = [EN_PERMIT, "來源累計把年度「-」計為 0，故 0 只能讀成「無資料或 0」。", "資料停在 2022 年；單年太稀疏，年度值不上圖。"]
+EN_CUM_DISC = "同意備案核准容量，不是完工併網；來源累計把年度「-」計為 0，0 只能讀成「無資料或 0」。"
+EN_SOLAR_NOTES = [EN_PERMIT, "當年度新核准，不是累計。", "舊年份「-」是無資料，不是 0。"]
+EN_SOLAR_DISC = "當年度新核准的同意備案，不是完工併網；舊年份來源標「-」是無資料，不是 0。"
+EN_GAS_YEAR = "年份由戶數推得（與 2025 年底戶數相同），尚未向能源署確認。"
+EN_GAS_TOWN_DISC = "未列出的鄉鎮是無管線供氣，不是 0；來源檔標示 114 年，戶數與 2025 年底相同，尚未向能源署確認。"
+EN_GAS_COUNTY_DISC = "來源檔標示 115 年，戶數與 2025 年底相同，尚未向能源署確認；2023、2024 來源沒有檔，不內插；2017 分母口徑不同，未發布。"
+EN_FUEL_DISC = "賣在哪裡，不等於車主住哪裡；每站＝同月銷量÷同檔站數，連江縣僅 1～3 站，每站數字不穩。"
+EN_STREET_DISC = "包制、表制、LED 三類分開，不可直接相加；每千人＝全年度數÷年底戶籍人口×1000。"
+
+TW_ENERGY1_LAYERS = [
+    en_layer("statsTpRenewableSolarKwh", "tpRenewable", "台電購入再生能源（年）", "太陽光電・發電量（度）", "台電購入太陽光電發電量（年）", EN_TAB_A, "county", 0, [*EN_TP_NOTES, "發電量＝本年累計購電度數。"], EN_TP_DISC),
+    en_layer("statsTpRenewableWindKwh", "tpRenewable", "台電購入再生能源（年）", "風力・發電量（度）", "台電購入風力發電量（年）", EN_TAB_A, "county", 0, [*EN_TP_NOTES, "發電量＝本年累計購電度數。"], EN_TP_DISC,
+             zero_class=True, first_class_label="0（台電未購入）", zero_note="0＝台電未購入，是有資料的 0，不是無資料。"),
+    en_layer("statsTpRenewableSolarKw", "tpRenewable", "台電購入再生能源（年）", "太陽光電・容量（kW）", "台電購入太陽光電容量（年）", EN_TAB_A, "county", 0, [*EN_TP_NOTES, "容量＝躉購容量。"], EN_TP_DISC),
+    en_layer("statsTpRenewableWindKw", "tpRenewable", "台電購入再生能源（年）", "風力・容量（kW）", "台電購入風力容量（年）", EN_TAB_A, "county", 0, [*EN_TP_NOTES, "容量＝躉購容量。"], EN_TP_DISC,
+             zero_class=True, first_class_label="0（台電未購入）", zero_note="0＝台電未購入，是有資料的 0，不是無資料。"),
+    en_layer("statsWindApprovedKw", "windApproved", "風力同意備案容量（陸域，年）", "陸域風力・容量（kW）", "陸域風力同意備案容量（年）", EN_TAB_A, "county", 0,
+             [EN_PERMIT, "資料停在 2023 年。", "空值與「-」是無資料，不是 0。", "離岸風力僅少數年度、縣市有案，不另開圖層。"], "同意備案核准容量，不是完工併網；來源空值與「-」是無資料，不是 0；資料停在 2023 年。",
+             few_classes=True),
+    *[en_layer(f"statsRenewableApprovedCum{cat}Kw", "renewableApprovedCum", "同意備案核准容量（累計 2015～2022）", opt, label, EN_TAB_A, "county", 0, EN_CUM_NOTES, EN_CUM_DISC,
+               status={}, zero_class=True, first_class_label="無資料或 0", zero_note="來源累計把年度「-」計為 0，故 0 只能讀成「無資料或 0」。")
+      for cat, opt, label in [("Biomass", "生質能", "生質能同意備案容量（累計）"), ("Waste", "廢棄物發電", "廢棄物發電同意備案容量（累計）"),
+                              ("SmallHydro", "小水力", "小水力同意備案容量（累計）"), ("Geothermal", "地熱", "地熱同意備案容量（累計）")]],
+    en_layer("statsSolarApprovedCases", "solarApproved", "太陽光電新核准（年）", "件數", "太陽光電新核准件數（年）", EN_TAB_A, "county", 0, EN_SOLAR_NOTES, EN_SOLAR_DISC),
+    en_layer("statsSolarApprovedKw", "solarApproved", "太陽光電新核准（年）", "容量（kW）", "太陽光電新核准容量（年）", EN_TAB_A, "county", 0, EN_SOLAR_NOTES, EN_SOLAR_DISC),
+    en_layer("statsGasTownshipCustomers", "gasTownship", "天然氣供氣（鄉鎮）", "供氣戶數（戶）", "天然氣供氣戶數（鄉鎮）", EN_TAB_B, "township", 0,
+             ["未列出的鄉鎮＝無管線供氣，不是 0。", "來源檔標示 114 年，戶數與 2025 年底相同（尚未向能源署確認）。", "供氣戶數含非住家戶。"], EN_GAS_TOWN_DISC, status={"not_applicable": EN_PIPE, "missing": EN_MISS}),
+    en_layer("statsGasTownshipShare", "gasTownship", "天然氣供氣（鄉鎮）", "占戶籍戶數（%）", "天然氣供氣戶數占戶籍戶數（鄉鎮）", EN_TAB_B, "township", 1,
+             ["未列出的鄉鎮＝無管線供氣，不是 0。", "來源檔標示 114 年，戶數與 2025 年底相同（尚未向能源署確認）。", "占比分母：鄉鎮戶籍戶數（2025 年底）。"], EN_GAS_TOWN_DISC, status={"not_applicable": EN_PIPE, "missing": EN_MISS}),
+    en_layer("statsGasCountyHouseholds", "gasCounty", "天然氣普及（縣市）", "占縣市戶籍戶數（%）", "天然氣用戶占縣市戶籍戶數", EN_TAB_B, "county", 1,
+             ["全縣市分母，各縣市、各年可比；預設看這個。", "來源檔標示 115 年，戶數與 2025 年底相同（尚未向能源署確認）。", "2023、2024 來源沒有檔，不內插。"], EN_GAS_COUNTY_DISC, status={"not_applicable": EN_PIPE, "missing": EN_MISS}),
+    en_layer("statsGasCountyScope", "gasCounty", "天然氣普及（縣市）", "供氣範圍內普及率（縣市間不可比）", "天然氣供氣範圍內普及率", EN_TAB_B, "county", 1,
+             ["分母只計供氣範圍，縣市間不可比；要比縣市請看「占縣市戶籍戶數」。", "來源檔標示 115 年，戶數與 2025 年底相同（尚未向能源署確認）。", "2023、2024 來源沒有檔，不內插。"], EN_GAS_COUNTY_DISC, status={"not_applicable": EN_PIPE, "missing": EN_MISS}),
+    *[en_layer(f"statsFuelStation{fuel}{kind}", "fuelStation", "加油站汽柴油銷量（月）", opt, label, EN_TAB_B, "county", 1 if per else 0,
+               ["賣在哪裡，不等於車主住哪裡。", *(["每站＝同月銷量÷同檔站數。", "連江縣僅 1～3 站，每站數字不穩。"] if per else [])], EN_FUEL_DISC, status={"missing": EN_MISS}, location_semantics_override="加油站所在縣市")
+      for fuel, kind, per, opt, label in [("Gasoline", "Sales", False, "汽油・月銷量（公秉）", "加油站汽油銷量（月）"), ("Diesel", "Sales", False, "柴油・月銷量（公秉）", "加油站柴油銷量（月）"),
+                                          ("Gasoline", "PerStation", True, "汽油・平均每站（公秉/站）", "加油站汽油平均每站銷量（月）"), ("Diesel", "PerStation", True, "柴油・平均每站（公秉/站）", "加油站柴油平均每站銷量（月）")]],
+    en_layer("statsLpg20kgPrice", "lpgPrice", "桶裝瓦斯 20 公斤均價（月）", "均價（元/桶）", "桶裝瓦斯 20 公斤均價（月）", EN_TAB_B, "county", 0,
+             ["查報均價，不是每家實際售價。", "分級跨月固定，早期多落在較低級。"], "查報均價，不是每家實際售價；分級跨月固定，早期多落在較低級。"),
+    *[en_layer(f"statsStreetlight{cat}{kind}", "streetlight", "路燈用電（年）", opt, label, EN_TAB_C, "county", 0,
+               ["包制、表制、LED 三類分開，不可直接相加。", *([EN_PER1000_NOTE] if kind == "Per1000" else []), *(["屏東、金門表制 2021～2023 無資料。"] if cat == "Metered" else [])], EN_STREET_DISC)
+      for cat, kind, opt, label in [("Flat", "Kwh", "包制・用電量（度）", "包制路燈用電量（年）"), ("Metered", "Kwh", "表制・用電量（度）", "表制路燈用電量（年）"), ("Led", "Kwh", "LED・用電量（度）", "LED 路燈用電量（年）"),
+                                    ("Flat", "Per1000", "包制・每千人（度/千人）", "包制路燈每千人用電量（年）"), ("Metered", "Per1000", "表制・每千人（度/千人）", "表制路燈每千人用電量（年）"), ("Led", "Per1000", "LED・每千人（度/千人）", "LED 路燈每千人用電量（年）")]],
+    en_layer("statsStreetlightLedShare", "streetlightLedShare", "LED 路燈用電占比（年）", "占比（%）", "LED 路燈用電占比（年）", EN_TAB_C, "county", 1,
+             ["LED÷(包制＋表制＋LED)；任一類缺值則標缺。", "LED 用電量常大於包制＋表制，視為獨立類別。"], "LED 用電量占路燈用電合計（包制＋表制＋LED）；任一類缺值則標缺。"),
+]
+
 FAMILIES: dict[str, dict] = {
     "financeAccess": {
         "file": "financeAccessStatisticsRecipes",
@@ -994,6 +1062,15 @@ FAMILIES: dict[str, dict] = {
         "tab_theme": ED_TAB,
         "observation_policy": {"observed_zero": "status observed and value 0 (a township with no registered cram school)", "missing": "value null; no period row for the county; no zero fill", "not_applicable": "Lienchiang is not covered by the community college source", "suppressed": "5-17 population below 300"},
         "layers": TW_LIFELONG1_LAYERS,
+    },
+    "twEnergy1": {
+        "file": "twEnergyStatisticsRecipes",
+        "handoff": "docs/handoff/tw-energy-layers.json",
+        "theme_dir": "infrastructure",
+        "data_theme": EN_DATA,
+        "tab_theme": EN_TAB,
+        "observation_policy": {"observed_zero": "status observed and value 0 (not purchased by Taipower, or approved capacity 0; the cumulative A11 series counts a source dash as 0)", "missing": "value null; the source is blank or a dash; no zero fill", "not_applicable": "township or county without natural gas pipeline supply (not zero, not missing)", "suppressed": "not used"},
+        "layers": TW_ENERGY1_LAYERS,
     },
     "twElec": {
         "file": "twElecStatisticsRecipes",
@@ -1131,7 +1208,9 @@ def build_family(name: str, config: dict, root: Path) -> dict:
                     "digits": layer["format"]["maximumFractionDigits"], "location_semantics": layer["location_semantics"], "source_title": layer["source_title"],
                     "tuple_breaks": {k: v["breaks"] for k, v in (legend.get("by_dimension") or {}).items()}, **spec}
         if spec.get("from_handoff"):
-            spec = {**spec, "breaks": layer["legend"]["breaks"]}
+            spec = {**spec, "breaks": [1, *layer["legend"]["breaks"]] if spec.get("zero_class") else layer["legend"]["breaks"]}  # zero_class：0 自成最淺一級（交付規格：0 獨立一類）
+            if spec.get("location_semantics_override"):
+                spec["location_semantics"] = spec["location_semantics_override"]
         if not layer["enabled"]:
             raise SystemExit(f"{key}: disabled in handoff")
         level = layer["level"]
@@ -1283,7 +1362,7 @@ def build_family(name: str, config: dict, root: Path) -> dict:
                 if len(b) != 5 or b[2] != 0 or sorted(set(b)) != b:
                     raise SystemExit(f"{key}: diverging breaks must be [a, b, 0, c, d], got {b}")
                 continue
-            if sorted(set(b)) != b or not (len(b) == 1 if binary else 2 <= len(b) <= 5) or b[0] <= 0:
+            if sorted(set(b)) != b or not (len(b) == 1 if binary else (1 if spec.get("few_classes") else 2) <= len(b) <= 5) or b[0] <= 0:
                 raise SystemExit(f"{key}: bad breaks {b}")
         zero_note = spec.get("zero_note")
         if zero_note is None and zero:

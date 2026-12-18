@@ -11,6 +11,7 @@ import { demographicsVillageOnlyPeriod, getDemographicsRecipe } from '../data/de
 import { STATISTICS_RECIPES } from '../data/regionalStatisticsRecipes';
 import { TW_TRAFFIC_ENABLED_STATISTICS_KEYS } from '../data/twTrafficStatisticsRecipes';
 import { TW_LIFELONG_ENABLED_STATISTICS_KEYS } from '../data/twLifelongStatisticsRecipes';
+import { TW_ENERGY_ENABLED_STATISTICS_KEYS } from '../data/twEnergyStatisticsRecipes';
 import { regionalStatisticsStore } from './regionalStatisticsStore';
 import type { StatisticsRecipe, StatisticsRelease } from '../data/regionalStatisticsLoader';
 import { layerParamsStore } from './layerParamsStore';
@@ -139,6 +140,7 @@ const NEAREST_DISJOINT_KEYS: ReadonlySet<string> = new Set(['statsTaipeiSewerRat
 type PeriodPolicy = 'strict' | 'sameYear';
 const PERIOD_POLICY: ReadonlyMap<string, PeriodPolicy> = new Map<string, PeriodPolicy>([
   ...TW_TRAFFIC_ENABLED_STATISTICS_KEYS.map((key): [string, PeriodPolicy] => [key, 'strict']),
+  ...TW_ENERGY_ENABLED_STATISTICS_KEYS.map((key): [string, PeriodPolicy] => [key, 'strict']),
   ...TW_LIFELONG_ENABLED_STATISTICS_KEYS.filter(key => key.startsWith('statsCommunityCollegeEnrol')).map((key): [string, PeriodPolicy] => [key, 'sameYear']),
 ]);
 const periodPolicy = (from: string, to: string): PeriodPolicy | undefined => {
