@@ -55,3 +55,15 @@ describe('交通違規舉發：選單切換後的 recipe＝直接開啟的 recip
     expect(legacy.indicatorId).not.toBe(current.indicatorId);
   });
 });
+
+describe('交通違規舉發：目前期別沒有資料的口徑在選單停用（不等切換才報錯）', () => {
+  it('2025 年：每千輛（只有 2023、2024）與舊定義（2003–2022）停用，同為 2025 的口徑可選', async () => {
+    const { canSelectMedicalStatisticsVariant } = await import('../medicalStatisticsSelection');
+    const from = 'statsTrafficTotalCountCounty';
+    regionalStatisticsStore.setSelection(from as never, null);
+    regionalStatisticsStore.setSelection(from as never, { ...statisticsRecipe(from as StatisticsRenderKey) });
+    expect(canSelectMedicalStatisticsVariant(from as never, 'statsTrafficTotalPer1000County' as never)).toBe(false);
+    expect(canSelectMedicalStatisticsVariant(from as never, 'statsTrafficSpeedingLegacyCountCounty' as never)).toBe(false);
+    expect(canSelectMedicalStatisticsVariant(from as never, 'statsTrafficCatRedLightCountCounty' as never)).toBe(true);
+  });
+});

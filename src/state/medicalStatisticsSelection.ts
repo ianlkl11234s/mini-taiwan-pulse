@@ -128,6 +128,9 @@ async function ensureReleaseMetadata(key: keyof LayerVisibility, source: NonNull
 /** 只有臺北市污水接管普及率的新舊口徑適用「最近不重疊期別」退回；其他群組（例：癌症篩檢 2 年窗對 3 年窗、死因 5 年對逐年）不走。 */
 const NEAREST_DISJOINT_KEYS: ReadonlySet<string> = new Set(['statsTaipeiSewerRatePublicTownship', 'statsTaipeiSewerRateLegacyTownship']);
 
+/** 交通違規舉發 30 個口徑的期別範圍各不相同（2003–2022、2023–2024、2025 …）：完整年度也先在選單停用沒有同期別的口徑，不等使用者選了才報錯。 */
+const isTrafficKey = (key: string) => key.startsWith('statsTraffic');
+
 function nearestDisjointPeriod(sourceOption: ReleaseOption, sourceOptions: readonly ReleaseOption[], targetOptions: readonly ReleaseOption[]) {
   if (!targetOptions.length) return undefined;
   const sourcePeriods = new Set(sourceOptions.map(option => `${option.period_start}|${option.period_end}`));
@@ -175,7 +178,8 @@ export function canSelectMedicalStatisticsVariant(from: keyof LayerVisibility, t
   if (!regionalStatisticsStore.getSnapshot(from).selection) return true;
   const sourceOption = selectionOption(from, source);
   if (!sourceOption || !releaseOptions(to, target).length) return true;
-  if (sourceOption.period_start.endsWith('-01-01') && sourceOption.period_end.endsWith('-12-31')) return true;
+  const sameTrafficFamily = isTrafficKey(from) && isTrafficKey(to);
+  if (!sameTrafficFamily && sourceOption.period_start.endsWith('-01-01') && sourceOption.period_end.endsWith('-12-31')) return true;
   return Boolean(resolveVariantOption(from, to));
 }
 
