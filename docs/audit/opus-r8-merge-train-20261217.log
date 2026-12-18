@@ -1,0 +1,119 @@
+=== 10:22 gis-platform #290
+[pr-land 10:25:38] run 49958828403：github_actions in /. - Update #1796943849 → success　https://github.com/ianlkl11234s/gis-platform/actions/runs/49958828403
+[pr-land 10:25:40] run 49958827552：docker in /services/research-gateway - Update #1796943817 → success　https://github.com/ianlkl11234s/gis-platform/actions/runs/49958827552
+[pr-land 10:26:15] run 49958827439：npm_and_yarn in /portal - Update #1796943778 → success　https://github.com/ianlkl11234s/gis-platform/actions/runs/49958827439
+[pr-land 10:26:17] run 49958827275：npm_and_yarn in /services/research-gateway - Update #1796943800 → success　https://github.com/ianlkl11234s/gis-platform/actions/runs/49958827275
+[pr-land 10:26:19] run 49958818416：CI → success　https://github.com/ianlkl11234s/gis-platform/actions/runs/49958818416
+[pr-land 10:26:19] base 分支 CI 全部通過。
+rc=0
+=== 10:26 gis-platform #289
+[pr-land 10:26:25] CI 結果：pass 2
+[pr-land 10:26:38] 可以合併：CI 全綠、mergeable=MERGEABLE、head=f6bfd7209094f30954748f92632f1b3f39cdc4b1
+[pr-land 10:26:42] 已合併，merge commit 311d29a29ab7d33283b5ab17c9321c18ccc666b2
+[pr-land 10:26:42] 等 base 分支出現 merge commit 311d29a29ab7d33283b5ab17c9321c18ccc666b2 的 CI…
+[pr-land 10:27:45] run 49959326905：CI → success　https://github.com/ianlkl11234s/gis-platform/actions/runs/49959326905
+[pr-land 10:27:45] base 分支 CI 全部通過。
+rc=0
+=== 10:27 gis-platform #291
+[pr-land 10:27:51] CI 結果：pass 2
+[pr-land 10:28:04] 可以合併：CI 全綠、mergeable=MERGEABLE、head=a0da5e4f49d55ae0d2420fe19e13350d133ed961
+[pr-land 10:28:08] 已合併，merge commit c84bf631de1e848d83b5e9571f8dc84c786ce4a1
+[pr-land 10:28:08] 等 base 分支出現 merge commit c84bf631de1e848d83b5e9571f8dc84c786ce4a1 的 CI…
+[pr-land 10:29:09] run 49959524141：CI → success　https://github.com/ianlkl11234s/gis-platform/actions/runs/49959524141
+[pr-land 10:29:09] base 分支 CI 全部通過。
+rc=0
+=== 10:29 gis-platform #292
+[pr-land 10:29:15] CI 結果：pass 2
+[pr-land 10:29:28] 可以合併：CI 全綠、mergeable=MERGEABLE、head=96f3b048ad4433018aaadb70160c7928ca3716dc
+[pr-land 10:29:33] 已合併，merge commit 583c9de4e6b2ad3f696367b5da166afef71356e7
+[pr-land 10:29:33] 等 base 分支出現 merge commit 583c9de4e6b2ad3f696367b5da166afef71356e7 的 CI…
+[pr-land 10:30:24] run 49959716712：CI → success　https://github.com/ianlkl11234s/gis-platform/actions/runs/49959716712
+[pr-land 10:30:24] base 分支 CI 全部通過。
+rc=0
+=== 10:30 data-collectors #284
+[pr-land 10:33:57] run 49959889313：pip in / for requests, ijson, websockets, schedule, python-dotenv, flask, boto3, psycopg2-binary, flightradarapi, beautifulsoup4, sgp4, shapely, pyyaml, pyarrow, feedparser, google-genai, numpy, xarray, netcdf4, cfgrib, cdsapi, copernicusmarine, pillow, scipy, scikit-image, pytest, pytest-timeout - Update #1796955360 → success　https://github.com/ianlkl11234s/gis-data-collectors/actions/runs/49959889313
+[pr-land 10:33:58] run 49959888666：github_actions in /. - Update #1796955358 → success　https://github.com/ianlkl11234s/gis-data-collectors/actions/runs/49959888666
+[pr-land 10:34:00] run 49959888455：docker in /. - Update #1796955352 → success　https://github.com/ianlkl11234s/gis-data-collectors/actions/runs/49959888455
+[pr-land 10:34:02] run 49959877021：CI → success　https://github.com/ianlkl11234s/gis-data-collectors/actions/runs/49959877021
+[pr-land 10:37:32] run 49959876773：publish-image → success　https://github.com/ianlkl11234s/gis-data-collectors/actions/runs/49959876773
+[pr-land 10:37:32] base 分支 CI 全部通過。
+rc=0
+=== 10:37 data-collectors #283
+[pr-land 10:37:50] 可以合併：CI 全綠、mergeable=MERGEABLE、head=f99facff29f95ff0234a5685a661cdca55e5fccd
+[pr-land 10:37:55] 已合併，merge commit c1988b05822b19e68474104071bb474e1014647f
+[pr-land 10:37:55] 等 base 分支出現 merge commit c1988b05822b19e68474104071bb474e1014647f 的 CI…
+[pr-land 10:40:59] run 49960904089：publish-image → success　https://github.com/ianlkl11234s/gis-data-collectors/actions/runs/49960904089
+[pr-land 10:41:01] run 49960903981：CI → success　https://github.com/ianlkl11234s/gis-data-collectors/actions/runs/49960903981
+[pr-land 10:41:01] base 分支 CI 全部通過。
+rc=0
+=== 10:41 data-collectors #282
+[pr-land 10:41:19] 可以合併：CI 全綠、mergeable=MERGEABLE、head=f9058fe1482d03739687c3548b0b093e2fab1bba
+[pr-land 10:41:23] 已合併，merge commit de63dfd5f9660d456ea339b0e3c6bfdc9acbe417
+[pr-land 10:41:23] 等 base 分支出現 merge commit de63dfd5f9660d456ea339b0e3c6bfdc9acbe417 的 CI…
+[pr-land 10:43:50] run 49961376964：CI → success　https://github.com/ianlkl11234s/gis-data-collectors/actions/runs/49961376964
+[pr-land 10:44:40] run 49961377157：publish-image → success　https://github.com/ianlkl11234s/gis-data-collectors/actions/runs/49961377157
+[pr-land 10:44:40] base 分支 CI 全部通過。
+rc=0
+=== 10:44 data-collectors #285
+[pr-land 10:44:58] 可以合併：CI 全綠、mergeable=MERGEABLE、head=11b60b500e8b6e4fda28cf003fc11240bc9f80de
+[pr-land 10:45:03] 已合併，merge commit cb7651d06971c64f8b48889d5496dc53009bf34f
+[pr-land 10:45:03] 等 base 分支出現 merge commit cb7651d06971c64f8b48889d5496dc53009bf34f 的 CI…
+[pr-land 10:47:21] run 49961877667：CI → success　https://github.com/ianlkl11234s/gis-data-collectors/actions/runs/49961877667
+[pr-land 10:48:11] run 49961877614：publish-image → success　https://github.com/ianlkl11234s/gis-data-collectors/actions/runs/49961877614
+[pr-land 10:48:11] base 分支 CI 全部通過。
+rc=0
+=== 10:48 data-collectors #287
+[pr-land 10:48:29] 可以合併：CI 全綠、mergeable=MERGEABLE、head=cdcb082729cc72c94ef93d29762697f51aa16c0f
+[pr-land 10:48:35] 已合併，merge commit 6b001dacb60e185ac8959686776681d4edd01ae9
+[pr-land 10:48:35] 等 base 分支出現 merge commit 6b001dacb60e185ac8959686776681d4edd01ae9 的 CI…
+[pr-land 10:52:10] run 49962366920：publish-image → success　https://github.com/ianlkl11234s/gis-data-collectors/actions/runs/49962366920
+[pr-land 10:52:12] run 49962366935：CI → success　https://github.com/ianlkl11234s/gis-data-collectors/actions/runs/49962366935
+[pr-land 10:52:12] base 分支 CI 全部通過。
+rc=0
+=== 10:52 data-collectors #281
+[pr-land 10:52:31] 可以合併：CI 全綠、mergeable=MERGEABLE、head=6e4b398c350b71bfce88770d731bcb1792dd016f
+[pr-land 10:52:36] 已合併，merge commit f2b11ac2c25266b43126d06f4fab29163ef3902c
+[pr-land 10:52:36] 等 base 分支出現 merge commit f2b11ac2c25266b43126d06f4fab29163ef3902c 的 CI…
+[pr-land 10:54:36] run 49962917634：CI → success　https://github.com/ianlkl11234s/gis-data-collectors/actions/runs/49962917634
+[pr-land 10:55:57] run 49962917629：publish-image → success　https://github.com/ianlkl11234s/gis-data-collectors/actions/runs/49962917629
+[pr-land 10:55:57] base 分支 CI 全部通過。
+rc=0
+=== 10:55 pulse-data #237
+[pr-land 10:56:10] 等 base 分支出現 merge commit 55a6b92b2b6cda93d57cf2b7e1ff47b6b5eb3272 的 CI…
+[pr-land 10:58:05] run 49963412337：pip in / for boto3, pyproj, pyyaml, pytest, duckdb - Update #1797010729 → success　https://github.com/ianlkl11234s/pulse-data/actions/runs/49963412337
+[pr-land 10:58:13] run 49963410231：pip in /. - Update #1797010716 → success　https://github.com/ianlkl11234s/pulse-data/actions/runs/49963410231
+[pr-land 10:58:15] run 49963410298：github_actions in /. - Update #1797010719 → success　https://github.com/ianlkl11234s/pulse-data/actions/runs/49963410298
+[pr-land 10:58:17] run 49963405380：CI → success　https://github.com/ianlkl11234s/pulse-data/actions/runs/49963405380
+[pr-land 10:58:17] base 分支 CI 全部通過。
+rc=0
+=== 10:58 pulse-data #238
+[pr-land 10:58:22] CI 結果：pass 2
+[pr-land 10:58:35] 可以合併：CI 全綠、mergeable=MERGEABLE、head=ac166e2a4783a163c8cc01a5efbac5662d8e3bde
+[pr-land 10:58:39] 已合併，merge commit 37bc9eba84a55452bd6ee79f212674965572fb60
+[pr-land 10:58:39] 等 base 分支出現 merge commit 37bc9eba84a55452bd6ee79f212674965572fb60 的 CI…
+[pr-land 11:00:12] run 49963719464：CI → success　https://github.com/ianlkl11234s/pulse-data/actions/runs/49963719464
+[pr-land 11:00:12] base 分支 CI 全部通過。
+rc=0
+=== 11:00 mini-pulse-gis-mcp #141
+[pr-land 11:00:13] PR #141　狀態 OPEN　base main　head 508462eba437d74641a870b97e033e832e7ea990
+[pr-land 11:00:15] CI 檢查已出現（3 項），等它跑完…
+[pr-land 11:00:17] CI 結果：pass 3
+Post "https://api.github.com/graphql": net/http: TLS handshake timeout
+[pr-land 11:00:29] 等 CI 期間 PR 又有新 commit（），剛才的結果不算。請重跑 pr-land。
+rc=1
+=== 11:00 mini-pulse-gis-mcp #142
+[pr-land 11:00:36] CI 結果：pass 2
+[pr-land 11:00:39] 可以合併：CI 全綠、mergeable=MERGEABLE、head=f25b0ac9b40085652a7c6cb9096d488f8a1a6a20
+[pr-land 11:00:45] 已合併，merge commit 0b75c44b3d5b5c97e4db09d10c4fa6282b4437dc
+[pr-land 11:00:45] 等 base 分支出現 merge commit 0b75c44b3d5b5c97e4db09d10c4fa6282b4437dc 的 CI…
+[pr-land 11:02:27] run 49964006320：CI → success　https://github.com/ianlkl11234s/mini-pulse-gis-mcp/actions/runs/49964006320
+[pr-land 11:02:27] base 分支 CI 全部通過。
+rc=0
+=== 11:02 .gis-agent-system #156
+[pr-land 11:02:30] PR #156　狀態 OPEN　base master　head 526a798f81c3175a7e476e99532115ff861e5f5e
+[pr-land 11:02:30] 這個 repo 沒有設定任何 CI workflow，略過等 CI（只檢查能不能合併）。
+[pr-land 11:02:43] 可以合併：repo 無 CI、mergeable=MERGEABLE、head=526a798f81c3175a7e476e99532115ff861e5f5e
+[pr-land 11:02:49] 已合併，merge commit e6149dfc4b05da3f4e68089059ea0b2ef06ecda9
+[pr-land 11:02:49] repo 無 CI，不用等 base 分支。
+rc=0
+DONE

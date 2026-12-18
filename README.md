@@ -30,11 +30,11 @@
 
 | 項目 | 數量 | 來源 |
 |---|---:|---|
-| manifest 登記的 layer key | 2910（資料路徑 A 234／B 192／C 75／D 2368；含 20 個延後載入的國家包 1201 key） | `LAYER_MANIFEST` |
+| manifest 登記的 layer key | 3185（資料路徑 A 234／B 192／C 75／D 2643；含 24 個延後載入的國家包 1476 key） | `LAYER_MANIFEST` |
 | 側欄主題 | 382 個，分 6 大分類 | `THEMES` + `LAYER_MACRO_GROUPS` |
 | 側欄圖層開關（不重複 key） | 2354 | `THEMES` 內的圖層 |
 | 站主限定圖層 | 95 | `GATED_LAYERS` |
-| Agent 倉庫可分析（L2） | 1923／2910（分批核對至倉庫 20261202T142051Z） | [`layer-status-summary.md`](docs/features/general-analysis/layer-status-summary.md)（腳本產生） |
+| Agent 倉庫可分析（L2） | 1923／3185（分批核對至倉庫 20261202T142051Z） | [`layer-status-summary.md`](docs/features/general-analysis/layer-status-summary.md)（腳本產生） |
 
 六大分類（主題數／圖層開關數）：基準 22／99、移動與城市 80／745、公共生活 102／417、安全與治理 58／283、環境與資源 115／712、情報 5／96。
 側欄目錄的登記不等於正式站全部可見：統計比較由 build flag `VITE_STATISTICS_COMPARISONS_ENABLED` 控制，站主限定圖層對一般訪客顯示鎖頭、不下載資料。
@@ -275,7 +275,7 @@ mini-taiwan-pulse/
 
 `master` 有新 commit 時，[`.github/workflows/deploy-workers.yml`](.github/workflows/deploy-workers.yml) 會 build 並部署 Cloudflare Worker：**merge 進 `master` ＝ 直接上線**。網頁走 Workers 靜態資產，圖層大檔走 R2，`/api/*` 轉回 pulse-host（research-gateway、私有研究 sidecar）。路由、標頭與資產同步見 [`deploy/cloudflare/README.md`](deploy/cloudflare/README.md)。
 
-`nginx.conf` 是 Zeabur 時代的路由，目前只剩測試把它當標頭／快取／路由契約讀；2026-11 起 Dockerfile、`entrypoint.sh`、`docker-compose.yml` 已移除。
+Zeabur 時代的 `nginx.conf`、`.dockerignore`、Dockerfile、`entrypoint.sh`、`docker-compose.yml` 已全數移除（ZB-1，2026-12-17）；路由、標頭與快取政策以 `deploy/cloudflare/src/worker.js` 為準，契約測試在 `deploy/cloudflare/worker.test.mjs` 與 `src/map/__tests__/deployContract.test.ts`。
 
 ---
 

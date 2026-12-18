@@ -1,6 +1,6 @@
 """減害服務 public 資產的交付契約（2026-10-06 第二批起含 PMTiles）。
 
-全部檔案 git 管理、由 dist 供檔；nginx 先讀 /data/harm_reduction/ 再 fallback @dist，
+全部檔案 git 管理、由 dist 供檔；Worker（deploy/cloudflare/src/worker.js）先讀 R2 再 fallback dist，
 pull 端整夾 sync 保留同構。upload 腳本刻意不上傳（S3 前綴空），避免 /data 舊檔蓋過 dist 新版。
 """
 import subprocess
@@ -14,12 +14,11 @@ PMTILES = "public/harm_reduction/dui_crash_points_lt2.pmtiles"
 def test_harm_reduction_asset_transport_contract() -> None:
     pull = (ROOT / "scripts/deploy/pull-deploy-assets.sh").read_text()
     upload = (ROOT / "scripts/deploy/upload-deploy-assets.sh").read_text()
-    nginx = (ROOT / "nginx.conf").read_text()
+    worker = (ROOT / "deploy/cloudflare/src/worker.js").read_text()
 
-    block = nginx[nginx.index("location /harm_reduction/"):]
-    block = block[: block.index("}")]
-    assert "root /data;" in block
-    assert "try_files $uri @dist;" in block
+    then_dist = worker[worker.index("const DATA_THEN_DIST = ["):]
+    then_dist = then_dist[: then_dist.index("];")]
+    assert "'harm_reduction'" in then_dist
     assert 'aws s3 sync "$S3/harm_reduction/" "$DATA_DIR/harm_reduction/"' in pull
     assert "public/harm_reduction/" not in upload
 
