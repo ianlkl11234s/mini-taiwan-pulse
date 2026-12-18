@@ -7157,6 +7157,545 @@
   ]
  },
  {
+  "key": "khAdminBoundaries",
+  "country": "KH",
+  "datasets": [
+   "kh_admin_boundaries"
+  ]
+ },
+ {
+  "key": "khAirports",
+  "country": "KH",
+  "datasets": [
+   "kh_airports"
+  ]
+ },
+ {
+  "key": "khAquaculture2011",
+  "country": "KH",
+  "datasets": [
+   "kh_aquaculture_2011"
+  ]
+ },
+ {
+  "key": "khBiodiversityCorridorsOdc",
+  "country": "KH",
+  "datasets": [
+   "kh_biodiversity_corridors_odc"
+  ]
+ },
+ {
+  "key": "khBombing19651975",
+  "country": "KH",
+  "datasets": [
+   "kh_bombing_1965_1975"
+  ]
+ },
+ {
+  "key": "khBridgesOsm",
+  "country": "KH",
+  "datasets": [
+   "kh_bridges_osm"
+  ]
+ },
+ {
+  "key": "khCanalsOdc",
+  "country": "KH",
+  "datasets": [
+   "kh_canals_odc"
+  ]
+ },
+ {
+  "key": "khCommunityForestsOdc",
+  "country": "KH",
+  "datasets": [
+   "kh_community_forests_odc"
+  ]
+ },
+ {
+  "key": "khCroplandOdc",
+  "country": "KH",
+  "datasets": [
+   "kh_cropland_odc"
+  ]
+ },
+ {
+  "key": "khCultureOsm",
+  "country": "KH",
+  "datasets": [
+   "kh_culture_osm"
+  ]
+ },
+ {
+  "key": "khDamsLeveesOdc",
+  "country": "KH",
+  "datasets": [
+   "kh_dams_levees_odc"
+  ]
+ },
+ {
+  "key": "khEconomicLandConcessions",
+  "country": "KH",
+  "datasets": [
+   "kh_economic_land_concessions"
+  ]
+ },
+ {
+  "key": "khElection2023",
+  "country": "KH",
+  "datasets": [
+   "kh_election_2023"
+  ]
+ },
+ {
+  "key": "khElectricityLicensesOdc",
+  "country": "KH",
+  "datasets": [
+   "kh_electricity_licenses_odc"
+  ]
+ },
+ {
+  "key": "khEmissionSourcesClimateTrace",
+  "country": "KH",
+  "datasets": [
+   "kh_emission_sources_climate_trace"
+  ]
+ },
+ {
+  "key": "khErwBaseline",
+  "country": "KH",
+  "datasets": [
+   "kh_erw_baseline"
+  ]
+ },
+ {
+  "key": "khErwCasualtiesKhet",
+  "country": "KH",
+  "datasets": [
+   "kh_erw_casualties_khet"
+  ]
+ },
+ {
+  "key": "khEvChargingOdc",
+  "country": "KH",
+  "datasets": [
+   "kh_ev_charging_odc"
+  ]
+ },
+ {
+  "key": "khFactoriesOsm",
+  "country": "KH",
+  "datasets": [
+   "kh_factories_osm"
+  ]
+ },
+ {
+  "key": "khFisheriesAreasOdc",
+  "country": "KH",
+  "datasets": [
+   "kh_fisheries_areas_odc"
+  ]
+ },
+ {
+  "key": "khFloodDisastersKhet",
+  "country": "KH",
+  "datasets": [
+   "kh_flood_disasters_khet"
+  ]
+ },
+ {
+  "key": "khFloodExtentWfp",
+  "country": "KH",
+  "datasets": [
+   "kh_flood_extent_wfp"
+  ]
+ },
+ {
+  "key": "khFuelOsm",
+  "country": "KH",
+  "datasets": [
+   "kh_fuel_osm"
+  ]
+ },
+ {
+  "key": "khHealthOdc",
+  "country": "KH",
+  "datasets": [
+   "kh_health_odc"
+  ]
+ },
+ {
+  "key": "khHealthOsm",
+  "country": "KH",
+  "datasets": [
+   "kh_health_osm"
+  ]
+ },
+ {
+  "key": "khHeritageOsm",
+  "country": "KH",
+  "datasets": [
+   "kh_heritage_osm"
+  ]
+ },
+ {
+  "key": "khHubsOsm",
+  "country": "KH",
+  "datasets": [
+   "kh_hubs_osm"
+  ]
+ },
+ {
+  "key": "khHydroOsm",
+  "country": "KH",
+  "datasets": [
+   "kh_hydro_osm"
+  ]
+ },
+ {
+  "key": "khIndigenousKhet",
+  "country": "KH",
+  "datasets": [
+   "kh_indigenous_khet"
+  ]
+ },
+ {
+  "key": "khIndustrialZonesOsm",
+  "country": "KH",
+  "datasets": [
+   "kh_industrial_zones_osm"
+  ]
+ },
+ {
+  "key": "khIrrawaddyDolphinGbif",
+  "country": "KH",
+  "datasets": [
+   "kh_irrawaddy_dolphin_gbif"
+  ]
+ },
+ {
+  "key": "khLandPricesPp",
+  "country": "KH",
+  "datasets": [
+   "kh_land_prices_pp"
+  ]
+ },
+ {
+  "key": "khLandRegistrationProgress",
+  "country": "KH",
+  "datasets": [
+   "kh_land_registration_progress"
+  ]
+ },
+ {
+  "key": "khLanduseOsm",
+  "country": "KH",
+  "datasets": [
+   "kh_landuse_osm"
+  ]
+ },
+ {
+  "key": "khLivestock2011",
+  "country": "KH",
+  "datasets": [
+   "kh_livestock_2011"
+  ]
+ },
+ {
+  "key": "khMangrovesOdc",
+  "country": "KH",
+  "datasets": [
+   "kh_mangroves_odc"
+  ]
+ },
+ {
+  "key": "khMarineFisheriesAreas",
+  "country": "KH",
+  "datasets": [
+   "kh_marine_fisheries_areas"
+  ]
+ },
+ {
+  "key": "khMarketsOsm",
+  "country": "KH",
+  "datasets": [
+   "kh_markets_osm"
+  ]
+ },
+ {
+  "key": "khMiningConcessions",
+  "country": "KH",
+  "datasets": [
+   "kh_mining_concessions"
+  ]
+ },
+ {
+  "key": "khOilGasBlocksOdc",
+  "country": "KH",
+  "datasets": [
+   "kh_oil_gas_blocks_odc"
+  ]
+ },
+ {
+  "key": "khPlaceNames",
+  "country": "KH",
+  "datasets": [
+   "kh_place_names"
+  ]
+ },
+ {
+  "key": "khPlacesOsm",
+  "country": "KH",
+  "datasets": [
+   "kh_places_osm"
+  ]
+ },
+ {
+  "key": "khPollingStationsPp",
+  "country": "KH",
+  "datasets": [
+   "kh_polling_stations_pp"
+  ]
+ },
+ {
+  "key": "khPopulation",
+  "country": "KH",
+  "datasets": [
+   "kh_admin_boundaries"
+  ]
+ },
+ {
+  "key": "khPopulationKontur",
+  "country": "KH",
+  "datasets": [
+   "kh_population_kontur"
+  ]
+ },
+ {
+  "key": "khPostBanksOsm",
+  "country": "KH",
+  "datasets": [
+   "kh_post_banks_osm"
+  ]
+ },
+ {
+  "key": "khPostOffices",
+  "country": "KH",
+  "datasets": [
+   "kh_post_offices"
+  ]
+ },
+ {
+  "key": "khPovertyOdc",
+  "country": "KH",
+  "datasets": [
+   "kh_poverty_odc"
+  ]
+ },
+ {
+  "key": "khPowerOsm",
+  "country": "KH",
+  "datasets": [
+   "kh_power_osm"
+  ]
+ },
+ {
+  "key": "khPowerPlantsOdc",
+  "country": "KH",
+  "datasets": [
+   "kh_power_plants_odc"
+  ]
+ },
+ {
+  "key": "khPreschoolsOdc",
+  "country": "KH",
+  "datasets": [
+   "kh_preschools_odc"
+  ]
+ },
+ {
+  "key": "khProtectedAreasOdc",
+  "country": "KH",
+  "datasets": [
+   "kh_protected_areas_odc"
+  ]
+ },
+ {
+  "key": "khRailwaysOdc",
+  "country": "KH",
+  "datasets": [
+   "kh_railways_odc"
+  ]
+ },
+ {
+  "key": "khRailwaysOsm",
+  "country": "KH",
+  "datasets": [
+   "kh_railways_osm"
+  ]
+ },
+ {
+  "key": "khRainfallStationsOdc",
+  "country": "KH",
+  "datasets": [
+   "kh_rainfall_stations_odc"
+  ]
+ },
+ {
+  "key": "khReligiousOsm",
+  "country": "KH",
+  "datasets": [
+   "kh_religious_osm"
+  ]
+ },
+ {
+  "key": "khRiversOdc",
+  "country": "KH",
+  "datasets": [
+   "kh_rivers_odc"
+  ]
+ },
+ {
+  "key": "khRoadFacilitiesOsm",
+  "country": "KH",
+  "datasets": [
+   "kh_road_facilities_osm"
+  ]
+ },
+ {
+  "key": "khRoadsOsm",
+  "country": "KH",
+  "datasets": [
+   "kh_roads_osm"
+  ]
+ },
+ {
+  "key": "khSchoolsOsm",
+  "country": "KH",
+  "datasets": [
+   "kh_schools_osm"
+  ]
+ },
+ {
+  "key": "khSchoolsRoap",
+  "country": "KH",
+  "datasets": [
+   "kh_schools_roap"
+  ]
+ },
+ {
+  "key": "khSocialLandConcessions",
+  "country": "KH",
+  "datasets": [
+   "kh_social_land_concessions"
+  ]
+ },
+ {
+  "key": "khSoilsOdc",
+  "country": "KH",
+  "datasets": [
+   "kh_soils_odc"
+  ]
+ },
+ {
+  "key": "khSpecialEconomicZones",
+  "country": "KH",
+  "datasets": [
+   "kh_special_economic_zones"
+  ]
+ },
+ {
+  "key": "khStationsOsm",
+  "country": "KH",
+  "datasets": [
+   "kh_stations_osm"
+  ]
+ },
+ {
+  "key": "khStayEatOsm",
+  "country": "KH",
+  "datasets": [
+   "kh_stay_eat_osm"
+  ]
+ },
+ {
+  "key": "khSubstationsOdc",
+  "country": "KH",
+  "datasets": [
+   "kh_substations_odc"
+  ]
+ },
+ {
+  "key": "khTelecomTowersOsm",
+  "country": "KH",
+  "datasets": [
+   "kh_telecom_towers_osm"
+  ]
+ },
+ {
+  "key": "khTerrainHillshade",
+  "country": "KH",
+  "datasets": [
+   "kh_terrain"
+  ]
+ },
+ {
+  "key": "khTerrainRelief",
+  "country": "KH",
+  "datasets": [
+   "kh_terrain"
+  ]
+ },
+ {
+  "key": "khTourismOsm",
+  "country": "KH",
+  "datasets": [
+   "kh_tourism_osm"
+  ]
+ },
+ {
+  "key": "khTracksOsm",
+  "country": "KH",
+  "datasets": [
+   "kh_tracks_osm"
+  ]
+ },
+ {
+  "key": "khTransmissionLinesOdc",
+  "country": "KH",
+  "datasets": [
+   "kh_transmission_lines_odc"
+  ]
+ },
+ {
+  "key": "khWaterFacilitiesOsm",
+  "country": "KH",
+  "datasets": [
+   "kh_water_facilities_osm"
+  ]
+ },
+ {
+  "key": "khWeatherStationsIsd",
+  "country": "KH",
+  "datasets": [
+   "kh_weather_stations_isd"
+  ]
+ },
+ {
+  "key": "khWetlandsOdc",
+  "country": "KH",
+  "datasets": [
+   "kh_wetlands_odc"
+  ]
+ },
+ {
+  "key": "khWetlandsOsm",
+  "country": "KH",
+  "datasets": [
+   "kh_wetlands_osm"
+  ]
+ },
+ {
   "key": "krAdminBoundaries",
   "country": "KR",
   "datasets": [

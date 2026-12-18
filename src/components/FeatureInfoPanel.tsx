@@ -22,6 +22,7 @@ import { FI_DATA_KEYS } from "../countries/fi/keys";
 import { DK_DATA_KEYS } from "../countries/dk/keys";
 import { MT_DATA_KEYS } from "../countries/mt/keys";
 import { SG_DATA_KEYS } from "../countries/sg/keys";
+import { KH_DATA_KEYS } from "../countries/kh/keys";
 import { FR_DATA_KEYS } from "../countries/fr/keys";
 import { CA_WAVE_KEYS } from "../countries/ca/keys";
 import { G53_SELF_FOOTER_KEYS } from "../data/atlasLayerTypes";
@@ -68,6 +69,7 @@ const FOOTER_SELF_MANAGED_LAYER_TYPES = new Set<string>([
   ...DK_DATA_KEYS,
   ...MT_DATA_KEYS,
   ...SG_DATA_KEYS,
+  ...KH_DATA_KEYS,
   ...FR_DATA_KEYS,
   "usAdminBoundaries",
   "usPopulation",
