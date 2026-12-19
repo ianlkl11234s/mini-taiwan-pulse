@@ -203,7 +203,7 @@ export const BN_DATA_SPECS: readonly BnLayerSpec[] = [
   {
     key: "bnCadastre", file: "bn_cadastre.pmtiles", sourceId: "bn-cadastre", srcMinzoom: 4, srcMaxzoom: 14, color: "#94a3b8", count: 112_938,
     parts: [
-      line("bn-cadastre-line", "lots", 12, constGetter("all"), { lineWidth: { all: [0.3, 0.7] }, lowZoomLine: { zoom: 14, width: 0.2, opacity: 0.5 } }),
+      line("bn-cadastre-line", "lots", 12, constGetter("all"), { lineWidth: { all: [0.3, 0.7] } }),
       fill("bn-cadastre-fill", "lots", 12, constGetter("all"), { fillOpacity: 0 }),
     ],
     cats: [
