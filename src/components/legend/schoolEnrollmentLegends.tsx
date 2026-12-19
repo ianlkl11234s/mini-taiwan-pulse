@@ -24,7 +24,7 @@ export function SchoolEnrollmentLegend() {
   const levels = params.schoolEnrollmentLevelMask === undefined ? ["elementary"] : selectedMultiSelectValues(params.schoolEnrollmentLevelMask, SCHOOL_LEVEL_OPTIONS.map((o) => o.value));
   const neutral = schoolNeutral(t.isDark);
   const theme = t.isDark ? "dark" : "light";
-  const period = mode === "change" ? i18n.t("legend.civic.schoolEnrPeriodChange") : i18n.t("legend.civic.schoolEnrPeriodYear", { year: year + 1911, roc: year });
+  const period = mode === "change" ? i18n.t("legend.civic.schoolEnrPeriodChange") : i18n.t(mode === "indigenous" ? "legend.civic.schoolEnrPeriodIndigenous" : "legend.civic.schoolEnrPeriodYear", { year: year + 1911, roc: year });
   return <div>
     <LegendTitle zh={localizeLayerName("eduSchoolEnrollment", LAYER_MANIFEST.eduSchoolEnrollment.name, i18n).primary} en="School Enrolment" />
     <LegendNote>{period}</LegendNote>

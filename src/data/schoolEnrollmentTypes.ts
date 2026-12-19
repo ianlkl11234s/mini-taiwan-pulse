@@ -123,7 +123,7 @@ export const SCHOOL_CHANGE_CLASSES = [
 const CHANGE_BREAKS = [-30, -10, 0, 10, 30] as const;
 /** 原住民學生占比級距：1＝5 人以上且 <10%、2＝10–<30%、3＝30–<60%、4＝≥60%；0＝人數過少（少於 5 人）或沒有該校資料。精確人數與占比不輸出。 */
 export const SCHOOL_INDIGENOUS_CLASSES = [
-  { code: 1, label: "5 人以上，占比不到 10%" }, { code: 2, label: "10～30%" }, { code: 3, label: "30～60%" }, { code: 4, label: "60% 以上" },
+  { code: 1, label: "未滿 10%" }, { code: 2, label: "10～30%" }, { code: 3, label: "30～60%" }, { code: 4, label: "60% 以上" },
 ] as const;
 const themeOf = (dark: boolean) => (dark ? "dark" : "light");
 export const schoolNeutral = (dark: boolean) => MAP_CATEGORICAL.neutral[themeOf(dark)];
