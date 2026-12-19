@@ -135,5 +135,9 @@
   "enum.statUnit.張": "licences",
   "enum.statUnit.%": "%",
   "enum.statUnit.件/千輛": "citations per 1,000 vehicles",
-  "enum.statUnit.人次/千人": "enrolments per 1,000"
+  "enum.statUnit.人次/千人": "enrolments per 1,000",
+  "enum.statUnit.公秉": "kilolitres",
+  "enum.statUnit.公秉/站": "kilolitres/station",
+  "enum.statUnit.元/桶": "NT$/cylinder",
+  "enum.statUnit.度/千人": "kWh per 1,000 people"
 }

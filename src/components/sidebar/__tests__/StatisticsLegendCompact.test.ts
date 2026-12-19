@@ -9,9 +9,10 @@ import edu from '../../../data/twEduStatisticsRecipes.catalog.json';
 import traffic from '../../../data/twTrafficStatisticsRecipes.catalog.json';
 import schools from '../../../data/twSchoolsStatisticsRecipes.catalog.json';
 import lifelong from '../../../data/twLifelongStatisticsRecipes.catalog.json';
+import energy from '../../../data/twEnergyStatisticsRecipes.catalog.json';
 
 /** spec §5.32：一般模式圖例預設只留標題、期別、單位、色階、缺值色票；出典、授權、data.gov.tw 代號與註記收進「說明 ›」（機關、授權在圖層「說明・來源」§5.22）。 */
-const batch = new Set([...elec.recipes, ...edu.recipes, ...traffic.recipes, ...schools.recipes, ...lifelong.recipes].map(r => r.layer_key));
+const batch = new Set([...elec.recipes, ...edu.recipes, ...traffic.recipes, ...schools.recipes, ...lifelong.recipes, ...energy.recipes].map(r => r.layer_key));
 describe('統計圖例預設精簡（spec §5.32）', () => {
   it('全部統計 render key：預設輸出不含出典、授權條款、data.gov.tw，且有收合的「說明」鈕', () => {
     expect(STATISTICS_RENDER_KEYS.length).toBeGreaterThan(900);
@@ -39,7 +40,7 @@ describe('統計圖例預設精簡（spec §5.32）', () => {
     expect(SOURCE_NOTE.test('出典：台灣電力公司')).toBe(true);
     expect(SOURCE_NOTE.test('只含電動車專用電價用戶')).toBe(false);
     // 這批 22 層：notes 每則 ≤ 48 字（約兩行）、不含資料集代號
-    expect(batch.size).toBe(61);
+    expect(batch.size).toBe(88);
     for (const recipe of ATLAS_ENABLED_STATISTICS_RECIPES.filter(r => batch.has(r.layer_key))) {
       for (const note of recipe.legend.notes ?? []) {
         expect(SOURCE_NOTE.test(note), `${recipe.layer_key}: ${note}`).toBe(false);

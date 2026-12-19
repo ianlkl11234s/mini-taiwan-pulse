@@ -42,7 +42,7 @@ const EXPECTED_THEME_STRUCTURE = [
   { title: "道路與車輛 Roads & Vehicles", groups: ["車輛登記存量", "道路安全與監測", "駕照與停車"] },
   { title: "交通用地 Transport Land", groups: ["交通用地"] },
   { title: "農林漁牧 Agriculture, Forestry & Fisheries", groups: ["農地與設施", "作物生產", "畜牧用地", "畜牧飼養", "漁業生產", "水產養殖", "森林用地", "農村再生"] },
-  { title: "環境與資源 Environment & Resources", groups: ["用水與供水", "住宅用電", "廢棄物與回收", "水質與污水", "空氣品質", "污染與公害", "環境治理", "用電：部門與機關", "用電：契約別（年）", "國土利用現況", "行動通信基地臺"] },
+  { title: "環境與資源 Environment & Resources", groups: ["用水與供水", "住宅用電", "廢棄物與回收", "水質與污水", "空氣品質", "污染與公害", "環境治理", "用電：部門與機關", "用電：契約別（年）", "能源：再生能源", "能源：天然氣、油品與瓦斯價格", "能源：路燈用電", "國土利用現況", "行動通信基地臺"] },
   { title: "崩塌與水土保持 Landslides & Soil Conservation", groups: ["崩塌", "治山防災工程", "水土保持災害"] },
   { title: "災害風險 Disaster Risk", groups: ["土石流警戒", "社會脆弱度", "遺留坑洞"] },
   { title: MARINE_STATISTICS_THEME_TITLE, groups: ["海洋動物擱淺", "海洋廢棄物"] },

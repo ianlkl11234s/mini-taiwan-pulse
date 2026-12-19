@@ -117,5 +117,8 @@
   "enum.statLocationBasis.學校所在縣市": "学校所在の県市",
   "enum.statLocationBasis.學校所在鄉鎮市區": "学校所在の郷鎮市区",
   "enum.statLocationBasis.社區大學所在縣市": "コミュニティカレッジ所在の県市",
-  "enum.statLocationBasis.補習班立案地址所在鄉鎮市區": "補習班の登録住所の郷鎮市区"
+  "enum.statLocationBasis.補習班立案地址所在鄉鎮市區": "補習班の登録住所の郷鎮市区",
+  "enum.statLocationBasis.來源分縣市彙整": "元データが県市別に集計",
+  "enum.statLocationBasis.來源分鄉鎮市區彙整": "元データが町村区別に集計",
+  "enum.statLocationBasis.加油站所在縣市": "スタンドの所在県市"
 }

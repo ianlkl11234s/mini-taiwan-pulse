@@ -20,6 +20,8 @@ export const PRESENTATION_OVERRIDES: Readonly<Record<string, PresentationOverrid
   statsTaisugarAnnouncedListings: { hide: ['circle'] },
   // 敏感指標不給點密度（2026-11-12 審查決定）：區內隨機點容易被看成個案或死亡地點。
   // 一般財產／暴力犯罪（竊盜、詐欺、強盜、搶奪等）與組織犯罪保留。
+  // 天然氣供氣戶數（鄉鎮）：151 個鄉鎮「無管線供氣」不是 0，點密度會把它們讀成沒有戶數；隨機點也會被讀成用戶位置（2026-12-19）。
+  statsGasTownshipCustomers: { hide: ['dots'] },
   statsHivCasesTownship: { hide: ['dots'] }, // 傳染病個案：HIV
   statsNhiDisabledInsuredTownship: { hide: ['dots'] }, // 健保第五、六類身障人數（含低收入戶身分）：隨機點易被讀成個人所在
   statsHealthTbNewCasesTownship: { hide: ['dots'] }, // 傳染病個案：結核病新案

@@ -62,6 +62,9 @@ import {
   Wind,
   Fish,
   BookOpen,
+  Fuel,
+  Lightbulb,
+  Sun,
   GraduationCap,
   HeartHandshake,
   Hospital,
@@ -321,6 +324,13 @@ const ATLAS_KEY_ICONS: ReadonlyArray<readonly [RegExp, ThemeName, LucideIcon]> =
   [/^statsEducation(?:TownshipElementaryStudents|CountySenior)/, 'education', School],
   [/^statsCommunityCollege/, 'education', GraduationCap],
   [/^statsCramSchool/, 'education', BookOpen],
+  // 其他能源（2026-12-19）：沿用公用事業 GnBu，不新增色票；風力＝Wind、太陽光電＝Sun、其他再生能源＝Zap、天然氣＝Flame、油品／瓦斯價＝Fuel、路燈＝Lightbulb。
+  [/^statsTpRenewableWind|^statsWindApproved/, 'utilities', Wind],
+  [/^statsTpRenewableSolar|^statsSolarApproved/, 'utilities', Sun],
+  [/^statsRenewableApprovedCum/, 'utilities', Zap],
+  [/^statsGas(?:Township|County)/, 'utilities', Flame],
+  [/^statsFuelStation|^statsLpg20kgPrice/, 'utilities', Fuel],
+  [/^statsStreetlight/, 'utilities', Lightbulb],
   [/^statsCompany/, 'labor', Building2],
   // 村里／鄉鎮公司登記與實價登錄彙總（2026-11-27）：公司＝財稅與消費 labor 色票、買賣＝住宅 Oranges，不新增色票。
   [/^stats(?:Village|Township)Company/, 'labor', Building2],

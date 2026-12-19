@@ -135,5 +135,9 @@
   "enum.statUnit.張": "件",
   "enum.statUnit.%": "%",
   "enum.statUnit.件/千輛": "件／1,000台",
-  "enum.statUnit.人次/千人": "延べ人数/千人"
+  "enum.statUnit.人次/千人": "延べ人数/千人",
+  "enum.statUnit.公秉": "キロリットル",
+  "enum.statUnit.公秉/站": "キロリットル/スタンド",
+  "enum.statUnit.元/桶": "台湾ドル/本",
+  "enum.statUnit.度/千人": "kWh/人口1,000人"
 }

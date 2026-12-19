@@ -117,5 +117,8 @@
   "enum.statLocationBasis.學校所在縣市": "County of the school",
   "enum.statLocationBasis.學校所在鄉鎮市區": "Township of the school",
   "enum.statLocationBasis.社區大學所在縣市": "County of the community college",
-  "enum.statLocationBasis.補習班立案地址所在鄉鎮市區": "Township of the cram school's registered address"
+  "enum.statLocationBasis.補習班立案地址所在鄉鎮市區": "Township of the cram school's registered address",
+  "enum.statLocationBasis.來源分縣市彙整": "Compiled by county in the source",
+  "enum.statLocationBasis.來源分鄉鎮市區彙整": "Compiled by township in the source",
+  "enum.statLocationBasis.加油站所在縣市": "County of the station"
 }
