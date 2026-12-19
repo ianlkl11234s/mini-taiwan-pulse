@@ -154,15 +154,15 @@ export function schoolEnrollmentColor(dark: boolean, params: SchoolParams = {}):
 
 /** 無分級的點：填色全透明，只留灰色細框（空心），疊在有資料的點下面也不擋。 */
 export const NEUTRAL_FILL = "rgba(0,0,0,0)";
-/** 描邊：無分級的點用灰色細框，其餘維持白／深色框。 */
+/** 描邊：無分級的點用灰色細框，其餘維持白／深色框。灰框要寫成明確分支：withPointSpec 會把 fallback 換成標準外框。 */
 export function schoolEnrollmentStroke(dark: boolean, params: SchoolParams = {}): { color: unknown; width: unknown } {
   const mode = schoolModeAt(params.mode);
   const year = schoolYearAt(params.year);
   const normal = dark ? "#0f172a" : "#fff";
   // zoom 只能當最外層 interpolate 的輸入：先依 zoom 插值，兩端各放一個 case
   const widthBy = (known: unknown) => ["interpolate", ["linear"], ["zoom"], 5, ["case", known, 0.3, 0.8], 12, ["case", known, 0.8, 1.2]];
-  if (mode === "change") return { color: ["case", changeComparable(), normal, schoolNeutral(dark)], width: widthBy(changeComparable()) };
-  if (mode === "indigenous" && year !== null) return { color: ["case", indigenousKnown(year), normal, schoolNeutral(dark)], width: widthBy(indigenousKnown(year)) };
+  if (mode === "change") return { color: ["case", ["!", changeComparable()], schoolNeutral(dark), normal], width: widthBy(changeComparable()) };
+  if (mode === "indigenous" && year !== null) return { color: ["case", ["!", indigenousKnown(year)], schoolNeutral(dark), normal], width: widthBy(indigenousKnown(year)) };
   return { color: normal, width: ["interpolate", ["linear"], ["zoom"], 5, 0.3, 12, 0.8] };
 }
 /** 繪製順序：有分級的畫在上、無分級的在下；同組內學生數大的在下，小校不被大校蓋住（circle-sort-key，值大者在上）。 */
