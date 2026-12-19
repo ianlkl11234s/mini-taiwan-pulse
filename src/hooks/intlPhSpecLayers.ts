@@ -137,7 +137,10 @@ function pointPaintBase(spec: PhLayerSpec<string>, part: PhPart, isDark: boolean
   };
 }
 
-function lineWidthExpr(part: PhPart): Expr | number {
+/** lowZoomLine 只在 z10 以下有意義；zoom >= 10 會讓 interpolate stops 不嚴格遞增（Mapbox 會整層拒收），視為未設定。 */
+const lowZoomOf = (part: PhPart) => (part.lowZoomLine && part.lowZoomLine.zoom < 10 ? part.lowZoomLine : undefined);
+
+export function lineWidthExpr(part: PhPart): Expr | number {
   if (!part.lineWidth) return ["interpolate", ["linear"], ["zoom"], 10, 1, 14, 2];
   const at = (i: 0 | 1) => {
     const m: unknown[] = ["match", part.cat.expr];
@@ -145,11 +148,11 @@ function lineWidthExpr(part: PhPart): Expr | number {
     m.push(i === 0 ? 0.5 : 1);
     return m;
   };
-  const lz = part.lowZoomLine;
+  const lz = lowZoomOf(part);
   return ["interpolate", ["linear"], ["zoom"], ...(lz ? [lz.zoom, lz.width] : []), 10, at(0), 14, at(1)];
 }
-function lineOpacityExpr(part: PhPart, op: number): Expr | number {
-  const lz = part.lowZoomLine;
+export function lineOpacityExpr(part: PhPart, op: number): Expr | number {
+  const lz = lowZoomOf(part);
   return lz ? ["interpolate", ["linear"], ["zoom"], lz.zoom, op * lz.opacity, 10, op] : op;
 }
 
