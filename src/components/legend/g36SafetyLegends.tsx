@@ -5,9 +5,12 @@ import { enumLabel } from "../../i18n/dataText";
 import { localizeLayerName } from "../../i18n/layerText";
 import { LegendNote, LegendNotesDisclosure, LegendRow, LegendTitle, SwatchDot, SwatchLine } from "./legendKit";
 import { DenseHeatmapLegendRow } from "./legendShared";
+import { paramBool } from "../../layers/layerParamsAccess";
+import { useLayerParams } from "../../state/layerParamsStore";
 import {
   DISASTER_RESOURCE_HOLDER_OPTIONS, FIRING_AGENCY_OPTIONS, NUCLEAR_EPZ_KIND_OPTIONS, TRAFFIC_ACCIDENT_CLASS_OPTIONS,
-  TAICHUNG_A3_PERIOD, TAICHUNG_A3_VEHICLE_OPTIONS, TRAFFIC_ACCIDENT_2026_CLASS_OPTIONS, TRAFFIC_ACCIDENT_2026_PERIOD, TRAFFIC_ACCIDENT_PERIOD, TSUNAMI_SIREN_COLOR,
+  TAICHUNG_A3_PERIOD, TAICHUNG_A3_VEHICLE_OPTIONS, TRAFFIC_ACCIDENT_2026_CLASS_OPTIONS, TRAFFIC_ACCIDENT_2026_PEDESTRIAN_CLASS_OPTIONS, TRAFFIC_ACCIDENT_2026_PERIOD,
+  TRAFFIC_ACCIDENT_PEDESTRIAN_CLASS_OPTIONS, TRAFFIC_ACCIDENT_PERIOD, TSUNAMI_SIREN_COLOR,
 } from "../../data/safetyG36Types";
 
 function CountRows({ domain, options }: { domain: string; options: readonly { value: string; label: string; color: string; count: number }[] }) {
@@ -21,9 +24,10 @@ function CountRows({ domain, options }: { domain: string; options: readonly { va
 
 export function TrafficAccidents2025Legend() {
   const i18n = useLocale();
+  const pedestrianOnly = paramBool(useLayerParams("trafficAccidents2025"), "trafficAccidents2025", "trafficAccidents2025PedestrianOnly");
   return <div>
     <LegendTitle zh={localizeLayerName("trafficAccidents2025", LAYER_MANIFEST.trafficAccidents2025.name, i18n).primary} en="A1/A2 Crashes 2025" />
-    <CountRows domain="trafficAccidentClass" options={TRAFFIC_ACCIDENT_CLASS_OPTIONS} />
+    <CountRows domain="trafficAccidentClass" options={pedestrianOnly ? TRAFFIC_ACCIDENT_PEDESTRIAN_CLASS_OPTIONS : TRAFFIC_ACCIDENT_CLASS_OPTIONS} />
     <DenseHeatmapLegendRow layers={["trafficAccidents2025"]} />
     <LegendNote>
       {i18n.t("legend.civic.trafficAccidents2025Period", { period: TRAFFIC_ACCIDENT_PERIOD })}<br />
@@ -38,9 +42,10 @@ export function TrafficAccidents2025Legend() {
 
 export function TrafficAccidents2026Legend() {
   const i18n = useLocale();
+  const pedestrianOnly = paramBool(useLayerParams("trafficAccidents2026"), "trafficAccidents2026", "trafficAccidents2026PedestrianOnly");
   return <div>
     <LegendTitle zh={localizeLayerName("trafficAccidents2026", LAYER_MANIFEST.trafficAccidents2026.name, i18n).primary} en="A1/A2 Crashes 2026" />
-    <CountRows domain="trafficAccidentClass" options={TRAFFIC_ACCIDENT_2026_CLASS_OPTIONS} />
+    <CountRows domain="trafficAccidentClass" options={pedestrianOnly ? TRAFFIC_ACCIDENT_2026_PEDESTRIAN_CLASS_OPTIONS : TRAFFIC_ACCIDENT_2026_CLASS_OPTIONS} />
     <DenseHeatmapLegendRow layers={["trafficAccidents2026"]} />
     <LegendNote>
       {i18n.t("legend.civic.trafficAccidents2026Period", { period: TRAFFIC_ACCIDENT_2026_PERIOD })}<br />
