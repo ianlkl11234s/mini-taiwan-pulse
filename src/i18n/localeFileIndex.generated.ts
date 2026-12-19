@@ -415,6 +415,7 @@ export const LOCALE_FILE_INDEX: Readonly<Record<string, readonly string[]>> = {
   "enum.sportsOpenStatus": ["enums.sports"],
   "enum.statAvailability": ["enums.statistics"],
   "enum.statBoundary": ["enums.statistics"],
+  "enum.statCoverage": ["enums.statistics"],
   "enum.statDim": ["enums.statistics"],
   "enum.statDimValue": ["enums.statistics"],
   "enum.statLevel": ["enums.statistics"],

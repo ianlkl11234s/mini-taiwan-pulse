@@ -31,9 +31,9 @@ describe('統計圖例預設精簡（spec §5.32）', () => {
   });
 
   it('可用狀態文字不帶英文狀態碼，預設只留短語', () => {
-    expect(availabilityPlain('STALE（歷史期別：已有較新期別，數值本身不受影響）', true)).toBe('歷史期別');
-    expect(availabilityPlain('PARTIAL（部分覆蓋：缺值或未分配項目不補 0，詳見來源說明）')).toBe('部分覆蓋：缺值或未分配項目不補 0，詳見來源說明');
-    expect(availabilityPlain('STALE (historical period: a newer period exists)', true)).toBe('historical period');
+    expect(availabilityPlain('歷史期別（已有較新期別，數值本身不受影響）', true)).toBe('歷史期別');
+    expect(availabilityPlain('部分資料（缺值或未分配項目不補 0，詳見來源說明）')).toBe('部分資料（缺值或未分配項目不補 0，詳見來源說明）');
+    expect(availabilityPlain('Historical period (a newer period exists)', true)).toBe('Historical period');
   });
 
   it('atlas 圖層的註記不再帶出典行（說明・來源已有機關、授權與連結）', () => {

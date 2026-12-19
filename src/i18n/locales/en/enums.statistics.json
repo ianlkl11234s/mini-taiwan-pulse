@@ -6,9 +6,9 @@
   "enum.statLevel.statistical_l1": "Level-1 statistical area",
   "enum.statLevel.statistical_l2": "Level-2 statistical area",
   "enum.statLevel.prosecutor_district": "District Prosecutors' Office jurisdiction",
-  "enum.statAvailability.CURRENT": "CURRENT (latest period)",
-  "enum.statAvailability.STALE": "STALE (historical period: a newer period exists; the values themselves are unaffected)",
-  "enum.statAvailability.PARTIAL": "PARTIAL (partial coverage: missing or unallocated items are not filled with 0; see the source notes)",
+  "enum.statAvailability.CURRENT": "Latest period",
+  "enum.statAvailability.STALE": "Historical period (a newer period exists; the values are not affected)",
+  "enum.statAvailability.PARTIAL": "Partial data (missing or unallocated items are not filled with 0; see the source notes)",
   "enum.statDim.crop": "Crop",
   "enum.statDim.season": "Crop season",
   "enum.statDim.year": "Year",
@@ -622,5 +622,11 @@
   "enum.statDimValue.ownership.county_city": "County or city",
   "enum.statDimValue.ownership.private": "Private",
   "enum.statMetric.高中職應屆畢業生升學率": "Senior-secondary graduates: progression rate",
-  "enum.statMetric.高中職應屆畢業生未升學未就業比率": "Senior-secondary graduates: neither studying nor working"
+  "enum.statMetric.高中職應屆畢業生未升學未就業比率": "Senior-secondary graduates: neither studying nor working",
+  "enum.statAvailability.DENIED": "Access not open at the source",
+  "enum.statAvailability.ERROR": "Failed to load data",
+  "enum.statAvailability.UNKNOWN": "Status unknown",
+  "enum.statCoverage.COMPLETE": "Complete",
+  "enum.statCoverage.PARTIAL": "Some areas have data",
+  "enum.statCoverage.UNKNOWN": "Status unknown"
 }

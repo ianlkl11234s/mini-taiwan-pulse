@@ -27,7 +27,7 @@ import { compareCircleReference, compareDotUnit, statisticsRightStoreKey } from 
 import { dataDotUnit, dotTotal } from '../../map/statisticsDots';
 import { CompareStatisticsLegend, type StatisticsLegendPart } from '../compare/CompareStatisticsLegend';
 import { useStatisticsRecipeDetails } from '../../hooks/useStatisticsRecipeDetails';
-import { STATISTICS_CATEGORY_CODE_UNIT, boundaryVersionLabel, humanizeStatisticsText, statisticsDimensionLabel, statisticsDimensionSummary, statisticsDimensionValueLabel, statisticsDisclosure, statisticsLocationBasis, statisticsPeriodLabel, statisticsAvailabilityLabel, statisticsLegendNote } from '../../data/statisticsLabels';
+import { STATISTICS_CATEGORY_CODE_UNIT, boundaryVersionLabel, humanizeStatisticsText, statisticsDimensionLabel, statisticsDimensionSummary, statisticsDimensionValueLabel, statisticsDisclosure, statisticsLocationBasis, statisticsPeriodLabel, statisticsAvailabilityLabel, statisticsCoverageStatusText, statisticsLegendNote } from '../../data/statisticsLabels';
 import { TIME_DIMENSION_KEYS } from '../../data/statisticsSmallMultiples';
 import { unparseableStatisticsReleaseCount } from '../../data/statisticsSelection';
 import { localeStore, useLocale, type LocaleSnapshot } from '../../state/localeStore';
@@ -38,8 +38,7 @@ import { statisticsLicense, statisticsPublisher } from '../../i18n/agencyText';
 /** 出典行（機關、授權、data.gov.tw 代號）不進圖例：在圖層「說明・來源」（spec §5.32／§5.22） */
 /** 「STALE（歷史期別：…）」去掉英文狀態碼；short 只留冒號前的短語（預設圖例用） */
 export function availabilityPlain(label: string, short = false): string {
-  const inner = /[（(]([^）)]+)[）)]/.exec(label)?.[1] ?? label;
-  return short ? inner.split(/[：:]/)[0]!.trim() : inner;
+  return short ? label.split(/[（(]/)[0]!.trim() : label;
 }
 export const SOURCE_NOTE = /^\u51fa\u5178[\uff1a:]/;
 const LIVESTOCK_TOWNSHIP_STATISTICS_DATASET = 'livestock_township_statistics';
@@ -72,7 +71,7 @@ function coverageLine(health: NonNullable<ReturnType<typeof useStatisticsSnapsho
   // 類別型（最高黨等，單位＝類別碼）把類別碼加總成「未分配」沒有意義，不顯示該段（VPB-4：英文出現 "unallocated 0 category code"）
   const categorical = String(health.currency ?? recipe.unit) === STATISTICS_CATEGORY_CODE_UNIT;
   return i18n.t(categorical ? 'statistics.coverageLineCategorical' : 'statistics.coverageLine', {
-    label: statisticsCoverageStatusLabel(isAgri, i18n), status: String(health.coverage_status),
+    label: statisticsCoverageStatusLabel(isAgri, i18n), status: statisticsCoverageStatusText(health.coverage_status, i18n, statisticsCoverageAreaLabel(recipe, i18n)),
     numerator: String(health.coverage_numerator ?? '—'), denominator: String(health.coverage_denominator ?? '—'),
     area: statisticsCoverageAreaLabel(recipe, i18n),
     unallocated: statisticsValueLabel(health.unallocated_total, statisticsUnit(String(health.currency ?? recipe.unit), i18n), i18n),
