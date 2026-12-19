@@ -9384,6 +9384,8 @@ export type GeneratedStaticKey =
   | "smallMultiples.yearLabel"
   | "statistics.area.livestockTownshipRows"
   | "statistics.backToTaiwan"
+  | "statistics.coverage.partialArea"
+  | "statistics.coverage.partialItems"
   | "statistics.coverageLine"
   | "statistics.coverageLineCategorical"
   | "statistics.coverageStatus"

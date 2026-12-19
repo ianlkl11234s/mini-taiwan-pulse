@@ -114,5 +114,7 @@
   "statistics.legend.coverageShort": "Coverage {numerator} / {denominator} {area}",
   "statistics.legend.coveragePartial": "Coverage incomplete",
   "statistics.legend.missingShort": "No data",
-  "statistics.legend.suppressedShort": "Suppressed"
+  "statistics.legend.suppressedShort": "Suppressed",
+  "statistics.coverage.partialArea": "Partial coverage ({area})",
+  "statistics.coverage.partialItems": "All areas covered; some items not included"
 }

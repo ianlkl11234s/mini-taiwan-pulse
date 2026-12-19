@@ -5,7 +5,8 @@ import { placeName, placeNameList } from '../../i18n/placeText';
 import { statisticsLicense, statisticsPublisher } from '../../i18n/agencyText';
 import { statisticsTitle, statisticsUnit } from '../../i18n/statisticsText';
 import type { LocaleSnapshot } from "../../state/localeStore";
-import { boundaryVersionLabel, humanizeStatisticsText, statisticsAvailabilityLabel, statisticsDisclosure, statisticsLocationBasis, statisticsPeriodLabel, statisticsLegendNote } from '../../data/statisticsLabels';
+import { boundaryVersionLabel, humanizeStatisticsText, statisticsAvailabilityLabel, statisticsCoverageStatusText, statisticsDisclosure, statisticsLevelLabel, statisticsLocationBasis, statisticsPeriodLabel, statisticsLegendNote } from '../../data/statisticsLabels';
+import type { StatisticsLevel } from '../../data/regionalStatisticsLoader';
 import { demographicsIndicatorNoteText, demographicsYtdText, type DemographicsYtdParts } from '../../data/demographicsStatisticsRecipes';
 import { atlasCategoryLabel } from '../../data/atlasStatisticsRecipes';
 import { useCompareState } from '../../state/compareStore';
@@ -112,7 +113,7 @@ export function RegionalStatisticsPanel({ props }: { props: Record<string, unkno
     {props.boundary_semantics != null && <Row label={t('popup.regionalStatistics.boundaryRole')} value={humanizeStatisticsText(String(props.boundary_semantics))} />}
     {props.source_statistical_boundary_version != null && <Row label={t('popup.regionalStatistics.statRefVersion')} value={boundaryVersionLabel(props.source_statistical_boundary_version, i18n)} />}
     {props.availability != null && <Row label={t('popup.regionalStatistics.availability')} value={statisticsAvailabilityLabel(String(props.availability), i18n)} />}
-    {props.coverage_status != null && <Row label={t('popup.regionalStatistics.coverageStatus')} value={String(props.coverage_status)} />}
+    {props.coverage_status != null && <Row label={t('popup.regionalStatistics.coverageStatus')} value={statisticsCoverageStatusText(String(props.coverage_status), i18n, typeof props.area_level === 'string' ? statisticsLevelLabel(props.area_level as StatisticsLevel, i18n) : undefined, props.coverage_numerator != null && props.coverage_numerator === props.coverage_denominator)} />}
     {props.coverage_numerator != null && props.coverage_denominator != null && <Row label={t('popup.regionalStatistics.coverageCount')} value={`${String(props.coverage_numerator)}／${String(props.coverage_denominator)}`} />}
     {props.method_version != null && <Row label={t('popup.regionalStatistics.methodVersion')} value={String(props.method_version)} />}
     {typeof props.attribution === 'string' && <Row label={t('popup.regionalStatistics.attribution')} value={props.attribution} />}

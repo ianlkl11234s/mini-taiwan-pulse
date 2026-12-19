@@ -6,9 +6,9 @@
   "enum.statLevel.statistical_l1": "第1級統計区",
   "enum.statLevel.statistical_l2": "第2級統計区",
   "enum.statLevel.prosecutor_district": "地方検察署の管轄区",
-  "enum.statAvailability.CURRENT": "CURRENT（最新期間）",
-  "enum.statAvailability.STALE": "STALE（過去の期間：より新しい期間あり。数値自体には影響なし）",
-  "enum.statAvailability.PARTIAL": "PARTIAL（部分カバー：欠損・未配分の項目は0で補わない。詳細は出典の説明を参照）",
+  "enum.statAvailability.CURRENT": "利用可能",
+  "enum.statAvailability.STALE": "過去の期間（より新しい期間あり。数値自体には影響なし）",
+  "enum.statAvailability.PARTIAL": "一部のデータ（欠損・未配分の項目は0で補わない。詳細は出典の説明を参照）",
   "enum.statDim.crop": "作物",
   "enum.statDim.season": "作期",
   "enum.statDim.year": "年度",
@@ -622,5 +622,11 @@
   "enum.statDimValue.ownership.county_city": "県市立",
   "enum.statDimValue.ownership.private": "私立",
   "enum.statMetric.高中職應屆畢業生升學率": "高校・職業学校卒業生の進学率",
-  "enum.statMetric.高中職應屆畢業生未升學未就業比率": "高校・職業学校卒業生の進学も就業もしていない割合"
+  "enum.statMetric.高中職應屆畢業生未升學未就業比率": "高校・職業学校卒業生の進学も就業もしていない割合",
+  "enum.statAvailability.DENIED": "出典側で利用不可",
+  "enum.statAvailability.ERROR": "データの読み込みに失敗",
+  "enum.statAvailability.UNKNOWN": "状態不明",
+  "enum.statCoverage.COMPLETE": "すべて揃っている",
+  "enum.statCoverage.PARTIAL": "一部の地域にデータあり",
+  "enum.statCoverage.UNKNOWN": "状態不明"
 }

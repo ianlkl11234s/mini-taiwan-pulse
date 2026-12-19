@@ -33,7 +33,7 @@ describe('統計人讀標籤：不傳 i18n＝原中文', () => {
     expect(statisticsLevelLabel('township')).toBe('鄉鎮市區');
     expect(boundaryVersionLabel('COUNTY_MOI_1140318')).toBe('內政部縣市界（114 年 3 月 18 日版）');
     expect(boundaryVersionLabel(undefined)).toBe('未提供');
-    expect(statisticsAvailabilityLabel('CURRENT')).toBe('CURRENT（最新期別）');
+    expect(statisticsAvailabilityLabel('CURRENT')).toBe('資料可用');
   });
 
   it('中文介面傳 i18n 也與原中文一致', () => {
@@ -58,7 +58,7 @@ describe('統計人讀標籤：外文語系', () => {
     expect(statisticsLevelLabel('county', en)).toBe('County/City');
     expect(boundaryVersionLabel('COUNTY_MOI_1140318', en)).toBe('MOI county/city boundaries (version of March 18, 2025)');
     expect(boundaryVersionLabel('nope', en)).toBe('Unnamed reference boundary version');
-    expect(statisticsAvailabilityLabel('PARTIAL', ja)).toMatch(/^PARTIAL（部分カバー/);
+    expect(statisticsAvailabilityLabel('PARTIAL', ja)).toMatch(/^一部のデータ/);
   });
 
   it('篩選摘要用外文標點與分隔', () => {

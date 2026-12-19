@@ -35,17 +35,38 @@ export function statisticsPeriodLabel(release: Pick<StatisticsRelease, 'period_s
 }
 
 /**
- * health.availability 的顯示文字。STALE 是上游 health_policy「歷史或舊快照，仍可顯示但須標示」：
- * 已有更新期別，不代表數值錯誤；原代碼保留在括號前方便對照。
+ * health.availability（資料可用狀態）與 coverage_status（涵蓋狀態）的顯示文字：只顯示白話，不顯示英文代碼。
+ * 已知代碼來源：gis-platform migration 410 的 availability CHECK（CURRENT／STALE／PARTIAL／ERROR／DENIED）、
+ * 缺紀錄時 get_stat_health 補 UNKNOWN；coverage 取 bundle provenance.coverage 的 status（目前只有 COMPLETE／PARTIAL）。
+ * CURRENT 只代表這份資料可用：上游歷史期別多半也標 CURRENT，不可譯成「最新期別」。
+ * 未知代碼一律顯示「狀態未知」，不冒充完整或最新；新增代碼要同步補這裡與 enum.statAvailability／enum.statCoverage 三語（測試會擋）。
  */
-const AVAILABILITY_LABELS: Record<string, string> = {
-  CURRENT: 'CURRENT（最新期別）',
-  STALE: 'STALE（歷史期別：已有較新期別，數值本身不受影響）',
-  PARTIAL: 'PARTIAL（部分覆蓋：缺值或未分配項目不補 0，詳見來源說明）',
+export const STATISTICS_AVAILABILITY_CODES = ['CURRENT', 'STALE', 'PARTIAL', 'DENIED', 'ERROR', 'UNKNOWN'] as const;
+export const STATISTICS_COVERAGE_CODES = ['COMPLETE', 'PARTIAL', 'UNKNOWN'] as const;
+type AvailabilityCode = typeof STATISTICS_AVAILABILITY_CODES[number];
+const AVAILABILITY_LABELS: Record<AvailabilityCode, string> = {
+  CURRENT: '資料可用',
+  STALE: '歷史期別（已有較新期別，數值本身不受影響）',
+  PARTIAL: '部分資料（缺值或未分配項目不補 0，詳見來源說明）',
+  DENIED: '來源未開放存取',
+  ERROR: '資料讀取失敗',
+  UNKNOWN: '狀態未知',
 };
 export function statisticsAvailabilityLabel(value: string, i18n?: I18nContext): string {
-  const zh = AVAILABILITY_LABELS[value] ?? value;
-  return i18n ? enumLabel('statAvailability', value, zh, i18n) : zh;
+  const code: AvailabilityCode = (STATISTICS_AVAILABILITY_CODES as readonly string[]).includes(value) ? value as AvailabilityCode : 'UNKNOWN';
+  const zh = AVAILABILITY_LABELS[code];
+  return i18n ? enumLabel('statAvailability', code, zh, i18n) : zh;
+}
+/** 涵蓋狀態：COMPLETE＝完整；PARTIAL＝部分{層級}有資料（層級依圖層是縣市、鄉鎮或村里，沒傳層級就用「地區」）；其他一律「狀態未知」。 */
+export function statisticsCoverageStatusText(value: string | undefined, i18n?: I18nContext, area?: string, areasAllCovered = false): string {
+  if (value === 'COMPLETE') return i18n ? enumLabel('statCoverage', 'COMPLETE', '完整', i18n) : '完整';
+  if (value === 'PARTIAL') {
+    // 涵蓋筆數＝應有筆數但狀態仍是 PARTIAL（例：署所屬機關不歸縣市）：地區齊全，缺的是項目，不能寫成「部分地區有資料」。
+    if (areasAllCovered) return ui(i18n, 'statistics.coverage.partialItems', '地區齊全，部分項目未納入', {});
+    if (area) return ui(i18n, 'statistics.coverage.partialArea', '部分{area}有資料', { area: i18n?.active === 'en' ? area.toLowerCase() : area });
+    return i18n ? enumLabel('statCoverage', 'PARTIAL', '部分地區有資料', i18n) : '部分地區有資料';
+  }
+  return i18n ? enumLabel('statCoverage', 'UNKNOWN', '狀態未知', i18n) : '狀態未知';
 }
 
 const DIMENSION_LABELS: Record<string, string> = {
