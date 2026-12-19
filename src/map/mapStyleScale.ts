@@ -74,18 +74,8 @@ export const movingPointStrokePaint = (isDark: boolean, opacityFactor = 1) => ({
   "circle-stroke-opacity": Math.min(1, MOVING_POINT.stroke.opacity * opacityFactor),
 });
 
-/**
- * C-5 類別色盤（2026-11-10）：同一機關多階層、原本同色相深淺區分的點圖層（警察、法院、檢察署）改用色相分明的類別色。
- * 兩種底圖各一套、同色相：暗底版在 0.85 透明度疊 `#292828` 對比 ≥ 3.15；淡底版在 0.85 疊 `#f8f8fa` 對比 ≥ 3.4。
- * 順序即挑選順序（貪婪法，前 n 色彼此最遠）：前 4 色兩套 ΔE（OKLab×100）≥ 17.7、
- * 紅綠色弱（protan／deutan）與藍黃色弱（tritan）模擬 ≥ 13；8 色全用時一般 ≥ 10、色弱模擬 ≥ 6。
- * 中性（其他、未分類）用 neutral。新圖層要「類別、無外部語意」的顏色時從這裡取，不要另挑。
- */
-export const MAP_CATEGORICAL = {
-  dark: ["#2d82ff", "#ef4614", "#00daff", "#ffa41b", "#d749c7", "#00b6a6", "#0c9743", "#978fff"],
-  light: ["#216bff", "#d93c0f", "#003e5d", "#652800", "#c23fb4", "#006057", "#07873a", "#4840e0"],
-  neutral: { dark: "#94a3b8", light: "#64748b" },
-} as const;
+import { MAP_CATEGORICAL } from "./categoricalPalette";
+export { MAP_CATEGORICAL };
 export const categoricalColor = (index: number, isDark: boolean) => MAP_CATEGORICAL[themeOf(isDark)][index % MAP_CATEGORICAL.dark.length]!;
 export const categoricalNeutral = (isDark: boolean) => MAP_CATEGORICAL.neutral[themeOf(isDark)];
 

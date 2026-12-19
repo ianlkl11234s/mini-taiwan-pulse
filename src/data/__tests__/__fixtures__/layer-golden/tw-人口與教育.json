@@ -1,5 +1,5 @@
 {
-  "count": 175,
+  "count": 192,
   "gisLayers": {},
   "overlays": {},
   "params": {
@@ -355,6 +355,208 @@
         "statusText": "尚未載入",
         "type": "linkedSelect",
         "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsCommunityCollegeEnrolAnnualPer1000County": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "全年・修課人次",
+            "value": "statsCommunityCollegeEnrolAnnualTotalCounty"
+          },
+          {
+            "label": "全年・每千人人次",
+            "value": "statsCommunityCollegeEnrolAnnualPer1000County"
+          },
+          {
+            "label": "春季班・修課人次",
+            "value": "statsCommunityCollegeEnrolSpringTotalCounty"
+          },
+          {
+            "label": "春季班・每千人人次",
+            "value": "statsCommunityCollegeEnrolSpringPer1000County"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsCommunityCollegeEnrolAnnualPer1000County"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsCommunityCollegeEnrolAnnualTotalCounty": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "全年・修課人次",
+            "value": "statsCommunityCollegeEnrolAnnualTotalCounty"
+          },
+          {
+            "label": "全年・每千人人次",
+            "value": "statsCommunityCollegeEnrolAnnualPer1000County"
+          },
+          {
+            "label": "春季班・修課人次",
+            "value": "statsCommunityCollegeEnrolSpringTotalCounty"
+          },
+          {
+            "label": "春季班・每千人人次",
+            "value": "statsCommunityCollegeEnrolSpringPer1000County"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsCommunityCollegeEnrolAnnualTotalCounty"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsCommunityCollegeEnrolSpringPer1000County": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "全年・修課人次",
+            "value": "statsCommunityCollegeEnrolAnnualTotalCounty"
+          },
+          {
+            "label": "全年・每千人人次",
+            "value": "statsCommunityCollegeEnrolAnnualPer1000County"
+          },
+          {
+            "label": "春季班・修課人次",
+            "value": "statsCommunityCollegeEnrolSpringTotalCounty"
+          },
+          {
+            "label": "春季班・每千人人次",
+            "value": "statsCommunityCollegeEnrolSpringPer1000County"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsCommunityCollegeEnrolSpringPer1000County"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsCommunityCollegeEnrolSpringTotalCounty": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "全年・修課人次",
+            "value": "statsCommunityCollegeEnrolAnnualTotalCounty"
+          },
+          {
+            "label": "全年・每千人人次",
+            "value": "statsCommunityCollegeEnrolAnnualPer1000County"
+          },
+          {
+            "label": "春季班・修課人次",
+            "value": "statsCommunityCollegeEnrolSpringTotalCounty"
+          },
+          {
+            "label": "春季班・每千人人次",
+            "value": "statsCommunityCollegeEnrolSpringPer1000County"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsCommunityCollegeEnrolSpringTotalCounty"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
       },
       {
         "label": "透明度 0.55",
@@ -747,6 +949,91 @@
         ],
         "type": "select",
         "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsCramSchoolCountTownship": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "家數",
+            "value": "statsCramSchoolCountTownship"
+          },
+          {
+            "label": "每千名學齡人口家數",
+            "value": "statsCramSchoolPer1000Township"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsCramSchoolCountTownship"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsCramSchoolPer1000Township": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "家數",
+            "value": "statsCramSchoolCountTownship"
+          },
+          {
+            "label": "每千名學齡人口家數",
+            "value": "statsCramSchoolPer1000Township"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsCramSchoolPer1000Township"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
       },
       {
         "label": "透明度 0.55",
@@ -2206,6 +2493,45 @@
         "status": "ready",
         "type": "linkedSelect",
         "value": "statsDemographicsCountyHouseholdSize"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsDemographicsCountyIlliteracyRate": [
+      {
+        "label": "地理層級／口徑",
+        "options": [
+          {
+            "label": "縣市",
+            "value": "statsDemographicsCountyIlliteracyRate"
+          },
+          {
+            "label": "鄉鎮",
+            "value": "statsDemographicsTownshipIlliteracyRate"
+          },
+          {
+            "label": "村里",
+            "value": "statsDemographicsVillageIlliteracyRate"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsDemographicsCountyIlliteracyRate"
       },
       {
         "label": "資料期別",
@@ -3895,6 +4221,83 @@
         "valueText": "0.55"
       }
     ],
+    "statsDemographicsCountyTertiaryGenderGap": [
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsDemographicsCountyTertiaryShare": [
+      {
+        "label": "地理層級／口徑",
+        "options": [
+          {
+            "label": "縣市",
+            "value": "statsDemographicsCountyTertiaryShare"
+          },
+          {
+            "label": "鄉鎮",
+            "value": "statsDemographicsTownshipTertiaryShare"
+          },
+          {
+            "label": "村里",
+            "value": "statsDemographicsVillageTertiaryShare"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsDemographicsCountyTertiaryShare"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsDemographicsCountyTertiaryShareByAge": [
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
     "statsDemographicsTownshipAgingIndex": [
       {
         "label": "指標／地理層級",
@@ -5375,6 +5778,45 @@
         "status": "ready",
         "type": "linkedSelect",
         "value": "statsDemographicsTownshipHouseholdSize"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsDemographicsTownshipIlliteracyRate": [
+      {
+        "label": "地理層級／口徑",
+        "options": [
+          {
+            "label": "縣市",
+            "value": "statsDemographicsCountyIlliteracyRate"
+          },
+          {
+            "label": "鄉鎮",
+            "value": "statsDemographicsTownshipIlliteracyRate"
+          },
+          {
+            "label": "村里",
+            "value": "statsDemographicsVillageIlliteracyRate"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsDemographicsTownshipIlliteracyRate"
       },
       {
         "label": "資料期別",
@@ -7074,6 +7516,45 @@
         "valueText": "0.55"
       }
     ],
+    "statsDemographicsTownshipTertiaryShare": [
+      {
+        "label": "地理層級／口徑",
+        "options": [
+          {
+            "label": "縣市",
+            "value": "statsDemographicsCountyTertiaryShare"
+          },
+          {
+            "label": "鄉鎮",
+            "value": "statsDemographicsTownshipTertiaryShare"
+          },
+          {
+            "label": "村里",
+            "value": "statsDemographicsVillageTertiaryShare"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsDemographicsTownshipTertiaryShare"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
     "statsDemographicsVillageAgingIndex": [
       {
         "label": "指標／地理層級",
@@ -7377,6 +7858,45 @@
         "status": "ready",
         "type": "linkedSelect",
         "value": "statsDemographicsVillageHouseholdSize"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsDemographicsVillageIlliteracyRate": [
+      {
+        "label": "地理層級／口徑",
+        "options": [
+          {
+            "label": "縣市",
+            "value": "statsDemographicsCountyIlliteracyRate"
+          },
+          {
+            "label": "鄉鎮",
+            "value": "statsDemographicsTownshipIlliteracyRate"
+          },
+          {
+            "label": "村里",
+            "value": "statsDemographicsVillageIlliteracyRate"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsDemographicsVillageIlliteracyRate"
       },
       {
         "label": "資料期別",
@@ -8366,6 +8886,45 @@
         "valueText": "0.55"
       }
     ],
+    "statsDemographicsVillageTertiaryShare": [
+      {
+        "label": "地理層級／口徑",
+        "options": [
+          {
+            "label": "縣市",
+            "value": "statsDemographicsCountyTertiaryShare"
+          },
+          {
+            "label": "鄉鎮",
+            "value": "statsDemographicsTownshipTertiaryShare"
+          },
+          {
+            "label": "村里",
+            "value": "statsDemographicsVillageTertiaryShare"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsDemographicsVillageTertiaryShare"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
     "statsEducationCountyClassCount": [
       {
         "label": "學年度",
@@ -8408,6 +8967,76 @@
         ],
         "type": "select",
         "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsEducationCountySeniorNeither": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "升學率",
+            "value": "statsEducationCountySeniorProgression"
+          },
+          {
+            "label": "未升學未就業比率",
+            "value": "statsEducationCountySeniorNeither"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsEducationCountySeniorNeither"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsEducationCountySeniorProgression": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "升學率",
+            "value": "statsEducationCountySeniorProgression"
+          },
+          {
+            "label": "未升學未就業比率",
+            "value": "statsEducationCountySeniorNeither"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsEducationCountySeniorProgression"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
       },
       {
         "label": "透明度 0.55",
@@ -8867,6 +9496,44 @@
         "statusText": "載入中…",
         "type": "linkedSelect",
         "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsEducationTownshipElementaryStudents": [
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          },
+          {
+            "label": "點密度",
+            "value": "dots"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
       },
       {
         "label": "透明度 0.55",

@@ -52,7 +52,7 @@ export const PROPERTY_VALUE_ADMIN_LEVELS: Record<PropertyValueAdminLevel, Proper
 
 export const PROPERTY_VALUE_ADMIN_LEVEL_OPTIONS = [
   { label: "縣市（19 / 22）", value: "county" },
-  { label: "鄉鎮市區（352 / 368，z6+）", value: "township" },
+  { label: "鄉鎮市區（352 / 368，放大後顯示）", value: "township" },
 ] as const;
 
 export function resolvePropertyValueAdminLevel(levelIdx: number): PropertyValueAdminLevel {

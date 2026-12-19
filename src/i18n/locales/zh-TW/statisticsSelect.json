@@ -21,5 +21,6 @@
   "statisticsSelect.variantPopCompare": "{label}（人口比較）",
   "statisticsSelect.notice.disjoint": "兩種口徑的資料期間不重疊，已切換到最接近的 {period}。",
   "statisticsSelect.notice.villageOnly": "村里層僅有 {period}一期，已切換期別。",
-  "statisticsSelect.notice.villageOnlyNoPeriod": "村里層僅有一期，已切換期別。"
+  "statisticsSelect.notice.villageOnlyNoPeriod": "村里層僅有一期，已切換期別。",
+  "statisticsSelect.notice.sameYear": "全年與春季班的期間不同，已切換到同一年的 {period}。"
 }

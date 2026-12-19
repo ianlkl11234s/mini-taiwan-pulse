@@ -110,7 +110,7 @@ export const ANNUAL_MIN_ZOOM = 7;
 export const ANNUAL_DTM_NODATA = -32767;
 export const ANNUAL_MISSING_YEARS_NOTE = "只有 2017、2018、2023、2024、2025 五年：2019–2022 未納入，2016 以前為林業署另一口徑未納入。";
 export const ANNUAL_V2_NOTE = "2024 為 V2 版（影像 2024-12～2025-05），與縣市統計的 2024 數字不一致。";
-export const ANNUAL_ZOOM_NOTE = "放大到 10 級以上才顯示（低縮放會遺漏小面）。";
+export const ANNUAL_ZOOM_NOTE = "放大後顯示（低縮放會遺漏小面）。";
 
 export function annualYearFilter(idx: number | undefined): unknown[] {
   const year = ANNUAL_YEARS[idx ?? ANNUAL_YEARS.indexOf(ANNUAL_DEFAULT_YEAR)] ?? ANNUAL_DEFAULT_YEAR;

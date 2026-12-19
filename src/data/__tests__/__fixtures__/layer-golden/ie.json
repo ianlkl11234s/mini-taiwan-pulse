@@ -1801,7 +1801,7 @@
         "label": "類別",
         "options": [
           {
-            "label": "公開可用（access=yes／public）",
+            "label": "公開可用",
             "value": "public"
           },
           {
@@ -3294,11 +3294,11 @@
             "value": "council_park"
           },
           {
-            "label": "公園（OSM leisure=park）",
+            "label": "公園（OSM）",
             "value": "osm_park"
           },
           {
-            "label": "公共花園（OSM leisure=garden）",
+            "label": "公共花園（OSM）",
             "value": "osm_garden"
           }
         ],
@@ -3431,11 +3431,11 @@
             "value": "centre"
           },
           {
-            "label": "Townland 50,046（z9 起）",
+            "label": "Townland 50,046（放大後顯示）",
             "value": "townland"
           },
           {
-            "label": "島嶼 334（z9 起）",
+            "label": "島嶼 334（放大後顯示）",
             "value": "island"
           }
         ],

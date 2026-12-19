@@ -9,6 +9,9 @@ import { getLandslideRecipe } from '../data/landslideStatisticsRecipes';
 import { atlasLazyFamily, atlasSelectionRecipe } from '../data/atlasStatisticsRecipes';
 import { demographicsVillageOnlyPeriod, getDemographicsRecipe } from '../data/demographicsStatisticsRecipes';
 import { STATISTICS_RECIPES } from '../data/regionalStatisticsRecipes';
+import { TW_TRAFFIC_ENABLED_STATISTICS_KEYS } from '../data/twTrafficStatisticsRecipes';
+import { TW_LIFELONG_ENABLED_STATISTICS_KEYS } from '../data/twLifelongStatisticsRecipes';
+import { TW_ENERGY_ENABLED_STATISTICS_KEYS } from '../data/twEnergyStatisticsRecipes';
 import { regionalStatisticsStore } from './regionalStatisticsStore';
 import type { StatisticsRecipe, StatisticsRelease } from '../data/regionalStatisticsLoader';
 import { layerParamsStore } from './layerParamsStore';
@@ -24,7 +27,7 @@ const METRIC_DIMENSIONS = new Set(['source_field', 'denominator_period', 'bed_me
 
 /** 切換變體時期別被改動的提示（guidelines §3：不可靜默跳年份）。key = 切換後的圖層。 */
 /** 期別切換提示：存 i18n key＋參數，元件端用 t() 輸出（切語系跟著變）。 */
-export type StatisticsPeriodNotice = { key: 'statisticsSelect.notice.disjoint' | 'statisticsSelect.notice.villageOnly' | 'statisticsSelect.notice.villageOnlyNoPeriod'; vars?: Record<string, string> };
+export type StatisticsPeriodNotice = { key: 'statisticsSelect.notice.disjoint' | 'statisticsSelect.notice.sameYear' | 'statisticsSelect.notice.villageOnly' | 'statisticsSelect.notice.villageOnlyNoPeriod'; vars?: Record<string, string> };
 const periodNotices = new Map<string, StatisticsPeriodNotice>();
 const periodNoticeListeners = new Set<() => void>();
 function setPeriodNotice(key: string, notice: StatisticsPeriodNotice | undefined) {
@@ -92,8 +95,18 @@ function sameIdentityDimensions(source: ReleaseOption | undefined, candidate: Re
   return true;
 }
 
+/** 目標圖層自己的取值轉換與來源層（例：教育占比 times_100）；選單切換重建 selection 時不能漏，否則直接開啟與切換得到不同數值。 */
+function ownTransform(key: string): Pick<StatisticsRecipe, 'valueTransform' | 'sourceLayerKey'> {
+  const own = (STATISTICS_RECIPES as Record<string, { valueTransform?: StatisticsRecipe['valueTransform']; sourceLayerKey?: string }>)[key];
+  return {
+    ...(own?.valueTransform ? { valueTransform: own.valueTransform } : {}),
+    ...(own?.sourceLayerKey ? { sourceLayerKey: own.sourceLayerKey } : {}),
+  };
+}
+
 function storeRecipe(key: keyof LayerVisibility, source: NonNullable<Recipe>): StatisticsRecipe {
   return {
+    ...ownTransform(key),
     layerKey: key, datasetId: source.dataset_id, indicatorId: source.indicator_id,
     level: source.level as StatisticsRecipe['level'], label: source.label,
     dimensions: source.dimensions ?? {}, releaseId: source.releaseId,
@@ -118,6 +131,23 @@ async function ensureReleaseMetadata(key: keyof LayerVisibility, source: NonNull
 /** 只有臺北市污水接管普及率的新舊口徑適用「最近不重疊期別」退回；其他群組（例：癌症篩檢 2 年窗對 3 年窗、死因 5 年對逐年）不走。 */
 const NEAREST_DISJOINT_KEYS: ReadonlySet<string> = new Set(['statsTaipeiSewerRatePublicTownship', 'statsTaipeiSewerRateLegacyTownship']);
 
+/**
+ * 選單切換的期別規則（明列的資料驅動清單，不用 key 前綴比對）：
+ * - strict：各口徑的期別範圍不同（交通違規舉發 2003–2022、2023–2024、2025 …），完整年度也先在選單停用沒有同期別的口徑，不等使用者選了才報錯。
+ * - sameYear：社區大學「全年（1–12 月）」與「春季班（1–6 月）」期別永遠不會相同，改以同一年配對（全年 2025 ↔ 春季班 2025 年 1–6 月）並明示已切換期別；
+ *   春季班 2026 沒有對應的全年，該選項在選單停用。
+ */
+type PeriodPolicy = 'strict' | 'sameYear';
+const PERIOD_POLICY: ReadonlyMap<string, PeriodPolicy> = new Map<string, PeriodPolicy>([
+  ...TW_TRAFFIC_ENABLED_STATISTICS_KEYS.map((key): [string, PeriodPolicy] => [key, 'strict']),
+  ...TW_ENERGY_ENABLED_STATISTICS_KEYS.map((key): [string, PeriodPolicy] => [key, 'strict']),
+  ...TW_LIFELONG_ENABLED_STATISTICS_KEYS.filter(key => key.startsWith('statsCommunityCollegeEnrol')).map((key): [string, PeriodPolicy] => [key, 'sameYear']),
+]);
+const periodPolicy = (from: string, to: string): PeriodPolicy | undefined => {
+  const policy = PERIOD_POLICY.get(from);
+  return policy && policy === PERIOD_POLICY.get(to) ? policy : undefined;
+};
+
 function nearestDisjointPeriod(sourceOption: ReleaseOption, sourceOptions: readonly ReleaseOption[], targetOptions: readonly ReleaseOption[]) {
   if (!targetOptions.length) return undefined;
   const sourcePeriods = new Set(sourceOptions.map(option => `${option.period_start}|${option.period_end}`));
@@ -133,7 +163,7 @@ function nearestDisjointPeriod(sourceOption: ReleaseOption, sourceOptions: reado
   return best;
 }
 
-type VariantResolution = { option: ReleaseOption; samePeriod?: ReleaseOption; disjointPeriod?: ReleaseOption; onlyVillagePeriod?: ReleaseOption; demographicsTarget: ReturnType<typeof getDemographicsRecipe> };
+type VariantResolution = { option: ReleaseOption; samePeriod?: ReleaseOption; sameYearPeriod?: ReleaseOption; disjointPeriod?: ReleaseOption; onlyVillagePeriod?: ReleaseOption; demographicsTarget: ReturnType<typeof getDemographicsRecipe> };
 
 function resolveVariantOption(from: keyof LayerVisibility, to: keyof LayerVisibility): VariantResolution | undefined {
   const source = recipe(from); const target = recipe(to);
@@ -147,9 +177,12 @@ function resolveVariantOption(from: keyof LayerVisibility, to: keyof LayerVisibi
   const onlyVillagePeriod = demographicsTarget?.level === 'village' && targetOptions.length === 1 ? targetOptions[0] : undefined;
   const samePeriod = targetOptions.find(candidate => candidate.period_start === sourceOption?.period_start && candidate.period_end === sourceOption?.period_end && sameIdentityDimensions(sourceOption, candidate));
   const nearestAllowed = NEAREST_DISJOINT_KEYS.has(from) && NEAREST_DISJOINT_KEYS.has(to);
-  const disjointPeriod = samePeriod || onlyVillagePeriod || !sourceOption || !nearestAllowed ? undefined : nearestDisjointPeriod(sourceOption, releaseOptions(from, source), targetOptions);
-  const option = samePeriod ?? onlyVillagePeriod ?? disjointPeriod;
-  return option ? { option, samePeriod, disjointPeriod, onlyVillagePeriod, demographicsTarget } : undefined;
+  const sameYearOption = samePeriod || !sourceOption || periodPolicy(from, to) !== 'sameYear' ? undefined
+    : targetOptions.find(candidate => candidate.period_start.slice(0, 4) === sourceOption.period_start.slice(0, 4) && sameIdentityDimensions(sourceOption, candidate));
+  const disjointPeriod = samePeriod || onlyVillagePeriod || sameYearOption || !sourceOption || !nearestAllowed ? undefined
+    : nearestDisjointPeriod(sourceOption, releaseOptions(from, source), targetOptions);
+  const option = samePeriod ?? onlyVillagePeriod ?? sameYearOption ?? disjointPeriod;
+  return option ? { option, samePeriod, sameYearPeriod: sameYearOption, disjointPeriod, onlyVillagePeriod, demographicsTarget } : undefined;
 }
 
 /**
@@ -165,7 +198,7 @@ export function canSelectMedicalStatisticsVariant(from: keyof LayerVisibility, t
   if (!regionalStatisticsStore.getSnapshot(from).selection) return true;
   const sourceOption = selectionOption(from, source);
   if (!sourceOption || !releaseOptions(to, target).length) return true;
-  if (sourceOption.period_start.endsWith('-01-01') && sourceOption.period_end.endsWith('-12-31')) return true;
+  if (!periodPolicy(from, to) && sourceOption.period_start.endsWith('-01-01') && sourceOption.period_end.endsWith('-12-31')) return true;
   return Boolean(resolveVariantOption(from, to));
 }
 
@@ -178,14 +211,15 @@ export function selectMedicalStatisticsVariant(from: keyof LayerVisibility, to: 
   if (!source || !target) return false;
   const resolved = resolveVariantOption(from, to);
   if (!resolved) return false;
-  const { option, samePeriod, disjointPeriod, demographicsTarget } = resolved;
+  const { option, samePeriod, sameYearPeriod, disjointPeriod, demographicsTarget } = resolved;
   const periodText = demographicsTarget ? demographicsVillageOnlyPeriod(demographicsTarget) : undefined;
   setPeriodNotice(to, samePeriod ? undefined
+    : sameYearPeriod ? { key: 'statisticsSelect.notice.sameYear', vars: { period: `${sameYearPeriod.period_start} ～ ${sameYearPeriod.period_end}` } }
     : disjointPeriod ? { key: 'statisticsSelect.notice.disjoint', vars: { period: disjointPeriod.period_start.slice(0, 7) } }
     : periodText ? { key: 'statisticsSelect.notice.villageOnly', vars: { period: periodText } }
     : { key: 'statisticsSelect.notice.villageOnlyNoPeriod' });
   setPeriodNotice(from, undefined);
-  regionalStatisticsStore.setSelection(to, { layerKey: to, datasetId: target.dataset_id, indicatorId: target.indicator_id, level: target.level as StatisticsRecipe['level'], label: target.label, releaseId: option.release_id, dimensions: option.dimensions, allowReleaseFallback: false, includeHealth: true });
+  regionalStatisticsStore.setSelection(to, { layerKey: to, datasetId: target.dataset_id, indicatorId: target.indicator_id, level: target.level as StatisticsRecipe['level'], label: target.label, releaseId: option.release_id, dimensions: option.dimensions, allowReleaseFallback: false, includeHealth: true, ...ownTransform(to) });
   const opacity = layerParamsStore.getParam(from, `${from}Opacity`);
   if (typeof opacity === 'number') layerParamsStore.setParam(to, `${to}Opacity`, opacity);
   let next = layerVisibilityStore.getAll();

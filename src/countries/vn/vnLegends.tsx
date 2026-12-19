@@ -24,7 +24,7 @@ export function VnAdminBoundariesLegend() {
   const t = useLegendTheme();
   return <div>
     <LegendTitle zh={title} />
-    <LegendRow swatch={<SwatchLine color={BOUNDARY_GRAY[t.isDark ? "dark" : "light"]} />}>{pickL3({ zh: "省界（34 省）", en: "Province boundary (34)", ja: "省界（34 省）" }, locale)}</LegendRow>
+    <LegendRow swatch={<SwatchLine color={BOUNDARY_GRAY[t.isDark ? "dark" : "light"]} />}>{pickL3({ zh: "省界（34 省）", en: "Province boundary (34)", ja: "省境（34 省）" }, locale)}</LegendRow>
     {VN_ADMIN_NOTES.map((n, i) => <LegendNote key={i}>{pickL3(n, locale)}</LegendNote>)}
   </div>;
 }

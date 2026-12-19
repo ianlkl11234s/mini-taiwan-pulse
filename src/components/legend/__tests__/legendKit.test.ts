@@ -1,7 +1,7 @@
 import { createElement, Fragment, type ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { DARK_LEGEND, LEGEND_SWATCH, LegendCompactCtx, LegendFillOpacityCtx, LegendNote, LegendThemeCtx, LegendTitle, LIGHT_LEGEND, SwatchDot, SwatchHatch, SwatchSquare, SwatchSteps } from "../legendKit";
+import { DARK_LEGEND, LEGEND_SWATCH, LegendCompactCtx, LegendFillOpacityCtx, LegendNotesDisclosure, LegendNote, LegendThemeCtx, LegendTitle, LIGHT_LEGEND, SwatchDot, SwatchHatch, SwatchSquare, SwatchSteps } from "../legendKit";
 import { overlayFillOpacity } from "../../../map/legendLayerOpacity";
 import { UrbanDotRow } from "../legendShared";
 import { LEGEND_REGISTRY } from "../../LegendPanel";
@@ -88,6 +88,16 @@ describe("legendKit", () => {
     const note = createElement(LegendNote, null, "來源：內政部");
     expect(renderToStaticMarkup(note)).toContain("來源：內政部");
     expect(renderToStaticMarkup(createElement(LegendCompactCtx.Provider, { value: true }, note))).toBe("");
+  });
+});
+
+describe("LegendNotesDisclosure", () => {
+  const disclosure = () => createElement(LegendNotesDisclosure, { resetKey: "k", children: createElement(LegendNote, null, "位置限制") });
+  it("一般模式顯示「說明」按鈕", () => {
+    expect(renderToStaticMarkup(disclosure())).toContain("<button");
+  });
+  it("compact（停靠 popup 開著）時註記不顯示，按鈕也不顯示，不留空的說明", () => {
+    expect(renderToStaticMarkup(createElement(LegendCompactCtx.Provider, { value: true }, disclosure()))).toBe("");
   });
 });
 

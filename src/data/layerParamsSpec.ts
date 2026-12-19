@@ -38,7 +38,8 @@ import { MAPCHALLENGE_DAY21_YEAR_MAX, MAPCHALLENGE_DAY21_YEAR_MIN } from "./mapc
 import { MAPCHALLENGE_DAY23_INTL, mapchallengeDay23IntlOptionLabel, MAPCHALLENGE_DAY23_FOREIGN, MAPCHALLENGE_DAY23_PLACES, MAPCHALLENGE_DAY23_TERMS, MAPCHALLENGE_DAY23_VARIANT_GROUPS } from "./mapchallengeDay23Types";
 import { MAPCHALLENGE_DAY19_CATEGORY_OPTIONS, MAPCHALLENGE_DAY19_PENALTY_SCOPES, MAPCHALLENGE_DAY19_PERIODS, MAPCHALLENGE_DAY19_WINDS } from "./mapchallengeDay19Types";
 import { CATEGORY_FILTERS, categoryDefs, categoryMaskKey, categoryParamName, categoryParamOptions } from "./categoryFilters";
-import { krCatOptionIds, type KrLayerSpec } from "./intlLayerShared";
+import { krCatOptionIds, l3Option, type KrLayerSpec, type L3 } from "./intlLayerShared";
+import type { I18nContext } from "../i18n/layerText";
 import { PALETTE_IDS, type PaletteId } from "../map/palettes";
 import { defaultHeatmapPalette } from "../map/heatmapPaletteDefaults";
 import { URBAN_HEAT_MODES } from "./urbanHeatTypes";
@@ -128,6 +129,10 @@ import {
 } from "./mapchallengeDay08Types";
 import { MAPCHALLENGE_DAY09_DEFAULT_METRIC, MAPCHALLENGE_DAY09_METRIC_ENCODE, MAPCHALLENGE_DAY09_METRIC_OPTIONS } from "./mapchallengeDay09Types";
 import { MAPCHALLENGE_DAY04_DEFAULT_FACILITY, MAPCHALLENGE_DAY04_FACILITIES, MAPCHALLENGE_DAY04_FACILITY_KEYS, MAPCHALLENGE_DAY04_HOTSPOT_CLASSES } from "./mapchallengeDay04Types";
+import { TECH_ENFORCEMENT_TAG_OPTIONS, TECH_ENFORCEMENT_TOTAL } from "./techEnforcementTypes";
+import { SCHOOL_ENROLLMENT_POINTS, SCHOOL_LEVEL_DEFAULT, SCHOOL_LEVEL_OPTIONS, SCHOOL_MODE_OPTIONS, SCHOOL_SCOPE_OPTIONS, SCHOOL_YEAR_DEFAULT, SCHOOL_YEAR_OPTIONS } from "./schoolEnrollmentTypes";
+import { LEARNING_KIND_OPTIONS, LEARNING_SITES_LOCATED } from "./learningSitesTypes";
+import { HOTSPOT_YEAR_OPTIONS, TAOYUAN_REPORT_CATEGORY_OPTIONS, TAOYUAN_REPORT_DEFAULT_YEAR, TAOYUAN_REPORT_YEAR_OPTIONS } from "./trafficEnforcementTypes";
 import { DISASTER_RESOURCE_HOLDER_OPTIONS, FIRING_AGENCY_OPTIONS, NUCLEAR_EPZ_KIND_OPTIONS, TRAFFIC_ACCIDENT_CAUSE_OPTIONS, TRAFFIC_ACCIDENT_CLASS_OPTIONS, TRAFFIC_ACCIDENT_TOTAL, TRAFFIC_ACCIDENT_2026_CLASS_OPTIONS, TRAFFIC_ACCIDENT_2026_TOTAL, TAICHUNG_A3_VEHICLE_OPTIONS, TAICHUNG_A3_TOTAL } from "./safetyG36Types";
 import { COUNTY_IDS, PIPE_GROUP_IDS, PIPE_GROUP_LABEL, STATUS_DEFAULT_IDS, STATUS_IDS, STATUS_LABEL } from "./roadExcavationTypes";
 import {
@@ -141,6 +146,11 @@ export interface ParamSelectOption {
   label: string;
   value: string;
   disabled?: boolean;
+  /**
+   * 外文顯示文字（各國圖層規格已寫好的英日文，見 `intlLayerShared.l3Option`）。`label` 永遠是中文；
+   * 只在面板傳 i18n 時讀（`paramOptionLabel`），Agent 與黃金快照拿到的選項會拿掉這個欄位。
+   */
+  localize?: (i18n: I18nContext) => string;
 }
 
 /**
@@ -746,9 +756,10 @@ export function krMulti(out: string, label: string, options: KrOpt): MultiSelect
 /** 規格驅動的南韓層（第 3–5 波）：cats＋「其他」→ 多選；zh 標籤取規格 `label.zh`。 */
 export function krCatFilterSpecs(spec: KrLayerSpec): MultiSelectParamSpec[] {
   if (!spec.cats) return [];
-  const labels: Record<string, string> = Object.fromEntries(spec.cats.map((c) => [c.id, c.label.zh]));
-  if (spec.otherLabel) labels.other = spec.otherLabel.zh;
-  return [krMulti(`${spec.key}CatMask`, "類別", krCatOptionIds(spec).map((id) => [id, labels[id]!] as const))];
+  const labels: Record<string, L3> = Object.fromEntries(spec.cats.map((c) => [c.id, c.label]));
+  if (spec.otherLabel) labels.other = spec.otherLabel;
+  const out = `${spec.key}CatMask`;
+  return [{ ...krMulti(out, "類別", []), options: krCatOptionIds(spec).map((id) => l3Option(id, labels[id]!)) }];
 }
 
 export function heatmapPalette(key: string): PaletteParamSpec {
@@ -2887,9 +2898,61 @@ const STATIC_LAYER_PARAMS_SPEC = {
     opacitySlider("womenChildWarningOpacity", 0.9),
   ],
   speedCamera: [scaleSlider("speedCameraScale", 1), opacitySlider("speedCameraOpacity", densePointOpacity(2_805))],
+  twTaoyuanReportGrid: [
+    {
+      kind: "select", category: "data", name: "twTaoyuanReportGridYear", label: "年度", default: String(TAOYUAN_REPORT_DEFAULT_YEAR),
+      options: TAOYUAN_REPORT_YEAR_OPTIONS, out: "twTaoyuanReportGridYearIdx", encode: TAOYUAN_REPORT_YEAR_OPTIONS.map((option) => option.value),
+    },
+    {
+      kind: "select", category: "data", name: "twTaoyuanReportGridCategory", label: "類別", default: "all",
+      options: TAOYUAN_REPORT_CATEGORY_OPTIONS.map(({ value, label }) => ({ value, label })), out: "twTaoyuanReportGridCategoryIdx", encode: TAOYUAN_REPORT_CATEGORY_OPTIONS.map((option) => option.value),
+    },
+    opacitySlider("twTaoyuanReportGridOpacity", 0.8),
+  ],
+  twAccidentHotspots: [
+    {
+      kind: "select", category: "data", name: "twAccidentHotspotsYear", label: "年度", default: "2025",
+      options: HOTSPOT_YEAR_OPTIONS.map(({ value, label }) => ({ value, label })), out: "twAccidentHotspotsYearIdx", encode: HOTSPOT_YEAR_OPTIONS.map((option) => option.value),
+    },
+    scaleSlider("twAccidentHotspotsScale", 1), opacitySlider("twAccidentHotspotsOpacity", 0.75),
+  ],
+  techEnforcement: [
+    {
+      kind: "multiSelect", name: "techEnforcementTag", label: "取締項目", default: MULTI_SELECT_ALL,
+      options: TECH_ENFORCEMENT_TAG_OPTIONS.map(({ value, label }) => ({ value, label })), out: "techEnforcementTagMask",
+    },
+    scaleSlider("techEnforcementScale", 1), opacitySlider("techEnforcementOpacity", densePointOpacity(TECH_ENFORCEMENT_TOTAL)),
+  ],
+  eduSchoolEnrollment: [
+    {
+      kind: "select", category: "data", name: "schoolEnrollmentMode", label: "顯示", default: "enrolment",
+      options: SCHOOL_MODE_OPTIONS.map(({ value, label }) => ({ value, label })), out: "schoolEnrollmentModeIdx", encode: SCHOOL_MODE_OPTIONS.map((option) => option.value),
+    },
+    {
+      kind: "select", category: "data", name: "schoolEnrollmentYear", label: "學年", default: String(SCHOOL_YEAR_DEFAULT),
+      options: SCHOOL_YEAR_OPTIONS, out: "schoolEnrollmentYearIdx", encode: SCHOOL_YEAR_OPTIONS.map((option) => option.value),
+    },
+    {
+      kind: "multiSelect", category: "data", name: "schoolEnrollmentLevel", label: "學制", default: serializeMultiSelectValues([...SCHOOL_LEVEL_DEFAULT]),
+      options: SCHOOL_LEVEL_OPTIONS.map(({ value, label }) => ({ value, label })), out: "schoolEnrollmentLevelMask",
+    },
+    {
+      kind: "select", category: "data", name: "schoolEnrollmentScope", label: "範圍", default: "all",
+      options: SCHOOL_SCOPE_OPTIONS.map(({ value, label }) => ({ value, label })), out: "schoolEnrollmentScopeIdx", encode: SCHOOL_SCOPE_OPTIONS.map((option) => option.value),
+    },
+    scaleSlider("schoolEnrollmentScale", 1), opacitySlider("schoolEnrollmentOpacity", densePointOpacity(SCHOOL_ENROLLMENT_POINTS)),
+  ],
+  learningSites: [
+    {
+      kind: "multiSelect", category: "data", name: "learningSitesKind", label: "類型", default: MULTI_SELECT_ALL,
+      options: LEARNING_KIND_OPTIONS.map(({ value, label }) => ({ value, label })), out: "learningSitesKindMask",
+    },
+    scaleSlider("learningSitesScale", 1), opacitySlider("learningSitesOpacity", densePointOpacity(LEARNING_SITES_LOCATED)),
+  ],
   speedZoneSegment: [
     { kind: "slider", name: "speedZoneSegmentWidth", labelPrefix: "線寬", digits: 1, default: 1, min: 0.3, max: 5, step: 0.1 },
     opacitySlider("speedZoneSegmentOpacity", 0.85),
+    scaleSlider("speedZoneSegmentScale", 1),
   ],
   court: [scaleSlider("courtScale", 1), opacitySlider("courtOpacity", 0.9)],
   prosecutorsOffice: [
@@ -2941,6 +3004,8 @@ const STATIC_LAYER_PARAMS_SPEC = {
     opacitySlider("a1AccidentRealtimeOpacity", 0.95),
   ],
   trafficAccidents2025: [
+    // 只看行人與車輛的事故（人與車）：換成第二個 PMTiles（同 tile layer 與欄位），不新增側欄項目、不動主檔。
+    { kind: "toggle", category: "data", name: "trafficAccidents2025PedestrianOnly", label: "只看行人與車輛的事故", default: false, out: "trafficAccidents2025PedestrianOnly" },
     {
       kind: "multiSelect", name: "trafficAccidents2025Class", label: "事故類別", default: MULTI_SELECT_ALL,
       options: toParamOptions(TRAFFIC_ACCIDENT_CLASS_OPTIONS), out: "trafficAccidents2025ClassMask",
@@ -2952,6 +3017,8 @@ const STATIC_LAYER_PARAMS_SPEC = {
     opacitySlider("trafficAccidents2025Opacity", densePointOpacity(TRAFFIC_ACCIDENT_TOTAL)), scaleSlider("trafficAccidents2025Scale", 1),
   ],
   trafficAccidents2026: [
+    // 只看行人與車輛的事故（人與車）：換成第二個 PMTiles（同 tile layer 與欄位），不新增側欄項目、不動主檔。
+    { kind: "toggle", category: "data", name: "trafficAccidents2026PedestrianOnly", label: "只看行人與車輛的事故", default: false, out: "trafficAccidents2026PedestrianOnly" },
     {
       kind: "multiSelect", name: "trafficAccidents2026Class", label: "事故類別", default: MULTI_SELECT_ALL,
       options: toParamOptions(TRAFFIC_ACCIDENT_2026_CLASS_OPTIONS), out: "trafficAccidents2026ClassMask",
@@ -4200,7 +4267,7 @@ const STATIC_LAYER_PARAMS_SPEC = {
       kind: "select", name: "propertyValueAdminLevel", label: "行政層級", default: "county",
       options: [
         { label: "縣市（19 / 22）", value: "county" },
-        { label: "鄉鎮市區（352 / 368，z6+）", value: "township" },
+        { label: "鄉鎮市區（352 / 368，放大後顯示）", value: "township" },
       ],
       out: "propertyValueAdminLevelIdx", encode: ["county", "township"],
     },
@@ -5365,13 +5432,13 @@ export function resolveSelectOptions(
   spec: SelectParamSpec,
   resolved: LayerParamValues,
   /** 顯示層翻譯（面板傳 `paramText`）；省略＝原中文，Agent 與黃金快照走這條 */
-  tx?: (zh: string) => string,
+  tx?: (zh: string, localize?: ParamSelectOption["localize"]) => string,
 ): ParamSelectOption[] {
   const dyn = spec.optionsByParam;
   const source = dyn
     ? (dyn.byValue[String(resolved[dyn.param] ?? "")] ?? dyn.byValue[dyn.fallback] ?? spec.options)
     : spec.options;
-  const options = tx ? source.map((o) => ({ ...o, label: tx(o.label) })) : source;
+  const options = source.map(({ localize, ...o }) => tx ? { ...o, label: tx(o.label, localize) } : o);
   const rule = spec.disableRule;
   if (!rule) return options;
   const enabled = rule.enabledWhenIn.includes(String(resolved[rule.param] ?? ""));

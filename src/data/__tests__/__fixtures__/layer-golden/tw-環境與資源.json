@@ -1,5 +1,5 @@
 {
-  "count": 59,
+  "count": 100,
   "gisLayers": {},
   "overlays": {},
   "params": {
@@ -185,6 +185,106 @@
         "statusText": "尚未載入",
         "type": "linkedSelect",
         "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsCommercialKwhCounty": [
+      {
+        "label": "地理層級／口徑",
+        "options": [
+          {
+            "label": "鄉鎮",
+            "value": "statsCommercialKwhTownship"
+          },
+          {
+            "label": "縣市",
+            "value": "statsCommercialKwhCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsCommercialKwhCounty"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsCommercialKwhTownship": [
+      {
+        "label": "地理層級／口徑",
+        "options": [
+          {
+            "label": "鄉鎮",
+            "value": "statsCommercialKwhTownship"
+          },
+          {
+            "label": "縣市",
+            "value": "statsCommercialKwhCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsCommercialKwhTownship"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
       },
       {
         "label": "透明度 0.55",
@@ -618,6 +718,346 @@
         "valueText": "0.55"
       }
     ],
+    "statsContractCapacityCounty": [
+      {
+        "label": "地理層級／口徑",
+        "options": [
+          {
+            "label": "鄉鎮",
+            "value": "statsContractCapacityTownship"
+          },
+          {
+            "label": "縣市",
+            "value": "statsContractCapacityCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsContractCapacityCounty"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsContractCapacityTownship": [
+      {
+        "label": "地理層級／口徑",
+        "options": [
+          {
+            "label": "鄉鎮",
+            "value": "statsContractCapacityTownship"
+          },
+          {
+            "label": "縣市",
+            "value": "statsContractCapacityCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsContractCapacityTownship"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsElecAgriKwhCounty": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "服務業・用電度數",
+            "value": "statsElecServicesKwhCounty"
+          },
+          {
+            "label": "工業・用電度數",
+            "value": "statsElecIndustryKwhCounty"
+          },
+          {
+            "label": "農林漁牧・用電度數",
+            "value": "statsElecAgriKwhCounty"
+          },
+          {
+            "label": "各部門占比（%）",
+            "value": "statsElecSectorShareCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsElecAgriKwhCounty"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsElecGovShareCounty": [
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsElecIndustryKwhCounty": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "服務業・用電度數",
+            "value": "statsElecServicesKwhCounty"
+          },
+          {
+            "label": "工業・用電度數",
+            "value": "statsElecIndustryKwhCounty"
+          },
+          {
+            "label": "農林漁牧・用電度數",
+            "value": "statsElecAgriKwhCounty"
+          },
+          {
+            "label": "各部門占比（%）",
+            "value": "statsElecSectorShareCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsElecIndustryKwhCounty"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsElecSectorShareCounty": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "服務業・用電度數",
+            "value": "statsElecServicesKwhCounty"
+          },
+          {
+            "label": "工業・用電度數",
+            "value": "statsElecIndustryKwhCounty"
+          },
+          {
+            "label": "農林漁牧・用電度數",
+            "value": "statsElecAgriKwhCounty"
+          },
+          {
+            "label": "各部門占比（%）",
+            "value": "statsElecSectorShareCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsElecSectorShareCounty"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsElecServicesKwhCounty": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "服務業・用電度數",
+            "value": "statsElecServicesKwhCounty"
+          },
+          {
+            "label": "工業・用電度數",
+            "value": "statsElecIndustryKwhCounty"
+          },
+          {
+            "label": "農林漁牧・用電度數",
+            "value": "statsElecAgriKwhCounty"
+          },
+          {
+            "label": "各部門占比（%）",
+            "value": "statsElecSectorShareCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsElecServicesKwhCounty"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsElecVillageNonbusinessKwh": [
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
     "statsEnvFineAmountCounty": [
       {
         "label": "資料期別",
@@ -856,6 +1296,106 @@
         "valueText": "0.55"
       }
     ],
+    "statsEvTariffKwhCounty": [
+      {
+        "label": "地理層級／口徑",
+        "options": [
+          {
+            "label": "鄉鎮",
+            "value": "statsEvTariffKwhTownship"
+          },
+          {
+            "label": "縣市",
+            "value": "statsEvTariffKwhCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsEvTariffKwhCounty"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsEvTariffKwhTownship": [
+      {
+        "label": "地理層級／口徑",
+        "options": [
+          {
+            "label": "鄉鎮",
+            "value": "statsEvTariffKwhTownship"
+          },
+          {
+            "label": "縣市",
+            "value": "statsEvTariffKwhCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsEvTariffKwhTownship"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
     "statsFoodWasteCounty": [
       {
         "label": "資料期別",
@@ -879,6 +1419,333 @@
         ],
         "type": "select",
         "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsFuelStationDieselPerStation": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "汽油・月銷量（公秉）",
+            "value": "statsFuelStationGasolineSales"
+          },
+          {
+            "label": "柴油・月銷量（公秉）",
+            "value": "statsFuelStationDieselSales"
+          },
+          {
+            "label": "汽油・平均每站（公秉/站）",
+            "value": "statsFuelStationGasolinePerStation"
+          },
+          {
+            "label": "柴油・平均每站（公秉/站）",
+            "value": "statsFuelStationDieselPerStation"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsFuelStationDieselPerStation"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsFuelStationDieselSales": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "汽油・月銷量（公秉）",
+            "value": "statsFuelStationGasolineSales"
+          },
+          {
+            "label": "柴油・月銷量（公秉）",
+            "value": "statsFuelStationDieselSales"
+          },
+          {
+            "label": "汽油・平均每站（公秉/站）",
+            "value": "statsFuelStationGasolinePerStation"
+          },
+          {
+            "label": "柴油・平均每站（公秉/站）",
+            "value": "statsFuelStationDieselPerStation"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsFuelStationDieselSales"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsFuelStationGasolinePerStation": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "汽油・月銷量（公秉）",
+            "value": "statsFuelStationGasolineSales"
+          },
+          {
+            "label": "柴油・月銷量（公秉）",
+            "value": "statsFuelStationDieselSales"
+          },
+          {
+            "label": "汽油・平均每站（公秉/站）",
+            "value": "statsFuelStationGasolinePerStation"
+          },
+          {
+            "label": "柴油・平均每站（公秉/站）",
+            "value": "statsFuelStationDieselPerStation"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsFuelStationGasolinePerStation"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsFuelStationGasolineSales": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "汽油・月銷量（公秉）",
+            "value": "statsFuelStationGasolineSales"
+          },
+          {
+            "label": "柴油・月銷量（公秉）",
+            "value": "statsFuelStationDieselSales"
+          },
+          {
+            "label": "汽油・平均每站（公秉/站）",
+            "value": "statsFuelStationGasolinePerStation"
+          },
+          {
+            "label": "柴油・平均每站（公秉/站）",
+            "value": "statsFuelStationDieselPerStation"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsFuelStationGasolineSales"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsGasCountyHouseholds": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "占縣市戶籍戶數（%）",
+            "value": "statsGasCountyHouseholds"
+          },
+          {
+            "label": "供氣範圍內普及率（縣市間不可比）",
+            "value": "statsGasCountyScope"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsGasCountyHouseholds"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsGasCountyScope": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "占縣市戶籍戶數（%）",
+            "value": "statsGasCountyHouseholds"
+          },
+          {
+            "label": "供氣範圍內普及率（縣市間不可比）",
+            "value": "statsGasCountyScope"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsGasCountyScope"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsGasTownshipCustomers": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "供氣戶數（戶）",
+            "value": "statsGasTownshipCustomers"
+          },
+          {
+            "label": "占戶籍戶數（%）",
+            "value": "statsGasTownshipShare"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsGasTownshipCustomers"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsGasTownshipShare": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "供氣戶數（戶）",
+            "value": "statsGasTownshipCustomers"
+          },
+          {
+            "label": "占戶籍戶數（%）",
+            "value": "statsGasTownshipShare"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsGasTownshipShare"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
       },
       {
         "label": "透明度 0.55",
@@ -998,6 +1865,25 @@
         ],
         "type": "select",
         "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsLpg20kgPrice": [
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
       },
       {
         "label": "透明度 0.55",
@@ -1234,6 +2120,106 @@
         "valueText": "0.55"
       }
     ],
+    "statsPowerUseKwhCounty": [
+      {
+        "label": "地理層級／口徑",
+        "options": [
+          {
+            "label": "鄉鎮",
+            "value": "statsPowerUseKwhTownship"
+          },
+          {
+            "label": "縣市",
+            "value": "statsPowerUseKwhCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsPowerUseKwhCounty"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsPowerUseKwhTownship": [
+      {
+        "label": "地理層級／口徑",
+        "options": [
+          {
+            "label": "鄉鎮",
+            "value": "statsPowerUseKwhTownship"
+          },
+          {
+            "label": "縣市",
+            "value": "statsPowerUseKwhCounty"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsPowerUseKwhTownship"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
     "statsRecyclingAmountCounty": [
       {
         "label": "口徑",
@@ -1354,6 +2340,178 @@
         "status": "ready",
         "type": "linkedSelect",
         "value": "statsRecyclingPer10kCounty"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsRenewableApprovedCumBiomassKw": [
+      {
+        "label": "指標",
+        "options": [
+          {
+            "label": "生質能",
+            "value": "statsRenewableApprovedCumBiomassKw"
+          },
+          {
+            "label": "廢棄物發電",
+            "value": "statsRenewableApprovedCumWasteKw"
+          },
+          {
+            "label": "小水力",
+            "value": "statsRenewableApprovedCumSmallHydroKw"
+          },
+          {
+            "label": "地熱",
+            "value": "statsRenewableApprovedCumGeothermalKw"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsRenewableApprovedCumBiomassKw"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsRenewableApprovedCumGeothermalKw": [
+      {
+        "label": "指標",
+        "options": [
+          {
+            "label": "生質能",
+            "value": "statsRenewableApprovedCumBiomassKw"
+          },
+          {
+            "label": "廢棄物發電",
+            "value": "statsRenewableApprovedCumWasteKw"
+          },
+          {
+            "label": "小水力",
+            "value": "statsRenewableApprovedCumSmallHydroKw"
+          },
+          {
+            "label": "地熱",
+            "value": "statsRenewableApprovedCumGeothermalKw"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsRenewableApprovedCumGeothermalKw"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsRenewableApprovedCumSmallHydroKw": [
+      {
+        "label": "指標",
+        "options": [
+          {
+            "label": "生質能",
+            "value": "statsRenewableApprovedCumBiomassKw"
+          },
+          {
+            "label": "廢棄物發電",
+            "value": "statsRenewableApprovedCumWasteKw"
+          },
+          {
+            "label": "小水力",
+            "value": "statsRenewableApprovedCumSmallHydroKw"
+          },
+          {
+            "label": "地熱",
+            "value": "statsRenewableApprovedCumGeothermalKw"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsRenewableApprovedCumSmallHydroKw"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsRenewableApprovedCumWasteKw": [
+      {
+        "label": "指標",
+        "options": [
+          {
+            "label": "生質能",
+            "value": "statsRenewableApprovedCumBiomassKw"
+          },
+          {
+            "label": "廢棄物發電",
+            "value": "statsRenewableApprovedCumWasteKw"
+          },
+          {
+            "label": "小水力",
+            "value": "statsRenewableApprovedCumSmallHydroKw"
+          },
+          {
+            "label": "地熱",
+            "value": "statsRenewableApprovedCumGeothermalKw"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsRenewableApprovedCumWasteKw"
       },
       {
         "label": "資料期別",
@@ -1749,6 +2907,461 @@
         "valueText": "0.55"
       }
     ],
+    "statsSolarApprovedCases": [
+      {
+        "label": "指標",
+        "options": [
+          {
+            "label": "件數",
+            "value": "statsSolarApprovedCases"
+          },
+          {
+            "label": "容量（kW）",
+            "value": "statsSolarApprovedKw"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsSolarApprovedCases"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsSolarApprovedKw": [
+      {
+        "label": "指標",
+        "options": [
+          {
+            "label": "件數",
+            "value": "statsSolarApprovedCases"
+          },
+          {
+            "label": "容量（kW）",
+            "value": "statsSolarApprovedKw"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsSolarApprovedKw"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsStreetlightFlatKwh": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "包制・用電量（度）",
+            "value": "statsStreetlightFlatKwh"
+          },
+          {
+            "label": "表制・用電量（度）",
+            "value": "statsStreetlightMeteredKwh"
+          },
+          {
+            "label": "LED・用電量（度）",
+            "value": "statsStreetlightLedKwh"
+          },
+          {
+            "label": "包制・每千人（度/千人）",
+            "value": "statsStreetlightFlatPer1000"
+          },
+          {
+            "label": "表制・每千人（度/千人）",
+            "value": "statsStreetlightMeteredPer1000"
+          },
+          {
+            "label": "LED・每千人（度/千人）",
+            "value": "statsStreetlightLedPer1000"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsStreetlightFlatKwh"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsStreetlightFlatPer1000": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "包制・用電量（度）",
+            "value": "statsStreetlightFlatKwh"
+          },
+          {
+            "label": "表制・用電量（度）",
+            "value": "statsStreetlightMeteredKwh"
+          },
+          {
+            "label": "LED・用電量（度）",
+            "value": "statsStreetlightLedKwh"
+          },
+          {
+            "label": "包制・每千人（度/千人）",
+            "value": "statsStreetlightFlatPer1000"
+          },
+          {
+            "label": "表制・每千人（度/千人）",
+            "value": "statsStreetlightMeteredPer1000"
+          },
+          {
+            "label": "LED・每千人（度/千人）",
+            "value": "statsStreetlightLedPer1000"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsStreetlightFlatPer1000"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsStreetlightLedKwh": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "包制・用電量（度）",
+            "value": "statsStreetlightFlatKwh"
+          },
+          {
+            "label": "表制・用電量（度）",
+            "value": "statsStreetlightMeteredKwh"
+          },
+          {
+            "label": "LED・用電量（度）",
+            "value": "statsStreetlightLedKwh"
+          },
+          {
+            "label": "包制・每千人（度/千人）",
+            "value": "statsStreetlightFlatPer1000"
+          },
+          {
+            "label": "表制・每千人（度/千人）",
+            "value": "statsStreetlightMeteredPer1000"
+          },
+          {
+            "label": "LED・每千人（度/千人）",
+            "value": "statsStreetlightLedPer1000"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsStreetlightLedKwh"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsStreetlightLedPer1000": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "包制・用電量（度）",
+            "value": "statsStreetlightFlatKwh"
+          },
+          {
+            "label": "表制・用電量（度）",
+            "value": "statsStreetlightMeteredKwh"
+          },
+          {
+            "label": "LED・用電量（度）",
+            "value": "statsStreetlightLedKwh"
+          },
+          {
+            "label": "包制・每千人（度/千人）",
+            "value": "statsStreetlightFlatPer1000"
+          },
+          {
+            "label": "表制・每千人（度/千人）",
+            "value": "statsStreetlightMeteredPer1000"
+          },
+          {
+            "label": "LED・每千人（度/千人）",
+            "value": "statsStreetlightLedPer1000"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsStreetlightLedPer1000"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsStreetlightLedShare": [
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsStreetlightMeteredKwh": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "包制・用電量（度）",
+            "value": "statsStreetlightFlatKwh"
+          },
+          {
+            "label": "表制・用電量（度）",
+            "value": "statsStreetlightMeteredKwh"
+          },
+          {
+            "label": "LED・用電量（度）",
+            "value": "statsStreetlightLedKwh"
+          },
+          {
+            "label": "包制・每千人（度/千人）",
+            "value": "statsStreetlightFlatPer1000"
+          },
+          {
+            "label": "表制・每千人（度/千人）",
+            "value": "statsStreetlightMeteredPer1000"
+          },
+          {
+            "label": "LED・每千人（度/千人）",
+            "value": "statsStreetlightLedPer1000"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsStreetlightMeteredKwh"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsStreetlightMeteredPer1000": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "包制・用電量（度）",
+            "value": "statsStreetlightFlatKwh"
+          },
+          {
+            "label": "表制・用電量（度）",
+            "value": "statsStreetlightMeteredKwh"
+          },
+          {
+            "label": "LED・用電量（度）",
+            "value": "statsStreetlightLedKwh"
+          },
+          {
+            "label": "包制・每千人（度/千人）",
+            "value": "statsStreetlightFlatPer1000"
+          },
+          {
+            "label": "表制・每千人（度/千人）",
+            "value": "statsStreetlightMeteredPer1000"
+          },
+          {
+            "label": "LED・每千人（度/千人）",
+            "value": "statsStreetlightLedPer1000"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsStreetlightMeteredPer1000"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
     "statsTaipeiGarbageCollectedTownship": [
       {
         "label": "資料期別",
@@ -1974,6 +3587,208 @@
         "valueText": "0.55"
       }
     ],
+    "statsTpRenewableSolarKw": [
+      {
+        "label": "指標",
+        "options": [
+          {
+            "label": "太陽光電・發電量（度）",
+            "value": "statsTpRenewableSolarKwh"
+          },
+          {
+            "label": "風力・發電量（度）",
+            "value": "statsTpRenewableWindKwh"
+          },
+          {
+            "label": "太陽光電・容量（kW）",
+            "value": "statsTpRenewableSolarKw"
+          },
+          {
+            "label": "風力・容量（kW）",
+            "value": "statsTpRenewableWindKw"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTpRenewableSolarKw"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTpRenewableSolarKwh": [
+      {
+        "label": "指標",
+        "options": [
+          {
+            "label": "太陽光電・發電量（度）",
+            "value": "statsTpRenewableSolarKwh"
+          },
+          {
+            "label": "風力・發電量（度）",
+            "value": "statsTpRenewableWindKwh"
+          },
+          {
+            "label": "太陽光電・容量（kW）",
+            "value": "statsTpRenewableSolarKw"
+          },
+          {
+            "label": "風力・容量（kW）",
+            "value": "statsTpRenewableWindKw"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTpRenewableSolarKwh"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTpRenewableWindKw": [
+      {
+        "label": "指標",
+        "options": [
+          {
+            "label": "太陽光電・發電量（度）",
+            "value": "statsTpRenewableSolarKwh"
+          },
+          {
+            "label": "風力・發電量（度）",
+            "value": "statsTpRenewableWindKwh"
+          },
+          {
+            "label": "太陽光電・容量（kW）",
+            "value": "statsTpRenewableSolarKw"
+          },
+          {
+            "label": "風力・容量（kW）",
+            "value": "statsTpRenewableWindKw"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTpRenewableWindKw"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTpRenewableWindKwh": [
+      {
+        "label": "指標",
+        "options": [
+          {
+            "label": "太陽光電・發電量（度）",
+            "value": "statsTpRenewableSolarKwh"
+          },
+          {
+            "label": "風力・發電量（度）",
+            "value": "statsTpRenewableWindKwh"
+          },
+          {
+            "label": "太陽光電・容量（kW）",
+            "value": "statsTpRenewableSolarKw"
+          },
+          {
+            "label": "風力・容量（kW）",
+            "value": "statsTpRenewableWindKw"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTpRenewableWindKwh"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
     "statsWasteCounty": [
       {
         "label": "口徑",
@@ -2152,6 +3967,25 @@
       }
     ],
     "statsWaterSupplyHistorical": [
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsWindApprovedKw": [
       {
         "label": "資料期別",
         "options": [],

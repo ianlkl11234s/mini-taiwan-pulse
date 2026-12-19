@@ -73,7 +73,7 @@
   "legend.jma.gibsCloudNote": "Clouds, night, ocean and undecided pixels are transparent — cloud-covered areas do not mean no snow.",
   "legend.jma.gibsDate": "Image date (UTC)",
   "legend.jma.gibsOutOfRange": "Not covered on this date ({date}; this satellite is available from {start} to today, UTC)",
-  "legend.jma.gibsNote": "One image per UTC day, follows the timeline date; past winters can be browsed. About 500 m at best; looks coarse beyond z8.",
+  "legend.jma.gibsNote": "One image per UTC day, follows the timeline date; past winters can be browsed. About 500 m at best; looks coarse when zoomed in closely.",
   "legend.jma.gibsAttribution": "We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS).",
   "legend.jma.floodLevel1": "Advisory (alert level 2 equiv.)",
   "legend.jma.floodLevel2": "Warning (alert level 3 equiv.)",

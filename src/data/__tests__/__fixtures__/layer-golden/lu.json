@@ -483,11 +483,11 @@
             "value": "canton"
           },
           {
-            "label": "舊行政區界（District 3，z6 起）",
+            "label": "舊行政區界（District 3，放大後顯示）",
             "value": "district"
           },
           {
-            "label": "市鎮界（Commune 100，z7 起）",
+            "label": "市鎮界（Commune 100，放大後顯示）",
             "value": "commune"
           }
         ],
@@ -710,7 +710,7 @@
         "label": "類別",
         "options": [
           {
-            "label": "墓園（OSM，z10 起）",
+            "label": "墓園（OSM，放大後顯示）",
             "value": "osm"
           },
           {
@@ -963,7 +963,7 @@
         "label": "類別",
         "options": [
           {
-            "label": "交流充電站（z9 起）",
+            "label": "交流充電站（放大後顯示）",
             "value": "ac"
           },
           {
@@ -1116,7 +1116,7 @@
             "value": "district"
           },
           {
-            "label": "自然教學步道（z8 起）",
+            "label": "自然教學步道（放大後顯示）",
             "value": "trail"
           }
         ],
@@ -1178,7 +1178,7 @@
             "value": "pipeline"
           },
           {
-            "label": "儲槽（z9 起）",
+            "label": "儲槽（放大後顯示）",
             "value": "tank"
           }
         ],
@@ -1718,7 +1718,7 @@
         "label": "類別",
         "options": [
           {
-            "label": "已核准的特定開發計畫 PAP（z8 起）",
+            "label": "已核准的特定開發計畫 PAP（放大後顯示）",
             "value": "pap"
           },
           {
@@ -1726,7 +1726,7 @@
             "value": "zae"
           },
           {
-            "label": "先買權地塊（z9 起）",
+            "label": "先買權地塊（放大後顯示）",
             "value": "preemption"
           },
           {
@@ -1848,7 +1848,7 @@
             "value": "line"
           },
           {
-            "label": "變電站、電塔設施（z8 起）",
+            "label": "變電站、電塔設施（放大後顯示）",
             "value": "station"
           }
         ],
@@ -1882,11 +1882,11 @@
         "label": "類別",
         "options": [
           {
-            "label": "輸配電鐵塔、電桿（z9 起）",
+            "label": "輸配電鐵塔、電桿（放大後顯示）",
             "value": "mast"
           },
           {
-            "label": "配電變壓器（z10 起）",
+            "label": "配電變壓器（放大後顯示）",
             "value": "transformer"
           }
         ],

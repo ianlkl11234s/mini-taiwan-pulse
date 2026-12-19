@@ -61,6 +61,10 @@ import {
   Waves,
   Wind,
   Fish,
+  BookOpen,
+  Fuel,
+  Lightbulb,
+  Sun,
   GraduationCap,
   HeartHandshake,
   Hospital,
@@ -88,6 +92,7 @@ import {
   Zap,
   type LucideIcon,
 } from 'lucide-react';
+import { DIVERGING_PU_OR_6 } from '../map/categoricalPalette';
 
 export interface StatisticsVisual {
   icon: LucideIcon;
@@ -135,12 +140,12 @@ export const STATISTICS_SEQUENTIAL_SCHEMES = THEMES;
 const textFor = (key: string, label?: string, group?: string) => `${key} ${label ?? ''} ${group ?? ''}`.toLocaleLowerCase();
 const has = (text: string, terms: readonly string[]) => terms.some(term => text.includes(term.toLocaleLowerCase()));
 
-const PU_OR_6 = ['#b35806', '#f1a340', '#fee0b6', '#d8daeb', '#998ec3', '#542788'] as const;
+const PU_OR_6 = DIVERGING_PU_OR_6.light;
 /**
  * PuOr 暗底版：方向同淡底版（兩端離 0 最遠＝最深、最飽和，靠近 0 最淺），棕橘負、紫正。
- * α 0.75 疊暗陸對比約 2.55／4.62／7.86｜7.85／4.59／2.50，兩端 OKLCH 彩度 0.13／0.15。
+ * α 0.75 疊暗陸對比約 2.55／4.62／7.86｜7.85／4.59／2.50，兩端 OKLCH 彩度 0.13／0.15。色值在 map/categoricalPalette（點圖層共用）。
  */
-const PU_OR_6_DARK = ['#c85d03', '#efa448', '#feedd4', '#f0edfe', '#b9a6fe', '#935dde'] as const;
+const PU_OR_6_DARK = DIVERGING_PU_OR_6.dark;
 
 /**
  * 統計面填色透明度預設（K-4 統計例外，2026-11-10）：淡底 0.55（F-1 graded）；暗底 0.75。
@@ -312,6 +317,20 @@ const ATLAS_KEY_ICONS: ReadonlyArray<readonly [RegExp, ThemeName, LucideIcon]> =
   [/^statsCensusMovedFrom/, 'population', ArrowLeftRight],
   [/^statsIndigenousTribe/, 'population', Feather],
   [/^statsResidentialKwh/, 'utilities', Zap],
+  // 用電（2026-12-18）：部門、機關、營業、電力、契約容量、電動車、村里非營業用電＝公用事業 GnBu；教育程度（戶籍）＝教育 Purples，不新增色票。
+  [/^statsElec|^statsCommercialKwh|^statsPowerUseKwh|^statsContractCapacity|^statsEvTariffKwh/, 'utilities', Zap],
+  [/^statsDemographics(?:County|Township|Village)(?:Tertiary|IlliteracyRate)/, 'education', GraduationCap],
+  // 學校與升學、終身學習（2026-12-19）：沿用教育 Purples，不新增色票。
+  [/^statsEducation(?:TownshipElementaryStudents|CountySenior)/, 'education', School],
+  [/^statsCommunityCollege/, 'education', GraduationCap],
+  [/^statsCramSchool/, 'education', BookOpen],
+  // 其他能源（2026-12-19）：沿用公用事業 GnBu，不新增色票；風力＝Wind、太陽光電＝Sun、其他再生能源＝Zap、天然氣＝Flame、油品／瓦斯價＝Fuel、路燈＝Lightbulb。
+  [/^statsTpRenewableWind|^statsWindApproved/, 'utilities', Wind],
+  [/^statsTpRenewableSolar|^statsSolarApproved/, 'utilities', Sun],
+  [/^statsRenewableApprovedCum/, 'utilities', Zap],
+  [/^statsGas(?:Township|County)/, 'utilities', Flame],
+  [/^statsFuelStation|^statsLpg20kgPrice/, 'utilities', Fuel],
+  [/^statsStreetlight/, 'utilities', Lightbulb],
   [/^statsCompany/, 'labor', Building2],
   // 村里／鄉鎮公司登記與實價登錄彙總（2026-11-27）：公司＝財稅與消費 labor 色票、買賣＝住宅 Oranges，不新增色票。
   [/^stats(?:Village|Township)Company/, 'labor', Building2],
@@ -355,6 +374,8 @@ const ATLAS_KEY_ICONS: ReadonlyArray<readonly [RegExp, ThemeName, LucideIcon]> =
   [/^statsMarineDebrisFishingGear/, 'fishery', Anchor],
   [/^statsMarineDebris/, 'fishery', Waves],
   // 治安（G17，取代 crimeAreaMonthly）：沿用治安 Reds 色票（同成癮統計的查緝類），icon 依案類。
+  // 交通違規舉發（2026-12-19）：沿用治安 security 色票，不新增色票。
+  [/^statsTraffic/, 'security', Car],
   [/^statsCrimeDrug/, 'security', Pill],
   [/^statsCrimeResidentialBurglary/, 'security', House],
   [/^statsCrimeMotorcycleTheft/, 'security', Bike],

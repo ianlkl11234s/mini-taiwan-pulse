@@ -58,7 +58,7 @@ export const CA_ADMIN_SOURCE: CaSource = {
 };
 export const CA_ADMIN_NOTES: readonly L3[] = [
   l3("涵蓋 13/13 省／地區；傳播區（DA）、街區（DB）級未涵蓋", "Coverage 13/13 provinces and territories; dissemination areas and blocks not covered", "13/13 州・準州を収録。DA・DB 級は対象外"),
-  l3("普查區 z3、普查分區 z5 起顯示", "Census divisions appear from zoom 3, subdivisions from zoom 5", "センサス区はズーム 3、小区はズーム 5 から表示"),
+  l3("普查區先出現，普查分區放大後顯示", "Census divisions appear first; subdivisions when zoomed in", "センサス区が先に表示され、小区は拡大すると表示"),
   l3("人口為 2021 年普查；無資料顯示「無資料」，不當 0", "Population from the 2021 Census; missing values show 'No data', never 0", "人口は 2021 年国勢調査。欠測は「データなし」と表示し 0 にしない"),
 ];
 export const CA_NO_DATA = l3("無資料", "No data", "データなし");
@@ -81,7 +81,7 @@ export const CA_TRANSIT_SOURCE: CaSource = {
 export const CA_TRANSIT_NOTES: readonly L3[] = [
   l3("135 個 GTFS feed 的站點；不同機構共站會重複", "Stops from 135 GTFS feeds; stops shared by several agencies are repeated", "135 の GTFS フィードの停留所。複数事業者の共用停留所は重複する"),
   l3("Nunavut 未涵蓋", "Nunavut not covered", "ヌナブト準州は対象外"),
-  l3("z12 起顯示單站，之下為密度熱區（格網計數；類別篩選只作用於單站）", "Individual stops from zoom 12; density heatmap (grid counts) below; the type filter applies to individual stops only", "ズーム 12 から個別表示、それ以下は密度ヒートマップ（格子集計。種別フィルタは個別表示のみ）"),
+  l3("拉遠為密度熱區，放大後顯示單站（格網計數；類別篩選只作用於單站）", "Individual stops when zoomed in; density heatmap (grid counts) below; the type filter applies to individual stops only", "縮小時は密度ヒートマップ、拡大すると個別表示（格子集計。種別フィルタは個別表示のみ）"),
 ];
 export const CA_TRANSIT_POPUP: CaPopupSpec = {
   title: { props: ["stop_name"], fallback: l3("公共運輸站點", "Transit stop", "公共交通の停留所") },
@@ -130,7 +130,7 @@ export const CA_AIRPORTS_SOURCE: CaSource = {
   short: "© Statistics Canada ODI v2（OGL–Canada）／OurAirports（public domain）",
 };
 export const CA_AIRPORTS_NOTES: readonly L3[] = [
-  l3("拉遠只顯示大中型機場，z7 起補上小型機場、直升機場、水上飛機基地；港口全部拉遠就畫", "Zoomed out, only large/medium airports are shown; smaller airport types appear from zoom 7; all ports are drawn at every zoom", "広域表示では大・中規模空港のみ。ズーム 7 から小規模空港などを追加。港湾は全ズームで表示"),
+  l3("拉遠只顯示大中型機場，放大後補上小型機場、直升機場、水上飛機基地；港口全部拉遠就畫", "Zoomed out, only large/medium airports are shown; smaller airport types appear when zoomed in; all ports are drawn at every zoom", "広域表示では大・中規模空港のみ。拡大すると小規模空港などを追加。港湾は全ズームで表示"),
   l3("機場 13/13 省／地區；港口 12/13（Yukon 未涵蓋）", "Airports 13/13; ports 12/13 (Yukon not covered)", "空港 13/13、港湾 12/13（ユーコン準州は対象外）"),
   l3("港口 1,424 處：ODI 1,395 ＋ DFO 小船港名冊補 29 處；名冊 1,015 處中 986 處以 100 m 一對一配對併入港型與管理機關，409 個 ODI 港口不在名冊（其他港口）", "1,424 ports: ODI 1,395 plus 29 added from the DFO Small Craft Harbours list; 986 of its 1,015 harbours were matched one-to-one within 100 m to carry harbour type and manager, and 409 ODI ports are not in the list (other ports)", "港湾 1,424 件：ODI 1,395 件＋DFO 小型船舶港名簿から 29 件追加。名簿 1,015 件のうち 986 件を 100 m 以内で 1 対 1 に照合して港の種別と管理機関を付与。409 件の ODI 港は名簿にない（その他の港）"),
   l3("同一港口 100 m 內有多個小船港時只配最近的一個，其餘新增為獨立點（同址不同港）", "When several small craft harbours lie within 100 m of one port only the nearest is matched; the rest are added as separate points", "1 つの港の 100 m 以内に複数の小型船舶港がある場合は最も近い 1 件のみ照合し、残りは独立した点として追加"),
@@ -175,7 +175,7 @@ export const CA_ROAD_CLASSES: readonly (CaCat & { width: "emphasis" | "standard"
 ];
 export const CA_ROADS_SOURCE: CaSource = OGL_SOURCE("Statistics Canada, National Road Network (NRN)", "https://open.canada.ca/data/en/dataset/3d282116-e556-400c-9306-ca1a3cada77f");
 export const CA_ROADS_NOTES: readonly L3[] = [
-  l3("拉遠（z<6）只顯示高速與快速公路，z6 起加省道級幹道", "Zoomed out (below z6) only freeways and expressways; arterials from zoom 6", "広域（z6 未満）は高速・幹線道路のみ。ズーム 6 から州道クラスを追加"),
+  l3("拉遠（z<6）只顯示高速與快速公路，放大後加省道級幹道", "Zoomed out only freeways and expressways; arterials when zoomed in", "広域では高速・幹線道路のみ。拡大すると州道クラスを追加"),
   l3("Nunavut 無此等級道路（未涵蓋）；NB 部分省道在 NRN 歸 Collector，未收；ON 含 county road", "Nunavut has no roads of these classes (not covered); some NB provincial roads are 'Collector' in NRN and not included; ON includes county roads", "ヌナブト準州は該当道路なし（対象外）。NB の一部州道は NRN で Collector 扱いのため未収録。ON は county road を含む"),
 ];
 export const CA_ROAD_POPUP: CaPopupSpec = {
@@ -207,7 +207,7 @@ export const CA_RAIL_STATION_TYPES: readonly CaCat[] = [
 export const CA_RAIL_STATIONS_FROM_ZOOM = 8;
 export const CA_RAIL_SOURCE: CaSource = OGL_SOURCE("Statistics Canada, Open Database of Infrastructure v2（NRCan CanVec 2023）", "https://www150.statcan.gc.ca/n1/pub/34-26-0003/342600032023001-eng.htm");
 export const CA_RAIL_NOTES: readonly L3[] = [
-  l3("拉遠只顯示幹線、聯絡線與渡輪航線；側線等 z10 起、車站 z8 起", "Zoomed out only main, connecting and ferry routes; other tracks from zoom 10, stations from zoom 8", "広域は本線・連絡線・連絡船のみ。側線などはズーム 10、駅はズーム 8 から"),
+  l3("拉遠只顯示幹線、聯絡線與渡輪航線；車站與側線等放大後依序出現", "Zoomed out only main, connecting and ferry routes; stations and then other tracks appear as you zoom in", "広域は本線・連絡線・連絡船のみ。拡大につれて駅、側線などの順に表示"),
   l3("PE、Nunavut 未涵蓋；資料年份 NRCan CanVec 2023", "PE and Nunavut not covered; data year NRCan CanVec 2023", "PE・ヌナブト準州は対象外。データ年 NRCan CanVec 2023"),
 ];
 const USE_TYPES: Record<string, L3> = {
@@ -303,7 +303,7 @@ export const CA_GRID_PARTS: readonly CaCat[] = [
 export const CA_GRID_SOURCE: CaSource = OGL_SOURCE("Natural Resources Canada, CanVec 1:50 000（Resource Management Features, 2019）", "https://open.canada.ca/data/en/dataset/8ba2aa2a-7bb9-4448-b4d7-f164409fe056");
 export const CA_GRID_NOTES: readonly L3[] = [
   l3("資料年份 CanVec 2019；來源沒有電壓欄，不分等級", "Data year CanVec 2019; the source has no voltage field, so lines are not classed", "データ年 CanVec 2019。電圧欄がないため区分なし"),
-  l3("1:50K 地形圖取材，配電線多未收；變電站 z7 起顯示、Nunavut 未涵蓋", "Compiled from 1:50K topographic maps, most distribution lines missing; substations from zoom 7, Nunavut not covered", "1:5 万地形図由来で配電線の多くは未収録。変電所はズーム 7 から、ヌナブト準州は対象外"),
+  l3("1:50K 地形圖取材，配電線多未收；變電站放大後顯示、Nunavut 未涵蓋", "Compiled from 1:50K topographic maps, most distribution lines missing; substations shown when zoomed in; Nunavut not covered", "1:5 万地形図由来で配電線の多くは未収録。変電所は拡大時に表示、ヌナブト準州は対象外"),
 ];
 export const CA_POWER_LINE_POPUP: CaPopupSpec = {
   title: { props: [], fallback: l3("電力線", "Power line", "送電線") },
@@ -365,7 +365,7 @@ export const CA_OIL_GAS_SOURCE: CaSource = {
 export const CA_OIL_GAS_NOTES: readonly L3[] = [
   l3("亞伯達井點非全量：AB 井點只是 NRCan 全國井點子集（AER 未提供），不代表全部油氣井", "Alberta wells are not complete: they are only the NRCan national subset (AER did not supply wells)", "アルバータ州の坑井は全量ではない（NRCan 全国坑井の一部のみ、AER は未提供）"),
   l3("ODI 各提供者資料日 2017–2023；主要石化設施 2017", "ODI providers' data dates range 2017–2023; major facilities 2017", "ODI 各提供者のデータ日は 2017–2023、主要施設は 2017"),
-  l3("井與設施 z10 起顯示單點、之下為熱區；集輸管線 z8 起、附屬設施 z10 起", "Wells and facilities as points from zoom 10 (heatmap below); gathering pipelines from zoom 8, installations from zoom 10", "坑井・施設はズーム 10 から個別表示（それ以下はヒートマップ）。集輸管線はズーム 8、付属設備はズーム 10 から"),
+  l3("拉遠為熱區，放大後顯示井與設施單點；集輸管線與附屬設施也是放大後才出現", "Heatmap when zoomed out; wells and facilities as points when zoomed in, as are gathering pipelines and installations", "縮小時はヒートマップ、拡大すると坑井・施設を個別表示。集輸管線と付属設備も拡大すると表示"),
   l3("涵蓋：主要管線 12/13（PE 未涵蓋）、油氣井 12/13（NS 未涵蓋）、集輸管線 6/13", "Coverage: major pipelines 12/13 (PE not covered), wells 12/13 (NS not covered), gathering pipelines 6/13", "収録：主要パイプライン 12/13（PE 対象外）、坑井 12/13（NS 対象外）、集輸管線 6/13"),
 ];
 const ODI_FIELDS: readonly CaField[] = [
@@ -436,7 +436,7 @@ export const CA_POP_POLYGON_FROM_ZOOM = 6;
 export const CA_POP_SOURCE: CaSource = OGL_SOURCE("Statistics Canada, 2021 Census of Population（98-10-0011-01；Cartographic Boundary File, Population Centres）", "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810001101");
 export const CA_POP_NOTES: readonly L3[] = [
   l3("人口中心以外為農村地區（本層不畫）；涵蓋 13/13 省／地區", "Areas outside population centres are rural (not drawn); coverage 13/13", "人口中心以外は農村部（本レイヤーでは描画しない）。13/13 州・準州を収録"),
-  l3("「自動」樣式：z6 以下畫代表點（大小依人口），z6 起畫面", "'Auto' style: points sized by population below zoom 6, polygons from zoom 6", "「自動」表示：ズーム 6 未満は人口に応じた代表点、6 以上は面"),
+  l3("「自動」樣式：拉遠畫代表點（大小依人口），放大後畫面", "'Auto' style: points sized by population when zoomed out, polygons when zoomed in", "「自動」表示：縮小時は人口に応じた代表点、6 以上は面"),
 ];
 export const CA_POP_POPUP: CaPopupSpec = {
   title: { props: ["name"], fallback: l3("人口中心", "Population centre", "人口中心") },
@@ -467,7 +467,7 @@ export const CA_FED_SOURCE: CaSource = {
   short: CA_STATCAN_SOURCE_NOTE,
 };
 export const CA_FED_NOTES: readonly L3[] = [
-  l3("涵蓋 13/13 省／地區；z6 以下另畫代表點；選區名見點選資訊", "Coverage 13/13; representative points below zoom 6; click for district names", "13/13 州・準州を収録。ズーム 6 未満は代表点。選挙区名はクリックで表示"),
+  l3("涵蓋 13/13 省／地區；拉遠時另畫代表點；選區名見點選資訊", "Coverage 13/13; representative points when zoomed out; click for district names", "13/13 州・準州を収録。縮小時は代表点。選挙区名はクリックで表示"),
 ];
 export const CA_FED_POPUP: CaPopupSpec = {
   title: { props: ["name"], fallback: l3("聯邦選區", "Federal electoral district", "連邦選挙区") },
@@ -498,7 +498,7 @@ export const CA_FSA_SOURCE: CaSource = {
 export const CA_FSA_ABOUT = l3("Canada Post 分揀區，非行政區；邊界為 StatCan 推估", "Canada Post sorting area, not an administrative unit; boundaries estimated by Statistics Canada", "カナダ郵便の仕分け区域で行政区域ではない。境界は StatCan の推計");
 export const CA_FSA_NOTES: readonly L3[] = [
   CA_FSA_ABOUT,
-  l3("涵蓋 13/13 省／地區；z6 以下為外框＋代表點熱區，z6 起畫面；代碼見點選資訊", "Coverage 13/13; outlines plus a representative-point heatmap below zoom 6, polygons from 6; click for the code", "13/13 州・準州を収録。ズーム 6 未満は外枠と代表点ヒートマップ、6 以上で面。コードはクリックで表示"),
+  l3("涵蓋 13/13 省／地區；拉遠為外框＋代表點熱區，放大後畫面；代碼見點選資訊", "Coverage 13/13; outlines plus a representative-point heatmap when zoomed out, polygons when zoomed in; click for the code", "13/13 州・準州を収録。縮小時は外枠と代表点ヒートマップ、6 以上で面。コードはクリックで表示"),
 ];
 export const CA_FSA_POPUP: CaPopupSpec = {
   title: { props: ["fsa"], fallback: l3("郵遞分區（FSA）", "Forward sortation area", "郵便仕分け区域（FSA）") },
@@ -536,7 +536,7 @@ export const CA_INDIGENOUS_BOUNDARY_NOTE = l3("法定土地邊界僅供參考，
 export const CA_INDIGENOUS_NOTES: readonly L3[] = [
   l3("法定原住民土地（保留地、土地索償協定土地），非傳統領域或條約區", "Legislated Indigenous lands (reserves, land-claim settlement lands), not traditional territories or treaty areas", "法定先住民族地（保留地・土地請求協定地）。伝統的領域や条約地域ではない"),
   CA_INDIGENOUS_BOUNDARY_NOTE,
-  l3("涵蓋 13/13 省／地區；z7 以下顯示點，z7 起畫面（Nunavut、NWT 大面拉遠也看得到）", "Coverage 13/13; points below zoom 7, polygons from 7 (large Nunavut / NWT areas visible when zoomed out)", "13/13 州・準州を収録。ズーム 7 未満は点、7 以上で面（ヌナブト・北西準州の大面積は広域でも表示）"),
+  l3("涵蓋 13/13 省／地區；拉遠顯示點，放大後畫面（Nunavut、NWT 大面拉遠也看得到）", "Coverage 13/13; points when zoomed out, polygons when zoomed in (large Nunavut / NWT areas visible when zoomed out)", "13/13 州・準州を収録。縮小時は点、7 以上で面（ヌナブト・北西準州の大面積は広域でも表示）"),
 ];
 export const CA_INDIGENOUS_POPUP: CaPopupSpec = {
   title: { props: ["name_en", "name_fr"], fallback: l3("原住民法定土地", "Indigenous land", "先住民族地") },
@@ -582,7 +582,7 @@ export const CA_CIMD_NOTES: readonly L3[] = [
   l3("全國 DA（傳播區）五分位：1 最不剝奪…5 最剝奪；一次顯示一個面向", "National dissemination-area quintiles: 1 least … 5 most deprived; one dimension at a time", "全国 DA 五分位：1 最も少ない…5 最も多い。表示は一度に 1 指標"),
   CA_CIMD_ETHNO_NOTE,
   l3("YT、NT、NU 未涵蓋；另 2,206 個 DA 無指數（斜線／灰點，不當 0）", "YT, NT and NU not covered; 2,206 more DAs have no index (hatched / grey dots, never 0)", "YT・NT・NU は対象外。ほか 2,206 DA は指数なし（斜線・灰色点、0 扱いしない）"),
-  l3("z6 以下畫 DA 代表點，z6 起畫面", "DA representative points below zoom 6, polygons from 6", "ズーム 6 未満は DA 代表点、6 以上で面"),
+  l3("拉遠畫 DA 代表點，放大後畫面", "DA representative points when zoomed out, polygons when zoomed in", "縮小時は DA 代表点、6 以上で面"),
 ];
 
 // ─────────────────────────── 租金 CMHC（C026，146 區） ───────────────────────────
@@ -610,7 +610,7 @@ export const CA_RENTS_NOTES: readonly L3[] = [
   l3("CMHC 租金調查（每年 10 月），私人三戶以上出租住宅平均月租；只含人口 1 萬以上的 CMA／CA；Nunavut 未涵蓋", "CMHC Rental Market Survey (each October): average monthly rent in private rental buildings of 3+ units; CMAs / CAs of 10,000+ only; Nunavut not covered", "CMHC 賃貸市場調査（毎年 10 月）。3 戸以上の民間賃貸住宅の平均月額家賃。人口 1 万以上の CMA／CA のみ。ヌナブト準州は対象外"),
   l3("Yukon 只有 Whitehorse，租金不公布", "Yukon: Whitehorse only, rent not published", "ユーコン準州は Whitehorse のみで家賃非公表"),
   l3("不公布／無資料畫斜線（點為灰），不當 0；資料年 2025", "Not published / no data is hatched (grey dots), never 0; data year 2025", "非公表・データなしは斜線（点は灰色）で 0 扱いしない。データ年 2025"),
-  l3("z6 以下畫代表點，z6 起畫面", "Representative points below zoom 6, polygons from 6", "ズーム 6 未満は代表点、6 以上で面"),
+  l3("拉遠畫代表點，放大後畫面", "Representative points when zoomed out, polygons when zoomed in", "縮小時は代表点、6 以上で面"),
 ];
 
 // ─────────────────────────── 地名（CGNDB，364,736 筆） ───────────────────────────
@@ -632,7 +632,7 @@ export const CA_PLACE_NAMES_SOURCE: CaSource = {
   short: "Contains information licensed under the Open Government Licence – Canada. Natural Resources Canada, Canadian Geographical Names Database",
 };
 export const CA_PLACE_NAMES_NOTES: readonly L3[] = [
-  l3("依官方建議顯示比例尺逐級出現（z3 約 300 個，z12 全部）；名稱見點選資訊", "Names appear progressively by the official relevance scale (about 300 at zoom 3, all by zoom 12); click a point for its name", "公式の推奨表示縮尺に応じて段階表示（ズーム 3 で約 300、12 で全件）。名称はクリックで表示"),
+  l3("依官方建議顯示比例尺逐級出現（拉遠約 300 個，放大後全部）；名稱見點選資訊", "Names appear progressively by the official relevance scale (about 300 when zoomed out, all when zoomed in); click a point for its name", "公式の推奨表示縮尺に応じて段階表示（縮小時は約 300、拡大すると全件）。名称はクリックで表示"),
   l3("資料庫含部分冒犯性歷史地名，命名機關仍在修訂", "The database still contains some offensive historical names; naming authorities are revising them", "データベースには一部不快な歴史的地名が残り、命名機関が改訂中"),
   l3("涵蓋 13/13 省／地區；只收官方核定名稱", "Coverage 13/13; official names only", "13/13 州・準州を収録。公式名称のみ"),
 ];
@@ -661,6 +661,6 @@ export const CA_HILLSHADE_SOURCE: CaSource = {
   short: `${CA_OGL_SENTENCE} NRCan MRDEM-30. ${CA_HILLSHADE_COPERNICUS}`,
 };
 export const CA_HILLSHADE_NOTES: readonly L3[] = [
-  l3("NRCan 預產的 MRDEM-30 山體陰影，取 240 m 解析度；z3–8", "NRCan pre-computed MRDEM-30 hillshade at 240 m resolution; zoom 3–8", "NRCan 作成の MRDEM-30 陰影起伏（240 m 解像度）、ズーム 3–8"),
+  l3("NRCan 預產的 MRDEM-30 山體陰影，取 240 m 解析度", "NRCan pre-computed MRDEM-30 hillshade at 240 m resolution", "NRCan 作成の MRDEM-30 陰影起伏（240 m 解像度）"),
   l3("大型湖泊與哈德遜灣為來源空白（透明）", "Large lakes and Hudson Bay are blank in the source (transparent)", "大きな湖とハドソン湾は出典で空白（透明）"),
 ];

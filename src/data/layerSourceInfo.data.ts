@@ -389,8 +389,8 @@ export const LAYER_SOURCE_INFO_DATA: Record<string, LayerSourceInfo> = extensibl
   riverRpiSegments: { org: { key: "popup.environmentLayer.srcRpiSegments", vars: { attribution: "© OpenStreetMap contributors (ODbL)" } }, license: { key: "popup.environmentLayer.licenseOdbl", vars: { license: { key: "popup.environmentLayer.licenseGov" } } }, url: "https://data.gov.tw/dataset/6078", from: "popup" },
   riverRpiStations: { org: { key: "popup.environmentLayer.srcRiverStations" }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/6078", from: "popup" },
   riversideTreesTaipei: { org: "台北市政府工務局水利工程處 — 河濱生態喬木調查", license: "授權未明示", from: "catalog" },
-  freewayGantryReplay: { org: "交通部高速公路局「交通資料庫」", license: "政府資料開放授權條款－第 1 版", url: "https://tisvcloud.freeway.gov.tw/history/TDCS/", attribution: ["© OpenStreetMap contributors"], notes: ["線形：OpenStreetMap（ODbL 1.0）；門架座標：高公局國道計費門架座標及里程牌價表"], from: "legend" },
-  freewayCmsReplay: { org: "交通部高速公路局「交通資料庫」motc20 CMS", license: "政府資料開放授權條款－第 1 版", url: "https://tisvcloud.freeway.gov.tw/history/motc20/CMS/", notes: ["每 10 分鐘抽一個快照（看板會輪播，只抓到輪到的那一則）；看板座標用當天 CMS 靜態檔，座標缺漏的看板不畫", "類別碼為高公局原始 Message/Type，官方代碼表未取得，名稱依內容歸納"], from: "legend" },
+  freewayGantryReplay: { org: "交通部高速公路局「交通資料庫」", license: "政府資料開放授權條款－第 1 版", url: "https://tisvcloud.freeway.gov.tw/history/TDCS/", attribution: ["© OpenStreetMap contributors"], notes: [{ "zh-TW": "線形：OpenStreetMap（ODbL 1.0）；門架座標：高公局國道計費門架座標及里程牌價表", en: "Alignment: OpenStreetMap (ODbL 1.0); gantry coordinates: Freeway Bureau toll gantry coordinates and mileage table", ja: "線形：OpenStreetMap（ODbL 1.0）；ガントリー座標：高速公路局 国道課金ガントリー座標・距離標表" }], from: "legend" },
+  freewayCmsReplay: { org: "交通部高速公路局「交通資料庫」motc20 CMS", license: "政府資料開放授權條款－第 1 版", url: "https://tisvcloud.freeway.gov.tw/history/motc20/CMS/", notes: [{ "zh-TW": "每 10 分鐘抽一個快照（看板會輪播，只抓到輪到的那一則）；看板座標用當天 CMS 靜態檔，座標缺漏的看板不畫", en: "One snapshot every 10 minutes (signs rotate, so only the message showing at that moment is captured); sign positions come from that day's CMS static file, and signs without coordinates are not drawn", ja: "10 分ごとにスナップショットを 1 枚取得（表示板は切り替わるため、その時点の 1 件だけを取得）；表示板の位置は当日の CMS 静的ファイルを使用し、座標のない表示板は描画しない" }, { "zh-TW": "類別碼為高公局原始 Message/Type，官方代碼表未取得，名稱依內容歸納", en: "Category codes are the Freeway Bureau's raw Message/Type; the official code table was not available, so names are inferred from the content", ja: "分類コードは高速公路局の元の Message/Type；公式コード表は入手できず、名称は内容から推定" }], from: "legend" },
   roadCongestion: { org: "公路局（THB）+ 各縣市府，由 TDX 統一介接", license: "OGDL-Taiwan-1.0", url: "https://1968.freeway.gov.tw/", from: "catalog" },
   roadExcavation: {
     org: {
@@ -485,6 +485,11 @@ export const LAYER_SOURCE_INFO_DATA: Record<string, LayerSourceInfo> = extensibl
   traLevelCrossings: { org: { "zh-TW": "國營臺灣鐵路股份有限公司", en: { key: "enum.atlasOrg.tra" }, ja: { key: "enum.atlasOrg.tra" } }, license: { key: "legend.atlas.licenseOgdlOsmPatch" }, url: "https://data.gov.tw/dataset/11970", asOf: "2024-08-26", from: "popup" },
   trafficAccidents2025: { org: "內政部警政署（114 年傷亡道路交通事故資料）", license: "政府資料開放授權條款第1版", url: "https://data.gov.tw/dataset/177136", asOf: "2026-09-06", from: "popup" },
   trafficAccidents2026: { org: "內政部警政署（即時交通事故資料 A1／A2）", license: "政府資料開放授權條款第1版", url: "https://data.gov.tw/dataset/57024", asOf: "2026-11-30", from: "popup" },
+  twTaoyuanReportGrid: { org: "桃園市政府警察局（民眾檢舉交通違規，格網化）", license: "政府資料開放授權條款第1版", from: "popup" },
+  twAccidentHotspots: { org: "內政部警政署（A1／A2 交通事故，40 m 群聚，本站衍生）", license: "政府資料開放授權條款第1版", url: "https://data.gov.tw/dataset/177136", from: "popup" },
+  eduSchoolEnrollment: { org: "教育部統計處（各級學校校別資料、偏遠地區學校名錄、原住民學生名冊）；座標：教育部 EduGis 113 學年學校名錄（授權未確認）", license: "政府資料開放授權條款第1版", url: "https://data.gov.tw/dataset/6240", asOf: "2026-12-18", from: "popup" },
+  learningSites: { org: "教育部終身教育司（樂齡學習中心、新住民學習中心、社區大學）", license: "政府資料開放授權條款-第1版", url: "https://data.gov.tw/dataset/163769", asOf: "2026-12-18", from: "popup" },
+  techEnforcement: { org: "各縣市政府警察局（科技執法設備清單）", license: "政府資料開放授權條款第1版", url: "https://data.gov.tw/", asOf: "2026-12-18", from: "popup" },
   trafficAccidentsTaichungA3: { org: "臺中市政府警察局（115 年各月交通事故資料）", license: "政府資料開放授權條款第1版", url: "https://data.gov.tw/dataset/179120", asOf: "2026-12-02", from: "popup" },
   transitAccessGrid: { org: { key: "popup.transitAccess.source" }, license: "ODbL 1.0（OSM）；CC BY 4.0（GHSL）", from: "popup" },
   transitAccessPlayback: { org: { key: "popup.transitAccess.source" }, from: "popup" },

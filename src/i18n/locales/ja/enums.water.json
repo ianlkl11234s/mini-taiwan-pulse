@@ -44,5 +44,21 @@
   "enum.waterProtectionZone.protection": "水道水質水量保護区",
   "enum.waterProtectionZone.groundwater_control_2": "地下水の過剰採取禁止",
   "enum.waterProtectionZone.groundwater_control_1": "地下水の過剰採取制限",
-  "enum.waterProtectionZone.groundwater_region": "地下水区分"
+  "enum.waterProtectionZone.groundwater_region": "地下水区分",
+  "enum.jpWaterSourceLabel.jpWaterDams": "国土数値情報 W01 ダム",
+  "enum.jpWaterSourceLabel.jpWaterLakes": "国土数値情報 W09 湖沼",
+  "enum.jpWaterSourceLabel.jpWaterSupplyFacilities": "国土数値情報 P21 上水道関連施設",
+  "enum.jpWaterSourceLabel.jpWaterSupplyAreas": "国土数値情報 P21 給水区域",
+  "enum.jpWaterSourceLabel.jpWaterSewerFacilities": "国土数値情報 P22 下水道関連施設",
+  "enum.jpWaterSourceLabel.jpWaterRivers": "国土数値情報 W05 河川流路",
+  "enum.jpWaterSourceLabel.jpWaterGroundwaterSites": "GSJ 地下水・湧水・河川地点",
+  "enum.jpWaterSourceLabel.jpWaterNilimDams": "NILIM ダム位置",
+  "enum.jpWaterSourceLabel.jpWaterAgriculturalPonds": "農林水産省 農業用ため池",
+  "enum.jpWaterSourceLabel.jpWaterFloodHazard": "国土地理院 洪水浸水想定区域（想定最大規模）",
+  "enum.jpWaterSourceLabel.jpWaterLocalPipes": "半田市 水道管路",
+  "enum.jpWaterSourceLabel.jpWaterLocalFacilities": "高松市 水道施設",
+  "enum.jpWaterSourceLabel.jpWaterQualityStations": "環境省 水質測定地点台帳",
+  "enum.jpWaterSourceLabel.jpWaterLevelStations": "横浜市 水位観測所",
+  "enum.jpWaterSourceYear.來源未註": "出典に年の記載なし",
+  "enum.jpWaterSourceYear.來源服務未註固定快照": "配信元に固定時点の記載なし"
 }

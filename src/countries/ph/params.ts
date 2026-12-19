@@ -8,6 +8,7 @@ import { VN_DATA_SPECS, VN_STATUSES } from "../vn/vnDataLayers";
 import { densePointOpacity, RASTER } from "../../map/mapStyleScale";
 import { PH_ADMIN_LEVELS, PH_DATA_SPECS, PH_PLANT_STATUS_DEFAULT, PH_PLANT_STATUSES, phCatOptions } from "./phDataLayers";
 import { PH_RASTER_SPECS } from "./phWavesLayers";
+import { l3Option } from "../../data/intlLayerShared";
 
 export const PH_PACK_PARAMS = {
   // 菲律賓第 0–1 波（2026-11-13）：選項順序＝`data/phDataLayers.ts` PH_ADMIN_LEVELS；行政邊界預設 region、人口預設 province（國家全覽 z5 有圖磚）
@@ -35,7 +36,7 @@ export const PH_PACK_PARAMS = {
       categoryMultiSelect(spec.key, phCatOptions(spec)),
       ...(spec.key === "phPowerPlants" ? [{
         kind: "multiSelect" as const, name: "phPowerPlantsStatus", label: "狀態", default: serializeMultiSelectValues([...PH_PLANT_STATUS_DEFAULT]),
-        options: PH_PLANT_STATUSES.map((x) => ({ label: x.label.zh, value: x.id })), out: "phPowerPlantsStatusMask",
+        options: PH_PLANT_STATUSES.map((x) => l3Option(x.id, x.label)), out: "phPowerPlantsStatusMask",
       }] : []),
       ...(spec.heat ? [heatmapPalette(spec.key)] : []),
       opacitySlider(`${spec.key}Opacity`, spec.opacity ?? (pointOnly ? densePointOpacity(spec.count) : 0.85)),
@@ -66,7 +67,7 @@ export const PH_PACK_PARAMS = {
       categoryMultiSelect(spec.key, phCatOptions(spec)),
       ...(spec.statusDefault ? [{
         kind: "multiSelect" as const, name: `${spec.key}Status`, label: "狀態", default: serializeMultiSelectValues([...spec.statusDefault]),
-        options: VN_STATUSES.map((x) => ({ label: x.label.zh, value: x.id })), out: `${spec.key}StatusMask`,
+        options: VN_STATUSES.map((x) => l3Option(x.id, x.label)), out: `${spec.key}StatusMask`,
       }] : []),
       opacitySlider(`${spec.key}Opacity`, spec.opacity ?? (pointOnly ? densePointOpacity(spec.count) : 0.85)),
       ...(hasPoint ? [scaleSlider(`${spec.key}Scale`, 1)] : []),

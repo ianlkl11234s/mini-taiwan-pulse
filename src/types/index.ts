@@ -257,7 +257,7 @@ export type ExpandableLayerKey =
   | "cemeteryOsm" | "cemeteryZoning"
   // 🎓 教育 Education（第 38 主題；6 個點層共用同一份 schools.geojson，sourceId edu-schools）
   | "schools" | "eduSchoolElementary" | "eduSchoolJunior" | "eduSchoolSenior"
-  | "eduSchoolUniversity" | "eduSchoolSpecial" | "eduRemoteSchools" | "eduCampusPolygon"
+  | "eduSchoolUniversity" | "eduSchoolSpecial" | "eduRemoteSchools" | "eduSchoolEnrollment" | "learningSites" | "eduCampusPolygon"
   | "eduDistrictElementary" | "eduDistrictJunior" | "eduDistrictSenior"
   | "eduKindergarten" | "eduCramSchool" | "eduAfterschoolCare" | "eduMutualCare"
   | "eduUniversityStudents" | "eduCampusArea"
@@ -462,7 +462,7 @@ export type ExpandableLayerKey =
   | "osmExpressway" | "hillshade"
   | "slopeVector" | "aspectVector"
   // 警政司法民防 17 layer（slider 接 useLayerParamsRuntime）
-  | "policeStation" | "womenChildWarning" | "speedCamera" | "speedZoneSegment"
+  | "policeStation" | "womenChildWarning" | "speedCamera" | "speedZoneSegment" | "techEnforcement" | "twTaoyuanReportGrid" | "twAccidentHotspots"
   | "court" | "prosecutorsOffice" | "correctionalFacility" | "courtJurisdiction"
   | "theftTaoyuan" | "trafficAccidentYearly" | "accidentTaipei"
   | "a1AccidentRealtime"
@@ -923,6 +923,8 @@ export interface FeatureInfo {
     // 幼托補習（⚠️ 原始中文欄位名）＋ 大專學生數（英文欄位）
     | "eduKindergarten" | "eduCramSchool" | "eduAfterschoolCare" | "eduMutualCare"
     | "eduUniversityStudents"
+    // 2026-12-19：學校學生數、終身學習據點（layerType = layer key 同名）
+    | "eduSchoolEnrollment" | "learningSites"
     // 🤝 社福長照 Welfare（layerType = layer key 同名，9 個；欄位契約 9 層共通但
     //    各層專屬欄位不同 → panel 各寫一個，不共用）
     | "welfareNursingHomes" | "welfareElderlyHomes" | "welfareDisability"
@@ -1055,7 +1057,7 @@ export interface FeatureInfo {
     | "slopeVector" | "aspectVector"
     | "isobathLine" | "isobathBand"
     // 警政司法民防 17 layer
-    | "policeStation" | "womenChildWarning" | "speedCamera" | "speedZoneSegment"
+    | "policeStation" | "womenChildWarning" | "speedCamera" | "speedZoneSegment" | "techEnforcement" | "twTaoyuanReportGrid" | "twAccidentHotspots"
     | "court" | "prosecutorsOffice" | "correctionalFacility" | "courtJurisdiction"
     | "theftTaoyuan" | "trafficAccidentYearly" | "accidentTaipei"
     | "a1AccidentRealtime"
@@ -1853,6 +1855,8 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   eduSchoolSenior: boolean;        // 高中職 508
   eduSchoolUniversity: boolean;    // 大專 159（含空大進修 10、宗教研修 9）
   eduSchoolSpecial: boolean;       // 特教 28
+  eduSchoolEnrollment: boolean;    // 學校學生數（國小／國中／高中職 4,152 點，103–114 學年；與學校總覽並存）
+  learningSites: boolean;          // 終身學習據點（樂齡、新住民、社區大學上課地點 1,066 處）
   eduRemoteSchools: boolean;       // 偏遠標記 1,152（偏遠 830／特偏 192／極偏 130；⚠️ 非偏遠是 JSON null）
   eduCampusPolygon: boolean;       // 校地面 4,324（4,336 濾除 non_school 12；⚠️ zoom<8 不顯示、澎金無資料）
   eduCampusArea: boolean;          // 校地面積面量圖（同一份切片，改按 area_ha 分 5 級著色）
@@ -2048,7 +2052,10 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   policeStation: boolean;             // 2,065 警察機關（分局/派出所/專業警隊/總局）
   womenChildWarning: boolean;         // 185 婦幼警示點
   speedCamera: boolean;               // 2,805 測速照相
-  speedZoneSegment: boolean;          // 25 區間測速路段（LineString）
+  speedZoneSegment: boolean;          // 區間測速路段（線）與設備位置（點）
+  twTaoyuanReportGrid: boolean;       // 桃園民眾檢舉交通違規 250 m 格網（年度、停車／全部；遮蔽格＝無資料）
+  twAccidentHotspots: boolean;        // 事故路口群聚（A1＋A2，40 m 半徑；2025 全年／2026 到現有月份）
+  techEnforcement: boolean;           // 科技執法設備（路口多功能、違停、不停讓行人、區間測速等；21 縣市與雪山隧道）
   court: boolean;                     // 35 法院（最高/高/地方/行政/智慧財產/少年及家事）
   prosecutorsOffice: boolean;         // 29 檢察署
   correctionalFacility: boolean;      // 51 矯正機關（監獄/看守所/戒治所/少觀所/矯正學校）

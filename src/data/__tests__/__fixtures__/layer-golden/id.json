@@ -551,7 +551,7 @@
             "value": "bank"
           },
           {
-            "label": "ATM（5,606；z8 起）",
+            "label": "ATM（5,606；放大後顯示）",
             "value": "atm"
           }
         ],
@@ -1032,23 +1032,23 @@
         "label": "類別",
         "options": [
           {
-            "label": "total_basa 0（無紀錄或未登錄，不是 0 次）",
+            "label": "災害次數 0（無紀錄或未登錄，不是 0 次）",
             "value": "d0"
           },
           {
-            "label": "total_basa 1–10",
+            "label": "災害次數 1–10",
             "value": "d1"
           },
           {
-            "label": "total_basa 11–50",
+            "label": "災害次數 11–50",
             "value": "d2"
           },
           {
-            "label": "total_basa 51–200",
+            "label": "災害次數 51–200",
             "value": "d3"
           },
           {
-            "label": "total_basa >200",
+            "label": "災害次數 >200",
             "value": "d4"
           },
           {
@@ -2954,7 +2954,7 @@
             "value": "station"
           },
           {
-            "label": "站位（stop；z9 起）",
+            "label": "站位（stop；放大後顯示）",
             "value": "stop"
           }
         ],

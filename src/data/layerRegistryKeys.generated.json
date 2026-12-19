@@ -3105,6 +3105,13 @@
   ]
  },
  {
+  "key": "eduSchoolEnrollment",
+  "country": "TW",
+  "datasets": [
+   "school_statistics"
+  ]
+ },
+ {
   "key": "eduSchoolJunior",
   "country": "TW",
   "datasets": [
@@ -8752,6 +8759,13 @@
   ]
  },
  {
+  "key": "learningSites",
+  "country": "TW",
+  "datasets": [
+   "tw_lifelong_learning"
+  ]
+ },
+ {
   "key": "librarySeats",
   "country": "TW",
   "datasets": [
@@ -14121,6 +14135,48 @@
   ]
  },
  {
+  "key": "statsCommercialKwhCounty",
+  "country": "TW",
+  "datasets": [
+   "taipower_township_tariff_kwh"
+  ]
+ },
+ {
+  "key": "statsCommercialKwhTownship",
+  "country": "TW",
+  "datasets": [
+   "taipower_township_tariff_kwh"
+  ]
+ },
+ {
+  "key": "statsCommunityCollegeEnrolAnnualPer1000County",
+  "country": "TW",
+  "datasets": [
+   "tw_community_college_enrolment_county"
+  ]
+ },
+ {
+  "key": "statsCommunityCollegeEnrolAnnualTotalCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_community_college_enrolment_county"
+  ]
+ },
+ {
+  "key": "statsCommunityCollegeEnrolSpringPer1000County",
+  "country": "TW",
+  "datasets": [
+   "tw_community_college_enrolment_county"
+  ]
+ },
+ {
+  "key": "statsCommunityCollegeEnrolSpringTotalCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_community_college_enrolment_county"
+  ]
+ },
+ {
   "key": "statsCompanyDissolvedCounty",
   "country": "TW",
   "datasets": [
@@ -15138,6 +15194,20 @@
   ]
  },
  {
+  "key": "statsContractCapacityCounty",
+  "country": "TW",
+  "datasets": [
+   "taipower_township_tariff_kwh"
+  ]
+ },
+ {
+  "key": "statsContractCapacityTownship",
+  "country": "TW",
+  "datasets": [
+   "taipower_township_tariff_kwh"
+  ]
+ },
+ {
   "key": "statsCountyOdInMigration",
   "country": "TW",
   "datasets": [
@@ -15163,6 +15233,20 @@
   "country": "TW",
   "datasets": [
    "county_net_migration_od"
+  ]
+ },
+ {
+  "key": "statsCramSchoolCountTownship",
+  "country": "TW",
+  "datasets": [
+   "tw_cram_schools_township"
+  ]
+ },
+ {
+  "key": "statsCramSchoolPer1000Township",
+  "country": "TW",
+  "datasets": [
+   "tw_cram_schools_township"
   ]
  },
  {
@@ -15670,6 +15754,13 @@
   ]
  },
  {
+  "key": "statsDemographicsCountyIlliteracyRate",
+  "country": "TW",
+  "datasets": [
+   "education_attainment"
+  ]
+ },
+ {
   "key": "statsDemographicsCountyInMigration",
   "country": "TW",
   "datasets": [
@@ -15866,6 +15957,27 @@
   ]
  },
  {
+  "key": "statsDemographicsCountyTertiaryGenderGap",
+  "country": "TW",
+  "datasets": [
+   "education_attainment"
+  ]
+ },
+ {
+  "key": "statsDemographicsCountyTertiaryShare",
+  "country": "TW",
+  "datasets": [
+   "education_attainment"
+  ]
+ },
+ {
+  "key": "statsDemographicsCountyTertiaryShareByAge",
+  "country": "TW",
+  "datasets": [
+   "education_attainment"
+  ]
+ },
+ {
   "key": "statsDemographicsTownshipAgingIndex",
   "country": "TW",
   "datasets": [
@@ -16010,6 +16122,13 @@
   "country": "TW",
   "datasets": [
    "household_registration_population"
+  ]
+ },
+ {
+  "key": "statsDemographicsTownshipIlliteracyRate",
+  "country": "TW",
+  "datasets": [
+   "education_attainment"
   ]
  },
  {
@@ -16202,6 +16321,13 @@
   ]
  },
  {
+  "key": "statsDemographicsTownshipTertiaryShare",
+  "country": "TW",
+  "datasets": [
+   "education_attainment"
+  ]
+ },
+ {
   "key": "statsDemographicsVillageAgingIndex",
   "country": "TW",
   "datasets": [
@@ -16234,6 +16360,13 @@
   "country": "TW",
   "datasets": [
    "household_registration_population"
+  ]
+ },
+ {
+  "key": "statsDemographicsVillageIlliteracyRate",
+  "country": "TW",
+  "datasets": [
+   "education_attainment"
   ]
  },
  {
@@ -16339,6 +16472,13 @@
   "country": "TW",
   "datasets": [
    "population_age_structure"
+  ]
+ },
+ {
+  "key": "statsDemographicsVillageTertiaryShare",
+  "country": "TW",
+  "datasets": [
+   "education_attainment"
   ]
  },
  {
@@ -16458,6 +16598,20 @@
   "country": "TW",
   "datasets": [
    "education_county_statistics"
+  ]
+ },
+ {
+  "key": "statsEducationCountySeniorNeither",
+  "country": "TW",
+  "datasets": [
+   "school_statistics"
+  ]
+ },
+ {
+  "key": "statsEducationCountySeniorProgression",
+  "country": "TW",
+  "datasets": [
+   "school_statistics"
   ]
  },
  {
@@ -16608,10 +16762,59 @@
   ]
  },
  {
+  "key": "statsEducationTownshipElementaryStudents",
+  "country": "TW",
+  "datasets": [
+   "school_statistics"
+  ]
+ },
+ {
   "key": "statsEinvoiceAvgTicket",
   "country": "TW",
   "datasets": [
    "einvoice_b2c_county"
+  ]
+ },
+ {
+  "key": "statsElecAgriKwhCounty",
+  "country": "TW",
+  "datasets": [
+   "taipower_sector_electricity_county_monthly"
+  ]
+ },
+ {
+  "key": "statsElecGovShareCounty",
+  "country": "TW",
+  "datasets": [
+   "taipower_sector_share_county_annual"
+  ]
+ },
+ {
+  "key": "statsElecIndustryKwhCounty",
+  "country": "TW",
+  "datasets": [
+   "taipower_sector_electricity_county_monthly"
+  ]
+ },
+ {
+  "key": "statsElecSectorShareCounty",
+  "country": "TW",
+  "datasets": [
+   "taipower_sector_electricity_county_monthly"
+  ]
+ },
+ {
+  "key": "statsElecServicesKwhCounty",
+  "country": "TW",
+  "datasets": [
+   "taipower_sector_electricity_county_monthly"
+  ]
+ },
+ {
+  "key": "statsElecVillageNonbusinessKwh",
+  "country": "TW",
+  "datasets": [
+   "taipower_village_nonbusiness_kwh"
   ]
  },
  {
@@ -17119,6 +17322,20 @@
   ]
  },
  {
+  "key": "statsEvTariffKwhCounty",
+  "country": "TW",
+  "datasets": [
+   "taipower_township_tariff_kwh"
+  ]
+ },
+ {
+  "key": "statsEvTariffKwhTownship",
+  "country": "TW",
+  "datasets": [
+   "taipower_township_tariff_kwh"
+  ]
+ },
+ {
   "key": "statsExerciseParticipationRate",
   "country": "TW",
   "datasets": [
@@ -17221,6 +17438,62 @@
   "country": "TW",
   "datasets": [
    "waste_clearance_county"
+  ]
+ },
+ {
+  "key": "statsFuelStationDieselPerStation",
+  "country": "TW",
+  "datasets": [
+   "tw_fuel_station_sales_county_monthly"
+  ]
+ },
+ {
+  "key": "statsFuelStationDieselSales",
+  "country": "TW",
+  "datasets": [
+   "tw_fuel_station_sales_county_monthly"
+  ]
+ },
+ {
+  "key": "statsFuelStationGasolinePerStation",
+  "country": "TW",
+  "datasets": [
+   "tw_fuel_station_sales_county_monthly"
+  ]
+ },
+ {
+  "key": "statsFuelStationGasolineSales",
+  "country": "TW",
+  "datasets": [
+   "tw_fuel_station_sales_county_monthly"
+  ]
+ },
+ {
+  "key": "statsGasCountyHouseholds",
+  "country": "TW",
+  "datasets": [
+   "tw_natural_gas_penetration_county_annual"
+  ]
+ },
+ {
+  "key": "statsGasCountyScope",
+  "country": "TW",
+  "datasets": [
+   "tw_natural_gas_penetration_county_annual"
+  ]
+ },
+ {
+  "key": "statsGasTownshipCustomers",
+  "country": "TW",
+  "datasets": [
+   "tw_natural_gas_customers_township"
+  ]
+ },
+ {
+  "key": "statsGasTownshipShare",
+  "country": "TW",
+  "datasets": [
+   "tw_natural_gas_customers_township"
   ]
  },
  {
@@ -18701,6 +18974,13 @@
   ]
  },
  {
+  "key": "statsLpg20kgPrice",
+  "country": "TW",
+  "datasets": [
+   "tw_lpg_20kg_price_county_monthly"
+  ]
+ },
+ {
   "key": "statsMarineDebrisCleanedTonnesCounty",
   "country": "TW",
   "datasets": [
@@ -19128,6 +19408,20 @@
   ]
  },
  {
+  "key": "statsPowerUseKwhCounty",
+  "country": "TW",
+  "datasets": [
+   "taipower_township_tariff_kwh"
+  ]
+ },
+ {
+  "key": "statsPowerUseKwhTownship",
+  "country": "TW",
+  "datasets": [
+   "taipower_township_tariff_kwh"
+  ]
+ },
+ {
   "key": "statsPrepServiceSitesCounty",
   "country": "TW",
   "datasets": [
@@ -19258,6 +19552,34 @@
   "country": "TW",
   "datasets": [
    "sports_participation_survey_county"
+  ]
+ },
+ {
+  "key": "statsRenewableApprovedCumBiomassKw",
+  "country": "TW",
+  "datasets": [
+   "tw_other_renewable_approved_capacity_county_annual"
+  ]
+ },
+ {
+  "key": "statsRenewableApprovedCumGeothermalKw",
+  "country": "TW",
+  "datasets": [
+   "tw_other_renewable_approved_capacity_county_annual"
+  ]
+ },
+ {
+  "key": "statsRenewableApprovedCumSmallHydroKw",
+  "country": "TW",
+  "datasets": [
+   "tw_other_renewable_approved_capacity_county_annual"
+  ]
+ },
+ {
+  "key": "statsRenewableApprovedCumWasteKw",
+  "country": "TW",
+  "datasets": [
+   "tw_other_renewable_approved_capacity_county_annual"
   ]
  },
  {
@@ -19450,6 +19772,20 @@
   ]
  },
  {
+  "key": "statsSolarApprovedCases",
+  "country": "TW",
+  "datasets": [
+   "tw_solar_approved_permits_county_annual"
+  ]
+ },
+ {
+  "key": "statsSolarApprovedKw",
+  "country": "TW",
+  "datasets": [
+   "tw_solar_approved_permits_county_annual"
+  ]
+ },
+ {
   "key": "statsSportsBudgetPerCapita",
   "country": "TW",
   "datasets": [
@@ -19559,6 +19895,55 @@
   "country": "TW",
   "datasets": [
    "state_residential_land_county"
+  ]
+ },
+ {
+  "key": "statsStreetlightFlatKwh",
+  "country": "TW",
+  "datasets": [
+   "tw_streetlight_electricity_county_annual"
+  ]
+ },
+ {
+  "key": "statsStreetlightFlatPer1000",
+  "country": "TW",
+  "datasets": [
+   "tw_streetlight_electricity_county_annual"
+  ]
+ },
+ {
+  "key": "statsStreetlightLedKwh",
+  "country": "TW",
+  "datasets": [
+   "tw_streetlight_electricity_county_annual"
+  ]
+ },
+ {
+  "key": "statsStreetlightLedPer1000",
+  "country": "TW",
+  "datasets": [
+   "tw_streetlight_electricity_county_annual"
+  ]
+ },
+ {
+  "key": "statsStreetlightLedShare",
+  "country": "TW",
+  "datasets": [
+   "tw_streetlight_electricity_county_annual"
+  ]
+ },
+ {
+  "key": "statsStreetlightMeteredKwh",
+  "country": "TW",
+  "datasets": [
+   "tw_streetlight_electricity_county_annual"
+  ]
+ },
+ {
+  "key": "statsStreetlightMeteredPer1000",
+  "country": "TW",
+  "datasets": [
+   "tw_streetlight_electricity_county_annual"
   ]
  },
  {
@@ -19898,6 +20283,244 @@
   ]
  },
  {
+  "key": "statsTpRenewableSolarKw",
+  "country": "TW",
+  "datasets": [
+   "tw_taipower_renewable_purchase_county_annual"
+  ]
+ },
+ {
+  "key": "statsTpRenewableSolarKwh",
+  "country": "TW",
+  "datasets": [
+   "tw_taipower_renewable_purchase_county_annual"
+  ]
+ },
+ {
+  "key": "statsTpRenewableWindKw",
+  "country": "TW",
+  "datasets": [
+   "tw_taipower_renewable_purchase_county_annual"
+  ]
+ },
+ {
+  "key": "statsTpRenewableWindKwh",
+  "country": "TW",
+  "datasets": [
+   "tw_taipower_renewable_purchase_county_annual"
+  ]
+ },
+ {
+  "key": "statsTrafficCatDangerousCountCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatDangerousShareCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatDrunkDrugCountCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatDrunkDrugShareCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatHelmetCountCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatHelmetShareCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatLicensePlateCountCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatLicensePlateShareCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatOtherCountCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatOtherShareCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatParkingCountCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatParkingShareCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatPedestrianCountCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatPedestrianShareCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatRedLightCountCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatRedLightShareCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatRoadRulesCountCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatRoadRulesShareCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatSeatbeltPhoneCountCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatSeatbeltPhoneShareCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatSpeedingCountCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficCatSpeedingShareCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_by_violation_county_2025"
+  ]
+ },
+ {
+  "key": "statsTrafficDangerousLegacyCountCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_speeding_dangerous_county_annual"
+  ]
+ },
+ {
+  "key": "statsTrafficDangerousNewCountCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_speeding_dangerous_county_annual"
+  ]
+ },
+ {
+  "key": "statsTrafficDangerousNewPer1000County",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_speeding_dangerous_county_annual"
+  ]
+ },
+ {
+  "key": "statsTrafficSpeedingLegacyCountCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_speeding_dangerous_county_annual"
+  ]
+ },
+ {
+  "key": "statsTrafficSpeedingNewCountCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_speeding_dangerous_county_annual"
+  ]
+ },
+ {
+  "key": "statsTrafficSpeedingNewPer1000County",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_speeding_dangerous_county_annual"
+  ]
+ },
+ {
+  "key": "statsTrafficTotalCountCounty",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_county_annual"
+  ]
+ },
+ {
+  "key": "statsTrafficTotalPer1000County",
+  "country": "TW",
+  "datasets": [
+   "tw_traffic_citations_county_annual"
+  ]
+ },
+ {
   "key": "statsUrbanBusOperatorCount",
   "country": "TW",
   "datasets": [
@@ -20000,6 +20623,13 @@
   "country": "TW",
   "datasets": [
    "water_supply_county_historical"
+  ]
+ },
+ {
+  "key": "statsWindApprovedKw",
+  "country": "TW",
+  "datasets": [
+   "tw_wind_approved_capacity_county_annual"
   ]
  },
  {
@@ -20137,6 +20767,13 @@
   "country": "TW",
   "datasets": [
    "taxi_stand"
+  ]
+ },
+ {
+  "key": "techEnforcement",
+  "country": "TW",
+  "datasets": [
+   "tw_tech_enforcement"
   ]
  },
  {
@@ -21167,6 +21804,14 @@
   "datasets": []
  },
  {
+  "key": "twAccidentHotspots",
+  "country": "TW",
+  "datasets": [
+   "tw_accident_hotspots_2025",
+   "tw_accident_hotspots_2026"
+  ]
+ },
+ {
   "key": "twCoralBleachingHeatStress",
   "country": "TW",
   "datasets": [
@@ -21185,6 +21830,13 @@
   "country": "TW",
   "datasets": [
    "marine.odb_marine_heatwave_monthly"
+  ]
+ },
+ {
+  "key": "twTaoyuanReportGrid",
+  "country": "TW",
+  "datasets": [
+   "tw_taoyuan_citizen_report_grid"
   ]
  },
  {

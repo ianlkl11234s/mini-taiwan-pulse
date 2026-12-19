@@ -51,5 +51,20 @@
   "enum.alertTerm.火災": "火災",
   "enum.alertTerm.海洋污染": "海洋汚染",
   "enum.alertTerm.空氣品質": "大気質",
-  "enum.alertTerm.國家森林遊樂區": "国家森林レクリエーション区"
+  "enum.alertTerm.國家森林遊樂區": "国家森林レクリエーション区",
+  "enum.largeLandslideLegend.title": "大規模崩壊地点（2004〜2025）",
+  "enum.largeLandslideLegend.count": "{n} か所、現在の緑の濃さが周辺森林の何割か",
+  "enum.largeLandslideLegend.size": "点の大きさ＝記録された最大面積",
+  "enum.largeLandslideLegend.zoom": "縮小時は点、拡大すると範囲のポリゴン（その地点の全記録の和集合）。",
+  "enum.largeLandslideLegend.caveat": "回復度は 2025 年 10 月〜2026 年 3 月の一時点で、時系列ではない；画像の日付は発生日ではない；「その後も記録あり」は再崩壊を意味しない。",
+  "enum.largeLandslideLegend.source": "出典：農業部農村発展及水土保持署 事象別崩壊目録（政府データ公開ライセンス 第 1 版）；Contains modified Copernicus Sentinel data 2025–2026。",
+  "enum.largeLandslideRecovery.bare": "まだほぼ裸地（周辺森林の 4 割未満）",
+  "enum.largeLandslideRecovery.partial": "一部回復（周辺森林の 4〜7 割）",
+  "enum.largeLandslideRecovery.mostly": "ほぼ回復（周辺森林の 7〜9 割）",
+  "enum.largeLandslideRecovery.forest": "周辺森林に近い（9 割以上）",
+  "enum.largeLandslideRecovery.unknown": "データなし",
+  "enum.largeLandslideSize.0": "10〜20 ha",
+  "enum.largeLandslideSize.20": "20〜50 ha",
+  "enum.largeLandslideSize.50": "50〜100 ha",
+  "enum.largeLandslideSize.100": "100 ha 以上"
 }

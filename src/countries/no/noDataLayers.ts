@@ -4,7 +4,7 @@
  * 資料、處理、授權原句見 taipei-gis-analytics `docs/topic-research/norway_opendata/waves/PLAN.md` 與各 `_manifest.json`。
  * 類別色取共用類別色盤 C-5（`MAP_CATEGORICAL`），中性灰＝其他、未知。
  */
-import { PH_CAT_OTHER_ID } from "../../data/intlLayerShared";
+import { l3Option, PH_CAT_OTHER_ID } from "../../data/intlLayerShared";
 import type { L3, PhCat, PhCatGetter, PhField, PhLayerSpec, PhNote, PhPart, PhSizeBands } from "../../data/intlLayerShared";
 import type { NoDataKey } from "./keys";
 import type { LayerSourceInfo } from "../../data/layerSourceInfo";
@@ -56,7 +56,7 @@ const YES_NO: Record<string, L3> = { yes: l3("是", "Yes", "はい"), no: l3("�
 const ADMIN_CATS: readonly PhCat[] = [
   cat("country", ["country"], "#cbd5e1", "國界（本土）", "National boundary (mainland)", "国境（本土）", { parts: ["no-admin-country-line"] }),
   cat("fylke", ["fylke"], "#94a3b8", "郡界（15）", "County boundary (15)", "県境（15）", { parts: ["no-admin-fylke-line", "no-admin-fylke-fill"] }),
-  cat("kommune", ["kommune"], "#64748b", "市鎮界（357，z5 起）", "Municipal boundary (357, from z5)", "自治体境界（357、z5 以上）", { parts: ["no-admin-kommune-line", "no-admin-kommune-fill"] }),
+  cat("kommune", ["kommune"], "#64748b", "市鎮界（357，放大後顯示）", "Municipal boundary (357, shown when zoomed in)", "自治体境界（357、拡大時に表示）", { parts: ["no-admin-kommune-line", "no-admin-kommune-fill"] }),
 ];
 export const NO_DENSITY_BREAKS = [2, 5, 10, 30, 150] as const;
 /** 序列色（暗底越亮越多）。 */
@@ -85,7 +85,7 @@ const DENSITY_CATS: readonly PhCat[] = [
 const ROAD_CATS: readonly PhCat[] = [
   cat("E", ["E"], ORANGE, "歐洲公路（E）", "European route (E)", "欧州道路（E）"),
   cat("R", ["R"], AMBER, "國道（Riksveg）", "National road (Riksveg)", "国道（Riksveg）"),
-  cat("F", ["F"], GREY, "郡道（Fylkesveg，z6 起）", "County road (Fylkesveg, from z6)", "県道（Fylkesveg、z6 以上）"),
+  cat("F", ["F"], GREY, "郡道（Fylkesveg，放大後顯示）", "County road (Fylkesveg, shown when zoomed in)", "県道（Fylkesveg、拡大時に表示）"),
 ];
 const RAIL_STATUS: Record<string, L3> = {
   I: l3("營運中", "In service", "営業中"), N: l3("停駛、廢線", "Closed", "廃止"), P: l3("規劃路線", "Planned", "計画"), M: l3("博物館鐵道", "Heritage railway", "保存鉄道"), F: l3("其他", "Other", "その他"),
@@ -95,7 +95,7 @@ const RAIL_CATS: readonly PhCat[] = [
   cat("M", ["M", "F"], AMBER, "博物館鐵道、其他", "Heritage railway / other", "保存鉄道・その他", { parts: ["no-railways-line"] }),
   cat("N", ["N"], GREY, "停駛、廢線", "Closed line", "廃線", { parts: ["no-railways-line"] }),
   cat("P", ["P"], CYAN, "規劃路線", "Planned alignment", "計画路線", { parts: ["no-railways-line"] }),
-  cat("station", ["S"], BLUE, "車站（z6 起）", "Station (from z6)", "駅（z6 以上）", { parts: ["no-railways-stations-circle"] }),
+  cat("station", ["S"], BLUE, "車站（放大後顯示）", "Station (when zoomed in)", "駅（拡大時に表示）", { parts: ["no-railways-stations-circle"] }),
 ];
 const STOP_TYPE: Record<string, L3> = {
   railStation: l3("火車站", "Rail station", "鉄道駅"), metroStation: l3("地鐵站", "Metro station", "地下鉄駅"), busStation: l3("公車總站", "Bus station", "バスターミナル"),
@@ -110,7 +110,7 @@ const STOP_CATS: readonly PhCat[] = [
   cat("rail", ["rail"], VIOLET, "火車、地鐵站", "Rail / metro station", "鉄道・地下鉄駅", { radius: 4.5 }),
   cat("water", ["water"], CYAN, "渡輪、港口", "Ferry / harbour", "フェリー・港", { radius: 4 }),
   cat("air", ["air"], MAGENTA, "機場", "Airport", "空港", { radius: 4.5 }),
-  cat("bus", ["bus"], AMBER, "公車（總站 z5、站牌 z9 起）", "Bus (stations from z5, stops from z9)", "バス（ターミナル z5、停留所 z9 以上）"),
+  cat("bus", ["bus"], AMBER, "公車（總站先出現，站牌放大後顯示）", "Bus (stations first, stops when zoomed in)", "バス（ターミナルが先、停留所は拡大時に表示）"),
   cat("tram", ["tram"], GREEN, "電車", "Tram", "路面電車"),
 ];
 const HYDRO_TYPE: Record<string, L3> = {
@@ -120,8 +120,8 @@ const HYDRO_TYPE: Record<string, L3> = {
 const HYDRO_CATS: readonly PhCat[] = [
   cat("K", ["K", "PK", "P"], BLUE, "水力電廠（含抽蓄）", "Hydropower plant (incl. pumped storage)", "水力発電所（揚水含む）", { parts: ["no-hydropower-plants-circle"] }),
   cat("KS", ["KS"], CYAN, "小型水力（1–10 MW）", "Small hydro (1–10 MW)", "小水力（1–10 MW）", { parts: ["no-hydropower-plants-circle"] }),
-  cat("Mini", ["Mini", "Mikro"], TEAL, "迷你、微型水力（<1 MW，z6 起）", "Mini / micro hydro (<1 MW, from z6)", "ミニ・マイクロ水力（<1 MW、z6 以上）", { parts: ["no-hydropower-plants-circle"] }),
-  cat("reservoir", ["reservoir"], VIOLET, "調節水庫（z5 起）", "Regulated reservoir (from z5)", "調整池（z5 以上）", { parts: ["no-hydropower-reservoirs-fill"] }),
+  cat("Mini", ["Mini", "Mikro"], TEAL, "迷你、微型水力（<1 MW，放大後顯示）", "Mini / micro hydro (<1 MW, shown when zoomed in)", "ミニ・マイクロ水力（<1 MW、拡大時に表示）", { parts: ["no-hydropower-plants-circle"] }),
+  cat("reservoir", ["reservoir"], VIOLET, "調節水庫（放大後顯示）", "Regulated reservoir (when zoomed in)", "調整池（拡大時に表示）", { parts: ["no-hydropower-reservoirs-fill"] }),
 ];
 const MW_BANDS: PhSizeBands = {
   prop: "capacity_mw", title: l3("裝置容量（MW）", "Capacity (MW)", "設備容量（MW）"),
@@ -132,13 +132,13 @@ const GRID_CATS: readonly PhCat[] = [
   cat("regional", ["regional"], AMBER, "區域網（Regionalnett，33–132 kV）", "Regional grid (33–132 kV)", "地域送電網（33–132 kV）", { parts: ["no-power-grid-lines-line"] }),
   cat("subsea_cable", ["subsea_cable"], CYAN, "海底電纜", "Subsea cable", "海底ケーブル", { parts: ["no-power-grid-lines-line"] }),
   cat("sub_hi", ["hi"], MAGENTA, "變電所 ≥300 kV", "Substation ≥300 kV", "変電所 ≥300 kV", { parts: ["no-power-grid-substations-circle"] }),
-  cat("sub_lo", ["lo"], GREY, "變電所 <300 kV（z7 起）", "Substation <300 kV (from z7)", "変電所 <300 kV（z7 以上）", { parts: ["no-power-grid-substations-circle"] }),
+  cat("sub_lo", ["lo"], GREY, "變電所 <300 kV（放大後顯示）", "Substation <300 kV (when zoomed in)", "変電所 <300 kV（拡大時に表示）", { parts: ["no-power-grid-substations-circle"] }),
 ];
 const subGetter: PhCatGetter = { expr: ["case", [">=", ["to-number", ["coalesce", ["get", "voltage_kv"], 0]], 300], "hi", "lo"], js: (p) => (Number(p.voltage_kv) >= 300 ? "hi" : "lo") };
 const WIND_CATS: readonly PhCat[] = [
   cat("park", ["park"], TEAL, "風場（63）", "Wind farm (63)", "ウィンドファーム（63）", { parts: ["no-wind-parks-circle"], radius: 5 }),
-  cat("area", ["area"], TEAL, "風場範圍（z6 起）", "Wind farm area (from z6)", "ウィンドファーム区域（z6 以上）", { parts: ["no-wind-areas-fill"] }),
-  cat("turbine", ["turbine"], CYAN, "風機（1,384，z8 起）", "Wind turbine (1,384, from z8)", "風車（1,384、z8 以上）", { parts: ["no-wind-turbines-circle"] }),
+  cat("area", ["area"], TEAL, "風場範圍（放大後顯示）", "Wind farm area (when zoomed in)", "ウィンドファーム区域（拡大時に表示）", { parts: ["no-wind-areas-fill"] }),
+  cat("turbine", ["turbine"], CYAN, "風機（1,384，放大後顯示）", "Wind turbine (1,384, shown when zoomed in)", "風車（1,384、拡大時に表示）", { parts: ["no-wind-turbines-circle"] }),
 ];
 const PETRO_FIELD_CATS: readonly PhCat[] = [
   cat("OIL", ["OIL", "OIL/CONDENSATE"], ORANGE, "油田", "Oil field", "油田", { parts: ["no-petroleum-fields-fill"] }),
@@ -302,10 +302,10 @@ const FAIRWAY_CATS: readonly PhCat[] = [
 const [LIGHT_LIME, LIGHT_PINK, LIGHT_OLIVE] = ["#b8de29", "#dea6c6", "#91862d"] as const;
 const LIGHT_CATS: readonly PhCat[] = [
   cat("station", ["FS - Fyrstasjon"], ORANGE, "燈塔站（106）", "Lighthouse station (106)", "灯台（106）", { radius: 5.5 }),
-  cat("light", ["FL - Fyrlykt"], MAGENTA, "小型燈塔（1,773，z5.5 起）", "Minor light (1,773, from z5.5)", "小型灯台（1,773、z5.5 以上）", { radius: 3.5 }),
-  cat("lantern", ["LA - Lanterne"], LIGHT_LIME, "航行燈（3,266，z7 起）", "Lantern (3,266, from z7)", "航路灯（3,266、z7 以上）", { radius: 3 }),
-  cat("hib", ["HIB - Hurtigbåtmerke med indirekte belysning"], LIGHT_PINK, "高速船標誌燈（2,301，z7 起）", "High-speed craft mark, indirectly lit (2,301, from z7)", "高速船用標識灯（2,301、z7 以上）", { radius: 3 }),
-  cat("buoy", ["LB - Lysbøye"], LIGHT_OLIVE, "燈浮標（253，z7 起）", "Light buoy (253, from z7)", "灯浮標（253、z7 以上）", { radius: 3 }),
+  cat("light", ["FL - Fyrlykt"], MAGENTA, "小型燈塔（1,773，放大後顯示）", "Minor light (1,773, shown when zoomed in)", "小型灯台（1,773、拡大時に表示）", { radius: 3.5 }),
+  cat("lantern", ["LA - Lanterne"], LIGHT_LIME, "航行燈（3,266，放大後顯示）", "Lantern (3,266, shown when zoomed in)", "航路灯（3,266、拡大時に表示）", { radius: 3 }),
+  cat("hib", ["HIB - Hurtigbåtmerke med indirekte belysning"], LIGHT_PINK, "高速船標誌燈（2,301，放大後顯示）", "High-speed craft mark, indirectly lit (2,301, shown when zoomed in)", "高速船用標識灯（2,301、拡大時に表示）", { radius: 3 }),
+  cat("buoy", ["LB - Lysbøye"], LIGHT_OLIVE, "燈浮標（253，放大後顯示）", "Light buoy (253, shown when zoomed in)", "灯浮標（253、拡大時に表示）", { radius: 3 }),
 ];
 const LIGHT_COLOR: Record<string, L3> = {
   "Rød": l3("紅", "Red", "赤"), "Grønn": l3("綠", "Green", "緑"), Hvit: l3("白", "White", "白"), Gul: l3("黃", "Yellow", "黄"), Udefinert: l3("未標單一顏色", "No single colour given", "単一色の記載なし"),
@@ -445,7 +445,7 @@ export const NO_DATA_SPECS: readonly NoLayerSpec[] = [
       { prop: "medium", label: l3("位置", "Position", "位置"), map: { T: l3("地面", "On ground", "地上"), U: l3("隧道", "Tunnel", "トンネル"), L: l3("橋梁", "Bridge", "橋") } },
       ...KOMMUNE_FIELDS,
     ],
-    legendNotes: [l3("Kartverket N500（道路由 NVDB 概括，非逐車道幾何）：E 6,474 km、R 3,614 km、F 43,540 km；市鎮道路與私人道路不含；郡道 z6 起", "Kartverket N500 (generalised from NVDB): E 6,474 km, R 3,614 km, F 43,540 km; municipal and private roads excluded; county roads from z6", "Kartverket N500（NVDB から概括）：E 6,474 km・R 3,614 km・F 43,540 km。自治体道・私道は含まない。県道は z6 以上")],
+    legendNotes: [l3("Kartverket N500（道路由 NVDB 概括，非逐車道幾何）：E 6,474 km、R 3,614 km、F 43,540 km；市鎮道路與私人道路不含；郡道放大後顯示", "Kartverket N500 (generalised from NVDB): E 6,474 km, R 3,614 km, F 43,540 km; municipal and private roads excluded; county roads when zoomed in", "Kartverket N500（NVDB から概括）：E 6,474 km・R 3,614 km・F 43,540 km。自治体道・私道は含まない。県道は拡大時に表示")],
     popupNotes: [NEAREST], sourceOrg: "Kartverket — N500 Kartdata (roads generalised from NVDB)", sourceUrl: "https://kartkatalog.geonorge.no/metadata/58e0dbf8-0d47-47c8-8086-107a3fa2dfa4",
     license: CCBY4, fetchedAt: NO_FETCHED_AT, loading: loading("挪威主要道路載入中", "Loading Norway major roads", "ノルウェーの主要道路を読み込み中"),
   },
@@ -463,7 +463,7 @@ export const NO_DATA_SPECS: readonly NoLayerSpec[] = [
       { prop: "owner", label: l3("所有者", "Owner", "所有者") },
       ...KOMMUNE_FIELDS,
     ],
-    legendNotes: [l3("Bane NOR 路網 8,172 段（含停駛線、博物館鐵道、規劃路線；預設只開營運中與博物館鐵道）、車站 844 處中仍在使用的 530 處（z6 起）", "Bane NOR network, 8,172 segments (incl. closed, heritage and planned; default shows in-service and heritage); 530 of 844 stations still in use, from z6", "Bane NOR 路線網 8,172 区間（廃線・保存鉄道・計画を含む。既定は営業中と保存鉄道）。駅 844 のうち現役 530（z6 以上）")],
+    legendNotes: [l3("Bane NOR 路網 8,172 段（含停駛線、博物館鐵道、規劃路線；預設只開營運中與博物館鐵道）、車站 844 處中仍在使用的 530 處（放大後顯示）", "Bane NOR network, 8,172 segments (incl. closed, heritage and planned; default shows in-service and heritage); 530 of 844 stations still in use, shown when zoomed in", "Bane NOR 路線網 8,172 区間（廃線・保存鉄道・計画を含む。既定は営業中と保存鉄道）。駅 844 のうち現役 530（拡大時に表示）")],
     popupNotes: [NEAREST], sourceOrg: "Bane NOR — Banenettverk", sourceUrl: "https://kartkatalog.geonorge.no/metadata/banenettverk/",
     license: NLOD1, fetchedAt: NO_FETCHED_AT, loading: loading("挪威鐵路載入中", "Loading Norway railways", "ノルウェーの鉄道を読み込み中"),
   },
@@ -481,7 +481,7 @@ export const NO_DATA_SPECS: readonly NoLayerSpec[] = [
       { prop: "nsr_id", label: l3("NSR 編號", "NSR ID", "NSR ID"), kind: "code" },
       ...KOMMUNE_FIELDS,
     ],
-    legendNotes: [l3("Entur 全國站點登記（NSR）：轉乘樞紐 861（z5 起）、一般站點 54,308（z9 起）；只收母站，不含個別月台", "Entur National Stop Register (NSR): 861 hubs (from z5), 54,308 stops (from z9); parent stop places only", "Entur 全国停留所登録（NSR）：乗換拠点 861（z5 以上）・停留所 54,308（z9 以上）。親停留所のみ")],
+    legendNotes: [l3("Entur 全國站點登記（NSR）：轉乘樞紐 861（放大後顯示）、一般站點 54,308（放大後顯示）；只收母站，不含個別月台", "Entur National Stop Register (NSR): 861 hubs (when zoomed in), 54,308 stops (when zoomed in); parent stop places only", "Entur 全国停留所登録（NSR）：乗換拠点 861（拡大時に表示）・停留所 54,308（拡大時に表示）。親停留所のみ")],
     popupNotes: [NEAREST], sourceOrg: "Entur — Nasjonalt stoppestedsregister (NSR)", sourceUrl: "https://developer.entur.org/stops-and-timetable-data",
     license: NLOD2, fetchedAt: NO_FETCHED_AT, loading: loading("挪威公共運輸站點載入中", "Loading Norway transit stops", "ノルウェーの公共交通停留所を読み込み中"),
   },
@@ -522,7 +522,7 @@ export const NO_DATA_SPECS: readonly NoLayerSpec[] = [
       { prop: "lrv_masl", label: l3("最低調節水位", "Lowest regulated level", "最低調整水位"), kind: "num", unit: "m", digits: 1 },
       ...KOMMUNE_FIELDS,
     ],
-    legendNotes: [l3("NVE 運轉中水力電廠 1,894 座（挪威約九成電力）、調節水庫 1,545 處（z5 起）", "NVE: 1,894 operating hydropower plants (about 90% of Norway's power) and 1,545 regulated reservoirs (from z5)", "NVE：稼働中の水力発電所 1,894（国内電力の約 9 割）・調整池 1,545（z5 以上）")],
+    legendNotes: [l3("NVE 運轉中水力電廠 1,894 座（挪威約九成電力）、調節水庫 1,545 處（放大後顯示）", "NVE: 1,894 operating hydropower plants (about 90% of Norway's power) and 1,545 regulated reservoirs (when zoomed in)", "NVE：稼働中の水力発電所 1,894（国内電力の約 9 割）・調整池 1,545（拡大時に表示）")],
     popupNotes: [NEAREST], sourceOrg: "NVE — Vannkraftverk, Magasin", sourceUrl: "https://kart.nve.no/enterprise/rest/services/Vannkraft1/MapServer",
     license: NLOD1, fetchedAt: NO_FETCHED_AT, loading: loading("挪威水力電廠載入中", "Loading Norway hydropower", "ノルウェーの水力発電所を読み込み中"),
   },
@@ -541,7 +541,7 @@ export const NO_DATA_SPECS: readonly NoLayerSpec[] = [
       { prop: "year_in_service", label: l3("啟用年", "In service since", "運転開始年"), kind: "year" },
       ...KOMMUNE_FIELDS,
     ],
-    legendNotes: [l3("NVE 電網：輸電線 4,707 段（區域網 z6 起）、變電所 1,194 處（<300 kV z7 起）；配電網不含", "NVE grid: 4,707 line segments (regional from z6), 1,194 substations (<300 kV from z7); distribution grid excluded", "NVE 送電網：線 4,707 区間（地域網 z6 以上）・変電所 1,194（<300 kV は z7 以上）。配電網は含まない")],
+    legendNotes: [l3("NVE 電網：輸電線 4,707 段（區域網放大後顯示）、變電所 1,194 處（<300 kV 放大後顯示）；配電網不含", "NVE grid: 4,707 line segments (regional when zoomed in), 1,194 substations (<300 kV when zoomed in); distribution grid excluded", "NVE 送電網：線 4,707 区間（地域網拡大時に表示）・変電所 1,194（<300 kV は拡大時に表示）。配電網は含まない")],
     popupNotes: [NEAREST], sourceOrg: "NVE — Nettanlegg", sourceUrl: "https://kart.nve.no/enterprise/rest/services/Nettanlegg5/MapServer",
     license: NLOD1, fetchedAt: NO_FETCHED_AT, loading: loading("挪威電網載入中", "Loading Norway power grid", "ノルウェーの送電網を読み込み中"),
   },
@@ -592,7 +592,7 @@ export const NO_DATA_SPECS: readonly NoLayerSpec[] = [
       { prop: "main_area", label: l3("海域", "Sea area", "海域") },
     ],
     legendNotes: [
-      l3("Sokkeldirektoratet：油氣田 141、運轉中管線、固定設施 784 處（z5 起）；另 232 處浮動平台、船舶無固定座標未收", "Norwegian Offshore Directorate: 141 fields, pipelines in service, 784 fixed facilities (from z5); 232 floating units without fixed position omitted", "ノルウェー大陸棚局：油ガス田 141・運用中パイプライン・固定施設 784（z5 以上）。位置のない浮体 232 は未収録"),
+      l3("Sokkeldirektoratet：油氣田 141、運轉中管線、固定設施 784 處（放大後顯示）；另 232 處浮動平台、船舶無固定座標未收", "Norwegian Offshore Directorate: 141 fields, pipelines in service, 784 fixed facilities (when zoomed in); 232 floating units without fixed position omitted", "ノルウェー大陸棚局：油ガス田 141・運用中パイプライン・固定施設 784（拡大時に表示）。位置のない浮体 232 は未収録"),
       l3("海域設施不屬任何市鎮；管線含通往英國、德國等的跨境段", "Offshore features have no municipality; pipelines include cross-border segments to the UK, Germany etc.", "海域施設は自治体に属さない。パイプラインは英国・ドイツ等への越境区間を含む"),
     ],
     popupNotes: [], sourceOrg: "Sokkeldirektoratet (Norwegian Offshore Directorate) — FactMaps", sourceUrl: "https://factmaps.sodir.no/",
@@ -618,7 +618,7 @@ export const NO_DATA_SPECS: readonly NoLayerSpec[] = [
       { prop: "fee", label: l3("收費", "Fee", "有料"), map: YES_NO },
       ...KOMMUNE_FIELDS,
     ],
-    legendNotes: [l3("OpenStreetMap（Geofabrik 2026-11-30）：官方加油站名冊沒有座標，官方充電站登記 NOBIL 要申請金鑰，以 OSM 補缺；z6 起", "OpenStreetMap (Geofabrik 2026-11-30): the official station register has no coordinates and NOBIL requires an API key; OSM gap-fill, from z6", "OpenStreetMap（Geofabrik 2026-11-30）：公式名簿に座標がなく NOBIL は API キーが必要なため OSM で補完。z6 以上"), OSM_NOTE],
+    legendNotes: [l3("OpenStreetMap（Geofabrik 2026-11-30）：官方加油站名冊沒有座標，官方充電站登記 NOBIL 要申請金鑰，以 OSM 補缺；放大後顯示", "OpenStreetMap (Geofabrik 2026-11-30): the official station register has no coordinates and NOBIL requires an API key; OSM gap-fill, shown when zoomed in", "OpenStreetMap（Geofabrik 2026-11-30）：公式名簿に座標がなく NOBIL は API キーが必要なため OSM で補完。拡大時に表示"), OSM_NOTE],
     popupNotes: [NEAREST], sourceOrg: "© OpenStreetMap contributors (Geofabrik norway-latest 2026-11-30)", sourceUrl: "https://www.openstreetmap.org/copyright",
     license: ODBL, fetchedAt: NO_FETCHED_AT, sourceNotes: [OSM_NOTE], loading: loading("挪威加油充電站載入中", "Loading Norway fuel & charging", "ノルウェーの給油・充電所を読み込み中"),
   },
@@ -636,7 +636,7 @@ export const NO_DATA_SPECS: readonly NoLayerSpec[] = [
       { prop: "staff", label: l3("教職員數", "Staff", "教職員数"), kind: "num" },
       ...KOMMUNE_FIELDS,
     ],
-    legendNotes: [l3("Udir 學校名冊：國中小 3,128、高中 595；地址欄不輸出；z6 起", "Udir school register: 3,128 primary / lower secondary and 595 upper secondary schools; addresses omitted; from z6", "Udir 学校名簿：小中学校 3,128・高校 595。住所は出力しない。z6 以上")],
+    legendNotes: [l3("Udir 學校名冊：國中小 3,128、高中 595；地址欄不輸出；放大後顯示", "Udir school register: 3,128 primary / lower secondary and 595 upper secondary schools; addresses omitted; shown when zoomed in", "Udir 学校名簿：小中学校 3,128・高校 595。住所は出力しない。拡大時に表示")],
     popupNotes: [], sourceOrg: "Utdanningsdirektoratet (Udir) — Grunnskoler, Videregående skoler", sourceUrl: "https://kartkatalog.geonorge.no/",
     license: l3("國中小 CC BY 4.0／高中 NLOD 1.0", "Primary CC BY 4.0 / upper secondary NLOD 1.0", "小中学校 CC BY 4.0／高校 NLOD 1.0"), fetchedAt: NO_FETCHED_AT, loading: loading("挪威學校載入中", "Loading Norway schools", "ノルウェーの学校を読み込み中"),
   },
@@ -722,7 +722,7 @@ export const NO_DATA_SPECS: readonly NoLayerSpec[] = [
       { prop: "fee", label: l3("收費", "Fee", "有料"), map: { ...YES_NO, donation: l3("自由捐獻", "Donation", "寄付制") } },
       ...KOMMUNE_FIELDS,
     ],
-    legendNotes: [l3("OpenStreetMap tourism=alpine_hut／wilderness_hut 957 處（DNT 山屋見營運者欄）；官方步道資料庫不含山屋；z6 起", "OpenStreetMap tourism=alpine_hut / wilderness_hut, 957 huts (DNT shown in operator); the official trail database has no huts; from z6", "OpenStreetMap tourism=alpine_hut／wilderness_hut 957（DNT は運営者欄）。公式登山道 DB に山小屋はない。z6 以上"), OSM_NOTE],
+    legendNotes: [l3("OpenStreetMap 山屋與避難小屋 957 處（DNT 山屋見營運者欄）；官方步道資料庫不含山屋；放大後顯示", "OpenStreetMap mountain and wilderness huts, 957 (DNT shown in operator); the official trail database has no huts; shown when zoomed in", "OpenStreetMap の山小屋・避難小屋 957（DNT は運営者欄）。公式登山道 DB に山小屋はない。拡大時に表示"), OSM_NOTE],
     popupNotes: [NEAREST], sourceOrg: "© OpenStreetMap contributors (Geofabrik norway-latest 2026-11-30)", sourceUrl: "https://www.openstreetmap.org/copyright",
     license: ODBL, fetchedAt: NO_FETCHED_AT, sourceNotes: [OSM_NOTE], loading: loading("挪威山屋載入中", "Loading Norway mountain huts", "ノルウェーの山小屋を読み込み中"),
   },
@@ -739,7 +739,7 @@ export const NO_DATA_SPECS: readonly NoLayerSpec[] = [
       { prop: "industry_group", label: l3("行業別", "Industry", "業種") },
       ...KOMMUNE_FIELDS,
     ],
-    legendNotes: [l3("Miljødirektoratet 土壤污染登記 15,655 處；預設只開不可接受與輕度污染；商號欄不輸出；z6 起", "Miljødirektoratet contaminated-ground register, 15,655 sites; default shows unacceptable and minor contamination; company names omitted; from z6", "Miljødirektoratet 土壌汚染登録 15,655。既定は許容不可・軽度のみ。事業者名は出力しない。z6 以上")],
+    legendNotes: [l3("Miljødirektoratet 土壤污染登記 15,655 處；預設只開不可接受與輕度污染；商號欄不輸出；放大後顯示", "Miljødirektoratet contaminated-ground register, 15,655 sites; default shows unacceptable and minor contamination; company names omitted; shown when zoomed in", "Miljødirektoratet 土壌汚染登録 15,655。既定は許容不可・軽度のみ。事業者名は出力しない。拡大時に表示")],
     popupNotes: [], sourceOrg: "Miljødirektoratet — Grunnforurensning", sourceUrl: "https://kart3.miljodirektoratet.no/arcgis/rest/services/grunnforurensning/MapServer",
     license: NLOD2, fetchedAt: NO_FETCHED_AT, loading: loading("挪威污染地載入中", "Loading Norway contaminated sites", "ノルウェーの汚染地を読み込み中"),
   },
@@ -755,7 +755,7 @@ export const NO_DATA_SPECS: readonly NoLayerSpec[] = [
       { prop: "area_km2", label: l3("面積", "Area", "面積"), kind: "area" },
       ...KOMMUNE_FIELDS,
     ],
-    legendNotes: [l3("NVE 快黏土危險區 4,743 處（只含已調查區域，未調查不代表沒有快黏土）；z6 起", "NVE quick-clay hazard zones, 4,743 (assessed areas only — unassessed ≠ no quick clay); from z6", "NVE クイッククレイ危険区域 4,743（調査済みのみ。未調査はないことを意味しない）。z6 以上")],
+    legendNotes: [l3("NVE 快黏土危險區 4,743 處（只含已調查區域，未調查不代表沒有快黏土）；放大後顯示", "NVE quick-clay hazard zones, 4,743 (assessed areas only — unassessed ≠ no quick clay); shown when zoomed in", "NVE クイッククレイ危険区域 4,743（調査済みのみ。未調査はないことを意味しない）。拡大時に表示")],
     popupNotes: [], sourceOrg: "NVE — Kvikkleire faregrad", sourceUrl: "https://kart.nve.no/enterprise/rest/services/SkredKvikkleire2/MapServer",
     license: NLOD1, fetchedAt: NO_FETCHED_AT, loading: loading("挪威快黏土危險區載入中", "Loading Norway quick-clay zones", "ノルウェーのクイッククレイ区域を読み込み中"),
   },
@@ -791,7 +791,7 @@ export const NO_DATA_SPECS: readonly NoLayerSpec[] = [
       { prop: "plant", label: l3("所屬電廠", "Power plant", "発電所") },
       ...KOMMUNE_FIELDS,
     ],
-    legendNotes: [l3("NVE 運轉中水壩 4,141 座（多屬水力電廠）；z6 起", "NVE: 4,141 dams in operation (mostly hydropower); from z6", "NVE：供用中のダム 4,141（大半が水力発電用）。z6 以上")],
+    legendNotes: [l3("NVE 運轉中水壩 4,141 座（多屬水力電廠）；放大後顯示", "NVE: 4,141 dams in operation (mostly hydropower); shown when zoomed in", "NVE：供用中のダム 4,141（大半が水力発電用）。拡大時に表示")],
     popupNotes: [NEAREST], sourceOrg: "NVE — Vannkraft (Dam)", sourceUrl: "https://kart.nve.no/enterprise/rest/services/Vannkraft1/MapServer",
     license: NLOD1, fetchedAt: NO_FETCHED_AT, loading: loading("挪威水壩載入中", "Loading Norway dams", "ノルウェーのダムを読み込み中"),
   },
@@ -808,7 +808,7 @@ export const NO_DATA_SPECS: readonly NoLayerSpec[] = [
       { prop: "last_report_year", label: l3("最近回報年", "Last report year", "最終報告年"), kind: "year" },
       ...KOMMUNE_FIELDS,
     ],
-    legendNotes: [l3("Miljødirektoratet 排放登記：運轉中污水處理廠 2,955 座；z6 起", "Miljødirektoratet discharge register: 2,955 active wastewater plants; from z6", "Miljødirektoratet 排出登録：稼働中の下水処理場 2,955。z6 以上")],
+    legendNotes: [l3("Miljødirektoratet 排放登記：運轉中污水處理廠 2,955 座；放大後顯示", "Miljødirektoratet discharge register: 2,955 active wastewater plants; shown when zoomed in", "Miljødirektoratet 排出登録：稼働中の下水処理場 2,955。拡大時に表示")],
     popupNotes: [], sourceOrg: "Miljødirektoratet — Avløpsanlegg", sourceUrl: "https://kart3.miljodirektoratet.no/arcgis/rest/services/avloep/MapServer",
     license: NLOD1, fetchedAt: NO_FETCHED_AT, loading: loading("挪威污水處理廠載入中", "Loading Norway wastewater plants", "ノルウェーの下水処理場を読み込み中"),
   },
@@ -847,7 +847,7 @@ export const NO_DATA_SPECS: readonly NoLayerSpec[] = [
       { prop: "staff", label: l3("員工數", "Staff", "職員数"), kind: "num" },
       ...KOMMUNE_FIELDS,
     ],
-    legendNotes: [l3("Udir 幼兒園 4,602 處；家庭式幼兒園（設在私人住宅）273 處不收；z7 起", "Udir: 4,602 kindergartens; 273 family day-care homes (private residences) excluded; from z7", "Udir：保育施設 4,602。家庭的保育（個人宅）273 は収録しない。z7 以上")],
+    legendNotes: [l3("Udir 幼兒園 4,602 處；家庭式幼兒園（設在私人住宅）273 處不收；放大後顯示", "Udir: 4,602 kindergartens; 273 family day-care homes (private residences) excluded; shown when zoomed in", "Udir：保育施設 4,602。家庭的保育（個人宅）273 は収録しない。拡大時に表示")],
     popupNotes: [], sourceOrg: "Utdanningsdirektoratet (Udir) — Barnehager", sourceUrl: "https://kartkatalog.geonorge.no/",
     license: NLOD1, fetchedAt: NO_FETCHED_AT, loading: loading("挪威幼兒園載入中", "Loading Norway kindergartens", "ノルウェーの保育施設を読み込み中"),
   },
@@ -861,7 +861,7 @@ export const NO_DATA_SPECS: readonly NoLayerSpec[] = [
       { prop: "room_no", label: l3("編號", "Shelter no.", "番号"), kind: "code" },
       ...KOMMUNE_FIELDS,
     ],
-    legendNotes: [l3("DSB 公共防空避難所 555 處；私人與建物內避難所不公開；z7 起", "DSB: 555 public shelters; private and in-building shelters are not published; from z7", "DSB：公共シェルター 555。私設・建物内シェルターは非公開。z7 以上")],
+    legendNotes: [l3("DSB 公共防空避難所 555 處；私人與建物內避難所不公開；放大後顯示", "DSB: 555 public shelters; private and in-building shelters are not published; shown when zoomed in", "DSB：公共シェルター 555。私設・建物内シェルターは非公開。拡大時に表示")],
     popupNotes: [], sourceOrg: "DSB — Tilfluktsrom offentlige", sourceUrl: "https://kartkatalog.geonorge.no/",
     license: NLOD1, fetchedAt: NO_FETCHED_AT, loading: loading("挪威避難所載入中", "Loading Norway shelters", "ノルウェーのシェルターを読み込み中"),
   },
@@ -1065,13 +1065,13 @@ export const NO_DATA_SPECS: readonly NoLayerSpec[] = [
     [l3("動工戶數 ÷ 2026-01-01 人口；人口少的市鎮一個建案就會讓數值大幅變動", "Dwellings started ÷ population on 1 Jan 2026; in small municipalities a single project can move the rate a lot", "着工戸数 ÷ 2026-01-01 人口。人口の少ない自治体では一件の事業で大きく変動する")],
     "table 05940", "https://www.ssb.no/statbank/table/05940", loading("挪威住宅動工載入中", "Loading Norway housing starts", "ノルウェーの住宅着工を読み込み中")),
   statsSpec("noCentrality", "no-centrality", "no-centrality-fill", "#7b2382", propGetter("centrality"), CENTRALITY_CATS,
-    l3("SSB 中心性分類 2020", "SSB centrality classification 2020", "SSB 中心性分類 2020"),
+    l3("SSB 中心性分類 2020", "SSB centrality classification 2020", "SSB 中心性区分 2020"),
     [l3("依居民在 90 分鐘內可到達的工作與服務數量分 6 級；2020 年分類對應到現行市鎮", "Six levels based on jobs and services residents can reach within 90 minutes; the 2020 classification mapped to current municipalities", "住民が 90 分以内に到達できる雇用とサービスの数による 6 段階。2020 年分類を現行自治体に対応")],
     "Sentralitet 2020", "https://www.ssb.no/klass/klassifikasjoner/128", loading("挪威中心性載入中", "Loading Norway centrality", "ノルウェーの中心性を読み込み中")),
 ];
 /** 類別多選選項（zh 標籤；layerParamsSpec 用）。 */
 export const noCatOptions = (spec: PhLayerSpec<string>): { value: string; label: string }[] =>
-  [...spec.cats.map((c) => ({ value: c.id, label: c.label.zh })), ...(spec.otherLabel ? [{ value: PH_CAT_OTHER_ID, label: spec.otherLabel.zh }] : [])];
+  [...spec.cats.map((c) => l3Option(c.id, c.label)), ...(spec.otherLabel ? [l3Option(PH_CAT_OTHER_ID, spec.otherLabel)] : [])];
 export const NO_SPEC_BY_KEY: Readonly<Record<NoDataKey, NoLayerSpec>> = Object.fromEntries(NO_DATA_SPECS.map((s) => [s.key, s])) as Record<NoDataKey, NoLayerSpec>;
 
 // ═════════════════════════ 圖層來源表（「說明・來源」） ═════════════════════════

@@ -8,6 +8,7 @@ import { JP_MEDICAL_AREA_LEVELS, JP_MEDICAL_CARE_GROUPS, JP_MEDICAL_CATEGORIES }
 import { StatisticsLegend } from "./sidebar/StatisticsDetails";
 import { memo, useEffect, useState } from "react";
 import { useLocale, type LocaleSnapshot } from "../state/localeStore";
+import { enumLabel } from "../i18n/dataText";
 import { DARK_LEGEND, LIGHT_LEGEND, LegendCompactCtx, LegendFillOpacityCtx, LegendLiftCtx, LegendThemeCtx } from "./legend/legendKit";
 import { legendFillOpacity, legendLiftMap } from "../map/legendLayerOpacity";
 import { ChevronDown, ChevronRight } from "lucide-react";
@@ -39,6 +40,9 @@ import { CARRIER_KINDS, MATCH_STATUSES, NETWORK_STRUCTURES_COLORS } from "../dat
 import { SeaWaterQualityStationsLegend, RiverRpiSegmentsLegend, Pm25ManualStationsLegend, DioxinStationsLegend, IncineratorEmissionsLegend, NuscGammaRadiationLegend, GibsNightLightsLegend, WaterEffluentLiveLegend, CemsStackLiveLegend, CwaUvDailyLegend } from "./legend/environmentLegends";
 import { HarmReductionHivSelftestLegend, HarmReductionHivTestingLegend, HarmReductionNeedleLegend, HarmReductionPreventionCentersLegend, HarmReductionTreatmentLegend, HarmReductionAlcoholLegend, HarmReductionPrepLegend, HarmReductionInternetAddictionLegend, HarmReductionAftercareLegend, HarmReductionSmokingCessationLegend, HarmReductionAntiDrugPharmaciesLegend, HarmReductionCondomOutletsLegend, HarmReductionTherapeuticCommunitiesLegend, HarmReductionDuiCrashesLegend } from "./legend/harmReductionLegends";
 import { DisasterResourceSitesLegend, FiringNoticeAreasLegend, NuclearEpzEvacuationLegend, TrafficAccidents2025Legend, TrafficAccidents2026Legend, TaichungA3Legend, TsunamiSirensLegend } from "./legend/g36SafetyLegends";
+import { TechEnforcementLegend } from "./legend/techEnforcementLegend";
+import { LearningSitesLegend, SchoolEnrollmentLegend } from "./legend/schoolEnrollmentLegends";
+import { TwAccidentHotspotsLegend, TwTaoyuanReportGridLegend } from "./legend/trafficEnforcementLegends";
 import { JpTrafficAccidents2025Legend } from "./legend/jpSafetyLegends";
 import { RailRoutesLegend, MetroStationsLegend } from "./legend/railRoutesLegend";
 import { TwCoralBleachingHeatStressLegend, TwMarineHeatwavesLegend } from "./legend/twMarineHeatLegends";
@@ -174,6 +178,11 @@ export const LEGEND_REGISTRY: LegendEntry[] = slottedList<LegendEntry>("legends"
   { id: "harmReductionDuiCrashes", render: () => <HarmReductionDuiCrashesLegend /> },
   { id: "trafficAccidents2025", render: () => <TrafficAccidents2025Legend /> },
   { id: "trafficAccidents2026", render: () => <TrafficAccidents2026Legend /> },
+  { id: "techEnforcement", render: () => <TechEnforcementLegend /> },
+  { id: "eduSchoolEnrollment", render: () => <SchoolEnrollmentLegend /> },
+  { id: "learningSites", render: () => <LearningSitesLegend /> },
+  { id: "twTaoyuanReportGrid", render: () => <TwTaoyuanReportGridLegend /> },
+  { id: "twAccidentHotspots", render: () => <TwAccidentHotspotsLegend /> },
   { id: "trafficAccidentsTaichungA3", render: () => <TaichungA3Legend /> },
   { id: "jpTrafficAccidents2025", render: () => <JpTrafficAccidents2025Legend /> },
   { id: "drinkingWaterPoints", render: ({ i18n }) => <PublicLifeOsmLegend label={i18n.t("legend.registry.drinkingWater")} color={PUBLIC_LIFE_COLORS.drinkingWaterPoints} /> },
@@ -262,10 +271,10 @@ export const LEGEND_REGISTRY: LegendEntry[] = slottedList<LegendEntry>("legends"
   ...JP_MEDICAL_CARE_GROUPS.map(({ key }) => ({ id: key, render: () => <JpMedicalLegend layerKey={key} /> })),
   ...JP_MEDICAL_AREA_LEVELS.map(({ key }) => ({ id: key, render: () => <JpMedicalLegend layerKey={key} /> })),
   countrySlot("JP", 1), // 日本國家包（src/countries/jp/）
-  { id: "osmBridgeCarriers", render: ({ i18n }) => <NetworkStructuresLegend title={i18n.t("legend.registry.bridgeCarriers")} rows={CARRIER_KINDS} line /> },
+  { id: "osmBridgeCarriers", render: ({ i18n }) => <NetworkStructuresLegend title={i18n.t("legend.registry.bridgeCarriers")} rows={CARRIER_KINDS.map((r) => ({ ...r, label: enumLabel("networkCarrierKind", r.value, r.label, i18n) }))} line /> },
   { id: "osmBridgeFootprints", render: ({ i18n }) => <NetworkStructuresLegend title={i18n.t("legend.registry.bridgeFootprints")} rows={[{ label: i18n.t("legend.registry.bridgeFootprintsRow"), color: NETWORK_STRUCTURES_COLORS.footprint }]} /> },
   { id: "officialBridgesNewTaipei", render: ({ i18n }) => <NetworkStructuresLegend title={i18n.t("legend.registry.newTaipeiBridges")} rows={[{ label: i18n.t("legend.registry.newTaipeiBridgesRow1"), color: NETWORK_STRUCTURES_COLORS.official }, { label: i18n.t("legend.registry.newTaipeiBridgesRow2"), color: NETWORK_STRUCTURES_COLORS.official }]} /> },
-  { id: "bridgeComparisonNewTaipei", render: ({ i18n }) => <NetworkStructuresLegend title={i18n.t("legend.registry.bridgeComparison")} rows={MATCH_STATUSES} /> },
+  { id: "bridgeComparisonNewTaipei", render: ({ i18n }) => <NetworkStructuresLegend title={i18n.t("legend.registry.bridgeComparison")} rows={MATCH_STATUSES.map((r) => ({ ...r, label: enumLabel("networkMatchStatus", r.value, r.label, i18n) }))} /> },
   { id: "tainanBridgeInspections", render: ({ i18n }) => <NetworkStructuresLegend title={i18n.t("legend.registry.tainanInspections")} rows={[{ label: i18n.t("legend.registry.tainanInspectionsRow"), color: "#a855f7" }]} /> },
   { id: "officialBridgesHsinchu", render: ({ i18n }) => <NetworkStructuresLegend title={i18n.t("legend.registry.hsinchuBridges")} rows={[{ label: i18n.t("legend.registry.hsinchuBridgesRow"), color: "#22d3ee" }]} /> },
   { id: "taipeiRoadTunnels", render: ({ i18n }) => <NetworkStructuresLegend title={i18n.t("legend.registry.taipeiTunnels")} rows={[{ label: i18n.t("legend.registry.taipeiTunnelsRow"), color: "#f59e0b" }]} /> },

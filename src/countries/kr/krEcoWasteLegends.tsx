@@ -2,7 +2,7 @@
 import { LegendNote, LegendRestrictions, LegendRow, LegendTitle, SwatchHatch, SwatchSquare, useLegendTheme } from "../../components/legend/legendKit";
 import { LAYER_MANIFEST, type LayerName } from "../../data/layerManifest";
 import { pickL3 } from "./krDataLayers";
-import { krEcoGrades, KR_ECO_TEXT, KR_WASTE_ATTRIBUTION, KR_WASTE_COLOR, KR_WASTE_LICENSE, KR_WASTE_TEXT } from "./krEcoWasteTypes";
+import { krEcoGrades, KR_ECO_TEXT, KR_WASTE_ATTRIBUTION, KR_WASTE_COLOR, KR_WASTE_LICENSE_L3, KR_WASTE_TEXT } from "./krEcoWasteTypes";
 import { useLocale } from "../../state/localeStore";
 import { localizeLayerName } from "../../i18n/layerText";
 
@@ -35,6 +35,6 @@ export function KrWasteDisposalRulesLegend() {
     <LegendRow swatch={<SwatchHatch kind="missing" />}>{pickL3(KR_WASTE_TEXT.uncovered, locale)}</LegendRow>
     <LegendNote>{pickL3(KR_WASTE_TEXT.legendNoColor, locale)}</LegendNote>
     <LegendNote>{pickL3(KR_WASTE_TEXT.legendClick, locale)}</LegendNote>
-    <LegendNote>{KR_WASTE_ATTRIBUTION}（{KR_WASTE_LICENSE}）</LegendNote>
+    <LegendNote>{KR_WASTE_ATTRIBUTION}（{pickL3(KR_WASTE_LICENSE_L3, locale)}）</LegendNote>
   </div>;
 }

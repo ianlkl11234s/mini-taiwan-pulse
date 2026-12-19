@@ -93,7 +93,7 @@ export const TH_POPULATION_NOTES: readonly L3[] = [
   l3("戶籍人口（DOPA 登記），不是普查實住人口；顯示 2025，另附 2021–2025", "Registered population (DOPA civil registration), not census residents; 2025 shown, 2021–2025 in the popup", "住民登録人口（DOPA）で、国勢調査の居住人口ではない。2025 年を表示、ポップアップに 2021–2025"),
   l3("密度＝人口 ÷ 面積；灰色＝未涵蓋（不是 0）", "Density = population ÷ area; grey = not covered (not zero)", "密度＝人口 ÷ 面積。灰色＝未収録（0 ではない）"),
   l3("級距依泰國分布（府、縣各自取六分位），與其他國家不可直接比色", "Classes follow Thailand's own distribution (sextiles for provinces and districts separately); colors cannot be compared directly with other countries", "区分はタイ国内の分布による（県・郡それぞれ 6 分位）。他国と色を直接比較しないこと"),
-  l3("府層 z3–10、縣層 z6–13；人口最細到 amphoe（tambon 沒有）", "Province level z3–10, district level z6–13; finest population level is amphoe (none for tambon)", "県レベル z3–10、郡レベル z6–13。人口は amphoe まで（tambon はない）"),
+  l3("拉遠為府層、放大後為縣層；人口最細到 amphoe（tambon 沒有）", "province level when zoomed out, district level when zoomed in; finest population level is amphoe (none for tambon)", "縮小時は県レベル、拡大すると郡レベル。人口は amphoe まで（tambon はない）"),
   TH_BOUNDARY_NOTE,
 ];
 export const TH_POP_STATUS: Record<string, L3> = {
@@ -185,7 +185,7 @@ const STATION_CATS: readonly PhCat[] = [
   { id: "rail_metro", values: ["rail_metro"], color: "#a78bfa", radius: 4, parts: ["th-stations-circle"], label: l3("地鐵（MRT）", "Metro (MRT)", "地下鉄（MRT）") },
   { id: "rail_srt", values: ["rail_srt"], color: "#ef4444", radius: 4.5, parts: ["th-stations-circle"], label: l3("國鐵（SRT）", "State Railway (SRT)", "国鉄（SRT）") },
   { id: "ferry", values: ["ferry"], color: "#38bdf8", radius: 4, parts: ["th-stations-circle"], label: l3("渡輪碼頭", "Ferry pier", "フェリー乗り場") },
-  { id: "bus_stop", values: ["bus_stop"], color: "#94a3b8", radius: 2.5, parts: ["th-bus-stops-circle"], label: l3("公車站（z11 起顯示）", "Bus stop (shown from z11)", "バス停（z11 以上で表示）") },
+  { id: "bus_stop", values: ["bus_stop"], color: "#94a3b8", radius: 2.5, parts: ["th-bus-stops-circle"], label: l3("公車站（放大後顯示）", "Bus stop (when zoomed in)", "バス停（拡大時）") },
   { id: "bus_unknown", values: ["unknown"], color: "#64748b", radius: 2.5, parts: ["th-bus-stops-circle"], label: l3("公車站（無班次資料）", "Bus stop (no service data)", "バス停（運行データなし）") },
 ];
 
@@ -232,7 +232,7 @@ const RENEWABLE_CATS: readonly PhCat[] = [
   { id: "wind_farm", values: ["wind_farm"], color: "#2F5A99", parts: ["th-renewables-circle"], label: l3("風場（DEDE）", "Wind farm (DEDE)", "ウィンドファーム（DEDE）") },
   { id: "solar_plant", values: ["solar_plant"], color: "#F2E085", parts: ["th-renewables-circle"], label: l3("太陽能（DEDE，含屋頂型）", "Solar (DEDE, incl. rooftop)", "太陽光（DEDE、屋根置きを含む）") },
   { id: "geothermal", values: ["geothermal"], color: "#8C5D42", parts: ["th-renewables-circle"], label: l3("地熱（DEDE）", "Geothermal (DEDE)", "地熱（DEDE）") },
-  { id: "wind_turbine", values: ["wind_turbine"], color: "#60a5fa", parts: ["th-wind-turbines-circle"], label: l3("風機機組點（OSM 補缺，z9 起）", "Wind turbine (OSM gap-fill, from z9)", "風車ユニット（OSM 補完、z9 以上）") },
+  { id: "wind_turbine", values: ["wind_turbine"], color: "#60a5fa", parts: ["th-wind-turbines-circle"], label: l3("風機機組點（OSM 補缺，放大後顯示）", "Wind turbine (OSM gap-fill, shown when zoomed in)", "風車ユニット（OSM 補完、拡大時に表示）") },
 ];
 const KIND_MAP = Object.fromEntries(RENEWABLE_CATS.map((c) => [c.values[0]!, c.label]));
 
@@ -315,7 +315,7 @@ const TH_W1_SPECS: readonly ThLayerSpec[] = [
       ...PROVINCE_FIELDS,
     ],
     legendNotes: [
-      l3("Namtang 全國 GTFS（OTP，2026 年班表）：鐵路、渡輪站 533、公車站 16,600（z11 起顯示）", "Namtang national GTFS (OTP, 2026 timetable): 533 rail and ferry stations, 16,600 bus stops (from z11)", "Namtang 全国 GTFS（OTP、2026 年ダイヤ）：鉄道・フェリー 533、バス停 16,600（z11 以上で表示）"),
+      l3("Namtang 全國 GTFS（OTP，2026 年班表）：鐵路、渡輪站 533、公車站 16,600（放大後顯示）", "Namtang national GTFS (OTP, 2026 timetable): 533 rail and ferry stations, 16,600 bus stops (when zoomed in)", "Namtang 全国 GTFS（OTP、2026 年ダイヤ）：鉄道・フェリー 533、バス停 16,600（拡大時）"),
       l3("鐵路、渡輪站涵蓋 40/77 府；其他府顯示未涵蓋，不是沒有車站", "Rail and ferry stations cover 40/77 provinces; other provinces are not covered, not empty", "鉄道・フェリーは 40/77 県。他の県は未収録で、駅がないという意味ではない"),
       l3("Pakse（寮國）站已排除；無班次資料的公車站另色標示", "Pakse (Laos) station excluded; bus stops without service data shown in another color", "Pakse（ラオス）の駅は除外。運行データのないバス停は別色で表示"),
     ],
@@ -446,7 +446,7 @@ const TH_W1_SPECS: readonly ThLayerSpec[] = [
       ...PROVINCE_FIELDS,
     ],
     legendNotes: [
-      l3("DEDE 風場 27、太陽能 562、地熱 1＋OSM 風機機組點 546（空心，z9 起）", "27 DEDE wind farms, 562 solar plants, 1 geothermal + 546 OSM turbine points (hollow, from z9)", "DEDE ウィンドファーム 27・太陽光 562・地熱 1＋OSM 風車ユニット 546（中抜き、z9 以上）"),
+      l3("DEDE 風場 27、太陽能 562、地熱 1＋OSM 風機機組點 546（空心，放大後顯示）", "27 DEDE wind farms, 562 solar plants, 1 geothermal + 546 OSM turbine points (hollow, shown when zoomed in)", "DEDE ウィンドファーム 27・太陽光 562・地熱 1＋OSM 風車ユニット 546（中抜き、拡大時に表示）"),
       l3("太陽能含屋頂型、無法分地面；風場點與風機點尺度不同，不要合計", "Solar includes rooftop and cannot be split from ground-mounted; wind-farm and turbine points differ in scale, do not add them", "太陽光は屋根置きを含み地上設置と区別できない。風場点と風車点は尺度が異なり、合算しない"),
       l3("涵蓋 64/77 府；沒有點的府是未涵蓋，不是沒有", "64 of 77 provinces covered; provinces without points are not covered, not empty", "77 県中 64 県。点のない県は未収録で、存在しないという意味ではない"),
     ],

@@ -108,7 +108,7 @@ function describe(layerKey: string, locked: ReadonlySet<string>): { controls: Co
         options: controlKind === "palette"
           ? (item.kind === "palette" ? item.options : []).map((id) => ({ label: paletteById(id)?.zh ?? id, value: id, disabled: false }))
           : linked ? linked.options.map((option) => ({ label: option.label, value: option.value, disabled: option.disabled === true }))
-          : controlKind === "select" || controlKind === "multiSelect" ? ((rawControl?.options ?? ("options" in item ? item.options : [])).map((option: { label: string; value: string; disabled?: boolean }) => ({ ...option, disabled: option.disabled === true }))) : [],
+          : controlKind === "select" || controlKind === "multiSelect" ? ((rawControl?.options ?? ("options" in item ? item.options : [])).map((option: { label: string; value: string; disabled?: boolean }) => ({ label: option.label, value: option.value, disabled: option.disabled === true }))) : [],
         hidden: !control, showWhen: item.showWhen ?? null, sharedGroup: item.sharedGroup ?? null, cascade: item.cascade ?? [],
         ...(linked && item.kind === "linkedSelect" ? { linked: { status: linked.status, dependsOn: item.dependsOn, error: linked.error ?? null } } : {}),
       };

@@ -9,7 +9,7 @@
  * 日本 綠＝初級、紅＝中級、黑＝上級；北美（南韓沿用） 綠＝初級、藍＝中級、黑＝上級；橘＝自由滑行。
  * 黑色在深色底圖看不見，地圖改畫淺灰，圖例寫明。
  */
-import { PH_CAT_OTHER_ID } from "./intlLayerShared";
+import { l3Option, PH_CAT_OTHER_ID } from "./intlLayerShared";
 import type { L3, PhCat, PhCatGetter, PhField, PhLayerSpec, PhPart } from "./intlLayerShared";
 import type { LayerSourceInfo } from "./layerSourceInfo";
 
@@ -203,7 +203,7 @@ export function skiSpecs<K extends string>(cc: SkiCountry, keys: SkiKeys<K>, cou
 
 /** 類別多選選項（zh 標籤；layerParamsSpec 用）。 */
 export const skiCatOptions = (spec: PhLayerSpec<string>): { value: string; label: string }[] =>
-  [...spec.cats.map((c) => ({ value: c.id, label: c.label.zh })), ...(spec.otherLabel ? [{ value: PH_CAT_OTHER_ID, label: spec.otherLabel.zh }] : [])];
+  [...spec.cats.map((c) => l3Option(c.id, c.label)), ...(spec.otherLabel ? [l3Option(PH_CAT_OTHER_ID, spec.otherLabel)] : [])];
 
 const st = (t: string | L3) => (typeof t === "string" ? t : { "zh-TW": t.zh, en: t.en, ja: t.ja });
 /** 「說明・來源」來源表。 */

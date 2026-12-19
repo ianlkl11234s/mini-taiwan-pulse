@@ -179,14 +179,22 @@ export const JP_SNOW_NORMALS_CLICKS: GisLayerEntry[] = [{ layers: [NORMALS_LAYER
 
 // ───────── 圖例 ─────────
 const LEGEND_T = {
+  stationTitle: l3("測站逐冬最深積雪", "Deepest snow per winter at stations", "観測所別 冬の最深積雪"),
+  normalsTitle: l3("最深積雪平年值 1 km", "Normal deepest snow, 1 km", "最深積雪平年値 1 km"),
+  record: l3("歷年紀錄最大", "record maximum", "観測史上最大"),
+  recent30: l3("最近 30 季平均", "average of the last 30 winters", "直近 30 冬の平均"),
   noSnow: l3("無積雪（現象なし）", "No snow (none observed)", "積雪なし（現象なし）"),
   missing: l3("資料不足或未觀測（不是 0）", "Insufficient data or not observed (not zero)", "資料不足・未観測（0 ではない）"),
   stationNote: l3("圓越大最深積雪越深；單位 cm。寒候年（8/1–7/31），標籤如 2025/26。", "Larger circle = deeper maximum snow; cm. Cold season (Aug 1–Jul 31), labelled like 2025/26.", "円が大きいほど最深積雪が深い（cm）。寒候年（8/1〜7/31）、表記は 2025/26 のように。"),
   stationSrc: l3("出典：気象庁ホームページ（過去の気象データ）を加工して作成", "Source: JMA website (past weather data), processed", "出典：気象庁ホームページ（過去の気象データ）を加工して作成"),
   normalsNote: l3("1991–2020 平年值，不是某年實況。", "1991–2020 normals, not a particular year.", "1991〜2020 年の平年値で、特定の年の実況ではない。"),
   normalsGap: l3("無色＝平年無積雪，或原始資料未涵蓋（約北緯 34.7 度以南，含四國全域、紀伊半島、九州、近畿南部等，原始資料未提供；未涵蓋，不是沒有雪）", "No colour = no snow in the normal, or not covered by the source (not covered south of about 34.7°N: Shikoku, Kii Peninsula, Kyushu…; not “no snow”)", "無色＝平年は積雪なし、または原典未収録（北緯34.7度付近以南は原典未収録。未涵蓋であり雪がないわけではない）"),
-  normalsLicense: l3("国土数値情報（平年値メッシュ）：非商用　僅展示（DISPLAY_ONLY）", "National Land Numerical Information (normals mesh): non-commercial — display only", "国土数値情報（平年値メッシュ）：非商用　表示のみ（DISPLAY_ONLY）"),
+  normalsLicense: l3("国土数値情報（平年値メッシュ）：非商用　僅展示", "National Land Numerical Information (normals mesh): non-commercial — display only", "国土数値情報（平年値メッシュ）：非商用　表示のみ"),
   normalsSrc: l3("出典：国土交通省 国土数値情報（平年値メッシュデータ G02-22）を加工して作成", "Source: MLIT National Land Numerical Information (normals mesh G02-22), processed", "出典：国土交通省 国土数値情報（平年値メッシュデータ G02-22）を加工して作成"),
+};
+const NORMALS_SHORT: Record<(typeof JP_SNOW_NORMALS_FIELDS)[number]["value"], L3> = {
+  snow_annual: l3("年", "year", "年"), snow_dec: l3("12 月", "Dec", "12 月"), snow_jan: l3("1 月", "Jan", "1 月"),
+  snow_feb: l3("2 月", "Feb", "2 月"), snow_mar: l3("3 月", "Mar", "3 月"),
 };
 const bands = JP_SNOW_BANDS.map((b) => ({ ...b })).reverse();
 
@@ -194,9 +202,9 @@ function StationLegend({ modeIdx, season }: { modeIdx: number; season: number })
   const { locale } = useLocale();
   const L = (x: L3) => pickL3(x, locale);
   const mode = JP_SNOW_STATION_MODES[modeIdx]?.value ?? "season";
-  const heading = mode === "season" ? jpSeasonLabel(season) : mode === "record" ? "歷年紀錄最大" : "最近 30 季平均";
+  const heading = mode === "season" ? jpSeasonLabel(season) : mode === "record" ? L(LEGEND_T.record) : L(LEGEND_T.recent30);
   return <div>
-    <LegendTitle zh={`測站逐冬最深積雪（${heading}）`} />
+    <LegendTitle zh={`${L(LEGEND_T.stationTitle)}（${heading}）`} />
     {bands.map((b) => <LegendRow key={b.min} swatch={<SwatchDot color={b.color} />}>{b.label} cm</LegendRow>)}
     {mode === "season" ? <LegendRow swatch={<SwatchDot color="transparent" opacity={1} stroke={JP_SNOW_NO_SNOW_COLOR} strokeWidth={1.5} />}>{L(LEGEND_T.noSnow)}</LegendRow> : null}
     <LegendRow swatch={<SwatchDot color={JP_SNOW_MISSING_COLOR} />}>{L(LEGEND_T.missing)}</LegendRow>
@@ -209,7 +217,7 @@ function NormalsLegend({ modeIdx }: { modeIdx: number }) {
   const L = (x: L3) => pickL3(x, locale);
   const field = JP_SNOW_NORMALS_FIELDS[modeIdx] ?? JP_SNOW_NORMALS_FIELDS[0];
   return <div>
-    <LegendTitle zh={`最深積雪平年值 1 km（${field.short}）`} />
+    <LegendTitle zh={`${L(LEGEND_T.normalsTitle)}（${L(NORMALS_SHORT[field.value])}）`} />
     {bands.map((b) => <LegendRow key={b.min} swatch={<SwatchSquare color={b.color} />}>{b.label} cm</LegendRow>)}
     <LegendNote>{L(LEGEND_T.normalsNote)}</LegendNote>
     <LegendNote>{L(LEGEND_T.normalsGap)}</LegendNote>

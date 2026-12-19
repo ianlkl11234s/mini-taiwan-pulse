@@ -55,8 +55,8 @@ export function JpWaterLegend({ layerKey }: { layerKey: keyof typeof JP_WATER_LA
   const facilityGroup = layerKey === "jpWaterSupplyFacilities" ? "supply" : layerKey === "jpWaterSewerFacilities" ? "sewer" : null;
   const rows = facilityGroup
     ? JP_WATER_FACILITY_CATEGORIES.filter((category) => category.group === facilityGroup).map((category) => ({ color: category.color, label: enumLabel("jpWaterCategory", category.value, category.label, i18n) }))
-    : [{ color: colors[layerKey], label: `${contract.geometryRole} · ${contract.sourceYear}` }];
-  return <div><LegendTitle zh={contract.sourceLabel} />
+    : [{ color: colors[layerKey], label: `${contract.geometryRole} · ${enumLabel("jpWaterSourceYear", contract.sourceYear, contract.sourceYear, i18n)}` }];
+  return <div><LegendTitle zh={enumLabel("jpWaterSourceLabel", layerKey, contract.sourceLabel, i18n)} />
     <FireCatRows cats={rows} />
     <div style={{ fontSize: FONT_SIZE.xs, color: t.textDim }}>{i18n.t(contract.historical ? "legend.water.jpHistorical" : "legend.water.jpMetadata")}</div>
     {facilityGroup && <LegendNote style={{ marginTop: 4 }}>{i18n.t(facilityGroup === "supply" ? "legend.water.jpSupplyNote" : "legend.water.jpSewerNote")}</LegendNote>}

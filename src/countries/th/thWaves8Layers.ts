@@ -46,7 +46,7 @@ export const TH_SOIL_RASTER_SPECS: readonly ThRasterSpec[] = [
     key: "thSoilPh", file: "th_soils_ph.pmtiles", sourceId: "th-soil-ph", layerId: "th-soil-ph-raster", minzoom: 4, maxzoom: 7, opacity: 0.65,
     steps: [{ color: "#c0392b", label: "4.0" }, { color: "#e67e22", label: "5.0" }, { color: "#f1c40f", label: "6.0" }, { color: "#a3cb47", label: "6.5" }, { color: "#2ea043", label: "7.0" }, { color: "#16a0a0", label: "7.5" }, { color: "#2962be", label: "8.5" }],
     notes: [
-      l3("表土（0–5 cm）pH；解析度約 1 km（約 0.01°），最大 z7，放大後只是放大像元", "Topsoil (0–5 cm) pH; resolution about 1 km (~0.01°), max z7, zooming in only enlarges the pixels", "表土（0–5 cm）pH。解像度約 1 km（約 0.01°）、最大 z7、拡大しても画素が大きくなるだけ"),
+      l3("表土（0–5 cm）pH；解析度約 1 km（約 0.01°），放大後只是放大像元", "Topsoil (0–5 cm) pH; resolution about 1 km (~0.01°); zooming in only enlarges the pixels", "表土（0–5 cm）pH。解像度約 1 km（約 0.01°）、拡大しても画素が大きくなるだけ"),
       l3("SoilGrids 模型預測（2021），不是實測，也不是 LDD 土壤分類；0 值（海面、鄰國）透明", "SoilGrids model prediction (2021), not measured and not the LDD soil classification; zero values (sea, neighbours) transparent", "SoilGrids のモデル予測（2021）で実測ではなく、LDD 土壌分類でもない。0 値（海面・隣国）は透明"),
     ],
     sourceShort: l3("Poggio et al. 2021, SoilGrids 2.0（ISRIC），CC BY 4.0（推定，條款未逐字核對）", "Poggio et al. 2021, SoilGrids 2.0 (ISRIC), CC BY 4.0 (presumed, terms not verified verbatim)", "Poggio et al. 2021, SoilGrids 2.0（ISRIC）、CC BY 4.0（推定、条項は逐語未確認）"), loading: "泰國土壤酸鹼值載入中",
@@ -55,7 +55,7 @@ export const TH_SOIL_RASTER_SPECS: readonly ThRasterSpec[] = [
     key: "thSoilOrganicCarbon", file: "th_soils_soc.pmtiles", sourceId: "th-soil-soc", layerId: "th-soil-soc-raster", minzoom: 4, maxzoom: 7, opacity: 0.65,
     steps: [{ color: "#fff7bc", label: "0.2" }, { color: "#fed976", label: "5" }, { color: "#fe9929", label: "10" }, { color: "#d95f0e", label: "20" }, { color: "#993404", label: "40" }, { color: "#662506", label: "80 g/kg" }],
     notes: [
-      l3("表土（0–5 cm）有機碳（g/kg）；解析度約 1 km，最大 z7", "Topsoil (0–5 cm) organic carbon (g/kg); resolution about 1 km, max z7", "表土（0–5 cm）有機炭素（g/kg）。解像度約 1 km、最大 z7"),
+      l3("表土（0–5 cm）有機碳（g/kg）；解析度約 1 km", "Topsoil (0–5 cm) organic carbon (g/kg); resolution about 1 km", "表土（0–5 cm）有機炭素（g/kg）。解像度約 1 km"),
       l3("SoilGrids 模型預測（2021），不是實測，也不是 LDD 土壤分類；0 值透明", "SoilGrids model prediction (2021), not measured and not the LDD soil classification; zero values transparent", "SoilGrids のモデル予測（2021）で実測ではなく、LDD 土壌分類でもない。0 値は透明"),
     ],
     sourceShort: l3("Poggio et al. 2021, SoilGrids 2.0（ISRIC），CC BY 4.0（推定，條款未逐字核對）", "Poggio et al. 2021, SoilGrids 2.0 (ISRIC), CC BY 4.0 (presumed, terms not verified verbatim)", "Poggio et al. 2021, SoilGrids 2.0（ISRIC）、CC BY 4.0（推定、条項は逐語未確認）"), loading: "泰國土壤有機碳載入中",
@@ -65,12 +65,12 @@ export const TH_SOIL_RASTER_SPECS: readonly ThRasterSpec[] = [
 // ═════════════════════════ 向量層 ═════════════════════════
 
 const CROP_CATS: readonly PhCat[] = [
-  cat("rice", ["rice"], "#a3e635", "稻米（434,798 塊，z6 起）", "Rice (434,798 polygons, from z6)", "稲（434,798 区画、z6 以上）", { parts: ["th-crops-rice-fill"] }),
-  cat("cassava", ["cassava"], "#f59e0b", "木薯（178,703，z6 起）", "Cassava (178,703, from z6)", "キャッサバ（178,703、z6 以上）", { parts: ["th-crops-cassava-fill"] }),
-  cat("maize", ["maize"], "#fde047", "玉米（30,827，z6 起）", "Maize (30,827, from z6)", "トウモロコシ（30,827、z6 以上）", { parts: ["th-crops-maize-fill"] }),
-  cat("sugarcane", ["sugarcane"], "#2dd4bf", "甘蔗（10,238，z6 起）", "Sugarcane (10,238, from z6)", "サトウキビ（10,238、z6 以上）", { parts: ["th-crops-sugarcane-fill"] }),
-  cat("rubber", ["rubber"], "#16a34a", "橡膠（7,255，z9 起）", "Rubber (7,255, from z9)", "ゴム（7,255、z9 以上）", { parts: ["th-crops-rubber-fill"] }),
-  cat("palm", ["palm"], "#c2410c", "油棕（4,080，z9 起）", "Oil palm (4,080, from z9)", "アブラヤシ（4,080、z9 以上）", { parts: ["th-crops-palm-fill"] }),
+  cat("rice", ["rice"], "#a3e635", "稻米（434,798 塊，放大後顯示）", "Rice (434,798 polygons, shown when zoomed in)", "稲（434,798 区画、拡大時に表示）", { parts: ["th-crops-rice-fill"] }),
+  cat("cassava", ["cassava"], "#f59e0b", "木薯（178,703，放大後顯示）", "Cassava (178,703, shown when zoomed in)", "キャッサバ（178,703、拡大時に表示）", { parts: ["th-crops-cassava-fill"] }),
+  cat("maize", ["maize"], "#fde047", "玉米（30,827，放大後顯示）", "Maize (30,827, shown when zoomed in)", "トウモロコシ（30,827、拡大時に表示）", { parts: ["th-crops-maize-fill"] }),
+  cat("sugarcane", ["sugarcane"], "#2dd4bf", "甘蔗（10,238，放大後顯示）", "Sugarcane (10,238, shown when zoomed in)", "サトウキビ（10,238、拡大時に表示）", { parts: ["th-crops-sugarcane-fill"] }),
+  cat("rubber", ["rubber"], "#16a34a", "橡膠（7,255，放大後顯示）", "Rubber (7,255, shown when zoomed in)", "ゴム（7,255、拡大時に表示）", { parts: ["th-crops-rubber-fill"] }),
+  cat("palm", ["palm"], "#c2410c", "油棕（4,080，放大後顯示）", "Oil palm (4,080, shown when zoomed in)", "アブラヤシ（4,080、拡大時に表示）", { parts: ["th-crops-palm-fill"] }),
 ];
 const CROP_FIELDS: readonly PhField[] = [
   { prop: "crop_type", label: l3("作物類型（來源原文）", "Crop type (source)", "作物種別（出典）"), kind: "code" },
@@ -257,14 +257,14 @@ export const TH_WAVE8_SPECS: readonly ThLayerSpec[] = [
       cat("field", ["field"], "#a3e635", "足球場（995）", "Soccer field (995)", "サッカー場（995）", { parts: ["th-sports-venues-circle"] }),
       cat("court", ["court"], "#f59e0b", "球場（羽球、網球、籃球、排球，925）", "Courts (badminton, tennis, basketball, volleyball, 925)", "コート（バドミントン・テニス・バスケ・バレー、925）", { parts: ["th-sports-venues-circle"] }),
       cat("golf", ["golf"], "#16a34a", "高爾夫球場（327）", "Golf course (327)", "ゴルフ場（327）", { parts: ["th-sports-venues-circle"] }),
-      cat("general", ["general"], "#94a3b8", "一般運動休閒（最模糊，3,789；z9 起，預設關）", "General sports & recreation (vaguest, 3,789; from z9, off by default)", "一般スポーツ・レクリエーション（最も曖昧、3,789、z9 以上、既定は非表示）", { parts: ["th-sports-general-circle"] }),
+      cat("general", ["general"], "#94a3b8", "一般運動休閒（最模糊，3,789；放大後顯示，預設關）", "General sports & recreation (vaguest, 3,789; shown when zoomed in, off by default)", "一般スポーツ・レクリエーション（最も曖昧、3,789、拡大時に表示、既定は非表示）", { parts: ["th-sports-general-circle"] }),
     ],
     defaultCats: ["stadium", "pool", "field", "court", "golf"],
     heat: { intensity: 2 },
     title: { props: ["name"], fallback: l3("運動場地", "Sports venue", "スポーツ施設"), fallbackBy: REDACTED_TITLE },
     fields: [{ prop: "venue_group", label: l3("場地分組", "Venue group", "施設グループ"), kind: "code" }, ...OVERTURE_FIELDS, ...PROVINCE_FIELDS],
     legendNotes: [
-      l3("Overture 補缺 11,377 處（非官方；DPE 官方名冊授權為非商用，未取）；低縮放為熱區，放大到 z7 顯示個別點（一般運動休閒 z9）", "11,377 Overture gap-fill venues (unofficial; the DPE official register is non-commercial and not used); heat at low zoom, individual points from z7 (general from z9)", "Overture 補完 11,377 件（非公式。DPE 公式名簿は非商用のため不使用）。低ズームはヒート、z7 以上で個別点（一般は z9 以上）"),
+      l3("Overture 補缺 11,377 處（非官方；DPE 官方名冊授權為非商用，未取）；低縮放為熱區，放大後顯示個別點（一般運動休閒要再放大）", "11,377 Overture gap-fill venues (unofficial; the DPE official register is non-commercial and not used); heat at low zoom, individual points when zoomed in (general venues need further zooming)", "Overture 補完 11,377 件（非公式。DPE 公式名簿は非商用のため不使用）。低ズームはヒート、拡大すると個別点（一般はさらに拡大）"),
       OVERTURE_NOTE,
     ],
     popupNotes: [REDACT_NOTE, NEAREST_NOTE],
@@ -287,7 +287,7 @@ export const TH_WAVE8_SPECS: readonly ThLayerSpec[] = [
     title: { props: ["name"], fallback: l3("公園", "Park", "公園"), fallbackBy: REDACTED_TITLE },
     fields: [{ prop: "kind", label: l3("類型", "Kind", "種別"), kind: "code" }, ...OVERTURE_FIELDS, ...PROVINCE_FIELDS],
     legendNotes: [
-      l3("Overture 補缺 7,495 處：只有點，沒有面積；放大到 z7 顯示（其他類型 z8）；BMA 綠地名冊未取", "7,495 Overture gap-fill parks: points only, no area; shown from z7 (other kinds z8); the BMA green-space register was not obtained", "Overture 補完 7,495 件：点のみで面積なし。z7 以上で表示（その他は z8）。BMA 緑地名簿は未取得"),
+      l3("Overture 補缺 7,495 處：只有點，沒有面積；放大後顯示（其他類型要再放大）；BMA 綠地名冊未取", "7,495 Overture gap-fill parks: points only, no area; shown when zoomed in (other kinds need further zooming); the BMA green-space register was not obtained", "Overture 補完 7,495 件：点のみで面積なし。拡大すると表示（その他はさらに拡大）。BMA 緑地名簿は未取得"),
       OVERTURE_NOTE,
     ],
     popupNotes: [REDACT_NOTE, NEAREST_NOTE],
@@ -303,7 +303,7 @@ export const TH_WAVE8_SPECS: readonly ThLayerSpec[] = [
     ],
     cats: [
       cat("operating", ["operating"], "#f97316", "營運中工廠（僅含有座標者，7,769）", "Operating factory (records with coordinates only, 7,769)", "稼働中の工場（座標ありのみ、7,769）", { parts: ["th-factories-operating-circle"] }),
-      cat("deregistered", ["deregistered"], "#94a3b8", "已註銷（12,591；z9 起，預設關）", "Deregistered (12,591; from z9, off by default)", "登録抹消（12,591、z9 以上、既定は非表示）", { parts: ["th-factories-inactive-circle"] }),
+      cat("deregistered", ["deregistered"], "#94a3b8", "已註銷（12,591；放大後顯示，預設關）", "Deregistered (12,591; shown when zoomed in, off by default)", "登録抹消（12,591、拡大時に表示、既定は非表示）", { parts: ["th-factories-inactive-circle"] }),
       cat("suspended", ["suspended"], "#fbbf24", "停業（552）", "Suspended (552)", "休業（552）", { parts: ["th-factories-inactive-circle"] }),
       cat("other_status", ["other"], "#a8a29e", "其他狀態（408）", "Other status (408)", "その他の状態（408）", { parts: ["th-factories-inactive-circle"] }),
     ],
@@ -322,7 +322,7 @@ export const TH_WAVE8_SPECS: readonly ThLayerSpec[] = [
     ],
     legendNotes: [
       l3("僅含有座標者：DIW 全名冊 116,050 筆中只有約 2.1 萬筆有座標（營運中 11,470 筆僅 7,769 有座標，3,695 無座標不 geocode）；預設只顯示營運中", "Only records with coordinates: of 116,050 DIW register rows only about 21,000 have coordinates (11,470 operating, 7,769 with coordinates; 3,695 not geocoded); operating only by default", "座標のあるもののみ：DIW 名簿 116,050 行のうち座標があるのは約 2.1 万（稼働中 11,470 のうち座標ありは 7,769、3,695 は未ジオコード）。既定は稼働中のみ"),
-      l3("負責人與地址不輸出；來源沒有電話欄；225 筆個人稱謂名稱已遮蔽；放大到 z6 顯示（已註銷等 z9）", "Owner and address are not output; the source has no phone column; 225 personal-name records redacted; shown from z6 (deregistered etc. from z9)", "責任者・住所は出力しない。出典に電話欄なし。個人名義 225 件は名称を秘匿。z6 以上で表示（登録抹消などは z9 以上）"),
+      l3("負責人與地址不輸出；來源沒有電話欄；225 筆個人稱謂名稱已遮蔽；放大後顯示（已註銷等要再放大）", "Owner and address are not output; the source has no phone column; 225 personal-name records redacted; shown when zoomed in (deregistered etc. need further zooming)", "責任者・住所は出力しない。出典に電話欄なし。個人名義 225 件は名称を秘匿。拡大すると表示（登録抹消などはさらに拡大）"),
     ],
     popupNotes: [REDACT_NOTE, NEAREST_NOTE],
     sourceOrg: l3("กรมโรงงานอุตสาหกรรม（DIW）工廠名冊（Open Data Common，存取 2026-11-23）", "Department of Industrial Works (DIW) factory register (Open Data Common, accessed 2026-11-23)", "工業事業局（DIW）工場名簿（Open Data Common、2026-11-23 取得）"),
@@ -358,7 +358,7 @@ export const TH_WAVE8_SPECS: readonly ThLayerSpec[] = [
     fields: CROP_FIELDS,
     legendNotes: [
       l3("一般化的低解析版，不可用於面積計算：稻、木薯、玉米、甘蔗簡化約 330 m 並丟棄 <1.2 km² 碎片；橡膠、油棕簡化約 100 m", "Generalized low-resolution version, not for area calculation: rice, cassava, maize and sugarcane simplified to about 330 m with fragments <1.2 km² dropped; rubber and oil palm simplified to about 100 m", "一般化した低解像度版で、面積計算には使えない：稲・キャッサバ・トウモロコシ・サトウキビは約 330 m に簡略化し 1.2 km² 未満の断片を除去。ゴム・アブラヤシは約 100 m"),
-      l3("疑為依行政區聚合的多邊形；稻、木薯等屬性（rai、產量、單位產量）單位來源未標；稻等 z6 起、橡膠與油棕 z9 起", "Possibly polygons aggregated by administrative unit; the attribute units (rai, production, yield) are not stated; rice etc. from z6, rubber and oil palm from z9", "行政区単位で集計されたポリゴンの可能性。属性（rai・生産量・単収）の単位は出典に記載なし。稲など z6 以上、ゴム・アブラヤシ z9 以上"),
+      l3("疑為依行政區聚合的多邊形；稻、木薯等屬性（rai、產量、單位產量）單位來源未標；稻等先出現，橡膠與油棕要再放大才出現", "Possibly polygons aggregated by administrative unit; the attribute units (rai, production, yield) are not stated; rice etc. when zoomed in, rubber and oil palm when zoomed in", "行政区単位で集計されたポリゴンの可能性。属性（rai・生産量・単収）の単位は出典に記載なし。稲など拡大時に表示、ゴム・アブラヤシ拡大時に表示"),
       l3("覆蓋 69／75／65／44／55／41 府（稻／木薯／玉米／甘蔗／橡膠／油棕）；其他府是未涵蓋", "Provinces covered: 69 / 75 / 65 / 44 / 55 / 41 (rice / cassava / maize / sugarcane / rubber / oil palm); the rest are not covered", "対象県数：69／75／65／44／55／41（稲／キャッサバ／トウモロコシ／サトウキビ／ゴム／アブラヤシ）。他は未収録"),
     ],
     popupNotes: [{ text: l3("一般化的低解析範圍，不可用於面積計算", "Generalized low-resolution extent, not for area calculation", "一般化した低解像度の範囲で、面積計算には使えない"), when: () => true }],

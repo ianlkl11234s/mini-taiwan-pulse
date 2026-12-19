@@ -10,6 +10,7 @@
 import type { CnDataKey, CnRasterKey } from "./keys";
 import { CN_PREFECTURE_NAMES } from "./cnPrefectureNames";
 import type { L3, PhCat, PhCatGetter, PhField, PhLayerSpec, PhNote, PhPart, PhSizeBands } from "../../data/intlLayerShared";
+import { l3Option } from "../../data/intlLayerShared";
 
 export type { L3 } from "../../data/intlLayerShared";
 export { pickL3 } from "../../data/intlLayerShared";
@@ -369,11 +370,11 @@ const MEDICAL_CATS: readonly PhCat[] = [
 // ───────────── 核電（C077） ─────────────
 const NUCLEAR_CATS: readonly PhCat[] = [
   { id: "plant", values: ["plant"], color: "#d100ff", parts: ["cn-nuclear-plants-circle"], label: l3("核電廠（廠區）", "Nuclear power plant (site)", "原子力発電所（敷地）") },
-  { id: "reactor", values: ["reactor"], color: "#f0abfc", radius: 3, parts: ["cn-nuclear-reactors-circle"], label: l3("機組（z9 起）", "Reactor unit (from z9)", "号機（z9 から）") },
+  { id: "reactor", values: ["reactor"], color: "#f0abfc", radius: 3, parts: ["cn-nuclear-reactors-circle"], label: l3("機組（放大後顯示）", "Reactor unit (when zoomed in)", "号機（拡大時に表示）") },
 ];
 const CN_NUCLEAR_OUTPUT_BANDS: PhSizeBands = {
   prop: "output_mw", title: l3("發電容量（OSM，MW）", "Capacity (OSM, MW)", "出力（OSM、MW）"),
-  bands: [{ min: 0, radius: 4.5, label: "未標示或 <1,000" }, { min: 1000, radius: 6.5, label: "1,000–4,000" }, { min: 4000, radius: 9, label: "≥4,000" }],
+  bands: [{ min: 0, radius: 4.5, label: l3("未標示或 <1,000", "Not stated or <1,000", "記載なしまたは <1,000") }, { min: 1000, radius: 6.5, label: "1,000–4,000" }, { min: 4000, radius: 9, label: "≥4,000" }],
 };
 
 /** 第 2–5 波向量層（12 層；地形、養殖、土壤是 raster，見 CN_RASTER_SPECS）。 */
@@ -403,7 +404,7 @@ const CN_W25_SPECS: readonly CnLayerSpec[] = [
     key: "cnPlaceNames", asset: "cn-place-names", file: "cn_place_names.pmtiles", sourceId: "cn-place-names", srcMinzoom: 3, srcMaxzoom: 9, color: "#fbbf24", count: 25_978,
     parts: [{ id: "cn-place-names-circle", sourceLayer: "places", geom: "point", minzoom: 3, cat: propGetter("kind") }],
     cats: PLACE_CATS,
-    minZoomNote: l3("依重要性分縮放出現：大城市、名山 z3 起，小村落 z8 起", "Shown by importance: major cities and peaks from z3, small villages from z8", "重要度順に表示：大都市・名山は z3 から、小さな村は z8 から"),
+    minZoomNote: l3("依重要性分縮放出現：大城市、名山先出現，小村落放大後才出現", "Shown by importance: major cities and peaks first, small villages only when zoomed in", "重要度順に表示：大都市・名山が先に表示され、小さな村は拡大すると表示"),
     title: { props: ["name_zh", "name"], fallback: l3("地名", "Place name", "地名") },
     fields: [
       { prop: "name", label: l3("名稱（GeoNames）", "Name (GeoNames)", "名称（GeoNames）") },
@@ -565,7 +566,7 @@ const CN_W25_SPECS: readonly CnLayerSpec[] = [
     parts: [{ id: "cn-bridges-tunnels-circle", sourceLayer: "structures", geom: "point", minzoom: 5, cat: propGetter("kind"), size: CN_STRUCT_LENGTH_BANDS }],
     cats: STRUCT_CATS,
     sizeLegend: [CN_STRUCT_LENGTH_BANDS],
-    minZoomNote: l3("依長度分縮放出現：≥5 km z5 起、≥2 km z7 起、其餘 z9 起", "Shown by length: ≥5 km from z5, ≥2 km from z7, others from z9", "長さ順に表示：≥5 km は z5、≥2 km は z7、その他は z9 から"),
+    minZoomNote: l3("依長度分縮放出現：越長的越早出現，短的放大後才出現", "Shown by length: longer ones appear first, short ones only when zoomed in", "長さ順に表示：長いものほど先に表示され、短いものは拡大すると表示"),
     title: { props: ["name"], fallback: l3("橋梁、隧道", "Bridge / tunnel", "橋・トンネル"),
       fallbackBy: { prop: "kind", map: { bridge: l3("未命名橋梁", "Unnamed bridge", "名称不明の橋"), tunnel: l3("未命名隧道", "Unnamed tunnel", "名称不明のトンネル") } } },
     fields: [
@@ -587,7 +588,7 @@ const CN_W25_SPECS: readonly CnLayerSpec[] = [
     parts: [{ id: "cn-schools-circle", sourceLayer: "schools", geom: "point", minzoom: 6, cat: propGetter("kind") }],
     cats: SCHOOL_CATS,
     heat: { intensity: 0.4 },
-    minZoomNote: l3("z6 起顯示（拉遠沒有圖磚）；低縮放抽稀", "Shown from z6 (no tiles when zoomed out); thinned at low zoom", "z6 から表示（縮小時はタイルなし）。低ズームは間引き"),
+    minZoomNote: l3("放大後顯示（拉遠沒有圖磚）；低縮放抽稀", "Shown when zoomed in (no tiles when zoomed out); thinned at low zoom", "拡大すると表示（縮小時はタイルなし）。低ズームは間引き"),
     title: { props: ["name"], fallback: l3("學校", "School", "学校"),
       fallbackBy: { prop: "kind", map: Object.fromEntries(SCHOOL_CATS.map((c) => [c.id, l3(`未命名${c.label.zh}`, `Unnamed ${c.label.en.toLowerCase()}`, `名称不明の${c.label.ja}`)])) } },
     fields: [
@@ -607,7 +608,7 @@ const CN_W25_SPECS: readonly CnLayerSpec[] = [
     parts: [{ id: "cn-medical-circle", sourceLayer: "medical", geom: "point", minzoom: 6, cat: propGetter("kind") }],
     cats: MEDICAL_CATS,
     heat: { intensity: 0.5 },
-    minZoomNote: l3("z6 起顯示（拉遠沒有圖磚）", "Shown from z6 (no tiles when zoomed out)", "z6 から表示（縮小時はタイルなし）"),
+    minZoomNote: l3("放大後顯示（拉遠沒有圖磚）", "Shown when zoomed in (no tiles when zoomed out)", "拡大すると表示（縮小時はタイルなし）"),
     title: { props: ["name"], fallback: l3("醫療院所", "Health facility", "医療機関"),
       fallbackBy: { prop: "kind", map: Object.fromEntries(MEDICAL_CATS.map((c) => [c.id, l3(`未命名${c.label.zh}`, `Unnamed ${c.label.en.toLowerCase()}`, `名称不明の${c.label.ja}`)])) } },
     fields: [
@@ -685,7 +686,7 @@ export const CN_RASTER_SPECS: readonly CnRasterSpec[] = [
       { color: "#374151", label: l3("背光坡（越陡越暗）", "Shaded slope (darker = steeper)", "日陰斜面（急なほど暗い）") },
     ],
     notes: [
-      l3("AWS Terrain Tiles z7（約 1 km）高程算山影，只到 z7，放大會變模糊；31 省面內", "Hillshade from AWS Terrain Tiles z7 (~1 km); max z7, blurs when zoomed in; inside the 31 provinces", "AWS Terrain Tiles z7（約 1 km）の標高から算出。z7 まで、拡大するとぼやける。31 省の範囲内"),
+      l3("AWS Terrain Tiles 約 1 km 解析度高程算山影，放大會變模糊；31 省面內", "Hillshade from AWS Terrain Tiles elevation at about 1 km; blurs when zoomed in; inside the 31 provinces", "AWS Terrain Tiles の約 1 km 解像度の標高から算出。拡大するとぼやける。31 省の範囲内"),
       l3("平地透明，只畫坡面明暗，不蓋住底圖", "Flat ground is transparent; only slope light and shade are drawn, so the basemap stays visible", "平地は透明で、斜面の明暗だけを描くため下の地図が見える"),
       l3("高程合成自 SRTM、GMTED2010、ETOPO1 等；只看大地形", "Elevation merged from SRTM, GMTED2010, ETOPO1 and others; for broad terrain only", "標高は SRTM・GMTED2010・ETOPO1 などの合成。大地形の把握用"),
     ],
@@ -700,8 +701,8 @@ export const CN_RASTER_SPECS: readonly CnRasterSpec[] = [
       { color: "#26a69a", label: l3("海上養殖（筏式、網箱）", "Marine (rafts, cages)", "海面養殖（筏・生け簀）") },
     ],
     notes: [
-      l3("中國沿海 11 省 2024 年養殖區 raster（衛星判釋，z2–10）；內陸省不在範圍內", "2024 aquaculture raster for 11 coastal provinces (satellite-derived, z2–10); inland provinces not covered", "沿岸 11 省の 2024 年養殖区域ラスター（衛星判読、z2–10）。内陸省は対象外"),
-      l3("拉遠（z6 以下）是放大示意：粗格內有養殖就上色並外擴，會誇大範圍；放大到 z7 以上才是約 150 m 網格", "Zoomed out (z6 and below) is an enlarged sketch: coarse cells with any aquaculture are coloured and widened, overstating extent; z7 and above show the ~150 m grid", "縮小時（z6 以下）は拡大表示：粗いセルに養殖があれば着色して広げるため範囲を誇張する。z7 以上で約 150 m 格子"),
+      l3("中國沿海 11 省 2024 年養殖區 raster（衛星判釋）；內陸省不在範圍內", "2024 aquaculture raster for 11 coastal provinces (satellite-derived); inland provinces not covered", "沿岸 11 省の 2024 年養殖区域ラスター（衛星判読）。内陸省は対象外"),
+      l3("拉遠時是放大示意：粗格內有養殖就上色並外擴，會誇大範圍；放大後才是約 150 m 網格", "Zoomed out is an enlarged sketch: coarse cells with any aquaculture are coloured and widened, overstating extent; zoom in to see the ~150 m grid", "縮小時は誇張した概略表示：粗いセルに養殖があれば着色して広げるため範囲を誇張する。拡大すると約 150 m 格子"),
       l3("遙測分類結果，不是登記資料；小型池塘可能漏判", "Remote-sensing classification, not registered farms; small ponds may be missed", "リモートセンシング分類で登録データではない。小さな池は漏れることがある"),
     ],
     sourceOrg: "Annual Spatial Distribution Dataset of Aquaculture Areas in the Coastal Zone of China (1986–2024)，Zenodo 19418704", sourceUrl: "https://zenodo.org/records/19418704",
@@ -728,7 +729,7 @@ export const CN_DATA_SPECS: readonly CnLayerSpec[] = [
     cats: [{ id: "bus", values: ["bus"], color: "#38bdf8", label: l3("公交站", "Bus stop", "バス停") }],
     sizeLegend: [CN_BUS_LINES_BANDS],
     heat: { intensity: 0.4 },
-    minZoomNote: l3("z6 起顯示（拉遠沒有圖磚）；z12 前為熱區", "Shown from z6 (no tiles when zoomed out); heatmap below z12", "z6 から表示（縮小時はタイルなし）。z12 未満はヒートマップ"),
+    minZoomNote: l3("放大後顯示（拉遠沒有資料）；再放大前為熱區", "Shown when zoomed in (nothing when zoomed far out); a heatmap until you zoom in further", "拡大すると表示（広域では表示なし）。さらに拡大するまではヒートマップ"),
     title: { props: [], fallback: l3("公交站", "Bus stop", "バス停") },
     fields: [
       { prop: "n_lines", label: l3("經過路線數", "Lines serving the stop", "経由路線数"), kind: "num" },
@@ -839,7 +840,7 @@ export const CN_DATA_SPECS: readonly CnLayerSpec[] = [
       { id: "cn-power-substations-circle", sourceLayer: "substations", geom: "point", minzoom: 6, srcMaxzoom: 11, cat: propGetter("kv_class") },
     ],
     cats: KV_CATS,
-    minZoomNote: l3("變電所 z6 起顯示", "Substations shown from z6", "変電所は z6 から表示"),
+    minZoomNote: l3("變電所放大後顯示", "Substations shown when zoomed in", "変電所は拡大すると表示"),
     title: { props: ["name"], fallback: l3("電力設施", "Power facility", "電力設備") },
     fields: [
       { prop: "kv_class", label: l3("電壓等級", "Voltage class", "電圧区分"), map: Object.fromEntries(KV_CATS.flatMap((c) => c.values.map((v) => [v, c.label]))) },
@@ -898,4 +899,4 @@ export const CN_DATA_SPECS: readonly CnLayerSpec[] = [
 export const CN_SPEC_BY_KEY: Readonly<Record<CnDataKey, CnLayerSpec>> = Object.fromEntries(CN_DATA_SPECS.map((s) => [s.key, s])) as Record<CnDataKey, CnLayerSpec>;
 
 /** 類別多選選項（zh 標籤；layerParamsSpec 用）。中國層沒有「其他」選項。 */
-export const cnCatOptions = (spec: CnLayerSpec): { value: string; label: string }[] => spec.cats.map((c) => ({ value: c.id, label: c.label.zh }));
+export const cnCatOptions = (spec: CnLayerSpec): { value: string; label: string }[] => spec.cats.map((c) => l3Option(c.id, c.label));

@@ -7,7 +7,7 @@
  * 資料、處理、授權原句見 taipei-gis-analytics `docs/topic-research/malta_opendata/waves/PLAN.md` 與各 `_manifest.json`。
  * 類別色取共用類別色盤 C-5（`MAP_CATEGORICAL`），中性灰＝其他、未知；土地覆蓋用 Corine 標準色。地名照來源語言（馬爾他語），欄位與類別標籤放中英日。
  */
-import { PH_CAT_OTHER_ID } from "../../data/intlLayerShared";
+import { l3Option, PH_CAT_OTHER_ID } from "../../data/intlLayerShared";
 import type { L3, PhCat, PhCatGetter, PhField, PhLayerSpec, PhNote, PhPart } from "../../data/intlLayerShared";
 import type { MtDataKey } from "./keys";
 import type { LayerSourceInfo } from "../../data/layerSourceInfo";
@@ -128,9 +128,9 @@ const CONST_FILL = (key: MtDataKey, slug: string, layer: string, color: string, 
 // ═════════════════════════ 行政邊界與人口 ═════════════════════════
 
 const ADMIN_CATS: readonly PhCat[] = [
-  idc("country", "#cbd5e1", "國界（z2 起）", "National boundary (from z2)", "国境（z2 以上）", { parts: ["mt-admin-country-line"] }),
-  idc("region", "#94a3b8", "區界（region 6，z3 起）", "Region boundary (6, from z3)", "地域境界（6、z3 以上）", { parts: ["mt-admin-region-line"] }),
-  idc("council", "#64748b", "地方議會界（local council 68，z4 起）", "Local council boundary (68, from z4)", "地方議会境界（68、z4 以上）", { parts: ["mt-admin-council-line", "mt-admin-council-fill"] }),
+  idc("country", "#cbd5e1", "國界（放大後顯示）", "National boundary (when zoomed in)", "国境（拡大時に表示）", { parts: ["mt-admin-country-line"] }),
+  idc("region", "#94a3b8", "區界（region 6，放大後顯示）", "Region boundary (6, shown when zoomed in)", "地域境界（6、拡大時に表示）", { parts: ["mt-admin-region-line"] }),
+  idc("council", "#64748b", "地方議會界（local council 68，放大後顯示）", "Local council boundary (68, shown when zoomed in)", "地方議会境界（68、拡大時に表示）", { parts: ["mt-admin-council-line", "mt-admin-council-fill"] }),
 ];
 export const MT_DENSITY_BREAKS = [500, 1000, 2000, 4000, 8000] as const;
 /** 序列色（暗底越亮越密）。 */
@@ -277,7 +277,7 @@ const SWIM_CATS: readonly PhCat[] = [
 ];
 const WRECK_CATS: readonly PhCat[] = [
   idc("marker", ORANGE, "沉船位置（代表點）", "Wreck (representative point)", "沈船位置（代表点）", { parts: ["mt-wreck-markers-circle"], radius: 5 }),
-  idc("zone", AMBER, "禁區範圍（z6 起）", "Exclusion zone (from z6)", "立入禁止範囲（z6 以上）", { parts: ["mt-wreck-zones-line"] }),
+  idc("zone", AMBER, "禁區範圍（放大後顯示）", "Exclusion zone (when zoomed in)", "立入禁止範囲（拡大時に表示）", { parts: ["mt-wreck-zones-line"] }),
 ];
 const ART17_CATS: readonly PhCat[] = [
   idc("marine", BLUE, "海域與海岸棲地（11xx–12xx）", "Marine and coastal habitats (11xx–12xx)", "海域・海岸の生息地（11xx–12xx）"),
@@ -490,7 +490,7 @@ export const MT_DATA_SPECS: readonly MtLayerSpec[] = [
     dashLabel: null,
     title: { props: ["name"], fallback: l3("渡輪", "Ferry", "フェリー") },
     fields: [OP, ...LC_FIELDS],
-    legendNotes: [l3("開放街圖的渡輪航線 18 條（Gozo Channel、Valletta–Sliema、港灣遊船等）與碼頭 35 處；Transport Malta 官方航線在 403 入口網站，本次未收錄", "OSM route=ferry: 18 routes (Gozo Channel, Valletta–Sliema, harbour cruises) and 35 terminals; official Transport Malta routes are on a 403 portal and on hold this round", "OSM route=ferry 航路 18（ゴゾ海峡・バレッタ–スリーマ・港内遊覧など）とターミナル 35。Transport Malta の公式航路は 403 ポータルで今回保留"), OSM_ALT, OSM_NOTE],
+    legendNotes: [l3("開放街圖的渡輪航線 18 條（Gozo Channel、Valletta–Sliema、港灣遊船等）與碼頭 35 處；Transport Malta 官方航線在 403 入口網站，本次未收錄", "OSM ferry routes: 18 (Gozo Channel, Valletta–Sliema, harbour cruises) and 35 terminals; official Transport Malta routes are on a 403 portal and on hold this round", "OSM のフェリー航路 18（ゴゾ海峡・バレッタ–スリーマ・港内遊覧など）とターミナル 35。Transport Malta の公式航路は 403 ポータルで今回保留"), OSM_ALT, OSM_NOTE],
     popupNotes: [NEAREST], sourceOrg: OSM, sourceUrl: OSM_URL,
     license: ODBL, fetchedAt: MT_FETCHED_AT, loading: loading("渡輪", "ferries", "フェリー"),
   },
@@ -800,7 +800,7 @@ export const MT_DATA_SPECS: readonly MtLayerSpec[] = [
   CONST_POINT("mtMarineMonitoring", "marine-monitoring", "sites", "#00b6a6", 13_961, l3("海洋監測站位", "Marine monitoring station", "海洋観測地点"), {
     title: { props: ["name"], fallback: l3("海洋監測站位", "Marine monitoring station", "海洋観測地点") },
     fields: [{ prop: "note", label: l3("座標說明（原文）", "Coordinate note (original)", "座標の説明（原文）") }, ...LC_FIELDS],
-    legendNotes: [l3("ERA EMFF 8.3.1 海洋監測站位 13,961 筆（不同座標 8,193 個，同一站位多次調查會重疊）；534 筆是航段起點、16 筆座標未知而放在管理區中心", "ERA EMFF 8.3.1 marine monitoring stations: 13,961 records (8,193 distinct positions; repeated surveys overlap); 534 are sector start points and 16 have unknown positions placed at the management-unit centroid", "ERA EMFF 8.3.1 海洋観測地点 13,961 件（座標 8,193 種、同じ地点の繰り返し調査は重なる）。534 件は区間の始点、16 件は座標不明のため管理区の重心に配置")],
+    legendNotes: [l3("ERA EMFF 8.3.1 海洋監測站位 13,961 筆（不同座標 8,193 個，同一站位多次調查會重疊）；534 筆是航段起點、16 筆座標未知而放在管理區中心", "ERA EMFF 8.3.1 marine monitoring stations: 13,961 records (8,193 distinct positions; repeated surveys overlap); 534 are sector start points and 16 have unknown positions placed at the centre of the management unit", "ERA EMFF 8.3.1 海洋観測地点 13,961 件（座標 8,193 種、同じ地点の繰り返し調査は重なる）。534 件は区間の始点、16 件は座標不明のため管理区の重心に配置")],
     popupNotes: [{ text: l3("來源註明座標未知，點位放在管理區中心，不是實際站位", "The source marks this position as unknown; the point sits at the management-unit centroid, not the real station", "ソースが座標不明としており、点は管理区の重心で実際の地点ではない"), when: (p) => str(p.note).includes("Unknown real coordinate") }, NEAREST],
     sourceOrg: ERA, sourceUrl: HC("a65c85ae-71f8-4e28-8d08-cd3ca47a8393"),
     license: NOCOND, fetchedAt: MT_FETCHED_AT, opacity: 0.6, loading: loading("海洋監測站位", "marine monitoring", "海洋観測地点"),
@@ -938,7 +938,7 @@ export const MT_DATA_SPECS: readonly MtLayerSpec[] = [
   {
     key: "mtBuildingsOsm", file: "mt_buildings_osm.pmtiles", sourceId: "mt-buildings-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#ffa41b", count: 38_648,
     parts: [fill("mt-buildings-osm-fill", "buildings", 4, mapGetter("building", BUILDING_MAP), { fillOpacity: 0.6 })],
-    cats: BUILDING_CATS, otherColor: GREY, otherLabel: l3("未分類（building=yes 等）", "Unclassified (building=yes etc.)", "未分類（building=yes など）"),
+    cats: BUILDING_CATS, otherColor: GREY, otherLabel: l3("未分類（只標為建物）", "Unclassified (tagged only as a building)", "未分類（建物とだけ記載）"),
     title: { props: ["building"], fallback: l3("建物", "Building", "建物") },
     fields: [ORIG("building"), { prop: "levels", label: l3("樓層數", "Levels", "階数") }, ...LC_FIELDS],
     legendNotes: [l3("OSM 建物輪廓 38,648 棟（合計約 12 km²，未分類 30,003 棟）；覆蓋不完整，官方建物圖在 403 入口網站，本輪 HOLD", "OSM building footprints: 38,648 (about 12 km² in total, 30,003 unclassified); coverage is partial, and the official building map is on a 403 portal and on hold this round", "OSM 建物輪郭 38,648 棟（合計約 12 km²、未分類 30,003）。網羅は不完全で、公式の建物図は 403 ポータルで今回保留"), OSM_ALT, OSM_NOTE],
@@ -995,7 +995,7 @@ export const MT_DATA_SPECS: readonly MtLayerSpec[] = [
 ];
 /** 類別多選選項（zh 標籤；layerParamsSpec 用）。 */
 export const mtCatOptions = (spec: PhLayerSpec<string>): { value: string; label: string }[] =>
-  [...spec.cats.map((c) => ({ value: c.id, label: c.label.zh })), ...(spec.otherLabel ? [{ value: PH_CAT_OTHER_ID, label: spec.otherLabel.zh }] : [])];
+  [...spec.cats.map((c) => l3Option(c.id, c.label)), ...(spec.otherLabel ? [l3Option(PH_CAT_OTHER_ID, spec.otherLabel)] : [])];
 export const MT_SPEC_BY_KEY: Readonly<Record<MtDataKey, MtLayerSpec>> = Object.fromEntries(MT_DATA_SPECS.map((s) => [s.key, s])) as Record<MtDataKey, MtLayerSpec>;
 
 // ═════════════════════════ 圖層來源表（「說明・來源」） ═════════════════════════

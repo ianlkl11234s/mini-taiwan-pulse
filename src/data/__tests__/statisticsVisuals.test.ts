@@ -190,8 +190,12 @@ describe('getStatisticsVisual', () => {
     // 2026-11-21: +4 台灣圖層延伸 B5（縣市間遷徙：淨遷入人數／率、遷入、遷出）。
     // 2026-11-27: +10 村里／鄉鎮公司登記與實價登錄彙總（公司家數、每千人家數、地方特色產業、買賣單價中位數、成交筆數 × 村里／鄉鎮）。
     // 2026-12-01: +6 領土格缺口補資料（國土利用公園綠地廣場面積／每人面積／一級用地、健保第五六類身障人數／每千人、行動通信基地臺執照數，皆鄉鎮）。
-    expect(STATISTICS_KEYS).toHaveLength(960);
-    expect(STATISTICS_RENDER_KEYS).toHaveLength(972);
+    // 2026-12-18: +22 用電（部門月、機關、營業／電力／契約容量／電動車、村里）14＋教育程度（戶籍）8。
+    // 2026-12-19: +30 交通違規舉發（縣市；項目×指標一個側欄入口）。
+    // 2026-12-19: +9 學校與升學（國小學生數、高中職畢業生升學率／未升學未就業比率）3＋終身學習（社區大學 4、補習班 2）6。
+    // 2026-12-19: +27 其他能源（台電購入再生能源 4、風力／其他再生能源同意備案 5、太陽光電新核准 2、天然氣 4、加油站 4、桶裝瓦斯 1、路燈 7）。
+    expect(STATISTICS_KEYS).toHaveLength(1048);
+    expect(STATISTICS_RENDER_KEYS).toHaveLength(1060);
     const uncoveredRenderKeys = STATISTICS_RENDER_KEYS.filter(key => {
       const recipe = statisticsRenderRecipe(key);
       return getStatisticsVisual(key, recipe.label).icon === ChartNoAxesCombined;

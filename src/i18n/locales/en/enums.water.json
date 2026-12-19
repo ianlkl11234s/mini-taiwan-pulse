@@ -44,5 +44,21 @@
   "enum.waterProtectionZone.protection": "Water supply quality & quantity protection zone",
   "enum.waterProtectionZone.groundwater_control_2": "Groundwater over-extraction prohibited",
   "enum.waterProtectionZone.groundwater_control_1": "Groundwater over-extraction restricted",
-  "enum.waterProtectionZone.groundwater_region": "Groundwater region"
+  "enum.waterProtectionZone.groundwater_region": "Groundwater region",
+  "enum.jpWaterSourceLabel.jpWaterDams": "National Land Numerical Information W01 Dams",
+  "enum.jpWaterSourceLabel.jpWaterLakes": "National Land Numerical Information W09 Lakes",
+  "enum.jpWaterSourceLabel.jpWaterSupplyFacilities": "National Land Numerical Information P21 Water supply facilities",
+  "enum.jpWaterSourceLabel.jpWaterSupplyAreas": "National Land Numerical Information P21 Water supply areas",
+  "enum.jpWaterSourceLabel.jpWaterSewerFacilities": "National Land Numerical Information P22 Sewerage facilities",
+  "enum.jpWaterSourceLabel.jpWaterRivers": "National Land Numerical Information W05 River channels",
+  "enum.jpWaterSourceLabel.jpWaterGroundwaterSites": "GSJ groundwater, spring and river sites",
+  "enum.jpWaterSourceLabel.jpWaterNilimDams": "NILIM dam locations",
+  "enum.jpWaterSourceLabel.jpWaterAgriculturalPonds": "MAFF agricultural reservoirs",
+  "enum.jpWaterSourceLabel.jpWaterFloodHazard": "GSI flood inundation scenario (maximum scale)",
+  "enum.jpWaterSourceLabel.jpWaterLocalPipes": "Handa City water pipes",
+  "enum.jpWaterSourceLabel.jpWaterLocalFacilities": "Takamatsu City water facilities",
+  "enum.jpWaterSourceLabel.jpWaterQualityStations": "Ministry of the Environment water quality monitoring sites",
+  "enum.jpWaterSourceLabel.jpWaterLevelStations": "Yokohama City water level stations",
+  "enum.jpWaterSourceYear.來源未註": "year not stated by source",
+  "enum.jpWaterSourceYear.來源服務未註固定快照": "source service gives no fixed snapshot date"
 }

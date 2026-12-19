@@ -35,11 +35,20 @@ function TrafficAccidentsPanel({ props, period, source }: Props & { period: stri
     <Row label={tr("popup.policeJustice.casualties")} value={dead == null || inj == null ? "" : tr("popup.policeJustice.deathsInjuries", { dead, inj })} />
     <Row label={tr("popup.policeJustice.mainCause")} value={enumLabel("trafficAccidentCause", str(props.cause), g36LabelOf(TRAFFIC_ACCIDENT_CAUSE_OPTIONS, props.cause), i18n)} />
     <Row label={tr("popup.policeJustice.subCause")} value={str(props.cause_sub)} />
+    <Row label={tr("popup.policeJustice.accidentSub")} value={str(props.sub)} />
     <Row label={tr("popup.policeJustice.vehicles")} value={str(props.veh)} />
     <Row label={tr("popup.policeJustice.handlingUnit")} value={str(props.unit)} />
     <div style={{ fontSize: FONT_SIZE.xs, color: t.textDim, marginTop: 6, lineHeight: 1.4 }}>
       {tr("popup.policeJustice.accidentNote", { period })}
     </div>
+    <div style={{ fontSize: FONT_SIZE.xs, color: t.textDim, marginTop: 4, lineHeight: 1.4 }}>
+      {tr("popup.policeJustice.accidentLocationNote")}
+    </div>
+    {(props.coord_suspect === true || props.coord_suspect === "true") && (
+      <div style={{ fontSize: FONT_SIZE.xs, color: t.textDim, marginTop: 4, lineHeight: 1.4 }}>
+        {tr("popup.policeJustice.accidentCoordSuspect")}
+      </div>
+    )}
     <SourceFooter props={source} />
   </>;
 }

@@ -22,5 +22,9 @@
   "enum.jmaVolcanoLevel.3": "Level 3 (mountain entry restrictions)",
   "enum.jmaVolcanoLevel.4": "Level 4 (evacuation of elderly and others)",
   "enum.jmaVolcanoLevel.5": "Level 5 (evacuation)",
-  "enum.jmaVolcanoLevel.none": "No alert level system (see the warning name)"
+  "enum.jmaVolcanoLevel.none": "No alert level system (see the warning name)",
+  "enum.jmaImageryLevel.注意（警戒レベル2相当）": "Advisory (alert level 2 equiv.)",
+  "enum.jmaImageryLevel.警戒（警戒レベル3相当）": "Warning (alert level 3 equiv.)",
+  "enum.jmaImageryLevel.危険（警戒レベル4相当）": "Danger (alert level 4 equiv.)",
+  "enum.jmaImageryLevel.災害切迫（警戒レベル5相当）": "Imminent disaster (alert level 5 equiv.)"
 }

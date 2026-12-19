@@ -107,5 +107,18 @@
   "enum.statLocationBasis.房屋座落地址 geocode 後所在的鄉鎮市區": "Township/district where the property address geocodes",
   "enum.statLocationBasis.土地所在鄉鎮市區（國土利用現況調查，111–112、113–114 年）": "Township or district where the land is located (land use survey, 2022–2023 and 2024–2025)",
   "enum.statLocationBasis.被保險人身心障礙者所屬鄉鎮市區（健保署統計；來源未說明依戶籍或投保地）": "Township or district of the insured person with a disability (NHI statistics; the source does not say whether this follows household registration or enrolment location)",
-  "enum.statLocationBasis.基地臺執照所載鄉鎮市區": "Township or district stated on the base station licence"
+  "enum.statLocationBasis.基地臺執照所載鄉鎮市區": "Township or district stated on the base station licence",
+  "enum.statLocationBasis.縣市": "County or city",
+  "enum.statLocationBasis.台電電表所在村里（舊村里碼對到現行村里；非營業用戶）": "Village of the Taipower meter (old village codes matched to current villages; non-business customers)",
+  "enum.statLocationBasis.戶籍所在縣市": "County or city of household registration",
+  "enum.statLocationBasis.戶籍所在鄉鎮市區（由村里列加總）": "Township of household registration (summed from villages)",
+  "enum.statLocationBasis.戶籍所在村里（現行界線的身分對應）": "Village of household registration (identity-matched to the current boundary)",
+  "enum.statLocationBasis.舉發機關所在縣市": "County of the citing agency",
+  "enum.statLocationBasis.學校所在縣市": "County of the school",
+  "enum.statLocationBasis.學校所在鄉鎮市區": "Township of the school",
+  "enum.statLocationBasis.社區大學所在縣市": "County of the community college",
+  "enum.statLocationBasis.補習班立案地址所在鄉鎮市區": "Township of the cram school's registered address",
+  "enum.statLocationBasis.來源分縣市彙整": "Compiled by county in the source",
+  "enum.statLocationBasis.來源分鄉鎮市區彙整": "Compiled by township in the source",
+  "enum.statLocationBasis.加油站所在縣市": "County of the station"
 }

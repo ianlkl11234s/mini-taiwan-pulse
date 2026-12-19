@@ -127,6 +127,7 @@ export const LAYER_COVERAGE: Partial<Record<keyof LayerVisibility, CoverageAreaI
   officialBridgesHsinchu: "hsinchuCity",
   changhuaTrafficSignals: "changhua",
   statsTaichungRoadNoiseMonitoringStations: "taichung",
+  twTaoyuanReportGrid: "taoyuan", // 桃園市民眾檢舉格網（僅桃園）
   trafficAccidentsTaichungA3: "taichung", // 臺中市 A3 財損事故（僅臺中）
   tainanBridgeInspections: "tainan",
   mapchallengeDay04ScaleTcCh: "taichungChanghua",

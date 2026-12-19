@@ -314,15 +314,15 @@
         "label": "類別",
         "options": [
           {
-            "label": "國界（z2 起）",
+            "label": "國界",
             "value": "country"
           },
           {
-            "label": "縣市界（municipality 14，z3 起）",
+            "label": "縣市界（municipality 14）",
             "value": "municipality"
           },
           {
-            "label": "行政區界（administrative post 65，z4 起）",
+            "label": "行政區界（administrative post 65）",
             "value": "post"
           }
         ],
@@ -507,7 +507,7 @@
         "label": "類別",
         "options": [
           {
-            "label": "建物輪廓（z10 起）",
+            "label": "建物輪廓",
             "value": "all"
           }
         ],
@@ -931,7 +931,7 @@
             "value": "other"
           },
           {
-            "label": "氣旋路徑（IBTrACS，z4–9）",
+            "label": "氣旋路徑（IBTrACS）",
             "value": "track"
           }
         ],
@@ -1786,11 +1786,11 @@
         "label": "類別",
         "options": [
           {
-            "label": "輸配電線（power=line）",
+            "label": "輸配電線",
             "value": "line"
           },
           {
-            "label": "配電線（minor_line）",
+            "label": "配電線",
             "value": "minor_line"
           },
           {
@@ -1964,7 +1964,7 @@
         "label": "類別",
         "options": [
           {
-            "label": "校地範圍（z9 起）",
+            "label": "校地範圍",
             "value": "all"
           }
         ],

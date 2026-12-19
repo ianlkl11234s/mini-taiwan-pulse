@@ -156,4 +156,4 @@ export const URBAN_FORM_GRID_ATTRIBUTION_GBA = "© GlobalBuildingAtlas (TUM) · 
 export const URBAN_FORM_GRID_ATTRIBUTION_META = "© Meta & WRI · Tolan et al. 2024 · CC-BY 4.0";
 
 // popup 近似假設提醒（見上游 handoff §6：centroid 歸屬 + 樹冠 5×5 粗塊窗近似）
-export const URBAN_FORM_GRID_APPROX_NOTE = "500m 網格統計，建物 centroid 歸屬 + 樹冠 ≥3m 閾值之近似值";
+export const URBAN_FORM_GRID_APPROX_NOTE = "500m 網格統計，建物依中心點歸格，樹冠以 3m 以上計，為近似值";

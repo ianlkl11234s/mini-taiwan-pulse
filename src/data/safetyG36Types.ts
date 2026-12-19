@@ -23,6 +23,16 @@ export const TRAFFIC_ACCIDENT_2026_CLASS_OPTIONS = [
   { ...TRAFFIC_ACCIDENT_CLASS_OPTIONS[1], count: 318_798 },
 ] as const;
 
+/** 「只看行人與車輛的事故」（事故型態＝人與車）子集的件數，與 traffic_accidents_pedestrian_{2025,2026}_v1.pmtiles 一致。 */
+export const TRAFFIC_ACCIDENT_PEDESTRIAN_CLASS_OPTIONS = [
+  { ...TRAFFIC_ACCIDENT_CLASS_OPTIONS[0], count: 216 },
+  { ...TRAFFIC_ACCIDENT_CLASS_OPTIONS[1], count: 18_947 },
+] as const;
+export const TRAFFIC_ACCIDENT_2026_PEDESTRIAN_CLASS_OPTIONS = [
+  { ...TRAFFIC_ACCIDENT_CLASS_OPTIONS[0], count: 150 },
+  { ...TRAFFIC_ACCIDENT_CLASS_OPTIONS[1], count: 14_514 },
+] as const;
+
 /** 事故主要肇因大類（來源「肇因研判大類別名稱-主要」原值，依件數排序）。 */
 export const TRAFFIC_ACCIDENT_CAUSE_OPTIONS = [
   { value: "駕駛者", label: "駕駛者" },

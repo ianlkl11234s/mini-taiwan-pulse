@@ -75,7 +75,7 @@ export const TH_FILL_SPECS: readonly ThLayerSpec[] = [
       { prop: "src_fid", label: l3("來源編號（FID）", "Source id (FID)", "出典 ID（FID）"), kind: "code" },
     ],
     legendNotes: [
-      l3("DWR 地方重要濕地點 36,408 點，分布在 76／77 府（來源沒有暖武里府的點）；只有點位，沒有範圍面；低縮放為熱區，放大到 z7 顯示個別點", "36,408 DWR local important wetland points in 76 of 77 provinces (the source has no points in Nonthaburi); points only, no extents; heat at low zoom, individual points from z7", "DWR の地方重要湿地 36,408 点で 76／77 県に分布（出典にノンタブリー県の点はない）。点のみで範囲面はなく、低ズームはヒート、z7 以上で個別点"),
+      l3("DWR 地方重要濕地點 36,408 點，分布在 76／77 府（來源沒有暖武里府的點）；只有點位，沒有範圍面；低縮放為熱區，放大後顯示個別點", "36,408 DWR local important wetland points in 76 of 77 provinces (the source has no points in Nonthaburi); points only, no extents; heat at low zoom, individual points when zoomed in", "DWR の地方重要湿地 36,408 点で 76／77 県に分布（出典にノンタブリー県の点はない）。点のみで範囲面はなく、低ズームはヒート、拡大すると個別点"),
       l3("來源的名稱、類型、地址欄位在伺服器端轉碼時損毀，無法還原，所以不顯示名稱與類型；所在區、縣、府取自行政區界的空間判定", "The source's name, type and address fields were corrupted by a wrong text conversion on the server and cannot be restored, so no name or type is shown; sub-district, district and province come from a spatial join with the administrative boundaries", "出典の名称・種別・住所欄はサーバー側の文字コード変換で壊れており復元できないため、名称と種別は表示しない。区・郡・県は行政界との空間判定"),
       l3("與「拉姆薩濕地」（國際重要濕地 15 處）是不同資料集：這裡是地方層級的小型濕地點", "A different dataset from Ramsar Sites (15 internationally important wetlands): these are small local-level wetland points", "「ラムサール湿地」（国際的に重要な 15 か所）とは別のデータセットで、こちらは地方レベルの小規模な湿地の点"),
     ],

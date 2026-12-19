@@ -1,0 +1,3780 @@
+{
+  "version": 1,
+  "scope": "production_r2",
+  "family": "twEdu",
+  "generated_from": {
+    "recipes": "tw-education-attainment-recipes.json",
+    "bundles": "taipei-gis-analytics data/processed/demographics/<dataset_id>/releases/<release_id>.json"
+  },
+  "release_selector": {
+    "type": "exact_whitelist",
+    "identity_fields": [
+      "dataset_id",
+      "indicator_id",
+      "release_id",
+      "period_start",
+      "period_end",
+      "boundary_version",
+      "dimensions"
+    ],
+    "unknown_release": "reject"
+  },
+  "observation_policy": {
+    "observed_zero": "status observed and value 0 (illiteracy rate zero is a real zero)",
+    "missing": "value null; Taoyuan 1997-2009 source gap, townships with unmatched villages (whole township), no row; no zero fill",
+    "not_applicable": "not used",
+    "suppressed": "denominator below 30 people"
+  },
+  "recipes": [
+    {
+      "layer_key": "statsDemographicsCountyTertiaryShare",
+      "enabled": true,
+      "family": "twEdu",
+      "label": "大專以上人口占比（戶籍）",
+      "value_transform": "times_100",
+      "source_unit": "比率（0–1）",
+      "group": "eduTertiary",
+      "group_label": "大專以上人口占比（戶籍）",
+      "option_label": "縣市",
+      "subgroup": "教育程度（戶籍）",
+      "data_theme": "教育程度統計 Education Attainment Statistics",
+      "tab_theme": "人口與教育 Population & Education",
+      "tab_group": "教育程度（戶籍）",
+      "visual_theme": "education",
+      "dataset_id": "education_attainment",
+      "indicator_id": "tertiary_share",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "%",
+      "aggregation": "ratio",
+      "default_release_id": "edu2025-tertiary_share-county-v1-d61f126bb3dc",
+      "dimensions": [
+        {
+          "key": "sex",
+          "label": "性別",
+          "default": "total",
+          "options": [
+            {
+              "value": "total",
+              "label": "全部"
+            },
+            {
+              "value": "male",
+              "label": "男"
+            },
+            {
+              "value": "female",
+              "label": "女"
+            }
+          ]
+        }
+      ],
+      "release_options": [
+        {
+          "release_id": "edu1997-tertiary_share-county-v1-5fda10c4ede4",
+          "period_start": "1997-12-31",
+          "period_end": "1997-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu1997-tertiary_share-county-v1-5fda10c4ede4",
+          "period_start": "1997-12-31",
+          "period_end": "1997-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu1997-tertiary_share-county-v1-5fda10c4ede4",
+          "period_start": "1997-12-31",
+          "period_end": "1997-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu1998-tertiary_share-county-v1-aa0206624ce8",
+          "period_start": "1998-12-31",
+          "period_end": "1998-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu1998-tertiary_share-county-v1-aa0206624ce8",
+          "period_start": "1998-12-31",
+          "period_end": "1998-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu1998-tertiary_share-county-v1-aa0206624ce8",
+          "period_start": "1998-12-31",
+          "period_end": "1998-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu1999-tertiary_share-county-v1-1fca803c8180",
+          "period_start": "1999-12-31",
+          "period_end": "1999-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu1999-tertiary_share-county-v1-1fca803c8180",
+          "period_start": "1999-12-31",
+          "period_end": "1999-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu1999-tertiary_share-county-v1-1fca803c8180",
+          "period_start": "1999-12-31",
+          "period_end": "1999-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2000-tertiary_share-county-v1-f5541024f794",
+          "period_start": "2000-12-31",
+          "period_end": "2000-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2000-tertiary_share-county-v1-f5541024f794",
+          "period_start": "2000-12-31",
+          "period_end": "2000-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2000-tertiary_share-county-v1-f5541024f794",
+          "period_start": "2000-12-31",
+          "period_end": "2000-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2001-tertiary_share-county-v1-9d42f6212545",
+          "period_start": "2001-12-31",
+          "period_end": "2001-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2001-tertiary_share-county-v1-9d42f6212545",
+          "period_start": "2001-12-31",
+          "period_end": "2001-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2001-tertiary_share-county-v1-9d42f6212545",
+          "period_start": "2001-12-31",
+          "period_end": "2001-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2002-tertiary_share-county-v1-3e363fcb5d15",
+          "period_start": "2002-12-31",
+          "period_end": "2002-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2002-tertiary_share-county-v1-3e363fcb5d15",
+          "period_start": "2002-12-31",
+          "period_end": "2002-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2002-tertiary_share-county-v1-3e363fcb5d15",
+          "period_start": "2002-12-31",
+          "period_end": "2002-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2003-tertiary_share-county-v1-f0bae2526d83",
+          "period_start": "2003-12-31",
+          "period_end": "2003-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2003-tertiary_share-county-v1-f0bae2526d83",
+          "period_start": "2003-12-31",
+          "period_end": "2003-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2003-tertiary_share-county-v1-f0bae2526d83",
+          "period_start": "2003-12-31",
+          "period_end": "2003-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2004-tertiary_share-county-v1-6a1144a4edee",
+          "period_start": "2004-12-31",
+          "period_end": "2004-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2004-tertiary_share-county-v1-6a1144a4edee",
+          "period_start": "2004-12-31",
+          "period_end": "2004-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2004-tertiary_share-county-v1-6a1144a4edee",
+          "period_start": "2004-12-31",
+          "period_end": "2004-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2005-tertiary_share-county-v1-d0910834fc40",
+          "period_start": "2005-12-31",
+          "period_end": "2005-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2005-tertiary_share-county-v1-d0910834fc40",
+          "period_start": "2005-12-31",
+          "period_end": "2005-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2005-tertiary_share-county-v1-d0910834fc40",
+          "period_start": "2005-12-31",
+          "period_end": "2005-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2006-tertiary_share-county-v1-d7cffaebd099",
+          "period_start": "2006-12-31",
+          "period_end": "2006-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2006-tertiary_share-county-v1-d7cffaebd099",
+          "period_start": "2006-12-31",
+          "period_end": "2006-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2006-tertiary_share-county-v1-d7cffaebd099",
+          "period_start": "2006-12-31",
+          "period_end": "2006-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2007-tertiary_share-county-v1-955641a30bee",
+          "period_start": "2007-12-31",
+          "period_end": "2007-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2007-tertiary_share-county-v1-955641a30bee",
+          "period_start": "2007-12-31",
+          "period_end": "2007-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2007-tertiary_share-county-v1-955641a30bee",
+          "period_start": "2007-12-31",
+          "period_end": "2007-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2008-tertiary_share-county-v1-d6a311872ac2",
+          "period_start": "2008-12-31",
+          "period_end": "2008-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2008-tertiary_share-county-v1-d6a311872ac2",
+          "period_start": "2008-12-31",
+          "period_end": "2008-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2008-tertiary_share-county-v1-d6a311872ac2",
+          "period_start": "2008-12-31",
+          "period_end": "2008-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2009-tertiary_share-county-v1-97f1b290adc1",
+          "period_start": "2009-12-31",
+          "period_end": "2009-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2009-tertiary_share-county-v1-97f1b290adc1",
+          "period_start": "2009-12-31",
+          "period_end": "2009-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2009-tertiary_share-county-v1-97f1b290adc1",
+          "period_start": "2009-12-31",
+          "period_end": "2009-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2010-tertiary_share-county-v1-9a4b62af4464",
+          "period_start": "2010-12-31",
+          "period_end": "2010-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2010-tertiary_share-county-v1-9a4b62af4464",
+          "period_start": "2010-12-31",
+          "period_end": "2010-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2010-tertiary_share-county-v1-9a4b62af4464",
+          "period_start": "2010-12-31",
+          "period_end": "2010-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2011-tertiary_share-county-v1-a5b394eb7b00",
+          "period_start": "2011-12-31",
+          "period_end": "2011-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2011-tertiary_share-county-v1-a5b394eb7b00",
+          "period_start": "2011-12-31",
+          "period_end": "2011-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2011-tertiary_share-county-v1-a5b394eb7b00",
+          "period_start": "2011-12-31",
+          "period_end": "2011-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2012-tertiary_share-county-v1-25058d37fe85",
+          "period_start": "2012-12-31",
+          "period_end": "2012-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2012-tertiary_share-county-v1-25058d37fe85",
+          "period_start": "2012-12-31",
+          "period_end": "2012-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2012-tertiary_share-county-v1-25058d37fe85",
+          "period_start": "2012-12-31",
+          "period_end": "2012-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2013-tertiary_share-county-v1-dc73f4c7fbb5",
+          "period_start": "2013-12-31",
+          "period_end": "2013-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2013-tertiary_share-county-v1-dc73f4c7fbb5",
+          "period_start": "2013-12-31",
+          "period_end": "2013-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2013-tertiary_share-county-v1-dc73f4c7fbb5",
+          "period_start": "2013-12-31",
+          "period_end": "2013-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2014-tertiary_share-county-v1-7e2d78e60c6b",
+          "period_start": "2014-12-31",
+          "period_end": "2014-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2014-tertiary_share-county-v1-7e2d78e60c6b",
+          "period_start": "2014-12-31",
+          "period_end": "2014-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2014-tertiary_share-county-v1-7e2d78e60c6b",
+          "period_start": "2014-12-31",
+          "period_end": "2014-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2015-tertiary_share-county-v1-1c5c78e583ae",
+          "period_start": "2015-12-31",
+          "period_end": "2015-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2015-tertiary_share-county-v1-1c5c78e583ae",
+          "period_start": "2015-12-31",
+          "period_end": "2015-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2015-tertiary_share-county-v1-1c5c78e583ae",
+          "period_start": "2015-12-31",
+          "period_end": "2015-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2016-tertiary_share-county-v1-2c5fe7105f19",
+          "period_start": "2016-12-31",
+          "period_end": "2016-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2016-tertiary_share-county-v1-2c5fe7105f19",
+          "period_start": "2016-12-31",
+          "period_end": "2016-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2016-tertiary_share-county-v1-2c5fe7105f19",
+          "period_start": "2016-12-31",
+          "period_end": "2016-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2017-tertiary_share-county-v1-8a397cca4c21",
+          "period_start": "2017-12-31",
+          "period_end": "2017-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2017-tertiary_share-county-v1-8a397cca4c21",
+          "period_start": "2017-12-31",
+          "period_end": "2017-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2017-tertiary_share-county-v1-8a397cca4c21",
+          "period_start": "2017-12-31",
+          "period_end": "2017-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2018-tertiary_share-county-v1-6f96c1c6a420",
+          "period_start": "2018-12-31",
+          "period_end": "2018-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2018-tertiary_share-county-v1-6f96c1c6a420",
+          "period_start": "2018-12-31",
+          "period_end": "2018-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2018-tertiary_share-county-v1-6f96c1c6a420",
+          "period_start": "2018-12-31",
+          "period_end": "2018-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2019-tertiary_share-county-v1-bf35f63669ac",
+          "period_start": "2019-12-31",
+          "period_end": "2019-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2019-tertiary_share-county-v1-bf35f63669ac",
+          "period_start": "2019-12-31",
+          "period_end": "2019-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2019-tertiary_share-county-v1-bf35f63669ac",
+          "period_start": "2019-12-31",
+          "period_end": "2019-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2020-tertiary_share-county-v1-37f5cf5df3bb",
+          "period_start": "2020-12-31",
+          "period_end": "2020-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2020-tertiary_share-county-v1-37f5cf5df3bb",
+          "period_start": "2020-12-31",
+          "period_end": "2020-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2020-tertiary_share-county-v1-37f5cf5df3bb",
+          "period_start": "2020-12-31",
+          "period_end": "2020-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2021-tertiary_share-county-v1-31df777d6f90",
+          "period_start": "2021-12-31",
+          "period_end": "2021-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2021-tertiary_share-county-v1-31df777d6f90",
+          "period_start": "2021-12-31",
+          "period_end": "2021-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2021-tertiary_share-county-v1-31df777d6f90",
+          "period_start": "2021-12-31",
+          "period_end": "2021-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2022-tertiary_share-county-v1-937bb5d0f089",
+          "period_start": "2022-12-31",
+          "period_end": "2022-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2022-tertiary_share-county-v1-937bb5d0f089",
+          "period_start": "2022-12-31",
+          "period_end": "2022-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2022-tertiary_share-county-v1-937bb5d0f089",
+          "period_start": "2022-12-31",
+          "period_end": "2022-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2023-tertiary_share-county-v1-9314e35dfd1b",
+          "period_start": "2023-12-31",
+          "period_end": "2023-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2023-tertiary_share-county-v1-9314e35dfd1b",
+          "period_start": "2023-12-31",
+          "period_end": "2023-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2023-tertiary_share-county-v1-9314e35dfd1b",
+          "period_start": "2023-12-31",
+          "period_end": "2023-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2024-tertiary_share-county-v1-cc2979b9981d",
+          "period_start": "2024-12-31",
+          "period_end": "2024-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2024-tertiary_share-county-v1-cc2979b9981d",
+          "period_start": "2024-12-31",
+          "period_end": "2024-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2024-tertiary_share-county-v1-cc2979b9981d",
+          "period_start": "2024-12-31",
+          "period_end": "2024-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2025-tertiary_share-county-v1-d61f126bb3dc",
+          "period_start": "2025-12-31",
+          "period_end": "2025-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2025-tertiary_share-county-v1-d61f126bb3dc",
+          "period_start": "2025-12-31",
+          "period_end": "2025-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2025-tertiary_share-county-v1-d61f126bb3dc",
+          "period_start": "2025-12-31",
+          "period_end": "2025-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          20,
+          32,
+          40,
+          48,
+          55
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "戶籍登記人口、15 歲以上、年底，不是普查常住口徑；比率由人數重算，不可平均或加總子區比率。",
+          "大專以上＝研究所＋大學＋專科（含五專後二年），不含五專前三年。",
+          "1997–2025 年。",
+          "縣市依現行 22 縣市回溯合併。",
+          "固定門檻以 2025 年可讀為準；早年多在最淺級（低於 20%）。"
+        ],
+        "by_dimension": {
+          "female": {
+            "breaks": [
+              20,
+              32,
+              40,
+              48,
+              55
+            ],
+            "direction": "ascending"
+          },
+          "male": {
+            "breaks": [
+              20,
+              32,
+              40,
+              48,
+              55
+            ],
+            "direction": "ascending"
+          }
+        },
+        "dimension_notes": null
+      },
+      "status_labels": {
+        "missing": "無資料（桃園 1997–2009 來源缺值；不是 0）"
+      },
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 1
+      },
+      "derived": true,
+      "location_semantics": "戶籍所在縣市",
+      "disclosure": "戶籍 15 歲以上、年底；大專以上含專科（五專後二年），不是普查常住口徑。",
+      "publisher": "內政部統計處（戶籍登記人口）",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://data.gov.tw/dataset/14222",
+      "source_download_url": "https://statis.moi.gov.tw/micst/webMain.aspx?sys=220&kind=21&type=1&cycle=4&outmode=12&utf=1&compmode=0&outkind=3&codspc0=0,2,3,2,6,1,9,1,12,1,15,16,&ym=8600&ymt=11400&funid=c0110401&fldspc=0,12,&codlst1=111",
+      "source_title": "內政部戶籍登記教育程度（縣市：統計查詢網；鄉鎮、村里：戶政司 RIS，data.gov.tw 8409）"
+    },
+    {
+      "layer_key": "statsDemographicsTownshipTertiaryShare",
+      "enabled": true,
+      "family": "twEdu",
+      "label": "大專以上人口占比（戶籍）",
+      "value_transform": "times_100",
+      "source_unit": "比率（0–1）",
+      "group": "eduTertiary",
+      "group_label": "大專以上人口占比（戶籍）",
+      "option_label": "鄉鎮",
+      "subgroup": "教育程度（戶籍）",
+      "data_theme": "教育程度統計 Education Attainment Statistics",
+      "tab_theme": "人口與教育 Population & Education",
+      "tab_group": "教育程度（戶籍）",
+      "visual_theme": "education",
+      "dataset_id": "education_attainment",
+      "indicator_id": "tertiary_share",
+      "level": "township",
+      "boundary_version": "TOWN_MOI_1140318",
+      "unit": "%",
+      "aggregation": "ratio",
+      "default_release_id": "edu2025-tertiary_share-township-v1-e87a615d1c33",
+      "dimensions": [
+        {
+          "key": "sex",
+          "label": "性別",
+          "default": "total",
+          "options": [
+            {
+              "value": "total",
+              "label": "全部"
+            },
+            {
+              "value": "male",
+              "label": "男"
+            },
+            {
+              "value": "female",
+              "label": "女"
+            }
+          ]
+        }
+      ],
+      "release_options": [
+        {
+          "release_id": "edu2013-tertiary_share-township-v1-dd6c191d2e9f",
+          "period_start": "2013-12-31",
+          "period_end": "2013-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2014-tertiary_share-township-v1-115e62aa177c",
+          "period_start": "2014-12-31",
+          "period_end": "2014-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2015-tertiary_share-township-v1-c45548a829c7",
+          "period_start": "2015-12-31",
+          "period_end": "2015-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2015-tertiary_share-township-v1-c45548a829c7",
+          "period_start": "2015-12-31",
+          "period_end": "2015-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2015-tertiary_share-township-v1-c45548a829c7",
+          "period_start": "2015-12-31",
+          "period_end": "2015-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2016-tertiary_share-township-v1-406a2ef7a4a2",
+          "period_start": "2016-12-31",
+          "period_end": "2016-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2016-tertiary_share-township-v1-406a2ef7a4a2",
+          "period_start": "2016-12-31",
+          "period_end": "2016-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2016-tertiary_share-township-v1-406a2ef7a4a2",
+          "period_start": "2016-12-31",
+          "period_end": "2016-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2017-tertiary_share-township-v1-3ffb955837b9",
+          "period_start": "2017-12-31",
+          "period_end": "2017-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2017-tertiary_share-township-v1-3ffb955837b9",
+          "period_start": "2017-12-31",
+          "period_end": "2017-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2017-tertiary_share-township-v1-3ffb955837b9",
+          "period_start": "2017-12-31",
+          "period_end": "2017-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2018-tertiary_share-township-v1-370f8ddedd17",
+          "period_start": "2018-12-31",
+          "period_end": "2018-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2018-tertiary_share-township-v1-370f8ddedd17",
+          "period_start": "2018-12-31",
+          "period_end": "2018-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2018-tertiary_share-township-v1-370f8ddedd17",
+          "period_start": "2018-12-31",
+          "period_end": "2018-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2019-tertiary_share-township-v1-0aded6cba52c",
+          "period_start": "2019-12-31",
+          "period_end": "2019-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2019-tertiary_share-township-v1-0aded6cba52c",
+          "period_start": "2019-12-31",
+          "period_end": "2019-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2019-tertiary_share-township-v1-0aded6cba52c",
+          "period_start": "2019-12-31",
+          "period_end": "2019-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2020-tertiary_share-township-v1-bd74def0621b",
+          "period_start": "2020-12-31",
+          "period_end": "2020-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2020-tertiary_share-township-v1-bd74def0621b",
+          "period_start": "2020-12-31",
+          "period_end": "2020-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2020-tertiary_share-township-v1-bd74def0621b",
+          "period_start": "2020-12-31",
+          "period_end": "2020-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2021-tertiary_share-township-v1-2b3ffcf42d71",
+          "period_start": "2021-12-31",
+          "period_end": "2021-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2021-tertiary_share-township-v1-2b3ffcf42d71",
+          "period_start": "2021-12-31",
+          "period_end": "2021-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2021-tertiary_share-township-v1-2b3ffcf42d71",
+          "period_start": "2021-12-31",
+          "period_end": "2021-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2022-tertiary_share-township-v1-c3b0bf3544f8",
+          "period_start": "2022-12-31",
+          "period_end": "2022-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2022-tertiary_share-township-v1-c3b0bf3544f8",
+          "period_start": "2022-12-31",
+          "period_end": "2022-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2022-tertiary_share-township-v1-c3b0bf3544f8",
+          "period_start": "2022-12-31",
+          "period_end": "2022-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2023-tertiary_share-township-v1-0569b544cb58",
+          "period_start": "2023-12-31",
+          "period_end": "2023-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2023-tertiary_share-township-v1-0569b544cb58",
+          "period_start": "2023-12-31",
+          "period_end": "2023-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2023-tertiary_share-township-v1-0569b544cb58",
+          "period_start": "2023-12-31",
+          "period_end": "2023-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2024-tertiary_share-township-v1-bedca2248819",
+          "period_start": "2024-12-31",
+          "period_end": "2024-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2024-tertiary_share-township-v1-bedca2248819",
+          "period_start": "2024-12-31",
+          "period_end": "2024-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2024-tertiary_share-township-v1-bedca2248819",
+          "period_start": "2024-12-31",
+          "period_end": "2024-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2025-tertiary_share-township-v1-e87a615d1c33",
+          "period_start": "2025-12-31",
+          "period_end": "2025-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2025-tertiary_share-township-v1-e87a615d1c33",
+          "period_start": "2025-12-31",
+          "period_end": "2025-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2025-tertiary_share-township-v1-e87a615d1c33",
+          "period_start": "2025-12-31",
+          "period_end": "2025-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          25,
+          30,
+          36,
+          42,
+          50
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "戶籍登記人口、15 歲以上、年底，不是普查常住口徑；比率由人數重算，不可平均或加總子區比率。",
+          "大專以上＝研究所＋大學＋專科（含五專後二年），不含五專前三年。",
+          "2013–2025 年；2013、2014 年來源沒有性別。",
+          "鄉鎮由村里列加總人數。"
+        ],
+        "by_dimension": {
+          "female": {
+            "breaks": [
+              25,
+              30,
+              36,
+              42,
+              50
+            ],
+            "direction": "ascending"
+          },
+          "male": {
+            "breaks": [
+              25,
+              30,
+              36,
+              42,
+              50
+            ],
+            "direction": "ascending"
+          }
+        },
+        "dimension_notes": null
+      },
+      "status_labels": {},
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 1
+      },
+      "derived": true,
+      "location_semantics": "戶籍所在鄉鎮市區（由村里列加總）",
+      "disclosure": "戶籍 15 歲以上、年底；大專以上含專科（五專後二年），不是普查常住口徑。",
+      "publisher": "內政部戶政司",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://data.gov.tw/dataset/8409",
+      "source_download_url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/EC96FA1A-005C-4801-BBCD-5CD246CC9D80/resource/30EA27B2-FAA1-4AC2-9835-232766B83CD4/download",
+      "source_title": "內政部戶籍登記教育程度（縣市：統計查詢網；鄉鎮、村里：戶政司 RIS，data.gov.tw 8409）"
+    },
+    {
+      "layer_key": "statsDemographicsVillageTertiaryShare",
+      "enabled": true,
+      "family": "twEdu",
+      "label": "大專以上人口占比（戶籍）",
+      "value_transform": "times_100",
+      "source_unit": "比率（0–1）",
+      "group": "eduTertiary",
+      "group_label": "大專以上人口占比（戶籍）",
+      "option_label": "村里",
+      "subgroup": "教育程度（戶籍）",
+      "data_theme": "教育程度統計 Education Attainment Statistics",
+      "tab_theme": "人口與教育 Population & Education",
+      "tab_group": "教育程度（戶籍）",
+      "visual_theme": "education",
+      "dataset_id": "education_attainment",
+      "indicator_id": "tertiary_share",
+      "level": "village",
+      "boundary_version": "VILLAGE_NLSC_1150119",
+      "unit": "%",
+      "aggregation": "ratio",
+      "default_release_id": "edu2025-tertiary_share-village-v1-96c2032fe82c",
+      "dimensions": [
+        {
+          "key": "sex",
+          "label": "性別",
+          "default": "total",
+          "options": [
+            {
+              "value": "total",
+              "label": "全部"
+            },
+            {
+              "value": "male",
+              "label": "男"
+            },
+            {
+              "value": "female",
+              "label": "女"
+            }
+          ]
+        }
+      ],
+      "release_options": [
+        {
+          "release_id": "edu2018-tertiary_share-village-v1-d1ad6ce57671",
+          "period_start": "2018-12-31",
+          "period_end": "2018-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2018-tertiary_share-village-v1-d1ad6ce57671",
+          "period_start": "2018-12-31",
+          "period_end": "2018-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2018-tertiary_share-village-v1-d1ad6ce57671",
+          "period_start": "2018-12-31",
+          "period_end": "2018-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2019-tertiary_share-village-v1-c21a02fe8bec",
+          "period_start": "2019-12-31",
+          "period_end": "2019-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2019-tertiary_share-village-v1-c21a02fe8bec",
+          "period_start": "2019-12-31",
+          "period_end": "2019-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2019-tertiary_share-village-v1-c21a02fe8bec",
+          "period_start": "2019-12-31",
+          "period_end": "2019-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2020-tertiary_share-village-v1-0d7cd423e4a5",
+          "period_start": "2020-12-31",
+          "period_end": "2020-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2020-tertiary_share-village-v1-0d7cd423e4a5",
+          "period_start": "2020-12-31",
+          "period_end": "2020-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2020-tertiary_share-village-v1-0d7cd423e4a5",
+          "period_start": "2020-12-31",
+          "period_end": "2020-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2021-tertiary_share-village-v1-1c340a5fb287",
+          "period_start": "2021-12-31",
+          "period_end": "2021-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2021-tertiary_share-village-v1-1c340a5fb287",
+          "period_start": "2021-12-31",
+          "period_end": "2021-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2021-tertiary_share-village-v1-1c340a5fb287",
+          "period_start": "2021-12-31",
+          "period_end": "2021-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2022-tertiary_share-village-v1-b7574e81d910",
+          "period_start": "2022-12-31",
+          "period_end": "2022-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2022-tertiary_share-village-v1-b7574e81d910",
+          "period_start": "2022-12-31",
+          "period_end": "2022-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2022-tertiary_share-village-v1-b7574e81d910",
+          "period_start": "2022-12-31",
+          "period_end": "2022-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2023-tertiary_share-village-v1-f7e52b7957cd",
+          "period_start": "2023-12-31",
+          "period_end": "2023-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2023-tertiary_share-village-v1-f7e52b7957cd",
+          "period_start": "2023-12-31",
+          "period_end": "2023-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2023-tertiary_share-village-v1-f7e52b7957cd",
+          "period_start": "2023-12-31",
+          "period_end": "2023-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2024-tertiary_share-village-v1-03456e749573",
+          "period_start": "2024-12-31",
+          "period_end": "2024-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2024-tertiary_share-village-v1-03456e749573",
+          "period_start": "2024-12-31",
+          "period_end": "2024-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2024-tertiary_share-village-v1-03456e749573",
+          "period_start": "2024-12-31",
+          "period_end": "2024-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2025-tertiary_share-village-v1-96c2032fe82c",
+          "period_start": "2025-12-31",
+          "period_end": "2025-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2025-tertiary_share-village-v1-96c2032fe82c",
+          "period_start": "2025-12-31",
+          "period_end": "2025-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2025-tertiary_share-village-v1-96c2032fe82c",
+          "period_start": "2025-12-31",
+          "period_end": "2025-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          30,
+          36,
+          42,
+          48,
+          56
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "戶籍登記人口、15 歲以上、年底，不是普查常住口徑；比率由人數重算，不可平均或加總子區比率。",
+          "大專以上＝研究所＋大學＋專科（含五專後二年），不含五專前三年。",
+          "2018–2025 年。",
+          "村里是現行界線的身分對應，不是當年原生界線。",
+          "分母少於 30 人遮蔽（交叉斜線）；30–99 人照算但比率不穩定。"
+        ],
+        "by_dimension": {
+          "female": {
+            "breaks": [
+              30,
+              36,
+              42,
+              48,
+              56
+            ],
+            "direction": "ascending"
+          },
+          "male": {
+            "breaks": [
+              30,
+              36,
+              42,
+              48,
+              56
+            ],
+            "direction": "ascending"
+          }
+        },
+        "dimension_notes": null
+      },
+      "status_labels": {
+        "missing": "無資料（該年該鄉鎮有村里對不到現行界線而整鄉留空，或無此村里資料；不是 0）",
+        "suppressed": "遮蔽（分母少於 30 人）"
+      },
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 1
+      },
+      "derived": true,
+      "location_semantics": "戶籍所在村里（現行界線的身分對應）",
+      "disclosure": "戶籍 15 歲以上、年底；大專以上含專科（五專後二年），不是普查常住口徑。 村里為現行界線對應，對不上的鄉鎮整鄉留空。",
+      "publisher": "內政部戶政司",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://data.gov.tw/dataset/8409",
+      "source_download_url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/EC96FA1A-005C-4801-BBCD-5CD246CC9D80/resource/30EA27B2-FAA1-4AC2-9835-232766B83CD4/download",
+      "source_title": "內政部戶籍登記教育程度（縣市：統計查詢網；鄉鎮、村里：戶政司 RIS，data.gov.tw 8409）"
+    },
+    {
+      "layer_key": "statsDemographicsCountyIlliteracyRate",
+      "enabled": true,
+      "family": "twEdu",
+      "label": "不識字率（戶籍）",
+      "value_transform": "times_100",
+      "source_unit": "比率（0–1）",
+      "group": "eduIlliteracy",
+      "group_label": "不識字率（戶籍）",
+      "option_label": "縣市",
+      "subgroup": "教育程度（戶籍）",
+      "data_theme": "教育程度統計 Education Attainment Statistics",
+      "tab_theme": "人口與教育 Population & Education",
+      "tab_group": "教育程度（戶籍）",
+      "visual_theme": "education",
+      "dataset_id": "education_attainment",
+      "indicator_id": "illiteracy_rate",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "%",
+      "aggregation": "ratio",
+      "default_release_id": "edu2025-illiteracy_rate-county-v1-d2630d985b2e",
+      "dimensions": [
+        {
+          "key": "sex",
+          "label": "性別",
+          "default": "total",
+          "options": [
+            {
+              "value": "total",
+              "label": "全部"
+            },
+            {
+              "value": "male",
+              "label": "男"
+            },
+            {
+              "value": "female",
+              "label": "女"
+            }
+          ]
+        }
+      ],
+      "release_options": [
+        {
+          "release_id": "edu1997-illiteracy_rate-county-v1-b0f3de8e448d",
+          "period_start": "1997-12-31",
+          "period_end": "1997-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu1997-illiteracy_rate-county-v1-b0f3de8e448d",
+          "period_start": "1997-12-31",
+          "period_end": "1997-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu1997-illiteracy_rate-county-v1-b0f3de8e448d",
+          "period_start": "1997-12-31",
+          "period_end": "1997-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu1998-illiteracy_rate-county-v1-38d35ae11b4f",
+          "period_start": "1998-12-31",
+          "period_end": "1998-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu1998-illiteracy_rate-county-v1-38d35ae11b4f",
+          "period_start": "1998-12-31",
+          "period_end": "1998-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu1998-illiteracy_rate-county-v1-38d35ae11b4f",
+          "period_start": "1998-12-31",
+          "period_end": "1998-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu1999-illiteracy_rate-county-v1-2994db512681",
+          "period_start": "1999-12-31",
+          "period_end": "1999-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu1999-illiteracy_rate-county-v1-2994db512681",
+          "period_start": "1999-12-31",
+          "period_end": "1999-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu1999-illiteracy_rate-county-v1-2994db512681",
+          "period_start": "1999-12-31",
+          "period_end": "1999-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2000-illiteracy_rate-county-v1-e34404dd81db",
+          "period_start": "2000-12-31",
+          "period_end": "2000-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2000-illiteracy_rate-county-v1-e34404dd81db",
+          "period_start": "2000-12-31",
+          "period_end": "2000-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2000-illiteracy_rate-county-v1-e34404dd81db",
+          "period_start": "2000-12-31",
+          "period_end": "2000-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2001-illiteracy_rate-county-v1-2e0e0787b00c",
+          "period_start": "2001-12-31",
+          "period_end": "2001-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2001-illiteracy_rate-county-v1-2e0e0787b00c",
+          "period_start": "2001-12-31",
+          "period_end": "2001-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2001-illiteracy_rate-county-v1-2e0e0787b00c",
+          "period_start": "2001-12-31",
+          "period_end": "2001-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2002-illiteracy_rate-county-v1-508b4cb67c46",
+          "period_start": "2002-12-31",
+          "period_end": "2002-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2002-illiteracy_rate-county-v1-508b4cb67c46",
+          "period_start": "2002-12-31",
+          "period_end": "2002-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2002-illiteracy_rate-county-v1-508b4cb67c46",
+          "period_start": "2002-12-31",
+          "period_end": "2002-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2003-illiteracy_rate-county-v1-bc0d0abe8cf6",
+          "period_start": "2003-12-31",
+          "period_end": "2003-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2003-illiteracy_rate-county-v1-bc0d0abe8cf6",
+          "period_start": "2003-12-31",
+          "period_end": "2003-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2003-illiteracy_rate-county-v1-bc0d0abe8cf6",
+          "period_start": "2003-12-31",
+          "period_end": "2003-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2004-illiteracy_rate-county-v1-93267f9dcc7e",
+          "period_start": "2004-12-31",
+          "period_end": "2004-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2004-illiteracy_rate-county-v1-93267f9dcc7e",
+          "period_start": "2004-12-31",
+          "period_end": "2004-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2004-illiteracy_rate-county-v1-93267f9dcc7e",
+          "period_start": "2004-12-31",
+          "period_end": "2004-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2005-illiteracy_rate-county-v1-45f6afbe6745",
+          "period_start": "2005-12-31",
+          "period_end": "2005-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2005-illiteracy_rate-county-v1-45f6afbe6745",
+          "period_start": "2005-12-31",
+          "period_end": "2005-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2005-illiteracy_rate-county-v1-45f6afbe6745",
+          "period_start": "2005-12-31",
+          "period_end": "2005-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2006-illiteracy_rate-county-v1-c894a4f247c7",
+          "period_start": "2006-12-31",
+          "period_end": "2006-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2006-illiteracy_rate-county-v1-c894a4f247c7",
+          "period_start": "2006-12-31",
+          "period_end": "2006-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2006-illiteracy_rate-county-v1-c894a4f247c7",
+          "period_start": "2006-12-31",
+          "period_end": "2006-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2007-illiteracy_rate-county-v1-91ecda8441b4",
+          "period_start": "2007-12-31",
+          "period_end": "2007-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2007-illiteracy_rate-county-v1-91ecda8441b4",
+          "period_start": "2007-12-31",
+          "period_end": "2007-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2007-illiteracy_rate-county-v1-91ecda8441b4",
+          "period_start": "2007-12-31",
+          "period_end": "2007-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2008-illiteracy_rate-county-v1-a100136cd1ba",
+          "period_start": "2008-12-31",
+          "period_end": "2008-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2008-illiteracy_rate-county-v1-a100136cd1ba",
+          "period_start": "2008-12-31",
+          "period_end": "2008-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2008-illiteracy_rate-county-v1-a100136cd1ba",
+          "period_start": "2008-12-31",
+          "period_end": "2008-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2009-illiteracy_rate-county-v1-2c8ea96cb80d",
+          "period_start": "2009-12-31",
+          "period_end": "2009-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2009-illiteracy_rate-county-v1-2c8ea96cb80d",
+          "period_start": "2009-12-31",
+          "period_end": "2009-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2009-illiteracy_rate-county-v1-2c8ea96cb80d",
+          "period_start": "2009-12-31",
+          "period_end": "2009-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2010-illiteracy_rate-county-v1-9bc2dcd6bac5",
+          "period_start": "2010-12-31",
+          "period_end": "2010-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2010-illiteracy_rate-county-v1-9bc2dcd6bac5",
+          "period_start": "2010-12-31",
+          "period_end": "2010-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2010-illiteracy_rate-county-v1-9bc2dcd6bac5",
+          "period_start": "2010-12-31",
+          "period_end": "2010-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2011-illiteracy_rate-county-v1-906528cd164a",
+          "period_start": "2011-12-31",
+          "period_end": "2011-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2011-illiteracy_rate-county-v1-906528cd164a",
+          "period_start": "2011-12-31",
+          "period_end": "2011-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2011-illiteracy_rate-county-v1-906528cd164a",
+          "period_start": "2011-12-31",
+          "period_end": "2011-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2012-illiteracy_rate-county-v1-871be0a8d86e",
+          "period_start": "2012-12-31",
+          "period_end": "2012-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2012-illiteracy_rate-county-v1-871be0a8d86e",
+          "period_start": "2012-12-31",
+          "period_end": "2012-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2012-illiteracy_rate-county-v1-871be0a8d86e",
+          "period_start": "2012-12-31",
+          "period_end": "2012-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2013-illiteracy_rate-county-v1-6028134d763c",
+          "period_start": "2013-12-31",
+          "period_end": "2013-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2013-illiteracy_rate-county-v1-6028134d763c",
+          "period_start": "2013-12-31",
+          "period_end": "2013-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2013-illiteracy_rate-county-v1-6028134d763c",
+          "period_start": "2013-12-31",
+          "period_end": "2013-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2014-illiteracy_rate-county-v1-421f20d1e245",
+          "period_start": "2014-12-31",
+          "period_end": "2014-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2014-illiteracy_rate-county-v1-421f20d1e245",
+          "period_start": "2014-12-31",
+          "period_end": "2014-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2014-illiteracy_rate-county-v1-421f20d1e245",
+          "period_start": "2014-12-31",
+          "period_end": "2014-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2015-illiteracy_rate-county-v1-0d9ad428f23b",
+          "period_start": "2015-12-31",
+          "period_end": "2015-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2015-illiteracy_rate-county-v1-0d9ad428f23b",
+          "period_start": "2015-12-31",
+          "period_end": "2015-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2015-illiteracy_rate-county-v1-0d9ad428f23b",
+          "period_start": "2015-12-31",
+          "period_end": "2015-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2016-illiteracy_rate-county-v1-0d890b4dec46",
+          "period_start": "2016-12-31",
+          "period_end": "2016-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2016-illiteracy_rate-county-v1-0d890b4dec46",
+          "period_start": "2016-12-31",
+          "period_end": "2016-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2016-illiteracy_rate-county-v1-0d890b4dec46",
+          "period_start": "2016-12-31",
+          "period_end": "2016-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2017-illiteracy_rate-county-v1-4a2a05e15fcc",
+          "period_start": "2017-12-31",
+          "period_end": "2017-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2017-illiteracy_rate-county-v1-4a2a05e15fcc",
+          "period_start": "2017-12-31",
+          "period_end": "2017-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2017-illiteracy_rate-county-v1-4a2a05e15fcc",
+          "period_start": "2017-12-31",
+          "period_end": "2017-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2018-illiteracy_rate-county-v1-4c886a657abd",
+          "period_start": "2018-12-31",
+          "period_end": "2018-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2018-illiteracy_rate-county-v1-4c886a657abd",
+          "period_start": "2018-12-31",
+          "period_end": "2018-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2018-illiteracy_rate-county-v1-4c886a657abd",
+          "period_start": "2018-12-31",
+          "period_end": "2018-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2019-illiteracy_rate-county-v1-f361ba8f3e09",
+          "period_start": "2019-12-31",
+          "period_end": "2019-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2019-illiteracy_rate-county-v1-f361ba8f3e09",
+          "period_start": "2019-12-31",
+          "period_end": "2019-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2019-illiteracy_rate-county-v1-f361ba8f3e09",
+          "period_start": "2019-12-31",
+          "period_end": "2019-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2020-illiteracy_rate-county-v1-b96d44a22064",
+          "period_start": "2020-12-31",
+          "period_end": "2020-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2020-illiteracy_rate-county-v1-b96d44a22064",
+          "period_start": "2020-12-31",
+          "period_end": "2020-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2020-illiteracy_rate-county-v1-b96d44a22064",
+          "period_start": "2020-12-31",
+          "period_end": "2020-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2021-illiteracy_rate-county-v1-2cd2354ba494",
+          "period_start": "2021-12-31",
+          "period_end": "2021-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2021-illiteracy_rate-county-v1-2cd2354ba494",
+          "period_start": "2021-12-31",
+          "period_end": "2021-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2021-illiteracy_rate-county-v1-2cd2354ba494",
+          "period_start": "2021-12-31",
+          "period_end": "2021-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2022-illiteracy_rate-county-v1-8148bbf9a0c0",
+          "period_start": "2022-12-31",
+          "period_end": "2022-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2022-illiteracy_rate-county-v1-8148bbf9a0c0",
+          "period_start": "2022-12-31",
+          "period_end": "2022-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2022-illiteracy_rate-county-v1-8148bbf9a0c0",
+          "period_start": "2022-12-31",
+          "period_end": "2022-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2023-illiteracy_rate-county-v1-1e29aff9a264",
+          "period_start": "2023-12-31",
+          "period_end": "2023-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2023-illiteracy_rate-county-v1-1e29aff9a264",
+          "period_start": "2023-12-31",
+          "period_end": "2023-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2023-illiteracy_rate-county-v1-1e29aff9a264",
+          "period_start": "2023-12-31",
+          "period_end": "2023-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2024-illiteracy_rate-county-v1-7a3359939aff",
+          "period_start": "2024-12-31",
+          "period_end": "2024-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2024-illiteracy_rate-county-v1-7a3359939aff",
+          "period_start": "2024-12-31",
+          "period_end": "2024-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2024-illiteracy_rate-county-v1-7a3359939aff",
+          "period_start": "2024-12-31",
+          "period_end": "2024-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2025-illiteracy_rate-county-v1-d2630d985b2e",
+          "period_start": "2025-12-31",
+          "period_end": "2025-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2025-illiteracy_rate-county-v1-d2630d985b2e",
+          "period_start": "2025-12-31",
+          "period_end": "2025-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2025-illiteracy_rate-county-v1-d2630d985b2e",
+          "period_start": "2025-12-31",
+          "period_end": "2025-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          0.4,
+          0.8,
+          1.6,
+          3.2,
+          6.4
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "戶籍登記人口、15 歲以上、年底，不是普查常住口徑；比率由人數重算，不可平均或加總子區比率。",
+          "1997–2025 年。",
+          "不識字率＝不識字人數 ÷ 15 歲以上人口。"
+        ],
+        "by_dimension": {
+          "female": {
+            "breaks": [
+              0.4,
+              0.8,
+              1.6,
+              3.2,
+              6.4
+            ],
+            "direction": "ascending"
+          },
+          "male": {
+            "breaks": [
+              0.4,
+              0.8,
+              1.6,
+              3.2,
+              6.4
+            ],
+            "direction": "ascending"
+          }
+        },
+        "dimension_notes": null
+      },
+      "status_labels": {
+        "missing": "無資料（桃園 1997–2009 來源缺值；不是 0）"
+      },
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 1
+      },
+      "derived": true,
+      "location_semantics": "戶籍所在縣市",
+      "disclosure": "戶籍 15 歲以上、年底；不識字率＝不識字人數 ÷ 15 歲以上人口。",
+      "publisher": "內政部統計處（戶籍登記人口）",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://data.gov.tw/dataset/14222",
+      "source_download_url": "https://statis.moi.gov.tw/micst/webMain.aspx?sys=220&kind=21&type=1&cycle=4&outmode=12&utf=1&compmode=0&outkind=3&codspc0=0,2,3,2,6,1,9,1,12,1,15,16,&ym=8600&ymt=11400&funid=c0110401&fldspc=0,12,&codlst1=111",
+      "source_title": "內政部戶籍登記教育程度（縣市：統計查詢網；鄉鎮、村里：戶政司 RIS，data.gov.tw 8409）"
+    },
+    {
+      "layer_key": "statsDemographicsTownshipIlliteracyRate",
+      "enabled": true,
+      "family": "twEdu",
+      "label": "不識字率（戶籍）",
+      "value_transform": "times_100",
+      "source_unit": "比率（0–1）",
+      "group": "eduIlliteracy",
+      "group_label": "不識字率（戶籍）",
+      "option_label": "鄉鎮",
+      "subgroup": "教育程度（戶籍）",
+      "data_theme": "教育程度統計 Education Attainment Statistics",
+      "tab_theme": "人口與教育 Population & Education",
+      "tab_group": "教育程度（戶籍）",
+      "visual_theme": "education",
+      "dataset_id": "education_attainment",
+      "indicator_id": "illiteracy_rate",
+      "level": "township",
+      "boundary_version": "TOWN_MOI_1140318",
+      "unit": "%",
+      "aggregation": "ratio",
+      "default_release_id": "edu2025-illiteracy_rate-township-v1-ad4ddc77e475",
+      "dimensions": [
+        {
+          "key": "sex",
+          "label": "性別",
+          "default": "total",
+          "options": [
+            {
+              "value": "total",
+              "label": "全部"
+            },
+            {
+              "value": "male",
+              "label": "男"
+            },
+            {
+              "value": "female",
+              "label": "女"
+            }
+          ]
+        }
+      ],
+      "release_options": [
+        {
+          "release_id": "edu2013-illiteracy_rate-township-v1-f7d201cdc90b",
+          "period_start": "2013-12-31",
+          "period_end": "2013-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2014-illiteracy_rate-township-v1-5d7821fb1af0",
+          "period_start": "2014-12-31",
+          "period_end": "2014-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2015-illiteracy_rate-township-v1-91d93ea437d6",
+          "period_start": "2015-12-31",
+          "period_end": "2015-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2015-illiteracy_rate-township-v1-91d93ea437d6",
+          "period_start": "2015-12-31",
+          "period_end": "2015-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2015-illiteracy_rate-township-v1-91d93ea437d6",
+          "period_start": "2015-12-31",
+          "period_end": "2015-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2016-illiteracy_rate-township-v1-171011a52d1e",
+          "period_start": "2016-12-31",
+          "period_end": "2016-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2016-illiteracy_rate-township-v1-171011a52d1e",
+          "period_start": "2016-12-31",
+          "period_end": "2016-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2016-illiteracy_rate-township-v1-171011a52d1e",
+          "period_start": "2016-12-31",
+          "period_end": "2016-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2017-illiteracy_rate-township-v1-3da810658e62",
+          "period_start": "2017-12-31",
+          "period_end": "2017-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2017-illiteracy_rate-township-v1-3da810658e62",
+          "period_start": "2017-12-31",
+          "period_end": "2017-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2017-illiteracy_rate-township-v1-3da810658e62",
+          "period_start": "2017-12-31",
+          "period_end": "2017-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2018-illiteracy_rate-township-v1-750971135a6e",
+          "period_start": "2018-12-31",
+          "period_end": "2018-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2018-illiteracy_rate-township-v1-750971135a6e",
+          "period_start": "2018-12-31",
+          "period_end": "2018-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2018-illiteracy_rate-township-v1-750971135a6e",
+          "period_start": "2018-12-31",
+          "period_end": "2018-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2019-illiteracy_rate-township-v1-6ae06cf7e569",
+          "period_start": "2019-12-31",
+          "period_end": "2019-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2019-illiteracy_rate-township-v1-6ae06cf7e569",
+          "period_start": "2019-12-31",
+          "period_end": "2019-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2019-illiteracy_rate-township-v1-6ae06cf7e569",
+          "period_start": "2019-12-31",
+          "period_end": "2019-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2020-illiteracy_rate-township-v1-bfdddd86def7",
+          "period_start": "2020-12-31",
+          "period_end": "2020-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2020-illiteracy_rate-township-v1-bfdddd86def7",
+          "period_start": "2020-12-31",
+          "period_end": "2020-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2020-illiteracy_rate-township-v1-bfdddd86def7",
+          "period_start": "2020-12-31",
+          "period_end": "2020-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2021-illiteracy_rate-township-v1-55f861b75515",
+          "period_start": "2021-12-31",
+          "period_end": "2021-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2021-illiteracy_rate-township-v1-55f861b75515",
+          "period_start": "2021-12-31",
+          "period_end": "2021-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2021-illiteracy_rate-township-v1-55f861b75515",
+          "period_start": "2021-12-31",
+          "period_end": "2021-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2022-illiteracy_rate-township-v1-04f71924b946",
+          "period_start": "2022-12-31",
+          "period_end": "2022-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2022-illiteracy_rate-township-v1-04f71924b946",
+          "period_start": "2022-12-31",
+          "period_end": "2022-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2022-illiteracy_rate-township-v1-04f71924b946",
+          "period_start": "2022-12-31",
+          "period_end": "2022-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2023-illiteracy_rate-township-v1-5d9b3c588a3f",
+          "period_start": "2023-12-31",
+          "period_end": "2023-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2023-illiteracy_rate-township-v1-5d9b3c588a3f",
+          "period_start": "2023-12-31",
+          "period_end": "2023-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2023-illiteracy_rate-township-v1-5d9b3c588a3f",
+          "period_start": "2023-12-31",
+          "period_end": "2023-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2024-illiteracy_rate-township-v1-bb68af828869",
+          "period_start": "2024-12-31",
+          "period_end": "2024-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2024-illiteracy_rate-township-v1-bb68af828869",
+          "period_start": "2024-12-31",
+          "period_end": "2024-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2024-illiteracy_rate-township-v1-bb68af828869",
+          "period_start": "2024-12-31",
+          "period_end": "2024-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2025-illiteracy_rate-township-v1-ad4ddc77e475",
+          "period_start": "2025-12-31",
+          "period_end": "2025-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2025-illiteracy_rate-township-v1-ad4ddc77e475",
+          "period_start": "2025-12-31",
+          "period_end": "2025-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2025-illiteracy_rate-township-v1-ad4ddc77e475",
+          "period_start": "2025-12-31",
+          "period_end": "2025-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          0.2,
+          0.4,
+          0.8,
+          1.5,
+          3
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": "最淺色含 0（該區為 0，不是無資料）。",
+        "display_note": null,
+        "notes": [
+          "戶籍登記人口、15 歲以上、年底，不是普查常住口徑；比率由人數重算，不可平均或加總子區比率。",
+          "2013–2025 年；2013、2014 年來源沒有性別。",
+          "不識字率＝不識字人數 ÷ 15 歲以上人口。"
+        ],
+        "by_dimension": {
+          "female": {
+            "breaks": [
+              0.2,
+              0.4,
+              0.8,
+              1.5,
+              3
+            ],
+            "direction": "ascending"
+          },
+          "male": {
+            "breaks": [
+              0.2,
+              0.4,
+              0.8,
+              1.5,
+              3
+            ],
+            "direction": "ascending"
+          }
+        },
+        "dimension_notes": null
+      },
+      "status_labels": {},
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 1
+      },
+      "derived": true,
+      "location_semantics": "戶籍所在鄉鎮市區（由村里列加總）",
+      "disclosure": "戶籍 15 歲以上、年底；不識字率＝不識字人數 ÷ 15 歲以上人口。",
+      "publisher": "內政部戶政司",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://data.gov.tw/dataset/8409",
+      "source_download_url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/EC96FA1A-005C-4801-BBCD-5CD246CC9D80/resource/30EA27B2-FAA1-4AC2-9835-232766B83CD4/download",
+      "source_title": "內政部戶籍登記教育程度（縣市：統計查詢網；鄉鎮、村里：戶政司 RIS，data.gov.tw 8409）"
+    },
+    {
+      "layer_key": "statsDemographicsVillageIlliteracyRate",
+      "enabled": true,
+      "family": "twEdu",
+      "label": "不識字率（戶籍）",
+      "value_transform": "times_100",
+      "source_unit": "比率（0–1）",
+      "group": "eduIlliteracy",
+      "group_label": "不識字率（戶籍）",
+      "option_label": "村里",
+      "subgroup": "教育程度（戶籍）",
+      "data_theme": "教育程度統計 Education Attainment Statistics",
+      "tab_theme": "人口與教育 Population & Education",
+      "tab_group": "教育程度（戶籍）",
+      "visual_theme": "education",
+      "dataset_id": "education_attainment",
+      "indicator_id": "illiteracy_rate",
+      "level": "village",
+      "boundary_version": "VILLAGE_NLSC_1150119",
+      "unit": "%",
+      "aggregation": "ratio",
+      "default_release_id": "edu2025-illiteracy_rate-village-v1-65fd05808f9b",
+      "dimensions": [
+        {
+          "key": "sex",
+          "label": "性別",
+          "default": "total",
+          "options": [
+            {
+              "value": "total",
+              "label": "全部"
+            },
+            {
+              "value": "male",
+              "label": "男"
+            },
+            {
+              "value": "female",
+              "label": "女"
+            }
+          ]
+        }
+      ],
+      "release_options": [
+        {
+          "release_id": "edu2018-illiteracy_rate-village-v1-fe43dc9cfebd",
+          "period_start": "2018-12-31",
+          "period_end": "2018-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2018-illiteracy_rate-village-v1-fe43dc9cfebd",
+          "period_start": "2018-12-31",
+          "period_end": "2018-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2018-illiteracy_rate-village-v1-fe43dc9cfebd",
+          "period_start": "2018-12-31",
+          "period_end": "2018-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2019-illiteracy_rate-village-v1-189b5872f3d0",
+          "period_start": "2019-12-31",
+          "period_end": "2019-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2019-illiteracy_rate-village-v1-189b5872f3d0",
+          "period_start": "2019-12-31",
+          "period_end": "2019-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2019-illiteracy_rate-village-v1-189b5872f3d0",
+          "period_start": "2019-12-31",
+          "period_end": "2019-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2020-illiteracy_rate-village-v1-9b847a274e0c",
+          "period_start": "2020-12-31",
+          "period_end": "2020-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2020-illiteracy_rate-village-v1-9b847a274e0c",
+          "period_start": "2020-12-31",
+          "period_end": "2020-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2020-illiteracy_rate-village-v1-9b847a274e0c",
+          "period_start": "2020-12-31",
+          "period_end": "2020-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2021-illiteracy_rate-village-v1-eccce7e57221",
+          "period_start": "2021-12-31",
+          "period_end": "2021-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2021-illiteracy_rate-village-v1-eccce7e57221",
+          "period_start": "2021-12-31",
+          "period_end": "2021-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2021-illiteracy_rate-village-v1-eccce7e57221",
+          "period_start": "2021-12-31",
+          "period_end": "2021-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2022-illiteracy_rate-village-v1-1c123c716f73",
+          "period_start": "2022-12-31",
+          "period_end": "2022-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2022-illiteracy_rate-village-v1-1c123c716f73",
+          "period_start": "2022-12-31",
+          "period_end": "2022-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2022-illiteracy_rate-village-v1-1c123c716f73",
+          "period_start": "2022-12-31",
+          "period_end": "2022-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2023-illiteracy_rate-village-v1-a39a5228c9f9",
+          "period_start": "2023-12-31",
+          "period_end": "2023-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2023-illiteracy_rate-village-v1-a39a5228c9f9",
+          "period_start": "2023-12-31",
+          "period_end": "2023-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2023-illiteracy_rate-village-v1-a39a5228c9f9",
+          "period_start": "2023-12-31",
+          "period_end": "2023-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2024-illiteracy_rate-village-v1-b85895edff3f",
+          "period_start": "2024-12-31",
+          "period_end": "2024-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2024-illiteracy_rate-village-v1-b85895edff3f",
+          "period_start": "2024-12-31",
+          "period_end": "2024-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2024-illiteracy_rate-village-v1-b85895edff3f",
+          "period_start": "2024-12-31",
+          "period_end": "2024-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        },
+        {
+          "release_id": "edu2025-illiteracy_rate-village-v1-65fd05808f9b",
+          "period_start": "2025-12-31",
+          "period_end": "2025-12-31",
+          "dimensions": {
+            "sex": "female"
+          }
+        },
+        {
+          "release_id": "edu2025-illiteracy_rate-village-v1-65fd05808f9b",
+          "period_start": "2025-12-31",
+          "period_end": "2025-12-31",
+          "dimensions": {
+            "sex": "male"
+          }
+        },
+        {
+          "release_id": "edu2025-illiteracy_rate-village-v1-65fd05808f9b",
+          "period_start": "2025-12-31",
+          "period_end": "2025-12-31",
+          "dimensions": {
+            "sex": "total"
+          }
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          0.1,
+          0.3,
+          0.6,
+          1.2,
+          2.5
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": "最淺色含 0（該區為 0，不是無資料）。",
+        "display_note": null,
+        "notes": [
+          "戶籍登記人口、15 歲以上、年底，不是普查常住口徑；比率由人數重算，不可平均或加總子區比率。",
+          "2018–2025 年。",
+          "不識字率＝不識字人數 ÷ 15 歲以上人口；小村里的 0% 多半是真零。",
+          "村里是現行界線的身分對應，不是當年原生界線。",
+          "分母少於 30 人遮蔽（交叉斜線）；30–99 人照算但比率不穩定。"
+        ],
+        "by_dimension": {
+          "female": {
+            "breaks": [
+              0.1,
+              0.3,
+              0.6,
+              1.2,
+              2.5
+            ],
+            "direction": "ascending"
+          },
+          "male": {
+            "breaks": [
+              0.1,
+              0.3,
+              0.6,
+              1.2,
+              2.5
+            ],
+            "direction": "ascending"
+          }
+        },
+        "dimension_notes": null
+      },
+      "status_labels": {
+        "missing": "無資料（該年該鄉鎮有村里對不到現行界線而整鄉留空，或無此村里資料；不是 0）",
+        "suppressed": "遮蔽（分母少於 30 人）"
+      },
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 1
+      },
+      "derived": true,
+      "location_semantics": "戶籍所在村里（現行界線的身分對應）",
+      "disclosure": "戶籍 15 歲以上、年底；不識字率＝不識字人數 ÷ 15 歲以上人口。 村里為現行界線對應，對不上的鄉鎮整鄉留空。",
+      "publisher": "內政部戶政司",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://data.gov.tw/dataset/8409",
+      "source_download_url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/EC96FA1A-005C-4801-BBCD-5CD246CC9D80/resource/30EA27B2-FAA1-4AC2-9835-232766B83CD4/download",
+      "source_title": "內政部戶籍登記教育程度（縣市：統計查詢網；鄉鎮、村里：戶政司 RIS，data.gov.tw 8409）"
+    },
+    {
+      "layer_key": "statsDemographicsCountyTertiaryGenderGap",
+      "enabled": true,
+      "family": "twEdu",
+      "label": "大專以上占比性別差（戶籍，女減男）",
+      "group": "eduGap",
+      "group_label": "大專以上占比性別差（女減男）",
+      "option_label": "縣市",
+      "subgroup": "教育程度（戶籍）",
+      "data_theme": "教育程度統計 Education Attainment Statistics",
+      "tab_theme": "人口與教育 Population & Education",
+      "tab_group": "教育程度（戶籍）",
+      "visual_theme": "education",
+      "dataset_id": "education_attainment",
+      "indicator_id": "tertiary_share_gender_gap_pp",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "百分點",
+      "aggregation": "source_defined",
+      "default_release_id": "edu2025-tertiary_share_gender_gap_pp-county-v1-32632d4f168a",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "edu1997-tertiary_share_gender_gap_pp-county-v1-4674bc6e3e58",
+          "period_start": "1997-12-31",
+          "period_end": "1997-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "edu1998-tertiary_share_gender_gap_pp-county-v1-81b211a14a01",
+          "period_start": "1998-12-31",
+          "period_end": "1998-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "edu1999-tertiary_share_gender_gap_pp-county-v1-374543387909",
+          "period_start": "1999-12-31",
+          "period_end": "1999-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "edu2000-tertiary_share_gender_gap_pp-county-v1-8863fb26dea9",
+          "period_start": "2000-12-31",
+          "period_end": "2000-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "edu2001-tertiary_share_gender_gap_pp-county-v1-e5002fffa906",
+          "period_start": "2001-12-31",
+          "period_end": "2001-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "edu2002-tertiary_share_gender_gap_pp-county-v1-91613532b286",
+          "period_start": "2002-12-31",
+          "period_end": "2002-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "edu2003-tertiary_share_gender_gap_pp-county-v1-5cd5630eb9de",
+          "period_start": "2003-12-31",
+          "period_end": "2003-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "edu2004-tertiary_share_gender_gap_pp-county-v1-576188fd7387",
+          "period_start": "2004-12-31",
+          "period_end": "2004-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "edu2005-tertiary_share_gender_gap_pp-county-v1-b2502737a9a9",
+          "period_start": "2005-12-31",
+          "period_end": "2005-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "edu2006-tertiary_share_gender_gap_pp-county-v1-3d0e777d05fe",
+          "period_start": "2006-12-31",
+          "period_end": "2006-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "edu2007-tertiary_share_gender_gap_pp-county-v1-f66f46968d02",
+          "period_start": "2007-12-31",
+          "period_end": "2007-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "edu2008-tertiary_share_gender_gap_pp-county-v1-ad09c22a47e2",
+          "period_start": "2008-12-31",
+          "period_end": "2008-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "edu2009-tertiary_share_gender_gap_pp-county-v1-f12ab81a2704",
+          "period_start": "2009-12-31",
+          "period_end": "2009-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "edu2010-tertiary_share_gender_gap_pp-county-v1-253416069c58",
+          "period_start": "2010-12-31",
+          "period_end": "2010-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "edu2011-tertiary_share_gender_gap_pp-county-v1-d7bbbc93047c",
+          "period_start": "2011-12-31",
+          "period_end": "2011-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "edu2012-tertiary_share_gender_gap_pp-county-v1-d1c003c04f71",
+          "period_start": "2012-12-31",
+          "period_end": "2012-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "edu2013-tertiary_share_gender_gap_pp-county-v1-82938166b6db",
+          "period_start": "2013-12-31",
+          "period_end": "2013-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "edu2014-tertiary_share_gender_gap_pp-county-v1-28d93a915489",
+          "period_start": "2014-12-31",
+          "period_end": "2014-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "edu2015-tertiary_share_gender_gap_pp-county-v1-37edcb9be58f",
+          "period_start": "2015-12-31",
+          "period_end": "2015-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "edu2016-tertiary_share_gender_gap_pp-county-v1-ca8d98cb4066",
+          "period_start": "2016-12-31",
+          "period_end": "2016-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "edu2017-tertiary_share_gender_gap_pp-county-v1-99ea46167e33",
+          "period_start": "2017-12-31",
+          "period_end": "2017-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "edu2018-tertiary_share_gender_gap_pp-county-v1-5383416de159",
+          "period_start": "2018-12-31",
+          "period_end": "2018-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "edu2019-tertiary_share_gender_gap_pp-county-v1-4167526dbea3",
+          "period_start": "2019-12-31",
+          "period_end": "2019-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "edu2020-tertiary_share_gender_gap_pp-county-v1-6d25af543c77",
+          "period_start": "2020-12-31",
+          "period_end": "2020-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "edu2021-tertiary_share_gender_gap_pp-county-v1-590057b7aefb",
+          "period_start": "2021-12-31",
+          "period_end": "2021-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "edu2022-tertiary_share_gender_gap_pp-county-v1-53f4f5281667",
+          "period_start": "2022-12-31",
+          "period_end": "2022-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "edu2023-tertiary_share_gender_gap_pp-county-v1-6d351950c229",
+          "period_start": "2023-12-31",
+          "period_end": "2023-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "edu2024-tertiary_share_gender_gap_pp-county-v1-f22184782048",
+          "period_start": "2024-12-31",
+          "period_end": "2024-12-31",
+          "dimensions": {}
+        },
+        {
+          "release_id": "edu2025-tertiary_share_gender_gap_pp-county-v1-32632d4f168a",
+          "period_start": "2025-12-31",
+          "period_end": "2025-12-31",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          -6,
+          -5,
+          -4,
+          -3,
+          -2
+        ],
+        "direction": "descending",
+        "scale_note": "性別差＝女性占比減男性占比（百分點）；顏色越深＝女性相對越低，不代表好壞。",
+        "last_class_label": "−2 以上（含 0 與正值；0 以上＝女性較高）",
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "戶籍登記人口、15 歲以上、年底，不是普查常住口徑；比率由人數重算，不可平均或加總子區比率。",
+          "大專以上＝研究所＋大學＋專科（含五專後二年），不含五專前三年。",
+          "1997–2025 年。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {
+        "missing": "無資料（桃園 1997–2009 來源缺值；不是 0）"
+      },
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 1
+      },
+      "derived": false,
+      "location_semantics": "戶籍所在縣市",
+      "disclosure": "女性大專以上占比減男性占比（百分點）；負值＝女性較低。",
+      "publisher": "內政部統計處（戶籍登記人口）",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://data.gov.tw/dataset/14222",
+      "source_download_url": "https://statis.moi.gov.tw/micst/webMain.aspx?sys=220&kind=21&type=1&cycle=4&outmode=12&utf=1&compmode=0&outkind=3&codspc0=0,2,3,2,6,1,9,1,12,1,15,16,&ym=8600&ymt=11400&funid=c0110401&fldspc=0,12,&codlst1=111",
+      "source_title": "內政部戶籍登記教育程度（縣市：統計查詢網；鄉鎮、村里：戶政司 RIS，data.gov.tw 8409）"
+    },
+    {
+      "layer_key": "statsDemographicsCountyTertiaryShareByAge",
+      "enabled": true,
+      "family": "twEdu",
+      "label": "大專以上占比（依年齡層，戶籍）",
+      "value_transform": "times_100",
+      "source_unit": "比率（0–1）",
+      "group": "eduAge",
+      "group_label": "大專以上占比（依年齡層）",
+      "option_label": "縣市",
+      "subgroup": "教育程度（戶籍）",
+      "data_theme": "教育程度統計 Education Attainment Statistics",
+      "tab_theme": "人口與教育 Population & Education",
+      "tab_group": "教育程度（戶籍）",
+      "visual_theme": "education",
+      "dataset_id": "education_attainment",
+      "indicator_id": "tertiary_share_by_age",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "%",
+      "aggregation": "ratio",
+      "default_release_id": "edu2025-tertiary_share_by_age-county-v1-93bcb8a84b56",
+      "dimensions": [
+        {
+          "key": "age_group",
+          "label": "年齡層",
+          "default": "25-34歲",
+          "options": [
+            {
+              "value": "25-34歲",
+              "label": "25-34歲"
+            },
+            {
+              "value": "65歲以上",
+              "label": "65歲以上"
+            }
+          ]
+        }
+      ],
+      "release_options": [
+        {
+          "release_id": "edu1997-tertiary_share_by_age-county-v1-f9be612349fc",
+          "period_start": "1997-12-31",
+          "period_end": "1997-12-31",
+          "dimensions": {
+            "age_group": "25-34歲"
+          }
+        },
+        {
+          "release_id": "edu1997-tertiary_share_by_age-county-v1-f9be612349fc",
+          "period_start": "1997-12-31",
+          "period_end": "1997-12-31",
+          "dimensions": {
+            "age_group": "65歲以上"
+          }
+        },
+        {
+          "release_id": "edu1998-tertiary_share_by_age-county-v1-a505e5ed2f77",
+          "period_start": "1998-12-31",
+          "period_end": "1998-12-31",
+          "dimensions": {
+            "age_group": "25-34歲"
+          }
+        },
+        {
+          "release_id": "edu1998-tertiary_share_by_age-county-v1-a505e5ed2f77",
+          "period_start": "1998-12-31",
+          "period_end": "1998-12-31",
+          "dimensions": {
+            "age_group": "65歲以上"
+          }
+        },
+        {
+          "release_id": "edu1999-tertiary_share_by_age-county-v1-0c231898c2fe",
+          "period_start": "1999-12-31",
+          "period_end": "1999-12-31",
+          "dimensions": {
+            "age_group": "25-34歲"
+          }
+        },
+        {
+          "release_id": "edu1999-tertiary_share_by_age-county-v1-0c231898c2fe",
+          "period_start": "1999-12-31",
+          "period_end": "1999-12-31",
+          "dimensions": {
+            "age_group": "65歲以上"
+          }
+        },
+        {
+          "release_id": "edu2000-tertiary_share_by_age-county-v1-2026b3b4b40a",
+          "period_start": "2000-12-31",
+          "period_end": "2000-12-31",
+          "dimensions": {
+            "age_group": "25-34歲"
+          }
+        },
+        {
+          "release_id": "edu2000-tertiary_share_by_age-county-v1-2026b3b4b40a",
+          "period_start": "2000-12-31",
+          "period_end": "2000-12-31",
+          "dimensions": {
+            "age_group": "65歲以上"
+          }
+        },
+        {
+          "release_id": "edu2001-tertiary_share_by_age-county-v1-faeeb6f0e37c",
+          "period_start": "2001-12-31",
+          "period_end": "2001-12-31",
+          "dimensions": {
+            "age_group": "25-34歲"
+          }
+        },
+        {
+          "release_id": "edu2001-tertiary_share_by_age-county-v1-faeeb6f0e37c",
+          "period_start": "2001-12-31",
+          "period_end": "2001-12-31",
+          "dimensions": {
+            "age_group": "65歲以上"
+          }
+        },
+        {
+          "release_id": "edu2002-tertiary_share_by_age-county-v1-71d4dcef860d",
+          "period_start": "2002-12-31",
+          "period_end": "2002-12-31",
+          "dimensions": {
+            "age_group": "25-34歲"
+          }
+        },
+        {
+          "release_id": "edu2002-tertiary_share_by_age-county-v1-71d4dcef860d",
+          "period_start": "2002-12-31",
+          "period_end": "2002-12-31",
+          "dimensions": {
+            "age_group": "65歲以上"
+          }
+        },
+        {
+          "release_id": "edu2003-tertiary_share_by_age-county-v1-863b7e68cb8e",
+          "period_start": "2003-12-31",
+          "period_end": "2003-12-31",
+          "dimensions": {
+            "age_group": "25-34歲"
+          }
+        },
+        {
+          "release_id": "edu2003-tertiary_share_by_age-county-v1-863b7e68cb8e",
+          "period_start": "2003-12-31",
+          "period_end": "2003-12-31",
+          "dimensions": {
+            "age_group": "65歲以上"
+          }
+        },
+        {
+          "release_id": "edu2004-tertiary_share_by_age-county-v1-137e11702cd8",
+          "period_start": "2004-12-31",
+          "period_end": "2004-12-31",
+          "dimensions": {
+            "age_group": "25-34歲"
+          }
+        },
+        {
+          "release_id": "edu2004-tertiary_share_by_age-county-v1-137e11702cd8",
+          "period_start": "2004-12-31",
+          "period_end": "2004-12-31",
+          "dimensions": {
+            "age_group": "65歲以上"
+          }
+        },
+        {
+          "release_id": "edu2005-tertiary_share_by_age-county-v1-e1a56970d2f0",
+          "period_start": "2005-12-31",
+          "period_end": "2005-12-31",
+          "dimensions": {
+            "age_group": "25-34歲"
+          }
+        },
+        {
+          "release_id": "edu2005-tertiary_share_by_age-county-v1-e1a56970d2f0",
+          "period_start": "2005-12-31",
+          "period_end": "2005-12-31",
+          "dimensions": {
+            "age_group": "65歲以上"
+          }
+        },
+        {
+          "release_id": "edu2006-tertiary_share_by_age-county-v1-0fb37cedf6b6",
+          "period_start": "2006-12-31",
+          "period_end": "2006-12-31",
+          "dimensions": {
+            "age_group": "25-34歲"
+          }
+        },
+        {
+          "release_id": "edu2006-tertiary_share_by_age-county-v1-0fb37cedf6b6",
+          "period_start": "2006-12-31",
+          "period_end": "2006-12-31",
+          "dimensions": {
+            "age_group": "65歲以上"
+          }
+        },
+        {
+          "release_id": "edu2007-tertiary_share_by_age-county-v1-459ece998812",
+          "period_start": "2007-12-31",
+          "period_end": "2007-12-31",
+          "dimensions": {
+            "age_group": "25-34歲"
+          }
+        },
+        {
+          "release_id": "edu2007-tertiary_share_by_age-county-v1-459ece998812",
+          "period_start": "2007-12-31",
+          "period_end": "2007-12-31",
+          "dimensions": {
+            "age_group": "65歲以上"
+          }
+        },
+        {
+          "release_id": "edu2008-tertiary_share_by_age-county-v1-c3c054a1c22d",
+          "period_start": "2008-12-31",
+          "period_end": "2008-12-31",
+          "dimensions": {
+            "age_group": "25-34歲"
+          }
+        },
+        {
+          "release_id": "edu2008-tertiary_share_by_age-county-v1-c3c054a1c22d",
+          "period_start": "2008-12-31",
+          "period_end": "2008-12-31",
+          "dimensions": {
+            "age_group": "65歲以上"
+          }
+        },
+        {
+          "release_id": "edu2009-tertiary_share_by_age-county-v1-271ff993649f",
+          "period_start": "2009-12-31",
+          "period_end": "2009-12-31",
+          "dimensions": {
+            "age_group": "25-34歲"
+          }
+        },
+        {
+          "release_id": "edu2009-tertiary_share_by_age-county-v1-271ff993649f",
+          "period_start": "2009-12-31",
+          "period_end": "2009-12-31",
+          "dimensions": {
+            "age_group": "65歲以上"
+          }
+        },
+        {
+          "release_id": "edu2010-tertiary_share_by_age-county-v1-ef2e8e0946a1",
+          "period_start": "2010-12-31",
+          "period_end": "2010-12-31",
+          "dimensions": {
+            "age_group": "25-34歲"
+          }
+        },
+        {
+          "release_id": "edu2010-tertiary_share_by_age-county-v1-ef2e8e0946a1",
+          "period_start": "2010-12-31",
+          "period_end": "2010-12-31",
+          "dimensions": {
+            "age_group": "65歲以上"
+          }
+        },
+        {
+          "release_id": "edu2011-tertiary_share_by_age-county-v1-745573756fa6",
+          "period_start": "2011-12-31",
+          "period_end": "2011-12-31",
+          "dimensions": {
+            "age_group": "25-34歲"
+          }
+        },
+        {
+          "release_id": "edu2011-tertiary_share_by_age-county-v1-745573756fa6",
+          "period_start": "2011-12-31",
+          "period_end": "2011-12-31",
+          "dimensions": {
+            "age_group": "65歲以上"
+          }
+        },
+        {
+          "release_id": "edu2012-tertiary_share_by_age-county-v1-c1a6fafc622f",
+          "period_start": "2012-12-31",
+          "period_end": "2012-12-31",
+          "dimensions": {
+            "age_group": "25-34歲"
+          }
+        },
+        {
+          "release_id": "edu2012-tertiary_share_by_age-county-v1-c1a6fafc622f",
+          "period_start": "2012-12-31",
+          "period_end": "2012-12-31",
+          "dimensions": {
+            "age_group": "65歲以上"
+          }
+        },
+        {
+          "release_id": "edu2013-tertiary_share_by_age-county-v1-3d37a2b55408",
+          "period_start": "2013-12-31",
+          "period_end": "2013-12-31",
+          "dimensions": {
+            "age_group": "25-34歲"
+          }
+        },
+        {
+          "release_id": "edu2013-tertiary_share_by_age-county-v1-3d37a2b55408",
+          "period_start": "2013-12-31",
+          "period_end": "2013-12-31",
+          "dimensions": {
+            "age_group": "65歲以上"
+          }
+        },
+        {
+          "release_id": "edu2014-tertiary_share_by_age-county-v1-bec22ac5b2c1",
+          "period_start": "2014-12-31",
+          "period_end": "2014-12-31",
+          "dimensions": {
+            "age_group": "25-34歲"
+          }
+        },
+        {
+          "release_id": "edu2014-tertiary_share_by_age-county-v1-bec22ac5b2c1",
+          "period_start": "2014-12-31",
+          "period_end": "2014-12-31",
+          "dimensions": {
+            "age_group": "65歲以上"
+          }
+        },
+        {
+          "release_id": "edu2015-tertiary_share_by_age-county-v1-791f460dcdc9",
+          "period_start": "2015-12-31",
+          "period_end": "2015-12-31",
+          "dimensions": {
+            "age_group": "25-34歲"
+          }
+        },
+        {
+          "release_id": "edu2015-tertiary_share_by_age-county-v1-791f460dcdc9",
+          "period_start": "2015-12-31",
+          "period_end": "2015-12-31",
+          "dimensions": {
+            "age_group": "65歲以上"
+          }
+        },
+        {
+          "release_id": "edu2016-tertiary_share_by_age-county-v1-0bf0ad714794",
+          "period_start": "2016-12-31",
+          "period_end": "2016-12-31",
+          "dimensions": {
+            "age_group": "25-34歲"
+          }
+        },
+        {
+          "release_id": "edu2016-tertiary_share_by_age-county-v1-0bf0ad714794",
+          "period_start": "2016-12-31",
+          "period_end": "2016-12-31",
+          "dimensions": {
+            "age_group": "65歲以上"
+          }
+        },
+        {
+          "release_id": "edu2017-tertiary_share_by_age-county-v1-7294f354ee87",
+          "period_start": "2017-12-31",
+          "period_end": "2017-12-31",
+          "dimensions": {
+            "age_group": "25-34歲"
+          }
+        },
+        {
+          "release_id": "edu2017-tertiary_share_by_age-county-v1-7294f354ee87",
+          "period_start": "2017-12-31",
+          "period_end": "2017-12-31",
+          "dimensions": {
+            "age_group": "65歲以上"
+          }
+        },
+        {
+          "release_id": "edu2018-tertiary_share_by_age-county-v1-16207d8fe762",
+          "period_start": "2018-12-31",
+          "period_end": "2018-12-31",
+          "dimensions": {
+            "age_group": "25-34歲"
+          }
+        },
+        {
+          "release_id": "edu2018-tertiary_share_by_age-county-v1-16207d8fe762",
+          "period_start": "2018-12-31",
+          "period_end": "2018-12-31",
+          "dimensions": {
+            "age_group": "65歲以上"
+          }
+        },
+        {
+          "release_id": "edu2019-tertiary_share_by_age-county-v1-f9a137160053",
+          "period_start": "2019-12-31",
+          "period_end": "2019-12-31",
+          "dimensions": {
+            "age_group": "25-34歲"
+          }
+        },
+        {
+          "release_id": "edu2019-tertiary_share_by_age-county-v1-f9a137160053",
+          "period_start": "2019-12-31",
+          "period_end": "2019-12-31",
+          "dimensions": {
+            "age_group": "65歲以上"
+          }
+        },
+        {
+          "release_id": "edu2020-tertiary_share_by_age-county-v1-afc9e38d81e8",
+          "period_start": "2020-12-31",
+          "period_end": "2020-12-31",
+          "dimensions": {
+            "age_group": "25-34歲"
+          }
+        },
+        {
+          "release_id": "edu2020-tertiary_share_by_age-county-v1-afc9e38d81e8",
+          "period_start": "2020-12-31",
+          "period_end": "2020-12-31",
+          "dimensions": {
+            "age_group": "65歲以上"
+          }
+        },
+        {
+          "release_id": "edu2021-tertiary_share_by_age-county-v1-1de99bc25b97",
+          "period_start": "2021-12-31",
+          "period_end": "2021-12-31",
+          "dimensions": {
+            "age_group": "25-34歲"
+          }
+        },
+        {
+          "release_id": "edu2021-tertiary_share_by_age-county-v1-1de99bc25b97",
+          "period_start": "2021-12-31",
+          "period_end": "2021-12-31",
+          "dimensions": {
+            "age_group": "65歲以上"
+          }
+        },
+        {
+          "release_id": "edu2022-tertiary_share_by_age-county-v1-16030f478577",
+          "period_start": "2022-12-31",
+          "period_end": "2022-12-31",
+          "dimensions": {
+            "age_group": "25-34歲"
+          }
+        },
+        {
+          "release_id": "edu2022-tertiary_share_by_age-county-v1-16030f478577",
+          "period_start": "2022-12-31",
+          "period_end": "2022-12-31",
+          "dimensions": {
+            "age_group": "65歲以上"
+          }
+        },
+        {
+          "release_id": "edu2023-tertiary_share_by_age-county-v1-90d73fefedef",
+          "period_start": "2023-12-31",
+          "period_end": "2023-12-31",
+          "dimensions": {
+            "age_group": "25-34歲"
+          }
+        },
+        {
+          "release_id": "edu2023-tertiary_share_by_age-county-v1-90d73fefedef",
+          "period_start": "2023-12-31",
+          "period_end": "2023-12-31",
+          "dimensions": {
+            "age_group": "65歲以上"
+          }
+        },
+        {
+          "release_id": "edu2024-tertiary_share_by_age-county-v1-e803acef108d",
+          "period_start": "2024-12-31",
+          "period_end": "2024-12-31",
+          "dimensions": {
+            "age_group": "25-34歲"
+          }
+        },
+        {
+          "release_id": "edu2024-tertiary_share_by_age-county-v1-e803acef108d",
+          "period_start": "2024-12-31",
+          "period_end": "2024-12-31",
+          "dimensions": {
+            "age_group": "65歲以上"
+          }
+        },
+        {
+          "release_id": "edu2025-tertiary_share_by_age-county-v1-93bcb8a84b56",
+          "period_start": "2025-12-31",
+          "period_end": "2025-12-31",
+          "dimensions": {
+            "age_group": "25-34歲"
+          }
+        },
+        {
+          "release_id": "edu2025-tertiary_share_by_age-county-v1-93bcb8a84b56",
+          "period_start": "2025-12-31",
+          "period_end": "2025-12-31",
+          "dimensions": {
+            "age_group": "65歲以上"
+          }
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          30,
+          50,
+          70,
+          78,
+          84
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": "最淺色含 0（該區為 0，不是無資料）。",
+        "display_note": null,
+        "notes": [
+          "戶籍登記人口、15 歲以上、年底，不是普查常住口徑；比率由人數重算，不可平均或加總子區比率。",
+          "大專以上＝研究所＋大學＋專科（含五專後二年），不含五專前三年。",
+          "1997–2025 年。",
+          "年齡層占比＝該年齡層大專以上人數 ÷ 該年齡層人口。"
+        ],
+        "by_dimension": {
+          "65歲以上": {
+            "breaks": [
+              5,
+              10,
+              15,
+              20,
+              30
+            ],
+            "direction": "ascending"
+          }
+        },
+        "dimension_notes": null
+      },
+      "status_labels": {
+        "missing": "無資料（桃園 1997–2009 來源缺值；不是 0）"
+      },
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 1
+      },
+      "derived": true,
+      "location_semantics": "戶籍所在縣市",
+      "disclosure": "戶籍、年底；該年齡層大專以上人數 ÷ 該年齡層人口。",
+      "publisher": "內政部統計處（戶籍登記人口）",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://data.gov.tw/dataset/14221",
+      "source_download_url": "https://statis.moi.gov.tw/micst/webMain.aspx?sys=220&kind=21&type=1&cycle=4&outmode=12&utf=1&compmode=0&outkind=3&codspc0=0,2,3,2,6,1,9,1,12,1,15,16,&ym=8600&ymt=11400&funid=c0110402&fldspc=0,12,&codspc1=0,12,",
+      "source_title": "內政部戶籍登記教育程度（縣市：統計查詢網；鄉鎮、村里：戶政司 RIS，data.gov.tw 8409）"
+    }
+  ],
+  "catalog_generated_from": "twEduStatisticsRecipes.json",
+  "catalog_generator": "src/data/statisticsRecipeCatalog.ts via scripts/statistics/build_statistics_recipe_catalogs.ts"
+}

@@ -541,19 +541,19 @@
         "label": "類別",
         "options": [
           {
-            "label": "國界（z2 起）",
+            "label": "國界",
             "value": "country"
           },
           {
-            "label": "州界（13 州＋3 聯邦直轄區，z3 起）",
+            "label": "州界（13 州＋3 聯邦直轄區）",
             "value": "state"
           },
           {
-            "label": "district 界（160，z4 起）",
+            "label": "district 界（160）",
             "value": "district"
           },
           {
-            "label": "mukim 界（1,858，z9 起；沙巴、砂拉越單位對照未驗）",
+            "label": "mukim 界（1,858，放大後顯示；沙巴、砂拉越單位對照未驗）",
             "value": "mukim"
           }
         ],
@@ -671,7 +671,7 @@
         "label": "類別",
         "options": [
           {
-            "label": "水產養殖場（landuse=aquaculture）",
+            "label": "水產養殖場",
             "value": "aqua"
           }
         ],
@@ -741,7 +741,7 @@
             "value": "board"
           },
           {
-            "label": "橋梁結構（man_made=bridge）",
+            "label": "橋梁結構",
             "value": "struct"
           },
           {
@@ -1114,7 +1114,7 @@
         "label": "類別",
         "options": [
           {
-            "label": "自行車道（highway=cycleway）",
+            "label": "自行車道",
             "value": "cycle"
           }
         ],
@@ -1511,7 +1511,7 @@
         "label": "類別",
         "options": [
           {
-            "label": "工廠、工業設施（man_made=works）",
+            "label": "工廠、工業設施",
             "value": "works"
           }
         ],
@@ -1735,11 +1735,11 @@
         "label": "類別",
         "options": [
           {
-            "label": "樹林（natural=wood）",
+            "label": "樹林",
             "value": "wood"
           },
           {
-            "label": "林地（landuse=forest）",
+            "label": "林地",
             "value": "forest"
           }
         ],
@@ -2110,7 +2110,7 @@
         "label": "類別",
         "options": [
           {
-            "label": "工業用地（landuse=industrial）",
+            "label": "工業用地",
             "value": "ind"
           }
         ],
@@ -2740,7 +2740,7 @@
         "label": "類別",
         "options": [
           {
-            "label": "電廠（power=plant）",
+            "label": "電廠",
             "value": "plant"
           },
           {
@@ -2756,7 +2756,7 @@
             "value": "minor"
           },
           {
-            "label": "輸電鐵塔（z7 起，預設關）",
+            "label": "輸電鐵塔（放大後顯示，預設關）",
             "value": "tower"
           }
         ],
@@ -3577,7 +3577,7 @@
         "label": "類別",
         "options": [
           {
-            "label": "農路、林道（highway=track）",
+            "label": "農路、林道",
             "value": "track"
           }
         ],

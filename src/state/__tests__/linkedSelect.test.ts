@@ -133,6 +133,22 @@ describe('統計連動選單 provider', () => {
   });
 });
 
+describe('沒有維度的統計（住宅每月售電量）期別選單', () => {
+  it('manifest 清單順序被打亂時，選單仍由新到舊，且列出全部期別', () => {
+    const RES = 'statsResidentialElectricity';
+    const rec = STATISTICS_RECIPES[RES];
+    const month = (m: string, id = m): StatisticsRelease => ({
+      release_id: id, dataset_id: rec.dataset_id, indicator_id: rec.indicator_id, boundary_version: 'COUNTY_MOI_1140318',
+      period_start: m + '-01', period_end: m + '-28', levels: ['county'],
+    });
+    regionalStatisticsStore.setSelection(RES, { ...statisticsRecipe(RES), allowReleaseFallback: false });
+    Object.assign(regionalStatisticsStore.getSnapshot(RES), { releases: [month('2026-06'), month('2026-05'), month('2026-11'), month('2016-01')], loading: false, error: null });
+    const [first] = linkedSelectSpecs(RES);
+    expect(linkedSelectSnapshot(RES, first!).options.map((o) => o.value)).toEqual(['2026-11', '2026-06', '2026-05', '2016-01']);
+    regionalStatisticsStore.setSelection(RES, null);
+  });
+});
+
 describe('統計連動選單的顯示層翻譯', () => {
   const messages: Record<string, string> = {
     'statisticsSelect.rocYear': '{year}',

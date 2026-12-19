@@ -529,6 +529,7 @@ export const STATISTICS_RECIPES = {
     frequency: `${recipe.release_options ? new Set(recipe.release_options.map((option) => `${option.period_start}|${option.period_end}`)).size : recipe.release_summary?.period_count ?? 0} 個已交付期別`,
     dimensions: atlasDefaultDimensions(recipe),
     includeHealth: true,
+    ...(recipe.value_transform ? { valueTransform: recipe.value_transform } : {}),
     provenance: {
       boundaryVersion: recipe.boundary_version,
       locationSemantics: recipe.location_semantics,

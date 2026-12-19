@@ -14,6 +14,14 @@ export function pickL3(text: L3, locale: string): string {
   return locale === "ja" ? text.ja : locale === "en" ? text.en : text.zh;
 }
 
+/**
+ * 設定面板選項（類別多選、下拉）＝圖例同一份三語文字：`label` 是中文（Agent、黃金快照讀這個），
+ * 面板在英日文介面經 `paramOptionLabel` 取 `localize` 的英日文。各國把 `{ zh, en, ja }` 轉成選項一律走這裡。
+ */
+export function l3Option(value: string, label: L3): { value: string; label: string; localize: (i18n: { active: string }) => string } {
+  return { value, label: label.zh, localize: (i18n) => pickL3(label, i18n.active) };
+}
+
 /** 多國共用的公車站色（原 `JP_BUS_STOP_CLASSES[0].color`，日、韓、加共用同一色）。 */
 export const INTL_BUS_STOP_COLOR = "#2563eb";
 

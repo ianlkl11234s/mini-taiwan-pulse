@@ -70,12 +70,12 @@ export interface IdRasterSpec {
 }
 const TERRAIN_SOURCE = "© DLR／Airbus，Copernicus DEM GLO-90（ESA／EU）";
 const INARISK_SOURCE = l3("BNPB InaRISK 危害指數（2026-11-23 存取）", "BNPB InaRISK hazard index (accessed 2026-11-23)", "BNPB InaRISK 危険度指数（2026-11-23 取得）");
-const DISPLAY_ONLY_NOTE = l3("展示底色（DISPLAY_ONLY），不做分析；500 m 重取樣", "Display-only base colour (DISPLAY_ONLY), not for analysis; resampled to 500 m", "表示専用の下地色（DISPLAY_ONLY）。分析には使わない。500 m に再サンプリング");
+const DISPLAY_ONLY_NOTE = l3("展示底色，不做分析；500 m 重取樣", "Display-only base colour, not for analysis; resampled to 500 m", "表示専用の下地色。分析には使わない。500 m に再サンプリング");
 export const ID_RASTER_SPECS: readonly IdRasterSpec[] = [
   {
     key: "idTerrainHillshade", file: "id_terrain_hillshade.pmtiles", sourceId: "id-terrain-hillshade", layerId: "id-terrain-hillshade-raster", minzoom: 4, maxzoom: 9, opacity: 0.5,
     notes: [
-      l3("Copernicus DEM GLO-90（約 90 m）山體陰影；z9 以上沿用放大。展示底色（DISPLAY_ONLY）", "Copernicus DEM GLO-90 (about 90 m) hillshade; overzoomed above z9. Display only (DISPLAY_ONLY)", "Copernicus DEM GLO-90（約 90 m）陰影起伏。z9 以上は拡大表示。表示専用（DISPLAY_ONLY）"),
+      l3("Copernicus DEM GLO-90（約 90 m）山體陰影；放大後不再增加細節。展示底色", "Copernicus DEM GLO-90 (about 90 m) hillshade; no extra detail when zoomed in further. Display only", "Copernicus DEM GLO-90（約 90 m）陰影起伏。拡大しても細部は増えない。表示専用"),
       l3("DSM（含樹冠與建物）", "DSM (includes canopy and buildings)", "DSM（樹冠・建物を含む）"),
     ],
     sourceShort: TERRAIN_SOURCE, sourceUrl: "https://spacedata.copernicus.eu/collections/copernicus-digital-elevation-model",
@@ -89,8 +89,8 @@ export const ID_RASTER_SPECS: readonly IdRasterSpec[] = [
       { color: "#caa062", label: "1,000" }, { color: "#a4764a", label: "1,500" }, { color: "#88685c", label: "2,500" }, { color: "#f5f5f5", label: "4,500 m" },
     ],
     notes: [
-      l3("色別標高（m，0–4,500）；≤0 m 與海面透明。展示底色（DISPLAY_ONLY）", "Elevation tint (m, 0–4,500); ≤0 m and sea transparent. Display only (DISPLAY_ONLY)", "段彩標高（m、0–4,500）。0 m 以下・海面は透明。表示専用（DISPLAY_ONLY）"),
-      l3("DSM（含樹冠與建物），GLO-90 最大 z9", "DSM (includes canopy and buildings); GLO-90, max z9", "DSM（樹冠・建物を含む）。GLO-90、最大 z9"),
+      l3("色別標高（m，0–4,500）；≤0 m 與海面透明。展示底色", "Elevation tint (m, 0–4,500); ≤0 m and sea transparent. Display only", "段彩標高（m、0–4,500）。0 m 以下・海面は透明。表示専用"),
+      l3("DSM（含樹冠與建物），GLO-90，放大後不再增加細節", "DSM (includes canopy and buildings); GLO-90; no extra detail when zoomed in further", "DSM（樹冠・建物を含む）。GLO-90。拡大しても細部は増えない"),
     ],
     sourceShort: TERRAIN_SOURCE, sourceUrl: "https://spacedata.copernicus.eu/collections/copernicus-digital-elevation-model",
     license: l3("Copernicus DEM（ESA／EU 免費開放，須署名）", "Copernicus DEM (free and open, attribution required)", "Copernicus DEM（ESA／EU 無償公開、出典明記が必要）"), fetchedAt: ID_FETCHED_AT,
@@ -109,7 +109,7 @@ export const ID_RASTER_SPECS: readonly IdRasterSpec[] = [
     key: "idInariskFlood", file: "id_inarisk_flood.pmtiles", sourceId: "id-inarisk-flood", layerId: "id-inarisk-flood-raster", minzoom: 3, maxzoom: 9, opacity: 0.65,
     steps: [{ color: "#22c55e", label: "<0.33" }, { color: "#f59e0b", label: "0.33–0.67" }, { color: "#ef4444", label: "≥0.67" }],
     notes: [
-      l3("淹水危害指數三等分（低／中／高，展示用；值域從 0.33 起），非 BNPB 官方 Kelas_Banjir", "Flood hazard index in thirds (low / medium / high, for display; values start at 0.33), not BNPB's official Kelas_Banjir", "洪水危険度指数を 3 等分（低／中／高、表示用。値域は 0.33 から）。BNPB 公式 Kelas_Banjir ではない"),
+      l3("淹水危害指數三等分（低／中／高，展示用；值域從 0.33 起），非 BNPB 官方淹水等級", "Flood hazard index in thirds (low / medium / high, for display; values start at 0.33), not BNPB's official flood classes", "洪水危険度指数を 3 等分（低／中／高、表示用。値域は 0.33 から）。BNPB 公式の洪水区分ではない"),
       DISPLAY_ONLY_NOTE,
     ],
     sourceShort: INARISK_SOURCE, sourceUrl: BNPB_URL, license: UNSTATED, fetchedAt: ID_FETCHED_AT, loading: "印尼淹水危害指數載入中",
@@ -205,7 +205,7 @@ const dibiGetter: PhCatGetter = {
   js: (p) => { const n = Number(p.total_basa ?? 0); return n >= 201 ? "d4" : n >= 51 ? "d3" : n >= 11 ? "d2" : n >= 1 ? "d1" : "d0"; },
 };
 const DIBI_CATS: readonly PhCat[] = [
-  ...DIBI_IDS.map((id, i) => cat(id, [id], DIBI_COLORS[i]!, `total_basa ${DIBI_LABELS[i]}`, `total_basa: ${DIBI_LABELS_EN[i]}`, `total_basa：${DIBI_LABELS_EN[i]}`, { parts: ["id-dibi-fill"] })),
+  ...DIBI_IDS.map((id, i) => cat(id, [id], DIBI_COLORS[i]!, `災害次數 ${DIBI_LABELS[i]}`, `Disaster count: ${DIBI_LABELS_EN[i]}`, `災害件数：${i === 0 ? "0（記録なしまたは未登録。0 件ではない）" : DIBI_LABELS_EN[i]}`, { parts: ["id-dibi-fill"] })),
   cat("seam", ["seam"], "#374151", "縣市界", "Regency / city boundary", "県市境", { parts: ["id-dibi-line"] }),
 ];
 
@@ -417,13 +417,13 @@ export const ID_WAVE_SPECS: readonly IdLayerSpec[] = [
       ...KAB_FIELDS,
     ],
     legendNotes: [
-      l3("潛力分區是全國 2 級粗分區（DISPLAY_ONLY），不是已建設施；發電場點為 OSM 補缺（非官方）", "Potential zones are a coarse 2-class national layer (DISPLAY_ONLY), not built capacity; farm points are OSM gap-fill (unofficial)", "ポテンシャル区分は全国 2 区分の粗い表示専用（DISPLAY_ONLY）で整備済み設備ではない。発電所の点は OSM 補完（非公式）"),
+      l3("潛力分區是全國 2 級粗分區，不是已建設施；發電場點為 OSM 補缺（非官方）", "Potential zones are a coarse 2-class national layer, not built capacity; farm points are OSM gap-fill (unofficial)", "ポテンシャル区分は全国 2 区分の粗い表示専用で整備済み設備ではない。発電所の点は OSM 補完（非公式）"),
       l3("不含屋頂、單片板設施", "Rooftop and single-panel generators not included", "屋根置き・単体パネルは含まない"),
     ],
     popupNotes: [{ text: l3("潛力分區，非已建設施", "Potential zone, not built capacity", "ポテンシャル区分で、整備済み設備ではない"), when: (p) => str(p.kind) === "solar_potential" }, NEAREST],
     sourceOrg: l3("BMKG 太陽能潛力圖 2020（授權未明示，須署名）；發電場 © OpenStreetMap contributors（ODbL），via Overture", "BMKG solar potential map 2020 (license not stated; attribution required); farms © OpenStreetMap contributors (ODbL), via Overture", "BMKG 太陽光ポテンシャル図 2020（ライセンス未明示、出典明記が必要）。発電所 © OpenStreetMap contributors（ODbL）、Overture 経由"),
     sourceUrl: "https://data.bmkg.go.id/", license: l3("BMKG 授權未明示；OSM ODbL 1.0（逐筆）", "BMKG license not stated; OSM ODbL 1.0 (per record)", "BMKG ライセンス未明示。OSM ODbL 1.0（レコード別）"), fetchedAt: ID_FETCHED_AT,
-    sourceNotes: [l3("太陽能潛力分區為 DISPLAY_ONLY（2 級粗分區、簡化 0.001°），不適合面積或距離分析；發電場可分析", "The solar potential zones are DISPLAY_ONLY (2 coarse classes, simplified 0.001°), unsuitable for area or distance analysis; farm points are analysable", "太陽光ポテンシャル区分は表示専用（DISPLAY_ONLY、2 区分・0.001° 簡略化）で面積・距離分析には不向き。発電所の点は分析可")],
+    sourceNotes: [l3("太陽能潛力分區僅供展示（2 級粗分區、簡化 0.001°），不適合面積或距離分析；發電場可分析", "The solar potential zones are for display only (2 coarse classes, simplified 0.001°), unsuitable for area or distance analysis; farm points are analysable", "太陽光ポテンシャル区分は表示専用（2 区分・0.001° 簡略化）で面積・距離分析には不向き。発電所の点は分析可")],
     loading: l3("印尼再生能源載入中", "Loading Indonesia renewables", "インドネシアの再生可能エネルギーを読み込み中"),
   },
   {
@@ -458,7 +458,7 @@ export const ID_WAVE_SPECS: readonly IdLayerSpec[] = [
       ...KAB_FIELDS,
     ],
     legendNotes: [
-      l3("放大至 z6 才顯示；BIG Gasetir 2023 已公布批次 12,554 筆，非全國全部地名", "Shown from z6; 12,554 names from the published BIG Gasetir 2023 batches, not every name in Indonesia", "z6 以上で表示。BIG Gasetir 2023 公表分 12,554 件で、全国の全地名ではない"),
+      l3("放大後顯示；BIG Gasetir 2023 已公布批次 12,554 筆，非全國全部地名", "Shown when zoomed in; 12,554 names from the published BIG Gasetir 2023 batches, not every name in Indonesia", "拡大すると表示。BIG Gasetir 2023 公表分 12,554 件で、全国の全地名ではない"),
       l3("含學校、村辦公室等設施型地名，不是純自然地名", "Includes facility-type names such as schools and village offices, not only natural names", "学校・村役場などの施設名を含み、自然地名だけではない"),
     ],
     popupNotes: [NEAREST], sourceOrg: l3("Badan Informasi Geospasial（BIG）Gasetir RI 2023，存取 2026-11-23", "Badan Informasi Geospasial (BIG), Gasetir RI 2023, accessed 2026-11-23", "Badan Informasi Geospasial（BIG）Gasetir RI 2023、2026-11-23 取得"),
@@ -535,11 +535,11 @@ export const ID_WAVE_SPECS: readonly IdLayerSpec[] = [
       { prop: "province_name", label: l3("省", "Province", "州") },
     ],
     legendNotes: [
-      l3("DIBI 水文氣象災害 2015–2024（DISPLAY_ONLY）：顏色依 total_basa（來源未說明欄位意義）；約 80% 縣市為 0，無法區分無紀錄與未登錄；不做排名或風險比較", "DIBI hydrometeorological disasters 2015–2024 (DISPLAY_ONLY): colour follows total_basa (the source does not explain the field); ~80% of regencies are 0 and cannot be told apart from unregistered; no ranking or risk comparison", "DIBI 水文気象災害 2015–2024（表示専用 DISPLAY_ONLY）：色は total_basa（出典は欄の意味を説明していない）。約 80% の県市が 0 で、記録なしと未登録を区別できない。順位付け・リスク比較はしない"),
+      l3("DIBI 水文氣象災害 2015–2024：顏色依來源的災害次數欄（來源未說明欄位意義）；約 80% 縣市為 0，無法區分無紀錄與未登錄；不做排名或風險比較", "DIBI hydrometeorological disasters 2015–2024: colour follows the source's disaster-count field (the source does not explain it); ~80% of regencies are 0 and cannot be told apart from unregistered; no ranking or risk comparison", "DIBI 水文気象災害 2015–2024（表示専用）：色は出典の災害件数欄（出典は欄の意味を説明していない）。約 80% の県市が 0 で、記録なしと未登録を区別できない。順位付け・リスク比較はしない"),
     ],
     popupNotes: [{ text: l3("來源未說明欄位意義（三個欄位為來源原始欄名，數值是紀錄次數）", "The source does not explain what these fields mean (original field names; values are recorded counts)", "出典は欄の意味を説明していない（出典の元の欄名で、値は記録件数）"), when: () => true }], sourceOrg: l3("BNPB DIBI 水文氣象 2015–2024，存取 2026-11-23", "BNPB DIBI hydrometeorological 2015–2024, accessed 2026-11-23", "BNPB DIBI 水文気象 2015–2024、2026-11-23 取得"),
     sourceUrl: "https://dibi.bnpb.go.id/", license: UNSTATED, fetchedAt: ID_FETCHED_AT,
-    sourceNotes: [l3("DISPLAY_ONLY：0 值佔 80%、欄位語意未說明，不做排名、風險比較", "DISPLAY_ONLY: 80% zeros and undocumented field meaning; no ranking or risk comparison", "表示専用（DISPLAY_ONLY）：0 が 80% で欄の意味も不明。順位付け・リスク比較はしない")],
+    sourceNotes: [l3("僅供展示：0 值佔 80%、欄位語意未說明，不做排名、風險比較", "Display only: 80% zeros and undocumented field meaning; no ranking or risk comparison", "表示専用：0 が 80% で欄の意味も不明。順位付け・リスク比較はしない")],
     loading: l3("印尼水文氣象災害載入中", "Loading Indonesia hydrometeorological disasters", "インドネシアの水文気象災害を読み込み中"),
   },
   {
@@ -548,7 +548,7 @@ export const ID_WAVE_SPECS: readonly IdLayerSpec[] = [
     cats: BRIDGE_CATS, heat: { intensity: 1.2 },
     title: { props: ["name"], fallback: l3("橋梁", "Bridge", "橋") },
     fields: [{ prop: "road_class", label: l3("道路等級", "Road class", "道路等級"), map: ROAD_CLASS_MAP }, ...KAB_FIELDS],
-    legendNotes: [l3("放大至 z7 才顯示；BNPB 轉存基本地形圖，只有位置與道路等級，結構屬性未填", "Shown from z7; BNPB-hosted base topographic map with location and road class only, no structural attributes", "z7 以上で表示。BNPB 転載の基本地形図で位置と道路等級のみ、構造属性なし")],
+    legendNotes: [l3("放大後顯示；BNPB 轉存基本地形圖，只有位置與道路等級，結構屬性未填", "Shown when zoomed in; BNPB-hosted base topographic map with location and road class only, no structural attributes", "拡大すると表示。BNPB 転載の基本地形図で位置と道路等級のみ、構造属性なし")],
     popupNotes: [NEAREST], sourceOrg: l3("BNPB Basemap／Jembatan，存取 2026-11-23", "BNPB Basemap / Jembatan, accessed 2026-11-23", "BNPB Basemap／Jembatan、2026-11-23 取得"),
     sourceUrl: BNPB_URL, license: UNSTATED, fetchedAt: ID_FETCHED_AT,
     loading: l3("印尼橋梁載入中", "Loading Indonesia bridges", "インドネシアの橋を読み込み中"),
@@ -581,7 +581,7 @@ export const ID_WAVE_SPECS: readonly IdLayerSpec[] = [
       { prop: "area_ha", label: l3("面積", "Area", "面積"), kind: "num", unit: l3("公頃", "ha", "ha"), digits: 0 },
       ...KAB_FIELDS,
     ],
-    legendNotes: [l3("42,210 個細流域；z8 以下只畫外框，z8 起填色；伺服端簡化約 30 m，面積以面積欄為準", "42,210 sub-watersheds; outlines only below z8, filled from z8; simplified ~30 m, use the area field for areas", "42,210 の細流域。z8 未満は外枠のみ、z8 以上で塗りつぶし。約 30 m に簡略化、面積は面積欄を使う")],
+    legendNotes: [l3("42,210 個細流域；拉遠時只畫外框，放大後填色；伺服端簡化約 30 m，面積以面積欄為準", "42,210 sub-watersheds; outlines only when zoomed out, filled when zoomed in; simplified ~30 m, use the area field for areas", "42,210 の細流域。縮小時は外枠のみ、拡大すると塗りつぶし。約 30 m に簡略化、面積は面積欄を使う")],
     popupNotes: [], sourceOrg: l3("BNPB（原資料 KLHK Klasifikasi DAS），存取 2026-11-23", "BNPB (original data KLHK Klasifikasi DAS), accessed 2026-11-23", "BNPB（原データ KLHK Klasifikasi DAS）、2026-11-23 取得"),
     sourceUrl: BNPB_URL, license: UNSTATED, fetchedAt: ID_FETCHED_AT,
     loading: l3("印尼流域載入中", "Loading Indonesia watersheds", "インドネシアの流域を読み込み中"),
@@ -611,7 +611,7 @@ export const ID_WAVE_SPECS: readonly IdLayerSpec[] = [
     cats: SPOT_CATS,
     title: { props: ["name", "name_en", "name_id"], fallback: l3("景點", "Attraction", "名所"), fallbackBy: { prop: "kind", map: SPOT_KIND_MAP } },
     fields: [{ prop: "kind", label: l3("類別", "Type", "種別"), map: SPOT_KIND_MAP }, ...KAB_FIELDS],
-    legendNotes: [l3("放大至 z6 才顯示；OSM（非官方），attraction 為泛稱、含人文景點", "Shown from z6; OSM (unofficial), 'attraction' is generic and includes cultural sites", "z6 以上で表示。OSM（非公式）。attraction は総称で人文系名所を含む")],
+    legendNotes: [l3("放大後顯示；OSM（非官方），attraction 為泛稱、含人文景點", "Shown when zoomed in; OSM (unofficial), 'attraction' is generic and includes cultural sites", "拡大すると表示。OSM（非公式）。attraction は総称で人文系名所を含む")],
     popupNotes: [NEAREST], sourceOrg: OSM_HOT, sourceUrl: OSM_URL, license: ODBL, fetchedAt: ID_FETCHED_AT,
     loading: l3("印尼景點載入中", "Loading Indonesia attractions", "インドネシアの名所を読み込み中"),
   },
@@ -632,7 +632,7 @@ export const ID_WAVE_SPECS: readonly IdLayerSpec[] = [
     ],
     // 每筆都是舊版資料（stale 全為 true）→ 只寫在圖例與說明・來源，popup 不重複
     popupNotes: [NEAREST],
-    legendNotes: [l3("舊版資料（年份未標，之後未更新）：只有保護、保育類，無生產林；z7 以下只畫外框", "Legacy data (year not stated, not updated): protection and conservation classes only, no production forest; outlines only below z7", "旧版データ（年不明・更新なし）：保護・保全区分のみで生産林なし。z7 未満は外枠のみ")],
+    legendNotes: [l3("舊版資料（年份未標，之後未更新）：只有保護、保育類，無生產林；拉遠時只畫外框", "Legacy data (year not stated, not updated): protection and conservation classes only, no production forest; outlines only when zoomed out", "旧版データ（年不明・更新なし）：保護・保全区分のみで生産林なし。縮小時は外枠のみ")],
     sourceOrg: l3("BNPB（原資料 WRI／Global Forest Watch 舊版），存取 2026-11-23", "BNPB (original data WRI / Global Forest Watch, legacy), accessed 2026-11-23", "BNPB（原データ WRI／Global Forest Watch 旧版）、2026-11-23 取得"),
     sourceUrl: "https://data.globalforestwatch.org/", license: UNSTATED, fetchedAt: ID_FETCHED_AT,
     sourceNotes: [l3("舊版資料（年份未標，之後未更新）；服務描述稱限 Kalimantan，實測涵蓋 38/38 省，以實測為準", "Legacy data (year not stated, not updated); the service description says Kalimantan only but 38/38 provinces were measured", "旧版データ（年不明・更新なし）。サービス説明は Kalimantan 限定だが実測では 38/38 州")],
@@ -644,7 +644,7 @@ export const ID_WAVE_SPECS: readonly IdLayerSpec[] = [
     cats: CAMP_CATS,
     title: { props: ["name", "name_en", "name_id"], fallback: l3("營地", "Camp", "キャンプ場"), fallbackBy: { prop: "kind", map: CAMP_KIND_MAP } },
     fields: [{ prop: "kind", label: l3("類別", "Type", "種別"), map: CAMP_KIND_MAP }, ...KAB_FIELDS],
-    legendNotes: [l3("放大至 z6 才顯示；OSM（非官方）；營地 586、山屋 118（印尼山屋極稀）", "Shown from z6; OSM (unofficial); 586 campsites, 118 huts (huts are rare in Indonesia)", "z6 以上で表示。OSM（非公式）。キャンプ場 586・山小屋 118（インドネシアでは稀）")],
+    legendNotes: [l3("放大後顯示；OSM（非官方）；營地 586、山屋 118（印尼山屋極稀）", "Shown when zoomed in; OSM (unofficial); 586 campsites, 118 huts (huts are rare in Indonesia)", "拡大すると表示。OSM（非公式）。キャンプ場 586・山小屋 118（インドネシアでは稀）")],
     popupNotes: [NEAREST], sourceOrg: OSM_HOT, sourceUrl: OSM_URL, license: ODBL, fetchedAt: ID_FETCHED_AT,
     loading: l3("印尼營地載入中", "Loading Indonesia camps", "インドネシアのキャンプ場を読み込み中"),
   },

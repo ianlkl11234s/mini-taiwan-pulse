@@ -78,7 +78,7 @@ export function CaRailwaysLegend() {
   return <div>
     <LegendTitle zh={title} />
     {CA_RAIL_TRACK_CLASSES.map((c) => <LegendRow key={c.id} swatch={<SwatchLine color={c.color} width={LINE_WIDTH[c.width][1]} opacity={c.opacity} />}>{pick(c.label)}</LegendRow>)}
-    {SUB(pick({ zh: "車站（z8 起）", en: "Stations (zoom 8+)", ja: "駅（ズーム 8 以上）" }))}
+    {SUB(pick({ zh: "車站（放大後顯示）", en: "Stations (shown when zoomed in)", ja: "駅（拡大時に表示）" }))}
     <Cats cats={CA_RAIL_STATION_TYPES} pick={pick} />
     <Notes notes={CA_RAIL_NOTES} pick={pick} />
   </div>;
@@ -109,7 +109,7 @@ export function CaPowerGridLegend() {
     <LegendTitle zh={`${title}（CanVec 2019）`} />
     <LegendRow swatch={<SwatchLine color={CA_POWER_LINE_COLOR} width={2} />}>{pick({ zh: "電力線（不分電壓）", en: "Power line (voltage not given)", ja: "送電線（電圧区分なし）" })}</LegendRow>
     <LegendRow swatch={<SwatchLine color={CA_POWER_LINE_COLOR} width={2} dash={LINE_DASH.general} />}>{pick({ zh: "電力線（水下）", en: "Power line (underwater)", ja: "送電線（水中）" })}</LegendRow>
-    <LegendRow swatch={<SwatchDot color={CA_SUBSTATION_COLOR} />}>{pick({ zh: "變電站（z7 起）", en: "Substation (zoom 7+)", ja: "変電所（ズーム 7 以上）" })}</LegendRow>
+    <LegendRow swatch={<SwatchDot color={CA_SUBSTATION_COLOR} />}>{pick({ zh: "變電站（放大後顯示）", en: "Substation (shown when zoomed in)", ja: "変電所（拡大時に表示）" })}</LegendRow>
     <Notes notes={CA_GRID_NOTES} pick={pick} />
   </div>;
 }

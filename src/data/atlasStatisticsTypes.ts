@@ -72,6 +72,10 @@ export interface AtlasRecipe {
   /** 選填：Statistics 分頁要併入既有小群組時的群組標題（缺省用 subgroup）；Layers 完整目錄不看此欄。 */
   tab_group?: string;
   visual_theme: string;
+  /** 來源值是 0–1 比率、圖例與 popup 用 %：載入時 ×100（unit 寫 %、breaks 也用 %）。 */
+  value_transform?: "times_100";
+  /** 發布包原單位（例：比率（0–1））；有 value_transform 時，載入器用它對照發布契約，顯示單位仍用 unit。 */
+  source_unit?: string;
   dataset_id: string;
   indicator_id: string;
   level: StatisticsLevel;
@@ -90,6 +94,10 @@ export interface AtlasRecipe {
     /** 取代通用「淺 → 深」說明（社會脆弱度方向）。 */
     scale_note: string | null;
     zero_note: string | null;
+    /** 取代最高一級的圖例標籤（例：性別差最淺一級「−2 以上」要寫明含 0 與正值）。 */
+    last_class_label?: string | null;
+    /** 取代最低一級的圖例標籤（例：電動車專用電價「低於 1」＝來源列 0，要寫成「0（沒有這類用電）」）。 */
+    first_class_label?: string | null;
     /** 金額門檻換算、自然值等附註。 */
     display_note: string | null;
     /** 非預設維度組合各自的固定門檻／方向；鍵為 dimensions 依 `dimensions[]` 順序以 `|` 串接。 */

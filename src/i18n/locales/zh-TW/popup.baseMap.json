@@ -8,7 +8,7 @@
   "popup.baseMap.sheet": "圖幅",
   "popup.baseMap.releasePeriod": "期別",
   "popup.baseMap.contour25kSource": "經建版 1:25000 地形圖（精度 10m）",
-  "popup.baseMap.contourDtmSource": "DTM 20m 等高線（gdal_contour，全臺）",
+  "popup.baseMap.contourDtmSource": "DTM 20m 等高線（全臺）",
   "popup.baseMap.slopeClass": "坡度級別",
   "popup.baseMap.slopeSource": "建築技術規則六級坡分級（DTM 20m 計算）",
   "popup.baseMap.aspect": "坡向",

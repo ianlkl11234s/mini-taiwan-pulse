@@ -28,10 +28,10 @@ function publishedReleases(key: string): StatisticsRelease[] {
 }
 
 describe("atlas 批次統計契約", () => {
-  it("420 個 recipe（atlas 66＋治安 36＋臺北市局處 11＋死因 6＋街頭藝人 2＋國有資產 23＋金融據點 11＋金融延伸 10＋英國 22＋南韓 53＋加拿大 24＋愛爾蘭 29＋選舉 66＋開放資料完整度 5＋台灣延伸 B2 9＋台灣延伸 B1 4＋台灣延伸 B4 23＋台灣延伸 B5 4＋村里鄉鎮公司與實價 10＋領土格缺口補資料 6）、21,339 個 exact selector，key 不重複且都有 manifest 與資料來源卡", () => {
-    expect(ATLAS_ENABLED_STATISTICS_KEYS).toHaveLength(420);
-    expect(new Set(ATLAS_ENABLED_STATISTICS_KEYS).size).toBe(420);
-    expect(ATLAS_ENABLED_STATISTICS_RECIPES.reduce((sum, recipe) => sum + atlasRecipeReleaseOptions(recipe).length, 0)).toBe(21339);
+  it("508 個 recipe（atlas 66＋治安 36＋臺北市局處 11＋死因 6＋街頭藝人 2＋國有資產 23＋金融據點 11＋金融延伸 10＋英國 22＋南韓 53＋加拿大 24＋愛爾蘭 29＋選舉 66＋開放資料完整度 5＋台灣延伸 B2 9＋台灣延伸 B1 4＋台灣延伸 B4 23＋台灣延伸 B5 4＋村里鄉鎮公司與實價 10＋領土格缺口補資料 6＋用電 14＋教育程度 8＋交通違規舉發 30＋學校與升學 3＋終身學習 6＋其他能源 27）、23,829 個 exact selector，key 不重複且都有 manifest 與資料來源卡", () => {
+    expect(ATLAS_ENABLED_STATISTICS_KEYS).toHaveLength(508);
+    expect(new Set(ATLAS_ENABLED_STATISTICS_KEYS).size).toBe(508);
+    expect(ATLAS_ENABLED_STATISTICS_RECIPES.reduce((sum, recipe) => sum + atlasRecipeReleaseOptions(recipe).length, 0)).toBe(23829);
     for (const key of ATLAS_ENABLED_STATISTICS_KEYS) {
       expect(LAYER_MANIFEST[key].legend, key).toBe(key);
       expect(getStatisticsDataSourceDefinition(key)?.datasetIds, key).toEqual([getAtlasRecipe(key)!.dataset_id]);
@@ -108,7 +108,8 @@ describe("atlas 批次統計契約", () => {
       const scales = [recipe.legend.breaks, ...Object.values(recipe.legend.by_dimension ?? {}).map((scale) => scale.breaks)];
       for (const breaks of scales) {
         expect(breaks, recipe.layer_key).not.toEqual([0]);
-        expect(breaks.length, recipe.layer_key).toBeGreaterThanOrEqual(recipe.legend.method === "binary" ? 1 : 2);
+        // 兩級（只有 1 個門檻）限來源只有少數縣市有值的稀疏選項：陸域風力同意備案（最新期 5 縣市有值；不留空級）
+        expect(breaks.length, recipe.layer_key).toBeGreaterThanOrEqual(recipe.legend.method === "binary" || recipe.layer_key === "statsWindApprovedKw" ? 1 : 2);
         expect([...breaks].sort((a, b) => a - b), recipe.layer_key).toEqual(breaks);
         expect(new Set(breaks).size, recipe.layer_key).toBe(breaks.length);
       }
