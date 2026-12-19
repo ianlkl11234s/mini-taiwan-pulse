@@ -1580,5 +1580,16 @@
   "layer.statsTrafficCatSeatbeltPhoneCountCounty": "Seat belt, phone use and similar: citations, count",
   "layer.statsTrafficCatSeatbeltPhoneShareCounty": "Seat belt, phone use and similar: citations, share",
   "layer.statsTrafficCatOtherCountCounty": "Other: citations, count",
-  "layer.statsTrafficCatOtherShareCounty": "Other: citations, share"
+  "layer.statsTrafficCatOtherShareCounty": "Other: citations, share",
+  "layer.statsEducationTownshipElementaryStudents": "Elementary school pupils (township)",
+  "layer.statsEducationCountySeniorProgression": "Senior-secondary graduates: progression rate",
+  "layer.statsEducationCountySeniorNeither": "Senior-secondary graduates: neither studying nor working",
+  "layer.statsCommunityCollegeEnrolAnnualTotalCounty": "Community college enrolments, full year",
+  "layer.statsCommunityCollegeEnrolAnnualPer1000County": "Community college enrolments per 1,000 adults, full year",
+  "layer.statsCommunityCollegeEnrolSpringTotalCounty": "Community college enrolments, spring term",
+  "layer.statsCommunityCollegeEnrolSpringPer1000County": "Community college enrolments per 1,000 adults, spring term",
+  "layer.statsCramSchoolCountTownship": "Cram schools",
+  "layer.statsCramSchoolPer1000Township": "Cram schools per 1,000 people aged 5–17",
+  "layer.eduSchoolEnrollment": "School Enrolment",
+  "layer.learningSites": "Lifelong Learning Sites"
 }

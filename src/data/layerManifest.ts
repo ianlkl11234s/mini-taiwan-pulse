@@ -11,6 +11,8 @@ import { CORAL_REEF_COLOR } from "./coralReefTypes";
 import { ELECTION_LAYER_COLOR } from "./electionEventsTypes";
 import { JP_TRAFFIC_ACCIDENT_SEVERITY_OPTIONS } from "./jpTrafficAccidentsTypes";
 import { TECH_ENFORCEMENT_EQUIP_OPTIONS, TECH_ENFORCEMENT_URL } from "./techEnforcementTypes";
+import { SCHOOL_ENROLLMENT_UNLOCATED, SCHOOL_ENROLLMENT_URL, SCHOOL_LEVEL_OPTIONS } from "./schoolEnrollmentTypes";
+import { LEARNING_KIND_OPTIONS, LEARNING_SITES_URL } from "./learningSitesTypes";
 import { HOTSPOT_COLOR, HOTSPOT_URLS, TAOYUAN_REPORT_CLASSES, TAOYUAN_REPORT_URL } from "./trafficEnforcementTypes";
 import { DISASTER_RESOURCE_HOLDER_OPTIONS, FIRING_AGENCY_OPTIONS, NUCLEAR_EPZ_KIND_OPTIONS, TAICHUNG_A3_VEHICLE_OPTIONS, TRAFFIC_ACCIDENT_CLASS_OPTIONS, TSUNAMI_SIREN_COLOR } from "./safetyG36Types";
 import { WASTE_FACILITY_COLORS } from "./wasteFacilityColors";
@@ -4219,6 +4221,53 @@ const STATIC_LAYER_MANIFEST = {
     params: { count: 2, kinds: ["slider", "slider"] },
     description: "國小 2,656 校（含附設國小 42；從各級學校資料依學制篩出）",
     topics: ["教育", "學校", "國小"],
+  },
+
+  // 2026-12-19：學校學生數（國小／國中／高中職 4,152 點）。與「學校總覽」系列（4,315 點，含大學與特教、沒有學生數）並存、不取代：
+  // 本層每點帶 103–114 學年學生數、十年增減、全校 50 人以下、偏遠分級與原住民學生占比級距。缺值（來源沒有該學年）不當 0；6 個單位尚未定位，不放在假座標。
+  eduSchoolEnrollment: {
+    key: "eduSchoolEnrollment",
+    country: "TW", section: { theme: "教育 Education", group: "學校 Schools" },
+    ...layerName({ zh: "學校學生數", alt: "School Enrolment" }),
+    expandable: true,
+    color: SCHOOL_LEVEL_OPTIONS[0].color.dark,
+    icon: School,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "school_statistics", confidence: "HIGH" }],
+      processing: "analytics tw-stats-schools（教育部統計處校別資料 103–114 學年＋偏遠地區學校名錄＋原住民學生名冊級距；座標接 113 學年 EduGis 名錄）→ 一單位（學制×校碼）一點 GeoJSON",
+      note: `4,152 點／4,158 單位，${SCHOOL_ENROLLMENT_UNLOCATED} 個單位尚未定位（不在圖上）；一個學制×校碼一點，同校高中附設國中、國小各是一個單位；缺鍵＝來源沒有該學年的學校，不是 0 人；原住民學生只給級距，不輸出人數；名錄座標授權未確認`,
+    },
+    dataClass: "A",
+    source: { kind: "geojson", sourceId: "edu-school-enrollment", url: SCHOOL_ENROLLMENT_URL },
+    legend: "eduSchoolEnrollment",
+    popup: "eduSchoolEnrollment",
+    params: { count: 6, kinds: ["select", "select", "multiSelect", "select", "slider", "slider"] },
+    description: "國小、國中、高中職各校學生數（103–114 學年）：可切十年增減（2015→2025 學年）與原住民學生占比級距，可篩學制、全校 50 人以下、偏遠地區；與「學校總覽」並存，缺值不當 0",
+    topics: ["教育", "學校", "少子化", "偏遠"],
+  },
+
+  // 2026-12-19：終身學習據點（樂齡學習中心、新住民學習中心、社區大學上課地點）合併成一層，用類型多選篩選。已定位 1,066／1,147；未定位的不在圖上。
+  learningSites: {
+    key: "learningSites",
+    country: "TW", section: { theme: "教育 Education", group: "終身學習 Lifelong Learning" },
+    ...layerName({ zh: "終身學習據點", alt: "Lifelong Learning Sites" }),
+    expandable: true,
+    color: LEARNING_KIND_OPTIONS[0].color.dark,
+    icon: BookOpen,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "tw_lifelong_learning", confidence: "MED" }],
+      processing: "analytics tw-lifelong-learning（教育部終身教育司樂齡 368、新住民 39、社大 115 春季班上課地址 740 處）→ 既有地址池、離線門牌與內插、Google 補查定位 → 合併 GeoJSON",
+      note: "樂齡與新住民是中心本部，不含村里據點；社大點位＝115 春季班上課地址，同址多校合併成一點，來源沒有課程明細；已定位 1,066／1,147，其餘 81 處不在圖上；門牌內插與場館位置為近似位置",
+    },
+    dataClass: "A",
+    source: { kind: "geojson", sourceId: "learning-sites", url: LEARNING_SITES_URL },
+    legend: "learningSites",
+    popup: "learningSites",
+    params: { count: 3, kinds: ["multiSelect", "slider", "slider"] },
+    description: "樂齡學習中心、新住民學習中心與社區大學上課地點（已定位 1,066 處），可依類型篩選；樂齡與新住民為中心本部，不含村里據點",
+    topics: ["教育", "終身學習", "社區大學", "POI"],
   },
 
   eduSchoolJunior: {

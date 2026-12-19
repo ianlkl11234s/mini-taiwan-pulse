@@ -58,6 +58,8 @@ export const SERIES_DIMENSION_KEYS: ReadonlySet<string> = new Set([
   '主題', 'surname', 'origin', 'tribe',
   'land_use_class', 'insurance_category', 'age_group', 'generation',
   'sector',
+  // 學校設立別（全部／國立／縣市立／私立）：同一指標的不同口徑，不是時間
+  'ownership',
 ]);
 
 export interface SmallMultipleCandidate {

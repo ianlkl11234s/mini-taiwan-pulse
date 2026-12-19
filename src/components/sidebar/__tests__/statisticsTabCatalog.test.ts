@@ -28,7 +28,7 @@ const IE_KEYS: ReadonlySet<string> = new Set(IE_ENABLED_STATISTICS_KEYS);
 const ELECTION_KEYS: ReadonlySet<string> = new Set(ELECTION_ENABLED_STATISTICS_KEYS);
 
 const EXPECTED_THEME_STRUCTURE = [
-  { title: "人口與教育 Population & Education", groups: ["戶籍人口", "年齡結構", "人口動態", "遷徙", "原住民", "外來人口", "教育與少子化", "原住民保留地", "新住民子女就學", "姓氏（戶籍）", "109 年普查常住人口", "原住民族別", "教育程度（戶籍）"] },
+  { title: "人口與教育 Population & Education", groups: ["戶籍人口", "年齡結構", "人口動態", "遷徙", "原住民", "外來人口", "教育與少子化", "原住民保留地", "新住民子女就學", "姓氏（戶籍）", "109 年普查常住人口", "原住民族別", "教育程度（戶籍）", "學校與升學（學年）", "終身學習與補習班"] },
   { title: "醫療與長照 Health & Care", groups: ["醫療與長照", "傳染病", "癌症", "癌症篩檢", "出生健康", "疫苗", "醫療利用", "死因統計", "健保參加", "身心障礙（健保第五、六類）"] },
   { title: "成癮與減害 Addiction & Harm Reduction", groups: ["疾病（HIV）", "執法（毒品、酒駕、地檢署）", "行為調查（吸菸、檳榔）", "服務據點"] },
   { title: "犯罪與治安 Crime & Safety", groups: ["刑案發生", "詐欺", "交通違規舉發（縣市）"] },

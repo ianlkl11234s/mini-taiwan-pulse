@@ -727,6 +727,8 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   { layers: ["speed-camera-circle"], type: "speedCamera" },
   { layers: ["speed-zone-segment-line", "speed-zone-segment-circle"], type: "speedZoneSegment" },
   { layers: ["tech-enforcement-circle", "tech-enforcement-glow"], type: "techEnforcement" },
+  { layers: ["edu-school-enrollment-circle"], type: "eduSchoolEnrollment" },
+  { layers: ["learning-sites-circle"], type: "learningSites" },
   { layers: ["tw-taoyuan-report-grid-fill", "tw-taoyuan-report-grid-outline"], type: "twTaoyuanReportGrid" },
   { layers: ["tw-accident-hotspots-circle"], type: "twAccidentHotspots" },
   { layers: ["tw-accident-hotspots-2026-circle"], type: "twAccidentHotspots" },

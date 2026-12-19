@@ -27,7 +27,8 @@ import { compareCircleReference, compareDotUnit, statisticsRightStoreKey } from 
 import { dataDotUnit, dotTotal } from '../../map/statisticsDots';
 import { CompareStatisticsLegend, type StatisticsLegendPart } from '../compare/CompareStatisticsLegend';
 import { useStatisticsRecipeDetails } from '../../hooks/useStatisticsRecipeDetails';
-import { STATISTICS_CATEGORY_CODE_UNIT, boundaryVersionLabel, humanizeStatisticsText, statisticsDimensionSummary, statisticsDisclosure, statisticsLocationBasis, statisticsPeriodLabel, statisticsAvailabilityLabel, statisticsLegendNote } from '../../data/statisticsLabels';
+import { STATISTICS_CATEGORY_CODE_UNIT, boundaryVersionLabel, humanizeStatisticsText, statisticsDimensionLabel, statisticsDimensionSummary, statisticsDimensionValueLabel, statisticsDisclosure, statisticsLocationBasis, statisticsPeriodLabel, statisticsAvailabilityLabel, statisticsLegendNote } from '../../data/statisticsLabels';
+import { TIME_DIMENSION_KEYS } from '../../data/statisticsSmallMultiples';
 import { unparseableStatisticsReleaseCount } from '../../data/statisticsSelection';
 import { localeStore, useLocale, type LocaleSnapshot } from '../../state/localeStore';
 import type { MessageKey } from '../../i18n/keys';
@@ -272,6 +273,10 @@ export function StatisticsLegendView({ layerKey, storeKey = layerKey, part }: { 
   const sized = circle || dots;
   // 比較模式的期別行用「期間＋細項」摘要（期別可能在 roc_year 細項裡，只看 release 會左右一樣）
   const period = state.release ? (demographics ? demographicsPeriodLabel(baseKey, state.release, i18n) : undefined) ?? statisticsPeriodLabel(state.release, i18n) : tr('statistics.legend.notLoaded');
+  // 非時間的細項（設立別、性別…）：選了哪一項要寫在圖例上，否則「私立」與「全部」的圖長得一樣、讀者看不出差別
+  const seriesDimensionText = Object.entries(state.selection?.dimensions ?? {})
+    .filter((entry): entry is [string, string] => typeof entry[1] === 'string' && entry[1] !== '' && !TIME_DIMENSION_KEYS.has(entry[0]) && entry[0] !== 'month' && entry[0] !== 'quarter')
+    .map(([key, value]) => `${statisticsDimensionLabel(key, i18n)}${tr('statisticsSelect.colon')}${statisticsDimensionValueLabel(key, value, recipe.dataset_id, i18n)}`).join(tr('statisticsSelect.listSep'));
   const title = <LegendTitle zh={statisticsTitle(baseKey, recipe.label, i18n, 'valueTransform' in recipe && Boolean(recipe.valueTransform))} style={{ marginBottom: 0 }} />;
   const scaleNote = binaryRows || sized ? null : atlasScale ?? tr(recipe.breaks.some(value => value < 0) ? 'statistics.legend.diverging' : 'statistics.legend.sequential');
   const loadState = <>{state.loading && <span>{tr('statistics.legend.loading')}</span>}{state.error && <span role="alert" title={i18n.active === 'zh-TW' ? undefined : state.error}>{i18n.active === 'zh-TW' ? state.error : tr('statistics.loadFailed')}</span>}</>;
@@ -346,6 +351,7 @@ export function StatisticsLegendView({ layerKey, storeKey = layerKey, part }: { 
   return <LegendFillOpacityCtx.Provider value={fillOpacity}><div style={{ fontSize: FONT_SIZE.sm, color: t.textDefault, display: 'grid', gap: 4 }}>
     {title}
     <span>{period} · {statisticsUnit(recipe.unit, i18n)}</span>
+    {seriesDimensionText && <span>{seriesDimensionText}</span>}
     {availability === 'STALE' && <span>{tr('statistics.legend.availability', { value: availabilityPlain(statisticsAvailabilityLabel(availability, i18n), true) })}</span>}
     {coverageShort && <span>{coverageShort}</span>}
     {loadState}

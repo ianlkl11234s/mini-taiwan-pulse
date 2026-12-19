@@ -125,6 +125,8 @@ export const STATISTICS_RECIPE_CATALOG_SPECS = [
   { family: "twGapfill", source: "src/data/twGapfillStatisticsRecipes.json", catalog: "src/data/twGapfillStatisticsRecipes.catalog.json", omitRecipeKeys: ["delivery"], keepReleaseOptions: true },
   { family: "twElec", source: "src/data/twElecStatisticsRecipes.json", catalog: "src/data/twElecStatisticsRecipes.catalog.json", omitRecipeKeys: ["delivery"], keepReleaseOptions: true },
   { family: "twTraffic", source: "src/data/twTrafficStatisticsRecipes.json", catalog: "src/data/twTrafficStatisticsRecipes.catalog.json", omitRecipeKeys: ["delivery"], keepReleaseOptions: true },
+  { family: "twSchools", source: "src/data/twSchoolsStatisticsRecipes.json", catalog: "src/data/twSchoolsStatisticsRecipes.catalog.json", omitRecipeKeys: ["delivery"], keepReleaseOptions: true },
+  { family: "twLifelong1", source: "src/data/twLifelongStatisticsRecipes.json", catalog: "src/data/twLifelongStatisticsRecipes.catalog.json", omitRecipeKeys: ["delivery"], keepReleaseOptions: true },
   { family: "twEdu", source: "src/data/twEduStatisticsRecipes.json", catalog: "src/data/twEduStatisticsRecipes.catalog.json", omitRecipeKeys: ["delivery"], keepReleaseOptions: true },
   { family: "twAdminRollup", source: "src/data/twAdminRollupStatisticsRecipes.json", catalog: "src/data/twAdminRollupStatisticsRecipes.catalog.json", omitRecipeKeys: ["delivery"], keepReleaseOptions: true },
   { family: "twExtB5", source: "src/data/twExtB5StatisticsRecipes.json", catalog: "src/data/twExtB5StatisticsRecipes.catalog.json", omitRecipeKeys: ["delivery"], keepReleaseOptions: true },

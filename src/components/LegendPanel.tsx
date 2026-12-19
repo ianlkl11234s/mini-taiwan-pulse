@@ -41,6 +41,7 @@ import { SeaWaterQualityStationsLegend, RiverRpiSegmentsLegend, Pm25ManualStatio
 import { HarmReductionHivSelftestLegend, HarmReductionHivTestingLegend, HarmReductionNeedleLegend, HarmReductionPreventionCentersLegend, HarmReductionTreatmentLegend, HarmReductionAlcoholLegend, HarmReductionPrepLegend, HarmReductionInternetAddictionLegend, HarmReductionAftercareLegend, HarmReductionSmokingCessationLegend, HarmReductionAntiDrugPharmaciesLegend, HarmReductionCondomOutletsLegend, HarmReductionTherapeuticCommunitiesLegend, HarmReductionDuiCrashesLegend } from "./legend/harmReductionLegends";
 import { DisasterResourceSitesLegend, FiringNoticeAreasLegend, NuclearEpzEvacuationLegend, TrafficAccidents2025Legend, TrafficAccidents2026Legend, TaichungA3Legend, TsunamiSirensLegend } from "./legend/g36SafetyLegends";
 import { TechEnforcementLegend } from "./legend/techEnforcementLegend";
+import { LearningSitesLegend, SchoolEnrollmentLegend } from "./legend/schoolEnrollmentLegends";
 import { TwAccidentHotspotsLegend, TwTaoyuanReportGridLegend } from "./legend/trafficEnforcementLegends";
 import { JpTrafficAccidents2025Legend } from "./legend/jpSafetyLegends";
 import { RailRoutesLegend, MetroStationsLegend } from "./legend/railRoutesLegend";
@@ -178,6 +179,8 @@ export const LEGEND_REGISTRY: LegendEntry[] = slottedList<LegendEntry>("legends"
   { id: "trafficAccidents2025", render: () => <TrafficAccidents2025Legend /> },
   { id: "trafficAccidents2026", render: () => <TrafficAccidents2026Legend /> },
   { id: "techEnforcement", render: () => <TechEnforcementLegend /> },
+  { id: "eduSchoolEnrollment", render: () => <SchoolEnrollmentLegend /> },
+  { id: "learningSites", render: () => <LearningSitesLegend /> },
   { id: "twTaoyuanReportGrid", render: () => <TwTaoyuanReportGridLegend /> },
   { id: "twAccidentHotspots", render: () => <TwAccidentHotspotsLegend /> },
   { id: "trafficAccidentsTaichungA3", render: () => <TaichungA3Legend /> },

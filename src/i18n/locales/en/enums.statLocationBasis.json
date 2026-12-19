@@ -113,5 +113,9 @@
   "enum.statLocationBasis.戶籍所在縣市": "County or city of household registration",
   "enum.statLocationBasis.戶籍所在鄉鎮市區（由村里列加總）": "Township of household registration (summed from villages)",
   "enum.statLocationBasis.戶籍所在村里（現行界線的身分對應）": "Village of household registration (identity-matched to the current boundary)",
-  "enum.statLocationBasis.舉發機關所在縣市": "County of the citing agency"
+  "enum.statLocationBasis.舉發機關所在縣市": "County of the citing agency",
+  "enum.statLocationBasis.學校所在縣市": "County of the school",
+  "enum.statLocationBasis.學校所在鄉鎮市區": "Township of the school",
+  "enum.statLocationBasis.社區大學所在縣市": "County of the community college",
+  "enum.statLocationBasis.補習班立案地址所在鄉鎮市區": "Township of the cram school's registered address"
 }

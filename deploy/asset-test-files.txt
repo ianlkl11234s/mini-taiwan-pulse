@@ -33,6 +33,8 @@ public/culture/performing_venues_national.geojson
 public/culture/public_libraries_national.geojson
 public/education/campus_polygon_points.pmtiles
 public/education/swc_outdoor_classrooms_108030.pmtiles
+public/education/tw_lifelong_learning/lifelong_learning_sites_20261218.geojson
+public/education/tw_school_enrollment/schools_enrollment_20261218.geojson
 public/energy/battery_swap_stations.geojson
 public/energy/ev_motorcycle_charging_v1.pmtiles
 public/energy/renewable_permits_national.pmtiles

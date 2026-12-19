@@ -615,5 +615,12 @@
   "enum.statDimValue.age_group.65歲以上": "Aged 65 and over",
   "enum.statMetric.不識字率（戶籍）": "Illiteracy rate (registered population)",
   "enum.statMetric.大專以上占比（依年齡層，戶籍）": "Tertiary-educated share by age group (registered population)",
-  "enum.statMetric.大專以上人口占比（戶籍）": "Tertiary-educated share (registered population)"
+  "enum.statMetric.大專以上人口占比（戶籍）": "Tertiary-educated share (registered population)",
+  "enum.statDim.ownership": "Ownership",
+  "enum.statDimValue.ownership.all": "All",
+  "enum.statDimValue.ownership.national": "National",
+  "enum.statDimValue.ownership.county_city": "County or city",
+  "enum.statDimValue.ownership.private": "Private",
+  "enum.statMetric.高中職應屆畢業生升學率": "Senior-secondary graduates: progression rate",
+  "enum.statMetric.高中職應屆畢業生未升學未就業比率": "Senior-secondary graduates: neither studying nor working"
 }

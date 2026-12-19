@@ -75,5 +75,11 @@
   "enum.techEnforcementTag.tag_turn_marking": "違反転回・標識標線",
   "enum.techEnforcementTag.tag_vehicle_ban": "通行禁止車種",
   "enum.techEnforcementTag.tag_other": "その他",
-  "enum.techEnforcementTag.tag_unspecified": "記載なし"
+  "enum.techEnforcementTag.tag_unspecified": "記載なし",
+  "enum.schoolLevel.elementary": "小学校",
+  "enum.schoolLevel.junior": "中学校",
+  "enum.schoolLevel.senior": "高校・職業学校",
+  "enum.learningKind.elder_center": "高齢者学習センター",
+  "enum.learningKind.new_resident_center": "新住民学習センター",
+  "enum.learningKind.community_college_site": "コミュニティカレッジ授業会場"
 }

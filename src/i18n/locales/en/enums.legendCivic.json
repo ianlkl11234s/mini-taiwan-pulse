@@ -74,5 +74,11 @@
   "enum.techEnforcementTag.tag_turn_marking": "Illegal turns / signs and markings",
   "enum.techEnforcementTag.tag_vehicle_ban": "Restricted vehicle types",
   "enum.techEnforcementTag.tag_other": "Other",
-  "enum.techEnforcementTag.tag_unspecified": "Not stated in source"
+  "enum.techEnforcementTag.tag_unspecified": "Not stated in source",
+  "enum.schoolLevel.elementary": "Elementary school",
+  "enum.schoolLevel.junior": "Junior high school",
+  "enum.schoolLevel.senior": "Senior high / vocational school",
+  "enum.learningKind.elder_center": "Elder learning centre",
+  "enum.learningKind.new_resident_center": "New-resident learning centre",
+  "enum.learningKind.community_college_site": "Community college class site"
 }

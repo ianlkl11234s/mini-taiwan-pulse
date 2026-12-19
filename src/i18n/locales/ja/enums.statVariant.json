@@ -222,7 +222,7 @@
   "enum.statVariant.每萬人台數": "人口1万人当たり台数",
   "enum.statVariant.名單鄉鎮": "名簿掲載の郷鎮",
   "enum.statVariant.名單內各類機構家數": "掲載郷鎮の機関数（種類別）",
-  "enum.statVariant.家數": "機関数",
+  "enum.statVariant.家數": "軒数",
   "enum.statVariant.分支數": "支店数",
   "enum.statVariant.每萬人分支數": "人口1万人当たり支店数",
   "enum.statVariant.裝設點數": "設置地点数",
@@ -349,5 +349,13 @@
   "enum.statVariant.2025 類別：安全帶、手機等・件數": "2025年の類別：シートベルト・携帯電話使用など・件数",
   "enum.statVariant.2025 類別：安全帶、手機等・占比（%）": "2025年の類別：シートベルト・携帯電話使用など・構成比（%）",
   "enum.statVariant.2025 類別：其他・件數": "2025年の類別：その他・件数",
-  "enum.statVariant.2025 類別：其他・占比（%）": "2025年の類別：その他・構成比（%）"
+  "enum.statVariant.2025 類別：其他・占比（%）": "2025年の類別：その他・構成比（%）",
+  "enum.statVariant.升學率": "進学率",
+  "enum.statVariant.未升學未就業比率": "進学も就業もしていない割合",
+  "enum.statVariant.全年・修課人次": "通年・受講延べ人数",
+  "enum.statVariant.全年・每千人人次": "通年・千人あたり延べ人数",
+  "enum.statVariant.春季班・修課人次": "春学期・受講延べ人数",
+  "enum.statVariant.春季班・每千人人次": "春学期・千人あたり延べ人数",
+  "enum.statVariant.每千名學齡人口家數": "学齢人口千人あたり軒数",
+  "enum.statVariant.國小學生數": "小学校児童数"
 }

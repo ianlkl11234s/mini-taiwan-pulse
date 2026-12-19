@@ -154,5 +154,7 @@
   "popupHeader.operaDistQuake": "Hualien 0403 Quake Landslides & Recovery",
   "popupHeader.techEnforcement": "Tech Enforcement Equipment",
   "popupHeader.twTaoyuanReportGrid": "Taoyuan citizen report cell",
-  "popupHeader.twAccidentHotspots": "Crash hotspot"
+  "popupHeader.twAccidentHotspots": "Crash hotspot",
+  "popupHeader.eduSchoolEnrollment": "School Enrolment",
+  "popupHeader.learningSites": "Lifelong Learning Site"
 }

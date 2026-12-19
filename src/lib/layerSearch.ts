@@ -12,6 +12,8 @@ export const LAYER_SEARCH_ALIASES: Partial<Record<ManifestKey, readonly string[]
   medHospital: ["醫療", "急診", "hospital", "emergency", "台灣"],
   trafficAccidents2025: ["交通事故", "車禍", "A1", "A2", "死傷", "肇因", "traffic accident", "crash", "台灣"],
   trafficAccidents2026: ["交通事故", "車禍", "A1", "A2", "死傷", "肇因", "115 年", "traffic accident", "crash", "台灣"],
+  eduSchoolEnrollment: ["學校", "學生數", "少子化", "國小", "國中", "高中職", "偏遠", "原住民學生", "小校", "school enrolment", "pupils", "台灣"],
+  learningSites: ["終身學習", "樂齡", "新住民學習中心", "社區大學", "社大", "lifelong learning", "community college", "台灣"],
   twTaoyuanReportGrid: ["桃園", "民眾檢舉", "檢舉違規", "違停", "格網", "taoyuan", "citizen report"],
   twAccidentHotspots: ["事故", "路口", "易肇事", "群聚", "熱點", "車禍", "crash hotspot", "accident", "台灣"],
   techEnforcement: ["科技執法", "闖紅燈", "違停", "不停讓行人", "測速", "區間測速", "路口", "tech enforcement", "red light", "speed camera", "台灣"],

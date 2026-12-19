@@ -12,3 +12,19 @@ export const MAP_CATEGORICAL = {
   light: ["#216bff", "#d93c0f", "#003e5d", "#652800", "#c23fb4", "#006057", "#07873a", "#4840e0"],
   neutral: { dark: "#94a3b8", light: "#64748b" },
 } as const;
+
+/**
+ * 以 0 為界的雙向色階（ColorBrewer PuOr 6 級，棕橘負、紫正；兩端離 0 最遠＝最深）。統計面（statisticsVisuals 的 diverging）與點圖層（學校十年增減）共用，
+ * 不另造色號。暗底版 α 0.75 疊暗陸對比約 2.55／4.62／7.86｜7.85／4.59／2.50。
+ */
+export const DIVERGING_PU_OR_6 = { light: ["#b35806", "#f1a340", "#fee0b6", "#d8daeb", "#998ec3", "#542788"], dark: ["#c85d03", "#efa448", "#feedd4", "#f0edfe", "#b9a6fe", "#935dde"] } as const;
+/**
+ * 學校十年增減（6 級）：橘＝減、紫＝增。與 DIVERGING_PU_OR_6 不同：拿掉近白的兩個中間級，改用有色相的淡橘／淡紫，
+ * 暗底上「−10～0%」與「0～+10%」一眼分得出來，也不會和不可比的灰撞色。色票出自 ColorBrewer PuOr 11 級（#fdb863、#b2abd2 等），不另造。
+ */
+export const DIVERGING_SCHOOL_CHANGE_6 = { light: ["#b35806", "#e08214", "#fdb863", "#b2abd2", "#8073ac", "#542788"], dark: ["#c85d03", "#efa448", "#fbd09a", "#c9c0f5", "#9b8de0", "#6f45c4"] } as const;
+/**
+ * 學校原住民學生占比級距（4 級，低 → 高）：取統計 THEMES.income（cividis 8 階）的第 2／4／6／8 階（測試守與 statisticsVisuals 同值）。
+ * 教育 Purples 的暗底版前三階明度太接近，圖上只看得到一種紫；cividis 是黃 → 藍、明度單調遞減，暗底亮底都拉得開。
+ */
+export const SCHOOL_INDIGENOUS_SHARE_4 = { light: ["#d8c55c", "#8d8778", "#4c526e", "#00224e"], dark: ["#f6e691", "#cac29d", "#8a98dd", "#046de6"] } as const;

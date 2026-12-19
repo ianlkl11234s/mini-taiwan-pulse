@@ -615,5 +615,12 @@
   "enum.statDimValue.age_group.65歲以上": "65歳以上",
   "enum.statMetric.不識字率（戶籍）": "非識字率（戸籍人口）",
   "enum.statMetric.大專以上占比（依年齡層，戶籍）": "大学・専門学校以上の割合・年齢層別（戸籍人口）",
-  "enum.statMetric.大專以上人口占比（戶籍）": "大学・専門学校以上の割合（戸籍人口）"
+  "enum.statMetric.大專以上人口占比（戶籍）": "大学・専門学校以上の割合（戸籍人口）",
+  "enum.statDim.ownership": "設立区分",
+  "enum.statDimValue.ownership.all": "全体",
+  "enum.statDimValue.ownership.national": "国立",
+  "enum.statDimValue.ownership.county_city": "県市立",
+  "enum.statDimValue.ownership.private": "私立",
+  "enum.statMetric.高中職應屆畢業生升學率": "高校・職業学校卒業生の進学率",
+  "enum.statMetric.高中職應屆畢業生未升學未就業比率": "高校・職業学校卒業生の進学も就業もしていない割合"
 }

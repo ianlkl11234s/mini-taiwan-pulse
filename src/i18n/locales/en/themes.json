@@ -632,5 +632,12 @@
   "theme.用電：部門與機關": "Electricity: sectors and institutions",
   "theme.用電：契約別（年）": "Electricity: by tariff class (annual)",
   "theme.教育程度（戶籍）": "Educational attainment (registered)",
-  "theme.交通違規舉發（縣市）": "Traffic citations (county)"
+  "theme.交通違規舉發（縣市）": "Traffic citations (county)",
+  "theme.國小學生數（鄉鎮）": "Elementary school pupils (township)",
+  "theme.高中職應屆畢業生去向（縣市）": "Senior-secondary graduates' next steps (county)",
+  "theme.社區大學修課人次（縣市）": "Community college enrolments (county)",
+  "theme.補習班（鄉鎮）": "Cram schools (township)",
+  "theme.學校與升學（學年）": "Schools and further study (school year)",
+  "theme.終身學習與補習班": "Lifelong learning and cram schools",
+  "theme.終身學習 Lifelong Learning": "Lifelong learning"
 }

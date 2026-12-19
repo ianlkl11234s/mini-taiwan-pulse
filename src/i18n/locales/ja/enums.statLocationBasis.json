@@ -113,5 +113,9 @@
   "enum.statLocationBasis.戶籍所在縣市": "戸籍所在の県市",
   "enum.statLocationBasis.戶籍所在鄉鎮市區（由村里列加總）": "戸籍所在の郷鎮市区（村里の合計）",
   "enum.statLocationBasis.戶籍所在村里（現行界線的身分對應）": "戸籍所在の村里（現行境界への対応）",
-  "enum.statLocationBasis.舉發機關所在縣市": "取締機関の所在する県市"
+  "enum.statLocationBasis.舉發機關所在縣市": "取締機関の所在する県市",
+  "enum.statLocationBasis.學校所在縣市": "学校所在の県市",
+  "enum.statLocationBasis.學校所在鄉鎮市區": "学校所在の郷鎮市区",
+  "enum.statLocationBasis.社區大學所在縣市": "コミュニティカレッジ所在の県市",
+  "enum.statLocationBasis.補習班立案地址所在鄉鎮市區": "補習班の登録住所の郷鎮市区"
 }

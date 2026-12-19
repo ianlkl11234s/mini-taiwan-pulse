@@ -1,5 +1,5 @@
 {
-  "count": 17,
+  "count": 19,
   "gisLayers": {
     "eduAfterschoolCare": {
       "layers": [
@@ -47,11 +47,23 @@
       ],
       "type": "eduMutualCare"
     },
+    "eduSchoolEnrollment": {
+      "layers": [
+        "edu-school-enrollment-circle"
+      ],
+      "type": "eduSchoolEnrollment"
+    },
     "eduUniversityStudents": {
       "layers": [
         "edu-university-students-bubble"
       ],
       "type": "eduUniversityStudents"
+    },
+    "learningSites": {
+      "layers": [
+        "learning-sites-circle"
+      ],
+      "type": "learningSites"
     },
     "school": {
       "layers": [
@@ -1630,6 +1642,366 @@
       "sourceId": "edu-schools",
       "sourceUrl": "./education/schools.geojson"
     },
+    "eduSchoolEnrollment": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "eduSchoolEnrollment",
+      "layers": [
+        {
+          "filter": [
+            "all",
+            [
+              "in",
+              [
+                "get",
+                "level"
+              ],
+              [
+                "literal",
+                [
+                  "elementary"
+                ]
+              ]
+            ],
+            [
+              "has",
+              "level"
+            ],
+            [
+              "==",
+              [
+                "typeof",
+                [
+                  "get",
+                  "n114"
+                ]
+              ],
+              "number"
+            ]
+          ],
+          "layout": {
+            "circle-sort-key": [
+              "+",
+              [
+                "case",
+                [
+                  "all",
+                  [
+                    "==",
+                    [
+                      "get",
+                      "chg_status"
+                    ],
+                    "ok"
+                  ],
+                  [
+                    "==",
+                    [
+                      "typeof",
+                      [
+                        "get",
+                        "chg_pct"
+                      ]
+                    ],
+                    "number"
+                  ]
+                ],
+                1000,
+                0
+              ],
+              [
+                "case",
+                [
+                  "==",
+                  [
+                    "typeof",
+                    [
+                      "get",
+                      "ib114"
+                    ]
+                  ],
+                  "number"
+                ],
+                [
+                  "case",
+                  [
+                    ">",
+                    [
+                      "get",
+                      "ib114"
+                    ],
+                    0
+                  ],
+                  500,
+                  0
+                ],
+                0
+              ],
+              [
+                "-",
+                0,
+                [
+                  "case",
+                  [
+                    "==",
+                    [
+                      "typeof",
+                      [
+                        "get",
+                        "n114"
+                      ]
+                    ],
+                    "number"
+                  ],
+                  [
+                    "get",
+                    "n114"
+                  ],
+                  0
+                ]
+              ]
+            ]
+          },
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "level"
+                ],
+                "elementary",
+                "#2d82ff",
+                "junior",
+                "#ffa41b",
+                "senior",
+                "#d749c7",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.8,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                5,
+                [
+                  "*",
+                  0.45,
+                  [
+                    "case",
+                    [
+                      "==",
+                      [
+                        "typeof",
+                        [
+                          "get",
+                          "n114"
+                        ]
+                      ],
+                      "number"
+                    ],
+                    [
+                      "interpolate",
+                      [
+                        "linear"
+                      ],
+                      [
+                        "get",
+                        "n114"
+                      ],
+                      0,
+                      2,
+                      50,
+                      3.5,
+                      200,
+                      5.5,
+                      800,
+                      9,
+                      2000,
+                      13,
+                      4000,
+                      16
+                    ],
+                    3
+                  ]
+                ],
+                12,
+                [
+                  "*",
+                  1,
+                  [
+                    "case",
+                    [
+                      "==",
+                      [
+                        "typeof",
+                        [
+                          "get",
+                          "n114"
+                        ]
+                      ],
+                      "number"
+                    ],
+                    [
+                      "interpolate",
+                      [
+                        "linear"
+                      ],
+                      [
+                        "get",
+                        "n114"
+                      ],
+                      0,
+                      2,
+                      50,
+                      3.5,
+                      200,
+                      5.5,
+                      800,
+                      9,
+                      2000,
+                      13,
+                      4000,
+                      16
+                    ],
+                    3
+                  ]
+                ]
+              ],
+              "circle-stroke-color": "#e5e7eb",
+              "circle-stroke-opacity": 0.45,
+              "circle-stroke-width": 1
+            },
+            "light": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "level"
+                ],
+                "elementary",
+                "#216bff",
+                "junior",
+                "#652800",
+                "senior",
+                "#c23fb4",
+                "#64748b"
+              ],
+              "circle-opacity": 0.8,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                5,
+                [
+                  "*",
+                  0.45,
+                  [
+                    "case",
+                    [
+                      "==",
+                      [
+                        "typeof",
+                        [
+                          "get",
+                          "n114"
+                        ]
+                      ],
+                      "number"
+                    ],
+                    [
+                      "interpolate",
+                      [
+                        "linear"
+                      ],
+                      [
+                        "get",
+                        "n114"
+                      ],
+                      0,
+                      2,
+                      50,
+                      3.5,
+                      200,
+                      5.5,
+                      800,
+                      9,
+                      2000,
+                      13,
+                      4000,
+                      16
+                    ],
+                    3
+                  ]
+                ],
+                12,
+                [
+                  "*",
+                  1,
+                  [
+                    "case",
+                    [
+                      "==",
+                      [
+                        "typeof",
+                        [
+                          "get",
+                          "n114"
+                        ]
+                      ],
+                      "number"
+                    ],
+                    [
+                      "interpolate",
+                      [
+                        "linear"
+                      ],
+                      [
+                        "get",
+                        "n114"
+                      ],
+                      0,
+                      2,
+                      50,
+                      3.5,
+                      200,
+                      5.5,
+                      800,
+                      9,
+                      2000,
+                      13,
+                      4000,
+                      16
+                    ],
+                    3
+                  ]
+                ]
+              ],
+              "circle-stroke-color": "#ffffff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": 1
+            }
+          },
+          "suffix": "circle",
+          "type": "circle"
+        }
+      ],
+      "pmtiles": null,
+      "rebuildOnParamChange": [
+        "circle"
+      ],
+      "sourceId": "edu-school-enrollment",
+      "sourceUrl": "./education/tw_school_enrollment/schools_enrollment_20261218.geojson"
+    },
     "eduSchoolJunior": {
       "dynamicData": null,
       "filter": null,
@@ -1958,6 +2330,73 @@
       ],
       "sourceId": "edu-university-students",
       "sourceUrl": "./education/university_students.geojson"
+    },
+    "learningSites": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "learningSites",
+      "layers": [
+        {
+          "filter": [
+            "has",
+            "kind"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "kind"
+                ],
+                "elder_center",
+                "#00b6a6",
+                "new_resident_center",
+                "#f64d1f",
+                "community_college_site",
+                "#978fff",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.8,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#e5e7eb",
+              "circle-stroke-opacity": 0.45,
+              "circle-stroke-width": 1
+            },
+            "light": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "kind"
+                ],
+                "elder_center",
+                "#006057",
+                "new_resident_center",
+                "#d93c0f",
+                "community_college_site",
+                "#4840e0",
+                "#64748b"
+              ],
+              "circle-opacity": 0.8,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#ffffff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": 1
+            }
+          },
+          "suffix": "circle",
+          "type": "circle"
+        }
+      ],
+      "pmtiles": null,
+      "rebuildOnParamChange": [
+        "circle"
+      ],
+      "sourceId": "learning-sites",
+      "sourceUrl": "./education/tw_lifelong_learning/lifelong_learning_sites_20261218.geojson"
     },
     "schools": {
       "dynamicData": null,
@@ -2454,6 +2893,148 @@
         "valueText": "1.0"
       }
     ],
+    "eduSchoolEnrollment": [
+      {
+        "label": "顯示",
+        "options": [
+          {
+            "label": "學生數",
+            "value": "enrolment"
+          },
+          {
+            "label": "十年增減（2015→2025 學年）",
+            "value": "change"
+          },
+          {
+            "label": "原住民學生占比級距",
+            "value": "indigenous"
+          }
+        ],
+        "type": "select",
+        "value": "enrolment"
+      },
+      {
+        "label": "學年",
+        "options": [
+          {
+            "label": "2025 學年（114）",
+            "value": "114"
+          },
+          {
+            "label": "2024 學年（113）",
+            "value": "113"
+          },
+          {
+            "label": "2023 學年（112）",
+            "value": "112"
+          },
+          {
+            "label": "2022 學年（111）",
+            "value": "111"
+          },
+          {
+            "label": "2021 學年（110）",
+            "value": "110"
+          },
+          {
+            "label": "2020 學年（109）",
+            "value": "109"
+          },
+          {
+            "label": "2019 學年（108）",
+            "value": "108"
+          },
+          {
+            "label": "2018 學年（107）",
+            "value": "107"
+          },
+          {
+            "label": "2017 學年（106）",
+            "value": "106"
+          },
+          {
+            "label": "2016 學年（105）",
+            "value": "105"
+          },
+          {
+            "label": "2015 學年（104）",
+            "value": "104"
+          },
+          {
+            "label": "2014 學年（103）",
+            "value": "103"
+          }
+        ],
+        "type": "select",
+        "value": "114"
+      },
+      {
+        "label": "學制",
+        "options": [
+          {
+            "label": "國小",
+            "value": "elementary"
+          },
+          {
+            "label": "國中",
+            "value": "junior"
+          },
+          {
+            "label": "高中職",
+            "value": "senior"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "elementary"
+        ]
+      },
+      {
+        "label": "範圍",
+        "options": [
+          {
+            "label": "全部學校",
+            "value": "all"
+          },
+          {
+            "label": "全校 50 人以下（2025 學年）",
+            "value": "mini50"
+          },
+          {
+            "label": "偏遠地區學校（含特偏、極偏）",
+            "value": "remote"
+          },
+          {
+            "label": "特偏地區學校",
+            "value": "remote_special"
+          },
+          {
+            "label": "極偏地區學校",
+            "value": "remote_extreme"
+          }
+        ],
+        "type": "select",
+        "value": "all"
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "eduSchoolJunior": [
       {
         "label": "透明度 0.85",
@@ -2543,6 +3124,49 @@
         "step": 0.05,
         "value": 0.6,
         "valueText": "0.60"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "learningSites": [
+      {
+        "label": "類型",
+        "options": [
+          {
+            "label": "樂齡學習中心",
+            "value": "elder_center"
+          },
+          {
+            "label": "新住民學習中心",
+            "value": "new_resident_center"
+          },
+          {
+            "label": "社區大學上課地點",
+            "value": "community_college_site"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "elder_center",
+          "new_resident_center",
+          "community_college_site"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
       },
       {
         "label": "大小 1.0",
