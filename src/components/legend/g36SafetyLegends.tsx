@@ -31,6 +31,7 @@ export function TrafficAccidents2025Legend() {
     </LegendNote>
     <LegendNotesDisclosure resetKey="trafficAccidents2025">
       <LegendNote>{i18n.t("legend.civic.trafficAccidentsLocationNote")}</LegendNote>
+      <LegendNote>{i18n.t("legend.civic.trafficAccidentsPedestrianNote")}</LegendNote>
     </LegendNotesDisclosure>
   </div>;
 }
@@ -47,6 +48,7 @@ export function TrafficAccidents2026Legend() {
     </LegendNote>
     <LegendNotesDisclosure resetKey="trafficAccidents2026">
       <LegendNote>{i18n.t("legend.civic.trafficAccidentsLocationNote")}</LegendNote>
+      <LegendNote>{i18n.t("legend.civic.trafficAccidentsPedestrianNote")}</LegendNote>
     </LegendNotesDisclosure>
   </div>;
 }

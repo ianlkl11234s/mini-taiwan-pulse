@@ -129,6 +129,8 @@ import {
 } from "./mapchallengeDay08Types";
 import { MAPCHALLENGE_DAY09_DEFAULT_METRIC, MAPCHALLENGE_DAY09_METRIC_ENCODE, MAPCHALLENGE_DAY09_METRIC_OPTIONS } from "./mapchallengeDay09Types";
 import { MAPCHALLENGE_DAY04_DEFAULT_FACILITY, MAPCHALLENGE_DAY04_FACILITIES, MAPCHALLENGE_DAY04_FACILITY_KEYS, MAPCHALLENGE_DAY04_HOTSPOT_CLASSES } from "./mapchallengeDay04Types";
+import { TECH_ENFORCEMENT_TAG_OPTIONS, TECH_ENFORCEMENT_TOTAL } from "./techEnforcementTypes";
+import { HOTSPOT_YEAR_OPTIONS, TAOYUAN_REPORT_CATEGORY_OPTIONS, TAOYUAN_REPORT_DEFAULT_YEAR, TAOYUAN_REPORT_YEAR_OPTIONS } from "./trafficEnforcementTypes";
 import { DISASTER_RESOURCE_HOLDER_OPTIONS, FIRING_AGENCY_OPTIONS, NUCLEAR_EPZ_KIND_OPTIONS, TRAFFIC_ACCIDENT_CAUSE_OPTIONS, TRAFFIC_ACCIDENT_CLASS_OPTIONS, TRAFFIC_ACCIDENT_TOTAL, TRAFFIC_ACCIDENT_2026_CLASS_OPTIONS, TRAFFIC_ACCIDENT_2026_TOTAL, TAICHUNG_A3_VEHICLE_OPTIONS, TAICHUNG_A3_TOTAL } from "./safetyG36Types";
 import { COUNTY_IDS, PIPE_GROUP_IDS, PIPE_GROUP_LABEL, STATUS_DEFAULT_IDS, STATUS_IDS, STATUS_LABEL } from "./roadExcavationTypes";
 import {
@@ -2894,9 +2896,35 @@ const STATIC_LAYER_PARAMS_SPEC = {
     opacitySlider("womenChildWarningOpacity", 0.9),
   ],
   speedCamera: [scaleSlider("speedCameraScale", 1), opacitySlider("speedCameraOpacity", densePointOpacity(2_805))],
+  twTaoyuanReportGrid: [
+    {
+      kind: "select", category: "data", name: "twTaoyuanReportGridYear", label: "年度", default: String(TAOYUAN_REPORT_DEFAULT_YEAR),
+      options: TAOYUAN_REPORT_YEAR_OPTIONS, out: "twTaoyuanReportGridYearIdx", encode: TAOYUAN_REPORT_YEAR_OPTIONS.map((option) => option.value),
+    },
+    {
+      kind: "select", category: "data", name: "twTaoyuanReportGridCategory", label: "類別", default: "all",
+      options: TAOYUAN_REPORT_CATEGORY_OPTIONS.map(({ value, label }) => ({ value, label })), out: "twTaoyuanReportGridCategoryIdx", encode: TAOYUAN_REPORT_CATEGORY_OPTIONS.map((option) => option.value),
+    },
+    opacitySlider("twTaoyuanReportGridOpacity", 0.8),
+  ],
+  twAccidentHotspots: [
+    {
+      kind: "select", category: "data", name: "twAccidentHotspotsYear", label: "年度", default: "2025",
+      options: HOTSPOT_YEAR_OPTIONS.map(({ value, label }) => ({ value, label })), out: "twAccidentHotspotsYearIdx", encode: HOTSPOT_YEAR_OPTIONS.map((option) => option.value),
+    },
+    scaleSlider("twAccidentHotspotsScale", 1), opacitySlider("twAccidentHotspotsOpacity", 0.75),
+  ],
+  techEnforcement: [
+    {
+      kind: "multiSelect", name: "techEnforcementTag", label: "取締項目", default: MULTI_SELECT_ALL,
+      options: TECH_ENFORCEMENT_TAG_OPTIONS.map(({ value, label }) => ({ value, label })), out: "techEnforcementTagMask",
+    },
+    scaleSlider("techEnforcementScale", 1), opacitySlider("techEnforcementOpacity", densePointOpacity(TECH_ENFORCEMENT_TOTAL)),
+  ],
   speedZoneSegment: [
     { kind: "slider", name: "speedZoneSegmentWidth", labelPrefix: "線寬", digits: 1, default: 1, min: 0.3, max: 5, step: 0.1 },
     opacitySlider("speedZoneSegmentOpacity", 0.85),
+    scaleSlider("speedZoneSegmentScale", 1),
   ],
   court: [scaleSlider("courtScale", 1), opacitySlider("courtOpacity", 0.9)],
   prosecutorsOffice: [
@@ -2948,6 +2976,8 @@ const STATIC_LAYER_PARAMS_SPEC = {
     opacitySlider("a1AccidentRealtimeOpacity", 0.95),
   ],
   trafficAccidents2025: [
+    // 只看行人與車輛的事故（人與車）：換成第二個 PMTiles（同 tile layer 與欄位），不新增側欄項目、不動主檔。
+    { kind: "toggle", category: "data", name: "trafficAccidents2025PedestrianOnly", label: "只看行人與車輛的事故", default: false, out: "trafficAccidents2025PedestrianOnly" },
     {
       kind: "multiSelect", name: "trafficAccidents2025Class", label: "事故類別", default: MULTI_SELECT_ALL,
       options: toParamOptions(TRAFFIC_ACCIDENT_CLASS_OPTIONS), out: "trafficAccidents2025ClassMask",
@@ -2959,6 +2989,8 @@ const STATIC_LAYER_PARAMS_SPEC = {
     opacitySlider("trafficAccidents2025Opacity", densePointOpacity(TRAFFIC_ACCIDENT_TOTAL)), scaleSlider("trafficAccidents2025Scale", 1),
   ],
   trafficAccidents2026: [
+    // 只看行人與車輛的事故（人與車）：換成第二個 PMTiles（同 tile layer 與欄位），不新增側欄項目、不動主檔。
+    { kind: "toggle", category: "data", name: "trafficAccidents2026PedestrianOnly", label: "只看行人與車輛的事故", default: false, out: "trafficAccidents2026PedestrianOnly" },
     {
       kind: "multiSelect", name: "trafficAccidents2026Class", label: "事故類別", default: MULTI_SELECT_ALL,
       options: toParamOptions(TRAFFIC_ACCIDENT_2026_CLASS_OPTIONS), out: "trafficAccidents2026ClassMask",

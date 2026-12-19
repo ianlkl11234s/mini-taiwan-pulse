@@ -389,5 +389,6 @@
   "enum.statDisclosure.女性大專以上占比減男性占比（百分點）；負值＝女性較低。": "Women's tertiary share minus men's (percentage points); negative = women lower.",
   "enum.statDisclosure.戶籍、年底；該年齡層大專以上人數 ÷ 該年齡層人口。": "Registered population, year-end; tertiary-educated people in the age group ÷ the age group's population.",
   "enum.statDisclosure.戶籍 15 歲以上、年底；大專以上含專科（五專後二年），不是普查常住口徑。 村里為現行界線對應，對不上的鄉鎮整鄉留空。": "Registered population aged 15+, year-end; tertiary includes junior college (last two years of five-year programmes); not the census resident basis. Villages are matched to the current boundary; a township whose villages cannot all be matched is left blank.",
-  "enum.statDisclosure.戶籍 15 歲以上、年底；不識字率＝不識字人數 ÷ 15 歲以上人口。 村里為現行界線對應，對不上的鄉鎮整鄉留空。": "Registered population aged 15+, year-end; illiteracy rate = illiterate people ÷ population aged 15+. Villages are matched to the current boundary; a township whose villages cannot all be matched is left blank."
+  "enum.statDisclosure.戶籍 15 歲以上、年底；不識字率＝不識字人數 ÷ 15 歲以上人口。 村里為現行界線對應，對不上的鄉鎮整鄉留空。": "Registered population aged 15+, year-end; illiteracy rate = illiterate people ÷ population aged 15+. Villages are matched to the current boundary; a township whose villages cannot all be matched is left blank.",
+  "enum.statDisclosure.舉發件數反映執法量與執法重點，不是違規多寡；署所屬機關不歸縣市。": "Citation counts reflect enforcement volume and priorities, not how much violation occurs; agencies under the national police administration are not assigned to counties."
 }

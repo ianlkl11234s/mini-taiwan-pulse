@@ -44,7 +44,7 @@ export const ASSET_TESTS = [
   "src/research/__tests__/serviceAreaFixedDataset.test.ts",
   "src/research/__tests__/serviceAreaPolygonDataset.test.ts",
   "src/research/__tests__/soundCameraDataset.test.ts",
-  "src/research/__tests__/speedZoneSegmentsDataset.test.ts",
+  "src/research/__tests__/twSectionSpeedSegmentsDataset.test.ts",
   "src/research/__tests__/tourEventsFixedDataset.test.ts",
   "src/research/__tests__/tourHeritageFixedDataset.test.ts",
   "src/research/__tests__/yushanHutsDataset.test.ts",

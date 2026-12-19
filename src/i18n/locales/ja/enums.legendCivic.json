@@ -58,5 +58,22 @@
   "enum.taichungA3Vehicle.小貨車": "小型貨物車",
   "enum.taichungA3Vehicle.大型車": "大型車（バス・大型貨物車・トレーラー）",
   "enum.taichungA3Vehicle.其他": "その他または未記入",
-  "enum.taichungA3Period.2026-01-01～2026-09-30（僅臺中市）": "2026-01-01～2026-09-30（台中市のみ）"
+  "enum.taichungA3Period.2026-01-01～2026-09-30（僅臺中市）": "2026-01-01～2026-09-30（台中市のみ）",
+  "enum.techEnforcementEquip.intersection_multi": "交差点（多機能）",
+  "enum.techEnforcementEquip.light_rail": "LRT沿線",
+  "enum.techEnforcementEquip.parking": "違法駐車",
+  "enum.techEnforcementEquip.pedestrian": "歩行者不停止",
+  "enum.techEnforcementEquip.vehicle_ban": "通行禁止車種",
+  "enum.techEnforcementEquip.section_speed": "区間速度取締",
+  "enum.techEnforcementEquip.tunnel": "雪山トンネル",
+  "enum.techEnforcementEquip.unspecified": "設備種別の記載なし",
+  "enum.techEnforcementTag.tag_red_light": "信号無視",
+  "enum.techEnforcementTag.tag_speeding": "速度超過",
+  "enum.techEnforcementTag.tag_section_speed": "区間速度",
+  "enum.techEnforcementTag.tag_parking": "違法駐車",
+  "enum.techEnforcementTag.tag_yield_pedestrian": "歩行者不停止",
+  "enum.techEnforcementTag.tag_turn_marking": "違反転回・標識標線",
+  "enum.techEnforcementTag.tag_vehicle_ban": "通行禁止車種",
+  "enum.techEnforcementTag.tag_other": "その他",
+  "enum.techEnforcementTag.tag_unspecified": "記載なし"
 }

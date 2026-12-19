@@ -111,6 +111,8 @@ import {
   AmusementParksPanel, CampingPanel, HotelsPanel, RestaurantsPanel,
 } from "./tourismPanels";
 import { DisasterResourceSitesPanel, FiringNoticeAreasPanel, NuclearEpzEvacuationPanel, TrafficAccidents2025Panel, TrafficAccidents2026Panel, TaichungA3Panel, TsunamiSirensPanel } from "./g36SafetyPanels";
+import { TechEnforcementPanel } from "./techEnforcementPanel";
+import { TwAccidentHotspotsPanel, TwTaoyuanReportGridPanel } from "./trafficEnforcementPanels";
 import { JpTrafficAccidents2025Panel } from "./jpSafetyPanels";
 import { MedicalPOIPanel, MedicalIsochronePanel, EmergencyHospitalPanel, EmergencyHospitalLevelPanel } from "./medicalPanels";
 import { ParkingOnstreetPanel, ParkingOffstreetPanel } from "./parkingPanels";
@@ -512,6 +514,9 @@ export const PANEL_REGISTRY: Partial<Record<FeatureInfo["layerType"], FC<PanelPr
   womenChildWarning: WomenChildWarningPanel,
   speedCamera: SpeedCameraPanel,
   speedZoneSegment: SpeedZoneSegmentPanel,
+  techEnforcement: TechEnforcementPanel,
+  twTaoyuanReportGrid: TwTaoyuanReportGridPanel,
+  twAccidentHotspots: TwAccidentHotspotsPanel,
   court: CourtPanel,
   prosecutorsOffice: ProsecutorsOfficePanel,
   correctionalFacility: CorrectionalFacilityPanel,
@@ -1054,6 +1059,9 @@ export const HEADER_LABELS = extensibleRecord("featureHeaderLabels", {
   trafficAccidents2025: "交通事故",
   trafficAccidents2026: "交通事故",
   trafficAccidentsTaichungA3: "臺中 A3 財損事故",
+  techEnforcement: "科技執法設備",
+  twTaoyuanReportGrid: "桃園民眾檢舉格網",
+  twAccidentHotspots: "事故路口群聚",
   jpTrafficAccidents2025: "人身交通事故 人身事故",
   disasterResourceSites: "救災資源據點",
   tsunamiSirens: "海嘯警報臺",

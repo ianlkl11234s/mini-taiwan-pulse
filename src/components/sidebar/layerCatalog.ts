@@ -2169,6 +2169,8 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("womenChildWarning"),
           fromManifest("speedCamera"),
           fromManifest("speedZoneSegment"),
+          fromManifest("techEnforcement"),
+          fromManifest("twTaoyuanReportGrid"),
         ],
       },
       {
@@ -2200,6 +2202,7 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("trafficAccidents2026"),
           fromManifest("trafficAccidents2025"),
           fromManifest("trafficAccidentsTaichungA3"),
+          fromManifest("twAccidentHotspots"),
           fromManifest("trafficAccidentYearly"),
           fromManifest("accidentTaipei"),
           fromManifest("a1AccidentRealtime"),

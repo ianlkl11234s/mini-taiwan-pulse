@@ -130,7 +130,7 @@ import { amusementParksListedAdapter, amusementParksSourceCoordinatesAdapter } f
 import { campingSourceCoordinatesAdapter } from "./campingDataset";
 import { tourAttractionsSourceCoordinatesAdapter } from "./tourAttractionsDataset";
 import { forestRoadsAdapter } from "./forestRoadsDataset";
-import { speedZoneSegmentsAdapter } from "./speedZoneSegmentsDataset";
+import { twSectionSpeedSegmentsAdapter } from "./twSectionSpeedSegmentsDataset";
 import { seniorSchoolDistrictAdapter } from "./seniorSchoolDistrictDataset";
 import { schoolDistrictElementaryOwnerAdapter, schoolDistrictJuniorOwnerAdapter } from "./schoolDistrictK12OwnerDataset";
 import { policeIsochroneOwnerAdapters } from "./policeIsochroneOwnerDataset";
@@ -596,7 +596,7 @@ export const RESEARCH_QUERY_EXECUTOR = new QueryExecutor([
   campingSourceCoordinatesAdapter,
   tourAttractionsSourceCoordinatesAdapter,
   forestRoadsAdapter,
-  speedZoneSegmentsAdapter,
+  twSectionSpeedSegmentsAdapter,
   seniorSchoolDistrictAdapter,
   schoolDistrictElementaryOwnerAdapter,
   schoolDistrictJuniorOwnerAdapter,

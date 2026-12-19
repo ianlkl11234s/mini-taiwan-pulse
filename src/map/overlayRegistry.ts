@@ -359,6 +359,8 @@ import {
   internetServiceTypeFilter, needleServiceFilter, prepFundingFilter, selftestChannelFilter, smokingFacilityFilter,
   treatmentCategoryFilter,
 } from "../data/harmReductionTypes";
+import { TECH_ENFORCEMENT_EQUIP_OPTIONS, TECH_ENFORCEMENT_URL, techEnforcementFilter } from "../data/techEnforcementTypes";
+import { HOTSPOT_COLOR, HOTSPOT_URLS, TAOYUAN_REPORT_URL, hotspotRadius, hotspotYearInFile, taoyuanReportColor, taoyuanReportFillOpacity, taoyuanReportProperty } from "../data/trafficEnforcementTypes";
 import {
   DISASTER_RESOURCE_HOLDER_OPTIONS, FIRING_AGENCY_OPTIONS, NUCLEAR_EPZ_KIND_OPTIONS, TAICHUNG_A3_VEHICLE_OPTIONS, TRAFFIC_ACCIDENT_CLASS_OPTIONS, TSUNAMI_SIREN_COLOR,
   disasterResourceHolderFilter, firingAgencyFilter, g36ColorExpression, nuclearEpzKindFilter, taichungA3Filter, trafficAccidentFilter,
@@ -737,9 +739,11 @@ const PUBLIC_LIFE_OVERLAYS: OverlayConfig[] = [
 /** 減害服務：官方名冊 GeoJSON＋酒駕事故 PMTiles（git 管理），共用公共生活點層 helper；attribution 必須明傳（helper 預設是 OSM）。 */
 /** G36（2026-10-31）消防、民防、情勢與交通事故：點層共用公共生活點層 helper（attribution 明傳），射擊公告區為面。 */
 const G36_SAFETY_OVERLAYS: OverlayConfig[] = [
-  publicLifePointOverlay("trafficAccidents2025", "./geo/traffic_accidents_2025_v2.pmtiles", "traffic-accidents-2025", g36ColorExpression("cat", TRAFFIC_ACCIDENT_CLASS_OPTIONS), { sourceLayer: "traffic_accidents_2025", minzoom: 5, maxzoom: 12 }, "內政部警政署 114 年傷亡道路交通事故資料（2025-01-01～12-31）· 政府資料開放授權條款第1版", [2, 5], { filter: (p) => trafficAccidentFilter(p?.trafficAccidents2025ClassMask, p?.trafficAccidents2025CauseMask), dense: { pointsFromZoom: DENSE_FROM.trafficAccidents2025, intensity: 0.3 }, sortKey: ["match", ["get", "cat"], "A1", 1, 0] }),
-  publicLifePointOverlay("trafficAccidents2026", "./geo/traffic_accidents_2026_v1.pmtiles", "traffic-accidents-2026", g36ColorExpression("cat", TRAFFIC_ACCIDENT_CLASS_OPTIONS), { sourceLayer: "traffic_accidents_2026", minzoom: 5, maxzoom: 12 }, "內政部警政署即時交通事故資料 A1／A2（2026-01-01～11-02；A1 到 11-23）· 政府資料開放授權條款第1版", [2, 5], { filter: (p) => trafficAccidentFilter(p?.trafficAccidents2026ClassMask, p?.trafficAccidents2026CauseMask), dense: { pointsFromZoom: DENSE_FROM.trafficAccidents2026, intensity: 0.3 }, sortKey: ["match", ["get", "cat"], "A1", 1, 0] }),
+  { ...publicLifePointOverlay("trafficAccidents2025", "./geo/traffic_accidents_2025_v2.pmtiles", "traffic-accidents-2025", g36ColorExpression("cat", TRAFFIC_ACCIDENT_CLASS_OPTIONS), { sourceLayer: "traffic_accidents_2025", minzoom: 5, maxzoom: 12 }, "內政部警政署 114 年傷亡道路交通事故資料（2025-01-01～12-31）· 政府資料開放授權條款第1版", [2, 5], { filter: (p) => trafficAccidentFilter(p?.trafficAccidents2025ClassMask, p?.trafficAccidents2025CauseMask), dense: { pointsFromZoom: DENSE_FROM.trafficAccidents2025, intensity: 0.3 }, sortKey: ["match", ["get", "cat"], "A1", 1, 0] }), sourceUrlByParam: { param: "trafficAccidents2025PedestrianOnly", urls: ["./geo/traffic_accidents_2025_v2.pmtiles", "./geo/traffic_accidents_pedestrian_2025_v1.pmtiles"] } },
+  { ...publicLifePointOverlay("trafficAccidents2026", "./geo/traffic_accidents_2026_v1.pmtiles", "traffic-accidents-2026", g36ColorExpression("cat", TRAFFIC_ACCIDENT_CLASS_OPTIONS), { sourceLayer: "traffic_accidents_2026", minzoom: 5, maxzoom: 12 }, "內政部警政署即時交通事故資料 A1／A2（2026-01-01～11-02；A1 到 11-23）· 政府資料開放授權條款第1版", [2, 5], { filter: (p) => trafficAccidentFilter(p?.trafficAccidents2026ClassMask, p?.trafficAccidents2026CauseMask), dense: { pointsFromZoom: DENSE_FROM.trafficAccidents2026, intensity: 0.3 }, sortKey: ["match", ["get", "cat"], "A1", 1, 0] }), sourceUrlByParam: { param: "trafficAccidents2026PedestrianOnly", urls: ["./geo/traffic_accidents_2026_v1.pmtiles", "./geo/traffic_accidents_pedestrian_2026_v1.pmtiles"] } },
   publicLifePointOverlay("trafficAccidentsTaichungA3", "./geo/taichung_a3_accidents_2026_v1.pmtiles", "traffic-accidents-taichung-a3", g36ColorExpression("veh_g", TAICHUNG_A3_VEHICLE_OPTIONS), { sourceLayer: "taichung_a3_accidents", minzoom: 5, maxzoom: 12 }, "臺中市政府警察局 115 年各月交通事故資料 A3（2026-01～09，僅臺中）· 政府資料開放授權條款第1版", [2, 5], { filter: (p) => taichungA3Filter(p?.trafficAccidentsTaichungA3VehicleMask), dense: { pointsFromZoom: DENSE_FROM.trafficAccidentsTaichungA3, intensity: 0.2 } }),
+  // 科技執法設備（C23）：顏色＝設備類型 equip_primary；篩選＝取締項目 tag_* 布林欄（任一被選為 true）。
+  publicLifePointOverlay("techEnforcement", TECH_ENFORCEMENT_URL, "tech-enforcement", g36ColorExpression("equip_primary", TECH_ENFORCEMENT_EQUIP_OPTIONS), undefined, "各縣市政府警察局科技執法設備清單（data.gov.tw 與縣市平台）· 政府資料開放授權條款第1版", [3, 6], { filter: (p) => techEnforcementFilter(p?.techEnforcementTagMask) }),
   publicLifePointOverlay("jpTrafficAccidents2025", "./world/jp_traffic_accidents_2025.pmtiles", "jp-traffic-accidents-2025", g36ColorExpression("sev", JP_TRAFFIC_ACCIDENT_SEVERITY_OPTIONS), { sourceLayer: "jp_traffic_accidents_2025", minzoom: 5, maxzoom: 12 }, "出典：警察庁ウェブサイト（交通事故統計情報のオープンデータ 2025）を加工して作成 · 公共データ利用規約第1.0版", [2, 5], { filter: (p) => jpTrafficAccidentFilter(p?.jpTrafficAccidents2025SeverityMask, p?.jpTrafficAccidents2025TypeMask), dense: { pointsFromZoom: DENSE_FROM.jpTrafficAccidents2025, intensity: 1 }, sortKey: ["match", ["get", "sev"], "fatal", 1, 0] }),
   publicLifePointOverlay("disasterResourceSites", "./geo/disaster_resource_sites.geojson", "disaster-resource-sites", g36ColorExpression("holder", DISASTER_RESOURCE_HOLDER_OPTIONS), undefined, "內政部消防署 救災資源資料庫（data.gov.tw 77862）· 政府資料開放授權條款第1版", undefined, { labelMinzoom: 15, filter: (p) => disasterResourceHolderFilter(p?.disasterResourceSitesHolderMask) }),
   publicLifePointOverlay("tsunamiSirens", "./hazards/tsunami_sirens.geojson", "tsunami-sirens", TSUNAMI_SIREN_COLOR, undefined, "內政部警政署 全國海嘯警報臺（data.gov.tw 34102）· 政府資料開放授權條款第1版", [3.5, 7], { labelMinzoom: 12 }),
@@ -9467,12 +9471,50 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
     }],
   },
   {
+    id: "twTaoyuanReportGrid",
+    sourceUrl: TAOYUAN_REPORT_URL,
+    sourceId: "tw-taoyuan-report-grid",
+    attribution: "桃園市政府警察局 民眾檢舉交通違規（250 m 格網，本站衍生）· 政府資料開放授權條款第1版",
+    rebuildOnParamChange: ["fill", "outline"],
+    // 遮蔽格（<5 件或地點過度集中）＝無資料，畫淡灰、不當 0；有值才依 5 級上色。
+    layers: [
+      { suffix: "fill", type: "fill", paint: (_dark, p) => ({
+        "fill-color": taoyuanReportColor(p?.twTaoyuanReportGridYearIdx, p?.twTaoyuanReportGridCategoryIdx) as unknown as string,
+        "fill-opacity": taoyuanReportFillOpacity(p?.twTaoyuanReportGridYearIdx, p?.twTaoyuanReportGridCategoryIdx, p?.twTaoyuanReportGridOpacity ?? 0.8) as unknown as number,
+      }) },
+      { suffix: "outline", type: "line", minzoom: 12, paint: (dark, p) => ({
+        "line-color": dark ? "#e2e8f0" : "#475569",
+        "line-width": 0.4,
+        "line-opacity": taoyuanReportProperty(p?.twTaoyuanReportGridYearIdx, p?.twTaoyuanReportGridCategoryIdx) ? Math.min(1, (p?.twTaoyuanReportGridOpacity ?? 0.8) * 0.8) : 0,
+      }) },
+    ],
+  },
+  ...([2025, 2026] as const).map((year): OverlayConfig => ({
+    id: "twAccidentHotspots",
+    sourceUrl: HOTSPOT_URLS[year],
+    sourceId: year === 2025 ? "tw-accident-hotspots" : "tw-accident-hotspots-2026",
+    attribution: `內政部警政署 A1／A2 交通事故（${year}），40 m 群聚，本站衍生 · 政府資料開放授權條款第1版`,
+    rebuildOnParamChange: ["circle"],
+    layers: [{
+      suffix: "circle", type: "circle",
+      layout: (_dark: boolean, p?: Record<string, number>) => ({ visibility: hotspotYearInFile(p?.twAccidentHotspotsYearIdx, year) ? "visible" : "none" }),
+      paint: (_dark, p) => ({
+        "circle-color": HOTSPOT_COLOR,
+        "circle-radius": hotspotRadius(p?.twAccidentHotspotsScale ?? 1) as unknown as number,
+        "circle-opacity": p?.twAccidentHotspotsOpacity ?? 0.75,
+        "circle-stroke-color": "#fff", "circle-stroke-width": 0.6,
+      }),
+    }],
+  })),
+  {
     id: "speedZoneSegment",
-    sourceUrl: "./police_justice/speed_zone_segments/speed_zone_segments_20260626.geojson",
+    sourceUrl: "./police_justice/tw_section_speed_segments/tw_section_speed_segments_20261218.geojson",
     sourceId: "speed-zone-segment",
-    rebuildOnParamChange: ["speedZoneSegmentOpacity", "speedZoneSegmentWidth"],
+    rebuildOnParamChange: ["speedZoneSegmentOpacity", "speedZoneSegmentWidth", "speedZoneSegmentScale"],
+    // 2026-12-19：同一檔含線（推算路段）與點（來源只給設備位置）。circle 會在線的每個頂點畫圓，故兩個子圖層都用 geometry-type 限定。
     layers: [{
       suffix: "line", type: "line",
+      filter: () => ["==", ["geometry-type"], "LineString"],
       paint: (_isDark, p) => {
         const w = p?.speedZoneSegmentWidth ?? 1;
         const op = p?.speedZoneSegmentOpacity ?? 0.85;
@@ -9480,6 +9522,19 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
           "line-color": "#b91c1c",
           "line-width": ["interpolate", ["linear"], ["zoom"], 8, 1.5 * w, 14, 4 * w] as unknown as number,
           "line-opacity": op,
+        };
+      },
+    }, {
+      suffix: "circle", type: "circle",
+      filter: () => ["==", ["geometry-type"], "Point"],
+      paint: (_isDark, p) => {
+        const w = p?.speedZoneSegmentScale ?? 1;
+        const op = p?.speedZoneSegmentOpacity ?? 0.85;
+        return {
+          "circle-color": "#b91c1c",
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 2.5 * w, 14, 6 * w] as unknown as number,
+          "circle-stroke-color": "#fff", "circle-stroke-width": 1,
+          "circle-opacity": op,
         };
       },
     }],

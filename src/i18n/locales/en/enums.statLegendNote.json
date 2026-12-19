@@ -502,5 +502,13 @@
   "enum.statLegendNote.臺南市（有值約 30%）與嘉義市（全部留空）留空最多。": "Tainan (about 30% with values) and Chiayi City (all blank) have the most blanks.",
   "enum.statLegendNote.與年度用電比例（另列機關）口徑不同，不可混用。": "Differs from the annual consumption shares (which list government separately); do not mix them.",
   "enum.statLegendNote.鄉鎮依電表郵遞區對應；非現行鄉鎮的數值列未分配。": "Townships are assigned by meter postal code; amounts for non-current townships are listed as unallocated.",
-  "enum.statLegendNote.鄉鎮由村里列加總人數。": "Township counts are summed from village rows."
+  "enum.statLegendNote.鄉鎮由村里列加總人數。": "Township counts are summed from village rows.",
+  "enum.statLegendNote.2007 年來源缺值，未上圖。": "2007 is missing in the source and is not mapped.",
+  "enum.statLegendNote.2023-07 以前的舊定義，與新定義不可直接比。": "Old definition used before 2023-07; not directly comparable with the new definition.",
+  "enum.statLegendNote.2023-07 起定義改變：新舊定義分開，不可直接比；2023 為混合年，未上圖。": "The definition changed in 2023-07: old and new are kept separate and not directly comparable; 2023 is a mixed year and is not mapped.",
+  "enum.statLegendNote.占該縣市 2025 年舉發總件數；各類合計為 100%。": "Share of the county's total 2025 citations; the categories sum to 100%.",
+  "enum.statLegendNote.每千輛＝舉發件數÷年底汽機車登記數×1000，只有 2023、2024 年。": "Per 1,000 vehicles = citations ÷ year-end registered cars and motorcycles × 1,000; only 2023 and 2024.",
+  "enum.statLegendNote.署所屬機關（國道警察等）不歸縣市，不在圖上。": "Agencies under the national police administration (e.g. freeway police) are not assigned to counties and are not on the map.",
+  "enum.statLegendNote.舉發是警察開出的違規紀錄，反映執法量，不是違規多寡。": "A citation is a violation record issued by police; it reflects enforcement volume, not how much violation occurs.",
+  "enum.statLegendNote.類別為 2025 年表：約 76 個條款合併成 10 類加其他。": "Categories come from the 2025 table: about 76 provisions grouped into 10 categories plus other."
 }

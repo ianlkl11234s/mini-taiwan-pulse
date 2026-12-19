@@ -10,6 +10,8 @@ import { COMPARISON_ENABLED_RECIPES, type ComparisonStatisticsLayerKey } from '.
 import { CORAL_REEF_COLOR } from "./coralReefTypes";
 import { ELECTION_LAYER_COLOR } from "./electionEventsTypes";
 import { JP_TRAFFIC_ACCIDENT_SEVERITY_OPTIONS } from "./jpTrafficAccidentsTypes";
+import { TECH_ENFORCEMENT_EQUIP_OPTIONS, TECH_ENFORCEMENT_URL } from "./techEnforcementTypes";
+import { HOTSPOT_COLOR, HOTSPOT_URLS, TAOYUAN_REPORT_CLASSES, TAOYUAN_REPORT_URL } from "./trafficEnforcementTypes";
 import { DISASTER_RESOURCE_HOLDER_OPTIONS, FIRING_AGENCY_OPTIONS, NUCLEAR_EPZ_KIND_OPTIONS, TAICHUNG_A3_VEHICLE_OPTIONS, TRAFFIC_ACCIDENT_CLASS_OPTIONS, TSUNAMI_SIREN_COLOR } from "./safetyG36Types";
 import { WASTE_FACILITY_COLORS } from "./wasteFacilityColors";
 import { AGRI_ENABLED_STATISTICS_RECIPES, type AgriStatisticsLayerKey } from "./agriStatisticsRecipes";
@@ -5900,12 +5902,85 @@ const STATIC_LAYER_MANIFEST = {
       datasets: [{ datasetId: "speed_zone_segments", confidence: "MED" }],
     },
     dataClass: "A",
-    source: { kind: "geojson", sourceId: "speed-zone-segment", url: "./police_justice/speed_zone_segments/speed_zone_segments_20260626.geojson" },
+    source: { kind: "geojson", sourceId: "speed-zone-segment", url: "./police_justice/tw_section_speed_segments/tw_section_speed_segments_20261218.geojson" },
     legend: "policeStation",
     popup: "speedZoneSegment",
-    params: { count: 2, kinds: ["slider", "slider"] },
-    description: "區間測速路段起訖點",
+    params: { count: 3, kinds: ["slider", "slider", "slider"] },
+    // 2026-12-19：由新北 25 條擴充為 15 縣市 95 筆（77 條推算線＋18 處設備位置點）；線是依里程牌或道路推算，不是官方線形。
+    description: "區間測速：77 條推算路段（線）與 18 處來源只給位置的設備點；15 縣市，新北為重畫版",
     topics: ["治安", "交通執法", "POI"],
+  },
+
+  // 2026-12-19：各縣市警察局公布的科技執法設備清單（路口多功能、違停、不停讓行人、區間測速…）。「來源未載」不等於沒有執法；連江縣未涵蓋（不是 0）。
+  techEnforcement: {
+    key: "techEnforcement",
+    country: "TW", section: { theme: "執法治安 Law & Order", group: "警政" },
+    ...layerName({ zh: "科技執法設備", alt: "Tech Enforcement", qualifier: "2026" }),
+    expandable: true,
+    color: TECH_ENFORCEMENT_EQUIP_OPTIONS[0].color,
+    icon: Camera,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "tw_tech_enforcement", confidence: "MED" }],
+      processing: "analytics tw_tech_enforcement（40 個 data.gov.tw 清單與縣市平台；座標以來源為主，缺座標者由路口名稱、里程牌離線定位）→ 同址去重 → GeoJSON",
+      note: "來源未載取締項目者標「來源未載」，不代表沒有執法；連江縣未找到公開清單（未涵蓋）；另有 15 處無法取得座標未上圖；桃園區間測速為 2024 下半年清單，點為路段起點（里程牌內插）",
+    },
+    dataClass: "A",
+    source: { kind: "geojson", sourceId: "tech-enforcement", url: TECH_ENFORCEMENT_URL },
+    legend: "techEnforcement",
+    popup: "techEnforcement",
+    params: { count: 3, kinds: ["multiSelect", "slider", "slider"] },
+    description: "各縣市警察局公布的科技執法設備清單（路口多功能、違規停車、不停讓行人、區間測速等），可依取締項目篩選；來源未載不代表沒有執法，連江縣未涵蓋",
+    topics: ["治安", "交通執法", "POI"],
+  },
+
+  // 2026-12-19：桃園市民眾檢舉交通違規（250 m 格網）。反映「檢舉行為」，不是違規多寡；<5 件或地點過度集中的格子被遮蔽＝無資料，不是 0。
+  twTaoyuanReportGrid: {
+    key: "twTaoyuanReportGrid",
+    country: "TW", section: { theme: "執法治安 Law & Order", group: "警政" },
+    ...layerName({ zh: "桃園民眾檢舉格網", alt: "Taoyuan Citizen Reports", qualifier: "250 m" }),
+    expandable: true,
+    color: TAOYUAN_REPORT_CLASSES[2].color,
+    icon: Grid3x3,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "tw_taoyuan_citizen_report_grid", confidence: "MED" }],
+      processing: "analytics tw_taoyuan_citizen_report_grid（桃園市警察局民眾檢舉違規資料，依地點落入 250 m 格；每格每年少於 5 件或地點過度集中者遮蔽）",
+      note: "件數反映民眾檢舉行為與執法量，不是違規多寡；遮蔽格是無資料，不是 0",
+    },
+    dataClass: "A",
+    source: { kind: "geojson", sourceId: "tw-taoyuan-report-grid", url: TAOYUAN_REPORT_URL },
+    legend: "twTaoyuanReportGrid",
+    popup: "twTaoyuanReportGrid",
+    params: { count: 3, kinds: ["select", "select", "slider"] },
+    description: "桃園市 250 m 格網的民眾檢舉交通違規件數，可選年度與類別（全部／停車）；件數反映檢舉行為，不是違規多寡，遮蔽格為無資料",
+    topics: ["治安", "交通執法", "桃園"],
+  },
+
+  // 2026-12-19：A1＋A2 事故在 40 m 內群聚成的路口。只表示「事故件數多」，沒有車流量，不是風險排名。
+  twAccidentHotspots: {
+    key: "twAccidentHotspots",
+    country: "TW", section: { theme: "執法治安 Law & Order", group: "交通事故" },
+    ...layerName({ zh: "事故路口群聚", alt: "Crash Hotspots", qualifier: "40 m" }),
+    expandable: true,
+    color: HOTSPOT_COLOR,
+    icon: Siren,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "tw_accident_hotspots_2025", confidence: "MED" }, { datasetId: "tw_accident_hotspots_2026", confidence: "MED" }],
+      processing: "analytics tw_accident_hotspots_2025／2026（npa_accident_incidents A1＋A2，剔除代用座標後以 40 m 半徑群聚；≥8 件的群）",
+      note: "只表示事故件數多，沒有車流量，不是風險排名；2026 只到現有月份，不能與 2025 全年直接比；不適合跨縣市比較，新北與高雄可能被低估",
+    },
+    dataClass: "A",
+    source: [
+      { kind: "geojson", sourceId: "tw-accident-hotspots", url: HOTSPOT_URLS[2025] },
+      { kind: "geojson", sourceId: "tw-accident-hotspots-2026", url: HOTSPOT_URLS[2026] },
+    ],
+    legend: "twAccidentHotspots",
+    popup: "twAccidentHotspots",
+    params: { count: 3, kinds: ["select", "slider", "slider"] },
+    description: "A1＋A2 交通事故在 40 m 內群聚的路口，圓越大事故件數越多；2025 全年與 2026 到現有月份可切換，只表示事故件數多，不是風險排名",
+    topics: ["治安", "交通事故", "道路安全"],
   },
 
   policeIsoSubstation: {
@@ -6178,7 +6253,7 @@ const STATIC_LAYER_MANIFEST = {
     source: { kind: "pmtiles", sourceId: "traffic-accidents-2025", url: "./geo/traffic_accidents_2025_v2.pmtiles", sourceLayer: "traffic_accidents_2025", minzoom: 5, maxzoom: 12 },
     legend: "trafficAccidents2025",
     popup: "trafficAccidents2025",
-    params: { count: 4, kinds: ["multiSelect", "multiSelect", "slider", "slider"] },
+    params: { count: 5, kinds: ["toggle", "multiSelect", "multiSelect", "slider", "slider"] },
     description: "2025 年全年（1 月 1 日～12 月 31 日）全國 A1（24 小時內死亡）與 A2（受傷）交通事故 40 萬件，可依嚴重度與主要肇因篩選；A3 僅財損未納入",
     topics: ["治安", "交通事故", "傷亡", "道路安全"],
   },
@@ -6201,7 +6276,7 @@ const STATIC_LAYER_MANIFEST = {
     source: { kind: "pmtiles", sourceId: "traffic-accidents-2026", url: "./geo/traffic_accidents_2026_v1.pmtiles", sourceLayer: "traffic_accidents_2026", minzoom: 5, maxzoom: 12 },
     legend: "trafficAccidents2026",
     popup: "trafficAccidents2026",
-    params: { count: 4, kinds: ["multiSelect", "multiSelect", "slider", "slider"] },
+    params: { count: 5, kinds: ["toggle", "multiSelect", "multiSelect", "slider", "slider"] },
     description: "2026 年（115 年）全國 A1（24 小時內死亡）與 A2（受傷）交通事故 32 萬件：A1 到 11 月 23 日、A2 到 11 月 2 日，10 月件數偏少約 2 成；可依嚴重度與主要肇因篩選；A3 僅財損未納入",
     topics: ["治安", "交通事故", "傷亡", "道路安全"],
   },

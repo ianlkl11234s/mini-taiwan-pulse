@@ -191,8 +191,9 @@ describe('getStatisticsVisual', () => {
     // 2026-11-27: +10 村里／鄉鎮公司登記與實價登錄彙總（公司家數、每千人家數、地方特色產業、買賣單價中位數、成交筆數 × 村里／鄉鎮）。
     // 2026-12-01: +6 領土格缺口補資料（國土利用公園綠地廣場面積／每人面積／一級用地、健保第五六類身障人數／每千人、行動通信基地臺執照數，皆鄉鎮）。
     // 2026-12-18: +22 用電（部門月、機關、營業／電力／契約容量／電動車、村里）14＋教育程度（戶籍）8。
-    expect(STATISTICS_KEYS).toHaveLength(982);
-    expect(STATISTICS_RENDER_KEYS).toHaveLength(994);
+    // 2026-12-19: +30 交通違規舉發（縣市；項目×指標一個側欄入口）。
+    expect(STATISTICS_KEYS).toHaveLength(1012);
+    expect(STATISTICS_RENDER_KEYS).toHaveLength(1024);
     const uncoveredRenderKeys = STATISTICS_RENDER_KEYS.filter(key => {
       const recipe = statisticsRenderRecipe(key);
       return getStatisticsVisual(key, recipe.label).icon === ChartNoAxesCombined;

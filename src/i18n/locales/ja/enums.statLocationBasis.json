@@ -112,5 +112,6 @@
   "enum.statLocationBasis.台電電表所在村里（舊村里碼對到現行村里；非營業用戶）": "台電の電力メーターがある村里（旧村里コードを現行村里に対応；非営業用）",
   "enum.statLocationBasis.戶籍所在縣市": "戸籍所在の県市",
   "enum.statLocationBasis.戶籍所在鄉鎮市區（由村里列加總）": "戸籍所在の郷鎮市区（村里の合計）",
-  "enum.statLocationBasis.戶籍所在村里（現行界線的身分對應）": "戸籍所在の村里（現行境界への対応）"
+  "enum.statLocationBasis.戶籍所在村里（現行界線的身分對應）": "戸籍所在の村里（現行境界への対応）",
+  "enum.statLocationBasis.舉發機關所在縣市": "取締機関の所在する県市"
 }
