@@ -1007,6 +1007,7 @@ export type GeneratedStaticKey =
   | "legend.civic.schoolEnrNoteUnlocated"
   | "legend.civic.schoolEnrNoteYear"
   | "legend.civic.schoolEnrPeriodChange"
+  | "legend.civic.schoolEnrPeriodIndigenous"
   | "legend.civic.schoolEnrPeriodYear"
   | "legend.civic.schoolEnrUnit"
   | "legend.civic.socialOrgsName"
