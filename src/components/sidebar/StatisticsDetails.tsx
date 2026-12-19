@@ -71,7 +71,7 @@ function coverageLine(health: NonNullable<ReturnType<typeof useStatisticsSnapsho
   // 類別型（最高黨等，單位＝類別碼）把類別碼加總成「未分配」沒有意義，不顯示該段（VPB-4：英文出現 "unallocated 0 category code"）
   const categorical = String(health.currency ?? recipe.unit) === STATISTICS_CATEGORY_CODE_UNIT;
   return i18n.t(categorical ? 'statistics.coverageLineCategorical' : 'statistics.coverageLine', {
-    label: statisticsCoverageStatusLabel(isAgri, i18n), status: statisticsCoverageStatusText(health.coverage_status, i18n, statisticsCoverageAreaLabel(recipe, i18n)),
+    label: statisticsCoverageStatusLabel(isAgri, i18n), status: statisticsCoverageStatusText(health.coverage_status, i18n, statisticsCoverageAreaLabel(recipe, i18n), health.coverage_numerator != null && health.coverage_numerator === health.coverage_denominator),
     numerator: String(health.coverage_numerator ?? '—'), denominator: String(health.coverage_denominator ?? '—'),
     area: statisticsCoverageAreaLabel(recipe, i18n),
     unallocated: statisticsValueLabel(health.unallocated_total, statisticsUnit(String(health.currency ?? recipe.unit), i18n), i18n),

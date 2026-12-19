@@ -33,6 +33,9 @@ describe('統計資訊卡的可用狀態與涵蓋狀態：只顯示白話，不�
     expect(statisticsCoverageStatusText('PARTIAL', undefined, '縣市')).toBe('部分縣市有資料');
     expect(statisticsCoverageStatusText('PARTIAL', undefined, '鄉鎮市區')).toBe('部分鄉鎮市區有資料');
     expect(statisticsCoverageStatusText('PARTIAL')).toBe('部分地區有資料');
+    // 筆數齊全但狀態 PARTIAL（正式資料：交通舉發的署所屬機關）不可寫成「部分縣市有資料」
+    expect(statisticsCoverageStatusText('PARTIAL', undefined, '縣市', true)).toBe('地區齊全，部分項目未納入');
+    expect(statisticsCoverageStatusText('COMPLETE', undefined, '縣市', true)).toBe('完整');
     expect(statisticsCoverageStatusText('SOMETHING_NEW')).toBe('狀態未知');
     expect(statisticsCoverageStatusText(undefined)).toBe('狀態未知');
   });

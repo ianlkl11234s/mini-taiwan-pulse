@@ -115,5 +115,6 @@
   "statistics.legend.coveragePartial": "涵蓋不完整",
   "statistics.legend.missingShort": "無資料",
   "statistics.legend.suppressedShort": "遮蔽",
-  "statistics.coverage.partialArea": "部分{area}有資料"
+  "statistics.coverage.partialArea": "部分{area}有資料",
+  "statistics.coverage.partialItems": "地區齊全，部分項目未納入"
 }

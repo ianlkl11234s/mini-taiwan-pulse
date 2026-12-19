@@ -115,5 +115,6 @@
   "statistics.legend.coveragePartial": "カバー範囲は一部のみ",
   "statistics.legend.missingShort": "データなし",
   "statistics.legend.suppressedShort": "秘匿",
-  "statistics.coverage.partialArea": "一部の{area}にのみデータあり"
+  "statistics.coverage.partialArea": "一部の{area}にのみデータあり",
+  "statistics.coverage.partialItems": "地域は揃っているが一部の項目は対象外"
 }

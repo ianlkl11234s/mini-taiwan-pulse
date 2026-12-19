@@ -57,9 +57,11 @@ export function statisticsAvailabilityLabel(value: string, i18n?: I18nContext): 
   return i18n ? enumLabel('statAvailability', code, zh, i18n) : zh;
 }
 /** 涵蓋狀態：COMPLETE＝完整；PARTIAL＝部分{層級}有資料（層級依圖層是縣市、鄉鎮或村里，沒傳層級就用「地區」）；其他一律「狀態未知」。 */
-export function statisticsCoverageStatusText(value: string | undefined, i18n?: I18nContext, area?: string): string {
+export function statisticsCoverageStatusText(value: string | undefined, i18n?: I18nContext, area?: string, areasAllCovered = false): string {
   if (value === 'COMPLETE') return i18n ? enumLabel('statCoverage', 'COMPLETE', '完整', i18n) : '完整';
   if (value === 'PARTIAL') {
+    // 涵蓋筆數＝應有筆數但狀態仍是 PARTIAL（例：署所屬機關不歸縣市）：地區齊全，缺的是項目，不能寫成「部分地區有資料」。
+    if (areasAllCovered) return ui(i18n, 'statistics.coverage.partialItems', '地區齊全，部分項目未納入', {});
     if (area) return ui(i18n, 'statistics.coverage.partialArea', '部分{area}有資料', { area: i18n?.active === 'en' ? area.toLowerCase() : area });
     return i18n ? enumLabel('statCoverage', 'PARTIAL', '部分地區有資料', i18n) : '部分地區有資料';
   }
