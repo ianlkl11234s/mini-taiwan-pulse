@@ -66,6 +66,10 @@ export function statisticsCoverageStatusLabel(isAgri: boolean, i18n: LocaleSnaps
 export function statisticsSelectedTupleAreaLabel(recipe: Pick<StatisticsRecipe, 'level'> & { datasetId?: string; dataset_id?: string }, i18n: LocaleSnapshot = localeStore.getSnapshot()): string {
   return i18n.t((recipe.datasetId ?? recipe.dataset_id) === LIVESTOCK_TOWNSHIP_STATISTICS_DATASET ? 'statistics.tuple.livestockTownship' : 'statistics.tuple.region');
 }
+/** 發布的涵蓋狀態不是 COMPLETE 就是不完整：分子＝分母不代表底層資料完整（上游 PARTIAL 會被保留，例 22 縣市都有觀測值但仍是 PARTIAL） */
+export function statisticsCoverageIncomplete(health: { coverage_status?: string | null } | null | undefined): boolean {
+  return Boolean(health?.coverage_status) && health!.coverage_status !== 'COMPLETE';
+}
 /** 覆蓋狀態整行（圖例與說明框共用） */
 function coverageLine(health: NonNullable<ReturnType<typeof useStatisticsSnapshot>['health']>, isAgri: boolean, recipe: Pick<StatisticsRecipe, 'level'> & { unit: string }, i18n: LocaleSnapshot): string {
   // 類別型（最高黨等，單位＝類別碼）把類別碼加總成「未分配」沒有意義，不顯示該段（VPB-4：英文出現 "unallocated 0 category code"）
@@ -294,9 +298,9 @@ export function StatisticsLegendView({ layerKey, storeKey = layerKey, part }: { 
   const atlasStatus = atlas ? atlasStatusLegendRows(atlas).filter(({ kind }) => part === 'notes' || present(kind)).map(row => ({ ...row, full: statisticsLegendNote(row.label, i18n) })) : [];
   const availability = state.health?.availability;
   const health = state.health;
-  const coverageIncomplete = Boolean(health?.coverage_status) && health!.coverage_status !== 'COMPLETE'
-    && !(health!.coverage_numerator != null && health!.coverage_numerator === health!.coverage_denominator);
-  const coverageShort = coverageIncomplete && health!.coverage_numerator != null && health!.coverage_denominator != null
+  const coverageIncomplete = statisticsCoverageIncomplete(health);
+  // 分子＝分母但狀態仍非 COMPLETE：不能顯示「22 / 22」像是完整，只說涵蓋不完整，細節在說明裡
+  const coverageShort = coverageIncomplete && health!.coverage_numerator != null && health!.coverage_denominator != null && health!.coverage_numerator !== health!.coverage_denominator
     ? tr('statistics.legend.coverageShort', { numerator: health!.coverage_numerator.toLocaleString(i18n.active), denominator: health!.coverage_denominator.toLocaleString(i18n.active), area: statisticsCoverageAreaLabel(recipe, i18n) })
     : coverageIncomplete ? tr('statistics.legend.coveragePartial') : null;
   const fullSwatchRows = <>
@@ -351,7 +355,7 @@ export function StatisticsLegendView({ layerKey, storeKey = layerKey, part }: { 
     {loadState}
     {rows}
     {shortSwatchRows}
-    <LegendNotesDisclosure resetKey={`${layerKey}|${state.selection?.indicatorId ?? ''}`}>{!atlas && fullSwatchRows}{notesBody}</LegendNotesDisclosure>
+    <LegendNotesDisclosure resetKey={`${layerKey}|${state.selection?.indicatorId ?? ''}`}>{coverageIncomplete && health && <span>{coverageLine(health, Boolean(agri), recipe, i18n)}</span>}{!atlas && fullSwatchRows}{notesBody}</LegendNotesDisclosure>
   </div></LegendFillOpacityCtx.Provider>;
 }
 
