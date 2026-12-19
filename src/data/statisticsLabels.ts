@@ -38,13 +38,14 @@ export function statisticsPeriodLabel(release: Pick<StatisticsRelease, 'period_s
  * health.availability（資料可用狀態）與 coverage_status（涵蓋狀態）的顯示文字：只顯示白話，不顯示英文代碼。
  * 已知代碼來源：gis-platform migration 410 的 availability CHECK（CURRENT／STALE／PARTIAL／ERROR／DENIED）、
  * 缺紀錄時 get_stat_health 補 UNKNOWN；coverage 取 bundle provenance.coverage 的 status（目前只有 COMPLETE／PARTIAL）。
+ * CURRENT 只代表這份資料可用：上游歷史期別多半也標 CURRENT，不可譯成「最新期別」。
  * 未知代碼一律顯示「狀態未知」，不冒充完整或最新；新增代碼要同步補這裡與 enum.statAvailability／enum.statCoverage 三語（測試會擋）。
  */
 export const STATISTICS_AVAILABILITY_CODES = ['CURRENT', 'STALE', 'PARTIAL', 'DENIED', 'ERROR', 'UNKNOWN'] as const;
 export const STATISTICS_COVERAGE_CODES = ['COMPLETE', 'PARTIAL', 'UNKNOWN'] as const;
 type AvailabilityCode = typeof STATISTICS_AVAILABILITY_CODES[number];
 const AVAILABILITY_LABELS: Record<AvailabilityCode, string> = {
-  CURRENT: '最新期別',
+  CURRENT: '資料可用',
   STALE: '歷史期別（已有較新期別，數值本身不受影響）',
   PARTIAL: '部分資料（缺值或未分配項目不補 0，詳見來源說明）',
   DENIED: '來源未開放存取',

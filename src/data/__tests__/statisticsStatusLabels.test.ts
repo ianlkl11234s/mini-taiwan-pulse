@@ -25,7 +25,7 @@ describe('統計資訊卡的可用狀態與涵蓋狀態：只顯示白話，不�
   });
 
   it('中文：已知代碼是白話、未知代碼顯示「狀態未知」', () => {
-    expect(statisticsAvailabilityLabel('CURRENT')).toBe('最新期別');
+    expect(statisticsAvailabilityLabel('CURRENT')).toBe('資料可用');
     expect(statisticsAvailabilityLabel('STALE')).toMatch(/^歷史期別/);
     for (const code of STATISTICS_AVAILABILITY_CODES) expect(statisticsAvailabilityLabel(code), code).not.toMatch(CODE);
     expect(statisticsAvailabilityLabel('SOMETHING_NEW')).toBe('狀態未知');

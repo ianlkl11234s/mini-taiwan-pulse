@@ -6,7 +6,7 @@
   "enum.statLevel.statistical_l1": "第1級統計区",
   "enum.statLevel.statistical_l2": "第2級統計区",
   "enum.statLevel.prosecutor_district": "地方検察署の管轄区",
-  "enum.statAvailability.CURRENT": "最新の期間",
+  "enum.statAvailability.CURRENT": "利用可能",
   "enum.statAvailability.STALE": "過去の期間（より新しい期間あり。数値自体には影響なし）",
   "enum.statAvailability.PARTIAL": "一部のデータ（欠損・未配分の項目は0で補わない。詳細は出典の説明を参照）",
   "enum.statDim.crop": "作物",

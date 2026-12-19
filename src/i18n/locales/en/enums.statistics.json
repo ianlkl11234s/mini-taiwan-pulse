@@ -6,7 +6,7 @@
   "enum.statLevel.statistical_l1": "Level-1 statistical area",
   "enum.statLevel.statistical_l2": "Level-2 statistical area",
   "enum.statLevel.prosecutor_district": "District Prosecutors' Office jurisdiction",
-  "enum.statAvailability.CURRENT": "Latest period",
+  "enum.statAvailability.CURRENT": "Available",
   "enum.statAvailability.STALE": "Historical period (a newer period exists; the values are not affected)",
   "enum.statAvailability.PARTIAL": "Partial data (missing or unallocated items are not filled with 0; see the source notes)",
   "enum.statDim.crop": "Crop",
