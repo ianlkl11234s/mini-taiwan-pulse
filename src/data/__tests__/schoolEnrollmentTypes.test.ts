@@ -1,3 +1,5 @@
+import { OVERLAY_REGISTRY } from "../../map/overlayRegistry";
+import { withPointSpec } from "../../map/pointSpec";
 import { describe, expect, it } from "vitest";
 import {
   SCHOOL_ENROLLMENT_UNLOCATED, SCHOOL_LEVEL_OPTIONS, SCHOOL_SIZE_STOPS, SCHOOL_YEARS, schoolChangeColors, schoolEnrollmentColor, schoolEnrollmentFilter,
@@ -77,6 +79,15 @@ describe("學校學生數：缺值不當 0、對照表以外的索引不畫", ()
     expect(JSON.stringify(schoolEnrollmentColor(true, { mode: 1, year: 0 }))).toContain(NEUTRAL_FILL);
     const stroke = JSON.stringify(schoolEnrollmentStroke(true, { mode: 1, year: 0 }).color);
     expect(stroke).toContain(schoolNeutral(true));
+  });
+  it("空心圈的灰框經過全站點圖層規則（withPointSpec）後仍是灰色，不被換成標準外框", () => {
+    const config = withPointSpec(OVERLAY_REGISTRY.find((c) => c.id === "eduSchoolEnrollment")!);
+    for (const mode of [1, 2]) {
+      const color = config.layers[0]!.paint(true, { schoolEnrollmentModeIdx: mode, schoolEnrollmentYearIdx: 0 })["circle-stroke-color"] as unknown[];
+      expect(color[0]).toBe("case");
+      expect((color[1] as unknown[])[0]).toBe("!");
+      expect(color[2]).toBe(schoolNeutral(true));
+    }
   });
   it("十年增減 6 級色：相鄰級拉開（RGB 距離 > 60），與灰色框 > 40（灰色另以空心小圈區隔）", () => {
     const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
