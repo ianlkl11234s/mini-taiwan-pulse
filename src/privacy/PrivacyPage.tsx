@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { LOCALES, SUPPORTED_LOCALES, type Locale } from "../i18n/locales";
+import { choiceLabels, readChoice, saveChoice, type AnalyticsChoice } from "./analyticsChoice";
 import { ISSUES_URL, PRIVACY_DOCS, PRIVACY_UPDATED } from "./privacyContent";
 import { PRIVACY_LOCALE_STORAGE_KEY, htmlLangOf } from "./privacyLocale";
 
@@ -7,6 +8,14 @@ import { PRIVACY_LOCALE_STORAGE_KEY, htmlLangOf } from "./privacyLocale";
 export function PrivacyPage({ initialLocale }: { initialLocale: Locale }) {
   const [locale, setLocale] = useState<Locale>(initialLocale);
   const doc = PRIVACY_DOCS[locale];
+  const [choice, setChoice] = useState(readChoice);
+  const [failed, setFailed] = useState(false);
+  const labels = choiceLabels[locale];
+  function chooseAnalytics(value: AnalyticsChoice) {
+    const saved = saveChoice(value);
+    setFailed(!saved);
+    if (saved) setChoice(value);
+  }
 
   useEffect(() => {
     document.documentElement.lang = htmlLangOf(locale);
@@ -46,6 +55,16 @@ export function PrivacyPage({ initialLocale }: { initialLocale: Locale }) {
           {section.paragraphs.map((text) => <p key={text}>{text}</p>)}
           {section.items && <ul>{section.items.map((text) => <li key={text}>{text}</li>)}</ul>}
           {section.notes?.map((text) => <p key={text}>{text}</p>)}
+          {section.id === "usage" && (
+            <>
+              <p>{labels.message}</p>
+              <div className="privacy-seg" role="group" aria-label="Google Analytics">
+                <button type="button" aria-pressed={choice === "denied"} onClick={() => chooseAnalytics("denied")}>{labels.deny}</button>
+                <button type="button" aria-pressed={choice === "granted"} onClick={() => chooseAnalytics("granted")}>{labels.allow}</button>
+              </div>
+              {failed && <p role="status">{labels.error}</p>}
+            </>
+          )}
           {section.id === "contact" && (
             <p><a href={ISSUES_URL} target="_blank" rel="noopener noreferrer">{doc.contactLink}</a></p>
           )}
