@@ -151,6 +151,8 @@
 6. **R6 箭頭沒對到軌道**
    → 量距離只差 <0.4px，問題不在座標；根因是底圖切換時 RailTracksHost 沒重建。先量再猜。（REFLECTIONS 2026-10-06～15）
 
+- [國五立體車流](./features/freeway-gantry-replay/n5-3d.md) 的效能比較要在主站同一鏡頭切換原生線色與模型，獨立 Three.js 頁面量不到共用底圖的成本。
+
 **資料與管線**
 7. **警察等時圈從 convex 改 concave(0.5)＋dissolve**
    → 26,644 片降到 73 片、14 MB 降到 5.8 MB，從不能用變成能用，現在是 Mode B 預設。（REFLECTIONS 2026-07-01 警政；[PRINCIPLES「Isochrone Mode B」](../.claude/memory/PRINCIPLES.md#isochrone-mode-b-的預設就是-concave_hull05--buffer--dissolve2026-07-01)）
