@@ -5276,6 +5276,7 @@ export type GeneratedStaticKey =
   | "popup.education.enrCoord_mingle_113_other_code"
   | "popup.education.enrCoord_mingle_113_same_code_other_level"
   | "popup.education.enrIndigenous"
+  | "popup.education.enrIndigenousYear"
   | "popup.education.enrLowBase"
   | "popup.education.enrMore"
   | "popup.education.enrNoRow"

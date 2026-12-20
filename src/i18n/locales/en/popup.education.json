@@ -59,6 +59,7 @@
   "popup.education.enrMore": "More information",
   "popup.education.enrCode": "School code",
   "popup.education.enrIndigenous": "Indigenous student share band",
+  "popup.education.enrIndigenousYear": "Indigenous student share band, school year {year} (ROC {roc})",
   "popup.education.enrUnlocated": "{n} units are not yet located and not on the map",
   "popup.education.enrNote": "Counts are Ministry of Education school-level data; missing data is not 0 students; Indigenous students are given only as bands.",
   "popup.education.enrChg_not_comparable": "School code changed or merged; ten-year change is not comparable",
