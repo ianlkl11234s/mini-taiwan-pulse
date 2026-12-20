@@ -9,6 +9,7 @@ import { useLocale } from "../state/localeStore";
 import { countryDef } from "../constants/countries";
 import { alignLocalInstant, countryClockTimeZone, localClockForCountry, type LocalClock, type LocalClockSource } from "../lib/localClock";
 import { DEFAULT_TIME_ZONE, zonedDateKey } from "../lib/zonedTime";
+import { trackMapEvent } from "../lib/googleAnalytics";
 import { SLOTS, slotParts } from "./intel/intelTokens";
 import { TimeAxis } from "./timeline/TimeAxis";
 import { TimelineShell } from "./timeline/TimelineShell";
@@ -229,7 +230,10 @@ export function TimelineControls({
               <button
                 type="button"
                 className="tl3-btn tl3-btn--primary tl3-btn--play"
-                onClick={onToggle}
+                onClick={() => {
+                  if (!playing) trackMapEvent("timeline_play");
+                  onToggle();
+                }}
                 title={playing ? t("timeline.pause") : t("timeline.play")}
                 aria-label={playing ? t("timeline.pause") : t("timeline.play")}
               >

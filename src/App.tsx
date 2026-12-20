@@ -63,6 +63,8 @@ import { isStatisticsChoropleth, type StatisticsChoroplethKey } from "./data/sta
 import { shouldClearFeatureInfoForLayerClick, type LayerClickIntent } from "./lib/statisticsPopupSelection";
 import { resolveStatisticsModeForUrl, statisticsDisplayModeStore } from "./state/statisticsDisplayModeStore";
 import { applyPresentationUrlEntries, presentationUrlEntries } from "./state/statisticsPresentationStore";
+import { AnalyticsPrompt } from "./components/AnalyticsChoice";
+import { trackMapEvent } from "./lib/googleAnalytics";
 import { sessionTracker } from "./lib/sessionTracker";
 import { useDataRegistry } from "./hooks/useDataRegistry";
 import { useThreeJsLayers } from "./hooks/useThreeJsLayers";
@@ -286,6 +288,7 @@ export default function App() {
   }, []);
   /** 並排左側 chip 換國家：同圖層面板選國家（切 countryStore）＋飛到該國上次的鏡頭 */
   const handleLeftCountry = useCallback((code: CountryCode, mode: CountryFlyMode = "remembered") => {
+    if (countryStore.getSnapshot() !== code) trackMapEvent("country_change", code);
     countryStore.set(code);
     handleCountryFly(code, mode);
   }, [handleCountryFly]);
@@ -2052,6 +2055,13 @@ export default function App() {
     return true;
   }, []);
 
+  const trackLayerOpen = useCallback((key: keyof LayerVisibility) => {
+    if (!privateViewRef.current && !layerVisibilityRef.current[key] && layerVisibilityStore.getAll()[key]
+      && !GATED_LAYERS.has(key) && !RELEASE_HOLD_LAYERS.has(key) && !layerGates?.has(key)) {
+      trackMapEvent("layer_open", key);
+    }
+  }, [layerGates, layerVisibilityRef]);
+
   const handleLayerClick = useCallback((layer: keyof LayerVisibility, intent?: LayerClickIntent) => {
     if (handleGatedIntercept(layer)) return;
     const isVisible = layerVisibilityRef.current[layer];
@@ -2060,6 +2070,7 @@ export default function App() {
       if (isStatisticsChoropleth(layer)) setLayerVisibility((prev) => statisticsDisplayModeStore.enable(layer, prev));
       else setLayerVisibility((prev) => ({ ...prev, [layer]: true }));
       setExpandedLayer(layer as ExpandableLayerKey);
+      trackLayerOpen(layer);
       sessionTracker.logWithSnapshot("layer_toggle", { layer, on: true }, layerVisibilityRef.current);
     } else {
       setExpandedLayer((prevExpanded) =>
@@ -2069,7 +2080,7 @@ export default function App() {
     // 點 layer 時自動關掉即時情報 / 衛星情報 panel（與點 location 一致）
     setIntelOpen(false);
     satelliteConsoleStore.setOpen(false);
-  }, [layerVisibilityRef, setLayerVisibility, handleGatedIntercept, setFeatureInfo]);
+  }, [layerVisibilityRef, setLayerVisibility, handleGatedIntercept, setFeatureInfo, trackLayerOpen]);
 
   const handleToggleVisibility = useCallback((layer: keyof LayerVisibility) => {
     // 已開啟的圖層允許關閉；只攔截「開啟」意圖（gated 且非 owner 恆為關閉態，故等同全攔）
@@ -2078,10 +2089,11 @@ export default function App() {
     if (shouldClearFeatureInfoForLayerClick(layer, undefined, wasVisible)) setFeatureInfo(null);
     if (isStatisticsChoropleth(layer)) setLayerVisibility((prev) => statisticsDisplayModeStore.setVisible(layer, !wasVisible, prev));
     else toggleVisibility(layer);
+    if (!wasVisible) trackLayerOpen(layer);
     sessionTracker.logWithSnapshot("layer_toggle", { layer, on: !wasVisible }, layerVisibilityRef.current);
     setIntelOpen(false);
     satelliteConsoleStore.setOpen(false);
-  }, [toggleVisibility, layerVisibilityRef, handleGatedIntercept, setFeatureInfo]);
+  }, [toggleVisibility, layerVisibilityRef, handleGatedIntercept, setFeatureInfo, trackLayerOpen]);
 
   const handleDisplayModeChange = useCallback((mode: DisplayMode) => {
     setDisplayMode(mode);
@@ -2123,16 +2135,18 @@ export default function App() {
         for (const key of ordinaryKeys) next[key] = value;
         return next;
       });
+      if (value) new Set(effectiveKeys).forEach(trackLayerOpen);
       sessionTracker.logWithSnapshot(
         "layer_toggle",
         { bulk: true, keys: effectiveKeys, on: value },
         layerVisibilityRef.current,
       );
     },
-    [setLayerVisibility, layerVisibilityRef, setFeatureInfo, setExpandedLayer],
+    [setLayerVisibility, layerVisibilityRef, setFeatureInfo, setExpandedLayer, trackLayerOpen],
   );
   // 地球總覽國家卡（§5.47）：「切換到 X」同國家選單選國家（切主體＋飛預設鏡頭）；「打開」再確保國家包、開圖層、圖層面板跳到該國
   const handleGlobeSwitchCountry = useCallback((code: CountryCode) => {
+    if (countryStore.getSnapshot() !== code) trackMapEvent("country_change", code);
     countryStore.set(code);
     handleCountryFly(code, "default");
   }, [handleCountryFly]);
@@ -2141,6 +2155,7 @@ export default function App() {
   const handleGlobeOpenLayer = useCallback((code: CountryCode, key: keyof LayerVisibility, camera?: HighlightCamera) => {
     const isLatest = globeOpenGate();
     if (camera) {
+      if (countryStore.getSnapshot() !== code) trackMapEvent("country_change", code);
       countryStore.set(code);
       mapRef.current?.flyTo({ center: [camera.center[0], camera.center[1]], zoom: camera.zoom, pitch: 0, bearing: 0, speed: 1.0 });
     } else {
@@ -2672,6 +2687,7 @@ export default function App() {
 
   return (
     <div style={{ position: "relative", width: "100vw", height: "100vh" }}>
+      {!showLoadingScreen && <AnalyticsPrompt locale={i18n.locale} />}
       {showLoadingScreen && <LoadingScreen phase={bootPhase as Exclude<BootPhase, "gone">} isDarkTheme={isDarkTheme} />}
       <TransientNotice />
       <NewVersionNotice busy={showLoadingScreen || captureMode || chatOpen || agentActivityVisible || timeline.playing || eqReplayPlaying || historicalPlaying} measure={measure} isDarkTheme={isDarkTheme} isMobile={isMobile} />

@@ -11,6 +11,7 @@ import { AddressAttribution } from "./AddressAttribution";
 import { localizeSectionTitle } from "../../i18n/layerText";
 import { useRailTheme } from "./railTheme";
 import { useAllCountryPacks } from "../../countries/packs";
+import { trackMapEvent } from "../../lib/googleAnalytics";
 
 const LIMIT = 8;
 const KIND_KEY = { county: "placeSearch.kind.county", town: "placeSearch.kind.town", village: "placeSearch.kind.village" } as const;
@@ -83,7 +84,10 @@ export function UnifiedSearchResults({ query, indexState, lockedKeys, onPickPlac
               ? `${t("addressSearch.ownerOnly")} · ${t(hit.ownerTag === "t" ? "addressSearch.owner.tgos" : "addressSearch.owner.registry")}`
               : hit.source === "osm" ? "OpenStreetMap" : t("addressSearch.source.gov"),
           ].join(" · ")}
-          onClick={() => onPickPlace(addressToPlace(hit))}
+          onClick={() => {
+            trackMapEvent("search_use");
+            onPickPlace(addressToPlace(hit));
+          }}
         />
       ))}
       {indexState.status === "ready" && places.length === 0 && addressHits.length === 0 && address.status === "idle" && <EmptyLine text={t("placeSearch.noPlaces")} />}
@@ -93,7 +97,10 @@ export function UnifiedSearchResults({ query, indexState, lockedKeys, onPickPlac
           icon={place.kind === "station" ? TrainFront : MapPin}
           name={place.label}
           subtitle={place.kind === "station" ? place.parent : [place.parent, t(KIND_KEY[place.kind])].filter(Boolean).join(" · ")}
-          onClick={() => onPickPlace(place)}
+          onClick={() => {
+            trackMapEvent("search_use");
+            onPickPlace(place);
+          }}
         />
       ))}
       {address.status === "ready" && addressHits.length > 0 && (
@@ -107,7 +114,10 @@ export function UnifiedSearchResults({ query, indexState, lockedKeys, onPickPlac
           icon={Layers}
           name={i18n.active === "zh-TW" ? layer.label : i18n.lookup(`layer.${layer.key}`) ?? layer.label}
           subtitle={[layer.theme, layer.group].filter((v): v is string => !!v).map((v) => localizeSectionTitle(v, i18n)).join(" · ")}
-          onClick={() => onPickLayer(layer)}
+          onClick={() => {
+            trackMapEvent("search_use");
+            onPickLayer(layer);
+          }}
         />
       ))}
     </div>
