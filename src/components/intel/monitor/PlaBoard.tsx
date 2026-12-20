@@ -1,3 +1,4 @@
+import { useWatchValue } from "./monitorTopics";
 import { useCallback, useMemo, useState } from "react";
 import { COLORS, FONT_CJK, FONT_DATA } from "../intelTokens";
 import { RADIUS, FONT_SIZE } from "../../../styles/designTokens";
@@ -61,6 +62,12 @@ export function PlaBoard({ open }: Props) {
   const kinds = kindsQuery.data;
 
   const latest = days.length ? days[days.length - 1]! : null;
+  const watchValue = useMemo(() => daysQuery.status !== "ready" || !latest || latest.sorties === null ? null : {
+    day: latest.reportDate,
+    value: latest.sorties,
+    history: days.map((day) => ({ day: day.reportDate, value: day.sorties })),
+  }, [days, daysQuery.status, latest]);
+  useWatchValue("plaBoard", watchValue);
   const v2 = useMonitorV2();
   // 資料期別＝最新 report_date（YYYY-MM-DD → MM/DD）；資料日期＝該日台灣 00:00（日報，>2 天過期）
   const latestMs = latest ? Date.parse(`${latest.reportDate}T00:00:00+08:00`) : NaN;

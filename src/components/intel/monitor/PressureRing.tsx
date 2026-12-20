@@ -69,7 +69,7 @@ export function PressureRing({
       </svg>
       <div
         style={{
-          position: "absolute", inset: 0, display: "flex", flexDirection: "column",
+          position: "absolute", inset: 0, display: "flex", flexDirection: "column", lineHeight: v2 ? 1.25 : undefined,
           alignItems: "center", justifyContent: "center", gap: 1,
         }}
       >

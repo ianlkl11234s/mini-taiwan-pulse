@@ -61,7 +61,7 @@ function NewsFeedPanelInner({
         ? { color: palette.statusErr, background: withAlpha(palette.statusErr, 0.16), border: withAlpha(palette.statusErr, 0.45), animation: "none" }
         : { color: palette.textMuted, background: neutralFill(0.05, palette.isDark), border: palette.borderMid, animation: "none" };
   return (
-    <div
+    <div className="monitor-feed"
       style={{
         height: "100%", minHeight: 0,
         display: "flex", flexDirection: "column", overflow: "hidden",
@@ -143,7 +143,7 @@ function NewsFeedPanelInner({
       />
 
       <div
-        className="mtp-scroll"
+        className="mtp-scroll monitor-stories"
         style={{ flex: 1, minHeight: 0, overflowY: "auto", padding: "12px 14px 16px" }}
       >
         {events.length === 0 ? (

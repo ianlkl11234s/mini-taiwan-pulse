@@ -123,7 +123,7 @@ export function FoodPriceBoard({ open }: Props) {
           </div>
         ) : (
           <>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 9, flex: 1, minHeight: 0 }}>
+            <div className="monitor-food" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 9, flex: 1, minHeight: 0 }}>
               {ORDER.map((key) => {
                 const s = summary.find((x) => x.indicator === key);
                 if (!s) return null;
@@ -142,7 +142,7 @@ export function FoodPriceBoard({ open }: Props) {
                 </span>
               )}
               {i18n.t("monitor.food.footerBase", { days: WINDOW })}
-              {totalAlerts > 0 ? i18n.t("monitor.food.alertsSome", { count: totalAlerts }) : alertsKnown || !v2 ? i18n.t("monitor.food.alertsNone") : ""}
+              <span className="monitor-food-alerts">{totalAlerts > 0 ? i18n.t("monitor.food.alertsSome", { count: totalAlerts }) : alertsKnown || !v2 ? i18n.t("monitor.food.alertsNone") : ""}</span>
               {i18n.t("monitor.food.noBeef")}
             </div>
           </>
@@ -236,7 +236,7 @@ function IndexCell({ s, series, muted }: { s: FoodPriceSummary; series: FoodPric
       <Sparkline series={series} color={color} />
 
       {/* 底部：異常天數（方向分離）+ YoY */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 4 }}>
+      <div className="monitor-food-stats" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 4 }}>
         <div style={{ display: "flex", gap: 5, fontFamily: FONT_DATA, fontSize: fs(v2, 8.5) }}>
           {hiDays != null && hiDays > 0 && (
             <span style={{ color: theme.text(FOOD_ALERT_HIGH) }} title={i18n.t("monitor.food.highTip")}>

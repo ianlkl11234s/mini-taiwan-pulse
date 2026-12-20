@@ -1281,6 +1281,35 @@ export default defineConfig({
     __APP_BUILD__: JSON.stringify(APP_BUILD_ID),
   },
   plugins: [
+    // Worktree preview only. Public feeds do not allow direct cross-origin browser reads.
+    // Never forward cookies, credentials, query strings or a caller-specified URL.
+    {
+      name: "monitor-public-feeds",
+      apply: "serve",
+      configureServer(server) {
+        const feeds = new Map([
+          ["/__monitor/taoyuan", "https://odp.taoyuan-airport.com/dataset/2025102001?format=csv"],
+          ["/__monitor/wateroff", "https://web.water.gov.tw/wateroffapi/openData/export/json"],
+          ["/__monitor/river-levels", "https://opendata.wra.gov.tw/api/v2/39ad439a-f7aa-4fd4-b1a7-e4622852cc69?format=JSON&sort=_importdate+asc"],
+        ]);
+        server.middlewares.use(async (req, res, next) => {
+          const url = feeds.get(req.url ?? "");
+          if (!url || req.method !== "GET") return next();
+          try {
+            const feed = await fetch(url, { signal: AbortSignal.timeout(14000), redirect: "error" });
+            if (!feed.ok) throw new Error("feed unavailable");
+            const body = await feed.text();
+            res.setHeader("Content-Type", "text/plain; charset=utf-8");
+            res.setHeader("X-Content-Type-Options", "nosniff");
+            res.setHeader("Cache-Control", "no-store");
+            res.end(body);
+          } catch {
+            res.statusCode = 502;
+            res.end("Source unavailable");
+          }
+        });
+      },
+    },
     react(),
     emitVersionJson(),
     serveLockedPublicAssetsFromR2(),
