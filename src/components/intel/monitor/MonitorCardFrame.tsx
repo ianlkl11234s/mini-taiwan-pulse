@@ -63,12 +63,14 @@ export function formatMonitorTime(ms: number, nowMs: number = Date.now()): strin
 }
 
 export function MonitorCardFrame({
-  title, en, widgetId, children, bare = false,
+  title, en, widgetId, children, action, detail, bare = false,
 }: {
   title: string;
   en: string;
   widgetId: string;
   children: ReactNode;
+  action?: ReactNode;
+  detail?: ReactNode;
   /** 舊版樣式：保留同一棵 React 樹（切換樣式不 remount 內容），只是不畫框與標題列（display: contents） */
   bare?: boolean;
 }) {
@@ -83,7 +85,8 @@ export function MonitorCardFrame({
           <span className="mtp-mcard__zh">{title}</span>
           <span className="mtp-mcard__en">{en}</span>
         </span>
-        {(pillLabel || timeLabel) && (
+        {action}
+        {!detail && (pillLabel || timeLabel) && (
           <span className="mtp-mcard__meta">
             {pillLabel && <span className={`mtp-mcard__pill mtp-mcard__pill--${kind}`}>{pillLabel}</span>}
             {timeLabel && (
@@ -92,7 +95,8 @@ export function MonitorCardFrame({
           </span>
         )}
       </header>}
-      <div className="mtp-mcard__body">
+      {detail}
+      <div className="mtp-mcard__body" style={detail ? { display: "none" } : undefined}>
         <HeaderSlotContext.Provider value={setSlot}>{children}</HeaderSlotContext.Provider>
       </div>
     </section>

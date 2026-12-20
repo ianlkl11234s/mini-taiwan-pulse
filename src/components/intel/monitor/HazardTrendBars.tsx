@@ -221,7 +221,7 @@ export function HazardTrendBars({
           );
         })}
       </div>
-      {!bare && <div
+      {!bare && <div className="monitor-axis"
         style={{
           display: "flex", justifyContent: "space-between", gap: 4,
           fontFamily: FONT_DATA, fontSize: fs(v2, 8), color: theme.p.textFaint,
@@ -230,7 +230,7 @@ export function HazardTrendBars({
         }}
       >
         <span style={v2 ? NOWRAP : undefined}>{bars[0]?.label}</span>
-        {footer && <span style={v2 ? { ...NOWRAP, textAlign: "center" } : { textAlign: "center" }}>{footer}</span>}
+        {footer && <span className="monitor-axis-note" style={v2 ? { ...NOWRAP, textAlign: "center" } : { textAlign: "center" }}>{footer}</span>}
         <span style={v2 ? NOWRAP : undefined}>{bars[bars.length - 1]?.label}</span>
       </div>}
       {tip.node}

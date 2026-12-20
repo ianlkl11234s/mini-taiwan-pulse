@@ -81,7 +81,7 @@ export function IntelFilters({
   const selectBg = palette.isDark ? "rgba(0,0,0,0.45)" : LIGHT.controlBg;
 
   return (
-    <div
+    <div className="monitor-filters"
       style={{
         flexShrink: 0,
         padding: "10px 14px",
@@ -92,7 +92,7 @@ export function IntelFilters({
       }}
     >
       {/* category chips */}
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
+      <div className="monitor-categories" style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
         <button onClick={onResetCats} style={chip(cats.length === 0, palette, v2)}>
           {t("intel.filters.all")}
         </button>
@@ -134,7 +134,7 @@ export function IntelFilters({
       </div>
 
       {/* time range + 相關度（同一橫排） */}
-      <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+      <div className="monitor-ranges" style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
         <span style={{ fontFamily: FONT_CJK, fontSize: fs(v2, FONT_SIZE.sm), color: palette.textFaint }}>{t("intel.filters.recent")}</span>
         <div
           style={{
@@ -147,7 +147,7 @@ export function IntelFilters({
           }}
         >
           {TIME_OPTS.map((o) => (
-            <button key={o.k} onClick={() => onTimeRange(o.k)} style={segBtn(timeRange === o.k, palette, v2)}>
+            <button key={o.k} aria-pressed={timeRange === o.k} onClick={() => onTimeRange(o.k)} style={segBtn(timeRange === o.k, palette, v2)}>
               {o.label}
             </button>
           ))}
@@ -170,7 +170,7 @@ export function IntelFilters({
               [0, t("intel.filters.all")], [2, t("intel.filters.relLocalPlus")], [3, enumLabel("intel.gis", 3, "重大", i18n)],
             ] as const
           ).map(([v, label]) => (
-            <button key={v} onClick={() => onMinRelevance(v)} style={segBtn(minRelevance === v, palette, v2)}>
+            <button key={v} aria-pressed={minRelevance === v} onClick={() => onMinRelevance(v)} style={segBtn(minRelevance === v, palette, v2)}>
               {label}
             </button>
           ))}

@@ -131,7 +131,7 @@ export function TimelineDock({
       }}
     >
       {/* top row */}
-      <div style={{ display: "flex", alignItems: "center", flexWrap: v2 ? "wrap" : "nowrap", gap: 10, marginBottom: 8, flexShrink: 0 }}>
+      <div className="monitor-timeline-tools" style={{ display: "flex", alignItems: "center", flexWrap: v2 ? "wrap" : "nowrap", gap: 10, marginBottom: 8, flexShrink: 0 }}>
         {!v2 && (
           <span
             style={{

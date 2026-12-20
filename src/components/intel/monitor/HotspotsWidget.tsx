@@ -106,7 +106,7 @@ export function HotspotsWidget({ events, countyByEventId, onPickHotspot, trendin
   return (
     <Widget>
       {!v2 && <SectionLabel>{i18n.t("monitor.hotspots.title")}</SectionLabel>}
-      <div style={{ display: "flex", flexDirection: "column", gap: 7 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: v2 ? 5 : 7 }}>
         {ranked.slice(0, 5).map((r, i) => {
           const cat = getNewsCategoryDef(r.topCat);
           const tipHandlers = tip.bind(() => ({

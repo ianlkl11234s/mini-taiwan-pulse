@@ -409,7 +409,7 @@ function LiveSlot({
           </div>
         )}
 
-        <div
+        <div className="monitor-video-label"
           style={{
             position: "absolute", top: 0, left: 0, right: 0,
             display: "flex", alignItems: "center", gap: 6,
@@ -460,7 +460,7 @@ function LiveSlot({
         </div>
       </div>
 
-      <div
+      <div className="monitor-video-tools"
         style={{
           position: "absolute", bottom: 7, left: 8,
           display: "flex", alignItems: "center", gap: 8, zIndex: 20,
@@ -579,7 +579,7 @@ export const LiveWall = memo(function LiveWall() {
           </span>
         )}
       </div>
-      <div
+      <div className="monitor-streams"
         style={{
           display: "grid", gridTemplateColumns: v2 ? "repeat(2, minmax(0, 1fr))" : "1fr 1fr",
           gridTemplateRows: v2 ? undefined : "1fr 1fr", gap: 10,

@@ -137,7 +137,7 @@ export function ERCard({ open }: Props) {
                 </span>
                 <div style={{ flex: 1, height: 1, background: theme.p.borderSoft }} />
               </div>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(170px, 1fr))", gap: 6 }}>
+              <div className="monitor-hospitals" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(170px, 1fr))", gap: 6 }}>
                 {g.hospitals.map((h) => (
                   <HospitalCell
                     key={h.hospId} cell={h} sparkTimes={sparkTimesByHosp.get(h.hospId) ?? []}
@@ -286,7 +286,7 @@ function HospitalCell({
           <span style={{ fontFamily: FONT_DATA, fontSize: fs(v2, 14), fontWeight: 700, color: cellStaleLabel ? theme.p.textMuted : theme.text(color), lineHeight: 1.1 }}>
             {cell.wait == null ? "—" : cell.wait}
           </span>
-          <span style={{ fontFamily: FONT_CJK, fontSize: fs(v2, 8.5), color: theme.p.textFaint }}>
+          <span className="monitor-wait" style={{ fontFamily: FONT_CJK, fontSize: fs(v2, 8.5), color: theme.p.textFaint }}>
             {cellStaleLabel ? i18n.t("monitor.er.waitStale", { label: cellStaleLabel }) : i18n.t("monitor.er.waitLabel")}
           </span>
         </div>

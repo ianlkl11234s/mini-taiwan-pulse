@@ -284,13 +284,13 @@ export function SituationOverview({
         </span>
       </div>
 
-      <div style={{ display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap" }}>
+      <div className="monitor-pressure" style={{ display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap" }}>
         <button
           onClick={() => setOpen((v) => !v)}
           title={i18n.t("monitor.pressure.ringHint")}
           style={{
             border: "none", background: "transparent", padding: 0,
-            cursor: "pointer", position: "relative", lineHeight: 0,
+            cursor: "pointer", position: "relative", lineHeight: v2 ? 1.45 : 0,
           }}
         >
           <PressureRing score={smoothedScore} level={level} status={status} stale={stale || (v2 && status === "ready" && fresh.muted)} />
