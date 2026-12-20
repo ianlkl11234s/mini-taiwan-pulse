@@ -8,6 +8,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Copy, X } from "lucide-react";
 import { BORDER, COLORS, CONTROL, FONT_CJK, FONT_DATA, FONT_SIZE, LIGHT, RADIUS, SURFACE, Z_INDEX } from "../styles/designTokens";
+import { trackMapEvent } from "../lib/googleAnalytics";
 
 /** 正式站網域：本機開發時分享 localhost 沒有意義，一律輸出線上網址 */
 const PROD_ORIGIN = "https://mini-taiwan-pulse.itsmigu.com";
@@ -42,6 +43,7 @@ function CopyBox({
       valueRef.current?.select();   // 權限被拒（非 https / 使用者拒絕）→ 直接選取，提示使用者手動複製
       return;
     }
+    trackMapEvent("share_map");
     setCopied(true);
     setTimeout(() => setCopied(false), 1600);
   };

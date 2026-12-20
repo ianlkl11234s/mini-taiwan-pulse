@@ -1,0 +1,30 @@
+.analytics-choice {
+  position: fixed;
+  z-index: var(--z-toast);
+  left: 50%;
+  top: calc(env(safe-area-inset-top, 0px) + 72px);
+  transform: translateX(-50%);
+  width: min(380px, calc(100vw - 32px));
+  box-sizing: border-box;
+  padding: var(--space-lg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  background: var(--surface-solid);
+  box-shadow: var(--elevation-md);
+  color: var(--text-default);
+  font: var(--font-base)/1.6 var(--font-cjk);
+}
+.analytics-choice p { margin: 0 0 var(--space-md); }
+.analytics-choice a { color: var(--link); }
+.analytics-choice div { display: flex; gap: var(--space-md); }
+.analytics-choice button {
+  flex: 1;
+  min-height: 36px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-lg);
+  background: var(--control-bg);
+  color: var(--text-strong);
+  font: inherit;
+  cursor: pointer;
+}
+.analytics-choice button:hover { background: var(--control-bg-hover); }

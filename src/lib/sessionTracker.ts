@@ -1,3 +1,4 @@
+import { trackMapEvent } from "./googleAnalytics";
 import { supabase, supabaseConfigured } from "./supabase";
 import type { LayerVisibility } from "../types";
 
@@ -107,6 +108,9 @@ export const sessionTracker = {
   },
 
   log(type: string, data: Record<string, unknown> = {}): void {
+    if (type === "feature_click" && typeof data.layerType === "string") {
+      trackMapEvent("feature_click", data.layerType);
+    }
     if (!sessionId) return;
     pushEvent({ type, ts: Date.now(), data });
   },

@@ -13,7 +13,7 @@
  */
 import type { Locale } from "../i18n/locales";
 
-export const PRIVACY_UPDATED = "2026-10-23";
+export const PRIVACY_UPDATED = "2026-12-20";
 export const ISSUES_URL = "https://github.com/ianlkl11234s/mini-taiwan-pulse/issues";
 
 export interface PrivacySection {
@@ -81,7 +81,7 @@ const zh: PrivacyDoc = {
       notes: [
         "這些紀錄不與你的帳號綁定，保留 90 天後刪除。",
         "網站主機與 CDN 可能依一般慣例記錄 IP 位址等連線日誌。",
-        "網站透過 Cloudflare Web Analytics 統計整體流量（例如頁面瀏覽次數），它不使用 cookie，也不追蹤個人。除此之外，本站沒有使用 Google Analytics 或其他廣告、追蹤工具。",
+        "本站以 Cloudflare Web Analytics 統計整體流量。只有你允許後，正式站主地圖才會載入 Google Analytics 4，使用分析 Cookie 統計瀏覽和回訪，傳送的資訊包括固定的首頁網址、來源網站網域和裝置資訊。GA4 也統計圖層開啟、國家與語言切換、時間軸播放、選取搜尋結果、點擊圖徵和複製分享內容。事件只附圖層、圖徵類別、國家或語言代碼，不附帳號、搜尋字詞、座標或分享網址。",
       ],
     },
     {
@@ -100,6 +100,7 @@ const zh: PrivacyDoc = {
       ],
       items: [
         "Supabase：資料庫、登入與即時資料",
+        "Google Analytics 4：主地圖的瀏覽統計",
         "Mapbox：底圖與地圖圖磚，並會把地圖使用統計送到 events.mapbox.com",
         "Cloudflare R2（data.itsmigu.com 等）：靜態資料與統計檔",
         "Protomaps：部分地圖的字型與圖示",
@@ -110,7 +111,7 @@ const zh: PrivacyDoc = {
     {
       id: "storage",
       heading: "瀏覽器儲存",
-      paragraphs: ["本站在你的瀏覽器裡存放以下幾類資料，都是網站運作需要的，不使用廣告 cookie："],
+      paragraphs: ["本站在你的瀏覽器裡存放以下幾類資料，包括分析偏好和經同意後的 GA4 Cookie，不使用廣告 Cookie："],
       items: [
         "介面設定：語言、底圖、面板狀態等",
         "收藏與登入狀態：未登入時的圖層收藏、登入工作階段",
@@ -180,7 +181,7 @@ const en: PrivacyDoc = {
       notes: [
         "These records are not linked to your account and are deleted after 90 days.",
         "As is usual, the web host and CDN may keep connection logs such as IP addresses.",
-        "The site uses Cloudflare Web Analytics to count overall traffic (such as page views). It does not use cookies and does not track individuals. Apart from that, this site does not use Google Analytics or any other advertising or tracking tools.",
+        "Cloudflare Web Analytics measures overall traffic. Only if you allow analytics cookies will the main production map load Google Analytics 4 to measure visits and return visits. Data sent includes a fixed homepage URL, the referring site’s origin and device information. GA4 also counts layer opens, country and language changes, timeline plays, search result selections, feature clicks and copies of share links or embed codes. Event details are limited to layer, feature type, country or language codes. They exclude account details, search terms, coordinates and shared URLs.",
       ],
     },
     {
@@ -199,6 +200,7 @@ const en: PrivacyDoc = {
       ],
       items: [
         "Supabase: database, sign-in and live data",
+        "Google Analytics 4 for main map traffic",
         "Mapbox: basemap and map tiles; it also sends map usage statistics to events.mapbox.com",
         "Cloudflare R2 (data.itsmigu.com and others): static data and statistics files",
         "Protomaps: fonts and icons for some maps",
@@ -209,7 +211,7 @@ const en: PrivacyDoc = {
     {
       id: "storage",
       heading: "Browser storage",
-      paragraphs: ["The site stores the following kinds of data in your browser. All of it is needed for the site to work, and no advertising cookies are used:"],
+      paragraphs: ["The site stores the following kinds of data in your browser. This includes your analytics choice and, with permission, GA4 cookies. We use no advertising cookies."],
       items: [
         "Interface settings: language, basemap, panel state and similar",
         "Favorites and sign-in state: layer favorites when signed out, and your sign-in session",
@@ -279,7 +281,7 @@ const ja: PrivacyDoc = {
       notes: [
         "これらの記録はアカウントとひも付けず、90 日後に削除します。",
         "一般的な運用として、ウェブサーバーと CDN が IP アドレスなどの接続ログを記録する場合があります。",
-        "サイト全体のアクセス数（ページビューなど）の集計に Cloudflare Web Analytics を使っています。Cookie は使わず、個人を追跡することもありません。それ以外に、Google Analytics などの広告・トラッキングツールは使っていません。",
+        "Cloudflare Web Analytics で全体のアクセス数を集計します。許可した場合のみ、公開サイトのメイン地図で分析用 Cookie を使用して閲覧と再訪を集計し、固定のトップページ URL、参照元サイトのオリジン、端末情報などを Google Analytics 4 に送信します。レイヤーの表示、国と言語の切り替え、タイムライン再生、検索結果の選択、地物のクリック、共有リンクや埋め込みコードのコピーも集計します。イベントにはレイヤー、地物の種類、国、言語のコードのみを付け、アカウント情報、検索語、座標、共有 URL は含めません。",
       ],
     },
     {
@@ -298,6 +300,7 @@ const ja: PrivacyDoc = {
       ],
       items: [
         "Supabase：データベース、ログイン、リアルタイムデータ",
+        "Google Analytics 4：メイン地図の閲覧統計",
         "Mapbox：ベースマップと地図タイル。地図の利用統計を events.mapbox.com に送信します",
         "Cloudflare R2（data.itsmigu.com など）：静的データと統計ファイル",
         "Protomaps：一部の地図のフォントとアイコン",
@@ -308,7 +311,7 @@ const ja: PrivacyDoc = {
     {
       id: "storage",
       heading: "ブラウザへの保存",
-      paragraphs: ["このサイトはブラウザに次の種類のデータを保存します。いずれもサイトの動作に必要なもので、広告用の cookie は使いません。"],
+      paragraphs: ["このサイトはブラウザに次の種類のデータを保存します。分析の設定と、許可した場合は GA4 の Cookie も保存します。広告用 Cookie は使いません。"],
       items: [
         "画面の設定：言語、ベースマップ、パネルの状態など",
         "お気に入りとログイン状態：未ログイン時のレイヤーのお気に入り、ログインセッション",

@@ -11,6 +11,7 @@ import { useRailTheme } from "./railTheme";
 import { COUNTRY_POPOVER_FIXED_ROWS, REGION_LABEL_KEYS, filterCountries, groupByRegion, placeCountryPopover, type PopoverPlacement } from "./countryMenuModel";
 import { countryLayerCounts } from "./countryLayerCounts";
 import { requestGlobeOverview } from "../../map/globeOverviewModel";
+import { trackMapEvent } from "../../lib/googleAnalytics";
 
 /** 兩字國碼 chip（spec §5.41：沿用 §5.21 `chipOutline`，不另立公式）。 */
 export function CountryChip({ code, color }: { code: CountryCode; color: string }) {
@@ -131,6 +132,7 @@ export function CountryMenu({ country, onSelect, trailing }: { country: CountryC
   const choose = (code: CountryCode) => {
     setOpen(false);
     // 選同一國也交給呼叫端（重新飛回該國，VPB-5）；countryStore.set 同值不會通知
+    if (code !== country) trackMapEvent("country_change", code);
     onSelect(code);
   };
 
@@ -236,7 +238,10 @@ export function CountryMenu({ country, onSelect, trailing }: { country: CountryC
                 aria-pressed={active}
                 aria-label={t("country.pinnedChipAria", { country: name })}
                 title={t("country.pinnedChipAria", { country: name })}
-                onClick={() => onSelect(code, "remembered")}
+                onClick={() => {
+                  if (code !== country) trackMapEvent("country_change", code);
+                  onSelect(code, "remembered");
+                }}
                 style={{
                   display: "flex",
                   alignItems: "center",

@@ -3,6 +3,7 @@ import { Languages } from "lucide-react";
 import { FONT_CJK, RADIUS, Z_INDEX } from "../../styles/designTokens";
 import { LOCALES, SUPPORTED_LOCALES, type Locale } from "../../i18n/locales";
 import { localeStore, useLocale } from "../../state/localeStore";
+import { trackMapEvent } from "../../lib/googleAnalytics";
 import { ToolbarButton } from "./ToolbarButton";
 import { getToolbarPalette, type ToolbarPalette } from "./toolbarTheme";
 
@@ -66,6 +67,7 @@ export function LanguageMenu({ isDarkTheme }: Props) {
               selected={code === locale}
               palette={palette}
               onSelect={() => {
+                if (code !== locale) trackMapEvent("language_change", code);
                 localeStore.set(code);
                 setOpen(false);
               }}
@@ -125,7 +127,10 @@ export function LanguageSegmented({ palette }: { palette: ToolbarPalette }) {
             type="button"
             aria-pressed={selected}
             lang={LOCALES[code].htmlLang}
-            onClick={() => localeStore.set(code)}
+            onClick={() => {
+              if (code !== locale) trackMapEvent("language_change", code);
+              localeStore.set(code);
+            }}
             style={{
               flex: 1,
               minWidth: 0,
