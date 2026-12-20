@@ -1,3 +1,5 @@
+import { StudyLog, StudyReview } from "./StudyReview";
+import { rowBounds, studySlices, switchStudy, type StudySlice } from "./studyReviewModel";
 import { ListRow } from "../components/sidebar/LayerRow";
 import { isMobileViewport } from "../hooks/useIsMobile";
 import { SubGroupLabel } from "../components/sidebar/ThemeBanner";
@@ -185,6 +187,10 @@ export function MainMapConnection(props: Props) {
   /** T2 A2: the raw (row-carrying) results behind the currently presented slots — cached at install
    *  time (render()/redraw()) so hover/click lookups (period-specific value/trend) never re-call
    *  presentable() per mousemove/click. */
+  const [reviewSlices, setReviewSlices] = useState<StudySlice[]>([]);
+  const [reviewArea, setReviewArea] = useState<string | null>(null);
+  const [reviewSession, setReviewSession] = useState("");
+  const [focusedRow, setFocusedRow] = useState<AnalysisSelection | null>(null);
   const availableResultRowsRef = useRef<PresentableResult[]>([]);
   /** I2: rows behind the open docked panel; re-applied after every install (feature-state is per source). */
   const analysisSelectionRef = useRef<AnalysisSelection[]>([]);
@@ -361,6 +367,8 @@ export function MainMapConnection(props: Props) {
   }, []);
   const clearAnalysisPresentation = useCallback((syncScene: boolean) => {
     ++generation.current;
+    availableResultRowsRef.current = [];
+    setReviewSlices([]); setReviewArea(null); setFocusedRow(null);
     latest.current.onAnalysisResultFeature?.(null);
     if (latest.current.map) removeAnalysisResults(latest.current.map);
     const rightMap = compareRightMap.get();
@@ -514,7 +522,7 @@ export function MainMapConnection(props: Props) {
       const nextResultIds = analysisResults.map(result => result.resultId);
       if (JSON.stringify(previousResultIds) !== JSON.stringify(nextResultIds)) {
         latest.current.onAnalysisResultFeature?.(null);
-        analysisSelectionRef.current = [];
+        analysisSelectionRef.current = []; setFocusedRow(null);
       }
       // Camera-only commands keep the same immutable result rows. Calling
       // GeoJSONSource#setData for those commands needlessly reloads sources.
@@ -525,6 +533,7 @@ export function MainMapConnection(props: Props) {
         : (removeAnalysisResults(map), []);
       presentedAnalysisRef.current = installed; setPresentedAnalysis(installed);
       availableResultRowsRef.current = allAnalysisResults;
+      setReviewSlices(studySlices(allAnalysisResults));
       syncPlaybackForResults(installed);
       setAvailableAnalysis(availableResults);
       resultCollectionRef.current = scene.results ?? null; setResultCollection(scene.results ?? null);
@@ -656,6 +665,7 @@ export function MainMapConnection(props: Props) {
   }, [render]);
   const connect = useCallback((context: BridgeConnectionContext | null) => {
     setEvidence([]);
+    setReviewSession(context?.studyId ?? "");
     connectionRef.current = context; expiredWarehouseIds.current = new Set(); clearOwnerLiveSnapshots();
     controller.current?.stop(); responder.current?.stop(); analysis.current?.clear(); clearAnalysisPresentation(false); analysis.current = context ? new ResearchAnalysisSession(() => latest.current.locked) : null; networkProvider.current = context ? new ValhallaNetworkProvider({ requester: (operation, args) => context.client.networkProvider(context.studyId, context.tabId, operation, args) }) : null; locationLookup.current?.abort("SESSION_REVOKED"); locationLookup.current = null; ++generation.current; ++connectionEpoch.current; previous.current = null; sidePanelCollapsedRef.current = false; setActivity(null);
     if (latest.current.map) cancelResearchMotion(latest.current.map);
@@ -968,13 +978,14 @@ export function MainMapConnection(props: Props) {
         const installed = installAnalysisResults(map, available.filter(result => visibleIds.has(result.resultId)), analysisOpacityRef.current, theme, { outlineOnly: analysisOutlineOnlyRef.current });
         presentedAnalysisRef.current = installed; setPresentedAnalysis(installed);
         availableResultRowsRef.current = available;
+        setReviewSlices(studySlices(available));
         syncPlaybackForResults(installed);
         applyAnalysisSelection();
         setAvailableAnalysis(describeAnalysisResults(available, theme));
       } else {
         removeAnalysisResults(map);
         presentedAnalysisRef.current = []; setPresentedAnalysis([]);
-        availableResultRowsRef.current = [];
+        availableResultRowsRef.current = []; setReviewSlices([]);
         syncPlaybackForResults([]);
         setAvailableAnalysis([]);
       }
@@ -1020,6 +1031,12 @@ export function MainMapConnection(props: Props) {
       // No hit: the App's own map click handler owns clearing or replacing the docked panel.
       if (!overlaps.features.length) return;
       analysisSelectionRef.current = overlaps.features.map(feature => analysisSelectionOf(feature)).filter((selection): selection is AnalysisSelection => selection !== null);
+      const hit = analysisSelectionRef.current[0];
+      setFocusedRow(hit ?? null);
+      if (hit) {
+        const row = availableResultRowsRef.current.find(r => r.resultId === hit.resultId)?.rows[hit.fid];
+        if (row?.study_kind === "school-nearby-v1" && typeof row.name === "string") setReviewArea(row.name);
+      }
       applyAnalysisSelection();
       // Registered after useMapInteraction's click listener (map is only passed once prepared),
       // so within one batched click this panel wins over its synchronous "blank click" clear.
@@ -1132,7 +1149,7 @@ export function MainMapConnection(props: Props) {
   // I2: closing the docked panel, or selecting another layer's feature, restores every result.
   useEffect(() => {
     if (props.analysisResultSelected || !analysisSelectionRef.current.length) return;
-    analysisSelectionRef.current = [];
+    analysisSelectionRef.current = []; setFocusedRow(null);
     applyAnalysisSelection();
   }, [props.analysisResultSelected, applyAnalysisSelection]);
   useEffect(() => {
@@ -1148,6 +1165,33 @@ export function MainMapConnection(props: Props) {
     return () => window.clearInterval(timer);
   }, [clearAnalysisPresentation, resultCollection, rightCollection, setActivity]);
   useEffect(() => () => { controller.current?.stop(); responder.current?.stop(); locationLookup.current?.abort("SESSION_REVOKED"); locationLookup.current = null; latest.current.onAnalysisResultFeature?.(null); if (latest.current.map) removeAnalysisResults(latest.current.map); ++generation.current; ++connectionEpoch.current; }, []);
+  const visibleStudy = reviewSlices.filter(s => presentedAnalysis.some(r => r.resultId === s.id));
+  const study = visibleStudy.length === 1 ? visibleStudy[0] : null;
+  const focusRow = async (resultId: string, index: number) => {
+    const map = props.map;
+    const row = availableResultRowsRef.current.find(r => r.resultId === resultId)?.rows[index];
+    if (!map || !row || !analysis.current?.hasAccessibleResult(resultId)) return;
+    const bounds = rowBounds(row);
+    if (!bounds) return;
+    if (row.study_kind === "school-nearby-v1" && typeof row.name === "string") setReviewArea(row.name);
+    const selection = { resultId, fid: index };
+    setFocusedRow(selection);
+    if (presentedAnalysisRef.current.some(r => r.resultId === resultId)) {
+      analysisSelectionRef.current = [selection];
+      applyAnalysisSelection();
+    }
+    try {
+      const [west,south,east,north] = bounds;
+      if (west === east || south === north) map.flyTo({ center: [west,south], zoom: Math.min(16, Math.max(13, map.getZoom())) });
+      else {
+        const framing = { bounds, padding: 42, maxZoom: 16 };
+        const moved = await moveResearchCamera(map, resolveViewportCamera(map, framing));
+        if (!moved || !analysisSelectionRef.current.includes(selection) || latest.current.map !== map) return;
+        const correction = refineViewportCamera(map, framing);
+        if (correction) await moveResearchCamera(map, correction);
+      }
+    } catch { setMessage(tr("research.review.unavailable")); }
+  };
   const panelOpen = props.embedded || open;
   const showToggle = props.showToggle ?? !props.embedded;
   return <div hidden={props.uiHidden} className={`main-map-agent${props.embedded ? " main-map-agent--embedded" : ""}${showToggle ? "" : " main-map-agent--persistent"}${props.isDarkTheme === false ? " main-map-agent--light" : ""}`}>
@@ -1155,8 +1199,16 @@ export function MainMapConnection(props: Props) {
     {showToggle && <button className="main-map-agent-toggle" onClick={() => setOpen(value => !value)} aria-expanded={open}>{t("research.panel.toggle")}</button>}
     <div className="main-map-agent-panel" data-viewport-occluder="research-agent" hidden={!panelOpen}>
       {!props.embedded && <PanelHeader className="main-map-agent-heading" eyebrow={t("research.panel.eyebrow")} title={t("research.panel.title")} onClose={() => setOpen(false)} borderColor="var(--agent-border)" mutedColor="var(--agent-muted)" textColor="var(--agent-text)" />}
+      <details className="agent-connection-wrap" open={!study}>
+      <summary hidden={!study}>{t("research.conn.title")}</summary>
       <ResearchConnection surface="map" queryHandler={queryHandler} onConnection={connect} onDisconnect={disconnect} onState={receive} onReady={() => { followingRef.current = true; setFollowing(true); requestLayerExploration(); setOpen(false); setActivity({ phase: "ready", title: tr("research.msg.readyTitle"), detail: tr("research.msg.readyDetail") }); }} />
+      </details>
       <div className="agent-panel-body">
+      <StudyLog history={activityHistory} />
+      {study && reviewSession && <StudyReview key={reviewSession + study.snapshot} studyId={reviewSession}
+        current={study} slices={reviewSlices} area={reviewArea}
+        onSwitch={id => updateResultCollection(collection => switchStudy(collection, reviewSlices, id))}
+        onFocus={(id, area) => focusRow(id, area.index)} />}
       <label className="agent-follow-setting">
         <input type="checkbox" checked={following} onChange={event => changeFollowing(event.target.checked)} />
         <span>{t("research.panel.follow")}<small>{t("research.panel.followHint")}</small></span>
@@ -1223,7 +1275,8 @@ export function MainMapConnection(props: Props) {
                   const geometry = point?.geometry as { type?: string; coordinates?: [number, number] } | undefined;
                   if (geometry?.type === "Point" && Array.isArray(geometry.coordinates)) props.map.flyTo({ center: geometry.coordinates, zoom: Math.max(props.map.getZoom(), 14) });
                 }} />}
-                {rendered?.rankBars && <RankBars items={rendered.rankBars.items} theme={vizThemeForBasemap(props.isDarkTheme)} valueKind={rendered.rankBars.valueKind} unit={rendered.rankBars.unit} title={rendered.rankBars.title} />}
+                {rendered?.rankBars && <RankBars selectedId={focusedRow?.resultId === item.resultId ? String(focusedRow.fid) : undefined}
+                  onSelect={id => focusRow(item.resultId, Number(id))} items={rendered.rankBars.items} theme={vizThemeForBasemap(props.isDarkTheme)} valueKind={rendered.rankBars.valueKind} unit={rendered.rankBars.unit} title={rendered.rankBars.title} />}
                 {/^wh-\d+/.test(item.resultId) && <>
                   <button type="button" className="agent-analysis-make-card" aria-expanded={cardHintFor === item.resultId} onClick={() => setCardHintFor(current => current === item.resultId ? null : item.resultId)}>{t("research.panel.makeCard")}</button>
                   {cardHintFor === item.resultId && <small className="agent-analysis-make-card-hint" role="status">{makeCardHint(result?.displayLabel ?? t("research.done.thisResult"), i18n)}</small>}
