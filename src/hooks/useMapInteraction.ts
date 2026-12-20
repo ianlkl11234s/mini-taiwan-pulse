@@ -21,6 +21,7 @@ import { reservoirFeatureProps } from "../data/reservoirStatusLoader";
 import { sampleClimateFields } from "../data/climateFieldSampler";
 import { sampleRasterProbes } from "../data/rasterProbeSampler";
 import { pickTwMarineHeatCells } from "./useTwMarineHeatLayer";
+import { trackMapEvent } from "../lib/googleAnalytics";
 import { sessionTracker } from "../lib/sessionTracker";
 import { hydrateGfwGridDetail, hydrateGfwTrackDetail, needsGfwGridDetailHydration } from "../data/gfwHourlyDetailLoader";
 import { beginGfwV4TrackPick } from "../data/gfwV4TrackPicking";
@@ -150,6 +151,7 @@ export function useMapInteraction(
         if (!vis?.[layerType]) continue;
         const hit = historicalFlightTrailsModule.get()?.pickHistoricalFlightTrail(map, country, e.point.x, e.point.y, w, h) ?? null;
         if (hit) {
+          trackMapEvent("feature_click", layerType);
           setFeatureInfo(country === "TW"
             ? { layerType: "historicalFlightTrails", properties: hit.properties ?? {} }
             : { layerType: "jpHistoricalFlightTrails", properties: hit.properties ?? {} });
@@ -171,6 +173,7 @@ export function useMapInteraction(
             ? pickFlatTrain(map, e.point.x, e.point.y)
             : railScene!.pickTrain(e.point.x, e.point.y, w, h);
           if (train) {
+            trackMapEvent("feature_click", "rail");
             setFlatMovingSelection("rail", railTrainKey(train));
             setTrainTooltipInfo({ train, x: e.point.x, y: e.point.y });
             setTooltipInfo(null);
@@ -185,6 +188,7 @@ export function useMapInteraction(
         if (ws) {
           const frame = ws.pickRoute(e.point.x, e.point.y, w, h);
           if (frame) {
+            trackMapEvent("feature_click", "wasteSchedule");
             setWasteScheduleTooltipInfo({ frame, x: e.point.x, y: e.point.y });
             setTooltipInfo(null);
             setTrainTooltipInfo(null);
@@ -209,6 +213,7 @@ export function useMapInteraction(
             ? pickFlatWasteTruck(map, e.point.x, e.point.y)
             : truckScene!.pickTruck(e.point.x, e.point.y, w, h);
           if (row) {
+            trackMapEvent("feature_click", "wasteTruck");
             setFlatMovingSelection("wasteTruck", wasteTruckKey(row));
             setFeatureInfo({
               layerType: "wasteTruck",
@@ -234,6 +239,7 @@ export function useMapInteraction(
         if (busScene) {
           const bus = busScene.pickBus(e.point.x, e.point.y, w, h);
           if (bus) {
+            trackMapEvent("feature_click", "busLive");
             setBusTooltipInfo({ bus, x: e.point.x, y: e.point.y });
             setTooltipInfo(null);
             setTrainTooltipInfo(null);
@@ -250,6 +256,7 @@ export function useMapInteraction(
         if (intercityScene) {
           const bus = intercityScene.pickBus(e.point.x, e.point.y, w, h);
           if (bus) {
+            trackMapEvent("feature_click", "busIntercityLive");
             setBusTooltipInfo({ bus, x: e.point.x, y: e.point.y });
             setTooltipInfo(null);
             setTrainTooltipInfo(null);
@@ -264,6 +271,7 @@ export function useMapInteraction(
         if (shuttleScene) {
           const bus = shuttleScene.pickBus(e.point.x, e.point.y, w, h);
           if (bus) {
+            trackMapEvent("feature_click", "touristShuttleLive");
             setBusTooltipInfo({ bus, x: e.point.x, y: e.point.y });
             setTooltipInfo(null);
             setTrainTooltipInfo(null);
@@ -279,6 +287,7 @@ export function useMapInteraction(
         if (shipScene) {
           const hit = shipScene.pickShip(e.point.x, e.point.y, w, h);
           if (hit) {
+            trackMapEvent("feature_click", "ships");
             setFeatureInfo({
               layerType: "ship",
               properties: {
@@ -312,6 +321,7 @@ export function useMapInteraction(
               for (let i = flight.path.length - 1; i >= 0; i--) {
                 if (flight.path[i]![3] <= t) { altitude = Math.round(flight.path[i]![2]); break; }
               }
+              trackMapEvent("feature_click", "flights");
               setTooltipInfo({ flight, x: e.point.x, y: e.point.y, altitude });
               setTrainTooltipInfo(null);
               return;
@@ -328,6 +338,7 @@ export function useMapInteraction(
           const hit = reservoirScene.pickReservoir(e.point.x, e.point.y, w, h);
           if (hit) {
             // 與平面圓點同一組欄位（容量用萬 m³ 原值，舊版 ×10000 後被面板標成萬 m³）
+            trackMapEvent("feature_click", "waterDam");
             setFeatureInfo({ layerType: "waterDam", properties: reservoirFeatureProps(hit) });
             setTooltipInfo(null);
             setTrainTooltipInfo(null);
