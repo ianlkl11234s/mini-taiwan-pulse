@@ -19,6 +19,8 @@ export interface RankBarsProps {
   title?: string;
   /** Top N shown before collapsing the rest into one averaged "其他 N 區" row (spec P1, default 10). */
   maxItems?: number;
+  selectedId?: string;
+  onSelect?: (id: string) => void;
 }
 
 const ROW_HEIGHT = 20;
@@ -56,7 +58,7 @@ function summaryLabel(display: readonly RankBarItem[], kind: VizNumberKind, unit
   return `${prefix}${t("analysisCard.rank.summary", { count: display.length, label: first.label, value: valueText(first.value, kind, unit, noData) })}`;
 }
 
-export function RankBars({ items, theme, valueKind = "count", unit = null, title, maxItems = 10 }: RankBarsProps) {
+export function RankBars({ items, theme, valueKind = "count", unit = null, title, maxItems = 10, selectedId, onSelect }: RankBarsProps) {
   const { t } = useLocale();
   const noData = t("analysisCard.rank.noData");
   const display = rankBarsWithOther(items, theme, maxItems, count => t("analysisCard.rank.other", { count }));
@@ -66,12 +68,21 @@ export function RankBars({ items, theme, valueKind = "count", unit = null, title
   return (
     <div className="agent-rank-bars">
       {title && <div className="agent-rank-bars__title">{title}</div>}
-      <svg role="img" aria-label={summary} viewBox={`0 0 ${CHART_WIDTH} ${height}`} width="100%" height={height} preserveAspectRatio="xMinYMin meet">
+      <svg role={onSelect ? "group" : "img"} aria-label={summary} viewBox={`0 0 ${CHART_WIDTH} ${height}`} width="100%" height={height} preserveAspectRatio="xMinYMin meet">
         {display.map((item, index) => {
+          const clickable = onSelect && item.id !== "__rank-bars-other__";
           const y = index * ROW_HEIGHT;
           const barWidth = barFraction(item.value, domain) * BAR_MAX_WIDTH;
           return (
-            <g key={item.id} transform={`translate(0, ${y})`}>
+            <g key={item.id} {...(clickable ? {
+              role: "button", tabIndex: 0, "aria-pressed": selectedId === item.id,
+              "aria-label": item.label + " " + valueText(item.value, valueKind, unit, noData),
+              onClick: () => onSelect(item.id),
+              onKeyDown: (event: React.KeyboardEvent<SVGGElement>) => {
+                if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onSelect(item.id); }
+              },
+            } : {})} transform={`translate(0, ${y})`}>
+              {clickable && <rect width={CHART_WIDTH} height={ROW_HEIGHT} fill="transparent" />}
               <text x={0} y={ROW_HEIGHT / 2} dy="0.32em" fontSize={9} fill="currentColor">{truncateLabel(item.label)}</text>
               <rect x={LABEL_WIDTH} y={4} width={barWidth} height={ROW_HEIGHT - 8} fill={item.color} rx={2} />
               <text x={LABEL_WIDTH + barWidth + 4} y={ROW_HEIGHT / 2} dy="0.32em" fontSize={9} fill="currentColor" style={{ fontFamily: FONT_DATA, fontVariantNumeric: "tabular-nums" }}>
