@@ -1,4 +1,5 @@
 import { StudyLog, StudyReview } from "./StudyReview";
+import { resolvePendingFocus, type PendingFocus } from "./pendingFocus";
 import { rowBounds, studySlices, switchStudy, type StudySlice } from "./studyReviewModel";
 import { ListRow } from "../components/sidebar/LayerRow";
 import { isMobileViewport } from "../hooks/useIsMobile";
@@ -196,6 +197,9 @@ export function MainMapConnection(props: Props) {
   const analysisSelectionRef = useRef<AnalysisSelection[]>([]);
   /** Rebuilds the open docked popup payload (playback sync); null when no timed-choropleth popup is open. */
   const openPanelRef = useRef<{ rebuild: () => AnalysisResultPanelProperties } | null>(null);
+  const pendingFocusRef = useRef<PendingFocus | null>(null);
+  const requestedStudyRef = useRef<string | null>(null);
+  const keepSelectionOnPanelCloseRef = useRef(false);
   /** S1: when each result last became visible (LRU for the 3-result cap) and which area results lost the fill slot. */
   const analysisActivationsRef = useRef<Map<string, number>>(new Map());
   const analysisOutlineOnlyRef = useRef<string[]>([]);
@@ -1148,7 +1152,9 @@ export function MainMapConnection(props: Props) {
   useEffect(() => () => publishAnalysisLegend({ entries: [], compact: false }), []);
   // I2: closing the docked panel, or selecting another layer's feature, restores every result.
   useEffect(() => {
-    if (props.analysisResultSelected || !analysisSelectionRef.current.length) return;
+    if (props.analysisResultSelected) return;
+    if (keepSelectionOnPanelCloseRef.current) { keepSelectionOnPanelCloseRef.current = false; return; }
+    if (!analysisSelectionRef.current.length) return;
     analysisSelectionRef.current = []; setFocusedRow(null);
     applyAnalysisSelection();
   }, [props.analysisResultSelected, applyAnalysisSelection]);
@@ -1175,6 +1181,10 @@ export function MainMapConnection(props: Props) {
     if (!bounds) return;
     if (row.study_kind === "school-nearby-v1" && typeof row.name === "string") setReviewArea(row.name);
     const selection = { resultId, fid: index };
+    // 地圖點選開啟的停靠面板仍是舊縣市的值：換焦點時關掉它與其播放回呼，避免顯示過期內容。
+    openPanelRef.current = null;
+    keepSelectionOnPanelCloseRef.current = !!props.analysisResultSelected;
+    if (props.analysisResultSelected) latest.current.onAnalysisResultFeature?.(null);
     setFocusedRow(selection);
     if (presentedAnalysisRef.current.some(r => r.resultId === resultId)) {
       analysisSelectionRef.current = [selection];
@@ -1192,6 +1202,23 @@ export function MainMapConnection(props: Props) {
       }
     } catch { setMessage(tr("research.review.unavailable")); }
   };
+  const focusStudy = (id: string, index: number) => {
+    if (presentedAnalysisRef.current.some(r => r.resultId === id)) { pendingFocusRef.current = null; void focusRow(id, index); }
+    else pendingFocusRef.current = { resultId: id, index };
+  };
+  const switchStudyTo = (id: string) => {
+    requestedStudyRef.current = id;
+    if (pendingFocusRef.current && pendingFocusRef.current.resultId !== id) pendingFocusRef.current = null;
+    updateResultCollection(collection => switchStudy(collection, reviewSlices, id));
+  };
+  useEffect(() => {
+    const action = resolvePendingFocus(pendingFocusRef.current, presentedAnalysis.map(r => r.resultId), requestedStudyRef.current);
+    if (action === "drop") pendingFocusRef.current = null;
+    if (action !== "apply") return;
+    const pending = pendingFocusRef.current!; pendingFocusRef.current = null;
+    void focusRow(pending.resultId, pending.index);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [presentedAnalysis]);
   const panelOpen = props.embedded || open;
   const showToggle = props.showToggle ?? !props.embedded;
   return <div hidden={props.uiHidden} className={`main-map-agent${props.embedded ? " main-map-agent--embedded" : ""}${showToggle ? "" : " main-map-agent--persistent"}${props.isDarkTheme === false ? " main-map-agent--light" : ""}`}>
@@ -1207,8 +1234,8 @@ export function MainMapConnection(props: Props) {
       <StudyLog history={activityHistory} />
       {study && reviewSession && <StudyReview key={reviewSession + study.snapshot} studyId={reviewSession}
         current={study} slices={reviewSlices} area={reviewArea}
-        onSwitch={id => updateResultCollection(collection => switchStudy(collection, reviewSlices, id))}
-        onFocus={(id, area) => focusRow(id, area.index)} />}
+        onSwitch={switchStudyTo}
+        onFocus={(id, area) => focusStudy(id, area.index)} />}
       <label className="agent-follow-setting">
         <input type="checkbox" checked={following} onChange={event => changeFollowing(event.target.checked)} />
         <span>{t("research.panel.follow")}<small>{t("research.panel.followHint")}</small></span>
