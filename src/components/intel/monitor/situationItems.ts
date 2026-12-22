@@ -9,6 +9,7 @@ import { isAccidentEvent, type RoadEvent } from "../../../data/roadEventsLoader"
 import type { IntelCardEvent } from "../IntelCard";
 import { DAY, HOUR, MIN_DAYS, NO_HISTORY, fmt, isWeekend, median, shifted, unknownItem, type PlainItem, type PlainPlace } from "./livelihoodItems";
 import { localDay } from "./monitorHistory";
+import { gpsItem, type PublicSignals } from "./publicSignals";
 import type { WatchValue, WatchValues } from "./monitorTopics";
 import type { FlightCounts } from "./publicMonitorFeeds";
 import { blocked, compareSignals, recentRoads, waterComparison } from "./topicEvidence";
@@ -135,9 +136,12 @@ export function railItem(days: TraDelayDay[] | null, now: number): PlainItem {
   };
 }
 
-export function flightItem(c: FlightCounts | null): PlainItem {
-  const card = "airportPax" as const;
-  if (!c) return unknownItem("flight", "桃園機場", "桃機班表讀不到，無法判斷", card);
+interface Airport { id: string; name: string; short: string; lon: number; lat: number; card?: PlainItem["card"] }
+const TAOYUAN: Airport = { id: "flight", name: "桃園機場", short: "桃機", lon: 121.2342, lat: 25.0797, card: "airportPax" };
+export const SONGSHAN: Airport = { id: "flightTsa", name: "松山機場", short: "松山機場", lon: 121.5525, lat: 25.0694 };
+export function flightItem(c: FlightCounts | null, port = TAOYUAN): PlainItem {
+  const { id, name, card } = port;
+  if (!c) return unknownItem(id, name, `${port.short}班表讀不到，無法判斷`, card);
   const rows = [
     { label: "跟平常比", text: "還沒有歷史資料，不能說算不算多" },
     { label: "算法", text: "未來 3 小時表訂起降，按航班號計，共掛班號會重複算" },
@@ -145,13 +149,13 @@ export function flightItem(c: FlightCounts | null): PlainItem {
   const late = `${c.delayed} 班預計晚 15 分鐘以上`;
   return c.cancelled
     ? {
-        id: "flight", name: "桃園機場", state: "affected", tag: "有影響", mark: "航班取消",
+        id, name, state: "affected", tag: "有影響", mark: "航班取消",
         title: `未來 3 小時有 ${c.cancelled} 班取消，${late}`,
-        brief: `桃機 ${c.cancelled} 班取消`,
-        places: [{ label: "桃園機場", county: "", town: "", lon: 121.2342, lat: 25.0797 }],
+        brief: `${port.short} ${c.cancelled} 班取消`,
+        places: [{ label: name, county: "", town: "", lon: port.lon, lat: port.lat }],
         rows: [NO_REASON, ...rows], card,
       }
-    : { id: "flight", name: "桃園機場", state: "unknown", tag: NO_HISTORY, title: `未來 3 小時 ${c.total} 班中，${late}`, rows, card };
+    : { id, name, state: "unknown", tag: NO_HISTORY, title: c.total ? `未來 3 小時 ${c.total} 班中，${late}` : "未來 3 小時沒有表訂航班", rows, card };
 }
 
 // ── 災害與天氣 ────────────────────────────────────────
@@ -387,11 +391,14 @@ export interface SecurityExtra {
   ships?: { day: string; value: number | null }[] | null;
   /** 只在看細節時讀（檔案較大）；undefined＝沒有要讀，不列這項 */
   firing?: Parameters<typeof firingItem>[0];
+  /** 公開訊號檔（GPS 干擾）；undefined＝不列 */
+  signals?: PublicSignals | null;
 }
 export function securityItems(watch: WatchValues, now: number, extra: SecurityExtra = {}) {
   const items = WATCH.map((s) => watchItem(s, watch[s.key], now));
   const last = extra.ships?.[extra.ships.length - 1];
   if (extra.ships !== undefined) items.splice(1, 0, watchItem(OFFICIAL_SHIPS, last ? { ...last, history: extra.ships! } : null, now));
+  if (extra.signals !== undefined) items.push(gpsItem(extra.signals, now));
   if (extra.firing !== undefined) items.push(firingItem(extra.firing, now));
   return items;
 }

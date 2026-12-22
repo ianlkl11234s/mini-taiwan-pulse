@@ -11,8 +11,8 @@ import type { AqiStation } from "../../../types";
 import type { IntelCardEvent } from "../IntelCard";
 import { diseaseItem, erItem, foodItem, networkItem, powerItem, sortItems, waterItem } from "./livelihoodItems";
 import type { FlightCounts } from "./publicMonitorFeeds";
-import { bloodItem, fraudItem, plannedOutageItem, transitItem, withCables, type PublicSignals } from "./publicSignals";
-import { airItem, alertItem, flightItem, freewayItem, quakeItem, railItem, rainItem, reservoirItem, riverItem, roadItem, sourceItem, surgeItem } from "./situationItems";
+import { bloodItem, drugItem, fraudItem, fuelItem, plannedOutageItem, songshanCounts, talkItem, transitItem, withCables, withGas, type DrugShortage, type PublicSignals } from "./publicSignals";
+import { airItem, alertItem, flightItem, freewayItem, quakeItem, railItem, rainItem, reservoirItem, riverItem, roadItem, sourceItem, SONGSHAN, surgeItem } from "./situationItems";
 import type { Drought, River } from "./waterEvidence";
 import { weatherItem, type Forecast, type Observation } from "./weather";
 
@@ -28,13 +28,14 @@ export interface LifeData {
   power: PowerStatus | null | undefined;
   network: InternetHealthTimelineSummary | null;
   disease: PublicHealthWeek | null;
+  drug: DrugShortage | null;
   signals: PublicSignals | null;
 }
 export const lifeItems = (d: LifeData, now: number) =>
   sortItems([
     waterItem(d.outages, now), foodItem(d.food, d.foodDays, now), erItem(d.er, now),
-    reservoirItem(d.drought), powerItem(d.power, now), withCables(networkItem(d.network, now), d.signals, now), diseaseItem(d.disease, now),
-    bloodItem(d.signals, now), plannedOutageItem(d.signals, now),
+    reservoirItem(d.drought), withGas(powerItem(d.power, now), d.signals, now), withCables(networkItem(d.network, now), d.signals, now), diseaseItem(d.disease, now),
+    bloodItem(d.signals, now), plannedOutageItem(d.signals, now), fuelItem(d.signals, now), drugItem(d.drug, now),
   ]);
 
 export interface TrafficData {
@@ -46,7 +47,7 @@ export interface TrafficData {
   signals: PublicSignals | null;
 }
 export const trafficItems = (d: TrafficData, now: number) =>
-  sortItems([roadItem(d.roads, now), freewayItem(d.index, d.freeway, now), railItem(d.rail, now), flightItem(d.flights), transitItem(d.signals, now)]);
+  sortItems([roadItem(d.roads, now), freewayItem(d.index, d.freeway, now), railItem(d.rail, now), flightItem(d.flights), flightItem(songshanCounts(d.signals, now), SONGSHAN), transitItem(d.signals, now)]);
 
 export interface HazardData {
   forecast: Forecast[] | null;
@@ -73,4 +74,4 @@ export interface SocialData {
   signals: PublicSignals | null;
 }
 export const socialItems = (d: SocialData, now: number) =>
-  sortItems([surgeItem(d.trending, d.news, d.health, now), fraudItem(d.signals, now), sourceItem(d.health)]);
+  sortItems([talkItem(d.signals, now), surgeItem(d.trending, d.news, d.health, now), fraudItem(d.signals, now), sourceItem(d.health)].filter((i) => i !== null));

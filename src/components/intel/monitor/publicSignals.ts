@@ -1,4 +1,5 @@
 import { IMAGERY_CDN_BASE } from "../../../data/imageryManifestLoader";
+import type { FlightCounts } from "./publicMonitorFeeds";
 import { cachedOnce } from "../../../lib/loaderCache";
 import { withLoading } from "../../../lib/loadingRegistry";
 import { DAY, HOUR, MIN_DAYS, NO_HISTORY, fmt, isWeekend, median, unknownItem, type PlainItem } from "./livelihoodItems";
@@ -23,7 +24,13 @@ export interface PublicSignals {
     cities: { name: string; cases: number; loss_wan: number }[];
     history: { day: string; cases: number; loss_wan: number }[];
   }>;
+  tsa?: Section<FlightCounts>;
+  fuel?: Section<{ day: string; prices: Record<string, number>; history: ({ day: string } & Record<string, number | string>)[] }>;
+  lng?: Section<{ month: string; kt: number; kt_last_year: number | null }>;
+  talk?: Section<{ wiki: { day: string; top: { title: string; views: number }[] } | null; rumors: { text: string; asked: number }[] | null }>;
+  gps?: Section<{ day: string; cells: number; bad: number; history: { day: string; cells: number; bad: number }[] }>;
 }
+export interface DrugShortage { newest: string; shortages: { day: string; drug: string }[]; retrieved_at: string }
 
 export const fetchPublicSignals = cachedOnce(
   () => withLoading("monitor:signals", "通阻、血液、停電、海纜、詐騙", (async () => {
@@ -34,6 +41,16 @@ export const fetchPublicSignals = cachedOnce(
     return doc.sections;
   })()),
   5 * 60000,
+);
+
+/** 缺藥來源擋境外 IP，由台灣 VM 另寫一檔 */
+export const fetchDrugShortage = cachedOnce(
+  () => withLoading("monitor:drug", "缺藥公告", (async () => {
+    const res = await fetch(`${IMAGERY_CDN_BASE}/live/tw/drug_shortage/latest.json`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return (await res.json()) as DrugShortage;
+  })()),
+  30 * 60000,
 );
 
 function fresh<T>(section: Section<T>, hours: number, now: number) {
@@ -68,7 +85,53 @@ export function transitItem(s: PublicSignals | null, now: number): PlainItem {
   };
 }
 
+/** 松山機場未來 3 小時；由收集器算好，超過半小時沒更新就當沒讀到。 */
+export const songshanCounts = (s: PublicSignals | null, now: number): FlightCounts | null => fresh(s?.tsa, 0.5, now);
+
 // ── 民生 ──
+export function fuelItem(s: PublicSignals | null, now: number): PlainItem {
+  const d = fresh(s?.fuel, 24, now);
+  const p95 = d?.prices["95"];
+  if (!d || p95 == null || now - at8(d.day) > 21 * DAY) return unknownItem("fuel", "油價", "中油牌價讀不到，無法判斷");
+  const before = [...d.history].reverse().find((r) => r.day < d.day && typeof r["95"] === "number");
+  const diff = before ? Math.round((p95 - Number(before["95"])) * 10) / 10 : null;
+  const big = diff != null && Math.abs(diff) >= 1;
+  const change = diff == null ? "" : diff === 0 ? "，跟上次一樣" : `，比上次${diff > 0 ? "漲" : "跌"} ${Math.abs(diff).toFixed(1)} 元`;
+  return {
+    id: "fuel", name: "油價",
+    state: diff == null ? "unknown" : big ? "unusual" : "normal",
+    tag: diff == null ? NO_HISTORY : big ? (diff > 0 ? "漲得多" : "跌得多") : "平常",
+    title: `95 無鉛每公升 ${p95.toFixed(1)} 元${change}`,
+    brief: big ? `油價${diff > 0 ? "漲" : "跌"} ${Math.abs(diff).toFixed(1)} 元` : undefined,
+    rows: [
+      { label: "其他油品", text: ["92", "98", "柴油"].filter((k) => d.prices[k] != null).map((k) => `${k} ${d.prices[k]!.toFixed(1)} 元`).join("、") },
+      { label: "何時開始", text: `${short(d.day)} 起，台灣中油加油站牌價` },
+    ],
+  };
+}
+
+export function drugItem(d: DrugShortage | null, now: number): PlainItem {
+  if (!d || !(now - Date.parse(d.retrieved_at) <= 24 * HOUR)) return unknownItem("drug", "缺藥", "缺藥公告讀不到，無法判斷");
+  const recent = d.shortages.filter((x) => now - at8(x.day) <= 30 * DAY);
+  return {
+    id: "drug", name: "缺藥", state: "unknown", tag: NO_HISTORY,
+    title: recent.length ? `近 30 天有 ${recent.length} 項藥品公告短缺` : "近 30 天首頁沒有新的短缺公告",
+    rows: [
+      ...(recent.length ? [{ label: "哪些藥", text: recent.slice(0, 3).map((x) => `${x.drug}（${short(x.day)}）`).join("；") }] : []),
+      { label: "怎麼看", text: "食藥署徵求廠商供應的公告，多為醫院用藥，只含最近十來則，不是完整清單。用藥問題請問醫師或藥師" },
+    ],
+  };
+}
+
+/** 天然氣併進「用電」：只列進口量，不判斷夠不夠 */
+export function withGas(item: PlainItem, s: PublicSignals | null, now: number): PlainItem {
+  const d = fresh(s?.lng, 72, now);
+  if (!d) return item;
+  const wan = (kt: number) => Math.round(kt / 10) + " 萬公噸";
+  const last = d.kt_last_year ? `，去年同月 ${wan(d.kt_last_year)}` : "";
+  return { ...item, rows: [...item.rows, { label: "天然氣", text: `${Number(d.month.slice(5))} 月進口 ${wan(d.kt)}${last}。政府沒有公布即時存量天數` }] };
+}
+
 export function bloodItem(s: PublicSignals | null, now: number): PlainItem {
   const d = fresh(s?.blood, 12, now);
   if (!d || !(now - Date.parse(d.source_at) <= 3 * DAY)) return unknownItem("blood", "血液庫存", "血液庫存讀不到，無法判斷");
@@ -137,7 +200,44 @@ export function withCables(item: PlainItem, s: PublicSignals | null, now: number
   return { ...item, state: "unusual", tag: "要留意", title: item.state === "normal" ? `${what}，連線目前正常` : what, brief: what, rows };
 }
 
+// ── 國家安全 ──
+export function gpsItem(s: PublicSignals | null, now: number): PlainItem {
+  const d = fresh(s?.gps, 48, now);
+  if (!d || now - at8(d.day) > 5 * DAY) return unknownItem("gps", "GPS 干擾", "GPS 干擾資料讀不到，無法判斷");
+  const past = d.history.filter((r) => r.day < d.day).map((r) => r.bad);
+  const usual = past.length < MIN_DAYS ? null : median(past);
+  const many = usual != null && d.bad > Math.max(usual * 2, Math.max(...past));
+  return {
+    id: "gps", name: "GPS 干擾",
+    state: usual == null ? "unknown" : many ? "unusual" : "normal",
+    tag: usual == null ? NO_HISTORY : many ? "比平常多" : "平常",
+    title: `${short(d.day)} 台灣周邊 ${d.cells} 格中有 ${d.bad} 格受干擾` + (usual == null ? "" : `，平常約 ${fmt(usual)} 格`),
+    short: `GPS 干擾 ${d.bad} 格（${short(d.day)}）`,
+    brief: many ? "GPS 干擾比平常多" : undefined,
+    rows: [
+      ...(many ? [{ label: "為什麼", text: "原因未公布" }] : []),
+      { label: "怎麼看", text: "從民航機回報的定位品質推估，每格約 45 公里寬，只看得到有飛機經過的地方，不能判斷是誰造成的" },
+      { label: "來源", text: "GPSJAM（gpsjam.org），晚一到兩天" },
+    ],
+  };
+}
+
 // ── 社會 ──
+/** 只列、不判斷異常；放最前面。謠言只列已被查核為不實的。 */
+export function talkItem(s: PublicSignals | null, now: number): PlainItem | null {
+  const d = fresh(s?.talk, 12, now);
+  const wiki = d?.wiki && now - at8(d.wiki.day) <= 5 * DAY ? d.wiki : null;
+  if (!wiki && !d?.rumors?.length) return null; // 測試中的項目，讀不到就不列，不算進「無法判斷」
+  return {
+    id: "talk", name: "大家在關心什麼", state: "normal", tag: "測試中", pin: true,
+    title: wiki ? `維基百科熱門：${wiki.top.slice(0, 3).map((t) => t.title).join("、")}` : "最近常被問的不實訊息",
+    rows: [
+      ...(wiki ? [{ label: "熱門條目", text: `${short(wiki.day)}：${wiki.top.slice(0, 6).map((t) => t.title).join("、")}` }] : []),
+      ...(d?.rumors?.length ? [{ label: "不實訊息", text: d.rumors.slice(0, 3).map((r) => `「${r.text}」`).join("、") + "，以上都已被查核為不實" }] : []),
+      { label: "來源", text: "維基百科台灣瀏覽排行（晚兩天）、Cofacts 真的假的（近 7 天，CC BY-SA 4.0）" },
+    ],
+  };
+}
 export function fraudItem(s: PublicSignals | null, now: number): PlainItem {
   const d = fresh(s?.fraud, 12, now);
   if (!d || now - at8(d.day) > 4 * DAY) return unknownItem("fraud", "詐騙", "詐騙受理件數讀不到，無法判斷");

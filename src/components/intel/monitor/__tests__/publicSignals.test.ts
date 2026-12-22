@@ -1,6 +1,7 @@
 import { expect, it } from "vitest";
 import type { PlainItem } from "../livelihoodItems";
-import { bloodItem, fraudItem, plannedOutageItem, transitItem, withCables, type PublicSignals } from "../publicSignals";
+import { bloodItem, drugItem, fraudItem, fuelItem, gpsItem, plannedOutageItem, songshanCounts, talkItem, transitItem, withCables, withGas, type PublicSignals } from "../publicSignals";
+import { flightItem, SONGSHAN } from "../situationItems";
 
 const now = Date.parse("2026-12-22T12:00:00+08:00"); // 週二
 const at = "2026-12-22T11:55:00+08:00", old = "2026-12-18T11:55:00+08:00";
@@ -54,4 +55,36 @@ it("詐騙：寫明是哪天受理，多三成以上才算多", () => {
   expect(fraudItem(s(487, 10), now).state).toBe("normal");
   expect(fraudItem(s(600, 10), now).state).toBe("unusual");
   expect(fraudItem(s(487, 0), now).rows[1]!.text).toBe("假投資 1.3 億元");
+});
+it("油價：跟上次牌價比，差一元以上才算不同", () => {
+  const s = (now95: number, before?: number): PublicSignals => ({ fuel: { retrieved_at: at, day: "2026-12-21", prices: { "95": now95, "92": 31.2 }, history: [...(before ? [{ day: "2026-12-14", "95": before }] : []), { day: "2026-12-21", "95": now95 }] } });
+  expect(fuelItem(s(32.7), now).tag).toBe("還不能比");
+  expect(fuelItem(s(32.7, 32.5), now)).toMatchObject({ state: "normal", title: "95 無鉛每公升 32.7 元，比上次漲 0.2 元" });
+  expect(fuelItem(s(32.7, 34), now)).toMatchObject({ state: "unusual", brief: "油價跌 1.3 元" });
+});
+it("缺藥：只算近 30 天，永遠不寫成平常", () => {
+  const d = { newest: "2026-12-15", retrieved_at: at, shortages: [{ day: "2026-12-15", drug: "甲" }, { day: "2026-10-01", drug: "乙" }] };
+  expect(drugItem(d, now)).toMatchObject({ state: "unknown", tag: "還不能比", title: "近 30 天有 1 項藥品公告短缺" });
+  expect(drugItem({ ...d, retrieved_at: old }, now).tag).toBe("無法判斷");
+});
+it("天然氣：只加一列進口量，不改變用電的判斷", () => {
+  const r = withGas({ ...net, id: "power" }, { lng: { retrieved_at: at, month: "2026-10", kt: 1932.8, kt_last_year: 2127.5 } }, now);
+  expect(r).toMatchObject({ state: "normal", rows: [{ label: "天然氣", text: "10 月進口 193 萬公噸，去年同月 213 萬公噸。政府沒有公布即時存量天數" }] });
+});
+it("GPS：超過平常兩倍且破近期最高才算多", () => {
+  const s = (bad: number, n: number): PublicSignals => ({ gps: { retrieved_at: at, day: "2026-12-21", cells: 266, bad, history: past("2026-12-21", n).map((day) => ({ day, cells: 260, bad: 3 })) } });
+  expect(gpsItem(s(3, 2), now).tag).toBe("還不能比");
+  expect(gpsItem(s(5, 10), now).state).toBe("normal");
+  expect(gpsItem(s(20, 10), now).state).toBe("unusual");
+});
+it("大家在關心什麼：讀不到就不列，謠言註明已查核為不實", () => {
+  expect(talkItem(null, now)).toBeNull();
+  const r = talkItem({ talk: { retrieved_at: at, wiki: { day: "2026-12-20", top: [{ title: "甲", views: 1 }] }, rumors: [{ text: "普發一萬元", asked: 7 }] } }, now)!;
+  expect(r).toMatchObject({ pin: true, tag: "測試中", title: "維基百科熱門：甲" });
+  expect(r.rows[1]!.text).toBe("「普發一萬元」，以上都已被查核為不實");
+});
+it("松山機場：太舊當沒讀到；半夜沒有航班不寫成 0 班延誤", () => {
+  const c = { total: 0, valid: 0, delayed: 0, cancelled: 0 };
+  expect(flightItem(songshanCounts({ tsa: { ...c, retrieved_at: old } }, now), SONGSHAN).title).toBe("松山機場班表讀不到，無法判斷");
+  expect(flightItem(songshanCounts({ tsa: { ...c, retrieved_at: at } }, now), SONGSHAN).title).toBe("未來 3 小時沒有表訂航班");
 });
