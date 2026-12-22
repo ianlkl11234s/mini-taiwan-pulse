@@ -1,7 +1,7 @@
 // Claude 說明的發布前檢查：純函式，不連網。任何一項不過就丟掉那則說明，畫面維持規則寫的內容。
 export interface Fact { key: string; id: string; topic: string; name: string; title: string; facts: string[] }
 export interface Source { title: string; url: string; publisher: string; published: string }
-export interface Draft { notes: { item: number; text: string; sources: number[] }[]; summary: string }
+export interface Draft { notes: { item: number; text: string; sources: number[] }[] }
 
 const numbers = (s: string) => (s.normalize("NFKC").match(/\d[\d,]*(?:\.\d+)?/g) ?? []).map((n) => String(Number(n.replace(/,/g, ""))));
 const CAUSE = /因為|由於|導致|造成|起因|原因|所致|受.{1,12}影響/;
@@ -33,12 +33,5 @@ export function review(draft: Draft, items: Fact[], sources: Source[][]) {
     used.add(n.item);
     return [{ key: item.key, text: n.text.trim(), sources: cited.slice(0, 3).map((s) => ({ title: `${s!.publisher}：${s!.title}`.slice(0, 120), url: s!.url })) }];
   });
-  // 總覽那句沒有附來源，所以只准整理現況，不准談原因
-  let summary: { keys: string[]; text: string } | null = null;
-  if (draft.summary.trim()) {
-    const why = CAUSE.test(draft.summary) ? "總覽談了原因" : problem(draft.summary, items.flatMap((i) => [i.title, ...i.facts]));
-    if (why) rejected.push(`總覽：${why}`);
-    else summary = { keys: items.map((i) => i.key), text: draft.summary.trim() };
-  }
-  return { notes, summary, rejected };
+  return { notes, rejected };
 }

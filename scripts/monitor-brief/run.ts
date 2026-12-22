@@ -22,10 +22,9 @@ const DIR = process.env.MONITOR_BRIEF_DIR ?? join(process.cwd(), ".local", "moni
 const force = process.argv.includes("--force"), dry = process.argv.includes("--dry");
 
 const SCHEMA = {
-  type: "object", additionalProperties: false, required: ["notes", "summary"],
+  type: "object", additionalProperties: false, required: ["notes"],
   properties: {
     notes: { type: "array", items: { type: "object", additionalProperties: false, required: ["item", "text", "sources"], properties: { item: { type: "integer" }, text: { type: "string" }, sources: { type: "array", items: { type: "integer" } } } } },
-    summary: { type: "string" },
   },
 };
 const RULES = `你替台灣的監看網站寫白話說明，讀者是一般民眾。輸入是 JSON：items 是程式算出的異常，每項附 news（新聞標題清單，用編號指稱）。
@@ -36,7 +35,6 @@ notes：只有新聞標題能補充「為什麼會這樣」或「接下來會怎
 - 新聞要和這項異常是同一地區、同一時間、同一件事。只是主題相近就不算，不要寫。
 - 只寫標題明說的事，不自行推論。談原因要寫「據報導」或「可能」。
 - sources 填用到的新聞編號，至少一個。
-summary：用一兩句話（60 字內）說現在最需要知道什麼，只整理 items 的現況，不談原因，不把沒有證據的事連在一起。items 少於 2 項就填空字串。
 數字一律用阿拉伯數字，而且必須照抄輸入裡的數字，不換算、不加總、不四捨五入。不用連結、標記符號或驚嘆號，不給恐慌或保證的說法。`;
 
 function ask(input: unknown): Promise<Draft> {
@@ -51,7 +49,7 @@ function ask(input: unknown): Promise<Draft> {
     p.on("close", (code) => {
       try {
         const r = JSON.parse(out);
-        if (code !== 0 || r.is_error || !Array.isArray(r.structured_output?.notes) || typeof r.structured_output.summary !== "string") throw new Error();
+        if (code !== 0 || r.is_error || !Array.isArray(r.structured_output?.notes)) throw new Error();
         console.log(`Claude ${Math.round(r.duration_ms / 1000)} 秒，約 ${r.total_cost_usd?.toFixed(3)} 美元`);
         done(r.structured_output);
       } catch { fail(new Error(`Claude 沒有回傳可用的內容（exit ${code}）${err.slice(0, 200)}`)); }
@@ -85,7 +83,7 @@ const news: Source[][] = await Promise.all(items.map((i: Fact) => search(i, now)
 items.forEach((i, n) => console.log(`${n}. ${i.title}（新聞 ${news[n]!.length} 則）`));
 if (dry) { console.log(JSON.stringify({ items, news }, null, 1)); process.exit(0); }
 
-let draft: Draft = { notes: [], summary: "" };
+let draft: Draft = { notes: [] };
 if (items.length) {
   save("state.json", { ...before, day, calls: calls + 1 }); // 先記次數，失敗也算，避免一直重試
   draft = await ask({
@@ -93,10 +91,10 @@ if (items.length) {
     items: items.map((i, n) => ({ item: n, 類別: i.topic, 名稱: i.name, 結論: i.title, 細節: i.facts, news: news[n]!.map((s, k) => ({ 編號: k, 標題: s.title, 媒體: s.publisher, 時間: s.published })) })),
   });
 }
-const { notes, summary, rejected } = review(draft, items, news);
+const { notes, rejected } = review(draft, items, news);
 if (rejected.length) console.log("沒通過檢查：" + rejected.join("；"));
 const iso = (t: number) => new Date(t).toISOString();
-save("ai-brief.json", { version: 1, generated_at: iso(now), expires_at: iso(now + HOURS * 3600000), summary, notes });
+save("ai-brief.json", { version: 1, generated_at: iso(now), expires_at: iso(now + HOURS * 3600000), notes });
 save("state.json", { seen: items.map((i) => i.key), day, calls: calls + (items.length ? 1 : 0) });
-console.log(`寫好 ${notes.length} 則說明${summary ? "與總覽" : ""}：${join(DIR, "ai-brief.json")}`);
+console.log(`寫好 ${notes.length} 則說明：${join(DIR, "ai-brief.json")}`);
 process.exit(0);

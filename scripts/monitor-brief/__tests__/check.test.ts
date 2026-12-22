@@ -4,7 +4,7 @@ import { outdated, parseRss, query } from "../news";
 
 const item = (o: Partial<Fact> = {}): Fact => ({ key: "food|unusual|蛋價比平常貴", id: "food", topic: "民生", name: "食物價格", title: "蛋價比平常貴 20%", facts: ["資料到：12/20"], ...o });
 const src: Source = { title: "蛋價再漲 3 元 雞蛋產量減少", publisher: "某報", url: "https://news.example/1", published: "2026-12-21 08:00" };
-const run = (text: string, sources = [0], summary = "") => review({ notes: [{ item: 0, text, sources }], summary }, [item()], [[src]]);
+const run = (text: string, sources = [0]) => review({ notes: [{ item: 0, text, sources }] }, [item()], [[src]]);
 
 it("數字要和規則算的或引用的標題一致", () => {
   expect(run("據報導，雞蛋產量減少，蛋價再漲 3 元。").notes).toHaveLength(1);
@@ -22,11 +22,6 @@ it("不接受連結與標記，連結一律由程式填", () => {
   expect(run("據報導詳見 https://evil.example").notes).toHaveLength(0);
   expect(run("據報導<b>減產</b>").notes).toHaveLength(0);
   expect(run("據報導，雞蛋產量減少。").notes[0]!.sources).toEqual([{ title: "某報：蛋價再漲 3 元 雞蛋產量減少", url: "https://news.example/1" }]);
-});
-it("總覽沒有附來源，不能談原因；數字也要對得上", () => {
-  expect(run("", [], "蛋價比平常貴 20%。").summary?.text).toBe("蛋價比平常貴 20%。");
-  expect(run("", [], "產量減少導致蛋價貴 20%。").summary).toBeNull();
-  expect(run("", [], "蛋價貴 30%。").summary).toBeNull();
 });
 it("重新上架的舊聞不用；近期日期與跨年日期保留", () => {
   const now = Date.parse("2026-12-22T12:00:00+08:00");

@@ -9,7 +9,6 @@ export interface AiNote {
 export interface AiBrief {
   generatedAt: number;
   expiresAt: number;
-  summary: { keys: string[]; text: string } | null;
   notes: AiNote[];
 }
 /** 去掉數字當身分：戶數、百分比每次更新都會變，但仍是同一件事；換了地點或主題就是另一件事。 */
@@ -30,10 +29,7 @@ export function parseBrief(raw: string): AiBrief | null {
       });
       return key && body && sources.length ? [{ key, text: body, sources: sources.slice(0, 3) }] : [];
     });
-    const s = o.summary as { keys?: unknown; text?: unknown } | null;
-    const body = text(s?.text, 200);
-    const keys = Array.isArray(s?.keys) ? s.keys.filter((k): k is string => typeof k === "string") : [];
-    return { generatedAt, expiresAt, notes, summary: body && keys.length ? { keys, text: body } : null };
+    return { generatedAt, expiresAt, notes };
   } catch {
     return null;
   }
@@ -42,8 +38,3 @@ const live = (b: AiBrief | null, now: number) => (b && b.generatedAt <= now + 5 
 /** 異常解除或換了一件事，說明就不顯示 */
 export const noteFor = (b: AiBrief | null, item: PlainItem, now: number) =>
   live(b, now)?.notes.find((n) => n.key === noteKey(item)) ?? null;
-export function summaryFor(b: AiBrief | null, items: PlainItem[], now: number) {
-  const s = live(b, now)?.summary;
-  const present = new Set(items.map(noteKey));
-  return s && s.keys.every((k) => present.has(k)) ? s.text : null;
-}

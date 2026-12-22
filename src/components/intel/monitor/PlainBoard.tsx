@@ -4,7 +4,7 @@ import { MONITOR_CARD_META } from "./monitorCardMeta";
 import type { MonitorWidgetId } from "./monitorLayout";
 import { stamp } from "./ObservationDesk";
 import { plainHeadline, sortItems, type PlainChart, type PlainItem, type PlainPlace } from "./livelihoodItems";
-import { noteFor, summaryFor, type AiNote } from "./aiBrief";
+import { noteFor, type AiNote } from "./aiBrief";
 import { topicLabel, type BriefTopic, type Topic } from "./monitorTopics";
 import { findPlace, usePlainMarkers } from "./plainMap";
 import { useAiBrief, usePlainItems, type PlainGroup, type PlainInputs } from "./usePlainItems";
@@ -233,12 +233,10 @@ export function PlainBoard({
   useEffect(() => { onOrder(marked.flatMap((i) => (i.card ? [i.card] : []))); }, [marked, onOrder]);
   const head = topic ? plainHeadline(ready) : overviewTitle(groups);
   const name = topic ? topicLabel(topic) : "總覽";
-  const summary = topic || loading ? null : summaryFor(brief, ready.filter(lifted), now);
   return (
     <section className="mp" aria-label={name + "現況"} aria-busy={loading}>
       <h3>{loading ? `正在確認${topic ? name : ""}現況…` : head.title}</h3>
       {!loading && <p className="mp-note">{[head.note, stamp(now)].filter(Boolean).join(" · ")}</p>}
-      {summary && <aside className="mp-ai mp-ai-top"><AiTag /><p>{summary}</p></aside>}
       {topic
         ? !loading && ready.map((i) => {
             const note = lifted(i) ? noteFor(brief, i, now) : null;
