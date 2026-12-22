@@ -9203,7 +9203,7 @@
         "heatmap"
       ],
       "sourceId": "traffic-signals-multi",
-      "sourceUrl": "./network_structures/traffic_signals_multi_20261223.pmtiles"
+      "sourceUrl": "./road/traffic_signals_multi_20261223.pmtiles"
     }
   },
   "params": {
