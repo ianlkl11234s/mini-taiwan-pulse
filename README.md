@@ -2,7 +2,7 @@
 
 **用開放資料，把台灣畫成一張會呼吸的地圖。**
 
-🌏 **線上版：[mini-taiwan-pulse.itsmigu.com](https://mini-taiwan-pulse.itsmigu.com)**　·　目前版本 **v2.4.0**（2026-10-04）→ [CHANGELOG](CHANGELOG.md)，網站「資訊 → 關於」也會顯示
+🌏 **線上版：[mini-taiwan-pulse.itsmigu.com](https://mini-taiwan-pulse.itsmigu.com)**　·　目前版本見 [CHANGELOG](CHANGELOG.md) 或網站「資訊 → 關於」
 
 天空的航班、海面的船舶、軌道上的列車、街上的公車——這些會動的東西是這個專案的起點。
 後來它長成了別的東西：能源、農業、水資源、廢棄物、社福長照、林業、衛星、區域統計……
@@ -109,7 +109,7 @@ research-gateway（跑在 pulse-host；正式站 Worker 把 /api/research/v1/ �
 | 呈現 | 周邊一步上圖、結果上圖（區域深淺、熱力、泡泡、流向、格點、立體柱、等時圈、時間序列等樣式） |
 | 發布 | 產分析卡草稿（發布必須由使用者在畫面上按） |
 
-**Skills**（Agent v2，四個）：`pulse-conductor`（主指揮、回答格式唯一出處）→ 分派給 `pulse-layers`（圖層與鏡頭）、`pulse-overlay`（附近、計數、比較、排名、等時圈）、`pulse-insight`（為什麼、相關、熱點、變化）。唯一來源在 mcp repo 的 `plugins/pulse-analyst/skills/`。
+**Skills**（Agent v2，五個）：`pulse-conductor`（主指揮、回答格式唯一出處）→ 分派給 `pulse-layers`（圖層與鏡頭）、`pulse-overlay`（附近、計數、比較、排名、等時圈）、`pulse-insight`（為什麼、相關、熱點、變化）、`pulse-verify`（上網查證）。唯一來源在 mcp repo 的 `plugins/pulse-analyst/skills/`。
 
 **配對流程**（2026-10-03 起）：
 
@@ -180,10 +180,10 @@ UI 改動必須遵守 [`spec.md`](docs/design-system/spec.md)（PR 前照 §8 ch
 | `VITE_WASTE_MATCHED_TRAILS` | 選填 | 設 `0` 強制垃圾車路線走 GPS fallback |
 | `VITE_IMAGERY_CDN_BASE` | 選填 | 氣象衛星／雷達影像改走 CDN |
 | `VITE_EMBED_BASEMAP_URL` | 選填 | `/embed` 的 PMTiles 底圖位置 |
-| `VITE_STATISTICS_COMPARISONS_ENABLED` | 選填 | 開啟統計比較（Dockerfile build ARG，預設 `false`） |
+| `VITE_STATISTICS_COMPARISONS_ENABLED` | 選填 | 開啟統計比較（build 變數；正式部署在 `deploy-workers.yml` 設為 `false`） |
 | `PULSE_RESEARCH_GATEWAY_ORIGIN` | 本機 Agent 測試 | dev server 把 `/api/research/v1` 代理到哪個 gateway |
 | `VITE_RESEARCH_TEST_IDENTITY` | 本機 Agent 測試 | 只在 DEV 有效的測試身分 |
-| `S3_BUCKET` / `S3_ACCESS_KEY` / `S3_SECRET_KEY` / `S3_REGION` | 部署／腳本 | 大型資產上傳與容器啟動時拉取 |
+| `S3_BUCKET` / `S3_ACCESS_KEY` / `S3_SECRET_KEY` / `S3_REGION` | 部署／腳本 | 大型資產上傳（S3 正本，再同步到 R2） |
 | `FR24_API_TOKEN` | 選填 | 航班軌跡抓取腳本 |
 
 > `SUPABASE_SERVICE_ROLE_KEY` 只給後端腳本用，**絕不可進 bundle**。Agent 分析的金鑰在 mcp 端，不在本 repo。
@@ -240,7 +240,7 @@ mini-taiwan-pulse/
 | [`docs/development-rules.md`](docs/development-rules.md) | 完整開發規則（資料契約、圖層接線、UX 四鐵則、時間訂閱） |
 | [`docs/design-system/`](docs/design-system/README.md) | UI 與地圖圖層視覺規格 |
 | [`docs/features/<slug>/`](docs/features/README.md) | 各功能領域的脈絡、交接與 changelog |
-| [`docs/launch/`](docs/launch/03_DEPLOY_RUNBOOK.md) | 上線與部署 runbook |
+| [`deploy/cloudflare/README.md`](deploy/cloudflare/README.md)、[`docs/RELEASING.md`](docs/RELEASING.md) | 部署與發版 |
 | [`docs/archive/`](docs/archive/README.md) | 已完成或被取代的文件 |
 
 ---
@@ -251,9 +251,9 @@ mini-taiwan-pulse/
 
 | 資料型態 | 走哪條路 |
 |---|---|
-| 動態、時序 | Supabase `public.*` RPC；禁止前端直打 `realtime.*`；>1s 或 >10k rows 套 pre-aggregate → [`supabase-optimization.md`](docs/supabase-optimization.md) |
+| 動態、時序 | Supabase `public.*` RPC；禁止前端直打 `live.*`；>1s 或 >10k rows 套 pre-aggregate → [`supabase-optimization.md`](docs/supabase-optimization.md) |
 | 區域統計 | 一律 R2 snapshot → [`statistics-layer-guidelines.md`](docs/statistics-layer-guidelines.md) |
-| 大面積靜態 | PMTiles／GeoJSON 走 CDN 或容器 `/data`；URL 是契約，不可任意搬路徑 |
+| 大面積靜態 | PMTiles／GeoJSON 走 R2（由 Cloudflare Worker 供應）；URL 是契約，不可任意搬路徑 |
 
 每個圖層在 manifest 標 `dataClass`（A GeoJSON 全量／B PMTiles／C RPC 或即時 API／D 自行接線）。新增圖層只寫一筆 `layerManifest.ts` entry ＋ 一筆 `layerParamsSpec.ts` 規格，登記表自動派生；建議走 `/new-layer` 產骨架、`layer-onboarding` 驗收，並遵守 UX 四鐵則（透明度、圖例、popup、select）與點線面分階登記 → [`development-rules.md`](docs/development-rules.md) §4、§4a。
 
@@ -287,7 +287,7 @@ Zeabur 時代的 `nginx.conf`、`.dockerignore`、Dockerfile、`entrypoint.sh`�
 | `data-collectors` | 持續收集即時資料 |
 | `taipei-gis-analytics` | 開放資料目錄、pipeline、跨 repo handoff／ADR |
 | `mini-pulse-gis-mcp` | pulse-research MCP server 與 Agent skills |
-| `pulse-api` | FastAPI 備援 |
+| `pulse-api` | FastAPI 備援（已停用） |
 | `mini-taipei-v3` | 鐵道資料來源 |
 
 ---

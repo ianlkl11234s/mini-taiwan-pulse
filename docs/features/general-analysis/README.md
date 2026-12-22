@@ -1,6 +1,6 @@
 # AI Agent 資料查詢與分析倉庫入口
 
-> **如何開始看 [`STATUS.md`](./STATUS.md)（入口指標）；最新進度看 `.gis-agent-system/roadmap/status/ai-mcp.md`。** 下方文件是各主題的權威細節。
+> **如何開始看 [`STATUS.md`](./STATUS.md)（入口指標）；最新進度看 [PROJECTS](../../PROJECTS.md)「AI 與分析」與 BACKLOG I 群。** 下方文件是各主題的權威細節。
 
 [2026-12-20 研究面板、對話實測與後續驗收](./changelog.md)
 

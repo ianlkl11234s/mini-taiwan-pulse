@@ -58,7 +58,7 @@ flowchart TB
     ALIAS -->|"publish_package --aliases"| REG
     REG -->|"assemble_store 組裝 + upload"| R2
 
-    GW["research-gateway（Zeabur）<br/>gis-platform/services/research-gateway<br/>token、指令轉送、結果檔通道"]
+    GW["research-gateway（pulse-host）<br/>gis-platform/services/research-gateway<br/>token、指令轉送、結果檔通道"]
 
     subgraph FE["Pulse 網站（瀏覽器分頁）"]
         MAP["主地圖分頁<br/>MainMapConnection / agentTabSession"]
@@ -121,7 +121,7 @@ flowchart TD
 | 倉庫查詢引擎 | DuckDB 唯讀開啟、`enable_external_access=false`、SQL 守門、結果 `wh-N` 與 lineage | `src/warehouse/engine.ts`、`src/warehouse/discovery.ts`、`datasetUsageNotes.json`、`categories.json` | 同上 |
 | 找資料加速 | `pulse_find_data` 先寬鬆比對，再交給 Jev 評分 | `src/warehouse/discovery.ts`（`DATA_RELEVANCE_THRESHOLD = 0.7`） | 同上 |
 | 分析倉庫 | 每個 dataset 一張 `ds_*` 表，加行政界、統計長表、目錄、別名 | MCP repo `warehouse/publish_package.py`、`assemble_store.py`；pulse-data `registry/`（成員清單 SSOT）；R2 `pulse-warehouse`（`packages/` 不可變資料包＋`warehouse/<版本>/`） | `publish_package.py` 發包 → pulse-data PR → `assemble_store.py` 組裝 → `npm run warehouse:upload`（plan／execute，上傳後自動只留 3 版）→ `/mcp` 重連（ADR-0023；舊 `update_store`／`build_warehouse` 已停用）（`ai-mcp.md`「元件與位置」） |
-| research-gateway | agent token、分頁綁定、指令 CAS 與轉送、長輪詢 wake、結果檔通道（sha256） | gis-platform `services/research-gateway/`（private repo） | gis-platform PR → Zeabur 部署 |
+| research-gateway | agent token、分頁綁定、指令 CAS 與轉送、長輪詢 wake、結果檔通道（sha256） | gis-platform `services/research-gateway/`（private repo） | gis-platform PR → pulse-host 部署 |
 | 前端：主地圖連線 | 登入分頁自動建立 study、持有租約、長輪詢、執行指令並回報 ready | `src/research/agentTabSession.ts`（登入分頁自動擁有一個 study，不用配對碼）、`src/research/bridgeClient.ts`（長輪詢與結果通道的 timeout 鏈）、`src/research/StudyController.ts`（序列化 server 指令，本地操作優先）、`src/research/MainMapConnection.tsx`（把指令接到地圖、處理探索與分析結果呈現）、`src/research/ResearchConnection.tsx`（連線元件外殼，`/lab` 頁不接 query） | mini PR → develop → master 發布 |
 | 前端：BYOK 對話框 | 使用者自填 key 的瀏覽器內對話（支線） | `src/components/chat/ChatPanel.tsx`（浮層面板，key 一律經 keyVault）、`src/chat/agent.ts`（streamText＋tool loop 上限 10 步） | 同上 |
 | 端點契約 | gateway 端點、錯誤碼、timeout 鏈 | [bridge-contract.md](./bridge-contract.md)「正式站連線端點」、[SPEC-prod-connect-p1-p3.md](../general-analysis/SPEC-prod-connect-p1-p3.md) §2 | 隨 gateway／前端 PR |

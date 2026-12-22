@@ -408,7 +408,9 @@ R8 面板統一（#509／#511／#513／#514）後，桌機四個入口（台灣�
 
 ## 部署資產三處接線（2026-06-12，林班事件）
 
-**新增 public/ 資產子目錄時，三處必須同步接線**，漏任一處 = 容器上 404 但本機正常，極難察覺：
+> **2026-12-22**：以下是 Zeabur 容器時代的規則，nginx 已於 #1556 退役。現行做法：資產登記進 `deploy/public-assets.lock.json`、上 S3 再同步 R2，見 [`deploy/cloudflare/README.md`](../../deploy/cloudflare/README.md)。
+
+**（歷史）新增 public/ 資產子目錄時，三處必須同步接線**，漏任一處 = 容器上 404 但本機正常，極難察覺：
 1. `scripts/deploy/upload-deploy-assets.sh`（上傳 S3）
 2. `scripts/deploy/pull-deploy-assets.sh`（容器拉取 → /data/<dir>/ + mkdir）
 3. `nginx.conf`（`location /<dir>/ { root /data; try_files $uri @dist; }`）

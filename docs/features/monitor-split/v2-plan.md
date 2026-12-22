@@ -1,5 +1,7 @@
 # Monitor v2 — 元件化監控儀表板規劃
 
+> **2026-12-22 註**：7 月的規劃，多數已由 monitor-restyle 與 monitor-split 實作或取代，內文的 Zeabur 與資料狀態已過時。現在要做的事看 BACKLOG K 群 MON-*。
+
 > 2026-07-08 起草。基於四路調查：Monitor 前端現況、data-collectors 盤點、taipei-gis-analytics/TwinkleHub 盤點、worldmonitor 等參考專案研究。
 > 前身：`docs/archive/2026-10-04/proposal/monitor-mode.md`（Phase 1/2，已上線）、`docs/archive/2026-10-04/proposal/alerts-integration-impl.md`（AI 系列）。
 > Backlog 對應：MO 系列（未完成：MO-4/5/7/8/12/13/14/15/16）+ 本文件新增 MV2 系列。

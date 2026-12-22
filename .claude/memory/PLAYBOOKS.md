@@ -125,6 +125,8 @@ gh pr merge <n> --merge                   # 一律 merge commit
 
 ## PB-06 Deploy（Zeabur auto build + S3 deploy-assets 同步）
 
+> **2026-12-22 註**：本節是 Zeabur 時代的流程，已停用。網站部署看 [`deploy/cloudflare/README.md`](../../deploy/cloudflare/README.md) 與 [`docs/RELEASING.md`](../../docs/RELEASING.md)。
+
 ### 6a. 純程式部署（沒新資料）
 
 ```bash
@@ -723,6 +725,8 @@ minzoom 8 + range request 不會一次全載，但要評估部署成本。
 
 ## PB-17 Zeabur 正式上線（push master → 自動部署 → 驗證，2026-06-02）
 
+> **2026-12-22 註**：本節是 Zeabur 時代的流程，已停用。網站部署看 [`deploy/cloudflare/README.md`](../../deploy/cloudflare/README.md) 與 [`docs/RELEASING.md`](../../docs/RELEASING.md)。
+
 完整計畫/稽核/runbook/SOP 見 `docs/launch/`（00 計畫 / 01 逐層稽核 / 02 Go-NoGo / 03 runbook /
 04 新資料分類SOP / 05 晨間報告 / 06 deploy-assets搬家 / 07 key設定 / 08 上線後硬化）。
 
@@ -836,7 +840,7 @@ gh pr create --base develop --title "<title>" --body "<summary + 自我檢查結
 gh pr merge <#> --merge --delete-branch     # 2026-09-15 起禁 squash／rebase
 git switch develop && git pull --ff-only && git branch -d <branch>
 
-# 進 develop 不部署；develop → master 才觸發 Zeabur 正式部署（須使用者拍板，見 docs/RELEASING.md）
+# 進 develop 不部署；develop → master 才觸發 Cloudflare Worker 正式部署（須使用者拍板，見 docs/RELEASING.md）
 # Supabase migration 已預先 apply（步驟 2）
 ```
 
@@ -989,6 +993,8 @@ psql "$DATABASE_URL" -c "SELECT * FROM public.get_<name>_xxx() LIMIT 3"
 ```
 
 ### Zeabur 部署
+
+> **2026-12-22 註**：本節是 Zeabur 時代的流程，已停用。網站部署看 [`deploy/cloudflare/README.md`](../../deploy/cloudflare/README.md) 與 [`docs/RELEASING.md`](../../docs/RELEASING.md)。
 
 ```sh
 # 1. push 三 repo
@@ -1621,6 +1627,8 @@ git branch -D feat/<slug>
 mini-taiwan-pulse 見 CLAUDE.md §Git Workflow）。原文「獨立 commit 用 `--rebase`」已過時。
 
 ## PB-33 Zeabur collector 上線與「證明它真的在跑」（2026-08-07 定型：pla_tracks_vectorize + lightning_cwa 兩例）
+
+> **2026-12-22 註**：Zeabur 已停用，收集器現在部署到 pulse-host 或 HiCloud VM，見 data-collectors `docs/`；「證明它真的在跑」的檢查思路仍適用。
 
 新 collector merge 後不是「等它自己跑」就好 —— 兩次實戰都在這裡卡過。四步：
 

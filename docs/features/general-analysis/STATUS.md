@@ -1,6 +1,6 @@
 # Pulse Agent 分析：入口指標
 
-> **本頁不再記錄進度。** 現況與下一步：`.gis-agent-system/roadmap/status/ai-mcp.md`（「Agent 分析能力迭代」段）；架構與工具清單：[ARCHITECTURE](../agent-research-workbench/ARCHITECTURE.md)；工具數：[mcp-tool-count.json](../agent-research-workbench/mcp-tool-count.json)（由 `scripts/research/count-mcp-tools.mjs` 產生）；圖層可分析狀態：[layer-status-summary.md](./layer-status-summary.md)；回歸測試分數：mini-pulse-gis-mcp `eval/agent-regression/README.md`。
+> **本頁不再記錄進度。** 現況與下一步：[PROJECTS](../../PROJECTS.md)「AI 與分析」與 BACKLOG I 群；架構與工具清單：[ARCHITECTURE](../agent-research-workbench/ARCHITECTURE.md)；工具數：[mcp-tool-count.json](../agent-research-workbench/mcp-tool-count.json)（由 `scripts/research/count-mcp-tools.mjs` 產生）；圖層可分析狀態：[layer-status-summary.md](./layer-status-summary.md)；回歸測試分數：mini-pulse-gis-mcp `eval/agent-regression/README.md`。
 > 2026-10-04 以前的能力表、指標、待辦已封存：[STATUS-20261004.md](../../archive/2026-11-21/features/general-analysis/STATUS-20261004.md)（其中的數字不是現況）。
 
 ## 從這裡開始

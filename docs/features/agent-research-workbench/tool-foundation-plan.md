@@ -1,3 +1,5 @@
+> **2026-12-22 註**：2026-09 的歷史紀錄。現況看 [ARCHITECTURE](./ARCHITECTURE.md) 與 BACKLOG I 群。
+
 ## 2026-09-15 最新增量：Open-ended query surface（以本節為準）
 
 新增受控順序為 `explore_data → describe/sample → declare lineage/scope → query full result reference → compare/aggregate/spatial → present_result`；頁面 limit 不縮短 stored result。`explore_data` 是 catalog discovery，不是 payload／geometry／coverage proof；probe 最多讀 3 個登記來源 reader、每個 sample 最多 2 rows，無 arbitrary code／URL／external fallback。

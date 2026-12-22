@@ -243,7 +243,7 @@ Phase 3 候選：4 筆（129475/6 敏感區、36695 枯旱、58343 洩洪）
 | eco_network_zones.geojson (8.8MB) | 12 | MultiPolygon | `ecoNetworkZones` | 國土綠網 12 地理分區（北/南及恆春/東北/東/澎湖/綠島/蘭嶼/西北/西南/西/金門/馬祖）；Zone 12 色 + 圖例；Area_ha |
 
 > 來源 `taipei-gis-analytics/data/raw/agriculture/`（WGS84，免轉）。走既有 agriculture 部署鏈：
-> gitignore → upload-deploy-assets.sh AGRI_FILES → S3 `deploy-assets/agriculture/` → pull 整夾 sync → nginx `/agriculture/`。
+> gitignore → upload-deploy-assets.sh AGRI_FILES → S3 `deploy-assets/agriculture/` → R2 `site/agriculture/` → Cloudflare Worker。
 
 ## 衛星 SPACE（2026-06-13 上線，PR #10）
 
@@ -540,7 +540,7 @@ civil_defense_shelters(3.4M) / crime_area_monthly(2.3M) / court_jurisdictions(29
 
 **雲端注意**：CMEMS/CAMS 需 env 憑證 + requirements 需 xarray/cfgrib/cdsapi/copernicusmarine + Dockerfile libeccodes0（見 INCIDENTS 2026-07-02）。CMEMS subset 必帶時間範圍。
 
-**前端遞送**：`/climate/*.png` 由 nginx 從 `/data/climate/` 服務；`entrypoint.sh` 背景迴圈每 6h re-sync `deploy-assets/climate/`（refresh-climate.sh）；PNG 帶 `?v=valid_at` 破快取。
+**前端遞送**：`/climate/*.png` 由 Cloudflare Worker 從 R2 供應；`.github/workflows/sync-rotating.yml` 定時把 S3 `deploy-assets/climate/` 同步到 R2；PNG 帶 `?v=valid_at` 破快取。
 
 **前端 5 layer**（`docs/features/global-climate/`）：windField / oceanCurrents（WebGL instanced 粒子線，全 zoom）/ dustForecast（raster）/ earthquakesGlobal（circle）/ typhoonTracks（線+點+現在位置圈，JMA/JTWC 資料源選擇器）。
 

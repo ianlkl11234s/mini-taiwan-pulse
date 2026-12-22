@@ -12,7 +12,7 @@
 
 ---
 
-## 2026-08-10 — 十版：災害監看四卡（颱風 / 地震 / 輻射 / 落雷）— PR #TBD
+## 2026-08-10 — 十版：災害監看四卡（颱風 / 地震 / 輻射 / 落雷）— PR #128
 
 - 新增 4 個 widget（`typhoon` / `earthquake` / `radiation` / `lightning`），
   元件在 `HazardCards.tsx`（共用外殼），資料層在 `src/data/*Loader.ts` 的 summary 函式。

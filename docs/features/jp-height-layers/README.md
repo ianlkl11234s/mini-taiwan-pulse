@@ -11,7 +11,7 @@
 3. 日本樹冠沿用 Meta/WRI CHMv2 的全球來源，以 bbox 擷取、降採樣、建立高度編碼 PMTiles。
 4. 日本分頁加入獨立圖層，提供 opacity、圖例、建物 2D/3D 與點擊讀值。
 5. 先以東京試點驗證真實資料，再按城市與覆蓋區域逐批擴展。未下載地區不可聲稱沒有建物／森林。
-6. 完成來源、artifact、測試、browser 四項本地證據；尚未 upload/deploy/production。
+6. 完成來源、artifact、測試、browser 四項本地證據；有界範圍已隨 v1.21.0 上線（#320）。
 
 ## 範圍與語意
 
