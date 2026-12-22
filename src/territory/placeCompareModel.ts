@@ -3,7 +3,7 @@
  * 數字、單位、名次、年份、缺值原因一律用鄉鎮檔案的 buildRow／buildTable，不另算一套；null＝未涵蓋，不當成 0。
  */
 import { MAX_TIE } from "./townProfileHighlights";
-import { DIST_IDS, LIVESTOCK_IDS, buildRow, buildTable, indText, rowValueText, type ProfileCtx, type ProfileRow, type TableId, type TownProfile } from "./townProfileModel";
+import { DIST_IDS, LIVESTOCK_IDS, buildRow, buildTable, indText, rowValueText, sectionIntro, type ProfileCtx, type ProfileRow, type TableId, type TownProfile } from "./townProfileModel";
 import { SECTION_DEFS, type SectionId } from "./townProfileSections";
 
 export interface PlaceSide { code: string; name: string; town: TownProfile }
@@ -33,6 +33,8 @@ function mergeNotes(a: PlaceSide, b: PlaceSide, na: string[], nb: string[]): str
 function caveats(id: string, town: TownProfile, ctx: ProfileCtx): string[] {
   if (PRICE_IDS.has(id) && town.pir_src === "county") return [ctx.t("compare.placesCountyPrice")];
   if (TRANSIT_IDS.has(id) && town.low_reg === 1) return [ctx.t("territory.stateTransitLowRegistry")];
+  // 境內床數不明（非 0）時，含鄰近的床數會少算：單一檔案寫在段落開頭，這裡跟著該列
+  if (id === "bed_nb" && !town.ind.bed && town.ind.bed_nb) return [sectionIntro("care", town, ctx) ?? ""].filter(Boolean);
   return [];
 }
 
