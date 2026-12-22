@@ -621,6 +621,8 @@ export const G53_SELF_FOOTER_KEYS = [
   "smokeFreePlaces", "designatedSmokingAreas", "cupRecyclePoints", "laborInsuranceOffices", "employmentServiceSites", "taxOffices",
   // 台灣圖層延伸 B7（2026-11-21）
   "hakkaLivingSchools", "sandGravelPlants", "countyWelfarePoints", "evMotorcycleCharging", "countyStreetlights",
+  // 台灣圖層補洞第一批（2026-12-23）
+  "pollutionPetitionHotspots", "airQualityZones", "airPollutionControlZones", "nationalParkHazardSpots", "publicArtworks", "indigenousReservedLand", "coolingSpots", "hakkaSites", "lifeJacketStations", "groundwaterRechargeZones", "geologicalHeritageZones",
   // 國道靜態批（2026-11-24）
   "freewaySpecialSections", "freewayRoadsideDevices", "freewayRoadkill", "freewayEcoFacilities", "freewayEcoSurveyFlora", "freewayEcoSurveyFauna",
 ] as const;
@@ -944,6 +946,76 @@ export const ECO_HOTEL_LEVEL_OPTIONS: readonly AtlasOption[] = [
   { value: "silver", label: "銀級", color: "#22c55e" },
   { value: "bronze", label: "銅級", color: "#86efac" },
 ];
+// ── 台灣圖層補洞第一批（2026-12-23） ──
+/** 空氣品質區（英日文 enum.atlasAirZone.*） */
+export const AIR_QUALITY_ZONES_OPTIONS: readonly AtlasOption[] = [
+  { value: "北部空品區", label: "北部", color: "#93c5fd" },
+  { value: "竹苗空品區", label: "竹苗", color: "#5eead4" },
+  { value: "中部空品區", label: "中部", color: "#fcd34d" },
+  { value: "雲嘉南空品區", label: "雲嘉南", color: "#fca5a5" },
+  { value: "高屏空品區", label: "高屏", color: "#d8b4fe" },
+  { value: "宜蘭空品區", label: "宜蘭", color: "#86efac" },
+  { value: "花東空品區", label: "花東", color: "#f9a8d4" },
+];
+/** 國家公園危險地點（英日文 enum.atlasNpHazard.*） */
+export const NATIONAL_PARK_HAZARD_SPOTS_OPTIONS: readonly AtlasOption[] = [
+  { value: "山徑崩塌", label: "山徑崩塌", color: "#dc2626" },
+  { value: "水域", label: "水域", color: "#2563eb" },
+  { value: "噴氣區", label: "噴氣區", color: "#f59e0b" },
+  { value: "步道與設施", label: "步道與設施", color: "#7c3aed" },
+];
+/** 公共藝術作品（英日文 enum.atlasArtVenue.*） */
+export const PUBLIC_ARTWORKS_OPTIONS: readonly AtlasOption[] = [
+  { value: "學校", label: "學校", color: "#f59e0b" },
+  { value: "政府機構", label: "政府機構", color: "#3b82f6" },
+  { value: "園區", label: "園區", color: "#22c55e" },
+  { value: "交通建設", label: "交通建設", color: "#a855f7" },
+  { value: "廣場", label: "廣場", color: "#ec4899" },
+  { value: "醫療院所", label: "醫療院所", color: "#ef4444" },
+  { value: "社區", label: "社區", color: "#14b8a6" },
+  { value: "街道設施", label: "街道設施", color: "#eab308" },
+  { value: "其他", label: "其他", color: ATLAS_OTHER_COLOR },
+];
+/** 涼適點（英日文 enum.atlasCoolKind.*） */
+export const COOLING_SPOTS_OPTIONS: readonly AtlasOption[] = [
+  { value: "公有涼適點", label: "公有涼適點", color: "#2563eb" },
+  { value: "合作涼適點", label: "合作涼適點（多為超商）", color: ATLAS_OTHER_COLOR },
+  { value: "遮蔭空間", label: "遮蔭空間", color: "#16a34a" },
+];
+/** 公害陳情熱區期別（上游 period；2026-07 與 2026-11 內容相同，不收） */
+export const PETITION_PERIOD_OPTIONS = [
+  { value: "2026-11", label: "2026 年 11 月" },
+  { value: "2026-10", label: "2026 年 10 月" },
+  { value: "2026-09", label: "2026 年 9 月" },
+  { value: "2026-08", label: "2026 年 8 月" },
+  { value: "2026-06", label: "2026 年 6 月" },
+  { value: "2026-05", label: "2026 年 5 月" },
+  { value: "2026-04", label: "2026 年 4 月" },
+  { value: "2026-03", label: "2026 年 3 月" },
+  { value: "2026-02", label: "2026 年 2 月" },
+  { value: "2026-01", label: "2026 年 1 月" },
+  { value: "2025-H2", label: "2025 年下半年" },
+  { value: "2025-H1", label: "2025 年上半年" },
+  { value: "2024-H2", label: "2024 年下半年" },
+  { value: "2024-H1", label: "2024 年上半年" },
+] as const;
+export const petitionPeriodFilter = (idx?: number): unknown[] => ["==", ["get", "period"], (PETITION_PERIOD_OPTIONS[idx ?? 0] ?? PETITION_PERIOD_OPTIONS[0]).value];
+/** 公害陳情件數分級（下限；月檔中位數 8、九成在 20 以下） */
+export const PETITION_COUNT_STEPS = [
+  { min: 0, label: "少於 5 件", color: "#fde68a" }, { min: 5, label: "5–9 件", color: "#fbbf24" }, { min: 10, label: "10–19 件", color: "#f97316" },
+  { min: 20, label: "20–49 件", color: "#dc2626" }, { min: 50, label: "50 件以上", color: "#7f1d1d" },
+] as const;
+export const petitionCountColorExpr: unknown[] = ["step", ["get", "case_count"], PETITION_COUNT_STEPS[0].color, ...PETITION_COUNT_STEPS.slice(1).flatMap((s) => [s.min, s.color])];
+/** 空氣污染防制區可切換的污染物（SO₂、NO₂、CO 全國都是二級，不列） */
+export const AIR_CONTROL_POLLUTANT_OPTIONS = [
+  { value: "pm25", label: "細懸浮微粒 PM2.5" }, { value: "pm10", label: "懸浮微粒 PM10" }, { value: "o3", label: "臭氧 O₃" },
+] as const;
+export const AIR_CONTROL_CLASS_OPTIONS: readonly AtlasOption[] = [
+  { value: "2", label: "二級（符合標準）", color: "#38bdf8" },
+  { value: "3", label: "三級（未符合標準）", color: "#fb923c" },
+];
+export const airControlColorExpr = (idx?: number): unknown[] =>
+  ["match", ["to-string", ["get", (AIR_CONTROL_POLLUTANT_OPTIONS[idx ?? 0] ?? AIR_CONTROL_POLLUTANT_OPTIONS[0]).value]], ...AIR_CONTROL_CLASS_OPTIONS.flatMap((o) => [o.value, o.color]), ATLAS_OTHER_COLOR];
 // ── 台灣圖層延伸 B7（2026-11-21）──────────────────────────────────────────
 /** 客語生活學校學制（上游 school_kind；英日文 enum.atlasHakkaSchoolKind.*） */
 export const HAKKA_SCHOOL_KIND_OPTIONS: readonly AtlasOption[] = [
@@ -1081,7 +1153,7 @@ export const FREEWAY_FAUNA_PROTECTED_LEVELS = ["I", "II", "III"] as const;
 export const FREEWAY_STATIC_POINTS_FROM_ZOOM = 11;
 /** 路邊設備預設只開 CMS（序列化多選值；spec 與測試共用）。 */
 export const FREEWAY_ROADSIDE_DEFAULT_KINDS = ["cms"] as const;
-export const G53_ORGS = { cdc: "衛生福利部疾病管制署", nlma: "內政部國土管理署", ncc: "國家通訊傳播委員會", tra: "國營臺灣鐵路股份有限公司", nfa: "內政部消防署", moda: "數位發展部", caa: "交通部民用航空局", npa: "內政部警政署", gsmb: "經濟部地質調查及礦業管理中心", countyGov: "各縣市政府", countyEpa: "各縣市環保局", ndc: "國家發展委員會", taipeiHealth: "臺北市政府衛生局", hpa: "衛生福利部國民健康署", taipeiEpa: "臺北市政府環境保護局", bli: "勞動部勞工保險局", wda: "勞動部勞動力發展署", nta: "財政部各區國稅局" } as const;
+export const G53_ORGS = { cdc: "衛生福利部疾病管制署", nlma: "內政部國土管理署", ncc: "國家通訊傳播委員會", tra: "國營臺灣鐵路股份有限公司", nfa: "內政部消防署", moda: "數位發展部", caa: "交通部民用航空局", npa: "內政部警政署", gsmb: "經濟部地質調查及礦業管理中心", countyGov: "各縣市政府", countyEpa: "各縣市環保局", ndc: "國家發展委員會", taipeiHealth: "臺北市政府衛生局", hpa: "衛生福利部國民健康署", taipeiEpa: "臺北市政府環境保護局", bli: "勞動部勞工保險局", wda: "勞動部勞動力發展署", nta: "財政部各區國稅局", cga: "海洋委員會海巡署" } as const;
 
 export const ATLAS_NOTES = {
   // 國道靜態批（2026-11-24）
@@ -1092,6 +1164,17 @@ export const ATLAS_NOTES = {
   freewayEcoFacilities: "交通部高速公路局國道生態友善設施 22 處：動物通道 14、防護網 8（data.gov.tw 31292）。目前只涵蓋國 1 苗栗段與國 3 大甲、關西、白河段。位置由國道里程換算（主線中心線近似，精度約 0.1 km）；區間類設施的點為區間中點。",
   freewayEcoSurveyFlora: "交通部高速公路局國道沿線植物生態調查 30,746 筆（2009–2018；data.gov.tw 31289），位於約 2,925 個調查座標，同一樣區可有數百筆。只有植物，動物調查未收錄。拉遠為密度熱區，放大後畫逐筆。",
   // 台灣圖層延伸 B7（2026-11-21）
+  pollutionPetitionHotspots: "環境部環境管理署列出的陳情熱區，每格約 500 公尺，位置是被陳情對象的地址。來源只列陳情比率較高的網格，沒畫出來的地方不代表沒有陳情。月檔約是單月件數、半年檔約是六個月合計（由件數推得），兩種不可直接比較。2026 年 7 月的檔案與 11 月內容完全相同，視為重複不收。",
+  airQualityZones: "環境部依空氣污染特性劃分的 7 個空氣品質區。這是管理分區，顏色只用來區分，不代表空氣好壞。不含澎湖、金門、連江。",
+  airPollutionControlZones: "各縣市的防制區等級：二級＝符合空氣品質標準，三級＝未符合。二氧化硫、二氧化氮、一氧化碳在這份檔案裡 22 縣市都是二級，所以不列選項。檔案不含一級防制區（國家公園等）。平台上傳日 2024-05-30，之後若有新公告不在內。",
+  nationalParkHazardSpots: "玉山 169 處（2014–2016 年調查）與陽明山 58 處危險地點。只有這兩座國家公園公開座標，其他山區沒有點不代表安全。玉山的資料已多年未更新，現況可能不同，行前請看國家公園公告。",
+  publicArtworks: "文化部公共藝術網收錄的 6,348 件作品，6,179 件有座標。約四分之一的作品與另外 4 件以上共用同一座標，那可能只是園區或機關的代表點，不是作品的實際位置。資料停在 2023 年 7 月，之後設置的作品不在內。",
+  indigenousReservedLand: "原住民保留地範圍，依地段彙整成 1,117 個範圍，圖形面積合計約 26.6 萬公頃。不是逐筆地籍，個別土地是不是保留地以地政機關登記為準。",
+  coolingSpots: "環境部 Cool map 的涼適點 11,939 處：合作店家 9,002、公有場館 2,201、遮蔭空間 736。合作店家以超商為主，想只看公有場館可以用類型篩選。冷氣、廁所、座位等設施是各單位自行填報。",
+  hakkaSites: "客家委員會整理的客庄景點與店家 171 處，128 處有座標。來源標示為歷史資料，店家可能已搬遷或歇業。",
+  lifeJacketStations: "海巡安檢所等 60 處可借用救生衣的據點。資料停在 2023 年 4 月，件數與據點可能已變，借用前請先洽詢。",
+  groundwaterRechargeZones: "地質法公告的地下水補注地質敏感區 6 處：濁水溪沖積扇、屏東平原、宜蘭平原、臺北盆地、臺中盆地、嘉南平原（2014–2016 年公告）。在範圍內開發前要先做地質調查，不是禁止開發，也不代表地下水量多少。",
+  geologicalHeritageZones: "地質法公告的地質遺跡 19 處，例如大華壺穴、桶盤嶼玄武岩、小野柳濁流岩。在範圍內開發前要先做地質調查；這不等於自然紀念物，也不表示開放參觀。",
   hakkaLivingSchools: "客家委員會客語生活學校（來源 4,766 列為「學校×年度」，105–114 年度逐年名單），校名正規化並依同縣市、同學制、同座標合併後 822 校，715 校依地址定位上圖，另有 107 筆（校）地址無法定位、未上圖（多為只有校名或鄉間門牌），不補座標。位置依地址推定，不是官方座標。附設幼兒園與本校視為不同單位；同校不同寫法已合併，少數可能殘留重複。「名單年度」是該校出現在名單的年度，不等於目前仍參與。與「客家文化重點發展區」（鄉鎮面）是不同資料，可疊合對照。",
   sandGravelPlants: "經濟部地質調查及礦業管理中心砂石碎解洗選場名冊來源 328 列，243 處依地址定位上圖，另有 85 筆地址無法定位、未上圖（鄉間「村＋號」門牌多半只能到村），不補座標。位置依地址推定，不是官方座標。來源涵蓋 16 縣市，沒有臺北、基隆、嘉義市、澎湖、金門、連江的場址。登記類別依來源欄位；事業單位名稱為公司或行號，不含個人資料。",
   countyWelfarePoints: "各縣市政府公開的社會福利場所名冊：社區照顧關懷據點 14 縣市（宜蘭、臺東、花蓮為 109 年度版）、實物銀行只有桃園、高雄、臺北 3 縣市，共 3,691 處上圖（部分來源附座標，其餘依地址定位），另有 373 筆地址無法定位、未上圖，不補座標。斜線縣市＝未涵蓋（嘉義縣、雲林縣的據點名冊下載失敗；基隆、新竹市、苗栗、澎湖、金門、連江沒有公開名冊）；實物銀行在其他縣市同樣沒有資料，不代表沒有實物銀行。各縣市「類型」寫法不一，不做圖例。與「社會福利服務中心」（157 處）是不同機構；不含喘息服務單位與長照機構，不含電話與負責人。",

@@ -105,6 +105,20 @@
   ]
  },
  {
+  "key": "airPollutionControlZones",
+  "country": "TW",
+  "datasets": [
+   "air_pollution_control_zones"
+  ]
+ },
+ {
+  "key": "airQualityZones",
+  "country": "TW",
+  "datasets": [
+   "air_quality_zones"
+  ]
+ },
+ {
   "key": "airportHeightSurfaces",
   "country": "TW",
   "datasets": [
@@ -2411,6 +2425,13 @@
   "country": "TW",
   "datasets": [
    "convenience_store"
+  ]
+ },
+ {
+  "key": "coolingSpots",
+  "country": "TW",
+  "datasets": [
+   "cooling_spots"
   ]
  },
  {
@@ -5288,6 +5309,13 @@
   ]
  },
  {
+  "key": "geologicalHeritageZones",
+  "country": "TW",
+  "datasets": [
+   "geological_heritage_zones"
+  ]
+ },
+ {
   "key": "geothermalWells",
   "country": "TW",
   "datasets": [
@@ -5357,6 +5385,13 @@
   "country": "TW",
   "datasets": [
    "groundwater_wells"
+  ]
+ },
+ {
+  "key": "groundwaterRechargeZones",
+  "country": "TW",
+  "datasets": [
+   "groundwater_recharge_zones"
   ]
  },
  {
@@ -5455,6 +5490,13 @@
   "country": "TW",
   "datasets": [
    "hakka_living_schools"
+  ]
+ },
+ {
+  "key": "hakkaSites",
+  "country": "TW",
+  "datasets": [
+   "hakka_sites"
   ]
  },
  {
@@ -6690,6 +6732,13 @@
   "country": "TW",
   "datasets": [
    "indigenous_townships_55"
+  ]
+ },
+ {
+  "key": "indigenousReservedLand",
+  "country": "TW",
+  "datasets": [
+   "indigenous_reserved_land"
   ]
  },
  {
@@ -8780,6 +8829,13 @@
   ]
  },
  {
+  "key": "lifeJacketStations",
+  "country": "TW",
+  "datasets": [
+   "life_jacket_stations"
+  ]
+ },
+ {
   "key": "lifelineAlerts",
   "country": "TW",
   "datasets": [
@@ -10687,6 +10743,13 @@
   ]
  },
  {
+  "key": "nationalParkHazardSpots",
+  "country": "TW",
+  "datasets": [
+   "national_park_hazard_spots"
+  ]
+ },
+ {
   "key": "nationalParks",
   "country": "TW",
   "datasets": [
@@ -12118,6 +12181,13 @@
   ]
  },
  {
+  "key": "pollutionPetitionHotspots",
+  "country": "TW",
+  "datasets": [
+   "pollution_petition_hotspots"
+  ]
+ },
+ {
   "key": "pollutionSite",
   "country": "TW",
   "datasets": [
@@ -12339,6 +12409,13 @@
   "country": "TW",
   "datasets": [
    "road"
+  ]
+ },
+ {
+  "key": "publicArtworks",
+  "country": "TW",
+  "datasets": [
+   "public_artworks"
   ]
  },
  {

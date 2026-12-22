@@ -93,6 +93,7 @@ const DENSE_FROM = {
   jpTrafficAccidents2025: densePointsFromZoom(287_020, 5),
   pollutionPenaltyGeneral: densePointsFromZoom(248_556, 5),
   npSpeciesSites: densePointsFromZoom(144_228), // 台灣圖層延伸 B3（2026-11-20）
+  coolingSpots: densePointsFromZoom(11_939, 5), // 台灣圖層補洞第一批（2026-12-23）
   itaiwanHotspots: densePointsFromZoom(14_719), // 通訊缺口補資料（2026-12-01）
   streetTreesNational: densePointsFromZoom(210_436),
   manufacturingCompanyPoints: densePointsFromZoom(184_944),
@@ -386,6 +387,7 @@ import {
   ATM_INSTITUTION_OPTIONS, BRANCH_CATEGORY_OPTIONS, atmSiteFilter,
   SECURITIES_TYPE_OPTIONS, INSURANCE_TYPE_OPTIONS, securitiesFuturesFilter,
   atlasMultiSelectFilter, atlasYearFilter, ecoLevelColorExpr, ecologyColorExpr, emergencyBayColorExpr, flaggedColorExpr,
+  AIR_QUALITY_ZONES_OPTIONS, NATIONAL_PARK_HAZARD_SPOTS_OPTIONS, PUBLIC_ARTWORKS_OPTIONS, COOLING_SPOTS_OPTIONS, petitionCountColorExpr, petitionPeriodFilter, airControlColorExpr,
   MAILBOX_SERVICE_OPTIONS, BROADCAST_KIND_OPTIONS, WRA_CCTV_KIND_OPTIONS, TRA_CROSSING_TYPE_OPTIONS, IOCEAN_GROUP_OPTIONS, FISHING_TYPE_OPTIONS, FIREWORKS_KIND_OPTIONS, alishanRailColorExpr, mountainMobileColorExpr, ECO_HOTEL_LEVEL_OPTIONS, NAMR_BUOY_KIND_OPTIONS, NP_PARK_OPTIONS, ITAIWAN_VENUE_OPTIONS, SMOKE_FREE_VENUE_OPTIONS, SMOKING_AREA_KIND_OPTIONS, EMPLOYMENT_SITE_KIND_OPTIONS, TAX_GROUP_OPTIONS, airportSurfaceColorExpr, FREEWAY_SPECIAL_KIND_OPTIONS, FREEWAY_ROADSIDE_KIND_OPTIONS, FREEWAY_ROADKILL_GROUP_OPTIONS, FREEWAY_ECO_FACILITY_OPTIONS, FREEWAY_FAUNA_GROUP_OPTIONS, freewayRoadkillPeriodFilter, freewayRoadkillPeriodWeight, HAKKA_SCHOOL_KIND_OPTIONS, SAND_GRAVEL_REG_OPTIONS, WELFARE_POINT_KIND_OPTIONS, EV_MOTO_KIND_OPTIONS, B7_COUNTY_COVERAGE, welfareUncoveredCounties, STREETLIGHT_GRID_STEPS, streetlightLedColorExpr, ATLAS_OTHER_COLOR, type B7CoverageKey, GOV_HR_BRANCH_COLOR, GOV_HR_BRANCH_FILTER_INDEX, VIO_KIND_OPTIONS, VIO_ZONE_OPTIONS, VEG_CLASS_OPTIONS, FOREST_TYPE_OPTIONS, vegClassFilter, TEDS_VIEW_OPTIONS, TEDS_POLLUTANT_OPTIONS, TEDS_DENSITY_STEPS,
   pollutionZoneColorExpr, pollutionZoneStatusFilter, landslideEventColorExpr, landslideEventFilter,
   DEBRIS_RISK_OPTIONS,
@@ -12799,6 +12801,49 @@ const ATLAS_OVERLAYS: OverlayConfig[] = [
   publicLifePointOverlay("laborInsuranceOffices", "./civic_facilities/labor_insurance_offices_20260625.pmtiles", "labor-insurance-offices", ATLAS_LAYER_COLORS.laborInsuranceOffices, { sourceLayer: "labor_insurance_offices", minzoom: 4, maxzoom: 14 }, `勞動部勞工保險局 辦事處（data.gov.tw 6061）· ${OGDL_ATTR}`, [4, 8]),
   publicLifePointOverlay("employmentServiceSites", "./civic_facilities/employment_service_sites_20261202.pmtiles", "employment-service-sites", matchColorExpr("site_kind", EMPLOYMENT_SITE_KIND_OPTIONS), { sourceLayer: "employment_service_sites", minzoom: 4, maxzoom: 14 }, `勞動部勞動力發展署 就業服務據點（data.gov.tw 24562）· ${OGDL_ATTR}`, [3.5, 7]),
   publicLifePointOverlay("taxOffices", "./civic_facilities/tax_offices_20261201.pmtiles", "tax-offices", matchColorExpr("authority_group", TAX_GROUP_OPTIONS), { sourceLayer: "tax_offices", minzoom: 4, maxzoom: 14 }, `財政部各區國稅局、縣市地方稅務機關名冊（data.gov.tw 38110 等）· ${OGDL_ATTR}`, [4, 8]),
+  // 台灣圖層補洞第一批（2026-12-23）
+  {
+    id: "pollutionPetitionHotspots", sourceUrl: "./environment/pollution_petition_hotspots_20261223.pmtiles", sourceId: "pollution-petition-hotspots",
+    pmtiles: { sourceLayer: "pollution_petition_hotspots", minzoom: 6, maxzoom: 13 },
+    attribution: `環境部 公害陳情熱區（data.gov.tw 6392）· ${OGDL_ATTR}`, rebuildOnParamChange: ["fill", "outline"],
+    layers: polygonLayers("pollutionPetitionHotspots", petitionCountColorExpr, 0.7, undefined, (p) => petitionPeriodFilter(p?.pollutionPetitionHotspotsPeriodIdx)),
+  },
+  {
+    id: "airQualityZones", sourceUrl: "./environment/air_quality_zones_20261223.pmtiles", sourceId: "air-quality-zones",
+    pmtiles: { sourceLayer: "air_quality_zones", minzoom: 4, maxzoom: 11 },
+    attribution: `環境部 空氣品質區（data.gov.tw 6380）· ${OGDL_ATTR}`, rebuildOnParamChange: ["fill", "outline"],
+    layers: polygonLayers("airQualityZones", matchColorExpr("zone", AIR_QUALITY_ZONES_OPTIONS), 0.55),
+  },
+  {
+    id: "airPollutionControlZones", sourceUrl: "./environment/air_pollution_control_zones_20261223.pmtiles", sourceId: "air-pollution-control-zones",
+    pmtiles: { sourceLayer: "air_pollution_control_zones", minzoom: 4, maxzoom: 11 },
+    attribution: `環境部 空氣污染防制區等級（data.gov.tw 6379）· ${OGDL_ATTR}`, rebuildOnParamChange: ["fill", "outline"],
+    layers: polygonLayers("airPollutionControlZones", airControlColorExpr(), 0.6).map((l) => (l.suffix === "fill" ? { ...l, paint: (dark: boolean, p?: Record<string, number>) => ({ ...l.paint(dark, p), "fill-color": airControlColorExpr(p?.airPollutionControlZonesPollutantIdx) }) } : l)),
+  },
+  publicLifePointOverlay("nationalParkHazardSpots", "./hazards/national_park_hazard_spots_20261223.pmtiles", "national-park-hazard-spots", matchColorExpr("kind", NATIONAL_PARK_HAZARD_SPOTS_OPTIONS), { sourceLayer: "national_park_hazard_spots", minzoom: 6, maxzoom: 13 }, `內政部國家公園署 國家公園危險地點（data.gov.tw 169663、168070）· ${OGDL_ATTR}`, [3.5, 8]),
+  publicLifePointOverlay("publicArtworks", "./culture/public_artworks_20261223.pmtiles", "public-artworks", matchColorExpr("venue", PUBLIC_ARTWORKS_OPTIONS), { sourceLayer: "public_artworks", minzoom: 5, maxzoom: 14 }, `文化部 公共藝術作品（data.gov.tw 6219）· ${OGDL_ATTR}`, [2.5, 6]),
+  {
+    id: "indigenousReservedLand", sourceUrl: "./indigenous_rural/indigenous_reserved_land_20261223.pmtiles", sourceId: "indigenous-reserved-land",
+    pmtiles: { sourceLayer: "indigenous_reserved_land", minzoom: 5, maxzoom: 13 },
+    attribution: `原住民族委員會 原住民保留地範圍（data.gov.tw 33685）· ${OGDL_ATTR}`, rebuildOnParamChange: ["fill", "outline"],
+    // 山區小面多：縮小時外框會蓋過填色，z10 起才畫
+    layers: polygonLayers("indigenousReservedLand", ATLAS_LAYER_COLORS.indigenousReservedLand, 0.6).map((l) => (l.suffix === "outline" ? { ...l, minzoom: 10 } : l)),
+  },
+  publicLifePointOverlay("coolingSpots", "./environment/cooling_spots_20261223.pmtiles", "cooling-spots", matchColorExpr("kind", COOLING_SPOTS_OPTIONS), { sourceLayer: "cooling_spots", minzoom: 5, maxzoom: 14 }, `環境部 涼適點（data.gov.tw 177893）· ${OGDL_ATTR}`, [2.5, 6], { dense: { pointsFromZoom: DENSE_FROM.coolingSpots, intensity: 1 } }),
+  publicLifePointOverlay("hakkaSites", "./indigenous_rural/hakka_sites_20261223.pmtiles", "hakka-sites", ATLAS_LAYER_COLORS.hakkaSites, { sourceLayer: "hakka_sites", minzoom: 5, maxzoom: 13 }, `客家委員會 客庄景點（data.gov.tw 162963）· ${OGDL_ATTR}`, [4, 8]),
+  publicLifePointOverlay("lifeJacketStations", "./marine/life_jacket_stations_20261223.pmtiles", "life-jacket-stations", ATLAS_LAYER_COLORS.lifeJacketStations, { sourceLayer: "life_jacket_stations", minzoom: 5, maxzoom: 13 }, `海洋委員會海巡署 救生衣借用站（data.gov.tw 157575）· ${OGDL_ATTR}`, [4, 9]),
+  {
+    id: "groundwaterRechargeZones", sourceUrl: "./geo/groundwater_recharge_zones_20261223.pmtiles", sourceId: "groundwater-recharge-zones",
+    pmtiles: { sourceLayer: "groundwater_recharge_zones", minzoom: 5, maxzoom: 13 },
+    attribution: `經濟部地質調查及礦業管理中心 地下水補注地質敏感區（data.gov.tw 27744）· ${OGDL_ATTR}`, rebuildOnParamChange: ["fill", "outline"],
+    layers: polygonLayers("groundwaterRechargeZones", ATLAS_LAYER_COLORS.groundwaterRechargeZones, 0.6),
+  },
+  {
+    id: "geologicalHeritageZones", sourceUrl: "./geo/geological_heritage_zones_20261223.pmtiles", sourceId: "geological-heritage-zones",
+    pmtiles: { sourceLayer: "geological_heritage_zones", minzoom: 5, maxzoom: 13 },
+    attribution: `經濟部地質調查及礦業管理中心 地質遺跡地質敏感區（data.gov.tw 27744）· ${OGDL_ATTR}`, rebuildOnParamChange: ["fill", "outline"],
+    layers: polygonLayers("geologicalHeritageZones", ATLAS_LAYER_COLORS.geologicalHeritageZones, 0.6),
+  },
   // 台灣圖層延伸 B7（2026-11-21）
   publicLifePointOverlay("hakkaLivingSchools", "./indigenous_rural/hakka_living_schools_v1.pmtiles", "hakka-living-schools", matchColorExpr("school_kind", HAKKA_SCHOOL_KIND_OPTIONS), { sourceLayer: "hakka_living_schools", minzoom: 4, maxzoom: 14 }, `客家委員會 客語生活學校（data.gov.tw 162475，地址定位）· ${OGDL_ATTR}`, [4, 8]),
   publicLifePointOverlay("sandGravelPlants", "./industrial_zone/sand_gravel_plants_v1.pmtiles", "sand-gravel-plants", matchColorExpr("registration", SAND_GRAVEL_REG_OPTIONS), { sourceLayer: "sand_gravel_plants", minzoom: 4, maxzoom: 14 }, `經濟部地質調查及礦業管理中心 砂石碎解洗選場（data.gov.tw 32708，地址定位）· ${OGDL_ATTR}`, [4, 8]),

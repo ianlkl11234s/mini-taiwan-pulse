@@ -87,5 +87,12 @@
   "legend.atlas.cpRow": "Cup recycling point",
   "legend.atlas.liRow": "Labor Insurance office",
   "legend.atlas.esSubtitle": "385 sites; sites at one address share a coordinate, open the popup to see the others",
-  "legend.atlas.txSubtitle": "Local tax agencies are listed for only 7 counties and cities (Taipei, New Taipei, Taoyuan, Taichung, Tainan, Kaohsiung, Hsinchu County)"
+  "legend.atlas.txSubtitle": "Local tax agencies are listed for only 7 counties and cities (Taipei, New Taipei, Taoyuan, Taichung, Tainan, Kaohsiung, Hsinchu County)",
+  "legend.atlas.petitionPeriod": "Period: {period}",
+  "legend.atlas.airControlPollutant": "Pollutant: {pollutant}",
+  "legend.atlas.indigenousReservedLand": "Indigenous Reserved Land",
+  "legend.atlas.hakkaSites": "Hakka Village Attractions",
+  "legend.atlas.lifeJacketStations": "Life Jacket Loan Stations",
+  "legend.atlas.groundwaterRechargeZones": "Groundwater Recharge Sensitive Zones",
+  "legend.atlas.geologicalHeritageZones": "Geological Heritage Zones"
 }

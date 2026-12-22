@@ -140,6 +140,54 @@ export const CATEGORY_FILTERS_B: Record<string, CategoryFilterDef | readonly Cat
     ],
   },
   // 台灣圖層延伸 B7（2026-11-21）：值與 atlasLayerTypes 的 HAKKA／SAND／WELFARE／EV／STREETLIGHT 選項同序
+  // 台灣圖層補洞第一批（2026-12-23）
+  airQualityZones: {
+    property: "zone",
+    label: "空品區",
+    options: [
+      { value: "北部空品區", zh: "北部" },
+      { value: "竹苗空品區", zh: "竹苗" },
+      { value: "中部空品區", zh: "中部" },
+      { value: "雲嘉南空品區", zh: "雲嘉南" },
+      { value: "高屏空品區", zh: "高屏" },
+      { value: "宜蘭空品區", zh: "宜蘭" },
+      { value: "花東空品區", zh: "花東" },
+    ],
+  },
+  nationalParkHazardSpots: {
+    property: "kind",
+    label: "危險類型",
+    options: [
+      { value: "山徑崩塌", zh: "山徑崩塌" },
+      { value: "水域", zh: "水域" },
+      { value: "噴氣區", zh: "噴氣區" },
+      { value: "步道與設施", zh: "步道與設施" },
+    ],
+  },
+  publicArtworks: {
+    property: "venue",
+    label: "設置場域",
+    options: [
+      { value: "學校", zh: "學校" },
+      { value: "政府機構", zh: "政府機構" },
+      { value: "園區", zh: "園區" },
+      { value: "交通建設", zh: "交通建設" },
+      { value: "廣場", zh: "廣場" },
+      { value: "醫療院所", zh: "醫療院所" },
+      { value: "社區", zh: "社區" },
+      { value: "街道設施", zh: "街道設施" },
+      { value: "其他", zh: "其他" },
+    ],
+  },
+  coolingSpots: {
+    property: "kind",
+    label: "涼適點類型",
+    options: [
+      { value: "公有涼適點", zh: "公有涼適點" },
+      { value: "合作涼適點", zh: "合作涼適點（多為超商）" },
+      { value: "遮蔭空間", zh: "遮蔭空間" },
+    ],
+  },
   hakkaLivingSchools: {
     property: "school_kind",
     label: "學制",

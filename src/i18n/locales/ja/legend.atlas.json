@@ -87,5 +87,12 @@
   "legend.atlas.cpRow": "空きカップ回収拠点",
   "legend.atlas.liRow": "労働保険局事務所",
   "legend.atlas.esSubtitle": "385 か所。同じ住所の拠点は座標を共有し、ポップアップで確認できます",
-  "legend.atlas.txSubtitle": "地方税務機関の名簿があるのは 7 県市のみ（台北・新北・桃園・台中・台南・高雄・新竹県）"
+  "legend.atlas.txSubtitle": "地方税務機関の名簿があるのは 7 県市のみ（台北・新北・桃園・台中・台南・高雄・新竹県）",
+  "legend.atlas.petitionPeriod": "期間：{period}",
+  "legend.atlas.airControlPollutant": "汚染物質：{pollutant}",
+  "legend.atlas.indigenousReservedLand": "原住民保留地の範囲",
+  "legend.atlas.hakkaSites": "客家集落の見どころ",
+  "legend.atlas.lifeJacketStations": "救命胴衣の貸出所",
+  "legend.atlas.groundwaterRechargeZones": "地下水涵養の地質敏感区",
+  "legend.atlas.geologicalHeritageZones": "地質遺跡の地質敏感区"
 }

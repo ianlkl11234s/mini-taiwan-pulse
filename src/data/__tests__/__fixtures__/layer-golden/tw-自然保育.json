@@ -1,5 +1,5 @@
 {
-  "count": 18,
+  "count": 19,
   "gisLayers": {
     "ecoNetworkZones": {
       "layers": [
@@ -45,6 +45,15 @@
         "freeway-roadkill-glow"
       ],
       "type": "freewayRoadkill"
+    },
+    "geologicalHeritageZones": {
+      "layers": [
+        "geological-heritage-zones-fill",
+        "geological-heritage-zones-outline",
+        "geological-heritage-zones-points-circle-point",
+        "geological-heritage-zones-points-circle-polygon"
+      ],
+      "type": "geologicalHeritageZones"
     },
     "importantWetlandZones": {
       "layers": [
@@ -2315,6 +2324,178 @@
       ],
       "sourceId": "freeway-roadkill",
       "sourceUrl": "./geo/freeway_roadkill_records_20261124.pmtiles"
+    },
+    "geologicalHeritageZones": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "geologicalHeritageZones",
+      "layers": [
+        {
+          "filter": null,
+          "layout": {
+            "dark": {
+              "visibility": "none"
+            },
+            "light": {
+              "visibility": "none"
+            }
+          },
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "fill-color": "#7c2d12",
+              "fill-opacity": 0.6
+            },
+            "light": {
+              "fill-color": "#7c2d12",
+              "fill-opacity": 0.6
+            }
+          },
+          "suffix": "fill",
+          "type": "fill"
+        },
+        {
+          "filter": null,
+          "layout": {
+            "dark": {
+              "visibility": "none"
+            },
+            "light": {
+              "visibility": "none"
+            }
+          },
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "line-color": "#e2e8f0",
+              "line-opacity": 0.8999999999999999,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                8,
+                0.4,
+                14,
+                1.4
+              ]
+            },
+            "light": {
+              "line-color": "#7c2d12",
+              "line-opacity": 0.8999999999999999,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                8,
+                0.4,
+                14,
+                1.4
+              ]
+            }
+          },
+          "suffix": "outline",
+          "type": "line"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 13,
+        "minzoom": 5,
+        "sourceLayer": "geological_heritage_zones"
+      },
+      "rebuildOnParamChange": [
+        "fill",
+        "outline"
+      ],
+      "sourceId": "geological-heritage-zones",
+      "sourceUrl": "./geo/geological_heritage_zones_20261223.pmtiles"
+    },
+    "geologicalHeritageZones#2": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "geologicalHeritageZones",
+      "layers": [
+        {
+          "filter": null,
+          "layout": {
+            "dark": {
+              "visibility": "visible"
+            },
+            "light": {
+              "visibility": "visible"
+            }
+          },
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": "#c06b50",
+              "circle-opacity": 0.85,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#e5e7eb",
+              "circle-stroke-opacity": 0.45,
+              "circle-stroke-width": 1
+            },
+            "light": {
+              "circle-color": "#7c2d12",
+              "circle-opacity": 0.85,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#ffffff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": 1
+            }
+          },
+          "suffix": "circle-point",
+          "type": "circle"
+        },
+        {
+          "filter": null,
+          "layout": {
+            "dark": {
+              "visibility": "none"
+            },
+            "light": {
+              "visibility": "none"
+            }
+          },
+          "maxzoom": 5,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": "#c06b50",
+              "circle-opacity": 0.85,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#e5e7eb",
+              "circle-stroke-opacity": 0.45,
+              "circle-stroke-width": 1
+            },
+            "light": {
+              "circle-color": "#7c2d12",
+              "circle-opacity": 0.85,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#ffffff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": 1
+            }
+          },
+          "suffix": "circle-polygon",
+          "type": "circle"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 12,
+        "minzoom": 4,
+        "sourceLayer": "geological_heritage_zones_points"
+      },
+      "rebuildOnParamChange": null,
+      "sourceId": "geological-heritage-zones-points",
+      "sourceUrl": "./geo/geological_heritage_zones_20261223_points.pmtiles"
     },
     "importantWetlandZones": {
       "dynamicData": null,
@@ -4828,6 +5009,41 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "geologicalHeritageZones": [
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      },
+      {
+        "label": "樣式",
+        "options": [
+          {
+            "label": "點位",
+            "value": "point"
+          },
+          {
+            "label": "面",
+            "value": "polygon"
+          }
+        ],
+        "type": "select",
+        "value": "point"
       }
     ],
     "importantWetlandZones": [

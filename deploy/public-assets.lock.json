@@ -3016,6 +3016,13 @@
    "s3_key": "deploy-assets/culture/performing_venues_national.geojson"
   },
   {
+   "path": "public/culture/public_artworks_20261223.pmtiles",
+   "bytes": 5361562,
+   "sha256": "486e1aa0e04358dc797d918adc36d925b4e2ff4caebc41dde3e56670c82cbcb8",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/culture/public_artworks_20261223.pmtiles"
+  },
+  {
    "path": "public/culture/public_libraries_national.geojson",
    "bytes": 120657,
    "sha256": "80425ed85d0b5efe237d315c0109efe62d7ee556418977337db380b16e5d98a5",
@@ -3093,11 +3100,32 @@
    "s3_key": "deploy-assets/energy/renewable_permits_national.pmtiles"
   },
   {
+   "path": "public/environment/air_pollution_control_zones_20261223.pmtiles",
+   "bytes": 271372,
+   "sha256": "55500cd9ed04ec62928694d8f3a7edfe75aa6454600cec967142d492a889f8ad",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/environment/air_pollution_control_zones_20261223.pmtiles"
+  },
+  {
+   "path": "public/environment/air_quality_zones_20261223.pmtiles",
+   "bytes": 145602,
+   "sha256": "888672277ed25b0672831b8da5c39b9e18854b5361bec608de67819c6804a370",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/environment/air_quality_zones_20261223.pmtiles"
+  },
+  {
    "path": "public/environment/aviation_noise_zones.geojson",
    "bytes": 1072567,
    "sha256": "d17515936bc357ce3602473c2768ebd2e1647d39f8660c8e32133dbbb661bb51",
    "delivery": "r2",
    "s3_key": "deploy-assets/environment/aviation_noise_zones.geojson"
+  },
+  {
+   "path": "public/environment/cooling_spots_20261223.pmtiles",
+   "bytes": 6024061,
+   "sha256": "19dfba877cb43b81fb63c3cb07b5130a83ff414a7f15e9bf0526c8ade0a262cb",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/environment/cooling_spots_20261223.pmtiles"
   },
   {
    "path": "public/environment/cup_recycle_points_20261126.pmtiles",
@@ -3189,6 +3217,20 @@
    "sha256": "25376edec3b981de34edb5eec4916b5810ae701e1900400b6d67ab4ca4877608",
    "delivery": "r2",
    "s3_key": "deploy-assets/environment/pollution_control_zones_202611_points.pmtiles"
+  },
+  {
+   "path": "public/environment/pollution_petition_hotspots_20261223.pmtiles",
+   "bytes": 1694824,
+   "sha256": "4cf888859955fcf367463852cb122c5598db95b38a2628f7b94cad36e56574f6",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/environment/pollution_petition_hotspots_20261223.pmtiles"
+  },
+  {
+   "path": "public/environment/pollution_petition_hotspots_20261223_points.pmtiles",
+   "bytes": 1509921,
+   "sha256": "b4e8d09a681eee2bcd504c093fff115e54cacaa06960d347946d07a07af313ec",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/environment/pollution_petition_hotspots_20261223_points.pmtiles"
   },
   {
    "path": "public/environment/public_toilets_national.geojson",
@@ -3919,6 +3961,27 @@
    "sha256": "6d3d1fe989d6b119d28b1dcdfd72148e052648188a7a92f76b6f87f52e88c5bf",
    "delivery": "r2",
    "s3_key": "deploy-assets/geo/freeway_traffic_signs_v2.pmtiles"
+  },
+  {
+   "path": "public/geo/geological_heritage_zones_20261223.pmtiles",
+   "bytes": 38929,
+   "sha256": "a3fccf4703f1baaa0b5e12e672963eb34b6eb533eb0b62196fab411cfc364db9",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/geological_heritage_zones_20261223.pmtiles"
+  },
+  {
+   "path": "public/geo/geological_heritage_zones_20261223_points.pmtiles",
+   "bytes": 24322,
+   "sha256": "d1b60bcb906879a640124fd3739e84efba613972bc6c88f78ac5180794375b9f",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/geological_heritage_zones_20261223_points.pmtiles"
+  },
+  {
+   "path": "public/geo/groundwater_recharge_zones_20261223.pmtiles",
+   "bytes": 157468,
+   "sha256": "20bf226cc7054701e5c82c31b4fa6420a86b2a056a540c771567b6457d44aa4d",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/groundwater_recharge_zones_20261223.pmtiles"
   },
   {
    "path": "public/geo/gsmma_landslide_sensitive_zones_20221226.pmtiles",
@@ -4974,6 +5037,13 @@
    "s3_key": "deploy-assets/hazards/mountain_rescue_incidents.geojson"
   },
   {
+   "path": "public/hazards/national_park_hazard_spots_20261223.pmtiles",
+   "bytes": 63332,
+   "sha256": "d9ea7f69412531d4e59561eb2ac0180b559e9f10a3a5b251aceb27deb341130e",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/hazards/national_park_hazard_spots_20261223.pmtiles"
+  },
+  {
    "path": "public/hazards/nuclear_epz_evacuation.geojson",
    "bytes": 89403,
    "sha256": "f2010553fb273559c3c04d073c8bc48aa32db29d36376d0586a350e92bd6614f",
@@ -5086,6 +5156,13 @@
    "s3_key": "deploy-assets/indigenous_rural/hakka_living_schools_v1.pmtiles"
   },
   {
+   "path": "public/indigenous_rural/hakka_sites_20261223.pmtiles",
+   "bytes": 509430,
+   "sha256": "9513dc4977e2415e9c39a3e2238327cbc8b6724d0ae83a679919210c7acecb02",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/indigenous_rural/hakka_sites_20261223.pmtiles"
+  },
+  {
    "path": "public/indigenous_rural/indigenous_isolation_risk_areas.geojson",
    "bytes": 155736,
    "sha256": "2571dbd5ce9c176529bb467444a7d1bdf2f3179996971c0d8d0c189a35f966b7",
@@ -5105,6 +5182,13 @@
    "sha256": "f695ca9e17052ca9a6b8df415b2308fc48a79087a61ff6a6d791f7e4a56fd370",
    "delivery": "r2",
    "s3_key": "deploy-assets/indigenous_rural/indigenous_regions_55.geojson"
+  },
+  {
+   "path": "public/indigenous_rural/indigenous_reserved_land_20261223.pmtiles",
+   "bytes": 3146600,
+   "sha256": "23cf508d3e39dc75f5bf8f033b33b85a60e99508c66711f5d29117e88d7a882c",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/indigenous_rural/indigenous_reserved_land_20261223.pmtiles"
   },
   {
    "path": "public/indigenous_rural/indigenous_tribes.geojson",
@@ -5819,6 +5903,13 @@
    "sha256": "61f31466505fa814842ddf73690c9b513d99712a018d93a7617cc98482b5c582",
    "delivery": "r2",
    "s3_key": "deploy-assets/marine/iocean_sightings_20260506_gen.pmtiles"
+  },
+  {
+   "path": "public/marine/life_jacket_stations_20261223.pmtiles",
+   "bytes": 60400,
+   "sha256": "85702b55da4dc39ffb70d971c65cb3b454d8b03fa9657a8b36f14f2ee3064d9a",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/marine/life_jacket_stations_20261223.pmtiles"
   },
   {
    "path": "public/marine/marine_ecological_monitoring_sites.geojson",

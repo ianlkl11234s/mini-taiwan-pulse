@@ -120,6 +120,18 @@ export const ATLAS_LAYER_COLORS = {
   laborInsuranceOffices: "#2d82ff", employmentServiceSites: "#0c9743", taxOffices: "#ffa41b",
   // 台灣圖層延伸 B7（2026-11-21）
   hakkaLivingSchools: "#f59e0b",
+  // 台灣圖層補洞第一批（2026-12-23）
+  pollutionPetitionHotspots: "#ea580c",
+  airQualityZones: "#0ea5e9",
+  airPollutionControlZones: "#b45309",
+  nationalParkHazardSpots: "#dc2626",
+  publicArtworks: "#db2777",
+  indigenousReservedLand: "#fb923c",
+  coolingSpots: "#0891b2",
+  hakkaSites: "#ca8a04",
+  lifeJacketStations: "#f97316",
+  groundwaterRechargeZones: "#38bdf8",
+  geologicalHeritageZones: "#7c2d12",
   sandGravelPlants: "#a8a29e",
   countyWelfarePoints: "#ec4899",
   evMotorcycleCharging: "#22d3ee",
