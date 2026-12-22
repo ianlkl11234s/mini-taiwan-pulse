@@ -787,5 +787,10 @@
   "theme.農地與農路 Farmland & Farm Roads": "農地・農道",
   "theme.林班與林型 Compartments & Forest Types": "林班・林相",
   "theme.步道與山屋 Trails & Mountain Huts": "登山道・山小屋",
-  "theme.林道、鐵路與工程 Forest Roads, Railway & Works": "林道・鉄道・治山工事"
+  "theme.林道、鐵路與工程 Forest Roads, Railway & Works": "林道・鉄道・治山工事",
+  "theme.原住民族": "先住民地域",
+  "theme.口岸": "国境検問所",
+  "theme.學區": "学区",
+  "theme.校地": "キャンパス",
+  "theme.長照住宿": "入所型介護"
 }

@@ -1,5 +1,5 @@
 {
-  "count": 17,
+  "count": 37,
   "gisLayers": {
     "usAdminBoundaries": {
       "layers": [
@@ -20,11 +20,55 @@
       ],
       "type": "usAmtrakRoutes"
     },
+    "usBorderCrossings": {
+      "layers": [
+        "us-border-crossings-circle"
+      ],
+      "type": "usBorderCrossings"
+    },
+    "usCampuses": {
+      "layers": [
+        "us-campuses-fill"
+      ],
+      "type": "usCampuses"
+    },
+    "usChildcare": {
+      "layers": [
+        "us-childcare-circle"
+      ],
+      "type": "usChildcare"
+    },
+    "usCountyHousing": {
+      "layers": [
+        "us-county-housing-fill"
+      ],
+      "type": "usCountyHousing"
+    },
+    "usCountySocioeconomic": {
+      "layers": [
+        "us-county-socio-fill"
+      ],
+      "type": "usCountySocioeconomic"
+    },
+    "usCourtsPrisons": {
+      "layers": [
+        "us-prisons-circle",
+        "us-courthouses-circle",
+        "us-prison-areas-fill"
+      ],
+      "type": "usCourtsPrisons"
+    },
     "usFerryRoutes": {
       "layers": [
         "us-ferry-routes-line"
       ],
       "type": "usFerryRoutes"
+    },
+    "usFireStations": {
+      "layers": [
+        "us-fire-stations-circle"
+      ],
+      "type": "usFireStations"
     },
     "usFuelStations": {
       "layers": [
@@ -32,11 +76,43 @@
       ],
       "type": "usFuelStations"
     },
+    "usHealthCenters": {
+      "layers": [
+        "us-health-centers-circle"
+      ],
+      "type": "usHealthCenters"
+    },
     "usHighways": {
       "layers": [
         "us-highways-line"
       ],
       "type": "usHighways"
+    },
+    "usHivCare": {
+      "layers": [
+        "us-hiv-care-circle"
+      ],
+      "type": "usHivCare"
+    },
+    "usHospitals": {
+      "layers": [
+        "us-hospitals-circle"
+      ],
+      "type": "usHospitals"
+    },
+    "usLegislativeDistricts": {
+      "layers": [
+        "us-legis-congress-fill",
+        "us-legis-upper-fill",
+        "us-legis-lower-fill"
+      ],
+      "type": "usLegislativeDistricts"
+    },
+    "usLongTermCare": {
+      "layers": [
+        "us-long-term-care-circle"
+      ],
+      "type": "usLongTermCare"
     },
     "usNavAids": {
       "layers": [
@@ -61,6 +137,18 @@
         "us-oil-gas-pipelines-line"
       ],
       "type": "usOilGas"
+    },
+    "usPlaceNames": {
+      "layers": [
+        "us-place-names-circle"
+      ],
+      "type": "usPlaceNames"
+    },
+    "usPolice": {
+      "layers": [
+        "us-police-circle"
+      ],
+      "type": "usPolice"
     },
     "usPopulation": {
       "layers": [
@@ -97,6 +185,24 @@
       ],
       "type": "usRenewables"
     },
+    "usSchoolDistricts": {
+      "layers": [
+        "us-school-districts-fill"
+      ],
+      "type": "usSchoolDistricts"
+    },
+    "usSchools": {
+      "layers": [
+        "us-schools-circle"
+      ],
+      "type": "usSchools"
+    },
+    "usShelters": {
+      "layers": [
+        "us-shelters-circle"
+      ],
+      "type": "usShelters"
+    },
     "usStateWells": {
       "layers": [
         "us-state-wells-circle"
@@ -109,11 +215,30 @@
       ],
       "type": "usStations"
     },
+    "usTopoIndex": {
+      "layers": [
+        "us-topo-large-fill",
+        "us-topo-small-fill"
+      ],
+      "type": "usTopoIndex"
+    },
     "usTransportHubs": {
       "layers": [
         "us-hubs-circle"
       ],
       "type": "usTransportHubs"
+    },
+    "usTribalAreas": {
+      "layers": [
+        "us-tribal-areas-fill"
+      ],
+      "type": "usTribalAreas"
+    },
+    "usUrbanAreas": {
+      "layers": [
+        "us-urban-areas-fill"
+      ],
+      "type": "usUrbanAreas"
     }
   },
   "overlays": {},
@@ -227,6 +352,265 @@
         "valueText": "0.85"
       }
     ],
+    "usBorderCrossings": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "美加邊境（82）",
+            "value": "canada"
+          },
+          {
+            "label": "美墨邊境（28）",
+            "value": "mexico"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "canada",
+          "mexico"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usCampuses": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "公立（3,198）",
+            "value": "public"
+          },
+          {
+            "label": "私立非營利（1,620）",
+            "value": "nonprofit"
+          },
+          {
+            "label": "私立營利（976）",
+            "value": "forprofit"
+          },
+          {
+            "label": "未標示（2）",
+            "value": "unstated"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "public",
+          "nonprofit",
+          "forprofit",
+          "unstated"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "usChildcare": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "托育中心（87,266）",
+            "value": "center"
+          },
+          {
+            "label": "校內附設（20,184）",
+            "value": "school"
+          },
+          {
+            "label": "宗教機構附設（7,456）",
+            "value": "religious"
+          },
+          {
+            "label": "啟蒙方案 Head Start（7,252）",
+            "value": "headstart"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "center",
+          "school",
+          "religious",
+          "headstart"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usCountyHousing": [
+      {
+        "label": "指標",
+        "options": [
+          {
+            "label": "租金中位數",
+            "value": "rent"
+          },
+          {
+            "label": "兩房公平市場租金",
+            "value": "fmr"
+          },
+          {
+            "label": "自有住宅價值中位數",
+            "value": "value"
+          },
+          {
+            "label": "房價指數年增率",
+            "value": "hpi"
+          },
+          {
+            "label": "自有住宅自評總值",
+            "value": "total"
+          },
+          {
+            "label": "建照戶數",
+            "value": "permits"
+          }
+        ],
+        "type": "select",
+        "value": "rent"
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "usCountySocioeconomic": [
+      {
+        "label": "指標",
+        "options": [
+          {
+            "label": "城鄉分類",
+            "value": "rural"
+          },
+          {
+            "label": "家戶所得中位數",
+            "value": "income"
+          },
+          {
+            "label": "貧窮率",
+            "value": "poverty"
+          },
+          {
+            "label": "社會脆弱度",
+            "value": "svi"
+          }
+        ],
+        "type": "select",
+        "value": "rural"
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "usCourtsPrisons": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "監獄、矯正機構點位（1,852）",
+            "value": "prison"
+          },
+          {
+            "label": "法院（3,654）",
+            "value": "courthouse"
+          },
+          {
+            "label": "監所範圍：郡級（3,534，放大後看得到面）",
+            "value": "area_county"
+          },
+          {
+            "label": "監所範圍：州級（1,752）",
+            "value": "area_state"
+          },
+          {
+            "label": "監所範圍：聯邦（253）",
+            "value": "area_federal"
+          },
+          {
+            "label": "監所範圍：地方、跨轄區、未標示（394）",
+            "value": "area_other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "prison",
+          "courthouse",
+          "area_county",
+          "area_state",
+          "area_federal",
+          "area_other"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "usFerryRoutes": [
       {
         "label": "類別",
@@ -259,6 +643,39 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
+      }
+    ],
+    "usFireStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "消防站與 EMS 站（51,864）",
+            "value": "station"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "station"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "usFuelStations": [
@@ -329,6 +746,49 @@
         "valueText": "1.0"
       }
     ],
+    "usHealthCenters": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "常設據點（13,680）",
+            "value": "permanent"
+          },
+          {
+            "label": "季節性據點（2,542）",
+            "value": "seasonal"
+          },
+          {
+            "label": "行動據點（1,363，座標為登記位置）",
+            "value": "mobile"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "permanent",
+          "seasonal",
+          "mobile"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "usHighways": [
       {
         "label": "類別",
@@ -366,6 +826,205 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
+      }
+    ],
+    "usHivCare": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "社區組織（652）",
+            "value": "community_org"
+          },
+          {
+            "label": "衛生局（299）",
+            "value": "health_dept"
+          },
+          {
+            "label": "醫院、大學門診（318）",
+            "value": "hospital"
+          },
+          {
+            "label": "社區健康中心（251）",
+            "value": "health_center"
+          },
+          {
+            "label": "物質使用治療、心理衛生中心（74）",
+            "value": "behavioral"
+          },
+          {
+            "label": "其他機構、診所（543）",
+            "value": "other_provider"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "community_org",
+          "health_dept",
+          "hospital",
+          "health_center",
+          "behavioral",
+          "other_provider"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usHospitals": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "一般急性醫院（4,036）",
+            "value": "general"
+          },
+          {
+            "label": "偏鄉重點醫院（1,251）",
+            "value": "critical"
+          },
+          {
+            "label": "精神科醫院（881）",
+            "value": "psychiatric"
+          },
+          {
+            "label": "復健、長期照護、慢性病醫院（811）",
+            "value": "rehab_long"
+          },
+          {
+            "label": "專科、兒童、婦女醫院（382）",
+            "value": "special"
+          },
+          {
+            "label": "軍方、退伍軍人醫院（292）",
+            "value": "military"
+          },
+          {
+            "label": "未分類（700）",
+            "value": "unclassified"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "general",
+          "critical",
+          "psychiatric",
+          "rehab_long",
+          "special",
+          "military",
+          "unclassified"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usLegislativeDistricts": [
+      {
+        "label": "議會層級",
+        "options": [
+          {
+            "label": "聯邦眾議院（436）",
+            "value": "congress"
+          },
+          {
+            "label": "州參議院（1,942）",
+            "value": "state_upper"
+          },
+          {
+            "label": "州眾議院（4,833）",
+            "value": "state_lower"
+          }
+        ],
+        "type": "select",
+        "value": "congress"
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "usLongTermCare": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "協助生活／安養（21,345）",
+            "value": "assisted"
+          },
+          {
+            "label": "護理之家，聯邦醫療保險認證（14,671）",
+            "value": "nursing_cms"
+          },
+          {
+            "label": "護理之家，僅見於 2025-08 存檔（6,465）",
+            "value": "nursing_other"
+          },
+          {
+            "label": "照護機構，類型未標（119）",
+            "value": "unspecified"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "assisted",
+          "nursing_cms",
+          "nursing_other",
+          "unspecified"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "usNavAids": [
@@ -546,6 +1205,113 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usPlaceNames": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "聚落（182,180）",
+            "value": "settlement"
+          },
+          {
+            "label": "行政與特定區（80,453，預設不開）",
+            "value": "admin"
+          },
+          {
+            "label": "水系（465,059，預設不開）",
+            "value": "water"
+          },
+          {
+            "label": "地形（227,723，預設不開）",
+            "value": "terrain"
+          },
+          {
+            "label": "其他（3,832，預設不開）",
+            "value": "other_place"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "settlement"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usPolice": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "地方警察局（15,332）",
+            "value": "local"
+          },
+          {
+            "label": "郡警長辦公室（3,835）",
+            "value": "sheriff"
+          },
+          {
+            "label": "州警察機關（1,895）",
+            "value": "state"
+          },
+          {
+            "label": "特區警察，例校園、機場（1,952）",
+            "value": "special"
+          },
+          {
+            "label": "治安官、法警（269）",
+            "value": "constable"
+          },
+          {
+            "label": "警察機關，未分類（2,620）",
+            "value": "unclassified"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "local",
+          "sheriff",
+          "state",
+          "special",
+          "constable",
+          "unclassified"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
       },
       {
         "label": "大小 1.0",
@@ -896,6 +1662,144 @@
         "valueText": "1.0"
       }
     ],
+    "usSchoolDistricts": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "統一學區（10,856）",
+            "value": "unified"
+          },
+          {
+            "label": "小學學區（1,971，預設不開）",
+            "value": "elementary"
+          },
+          {
+            "label": "中學學區（478，預設不開）",
+            "value": "secondary"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "unified"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "usSchools": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "公立國小與幼兒（53,875）",
+            "value": "pub_elem"
+          },
+          {
+            "label": "公立國中（16,144）",
+            "value": "pub_mid"
+          },
+          {
+            "label": "公立高中（23,598）",
+            "value": "pub_high"
+          },
+          {
+            "label": "公立其他、跨學段、未回報（6,694）",
+            "value": "pub_other"
+          },
+          {
+            "label": "私立中小學（22,148）",
+            "value": "private_k12"
+          },
+          {
+            "label": "大專院校（5,789）",
+            "value": "college"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "pub_elem",
+          "pub_mid",
+          "pub_high",
+          "pub_other",
+          "private_k12",
+          "college"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usShelters": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "災前撤離（28,800）",
+            "value": "before"
+          },
+          {
+            "label": "撤離與收容（28,414）",
+            "value": "both"
+          },
+          {
+            "label": "災後收容（9,258）",
+            "value": "after"
+          },
+          {
+            "label": "用途未標示（1,626）",
+            "value": "unstated"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "before",
+          "both",
+          "after",
+          "unstated"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "usStateWells": [
       {
         "label": "類別",
@@ -1014,6 +1918,55 @@
         "valueText": "1.0"
       }
     ],
+    "usTopoIndex": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "約 1:24,000 與更大比例（56,700，放大後顯示）",
+            "value": "t24"
+          },
+          {
+            "label": "1:48,000（839，放大後顯示）",
+            "value": "t48"
+          },
+          {
+            "label": "約 1:62,500（9,604，放大後顯示）",
+            "value": "t62"
+          },
+          {
+            "label": "約 1:100,000（1,797）",
+            "value": "t100"
+          },
+          {
+            "label": "1:125,000（970）",
+            "value": "t125"
+          },
+          {
+            "label": "1:250,000 與其他小比例（831）",
+            "value": "t250"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "t24",
+          "t48",
+          "t62",
+          "t100",
+          "t125",
+          "t250"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
     "usTransportHubs": [
       {
         "label": "類別",
@@ -1067,6 +2020,94 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "usTribalAreas": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "保留地與信託地（332）",
+            "value": "reservation"
+          },
+          {
+            "label": "阿拉斯加原住民村落統計區（221）",
+            "value": "alaska"
+          },
+          {
+            "label": "夏威夷原住民住宅地（74）",
+            "value": "hawaii"
+          },
+          {
+            "label": "州認定部落統計區（35）",
+            "value": "state_tribal"
+          },
+          {
+            "label": "奧克拉荷馬部落統計區（29）",
+            "value": "oklahoma"
+          },
+          {
+            "label": "部落指定統計區（13）",
+            "value": "designated"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "reservation",
+          "alaska",
+          "hawaii",
+          "state_tribal",
+          "oklahoma",
+          "designated"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "usUrbanAreas": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "人口 5 萬以下（2,113）",
+            "value": "u_small"
+          },
+          {
+            "label": "5–20 萬（304）",
+            "value": "u_mid"
+          },
+          {
+            "label": "20–100 萬（150）",
+            "value": "u_large"
+          },
+          {
+            "label": "100 萬以上（44）",
+            "value": "u_metro"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "u_small",
+          "u_mid",
+          "u_large",
+          "u_metro"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
       }
     ]
   }

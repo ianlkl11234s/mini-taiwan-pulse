@@ -1,5 +1,5 @@
 import { extensibleRecord, onRecordExtended, setRecordOrder } from "../countries/slots";
-import { US_ADMIN_LEVELS, US_DATA_SPECS, US_POP_LEVELS } from "./usDataLayers";
+import { US_ADMIN_LEVELS, US_DATA_SPECS, US_HOUSING_METRICS, US_LEGIS_LEVELS, US_POP_LEVELS, US_SOCIO_METRICS } from "./usDataLayers";
 import { UST_ADMIN_DEFAULT, UST_ADMIN_LEVELS, UST_DATA_SPECS, UST_POP_LEVELS, ustCatOptions } from "./ustDataLayers";
 import { layerIndexRow } from "./layerIndex";
 import type { PackLayerKey } from "../countries/packKeys";
@@ -1235,7 +1235,31 @@ const STATIC_LAYER_PARAMS_SPEC = {
     },
     opacitySlider("usPopulationOpacity", 0.7),
   ],
-  // 美國規格驅動 9 層：類別多選（順序＝規格 cats＋「其他」＝bitmask；defaultCats 者預設部分勾選）；≥1 萬點加熱區顏色
+  usCountySocioeconomic: [
+    {
+      kind: "select", category: "data", name: "usCountySocioeconomicMetric", label: "指標", default: "rural",
+      options: US_SOCIO_METRICS.map((m) => l3Option(m.value, m.label)),
+      out: "usCountySocioeconomicMetricIdx", encode: US_SOCIO_METRICS.map((m) => m.value),
+    },
+    opacitySlider("usCountySocioeconomicOpacity", 0.7),
+  ],
+  usCountyHousing: [
+    {
+      kind: "select", category: "data", name: "usCountyHousingMetric", label: "指標", default: "rent",
+      options: US_HOUSING_METRICS.map((m) => l3Option(m.value, m.label)),
+      out: "usCountyHousingMetricIdx", encode: US_HOUSING_METRICS.map((m) => m.value),
+    },
+    opacitySlider("usCountyHousingOpacity", 0.7),
+  ],
+  usLegislativeDistricts: [
+    {
+      kind: "select", category: "data", name: "usLegislativeDistrictsLevel", label: "議會層級", default: "congress",
+      options: US_LEGIS_LEVELS.map((x) => l3Option(x.value, x.option)),
+      out: "usLegislativeDistrictsLevelIdx", encode: US_LEGIS_LEVELS.map((x) => x.value),
+    },
+    opacitySlider("usLegislativeDistrictsOpacity", 0.85),
+  ],
+  // 美國規格驅動層：類別多選（順序＝規格 cats＋「其他」＝bitmask；defaultCats 者預設部分勾選）；≥1 萬點加熱區顏色
   ...Object.fromEntries(US_DATA_SPECS.map((spec) => {
     const hasPoint = spec.parts.some((p) => p.geom === "point");
     const pointOnly = spec.parts.every((p) => p.geom === "point");

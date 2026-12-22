@@ -21925,10 +21925,59 @@
   ]
  },
  {
+  "key": "usBorderCrossings",
+  "country": "US",
+  "datasets": [
+   "us_border_crossings"
+  ]
+ },
+ {
+  "key": "usCampuses",
+  "country": "US",
+  "datasets": [
+   "us_campuses"
+  ]
+ },
+ {
+  "key": "usChildcare",
+  "country": "US",
+  "datasets": [
+   "us_childcare"
+  ]
+ },
+ {
+  "key": "usCountyHousing",
+  "country": "US",
+  "datasets": [
+   "us_county_housing"
+  ]
+ },
+ {
+  "key": "usCountySocioeconomic",
+  "country": "US",
+  "datasets": [
+   "us_county_socioeconomic"
+  ]
+ },
+ {
+  "key": "usCourtsPrisons",
+  "country": "US",
+  "datasets": [
+   "us_courts_prisons"
+  ]
+ },
+ {
   "key": "usFerryRoutes",
   "country": "US",
   "datasets": [
    "us_ferry_routes"
+  ]
+ },
+ {
+  "key": "usFireStations",
+  "country": "US",
+  "datasets": [
+   "us_fire_ems_stations"
   ]
  },
  {
@@ -21939,10 +21988,45 @@
   ]
  },
  {
+  "key": "usHealthCenters",
+  "country": "US",
+  "datasets": [
+   "us_health_centers"
+  ]
+ },
+ {
   "key": "usHighways",
   "country": "US",
   "datasets": [
    "us_highways"
+  ]
+ },
+ {
+  "key": "usHivCare",
+  "country": "US",
+  "datasets": [
+   "us_hiv_care"
+  ]
+ },
+ {
+  "key": "usHospitals",
+  "country": "US",
+  "datasets": [
+   "us_hospitals"
+  ]
+ },
+ {
+  "key": "usLegislativeDistricts",
+  "country": "US",
+  "datasets": [
+   "us_legislative_districts"
+  ]
+ },
+ {
+  "key": "usLongTermCare",
+  "country": "US",
+  "datasets": [
+   "us_long_term_care"
   ]
  },
  {
@@ -21964,6 +22048,20 @@
   "country": "US",
   "datasets": [
    "us_oil_gas"
+  ]
+ },
+ {
+  "key": "usPlaceNames",
+  "country": "US",
+  "datasets": [
+   "us_place_names"
+  ]
+ },
+ {
+  "key": "usPolice",
+  "country": "US",
+  "datasets": [
+   "us_police"
   ]
  },
  {
@@ -22002,6 +22100,27 @@
   ]
  },
  {
+  "key": "usSchoolDistricts",
+  "country": "US",
+  "datasets": [
+   "us_school_districts"
+  ]
+ },
+ {
+  "key": "usSchools",
+  "country": "US",
+  "datasets": [
+   "us_schools"
+  ]
+ },
+ {
+  "key": "usShelters",
+  "country": "US",
+  "datasets": [
+   "us_shelters"
+  ]
+ },
+ {
   "key": "usStateWells",
   "country": "US",
   "datasets": [
@@ -22016,10 +22135,31 @@
   ]
  },
  {
+  "key": "usTopoIndex",
+  "country": "US",
+  "datasets": [
+   "us_historical_topo_index"
+  ]
+ },
+ {
   "key": "usTransportHubs",
   "country": "US",
   "datasets": [
    "us_transport_hubs"
+  ]
+ },
+ {
+  "key": "usTribalAreas",
+  "country": "US",
+  "datasets": [
+   "us_tribal_areas"
+  ]
+ },
+ {
+  "key": "usUrbanAreas",
+  "country": "US",
+  "datasets": [
+   "us_urban_areas"
   ]
  },
  {
