@@ -46,6 +46,7 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 
 | 期限 | 事項 | 誰 | BACKLOG |
 |---|---|---|---|
+| 2026-12-23（03:00 歸檔後） | 桃園市自建水位站 taoyuan_water_level 第一天（collectors `41bf4923`，12-22 14:10 部署 pulse-host；gis-platform mig 594 已套用）：S3 `taoyuan_water_level/archives/2026-12-22.tar.gz` 存在；`GIS/_handoff/check-taoyuan-water.sh` 每 10 分鐘一輪、錯誤 0；隔天再看 03:58 清理排程 `cleanup-taoyuan-water-level` 成功 | Claude | — |
 | 2026-12-23 | 監看模式兩條新排程的第一天：(1) 停水收集器 water_outage（collectors 45a6a89，12-22 13:36 部署 pulse-host、首筆 57 件／35,128 戶）：`public.get_water_outage_28d()` 每小時一列、沒有缺時段，S3 有當日歸檔；(2) delegate-box `monitor-brief.sh`：每小時 :20、07:10、17:40 都有紀錄，`monitor-brief.log` 有 uploaded、一天呼叫不超過 8 次，`https://monitor-brief.itsmigu.com/ai-brief.json` 回 200 | Claude | MON-FEEDS |
 | 2026-12-23 | 環境部 PM2.5 微型感測 colife_pm25（collectors e218acf，12-22 15:13 首輪 9,057 點）：高雄市 1,326 點與雲林縣 359 點的上游 12-22 13:48 起沒有新觀測，地圖只畫最近一小時所以看不到；確認上游恢復、點有回來，S3 `colife_pm25/archives/` 有當日歸檔 | Claude | — |
 | 2027-01-19 | 停水歷史累積滿 28 天：前端民生卡接上「跟平常比」（讀 `get_water_outage_28d`，計算口徑要和 waterItem 一致；不足 28 天前只寫還不能比） | Claude | MON-FEEDS |
