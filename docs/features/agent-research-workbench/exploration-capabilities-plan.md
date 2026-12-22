@@ -1,5 +1,7 @@
 # Codex 地圖探索能力計劃
 
+> **2026-12-22 註**：2026-09 的歷史紀錄。現況看 [ARCHITECTURE](./ARCHITECTURE.md) 與 BACKLOG I 群。
+
 更新：2026-09-20。狀態：新版 MCP dist 已驗證 23 個工具；三個 repo 的功能 PR 已合併至 default branch，前端與 Gateway 的 merge 後 CI 通過。包含 frontend PR #319 的 `master` commit `a15db137` 已由 Zeabur 自動部署成功；但本地 Agent 面板目前只在 `import.meta.env.DEV` 掛載，因此 production bundle 不會提供 Codex 配對查詢。Gateway 與 MCP repo 沒有自動 runtime deployment workflow。本地 3732／8791、實際資料與 browser 已驗；目前桌面 task 仍需重新載入 MCP，真使用者配對待驗。此文件是目前能力、發布狀態與下一步的入口。
 
 ## 2026-09-20 合併與部署狀態

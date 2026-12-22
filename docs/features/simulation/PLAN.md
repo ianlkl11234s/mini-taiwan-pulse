@@ -1,6 +1,6 @@
 # 模擬面板（數位雙生方向）— 規劃
 
-> 狀態：規劃中（2026-10-24），尚未開工。
+> 狀態：已上線（v2.14.0 站主版，v2.20.0 開放全站）；本檔是 2026-10-24 的規劃紀錄。
 > 範圍：在主地圖左側 IconRail 新增與「台灣／統計／全球／日本」並列的「模擬」面板，共用底圖與既有圖層；第一批放「雙北跨河橋梁中斷」與「公車早尖峰擁擠」。
 > 上游研究（只連結不複製）：
 > - 公車：`../../../../taipei-gis-analytics/docs/topic-research/bus_crowding/`（REPORT.md、pulse_integration_plan.md、scenario_contract.md、range_amshare.md）
