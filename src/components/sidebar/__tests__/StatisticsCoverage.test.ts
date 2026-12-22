@@ -29,12 +29,12 @@ describe('統計涵蓋狀態不被計數蓋掉', () => {
     expect(statisticsCoverageIncomplete(null)).toBe(false);
   });
 
-  it('PARTIAL 且分子＝分母：圖例仍標「涵蓋不完整」，說明內有完整涵蓋行', () => {
+  it('PARTIAL 且分子＝分母：圖例標「地區齊全，部分項目未納入」，說明內有完整涵蓋行', () => {
     withHealth({ coverage_status: 'PARTIAL', coverage_numerator: 22, coverage_denominator: 22, unallocated_total: 1234, currency: 'TWD' });
     const html = render();
-    expect(html).toContain('涵蓋不完整');
+    expect(html.slice(0, html.indexOf('data-disclosure'))).toContain('地區齊全，部分項目未納入');
     expect(html).not.toMatch(/涵蓋 22 \/ 22/);
-    expect(disclosure(html)).toMatch(/PARTIAL.*22.*22/);
+    expect(disclosure(html)).toMatch(/地區齊全，部分項目未納入.*22.*22/);
     expect(disclosure(html)).toContain('未分配');
   });
 
@@ -42,7 +42,7 @@ describe('統計涵蓋狀態不被計數蓋掉', () => {
     withHealth({ coverage_status: 'PARTIAL', coverage_numerator: 20, coverage_denominator: 22, unallocated_total: 5, currency: 'TWD' });
     const html = render();
     expect(html).toMatch(/涵蓋 20 \/ 22/);
-    expect(disclosure(html)).toMatch(/PARTIAL.*20.*22/);
+    expect(disclosure(html)).toMatch(/部分縣市有資料.*20.*22/);
   });
 
   it('COMPLETE：預設圖例與說明都不出現涵蓋提示（維持 #1585 的精簡）', () => {

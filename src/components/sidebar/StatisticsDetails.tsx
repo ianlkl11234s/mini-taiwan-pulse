@@ -303,10 +303,12 @@ export function StatisticsLegendView({ layerKey, storeKey = layerKey, part }: { 
   const availability = state.health?.availability;
   const health = state.health;
   const coverageIncomplete = statisticsCoverageIncomplete(health);
-  // 分子＝分母但狀態仍非 COMPLETE：不能顯示「22 / 22」像是完整，只說涵蓋不完整，細節在說明裡
+  // 分子＝分母但狀態仍非 COMPLETE：不能顯示「22 / 22」像是完整，改說「地區齊全，部分項目未納入」，細節在說明裡
   const coverageShort = coverageIncomplete && health!.coverage_numerator != null && health!.coverage_denominator != null && health!.coverage_numerator !== health!.coverage_denominator
     ? tr('statistics.legend.coverageShort', { numerator: health!.coverage_numerator.toLocaleString(i18n.active), denominator: health!.coverage_denominator.toLocaleString(i18n.active), area: statisticsCoverageAreaLabel(recipe, i18n) })
-    : coverageIncomplete ? tr('statistics.legend.coveragePartial') : null;
+    : coverageIncomplete ? (health!.coverage_numerator != null && health!.coverage_numerator === health!.coverage_denominator
+      ? statisticsCoverageStatusText(health!.coverage_status, i18n, statisticsCoverageAreaLabel(recipe, i18n), true)
+      : tr('statistics.legend.coveragePartial')) : null;
   const fullSwatchRows = <>
     {addiction && addictionStatusLegendRows(addiction).map(({ kind, hatch, label }) => <LegendRow key={kind} swatch={<SwatchHatch kind={hatch} />}>{statisticsLegendNote(label, i18n)}</LegendRow>)}
     {landslide?.status_labels.missing && <LegendRow swatch={<SwatchHatch kind="missing" />}>{tr('statistics.legend.hatchLabel', { label: statisticsLegendNote(landslide.status_labels.missing, i18n) })}</LegendRow>}

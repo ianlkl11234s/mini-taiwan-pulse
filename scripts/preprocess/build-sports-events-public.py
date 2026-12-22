@@ -16,7 +16,8 @@
 精簡規則：
 - 場館只留前端用得到的欄位；場數 n 不寫進檔案，由前端依篩選重算。
 - kind=approximate（只定位到鄉鎮等粗略位置）照原樣保留，前端以空心點呈現；coord_suspect 只在為真時寫入。
-- 路線的 source／notes 是內部描線紀錄（含工具名與網址），不輸出；只留等級代碼、信心、里程與差距。
+- 路線的 source／notes 是內部描線紀錄（含工具名），整段不輸出；只從 source／notes 抽出公開 http(s) 網址（主辦路線圖、簡章），
+  去重後寫成獨立欄位 source_urls，popup 以連結呈現證據；其餘留等級代碼、信心、里程與差距。
 - 產完會檢查：venue_id 唯一、n 與活動數一致、每條路線的 venue_id／activity_id 都對得到場館與活動。
 產完後登記 lock：python3 scripts/deploy/build-public-assets-lock.py add <兩個輸出檔>
 """
@@ -72,6 +73,17 @@ def clean_activity(a: dict) -> dict:
     out["url"] = clean_url(a.get("url"))
     org = (a.get("organizer") or "").strip()
     out["organizer"] = org if 0 < len(org) <= ORGANIZER_MAX_LEN else None
+    return out
+
+
+def extract_source_urls(*texts: str | None) -> list[str]:
+    """從內部描線紀錄抽公開網址（去重、保序）；只輸出 http(s)，不輸出紀錄本文"""
+    out: list[str] = []
+    for t in texts:
+        for m in re.finditer(r"https?://[^\s)）]+", html.unescape(t or "")):
+            u = clean_url(m.group(0))
+            if u and u not in out:
+                out.append(u)
     return out
 
 
@@ -143,6 +155,9 @@ def build(src: Path) -> None:
             sys.exit(f"路線 {aid} 不在場館 {vid} 的活動清單")
         props = {k: p.get(k) for k in ROUTE_KEYS}
         props["grade"] = grade_code(p.get("grade"))
+        urls = extract_source_urls(p.get("source"), p.get("notes"))
+        if urls:
+            props["source_urls"] = urls
         out_routes.append({
             "type": "Feature",
             "geometry": {"type": f["geometry"]["type"], "coordinates": round_coords(f["geometry"]["coordinates"], 5)},
