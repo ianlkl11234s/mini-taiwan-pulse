@@ -37,8 +37,9 @@ function createMap(styleLoaded: boolean) {
   const handlers = new Map<string, Array<() => void>>();
   const sources = new Set<string>();
   const layers = new Set<string>();
+  const state = { styleLoaded };
   const map = {
-    isStyleLoaded: () => styleLoaded,
+    isStyleLoaded: () => state.styleLoaded,
     getSource: (id: string) => (sources.has(id) ? { setData: vi.fn() } : undefined),
     addSource: vi.fn((id: string, _def?: Record<string, unknown>) => { sources.add(id); }),
     removeSource: (id: string) => sources.delete(id),
@@ -51,7 +52,7 @@ function createMap(styleLoaded: boolean) {
     off: vi.fn((ev: string, cb: () => void) => { handlers.set(ev, (handlers.get(ev) ?? []).filter((h) => h !== cb)); }),
   };
   const fire = (ev: string) => { const hs = handlers.get(ev) ?? []; handlers.delete(ev); hs.forEach((h) => h()); };
-  return { map: map as unknown as MapboxMap, raw: map, layers, fire };
+  return { map: map as unknown as MapboxMap, raw: map, layers, fire, state };
 }
 
 describe("useMicroSensorsLayer style readiness (R5-1)", () => {
@@ -107,5 +108,18 @@ describe("useMicroSensorsLayer style readiness (R5-1)", () => {
     reactHarness.begin();
     useMicroSensorsLayer(ref, true, false, 0, 1);
     expect(raw.setFilter).toHaveBeenLastCalledWith("aqi-micro-circle", null);
+  });
+
+  it("isStyleLoaded() 暫時為 false 時切模式仍換色、套 filter、改透明度", () => {
+    const { map, raw, state } = createMap(true);
+    const ref = { current: map } as RefObject<MapboxMap | null>;
+    reactHarness.begin();
+    useMicroSensorsLayer(ref, true, false, 0, 1);
+    state.styleLoaded = false;
+    reactHarness.begin();
+    useMicroSensorsLayer(ref, true, false, 2, 0.5);
+    expect(raw.setPaintProperty).toHaveBeenCalledWith("aqi-micro-circle", "circle-color", ["get", "colorHum"]);
+    expect(raw.setFilter).toHaveBeenLastCalledWith("aqi-micro-circle", microSensorModeFilter(2));
+    expect(raw.setPaintProperty).toHaveBeenCalledWith("aqi-micro-circle", "circle-opacity", expect.closeTo(0.425));
   });
 });

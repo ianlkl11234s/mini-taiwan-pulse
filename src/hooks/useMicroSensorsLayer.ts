@@ -175,7 +175,9 @@ export function useMicroSensorsLayer(
     modeIdxRef.current = modeIdx;
     const map = mapRef.current;
     if (!map || !visible) return;
-    if (!map.isStyleLoaded() || !map.getLayer(LAYER_POINT)) return;
+    // 圖層存在就能改 paint／filter。不可用 isStyleLoaded() 擋：同一輪其他圖層剛改過樣式、
+    // 或大量點位還在切 tile 時它是 false，切模式會整個沒反應（顏色與 filter 都停在舊模式）。
+    if (!map.getLayer(LAYER_POINT)) return;
     map.setPaintProperty(
       LAYER_POINT,
       "circle-color",
@@ -187,7 +189,7 @@ export function useMicroSensorsLayer(
   // ── 透明度／主題／大小：只更新 paint，不重建 source ──
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !visible || !map.isStyleLoaded()) return;
+    if (!map || !visible) return;
     if (map.getLayer(LAYER_POINT)) {
       map.setPaintProperty(LAYER_POINT, "circle-opacity", POINT_OPACITY.base * opacity);
       map.setPaintProperty(LAYER_POINT, "circle-radius", pointRadius("M", sizeScale));
