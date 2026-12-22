@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { classifyPrecipRaster, precipStaleThresholdHours, PRECIP_RASTER_START_DATE, type ClassifyInput } from "../precipRasterStatus";
+import { classifyPrecipRaster, resolvePrecipRasterStatus, precipStaleThresholdHours, PRECIP_RASTER_START_DATE, type ClassifyInput } from "../precipRasterStatus";
 
 const NOW = Date.parse("2026-12-17T08:00:00Z");
 const H = 3_600_000;
@@ -76,5 +76,22 @@ describe("classifyPrecipRaster（FB-067／COL-PRECIP-1）", () => {
   it("即時模式拖回今天稍早：以最新影格判斷，不誤報逾時", () => {
     const r = classifyPrecipRaster(input({ chosenFrameMs: NOW - 6 * H, latestFrameMs: NOW - 1 * H }));
     expect(r.kind).toBe("ok");
+  });
+});
+
+describe("resolvePrecipRasterStatus（載入失敗不可被後續 pick 蓋掉）", () => {
+  it("loadFailed 時即使仍有殘留影格也回 error", () => {
+    const r = resolvePrecipRasterStatus(true, input());
+    expect(r.kind).toBe("error");
+    expect(r.observedAtIso).toBeNull();
+  });
+
+  it("loadFailed 時沒有影格也是 error，不是 empty", () => {
+    const r = resolvePrecipRasterStatus(true, input({ frameCount: 0, latestFrameMs: null, chosenFrameMs: null, chosenFrameIso: null }));
+    expect(r.kind).toBe("error");
+  });
+
+  it("沒失敗時沿用 classifyPrecipRaster", () => {
+    expect(resolvePrecipRasterStatus(false, input())).toEqual(classifyPrecipRaster(input()));
   });
 });

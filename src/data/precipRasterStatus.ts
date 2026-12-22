@@ -68,6 +68,14 @@ export function classifyPrecipRaster(i: ClassifyInput): PrecipRasterStatus {
   return { kind: "ok", observedAtIso: i.chosenFrameIso, staleHours: null };
 }
 
+/** 載入失敗狀態；失敗後 pick 重複發布同一個物件，直到下一次載入成功 */
+export const PRECIP_RASTER_ERROR: PrecipRasterStatus = { kind: "error", observedAtIso: null, staleHours: null };
+
+/** loadFailed 時一律回 error，不依殘留影格分類（避免失敗後被畫成 ok／stale／empty） */
+export function resolvePrecipRasterStatus(loadFailed: boolean, i: ClassifyInput): PrecipRasterStatus {
+  return loadFailed ? PRECIP_RASTER_ERROR : classifyPrecipRaster(i);
+}
+
 const IDLE: PrecipRasterStatus = { kind: "idle", observedAtIso: null, staleHours: null };
 let current: PrecipRasterStatus = IDLE;
 const listeners = new Set<() => void>();
