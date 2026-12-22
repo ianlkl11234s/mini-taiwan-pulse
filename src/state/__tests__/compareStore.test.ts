@@ -1,5 +1,5 @@
-import { afterEach, describe, expect, it } from "vitest";
-import { compareHydrateFromUrl, compareSideOf, compareStore, isCompareSupported, isLocalTimeAlign, shownOnLeft, shownOnRight, clampSplit, COMPARE_DEFAULT_SPLIT } from "../compareStore";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { compareHydrateFromUrl, compareSideOf, compareStore, drawnVisibility, isCompareSupported, isLocalTimeAlign, leftMapVisibility, shownOnLeft, shownOnRight, clampSplit, COMPARE_DEFAULT_SPLIT } from "../compareStore";
 import { STATISTICS_RENDER_KEYS } from "../../data/regionalStatisticsRecipes";
 
 const STAT = STATISTICS_RENDER_KEYS[0]!;
@@ -76,5 +76,34 @@ describe("compareStore", () => {
     expect(isLocalTimeAlign()).toBe(true);
     compareStore.setTimeAlign("bogus" as never);
     expect(compareStore.getSnapshot().timeAlign).toBe("local");
+  });
+});
+
+describe("兩地並排（places）", () => {
+  beforeEach(() => compareStore.reset());
+  it("期間左右都不畫其他圖層，結束就恢復", () => {
+    const vis = { historicalMapSinica: true, ships: true, off: false };
+    compareStore.openPlaces("10013040", "10002050");
+    expect(leftMapVisibility(vis)).toEqual({ historicalMapSinica: false, ships: false, off: false });
+    expect(shownOnLeft("ships", true)).toBe(false);
+    expect(shownOnRight("historicalMapSinica", true)).toBe(false);
+    expect(drawnVisibility(vis).ships).toBeFalsy();
+    compareStore.setEnabled(false);
+    expect(drawnVisibility(vis)).toBe(vis);
+    expect(leftMapVisibility(vis)).toBe(vis);
+    expect(shownOnLeft("ships", true)).toBe(true);
+  });
+  it("同一個鄉鎮不能放兩邊；選到對面的＝對調", () => {
+    compareStore.openPlaces("10013040", "10013040");
+    expect(compareStore.getSnapshot().rightPlace).toBeNull();
+    compareStore.setPlace("right", "10002050");
+    compareStore.setPlace("left", "10002050");
+    expect(compareStore.getSnapshot()).toMatchObject({ leftPlace: "10002050", rightPlace: "10013040" });
+    compareStore.swapPlaces();
+    expect(compareStore.getSnapshot()).toMatchObject({ leftPlace: "10013040", rightPlace: "10002050" });
+  });
+  it("分享網址還原", () => {
+    compareStore.hydrate(compareHydrateFromUrl({ mode: "places", leftPlace: "10013040", rightPlace: "10002050", scaleLocked: false }));
+    expect(compareStore.getSnapshot()).toMatchObject({ enabled: true, mode: "places", leftPlace: "10013040", rightPlace: "10002050", scaleLocked: false });
   });
 });

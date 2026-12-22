@@ -10,6 +10,7 @@ const h = vi.hoisted(() => {
 });
 
 vi.mock("react", () => ({
+  useSyncExternalStore: (_subscribe: unknown, get: () => unknown) => get(),
   useEffect: (run: () => void | (() => void)) => { const c = run(); if (typeof c === "function") h.cleanups.push(c); },
   useRef: (initial: unknown) => ({ current: initial }),
 }));

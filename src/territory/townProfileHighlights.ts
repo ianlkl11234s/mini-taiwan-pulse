@@ -11,7 +11,7 @@ const PRICE_IDS = new Set(["price", "st_pir_std"]);
 // 人口與流動、環境與污染各共用一個首頁位置，避免單一面向佔去多個重點。
 const topic = (id: SectionModel["id"]) => id === "flow" ? "population" : id === "pollution" ? "hazard" : id;
 /** 並列太多時，端點名次不能代表足夠有區辨力的地方差異。 */
-const MAX_TIE = 12;
+export const MAX_TIE = 12;
 
 type Candidate = { row: ProfileRow; score: number };
 
