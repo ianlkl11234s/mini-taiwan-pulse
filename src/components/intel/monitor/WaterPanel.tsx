@@ -271,12 +271,14 @@ export function WaterPanel({
     10,
   );
   const minute = Math.floor(now / 60000) * 60000;
-  const weekDays = useMemo(() => weekHistoryDates(storage.rows, minute), [storage.rows, minute]);
+  // 以序列化字串當依賴：每分鐘 tick 產生的新陣列若日期相同，不換 loader、不重開查詢（輪詢仍照 60 分鐘）
+  const weekKey = useMemo(() => weekHistoryDates(storage.rows, minute).join(","), [storage.rows, minute]);
   const week = useWaterRows(
-    "week:" + weekDays.join(","),
+    "week:" + weekKey,
     useCallback(
-      async () => (await Promise.all(weekDays.map((d) => fetchReservoirStatusDay(d)))).flat(),
-      [weekDays],
+      async () =>
+        (await Promise.all((weekKey ? weekKey.split(",") : []).map((d) => fetchReservoirStatusDay(d)))).flat(),
+      [weekKey],
     ),
     60,
   );
