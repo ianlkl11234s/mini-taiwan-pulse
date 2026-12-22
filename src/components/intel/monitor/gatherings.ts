@@ -47,6 +47,7 @@ export function gatheringItem(d: Gatherings | null, now: number): PlainItem {
   const open = list.filter((a) => !STOPPED[a.status]);
   const starting = open.filter((a) => a.start_date === today);
   const running = list.filter((a) => a.start_date < today);
+  const ongoing = running.filter((a) => !STOPPED[a.status]);
   const coming = list.filter((a) => a.start_date >= today);
   const next = open.find((a) => a.start_date > today);
   const when = (day: string) => (day === today ? "今天" : day === tomorrow ? "明天" : short(day));
@@ -58,7 +59,9 @@ export function gatheringItem(d: Gatherings | null, now: number): PlainItem {
     id: "gatherings", name: "集會與活動", state: "normal", tag: "近期", pin: true,
     title: starting.length
       ? `今天有${starting.slice(0, 2).map((a) => a.name).join("、")}${starting.length > 2 ? `等 ${starting.length} 場` : ""}`
-      : next ? `下一場是${when(next.start_date)}的${next.name}` : "未來兩週沒有查到會影響交通的活動",
+      : next ? `下一場是${when(next.start_date)}的${next.name}`
+      : ongoing.length ? `${ongoing[0]!.name}進行中，到 ${short(ongoing[0]!.end_date ?? ongoing[0]!.start_date)}；沒有查到接下來的新活動`
+      : "未來兩週沒有查到會影響交通的活動",
     places: coming.filter((a) => a.lat != null || (a.county && a.town)).slice(0, NEXT).map((a) => ({
       label: `${a.name}（${short(a.start_date)}）`, county: a.county ?? "", town: a.town ?? "", lon: a.lon ?? undefined, lat: a.lat ?? undefined,
     })),

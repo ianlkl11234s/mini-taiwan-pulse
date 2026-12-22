@@ -37,3 +37,9 @@ test("取消的不當成下一場；沒有縣市的不上地圖；來源缺漏�
   expect(r.places?.map((p) => p.label)).toEqual(["甲（12/23）"]);
   expect(r.rows.find((x) => x.label === "怎麼看")?.text).toContain("可能不完整");
 });
+
+test("只剩進行中的活動時，標題不寫成沒有活動；進行中但已取消的不算", () => {
+  const fair = { end_date: "2026-12-27" };
+  expect(gatheringItem(doc([row("耶誕城", "2026-11-13", fair)]), now).title).toBe("耶誕城進行中，到 12/27；沒有查到接下來的新活動");
+  expect(gatheringItem(doc([row("耶誕城", "2026-11-13", { ...fair, status: "cancelled" })]), now).title).toBe("未來兩週沒有查到會影響交通的活動");
+});
