@@ -357,17 +357,24 @@ export function networkItem(summary: InternetHealthTimelineSummary | null, now: 
 
 const ORDER: Record<PlainState, number> = { affected: 0, unusual: 1, unknown: 2, normal: 3 };
 export const sortItems = (items: PlainItem[]) => [...items].sort((a, b) => Number(!!b.pin) - Number(!!a.pin) || ORDER[a.state] - ORDER[b.state]);
+/** 「讀到了但沒有歷史可比」和「沒讀到」分開講 */
+export const NO_HISTORY = "還不能比";
+export function unknownNote(items: PlainItem[], label: (group: PlainItem[]) => string) {
+  const unknown = items.filter((i) => i.state === "unknown");
+  const waiting = unknown.filter((i) => i.tag === NO_HISTORY), missing = unknown.filter((i) => i.tag !== NO_HISTORY);
+  return [missing.length ? label(missing) + "無法判斷" : "", waiting.length ? label(waiting) + NO_HISTORY : ""].filter(Boolean).join("、");
+}
 export function plainHeadline(all: PlainItem[]) {
   const items = all.filter((i) => !i.pin);
   const names = (state: PlainState) => items.filter((i) => i.state === state).map((i) => i.name);
   const briefs = sortItems(items).flatMap((i) => (i.brief ? [i.brief] : []));
-  const normal = names("normal"),
-    missing = names("unknown");
+  const normal = names("normal");
+  const unknown = unknownNote(items, (g) => g.map((i) => i.name).join("、"));
   return {
-    title: briefs.length ? briefs.join("，") : missing.length ? "已讀到的項目都在平常範圍" : "目前都在平常範圍",
+    title: briefs.length ? briefs.join("，") : !unknown ? "目前都在平常範圍" : normal.length ? "能比較的項目都在平常範圍" : "目前還無法判斷",
     note: [
       normal.length && briefs.length ? normal.join("、") + "都在平常範圍" : "",
-      missing.length ? missing.join("、") + "無法判斷" : "",
+      unknown,
     ]
       .filter(Boolean)
       .join("；"),

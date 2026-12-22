@@ -1,3 +1,4 @@
+import { plainHeadline } from "../livelihoodItems";
 import { expect, it } from "vitest";
 import type { ActiveAlert } from "../../../../data/alertsLoader";
 import type { PressureIndexNow, SignalsTimelinePoint, SourceHealthSummary, TraDelayDay } from "../../../../data/intelLoaders";
@@ -46,6 +47,10 @@ it("桃機：有取消才說有影響，沒歷史就說還不能比", () => {
   expect(flightItem(null).state).toBe("unknown");
   expect(flightItem({ total: 90, valid: 90, delayed: 12, cancelled: 0 }).tag).toBe("還不能比");
   expect(flightItem({ total: 90, valid: 88, delayed: 12, cancelled: 2 }).state).toBe("affected");
+  const ok = { ...flightItem(null), id: "x", name: "道路", state: "normal" as const, tag: "平常" };
+  expect(plainHeadline([ok, flightItem({ total: 90, valid: 90, delayed: 12, cancelled: 0 })])).toEqual({ title: "能比較的項目都在平常範圍", note: "桃園機場還不能比" });
+  expect(plainHeadline([ok, flightItem(null)]).note).toBe("桃園機場無法判斷");
+  expect(plainHeadline([flightItem(null)]).title).toBe("目前還無法判斷");
 });
 const alert = (over: Partial<ActiveAlert>) =>
   ({ id: "w1", group: "weather", term: "強風", severity: 2, headline: "陸上強風特報(黃色燈號)", description: "風力偏強，屏東縣、澎湖縣局部地區有強風",
