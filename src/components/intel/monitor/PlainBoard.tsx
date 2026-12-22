@@ -73,6 +73,24 @@ function Places({ places, locate }: { places: PlainPlace[]; locate?: Locate }) {
   );
 }
 
+function Table({ table }: { table: NonNullable<PlainItem["table"]> }) {
+  const [all, setAll] = useState(false);
+  return (
+    <div className="mp-table">
+      <table>
+        <thead><tr>{table.head.map((h, i) => <th key={i} scope="col">{h}</th>)}</tr></thead>
+        <tbody>
+          {(all ? table.rows : table.rows.slice(0, table.lead)).map((r) => (
+            <tr key={r[0]}>{r.map((c, i) => (i ? <td key={i}>{c}</td> : <th key={i} scope="row">{c}</th>))}</tr>
+          ))}
+        </tbody>
+      </table>
+      <button className="mp-jump" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "只看主要縣市" : `看全部 ${table.rows.length} 個縣市`}</button>
+      <p className="mp-note">{table.note}</p>
+    </div>
+  );
+}
+
 function Item({ item, locate, jump }: { item: PlainItem; locate?: Locate; jump: (id: MonitorWidgetId) => void }) {
   const more = item.rows.length > 0 || !!item.chart || !!item.card;
   const body = (
@@ -85,6 +103,7 @@ function Item({ item, locate, jump }: { item: PlainItem; locate?: Locate; jump: 
           <div key={r.label}><dt>{r.label}</dt><dd>{r.text}</dd></div>
         ))}
       </dl>
+      {item.table && <Table table={item.table} />}
       {item.chart && <Chart chart={item.chart} title={item.title} />}
       {item.card && (
         <button className="mp-jump" onClick={() => jump(item.card!)}>看「{MONITOR_CARD_META[item.card].title}」圖表 ↓</button>
@@ -97,7 +116,7 @@ function Item({ item, locate, jump }: { item: PlainItem; locate?: Locate; jump: 
       <span className="mp-tag" data-state={item.state}>{item.tag}</span>
     </>
   );
-  return lifted(item) ? (
+  return lifted(item) || item.pin ? (
     <article className="mp-item">
       <header>{head}</header>
       <h4>{item.title}</h4>
@@ -117,7 +136,8 @@ function Item({ item, locate, jump }: { item: PlainItem; locate?: Locate; jump: 
 function Category({ group, locate, open }: { group: PlainGroup; locate?: Locate; open: (t: Topic) => void }) {
   const { topic, items, loading } = group;
   const name = topicLabel(topic);
-  const top = sortItems(items)[0];
+  const pinned = items.find((i) => i.pin);
+  const top = sortItems(items.filter((i) => !i.pin))[0];
   const go = <button className="mp-go" onClick={() => open(topic)} aria-label={`看${name}細節`}>看細節<ChevronRight size={14} aria-hidden="true" /></button>;
   if (loading || !top)
     return <div className="mp-item mp-quiet"><div className="mp-row"><span className="mp-name">{name}</span><span className="mp-line">讀取中…</span>{go}</div></div>;
@@ -126,13 +146,14 @@ function Category({ group, locate, open }: { group: PlainGroup; locate?: Locate;
   const hot = items.filter(lifted);
   if (!hot.length) {
     // 只要有一項讀得到就照實說平常，其餘列在後面；全部讀不到才標無法判斷。
-    const state = items.some((i) => i.state === "normal") ? "normal" : "unknown";
+    const calm = items.filter((i) => i.state === "normal" && !i.pin);
+    const state = calm.length ? "normal" : "unknown";
     return (
       <div className="mp-item mp-quiet">
         <div className="mp-row">
           <span className="mp-name">{name}</span>
           <span className="mp-tag" data-state={state}>{state === "normal" ? "平常" : "無法判斷"}</span>
-          <span className="mp-line">{trio || [items.filter((i) => i.state === "normal").map((i) => i.name).join("、") + (state === "normal" ? "都在平常範圍" : ""), head.note].filter(Boolean).join("；")}</span>
+          <span className="mp-line">{trio || [pinned?.title ?? "", calm.map((i) => i.name).join("、") + (calm.length ? "都在平常範圍" : ""), head.note].filter(Boolean).join("；")}</span>
           {go}
         </div>
       </div>
@@ -146,6 +167,7 @@ function Category({ group, locate, open }: { group: PlainGroup; locate?: Locate;
       <dl>
         {top.places && top.places.length > 0 && <div><dt>哪裡</dt><dd><Places places={top.places} locate={locate} /></dd></div>}
         {why && <div><dt>{why.label}</dt><dd>{why.text}</dd></div>}
+        {pinned && <div><dt>{pinned.name}</dt><dd>{pinned.title}</dd></div>}
         {trio && <div><dt>三項一起看</dt><dd>{trio}</dd></div>}
         {!trio && hot.length > 1 && <div><dt>另外</dt><dd>{hot.slice(1).map((i) => i.brief ?? i.title).join("、")}</dd></div>}
         {!trio && head.note && <div><dt>其他</dt><dd>{head.note}</dd></div>}
@@ -155,7 +177,7 @@ function Category({ group, locate, open }: { group: PlainGroup; locate?: Locate;
 }
 
 function overviewTitle(groups: PlainGroup[]) {
-  const items = groups.flatMap((g) => g.items);
+  const items = groups.flatMap((g) => g.items).filter((i) => !i.pin);
   const count = (s: PlainItem["state"]) => items.filter((i) => i.state === s).length;
   const affected = count("affected"), unusual = count("unusual"), missing = count("unknown");
   return {

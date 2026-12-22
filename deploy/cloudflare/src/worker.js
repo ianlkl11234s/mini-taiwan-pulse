@@ -133,6 +133,9 @@ const MONITOR_FEEDS = {
   taoyuan: { url: 'https://odp.taoyuan-airport.com/dataset/2025102001?format=csv', ttl: 120, type: 'text/csv', ok: (s) => s.slice(0, 2000).includes('表訂日期') },
   wateroff: { url: 'https://web.water.gov.tw/wateroffapi/openData/export/json', ttl: 120, type: 'application/json', ok: (s) => s.trimStart().startsWith('[') },
   'river-levels': { url: 'https://opendata.wra.gov.tw/api/v2/39ad439a-f7aa-4fd4-b1a7-e4622852cc69?format=JSON&sort=_importdate+asc', ttl: 86400, type: 'application/json', ok: (s) => s.trimStart().startsWith('[') },
+  // 氣象署公開檔（免金鑰）：36 小時縣市預報、測站現況
+  forecast: { url: 'https://cwaopendata.s3.ap-northeast-1.amazonaws.com/Forecast/F-C0032-001.json', ttl: 1800, type: 'application/json', ok: (s) => s.includes('"cwaopendata"') },
+  weather: { url: 'https://cwaopendata.s3.ap-northeast-1.amazonaws.com/Observation/O-A0003-001.json', ttl: 600, type: 'application/json', ok: (s) => s.includes('"cwaopendata"') },
 };
 export async function monitorFeed(req, name) {
   const head = { ...SEC, 'Cache-Control': 'no-store' };

@@ -13,7 +13,8 @@ import { cachedOnce } from "../../../lib/loaderCache";
 import { erItem, foodItem, networkItem, powerItem, sortItems, waterItem, type PlainItem } from "./livelihoodItems";
 import { localDay } from "./monitorHistory";
 import type { BriefTopic, WatchValues } from "./monitorTopics";
-import { airport, flightCounts, getOutages, getThresholds } from "./publicMonitorFeeds";
+import { weatherItem } from "./weather";
+import { airport, flightCounts, getForecast, getWeather, getOutages, getThresholds } from "./publicMonitorFeeds";
 import { airItem, alertItem, flightItem, freewayItem, quakeItem, railItem, rainItem, reservoirItem, riverItem, roadItem, securityItems, sourceItem, surgeItem } from "./situationItems";
 import { loadRain, type TopicInputs } from "./TopicAnalysis";
 import { readRiver, readWarning } from "./WaterPanel";
@@ -62,6 +63,8 @@ export function usePlainItems(scope: BriefTopic | null, input: PlainInputs, now:
   const rivers = useSource(hazard, "rivers", 5, readRiver);
   const limits = useSource(hazard, "limits", 24 * 60, getThresholds);
   const quakes = useSource(hazard, "quakes", 5, fetchEarthquakes);
+  const forecast = useSource(hazard, "forecast", 30, getForecast);
+  const weather = useSource(hazard, "weather", 10, getWeather);
   const air = useSource(hazard, "air", 15, fetchAqiStationsLatest);
 
   const { power, pressure, watch, topic: shared, alertsWait, newsWait } = input;
@@ -87,10 +90,10 @@ export function usePlainItems(scope: BriefTopic | null, input: PlainInputs, now:
     ),
     災防: useMemo(
       () => !hazard ? [] : sortItems([
-        alertItem(alerts, now), rainItem(rain.data, flood.data, roads.data, now), riverItem(rivers.data, limits.data, now),
+        weatherItem(forecast.data, weather.data, now), alertItem(alerts, now), rainItem(rain.data, flood.data, roads.data, now), riverItem(rivers.data, limits.data, now),
         quakeItem(quakes.data, now), airItem(air.data, now),
       ]),
-      [hazard, now, alerts, rain.data, flood.data, roads.data, rivers.data, limits.data, quakes.data, air.data],
+      [hazard, now, alerts, rain.data, flood.data, roads.data, rivers.data, limits.data, quakes.data, air.data, forecast.data, weather.data],
     ),
     威脅: useMemo(() => securityItems(watch, now), [watch, now]),
     社會: useMemo(() => sortItems([surgeItem(trending, news, health, now), sourceItem(health)]), [trending, news, health, now]),
@@ -98,7 +101,7 @@ export function usePlainItems(scope: BriefTopic | null, input: PlainInputs, now:
   const wait: Record<BriefTopic, boolean> = {
     民生: [outages, drought, er, food, network].some((q) => q.wait) || power.status === "unknown",
     交通: [roads, freeway, rail, flights].some((q) => q.wait) || pressure.status === "unknown",
-    災防: [roads, rain, flood, rivers, limits, quakes, air].some((q) => q.wait) || alertsWait,
+    災防: [roads, rain, flood, rivers, limits, quakes, air, forecast, weather].some((q) => q.wait) || alertsWait,
     威脅: (["plaBoard", "vesselZone", "isrSatellitePasses"] as const).some((k) => watch[k] === undefined),
     社會: newsWait,
   };

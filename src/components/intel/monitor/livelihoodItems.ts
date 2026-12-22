@@ -35,6 +35,10 @@ export interface PlainItem {
   brief?: string;
   /** 國家安全三項並列時的短寫 */
   short?: string;
+  /** 只講現況、不判斷異常的項目（天氣）：固定排最前並展開 */
+  pin?: boolean;
+  /** lead＝預設顯示的列數，其餘收合 */
+  table?: { head: string[]; rows: string[][]; lead: number; note: string };
   /** 地圖標記上的事由 */
   mark?: string;
   places?: PlainPlace[];
@@ -352,8 +356,9 @@ export function networkItem(summary: InternetHealthTimelineSummary | null, now: 
 }
 
 const ORDER: Record<PlainState, number> = { affected: 0, unusual: 1, unknown: 2, normal: 3 };
-export const sortItems = (items: PlainItem[]) => [...items].sort((a, b) => ORDER[a.state] - ORDER[b.state]);
-export function plainHeadline(items: PlainItem[]) {
+export const sortItems = (items: PlainItem[]) => [...items].sort((a, b) => Number(!!b.pin) - Number(!!a.pin) || ORDER[a.state] - ORDER[b.state]);
+export function plainHeadline(all: PlainItem[]) {
+  const items = all.filter((i) => !i.pin);
   const names = (state: PlainState) => items.filter((i) => i.state === state).map((i) => i.name);
   const briefs = sortItems(items).flatMap((i) => (i.brief ? [i.brief] : []));
   const normal = names("normal"),

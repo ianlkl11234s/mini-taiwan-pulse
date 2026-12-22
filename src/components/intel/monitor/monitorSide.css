@@ -1254,3 +1254,25 @@
   font: 700 var(--font-md) / 1.4 var(--font-cjk);
   white-space: nowrap;
 }
+.mp-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--mon-f-body);
+  font-variant-numeric: tabular-nums;
+}
+.mp-table :is(th, td) {
+  padding: 4px 6px;
+  border-top: 1px solid var(--mon-card-border);
+  font-weight: 400;
+  text-align: right;
+}
+.mp-table :is(th:first-child, :is(th, td):nth-child(4)) {
+  text-align: left;
+}
+.mp-table thead th {
+  border-top: 0;
+  color: var(--mon-text-muted);
+}
+.mp-table .mp-note {
+  margin: 6px 0 0;
+}

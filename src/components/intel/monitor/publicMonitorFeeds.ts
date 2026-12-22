@@ -5,6 +5,7 @@ import { useMonitorResource } from "../../../hooks/useMonitorResource";
 import type { EvidenceRow } from "./topicEvidence";
 import type { Basin } from "./waterEvidence";
 import { localDay } from "./monitorHistory";
+import { parseForecast, parseObservation } from "./weather";
 
 async function read(name: string) {
   const text = await withLoading(
@@ -24,6 +25,8 @@ function records(text: string, required: string) {
     throw new Error("公開資料格式異動");
   return rows as Fields[];
 }
+export const getForecast = cachedOnce(async () => parseForecast(await read("forecast")), 30 * 60000);
+export const getWeather = cachedOnce(async () => parseObservation(await read("weather")), 10 * 60000);
 export const getOutages = cachedOnce(async () => records(await read("wateroff"), "案件編號"), 120000);
 export const getThresholds = cachedOnce(
   async () => records(await read("river-levels"), "水位站名"),

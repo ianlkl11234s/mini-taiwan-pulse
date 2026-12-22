@@ -1291,6 +1291,8 @@ export default defineConfig({
           ["/api/monitor/taoyuan", "https://odp.taoyuan-airport.com/dataset/2025102001?format=csv"],
           ["/api/monitor/wateroff", "https://web.water.gov.tw/wateroffapi/openData/export/json"],
           ["/api/monitor/river-levels", "https://opendata.wra.gov.tw/api/v2/39ad439a-f7aa-4fd4-b1a7-e4622852cc69?format=JSON&sort=_importdate+asc"],
+          ["/api/monitor/forecast", "https://cwaopendata.s3.ap-northeast-1.amazonaws.com/Forecast/F-C0032-001.json"],
+          ["/api/monitor/weather", "https://cwaopendata.s3.ap-northeast-1.amazonaws.com/Observation/O-A0003-001.json"],
         ]);
         server.middlewares.use(async (req, res, next) => {
           const url = feeds.get(req.url ?? "");
