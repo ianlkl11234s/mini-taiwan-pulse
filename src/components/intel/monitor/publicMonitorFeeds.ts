@@ -8,17 +8,18 @@ import { localDay } from "./monitorHistory";
 import { parseBrief } from "./aiBrief";
 import { parseForecast, parseObservation } from "./weather";
 
-async function read(name: string) {
-  const text = await withLoading(
+async function readFeed(name: string) {
+  return withLoading(
     "monitor:public:" + name,
     "公開觀測資料",
-    fetch("/api/monitor/" + name, { credentials: "omit", cache: "no-store" }).then((r) => {
+    fetch("/api/monitor/" + name, { credentials: "omit", cache: "no-store" }).then(async (r) => {
       if (!r.ok) throw new Error("公開來源讀取失敗");
-      return r.text();
+      // 台灣 VM 抓到這份資料的時間；沒有這個標頭時不猜
+      return { text: (await r.text()).trim(), at: Date.parse(r.headers.get("X-Pulse-Fetched-At") ?? "") };
     }),
   );
-  return text.trim();
 }
+const read = async (name: string) => (await readFeed(name)).text;
 /** 說明檔可能還沒產生，讀不到是正常情況，不當成錯誤 */
 export const readAiBrief = cachedOnce(async () => {
   try {
@@ -144,9 +145,15 @@ export function airportRows(text: string) {
   });
 }
 export const airport = cachedOnce(
-  async () => ({ at: Date.now(), rows: airportRows(await read("taoyuan")) }),
+  async () => {
+    const { text, at } = await readFeed("taoyuan");
+    if (!Number.isFinite(at)) throw new Error("班表缺擷取時間");
+    return { at, rows: airportRows(text) };
+  },
   120000,
 );
+/** 台灣 VM 每 5 分鐘抓一次；連續漏幾輪才算過期（與 worker 的 maxAgeMin 一致） */
+const FLIGHT_MAX_AGE_MS = 20 * 60000;
 export interface FlightCounts {
   total: number;
   valid: number;
@@ -156,7 +163,7 @@ export interface FlightCounts {
 /** null＝當日班表未就緒或擷取已過期 */
 export function flightCounts(feed: Awaited<ReturnType<typeof airport>>, now: number): FlightCounts | null {
   if (
-    now - feed.at > 5 * 60000 ||
+    now - feed.at > FLIGHT_MAX_AGE_MS ||
     !feed.rows.some((r) => Number.isFinite(r.scheduled) && localDay(r.scheduled) === localDay(now))
   )
     return null;
@@ -179,7 +186,7 @@ export function flightSummary(feed: Awaited<ReturnType<typeof airport>>, now: nu
   return {
     label: "桃機預計異動",
     value: c.valid ? c.delayed + " 筆" : "—",
-    detail: `${at} 讀取 · 未來 3 小時表訂起降 ${c.total} 筆，${c.valid} 筆可比，預計晚至少 15 分鐘 ${c.delayed} 筆、取消 ${c.cancelled} 筆。按航班號計，含共掛，非實際延誤率。`,
+    detail: `${at} 擷取 · 未來 3 小時表訂起降 ${c.total} 筆，${c.valid} 筆可比，預計晚至少 15 分鐘 ${c.delayed} 筆、取消 ${c.cancelled} 筆。按航班號計，含共掛，非實際延誤率。`,
   };
 }
 export function useFlightEvidence(open: boolean, now: number): EvidenceRow[] {

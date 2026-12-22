@@ -365,6 +365,21 @@ test('Monitor 公開來源：未知名稱 404、非 GET 405，都不連上游', 
 
 test('Monitor 公開來源：第一次被拒會重試一次', async () => {
   let n = 0;
-  const { res, calls } = await feed('river-levels', () => (++n === 1 ? new Response('x', { status: 503 }) : new Response('[]')));
+  const { res, calls } = await feed('wateroff', () => (++n === 1 ? new Response('x', { status: 503 }) : new Response('[]')));
   assert.equal(res.status, 200); assert.equal(calls.length, 2);
+});
+
+test('Monitor 公開來源：桃機與警戒水位讀 R2 快照，過期或沒有時間就回 502', async () => {
+  const body = { taoyuan: '航廈,方向,表訂日期\n', 'river-levels': '[]' };
+  const url = { taoyuan: 'https://data.itsmigu.com/live/tw/tpe_flights/latest.csv', 'river-levels': 'https://data.itsmigu.com/live/tw/wra_river_alert_levels/latest.json' };
+  const limit = { taoyuan: 20, 'river-levels': 2880 };
+  for (const name of Object.keys(url)) {
+    const snap = (min) => () => new Response(body[name], { headers: min === null ? {} : { 'Last-Modified': new Date(Date.now() - min * 60000).toUTCString() } });
+    const { res, calls } = await feed(name, snap(limit[name] - 2));
+    assert.equal(res.status, 200, name);
+    assert.deepEqual(calls.map(([u]) => u), [url[name]]);
+    assert.ok(Math.abs(Date.now() - Date.parse(hdr(res, 'x-pulse-fetched-at')) - (limit[name] - 2) * 60000) < 5000, name);
+    assert.equal((await feed(name, snap(limit[name] + 2))).res.status, 502, name);
+    assert.equal((await feed(name, snap(null))).res.status, 502, name);
+  }
 });
