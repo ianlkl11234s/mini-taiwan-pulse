@@ -625,9 +625,11 @@ function GlobalEventsStatus() {
   if (view.status === "idle") return null;
   const noiseHidden = view.noiseHidden ?? 0;
   const { mapped, unlocated, latest } = summarizeGlobalEventCounts(view.entries, noiseHidden);
+  // 缺資料／失敗／載入中且尚無資料時沒有可信件數：不把它顯示成「0 件」。
+  const noCounts = view.status === "unavailable" || view.status === "error" || (view.status === "loading" && view.entries.length === 0);
   return (
     <LegendNote style={{ marginTop: 4, color: t.textDim }}>
-      {view.status === "loading" && view.entries.length === 0 ? null
+      {noCounts ? null
         : i18n.t("legend.hazard.globalStatus", { mapped, unlocated })}
       {Number.isFinite(latest) ? <><br />{i18n.t("legend.hazard.globalLatest", {
         time: i18n.formatDateTime(new Date(latest), { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }),

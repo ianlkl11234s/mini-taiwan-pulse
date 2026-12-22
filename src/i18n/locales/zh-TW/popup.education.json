@@ -59,6 +59,7 @@
   "popup.education.enrMore": "更多資訊",
   "popup.education.enrCode": "學校代碼",
   "popup.education.enrIndigenous": "原住民學生占比級距",
+  "popup.education.enrIndigenousYear": "{year} 學年（民國 {roc}）原住民學生占比級距",
   "popup.education.enrUnlocated": "{n} 個單位尚未定位，不在圖上",
   "popup.education.enrNote": "學生數為教育部統計處校別資料，缺資料不等於 0 人；原住民學生只提供級距。",
   "popup.education.enrChg_not_comparable": "校碼變更或合併，十年增減不可比",

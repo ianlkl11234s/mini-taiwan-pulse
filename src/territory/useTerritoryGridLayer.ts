@@ -159,6 +159,7 @@ export function useTerritoryGridLayer(
     };
     const onClick = (e: MapMouseEvent) => {
       if (!map || !map.getLayer(ls.fill)) return;
+      if (territoryStore.getSnapshot().profileCode !== null) return; // 鄉鎮檔案開著：底下圖層已隱藏，點擊不得清掉要還原的選取
       if (mode === "grid" && territoryStore.getSnapshot().gridSize !== "auto") return; // 固定大小：由 useTerritoryFixedLayer 處理
       const hit = map.queryRenderedFeatures(e.point, { layers: [ls.fill] })[0];
       territoryStore.select(hit ? { ...(hit.properties ?? {}) } : null, [e.lngLat.lng, e.lngLat.lat]);

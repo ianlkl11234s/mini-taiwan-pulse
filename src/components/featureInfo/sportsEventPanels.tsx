@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from "react";
 import { FONT_DATA, FONT_SIZE } from "../../styles/designTokens";
 import { Row, Title, PopupScroll } from "./shared";
 import { useFeatureTheme, LIGHT_FEATURE } from "./featureTheme";
@@ -7,6 +8,7 @@ import {
   SPORTS_EVENTS_LAYER_COLOR, SPORTS_EVENT_CATEGORIES, SPORTS_EVENT_STATUSES, SPORTS_ROUTE_GRADE_KEYS,
   sportsCategoryBucket, sportsRouteColor, sportsStatusBucket, type SportsActivity,
 } from "../../data/sportsEventTypes";
+import { getSportsEventsSummary, subscribeSportsEventsSummary } from "../../data/sportsEventsLoader";
 import type { MessageKey } from "../../i18n/keys";
 
 // ── 運動賽事場館 popup：先放數字（目前篩選下的場數），再列活動。
@@ -39,7 +41,11 @@ export function SportsEventVenuePanel({ props }: { props: Record<string, unknown
   const t = useFeatureTheme();
   const i18n = useLocale();
   const { t: tr } = i18n;
-  const acts = parseActs(props.acts);
+  // 活動清單跟著目前篩選走：點開後改篩選，popup 即時更新；該館被篩光就顯示空狀態。
+  // 圖層尚未回報篩選結果（summary 為 null）才退回點擊當下的清單。
+  const summary = useSyncExternalStore(subscribeSportsEventsSummary, getSportsEventsSummary, getSportsEventsSummary);
+  const live = summary?.actsByVenue.get(String(props.venue_id ?? ""));
+  const acts: readonly SportsActivity[] = summary ? (live ?? []) : parseActs(props.acts);
   const approx = props.kind === "approximate";
   const suspect = props.coord_suspect === 1 || props.coord_suspect === "1" || props.coord_suspect === true;
   const linkStyle = { color: t.link, textDecoration: "none" } as const;
@@ -59,6 +65,9 @@ export function SportsEventVenuePanel({ props }: { props: Record<string, unknown
       {approx && <Row label={tr("popup.sportsEvent.position")} value={tr("popup.sportsEvent.approximate")} color={t.warn} />}
       {suspect && <Row label={tr("popup.sportsEvent.position")} value={tr("popup.sportsEvent.coordSuspect")} color={t.warn} />}
       {approx && <div style={{ padding: "3px 0", fontSize: FONT_SIZE.sm, color: t.textMuted }}>{tr("popup.sportsEvent.aboutApproximate")}</div>}
+      {acts.length === 0 && (
+        <div style={{ padding: "3px 0", fontSize: FONT_SIZE.sm, color: t.textMuted }}>{tr("popup.sportsEvent.emptyFiltered")}</div>
+      )}
       <PopupScroll>
         <div role="list" aria-label={tr("popup.sportsEvent.listLabel")} style={{ display: "flex", flexDirection: "column", marginTop: 4 }}>
           {acts.map((a, i) => {
@@ -78,6 +87,20 @@ export function SportsEventVenuePanel({ props }: { props: Record<string, unknown
       </PopupScroll>
     </>
   );
+}
+
+/** 路線依據網址：Mapbox 會把陣列轉成 JSON 字串；只收 http(s)，檔案尚未含此欄位時回空陣列 */
+export function parseSourceUrls(v: unknown): string[] {
+  let arr: unknown = v;
+  if (typeof v === "string") {
+    try { arr = JSON.parse(v); } catch { return []; }
+  }
+  if (!Array.isArray(arr)) return [];
+  return arr.filter((u): u is string => typeof u === "string" && /^https?:\/\//.test(u));
+}
+
+function hostOf(u: string): string {
+  try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; }
 }
 
 const CONFIDENCE_KEYS: Readonly<Record<string, MessageKey>> = {
@@ -105,6 +128,7 @@ export function SportsEventRoutePanel({ props }: { props: Record<string, unknown
     .map((g) => (SPORTS_ROUTE_GRADE_KEYS[g.trim()] ? tr(SPORTS_ROUTE_GRADE_KEYS[g.trim()]!) : ""))
     .filter(Boolean)
     .join("＋");
+  const sourceUrls = parseSourceUrls(props.source_urls);
   return (
     <>
       <Title color={sportsRouteColor(isDark)}>{String(props.title || "") || tr("popup.sportsEvent.untitledRoute")}</Title>
@@ -115,6 +139,16 @@ export function SportsEventRoutePanel({ props }: { props: Record<string, unknown
       <Row label={tr("popup.sportsEvent.diffPct")} value={diffText} mono />
       <Row label={tr("popup.sportsEvent.grade")} value={gradeText} />
       <Row label={tr("popup.sportsEvent.confidence")} value={confidenceText} />
+      {sourceUrls.length > 0 && (
+        <div style={{ marginTop: 4, display: "flex", flexDirection: "column", gap: 2, fontSize: FONT_SIZE.sm }}>
+          <span style={{ color: t.textMuted }}>{tr("popup.sportsEvent.routeEvidence")}</span>
+          {sourceUrls.map((u, i) => (
+            <a key={u} className="fi-link" href={u} target="_blank" rel="noreferrer" style={{ color: t.link, textDecoration: "none", overflowWrap: "anywhere" }}>
+              {tr("popup.sportsEvent.routeEvidenceItem", { n: i + 1, host: hostOf(u) })}
+            </a>
+          ))}
+        </div>
+      )}
     </>
   );
 }

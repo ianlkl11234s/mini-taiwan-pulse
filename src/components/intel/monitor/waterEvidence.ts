@@ -86,6 +86,27 @@ const fresh = (ts: string | null, now: number, hours: number) => {
   const t = Date.parse(ts ?? "");
   return t <= now && now - t <= hours * hour;
 };
+const validRatio = (n: number | null | undefined) => n != null && Number.isFinite(n) && n >= 0;
+/** storageChange 找 snapshot_at − 168h ± 1h 的同庫讀值；回傳這些目標落在哪幾個臺灣日（去重、有上限） */
+export function weekHistoryDates(current: ReservoirStatus[], now: number) {
+  const days = new Set<string>();
+  for (const r of current) {
+    if (!fresh(r.snapshot_at, now, 24) || !validRatio(r.storage_ratio_pct)) continue;
+    const target = Date.parse(r.snapshot_at!) - 168 * hour;
+    for (const t of [target - hour, target, target + hour])
+      days.add(new Date(t + 8 * hour).toISOString().slice(0, 10));
+  }
+  return [...days].sort().slice(0, 4);
+}
+/** 水情燈號為事件驅動：公告未變就不重寫，fetched_at 會停在舊日期。不因擷取時間舊而丟棄，只保留時間供標示 */
+export function currentNotices(rows: Drought[], now: number) {
+  const shown = rows.filter((r) => {
+    const t = Date.parse(r.fetched_at);
+    return Number.isFinite(t) && t <= now;
+  });
+  const newest = shown.reduce((m, r) => Math.max(m, Date.parse(r.fetched_at)), -Infinity);
+  return { shown, newest: shown.length ? newest : null, aged: shown.length > 0 && now - newest > 48 * hour };
+}
 export function storageChange(current: ReservoirStatus[], week: ReservoirDayRow[], now: number) {
   return current
     .filter(

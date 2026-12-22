@@ -17,6 +17,8 @@ import {
   basinIndex,
   groupWater,
   storageChange,
+  weekHistoryDates,
+  currentNotices,
   riverChanges,
   type Basin,
   type Drought,
@@ -240,7 +242,6 @@ export function WaterPanel({
   const [selected, select] = useState("");
   const [allCases, showCases] = useState(false);
   const today = localDay(now),
-    previous = localDay(now - 7 * DAY),
     early = localDay(now - 4 * 3600000);
   const index = useMonitorResource({
     open: true,
@@ -267,12 +268,18 @@ export function WaterPanel({
     }, [today, early]),
     10,
   );
+  const minute = Math.floor(now / 60000) * 60000;
+  // 以序列化字串當依賴：每分鐘 tick 產生的新陣列若日期相同，不換 loader、不重開查詢（輪詢仍照 60 分鐘）
+  const weekKey = useMemo(() => weekHistoryDates(storage.rows, minute).join(","), [storage.rows, minute]);
   const week = useWaterRows(
-    "week:" + previous,
-    useCallback(() => fetchReservoirStatusDay(previous), [previous]),
+    "week:" + weekKey,
+    useCallback(
+      async () =>
+        (await Promise.all((weekKey ? weekKey.split(",") : []).map((d) => fetchReservoirStatusDay(d)))).flat(),
+      [weekKey],
+    ),
     60,
   );
-  const minute = Math.floor(now / 60000) * 60000;
   const dams = useMemo(
     () => storageChange(storage.rows, week.rows, minute),
     [storage.rows, week.rows, minute],
@@ -317,12 +324,7 @@ export function WaterPanel({
   const drop = comparable.find((d) => d.delta! < 0);
   const dropBasin =
     drop && data?.list.find((b) => b.reservoirs.some((d) => d.reservoir_id === drop.reservoir_id));
-  const valid = notices.rows.filter(
-    (r) => Date.parse(r.fetched_at) <= now && now - Date.parse(r.fetched_at) <= 2 * DAY,
-  );
-  const fetchTimes = notices.rows
-    .map((n) => Date.parse(n.fetched_at))
-    .filter((t) => Number.isFinite(t) && t <= now);
+  const { shown: valid, newest, aged } = currentNotices(notices.rows, now);
   const outages = alerts?.filter(
     (a) =>
       /停水|限水|減壓供水|分區供水/.test(a.term) &&
@@ -402,9 +404,10 @@ export function WaterPanel({
               {n.region_name} · {n.alert_label ?? "未列說明"} · 公告 {n.published_date ?? "日期未知"}
             </div>
           ))}
-          {!valid.length && fetchTimes.length > 0 && (
+          {aged && newest != null && (
             <small>
-              水利署資料最近擷取於 {localDay(Math.max(...fetchTimes))}，已逾 48 小時，未用來判斷現況。
+              資料庫最後更新於 {localDay(newest)}。水利署未發布新公告時不會重寫，以上為目前最新公告，
+              是否仍有效以水利署為準。
             </small>
           )}
           <div>

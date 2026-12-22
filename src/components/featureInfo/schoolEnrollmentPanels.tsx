@@ -56,7 +56,8 @@ export function SchoolEnrollmentPanel({ props }: Props) {
   const county = str(props.county);
   const townRaw = str(props.town);
   const town = townRaw.startsWith(county) ? townRaw.slice(county.length) : townRaw;
-  const ibCode = num(props.ib114);
+  // 原住民占比級距跟學年選單（地圖顏色與圖例讀 ib{學年}），不固定 114
+  const ibCode = num(props[`ib${selectedYear}`]);
   const remote = str(props.remote_class);
   const coord = str(props.coord_source);
   const small = { fontSize: FONT_SIZE.xs, color: theme.textDim, marginTop: 4, lineHeight: 1.4 } as const;
@@ -77,7 +78,7 @@ export function SchoolEnrollmentPanel({ props }: Props) {
       <Row label={tr("popup.education.schoolSystem")} value={level ? enumLabel("schoolLevel", level.value, level.label, i18n) : str(props.level_zh)} />
       <Row label={tr("popup.education.enrCode")} value={str(props.code)} mono />
       {REMOTE_KEYS[remote] && <Row label={tr("popup.education.remoteArea")} value={tr(REMOTE_KEYS[remote]!)} />}
-      {levelCode !== "senior" && <Row label={tr("popup.education.enrIndigenous")} value={ibCode !== null && IB_KEYS[ibCode] ? tr(IB_KEYS[ibCode]!) : tr("legend.civic.schoolEnrIb0")} />}
+      {levelCode !== "senior" && <Row label={selectedYear === 114 ? tr("popup.education.enrIndigenous") : tr("popup.education.enrIndigenousYear", { year: selectedYear + 1911, roc: selectedYear })} value={ibCode !== null && IB_KEYS[ibCode] ? tr(IB_KEYS[ibCode]!) : tr("legend.civic.schoolEnrIb0")} />}
       {COORD_KEYS[coord] && <div style={small}>{tr(COORD_KEYS[coord]!)}</div>}
       <div style={small}>{tr("popup.education.enrUnlocated", { n: SCHOOL_ENROLLMENT_UNLOCATED })}</div>
       <div style={small}>{tr("popup.education.enrNote")}</div>

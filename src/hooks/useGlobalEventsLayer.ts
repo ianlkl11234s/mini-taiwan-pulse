@@ -710,7 +710,7 @@ export function useGlobalEventsLayer(
       fetchGlobalEventMonth(month).then((result) => {
         if (cancelled || request !== requestRef.current) return;
         if (result.status === "missing") {
-          globalEventsViewStore.set({ entries: [], status: "ready", message: "該月尚無資料", windowLabel, noiseHidden: 0 });
+          globalEventsViewStore.set({ entries: [], status: "unavailable", message: "該月尚無資料", windowLabel, noiseHidden: 0 });
           return;
         }
         candidatesRef.current = globalEventMonthToRecords(result.month);

@@ -59,6 +59,7 @@
   "popup.education.enrMore": "詳細",
   "popup.education.enrCode": "学校コード",
   "popup.education.enrIndigenous": "先住民児童・生徒の割合区分",
+  "popup.education.enrIndigenousYear": "{year}学年度（民国{roc}）の先住民児童・生徒の割合区分",
   "popup.education.enrUnlocated": "{n} 単位は位置未特定のため地図にありません",
   "popup.education.enrNote": "人数は教育部統計処の学校別データ。データなしは0人ではありません。先住民の児童・生徒は区分のみです。",
   "popup.education.enrChg_not_comparable": "校コード変更または統合のため10年増減は比較不可",
