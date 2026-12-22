@@ -78,6 +78,7 @@ export default function PlaceCompare({ mainMap, mapRef, styleId, styleUrl, pureB
           {(rightRef) => (
             <>
               {paintAttr && <HexMap mapRef={rightRef} styleId={styleId} place={b} layer={layer} isDark={isDark} paintAttr={paintAttr} outline={colors.right} />}
+              {!a && <RightCamera rightRef={rightRef} bbox={b.town.bbox} vw={vp.w} vh={vp.h} fittingRef={fittingRef} />}
               {a && <PairCamera mainMap={mainMap} rightRef={rightRef} a={a.town.bbox} b={b.town.bbox} vw={vp.w} vh={vp.h} fittingRef={fittingRef} />}
             </>
           )}
@@ -111,6 +112,17 @@ const padsOf = (vw: number) => {
 };
 const centerOf = (x: Bbox): [number, number] => [(x[0] + x[2]) / 2, (x[1] + x[3]) / 2];
 
+/**
+ * easeTo 完成時叫一次 done，回傳取消函式。先 stop 讓前一段動畫送完它的 moveend，再掛監聽，最後起飛：
+ * 「減少動態效果」時 easeTo 會當場完成並同步送出 moveend，監聽掛在後面就永遠等不到。
+ */
+export function easeWithDone(map: Pick<MapboxMap, "stop" | "once" | "off" | "easeTo">, options: Parameters<MapboxMap["easeTo"]>[0], done: () => void): () => void {
+  map.stop();
+  map.once("moveend", done);
+  map.easeTo(options);
+  return () => { map.off("moveend", done); };
+}
+
 /** 主地圖讓出面板與右圖的位置（結束時還原），之後使用者縮放才會以左邊那塊的中心為準 */
 function useMainPadding(map: MapboxMap) {
   useEffect(() => {
@@ -125,6 +137,20 @@ function SingleCamera({ map, bbox, vw, vh }: { map: MapboxMap; bbox: Bbox; vw: n
     const padding = { ...padsOf(vw).left, right: 76 };
     map.easeTo({ center: centerOf(bbox), zoom: cameraZoom(fitZoom(bbox, vw, vh, padding)), padding, bearing: 0, pitch: 0, duration: 900 });
   }, [map, bbox, vw, vh]);
+  return null;
+}
+
+/** 先選了右邊：只移右圖，期間不帶動還沒選鄉鎮的主地圖 */
+function RightCamera({ rightRef, bbox, vw, vh, fittingRef }: { rightRef: RefObject<MapboxMap | null>; bbox: Bbox; vw: number; vh: number; fittingRef: RefObject<boolean> }) {
+  useEffect(() => {
+    const right = rightRef.current;
+    if (!right) return;
+    const { right: padding, rightW } = padsOf(vw);
+    right.resize();
+    fittingRef.current = true;
+    const off = easeWithDone(right, { center: centerOf(bbox), zoom: cameraZoom(fitZoom(bbox, rightW, vh, padding)), padding, bearing: 0, pitch: 0, duration: 900 }, () => { fittingRef.current = false; });
+    return () => { off(); fittingRef.current = false; };
+  }, [rightRef, bbox, vw, vh, fittingRef]);
   return null;
 }
 
@@ -146,12 +172,9 @@ function PairCamera({ mainMap, rightRef, a, b, vw, vh, fittingRef }: { mainMap: 
       if (compareStore.getSnapshot().scaleLocked) alignScale(mainMap as unknown as ScaleSyncableMap, right as unknown as ScaleSyncableMap);
     };
     const view = { bearing: 0, pitch: 0, duration: 900 };
-    // easeTo 會先結束前一段動畫並送出它的 moveend：先起飛再掛 once，才不會提早算完成
-    mainMap.easeTo({ ...view, center: centerOf(a), zoom: za, padding: pads.left });
-    right.easeTo({ ...view, center: centerOf(b), zoom: zb, padding: pads.right });
-    mainMap.once("moveend", done);
-    right.once("moveend", done);
-    return () => { cancelled = true; fittingRef.current = false; mainMap.off("moveend", done); right.off("moveend", done); };
+    const offA = easeWithDone(mainMap, { ...view, center: centerOf(a), zoom: za, padding: pads.left }, done);
+    const offB = easeWithDone(right, { ...view, center: centerOf(b), zoom: zb, padding: pads.right }, done);
+    return () => { cancelled = true; fittingRef.current = false; offA(); offB(); };
   }, [mainMap, rightRef, a, b, vw, vh, locked, fittingRef]);
   return null;
 }

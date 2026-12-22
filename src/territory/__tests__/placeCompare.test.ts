@@ -1,8 +1,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { compareSections, diffScore, filterPlaces, placeOptions, topDiffs, type PlaceSide } from "../placeCompareModel";
-import { dividerX, pairZooms, panelWidth } from "../PlaceCompare";
+import { dividerX, easeWithDone, pairZooms, panelWidth } from "../PlaceCompare";
 import { MAX_TIE } from "../townProfileHighlights";
 import { buildRow, rowValueText, type ProfileCtx, type TownProfile, type TownProfilesFile } from "../townProfileModel";
 
@@ -55,6 +55,15 @@ describe("兩地並排：鏡頭", () => {
     const [za, zb] = pairZooms(big, small, 900, false);
     expect(zb).toBeGreaterThan(za + 0.5);
   });
+  it("減少動態效果時 easeTo 當場完成，也收得到完成通知；前一段動畫的結束不算", () => {
+    let listener: (() => void) | null = null;
+    const fire = () => { const l = listener; listener = null; l?.(); };
+    const map = { stop: vi.fn(fire), once: vi.fn((_: string, l: () => void) => { listener = l; }), off: vi.fn(), easeTo: vi.fn(fire) };
+    const done = vi.fn();
+    easeWithDone(map as never, { zoom: 1 }, done);
+    expect(done).toHaveBeenCalledTimes(1);
+    expect(map.stop.mock.invocationCallOrder[0]!).toBeLessThan(map.once.mock.invocationCallOrder[0]!);
+  });
   it("兩塊地圖一樣寬，窄視窗也留得出位置", () => {
     for (const vw of [1024, 1440, 1920]) {
       const dock = 64 + panelWidth(vw), mid = dividerX(vw);
@@ -91,6 +100,12 @@ describe.skipIf(!existsSync(REAL))("兩地並排：真實資料", () => {
       expect(topDiffs(ab, a, b, ctx).map((d) => d.row.id)).toEqual(topDiffs(ba, b, a, ctx).map((d) => d.row.id));
     });
   }, 30_000);
+
+  it("萬榮境內床數不明：鄰近床數那列帶少算的說明，並標明是哪個鄉鎮", () => {
+    const a = side("10015120"), b = side("10013040");
+    const row = compareSections(a, b, ctx).find((s) => s.id === "care")!.rows.find((r) => r.id === "bed_nb")!;
+    expect(row.notes.find((n) => n.includes("低估"))).toMatch(/^萬榮鄉：.*數字可能低估/);
+  });
 
   it("搜尋：台／臺同字、英文名、縣市名都找得到", () => {
     const options = placeOptions(ctx);
