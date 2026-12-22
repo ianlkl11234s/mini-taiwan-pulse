@@ -43,7 +43,7 @@ export function PublicGatheringPanel({ props }: { props: Record<string, unknown>
   const main = GATHERING_CATEGORIES.find((c) => c.value === props.main);
   const dot = main ? main.color[dark ? "dark" : "light"] : MAP_CATEGORICAL.neutral[dark ? "dark" : "light"];
   const county = typeof props.county === "string" ? placeName(props.county, i18n) : "";
-  const town = typeof props.town === "string" ? props.town : "";
+  const town = typeof props.town === "string" ? placeName(props.town, i18n) : "";
   return (
     <>
       <Title color={dot}>{(typeof props.place === "string" && props.place) || tr("popup.publicGathering.untitledPlace")}</Title>
