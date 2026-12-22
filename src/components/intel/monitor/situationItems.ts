@@ -316,8 +316,11 @@ const WATCH = [
   { key: "vesselZone", name: "船舶", unit: "艘", days: "有船接近的日子" },
   { key: "isrSatellitePasses", name: "衛星過境", unit: "次", days: "有資料的日子" },
 ] as const;
-function watchItem(source: (typeof WATCH)[number], value: WatchValue | null | undefined, now: number): PlainItem {
-  const { key, name, unit } = source;
+/** 公務船和共機同一份國防部通報，圖表也在共機那張卡 */
+const OFFICIAL_SHIPS = { id: "officialShips", key: "plaBoard", name: "中國公務船", unit: "艘", days: "有通報的日子" } as const;
+interface WatchSource { id?: string; key: (typeof WATCH)[number]["key"]; name: string; unit: string; days: string }
+function watchItem(source: WatchSource, value: WatchValue | null | undefined, now: number): PlainItem {
+  const { key, name, unit } = source, id = source.id ?? key;
   const seen = (value?.history ?? [])
     .filter((p): p is { day: string; value: number } => p.value !== null && p.day <= localDay(now))
     .sort((a, b) => a.day.localeCompare(b.day));
@@ -328,19 +331,19 @@ function watchItem(source: (typeof WATCH)[number], value: WatchValue | null | un
       ? seen.pop()!
       : null;
   const last = seen[seen.length - 1];
-  if (!last) return unknownItem(key, name, `${name}資料讀不到，無法判斷`, key);
+  if (!last) return unknownItem(id, name, `${name}資料讀不到，無法判斷`, key);
   const when = whichDay(last.day, now), count = `${when} ${fmt(last.value)} ${unit}`;
   if (Date.parse(localDay(now)) - Date.parse(last.day) > 4 * DAY)
-    return unknownItem(key, name, `最後一筆是 ${when}，太舊無法判斷`, key);
+    return unknownItem(id, name, `最後一筆是 ${when}，太舊無法判斷`, key);
   // 船舶多數日子是 0，混進來會讓任何一次接近都變「異常」，只跟有接近的日子比。
   // 只取最近 30 筆：衛星數量逐年增加，拿太久以前比會天天都「比平常多」。
   const past = seen.slice(0, -1).filter((p) => key !== "vesselZone" || p.value > 0).slice(-30);
-  if (past.length < 8) return unknownItem(key, name, `${count}，可比的日子不足`, key);
+  if (past.length < 8) return unknownItem(id, name, `${count}，可比的日子不足`, key);
   const values = past.map((p) => p.value), usual = median(values);
   const unusual = last.value > p90(values) && last.value > usual;
   const shown = seen.slice(-14);
   return {
-    id: key, name, state: unusual ? "unusual" : "normal", tag: unusual ? "比平常多" : "平常",
+    id, name, state: unusual ? "unusual" : "normal", tag: unusual ? "比平常多" : "平常",
     title: `${count}，平常約 ${fmt(usual)}`,
     brief: unusual ? `${name}比平常多` : undefined,
     short: `${name} ${fmt(last.value)} ${unit}（${when}）`,
@@ -358,7 +361,40 @@ function watchItem(source: (typeof WATCH)[number], value: WatchValue | null | un
     card: key,
   };
 }
-export const securityItems = (watch: WatchValues, now: number) => WATCH.map((s) => watchItem(s, watch[s.key], now));
+
+/** 今天落在公告時段內的海上射擊。過去的公告會下架，沒有歷史可比，所以只列不判斷。 */
+export function firingItem(features: readonly { properties: Record<string, unknown> | null }[] | null, now: number): PlainItem {
+  if (!features) return unknownItem("firing", "射擊公告", "海上射擊公告讀不到，無法判斷");
+  const today = localDay(now), codes = new Map<string, string>();
+  for (const { properties: p } of features) {
+    if (p?.notice_kind !== "射擊公告" || typeof p.windows !== "string") continue;
+    let windows: { from?: string; to?: string }[];
+    try { windows = JSON.parse(p.windows) as typeof windows; } catch { continue; }
+    if (windows.some((w) => w.from && w.to && localDay(Date.parse(w.from)) <= today && today <= localDay(Date.parse(w.to))))
+      codes.set(String(p.notice_code), String(p.title ?? "").replace(/^射擊公告[（(][^)）]*[)）][-\s–]*/, "").replace(/^[（(]更新[^)）]*[)）]/, ""));
+  }
+  return {
+    id: "firing", name: "射擊公告", state: "unknown", tag: NO_HISTORY,
+    title: codes.size ? `今天有 ${codes.size} 則海上射擊公告在時段內` : "今天沒有海上射擊公告",
+    rows: [
+      ...(codes.size ? [{ label: "內容", text: [...codes.values()].slice(0, 3).map((t) => cut(t, 36)).join("；") }] : []),
+      { label: "怎麼看", text: "公告是事先劃設的例行訓練或試射範圍，不代表當下正在射擊" },
+    ],
+  };
+}
+export interface SecurityExtra {
+  /** 公務船日序列；null＝沒讀到 */
+  ships?: { day: string; value: number | null }[] | null;
+  /** 只在看細節時讀（檔案較大）；undefined＝沒有要讀，不列這項 */
+  firing?: Parameters<typeof firingItem>[0];
+}
+export function securityItems(watch: WatchValues, now: number, extra: SecurityExtra = {}) {
+  const items = WATCH.map((s) => watchItem(s, watch[s.key], now));
+  const last = extra.ships?.[extra.ships.length - 1];
+  if (extra.ships !== undefined) items.splice(1, 0, watchItem(OFFICIAL_SHIPS, last ? { ...last, history: extra.ships! } : null, now));
+  if (extra.firing !== undefined) items.push(firingItem(extra.firing, now));
+  return items;
+}
 
 // ── 社會 ──────────────────────────────────────────────
 /** 後端以 5 分鐘判「延遲」，比抓取間隔還短會誤報；一小時沒成功才視為不可靠。 */

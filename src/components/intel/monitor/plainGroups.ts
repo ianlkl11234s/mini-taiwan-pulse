@@ -1,6 +1,6 @@
 import type { ActiveAlert } from "../../../data/alertsLoader";
 import type { PowerStatus } from "../../../data/energyLoader";
-import type { FoodPriceDay, FoodPriceSummary, PressureIndexNow, SignalsTimelinePoint, SourceHealthSummary, TraDelayDay, TrendingRow } from "../../../data/intelLoaders";
+import type { FoodPriceDay, FoodPriceSummary, PressureIndexNow, PublicHealthWeek, SignalsTimelinePoint, SourceHealthSummary, TraDelayDay, TrendingRow } from "../../../data/intelLoaders";
 import type { ErWaitTotal14dRow } from "../../../data/erHospitalLoader";
 import type { InternetHealthTimelineSummary } from "../../../data/internetHealthLoader";
 import type { EarthquakeEvent } from "../../../data/earthquakeLoader";
@@ -9,7 +9,7 @@ import type { RainGaugeLatestRow } from "../../../data/rainGaugeLoader";
 import type { RoadEvent } from "../../../data/roadEventsLoader";
 import type { AqiStation } from "../../../types";
 import type { IntelCardEvent } from "../IntelCard";
-import { erItem, foodItem, networkItem, powerItem, sortItems, waterItem } from "./livelihoodItems";
+import { diseaseItem, erItem, foodItem, networkItem, powerItem, sortItems, waterItem } from "./livelihoodItems";
 import type { FlightCounts } from "./publicMonitorFeeds";
 import { airItem, alertItem, flightItem, freewayItem, quakeItem, railItem, rainItem, reservoirItem, riverItem, roadItem, sourceItem, surgeItem } from "./situationItems";
 import type { Drought, River } from "./waterEvidence";
@@ -26,11 +26,12 @@ export interface LifeData {
   drought: Drought[] | null;
   power: PowerStatus | null | undefined;
   network: InternetHealthTimelineSummary | null;
+  disease: PublicHealthWeek | null;
 }
 export const lifeItems = (d: LifeData, now: number) =>
   sortItems([
     waterItem(d.outages, now), foodItem(d.food, d.foodDays, now), erItem(d.er, now),
-    reservoirItem(d.drought), powerItem(d.power, now), networkItem(d.network, now),
+    reservoirItem(d.drought), powerItem(d.power, now), networkItem(d.network, now), diseaseItem(d.disease, now),
   ]);
 
 export interface TrafficData {
