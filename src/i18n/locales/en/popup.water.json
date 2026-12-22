@@ -209,5 +209,10 @@
   "popup.water.stormShapeBox": "Box culvert",
   "popup.water.stormShapeDitch": "Open ditch",
   "popup.water.stormCells": "Cells",
-  "popup.water.stormCellsValue": "{n} cells (map draws the source width field, not multiplied by cells)"
+  "popup.water.stormCellsValue": "{n} cells (map draws the source width field, not multiplied by cells)",
+  "popup.water.taoyuanUnset": "Not set",
+  "popup.water.taoyuanYellow": "Yellow alert value",
+  "popup.water.taoyuanRed": "Red alert value",
+  "popup.water.taoyuanTrend": "Water level that day",
+  "popup.water.taoyuanTrendFailed": "Could not load that day's water level"
 }

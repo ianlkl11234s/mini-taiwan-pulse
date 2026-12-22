@@ -82,6 +82,7 @@ const CUSTOM_RENDERED_SOURCES: Record<string, string[]> = {
   riverLevel: ["river-level"],
   groundwater: ["groundwater"],
   iotWraRiver: ["iot-wra-river"],
+  taoyuanWaterLevel: ["taoyuan-water"],
 };
 
 type SourcesFor = (layerKey: string) => LayerSource[] | null;
