@@ -2,7 +2,8 @@ import type { GlobalSituationEntry } from "../data/globalEventsLoader";
 
 export interface GlobalEventsViewSnapshot {
   entries: readonly GlobalSituationEntry[];
-  status: "idle" | "loading" | "ready" | "partial" | "error";
+  status: "idle" | "loading" | "ready" | "partial" | "error" | "unavailable";
+  // unavailable = 該月沒有資料檔（404/403）：不是 0 件，圖例不得顯示件數。
   message: string | null;
   windowLabel: string;
   /** 地圖上因「AI 判為雜訊」預設隱藏的事件數（開關打開時為 0）。 */
