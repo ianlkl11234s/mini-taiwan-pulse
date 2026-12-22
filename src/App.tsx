@@ -781,6 +781,7 @@ export default function App() {
 
   // Refs for Three.js render loops
   const mapRef = useRef<MapboxMap | null>(null);
+  const getMonitorMap = useCallback(() => mapRef.current, []);
   const flightsRef = useRef<Flight[]>([]);
   const shipsRef = useRef(ships);
   const timeRef = useRef(timeStore.getTime());
@@ -2934,6 +2935,7 @@ export default function App() {
           mode={monitorMode}
           onModeChange={setMonitorMode}
           isDarkTheme={isDarkTheme}
+          getMap={getMonitorMap}
           onSelectLocation={(lon, lat, bounds) => {
             const map = mapRef.current;
             if (!map) return;

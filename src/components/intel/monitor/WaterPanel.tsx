@@ -36,9 +36,9 @@ function snapshot<T>(name: string, label: string, minutes: number) {
     return data as T[];
   }, minutes * 60000);
 }
-const readRiver = snapshot<River>("get_river_water_level_latest", "河川水位", 5);
+export const readRiver = snapshot<River>("get_river_water_level_latest", "河川水位", 5);
 const readStorage = snapshot<ReservoirStatus>("get_reservoir_status_latest", "水庫現況", 10);
-const readWarning = snapshot<Drought>("get_drought_alert_latest", "水利署水情燈號", 60);
+export const readWarning = snapshot<Drought>("get_drought_alert_latest", "水利署水情燈號", 60);
 const readIndex = cachedOnce(
   () =>
     withLoading(

@@ -12,6 +12,10 @@ export interface PlainPlace {
   label: string;
   county: string;
   town: string;
+  lon?: number;
+  lat?: number;
+  /** 同一項有不同事由時（警報），各地點自己的標記 */
+  mark?: string;
 }
 export interface PlainChart {
   kind: "bars" | "line";
@@ -21,7 +25,7 @@ export interface PlainChart {
   note: string;
 }
 export interface PlainItem {
-  id: "water" | "food" | "er" | "power" | "network";
+  id: string;
   name: string;
   state: PlainState;
   /** 狀態標籤，例：有影響、比平常貴 */
@@ -29,28 +33,32 @@ export interface PlainItem {
   title: string;
   /** 放進整頁標題的短句 */
   brief?: string;
+  /** 國家安全三項並列時的短寫 */
+  short?: string;
+  /** 地圖標記上的事由 */
+  mark?: string;
   places?: PlainPlace[];
   rows: { label: string; text: string }[];
   chart?: PlainChart;
   card?: MonitorWidgetId;
 }
-const HOUR = 3600000,
+export const HOUR = 3600000,
   DAY = 24 * HOUR;
 /** 少於四個可比日不判斷（與 observation.reference 同一規則） */
-const MIN_DAYS = 4;
-const fmt = (n: number) => n.toLocaleString("zh-TW", { maximumFractionDigits: 0 });
-const shifted = (t: number) => new Date(t + 8 * HOUR);
-const isWeekend = (t: number) => [0, 6].includes(shifted(t).getUTCDay());
+export const MIN_DAYS = 4;
+export const fmt = (n: number) => n.toLocaleString("zh-TW", { maximumFractionDigits: 0 });
+export const shifted = (t: number) => new Date(t + 8 * HOUR);
+export const isWeekend = (t: number) => [0, 6].includes(shifted(t).getUTCDay());
 const dayLabel = (t: number) => {
   const d = shifted(t);
   return d.getUTCMonth() + 1 + "/" + d.getUTCDate() + "（" + "日一二三四五六"[d.getUTCDay()] + "）";
 };
-const median = (values: number[]) => {
+export const median = (values: number[]) => {
   const s = [...values].sort((a, b) => a - b),
     m = Math.floor(s.length / 2);
   return s.length % 2 ? s[m]! : (s[m - 1]! + s[m]!) / 2;
 };
-const unknown = (
+export const unknownItem = (
   id: PlainItem["id"],
   name: string,
   title: string,
@@ -72,7 +80,7 @@ const uniqueSplit = (s: string | undefined) =>
 
 /** null＝來源沒讀到；[]＝來源有回應、目前沒有案件。兩者不可混用。 */
 export function waterItem(rows: Fields[] | null, now: number): PlainItem {
-  if (!rows) return unknown("water", "水", "台水停水公告讀不到，無法判斷");
+  if (!rows) return unknownItem("water", "水", "台水停水公告讀不到，無法判斷");
   const cases = [
     ...new Map(
       rows
@@ -116,6 +124,7 @@ export function waterItem(rows: Fields[] | null, now: number): PlainItem {
       (counties.size ? counties.size + " 個縣市有地方停水" : cases.length + " 件停水進行中") +
       (homes ? "，約 " + (homes >= 10000 ? (homes / 10000).toFixed(1) + " 萬戶" : fmt(homes) + " 戶") : ""),
     brief: "停水有影響",
+    mark: "停水",
     places: top.map((c) => ({
       label: short(c) + (c.homes === null ? "" : " " + fmt(c.homes) + " 戶"),
       county: c.counties[0] ?? "",
@@ -156,14 +165,14 @@ export function waterItem(rows: Fields[] | null, now: number): PlainItem {
 
 export function erItem(history: ErWaitTotal14dRow[] | null, now: number): PlainItem {
   const card = "erCongestion" as const;
-  if (!history) return unknown("er", "看病", "急診資料讀不到，無法判斷", card);
+  if (!history) return unknownItem("er", "看病", "急診資料讀不到，無法判斷", card);
   // 第一桶可能不完整；當前小時還沒結束，取前一個完整小時。
   const slot = Math.floor(now / HOUR) * HOUR - HOUR;
   const rows = history
     .slice(1)
     .filter((r) => Number.isFinite(r.total_wait) && r.total_wait >= 0 && r.hosp_cnt > 0);
   const current = rows.find((r) => r.bucket_ts * 1000 === slot);
-  if (!current) return unknown("er", "看病", "急診最近一小時沒有資料，無法判斷", card);
+  if (!current) return unknownItem("er", "看病", "急診最近一小時沒有資料，無法判斷", card);
   const kind = isWeekend(slot) ? "週末" : "平日";
   const past = [
     ...new Map(
@@ -180,7 +189,7 @@ export function erItem(history: ErWaitTotal14dRow[] | null, now: number): PlainI
   ].sort((a, b) => a.bucket_ts - b.bucket_ts);
   const people = `急診等床 ${fmt(current.total_wait)} 人`;
   if (past.length < MIN_DAYS)
-    return unknown("er", "看病", `${people}，可比的${kind}只有 ${past.length} 天，還不能比`, card);
+    return unknownItem("er", "看病", `${people}，可比的${kind}只有 ${past.length} 天，還不能比`, card);
   const values = past.map((r) => r.total_wait);
   const usual = median(values),
     high = Math.max(...values),
@@ -218,7 +227,7 @@ export function erItem(history: ErWaitTotal14dRow[] | null, now: number): PlainI
 
 export function foodItem(summary: FoodPriceSummary[] | null, daily: FoodPriceDay[] | null, now: number): PlainItem {
   const card = "foodPriceBoard" as const;
-  if (!summary) return unknown("food", "食物價格", "食物價格讀不到，無法判斷", card);
+  if (!summary) return unknownItem("food", "食物價格", "食物價格讀不到，無法判斷", card);
   const today = localDay(now);
   const age = (d: string) => (Date.parse(today) - Date.parse(d)) / DAY;
   const usable = summary.filter(
@@ -231,7 +240,7 @@ export function foodItem(summary: FoodPriceSummary[] | null, daily: FoodPriceDay
   );
   const stale = summary.filter((r) => !usable.includes(r)).map((r) => FOOD_LABELS[r.indicator]);
   const skipped = stale.length ? [{ label: "沒列入", text: stale.join("、") + "：報價太舊或資料不齊" }] : [];
-  if (!usable.length) return { ...unknown("food", "食物價格", "最近三天沒有可用報價，無法判斷", card), rows: skipped };
+  if (!usable.length) return { ...unknownItem("food", "食物價格", "最近三天沒有可用報價，無法判斷", card), rows: skipped };
   const odd = usable
     .filter((r) => r.latestLight === "amber" || r.latestLight === "red")
     .sort((a, b) => Math.abs(b.latestDev!) - Math.abs(a.latestDev!));
@@ -298,7 +307,7 @@ export function powerItem(status: PowerStatus | null | undefined, now: number): 
   const card = "powerCard" as const;
   const at = Date.parse(status?.observed_at ?? "");
   if (!status || !(at <= now) || now - at > HOUR / 2 || !status.reserve_indicator)
-    return unknown("power", "用電", "台電沒有近半小時的資料，無法判斷", card);
+    return unknownItem("power", "用電", "台電沒有近半小時的資料，無法判斷", card);
   const warn = status.reserve_indicator === "G" ? null : (POWER[status.reserve_indicator] ?? "供電異常");
   const rate =
     status.reserve_rate_pct == null ? "" : `，今天尖峰預估還有 ${Math.round(status.reserve_rate_pct)}% 餘裕`;
@@ -316,7 +325,7 @@ export function powerItem(status: PowerStatus | null | undefined, now: number): 
 
 export function networkItem(summary: InternetHealthTimelineSummary | null, now: number): PlainItem {
   const card = "internetHealth" as const;
-  const none = (t: string) => unknown("network", "網路", t, card);
+  const none = (t: string) => unknownItem("network", "網路", t, card);
   if (!summary || summary.empty || summary.source !== "ripe_atlas" || summary.metric !== "ping_success_ratio")
     return none("沒有可用的連線量測，無法判斷");
   const ready = summary.ipv4.points.filter(

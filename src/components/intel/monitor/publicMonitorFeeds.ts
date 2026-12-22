@@ -131,38 +131,43 @@ export function airportRows(text: string) {
     ];
   });
 }
-const airport = cachedOnce(
+export const airport = cachedOnce(
   async () => ({ at: Date.now(), rows: airportRows(await read("taoyuan")) }),
   120000,
 );
-export function flightSummary(feed: Awaited<ReturnType<typeof airport>>, now: number): EvidenceRow {
+export interface FlightCounts {
+  total: number;
+  valid: number;
+  delayed: number;
+  cancelled: number;
+}
+/** null＝當日班表未就緒或擷取已過期 */
+export function flightCounts(feed: Awaited<ReturnType<typeof airport>>, now: number): FlightCounts | null {
+  if (
+    now - feed.at > 5 * 60000 ||
+    !feed.rows.some((r) => Number.isFinite(r.scheduled) && localDay(r.scheduled) === localDay(now))
+  )
+    return null;
   const rows = feed.rows.filter(
     (r) => r.scheduled >= now && r.scheduled < now + 3 * 3600000 && !/已到|已飛|出發|抵達機坪/.test(r.status),
   );
   const unique = [...new Map(rows.map((r) => [[r.dep, r.number, r.scheduled].join("|"), r])).values()];
   const valid = unique.filter((r) => Number.isFinite(r.expected) && !/取消|未定|停飛/.test(r.status));
-  const delayed = valid.filter((r) => r.expected - r.scheduled >= 15 * 60000);
-  const cancel = unique.filter((r) => /取消|停飛/.test(r.status));
+  return {
+    total: unique.length,
+    valid: valid.length,
+    delayed: valid.filter((r) => r.expected - r.scheduled >= 15 * 60000).length,
+    cancelled: unique.filter((r) => /取消|停飛/.test(r.status)).length,
+  };
+}
+export function flightSummary(feed: Awaited<ReturnType<typeof airport>>, now: number): EvidenceRow {
+  const c = flightCounts(feed, now);
+  if (!c) return { label: "桃機預計異動", value: "—", detail: "當日班表未就緒或擷取已過期" };
   const at = new Date(feed.at + 28800000).toISOString().slice(11, 16);
-  if (
-    now - feed.at > 5 * 60000 ||
-    !feed.rows.some((r) => Number.isFinite(r.scheduled) && localDay(r.scheduled) === localDay(now))
-  )
-    return { label: "桃機預計異動", value: "—", detail: "當日班表未就緒或擷取已過期" };
   return {
     label: "桃機預計異動",
-    value: valid.length ? delayed.length + " 筆" : "—",
-    detail:
-      at +
-      " 讀取 · 未來 3 小時表訂起降 " +
-      unique.length +
-      " 筆，" +
-      valid.length +
-      " 筆可比，預計晚至少 15 分鐘 " +
-      delayed.length +
-      " 筆、取消 " +
-      cancel.length +
-      " 筆。按航班號計，含共掛，非實際延誤率。",
+    value: c.valid ? c.delayed + " 筆" : "—",
+    detail: `${at} 讀取 · 未來 3 小時表訂起降 ${c.total} 筆，${c.valid} 筆可比，預計晚至少 15 分鐘 ${c.delayed} 筆、取消 ${c.cancelled} 筆。按航班號計，含共掛，非實際延誤率。`,
   };
 }
 export function useFlightEvidence(open: boolean, now: number): EvidenceRow[] {

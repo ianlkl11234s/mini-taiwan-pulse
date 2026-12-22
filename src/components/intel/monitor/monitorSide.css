@@ -290,49 +290,6 @@
   outline-offset: -1px;
 }
 
-.ms-strip {
-  display: grid;
-  grid-template-columns: 1fr 1.12fr 1fr;
-  margin-top: 8px;
-  padding: 10px 0;
-  background: var(--mon-card-bg);
-  border: 1px solid var(--mon-card-border);
-  border-radius: var(--radius-lg);
-}
-.ms-strip button {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 3px;
-  text-align: left;
-  padding: 0 clamp(8px, 2.5cqi, 20px);
-  border: 0;
-  border-radius: 0;
-  color: var(--mon-text-muted);
-}
-.ms-strip button + button {
-  border-left: 1px solid var(--mon-card-border);
-}
-.ms-strip b {
-  color: var(--mon-text-strong);
-  font: 700 var(--mon-f-kpi) / 1.35 var(--font-data);
-  white-space: nowrap;
-}
-.ms-strip small {
-  font: 500 var(--mon-f-cap) / 1.45 var(--font-cjk);
-  color: var(--mon-text-muted);
-}
-.ms-strip .ms-critical {
-  color: var(--mon-err);
-}
-.ms-strip :is(.ms-late, .ms-state) {
-  color: var(--mon-warn);
-}
-.ms-strip .ms-state {
-  white-space: normal;
-  text-wrap: pretty;
-}
 .mtp-mon--v2 .mtp-mcard__time,
 .mtp-mon--v2 .mtp-mcard__en {
   color: var(--mon-text-muted);
@@ -412,15 +369,6 @@
     max-width: none;
     padding: 2px 3px;
   }
-  .ms-strip {
-    padding-block: 8px;
-  }
-  .ms-strip button {
-    padding-inline: 6px;
-  }
-  .ms-strip b {
-    font-size: var(--mon-f-title);
-  }
   .ms-detail {
     padding-inline: 10px;
   }
@@ -436,9 +384,6 @@
     white-space: normal !important;
     line-height: 1.4;
     min-width: 0;
-  }
-  .ms-strip b {
-    font-family: var(--font-cjk);
   }
 }
 @media (max-width: 767px) {
@@ -1270,4 +1215,42 @@
 .mp-usual {
   stroke: var(--mon-warn);
   stroke-dasharray: 4 4;
+}
+.mp-go {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--mon-text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+.mp-go:hover {
+  color: var(--ma-accent);
+}
+.mp-item > .ms-brief {
+  margin: 8px 0 0;
+}
+.mp-marker {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--status-warn);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--status-warn) 35%, transparent);
+  pointer-events: none;
+}
+.mp-marker span {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 6px;
+  border-radius: var(--radius-md);
+  background: var(--surface-solid);
+  color: var(--text-strong);
+  font: 700 var(--font-md) / 1.4 var(--font-cjk);
+  white-space: nowrap;
 }

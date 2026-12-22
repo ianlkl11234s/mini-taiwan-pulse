@@ -10,6 +10,7 @@ export type River = Omit<RiverLevelDayRow, "bucket_at">;
 export type Drought = {
   region_name: string;
   alert_label: string | null;
+  alert_level?: string | null;
   published_date: string | null;
   fetched_at: string;
 };
