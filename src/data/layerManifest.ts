@@ -9234,7 +9234,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "aqiMicroSensors",
     popup: "microSensor",
     params: { count: 2, kinds: ["select", "slider"] },
-    description: "微型感測器即時 PM2.5 / 溫度 / 濕度：LASS 民間 AirBox（2026-09 起上游停更）＋臺中市政府約 1,160 點",
+    description: "臺中市微型感測器即時 PM2.5 / 溫度 / 濕度，約 1,160 點",
     topics: ["環境", "空品", "公民科學"],
   },
 

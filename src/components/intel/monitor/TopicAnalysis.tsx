@@ -159,7 +159,7 @@ export function TopicAnalysis({
           <details>
             <summary>比較方法與資料限制</summary>
             {analysis.note}
-            {topic === "交通" && import.meta.env.DEV && (
+            {topic === "交通" && (
               <p>
                 <a target="_blank" rel="noreferrer" href="https://data.gov.tw/dataset/177644">
                   桃園國際機場即時航班第二版 ↗

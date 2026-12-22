@@ -127,6 +127,30 @@ export async function fromOrigin(req, env, url, tag = 'origin') {
   return withHeaders(r, { 'X-Pulse-Src': tag }, { drop: ORIGIN_AUTH_NAMES });
 }
 
+// Monitor 的公開來源（MON-FEEDS）：瀏覽器受 CORS 限制不能直連，由 Worker 代取固定網址並在邊緣快取。
+// 不收任何參數；上游失敗、轉址、非預期格式一律 502，前端才分得出「讀不到」和「沒有資料」。
+const MONITOR_FEEDS = {
+  taoyuan: { url: 'https://odp.taoyuan-airport.com/dataset/2025102001?format=csv', ttl: 120, type: 'text/csv', ok: (s) => s.slice(0, 2000).includes('表訂日期') },
+  wateroff: { url: 'https://web.water.gov.tw/wateroffapi/openData/export/json', ttl: 120, type: 'application/json', ok: (s) => s.trimStart().startsWith('[') },
+  'river-levels': { url: 'https://opendata.wra.gov.tw/api/v2/39ad439a-f7aa-4fd4-b1a7-e4622852cc69?format=JSON&sort=_importdate+asc', ttl: 86400, type: 'application/json', ok: (s) => s.trimStart().startsWith('[') },
+};
+export async function monitorFeed(req, name) {
+  const head = { ...SEC, 'Cache-Control': 'no-store' };
+  const feed = Object.hasOwn(MONITOR_FEEDS, name) ? MONITOR_FEEDS[name] : null;
+  if (!feed) return notFound(head);
+  if (req.method !== 'GET') return new Response('Method Not Allowed', { status: 405, headers: { ...head, Allow: 'GET' } });
+  try {
+    const r = await fetch(feed.url, { redirect: 'manual', signal: AbortSignal.timeout(14000), headers: { 'User-Agent': 'mini-taiwan-pulse-worker/1.0' }, cf: { cacheEverything: true, cacheTtlByStatus: { '200': feed.ttl, '201-599': 0 } } });
+    if (r.status !== 200) throw new Error(`upstream ${r.status}`);
+    const body = await r.text();
+    if (!feed.ok(body)) throw new Error('unexpected body');
+    return new Response(body, { headers: { ...head, 'Content-Type': `${feed.type}; charset=utf-8`, 'X-Pulse-Src': 'monitor-feed' } });
+  } catch (e) {
+    console.warn('monitor feed failed', name, String(e));
+    return new Response('Source unavailable', { status: 502, headers: { ...head, 'Content-Type': 'text/plain' } });
+  }
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -138,6 +162,8 @@ export default {
 
     // 內部工具頁（設計系統、3D 元件展示、教育可達性試算）只給本機開發用，正式站一律 404；（原 nginx.conf 也是同規則）
     if (path === '/tools' || INTERNAL_PAGES.some((p) => path.startsWith(p))) return notFound();
+
+    if (path.startsWith('/api/monitor/')) return monitorFeed(req, path.slice('/api/monitor/'.length));
 
     // /api/*：research-gateway 與私有 sidecar 只能轉回正式站
     if (path.startsWith('/api/')) return fromOrigin(req, env, url);

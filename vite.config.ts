@@ -1288,9 +1288,9 @@ export default defineConfig({
       apply: "serve",
       configureServer(server) {
         const feeds = new Map([
-          ["/__monitor/taoyuan", "https://odp.taoyuan-airport.com/dataset/2025102001?format=csv"],
-          ["/__monitor/wateroff", "https://web.water.gov.tw/wateroffapi/openData/export/json"],
-          ["/__monitor/river-levels", "https://opendata.wra.gov.tw/api/v2/39ad439a-f7aa-4fd4-b1a7-e4622852cc69?format=JSON&sort=_importdate+asc"],
+          ["/api/monitor/taoyuan", "https://odp.taoyuan-airport.com/dataset/2025102001?format=csv"],
+          ["/api/monitor/wateroff", "https://web.water.gov.tw/wateroffapi/openData/export/json"],
+          ["/api/monitor/river-levels", "https://opendata.wra.gov.tw/api/v2/39ad439a-f7aa-4fd4-b1a7-e4622852cc69?format=JSON&sort=_importdate+asc"],
         ]);
         server.middlewares.use(async (req, res, next) => {
           const url = feeds.get(req.url ?? "");

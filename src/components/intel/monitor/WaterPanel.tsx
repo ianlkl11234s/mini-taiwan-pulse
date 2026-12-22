@@ -160,23 +160,21 @@ function Flow({
           <small>近 30 分鐘無有效站</small>
         )}
       </div>
-      {import.meta.env.DEV && (
-        <div className="mw-row">
-          <b>水利署警戒值對照</b>
-          <b>{thresholds.length} 站配對</b>
-          <small>
-            {nearest ? (
-              <>
-                <Site point={nearest.r} name={nearest.r.station_name!} locate={locate} /> · 水位{" "}
-                {nearest.r.water_level_m} m，{nearest.threshold.level}參考值 {nearest.threshold.height} m（差{" "}
-                {change(nearest.delta, "cm")}）。同流域站名比對，未核定站號，不作警報。
-              </>
-            ) : (
-              "沒有可唯一核對的流域與站名，無法判定。"
-            )}
-          </small>
-        </div>
-      )}
+      <div className="mw-row">
+        <b>水利署警戒值對照</b>
+        <b>{thresholds.length} 站配對</b>
+        <small>
+          {nearest ? (
+            <>
+              <Site point={nearest.r} name={nearest.r.station_name!} locate={locate} /> · 水位{" "}
+              {nearest.r.water_level_m} m，{nearest.threshold.level}參考值 {nearest.threshold.height} m（差{" "}
+              {change(nearest.delta, "cm")}）。同流域站名比對，未核定站號，不作警報。
+            </>
+          ) : (
+            "沒有可唯一核對的流域與站名，無法判定。"
+          )}
+        </small>
+      </div>
       <div className="mw-row">
         <b>路面水深</b>
         <b>{s ? Number(s.cm.toFixed(2)) + " cm" : "—"}</b>
@@ -227,14 +225,14 @@ export function WaterPanel({
   locate?: Locate;
 }) {
   const wateroff = useMonitorResource({
-    open: import.meta.env.DEV,
+    open: true,
     queryKey: "monitor:wateroff",
     intervalMs: 120000,
     emptyData: empty as Record<string, string>[],
     load: getOutages,
   });
   const limits = useMonitorResource({
-    open: import.meta.env.DEV,
+    open: true,
     queryKey: "monitor:river-limits",
     intervalMs: DAY,
     emptyData: empty as Record<string, string>[],
@@ -370,37 +368,35 @@ export function WaterPanel({
           </div>
         </div>
         <div className="mw-notice">
-          {import.meta.env.DEV && (
-            <div className="mw-off">
-              <b>台水即時停水</b>
-              {" · "}
-              {wateroff.status === "ready"
-                ? cases.length + " 件 · " + stamp(wateroff.lastSuccessAt) + " 讀取"
-                : wateroff.status === "unknown"
-                  ? "讀取中"
-                  : "未能取得"}
-              {cases.slice(0, allCases ? cases.length : 3).map((c) => (
-                <div key={c.id}>
-                  {c.area} · {c.count} · {c.kind}
-                  {c.repair ? " · 漏水搶修" : ""}
-                  <br />
-                  <small>
-                    {c.start} 至 {c.end}（預計）
-                  </small>
-                  {c.scope && <div>{c.scope}</div>}
-                </div>
-              ))}
-              {cases.length > 3 && (
-                <button onClick={() => showCases(!allCases)}>
-                  {allCases ? "收合案件" : "查看全部 " + cases.length + " 件"}
-                </button>
-              )}
-              <a href="https://web.water.gov.tw/wateroff/" target="_blank" rel="noreferrer">
-                台水公告查詢 ↗
-              </a>
-              <small>僅計有起訖時間的進行中案件。</small>
-            </div>
-          )}
+          <div className="mw-off">
+            <b>台水即時停水</b>
+            {" · "}
+            {wateroff.status === "ready"
+              ? cases.length + " 件 · " + stamp(wateroff.lastSuccessAt) + " 讀取"
+              : wateroff.status === "unknown"
+                ? "讀取中"
+                : "未能取得"}
+            {cases.slice(0, allCases ? cases.length : 3).map((c) => (
+              <div key={c.id}>
+                {c.area} · {c.count} · {c.kind}
+                {c.repair ? " · 漏水搶修" : ""}
+                <br />
+                <small>
+                  {c.start} 至 {c.end}（預計）
+                </small>
+                {c.scope && <div>{c.scope}</div>}
+              </div>
+            ))}
+            {cases.length > 3 && (
+              <button onClick={() => showCases(!allCases)}>
+                {allCases ? "收合案件" : "查看全部 " + cases.length + " 件"}
+              </button>
+            )}
+            <a href="https://web.water.gov.tw/wateroff/" target="_blank" rel="noreferrer">
+              台水公告查詢 ↗
+            </a>
+            <small>僅計有起訖時間的進行中案件。</small>
+          </div>
           <b>供水公告</b>　{valid.length ? supply.length + " 區有提醒或措施" : "缺近期水情燈號"}
           <br />
           {valid.map((n) => (
@@ -416,7 +412,7 @@ export function WaterPanel({
           )}
           <div>
             {outages ? "另查災防警報有 " + outages.length + " 則停限水相關通報。" : "有效警報未就緒。"}
-            {import.meta.env.DEV && "與台水可能重複，不加總。"}
+            {"與台水可能重複，不加總。"}
           </div>
           {outages?.map((a) => (
             <div key={a.id}>
@@ -466,20 +462,18 @@ export function WaterPanel({
       )}
       <details>
         <summary>流域與觀測方法</summary>
-        {import.meta.env.DEV && (
-          <p>
-            政府資料開放授權條款第 1 版 ·{" "}
-            <a href="https://data.gov.tw/dataset/6050" target="_blank" rel="noreferrer">
-              台水停水資訊
-            </a>
-            、
-            <a href="https://data.gov.tw/dataset/36692" target="_blank" rel="noreferrer">
-              水利署警戒水位值
-            </a>
-            。警戒值僅供交叉核對，資料缺欄不補零。
-            {limits.status === "ready" ? "已讀 " + limits.data.length + " 筆參考值。" : "未取得警戒值。"}
-          </p>
-        )}
+        <p>
+          政府資料開放授權條款第 1 版 ·{" "}
+          <a href="https://data.gov.tw/dataset/6050" target="_blank" rel="noreferrer">
+            台水停水資訊
+          </a>
+          、
+          <a href="https://data.gov.tw/dataset/36692" target="_blank" rel="noreferrer">
+            水利署警戒水位值
+          </a>
+          。警戒值僅供交叉核對，資料缺欄不補零。
+          {limits.status === "ready" ? "已讀 " + limits.data.length + " 筆參考值。" : "未取得警戒值。"}
+        </p>
         水利署流域界內按位置配對。優先列出相鄰雨量、水深、封路，再依來源數與最大水位升幅排序。
         {data && (
           <>

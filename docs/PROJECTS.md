@@ -1,7 +1,7 @@
 # 專案追蹤總表
 
 > **現況入口（單一入口）**：開場用 `npm run resume -- <ID 或主題>` 定位，需要細節再查 BACKLOG 對應主題群。一列一專案，只放指標，不重抄細節。
-> 最後盤點：2026-12-22 全面盤點，收尾計畫見「現在最該注意」。前次：2026-12-20 v2.70.0 發版（#1598）。更早的紀錄在 [archive](archive/2026-12-22/projects-closed.md)。
+> 最後盤點：2026-12-22 全面盤點，收尾計畫見「現在最該注意」。最近發版：2026-12-22 v2.71.0。更早的紀錄在 [archive](archive/2026-12-22/projects-closed.md)。
 > 自動檢查：`npm run check:entry-docs`（規則與標記寫法見 [memory README](../.claude/memory/README.md)「入口文件自動檢查」）；期限過了要寫〔結果 YYYY-MM-DD：…〕或刪列（過期只警告、不讓 CI 紅；開場 hook 會提醒）。
 
 與其他文件的分工（mini-taiwan-pulse 是整個 Pulse 生態系的總 PM）：
@@ -23,14 +23,14 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 
 | # | 做什麼 | 做完的樣子 | BACKLOG |
 |---|---|---|---|
-| 1 | 備份只在本機的 AI 修改 | MCP #145、gis-platform #297 草稿 PR 已開；其餘本機分支也有遠端 | WIP-SAVE-1 |
-| 2 | 合併網站錯誤修正 12 支，加上 #1607（供水公告照顯示並標日期） | CI 綠並合進 develop | PR-SWEEP-1 |
-| 3 | 接上 Monitor 三個來源（停水、河川警戒、桃機異動） | 正式版讀得到，斷線與空值分開 | MON-FEEDS |
-| 4 | LASS 下架，評估改接民生公共物聯網 | 地圖不再出現 9-01 的舊讀值 | COL-MICRO-1 |
-| 5 | 開站下載量超過基準 10% 就讓 CI 紅燈 | 用故意變胖的版本驗過會擋 | PERF-GATE-1 |
+| 1 | 備份只在本機的 AI 修改 | 〔結果 2026-12-22：MCP #145、gis-platform #297 草稿 PR 已開；三條本機分支已存 bundle〕MCP #145、gis-platform #297 草稿 PR 已開；其餘本機分支也有遠端 | WIP-SAVE-1 |
+| 2 | 合併網站錯誤修正 12 支，加上 #1607（供水公告照顯示並標日期） | 〔結果 2026-12-22：#1609、#1608 合併，14 支全部結案〕CI 綠並合進 develop | PR-SWEEP-1 |
+| 3 | 接上 Monitor 三個來源（停水、河川警戒、桃機異動） | 〔結果 2026-12-22：#1610；本機讀回停水 53 件、淡水河 22 站、桃機 190 班，正式站待發版後複驗〕正式版讀得到，斷線與空值分開 | MON-FEEDS |
+| 4 | LASS 下架，評估改接民生公共物聯網 | 〔結果 2026-12-22：#1610 下架；民生物聯網過去 1 小時有 9,020 個感測器回報，新收集器待站主決定〕地圖不再出現 9-01 的舊讀值 | COL-MICRO-1 |
+| 5 | 開站下載量超過基準 10% 就讓 CI 紅燈 | 〔結果 2026-12-22：#1610；模擬多 12% 時以錯誤結束〕用故意變胖的版本驗過會擋 | — |
 | 6 | 自動更新加重試與通知，重跑一輪 | 有結果清單，斷網會重試並通知 | AUTOUPD-1 |
-| 7 | 收集器修正合併；部署與 migration 另外徵得同意 | 部署後隔天巡檢不再列同一問題 | PR-SWEEP-1、SBE-5 |
-| 8 | 重組分析倉庫，切正式前先給站主看結果 | AI 查得到科技執法、學校、東南亞五國與各國補洞 | WH-NEXT、WH-S2-DEV |
+| 7 | 收集器修正合併；部署與 migration 另外徵得同意 | 〔結果 2026-12-22：六支合成 #304，CI 綠，合併與部署待站主同意〕部署後隔天巡檢不再列同一問題 | PR-SWEEP-1、SBE-5 |
+| 8 | 重組分析倉庫，切正式前先給站主看結果 | 〔結果 2026-12-22：候選版 1,924 表已過 27 題與發布關卡，待站主看過再切〕AI 查得到科技執法、學校、東南亞五國與各國補洞 | WH-NEXT、WH-S2-DEV |
 | 9 | Monitor 驗收與正式站目視第一批 | 逐項有截圖與結論 | MON-QA、VIS-PACK-1 |
 | 10 | 以上修正與 Monitor 新分區同一版發布 | 正式站版號更新，修正項複驗 | REL-NEXT |
 | 11 | 用沒看過的口語題考 AI | 兩種工具各自答題並核對 | AI-1220、COUNTRY-MCP-1 |
@@ -213,7 +213,7 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 |---|---|---|---|---|---|---|
 | 新聞地點證據 shadow 面板（POC） | ⏸️ 保留 | 待討論 | draft：mini #427、gp #128（migration 須重編號）、collectors #117；mini #425 已於 10-17 合併 | 站主 2026-12-01 改決定：mini PR 已關、想法移候選池（gp／collectors draft 仍開） | 候選池 `../.gis-agent-system/roadmap/candidates/_pool/backlog-ideas-20261130.md` | 2026-10-03 |
 | 國際媒體台灣情資 feed（GDELT，POC） | ⏸️ 保留 | 待討論 | draft：mini #426、gp #127、collectors #116 | 同上 | 候選池（同上） | 2026-10-03 |
-| Monitor 可拖曳版面 | ⏸️ 保留 | 待討論 | 本機分支 feat/monitor-grid-layout、feat/monitor-widgets-batch1 已於 10-18 依使用者「2甲」刪除，bundle 備份在 `GIS/_worktree-backups/2026-10-18/` | 要重啟時從 bundle 還原 | BACKLOG 已關閉 G015（實驗留在 bundle）<!-- entry-docs-ignore closed-id: 刻意註明已關閉、實驗留在備份 --> | 2026-10-18 |
+| Monitor 可拖曳版面 | ⏸️ 保留 | 待討論 | 本機分支 feat/monitor-grid-layout、feat/monitor-widgets-batch1 已於 10-18 依使用者「2甲」刪除，bundle 備份在 `GIS/_worktree-backups/2026-10-18/` | 要重啟時從 bundle 還原 | G015（已關閉，原文在 2026-12-22 封存檔）<!-- entry-docs-ignore unknown-id: 已關閉列移到封存檔 --> | 2026-10-18 |
 | gis-platform portal（Next.js 個人管理介面） | ⏸️ 停用 | 待討論 | 9 月後未更新；main 上 build／lint 失敗、CI 不建置、原部署在 Zeabur；Dependabot 漏洞已清到剩 1 個 low（gp #239） | 使用者 11-10 決定標記停用、不要移除；不修建置、不封存 | `../gis-platform/` portal 目錄 | 2026-11-10 |
 | 情報牆（mini-taiwan-intel） | ⏸️ | 待討論 | 資安稽核 C1 完成（mig 477、站主登入才可寫） | W30 計畫 §3、§6 待拍板項；W2：「否決關聯」改標 rejected | `../.gis-agent-system/projects/2026-W30-intel-wall/` | 2026-10-17 |
 | Monitor 四域子指數／壓力指數重建 | ⏸️ | 待討論 | 規格 §5.35 I2 已有，無觸發 | 決定重啟後先寫公開權重與基期提案 | — | 2026-10-16 |

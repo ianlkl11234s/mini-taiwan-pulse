@@ -10,7 +10,7 @@ async function read(name: string) {
   const text = await withLoading(
     "monitor:public:" + name,
     "公開觀測資料",
-    fetch("/__monitor/" + name, { credentials: "omit", cache: "no-store" }).then((r) => {
+    fetch("/api/monitor/" + name, { credentials: "omit", cache: "no-store" }).then((r) => {
       if (!r.ok) throw new Error("公開來源讀取失敗");
       return r.text();
     }),
@@ -161,7 +161,7 @@ export function flightSummary(feed: Awaited<ReturnType<typeof airport>>, now: nu
 }
 export function useFlightEvidence(open: boolean, now: number): EvidenceRow[] {
   const query = useMonitorResource({
-    open: open && import.meta.env.DEV,
+    open,
     queryKey: "monitor:taoyuan",
     intervalMs: 120000,
     emptyData: null as Awaited<ReturnType<typeof airport>> | null,
@@ -169,7 +169,7 @@ export function useFlightEvidence(open: boolean, now: number): EvidenceRow[] {
   });
   return useMemo(
     () =>
-      !open || !import.meta.env.DEV
+      !open
         ? []
         : [
             query.status === "ready" && query.data

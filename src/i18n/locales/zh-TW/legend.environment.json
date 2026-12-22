@@ -72,7 +72,7 @@
   "legend.environment.humMoist": "70–80%（濕潤）",
   "legend.environment.humDamp": "80–90%（潮濕）",
   "legend.environment.humVeryDamp": "≥ 90%（極濕）",
-  "legend.environment.microFoot": "LASS AirBox / 臺中市微型感測 · 最近 1 小時內的最新讀值",
+  "legend.environment.microFoot": "臺中市微型感測 · 最近 1 小時內的最新讀值",
   "legend.environment.urbanHeatHeader": "{label}（{unit}）",
   "legend.environment.urbanLabel0": "熱島強度 ΔT",
   "legend.environment.urbanLabel1": "絕對地表溫度",

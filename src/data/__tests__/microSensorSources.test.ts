@@ -21,12 +21,11 @@ describe("microSensorSourceState", () => {
 });
 
 describe("normalizeMicroSensorSources", () => {
-  it("沒有收據的來源保留為 null（不當成 0 或現在）", () => {
+  it("下架的 LASS 濾掉；沒有收據的來源保留為 null（不當成 0 或現在）", () => {
     expect(normalizeMicroSensorSources([
       { source: "lass_airbox", latest_observed_at: "2026-09-01T16:08:24+00:00" },
       { source: "taichung", latest_observed_at: null },
     ])).toEqual([
-      { source: "lass_airbox", latestObservedMs: Date.parse("2026-09-01T16:08:24Z") },
       { source: "taichung", latestObservedMs: null },
     ]);
     expect(normalizeMicroSensorSources(null)).toEqual([]);
@@ -45,7 +44,7 @@ describe("fetchMicroSensorSources", () => {
 describe("microSensorSourceLabelKey", () => {
   it("已知來源有顯示名、未知來源回 null", () => {
     expect(microSensorSourceLabelKey("taichung")).toBe("popup.air.sourceTaichung");
-    expect(microSensorSourceLabelKey("lass_airbox")).toBe("popup.air.sourceLass");
+    expect(microSensorSourceLabelKey("lass_airbox")).toBeNull();
     expect(microSensorSourceLabelKey("moenv_iot")).toBeNull();
   });
 });
