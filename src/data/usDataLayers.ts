@@ -104,7 +104,7 @@ const PLANT_CATS: readonly PhCat[] = [
   cat("gas", ["gas"], "#f59e0b", "天然氣（1,986）", "Natural gas (1,986)", "天然ガス（1,986）"),
   cat("coal", ["coal"], "#a8a29e", "燃煤（195）", "Coal (195)", "石炭（195）"),
   cat("nuclear", ["nuclear"], "#c084fc", "核能（56）", "Nuclear (56)", "原子力（56）"),
-  cat("oil", ["oil"], "#d97706", "石油（861）", "Petroleum (861)", "石油（861）"),
+  cat("oil", ["oil"], "#f59e0b", "石油（861）", "Petroleum (861)", "石油（861）"),
   cat("hydro", ["hydro"], "#38bdf8", "水力（1,426）", "Hydro (1,426)", "水力（1,426）"),
   cat("wind", ["wind"], "#2dd4bf", "風力（1,356）", "Wind (1,356)", "風力（1,356）"),
   cat("solar", ["solar"], "#facc15", "太陽能（7,223）", "Solar (7,223)", "太陽光（7,223）"),
@@ -246,7 +246,7 @@ const OCEAN_KIND_MAP: Record<string, L3> = {
 };
 
 const loading = (zh: string, en: string, ja: string) => l3(zh, en, ja);
-export const US_DATA_SPECS: readonly UsLayerSpec[] = [
+const US_BASE_SPECS: readonly UsLayerSpec[] = [
   {
     key: "usPowerPlants", file: "us_power_plants.pmtiles", sourceId: "us-power-plants", srcMinzoom: 3, srcMaxzoom: 10, color: "#F2622E", count: 14_325,
     parts: [point("us-power-plants-circle", "plants", 3, propGetter("fuel"), { size: CAPACITY_BANDS })],
@@ -461,7 +461,7 @@ export const US_DATA_SPECS: readonly UsLayerSpec[] = [
     license: US_LICENSE_PD, fetchedAt: US_FETCHED_AT, loading: loading("美國國家公路系統載入中", "Loading U.S. National Highway System", "米国の国家道路網を読み込み中"),
   },
   {
-    key: "usStateWells", file: "us_state_wells.pmtiles", sourceId: "us-state-wells", srcMinzoom: 6, srcMaxzoom: 12, color: "#d97706", count: 2_216_726,
+    key: "usStateWells", file: "us_state_wells.pmtiles", sourceId: "us-state-wells", srcMinzoom: 6, srcMaxzoom: 12, color: "#f59e0b", count: 2_216_726,
     parts: [point("us-state-wells-circle", "wells", 6, propGetter("status_class"), { small: true })],
     cats: WELL_STATUS_CATS, otherColor: "#94a3b8", otherLabel: l3("其他、狀態不明", "Other / unknown status", "その他・状態不明"),
     defaultCats: ["active", "inactive", "permitted"],
@@ -645,6 +645,586 @@ export const US_DATA_SPECS: readonly UsLayerSpec[] = [
     license: "CDLA-Permissive-2.0", fetchedAt: US_FETCHED_AT, loading: loading("美國加油站載入中", "Loading U.S. gas stations", "米国のガソリンスタンドを読み込み中"),
   },
 ];
+// ═════════════════════════ 第 2 波（2026-12-22）：教育、照顧、醫療、安全、地名、土地、郡指標 ═════════════════════════
+
+export const US_WAVE2_FETCHED_AT = "2026-12-22";
+
+/** 資料值是中文類別名：popup 與其他語系用「資料值 → 三語」對照。 */
+const vmap = (rows: readonly (readonly [string, string, string, string?])[]): Record<string, L3> =>
+  Object.fromEntries(rows.map(([v, en, ja, zh]) => [v, l3(zh ?? v, en, ja)]));
+const YES_NO = vmap([["是", "Yes", "はい"], ["否", "No", "いいえ"]]);
+const HAS_NOT = vmap([["有", "Yes", "あり"], ["無", "No", "なし"]]);
+const CITY: PhField = { prop: "city", label: l3("城市", "City", "都市") };
+const MERGED: PhField = { prop: "n_records", label: l3("紀錄", "Records", "レコード"), kind: "merged" };
+const num = (prop: string, zh: string, en: string, ja: string, unit?: L3, digits?: number): PhField =>
+  ({ prop, label: l3(zh, en, ja), kind: "num", showMissing: true, ...(unit ? { unit } : {}), ...(digits ? { digits } : {}) });
+const txt = (prop: string, zh: string, en: string, ja: string, map?: Record<string, L3>): PhField =>
+  ({ prop, label: l3(zh, en, ja), showMissing: true, ...(map ? { map } : {}) });
+const PEOPLE = l3("人", "people", "人");
+/** 密集點層：全國視角縮小、變淡、去描邊，z9 起回到一般大小。 */
+const DENSE: Partial<PhPart> = { small: true, lowZoomPoint: { zoom: [5, 9], radius: 0.45, opacity: 0.8, stroke: 0 } };
+const MEDIUM_DENSE: Partial<PhPart> = { small: true, lowZoomPoint: { zoom: [4, 8], radius: 0.65, opacity: 0.9, stroke: 0.2 } };
+const MERGE_NOTE = l3("同一地點、同名的多筆來源紀錄併成一點", "Multiple source records with the same name at the same place are merged into one point", "同じ場所・同じ名称の複数レコードは 1 点に統合");
+
+const SCHOOL_MAP = vmap([
+  ["公立幼兒", "Public early childhood", "公立（幼児）"], ["公立國小", "Public elementary", "公立小学校"], ["公立國中", "Public middle", "公立中学校"], ["公立高中", "Public high", "公立高校"],
+  ["公立中學", "Public secondary", "公立中等学校"], ["公立其他／跨學段", "Public other / combined grades", "公立その他・一貫"], ["公立（學段未回報）", "Public (level not reported)", "公立（学校段階未報告）"],
+  ["公立成人教育", "Public adult education", "公立成人教育"], ["私立中小學", "Private K–12", "私立小中高"], ["大專（四年制）", "College (4-year)", "大学（4 年制）"],
+  ["大專（二年制）", "College (2-year)", "短期大学（2 年制）"], ["大專（二年以下）", "College (under 2 years)", "専門課程（2 年未満）"],
+]);
+const CONTROL_MAP = vmap([["公立", "Public", "公立"], ["私立非營利", "Private non-profit", "私立非営利"], ["私立營利", "Private for-profit", "私立営利"], ["未標示", "Not stated", "未記載"]]);
+const LOCALE_MAP = vmap([["都市", "City", "都市部"], ["郊區", "Suburb", "郊外"], ["城鎮", "Town", "町"], ["鄉村", "Rural", "農村部"]]);
+
+const DISTRICT_CATS: readonly PhCat[] = [
+  cat("unified", ["統一學區"], "#38bdf8", "統一學區（10,856）", "Unified (10,856)", "統合学区（10,856）"),
+  cat("elementary", ["小學學區"], "#facc15", "小學學區（1,971，預設不開）", "Elementary (1,971, off by default)", "初等学区（1,971、既定で非表示）"),
+  cat("secondary", ["中學學區"], "#f472b6", "中學學區（478，預設不開）", "Secondary (478, off by default)", "中等学区（478、既定で非表示）"),
+];
+
+const CHILDCARE_CATS: readonly PhCat[] = [
+  cat("center", ["托育中心"], "#fbbf24", "托育中心（87,266）", "Child care center (87,266)", "保育所（87,266）"),
+  cat("school", ["校內附設"], "#38bdf8", "校內附設（20,184）", "School-based (20,184)", "学校併設（20,184）"),
+  cat("religious", ["宗教機構附設"], "#c084fc", "宗教機構附設（7,456）", "Run by a religious organisation (7,456)", "宗教団体併設（7,456）"),
+  cat("headstart", ["Head Start"], "#4ade80", "啟蒙方案 Head Start（7,252）", "Head Start (7,252)", "ヘッドスタート（7,252）"),
+];
+const CARE_CATS: readonly PhCat[] = [
+  cat("assisted", ["協助生活／安養"], "#2dd4bf", "協助生活／安養（21,345）", "Assisted living (21,345)", "生活支援付き住宅（21,345）"),
+  cat("nursing_cms", ["護理之家（CMS 認證）"], "#a78bfa", "護理之家，聯邦醫療保險認證（14,671）", "Nursing home, Medicare-certified (14,671)", "ナーシングホーム（連邦認証、14,671）"),
+  cat("nursing_other", ["護理之家（僅 HIFLD 存檔）"], "#f472b6", "護理之家，僅見於 2025-08 存檔（6,465）", "Nursing home, archive 2025-08 only (6,465)", "ナーシングホーム（2025-08 アーカイブのみ、6,465）"),
+  cat("unspecified", ["照護機構（類型未標）"], "#94a3b8", "照護機構，類型未標（119）", "Care facility, type not stated (119)", "介護施設（種別未記載、119）"),
+];
+const HOSPITAL_CATS: readonly PhCat[] = [
+  cat("general", ["一般急性醫院"], "#fb7185", "一般急性醫院（4,036）", "General acute care (4,036)", "一般急性期病院（4,036）", { radius: 4.5 }),
+  cat("critical", ["偏鄉重點醫院"], "#fbbf24", "偏鄉重點醫院（1,251）", "Critical access (1,251)", "へき地重点病院（1,251）"),
+  cat("psychiatric", ["精神科醫院"], "#a78bfa", "精神科醫院（881）", "Psychiatric (881)", "精神科病院（881）"),
+  cat("rehab_long", ["復健醫院", "長期照護醫院", "慢性病醫院"], "#2dd4bf", "復健、長期照護、慢性病醫院（811）", "Rehabilitation, long-term, chronic (811)", "リハビリ・長期療養・慢性期（811）"),
+  cat("special", ["專科醫院", "兒童醫院", "婦女醫院"], "#38bdf8", "專科、兒童、婦女醫院（382）", "Specialty, children's, women's (382)", "専門・小児・女性病院（382）"),
+  cat("military", ["軍方／退伍軍人醫院"], "#4ade80", "軍方、退伍軍人醫院（292）", "Military / veterans (292)", "軍・退役軍人病院（292）"),
+  cat("unclassified", ["未分類（僅 USGS）", "未分類"], "#94a3b8", "未分類（700）", "Unclassified (700)", "未分類（700）"),
+];
+const HOSPITAL_MAP = vmap([
+  ["一般急性醫院", "General acute care", "一般急性期病院"], ["偏鄉重點醫院", "Critical access", "へき地重点病院"], ["精神科醫院", "Psychiatric", "精神科病院"],
+  ["復健醫院", "Rehabilitation", "リハビリ病院"], ["長期照護醫院", "Long-term care", "長期療養病院"], ["慢性病醫院", "Chronic disease", "慢性期病院"],
+  ["專科醫院", "Specialty", "専門病院"], ["兒童醫院", "Children's", "小児病院"], ["婦女醫院", "Women's", "女性病院"], ["軍方／退伍軍人醫院", "Military / veterans", "軍・退役軍人病院"],
+  ["未分類（僅 USGS）", "Unclassified", "未分類", "未分類"], ["未分類", "Unclassified", "未分類"],
+]);
+const HEALTH_CENTER_CATS: readonly PhCat[] = [
+  cat("permanent", ["常設據點"], "#4ade80", "常設據點（13,680）", "Permanent site (13,680)", "常設拠点（13,680）"),
+  cat("seasonal", ["季節性據點"], "#fbbf24", "季節性據點（2,542）", "Seasonal site (2,542)", "季節拠点（2,542）"),
+  cat("mobile", ["行動據點"], "#c084fc", "行動據點（1,363，座標為登記位置）", "Mobile site (1,363, registered location)", "移動拠点（1,363、登録上の位置）"),
+];
+const HIV_CATS: readonly PhCat[] = [
+  cat("community_org", ["社區組織"], "#2dd4bf", "社區組織（652）", "Community organisation (652)", "地域団体（652）"),
+  cat("health_dept", ["衛生局"], "#38bdf8", "衛生局（299）", "Health department (299)", "保健局（299）"),
+  cat("hospital", ["醫院／大學門診"], "#a78bfa", "醫院、大學門診（318）", "Hospital / university clinic (318)", "病院・大学の外来（318）"),
+  cat("health_center", ["社區健康中心"], "#4ade80", "社區健康中心（251）", "Community health center (251)", "コミュニティ保健センター（251）"),
+  cat("behavioral", ["物質使用治療中心", "社區心理衛生中心"], "#fbbf24", "物質使用治療、心理衛生中心（74）", "Substance use / mental health center (74)", "物質使用治療・精神保健センター（74）"),
+  cat("other_provider", ["其他機構", "私人診所", "退伍軍人醫療機構"], "#94a3b8", "其他機構、診所（543）", "Other organisations and clinics (543)", "その他の機関・診療所（543）"),
+];
+const HIV_MAP = vmap([
+  ["社區組織", "Community organisation", "地域団体"], ["衛生局", "Health department", "保健局"], ["醫院／大學門診", "Hospital / university clinic", "病院・大学の外来"],
+  ["社區健康中心", "Community health center", "コミュニティ保健センター"], ["物質使用治療中心", "Substance use treatment center", "物質使用治療センター"],
+  ["社區心理衛生中心", "Community mental health center", "地域精神保健センター"], ["其他機構", "Other organisation", "その他の機関"], ["私人診所", "Private practice", "個人診療所"],
+  ["退伍軍人醫療機構", "Veterans facility", "退役軍人医療機関"],
+]);
+const SHELTER_CATS: readonly PhCat[] = [
+  cat("before", ["災前撤離"], "#38bdf8", "災前撤離（28,800）", "Pre-disaster evacuation (28,800)", "災害前の避難（28,800）"),
+  cat("both", ["撤離與收容"], "#2dd4bf", "撤離與收容（28,414）", "Evacuation and sheltering (28,414)", "避難と収容（28,414）"),
+  cat("after", ["災後收容"], "#a78bfa", "災後收容（9,258）", "Post-disaster sheltering (9,258)", "災害後の収容（9,258）"),
+  cat("unstated", ["未標示"], "#94a3b8", "用途未標示（1,626）", "Use not stated (1,626)", "用途未記載（1,626）"),
+];
+const POLICE_CATS: readonly PhCat[] = [
+  cat("local", ["地方警察局"], "#60a5fa", "地方警察局（15,332）", "Local police (15,332)", "自治体警察（15,332）"),
+  cat("sheriff", ["郡警長辦公室"], "#fbbf24", "郡警長辦公室（3,835）", "County sheriff (3,835)", "郡保安官事務所（3,835）"),
+  cat("state", ["州警察機關"], "#f472b6", "州警察機關（1,895）", "State police (1,895)", "州警察（1,895）"),
+  cat("special", ["特區警察"], "#4ade80", "特區警察，例校園、機場（1,952）", "Special jurisdiction, e.g. campus, airport (1,952)", "特別管轄（大学・空港など、1,952）"),
+  cat("constable", ["治安官／法警"], "#c084fc", "治安官、法警（269）", "Constable / marshal (269)", "コンスタブル・執行官（269）"),
+  cat("unclassified", ["警察局（僅 USGS，未分類）"], "#94a3b8", "警察機關，未分類（2,620）", "Police, unclassified (2,620)", "警察（未分類、2,620）"),
+];
+const COURT_CATS: readonly PhCat[] = [
+  cat("prison", ["監獄／矯正機構"], "#fb923c", "監獄、矯正機構點位（1,852）", "Prison / correctional facility (1,852)", "刑務所・矯正施設（1,852）", { parts: ["us-prisons-circle"] }),
+  cat("courthouse", ["法院"], "#38bdf8", "法院（3,654）", "Courthouse (3,654)", "裁判所（3,654）", { parts: ["us-courthouses-circle"] }),
+  cat("area_county", ["郡級"], "#c084fc", "監所範圍：郡級（3,534，放大後看得到面）", "Facility grounds: county (3,534, visible when zoomed in)", "施設敷地：郡（3,534、拡大時に表示）", { parts: ["us-prison-areas-fill", "us-prison-areas-line"] }),
+  cat("area_state", ["州級"], "#f472b6", "監所範圍：州級（1,752）", "Facility grounds: state (1,752)", "施設敷地：州（1,752）", { parts: ["us-prison-areas-fill", "us-prison-areas-line"] }),
+  cat("area_federal", ["聯邦"], "#4ade80", "監所範圍：聯邦（253）", "Facility grounds: federal (253)", "施設敷地：連邦（253）", { parts: ["us-prison-areas-fill", "us-prison-areas-line"] }),
+  cat("area_other", ["地方", "跨轄區", "未標示"], "#94a3b8", "監所範圍：地方、跨轄區、未標示（394）", "Facility grounds: local, multi-jurisdiction, not stated (394)", "施設敷地：地方・広域・未記載（394）", { parts: ["us-prison-areas-fill", "us-prison-areas-line"] }),
+];
+const BORDER_CATS: readonly PhCat[] = [
+  cat("canada", ["美加邊境"], "#38bdf8", "美加邊境（82）", "U.S.–Canada border (82)", "米加国境（82）"),
+  cat("mexico", ["美墨邊境"], "#fbbf24", "美墨邊境（28）", "U.S.–Mexico border (28)", "米墨国境（28）"),
+];
+const CAR_BANDS: PhSizeBands = {
+  prop: "cars", title: l3("近 12 個月入境小客車（輛）", "Passenger vehicles entering, last 12 months", "直近 12 か月の入国乗用車（台）"),
+  bands: [{ min: 0, radius: 3.5, label: l3("<5 萬", "<50k", "5 万未満") }, { min: 50_000, radius: 5.5, label: l3("5–50 萬", "50k–500k", "5～50 万") }, { min: 500_000, radius: 8, label: l3("50–200 萬", "500k–2M", "50～200 万") }, { min: 2_000_000, radius: 11, label: l3("≥200 萬", "≥2M", "200 万以上") }],
+};
+const PLACE_CATS: readonly PhCat[] = [
+  cat("settlement", ["聚落"], "#d97706", "聚落（182,180）", "Populated places (182,180)", "集落（182,180）", { radius: 2.8 }),
+  cat("admin", ["行政與特定區"], "#f472b6", "行政與特定區（80,453，預設不開）", "Civil and special areas (80,453, off by default)", "行政・特定区域（80,453、既定で非表示）"),
+  cat("water", ["水系"], "#38bdf8", "水系（465,059，預設不開）", "Water features (465,059, off by default)", "水系（465,059、既定で非表示）"),
+  cat("terrain", ["地形"], "#a3e635", "地形（227,723，預設不開）", "Landforms (227,723, off by default)", "地形（227,723、既定で非表示）"),
+  cat("other_place", ["其他"], "#94a3b8", "其他（3,832，預設不開）", "Other (3,832, off by default)", "その他（3,832、既定で非表示）"),
+];
+const PLACE_MAP = vmap([["聚落", "Populated place", "集落"], ["行政與特定區", "Civil or special area", "行政・特定区域"], ["水系", "Water feature", "水系"], ["地形", "Landform", "地形"], ["其他", "Other", "その他"]]);
+const URBAN_CATS: readonly PhCat[] = [
+  cat("u_small", ["<5 萬"], "#fde68a", "人口 5 萬以下（2,113）", "Under 50,000 (2,113)", "人口 5 万未満（2,113）"),
+  cat("u_mid", ["5–20 萬"], "#fbbf24", "5–20 萬（304）", "50,000–200,000 (304)", "5–20 万（304）"),
+  cat("u_large", ["20–100 萬"], "#f97316", "20–100 萬（150）", "200,000–1 million (150)", "20–100 万（150）"),
+  cat("u_metro", ["≥100 萬"], "#dc2626", "100 萬以上（44）", "1 million or more (44)", "100 万以上（44）"),
+  cat("u_unstated", [""], "#94a3b8", "人口未提供（1）", "Population not provided (1)", "人口の記載なし（1）"),
+];
+const TOPO_CATS: readonly PhCat[] = [
+  cat("t24", ["1:24,000 前後", "大比例（1:1 萬–1:3 萬）"], "#38bdf8", "約 1:24,000 與更大比例（56,700，放大後顯示）", "About 1:24,000 and larger (56,700, when zoomed in)", "約 1:24,000 以上（56,700、拡大時に表示）"),
+  cat("t48", ["1:48,000"], "#4ade80", "1:48,000（839，放大後顯示）", "1:48,000 (839, when zoomed in)", "1:48,000（839、拡大時に表示）"),
+  cat("t62", ["1:62,500 前後"], "#a78bfa", "約 1:62,500（9,604，放大後顯示）", "About 1:62,500 (9,604, when zoomed in)", "約 1:62,500（9,604、拡大時に表示）"),
+  cat("t100", ["1:100,000 前後"], "#f472b6", "約 1:100,000（1,797）", "About 1:100,000 (1,797)", "約 1:100,000（1,797）"),
+  cat("t125", ["1:125,000"], "#fbbf24", "1:125,000（970）", "1:125,000 (970)", "1:125,000（970）"),
+  cat("t250", ["1:250,000", "其他"], "#fb7185", "1:250,000 與其他小比例（831）", "1:250,000 and other small scales (831)", "1:250,000 とその他の小縮尺（831）"),
+];
+const TOPO_SMALL: unknown[] = [">=", ["to-number", ["get", "scale"], 0], 89_000];
+const TOPO_LARGE: unknown[] = ["<", ["to-number", ["get", "scale"], 0], 89_000];
+const TRIBAL_CATS: readonly PhCat[] = [
+  cat("reservation", ["保留地與信託地"], "#f97316", "保留地與信託地（332）", "Reservations and trust land (332)", "居留地・信託地（332）"),
+  cat("alaska", ["阿拉斯加原住民村落統計區"], "#38bdf8", "阿拉斯加原住民村落統計區（221）", "Alaska Native village statistical areas (221)", "アラスカ先住民村の統計区域（221）"),
+  cat("hawaii", ["夏威夷原住民住宅地"], "#4ade80", "夏威夷原住民住宅地（74）", "Hawaiian home lands (74)", "ハワイ先住民の居住地（74）"),
+  cat("state_tribal", ["州認定部落統計區"], "#a78bfa", "州認定部落統計區（35）", "State-designated tribal statistical areas (35)", "州認定部族の統計区域（35）"),
+  cat("oklahoma", ["奧克拉荷馬部落統計區"], "#facc15", "奧克拉荷馬部落統計區（29）", "Oklahoma tribal statistical areas (29)", "オクラホマ部族統計区域（29）"),
+  cat("designated", ["部落指定統計區"], "#f472b6", "部落指定統計區（13）", "Tribal designated statistical areas (13)", "部族指定統計区域（13）"),
+];
+const TRIBAL_MAP = Object.fromEntries(TRIBAL_CATS.map((c) => [c.values[0]!, l3(c.values[0]!, c.label.en.replace(/ \(.*\)$/, ""), c.label.ja.replace(/（.*）$/, ""))]));
+
+const prisonArea = (id: string, geom: "fill" | "line"): PhPart => ({ id, sourceLayer: "prison_areas", geom, minzoom: 6, cat: propGetter("level"), ...(geom === "fill" ? { fillOpacity: 0.45 } : {}) });
+const HIFLD_SRC = "HIFLD (SeerAI archive on Source Cooperative)";
+
+export const US_WAVE2_SPECS: readonly UsLayerSpec[] = [
+  {
+    key: "usSchools", file: "us_schools.pmtiles", sourceId: "us-schools", srcMinzoom: 3, srcMaxzoom: 12, color: "#facc15", count: 128_248, fetchedAt: US_WAVE2_FETCHED_AT,
+    parts: [point("us-schools-circle", "schools", 3, propGetter("school_type"), DENSE)],
+    cats: [
+      cat("pub_elem", ["公立國小", "公立幼兒"], "#facc15", "公立國小與幼兒（53,875）", "Public elementary and early childhood (53,875)", "公立小学校・幼児（53,875）"),
+      cat("pub_mid", ["公立國中"], "#4ade80", "公立國中（16,144）", "Public middle (16,144)", "公立中学校（16,144）"),
+      cat("pub_high", ["公立高中"], "#38bdf8", "公立高中（23,598）", "Public high (23,598)", "公立高校（23,598）"),
+      cat("pub_other", ["公立中學", "公立其他／跨學段", "公立（學段未回報）", "公立成人教育"], "#94a3b8", "公立其他、跨學段、未回報（6,694）", "Public other, combined or not reported (6,694)", "公立その他・一貫・未報告（6,694）"),
+      cat("private_k12", ["私立中小學"], "#f472b6", "私立中小學（22,148）", "Private K–12 (22,148)", "私立小中高（22,148）"),
+      cat("college", ["大專（四年制）", "大專（二年制）", "大專（二年以下）"], "#c084fc", "大專院校（5,789）", "Colleges and universities (5,789)", "大学・短大・専門（5,789）"),
+    ],
+    title: { props: ["name"], fallback: l3("學校", "School", "学校") },
+    fields: [
+      txt("school_type", "類別", "Type", "種別", SCHOOL_MAP), CITY,
+      txt("grades", "年級範圍", "Grades", "学年"), num("enrollment", "學生數", "Enrollment", "児童生徒数", PEOPLE),
+      txt("charter", "特許學校", "Charter school", "チャータースクール", YES_NO), { prop: "control", label: l3("大專設立別", "College control", "大学の設置者"), map: CONTROL_MAP },
+      { prop: "locale", label: l3("所在環境", "Setting", "立地"), map: LOCALE_MAP }, MERGED, ...COUNTY_FIELDS,
+    ],
+    legendNotes: [
+      l3("公立學校為 2024-25 學年、私立 2023-24、大專 2024；學生數只有公立學校有，沒回報顯示「無資料」", "Public schools 2024-25, private 2023-24, colleges 2024; enrollment is published for public schools only and shown as \"No data\" otherwise", "公立は 2024-25 年度、私立は 2023-24、大学は 2024。児童生徒数は公立のみで、未報告は「データなし」"),
+      MERGE_NOTE, US_SCOPE_NOTE,
+    ],
+    popupNotes: [], sourceOrg: "U.S. National Center for Education Statistics (EDGE, Common Core of Data, Private School Survey, IPEDS)", sourceUrl: "https://nces.ed.gov/programs/edge/",
+    license: US_LICENSE_PD, loading: loading("美國學校載入中", "Loading U.S. schools", "米国の学校を読み込み中"),
+  },
+  {
+    key: "usCampuses", file: "us_campuses.pmtiles", sourceId: "us-campuses", srcMinzoom: 3, srcMaxzoom: 13, color: "#c084fc", count: 5_796, fetchedAt: US_WAVE2_FETCHED_AT,
+    parts: [
+      { id: "us-campuses-fill", sourceLayer: "campuses", geom: "fill", minzoom: 3, cat: propGetter("control"), fillOpacity: 0.55, lowZoomHalo: { maxzoom: 10, width: [3, 3], blur: [1.5, 1], opacity: 0.9 } },
+      { id: "us-campuses-line", sourceLayer: "campuses", geom: "line", minzoom: 10, cat: propGetter("control") },
+    ],
+    cats: [
+      cat("public", ["公立"], "#38bdf8", "公立（3,198）", "Public (3,198)", "公立（3,198）"),
+      cat("nonprofit", ["私立非營利"], "#c084fc", "私立非營利（1,620）", "Private non-profit (1,620)", "私立非営利（1,620）"),
+      cat("forprofit", ["私立營利"], "#fbbf24", "私立營利（976）", "Private for-profit (976)", "私立営利（976）"),
+      cat("unstated", ["未標示"], "#94a3b8", "未標示（2）", "Not stated (2)", "未記載（2）"),
+    ],
+    title: { props: ["name"], fallback: l3("大專校地", "College campus", "大学キャンパス") },
+    fields: [CITY, txt("control", "設立別", "Control", "設置者", CONTROL_MAP), num("enrollment", "註冊人數", "Enrollment", "在籍者数", PEOPLE), ...COUNTY_FIELDS],
+    legendNotes: [l3("只有大專校地，不含中小學校地；小面積在全國視角只畫位置光點，放大看得到範圍", "College campuses only (no K–12 grounds); at national zoom small areas appear as a soft marker, zoom in for the outline", "大学キャンパスのみ（小中高は含まない）。全国表示では位置の光点、拡大で範囲を表示"), US_HIFLD_NOTE, US_SCOPE_NOTE],
+    popupNotes: [], sourceOrg: HIFLD_SRC, sourceUrl: "https://source.coop/seerai/hifld", license: "CC BY 4.0", loading: loading("美國大專校地載入中", "Loading U.S. college campuses", "米国の大学キャンパスを読み込み中"),
+  },
+  {
+    key: "usSchoolDistricts", file: "us_school_districts.pmtiles", sourceId: "us-school-districts", srcMinzoom: 3, srcMaxzoom: 11, color: "#38bdf8", count: 13_305, fetchedAt: US_WAVE2_FETCHED_AT, opacity: 0.85,
+    defaultCats: ["unified"],
+    parts: [
+      { id: "us-school-districts-fill", sourceLayer: "districts", geom: "fill", minzoom: 3, cat: propGetter("district_type"), fillOpacity: 0.12 },
+      { id: "us-school-districts-line", sourceLayer: "districts", geom: "line", minzoom: 3, cat: propGetter("district_type"),
+        lineWidth: { "統一學區": [0.9, 1.4], "小學學區": [0.9, 1.4], "中學學區": [1.2, 1.8] }, lowZoomLine: { zoom: 4, width: 0.3, opacity: 0.55 } },
+    ],
+    cats: DISTRICT_CATS,
+    title: { props: ["name"], fallback: l3("學區", "School district", "学区") },
+    fields: [
+      txt("district_type", "類型", "Type", "種別", vmap([["統一學區", "Unified", "統合学区"], ["小學學區", "Elementary", "初等学区"], ["中學學區", "Secondary", "中等学区"]])),
+      txt("grades", "年級範圍", "Grades", "学年"), { prop: "geoid", label: l3("學區代碼", "District code", "学区コード"), kind: "code" },
+    ],
+    legendNotes: [
+      l3("小學與中學學區只存在於分開設學區的州，其他州由統一學區涵蓋，不是缺資料；三類會上下重疊", "Elementary and secondary districts exist only in states that split them; elsewhere unified districts cover the area (not missing data). The three types overlap", "初等・中等学区は分けて設置する州のみ。他の州は統合学区がカバー（欠損ではない）。3 種は重なる"),
+      l3("2025 年人口普查局簡化版界線（1:50 萬）", "2025 Census Bureau generalized boundaries (1:500,000)", "2025 年国勢調査局の簡略化境界（1:500,000）"), US_SCOPE_NOTE,
+    ],
+    popupNotes: [], sourceOrg: "U.S. Census Bureau, Cartographic Boundary Files 2025 (school districts)", sourceUrl: "https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html",
+    license: US_LICENSE_PD, loading: loading("美國學區載入中", "Loading U.S. school districts", "米国の学区を読み込み中"),
+  },
+  {
+    key: "usChildcare", file: "us_childcare.pmtiles", sourceId: "us-childcare", srcMinzoom: 3, srcMaxzoom: 12, color: "#fbbf24", count: 122_158, fetchedAt: US_WAVE2_FETCHED_AT,
+    parts: [point("us-childcare-circle", "childcare", 3, propGetter("care_type"), DENSE)],
+    cats: CHILDCARE_CATS,
+    title: { props: ["name"], fallback: l3("托育中心", "Child care center", "保育施設") },
+    fields: [
+      txt("care_type", "類型", "Type", "種別", vmap([["托育中心", "Child care center", "保育所"], ["校內附設", "School-based", "学校併設"], ["宗教機構附設", "Run by a religious organisation", "宗教団体併設"], ["Head Start", "Head Start", "ヘッドスタート", "啟蒙方案 Head Start"]])),
+      CITY, num("capacity", "核定容量", "Licensed capacity", "認可定員", PEOPLE), { prop: "source_year", label: l3("州資料年份", "State data year", "州データの年"), kind: "year", showMissing: true }, MERGED, ...COUNTY_FIELDS,
+    ],
+    legendNotes: [
+      l3("只列機構，不含家庭式托育；各州資料年份 2010–2022 不一", "Facilities only; home-based care is not included. State data years range from 2010 to 2022", "施設のみで家庭的保育は含まない。州ごとのデータ年は 2010–2022"),
+      US_HIFLD_NOTE, MERGE_NOTE, US_SCOPE_NOTE,
+    ],
+    popupNotes: [], sourceOrg: HIFLD_SRC, sourceUrl: "https://source.coop/seerai/hifld", license: "CC BY 4.0", loading: loading("美國托育中心載入中", "Loading U.S. child care centers", "米国の保育施設を読み込み中"),
+  },
+  {
+    key: "usLongTermCare", file: "us_long_term_care.pmtiles", sourceId: "us-long-term-care", srcMinzoom: 3, srcMaxzoom: 12, color: "#2dd4bf", count: 42_600, fetchedAt: US_WAVE2_FETCHED_AT,
+    parts: [point("us-long-term-care-circle", "facilities", 3, propGetter("care_type"), MEDIUM_DENSE)],
+    cats: CARE_CATS,
+    title: { props: ["name"], fallback: l3("長照住宿機構", "Residential care facility", "入所型介護施設") },
+    fields: [
+      txt("care_type", "類型", "Type", "種別", vmap([["協助生活／安養", "Assisted living", "生活支援付き住宅"], ["護理之家（CMS 認證）", "Nursing home (Medicare-certified)", "ナーシングホーム（連邦認証）", "護理之家（聯邦認證）"], ["護理之家（僅 HIFLD 存檔）", "Nursing home (archive only)", "ナーシングホーム（アーカイブのみ）", "護理之家（僅見於存檔）"], ["照護機構（類型未標）", "Care facility (type not stated)", "介護施設（種別未記載）"]])),
+      CITY, num("beds", "床數", "Beds", "病床数"), num("overall_rating", "聯邦總評星等（1–5）", "Federal overall rating (1–5)", "連邦総合評価（1–5）"), MERGED, ...COUNTY_FIELDS,
+    ],
+    legendNotes: [
+      l3("聯邦認證護理之家為 2026-11 名單；星等只有認證機構才有", "Medicare-certified nursing homes are the 2026-11 list; ratings exist only for certified homes", "連邦認証施設は 2026-11 の名簿。星評価は認証施設のみ"),
+      l3("8 床以下的協助生活住所（多為私人住宅）不出點位", "Assisted-living homes with 8 beds or fewer (mostly private residences) are not mapped", "8 床以下の生活支援住宅（多くは個人宅）は表示しない"),
+      US_HIFLD_NOTE, MERGE_NOTE, US_SCOPE_NOTE,
+    ],
+    popupNotes: [], sourceOrg: "U.S. Centers for Medicare & Medicaid Services; HIFLD (SeerAI archive)", sourceUrl: "https://data.cms.gov/provider-data/topics/nursing-homes",
+    license: l3("聯邦資料公有領域；存檔部分 CC BY 4.0", "Federal data: public domain; archive records: CC BY 4.0", "連邦データはパブリックドメイン、アーカイブ分は CC BY 4.0"), loading: loading("美國長照住宿機構載入中", "Loading U.S. residential care facilities", "米国の介護施設を読み込み中"),
+  },
+  {
+    key: "usHospitals", file: "us_hospitals.pmtiles", sourceId: "us-hospitals", srcMinzoom: 3, srcMaxzoom: 12, color: "#fb7185", count: 8_353, fetchedAt: US_WAVE2_FETCHED_AT,
+    parts: [point("us-hospitals-circle", "hospitals", 3, propGetter("hospital_type"))],
+    cats: HOSPITAL_CATS,
+    title: { props: ["name"], fallback: l3("醫院", "Hospital", "病院") },
+    fields: [
+      txt("hospital_type", "類型", "Type", "種別", HOSPITAL_MAP), CITY, num("beds", "床數", "Beds", "病床数"),
+      txt("trauma", "創傷中心分級（原文）", "Trauma center level", "外傷センターレベル"), txt("emergency", "急診服務", "Emergency services", "救急対応", HAS_NOT),
+      num("cms_rating", "聯邦總評星等（1–5）", "Federal overall rating (1–5)", "連邦総合評価（1–5）"), MERGED, ...COUNTY_FIELDS,
+    ],
+    legendNotes: [
+      l3("2025-08 存檔與地質調查局名冊整合；急診與星等取自聯邦醫療保險名單，沒對上的顯示「無資料」", "Merged from the 2025-08 archive and the USGS directory; emergency services and ratings come from the Medicare list, unmatched ones show \"No data\"", "2025-08 アーカイブと USGS 名簿を統合。救急と評価は連邦名簿由来で、照合できない施設は「データなし」"),
+      l3("兩個來源的醫院定義不同，可能有少量重複或併錯", "The two sources define hospitals differently; a few duplicates or wrong merges may remain", "2 つの出典は定義が異なり、重複や誤統合が少数残る可能性がある"),
+      US_HIFLD_NOTE, US_SCOPE_NOTE,
+    ],
+    popupNotes: [], sourceOrg: "HIFLD (SeerAI archive); U.S. Geological Survey National Structures; CMS Hospital General Information", sourceUrl: "https://data.cms.gov/provider-data/dataset/xubh-q36u",
+    license: l3("聯邦資料公有領域；存檔部分 CC BY 4.0", "Federal data: public domain; archive records: CC BY 4.0", "連邦データはパブリックドメイン、アーカイブ分は CC BY 4.0"), loading: loading("美國醫院載入中", "Loading U.S. hospitals", "米国の病院を読み込み中"),
+  },
+  {
+    key: "usHealthCenters", file: "us_health_centers.pmtiles", sourceId: "us-health-centers", srcMinzoom: 3, srcMaxzoom: 12, color: "#4ade80", count: 17_585, fetchedAt: US_WAVE2_FETCHED_AT,
+    parts: [point("us-health-centers-circle", "sites", 3, propGetter("site_type"), MEDIUM_DENSE)],
+    cats: HEALTH_CENTER_CATS,
+    title: { props: ["name"], fallback: l3("社區健康中心據點", "Community health center site", "コミュニティ保健センター拠点") },
+    fields: [
+      txt("organization", "所屬健康中心", "Health center organisation", "運営組織"), CITY,
+      txt("site_type", "據點類型", "Site type", "拠点種別", vmap([["常設據點", "Permanent", "常設"], ["季節性據點", "Seasonal", "季節"], ["行動據點", "Mobile", "移動"]])),
+      txt("setting", "設置場所", "Setting", "設置場所", vmap([["獨立院所", "Free-standing", "独立施設"], ["校園附設", "School-based", "学校内"], ["醫院附設", "Hospital-based", "病院内"], ["其他／未知", "Other / unknown", "その他・不明"]])),
+      MERGED, ...COUNTY_FIELDS,
+    ],
+    legendNotes: [l3("聯邦資助的社區健康中心服務據點（含同等資格據點）", "Service sites of federally funded community health centers (and look-alikes)", "連邦助成を受けるコミュニティ保健センター（同等施設を含む）の拠点"), MERGE_NOTE, US_SCOPE_NOTE],
+    popupNotes: [], sourceOrg: "U.S. Health Resources and Services Administration (HRSA)", sourceUrl: "https://data.hrsa.gov/", license: US_LICENSE_PD, loading: loading("美國社區健康中心載入中", "Loading U.S. community health centers", "米国の保健センターを読み込み中"),
+  },
+  {
+    key: "usHivCare", file: "us_hiv_care.pmtiles", sourceId: "us-hiv-care", srcMinzoom: 3, srcMaxzoom: 12, color: "#2dd4bf", count: 2_137, fetchedAt: US_WAVE2_FETCHED_AT,
+    parts: [point("us-hiv-care-circle", "providers", 3, propGetter("provider_type"))],
+    cats: HIV_CATS,
+    title: { props: ["name"], fallback: l3("愛滋照護機構", "HIV care provider", "HIV 診療支援機関") },
+    fields: [
+      txt("provider_type", "機構類型", "Provider type", "機関種別", HIV_MAP), CITY,
+      txt("part_a", "都會區補助（Part A）", "Part A (metro areas)", "Part A（都市圏）", YES_NO), txt("part_b", "州補助（Part B）", "Part B (states)", "Part B（州）", YES_NO),
+      txt("part_c", "早期介入（Part C）", "Part C (early intervention)", "Part C（早期介入）", YES_NO), txt("part_d", "婦幼與青少年（Part D）", "Part D (women, infants, youth)", "Part D（母子・若者）", YES_NO),
+      { prop: "data_year", label: l3("通報年度", "Reporting year", "報告年度"), kind: "year", showMissing: true }, MERGED, ...COUNTY_FIELDS,
+    ],
+    legendNotes: [l3("接受聯邦愛滋照護補助（Ryan White）的機構名冊，2023 通報年度；只列組織，不含個人", "Organisations funded by the federal Ryan White HIV/AIDS Program, 2023 reporting year; organisations only, no individuals", "連邦の HIV 診療支援事業（Ryan White）の助成機関、2023 年報告分。組織のみで個人は含まない"), MERGE_NOTE, US_SCOPE_NOTE],
+    popupNotes: [], sourceOrg: "U.S. Health Resources and Services Administration, Ryan White HIV/AIDS Program", sourceUrl: "https://data.hrsa.gov/", license: US_LICENSE_PD, loading: loading("美國愛滋照護機構載入中", "Loading U.S. HIV care providers", "米国の HIV 診療支援機関を読み込み中"),
+  },
+  {
+    key: "usShelters", file: "us_shelters.pmtiles", sourceId: "us-shelters", srcMinzoom: 3, srcMaxzoom: 12, color: "#38bdf8", count: 68_098, fetchedAt: US_WAVE2_FETCHED_AT,
+    parts: [point("us-shelters-circle", "shelters", 3, propGetter("usage"), DENSE)],
+    cats: SHELTER_CATS,
+    title: { props: ["name"], fallback: l3("避難收容場所", "Shelter", "避難所") },
+    fields: [
+      txt("usage", "登錄用途", "Registered use", "登録用途", vmap([["災前撤離", "Pre-disaster evacuation", "災害前の避難"], ["撤離與收容", "Evacuation and sheltering", "避難と収容"], ["災後收容", "Post-disaster sheltering", "災害後の収容"], ["未標示", "Not stated", "未記載"]])),
+      CITY, num("evac_capacity", "撤離容量", "Evacuation capacity", "避難収容人数", PEOPLE), num("post_capacity", "收容容量", "Shelter capacity", "滞在収容人数", PEOPLE),
+      txt("wheelchair", "無障礙", "Wheelchair accessible", "車椅子対応", HAS_NOT), txt("generator", "備用發電機", "Backup generator", "非常用発電機", HAS_NOT), MERGED, ...COUNTY_FIELDS,
+    ],
+    legendNotes: [
+      l3("這是事先登錄的場所名冊，不代表目前開放；遇到災害請以當地政府公告為準", "A pre-registered directory of facilities; it does not mean a site is open now. In an emergency follow local official announcements", "事前登録の施設名簿であり、現在開設中を意味しない。災害時は自治体の公式発表に従うこと"),
+      l3("自願登錄名冊，各州涵蓋程度不一；容量 0 視為未填", "Voluntary registry with uneven state coverage; a capacity of 0 is treated as not filled in", "任意登録で州ごとの網羅性に差がある。収容人数 0 は未記入扱い"),
+      US_HIFLD_NOTE, US_SCOPE_NOTE,
+    ],
+    popupNotes: [{ text: l3("名冊資料，不代表目前開放", "Directory entry; does not mean it is open now", "名簿情報であり、現在開設中を意味しない") , when: () => true }],
+    sourceOrg: "HIFLD (SeerAI archive), National Shelter System", sourceUrl: "https://source.coop/seerai/hifld", license: "CC BY 4.0", loading: loading("美國避難收容場所載入中", "Loading U.S. shelters", "米国の避難所を読み込み中"),
+  },
+  {
+    key: "usPolice", file: "us_police.pmtiles", sourceId: "us-police", srcMinzoom: 3, srcMaxzoom: 12, color: "#60a5fa", count: 25_903, fetchedAt: US_WAVE2_FETCHED_AT,
+    parts: [point("us-police-circle", "police", 3, propGetter("agency_type"), MEDIUM_DENSE)],
+    cats: POLICE_CATS,
+    title: { props: ["name"], fallback: l3("警察機關", "Police agency", "警察機関") },
+    fields: [
+      txt("agency_type", "機關類型", "Agency type", "機関種別", vmap([["地方警察局", "Local police", "自治体警察"], ["郡警長辦公室", "County sheriff", "郡保安官"], ["州警察機關", "State police", "州警察"], ["特區警察", "Special jurisdiction", "特別管轄"], ["治安官／法警", "Constable / marshal", "コンスタブル・執行官"], ["警察局（僅 USGS，未分類）", "Police (unclassified)", "警察（未分類）", "警察機關（未分類）"]])),
+      CITY, num("sworn_officers", "全職警員數（約 2018 年）", "Full-time sworn officers (c. 2018)", "常勤警察官数（2018 年頃）", PEOPLE), MERGED, ...COUNTY_FIELDS,
+    ],
+    legendNotes: [l3("2025-08 存檔與地質調查局名冊整合；警員數是約 2018 年的舊值，可能有少量重複據點", "Merged from the 2025-08 archive and the USGS directory; officer counts date from about 2018 and a few duplicate sites may remain", "2025-08 アーカイブと USGS 名簿を統合。警察官数は 2018 年頃の値で、重複が少数残る可能性がある"), US_HIFLD_NOTE, US_SCOPE_NOTE],
+    popupNotes: [], sourceOrg: "HIFLD (SeerAI archive); U.S. Geological Survey National Structures", sourceUrl: "https://source.coop/seerai/hifld",
+    license: l3("聯邦資料公有領域；存檔部分 CC BY 4.0", "Federal data: public domain; archive records: CC BY 4.0", "連邦データはパブリックドメイン、アーカイブ分は CC BY 4.0"), loading: loading("美國警察機關載入中", "Loading U.S. police agencies", "米国の警察機関を読み込み中"),
+  },
+  {
+    key: "usCourtsPrisons", file: "us_courts_prisons.pmtiles", sourceId: "us-courts-prisons", srcMinzoom: 3, srcMaxzoom: 13, color: "#fb923c", count: 11_439, fetchedAt: US_WAVE2_FETCHED_AT,
+    parts: [
+      prisonArea("us-prison-areas-fill", "fill"), prisonArea("us-prison-areas-line", "line"),
+      point("us-prisons-circle", "prisons", 3, propGetter("facility"), MEDIUM_DENSE),
+      point("us-courthouses-circle", "courthouses", 3, propGetter("facility"), MEDIUM_DENSE),
+    ],
+    cats: COURT_CATS,
+    title: { props: ["name"], fallback: l3("監所與法院", "Prison or courthouse", "刑務所・裁判所") },
+    fields: [
+      { prop: "facility", label: l3("類別", "Type", "種別"), map: vmap([["監獄／矯正機構", "Prison / correctional facility", "刑務所・矯正施設"], ["法院", "Courthouse", "裁判所"]]) }, CITY,
+      { prop: "level", label: l3("管轄層級", "Jurisdiction level", "管轄"), map: vmap([["郡級", "County", "郡"], ["州級", "State", "州"], ["聯邦", "Federal", "連邦"], ["地方", "Local", "地方"], ["跨轄區", "Multi-jurisdiction", "広域"], ["未標示", "Not stated", "未記載"]]) },
+      { prop: "security", label: l3("戒護等級", "Security level", "警備レベル"), map: vmap([["少年矯正", "Juvenile", "少年矯正"], ["高度戒護", "Maximum", "重警備"], ["低度戒護", "Minimum", "軽警備"], ["中度戒護", "Medium", "中警備"], ["嚴密戒護", "Close", "厳重警備"]]) },
+      { prop: "capacity", label: l3("核定容量", "Rated capacity", "定員"), kind: "num", unit: PEOPLE }, MERGED, ...COUNTY_FIELDS,
+    ],
+    legendNotes: [
+      l3("點位（監獄、法院）取自地質調查局；面狀範圍取自 2025-08 存檔，含大量郡級拘留所，定義與點位不同", "Points (prisons, courthouses) come from USGS; areas come from the 2025-08 archive, include many county jails and are defined differently from the points", "点（刑務所・裁判所）は USGS、面は 2025-08 アーカイブで郡拘置所を多く含み、定義が異なる"),
+      l3("面狀範圍放大後顯示", "Facility grounds appear when zoomed in", "敷地の面は拡大時に表示"), US_HIFLD_NOTE, US_SCOPE_NOTE,
+    ],
+    popupNotes: [], sourceOrg: "U.S. Geological Survey National Structures; HIFLD Prison Boundaries (SeerAI archive)", sourceUrl: "https://source.coop/seerai/hifld",
+    license: l3("聯邦資料公有領域；存檔部分 CC BY 4.0", "Federal data: public domain; archive records: CC BY 4.0", "連邦データはパブリックドメイン、アーカイブ分は CC BY 4.0"), loading: loading("美國監所與法院載入中", "Loading U.S. prisons and courthouses", "米国の刑務所・裁判所を読み込み中"),
+  },
+  {
+    key: "usBorderCrossings", file: "us_border_crossings.pmtiles", sourceId: "us-border-crossings", srcMinzoom: 3, srcMaxzoom: 12, color: "#38bdf8", count: 110, fetchedAt: US_WAVE2_FETCHED_AT,
+    parts: [point("us-border-crossings-circle", "ports", 3, propGetter("border"), { size: CAR_BANDS })],
+    cats: BORDER_CATS, sizeLegend: [CAR_BANDS],
+    title: { props: ["name"], fallback: l3("邊境口岸", "Border crossing", "国境検問所") },
+    fields: [
+      txt("border", "邊境", "Border", "国境", vmap([["美加邊境", "U.S.–Canada", "米加"], ["美墨邊境", "U.S.–Mexico", "米墨"]])), { prop: "period", label: l3("統計期間", "Period", "集計期間"), kind: "code" },
+      num("months_reported", "有資料月數", "Months with data", "データのある月数"), num("cars", "小客車", "Passenger vehicles", "乗用車"), num("car_passengers", "小客車乘客", "Vehicle passengers", "乗用車の同乗者"),
+      num("trucks", "貨車", "Trucks", "トラック"), num("buses", "巴士", "Buses", "バス"), num("pedestrians", "行人", "Pedestrians", "歩行者"), num("trains", "列車", "Trains", "列車"), ...COUNTY_FIELDS,
+    ],
+    legendNotes: [l3("只有陸路口岸的入境量（不含出境、空港與海港），近 12 個月 2025-11 至 2026-10；某運具沒有資料顯示「無資料」，不是 0", "Inbound counts at land crossings only (no outbound, airports or seaports), 12 months 2025-11 to 2026-10; modes without data show \"No data\", not 0", "陸路の入国のみ（出国・空港・港は含まない）、2025-11～2026-10 の 12 か月。データのない手段は 0 ではなく「データなし」"), US_SCOPE_NOTE],
+    popupNotes: [{ text: l3("座標改用美國環保署設施登記的位置（原資料放在鄰近口岸）", "Coordinates taken from the EPA facility registry (the source placed it at a neighbouring crossing)", "座標は EPA の施設登録を使用（原データは隣の検問所の位置）"), when: (p) => str(p.coord_source).startsWith("EPA") }],
+    sourceOrg: "U.S. DOT Bureau of Transportation Statistics, Border Crossing Entry Data", sourceUrl: "https://data.bts.gov/Research-and-Statistics/Border-Crossing-Entry-Data/keg4-3bc2", license: US_LICENSE_PD, loading: loading("美國邊境口岸載入中", "Loading U.S. border crossings", "米国の国境検問所を読み込み中"),
+  },
+  {
+    key: "usPlaceNames", file: "us_place_names.pmtiles", sourceId: "us-place-names", srcMinzoom: 3, srcMaxzoom: 11, color: "#d97706", count: 959_247, fetchedAt: US_WAVE2_FETCHED_AT,
+    defaultCats: ["settlement"],
+    parts: [point("us-place-names-circle", "place_names", 3, propGetter("category"), { small: true, lowZoomPoint: { zoom: [5, 9], radius: 0.7, opacity: 1, stroke: 0 } })],
+    cats: PLACE_CATS,
+    title: { props: ["name"], fallback: l3("地名", "Place name", "地名") },
+    fields: [
+      txt("category", "大類", "Group", "大分類", PLACE_MAP), { prop: "feature_class", label: l3("官方地物類別（原文）", "Official feature class", "公式の地物分類") }, ...COUNTY_FIELDS,
+    ],
+    legendNotes: [l3("美國官方地名檔（2026-12-08 版），預設只開聚落；全國視角顯示的是抽樣後的點，放大看得到全部", "Official U.S. geographic names (2026-12-08); only populated places are on by default. Wide views show a thinned sample, zoom in for all points", "米国公式地名（2026-12-08 版）。既定は集落のみ。広域では間引き表示で、拡大すると全点を表示"), US_SCOPE_NOTE],
+    popupNotes: [], sourceOrg: "U.S. Geological Survey, Geographic Names Information System (Domestic Names)", sourceUrl: "https://www.usgs.gov/tools/geographic-names-information-system-gnis", license: US_LICENSE_PD, loading: loading("美國地名載入中", "Loading U.S. place names", "米国の地名を読み込み中"),
+  },
+  {
+    key: "usUrbanAreas", file: "us_urban_areas.pmtiles", sourceId: "us-urban-areas", srcMinzoom: 3, srcMaxzoom: 10, color: "#f97316", count: 2_612, fetchedAt: US_WAVE2_FETCHED_AT,
+    parts: [
+      { id: "us-urban-areas-fill", sourceLayer: "urban_areas", geom: "fill", minzoom: 3, cat: propGetter("size_class"), fillOpacity: 0.7, lowZoomHalo: { maxzoom: 6, width: [2, 1], blur: [1.5, 0.5], opacity: 0.8 } },
+    ],
+    cats: URBAN_CATS,
+    title: { props: ["name"], fallback: l3("都市區", "Urban area", "都市地域") },
+    fields: [
+      num("population", "人口", "Population", "人口", PEOPLE), num("pop_density_km2", "人口密度（人／km² 陸地）", "Density (people/km² land)", "人口密度（人／km² 陸地）"),
+      num("land_km2", "陸地面積", "Land area", "陸地面積", l3("km²", "km²", "km²")), { prop: "data_year", label: l3("人口年度", "Population years", "人口の年"), kind: "code", showMissing: true },
+    ],
+    legendNotes: [l3("2020 年人口普查定義的都市化範圍（不是行政市界）；顏色依人口分級，人口為 2020–2024 抽樣估計", "Urbanized areas as defined by the 2020 census (not city limits); colors by population, estimated from 2020–2024 surveys", "2020 年国勢調査の都市化区域（市域ではない）。色は人口区分（2020–2024 推計）"), US_SCOPE_NOTE],
+    popupNotes: [], sourceOrg: "U.S. Census Bureau, 2020 Urban Areas; ACS 2020–2024 (B01003)", sourceUrl: "https://www.census.gov/programs-surveys/geography/guidance/geo-areas/urban-rural.html", license: US_LICENSE_PD, loading: loading("美國都市區載入中", "Loading U.S. urban areas", "米国の都市地域を読み込み中"),
+  },
+  {
+    key: "usTopoIndex", file: "us_historical_topo_index.pmtiles", sourceId: "us-topo-index", srcMinzoom: 4, srcMaxzoom: 10, color: "#a78bfa", count: 70_741, fetchedAt: US_WAVE2_FETCHED_AT,
+    parts: [
+      { id: "us-topo-small-line", sourceLayer: "topo_index", geom: "line", minzoom: 4, cat: propGetter("scale_group"), filter: TOPO_SMALL, lineWidth: { "1:100,000 前後": [0.8, 1.4], "1:125,000": [0.8, 1.4], "1:250,000": [1, 1.8], "其他": [1, 1.8] } },
+      { id: "us-topo-large-line", sourceLayer: "topo_index", geom: "line", minzoom: 8, cat: propGetter("scale_group"), filter: TOPO_LARGE, lineWidth: { "1:24,000 前後": [0.7, 1.2], "大比例（1:1 萬–1:3 萬）": [0.7, 1.2], "1:48,000": [0.8, 1.4], "1:62,500 前後": [0.8, 1.4] } },
+      { id: "us-topo-small-fill", sourceLayer: "topo_index", geom: "fill", minzoom: 4, cat: propGetter("scale_group"), filter: TOPO_SMALL, fillOpacity: 0 },
+      { id: "us-topo-large-fill", sourceLayer: "topo_index", geom: "fill", minzoom: 8, cat: propGetter("scale_group"), filter: TOPO_LARGE, fillOpacity: 0 },
+    ],
+    cats: TOPO_CATS,
+    title: { props: ["name"], fallback: l3("歷史地形圖幅", "Historical topo sheet", "旧版地形図") },
+    fields: [
+      { prop: "scale", label: l3("比例尺 1:", "Scale 1:", "縮尺 1:"), kind: "num" }, num("editions", "掃描版本數", "Scanned editions", "スキャン版の数"),
+      { prop: "year_min", label: l3("圖上最早年份", "Earliest year", "最も古い年"), kind: "year", showMissing: true }, { prop: "year_max", label: l3("圖上最晚年份", "Latest year", "最も新しい年"), kind: "year", showMissing: true },
+      { prop: "url_latest", label: l3("最新版（PDF）", "Latest (PDF)", "最新版（PDF）"), kind: "link" }, { prop: "url_oldest", label: l3("最舊版（PDF）", "Oldest (PDF)", "最古版（PDF）"), kind: "link" },
+      ...COUNTY_FIELDS,
+    ],
+    legendNotes: [
+      l3("只是掃描圖的索引（框線＝圖幅範圍），地圖上不顯示舊圖影像；點框可開啟官方下載", "Index of scanned maps only (boxes show sheet extents); old map images are not displayed. Click a box for the official download", "スキャン図の索引のみ（枠＝図幅範囲）。旧図の画像は表示しない。枠をクリックすると公式ダウンロード"),
+      l3("遠看只畫小比例尺圖幅；大比例尺（約 1:62,500 以上）放大後顯示。圖幅重疊時資訊卡只顯示最上面一幅", "Wide views show small-scale sheets only; larger-scale sheets (about 1:62,500 and up) appear when zoomed in. Where sheets overlap the card shows the top one", "広域では小縮尺のみ、大縮尺（約 1:62,500 以上）は拡大時に表示。重なる場合は一番上の図幅を表示"),
+      US_SCOPE_NOTE,
+    ],
+    popupNotes: [], sourceOrg: "U.S. Geological Survey, Historical Topographic Map Collection (1879–2006)", sourceUrl: "https://www.usgs.gov/programs/national-geospatial-program/historical-topographic-maps-preserving-past", license: US_LICENSE_PD, loading: loading("美國歷史地形圖索引載入中", "Loading U.S. historical topo map index", "米国の旧版地形図索引を読み込み中"),
+  },
+  {
+    key: "usTribalAreas", file: "us_tribal_areas.pmtiles", sourceId: "us-tribal-areas", srcMinzoom: 3, srcMaxzoom: 10, color: "#f97316", count: 704, fetchedAt: US_WAVE2_FETCHED_AT,
+    parts: [
+      { id: "us-tribal-areas-fill", sourceLayer: "tribal_areas", geom: "fill", minzoom: 3, cat: propGetter("category"), fillOpacity: 0.4, lowZoomHalo: { maxzoom: 6, width: [2.5, 1], blur: [1.5, 0.5], opacity: 0.7 } },
+      { id: "us-tribal-areas-line", sourceLayer: "tribal_areas", geom: "line", minzoom: 5, cat: propGetter("category") },
+    ],
+    cats: TRIBAL_CATS,
+    title: { props: ["full_name", "name"], fallback: l3("原住民族地區", "Tribal area", "先住民地域") },
+    fields: [txt("category", "類別", "Category", "区分", TRIBAL_MAP), { prop: "land_km2", label: l3("陸地面積", "Land area", "陸地面積"), kind: "area" }, ...COUNTY_FIELDS],
+    legendNotes: [
+      l3("人口普查的統計邊界，不等於法定信託土地；部分類別是統計區，範圍大、彼此可重疊", "Census statistical boundaries, not legal trust land; some categories are statistical areas that are large and may overlap", "国勢調査の統計境界で、法的な信託地とは異なる。一部は広い統計区域で互いに重なる"),
+      l3("郡與州取代表點所在位置，跨郡、跨州的地區只列一個", "County and state are taken from a representative point; areas spanning several list only one", "郡と州は代表点の位置。複数にまたがる地域も 1 つのみ表示"), US_SCOPE_NOTE,
+    ],
+    popupNotes: [{ text: l3("統計邊界，不等於法定信託地", "Statistical boundary, not legal trust land", "統計上の境界で、法的な信託地ではない"), when: () => true }],
+    sourceOrg: "U.S. Census Bureau, Cartographic Boundary Files 2025 (American Indian, Alaska Native and Native Hawaiian areas)", sourceUrl: "https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html", license: US_LICENSE_PD, loading: loading("美國原住民族地區載入中", "Loading U.S. tribal areas", "米国の先住民地域を読み込み中"),
+  },
+  {
+    key: "usFireStations", file: "us_fire_ems_stations.pmtiles", sourceId: "us-fire-stations", srcMinzoom: 3, srcMaxzoom: 12, color: "#f87171", count: 51_864, fetchedAt: US_WAVE2_FETCHED_AT,
+    parts: [point("us-fire-stations-circle", "fire_ems", 3, constGetter("station"), MEDIUM_DENSE)],
+    cats: [cat("station", ["station"], "#f87171", "消防站與 EMS 站（51,864）", "Fire and EMS stations (51,864)", "消防署・救急拠点（51,864）")],
+    title: { props: ["name"], fallback: l3("消防站／EMS 站", "Fire / EMS station", "消防署・救急拠点") },
+    fields: [CITY, ...COUNTY_FIELDS],
+    legendNotes: [l3("來源沒有區分消防站或緊急醫療站，合併呈現", "The source does not separate fire stations from emergency medical stations", "出典は消防署と救急拠点を区別していないためまとめて表示"), US_SCOPE_NOTE],
+    popupNotes: [], sourceOrg: "U.S. Geological Survey, National Structures Dataset (Fire Stations / EMS)", sourceUrl: "https://www.usgs.gov/national-geospatial-program/national-map", license: US_LICENSE_PD, loading: loading("美國消防站載入中", "Loading U.S. fire and EMS stations", "米国の消防署を読み込み中"),
+  },
+  {
+    key: "usSnapRetailers", file: "us_snap_retailers.pmtiles", sourceId: "us-snap-retailers", srcMinzoom: 3, srcMaxzoom: 12, color: "#38bdf8", count: 246_140, fetchedAt: US_WAVE2_FETCHED_AT,
+    parts: [point("us-snap-retailers-circle", "retailers", 3, propGetter("store_type"), DENSE)],
+    cats: [
+      cat("convenience", ["便利商店"], "#38bdf8", "便利商店（106,562）", "Convenience stores (106,562)", "コンビニ（106,562）"),
+      cat("grocery", ["雜貨店"], "#4ade80", "雜貨店（20,893）", "Grocery stores (20,893)", "食料品店（20,893）"),
+      cat("bigbox", ["量販超市"], "#c084fc", "量販超市（20,765）", "Big-box stores (20,765)", "大型量販店（20,765）"),
+      cat("supermarket", ["超市"], "#facc15", "超市（19,645）", "Supermarkets (19,645)", "スーパー（19,645）"),
+      cat("restaurant", ["可用 SNAP 的餐廳"], "#f472b6", "可用食物券的餐廳（8,700）", "Restaurants accepting SNAP (8,700)", "SNAP が使える飲食店（8,700）"),
+      cat("farm", ["農夫市集／農戶直售"], "#a3e635", "農夫市集、農戶直售（7,011）", "Farmers' markets and farm stands (7,011)", "ファーマーズマーケット・直売（7,011）"),
+      cat("specialty", ["專門食品店"], "#2dd4bf", "專門食品店（5,314）", "Specialty food stores (5,314)", "専門食品店（5,314）"),
+      cat("other", ["其他"], "#94a3b8", "其他（57,250）", "Other (57,250)", "その他（57,250）"),
+    ],
+    title: { props: ["name"], fallback: l3("食物券可用店家", "SNAP retailer", "SNAP 利用可能店") },
+    fields: [txt("store_type", "店型", "Store type", "業態", vmap([["便利商店", "便利商店", "Convenience stores", "コンビニ"], ["雜貨店", "雜貨店", "Grocery stores", "食料品店"], ["量販超市", "量販超市", "Big-box stores", "大型量販店"], ["超市", "超市", "Supermarkets", "スーパー"], ["可用 SNAP 的餐廳", "可用食物券的餐廳", "Restaurants accepting SNAP", "SNAP が使える飲食店"], ["農夫市集／農戶直售", "農夫市集、農戶直售", "Farmers' markets and farm stands", "ファーマーズマーケット・直売"], ["專門食品店", "專門食品店", "Specialty food stores", "専門食品店"], ["其他", "其他", "Other", "その他"]])), CITY, MERGED, ...COUNTY_FIELDS],
+    legendNotes: [
+      l3("可使用食物券（SNAP）消費的零售店，不是社福據點", "Retailers that accept SNAP food benefits; these are not welfare offices", "食料支援（SNAP）で買い物できる小売店。福祉窓口ではありません"),
+      l3("授權未明示：來源沒有寫使用條款", "Licence not stated: the source publishes no terms of use", "ライセンス未明示：提供元に利用条件の記載なし"),
+      US_SCOPE_NOTE,
+    ],
+    popupNotes: [], sourceOrg: "USDA Food and Nutrition Service, SNAP Retailer Locator", sourceUrl: "https://www.fns.usda.gov/snap/retailer-locator",
+    license: l3("授權未明示", "Licence not stated", "ライセンス未明示"), loading: loading("美國食物券可用店家載入中", "Loading U.S. SNAP retailers", "米国の SNAP 利用可能店を読み込み中"),
+  },
+];
+
+// ───────────── 郡指標（單選切換的分級面）與議會選區（單選層級） ─────────────
+
+export interface UsCountyMetric {
+  value: string;
+  /** PMTiles 屬性；缺值＝灰「無資料」 */
+  prop: string;
+  label: L3;
+  /** 圖例上的單位、分母與年度 */
+  caption: L3;
+  /** 序列分級斷點；categorical 時省略 */
+  breaks?: readonly number[];
+  /** 固定色階（雙向色盤，不隨底圖翻轉）；數量＝breaks.length + 1 */
+  colors?: readonly string[];
+  /** 只有 `prop` 等於 `value` 的郡才上色，其餘畫成無資料 */
+  gate?: { prop: string; value: string };
+  /** 圖例「無資料」列文字；省略＝「無資料（不是 0）」，null＝不列 */
+  noData?: L3 | null;
+  /** breaks.length + 1 個級距文字 */
+  bandLabels?: readonly (string | L3)[];
+  palette?: "YlGnBu" | "YlOrBr" | "BuPu" | "viridis" | "PuOr";
+  categories?: readonly { value: string; color: string; label: L3 }[];
+}
+export const US_SOCIO_KEY = "usCountySocioeconomic";
+export const US_HOUSING_KEY = "usCountyHousing";
+export const US_SOCIO_METRICS: readonly UsCountyMetric[] = [
+  { value: "rural", prop: "rucc_group", label: l3("城鄉分類", "Urban–rural class", "都市・農村区分"), caption: l3("農業部城鄉連續分類（2023），依所在都會區關係分三類", "USDA Rural-Urban Continuum Codes (2023), grouped into three classes", "農務省の都市・農村区分（2023）を 3 分類"),
+    categories: [
+      { value: "都會郡", color: "#f59e0b", label: l3("都會郡（1,186）", "Metropolitan (1,186)", "都市圏の郡（1,186）") },
+      { value: "非都會郡（鄰近都會）", color: "#38bdf8", label: l3("非都會郡，鄰近都會（1,046）", "Non-metro, adjacent to metro (1,046)", "非都市圏・都市圏隣接（1,046）") },
+      { value: "非都會郡（不鄰近都會）", color: "#4ade80", label: l3("非都會郡，不鄰近都會（912）", "Non-metro, not adjacent (912)", "非都市圏・非隣接（912）") },
+    ] },
+  { value: "income", prop: "median_household_income", label: l3("家戶所得中位數", "Median household income", "世帯所得の中央値"), caption: l3("美元／年，每戶中位數（2020–2024 抽樣估計）", "USD per year, median household (ACS 2020–2024)", "米ドル／年、世帯中央値（2020–2024 推計）"), palette: "YlGnBu",
+    breaks: [50_000, 57_000, 66_000, 76_000, 90_000], bandLabels: ["<5 萬", "5–5.7 萬", "5.7–6.6 萬", "6.6–7.6 萬", "7.6–9 萬", "≥9 萬"] },
+  { value: "poverty", prop: "poverty_rate_pct", label: l3("貧窮率", "Poverty rate", "貧困率"), caption: l3("%＝貧窮線以下人數 ÷ 可判定貧窮狀態的人口（2020–2024 抽樣估計）", "% = people below the poverty line ÷ population for whom poverty status is determined (ACS 2020–2024)", "%＝貧困線未満 ÷ 貧困判定対象人口（2020–2024 推計）"), palette: "YlOrBr",
+    breaks: [8, 10, 13, 17, 22], bandLabels: ["<8%", "8–10%", "10–13%", "13–17%", "17–22%", "≥22%"] },
+  { value: "svi", prop: "svi_overall", label: l3("社會脆弱度", "Social vulnerability", "社会的脆弱性"), caption: l3("在全美郡中的百分位 0–1，越高越脆弱（疾病管制中心 2022 版）", "Percentile among all U.S. counties, 0–1, higher = more vulnerable (CDC 2022)", "全米の郡内百分位 0–1、高いほど脆弱（CDC 2022）"), palette: "BuPu",
+    breaks: [0.2, 0.4, 0.6, 0.8], bandLabels: ["<0.2", "0.2–0.4", "0.4–0.6", "0.6–0.8", "≥0.8"] },
+];
+export const US_HOUSING_METRICS: readonly UsCountyMetric[] = [
+  { value: "rent", prop: "median_gross_rent", label: l3("租金中位數", "Median gross rent", "家賃の中央値"), caption: l3("美元／月，含水電的總租金中位數（2020–2024 抽樣估計）", "USD per month, median gross rent including utilities (ACS 2020–2024)", "米ドル／月、光熱費込み家賃の中央値（2020–2024 推計）"), palette: "YlGnBu",
+    breaks: [680, 770, 880, 1070, 1400], bandLabels: ["<680", "680–770", "770–880", "880–1,070", "1,070–1,400", "≥1,400"] },
+  { value: "fmr", prop: "fmr_2br", label: l3("兩房公平市場租金", "Fair market rent (2-bedroom)", "公正市場家賃（2 寝室）"), caption: l3("美元／月，住房部 2027 年度兩房標準；一郡多區時依人口加權", "USD per month, HUD FY2027 two-bedroom; population-weighted where a county has several areas", "米ドル／月、HUD 2027 年度の 2 寝室基準。複数区域は人口加重"), palette: "BuPu",
+    breaks: [900, 1000, 1100, 1330, 1700], bandLabels: ["<900", "900–1,000", "1,000–1,100", "1,100–1,330", "1,330–1,700", "≥1,700"] },
+  { value: "value", prop: "median_home_value", label: l3("自有住宅價值中位數", "Median home value", "持ち家価値の中央値"), caption: l3("美元，屋主自評中位數（2020–2024 抽樣估計）", "USD, median owner-estimated value (ACS 2020–2024)", "米ドル、所有者の自己評価の中央値（2020–2024 推計）"), palette: "YlOrBr",
+    breaks: [110_000, 140_000, 185_000, 270_000, 390_000], bandLabels: ["<11 萬", "11–14 萬", "14–18.5 萬", "18.5–27 萬", "27–39 萬", "≥39 萬"] },
+  { value: "hpi", prop: "hpi_annual_change_pct", label: l3("房價指數年增率", "House price index, annual change", "住宅価格指数の前年比"), caption: l3("%，2025 年相較 2024 年（聯邦住房金融署，實驗性指數；532 郡無資料）", "%, 2025 vs 2024 (FHFA experimental index; 532 counties have no data)", "%、2025 年の対前年比（FHFA の実験的指数。532 郡はデータなし）"), palette: "PuOr",
+    breaks: [-3, 0, 3, 6, 10], bandLabels: ["<−3%", "−3–0%", "0–3%", "3–6%", "6–10%", "≥10%"] },
+  { value: "total", prop: "owner_home_value_total", label: l3("自有住宅自評總值", "Total owner-estimated home value", "持ち家の自己評価総額"), caption: l3("美元合計，只含自有住宅屋主自評（不含出租、空屋、商用；2020–2024）", "USD total, owner-occupied homes only as estimated by owners (no rentals, vacant or commercial; 2020–2024)", "米ドル合計。持ち家の自己評価のみ（賃貸・空き家・商業用は除く、2020–2024）"), palette: "viridis",
+    breaks: [260e6, 650e6, 1.9e9, 6e9, 22e9], bandLabels: ["<2.6 億", "2.6–6.5 億", "6.5–19 億", "19–60 億", "60–220 億", "≥220 億"] },
+  { value: "permits", prop: "permit_units_total", label: l3("建照戶數", "Building permit units", "建築許可戸数"), caption: l3("戶，2025 年核發新建住宅建照（含推估；不是預售交易）；120 郡無資料", "Housing units in new-construction permits, 2025 (includes estimates; not pre-sales); 120 counties have no data", "戸、2025 年の新築住宅許可（推計含む。予約販売ではない）。120 郡はデータなし"), palette: "BuPu",
+    breaks: [1, 10, 60, 260, 1100], bandLabels: ["0", "1–9", "10–59", "60–259", "260–1,099", "≥1,100"] },
+];
+export const US_LEGIS_KEY = "usLegislativeDistricts";
+export const US_LEGIS_LEVELS = [
+  { value: "congress", color: "#f472b6", option: l3("聯邦眾議院（436）", "U.S. House (436)", "連邦下院（436）"), title: l3("聯邦眾議院（第 120 屆，2027-01 起，436）", "U.S. House (120th Congress, from 2027-01, 436)", "連邦下院（第 120 議会、2027-01～、436）") },
+  { value: "state_upper", color: "#38bdf8", option: l3("州參議院（1,942）", "State senate (1,942)", "州上院（1,942）"), title: l3("州參議院（上院，1,942）", "State senate (upper chamber, 1,942)", "州上院（1,942）") },
+  { value: "state_lower", color: "#a3e635", option: l3("州眾議院（4,833）", "State house (4,833)", "州下院（4,833）"), title: l3("州眾議院（下院，4,833）", "State house (lower chamber, 4,833)", "州下院（4,833）") },
+] as const;
+export const US_NIBRS_KEY = "usNibrsCounty";
+export const US_PRESIDENT_KEY = "usPresident2024";
+const NIBRS_GATE = { prop: "report_status", value: "有全年通報機關" };
+/** 第一個是預設：通報狀態（不預設件數或比率）。 */
+export const US_NIBRS_METRICS: readonly UsCountyMetric[] = [
+  { value: "status", prop: "report_status", label: l3("通報狀態", "Reporting coverage", "通報カバレッジ"), caption: l3("2024 年各郡警察機關有沒有向全國犯罪通報系統完整通報", "Whether each county's police agencies reported to the national incident system in 2024", "2024 年に郡の警察機関が全米の事件報告制度へ通年で報告したか"), noData: null,
+    categories: [
+      { value: "有全年通報機關", color: "#38bdf8", label: l3("有全年通報機關（2,599 郡）", "Has full-year reporting agencies (2,599)", "通年報告機関あり（2,599）") },
+      { value: "通報不完整（不算比率）", color: "#fbbf24", label: l3("通報不完整（363 郡）", "Incomplete reporting (363)", "報告が不完全（363）") },
+      { value: "無 NIBRS 通報機關", color: "#a78bfa", label: l3("沒有通報機關（177 郡）", "No reporting agency (177)", "報告機関なし（177）") },
+      { value: "紐約市警局以全市通報，無法分郡（本郡數字不含市警）", color: "#f472b6", label: l3("紐約市：市警件數無法分郡（5 郡）", "New York City: police department totals cannot be split by county (5)", "ニューヨーク市：市警分は郡に分けられない（5）") },
+    ] },
+  { value: "person", prop: "person", label: l3("侵害人身件數", "Crimes against persons", "対人犯罪の件数"), caption: l3("2024 年通報件數（起）；只畫有機關全年通報的郡", "Offenses reported in 2024; only counties with full-year reporting agencies", "2024 年の通報件数。通年報告機関のある郡のみ"), palette: "YlGnBu", gate: NIBRS_GATE, noData: l3("無資料／涵蓋不足（不是 0）", "No data or insufficient coverage (not zero)", "データなし・カバー不足（0 ではない）"),
+    breaks: [50, 150, 400, 1_100, 5_000], bandLabels: ["<50", "50–150", "150–400", "400–1,100", "1,100–5,000", "≥5,000"] },
+  { value: "property", prop: "property", label: l3("財產犯罪件數", "Crimes against property", "財産犯罪の件数"), caption: l3("2024 年通報件數（起）；只畫有機關全年通報的郡", "Offenses reported in 2024; only counties with full-year reporting agencies", "2024 年の通報件数。通年報告機関のある郡のみ"), palette: "YlGnBu", gate: NIBRS_GATE, noData: l3("無資料／涵蓋不足（不是 0）", "No data or insufficient coverage (not zero)", "データなし・カバー不足（0 ではない）"),
+    breaks: [100, 300, 700, 2_300, 13_000], bandLabels: ["<100", "100–300", "300–700", "700–2,300", "2,300–13,000", "≥13,000"] },
+  { value: "society", prop: "society", label: l3("妨害社會件數", "Crimes against society", "社会に対する犯罪の件数"), caption: l3("2024 年通報件數（起）；只畫有機關全年通報的郡", "Offenses reported in 2024; only counties with full-year reporting agencies", "2024 年の通報件数。通年報告機関のある郡のみ"), palette: "YlGnBu", gate: NIBRS_GATE, noData: l3("無資料／涵蓋不足（不是 0）", "No data or insufficient coverage (not zero)", "データなし・カバー不足（0 ではない）"),
+    breaks: [50, 130, 300, 750, 3_000], bandLabels: ["<50", "50–130", "130–300", "300–750", "750–3,000", "≥3,000"] },
+  { value: "person_rate", prop: "person_per_1000", label: l3("侵害人身比率", "Person crime rate", "対人犯罪の発生率"), caption: l3("2024 年件數／千人；分母＝全年通報機關的轄區人口，未滿 5,000 人不算", "2024 offenses per 1,000 people served by full-year agencies; not computed under 5,000", "通年報告機関の管轄人口 1,000 人あたり（2024 年）。5,000 人未満は算出しない"), palette: "BuPu", gate: NIBRS_GATE, noData: l3("無資料／涵蓋不足（不是 0）", "No data or insufficient coverage (not zero)", "データなし・カバー不足（0 ではない）"),
+    breaks: [5, 8, 10, 14, 22], bandLabels: ["<5", "5–8", "8–10", "10–14", "14–22", "≥22"] },
+  { value: "property_rate", prop: "property_per_1000", label: l3("財產犯罪比率", "Property crime rate", "財産犯罪の発生率"), caption: l3("2024 年件數／千人；分母＝全年通報機關的轄區人口，未滿 5,000 人不算", "2024 offenses per 1,000 people served by full-year agencies; not computed under 5,000", "通年報告機関の管轄人口 1,000 人あたり（2024 年）。5,000 人未満は算出しない"), palette: "BuPu", gate: NIBRS_GATE, noData: l3("無資料／涵蓋不足（不是 0）", "No data or insufficient coverage (not zero)", "データなし・カバー不足（0 ではない）"),
+    breaks: [10, 14, 20, 28, 45], bandLabels: ["<10", "10–14", "14–20", "20–28", "28–45", "≥45"] },
+  { value: "society_rate", prop: "society_per_1000", label: l3("妨害社會比率", "Society crime rate", "社会犯罪の発生率"), caption: l3("2024 年件數／千人；分母＝全年通報機關的轄區人口，未滿 5,000 人不算", "2024 offenses per 1,000 people served by full-year agencies; not computed under 5,000", "通年報告機関の管轄人口 1,000 人あたり（2024 年）。5,000 人未満は算出しない"), palette: "BuPu", gate: NIBRS_GATE, noData: l3("無資料／涵蓋不足（不是 0）", "No data or insufficient coverage (not zero)", "データなし・カバー不足（0 ではない）"),
+    breaks: [3, 5, 8, 11, 18], bandLabels: ["<3", "3–5", "5–8", "8–11", "11–18", "≥18"] },
+];
+export const US_PRESIDENT_METRICS: readonly UsCountyMetric[] = [
+  { value: "margin", prop: "margin_pct_rep_minus_dem", label: l3("得票差距", "Vote margin", "得票率の差"), caption: l3("Trump 得票率減 Harris 得票率（百分點）", "Trump share minus Harris share (percentage points)", "Trump の得票率 − Harris の得票率（ポイント）"),
+    breaks: [-40, -20, -10, 0, 10, 20, 40], colors: ["#2166ac", "#4393c3", "#92c5de", "#d1e5f0", "#fddbc7", "#f4a582", "#d6604d", "#b2182b"], noData: null,
+    bandLabels: [l3("民主黨多 40 個百分點以上", "Democrat ahead by 40+ points", "民主党が 40 ポイント以上リード"), l3("民主黨多 20–40", "Democrat ahead 20–40", "民主党 20～40 リード"), l3("民主黨多 10–20", "Democrat ahead 10–20", "民主党 10～20 リード"), l3("民主黨多 0–10", "Democrat ahead 0–10", "民主党 0～10 リード"), l3("共和黨多 0–10", "Republican ahead 0–10", "共和党 0～10 リード"), l3("共和黨多 10–20", "Republican ahead 10–20", "共和党 10～20 リード"), l3("共和黨多 20–40", "Republican ahead 20–40", "共和党 20～40 リード"), l3("共和黨多 40 個百分點以上", "Republican ahead by 40+ points", "共和党が 40 ポイント以上リード")] },
+];
+export const US_NIBRS_WARNING: L3 = l3("不是所有機關都通報；紐約市警局 569,333 件無法分郡，另約 15 萬件未指定郡也不上圖；不可當治安排名", "Not every agency reports; 569,333 NYPD offenses cannot be split by county and about 150,000 more have no county, so they are not mapped; do not use as a safety ranking", "全機関が報告しているわけではない。ニューヨーク市警の 569,333 件は郡に分けられず、ほか約 15 万件は郡の指定がなく地図にない。治安の順位づけには使えません");
+export const US_NIBRS_NOTES: readonly L3[] = [
+  US_NIBRS_WARNING,
+  l3("依警察機關所在郡歸屬，不是案件發生地", "Assigned to the county of the police agency, not where the offense happened", "事件の発生地ではなく警察機関の所在郡に集計"),
+  US_SCOPE_NOTE,
+];
+export const US_PRESIDENT_NODATA: readonly L3[] = [
+  l3("IN、LA、ME、NJ 共 193 郡：郡加總與官方州總數差超過 0.5%", "IN, LA, ME, NJ (193 counties): county sums differ from official state totals by more than 0.5%", "IN・LA・ME・NJ の 193 郡：郡の合計が州の公式値と 0.5% 超ずれる"),
+  l3("阿拉斯加 30 區：沒有郡級結果", "Alaska (30): no county-level results", "アラスカ（30）：郡単位の結果なし"),
+  l3("密蘇里 4 郡：堪薩斯市票數跨郡、無法分攤", "Missouri (4): Kansas City votes span counties", "ミズーリ（4）：カンザスシティの票が郡をまたぐ"),
+  l3("夏威夷 Kalawao：併在 Maui 開票", "Hawaii's Kalawao: counted with Maui", "ハワイの Kalawao：Maui に合算"),
+];
+export const US_PRESIDENT_PARTIAL: L3 = l3("虛線框 90 郡：部分票所未公開，數字略低", "Dashed outline (90 counties): some precincts withheld, figures slightly low", "破線の 90 郡：一部投票所が非公開のため数値はやや少ない");
+export const US_PRESIDENT_NOTES: readonly L3[] = [
+  l3("授權未明示：整理自麻省理工選舉資料實驗室的投票所資料，並與聯邦選舉委員會州總數核對", "Licence not stated: compiled from MIT Election Data and Science Lab precinct files, checked against Federal Election Commission state totals", "ライセンス未明示：MIT Election Data and Science Lab の投票所データを集計し、FEC の州合計と照合"),
+  US_SCOPE_NOTE,
+];
+export type UsLegisLevel = (typeof US_LEGIS_LEVELS)[number]["value"];
+export const US_LEGIS_NOTES: readonly L3[] = [
+  l3("國會選區是「第 120 屆（2027-01 起）界線」，部分重劃州與現任第 119 屆不同", "Congressional lines are those of the 120th Congress (from 2027-01); some redistricted states differ from the current 119th", "下院区割りは第 120 議会（2027-01～）のもの。区割り変更州では現在の第 119 議会と異なる"),
+  l3("一次只顯示一種；內布拉斯加的單院議會列在州參議院；華府只有眾議院代表席，沒有州議會選區", "One chamber at a time; Nebraska's single chamber is listed under state senate; DC has only a House delegate seat", "一度に 1 種類のみ表示。ネブラスカ州の一院制は州上院に含む。DC は下院代表のみ"),
+  l3("2026 年版界線，已裁掉水域並簡化（約 20 公尺）", "2026 boundary files, water clipped and simplified (about 20 m)", "2026 年版。水域を切り抜き簡略化（約 20 m）"),
+  US_SCOPE_NOTE,
+];
+export const US_SOCIO_NOTES: readonly L3[] = [
+  l3("郡級統計，一次只看一個指標；灰色＝無資料，不是 0；級距取美國各郡分布", "County statistics, one indicator at a time; grey = no data, not zero; classes follow the U.S. county distribution", "郡単位の統計で 1 指標ずつ表示。灰色はデータなし（0 ではない）。区分は米国の郡の分布による"),
+  US_SCOPE_NOTE,
+];
+export const US_HOUSING_NOTES: readonly L3[] = [
+  l3("郡級統計，一次只看一個指標；灰色＝無資料，不是 0；級距取美國各郡分布", "County statistics, one indicator at a time; grey = no data, not zero; classes follow the U.S. county distribution", "郡単位の統計で 1 指標ずつ表示。灰色はデータなし（0 ではない）。区分は米国の郡の分布による"),
+  US_SCOPE_NOTE,
+];
+
+export const US_DATA_SPECS: readonly UsLayerSpec[] = [...US_BASE_SPECS, ...US_WAVE2_SPECS];
 export const US_SPEC_BY_KEY: Readonly<Record<UsDataKey, UsLayerSpec>> = Object.fromEntries(US_DATA_SPECS.map((s) => [s.key, s])) as Record<UsDataKey, UsLayerSpec>;
 
 // ═════════════════════════ 圖層來源表（「說明・來源」） ═════════════════════════
@@ -657,5 +1237,10 @@ const srcRow = (org: string | L3, license: string | L3, url: string, notes?: rea
 export const US_SOURCE_INFO: Record<string, LayerSourceInfo> = {
   usAdminBoundaries: srcRow("U.S. Census Bureau, Cartographic Boundary Files 2025 (1:500,000)", US_LICENSE_PD, "https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html", [...US_ADMIN_NOTES]),
   usPopulation: srcRow("U.S. Census Bureau, American Community Survey 2020–2024 5-year estimates (B01003); Cartographic Boundary Files 2025／2024", US_LICENSE_PD, "https://www.census.gov/programs-surveys/acs/data/summary-file.html", [...US_POPULATION_NOTES]),
+  [US_SOCIO_KEY]: srcRow("U.S. Census Bureau, ACS 2020–2024; USDA Economic Research Service, Rural-Urban Continuum Codes 2023; CDC/ATSDR Social Vulnerability Index 2022", US_LICENSE_PD, "https://www.ers.usda.gov/data-products/rural-urban-continuum-codes", [...US_SOCIO_NOTES], US_WAVE2_FETCHED_AT),
+  [US_HOUSING_KEY]: srcRow("U.S. Census Bureau (ACS 2020–2024, Building Permits Survey 2025); HUD Fair Market Rents FY2027; FHFA House Price Index", US_LICENSE_PD, "https://www.huduser.gov/portal/datasets/fmr.html", [...US_HOUSING_NOTES], US_WAVE2_FETCHED_AT),
+  [US_LEGIS_KEY]: srcRow("U.S. Census Bureau, TIGER/Line 2026 (congressional and state legislative districts)", US_LICENSE_PD, "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html", [...US_LEGIS_NOTES], US_WAVE2_FETCHED_AT),
+  [US_NIBRS_KEY]: srcRow("FBI Crime Data Explorer, NIBRS 2024 state incident files", US_LICENSE_PD, "https://cde.ucr.cjis.gov/", [...US_NIBRS_NOTES], US_WAVE2_FETCHED_AT),
+  [US_PRESIDENT_KEY]: srcRow("MIT Election Data and Science Lab, 2024-elections-official; Federal Election Commission", l3("授權未明示", "Licence not stated", "ライセンス未明示"), "https://github.com/MEDSL/2024-elections-official", [...US_PRESIDENT_NOTES], US_WAVE2_FETCHED_AT),
   ...Object.fromEntries(US_DATA_SPECS.map((sp) => [sp.key, srcRow(sp.sourceOrg, sp.license, sp.sourceUrl, sp.sourceNotes, sp.fetchedAt)])),
 };

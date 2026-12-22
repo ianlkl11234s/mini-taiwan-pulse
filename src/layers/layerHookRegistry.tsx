@@ -61,7 +61,7 @@ import {
 import { BridgeResilienceHost, BssBridgeHost } from "./hosts/bridgeHosts";
 import { BusCrowdingSimHost } from "./hosts/busCrowdingSimHost";
 import { GuAdminHost, GuPopulationHost, PrAdminHost, PrPopulationHost, UST_DATA_HOSTS } from "./hosts/ustHosts";
-import { UsAdminHost, UsPopulationHost, UsStationsHost, UsRailLinesHost, UsHighwaysHost, UsTransportHubsHost, UsPowerPlantsHost, UsPowerGridHost, UsRenewablesHost, UsOilGasHost, UsStateWellsHost, UsFuelStationsHost, UsNavAidsHost, UsOceanStationsHost, UsFerryRoutesHost, UsAmtrakRoutesHost, UsAirspaceHost } from "./hosts/unitedStatesHosts";
+import { UsAdminHost, UsPopulationHost, UsNibrsCountyHost, UsPresident2024Host, UsSnapRetailersHost, UsStationsHost, UsRailLinesHost, UsHighwaysHost, UsTransportHubsHost, UsPowerPlantsHost, UsPowerGridHost, UsRenewablesHost, UsOilGasHost, UsStateWellsHost, UsFuelStationsHost, UsNavAidsHost, UsOceanStationsHost, UsFerryRoutesHost, UsAmtrakRoutesHost, UsAirspaceHost, UsSchoolsHost, UsCampusesHost, UsSchoolDistrictsHost, UsChildcareHost, UsLongTermCareHost, UsHospitalsHost, UsHealthCentersHost, UsHivCareHost, UsSheltersHost, UsPoliceHost, UsCourtsPrisonsHost, UsBorderCrossingsHost, UsPlaceNamesHost, UsUrbanAreasHost, UsTopoIndexHost, UsTribalAreasHost, UsFireStationsHost, UsCountySocioeconomicHost, UsCountyHousingHost, UsLegislativeDistrictsHost } from "./hosts/unitedStatesHosts";
 import { TransitReachGridHost, TransitReachPlaybackHost } from "./hosts/transitReachHosts";
 import { HistoricalMapSinicaHost } from "./hosts/historicalMapHosts";
 import { CountyMigrationFlowsHost } from "./hosts/countyMigrationHosts";
@@ -289,6 +289,29 @@ export const LAYER_HOOK_REGISTRY: readonly LayerHookEntry[] = slottedList<LayerH
   { id: "useUsFerryRoutesLayer", keys: ["usFerryRoutes"], Host: UsFerryRoutesHost },
   { id: "useUsAmtrakRoutesLayer", keys: ["usAmtrakRoutes"], Host: UsAmtrakRoutesHost },
   { id: "useUsAirspaceLayer", keys: ["usAirspace"], Host: UsAirspaceHost },
+  { id: "useUsSchoolsLayer", keys: ["usSchools"], Host: UsSchoolsHost },
+  { id: "useUsCampusesLayer", keys: ["usCampuses"], Host: UsCampusesHost },
+  { id: "useUsSchoolDistrictsLayer", keys: ["usSchoolDistricts"], Host: UsSchoolDistrictsHost },
+  { id: "useUsChildcareLayer", keys: ["usChildcare"], Host: UsChildcareHost },
+  { id: "useUsLongTermCareLayer", keys: ["usLongTermCare"], Host: UsLongTermCareHost },
+  { id: "useUsHospitalsLayer", keys: ["usHospitals"], Host: UsHospitalsHost },
+  { id: "useUsHealthCentersLayer", keys: ["usHealthCenters"], Host: UsHealthCentersHost },
+  { id: "useUsHivCareLayer", keys: ["usHivCare"], Host: UsHivCareHost },
+  { id: "useUsSheltersLayer", keys: ["usShelters"], Host: UsSheltersHost },
+  { id: "useUsPoliceLayer", keys: ["usPolice"], Host: UsPoliceHost },
+  { id: "useUsCourtsPrisonsLayer", keys: ["usCourtsPrisons"], Host: UsCourtsPrisonsHost },
+  { id: "useUsBorderCrossingsLayer", keys: ["usBorderCrossings"], Host: UsBorderCrossingsHost },
+  { id: "useUsPlaceNamesLayer", keys: ["usPlaceNames"], Host: UsPlaceNamesHost },
+  { id: "useUsUrbanAreasLayer", keys: ["usUrbanAreas"], Host: UsUrbanAreasHost },
+  { id: "useUsTopoIndexLayer", keys: ["usTopoIndex"], Host: UsTopoIndexHost },
+  { id: "useUsTribalAreasLayer", keys: ["usTribalAreas"], Host: UsTribalAreasHost },
+  { id: "useUsFireStationsLayer", keys: ["usFireStations"], Host: UsFireStationsHost },
+  { id: "useUsCountySocioeconomicLayer", keys: ["usCountySocioeconomic"], Host: UsCountySocioeconomicHost },
+  { id: "useUsCountyHousingLayer", keys: ["usCountyHousing"], Host: UsCountyHousingHost },
+  { id: "useUsNibrsCountyLayer", keys: ["usNibrsCounty"], Host: UsNibrsCountyHost },
+  { id: "useUsPresident2024Layer", keys: ["usPresident2024"], Host: UsPresident2024Host },
+  { id: "useUsSnapRetailersLayer", keys: ["usSnapRetailers"], Host: UsSnapRetailersHost },
+  { id: "useUsLegislativeLayers", keys: ["usLegislativeDistricts"], Host: UsLegislativeDistrictsHost },
   countrySlot("NO", 1), // 挪威國家包（src/countries/no/）
   countrySlot("EE", 1), // 愛沙尼亞國家包（src/countries/ee/）
   countrySlot("NL", 1), // 荷蘭國家包（src/countries/nl/）

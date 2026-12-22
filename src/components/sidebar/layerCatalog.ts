@@ -835,6 +835,14 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     // 2026-12-15 補洞：海象觀測站
     "海洋",
     "能源",
+    // 第 2 波（2026-12-22）
+    "教育",
+    "醫療",
+    "社福長照",
+    "消防",
+    "民防避難",
+    "執法治安",
+    "基礎建設",
   ],
    GB: [
     // 英國（2026-10-29 英國第 0b 波；title 沿用台灣主題中文短名，與日本同名不衝突）
@@ -4630,6 +4638,8 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "行政邊界", layers: [fromManifest("usAdminBoundaries")] },
+      { title: "地名 Gazetteer", layers: [fromManifest("usPlaceNames")] },
+      { title: "歷史地圖", layers: [fromManifest("usTopoIndex")] },
     ],
   },
   {
@@ -4638,6 +4648,11 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "人口分布", layers: [fromManifest("usPopulation")] },
+      { title: "社經", layers: [fromManifest("usCountySocioeconomic")] },
+      { title: "住宅", layers: [fromManifest("usCountyHousing")] },
+      { title: "都市紋理", layers: [fromManifest("usUrbanAreas")] },
+      { title: "原住民族", layers: [fromManifest("usTribalAreas")] },
+      { title: "選區", layers: [fromManifest("usLegislativeDistricts"), fromManifest("usPresident2024")] },
     ],
   },
   {
@@ -4653,6 +4668,7 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "航標", layers: [fromManifest("usNavAids")] },
       { title: "渡輪", layers: [fromManifest("usFerryRoutes")] },
       { title: "空域", layers: [fromManifest("usAirspace")] },
+      { title: "口岸", layers: [fromManifest("usBorderCrossings")] },
     ],
   },
   {
@@ -4673,6 +4689,67 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "再生能源", layers: [fromManifest("usRenewables")] },
       { title: "石化 · 油氣", layers: [fromManifest("usOilGas"), fromManifest("usStateWells")] },
       { title: "加油站", layers: [fromManifest("usFuelStations")] },
+    ],
+  },
+  {
+    title: "基礎建設",
+    country: "US",
+    defaultCollapsed: true,
+    groups: [
+      { title: "公共生活", layers: [fromManifest("usSnapRetailers")] },
+    ],
+  },
+  {
+    title: "教育",
+    country: "US",
+    defaultCollapsed: true,
+    groups: [
+      { title: "學校", layers: [fromManifest("usSchools")] },
+      { title: "校地", layers: [fromManifest("usCampuses")] },
+      { title: "學區", layers: [fromManifest("usSchoolDistricts")] },
+    ],
+  },
+  {
+    title: "醫療",
+    country: "US",
+    defaultCollapsed: true,
+    groups: [
+      { title: "點位", layers: [fromManifest("usHospitals"), fromManifest("usHealthCenters"), fromManifest("usHivCare")] },
+    ],
+  },
+  {
+    title: "社福長照",
+    country: "US",
+    defaultCollapsed: true,
+    groups: [
+      { title: "托育", layers: [fromManifest("usChildcare")] },
+      { title: "長照住宿", layers: [fromManifest("usLongTermCare")] },
+    ],
+  },
+  {
+    title: "消防",
+    country: "US",
+    defaultCollapsed: true,
+    groups: [
+      { title: "點位", layers: [fromManifest("usFireStations")] },
+    ],
+  },
+  {
+    title: "民防避難",
+    country: "US",
+    defaultCollapsed: true,
+    groups: [
+      { title: "避難設施", layers: [fromManifest("usShelters")] },
+    ],
+  },
+  {
+    title: "執法治安",
+    country: "US",
+    defaultCollapsed: true,
+    groups: [
+      { title: "警政", layers: [fromManifest("usPolice")] },
+      { title: "司法矯正", layers: [fromManifest("usCourtsPrisons")] },
+      { title: "犯罪通報", layers: [fromManifest("usNibrsCounty")] },
     ],
   },
 
@@ -8169,6 +8246,13 @@ const THEME_MACRO_GROUPS: Readonly<Record<ThemeScope, Readonly<Record<string, La
     "交通": "city",
     "海洋": "environment",
     "能源": "environment",
+    "教育": "publicLife",
+    "醫療": "safety",
+    "社福長照": "publicLife",
+    "消防": "safety",
+    "民防避難": "safety",
+    "執法治安": "safety",
+    "基礎建設": "publicLife",
   },
   GU: {
     // 關島：大分類同印尼
@@ -8834,6 +8918,13 @@ const THEME_NAMES: Readonly<Record<ThemeScope, Readonly<Record<string, ThemeName
     "交通": { zh: "交通", sub: "Transport" },
     "海洋": { zh: "海洋", sub: "Marine" },
     "能源": { zh: "能源", sub: "Energy" },
+    "教育": { zh: "教育", sub: "Education" },
+    "醫療": { zh: "醫療", sub: "Medical" },
+    "社福長照": { zh: "社福長照", sub: "Welfare" },
+    "消防": { zh: "消防", sub: "Fire & Rescue" },
+    "民防避難": { zh: "民防避難", sub: "Civil Defense" },
+    "執法治安": { zh: "執法治安", sub: "Law & Order" },
+    "基礎建設": { zh: "基礎建設", sub: "Infrastructure" },
   },
   GU: {
     "底圖": { zh: "底圖", sub: "Base Map" },

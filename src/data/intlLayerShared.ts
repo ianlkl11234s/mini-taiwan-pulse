@@ -133,7 +133,10 @@ export interface PhCat { id: string; values: readonly string[]; color: string; l
 export interface PhField {
   prop: string; label: L3;
   /** `area`：值為 km²，依大小換 km²／公頃／m²；0 或負值視為缺值不顯示（面要素的面積不會是 0） */
-  kind?: "text" | "num" | "code" | "year" | "area";
+  /** `merged`：併點筆數，只有 >1 時顯示「合併 N 筆來源紀錄」；`link`：網址，顯示成可點的官方下載連結 */
+  kind?: "text" | "num" | "code" | "year" | "area" | "merged" | "link";
+  /** 缺值時顯示「無資料」而不是整列隱藏（不寫 0） */
+  showMissing?: boolean;
   unit?: string | L3; digits?: number; map?: Readonly<Record<string, L3>>;
   /** 與此欄同值時不顯示（例：name_en 與 name 相同） */ unlessSameAs?: string;
   /** 去掉來源值開頭的行政代碼（例 BIG 的「.01  Cilacap」「33 Jawa Tengah」）；顯示格式化，資料本身不改 */

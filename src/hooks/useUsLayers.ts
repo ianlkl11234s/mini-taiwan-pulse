@@ -5,6 +5,7 @@ import { paletteRamp, resampleRamp } from "../map/palettes";
 import { paramDefault } from "../data/layerParamsSpec";
 import {
   US_ADMIN_COLOR, US_ADMIN_LEVELS, US_DENSITY_BREAKS_BY_LEVEL, US_NOT_COVERED_COLOR, US_POP_KEY, US_POP_LEVELS, type UsAdminLevel, type UsPopLevel,
+  US_HOUSING_METRICS, US_LEGIS_KEY, US_NIBRS_METRICS, US_PRESIDENT_METRICS, US_LEGIS_LEVELS, US_SOCIO_METRICS, type UsCountyMetric,
 } from "../data/usDataLayers";
 import { useGbPmtilesLayers, type SourceSpec } from "./intlPmtilesLayers";
 
@@ -119,4 +120,113 @@ export function useUsPopulationLayers(mapRef: MapRef, visible: boolean, opacity:
   usePopLevel(mapRef, 0, visible && level === "state", opacity, isDark);
   usePopLevel(mapRef, 1, visible && level === "county", opacity, isDark);
   usePopLevel(mapRef, 2, visible && level === "tract", opacity, isDark);
+}
+
+// ═════════════════════════ 郡指標（社經、住宅） ═════════════════════════
+
+export const US_COUNTY_LAYER_IDS = {
+  usCountySocioeconomic: { fill: "us-county-socio-fill", line: "us-county-socio-line" },
+  usCountyHousing: { fill: "us-county-housing-fill", line: "us-county-housing-line" },
+  usNibrsCounty: { fill: "us-nibrs-county-fill", line: "us-nibrs-county-line" },
+  usPresident2024: { fill: "us-president-fill", line: "us-president-line" },
+} as const;
+export type UsCountyKey = keyof typeof US_COUNTY_LAYER_IDS;
+const COUNTY_METRICS: Record<UsCountyKey, readonly UsCountyMetric[]> = { usCountySocioeconomic: US_SOCIO_METRICS, usCountyHousing: US_HOUSING_METRICS, usNibrsCounty: US_NIBRS_METRICS, usPresident2024: US_PRESIDENT_METRICS };
+/** 總統選舉：非「有資料」的郡加虛線框（無資料與部分未公開）。 */
+const US_PRESIDENT_FLAG_ID = "us-president-flag";
+const COUNTY_SOURCES = {
+  usCountySocioeconomic: { id: "us-county-socio", file: "us_county_socioeconomic.pmtiles", minzoom: 3, maxzoom: 9, attribution: "", loading: "美國郡社經指標載入中", sourceLayer: "county_socioeconomic" },
+  usCountyHousing: { id: "us-county-housing", file: "us_county_housing.pmtiles", minzoom: 3, maxzoom: 9, attribution: "", loading: "美國郡住宅指標載入中", sourceLayer: "county_housing" },
+  usNibrsCounty: { id: "us-nibrs-county", file: "us_nibrs_county.pmtiles", minzoom: 3, maxzoom: 10, attribution: "", loading: "美國各郡犯罪通報載入中", sourceLayer: "counties" },
+  usPresident2024: { id: "us-president-2024", file: "us_president_2024_county.pmtiles", minzoom: 3, maxzoom: 9, attribution: "", loading: "美國 2024 總統選舉載入中", sourceLayer: "president_2024" },
+} as const satisfies Record<string, SourceSpec & { sourceLayer: string }>;
+
+/** 序列指標的色階（色盤庫暗／淡版重新取樣；正負值用紫橙雙向色盤）。圖例與地圖共用。 */
+export function usMetricColors(metric: UsCountyMetric, isDark: boolean): string[] {
+  if (metric.categories) return metric.categories.map((c) => c.color);
+  if (metric.colors) return [...metric.colors];
+  const n = metric.breaks!.length + 1;
+  if (metric.palette === "PuOr") return ["#b35806", "#e08214", "#fdb863", "#b2abd2", "#8073ac", "#542788"].slice(0, n);
+  return resampleRamp(paletteRamp(metric.palette!, isDark)!, n);
+}
+
+export function usMetricColorExpr(metric: UsCountyMetric, isDark: boolean): Expr {
+  if (metric.categories) return ["match", ["to-string", ["get", metric.prop]], ...metric.categories.flatMap((c) => [c.value, c.color]), US_NOT_COVERED_COLOR];
+  const colors = usMetricColors(metric, isDark);
+  const step: unknown[] = ["step", ["to-number", ["get", metric.prop], 0], colors[0]];
+  metric.breaks!.forEach((b, i) => step.push(b, colors[i + 1]));
+  const missing: unknown[] = ["!", ["has", metric.prop]];
+  return ["case", metric.gate ? ["any", missing, ["!=", ["get", metric.gate.prop], metric.gate.value]] : missing, US_NOT_COVERED_COLOR, step];
+}
+
+export function useUsCountyMetricLayer(mapRef: MapRef, key: UsCountyKey, visible: boolean, opacity: number, metricIdx: number | undefined, isDark: boolean) {
+  const metrics = COUNTY_METRICS[key];
+  const metric = metrics[metricIdx ?? 0] ?? metrics[0]!;
+  const ids = US_COUNTY_LAYER_IDS[key];
+  const source = COUNTY_SOURCES[key];
+  const def = opacityDefault(key, 0.7);
+  const fillPaint = () => hookFillPaint(key, ids.fill, { "fill-color": usMetricColorExpr(metric, isDark), "fill-opacity": clamp01(opacity) },
+    { "fill-color": usMetricColorExpr(metric, isDark), "fill-opacity": def }, isDark);
+  const seam = MAP_SEAM[isDark ? "dark" : "light"];
+  const linePaint = () => hookLinePaint(key, ids.line, { "line-color": seam, "line-width": 0.5, "line-opacity": clamp01(opacity) },
+    { "line-color": seam, "line-width": 0.5, "line-opacity": def }, isDark);
+  const flagPaint = () => ({ "line-color": isDark ? "#e5e7eb" : "#374151", "line-width": 0.9, "line-opacity": clamp01(opacity), "line-dasharray": [2, 2] });
+  useGbPmtilesLayers(mapRef, source, visible, () => [
+    {
+      id: ids.fill,
+      layer: () => ({ id: ids.fill, type: "fill", source: source.id, "source-layer": source.sourceLayer, layout: { visibility: "none" }, paint: fillPaint() } as unknown as AnyLayer),
+      update: (map) => setPaint(map, ids.fill, fillPaint()),
+    },
+    {
+      id: ids.line,
+      layer: () => ({ id: ids.line, type: "line", source: source.id, "source-layer": source.sourceLayer, layout: { visibility: "none", ...hookLineLayout(key, ids.line) }, paint: linePaint() } as unknown as AnyLayer),
+      update: (map) => setPaint(map, ids.line, linePaint()),
+    },
+    ...(key === "usPresident2024" ? [{
+      id: US_PRESIDENT_FLAG_ID,
+      layer: () => ({ id: US_PRESIDENT_FLAG_ID, type: "line", source: source.id, "source-layer": source.sourceLayer, filter: ["!=", ["get", "status"], "有資料"], layout: { visibility: "none" }, paint: flagPaint() } as unknown as AnyLayer),
+      update: (map: Parameters<typeof setPaint>[0]) => setPaint(map, US_PRESIDENT_FLAG_ID, flagPaint()),
+    }] : []),
+  ], [opacity, isDark, metric.value]);
+}
+
+// ═════════════════════════ 國會與州議會選區 ═════════════════════════
+
+/** 順序＝US_LEGIS_LEVELS；layer id 寫字面值（gisClickRegistry 以此比對）。 */
+export const US_LEGIS_LAYER_IDS = {
+  congress: { fill: "us-legis-congress-fill", line: "us-legis-congress-line" },
+  state_upper: { fill: "us-legis-upper-fill", line: "us-legis-upper-line" },
+  state_lower: { fill: "us-legis-lower-fill", line: "us-legis-lower-line" },
+} as const;
+const LEGIS_SOURCES = US_LEGIS_LEVELS.map((lv) => ({ id: `us-legis-${lv.value}`, file: "us_legislative_districts.pmtiles", minzoom: 3, maxzoom: 10, attribution: "", loading: "美國議會選區載入中" }));
+
+function useLegisLevel(mapRef: MapRef, i: number, visible: boolean, opacity: number, isDark: boolean) {
+  const level = US_LEGIS_LEVELS[i]!;
+  const ids = US_LEGIS_LAYER_IDS[level.value];
+  const source = LEGIS_SOURCES[i]!;
+  const def = opacityDefault(US_LEGIS_KEY, 0.85);
+  const width = ["interpolate", ["linear"], ["zoom"], 3, 0.6, 8, 1.6];
+  const linePaint = () => ({
+    ...hookLinePaint(US_LEGIS_KEY, ids.line, { "line-color": level.color, "line-opacity": clamp01(opacity), "line-width": width }, { "line-color": level.color, "line-opacity": def, "line-width": width }, isDark),
+    "line-color": level.color,
+  });
+  useGbPmtilesLayers(mapRef, source, visible, () => [
+    {
+      id: ids.fill,
+      layer: () => ({ id: ids.fill, type: "fill", source: source.id, "source-layer": level.value, layout: { visibility: "none" }, paint: { "fill-color": level.color, "fill-opacity": 0.06 * clamp01(opacity) } } as unknown as AnyLayer),
+      update: (map) => map.setPaintProperty(ids.fill, "fill-opacity", 0.06 * clamp01(opacity)),
+    },
+    {
+      id: ids.line,
+      layer: () => ({ id: ids.line, type: "line", source: source.id, "source-layer": level.value, layout: { visibility: "none", ...hookLineLayout(US_LEGIS_KEY, ids.line) }, paint: linePaint() } as unknown as AnyLayer),
+      update: (map) => setPaint(map, ids.line, linePaint()),
+    },
+  ], [opacity, isDark]);
+}
+
+export function useUsLegislativeLayers(mapRef: MapRef, visible: boolean, opacity: number, levelIdx: number | undefined, isDark: boolean) {
+  const level = US_LEGIS_LEVELS[levelIdx ?? -1]?.value ?? "congress";
+  useLegisLevel(mapRef, 0, visible && level === "congress", opacity, isDark);
+  useLegisLevel(mapRef, 1, visible && level === "state_upper", opacity, isDark);
+  useLegisLevel(mapRef, 2, visible && level === "state_lower", opacity, isDark);
 }
