@@ -5,6 +5,7 @@ import { mkdirSync, copyFileSync, mkdtempSync, rmSync, writeFileSync, readFileSy
 import { tmpdir } from "node:os";
 import { main, needsManifest, snapshot } from "./pulse.mjs";
 import { resolve } from "node:path";
+import { changedLayers, lineageTool } from "./lineage.mjs";
 import { checkEntryDocs } from "./check-entry-docs.mjs";
 import { inventory, auditLinks } from "./portfolio.mjs";
 import { inspectDelivery, verifyClaim } from "./delivery.mjs";
@@ -203,10 +204,13 @@ test("不同程序接手同一主題，舊交接不覆蓋任務正本，無相�
   const run = (cmd, ...args) => execFileSync(cmd, args, {cwd:dir, encoding:"utf8"});
   const pulse = (...args) => run(process.execPath, "scripts/dev/pulse.mjs", ...args);
   for (const path of ["scripts/dev", "docs", ".claude/memory"]) mkdirSync(resolve(dir, path), {recursive:true});
-  for (const file of ["pulse", "resume", "check-entry-docs", "check-doc-numbers"]) {
+  for (const file of ["pulse", "resume", "check-entry-docs", "check-doc-numbers", "lineage"]) {
     const path = "scripts/dev/" + file + ".mjs";
     copyFileSync(path, resolve(dir,path));
   }
+  for (const path of ["scripts/research", "src/data"]) mkdirSync(resolve(dir, path), {recursive:true});
+  copyFileSync("scripts/research/find-pulse-data.mjs", resolve(dir, "scripts/research/find-pulse-data.mjs"));
+  writeFileSync(resolve(dir, "src/data/layerRegistryKeys.generated.json"), "[]");
   writeFileSync(resolve(dir,"docs/WORKFLOWS.md"), "## layer 圖層驗收\n");
   writeFileSync(resolve(dir,"docs/PROJECTS.md"), projects);
   writeFileSync(resolve(dir,".claude/memory/BACKLOG.md"), tasks);
@@ -239,4 +243,29 @@ test("交付缺證據時嚴格檢查結束碼非零", t => {
   writeFileSync(file, JSON.stringify({id:"AT", version:"1", kind:"static", goal:"display", evidence:[]}));
   assert.throws(() => execFileSync(process.execPath, ["scripts/dev/delivery.mjs", file, "--strict"]),
     err => err.status === 1 && JSON.parse(err.stdout)[0].first === "S");
+});
+
+test("血緣：只取本次改到或新增的圖層，未改的鄰居與刪除的圖層不列", () => {
+  const known = new Set(["aLayer", "bLayer", "cLayer", "dLayer"]);
+  const diff = `diff --git a/x b/x
+--- a/x
++++ b/x
+@@ -1,9 +1,9 @@ const M = {
+   aLayer: { zh: "甲",
+     icon: X,
+   },
+   bLayer: {
+-    icon: X,
++    icon: Y,
+   },
++  cLayer: { zh: "丙" },
+-  gone: { zh: "刪" },
+   dLayer: { zh: "丁" },`;
+  assert.deepEqual(changedLayers(diff, known), ["bLayer", "cLayer"]);
+});
+test("血緣工具不存在時要講明未驗，不可當成通過", () => {
+  const dir = mkdtempSync(resolve(tmpdir(), "lineage-"));
+  assert.match(lineageTool(dir).reason, /還沒有/);
+  assert.match(lineageTool(null).reason, /找不到/);
+  rmSync(dir, { recursive: true });
 });

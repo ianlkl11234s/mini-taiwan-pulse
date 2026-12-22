@@ -5,6 +5,7 @@ import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { resume, workspace } from "./resume.mjs";
+import { changedNow, checkLineage, knownLayers, showLineage } from "./lineage.mjs";
 import { BACKLOG_PATH, PROJECTS_PATH } from "./check-entry-docs.mjs";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
@@ -70,6 +71,7 @@ function finish(file) {
   run("npm", "run", "check:harness");
   run("npm", "run", "check:entry-docs");
   if (needsManifest(paths)) run("npm", "run", "test:manifest");
+  checkLineage(changedNow());
   if (file) node("delivery", file, "--strict");
   console.log("本地檢查通過。另列任務專項測試、未驗項目、證據與下一步。提交前跑 npm run verify。未查 CI、瀏覽器或部署，未關單。");
 }
@@ -98,6 +100,7 @@ export function main([action, ...args]) {
     console.log(workspace(root).join("\n"));
     console.log(git("status", "--short", "--branch").split("\n").slice(0,10).join("\n"));
     console.log(guide ?? "一般開發依 CLAUDE.md，先找現有實作及對應測試。");
+    showLineage(topic, knownLayers());
     const last = checkpoint(dir, topic);
     if (last) console.log("上次本機交接（歷史線索，須核實）", JSON.stringify(last));
     const hits = matches(topic, ref);
