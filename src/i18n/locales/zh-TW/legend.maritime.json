@@ -38,7 +38,7 @@
   "legend.maritime.gridTitle": "GFW 小時船舶網格",
   "legend.maritime.gridNote1": "色階＝每個 0.1° 格網內的船舶數；透明度隨船舶數連續插值",
   "legend.maritime.gridNote2": "依全域時間軸切換 UTC 整點",
-  "legend.maritime.hourlyStopped": "2026-08-25 後停止更新：GFW 資料授權條款確認前暫停收集，圖層保留既有資料可回看。",
+  "legend.maritime.hourlyStopped": "資料到 2026-10-29（UTC）。之後停止更新：Global Fishing Watch 自 2026-11-03 起暫停提供逐船的細格資料，尚未公布恢復日期。",
   "legend.maritime.dataWindow": "資料窗 {range}（UTC）",
   "legend.maritime.latestComplete": "最新完整日 {label}",
   "legend.maritime.gridOutOfWindow": "⚠ 目前時間在資料窗外，圖層已淡出",

@@ -10354,6 +10354,7 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
       suffix: "noise-circle", type: "circle", minzoom: DENSE_FROM.noiseEnforcementEvents, maxzoom: 15,
       paint: (_isDark, p) => {
         const op = p?.noiseEnforcementEventsOpacity ?? 0.75;
+        const s = p?.noiseEnforcementEventsScale ?? 1;
         const moneyRadius: unknown[] = [
           "interpolate", ["linear"],
           ["log10", ["max", 10, ["coalesce", ["to-number", ["get", "penalty_money"]], 10]]],
@@ -10363,9 +10364,9 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
           "circle-color": NOISE_ENFORCEMENT_COLOR_EXPR as unknown as string,
           "circle-radius": [
             "interpolate", ["linear"], ["zoom"],
-            5, ["*", 0.75, moneyRadius],
-            10, moneyRadius,
-            14, ["*", 1.45, moneyRadius],
+            5, ["*", 0.75 * s, moneyRadius],
+            10, ["*", s, moneyRadius],
+            14, ["*", 1.45 * s, moneyRadius],
           ] as unknown as number,
           "circle-opacity": op * 0.72,
           "circle-stroke-color": [
@@ -10390,10 +10391,11 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
       filter: (p) => officialNoisePeriodFilter(p?.officialNoiseMonitoringPeriodIdx ?? 0),
       paint: (isDark, p) => {
         const op = p?.officialNoiseMonitoringOpacity ?? 0.9;
+        const s = p?.officialNoiseMonitoringScale ?? 1;
         const unavailable: unknown[] = ["==", ["get", "freshness_status"], "unavailable"];
         const historical: unknown[] = ["==", ["get", "freshness_status"], "historical"];
         return {
-          "circle-radius": ["interpolate", ["linear"], ["zoom"], 7, 3, 12, 5.5, 18, 9] as unknown as number,
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 7, 3 * s, 12, 5.5 * s, 18, 9 * s] as unknown as number,
           "circle-color": ["case", unavailable, "rgba(148,163,184,0)", OFFICIAL_NOISE_COLOR_EXPR] as unknown as string,
           "circle-opacity": ["case", unavailable, 0, historical, op * 0.45, op] as unknown as number,
           "circle-stroke-color": [
@@ -10417,8 +10419,9 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
       filter: (p) => soundCameraFilter(p?.soundCameraLocationsPrecisionIdx ?? 0),
       paint: (isDark, p) => {
         const op = p?.soundCameraLocationsOpacity ?? 0.9;
+        const s = p?.soundCameraLocationsScale ?? 1;
         return {
-          "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, 2.2, 9, 3, 13, 5, 18, 8] as unknown as number,
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, 2.2 * s, 9, 3 * s, 13, 5 * s, 18, 8 * s] as unknown as number,
           "circle-color": [
             "match", ["get", "spatial_precision"],
             "geocoded_address", SOUND_CAMERA_PRECISION_META.geocoded_address.color,

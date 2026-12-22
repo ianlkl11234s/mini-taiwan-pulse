@@ -105,5 +105,9 @@
   "dataSources.noteWithLabel": "{label}：{text}",
   "dataSources.fact.attribution": "署名",
   "dataSources.fact.asOf": "資料時點",
-  "dataSources.fact.restriction": "使用限制"
+  "dataSources.fact.restriction": "使用限制",
+  "dataSources.fact.commercialUse": "可否商用",
+  "dataSources.commercialUse.allowed": "可商用（依來源授權，仍須照條款標示出處）",
+  "dataSources.commercialUse.non_commercial": "不可商用",
+  "dataSources.commercialUse.mixed": "部分內容不可商用"
 }

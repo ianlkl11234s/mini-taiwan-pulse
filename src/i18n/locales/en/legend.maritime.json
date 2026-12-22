@@ -38,7 +38,7 @@
   "legend.maritime.gridTitle": "GFW hourly vessel grid",
   "legend.maritime.gridNote1": "Color scale = vessels per 0.1° grid cell; opacity varies continuously with vessel count",
   "legend.maritime.gridNote2": "Switches by UTC hour following the global timeline",
-  "legend.maritime.hourlyStopped": "Not updated after 2026-08-25: collection is paused until the GFW data licence terms are confirmed; existing data stays viewable.",
+  "legend.maritime.hourlyStopped": "Data through 2026-10-29 (UTC). Updates stopped because Global Fishing Watch has temporarily suspended fine-grid data by vessel since 2026-11-03; no resume date has been announced.",
   "legend.maritime.dataWindow": "Data window {range} (UTC)",
   "legend.maritime.latestComplete": "Latest complete day {label}",
   "legend.maritime.gridOutOfWindow": "⚠ The current time is outside the data window; the layer has faded out",

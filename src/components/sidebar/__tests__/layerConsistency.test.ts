@@ -91,8 +91,6 @@ const allLayerKeys = Object.keys(LAYER_COLORS);
  * internal use / API gate / 子 UI 控制」。真的要刪層是另一件事，走刪除流程。
  */
 const ORPHAN_LEDGER = new Set([
-  // medICUBeds：Phase 3 尚未實作渲染，幽靈 toggle 已自 sidebar 移除（2026-06-10）
-  "medICUBeds",
   // Energy MVP：KPI 性質，已整合到 monitor 面板（LayerVisibility key 保留）
   "powerStatusHud", "powerRegionDemand",
   // Phase 8 SSOT 整理後從 sidebar 移除（key 保留供 internal use）：
@@ -121,7 +119,6 @@ const NO_PARAMS_LEDGER = new Set([
   "activeFaults",      // 活動斷層：地調所固定線位
   "aqiStations",       // 測站點位本身（數值圖層是 aqiImagery / aqiMicroSensors）
   // ── 原 BASELINE_NO_PARAMS ──
-  "medICUBeds",        // 尚無渲染實作
   // wasteScheduleNote：Three.js ShaderMaterial 音符特效，opacity 要動 shader uniform，
   // 屬裝飾性圖層 → 有意識地不做（2026-06-10 決定）
   "wasteScheduleNote",
@@ -168,7 +165,7 @@ const NO_LEGEND_LEDGER = new Set([
   // groundwaterWells（靜態井位 backdrop，單色灰點）→ 鐵則 2 不適用。
   // precipRaster（IoW 上游已把色階燒進 PNG）：圖例只放資料狀態（FB-067），已移出 ledger。
   "groundwaterWells",
-  "medICUBeds", "agriculture", "agriSoil", "agriLeisureFarmZones",
+  "agriculture", "agriSoil", "agriLeisureFarmZones",
   "agriRuralRegen", "farmRoads", "wasteSchedule", // wasteTruck：R6 段 3 補圖例，移出 ledger
   "wasteScheduleNote", "wasteCleaningSquads",
   // R6 段 2：焚化爐／掩埋場／濱海掩埋／轉運站／醫療已有類別圖例（WasteFacilityLegend），移出 ledger
@@ -288,7 +285,7 @@ const NO_POPUP_LEDGER = new Set([
   "powerPlantGlow", "aviationRestrictedGlow", "powerPoles", "powerLinesGlow",
   "substationEhvGlow", "windPlan",
   // orphan（無 sidebar toggle，見 ORPHAN_LEDGER）
-  "powerStatusHud", "powerRegionDemand", "medICUBeds",
+  "powerStatusHud", "powerRegionDemand",
 ]);
 
 // ══════════════════════════════════════════════════════════════════

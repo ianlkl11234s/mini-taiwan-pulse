@@ -67,7 +67,7 @@ bash scripts/audit/weekly/run_all.sh
 npm run portfolio
 ```
 
-八支收集器依序跑，任一支失敗不中斷其他支，結果彙整到 `.claude/.cache/weekly-audit/_all.json`。
+九支收集器依序跑，任一支失敗不中斷其他支，結果彙整到 `.claude/.cache/weekly-audit/_all.json`。
 
 | 收集器 | 蓋到的檢查項 |
 |---|---|
@@ -78,8 +78,9 @@ npm run portfolio
 | `probe_production.sh` | C4 正式站回應／B6 CDN 快取有效性 |
 | `check_docs.ts` | D1 README 數字對帳（14 項：layer 數／dataClass／features 夾／主題數／主題表逐列／上游 dataset／Loader 數／collector 數／nginx location／Three.js Scene）／D2 README 齊全（handoff／backlog／changelog 依契約視需要，只記 metrics）／D3 落後／D4 散檔／D7 params 漂移／D8 頻率覆蓋 |
 | `check_hygiene.sh` | E1 未 push／E2 dirty／E3 大檔誤入 git／E4 public 用量 |
+| `collect_lineage.sh` | Q1 圖層健檢與血緣：逐層總表各檢查項不通過數，和上一輪比增減（方法見 `layer-quality`） |
 
-參數：`--skip-network`（離線只跑 docs／hygiene）、`--only <name>`（只跑一支）。
+參數：`--skip-network`（離線只跑 docs／hygiene／lineage）、`--only <name>`（只跑一支）。
 
 ### Step 2 — 對帳與趨勢
 

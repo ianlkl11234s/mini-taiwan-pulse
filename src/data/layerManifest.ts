@@ -74,7 +74,7 @@ import { US_DATA_SPECS } from "./usDataLayers";
 import type { UsDataKey } from "./usDataKeys";
 import { UST_DATA_SPECS, UST_NAME, type UstCc } from "./ustDataLayers";
 import type { UstAreaKey, UstDataKey } from "./ustDataKeys";
-import { Cigarette, Wifi, Video, Radio, Network, LandPlot, TrainFront, TrainTrack, Factory, Church, Landmark, HeartHandshake, Sparkles, Camera, Cross, Briefcase, Flower, Grid3x3, Building2, CalendarDays, Theater, Library, Truck, Droplet, Flame, Timer, FlaskConical, Radiation, LayoutGrid, ShieldCheck, Trash2, PlaneTakeoff, Cable, Store, Mail, PackageCheck, Users, BookOpen, ShoppingBasket, Toilet, GraduationCap, Activity, Trees, Droplets, ThermometerSun, Mountain, Castle, PartyPopper, FerrisWheel, Tent, BedDouble, UtensilsCrossed, School, University, Accessibility, Map, Shapes, Baby, BarChart3, Shield, TreePine, Sprout, Ruler, Hammer, MapPin, Signal, Waves, Route, Footprints, PawPrint, Coins, Hospital, Stethoscope, Pill, HeartPulse, Clock, AlertCircle, ShieldAlert, AlertTriangle, Crosshair, Hexagon, Gavel, Scale, Lock, MapPinned, Search, Anchor, Bike, Tornado, Wind, Cloud, Lightbulb, CloudRain, Rewind, CloudLightning, Atom, Satellite, CloudSun, Thermometer, Moon, Sunset, MessageSquareWarning, CircleDot, Car, Biohazard, TreePalm, TreeDeciduous, Flower2, GitBranch, Dam, Gauge, Container, Brush, Recycle, Shirt, Battery, ShoppingCart, Warehouse, Fish, Layers, Plane, Ban, Bus, Ship, Receipt, Coffee, SquareParking, CircleParking, Zap, Power, Spline, TowerControl, Fuel, PlugZap, Sun, Bed, Radar, Volume2, Syringe, TestTube, ShieldPlus, Wine, MonitorSmartphone, Handshake, CigaretteOff, Package, House, CarFront, Siren, Construction, Leaf, Milestone, Shovel, Signpost, TrafficCone, Turtle, TrendingDown, BrickWall, Ticket, HousePlus, CreditCard, TrendingUp, Umbrella, Languages, Vote, Mailbox, Motorbike, ScanSearch, RadioTower, ArrowLeftRight, MountainSnow, Snowflake, CableCar, DoorOpen, FileText, Tag, Map as MapIcon, UsersRound } from "lucide-react";
+import { Cigarette, Wifi, Video, Radio, Network, LandPlot, TrainFront, TrainTrack, Factory, Church, Landmark, HeartHandshake, Sparkles, Camera, Cross, Briefcase, Flower, Grid3x3, Building2, CalendarDays, Theater, Library, Truck, Droplet, Flame, Timer, FlaskConical, Radiation, LayoutGrid, ShieldCheck, Trash2, PlaneTakeoff, Cable, Store, Mail, PackageCheck, Users, BookOpen, ShoppingBasket, Toilet, GraduationCap, Activity, Trees, Droplets, ThermometerSun, Mountain, Castle, PartyPopper, FerrisWheel, Tent, BedDouble, UtensilsCrossed, School, University, Accessibility, Map, Shapes, Baby, BarChart3, Shield, TreePine, Sprout, Ruler, Hammer, MapPin, Signal, Waves, Route, Footprints, PawPrint, Coins, Hospital, Stethoscope, Pill, HeartPulse, Clock, AlertCircle, ShieldAlert, AlertTriangle, Crosshair, Hexagon, Gavel, Scale, Lock, MapPinned, Search, Anchor, Bike, Tornado, Wind, Cloud, Lightbulb, CloudRain, Rewind, CloudLightning, Atom, Satellite, CloudSun, Thermometer, Moon, Sunset, MessageSquareWarning, CircleDot, Car, Biohazard, TreePalm, TreeDeciduous, Flower2, GitBranch, Dam, Gauge, Container, Brush, Recycle, Shirt, Battery, ShoppingCart, Warehouse, Fish, Layers, Plane, Ban, Bus, Ship, Receipt, Coffee, SquareParking, CircleParking, Zap, Power, Spline, TowerControl, Fuel, PlugZap, Sun, Radar, Volume2, Syringe, TestTube, ShieldPlus, Wine, MonitorSmartphone, Handshake, CigaretteOff, Package, House, CarFront, Siren, Construction, Leaf, Milestone, Shovel, Signpost, TrafficCone, Turtle, TrendingDown, BrickWall, Ticket, HousePlus, CreditCard, TrendingUp, Umbrella, Languages, Vote, Mailbox, Motorbike, ScanSearch, RadioTower, ArrowLeftRight, MountainSnow, Snowflake, CableCar, DoorOpen, FileText, Tag, Map as MapIcon, UsersRound } from "lucide-react";
 import type { LayerVisibility, FeatureInfo } from "../types";
 import type { UpstreamRef } from "./upstreamRegistry";
 import type { StatisticsLevel } from "./regionalStatisticsLoader";
@@ -9452,7 +9452,7 @@ const STATIC_LAYER_MANIFEST = {
     },
     legend: "officialNoiseMonitoring",
     popup: "officialNoiseMonitoring",
-    params: { count: 2, kinds: ["slider", "select"] },
+    params: { count: 3, kinds: ["slider", "slider", "select"] },
     description: "官方站點最近可用視窗內的實際回報樣本 LAeq；非完整連續月均值，無已驗 dB 站仍保留",
     topics: ["環境", "噪音", "官方測站", "LAeq", "時間涵蓋率"],
   },
@@ -9564,7 +9564,7 @@ const STATIC_LAYER_MANIFEST = {
     },
     legend: "noiseEnforcementEvents",
     popup: "noiseEnforcementEvents",
-    params: { count: 2, kinds: ["palette", "slider"] },
+    params: { count: 3, kinds: ["palette", "slider", "slider"] },
     description: "官方噪音裁處事件與罰鍰（固定 noise subset）；不是 dB 觀測或聲音強度",
     topics: ["環境", "噪音", "裁處", "罰鍰"],
   },
@@ -9589,7 +9589,7 @@ const STATIC_LAYER_MANIFEST = {
     },
     legend: "soundCameraLocations",
     popup: "soundCameraLocations",
-    params: { count: 2, kinds: ["slider", "select"] },
+    params: { count: 3, kinds: ["slider", "slider", "select"] },
     description: "臺南／彰化官方設備或執法路段清單；定位精度混合，不代表即時啟用、違規事件位置或 dB",
     topics: ["環境", "噪音", "聲音照相", "定位精度", "設備清單"],
   },
@@ -15396,7 +15396,7 @@ const STATIC_LAYER_MANIFEST = {
     topics: ["能源", "覆蓋分析", "電動車"],
   },
   // ══════════════════════════════════════════════════════════════════
-  // 👻 orphan key 10 個 —— section: null（AR-22 Phase 2 批 8-6，Phase 2 收尾）
+  // 👻 orphan key 9 個 —— section: null（AR-22 Phase 2 批 8-6，Phase 2 收尾）
   // ══════════════════════════════════════════════════════════════════
   //
   // 這 10 個 key 在 `LayerVisibility` 有、在 `LAYER_COLORS` / `LAYER_ICONS` /
@@ -15417,9 +15417,8 @@ const STATIC_LAYER_MANIFEST = {
   //      App.tsx 909 行以 `||` 合成 energyDashboardActive 驅動 usePowerDashboard。
   //      ⚠️ 它們的 `UPSTREAM_REGISTRY` note 寫 "stale/unused color" 是**過時的**，
   //      manifest 照抄（搬移零失真）但在 entry 就地註明實況。
-  //   ③ 真的沒有渲染（1）：medICUBeds（wasteRoute / wasteStop 已於無 consumer 確認後移除）。
   //
-  // ⚠️ **legend 有 7 個非 null**（只有 medICUBeds 是 null），
+  // ⚠️ **legend 有 7 個非 null**，
   // 而且 3 個的家族首 key 在 THEMES 裡
   // （islandPowerGrid → offshoreWindZones、osmSolarFarms / osmPowerPlantsStatic →
   // osmWindTurbines）；反過來 `powerPlants` 自己是首 key，THEMES 裡的
@@ -15630,27 +15629,6 @@ const STATIC_LAYER_MANIFEST = {
   harmReductionAftercare: { key: "harmReductionAftercare", country: "TW", section: { theme: "醫療 Medical", group: "減害服務 Harm Reduction" }, ...layerName({ zh: "更生保護會", alt: "Offender Aftercare Offices" }), expandable: true, color: HARM_REDUCTION_COLORS.harmReductionAftercare, icon: Handshake, upstream: { status: "verified", datasets: [{ datasetId: "offender_aftercare_offices", confidence: "HIGH" }], note: "法務部 data.gov.tw 10060（2023-06-05，3 年未更新）；22 處。" }, dataClass: "A", source: { kind: "geojson", sourceId: "harm-reduction-aftercare", url: "./harm_reduction/offender_aftercare_offices.geojson" }, legend: "harmReductionAftercare", popup: "harmReductionAftercare", params: { count: 2, kinds: ["slider", "slider"] }, description: "臺灣更生保護會總會、各地分會與福建更生保護會（資料為 2023-06 版）。", topics: ["醫療", "減害", "社會復歸"] },
   harmReductionDuiCrashes: { key: "harmReductionDuiCrashes", country: "TW", section: { theme: "執法治安 Law & Order", group: "交通事故" }, ...layerName({ zh: "酒駕肇事事故", alt: "Drunk-driving Crashes" }), expandable: true, color: HARM_REDUCTION_COLORS.harmReductionDuiCrashes, icon: CarFront, upstream: { status: "verified", datasets: [{ datasetId: "dui_crash_points", confidence: "HIGH" }], note: "警政署 A1／A2 道路交通事故 107–114 年，任一當事者肇因為酒醉駕駛即收；36,814 點（3 點無座標未畫）；PMTiles z5–12。" }, dataClass: "B", source: { kind: "pmtiles", sourceId: "harm-reduction-dui-crashes", url: "./harm_reduction/dui_crash_points_lt2.pmtiles", sourceLayer: "dui_crash_points", minzoom: 5, maxzoom: 12 }, legend: "harmReductionDuiCrashes", popup: "harmReductionDuiCrashes", params: { count: 5, kinds: ["multiSelect", "multiSelect", "multiSelect", "slider", "slider"] }, description: "107–114 年 A1／A2 酒駕肇事事故點位，可依類別、年份與酒駕判定口徑篩選；可與減害服務的酒癮治療／酒駕酒癮評估機構對照。", topics: ["交通事故", "酒駕", "減害"] },
 
-  medICUBeds: {
-    key: "medICUBeds",
-    section: null,
-    color: "#ff1744",
-    icon: Bed,
-    upstream: {
-      status: "pulse_only",
-      datasets: [],
-      note: "not in active THEMES (stale/unused color)",
-    },
-    dataClass: "D",
-    source: {
-      kind: "custom",
-      note: "**尚無任何渲染實作**：全 repo 只有 types/index.ts 的 key 宣告、三張全量表的值、以及 layerConsistency 的 baseline 記載（幽靈 toggle 已於 2026-06-10 自 sidebar 移除）。不是「hook 沒接線」，是根本沒有 hook。",
-    },
-    legend: null,
-    popup: null,
-    params: null,
-    description: "急重症床位壓力（規劃中，尚未實作渲染）",
-    topics: ["醫療", "即時", "orphan", "未實作"],
-  },
 } satisfies Partial<Record<keyof LayerVisibility, LayerManifestEntry>>;
 
 /**

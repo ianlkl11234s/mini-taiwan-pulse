@@ -119,7 +119,7 @@ export function resolveGfwHourlyRootManifestUrl(
   localFallback: string,
   cdnBase = import.meta.env.VITE_GLOBAL_MARITIME_CDN_BASE ?? "",
   isDev = import.meta.env.DEV,
-  shadowEnabled = import.meta.env.VITE_GFW_HOURLY_V3_SHADOW_ENABLED === "true",
+  shadowEnabled = import.meta.env.VITE_GFW_HOURLY_V3_SHADOW_ENABLED !== "false",
   useLocalPoc = import.meta.env.VITE_GFW_HOURLY_USE_LOCAL_POC === "true",
 ): string | null {
   const path = shadowEnabled ? GFW_HOURLY_V3_SHADOW_ROOT_PATH : ROOT_PATH;

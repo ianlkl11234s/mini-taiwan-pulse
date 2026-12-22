@@ -1,5 +1,5 @@
 {
-  "count": 8,
+  "count": 7,
   "gisLayers": {
     "islandPowerFacility": {
       "layers": [
@@ -832,7 +832,6 @@
         "valueText": "1.0"
       }
     ],
-    "medICUBeds": [],
     "osmPowerPlantsStatic": [
       {
         "label": "類別",

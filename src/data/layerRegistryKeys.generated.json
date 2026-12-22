@@ -9660,11 +9660,6 @@
   ]
  },
  {
-  "key": "medICUBeds",
-  "country": "TW",
-  "datasets": []
- },
- {
   "key": "medIsochrone",
   "country": "TW",
   "datasets": []

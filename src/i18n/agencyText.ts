@@ -117,6 +117,8 @@ export function catalogLicense(zh: string, { active, lookup }: I18nContext): str
 
 /** 統計配方／R2 的授權：先查整句（含註記的長句），再走歸類，最後退回原文 */
 export function statisticsLicense(zh: string, i18n: I18nContext): string {
+  // 來源紀錄的「unverified：…」是查證過程的內部備註，不給使用者看
+  if (/^unverified\b/i.test(zh.trim())) return catalogLicense("unverified", i18n);
   if (i18n.active === "zh-TW") return zh;
   const exact = i18n.lookup(`enum.statLicense.${zh.trim()}`);
   if (exact) return exact;

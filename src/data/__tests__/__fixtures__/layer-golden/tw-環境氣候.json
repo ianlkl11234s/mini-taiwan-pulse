@@ -2652,40 +2652,44 @@
                 ],
                 10,
                 [
-                  "interpolate",
+                  "*",
+                  1,
                   [
-                    "linear"
-                  ],
-                  [
-                    "log10",
+                    "interpolate",
                     [
-                      "max",
-                      10,
+                      "linear"
+                    ],
+                    [
+                      "log10",
                       [
-                        "coalesce",
+                        "max",
+                        10,
                         [
-                          "to-number",
+                          "coalesce",
                           [
-                            "get",
-                            "penalty_money"
-                          ]
-                        ],
-                        10
+                            "to-number",
+                            [
+                              "get",
+                              "penalty_money"
+                            ]
+                          ],
+                          10
+                        ]
                       ]
-                    ]
-                  ],
-                  3,
-                  1.8,
-                  4,
-                  2.5,
-                  5,
-                  3.6,
-                  6,
-                  5,
-                  7,
-                  7,
-                  9,
-                  9
+                    ],
+                    3,
+                    1.8,
+                    4,
+                    2.5,
+                    5,
+                    3.6,
+                    6,
+                    5,
+                    7,
+                    7,
+                    9,
+                    9
+                  ]
                 ],
                 14,
                 [
@@ -2826,40 +2830,44 @@
                 ],
                 10,
                 [
-                  "interpolate",
+                  "*",
+                  1,
                   [
-                    "linear"
-                  ],
-                  [
-                    "log10",
+                    "interpolate",
                     [
-                      "max",
-                      10,
+                      "linear"
+                    ],
+                    [
+                      "log10",
                       [
-                        "coalesce",
+                        "max",
+                        10,
                         [
-                          "to-number",
+                          "coalesce",
                           [
-                            "get",
-                            "penalty_money"
-                          ]
-                        ],
-                        10
+                            "to-number",
+                            [
+                              "get",
+                              "penalty_money"
+                            ]
+                          ],
+                          10
+                        ]
                       ]
-                    ]
-                  ],
-                  3,
-                  1.8,
-                  4,
-                  2.5,
-                  5,
-                  3.6,
-                  6,
-                  5,
-                  7,
-                  7,
-                  9,
-                  9
+                    ],
+                    3,
+                    1.8,
+                    4,
+                    2.5,
+                    5,
+                    3.6,
+                    6,
+                    5,
+                    7,
+                    7,
+                    9,
+                    9
+                  ]
                 ],
                 14,
                 [
@@ -10148,6 +10156,15 @@
         "step": 0.05,
         "value": 0.75,
         "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "nuscGammaRadiation": [
@@ -10198,6 +10215,15 @@
         "step": 0.05,
         "value": 0.9,
         "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "pm25ManualStations": [
@@ -11734,6 +11760,15 @@
         "step": 0.05,
         "value": 0.9,
         "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "streetTreesNational": [
