@@ -43,7 +43,8 @@ export interface PlainItem {
   /** 地圖標記上的事由 */
   mark?: string;
   places?: PlainPlace[];
-  rows: { label: string; text: string }[];
+  /** href：來源要求附連結時用 */
+  rows: { label: string; text: string; href?: string }[];
   chart?: PlainChart;
   card?: MonitorWidgetId;
 }

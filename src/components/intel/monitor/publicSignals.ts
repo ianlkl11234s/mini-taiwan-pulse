@@ -147,7 +147,8 @@ export function bloodItem(s: PublicSignals | null, now: number): PlainItem {
   const rows = [
     ...(urgent.length ? [{ label: "急缺", text: list(urgent) }] : []),
     ...(low.length ? [{ label: "偏低", text: list(low) }] : []),
-    { label: "怎麼看", text: "急缺是庫存不到 4 天，偏低是 4 到 7 天，正常是 7 天以上。由台灣血液基金會分級，沒有公布精確天數" },
+    { label: "怎麼看", text: "急缺是庫存不到 4 天，偏低是 4 到 7 天，正常是 7 天以上。沒有公布精確天數" },
+    { label: "來源", text: "台灣血液基金會", href: "https://www.blood.org.tw/" },
   ];
   const base = { id: "blood", name: "血液庫存", rows };
   const names = (g: typeof low) => g.map((x) => x.t).join("、") + " 型血";
