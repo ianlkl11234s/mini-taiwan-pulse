@@ -109,7 +109,8 @@ export function useGlobalMaritimeLayers(
 
   const update = useCallback(async () => {
     const map = mapRef.current;
-    if (!map || !map.isStyleLoaded() || (!aisVisible && !gfwVisible)) return;
+    // 不看 isStyleLoaded()：剛加完圖層時它是 false，會讓第一次載入拖到下次移動地圖或輪詢
+    if (!map || (!aisVisible && !gfwVisible)) return;
     const bounds = safeBounds(map);
     const requestId = ++requestRef.current;
     const [ais, gfw] = await Promise.all([
