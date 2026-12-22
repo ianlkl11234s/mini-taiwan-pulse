@@ -1,4 +1,5 @@
 // 在瀏覽器外跑同一套規則（src/components/intel/monitor/plainGroups.ts），列出目前的異常。
+import { fetchGatherings } from "../../src/components/intel/monitor/gatherings";
 import { monitorFeed } from "../../deploy/cloudflare/src/worker.js";
 import { fetchFoodPriceDaily, fetchFoodPriceSummary, fetchNewsTrending, fetchPlaActivityHistory, fetchPressureIndex, fetchPublicHealthWeekly, fetchSignalsTimeline, fetchSourceHealth, fetchTraDelaySummary } from "../../src/data/intelLoaders";
 import { fetchErWaitTotal14d } from "../../src/data/erHospitalLoader";
@@ -53,7 +54,7 @@ export async function snapshot(now: number) {
     get("道路", () => fetchRoadEventsDay(localDay(now))), get("壓力指數", fetchPressureIndex),
     get("國道", () => fetchSignalsTimeline(28 * 24 + 1, ["freeway"])), get("台鐵", () => fetchTraDelaySummary(60)), get("桃機", airport),
   ]);
-  const [signals, drug, disease, ships] = await Promise.all([get("公開訊號", fetchPublicSignals), get("缺藥", fetchDrugShortage), get("疾病週報", fetchPublicHealthWeekly), get("公務船", async () => {
+  const [gatherings, signals, drug, disease, ships] = await Promise.all([get("集會活動", fetchGatherings), get("公開訊號", fetchPublicSignals), get("缺藥", fetchDrugShortage), get("疾病週報", fetchPublicHealthWeekly), get("公務船", async () => {
     const days = await fetchPlaActivityHistory();
     if (!days.length) throw new Error("沒有資料");
     return days.map((d) => ({ day: d.report_date, value: d.official_ships })).sort((a, b) => a.day.localeCompare(b.day));
@@ -74,7 +75,7 @@ export async function snapshot(now: number) {
     國家安全: securityItems({
       plaBoard: planes, vesselZone: vessels && vesselWatch(vessels), isrSatellitePasses: isr && isrWatch(isr, deriveIsrLatestDisplay(isr, "ready")),
     }, now, { ships, signals }),
-    社會: socialItems({ trending, news: [], health, signals }, now),
+    社會: socialItems({ trending, news: [], health, signals, gatherings }, now),
   };
   const items: Fact[] = Object.entries(groups).flatMap(([topic, list]) =>
     list.filter((i) => i.state === "affected" || i.state === "unusual").map((i) => ({

@@ -115,7 +115,7 @@ function Item({ item, ai, locate, jump }: { item: PlainItem; ai: ReactNode; loca
           <div><dt>哪裡</dt><dd><Places places={item.places} locate={locate} /></dd></div>
         )}
         {item.rows.map((r) => (
-          <div key={r.label}><dt>{r.label}</dt><dd>{r.href ? <a href={r.href} target="_blank" rel="noreferrer">{r.text}</a> : r.text}</dd></div>
+          <div key={r.label + r.text}><dt>{r.label}</dt><dd>{r.href ? <a href={r.href} target="_blank" rel="noreferrer">{r.text}</a> : r.text}</dd></div>
         ))}
       </dl>
       {ai}

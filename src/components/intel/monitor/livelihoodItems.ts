@@ -360,7 +360,8 @@ export function networkItem(summary: InternetHealthTimelineSummary | null, now: 
 const ORDER: Record<PlainState, number> = { affected: 0, unusual: 1, unknown: 2, normal: 3 };
 /**
  * 疾病：疾管署急診週報。比平常多＝比去年同一週多兩成以上，而且高於前幾週平均；
- * 只有一邊成立多半是季節起伏，不算。週報晚一到兩週，標題寫明第幾週。
+ * 只有一邊成立多半是季節起伏，不算。週報晚一到兩週，寫明第幾週。
+ * 各疾病的最新週可能不同：各自看新舊，太舊的只列出週次、不列入判斷。
  */
 export function diseaseItem(report: PublicHealthWeek | null, now: number): PlainItem {
   const read = (report?.diseases ?? []).flatMap((d) => {
@@ -368,17 +369,18 @@ export function diseaseItem(report: PublicHealthWeek | null, now: number): Plain
     if (last == null) return [];
     const before = spark.slice(0, -1).filter((v): v is number => v != null);
     const rising = before.length > 0 && last > before.reduce((a, b) => a + b, 0) / before.length;
-    return [{ d, last, high: d.yoy != null && d.yoy >= 20 && rising, week: d.week ?? report!.week }];
+    const week = d.week ?? report!.week, thursday = isoWeekThursdayMs(week, now);
+    return [{ d, last, high: d.yoy != null && d.yoy >= 20 && rising, week, stale: thursday === null || now - thursday > 24 * DAY }];
   });
-  const at = isoWeekThursdayMs(report?.week ?? 0, now);
-  if (!read.length || at === null) return unknownItem("disease", "傳染病", "疾病週報讀不到，無法判斷");
-  if (now - at > 24 * DAY) return unknownItem("disease", "傳染病", `週報停在第 ${report!.week} 週，太舊無法判斷`);
-  const compared = read.filter((r) => r.d.yoy != null);
-  const high = read.filter((r) => r.high);
+  if (!read.length || isoWeekThursdayMs(report!.week, now) === null) return unknownItem("disease", "傳染病", "疾病週報讀不到，無法判斷");
+  const fresh = read.filter((r) => !r.stale);
+  if (!fresh.length) return unknownItem("disease", "傳染病", `週報停在第 ${report!.week} 週，太舊無法判斷`);
+  const compared = fresh.filter((r) => r.d.yoy != null);
+  const high = fresh.filter((r) => r.high);
   const versus = (y: number | null) => (y == null ? "去年同週沒有資料" : Math.abs(y) < 1 ? "和去年同週差不多" : `比去年同週${y > 0 ? "多" : "少"} ${fmt(Math.abs(y))}%`);
   const rows = [
-    ...read.map((r) => ({ label: r.d.label, text: `急診 ${fmt(r.last)} 人次，${versus(r.d.yoy)}` })),
-    { label: "怎麼看", text: `疾管署第 ${report!.week} 週的急診人次，週報會晚一到兩週，不是今天的數字` },
+    ...read.map((r) => ({ label: r.d.label, text: r.stale ? `週報停在第 ${r.week} 週，太舊不列入判斷` : `第 ${r.week} 週急診 ${fmt(r.last)} 人次，${versus(r.d.yoy)}` })),
+    { label: "怎麼看", text: "疾管署每週的急診人次，週報會晚一到兩週，不是今天的數字" },
   ];
   if (!compared.length) return { ...unknownItem("disease", "傳染病", "去年同週沒有資料，還不能比"), tag: NO_HISTORY, rows };
   const names = (list: typeof read) => list.map((r) => r.d.label).join("、");

@@ -36,3 +36,25 @@ it("射擊公告：只算今天在時段內的，同一則多塊範圍只算一�
   expect(firingItem([], now).title).toBe("今天沒有海上射擊公告");
   expect(firingItem(null, now).tag).toBe("無法判斷");
 });
+
+it("傳染病：各自看週次：停更的不列入判斷，並寫出真正的週次", () => {
+  const at = Date.parse("2026-12-22T10:00:00+08:00");
+  const row = (label: string, week: number, yoy: number | null, spark: number[]) =>
+    ({ id: label, label, value: spark[spark.length - 1], yoy, spark, note: "", color: "#fff", week }) as unknown as PublicHealthWeek["diseases"][number];
+  const report = (...diseases: PublicHealthWeek["diseases"]) => ({ week: 50, diseases }) as unknown as PublicHealthWeek;
+  const flu = row("類流感", 50, 0, [100, 100]);
+
+  const mixed = diseaseItem(report(flu, row("腸病毒", 44, 80, [100, 200])), at);
+  expect(mixed.state).toBe("normal");
+  expect(mixed.title).not.toContain("腸病毒");
+  expect(mixed.rows.find((r) => r.label === "腸病毒")?.text).toContain("第 44 週");
+  expect(mixed.rows.find((r) => r.label === "腸病毒")?.text).toContain("不列入判斷");
+
+  // 都還算新、但週次不同：照樣判斷，各自標週次
+  const near = diseaseItem(report(flu, row("腸病毒", 49, 80, [100, 200])), at);
+  expect(near.state).toBe("unusual");
+  expect(near.rows.find((r) => r.label === "腸病毒")?.text).toContain("第 49 週");
+
+  // 新的那種沒有去年可比時，不可改拿停更的來下結論
+  expect(diseaseItem(report(row("類流感", 50, null, [100, 100]), row("腸病毒", 44, 80, [100, 200])), at).state).toBe("unknown");
+});

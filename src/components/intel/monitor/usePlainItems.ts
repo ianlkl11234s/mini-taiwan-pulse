@@ -1,3 +1,4 @@
+import { fetchGatherings } from "./gatherings";
 import { useCallback, useMemo } from "react";
 import { fetchFoodPriceDaily, fetchFoodPriceSummary, fetchPlaActivityHistory, fetchPublicHealthWeekly, fetchSignalsTimeline, fetchTraDelaySummary, type PressureIndexNow } from "../../../data/intelLoaders";
 import { fetchErWaitTotal14d } from "../../../data/erHospitalLoader";
@@ -65,6 +66,7 @@ export function usePlainItems(scope: BriefTopic | null, input: PlainInputs, now:
   const network = useSource(life, "network", 5, loadNetwork);
   const disease = useSource(life, "disease", 6 * 60, fetchPublicHealthWeekly);
   const signals = useSource(true, "signals", 5, fetchPublicSignals);
+  const gatherings = useSource(on("社會"), "gatherings", 60, fetchGatherings);
   const drug = useSource(life, "drug", 60, fetchDrugShortage);
   const ships = useSource(on("威脅"), "ships", 60, loadShips);
   // 檔案較大，總覽不讀
@@ -112,14 +114,14 @@ export function usePlainItems(scope: BriefTopic | null, input: PlainInputs, now:
       () => securityItems(watch, now, { ships: ships.data, signals: signals.data, firing: scope === "威脅" ? firing.data : undefined }),
       [watch, now, ships.data, signals.data, firing.data, scope],
     ),
-    社會: useMemo(() => socialItems({ trending, news, health, signals: signals.data }, now), [trending, news, health, signals.data, now]),
+    社會: useMemo(() => socialItems({ trending, news, health, signals: signals.data, gatherings: gatherings.data }, now), [trending, news, health, signals.data, gatherings.data, now]),
   };
   const wait: Record<BriefTopic, boolean> = {
     民生: [outages, drought, er, food, network, disease, drug, signals].some((q) => q.wait) || power.status === "unknown",
     交通: [roads, freeway, rail, flights, signals].some((q) => q.wait) || pressure.status === "unknown",
     災防: [roads, rain, flood, rivers, limits, quakes, air, forecast, weather].some((q) => q.wait) || alertsWait,
     威脅: (["plaBoard", "vesselZone", "isrSatellitePasses"] as const).some((k) => watch[k] === undefined) || ships.wait || firing.wait || signals.wait,
-    社會: newsWait || signals.wait,
+    社會: newsWait || signals.wait || gatherings.wait,
   };
   return (Object.keys(groups) as BriefTopic[]).filter(on).map((topic) => ({ topic, items: groups[topic], loading: wait[topic] }));
 }
