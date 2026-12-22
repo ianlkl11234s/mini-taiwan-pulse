@@ -21,6 +21,7 @@ import { MARITIME_BOUNDARY_TYPES, MARITIME_BOUNDARY_SOURCE_NOTE } from "../../da
 import { isobathLegendRows, ISOBATH_ATTRIBUTION } from "../../data/isobathTypes";
 import { MARINE_OBSERVATION_STATUS_STYLES } from "../../hooks/useMarineObservationLayer";
 import { DenseHeatmapLegendRow, FireCatRows } from "./legendShared";
+import { SourcePauseNotice } from "./SourcePauseNotice";
 import { useLocale } from "../../state/localeStore";
 import { enumLabel } from "../../i18n/dataText";
 
@@ -272,6 +273,7 @@ export function AisstreamVesselsLegend() {
   return (
     <div>
       <LegendTitle zh={i18n.t("legend.maritime.aisTitle")} />
+      <SourcePauseNotice layerKey="aisstreamVessels" />
       <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
         <SwatchDot color={"#22d3ee"} />
         <span style={{ fontSize: FONT_SIZE.xs, color: t.textMuted }}>{i18n.t("legend.maritime.aisRow")}</span>

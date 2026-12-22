@@ -1051,6 +1051,8 @@ export type GeneratedStaticKey =
   | "legend.common.noData"
   | "legend.common.notProvided"
   | "legend.common.other"
+  | "legend.common.sourcePaused"
+  | "legend.common.sourcePausedAreas"
   | "legend.culture.accDensityNote"
   | "legend.culture.accDensityTitle"
   | "legend.culture.accOsmNote"
