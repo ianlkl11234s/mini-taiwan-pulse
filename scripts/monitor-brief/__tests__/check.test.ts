@@ -18,6 +18,13 @@ it("沒有來源、來源不在清單、把原因說死都不發布", () => {
   expect(run("據報導，雞蛋產量減少。", [0, 7]).notes).toHaveLength(0);
   expect(run("因為雞蛋產量減少，所以變貴。").rejected[0]).toContain("說死");
 });
+it("別的縣市的新聞不能拿來解釋這件事；半形逗號改全形", () => {
+  const water = item({ id: "water", title: "15 個縣市有地方停水", facts: ["苗栗竹南鎮 5,536 戶", "台中北屯區", "範圍：臺北市未涵蓋"] });
+  const note = (text: string) => review({ notes: [{ item: 0, text, sources: [0] }] }, [water], [[src]]);
+  expect(note("據報導，高雄因工程停水。").rejected[0]).toContain("高雄");
+  expect(note("據報導，臺北停水。").notes).toHaveLength(0);
+  expect(note("據報導,臺中與苗栗因工程停水。").notes[0]!.text).toBe("據報導，臺中與苗栗因工程停水。");
+});
 it("不接受連結與標記，連結一律由程式填", () => {
   expect(run("據報導詳見 https://evil.example").notes).toHaveLength(0);
   expect(run("據報導<b>減產</b>").notes).toHaveLength(0);
