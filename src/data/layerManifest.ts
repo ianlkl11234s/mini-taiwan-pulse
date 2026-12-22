@@ -3677,7 +3677,7 @@ const STATIC_LAYER_MANIFEST = {
     source: { kind: "supabase", sourceId: "sports-event-venues", fallbackUrl: "./geo/_empty.geojson" },
     legend: "sportsEvents",
     popup: "sportsEventVenue",
-    params: { count: 6, kinds: ["multiSelect", "multiSelect", "select", "multiSelect", "slider", "slider"] },
+    params: { count: 7, kinds: ["multiSelect", "multiSelect", "select", "multiSelect", "select", "slider", "slider"] },
     description: "全台路跑、馬拉松、單車、鐵人等運動賽事，一個場館一個點，點的大小＝依目前篩選（類別、狀態、期間、月份）算出的場數；空心點＝只知道大概位置。點開列出該場館的活動並連回原始頁面。",
     topics: ["運動休閒", "路跑", "馬拉松", "單車", "賽事", "活動"],
   },

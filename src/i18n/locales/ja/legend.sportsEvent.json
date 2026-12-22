@@ -2,6 +2,8 @@
   "legend.sportsEvent.title": "スポーツ大会の会場",
   "legend.sportsEvent.venue": "会場（地名・住所で位置特定）",
   "legend.sportsEvent.approximate": "おおよその位置（郷鎮レベル、会場ではない）",
+  "legend.sportsEvent.categoryTitle": "色＝現在の絞り込みで会場ごとに最も多い種目",
+  "legend.sportsEvent.mixed": "複数の種目が同数",
   "legend.sportsEvent.sizeTitle": "点の大きさ＝現在の絞り込みでの大会数",
   "legend.sportsEvent.filtered": "現在の絞り込み：{venues} か所、{activities} 大会。",
   "legend.sportsEvent.unlocated": "ほかに位置を特定できない {count} 大会は表示していません。",
