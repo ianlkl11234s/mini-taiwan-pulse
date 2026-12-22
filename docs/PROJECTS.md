@@ -1,7 +1,7 @@
 # 專案追蹤總表
 
 > **現況入口（單一入口）**：開場用 `npm run resume -- <ID 或主題>` 定位，需要細節再查 BACKLOG 對應主題群。一列一專案，只放指標，不重抄細節。
-> 最後盤點：2026-12-22 全面盤點，收尾計畫見「現在最該注意」。最近發版：2026-12-22 v2.71.0。更早的紀錄在 [archive](archive/2026-12-22/projects-closed.md)。
+> 最後盤點：2026-12-22 全面盤點，收尾計畫見「現在最該注意」。最近發版：2026-12-22 v2.72.0。更早的紀錄在 [archive](archive/2026-12-22/projects-closed.md)。
 > 自動檢查：`npm run check:entry-docs`（規則與標記寫法見 [memory README](../.claude/memory/README.md)「入口文件自動檢查」）；期限過了要寫〔結果 YYYY-MM-DD：…〕或刪列（過期只警告、不讓 CI 紅；開場 hook 會提醒）。
 
 與其他文件的分工（mini-taiwan-pulse 是整個 Pulse 生態系的總 PM）：
@@ -111,7 +111,7 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 | 專案 | 狀態 | Tier | 做到哪 | 下一步 | 正本 | 最後進展 |
 |---|---|---|---|---|---|---|
 | Agent 分析能力（ADR-0022 A→B→C） | 🟡 | 北極星:AI | **2026-12-22**：研究結果比較與排行定位已隨 v2.70.0 上線；倉庫仍是 `20261206T123030Z`，近兩週新圖層都查不到；12-20 的 MCP 與 gateway 修改只在站主電腦（WIP-SAVE-1）。 12-20 主地圖加入研究紀錄、圖表定位與事故比較。本機 Codex 工具上圖與撤權通過，Claude Code 驗至連線，未部署。 A（空間統計）10-21、B 10-23 上線；多國議題 2 P0–P5 10-29 上線；framingCheck（#881）隨 v2.27.0 上線；11-10：MCP #107 部署、發版關卡（#108～#111）、入倉守門接 CI（#999）、DuckDB 1.5.3 重發（pulse-data #104）；**12-01 AI 跨夜**：新核心工具讀即時資料（`pulse_live_read`）、比較操作（`pulse_set_compare`）、最佳設點與設施停擺（`pulse_location_allocation`，ADR-0022 C 第一期），取景預設 auto、畫不出時回報原因、指定分頁不改接；核心 27 支；正式 MCP 已更新到 2826be0；站主限定 119／警廣經站主分頁代取（ADR-0028，gateway 已部署） | WIP-SAVE-1 備份 → WH-NEXT 重組倉庫 → AI-1220 兩端口語新題驗收。 下一步先做兩端口語新題驗收。另追蹤視覺化、客戶隔離與 Slack 測試。 倉庫重組已完成：倉庫 `20261117T052230Z`（11-17） 上線（新增菲 55／越 43／韓 10／英 5 表、個資表重發、南韓與愛爾蘭口徑已生效；殘留題站主 11-30 決定維持（已關閉））；MCPD-2 wh-N 重連後覆寫（analysis-prod 已於 12-01 更新到含 #118 的 main，待正式分頁實測，見 AI-1201）；AG-15 外國入倉基礎（英國已完成，剩英國第 1 層與加拿大）；南韓、愛爾蘭排名人均 12-01 實跑通過； 口徑兩批（pulse-data #106、#112；KR 20／52、IE 24／70）已合，已隨倉庫 `20261117T052230Z` 生效（11-17）；FR-WH ANFR 表國別；OWNV-1 開放他人使用前的條件；Agent 截圖自檢排 gateway 部署（已移候選池）；C（p-median）未動工。（倉庫 20261110T084641Z 已含愛爾蘭 70、南韓 52、英國 1 張表與四國統計；圖層總表涵蓋全部國家已隨 v2.35.0 上線（#976）；搜尋排序 key 11-10 換新已恢復）；AI 跨夜後續見 BACKLOG AI-1201、WH-NEXT | BACKLOG AI-1220、AI-1220-VIZ、AI-1220-MCP、AI-1220-SL； ADR-0022；`../.gis-agent-system/roadmap/status/agent-analysis-runbook.md`；BACKLOG I 群；`../.gis-agent-system` 分支 journal/ai-overnight-20261201 `projects/2026-12-01-ai-overnight/PLAN.md` | 2026-12-22 |
-| Monitor 分區觀察 | 🟡 | 北極星:好用 | 正式站是舊版（新聞流與卡片）。民生、交通、水情、災防、威脅、社會分區與歷史回放（#1604）只在 develop，只有繁中分割模式；台水停水、河川警戒、桃機異動三源只有開發版能讀，正式版會整塊隱藏 | MON-QA 實機與登入驗收 → 接上三個來源（MON-FEEDS，站主 12-22 決定和修正一起做完同版發）→ 發版；水情修正 #1607 站主同意合；之後 MON-HISTORY | BACKLOG K 群 MON-*；[`features/monitor-split/README.md`](./features/monitor-split/README.md) | 2026-12-22 |
+| Monitor 分區觀察 | 🟡 | 北極星:好用 | 正式站 v2.72.0：繁中分割模式先用白話回答有沒有異常、哪裡、為什麼、跟平常比（民生、交通、災害與天氣、國家安全、社會），原圖表保留（#1614）；天氣用氣象署公開檔；桃機與警戒水位改讀台灣 VM 的檔案（#1617）；停水歷史 12-22 起每小時累積；AI 補充說明由 delegate-box 產生，標示測試中 | MON-QA 實機與登入驗收；停水「跟平常比」等 2027-01-19 滿 28 天；之後 MON-HISTORY | BACKLOG K 群 MON-*；[`features/monitor-split/README.md`](./features/monitor-split/README.md) | 2026-12-22 |
 | 12 月新圖層收尾（18 國補洞、馬爾他、東南亞五國、台灣交通執法／學校／能源） | 🟡 | 底線:資料正確 | v2.62.0～v2.69.0 全部已上線（圖層 2,661→3,363）；沒有逐層看過畫面、還沒進分析倉庫 | PR-SWEEP-1 合併錯誤修正 → VIS-PACK-1 目視 → WH-NEXT 入倉 | BACKLOG PR-SWEEP-1、VIS-PACK-1、WH-NEXT | 2026-12-22 |
 | 站上 AI 接分析倉庫 | 🟡 | 北極星:AI | 設計文件 mini #1136；站主 2026-11-23 決定最低限度（3–4 個參數化工具、訪客自備金鑰、先只開站主、不開自由 SQL） | 實作未開始；先等 D1 技術路線決定（見「站主待決」），再依 DESIGN.md 開第一個工具 | BACKLOG SAI-1；[`features/site-ai-warehouse/DESIGN.md`](./features/site-ai-warehouse/DESIGN.md) | 2026-11-23 |
 | BYOK 對話預設模型 | 🔵 | 北極星:AI | — | 決定預設是否改中階檔（原 BC-3） | BACKLOG SAI-1；[`features/byok-chat/`](./features/byok-chat/) | 2026-10-16 |
