@@ -1,11 +1,12 @@
 import { useSyncExternalStore } from "react";
 import { FONT_DATA, FONT_SIZE } from "../../styles/designTokens";
 import { Row, Title, PopupScroll } from "./shared";
-import { useFeatureTheme } from "./featureTheme";
+import { useFeatureTheme, LIGHT_FEATURE } from "./featureTheme";
+import { MAP_CATEGORICAL } from "../../map/categoricalPalette";
 import { useLocale } from "../../state/localeStore";
 import { placeName } from "../../i18n/placeText";
 import {
-  GATHERINGS_LAYER_COLOR, GATHERING_CATEGORIES, GATHERING_STATUS_KEYS,
+  GATHERING_CATEGORIES, GATHERING_STATUS_KEYS,
   gatheringCategoryBucket, isGatheringStopped, safeHttpUrl, type GatheringEvent,
 } from "../../data/publicGatheringTypes";
 import { getGatheringsSummary, subscribeGatheringsSummary } from "../../data/publicGatheringsLoader";
@@ -37,11 +38,15 @@ export function PublicGatheringPanel({ props }: { props: Record<string, unknown>
   const events: readonly GatheringEvent[] = summary?.state === "ok"
     ? (summary.eventsByPlace.get(String(props.id ?? "")) ?? [])
     : parseEvents(props.events);
+  // 標題色點＝地圖上那個點的顏色
+  const dark = t !== LIGHT_FEATURE;
+  const main = GATHERING_CATEGORIES.find((c) => c.value === props.main);
+  const dot = main ? main.color[dark ? "dark" : "light"] : MAP_CATEGORICAL.neutral[dark ? "dark" : "light"];
   const county = typeof props.county === "string" ? placeName(props.county, i18n) : "";
   const town = typeof props.town === "string" ? props.town : "";
   return (
     <>
-      <Title color={GATHERINGS_LAYER_COLOR}>{(typeof props.place === "string" && props.place) || tr("popup.publicGathering.untitledPlace")}</Title>
+      <Title color={dot}>{(typeof props.place === "string" && props.place) || tr("popup.publicGathering.untitledPlace")}</Title>
       <Row label={tr("popup.publicGathering.area")} value={[county, town].filter(Boolean).join(" ")} />
       <Row label={tr("popup.publicGathering.count")} value={String(events.filter((e) => !isGatheringStopped(e)).length)} mono />
       {events.length === 0 && (
