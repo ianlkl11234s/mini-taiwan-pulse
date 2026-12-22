@@ -44,7 +44,34 @@ describe("fetchMicroSensorSources", () => {
 describe("microSensorSourceLabelKey", () => {
   it("已知來源有顯示名、未知來源回 null", () => {
     expect(microSensorSourceLabelKey("taichung")).toBe("popup.air.sourceTaichung");
+    expect(microSensorSourceLabelKey("colife_epa")).toBe("popup.air.sourceColifeEpa");
     expect(microSensorSourceLabelKey("lass_airbox")).toBeNull();
     expect(microSensorSourceLabelKey("moenv_iot")).toBeNull();
+  });
+});
+
+describe("fetchMicroSensorsLatest", () => {
+  afterEach(() => rpc.mockReset());
+
+  // 每題重新載入模組，避開上一題的 5 分鐘快取
+  const load = async () => { vi.resetModules(); return (await import("../microSensorsLoader")).fetchMicroSensorsLatest(); };
+
+  const row = (source: string, pm25: number | null) => ({
+    device_id: source, source, area: null, app: null, site_name: null, lon: 121, lat: 25,
+    observed_at: "2026-12-22T06:00:00+00:00", pm25, pm10: null, pm1: null, temperature: null, humidity: null,
+  });
+
+  it("packed 版不存在時退回舊函式（migration 594 未套，整層不壞）", async () => {
+    rpc.mockImplementation((name: string) => Promise.resolve(name === "get_micro_sensors_latest_packed"
+      ? { data: null, error: { code: "PGRST202", message: "Could not find the function" } }
+      : { data: [row("taichung", 12)], error: null }));
+    await expect(load()).resolves.toMatchObject([{ source: "taichung", pm25: 12 }]);
+  });
+
+  it("packed 版的陣列照收：缺值保持 null、下架的 LASS 濾掉", async () => {
+    rpc.mockResolvedValue({ data: [row("colife_epa", null), row("lass_airbox", 3)], error: null });
+    await expect(load()).resolves.toMatchObject([{ source: "colife_epa", pm25: null }]);
+    expect(rpc).toHaveBeenCalledTimes(1);
+    expect(rpc).toHaveBeenCalledWith("get_micro_sensors_latest_packed");
   });
 });

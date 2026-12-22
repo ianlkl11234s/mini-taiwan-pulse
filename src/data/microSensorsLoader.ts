@@ -1,8 +1,11 @@
 /**
- * microSensorsLoader — 微型感測器：臺中市（source='taichung'）。
+ * microSensorsLoader — 微型感測器：環境部 PM2.5（source='colife_epa'）＋臺中市（source='taichung'）。
  * LASS AirBox（source='lass_airbox'）2026-09-01 起上游停更，2026-12-22 站主決定下架：點位與來源狀態都濾掉
  *
- * - get_micro_sensors_latest：每裝置最新一筆，只回最近 1 小時內有觀測的點（gis-platform mig 573）。
+ * - get_micro_sensors_latest_packed：每裝置最新一筆，只回最近 1 小時內有觀測的點，整包一個 jsonb
+ *   （gis-platform mig 594；約 1 萬列，不受 PostgREST 列數上限影響）。migration 未套時退回
+ *   get_micro_sensors_latest（mig 573，只有臺中）。
+ * - 環境部感測器只有 PM2.5：溫度／濕度是 NULL。與臺中裝置代碼相同的感測器由 DB 去重（臺中優先）。
  * - get_micro_sensor_sources：每個來源的最新上游觀測時間（mig 573），圖例據此顯示「來源停更」。
  *   migration 未套時函式不存在 → 回空陣列、不顯示提示，圖層照常。
  */
@@ -60,7 +63,9 @@ async function fetchMicroSensorsLatestUncached(): Promise<MicroSensor[]> {
   const { data, error } = await withLoading(
     "micro-sensors:latest",
     "微型感測器",
-    supabase.rpc("get_micro_sensors_latest"),
+    Promise.resolve(supabase.rpc("get_micro_sensors_latest_packed")).then((res) =>
+      res.error && isMissingRpc(res.error) ? supabase.rpc("get_micro_sensors_latest") : res,
+    ),
   );
   if (error) throw new Error(`get_micro_sensors_latest: ${error.message}`);
   return ((data ?? []) as RawRow[]).filter((r) => !RETIRED_SOURCES.has(r.source)).map(toSensor);
@@ -108,6 +113,7 @@ export function buildMicroSensorsGeoJSON(sensors: MicroSensor[]): GeoJSON.Featur
 
 /** 已知來源 → 顯示名 i18n key（popup「來源」列與圖例提示共用）；未知來源顯示原值 */
 export const MICRO_SENSOR_SOURCE_LABEL_KEYS = {
+  colife_epa: "popup.air.sourceColifeEpa",
   taichung: "popup.air.sourceTaichung",
 } as const satisfies Record<string, MessageKey>;
 

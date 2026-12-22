@@ -72,7 +72,7 @@
   "legend.environment.humMoist": "70–80%（湿潤）",
   "legend.environment.humDamp": "80–90%（多湿）",
   "legend.environment.humVeryDamp": "≥ 90%（非常に湿潤）",
-  "legend.environment.microFoot": "台中市マイクロセンサー・直近1時間以内の最新値",
+  "legend.environment.microFoot": "環境部と台中市のマイクロセンサー・直近1時間以内の最新値・気温と湿度は台中市のみ",
   "legend.environment.urbanHeatHeader": "{label}（{unit}）",
   "legend.environment.urbanLabel0": "ヒートアイランド強度 ΔT",
   "legend.environment.urbanLabel1": "地表面温度（絶対値）",

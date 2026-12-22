@@ -1,5 +1,5 @@
 /**
- * useMicroSensorsLayer — 微型感測器（臺中市；LASS AirBox 2026-09-01 起上游停更，2026-12-22 下架）
+ * useMicroSensorsLayer — 微型感測器（環境部＋臺中市；LASS AirBox 2026-09-01 起上游停更，2026-12-22 下架）
  *
  * 不聚合：~456 點全部直出，樣式照 R2 點樣式（pointRadius M × sizeScale + pointStrokePaint）。
  *
