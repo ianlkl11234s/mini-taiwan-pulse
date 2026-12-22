@@ -2751,3 +2751,13 @@ DATA_SCOPE（12 assets＋coverage＋privacy boundary）／PRINCIPLES（wrap-up v
 
 - 站主同意 12-18 REFLECTIONS 的升級提議。data-collectors #295：`utils/day_coverage`（第一筆晚於 00:30 或整天沒資料＝不完整）、`scripts/check_day_complete.py`（唯讀，exit 1）、`backfill_satellite_passes.py` 預設跳過不完整日並新增 `--refresh-isr`。測試用 11-18 真實形狀先紅後綠；正式 DB 實測抓到 satellite_passes 11-18（06:28）、vessel_watch_positions 06-21（05:50）。文字規則 LESSONS §8-12 改指向工具。
 
+## 2026-12-22：多國資料成本盤點與本機原始檔備份清理
+
+- 結論：多國資料的雲端儲存費很小，瓶頸是 Mac 硬碟。252 包沒有備份的外國原始檔已上傳 S3，讀回 4,160 檔逐檔比 sha256 全部相同後才移走。
+- 做法有效：備份包用串流讀進 tarfile 比對，不落地；資料夾對得上不等於內容齊全（第一批有 4.3 GB 在同資料夾但不在包裡）。
+- 踩坑：把成品檔列入可移除時，沒先查發包程式會讀哪些檔，收尾讀 country-landing.md 才看到規則。查 `build_warehouse.py` 確認 PMTiles 會略過，另外 7 個 geojson／json 已從 S3 補回並核對雜湊。下次清 `data/processed` 前先查讀取端。
+- 踩坑：用 lock 清單比對網站圖磚時 44 個沒對上，換成 S3 大小＋ETag 後只剩 9 個。沒對上的比例偏高時先懷疑比對法。
+
+### Memory output
+
+- BACKLOG 新增 ST-RAW-1、ST-EC2-1；本段。
