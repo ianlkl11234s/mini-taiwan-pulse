@@ -72,7 +72,7 @@
   "legend.environment.humMoist": "70–80% (moist)",
   "legend.environment.humDamp": "80–90% (damp)",
   "legend.environment.humVeryDamp": "≥ 90% (very humid)",
-  "legend.environment.microFoot": "LASS AirBox / Taichung City micro sensors · latest reading within the past hour",
+  "legend.environment.microFoot": "Taichung City micro sensors · latest reading within the past hour",
   "legend.environment.urbanHeatHeader": "{label} ({unit})",
   "legend.environment.urbanLabel0": "Heat island intensity ΔT",
   "legend.environment.urbanLabel1": "Absolute land surface temperature",

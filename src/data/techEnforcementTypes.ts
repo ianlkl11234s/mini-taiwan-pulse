@@ -9,6 +9,8 @@ import { MAP_CATEGORICAL } from "../map/categoricalPalette";
 import { allMultiSelectBitmask, selectedMultiSelectValues } from "./multiSelectMapbox";
 
 const OGDL_TW = "政府資料開放授權條款第1版";
+/** 區間測速：與 twSectionSpeedSegmentsDescriptor.license 同一保留語（SourceFooter 只顯示 license 字串，不可少講）。 */
+const OGDL_TW_SPEED_ZONE = `${OGDL_TW}；雲林與宜蘭縣平台授權未逐檔確認`;
 
 /** 圖例＝設備類型 equip_primary（取締項目可多選，不適合當圖例分類）。 */
 // 色取 MAP_CATEGORICAL（C-5 類別色盤，暗底版；色相分明、色弱模擬已驗證），不自挑 hex；未載設備類型用中性色。
@@ -48,7 +50,7 @@ export const TECH_ENFORCEMENT_SOURCE = {
 /** 區間測速推算路段（speedZoneSegment）來源：每筆帶 src_url（各縣市平台頁）；機關與授權是圖層層級常數。 */
 export const SPEED_ZONE_SEGMENT_SOURCE = {
   source_org: "各縣市政府警察局區間測速設置地點清單（路線為本站依里程牌、道路推算）",
-  license: OGDL_TW,
+  license: OGDL_TW_SPEED_ZONE,
   fetched_at: "2026-12-18",
 } as const;
 export const TECH_ENFORCEMENT_URL = "./police_justice/tw_tech_enforcement/tw_tech_enforcement_20261218.geojson";

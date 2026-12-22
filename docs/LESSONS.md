@@ -151,6 +151,8 @@
 6. **R6 箭頭沒對到軌道**
    → 量距離只差 <0.4px，問題不在座標；根因是底圖切換時 RailTracksHost 沒重建。先量再猜。（REFLECTIONS 2026-10-06～15）
 
+- [國五立體車流](./features/freeway-gantry-replay/n5-3d.md) 的效能比較要在主站同一鏡頭切換原生線色與模型，獨立 Three.js 頁面量不到共用底圖的成本。
+
 **資料與管線**
 7. **警察等時圈從 convex 改 concave(0.5)＋dissolve**
    → 26,644 片降到 73 片、14 MB 降到 5.8 MB，從不能用變成能用，現在是 Mode B 預設。（REFLECTIONS 2026-07-01 警政；[PRINCIPLES「Isochrone Mode B」](../.claude/memory/PRINCIPLES.md#isochrone-mode-b-的預設就是-concave_hull05--buffer--dissolve2026-07-01)）
@@ -188,7 +190,7 @@
 5. **handoff 裡的「預期數字」會過時**，開工前實查。→ [PRINCIPLES「跨主題工作原則」](../.claude/memory/PRINCIPLES.md#跨主題工作原則2026-10-16-從-reflections-升級)
 6. **在 worktree 驗證會靜默 skip 跨 repo 測試**（假綠）。→ [PRINCIPLES「worktree 驗證會靜默 skip 跨 repo 測試」](../.claude/memory/PRINCIPLES.md#worktree-驗證會靜默-skip-跨-repo-測試-p02026-08-20-教訓)
 7. **修資料前先確認寫入端已部署新版**，否則修完又被壞資料蓋回去。→ [PRINCIPLES「跨主題工作原則」](../.claude/memory/PRINCIPLES.md#跨主題工作原則2026-10-16-從-reflections-升級)
-8. **新增 `public/` 子目錄要三處接線**（upload 腳本、pull 腳本、nginx），漏一處就是容器上 404、本機正常。→ [PRINCIPLES「部署資產三處接線」](../.claude/memory/PRINCIPLES.md#部署資產三處接線2026-06-12林班事件)
+8. ~~新增 `public/` 子目錄要三處接線（upload、pull、nginx）~~（容器時代，nginx 已於 #1556 退役）。現在新增資產要進 `deploy/public-assets.lock.json` 並上傳，漏了就是正式站 404、本機正常。→ [PRINCIPLES「部署資產三處接線」](../.claude/memory/PRINCIPLES.md#部署資產三處接線2026-06-12林班事件)
 9. **交給站主跑的遠端指令，先確認它用到的檔已在遠端**（`ssh <host> 'ls -l <路徑>'`）；部署腳本用寫死清單打包時，新腳本要確認在清單內。→ [REFLECTIONS 2026-11-18～20 資料來源追蹤](../.claude/memory/REFLECTIONS.md)
 10. **重送佇列要能拆小、要有擱置出口**：固定順序成批重送時，一則壞資料會永久卡住整批（新聞標註 3 則拖住 60 則）。失敗批次對切，單則仍失敗就換備援或擱置。→ [INCIDENTS 2026-12-14](../.claude/memory/INCIDENTS.md)
 11. **收集器換機器（主機 → HiCloud VM）時，要找出讀它本機原始檔的下游**：聲景每日段讀主機 `/data/river_water_level/`，水利署收集器 11-30 搬走後，每日檔 natural 族連續被暫擋、即時河川族一直是 `no_new_data`，只有一行 WARNING。搬機前 `git grep` 收集器名稱找 `RawSource`／`LOCAL_DATA_DIR` 讀者；下游改讀 S3 歸檔時，排程要晚於 VM 的歸檔時間（03:37 → 每日段改 04:10）。→ [REFLECTIONS 2026-12-18](../.claude/memory/REFLECTIONS.md)

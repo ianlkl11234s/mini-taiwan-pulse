@@ -1,3 +1,4 @@
+import { useWatchValue } from "./monitorTopics";
 import { useCallback, useMemo, useState } from "react";
 import { FONT_CJK, FONT_DATA } from "../intelTokens";
 import { FONT_SIZE, RADIUS } from "../../../styles/designTokens";
@@ -323,6 +324,17 @@ export function IsrSatellitePassCard({ open = true }: { open?: boolean }) {
     v2 && report && report.latestValidDay && report.freshness !== "fresh" ? { ...report, freshness: "fresh" } : report,
     state,
   );
+  const watchValue = useMemo(() => {
+    if (query.status !== "ready" || latest.kind !== "ready" || latest.day === null || latest.passCount === null) return null;
+    return {
+      day: latest.day,
+      value: latest.passCount,
+      history: (report?.rows ?? [])
+        .filter((row) => row.day <= latest.day!)
+        .map((row) => ({ day: row.day, value: row.passCount === 0 && report?.scopeCoverageComplete !== true ? null : row.passCount })),
+    };
+  }, [latest.day, latest.kind, latest.passCount, query.status, report?.rows, report?.scopeCoverageComplete]);
+  useWatchValue("isrSatellitePasses", watchValue);
   const windowRows = useMemo(
     () => selectIsrPassWindow(
       report?.rows ?? [],

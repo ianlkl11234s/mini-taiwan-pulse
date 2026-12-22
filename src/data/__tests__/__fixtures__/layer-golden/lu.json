@@ -1222,13 +1222,18 @@
           {
             "label": "Dudelange 供應區",
             "value": "Dudelange"
+          },
+          {
+            "label": "供應商未標註",
+            "value": "other_brand"
           }
         ],
         "type": "multiSelect",
         "value": [
           "Creos",
           "SUDenergie",
-          "Dudelange"
+          "Dudelange",
+          "other_brand"
         ]
       },
       {

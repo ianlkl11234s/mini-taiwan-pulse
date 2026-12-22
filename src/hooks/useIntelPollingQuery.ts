@@ -42,6 +42,7 @@ export function applyIntelQueryResult<T>(
 
 interface Options<T> {
   enabled: boolean;
+  foregroundOnly?: boolean;
   queryKey: string;
   intervalMs: number;
   emptyData: T;
@@ -53,7 +54,7 @@ interface Options<T> {
  * 切換後的舊回應不會覆寫新 query。慢請求結束後才排下一輪，避免 interval 堆疊。
  */
 export function useIntelPollingQuery<T>({
-  enabled, queryKey, intervalMs, emptyData, load,
+  enabled, foregroundOnly = false, queryKey, intervalMs, emptyData, load,
 }: Options<T>): IntelQueryState<T> {
   const [state, setState] = useState<IntelQueryState<T>>(() => initialIntelQueryState(emptyData, queryKey));
   const generationRef = useRef(0);
@@ -66,8 +67,12 @@ export function useIntelPollingQuery<T>({
     let timeout: ReturnType<typeof setTimeout> | undefined;
     setState(initialIntelQueryState(emptyData, queryKey));
 
+    const page = foregroundOnly && typeof document !== "undefined" ? document : null;
+    let missed = false;
     const run = () => {
       if (disposed || !enabled || inFlightRef.current) return;
+      missed = page?.hidden === true;
+      if (missed) return;
       inFlightRef.current = true;
       load()
         .then((result) => {
@@ -94,12 +99,17 @@ export function useIntelPollingQuery<T>({
         });
     };
     kickRef.current = run;
-    if (enabled) run();
+    const resume = () => { if (missed && !page?.hidden) run(); };
+    if (enabled) {
+      page?.addEventListener("visibilitychange", resume);
+      run();
+    }
     return () => {
       disposed = true;
+      page?.removeEventListener("visibilitychange", resume);
       if (timeout !== undefined) globalThis.clearTimeout(timeout);
     };
-  }, [enabled, queryKey, intervalMs, emptyData, load]);
+  }, [enabled, foregroundOnly, queryKey, intervalMs, emptyData, load]);
 
   // effect 在 render 後才 reset；此 guard 避免 query 切換的那一幀拿舊範圍資料。
   return state.queryKey === queryKey ? state : initialIntelQueryState(emptyData, queryKey);

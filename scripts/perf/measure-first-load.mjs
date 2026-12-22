@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
- * 開站實際要下載的 JS／CSS 量（B1 P0）。只報告、不擋：永遠 exit 0（除非 dist 不存在或參數錯）。
+ * 開站實際要下載的 JS／CSS 量（B1 P0）。預設只報告；加 --max-gzip-increase 時，gzip 合計超過基準該百分比就 exit 1（CI 用）。
  *
  * 範圍：dist/index.html 的入口 <script type="module">、全部 modulepreload、全部 stylesheet。
  * 不能只看 main-*.js：manifest 在 statisticsText-*.js，由 modulepreload 一起抓，只量 main 會被「搬到別的 preload chunk」騙過。
  *
  *   node scripts/perf/measure-first-load.mjs [--dist dist] [--json out.json] [--baseline base.json]
- *                                            [--modules] [--summary]
+ *                                            [--modules] [--summary] [--max-gzip-increase 10]
  *
  *   --json      寫出 JSON（total、files、top10、modules）
  *   --baseline  與先前的 JSON 比較，印出差異
@@ -229,3 +229,17 @@ console.log(text);
 const jsonOut = opt("--json");
 if (jsonOut) writeFileSync(jsonOut, JSON.stringify(result, null, 2) + "\n");
 if (flag("--summary") && process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, text + "\n");
+
+const maxIncrease = opt("--max-gzip-increase");
+if (maxIncrease !== undefined) {
+  const limit = Number(maxIncrease);
+  const baseGzip = baselinePath ? JSON.parse(readFileSync(baselinePath, "utf8")).total?.gzip : undefined;
+  if (!Number.isFinite(limit) || limit < 0 || !(baseGzip > 0)) {
+    console.error("--max-gzip-increase 要搭配數字與有 total.gzip 的 --baseline");
+    process.exit(2);
+  }
+  if (total.gzip > baseGzip * (1 + limit / 100)) {
+    console.error(`\n開站下載量 gzip ${mb(total.gzip)}，比基準 ${mb(baseGzip)} 多超過 ${limit}%。把新程式改成用到才載入；確定要接受才更新基準（docs/ci.md §10）。`);
+    process.exit(1);
+  }
+}

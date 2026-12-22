@@ -1,6 +1,6 @@
 # 垃圾車 OSRM Map-matching 設計文件（Phase 3）
 
-> 狀態：**程式碼骨架已完成，待部署 / 回填 / 視覺驗證**（2026-05-07）
+> 狀態：**已上線**（見 BACKLOG 已關閉段）；本檔是 2026-05-07 的規劃紀錄
 > 前提：Phase 1+2 已完成（migration 071 + Catmull-Rom + stop snapping）
 > 目標：把垃圾車 GPS 軌跡精確 snap 到實際馬路網，徹底解決「視覺穿牆」感
 > 多城市可復用：本設計從第一行就支援 cities []

@@ -1,5 +1,5 @@
 /**
- * useMicroSensorsLayer — 微型感測器（LASS AirBox＋臺中市）
+ * useMicroSensorsLayer — 微型感測器（臺中市；LASS AirBox 2026-09-01 起上游停更，2026-12-22 下架）
  *
  * 不聚合：~456 點全部直出，樣式照 R2 點樣式（pointRadius M × sizeScale + pointStrokePaint）。
  *
@@ -12,7 +12,7 @@
  *  - 不跟 timeline replay（資料量大，Phase 2 會做 hourly pre-aggregate 再支援）
  */
 
-const REFRESH_INTERVAL_MS = 5 * 60 * 1000; // 5 分鐘，對齊 LASS collector 頻率
+const REFRESH_INTERVAL_MS = 5 * 60 * 1000; // 5 分鐘，臺中來源每 10 分鐘更新
 
 import { useEffect, useRef } from "react";
 import type { Map as MapboxMap, CircleLayer, GeoJSONSource } from "mapbox-gl";
@@ -100,7 +100,7 @@ export function useMicroSensorsLayer(
         if (cancelled) return;
         dataRef.current = list;
         loadedRef.current = true;
-        console.log(`[LASS] refreshed ${list.length} sensors @ ${new Date().toLocaleTimeString()}`);
+        console.log(`[microSensors] refreshed ${list.length} sensors @ ${new Date().toLocaleTimeString()}`);
         const map = mapRef.current;
         if (map && map.isStyleLoaded()) {
           const src = map.getSource(SOURCE_ID) as GeoJSONSource | undefined;
@@ -110,7 +110,7 @@ export function useMicroSensorsLayer(
           }
         }
       } catch (err) {
-        console.warn("[LASS] refresh failed", err);
+        console.warn("[microSensors] refresh failed", err);
       } finally {
         loadingRef.current = false;
       }

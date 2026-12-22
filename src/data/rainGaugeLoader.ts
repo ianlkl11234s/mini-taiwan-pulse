@@ -37,6 +37,10 @@ export interface RainGaugeDayRow {
 
 /** latest RPC 保留 null；橋梁門檻不能把缺測當作 0 mm。 */
 export interface RainGaugeLatestRow {
+  county?: string | null;
+  town?: string | null;
+  lat?: number | null;
+  lng?: number | null;
   station_id: string;
   station_name: string | null;
   observed_at: string;

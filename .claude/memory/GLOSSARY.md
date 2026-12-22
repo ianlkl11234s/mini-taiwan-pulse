@@ -105,7 +105,7 @@
 |---|---|---|
 | gis-platform | `../gis-platform` | Supabase migrations |
 | data-collectors | `../data-collectors` | 資料收集（CWA / WRA / TDX / OpenSky）|
-| pulse-api | `../pulse-api` | FastAPI + DuckDB 備援 |
+| pulse-api | `../pulse-api` | FastAPI + DuckDB 備援（已停用） |
 | mini-taipei-v3 | `../mini-taipei-v3` | 鐵道時刻表來源 |
 | taipei-gis-analytics | `../taipei-gis-analytics` | H3 人口/經濟 cube 產生器 |
 | plan-art | `../plan-art` | Flight Arc，記憶框架來源 |

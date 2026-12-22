@@ -35,5 +35,8 @@
   "popup.sportsEvent.grade.C": "Traffic control notice streets",
   "popup.sportsEvent.routeSource": "Traced from organizer course maps or race guides",
   "popup.sportsEvent.untitledVenue": "Unnamed venue",
-  "popup.sportsEvent.untitledRoute": "Unnamed route"
+  "popup.sportsEvent.untitledRoute": "Unnamed route",
+  "popup.sportsEvent.emptyFiltered": "No activities at this venue match the current filters.",
+  "popup.sportsEvent.routeEvidence": "Tracing sources",
+  "popup.sportsEvent.routeEvidenceItem": "Source {n} ({host})"
 }

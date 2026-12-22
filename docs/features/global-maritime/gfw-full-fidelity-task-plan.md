@@ -1,5 +1,7 @@
 # GFW Full-Fidelity Maritime Layers Task Plan
 
+> **2026-12-22 註**：狀態停在 2026-08-26；GFW 小時資料因授權停更（#1535），本檔為歷史紀錄。
+
 **Status**: frontend/collector contract、focused tests 與 production build 已完成；migration 376 與 audit migration 377 已套用 production。v3 shadow S3/Supabase audit 已完成（3,311/3,311 HEAD）；尚未 push、deploy 或 browser 驗收，canonical v2 尚未切換。
 **Created**: 2026-08-26
 **Scope**: `data-collectors` → S3/Cloudflare → `gis-platform` ledger → `mini-taiwan-pulse`

@@ -221,7 +221,7 @@ async function _fetchSignalsTimelineRaw(
   hours: number,
   signals: string[] | undefined,
 ): Promise<SignalsTimelinePoint[]> {
-  if (!supabaseConfigured) return [];
+  if (!supabaseConfigured) throw new Error("Supabase 未設定");
   const { data, error } = await withLoading(
     "intel:signals-timeline",
     "信號時間軸",
@@ -230,11 +230,16 @@ async function _fetchSignalsTimelineRaw(
       p_signals: signals ?? null,
     }),
   );
-  if (error) {
-    console.warn("[Intel] get_signals_timeline failed:", error.message);
-    return [];
-  }
-  return asArray<SignalsTimelinePoint>(data);
+  if (error) throw error;
+  // Migration 312 uses signal_type/hour_bucket/value. Keep the UI contract stable.
+  return asArray<Record<string, unknown>>(data).flatMap(row => {
+    const signal = row.signal_type ?? row.signal;
+    const hour = row.hour_bucket ?? row.hour;
+    const score = requiredFiniteNumber(row.value ?? row.score);
+    if (typeof signal !== "string" || typeof hour !== "string" || !Number.isFinite(Date.parse(hour))
+      || score == null || score < 0 || score > 100) return [];
+    return [{signal, hour, score, level: typeof row.level === "string" ? row.level : null}];
+  });
 }
 const _signalsCache = keyedThunkCache<SignalsTimelinePoint[]>(TTL_SLOW);
 export function fetchSignalsTimeline(

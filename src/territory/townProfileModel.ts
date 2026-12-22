@@ -48,20 +48,45 @@ export interface TownProfilesFile {
   towns: Record<string, TownProfile>;
 }
 
+export type TownProfilesState = { status: "loading" } | { status: "ready"; data: TownProfilesFile } | { status: "error" };
+
 let promise: Promise<TownProfilesFile> | null = null;
-/** 第一次開鄉鎮檔案才抓；註冊 loadingRegistry，失敗可重試（下次呼叫重抓） */
+let profilesState: TownProfilesState = { status: "loading" };
+const profilesListeners = new Set<() => void>();
+function setProfilesState(next: TownProfilesState) {
+  profilesState = next;
+  for (const l of [...profilesListeners]) l();
+}
+/** 面板與地圖共用同一份載入狀態：任一邊重試，兩邊一起更新（useSyncExternalStore 用） */
+export function subscribeTownProfiles(listener: () => void): () => void {
+  profilesListeners.add(listener);
+  return () => { profilesListeners.delete(listener); };
+}
+export function getTownProfilesState(): TownProfilesState { return profilesState; }
+
+/** 第一次開鄉鎮檔案才抓；註冊 loadingRegistry，失敗可重試（下次呼叫重抓）；狀態廣播給所有訂閱者 */
 export function loadTownProfiles(label: string): Promise<TownProfilesFile> {
   if (!promise) {
-    promise = withLoading("territory-town-profiles", label, fetch(TOWN_PROFILES_URL).then((res) => {
+    if (profilesState.status !== "loading") setProfilesState({ status: "loading" });
+    const p: Promise<TownProfilesFile> = withLoading("territory-town-profiles", label, fetch(TOWN_PROFILES_URL).then((res) => {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return res.json() as Promise<TownProfilesFile>;
     }).then((data) => {
       if (!data?._schema?.indicators || !data.towns) throw new Error("town_profiles 契約不符");
       return data;
-    })).catch((err) => { promise = null; throw err; });
+    })).then((data) => { setProfilesState({ status: "ready", data }); return data; },
+      (err) => { promise = null; setProfilesState({ status: "error" }); throw err; });
+    promise = p;
   }
   return promise;
 }
+/** 失敗後重試：清掉狀態重抓，所有訂閱者（面板＋地圖）同步回到載入中 */
+export function retryTownProfiles(label: string): void {
+  if (profilesState.status === "ready") return;
+  loadTownProfiles(label).catch(() => { /* 狀態已進 error，由訂閱者顯示 */ });
+}
+/** 測試用：回到初始狀態 */
+export function resetTownProfilesForTest(): void { promise = null; profilesListeners.clear(); profilesState = { status: "loading" }; }
 
 // ── 區段與列 ──────────────────────────────────────────────────────
 // 章節設定表在 townProfileSections.ts（資料驅動）；這裡只依表組出每段的列與句子
@@ -464,7 +489,7 @@ function extremeFact(town: TownProfile, ctx: ProfileCtx): string | null {
 /** 圖表區塊的標題、年份與一句話（只用鄉鎮檔案本身就有的數字；圖要等圖表資料）；沒有主值的題整塊不出現 */
 export interface BlockModel { id: BlockId; title: string; year: string | null; caption: string | null; hint: string | null; /** 圖下的註記（逐年房價：成交筆數偏少、2026 未滿年） */ footnotes?: string[] }
 /** 小表的一列：名稱、值、一行補充（鄉鎮內幾處、和全國差、場數）、方向名次；缺值寫原因 */
-export interface TableRow { id: string; name: string; value: string | null; aux: string | null; rank: string | null; rankTitle: string | null; missing: string | null; notes: string[]; /** 距離表的列：同一題的完整列（名次文字、位置） */ row: ProfileRow | null }
+export interface TableRow { id: string; name: string; value: string | null; aux: string | null; rank: string | null; rankTitle: string | null; missing: string | null; notes: string[]; /** 距離表的列：同一題的完整列（名次文字、位置） */ row: ProfileRow | null; /** 該列自己的年份：只在表頭沒有共同年份（各列年份不同）時才有，列內顯示 */ year?: string | null }
 export interface TableModel { id: TableId; title: string; year: string | null; rows: TableRow[]; notes: string[] }
 export interface SectionModel { id: SectionId; heading: string; intro: string | null; rows: ProfileRow[]; more: ProfileRow[]; blocks: BlockModel[]; moreBlocks: BlockModel[]; tables: TableModel[]; moreTables: TableModel[]; notes: string[] }
 
@@ -500,7 +525,11 @@ export function buildTable(id: TableId, town: TownProfile, ctx: ProfileCtx): Tab
       return { id: k, name: r.name, value: rowValueText(r), aux, rank: r.rank, rankTitle: r.rankTitle, missing: r.missing, notes: town.asp?.[k]?.n ? [trNote(town.asp[k]!.n!, lang, ctx.schema.aspects2_text)] : [], row: r };
     });
     if (!rows.some((r) => r.value !== null)) return null; // 一個距離都沒有就整張不出現
-    return { id, title: t("territory.profile.table.dist"), year: null, rows, notes: [t("territory.profile.table.distNote")] };
+    // 年份：各列（有年份者）都同一年才放表頭；不同年就各列自己寫，不合併成一個誤導的年份
+    const ys = new Set(rows.filter((r) => r.value !== null && r.row?.year).map((r) => r.row!.year!));
+    const shared = ys.size === 1 ? [...ys][0]! : null;
+    if (shared === null) for (const r of rows) if (r.value !== null) r.year = r.row?.year ?? null;
+    return { id, title: t("territory.profile.table.dist"), year: shared, rows, notes: [t("territory.profile.table.distNote")] };
   }
   if (id === "livestock") {
     const rows: TableRow[] = [];

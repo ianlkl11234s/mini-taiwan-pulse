@@ -208,6 +208,7 @@ function GroupCard({
   const dim = count === 0;
   return (
     <button
+      className="monitor-alert-tile"
       onClick={onClick}
       disabled={dim}
       style={{
@@ -243,6 +244,7 @@ function GroupCard({
         {/* v2：最熱警報詞移到組名同一行右側（字級 S13 下獨立一行放不進固定高格子） */}
         {v2 ? (
           <span
+            className="monitor-alert-term"
             title={topTerm ?? undefined}
             style={{
               fontFamily: FONT_CJK, fontSize: fs(v2, FONT_SIZE.sm), color: theme.p.textMuted,
@@ -444,7 +446,7 @@ export function AlertBoard({ tally, status, lastSuccessAt, series, accent, nowTs
   }
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", height: "100%" }}>
+    <div className="monitor-alert-board" style={{ display: "flex", flexDirection: "column", height: "100%" }}>
       {/* section label（v2：標題與來源已由外框畫，只留總數與嚴重數，用 MonitorSub 小字） */}
       {v2 ? (
         <div style={{ padding: "0 2px 6px", flexShrink: 0 }}>
@@ -506,7 +508,7 @@ export function AlertBoard({ tally, status, lastSuccessAt, series, accent, nowTs
       </div>
       )}
 
-      <div
+      <div className="monitor-alert-trend"
         style={{
           display: "flex", flexDirection: "column", justifyContent: "center",
           flex: "1 1 auto", minHeight: 0, maxHeight: 120,
@@ -515,7 +517,7 @@ export function AlertBoard({ tally, status, lastSuccessAt, series, accent, nowTs
         <AlertTrend series={series} accent={accent} />
       </div>
 
-      <div
+      <div className="monitor-alert-grid"
         style={{
           // 固定 3×2（2026-08-16）：原本 auto-fit minmax(82px) 會依容器寬自己決定欄數，
           // split dock 的 413px 容器排成 5+1、stack 模式的寬容器更排成一長排 —— 六個分類

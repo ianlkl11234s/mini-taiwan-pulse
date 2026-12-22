@@ -1,5 +1,7 @@
 # public/ 資料檔移出 git（CI-4）
 
+> **狀態：已完成**（v2.31.3）。現行規則看 `docs/ci.md` §6a 與 `deploy/cloudflare/README.md`。
+
 > 決定：2026-11-08 使用者拍板「直接根本治」，git 只放程式碼與網站素材，所有資料檔（geojson、pmtiles、資料用 json／png）不論大小一律移到 S3 正本 → R2 供應（ADR-0026）。
 > 逐檔清單與進度：[`inventory.tsv`](./inventory.tsv)（每檔一列：批次、處理方式、狀態；做完一批就把該批 status 改成「完成 YYYY-MM-DD」）。
 > 第一步（#909，v2.28.0 上線）：上傳缺的大檔、Worker 對相關目錄改先讀 R2、建立 `deploy/public-assets.lock.json`。

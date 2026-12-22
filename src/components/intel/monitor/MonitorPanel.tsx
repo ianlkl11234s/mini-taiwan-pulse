@@ -10,6 +10,13 @@ import { type IntelCardEvent } from "../IntelCard";
 import { type TimeRange } from "../IntelFilters";
 import { fetchPressureIndex, fetchMarketIndex, trendingKeys as buildTrendingKeys,
   type PressureIndexNow, type MarketIndex } from "../../../data/intelLoaders";
+import type { AlertBounds } from "./monitorHistory";
+import { topicOf, topics, waterTopic, WatchContext, type Topic, type WatchValues } from "./monitorTopics";
+import { WaterPanel } from "./WaterPanel";
+import { TopicBrief, SideNav, SideDetail, SideReplay, SourceDetails, useSourceSamples } from "./MonitorSide";
+import { AlertEvidence, DailyNotes, EventReplay, PowerEvidence, alertRows } from "./ObservationDesk";
+import { useMonitorResource } from "../../../hooks/useMonitorResource";
+import { fetchActiveAlertsOrThrow, type ActiveAlert } from "../../../data/alertsLoader";
 import { useMonitorDashboardData } from "../../../hooks/useMonitorDashboardData";
 import { MonitorDataStatus } from "./MonitorDataStatus";
 
@@ -284,6 +291,8 @@ interface Cluster {
   aggregatedAt: number | null;
 }
 
+const EMPTY_ACTIVE: ActiveAlert[] = [];
+
 interface Props {
   /** Existing owner policy, resolved by App; null never exposes protected card data. */
   privateDataScope?: string | null;
@@ -296,7 +305,7 @@ interface Props {
    */
   filter?: NewsFilter;
   onFilterChange?: (next: NewsFilter) => void;
-  onSelectLocation?: (lon: number, lat: number) => void;
+  onSelectLocation?: (lon: number, lat: number, bounds?: AlertBounds) => void;
   externalSelectedId?: number | null;
   /** 呈現模式。主站傳入受控；不傳則用內部 state（預設 "dock"，維持舊行為） */
   mode?: MonitorMode;
@@ -343,13 +352,32 @@ export function MonitorPanel({
   const v2 = monitorStyle === "v2";
   // P5：新版跟底圖主題；舊版一律暗（舊版樣式值不改）。暗色 palette 與 COLORS 同值
   const light = v2 && !isDarkTheme;
-  const themePalette = getIntelPalette(!light);
+  const themePalette = useMemo(() => {
+    const palette = getIntelPalette(!light);
+    // 次要標示也需要在深色圖卡或半透明底圖上可讀。
+    return v2 ? { ...palette, textDim: palette.textMuted, textFaint: palette.textMuted } : palette;
+  }, [v2, light]);
   const [modeState, setModeState] = useState<MonitorMode>("dock");
   const mode = modeProp ?? modeState;
   const setMode = onModeChangeProp ?? setModeState;
 
   // ── 全部資料 ──
   const dashboard = useMonitorDashboardData(open, privateDataScope);
+  const [analysis, setAnalysis] = useState<MonitorWidgetId | null>(null);
+  const [topic, setTopic] = useState<Topic | null>(null);
+  const [watch, setWatch] = useState<WatchValues>({});
+  const [mapOnly, setMapOnly] = useState(false);
+  const [noticeId, setNoticeId] = useState("");
+  const showAnalysis = v2 && i18n.active === "zh-TW";
+  const activeAlerts = useMonitorResource({
+    open: open && showAnalysis, foregroundOnly: true, queryKey: "monitor:active-alerts", intervalMs: 60_000,
+    emptyData: EMPTY_ACTIVE, load: fetchActiveAlertsOrThrow,
+  });
+  useEffect(() => {
+    if (!open || !showAnalysis) { setAnalysis(null); setTopic(null); setMapOnly(false); }
+    if (!open || !showAnalysis || activeAlerts.status === "denied") setNoticeId("");
+  }, [open, showAnalysis, activeAlerts.status]);
+  const samples = useSourceSamples(open && showAnalysis, dashboard.sourceHealth);
   const sourceHealth = dashboard.sourceHealth.data;
   const trending = dashboard.trending.data;
   const alertSeriesRows = dashboard.alertSeries.data;
@@ -385,21 +413,21 @@ export function MonitorPanel({
     return { status: "ready" as const, data, lastSuccessAt: Date.now() };
   }, [dayKey, newsFilter]);
   const clustersQuery = useIntelPollingQuery({
-    enabled: open, queryKey: `${dayKey}|${fKey}`, intervalMs: 60_000,
+    enabled: open, foregroundOnly: true, queryKey: `${dayKey}|${fKey}`, intervalMs: 60_000,
     emptyData: EMPTY_CLUSTERS, load: loadClusters,
   });
   const clusters = clustersQuery.data;
 
   const pressureQuery = useIntelPollingQuery({
-    enabled: open, queryKey: "pressure", intervalMs: 60_000,
+    enabled: open, foregroundOnly: true, queryKey: "pressure", intervalMs: 60_000,
     emptyData: EMPTY_PRESSURE, load: fetchPressureIndex,
   });
   const marketQuery = useIntelPollingQuery({
-    enabled: open, queryKey: "market", intervalMs: 60_000,
+    enabled: open, foregroundOnly: true, queryKey: "market", intervalMs: 60_000,
     emptyData: EMPTY_MARKET, load: fetchMarketIndex,
   });
   const alertSummaryQuery = useIntelPollingQuery({
-    enabled: open, queryKey: "alert-summary", intervalMs: 60_000,
+    enabled: open, foregroundOnly: true, queryKey: "alert-summary", intervalMs: 60_000,
     emptyData: EMPTY_ALERT_SUMMARY, load: fetchAlertSummary,
   });
   const pressure = pressureQuery.data;
@@ -600,10 +628,15 @@ export function MonitorPanel({
     setIsLive(false);
     setPlaying(true);
   };
+  const side = showAnalysis && mode === "split";
+  const locate = onSelectLocation ? (lon:number, lat:number, bounds?:AlertBounds) => {
+    onSelectLocation(lon,lat,bounds);
+    if (side && window.innerWidth < 820) setMapOnly(true);
+  } : undefined;
   const onSelectCard = (id: number) => {
     setSelectedId(id);
     const loc = locByEventId.get(id);
-    if (loc && onSelectLocation) onSelectLocation(loc.lon, loc.lat);
+    if (loc && locate) locate(loc.lon, loc.lat);
   };
   const onToggleExpand = (id: number) => setExpandedId((p) => (p === id ? null : id));
   const toggleCat = (k: NewsCategory) =>
@@ -618,7 +651,7 @@ export function MonitorPanel({
       setSelectedId(ev.id);
       setExpandedId(ev.id);
       const loc = locByEventId.get(ev.id);
-      if (loc && onSelectLocation) onSelectLocation(loc.lon, loc.lat);
+      if (loc && locate) locate(loc.lon, loc.lat);
     }
   };
 
@@ -755,13 +788,85 @@ export function MonitorPanel({
     lightning: <LightningCard open={open} nowTs={now} />,
   };
 
+  const activeCard = showAnalysis && open ? analysis : null;
+  const focusCard = (id: MonitorWidgetId) => {
+    setAnalysis(id);
+    if (side) {
+      requestAnimationFrame(() => gridRef.current?.parentElement?.querySelector<HTMLButtonElement>(".ms-detail button")?.focus({ preventScroll:true }));
+      return;
+    }
+    requestAnimationFrame(() => {
+      const cell = gridRef.current?.querySelector<HTMLElement>(`.mtp-monitor-cell[data-widget="${id}"]`);
+      if (!cell) return;
+      cell.scrollTop = 0;
+      cell.scrollIntoView({ block: "nearest" });
+      cell.querySelector<HTMLButtonElement>(".ma-actions button")?.focus({ preventScroll: true });
+    });
+  };
+  const switchTopic = (next: Topic | null) => {
+    setAnalysis(null);
+    setTopic(next);
+    setNoticeId("");
+    setPlaying(false);
+    gridRef.current?.scrollTo({ top: 0 });
+  };
+  const order: readonly MonitorWidgetId[] | null = side && topic ? topics[topic] : null;
+  const jump = (id: MonitorWidgetId) => {
+    if (order && !order.includes(id)) setTopic(topicOf(id));
+    setAnalysis(null);
+    requestAnimationFrame(() => {
+      const cell = gridRef.current?.querySelector<HTMLElement>(`.mtp-monitor-cell[data-widget="${id}"]`);
+      if (!cell) return;
+      cell.scrollIntoView({ block: "start" });
+      cell.tabIndex = -1;
+      cell.focus({ preventScroll: true });
+    });
+  };
+  const back = () => {
+    setAnalysis(null);
+    requestAnimationFrame(() => gridRef.current?.parentElement?.querySelector<HTMLButtonElement>(".ms-nav nav button[aria-pressed=true]")?.focus({ preventScroll: true }));
+  };
+  const actions: Partial<Record<MonitorWidgetId, string>> = {
+    alertBoard: i18n.t("monitor.observation.alerts"), timeline: i18n.t("monitor.observation.timeline"), triage: i18n.t("monitor.observation.daily"), powerCard: i18n.t("monitor.observation.history"),
+  };
+  const detail = activeCard === "alertBoard" ? <AlertEvidence alerts={activeAlerts} now={now * 1000} id={noticeId}
+    news={side ? clustersQuery.status === "ready" ? flatEvents : null : undefined}
+    onNews={id => { jump("newsFeed"); onSelectCard(id); setExpandedId(id); }} />
+    : activeCard === "timeline" ? side ? <SideReplay now={now * 1000} locate={locate} /> : <EventReplay />
+    : activeCard === "situationOverview" ? <SourceDetails samples={samples} sources={dashboard.sourceHealth} alerts={activeAlerts} power={dashboard.powerDashboard} now={now * 1000} />
+    : activeCard === "triage" ? <DailyNotes alerts={activeAlerts} now={now * 1000} expanded={side} onSelect={id => {
+      setNoticeId(id);
+      focusCard("alertBoard");
+    }} />
+    : activeCard === "powerCard" ? <PowerEvidence power={dashboard.powerDashboard} trend={dashboard.powerTrend} now={now * 1000} />
+    : null;
+  const currentRows = alertRows(activeAlerts, now * 1000);
+  const priority = currentRows[0];
+  const alertsExpired = activeAlerts.lastSuccessAt == null || now * 1000 - activeAlerts.lastSuccessAt > 180000;
+  const power = dashboard.powerDashboard;
+  const load = power.data?.status;
+  const powerAge = now * 1000 - Date.parse(load?.observed_at ?? "");
   // 每格都包同一個卡片殼（樹結構固定，切換新舊版不會 remount 內容、不丟狀態）；
   // v2 畫框＋標題列，舊版 bare（display: contents）
   const cells = Object.fromEntries(
     (Object.keys(widgets) as MonitorWidgetId[]).map((id) => [
       id,
-      <MonitorCardFrame key={id} widgetId={id} title={monitorCardTitle(id, i18n)} en={i18n.active === "en" ? "" : MONITOR_CARD_META[id].en} bare={!v2}>
+      <MonitorCardFrame key={id} widgetId={id} title={monitorCardTitle(id, i18n)} en={i18n.active === "en" ? "" : MONITOR_CARD_META[id].en} bare={!v2}
+        action={showAnalysis && actions[id] && <span className="ma-actions">
+          <button type="button" aria-pressed={activeCard === id} onClick={() => {
+            if (activeCard === id) setAnalysis(null);
+            else { setNoticeId(""); focusCard(id); }
+          }}>{activeCard === id ? i18n.t("monitor.observation.back") : actions[id]}</button>
+        </span>}
+        detail={!side && activeCard === id ? detail : null}>
         {widgets[id]}
+        {showAnalysis && !side && id === "triage" && <div className="ma-brief">
+          <span>{i18n.t("monitor.observation.priority")}{"　"}{activeAlerts.status === "ready"
+            ? alertsExpired ? i18n.t("monitor.observation.expired") : priority ? <strong>{priority.county} · {priority.term}</strong> : i18n.t("monitor.observation.none")
+            : activeAlerts.status === "unknown" ? i18n.t("monitor.status.loading") : activeAlerts.status === "denied" ? i18n.t("monitor.status.denied") : i18n.t("monitor.status.error")}</span>
+          <span>{i18n.t("monitor.observation.load")}{"　"}{power.status !== "ready" ? power.status === "unknown" ? i18n.t("monitor.status.loading") : power.status === "denied" ? i18n.t("monitor.status.denied") : i18n.t("monitor.status.error")
+            : load?.curr_load_mw == null ? i18n.t("monitor.observation.unavailable") : <b>{load.curr_load_mw.toLocaleString("en-US")} MW{powerAge >= 0 && powerAge <= 1200000 ? "" : " · " + i18n.t("monitor.observation.stale")}</b>}</span>
+        </div>}
       </MonitorCardFrame>,
     ]),
   ) as Record<MonitorWidgetId, ReactNode>;
@@ -772,10 +877,19 @@ export function MonitorPanel({
   return (
     <MonitorStyleContext.Provider value={monitorStyle}>
     <IntelThemeProvider palette={themePalette}>
+    <WatchContext.Provider value={side ? setWatch : null}>
+    {side && mapOnly && <button className="ms-restore" onClick={() => setMapOnly(false)}>{i18n.t("monitor.observation.restore")}</button>}
     <div
-      className={light ? "mtp-mon mtp-mon--light" : "mtp-mon"}
+      className={`mtp-mon${v2 ? " mtp-mon--v2" : ""}${light ? " mtp-mon--light" : ""}${side ? " mtp-monitor-side" : ""}`}
+      data-split={isSplit || undefined}
+      data-mode={mode}
+      inert={side && mapOnly}
+      onKeyDown={e => {
+        if (side && activeCard && e.key === "Escape") { e.stopPropagation(); back(); }
+      }}
       style={{
         position: "fixed",
+        ...(side && mapOnly ? { opacity: 0, visibility: "hidden", pointerEvents: "none" } : {}),
         left: isSplit ? `${(1 - MONITOR_SPLIT_DOCK.widthPct) * 100}%` : (isWall ? 0 : 64),
         right: isSplit ? MONITOR_SPLIT_DOCK.right : 14,
         bottom: isSplit ? MONITOR_SPLIT_DOCK.bottom : (isWall ? 0 : 14),
@@ -799,7 +913,7 @@ export function MonitorPanel({
       }}
     >
       {/* drag handle + header */}
-      <div
+      <div className="ms-head"
         style={{
           flexShrink: 0, position: "relative",
           display: "flex", alignItems: "center", gap: 10,
@@ -876,16 +990,18 @@ export function MonitorPanel({
             split 模式面板只有視窗的 46%，1440 螢幕下固定內容就超過面板寬，
             少了這裡的 minWidth:0 + ellipsis，最右邊的「退出」會被面板的
             overflow:hidden 裁掉且點不到（1440 實測超出 30px）。 */}
-        <span
+        <span className="ms-count"
           style={{
             fontFamily: FONT_DATA, fontSize: v2 ? MF.label : FONT_SIZE.sm, color: themePalette.textFaint,
             marginTop: isWall ? 0 : 4, whiteSpace: "nowrap",
             minWidth: 0, overflow: "hidden", textOverflow: "ellipsis",
           }}
         >
-          {v2 ? i18n.t("monitor.panel.todayNews", { count: allEventsToday.length }) : i18n.t("monitor.panel.todayNewsLegacy", { count: allEventsToday.length })}
+          {clustersQuery.status !== "ready" ? null : v2 ? i18n.t("monitor.panel.todayNews", { count: allEventsToday.length }) : i18n.t("monitor.panel.todayNewsLegacy", { count: allEventsToday.length })}
         </span>
-        <div style={{ flex: 1 }} />
+        {showAnalysis && !side && isStacked &&
+          <button className="ma-shortcut" onMouseDown={e => e.stopPropagation()} onClick={() => focusCard("timeline")}>{i18n.t("monitor.observation.replay")}</button>}
+        <div className="ms-space" style={{ flex: 1 }} />
         <div
           role="group"
           aria-label={i18n.t("monitor.panel.styleGroup")}
@@ -916,7 +1032,7 @@ export function MonitorPanel({
             );
           })}
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: isWall ? 0 : 4 }}>
+        <div className="ms-modes" style={{ display: "flex", alignItems: "center", gap: 6, marginTop: isWall ? 0 : 4 }}>
           {MODE_OPTIONS.map(({ key, label, icon }) => {
             const active = mode === key;
             return (
@@ -924,6 +1040,8 @@ export function MonitorPanel({
                 key={key}
                 onClick={(e) => {
                   e.stopPropagation();
+                  setAnalysis(null);
+                  setTopic(null);
                   setMode(key);
                 }}
                 onMouseDown={(e) => e.stopPropagation()}
@@ -967,31 +1085,47 @@ export function MonitorPanel({
         </button>
       </div>
 
+      {side && <SideNav topic={topic} switchTopic={switchTopic} active={activeCard} go={id => {
+        setNoticeId("");
+        if (id) focusCard(id); else if (activeCard) back(); else gridRef.current?.scrollTo({ top: 0 });
+      }} jump={jump} alerts={activeAlerts} power={dashboard.powerDashboard} now={now * 1000} sources={dashboard.sourceHealth} showMap={() => setMapOnly(true)} />}
+      {side && activeCard && <SideDetail key={activeCard} id={activeCard} back={back}>{detail}</SideDetail>}
       {/* header 以下：單一可捲動容器。寬 >= STACK_BREAKPOINT_PX 走 monitorPacking 拆出的
          欄/列樹（x/w 與前後順序照 monitorLayout.ts，高度視 fit 決定），
          窄於此改單欄堆疊（依 y,x 排序，見 MONITOR_STACK_ORDER） */}
       <div
         ref={gridRef}
+        inert={side && !!activeCard}
         className="mtp-scroll"
         style={{
           flex: 1, minHeight: 0, overflowY: "auto",
-          padding: "14px 16px 18px",
+          padding: side ? "10px" : "14px 16px 18px",
+          ...(side && activeCard ? { position: "absolute", inset: 0, visibility: "hidden", opacity: 0, pointerEvents: "none" } : {}),
         }}
       >
       {/* 內容縮放層：字級／間距／圖表等比放大（見 MONITOR_CONTENT_ZOOM）。
           刻意包在 gridRef 內層 —— gridRef 要維持實體 px 才量得準 isStacked，
           而 zoom 會讓子層的邏輯座標系縮小（實寬 835 → 邏輯 726），
           欄寬算式與 gap 全部沿用原值，不必為了放大字另調一套座標。 */}
-      <div
+      {side && topic===waterTopic && <WaterPanel now={now*1000} locate={locate} alerts={activeAlerts.status === "ready" && !alertsExpired ? currentRows : null} />}
+      {side && topic && topic!==waterTopic && <TopicBrief openWater={()=>switchTopic(waterTopic)} topic={topic} pressure={pressureQuery} watch={watch} now={now*1000}
+        inputs={{day:dayKey, filter:newsFilter, county, cats, news:clustersQuery.status==="ready"?allEventsToday:null,
+          alerts:activeAlerts.status === "ready" && !alertsExpired ? currentRows : null,
+          trending:dashboard.trending.status==="ready"?trending:null,
+          health:dashboard.sourceHealth.status==="ready"?sourceHealth:null}}
+        news={{ day: dayKey, count: allEventsToday.length, severe: severeCount, status: clustersQuery.status }}
+        jump={jump} go={focusCard} />}
+      <div className={side ? "ms-grid" : undefined} data-topic={side ? topic : undefined}
         style={{
           // 新版用監看專用字級（S13，monitorFont.ts），不再整體放大；舊版維持 1.15
           zoom: v2 ? 1 : MONITOR_CONTENT_ZOOM,
-          display: "flex", flexDirection: "column", gap: MONITOR_GRID_GAP,
+          display: side ? "grid" : "flex", flexDirection: "column", gap: MONITOR_GRID_GAP,
         }}
       >
-        {isStacked
+        {side || isStacked
           ? (v2
-              ? (isSplit ? V2_STACK_ORDER_SPLIT : V2_STACK_ORDER)
+              ? (order ? [...V2_STACK_ORDER_SPLIT].sort((a,b) => order.indexOf(a.i) - order.indexOf(b.i))
+                : isSplit ? V2_STACK_ORDER_SPLIT : V2_STACK_ORDER)
               : (isSplit ? MONITOR_STACK_ORDER_SPLIT : MONITOR_STACK_ORDER)).map((item) => (
               <div
                 key={item.i}
@@ -1000,10 +1134,11 @@ export function MonitorPanel({
                 style={{
                   width: "100%",
                   // fit 的 widget 高度跟內容；其餘吃 h 當固定高
-                  height: item.fit === "content" ? "auto" : stackCellHeightPx(item.h),
+                  height: side ? undefined : item.fit === "content" || (v2 && (item.i === "triage" || item.i === "hotZones"))
+                    ? "auto" : stackCellHeightPx(item.h),
                   flexShrink: 0, // flex column 子元素不設會被壓縮塞進容器高度而非溢出捲動
                   minWidth: 0, minHeight: 0,
-                  display: "flex", flexDirection: "column",
+                  display: order && !order.includes(item.i) ? "none" : "flex", flexDirection: "column",
                   overflow: item.fit === "content" ? "visible" : "auto",
                 }}
               >
@@ -1053,6 +1188,7 @@ export function MonitorPanel({
         }
       `}</style>
     </div>
+    </WatchContext.Provider>
     </IntelThemeProvider>
     </MonitorStyleContext.Provider>
   );

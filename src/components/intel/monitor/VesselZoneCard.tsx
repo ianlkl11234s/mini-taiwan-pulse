@@ -1,3 +1,4 @@
+import { useWatchValue } from "./monitorTopics";
 import { useCallback, useMemo, useState } from "react";
 import { FONT_CJK, FONT_DATA } from "../intelTokens";
 import { RADIUS, FONT_SIZE } from "../../../styles/designTokens";
@@ -254,6 +255,17 @@ export function VesselZoneCard({ open = true }: { open?: boolean }) {
 
   // 頭部：最新「有量」的一日。unknown 日（ships 部分為 NULL）只剩已知子集，不能當精確值顯示
   const latest = useMemo(() => [...aggs].reverse().find((a) => a.ships > 0 && !a.unknown) ?? null, [aggs]);
+  const watchValue = useMemo(() => {
+    // 跨源比對只用 RPC 實際回傳日；不可把圖表 fillDays 的缺日補 0 當觀測。
+    const current = aggs[aggs.length - 1];
+    if (rowsQuery.status !== "ready" || !current || current.unknown) return null;
+    return {
+      day: current.day,
+      value: current.ships,
+      history: aggs.map((day) => ({ day: day.day, value: day.unknown ? null : day.ships })),
+    };
+  }, [aggs, rowsQuery.status]);
+  useWatchValue("vesselZone", watchValue);
   const peak = useMemo(
     () => windowed.reduce((m, a) => (!a.unknown && a.ships > m ? a.ships : m), 0),
     [windowed],

@@ -1,5 +1,7 @@
 # 計畫：本機 Claude Code 連上正式站（2026-10-03，使用者確認採用）
 
+> **2026-12-22 註**：主體已完成；gateway 已於 2026-11-06 從 Zeabur 搬到 pulse-host。
+
 > 討論紀錄：[archive/prod-connect-20261003/](./archive/prod-connect-20261003/)（設計題、Codex r1/r2、Fable r1/r2）。決策：ADR-0017（`.gis-agent-system/decisions/0017-pulse-agent-prod-connect.md`）。
 > 文中延遲數字都是**估算**，不是實測。
 

@@ -1,10 +1,10 @@
 # 監看模式靜態 12 欄網格
 
 > **Slug**：`monitor-grid-static`
-> **狀態**：dev（待驗收）
+> **狀態**：已上線
 > **Owner**：migu
-> **上線日期**：—
-> **相關 PR**：#XX（待補）
+> **上線日期**：2026-07-27（v1.10.0）
+> **相關 PR**：#90；後續版面見 [monitor-split](../monitor-split/README.md)、[monitor-restyle](../monitor-restyle/README.md)
 
 ## 一句話說明
 

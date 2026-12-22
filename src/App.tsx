@@ -919,7 +919,7 @@ export default function App() {
   const [monitorOpen, setMonitorOpen] = useState(false);
   // Monitor 呈現模式：split（右半邊，2026-08-20 起為預設）/ dock（底部浮層）/ wall（近全屏）
   const [monitorMode, setMonitorMode] = useState<MonitorMode>("split");
-  const splitActive = monitorOpen && monitorMode === "split";
+  const splitActive = !isMobile && monitorOpen && monitorMode === "split";
   /**
    * 進入 split 時把鏡頭帶到「台灣整島落在左半可視區」的預設視角，並套用視野讓位。
    *
@@ -2925,6 +2925,32 @@ export default function App() {
         </>
       )}
 
+      {/* 桌機 rail 與手機更多選單共用一個 Monitor，跨斷點保留日期及選取。 */}
+      {!captureMode && (
+        <MonitorPanel
+          privateDataScope={isOwner && !memberAuthLoading ? memberUser?.id ?? null : null}
+          open={monitorOpen}
+          onClose={() => setMonitorOpen(false)}
+          mode={monitorMode}
+          onModeChange={setMonitorMode}
+          isDarkTheme={isDarkTheme}
+          onSelectLocation={(lon, lat, bounds) => {
+            const map = mapRef.current;
+            if (!map) return;
+            const width = map.getContainer().clientWidth;
+            const reserve = splitActive && width >= 820 ? Math.round(width * MONITOR_SPLIT_DOCK.widthPct) : 0;
+            if (bounds) {
+              map.fitBounds(bounds, {
+                padding: { left: isMobile ? 28 : 72, right: reserve + 28, top: 106, bottom: 110 },
+                maxZoom: 16, retainPadding: false,
+              });
+            } else {
+              map.flyTo({ center: [lon, lat], zoom: 11, speed: 1.2, offset: [-reserve / 2, 0] });
+            }
+          }}
+        />
+      )}
+
       {/* ── 一般模式 UI ── */}
       {!captureMode && !isMobile && (
         <>
@@ -3205,20 +3231,6 @@ export default function App() {
             }}
           />
 
-          {/* Monitor Mode 戰情看板（底部上拉） */}
-          <MonitorPanel
-            privateDataScope={isOwner && !memberAuthLoading ? memberUser?.id ?? null : null}
-            open={monitorOpen}
-            onClose={() => setMonitorOpen(false)}
-            mode={monitorMode}
-            onModeChange={setMonitorMode}
-            isDarkTheme={isDarkTheme}
-            onSelectLocation={(lon, lat) => {
-              mapRef.current?.flyTo({ center: [lon, lat], zoom: 11, speed: 1.2 });
-            }}
-          />
-
-
           {/* 時間軸：依 mode 切換 realtime / historical；即時模式下長期時間條與即時時間軸一次只顯示一條（STANDARD.md §2） */}
           {appMode === "realtime" ? (
             <LongTermTimelineGate isDark={isDarkTheme} leftOffset={sidebarWidth + 16} rightReserve={splitActive ? `calc(${navColumnRight} + 296px)` : undefined}>
@@ -3344,6 +3356,18 @@ export default function App() {
               isDarkTheme={isDarkTheme}
               buttonStyle={mobileIconButtonStyle}
               items={[
+                {
+                  key: "monitor", label: t("rail.monitor"), icon: <Columns2 size={15} />, active: monitorOpen,
+                  onSelect: () => {
+                    if (monitorOpen) { setMonitorOpen(false); return; }
+                    setAgentOpen(false);
+                    setMemberOpen(false);
+                    setIntelOpen(false);
+                    satelliteConsoleStore.setOpen(false);
+                    setMonitorMode("split");
+                    setMonitorOpen(true);
+                  },
+                },
                 { key: "info", label: t("toolbar.help"), icon: <CircleHelp size={15} />, onSelect: () => setShowInfo(true) },
                 {
                   key: "share",
@@ -3448,7 +3472,7 @@ export default function App() {
           <MobileBottomSheet
             isLandscape={isLandscape}
             isDarkTheme={isDarkTheme}
-            forceCollapsed={agentOpen}
+            forceCollapsed={agentOpen || monitorOpen}
             onExpandedChange={(expanded) => { setMobileSheetExpanded(expanded); if (expanded) setAgentOpen(false); }}
           >
             {(level) => (
@@ -3917,7 +3941,7 @@ export default function App() {
         )}
         {/* AQI 色階圖例已收編進 LegendPanel 的 LEGEND_REGISTRY（AqiLegend），
             這裡只留產品切換器這個「控制項」。
-            LASS 微感測則走 MicroSensorLegend（三模式各自色階）。 */}
+            微型感測器則走 MicroSensorLegend（三模式各自色階）。 */}
         {layerVisibility.aqiImagery && (
           <div style={{ pointerEvents: "auto", flexShrink: 0 }}>
             <AqiProductSwitcher

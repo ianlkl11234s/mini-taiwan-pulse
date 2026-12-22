@@ -61,6 +61,23 @@ describe("useIntelPollingQuery runtime scheduling", () => {
     return view;
   }
 
+  it("defers missed foreground polls and resumes exactly once", async () => {
+    const page = Object.assign(new EventTarget(), { hidden: true });
+    vi.stubGlobal("document", page);
+    try {
+      const load = vi.fn(async () => result([1]));
+      runtime.resetCursor();
+      useIntelPollingQuery({ enabled: true, foregroundOnly: true, queryKey: "alerts", intervalMs: 1000, emptyData: empty, load });
+      runtime.flushEffects();
+      expect(load).not.toHaveBeenCalled();
+      page.hidden = false;
+      page.dispatchEvent(new Event("visibilitychange"));
+      await flush();
+      page.dispatchEvent(new Event("visibilitychange"));
+      expect(load).toHaveBeenCalledTimes(1);
+    } finally { vi.unstubAllGlobals(); }
+  });
+
   it("does not overlap a slow refresh and schedules the next only after completion", async () => {
     vi.useFakeTimers();
     let resolve!: (value: ReturnType<typeof result>) => void;

@@ -236,7 +236,6 @@
 /* ── 大圖 ── */
 .sm-area {
   flex: 0 1 auto;
-  min-height: 240px;
   margin-top: 12px;
   overflow: hidden;
 }

@@ -25,7 +25,7 @@ mini-taiwan-pulse/.worktrees/analysis-prod/
   1. gateway：`runtime/start-v03-gateway.mjs` 的 env 設 `PULSE_RESEARCH_TEST_IDENTITY: '1'`（host 或 origin 不是 loopback 會拒絕啟動）；
   2. 前端：`analysis-prod/mini/.env.local` 寫 `VITE_RESEARCH_TEST_IDENTITY=1`（`.env` 是指向主 repo 的 symlink，`.env.local` 是獨立檔，已 gitignore）；
   3. token：`node gateway/services/research-gateway/scripts/mint-test-token.mjs --origin http://127.0.0.1:8794 --out <file>`，MCP 的 token 檔指到它，`PULSE_RESEARCH_ORIGIN` 指向本機。
-- 工具組：MCP 預設 `PULSE_TOOLSET=core`（22 個）；要舊的全部工具設 `PULSE_TOOLSET=full`。
+- 工具組：MCP 預設 `PULSE_TOOLSET=core`（個數見 [mcp-tool-count.json](../agent-research-workbench/mcp-tool-count.json)）；要舊的全部工具設 `PULSE_TOOLSET=full`。
 
 ## 更新（任何一個 repo 合併後）
 
@@ -62,7 +62,7 @@ cd mini-taiwan-pulse/.worktrees/analysis-prod
 | 分析倉庫正本 | R2 `pulse-warehouse`（版本化 GeoParquet） | 不變 | ✅ | — |
 | 倉庫快取 | `runtime/warehouse-cache*`（本機，上限 3GB） | 雲端主機的持久磁碟 | — | 主機與磁碟（見 zeabur 文件） |
 | MCP | 本機 stdio（`analysis-prod/mcp`） | 遠端 MCP（HTTP）服務 | 程式不持有 Supabase 寫入憑證 | 遠端傳輸層、認證、Google／Valhalla 對外呼叫的金鑰管理 |
-| 研究 gateway | 正式：Zeabur `research-gateway`（2026-10-03 上線）；本機 8794 供測試 | 已在 Zeabur；正式站 nginx 代理 `/api/research/v1/` | ✅ 程式在 gis-platform、CI 有測試 | 持久儲存是否足夠（`research.sqlite`）待觀察 |
+| 研究 gateway | 正式：pulse-host `research-gateway`（2026-11-06 由 Zeabur 搬入）；本機 8794 供測試 | 已在 pulse-host；正式站由 Cloudflare Worker 代理 `/api/research/v1/` | ✅ 程式在 gis-platform、CI 有測試 | 持久儲存是否足夠（`research.sqlite`）待觀察 |
 | 分析結果檔 | `runtime/warehouse-results`（本機） | 物件儲存或 session 暫存 | — | 保存期限與清理規則 |
 | Agent 面板 | dev＋正式站站主（2026-10-03） | 正式站 owner 限定 | ✅ 面板產生／撤銷 token | — |
 | 分析卡 | Supabase `analysis_cards`＋`/card/` | 不變 | ✅ | — |

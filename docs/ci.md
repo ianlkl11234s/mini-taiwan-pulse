@@ -45,17 +45,17 @@ changes ──┬─ quick（lint → 樣式盤點 → coral → worker → 監�
 | tsc 增量快取（tsconfig.app `incremental: true`＋actions/cache 存 tsbuildinfo） | 採用（2026-11-08） | 原本 noEmit＋`tsc -b` 的 tsbuildinfo 只記檔案清單、每次全量約 25–33s；開 incremental 後沒改的檔不重查。快取以 commit SHA 存、取最近一份，不符時 tsc 自己重算 |
 | vitest `--shard` 分 4 片（2026-11-08 由 2 片改 4 片） | 採用（`check:test` 必須直接呼叫 `vitest run`，若再包一層 `npm test`，`--shard` 會被 npm 吃掉、每片都跑全部） | 每片各付一次 checkout（約 65s）。分片依測試檔數切，不看耗時，兩片可能不平均。用 matrix，`npm run check:test` 在 ci.yml 只出現一次（parity 測試要求）。不合併報告：任一片紅即紅，看該片 log 即可 |
 | quick job 跳過 `public/` | 採用 | 只用在不讀 public/ 的檢查（lint、盤點、coral、worker 已確認） |
-| test／build 跳過 public 大檔 | **不採用** | 有 11 個契約測試會讀 public 大檔，例如 PMTiles sha256、staticDataContract；另外不少測試缺檔時會靜默略過，等於 CI 偷偷變弱 |
+| test／build 跳過 public 大檔 | **原本不採用；CI-4 後已改為跳過**（見 §6a） | 當時的理由：有 11 個契約測試會讀 public 大檔，例如 PMTiles sha256、staticDataContract；另外不少測試缺檔時會靜默略過，等於 CI 偷偷變弱 |
 | vitest `pool: "threads"` | 不採用 | 2026-11-08 PR #899 第一輪實測：CI 上 vitest 145s，和 forks 的 135–156s 沒有差別（runner 4 核，瓶頸在 CPU）。本機 161s→82s 是在高負載下量的，不可靠。沒有收益就不承擔 threads 的相容性風險 |
 | `isolate: false` | 不採用 | 測試檔之間會共用模組狀態，結果可能互相污染 |
 
-**結構性的慢**：現在三個 job 都約 2.5–3 分，其中約 65 秒是 checkout。git 追蹤了約 1.75GB 的 `public/`（pmtiles 約 1.39GB），完整 checkout 每次要 40–60 秒。根本解法是把大檔移出 git，改用 LFS 或 R2，但這會牽動部署契約，另案處理。
+**結構性的慢（2026-11 資料檔移出 git 前的紀錄，已由 CI-4 解決）**：當時三個 job 都約 2.5–3 分，其中約 65 秒是 checkout。git 追蹤了約 1.75GB 的 `public/`（pmtiles 約 1.39GB），完整 checkout 每次要 40–60 秒。根本解法是把大檔移出 git，改用 LFS 或 R2，但這會牽動部署契約，另案處理。
 
 ## 5. 本機與 CI 的分工
 
 **2026-11-08 使用者決定**：本機只跑快速、和改動相關的檢查，全套交給 CI，不再兩邊各跑一次。
 
-- **commit 前**：`npm run verify`，依序跑 `check:harness`、`tsc -b`、lint、樣式盤點、已發布 CHANGELOG 段落檢查（要有 `origin/master`），再用 `vitest run --changed origin/develop` 只跑和改動相關的測試。
+- **commit 前**：`npm run verify`，依序跑 `check:harness`、`tsc -b`、lint、樣式盤點、已發布 CHANGELOG 段落檢查（要有 `origin/master`）、文件數字與 registry 涵蓋檢查，再用 `vitest run --changed origin/develop` 只跑和改動相關的測試。
 - **改到 manifest 時**：PostToolUse hook（`.claude/hooks/manifest-guard.sh`）會立刻跑三道 manifest 守門測試。
 - **合併前**：等 PR 的 CI 綠。
 - **CI 紅燈時**：在本機單跑紅燈的檔，或用 `npm run check` 重現，不要盲目重推。
@@ -130,12 +130,12 @@ changes ──┬─ quick（lint → 樣式盤點 → coral → worker → 監�
 - 監測腳本的單元測試在 `npm run check:monitor`（含 `notify-schedule-failure/test-decide.sh`）。
 - **限制**：GitHub 排程常延遲或略過（sync-rotating 實測 99 小時只跑 17 次），「多久內收到通知」沒有保證；要準時就把同一支腳本搬到 pulse-host cron。
 
-## 10. 開站下載量報告（B1 P0，2026-11-24）
+## 10. 開站下載量上限（B1 P0，2026-11-24；2026-12-22 起會擋）
 
 - `scripts/perf/measure-first-load.mjs`：讀 `dist/index.html`，量「入口 script＋全部 modulepreload＋stylesheet」逐檔的原始／gzip(level 9)／brotli(q11) 大小。**不能只量 `main-*.js`**：manifest 在 `statisticsText-*.js`，由 modulepreload 一起抓。
-- CI：build job 在 `check:build` 後跑 `npm run size:entry`，表格寫進 job summary，與 `scripts/perf/first-load-baseline.json` 比較。**只報告、不設門檻**（`continue-on-error`，不會讓 CI 紅）；增加約 15 秒。
+- CI：build job 在 `check:build` 後跑 `npm run size:entry`，表格寫進 job summary，與 `scripts/perf/first-load-baseline.json` 比較。**gzip 合計超過基準 10% 就紅燈**（2026-12-22 站主決定）；先把新程式改成用到才載入，確定要接受才更新基準。增加約 15 秒。
 - 本機：`npm run build && npm run size:entry`；要各來源模組占比，改用 `npx vite build --sourcemap` 後加 `--modules`（CI 不開 sourcemap，所以不含這段；翻譯 JSON 沒有 sourcemap 對照，量不到）。可加 `--json out.json` 存檔。
-- 基準（2026-11-24，develop acde2416d，單位為十進位 MB）：30 檔、原始 15.03MB、gzip 3.47MB、brotli 2.63MB；main 3.73MB／1.04MB gzip。刻意優化後用 `node scripts/perf/measure-first-load.mjs --json scripts/perf/first-load-baseline.json` 更新基準。設計見 GIS `.gis-agent-system` 的 B1-DESIGN。
+- 基準 2026-12-22 重量（十進位 MB）：93 檔、原始 13.83MB、gzip 3.02MB、brotli 2.33MB；前一版（2026-11-24）為 30 檔、gzip 3.47MB。刻意優化後用 `node scripts/perf/measure-first-load.mjs --json scripts/perf/first-load-baseline.json` 更新基準。設計見 GIS `.gis-agent-system` 的 B1-DESIGN。
 
 ## 出處
 
