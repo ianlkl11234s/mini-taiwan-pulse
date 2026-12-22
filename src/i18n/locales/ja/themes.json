@@ -773,5 +773,19 @@
   "theme.終身學習 Lifelong Learning": "生涯学習",
   "theme.能源：再生能源": "エネルギー：再生可能エネルギー",
   "theme.能源：天然氣、油品與瓦斯價格": "エネルギー：天然ガス・燃料・ガス価格",
-  "theme.能源：路燈用電": "エネルギー：街路灯の電力"
+  "theme.能源：路燈用電": "エネルギー：街路灯の電力",
+  "theme.充電與換電站 EV Charging & Battery Swap": "充電・バッテリー交換",
+  "theme.宗教場所 Places of Worship": "宗教施設",
+  "theme.殯葬設施與業者 Funeral Facilities & Operators": "葬祭施設・事業者",
+  "theme.醫療院所與急救 Hospitals, Clinics & First Aid": "医療機関・救急",
+  "theme.消防據點與設備 Fire Stations & Equipment": "消防拠点・設備",
+  "theme.崩塌與山坡地 Landslide & Slopeland": "崩壊・傾斜地",
+  "theme.水位與雨量 Water Level & Rainfall": "水位・雨量",
+  "theme.河川與湖泊 Rivers & Lakes": "河川・湖沼",
+  "theme.水庫與地下水 Reservoirs & Groundwater": "ダム・地下水",
+  "theme.農產銷售與農旅 Produce Sales & Agritourism": "農産物販売・農業観光",
+  "theme.農地與農路 Farmland & Farm Roads": "農地・農道",
+  "theme.林班與林型 Compartments & Forest Types": "林班・林相",
+  "theme.步道與山屋 Trails & Mountain Huts": "登山道・山小屋",
+  "theme.林道、鐵路與工程 Forest Roads, Railway & Works": "林道・鉄道・治山工事"
 }

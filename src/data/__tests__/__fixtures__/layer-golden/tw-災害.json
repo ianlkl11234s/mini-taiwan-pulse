@@ -1,5 +1,5 @@
 {
-  "count": 30,
+  "count": 37,
   "gisLayers": {
     "activeFault": {
       "layers": [
@@ -64,6 +64,19 @@
       ],
       "type": "floodDisasterPointsNcdr"
     },
+    "floodSensor": {
+      "layers": [
+        "flood-sensor-dot",
+        "flood-sensor-glow"
+      ],
+      "type": "floodSensor"
+    },
+    "floodSensorIsochrone": {
+      "layers": [
+        "flood-sensor-isochrone-fill"
+      ],
+      "type": "floodSensorIsochrone"
+    },
     "highwayDisaster": {
       "layers": [
         "highway-disaster-history-circle",
@@ -116,6 +129,12 @@
       ],
       "type": "landslideEventCatalog"
     },
+    "landslideSensitiveZones": {
+      "layers": [
+        "landslide-sensitive-zones-fill"
+      ],
+      "type": "landslideSensitiveZones"
+    },
     "largeLandslideSites": {
       "layers": [
         "large-landslide-sites-fill",
@@ -144,12 +163,27 @@
       ],
       "type": "nuclearStation"
     },
+    "slopelandSwcAct": {
+      "layers": [
+        "slopeland-swc-act-fill"
+      ],
+      "type": "slopelandSwcAct"
+    },
     "soilLiquefactionPotential": {
       "layers": [
         "soil-liquefaction-potential-fill",
         "soil-liquefaction-potential-not-investigated"
       ],
       "type": "soilLiquefactionPotential"
+    },
+    "swcSpecialZones": {
+      "layers": [
+        "swc-special-zones-fill",
+        "swc-special-zones-outline",
+        "swc-special-zones-points-circle-point",
+        "swc-special-zones-points-circle-polygon"
+      ],
+      "type": "swcSpecialZones"
     },
     "swcbDisasterPhotoPoints": {
       "layers": [
@@ -166,6 +200,14 @@
         "taipei-waterlogging-history-points-circle-polygon"
       ],
       "type": "taipeiWaterloggingHistory"
+    },
+    "waterFloodExtreme": {
+      "layers": [
+        "water-flood-extreme-fill",
+        "water-flood-extreme-points-circle-point",
+        "water-flood-extreme-points-circle-polygon"
+      ],
+      "type": "waterFloodExtreme"
     },
     "weakSoilClay0To5": {
       "layers": [
@@ -1020,6 +1062,44 @@
       ],
       "sourceId": "flood-disaster-points-ncdr",
       "sourceUrl": "./hazards/flood_disaster_points_ncdr.pmtiles"
+    },
+    "forestDamLakes": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "forestDamLakes",
+      "layers": [
+        {
+          "filter": null,
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": "#06B6D4",
+              "circle-opacity": 0.7,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#e5e7eb",
+              "circle-stroke-opacity": 0.45,
+              "circle-stroke-width": 1
+            },
+            "light": {
+              "circle-color": "#06B6D4",
+              "circle-opacity": 0.7,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#ffffff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": 1
+            }
+          },
+          "suffix": "circle",
+          "type": "circle"
+        }
+      ],
+      "pmtiles": null,
+      "rebuildOnParamChange": [
+        "circle"
+      ],
+      "sourceId": "forest-dam-lakes",
+      "sourceUrl": "./forestry/dam_lakes_in_forest.geojson"
     },
     "highwayDisasterHistory": {
       "dynamicData": null,
@@ -3558,6 +3638,84 @@
       "sourceId": "landslide-event-catalog-points",
       "sourceUrl": "./hazards/landslide_event_catalog_093_114_points.pmtiles"
     },
+    "landslideSensitiveZones": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "landslideSensitiveZones",
+      "layers": [
+        {
+          "filter": null,
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "fill-color": "#f472b0",
+              "fill-opacity": 0.7200000000000001
+            },
+            "light": {
+              "fill-color": "#c2487a",
+              "fill-opacity": 0.45
+            }
+          },
+          "suffix": "fill",
+          "type": "fill"
+        },
+        {
+          "filter": null,
+          "layout": null,
+          "minzoom": 10,
+          "paint": {
+            "dark": {
+              "line-color": "#e2e8f0",
+              "line-opacity": 0.75,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                8,
+                0.4,
+                14,
+                1.4
+              ]
+            },
+            "light": {
+              "line-color": "#c2487a",
+              "line-opacity": 0.75,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                8,
+                0.4,
+                14,
+                1.4
+              ]
+            }
+          },
+          "suffix": "outline",
+          "type": "line"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 13,
+        "minzoom": 6,
+        "sourceLayer": "landslide_sensitive"
+      },
+      "rebuildOnParamChange": [
+        "fill",
+        "outline"
+      ],
+      "sourceId": "landslide-sensitive-zones",
+      "sourceUrl": "./geo/gsmma_landslide_sensitive_zones_20221226.pmtiles"
+    },
     "largeLandslideSites": {
       "dynamicData": null,
       "filter": null,
@@ -5502,6 +5660,316 @@
       "sourceId": "hazard-nuclear",
       "sourceUrl": "./geo/_empty.geojson"
     },
+    "slopelandSwcAct": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "slopelandSwcAct",
+      "layers": [
+        {
+          "filter": null,
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "fill-color": "#e8b27a",
+              "fill-opacity": 0.44999999999999996
+            },
+            "light": {
+              "fill-color": "#a3734c",
+              "fill-opacity": 0.3
+            }
+          },
+          "suffix": "fill",
+          "type": "fill"
+        },
+        {
+          "filter": null,
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "line-color": "#e2e8f0",
+              "line-opacity": 0.6,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                8,
+                0.4,
+                14,
+                1.4
+              ]
+            },
+            "light": {
+              "line-color": "#a3734c",
+              "line-opacity": 0.6,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                8,
+                0.4,
+                14,
+                1.4
+              ]
+            }
+          },
+          "suffix": "outline",
+          "type": "line"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 13,
+        "minzoom": 4,
+        "sourceLayer": "slopeland_swc_act"
+      },
+      "rebuildOnParamChange": [
+        "fill",
+        "outline"
+      ],
+      "sourceId": "slopeland-swc-act",
+      "sourceUrl": "./urban/slopeland_swc_act_115.pmtiles"
+    },
+    "swcSpecialZones": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "swcSpecialZones",
+      "layers": [
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": {
+            "dark": {
+              "visibility": "none"
+            },
+            "light": {
+              "visibility": "none"
+            }
+          },
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "fill-color": [
+                "match",
+                [
+                  "get",
+                  "zone_type"
+                ],
+                "large_landslide",
+                "#b45309",
+                "debris_flow",
+                "#dc2626",
+                "landslide",
+                "#f59e0b",
+                "reservoir_catchment",
+                "#2563eb",
+                "riverbank",
+                "#06b6d4",
+                "#94a3b8"
+              ],
+              "fill-opacity": 0.45
+            },
+            "light": {
+              "fill-color": [
+                "match",
+                [
+                  "get",
+                  "zone_type"
+                ],
+                "large_landslide",
+                "#b45309",
+                "debris_flow",
+                "#dc2626",
+                "landslide",
+                "#f59e0b",
+                "reservoir_catchment",
+                "#2563eb",
+                "riverbank",
+                "#06b6d4",
+                "#94a3b8"
+              ],
+              "fill-opacity": 0.45
+            }
+          },
+          "suffix": "fill",
+          "type": "fill"
+        },
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": {
+            "dark": {
+              "visibility": "none"
+            },
+            "light": {
+              "visibility": "none"
+            }
+          },
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "line-color": "#e2e8f0",
+              "line-opacity": 0.75,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                8,
+                0.4,
+                14,
+                1.4
+              ]
+            },
+            "light": {
+              "line-color": [
+                "match",
+                [
+                  "get",
+                  "zone_type"
+                ],
+                "large_landslide",
+                "#b45309",
+                "debris_flow",
+                "#dc2626",
+                "landslide",
+                "#f59e0b",
+                "reservoir_catchment",
+                "#2563eb",
+                "riverbank",
+                "#06b6d4",
+                "#94a3b8"
+              ],
+              "line-opacity": 0.75,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                8,
+                0.4,
+                14,
+                1.4
+              ]
+            }
+          },
+          "suffix": "outline",
+          "type": "line"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 14,
+        "minzoom": 4,
+        "sourceLayer": "swc_special_zones"
+      },
+      "rebuildOnParamChange": [
+        "fill",
+        "outline"
+      ],
+      "sourceId": "swc-special-zones",
+      "sourceUrl": "./urban/swc_special_zones_115.pmtiles"
+    },
+    "swcSpecialZones#2": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "swcSpecialZones",
+      "layers": [
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": {
+            "dark": {
+              "visibility": "visible"
+            },
+            "light": {
+              "visibility": "visible"
+            }
+          },
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "zone_type"
+                ],
+                "large_landslide",
+                "#ca6728",
+                "debris_flow",
+                "#f2403a",
+                "landslide",
+                "#f59e0b",
+                "reservoir_catchment",
+                "#3d7bff",
+                "riverbank",
+                "#06b6d4",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.85,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#e5e7eb",
+              "circle-stroke-opacity": 0.45,
+              "circle-stroke-width": 1
+            },
+            "light": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "zone_type"
+                ],
+                "large_landslide",
+                "#b45309",
+                "debris_flow",
+                "#dc2626",
+                "landslide",
+                "#f59e0b",
+                "reservoir_catchment",
+                "#2563eb",
+                "riverbank",
+                "#06b6d4",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.85,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#ffffff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": 1
+            }
+          },
+          "suffix": "circle-point",
+          "type": "circle"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 10,
+        "minzoom": 4,
+        "sourceLayer": "swc_special_zones_points"
+      },
+      "rebuildOnParamChange": [
+        "circle-point"
+      ],
+      "sourceId": "swc-special-zones-points",
+      "sourceUrl": "./urban/swc_special_zones_115_points.pmtiles"
+    },
     "swcbDisasterPhotoPoints": {
       "dynamicData": null,
       "filter": null,
@@ -5960,6 +6428,367 @@
       "rebuildOnParamChange": null,
       "sourceId": "taipei-waterlogging-history-points",
       "sourceUrl": "./hazards/taipei_waterlogging_history.geojson"
+    },
+    "waterFloodExtreme": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "waterFloodExtreme",
+      "layers": [
+        {
+          "filter": [
+            "in",
+            [
+              "get",
+              "depth_class"
+            ],
+            [
+              "literal",
+              [
+                "0.3-0.5",
+                "0.5-1.0",
+                "1.0-2.0",
+                "2.0-3.0",
+                ">3.0"
+              ]
+            ]
+          ],
+          "layout": {
+            "dark": {
+              "visibility": "visible"
+            },
+            "light": {
+              "visibility": "visible"
+            }
+          },
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "fill-color": [
+                "match",
+                [
+                  "get",
+                  "depth_class"
+                ],
+                "0.3-0.5",
+                "#fee2e2",
+                "0.5-1.0",
+                "#fca5a5",
+                "1.0-2.0",
+                "#f87171",
+                "2.0-3.0",
+                "#dc2626",
+                ">3.0",
+                "#7f1d1d",
+                "#fca5a5"
+              ],
+              "fill-opacity": [
+                "case",
+                [
+                  "in",
+                  [
+                    "get",
+                    "depth_class"
+                  ],
+                  [
+                    "literal",
+                    [
+                      "0.3-0.5",
+                      "0.5-1.0",
+                      "1.0-2.0",
+                      "2.0-3.0",
+                      ">3.0"
+                    ]
+                  ]
+                ],
+                0.55,
+                0
+              ]
+            },
+            "light": {
+              "fill-color": [
+                "match",
+                [
+                  "get",
+                  "depth_class"
+                ],
+                "0.3-0.5",
+                "#fee2e2",
+                "0.5-1.0",
+                "#fca5a5",
+                "1.0-2.0",
+                "#f87171",
+                "2.0-3.0",
+                "#dc2626",
+                ">3.0",
+                "#7f1d1d",
+                "#fca5a5"
+              ],
+              "fill-opacity": [
+                "case",
+                [
+                  "in",
+                  [
+                    "get",
+                    "depth_class"
+                  ],
+                  [
+                    "literal",
+                    [
+                      "0.3-0.5",
+                      "0.5-1.0",
+                      "1.0-2.0",
+                      "2.0-3.0",
+                      ">3.0"
+                    ]
+                  ]
+                ],
+                0.5,
+                0
+              ]
+            }
+          },
+          "suffix": "fill",
+          "type": "fill"
+        },
+        {
+          "filter": [
+            "in",
+            [
+              "get",
+              "depth_class"
+            ],
+            [
+              "literal",
+              [
+                "0.3-0.5",
+                "0.5-1.0",
+                "1.0-2.0",
+                "2.0-3.0",
+                ">3.0"
+              ]
+            ]
+          ],
+          "layout": {
+            "dark": {
+              "visibility": "visible"
+            },
+            "light": {
+              "visibility": "visible"
+            }
+          },
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "line-blur": 2,
+              "line-color": "#fb7185",
+              "line-opacity": 0,
+              "line-width": 3
+            },
+            "light": {
+              "line-blur": 2,
+              "line-color": "#fb7185",
+              "line-opacity": 0,
+              "line-width": 3
+            }
+          },
+          "suffix": "glow",
+          "type": "line"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 13,
+        "minzoom": 5,
+        "sourceLayer": "flood_scenario"
+      },
+      "rebuildOnParamChange": [
+        "fill",
+        "glow"
+      ],
+      "sourceId": "water-flood-extreme",
+      "sourceUrl": "./geo/water_flood_650mm_24hr.pmtiles"
+    },
+    "waterFloodExtreme#2": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "waterFloodExtreme",
+      "layers": [
+        {
+          "filter": [
+            "in",
+            [
+              "get",
+              "depth_class"
+            ],
+            [
+              "literal",
+              [
+                "0.3-0.5",
+                "0.5-1.0",
+                "1.0-2.0",
+                "2.0-3.0",
+                ">3.0"
+              ]
+            ]
+          ],
+          "layout": {
+            "dark": {
+              "visibility": "none"
+            },
+            "light": {
+              "visibility": "none"
+            }
+          },
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "depth_class"
+                ],
+                "0.3-0.5",
+                "#fee2e2",
+                "0.5-1.0",
+                "#fca5a5",
+                "1.0-2.0",
+                "#f87171",
+                "2.0-3.0",
+                "#f94840",
+                ">3.0",
+                "#d16961",
+                "#fca5a5"
+              ],
+              "circle-opacity": 0.8,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#e5e7eb",
+              "circle-stroke-opacity": 0.45,
+              "circle-stroke-width": 1
+            },
+            "light": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "depth_class"
+                ],
+                "0.3-0.5",
+                "#fee2e2",
+                "0.5-1.0",
+                "#fca5a5",
+                "1.0-2.0",
+                "#f87171",
+                "2.0-3.0",
+                "#dc2626",
+                ">3.0",
+                "#7f1d1d",
+                "#fca5a5"
+              ],
+              "circle-opacity": 0.8,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#ffffff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": 1
+            }
+          },
+          "suffix": "circle-point",
+          "type": "circle"
+        },
+        {
+          "filter": [
+            "in",
+            [
+              "get",
+              "depth_class"
+            ],
+            [
+              "literal",
+              [
+                "0.3-0.5",
+                "0.5-1.0",
+                "1.0-2.0",
+                "2.0-3.0",
+                ">3.0"
+              ]
+            ]
+          ],
+          "layout": {
+            "dark": {
+              "visibility": "visible"
+            },
+            "light": {
+              "visibility": "visible"
+            }
+          },
+          "maxzoom": 5,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "depth_class"
+                ],
+                "0.3-0.5",
+                "#fee2e2",
+                "0.5-1.0",
+                "#fca5a5",
+                "1.0-2.0",
+                "#f87171",
+                "2.0-3.0",
+                "#f94840",
+                ">3.0",
+                "#d16961",
+                "#fca5a5"
+              ],
+              "circle-opacity": 0.8,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#e5e7eb",
+              "circle-stroke-opacity": 0.45,
+              "circle-stroke-width": 1
+            },
+            "light": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "depth_class"
+                ],
+                "0.3-0.5",
+                "#fee2e2",
+                "0.5-1.0",
+                "#fca5a5",
+                "1.0-2.0",
+                "#f87171",
+                "2.0-3.0",
+                "#dc2626",
+                ">3.0",
+                "#7f1d1d",
+                "#fca5a5"
+              ],
+              "circle-opacity": 0.8,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#ffffff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": 1
+            }
+          },
+          "suffix": "circle-polygon",
+          "type": "circle"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 10,
+        "minzoom": 4,
+        "sourceLayer": "flood_scenario_points"
+      },
+      "rebuildOnParamChange": [
+        "circle-point",
+        "circle-polygon"
+      ],
+      "sourceId": "water-flood-extreme-points",
+      "sourceUrl": "./geo/water_flood_650mm_24hr_points.pmtiles"
     }
   },
   "params": {
@@ -6206,6 +7035,57 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "floodSensor": [
+      {
+        "label": "透明度 1.00",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 1,
+        "valueText": "1.00"
+      },
+      {
+        "label": "大小 1.00",
+        "max": 3,
+        "min": 0.5,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.00"
+      }
+    ],
+    "floodSensorIsochrone": [
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "forestDamLakes": [
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      },
+      {
+        "label": "大小 1.2",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1.2,
+        "valueText": "1.2"
       }
     ],
     "highwayDisasterHistory": [
@@ -6849,6 +7729,17 @@
         "value": "point"
       }
     ],
+    "landslideSensitiveZones": [
+      {
+        "label": "透明度 0.45",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.45,
+        "valueText": "0.45"
+      }
+    ],
     "largeLandslideSites": [
       {
         "label": "恢復程度",
@@ -7228,6 +8119,17 @@
         "valueText": "1.00"
       }
     ],
+    "slopelandSwcAct": [
+      {
+        "label": "透明度 0.30",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.3,
+        "valueText": "0.30"
+      }
+    ],
     "soilLiquefactionPotential": [
       {
         "label": "透明度 0.55",
@@ -7237,6 +8139,74 @@
         "step": 0.05,
         "value": 0.55,
         "valueText": "0.55"
+      }
+    ],
+    "swcSpecialZones": [
+      {
+        "label": "分類",
+        "options": [
+          {
+            "label": "大規模崩塌",
+            "value": "large_landslide"
+          },
+          {
+            "label": "土石流",
+            "value": "debris_flow"
+          },
+          {
+            "label": "崩塌地",
+            "value": "landslide"
+          },
+          {
+            "label": "水庫集水區",
+            "value": "reservoir_catchment"
+          },
+          {
+            "label": "河岸",
+            "value": "riverbank"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "large_landslide",
+          "debris_flow",
+          "landslide",
+          "reservoir_catchment",
+          "riverbank"
+        ]
+      },
+      {
+        "label": "透明度 0.45",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.45,
+        "valueText": "0.45"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      },
+      {
+        "label": "樣式",
+        "options": [
+          {
+            "label": "點位",
+            "value": "point"
+          },
+          {
+            "label": "面",
+            "value": "polygon"
+          }
+        ],
+        "type": "select",
+        "value": "point"
       }
     ],
     "swcbDisasterPhotoPoints": [
@@ -7349,6 +8319,115 @@
         "step": 0.05,
         "value": 1,
         "valueText": "1.00"
+      }
+    ],
+    "waterFloodExtreme": [
+      {
+        "label": "降雨情境",
+        "options": [
+          {
+            "label": "150 mm / 6 h",
+            "value": "150mm_6hr"
+          },
+          {
+            "label": "250 mm / 6 h",
+            "value": "250mm_6hr"
+          },
+          {
+            "label": "350 mm / 6 h",
+            "value": "350mm_6hr"
+          },
+          {
+            "label": "200 mm / 12 h",
+            "value": "200mm_12hr"
+          },
+          {
+            "label": "300 mm / 12 h",
+            "value": "300mm_12hr"
+          },
+          {
+            "label": "400 mm / 12 h",
+            "value": "400mm_12hr"
+          },
+          {
+            "label": "200 mm / 24 h",
+            "value": "200mm_24hr"
+          },
+          {
+            "label": "350 mm / 24 h",
+            "value": "350mm_24hr"
+          },
+          {
+            "label": "500 mm / 24 h",
+            "value": "500mm_24hr"
+          },
+          {
+            "label": "650 mm / 24 h",
+            "value": "650mm_24hr"
+          }
+        ],
+        "type": "select",
+        "value": "650mm_24hr"
+      },
+      {
+        "label": "深度",
+        "options": [
+          {
+            "label": "全部",
+            "value": "0"
+          },
+          {
+            "label": "≥0.5m",
+            "value": "0.5"
+          },
+          {
+            "label": "≥1m",
+            "value": "1"
+          },
+          {
+            "label": "≥2m",
+            "value": "2"
+          },
+          {
+            "label": "≥3m 最嚴重",
+            "value": "3"
+          }
+        ],
+        "type": "select",
+        "value": "0"
+      },
+      {
+        "label": "透明度 1.00",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 1,
+        "valueText": "1.00"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      },
+      {
+        "label": "樣式",
+        "options": [
+          {
+            "label": "點位",
+            "value": "point"
+          },
+          {
+            "label": "面",
+            "value": "polygon"
+          }
+        ],
+        "type": "select",
+        "value": "polygon"
       }
     ],
     "weakSoilClay0To5": [
