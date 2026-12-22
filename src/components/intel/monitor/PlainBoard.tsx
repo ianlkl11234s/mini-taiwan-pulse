@@ -115,7 +115,7 @@ function Item({ item, ai, locate, jump }: { item: PlainItem; ai: ReactNode; loca
           <div><dt>哪裡</dt><dd><Places places={item.places} locate={locate} /></dd></div>
         )}
         {item.rows.map((r) => (
-          <div key={r.label}><dt>{r.label}</dt><dd>{r.text}</dd></div>
+          <div key={r.label}><dt>{r.label}</dt><dd>{r.href ? <a href={r.href} target="_blank" rel="noreferrer">{r.text}</a> : r.text}</dd></div>
         ))}
       </dl>
       {ai}
@@ -148,7 +148,7 @@ function Item({ item, ai, locate, jump }: { item: PlainItem; ai: ReactNode; loca
   );
 }
 
-/** 總覽的一類：有事的列出哪裡、為什麼；沒事的縮成一行。國家安全固定三項並列。 */
+/** 總覽的一類：有事的列出哪裡、為什麼；沒事的縮成一行。國家安全固定各項並列。 */
 function Category({ group, locate, open }: { group: PlainGroup; locate?: Locate; open: (t: Topic) => void }) {
   const { topic, items, loading } = group;
   const name = topicLabel(topic);
@@ -184,7 +184,7 @@ function Category({ group, locate, open }: { group: PlainGroup; locate?: Locate;
         {top.places && top.places.length > 0 && <div><dt>哪裡</dt><dd><Places places={top.places} locate={locate} /></dd></div>}
         {why && <div><dt>{why.label}</dt><dd>{why.text}</dd></div>}
         {pinned && <div><dt>{pinned.name}</dt><dd>{pinned.title}</dd></div>}
-        {trio && <div><dt>三項一起看</dt><dd>{trio}</dd></div>}
+        {trio && <div><dt>一起看</dt><dd>{trio}</dd></div>}
         {!trio && hot.length > 1 && <div><dt>另外</dt><dd>{hot.slice(1).map((i) => i.brief ?? i.title).join("、")}</dd></div>}
         {!trio && head.note && <div><dt>其他</dt><dd>{head.note}</dd></div>}
       </dl>
