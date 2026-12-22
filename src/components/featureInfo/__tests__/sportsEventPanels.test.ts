@@ -12,7 +12,7 @@ const clickProps = { venue_id: "V1", name: "河濱", county: "臺北市", kind: 
 /** 「場數」列的數值（標籤與數字分兩個 span） */
 const countOf = (html: string) => /場數<\/span><span[^>]*>(\d+)</.exec(html)?.[1];
 const summary = (m: Map<string, ReturnType<typeof act>[]>) => ({
-  meta: { snapshotDate: "2026-12-16", unlocated: null }, venues: m.size, activities: 0, maxN: 0, actsByVenue: m,
+  meta: { snapshotDate: "2026-12-16", unlocated: null }, venues: m.size, activities: 0, maxN: 0, actsByVenue: m, mainCategories: new Set<string>(),
 });
 
 describe("運動賽事 popup", () => {

@@ -8,7 +8,7 @@ import {
   type SportsEventsData,
   type SportsVenue,
 } from "../data/sportsEventsLoader";
-import { sportsActivityPredicate, taipeiToday, type SportsActivity, type SportsEventFilter } from "../data/sportsEventTypes";
+import { sportsActivityPredicate, sportsMainCategory, taipeiToday, type SportsActivity, type SportsEventFilter } from "../data/sportsEventTypes";
 
 /**
  * 運動賽事場館點（公開靜態檔）。
@@ -47,6 +47,8 @@ export interface SportsVenueDisplay {
   activities: number;
   maxN: number;
   actsByVenue: Map<string, SportsActivity[]>;
+  /** 目前篩選下出現的主要類別（圖例只列有的） */
+  mainCategories: Set<string>;
 }
 
 /** 依篩選重算各館場數（純函式，測試用）；活動依開始日排序 */
@@ -56,12 +58,15 @@ export function buildSportsVenueDisplay(venues: readonly SportsVenue[], filter: 
   let activities = 0;
   let maxN = 0;
   const actsByVenue = new Map<string, SportsActivity[]>();
+  const mainCategories = new Set<string>();
   for (const v of venues) {
     const acts = v.activities.filter(keep).sort((a, b) => (a.start_date ?? "").localeCompare(b.start_date ?? ""));
     if (acts.length === 0) continue;
     activities += acts.length;
     actsByVenue.set(v.venueId, acts);
     maxN = Math.max(maxN, acts.length);
+    const main = sportsMainCategory(acts);
+    mainCategories.add(main);
     features.push({
       type: "Feature",
       geometry: { type: "Point", coordinates: v.coordinates },
@@ -72,11 +77,12 @@ export function buildSportsVenueDisplay(venues: readonly SportsVenue[], filter: 
         kind: v.approximate ? "approximate" : "venue",
         coord_suspect: v.coordSuspect ? 1 : 0,
         n: acts.length,
+        main,
         acts: JSON.stringify(acts),
       },
     });
   }
-  return { fc: { type: "FeatureCollection", features }, venues: features.length, activities, maxN, actsByVenue };
+  return { fc: { type: "FeatureCollection", features }, venues: features.length, activities, maxN, actsByVenue, mainCategories };
 }
 
 export function useSportsEventsLayer(
@@ -105,7 +111,7 @@ export function useSportsEventsLayer(
     const feed = feedDynamicSource(map, SPORTS_EVENTS_SOURCE_ID);
     const next = buildSportsVenueDisplay(data.venues, { categoryMask, statusMask, monthMask, period }, taipeiToday());
     feed.set(next.fc);
-    setSportsEventsSummary({ meta: data.meta, venues: next.venues, activities: next.activities, maxN: next.maxN, actsByVenue: next.actsByVenue });
+    setSportsEventsSummary({ meta: data.meta, venues: next.venues, activities: next.activities, maxN: next.maxN, actsByVenue: next.actsByVenue, mainCategories: next.mainCategories });
     return () => { feed.dispose(); };
   }, [mapRef, mapTick, visible, data, categoryMask, statusMask, monthMask, period]);
 }

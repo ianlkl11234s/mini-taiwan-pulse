@@ -2098,6 +2098,7 @@
   "param.分位數": "Percentile",
   "param.時間門檻": "Time threshold",
   "param.可行上限（分）": "Viable max (min)",
+  "param.依主要類別": "By main category",
   "param.依類別": "by category",
   "param.依賴下限（分）": "Car-dependent above (min)",
   "param.依賴比值上限": "Car-dependent ratio above",
