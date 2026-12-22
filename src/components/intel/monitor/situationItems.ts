@@ -7,7 +7,7 @@ import { getNewsCategoryDef } from "../../../data/newsEventTypes";
 import type { RainGaugeLatestRow } from "../../../data/rainGaugeLoader";
 import { isAccidentEvent, type RoadEvent } from "../../../data/roadEventsLoader";
 import type { IntelCardEvent } from "../IntelCard";
-import { DAY, HOUR, MIN_DAYS, fmt, isWeekend, median, shifted, unknownItem, type PlainItem, type PlainPlace } from "./livelihoodItems";
+import { DAY, HOUR, MIN_DAYS, NO_HISTORY, fmt, isWeekend, median, shifted, unknownItem, type PlainItem, type PlainPlace } from "./livelihoodItems";
 import { localDay } from "./monitorHistory";
 import type { WatchValue, WatchValues } from "./monitorTopics";
 import type { FlightCounts } from "./publicMonitorFeeds";
@@ -151,7 +151,7 @@ export function flightItem(c: FlightCounts | null): PlainItem {
         places: [{ label: "桃園機場", county: "", town: "", lon: 121.2342, lat: 25.0797 }],
         rows: [NO_REASON, ...rows], card,
       }
-    : { id: "flight", name: "桃園機場", state: "unknown", tag: "還不能比", title: `未來 3 小時 ${c.total} 班中，${late}`, rows, card };
+    : { id: "flight", name: "桃園機場", state: "unknown", tag: NO_HISTORY, title: `未來 3 小時 ${c.total} 班中，${late}`, rows, card };
 }
 
 // ── 災害與天氣 ────────────────────────────────────────

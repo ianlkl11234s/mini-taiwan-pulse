@@ -68,5 +68,5 @@ it("整頁標題：有影響在前，缺資料不宣稱全部平常", () => {
   const items = [foodItem([food({})], null, now), waterItem([outage()], now), powerItem(null, now)];
   expect(sortItems(items).map((i) => i.id)).toEqual(["water", "food", "power"]);
   expect(plainHeadline(items)).toEqual({ title: "停水有影響，蛋價比平常貴 20%", note: "用電無法判斷" });
-  expect(plainHeadline([powerItem(null, now), waterItem([], now)]).title).toBe("已讀到的項目都在平常範圍");
+  expect(plainHeadline([powerItem(null, now), waterItem([], now)]).title).toBe("能比較的項目都在平常範圍");
 });

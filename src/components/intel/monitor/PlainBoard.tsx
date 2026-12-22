@@ -3,7 +3,7 @@ import { ChevronRight, MapPin } from "lucide-react";
 import { MONITOR_CARD_META } from "./monitorCardMeta";
 import type { MonitorWidgetId } from "./monitorLayout";
 import { stamp } from "./ObservationDesk";
-import { plainHeadline, sortItems, type PlainChart, type PlainItem, type PlainPlace } from "./livelihoodItems";
+import { plainHeadline, sortItems, unknownNote, type PlainChart, type PlainItem, type PlainPlace } from "./livelihoodItems";
 import { noteFor, type AiNote } from "./aiBrief";
 import { topicLabel, type BriefTopic, type Topic } from "./monitorTopics";
 import { findPlace, usePlainMarkers } from "./plainMap";
@@ -161,14 +161,14 @@ function Category({ group, locate, open }: { group: PlainGroup; locate?: Locate;
   const head = plainHeadline(items);
   const hot = items.filter(lifted);
   if (!hot.length) {
-    // 只要有一項讀得到就照實說平常，其餘列在後面；全部讀不到才標無法判斷。
+    // 只要有一項讀得到就照實說平常，其餘列在後面；都沒有才照第一項的標籤（無法判斷或還不能比）。
     const calm = items.filter((i) => i.state === "normal" && !i.pin);
     const state = calm.length ? "normal" : "unknown";
     return (
       <div className="mp-item mp-quiet">
         <div className="mp-row">
           <span className="mp-name">{name}</span>
-          <span className="mp-tag" data-state={state}>{state === "normal" ? "平常" : "無法判斷"}</span>
+          <span className="mp-tag" data-state={state}>{state === "normal" ? "平常" : top.tag}</span>
           <span className="mp-line">{trio || [pinned?.title ?? "", calm.map((i) => i.name).join("、") + (calm.length ? "都在平常範圍" : ""), head.note].filter(Boolean).join("；")}</span>
           {go}
         </div>
@@ -195,10 +195,10 @@ function Category({ group, locate, open }: { group: PlainGroup; locate?: Locate;
 function overviewTitle(groups: PlainGroup[]) {
   const items = groups.flatMap((g) => g.items).filter((i) => !i.pin);
   const count = (s: PlainItem["state"]) => items.filter((i) => i.state === s).length;
-  const affected = count("affected"), unusual = count("unusual"), missing = count("unknown");
+  const affected = count("affected"), unusual = count("unusual");
   return {
     title: affected ? `現在有 ${affected} 件事影響生活` : unusual ? `沒有影響生活的事，${unusual} 項和平常不同` : "目前都在平常範圍",
-    note: [affected && unusual ? `另有 ${unusual} 項和平常不同` : "", missing ? `${missing} 項無法判斷` : ""].filter(Boolean).join("、"),
+    note: [affected && unusual ? `另有 ${unusual} 項和平常不同` : "", unknownNote(items, (g) => `${g.length} 項`)].filter(Boolean).join("、"),
   };
 }
 
