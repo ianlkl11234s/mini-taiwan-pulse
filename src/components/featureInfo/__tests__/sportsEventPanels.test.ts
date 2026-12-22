@@ -9,6 +9,8 @@ const act = (id: string) => ({
   status: "announced", distances_km: [10], url: null, organizer: null,
 });
 const clickProps = { venue_id: "V1", name: "河濱", county: "臺北市", kind: "venue", acts: JSON.stringify([act("a1"), act("a2")]) };
+/** 「場數」列的數值（標籤與數字分兩個 span） */
+const countOf = (html: string) => /場數<\/span><span[^>]*>(\d+)</.exec(html)?.[1];
 const summary = (m: Map<string, ReturnType<typeof act>[]>) => ({
   meta: { snapshotDate: "2026-12-16", unlocated: null }, venues: m.size, activities: 0, maxN: 0, actsByVenue: m,
 });
@@ -21,13 +23,13 @@ describe("運動賽事 popup", () => {
     const html = renderToStaticMarkup(createElement(SportsEventVenuePanel, { props: clickProps }));
     expect(html).toContain("賽事a2");
     expect(html).not.toContain("賽事a1");
-    expect(html).toContain("1 場");
+    expect(countOf(html)).toBe("1");
   });
 
   it("場館被篩光：顯示空狀態與 0 場", () => {
     setSportsEventsSummary(summary(new Map()));
     const html = renderToStaticMarkup(createElement(SportsEventVenuePanel, { props: clickProps }));
-    expect(html).toContain("0 場");
+    expect(countOf(html)).toBe("0");
     expect(html).toContain("沒有符合的活動");
     expect(html).not.toContain("賽事a1");
   });
@@ -35,7 +37,7 @@ describe("運動賽事 popup", () => {
   it("圖層尚未回報篩選結果：退回點擊當下的清單", () => {
     const html = renderToStaticMarkup(createElement(SportsEventVenuePanel, { props: clickProps }));
     expect(html).toContain("賽事a1");
-    expect(html).toContain("2 場");
+    expect(countOf(html)).toBe("2");
   });
 
   it("路線 popup：有 source_urls 就列連結（只收 http/https）；沒有此欄位時不顯示", () => {
