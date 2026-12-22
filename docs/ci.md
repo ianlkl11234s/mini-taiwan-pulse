@@ -135,7 +135,7 @@ changes ──┬─ quick（lint → 樣式盤點 → coral → worker → 監�
 - `scripts/perf/measure-first-load.mjs`：讀 `dist/index.html`，量「入口 script＋全部 modulepreload＋stylesheet」逐檔的原始／gzip(level 9)／brotli(q11) 大小。**不能只量 `main-*.js`**：manifest 在 `statisticsText-*.js`，由 modulepreload 一起抓。
 - CI：build job 在 `check:build` 後跑 `npm run size:entry`，表格寫進 job summary，與 `scripts/perf/first-load-baseline.json` 比較。**gzip 合計超過基準 10% 就紅燈**（2026-12-22 站主決定）；先把新程式改成用到才載入，確定要接受才更新基準。增加約 15 秒。
 - 本機：`npm run build && npm run size:entry`；要各來源模組占比，改用 `npx vite build --sourcemap` 後加 `--modules`（CI 不開 sourcemap，所以不含這段；翻譯 JSON 沒有 sourcemap 對照，量不到）。可加 `--json out.json` 存檔。
-- 基準（2026-11-24，develop acde2416d，單位為十進位 MB）：30 檔、原始 15.03MB、gzip 3.47MB、brotli 2.63MB；main 3.73MB／1.04MB gzip。刻意優化後用 `node scripts/perf/measure-first-load.mjs --json scripts/perf/first-load-baseline.json` 更新基準。設計見 GIS `.gis-agent-system` 的 B1-DESIGN。
+- 基準 2026-12-22 重量（十進位 MB）：93 檔、原始 13.83MB、gzip 3.02MB、brotli 2.33MB；前一版（2026-11-24）為 30 檔、gzip 3.47MB。刻意優化後用 `node scripts/perf/measure-first-load.mjs --json scripts/perf/first-load-baseline.json` 更新基準。設計見 GIS `.gis-agent-system` 的 B1-DESIGN。
 
 ## 出處
 
