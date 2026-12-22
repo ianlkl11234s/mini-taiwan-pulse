@@ -3941,7 +3941,7 @@ export default function App() {
         )}
         {/* AQI 色階圖例已收編進 LegendPanel 的 LEGEND_REGISTRY（AqiLegend），
             這裡只留產品切換器這個「控制項」。
-            LASS 微感測則走 MicroSensorLegend（三模式各自色階）。 */}
+            微型感測器則走 MicroSensorLegend（三模式各自色階）。 */}
         {layerVisibility.aqiImagery && (
           <div style={{ pointerEvents: "auto", flexShrink: 0 }}>
             <AqiProductSwitcher

@@ -4249,7 +4249,6 @@ export type GeneratedStaticKey =
   | "popup.air.landsatNote"
   | "popup.air.mainPollutant"
   | "popup.air.meters"
-  | "popup.air.sourceLass"
   | "popup.air.sourceTaichung"
   | "popup.air.surfaceTemp"
   | "popup.air.temperature"

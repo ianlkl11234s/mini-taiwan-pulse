@@ -1,5 +1,6 @@
 /**
- * microSensorsLoader — 微型感測器：LASS AirBox（source='lass_airbox'）＋臺中市（source='taichung'）
+ * microSensorsLoader — 微型感測器：臺中市（source='taichung'）。
+ * LASS AirBox（source='lass_airbox'）2026-09-01 起上游停更，2026-12-22 站主決定下架：點位與來源狀態都濾掉
  *
  * - get_micro_sensors_latest：每裝置最新一筆，只回最近 1 小時內有觀測的點（gis-platform mig 573）。
  * - get_micro_sensor_sources：每個來源的最新上游觀測時間（mig 573），圖例據此顯示「來源停更」。
@@ -16,6 +17,9 @@ import {
 } from "./microSensorTypes";
 import type { MicroSensor } from "../types";
 import type { MessageKey } from "../i18n/keys";
+
+/** 已下架的來源：DB 仍有舊資料，前端一律不顯示 */
+const RETIRED_SOURCES: ReadonlySet<string> = new Set(["lass_airbox"]);
 
 interface RawRow {
   device_id: string;
@@ -59,7 +63,7 @@ async function fetchMicroSensorsLatestUncached(): Promise<MicroSensor[]> {
     supabase.rpc("get_micro_sensors_latest"),
   );
   if (error) throw new Error(`get_micro_sensors_latest: ${error.message}`);
-  return (data ?? []).map(toSensor);
+  return ((data ?? []) as RawRow[]).filter((r) => !RETIRED_SOURCES.has(r.source)).map(toSensor);
 }
 
 const fetchMicroSensorsLatestCached = cachedOnce(fetchMicroSensorsLatestUncached, 5 * 60_000);
@@ -104,7 +108,6 @@ export function buildMicroSensorsGeoJSON(sensors: MicroSensor[]): GeoJSON.Featur
 
 /** 已知來源 → 顯示名 i18n key（popup「來源」列與圖例提示共用）；未知來源顯示原值 */
 export const MICRO_SENSOR_SOURCE_LABEL_KEYS = {
-  lass_airbox: "popup.air.sourceLass",
   taichung: "popup.air.sourceTaichung",
 } as const satisfies Record<string, MessageKey>;
 
@@ -149,7 +152,7 @@ function isMissingRpc(err: unknown): boolean {
 export function normalizeMicroSensorSources(rows: unknown): MicroSensorSourceInfo[] {
   if (!Array.isArray(rows)) return [];
   return (rows as RawSourceRow[])
-    .filter((r) => r && typeof r.source === "string")
+    .filter((r) => r && typeof r.source === "string" && !RETIRED_SOURCES.has(r.source))
     .map((r) => {
       const ms = r.latest_observed_at ? Date.parse(r.latest_observed_at) : NaN;
       return { source: r.source, latestObservedMs: Number.isFinite(ms) ? ms : null };
