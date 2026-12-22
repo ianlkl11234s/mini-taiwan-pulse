@@ -3,7 +3,7 @@ import { ChevronDown, ArrowLeft, MapPin, Play, Pause } from "lucide-react";
 import { fetchDisasterAlertDates, type DisasterAlertDateInfo } from "../../../data/disasterAlertLoader";
 import type { ActiveAlert } from "../../../data/alertsLoader";
 import { TopicAnalysis, type TopicInputs } from "./TopicAnalysis";
-import { topics, type Topic, type WatchValues } from "./monitorTopics";
+import { topics, topicLabel, type BriefTopic, type Topic, type WatchValues } from "./monitorTopics";
 import type { PressureIndexNow, SourceHealthSummary } from "../../../data/intelLoaders";
 import type { PowerDashboard } from "../../../data/energyLoader";
 import type { IntelQueryState } from "../../../hooks/useIntelPollingQuery";
@@ -171,7 +171,7 @@ export function SideNav({
         </button>
         {(Object.keys(topics) as Topic[]).map((t) => (
           <button key={t} aria-pressed={topic === t} onClick={() => switchTopic(t)}>
-            {t}
+            {topicLabel(t)}
           </button>
         ))}
         <button className="ms-map" onClick={showMap}>
@@ -585,7 +585,7 @@ export function TopicBrief({
 }: {
   inputs: TopicInputs;
   openWater: () => void;
-  topic: Exclude<Topic, "水情">;
+  topic: BriefTopic;
   pressure: IntelQueryState<PressureIndexNow>;
   watch: WatchValues;
   news: { day: string; count: number; severe: number; status: string };
@@ -601,7 +601,7 @@ export function TopicBrief({
         ? "時間待確認"
         : stamp(time) + (now - time > 3600000 ? " · 超過一小時" : "");
   return (
-    <section className="ms-brief" aria-label={topic + "摘要"}>
+    <section className="ms-brief" aria-label={topicLabel(topic) + "摘要"}>
       <TopicAnalysis
         inputs={inputs}
         topic={topic}

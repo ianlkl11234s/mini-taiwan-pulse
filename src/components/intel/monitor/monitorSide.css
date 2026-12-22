@@ -1099,3 +1099,175 @@
 .mw-off small {
   text-wrap: pretty;
 }
+
+/* 白話現況（民生頁上層）：有事的展開、沒事的縮成一行 */
+.mp {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.mp h3 {
+  margin: 4px 2px 0;
+  font-size: var(--mon-f-kpi);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.mp .mp-note {
+  margin: 0 2px 2px;
+  color: var(--mon-text-muted);
+}
+.mp-item {
+  background: var(--mon-card-bg);
+  border: 1px solid var(--mon-card-border);
+  border-radius: var(--radius-lg);
+  padding: 10px 12px;
+  min-width: 0;
+}
+.mp-item > header,
+.mp-item > summary,
+.mp-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.mp-item > summary {
+  cursor: pointer;
+  list-style: none;
+}
+.mp-item > summary::-webkit-details-marker {
+  display: none;
+}
+.mp-item > summary::after {
+  content: "＋";
+  margin-left: auto;
+  color: var(--ma-accent);
+}
+.mp-item[open] > summary::after {
+  content: "－";
+}
+.mp-name {
+  color: var(--mon-text-muted);
+  font-size: var(--mon-f-body);
+  white-space: nowrap;
+}
+.mp-quiet .mp-name {
+  color: var(--mon-text-strong);
+  font-weight: 700;
+}
+.mp-line {
+  color: var(--mon-text-muted);
+  font-size: var(--mon-f-body);
+}
+.mp-tag {
+  flex: none;
+  padding: 1px 8px;
+  border: 1px solid var(--mon-card-border);
+  border-radius: var(--radius-md);
+  color: var(--mon-text-muted);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.mp-tag[data-state="affected"] {
+  color: var(--mon-warn);
+  background: color-mix(in srgb, var(--mon-warn) 16%, transparent);
+  border-color: transparent;
+}
+.mp-tag[data-state="unusual"] {
+  color: var(--mon-warn);
+  border-color: var(--mon-warn);
+}
+.mp-tag[data-state="unknown"] {
+  border-style: dashed;
+}
+.mp-item h4 {
+  margin: 5px 0 7px;
+  font-size: var(--mon-f-title);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.mp-item dl {
+  margin: 0;
+  display: grid;
+  gap: 4px;
+  font-size: var(--mon-f-body);
+}
+.mp-item > summary + dl {
+  margin-top: 8px;
+}
+.mp-item dl > div {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: 8px;
+}
+.mp-item dt {
+  color: var(--mon-text-muted);
+}
+.mp-item dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.mp-places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+}
+.mp-places button,
+.mp-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ma-accent);
+  font: inherit;
+  cursor: pointer;
+}
+.mp-jump {
+  margin-top: 8px;
+}
+.mp-chart {
+  margin: 10px 0 0;
+}
+.mp-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.mp-chart figcaption {
+  margin-top: 3px;
+  color: var(--mon-text-muted);
+}
+.mp-chart text {
+  fill: var(--mon-text-muted);
+  font: var(--mon-f-label) var(--font-cjk);
+  text-anchor: middle;
+}
+.mp-chart .mp-end {
+  text-anchor: start;
+}
+.mp-chart rect {
+  fill: var(--mon-card-border);
+}
+.mp-chart [data-now] rect {
+  fill: color-mix(in srgb, var(--ma-accent) 50%, transparent);
+}
+.mp-chart circle {
+  fill: var(--ma-accent);
+}
+.mp-chart [data-now] text:not(.mp-axis) {
+  fill: var(--mon-text-strong);
+  font-weight: 700;
+}
+.mp-chart .mp-value {
+  fill: var(--mon-text-strong);
+}
+.mp-chart polyline {
+  fill: none;
+  stroke: var(--ma-accent);
+  stroke-width: 2;
+}
+.mp-usual {
+  stroke: var(--mon-warn);
+  stroke-dasharray: 4 4;
+}

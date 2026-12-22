@@ -11,8 +11,9 @@ import { type TimeRange } from "../IntelFilters";
 import { fetchPressureIndex, fetchMarketIndex, trendingKeys as buildTrendingKeys,
   type PressureIndexNow, type MarketIndex } from "../../../data/intelLoaders";
 import type { AlertBounds } from "./monitorHistory";
-import { topicOf, topics, waterTopic, WatchContext, type Topic, type WatchValues } from "./monitorTopics";
+import { topicOf, topics, WatchContext, type Topic, type WatchValues } from "./monitorTopics";
 import { WaterPanel } from "./WaterPanel";
+import { PlainLivelihood } from "./PlainLivelihood";
 import { TopicBrief, SideNav, SideDetail, SideReplay, SourceDetails, useSourceSamples } from "./MonitorSide";
 import { AlertEvidence, DailyNotes, EventReplay, PowerEvidence, alertRows } from "./ObservationDesk";
 import { useMonitorResource } from "../../../hooks/useMonitorResource";
@@ -365,6 +366,9 @@ export function MonitorPanel({
   const dashboard = useMonitorDashboardData(open, privateDataScope);
   const [analysis, setAnalysis] = useState<MonitorWidgetId | null>(null);
   const [topic, setTopic] = useState<Topic | null>(null);
+  const [waterOpen, setWaterOpen] = useState(false);
+  /** 民生頁有異常的圖表卡，排到最前面 */
+  const [flagged, setFlagged] = useState<MonitorWidgetId[]>([]);
   const [watch, setWatch] = useState<WatchValues>({});
   const [mapOnly, setMapOnly] = useState(false);
   const [noticeId, setNoticeId] = useState("");
@@ -803,14 +807,17 @@ export function MonitorPanel({
       cell.querySelector<HTMLButtonElement>(".ma-actions button")?.focus({ preventScroll: true });
     });
   };
-  const switchTopic = (next: Topic | null) => {
+  const switchTopic = (next: Topic | null, water = false) => {
+    setWaterOpen(water);
     setAnalysis(null);
     setTopic(next);
     setNoticeId("");
     setPlaying(false);
     gridRef.current?.scrollTo({ top: 0 });
   };
-  const order: readonly MonitorWidgetId[] | null = side && topic ? topics[topic] : null;
+  const order: readonly MonitorWidgetId[] | null = side && topic
+    ? topic === "民生" ? [...new Set([...flagged, ...topics.民生])] : topics[topic]
+    : null;
   const jump = (id: MonitorWidgetId) => {
     if (order && !order.includes(id)) setTopic(topicOf(id));
     setAnalysis(null);
@@ -1107,8 +1114,10 @@ export function MonitorPanel({
           刻意包在 gridRef 內層 —— gridRef 要維持實體 px 才量得準 isStacked，
           而 zoom 會讓子層的邏輯座標系縮小（實寬 835 → 邏輯 726），
           欄寬算式與 gap 全部沿用原值，不必為了放大字另調一套座標。 */}
-      {side && topic===waterTopic && <WaterPanel now={now*1000} locate={locate} alerts={activeAlerts.status === "ready" && !alertsExpired ? currentRows : null} />}
-      {side && topic && topic!==waterTopic && <TopicBrief openWater={()=>switchTopic(waterTopic)} topic={topic} pressure={pressureQuery} watch={watch} now={now*1000}
+      {side && topic === "民生" && <PlainLivelihood key={String(waterOpen)} now={now*1000} power={dashboard.powerDashboard} locate={locate} jump={jump}
+        onOrder={setFlagged} waterOpen={waterOpen}
+        water={() => <WaterPanel now={now*1000} locate={locate} alerts={activeAlerts.status === "ready" && !alertsExpired ? currentRows : null} />} />}
+      {side && topic && topic !== "民生" && topic !== "其他" && <TopicBrief openWater={()=>switchTopic("民生", true)} topic={topic} pressure={pressureQuery} watch={watch} now={now*1000}
         inputs={{day:dayKey, filter:newsFilter, county, cats, news:clustersQuery.status==="ready"?allEventsToday:null,
           alerts:activeAlerts.status === "ready" && !alertsExpired ? currentRows : null,
           trending:dashboard.trending.status==="ready"?trending:null,

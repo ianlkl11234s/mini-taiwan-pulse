@@ -3,16 +3,18 @@ import type { Dispatch, SetStateAction } from "react";
 import type { MonitorWidgetId } from "./monitorLayout";
 import type { PressureSignal } from "../../../data/intelLoaders";
 
-export const waterTopic = "水情";
 export const topics = {
-  民生: ["powerCard", "erCongestion", "foodPriceBoard", "situationCards", "internetHealth", "taiex"],
+  民生: ["powerCard", "erCongestion", "foodPriceBoard", "situationCards", "internetHealth"],
   交通: ["traDelay", "airportPax"],
-  [waterTopic]: [],
   災防: ["alertBoard", "hazardStrip", "typhoon", "earthquake", "lightning", "radiation"],
   威脅: ["plaBoard", "vesselZone", "isrSatellitePasses"],
-  社會: ["newsFeed", "hotZones", "triage", "timeline", "liveWall", "prison"],
+  社會: ["newsFeed", "hotZones", "triage", "timeline"],
+  其他: ["taiex", "prison", "liveWall"],
 } satisfies Record<string, MonitorWidgetId[]>;
 export type Topic = keyof typeof topics;
+/** 有摘要的分類；「其他」只放圖表，不判斷異常 */
+export type BriefTopic = Exclude<Topic, "其他">;
+export const topicLabel = (t: Topic) => ({ 災防: "災害與天氣", 威脅: "國家安全" } as Partial<Record<Topic, string>>)[t] ?? t;
 export function topicOf(id: MonitorWidgetId) {
   return (Object.keys(topics) as Topic[]).find((t) => (topics[t] as MonitorWidgetId[]).includes(id)) ?? null;
 }
