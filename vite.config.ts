@@ -1,7 +1,7 @@
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { execSync } from "node:child_process";
-import { createReadStream, existsSync } from "node:fs";
+import { createReadStream, existsSync, readFileSync } from "node:fs";
 import { readFile, rm, stat } from "node:fs/promises";
 import { resolve, dirname } from "node:path";
 import { DatabaseSync } from "node:sqlite";
@@ -1294,6 +1294,13 @@ export default defineConfig({
           ["/api/monitor/forecast", "https://cwaopendata.s3.ap-northeast-1.amazonaws.com/Forecast/F-C0032-001.json"],
           ["/api/monitor/weather", "https://cwaopendata.s3.ap-northeast-1.amazonaws.com/Observation/O-A0003-001.json"],
         ]);
+        // 本機試跑的說明檔（npm run monitor:brief），不進 git
+        server.middlewares.use("/api/monitor/ai-brief", (_req, res) => {
+          const file = resolve(__dirname, ".local/monitor-brief/ai-brief.json");
+          if (!existsSync(file)) res.statusCode = 502;
+          res.setHeader("Cache-Control", "no-store");
+          res.end(existsSync(file) ? readFileSync(file, "utf8") : "Source unavailable");
+        });
         server.middlewares.use(async (req, res, next) => {
           const url = feeds.get(req.url ?? "");
           if (!url || req.method !== "GET") return next();

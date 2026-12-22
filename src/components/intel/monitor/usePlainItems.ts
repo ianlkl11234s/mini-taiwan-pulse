@@ -10,12 +10,12 @@ import type { PowerDashboard } from "../../../data/energyLoader";
 import type { IntelQueryState } from "../../../hooks/useIntelPollingQuery";
 import { useMonitorResource } from "../../../hooks/useMonitorResource";
 import { cachedOnce } from "../../../lib/loaderCache";
-import { erItem, foodItem, networkItem, powerItem, sortItems, waterItem, type PlainItem } from "./livelihoodItems";
+import type { PlainItem } from "./livelihoodItems";
 import { localDay } from "./monitorHistory";
 import type { BriefTopic, WatchValues } from "./monitorTopics";
-import { weatherItem } from "./weather";
-import { airport, flightCounts, getForecast, getWeather, getOutages, getThresholds } from "./publicMonitorFeeds";
-import { airItem, alertItem, flightItem, freewayItem, quakeItem, railItem, rainItem, reservoirItem, riverItem, roadItem, securityItems, sourceItem, surgeItem } from "./situationItems";
+import { airport, flightCounts, getForecast, getWeather, getOutages, getThresholds, readAiBrief } from "./publicMonitorFeeds";
+import { hazardItems, lifeItems, socialItems, trafficItems } from "./plainGroups";
+import { securityItems } from "./situationItems";
 import { loadRain, type TopicInputs } from "./TopicAnalysis";
 import { readRiver, readWarning } from "./WaterPanel";
 
@@ -75,28 +75,26 @@ export function usePlainItems(scope: BriefTopic | null, input: PlainInputs, now:
 
   const groups: Record<BriefTopic, PlainItem[]> = {
     民生: useMemo(
-      () => !life ? [] : sortItems([
-        waterItem(outages.data, now), foodItem(food.data, foodDays.data, now), erItem(er.data, now),
-        reservoirItem(drought.data), powerItem(powerNow, now), networkItem(network.data, now),
-      ]),
+      () => !life ? [] : lifeItems({
+        outages: outages.data, food: food.data, foodDays: foodDays.data, er: er.data, drought: drought.data, power: powerNow, network: network.data,
+      }, now),
       [life, now, outages.data, food.data, foodDays.data, er.data, drought.data, powerNow, network.data],
     ),
     交通: useMemo(
-      () => !move ? [] : sortItems([
-        roadItem(roads.data, now), freewayItem(index, freeway.data, now), railItem(rail.data, now),
-        flightItem(flights.data ? flightCounts(flights.data, now) : null),
-      ]),
+      () => !move ? [] : trafficItems({
+        roads: roads.data, index, freeway: freeway.data, rail: rail.data, flights: flights.data ? flightCounts(flights.data, now) : null,
+      }, now),
       [move, now, roads.data, index, freeway.data, rail.data, flights.data],
     ),
     災防: useMemo(
-      () => !hazard ? [] : sortItems([
-        weatherItem(forecast.data, weather.data, now), alertItem(alerts, now), rainItem(rain.data, flood.data, roads.data, now), riverItem(rivers.data, limits.data, now),
-        quakeItem(quakes.data, now), airItem(air.data, now),
-      ]),
+      () => !hazard ? [] : hazardItems({
+        forecast: forecast.data, weather: weather.data, alerts, rain: rain.data, flood: flood.data, roads: roads.data,
+        rivers: rivers.data, limits: limits.data, quakes: quakes.data, air: air.data,
+      }, now),
       [hazard, now, alerts, rain.data, flood.data, roads.data, rivers.data, limits.data, quakes.data, air.data, forecast.data, weather.data],
     ),
     威脅: useMemo(() => securityItems(watch, now), [watch, now]),
-    社會: useMemo(() => sortItems([surgeItem(trending, news, health, now), sourceItem(health)]), [trending, news, health, now]),
+    社會: useMemo(() => socialItems({ trending, news, health }, now), [trending, news, health, now]),
   };
   const wait: Record<BriefTopic, boolean> = {
     民生: [outages, drought, er, food, network].some((q) => q.wait) || power.status === "unknown",
@@ -107,3 +105,6 @@ export function usePlainItems(scope: BriefTopic | null, input: PlainInputs, now:
   };
   return (Object.keys(groups) as BriefTopic[]).filter(on).map((topic) => ({ topic, items: groups[topic], loading: wait[topic] }));
 }
+
+/** Claude 說明：讀不到就當作沒有，不影響其他內容 */
+export const useAiBrief = () => useSource(true, "ai-brief", 5, readAiBrief).data;

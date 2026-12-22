@@ -353,7 +353,7 @@ test('Monitor 公開來源：空清單是正常結果，不算失敗', async () 
 
 test('Monitor 公開來源：上游錯誤、轉址、攔截頁、斷線都回 502', async () => {
   const bad = [() => new Response('x', { status: 503 }), () => new Response(null, { status: 302, headers: { Location: 'https://evil.example' } }), () => new Response('<html>blocked</html>'), () => { throw new Error('timeout'); }];
-  for (const name of ['taoyuan', 'wateroff', 'river-levels', 'forecast', 'weather']) for (const up of bad) assert.equal((await feed(name, up)).res.status, 502, name);
+  for (const name of ['taoyuan', 'wateroff', 'river-levels', 'forecast', 'weather', 'ai-brief']) for (const up of bad) assert.equal((await feed(name, up)).res.status, 502, name);
 });
 
 test('Monitor 公開來源：未知名稱 404、非 GET 405，都不連上游', async () => {

@@ -8,7 +8,7 @@ export default defineConfig({
     __APP_BUILD__: JSON.stringify(""),
   },
   test: {
-    include: ["src/**/*.test.ts", "eslint-rules/**/*.test.js"],
+    include: ["src/**/*.test.ts", "eslint-rules/**/*.test.js", "scripts/monitor-brief/**/*.test.ts"],
     // 讀 public/ 資料檔內容的資產測試另由 `npm run check:assets` 跑（vitest.shared.ts）
     exclude: [...configDefaults.exclude, ...ASSET_TESTS],
     environment: "node",

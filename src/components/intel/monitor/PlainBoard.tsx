@@ -4,9 +4,10 @@ import { MONITOR_CARD_META } from "./monitorCardMeta";
 import type { MonitorWidgetId } from "./monitorLayout";
 import { stamp } from "./ObservationDesk";
 import { plainHeadline, sortItems, type PlainChart, type PlainItem, type PlainPlace } from "./livelihoodItems";
+import { noteFor, summaryFor, type AiNote } from "./aiBrief";
 import { topicLabel, type BriefTopic, type Topic } from "./monitorTopics";
 import { findPlace, usePlainMarkers } from "./plainMap";
-import { usePlainItems, type PlainGroup, type PlainInputs } from "./usePlainItems";
+import { useAiBrief, usePlainItems, type PlainGroup, type PlainInputs } from "./usePlainItems";
 
 type Locate = (lon: number, lat: number) => void;
 const lifted = (i: PlainItem) => i.state === "affected" || i.state === "unusual";
@@ -91,7 +92,21 @@ function Table({ table }: { table: NonNullable<PlainItem["table"]> }) {
   );
 }
 
-function Item({ item, locate, jump }: { item: PlainItem; locate?: Locate; jump: (id: MonitorWidgetId) => void }) {
+const AiTag = () => <span className="mp-ai-tag">AI 整理・測試中</span>;
+function Note({ note, at }: { note: AiNote; at: number }) {
+  return (
+    <aside className="mp-ai">
+      <AiTag />
+      <p>{note.text}</p>
+      <small>
+        來源：{note.sources.map((s, i) => <span key={s.url}>{i > 0 && "、"}<a href={s.url} target="_blank" rel="noreferrer nofollow">{s.title}</a></span>)}
+        {" · "}{stamp(at)} 整理
+      </small>
+    </aside>
+  );
+}
+
+function Item({ item, ai, locate, jump }: { item: PlainItem; ai: ReactNode; locate?: Locate; jump: (id: MonitorWidgetId) => void }) {
   const more = item.rows.length > 0 || !!item.chart || !!item.card;
   const body = (
     <>
@@ -103,6 +118,7 @@ function Item({ item, locate, jump }: { item: PlainItem; locate?: Locate; jump: 
           <div key={r.label}><dt>{r.label}</dt><dd>{r.text}</dd></div>
         ))}
       </dl>
+      {ai}
       {item.table && <Table table={item.table} />}
       {item.chart && <Chart chart={item.chart} title={item.title} />}
       {item.card && (
@@ -204,6 +220,7 @@ export function PlainBoard({
   detailOpen: boolean;
 }) {
   const groups = usePlainItems(topic, inputs, now);
+  const brief = useAiBrief();
   const loading = groups.some((g) => g.loading);
   const [extraOpen, setExtraOpen] = useState(detailOpen);
   const [extraName, extraLine] = topic === "民生"
@@ -216,12 +233,17 @@ export function PlainBoard({
   useEffect(() => { onOrder(marked.flatMap((i) => (i.card ? [i.card] : []))); }, [marked, onOrder]);
   const head = topic ? plainHeadline(ready) : overviewTitle(groups);
   const name = topic ? topicLabel(topic) : "總覽";
+  const summary = topic || loading ? null : summaryFor(brief, ready.filter(lifted), now);
   return (
     <section className="mp" aria-label={name + "現況"} aria-busy={loading}>
       <h3>{loading ? `正在確認${topic ? name : ""}現況…` : head.title}</h3>
       {!loading && <p className="mp-note">{[head.note, stamp(now)].filter(Boolean).join(" · ")}</p>}
+      {summary && <aside className="mp-ai mp-ai-top"><AiTag /><p>{summary}</p></aside>}
       {topic
-        ? !loading && ready.map((i) => <Item key={i.id} item={i} locate={locate} jump={jump} />)
+        ? !loading && ready.map((i) => {
+            const note = lifted(i) ? noteFor(brief, i, now) : null;
+            return <Item key={i.id} item={i} ai={note && brief && <Note note={note} at={brief.generatedAt} />} locate={locate} jump={jump} />;
+          })
         : [...groups]
             .sort((a, b) => rank(a) - rank(b))
             .map((g) => <Category key={g.topic} group={g} locate={locate} open={open} />)}

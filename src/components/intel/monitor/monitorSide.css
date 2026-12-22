@@ -1276,3 +1276,28 @@
 .mp-table .mp-note {
   margin: 6px 0 0;
 }
+.mp-ai {
+  margin-top: 9px;
+  padding: 8px 10px;
+  border-left: 2px solid var(--ma-accent);
+  background: var(--ma-fill);
+  font-size: var(--mon-f-body);
+}
+.mp-ai-top {
+  margin: 0;
+}
+.mp-ai p {
+  margin: 3px 0;
+  text-wrap: pretty;
+}
+.mp-ai small {
+  color: var(--mon-text-muted);
+  font: inherit;
+}
+.mp-ai a,
+.mp-ai-tag {
+  color: var(--ma-accent);
+}
+.mp-ai-tag {
+  font-weight: 700;
+}

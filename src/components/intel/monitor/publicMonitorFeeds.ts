@@ -5,6 +5,7 @@ import { useMonitorResource } from "../../../hooks/useMonitorResource";
 import type { EvidenceRow } from "./topicEvidence";
 import type { Basin } from "./waterEvidence";
 import { localDay } from "./monitorHistory";
+import { parseBrief } from "./aiBrief";
 import { parseForecast, parseObservation } from "./weather";
 
 async function read(name: string) {
@@ -18,6 +19,14 @@ async function read(name: string) {
   );
   return text.trim();
 }
+/** 說明檔可能還沒產生，讀不到是正常情況，不當成錯誤 */
+export const readAiBrief = cachedOnce(async () => {
+  try {
+    return parseBrief(await read("ai-brief"));
+  } catch {
+    return null;
+  }
+}, 5 * 60000);
 type Fields = Record<string, string>;
 function records(text: string, required: string) {
   const rows = JSON.parse(text);
