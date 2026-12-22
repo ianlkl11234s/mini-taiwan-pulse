@@ -489,7 +489,7 @@ function extremeFact(town: TownProfile, ctx: ProfileCtx): string | null {
 /** 圖表區塊的標題、年份與一句話（只用鄉鎮檔案本身就有的數字；圖要等圖表資料）；沒有主值的題整塊不出現 */
 export interface BlockModel { id: BlockId; title: string; year: string | null; caption: string | null; hint: string | null; /** 圖下的註記（逐年房價：成交筆數偏少、2026 未滿年） */ footnotes?: string[] }
 /** 小表的一列：名稱、值、一行補充（鄉鎮內幾處、和全國差、場數）、方向名次；缺值寫原因 */
-export interface TableRow { id: string; name: string; value: string | null; aux: string | null; rank: string | null; rankTitle: string | null; missing: string | null; notes: string[]; /** 距離表的列：同一題的完整列（名次文字、位置） */ row: ProfileRow | null }
+export interface TableRow { id: string; name: string; value: string | null; aux: string | null; rank: string | null; rankTitle: string | null; missing: string | null; notes: string[]; /** 距離表的列：同一題的完整列（名次文字、位置） */ row: ProfileRow | null; /** 該列自己的年份：只在表頭沒有共同年份（各列年份不同）時才有，列內顯示 */ year?: string | null }
 export interface TableModel { id: TableId; title: string; year: string | null; rows: TableRow[]; notes: string[] }
 export interface SectionModel { id: SectionId; heading: string; intro: string | null; rows: ProfileRow[]; more: ProfileRow[]; blocks: BlockModel[]; moreBlocks: BlockModel[]; tables: TableModel[]; moreTables: TableModel[]; notes: string[] }
 
@@ -525,7 +525,11 @@ export function buildTable(id: TableId, town: TownProfile, ctx: ProfileCtx): Tab
       return { id: k, name: r.name, value: rowValueText(r), aux, rank: r.rank, rankTitle: r.rankTitle, missing: r.missing, notes: town.asp?.[k]?.n ? [trNote(town.asp[k]!.n!, lang, ctx.schema.aspects2_text)] : [], row: r };
     });
     if (!rows.some((r) => r.value !== null)) return null; // 一個距離都沒有就整張不出現
-    return { id, title: t("territory.profile.table.dist"), year: null, rows, notes: [t("territory.profile.table.distNote")] };
+    // 年份：各列（有年份者）都同一年才放表頭；不同年就各列自己寫，不合併成一個誤導的年份
+    const ys = new Set(rows.filter((r) => r.value !== null && r.row?.year).map((r) => r.row!.year!));
+    const shared = ys.size === 1 ? [...ys][0]! : null;
+    if (shared === null) for (const r of rows) if (r.value !== null) r.year = r.row?.year ?? null;
+    return { id, title: t("territory.profile.table.dist"), year: shared, rows, notes: [t("territory.profile.table.distNote")] };
   }
   if (id === "livestock") {
     const rows: TableRow[] = [];

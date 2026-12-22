@@ -147,7 +147,7 @@ function TableRowView({ r, palette, defaultOpen }: { r: TableModel["rows"][numbe
   return (
     <div className="tp-tbl-row" data-tp={`trow-${r.id}`} style={{ borderColor: palette.border }}>
       <span style={{ color: palette.textMuted, fontSize: FONT_SIZE.md }}>
-        {r.name}
+        {r.name}{r.year && <small className="tp-year" style={{ color: palette.textDim }}> {r.year}</small>}
         {hasNote && <NoteButton open={note.open} id={note.id} onToggle={note.toggle} name={r.name} color={palette.textDim} />}
       </span>
       <span className="tp-tbl-val" style={{ color: r.value === null ? palette.textDim : palette.textStrong, fontFamily: r.value === null ? FONT_CJK : FONT_DATA, fontSize: FONT_SIZE.md, fontWeight: FONT_WEIGHT.semibold }}>{r.value ?? "—"}</span>
