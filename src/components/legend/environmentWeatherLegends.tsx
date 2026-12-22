@@ -370,6 +370,9 @@ export function MicroSensorLegend({ modeIdx = 0 }: { modeIdx?: number }) {
       <LegendTitle zh={i18n.t("legend.environment.microTitle")} en="Micro Sensors" />
       <MicroSensorSourceNotices />
       <div style={{ fontSize: FONT_SIZE.xs, color: t.textMuted, marginBottom: 3 }}>{MICRO_NOTE_KEYS[mode.value] ? i18n.t(MICRO_NOTE_KEYS[mode.value]!) : mode.note}</div>
+      {mode.colorField !== "colorPm25" && (
+        <LegendNote style={{ marginBottom: 3, lineHeight: 1.4 }}>{i18n.t("legend.environment.microTaichungOnly")}</LegendNote>
+      )}
       <div style={{ display: "flex", flexDirection: "column", gap: 1 }}>
         {mode.legend.map((band) => (
           <div key={band.label} style={{ display: "flex", alignItems: "center", gap: 6 }}>

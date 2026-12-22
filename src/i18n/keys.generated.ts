@@ -1489,6 +1489,7 @@ export type GeneratedStaticKey =
   | "legend.environment.microNote2"
   | "legend.environment.microSourceDelayed"
   | "legend.environment.microSourceStopped"
+  | "legend.environment.microTaichungOnly"
   | "legend.environment.microTitle"
   | "legend.environment.nightLightsAttribution"
   | "legend.environment.nightLightsBright"

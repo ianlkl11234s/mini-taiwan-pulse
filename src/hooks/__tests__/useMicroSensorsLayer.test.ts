@@ -31,6 +31,7 @@ vi.mock("../../lib/loadingRegistry", () => ({ keepLoadingUntilMapIdle: vi.fn() }
 
 import { useMicroSensorsLayer } from "../useMicroSensorsLayer";
 import { pointRadius, pointStrokePaint } from "../../map/mapStyleScale";
+import { microSensorModeFilter } from "../../data/microSensorTypes";
 
 function createMap(styleLoaded: boolean) {
   const handlers = new Map<string, Array<() => void>>();
@@ -45,6 +46,7 @@ function createMap(styleLoaded: boolean) {
     addLayer: vi.fn((l: { id: string }) => { layers.add(l.id); }),
     removeLayer: (id: string) => layers.delete(id),
     setPaintProperty: vi.fn(),
+    setFilter: vi.fn(),
     once: vi.fn((ev: string, cb: () => void) => { handlers.set(ev, [...(handlers.get(ev) ?? []), cb]); }),
     off: vi.fn((ev: string, cb: () => void) => { handlers.set(ev, (handlers.get(ev) ?? []).filter((h) => h !== cb)); }),
   };
@@ -94,5 +96,16 @@ describe("useMicroSensorsLayer style readiness (R5-1)", () => {
     expect(raw.addSource).toHaveBeenCalledTimes(1);
     expect(raw.addLayer).toHaveBeenCalledTimes(1);
     expect(raw.setPaintProperty).toHaveBeenCalledWith("aqi-micro-circle", "circle-stroke-color", pointStrokePaint(false, 1)["circle-stroke-color"]);
+  });
+
+  it("切到溫度模式時套 filter、切回 PM2.5 時清掉", () => {
+    const { map, raw } = createMap(true);
+    const ref = { current: map } as RefObject<MapboxMap | null>;
+    reactHarness.begin();
+    useMicroSensorsLayer(ref, true, false, 1, 1);
+    expect(raw.setFilter).toHaveBeenLastCalledWith("aqi-micro-circle", microSensorModeFilter(1));
+    reactHarness.begin();
+    useMicroSensorsLayer(ref, true, false, 0, 1);
+    expect(raw.setFilter).toHaveBeenLastCalledWith("aqi-micro-circle", null);
   });
 });
