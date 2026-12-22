@@ -10,7 +10,7 @@ mini-taiwan-pulse 是整個 Pulse 生態系的總 PM，現況只看三份，各�
 
 | 層 | 檔案 | 放什麼 |
 |---|---|---|
-| 專案層 | [`docs/PROJECTS.md`](../../docs/PROJECTS.md) | 一列一專案；上半部只放「進行中／待拍板」，已上線待收尾、暫停、構想摺疊在 `<details>`；開頭「現在最該注意」＝有期限的事（日期排序）＋本週進行中 |
+| 專案層 | [`docs/PROJECTS.md`](../../docs/PROJECTS.md) | 一列一專案；上半部只放「進行中／待拍板」，已上線待收尾、暫停、構想摺疊在 `<details>`；開頭「現在最該注意」＝兩週計畫＋有期限的事（日期排序） |
 | 任務層 | [BACKLOG.md](BACKLOG.md) | 一列一個可關閉的 ID，依主題群分段（A 正式站目視包 … N 模擬實驗），每列標 Tier（底線／北極星／內容／待討論） |
 | 發版層 | [STATUS.md](STATUS.md) | 只留最近一次發版 checkpoint；舊段在 `docs/archive/<日期>/STATUS-history.md` |
 
