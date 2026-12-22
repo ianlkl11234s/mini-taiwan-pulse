@@ -4,6 +4,8 @@ import {
   groupWater,
   riverChanges,
   storageChange,
+  weekHistoryDates,
+  currentNotices,
   type BasinGeo,
   type River,
 } from "../waterEvidence";
@@ -123,4 +125,36 @@ it("五來源同區才同列，隔岸不同流域與過期通報不配對", () =
   expect(a.waterTop?.cm).toBe(3);
   expect(check(121.001, road).list[0]?.pair).toBeUndefined();
   expect(check(p.lng, { ...road, end_ts: now / 1000 }).list[0]?.closures).toHaveLength(0);
+});
+
+it("weekHistoryDates 抓取已接受快照所需的七日前臺灣日（含昨日快照與跨午夜容差）", () => {
+  // now = 12-20 17:00 臺灣；12-19 18:00 臺灣的快照 -168h = 12-12 18:00，需要 12-12 而非 12-13
+  const y = "2026-12-19T10:00:00Z";
+  const rows = [{ reservoir_id: "1", snapshot_at: y, storage_ratio_pct: 50 }] as ReservoirStatus[];
+  expect(weekHistoryDates(rows, now)).toEqual(["2026-12-12"]);
+  // 臺灣 12-20 00:30 的快照 -168h 為 12-13 00:30，容差 -1h 跨到 12-12
+  const edge = "2026-12-19T16:30:00Z";
+  const r2 = [{ reservoir_id: "2", snapshot_at: edge, storage_ratio_pct: 40 }] as ReservoirStatus[];
+  expect(weekHistoryDates(r2, now)).toEqual(["2026-12-12", "2026-12-13"]);
+  const bad = [
+    { reservoir_id: "3", snapshot_at: iso(30), storage_ratio_pct: 40 },
+    { reservoir_id: "4", snapshot_at: iso(1), storage_ratio_pct: null },
+  ] as ReservoirStatus[];
+  expect(weekHistoryDates(bad, now)).toEqual([]);
+});
+
+it("currentNotices 保留久未變動的公告，只排除無效或未來時間", () => {
+  const old = {
+    region_name: "北",
+    alert_label: "水情提醒",
+    published_date: "2026-05-01",
+    fetched_at: "2026-05-15T00:00:00Z",
+  };
+  const bad = { ...old, region_name: "壞", fetched_at: "nope" };
+  const future = { ...old, region_name: "未來", fetched_at: iso(-1) };
+  const r = currentNotices([old, bad, future], now);
+  expect(r.shown.map((x) => x.region_name)).toEqual(["北"]);
+  expect(r.aged).toBe(true);
+  expect(currentNotices([{ ...old, fetched_at: iso(1) }], now).aged).toBe(false);
+  expect(currentNotices([], now)).toEqual({ shown: [], newest: null, aged: false });
 });

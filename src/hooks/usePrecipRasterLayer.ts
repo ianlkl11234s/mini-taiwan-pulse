@@ -3,7 +3,7 @@ import type { Map as MapboxMap } from "mapbox-gl";
 import { fetchPrecipRasterFrames, type PrecipRasterFrame } from "../data/precipRasterLoader";
 import { createCwaImageryLayer, type CwaImageryLayerHandle } from "../map/cwaImageryLayer";
 import { timeStore } from "../state/timeStore";
-import { classifyPrecipRaster, PRECIP_RASTER_START_DATE, setPrecipRasterStatus } from "../data/precipRasterStatus";
+import { PRECIP_RASTER_ERROR, resolvePrecipRasterStatus, PRECIP_RASTER_START_DATE, setPrecipRasterStatus } from "../data/precipRasterStatus";
 import { useMapReadyTick } from "./useMapReadyTick";
 
 /**
@@ -78,6 +78,8 @@ export function usePrecipRasterLayer(
     let cancelled = false;
     let loadSeq = 0;
     let stylePollPending = false;
+    // 最近一次載入失敗後為 true：pick（5 秒節流／style 輪詢）不可把 error 蓋成 empty／ok，直到某次載入成功
+    let loadFailed = false;
     let refreshTimer: ReturnType<typeof setInterval> | null = null;
 
     const revokeFrames = (frames: PrecipRasterFrame[]) => {
@@ -123,7 +125,7 @@ export function usePrecipRasterLayer(
       const tMs = tSec * 1000;
       let chosen: PrecipRasterFrame | null = null;
       for (const f of framesRef.current) {
-        if (f.observedAtMs <= tMs) chosen = f;
+        if (!loadFailed && f.observedAtMs <= tMs) chosen = f;
         else break;
       }
       if (chosen) {
@@ -134,7 +136,7 @@ export function usePrecipRasterLayer(
       }
       // 把「畫了哪張／為什麼沒畫」交給圖例（空窗不可畫成 0 或留舊圖）
       const frames = framesRef.current;
-      setPrecipRasterStatus(classifyPrecipRaster({
+      setPrecipRasterStatus(resolvePrecipRasterStatus(loadFailed, {
         cumulativeHours,
         dateKey: timeStore.getDateKey(),
         todayKey: todayKey(),
@@ -152,6 +154,7 @@ export function usePrecipRasterLayer(
         // collector 還沒開始收：不打 API，清掉舊影格並明講原因
         revokeFrames(framesRef.current);
         framesRef.current = [];
+        loadFailed = false;
         pick(timeStore.getTime());
         return;
       }
@@ -164,14 +167,16 @@ export function usePrecipRasterLayer(
         }
         revokeFrames(framesRef.current);
         framesRef.current = frames;
+        loadFailed = false;
         console.log(`[PrecipRaster] ${cumulativeHours}h @ ${dateKey}: ${frames.length} frames`);
         pick(timeStore.getTime());
       } catch (err) {
         console.warn("[PrecipRaster] fetch failed:", err);
         if (!cancelled && seq === loadSeq) {
+          loadFailed = true;
           handleRef.current?.setVisible(false);
           currentIsoRef.current = null;
-          setPrecipRasterStatus({ kind: "error", observedAtIso: null, staleHours: null });
+          setPrecipRasterStatus(PRECIP_RASTER_ERROR);
         }
       }
     };

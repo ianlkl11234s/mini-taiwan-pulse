@@ -35,5 +35,8 @@
   "popup.sportsEvent.grade.C": "交通規制告知の道路名",
   "popup.sportsEvent.routeSource": "主催者のコース図・大会要項から作図",
   "popup.sportsEvent.untitledVenue": "名称不明の会場",
-  "popup.sportsEvent.untitledRoute": "名称不明のコース"
+  "popup.sportsEvent.untitledRoute": "名称不明のコース",
+  "popup.sportsEvent.emptyFiltered": "現在の絞り込みでは、この会場に該当する活動はありません。",
+  "popup.sportsEvent.routeEvidence": "ルート作成の根拠",
+  "popup.sportsEvent.routeEvidenceItem": "出典 {n}（{host}）"
 }

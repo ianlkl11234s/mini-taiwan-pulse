@@ -92,6 +92,8 @@ export interface SportsEventsSummary {
   activities: number;
   /** 目前篩選下單館最多場數（圖例大小級距用） */
   maxN: number;
+  /** 目前篩選下各館的活動清單（venue_id → 活動）；popup 依此即時更新，篩掉的館不在內 */
+  actsByVenue: ReadonlyMap<string, readonly SportsActivity[]>;
 }
 let summarySnapshot: SportsEventsSummary | null = null;
 const listeners = new Set<() => void>();
