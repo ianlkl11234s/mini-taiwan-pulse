@@ -7,6 +7,8 @@
   "legend.common.other": "Other",
   "legend.common.notProvided": "Not provided",
   "legend.common.noData": "No data",
+  "legend.common.sourcePaused": "No new data for now; last update {time}",
+  "legend.common.sourcePausedAreas": "{areas}: most sensors have no new data; last update {time}",
   "legend.common.densityZoomOut": "Density shown when zoomed out",
   "legend.common.flatArrow": "Zoom in to show direction of travel with arrows",
   "legend.rail.routesNote": "Metro lines use their official colors. Route geometry only; for train positions see the \"Trains\" layer.",
