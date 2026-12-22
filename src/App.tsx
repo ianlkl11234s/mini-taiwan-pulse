@@ -152,7 +152,7 @@ import { CountryCompareChrome } from "./components/compare/CountryCompareChrome"
 import { CompareMenu } from "./components/toolbar/CompareMenu";
 import { CountryCompareMapView } from "./map/CountryCompareMapView";
 import { rightSideBlocker } from "./map/compareCountrySides";
-import { compareHydrateFromUrl, compareStore, countriesTipSeen, isCompareSupported, markCountriesTipSeen, pickRightCountry, useCompareSelector, type CompareMode } from "./state/compareStore";
+import { compareHydrateFromUrl, compareStore, drawnVisibility, countriesTipSeen, isCompareSupported, markCountriesTipSeen, pickRightCountry, useCompareSelector, type CompareMode } from "./state/compareStore";
 import { restoreMobileCompare } from "./utils/mobileCompareRestore";
 import { abStash, countryAbStore, normalizeAb, switchAb, useCountryAb } from "./state/countryAbStore";
 import { CountryAbSwitch } from "./components/compare/CountryAbSwitch";
@@ -162,6 +162,7 @@ import { statisticsDefaultOpacity } from "./data/statisticsVisuals";
 import { regionalStatisticsStore } from "./state/regionalStatisticsStore";
 import { STATISTICS_RENDER_KEYS, isStatisticsRenderLayer } from "./data/regionalStatisticsRecipes";
 const TownProfilePanel = lazy(() => import("./territory/TownProfile").then((m) => ({ default: m.TownProfilePanel })));
+const PlaceCompare = lazy(() => import("./territory/PlaceCompare"));
 const TownProfileMap = lazy(() => import("./territory/TownProfile"));
 const LegendPanel = lazy(() => import("./components/LegendPanel").then(({ LegendPanel }) => ({ default: LegendPanel })));
 import { LoadingStatus } from "./components/LoadingStatus";
@@ -586,6 +587,10 @@ export default function App() {
   const compareMode = useCompareSelector((state) => state.mode);
   const compareRightCountry = useCompareSelector((state) => state.rightCountry);
   const countriesCompareActive = compareActive && compareMode === "countries" && compareRightCountry !== null;
+  // 兩地並排：左右各一個鄉鎮；面板與兩張圖都由 PlaceCompare 自己畫
+  const placesCompareActive = compareActive && compareMode === "places";
+  // 兩地並排各自縮放時，主地圖的比例尺只代表左圖，不畫
+  const compareScaleLocked = useCompareSelector((state) => state.scaleLocked);
   const visibleCountryCodes = useVisibleCountries().map((c) => c.code);
   const pinnedCountryCodes = usePinnedCountries();
   const pickRightCountryRef = useRef<(current: CountryCode | null) => CountryCode | null>(() => null);
@@ -613,6 +618,13 @@ export default function App() {
   /** 工具列比較入口選了模式（並排先補齊右側國家再開） */
   const handleOpenCompare = useCallback((mode: CompareMode) => {
     if (mode === "countries") compareStore.setRightCountry(pickRightCountryRef.current(compareStore.getSnapshot().rightCountry));
+    if (mode === "places") {
+      const { leftPlace, rightPlace } = compareStore.getSnapshot();
+      const { profileCode } = territoryStore.getSnapshot();
+      const left = profileCode ?? leftPlace;
+      compareStore.openPlaces(left, rightPlace);
+      return;
+    }
     compareStore.open(mode);
   }, []);
   /**
@@ -1127,6 +1139,8 @@ export default function App() {
 
   const { getCellsForTime: getYoubikeCellsForTime } = useYoubikeH3(layerVisibility.youbikeFullness);
 
+  // 立體圖層與地圖點擊看的是「地圖實際該畫的」：兩地並排期間其他圖層全部停畫
+  const drawnVisibilityRef = useMemo(() => ({ get current() { return drawnVisibility(layerVisibilityRef.current); } }), [layerVisibilityRef]);
   const {
     flightSceneRef, shipSceneRef, railSceneRef, busSceneRef,
     busIntercitySceneRef,
@@ -1143,11 +1157,16 @@ export default function App() {
     wasteFacilityByTypeRef, railDataRef,
     lighthousePositionsRef, thsrPillarDataRef, traPillarDataRef, metroPillarDataRef,
     airportPillarDataRef, portPillarDataRef, temperatureDataRef,
-    playingRef, layerVisibilityRef,
+    playingRef, layerVisibilityRef: drawnVisibilityRef,
   });
 
   const { tooltipInfo, setTooltipInfo, trainTooltipInfo, busTooltipInfo, wasteScheduleTooltipInfo, realEstateTooltipInfo, featureInfo, setFeatureInfo, bindEvents, invalidateFeatureRequest, featureRequest, unclaimedClickRef, globeCountryPeekRef } =
-    useMapInteraction(mapRef, flightSceneRef, flightsRef, timeRef, railSceneRef, busSceneRef, shipSceneRef, layerVisibilityRef, reservoirSceneRef, wasteScheduleSceneRef, touristShuttleSceneRef, busIntercitySceneRef, wasteTruckSceneRef);
+    useMapInteraction(mapRef, flightSceneRef, flightsRef, timeRef, railSceneRef, busSceneRef, shipSceneRef, drawnVisibilityRef, reservoirSceneRef, wasteScheduleSceneRef, touristShuttleSceneRef, busIntercitySceneRef, wasteTruckSceneRef);
+
+  useEffect(() => {
+    if (placesCompareActive) setFeatureInfo(null); // 原本點開的資訊卡屬於已停畫的圖層
+    requestThreeRepaint();
+  }, [placesCompareActive, setFeatureInfo]);
 
   // Allen auth changes first remove the private source in its host. This derived state also
   // hides a previously selected Allen feature in the same render, before its cleanup effect
@@ -2343,7 +2362,7 @@ export default function App() {
     const stashed = mobileCompareRef.current;
     if (!stashed) return undefined;
     // 並排的參數與圖層開關無關，原樣寫回（VIZ-26）
-    if (stashed.mode === "countries") return stashed;
+    if (stashed.mode === "countries" || stashed.mode === "places") return stashed;
     const visible = (key: string) => Boolean(layerVisibilityRef.current[key as keyof LayerVisibility]);
     const left = stashed.left?.filter(visible);
     const right = stashed.right?.filter(visible);
@@ -2367,6 +2386,14 @@ export default function App() {
         ...(snapshot.rightCamera ? { rightCamera: snapshot.rightCamera } : {}),
         ...(snapshot.scaleLocked ? {} : { scaleLocked: false as const }),
         ...(snapshot.timeAlign === "local" ? { timeAlign: "local" as const } : {}),
+      };
+    }
+    if (snapshot.mode === "places") {
+      return {
+        mode: "places",
+        ...(snapshot.leftPlace ? { leftPlace: snapshot.leftPlace } : {}),
+        ...(snapshot.rightPlace ? { rightPlace: snapshot.rightPlace } : {}),
+        ...(snapshot.scaleLocked ? {} : { scaleLocked: false as const }),
       };
     }
     const sides = Object.entries(snapshot.sides);
@@ -2565,7 +2592,7 @@ export default function App() {
   const [compareTipDismissed, setCompareTipDismissed] = useState(false);
   const [countriesTipSeenState, setCountriesTipSeenState] = useState(countriesTipSeen);
   useEffect(() => { if (!compareActive) setCompareTipDismissed(false); }, [compareActive]);
-  const compareTip = compareActive && !compareTipDismissed && !(countriesCompareActive && countriesTipSeenState) && !captureMode && !chatOpen && !agentActivityVisible
+  const compareTip = compareActive && !placesCompareActive && !compareTipDismissed && !(countriesCompareActive && countriesTipSeenState) && !captureMode && !chatOpen && !agentActivityVisible
     ? {
       unsupported: (Object.entries(layerVisibility) as [string, boolean][]).filter(([key, on]) => on && !lockedKeys.has(key as keyof LayerVisibility)
         && (countriesCompareActive ? rightSideBlocker(key, compareRightCountry) !== null : !isCompareSupported(key))).length,
@@ -2790,6 +2817,11 @@ export default function App() {
             onLeftCountry={handleLeftCountry}
           />
         </>
+      )}
+      {placesCompareActive && mapPrepared && mapRef.current && (
+        <Suspense fallback={null}>
+          <PlaceCompare mainMap={mapRef.current} mapRef={mapRef} styleId={mapStyleId} styleUrl={styleUrl} pureBlack={mapStyleId === "black"} isDark={isDarkTheme} showBasemapLabels={showBasemapLabels} captureMode={captureMode} />
+        </Suspense>
       )}
       {compareActive && compareMode === "slider" && mapPrepared && mapRef.current && (
         <>
@@ -3916,13 +3948,13 @@ export default function App() {
       >
         {/* 領土卡（原型）：與停靠 popup 同欄、排在它上方。矮視窗時卡片先縮（自己內捲），圖例（flexShrink 8）保住，否則圖例會被擠到 0 高 */}
         <div style={{ pointerEvents: "auto", display: "flex", flexDirection: "column", flexShrink: 50, minHeight: 0, maxHeight: "100%" }}>
-          <TerritoryCard isDark={isDarkTheme} />
+          {!placesCompareActive && <TerritoryCard isDark={isDarkTheme} />}
           {/* 鄉鎮檔案：開著時輪廓卡讓位，大面板停靠在同一欄（手機改放底部面板） */}
-          {territoryOpen && territoryProfileCode && !isMobile && (
+          {territoryOpen && territoryProfileCode && !isMobile && !placesCompareActive && (
             <Suspense fallback={null}><TownProfilePanel isDark={isDarkTheme} variant="desktop" /></Suspense>
           )}
         </div>
-        {territoryOpen && territoryProfileCode && (
+        {territoryOpen && territoryProfileCode && !placesCompareActive && (
           <Suspense fallback={null}>
             <TownProfileMap mapRef={mapRef} styleId={mapStyleId} isDark={isDarkTheme} isMobile={isMobile} />
           </Suspense>
@@ -3964,7 +3996,7 @@ export default function App() {
         <div style={{ pointerEvents: "auto", display: "flex", flexDirection: "column", minHeight: 0, flexShrink: territoryOpen && territorySelected ? 0 : 8, maxHeight: territoryOpen && territorySelected ? "40%" : undefined }}>
           {/* AR-21：不再傳 visibility —— LegendPanel 自己訂閱 layerVisibilityStore，
               App 因無關狀態重繪時 memo 可整個跳過本面板 */}
-          {(Object.values(layerVisibility).some(Boolean) || hasAnalysisLegend || (territoryOpen && territoryActiveKey !== null)) && (
+          {!placesCompareActive && (Object.values(layerVisibility).some(Boolean) || hasAnalysisLegend || (territoryOpen && territoryActiveKey !== null)) && (
             <Suspense fallback={<span role="status">圖例載入中…</span>}>
               {/* LG-9：停靠 popup 開著時圖例轉精簡（只留標題與色票） */}
               <LegendPanel isDarkTheme={isDarkTheme} compact={!!privateUiFeatureInfo} />
@@ -3973,7 +4005,7 @@ export default function App() {
         </div>
         {/* 比例尺（§5.43）：停靠欄最底一列，寬度跟欄寬（最小 224）；與上方間距 12（欄 gap 8 ＋ 4）；z<5 不渲染、不留空位 */}
         {/* 兩國並排時改由分隔線兩側各一條（CountryCompareChrome），這裡不畫，免得看不出量的是哪一張 */}
-        {navColumnVisible && !countriesCompareActive && (
+        {navColumnVisible && !countriesCompareActive && !(placesCompareActive && !compareScaleLocked) && (
           <MapScaleBar
             map={mapPrepared ? mapRef.current : null}
             isDarkTheme={isDarkTheme}

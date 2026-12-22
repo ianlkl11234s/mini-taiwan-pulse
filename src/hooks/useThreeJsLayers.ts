@@ -29,6 +29,7 @@ import { loadH3 } from "../map/h3Runtime";
 import { installLayerChunkPrewarm } from "../lib/prewarmLayerChunks";
 import { layerParamsStore } from "../state/layerParamsStore";
 import { layerVisibilityStore } from "../state/layerVisibilityStore";
+import { drawnVisibility } from "../state/compareStore";
 import { subscribeThreeRepaint } from "../state/threeRepaintSignal";
 import { createFlatMovingController } from "../map/flatMovingController";
 
@@ -203,7 +204,7 @@ export function useThreeJsLayers({
       getWasteTrails: () => wasteTrailsRef.current ?? [],
       getIsDark: () => isDarkThemeRef.current ?? true,
       // 直接讀 store（不是 App render 才更新的 ref）：store 通知當下就要看到新開關
-      getVisibility: () => layerVisibilityStore.getAll(),
+      getVisibility: () => drawnVisibility(layerVisibilityStore.getAll()),
     });
     flatMovingRef.current = ctrl;
     if (mapInstanceRef.current) ctrl.attach(mapInstanceRef.current);

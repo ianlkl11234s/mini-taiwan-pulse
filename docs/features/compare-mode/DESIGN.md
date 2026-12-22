@@ -341,3 +341,6 @@ UI 規格正本：`docs/design-system/spec.md` §5.45（並改 §5.11 比較類�
 - Esc 結束比較只在焦點在把手時有效（不攔全域 Esc，避免和量測、popup 衝突）。
 - 手機退回單地圖時網址保留比較參數（VIZ-26，2026-11-21）：轉給桌機打開仍是比較畫面；左側期別取單地圖目前的值；手機轉回桌機寬度時還原成比較。
 
+## 兩地並排（2026-12-22）
+
+第三種模式 `places`（`cmp=3`），左右各一個鄉鎮。畫面規範見 `docs/design-system/spec.md` §5.45.2。右圖用獨立的 `PlaceCompareMapView`，不掛圖層 Host；停畫其他圖層集中在 `compareStore` 的 `layersSuspended`／`drawnVisibility`，新增的地圖繪製入口要讀其中之一。手機版未做。

@@ -79,9 +79,9 @@ export function hexColors(isDark: boolean, paintAttr: TerritoryAttribute) {
 /** 班次等級屬性（沒有從 attributes.json 取到時用最小定義，上色只看 key） */
 export const fallbackTransitAttr = (): TerritoryAttribute => ({ key: TRANSIT_LEVEL_KEY, label: "transit_level", tag: "交通", group: "交通", kind: "category", levels: ["9", "8"] });
 
-interface PaintArgs { layer: ProfileLayer; isDark: boolean; paintAttr: TerritoryAttribute }
+interface PaintArgs { layer: ProfileLayer; isDark: boolean; paintAttr: TerritoryAttribute; outline?: string }
 
-function applyPaint(map: MapboxMap, code: string, { layer, isDark, paintAttr }: PaintArgs) {
+function applyPaint(map: MapboxMap, code: string, { layer, isDark, paintAttr, outline }: PaintArgs) {
   if (!map.getLayer(L_FILL)) return;
   const base = gridBase(isDark);
   const colors = hexColors(isDark, paintAttr);
@@ -114,7 +114,7 @@ function applyPaint(map: MapboxMap, code: string, { layer, isDark, paintAttr }: 
   map.setPaintProperty(L_LINE, "line-color", base.line);
   map.setPaintProperty(L_LINE, "line-opacity", LINE_OPACITY);
   map.setPaintProperty(L_MASK, "fill-color", mapSeamColor(isDark));
-  map.setPaintProperty(L_OUTLINE, "line-color", isDark ? SELECTION_RING.dark : SELECTION_RING.light);
+  map.setPaintProperty(L_OUTLINE, "line-color", outline ?? (isDark ? SELECTION_RING.dark : SELECTION_RING.light));
   map.setFilter(L_MASK, ["!=", ["to-string", ["get", "code"]], code]);
   map.setFilter(L_OUTLINE, ["==", ["to-string", ["get", "code"]], code]);
 }
@@ -146,9 +146,13 @@ export function flyToTown(map: MapboxMap, bbox: [number, number, number, number]
  */
 export function useTownProfileHexLayer(
   mapRef: React.RefObject<MapboxMap | null>, styleId: string,
-  args: { code: string; bbox: [number, number, number, number]; layer: ProfileLayer; isDark: boolean; paintAttr: TerritoryAttribute | null; padding: CameraPadding },
+  args: { code: string; bbox: [number, number, number, number]; layer: ProfileLayer; isDark: boolean; paintAttr: TerritoryAttribute | null;
+    /** null＝不移動鏡頭（兩地並排由自己的元件一起移兩張圖） */
+    padding: CameraPadding | null;
+    /** 鄉鎮外框色；省略＝選取色 */
+    outline?: string },
 ) {
-  const { code, bbox, layer, isDark, padding } = args;
+  const { code, bbox, layer, isDark, padding, outline } = args;
   const paintAttr = args.paintAttr ?? fallbackTransitAttr();
   const mapTick = useMapReadyTick(mapRef, true);
   const [cells, setCells] = useState<TownCells>(EMPTY_CELLS);
@@ -162,9 +166,9 @@ export function useTownProfileHexLayer(
     loadTownCells(code, bbox, tileZ, "town cells").then((fc) => { if (!stale) setCells(fc); }, () => { /* 失敗由 loadingRegistry 標記；留空圖層 */ });
     return () => { stale = true; };
   }, [code, bbox, tileZ]);
-  const paintRef = useRef({ code, layer, isDark, paintAttr });
-  paintRef.current = { code, layer, isDark, paintAttr };
-  const padKey = `${padding.top},${padding.bottom},${padding.left},${padding.right}`;
+  const paintRef = useRef({ code, layer, isDark, paintAttr, outline });
+  paintRef.current = { code, layer, isDark, paintAttr, outline };
+  const padKey = padding && `${padding.top},${padding.bottom},${padding.left},${padding.right}`;
   const padRef = useRef(padding);
   padRef.current = padding;
 
@@ -222,14 +226,14 @@ export function useTownProfileHexLayer(
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
-    try { applyPaint(map, code, { layer, isDark, paintAttr }); } catch { /* 圖層建好前：ensure 會補 */ }
+    try { applyPaint(map, code, { layer, isDark, paintAttr, outline }); } catch { /* 圖層建好前：ensure 會補 */ }
     // 共用同一解析度時只換色階，不重新抓磚。
-  }, [mapRef, code, layer, isDark, mapTick, paintAttr]);
+  }, [mapRef, code, layer, isDark, mapTick, paintAttr, outline]);
 
   // 鏡頭：鄉鎮或看法變更時
   useEffect(() => {
     const map = mapRef.current;
-    if (!map) return;
+    if (!map || !padRef.current) return;
     flyToTown(map, bbox, padRef.current);
     // padding 只在變更時用 ref 讀最新值，不重飛
   }, [mapRef, bbox, mapTick, padKey]);
