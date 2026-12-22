@@ -17337,15 +17337,15 @@
   },
   {
    "path": "public/world/us_campuses.pmtiles",
-   "bytes": 7080536,
-   "sha256": "1bb38847f616106b3a238239c04453d959b7e19357d0e701eee004b5b5da2c03",
+   "bytes": 7106796,
+   "sha256": "b05d13da0235ddefdfd7f8ea2f599a01eef3203f288bcb651a0390e186ea3757",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/us_campuses.pmtiles"
   },
   {
    "path": "public/world/us_childcare.pmtiles",
-   "bytes": 37343768,
-   "sha256": "1b22416aafc14a0528fe9710cb02c615148b9b386630178ca87a4a34fc98879e",
+   "bytes": 38521003,
+   "sha256": "788471af07eda60a2ce78af8ba98c20fefac9fccf9456b131799afbd16865372",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/us_childcare.pmtiles"
   },
@@ -17365,8 +17365,8 @@
   },
   {
    "path": "public/world/us_courts_prisons.pmtiles",
-   "bytes": 9999451,
-   "sha256": "f45e64e74a538303330d0b7453fdb7dca92dc94407a2723e7c0ded44f0f91e0b",
+   "bytes": 10197167,
+   "sha256": "70106d33223f192d5d1051e3d6add8df801a694efc6eda1ea4efcbb63baab73f",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/us_courts_prisons.pmtiles"
   },
@@ -17379,8 +17379,8 @@
   },
   {
    "path": "public/world/us_fire_ems_stations.pmtiles",
-   "bytes": 37038422,
-   "sha256": "624a3508103630256a617871b46e5063bd6ff4f4d9e9d9bc07f3a2f3a892dff9",
+   "bytes": 38356067,
+   "sha256": "34524d4087950c011f979e534a4ecef52ab09b2ea80a350fe7a24f962781c049",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/us_fire_ems_stations.pmtiles"
   },
@@ -17393,8 +17393,8 @@
   },
   {
    "path": "public/world/us_health_centers.pmtiles",
-   "bytes": 10355891,
-   "sha256": "ef3e91ce097df277f791ba582733330b2ea7314f03d5107bca578f54bb3c4d88",
+   "bytes": 10822165,
+   "sha256": "c292d1044e723541e549cd9401997fb2aecae00bf2b40e04c9f6acf780a2d344",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/us_health_centers.pmtiles"
   },
@@ -17414,15 +17414,15 @@
   },
   {
    "path": "public/world/us_hiv_care.pmtiles",
-   "bytes": 1787225,
-   "sha256": "4bc4ddfe8c58d56beed7e2c95feda7cb9b538a1a270fb58459875242f4883d7d",
+   "bytes": 1865702,
+   "sha256": "9670db1893e0ea89e177c0e813a76691cc1dd29b183714185f79a03a475fb9b3",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/us_hiv_care.pmtiles"
   },
   {
    "path": "public/world/us_hospitals.pmtiles",
-   "bytes": 7998760,
-   "sha256": "35246372135b8c7ecaf98e41df1d9f251e43d9f7b6ad94da2a88ac6cef1a22c3",
+   "bytes": 8295198,
+   "sha256": "d0ea686d3db24d7811d67caadcd9de4a1706dddfd52618cea02284834bf94825",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/us_hospitals.pmtiles"
   },
@@ -17435,8 +17435,8 @@
   },
   {
    "path": "public/world/us_long_term_care.pmtiles",
-   "bytes": 21004580,
-   "sha256": "5a58b5908edece430f59aaa556aaf83cef7280b17275432f226413e8689c0bae",
+   "bytes": 22078507,
+   "sha256": "a5dbc17e861848ef76c4922f524a8d2d49a104531c36a8a78338783468c04292",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/us_long_term_care.pmtiles"
   },
@@ -17463,15 +17463,15 @@
   },
   {
    "path": "public/world/us_place_names.pmtiles",
-   "bytes": 139929791,
-   "sha256": "92cd664de1b84a74b8d0371560a3ee2e347b564dd5f2073d753da4ba987bcfe1",
+   "bytes": 141410887,
+   "sha256": "16af39384b8384510ac963105da49b803a120594f2fff634ae8d7b2cd416d5c1",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/us_place_names.pmtiles"
   },
   {
    "path": "public/world/us_police.pmtiles",
-   "bytes": 17905030,
-   "sha256": "bccba1f533bdb18feeefade0b5e670d3b80deb9e615790cbc795a9f0d4c52e78",
+   "bytes": 18609585,
+   "sha256": "1c35153daf9d2a8209d18d1eecfb3c13026e4d73db79c40a679c54b636aca4ca",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/us_police.pmtiles"
   },
@@ -17526,22 +17526,22 @@
   },
   {
    "path": "public/world/us_schools.pmtiles",
-   "bytes": 48680149,
-   "sha256": "368eb4bc0c61b4696b4e42237678c4f63877eee94e6a9784458674ef45f9017d",
+   "bytes": 49943760,
+   "sha256": "a5929725a1f7f154597402bec49f16820f4635d572d05ea90152babd9ae41b83",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/us_schools.pmtiles"
   },
   {
    "path": "public/world/us_shelters.pmtiles",
-   "bytes": 31359742,
-   "sha256": "7b685c18f5da41ef0f784f73540c294f4be4e209ae04d8eaa5663a6be41789af",
+   "bytes": 32601086,
+   "sha256": "d2be9381fa7ef86050613a1c3a9a41d1dacc942b68891c303ddf091587871b05",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/us_shelters.pmtiles"
   },
   {
    "path": "public/world/us_snap_retailers.pmtiles",
-   "bytes": 52833235,
-   "sha256": "57f2e78b6c59c4accdc53d0dca64167482c139798701612ecd043ee04235e910",
+   "bytes": 53862198,
+   "sha256": "680ada8392e66220f556849ea81121ef744cde66cd35bd2a3fbc1e2e46cf7501",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/us_snap_retailers.pmtiles"
   },

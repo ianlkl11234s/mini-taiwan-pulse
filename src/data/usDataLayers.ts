@@ -664,7 +664,6 @@ const PEOPLE = l3("人", "people", "人");
 /** 密集點層：全國視角縮小、變淡、去描邊，z9 起回到一般大小。 */
 const DENSE: Partial<PhPart> = { small: true, lowZoomPoint: { zoom: [5, 9], radius: 0.45, opacity: 0.8, stroke: 0 } };
 const MEDIUM_DENSE: Partial<PhPart> = { small: true, lowZoomPoint: { zoom: [4, 8], radius: 0.65, opacity: 0.9, stroke: 0.2 } };
-const Z4_NOTE = l3("全國全覽時請再放大一點才看得到點", "Zoom in slightly from the whole-country view to see the points", "全国表示からもう少し拡大すると点が表示される");
 const MERGE_NOTE = l3("同一地點、同名的多筆來源紀錄併成一點", "Multiple source records with the same name at the same place are merged into one point", "同じ場所・同じ名称の複数レコードは 1 点に統合");
 
 const SCHOOL_MAP = vmap([
@@ -798,8 +797,8 @@ const HIFLD_SRC = "HIFLD (SeerAI archive on Source Cooperative)";
 
 export const US_WAVE2_SPECS: readonly UsLayerSpec[] = [
   {
-    key: "usSchools", file: "us_schools.pmtiles", sourceId: "us-schools", srcMinzoom: 4, srcMaxzoom: 12, color: "#facc15", count: 128_248, fetchedAt: US_WAVE2_FETCHED_AT,
-    parts: [point("us-schools-circle", "schools", 4, propGetter("school_type"), DENSE)],
+    key: "usSchools", file: "us_schools.pmtiles", sourceId: "us-schools", srcMinzoom: 3, srcMaxzoom: 12, color: "#facc15", count: 128_248, fetchedAt: US_WAVE2_FETCHED_AT,
+    parts: [point("us-schools-circle", "schools", 3, propGetter("school_type"), DENSE)],
     cats: [
       cat("pub_elem", ["公立國小", "公立幼兒"], "#facc15", "公立國小與幼兒（53,875）", "Public elementary and early childhood (53,875)", "公立小学校・幼児（53,875）"),
       cat("pub_mid", ["公立國中"], "#4ade80", "公立國中（16,144）", "Public middle (16,144)", "公立中学校（16,144）"),
@@ -817,15 +816,15 @@ export const US_WAVE2_SPECS: readonly UsLayerSpec[] = [
     ],
     legendNotes: [
       l3("公立學校為 2024-25 學年、私立 2023-24、大專 2024；學生數只有公立學校有，沒回報顯示「無資料」", "Public schools 2024-25, private 2023-24, colleges 2024; enrollment is published for public schools only and shown as \"No data\" otherwise", "公立は 2024-25 年度、私立は 2023-24、大学は 2024。児童生徒数は公立のみで、未報告は「データなし」"),
-      Z4_NOTE, MERGE_NOTE, US_SCOPE_NOTE,
+      MERGE_NOTE, US_SCOPE_NOTE,
     ],
     popupNotes: [], sourceOrg: "U.S. National Center for Education Statistics (EDGE, Common Core of Data, Private School Survey, IPEDS)", sourceUrl: "https://nces.ed.gov/programs/edge/",
     license: US_LICENSE_PD, loading: loading("美國學校載入中", "Loading U.S. schools", "米国の学校を読み込み中"),
   },
   {
-    key: "usCampuses", file: "us_campuses.pmtiles", sourceId: "us-campuses", srcMinzoom: 4, srcMaxzoom: 13, color: "#c084fc", count: 5_796, fetchedAt: US_WAVE2_FETCHED_AT,
+    key: "usCampuses", file: "us_campuses.pmtiles", sourceId: "us-campuses", srcMinzoom: 3, srcMaxzoom: 13, color: "#c084fc", count: 5_796, fetchedAt: US_WAVE2_FETCHED_AT,
     parts: [
-      { id: "us-campuses-fill", sourceLayer: "campuses", geom: "fill", minzoom: 4, cat: propGetter("control"), fillOpacity: 0.55, lowZoomHalo: { maxzoom: 10, width: [3, 3], blur: [1.5, 1], opacity: 0.9 } },
+      { id: "us-campuses-fill", sourceLayer: "campuses", geom: "fill", minzoom: 3, cat: propGetter("control"), fillOpacity: 0.55, lowZoomHalo: { maxzoom: 10, width: [3, 3], blur: [1.5, 1], opacity: 0.9 } },
       { id: "us-campuses-line", sourceLayer: "campuses", geom: "line", minzoom: 10, cat: propGetter("control") },
     ],
     cats: [
@@ -861,8 +860,8 @@ export const US_WAVE2_SPECS: readonly UsLayerSpec[] = [
     license: US_LICENSE_PD, loading: loading("美國學區載入中", "Loading U.S. school districts", "米国の学区を読み込み中"),
   },
   {
-    key: "usChildcare", file: "us_childcare.pmtiles", sourceId: "us-childcare", srcMinzoom: 4, srcMaxzoom: 12, color: "#fbbf24", count: 122_158, fetchedAt: US_WAVE2_FETCHED_AT,
-    parts: [point("us-childcare-circle", "childcare", 4, propGetter("care_type"), DENSE)],
+    key: "usChildcare", file: "us_childcare.pmtiles", sourceId: "us-childcare", srcMinzoom: 3, srcMaxzoom: 12, color: "#fbbf24", count: 122_158, fetchedAt: US_WAVE2_FETCHED_AT,
+    parts: [point("us-childcare-circle", "childcare", 3, propGetter("care_type"), DENSE)],
     cats: CHILDCARE_CATS,
     title: { props: ["name"], fallback: l3("托育中心", "Child care center", "保育施設") },
     fields: [
@@ -871,13 +870,13 @@ export const US_WAVE2_SPECS: readonly UsLayerSpec[] = [
     ],
     legendNotes: [
       l3("只列機構，不含家庭式托育；各州資料年份 2010–2022 不一", "Facilities only; home-based care is not included. State data years range from 2010 to 2022", "施設のみで家庭的保育は含まない。州ごとのデータ年は 2010–2022"),
-      US_HIFLD_NOTE, Z4_NOTE, MERGE_NOTE, US_SCOPE_NOTE,
+      US_HIFLD_NOTE, MERGE_NOTE, US_SCOPE_NOTE,
     ],
     popupNotes: [], sourceOrg: HIFLD_SRC, sourceUrl: "https://source.coop/seerai/hifld", license: "CC BY 4.0", loading: loading("美國托育中心載入中", "Loading U.S. child care centers", "米国の保育施設を読み込み中"),
   },
   {
-    key: "usLongTermCare", file: "us_long_term_care.pmtiles", sourceId: "us-long-term-care", srcMinzoom: 4, srcMaxzoom: 12, color: "#2dd4bf", count: 42_600, fetchedAt: US_WAVE2_FETCHED_AT,
-    parts: [point("us-long-term-care-circle", "facilities", 4, propGetter("care_type"), MEDIUM_DENSE)],
+    key: "usLongTermCare", file: "us_long_term_care.pmtiles", sourceId: "us-long-term-care", srcMinzoom: 3, srcMaxzoom: 12, color: "#2dd4bf", count: 42_600, fetchedAt: US_WAVE2_FETCHED_AT,
+    parts: [point("us-long-term-care-circle", "facilities", 3, propGetter("care_type"), MEDIUM_DENSE)],
     cats: CARE_CATS,
     title: { props: ["name"], fallback: l3("長照住宿機構", "Residential care facility", "入所型介護施設") },
     fields: [
@@ -887,14 +886,14 @@ export const US_WAVE2_SPECS: readonly UsLayerSpec[] = [
     legendNotes: [
       l3("聯邦認證護理之家為 2026-11 名單；星等只有認證機構才有", "Medicare-certified nursing homes are the 2026-11 list; ratings exist only for certified homes", "連邦認証施設は 2026-11 の名簿。星評価は認証施設のみ"),
       l3("8 床以下的協助生活住所（多為私人住宅）不出點位", "Assisted-living homes with 8 beds or fewer (mostly private residences) are not mapped", "8 床以下の生活支援住宅（多くは個人宅）は表示しない"),
-      US_HIFLD_NOTE, Z4_NOTE, MERGE_NOTE, US_SCOPE_NOTE,
+      US_HIFLD_NOTE, MERGE_NOTE, US_SCOPE_NOTE,
     ],
     popupNotes: [], sourceOrg: "U.S. Centers for Medicare & Medicaid Services; HIFLD (SeerAI archive)", sourceUrl: "https://data.cms.gov/provider-data/topics/nursing-homes",
     license: l3("聯邦資料公有領域；存檔部分 CC BY 4.0", "Federal data: public domain; archive records: CC BY 4.0", "連邦データはパブリックドメイン、アーカイブ分は CC BY 4.0"), loading: loading("美國長照住宿機構載入中", "Loading U.S. residential care facilities", "米国の介護施設を読み込み中"),
   },
   {
-    key: "usHospitals", file: "us_hospitals.pmtiles", sourceId: "us-hospitals", srcMinzoom: 4, srcMaxzoom: 12, color: "#fb7185", count: 8_353, fetchedAt: US_WAVE2_FETCHED_AT,
-    parts: [point("us-hospitals-circle", "hospitals", 4, propGetter("hospital_type"))],
+    key: "usHospitals", file: "us_hospitals.pmtiles", sourceId: "us-hospitals", srcMinzoom: 3, srcMaxzoom: 12, color: "#fb7185", count: 8_353, fetchedAt: US_WAVE2_FETCHED_AT,
+    parts: [point("us-hospitals-circle", "hospitals", 3, propGetter("hospital_type"))],
     cats: HOSPITAL_CATS,
     title: { props: ["name"], fallback: l3("醫院", "Hospital", "病院") },
     fields: [
@@ -911,8 +910,8 @@ export const US_WAVE2_SPECS: readonly UsLayerSpec[] = [
     license: l3("聯邦資料公有領域；存檔部分 CC BY 4.0", "Federal data: public domain; archive records: CC BY 4.0", "連邦データはパブリックドメイン、アーカイブ分は CC BY 4.0"), loading: loading("美國醫院載入中", "Loading U.S. hospitals", "米国の病院を読み込み中"),
   },
   {
-    key: "usHealthCenters", file: "us_health_centers.pmtiles", sourceId: "us-health-centers", srcMinzoom: 4, srcMaxzoom: 12, color: "#4ade80", count: 17_585, fetchedAt: US_WAVE2_FETCHED_AT,
-    parts: [point("us-health-centers-circle", "sites", 4, propGetter("site_type"), MEDIUM_DENSE)],
+    key: "usHealthCenters", file: "us_health_centers.pmtiles", sourceId: "us-health-centers", srcMinzoom: 3, srcMaxzoom: 12, color: "#4ade80", count: 17_585, fetchedAt: US_WAVE2_FETCHED_AT,
+    parts: [point("us-health-centers-circle", "sites", 3, propGetter("site_type"), MEDIUM_DENSE)],
     cats: HEALTH_CENTER_CATS,
     title: { props: ["name"], fallback: l3("社區健康中心據點", "Community health center site", "コミュニティ保健センター拠点") },
     fields: [
@@ -921,12 +920,12 @@ export const US_WAVE2_SPECS: readonly UsLayerSpec[] = [
       txt("setting", "設置場所", "Setting", "設置場所", vmap([["獨立院所", "Free-standing", "独立施設"], ["校園附設", "School-based", "学校内"], ["醫院附設", "Hospital-based", "病院内"], ["其他／未知", "Other / unknown", "その他・不明"]])),
       MERGED, ...COUNTY_FIELDS,
     ],
-    legendNotes: [l3("聯邦資助的社區健康中心服務據點（含同等資格據點）", "Service sites of federally funded community health centers (and look-alikes)", "連邦助成を受けるコミュニティ保健センター（同等施設を含む）の拠点"), Z4_NOTE, MERGE_NOTE, US_SCOPE_NOTE],
+    legendNotes: [l3("聯邦資助的社區健康中心服務據點（含同等資格據點）", "Service sites of federally funded community health centers (and look-alikes)", "連邦助成を受けるコミュニティ保健センター（同等施設を含む）の拠点"), MERGE_NOTE, US_SCOPE_NOTE],
     popupNotes: [], sourceOrg: "U.S. Health Resources and Services Administration (HRSA)", sourceUrl: "https://data.hrsa.gov/", license: US_LICENSE_PD, loading: loading("美國社區健康中心載入中", "Loading U.S. community health centers", "米国の保健センターを読み込み中"),
   },
   {
-    key: "usHivCare", file: "us_hiv_care.pmtiles", sourceId: "us-hiv-care", srcMinzoom: 4, srcMaxzoom: 12, color: "#2dd4bf", count: 2_137, fetchedAt: US_WAVE2_FETCHED_AT,
-    parts: [point("us-hiv-care-circle", "providers", 4, propGetter("provider_type"))],
+    key: "usHivCare", file: "us_hiv_care.pmtiles", sourceId: "us-hiv-care", srcMinzoom: 3, srcMaxzoom: 12, color: "#2dd4bf", count: 2_137, fetchedAt: US_WAVE2_FETCHED_AT,
+    parts: [point("us-hiv-care-circle", "providers", 3, propGetter("provider_type"))],
     cats: HIV_CATS,
     title: { props: ["name"], fallback: l3("愛滋照護機構", "HIV care provider", "HIV 診療支援機関") },
     fields: [
@@ -939,8 +938,8 @@ export const US_WAVE2_SPECS: readonly UsLayerSpec[] = [
     popupNotes: [], sourceOrg: "U.S. Health Resources and Services Administration, Ryan White HIV/AIDS Program", sourceUrl: "https://data.hrsa.gov/", license: US_LICENSE_PD, loading: loading("美國愛滋照護機構載入中", "Loading U.S. HIV care providers", "米国の HIV 診療支援機関を読み込み中"),
   },
   {
-    key: "usShelters", file: "us_shelters.pmtiles", sourceId: "us-shelters", srcMinzoom: 4, srcMaxzoom: 12, color: "#38bdf8", count: 68_098, fetchedAt: US_WAVE2_FETCHED_AT,
-    parts: [point("us-shelters-circle", "shelters", 4, propGetter("usage"), DENSE)],
+    key: "usShelters", file: "us_shelters.pmtiles", sourceId: "us-shelters", srcMinzoom: 3, srcMaxzoom: 12, color: "#38bdf8", count: 68_098, fetchedAt: US_WAVE2_FETCHED_AT,
+    parts: [point("us-shelters-circle", "shelters", 3, propGetter("usage"), DENSE)],
     cats: SHELTER_CATS,
     title: { props: ["name"], fallback: l3("避難收容場所", "Shelter", "避難所") },
     fields: [
@@ -951,30 +950,30 @@ export const US_WAVE2_SPECS: readonly UsLayerSpec[] = [
     legendNotes: [
       l3("這是事先登錄的場所名冊，不代表目前開放；遇到災害請以當地政府公告為準", "A pre-registered directory of facilities; it does not mean a site is open now. In an emergency follow local official announcements", "事前登録の施設名簿であり、現在開設中を意味しない。災害時は自治体の公式発表に従うこと"),
       l3("自願登錄名冊，各州涵蓋程度不一；容量 0 視為未填", "Voluntary registry with uneven state coverage; a capacity of 0 is treated as not filled in", "任意登録で州ごとの網羅性に差がある。収容人数 0 は未記入扱い"),
-      US_HIFLD_NOTE, Z4_NOTE, US_SCOPE_NOTE,
+      US_HIFLD_NOTE, US_SCOPE_NOTE,
     ],
     popupNotes: [{ text: l3("名冊資料，不代表目前開放", "Directory entry; does not mean it is open now", "名簿情報であり、現在開設中を意味しない") , when: () => true }],
     sourceOrg: "HIFLD (SeerAI archive), National Shelter System", sourceUrl: "https://source.coop/seerai/hifld", license: "CC BY 4.0", loading: loading("美國避難收容場所載入中", "Loading U.S. shelters", "米国の避難所を読み込み中"),
   },
   {
-    key: "usPolice", file: "us_police.pmtiles", sourceId: "us-police", srcMinzoom: 4, srcMaxzoom: 12, color: "#60a5fa", count: 25_903, fetchedAt: US_WAVE2_FETCHED_AT,
-    parts: [point("us-police-circle", "police", 4, propGetter("agency_type"), MEDIUM_DENSE)],
+    key: "usPolice", file: "us_police.pmtiles", sourceId: "us-police", srcMinzoom: 3, srcMaxzoom: 12, color: "#60a5fa", count: 25_903, fetchedAt: US_WAVE2_FETCHED_AT,
+    parts: [point("us-police-circle", "police", 3, propGetter("agency_type"), MEDIUM_DENSE)],
     cats: POLICE_CATS,
     title: { props: ["name"], fallback: l3("警察機關", "Police agency", "警察機関") },
     fields: [
       txt("agency_type", "機關類型", "Agency type", "機関種別", vmap([["地方警察局", "Local police", "自治体警察"], ["郡警長辦公室", "County sheriff", "郡保安官"], ["州警察機關", "State police", "州警察"], ["特區警察", "Special jurisdiction", "特別管轄"], ["治安官／法警", "Constable / marshal", "コンスタブル・執行官"], ["警察局（僅 USGS，未分類）", "Police (unclassified)", "警察（未分類）", "警察機關（未分類）"]])),
       CITY, num("sworn_officers", "全職警員數（約 2018 年）", "Full-time sworn officers (c. 2018)", "常勤警察官数（2018 年頃）", PEOPLE), MERGED, ...COUNTY_FIELDS,
     ],
-    legendNotes: [l3("2025-08 存檔與地質調查局名冊整合；警員數是約 2018 年的舊值，可能有少量重複據點", "Merged from the 2025-08 archive and the USGS directory; officer counts date from about 2018 and a few duplicate sites may remain", "2025-08 アーカイブと USGS 名簿を統合。警察官数は 2018 年頃の値で、重複が少数残る可能性がある"), US_HIFLD_NOTE, Z4_NOTE, US_SCOPE_NOTE],
+    legendNotes: [l3("2025-08 存檔與地質調查局名冊整合；警員數是約 2018 年的舊值，可能有少量重複據點", "Merged from the 2025-08 archive and the USGS directory; officer counts date from about 2018 and a few duplicate sites may remain", "2025-08 アーカイブと USGS 名簿を統合。警察官数は 2018 年頃の値で、重複が少数残る可能性がある"), US_HIFLD_NOTE, US_SCOPE_NOTE],
     popupNotes: [], sourceOrg: "HIFLD (SeerAI archive); U.S. Geological Survey National Structures", sourceUrl: "https://source.coop/seerai/hifld",
     license: l3("聯邦資料公有領域；存檔部分 CC BY 4.0", "Federal data: public domain; archive records: CC BY 4.0", "連邦データはパブリックドメイン、アーカイブ分は CC BY 4.0"), loading: loading("美國警察機關載入中", "Loading U.S. police agencies", "米国の警察機関を読み込み中"),
   },
   {
-    key: "usCourtsPrisons", file: "us_courts_prisons.pmtiles", sourceId: "us-courts-prisons", srcMinzoom: 4, srcMaxzoom: 13, color: "#fb923c", count: 11_439, fetchedAt: US_WAVE2_FETCHED_AT,
+    key: "usCourtsPrisons", file: "us_courts_prisons.pmtiles", sourceId: "us-courts-prisons", srcMinzoom: 3, srcMaxzoom: 13, color: "#fb923c", count: 11_439, fetchedAt: US_WAVE2_FETCHED_AT,
     parts: [
       prisonArea("us-prison-areas-fill", "fill"), prisonArea("us-prison-areas-line", "line"),
-      point("us-prisons-circle", "prisons", 4, propGetter("facility"), MEDIUM_DENSE),
-      point("us-courthouses-circle", "courthouses", 4, propGetter("facility"), MEDIUM_DENSE),
+      point("us-prisons-circle", "prisons", 3, propGetter("facility"), MEDIUM_DENSE),
+      point("us-courthouses-circle", "courthouses", 3, propGetter("facility"), MEDIUM_DENSE),
     ],
     cats: COURT_CATS,
     title: { props: ["name"], fallback: l3("監所與法院", "Prison or courthouse", "刑務所・裁判所") },
@@ -1006,15 +1005,15 @@ export const US_WAVE2_SPECS: readonly UsLayerSpec[] = [
     sourceOrg: "U.S. DOT Bureau of Transportation Statistics, Border Crossing Entry Data", sourceUrl: "https://data.bts.gov/Research-and-Statistics/Border-Crossing-Entry-Data/keg4-3bc2", license: US_LICENSE_PD, loading: loading("美國邊境口岸載入中", "Loading U.S. border crossings", "米国の国境検問所を読み込み中"),
   },
   {
-    key: "usPlaceNames", file: "us_place_names.pmtiles", sourceId: "us-place-names", srcMinzoom: 4, srcMaxzoom: 11, color: "#d97706", count: 959_247, fetchedAt: US_WAVE2_FETCHED_AT,
+    key: "usPlaceNames", file: "us_place_names.pmtiles", sourceId: "us-place-names", srcMinzoom: 3, srcMaxzoom: 11, color: "#d97706", count: 959_247, fetchedAt: US_WAVE2_FETCHED_AT,
     defaultCats: ["settlement"],
-    parts: [point("us-place-names-circle", "place_names", 4, propGetter("category"), { small: true, lowZoomPoint: { zoom: [5, 9], radius: 0.7, opacity: 1, stroke: 0 } })],
+    parts: [point("us-place-names-circle", "place_names", 3, propGetter("category"), { small: true, lowZoomPoint: { zoom: [5, 9], radius: 0.7, opacity: 1, stroke: 0 } })],
     cats: PLACE_CATS,
     title: { props: ["name"], fallback: l3("地名", "Place name", "地名") },
     fields: [
       txt("category", "大類", "Group", "大分類", PLACE_MAP), { prop: "feature_class", label: l3("官方地物類別（原文）", "Official feature class", "公式の地物分類") }, ...COUNTY_FIELDS,
     ],
-    legendNotes: [l3("美國官方地名檔（2026-12-08 版），預設只開聚落；全國視角顯示的是抽樣後的點，放大看得到全部", "Official U.S. geographic names (2026-12-08); only populated places are on by default. Wide views show a thinned sample, zoom in for all points", "米国公式地名（2026-12-08 版）。既定は集落のみ。広域では間引き表示で、拡大すると全点を表示"), Z4_NOTE, US_SCOPE_NOTE],
+    legendNotes: [l3("美國官方地名檔（2026-12-08 版），預設只開聚落；全國視角顯示的是抽樣後的點，放大看得到全部", "Official U.S. geographic names (2026-12-08); only populated places are on by default. Wide views show a thinned sample, zoom in for all points", "米国公式地名（2026-12-08 版）。既定は集落のみ。広域では間引き表示で、拡大すると全点を表示"), US_SCOPE_NOTE],
     popupNotes: [], sourceOrg: "U.S. Geological Survey, Geographic Names Information System (Domestic Names)", sourceUrl: "https://www.usgs.gov/tools/geographic-names-information-system-gnis", license: US_LICENSE_PD, loading: loading("美國地名載入中", "Loading U.S. place names", "米国の地名を読み込み中"),
   },
   {
@@ -1071,17 +1070,17 @@ export const US_WAVE2_SPECS: readonly UsLayerSpec[] = [
     sourceOrg: "U.S. Census Bureau, Cartographic Boundary Files 2025 (American Indian, Alaska Native and Native Hawaiian areas)", sourceUrl: "https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html", license: US_LICENSE_PD, loading: loading("美國原住民族地區載入中", "Loading U.S. tribal areas", "米国の先住民地域を読み込み中"),
   },
   {
-    key: "usFireStations", file: "us_fire_ems_stations.pmtiles", sourceId: "us-fire-stations", srcMinzoom: 4, srcMaxzoom: 12, color: "#f87171", count: 51_864, fetchedAt: US_WAVE2_FETCHED_AT,
-    parts: [point("us-fire-stations-circle", "fire_ems", 4, constGetter("station"), MEDIUM_DENSE)],
+    key: "usFireStations", file: "us_fire_ems_stations.pmtiles", sourceId: "us-fire-stations", srcMinzoom: 3, srcMaxzoom: 12, color: "#f87171", count: 51_864, fetchedAt: US_WAVE2_FETCHED_AT,
+    parts: [point("us-fire-stations-circle", "fire_ems", 3, constGetter("station"), MEDIUM_DENSE)],
     cats: [cat("station", ["station"], "#f87171", "消防站與 EMS 站（51,864）", "Fire and EMS stations (51,864)", "消防署・救急拠点（51,864）")],
     title: { props: ["name"], fallback: l3("消防站／EMS 站", "Fire / EMS station", "消防署・救急拠点") },
     fields: [CITY, ...COUNTY_FIELDS],
-    legendNotes: [l3("來源沒有區分消防站或緊急醫療站，合併呈現", "The source does not separate fire stations from emergency medical stations", "出典は消防署と救急拠点を区別していないためまとめて表示"), Z4_NOTE, US_SCOPE_NOTE],
+    legendNotes: [l3("來源沒有區分消防站或緊急醫療站，合併呈現", "The source does not separate fire stations from emergency medical stations", "出典は消防署と救急拠点を区別していないためまとめて表示"), US_SCOPE_NOTE],
     popupNotes: [], sourceOrg: "U.S. Geological Survey, National Structures Dataset (Fire Stations / EMS)", sourceUrl: "https://www.usgs.gov/national-geospatial-program/national-map", license: US_LICENSE_PD, loading: loading("美國消防站載入中", "Loading U.S. fire and EMS stations", "米国の消防署を読み込み中"),
   },
   {
-    key: "usSnapRetailers", file: "us_snap_retailers.pmtiles", sourceId: "us-snap-retailers", srcMinzoom: 4, srcMaxzoom: 12, color: "#38bdf8", count: 246_140, fetchedAt: US_WAVE2_FETCHED_AT,
-    parts: [point("us-snap-retailers-circle", "retailers", 4, propGetter("store_type"), DENSE)],
+    key: "usSnapRetailers", file: "us_snap_retailers.pmtiles", sourceId: "us-snap-retailers", srcMinzoom: 3, srcMaxzoom: 12, color: "#38bdf8", count: 246_140, fetchedAt: US_WAVE2_FETCHED_AT,
+    parts: [point("us-snap-retailers-circle", "retailers", 3, propGetter("store_type"), DENSE)],
     cats: [
       cat("convenience", ["便利商店"], "#38bdf8", "便利商店（106,562）", "Convenience stores (106,562)", "コンビニ（106,562）"),
       cat("grocery", ["雜貨店"], "#4ade80", "雜貨店（20,893）", "Grocery stores (20,893)", "食料品店（20,893）"),
@@ -1097,7 +1096,7 @@ export const US_WAVE2_SPECS: readonly UsLayerSpec[] = [
     legendNotes: [
       l3("可使用食物券（SNAP）消費的零售店，不是社福據點", "Retailers that accept SNAP food benefits; these are not welfare offices", "食料支援（SNAP）で買い物できる小売店。福祉窓口ではありません"),
       l3("授權未明示：來源沒有寫使用條款", "Licence not stated: the source publishes no terms of use", "ライセンス未明示：提供元に利用条件の記載なし"),
-      Z4_NOTE, US_SCOPE_NOTE,
+      US_SCOPE_NOTE,
     ],
     popupNotes: [], sourceOrg: "USDA Food and Nutrition Service, SNAP Retailer Locator", sourceUrl: "https://www.fns.usda.gov/snap/retailer-locator",
     license: l3("授權未明示", "Licence not stated", "ライセンス未明示"), loading: loading("美國食物券可用店家載入中", "Loading U.S. SNAP retailers", "米国の SNAP 利用可能店を読み込み中"),
