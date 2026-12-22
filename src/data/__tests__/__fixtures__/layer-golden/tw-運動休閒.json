@@ -3170,6 +3170,21 @@
         ]
       },
       {
+        "label": "染色模式",
+        "options": [
+          {
+            "label": "單色",
+            "value": "single"
+          },
+          {
+            "label": "依主要類別",
+            "value": "category"
+          }
+        ],
+        "type": "select",
+        "value": "single"
+      },
+      {
         "label": "透明度 0.90",
         "max": 1,
         "min": 0.1,

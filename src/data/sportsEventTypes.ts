@@ -9,8 +9,9 @@
  */
 import { allMultiSelectBitmask } from "./multiSelectMapbox";
 import type { MessageKey } from "../i18n/keys";
+import { MAP_CATEGORICAL } from "../map/categoricalPalette";
 
-/** 圖層代表色（場館點，單色；場館裡常混多種類別，不依類別分色） */
+/** 圖層代表色（場館點預設單色；染色模式可切「依主要類別」，見 SPORTS_EVENT_MAIN_CATEGORIES） */
 export const SPORTS_EVENTS_LAYER_COLOR = "#2d82ff";
 /** 路線線色：中性（暗底近白、淡底近黑）；選取／hover 高亮用黃 */
 export const SPORTS_ROUTE_COLOR = { dark: "#e2e8f0", light: "#1e293b" } as const;
@@ -31,6 +32,36 @@ export const SPORTS_EVENT_CATEGORIES = [
   { value: "其他運動", labelKey: "popup.sportsEvent.cat.other" },
 ] as const;
 export const SPORTS_EVENT_CATEGORY_OTHER = "其他運動";
+
+/** 染色模式 select 選項；index 對齊 overlayRegistry 讀的 sportsEventsColorModeIdx */
+export const SPORTS_EVENT_COLOR_MODES = [
+  { value: "single", label: "單色" },
+  { value: "category", label: "依主要類別" },
+] as const;
+export const SPORTS_EVENT_COLOR_MODE_CATEGORY = 1;
+/** 主要類別平手（最多場的類別不只一種） */
+export const SPORTS_EVENT_CATEGORY_MIXED = "mixed";
+
+const cat = (i: number) => ({ dark: MAP_CATEGORICAL.dark[i]!, light: MAP_CATEGORICAL.light[i]! });
+/** 主要類別 → 顏色（C-5 類別色盤；其他運動＝中性灰）；順序＝圖例順序 */
+export const SPORTS_EVENT_MAIN_CATEGORIES: readonly { value: string; labelKey: MessageKey; color: { dark: string; light: string } }[] = [
+  { value: "馬拉松", labelKey: "popup.sportsEvent.cat.marathon", color: cat(0) },
+  { value: "路跑", labelKey: "popup.sportsEvent.cat.road", color: cat(1) },
+  { value: "超馬", labelKey: "popup.sportsEvent.cat.ultra", color: cat(4) },
+  { value: "越野", labelKey: "popup.sportsEvent.cat.trail", color: cat(6) },
+  { value: "健走", labelKey: "popup.sportsEvent.cat.walk", color: cat(5) },
+  { value: "鐵人", labelKey: "popup.sportsEvent.cat.triathlon", color: cat(7) },
+  { value: "單車", labelKey: "popup.sportsEvent.cat.cycling", color: cat(3) },
+  { value: SPORTS_EVENT_CATEGORY_OTHER, labelKey: "popup.sportsEvent.cat.other", color: MAP_CATEGORICAL.neutral },
+  { value: SPORTS_EVENT_CATEGORY_MIXED, labelKey: "legend.sportsEvent.mixed", color: cat(2) },
+];
+
+/** 場館點顏色：單色，或依 properties.main（主要類別）取色 */
+export function sportsVenueColorExpr(colorModeIdx: number | undefined, isDark: boolean): string | unknown[] {
+  if (colorModeIdx !== SPORTS_EVENT_COLOR_MODE_CATEGORY) return SPORTS_EVENTS_LAYER_COLOR;
+  const k = isDark ? "dark" : "light";
+  return ["match", ["get", "main"], ...SPORTS_EVENT_MAIN_CATEGORIES.flatMap((c) => [c.value, c.color[k]]), MAP_CATEGORICAL.neutral[k]];
+}
 
 /** 報名／舉辦狀態（資料快照當天的狀態）；最後一項「狀態未知」同時收不在清單內的新值 */
 export const SPORTS_EVENT_STATUSES = [
@@ -103,6 +134,17 @@ const MONTH_VALUES = SPORTS_EVENT_MONTHS.map((m) => m.value);
 /** 不在清單內的類別／狀態歸到「其他」桶，不被靜默篩掉 */
 export function sportsCategoryBucket(category: string | null | undefined): string {
   return category && CATEGORY_VALUES.includes(category) ? category : SPORTS_EVENT_CATEGORY_OTHER;
+}
+/** 場次最多的類別；最多的不只一種 → mixed */
+export function sportsMainCategory(acts: readonly Pick<SportsActivity, "category">[]): string {
+  const counts = new Map<string, number>();
+  for (const a of acts) {
+    const c = sportsCategoryBucket(a.category);
+    counts.set(c, (counts.get(c) ?? 0) + 1);
+  }
+  const max = Math.max(...counts.values());
+  const top = [...counts].filter(([, n]) => n === max);
+  return top.length === 1 ? top[0]![0] : SPORTS_EVENT_CATEGORY_MIXED;
 }
 export function sportsStatusBucket(status: string | null | undefined): string {
   return status && STATUS_VALUES.includes(status) ? status : SPORTS_EVENT_STATUS_OTHER;
