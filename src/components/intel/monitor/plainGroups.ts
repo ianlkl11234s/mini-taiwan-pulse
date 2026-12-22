@@ -1,6 +1,6 @@
 import type { ActiveAlert } from "../../../data/alertsLoader";
 import type { PowerStatus } from "../../../data/energyLoader";
-import type { FoodPriceDay, FoodPriceSummary, PressureIndexNow, SignalsTimelinePoint, SourceHealthSummary, TraDelayDay, TrendingRow } from "../../../data/intelLoaders";
+import type { FoodPriceDay, FoodPriceSummary, PressureIndexNow, PublicHealthWeek, SignalsTimelinePoint, SourceHealthSummary, TraDelayDay, TrendingRow } from "../../../data/intelLoaders";
 import type { ErWaitTotal14dRow } from "../../../data/erHospitalLoader";
 import type { InternetHealthTimelineSummary } from "../../../data/internetHealthLoader";
 import type { EarthquakeEvent } from "../../../data/earthquakeLoader";
@@ -9,9 +9,10 @@ import type { RainGaugeLatestRow } from "../../../data/rainGaugeLoader";
 import type { RoadEvent } from "../../../data/roadEventsLoader";
 import type { AqiStation } from "../../../types";
 import type { IntelCardEvent } from "../IntelCard";
-import { erItem, foodItem, networkItem, powerItem, sortItems, waterItem } from "./livelihoodItems";
+import { diseaseItem, erItem, foodItem, networkItem, powerItem, sortItems, waterItem } from "./livelihoodItems";
 import type { FlightCounts } from "./publicMonitorFeeds";
-import { airItem, alertItem, flightItem, freewayItem, quakeItem, railItem, rainItem, reservoirItem, riverItem, roadItem, sourceItem, surgeItem } from "./situationItems";
+import { bloodItem, drugItem, fraudItem, fuelItem, plannedOutageItem, songshanCounts, talkItem, transitItem, withCables, withGas, type DrugShortage, type PublicSignals } from "./publicSignals";
+import { airItem, alertItem, flightItem, freewayItem, quakeItem, railItem, rainItem, reservoirItem, riverItem, roadItem, sourceItem, SONGSHAN, surgeItem } from "./situationItems";
 import type { Drought, River } from "./waterEvidence";
 import { weatherItem, type Forecast, type Observation } from "./weather";
 
@@ -26,11 +27,15 @@ export interface LifeData {
   drought: Drought[] | null;
   power: PowerStatus | null | undefined;
   network: InternetHealthTimelineSummary | null;
+  disease: PublicHealthWeek | null;
+  drug: DrugShortage | null;
+  signals: PublicSignals | null;
 }
 export const lifeItems = (d: LifeData, now: number) =>
   sortItems([
     waterItem(d.outages, now), foodItem(d.food, d.foodDays, now), erItem(d.er, now),
-    reservoirItem(d.drought), powerItem(d.power, now), networkItem(d.network, now),
+    reservoirItem(d.drought), withGas(powerItem(d.power, now), d.signals, now), withCables(networkItem(d.network, now), d.signals, now), diseaseItem(d.disease, now),
+    bloodItem(d.signals, now), plannedOutageItem(d.signals, now), fuelItem(d.signals, now), drugItem(d.drug, now),
   ]);
 
 export interface TrafficData {
@@ -39,9 +44,10 @@ export interface TrafficData {
   freeway: SignalsTimelinePoint[] | null;
   rail: TraDelayDay[] | null;
   flights: FlightCounts | null;
+  signals: PublicSignals | null;
 }
 export const trafficItems = (d: TrafficData, now: number) =>
-  sortItems([roadItem(d.roads, now), freewayItem(d.index, d.freeway, now), railItem(d.rail, now), flightItem(d.flights)]);
+  sortItems([roadItem(d.roads, now), freewayItem(d.index, d.freeway, now), railItem(d.rail, now), flightItem(d.flights), flightItem(songshanCounts(d.signals, now), SONGSHAN), transitItem(d.signals, now)]);
 
 export interface HazardData {
   forecast: Forecast[] | null;
@@ -65,6 +71,7 @@ export interface SocialData {
   trending: TrendingRow[] | null;
   news: IntelCardEvent[] | null;
   health: SourceHealthSummary | null;
+  signals: PublicSignals | null;
 }
 export const socialItems = (d: SocialData, now: number) =>
-  sortItems([surgeItem(d.trending, d.news, d.health, now), sourceItem(d.health)]);
+  sortItems([talkItem(d.signals, now), surgeItem(d.trending, d.news, d.health, now), fraudItem(d.signals, now), sourceItem(d.health)].filter((i) => i !== null));

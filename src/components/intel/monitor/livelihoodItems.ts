@@ -2,6 +2,7 @@ import type { FoodPriceDay, FoodPriceSummary } from "../../../data/intelLoaders"
 import { FOOD_LABELS } from "../../../data/intelLoaders";
 import type { ErWaitTotal14dRow } from "../../../data/erHospitalLoader";
 import type { PowerStatus } from "../../../data/energyLoader";
+import { isoWeekThursdayMs, type PublicHealthWeek } from "../../../data/intelLoaders";
 import type { InternetHealthTimelineSummary } from "../../../data/internetHealthLoader";
 import { localDay } from "./monitorHistory";
 import type { MonitorWidgetId } from "./monitorLayout";
@@ -42,7 +43,8 @@ export interface PlainItem {
   /** 地圖標記上的事由 */
   mark?: string;
   places?: PlainPlace[];
-  rows: { label: string; text: string }[];
+  /** href：來源要求附連結時用 */
+  rows: { label: string; text: string; href?: string }[];
   chart?: PlainChart;
   card?: MonitorWidgetId;
 }
@@ -356,6 +358,38 @@ export function networkItem(summary: InternetHealthTimelineSummary | null, now: 
 }
 
 const ORDER: Record<PlainState, number> = { affected: 0, unusual: 1, unknown: 2, normal: 3 };
+/**
+ * 疾病：疾管署急診週報。比平常多＝比去年同一週多兩成以上，而且高於前幾週平均；
+ * 只有一邊成立多半是季節起伏，不算。週報晚一到兩週，標題寫明第幾週。
+ */
+export function diseaseItem(report: PublicHealthWeek | null, now: number): PlainItem {
+  const read = (report?.diseases ?? []).flatMap((d) => {
+    const spark = d.spark, last = spark[spark.length - 1];
+    if (last == null) return [];
+    const before = spark.slice(0, -1).filter((v): v is number => v != null);
+    const rising = before.length > 0 && last > before.reduce((a, b) => a + b, 0) / before.length;
+    return [{ d, last, high: d.yoy != null && d.yoy >= 20 && rising, week: d.week ?? report!.week }];
+  });
+  const at = isoWeekThursdayMs(report?.week ?? 0, now);
+  if (!read.length || at === null) return unknownItem("disease", "傳染病", "疾病週報讀不到，無法判斷");
+  if (now - at > 24 * DAY) return unknownItem("disease", "傳染病", `週報停在第 ${report!.week} 週，太舊無法判斷`);
+  const compared = read.filter((r) => r.d.yoy != null);
+  const high = read.filter((r) => r.high);
+  const versus = (y: number | null) => (y == null ? "去年同週沒有資料" : Math.abs(y) < 1 ? "和去年同週差不多" : `比去年同週${y > 0 ? "多" : "少"} ${fmt(Math.abs(y))}%`);
+  const rows = [
+    ...read.map((r) => ({ label: r.d.label, text: `急診 ${fmt(r.last)} 人次，${versus(r.d.yoy)}` })),
+    { label: "怎麼看", text: `疾管署第 ${report!.week} 週的急診人次，週報會晚一到兩週，不是今天的數字` },
+  ];
+  if (!compared.length) return { ...unknownItem("disease", "傳染病", "去年同週沒有資料，還不能比"), tag: NO_HISTORY, rows };
+  const names = (list: typeof read) => list.map((r) => r.d.label).join("、");
+  return {
+    id: "disease", name: "傳染病",
+    state: high.length ? "unusual" : "normal", tag: high.length ? "比平常多" : "平常",
+    title: high.length ? `${names(high)}急診比去年同週多` : `${names(compared)}急診沒有明顯比去年多`,
+    brief: high.length ? `${names(high)}比去年多` : undefined,
+    rows,
+  };
+}
 export const sortItems = (items: PlainItem[]) => [...items].sort((a, b) => Number(!!b.pin) - Number(!!a.pin) || ORDER[a.state] - ORDER[b.state]);
 /** 「讀到了但沒有歷史可比」和「沒讀到」分開講 */
 export const NO_HISTORY = "還不能比";
