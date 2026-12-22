@@ -99,6 +99,15 @@ export function resolveMicroSensorMode(modeIdx: number): MicroSensorMode {
   return MICRO_SENSOR_MODES[modeIdx] ?? MICRO_SENSOR_MODES[0]!;
 }
 
+/** 只有 PM2.5 的來源：溫度／濕度模式整批不畫（其他來源自己缺值的點照舊畫灰色「無資料」） */
+export const MICRO_SENSOR_PM25_ONLY_SOURCES: readonly string[] = ["colife_epa"];
+
+/** 依當前模式取 circle 圖層 filter；null＝全部都畫（PM2.5 模式） */
+export function microSensorModeFilter(modeIdx: number): unknown[] | null {
+  if (resolveMicroSensorMode(modeIdx).colorField === "colorPm25") return null;
+  return ["!", ["in", ["get", "source"], ["literal", MICRO_SENSOR_PM25_ONLY_SOURCES]]];
+}
+
 /** 依當前模式取 circle-color 表達式（顏色已預烤進 properties，這裡只換欄位） */
 export function microSensorColorExpr(modeIdx: number): unknown[] {
   return ["get", resolveMicroSensorMode(modeIdx).colorField];

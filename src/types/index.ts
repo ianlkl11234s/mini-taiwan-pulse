@@ -2151,7 +2151,7 @@ export interface AqiStation {
   windDirection: number | null;
 }
 
-/** 微型感測器（臺中市；LASS 2026-12-22 下架） */
+/** 微型感測器（環境部＋臺中市；LASS 2026-12-22 下架） */
 export interface MicroSensor {
   deviceId: string;
   /** 站名（RPC 升級前為 null；popup 標題有值優先顯示、否則 fallback deviceId） */

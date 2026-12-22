@@ -9238,12 +9238,12 @@ const STATIC_LAYER_MANIFEST = {
     dataClass: "D",
     source: {
       kind: "custom",
-      note: "useMicroSensorsLayer：Supabase RPC get_micro_sensors_latest（只回最近 1 小時有觀測的點；5 分鐘 refetch）→ 自建 source aqi-micro-src + 1 layer（aqi-micro-circle；2026-10-02 R5 取消聚合）—— 非 OVERLAY_REGISTRY；圖例另讀 get_micro_sensor_sources 顯示來源停更（gis-platform mig 573）",
+      note: "useMicroSensorsLayer：Supabase RPC get_micro_sensors_latest_packed（mig 595，未套時退回 get_micro_sensors_latest；只回最近 1 小時有觀測的點；5 分鐘 refetch）→ 自建 source aqi-micro-src + 1 layer（aqi-micro-circle；2026-10-02 R5 取消聚合）—— 非 OVERLAY_REGISTRY；圖例另讀 get_micro_sensor_sources 顯示來源停更（gis-platform mig 573）",
     },
     legend: "aqiMicroSensors",
     popup: "microSensor",
     params: { count: 2, kinds: ["select", "slider"] },
-    description: "臺中市微型感測器即時 PM2.5 / 溫度 / 濕度，約 1,160 點",
+    description: "環境部與臺中市微型感測器即時 PM2.5，約 9,000 點；溫度、濕度只有臺中市",
     topics: ["環境", "空品", "公民科學"],
   },
 

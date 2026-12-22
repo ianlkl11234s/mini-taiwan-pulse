@@ -1,5 +1,5 @@
 /**
- * useMicroSensorsLayer — 微型感測器（臺中市；LASS AirBox 2026-09-01 起上游停更，2026-12-22 下架）
+ * useMicroSensorsLayer — 微型感測器（環境部＋臺中市；LASS AirBox 2026-09-01 起上游停更，2026-12-22 下架）
  *
  * 不聚合：~456 點全部直出，樣式照 R2 點樣式（pointRadius M × sizeScale + pointStrokePaint）。
  *
@@ -20,7 +20,7 @@ import {
   fetchMicroSensorsLatest,
   buildMicroSensorsGeoJSON,
 } from "../data/microSensorsLoader";
-import { microSensorColorExpr } from "../data/microSensorTypes";
+import { microSensorColorExpr, microSensorModeFilter } from "../data/microSensorTypes";
 import { keepLoadingUntilMapIdle } from "../lib/loadingRegistry";
 import type { MicroSensor } from "../types";
 import { useMapReadyTick } from "./useMapReadyTick";
@@ -53,7 +53,13 @@ function ensureLayers(map: MapboxMap, isDark: boolean, modeIdx: number, opacity:
         "circle-opacity": POINT_OPACITY.base * opacity,
       },
     } as CircleLayer);
+    applyModeFilter(map, modeIdx);
   }
+}
+
+/** 溫度／濕度模式不畫只有 PM2.5 的來源（被濾掉的點也點不到） */
+function applyModeFilter(map: MapboxMap, modeIdx: number) {
+  map.setFilter(LAYER_POINT, microSensorModeFilter(modeIdx) as mapboxgl.FilterSpecification | null);
 }
 
 function removeLayers(map: MapboxMap) {
@@ -169,18 +175,21 @@ export function useMicroSensorsLayer(
     modeIdxRef.current = modeIdx;
     const map = mapRef.current;
     if (!map || !visible) return;
-    if (!map.isStyleLoaded() || !map.getLayer(LAYER_POINT)) return;
+    // 圖層存在就能改 paint／filter。不可用 isStyleLoaded() 擋：同一輪其他圖層剛改過樣式、
+    // 或大量點位還在切 tile 時它是 false，切模式會整個沒反應（顏色與 filter 都停在舊模式）。
+    if (!map.getLayer(LAYER_POINT)) return;
     map.setPaintProperty(
       LAYER_POINT,
       "circle-color",
       microSensorColorExpr(modeIdx) as unknown as mapboxgl.ExpressionSpecification,
     );
+    applyModeFilter(map, modeIdx);
   }, [mapRef, visible, modeIdx, mapTick]);
 
   // ── 透明度／主題／大小：只更新 paint，不重建 source ──
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !visible || !map.isStyleLoaded()) return;
+    if (!map || !visible) return;
     if (map.getLayer(LAYER_POINT)) {
       map.setPaintProperty(LAYER_POINT, "circle-opacity", POINT_OPACITY.base * opacity);
       map.setPaintProperty(LAYER_POINT, "circle-radius", pointRadius("M", sizeScale));

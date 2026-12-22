@@ -31,13 +31,15 @@ vi.mock("../../lib/loadingRegistry", () => ({ keepLoadingUntilMapIdle: vi.fn() }
 
 import { useMicroSensorsLayer } from "../useMicroSensorsLayer";
 import { pointRadius, pointStrokePaint } from "../../map/mapStyleScale";
+import { microSensorModeFilter } from "../../data/microSensorTypes";
 
 function createMap(styleLoaded: boolean) {
   const handlers = new Map<string, Array<() => void>>();
   const sources = new Set<string>();
   const layers = new Set<string>();
+  const state = { styleLoaded };
   const map = {
-    isStyleLoaded: () => styleLoaded,
+    isStyleLoaded: () => state.styleLoaded,
     getSource: (id: string) => (sources.has(id) ? { setData: vi.fn() } : undefined),
     addSource: vi.fn((id: string, _def?: Record<string, unknown>) => { sources.add(id); }),
     removeSource: (id: string) => sources.delete(id),
@@ -45,11 +47,12 @@ function createMap(styleLoaded: boolean) {
     addLayer: vi.fn((l: { id: string }) => { layers.add(l.id); }),
     removeLayer: (id: string) => layers.delete(id),
     setPaintProperty: vi.fn(),
+    setFilter: vi.fn(),
     once: vi.fn((ev: string, cb: () => void) => { handlers.set(ev, [...(handlers.get(ev) ?? []), cb]); }),
     off: vi.fn((ev: string, cb: () => void) => { handlers.set(ev, (handlers.get(ev) ?? []).filter((h) => h !== cb)); }),
   };
   const fire = (ev: string) => { const hs = handlers.get(ev) ?? []; handlers.delete(ev); hs.forEach((h) => h()); };
-  return { map: map as unknown as MapboxMap, raw: map, layers, fire };
+  return { map: map as unknown as MapboxMap, raw: map, layers, fire, state };
 }
 
 describe("useMicroSensorsLayer style readiness (R5-1)", () => {
@@ -94,5 +97,29 @@ describe("useMicroSensorsLayer style readiness (R5-1)", () => {
     expect(raw.addSource).toHaveBeenCalledTimes(1);
     expect(raw.addLayer).toHaveBeenCalledTimes(1);
     expect(raw.setPaintProperty).toHaveBeenCalledWith("aqi-micro-circle", "circle-stroke-color", pointStrokePaint(false, 1)["circle-stroke-color"]);
+  });
+
+  it("切到溫度模式時套 filter、切回 PM2.5 時清掉", () => {
+    const { map, raw } = createMap(true);
+    const ref = { current: map } as RefObject<MapboxMap | null>;
+    reactHarness.begin();
+    useMicroSensorsLayer(ref, true, false, 1, 1);
+    expect(raw.setFilter).toHaveBeenLastCalledWith("aqi-micro-circle", microSensorModeFilter(1));
+    reactHarness.begin();
+    useMicroSensorsLayer(ref, true, false, 0, 1);
+    expect(raw.setFilter).toHaveBeenLastCalledWith("aqi-micro-circle", null);
+  });
+
+  it("isStyleLoaded() 暫時為 false 時切模式仍換色、套 filter、改透明度", () => {
+    const { map, raw, state } = createMap(true);
+    const ref = { current: map } as RefObject<MapboxMap | null>;
+    reactHarness.begin();
+    useMicroSensorsLayer(ref, true, false, 0, 1);
+    state.styleLoaded = false;
+    reactHarness.begin();
+    useMicroSensorsLayer(ref, true, false, 2, 0.5);
+    expect(raw.setPaintProperty).toHaveBeenCalledWith("aqi-micro-circle", "circle-color", ["get", "colorHum"]);
+    expect(raw.setFilter).toHaveBeenLastCalledWith("aqi-micro-circle", microSensorModeFilter(2));
+    expect(raw.setPaintProperty).toHaveBeenCalledWith("aqi-micro-circle", "circle-opacity", expect.closeTo(0.425));
   });
 });
