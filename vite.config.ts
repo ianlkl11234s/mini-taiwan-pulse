@@ -1,7 +1,7 @@
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { execSync } from "node:child_process";
-import { createReadStream, existsSync } from "node:fs";
+import { createReadStream, existsSync, readFileSync } from "node:fs";
 import { readFile, rm, stat } from "node:fs/promises";
 import { resolve, dirname } from "node:path";
 import { DatabaseSync } from "node:sqlite";
@@ -1288,17 +1288,28 @@ export default defineConfig({
       apply: "serve",
       configureServer(server) {
         const feeds = new Map([
-          ["/api/monitor/taoyuan", "https://odp.taoyuan-airport.com/dataset/2025102001?format=csv"],
+          ["/api/monitor/taoyuan", "https://data.itsmigu.com/live/tw/tpe_flights/latest.csv"],
           ["/api/monitor/wateroff", "https://web.water.gov.tw/wateroffapi/openData/export/json"],
-          ["/api/monitor/river-levels", "https://opendata.wra.gov.tw/api/v2/39ad439a-f7aa-4fd4-b1a7-e4622852cc69?format=JSON&sort=_importdate+asc"],
+          ["/api/monitor/forecast", "https://cwaopendata.s3.ap-northeast-1.amazonaws.com/Forecast/F-C0032-001.json"],
+          ["/api/monitor/weather", "https://cwaopendata.s3.ap-northeast-1.amazonaws.com/Observation/O-A0003-001.json"],
+          ["/api/monitor/river-levels", "https://data.itsmigu.com/live/tw/wra_river_alert_levels/latest.json"],
         ]);
+        // 本機試跑的說明檔（npm run monitor:brief），不進 git
+        server.middlewares.use("/api/monitor/ai-brief", (_req, res) => {
+          const file = resolve(__dirname, ".local/monitor-brief/ai-brief.json");
+          if (!existsSync(file)) res.statusCode = 502;
+          res.setHeader("Cache-Control", "no-store");
+          res.end(existsSync(file) ? readFileSync(file, "utf8") : "Source unavailable");
+        });
         server.middlewares.use(async (req, res, next) => {
           const url = feeds.get(req.url ?? "");
           if (!url || req.method !== "GET") return next();
           try {
-            const feed = await fetch(url, { signal: AbortSignal.timeout(14000), redirect: "error" });
+            const feed = await fetch(url.startsWith("https://data.itsmigu.com/") ? `${url}?t=${Math.floor(Date.now() / 60000)}` : url, { signal: AbortSignal.timeout(14000), redirect: "error" });
             if (!feed.ok) throw new Error("feed unavailable");
             const body = await feed.text();
+            const at = Date.parse(feed.headers.get("last-modified") ?? "");
+            if (url.startsWith("https://data.itsmigu.com/") && Number.isFinite(at)) res.setHeader("X-Pulse-Fetched-At", new Date(at).toISOString());
             res.setHeader("Content-Type", "text/plain; charset=utf-8");
             res.setHeader("X-Content-Type-Options", "nosniff");
             res.setHeader("Cache-Control", "no-store");

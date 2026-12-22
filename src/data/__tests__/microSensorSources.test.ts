@@ -61,7 +61,7 @@ describe("fetchMicroSensorsLatest", () => {
     observed_at: "2026-12-22T06:00:00+00:00", pm25, pm10: null, pm1: null, temperature: null, humidity: null,
   });
 
-  it("packed 版不存在時退回舊函式（migration 594 未套，整層不壞）", async () => {
+  it("packed 版不存在時退回舊函式（migration 595 未套，整層不壞）", async () => {
     rpc.mockImplementation((name: string) => Promise.resolve(name === "get_micro_sensors_latest_packed"
       ? { data: null, error: { code: "PGRST202", message: "Could not find the function" } }
       : { data: [row("taichung", 12)], error: null }));
