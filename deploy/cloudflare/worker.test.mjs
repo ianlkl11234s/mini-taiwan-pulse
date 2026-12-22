@@ -327,3 +327,38 @@ for (const [p, expected] of [
     assert.equal(toOrigin, false);
   });
 }
+
+async function feed(name, upstream, method = 'GET') {
+  const real = globalThis.fetch;
+  const calls = [];
+  globalThis.fetch = async (u, init) => { calls.push([String(u), init]); return upstream(); };
+  try {
+    const res = await worker.fetch(new Request(`https://pulse.example/api/monitor/${name}?url=https://evil.example`, { method }), {});
+    return { res, calls };
+  } finally { globalThis.fetch = real; }
+}
+
+test('Monitor 公開來源：只抓固定網址，不帶使用者參數', async () => {
+  const { res, calls } = await feed('wateroff', () => new Response('[{"案件編號":"1"}]'));
+  assert.equal(res.status, 200);
+  assert.equal(await res.text(), '[{"案件編號":"1"}]');
+  assert.deepEqual(calls.map(([u]) => u), ['https://web.water.gov.tw/wateroffapi/openData/export/json']);
+  assert.equal(calls[0][1].redirect, 'manual');
+});
+
+test('Monitor 公開來源：空清單是正常結果，不算失敗', async () => {
+  const { res } = await feed('wateroff', () => new Response('[]'));
+  assert.equal(res.status, 200);
+});
+
+test('Monitor 公開來源：上游錯誤、轉址、攔截頁、斷線都回 502', async () => {
+  const bad = [() => new Response('x', { status: 503 }), () => new Response(null, { status: 302, headers: { Location: 'https://evil.example' } }), () => new Response('<html>blocked</html>'), () => { throw new Error('timeout'); }];
+  for (const name of ['taoyuan', 'wateroff', 'river-levels']) for (const up of bad) assert.equal((await feed(name, up)).res.status, 502, name);
+});
+
+test('Monitor 公開來源：未知名稱 404、非 GET 405，都不連上游', async () => {
+  for (const [name, method, status] of [['nope', 'GET', 404], ['constructor', 'GET', 404], ['taoyuan', 'POST', 405]]) {
+    const { res, calls } = await feed(name, () => new Response('[]'), method);
+    assert.equal(res.status, status); assert.equal(calls.length, 0);
+  }
+});
