@@ -2427,29 +2427,29 @@ usOceanStations,潮位站與浮標站 Tide & Buoy Stations,US,美國,海洋,cust
 usFerryRoutes,渡輪航線 Ferry Routes,US,美國,交通,custom,verified,us_ferry_routes,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"BTS 渡輪營運者普查 534 條航線（936 筆去程回程合併；2019 年載客載車為去回程合計）"
 usAmtrakRoutes,Amtrak 路線 Amtrak Routes,US,美國,交通,custom,verified,us_amtrak_routes,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"Amtrak 客運路線 49 條（BTS／FRA）"
 usAirspace,FAA 管制與特殊用途空域 FAA Controlled & Special-Use Airspace,US,美國,交通,custom,verified,us_airspace,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"FAA B／C／D 級管制空域與特殊用途空域 2,783 面（僅供檢視，不可用於飛行）"
-usSchools,學校 Schools,US,美國,教育,custom,verified,us_schools,,,,2026-12-22,unknown,yes,none,,missing,,,dataset_not_in_warehouse,,,,"美國公私立中小學與大專院校 128,248 所（2024-25／2023-24 學年）"
-usCampuses,大專校地 College Campuses,US,美國,教育,custom,verified,us_campuses,,,,2026-12-22,unknown,yes,none,,missing,,,dataset_not_in_warehouse,,,,"美國大專校地範圍 5,796 面（HIFLD 存檔 2025-08）"
-usSchoolDistricts,學區 School Districts,US,美國,教育,custom,verified,us_school_districts,,,,2026-12-22,unknown,yes,none,,missing,,,dataset_not_in_warehouse,,,,"美國學區界線 13,305 面（統一 10,856、小學 1,971、中學 478；2025 年版）"
-usChildcare,托育中心 Child Care Centers,US,美國,社福長照,custom,verified,us_childcare,,,,2026-12-22,unknown,yes,none,,missing,,,dataset_not_in_warehouse,,,,"美國托育機構 122,158 處（HIFLD 存檔 2025-08；不含家庭式托育）"
-usLongTermCare,長照住宿機構 Nursing & Assisted Living,US,美國,社福長照,custom,verified,us_long_term_care,,,,2026-12-22,unknown,yes,none,,missing,,,dataset_not_in_warehouse,,,,"美國護理之家與協助生活機構 42,600 處（聯邦認證名單 2026-11＋存檔 2025-08）"
-usHospitals,醫院 Hospitals,US,美國,醫療,custom,verified,us_hospitals,,,,2026-12-22,unknown,yes,none,,missing,,,dataset_not_in_warehouse,,,,"美國醫院 8,353 家（存檔 2025-08＋地質調查局名冊；急診與星等取自聯邦醫療保險名單）"
-usHealthCenters,社區健康中心 Community Health Centers,US,美國,醫療,custom,verified,us_health_centers,,,,2026-12-22,unknown,yes,none,,missing,,,dataset_not_in_warehouse,,,,"美國聯邦資助社區健康中心服務據點 17,585 處"
-usHivCare,愛滋照護機構 HIV Care Providers,US,美國,醫療,custom,verified,us_hiv_care,,,,2026-12-22,unknown,yes,none,,missing,,,dataset_not_in_warehouse,,,,"美國接受聯邦愛滋照護補助的機構 2,137 處（2023 通報年度）"
-usShelters,避難收容場所名冊 Shelter Directory,US,美國,民防避難,custom,verified,us_shelters,,,,2026-12-22,unknown,yes,none,,missing,,,dataset_not_in_warehouse,,,,"美國避難收容場所名冊 68,098 處（存檔 2025-08；事前登錄，不代表目前開放）"
-usPolice,警察機關 Police Agencies,US,美國,執法治安,custom,verified,us_police,,,,2026-12-22,unknown,yes,none,,missing,,,dataset_not_in_warehouse,,,,"美國警察機關據點 25,903 處（存檔 2025-08＋地質調查局名冊）"
-usCourtsPrisons,監所與法院 Prisons & Courthouses,US,美國,執法治安,custom,verified,us_courts_prisons,,,,2026-12-22,unknown,yes,none,,missing,,,dataset_not_in_warehouse,,,,"美國監獄 1,852、法院 3,654 與監所範圍 5,933 面"
-usBorderCrossings,陸路邊境口岸 Land Border Crossings,US,美國,交通,custom,verified,us_border_crossings,,,,2026-12-22,unknown,yes,none,,missing,,,dataset_not_in_warehouse,,,,美國陸路邊境口岸 110 處與近 12 個月入境量（2025-11 至 2026-10）
-usPlaceNames,地名 Place Names,US,美國,底圖,custom,verified,us_place_names,,,,2026-12-22,unknown,yes,none,,missing,,,dataset_not_in_warehouse,,,,"美國官方地名 959,247 筆（2026-12-08 版；預設只開聚落）"
-usUrbanAreas,都市區範圍 Urban Areas,US,美國,人口社經,custom,verified,us_urban_areas,,,,2026-12-22,unknown,yes,none,,missing,,,dataset_not_in_warehouse,,,,"美國都市化範圍 2,612 區（2020 普查定義；人口 2020–2024 估計）"
-usTopoIndex,歷史地形圖索引 Historical Topo Map Index,US,美國,底圖,custom,verified,us_historical_topo_index,,,,2026-12-22,unknown,yes,none,,missing,,,dataset_not_in_warehouse,,,,"美國歷史地形圖圖幅索引 70,741 幅（1879–2006；附官方下載連結）"
-usTribalAreas,原住民族地區 Tribal Areas,US,美國,人口社經,custom,verified,us_tribal_areas,,,,2026-12-22,unknown,yes,none,,missing,,,dataset_not_in_warehouse,,,,美國原住民族相關統計地區 704 處（2025 年版；不等於法定信託土地）
-usFireStations,消防站與 EMS 站 Fire & EMS Stations,US,美國,消防,custom,verified,us_fire_ems_stations,,,,2026-12-22,unknown,yes,none,,missing,,,dataset_not_in_warehouse,,,,"美國消防站與緊急醫療站 51,864 處"
-usCountySocioeconomic,郡社經指標 County Socioeconomics,US,美國,人口社經,custom,verified,us_county_socioeconomic,,,,2026-12-22,unknown,yes,none,,missing,,,dataset_not_in_warehouse,,,,"美國 3,144 郡城鄉分類、家戶所得、貧窮率、社會脆弱度（單選切換）"
-usCountyHousing,郡住宅指標 County Housing,US,美國,人口社經,custom,verified,us_county_housing,,,,2026-12-22,unknown,yes,none,,missing,,,dataset_not_in_warehouse,,,,"美國 3,144 郡租金、房價、房價指數年增率、自有住宅總值與建照戶數（單選切換）"
-usLegislativeDistricts,國會與州議會選區 Legislative Districts,US,美國,人口社經,custom,verified,us_legislative_districts,,,,2026-12-22,unknown,yes,none,,missing,,,dataset_not_in_warehouse,,,,"美國聯邦眾議院（第 120 屆界線）436、州參議院 1,942、州眾議院 4,833 選區（單選切換）"
-usSnapRetailers,食物券可用店家 SNAP Retailers,US,美國,基礎建設,custom,verified,us_snap_retailers,,,,2026-12-22,unknown,yes,none,,missing,,,dataset_not_in_warehouse,,,,"美國可使用食物券（SNAP）的零售店 246,140 家（不是社福據點）"
-usNibrsCounty,各郡犯罪通報 County Crime Reporting,US,美國,執法治安,custom,verified,us_nibrs_county,,,,2026-12-22,unknown,yes,none,,missing,,,dataset_not_in_warehouse,,,,美國各郡 2024 犯罪通報涵蓋狀態、件數與比率（不可當治安排名）
-usPresident2024,2024 總統選舉（郡） 2024 Presidential Election,US,美國,人口社經,custom,verified,us_president_2024_county,,,,2026-12-22,unknown,yes,none,,missing,,,dataset_not_in_warehouse,,,,美國 2024 總統選舉各郡兩黨得票率差距
+usSchools,學校 Schools,US,美國,教育,custom,verified,us_schools,,,,2026-12-22,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"美國公私立中小學與大專院校 128,248 所（2024-25／2023-24 學年）"
+usCampuses,大專校地 College Campuses,US,美國,教育,custom,verified,us_campuses,,,,2026-12-22,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"美國大專校地範圍 5,796 面（HIFLD 存檔 2025-08）"
+usSchoolDistricts,學區 School Districts,US,美國,教育,custom,verified,us_school_districts,,,,2026-12-22,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"美國學區界線 13,305 面（統一 10,856、小學 1,971、中學 478；2025 年版）"
+usChildcare,托育中心 Child Care Centers,US,美國,社福長照,custom,verified,us_childcare,,,,2026-12-22,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"美國托育機構 122,158 處（HIFLD 存檔 2025-08；不含家庭式托育）"
+usLongTermCare,長照住宿機構 Nursing & Assisted Living,US,美國,社福長照,custom,verified,us_long_term_care,,,,2026-12-22,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"美國護理之家與協助生活機構 42,600 處（聯邦認證名單 2026-11＋存檔 2025-08）"
+usHospitals,醫院 Hospitals,US,美國,醫療,custom,verified,us_hospitals,,,,2026-12-22,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"美國醫院 8,353 家（存檔 2025-08＋地質調查局名冊；急診與星等取自聯邦醫療保險名單）"
+usHealthCenters,社區健康中心 Community Health Centers,US,美國,醫療,custom,verified,us_health_centers,,,,2026-12-22,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"美國聯邦資助社區健康中心服務據點 17,585 處"
+usHivCare,愛滋照護機構 HIV Care Providers,US,美國,醫療,custom,verified,us_hiv_care,,,,2026-12-22,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"美國接受聯邦愛滋照護補助的機構 2,137 處（2023 通報年度）"
+usShelters,避難收容場所名冊 Shelter Directory,US,美國,民防避難,custom,verified,us_shelters,,,,2026-12-22,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"美國避難收容場所名冊 68,098 處（存檔 2025-08；事前登錄，不代表目前開放）"
+usPolice,警察機關 Police Agencies,US,美國,執法治安,custom,verified,us_police,,,,2026-12-22,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"美國警察機關據點 25,903 處（存檔 2025-08＋地質調查局名冊）"
+usCourtsPrisons,監所與法院 Prisons & Courthouses,US,美國,執法治安,custom,verified,us_courts_prisons,,,,2026-12-22,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"美國監獄 1,852、法院 3,654 與監所範圍 5,933 面"
+usBorderCrossings,陸路邊境口岸 Land Border Crossings,US,美國,交通,custom,verified,us_border_crossings,,,,2026-12-22,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,美國陸路邊境口岸 110 處與近 12 個月入境量（2025-11 至 2026-10）
+usPlaceNames,地名 Place Names,US,美國,底圖,custom,verified,us_place_names,,,,2026-12-22,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"美國官方地名 959,247 筆（2026-12-08 版；預設只開聚落）"
+usUrbanAreas,都市區範圍 Urban Areas,US,美國,人口社經,custom,verified,us_urban_areas,,,,2026-12-22,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"美國都市化範圍 2,612 區（2020 普查定義；人口 2020–2024 估計）"
+usTopoIndex,歷史地形圖索引 Historical Topo Map Index,US,美國,底圖,custom,verified,us_historical_topo_index,,,,2026-12-22,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"美國歷史地形圖圖幅索引 70,741 幅（1879–2006；附官方下載連結）"
+usTribalAreas,原住民族地區 Tribal Areas,US,美國,人口社經,custom,verified,us_tribal_areas,,,,2026-12-22,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,美國原住民族相關統計地區 704 處（2025 年版；不等於法定信託土地）
+usFireStations,消防站與 EMS 站 Fire & EMS Stations,US,美國,消防,custom,verified,us_fire_ems_stations,,,,2026-12-22,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"美國消防站與緊急醫療站 51,864 處"
+usCountySocioeconomic,郡社經指標 County Socioeconomics,US,美國,人口社經,custom,verified,us_county_socioeconomic,,,,2026-12-22,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"美國 3,144 郡城鄉分類、家戶所得、貧窮率、社會脆弱度（單選切換）"
+usCountyHousing,郡住宅指標 County Housing,US,美國,人口社經,custom,verified,us_county_housing,,,,2026-12-22,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"美國 3,144 郡租金、房價、房價指數年增率、自有住宅總值與建照戶數（單選切換）"
+usLegislativeDistricts,國會與州議會選區 Legislative Districts,US,美國,人口社經,custom,verified,us_legislative_districts,,,,2026-12-22,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"美國聯邦眾議院（第 120 屆界線）436、州參議院 1,942、州眾議院 4,833 選區（單選切換）"
+usSnapRetailers,食物券可用店家 SNAP Retailers,US,美國,基礎建設,custom,verified,us_snap_retailers,,,,2026-12-22,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"美國可使用食物券（SNAP）的零售店 246,140 家（不是社福據點）"
+usNibrsCounty,各郡犯罪通報 County Crime Reporting,US,美國,執法治安,custom,verified,us_nibrs_county,,,,2026-12-22,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,美國各郡 2024 犯罪通報涵蓋狀態、件數與比率（不可當治安排名）
+usPresident2024,2024 總統選舉（郡） 2024 Presidential Election,US,美國,人口社經,custom,verified,us_president_2024_county,,,,2026-12-22,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,美國 2024 總統選舉各郡兩黨得票率差距
 nlAdminBoundaries,行政區界 Administrative Boundaries,NL,荷蘭,底圖,custom,verified,nl_admin_boundaries,,ds_base_map_nl_admin_boundaries,MULTIPOLYGON+POLYGON,2026-12-01,unknown,yes,spatial,warehouse,warehouse,official,,,,,,"荷蘭CBS Gebiedsindelingen 2026：省 12、市鎮 342（陸域面）；區（wijk）用 2025 版 3,423 個"
 nlBathingSites,游泳水域 Bathing Sites,NL,荷蘭,觀光,custom,verified,nl_bathing_sites,,ds_environment_nl_bathing_sites,POINT,2026-12-01,unknown,yes,spatial,warehouse,warehouse,official,,,,,,荷蘭省與國管水域的官方游泳地點 739 處（歐盟游泳水指令登記）
 nlCemeteries,墓園 Cemeteries,NL,荷蘭,宗教,custom,verified,nl_cemeteries,,ds_culture_nl_cemeteries,POINT,2026-12-01,unknown,yes,spatial,warehouse,warehouse,unknown,,,,,,"荷蘭RCE 地景圖集「荷蘭墓園」4,285 處；z9 起；攝影者姓名不輸出"
