@@ -30,7 +30,7 @@ it("血液：全台偏低或任何急缺才算不同", () => {
   const u = bloodItem(blood("urgent", "low"), now);
   expect(u).toMatchObject({ state: "unusual", title: "A 型血急缺" });
   expect(u.rows[0]!.text).toBe("A 型（台北）");
-  expect(u.rows.at(-1)).toMatchObject({ label: "來源", href: "https://www.blood.org.tw/" });
+  expect(u.rows[u.rows.length - 1]).toMatchObject({ label: "來源", href: "https://www.blood.org.tw/" });
 });
 it("計畫停電：只跟同類日子比，天數不夠寫還不能比", () => {
   const s = (jobs: number, n: number): PublicSignals => ({ outage: { retrieved_at: at, days: [{ day: "2026-12-22", jobs, counties: { 未列: 9, 臺南市: 3 }, top: [] }], history: past("2026-12-22", n).map((day) => ({ day, jobs: 200 })) } });
