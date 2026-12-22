@@ -61,6 +61,12 @@ const normalize = (s: string) =>
     .trim()
     .replace(/台/g, "臺")
     .replace(/[（(]即時[）)]$/, "");
+/** 警戒值對照列：來源沒讀到時不可寫成「0 站配對」 */
+export function thresholdSummary(status: string, matched: number) {
+  if (status === "ready")
+    return { count: matched + " 站配對", empty: "沒有可唯一核對的流域與站名，無法判定。" };
+  return { count: "—", empty: status === "unknown" ? "讀取水利署警戒值中" : "警戒值未取得，無法比對。" };
+}
 export function stationThresholds(b: Basin, rows: Fields[]) {
   const checked = [];
   for (const r of b.rivers) {

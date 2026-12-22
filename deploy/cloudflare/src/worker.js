@@ -139,13 +139,16 @@ export async function monitorFeed(req, name) {
   const feed = Object.hasOwn(MONITOR_FEEDS, name) ? MONITOR_FEEDS[name] : null;
   if (!feed) return notFound(head);
   if (req.method !== 'GET') return new Response('Method Not Allowed', { status: 405, headers: { ...head, Allow: 'GET' } });
-  try {
-    const r = await fetch(feed.url, { redirect: 'manual', signal: AbortSignal.timeout(14000), headers: { 'User-Agent': 'mini-taiwan-pulse-worker/1.0' }, cf: { cacheEverything: true, cacheTtlByStatus: { '200': feed.ttl, '201-599': 0 } } });
+  // 上游偶爾很快就拒絕海外節點：共 14 秒預算內重試一次；逾時就不再試
+  const signal = AbortSignal.timeout(14000);
+  for (let attempt = 1; ; attempt++) try {
+    const r = await fetch(feed.url, { redirect: 'manual', signal, headers: { 'User-Agent': 'mini-taiwan-pulse-worker/1.0' }, cf: { cacheEverything: true, cacheTtlByStatus: { '200': feed.ttl, '201-599': 0 } } });
     if (r.status !== 200) throw new Error(`upstream ${r.status}`);
     const body = await r.text();
     if (!feed.ok(body)) throw new Error('unexpected body');
     return new Response(body, { headers: { ...head, 'Content-Type': `${feed.type}; charset=utf-8`, 'X-Pulse-Src': 'monitor-feed' } });
   } catch (e) {
+    if (attempt < 2 && !signal.aborted) continue;
     console.warn('monitor feed failed', name, String(e));
     return new Response('Source unavailable', { status: 502, headers: { ...head, 'Content-Type': 'text/plain' } });
   }
