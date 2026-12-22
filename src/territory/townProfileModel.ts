@@ -48,20 +48,45 @@ export interface TownProfilesFile {
   towns: Record<string, TownProfile>;
 }
 
+export type TownProfilesState = { status: "loading" } | { status: "ready"; data: TownProfilesFile } | { status: "error" };
+
 let promise: Promise<TownProfilesFile> | null = null;
-/** 第一次開鄉鎮檔案才抓；註冊 loadingRegistry，失敗可重試（下次呼叫重抓） */
+let profilesState: TownProfilesState = { status: "loading" };
+const profilesListeners = new Set<() => void>();
+function setProfilesState(next: TownProfilesState) {
+  profilesState = next;
+  for (const l of [...profilesListeners]) l();
+}
+/** 面板與地圖共用同一份載入狀態：任一邊重試，兩邊一起更新（useSyncExternalStore 用） */
+export function subscribeTownProfiles(listener: () => void): () => void {
+  profilesListeners.add(listener);
+  return () => { profilesListeners.delete(listener); };
+}
+export function getTownProfilesState(): TownProfilesState { return profilesState; }
+
+/** 第一次開鄉鎮檔案才抓；註冊 loadingRegistry，失敗可重試（下次呼叫重抓）；狀態廣播給所有訂閱者 */
 export function loadTownProfiles(label: string): Promise<TownProfilesFile> {
   if (!promise) {
-    promise = withLoading("territory-town-profiles", label, fetch(TOWN_PROFILES_URL).then((res) => {
+    if (profilesState.status !== "loading") setProfilesState({ status: "loading" });
+    const p: Promise<TownProfilesFile> = withLoading("territory-town-profiles", label, fetch(TOWN_PROFILES_URL).then((res) => {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return res.json() as Promise<TownProfilesFile>;
     }).then((data) => {
       if (!data?._schema?.indicators || !data.towns) throw new Error("town_profiles 契約不符");
       return data;
-    })).catch((err) => { promise = null; throw err; });
+    })).then((data) => { setProfilesState({ status: "ready", data }); return data; },
+      (err) => { promise = null; setProfilesState({ status: "error" }); throw err; });
+    promise = p;
   }
   return promise;
 }
+/** 失敗後重試：清掉狀態重抓，所有訂閱者（面板＋地圖）同步回到載入中 */
+export function retryTownProfiles(label: string): void {
+  if (profilesState.status === "ready") return;
+  loadTownProfiles(label).catch(() => { /* 狀態已進 error，由訂閱者顯示 */ });
+}
+/** 測試用：回到初始狀態 */
+export function resetTownProfilesForTest(): void { promise = null; profilesListeners.clear(); profilesState = { status: "loading" }; }
 
 // ── 區段與列 ──────────────────────────────────────────────────────
 // 章節設定表在 townProfileSections.ts（資料驅動）；這裡只依表組出每段的列與句子
