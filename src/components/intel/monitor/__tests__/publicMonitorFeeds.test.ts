@@ -16,7 +16,9 @@ it("桃機按日期跨午夜算預計差，不把共掛當實際航機，剔除�
     ].join("\n"),
   );
   expect(flightSummary({ at: now, rows }, now).value).toBe("1 筆");
-  expect(flightSummary({ at: now - 600000, rows }, now).value).toBe("—");
+  // 台灣 VM 每 5 分鐘抓一次：漏幾輪仍可用，超過 20 分鐘才算過期
+  expect(flightSummary({ at: now - 19 * 60000, rows }, now).value).toBe("1 筆");
+  expect(flightSummary({ at: now - 21 * 60000, rows }, now).value).toBe("—");
   expect(() => airportRows("invalid")).toThrow();
 });
 it("台水案件去重，未開始、時間缺漏、已過預計結束均不計", () => {

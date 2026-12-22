@@ -6,17 +6,18 @@ import type { EvidenceRow } from "./topicEvidence";
 import type { Basin } from "./waterEvidence";
 import { localDay } from "./monitorHistory";
 
-async function read(name: string) {
-  const text = await withLoading(
+async function readFeed(name: string) {
+  return withLoading(
     "monitor:public:" + name,
     "公開觀測資料",
-    fetch("/api/monitor/" + name, { credentials: "omit", cache: "no-store" }).then((r) => {
+    fetch("/api/monitor/" + name, { credentials: "omit", cache: "no-store" }).then(async (r) => {
       if (!r.ok) throw new Error("公開來源讀取失敗");
-      return r.text();
+      // 台灣 VM 抓到這份資料的時間；沒有這個標頭時不猜
+      return { text: (await r.text()).trim(), at: Date.parse(r.headers.get("X-Pulse-Fetched-At") ?? "") };
     }),
   );
-  return text.trim();
 }
+const read = async (name: string) => (await readFeed(name)).text;
 type Fields = Record<string, string>;
 function records(text: string, required: string) {
   const rows = JSON.parse(text);
@@ -132,9 +133,15 @@ export function airportRows(text: string) {
   });
 }
 const airport = cachedOnce(
-  async () => ({ at: Date.now(), rows: airportRows(await read("taoyuan")) }),
+  async () => {
+    const { text, at } = await readFeed("taoyuan");
+    if (!Number.isFinite(at)) throw new Error("班表缺擷取時間");
+    return { at, rows: airportRows(text) };
+  },
   120000,
 );
+/** 台灣 VM 每 5 分鐘抓一次；連續漏幾輪才算過期（與 worker 的 maxAgeMin 一致） */
+const FLIGHT_MAX_AGE_MS = 20 * 60000;
 export function flightSummary(feed: Awaited<ReturnType<typeof airport>>, now: number): EvidenceRow {
   const rows = feed.rows.filter(
     (r) => r.scheduled >= now && r.scheduled < now + 3 * 3600000 && !/已到|已飛|出發|抵達機坪/.test(r.status),
@@ -145,7 +152,7 @@ export function flightSummary(feed: Awaited<ReturnType<typeof airport>>, now: nu
   const cancel = unique.filter((r) => /取消|停飛/.test(r.status));
   const at = new Date(feed.at + 28800000).toISOString().slice(11, 16);
   if (
-    now - feed.at > 5 * 60000 ||
+    now - feed.at > FLIGHT_MAX_AGE_MS ||
     !feed.rows.some((r) => Number.isFinite(r.scheduled) && localDay(r.scheduled) === localDay(now))
   )
     return { label: "桃機預計異動", value: "—", detail: "當日班表未就緒或擷取已過期" };
@@ -154,7 +161,7 @@ export function flightSummary(feed: Awaited<ReturnType<typeof airport>>, now: nu
     value: valid.length ? delayed.length + " 筆" : "—",
     detail:
       at +
-      " 讀取 · 未來 3 小時表訂起降 " +
+      " 擷取 · 未來 3 小時表訂起降 " +
       unique.length +
       " 筆，" +
       valid.length +
