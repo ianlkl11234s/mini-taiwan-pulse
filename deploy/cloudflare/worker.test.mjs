@@ -362,3 +362,9 @@ test('Monitor 公開來源：未知名稱 404、非 GET 405，都不連上游', 
     assert.equal(res.status, status); assert.equal(calls.length, 0);
   }
 });
+
+test('Monitor 公開來源：第一次被拒會重試一次', async () => {
+  let n = 0;
+  const { res, calls } = await feed('river-levels', () => (++n === 1 ? new Response('x', { status: 503 }) : new Response('[]')));
+  assert.equal(res.status, 200); assert.equal(calls.length, 2);
+});
