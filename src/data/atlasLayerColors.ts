@@ -87,6 +87,7 @@ export const ATLAS_LAYER_COLORS = {
   freewayHundredMeterStakes: "#059669",
   swcSpecialZones: "#dc2626",
   slopelandSwcAct: "#a3734c", // 暗底另見 ATLAS_SLOPELAND_DARK
+  landslideSensitiveZones: "#c2487a",
   debrisFlowPotential: "#ea580c",
   landUseChangeMonitoring: "#ca8a04",
   // G53 批 2／3（2026-11-10）
@@ -134,3 +135,5 @@ export const ATLAS_LAYER_COLORS = {
 
 /** 山坡地暗底版（2026-11-10）：土褐 0.3 疊暗灰陸地只剩泥色，改沙褐、透明度 ×1.5。地圖與圖例共用。 */
 export const ATLAS_SLOPELAND_DARK = { color: "#e8b27a", opacityFactor: 1.5 } as const;
+/** 山崩與地滑地質敏感區暗底版：原色 0.45 疊暗灰陸地對比只有 1.6，改亮粉、透明度 ×1.6。地圖與圖例共用。 */
+export const ATLAS_LANDSLIDE_SENSITIVE_DARK = { color: "#f472b0", opacityFactor: 1.6 } as const;

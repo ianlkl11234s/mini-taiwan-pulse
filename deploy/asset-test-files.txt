@@ -394,3 +394,4 @@ public/world/fr_traffic_counts.pmtiles
 public/world/fr_water_intakes.pmtiles
 public/sports/sports_event_routes_20261217.geojson
 public/sports/sports_event_venues_20261217.geojson
+public/geo/gsmma_landslide_sensitive_zones_20221226.pmtiles

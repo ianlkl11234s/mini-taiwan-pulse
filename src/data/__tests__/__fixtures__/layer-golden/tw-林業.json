@@ -1,5 +1,5 @@
 {
-  "count": 14,
+  "count": 13,
   "gisLayers": {
     "canopyGiants": {
       "layers": [
@@ -535,44 +535,6 @@
       "rebuildOnParamChange": null,
       "sourceId": "forest-compartments-points",
       "sourceUrl": "./forestry/national_forest_compartments_points.pmtiles"
-    },
-    "forestDamLakes": {
-      "dynamicData": null,
-      "filter": null,
-      "id": "forestDamLakes",
-      "layers": [
-        {
-          "filter": null,
-          "layout": null,
-          "minzoom": null,
-          "paint": {
-            "dark": {
-              "circle-color": "#06B6D4",
-              "circle-opacity": 0.7,
-              "circle-radius": 4.5,
-              "circle-stroke-color": "#e5e7eb",
-              "circle-stroke-opacity": 0.45,
-              "circle-stroke-width": 1
-            },
-            "light": {
-              "circle-color": "#06B6D4",
-              "circle-opacity": 0.7,
-              "circle-radius": 4.5,
-              "circle-stroke-color": "#ffffff",
-              "circle-stroke-opacity": 0.9,
-              "circle-stroke-width": 1
-            }
-          },
-          "suffix": "circle",
-          "type": "circle"
-        }
-      ],
-      "pmtiles": null,
-      "rebuildOnParamChange": [
-        "circle"
-      ],
-      "sourceId": "forest-dam-lakes",
-      "sourceUrl": "./forestry/dam_lakes_in_forest.geojson"
     },
     "forestEducationCenters": {
       "dynamicData": null,
@@ -1699,26 +1661,6 @@
         "label": "邊框",
         "type": "toggle",
         "value": true
-      }
-    ],
-    "forestDamLakes": [
-      {
-        "label": "透明度 0.70",
-        "max": 1,
-        "min": 0.1,
-        "name": "透明度",
-        "step": 0.05,
-        "value": 0.7,
-        "valueText": "0.70"
-      },
-      {
-        "label": "大小 1.2",
-        "max": 3,
-        "min": 0.3,
-        "name": "大小",
-        "step": 0.1,
-        "value": 1.2,
-        "valueText": "1.2"
       }
     ],
     "forestEducationCenters": [

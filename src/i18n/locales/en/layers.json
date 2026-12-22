@@ -1351,6 +1351,7 @@
   "layer.antivenomHospitals": "Antivenom Reserve Hospitals",
   "layer.freewayHundredMeterStakes": "Freeway 100 m Stakes",
   "layer.swcSpecialZones": "Special Soil and Water Conservation Zones",
+  "layer.landslideSensitiveZones": "Landslide-Sensitive Geological Zones",
   "layer.slopelandSwcAct": "Slopeland (Soil and Water Conservation Act)",
   "layer.debrisFlowPotential": "Debris Flow Potential Streams",
   "layer.landUseChangeMonitoring": "Land Use Change Monitoring",
