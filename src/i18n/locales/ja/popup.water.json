@@ -209,5 +209,10 @@
   "popup.water.stormShapeBox": "ボックスカルバート",
   "popup.water.stormShapeDitch": "開水路",
   "popup.water.stormCells": "連数",
-  "popup.water.stormCellsValue": "{n} 連（地図は出典の幅をそのまま描画、連数は掛けない）"
+  "popup.water.stormCellsValue": "{n} 連（地図は出典の幅をそのまま描画、連数は掛けない）",
+  "popup.water.taoyuanUnset": "設定なし",
+  "popup.water.taoyuanYellow": "黄色警戒値",
+  "popup.water.taoyuanRed": "赤色警戒値",
+  "popup.water.taoyuanTrend": "当日の水位",
+  "popup.water.taoyuanTrendFailed": "当日の水位を読み込めませんでした"
 }

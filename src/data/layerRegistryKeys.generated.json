@@ -12347,6 +12347,11 @@
   ]
  },
  {
+  "key": "publicGatherings",
+  "country": "TW",
+  "datasets": []
+ },
+ {
   "key": "publicLibraries",
   "country": "TW",
   "datasets": [
@@ -20761,6 +20766,11 @@
   "datasets": [
    "taisugar_sugar_mills"
   ]
+ },
+ {
+  "key": "taoyuanWaterLevel",
+  "country": "TW",
+  "datasets": []
  },
  {
   "key": "taxOffices",

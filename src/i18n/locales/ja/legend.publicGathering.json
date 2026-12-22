@@ -1,0 +1,16 @@
+{
+  "legend.publicGathering.title": "集会・イベント",
+  "legend.publicGathering.filtered": "{places} か所・{events} 件",
+  "legend.publicGathering.stopped": "ほかに中止・延期が {count} 件",
+  "legend.publicGathering.updated": "データ更新：{time}",
+  "legend.publicGathering.updatedUnknown": "データの更新日時は不明",
+  "legend.publicGathering.stale": "データは 48 時間以上更新されていません（期限切れ）。一覧が古い可能性があります。",
+  "legend.publicGathering.refreshFailed": "直近の更新を読み込めず、前回のデータを表示しています。",
+  "legend.publicGathering.incomplete": "今回読み込めなかった情報源があり、一覧が不完全な可能性があります。",
+  "legend.publicGathering.unlocated": "{count} 件は場所が特定できず地図に表示していません（60 日分・全種類の数で、絞り込みでは変わりません）",
+  "legend.publicGathering.loadFailed": "集会・イベントのデータを読み込めず、催しの有無は判断できません。",
+  "legend.publicGathering.stoppedOnly": "中止・延期の催しのみ",
+  "legend.publicGathering.sizeTitle": "点の大きさ＝現在の絞り込みでの件数（上限あり）",
+  "legend.publicGathering.colorNote": "色＝その場所で件数が最も多い種類。同数の場合は凡例の順。",
+  "legend.publicGathering.coverage": "公開一覧とニュースにある催しを収録。掲載がなくても催しがないとは限りません。"
+}

@@ -146,7 +146,7 @@ export type ExpandableLayerKey =
   | "convenienceStores"
   | "postOffices" | "iPostBoxes" | "communityCenters" | "govServiceOffices"
   | "publicLibraries" | "welfareCenters" | "retailMarkets" | "publicToilets"
-  | "sportsEvents" | "sportsEventRoutes"
+  | "sportsEvents" | "sportsEventRoutes" | "publicGatherings"
   | "harmReductionNeedle" | "harmReductionTreatment" | "harmReductionHivSelftest" | "harmReductionHivTesting" | "harmReductionPreventionCenters"
   | "harmReductionAlcohol" | "harmReductionPrep" | "harmReductionInternetAddiction" | "harmReductionAftercare" | "harmReductionSmokingCessation" | "harmReductionAntiDrugPharmacies" | "harmReductionCondomOutlets" | "harmReductionTherapeuticCommunities" | "harmReductionDuiCrashes"
   | "drinkingWaterPoints" | "publicWasteBaskets" | "materialRecyclingPoints" | "disasterShelters"
@@ -317,6 +317,7 @@ export type ExpandableLayerKey =
   | "floodSensor"
   | "floodSensorIsochrone"
   | "taipeiSewer"
+  | "taoyuanWaterLevel"
   | "stormDrainage"
   | "taipeiEvacuate"
   | "taipeiPumb"
@@ -872,7 +873,7 @@ export interface FeatureInfo {
   layerType: "regionalStatistic" | "submarineCable" | "landingStation" | "internetExchangePoint" | "anfrWirelessSite" | "osmCommunicationSite" | "ripeAtlasProbe" | "ooklaMobileGrid" | "ooklaFixedGrid" | "school" | "convenienceStore"
     | "postOffice" | "iPostBox" | "communityCenter" | "govServiceOffice" | "householdRegistrationBranch"
     | "publicLibrary" | "welfareCenter" | "retailMarket" | "publicToilet"
-    | "sportsEventVenue" | "sportsEventRoute"
+    | "sportsEventVenue" | "sportsEventRoute" | "publicGathering"
     | "harmReductionNeedle" | "harmReductionTreatment" | "harmReductionHivSelftest" | "harmReductionHivTesting" | "harmReductionPreventionCenters"
     | "harmReductionAlcohol" | "harmReductionPrep" | "harmReductionInternetAddiction" | "harmReductionAftercare" | "harmReductionSmokingCessation" | "harmReductionAntiDrugPharmacies" | "harmReductionCondomOutlets" | "harmReductionTherapeuticCommunities" | "harmReductionDuiCrashes"
     | "drinkingWaterPoints" | "publicWasteBaskets" | "materialRecyclingPoints" | "disasterShelters"
@@ -946,7 +947,7 @@ export interface FeatureInfo {
     | "waterBasins" | "waterRivers" | "waterLevees" | "waterCanals"
     | "waterProtectionZones"
     | "floodSensor" | "floodSensorIsochrone"
-    | "taipeiSewer" | "taipeiEvacuate" | "taipeiPumb"
+    | "taoyuanWaterLevel" | "taipeiSewer" | "taipeiEvacuate" | "taipeiPumb"
     | "stormDrainage"
     | "wasteFacility" | "wasteDisposalPoint" | "wasteCleaningSquad"
     // 靜態全台 73,060 清運點位
@@ -1341,6 +1342,7 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   sportsEvents: boolean;
   /** 賽事路線（依簡章或主辦公開路線圖描繪，非官方軌跡） */
   sportsEventRoutes: boolean;
+  publicGatherings: boolean;
   // 減害服務（清潔針具／替代療法與藥癮戒治／愛滋自我篩檢／愛滋篩檢與指定醫療／毒品危害防制中心）
   harmReductionNeedle: boolean;
   harmReductionTreatment: boolean;
@@ -1776,6 +1778,7 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   lakesPondsOsm: boolean;        // 湖泊/埤塘/池塘（OSM natural=water，52,314 面，預設濾掉與魚塭重疊者）
   floodSensor: boolean;          // USWG 都市淹水感測器（即時 depth_cm，1999 站）
   floodSensorIsochrone: boolean; // 雙北 USWG 3-min 步行等時圈（PMTiles，依站即時 depth 著色）
+  taoyuanWaterLevel: boolean;    // 桃園市自建水位站 148 站（10min，data.gov.tw 178962）
   taipeiSewer: boolean;          // 北市雨水下水道水位 233 站（10min，wic.gov.taipei）
   stormDrainage: boolean;        // 雨水下水道管線＋人孔（北、桃、嘉義市；依真實管徑畫，靜態 PMTiles）
   taipeiEvacuate: boolean;       // 北市疏散門 35 站（10min，gate state）

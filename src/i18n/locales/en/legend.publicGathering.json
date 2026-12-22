@@ -1,0 +1,16 @@
+{
+  "legend.publicGathering.title": "Gatherings & Events",
+  "legend.publicGathering.filtered": "{places} places, {events} events",
+  "legend.publicGathering.stopped": "{count} more cancelled or postponed",
+  "legend.publicGathering.updated": "Data updated: {time}",
+  "legend.publicGathering.updatedUnknown": "Data update time unknown",
+  "legend.publicGathering.stale": "Data is more than 48 hours old (out of date); the list may lag behind.",
+  "legend.publicGathering.refreshFailed": "The latest refresh failed; showing the previously loaded data.",
+  "legend.publicGathering.incomplete": "Some sources could not be read this time; the list may be incomplete.",
+  "legend.publicGathering.unlocated": "{count} events have no clear location and are not on the map (60 days, all categories; not affected by filters)",
+  "legend.publicGathering.loadFailed": "Gatherings data could not be loaded, so it is unknown whether there are any events.",
+  "legend.publicGathering.stoppedOnly": "Only cancelled or postponed events",
+  "legend.publicGathering.sizeTitle": "Dot size = events under current filters (capped)",
+  "legend.publicGathering.colorNote": "Color = the category with the most events at the place; ties follow legend order.",
+  "legend.publicGathering.coverage": "Covers events in public lists and the news; not listed does not mean none."
+}

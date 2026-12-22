@@ -180,6 +180,7 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   { layers: ["public-toilets-circle", "public-toilets-glow"], type: "publicToilet" },
   // 運動賽事：場館點排在路線前（小範圍優先）
   { layers: ["sports-event-venues-circle"], type: "sportsEventVenue" },
+  { layers: ["public-gatherings-circle"], type: "publicGathering" },
   { layers: ["sports-event-routes-line"], type: "sportsEventRoute" },
   { layers: ["weather-stations-circle", "weather-stations-glow"], type: "weatherStation" },
   { layers: ["bike-stations-circle", "bike-stations-glow"], type: "bikeStation" },
@@ -532,6 +533,8 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   { layers: ["tw-tide-swell-alerts-point"], type: "tideSwellAlert" },
   { layers: ["rain-gauge-circle", "rain-gauge-glow"], type: "rainGauge" },
   { layers: ["bridge-rain-circle"], type: "bridgeRainThresholds" },
+  // 桃園站有市府警戒值，與水利署站同址時優先
+  { layers: ["taoyuan-water-circle"], type: "taoyuanWaterLevel" },
   { layers: ["river-level-circle", "river-level-glow"], type: "riverLevel" },
   // 💧 IoT 感測站兩層：properties 早已逐欄烤好（見 useIotWraRiverLayer / …Structure 的
   //    buildFC），W2 前只缺本表一行。iotWraRiver 1,634 站與 riverLevel 831 站僅重疊

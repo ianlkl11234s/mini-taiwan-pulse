@@ -1779,6 +1779,7 @@ const THEME_CATALOG: ThemeDef[] = [
         layers: [
           fromManifest("sportsEvents"),
           fromManifest("sportsEventRoutes"),
+          fromManifest("publicGatherings"),
         ],
       },
     ],
@@ -2414,6 +2415,7 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("rainGauge"),
           fromManifest("riverLevel"),
           fromManifest("iotWraRiver"),
+          fromManifest("taoyuanWaterLevel"),
           fromManifest("taipeiSewer"),
           fromManifest("precipRaster"),
         ],

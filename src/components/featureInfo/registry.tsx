@@ -25,7 +25,7 @@ import {
   WaterFacilityPanel, WaterMonitorPanel, WaterDetentionBasinPanel, WaterDamPanel,
   RiverLevelPanel, GroundwaterPanel, FloodSensorPanel, RainGaugePanel, BridgeRainPanel,
   WaterReservoirPolyPanel, LakesPondsPanel, WaterFloodHazardPanel,
-  IotWraRiverPanel, IotWraStructurePanel,
+  IotWraRiverPanel, TaoyuanWaterPanel, IotWraStructurePanel,
   WaterBasinsPanel, WaterRiversPanel, WaterLeveesPanel, WaterCanalsPanel, StormDrainagePanel,
   WaterProtectionZonesPanel,
 } from "./waterPanels";
@@ -101,6 +101,7 @@ import {
 import { StreetTreesTaipeiDiffPanel, ProtectedTreesNationalPanel, RiversideTreesTaipeiPanel, ParksTaipeiPanel, StreetTrees3epochPanel, StreetTreesNationalPanel, TreePitsTaipeiPanel, BuildingsGbaPanel, UrbanFormGridPanel, UrbanZoningPanel, NonUrbanZoningPanel, PropertyValueAdminPanel, PropertyValueGridPanel } from "./urbanPanels";
 import { SportsVenuePanel } from "./sportsPanels";
 import { SportsEventRoutePanel, SportsEventVenuePanel } from "./sportsEventPanels";
+import { PublicGatheringPanel } from "./publicGatheringPanels";
 import {
   CulturalFacilitiesPanel, CulturalMuseumsPanel, ArtsEventsPanel, PerformingVenuesPanel,
   LibrarySeatsPanel,
@@ -329,6 +330,7 @@ export const PANEL_REGISTRY: Partial<Record<FeatureInfo["layerType"], FC<PanelPr
   waterProtectionZones: WaterProtectionZonesPanel,
   floodSensor: FloodSensorPanel,
   floodSensorIsochrone: FloodSensorPanel,
+  taoyuanWaterLevel: TaoyuanWaterPanel,
   taipeiSewer: TaipeiSewerPanel,
   taipeiEvacuate: TaipeiEvacuatePanel,
   taipeiPumb: TaipeiPumbPanel,
@@ -614,6 +616,7 @@ export const PANEL_REGISTRY: Partial<Record<FeatureInfo["layerType"], FC<PanelPr
   // 🏟️ 運動場館
   sportsVenue: SportsVenuePanel,
   sportsEventVenue: SportsEventVenuePanel,
+  publicGathering: PublicGatheringPanel,
   sportsEventRoute: SportsEventRoutePanel,
   // 🎭 文化
   culturalFacilities: CulturalFacilitiesPanel,
@@ -802,6 +805,7 @@ export const HEADER_LABELS = extensibleRecord("featureHeaderLabels", {
   waterProtectionZones: "自來水保護區與地下水管制",
   floodSensor: "都市淹水感測器",
   floodSensorIsochrone: "淹水 3 分步行圈",
+  taoyuanWaterLevel: "桃園市自建水位站",
   taipeiSewer: "北市雨水下水道水位",
   taipeiEvacuate: "北市疏散門",
   taipeiPumb: "北市抽水站",
@@ -884,6 +888,7 @@ export const HEADER_LABELS = extensibleRecord("featureHeaderLabels", {
   nonUrbanZoning: "非都市土地使用分區",
   sportsVenue: "運動場館",
   sportsEventVenue: "運動賽事場館",
+  publicGathering: "集會與活動",
   sportsEventRoute: "賽事路線",
   culturalFacilities: "文化設施",
   culturalMuseums: "地方文化館",

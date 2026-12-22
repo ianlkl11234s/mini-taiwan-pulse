@@ -196,6 +196,38 @@ describe("startTimelineSliceController", () => {
     expect(layers.get("test-circle")?.visibility).toBe("none");
   });
 
+  it("資料比底圖先到：圖層補建好後立刻畫上資料，不必等時間軸動", async () => {
+    vi.useFakeTimers();
+    try {
+      const { map, setDataCalls } = createMockMap();
+      let ready = false;
+      (map as unknown as { isStyleLoaded: () => boolean }).isStyleLoaded = () => ready;
+      const { config } = makeConfig();
+      const dispose = startTimelineSliceController(map, config, true, 1, 1, { timeStore: createMockTimeStore().store, keepLoading: vi.fn() });
+      await vi.advanceTimersByTimeAsync(500);
+      expect(setDataCalls).toHaveLength(0);
+      ready = true;
+      await vi.advanceTimersByTimeAsync(250);
+      expect(setDataCalls[setDataCalls.length - 1]).toMatchObject({ _marker: { data: ["2026-06-09"] } });
+      dispose();
+    } finally { vi.useRealTimers(); }
+  });
+
+  it("refreshMs：停在今天才定時重抓，看舊日期不重抓，關閉後停止", async () => {
+    vi.useFakeTimers({ now: Date.parse("2026-06-09T04:00:00Z") });
+    try {
+      for (const [day, expected] of [["2026-06-09", 3], ["2026-06-08", 1]] as const) {
+        const { config, loadCalls } = makeConfig({ refreshMs: 1000 });
+        const dispose = startTimelineSliceController(createMockMap().map, config, true, 1, 1, { timeStore: createMockTimeStore(day).store, keepLoading: vi.fn() });
+        await vi.advanceTimersByTimeAsync(2500);
+        expect(loadCalls).toHaveLength(expected);
+        dispose();
+        await vi.advanceTimersByTimeAsync(3000);
+        expect(loadCalls).toHaveLength(expected);
+      }
+    } finally { vi.useRealTimers(); }
+  });
+
   it("polls for style readiness before attaching", async () => {
     vi.useFakeTimers();
     try {

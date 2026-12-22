@@ -13,6 +13,7 @@ import { useRiverLevelLayer } from "../../hooks/useRiverLevelLayer";
 import { useMarineObservationLayers } from "../../hooks/useMarineObservationLayer";
 import { useGroundwaterWellsLayer } from "../../hooks/useGroundwaterWellsLayer";
 import { useGroundwaterLayer } from "../../hooks/useGroundwaterLayer";
+import { useTaoyuanWaterLayer } from "../../hooks/useTaoyuanWaterLayer";
 import { useIotWraRiverLayer } from "../../hooks/useIotWraRiverLayer";
 import { useIotWraStructureLayer } from "../../hooks/useIotWraStructureLayer";
 import { useTwMarineHeatLayer } from "../../hooks/useTwMarineHeatLayer";
@@ -219,6 +220,20 @@ export const IotWraRiverHost: LayerHostComponent = ({ deps }) => {
     p.iotWraRiverOpacity ?? 1,
     !!(p.iotWraRiverShowMeasured ?? 1),
     !!(p.iotWraRiverShowForecast ?? 1),
+  );
+  return null;
+};
+
+/** 桃園市自建水位站（timeline 驅動，顏色＝相對市府警戒值） */
+export const TaoyuanWaterHost: LayerHostComponent = ({ deps }) => {
+  bumpHostRender("useTaoyuanWaterLayer");
+  const p = useKeyOverlayParams("taoyuanWaterLevel");
+  useTaoyuanWaterLayer(
+    deps.mapRef,
+    deps.layerVisibility.taoyuanWaterLevel,
+    deps.isDarkTheme,
+    p.taoyuanWaterLevelScale ?? 1,
+    p.taoyuanWaterLevelOpacity ?? 0.9,
   );
   return null;
 };

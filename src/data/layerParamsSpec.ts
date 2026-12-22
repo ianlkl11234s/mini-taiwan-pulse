@@ -18,6 +18,7 @@ import { GIBS_NIGHT_LIGHTS_PRODUCTS } from "./gibsNightLightsTypes";
 import { OPERA_DIST_ANNUAL_DEFAULT_YEAR, OPERA_DIST_ANNUAL_YEARS, OPERA_DIST_EVENT_DEFAULT_YEAR, OPERA_DIST_EVENT_MIN_DURATION_DEFAULT, OPERA_DIST_EVENT_SEVERITIES, OPERA_DIST_EVENT_YEARS, OPERA_DIST_QUAKE_IMAGERY, OPERA_DIST_QUAKE_IMAGERY_DEFAULT } from "./operaDistTypes";
 import { LIVE_INCIDENT_WINDOWS } from "./liveIncidentsTypes";
 import { SPORTS_EVENT_CATEGORIES, SPORTS_EVENT_COLOR_MODES, SPORTS_EVENT_MONTHS, SPORTS_EVENT_PERIODS, SPORTS_EVENT_STATUSES } from "./sportsEventTypes";
+import { GATHERING_CATEGORIES, GATHERING_PERIODS, GATHERING_PERIOD_DEFAULT } from "./publicGatheringTypes";
 import { TW_CRW_BAA_LEVELS, TW_CRW_DHW_CLASSES, TW_CRW_VIEWS, TW_MARINE_HEAT_MONTHS, TW_MARINE_HEAT_PRODUCTS, TW_MHW_LEVELS, type TwMarineHeatLayerKey } from "./twMarineHeatTypes";
 import { JP_TRAFFIC_ACCIDENT_SEVERITY_OPTIONS, JP_TRAFFIC_ACCIDENT_TOTAL, JP_TRAFFIC_ACCIDENT_TYPE_OPTIONS } from "./jpTrafficAccidentsTypes";
 import type { BusGroup, LayerVisibility } from "../types";
@@ -2624,6 +2625,10 @@ const STATIC_LAYER_PARAMS_SPEC = {
     { kind: "slider", name: "stormDrainageMinScale", labelPrefix: "大小", digits: 1, default: 1.0, min: 0.5, max: 3, step: 0.1 },
     opacitySlider("stormDrainageOpacity", 0.9),
   ],
+  taoyuanWaterLevel: [
+    { kind: "slider", name: "taoyuanWaterLevelScale", labelPrefix: "大小", digits: 2, default: 1.0, min: 0.5, max: 3, step: 0.1 },
+    opacitySlider("taoyuanWaterLevelOpacity", 0.9),
+  ],
   taipeiSewer: [
     { kind: "slider", name: "taipeiSewerScale", labelPrefix: "大小", digits: 2, default: 1.0, min: 0.5, max: 3, step: 0.1 },
     opacitySlider("taipeiSewerOpacity", 0.85),
@@ -3859,6 +3864,20 @@ const STATIC_LAYER_PARAMS_SPEC = {
   sportsEventRoutes: [
     opacitySlider("sportsEventRoutesOpacity", 0.85),
     { kind: "slider", name: "sportsEventRoutesWidth", labelPrefix: "線寬", digits: 1, default: 1, min: 0.5, max: 3, step: 0.1 },
+  ],
+  // 集會與活動：篩選都在 hook 消化（逐地點重算場數）；類別 bitmask 順序＝data/publicGatheringTypes.ts
+  publicGatherings: [
+    {
+      kind: "multiSelect", name: "publicGatheringsCategory", label: "類別", default: MULTI_SELECT_ALL, category: "data",
+      options: GATHERING_CATEGORIES.map((c) => ({ label: c.value, value: c.value })), out: "publicGatheringsCategoryMask",
+    },
+    {
+      kind: "select", name: "publicGatheringsPeriod", label: "期間", default: GATHERING_PERIOD_DEFAULT, category: "data",
+      options: GATHERING_PERIODS.map((o) => ({ label: o.label, value: o.value })), out: null,
+    },
+    { kind: "toggle", name: "publicGatheringsTrafficOnly", label: "只看可能影響交通", default: false, category: "data", out: "publicGatheringsTrafficOnly" },
+    opacitySlider("publicGatheringsOpacity", 0.9),
+    scaleSlider("publicGatheringsScale", 1),
   ],
   parksTaipei: [
     {
