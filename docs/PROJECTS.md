@@ -1,7 +1,7 @@
 # 專案追蹤總表
 
 > **現況入口（單一入口）**：開場用 `npm run resume -- <ID 或主題>` 定位，需要細節再查 BACKLOG 對應主題群。一列一專案，只放指標，不重抄細節。
-> 最後盤點：2026-12-22 全面盤點，兩週計畫見「現在最該注意」。前次：2026-12-20 v2.70.0 發版（#1598）。更早的紀錄在 [archive](archive/2026-12-22/projects-closed.md)。
+> 最後盤點：2026-12-22 全面盤點，收尾計畫見「現在最該注意」。前次：2026-12-20 v2.70.0 發版（#1598）。更早的紀錄在 [archive](archive/2026-12-22/projects-closed.md)。
 > 自動檢查：`npm run check:entry-docs`（規則與標記寫法見 [memory README](../.claude/memory/README.md)「入口文件自動檢查」）；期限過了要寫〔結果 YYYY-MM-DD：…〕或刪列（過期只警告、不讓 CI 紅；開場 hook 會提醒）。
 
 與其他文件的分工（mini-taiwan-pulse 是整個 Pulse 生態系的總 PM）：
@@ -17,35 +17,26 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 
 ## 現在最該注意
 
-### 兩週計畫（2026-12-22～2027-01-03）
+### 收尾計畫（2026-12-22 站主拍板，依序執行、不排日期）
 
-盤點結論：過去一週合併約 240 個 PR、發版 9 次、圖層 2,661→3,363。東西多半已上線，缺的是收尾：錯誤修正沒合、畫面沒驗、AI 查不到新資料。所以這兩週只收尾，不開新題。細節在各 ID 的 BACKLOG 列。
-
-**本週（12-22～12-27）：止血與驗收**
+盤點結論：過去一週合併約 240 個 PR、發版 9 次、圖層 2,661→3,363。東西多半已上線，缺的是收尾：錯誤修正沒合、畫面沒驗、AI 查不到新資料。所以先收尾，不開新題。
 
 | # | 做什麼 | 做完的樣子 | BACKLOG |
 |---|---|---|---|
-| 1 | 把只在本機的 AI 工具修改存成分支 | MCP 與 gateway 的修改都有遠端分支，可重建 | WIP-SAVE-1 |
-| 2 | 合併網站錯誤修正（12 支） | 每支 CI 綠並合進 develop | PR-SWEEP-1 |
-| 3 | 合併並部署收集器修正（6 支）與急診趨勢的鎖修正 | 部署後隔天巡檢不再列同一問題 | PR-SWEEP-1、SBE-5 |
-| 4 | 重跑 12-21 失敗的自動更新，並加上重試 | 手動一輪有結果清單；斷網時會重試並通知 | AUTOUPD-1 |
-| 5 | 補完過期的主機驗證 | 期限表沒有過期未寫結果的列 | TWL-25、COL-PWR-ARCH-1、PH-2、COL-PWR-WRA-1 |
-| 6 | Monitor 新分區上線前驗收 | Safari、鍵盤、讀屏、登入後撤權都有紀錄 | MON-QA、MON-FEEDS |
-| 7 | 正式站目視第一批 | 近兩週新功能逐項有截圖與結論 | VIS-PACK-1 |
+| 1 | 備份只在本機的 AI 修改 | MCP #145、gis-platform #297 草稿 PR 已開；其餘本機分支也有遠端 | WIP-SAVE-1 |
+| 2 | 合併網站錯誤修正 12 支，加上 #1607（供水公告照顯示並標日期） | CI 綠並合進 develop | PR-SWEEP-1 |
+| 3 | 接上 Monitor 三個來源（停水、河川警戒、桃機異動） | 正式版讀得到，斷線與空值分開 | MON-FEEDS |
+| 4 | LASS 下架，評估改接民生公共物聯網 | 地圖不再出現 9-01 的舊讀值 | COL-MICRO-1 |
+| 5 | 開站下載量超過基準 10% 就讓 CI 紅燈 | 用故意變胖的版本驗過會擋 | PERF-GATE-1 |
+| 6 | 自動更新加重試與通知，重跑一輪 | 有結果清單，斷網會重試並通知 | AUTOUPD-1 |
+| 7 | 收集器修正合併；部署與 migration 另外徵得同意 | 部署後隔天巡檢不再列同一問題 | PR-SWEEP-1、SBE-5 |
+| 8 | 重組分析倉庫，切正式前先給站主看結果 | AI 查得到科技執法、學校、東南亞五國與各國補洞 | WH-NEXT、WH-S2-DEV |
+| 9 | Monitor 驗收與正式站目視第一批 | 逐項有截圖與結論 | MON-QA、VIS-PACK-1 |
+| 10 | 以上修正與 Monitor 新分區同一版發布 | 正式站版號更新，修正項複驗 | REL-NEXT |
+| 11 | 用沒看過的口語題考 AI | 兩種工具各自答題並核對 | AI-1220、COUNTRY-MCP-1 |
+| 12 | 清理：已合併的 worktree 進垃圾桶、BACKLOG 已關閉段搬封存 | 逐一重驗後才搬；主 checkout 不動 | — |
 
-**下週（12-28～1-3）：上線與接上 AI**
-
-| # | 做什麼 | 做完的樣子 | BACKLOG |
-|---|---|---|---|
-| 1 | 發一版：修正＋Monitor 新分區 | 正式站版號更新，修正項在正式站複驗 | REL-NEXT |
-| 2 | 重組分析倉庫 | AI 查得到科技執法、學校、東南亞五國與各國補洞的資料 | WH-NEXT、WH-S2-DEV |
-| 3 | 用沒看過的口語題考 AI | 兩種工具各自答題並核對；錯題分類登記 | AI-1220、COUNTRY-MCP-1 |
-| 4 | Monitor 回放資料對齊 | 索引和按日查詢的差異可解釋，回看不混入後來的修訂 | MON-HISTORY |
-| 5 | 鄉鎮檔案收尾 | 折行與英日文畫面驗過；房價筆數問題有結論 | TERR-11、TERR-14 |
-
-⚠️ Monitor 新分區（#1604）已在 develop，所以下一次發版一定會一起帶上去。要先發修正、不帶 Monitor，只能走 hotfix。
-
-**這兩週不做**：新國家、新圖層批次、國道五號 3D（FWY-7）、多人 MCP（AI-1220-MCP）、Slack 助理（AI-1220-SL）、Monitor 其他分區擴充（MON-WATER、MON-EVENT、MON-BASE、MON-DAILY、MON-COVERAGE、MON-MODES）。
+**這輪不做**：新國家、新圖層批次、國道五號 3D（FWY-7）、多人 MCP（AI-1220-MCP）、Slack 助理（AI-1220-SL）、Monitor 其他分區擴充（MON-HISTORY、MON-WATER、MON-EVENT、MON-BASE、MON-DAILY、MON-COVERAGE、MON-MODES）。
 
 **之後可以走的方向**（還沒排）：把 Monitor 的每日觀察接上 AI，讓使用者從一則警報直接追問附近影響；把「圖層上線」的定義改成「AI 也查得到」，避免再累積落差。
 
@@ -68,7 +59,7 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 | 下次發版前（日期未定） | 地球總覽補實測四項（開海流點台灣、地震＋風場點地震點、私人畫面與 AI 移鏡頭時不出現、真機開風場點國碼標籤）；mini #1341 已合 develop | 主 agent／站主 | GLOBE-1 |
 | 2026-11-30（原 11-23，本機保留 7 天，首次歸檔要等到 11-30） | HiCloud VM `/opt/tw-live-snapshots` 03:27 首次歸檔：`/var/log/tw-live-snapshots/archive.log` 有成功、S3 有 `cdc_dengue_cluster/archives/`、`motcmpb_nav_notices/archives/`；之後把 pulse-data 三個 B8 登記的 S3 欄位由 unverified 改 exists 〔2026-11-23：03:27 cron 有跑，但本機保留 7 天，兩個目錄只有 11-22、23 → 「無到期日期」，S3 尚無歸檔；第一個歸檔預計 11-30 03:27（11-22 的資料）。日報 cdc_dengue_cluster「從未歸檔」為誤報，等 gis-data-collectors #225 合併〕 〔2026-11-24 補：#225 已合併並部署 pulse-host `c85c788`，日報側不再報從未歸檔〕 〔結果 2026-12-16：已達成。HiCloud VM `/var/log/tw-live-snapshots/archive.log` 從 11-29 03:27 起每日都有「上傳 → cdc_dengue_cluster/archives/、motcmpb_nav_notices/archives/」成功（最新 12-15 上傳 12-08 檔），`pulse-secret-run s3-list` 查得 S3 `cdc_dengue_cluster/archives/` 17 檔、`motcmpb_nav_notices/archives/` 16 檔、`cwa_marine_alerts/archives/` 23 檔（最新 12-14）。未做：pulse-data 三個 B8 登記（`dengue_cluster_daily`、`motcmpb_nav_notices`、`cwa_tide_swell_alerts`）的 S3 欄位在 origin/main 仍是 `exists: unverified`，要另開 pulse-data PR 改 exists＋confirmed_on〕 | Claude | TWL-18 |
 | 2026-12-05 | 道路挖掘施工高雄來源複查：12-03 22:53～12-04 03:53 連續 4 次抓到 0 筆（判可疑沿用），07:53 恢復時 27 → 3 筆、關閉 24 筆。看 VM `/var/log/road-excavation/collect.log` 的 `khh: rows=` 是否穩定、對照高雄來源原檔筆數，判斷是來源真的只剩 3 件還是來源缺資料（後者要改可疑判斷門檻）。〔12-04 驗收結果：一天 47 輪、fail 5 輪（高雄 4、新北非 CSV 1，皆自動恢復）、rss 最高 69 MB、MemAvailable 最低 178 MB（未低於 150）、全量輪 elapsed 約 100 秒（超 60 秒目標、低於 180 警戒）；RPC 冷快取 530–640 ms 不合格 → mig 586 輕量模式（點 308 ms、畫面 bbox 約 100 ms，站主選暫不再瘦身）；vmstat 監測已關（--no-monitor）；gp #285、collectors #260、analytics #522、pulse-data #185、mini #1381 已合；cross_layer_map 已 enabled、S3 lifecycle archive-deep-270d:road_excavation 已加（備份 collectors #265）〕 〔結果 2026-12-16：結論偏向「來源缺資料」，收集器的可疑判斷門檻要改，已記 TWL-19。VM `/var/log/road-excavation/collect.log` 12-03～12-15 每天高雄 `khh: rows=` 白天約 20～86 筆（例 12-14 13:53 78、12-15 09:53 62、15:53 52），夜間與週日掉到 0～4（12-07 00:23／06:23 為 0、12-13 18:53～12-14 07:53 為 0），規律重複；12-15～12-16 各輪 ok=全部、fail=0，rss 約 60～65 MB、全量輪約 66～119 秒。12-16 01:05 直接 GET 高雄 openapi（`openapi.kcg.gov.tw/Api/Service/Get/d636aa85-…`）回 200、`data` 為 0 筆，確認夜間來源本身清空。問題在收集器：可疑門檻只擋「剛好 0 筆」，12-15 22:23 來源回 1 筆就通過，一次把 52 件關閉（`gone: 52, closed: 52`），隔天 09:53 再全部當新案寫入（`new: 62`），等於每天高雄案件整批關閉再重開、開工時間變成早上。來源日內為什麼清空未查〕 | Claude | TWL-19 |
-| 2026-12-30（第 5 週；原 12-23，12-22 已查第 4 週） | LASS 微型感測是否恢復（COL-MICRO-1）：pulse-host log 的 air_quality_microsensors 是否仍印「上游凍結」；`get_micro_sensor_sources()` 的 lass_airbox 最新時間是否前進；順便試民生公共物聯網 colife STA 是否不再回 500。恢復 → 把停更提示自動消失這件事在正式站確認；仍停 → 再排一週，連續 4 週沒恢復就問站主是否下架 LASS 來源 〔2026-12-09：仍停。pulse-host log 仍印「上游凍結：最新觀測 2026-09-01，已 2363 小時沒前進」；lass_airbox 最新時間與 colife STA 兩項沒查。日報已改列「已知、不用處理」（data-collectors #270，cross_layer_map `known_issue`）。第 2 週〕 〔2026-12-16：仍停（直接證據）。pulse-host 未連上，沒讀 log。(a) LASS 公開檔 `https://pm25.lass-net.org/data/last-all-airbox.json` 12-16 抓取：462 筆、`version` 2026-09-01T16:11:03Z、最新一筆 2026-09-01T16:08:24Z，上游仍凍結；(b) 唯讀正式庫（`cloud_agent_ro`，`BEGIN READ ONLY`）`live.micro_sensor_readings_20261215` 分割只有 `taichung`（119,826 筆、最新 12-15 16:54Z），沒有 LASS 來源；`get_micro_sensor_sources()` 該角色無執行權限，沒呼叫；(c) 民生公共物聯網 `sta.colife.org.tw/STA_AirQuality_v2/v1.0/Things` 仍回 HTTP 500。系統巡檢 12-15 報告 raw 仍有 `collectors:always_zero:air_quality_microsensors`「連續 3 天每輪都跑、0 筆新資料」，COL-MICRO-1 in_progress、上游停在 09-01 的說法 12-10～12-15 都沒變。第 3 週；連續 4 週沒恢復（12-30）就問站主是否下架 LASS 來源〕 〔2026-12-22：LASS 仍停（462 筆，最新 2026-09-01T16:08:24Z），第 4 週；民生公共物聯網 STA 已恢復 HTTP 200，最新觀測 2026-12-22 09:00，可評估改接它。是否下架 LASS 列入站主待決〕 | Claude | BACKLOG COL-MICRO-1 |
+| 2026-12-30（第 5 週；原 12-23，12-22 已查第 4 週） | LASS 微型感測是否恢復（COL-MICRO-1）：pulse-host log 的 air_quality_microsensors 是否仍印「上游凍結」；`get_micro_sensor_sources()` 的 lass_airbox 最新時間是否前進；順便試民生公共物聯網 colife STA 是否不再回 500。恢復 → 把停更提示自動消失這件事在正式站確認；仍停 → 再排一週，連續 4 週沒恢復就問站主是否下架 LASS 來源 〔2026-12-09：仍停。pulse-host log 仍印「上游凍結：最新觀測 2026-09-01，已 2363 小時沒前進」；lass_airbox 最新時間與 colife STA 兩項沒查。日報已改列「已知、不用處理」（data-collectors #270，cross_layer_map `known_issue`）。第 2 週〕 〔2026-12-16：仍停（直接證據）。pulse-host 未連上，沒讀 log。(a) LASS 公開檔 `https://pm25.lass-net.org/data/last-all-airbox.json` 12-16 抓取：462 筆、`version` 2026-09-01T16:11:03Z、最新一筆 2026-09-01T16:08:24Z，上游仍凍結；(b) 唯讀正式庫（`cloud_agent_ro`，`BEGIN READ ONLY`）`live.micro_sensor_readings_20261215` 分割只有 `taichung`（119,826 筆、最新 12-15 16:54Z），沒有 LASS 來源；`get_micro_sensor_sources()` 該角色無執行權限，沒呼叫；(c) 民生公共物聯網 `sta.colife.org.tw/STA_AirQuality_v2/v1.0/Things` 仍回 HTTP 500。系統巡檢 12-15 報告 raw 仍有 `collectors:always_zero:air_quality_microsensors`「連續 3 天每輪都跑、0 筆新資料」，COL-MICRO-1 in_progress、上游停在 09-01 的說法 12-10～12-15 都沒變。第 3 週；連續 4 週沒恢復（12-30）就問站主是否下架 LASS 來源〕 〔2026-12-22：LASS 仍停（462 筆，最新 2026-09-01T16:08:24Z），第 4 週；民生公共物聯網 STA 已恢復 HTTP 200，最新觀測 2026-12-22 09:00，可評估改接它。站主 12-22 決定下架 LASS〕 | Claude | BACKLOG COL-MICRO-1 |
 | 2026-12-24（原 2026-12-18，等 VM 查詢結果） | cdc 週報 VM 版（/opt/cdc-public-health）12-16 換新檔後第一次跑（週四 11:00）：成功收尾、沒有 traceback；若站主已跑 `cdc-disable-dengue.sh` 加 `CDC_PUBLIC_HEALTH_WEEKLY_DISABLED=dengue`，log 不再抓登革熱 〔進度 2026-12-22：未查。VM 端要站主跑 `GIS/_handoff/check-vm-overdue-20261222.sh`（唯讀），跑完再關〕 | Claude | PH-2 |
 | 2026-12-24（原 2026-12-21，第二輪失敗要重跑） | 每週資料自動更新第二輪（配方從 3 份增到 28 份，每輪最多 10 份、只發 dev）：照 `data-update-release` skill 看通知，逐份列差異給站主放行。要注意：(1) 23 份現行檔 12-14 已存成第 1 版，可退版；(2) 水保特定區（兩個成品檔，`import` 一次只收一個）與日本世界遺產（網站沒有載入日本的索引分片 `loadLayerAssetShard`）**先不要上正式**；(3) 海灘水質要等 mini #1480 發到 master，之前會列重建失敗；(4) `src/research/`、`src/chat/tools/datasets.ts` 有幾份直接讀舊檔（觀光活動、文化設施、郵局、i 郵箱），地圖換新版後站內 AI 查詢仍是舊快照，放行時要告訴站主。試跑結果正本：pulse-data `docs/release-line/RECIPES-20261214.md`（ADR-0029）。(5) 回報時順便請站主決定擴大節奏（AUTOUPD-1：先等再擴，或同時試下一批 50 份） 〔進度 2026-12-22：第二輪沒跑成。12-21 10:03 啟動後 `git fetch` 連不上 GitHub，只試一次就結束，沒有產出任何更新。處理：fetch 加重試、失敗改發 Slack，再手動重跑〕 | Claude＋站主 | AUTOUPD-1 |
 | 2026-12-28（原 2026-12-21，併入第二週計畫） | 五國新表（馬爾他、挪威、芬蘭、瑞士、日本含巴士路線）與第二輪十國補洞 76 層（英韓荷愛、愛沙尼亞、加泰美越、印尼；12-15 發包，pulse-data #219～#229；加拿大機場與港口首次入倉），以及第三輪四國補洞（盧森堡 25、丹麥 8、法國 11、奧地利 5；12-16 發包，pulse-data #230～#233）、東南亞五國（12-18 發包，含 pulse-data #242、#247；v2.68.0 上線）、台灣交通執法／學校與終身學習／其他能源三批（12-19 發包，pulse-data #249：7 個點位與格網表＋統計包 4,674,029 列；站主 12-19 決定先不組裝）何時重組進分析倉庫：表已發布到 pulse-data，站主 12-14 決定 v2.62.0 先不重組，AI 還查不到；下次有人重組時順帶納入，或問站主要不要單獨跑 〔進度 2026-12-22：實測 AI 仍讀 12-06 版倉庫：問「科技執法設備」只有新北 25 條舊路段，問「新加坡捷運站」回台灣車站。併入 WH-NEXT〕 | Claude＋站主 | REL-NEXT |
@@ -118,7 +109,7 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 | 專案 | 狀態 | Tier | 做到哪 | 下一步 | 正本 | 最後進展 |
 |---|---|---|---|---|---|---|
 | Agent 分析能力（ADR-0022 A→B→C） | 🟡 | 北極星:AI | **2026-12-22**：研究結果比較與排行定位已隨 v2.70.0 上線；倉庫仍是 `20261206T123030Z`，近兩週新圖層都查不到；12-20 的 MCP 與 gateway 修改只在站主電腦（WIP-SAVE-1）。 12-20 主地圖加入研究紀錄、圖表定位與事故比較。本機 Codex 工具上圖與撤權通過，Claude Code 驗至連線，未部署。 A（空間統計）10-21、B 10-23 上線；多國議題 2 P0–P5 10-29 上線；framingCheck（#881）隨 v2.27.0 上線；11-10：MCP #107 部署、發版關卡（#108～#111）、入倉守門接 CI（#999）、DuckDB 1.5.3 重發（pulse-data #104）；**12-01 AI 跨夜**：新核心工具讀即時資料（`pulse_live_read`）、比較操作（`pulse_set_compare`）、最佳設點與設施停擺（`pulse_location_allocation`，ADR-0022 C 第一期），取景預設 auto、畫不出時回報原因、指定分頁不改接；核心 27 支；正式 MCP 已更新到 2826be0；站主限定 119／警廣經站主分頁代取（ADR-0028，gateway 已部署） | WIP-SAVE-1 備份 → WH-NEXT 重組倉庫 → AI-1220 兩端口語新題驗收。 下一步先做兩端口語新題驗收。另追蹤視覺化、客戶隔離與 Slack 測試。 倉庫重組已完成：倉庫 `20261117T052230Z`（11-17） 上線（新增菲 55／越 43／韓 10／英 5 表、個資表重發、南韓與愛爾蘭口徑已生效；殘留題站主 11-30 決定維持（已關閉））；MCPD-2 wh-N 重連後覆寫（analysis-prod 已於 12-01 更新到含 #118 的 main，待正式分頁實測，見 AI-1201）；AG-15 外國入倉基礎（英國已完成，剩英國第 1 層與加拿大）；南韓、愛爾蘭排名人均 12-01 實跑通過； 口徑兩批（pulse-data #106、#112；KR 20／52、IE 24／70）已合，已隨倉庫 `20261117T052230Z` 生效（11-17）；FR-WH ANFR 表國別；OWNV-1 開放他人使用前的條件；Agent 截圖自檢排 gateway 部署（已移候選池）；C（p-median）未動工。（倉庫 20261110T084641Z 已含愛爾蘭 70、南韓 52、英國 1 張表與四國統計；圖層總表涵蓋全部國家已隨 v2.35.0 上線（#976）；搜尋排序 key 11-10 換新已恢復）；AI 跨夜後續見 BACKLOG AI-1201、WH-NEXT | BACKLOG AI-1220、AI-1220-VIZ、AI-1220-MCP、AI-1220-SL； ADR-0022；`../.gis-agent-system/roadmap/status/agent-analysis-runbook.md`；BACKLOG I 群；`../.gis-agent-system` 分支 journal/ai-overnight-20261201 `projects/2026-12-01-ai-overnight/PLAN.md` | 2026-12-22 |
-| Monitor 分區觀察 | 🟡 | 北極星:好用 | 正式站是舊版（新聞流與卡片）。民生、交通、水情、災防、威脅、社會分區與歷史回放（#1604）只在 develop，只有繁中分割模式；台水停水、河川警戒、桃機異動三源只有開發版能讀，正式版會整塊隱藏 | MON-QA 實機與登入驗收 → 站主決定三源要不要先隱藏上線（MON-FEEDS）→ 發版；水情修正 #1607 待站主決定；之後 MON-HISTORY | BACKLOG K 群 MON-*；[`features/monitor-split/README.md`](./features/monitor-split/README.md) | 2026-12-22 |
+| Monitor 分區觀察 | 🟡 | 北極星:好用 | 正式站是舊版（新聞流與卡片）。民生、交通、水情、災防、威脅、社會分區與歷史回放（#1604）只在 develop，只有繁中分割模式；台水停水、河川警戒、桃機異動三源只有開發版能讀，正式版會整塊隱藏 | MON-QA 實機與登入驗收 → 接上三個來源（MON-FEEDS，站主 12-22 決定和修正一起做完同版發）→ 發版；水情修正 #1607 站主同意合；之後 MON-HISTORY | BACKLOG K 群 MON-*；[`features/monitor-split/README.md`](./features/monitor-split/README.md) | 2026-12-22 |
 | 12 月新圖層收尾（18 國補洞、馬爾他、東南亞五國、台灣交通執法／學校／能源） | 🟡 | 底線:資料正確 | v2.62.0～v2.69.0 全部已上線（圖層 2,661→3,363）；沒有逐層看過畫面、還沒進分析倉庫 | PR-SWEEP-1 合併錯誤修正 → VIS-PACK-1 目視 → WH-NEXT 入倉 | BACKLOG PR-SWEEP-1、VIS-PACK-1、WH-NEXT | 2026-12-22 |
 | 站上 AI 接分析倉庫 | 🟡 | 北極星:AI | 設計文件 mini #1136；站主 2026-11-23 決定最低限度（3–4 個參數化工具、訪客自備金鑰、先只開站主、不開自由 SQL） | 實作未開始；先等 D1 技術路線決定（見「站主待決」），再依 DESIGN.md 開第一個工具 | BACKLOG SAI-1；[`features/site-ai-warehouse/DESIGN.md`](./features/site-ai-warehouse/DESIGN.md) | 2026-11-23 |
 | BYOK 對話預設模型 | 🔵 | 北極星:AI | — | 決定預設是否改中階檔（原 BC-3） | BACKLOG SAI-1；[`features/byok-chat/`](./features/byok-chat/) | 2026-10-16 |
@@ -279,7 +270,7 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 
 - 專案完成或狀態改變時，改該列的狀態與「最後進展」；新專案加一列，並填 Tier。
 - 🟡／🔵 放上半部「進行中與待拍板」；🟢／⏸️／⚪ 放下方摺疊區。狀態改變就搬區。
-- 「現在最該注意」只放短期計畫（最多兩週，過期就換掉）與有期限的事（日期排序）；過期或完成就刪。
+- 「現在最該注意」只放短期計畫（做完就換掉）與有期限的事（日期排序）；過期或完成就刪。
 - 收尾（wrap-up）與發版後順手更新本檔與「最後盤點」日期（`docsFreshness` 測試會檢查）。
 - 改完跑 `npm run check:entry-docs`：下一步／正本／BACKLOG 欄不可引用已關閉或不存在的 ID、「正本」不可指向 `docs/archive/`（CI 也會跑，違規會紅）；期限過了要寫〔結果 YYYY-MM-DD：…〕或刪列（只警告）。
 - 結案的列從表中移到檔尾「已結案」，一行帶過。
