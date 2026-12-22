@@ -3879,6 +3879,13 @@
    "s3_key": "deploy-assets/geo/freeway_traffic_signs_v2.pmtiles"
   },
   {
+   "path": "public/geo/gsmma_landslide_sensitive_zones_20221226.pmtiles",
+   "bytes": 23967266,
+   "sha256": "f061b5fbd2df6e4bdad02dd56d82c84ff9d0e79e62f124b0889e0073ba11c5a0",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/gsmma_landslide_sensitive_zones_20221226.pmtiles"
+  },
+  {
    "path": "public/geo/h3_territory/attributes_20261127.json",
    "bytes": 58218,
    "sha256": "d4baef03a19d11be6712f657e1b58dd22b3e0ab60cbaf1a125f3dfc1bb94d755",

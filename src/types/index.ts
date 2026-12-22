@@ -205,6 +205,7 @@ export type ExpandableLayerKey =
   | "landUseChangeMonitoring" // G53 批 1（2026-11-09）
   | "debrisFlowPotential" // G53 批 1（2026-11-09）
   | "slopelandSwcAct" // G53 批 1（2026-11-09）
+  | "landslideSensitiveZones" // 地調所山崩與地滑地質敏感區（2026-12-22）
   | "swcSpecialZones" // G53 批 1（2026-11-09）
   | "freewayHundredMeterStakes" // G53 批 1（2026-11-09）
   | "antivenomHospitals" // G53 批 1（2026-11-09）
@@ -980,6 +981,7 @@ export interface FeatureInfo {
     | "landUseChangeMonitoring"
     | "debrisFlowPotential"
     | "slopelandSwcAct"
+    | "landslideSensitiveZones"
     | "swcSpecialZones"
     | "freewayHundredMeterStakes"
     | "antivenomHospitals"
@@ -1682,6 +1684,7 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   debrisFlowPotential: boolean;
   /** G53 批 1（2026-11-09）山坡地範圍（水保法）：水保署 178645，15 縣市 */
   slopelandSwcAct: boolean;
+  landslideSensitiveZones: boolean;
   /** G53 批 1（2026-11-09）特定水土保持區：水保署 176847，66 區 */
   swcSpecialZones: boolean;
   /** G53 批 1（2026-11-09）國道百公尺樁：高公局 95016，10,082 支 */

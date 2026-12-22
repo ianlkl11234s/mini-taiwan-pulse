@@ -1114,9 +1114,6 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("urbanZoningNewTaipei"),
           // 與上面兩層互補：那兩層是「都市計畫區內」，本層是「非都市土地」，合起來是全國拼圖
           fromManifest("nonUrbanZoning"),
-          // G53 批 1（2026-11-09）：水保法管制範圍（使用者決定放土地使用分區）
-          fromManifest("swcSpecialZones"),
-          fromManifest("slopelandSwcAct"),
           fromManifest("landUseChangeMonitoring"),
         ],
       },
@@ -1449,6 +1446,7 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("manufacturingCompanyDensityGrid"),
           fromManifest("regulatedFacilities"),
           fromManifest("regulatedFacilityDensityGrid"),
+          fromManifest("sandGravelPlants"), // 台灣圖層延伸 B7（2026-11-21）：河川旁砂石場，疊河川對照
         ],
       },
       {
@@ -1573,6 +1571,11 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("geothermalWells"),
           fromManifest("renewablePermitsTaipei"),
           fromManifest("renewablePermitsNational"),
+        ],
+      },
+      {
+        title: "充電與換電站 EV Charging & Battery Swap",
+        layers: [
           fromManifest("evChargingStations"),
           fromManifest("batterySwapStations"),
           fromManifest("evMotorcycleCharging"), // 台灣圖層延伸 B7（2026-11-21）：縣市環保局機車充換電名冊
@@ -1711,6 +1714,7 @@ const THEME_CATALOG: ThemeDef[] = [
       {
         title: "長照與托育",
         layers: [
+          fromManifest("medLTC"),
           fromManifest("welfareLtcInstitutions"),
           fromManifest("culturalHealthStations"),
           fromManifest("welfareChildcare"),
@@ -1819,7 +1823,7 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       {
-        title: "點位",
+        title: "宗教場所 Places of Worship",
         layers: [
           fromManifest("religionTemples"),
           fromManifest("religionChurches"),
@@ -1850,7 +1854,7 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       {
-        title: "點位",
+        title: "殯葬設施與業者 Funeral Facilities & Operators",
         layers: [
           fromManifest("funeralFacilities"),
           fromManifest("funeralOperators"),
@@ -1971,7 +1975,7 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       {
-        title: "點位",
+        title: "醫療院所與急救 Hospitals, Clinics & First Aid",
         layers: [
           fromManifest("medHospital"),
           fromManifest("emergencyHospitals"),
@@ -1979,7 +1983,6 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("medClinic"),
           fromManifest("medPharmacy"),
           fromManifest("medAED"),
-          fromManifest("medLTC"),
         ],
       },
       {
@@ -2029,7 +2032,7 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       {
-        title: "點位",
+        title: "消防據點與設備 Fire Stations & Equipment",
         layers: [
           fromManifest("fireStations"),
           fromManifest("fireHydrants"),
@@ -2099,7 +2102,7 @@ const THEME_CATALOG: ThemeDef[] = [
       },
       {
         // 崩塌：大規模崩塌潛勢區＋影響範圍（同一年度版本選單）、省道歷史災情、年度全島崩塌地
-        title: "崩塌 Landslide",
+        title: "崩塌與山坡地 Landslide & Slopeland",
         layers: [
           fromManifest("landslideDodAreas"),
           fromManifest("landslideDodImpact"),
@@ -2108,12 +2111,20 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("landslideAnnual"),
           fromManifest("landslideEventCatalog"),
           fromManifest("largeLandslideSites"),
+          fromManifest("landslideSensitiveZones"),
           fromManifest("swcbDisasterPhotoPoints"),
+          fromManifest("forestDamLakes"),
+          fromManifest("slopelandSwcAct"),
+          // G53 批 1（2026-11-09）：水保法管制範圍；2026-12-22 使用者同意從土地使用分區改放這裡
+          fromManifest("swcSpecialZones"),
         ],
       },
       {
         title: "淹水 Flooding",
         layers: [
+          fromManifest("floodSensor"),
+          fromManifest("waterFloodExtreme"),
+          fromManifest("floodSensorIsochrone"),
           fromManifest("floodDisasterPointsNcdr"),
           fromManifest("taipeiWaterloggingHistory"),
         ],
@@ -2389,21 +2400,14 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       {
-        title: "點位",
+        title: "水位與雨量 Water Level & Rainfall",
         layers: [
           fromManifest("waterMonitorStations"),
-          fromManifest("waterReservoirs"),
-          fromManifest("groundwaterWells"),
-          fromManifest("groundwater"),
           fromManifest("rainGauge"),
           fromManifest("riverLevel"),
-          fromManifest("floodSensor"),
           fromManifest("iotWraRiver"),
-          fromManifest("iotWraStructure"),
           fromManifest("taipeiSewer"),
-          fromManifest("stormDrainage"), // G29 方向 C／TWL-5（2026-12-02）：雨水下水道管網，管寬依真實管徑（Day 14 1:1 地圖）
-          fromManifest("taipeiEvacuate"),
-          fromManifest("taipeiPumb"),
+          fromManifest("precipRaster"),
         ],
       },
       {
@@ -2415,20 +2419,24 @@ const THEME_CATALOG: ThemeDef[] = [
         ],
       },
       {
-        title: "面 / 線",
+        title: "河川與湖泊 Rivers & Lakes",
         layers: [
           fromManifest("waterBasins"),
           fromManifest("waterRivers"),
-          fromManifest("sandGravelPlants"), // 台灣圖層延伸 B7（2026-11-21）：河川旁砂石場，疊河川對照
-          fromManifest("waterLevees"),
-          fromManifest("waterCanals"),
-          fromManifest("waterProtectionZones"),
-          fromManifest("waterDetentionBasins"),
           fromManifest("lakesPondsOsm"),
         ],
       },
       {
-        // G16（2026-10-24）：台水官方名冊；「點位」的「水利設施」是 OSM，可能畫到同一座淨水場
+        title: "水庫與地下水 Reservoirs & Groundwater",
+        layers: [
+          fromManifest("waterReservoirs"),
+          fromManifest("groundwaterWells"),
+          fromManifest("groundwater"),
+          fromManifest("waterProtectionZones"),
+        ],
+      },
+      {
+        // G16（2026-10-24）：台水官方名冊；「水利設施」群組的同名圖層是 OSM，可能畫到同一座淨水場
         title: "自來水（台水）",
         layers: [
           fromManifest("twcWaterFacilities"),
@@ -2439,6 +2447,13 @@ const THEME_CATALOG: ThemeDef[] = [
         title: "水利設施 Water Facilities",
         layers: [
           fromManifest("waterFacilities"),
+          fromManifest("waterLevees"),
+          fromManifest("waterCanals"),
+          fromManifest("waterDetentionBasins"),
+          fromManifest("stormDrainage"), // G29 方向 C／TWL-5（2026-12-02）：雨水下水道管網，管寬依真實管徑（Day 14 1:1 地圖）
+          fromManifest("taipeiEvacuate"),
+          fromManifest("taipeiPumb"),
+          fromManifest("iotWraStructure"),
           fromManifest("wraFloodgatesCentral"),
           fromManifest("wraCentralDrainage"),
           fromManifest("iowStructureMonitoring"),
@@ -2454,14 +2469,6 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("landSubsidenceCumulative"),
           fromManifest("landSubsidenceRate"),
           fromManifest("seawallZones"),
-        ],
-      },
-      {
-        title: "分析",
-        layers: [
-          fromManifest("waterFloodExtreme"),
-          fromManifest("floodSensorIsochrone"),
-          fromManifest("precipRaster"),
         ],
       },
     ],
@@ -2579,7 +2586,7 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       {
-        title: "點位",
+        title: "農產銷售與農旅 Produce Sales & Agritourism",
         layers: [
           fromManifest("agriPOI"),
           fromManifest("agriRetail"),
@@ -2615,10 +2622,11 @@ const THEME_CATALOG: ThemeDef[] = [
         ],
       },
       {
-        title: "面 / 分區",
+        title: "農地與農路 Farmland & Farm Roads",
         layers: [
           fromManifest("agriculture"),
           fromManifest("agriLeisureFarmZones"),
+          fromManifest("farmRoads"),
         ],
       },
       {
@@ -2627,12 +2635,6 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("agriSoil"),
           fromManifest("agriSoilFertility"),
           fromManifest("agriCropSuitability"),
-        ],
-      },
-      {
-        title: "線",
-        layers: [
-          fromManifest("farmRoads"),
         ],
       },
     ],
@@ -2670,7 +2672,7 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       {
-        title: "分區",
+        title: "林班與林型 Compartments & Forest Types",
         layers: [
           fromManifest("forestCompartments"),
           fromManifest("forestFlatParks"),
@@ -2685,22 +2687,21 @@ const THEME_CATALOG: ThemeDef[] = [
         ],
       },
       {
-        title: "點位",
+        title: "步道與山屋 Trails & Mountain Huts",
         layers: [
-          fromManifest("forestTreatmentWorks"),
+          fromManifest("hikingTrails"),
           fromManifest("forestTrailSigns"),
           fromManifest("forestSignalPoints"),
-          fromManifest("forestEducationCenters"),
           fromManifest("mountainHuts"),
-          fromManifest("forestDamLakes"),
+          fromManifest("forestEducationCenters"),
         ],
       },
       {
-        title: "線",
+        title: "林道、鐵路與工程 Forest Roads, Railway & Works",
         layers: [
           fromManifest("forestRoads"),
           fromManifest("forestAlishanRail"),
-          fromManifest("hikingTrails"),
+          fromManifest("forestTreatmentWorks"),
         ],
       },
     ],

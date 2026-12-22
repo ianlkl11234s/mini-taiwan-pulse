@@ -221,6 +221,7 @@ const NO_HOOK_LEDGER = new Set<string>([
   "freewaySpecialSections", "freewayRoadsideDevices", "freewayRoadkill", "freewayEcoFacilities", "freewayEcoSurveyFlora", "freewayEcoSurveyFauna", // 國道靜態批（2026-11-24）：atlas overlay，無 hook
   "swcSpecialZones", // G53 批 1（2026-11-09）：atlas overlay，無 hook
   "slopelandSwcAct", // G53 批 1（2026-11-09）：atlas overlay，無 hook
+  "landslideSensitiveZones", // 2026-12-22：atlas overlay，無 hook
   "debrisFlowPotential", // G53 批 1（2026-11-09）：atlas overlay，無 hook
   "landUseChangeMonitoring", // G53 批 1（2026-11-09）：atlas overlay，無 hook
   "broadcastTransmitters", // G53 批 2／3（2026-11-10）：atlas overlay，無 hook

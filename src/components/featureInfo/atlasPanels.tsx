@@ -1010,6 +1010,18 @@ function SlopelandSwcActPanel({ props }: Props) {
   </>;
 }
 
+function LandslideSensitiveZonePanel({ props }: Props) {
+  const i18n = useLocale();
+  const { t } = i18n;
+  const county = str(props.county).split("、").map((name) => placeName(name, i18n)).join(t("popup.atlas.slash"));
+  return <>
+    <Title color={ATLAS_LAYER_COLORS.landslideSensitiveZones}>{t("popup.atlas.lszTitle", { county })}</Title>
+    <Row label={t("popup.atlas.lszArea")} value={fmt(props.area_ha, 2, t("popup.atlas.unitHectares"), i18n)} mono />
+    <Row label={t("popup.atlas.lszDate")} value={str(props.announced)} mono />
+    <Row label={t("popup.atlas.lszCode")} value={str(props.zone_id)} mono />
+  </>;
+}
+
 function SwcSpecialZonePanel({ props }: Props) {
   const i18n = useLocale();
   const { t } = i18n;
@@ -2124,6 +2136,7 @@ const G53_SOURCES: Record<G53Key, { org: G53Org | ((props: Record<string, unknow
   debrisFlowPotential: { org: "swcb", dataset: (p) => (p.zone_id != null || p.total_res != null ? "176526" : p.area_ha != null ? "176525" : "176524") },
   swcSpecialZones: { org: "swcb", dataset: () => "176847" },
   slopelandSwcAct: { org: "swcb", dataset: () => "178645" },
+  landslideSensitiveZones: { org: "gsmb", dataset: () => "27744" },
   landUseChangeMonitoring: { org: "nlma", dataset: () => "168030" },
   motorcycleInspectionStations: { org: "moenv", dataset: () => "6352" },
   antivenomHospitals: { org: "cdc", dataset: () => "24468" },
@@ -2186,6 +2199,7 @@ export const ATLAS_PANELS: Record<AtlasLayerKey, FC<Props>> = {
   landUseChangeMonitoring: withG53Footer("landUseChangeMonitoring", LandUseChangePanel),
   debrisFlowPotential: withG53Footer("debrisFlowPotential", DebrisFlowPotentialPanel),
   slopelandSwcAct: withG53Footer("slopelandSwcAct", SlopelandSwcActPanel),
+  landslideSensitiveZones: withG53Footer("landslideSensitiveZones", LandslideSensitiveZonePanel),
   swcSpecialZones: withG53Footer("swcSpecialZones", SwcSpecialZonePanel),
   freewayHundredMeterStakes: withG53Footer("freewayHundredMeterStakes", FreewayStakePanel),
   freewaySpecialSections: withG53Footer("freewaySpecialSections", FreewaySpecialSectionPanel),
@@ -2269,6 +2283,7 @@ export const ATLAS_HEADER_LABELS: Record<AtlasLayerKey, string> = {
   landUseChangeMonitoring: manifestZh("landUseChangeMonitoring"),
   debrisFlowPotential: manifestZh("debrisFlowPotential"),
   slopelandSwcAct: manifestZh("slopelandSwcAct"),
+  landslideSensitiveZones: manifestZh("landslideSensitiveZones"),
   swcSpecialZones: manifestZh("swcSpecialZones"),
   freewayHundredMeterStakes: manifestZh("freewayHundredMeterStakes"),
   freewaySpecialSections: manifestZh("freewaySpecialSections"),

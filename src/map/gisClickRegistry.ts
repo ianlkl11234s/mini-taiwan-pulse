@@ -950,6 +950,7 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   { layers: ["land-use-change-points-circle", "land-use-change-fill", "land-use-change-grid-hex"], type: "landUseChangeMonitoring" },
   // G53 批 1（2026-11-09）山坡地範圍：每縣市一個大面，排在其他點線面之後，不搶細節命中
   { layers: ["slopeland-swc-act-fill"], type: "slopelandSwcAct" },
+  { layers: ["landslide-sensitive-zones-fill"], type: "landslideSensitiveZones" },
   // 即時 119 只到行政區的案件：鄉鎮面量（只畫有案件的鄉鎮），排在點線面之後
   { layers: ["fire119-live-district-fill"], type: "fire119Live" },
   // 🌾 FTW 田區（W2）：38.6 萬面覆蓋全台平原，密度遠高於上方任何面層

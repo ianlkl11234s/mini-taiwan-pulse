@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { LegendNote, LegendRow, LegendTitle, SwatchDot, SwatchHatch, SwatchLine, SwatchSquare, useLegendTheme } from "./legendKit";
 import { DenseHeatmapLegendRow } from "./legendShared";
 import {
-  ANIMAL_STATUS_OPTIONS, ATLAS_FLAG_COLOR, ATLAS_LAYER_COLORS, ATLAS_SLOPELAND_DARK, ATLAS_NOTES, ATLAS_OTHER_COLOR, BEACH_LEVEL_OPTIONS, DREDGING_STATUS_OPTIONS,
+  ANIMAL_STATUS_OPTIONS, ATLAS_FLAG_COLOR, ATLAS_LAYER_COLORS, ATLAS_LANDSLIDE_SENSITIVE_DARK, ATLAS_SLOPELAND_DARK, ATLAS_NOTES, ATLAS_OTHER_COLOR, BEACH_LEVEL_OPTIONS, DREDGING_STATUS_OPTIONS,
   ECOLOGY_SPECIES_STEPS, ECO_SENSITIVE_LEVEL_OPTIONS, EMERGENCY_BAY_OPTIONS, FLOOD_INFO_SOURCE_OPTIONS, FREEWAY_SIGN_GROUP_OPTIONS,
   GATE_KIND_OPTIONS, INTERCHANGE_TYPE_OPTIONS, ISOLATION_CAUSE_OPTIONS, MICROPLASTIC_STEPS, MONITOR_SERIES_OPTIONS, PLACE_CATEGORY_OPTIONS,
   POLLUTION_LEVEL_OPTIONS, ROAD_SIGN_SERIES_OPTIONS, RURAL_COMMUNITY_OPTIONS, STRUCTURE_CATEGORY_OPTIONS, SWCB_PHOTO_CATEGORY_OPTIONS,
@@ -98,6 +98,12 @@ function SlopelandLegend() {
   const { isDark } = useLegendTheme();
   const rows: Row[] = [{ labelKey: "legend.atlas.slopelandArea", color: isDark ? ATLAS_SLOPELAND_DARK.color : ATLAS_LAYER_COLORS.slopelandSwcAct }];
   return <AtlasLegend layer="slopelandSwcAct" en="Slopeland (Soil and Water Conservation Act)" kind="square" source={src("swcb", ["178645"])} rows={rows} />;
+}
+
+function LandslideSensitiveLegend() {
+  const { isDark } = useLegendTheme();
+  const rows: Row[] = [{ labelKey: "legend.atlas.landslideSensitive", color: isDark ? ATLAS_LANDSLIDE_SENSITIVE_DARK.color : ATLAS_LAYER_COLORS.landslideSensitiveZones }];
+  return <AtlasLegend layer="landslideSensitiveZones" en="Landslide-Sensitive Geological Zones" kind="square" source={src("gsmb", ["27744"])} rows={rows} />;
 }
 
 const single = (layer: AtlasLayerKey, labelKey: StaticMessageKey): Row[] => [{ labelKey, color: ATLAS_LAYER_COLORS[layer] }];
@@ -351,6 +357,7 @@ export const ATLAS_LEGENDS: Record<AtlasLayerKey, () => ReactNode> = {
   landUseChangeMonitoring: () => <AtlasLegend layer="landUseChangeMonitoring" en="Land Use Change Monitoring" kind="square" source={src("nlma", ["168030"])} domain="atlasLandChange" rows={LAND_CHANGE_CLASS_OPTIONS} />,
   debrisFlowPotential: () => <AtlasLegend layer="debrisFlowPotential" en="Debris Flow Potential Streams" kind="square" source={src("swcb", ["176524", "176525", "176526"])} domain="atlasDebrisRisk" rows={DEBRIS_RISK_OPTIONS} />,
   slopelandSwcAct: () => <SlopelandLegend />,
+  landslideSensitiveZones: () => <LandslideSensitiveLegend />,
   swcSpecialZones: () => <AtlasLegend layer="swcSpecialZones" en="Special Soil and Water Conservation Zones" kind="square" source={src("swcb", ["176847"])} domain="atlasSwcZoneType" rows={SWC_ZONE_TYPE_OPTIONS} />,
   freewayHundredMeterStakes: () => <AtlasLegend layer="freewayHundredMeterStakes" en="Freeway 100 m Stakes" source={src("freeway", ["95016"])} rows={single("freewayHundredMeterStakes", "legend.atlas.hundredMeterStake")} dense />,
   antivenomHospitals: () => <AtlasLegend layer="antivenomHospitals" en="Antivenom Reserve Hospitals" source={src("cdc", ["24468"])} rows={single("antivenomHospitals", "legend.atlas.antivenomHospital")} />,

@@ -1,5 +1,5 @@
 {
-  "count": 14,
+  "count": 15,
   "gisLayers": {
     "commonRegistrationAddresses": {
       "layers": [
@@ -101,6 +101,13 @@
         "business-registry-regulated-facility-density-450-fill"
       ],
       "type": "regulatedFacilityDensityGrid"
+    },
+    "sandGravelPlants": {
+      "layers": [
+        "sand-gravel-plants-circle",
+        "sand-gravel-plants-glow"
+      ],
+      "type": "sandGravelPlants"
     },
     "taisugarSugarMills": {
       "layers": [
@@ -12131,6 +12138,218 @@
       "sourceId": "business-registry-regulated-facility-density-450",
       "sourceUrl": "./business_registry/regulated_facility_density_450m_20260818.pmtiles"
     },
+    "sandGravelPlants": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "sandGravelPlants",
+      "layers": [
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-blur": 0.8,
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "registration"
+                ],
+                "工廠登記",
+                "#a8a29e",
+                "工廠登記＋用地變更同意",
+                "#d97706",
+                "特定工廠登記",
+                "#0ea5e9",
+                "臨時登記補辦申請中",
+                "#ef4444",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                2,
+                5,
+                7.2,
+                12,
+                14.4
+              ]
+            },
+            "light": {
+              "circle-blur": 0.8,
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "registration"
+                ],
+                "工廠登記",
+                "#a8a29e",
+                "工廠登記＋用地變更同意",
+                "#d97706",
+                "特定工廠登記",
+                "#0ea5e9",
+                "臨時登記補辦申請中",
+                "#ef4444",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                2,
+                5,
+                7.2,
+                12,
+                14.4
+              ]
+            }
+          },
+          "suffix": "glow",
+          "type": "circle"
+        },
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "registration"
+                ],
+                "工廠登記",
+                "#a8a29e",
+                "工廠登記＋用地變更同意",
+                "#d97706",
+                "特定工廠登記",
+                "#0ea5e9",
+                "臨時登記補辦申請中",
+                "#ef4444",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.9,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.4,
+                5,
+                4,
+                12,
+                8
+              ],
+              "circle-stroke-color": "#0f172a",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.25,
+                5,
+                0.6,
+                12,
+                1.2
+              ]
+            },
+            "light": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "registration"
+                ],
+                "工廠登記",
+                "#a8a29e",
+                "工廠登記＋用地變更同意",
+                "#d97706",
+                "特定工廠登記",
+                "#0ea5e9",
+                "臨時登記補辦申請中",
+                "#ef4444",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.9,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.4,
+                5,
+                4,
+                12,
+                8
+              ],
+              "circle-stroke-color": "#fff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.25,
+                5,
+                0.6,
+                12,
+                1.2
+              ]
+            }
+          },
+          "suffix": "circle",
+          "type": "circle"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 14,
+        "minzoom": 4,
+        "sourceLayer": "sand_gravel_plants"
+      },
+      "rebuildOnParamChange": [
+        "glow",
+        "circle"
+      ],
+      "sourceId": "sand-gravel-plants",
+      "sourceUrl": "./industrial_zone/sand_gravel_plants_v1.pmtiles"
+    },
     "taisugarSugarMills": {
       "dynamicData": null,
       "filter": null,
@@ -14466,6 +14685,54 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
+      }
+    ],
+    "sandGravelPlants": [
+      {
+        "label": "登記類別",
+        "options": [
+          {
+            "label": "工廠登記",
+            "value": "工廠登記"
+          },
+          {
+            "label": "工廠登記＋用地變更同意",
+            "value": "工廠登記＋用地變更同意"
+          },
+          {
+            "label": "特定工廠登記",
+            "value": "特定工廠登記"
+          },
+          {
+            "label": "臨時登記補辦申請中",
+            "value": "臨時登記補辦申請中"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "工廠登記",
+          "工廠登記＋用地變更同意",
+          "特定工廠登記",
+          "臨時登記補辦申請中"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "taisugarSugarMills": [
