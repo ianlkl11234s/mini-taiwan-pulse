@@ -1,5 +1,5 @@
 import { extensibleRecord, onRecordExtended, setRecordOrder } from "../countries/slots";
-import { US_ADMIN_LEVELS, US_DATA_SPECS, US_HOUSING_METRICS, US_LEGIS_LEVELS, US_POP_LEVELS, US_SOCIO_METRICS } from "./usDataLayers";
+import { US_ADMIN_LEVELS, US_DATA_SPECS, US_HOUSING_METRICS, US_LEGIS_LEVELS, US_NIBRS_METRICS, US_POP_LEVELS, US_SOCIO_METRICS } from "./usDataLayers";
 import { UST_ADMIN_DEFAULT, UST_ADMIN_LEVELS, UST_DATA_SPECS, UST_POP_LEVELS, ustCatOptions } from "./ustDataLayers";
 import { layerIndexRow } from "./layerIndex";
 import type { PackLayerKey } from "../countries/packKeys";
@@ -1243,6 +1243,15 @@ const STATIC_LAYER_PARAMS_SPEC = {
     },
     opacitySlider("usCountySocioeconomicOpacity", 0.7),
   ],
+  usNibrsCounty: [
+    {
+      kind: "select", category: "data", name: "usNibrsCountyMetric", label: "指標", default: "status",
+      options: US_NIBRS_METRICS.map((m) => l3Option(m.value, m.label)),
+      out: "usNibrsCountyMetricIdx", encode: US_NIBRS_METRICS.map((m) => m.value),
+    },
+    opacitySlider("usNibrsCountyOpacity", 0.7),
+  ],
+  usPresident2024: [opacitySlider("usPresident2024Opacity", 0.75)],
   usCountyHousing: [
     {
       kind: "select", category: "data", name: "usCountyHousingMetric", label: "指標", default: "rent",

@@ -517,7 +517,7 @@ export type ExpandableLayerKey =
   | CaWaveKey
   // 國家包的圖層（是否可展開由 manifest 的 expandable 決定）
   | UstAreaKey | UstDataKey
-  | "usAdminBoundaries" | "usPopulation" | "usCountySocioeconomic" | "usCountyHousing" | "usLegislativeDistricts" | UsDataKey
+  | "usAdminBoundaries" | "usPopulation" | "usCountySocioeconomic" | "usCountyHousing" | "usNibrsCounty" | "usPresident2024" | "usLegislativeDistricts" | UsDataKey
   | PackLayerKey;
 
 /** 渲染模式：3D（Three.js 含高度）或 2D（Mapbox 原生平面） */
@@ -1134,7 +1134,7 @@ export interface FeatureInfo {
     | "analysisResult"
     // 搬進國家包的 popup 類型（各國 popupTypes.ts，codemod 產生）
     | UstAreaKey | UstDataKey
-    | "usAdminBoundaries" | "usPopulation" | "usCountySocioeconomic" | "usCountyHousing" | "usLegislativeDistricts" | UsDataKey
+    | "usAdminBoundaries" | "usPopulation" | "usCountySocioeconomic" | "usCountyHousing" | "usNibrsCounty" | "usPresident2024" | "usLegislativeDistricts" | UsDataKey
     | PackPopupType;
   properties: Record<string, unknown>;
   /** 點擊位置 (lng, lat)，給「選中光暈」用 */
@@ -1148,6 +1148,8 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   usPopulation: boolean;
   usCountySocioeconomic: boolean;
   usCountyHousing: boolean;
+  usNibrsCounty: boolean;
+  usPresident2024: boolean;
   usLegislativeDistricts: boolean;
   statsWasteRecyclingRate: boolean;
   statsEducationCountyInstitutionCount: boolean;

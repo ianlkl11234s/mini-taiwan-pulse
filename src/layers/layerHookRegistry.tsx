@@ -61,7 +61,7 @@ import {
 import { BridgeResilienceHost, BssBridgeHost } from "./hosts/bridgeHosts";
 import { BusCrowdingSimHost } from "./hosts/busCrowdingSimHost";
 import { GuAdminHost, GuPopulationHost, PrAdminHost, PrPopulationHost, UST_DATA_HOSTS } from "./hosts/ustHosts";
-import { UsAdminHost, UsPopulationHost, UsStationsHost, UsRailLinesHost, UsHighwaysHost, UsTransportHubsHost, UsPowerPlantsHost, UsPowerGridHost, UsRenewablesHost, UsOilGasHost, UsStateWellsHost, UsFuelStationsHost, UsNavAidsHost, UsOceanStationsHost, UsFerryRoutesHost, UsAmtrakRoutesHost, UsAirspaceHost, UsSchoolsHost, UsCampusesHost, UsSchoolDistrictsHost, UsChildcareHost, UsLongTermCareHost, UsHospitalsHost, UsHealthCentersHost, UsHivCareHost, UsSheltersHost, UsPoliceHost, UsCourtsPrisonsHost, UsBorderCrossingsHost, UsPlaceNamesHost, UsUrbanAreasHost, UsTopoIndexHost, UsTribalAreasHost, UsFireStationsHost, UsCountySocioeconomicHost, UsCountyHousingHost, UsLegislativeDistrictsHost } from "./hosts/unitedStatesHosts";
+import { UsAdminHost, UsPopulationHost, UsNibrsCountyHost, UsPresident2024Host, UsSnapRetailersHost, UsStationsHost, UsRailLinesHost, UsHighwaysHost, UsTransportHubsHost, UsPowerPlantsHost, UsPowerGridHost, UsRenewablesHost, UsOilGasHost, UsStateWellsHost, UsFuelStationsHost, UsNavAidsHost, UsOceanStationsHost, UsFerryRoutesHost, UsAmtrakRoutesHost, UsAirspaceHost, UsSchoolsHost, UsCampusesHost, UsSchoolDistrictsHost, UsChildcareHost, UsLongTermCareHost, UsHospitalsHost, UsHealthCentersHost, UsHivCareHost, UsSheltersHost, UsPoliceHost, UsCourtsPrisonsHost, UsBorderCrossingsHost, UsPlaceNamesHost, UsUrbanAreasHost, UsTopoIndexHost, UsTribalAreasHost, UsFireStationsHost, UsCountySocioeconomicHost, UsCountyHousingHost, UsLegislativeDistrictsHost } from "./hosts/unitedStatesHosts";
 import { TransitReachGridHost, TransitReachPlaybackHost } from "./hosts/transitReachHosts";
 import { HistoricalMapSinicaHost } from "./hosts/historicalMapHosts";
 import { CountyMigrationFlowsHost } from "./hosts/countyMigrationHosts";
@@ -306,6 +306,9 @@ export const LAYER_HOOK_REGISTRY: readonly LayerHookEntry[] = slottedList<LayerH
   { id: "useUsFireStationsLayer", keys: ["usFireStations"], Host: UsFireStationsHost },
   { id: "useUsCountySocioeconomicLayer", keys: ["usCountySocioeconomic"], Host: UsCountySocioeconomicHost },
   { id: "useUsCountyHousingLayer", keys: ["usCountyHousing"], Host: UsCountyHousingHost },
+  { id: "useUsNibrsCountyLayer", keys: ["usNibrsCounty"], Host: UsNibrsCountyHost },
+  { id: "useUsPresident2024Layer", keys: ["usPresident2024"], Host: UsPresident2024Host },
+  { id: "useUsSnapRetailersLayer", keys: ["usSnapRetailers"], Host: UsSnapRetailersHost },
   { id: "useUsLegislativeLayers", keys: ["usLegislativeDistricts"], Host: UsLegislativeDistrictsHost },
   countrySlot("NO", 1), // 挪威國家包（src/countries/no/）
   countrySlot("EE", 1), // 愛沙尼亞國家包（src/countries/ee/）

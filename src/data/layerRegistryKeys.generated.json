@@ -22037,6 +22037,13 @@
   ]
  },
  {
+  "key": "usNibrsCounty",
+  "country": "US",
+  "datasets": [
+   "us_nibrs_county"
+  ]
+ },
+ {
   "key": "usOceanStations",
   "country": "US",
   "datasets": [
@@ -22086,6 +22093,13 @@
   ]
  },
  {
+  "key": "usPresident2024",
+  "country": "US",
+  "datasets": [
+   "us_president_2024_county"
+  ]
+ },
+ {
   "key": "usRailLines",
   "country": "US",
   "datasets": [
@@ -22118,6 +22132,13 @@
   "country": "US",
   "datasets": [
    "us_shelters"
+  ]
+ },
+ {
+  "key": "usSnapRetailers",
+  "country": "US",
+  "datasets": [
+   "us_snap_retailers"
   ]
  },
  {

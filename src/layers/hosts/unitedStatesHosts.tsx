@@ -53,7 +53,7 @@ export const UsAmtrakRoutesHost = makeUsDataHost("usAmtrakRoutes");
 export const UsAirspaceHost = makeUsDataHost("usAirspace");
 
 /** 郡指標（社經、住宅）：單選指標切換的分級面。 */
-function makeUsCountyHost(key: "usCountySocioeconomic" | "usCountyHousing"): LayerHostComponent {
+function makeUsCountyHost(key: "usCountySocioeconomic" | "usCountyHousing" | "usNibrsCounty" | "usPresident2024"): LayerHostComponent {
   const UsCountyHost: LayerHostComponent = ({ deps }) => {
     bumpHostRender(`useUs${key.slice(2)}Layer`);
     const p = useKeyOverlayParams(key);
@@ -64,6 +64,9 @@ function makeUsCountyHost(key: "usCountySocioeconomic" | "usCountyHousing"): Lay
 }
 export const UsCountySocioeconomicHost = makeUsCountyHost("usCountySocioeconomic");
 export const UsCountyHousingHost = makeUsCountyHost("usCountyHousing");
+export const UsNibrsCountyHost = makeUsCountyHost("usNibrsCounty");
+export const UsPresident2024Host = makeUsCountyHost("usPresident2024");
+export const UsSnapRetailersHost = makeUsDataHost("usSnapRetailers");
 
 export const UsLegislativeDistrictsHost: LayerHostComponent = ({ deps }) => {
   bumpHostRender("useUsLegislativeLayers");

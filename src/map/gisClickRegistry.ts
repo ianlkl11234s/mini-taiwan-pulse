@@ -305,6 +305,7 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   { layers: ["us-shelters-circle"], type: "usShelters" },
   { layers: ["us-police-circle"], type: "usPolice" },
   { layers: ["us-fire-stations-circle"], type: "usFireStations" },
+  { layers: ["us-snap-retailers-circle"], type: "usSnapRetailers" },
   { layers: ["us-prisons-circle", "us-courthouses-circle", "us-prison-areas-fill"], type: "usCourtsPrisons" },
   { layers: ["us-border-crossings-circle"], type: "usBorderCrossings" },
   { layers: ["us-place-names-circle"], type: "usPlaceNames" },
@@ -331,6 +332,8 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   { layers: ["us-legis-congress-fill", "us-legis-upper-fill", "us-legis-lower-fill"], type: "usLegislativeDistricts" },
   { layers: ["us-county-socio-fill"], type: "usCountySocioeconomic" },
   { layers: ["us-county-housing-fill"], type: "usCountyHousing" },
+  { layers: ["us-nibrs-county-fill"], type: "usNibrsCounty" },
+  { layers: ["us-president-fill"], type: "usPresident2024" },
   { layers: ["us-population-tract-fill", "us-population-county-fill", "us-population-state-fill"], type: "usPopulation" },
   { layers: ["us-admin-county-fill", "us-admin-state-fill"], type: "usAdminBoundaries" },
   countrySlot("NO", 1), // 挪威國家包（src/countries/no/）

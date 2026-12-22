@@ -17427,6 +17427,13 @@
    "s3_key": "deploy-assets/world/us_long_term_care.pmtiles"
   },
   {
+   "path": "public/world/us_nibrs_county.pmtiles",
+   "bytes": 12754267,
+   "sha256": "b7b15331dfe4b9f9804b695e70e3e5692fd810d88b8f4589aad3e21214ebe269",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/us_nibrs_county.pmtiles"
+  },
+  {
    "path": "public/world/us_ocean_stations.pmtiles",
    "bytes": 791491,
    "sha256": "747877ef75fdc71eabffc38fd50cdf83f31ba805a7de015e69daf220018eec88",
@@ -17476,6 +17483,13 @@
    "s3_key": "deploy-assets/world/us_power_plants.pmtiles"
   },
   {
+   "path": "public/world/us_president_2024_county.pmtiles",
+   "bytes": 6814914,
+   "sha256": "729b46dc4963eb4e4bc25728b6fc40198cc2660d3d50c4852997774c26a386ac",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/us_president_2024_county.pmtiles"
+  },
+  {
    "path": "public/world/us_rail_lines.pmtiles",
    "bytes": 53800426,
    "sha256": "23556cc716eff3ccdd7233f195c04e6240783a9ecaf2c750ae745bbd0a5f540b",
@@ -17509,6 +17523,13 @@
    "sha256": "7b685c18f5da41ef0f784f73540c294f4be4e209ae04d8eaa5663a6be41789af",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/us_shelters.pmtiles"
+  },
+  {
+   "path": "public/world/us_snap_retailers.pmtiles",
+   "bytes": 52833235,
+   "sha256": "57f2e78b6c59c4accdc53d0dca64167482c139798701612ecd043ee04235e910",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/us_snap_retailers.pmtiles"
   },
   {
    "path": "public/world/us_state_wells.pmtiles",

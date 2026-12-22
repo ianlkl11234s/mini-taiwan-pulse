@@ -104,7 +104,7 @@ const PLANT_CATS: readonly PhCat[] = [
   cat("gas", ["gas"], "#f59e0b", "天然氣（1,986）", "Natural gas (1,986)", "天然ガス（1,986）"),
   cat("coal", ["coal"], "#a8a29e", "燃煤（195）", "Coal (195)", "石炭（195）"),
   cat("nuclear", ["nuclear"], "#c084fc", "核能（56）", "Nuclear (56)", "原子力（56）"),
-  cat("oil", ["oil"], "#d97706", "石油（861）", "Petroleum (861)", "石油（861）"),
+  cat("oil", ["oil"], "#f59e0b", "石油（861）", "Petroleum (861)", "石油（861）"),
   cat("hydro", ["hydro"], "#38bdf8", "水力（1,426）", "Hydro (1,426)", "水力（1,426）"),
   cat("wind", ["wind"], "#2dd4bf", "風力（1,356）", "Wind (1,356)", "風力（1,356）"),
   cat("solar", ["solar"], "#facc15", "太陽能（7,223）", "Solar (7,223)", "太陽光（7,223）"),
@@ -461,7 +461,7 @@ const US_BASE_SPECS: readonly UsLayerSpec[] = [
     license: US_LICENSE_PD, fetchedAt: US_FETCHED_AT, loading: loading("美國國家公路系統載入中", "Loading U.S. National Highway System", "米国の国家道路網を読み込み中"),
   },
   {
-    key: "usStateWells", file: "us_state_wells.pmtiles", sourceId: "us-state-wells", srcMinzoom: 6, srcMaxzoom: 12, color: "#d97706", count: 2_216_726,
+    key: "usStateWells", file: "us_state_wells.pmtiles", sourceId: "us-state-wells", srcMinzoom: 6, srcMaxzoom: 12, color: "#f59e0b", count: 2_216_726,
     parts: [point("us-state-wells-circle", "wells", 6, propGetter("status_class"), { small: true })],
     cats: WELL_STATUS_CATS, otherColor: "#94a3b8", otherLabel: l3("其他、狀態不明", "Other / unknown status", "その他・状態不明"),
     defaultCats: ["active", "inactive", "permitted"],
@@ -756,10 +756,10 @@ const BORDER_CATS: readonly PhCat[] = [
 ];
 const CAR_BANDS: PhSizeBands = {
   prop: "cars", title: l3("近 12 個月入境小客車（輛）", "Passenger vehicles entering, last 12 months", "直近 12 か月の入国乗用車（台）"),
-  bands: [{ min: 0, radius: 3.5, label: "<5 萬" }, { min: 50_000, radius: 5.5, label: "5–50 萬" }, { min: 500_000, radius: 8, label: "50–200 萬" }, { min: 2_000_000, radius: 11, label: "≥200 萬" }],
+  bands: [{ min: 0, radius: 3.5, label: l3("<5 萬", "<50k", "5 万未満") }, { min: 50_000, radius: 5.5, label: l3("5–50 萬", "50k–500k", "5～50 万") }, { min: 500_000, radius: 8, label: l3("50–200 萬", "500k–2M", "50～200 万") }, { min: 2_000_000, radius: 11, label: l3("≥200 萬", "≥2M", "200 万以上") }],
 };
 const PLACE_CATS: readonly PhCat[] = [
-  cat("settlement", ["聚落"], "#fbbf24", "聚落（182,180）", "Populated places (182,180)", "集落（182,180）", { radius: 2.8 }),
+  cat("settlement", ["聚落"], "#d97706", "聚落（182,180）", "Populated places (182,180)", "集落（182,180）", { radius: 2.8 }),
   cat("admin", ["行政與特定區"], "#f472b6", "行政與特定區（80,453，預設不開）", "Civil and special areas (80,453, off by default)", "行政・特定区域（80,453、既定で非表示）"),
   cat("water", ["水系"], "#38bdf8", "水系（465,059，預設不開）", "Water features (465,059, off by default)", "水系（465,059、既定で非表示）"),
   cat("terrain", ["地形"], "#a3e635", "地形（227,723，預設不開）", "Landforms (227,723, off by default)", "地形（227,723、既定で非表示）"),
@@ -771,6 +771,7 @@ const URBAN_CATS: readonly PhCat[] = [
   cat("u_mid", ["5–20 萬"], "#fbbf24", "5–20 萬（304）", "50,000–200,000 (304)", "5–20 万（304）"),
   cat("u_large", ["20–100 萬"], "#f97316", "20–100 萬（150）", "200,000–1 million (150)", "20–100 万（150）"),
   cat("u_metro", ["≥100 萬"], "#dc2626", "100 萬以上（44）", "1 million or more (44)", "100 万以上（44）"),
+  cat("u_unstated", [""], "#94a3b8", "人口未提供（1）", "Population not provided (1)", "人口の記載なし（1）"),
 ];
 const TOPO_CATS: readonly PhCat[] = [
   cat("t24", ["1:24,000 前後", "大比例（1:1 萬–1:3 萬）"], "#38bdf8", "約 1:24,000 與更大比例（56,700，放大後顯示）", "About 1:24,000 and larger (56,700, when zoomed in)", "約 1:24,000 以上（56,700、拡大時に表示）"),
@@ -844,7 +845,7 @@ export const US_WAVE2_SPECS: readonly UsLayerSpec[] = [
     parts: [
       { id: "us-school-districts-fill", sourceLayer: "districts", geom: "fill", minzoom: 3, cat: propGetter("district_type"), fillOpacity: 0.12 },
       { id: "us-school-districts-line", sourceLayer: "districts", geom: "line", minzoom: 3, cat: propGetter("district_type"),
-        lineWidth: { "統一學區": [0.9, 1.4], "小學學區": [0.9, 1.4], "中學學區": [1.2, 1.8] } },
+        lineWidth: { "統一學區": [0.9, 1.4], "小學學區": [0.9, 1.4], "中學學區": [1.2, 1.8] }, lowZoomLine: { zoom: 4, width: 0.3, opacity: 0.55 } },
     ],
     cats: DISTRICT_CATS,
     title: { props: ["name"], fallback: l3("學區", "School district", "学区") },
@@ -1005,9 +1006,9 @@ export const US_WAVE2_SPECS: readonly UsLayerSpec[] = [
     sourceOrg: "U.S. DOT Bureau of Transportation Statistics, Border Crossing Entry Data", sourceUrl: "https://data.bts.gov/Research-and-Statistics/Border-Crossing-Entry-Data/keg4-3bc2", license: US_LICENSE_PD, loading: loading("美國邊境口岸載入中", "Loading U.S. border crossings", "米国の国境検問所を読み込み中"),
   },
   {
-    key: "usPlaceNames", file: "us_place_names.pmtiles", sourceId: "us-place-names", srcMinzoom: 4, srcMaxzoom: 11, color: "#fbbf24", count: 959_247, fetchedAt: US_WAVE2_FETCHED_AT,
+    key: "usPlaceNames", file: "us_place_names.pmtiles", sourceId: "us-place-names", srcMinzoom: 4, srcMaxzoom: 11, color: "#d97706", count: 959_247, fetchedAt: US_WAVE2_FETCHED_AT,
     defaultCats: ["settlement"],
-    parts: [point("us-place-names-circle", "place_names", 4, propGetter("category"), DENSE)],
+    parts: [point("us-place-names-circle", "place_names", 4, propGetter("category"), { small: true, lowZoomPoint: { zoom: [5, 9], radius: 0.7, opacity: 1, stroke: 0 } })],
     cats: PLACE_CATS,
     title: { props: ["name"], fallback: l3("地名", "Place name", "地名") },
     fields: [
@@ -1078,6 +1079,29 @@ export const US_WAVE2_SPECS: readonly UsLayerSpec[] = [
     legendNotes: [l3("來源沒有區分消防站或緊急醫療站，合併呈現", "The source does not separate fire stations from emergency medical stations", "出典は消防署と救急拠点を区別していないためまとめて表示"), Z4_NOTE, US_SCOPE_NOTE],
     popupNotes: [], sourceOrg: "U.S. Geological Survey, National Structures Dataset (Fire Stations / EMS)", sourceUrl: "https://www.usgs.gov/national-geospatial-program/national-map", license: US_LICENSE_PD, loading: loading("美國消防站載入中", "Loading U.S. fire and EMS stations", "米国の消防署を読み込み中"),
   },
+  {
+    key: "usSnapRetailers", file: "us_snap_retailers.pmtiles", sourceId: "us-snap-retailers", srcMinzoom: 4, srcMaxzoom: 12, color: "#38bdf8", count: 246_140, fetchedAt: US_WAVE2_FETCHED_AT,
+    parts: [point("us-snap-retailers-circle", "retailers", 4, propGetter("store_type"), DENSE)],
+    cats: [
+      cat("convenience", ["便利商店"], "#38bdf8", "便利商店（106,562）", "Convenience stores (106,562)", "コンビニ（106,562）"),
+      cat("grocery", ["雜貨店"], "#4ade80", "雜貨店（20,893）", "Grocery stores (20,893)", "食料品店（20,893）"),
+      cat("bigbox", ["量販超市"], "#c084fc", "量販超市（20,765）", "Big-box stores (20,765)", "大型量販店（20,765）"),
+      cat("supermarket", ["超市"], "#facc15", "超市（19,645）", "Supermarkets (19,645)", "スーパー（19,645）"),
+      cat("restaurant", ["可用 SNAP 的餐廳"], "#f472b6", "可用食物券的餐廳（8,700）", "Restaurants accepting SNAP (8,700)", "SNAP が使える飲食店（8,700）"),
+      cat("farm", ["農夫市集／農戶直售"], "#a3e635", "農夫市集、農戶直售（7,011）", "Farmers' markets and farm stands (7,011)", "ファーマーズマーケット・直売（7,011）"),
+      cat("specialty", ["專門食品店"], "#2dd4bf", "專門食品店（5,314）", "Specialty food stores (5,314)", "専門食品店（5,314）"),
+      cat("other", ["其他"], "#94a3b8", "其他（57,250）", "Other (57,250)", "その他（57,250）"),
+    ],
+    title: { props: ["name"], fallback: l3("食物券可用店家", "SNAP retailer", "SNAP 利用可能店") },
+    fields: [txt("store_type", "店型", "Store type", "業態", vmap([["便利商店", "便利商店", "Convenience stores", "コンビニ"], ["雜貨店", "雜貨店", "Grocery stores", "食料品店"], ["量販超市", "量販超市", "Big-box stores", "大型量販店"], ["超市", "超市", "Supermarkets", "スーパー"], ["可用 SNAP 的餐廳", "可用食物券的餐廳", "Restaurants accepting SNAP", "SNAP が使える飲食店"], ["農夫市集／農戶直售", "農夫市集、農戶直售", "Farmers' markets and farm stands", "ファーマーズマーケット・直売"], ["專門食品店", "專門食品店", "Specialty food stores", "専門食品店"], ["其他", "其他", "Other", "その他"]])), CITY, MERGED, ...COUNTY_FIELDS],
+    legendNotes: [
+      l3("可使用食物券（SNAP）消費的零售店，不是社福據點", "Retailers that accept SNAP food benefits; these are not welfare offices", "食料支援（SNAP）で買い物できる小売店。福祉窓口ではありません"),
+      l3("授權未明示：來源沒有寫使用條款", "Licence not stated: the source publishes no terms of use", "ライセンス未明示：提供元に利用条件の記載なし"),
+      Z4_NOTE, US_SCOPE_NOTE,
+    ],
+    popupNotes: [], sourceOrg: "USDA Food and Nutrition Service, SNAP Retailer Locator", sourceUrl: "https://www.fns.usda.gov/snap/retailer-locator",
+    license: l3("授權未明示", "Licence not stated", "ライセンス未明示"), loading: loading("美國食物券可用店家載入中", "Loading U.S. SNAP retailers", "米国の SNAP 利用可能店を読み込み中"),
+  },
 ];
 
 // ───────────── 郡指標（單選切換的分級面）與議會選區（單選層級） ─────────────
@@ -1091,6 +1115,12 @@ export interface UsCountyMetric {
   caption: L3;
   /** 序列分級斷點；categorical 時省略 */
   breaks?: readonly number[];
+  /** 固定色階（雙向色盤，不隨底圖翻轉）；數量＝breaks.length + 1 */
+  colors?: readonly string[];
+  /** 只有 `prop` 等於 `value` 的郡才上色，其餘畫成無資料 */
+  gate?: { prop: string; value: string };
+  /** 圖例「無資料」列文字；省略＝「無資料（不是 0）」，null＝不列 */
+  noData?: L3 | null;
   /** breaks.length + 1 個級距文字 */
   bandLabels?: readonly (string | L3)[];
   palette?: "YlGnBu" | "YlOrBr" | "BuPu" | "viridis" | "PuOr";
@@ -1132,6 +1162,53 @@ export const US_LEGIS_LEVELS = [
   { value: "state_upper", color: "#38bdf8", option: l3("州參議院（1,942）", "State senate (1,942)", "州上院（1,942）"), title: l3("州參議院（上院，1,942）", "State senate (upper chamber, 1,942)", "州上院（1,942）") },
   { value: "state_lower", color: "#a3e635", option: l3("州眾議院（4,833）", "State house (4,833)", "州下院（4,833）"), title: l3("州眾議院（下院，4,833）", "State house (lower chamber, 4,833)", "州下院（4,833）") },
 ] as const;
+export const US_NIBRS_KEY = "usNibrsCounty";
+export const US_PRESIDENT_KEY = "usPresident2024";
+const NIBRS_GATE = { prop: "report_status", value: "有全年通報機關" };
+/** 第一個是預設：通報狀態（不預設件數或比率）。 */
+export const US_NIBRS_METRICS: readonly UsCountyMetric[] = [
+  { value: "status", prop: "report_status", label: l3("通報狀態", "Reporting coverage", "通報カバレッジ"), caption: l3("2024 年各郡警察機關有沒有向全國犯罪通報系統完整通報", "Whether each county's police agencies reported to the national incident system in 2024", "2024 年に郡の警察機関が全米の事件報告制度へ通年で報告したか"), noData: null,
+    categories: [
+      { value: "有全年通報機關", color: "#38bdf8", label: l3("有全年通報機關（2,599 郡）", "Has full-year reporting agencies (2,599)", "通年報告機関あり（2,599）") },
+      { value: "通報不完整（不算比率）", color: "#fbbf24", label: l3("通報不完整（363 郡）", "Incomplete reporting (363)", "報告が不完全（363）") },
+      { value: "無 NIBRS 通報機關", color: "#a78bfa", label: l3("沒有通報機關（177 郡）", "No reporting agency (177)", "報告機関なし（177）") },
+      { value: "紐約市警局以全市通報，無法分郡（本郡數字不含市警）", color: "#f472b6", label: l3("紐約市：市警件數無法分郡（5 郡）", "New York City: police department totals cannot be split by county (5)", "ニューヨーク市：市警分は郡に分けられない（5）") },
+    ] },
+  { value: "person", prop: "person", label: l3("侵害人身件數", "Crimes against persons", "対人犯罪の件数"), caption: l3("2024 年通報件數（起）；只畫有機關全年通報的郡", "Offenses reported in 2024; only counties with full-year reporting agencies", "2024 年の通報件数。通年報告機関のある郡のみ"), palette: "YlGnBu", gate: NIBRS_GATE, noData: l3("無資料／涵蓋不足（不是 0）", "No data or insufficient coverage (not zero)", "データなし・カバー不足（0 ではない）"),
+    breaks: [50, 150, 400, 1_100, 5_000], bandLabels: ["<50", "50–150", "150–400", "400–1,100", "1,100–5,000", "≥5,000"] },
+  { value: "property", prop: "property", label: l3("財產犯罪件數", "Crimes against property", "財産犯罪の件数"), caption: l3("2024 年通報件數（起）；只畫有機關全年通報的郡", "Offenses reported in 2024; only counties with full-year reporting agencies", "2024 年の通報件数。通年報告機関のある郡のみ"), palette: "YlGnBu", gate: NIBRS_GATE, noData: l3("無資料／涵蓋不足（不是 0）", "No data or insufficient coverage (not zero)", "データなし・カバー不足（0 ではない）"),
+    breaks: [100, 300, 700, 2_300, 13_000], bandLabels: ["<100", "100–300", "300–700", "700–2,300", "2,300–13,000", "≥13,000"] },
+  { value: "society", prop: "society", label: l3("妨害社會件數", "Crimes against society", "社会に対する犯罪の件数"), caption: l3("2024 年通報件數（起）；只畫有機關全年通報的郡", "Offenses reported in 2024; only counties with full-year reporting agencies", "2024 年の通報件数。通年報告機関のある郡のみ"), palette: "YlGnBu", gate: NIBRS_GATE, noData: l3("無資料／涵蓋不足（不是 0）", "No data or insufficient coverage (not zero)", "データなし・カバー不足（0 ではない）"),
+    breaks: [50, 130, 300, 750, 3_000], bandLabels: ["<50", "50–130", "130–300", "300–750", "750–3,000", "≥3,000"] },
+  { value: "person_rate", prop: "person_per_1000", label: l3("侵害人身比率", "Person crime rate", "対人犯罪の発生率"), caption: l3("2024 年件數／千人；分母＝全年通報機關的轄區人口，未滿 5,000 人不算", "2024 offenses per 1,000 people served by full-year agencies; not computed under 5,000", "通年報告機関の管轄人口 1,000 人あたり（2024 年）。5,000 人未満は算出しない"), palette: "BuPu", gate: NIBRS_GATE, noData: l3("無資料／涵蓋不足（不是 0）", "No data or insufficient coverage (not zero)", "データなし・カバー不足（0 ではない）"),
+    breaks: [5, 8, 10, 14, 22], bandLabels: ["<5", "5–8", "8–10", "10–14", "14–22", "≥22"] },
+  { value: "property_rate", prop: "property_per_1000", label: l3("財產犯罪比率", "Property crime rate", "財産犯罪の発生率"), caption: l3("2024 年件數／千人；分母＝全年通報機關的轄區人口，未滿 5,000 人不算", "2024 offenses per 1,000 people served by full-year agencies; not computed under 5,000", "通年報告機関の管轄人口 1,000 人あたり（2024 年）。5,000 人未満は算出しない"), palette: "BuPu", gate: NIBRS_GATE, noData: l3("無資料／涵蓋不足（不是 0）", "No data or insufficient coverage (not zero)", "データなし・カバー不足（0 ではない）"),
+    breaks: [10, 14, 20, 28, 45], bandLabels: ["<10", "10–14", "14–20", "20–28", "28–45", "≥45"] },
+  { value: "society_rate", prop: "society_per_1000", label: l3("妨害社會比率", "Society crime rate", "社会犯罪の発生率"), caption: l3("2024 年件數／千人；分母＝全年通報機關的轄區人口，未滿 5,000 人不算", "2024 offenses per 1,000 people served by full-year agencies; not computed under 5,000", "通年報告機関の管轄人口 1,000 人あたり（2024 年）。5,000 人未満は算出しない"), palette: "BuPu", gate: NIBRS_GATE, noData: l3("無資料／涵蓋不足（不是 0）", "No data or insufficient coverage (not zero)", "データなし・カバー不足（0 ではない）"),
+    breaks: [3, 5, 8, 11, 18], bandLabels: ["<3", "3–5", "5–8", "8–11", "11–18", "≥18"] },
+];
+export const US_PRESIDENT_METRICS: readonly UsCountyMetric[] = [
+  { value: "margin", prop: "margin_pct_rep_minus_dem", label: l3("得票差距", "Vote margin", "得票率の差"), caption: l3("Trump 得票率減 Harris 得票率（百分點）", "Trump share minus Harris share (percentage points)", "Trump の得票率 − Harris の得票率（ポイント）"),
+    breaks: [-40, -20, -10, 0, 10, 20, 40], colors: ["#2166ac", "#4393c3", "#92c5de", "#d1e5f0", "#fddbc7", "#f4a582", "#d6604d", "#b2182b"], noData: null,
+    bandLabels: [l3("民主黨多 40 個百分點以上", "Democrat ahead by 40+ points", "民主党が 40 ポイント以上リード"), l3("民主黨多 20–40", "Democrat ahead 20–40", "民主党 20～40 リード"), l3("民主黨多 10–20", "Democrat ahead 10–20", "民主党 10～20 リード"), l3("民主黨多 0–10", "Democrat ahead 0–10", "民主党 0～10 リード"), l3("共和黨多 0–10", "Republican ahead 0–10", "共和党 0～10 リード"), l3("共和黨多 10–20", "Republican ahead 10–20", "共和党 10～20 リード"), l3("共和黨多 20–40", "Republican ahead 20–40", "共和党 20～40 リード"), l3("共和黨多 40 個百分點以上", "Republican ahead by 40+ points", "共和党が 40 ポイント以上リード")] },
+];
+export const US_NIBRS_WARNING: L3 = l3("不是所有機關都通報；紐約市警局 569,333 件無法分郡，另約 15 萬件未指定郡也不上圖；不可當治安排名", "Not every agency reports; 569,333 NYPD offenses cannot be split by county and about 150,000 more have no county, so they are not mapped; do not use as a safety ranking", "全機関が報告しているわけではない。ニューヨーク市警の 569,333 件は郡に分けられず、ほか約 15 万件は郡の指定がなく地図にない。治安の順位づけには使えません");
+export const US_NIBRS_NOTES: readonly L3[] = [
+  US_NIBRS_WARNING,
+  l3("依警察機關所在郡歸屬，不是案件發生地", "Assigned to the county of the police agency, not where the offense happened", "事件の発生地ではなく警察機関の所在郡に集計"),
+  US_SCOPE_NOTE,
+];
+export const US_PRESIDENT_NODATA: readonly L3[] = [
+  l3("IN、LA、ME、NJ 共 193 郡：郡加總與官方州總數差超過 0.5%", "IN, LA, ME, NJ (193 counties): county sums differ from official state totals by more than 0.5%", "IN・LA・ME・NJ の 193 郡：郡の合計が州の公式値と 0.5% 超ずれる"),
+  l3("阿拉斯加 30 區：沒有郡級結果", "Alaska (30): no county-level results", "アラスカ（30）：郡単位の結果なし"),
+  l3("密蘇里 4 郡：堪薩斯市票數跨郡、無法分攤", "Missouri (4): Kansas City votes span counties", "ミズーリ（4）：カンザスシティの票が郡をまたぐ"),
+  l3("夏威夷 Kalawao：併在 Maui 開票", "Hawaii's Kalawao: counted with Maui", "ハワイの Kalawao：Maui に合算"),
+];
+export const US_PRESIDENT_PARTIAL: L3 = l3("虛線框 90 郡：部分票所未公開，數字略低", "Dashed outline (90 counties): some precincts withheld, figures slightly low", "破線の 90 郡：一部投票所が非公開のため数値はやや少ない");
+export const US_PRESIDENT_NOTES: readonly L3[] = [
+  l3("授權未明示：整理自麻省理工選舉資料實驗室的投票所資料，並與聯邦選舉委員會州總數核對", "Licence not stated: compiled from MIT Election Data and Science Lab precinct files, checked against Federal Election Commission state totals", "ライセンス未明示：MIT Election Data and Science Lab の投票所データを集計し、FEC の州合計と照合"),
+  US_SCOPE_NOTE,
+];
 export type UsLegisLevel = (typeof US_LEGIS_LEVELS)[number]["value"];
 export const US_LEGIS_NOTES: readonly L3[] = [
   l3("國會選區是「第 120 屆（2027-01 起）界線」，部分重劃州與現任第 119 屆不同", "Congressional lines are those of the 120th Congress (from 2027-01); some redistricted states differ from the current 119th", "下院区割りは第 120 議会（2027-01～）のもの。区割り変更州では現在の第 119 議会と異なる"),
@@ -1164,5 +1241,7 @@ export const US_SOURCE_INFO: Record<string, LayerSourceInfo> = {
   [US_SOCIO_KEY]: srcRow("U.S. Census Bureau, ACS 2020–2024; USDA Economic Research Service, Rural-Urban Continuum Codes 2023; CDC/ATSDR Social Vulnerability Index 2022", US_LICENSE_PD, "https://www.ers.usda.gov/data-products/rural-urban-continuum-codes", [...US_SOCIO_NOTES], US_WAVE2_FETCHED_AT),
   [US_HOUSING_KEY]: srcRow("U.S. Census Bureau (ACS 2020–2024, Building Permits Survey 2025); HUD Fair Market Rents FY2027; FHFA House Price Index", US_LICENSE_PD, "https://www.huduser.gov/portal/datasets/fmr.html", [...US_HOUSING_NOTES], US_WAVE2_FETCHED_AT),
   [US_LEGIS_KEY]: srcRow("U.S. Census Bureau, TIGER/Line 2026 (congressional and state legislative districts)", US_LICENSE_PD, "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html", [...US_LEGIS_NOTES], US_WAVE2_FETCHED_AT),
+  [US_NIBRS_KEY]: srcRow("FBI Crime Data Explorer, NIBRS 2024 state incident files", US_LICENSE_PD, "https://cde.ucr.cjis.gov/", [...US_NIBRS_NOTES], US_WAVE2_FETCHED_AT),
+  [US_PRESIDENT_KEY]: srcRow("MIT Election Data and Science Lab, 2024-elections-official; Federal Election Commission", l3("授權未明示", "Licence not stated", "ライセンス未明示"), "https://github.com/MEDSL/2024-elections-official", [...US_PRESIDENT_NOTES], US_WAVE2_FETCHED_AT),
   ...Object.fromEntries(US_DATA_SPECS.map((sp) => [sp.key, srcRow(sp.sourceOrg, sp.license, sp.sourceUrl, sp.sourceNotes, sp.fetchedAt)])),
 };

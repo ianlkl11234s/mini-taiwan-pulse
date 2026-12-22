@@ -1,5 +1,5 @@
 {
-  "count": 37,
+  "count": 40,
   "gisLayers": {
     "usAdminBoundaries": {
       "layers": [
@@ -124,6 +124,12 @@
       ],
       "type": "usNavAids"
     },
+    "usNibrsCounty": {
+      "layers": [
+        "us-nibrs-county-fill"
+      ],
+      "type": "usNibrsCounty"
+    },
     "usOceanStations": {
       "layers": [
         "us-ocean-stations-circle"
@@ -171,6 +177,12 @@
       ],
       "type": "usPowerPlants"
     },
+    "usPresident2024": {
+      "layers": [
+        "us-president-fill"
+      ],
+      "type": "usPresident2024"
+    },
     "usRailLines": {
       "layers": [
         "us-rail-lines-line"
@@ -202,6 +214,12 @@
         "us-shelters-circle"
       ],
       "type": "usShelters"
+    },
+    "usSnapRetailers": {
+      "layers": [
+        "us-snap-retailers-circle"
+      ],
+      "type": "usSnapRetailers"
     },
     "usStateWells": {
       "layers": [
@@ -1080,6 +1098,52 @@
         "valueText": "1.0"
       }
     ],
+    "usNibrsCounty": [
+      {
+        "label": "指標",
+        "options": [
+          {
+            "label": "通報狀態",
+            "value": "status"
+          },
+          {
+            "label": "侵害人身件數",
+            "value": "person"
+          },
+          {
+            "label": "財產犯罪件數",
+            "value": "property"
+          },
+          {
+            "label": "妨害社會件數",
+            "value": "society"
+          },
+          {
+            "label": "侵害人身比率",
+            "value": "person_rate"
+          },
+          {
+            "label": "財產犯罪比率",
+            "value": "property_rate"
+          },
+          {
+            "label": "妨害社會比率",
+            "value": "society_rate"
+          }
+        ],
+        "type": "select",
+        "value": "status"
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
     "usOceanStations": [
       {
         "label": "類別",
@@ -1504,6 +1568,17 @@
         "valueText": "1.0"
       }
     ],
+    "usPresident2024": [
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      }
+    ],
     "usRailLines": [
       {
         "label": "類別",
@@ -1789,6 +1864,74 @@
         "step": 0.05,
         "value": 0.75,
         "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usSnapRetailers": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "便利商店（106,562）",
+            "value": "convenience"
+          },
+          {
+            "label": "雜貨店（20,893）",
+            "value": "grocery"
+          },
+          {
+            "label": "量販超市（20,765）",
+            "value": "bigbox"
+          },
+          {
+            "label": "超市（19,645）",
+            "value": "supermarket"
+          },
+          {
+            "label": "可用食物券的餐廳（8,700）",
+            "value": "restaurant"
+          },
+          {
+            "label": "農夫市集、農戶直售（7,011）",
+            "value": "farm"
+          },
+          {
+            "label": "專門食品店（5,314）",
+            "value": "specialty"
+          },
+          {
+            "label": "其他（57,250）",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "convenience",
+          "grocery",
+          "bigbox",
+          "supermarket",
+          "restaurant",
+          "farm",
+          "specialty",
+          "other"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
       },
       {
         "label": "大小 1.0",
@@ -2090,6 +2233,10 @@
           {
             "label": "100 萬以上（44）",
             "value": "u_metro"
+          },
+          {
+            "label": "人口未提供（1）",
+            "value": "u_unstated"
           }
         ],
         "type": "multiSelect",
@@ -2097,7 +2244,8 @@
           "u_small",
           "u_mid",
           "u_large",
-          "u_metro"
+          "u_metro",
+          "u_unstated"
         ]
       },
       {

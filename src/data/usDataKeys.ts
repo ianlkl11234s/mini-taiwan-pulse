@@ -6,6 +6,6 @@ export const US_DATA_KEYS = [
   "usNavAids", "usOceanStations", "usFerryRoutes", "usAmtrakRoutes", "usAirspace",
   // 第 2 波（2026-12-22）
   "usSchools", "usCampuses", "usSchoolDistricts", "usChildcare", "usLongTermCare", "usHospitals", "usHealthCenters", "usHivCare", "usShelters",
-  "usPolice", "usCourtsPrisons", "usBorderCrossings", "usPlaceNames", "usUrbanAreas", "usTopoIndex", "usTribalAreas", "usFireStations",
+  "usPolice", "usCourtsPrisons", "usBorderCrossings", "usPlaceNames", "usUrbanAreas", "usTopoIndex", "usTribalAreas", "usFireStations", "usSnapRetailers",
 ] as const;
 export type UsDataKey = (typeof US_DATA_KEYS)[number];

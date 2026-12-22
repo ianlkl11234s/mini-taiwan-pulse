@@ -842,6 +842,7 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     "消防",
     "民防避難",
     "執法治安",
+    "基礎建設",
   ],
    GB: [
     // 英國（2026-10-29 英國第 0b 波；title 沿用台灣主題中文短名，與日本同名不衝突）
@@ -4649,7 +4650,7 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "住宅", layers: [fromManifest("usCountyHousing")] },
       { title: "都市紋理", layers: [fromManifest("usUrbanAreas")] },
       { title: "原住民族", layers: [fromManifest("usTribalAreas")] },
-      { title: "選區", layers: [fromManifest("usLegislativeDistricts")] },
+      { title: "選區", layers: [fromManifest("usLegislativeDistricts"), fromManifest("usPresident2024")] },
     ],
   },
   {
@@ -4686,6 +4687,14 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "再生能源", layers: [fromManifest("usRenewables")] },
       { title: "石化 · 油氣", layers: [fromManifest("usOilGas"), fromManifest("usStateWells")] },
       { title: "加油站", layers: [fromManifest("usFuelStations")] },
+    ],
+  },
+  {
+    title: "基礎建設",
+    country: "US",
+    defaultCollapsed: true,
+    groups: [
+      { title: "公共生活", layers: [fromManifest("usSnapRetailers")] },
     ],
   },
   {
@@ -4738,6 +4747,7 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "警政", layers: [fromManifest("usPolice")] },
       { title: "司法矯正", layers: [fromManifest("usCourtsPrisons")] },
+      { title: "犯罪通報", layers: [fromManifest("usNibrsCounty")] },
     ],
   },
 
@@ -8240,6 +8250,7 @@ const THEME_MACRO_GROUPS: Readonly<Record<ThemeScope, Readonly<Record<string, La
     "消防": "safety",
     "民防避難": "safety",
     "執法治安": "safety",
+    "基礎建設": "publicLife",
   },
   GU: {
     // 關島：大分類同印尼
@@ -8911,6 +8922,7 @@ const THEME_NAMES: Readonly<Record<ThemeScope, Readonly<Record<string, ThemeName
     "消防": { zh: "消防", sub: "Fire & Rescue" },
     "民防避難": { zh: "民防避難", sub: "Civil Defense" },
     "執法治安": { zh: "執法治安", sub: "Law & Order" },
+    "基礎建設": { zh: "基礎建設", sub: "Infrastructure" },
   },
   GU: {
     "底圖": { zh: "底圖", sub: "Base Map" },

@@ -74,7 +74,7 @@ import { US_DATA_SPECS } from "./usDataLayers";
 import type { UsDataKey } from "./usDataKeys";
 import { UST_DATA_SPECS, UST_NAME, type UstCc } from "./ustDataLayers";
 import type { UstAreaKey, UstDataKey } from "./ustDataKeys";
-import { Cigarette, Wifi, Video, Radio, Network, LandPlot, TrainFront, TrainTrack, Factory, Church, Landmark, HeartHandshake, Sparkles, Camera, Cross, Briefcase, Flower, Grid3x3, Building2, CalendarDays, Theater, Library, Truck, Droplet, Flame, Timer, FlaskConical, Radiation, LayoutGrid, ShieldCheck, Trash2, PlaneTakeoff, Cable, Store, Mail, PackageCheck, Users, BookOpen, ShoppingBasket, Toilet, GraduationCap, Activity, Trees, Droplets, ThermometerSun, Mountain, Castle, PartyPopper, FerrisWheel, Tent, BedDouble, UtensilsCrossed, School, University, Accessibility, Map, Shapes, Baby, BarChart3, Shield, TreePine, Sprout, Ruler, Hammer, MapPin, Signal, Waves, Route, Footprints, PawPrint, Coins, Hospital, Stethoscope, Pill, HeartPulse, Clock, AlertCircle, ShieldAlert, AlertTriangle, Crosshair, Hexagon, Gavel, Scale, Lock, MapPinned, Search, Anchor, Bike, Tornado, Wind, Cloud, Lightbulb, CloudRain, Rewind, CloudLightning, Atom, Satellite, CloudSun, Thermometer, Moon, Sunset, MessageSquareWarning, CircleDot, Car, Biohazard, TreePalm, TreeDeciduous, Flower2, GitBranch, Dam, Gauge, Container, Brush, Recycle, Shirt, Battery, ShoppingCart, Warehouse, Fish, Layers, Plane, Ban, Bus, Ship, Receipt, Coffee, SquareParking, CircleParking, Zap, Power, Spline, TowerControl, Fuel, PlugZap, Sun, Bed, Radar, Volume2, Syringe, TestTube, ShieldPlus, Wine, MonitorSmartphone, Handshake, CigaretteOff, Package, House, CarFront, Siren, Construction, Leaf, Milestone, Shovel, Signpost, TrafficCone, Turtle, TrendingDown, BrickWall, Ticket, HousePlus, CreditCard, TrendingUp, Umbrella, Languages, Vote, Mailbox, Motorbike, ScanSearch, RadioTower, ArrowLeftRight, MountainSnow, Snowflake, CableCar, DoorOpen, Tag, Map as MapIcon, UsersRound } from "lucide-react";
+import { Cigarette, Wifi, Video, Radio, Network, LandPlot, TrainFront, TrainTrack, Factory, Church, Landmark, HeartHandshake, Sparkles, Camera, Cross, Briefcase, Flower, Grid3x3, Building2, CalendarDays, Theater, Library, Truck, Droplet, Flame, Timer, FlaskConical, Radiation, LayoutGrid, ShieldCheck, Trash2, PlaneTakeoff, Cable, Store, Mail, PackageCheck, Users, BookOpen, ShoppingBasket, Toilet, GraduationCap, Activity, Trees, Droplets, ThermometerSun, Mountain, Castle, PartyPopper, FerrisWheel, Tent, BedDouble, UtensilsCrossed, School, University, Accessibility, Map, Shapes, Baby, BarChart3, Shield, TreePine, Sprout, Ruler, Hammer, MapPin, Signal, Waves, Route, Footprints, PawPrint, Coins, Hospital, Stethoscope, Pill, HeartPulse, Clock, AlertCircle, ShieldAlert, AlertTriangle, Crosshair, Hexagon, Gavel, Scale, Lock, MapPinned, Search, Anchor, Bike, Tornado, Wind, Cloud, Lightbulb, CloudRain, Rewind, CloudLightning, Atom, Satellite, CloudSun, Thermometer, Moon, Sunset, MessageSquareWarning, CircleDot, Car, Biohazard, TreePalm, TreeDeciduous, Flower2, GitBranch, Dam, Gauge, Container, Brush, Recycle, Shirt, Battery, ShoppingCart, Warehouse, Fish, Layers, Plane, Ban, Bus, Ship, Receipt, Coffee, SquareParking, CircleParking, Zap, Power, Spline, TowerControl, Fuel, PlugZap, Sun, Bed, Radar, Volume2, Syringe, TestTube, ShieldPlus, Wine, MonitorSmartphone, Handshake, CigaretteOff, Package, House, CarFront, Siren, Construction, Leaf, Milestone, Shovel, Signpost, TrafficCone, Turtle, TrendingDown, BrickWall, Ticket, HousePlus, CreditCard, TrendingUp, Umbrella, Languages, Vote, Mailbox, Motorbike, ScanSearch, RadioTower, ArrowLeftRight, MountainSnow, Snowflake, CableCar, DoorOpen, FileText, Tag, Map as MapIcon, UsersRound } from "lucide-react";
 import type { LayerVisibility, FeatureInfo } from "../types";
 import type { UpstreamRef } from "./upstreamRegistry";
 import type { StatisticsLevel } from "./regionalStatisticsLoader";
@@ -712,6 +712,8 @@ const US_DATA_ENTRY_META: Record<UsDataKey, { theme: string; group: string; zh: 
     description: "美國原住民族相關統計地區 704 處（2025 年版；不等於法定信託土地）", processing: "普查局原住民族地區界線", note: "公有領域" },
   usFireStations: { theme: "消防", group: "點位", zh: "消防站與 EMS 站", alt: "Fire & EMS Stations", icon: Flame, dataset: "us_fire_ems_stations", topics: ["美國", "消防", "緊急救護"],
     description: "美國消防站與緊急醫療站 51,864 處", processing: "地質調查局公共建物名冊取消防與救護", note: "公有領域；來源不分兩類" },
+  usSnapRetailers: { theme: "基礎建設", group: "公共生活", zh: "食物券可用店家", alt: "SNAP Retailers", icon: Store, dataset: "us_snap_retailers", topics: ["美國", "食物券", "零售"],
+    description: "美國可使用食物券（SNAP）的零售店 246,140 家（不是社福據點）", processing: "農業部食物營養局店家清單併同點重複紀錄", note: "授權未明示" },
 };
 const US_DATA_MANIFEST_ENTRIES = Object.fromEntries(US_DATA_SPECS.map((spec) => {
   const m = US_DATA_ENTRY_META[spec.key];
@@ -790,6 +792,56 @@ const STATIC_LAYER_MANIFEST = {
     params: { count: 2, kinds: ["select", "slider"] },
     description: "美國 3,144 郡租金、房價、房價指數年增率、自有住宅總值與建照戶數（單選切換）",
     topics: ["美國", "住宅", "租金", "房價", "建照"],
+  },
+  usNibrsCounty: {
+    key: "usNibrsCounty",
+    country: "US", section: { theme: "執法治安", group: "犯罪通報" },
+    ...layerName({ zh: "各郡犯罪通報", alt: "County Crime Reporting" }),
+    expandable: true,
+    color: "#38bdf8",
+    icon: FileText,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "us_nibrs_county", confidence: "HIGH" }],
+      processing: "聯邦調查局事件報告依警察機關所在郡加總",
+      note: "公有領域；沒通報的郡不補 0",
+    },
+    dataClass: "D",
+    source: {
+      kind: "custom",
+      note: "useUsCountyMetricLayer 自建 mapbox-pmtiles source；source-layer=counties",
+      staticAssets: ["./world/us_nibrs_county.pmtiles"],
+    },
+    legend: "usNibrsCounty",
+    popup: "usNibrsCounty",
+    params: { count: 2, kinds: ["select", "slider"] },
+    description: "美國各郡 2024 犯罪通報涵蓋狀態、件數與比率（不可當治安排名）",
+    topics: ["美國", "治安", "犯罪通報"],
+  },
+  usPresident2024: {
+    key: "usPresident2024",
+    country: "US", section: { theme: "人口社經", group: "選區" },
+    ...layerName({ zh: "2024 總統選舉（郡）", alt: "2024 Presidential Election" }),
+    expandable: true,
+    color: "#d6604d",
+    icon: Vote,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "us_president_2024_county", confidence: "HIGH" }],
+      processing: "投票所資料加總到郡，逐州和官方總數核對",
+      note: "授權未明示；228 郡留空",
+    },
+    dataClass: "D",
+    source: {
+      kind: "custom",
+      note: "useUsCountyMetricLayer 自建 mapbox-pmtiles source；source-layer=president_2024",
+      staticAssets: ["./world/us_president_2024_county.pmtiles"],
+    },
+    legend: "usPresident2024",
+    popup: "usPresident2024",
+    params: { count: 1, kinds: ["slider"] },
+    description: "美國 2024 總統選舉各郡兩黨得票率差距",
+    topics: ["美國", "選舉"],
   },
   usLegislativeDistricts: {
     key: "usLegislativeDistricts",
