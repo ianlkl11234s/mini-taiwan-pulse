@@ -143,5 +143,12 @@
   "legend.water.stormScaleNote": "拉到最近時，地圖上的管寬就是地底的真實管徑（1:1；圓管畫直徑、箱涵畫寬度）。",
   "legend.water.stormManholeNote": "孔蓋大小：嘉義市用來源尺寸；臺北、桃園沒有孔蓋尺寸，以常見的 0.6 m 假設。",
   "legend.water.stormCoverage": "只涵蓋臺北市、桃園市、嘉義市，其他縣市未涵蓋。",
-  "legend.water.stormMultiCellNote": "多孔管涵／箱涵（約 1,000 段）照來源寬度欄畫、不乘孔數；來源寬度可能只是單孔寬，實際總寬可能更寬。"
+  "legend.water.stormMultiCellNote": "多孔管涵／箱涵（約 1,000 段）照來源寬度欄畫、不乘孔數；來源寬度可能只是單孔寬，實際總寬可能更寬。",
+  "legend.water.taoyuanSub": "水位相對市府警戒值",
+  "legend.water.taoyuan.red": "達紅色警戒值",
+  "legend.water.taoyuan.yellow": "達黃色警戒值",
+  "legend.water.taoyuan.normal": "未達警戒值",
+  "legend.water.taoyuan.unset": "未設定警戒值",
+  "legend.water.taoyuan.stale": "超過 2 小時沒有新資料",
+  "legend.water.taoyuanNote": "每 10 分鐘一筆，從 2026-12-22 開始收集、保留 30 天。警戒值由桃園市水務局訂定。部分測站和水利署 IoT 河川站是同一站，數值起算點可能不同，不要互相比較。"
 }

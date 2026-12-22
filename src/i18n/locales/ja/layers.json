@@ -859,6 +859,7 @@
   "layer.floodSensor": "都市浸水センサー",
   "layer.iotWraRiver": "IoT 河川",
   "layer.iotWraStructure": "IoT 水利構造物",
+  "layer.taoyuanWaterLevel": "桃園市の水位観測所",
   "layer.taipeiSewer": "台北市下水道水位",
   "layer.taipeiEvacuate": "台北市避難水門",
   "layer.taipeiPumb": "台北市ポンプ場",

@@ -2406,6 +2406,7 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("rainGauge"),
           fromManifest("riverLevel"),
           fromManifest("iotWraRiver"),
+          fromManifest("taoyuanWaterLevel"),
           fromManifest("taipeiSewer"),
           fromManifest("precipRaster"),
         ],

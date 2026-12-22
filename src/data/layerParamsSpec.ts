@@ -2591,6 +2591,10 @@ const STATIC_LAYER_PARAMS_SPEC = {
     { kind: "slider", name: "stormDrainageMinScale", labelPrefix: "大小", digits: 1, default: 1.0, min: 0.5, max: 3, step: 0.1 },
     opacitySlider("stormDrainageOpacity", 0.9),
   ],
+  taoyuanWaterLevel: [
+    { kind: "slider", name: "taoyuanWaterLevelScale", labelPrefix: "大小", digits: 2, default: 1.0, min: 0.5, max: 3, step: 0.1 },
+    opacitySlider("taoyuanWaterLevelOpacity", 0.9),
+  ],
   taipeiSewer: [
     { kind: "slider", name: "taipeiSewerScale", labelPrefix: "大小", digits: 2, default: 1.0, min: 0.5, max: 3, step: 0.1 },
     opacitySlider("taipeiSewerOpacity", 0.85),

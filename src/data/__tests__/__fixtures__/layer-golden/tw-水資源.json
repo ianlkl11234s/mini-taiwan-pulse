@@ -1,5 +1,5 @@
 {
-  "count": 36,
+  "count": 37,
   "gisLayers": {
     "groundwater": {
       "layers": [
@@ -117,6 +117,12 @@
         "taipei-sewer-dot"
       ],
       "type": "taipeiSewer"
+    },
+    "taoyuanWaterLevel": {
+      "layers": [
+        "taoyuan-water-circle"
+      ],
+      "type": "taoyuanWaterLevel"
     },
     "tideSwellAlert": {
       "layers": [
@@ -8178,6 +8184,26 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.00",
+        "max": 3,
+        "min": 0.5,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.00"
+      }
+    ],
+    "taoyuanWaterLevel": [
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
       },
       {
         "label": "大小 1.00",

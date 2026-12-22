@@ -120,6 +120,7 @@ export const LAYER_COVERAGE: Partial<Record<keyof LayerVisibility, CoverageAreaI
   freewayTdcsSim: "twinCity",
   // 其他縣市
   theftTaoyuan: "taoyuan",
+  taoyuanWaterLevel: "taoyuan",
   statsTaoyuanAirportArrivals: "taoyuan",
   statsTaoyuanAirportDepartures: "taoyuan",
   statsTaoyuanAirportPassengerMovements: "taoyuan",
