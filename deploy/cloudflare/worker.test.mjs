@@ -377,7 +377,8 @@ test('Monitor 公開來源：桃機與警戒水位讀 R2 快照，過期或沒�
     const snap = (min) => () => new Response(body[name], { headers: min === null ? {} : { 'Last-Modified': new Date(Date.now() - min * 60000).toUTCString() } });
     const { res, calls } = await feed(name, snap(limit[name] - 2));
     assert.equal(res.status, 200, name);
-    assert.deepEqual(calls.map(([u]) => u), [url[name]]);
+    assert.equal(calls.length, 1);
+    assert.match(calls[0][0].replace(url[name], ''), /^\?t=\d+$/, name); // 換參數避開邊緣的 4 小時快取
     assert.ok(Math.abs(Date.now() - Date.parse(hdr(res, 'x-pulse-fetched-at')) - (limit[name] - 2) * 60000) < 5000, name);
     assert.equal((await feed(name, snap(limit[name] + 2))).res.status, 502, name);
     assert.equal((await feed(name, snap(null))).res.status, 502, name);

@@ -1305,7 +1305,7 @@ export default defineConfig({
           const url = feeds.get(req.url ?? "");
           if (!url || req.method !== "GET") return next();
           try {
-            const feed = await fetch(url, { signal: AbortSignal.timeout(14000), redirect: "error" });
+            const feed = await fetch(url.startsWith("https://data.itsmigu.com/") ? `${url}?t=${Math.floor(Date.now() / 60000)}` : url, { signal: AbortSignal.timeout(14000), redirect: "error" });
             if (!feed.ok) throw new Error("feed unavailable");
             const body = await feed.text();
             const at = Date.parse(feed.headers.get("last-modified") ?? "");
