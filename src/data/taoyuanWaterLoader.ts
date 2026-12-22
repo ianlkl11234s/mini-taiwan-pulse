@@ -56,7 +56,7 @@ export function taoyuanWaterFC(stations: readonly TaoyuanWaterStation[], t: numb
       return [{
         type: "Feature" as const,
         geometry: { type: "Point" as const, coordinates: [lng, lat] },
-        properties: { ...s, value: r.v, observed_at: new Date(r.t * 1000).toISOString(), status: taoyuanWaterStatus(r.v, s.yellow_alert_m, s.red_alert_m, t - r.t) },
+        properties: { ...s, county: "桃園市", value: r.v, observed_at: new Date(r.t * 1000).toISOString(), status: taoyuanWaterStatus(r.v, s.yellow_alert_m, s.red_alert_m, t - r.t) },
       }];
     }),
   };

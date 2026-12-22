@@ -906,7 +906,7 @@ export function TaoyuanWaterPanel({ props }: { props: Record<string, unknown> })
       </div>
       <Row label={i18n.t("popup.water.taoyuanYellow")} value={meters(yellow)} />
       <Row label={i18n.t("popup.water.taoyuanRed")} value={meters(red)} />
-      <Row field="district" value={placeTown("桃園市", String(props.town ?? ""), i18n)} />
+      <Row field="district" value={placeTown(String(props.county ?? ""), String(props.town ?? ""), i18n)} />
       {obs && <Row field="observedAt" value={formatTaiwanMinute(obs)} />}
       <div style={{ marginTop: 8, fontSize: FONT_SIZE.xs, color: t.textMuted }}>{i18n.t("popup.water.taoyuanTrend")}</div>
       {series && !failed ? (
