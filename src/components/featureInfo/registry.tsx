@@ -101,6 +101,7 @@ import {
 import { StreetTreesTaipeiDiffPanel, ProtectedTreesNationalPanel, RiversideTreesTaipeiPanel, ParksTaipeiPanel, StreetTrees3epochPanel, StreetTreesNationalPanel, TreePitsTaipeiPanel, BuildingsGbaPanel, UrbanFormGridPanel, UrbanZoningPanel, NonUrbanZoningPanel, PropertyValueAdminPanel, PropertyValueGridPanel } from "./urbanPanels";
 import { SportsVenuePanel } from "./sportsPanels";
 import { SportsEventRoutePanel, SportsEventVenuePanel } from "./sportsEventPanels";
+import { PublicGatheringPanel } from "./publicGatheringPanels";
 import {
   CulturalFacilitiesPanel, CulturalMuseumsPanel, ArtsEventsPanel, PerformingVenuesPanel,
   LibrarySeatsPanel,
@@ -610,6 +611,7 @@ export const PANEL_REGISTRY: Partial<Record<FeatureInfo["layerType"], FC<PanelPr
   // 🏟️ 運動場館
   sportsVenue: SportsVenuePanel,
   sportsEventVenue: SportsEventVenuePanel,
+  publicGathering: PublicGatheringPanel,
   sportsEventRoute: SportsEventRoutePanel,
   // 🎭 文化
   culturalFacilities: CulturalFacilitiesPanel,
@@ -876,6 +878,7 @@ export const HEADER_LABELS = extensibleRecord("featureHeaderLabels", {
   nonUrbanZoning: "非都市土地使用分區",
   sportsVenue: "運動場館",
   sportsEventVenue: "運動賽事場館",
+  publicGathering: "集會與活動",
   sportsEventRoute: "賽事路線",
   culturalFacilities: "文化設施",
   culturalMuseums: "地方文化館",

@@ -345,6 +345,7 @@ import {
 import { IXP_REGION_COLOR_EXPR } from "../data/telecomTypes";
 import { allMultiSelectBitmask, multiSelectFilter, multiSelectOpacityExpression } from "../data/multiSelectMapbox";
 import { sportsRouteColor, sportsRouteFocusColor, sportsRouteFocusFilter, sportsVenueColorExpr } from "../data/sportsEventTypes";
+import { GATHERING_RADIUS_MAX, GATHERING_STOPPED_ONLY, gatheringColorExpr } from "../data/publicGatheringTypes";
 import {
   accessibleFacilityFilter, bicycleSupportServiceFilter, disasterShelterTypeFilter,
   publicToiletTypeFilter, recyclingMaterialFilter,
@@ -3650,6 +3651,38 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
             "circle-stroke-color": ["case", approx, color, "#ffffff"] as unknown as string,
             "circle-stroke-width": ["case", approx, 1.8, 1] as unknown as number,
             "circle-stroke-opacity": ["case", approx, 1, 0.9] as unknown as number,
+          };
+        },
+      },
+    ],
+  },
+
+  // 集會與活動：hook 依篩選重算 n／main 後 setData；半徑依 n 開根號並封頂（data/publicGatheringTypes.gatheringRadius 同式）。
+  // main＝stopped（只剩取消／延期）畫灰色空心。
+  {
+    id: "publicGatherings",
+    opacityParam: "publicGatheringsOpacity",
+    sourceUrl: "./geo/_empty.geojson",
+    sourceId: "public-gatherings",
+    attribution: "彙整自政府公開清單與新聞報導標題",
+    dynamicData: true,
+    layers: [
+      {
+        suffix: "circle",
+        type: "circle",
+        layout: { "circle-sort-key": ["-", 0, ["coalesce", ["get", "n"], 0]] },
+        paint: (isDark, params) => {
+          const scale = params?.publicGatheringsScale ?? 1;
+          const color = gatheringColorExpr(isDark);
+          const stopped = ["==", ["get", "main"], GATHERING_STOPPED_ONLY];
+          const base = ["min", GATHERING_RADIUS_MAX, ["+", 3, ["*", 1.1, ["sqrt", ["max", 1, ["coalesce", ["get", "n"], 1]]]]]];
+          return {
+            "circle-radius": ["interpolate", ["linear"], ["zoom"], 6, ["*", base, 0.8 * scale], 12, ["*", base, 1.2 * scale]] as unknown as number,
+            "circle-color": color as unknown as string,
+            "circle-opacity": ["case", stopped, 0.08, 0.85] as unknown as number,
+            "circle-stroke-color": ["case", stopped, color, "#ffffff"] as unknown as string,
+            "circle-stroke-width": ["case", stopped, 1.8, 0.8] as unknown as number,
+            "circle-stroke-opacity": ["case", stopped, 1, 0.9] as unknown as number,
           };
         },
       },

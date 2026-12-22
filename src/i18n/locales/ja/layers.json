@@ -1251,6 +1251,7 @@
   "layer.waterRecreationRestrictedAreas": "水域レジャー禁止・制限区域",
   "layer.sportsEvents": "スポーツ大会の会場",
   "layer.sportsEventRoutes": "大会コース",
+  "layer.publicGatherings": "集会・イベント",
   "layer.batterySwapStations": "電動スクーター電池交換所",
   "layer.disasterResourceSites": "救災資源拠点",
   "layer.tsunamiSirens": "津波警報台",

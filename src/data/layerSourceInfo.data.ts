@@ -443,6 +443,7 @@ export const LAYER_SOURCE_INFO_DATA: Record<string, LayerSourceInfo> = extensibl
   sportsCenter: { org: "運動部（原教育部體育署）", license: "OGDL-Taiwan-1.0（政府資料開放授權條款 1.0）", from: "catalog" },
   sportsEventRoutes: { org: { key: "popup.sportsEvent.routeSource" }, asOf: "2026-12-17", from: "popup" },
   sportsEvents: { org: { key: "popup.sportsEvent.layerSource" }, asOf: "2026-12-17", from: "popup" },
+  publicGatherings: { org: { key: "popup.publicGathering.layerSource" }, from: "catalog" },
   sportsPark: { org: "運動部（原教育部體育署）", license: "OGDL-Taiwan-1.0（政府資料開放授權條款 1.0）", from: "catalog" },
   sportsPrivate: { org: "運動部（原教育部體育署）", license: "OGDL-Taiwan-1.0（政府資料開放授權條款 1.0）", from: "catalog" },
   sportsPublicOther: { org: "運動部（原教育部體育署）", license: "OGDL-Taiwan-1.0（政府資料開放授權條款 1.0）", from: "catalog" },
@@ -673,6 +674,11 @@ export const LAYER_NOTES_DATA: Record<string, SourceText[]> = extensibleRecord("
   sportsEventRoutes: [
     { "zh-TW": "路線依主辦公開路線圖、簡章路線圖或交通管制公告的路名描繪，非官方軌跡，以主辦公告為準。", en: "Routes are traced from the organizer's published course map, race guide or traffic control notice; not official tracks. The organizer's notice prevails.", ja: "コースは主催者公開のコース図・大会要項・交通規制告知の道路名から作図したもので、公式の軌跡ではありません。主催者の告知が優先します。" },
     { "zh-TW": "只含部分賽事；點選路線可看描線依據、信心與描線里程對官方里程的差距。", en: "Selected races only; click a route for the tracing basis, confidence and the difference from the official distance.", ja: "一部の大会のみ。コースをクリックすると作図根拠・信頼度・公式距離との差を表示。" },
+  ],
+  publicGatherings: [
+    { "zh-TW": "官方清單不完整；收錄公開清單與新聞提到的活動，沒列出不代表沒有。", en: "Official lists are incomplete. This covers events in public lists and news headlines; an event not listed may still take place.", ja: "公的な一覧は網羅的ではありません。公開一覧とニュース見出しにある催しを収録しており、掲載がなくても開催されないとは限りません。" },
+    { "zh-TW": "新聞來源為 Google 新聞的報導標題，只存活動名稱、日期、地點與連結。", en: "News entries come from Google News headlines; only the event name, date, place and link are stored.", ja: "ニュース由来の項目は Google ニュースの見出しから取得し、催し名・日付・場所・リンクのみ保存します。" },
+    { "zh-TW": "檔案每天更新一次；時間、地點與交通管制以主辦單位和警方公告為準。「可能影響周邊交通」是提示，不是人數。", en: "Updated once a day. Organizer and police notices prevail for times, places and traffic control. \"May affect nearby traffic\" is a hint, not a crowd count.", ja: "1 日 1 回更新。日時・場所・交通規制は主催者と警察の告知が優先します。「周辺の交通に影響の可能性」は目安で、人数ではありません。" },
   ],
   sportsEvents: [
     { "zh-TW": "點的大小、場數與點開的清單都依目前的類別、狀態、期間、月份篩選；月份不分年，期間以今天的日期計算。", en: "Point size, event count and the list all follow the current category, status, period and month filters; months ignore the year and periods count from today.", ja: "点の大きさ・大会数・一覧は現在の種目・状態・期間・月の絞り込みに従います。月は年を区別せず、期間は今日から数えます。" },

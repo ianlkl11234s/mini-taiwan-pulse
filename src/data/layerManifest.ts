@@ -105,6 +105,7 @@ import { FREEWAY_GANTRY_COLOR } from "./freewayGantryReplayTypes";
 import { FREEWAY_CMS_COLOR } from "./freewayCmsReplayTypes";
 import { TRANSIT_ACCESS_COLOR } from "./transitAccessTypes";
 import { SPORTS_EVENTS_LAYER_COLOR, SPORTS_EVENT_ROUTES_LAYER_COLOR } from "./sportsEventTypes";
+import { GATHERINGS_LAYER_COLOR } from "./publicGatheringTypes";
 import { MAPCHALLENGE_DAY04_COLOR } from "./mapchallengeDay04Types";
 import { MAPCHALLENGE_DAY05_COLOR } from "./mapchallengeDay05Types";
 import { MAPCHALLENGE_DAY06_COLOR } from "./mapchallengeDay06Types";
@@ -3701,6 +3702,28 @@ const STATIC_LAYER_MANIFEST = {
     params: { count: 2, kinds: ["slider", "slider"] },
     description: "部分運動賽事的路線（依主辦公開路線圖或簡章描繪，非官方軌跡）；點選場館時，該場館的路線會高亮。",
     topics: ["運動休閒", "路跑", "馬拉松", "賽事", "路線"],
+  },
+  // 集會與活動：R2 每日一檔（live/tw/public_gatherings/layer.geojson），一地點一點、場數依篩選在前端重算。
+  publicGatherings: {
+    key: "publicGatherings",
+    country: "TW", section: { theme: "運動休閒 Sports & Leisure", group: "賽事活動 Events" },
+    ...layerName({ zh: "集會與活動", alt: "Gatherings & Events" }),
+    expandable: true,
+    color: GATHERINGS_LAYER_COLOR,
+    icon: CalendarDays,
+    upstream: {
+      status: "pulse_only", datasets: [], derivationType: "aggregate",
+      processing: "taipei-gis-analytics public_gatherings（每日）：交通部觀光署活動、文化部藝文活動、警政署集會遊行、臺北市警察局公告、Google 新聞報導標題 → 去重、定位後同一地點合併成一筆 → R2 live/tw/public_gatherings/layer.geojson（今天起 60 天）。",
+      processingText: "彙整政府公開的活動與集會清單，以及新聞報導標題提到的活動（只存活動名稱、日期、地點與連結），同一地點的活動合併成一個點。",
+      note: "官方清單不完整，沒列出不代表沒有；「可能影響周邊交通」是提示，不是人數；沒有明確地點的活動未上圖。",
+    },
+    dataClass: "C",
+    source: { kind: "supabase", sourceId: "public-gatherings", fallbackUrl: "./geo/_empty.geojson" },
+    legend: "publicGatherings",
+    popup: "publicGathering",
+    params: { count: 5, kinds: ["multiSelect", "select", "toggle", "slider", "slider"] },
+    description: "全台接下來 60 天的集會、遶境、演唱會、市集、展覽等活動，一個地點一個點（每天更新）；顏色＝主要類別、大小＝依目前篩選算出的場數。收錄公開清單與新聞提到的活動，沒列出不代表沒有。",
+    topics: ["運動休閒", "集會", "遶境", "演唱會", "活動", "即時"],
   },
   // ══════════════════════════════════════════════════════════════
   //  Phase 2 批 2 —— 觀光 Tourism 11 層
