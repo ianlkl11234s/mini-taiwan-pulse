@@ -3,12 +3,12 @@ import { ChevronDown, ArrowLeft, MapPin, Play, Pause } from "lucide-react";
 import { fetchDisasterAlertDates, type DisasterAlertDateInfo } from "../../../data/disasterAlertLoader";
 import type { ActiveAlert } from "../../../data/alertsLoader";
 import { TopicAnalysis, type TopicInputs } from "./TopicAnalysis";
-import { topics, type Topic, type WatchValues } from "./monitorTopics";
+import { topics, topicLabel, type BriefTopic, type Topic, type WatchValues } from "./monitorTopics";
 import type { PressureIndexNow, SourceHealthSummary } from "../../../data/intelLoaders";
 import type { PowerDashboard } from "../../../data/energyLoader";
 import type { IntelQueryState } from "../../../hooks/useIntelPollingQuery";
 import { useMonitorResource } from "../../../hooks/useMonitorResource";
-import { alertRows, EventReplay, health, stamp } from "./ObservationDesk";
+import { health, stamp } from "./ObservationDesk";
 import { localDay, loadHistory, phase, type DayNotice, type AlertBounds } from "./monitorHistory";
 import type { MonitorWidgetId } from "./monitorLayout";
 import { MONITOR_CARD_META } from "./monitorCardMeta";
@@ -49,7 +49,7 @@ const emptyDates: DisasterAlertDateInfo[] = [];
 const emptyDay: DayNotice[] = [];
 const names = {
   alertBoard: "有效警報",
-  timeline: "歷史警報與回放",
+  timeline: "歷史警報",
   triage: "每日觀察 · 警報摘要",
   powerCard: "供電歷史比較",
   situationOverview: "資料來源與延遲",
@@ -135,34 +135,14 @@ function CardFinder({ jump }: { jump: (id: MonitorWidgetId) => void }) {
 export function SideNav({
   topic,
   switchTopic,
-  active,
-  go,
   jump,
-  alerts,
-  power,
-  now,
-  sources,
   showMap,
 }: {
   topic: Topic | null;
   switchTopic: (t: Topic | null) => void;
   showMap: () => void;
-  active: MonitorWidgetId | null;
-  go: (id: MonitorWidgetId | null) => void;
   jump: (id: MonitorWidgetId) => void;
-  alerts: Alerts;
-  power: Power;
-  now: number;
-  sources: Sources;
 }) {
-  const rows = alertRows(alerts, now);
-  const severe = rows.filter((r) => r.severity >= 3).length;
-  const alertState = health(alerts, now, 3);
-  const point = power.data?.status;
-  const age = now - Date.parse(point?.observed_at ?? "");
-  const powerState = health(power, now, 15);
-  const sourceState = health(sources, now, 3);
-  const issue = sources.data.degraded + sources.data.lagging;
   return (
     <div className="ms-nav">
       <nav aria-label="側欄檢視">
@@ -171,7 +151,7 @@ export function SideNav({
         </button>
         {(Object.keys(topics) as Topic[]).map((t) => (
           <button key={t} aria-pressed={topic === t} onClick={() => switchTopic(t)}>
-            {t}
+            {topicLabel(t)}
           </button>
         ))}
         <button className="ms-map" onClick={showMap}>
@@ -179,66 +159,6 @@ export function SideNav({
         </button>
         <CardFinder jump={jump} />
       </nav>
-      {!active && !topic && (
-        <div className="ms-strip">
-          <button onClick={() => go("alertBoard")}>
-            <span>有效警報</span>
-            {alertState === "已讀取" ? (
-              <>
-                <b>
-                  {rows.length}
-                  <small> 則</small>
-                </b>
-                <span className={severe ? "ms-critical" : undefined}>
-                  {rows.length ? `嚴重 ${severe} 則` : "無有效警報"}
-                </span>
-              </>
-            ) : (
-              <span className="ms-state">{alertState}</span>
-            )}
-          </button>
-          <button onClick={() => go("powerCard")}>
-            <span>全台用電</span>
-            {powerState === "已讀取" && point?.curr_load_mw != null ? (
-              <>
-                <b>
-                  {point.curr_load_mw.toLocaleString("en-US")}
-                  <small> MW</small>
-                </b>
-                <span className={age > 1200000 ? "ms-late" : undefined}>
-                  {Number.isFinite(age) && age >= 0
-                    ? age > 1200000
-                      ? "觀測已過期"
-                      : stamp(Date.parse(point.observed_at)).slice(-5) + " 觀測"
-                    : "觀測時間未知"}
-                </span>
-              </>
-            ) : (
-              <span className="ms-state">{powerState === "已讀取" ? "未涵蓋" : powerState}</span>
-            )}
-          </button>
-          <button onClick={() => go("situationOverview")}>
-            <span>正常新聞來源</span>
-            {sourceState === "已讀取" && sources.data.total ? (
-              <>
-                <b>
-                  {sources.data.ok}
-                  <small> / {sources.data.total}</small>
-                </b>
-                <span className={issue ? "ms-late" : undefined}>
-                  {issue
-                    ? `${issue} 延遲或異常`
-                    : sources.data.unknown
-                      ? `${sources.data.unknown} 未知`
-                      : "全部正常"}
-                </span>
-              </>
-            ) : (
-              <span className="ms-state">{sourceState === "已讀取" ? "未涵蓋" : sourceState}</span>
-            )}
-          </button>
-        </div>
-      )}
     </div>
   );
 }
@@ -534,18 +454,9 @@ function DayHistory({ now, locate }: { now: number; locate?: Target }) {
   );
 }
 export function SideReplay({ now, locate }: { now: number; locate?: Target }) {
-  const [demo, setDemo] = useState(false);
   return (
     <div className="mon-analysis">
-      <div className="ma-line">
-        <button aria-pressed={!demo} onClick={() => setDemo(false)}>
-          歷史警報
-        </button>
-        <button aria-pressed={demo} onClick={() => setDemo(true)}>
-          合成流域回放
-        </button>
-      </div>
-      {demo ? <EventReplay /> : <DayHistory now={now} locate={locate} />}
+      <DayHistory now={now} locate={locate} />
     </div>
   );
 }
@@ -585,7 +496,7 @@ export function TopicBrief({
 }: {
   inputs: TopicInputs;
   openWater: () => void;
-  topic: Exclude<Topic, "水情">;
+  topic: BriefTopic;
   pressure: IntelQueryState<PressureIndexNow>;
   watch: WatchValues;
   news: { day: string; count: number; severe: number; status: string };
@@ -601,7 +512,7 @@ export function TopicBrief({
         ? "時間待確認"
         : stamp(time) + (now - time > 3600000 ? " · 超過一小時" : "");
   return (
-    <section className="ms-brief" aria-label={topic + "摘要"}>
+    <section className="ms-brief" aria-label={topicLabel(topic) + "摘要"}>
       <TopicAnalysis
         inputs={inputs}
         topic={topic}

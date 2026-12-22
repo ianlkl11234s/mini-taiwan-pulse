@@ -189,8 +189,10 @@ export function recentRoads(roads: RoadEvent[], now: number) {
     ).values(),
   ];
 }
+/** 工程案名常含「封閉」（例：分區計量管網建置封閉及漏水調查），不是封路。 */
 export const blocked = (r: RoadEvent) =>
-  /封閉|封路|道路中斷|禁止通行/.test(r.title ?? "") && !/解除|開放通行|預計|取消|已排除/.test(r.title ?? "");
+  /封閉|封路|道路中斷|禁止通行/.test(r.title ?? "") &&
+  !/解除|開放通行|預計|取消|已排除|工程|採購|建置|調查/.test(r.title ?? "");
 export function roadComparison(roads: RoadEvent[] | null, now: number): EvidenceRow {
   if (!roads?.length) return { label: "道路通報", value: "—", detail: "今日 TDX 未取得可核對的事件" };
   const active = recentRoads(roads, now),

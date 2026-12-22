@@ -134,6 +134,11 @@ export async function fromOrigin(req, env, url, tag = 'origin') {
 const MONITOR_FEEDS = {
   taoyuan: { url: 'https://data.itsmigu.com/live/tw/tpe_flights/latest.csv', ttl: 60, maxAgeMin: 20, type: 'text/csv', ok: (s) => s.slice(0, 2000).includes('表訂日期') },
   wateroff: { url: 'https://web.water.gov.tw/wateroffapi/openData/export/json', ttl: 120, type: 'application/json', ok: (s) => s.trimStart().startsWith('[') },
+  // Claude 整理的說明（VM 產生、程式檢查後上傳；scripts/monitor-brief）。檔案還沒有時回 502，前端就不顯示
+  'ai-brief': { url: 'https://monitor-brief.itsmigu.com/ai-brief.json', ttl: 300, type: 'application/json', ok: (s) => s.includes('"notes"') },
+  // 氣象署公開檔（免金鑰）：36 小時縣市預報、測站現況
+  forecast: { url: 'https://cwaopendata.s3.ap-northeast-1.amazonaws.com/Forecast/F-C0032-001.json', ttl: 1800, type: 'application/json', ok: (s) => s.includes('"cwaopendata"') },
+  weather: { url: 'https://cwaopendata.s3.ap-northeast-1.amazonaws.com/Observation/O-A0003-001.json', ttl: 600, type: 'application/json', ok: (s) => s.includes('"cwaopendata"') },
   'river-levels': { url: 'https://data.itsmigu.com/live/tw/wra_river_alert_levels/latest.json', ttl: 600, maxAgeMin: 2880, type: 'application/json', ok: (s) => s.trimStart().startsWith('[') },
 };
 export async function monitorFeed(req, name) {
