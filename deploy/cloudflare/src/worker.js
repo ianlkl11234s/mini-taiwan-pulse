@@ -143,8 +143,10 @@ export async function monitorFeed(req, name) {
   if (req.method !== 'GET') return new Response('Method Not Allowed', { status: 405, headers: { ...head, Allow: 'GET' } });
   // 上游偶爾很快就拒絕海外節點：共 14 秒預算內重試一次；逾時就不再試
   const signal = AbortSignal.timeout(14000);
+  // data.itsmigu.com 會把 .csv 在邊緣快取 4 小時（蓋掉物件自己的 60 秒）：快照網址每個 ttl 換一次參數，才讀得到新檔
+  const target = feed.maxAgeMin ? `${feed.url}?t=${Math.floor(Date.now() / (feed.ttl * 1000))}` : feed.url;
   for (let attempt = 1; ; attempt++) try {
-    const r = await fetch(feed.url, { redirect: 'manual', signal, headers: { 'User-Agent': 'mini-taiwan-pulse-worker/1.0' }, cf: { cacheEverything: true, cacheTtlByStatus: { '200': feed.ttl, '201-599': 0 } } });
+    const r = await fetch(target, { redirect: 'manual', signal, headers: { 'User-Agent': 'mini-taiwan-pulse-worker/1.0' }, cf: { cacheEverything: true, cacheTtlByStatus: { '200': feed.ttl, '201-599': 0 } } });
     if (r.status !== 200) throw new Error(`upstream ${r.status}`);
     const at = Date.parse(r.headers.get('last-modified') ?? '');
     if (feed.maxAgeMin && !(Date.now() - at <= feed.maxAgeMin * 60000)) throw new Error('stale snapshot');
