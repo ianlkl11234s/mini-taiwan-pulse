@@ -143,5 +143,12 @@
   "legend.water.stormScaleNote": "Fully zoomed in, the drawn width equals the real underground pipe size (1:1; diameter for round pipes, width for box culverts).",
   "legend.water.stormManholeNote": "Cover size: Chiayi City uses the source value; Taipei and Taoyuan give none, so a typical 0.6 m cover is assumed.",
   "legend.water.stormCoverage": "Covers Taipei, Taoyuan and Chiayi City only; other counties are not covered.",
-  "legend.water.stormMultiCellNote": "Multi-cell pipes and culverts (about 1,000 segments) use the source width field as is, not multiplied by cells; it may be a single cell's width, so the real total can be wider."
+  "legend.water.stormMultiCellNote": "Multi-cell pipes and culverts (about 1,000 segments) use the source width field as is, not multiplied by cells; it may be a single cell's width, so the real total can be wider.",
+  "legend.water.taoyuanSub": "Water level against the city's alert values",
+  "legend.water.taoyuan.red": "At or above red alert",
+  "legend.water.taoyuan.yellow": "At or above yellow alert",
+  "legend.water.taoyuan.normal": "Below alert values",
+  "legend.water.taoyuan.unset": "No alert values set",
+  "legend.water.taoyuan.stale": "No new data for over 2 hours",
+  "legend.water.taoyuanNote": "One reading every 10 minutes, collected since 22 Dec 2026 and kept for 30 days. Alert values are set by Taoyuan's Department of Water Resources. Some stations also appear in the IoT River Sensors layer; their reference levels may differ, so do not compare the values."
 }

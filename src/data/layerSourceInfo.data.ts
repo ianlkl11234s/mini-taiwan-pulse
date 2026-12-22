@@ -210,6 +210,7 @@ export const LAYER_SOURCE_INFO_DATA: Record<string, LayerSourceInfo> = extensibl
   industrialStorageTank: { org: "OpenStreetMap contributors", license: "ODbL 1.0", url: "https://overpass-api.de/api/interpreter", from: "catalog" },
   insuranceInstitutions: { org: { "zh-TW": "財團法人保險事業發展中心、中華民國保險代理人商業同業公會", en: { key: "enum.atlasOrg.insuranceBodies" }, ja: { key: "enum.atlasOrg.insuranceBodies" } }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/122361", asOf: "2026-10-24", from: "legend" },
   internetExchangePoints: { org: "Packet Clearing House (PCH)", license: "CC BY-NC-SA 3.0（使用時保留來源與授權）", url: "https://www.pch.net/ixp/data", from: "catalog" },
+  taoyuanWaterLevel: { org: "桃園市政府水務局", license: "政府資料開放授權條款 1.0", url: "https://data.gov.tw/dataset/178962", from: "catalog" },
   iotWraRiver: { org: "經濟部水利署", url: "https://opendata.wra.gov.tw/api/v2/73c4c3de-4045-4765-abeb-89f9f9cd5ff0?sort=_importdate+desc&format=JSON", from: "catalog" },
   iotWraStructure: { org: "水利署地理資訊中心 GIC", license: "政府資料開放授權條款 1.0", url: "https://gic.wra.gov.tw/gis/gic/API/Google/DownLoad.aspx?fname=SWRESOIR&filetype=SHP", from: "catalog" },
   iowStructureMonitoring: { org: { "zh-TW": "經濟部水利署", en: { key: "enum.atlasOrg.wra" }, ja: { key: "enum.atlasOrg.wra" } }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/142981", from: "legend" },

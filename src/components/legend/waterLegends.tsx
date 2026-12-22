@@ -6,6 +6,7 @@ import { RADIUS, FONT_SIZE } from "../../styles/designTokens";
 import { JP_WATER_FACILITY_CATEGORIES, JP_WATER_LAYER_CONTRACT } from "../../data/jpWaterTypes";
 import { RESERVOIR_ALERT_LEGEND, RESERVOIR_CAPACITY_LEGEND_WAN, RESERVOIR_WATER_COLOR, reservoirAlertCss, reservoirCapacityRadius } from "../../map/r6FlatEncodings";
 import { DRINKING_WATER_ZONE_TYPES, ENVIRONMENT_LAYER_COLORS, RIVER_RPI_CLASSES, RIVER_RPI_NO_DATA_COLOR, WATER_QUALITY_STATION_TYPES } from "../../data/environmentLayerTypes";
+import { TAOYUAN_WATER_COLORS, TAOYUAN_WATER_STATUS_KEYS } from "../../data/taoyuanWaterLoader";
 import { floodScenarioAt, floodScenarioLabel } from "../../data/floodScenarios";
 import { useLocale } from "../../state/localeStore";
 import { usePrecipRasterStatus } from "../../data/precipRasterStatus";
@@ -260,6 +261,19 @@ const TAIPEI_SEWER_CATS: { color: string; label: string; key?: MessageKey }[] = 
   { color: "#fde047", label: "2–3 m" },
   { color: "#3b82f6", label: "≥ 3 m 安全", key: "legend.water.sewerSafe" },
 ];
+
+export function TaoyuanWaterLegend() {
+  const t = useLegendTheme();
+  const i18n = useLocale();
+  return (
+    <div>
+      <LegendTitle zh={layerTitle("taoyuanWaterLevel", i18n)} en="Taoyuan Water Level" />
+      <div style={{ fontSize: FONT_SIZE.xs, color: t.textMuted, marginBottom: 3 }}>{i18n.t("legend.water.taoyuanSub")}</div>
+      <FireCatRows cats={(["red", "yellow", "normal", "unset", "stale"] as const).map((k) => ({ color: TAOYUAN_WATER_COLORS[k], label: i18n.t(TAOYUAN_WATER_STATUS_KEYS[k]) }))} />
+      <LegendNote style={{ marginTop: 4, lineHeight: 1.3 }}>{i18n.t("legend.water.taoyuanNote")}</LegendNote>
+    </div>
+  );
+}
 
 export function TaipeiSewerLegend() {
   const t = useLegendTheme();

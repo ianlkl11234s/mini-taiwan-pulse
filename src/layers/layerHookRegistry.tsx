@@ -40,7 +40,7 @@ import {
   TaipeiSewerHost, TaipeiEvacuateHost, TaipeiPumbHost, PrecipRasterHost,
   RiverLevelHost, MarineObservationHost, GroundwaterWellsHost, GroundwaterHost,
   TwMarineHeatwavesHost, TwCoralBleachingHeatStressHost,
-  IotWraRiverHost, IotWraStructureHost,
+  IotWraRiverHost, TaoyuanWaterHost, IotWraStructureHost,
 } from "./hosts/waterHosts";
 import { NewsEventsHost, NewsTimelineHost } from "./hosts/newsHosts";
 import { CouncilDistrictsHost, ElectionEventsHost, PollingStationsHost } from "./hosts/politicsHosts";
@@ -151,6 +151,7 @@ export const LAYER_HOOK_REGISTRY: readonly LayerHookEntry[] = slottedList<LayerH
   { id: "useGroundwaterWellsLayer", keys: ["groundwaterWells"], Host: GroundwaterWellsHost },
   { id: "useGroundwaterLayer", keys: ["groundwater"], Host: GroundwaterHost },
   { id: "useIotWraRiverLayer", keys: ["iotWraRiver"], Host: IotWraRiverHost },
+  { id: "useTaoyuanWaterLayer", keys: ["taoyuanWaterLevel"], Host: TaoyuanWaterHost },
   { id: "useIotWraStructureLayer", keys: ["iotWraStructure"], Host: IotWraStructureHost },
 
   // ── 新聞事件資料層（L908；時間過濾在下方 useNewsTimeline，原 L1062）──

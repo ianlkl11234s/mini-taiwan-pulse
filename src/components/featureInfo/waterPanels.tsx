@@ -6,6 +6,7 @@ import { FLOOD_HAZARD_SOURCE } from "../../data/floodScenarios";
 import { fetchRiverLevelTimeseries } from "../../data/riverLevelLoader";
 import { fetchGroundwaterTimeseries, formatGroundwaterDelta24h } from "../../data/groundwaterLoader";
 import { fetchRainGaugeTimeseries } from "../../data/rainGaugeLoader";
+import { TAOYUAN_WATER_COLORS, TAOYUAN_WATER_STATUS_KEYS, fetchTaoyuanWaterDay, type TaoyuanWaterStatus } from "../../data/taoyuanWaterLoader";
 import { fetchIotWraTimeseries } from "../../data/iotWraRiverLoader";
 import { BRIDGE_TABLE_URL } from "../../data/bridgeRainThresholds";
 import type { ReservoirContext } from "../../data/reservoirContextLoader";
@@ -866,6 +867,58 @@ function IotReadingBlock({
  * 24h 曲線：get_iot_wra_timeseries（gis-platform 534，每小時一點＋尾端最新讀值），
  * 一站可有多測項，依 physical_quantity_id 只畫 popup 顯示的那一項。
  */
+export function TaoyuanWaterPanel({ props }: { props: Record<string, unknown> }) {
+  const t = useFeatureTheme();
+  const i18n = useLocale();
+  const stationId = String(props.station_id ?? "");
+  const obs = String(props.observed_at ?? "");
+  const value = Number(props.value);
+  const status = String(props.status ?? "stale") as TaoyuanWaterStatus;
+  const num = (v: unknown) => (v === null || v === undefined || v === "" ? null : Number(v));
+  const yellow = num(props.yellow_alert_m), red = num(props.red_alert_m);
+  const color = TAOYUAN_WATER_COLORS[status];
+  const meters = (v: number | null) => (v === null ? i18n.t("popup.water.taoyuanUnset") : `${v.toFixed(2)} m`);
+  const dateKey = obs ? new Date(Date.parse(obs) + 8 * 3600_000).toISOString().slice(0, 10) : "";
+
+  const [series, setSeries] = useState<SparklinePoint[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    if (!dateKey) return;
+    let cancelled = false;
+    setSeries(null);
+    setFailed(false);
+    fetchTaoyuanWaterDay(dateKey)
+      .then((rows) => { if (!cancelled) setSeries(rows.find((r) => r.station_id === stationId)?.readings ?? []); })
+      .catch((e) => { console.warn("[TaoyuanWater] day fetch failed:", e); if (!cancelled) setFailed(true); });
+    return () => { cancelled = true; };
+  }, [stationId, dateKey]);
+
+  return (
+    <>
+      <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 6 }}>
+        <div style={{ width: 10, height: 10, borderRadius: RADIUS.full, background: color, flexShrink: 0 }} />
+        <div style={{ fontSize: FONT_SIZE.lg, fontWeight: 700, color: t.textStrong }}>{String(props.name ?? i18n.t("popup.water.unnamedStation"))}</div>
+      </div>
+      <div style={{ display: "flex", alignItems: "baseline", gap: 8, padding: "6px 8px", background: t.bgSubtle, borderRadius: RADIUS.md }}>
+        <span style={{ fontSize: FONT_SIZE.xxl, fontWeight: 700, color: t.textStrong }}>{value.toFixed(2)}</span>
+        <span style={{ fontSize: FONT_SIZE.sm, color: t.textDefault }}>{i18n.t("popup.water.levelUnit")}</span>
+        <span style={{ marginLeft: "auto", fontSize: FONT_SIZE.sm, color: t.textDefault }}>{i18n.t(TAOYUAN_WATER_STATUS_KEYS[status])}</span>
+      </div>
+      <Row label={i18n.t("popup.water.taoyuanYellow")} value={meters(yellow)} />
+      <Row label={i18n.t("popup.water.taoyuanRed")} value={meters(red)} />
+      <Row field="district" value={placeTown("桃園市", String(props.town ?? ""), i18n)} />
+      {obs && <Row field="observedAt" value={formatTaiwanMinute(obs)} />}
+      <div style={{ marginTop: 8, fontSize: FONT_SIZE.xs, color: t.textMuted }}>{i18n.t("popup.water.taoyuanTrend")}</div>
+      {series && !failed ? (
+        <TimeseriesSparkline data={series} unit="m" lineColor={TAOYUAN_WATER_COLORS.normal} warningValue={red ?? yellow} warningLabel={i18n.t(red !== null ? "popup.water.taoyuanRed" : "popup.water.taoyuanYellow")} gapSec={3600} height={120} />
+      ) : (
+        <div role="status" style={{ fontSize: FONT_SIZE.sm, color: t.textDim, padding: "8px 4px", textAlign: "center" }}>{i18n.t(failed ? "popup.water.taoyuanTrendFailed" : "popup.common.loading")}</div>
+      )}
+    </>
+  );
+}
+
+/** IoT 河川水位站 */
 export function IotWraRiverPanel({ props }: { props: Record<string, unknown> }) {
   const t = useFeatureTheme();
   const i18n = useLocale();

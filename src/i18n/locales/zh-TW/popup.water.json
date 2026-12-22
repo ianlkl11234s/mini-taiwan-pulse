@@ -209,5 +209,10 @@
   "popup.water.stormShapeBox": "箱涵",
   "popup.water.stormShapeDitch": "明溝",
   "popup.water.stormCells": "孔數",
-  "popup.water.stormCellsValue": "{n} 孔（地圖畫來源寬度欄，未乘孔數）"
+  "popup.water.stormCellsValue": "{n} 孔（地圖畫來源寬度欄，未乘孔數）",
+  "popup.water.taoyuanUnset": "未設定",
+  "popup.water.taoyuanYellow": "黃色警戒值",
+  "popup.water.taoyuanRed": "紅色警戒值",
+  "popup.water.taoyuanTrend": "當天水位",
+  "popup.water.taoyuanTrendFailed": "當天水位載入失敗"
 }

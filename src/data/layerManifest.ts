@@ -10304,6 +10304,31 @@ const STATIC_LAYER_MANIFEST = {
     topics: ["水資源", "水工結構", "IoT", "即時"],
   },
 
+  taoyuanWaterLevel: {
+    key: "taoyuanWaterLevel",
+    country: "TW", section: { theme: "水資源 Water", group: "水位與雨量 Water Level & Rainfall" },
+    ...layerName({ zh: "桃園水位站", alt: "Taoyuan Water Level" }),
+    expandable: true,
+    color: "#3b82f6",
+    icon: Waves,
+    upstream: {
+      status: "catalog_missing",
+      datasets: [],
+      processing: "data-collectors taoyuan_water_level：data.gov.tw 178962（桃園市政府水務局）每 10 分鐘 → live.taoyuan_water_level → RPC get_taoyuan_water_day。",
+      note: "即時水位無 analytics catalog 對應文件；保留 30 天，正本在 S3。",
+    },
+    dataClass: "D",
+    source: {
+      kind: "custom",
+      note: "useTaoyuanWaterLayer：Supabase RPC get_taoyuan_water_day → 自建 source taoyuan-water + 1 layer taoyuan-water-circle —— 非 OVERLAY_REGISTRY",
+    },
+    legend: "taoyuanWaterLevel",
+    popup: "taoyuanWaterLevel",
+    params: { count: 2, kinds: ["slider", "slider"] },
+    description: "桃園市自建水位站：顏色表示水位是否達到市府黃色、紅色警戒值",
+    topics: ["水資源", "河川", "淹水", "即時"],
+  },
+
   // 北市三層走同一支 wicTaipeiLoader 的三個 RPC（get_taipei_{sewer,evacuate,pumb}_latest）。
   taipeiSewer: {
     key: "taipeiSewer",
