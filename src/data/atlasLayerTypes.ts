@@ -8,9 +8,9 @@
  * ⚠️ 表達式不得含 ["zoom"]：zoom 只能在最外層 interpolate/step。
  */
 import { allMultiSelectBitmask, multiSelectFilter, selectedMultiSelectValues } from "./multiSelectMapbox";
-import { ATLAS_LAYER_COLORS, ATLAS_SLOPELAND_DARK } from "./atlasLayerColors";
+import { ATLAS_LANDSLIDE_SENSITIVE_DARK, ATLAS_LAYER_COLORS, ATLAS_SLOPELAND_DARK } from "./atlasLayerColors";
 
-export { ATLAS_LAYER_COLORS, ATLAS_SLOPELAND_DARK };
+export { ATLAS_LANDSLIDE_SENSITIVE_DARK, ATLAS_LAYER_COLORS, ATLAS_SLOPELAND_DARK };
 
 export type AtlasLayerKey = keyof typeof ATLAS_LAYER_COLORS;
 
@@ -607,7 +607,7 @@ export const LAND_CHANGE_YEARS = [107, 108, 109, 110, 111, 112] as const;
 /** G53 批 1：analytics PMTiles 不帶 source_org／license 欄，popup 由 atlasPanels 依常數自掛 SourceFooter
  *  （FeatureInfoPanel 的中央 SourceFooter 跳過這些 layerType，否則會誤顯示「來源資訊待補」）。 */
 export const G53_SELF_FOOTER_KEYS = [
-  "postMailboxes", "debrisFlowPotential", "swcSpecialZones", "slopelandSwcAct", "landUseChangeMonitoring",
+  "postMailboxes", "debrisFlowPotential", "swcSpecialZones", "slopelandSwcAct", "landslideSensitiveZones", "landUseChangeMonitoring",
   "motorcycleInspectionStations", "antivenomHospitals", "freewayHundredMeterStakes",
   // G53 批 2／3（2026-11-10）
   "broadcastTransmitters", "tedsGridEmissions", "pollutionControlZones", "landslideEventCatalog", "wraDisasterCctv", "traLevelCrossings", "vegetationForestTypes", "iOceanSightings", "iOceanFishing", "fireworksSites", "vehicleInspectionOffices",
@@ -1128,6 +1128,7 @@ export const ATLAS_NOTES = {
   broadcastTransmitters: "國家通訊傳播委員會公告的 FM 廣播電臺 290 座、AM 廣播電臺 136 座與電波監測站 21 站。點是發射機位置；同一站址常有多座電臺共用（FM 245 址、AM 92 址），點會重疊，放大後逐一點選。1 座經度筆誤（102→120）已依地址修正。電臺類別（甲、乙、丙等）照來源原文；「海外電臺」是對海外播音的 AM 發射站。",
   landUseChangeMonitoring: "內政部國土管理署國土利用監測的衛星影像變異點 107–112 年共 143,891 處，是「疑似變異」，不是查報確認的違規。依變異類別上色（裸露地占 88%）；同一地點可能在不同年度各出現一次。拉遠時畫六角格（每格約 5 km²），顏色深淺是格內變異處數；六角格跟著類別篩選，只篩年度時改用分年數，兩者都篩時只照類別。放大後畫逐點與範圍面。107 年原為 TWD67，已轉換。",
   debrisFlowPotential: "水保署 115 年度土石流潛勢溪流 1,753 條，可切換溪流線、影響範圍（1,894 區，一溪可有多個溢流點）、集水區；三者都依風險等級上色。拉遠到 11 級以下另畫溪流中點，標示位置。涵蓋 17 縣市，新竹市、嘉義市、澎湖、金門、連江沒有潛勢溪流。影響範圍的保全住戶門牌清單不收。溪流編號年度會改編，對照舊警戒紀錄用舊編號（popup）。",
+  landslideSensitiveZones: "地調所依地質法公告的山崩與地滑地質敏感區，本島 19 縣市、168,736 個範圍（2014–2016 年公告；臺南、嘉義、高雄為 2021–2022 年變更後版本）。澎湖、金門、連江沒有公告。範圍依過去的崩塌與地形劃設，代表開發前要先做地質調查，不是崩塌預測；個別土地以主管機關查詢為準。",
   slopelandSwcAct: "水保署公告的水土保持法山坡地範圍（115 年版），15 縣市合計約 192.7 萬公頃。不含六都（臺北、新北、桃園、臺中、臺南、高雄由市府自行公告）與澎湖縣（來源沒有）。來源檔沒有附座標系統，依 TWD97 處理並以金門、連江位置驗證。範圍以公告為準，僅供參考，不構成個別土地的法規判斷。",
   swcSpecialZones: "農業部農村發展及水土保持署公告的特定水土保持區 66 區（115 年度，合計約 13,454 公頃），分布 14 縣市。分類依計畫名稱；劃定依據是依水土保持法第 16 條各款推定（來源沒有代碼表）。公告面積與圖形面積約差 1.5%。範圍與管制以公告為準，僅供參考。",
   freewayHundredMeterStakes: "交通部高速公路局國道百公尺里程樁 10,082 支（KML 2019-11 版＋國 4 豐潭延伸段、國 2 甲 CSV），每 100 m 一支、不分方向，含國道 1–10 號、國 2 甲、國 3 甲、台 2 己、南港聯絡道。與「國道交通標誌」的里程牌（指 45，公里牌）是不同設施。拉遠時畫密度熱區，放大後畫樁位。高程有 122 支空白。",

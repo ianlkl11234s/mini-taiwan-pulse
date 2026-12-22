@@ -372,7 +372,7 @@ import {
   ANNUAL_MIN_ZOOM, LANDSLIDE_LAYER_COLORS, annualYearFilter, annualYearInNewFile, dodRiskColorExpr, dodYearFilter, highwayCategoryColorExpr, highwayDisasterFilter,
 } from "../data/landslideTypes";
 import {
-  ANIMAL_STATUS_OPTIONS, ATLAS_LAYER_COLORS, ATLAS_SLOPELAND_DARK, BEACH_LEVEL_OPTIONS, FLOOD_INFO_SOURCE_OPTIONS, FLOOD_YEARS, FREEWAY_SIGN_GROUP_OPTIONS,
+  ANIMAL_STATUS_OPTIONS, ATLAS_LAYER_COLORS, ATLAS_LANDSLIDE_SENSITIVE_DARK, ATLAS_SLOPELAND_DARK, BEACH_LEVEL_OPTIONS, FLOOD_INFO_SOURCE_OPTIONS, FLOOD_YEARS, FREEWAY_SIGN_GROUP_OPTIONS,
   FREEWAY_SIGNS_MIN_ZOOM, GATE_KIND_OPTIONS, INTERCHANGE_TYPE_OPTIONS, ISOLATION_CAUSE_OPTIONS, MILEPOSTS_MIN_ZOOM, MONITORED_MIN_ZOOM,
   MONITOR_SERIES_OPTIONS, PLACE_CATEGORY_OPTIONS, PLACE_NAMES_MIN_ZOOM, POLLUTION_LEVEL_OPTIONS, ROAD_SIGN_SERIES_OPTIONS,
   ROAD_SIGNS_POINT_MIN_ZOOM, ROAD_SIGNS_TILE_MIN_ZOOM, RURAL_COMMUNITY_OPTIONS, RURAL_MIN_ZOOM, STRANDING_YEARS,
@@ -12790,6 +12790,19 @@ const ATLAS_OVERLAYS: OverlayConfig[] = [
         return dark ? { ...base, "fill-color": ATLAS_SLOPELAND_DARK.color, "fill-opacity": Math.min(1, Number(base["fill-opacity"]) * ATLAS_SLOPELAND_DARK.opacityFactor) } : base;
       },
     } : l)),
+  },
+  {
+    id: "landslideSensitiveZones", sourceUrl: "./geo/gsmma_landslide_sensitive_zones_20221226.pmtiles", sourceId: "landslide-sensitive-zones",
+    pmtiles: { sourceLayer: "landslide_sensitive", minzoom: 6, maxzoom: 13 },
+    attribution: `經濟部地質調查及礦業管理中心 山崩與地滑地質敏感區（data.gov.tw 27744）· ${OGDL_ATTR}`, rebuildOnParamChange: ["fill", "outline"],
+    // 16.9 萬個小範圍：縮小時外框會蓋過填色，z10 起才畫
+    layers: polygonLayers("landslideSensitiveZones", ATLAS_LAYER_COLORS.landslideSensitiveZones, 0.45).map((l) => (l.suffix === "outline" ? { ...l, minzoom: 10 } : {
+      ...l,
+      paint: (dark: boolean, p?: Record<string, number>) => {
+        const base = l.paint(dark, p);
+        return dark ? { ...base, "fill-color": ATLAS_LANDSLIDE_SENSITIVE_DARK.color, "fill-opacity": Math.min(1, Number(base["fill-opacity"]) * ATLAS_LANDSLIDE_SENSITIVE_DARK.opacityFactor) } : base;
+      },
+    })),
   },
   {
     id: "swcSpecialZones", sourceUrl: "./urban/swc_special_zones_115.pmtiles", sourceId: "swc-special-zones",

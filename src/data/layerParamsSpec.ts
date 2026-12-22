@@ -4987,6 +4987,7 @@ const STATIC_LAYER_PARAMS_SPEC = {
   ],
   landUseChangeMonitoring: [opacitySlider("landUseChangeMonitoringOpacity", 0.7), scaleSlider("landUseChangeMonitoringScale", 1)],
   slopelandSwcAct: [opacitySlider("slopelandSwcActOpacity", 0.3)],
+  landslideSensitiveZones: [opacitySlider("landslideSensitiveZonesOpacity", 0.45)],
   swcSpecialZones: [opacitySlider("swcSpecialZonesOpacity", 0.45)],
   // 國道靜態批（2026-11-24）
   freewaySpecialSections: [

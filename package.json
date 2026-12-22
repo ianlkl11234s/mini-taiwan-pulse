@@ -1,7 +1,7 @@
 {
   "name": "mini-taiwan-pulse",
   "private": true,
-  "version": "2.71.0",
+  "version": "2.72.0",
   "type": "module",
   "packageManager": "npm@11.4.2",
   "scripts": {
@@ -25,6 +25,7 @@
     "check": "npm run check:harness && npm run check:entry-docs && npm run check:changelog && npm run check:lint && npm run check:inventory && npm run check:coral && npm run check:worker && npm run check:monitor && npm run check:warehouse-gate && npm run check:asset-refs && npm run check:build && npm run check:test && npm run check:assets",
     "merge:develop": "node scripts/dev/merge-develop.mjs",
     "pulse": "node scripts/dev/pulse.mjs",
+    "monitor:brief": "vite-node --script scripts/monitor-brief/run.ts",
     "test:manifest": "vitest run src/components/sidebar/__tests__/layerConsistency.test.ts src/data/__tests__/layerManifest.test.ts src/state/__tests__/layerParamsStore.test.ts",
     "guide": "node scripts/dev/guide.mjs",
     "dashboard": "node scripts/dev/dashboard.mjs",

@@ -5,18 +5,29 @@ import { useMonitorResource } from "../../../hooks/useMonitorResource";
 import type { EvidenceRow } from "./topicEvidence";
 import type { Basin } from "./waterEvidence";
 import { localDay } from "./monitorHistory";
+import { parseBrief } from "./aiBrief";
+import { parseForecast, parseObservation } from "./weather";
 
-async function read(name: string) {
-  const text = await withLoading(
+async function readFeed(name: string) {
+  return withLoading(
     "monitor:public:" + name,
     "公開觀測資料",
-    fetch("/api/monitor/" + name, { credentials: "omit", cache: "no-store" }).then((r) => {
+    fetch("/api/monitor/" + name, { credentials: "omit", cache: "no-store" }).then(async (r) => {
       if (!r.ok) throw new Error("公開來源讀取失敗");
-      return r.text();
+      // 台灣 VM 抓到這份資料的時間；沒有這個標頭時不猜
+      return { text: (await r.text()).trim(), at: Date.parse(r.headers.get("X-Pulse-Fetched-At") ?? "") };
     }),
   );
-  return text.trim();
 }
+const read = async (name: string) => (await readFeed(name)).text;
+/** 說明檔可能還沒產生，讀不到是正常情況，不當成錯誤 */
+export const readAiBrief = cachedOnce(async () => {
+  try {
+    return parseBrief(await read("ai-brief"));
+  } catch {
+    return null;
+  }
+}, 5 * 60000);
 type Fields = Record<string, string>;
 function records(text: string, required: string) {
   const rows = JSON.parse(text);
@@ -24,6 +35,8 @@ function records(text: string, required: string) {
     throw new Error("公開資料格式異動");
   return rows as Fields[];
 }
+export const getForecast = cachedOnce(async () => parseForecast(await read("forecast")), 30 * 60000);
+export const getWeather = cachedOnce(async () => parseObservation(await read("weather")), 10 * 60000);
 export const getOutages = cachedOnce(async () => records(await read("wateroff"), "案件編號"), 120000);
 export const getThresholds = cachedOnce(
   async () => records(await read("river-levels"), "水位站名"),
@@ -61,6 +74,12 @@ const normalize = (s: string) =>
     .trim()
     .replace(/台/g, "臺")
     .replace(/[（(]即時[）)]$/, "");
+/** 警戒值對照列：來源沒讀到時不可寫成「0 站配對」 */
+export function thresholdSummary(status: string, matched: number) {
+  if (status === "ready")
+    return { count: matched + " 站配對", empty: "沒有可唯一核對的流域與站名，無法判定。" };
+  return { count: "—", empty: status === "unknown" ? "讀取水利署警戒值中" : "警戒值未取得，無法比對。" };
+}
 export function stationThresholds(b: Basin, rows: Fields[]) {
   const checked = [];
   for (const r of b.rivers) {
@@ -125,38 +144,49 @@ export function airportRows(text: string) {
     ];
   });
 }
-const airport = cachedOnce(
-  async () => ({ at: Date.now(), rows: airportRows(await read("taoyuan")) }),
+export const airport = cachedOnce(
+  async () => {
+    const { text, at } = await readFeed("taoyuan");
+    if (!Number.isFinite(at)) throw new Error("班表缺擷取時間");
+    return { at, rows: airportRows(text) };
+  },
   120000,
 );
-export function flightSummary(feed: Awaited<ReturnType<typeof airport>>, now: number): EvidenceRow {
+/** 台灣 VM 每 5 分鐘抓一次；連續漏幾輪才算過期（與 worker 的 maxAgeMin 一致） */
+const FLIGHT_MAX_AGE_MS = 20 * 60000;
+export interface FlightCounts {
+  total: number;
+  valid: number;
+  delayed: number;
+  cancelled: number;
+}
+/** null＝當日班表未就緒或擷取已過期 */
+export function flightCounts(feed: Awaited<ReturnType<typeof airport>>, now: number): FlightCounts | null {
+  if (
+    now - feed.at > FLIGHT_MAX_AGE_MS ||
+    !feed.rows.some((r) => Number.isFinite(r.scheduled) && localDay(r.scheduled) === localDay(now))
+  )
+    return null;
   const rows = feed.rows.filter(
     (r) => r.scheduled >= now && r.scheduled < now + 3 * 3600000 && !/已到|已飛|出發|抵達機坪/.test(r.status),
   );
   const unique = [...new Map(rows.map((r) => [[r.dep, r.number, r.scheduled].join("|"), r])).values()];
   const valid = unique.filter((r) => Number.isFinite(r.expected) && !/取消|未定|停飛/.test(r.status));
-  const delayed = valid.filter((r) => r.expected - r.scheduled >= 15 * 60000);
-  const cancel = unique.filter((r) => /取消|停飛/.test(r.status));
+  return {
+    total: unique.length,
+    valid: valid.length,
+    delayed: valid.filter((r) => r.expected - r.scheduled >= 15 * 60000).length,
+    cancelled: unique.filter((r) => /取消|停飛/.test(r.status)).length,
+  };
+}
+export function flightSummary(feed: Awaited<ReturnType<typeof airport>>, now: number): EvidenceRow {
+  const c = flightCounts(feed, now);
+  if (!c) return { label: "桃機預計異動", value: "—", detail: "當日班表未就緒或擷取已過期" };
   const at = new Date(feed.at + 28800000).toISOString().slice(11, 16);
-  if (
-    now - feed.at > 5 * 60000 ||
-    !feed.rows.some((r) => Number.isFinite(r.scheduled) && localDay(r.scheduled) === localDay(now))
-  )
-    return { label: "桃機預計異動", value: "—", detail: "當日班表未就緒或擷取已過期" };
   return {
     label: "桃機預計異動",
-    value: valid.length ? delayed.length + " 筆" : "—",
-    detail:
-      at +
-      " 讀取 · 未來 3 小時表訂起降 " +
-      unique.length +
-      " 筆，" +
-      valid.length +
-      " 筆可比，預計晚至少 15 分鐘 " +
-      delayed.length +
-      " 筆、取消 " +
-      cancel.length +
-      " 筆。按航班號計，含共掛，非實際延誤率。",
+    value: c.valid ? c.delayed + " 筆" : "—",
+    detail: `${at} 擷取 · 未來 3 小時表訂起降 ${c.total} 筆，${c.valid} 筆可比，預計晚至少 15 分鐘 ${c.delayed} 筆、取消 ${c.cancelled} 筆。按航班號計，含共掛，非實際延誤率。`,
   };
 }
 export function useFlightEvidence(open: boolean, now: number): EvidenceRow[] {

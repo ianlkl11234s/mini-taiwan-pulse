@@ -8752,6 +8752,13 @@
   ]
  },
  {
+  "key": "landslideSensitiveZones",
+  "country": "TW",
+  "datasets": [
+   "gsmma_landslide_sensitive_zones"
+  ]
+ },
+ {
   "key": "largeLandslideSites",
   "country": "TW",
   "datasets": [

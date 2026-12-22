@@ -129,23 +129,37 @@ export async function fromOrigin(req, env, url, tag = 'origin') {
 
 // Monitor 的公開來源（MON-FEEDS）：瀏覽器受 CORS 限制不能直連，由 Worker 代取固定網址並在邊緣快取。
 // 不收任何參數；上游失敗、轉址、非預期格式一律 502，前端才分得出「讀不到」和「沒有資料」。
+// 桃機與水利署擋或慢於境外節點：改由台灣 VM 定時抓好放 R2（data-collectors external/tw_live_archive_vm）。
+// 有 maxAgeMin 的檔看 Last-Modified（VM 最後抓成功的時間），超過就當讀不到，不把舊資料當現況。
 const MONITOR_FEEDS = {
-  taoyuan: { url: 'https://odp.taoyuan-airport.com/dataset/2025102001?format=csv', ttl: 120, type: 'text/csv', ok: (s) => s.slice(0, 2000).includes('表訂日期') },
+  taoyuan: { url: 'https://data.itsmigu.com/live/tw/tpe_flights/latest.csv', ttl: 60, maxAgeMin: 20, type: 'text/csv', ok: (s) => s.slice(0, 2000).includes('表訂日期') },
   wateroff: { url: 'https://web.water.gov.tw/wateroffapi/openData/export/json', ttl: 120, type: 'application/json', ok: (s) => s.trimStart().startsWith('[') },
-  'river-levels': { url: 'https://opendata.wra.gov.tw/api/v2/39ad439a-f7aa-4fd4-b1a7-e4622852cc69?format=JSON&sort=_importdate+asc', ttl: 86400, type: 'application/json', ok: (s) => s.trimStart().startsWith('[') },
+  // Claude 整理的說明（VM 產生、程式檢查後上傳；scripts/monitor-brief）。檔案還沒有時回 502，前端就不顯示
+  'ai-brief': { url: 'https://monitor-brief.itsmigu.com/ai-brief.json', ttl: 300, type: 'application/json', ok: (s) => s.includes('"notes"') },
+  // 氣象署公開檔（免金鑰）：36 小時縣市預報、測站現況
+  forecast: { url: 'https://cwaopendata.s3.ap-northeast-1.amazonaws.com/Forecast/F-C0032-001.json', ttl: 1800, type: 'application/json', ok: (s) => s.includes('"cwaopendata"') },
+  weather: { url: 'https://cwaopendata.s3.ap-northeast-1.amazonaws.com/Observation/O-A0003-001.json', ttl: 600, type: 'application/json', ok: (s) => s.includes('"cwaopendata"') },
+  'river-levels': { url: 'https://data.itsmigu.com/live/tw/wra_river_alert_levels/latest.json', ttl: 600, maxAgeMin: 2880, type: 'application/json', ok: (s) => s.trimStart().startsWith('[') },
 };
 export async function monitorFeed(req, name) {
   const head = { ...SEC, 'Cache-Control': 'no-store' };
   const feed = Object.hasOwn(MONITOR_FEEDS, name) ? MONITOR_FEEDS[name] : null;
   if (!feed) return notFound(head);
   if (req.method !== 'GET') return new Response('Method Not Allowed', { status: 405, headers: { ...head, Allow: 'GET' } });
-  try {
-    const r = await fetch(feed.url, { redirect: 'manual', signal: AbortSignal.timeout(14000), headers: { 'User-Agent': 'mini-taiwan-pulse-worker/1.0' }, cf: { cacheEverything: true, cacheTtlByStatus: { '200': feed.ttl, '201-599': 0 } } });
+  // 上游偶爾很快就拒絕海外節點：共 14 秒預算內重試一次；逾時就不再試
+  const signal = AbortSignal.timeout(14000);
+  // data.itsmigu.com 會把 .csv 在邊緣快取 4 小時（蓋掉物件自己的 60 秒）：快照網址每個 ttl 換一次參數，才讀得到新檔
+  const target = feed.maxAgeMin ? `${feed.url}?t=${Math.floor(Date.now() / (feed.ttl * 1000))}` : feed.url;
+  for (let attempt = 1; ; attempt++) try {
+    const r = await fetch(target, { redirect: 'manual', signal, headers: { 'User-Agent': 'mini-taiwan-pulse-worker/1.0' }, cf: { cacheEverything: true, cacheTtlByStatus: { '200': feed.ttl, '201-599': 0 } } });
     if (r.status !== 200) throw new Error(`upstream ${r.status}`);
+    const at = Date.parse(r.headers.get('last-modified') ?? '');
+    if (feed.maxAgeMin && !(Date.now() - at <= feed.maxAgeMin * 60000)) throw new Error('stale snapshot');
     const body = await r.text();
     if (!feed.ok(body)) throw new Error('unexpected body');
-    return new Response(body, { headers: { ...head, 'Content-Type': `${feed.type}; charset=utf-8`, 'X-Pulse-Src': 'monitor-feed' } });
+    return new Response(body, { headers: { ...head, ...(feed.maxAgeMin ? { 'X-Pulse-Fetched-At': new Date(at).toISOString() } : {}), 'Content-Type': `${feed.type}; charset=utf-8`, 'X-Pulse-Src': 'monitor-feed' } });
   } catch (e) {
+    if (attempt < 2 && !signal.aborted) continue;
     console.warn('monitor feed failed', name, String(e));
     return new Response('Source unavailable', { status: 502, headers: { ...head, 'Content-Type': 'text/plain' } });
   }

@@ -50,6 +50,9 @@ ags_ff() {
     for f in $files; do
       [ "$(git -C "$repo" check-attr merge -- "$f" 2>/dev/null | sed 's/.*: //')" = union ] || { AGS_BLOCK="$f 未提交（不是 merge=union）"; return 1; }
     done
+    # 已 staged 的 journal：stash pop 只會還原成未暫存，會吃掉使用者排好的 commit 邊界 → 不自動快轉
+    # shellcheck disable=SC2086
+    git -C "$repo" diff --cached --quiet -- $files || { AGS_BLOCK="journal 有已暫存（staged）的改動，未自動快轉"; return 1; }
     # shellcheck disable=SC2086
     git -C "$repo" stash push -q -m "load-session 自動快轉暫存" -- $files >/dev/null 2>&1 || { AGS_BLOCK="stash 失敗"; return 1; }
     if git -C "$repo" merge --ff-only -q "$dref" >/dev/null 2>&1; then

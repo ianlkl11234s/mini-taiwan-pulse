@@ -101,6 +101,17 @@ export function deriveIsrLatestDisplay(
   };
 }
 
+export function isrWatch(report: IsrSatellitePassReport | null, latest: IsrLatestDisplay) {
+  if (latest.kind !== "ready" || latest.day === null || latest.passCount === null) return null;
+  return {
+    day: latest.day,
+    value: latest.passCount,
+    history: (report?.rows ?? [])
+      .filter((row) => row.day <= latest.day!)
+      .map((row) => ({ day: row.day, value: row.passCount === 0 && report?.scopeCoverageComplete !== true ? null : row.passCount })),
+  };
+}
+
 export function buildIsrPassBars(
   rows: IsrSatellitePassReport["rows"],
   scopeCoverageComplete: boolean | null,
@@ -325,14 +336,7 @@ export function IsrSatellitePassCard({ open = true }: { open?: boolean }) {
     state,
   );
   const watchValue = useMemo(() => {
-    if (query.status !== "ready" || latest.kind !== "ready" || latest.day === null || latest.passCount === null) return null;
-    return {
-      day: latest.day,
-      value: latest.passCount,
-      history: (report?.rows ?? [])
-        .filter((row) => row.day <= latest.day!)
-        .map((row) => ({ day: row.day, value: row.passCount === 0 && report?.scopeCoverageComplete !== true ? null : row.passCount })),
-    };
+    return query.status === "ready" ? isrWatch(report, latest) : null;
   }, [latest.day, latest.kind, latest.passCount, query.status, report?.rows, report?.scopeCoverageComplete]);
   useWatchValue("isrSatellitePasses", watchValue);
   const windowRows = useMemo(

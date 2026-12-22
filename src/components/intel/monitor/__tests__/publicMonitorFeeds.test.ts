@@ -1,3 +1,4 @@
+import { thresholdSummary } from "../publicMonitorFeeds";
 import { it, expect } from "vitest";
 import { airportRows, flightSummary, waterCases, stationThresholds } from "../publicMonitorFeeds";
 import type { Basin } from "../waterEvidence";
@@ -15,7 +16,9 @@ it("桃機按日期跨午夜算預計差，不把共掛當實際航機，剔除�
     ].join("\n"),
   );
   expect(flightSummary({ at: now, rows }, now).value).toBe("1 筆");
-  expect(flightSummary({ at: now - 600000, rows }, now).value).toBe("—");
+  // 台灣 VM 每 5 分鐘抓一次：漏幾輪仍可用，超過 20 分鐘才算過期
+  expect(flightSummary({ at: now - 19 * 60000, rows }, now).value).toBe("1 筆");
+  expect(flightSummary({ at: now - 21 * 60000, rows }, now).value).toBe("—");
   expect(() => airportRows("invalid")).toThrow();
 });
 it("台水案件去重，未開始、時間缺漏、已過預計結束均不計", () => {
@@ -50,4 +53,10 @@ it("警戒值限定流域和唯一站名，略過空欄、不推算等級", () =
   expect(stationThresholds(b, [row])[0]?.delta).toBe(-100);
   expect(stationThresholds(b, [row, row])).toEqual([]);
   expect(stationThresholds(b, [{ ...row, 流域名稱: "其他" }])).toEqual([]);
+});
+
+it("警戒值來源沒讀到不寫成 0 站，讀到但配不上才是 0 站", () => {
+  expect(thresholdSummary("error", 0)).toEqual({ count: "—", empty: "警戒值未取得，無法比對。" });
+  expect(thresholdSummary("unknown", 0).count).toBe("—");
+  expect(thresholdSummary("ready", 0).count).toBe("0 站配對");
 });

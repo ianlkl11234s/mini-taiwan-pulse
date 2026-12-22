@@ -1333,7 +1333,7 @@ const STATIC_LAYER_MANIFEST = {
   // ══════════════════════════════════════════════════════════════
   religionTemples: {
     key: "religionTemples",
-    country: "TW", section: { theme: "宗教 Religion", group: "點位" },
+    country: "TW", section: { theme: "宗教 Religion", group: "宗教場所 Places of Worship" },
     ...layerName({ zh: "寺廟", alt: "Temples" }),
     expandable: true,
     color: RELIGION_LAYER_COLORS.religionTemples,
@@ -1361,7 +1361,7 @@ const STATIC_LAYER_MANIFEST = {
 
   religionChurches: {
     key: "religionChurches",
-    country: "TW", section: { theme: "宗教 Religion", group: "點位" },
+    country: "TW", section: { theme: "宗教 Religion", group: "宗教場所 Places of Worship" },
     ...layerName({ zh: "教會", alt: "Churches" }),
     expandable: true,
     color: RELIGION_LAYER_COLORS.religionChurches,
@@ -1382,7 +1382,7 @@ const STATIC_LAYER_MANIFEST = {
 
   religionAncestralHalls: {
     key: "religionAncestralHalls",
-    country: "TW", section: { theme: "宗教 Religion", group: "點位" },
+    country: "TW", section: { theme: "宗教 Religion", group: "宗教場所 Places of Worship" },
     ...layerName({ zh: "宗祠", alt: "Ancestral Halls" }),
     expandable: true,
     color: RELIGION_LAYER_COLORS.religionAncestralHalls,
@@ -1403,7 +1403,7 @@ const STATIC_LAYER_MANIFEST = {
 
   religionFoundations: {
     key: "religionFoundations",
-    country: "TW", section: { theme: "宗教 Religion", group: "點位" },
+    country: "TW", section: { theme: "宗教 Religion", group: "宗教場所 Places of Worship" },
     ...layerName({ zh: "宗教基金會", alt: "Foundations" }),
     expandable: true,
     color: RELIGION_LAYER_COLORS.religionFoundations,
@@ -1424,7 +1424,7 @@ const STATIC_LAYER_MANIFEST = {
 
   religionOtherWorship: {
     key: "religionOtherWorship",
-    country: "TW", section: { theme: "宗教 Religion", group: "點位" },
+    country: "TW", section: { theme: "宗教 Religion", group: "宗教場所 Places of Worship" },
     ...layerName({ zh: "其他宗教場所", alt: "Other Worship" }),
     expandable: true,
     color: RELIGION_LAYER_COLORS.religionOtherWorship,
@@ -1472,7 +1472,7 @@ const STATIC_LAYER_MANIFEST = {
   // ══════════════════════════════════════════════════════════════
   funeralFacilities: {
     key: "funeralFacilities",
-    country: "TW", section: { theme: "殯葬 Funeral", group: "點位" },
+    country: "TW", section: { theme: "殯葬 Funeral", group: "殯葬設施與業者 Funeral Facilities & Operators" },
     ...layerName({ zh: "殯葬設施", alt: "Facilities" }),
     expandable: true,
     color: FUNERAL_LAYER_COLORS.funeralFacilities,
@@ -1493,7 +1493,7 @@ const STATIC_LAYER_MANIFEST = {
 
   funeralOperators: {
     key: "funeralOperators",
-    country: "TW", section: { theme: "殯葬 Funeral", group: "點位" },
+    country: "TW", section: { theme: "殯葬 Funeral", group: "殯葬設施與業者 Funeral Facilities & Operators" },
     ...layerName({ zh: "禮儀業者", alt: "Operators" }),
     expandable: true,
     color: FUNERAL_LAYER_COLORS.funeralOperators,
@@ -1715,7 +1715,7 @@ const STATIC_LAYER_MANIFEST = {
   // ══════════════════════════════════════════════════════════════
   fireStations: {
     key: "fireStations",
-    country: "TW", section: { theme: "消防 Fire & Rescue", group: "點位" },
+    country: "TW", section: { theme: "消防 Fire & Rescue", group: "消防據點與設備 Fire Stations & Equipment" },
     ...layerName({ zh: "消防分隊", alt: "Fire Station" }),
     expandable: true,
     color: "#e53935",
@@ -1746,7 +1746,7 @@ const STATIC_LAYER_MANIFEST = {
     topics: ["監理", "公路局", "駕照", "行照", "轄區", "公共服務"],
   },
   fireworksSites: {
-    key: "fireworksSites", country: "TW", section: { theme: "消防 Fire & Rescue", group: "點位" }, ...layerName({ zh: "爆竹煙火製造及儲存場所", alt: "Fireworks Manufacturing & Storage Sites" }), expandable: true,
+    key: "fireworksSites", country: "TW", section: { theme: "消防 Fire & Rescue", group: "消防據點與設備 Fire Stations & Equipment" }, ...layerName({ zh: "爆竹煙火製造及儲存場所", alt: "Fireworks Manufacturing & Storage Sites" }), expandable: true,
     color: ATLAS_LAYER_COLORS.fireworksSites, icon: Sparkles,
     upstream: { status: "verified", datasets: [{ datasetId: "fireworks_sites", confidence: "MED" }], processing: "analytics fire/fireworks_sites 7070_v2：消防署 data.gov.tw 7070 名冊 19 處；本機離線 tw_geocoder 定位：門牌 7、路段內插 1、鄉鎮 2（不打 TGOS／Google），9 處無座標未上圖；個人經營 3 處名稱不顯示、地址與點位粗化到鄉鎮", note: "位置由地址推估；名冊 19 處、地圖上 10 處。" },
     dataClass: "B", source: { kind: "pmtiles", sourceId: "fireworks-sites", url: "./geo/fireworks_sites_7070_v2.pmtiles", sourceLayer: "fireworks_sites", minzoom: 4, maxzoom: 14 },
@@ -1964,7 +1964,7 @@ const STATIC_LAYER_MANIFEST = {
     topics: ["客家", "客語", "學校", "客語生活學校", "客委會"],
   },
   sandGravelPlants: {
-    key: "sandGravelPlants", country: "TW", section: { theme: "水資源 Water", group: "面 / 線" }, ...layerName({ zh: "砂石碎解洗選場", alt: "Sand & Gravel Processing Plants" }), expandable: true,
+    key: "sandGravelPlants", country: "TW", section: { theme: "工商登記 Business Registry", group: "製造業" }, ...layerName({ zh: "砂石碎解洗選場", alt: "Sand & Gravel Processing Plants" }), expandable: true,
     color: ATLAS_LAYER_COLORS.sandGravelPlants, icon: Mountain,
     upstream: { status: "verified", datasets: [{ datasetId: "sand_gravel_plants", confidence: "MED" }], processing: "analytics industrial_zone/sand_gravel_plants 32708：地調礦業中心名冊 328 列，依地址定位（離線 213＋Google 30）243 處上圖，85 筆無法定位未上圖", note: "位置依地址推定，不是官方座標；另有 85 筆地址無法定位、未上圖；來源無臺北、基隆、嘉義市、澎湖、金門、連江。" },
     dataClass: "B", source: { kind: "pmtiles", sourceId: "sand-gravel-plants", url: "./industrial_zone/sand_gravel_plants_v1.pmtiles", sourceLayer: "sand_gravel_plants", minzoom: 4, maxzoom: 14 },
@@ -1985,7 +1985,7 @@ const STATIC_LAYER_MANIFEST = {
     topics: ["社福", "社區照顧關懷據點", "實物銀行", "長照", "縣市政府"],
   },
   evMotorcycleCharging: {
-    key: "evMotorcycleCharging", country: "TW", section: { theme: "能源 Energy", group: "再生能源" }, ...layerName({ zh: "電動機車充換電站（縣市環保局）", alt: "E-scooter Charging & Swap Stations (County EPA Lists)" }), expandable: true,
+    key: "evMotorcycleCharging", country: "TW", section: { theme: "能源 Energy", group: "充電與換電站 EV Charging & Battery Swap" }, ...layerName({ zh: "電動機車充換電站（縣市環保局）", alt: "E-scooter Charging & Swap Stations (County EPA Lists)" }), expandable: true,
     color: ATLAS_LAYER_COLORS.evMotorcycleCharging, icon: Motorbike,
     upstream: { status: "verified", datasets: [{ datasetId: "ev_motorcycle_charging", confidence: "MED" }], processing: "analytics energy/ev_motorcycle_charging：13 縣市環保局名冊 4,464 處上圖（來源座標 1,950、離線 2,347、Google 167），205 筆無法定位未上圖；桃園經緯度互換已修", note: "未涵蓋縣市畫斜線；另有 205 筆地址無法定位、未上圖；與電動車充電站（TDX，汽車為主）、電動機車換電站（中油／台電）不同。" },
     dataClass: "B", source: [
@@ -2011,7 +2011,7 @@ const STATIC_LAYER_MANIFEST = {
   },
   fireHydrants: {
     key: "fireHydrants",
-    country: "TW", section: { theme: "消防 Fire & Rescue", group: "點位" },
+    country: "TW", section: { theme: "消防 Fire & Rescue", group: "消防據點與設備 Fire Stations & Equipment" },
     ...layerName({ zh: "消防栓", alt: "Hydrant" }),
     expandable: true,
     color: "#2196f3",
@@ -2046,7 +2046,7 @@ const STATIC_LAYER_MANIFEST = {
   // G36（2026-10-31）：消防署救災資源資料庫，一個保管場所一點；品項數量多為 0，popup 只列數量 > 0 的品項
   disasterResourceSites: {
     key: "disasterResourceSites",
-    country: "TW", section: { theme: "消防 Fire & Rescue", group: "點位" },
+    country: "TW", section: { theme: "消防 Fire & Rescue", group: "消防據點與設備 Fire Stations & Equipment" },
     ...layerName({ zh: "救災資源據點", alt: "Disaster Resource Sites" }),
     expandable: true,
     color: DISASTER_RESOURCE_HOLDER_OPTIONS[0].color,
@@ -4869,7 +4869,7 @@ const STATIC_LAYER_MANIFEST = {
   //  sourceLayer 正是為這種形狀留的。
   // ══════════════════════════════════════════════════════════════
   vegetationForestTypes: {
-    key: "vegetationForestTypes", country: "TW", section: { theme: "林業 Forestry", group: "分區" }, ...layerName({ zh: "植群與森林林型", alt: "Vegetation & Forest Types" }), expandable: true,
+    key: "vegetationForestTypes", country: "TW", section: { theme: "林業 Forestry", group: "林班與林型 Compartments & Forest Types" }, ...layerName({ zh: "植群與森林林型", alt: "Vegetation & Forest Types" }), expandable: true,
     color: ATLAS_LAYER_COLORS.vegetationForestTypes, icon: Trees,
     upstream: { status: "verified", datasets: [{ datasetId: "natural_vegetation_map", confidence: "HIGH" }, { datasetId: "forest_types_4th_survey", confidence: "HIGH" }], processing: "analytics forestry/vegetation_forest_types：林保署 data.gov.tw 9930 天然植群圖（2014，49,943 面）、57873 第四次森林資源調查林型（575,206 面）；全量檔 z11–14，概覽小檔 z4–10＝EPSG:3826 100 m 格網化→去 <4 格碎塊→向量化→50 m 簡化→依大類融合（只有 *_class_key）", note: "面積用幾何計算（植群 AREA_HA 有離群值）；林型「針闊葉樹混」截斷寫法已併入「針闊葉樹混淆」。全覆蓋土地覆蓋圖，不做點／面切換。" },
     dataClass: "B", source: [
@@ -4884,7 +4884,7 @@ const STATIC_LAYER_MANIFEST = {
   },
   forestCompartments: {
     key: "forestCompartments",
-    country: "TW", section: { theme: "林業 Forestry", group: "分區" },
+    country: "TW", section: { theme: "林業 Forestry", group: "林班與林型 Compartments & Forest Types" },
     ...layerName({ zh: "林班", alt: "Compartments" }),
     expandable: true,
     color: "#15803D",
@@ -4971,7 +4971,7 @@ const STATIC_LAYER_MANIFEST = {
 
   forestFlatParks: {
     key: "forestFlatParks",
-    country: "TW", section: { theme: "林業 Forestry", group: "分區" },
+    country: "TW", section: { theme: "林業 Forestry", group: "林班與林型 Compartments & Forest Types" },
     ...layerName({ zh: "平地森林", alt: "Flat Parks" }),
     expandable: true,
     color: "#A3E635",
@@ -5058,7 +5058,7 @@ const STATIC_LAYER_MANIFEST = {
 
   forestTreatmentWorks: {
     key: "forestTreatmentWorks",
-    country: "TW", section: { theme: "林業 Forestry", group: "點位" },
+    country: "TW", section: { theme: "林業 Forestry", group: "林道、鐵路與工程 Forest Roads, Railway & Works" },
     ...layerName({ zh: "治理工程", alt: "Treatment Works" }),
     expandable: true,
     color: "#F59E0B",
@@ -5082,7 +5082,7 @@ const STATIC_LAYER_MANIFEST = {
 
   forestTrailSigns: {
     key: "forestTrailSigns",
-    country: "TW", section: { theme: "林業 Forestry", group: "點位" },
+    country: "TW", section: { theme: "林業 Forestry", group: "步道與山屋 Trails & Mountain Huts" },
     ...layerName({ zh: "步道路標", alt: "Trail Signs" }),
     expandable: true,
     color: "#84CC16",
@@ -5106,7 +5106,7 @@ const STATIC_LAYER_MANIFEST = {
 
   forestSignalPoints: {
     key: "forestSignalPoints",
-    country: "TW", section: { theme: "林業 Forestry", group: "點位" },
+    country: "TW", section: { theme: "林業 Forestry", group: "步道與山屋 Trails & Mountain Huts" },
     ...layerName({ zh: "通訊點", alt: "Signal Points" }),
     expandable: true,
     color: "#22C55E",
@@ -5130,7 +5130,7 @@ const STATIC_LAYER_MANIFEST = {
 
   forestEducationCenters: {
     key: "forestEducationCenters",
-    country: "TW", section: { theme: "林業 Forestry", group: "點位" },
+    country: "TW", section: { theme: "林業 Forestry", group: "步道與山屋 Trails & Mountain Huts" },
     ...layerName({ zh: "自然教育中心", alt: "Natural Education Centers" }),
     expandable: true,
     color: "#0EA5E9",
@@ -5154,7 +5154,7 @@ const STATIC_LAYER_MANIFEST = {
 
   mountainHuts: {
     key: "mountainHuts",
-    country: "TW", section: { theme: "林業 Forestry", group: "點位" },
+    country: "TW", section: { theme: "林業 Forestry", group: "步道與山屋 Trails & Mountain Huts" },
     ...layerName({ zh: "山屋・高山營地", alt: "Mountain Huts" }),
     expandable: true,
     color: "#ec4899",
@@ -5175,7 +5175,7 @@ const STATIC_LAYER_MANIFEST = {
 
   forestDamLakes: {
     key: "forestDamLakes",
-    country: "TW", section: { theme: "林業 Forestry", group: "點位" },
+    country: "TW", section: { theme: "災害 Hazard", group: "崩塌與山坡地 Landslide & Slopeland" },
     ...layerName({ zh: "堰塞湖", alt: "Dam Lakes" }),
     expandable: true,
     color: "#06B6D4",
@@ -5199,7 +5199,7 @@ const STATIC_LAYER_MANIFEST = {
 
   forestRoads: {
     key: "forestRoads",
-    country: "TW", section: { theme: "林業 Forestry", group: "線" },
+    country: "TW", section: { theme: "林業 Forestry", group: "林道、鐵路與工程 Forest Roads, Railway & Works" },
     ...layerName({ zh: "林道", alt: "Forest Roads" }),
     expandable: true,
     color: "#A16207",
@@ -5227,7 +5227,7 @@ const STATIC_LAYER_MANIFEST = {
 
   forestAlishanRail: {
     key: "forestAlishanRail",
-    country: "TW", section: { theme: "林業 Forestry", group: "線" },
+    country: "TW", section: { theme: "林業 Forestry", group: "林道、鐵路與工程 Forest Roads, Railway & Works" },
     ...layerName({ zh: "阿里山鐵路", alt: "Alishan Rail" }),
     expandable: true,
     color: ATLAS_LAYER_COLORS.forestAlishanRail,
@@ -5249,7 +5249,7 @@ const STATIC_LAYER_MANIFEST = {
 
   hikingTrails: {
     key: "hikingTrails",
-    country: "TW", section: { theme: "林業 Forestry", group: "線" },
+    country: "TW", section: { theme: "林業 Forestry", group: "步道與山屋 Trails & Mountain Huts" },
     ...layerName({ zh: "全台步道", alt: "Hiking Trails" }),
     expandable: true,
     color: "#d62728",
@@ -5636,7 +5636,7 @@ const STATIC_LAYER_MANIFEST = {
   // ══════════════════════════════════════════════════════════════
   medHospital: {
     key: "medHospital",
-    country: "TW", section: { theme: "醫療 Medical", group: "點位" },
+    country: "TW", section: { theme: "醫療 Medical", group: "醫療院所與急救 Hospitals, Clinics & First Aid" },
     ...layerName({ zh: "醫院", alt: "Hospital" }),
     expandable: true,
     color: "#e53935",
@@ -5656,7 +5656,7 @@ const STATIC_LAYER_MANIFEST = {
 
   emergencyHospitals: {
     key: "emergencyHospitals",
-    country: "TW", section: { theme: "醫療 Medical", group: "點位" },
+    country: "TW", section: { theme: "醫療 Medical", group: "醫療院所與急救 Hospitals, Clinics & First Aid" },
     ...layerName({ zh: "急救責任醫院分級", alt: "Emergency Hospitals" }),
     expandable: true,
     color: "#a5b4fc",
@@ -5677,7 +5677,7 @@ const STATIC_LAYER_MANIFEST = {
 
   medClinic: {
     key: "medClinic",
-    country: "TW", section: { theme: "醫療 Medical", group: "點位" },
+    country: "TW", section: { theme: "醫療 Medical", group: "醫療院所與急救 Hospitals, Clinics & First Aid" },
     ...layerName({ zh: "診所 / 其他醫療", alt: "Clinic" }),
     expandable: true,
     color: "#42a5f5",
@@ -5704,7 +5704,7 @@ const STATIC_LAYER_MANIFEST = {
 
   medPharmacy: {
     key: "medPharmacy",
-    country: "TW", section: { theme: "醫療 Medical", group: "點位" },
+    country: "TW", section: { theme: "醫療 Medical", group: "醫療院所與急救 Hospitals, Clinics & First Aid" },
     ...layerName({ zh: "藥局", alt: "Pharmacy" }),
     expandable: true,
     color: "#66bb6a",
@@ -5731,7 +5731,7 @@ const STATIC_LAYER_MANIFEST = {
 
   medAED: {
     key: "medAED",
-    country: "TW", section: { theme: "醫療 Medical", group: "點位" },
+    country: "TW", section: { theme: "醫療 Medical", group: "醫療院所與急救 Hospitals, Clinics & First Aid" },
     ...layerName({ zh: "AED 點位", alt: "AED" }),
     expandable: true,
     color: "#fdd835",
@@ -5758,7 +5758,7 @@ const STATIC_LAYER_MANIFEST = {
 
   medLTC: {
     key: "medLTC",
-    country: "TW", section: { theme: "醫療 Medical", group: "點位" },
+    country: "TW", section: { theme: "社福長照 Welfare", group: "長照與托育" },
     ...layerName({ zh: "長照機構", alt: "LTC" }),
     expandable: true,
     color: "#ab47bc",
@@ -7791,7 +7791,7 @@ const STATIC_LAYER_MANIFEST = {
 
   // ══════════ 崩塌 Landslide（農水署大規模崩塌 111–115 年版、公路局省道歷史災情、農水署年度全島崩塌地）══════════
   landslideDodAreas: {
-    key: "landslideDodAreas", country: "TW", section: { theme: "災害 Hazard", group: "崩塌 Landslide" }, ...layerName({ zh: "大規模崩塌潛勢區", alt: "Large-scale Landslide Areas" }), expandable: true,
+    key: "landslideDodAreas", country: "TW", section: { theme: "災害 Hazard", group: "崩塌與山坡地 Landslide & Slopeland" }, ...layerName({ zh: "大規模崩塌潛勢區", alt: "Large-scale Landslide Areas" }), expandable: true,
     color: LANDSLIDE_LAYER_COLORS.landslideDodAreas, icon: Mountain,
     upstream: { status: "verified", datasets: [{ datasetId: "landslide_dod_areas", confidence: "HIGH" }], note: "農業部農村發展及水土保持署大規模崩塌潛勢區 111–115 年版（data.gov.tw 152081 等 5 筆）；322 面，逐年處數不同（36→94），跨年比較用 lslno_old。" },
     dataClass: "A", source: [
@@ -7803,7 +7803,7 @@ const STATIC_LAYER_MANIFEST = {
     topics: ["災害", "崩塌", "大規模崩塌", "保全戶"],
   },
   landslideDodImpact: {
-    key: "landslideDodImpact", country: "TW", section: { theme: "災害 Hazard", group: "崩塌 Landslide" }, ...layerName({ zh: "大規模崩塌影響範圍", alt: "Landslide Impact Zones" }), expandable: true,
+    key: "landslideDodImpact", country: "TW", section: { theme: "災害 Hazard", group: "崩塌與山坡地 Landslide & Slopeland" }, ...layerName({ zh: "大規模崩塌影響範圍", alt: "Landslide Impact Zones" }), expandable: true,
     color: LANDSLIDE_LAYER_COLORS.landslideDodImpact, icon: House,
     upstream: { status: "verified", datasets: [{ datasetId: "landslide_dod_impact", confidence: "HIGH" }], note: "農業部農村發展及水土保持署大規模崩塌影響範圍 111–115 年版（data.gov.tw 159098 等 5 筆）；322 面。" },
     dataClass: "A", source: [
@@ -7815,7 +7815,7 @@ const STATIC_LAYER_MANIFEST = {
     topics: ["災害", "崩塌", "大規模崩塌", "保全戶"],
   },
   highwayDisasterHistory: {
-    key: "highwayDisasterHistory", country: "TW", section: { theme: "災害 Hazard", group: "崩塌 Landslide" }, ...layerName({ zh: "省道歷史災情", alt: "Highway Disaster History" }), expandable: true,
+    key: "highwayDisasterHistory", country: "TW", section: { theme: "災害 Hazard", group: "崩塌與山坡地 Landslide & Slopeland" }, ...layerName({ zh: "省道歷史災情", alt: "Highway Disaster History" }), expandable: true,
     color: LANDSLIDE_LAYER_COLORS.highwayDisasterHistory, icon: Route,
     upstream: { status: "verified", datasets: [{ datasetId: "highway_disaster_history", confidence: "HIGH" }], note: "交通部公路局道路（橋梁）歷史災情（data.gov.tw 31020）；通報自 2014-01-13 起，最新筆數與日期見圖層資訊卡「資料版本」（無座標者不畫）。2018 年起通報筆數暴增約 10 倍，疑為通報制度改變。" },
     dataClass: "B", source: { kind: "pmtiles", sourceId: "highway-disaster-history", url: "./hazards/highway_disaster_history.pmtiles", sourceLayer: "highway_disaster_history", minzoom: 5, maxzoom: 12 },
@@ -7824,7 +7824,7 @@ const STATIC_LAYER_MANIFEST = {
     topics: ["災害", "崩塌", "落石", "道路"],
   },
   landslideAnnual: {
-    key: "landslideAnnual", country: "TW", section: { theme: "災害 Hazard", group: "崩塌 Landslide" }, ...layerName({ zh: "年度全島崩塌地", alt: "Annual Landslide Inventory" }), expandable: true,
+    key: "landslideAnnual", country: "TW", section: { theme: "災害 Hazard", group: "崩塌與山坡地 Landslide & Slopeland" }, ...layerName({ zh: "年度全島崩塌地", alt: "Annual Landslide Inventory" }), expandable: true,
     color: LANDSLIDE_LAYER_COLORS.landslideAnnual, icon: Layers,
     upstream: { status: "verified", datasets: [{ datasetId: "landslide_annual_swcb", confidence: "HIGH" }, { datasetId: "landslide_annual_swcb_114", confidence: "HIGH" }], note: "農業部農村發展及水土保持署年度全島崩塌地（衛星影像判釋）；2017、2018、2023、2024 四年共 143,511 面在 107MB 合併檔，2025（114 年，data.gov.tw 179093，影像 2025-10～2026-05，42,322 面）是獨立單年檔（landslide_annual_swcb_2025_20261120，不重切合併檔）；2019–2022 未納入、2016 以前為林業署另一口徑未納入；2024 為 V2 版（影像 2024-12～2025-05）。走 S3 deploy-assets/hazards/；z<10 切片會遺漏小面（單年檔 z6 少約 20%）。跨年比較是不同影像期的判釋結果；2025 版沒有縣市欄。" },
     dataClass: "B", source: [
@@ -8003,7 +8003,7 @@ const STATIC_LAYER_MANIFEST = {
     topics: ["災害", "淹水", "積水", "臺北"],
   },
   swcbDisasterPhotoPoints: {
-    key: "swcbDisasterPhotoPoints", country: "TW", section: { theme: "災害 Hazard", group: "崩塌 Landslide" }, ...layerName({ zh: "土砂災害照片點位", alt: "Sediment Disaster Photo Points" }), expandable: true,
+    key: "swcbDisasterPhotoPoints", country: "TW", section: { theme: "災害 Hazard", group: "崩塌與山坡地 Landslide & Slopeland" }, ...layerName({ zh: "土砂災害照片點位", alt: "Sediment Disaster Photo Points" }), expandable: true,
     color: ATLAS_LAYER_COLORS.swcbDisasterPhotoPoints, icon: Camera,
     upstream: { status: "verified", datasets: [{ datasetId: "swcb_disaster_photo_points", confidence: "HIGH" }], note: "農業部農村發展及水土保持署 土砂災害照片（data.gov.tw 138000、174226）；34,419 點，只放照片連結不嵌影像。PMTiles z5–12 逐 zoom 完整。" },
     dataClass: "B", source: { kind: "pmtiles", sourceId: "swcb-disaster-photo-points", url: "./hazards/swcb_disaster_photo_points_v2_lt2.pmtiles", sourceLayer: "swcb_disaster_photo_points", minzoom: 5, maxzoom: 12 },
@@ -8330,7 +8330,7 @@ const STATIC_LAYER_MANIFEST = {
     topics: ["外幣", "外幣兌換", "換匯", "郵局", "旅行支票", "金融"],
   },
   debrisFlowPotential: {
-    key: "debrisFlowPotential", country: "TW", section: { theme: "災害 Hazard", group: "崩塌 Landslide" }, ...layerName({ zh: "土石流潛勢溪流", alt: "Debris Flow Potential Streams" }), expandable: true,
+    key: "debrisFlowPotential", country: "TW", section: { theme: "災害 Hazard", group: "崩塌與山坡地 Landslide & Slopeland" }, ...layerName({ zh: "土石流潛勢溪流", alt: "Debris Flow Potential Streams" }), expandable: true,
     color: ATLAS_LAYER_COLORS.debrisFlowPotential, icon: Mountain,
     upstream: { status: "verified", datasets: [
       { datasetId: "debris_flow_catchments", confidence: "HIGH" },
@@ -8360,8 +8360,17 @@ const STATIC_LAYER_MANIFEST = {
     description: "國土管理署衛星影像判釋的國土利用疑似變異點 107–112 年 143,891 處，依類別（裸露地、建物、道路、水體）上色；拉遠畫六角格。",
     topics: ["土地使用", "國土利用監測", "違規使用", "國土管理署"],
   },
+  landslideSensitiveZones: {
+    key: "landslideSensitiveZones", country: "TW", section: { theme: "災害 Hazard", group: "崩塌與山坡地 Landslide & Slopeland" }, ...layerName({ zh: "山崩與地滑地質敏感區", alt: "Landslide-Sensitive Geological Zones" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.landslideSensitiveZones, icon: Mountain,
+    upstream: { status: "verified", datasets: [{ datasetId: "gsmma_landslide_sensitive_zones", confidence: "HIGH" }], processing: "地調所 data.gov.tw 27744 的 L0001–L0017 共 18 個壓縮檔（2026-12-11 下載），EPSG:3826 轉 4326 後切 PMTiles，168,736 個多邊形全數保留", note: "臺南、嘉義、高雄為變更後版本；公告日取公告清單。澎湖、金門、連江沒有公告。" },
+    dataClass: "B", source: { kind: "pmtiles", sourceId: "landslide-sensitive-zones", url: "./geo/gsmma_landslide_sensitive_zones_20221226.pmtiles", sourceLayer: "landslide_sensitive", minzoom: 6, maxzoom: 13 },
+    legend: "landslideSensitiveZones", popup: "landslideSensitiveZones", params: { count: 1, kinds: ["slider"] },
+    description: "地質法公告的山崩與地滑地質敏感區（本島 19 縣市），開發前須做地質調查的範圍，不是崩塌預測。",
+    topics: ["災害", "崩塌", "地質敏感區", "山坡地", "地調所"],
+  },
   slopelandSwcAct: {
-    key: "slopelandSwcAct", country: "TW", section: { theme: "底圖 Base Map", group: "土地使用分區 Zoning" }, ...layerName({ zh: "山坡地範圍（水保法）", alt: "Slopeland (Soil and Water Conservation Act)" }), expandable: true,
+    key: "slopelandSwcAct", country: "TW", section: { theme: "災害 Hazard", group: "崩塌與山坡地 Landslide & Slopeland" }, ...layerName({ zh: "山坡地範圍（水保法）", alt: "Slopeland (Soil and Water Conservation Act)" }), expandable: true,
     color: ATLAS_LAYER_COLORS.slopelandSwcAct, icon: Mountain,
     upstream: { status: "verified", datasets: [{ datasetId: "slopeland_swc_act", confidence: "HIGH" }], processing: "analytics urban_composite/slopeland_swc_act 115：水保署 data.gov.tw 178645（115 年版，檔 1150708；zip 無 .prj，以 EPSG:3826 處理）15 縣市各一列", note: "不含六都（市府自行公告）、不含澎湖（來源缺）；114 年版 172915 只差南投縣面積。" },
     dataClass: "B", source: { kind: "pmtiles", sourceId: "slopeland-swc-act", url: "./urban/slopeland_swc_act_115.pmtiles", sourceLayer: "slopeland_swc_act", minzoom: 4, maxzoom: 13 },
@@ -8370,7 +8379,7 @@ const STATIC_LAYER_MANIFEST = {
     topics: ["水土保持", "山坡地", "土地使用", "水保署"],
   },
   swcSpecialZones: {
-    key: "swcSpecialZones", country: "TW", section: { theme: "底圖 Base Map", group: "土地使用分區 Zoning" }, ...layerName({ zh: "特定水土保持區", alt: "Special Soil and Water Conservation Zones" }), expandable: true,
+    key: "swcSpecialZones", country: "TW", section: { theme: "災害 Hazard", group: "崩塌與山坡地 Landslide & Slopeland" }, ...layerName({ zh: "特定水土保持區", alt: "Special Soil and Water Conservation Zones" }), expandable: true,
     color: ATLAS_LAYER_COLORS.swcSpecialZones, icon: Mountain,
     upstream: { status: "verified", datasets: [{ datasetId: "swc_special_zones", confidence: "HIGH" }], processing: "analytics urban_composite/swc_special_zones 115：水保署 data.gov.tw 176847（115 年度，檔 1150922）66 區；代表點檔 _points（z4–10）供點／面切換", note: "114 年度 54 區（173077）只備查不上圖；Desig_Code 無官方代碼表，劃定依據 label 依水保法第 16 條款次推定。" },
     dataClass: "B", source: [
@@ -8445,7 +8454,7 @@ const STATIC_LAYER_MANIFEST = {
     topics: ["自然保育", "動物調查", "生態調查", "國道", "高速公路局"],
   },
   antivenomHospitals: {
-    key: "antivenomHospitals", country: "TW", section: { theme: "醫療 Medical", group: "點位" }, ...layerName({ zh: "抗蛇毒血清儲備點", alt: "Antivenom Reserve Hospitals" }), expandable: true,
+    key: "antivenomHospitals", country: "TW", section: { theme: "醫療 Medical", group: "醫療院所與急救 Hospitals, Clinics & First Aid" }, ...layerName({ zh: "抗蛇毒血清儲備點", alt: "Antivenom Reserve Hospitals" }), expandable: true,
     color: ATLAS_LAYER_COLORS.antivenomHospitals, icon: Syringe,
     upstream: { status: "verified", datasets: [{ datasetId: "antivenom_reserve_hospitals", confidence: "HIGH" }], processing: "analytics emergency_response/antivenom_reserve_hospitals 20241230：疾管署 data.gov.tw 24468 共 428 列（院所 × 血清種類）依醫事機構代碼＋名稱合併為 191 家", note: "四種血清各有布林欄 has_*；篩選語意＝有任一勾選種類即顯示。" },
     dataClass: "B", source: { kind: "pmtiles", sourceId: "antivenom-hospitals", url: "./geo/antivenom_reserve_hospitals_20241230.pmtiles", sourceLayer: "antivenom_reserve_hospitals", minzoom: 4, maxzoom: 14 },
@@ -8463,7 +8472,7 @@ const STATIC_LAYER_MANIFEST = {
     topics: ["水利", "CCTV", "攝影機", "即時影像", "河川", "疏濬", "防災"],
   },
   landslideEventCatalog: {
-    key: "landslideEventCatalog", country: "TW", section: { theme: "災害 Hazard", group: "崩塌 Landslide" }, ...layerName({ zh: "事件型崩塌目錄", alt: "Event-based Landslide Inventory" }), expandable: true,
+    key: "landslideEventCatalog", country: "TW", section: { theme: "災害 Hazard", group: "崩塌與山坡地 Landslide & Slopeland" }, ...layerName({ zh: "事件型崩塌目錄", alt: "Event-based Landslide Inventory" }), expandable: true,
     color: ATLAS_LAYER_COLORS.landslideEventCatalog, icon: Mountain,
     upstream: { status: "verified", datasets: [{ datasetId: "landslide_event_catalog", confidence: "HIGH" }], processing: "analytics hazards/landslide_event_catalog 093–114：水保署 data.gov.tw 22 個事件型崩塌目錄（96823…177455；113／114 年跟 FileToJson 索引到實際 zip）合併 43,779 面（104 年 1 筆空幾何不上圖）＋代表點檔（z4–12）；日期寫法統一、事件類型旗標 has_typhoon／rain／quake／other", note: "事件後判釋，和 landslideAnnual 年度全島判釋不同；98 年莫拉克占 27%。" },
     dataClass: "B", source: [
@@ -8475,7 +8484,7 @@ const STATIC_LAYER_MANIFEST = {
     topics: ["災害", "崩塌", "颱風", "豪雨", "地震", "莫拉克", "水保署"],
   },
   largeLandslideSites: {
-    key: "largeLandslideSites", country: "TW", section: { theme: "災害 Hazard", group: "崩塌 Landslide" }, ...layerName({ zh: "大型崩塌地點（2004–2025）", alt: "Large Landslide Sites 2004–2025" }), expandable: true,
+    key: "largeLandslideSites", country: "TW", section: { theme: "災害 Hazard", group: "崩塌與山坡地 Landslide & Slopeland" }, ...layerName({ zh: "大型崩塌地點（2004–2025）", alt: "Large Landslide Sites 2004–2025" }), expandable: true,
     color: LARGE_LANDSLIDE_SITES_COLOR, icon: Mountain,
     upstream: {
       status: "verified", datasets: [{ datasetId: "large_landslide_sites", confidence: "HIGH" }],
@@ -9229,12 +9238,12 @@ const STATIC_LAYER_MANIFEST = {
     dataClass: "D",
     source: {
       kind: "custom",
-      note: "useMicroSensorsLayer：Supabase RPC get_micro_sensors_latest（只回最近 1 小時有觀測的點；5 分鐘 refetch）→ 自建 source aqi-micro-src + 1 layer（aqi-micro-circle；2026-10-02 R5 取消聚合）—— 非 OVERLAY_REGISTRY；圖例另讀 get_micro_sensor_sources 顯示來源停更（gis-platform mig 573）",
+      note: "useMicroSensorsLayer：Supabase RPC get_micro_sensors_latest_packed（mig 595，未套時退回 get_micro_sensors_latest；只回最近 1 小時有觀測的點；5 分鐘 refetch）→ 自建 source aqi-micro-src + 1 layer（aqi-micro-circle；2026-10-02 R5 取消聚合）—— 非 OVERLAY_REGISTRY；圖例另讀 get_micro_sensor_sources 顯示來源停更（gis-platform mig 573）",
     },
     legend: "aqiMicroSensors",
     popup: "microSensor",
     params: { count: 2, kinds: ["select", "slider"] },
-    description: "臺中市微型感測器即時 PM2.5 / 溫度 / 濕度，約 1,160 點",
+    description: "環境部與臺中市微型感測器即時 PM2.5，約 9,000 點；溫度、濕度只有臺中市",
     topics: ["環境", "空品", "公民科學"],
   },
 
@@ -10033,7 +10042,7 @@ const STATIC_LAYER_MANIFEST = {
 
   waterMonitorStations: {
     key: "waterMonitorStations",
-    country: "TW", section: { theme: "水資源 Water", group: "點位" },
+    country: "TW", section: { theme: "水資源 Water", group: "水位與雨量 Water Level & Rainfall" },
     ...layerName({ zh: "監測站", alt: "Monitor" }),
     expandable: true,
     color: "#f472b6",
@@ -10060,7 +10069,7 @@ const STATIC_LAYER_MANIFEST = {
   //    popup 也是陣列，順序＝GIS_LAYERS 出現序（waterDam 在 waterReservoirPoly 前）。
   waterReservoirs: {
     key: "waterReservoirs",
-    country: "TW", section: { theme: "水資源 Water", group: "點位" },
+    country: "TW", section: { theme: "水資源 Water", group: "水庫與地下水 Reservoirs & Groundwater" },
     ...layerName({ zh: "水庫", alt: "Reservoir" }),
     expandable: true,
     color: "#06b6d4",
@@ -10152,7 +10161,7 @@ const STATIC_LAYER_MANIFEST = {
   //    一筆 GIS_LAYERS 條目，因欄位契約相同而共用 `groundwater` layerType 與 panel。
   groundwaterWells: {
     key: "groundwaterWells",
-    country: "TW", section: { theme: "水資源 Water", group: "點位" },
+    country: "TW", section: { theme: "水資源 Water", group: "水庫與地下水 Reservoirs & Groundwater" },
     ...layerName({ zh: "水井點位", alt: "Wells" }),
     expandable: true,
     color: "#64748b",
@@ -10178,7 +10187,7 @@ const STATIC_LAYER_MANIFEST = {
 
   rainGauge: {
     key: "rainGauge",
-    country: "TW", section: { theme: "水資源 Water", group: "點位" },
+    country: "TW", section: { theme: "水資源 Water", group: "水位與雨量 Water Level & Rainfall" },
     ...layerName({ zh: "即時雨量", alt: "Rain Gauge" }),
     expandable: true,
     color: "#3b82f6",
@@ -10201,7 +10210,7 @@ const STATIC_LAYER_MANIFEST = {
 
   riverLevel: {
     key: "riverLevel",
-    country: "TW", section: { theme: "水資源 Water", group: "點位" },
+    country: "TW", section: { theme: "水資源 Water", group: "水位與雨量 Water Level & Rainfall" },
     ...layerName({ zh: "河川水位", alt: "River Level" }),
     expandable: true,
     color: "#22d3ee",
@@ -10224,7 +10233,7 @@ const STATIC_LAYER_MANIFEST = {
 
   floodSensor: {
     key: "floodSensor",
-    country: "TW", section: { theme: "水資源 Water", group: "點位" },
+    country: "TW", section: { theme: "災害 Hazard", group: "淹水 Flooding" },
     ...layerName({ zh: "都市淹水感測", alt: "USWG" }),
     expandable: true,
     color: "#ef4444",
@@ -10247,7 +10256,7 @@ const STATIC_LAYER_MANIFEST = {
 
   iotWraRiver: {
     key: "iotWraRiver",
-    country: "TW", section: { theme: "水資源 Water", group: "點位" },
+    country: "TW", section: { theme: "水資源 Water", group: "水位與雨量 Water Level & Rainfall" },
     ...layerName({ zh: "IoT 河川", alt: "IoT River" }),
     expandable: true,
     color: "#06b6d4",
@@ -10272,7 +10281,7 @@ const STATIC_LAYER_MANIFEST = {
 
   iotWraStructure: {
     key: "iotWraStructure",
-    country: "TW", section: { theme: "水資源 Water", group: "點位" },
+    country: "TW", section: { theme: "水資源 Water", group: "水利設施 Water Facilities" },
     ...layerName({ zh: "IoT 水工結構", alt: "IoT Structure" }),
     expandable: true,
     color: "#a855f7",
@@ -10298,7 +10307,7 @@ const STATIC_LAYER_MANIFEST = {
   // 北市三層走同一支 wicTaipeiLoader 的三個 RPC（get_taipei_{sewer,evacuate,pumb}_latest）。
   taipeiSewer: {
     key: "taipeiSewer",
-    country: "TW", section: { theme: "水資源 Water", group: "點位" },
+    country: "TW", section: { theme: "水資源 Water", group: "水位與雨量 Water Level & Rainfall" },
     ...layerName({ zh: "北市下水道水位", alt: "Sewer (TP)" }),
     expandable: true,
     color: "#3b82f6",
@@ -10325,7 +10334,7 @@ const STATIC_LAYER_MANIFEST = {
 
   stormDrainage: {
     key: "stormDrainage",
-    country: "TW", section: { theme: "水資源 Water", group: "點位" },
+    country: "TW", section: { theme: "水資源 Water", group: "水利設施 Water Facilities" },
     ...layerName({ zh: "雨水下水道（真實管徑）", alt: "Storm Drains (1:1)" }),
     expandable: true,
     color: "#22d3ee",
@@ -10357,7 +10366,7 @@ const STATIC_LAYER_MANIFEST = {
 
   taipeiEvacuate: {
     key: "taipeiEvacuate",
-    country: "TW", section: { theme: "水資源 Water", group: "點位" },
+    country: "TW", section: { theme: "水資源 Water", group: "水利設施 Water Facilities" },
     ...layerName({ zh: "北市疏散門", alt: "Evacuate Gate (TP)" }),
     expandable: true,
     color: "#22c55e",
@@ -10381,7 +10390,7 @@ const STATIC_LAYER_MANIFEST = {
   // ⚠️ label 的「Pumb」是現況拼字（正字為 Pump）—— 黃金快照釘住，搬移不夾帶修正。
   taipeiPumb: {
     key: "taipeiPumb",
-    country: "TW", section: { theme: "水資源 Water", group: "點位" },
+    country: "TW", section: { theme: "水資源 Water", group: "水利設施 Water Facilities" },
     ...layerName({ zh: "北市抽水站", alt: "Pump Station (TP)" }),
     expandable: true,
     color: "#06b6d4",
@@ -10404,7 +10413,7 @@ const STATIC_LAYER_MANIFEST = {
 
   waterBasins: {
     key: "waterBasins",
-    country: "TW", section: { theme: "水資源 Water", group: "面 / 線" },
+    country: "TW", section: { theme: "水資源 Water", group: "河川與湖泊 Rivers & Lakes" },
     ...layerName({ zh: "流域", alt: "Basin" }),
     expandable: true,
     color: "#4dd0e1",
@@ -10432,7 +10441,7 @@ const STATIC_LAYER_MANIFEST = {
   //    河川面在前、河川中心線在後，順序＝OVERLAY_REGISTRY 出現序。
   waterRivers: {
     key: "waterRivers",
-    country: "TW", section: { theme: "水資源 Water", group: "面 / 線" },
+    country: "TW", section: { theme: "水資源 Water", group: "河川與湖泊 Rivers & Lakes" },
     ...layerName({ zh: "河川", alt: "River" }),
     expandable: true,
     color: "#38bdf8",
@@ -10472,7 +10481,7 @@ const STATIC_LAYER_MANIFEST = {
 
   waterLevees: {
     key: "waterLevees",
-    country: "TW", section: { theme: "水資源 Water", group: "面 / 線" },
+    country: "TW", section: { theme: "水資源 Water", group: "水利設施 Water Facilities" },
     ...layerName({ zh: "堤防", alt: "Levee" }),
     expandable: true,
     color: "#f59e0b",
@@ -10501,7 +10510,7 @@ const STATIC_LAYER_MANIFEST = {
 
   waterCanals: {
     key: "waterCanals",
-    country: "TW", section: { theme: "水資源 Water", group: "面 / 線" },
+    country: "TW", section: { theme: "水資源 Water", group: "水利設施 Water Facilities" },
     ...layerName({ zh: "灌排渠道", alt: "Canal" }),
     expandable: true,
     color: "#a78bfa",
@@ -10530,7 +10539,7 @@ const STATIC_LAYER_MANIFEST = {
 
   waterProtectionZones: {
     key: "waterProtectionZones",
-    country: "TW", section: { theme: "水資源 Water", group: "面 / 線" },
+    country: "TW", section: { theme: "水資源 Water", group: "水庫與地下水 Reservoirs & Groundwater" },
     ...layerName({ zh: "自來水保護區與地下水管制", alt: "Water Supply Protection", qualifier: "水利署" }),
     expandable: true,
     color: "#10b981",
@@ -10559,7 +10568,7 @@ const STATIC_LAYER_MANIFEST = {
 
   waterDetentionBasins: {
     key: "waterDetentionBasins",
-    country: "TW", section: { theme: "水資源 Water", group: "面 / 線" },
+    country: "TW", section: { theme: "水資源 Water", group: "水利設施 Water Facilities" },
     ...layerName({ zh: "滯洪池", alt: "Detention" }),
     expandable: true,
     color: "#0284c7",
@@ -10585,7 +10594,7 @@ const STATIC_LAYER_MANIFEST = {
   //    彩色動態層，也才是 GIS_LAYERS `groundwater-circle` 的擁有者。
   groundwater: {
     key: "groundwater",
-    country: "TW", section: { theme: "水資源 Water", group: "點位" },
+    country: "TW", section: { theme: "水資源 Water", group: "水庫與地下水 Reservoirs & Groundwater" },
     ...layerName({ zh: "地下水井", alt: "Groundwater" }),
     expandable: true,
     color: "#0ea5e9",
@@ -10608,7 +10617,7 @@ const STATIC_LAYER_MANIFEST = {
 
   lakesPondsOsm: {
     key: "lakesPondsOsm",
-    country: "TW", section: { theme: "水資源 Water", group: "面 / 線" },
+    country: "TW", section: { theme: "水資源 Water", group: "河川與湖泊 Rivers & Lakes" },
     ...layerName({ zh: "湖泊 / 埤塘", alt: "Lakes & Ponds" }),
     expandable: true,
     color: "#4fc3f7",
@@ -10638,7 +10647,7 @@ const STATIC_LAYER_MANIFEST = {
 
   waterFloodExtreme: {
     key: "waterFloodExtreme",
-    country: "TW", section: { theme: "水資源 Water", group: "分析" },
+    country: "TW", section: { theme: "災害 Hazard", group: "淹水 Flooding" },
     ...layerName({ zh: "淹水潛勢", alt: "Flood" }),
     expandable: true,
     color: "#fb7185",
@@ -10671,7 +10680,7 @@ const STATIC_LAYER_MANIFEST = {
   //    只掃 dataClass === "B" 會漏掉這支，檔路徑記在 note 裡。
   floodSensorIsochrone: {
     key: "floodSensorIsochrone",
-    country: "TW", section: { theme: "水資源 Water", group: "分析" },
+    country: "TW", section: { theme: "災害 Hazard", group: "淹水 Flooding" },
     ...layerName({ zh: "淹水 3 分步行圈（雙北）", alt: "Isochrone" }),
     expandable: true,
     color: "#ef4444",
@@ -10695,7 +10704,7 @@ const STATIC_LAYER_MANIFEST = {
 
   precipRaster: {
     key: "precipRaster",
-    country: "TW", section: { theme: "水資源 Water", group: "分析" },
+    country: "TW", section: { theme: "水資源 Water", group: "水位與雨量 Water Level & Rainfall" },
     ...layerName({ zh: "累積雨量柵格", alt: "Precip Raster" }),
     expandable: true,
     color: "#60a5fa",
@@ -11217,7 +11226,7 @@ const STATIC_LAYER_MANIFEST = {
 
   agriPOI: {
     key: "agriPOI",
-    country: "TW", section: { theme: "農業 Agriculture", group: "點位" },
+    country: "TW", section: { theme: "農業 Agriculture", group: "農產銷售與農旅 Produce Sales & Agritourism" },
     ...layerName({ zh: "休農場 / 田媽媽 / 特色農旅", alt: "POI" }),
     expandable: true,
     color: "#6a1b9a",
@@ -11241,7 +11250,7 @@ const STATIC_LAYER_MANIFEST = {
 
   agriRetail: {
     key: "agriRetail",
-    country: "TW", section: { theme: "農業 Agriculture", group: "點位" },
+    country: "TW", section: { theme: "農業 Agriculture", group: "農產銷售與農旅 Produce Sales & Agritourism" },
     ...layerName({ zh: "農產零售商", alt: "Retail" }),
     expandable: true,
     color: "#e91e63",
@@ -11268,7 +11277,7 @@ const STATIC_LAYER_MANIFEST = {
 
   agriProduceWholesale: {
     key: "agriProduceWholesale",
-    country: "TW", section: { theme: "農業 Agriculture", group: "點位" },
+    country: "TW", section: { theme: "農業 Agriculture", group: "農產銷售與農旅 Produce Sales & Agritourism" },
     ...layerName({ zh: "蔬果批發商", alt: "Produce Wholesale" }),
     expandable: true,
     color: "#3f51b5",
@@ -11295,7 +11304,7 @@ const STATIC_LAYER_MANIFEST = {
 
   agriWholesaleMarket: {
     key: "agriWholesaleMarket",
-    country: "TW", section: { theme: "農業 Agriculture", group: "點位" },
+    country: "TW", section: { theme: "農業 Agriculture", group: "農產銷售與農旅 Produce Sales & Agritourism" },
     ...layerName({ zh: "農產批發市場", alt: "Wholesale Market" }),
     expandable: true,
     color: "#ffd600",
@@ -11793,7 +11802,7 @@ const STATIC_LAYER_MANIFEST = {
   //    觸點 #20 的部署清單只掃 `dataClass === "B"` 會全部漏掉，檔路徑記在 note 裡。
   agriculture: {
     key: "agriculture",
-    country: "TW", section: { theme: "農業 Agriculture", group: "面 / 分區" },
+    country: "TW", section: { theme: "農業 Agriculture", group: "農地與農路 Farmland & Farm Roads" },
     ...layerName({ zh: "農田範圍", alt: "FTW Fields", qualifier: "2025" }),
     expandable: true,
     color: "#2e7d32",
@@ -11820,7 +11829,7 @@ const STATIC_LAYER_MANIFEST = {
 
   agriLeisureFarmZones: {
     key: "agriLeisureFarmZones",
-    country: "TW", section: { theme: "農業 Agriculture", group: "面 / 分區" },
+    country: "TW", section: { theme: "農業 Agriculture", group: "農地與農路 Farmland & Farm Roads" },
     ...layerName({ zh: "休閒農業區", alt: "Leisure Farm Zones" }),
     expandable: true,
     color: "#66bb6a",
@@ -11972,7 +11981,7 @@ const STATIC_LAYER_MANIFEST = {
   // ── 線 ─────────────────────────────────────────────────────────────
   farmRoads: {
     key: "farmRoads",
-    country: "TW", section: { theme: "農業 Agriculture", group: "線" },
+    country: "TW", section: { theme: "農業 Agriculture", group: "農地與農路 Farmland & Farm Roads" },
     ...layerName({ zh: "農路", alt: "Farm Roads" }),
     expandable: true,
     color: "#a4b494",
@@ -14993,7 +15002,7 @@ const STATIC_LAYER_MANIFEST = {
 
   evChargingStations: {
     key: "evChargingStations",
-    country: "TW", section: { theme: "能源 Energy", group: "再生能源" },
+    country: "TW", section: { theme: "能源 Energy", group: "充電與換電站 EV Charging & Battery Swap" },
     ...layerName({ zh: "電動車充電站", alt: "EV Charging" }),
     expandable: true,
     color: "#10b981",
@@ -15017,7 +15026,7 @@ const STATIC_LAYER_MANIFEST = {
     topics: ["能源", "再生能源", "電動車"],
   },
   batterySwapStations: {
-    key: "batterySwapStations", country: "TW", section: { theme: "能源 Energy", group: "再生能源" }, ...layerName({ zh: "電動機車換電站", alt: "E-scooter Battery Swap Sites" }), expandable: true,
+    key: "batterySwapStations", country: "TW", section: { theme: "能源 Energy", group: "充電與換電站 EV Charging & Battery Swap" }, ...layerName({ zh: "電動機車換電站", alt: "E-scooter Battery Swap Sites" }), expandable: true,
     color: ATLAS_LAYER_COLORS.batterySwapStations, icon: Battery,
     upstream: { status: "catalog_missing", datasets: [], processing: "data.gov.tw 106247（中油換電加油站 400）＋165894（台電換電站租賃據點 12）；mini scripts/fetch/fetch-g37-opendata.py", note: "業者自建換電站不是政府資料，不在本層；台電是出租土地，用途為換電站或充電站。" },
     dataClass: "A", source: { kind: "geojson", sourceId: "battery-swap-stations", url: "./energy/battery_swap_stations.geojson" },

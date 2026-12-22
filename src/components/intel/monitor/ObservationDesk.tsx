@@ -26,9 +26,17 @@ export function health(q: Pick<Alerts, "status" | "lastSuccessAt">, now: number,
   if (!q.lastSuccessAt) return "時間未知";
   return now - q.lastSuccessAt > minutes * 60000 ? "停更 · 已過期" : "已讀取";
 }
+/** 同一則特報會一再改版重發，舊版在來源仍是「有效」。只留每種特報、每個水庫的最新一版。 */
+function latestVersions(rows: ActiveAlert[]) {
+  const key = (a: ActiveAlert) =>
+    a.headline?.includes("特報") ? a.term : a.term === "水庫放流" ? a.term + a.headline : a.id;
+  const newest = new Map<string, number>();
+  for (const a of rows) newest.set(key(a), Math.max(newest.get(key(a)) ?? 0, a.sent_ts));
+  return rows.filter((a) => a.sent_ts === newest.get(key(a)));
+}
 export function alertRows(alerts: Alerts, now: number) {
   if (alerts.status !== "ready" && !(alerts.status === "error" && alerts.lastSuccessAt)) return [];
-  return [...new Map(alerts.data.map((a) => [a.id, a])).values()]
+  return latestVersions([...new Map(alerts.data.map((a) => [a.id, a])).values()])
     .filter((a) => !a.expires_ts || a.expires_ts * 1000 > now)
     .sort((a, b) => b.severity - a.severity || b.sent_ts - a.sent_ts);
 }

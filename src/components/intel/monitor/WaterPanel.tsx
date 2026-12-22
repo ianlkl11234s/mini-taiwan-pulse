@@ -9,7 +9,7 @@ import { fetchRiverLevelDay } from "../../../data/riverLevelLoader";
 import { fetchRoadEventsDay } from "../../../data/roadEventsLoader";
 import { fetchFloodSensorLatest } from "../../../data/floodSensorLoader";
 import type { ActiveAlert } from "../../../data/alertsLoader";
-import { getOutages, getThresholds, waterCases, stationThresholds } from "./publicMonitorFeeds";
+import { getOutages, getThresholds, waterCases, stationThresholds, thresholdSummary } from "./publicMonitorFeeds";
 import { loadRain } from "./TopicAnalysis";
 import { stamp } from "./ObservationDesk";
 import { localDay } from "./monitorHistory";
@@ -36,9 +36,9 @@ function snapshot<T>(name: string, label: string, minutes: number) {
     return data as T[];
   }, minutes * 60000);
 }
-const readRiver = snapshot<River>("get_river_water_level_latest", "河川水位", 5);
+export const readRiver = snapshot<River>("get_river_water_level_latest", "河川水位", 5);
 const readStorage = snapshot<ReservoirStatus>("get_reservoir_status_latest", "水庫現況", 10);
-const readWarning = snapshot<Drought>("get_drought_alert_latest", "水利署水情燈號", 60);
+export const readWarning = snapshot<Drought>("get_drought_alert_latest", "水利署水情燈號", 60);
 const readIndex = cachedOnce(
   () =>
     withLoading(
@@ -106,12 +106,15 @@ function Flow({
   b,
   locate,
   thresholds,
+  limitsStatus,
 }: {
   b: Result;
   locate?: Locate;
   thresholds: ReturnType<typeof stationThresholds>;
+  limitsStatus: string;
 }) {
   const nearest = thresholds[0];
+  const summary = thresholdSummary(limitsStatus, thresholds.length);
   const g = b.rainTop,
     s = b.waterTop,
     r = b.rivers[0],
@@ -162,7 +165,7 @@ function Flow({
       </div>
       <div className="mw-row">
         <b>水利署警戒值對照</b>
-        <b>{thresholds.length} 站配對</b>
+        <b>{summary.count}</b>
         <small>
           {nearest ? (
             <>
@@ -171,7 +174,7 @@ function Flow({
               {change(nearest.delta, "cm")}）。同流域站名比對，未核定站號，不作警報。
             </>
           ) : (
-            "沒有可唯一核對的流域與站名，無法判定。"
+            summary.empty
           )}
         </small>
       </div>
@@ -455,7 +458,7 @@ export function WaterPanel({
             {withThreshold && <button onClick={() => select(withThreshold.id)}>有警戒值的流域</button>}
             {withRoad && <button onClick={() => select(withRoad.id)}>有封路通報</button>}
           </div>
-          <Flow b={chosen} locate={locate} thresholds={matched.get(chosen.id) ?? []} />
+          <Flow b={chosen} locate={locate} thresholds={matched.get(chosen.id) ?? []} limitsStatus={limits.status} />
         </>
       ) : (
         <small>{loading ? "正在比對五項來源…" : "無可用流域配對，請查看上方水庫清單。"}</small>

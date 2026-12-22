@@ -11,8 +11,10 @@ import { type TimeRange } from "../IntelFilters";
 import { fetchPressureIndex, fetchMarketIndex, trendingKeys as buildTrendingKeys,
   type PressureIndexNow, type MarketIndex } from "../../../data/intelLoaders";
 import type { AlertBounds } from "./monitorHistory";
-import { topicOf, topics, waterTopic, WatchContext, type Topic, type WatchValues } from "./monitorTopics";
+import { isBriefTopic, topicOf, topics, WATER_TOPIC, WatchContext, type Topic, type WatchValues } from "./monitorTopics";
 import { WaterPanel } from "./WaterPanel";
+import { PlainBoard } from "./PlainBoard";
+import type { PlainInputs } from "./usePlainItems";
 import { TopicBrief, SideNav, SideDetail, SideReplay, SourceDetails, useSourceSamples } from "./MonitorSide";
 import { AlertEvidence, DailyNotes, EventReplay, PowerEvidence, alertRows } from "./ObservationDesk";
 import { useMonitorResource } from "../../../hooks/useMonitorResource";
@@ -306,6 +308,8 @@ interface Props {
   filter?: NewsFilter;
   onFilterChange?: (next: NewsFilter) => void;
   onSelectLocation?: (lon: number, lat: number, bounds?: AlertBounds) => void;
+  /** 把異常地點標在地圖上用；沒給就不標 */
+  getMap?: () => mapboxgl.Map | null;
   externalSelectedId?: number | null;
   /** 呈現模式。主站傳入受控；不傳則用內部 state（預設 "dock"，維持舊行為） */
   mode?: MonitorMode;
@@ -316,7 +320,7 @@ interface Props {
 
 export function MonitorPanel({
   open, onClose, privateDataScope = null, filter: filterProp, onFilterChange: onFilterChangeProp,
-  onSelectLocation, externalSelectedId,
+  onSelectLocation, getMap, externalSelectedId,
   mode: modeProp, onModeChange: onModeChangeProp, isDarkTheme = true,
 }: Props) {
   // AR-22 P4：主站不傳 filter/onFilterChange，改自己 per-key 訂閱同一個 store slot
@@ -365,6 +369,9 @@ export function MonitorPanel({
   const dashboard = useMonitorDashboardData(open, privateDataScope);
   const [analysis, setAnalysis] = useState<MonitorWidgetId | null>(null);
   const [topic, setTopic] = useState<Topic | null>(null);
+  const [waterOpen, setWaterOpen] = useState(false);
+  /** 有異常的圖表卡：類別頁排最前，總覽只放這些 */
+  const [flagged, setFlagged] = useState<MonitorWidgetId[]>([]);
   const [watch, setWatch] = useState<WatchValues>({});
   const [mapOnly, setMapOnly] = useState(false);
   const [noticeId, setNoticeId] = useState("");
@@ -803,14 +810,17 @@ export function MonitorPanel({
       cell.querySelector<HTMLButtonElement>(".ma-actions button")?.focus({ preventScroll: true });
     });
   };
-  const switchTopic = (next: Topic | null) => {
+  const switchTopic = (next: Topic | null, water = false) => {
+    setWaterOpen(water);
     setAnalysis(null);
     setTopic(next);
     setNoticeId("");
     setPlaying(false);
     gridRef.current?.scrollTo({ top: 0 });
   };
-  const order: readonly MonitorWidgetId[] | null = side && topic ? topics[topic] : null;
+  const order: readonly MonitorWidgetId[] | null = !side ? null
+    : topic ? [...new Set([...flagged.filter((id) => topicOf(id) === topic), ...topics[topic]])]
+      : [...new Set<MonitorWidgetId>(["situationOverview", ...flagged])];
   const jump = (id: MonitorWidgetId) => {
     if (order && !order.includes(id)) setTopic(topicOf(id));
     setAnalysis(null);
@@ -843,6 +853,17 @@ export function MonitorPanel({
   const currentRows = alertRows(activeAlerts, now * 1000);
   const priority = currentRows[0];
   const alertsExpired = activeAlerts.lastSuccessAt == null || now * 1000 - activeAlerts.lastSuccessAt > 180000;
+  const plainInputs: PlainInputs = {
+    power: dashboard.powerDashboard, pressure: pressureQuery, watch,
+    alertsWait: activeAlerts.status === "unknown",
+    newsWait: clustersQuery.status === "unknown" || dashboard.trending.status === "unknown" || dashboard.sourceHealth.status === "unknown",
+    topic: {
+      day: dayKey, filter: newsFilter, county, cats, news: clustersQuery.status === "ready" ? allEventsToday : null,
+      alerts: activeAlerts.status === "ready" && !alertsExpired ? currentRows : null,
+      trending: dashboard.trending.status === "ready" ? trending : null,
+      health: dashboard.sourceHealth.status === "ready" ? sourceHealth : null,
+    },
+  };
   const power = dashboard.powerDashboard;
   const load = power.data?.status;
   const powerAge = now * 1000 - Date.parse(load?.observed_at ?? "");
@@ -1085,10 +1106,7 @@ export function MonitorPanel({
         </button>
       </div>
 
-      {side && <SideNav topic={topic} switchTopic={switchTopic} active={activeCard} go={id => {
-        setNoticeId("");
-        if (id) focusCard(id); else if (activeCard) back(); else gridRef.current?.scrollTo({ top: 0 });
-      }} jump={jump} alerts={activeAlerts} power={dashboard.powerDashboard} now={now * 1000} sources={dashboard.sourceHealth} showMap={() => setMapOnly(true)} />}
+      {side && <SideNav topic={topic} switchTopic={switchTopic} jump={jump} showMap={() => setMapOnly(true)} />}
       {side && activeCard && <SideDetail key={activeCard} id={activeCard} back={back}>{detail}</SideDetail>}
       {/* header 以下：單一可捲動容器。寬 >= STACK_BREAKPOINT_PX 走 monitorPacking 拆出的
          欄/列樹（x/w 與前後順序照 monitorLayout.ts，高度視 fit 決定），
@@ -1107,14 +1125,13 @@ export function MonitorPanel({
           刻意包在 gridRef 內層 —— gridRef 要維持實體 px 才量得準 isStacked，
           而 zoom 會讓子層的邏輯座標系縮小（實寬 835 → 邏輯 726），
           欄寬算式與 gap 全部沿用原值，不必為了放大字另調一套座標。 */}
-      {side && topic===waterTopic && <WaterPanel now={now*1000} locate={locate} alerts={activeAlerts.status === "ready" && !alertsExpired ? currentRows : null} />}
-      {side && topic && topic!==waterTopic && <TopicBrief openWater={()=>switchTopic(waterTopic)} topic={topic} pressure={pressureQuery} watch={watch} now={now*1000}
-        inputs={{day:dayKey, filter:newsFilter, county, cats, news:clustersQuery.status==="ready"?allEventsToday:null,
-          alerts:activeAlerts.status === "ready" && !alertsExpired ? currentRows : null,
-          trending:dashboard.trending.status==="ready"?trending:null,
-          health:dashboard.sourceHealth.status==="ready"?sourceHealth:null}}
-        news={{ day: dayKey, count: allEventsToday.length, severe: severeCount, status: clustersQuery.status }}
-        jump={jump} go={focusCard} />}
+      {side && isBriefTopic(topic) && <PlainBoard key={topic + String(waterOpen)} topic={topic} inputs={plainInputs} now={now*1000}
+        locate={locate} getMap={getMap} jump={jump} open={switchTopic} onOrder={setFlagged} detailOpen={waterOpen}
+        detail={() => topic === WATER_TOPIC || !topic
+          ? <WaterPanel now={now*1000} locate={locate} alerts={plainInputs.topic.alerts} />
+          : <TopicBrief openWater={() => switchTopic(WATER_TOPIC, true)} topic={topic} pressure={pressureQuery} watch={watch} now={now*1000}
+              inputs={plainInputs.topic} news={{ day: dayKey, count: allEventsToday.length, severe: severeCount, status: clustersQuery.status }}
+              jump={jump} go={focusCard} />} />}
       <div className={side ? "ms-grid" : undefined} data-topic={side ? topic : undefined}
         style={{
           // 新版用監看專用字級（S13，monitorFont.ts），不再整體放大；舊版維持 1.15
