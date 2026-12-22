@@ -290,49 +290,6 @@
   outline-offset: -1px;
 }
 
-.ms-strip {
-  display: grid;
-  grid-template-columns: 1fr 1.12fr 1fr;
-  margin-top: 8px;
-  padding: 10px 0;
-  background: var(--mon-card-bg);
-  border: 1px solid var(--mon-card-border);
-  border-radius: var(--radius-lg);
-}
-.ms-strip button {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 3px;
-  text-align: left;
-  padding: 0 clamp(8px, 2.5cqi, 20px);
-  border: 0;
-  border-radius: 0;
-  color: var(--mon-text-muted);
-}
-.ms-strip button + button {
-  border-left: 1px solid var(--mon-card-border);
-}
-.ms-strip b {
-  color: var(--mon-text-strong);
-  font: 700 var(--mon-f-kpi) / 1.35 var(--font-data);
-  white-space: nowrap;
-}
-.ms-strip small {
-  font: 500 var(--mon-f-cap) / 1.45 var(--font-cjk);
-  color: var(--mon-text-muted);
-}
-.ms-strip .ms-critical {
-  color: var(--mon-err);
-}
-.ms-strip :is(.ms-late, .ms-state) {
-  color: var(--mon-warn);
-}
-.ms-strip .ms-state {
-  white-space: normal;
-  text-wrap: pretty;
-}
 .mtp-mon--v2 .mtp-mcard__time,
 .mtp-mon--v2 .mtp-mcard__en {
   color: var(--mon-text-muted);
@@ -412,15 +369,6 @@
     max-width: none;
     padding: 2px 3px;
   }
-  .ms-strip {
-    padding-block: 8px;
-  }
-  .ms-strip button {
-    padding-inline: 6px;
-  }
-  .ms-strip b {
-    font-size: var(--mon-f-title);
-  }
   .ms-detail {
     padding-inline: 10px;
   }
@@ -436,9 +384,6 @@
     white-space: normal !important;
     line-height: 1.4;
     min-width: 0;
-  }
-  .ms-strip b {
-    font-family: var(--font-cjk);
   }
 }
 @media (max-width: 767px) {
@@ -1098,4 +1043,258 @@
 }
 .mw-off small {
   text-wrap: pretty;
+}
+
+/* 白話現況（民生頁上層）：有事的展開、沒事的縮成一行 */
+.mp {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.mp h3 {
+  margin: 4px 2px 0;
+  font-size: var(--mon-f-kpi);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.mp .mp-note {
+  margin: 0 2px 2px;
+  color: var(--mon-text-muted);
+}
+.mp-item {
+  background: var(--mon-card-bg);
+  border: 1px solid var(--mon-card-border);
+  border-radius: var(--radius-lg);
+  padding: 10px 12px;
+  min-width: 0;
+}
+.mp-item > header,
+.mp-item > summary,
+.mp-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.mp-item > summary {
+  cursor: pointer;
+  list-style: none;
+}
+.mp-item > summary::-webkit-details-marker {
+  display: none;
+}
+.mp-item > summary::after {
+  content: "＋";
+  margin-left: auto;
+  color: var(--ma-accent);
+}
+.mp-item[open] > summary::after {
+  content: "－";
+}
+.mp-name {
+  color: var(--mon-text-muted);
+  font-size: var(--mon-f-body);
+  white-space: nowrap;
+}
+.mp-quiet .mp-name {
+  color: var(--mon-text-strong);
+  font-weight: 700;
+}
+.mp-line {
+  color: var(--mon-text-muted);
+  font-size: var(--mon-f-body);
+}
+.mp-tag {
+  flex: none;
+  padding: 1px 8px;
+  border: 1px solid var(--mon-card-border);
+  border-radius: var(--radius-md);
+  color: var(--mon-text-muted);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.mp-tag[data-state="affected"] {
+  color: var(--mon-warn);
+  background: color-mix(in srgb, var(--mon-warn) 16%, transparent);
+  border-color: transparent;
+}
+.mp-tag[data-state="unusual"] {
+  color: var(--mon-warn);
+  border-color: var(--mon-warn);
+}
+.mp-tag[data-state="unknown"] {
+  border-style: dashed;
+}
+.mp-item h4 {
+  margin: 5px 0 7px;
+  font-size: var(--mon-f-title);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.mp-item dl {
+  margin: 0;
+  display: grid;
+  gap: 4px;
+  font-size: var(--mon-f-body);
+}
+.mp-item > summary + dl {
+  margin-top: 8px;
+}
+.mp-item dl > div {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: 8px;
+}
+.mp-item dt {
+  color: var(--mon-text-muted);
+}
+.mp-item dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.mp-places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+}
+.mp-places button,
+.mp-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ma-accent);
+  font: inherit;
+  cursor: pointer;
+}
+.mp-jump {
+  margin-top: 8px;
+}
+.mp-chart {
+  margin: 10px 0 0;
+}
+.mp-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.mp-chart figcaption {
+  margin-top: 3px;
+  color: var(--mon-text-muted);
+}
+.mp-chart text {
+  fill: var(--mon-text-muted);
+  font: var(--mon-f-label) var(--font-cjk);
+  text-anchor: middle;
+}
+.mp-chart .mp-end {
+  text-anchor: start;
+}
+.mp-chart rect {
+  fill: var(--mon-card-border);
+}
+.mp-chart [data-now] rect {
+  fill: color-mix(in srgb, var(--ma-accent) 50%, transparent);
+}
+.mp-chart circle {
+  fill: var(--ma-accent);
+}
+.mp-chart [data-now] text:not(.mp-axis) {
+  fill: var(--mon-text-strong);
+  font-weight: 700;
+}
+.mp-chart .mp-value {
+  fill: var(--mon-text-strong);
+}
+.mp-chart polyline {
+  fill: none;
+  stroke: var(--ma-accent);
+  stroke-width: 2;
+}
+.mp-usual {
+  stroke: var(--mon-warn);
+  stroke-dasharray: 4 4;
+}
+.mp-go {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--mon-text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+.mp-go:hover {
+  color: var(--ma-accent);
+}
+.mp-item > .ms-brief {
+  margin: 8px 0 0;
+}
+.mp-marker {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--status-warn);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--status-warn) 35%, transparent);
+  pointer-events: none;
+}
+.mp-marker span {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 6px;
+  border-radius: var(--radius-md);
+  background: var(--surface-solid);
+  color: var(--text-strong);
+  font: 700 var(--font-md) / 1.4 var(--font-cjk);
+  white-space: nowrap;
+}
+.mp-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--mon-f-body);
+  font-variant-numeric: tabular-nums;
+}
+.mp-table :is(th, td) {
+  padding: 4px 6px;
+  border-top: 1px solid var(--mon-card-border);
+  font-weight: 400;
+  text-align: right;
+}
+.mp-table :is(th:first-child, :is(th, td):nth-child(4)) {
+  text-align: left;
+}
+.mp-table thead th {
+  border-top: 0;
+  color: var(--mon-text-muted);
+}
+.mp-table .mp-note {
+  margin: 6px 0 0;
+}
+.mp-ai {
+  margin-top: 9px;
+  padding: 8px 10px;
+  border-left: 2px solid var(--ma-accent);
+  background: var(--ma-fill);
+  font-size: var(--mon-f-body);
+}
+.mp-ai p {
+  margin: 3px 0;
+  text-wrap: pretty;
+}
+.mp-ai small {
+  color: var(--mon-text-muted);
+  font: inherit;
+}
+.mp-ai a,
+.mp-ai-tag {
+  color: var(--ma-accent);
+}
+.mp-ai-tag {
+  font-weight: 700;
 }

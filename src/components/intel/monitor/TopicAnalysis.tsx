@@ -23,7 +23,7 @@ import { useNetworkEvidence } from "./networkEvidence";
 import { topicEvidence, signalIds, type EvidenceRow, type Reading } from "./topicEvidence";
 import { watchAnalysis } from "./watchAnalysis";
 import { socialAnalysis } from "./socialAnalysis";
-import type { Topic, WatchValues } from "./monitorTopics";
+import type { BriefTopic, WatchValues } from "./monitorTopics";
 import type { MonitorWidgetId } from "./monitorLayout";
 
 const loadHours = cachedOnce(() => fetchSignalsTimeline(28 * 24 + 1, signalIds), 15 * 60000);
@@ -68,7 +68,7 @@ export function TopicAnalysis({
   inputs,
   jump,
 }: {
-  topic: Exclude<Topic, "水情">;
+  topic: BriefTopic;
   watch: WatchValues;
   now: number;
   current: PressureIndexNow | null;
