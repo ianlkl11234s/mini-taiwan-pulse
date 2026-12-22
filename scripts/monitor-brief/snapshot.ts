@@ -15,6 +15,7 @@ import { fetchIsrSatellitePassesDaily, ISR_PASSES_FETCH_DAYS } from "../../src/d
 import { airport, flightCounts, getForecast, getOutages, getThresholds, getWeather } from "../../src/components/intel/monitor/publicMonitorFeeds";
 import { hazardItems, lifeItems, socialItems, trafficItems } from "../../src/components/intel/monitor/plainGroups";
 import { securityItems } from "../../src/components/intel/monitor/situationItems";
+import { fetchPublicSignals } from "../../src/components/intel/monitor/publicSignals";
 import { noteKey } from "../../src/components/intel/monitor/aiBrief";
 import { localDay } from "../../src/components/intel/monitor/monitorHistory";
 import { loadRain } from "../../src/components/intel/monitor/TopicAnalysis";
@@ -52,7 +53,7 @@ export async function snapshot(now: number) {
     get("道路", () => fetchRoadEventsDay(localDay(now))), get("壓力指數", fetchPressureIndex),
     get("國道", () => fetchSignalsTimeline(28 * 24 + 1, ["freeway"])), get("台鐵", () => fetchTraDelaySummary(60)), get("桃機", airport),
   ]);
-  const [disease, ships] = await Promise.all([get("疾病週報", fetchPublicHealthWeekly), get("公務船", async () => {
+  const [signals, disease, ships] = await Promise.all([get("公開訊號", fetchPublicSignals), get("疾病週報", fetchPublicHealthWeekly), get("公務船", async () => {
     const days = await fetchPlaActivityHistory();
     if (!days.length) throw new Error("沒有資料");
     return days.map((d) => ({ day: d.report_date, value: d.official_ships })).sort((a, b) => a.day.localeCompare(b.day));
@@ -64,8 +65,8 @@ export async function snapshot(now: number) {
     get("共機", pla), get("船舶", () => fetchVesselZoneDaily(120)), get("衛星", () => fetchIsrSatellitePassesDaily(ISR_PASSES_FETCH_DAYS)),
   ]);
   const groups = {
-    民生: lifeItems({ outages, food, foodDays, er, drought, power: power?.status, network, disease }, now),
-    交通: trafficItems({ roads, index, freeway, rail, flights: flights && flightCounts(flights, now) }, now),
+    民生: lifeItems({ outages, food, foodDays, er, drought, power: power?.status, network, disease, signals }, now),
+    交通: trafficItems({ roads, index, freeway, rail, flights: flights && flightCounts(flights, now), signals }, now),
     災害與天氣: hazardItems({
       forecast, weather, rain, flood, roads, rivers, limits, quakes, air,
       alerts: alerts && alertRows({ status: "ready", data: alerts, lastSuccessAt: now } as Parameters<typeof alertRows>[0], now),
@@ -73,7 +74,7 @@ export async function snapshot(now: number) {
     國家安全: securityItems({
       plaBoard: planes, vesselZone: vessels && vesselWatch(vessels), isrSatellitePasses: isr && isrWatch(isr, deriveIsrLatestDisplay(isr, "ready")),
     }, now, { ships }),
-    社會: socialItems({ trending, news: [], health }, now),
+    社會: socialItems({ trending, news: [], health, signals }, now),
   };
   const items: Fact[] = Object.entries(groups).flatMap(([topic, list]) =>
     list.filter((i) => i.state === "affected" || i.state === "unusual").map((i) => ({

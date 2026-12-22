@@ -11,6 +11,7 @@ import type { AqiStation } from "../../../types";
 import type { IntelCardEvent } from "../IntelCard";
 import { diseaseItem, erItem, foodItem, networkItem, powerItem, sortItems, waterItem } from "./livelihoodItems";
 import type { FlightCounts } from "./publicMonitorFeeds";
+import { bloodItem, fraudItem, plannedOutageItem, transitItem, withCables, type PublicSignals } from "./publicSignals";
 import { airItem, alertItem, flightItem, freewayItem, quakeItem, railItem, rainItem, reservoirItem, riverItem, roadItem, sourceItem, surgeItem } from "./situationItems";
 import type { Drought, River } from "./waterEvidence";
 import { weatherItem, type Forecast, type Observation } from "./weather";
@@ -27,11 +28,13 @@ export interface LifeData {
   power: PowerStatus | null | undefined;
   network: InternetHealthTimelineSummary | null;
   disease: PublicHealthWeek | null;
+  signals: PublicSignals | null;
 }
 export const lifeItems = (d: LifeData, now: number) =>
   sortItems([
     waterItem(d.outages, now), foodItem(d.food, d.foodDays, now), erItem(d.er, now),
-    reservoirItem(d.drought), powerItem(d.power, now), networkItem(d.network, now), diseaseItem(d.disease, now),
+    reservoirItem(d.drought), powerItem(d.power, now), withCables(networkItem(d.network, now), d.signals, now), diseaseItem(d.disease, now),
+    bloodItem(d.signals, now), plannedOutageItem(d.signals, now),
   ]);
 
 export interface TrafficData {
@@ -40,9 +43,10 @@ export interface TrafficData {
   freeway: SignalsTimelinePoint[] | null;
   rail: TraDelayDay[] | null;
   flights: FlightCounts | null;
+  signals: PublicSignals | null;
 }
 export const trafficItems = (d: TrafficData, now: number) =>
-  sortItems([roadItem(d.roads, now), freewayItem(d.index, d.freeway, now), railItem(d.rail, now), flightItem(d.flights)]);
+  sortItems([roadItem(d.roads, now), freewayItem(d.index, d.freeway, now), railItem(d.rail, now), flightItem(d.flights), transitItem(d.signals, now)]);
 
 export interface HazardData {
   forecast: Forecast[] | null;
@@ -66,6 +70,7 @@ export interface SocialData {
   trending: TrendingRow[] | null;
   news: IntelCardEvent[] | null;
   health: SourceHealthSummary | null;
+  signals: PublicSignals | null;
 }
 export const socialItems = (d: SocialData, now: number) =>
-  sortItems([surgeItem(d.trending, d.news, d.health, now), sourceItem(d.health)]);
+  sortItems([surgeItem(d.trending, d.news, d.health, now), fraudItem(d.signals, now), sourceItem(d.health)]);

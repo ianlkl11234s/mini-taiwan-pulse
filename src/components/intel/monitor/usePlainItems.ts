@@ -15,6 +15,7 @@ import type { PlainItem } from "./livelihoodItems";
 import { localDay } from "./monitorHistory";
 import type { BriefTopic, WatchValues } from "./monitorTopics";
 import { airport, flightCounts, getForecast, getWeather, getOutages, getThresholds, readAiBrief } from "./publicMonitorFeeds";
+import { fetchPublicSignals } from "./publicSignals";
 import { hazardItems, lifeItems, socialItems, trafficItems } from "./plainGroups";
 import { securityItems } from "./situationItems";
 import { loadRain, type TopicInputs } from "./TopicAnalysis";
@@ -63,6 +64,7 @@ export function usePlainItems(scope: BriefTopic | null, input: PlainInputs, now:
   const foodDays = useSource(life, "food-days", 60, loadFoodDays);
   const network = useSource(life, "network", 5, loadNetwork);
   const disease = useSource(life, "disease", 6 * 60, fetchPublicHealthWeekly);
+  const signals = useSource(life || move || on("社會"), "signals", 5, fetchPublicSignals);
   const ships = useSource(on("威脅"), "ships", 60, loadShips);
   // 檔案較大，總覽不讀
   const firing = useSource(scope === "威脅", "firing", 60, loadFiring);
@@ -88,15 +90,15 @@ export function usePlainItems(scope: BriefTopic | null, input: PlainInputs, now:
   const groups: Record<BriefTopic, PlainItem[]> = {
     民生: useMemo(
       () => !life ? [] : lifeItems({
-        outages: outages.data, food: food.data, foodDays: foodDays.data, er: er.data, drought: drought.data, power: powerNow, network: network.data, disease: disease.data,
+        outages: outages.data, food: food.data, foodDays: foodDays.data, er: er.data, drought: drought.data, power: powerNow, network: network.data, disease: disease.data, signals: signals.data,
       }, now),
-      [life, now, outages.data, food.data, foodDays.data, er.data, drought.data, powerNow, network.data, disease.data],
+      [life, now, outages.data, food.data, foodDays.data, er.data, drought.data, powerNow, network.data, disease.data, signals.data],
     ),
     交通: useMemo(
       () => !move ? [] : trafficItems({
-        roads: roads.data, index, freeway: freeway.data, rail: rail.data, flights: flights.data ? flightCounts(flights.data, now) : null,
+        roads: roads.data, index, freeway: freeway.data, rail: rail.data, flights: flights.data ? flightCounts(flights.data, now) : null, signals: signals.data,
       }, now),
-      [move, now, roads.data, index, freeway.data, rail.data, flights.data],
+      [move, now, roads.data, index, freeway.data, rail.data, flights.data, signals.data],
     ),
     災防: useMemo(
       () => !hazard ? [] : hazardItems({
@@ -109,14 +111,14 @@ export function usePlainItems(scope: BriefTopic | null, input: PlainInputs, now:
       () => securityItems(watch, now, { ships: ships.data, firing: scope === "威脅" ? firing.data : undefined }),
       [watch, now, ships.data, firing.data, scope],
     ),
-    社會: useMemo(() => socialItems({ trending, news, health }, now), [trending, news, health, now]),
+    社會: useMemo(() => socialItems({ trending, news, health, signals: signals.data }, now), [trending, news, health, signals.data, now]),
   };
   const wait: Record<BriefTopic, boolean> = {
-    民生: [outages, drought, er, food, network, disease].some((q) => q.wait) || power.status === "unknown",
-    交通: [roads, freeway, rail, flights].some((q) => q.wait) || pressure.status === "unknown",
+    民生: [outages, drought, er, food, network, disease, signals].some((q) => q.wait) || power.status === "unknown",
+    交通: [roads, freeway, rail, flights, signals].some((q) => q.wait) || pressure.status === "unknown",
     災防: [roads, rain, flood, rivers, limits, quakes, air, forecast, weather].some((q) => q.wait) || alertsWait,
     威脅: (["plaBoard", "vesselZone", "isrSatellitePasses"] as const).some((k) => watch[k] === undefined) || ships.wait || firing.wait,
-    社會: newsWait,
+    社會: newsWait || signals.wait,
   };
   return (Object.keys(groups) as BriefTopic[]).filter(on).map((topic) => ({ topic, items: groups[topic], loading: wait[topic] }));
 }
