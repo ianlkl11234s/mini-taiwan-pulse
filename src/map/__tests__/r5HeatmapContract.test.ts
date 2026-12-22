@@ -94,6 +94,8 @@ const REGISTRY_DENSE: readonly (readonly [string, number, number, string | null]
   ["freewayHundredMeterStakes", 10_082, 5, "freewayHundredMeterStakesOpacity"],
   // 台灣圖層補洞第一批（2026-12-23）
   ["coolingSpots", 11_939, 5, "coolingSpotsOpacity"],
+  // 台灣圖層補洞第二批（2026-12-23）
+  ["trafficSignalsMultiCity", 24_464, 5, "trafficSignalsMultiCityOpacity"],
   // 通訊缺口補資料（2026-12-01）
   ["itaiwanHotspots", 14_719, 4, "itaiwanHotspotsOpacity"],
   // 國道靜態批（2026-11-24）

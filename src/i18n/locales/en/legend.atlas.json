@@ -94,5 +94,7 @@
   "legend.atlas.hakkaSites": "Hakka Village Attractions",
   "legend.atlas.lifeJacketStations": "Life Jacket Loan Stations",
   "legend.atlas.groundwaterRechargeZones": "Groundwater Recharge Sensitive Zones",
-  "legend.atlas.geologicalHeritageZones": "Geological Heritage Zones"
+  "legend.atlas.geologicalHeritageZones": "Geological Heritage Zones",
+  "legend.atlas.volcanoScenario": "Hazard: {scenario}",
+  "legend.atlas.legislativeDistricts11": "Legislative district"
 }

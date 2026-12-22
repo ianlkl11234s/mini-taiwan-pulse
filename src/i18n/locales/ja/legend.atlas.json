@@ -94,5 +94,7 @@
   "legend.atlas.hakkaSites": "客家集落の見どころ",
   "legend.atlas.lifeJacketStations": "救命胴衣の貸出所",
   "legend.atlas.groundwaterRechargeZones": "地下水涵養の地質敏感区",
-  "legend.atlas.geologicalHeritageZones": "地質遺跡の地質敏感区"
+  "legend.atlas.geologicalHeritageZones": "地質遺跡の地質敏感区",
+  "legend.atlas.volcanoScenario": "災害の種類：{scenario}",
+  "legend.atlas.legislativeDistricts11": "立法委員選挙区"
 }

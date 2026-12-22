@@ -2358,6 +2358,13 @@
   ]
  },
  {
+  "key": "coastOilSensitivity",
+  "country": "TW",
+  "datasets": [
+   "coast_esi"
+  ]
+ },
+ {
   "key": "coastalAreaExtents",
   "country": "TW",
   "datasets": [
@@ -2591,6 +2598,13 @@
   "country": "TW",
   "datasets": [
    "emergency_response.shelters"
+  ]
+ },
+ {
+  "key": "disusedRailways",
+  "country": "TW",
+  "datasets": [
+   "disused_railways"
   ]
  },
  {
@@ -3007,6 +3021,13 @@
   ]
  },
  {
+  "key": "droughtWells",
+  "country": "TW",
+  "datasets": [
+   "drought_wells"
+  ]
+ },
+ {
   "key": "dustForecast",
   "country": "WORLD",
   "datasets": [
@@ -3032,6 +3053,13 @@
   "country": "WORLD",
   "datasets": [
    "usgs_earthquakes_global"
+  ]
+ },
+ {
+  "key": "eastScreenlineTraffic",
+  "country": "TW",
+  "datasets": [
+   "screenline_traffic"
   ]
  },
  {
@@ -3619,6 +3647,13 @@
   "country": "TW",
   "datasets": [
    "farm_roads"
+  ]
+ },
+ {
+  "key": "feederHostingCapacity",
+  "country": "TW",
+  "datasets": [
+   "feeder_hosting_capacity"
   ]
  },
  {
@@ -6826,6 +6861,13 @@
   ]
  },
  {
+  "key": "irrigationWaterQuality",
+  "country": "TW",
+  "datasets": [
+   "irrigation_water_quality"
+  ]
+ },
+ {
   "key": "islandPowerGrid",
   "country": "TW",
   "datasets": []
@@ -8822,6 +8864,13 @@
   ]
  },
  {
+  "key": "legislativeDistricts11",
+  "country": "TW",
+  "datasets": [
+   "legislative_districts_11"
+  ]
+ },
+ {
   "key": "librarySeats",
   "country": "TW",
   "datasets": [
@@ -10747,6 +10796,13 @@
   "country": "TW",
   "datasets": [
    "national_park_hazard_spots"
+  ]
+ },
+ {
+  "key": "nationalParkZoning",
+  "country": "TW",
+  "datasets": [
+   "national_park_zoning"
   ]
  },
  {
@@ -21847,6 +21903,13 @@
   ]
  },
  {
+  "key": "trafficSignalsMultiCity",
+  "country": "TW",
+  "datasets": [
+   "traffic_signals_multi"
+  ]
+ },
+ {
   "key": "transitAccessGrid",
   "country": "SIM",
   "datasets": []
@@ -22650,6 +22713,13 @@
   "country": "VN",
   "datasets": [
    "vn_wdpca"
+  ]
+ },
+ {
+  "key": "volcanoHazardPotential",
+  "country": "TW",
+  "datasets": [
+   "volcano_hazard_potential"
   ]
  },
  {

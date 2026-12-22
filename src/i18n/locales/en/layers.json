@@ -1655,5 +1655,15 @@
   "layer.hakkaSites": "Hakka Village Attractions",
   "layer.lifeJacketStations": "Life Jacket Loan Stations",
   "layer.groundwaterRechargeZones": "Groundwater Recharge Sensitive Zones",
-  "layer.geologicalHeritageZones": "Geological Heritage Zones"
+  "layer.geologicalHeritageZones": "Geological Heritage Zones",
+  "layer.volcanoHazardPotential": "Volcanic Hazard Potential",
+  "layer.nationalParkZoning": "National Park Zoning",
+  "layer.feederHostingCapacity": "Feeder Hosting Capacity",
+  "layer.trafficSignalsMultiCity": "Traffic Signals (Tainan, Taipei, Penghu)",
+  "layer.coastOilSensitivity": "Coastal Oil Spill Sensitivity (ESI)",
+  "layer.irrigationWaterQuality": "Irrigation Water Quality",
+  "layer.droughtWells": "Public Drought Wells",
+  "layer.legislativeDistricts11": "Legislative Districts (11th)",
+  "layer.eastScreenlineTraffic": "Eastern Highway Traffic Counts",
+  "layer.disusedRailways": "Disused & Abandoned Railways"
 }

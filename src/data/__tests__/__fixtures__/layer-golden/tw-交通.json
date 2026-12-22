@@ -1,5 +1,5 @@
 {
-  "count": 66,
+  "count": 69,
   "gisLayers": {
     "airport": {
       "layers": [
@@ -120,6 +120,12 @@
       ],
       "type": "cyclingRoute"
     },
+    "disusedRailways": {
+      "layers": [
+        "disused-railways-line"
+      ],
+      "type": "disusedRailways"
+    },
     "droneNoFlyZone": {
       "layers": [
         "drone-nfz-fill",
@@ -133,6 +139,13 @@
         "drone-restricted-line"
       ],
       "type": "droneRestrictedZone"
+    },
+    "eastScreenlineTraffic": {
+      "layers": [
+        "screenline-traffic-circle",
+        "screenline-traffic-glow"
+      ],
+      "type": "eastScreenlineTraffic"
     },
     "etcGantry": {
       "layers": [
@@ -452,6 +465,13 @@
         "tra-level-crossings-glow"
       ],
       "type": "traLevelCrossings"
+    },
+    "trafficSignalsMultiCity": {
+      "layers": [
+        "traffic-signals-multi-circle",
+        "traffic-signals-multi-glow"
+      ],
+      "type": "trafficSignalsMultiCity"
     },
     "youbikeFullness": {
       "layers": [
@@ -2305,6 +2325,309 @@
       ],
       "sourceId": "cycling-routes",
       "sourceUrl": "./geo/cycling_routes.geojson"
+    },
+    "disusedRailways": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "disusedRailways",
+      "layers": [
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": {
+            "line-cap": "round",
+            "line-join": "round"
+          },
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "line-color": [
+                "match",
+                [
+                  "get",
+                  "status"
+                ],
+                "已拆除或廢棄",
+                "#fbbf24",
+                "停用（軌道仍在）",
+                "#22d3ee",
+                "#94a3b8"
+              ],
+              "line-opacity": 0.9,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                6,
+                1.2,
+                10,
+                2.5,
+                14,
+                5
+              ]
+            },
+            "light": {
+              "line-color": [
+                "match",
+                [
+                  "get",
+                  "status"
+                ],
+                "已拆除或廢棄",
+                "#fbbf24",
+                "停用（軌道仍在）",
+                "#22d3ee",
+                "#94a3b8"
+              ],
+              "line-opacity": 0.9,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                6,
+                1.2,
+                10,
+                2.5,
+                14,
+                5
+              ]
+            }
+          },
+          "suffix": "line",
+          "type": "line"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 14,
+        "minzoom": 6,
+        "sourceLayer": "disused_railways"
+      },
+      "rebuildOnParamChange": [
+        "line"
+      ],
+      "sourceId": "disused-railways",
+      "sourceUrl": "./rail/disused_railways_20261223.pmtiles"
+    },
+    "eastScreenlineTraffic": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "eastScreenlineTraffic",
+      "layers": [
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-blur": 0.8,
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "volume_class"
+                ],
+                "未滿 3,000",
+                "#38bdf8",
+                "3,000–9,999",
+                "#4ade80",
+                "10,000–19,999",
+                "#fb923c",
+                "20,000 以上",
+                "#f87171",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                2.5,
+                5,
+                9,
+                12,
+                19.8
+              ]
+            },
+            "light": {
+              "circle-blur": 0.8,
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "volume_class"
+                ],
+                "未滿 3,000",
+                "#38bdf8",
+                "3,000–9,999",
+                "#4ade80",
+                "10,000–19,999",
+                "#fb923c",
+                "20,000 以上",
+                "#f87171",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                2.5,
+                5,
+                9,
+                12,
+                19.8
+              ]
+            }
+          },
+          "suffix": "glow",
+          "type": "circle"
+        },
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "volume_class"
+                ],
+                "未滿 3,000",
+                "#38bdf8",
+                "3,000–9,999",
+                "#4ade80",
+                "10,000–19,999",
+                "#fb923c",
+                "20,000 以上",
+                "#f87171",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.95,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.75,
+                5,
+                5,
+                12,
+                11
+              ],
+              "circle-stroke-color": "#0f172a",
+              "circle-stroke-opacity": 0.95,
+              "circle-stroke-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.25,
+                5,
+                0.6,
+                12,
+                1.2
+              ]
+            },
+            "light": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "volume_class"
+                ],
+                "未滿 3,000",
+                "#38bdf8",
+                "3,000–9,999",
+                "#4ade80",
+                "10,000–19,999",
+                "#fb923c",
+                "20,000 以上",
+                "#f87171",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.95,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.75,
+                5,
+                5,
+                12,
+                11
+              ],
+              "circle-stroke-color": "#fff",
+              "circle-stroke-opacity": 0.95,
+              "circle-stroke-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.25,
+                5,
+                0.6,
+                12,
+                1.2
+              ]
+            }
+          },
+          "suffix": "circle",
+          "type": "circle"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 12,
+        "minzoom": 5,
+        "sourceLayer": "screenline_traffic"
+      },
+      "rebuildOnParamChange": [
+        "glow",
+        "circle"
+      ],
+      "sourceId": "screenline-traffic",
+      "sourceUrl": "./road/screenline_traffic_20261223.pmtiles"
     },
     "etcGantry": {
       "dynamicData": null,
@@ -8548,6 +8871,339 @@
       ],
       "sourceId": "tra-level-crossings",
       "sourceUrl": "./rail/tra_level_crossings_11970.pmtiles"
+    },
+    "trafficSignalsMultiCity": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "trafficSignalsMultiCity",
+      "layers": [
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "maxzoom": 10.01,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "heatmap-color": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "heatmap-density"
+                ],
+                0,
+                "rgba(34,89,165,0.00)",
+                0.05,
+                "rgba(34,89,165,0.11)",
+                0.15,
+                "rgba(32,119,180,0.33)",
+                0.3,
+                "rgba(33,150,192,0.66)",
+                0.45,
+                "rgba(62,179,196,0.99)",
+                0.6,
+                "rgba(125,204,187,1.00)",
+                0.8,
+                "rgba(181,226,182,1.00)",
+                1,
+                "rgba(234,247,177,1.00)"
+              ],
+              "heatmap-intensity": [
+                "interpolate",
+                [
+                  "exponential",
+                  2
+                ],
+                [
+                  "zoom"
+                ],
+                4,
+                0.00390625,
+                12,
+                1
+              ],
+              "heatmap-opacity": 0.8,
+              "heatmap-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                4,
+                6,
+                10,
+                12,
+                14,
+                20
+              ],
+              "heatmap-weight": 1
+            },
+            "light": {
+              "heatmap-color": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "heatmap-density"
+                ],
+                0,
+                "rgba(68,183,196,0.00)",
+                0.05,
+                "rgba(68,183,196,0.11)",
+                0.15,
+                "rgba(41,157,193,0.33)",
+                0.3,
+                "rgba(30,131,185,0.66)",
+                0.45,
+                "rgba(33,104,173,0.99)",
+                0.6,
+                "rgba(35,77,160,1.00)",
+                0.8,
+                "rgba(35,50,143,1.00)",
+                1,
+                "rgba(17,36,107,1.00)"
+              ],
+              "heatmap-intensity": [
+                "interpolate",
+                [
+                  "exponential",
+                  2
+                ],
+                [
+                  "zoom"
+                ],
+                4,
+                0.00390625,
+                12,
+                1
+              ],
+              "heatmap-opacity": 0.8,
+              "heatmap-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                4,
+                6,
+                10,
+                12,
+                14,
+                20
+              ],
+              "heatmap-weight": 1
+            }
+          },
+          "suffix": "heatmap",
+          "type": "heatmap"
+        },
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "minzoom": 10,
+          "paint": {
+            "dark": {
+              "circle-blur": 0.8,
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "city"
+                ],
+                "臺南市",
+                "#f59e0b",
+                "臺北市",
+                "#38bdf8",
+                "澎湖縣",
+                "#a3e635",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.25,
+                5,
+                4.5,
+                12,
+                10.8
+              ]
+            },
+            "light": {
+              "circle-blur": 0.8,
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "city"
+                ],
+                "臺南市",
+                "#f59e0b",
+                "臺北市",
+                "#38bdf8",
+                "澎湖縣",
+                "#a3e635",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.25,
+                5,
+                4.5,
+                12,
+                10.8
+              ]
+            }
+          },
+          "suffix": "glow",
+          "type": "circle"
+        },
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "minzoom": 10,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "city"
+                ],
+                "臺南市",
+                "#f59e0b",
+                "臺北市",
+                "#38bdf8",
+                "澎湖縣",
+                "#a3e635",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.75,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.875,
+                5,
+                2.5,
+                12,
+                6
+              ],
+              "circle-stroke-color": "#0f172a",
+              "circle-stroke-opacity": 0.75,
+              "circle-stroke-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.25,
+                5,
+                0.6,
+                12,
+                1.2
+              ]
+            },
+            "light": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "city"
+                ],
+                "臺南市",
+                "#f59e0b",
+                "臺北市",
+                "#38bdf8",
+                "澎湖縣",
+                "#a3e635",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.75,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.875,
+                5,
+                2.5,
+                12,
+                6
+              ],
+              "circle-stroke-color": "#fff",
+              "circle-stroke-opacity": 0.75,
+              "circle-stroke-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.25,
+                5,
+                0.6,
+                12,
+                1.2
+              ]
+            }
+          },
+          "suffix": "circle",
+          "type": "circle"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 14,
+        "minzoom": 5,
+        "sourceLayer": "traffic_signals_multi"
+      },
+      "rebuildOnParamChange": [
+        "glow",
+        "circle",
+        "heatmap"
+      ],
+      "sourceId": "traffic-signals-multi",
+      "sourceUrl": "./network_structures/traffic_signals_multi_20261223.pmtiles"
     }
   },
   "params": {
@@ -9607,6 +10263,35 @@
         "valueText": "1.0"
       }
     ],
+    "disusedRailways": [
+      {
+        "label": "狀態",
+        "options": [
+          {
+            "label": "已拆除或廢棄",
+            "value": "已拆除或廢棄"
+          },
+          {
+            "label": "停用（軌道仍在）",
+            "value": "停用（軌道仍在）"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "已拆除或廢棄",
+          "停用（軌道仍在）"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      }
+    ],
     "droneNoFlyZone": [
       {
         "label": "透明度 0.45",
@@ -9627,6 +10312,54 @@
         "step": 0.05,
         "value": 0.45,
         "valueText": "0.45"
+      }
+    ],
+    "eastScreenlineTraffic": [
+      {
+        "label": "平日車流量",
+        "options": [
+          {
+            "label": "未滿 3,000 輛",
+            "value": "未滿 3,000"
+          },
+          {
+            "label": "3,000–9,999 輛",
+            "value": "3,000–9,999"
+          },
+          {
+            "label": "10,000–19,999 輛",
+            "value": "10,000–19,999"
+          },
+          {
+            "label": "20,000 輛以上",
+            "value": "20,000 以上"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "未滿 3,000",
+          "3,000–9,999",
+          "10,000–19,999",
+          "20,000 以上"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "etcGantry": [
@@ -11735,6 +12468,126 @@
         "step": 0.05,
         "value": 0.9,
         "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "trafficSignalsMultiCity": [
+      {
+        "label": "縣市",
+        "options": [
+          {
+            "label": "臺南市（號誌桿）",
+            "value": "臺南市"
+          },
+          {
+            "label": "臺北市（路口）",
+            "value": "臺北市"
+          },
+          {
+            "label": "澎湖縣（路口）",
+            "value": "澎湖縣"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "臺南市",
+          "臺北市",
+          "澎湖縣"
+        ]
+      },
+      {
+        "defaultValue": "YlGnBu",
+        "label": "熱區顏色",
+        "options": [
+          {
+            "label": "岩漿",
+            "value": "magma"
+          },
+          {
+            "label": "翠綠",
+            "value": "viridis"
+          },
+          {
+            "label": "黃橙褐",
+            "value": "YlOrBr"
+          },
+          {
+            "label": "紫藍綠",
+            "value": "PuBuGn"
+          },
+          {
+            "label": "酒紅",
+            "value": "Burg"
+          },
+          {
+            "label": "流速",
+            "value": "speed"
+          },
+          {
+            "label": "巴特洛",
+            "value": "batlow"
+          },
+          {
+            "label": "藍紫",
+            "value": "BuPu"
+          },
+          {
+            "label": "畢爾包",
+            "value": "bilbao"
+          },
+          {
+            "label": "黃綠藍",
+            "value": "YlGnBu"
+          },
+          {
+            "label": "阿克頓",
+            "value": "acton"
+          },
+          {
+            "label": "東京",
+            "value": "tokyo"
+          },
+          {
+            "label": "火箭",
+            "value": "rocket"
+          },
+          {
+            "label": "紫藍",
+            "value": "PuBu"
+          },
+          {
+            "label": "圖爾庫",
+            "value": "turku"
+          },
+          {
+            "label": "色盲友善",
+            "value": "cividis"
+          },
+          {
+            "label": "奧斯陸",
+            "value": "oslo"
+          }
+        ],
+        "role": "heatmap",
+        "type": "palette",
+        "value": "YlGnBu"
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
       },
       {
         "label": "大小 1.0",

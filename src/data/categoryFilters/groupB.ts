@@ -188,6 +188,89 @@ export const CATEGORY_FILTERS_B: Record<string, CategoryFilterDef | readonly Cat
       { value: "遮蔭空間", zh: "遮蔭空間" },
     ],
   },
+  // 台灣圖層補洞第二批（2026-12-23）
+  nationalParkZoning: {
+    property: "zone",
+    label: "使用分區",
+    options: [
+      { value: "生態保護區", zh: "生態保護區" },
+      { value: "特別景觀區", zh: "特別景觀區" },
+      { value: "史蹟保存區", zh: "史蹟保存區" },
+      { value: "遊憩區", zh: "遊憩區" },
+      { value: "一般管制區", zh: "一般管制區" },
+      { value: "其他", zh: "其他（核三廠用地）" },
+    ],
+  },
+  feederHostingCapacity: {
+    property: "capacity_class",
+    label: "可併網容量",
+    options: [
+      { value: "0", zh: "0（沒有餘裕）" },
+      { value: "1–1,999", zh: "1–1,999 kW" },
+      { value: "2,000–4,999", zh: "2,000–4,999 kW" },
+      { value: "5,000 以上", zh: "5,000 kW 以上" },
+      { value: "未列", zh: "來源未列容量" },
+    ],
+  },
+  trafficSignalsMultiCity: {
+    property: "city",
+    label: "縣市",
+    options: [
+      { value: "臺南市", zh: "臺南市（號誌桿）" },
+      { value: "臺北市", zh: "臺北市（路口）" },
+      { value: "澎湖縣", zh: "澎湖縣（路口）" },
+    ],
+  },
+  coastOilSensitivity: {
+    property: "esi_group",
+    label: "敏感等級",
+    options: [
+      { value: "1–2", zh: "1–2 級（最不敏感）" },
+      { value: "3–4", zh: "3–4 級" },
+      { value: "5–6", zh: "5–6 級" },
+      { value: "7–8", zh: "7–8 級" },
+      { value: "9–10", zh: "9–10 級（最敏感）" },
+    ],
+  },
+  irrigationWaterQuality: {
+    property: "ec_class",
+    label: "電導度 μS/cm",
+    options: [
+      { value: "未滿 250", zh: "未滿 250" },
+      { value: "250–499", zh: "250–499" },
+      { value: "500–750", zh: "500–750" },
+      { value: "超過 750", zh: "超過 750（高於灌溉水質基準）" },
+      { value: "沒有讀值", zh: "沒有讀值" },
+    ],
+  },
+  droughtWells: {
+    property: "depth_class",
+    label: "井深",
+    options: [
+      { value: "未滿 50", zh: "未滿 50 公尺" },
+      { value: "50–99", zh: "50–99 公尺" },
+      { value: "100–149", zh: "100–149 公尺" },
+      { value: "150 以上", zh: "150 公尺以上" },
+    ],
+  },
+  eastScreenlineTraffic: {
+    property: "volume_class",
+    label: "平日車流量",
+    options: [
+      { value: "未滿 3,000", zh: "未滿 3,000 輛" },
+      { value: "3,000–9,999", zh: "3,000–9,999 輛" },
+      { value: "10,000–19,999", zh: "10,000–19,999 輛" },
+      { value: "20,000 以上", zh: "20,000 輛以上" },
+    ],
+  },
+  disusedRailways: {
+    property: "status",
+    label: "狀態",
+    options: [
+      { value: "已拆除或廢棄", zh: "已拆除或廢棄" },
+      { value: "停用（軌道仍在）", zh: "停用（軌道仍在）" },
+    ],
+  },
   hakkaLivingSchools: {
     property: "school_kind",
     label: "學制",

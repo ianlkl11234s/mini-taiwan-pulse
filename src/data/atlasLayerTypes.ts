@@ -621,6 +621,8 @@ export const G53_SELF_FOOTER_KEYS = [
   "smokeFreePlaces", "designatedSmokingAreas", "cupRecyclePoints", "laborInsuranceOffices", "employmentServiceSites", "taxOffices",
   // 台灣圖層延伸 B7（2026-11-21）
   "hakkaLivingSchools", "sandGravelPlants", "countyWelfarePoints", "evMotorcycleCharging", "countyStreetlights",
+  // 台灣圖層補洞第二批（2026-12-23）
+  "volcanoHazardPotential", "nationalParkZoning", "feederHostingCapacity", "trafficSignalsMultiCity", "coastOilSensitivity", "irrigationWaterQuality", "droughtWells", "legislativeDistricts11", "eastScreenlineTraffic", "disusedRailways",
   // 台灣圖層補洞第一批（2026-12-23）
   "pollutionPetitionHotspots", "airQualityZones", "airPollutionControlZones", "nationalParkHazardSpots", "publicArtworks", "indigenousReservedLand", "coolingSpots", "hakkaSites", "lifeJacketStations", "groundwaterRechargeZones", "geologicalHeritageZones",
   // 國道靜態批（2026-11-24）
@@ -1016,6 +1018,89 @@ export const AIR_CONTROL_CLASS_OPTIONS: readonly AtlasOption[] = [
 ];
 export const airControlColorExpr = (idx?: number): unknown[] =>
   ["match", ["to-string", ["get", (AIR_CONTROL_POLLUTANT_OPTIONS[idx ?? 0] ?? AIR_CONTROL_POLLUTANT_OPTIONS[0]).value]], ...AIR_CONTROL_CLASS_OPTIONS.flatMap((o) => [o.value, o.color]), ATLAS_OTHER_COLOR];
+// ── 台灣圖層補洞第二批（2026-12-23） ──
+/** 火山災害潛勢（英日文 enum.atlasVolcano.*） */
+export const VOLCANO_HAZARD_POTENTIAL_OPTIONS: readonly AtlasOption[] = [
+  { value: "七星山", label: "七星山", color: "#fca5a5" },
+  { value: "大屯山", label: "大屯山", color: "#fdba74" },
+  { value: "小油坑", label: "小油坑", color: "#fcd34d" },
+  { value: "大油坑", label: "大油坑", color: "#bef264" },
+  { value: "竹子山", label: "竹子山", color: "#5eead4" },
+  { value: "大尖後山", label: "大尖後山", color: "#93c5fd" },
+  { value: "磺嘴山", label: "磺嘴山", color: "#d8b4fe" },
+  { value: "龜山島", label: "龜山島", color: "#f9a8d4" },
+];
+/** 國家公園使用分區（英日文 enum.atlasNpZone.*） */
+export const NATIONAL_PARK_ZONING_OPTIONS: readonly AtlasOption[] = [
+  { value: "生態保護區", label: "生態保護區", color: "#4ade80" },
+  { value: "特別景觀區", label: "特別景觀區", color: "#2dd4bf" },
+  { value: "史蹟保存區", label: "史蹟保存區", color: "#d6a77a" },
+  { value: "遊憩區", label: "遊憩區", color: "#fb7185" },
+  { value: "一般管制區", label: "一般管制區", color: "#fde047" },
+  { value: "其他", label: "其他（核三廠用地）", color: ATLAS_OTHER_COLOR },
+];
+/** 饋線可併網容量（英日文 enum.atlasFeederCap.*） */
+export const FEEDER_HOSTING_CAPACITY_OPTIONS: readonly AtlasOption[] = [
+  { value: "0", label: "0（沒有餘裕）", color: "#fb7185" },
+  { value: "1–1,999", label: "1–1,999 kW", color: "#fdba74" },
+  { value: "2,000–4,999", label: "2,000–4,999 kW", color: "#fde047" },
+  { value: "5,000 以上", label: "5,000 kW 以上", color: "#4ade80" },
+  { value: "未列", label: "來源未列容量", color: ATLAS_OTHER_COLOR },
+];
+/** 交通號誌（臺南、臺北、澎湖）（英日文 enum.atlasSignalCity.*） */
+export const TRAFFIC_SIGNALS_MULTI_CITY_OPTIONS: readonly AtlasOption[] = [
+  { value: "臺南市", label: "臺南市（號誌桿）", color: "#f59e0b" },
+  { value: "臺北市", label: "臺北市（路口）", color: "#38bdf8" },
+  { value: "澎湖縣", label: "澎湖縣（路口）", color: "#a3e635" },
+];
+/** 海岸油污敏感指標（英日文 enum.atlasEsi.*） */
+export const COAST_OIL_SENSITIVITY_OPTIONS: readonly AtlasOption[] = [
+  { value: "1–2", label: "1–2 級（最不敏感）", color: "#38bdf8" },
+  { value: "3–4", label: "3–4 級", color: "#4ade80" },
+  { value: "5–6", label: "5–6 級", color: "#fde047" },
+  { value: "7–8", label: "7–8 級", color: "#fb923c" },
+  { value: "9–10", label: "9–10 級（最敏感）", color: "#f87171" },
+];
+/** 灌溉水質監測點（英日文 enum.atlasIrrigationEc.*） */
+export const IRRIGATION_WATER_QUALITY_OPTIONS: readonly AtlasOption[] = [
+  { value: "未滿 250", label: "未滿 250", color: "#38bdf8" },
+  { value: "250–499", label: "250–499", color: "#4ade80" },
+  { value: "500–750", label: "500–750", color: "#facc15" },
+  { value: "超過 750", label: "超過 750（高於灌溉水質基準）", color: "#f87171" },
+  { value: "沒有讀值", label: "沒有讀值", color: ATLAS_OTHER_COLOR },
+];
+/** 公有抗旱井（英日文 enum.atlasWellDepth.*） */
+export const DROUGHT_WELLS_OPTIONS: readonly AtlasOption[] = [
+  { value: "未滿 50", label: "未滿 50 公尺", color: "#a5f3fc" },
+  { value: "50–99", label: "50–99 公尺", color: "#38bdf8" },
+  { value: "100–149", label: "100–149 公尺", color: "#818cf8" },
+  { value: "150 以上", label: "150 公尺以上", color: "#e879f9" },
+];
+/** 東部公路車流量調查點（英日文 enum.atlasScreenline.*） */
+export const EAST_SCREENLINE_TRAFFIC_OPTIONS: readonly AtlasOption[] = [
+  { value: "未滿 3,000", label: "未滿 3,000 輛", color: "#38bdf8" },
+  { value: "3,000–9,999", label: "3,000–9,999 輛", color: "#4ade80" },
+  { value: "10,000–19,999", label: "10,000–19,999 輛", color: "#fb923c" },
+  { value: "20,000 以上", label: "20,000 輛以上", color: "#f87171" },
+];
+/** 廢棄與停用鐵道（英日文 enum.atlasRailDisused.*） */
+export const DISUSED_RAILWAYS_OPTIONS: readonly AtlasOption[] = [
+  { value: "已拆除或廢棄", label: "已拆除或廢棄", color: "#fbbf24" },
+  { value: "停用（軌道仍在）", label: "停用（軌道仍在）", color: "#22d3ee" },
+];
+/** 交通號誌各縣市的資料集編號（預設臺南） */
+export const trafficSignalDataset = (city: unknown): string => (city === "臺北市" ? "121890" : city === "澎湖縣" ? "113153" : "137239");
+/** 火山災害種類（上游 scenario；範圍互相重疊，一次只顯示一種） */
+export const VOLCANO_SCENARIO_OPTIONS = [
+  { value: "火山碎屑流", label: "火山碎屑流" },
+  { value: "熔岩流", label: "熔岩流" },
+  { value: "火山泥流", label: "火山泥流" },
+  { value: "火山灰（夏季）", label: "火山灰（夏季風向）" },
+  { value: "火山灰（冬季）", label: "火山灰（冬季風向）" },
+  { value: "海嘯", label: "海嘯（只有龜山島）" },
+] as const;
+export const volcanoScenarioFilter = (idx?: number): unknown[] => ["==", ["get", "scenario"], (VOLCANO_SCENARIO_OPTIONS[idx ?? 0] ?? VOLCANO_SCENARIO_OPTIONS[0]).value];
+
 // ── 台灣圖層延伸 B7（2026-11-21）──────────────────────────────────────────
 /** 客語生活學校學制（上游 school_kind；英日文 enum.atlasHakkaSchoolKind.*） */
 export const HAKKA_SCHOOL_KIND_OPTIONS: readonly AtlasOption[] = [
@@ -1153,7 +1238,7 @@ export const FREEWAY_FAUNA_PROTECTED_LEVELS = ["I", "II", "III"] as const;
 export const FREEWAY_STATIC_POINTS_FROM_ZOOM = 11;
 /** 路邊設備預設只開 CMS（序列化多選值；spec 與測試共用）。 */
 export const FREEWAY_ROADSIDE_DEFAULT_KINDS = ["cms"] as const;
-export const G53_ORGS = { cdc: "衛生福利部疾病管制署", nlma: "內政部國土管理署", ncc: "國家通訊傳播委員會", tra: "國營臺灣鐵路股份有限公司", nfa: "內政部消防署", moda: "數位發展部", caa: "交通部民用航空局", npa: "內政部警政署", gsmb: "經濟部地質調查及礦業管理中心", countyGov: "各縣市政府", countyEpa: "各縣市環保局", ndc: "國家發展委員會", taipeiHealth: "臺北市政府衛生局", hpa: "衛生福利部國民健康署", taipeiEpa: "臺北市政府環境保護局", bli: "勞動部勞工保險局", wda: "勞動部勞動力發展署", nta: "財政部各區國稅局", cga: "海洋委員會海巡署" } as const;
+export const G53_ORGS = { cdc: "衛生福利部疾病管制署", nlma: "內政部國土管理署", ncc: "國家通訊傳播委員會", tra: "國營臺灣鐵路股份有限公司", nfa: "內政部消防署", moda: "數位發展部", caa: "交通部民用航空局", npa: "內政部警政署", gsmb: "經濟部地質調查及礦業管理中心", countyGov: "各縣市政府", countyEpa: "各縣市環保局", ndc: "國家發展委員會", taipeiHealth: "臺北市政府衛生局", hpa: "衛生福利部國民健康署", taipeiEpa: "臺北市政府環境保護局", bli: "勞動部勞工保險局", wda: "勞動部勞動力發展署", nta: "財政部各區國稅局", cga: "海洋委員會海巡署", taipower: "台灣電力公司", signalCities: "臺南市、臺北市、澎湖縣政府", moa: "農業部", cec: "中央選舉委員會", iotMotc: "交通部運輸研究所", osm: "OpenStreetMap 貢獻者" } as const;
 
 export const ATLAS_NOTES = {
   // 國道靜態批（2026-11-24）
@@ -1175,6 +1260,16 @@ export const ATLAS_NOTES = {
   lifeJacketStations: "海巡安檢所等 60 處可借用救生衣的據點。資料停在 2023 年 4 月，件數與據點可能已變，借用前請先洽詢。",
   groundwaterRechargeZones: "地質法公告的地下水補注地質敏感區 6 處：濁水溪沖積扇、屏東平原、宜蘭平原、臺北盆地、臺中盆地、嘉南平原（2014–2016 年公告）。在範圍內開發前要先做地質調查，不是禁止開發，也不代表地下水量多少。",
   geologicalHeritageZones: "地質法公告的地質遺跡 19 處，例如大華壺穴、桶盤嶼玄武岩、小野柳濁流岩。在範圍內開發前要先做地質調查；這不等於自然紀念物，也不表示開放參觀。",
+  volcanoHazardPotential: "地質調查及礦業管理中心以電腦模擬畫出的假設情境：如果某座火山噴發，各種災害可能到達的範圍。不是噴發預測，也不表示近期會噴發。一次看一種災害，顏色代表是哪一座火山；火山灰分 1 公分以上與 5 公分以上兩圈，龜山島來源沒有標公分數。竹子山火山泥流的來源圖形是空的，沒有收。",
+  nationalParkZoning: "各園最近一次通盤檢討公告的使用分區，公告年份從 2009 到 2025 年不等。金門的生活發展用地、歷史風貌用地、外圍緩衝用地歸在一般管制區，原名在點選卡片裡。能做什麼、要不要申請，以各管理處公告的管制原則為準。",
+  feederHostingCapacity: "由台電 50 萬 6 千多具戶外變壓器的位置與所屬饋線的可併網容量，彙整成 500 公尺網格，每格取中位數。同一條饋線的容量由沿線案場共用，不可把各格相加。來源沒有列容量的饋線標為未列，不是 0。平台更新於 2024 年 7 月，實際能不能併網以台電審查為準。不含澎湖、金門、連江。",
+  trafficSignalsMultiCity: "三個縣市的計數單位不同：臺南一點是一支號誌桿或一組燈，臺北與澎湖一點是一個路口，所以不能拿點數比較哪裡號誌多。臺南是 2021 年檔、臺北 2026 年 10 月更新、澎湖是 2018 年檔。其他縣市沒有點不代表沒有號誌；彰化縣另有圖層。",
+  coastOilSensitivity: "海岸環境敏感指標（ESI）把海岸分成 1 到 10 級，數字越大，油污越難清除、生態越敏感。不是目前有沒有油污。來源沒有附各級說明與調查年份，也沒有標示授權。只有本島與近岸離島，不含澎湖、金門、馬祖。",
+  irrigationWaterQuality: "顏色是最近一次有採樣的電導度，代表水裡溶解鹽類的多寡；灌溉用水水質基準值是 750 μS/cm。期間為 2025 年 7 月到 2026 年 6 月、每兩個月一次，停水或歲修沒有採樣的期別不補值。只有電導度、酸鹼值與水溫，沒有重金屬，不能用來判斷農地是否受污染。來源沒有標示授權。",
+  droughtWells: "枯水期可以抽地下水支援供水的公有水井。位置與井深來自水利署地理資訊倉儲中心；設計與實際出水量的單位來源沒有寫明，卡片照原數字顯示。來源沒有更新日期，也沒有標示授權，不代表現在正在抽水。",
+  legislativeDistricts11: "2024 年第 11 屆區域立法委員的 73 個選舉區。中選會只公布文字範圍，這裡用內政部村里界拼成圖形；選舉後改編的里（桃園市 6 里）以接壤最長的選舉區補上，邊界僅供參考。原住民與不分區立委沒有地理範圍，不在圖層裡。",
+  eastScreenlineTraffic: "交通部運輸需求模式的屏柵線調查，2021 到 2022 年平日與假日各調查一天，雙向合計，每種車都算一輛。這是單日數字，不是年平均；各點的調查日與方法（人工、國道電子收費感應、公路局）不同，比較時要留意。只有東部與通往東部的公路。",
+  disusedRailways: "OpenStreetMap 志工標註的鐵道舊線，包含糖鐵、林鐵與改線後的路段：已拆除或廢棄約 1,191 公里、停用但軌道還在約 184 公里。有些已改成自行車道。不完整，沒畫出來不代表沒有，現場也可能已經沒有遺跡。",
   hakkaLivingSchools: "客家委員會客語生活學校（來源 4,766 列為「學校×年度」，105–114 年度逐年名單），校名正規化並依同縣市、同學制、同座標合併後 822 校，715 校依地址定位上圖，另有 107 筆（校）地址無法定位、未上圖（多為只有校名或鄉間門牌），不補座標。位置依地址推定，不是官方座標。附設幼兒園與本校視為不同單位；同校不同寫法已合併，少數可能殘留重複。「名單年度」是該校出現在名單的年度，不等於目前仍參與。與「客家文化重點發展區」（鄉鎮面）是不同資料，可疊合對照。",
   sandGravelPlants: "經濟部地質調查及礦業管理中心砂石碎解洗選場名冊來源 328 列，243 處依地址定位上圖，另有 85 筆地址無法定位、未上圖（鄉間「村＋號」門牌多半只能到村），不補座標。位置依地址推定，不是官方座標。來源涵蓋 16 縣市，沒有臺北、基隆、嘉義市、澎湖、金門、連江的場址。登記類別依來源欄位；事業單位名稱為公司或行號，不含個人資料。",
   countyWelfarePoints: "各縣市政府公開的社會福利場所名冊：社區照顧關懷據點 14 縣市（宜蘭、臺東、花蓮為 109 年度版）、實物銀行只有桃園、高雄、臺北 3 縣市，共 3,691 處上圖（部分來源附座標，其餘依地址定位），另有 373 筆地址無法定位、未上圖，不補座標。斜線縣市＝未涵蓋（嘉義縣、雲林縣的據點名冊下載失敗；基隆、新竹市、苗栗、澎湖、金門、連江沒有公開名冊）；實物銀行在其他縣市同樣沒有資料，不代表沒有實物銀行。各縣市「類型」寫法不一，不做圖例。與「社會福利服務中心」（157 處）是不同機構；不含喘息服務單位與長照機構，不含電話與負責人。",

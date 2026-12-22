@@ -93,6 +93,8 @@ export const HEATMAP_PALETTE_OVERRIDES: Readonly<Record<string, PaletteId>> = {
   gbCoastalErosionRisk: "YlOrBr",
   // 台灣圖層補洞第一批（2026-12-23）
   coolingSpots: "YlGnBu",
+  // 台灣圖層補洞第二批（2026-12-23）
+  trafficSignalsMultiCity: "YlGnBu",
   // 台灣 交通（§3.8 V-1 台灣重切檔新增熱區）：錯開市區公車站（BuPu）
   provincialRoadMileposts: "tokyo",
   freewayTrafficSigns: "Burg",

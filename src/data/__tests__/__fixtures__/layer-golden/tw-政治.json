@@ -1,5 +1,5 @@
 {
-  "count": 69,
+  "count": 70,
   "gisLayers": {
     "councilDistricts2026": {
       "layers": [
@@ -16,6 +16,13 @@
         "election-events-2026-precision"
       ],
       "type": "electionEvents2026"
+    },
+    "legislativeDistricts11": {
+      "layers": [
+        "legislative-districts-11-fill",
+        "legislative-districts-11-outline"
+      ],
+      "type": "legislativeDistricts11"
     },
     "pollingStations2024": {
       "layers": [
@@ -1356,6 +1363,84 @@
       "sourceId": "election-events-2026",
       "sourceUrl": "./geo/_empty.geojson"
     },
+    "legislativeDistricts11": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "legislativeDistricts11",
+      "layers": [
+        {
+          "filter": null,
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "fill-color": "#a78bfa",
+              "fill-opacity": 0.65
+            },
+            "light": {
+              "fill-color": "#a78bfa",
+              "fill-opacity": 0.65
+            }
+          },
+          "suffix": "fill",
+          "type": "fill"
+        },
+        {
+          "filter": null,
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "line-color": "#e2e8f0",
+              "line-opacity": 0.95,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                8,
+                0.4,
+                14,
+                1.4
+              ]
+            },
+            "light": {
+              "line-color": "#a78bfa",
+              "line-opacity": 0.95,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                8,
+                0.4,
+                14,
+                1.4
+              ]
+            }
+          },
+          "suffix": "outline",
+          "type": "line"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 13,
+        "minzoom": 5,
+        "sourceLayer": "legislative_districts_11"
+      },
+      "rebuildOnParamChange": [
+        "fill",
+        "outline"
+      ],
+      "sourceId": "legislative-districts-11",
+      "sourceUrl": "./geo/legislative_districts_11_20261223.pmtiles"
+    },
     "pollingStations2024": {
       "dynamicData": true,
       "filter": null,
@@ -2222,6 +2307,17 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "legislativeDistricts11": [
+      {
+        "label": "透明度 0.65",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.65,
+        "valueText": "0.65"
       }
     ],
     "pollingStations2024": [

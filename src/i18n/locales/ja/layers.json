@@ -1655,5 +1655,15 @@
   "layer.hakkaSites": "客家集落の見どころ",
   "layer.lifeJacketStations": "救命胴衣の貸出所",
   "layer.groundwaterRechargeZones": "地下水涵養の地質敏感区",
-  "layer.geologicalHeritageZones": "地質遺跡の地質敏感区"
+  "layer.geologicalHeritageZones": "地質遺跡の地質敏感区",
+  "layer.volcanoHazardPotential": "火山災害の想定範囲",
+  "layer.nationalParkZoning": "国家公園の利用区分",
+  "layer.feederHostingCapacity": "配電線の連系可能容量",
+  "layer.trafficSignalsMultiCity": "交通信号（台南・台北・澎湖）",
+  "layer.coastOilSensitivity": "海岸の油汚染感受性指標（ESI）",
+  "layer.irrigationWaterQuality": "かんがい用水の水質",
+  "layer.droughtWells": "公有の渇水対策井戸",
+  "layer.legislativeDistricts11": "立法委員選挙区（第 11 期）",
+  "layer.eastScreenlineTraffic": "東部道路の交通量調査地点",
+  "layer.disusedRailways": "廃線・休止線"
 }

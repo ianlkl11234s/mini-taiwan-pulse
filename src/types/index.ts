@@ -199,6 +199,7 @@ export type ExpandableLayerKey =
   | "itaiwanHotspots" // 通訊缺口補資料（2026-12-01）
   | "smokeFreePlaces" | "designatedSmokingAreas" | "cupRecyclePoints" | "laborInsuranceOffices" | "employmentServiceSites" | "taxOffices" // 菸害空間、空杯回收、便民據點（2026-12-01）
   | "pollutionPetitionHotspots" | "airQualityZones" | "airPollutionControlZones" | "nationalParkHazardSpots" | "publicArtworks" | "indigenousReservedLand" | "coolingSpots" | "hakkaSites" | "lifeJacketStations" | "groundwaterRechargeZones" | "geologicalHeritageZones" // 台灣圖層補洞第一批（2026-12-23）
+  | "volcanoHazardPotential" | "nationalParkZoning" | "feederHostingCapacity" | "trafficSignalsMultiCity" | "coastOilSensitivity" | "irrigationWaterQuality" | "droughtWells" | "legislativeDistricts11" | "eastScreenlineTraffic" | "disusedRailways" // 台灣圖層補洞第二批（2026-12-23）
   | "hakkaLivingSchools" | "sandGravelPlants" | "countyWelfarePoints" | "evMotorcycleCharging" | "countyStreetlights" // 台灣圖層延伸 B7（2026-11-21）
   | "freewaySpecialSections" | "freewayRoadsideDevices" | "freewayRoadkill" | "freewayEcoFacilities" | "freewayEcoSurveyFlora" // 國道靜態批（2026-11-24）
   | "freewayEcoSurveyFauna" // 國道靜態批（2026-11-24）：保育類位置已模糊至 1 km 方格
@@ -1016,6 +1017,16 @@ export interface FeatureInfo {
     | "employmentServiceSites"
     | "taxOffices"
     | "hakkaLivingSchools"
+    | "volcanoHazardPotential"
+    | "nationalParkZoning"
+    | "feederHostingCapacity"
+    | "trafficSignalsMultiCity"
+    | "coastOilSensitivity"
+    | "irrigationWaterQuality"
+    | "droughtWells"
+    | "legislativeDistricts11"
+    | "eastScreenlineTraffic"
+    | "disusedRailways"
     | "pollutionPetitionHotspots"
     | "airQualityZones"
     | "airPollutionControlZones"
@@ -1675,6 +1686,26 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   taxOffices: boolean;
   /** 台灣圖層延伸 B7（2026-11-21）客語生活學校：客委會 162475，715 校上圖（另 107 校未定位） */
   hakkaLivingSchools: boolean;
+  /** 台灣圖層補洞第二批（2026-12-23）：火山災害潛勢 */
+  volcanoHazardPotential: boolean;
+  /** 台灣圖層補洞第二批（2026-12-23）：國家公園使用分區 */
+  nationalParkZoning: boolean;
+  /** 台灣圖層補洞第二批（2026-12-23）：饋線可併網容量 */
+  feederHostingCapacity: boolean;
+  /** 台灣圖層補洞第二批（2026-12-23）：交通號誌（臺南、臺北、澎湖） */
+  trafficSignalsMultiCity: boolean;
+  /** 台灣圖層補洞第二批（2026-12-23）：海岸油污敏感指標 */
+  coastOilSensitivity: boolean;
+  /** 台灣圖層補洞第二批（2026-12-23）：灌溉水質監測點 */
+  irrigationWaterQuality: boolean;
+  /** 台灣圖層補洞第二批（2026-12-23）：公有抗旱井 */
+  droughtWells: boolean;
+  /** 台灣圖層補洞第二批（2026-12-23）：立委選舉區（第 11 屆） */
+  legislativeDistricts11: boolean;
+  /** 台灣圖層補洞第二批（2026-12-23）：東部公路車流量調查點 */
+  eastScreenlineTraffic: boolean;
+  /** 台灣圖層補洞第二批（2026-12-23）：廢棄與停用鐵道 */
+  disusedRailways: boolean;
   /** 台灣圖層補洞第一批（2026-12-23）：公害陳情熱區 */
   pollutionPetitionHotspots: boolean;
   /** 台灣圖層補洞第一批（2026-12-23）：空氣品質區 */

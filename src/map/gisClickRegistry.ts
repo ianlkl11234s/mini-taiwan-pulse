@@ -673,6 +673,13 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   { layers: ["cooling-spots-circle", "cooling-spots-glow"], type: "coolingSpots" },
   { layers: ["hakka-sites-circle", "hakka-sites-glow"], type: "hakkaSites" },
   { layers: ["life-jacket-stations-circle", "life-jacket-stations-glow"], type: "lifeJacketStations" },
+  // 台灣圖層補洞第二批（2026-12-23）
+  { layers: ["traffic-signals-multi-circle", "traffic-signals-multi-glow"], type: "trafficSignalsMultiCity" },
+  { layers: ["irrigation-water-quality-circle", "irrigation-water-quality-glow"], type: "irrigationWaterQuality" },
+  { layers: ["drought-wells-circle", "drought-wells-glow"], type: "droughtWells" },
+  { layers: ["screenline-traffic-circle", "screenline-traffic-glow"], type: "eastScreenlineTraffic" },
+  { layers: ["coast-esi-line"], type: "coastOilSensitivity" },
+  { layers: ["disused-railways-line"], type: "disusedRailways" },
   { layers: ["hakka-living-schools-circle", "hakka-living-schools-glow"], type: "hakkaLivingSchools" },
   { layers: ["sand-gravel-plants-circle", "sand-gravel-plants-glow"], type: "sandGravelPlants" },
   { layers: ["county-welfare-points-circle", "county-welfare-points-glow"], type: "countyWelfarePoints" },
@@ -987,7 +994,12 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   { layers: ["landslide-sensitive-zones-fill"], type: "landslideSensitiveZones" },
   // 台灣圖層補洞第一批（2026-12-23）：大範圍面排後面
   { layers: ["indigenous-reserved-land-fill", "indigenous-reserved-land-outline"], type: "indigenousReservedLand" },
+  // 台灣圖層補洞第二批（2026-12-23）
+  { layers: ["volcano-hazard-potential-fill", "volcano-hazard-potential-outline"], type: "volcanoHazardPotential" },
+  { layers: ["national-park-zoning-fill", "national-park-zoning-outline"], type: "nationalParkZoning" },
+  { layers: ["feeder-hosting-capacity-fill", "feeder-hosting-capacity-outline"], type: "feederHostingCapacity" },
   { layers: ["groundwater-recharge-zones-fill", "groundwater-recharge-zones-outline"], type: "groundwaterRechargeZones" },
+  { layers: ["legislative-districts-11-fill", "legislative-districts-11-outline"], type: "legislativeDistricts11" },
   { layers: ["air-pollution-control-zones-fill", "air-pollution-control-zones-outline"], type: "airPollutionControlZones" },
   { layers: ["air-quality-zones-fill", "air-quality-zones-outline"], type: "airQualityZones" },
   // 即時 119 只到行政區的案件：鄉鎮面量（只畫有案件的鄉鎮），排在點線面之後

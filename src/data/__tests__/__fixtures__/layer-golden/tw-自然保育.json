@@ -1,5 +1,5 @@
 {
-  "count": 19,
+  "count": 20,
   "gisLayers": {
     "ecoNetworkZones": {
       "layers": [
@@ -81,6 +81,13 @@
         "marine-wildlife-areas-points-circle-polygon"
       ],
       "type": "marineWildlifeAreas"
+    },
+    "nationalParkZoning": {
+      "layers": [
+        "national-park-zoning-fill",
+        "national-park-zoning-outline"
+      ],
+      "type": "nationalParkZoning"
     },
     "nationalParks": {
       "layers": [
@@ -3121,6 +3128,145 @@
       "sourceId": "marine-wildlife-areas-points",
       "sourceUrl": "./marine/marine_wildlife_areas.geojson"
     },
+    "nationalParkZoning": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "nationalParkZoning",
+      "layers": [
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "fill-color": [
+                "match",
+                [
+                  "get",
+                  "zone"
+                ],
+                "生態保護區",
+                "#4ade80",
+                "特別景觀區",
+                "#2dd4bf",
+                "史蹟保存區",
+                "#d6a77a",
+                "遊憩區",
+                "#fb7185",
+                "一般管制區",
+                "#fde047",
+                "其他",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "fill-opacity": 0.6
+            },
+            "light": {
+              "fill-color": [
+                "match",
+                [
+                  "get",
+                  "zone"
+                ],
+                "生態保護區",
+                "#4ade80",
+                "特別景觀區",
+                "#2dd4bf",
+                "史蹟保存區",
+                "#d6a77a",
+                "遊憩區",
+                "#fb7185",
+                "一般管制區",
+                "#fde047",
+                "其他",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "fill-opacity": 0.6
+            }
+          },
+          "suffix": "fill",
+          "type": "fill"
+        },
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "line-color": "#e2e8f0",
+              "line-opacity": 0.8999999999999999,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                8,
+                0.4,
+                14,
+                1.4
+              ]
+            },
+            "light": {
+              "line-color": [
+                "match",
+                [
+                  "get",
+                  "zone"
+                ],
+                "生態保護區",
+                "#4ade80",
+                "特別景觀區",
+                "#2dd4bf",
+                "史蹟保存區",
+                "#d6a77a",
+                "遊憩區",
+                "#fb7185",
+                "一般管制區",
+                "#fde047",
+                "其他",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "line-opacity": 0.8999999999999999,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                8,
+                0.4,
+                14,
+                1.4
+              ]
+            }
+          },
+          "suffix": "outline",
+          "type": "line"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 14,
+        "minzoom": 5,
+        "sourceLayer": "national_park_zoning"
+      },
+      "rebuildOnParamChange": [
+        "fill",
+        "outline"
+      ],
+      "sourceId": "national-park-zoning",
+      "sourceUrl": "./geo/national_park_zoning_20261223.pmtiles"
+    },
     "nationalParks": {
       "dynamicData": null,
       "filter": null,
@@ -5200,6 +5346,55 @@
         ],
         "type": "select",
         "value": "point"
+      }
+    ],
+    "nationalParkZoning": [
+      {
+        "label": "使用分區",
+        "options": [
+          {
+            "label": "生態保護區",
+            "value": "生態保護區"
+          },
+          {
+            "label": "特別景觀區",
+            "value": "特別景觀區"
+          },
+          {
+            "label": "史蹟保存區",
+            "value": "史蹟保存區"
+          },
+          {
+            "label": "遊憩區",
+            "value": "遊憩區"
+          },
+          {
+            "label": "一般管制區",
+            "value": "一般管制區"
+          },
+          {
+            "label": "其他（核三廠用地）",
+            "value": "其他"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "生態保護區",
+          "特別景觀區",
+          "史蹟保存區",
+          "遊憩區",
+          "一般管制區",
+          "其他"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
       }
     ],
     "nationalParks": [

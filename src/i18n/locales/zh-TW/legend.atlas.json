@@ -94,5 +94,7 @@
   "legend.atlas.hakkaSites": "客庄景點",
   "legend.atlas.lifeJacketStations": "救生衣借用站",
   "legend.atlas.groundwaterRechargeZones": "地下水補注地質敏感區",
-  "legend.atlas.geologicalHeritageZones": "地質遺跡地質敏感區"
+  "legend.atlas.geologicalHeritageZones": "地質遺跡地質敏感區",
+  "legend.atlas.volcanoScenario": "災害種類：{scenario}",
+  "legend.atlas.legislativeDistricts11": "立委選舉區"
 }
