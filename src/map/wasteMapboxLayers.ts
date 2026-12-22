@@ -110,7 +110,8 @@ const LAYER_COLOR: Record<WasteMapboxLayerKey, string> = {
   wdBattery: WASTE_DISPOSAL_COLORS.battery!,
 };
 
-const ALL_KEYS: WasteMapboxLayerKey[] = [
+/** 走 Mapbox 原生圖層的全部子開關；App 以此判斷何時建立圖層，不要在別處另列一份。 */
+export const WASTE_MAPBOX_KEYS: readonly WasteMapboxLayerKey[] = [
   "wfRecycling", "wfMonitoring", "wfScrapYard", "wfOther",
   ...WASTE_FACILITY_FLAT_KEYS,
   "wdClothes", "wdMixed", "wdRecyclingContainer", "wdBattery",
@@ -139,7 +140,7 @@ function styleStateOf(map: MapboxMap): WasteMapboxStyleState {
   if (!st) {
     st = {
       isDark: true,
-      opacityFactors: Object.fromEntries(ALL_KEYS.map((k) => [k, 1])) as Record<WasteMapboxLayerKey, number>,
+      opacityFactors: Object.fromEntries(WASTE_MAPBOX_KEYS.map((k) => [k, 1])) as Record<WasteMapboxLayerKey, number>,
     };
     wasteMapboxStyleStates.set(map, st);
   }
@@ -264,7 +265,7 @@ export function setupWasteMapboxLayers(
   opts: WasteMapboxOptions,
 ) {
   styleStateOf(map).isDark = opts.isDark;
-  for (const k of ALL_KEYS) {
+  for (const k of WASTE_MAPBOX_KEYS) {
     if (!map.getSource(sourceId(k))) {
       map.addSource(sourceId(k), { type: "geojson", data: EMPTY_FC });
     }
@@ -357,7 +358,7 @@ export function rebuildWasteMapboxLayers(
  * 對 source/layer 用 `getLayer` / `getSource` 守門，listener 透過 boundHandlers 成對 `map.off`。
  */
 export function removeWasteMapboxLayers(map: MapboxMap) {
-  for (const k of ALL_KEYS) {
+  for (const k of WASTE_MAPBOX_KEYS) {
     offWasteLayerHandlers(map, coreLayerId(k));
     if (map.getLayer(coreLayerId(k))) map.removeLayer(coreLayerId(k));
     if (map.getLayer(glowLayerId(k))) map.removeLayer(glowLayerId(k));
@@ -371,7 +372,7 @@ export function syncWasteMapboxData(
   facilityByType: Map<string, WasteFacilityRow[]>,
   disposalByType: Map<string, WasteDisposalPointRow[]>,
 ) {
-  for (const k of ALL_KEYS) {
+  for (const k of WASTE_MAPBOX_KEYS) {
     const src = map.getSource(sourceId(k)) as GeoJSONSource | undefined;
     if (!src) continue;
     const features = rowsToFeatures(k, facilityByType, disposalByType);
@@ -381,7 +382,7 @@ export function syncWasteMapboxData(
 
 /** 同步 visibility — 依 LayerVisibility 8 個 sub-key 顯示 / 隱藏 */
 export function syncWasteMapboxVisibility(map: MapboxMap, vis: LayerVisibility) {
-  for (const k of ALL_KEYS) {
+  for (const k of WASTE_MAPBOX_KEYS) {
     const visible = !!vis[k as keyof LayerVisibility];
     const v = visible ? "visible" : "none";
     if (map.getLayer(glowLayerId(k))) map.setLayoutProperty(glowLayerId(k), "visibility", v);
@@ -395,7 +396,7 @@ export function syncWasteMapboxParams(
   params: Partial<Record<string, { size: number; opacity: number; altitude: number }>>,
 ) {
   const st = styleStateOf(map);
-  for (const k of ALL_KEYS) {
+  for (const k of WASTE_MAPBOX_KEYS) {
     const p = params[k];
     if (!p) continue;
     const sizeMul = p.size / SIZE_DEFAULTS[k]; // 0.5 ~ 3，依規格預設值正規化
@@ -432,7 +433,7 @@ export function wasteFlatOpacity(k: WasteMapboxLayerKey, opacity: number): numbe
 export function syncWasteMapboxTheme(map: MapboxMap, isDark: boolean) {
   const st = styleStateOf(map);
   st.isDark = isDark;
-  for (const k of ALL_KEYS) {
+  for (const k of WASTE_MAPBOX_KEYS) {
     if (map.getLayer(coreLayerId(k))) {
       {
         const stroke = pointStrokePaint(isDark, st.opacityFactors[k]);
@@ -443,5 +444,3 @@ export function syncWasteMapboxTheme(map: MapboxMap, isDark: boolean) {
     }
   }
 }
-
-export const WASTE_MAPBOX_KEYS = ALL_KEYS;

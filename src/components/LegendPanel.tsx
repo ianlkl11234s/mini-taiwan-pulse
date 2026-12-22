@@ -604,7 +604,7 @@ export const LEGEND_REGISTRY: LegendEntry[] = slottedList<LegendEntry>("legends"
   { id: "maritimeBoundary", render: () => <MaritimeBoundaryLegend /> },
   { id: "slopeVector", render: () => <SlopeVectorLegend /> },
   { id: "aspectVector", render: () => <AspectVectorLegend /> },
-  { id: "isobath", render: ({ overlayParams }) => <IsobathLegend modeIdx={overlayParams.isobathModeIdx ?? 0} /> },
+  { id: "isobath", render: ({ overlayParams }) => <IsobathLegend modeIdx={overlayParams.isobathModeIdx ?? 0} showBands={Boolean(overlayParams.isobathShowBands ?? 1)} /> },
   // 警察覆蓋分析 isochrone（共用 overlap_count 色階）
   {
     id: "policeIsoSubstation",

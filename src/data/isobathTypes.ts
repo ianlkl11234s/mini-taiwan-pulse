@@ -132,6 +132,14 @@ export function isobathLegendRows(modeIdx: number): { color: string; label: stri
   }));
 }
 
+/** 關掉分帶填色時的圖例列：畫面上只剩等深線，改列線色與深度（由深到淺）。 */
+export function isobathLineLegendRows(modeIdx: number): { color: string; label: string }[] {
+  return [...ISOBATH_LINE_DEPTHS].sort((a, b) => a - b).map((depth) => ({
+    color: isobathLineColor(depth, modeIdx),
+    label: `${Math.abs(depth).toLocaleString("zh-TW")} m`,
+  }));
+}
+
 // 圖例／popup 必掛署名（Public Domain 但仍需標示來源）
 export const ISOBATH_ATTRIBUTION =
   "GEBCO 2025 Grid（15 arc-second）· GEBCO Bathymetric Compilation Group · Public Domain";
