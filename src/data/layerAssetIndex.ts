@@ -167,12 +167,28 @@ export async function sha256Hex(bytes: ArrayBuffer): Promise<string> {
 
 const SHA256_RE = /^[0-9a-f]{64}$/;
 
+/** 伺服器有回應但狀態不對（404 等）：重試也不會好，直接失敗。 */
+class LayerAssetHttpError extends Error {}
+
+/** 斷線、逾時或 5xx 時再抓一次；索引只在開站時載入，一次沒抓到整站就退回舊路徑。 */
 async function fetchBytes(url: string, noCache: boolean): Promise<ArrayBuffer> {
+  try {
+    return await fetchBytesOnce(url, noCache);
+  } catch (error) {
+    if (error instanceof LayerAssetHttpError) throw error;
+    return await fetchBytesOnce(url, noCache);
+  }
+}
+
+async function fetchBytesOnce(url: string, noCache: boolean): Promise<ArrayBuffer> {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), LAYER_ASSET_FETCH_TIMEOUT_MS);
   try {
     const response = await fetch(url, { ...(noCache ? { cache: "no-cache" as const } : {}), signal: controller.signal });
-    if (!response.ok) throw new Error(`圖層資料索引回應 ${response.status}`);
+    if (!response.ok) {
+      const message = `圖層資料索引回應 ${response.status}`;
+      throw response.status < 500 ? new LayerAssetHttpError(message) : new Error(message);
+    }
     return await response.arrayBuffer();
   } catch (error) {
     if (controller.signal.aborted) throw new Error("圖層資料索引載入逾時");

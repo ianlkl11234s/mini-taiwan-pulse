@@ -172,19 +172,30 @@ describe("layerAssetIndex resolver", () => {
     expect(resolveAssetUrl("./geo/x.geojson").source).toBe("legacy");
   });
 
-  it("逾時 8 秒 → 以 fail 結束並 fallback", async () => {
+  it("兩次都逾時（各 8 秒）→ 以 fail 結束並 fallback", async () => {
     vi.useFakeTimers();
     vi.stubGlobal("fetch", vi.fn((_input: RequestInfo | URL, init?: RequestInit) => new Promise<Response>((_resolve, reject) => {
       init?.signal?.addEventListener("abort", () => reject(new DOMException("aborted", "AbortError")));
     })));
     const { events, off } = captureEvents();
     const done = loadLayerAssetIndex();
-    await vi.advanceTimersByTimeAsync(LAYER_ASSET_FETCH_TIMEOUT_MS + 1);
+    await vi.advanceTimersByTimeAsync(LAYER_ASSET_FETCH_TIMEOUT_MS * 2 + 2);
     await done;
     off();
     expect(events.filter((e) => e.id === LAYER_ASSET_INDEX_TASK_ID).map((e) => e.type)).toEqual(["start", "fail"]);
     const r = resolveAssetUrl(PMTILES_KEY);
     expect(r.source === "fallback" && r.reason).toMatch(/逾時/);
+  });
+
+  it("第一次斷線會再抓一次；404 不重試", async () => {
+    let calls = 0;
+    vi.stubGlobal("fetch", vi.fn(async () => { calls += 1; throw new TypeError("network"); }));
+    await expect(fetchLayerAssetIndex(BASE, ["tw"])).rejects.toThrow(/network/);
+    expect(calls).toBe(2);
+    calls = 0;
+    vi.stubGlobal("fetch", vi.fn(async () => { calls += 1; return new Response("", { status: 404 }); }));
+    await expect(fetchLayerAssetIndex(BASE, ["tw"])).rejects.toThrow(/404/);
+    expect(calls).toBe(1);
   });
 });
 
