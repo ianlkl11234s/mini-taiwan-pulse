@@ -7,6 +7,8 @@
   "legend.common.other": "その他",
   "legend.common.notProvided": "未提供",
   "legend.common.noData": "データなし",
+  "legend.common.sourcePaused": "新しいデータがありません（最終更新 {time}）",
+  "legend.common.sourcePausedAreas": "{areas}：多くの測定点で新しいデータがありません（最終更新 {time}）",
   "legend.common.densityZoomOut": "ズームアウト時は密度で表示",
   "legend.common.flatArrow": "ズームインすると進行方向を矢印で表示",
   "legend.rail.routesNote": "MRT各線は公式のラインカラーを使用。路線の形状のみで、列車の位置は「鉄道」レイヤーを参照。",

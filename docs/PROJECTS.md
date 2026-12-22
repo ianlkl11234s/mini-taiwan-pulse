@@ -49,6 +49,7 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 | 2026-12-23（03:00 歸檔後） | 桃園市自建水位站 taoyuan_water_level 第一天（collectors `41bf4923`，12-22 14:10 部署 pulse-host；gis-platform mig 594 已套用）：S3 `taoyuan_water_level/archives/2026-12-22.tar.gz` 存在；`GIS/_handoff/check-taoyuan-water.sh` 每 10 分鐘一輪、錯誤 0；隔天再看 03:58 清理排程 `cleanup-taoyuan-water-level` 成功 | Claude | — |
 | 2026-12-23 | 監看模式兩條新排程的第一天：(1) 停水收集器 water_outage（collectors 45a6a89，12-22 13:36 部署 pulse-host、首筆 57 件／35,128 戶）：`public.get_water_outage_28d()` 每小時一列、沒有缺時段，S3 有當日歸檔；(2) delegate-box `monitor-brief.sh`：每小時 :20、07:10、17:40 都有紀錄，`monitor-brief.log` 有 uploaded、一天呼叫不超過 8 次，`https://monitor-brief.itsmigu.com/ai-brief.json` 回 200 | Claude | MON-FEEDS |
 | 2026-12-23（14:40 以後） | 分析倉庫舊版清理：先看 dry-run，再跑 `pulse-secret-run warehouse-archive --worktree <pulse-data worktree> --execute`。切換滿 24 小時才會刪。跑完 R2 只剩 `20261222T060000Z`，S3 封存留這版加 `20261206T123030Z` | Claude | WH-NEXT |
+| 2026-12-23 | 收集器隔天複查：(1) 船舶 aisstream 是否又有台灣到日本西南的船位（12-22 來源只送歐洲），`collector` log 的「沒有訊息，重新連線」次數；(2) 急診刷新改交易鎖（mig 592）後，每小時排程都成功 | Claude | COL-AIS-1、SBE-5 |
 | 2026-12-28 | 每週自動更新第三輪：確認有跑、有通知；analytics #662 已合併，看易成孤島地區與藝文活動兩份是否通過，再請站主放行 | Claude＋站主 | AUTOUPD-1 |
 | 2026-12-23 | 環境部 PM2.5 微型感測 colife_pm25（collectors e218acf，12-22 15:13 首輪 9,057 點）：高雄市 1,326 點與雲林縣 359 點的上游 12-22 13:48 起沒有新觀測，地圖只畫最近一小時所以看不到；確認上游恢復、點有回來，S3 `colife_pm25/archives/` 有當日歸檔 | Claude | — |
 | 2027-01-19 | 停水歷史累積滿 28 天：前端民生卡接上「跟平常比」（讀 `get_water_outage_28d`，計算口徑要和 waterItem 一致；不足 28 天前只寫還不能比） | Claude | MON-FEEDS |
