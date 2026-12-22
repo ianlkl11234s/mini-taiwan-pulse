@@ -3,7 +3,7 @@
 #
 # 用法：bash scripts/audit/weekly/run_all.sh [--skip-network] [--only <name>]
 #
-# 八支收集器各自獨立、互不依賴；任何一支失敗都不中斷其他支，
+# 九支收集器各自獨立、互不依賴；任何一支失敗都不中斷其他支，
 # 失敗事實會記進 _all.json 的 failed[]，由 skill 判讀時據實寫進報告（不靜默補勾）。
 #
 # ⚠️ 建議執行時段：週日晚上或週一早上。避開台灣 10:00-20:00 餐期尖峰，
@@ -59,6 +59,7 @@ COLLECTORS=(
   "storage|bash|scripts/audit/weekly/collect_storage.sh|1"
   "docs|vite-node|scripts/audit/weekly/check_docs.ts|0"
   "hygiene|bash|scripts/audit/weekly/check_hygiene.sh|0"
+  "lineage|bash|scripts/audit/weekly/collect_lineage.sh|0"
 )
 
 if [ -n "$ONLY" ]; then

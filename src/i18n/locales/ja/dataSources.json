@@ -105,5 +105,9 @@
   "dataSources.noteWithLabel": "{label}：{text}",
   "dataSources.fact.attribution": "クレジット",
   "dataSources.fact.asOf": "データ時点",
-  "dataSources.fact.restriction": "利用制限"
+  "dataSources.fact.restriction": "利用制限",
+  "dataSources.fact.commercialUse": "商用利用",
+  "dataSources.commercialUse.allowed": "可（出典表示などの条件に従う）",
+  "dataSources.commercialUse.non_commercial": "不可",
+  "dataSources.commercialUse.mixed": "一部不可"
 }

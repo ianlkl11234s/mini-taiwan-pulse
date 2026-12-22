@@ -4488,6 +4488,7 @@ const STATIC_LAYER_PARAMS_SPEC = {
 
   // ── 噪音／聲響 Noise：period / precision 轉成 index，供 registry filter 重建 ──
   officialNoiseMonitoring: [
+    scaleSlider("officialNoiseMonitoringScale", 1),
     opacitySlider("officialNoiseMonitoringOpacity", 0.9),
     {
       kind: "select", name: "officialNoiseMonitoringPeriod", label: "時段",
@@ -4499,8 +4500,9 @@ const STATIC_LAYER_PARAMS_SPEC = {
   noiseCaptureGrid: [opacitySlider("noiseCaptureGridOpacity", 0.75)],
   noiseControlZones: [opacitySlider("noiseControlZonesOpacity", 0.65)],
   aviationNoiseZones: [opacitySlider("aviationNoiseZonesOpacity", 0.65)],
-  noiseEnforcementEvents: [heatmapPalette("noiseEnforcementEvents"), opacitySlider("noiseEnforcementEventsOpacity", densePointOpacity(29_661))],
+  noiseEnforcementEvents: [heatmapPalette("noiseEnforcementEvents"), scaleSlider("noiseEnforcementEventsScale", 1), opacitySlider("noiseEnforcementEventsOpacity", densePointOpacity(29_661))],
   soundCameraLocations: [
+    scaleSlider("soundCameraLocationsScale", 1),
     opacitySlider("soundCameraLocationsOpacity", 0.9),
     {
       kind: "select", name: "soundCameraLocationsPrecision", label: "定位精度",

@@ -204,11 +204,6 @@
     "class": "snapshot_candidate",
     "note": "snapshot_candidate: 港灣環境資訊網 ISOHE 港區海氣象固定站，同 CWA：測站位置穩定，可只快照站點中繼資料。"
   },
-  "medICUBeds": {
-    "l2": "none",
-    "class": "unclear",
-    "note": "unclear: 全 repo 僅有 type 宣告與三張全量表的值，layerConsistency 僅記載 baseline，無任何 loader/hook/RPC 實作（幽靈 toggle 已於 2026-06-10 自 sidebar 移除）；沒有可查的資料來源，無法判斷屬於哪一類。"
-  },
   "nuscGammaRadiation": {
     "l2": "none",
     "class": "live_only",

@@ -1910,7 +1910,6 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   medLTC: boolean;         // 長照機構（30764）
   medIsochrone: boolean;   // 醫療等時圈（大醫院可及性 1km grid）
   medDesert: boolean;      // 醫療沙漠（>15 min）
-  medICUBeds: boolean;     // 急重症床位壓力（即時，Phase 3）
   erHospital: boolean;     // 急診壅塞（59 家急診即時量能，circle by wait_general_cnt）
   // 停車 Parking（hybrid v1 當下快照，交通分組）
   parkingOnstreet: boolean;  // 路邊 3084 段（台北 polygon 中性容量 / 新北台中 點空位率）

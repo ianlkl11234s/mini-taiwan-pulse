@@ -46,6 +46,17 @@ describe("DataSourceCard 顯示從 popup 搬來的圖層說明", () => {
   });
 });
 
+describe("DataSourceCard 顯示可否商用（2026-12-22）", () => {
+  beforeEach(() => { catalog.entries = []; });
+
+  it("不可商用與可商用都標；來源沒寫授權的不顯示這列", () => {
+    expect(render("mtQuarries")).toContain("可否商用");
+    expect(render("mtQuarries")).toContain("不可商用");
+    expect(render("jpEvacuationSites")).toContain("可商用（依來源授權");
+    expect(render("fireIsochrone")).not.toContain("可否商用");
+  });
+});
+
 describe("DataSourceCard 目錄已有機關＋授權時仍保留來源表的日期與連結（review L4／L5）", () => {
   beforeEach(() => { catalog.entries = []; });
 

@@ -87,6 +87,10 @@ describe('治安統計（G17）外文介面不混中文', () => {
       expect(leaks).toEqual([]);
     });
   }
+  it('授權的內部查證備註不外露，改顯示「授權未明示」', () => {
+    const ctx = { active: 'zh-TW' as const, lookup: () => null } as never;
+    expect(statisticsLicense('unverified：RIS API license 欄位為空', ctx)).toBe('授權未明示');
+  });
   it('位置口徑查不到譯文時退回中文原文', () => {
     const ctx = { active: 'en' as const, lookup: () => null } as never;
     expect(statisticsLocationBasis('未登記的口徑', ctx)).toBe('未登記的口徑');

@@ -33,6 +33,7 @@ npm run pulse -- finish
 - start 使用本地追蹤快照，不 fetch。落後時依同一提交查方法、任務與檔案，另看本地差異。字面查重可能漏同義詞。方法與 skill 依 docs/WORKFLOWS.md 正本，讀不到相鄰 repo 就列未驗。依 team 分工選可用能力，單一模型可依序執行。
 - pause 在忽略的 `.claude/.cache/pulse-handoffs/` 只留每個主題最近一筆。優先用固定 ID，同主題並行請分開 ID。下次 start 顯示時間、提交和交接，須重驗，不能當成現況。切換工作樹或機器時用 BACKLOG 的進度、下一步與驗收欄。不要複製整段對話或憑證。
 - finish 執行 diff 空白檢查、Harness 回歸與入口文件檢查。涉及 manifest 或 layerParamsSpec 時加跑三組圖層測試。資料驗收用 `npm run pulse -- finish path/to/delivery.json` 加跑嚴格檢查，未附清單不能推論資料已交付。失敗要修正或留阻礙。瀏覽器、正式讀回、PR 與部署各自列證據。
+- 資料血緣：正本是 pulse-data 登記簿。start 的主題是圖層 key 時會印上游、授權與影響範圍；verify 與 finish 會擋「改到的圖層沒登記、有新的血緣缺口或商用標記矛盾」（基準內的舊缺口只提醒）；pulse-data CI 擋全部條目（缺口基準只減不增）；每週巡檢的 lineage 收集器重算逐層總表並列增減。找不到 pulse-data 或版本太舊時只警告，要自己補驗。做法見 `layer-quality` skill。
 - 開場 hook 只提示，Claude 編輯時另有即時守門。CI 的 check:harness 檢查入口與回歸案例，無法證明每個客戶端實際讀取規則。換工具抽驗時開新對話，要求接續同 ID 並比對路徑、下一步與未驗項。
 
 ## 日常接手與回歸檢查
@@ -126,6 +127,7 @@ harness = 「每次開 session 給一句短路由、按需查記憶 → 開發�
 | command | `/handoff <slug>` | 產跨 repo commit 對照表 |
 | agent | `layer-creator` | `/new-layer` 背後的骨架產生器（manifest／spec／邏輯檔 + tsc -b + vitest）；Codex 端鏡像在 `.codex/agents/layer-creator.toml` |
 | skill | `layer-onboarding` | layer 上線**驗收** SOP + UX baseline |
+| skill | `layer-quality` | 圖層品質與資料血緣：查來源、授權、可否商用、影響範圍；逐層健檢與抽驗 |
 | skill | `supabase-optimize` | 產 pre-aggregate pattern SQL 範本 |
 | skill | `three-3d-component` | Three.js×Mapbox 立體圖層接線手冊 |
 | skill | `accessibility-analysis` / `service-coverage` | 服務可達性分析（同一實作，兩個觸發口吻） |

@@ -54,6 +54,7 @@ import {
   syncWasteMapboxVisibility,
   syncWasteMapboxParams,
   syncWasteMapboxTheme,
+  WASTE_MAPBOX_KEYS,
 } from "./map/wasteMapboxLayers";
 import { useBusIntercityLayer } from "./hooks/useBusIntercityLayer";
 import { useTouristShuttleLayer } from "./hooks/useTouristShuttleLayer";
@@ -1592,11 +1593,9 @@ export default function App() {
   // ── 垃圾設施 / 投放點 Mapbox circle（8 個量級大子類型） ──
   // Lazy setup：任一 wf* toggle 開 + map 已 ready 才建 8 sources + 16 layers
   const wasteMapboxSetupRef = useRef(false);
-  const anyWasteFacilityOn = layerVisibility.wfIncinerator || layerVisibility.wfLandfill
-    || layerVisibility.wfLandfillCoastal || layerVisibility.wfTransfer
-    || layerVisibility.wfMedical || layerVisibility.wfMonitoring;
+  const anyWasteMapboxOn = WASTE_MAPBOX_KEYS.some((k) => layerVisibility[k]);
   useEffect(() => {
-    if (!anyWasteFacilityOn || wasteMapboxSetupRef.current) return;
+    if (!anyWasteMapboxOn || wasteMapboxSetupRef.current) return;
     const map = mapRef.current;
     if (!styleReady(map)) return;
     setupWasteMapboxLayers(map, {
@@ -1608,7 +1607,7 @@ export default function App() {
     syncWasteMapboxData(map, wasteFacilityByTypeRef.current ?? new Map(), wasteDisposalByType);
     syncWasteMapboxVisibility(map, layerVisibilityRef.current);
     syncWasteMapboxParams(map, layerParamRefs.wasteSubParams.current);
-  }, [anyWasteFacilityOn, mapPrepared, isDarkTheme, wasteDisposalByType]);
+  }, [anyWasteMapboxOn, mapPrepared, isDarkTheme, wasteDisposalByType]);
   useEffect(() => {
     const map = mapRef.current;
     if (!styleReady(map) || !wasteMapboxSetupRef.current) return;
