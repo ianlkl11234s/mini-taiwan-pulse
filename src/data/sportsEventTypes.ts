@@ -11,7 +11,7 @@ import { allMultiSelectBitmask } from "./multiSelectMapbox";
 import type { MessageKey } from "../i18n/keys";
 import { MAP_CATEGORICAL } from "../map/categoricalPalette";
 
-/** 圖層代表色（場館點預設單色；染色模式可切「依主要類別」，見 SPORTS_EVENT_MAIN_CATEGORIES） */
+/** 圖層代表色（場館點預設依主要類別上色，見 SPORTS_EVENT_MAIN_CATEGORIES；染色模式可切回單色用這個色） */
 export const SPORTS_EVENTS_LAYER_COLOR = "#2d82ff";
 /** 路線線色：中性（暗底近白、淡底近黑）；選取／hover 高亮用黃 */
 export const SPORTS_ROUTE_COLOR = { dark: "#e2e8f0", light: "#1e293b" } as const;
@@ -38,7 +38,8 @@ export const SPORTS_EVENT_COLOR_MODES = [
   { value: "single", label: "單色" },
   { value: "category", label: "依主要類別" },
 ] as const;
-export const SPORTS_EVENT_COLOR_MODE_CATEGORY = 1;
+/** 單色的 index；缺值視同預設（依主要類別） */
+export const SPORTS_EVENT_COLOR_MODE_SINGLE = 0;
 /** 主要類別平手（最多場的類別不只一種） */
 export const SPORTS_EVENT_CATEGORY_MIXED = "mixed";
 
@@ -58,7 +59,7 @@ export const SPORTS_EVENT_MAIN_CATEGORIES: readonly { value: string; labelKey: M
 
 /** 場館點顏色：單色，或依 properties.main（主要類別）取色 */
 export function sportsVenueColorExpr(colorModeIdx: number | undefined, isDark: boolean): string | unknown[] {
-  if (colorModeIdx !== SPORTS_EVENT_COLOR_MODE_CATEGORY) return SPORTS_EVENTS_LAYER_COLOR;
+  if (colorModeIdx === SPORTS_EVENT_COLOR_MODE_SINGLE) return SPORTS_EVENTS_LAYER_COLOR;
   const k = isDark ? "dark" : "light";
   return ["match", ["get", "main"], ...SPORTS_EVENT_MAIN_CATEGORIES.flatMap((c) => [c.value, c.color[k]]), MAP_CATEGORICAL.neutral[k]];
 }

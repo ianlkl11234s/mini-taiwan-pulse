@@ -3816,7 +3816,7 @@ const STATIC_LAYER_PARAMS_SPEC = {
       options: SPORTS_EVENT_MONTHS.map((m) => ({ label: m.label, value: m.value })), out: "sportsEventsMonthMask",
     },
     {
-      kind: "select", name: "sportsEventsColorMode", label: "染色模式", default: "single",
+      kind: "select", name: "sportsEventsColorMode", label: "染色模式", default: "category",
       options: SPORTS_EVENT_COLOR_MODES.map((o) => ({ label: o.label, value: o.value })),
       out: "sportsEventsColorModeIdx", encode: SPORTS_EVENT_COLOR_MODES.map((o) => o.value),
     },

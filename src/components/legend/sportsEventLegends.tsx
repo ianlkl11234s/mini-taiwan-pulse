@@ -1,7 +1,7 @@
 // 運動賽事場館＋賽事路線圖例。色票 SSOT：data/sportsEventTypes.ts；數字一律從載入的資料與目前篩選算（不寫死）。
 // 資料日期、來源機關在圖層「說明・來源」；圖例只留符號、大小、篩選後數量與涵蓋限制（§5.32）。
 import { useSyncExternalStore } from "react";
-import { SPORTS_EVENT_COLOR_MODE_CATEGORY, SPORTS_EVENT_MAIN_CATEGORIES, SPORTS_EVENTS_LAYER_COLOR, sportsRouteColor, sportsRouteFocusColor } from "../../data/sportsEventTypes";
+import { SPORTS_EVENT_COLOR_MODE_SINGLE, SPORTS_EVENT_MAIN_CATEGORIES, SPORTS_EVENTS_LAYER_COLOR, sportsRouteColor, sportsRouteFocusColor } from "../../data/sportsEventTypes";
 import { getSportsEventsSummary, subscribeSportsEventsSummary } from "../../data/sportsEventsLoader";
 import { formatNumber } from "../../i18n/format";
 import { LINE_WIDTH } from "../../map/mapStyleScale";
@@ -20,7 +20,7 @@ export function sportsSizeSteps(maxN: number): number[] {
 export function SportsEventsLegend({ isDark, scale = 1, colorModeIdx }: { isDark: boolean; scale?: number; colorModeIdx?: number }) {
   const { t: tr, locale } = useLocale();
   const s = useSyncExternalStore(subscribeSportsEventsSummary, getSportsEventsSummary);
-  const byCategory = colorModeIdx === SPORTS_EVENT_COLOR_MODE_CATEGORY;
+  const byCategory = colorModeIdx !== SPORTS_EVENT_COLOR_MODE_SINGLE;
   // 依類別上色時，位置與大小的示意用中性色，避免被讀成某一類
   const base = byCategory ? sportsRouteColor(isDark) : SPORTS_EVENTS_LAYER_COLOR;
   const steps = sportsSizeSteps(s?.maxN ?? 1);

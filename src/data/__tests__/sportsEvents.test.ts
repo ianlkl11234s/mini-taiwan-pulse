@@ -60,6 +60,7 @@ describe("運動賽事場館", () => {
     const run = buildSportsVenueDisplay(data.venues, { categoryMask: mask(CATS, ["路跑"]) }, "2026-12-17");
     expect([...run.mainCategories]).toEqual(["路跑"]);
     expect(sportsVenueColorExpr(0, true)).toBe("#2d82ff");
+    expect(sportsVenueColorExpr(undefined, true)).toEqual(sportsVenueColorExpr(1, true));
     expect(sportsVenueColorExpr(1, true)).toEqual(expect.arrayContaining(["match", "馬拉松", "mixed"]));
   });
 
