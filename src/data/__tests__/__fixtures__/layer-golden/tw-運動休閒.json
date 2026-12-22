@@ -1,5 +1,5 @@
 {
-  "count": 10,
+  "count": 11,
   "gisLayers": {
     "parksTaipei": {
       "layers": [
@@ -13,6 +13,12 @@
         "playgrounds-glow"
       ],
       "type": "playgrounds"
+    },
+    "publicGathering": {
+      "layers": [
+        "public-gatherings-circle"
+      ],
+      "type": "publicGathering"
     },
     "sportsEventRoute": {
       "layers": [
@@ -469,6 +475,411 @@
       "sourceId": "playgrounds",
       "sourceUrl": "./public_life/playgrounds.geojson"
     },
+    "publicGatherings": {
+      "dynamicData": true,
+      "filter": null,
+      "id": "publicGatherings",
+      "layers": [
+        {
+          "filter": null,
+          "layout": {
+            "circle-sort-key": [
+              "-",
+              0,
+              [
+                "coalesce",
+                [
+                  "get",
+                  "n"
+                ],
+                0
+              ]
+            ]
+          },
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "main"
+                ],
+                "集會遊行",
+                "#ef4614",
+                "遶境廟會",
+                "#f5ef4a",
+                "演唱會音樂會",
+                "#2d82ff",
+                "跨年煙火",
+                "#978fff",
+                "市集",
+                "#ffb3c7",
+                "節慶活動",
+                "#0c9743",
+                "展覽",
+                "#ffa41b",
+                "電影放映",
+                "#00daff",
+                "戲劇舞蹈",
+                "#d749c7",
+                "講座課程",
+                "#00b6a6",
+                "其他",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "circle-opacity": [
+                "case",
+                [
+                  "==",
+                  [
+                    "get",
+                    "main"
+                  ],
+                  "stopped"
+                ],
+                0.08,
+                0.85
+              ],
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                6,
+                [
+                  "*",
+                  [
+                    "min",
+                    11,
+                    [
+                      "+",
+                      3,
+                      [
+                        "*",
+                        1.1,
+                        [
+                          "sqrt",
+                          [
+                            "max",
+                            1,
+                            [
+                              "coalesce",
+                              [
+                                "get",
+                                "n"
+                              ],
+                              1
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  ],
+                  0.8
+                ],
+                12,
+                [
+                  "*",
+                  [
+                    "min",
+                    11,
+                    [
+                      "+",
+                      3,
+                      [
+                        "*",
+                        1.1,
+                        [
+                          "sqrt",
+                          [
+                            "max",
+                            1,
+                            [
+                              "coalesce",
+                              [
+                                "get",
+                                "n"
+                              ],
+                              1
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  ],
+                  1.2
+                ]
+              ],
+              "circle-stroke-color": [
+                "case",
+                [
+                  "==",
+                  [
+                    "get",
+                    "main"
+                  ],
+                  "stopped"
+                ],
+                [
+                  "match",
+                  [
+                    "get",
+                    "main"
+                  ],
+                  "集會遊行",
+                  "#ef4614",
+                  "遶境廟會",
+                  "#f5ef4a",
+                  "演唱會音樂會",
+                  "#2d82ff",
+                  "跨年煙火",
+                  "#978fff",
+                  "市集",
+                  "#ffb3c7",
+                  "節慶活動",
+                  "#0c9743",
+                  "展覽",
+                  "#ffa41b",
+                  "電影放映",
+                  "#00daff",
+                  "戲劇舞蹈",
+                  "#d749c7",
+                  "講座課程",
+                  "#00b6a6",
+                  "其他",
+                  "#94a3b8",
+                  "#0a0a14"
+                ],
+                "#0a0a14"
+              ],
+              "circle-stroke-opacity": [
+                "case",
+                [
+                  "==",
+                  [
+                    "get",
+                    "main"
+                  ],
+                  "stopped"
+                ],
+                1,
+                0.888888888888889
+              ],
+              "circle-stroke-width": [
+                "case",
+                [
+                  "==",
+                  [
+                    "get",
+                    "main"
+                  ],
+                  "stopped"
+                ],
+                1.8,
+                1
+              ]
+            },
+            "light": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "main"
+                ],
+                "集會遊行",
+                "#d93c0f",
+                "遶境廟會",
+                "#7a7400",
+                "演唱會音樂會",
+                "#216bff",
+                "跨年煙火",
+                "#4840e0",
+                "市集",
+                "#8f0038",
+                "節慶活動",
+                "#07873a",
+                "展覽",
+                "#652800",
+                "電影放映",
+                "#003e5d",
+                "戲劇舞蹈",
+                "#c23fb4",
+                "講座課程",
+                "#006057",
+                "其他",
+                "#64748b",
+                "#64748b"
+              ],
+              "circle-opacity": [
+                "case",
+                [
+                  "==",
+                  [
+                    "get",
+                    "main"
+                  ],
+                  "stopped"
+                ],
+                0.08,
+                0.85
+              ],
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                6,
+                [
+                  "*",
+                  [
+                    "min",
+                    11,
+                    [
+                      "+",
+                      3,
+                      [
+                        "*",
+                        1.1,
+                        [
+                          "sqrt",
+                          [
+                            "max",
+                            1,
+                            [
+                              "coalesce",
+                              [
+                                "get",
+                                "n"
+                              ],
+                              1
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  ],
+                  0.8
+                ],
+                12,
+                [
+                  "*",
+                  [
+                    "min",
+                    11,
+                    [
+                      "+",
+                      3,
+                      [
+                        "*",
+                        1.1,
+                        [
+                          "sqrt",
+                          [
+                            "max",
+                            1,
+                            [
+                              "coalesce",
+                              [
+                                "get",
+                                "n"
+                              ],
+                              1
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  ],
+                  1.2
+                ]
+              ],
+              "circle-stroke-color": [
+                "case",
+                [
+                  "==",
+                  [
+                    "get",
+                    "main"
+                  ],
+                  "stopped"
+                ],
+                [
+                  "match",
+                  [
+                    "get",
+                    "main"
+                  ],
+                  "集會遊行",
+                  "#d93c0f",
+                  "遶境廟會",
+                  "#7a7400",
+                  "演唱會音樂會",
+                  "#216bff",
+                  "跨年煙火",
+                  "#4840e0",
+                  "市集",
+                  "#8f0038",
+                  "節慶活動",
+                  "#07873a",
+                  "展覽",
+                  "#652800",
+                  "電影放映",
+                  "#003e5d",
+                  "戲劇舞蹈",
+                  "#c23fb4",
+                  "講座課程",
+                  "#006057",
+                  "其他",
+                  "#64748b",
+                  "#ffffff"
+                ],
+                "#ffffff"
+              ],
+              "circle-stroke-opacity": [
+                "case",
+                [
+                  "==",
+                  [
+                    "get",
+                    "main"
+                  ],
+                  "stopped"
+                ],
+                1,
+                1
+              ],
+              "circle-stroke-width": [
+                "case",
+                [
+                  "==",
+                  [
+                    "get",
+                    "main"
+                  ],
+                  "stopped"
+                ],
+                1.8,
+                1
+              ]
+            }
+          },
+          "suffix": "circle",
+          "type": "circle"
+        }
+      ],
+      "pmtiles": null,
+      "rebuildOnParamChange": null,
+      "sourceId": "public-gatherings",
+      "sourceUrl": "./geo/_empty.geojson"
+    },
     "sportsCenter": {
       "dynamicData": null,
       "filter": [
@@ -882,7 +1293,7 @@
         "focus"
       ],
       "sourceId": "sports-event-routes",
-      "sourceUrl": "./sports/sports_event_routes_20261217.geojson"
+      "sourceUrl": "./sports/sports_event_routes_20261222.geojson"
     },
     "sportsEvents": {
       "dynamicData": true,
@@ -2893,6 +3304,117 @@
         "step": 0.05,
         "value": 0.8,
         "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "publicGatherings": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "集會遊行",
+            "value": "集會遊行"
+          },
+          {
+            "label": "遶境廟會",
+            "value": "遶境廟會"
+          },
+          {
+            "label": "演唱會音樂會",
+            "value": "演唱會音樂會"
+          },
+          {
+            "label": "跨年煙火",
+            "value": "跨年煙火"
+          },
+          {
+            "label": "市集",
+            "value": "市集"
+          },
+          {
+            "label": "節慶活動",
+            "value": "節慶活動"
+          },
+          {
+            "label": "展覽",
+            "value": "展覽"
+          },
+          {
+            "label": "電影放映",
+            "value": "電影放映"
+          },
+          {
+            "label": "戲劇舞蹈",
+            "value": "戲劇舞蹈"
+          },
+          {
+            "label": "講座課程",
+            "value": "講座課程"
+          },
+          {
+            "label": "其他",
+            "value": "其他"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "集會遊行",
+          "遶境廟會",
+          "演唱會音樂會",
+          "跨年煙火",
+          "市集",
+          "節慶活動",
+          "展覽",
+          "電影放映",
+          "戲劇舞蹈",
+          "講座課程",
+          "其他"
+        ]
+      },
+      {
+        "label": "期間",
+        "options": [
+          {
+            "label": "今天",
+            "value": "today"
+          },
+          {
+            "label": "未來 7 天",
+            "value": "next7"
+          },
+          {
+            "label": "未來 14 天",
+            "value": "next14"
+          },
+          {
+            "label": "全部 60 天",
+            "value": "all"
+          }
+        ],
+        "type": "select",
+        "value": "next14"
+      },
+      {
+        "label": "只看可能影響交通",
+        "type": "toggle",
+        "value": false
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
       },
       {
         "label": "大小 1.0",

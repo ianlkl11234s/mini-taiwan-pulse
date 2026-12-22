@@ -21,6 +21,7 @@ await loadAllPacks();
 
 /** 圖層側還補不到機關＋授權（多為目錄無條目或缺欄），popup 仍掛一行「機關 · 授權 · 來源」。補上來源表後從這裡移除。 */
 const POPUP_SOURCE_PENDING = new Set<string>([
+  "publicGathering", // 多來源、逐場列連結（panel 自管），授權未逐一明示
   "accidentTaipei", "agricultureField", "airport", "aisstreamVessel", "allenCoralAtlas", "analysisResult", "animalShelterPressure",
   "animalWelfarePoints", "antiCorruptionOffice", "aquacultureIntegrated", "aquacultureWaterSatellite", "aquacultureWaterSatelliteMoa",
   "aquacultureWaterUnion", "aspectVector", "bridgeComparisonNewTaipei", "bridgeResilienceTwinCity", "bssNationalBridgePointsPreview",
@@ -50,7 +51,7 @@ const POPUP_SOURCE_PENDING = new Set<string>([
 
 /** popup 原本就沒有授權的來源（研究推估、即時快照、站內模擬等）：圖層側顯示「授權未明示」。 */
 const LICENSE_UNSTATED = new Set<string>([
-  "busCrowdingSim", "dengueClusters", "electionEvents2026", "fire119Live", "fireIsochrone", "freewayTdcsSim", "h3Population",
+  "busCrowdingSim", "dengueClusters", "publicGatherings", "electionEvents2026", "fire119Live", "fireIsochrone", "freewayTdcsSim", "h3Population",
   "harmReductionCondomOutlets", "harmReductionTreatment", "iotWraRiver", "jpMedicalAreasPrimary", "jpMedicalAreasSecondary",
   "jpMedicalAreasTertiary", "khTerrainHillshade", "khTerrainRelief", "mapchallengeDay04Facility", "mapchallengeDay04Overlap", "mapchallengeDay04Population",
   "mapchallengeDay04ScaleTcCh", "mapchallengeDay05SeaView", "mapchallengeDay05SeaViewRuns", "mapchallengeDay08Access",

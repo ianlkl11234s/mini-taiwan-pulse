@@ -91,6 +91,7 @@ import {
 } from "./hosts/gridHosts";
 import { AnimalAdoptionHost, AnimalShelterPressureHost, AnimalWelfarePointsHost } from "./hosts/animalWelfareHosts";
 import { SportsEventRouteHighlightHost, SportsEventsHost } from "./hosts/sportsEventsHosts";
+import { PublicGatheringsHost } from "./hosts/publicGatheringsHosts";
 
 export interface LayerHookEntry {
   /** hook 名（同名多次呼叫加 `:後綴` 區分）—— 也是 `window.__layerRenderCounts` 的 key */
@@ -403,6 +404,8 @@ export const LAYER_HOOK_REGISTRY: readonly LayerHookEntry[] = slottedList<LayerH
   { id: "useAnimalWelfarePointsLayer", keys: ["animalWelfarePoints"], Host: AnimalWelfarePointsHost },
   // 運動賽事場館（公開靜態檔；依篩選逐館重算場數後 setData）
   { id: "useSportsEventsLayer", keys: ["sportsEvents"], Host: SportsEventsHost },
+  // 集會與活動（R2 每日快照，每 60 分鐘重抓）
+  { id: "usePublicGatheringsLayer", keys: ["publicGatherings"], Host: PublicGatheringsHost },
   // 政治：2026 選舉活動（owner-only RPC；時間軸只改資料的 _past，不改 paint）
   { id: "useElectionEventsLayer", keys: ["electionEvents2026"], Host: ElectionEventsHost },
   // 設施研究 M 四層（站主限定，owner-data 私人檔；同一支 hook，各讀自己的檔）

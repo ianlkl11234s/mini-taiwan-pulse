@@ -1771,6 +1771,7 @@ const THEME_CATALOG: ThemeDef[] = [
         layers: [
           fromManifest("sportsEvents"),
           fromManifest("sportsEventRoutes"),
+          fromManifest("publicGatherings"),
         ],
       },
     ],

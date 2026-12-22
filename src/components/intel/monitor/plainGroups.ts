@@ -11,6 +11,7 @@ import type { AqiStation } from "../../../types";
 import type { IntelCardEvent } from "../IntelCard";
 import { diseaseItem, erItem, foodItem, networkItem, powerItem, sortItems, waterItem } from "./livelihoodItems";
 import type { FlightCounts } from "./publicMonitorFeeds";
+import { gatheringItem, type Gatherings } from "./gatherings";
 import { bloodItem, drugItem, fraudItem, fuelItem, plannedOutageItem, songshanCounts, talkItem, transitItem, withCables, withGas, type DrugShortage, type PublicSignals } from "./publicSignals";
 import { airItem, alertItem, flightItem, freewayItem, quakeItem, railItem, rainItem, reservoirItem, riverItem, roadItem, sourceItem, SONGSHAN, surgeItem } from "./situationItems";
 import type { Drought, River } from "./waterEvidence";
@@ -72,6 +73,7 @@ export interface SocialData {
   news: IntelCardEvent[] | null;
   health: SourceHealthSummary | null;
   signals: PublicSignals | null;
+  gatherings: Gatherings | null;
 }
 export const socialItems = (d: SocialData, now: number) =>
-  sortItems([talkItem(d.signals, now), surgeItem(d.trending, d.news, d.health, now), fraudItem(d.signals, now), sourceItem(d.health)].filter((i) => i !== null));
+  sortItems([gatheringItem(d.gatherings, now), talkItem(d.signals, now), surgeItem(d.trending, d.news, d.health, now), fraudItem(d.signals, now), sourceItem(d.health)].filter((i) => i !== null));
