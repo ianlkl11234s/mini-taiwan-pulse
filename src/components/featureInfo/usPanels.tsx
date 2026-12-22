@@ -5,7 +5,7 @@ import { Row, SourceFooter, Title } from "./shared";
 import { useLocale } from "../../state/localeStore";
 import { caText } from "../../data/intlLayerShared";
 import { makePhPanel } from "./intlSpecPanel";
-import { US_ADMIN_COLOR, US_ADMIN_LEVEL_LABELS, US_DATA_SPECS, US_FETCHED_AT, US_NOT_COVERED_COLOR, pickL3, type L3 } from "../../data/usDataLayers";
+import { US_ADMIN_COLOR, US_ADMIN_LEVEL_LABELS, US_DATA_SPECS, US_FETCHED_AT, US_NOT_COVERED_COLOR, US_HOUSING_METRICS, US_NIBRS_METRICS, US_NIBRS_WARNING, US_PRESIDENT_METRICS, US_PRESIDENT_NODATA, US_PRESIDENT_PARTIAL, US_LEGIS_LEVELS, US_SOCIO_METRICS, US_WAVE2_FETCHED_AT, pickL3, type L3, type UsCountyMetric } from "../../data/usDataLayers";
 import type { UsDataKey } from "../../data/usDataKeys";
 
 type P = { props: Record<string, unknown> };
@@ -73,3 +73,130 @@ export function UsPopulationPanel({ props }: P) {
 }
 
 export const US_DATA_PANELS = Object.fromEntries(US_DATA_SPECS.map((s) => [s.key, makePhPanel(s)])) as Record<UsDataKey, FC<P>>;
+
+const noDataText = { zh: "無資料", en: "No data", ja: "データなし" } as const;
+
+function countyFooter(org: string, url: string, license: string) {
+  return <SourceFooter props={{ source_org: org, source_url: url, license, fetched_at: US_WAVE2_FETCHED_AT }} />;
+}
+
+/** 郡指標：同一張卡列出全部指標（數字優先）；缺值寫「無資料」，不寫 0。 */
+function CountyPanel({ props, metrics, rows, color }: P & { metrics: readonly UsCountyMetric[]; rows: readonly (readonly [string, L3, (v: number) => string])[]; color: string }) {
+  const { locale } = useLocale();
+  const pick = (t: L3) => pickL3(t, locale);
+  const show = (prop: string, f: (v: number) => string) => {
+    const s = caText(props[prop]);
+    return s !== "" && Number.isFinite(Number(s)) ? f(Number(s)) : pick(noDataText);
+  };
+  const rural = metrics.find((m) => m.categories);
+  const cls = rural?.categories?.find((c) => c.value === props[rural.prop]);
+  return <>
+    <Title color={cls?.color ?? color}>{`${caText(props.county_name)}, ${caText(props.state_abbr)}`}</Title>
+    {rural ? <Row label={pick(rural.label)} value={cls ? pick(cls.label).replace(/[（(][\d,]+[）)]$/, "").trim() : pick(noDataText)} /> : null}
+    {rows.map(([prop, label, f]) => <Row key={prop} label={pick(label)} value={show(prop, f)} />)}
+  </>;
+}
+
+const n0 = (v: number) => v.toLocaleString(undefined, { maximumFractionDigits: 0 });
+const usd = (v: number) => `US$${n0(v)}`;
+const pct = (v: number) => `${v.toLocaleString(undefined, { maximumFractionDigits: 1 })}%`;
+
+export function UsCountySocioeconomicPanel({ props }: P) {
+  const { locale } = useLocale();
+  return <>
+    <CountyPanel props={props} metrics={US_SOCIO_METRICS} color="#f59e0b" rows={[
+      ["median_household_income", { zh: "家戶所得中位數", en: "Median household income", ja: "世帯所得の中央値" }, usd],
+      ["poverty_rate_pct", { zh: "貧窮率", en: "Poverty rate", ja: "貧困率" }, pct],
+      ["svi_overall", { zh: "社會脆弱度（0–1）", en: "Social vulnerability (0–1)", ja: "社会的脆弱性（0–1）" }, (v) => v.toFixed(2)],
+      ["population", { zh: "人口", en: "Population", ja: "人口" }, n0],
+    ]} />
+    {countyFooter("U.S. Census Bureau; USDA ERS; CDC/ATSDR", "https://www.ers.usda.gov/data-products/rural-urban-continuum-codes", pickL3(PD, locale))}
+  </>;
+}
+
+export function UsCountyHousingPanel({ props }: P) {
+  const { locale } = useLocale();
+  return <>
+    <CountyPanel props={props} metrics={US_HOUSING_METRICS} color="#38bdf8" rows={[
+      ["median_gross_rent", { zh: "租金中位數（月）", en: "Median gross rent (monthly)", ja: "家賃の中央値（月）" }, usd],
+      ["fmr_2br", { zh: "兩房公平市場租金（月）", en: "Fair market rent, 2BR (monthly)", ja: "公正市場家賃 2 寝室（月）" }, usd],
+      ["median_home_value", { zh: "住宅價值中位數", en: "Median home value", ja: "持ち家価値の中央値" }, usd],
+      ["hpi_annual_change_pct", { zh: "房價指數年增率（2025）", en: "House price index change (2025)", ja: "住宅価格指数の前年比（2025）" }, pct],
+      ["owner_home_value_total", { zh: "自有住宅自評總值", en: "Total owner-estimated value", ja: "持ち家の自己評価総額" }, usd],
+      ["permit_units_total", { zh: "建照戶數（2025）", en: "Permitted units (2025)", ja: "建築許可戸数（2025）" }, n0],
+    ]} />
+    {countyFooter("U.S. Census Bureau; HUD; FHFA", "https://www.huduser.gov/portal/datasets/fmr.html", pickL3(PD, locale))}
+  </>;
+}
+
+export function UsNibrsCountyPanel({ props }: P) {
+  const { locale } = useLocale();
+  const pick = (t: L3) => pickL3(t, locale);
+  const cls = US_NIBRS_METRICS[0]!.categories!.find((c) => c.value === props.report_status);
+  const full = props.report_status === "有全年通報機關";
+  const insufficient = pick({ zh: "無資料／涵蓋不足", en: "No data / insufficient coverage", ja: "データなし／カバー不足" });
+  const show = (prop: string, f: (v: number) => string) => {
+    const s = caText(props[prop]);
+    return full && s !== "" && Number.isFinite(Number(s)) ? f(Number(s)) : insufficient;
+  };
+  const per = (v: number) => v.toLocaleString(undefined, { maximumFractionDigits: 2 });
+  const agencies = caText(props.agencies);
+  return <>
+    <Title color={cls?.color ?? US_NOT_COVERED_COLOR}>{`${caText(props.name)}, ${caText(props.state_abbr)}`}</Title>
+    <Row label={pick(US_NIBRS_METRICS[0]!.label)} value={cls ? pick(cls.label).replace(/[（(][^（()）]*[）)]$/, "").trim() : pick(noDataText)} />
+    <Row label={pick({ zh: "全年通報／有通報的機關", en: "Full-year / reporting agencies", ja: "通年報告／報告機関数" })} value={agencies === "" ? pick(noDataText) : `${n0(Number(props.agencies_full_year))} / ${n0(Number(agencies))}`} />
+    <Row label={pick({ zh: "全年通報機關轄區人口", en: "Population served (full-year)", ja: "通年報告機関の管轄人口" })} value={show("covered_population", n0)} />
+    <Row label={pick({ zh: "侵害人身（件）", en: "Against persons", ja: "対人犯罪（件）" })} value={show("person", n0)} />
+    <Row label={pick({ zh: "財產犯罪（件）", en: "Against property", ja: "財産犯罪（件）" })} value={show("property", n0)} />
+    <Row label={pick({ zh: "妨害社會（件）", en: "Against society", ja: "社会に対する犯罪（件）" })} value={show("society", n0)} />
+    <Row label={pick({ zh: "侵害人身／千人", en: "Persons per 1,000", ja: "対人／千人" })} value={show("person_per_1000", per)} />
+    <Row label={pick({ zh: "財產／千人", en: "Property per 1,000", ja: "財産／千人" })} value={show("property_per_1000", per)} />
+    <Row label={pick({ zh: "妨害社會／千人", en: "Society per 1,000", ja: "社会／千人" })} value={show("society_per_1000", per)} />
+    <Row label={pick({ zh: "注意", en: "Caution", ja: "注意" })} value={pick(US_NIBRS_WARNING)} />
+    {countyFooter("FBI Crime Data Explorer (NIBRS 2024)", "https://cde.ucr.cjis.gov/", pick(PD))}
+  </>;
+}
+
+export function UsPresident2024Panel({ props }: P) {
+  const { locale } = useLocale();
+  const pick = (t: L3) => pickL3(t, locale);
+  const status = caText(props.status);
+  const margin = caText(props.margin_pct_rep_minus_dem);
+  const has = margin !== "" && Number.isFinite(Number(margin));
+  const metric = US_PRESIDENT_METRICS[0]!;
+  const color = has ? metric.colors![metric.breaks!.filter((b) => Number(margin) >= b).length]! : US_NOT_COVERED_COLOR;
+  const show = (prop: string, f: (v: number) => string) => {
+    const s = caText(props[prop]);
+    return s !== "" && Number.isFinite(Number(s)) ? f(Number(s)) : pick(noDataText);
+  };
+  const reason = status === "有資料" ? null
+    : status === "部分票所未公開" ? US_PRESIDENT_PARTIAL
+      : US_PRESIDENT_NODATA[status.startsWith("與官方") ? 0 : status.startsWith("無郡級") ? 1 : status.startsWith("堪薩斯") ? 2 : 3]!;
+  const lead = has ? pick(Number(margin) >= 0
+    ? { zh: "Trump 領先", en: "Trump ahead by", ja: "Trump リード" }
+    : { zh: "Harris 領先", en: "Harris ahead by", ja: "Harris リード" }) : "";
+  return <>
+    <Title color={color}>{`${caText(props.county_name)}, ${caText(props.state_abbr)}`}</Title>
+    <Row label={pick(metric.label)} value={has ? `${lead} ${Math.abs(Number(margin)).toFixed(1)}` : pick(noDataText)} />
+    <Row label={pick({ zh: "Trump（共和黨）", en: "Trump (Republican)", ja: "Trump（共和党）" })} value={show("trump_pct", pct)} />
+    <Row label={pick({ zh: "Harris（民主黨）", en: "Harris (Democrat)", ja: "Harris（民主党）" })} value={show("harris_pct", pct)} />
+    <Row label={pick({ zh: "總票數", en: "Total votes", ja: "総投票数" })} value={show("total_votes", n0)} />
+    {reason ? <Row label={pick({ zh: "資料狀態", en: "Data status", ja: "データの状態" })} value={pick(reason)} /> : null}
+    {countyFooter("MIT Election Data and Science Lab; FEC", "https://github.com/MEDSL/2024-elections-official", pick({ zh: "授權未明示", en: "Licence not stated", ja: "ライセンス未明示" }))}
+  </>;
+}
+
+export function UsLegislativePanel({ props }: P) {
+  const { locale } = useLocale();
+  const pick = (t: L3) => pickL3(t, locale);
+  const chamber = caText(props.chamber);
+  const level = US_LEGIS_LEVELS[chamber.startsWith("聯邦") ? 0 : chamber.includes("上院") ? 1 : 2];
+  const code = caText(props.district_code);
+  return <>
+    <Title color={level.color}>{`${caText(props.state_abbr)} ${caText(props.name)}`}</Title>
+    <Row label={pick({ zh: "議會", en: "Chamber", ja: "議会" })} value={pick(level.title).replace(/[（(].*$/, "").trim()} />
+    <Row label={pick({ zh: "選區代碼", en: "District code", ja: "選挙区コード" })} value={code} mono />
+    <Row label={pick({ zh: "界線版本", en: "Boundary version", ja: "境界の版" })} value={level.value === "congress" ? pick({ zh: "第 120 屆（2027-01 起）", en: "120th Congress (from 2027-01)", ja: "第 120 議会（2027-01～）" }) : caText(props.plan_year)} />
+    {countyFooter("U.S. Census Bureau, TIGER/Line 2026", "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html", pick(PD))}
+  </>;
+}

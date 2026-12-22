@@ -5,10 +5,11 @@ import { LAYER_MANIFEST, type LayerName } from "../../data/layerManifest";
 import { localizeLayerName } from "../../i18n/layerText";
 import { useLocale } from "../../state/localeStore";
 import { BOUNDARY_GRAY, LINE_WIDTH } from "../../map/mapStyleScale";
-import { US_ADMIN_NOTES, US_DENSITY_LABELS_BY_LEVEL, US_NOT_COVERED_COLOR, US_POPULATION_NOTES, US_SPEC_BY_KEY, pickL3 } from "../../data/usDataLayers";
+import { US_ADMIN_NOTES, US_DENSITY_LABELS_BY_LEVEL, US_NOT_COVERED_COLOR, US_POPULATION_NOTES, US_SPEC_BY_KEY, US_HOUSING_METRICS, US_HOUSING_NOTES, US_NIBRS_METRICS, US_NIBRS_NOTES, US_PRESIDENT_METRICS, US_PRESIDENT_NODATA, US_PRESIDENT_NOTES, US_PRESIDENT_PARTIAL, US_LEGIS_LEVELS, US_LEGIS_NOTES, US_SOCIO_METRICS, US_SOCIO_NOTES, pickL3, type UsCountyMetric } from "../../data/usDataLayers";
 import type { UsDataKey } from "../../data/usDataKeys";
-import { usDensityColors } from "../../hooks/useUsLayers";
+import { usDensityColors, usMetricColors } from "../../hooks/useUsLayers";
 import { PhSpecLegend } from "./intlSpecLegend";
+import { useKeyOverlayParams } from "../../layers/layerParamsAccess";
 
 function useLayerTitle(key: string): string {
   const i18n = useLocale();
@@ -55,4 +56,51 @@ export function UsPopulationLegend() {
 /** 規格驅動 9 層。 */
 export function UsDataLegend({ layerKey }: { layerKey: UsDataKey }) {
   return <PhSpecLegend spec={US_SPEC_BY_KEY[layerKey]} />;
+}
+
+function CountyMetricLegend({ layerKey, metrics, notes }: { layerKey: "usCountySocioeconomic" | "usCountyHousing" | "usNibrsCounty" | "usPresident2024"; metrics: readonly UsCountyMetric[]; notes: typeof US_SOCIO_NOTES }) {
+  const { locale } = useLocale();
+  const title = useLayerTitle(layerKey);
+  const t = useLegendTheme();
+  const p = useKeyOverlayParams(layerKey);
+  const metric = metrics[p[`${layerKey}MetricIdx`] ?? 0] ?? metrics[0]!;
+  const colors = usMetricColors(metric, t.isDark);
+  const rows = metric.categories ? metric.categories.map((c) => c.label) : metric.bandLabels!;
+  return <div>
+    <LegendTitle zh={`${title}｜${pickL3(metric.label, locale)}`} />
+    <LegendNote>{pickL3(metric.caption, locale)}</LegendNote>
+    {rows.map((label, i) => <LegendRow key={i} swatch={<SwatchSquare color={colors[i]!} />}>{typeof label === "string" ? label : pickL3(label, locale)}</LegendRow>)}
+    {metric.noData === null ? null : <LegendRow swatch={<SwatchSquare color={US_NOT_COVERED_COLOR} />}>{pickL3(metric.noData ?? { zh: "無資料（不是 0）", en: "No data (not zero)", ja: "データなし（0 ではない）" }, locale)}</LegendRow>}
+    {layerKey === "usPresident2024" ? <>
+      {US_PRESIDENT_NODATA.map((n, i) => <LegendRow key={`nodata-${i}`} swatch={<SwatchSquare color={US_NOT_COVERED_COLOR} />}>{pickL3(n, locale)}</LegendRow>)}
+      <LegendNote>{pickL3(US_PRESIDENT_PARTIAL, locale)}</LegendNote>
+    </> : null}
+    {notes.map((n, i) => <LegendNote key={i}>{pickL3(n, locale)}</LegendNote>)}
+  </div>;
+}
+
+export function UsCountySocioeconomicLegend() {
+  return <CountyMetricLegend layerKey="usCountySocioeconomic" metrics={US_SOCIO_METRICS} notes={US_SOCIO_NOTES} />;
+}
+export function UsCountyHousingLegend() {
+  return <CountyMetricLegend layerKey="usCountyHousing" metrics={US_HOUSING_METRICS} notes={US_HOUSING_NOTES} />;
+}
+
+export function UsNibrsCountyLegend() {
+  return <CountyMetricLegend layerKey="usNibrsCounty" metrics={US_NIBRS_METRICS} notes={US_NIBRS_NOTES} />;
+}
+export function UsPresident2024Legend() {
+  return <CountyMetricLegend layerKey="usPresident2024" metrics={US_PRESIDENT_METRICS} notes={US_PRESIDENT_NOTES} />;
+}
+
+export function UsLegislativeLegend() {
+  const { locale } = useLocale();
+  const title = useLayerTitle("usLegislativeDistricts");
+  const p = useKeyOverlayParams("usLegislativeDistricts");
+  const level = US_LEGIS_LEVELS[p.usLegislativeDistrictsLevelIdx ?? 0] ?? US_LEGIS_LEVELS[0];
+  return <div>
+    <LegendTitle zh={title} />
+    <LegendRow swatch={<SwatchLine color={level.color} width={LINE_WIDTH.standard[1]} />}>{pickL3(level.title, locale)}</LegendRow>
+    {US_LEGIS_NOTES.map((n, i) => <LegendNote key={i}>{pickL3(n, locale)}</LegendNote>)}
+  </div>;
 }

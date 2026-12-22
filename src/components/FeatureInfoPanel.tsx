@@ -79,6 +79,7 @@ const FOOTER_SELF_MANAGED_LAYER_TYPES = new Set<string>([
   ...FR_DATA_KEYS,
   "usAdminBoundaries",
   "usPopulation",
+  "usCountySocioeconomic", "usCountyHousing", "usNibrsCounty", "usPresident2024", "usLegislativeDistricts", // 美國第 2 波自訂層：usPanels 自掛 SourceFooter
   ...UST_AREA_KEYS, // 美國屬地：ustPanels 自掛 SourceFooter
   ...UST_DATA_KEYS,
   ...CN_DATA_KEYS,
