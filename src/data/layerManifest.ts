@@ -74,7 +74,7 @@ import { US_DATA_SPECS } from "./usDataLayers";
 import type { UsDataKey } from "./usDataKeys";
 import { UST_DATA_SPECS, UST_NAME, type UstCc } from "./ustDataLayers";
 import type { UstAreaKey, UstDataKey } from "./ustDataKeys";
-import { Cigarette, Wifi, Video, Radio, Network, LandPlot, TrainFront, TrainTrack, Factory, Church, Landmark, HeartHandshake, Sparkles, Camera, Cross, Briefcase, Flower, Grid3x3, Building2, CalendarDays, Theater, Library, Truck, Droplet, Flame, Timer, FlaskConical, Radiation, LayoutGrid, ShieldCheck, Trash2, PlaneTakeoff, Cable, Store, Mail, PackageCheck, Users, BookOpen, ShoppingBasket, Toilet, GraduationCap, Activity, Trees, Droplets, ThermometerSun, Mountain, Castle, PartyPopper, FerrisWheel, Tent, BedDouble, UtensilsCrossed, School, University, Accessibility, Map, Shapes, Baby, BarChart3, Shield, TreePine, Sprout, Ruler, Hammer, MapPin, Signal, Waves, Route, Footprints, PawPrint, Coins, Hospital, Stethoscope, Pill, HeartPulse, Clock, AlertCircle, ShieldAlert, AlertTriangle, Crosshair, Hexagon, Gavel, Scale, Lock, MapPinned, Search, Anchor, Bike, Tornado, Wind, Cloud, Lightbulb, CloudRain, Rewind, CloudLightning, Atom, Satellite, CloudSun, Thermometer, Moon, Sunset, MessageSquareWarning, CircleDot, Car, Biohazard, TreePalm, TreeDeciduous, Flower2, GitBranch, Dam, Gauge, Container, Brush, Recycle, Shirt, Battery, ShoppingCart, Warehouse, Fish, Layers, Plane, Ban, Bus, Ship, Receipt, Coffee, SquareParking, CircleParking, Zap, Power, Spline, TowerControl, Fuel, PlugZap, Sun, Bed, Radar, Volume2, Syringe, TestTube, ShieldPlus, Wine, MonitorSmartphone, Handshake, CigaretteOff, Package, House, CarFront, Siren, Construction, Leaf, Milestone, Shovel, Signpost, TrafficCone, Turtle, TrendingDown, BrickWall, Ticket, HousePlus, CreditCard, TrendingUp, Umbrella, Languages, Vote, Mailbox, Motorbike, ScanSearch, RadioTower, ArrowLeftRight, MountainSnow, Snowflake, CableCar } from "lucide-react";
+import { Cigarette, Wifi, Video, Radio, Network, LandPlot, TrainFront, TrainTrack, Factory, Church, Landmark, HeartHandshake, Sparkles, Camera, Cross, Briefcase, Flower, Grid3x3, Building2, CalendarDays, Theater, Library, Truck, Droplet, Flame, Timer, FlaskConical, Radiation, LayoutGrid, ShieldCheck, Trash2, PlaneTakeoff, Cable, Store, Mail, PackageCheck, Users, BookOpen, ShoppingBasket, Toilet, GraduationCap, Activity, Trees, Droplets, ThermometerSun, Mountain, Castle, PartyPopper, FerrisWheel, Tent, BedDouble, UtensilsCrossed, School, University, Accessibility, Map, Shapes, Baby, BarChart3, Shield, TreePine, Sprout, Ruler, Hammer, MapPin, Signal, Waves, Route, Footprints, PawPrint, Coins, Hospital, Stethoscope, Pill, HeartPulse, Clock, AlertCircle, ShieldAlert, AlertTriangle, Crosshair, Hexagon, Gavel, Scale, Lock, MapPinned, Search, Anchor, Bike, Tornado, Wind, Cloud, Lightbulb, CloudRain, Rewind, CloudLightning, Atom, Satellite, CloudSun, Thermometer, Moon, Sunset, MessageSquareWarning, CircleDot, Car, Biohazard, TreePalm, TreeDeciduous, Flower2, GitBranch, Dam, Gauge, Container, Brush, Recycle, Shirt, Battery, ShoppingCart, Warehouse, Fish, Layers, Plane, Ban, Bus, Ship, Receipt, Coffee, SquareParking, CircleParking, Zap, Power, Spline, TowerControl, Fuel, PlugZap, Sun, Radar, Volume2, Syringe, TestTube, ShieldPlus, Wine, MonitorSmartphone, Handshake, CigaretteOff, Package, House, CarFront, Siren, Construction, Leaf, Milestone, Shovel, Signpost, TrafficCone, Turtle, TrendingDown, BrickWall, Ticket, HousePlus, CreditCard, TrendingUp, Umbrella, Languages, Vote, Mailbox, Motorbike, ScanSearch, RadioTower, ArrowLeftRight, MountainSnow, Snowflake, CableCar } from "lucide-react";
 import type { LayerVisibility, FeatureInfo } from "../types";
 import type { UpstreamRef } from "./upstreamRegistry";
 import type { StatisticsLevel } from "./regionalStatisticsLoader";
@@ -105,6 +105,7 @@ import { FREEWAY_GANTRY_COLOR } from "./freewayGantryReplayTypes";
 import { FREEWAY_CMS_COLOR } from "./freewayCmsReplayTypes";
 import { TRANSIT_ACCESS_COLOR } from "./transitAccessTypes";
 import { SPORTS_EVENTS_LAYER_COLOR, SPORTS_EVENT_ROUTES_LAYER_COLOR } from "./sportsEventTypes";
+import { GATHERINGS_LAYER_COLOR } from "./publicGatheringTypes";
 import { MAPCHALLENGE_DAY04_COLOR } from "./mapchallengeDay04Types";
 import { MAPCHALLENGE_DAY05_COLOR } from "./mapchallengeDay05Types";
 import { MAPCHALLENGE_DAY06_COLOR } from "./mapchallengeDay06Types";
@@ -3695,12 +3696,34 @@ const STATIC_LAYER_MANIFEST = {
       note: "路線為描繪結果，非官方軌跡；只含部分賽事。popup 標示描線依據等級、信心與描線里程對官方里程的差距。",
     },
     dataClass: "A",
-    source: { kind: "geojson", sourceId: "sports-event-routes", url: "./sports/sports_event_routes_20261217.geojson" },
+    source: { kind: "geojson", sourceId: "sports-event-routes", url: "./sports/sports_event_routes_20261222.geojson" },
     legend: "sportsEventRoutes",
     popup: "sportsEventRoute",
     params: { count: 2, kinds: ["slider", "slider"] },
     description: "部分運動賽事的路線（依主辦公開路線圖或簡章描繪，非官方軌跡）；點選場館時，該場館的路線會高亮。",
     topics: ["運動休閒", "路跑", "馬拉松", "賽事", "路線"],
+  },
+  // 集會與活動：R2 每日一檔（live/tw/public_gatherings/layer.geojson），一地點一點、場數依篩選在前端重算。
+  publicGatherings: {
+    key: "publicGatherings",
+    country: "TW", section: { theme: "運動休閒 Sports & Leisure", group: "賽事活動 Events" },
+    ...layerName({ zh: "集會與活動", alt: "Gatherings & Events" }),
+    expandable: true,
+    color: GATHERINGS_LAYER_COLOR,
+    icon: CalendarDays,
+    upstream: {
+      status: "pulse_only", datasets: [], derivationType: "aggregate",
+      processing: "taipei-gis-analytics public_gatherings（每日）：交通部觀光署活動、文化部藝文活動、警政署集會遊行、臺北市警察局公告、Google 新聞報導標題 → 去重、定位後同一地點合併成一筆 → R2 live/tw/public_gatherings/layer.geojson（今天起 60 天）。",
+      processingText: "彙整政府公開的活動與集會清單，以及新聞報導標題提到的活動（只存活動名稱、日期、地點與連結），同一地點的活動合併成一個點。",
+      note: "官方清單不完整，沒列出不代表沒有；「可能影響周邊交通」是提示，不是人數；沒有明確地點的活動未上圖。",
+    },
+    dataClass: "C",
+    source: { kind: "supabase", sourceId: "public-gatherings", fallbackUrl: "./geo/_empty.geojson" },
+    legend: "publicGatherings",
+    popup: "publicGathering",
+    params: { count: 5, kinds: ["multiSelect", "select", "toggle", "slider", "slider"] },
+    description: "全台接下來 60 天的集會、遶境、演唱會、市集、展覽等活動，一個地點一個點（每天更新）；顏色＝主要類別、大小＝依目前篩選算出的場數。收錄公開清單與新聞提到的活動，沒列出不代表沒有。",
+    topics: ["運動休閒", "集會", "遶境", "演唱會", "活動", "即時"],
   },
   // ══════════════════════════════════════════════════════════════
   //  Phase 2 批 2 —— 觀光 Tourism 11 層
@@ -15212,7 +15235,7 @@ const STATIC_LAYER_MANIFEST = {
     topics: ["能源", "覆蓋分析", "電動車"],
   },
   // ══════════════════════════════════════════════════════════════════
-  // 👻 orphan key 10 個 —— section: null（AR-22 Phase 2 批 8-6，Phase 2 收尾）
+  // 👻 orphan key 9 個 —— section: null（AR-22 Phase 2 批 8-6，Phase 2 收尾）
   // ══════════════════════════════════════════════════════════════════
   //
   // 這 10 個 key 在 `LayerVisibility` 有、在 `LAYER_COLORS` / `LAYER_ICONS` /
@@ -15233,9 +15256,8 @@ const STATIC_LAYER_MANIFEST = {
   //      App.tsx 909 行以 `||` 合成 energyDashboardActive 驅動 usePowerDashboard。
   //      ⚠️ 它們的 `UPSTREAM_REGISTRY` note 寫 "stale/unused color" 是**過時的**，
   //      manifest 照抄（搬移零失真）但在 entry 就地註明實況。
-  //   ③ 真的沒有渲染（1）：medICUBeds（wasteRoute / wasteStop 已於無 consumer 確認後移除）。
   //
-  // ⚠️ **legend 有 7 個非 null**（只有 medICUBeds 是 null），
+  // ⚠️ **legend 有 7 個非 null**，
   // 而且 3 個的家族首 key 在 THEMES 裡
   // （islandPowerGrid → offshoreWindZones、osmSolarFarms / osmPowerPlantsStatic →
   // osmWindTurbines）；反過來 `powerPlants` 自己是首 key，THEMES 裡的
@@ -15446,27 +15468,6 @@ const STATIC_LAYER_MANIFEST = {
   harmReductionAftercare: { key: "harmReductionAftercare", country: "TW", section: { theme: "醫療 Medical", group: "減害服務 Harm Reduction" }, ...layerName({ zh: "更生保護會", alt: "Offender Aftercare Offices" }), expandable: true, color: HARM_REDUCTION_COLORS.harmReductionAftercare, icon: Handshake, upstream: { status: "verified", datasets: [{ datasetId: "offender_aftercare_offices", confidence: "HIGH" }], note: "法務部 data.gov.tw 10060（2023-06-05，3 年未更新）；22 處。" }, dataClass: "A", source: { kind: "geojson", sourceId: "harm-reduction-aftercare", url: "./harm_reduction/offender_aftercare_offices.geojson" }, legend: "harmReductionAftercare", popup: "harmReductionAftercare", params: { count: 2, kinds: ["slider", "slider"] }, description: "臺灣更生保護會總會、各地分會與福建更生保護會（資料為 2023-06 版）。", topics: ["醫療", "減害", "社會復歸"] },
   harmReductionDuiCrashes: { key: "harmReductionDuiCrashes", country: "TW", section: { theme: "執法治安 Law & Order", group: "交通事故" }, ...layerName({ zh: "酒駕肇事事故", alt: "Drunk-driving Crashes" }), expandable: true, color: HARM_REDUCTION_COLORS.harmReductionDuiCrashes, icon: CarFront, upstream: { status: "verified", datasets: [{ datasetId: "dui_crash_points", confidence: "HIGH" }], note: "警政署 A1／A2 道路交通事故 107–114 年，任一當事者肇因為酒醉駕駛即收；36,814 點（3 點無座標未畫）；PMTiles z5–12。" }, dataClass: "B", source: { kind: "pmtiles", sourceId: "harm-reduction-dui-crashes", url: "./harm_reduction/dui_crash_points_lt2.pmtiles", sourceLayer: "dui_crash_points", minzoom: 5, maxzoom: 12 }, legend: "harmReductionDuiCrashes", popup: "harmReductionDuiCrashes", params: { count: 5, kinds: ["multiSelect", "multiSelect", "multiSelect", "slider", "slider"] }, description: "107–114 年 A1／A2 酒駕肇事事故點位，可依類別、年份與酒駕判定口徑篩選；可與減害服務的酒癮治療／酒駕酒癮評估機構對照。", topics: ["交通事故", "酒駕", "減害"] },
 
-  medICUBeds: {
-    key: "medICUBeds",
-    section: null,
-    color: "#ff1744",
-    icon: Bed,
-    upstream: {
-      status: "pulse_only",
-      datasets: [],
-      note: "not in active THEMES (stale/unused color)",
-    },
-    dataClass: "D",
-    source: {
-      kind: "custom",
-      note: "**尚無任何渲染實作**：全 repo 只有 types/index.ts 的 key 宣告、三張全量表的值、以及 layerConsistency 的 baseline 記載（幽靈 toggle 已於 2026-06-10 自 sidebar 移除）。不是「hook 沒接線」，是根本沒有 hook。",
-    },
-    legend: null,
-    popup: null,
-    params: null,
-    description: "急重症床位壓力（規劃中，尚未實作渲染）",
-    topics: ["醫療", "即時", "orphan", "未實作"],
-  },
 } satisfies Partial<Record<keyof LayerVisibility, LayerManifestEntry>>;
 
 /**

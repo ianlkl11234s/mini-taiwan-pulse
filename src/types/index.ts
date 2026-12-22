@@ -146,7 +146,7 @@ export type ExpandableLayerKey =
   | "convenienceStores"
   | "postOffices" | "iPostBoxes" | "communityCenters" | "govServiceOffices"
   | "publicLibraries" | "welfareCenters" | "retailMarkets" | "publicToilets"
-  | "sportsEvents" | "sportsEventRoutes"
+  | "sportsEvents" | "sportsEventRoutes" | "publicGatherings"
   | "harmReductionNeedle" | "harmReductionTreatment" | "harmReductionHivSelftest" | "harmReductionHivTesting" | "harmReductionPreventionCenters"
   | "harmReductionAlcohol" | "harmReductionPrep" | "harmReductionInternetAddiction" | "harmReductionAftercare" | "harmReductionSmokingCessation" | "harmReductionAntiDrugPharmacies" | "harmReductionCondomOutlets" | "harmReductionTherapeuticCommunities" | "harmReductionDuiCrashes"
   | "drinkingWaterPoints" | "publicWasteBaskets" | "materialRecyclingPoints" | "disasterShelters"
@@ -873,7 +873,7 @@ export interface FeatureInfo {
   layerType: "regionalStatistic" | "submarineCable" | "landingStation" | "internetExchangePoint" | "anfrWirelessSite" | "osmCommunicationSite" | "ripeAtlasProbe" | "ooklaMobileGrid" | "ooklaFixedGrid" | "school" | "convenienceStore"
     | "postOffice" | "iPostBox" | "communityCenter" | "govServiceOffice" | "householdRegistrationBranch"
     | "publicLibrary" | "welfareCenter" | "retailMarket" | "publicToilet"
-    | "sportsEventVenue" | "sportsEventRoute"
+    | "sportsEventVenue" | "sportsEventRoute" | "publicGathering"
     | "harmReductionNeedle" | "harmReductionTreatment" | "harmReductionHivSelftest" | "harmReductionHivTesting" | "harmReductionPreventionCenters"
     | "harmReductionAlcohol" | "harmReductionPrep" | "harmReductionInternetAddiction" | "harmReductionAftercare" | "harmReductionSmokingCessation" | "harmReductionAntiDrugPharmacies" | "harmReductionCondomOutlets" | "harmReductionTherapeuticCommunities" | "harmReductionDuiCrashes"
     | "drinkingWaterPoints" | "publicWasteBaskets" | "materialRecyclingPoints" | "disasterShelters"
@@ -1337,6 +1337,7 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   sportsEvents: boolean;
   /** 賽事路線（依簡章或主辦公開路線圖描繪，非官方軌跡） */
   sportsEventRoutes: boolean;
+  publicGatherings: boolean;
   // 減害服務（清潔針具／替代療法與藥癮戒治／愛滋自我篩檢／愛滋篩檢與指定醫療／毒品危害防制中心）
   harmReductionNeedle: boolean;
   harmReductionTreatment: boolean;
@@ -1904,7 +1905,6 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   medLTC: boolean;         // 長照機構（30764）
   medIsochrone: boolean;   // 醫療等時圈（大醫院可及性 1km grid）
   medDesert: boolean;      // 醫療沙漠（>15 min）
-  medICUBeds: boolean;     // 急重症床位壓力（即時，Phase 3）
   erHospital: boolean;     // 急診壅塞（59 家急診即時量能，circle by wait_general_cnt）
   // 停車 Parking（hybrid v1 當下快照，交通分組）
   parkingOnstreet: boolean;  // 路邊 3084 段（台北 polygon 中性容量 / 新北台中 點空位率）

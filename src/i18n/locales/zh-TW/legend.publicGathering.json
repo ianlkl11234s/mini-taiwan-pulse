@@ -1,0 +1,16 @@
+{
+  "legend.publicGathering.title": "集會與活動",
+  "legend.publicGathering.filtered": "{places} 個地點、{events} 場",
+  "legend.publicGathering.stopped": "另有 {count} 場取消或延期",
+  "legend.publicGathering.updated": "資料更新：{time}",
+  "legend.publicGathering.updatedUnknown": "資料更新時間不明",
+  "legend.publicGathering.stale": "資料已超過 48 小時沒有更新（已過期），清單可能落後。",
+  "legend.publicGathering.refreshFailed": "最近一次更新讀取失敗，顯示的是上一次讀到的資料。",
+  "legend.publicGathering.incomplete": "這次有來源沒讀到，清單可能不完整。",
+  "legend.publicGathering.unlocated": "{count} 場沒有明確地點，沒有放上地圖（60 天、全部類別的數字，不隨篩選改變）",
+  "legend.publicGathering.loadFailed": "讀不到集會與活動資料，無法判斷有沒有活動。",
+  "legend.publicGathering.stoppedOnly": "只有取消或延期的活動",
+  "legend.publicGathering.sizeTitle": "點的大小＝目前篩選下的場數（有上限）",
+  "legend.publicGathering.colorNote": "顏色＝該地點場次最多的類別；一樣多時依圖例順序。",
+  "legend.publicGathering.coverage": "收錄公開清單與新聞提到的活動，沒列出不代表沒有。"
+}

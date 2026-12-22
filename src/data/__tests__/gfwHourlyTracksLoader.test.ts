@@ -176,7 +176,7 @@ describe("GFW hourly sampled-track contract", () => {
     vi.stubGlobal("fetch", fetchMock);
     await expect(loadGfwHourlyTrackManifest()).resolves.toMatchObject({ releaseId: "2026-08-21" });
     expect(fetchMock).toHaveBeenCalledWith(
-      "/global-maritime/gfw-hourly/manifest.json",
+      "/global-maritime/gfw-hourly/v3-shadow/manifest.json",
       { cache: "no-cache" },
     );
   });

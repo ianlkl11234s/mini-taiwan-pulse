@@ -18,7 +18,7 @@ export const GFW_HOURLY_GRID_V4_SHADOW_MANIFEST_URL = "/gfw-v4-poc/manifest.json
 export function resolveGfwHourlyGridManifestUrl(
   cdnBase = import.meta.env.VITE_GLOBAL_MARITIME_CDN_BASE ?? "",
   isDev = import.meta.env.DEV,
-  shadowEnabled = import.meta.env.VITE_GFW_HOURLY_V3_SHADOW_ENABLED === "true",
+  shadowEnabled = import.meta.env.VITE_GFW_HOURLY_V3_SHADOW_ENABLED !== "false",
   locationSearch = globalThis.location?.search ?? "",
 ): string | null {
   // Formal v4 is always the first candidate. The historical resolver remains
@@ -30,7 +30,7 @@ export function resolveGfwHourlyGridManifestUrl(
 function resolveLegacyGfwHourlyGridManifestUrl(
   cdnBase = import.meta.env.VITE_GLOBAL_MARITIME_CDN_BASE ?? "",
   isDev = import.meta.env.DEV,
-  shadowEnabled = import.meta.env.VITE_GFW_HOURLY_V3_SHADOW_ENABLED === "true",
+  shadowEnabled = import.meta.env.VITE_GFW_HOURLY_V3_SHADOW_ENABLED !== "false",
 ): string | null {
   return resolveGfwHourlyRootManifestUrl(GFW_HOURLY_GRID_LOCAL_MANIFEST_URL, cdnBase, isDev, shadowEnabled);
 }

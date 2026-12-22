@@ -30,7 +30,7 @@
 
 | 項目 | 數量 | 來源 |
 |---|---:|---|
-| manifest 登記的 layer key | 3365（資料路徑 A 239／B 193／C 75／D 2858；含 25 個延後載入的國家包 1561 key） | `LAYER_MANIFEST` |
+| manifest 登記的 layer key | 3365（資料路徑 A 239／B 193／C 76／D 2857；含 25 個延後載入的國家包 1561 key） | `LAYER_MANIFEST` |
 | 側欄主題 | 543 個，分 6 大分類 | `THEMES` + `LAYER_MACRO_GROUPS` |
 | 側欄圖層開關（不重複 key） | 3156 | `THEMES` 內的圖層 |
 | 站主限定圖層 | 97 | `GATED_LAYERS` |

@@ -284,8 +284,6 @@ const NO_HOOK_LEDGER = new Set<string>([
   "agriSoilFertility", "agriculture", "fireIsochrone", "medDesert", "medIsochrone",
 
   // ── 尚無渲染實作 / 無程式碼引用（1；在 layerConsistency 的 ORPHAN_LEDGER）──
-  // medICUBeds：Phase 3 未實作渲染，幽靈 toggle 已自 sidebar 移除
-  "medICUBeds",
   // Versioned statistics renderer is attached directly by MapView; it is not a
   // React layer hook and must remain outside the hook registry.
   "statsWasteCounty", "statsRecyclingCounty", "statsWaterSupplyHistorical", "statsPigWaterCounty", "statsWasteRecyclingRate", "statsResidentialElectricity", "statsRiceHarvest", "statsBirthsTownship",
