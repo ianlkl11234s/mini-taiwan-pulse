@@ -134,7 +134,7 @@ const MONITOR_FEEDS = {
   wateroff: { url: 'https://web.water.gov.tw/wateroffapi/openData/export/json', ttl: 120, type: 'application/json', ok: (s) => s.trimStart().startsWith('[') },
   'river-levels': { url: 'https://opendata.wra.gov.tw/api/v2/39ad439a-f7aa-4fd4-b1a7-e4622852cc69?format=JSON&sort=_importdate+asc', ttl: 86400, type: 'application/json', ok: (s) => s.trimStart().startsWith('[') },
   // Claude 整理的說明（VM 產生、程式檢查後上傳；scripts/monitor-brief）。檔案還沒有時回 502，前端就不顯示
-  'ai-brief': { url: 'https://data.itsmigu.com/monitor/ai-brief.json', ttl: 300, type: 'application/json', ok: (s) => s.includes('"notes"') },
+  'ai-brief': { url: 'https://monitor-brief.itsmigu.com/ai-brief.json', ttl: 300, type: 'application/json', ok: (s) => s.includes('"notes"') },
   // 氣象署公開檔（免金鑰）：36 小時縣市預報、測站現況
   forecast: { url: 'https://cwaopendata.s3.ap-northeast-1.amazonaws.com/Forecast/F-C0032-001.json', ttl: 1800, type: 'application/json', ok: (s) => s.includes('"cwaopendata"') },
   weather: { url: 'https://cwaopendata.s3.ap-northeast-1.amazonaws.com/Observation/O-A0003-001.json', ttl: 600, type: 'application/json', ok: (s) => s.includes('"cwaopendata"') },

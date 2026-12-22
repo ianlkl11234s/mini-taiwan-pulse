@@ -12,7 +12,7 @@ import { spawn } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { review, type Draft, type Fact, type Source } from "./check";
+import { review, type Draft, type Source } from "./check";
 import { search } from "./news";
 import { snapshot } from "./snapshot";
 
@@ -79,7 +79,12 @@ const fresh = items.filter((i) => !before.seen.includes(i.key));
 if (!dry && !force && !fresh.length) { console.log("沒有新的異常，不叫 Claude"); process.exit(0); }
 if (!dry && calls >= DAILY_CALLS) { console.error(`今天已叫 ${calls} 次，到上限`); process.exit(3); }
 
-const news: Source[][] = await Promise.all(items.map((i: Fact) => search(i, now).catch((e) => { console.log(`${i.name}：${e.message}`); return []; })));
+// 一次查一個、間隔幾秒，避免被當成大量請求；查不到就略過那項，不重試
+const news: Source[][] = [];
+for (const [n, i] of items.entries()) {
+  if (n) await new Promise((r) => setTimeout(r, 4000));
+  news.push(await search(i, now).catch((e: Error) => { console.log(`${i.name}：${e.message}`); return []; }));
+}
 items.forEach((i, n) => console.log(`${n}. ${i.title}（新聞 ${news[n]!.length} 則）`));
 if (dry) { console.log(JSON.stringify({ items, news }, null, 1)); process.exit(0); }
 
