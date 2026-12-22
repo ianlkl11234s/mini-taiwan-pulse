@@ -15,6 +15,8 @@
  *   `rightCamera` 是右圖目前（或要建立時用）的鏡頭：右圖 moveend 寫回，分享網址 `cmpv` 讀它。
  *   `timeAlign`（G2-4）：`instant`＝同一刻（兩圖同一瞬間，預設）；`local`＝當地同時刻（右圖看右國的同一個當地鐘點，
  *   右圖的時間由 `state/sideClock.ts` 換算；分享網址 `cmpt=local`）。
+ * - `places`＝兩地並排（站主 2026-12-22）：左右各一個台灣鄉鎮（`leftPlace`／`rightPlace`，鄉鎮代碼），逐項對照鄉鎮檔案的數字。
+ *   兩張圖只畫各自鄉鎮的六角格；比較期間其他圖層兩邊都不畫（`layersSuspended`），開關本身不動，結束就恢復。
  */
 import { useMemo, useSyncExternalStore } from "react";
 import { HISTORICAL_MAP_GROUPS } from "../data/historicalMapSinica";
@@ -24,9 +26,9 @@ import type { CountryCamera, CountryCode } from "../constants/countries";
 import type { UrlCompareState } from "../lib/urlState";
 
 export type CompareSide = "left" | "right" | "both";
-/** 比較模式：同地點拉桿／兩國並排；之後新增的比較模式加在這裡（入口選單依序列出） */
-export type CompareMode = "slider" | "countries";
-export const COMPARE_MODES: readonly CompareMode[] = ["slider", "countries"];
+/** 比較模式：同地點拉桿／兩國並排／兩地並排；之後新增的比較模式加在這裡（入口選單依序列出） */
+export type CompareMode = "slider" | "countries" | "places";
+export const COMPARE_MODES: readonly CompareMode[] = ["slider", "countries", "places"];
 /** 兩國並排的時間對齊：同一刻／當地同時刻（G2-4，站主 2026-11-24） */
 export type CompareTimeAlign = "instant" | "local";
 
@@ -45,6 +47,9 @@ export interface CompareState {
   rightCamera: CountryCamera | null;
   /** 並排的時間對齊（預設同一刻） */
   timeAlign: CompareTimeAlign;
+  /** 兩地並排的左右鄉鎮代碼（8 碼）；null＝還沒選 */
+  leftPlace: string | null;
+  rightPlace: string | null;
 }
 
 /** 判斷側別需要的欄位（元件只訂這幾個，拖把手、右圖平移不重繪） */
@@ -68,7 +73,7 @@ export function clampSplit(value: number): number {
   return Math.min(COMPARE_SPLIT_MAX, Math.max(COMPARE_SPLIT_MIN, value));
 }
 
-const INITIAL: CompareState = { enabled: false, mode: "slider", split: COMPARE_DEFAULT_SPLIT, sides: {}, rightCountry: null, scaleLocked: true, rightCamera: null, timeAlign: "instant" };
+const INITIAL: CompareState = { enabled: false, mode: "slider", split: COMPARE_DEFAULT_SPLIT, sides: {}, rightCountry: null, scaleLocked: true, rightCamera: null, timeAlign: "instant", leftPlace: null, rightPlace: null };
 let state: CompareState = INITIAL;
 const listeners = new Set<() => void>();
 
@@ -97,6 +102,9 @@ export function pickRightCountry(
 
 /** 分享網址（或手機寄放）的比較狀態 → `compareStore.hydrate` 的參數（開啟比較） */
 export function compareHydrateFromUrl(url: UrlCompareState): Parameters<typeof compareStore.hydrate>[0] {
+  if (url.mode === "places") {
+    return { enabled: true, mode: "places", leftPlace: url.leftPlace ?? null, rightPlace: url.rightPlace ?? null, scaleLocked: url.scaleLocked !== false };
+  }
   if (url.mode === "countries") {
     return {
       enabled: true,
@@ -129,6 +137,18 @@ export function isCountriesCompare(snapshot: Pick<CompareState, "enabled" | "mod
   return snapshot.enabled && snapshot.mode === "countries" && !!snapshot.rightCountry;
 }
 
+/** 兩地並排中（鄉鎮可能還沒選齊） */
+export function isPlacesCompare(snapshot: Pick<CompareState, "enabled" | "mode"> = state): boolean {
+  return snapshot.enabled && snapshot.mode === "places";
+}
+
+/** 兩地並排期間其他圖層兩張圖都不畫：只畫左圖會讓人以為右邊「沒有」 */
+export const layersSuspended = isPlacesCompare;
+
+const NOTHING_SHOWN: object = Object.freeze({});
+/** 每幀讀的版本（立體圖層、地圖點擊）：兩地並排期間一律當成沒開，不逐鍵複製 */
+export const drawnVisibility = <T extends object>(vis: T): T => (layersSuspended() ? (NOTHING_SHOWN as T) : vis);
+
 /** 並排中、而且選了「當地同時刻」 */
 export function isLocalTimeAlign(snapshot: Pick<CompareState, "enabled" | "mode" | "rightCountry" | "timeAlign"> = state): boolean {
   return isCountriesCompare(snapshot) && snapshot.timeAlign === "local";
@@ -144,13 +164,13 @@ export function activeRightCountry(snapshot: CompareSideState = state): CountryC
  */
 export function compareSideOf(key: string, snapshot: CompareSideState = state): CompareSide {
   if (snapshot.mode === "countries") return isRightSideKey(key, snapshot.rightCountry) ? "right" : "left";
-  if (!isCompareSupported(key)) return "left";
+  if (snapshot.mode === "places" || !isCompareSupported(key)) return "left";
   return snapshot.sides[key] ?? "both";
 }
 
 /** 主地圖（左）畫不畫：比較關閉時＝圖層開關 */
 export function shownOnLeft(key: string, visible: boolean, snapshot: CompareSideState = state): boolean {
-  return visible && (!snapshot.enabled || compareSideOf(key, snapshot) !== "right");
+  return visible && !layersSuspended(snapshot) && (!snapshot.enabled || compareSideOf(key, snapshot) !== "right");
 }
 
 /**
@@ -158,6 +178,7 @@ export function shownOnLeft(key: string, visible: boolean, snapshot: CompareSide
  * 給主地圖的 overlay 管理器用（G2-1b）；Host 型圖層由 `<LayerHosts>` 自己遮。
  */
 export function leftMapVisibility<T extends object>(vis: T, snapshot: CompareSideState = state): T {
+  if (layersSuspended(snapshot)) return Object.fromEntries(Object.entries(vis).map(([key, on]) => [key, on === true ? false : on])) as T;
   const right = activeRightCountry(snapshot);
   if (!right) return vis;
   let out: T | null = null;
@@ -171,7 +192,7 @@ export function leftMapVisibility<T extends object>(vis: T, snapshot: CompareSid
 
 /** 右圖畫不畫：拉桿只有支援的圖層；並排只有右國圖層 */
 export function shownOnRight(key: string, visible: boolean, snapshot: CompareSideState = state): boolean {
-  if (!visible || !snapshot.enabled) return false;
+  if (!visible || !snapshot.enabled || layersSuspended(snapshot)) return false;
   if (snapshot.mode === "countries") return compareSideOf(key, snapshot) === "right";
   return isCompareSupported(key) && compareSideOf(key, snapshot) !== "left";
 }
@@ -197,6 +218,19 @@ export const compareStore = {
     if (state.rightCountry === rightCountry) return;
     commit({ ...state, rightCountry, rightCamera: null });
   },
+  /** 開啟兩地並排（或換鄉鎮）；同一個鄉鎮不能放兩邊，重複時另一邊清空 */
+  openPlaces(leftPlace: string | null, rightPlace: string | null) {
+    const right = rightPlace === leftPlace ? null : rightPlace;
+    if (isPlacesCompare(state) && state.leftPlace === leftPlace && state.rightPlace === right) return;
+    commit({ ...state, enabled: true, mode: "places", leftPlace, rightPlace: right });
+  },
+  /** 換其中一邊；選到另一邊已有的鄉鎮＝左右對調 */
+  setPlace(side: "left" | "right", code: string) {
+    const { leftPlace, rightPlace } = state;
+    if (side === "left") commit({ ...state, leftPlace: code, rightPlace: code === rightPlace ? leftPlace : rightPlace });
+    else commit({ ...state, rightPlace: code, leftPlace: code === leftPlace ? rightPlace : leftPlace });
+  },
+  swapPlaces() { commit({ ...state, leftPlace: state.rightPlace, rightPlace: state.leftPlace }); },
   setScaleLocked(scaleLocked: boolean) {
     if (state.scaleLocked === scaleLocked) return;
     commit({ ...state, scaleLocked });
@@ -235,7 +269,7 @@ export const compareStore = {
   hydrate(next: {
     enabled?: boolean; split?: number; sides?: Readonly<Record<string, CompareSide>>;
     mode?: CompareMode; rightCountry?: CountryCode; scaleLocked?: boolean; rightCamera?: CountryCamera;
-    timeAlign?: CompareTimeAlign;
+    timeAlign?: CompareTimeAlign; leftPlace?: string | null; rightPlace?: string | null;
   }) {
     const sides: Record<string, CompareSide> = {};
     for (const [key, side] of Object.entries(next.sides ?? {})) {
@@ -250,6 +284,8 @@ export const compareStore = {
       ...(next.rightCountry && next.rightCountry !== "TW" ? { rightCountry: next.rightCountry, rightCamera: next.rightCamera ?? null } : {}),
       ...(next.scaleLocked !== undefined ? { scaleLocked: next.scaleLocked } : {}),
       ...(next.timeAlign === "instant" || next.timeAlign === "local" ? { timeAlign: next.timeAlign } : {}),
+      ...(next.leftPlace !== undefined ? { leftPlace: next.leftPlace } : {}),
+      ...(next.rightPlace !== undefined ? { rightPlace: next.rightPlace } : {}),
     });
   },
   /** 測試用 */

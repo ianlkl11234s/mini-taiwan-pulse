@@ -1167,6 +1167,21 @@
 - **載入**：右圖建立登記 loadingRegistry（「右側地圖」），右圖 overlay 的載入任務加 `-right` 後綴；換右國時整張右圖重建，舊國圖層不殘留。
 - **實作**：`src/map/{CountryCompareMapView.tsx,compareCountrySides.ts,gisClickQuery.ts,compareSync.ts}`、`src/components/compare/CountryCompareChrome.tsx`、`src/components/toolbar/CompareMenu.tsx`、`src/state/{compareStore.ts,sideClock.ts}`、`src/layers/LayerHost.tsx`（`role`）、`src/research/visibleSummary.ts`（左半範圍）。
 
+#### 5.45.2 兩地並排（2026-12-22，站主核可草稿）
+
+同一個「比較」入口的第三種模式 `places`：左右各一個鄉鎮，左邊面板逐項對照，右邊兩張地圖。
+
+- **入口**：比較選單「兩地並排」；鄉鎮檔案標題列「和另一個地方比」（只在桌機）。鄉鎮檔案開著時以它為左邊。
+- **面板**：左側停靠，寬 `clamp(420, 44vw, 630)`，底、邊框、模糊同鄉鎮檔案。標題列＝返回（回鄉鎮檔案或結束比較）、「左右對調」、左右鄉鎮名（點了可搜尋更換，先列對面的相似鄉鎮）。三欄：題目｜左｜右，數值 `FONT_SIZE.lg` 600 靠右對齊，下面名次。
+- **代表色**：左＝accent、右＝statusWarn，用在鄉鎮名、名次、地圖外框與地名牌；不代表好壞。
+- **差最多的項目**：依全台名次差距挑，每一類最多一項、最多 5 項。族群與政治不挑；0、未涵蓋、並列超過 12 個、數值差距小於全台第 10–90 百分位範圍 25% 的不列；借用全縣房價、公車站牌登錄偏少的不列。
+- **數字**：沿用鄉鎮檔案的 `buildRow`／`buildTable`，不另算；兩邊都沒有值的題目不列，只有一邊有的另一邊寫原因。
+- **地圖**：各畫一個鄉鎮的六角格（人住在哪／公車與鐵路／災害潛勢），共用一份圖例；分隔線在面板右緣到視窗右緣的正中間。比例尺同步預設開，關掉後各自放到全境，底部比例尺不畫。
+- **其他圖層**：期間兩張圖都不畫（含立體與移動圖層），開關不動、結束恢復，圖例下寫明。
+- **結束**：返回鈕、Esc（選單開著時先關選單）、比較選單、開其他側欄面板。
+- **分享網址**：`cmp=3`、`cmpa`／`cmpb`（鄉鎮代碼 8 碼）、`cmpsl=0`。**手機**：沒有入口，同拉桿退回單一地圖並提示。**AI（MCP）**：不能開關或設定這個模式。
+- **實作**：`src/territory/{PlaceCompare.tsx,placeCompareModel.ts}`、`src/map/PlaceCompareMapView.tsx`、`src/state/compareStore.ts`。
+
 ### 5.46 星期格子（popup 內的每週排程，2026-11-17，南韓 KRH-1）
 
 - **用途**：停靠 popup（§5.2）裡「一週哪幾天」的規則，例如垃圾排出日、開放日。一列七格，一眼看出哪幾天有。第一個使用者是南韓生活垃圾排出規則（`krWasteDisposalRules`），之後其他國家的清運日、開放日沿用，不另做。

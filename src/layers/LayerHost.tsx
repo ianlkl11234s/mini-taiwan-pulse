@@ -72,7 +72,7 @@ import {
   bumpHostRender, type AppLayerHostDeps, type LayerHostComponent, type LayerHostDeps,
 } from "./layerHostDeps";
 import { layerVisibilityStore } from "../state/layerVisibilityStore";
-import { activeRightCountry, useCompareSelector } from "../state/compareStore";
+import { activeRightCountry, layersSuspended, useCompareSelector } from "../state/compareStore";
 import { isRightSideKey } from "../map/compareCountrySides";
 import type { CountryCode } from "../constants/countries";
 import type { LayerVisibility } from "../types";
@@ -181,11 +181,14 @@ export const LayerHosts = memo(function LayerHosts({ deps, role = "main", rightC
   bumpHostRender(role === "right" ? "LayerHosts:right" : "LayerHosts");
   // 主地圖：並排中右國圖層讀成 false；右圖：只放行右國圖層
   const activeRight = useCompareSelector(activeRightCountry);
+  // 兩地並排：主地圖的圖層全部讀成 false（右圖不掛 LayerHosts）
+  const suspended = useCompareSelector(layersSuspended);
   const maskCountry = role === "right" ? rightCountry ?? null : activeRight;
   const hidden = useMemo<HiddenKey>(() => {
+    if (suspended) return () => true;
     if (!maskCountry) return role === "right" ? () => true : null;
     return role === "right" ? (key) => !isRightSideKey(key, maskCountry) : (key) => isRightSideKey(key, maskCountry);
-  }, [role, maskCountry]);
+  }, [role, maskCountry, suspended]);
   // 國家包（B1 P5a）載入後 LAYER_HOOK_REGISTRY 原地插入該國 Host：版本號變了就重取（陣列身分不變，useMemo 要靠它）
   const packVersion = useCountryPackVersion();
   const entries = useMemo(

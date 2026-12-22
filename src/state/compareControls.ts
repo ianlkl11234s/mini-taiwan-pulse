@@ -25,7 +25,7 @@ const SIDE_TEXT = { left: "compare.sideLeft", right: "compare.sideRight", both: 
 
 export function buildCompareControls(key: string, snapshot: CompareSideState, i18n: I18n): ParamControl[] {
   // 兩國並排：側別由圖層國家決定，不給「顯示在」（列尾標籤另外標，LayerRow）
-  if (!snapshot.enabled || snapshot.mode === "countries") return [];
+  if (!snapshot.enabled || snapshot.mode !== "slider") return [];
   const supported = isCompareSupported(key);
   const side = compareSideOf(key, snapshot);
   const sideControl: SelectConfig = {
