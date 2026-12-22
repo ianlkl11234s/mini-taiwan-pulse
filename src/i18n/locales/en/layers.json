@@ -811,6 +811,7 @@
   "layer.floodSensor": "Urban Flood Sensors",
   "layer.iotWraRiver": "IoT River Sensors",
   "layer.iotWraStructure": "IoT Hydraulic Structure Sensors",
+  "layer.taoyuanWaterLevel": "Taoyuan Water Levels",
   "layer.taipeiSewer": "Taipei Sewer Water Levels",
   "layer.taipeiEvacuate": "Taipei Floodwall Evacuation Gates",
   "layer.taipeiPumb": "Taipei Pumping Stations",

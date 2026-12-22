@@ -1292,6 +1292,7 @@
   font: inherit;
 }
 .mp-ai a,
+.mp-item dd a,
 .mp-ai-tag {
   color: var(--ma-accent);
 }

@@ -13,6 +13,7 @@ import { useEffect, useRef } from "react";
 import type { Map as MapboxMap, GeoJSONSource } from "mapbox-gl";
 import { keepLoadingUntilMapIdle } from "../../lib/loadingRegistry";
 import { timeStore as realTimeStore } from "../../state/timeStore";
+import { taipeiDateKeyFromMs } from "../../lib/taipeiDay";
 import { useMapReadyTick } from "../useMapReadyTick";
 
 export interface TimelineSliceLayerConfig<D> {
@@ -24,6 +25,8 @@ export interface TimelineSliceLayerConfig<D> {
   /** loadingRegistry 的渲染 task id / label */
   loadingId: string;
   loadingLabel: string;
+  /** 停在今天時每隔多久重抓一次（loadDay 自己的快取要比它短）；不給＝不重抓 */
+  refreshMs?: number;
   /** 切片重畫節流（預設 500ms） */
   throttleMs?: number;
   /** 抓整日資料並整形成內部索引結構 D */
@@ -105,7 +108,10 @@ export function startTimelineSliceController<D>(
   };
 
   if (map.isStyleLoaded()) attach();
-  else pollTimer = setInterval(() => attach(), deps.attachPollMs ?? 200);
+  else pollTimer = setInterval(() => {
+    attach();
+    if (!pollTimer) redraw(); // 剛補建好：資料可能比底圖先到，當時沒有 source 可寫
+  }, deps.attachPollMs ?? 200);
 
   const redraw = () => {
     if (cancelled) return;
@@ -140,6 +146,9 @@ export function startTimelineSliceController<D>(
     void loadDay(key);
   });
   const unsubTime = ts.subscribeThrottled(throttleMs, redraw);
+  const refreshTimer = config.refreshMs
+    ? setInterval(() => { if (currentDate === taipeiDateKeyFromMs(Date.now())) void loadDay(currentDate); }, config.refreshMs)
+    : null;
 
   // 換底圖（setStyle）會清掉自訂 source／layer：用目前樣式重建，再用已載入的資料重畫（不重抓）。
   // 以前靠 isDark 進 deps 重啟 controller「順便」重建，代價是每次換主題都重抓整日資料。
@@ -155,6 +164,7 @@ export function startTimelineSliceController<D>(
     cancelled = true;
     map.off?.("style.load", onStyleLoad);
     if (pollTimer) clearInterval(pollTimer);
+    if (refreshTimer) clearInterval(refreshTimer);
     unsubDate();
     unsubTime();
     try {

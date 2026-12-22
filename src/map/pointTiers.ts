@@ -457,6 +457,7 @@ export const HOOK_POINT_TIERS: Partial<Record<keyof LayerVisibility, PointTierOr
   satellitesYaogan: "M", // Yaogan 遙感 · src/hooks/useSatellitesLayer.ts
   taipeiEvacuate: "M", // 北市疏散門 Evacuate Gate (TP) · src/hooks/useTaipeiEvacuateLayer.ts
   taipeiPumb: "M", // 北市抽水站 Pump Station (TP) · src/hooks/useTaipeiPumbLayer.ts
+  taoyuanWaterLevel: "M", // 桃園水位站 Taoyuan Water Level · src/hooks/useTaoyuanWaterLayer.ts
   taipeiSewer: "M", // 北市下水道水位 Sewer (TP) · src/hooks/useTaipeiSewerLayer.ts
   typhoonAgencyForecasts: "S", // 各國颱風預報 Agency Forecasts · src/hooks/useTyphoonAgencyForecastsLayer.ts
   typhoonTracks: "M", // 颱風軌跡 Typhoon Track · src/hooks/useTyphoonTracksLayer.ts
