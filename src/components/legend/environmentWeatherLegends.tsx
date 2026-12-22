@@ -25,6 +25,7 @@ import { localizeLayerName } from "../../i18n/layerText";
 import { LAYER_MANIFEST } from "../../data/layerManifest";
 import type { LayerName } from "../../data/layerManifest";
 import type { MessageKey } from "../../i18n/keys";
+import { SourcePauseNotice } from "./SourcePauseNotice";
 import { ClimateGradientBar, DenseHeatmapLegendRow, FireCatRows, FlatArrowRow, NoiseLegendNote, NoiseLegendRows, NoiseLegendTitle } from "./legendShared";
 
 type I18n = ReturnType<typeof useLocale>;
@@ -351,12 +352,15 @@ function MicroSensorSourceNotices() {
       : (t.isDark ? COLORS.statusWarn : LIGHT.statusWarn);
     return [{ key: s.source, text, color }];
   });
-  if (rows.length === 0) return null;
+  // 整個環境部來源都沒更新時上面已經寫了，不再逐縣市重複
+  const counties = rows.some((r) => r.key === "colife_epa") ? null : <SourcePauseNotice layerKey="aqiMicroSensors" />;
+  if (rows.length === 0) return counties;
   return (
     <div role="status" style={{ display: "flex", flexDirection: "column", gap: 1, marginBottom: 3 }}>
       {rows.map((r) => (
         <div key={r.key} style={{ fontSize: FONT_SIZE.xs, fontWeight: 600, color: r.color, lineHeight: 1.4 }}>{r.text}</div>
       ))}
+      {counties}
     </div>
   );
 }

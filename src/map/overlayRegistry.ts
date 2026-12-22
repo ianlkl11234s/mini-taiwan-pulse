@@ -344,7 +344,7 @@ import {
 } from "../data/businessDemographicsTypes";
 import { IXP_REGION_COLOR_EXPR } from "../data/telecomTypes";
 import { allMultiSelectBitmask, multiSelectFilter, multiSelectOpacityExpression } from "../data/multiSelectMapbox";
-import { SPORTS_EVENTS_LAYER_COLOR, sportsRouteColor, sportsRouteFocusColor, sportsRouteFocusFilter } from "../data/sportsEventTypes";
+import { sportsRouteColor, sportsRouteFocusColor, sportsRouteFocusFilter, sportsVenueColorExpr } from "../data/sportsEventTypes";
 import {
   accessibleFacilityFilter, bicycleSupportServiceFilter, disasterShelterTypeFilter,
   publicToiletTypeFilter, recyclingMaterialFilter,
@@ -3638,15 +3638,16 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
           // 小的、場館級的畫在上面（大圈與大概位置不擋住小點）
           "circle-sort-key": ["+", ["case", ["==", ["get", "kind"], "approximate"], 0, 1000], ["-", 0, ["coalesce", ["get", "n"], 1]]],
         },
-        paint: (_isDark, params) => {
+        paint: (isDark, params) => {
           const scale = params?.sportsEventsScale ?? 1;
+          const color = sportsVenueColorExpr(params?.sportsEventsColorModeIdx, isDark);
           const approx = ["==", ["get", "kind"], "approximate"];
           const base = ["+", 2.5, ["*", 2.2, ["sqrt", ["max", 1, ["coalesce", ["get", "n"], 1]]]]];
           return {
             "circle-radius": ["interpolate", ["linear"], ["zoom"], 6, ["*", base, 0.8 * scale], 12, ["*", base, 1.25 * scale]] as unknown as number,
-            "circle-color": SPORTS_EVENTS_LAYER_COLOR,
+            "circle-color": color as unknown as string,
             "circle-opacity": ["case", approx, 0.08, 0.85] as unknown as number,
-            "circle-stroke-color": ["case", approx, SPORTS_EVENTS_LAYER_COLOR, "#ffffff"] as unknown as string,
+            "circle-stroke-color": ["case", approx, color, "#ffffff"] as unknown as string,
             "circle-stroke-width": ["case", approx, 1.8, 1] as unknown as number,
             "circle-stroke-opacity": ["case", approx, 1, 0.9] as unknown as number,
           };

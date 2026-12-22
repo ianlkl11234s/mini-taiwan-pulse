@@ -37,7 +37,7 @@ export function CompareStatisticsLegend({ layerKey, View, children }: { layerKey
   useStoreVersion(layerKey);
   useStoreVersion(rightKey);
   // 兩國並排：圖例整段依國家分左右（LegendPanel），這裡不另標側別
-  if (!compare.enabled || compare.mode === "countries" || !isStatisticsRenderLayer(layerKey)) return children;
+  if (!compare.enabled || compare.mode !== "slider" || !isStatisticsRenderLayer(layerKey)) return children;
   const side = compareSideOf(layerKey, compare);
   if (side !== "both") {
     return <div>

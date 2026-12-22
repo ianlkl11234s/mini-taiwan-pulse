@@ -570,7 +570,7 @@ export function MainMapConnection(props: Props) {
           // Do not leave a half-opened side-by-side behind (e.g. on mobile, where there is no right map).
           if (wanted) {
             if (!prior.enabled) compareStore.setEnabled(false);
-            else if (prior.mode === "slider") compareStore.open("slider");
+            else if (prior.mode !== "countries") compareStore.open(prior.mode);
             else if (prior.rightCountry) compareStore.setRightCountry(prior.rightCountry);
           }
           throw new Error(code);

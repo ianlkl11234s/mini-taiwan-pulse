@@ -15,6 +15,7 @@ import { useLocale } from "../state/localeStore";
 import { placeName } from "../i18n/placeText";
 import { CardDisclosure, Radar, type RadarAxis } from "./TerritoryCard";
 import { attrName, attrHint, type TerritoryAttribute, SCORE_KEYS, TRANSIT_LEVEL_KEY, territoryLang } from "./territoryAttributes";
+import { compareStore } from "../state/compareStore";
 import { territoryStore, useTerritory, type ProfileLayer } from "./territoryStore";
 import { useTerritoryText, type TerritoryText } from "./territoryText";
 import { useTerritoryModel } from "./useTerritoryAttributes";
@@ -38,10 +39,10 @@ import "./territory.css";
 /** 雷達：256 px 寬（兩側各留 70 px 放標籤，英日文最長軸名也放得下）、標籤 11 px */
 const RADAR = { w: 256, h: 176, r: 46 };
 /** 左側浮動檔案（B／C）高度：貼滿到時間軸上方（與地方輪廓面板同一個算式） */
-const leftHeight = (top: number) => `calc(100vh - ${top}px - max(${LAYOUT.mapBottomInset + 56}px, var(${LONG_TERM_BAR_RESERVE_VAR}, 0px)))`;
+export const leftHeight = (top: number) => `calc(100vh - ${top}px - max(${LAYOUT.mapBottomInset + 56}px, var(${LONG_TERM_BAR_RESERVE_VAR}, 0px)))`;
 
 /** 視窗大小（resize 即更新；鏡頭留白與版面寬度都依它重算） */
-function useViewport(): { w: number; h: number } {
+export function useViewport(): { w: number; h: number } {
   const [vp, setVp] = useState({ w: window.innerWidth, h: window.innerHeight });
   useEffect(() => {
     const on = () => setVp((p) => (p.w === window.innerWidth && p.h === window.innerHeight ? p : { w: window.innerWidth, h: window.innerHeight }));
@@ -55,7 +56,7 @@ function useViewport(): { w: number; h: number } {
 type ProfilesState = TownProfilesState;
 
 /** 第一次用到才抓 town_profiles（模組層快取與狀態；面板與地圖共用，重試兩邊同步） */
-function useTownProfiles(): { state: ProfilesState; retry: () => void } {
+export function useTownProfiles(): { state: ProfilesState; retry: () => void } {
   const T = useTerritoryText();
   const state = useSyncExternalStore(subscribeTownProfiles, getTownProfilesState, getTownProfilesState);
   const label = T.profileLoadingLabel;
@@ -67,7 +68,7 @@ function useTownProfiles(): { state: ProfilesState; retry: () => void } {
 }
 
 /** 句子與列用的語境：語系函式、行業名（英日文取 attributes 的 biz_div_*）、縣市名 */
-function useProfileCtx(data: TownProfilesFile | null): ProfileCtx | null {
+export function useProfileCtx(data: TownProfilesFile | null): ProfileCtx | null {
   const i18n = useLocale();
   const lang = territoryLang(i18n.active);
   const { list } = useTerritoryModel(true);
@@ -195,7 +196,7 @@ function HiLo({ heading, rows, t }: { heading: string; rows: ProfileRow[]; t: Re
 }
 
 // ── 六角格切換與圖例 ──────────────────────────────────────────────
-function profilePaintAttr(list: readonly TerritoryAttribute[], layer: ProfileLayer) {
+export function profilePaintAttr(list: readonly TerritoryAttribute[], layer: ProfileLayer) {
   if (layer === "pop" || layer === "transit" || layer === "hazard") {
     return list.find((a) => a.key === TRANSIT_LEVEL_KEY) ?? fallbackTransitAttr();
   }
@@ -252,7 +253,7 @@ function GridLegend({ attr, isDark }: { attr: TerritoryAttribute; isDark: boolea
   );
 }
 
-function HexLegend({ layer, isDark, T, fmt, paintAttr, cellMeters }: { cellMeters: number; layer: ProfileLayer; isDark: boolean; T: TerritoryText; fmt: (n: number) => string; paintAttr: ReturnType<typeof fallbackTransitAttr> }) {
+export function HexLegend({ layer, isDark, T, fmt, paintAttr, cellMeters }: { cellMeters: number; layer: ProfileLayer; isDark: boolean; T: TerritoryText; fmt: (n: number) => string; paintAttr: ReturnType<typeof fallbackTransitAttr> }) {
   const c = useMemo(() => hexColors(isDark, paintAttr), [isDark, paintAttr]);
   const scale = c.scale;
   const popLabels = [`${fmt(POP_BREAKS[0])}–${fmt(POP_BREAKS[1] - 1)}`, `${fmt(POP_BREAKS[1])}–${fmt(POP_BREAKS[2] - 1)}`, `${fmt(POP_BREAKS[2])}–${fmt(POP_BREAKS[3] - 1)}`, `${fmt(POP_BREAKS[3])}–${fmt(POP_BREAKS[4] - 1)}`, `${fmt(POP_BREAKS[4])}+`];
@@ -500,7 +501,9 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
             <button type="button" data-tp="back" className="territory-btn tp-back" aria-label={T.profileClose} title={`${T.profileClose}（Esc）`} onClick={close} style={{ color: isDark ? COLORS.accent : LIGHT.accent }}>
               <ArrowLeft size={14} aria-hidden />{T.profileClose}
             </button>
-            <span style={{ fontSize: FONT_SIZE.sm, letterSpacing: 1, color: palette.textDim }}>{T.profileEyebrow}</span>
+            {desktop && profileCode && town
+              ? <button type="button" data-tp="compare" className="territory-btn tp-layer" onClick={() => compareStore.openPlaces(profileCode, null)}>{i18n.t("compare.placesEntry")}</button>
+              : <span style={{ fontSize: FONT_SIZE.sm, letterSpacing: 1, color: palette.textDim }}>{T.profileEyebrow}</span>}
           </div>
           <h2 ref={headRef} tabIndex={-1} className="tp-title" style={{ margin: "4px 0 0", fontSize: FONT_SIZE.xl, fontWeight: FONT_WEIGHT.bold, color: isDark ? COLORS.accent : LIGHT.accent }}>
             {model?.title ?? (state.status === "loading" ? T.profileLoading : T.profileAria)}
@@ -559,7 +562,7 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
   return desktop ? createPortal(content, document.body) : content;
 }
 
-function SourceBlock({ total, T, color }: { total: number; T: TerritoryText; color: string }): ReactNode {
+export function SourceBlock({ total, T, color }: { total: number; T: TerritoryText; color: string }): ReactNode {
   return (
     <div style={{ fontSize: FONT_SIZE.sm, color, lineHeight: 1.5 }}>
       <p style={{ margin: "0 0 4px" }}>{T.profileSrcRank(total)}</p>

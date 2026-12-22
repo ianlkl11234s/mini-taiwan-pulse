@@ -636,7 +636,7 @@ describe("兩國並排 cmp=2（G2-1，選填欄位、不升版）", () => {
     expect(parseUrlState(`?${V}&cmp=2&cmpc=gb&cmpv=-0.1,95,10`).compare).toEqual({ mode: "countries", rightCountry: "GB" });
     expect(parseUrlState(`?${V}&cmp=2&cmpc=gb&cmpv=-0.1,51.5`).compare).toEqual({ mode: "countries", rightCountry: "GB" });
     expect(parseUrlState(`?${V}&cmp=1&cmpc=gb&cmpsl=0`).compare).toEqual({});
-    expect(parseUrlState(`?${V}&cmp=3&cmpc=gb`).compare).toBeUndefined();
+    expect(parseUrlState(`?${V}&cmp=4&cmpc=gb`).compare).toBeUndefined();
   });
 });
 
@@ -646,5 +646,16 @@ describe("統計選取走哪條網址欄位（PR #1212 r4676209967、PR #1221 r4
     expect(usesSingleMapSelection(undefined)).toBe(true);
     expect(usesSingleMapSelection({ mode: "countries" })).toBe(true);
     expect(usesSingleMapSelection({})).toBe(false);
+  });
+});
+
+describe("兩地並排網址（cmp=3）", () => {
+  it("來回一致；不合法或左右相同的鄉鎮代碼不收", () => {
+    const compare = { mode: "places" as const, leftPlace: "10013040", rightPlace: "10002050", scaleLocked: false as const };
+    const url = new URL(buildUrl({ compare }, "https://x.test/"));
+    expect(url.searchParams.get("cmp")).toBe("3");
+    expect(parseUrlState(url.search)?.compare).toEqual(compare);
+    expect(parseUrlState("?v=1&cmp=3&cmpa=abc&cmpb=10002050")?.compare).toEqual({ mode: "places", rightPlace: "10002050" });
+    expect(parseUrlState("?v=1&cmp=3&cmpa=10002050&cmpb=10002050")?.compare).toEqual({ mode: "places", leftPlace: "10002050" });
   });
 });

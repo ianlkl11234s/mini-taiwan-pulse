@@ -55,6 +55,7 @@ export interface UrlState {
    * （後綴＝統計連動選單的 name 去掉 layerKey，例 `Period`、`DimSex`）。這裡只驗格式；圖層是否支援、值是否還存在由主站套用時驗。
    * 兩國並排（G2-1）：`cmp=2`；`cmpc=<國碼小寫>` 右側國家（台灣不收）；`cmpv=<lng>,<lat>,<zoom>[,<bearing>,<pitch>]` 右圖鏡頭；
    * `cmpsl=0` 關掉比例尺同步（預設開不寫）；`cmpt=local` 當地同時刻（G2-4；同一刻＝預設不寫）。並排不寫 `cmpx`／`cmpl`／`cmpr`（側別由圖層國家推出）。
+   * 兩地並排（2026-12-22）：`cmp=3`；`cmpa=`／`cmpb=<鄉鎮代碼 8 碼>` 左右鄉鎮；`cmpsl=0` 同上。
    */
   compare?: UrlCompareState;
   /**
@@ -107,8 +108,11 @@ export interface UrlState {
 }
 
 export interface UrlCompareState {
-  /** 缺省＝同地點拉桿（`cmp=1`）；`countries`＝兩國並排（`cmp=2`） */
-  mode?: "countries";
+  /** 缺省＝同地點拉桿（`cmp=1`）；`countries`＝兩國並排（`cmp=2`）；`places`＝兩地並排（`cmp=3`） */
+  mode?: "countries" | "places";
+  /** 兩地並排的左右鄉鎮代碼（`cmpa`／`cmpb`） */
+  leftPlace?: string;
+  rightPlace?: string;
   /** 並排的右側國家（`cmpc`） */
   rightCountry?: CountryCode;
   /** 並排右圖鏡頭（`cmpv`） */
@@ -296,7 +300,7 @@ function parseCompareCamera(raw: string | null): UrlCamera | undefined {
  * 兩國並排的統計資料只由左圖擁有，沒有 cmpdl，所以和沒比較一樣用 `sel`（review PR #1212 r4676209967）。
  */
 export function usesSingleMapSelection(compare: Pick<UrlCompareState, "mode"> | undefined | null): boolean {
-  return !compare || compare.mode === "countries";
+  return !compare || compare.mode === "countries" || compare.mode === "places";
 }
 
 /** 兩國並排（`cmp=2`）：右側國家必須是外國；國家不合法＝仍開並排，由主站挑預設的右側國家 */
@@ -313,9 +317,21 @@ function parseCountriesCompare(q: URLSearchParams): UrlCompareState {
   return compare;
 }
 
-/** `cmp*`：沒有 `cmp=1`（拉桿）或 `cmp=2`（並排）時其他比較參數一律不採用（只記開著的比較） */
+const PLACE_CODE_RE = /^\d{8}$/;
+/** 兩地並排（`cmp=3`）：鄉鎮代碼不合法或左右相同就當作還沒選，由面板請使用者挑 */
+function parsePlacesCompare(q: URLSearchParams): UrlCompareState {
+  const compare: UrlCompareState = { mode: "places" };
+  const a = q.get("cmpa"), b = q.get("cmpb");
+  if (a && PLACE_CODE_RE.test(a)) compare.leftPlace = a;
+  if (b && PLACE_CODE_RE.test(b) && b !== compare.leftPlace) compare.rightPlace = b;
+  if (q.get("cmpsl") === "0") compare.scaleLocked = false;
+  return compare;
+}
+
+/** `cmp*`：沒有 `cmp=1`（拉桿）、`cmp=2`（兩國並排）或 `cmp=3`（兩地並排）時其他比較參數一律不採用（只記開著的比較） */
 function parseCompare(q: URLSearchParams): UrlCompareState | undefined {
   if (q.get("cmp") === "2") return parseCountriesCompare(q);
+  if (q.get("cmp") === "3") return parsePlacesCompare(q);
   if (q.get("cmp") !== "1") return undefined;
   const compare: UrlCompareState = {};
   const split = inRange(finiteNum(q.get("cmpx")), 0.05, 0.95);
@@ -470,6 +486,12 @@ export function buildUrl(state: UrlState, base: string): string {
     }
     if (scaleLocked === false) q.set("cmpsl", "0");
     if (timeAlign === "local") q.set("cmpt", "local");
+  } else if (state.compare?.mode === "places") {
+    const { leftPlace, rightPlace, scaleLocked } = state.compare;
+    q.set("cmp", "3");
+    if (leftPlace) q.set("cmpa", leftPlace);
+    if (rightPlace) q.set("cmpb", rightPlace);
+    if (scaleLocked === false) q.set("cmpsl", "0");
   } else if (state.compare) {
     const { split, left, right, leftSelection, rightSelection } = state.compare;
     q.set("cmp", "1");

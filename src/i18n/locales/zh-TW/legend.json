@@ -7,6 +7,8 @@
   "legend.common.other": "其他",
   "legend.common.notProvided": "未提供",
   "legend.common.noData": "無資料",
+  "legend.common.sourcePaused": "暫時沒有新資料，最後更新 {time}",
+  "legend.common.sourcePausedAreas": "{areas}多數測站暫時沒有新資料，最後更新 {time}",
   "legend.common.densityZoomOut": "拉遠時顯示密度",
   "legend.common.flatArrow": "拉近後以箭頭表示行進方向",
   "legend.rail.routesNote": "捷運各線沿用官方線色；僅路線幾何，列車位置見「鐵道」圖層。",

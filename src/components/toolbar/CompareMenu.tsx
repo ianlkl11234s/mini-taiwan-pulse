@@ -14,6 +14,7 @@ import { getToolbarPalette } from "./toolbarTheme";
 const MODE_TEXT = {
   slider: { label: "compare.modeSlider", hint: "compare.modeSliderHint" },
   countries: { label: "compare.modeCountries", hint: "compare.modeCountriesHint" },
+  places: { label: "compare.modePlaces", hint: "compare.modePlacesHint" },
 } as const satisfies Record<CompareMode, { label: string; hint: string }>;
 
 /** 點外面或按 Esc 關閉浮出選單 */

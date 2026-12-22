@@ -17,7 +17,7 @@ import { statisticsPresentationSpec } from './statisticsPresentation';
 import { GIBS_NIGHT_LIGHTS_PRODUCTS } from "./gibsNightLightsTypes";
 import { OPERA_DIST_ANNUAL_DEFAULT_YEAR, OPERA_DIST_ANNUAL_YEARS, OPERA_DIST_EVENT_DEFAULT_YEAR, OPERA_DIST_EVENT_MIN_DURATION_DEFAULT, OPERA_DIST_EVENT_SEVERITIES, OPERA_DIST_EVENT_YEARS, OPERA_DIST_QUAKE_IMAGERY, OPERA_DIST_QUAKE_IMAGERY_DEFAULT } from "./operaDistTypes";
 import { LIVE_INCIDENT_WINDOWS } from "./liveIncidentsTypes";
-import { SPORTS_EVENT_CATEGORIES, SPORTS_EVENT_MONTHS, SPORTS_EVENT_PERIODS, SPORTS_EVENT_STATUSES } from "./sportsEventTypes";
+import { SPORTS_EVENT_CATEGORIES, SPORTS_EVENT_COLOR_MODES, SPORTS_EVENT_MONTHS, SPORTS_EVENT_PERIODS, SPORTS_EVENT_STATUSES } from "./sportsEventTypes";
 import { TW_CRW_BAA_LEVELS, TW_CRW_DHW_CLASSES, TW_CRW_VIEWS, TW_MARINE_HEAT_MONTHS, TW_MARINE_HEAT_PRODUCTS, TW_MHW_LEVELS, type TwMarineHeatLayerKey } from "./twMarineHeatTypes";
 import { JP_TRAFFIC_ACCIDENT_SEVERITY_OPTIONS, JP_TRAFFIC_ACCIDENT_TOTAL, JP_TRAFFIC_ACCIDENT_TYPE_OPTIONS } from "./jpTrafficAccidentsTypes";
 import type { BusGroup, LayerVisibility } from "../types";
@@ -3814,6 +3814,11 @@ const STATIC_LAYER_PARAMS_SPEC = {
     {
       kind: "multiSelect", name: "sportsEventsMonth", label: "月份（不分年）", default: MULTI_SELECT_ALL,
       options: SPORTS_EVENT_MONTHS.map((m) => ({ label: m.label, value: m.value })), out: "sportsEventsMonthMask",
+    },
+    {
+      kind: "select", name: "sportsEventsColorMode", label: "染色模式", default: "category",
+      options: SPORTS_EVENT_COLOR_MODES.map((o) => ({ label: o.label, value: o.value })),
+      out: "sportsEventsColorModeIdx", encode: SPORTS_EVENT_COLOR_MODES.map((o) => o.value),
     },
     opacitySlider("sportsEventsOpacity", 0.9),
     scaleSlider("sportsEventsScale", 1),

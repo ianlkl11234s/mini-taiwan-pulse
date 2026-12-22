@@ -79,7 +79,7 @@ export function sliderSides(scene: { left?: string[]; right?: string[] }): Recor
 }
 
 /** 比較狀態（`compareStore` 的子集），保持純函式好測 */
-export type CompareSnapshot = { enabled: boolean; mode: "slider" | "countries"; rightCountry: string | null; scaleLocked: boolean; split?: number; sides?: Readonly<Record<string, string>>; timeAlign?: "instant" | "local" };
+export type CompareSnapshot = { enabled: boolean; mode: "slider" | "countries" | "places"; rightCountry: string | null; scaleLocked: boolean; split?: number; sides?: Readonly<Record<string, string>>; timeAlign?: "instant" | "local" };
 
 /** 右圖讀得到的東西（MainMapConnection 從右圖實例組好傳進來） */
 export type RightMapReading = {
@@ -100,7 +100,8 @@ export type CompareContext =
  * 並排中回 `status: "map_not_ready"`，不假裝讀得到右圖。
  */
 export function compareContext(snapshot: CompareSnapshot, right: RightMapReading | null): CompareContext {
-  if (!snapshot.enabled) return { mode: "off" };
+  // 兩地並排是頁面自己的面板，Agent 協定還沒有這個模式：回 off，不假裝成其他比較
+  if (!snapshot.enabled || snapshot.mode === "places") return { mode: "off" };
   if (snapshot.mode === "slider") {
     if (snapshot.split === undefined) return { mode: "slider" };
     const sides = Object.entries(snapshot.sides ?? {});

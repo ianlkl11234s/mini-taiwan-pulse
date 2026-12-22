@@ -1,6 +1,6 @@
 import { attachRegionalStatistics } from "./regionalStatisticsMap";
 import { isDebugMode } from "../lib/debugFlag";
-import { activeRightCountry, compareStore, leftMapVisibility, shownOnLeft } from "../state/compareStore";
+import { activeRightCountry, compareStore, layersSuspended, leftMapVisibility, shownOnLeft } from "../state/compareStore";
 import { compareCircleReference, compareDotUnit } from "../state/compareStatistics";
 import { useEffect, useRef, useState } from "react";
 import mapboxgl from "mapbox-gl";
@@ -608,7 +608,7 @@ export function MapView({ preset, styleUrl, pureBlack = false, flights, renderMo
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !readyRef.current) return;
-    setStaticTrailsVisible(map, showTrails && layerVisibilityStore.getVisibility("flights"));
+    setStaticTrailsVisible(map, showTrails && leftMapVisibility(layerVisibilityStore.getAll()).flights);
   }, [showTrails]);
 
   // Overlay 主題 + params 即時更新（一個 useEffect 取代原本 5+ 個）
@@ -662,9 +662,10 @@ export function MapView({ preset, styleUrl, pureBlack = false, flights, renderMo
     applyOverlayVisibility();
     // 兩國並排開關／換右國：右國 overlay 在主地圖要關掉或還原（leftMapVisibility）
     // 只在「並排中的右國」變了才重跑（右圖鏡頭等其他比較狀態每次 moveend 都會變）
-    let lastRight = activeRightCountry();
+    const maskKey = () => (layersSuspended() ? "places" : activeRightCountry());
+    let lastRight = maskKey();
     const offCompare = compareStore.subscribe(() => {
-      const right = activeRightCountry();
+      const right = maskKey();
       if (right === lastRight) return;
       lastRight = right;
       applyOverlayVisibility();

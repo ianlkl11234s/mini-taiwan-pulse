@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { normalizeSportsEvents } from "../sportsEventsLoader";
-import { SPORTS_EVENT_CATEGORIES, SPORTS_EVENT_STATUSES, sportsActivityPredicate, sportsRouteFocusFilter, taipeiToday } from "../sportsEventTypes";
+import { SPORTS_EVENT_CATEGORIES, SPORTS_EVENT_STATUSES, sportsActivityPredicate, sportsMainCategory, sportsRouteFocusFilter, sportsVenueColorExpr, taipeiToday } from "../sportsEventTypes";
 import { buildSportsVenueDisplay } from "../../hooks/useSportsEventsLayer";
 import { sportsRouteFocusOf } from "../../hooks/useSportsEventRouteHighlight";
 
@@ -49,6 +49,19 @@ describe("運動賽事場館", () => {
     expect(d.fc.features).toHaveLength(1);
     expect(d.fc.features[0]!.properties).toMatchObject({ venue_id: "V1", n: 1 });
     expect(JSON.parse(String(d.fc.features[0]!.properties!.acts)).map((a: { activity_id: string }) => a.activity_id)).toEqual(["a3"]);
+  });
+
+  it("主要類別：取篩選後場次最多的；一樣多＝mixed；單色模式不看類別", () => {
+    expect(sportsMainCategory([{ category: "單車" }, { category: "單車" }, { category: "路跑" }])).toBe("單車");
+    expect(sportsMainCategory([{ category: "單車" }, { category: "路跑" }])).toBe("mixed");
+    expect(sportsMainCategory([{ category: "滑板" }])).toBe("其他運動");
+    const all = buildSportsVenueDisplay(data.venues, {}, "2026-12-17");
+    expect(all.fc.features.map((f) => f.properties?.main)).toEqual(["mixed", "單車"]);
+    const run = buildSportsVenueDisplay(data.venues, { categoryMask: mask(CATS, ["路跑"]) }, "2026-12-17");
+    expect([...run.mainCategories]).toEqual(["路跑"]);
+    expect(sportsVenueColorExpr(0, true)).toBe("#2d82ff");
+    expect(sportsVenueColorExpr(undefined, true)).toEqual(sportsVenueColorExpr(1, true));
+    expect(sportsVenueColorExpr(1, true)).toEqual(expect.arrayContaining(["match", "馬拉松", "mixed"]));
   });
 
   it("狀態篩選：未知狀態歸「未知」", () => {

@@ -501,8 +501,8 @@ const SPECIES_KEYS: Record<string, StaticMessageKey> = {
   livestock_chicken: "territory.profile.table.sp.livestock_chicken", livestock_duck: "territory.profile.table.sp.livestock_duck", livestock_goose: "territory.profile.table.sp.livestock_goose",
   livestock_cattle: "territory.profile.table.sp.livestock_cattle", livestock_goat: "territory.profile.table.sp.livestock_goat",
 };
-const DIST_IDS = ["er", "dist_elem", "dist_police", "dist_fire", "dist_ic"] as const;
-const LIVESTOCK_IDS = ["livestock_chicken", "livestock_duck", "livestock_goose", "livestock_cattle", "livestock_goat"] as const;
+export const DIST_IDS = ["er", "dist_elem", "dist_police", "dist_fire", "dist_ic"] as const;
+export const LIVESTOCK_IDS = ["livestock_chicken", "livestock_duck", "livestock_goose", "livestock_cattle", "livestock_goat"] as const;
 /** 各黨固定的排列順序（不是名次）；2026 縣市長多一列無黨籍與其他 */
 const PARTY_ROWS: Record<"pres24" | "party24" | "mayor26", readonly string[]> = {
   pres24: ["dpp", "kmt", "tpp"], party24: ["dpp", "kmt", "tpp", "npp"], mayor26: ["dpp", "kmt", "tpp", "ind", "other"],

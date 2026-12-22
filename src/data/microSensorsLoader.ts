@@ -148,8 +148,8 @@ interface RawSourceRow {
   latest_observed_at: string | null;
 }
 
-/** 函式尚未部署（migration 573 未套）：PostgREST 回 PGRST202／404 */
-function isMissingRpc(err: unknown): boolean {
+/** 函式尚未部署（migration 未套）：PostgREST 回 PGRST202／404 */
+export function isMissingRpc(err: unknown): boolean {
   const v = err as { code?: unknown; status?: unknown; message?: unknown } | null;
   return String(v?.code ?? "") === "PGRST202" || v?.status === 404
     || /could not find the function/i.test(String(v?.message ?? ""));

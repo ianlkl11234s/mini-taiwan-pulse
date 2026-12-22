@@ -30,6 +30,7 @@ const h = vi.hoisted(() => {
 });
 
 vi.mock("react", () => ({
+  useSyncExternalStore: (_subscribe: unknown, get: () => unknown) => get(),
   useEffect: h.useEffect,
   useRef: h.useRef,
   useState: (initial: unknown) => [initial, () => {}] as const,

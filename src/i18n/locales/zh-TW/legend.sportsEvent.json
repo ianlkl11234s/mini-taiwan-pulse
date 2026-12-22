@@ -2,6 +2,8 @@
   "legend.sportsEvent.title": "運動賽事場館",
   "legend.sportsEvent.venue": "場館（依地點或地址定位）",
   "legend.sportsEvent.approximate": "大概位置（只定位到鄉鎮等，不是場館）",
+  "legend.sportsEvent.categoryTitle": "顏色＝該場館目前篩選下場次最多的類別",
+  "legend.sportsEvent.mixed": "兩類以上一樣多",
   "legend.sportsEvent.sizeTitle": "點的大小＝目前篩選下的場數",
   "legend.sportsEvent.filtered": "目前篩選：{venues} 處、{activities} 場。",
   "legend.sportsEvent.unlocated": "另有 {count} 場無法定位，未上圖。",

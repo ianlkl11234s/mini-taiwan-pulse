@@ -4,6 +4,7 @@
  *   畫法：territoryCellsCustomLayer；點格子：latLngToCell → 二分搜尋確認有這格 → PMTiles 原生縮放磚取全部屬性。
  * PMTiles 格子圖層由 useTerritoryGridLayer 藏起來（切回自動再恢復）。
  */
+import { isPlacesCompare, useCompareSelector } from "../state/compareStore";
 import { useEffect, useRef, useState } from "react";
 import type { GeoJSONSource, Map as MapboxMap, MapMouseEvent } from "mapbox-gl";
 import { cellToBoundary, latLngToCell } from "h3-js";
@@ -94,7 +95,8 @@ export function useTerritoryFixedLayer(
 ) {
   const { open, opacity, mode, gridSize, selected, profileCode } = useTerritory();
   const T = useTerritoryText();
-  const fixedRes: TerritoryRes | null = open && !profileCode && mode === "grid" && gridSize !== "auto" ? gridSize : null;
+  const places = useCompareSelector(isPlacesCompare);
+  const fixedRes: TerritoryRes | null = open && !profileCode && !places && mode === "grid" && gridSize !== "auto" ? gridSize : null;
   const layerRef = useRef<TerritoryCellsCustomLayer | null>(null);
   const levelRef = useRef<LevelGeom | null>(null);
   const styleRef = useRef({ opacity, isDark });

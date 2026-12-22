@@ -28,6 +28,7 @@ import { LazyDataSourcePanel } from "./sidebar/LazyDataSourcePanel";
 import { COLLAPSE_SIDE_PANEL_EVENT, panelForExplorationLayers, type ExplorationPanel } from "../research/explorationNavigation";
 // 圖層面板共用外殼（layer-panel-unify A 段）：四個入口與手機底部面板用同一套元件
 import { useLocale } from "../state/localeStore";
+import { compareStore, isPlacesCompare } from "../state/compareStore";
 import { LayersPanel, RailPanelHeader } from "./sidebar/LayersPanel";
 import { LAYER_PANELS, resolveLayerPanel, type LayerPanelId } from "./sidebar/layerPanels";
 import { countryStore, useCountry, type CountryFlyMode } from "../state/countryStore";
@@ -213,6 +214,8 @@ export function IconRailSidebar({
     // ⚠️ 副作用必須放在 setState updater 外：StrictMode 下 updater 會被呼叫兩次，
     // 若在其中 toggle，Intel/Satellite 會開了又關（淨零）→ 關不掉。
     if (willOpen) {
+      // 兩地並排的面板佔著同一塊位置：開別的面板＝結束比較
+      if (isPlacesCompare()) compareStore.setEnabled(false);
       if (panel === "layers" || panel === "statistics" || panel === "world" || panel === "simulation") lastExplorationPanel.current = panel;
       closeExternalPanels();
     }
@@ -352,7 +355,9 @@ export function IconRailSidebar({
           active={activePanel === "territory"}
           onClick={() => {
             // 鄉鎮檔案模式：點六角形＝離開檔案回到地方輪廓面板（不關掉 territory）
-            if (activePanel === "territory" && territoryStore.getSnapshot().profileCode) territoryStore.closeProfile();
+            // 兩地並排開著：先結束比較，回到原本的檔案或面板
+            if (activePanel === "territory" && isPlacesCompare()) compareStore.setEnabled(false);
+            else if (activePanel === "territory" && territoryStore.getSnapshot().profileCode) territoryStore.closeProfile();
             else togglePanel("territory");
           }}
           tooltip={t("territory.rail")}

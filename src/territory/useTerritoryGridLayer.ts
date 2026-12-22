@@ -6,6 +6,7 @@
  * 解析度不在前端切：磚本身 z4–7 放 res5、z8 res6、z9–10 res7、z11 res8、z12 res9（maxzoom 12 之後 overzoom）。
  * 點擊取值：queryRenderedFeatures 讀磚內屬性（不需 h3-js）。
  */
+import { isPlacesCompare, useCompareSelector } from "../state/compareStore";
 import { useEffect, useRef } from "react";
 import type { Map as MapboxMap, MapMouseEvent, ExpressionSpecification } from "mapbox-gl";
 import { registerPmtilesSourceTypeOnce } from "../map/pmtilesSourceType";
@@ -116,7 +117,9 @@ export function useTerritoryGridLayer(
   isDark: boolean,
 ) {
   const { open, opacity, selected, mode, gridSize, profileCode } = useTerritory();
-  const profile = profileCode !== null;
+  // 兩地並排也讓位：左圖只留該鄉鎮的六角格，和右圖一致
+  const places = useCompareSelector(isPlacesCompare);
+  const profile = profileCode !== null || places;
   const { active: activeAttr } = useTerritoryModel(open);
   const mapTick = useMapReadyTick(mapRef, open);
   const hidden = mode === "grid" && gridSize !== "auto";
@@ -159,7 +162,7 @@ export function useTerritoryGridLayer(
     };
     const onClick = (e: MapMouseEvent) => {
       if (!map || !map.getLayer(ls.fill)) return;
-      if (territoryStore.getSnapshot().profileCode !== null) return; // 鄉鎮檔案開著：底下圖層已隱藏，點擊不得清掉要還原的選取
+      if (territoryStore.getSnapshot().profileCode !== null || isPlacesCompare()) return; // 鄉鎮檔案開著：底下圖層已隱藏，點擊不得清掉要還原的選取
       if (mode === "grid" && territoryStore.getSnapshot().gridSize !== "auto") return; // 固定大小：由 useTerritoryFixedLayer 處理
       const hit = map.queryRenderedFeatures(e.point, { layers: [ls.fill] })[0];
       territoryStore.select(hit ? { ...(hit.properties ?? {}) } : null, [e.lngLat.lng, e.lngLat.lat]);
