@@ -45,7 +45,7 @@
   "key": "agriPOI",
   "country": "TW",
   "datasets": [
-   "agritourism_certified_2024"
+   "agriculture_pois"
   ]
  },
  {
@@ -3010,7 +3010,7 @@
   "key": "droneNoFlyZone",
   "country": "TW",
   "datasets": [
-   "airport_safety_zones"
+   "drone_restricted_zones"
   ]
  },
  {
@@ -21822,7 +21822,7 @@
   "key": "tourRestaurants",
   "country": "TW",
   "datasets": [
-   "restaurant"
+   "tourism.restaurant"
   ]
  },
  {
