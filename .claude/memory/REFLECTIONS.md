@@ -2761,3 +2761,14 @@ DATA_SCOPE（12 assets＋coverage＋privacy boundary）／PRINCIPLES（wrap-up v
 ### Memory output
 
 - BACKLOG 新增 ST-RAW-1、ST-EC2-1；本段。
+
+## 2026-12-22 夜～12-23：前端效能實驗與採用
+
+- 結論：開站最長卡頓 4.07 → 1.24 秒（#1654），鄉鎮檔案首次下載 641 → 124 KB（#1655）。過程、放棄的方案與原始樣本在 [2026-12-23-frontend-perf](../../docs/audit/2026-12-23-frontend-perf/README.md)。
+- 做法有效：採用前派獨立審查餵壞規格，擋下「一樣快但會中斷載入」的第一版；合併前再用真實底圖把兩版的圖層清單、規格、要素數逐項比對。
+- 踩坑：我猜「刪除還原造成關掉再開慢 60 ms」，三版各跑 5 輪沒有支持。3 輪的小差距先當雜訊，不要急著找原因。
+- 踩坑：R2 同步試跑多出 23 個別的 session 的美國圖層檔。改用 origin/master 臨時工作樹只加自己的 lock 條目，同步範圍才乾淨。
+
+### Memory output
+
+- BACKLOG 關 TERR-15、更新 DEP-1、新增 PERF-START-1；INCIDENTS 2026-12-23；LESSONS §4-10、§7-19；PROJECTS 地方輪廓列；本段。
