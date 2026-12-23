@@ -180,13 +180,13 @@ export function useTownProfileHexLayer(
     let timer: ReturnType<typeof setInterval> | null = null;
     const ensure = (): boolean => {
       if (cancelled) return true;
-      let loaded = false;
-      try { loaded = map.isStyleLoaded(); } catch { /* 換底圖中 */ }
-      if (!loaded) return false;
       registerPmtilesSourceTypeOnce();
+      // 不看 isStyleLoaded：任何 source 還在載圖磚時都回 false，慢速網路會拖到整張地圖載完才上色。樣式真的沒好時 addSource 會丟錯，由輪詢補
+      try {
+        if (!map.getSource(SRC_H3)) map.addSource(SRC_H3, { type: "geojson", data: cellsRef.current as never });
+      } catch { return false; }
       const before = firstSymbolLayerId(map);
       const { isDark: dark } = paintRef.current;
-      if (!map.getSource(SRC_H3)) map.addSource(SRC_H3, { type: "geojson", data: cellsRef.current as never });
       if (!map.getSource(SRC_ADMIN)) map.addSource(SRC_ADMIN, { type: PMTILES_SOURCE_TYPE, url: TERRITORY_ADMIN_PMTILES_URL, minzoom: 4, maxzoom: 12 } as never);
       const grid = { source: SRC_H3 } as const;
       const admin = { source: SRC_ADMIN, "source-layer": "town" } as const;
