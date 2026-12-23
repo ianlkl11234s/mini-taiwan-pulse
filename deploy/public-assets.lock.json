@@ -17777,6 +17777,13 @@
    "s3_key": "deploy-assets/world/us_admin_boundaries.pmtiles"
   },
   {
+   "path": "public/world/us_air_quality_stations.pmtiles",
+   "bytes": 3423750,
+   "sha256": "ff9b5b2bbb90b11fd5c3ce7dc7e39f2d93786afb20ddd39466d40afa7a347284",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/us_air_quality_stations.pmtiles"
+  },
+  {
    "path": "public/world/us_airspace.pmtiles",
    "bytes": 10937979,
    "sha256": "5731b7b989f9d21b4fddd984552111fa1524f3462a8b6e75a472091b64c7760d",
@@ -17875,6 +17882,13 @@
    "s3_key": "deploy-assets/world/us_courts_prisons.pmtiles"
   },
   {
+   "path": "public/world/us_critical_habitat.pmtiles",
+   "bytes": 21892607,
+   "sha256": "4023d123c4bd32463e954a2579d80264b9737dacc3035a55479e534014036810",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/us_critical_habitat.pmtiles"
+  },
+  {
    "path": "public/world/us_dams.pmtiles",
    "bytes": 62322039,
    "sha256": "65b2771818fbcfc3ec76aa02f12d16fe57b00e72880888a45efb6e405cc655d9",
@@ -17908,6 +17922,20 @@
    "sha256": "34524d4087950c011f979e534a4ecef52ab09b2ea80a350fe7a24f962781c049",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/us_fire_ems_stations.pmtiles"
+  },
+  {
+   "path": "public/world/us_forest_recreation_sites.pmtiles",
+   "bytes": 13522110,
+   "sha256": "3f93f0a4a8bacd2ec1ba6ad434619d7c1ba74206f4d93a9fcb81d3571947ab81",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/us_forest_recreation_sites.pmtiles"
+  },
+  {
+   "path": "public/world/us_forest_roads.pmtiles",
+   "bytes": 65108838,
+   "sha256": "e27489ee2d1bdf241b17116df4bf482de5122807b87faf3ddf0477e5e121d4d7",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/us_forest_roads.pmtiles"
   },
   {
    "path": "public/world/us_fuel_stations.pmtiles",
@@ -17959,6 +17987,13 @@
    "s3_key": "deploy-assets/world/us_hospitals.pmtiles"
   },
   {
+   "path": "public/world/us_landfills.pmtiles",
+   "bytes": 3564695,
+   "sha256": "95e5ac4214c615ce679d74885710a9b5ab8fe2432286cd32f69e715d3d79c3cc",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/us_landfills.pmtiles"
+  },
+  {
    "path": "public/world/us_legislative_districts.pmtiles",
    "bytes": 20023324,
    "sha256": "57abe383385a54812a50b94130288d1428a4761fdbe2430e5d633b09380c5908",
@@ -17978,6 +18013,13 @@
    "sha256": "6053c619d18869ce8b811edfd96dde327cd45d796361136ffaa9f1533f9697e8",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/us_monitoring_stations.pmtiles"
+  },
+  {
+   "path": "public/world/us_national_forests.pmtiles",
+   "bytes": 3117090,
+   "sha256": "be401c99b2ea2317c84928e6a5ee2cd41cfc96b7ac303404bb95d0a862674f9d",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/us_national_forests.pmtiles"
   },
   {
    "path": "public/world/us_nibrs_county.pmtiles",
@@ -18057,6 +18099,13 @@
    "s3_key": "deploy-assets/world/us_primary_secondary_roads.pmtiles"
   },
   {
+   "path": "public/world/us_protected_areas.pmtiles",
+   "bytes": 81710604,
+   "sha256": "fa2618e551dbb098a649095a1c5e4b3a141af64e56d264dac5d1af13a77f8320",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/us_protected_areas.pmtiles"
+  },
+  {
    "path": "public/world/us_rail_lines.pmtiles",
    "bytes": 53800426,
    "sha256": "23556cc716eff3ccdd7233f195c04e6240783a9ecaf2c750ae745bbd0a5f540b",
@@ -18069,6 +18118,13 @@
    "sha256": "5c7913fa16e505ad9fa4592037fc3771a14f517abf41a70dccc7e0889200fdcf",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/us_renewables.pmtiles"
+  },
+  {
+   "path": "public/world/us_roadless_areas.pmtiles",
+   "bytes": 8756583,
+   "sha256": "6060f7bf4571e443e31ebaee495a36f4060f4882add464a8564f2dd31dc6b8a1",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/us_roadless_areas.pmtiles"
   },
   {
    "path": "public/world/us_school_districts.pmtiles",
@@ -18099,6 +18155,13 @@
    "s3_key": "deploy-assets/world/us_snap_retailers.pmtiles"
   },
   {
+   "path": "public/world/us_species_observations.pmtiles",
+   "bytes": 5614051,
+   "sha256": "5554a660374292d9e88eedd27fa663f2b26dbe3c02d42d2a945a51505c485bac",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/us_species_observations.pmtiles"
+  },
+  {
    "path": "public/world/us_sports_facilities.pmtiles",
    "bytes": 110886887,
    "sha256": "115b16a74411949be68c1997eadf3879da940859e44626ac98b2343765146a09",
@@ -18118,6 +18181,13 @@
    "sha256": "1a9409c42bfb20b7da288b553a0927842823f7becdbc6361d9f7da3f9e793ceb",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/us_stations.pmtiles"
+  },
+  {
+   "path": "public/world/us_superfund_sites.pmtiles",
+   "bytes": 6055644,
+   "sha256": "1531e65e70123a1aba4c789533af47e997ccaa484820d079e543a26e5412dc97",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/us_superfund_sites.pmtiles"
   },
   {
    "path": "public/world/us_tornado_tracks.pmtiles",
@@ -18160,6 +18230,13 @@
    "sha256": "06bb5eeadaa230e4a4356cc6416b576013a23d50fd9c13748fb0567366f0285d",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/us_wastewater.pmtiles"
+  },
+  {
+   "path": "public/world/us_weather_stations.pmtiles",
+   "bytes": 24365812,
+   "sha256": "86793ba5111c5f37efe8bf6f7c87a1f27c02909bba72d5df75079b57ceb8ee0d",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/us_weather_stations.pmtiles"
   },
   {
    "path": "public/world/us_wildfire_perimeters.pmtiles",

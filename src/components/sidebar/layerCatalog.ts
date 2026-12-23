@@ -848,6 +848,10 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     "水資源",
     "運動休閒",
     "殯葬",
+    // 第 5 波（2026-12-24）
+    "環境氣候",
+    "林業",
+    "廢棄物",
   ],
    GB: [
     // 英國（2026-10-29 英國第 0b 波；title 沿用台灣主題中文短名，與日本同名不衝突）
@@ -4761,6 +4765,35 @@ const THEME_CATALOG: ThemeDef[] = [
     ],
   },
   {
+    title: "環境氣候",
+    country: "US",
+    defaultCollapsed: true,
+    groups: [
+      { title: "氣象觀測", layers: [fromManifest("usWeatherStations")] },
+      { title: "空氣品質", layers: [fromManifest("usAirQualityStations")] },
+      { title: "污染場址", layers: [fromManifest("usSuperfundSites")] },
+      { title: "生態保育", layers: [fromManifest("usProtectedAreas"), fromManifest("usCriticalHabitat"), fromManifest("usSpeciesObservations")] },
+    ],
+  },
+  {
+    title: "林業",
+    country: "US",
+    defaultCollapsed: true,
+    groups: [
+      { title: "國有林", layers: [fromManifest("usNationalForests"), fromManifest("usRoadlessAreas")] },
+      { title: "森林遊憩", layers: [fromManifest("usForestRecreationSites")] },
+      { title: "林道", layers: [fromManifest("usForestRoads")] },
+    ],
+  },
+  {
+    title: "廢棄物",
+    country: "US",
+    defaultCollapsed: true,
+    groups: [
+      { title: "掩埋場", layers: [fromManifest("usLandfills")] },
+    ],
+  },
+  {
     title: "基礎建設",
     country: "US",
     defaultCollapsed: true,
@@ -8326,6 +8359,9 @@ const THEME_MACRO_GROUPS: Readonly<Record<ThemeScope, Readonly<Record<string, La
     "水資源": "environment",
     "運動休閒": "publicLife",
     "殯葬": "publicLife",
+    "環境氣候": "environment",
+    "林業": "environment",
+    "廢棄物": "environment",
   },
   GU: {
     // 關島：大分類同印尼
@@ -9002,6 +9038,9 @@ const THEME_NAMES: Readonly<Record<ThemeScope, Readonly<Record<string, ThemeName
     "水資源": { zh: "水資源", sub: "Water" },
     "運動休閒": { zh: "運動休閒", sub: "Sports & Leisure" },
     "殯葬": { zh: "殯葬", sub: "Funeral" },
+    "環境氣候": { zh: "環境氣候", sub: "Environment" },
+    "林業": { zh: "林業", sub: "Forestry" },
+    "廢棄物": { zh: "廢棄物", sub: "Waste" },
   },
   GU: {
     "底圖": { zh: "底圖", sub: "Base Map" },

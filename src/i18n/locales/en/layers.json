@@ -1683,5 +1683,16 @@
   "layer.droughtWells": "Public Drought Wells",
   "layer.legislativeDistricts11": "Legislative Districts (11th)",
   "layer.eastScreenlineTraffic": "Eastern Highway Traffic Counts",
-  "layer.disusedRailways": "Disused & Abandoned Railways"
+  "layer.disusedRailways": "Disused & Abandoned Railways",
+  "layer.usLandfills": "Landfills",
+  "layer.usWeatherStations": "Weather Stations",
+  "layer.usAirQualityStations": "Air Quality Monitors",
+  "layer.usSuperfundSites": "Superfund Sites",
+  "layer.usNationalForests": "National Forest Boundaries",
+  "layer.usRoadlessAreas": "Roadless Areas",
+  "layer.usForestRecreationSites": "Forest Recreation Sites",
+  "layer.usForestRoads": "Forest Roads",
+  "layer.usProtectedAreas": "Protected Areas",
+  "layer.usCriticalHabitat": "Critical Habitat",
+  "layer.usSpeciesObservations": "Species Records by County"
 }

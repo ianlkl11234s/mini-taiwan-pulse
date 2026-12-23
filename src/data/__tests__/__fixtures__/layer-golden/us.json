@@ -1,5 +1,5 @@
 {
-  "count": 57,
+  "count": 68,
   "gisLayers": {
     "usAdminBoundaries": {
       "layers": [
@@ -7,6 +7,12 @@
         "us-admin-state-fill"
       ],
       "type": "usAdminBoundaries"
+    },
+    "usAirQualityStations": {
+      "layers": [
+        "us-air-quality-stations-circle"
+      ],
+      "type": "usAirQualityStations"
     },
     "usAirspace": {
       "layers": [
@@ -89,6 +95,12 @@
       ],
       "type": "usCourtsPrisons"
     },
+    "usCriticalHabitat": {
+      "layers": [
+        "us-critical-habitat-fill"
+      ],
+      "type": "usCriticalHabitat"
+    },
     "usDams": {
       "layers": [
         "us-dams-circle"
@@ -118,6 +130,18 @@
         "us-fire-stations-circle"
       ],
       "type": "usFireStations"
+    },
+    "usForestRecreationSites": {
+      "layers": [
+        "us-forest-recreation-sites-circle"
+      ],
+      "type": "usForestRecreationSites"
+    },
+    "usForestRoads": {
+      "layers": [
+        "us-forest-roads-line"
+      ],
+      "type": "usForestRoads"
     },
     "usFuelStations": {
       "layers": [
@@ -155,6 +179,12 @@
       ],
       "type": "usHospitals"
     },
+    "usLandfills": {
+      "layers": [
+        "us-landfills-circle"
+      ],
+      "type": "usLandfills"
+    },
     "usLegislativeDistricts": {
       "layers": [
         "us-legis-congress-fill",
@@ -174,6 +204,12 @@
         "us-monitoring-stations-circle"
       ],
       "type": "usMonitoringStations"
+    },
+    "usNationalForests": {
+      "layers": [
+        "us-national-forests-fill"
+      ],
+      "type": "usNationalForests"
     },
     "usNavAids": {
       "layers": [
@@ -256,6 +292,12 @@
       ],
       "type": "usPrimarySecondaryRoads"
     },
+    "usProtectedAreas": {
+      "layers": [
+        "us-protected-areas-fill"
+      ],
+      "type": "usProtectedAreas"
+    },
     "usRailLines": {
       "layers": [
         "us-rail-lines-line"
@@ -269,6 +311,12 @@
         "us-solar-fill"
       ],
       "type": "usRenewables"
+    },
+    "usRoadlessAreas": {
+      "layers": [
+        "us-roadless-areas-fill"
+      ],
+      "type": "usRoadlessAreas"
     },
     "usSchoolDistricts": {
       "layers": [
@@ -294,6 +342,12 @@
       ],
       "type": "usSnapRetailers"
     },
+    "usSpeciesObservations": {
+      "layers": [
+        "us-species-observations-fill"
+      ],
+      "type": "usSpeciesObservations"
+    },
     "usSportsFacilities": {
       "layers": [
         "us-sports-facilities-circle"
@@ -311,6 +365,14 @@
         "us-stations-circle"
       ],
       "type": "usStations"
+    },
+    "usSuperfundSites": {
+      "layers": [
+        "us-superfund-points-circle",
+        "us-superfund-noboundary-circle",
+        "us-superfund-fill"
+      ],
+      "type": "usSuperfundSites"
     },
     "usTopoIndex": {
       "layers": [
@@ -356,6 +418,12 @@
       ],
       "type": "usWastewater"
     },
+    "usWeatherStations": {
+      "layers": [
+        "us-weather-stations-circle"
+      ],
+      "type": "usWeatherStations"
+    },
     "usWildfirePerimeters": {
       "layers": [
         "us-wildfire-fill"
@@ -389,6 +457,54 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
+      }
+    ],
+    "usAirQualityStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "PM2.5 與臭氧（637）",
+            "value": "both"
+          },
+          {
+            "label": "PM2.5，無臭氧（662）",
+            "value": "pm"
+          },
+          {
+            "label": "臭氧，無 PM2.5（567）",
+            "value": "o3"
+          },
+          {
+            "label": "其他項目（380）",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "both",
+          "pm",
+          "o3",
+          "other"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "usAirspace": [
@@ -905,6 +1021,40 @@
         "valueText": "1.0"
       }
     ],
+    "usCriticalHabitat": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "瀕危（660）",
+            "value": "endangered"
+          },
+          {
+            "label": "受威脅（187）",
+            "value": "threatened"
+          },
+          {
+            "label": "提議列名（26）",
+            "value": "proposed_listing"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "endangered",
+          "threatened",
+          "proposed_listing"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
     "usDams": [
       {
         "label": "類別",
@@ -1105,6 +1255,108 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "usForestRecreationSites": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "露營地（15,570）",
+            "value": "camp"
+          },
+          {
+            "label": "步道口（7,363）",
+            "value": "trailhead"
+          },
+          {
+            "label": "野餐與日間活動（2,350）",
+            "value": "picnic"
+          },
+          {
+            "label": "船艇、釣魚與戲水（2,029）",
+            "value": "boat"
+          },
+          {
+            "label": "觀景與解說（1,488）",
+            "value": "view"
+          },
+          {
+            "label": "瞭望台與小屋（817）",
+            "value": "lookout"
+          },
+          {
+            "label": "其他活動與住宿（724）",
+            "value": "other_rec"
+          },
+          {
+            "label": "雪地活動（447）",
+            "value": "snow"
+          },
+          {
+            "label": "遊客中心與服務站（299）",
+            "value": "visitor"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "camp",
+          "trailhead",
+          "picnic",
+          "boat",
+          "view",
+          "lookout",
+          "other_rec",
+          "snow",
+          "visitor"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usForestRoads": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "只適合高底盤車（139,748）",
+            "value": "high_clearance"
+          },
+          {
+            "label": "一般小客車可通行（31,050）",
+            "value": "passenger"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "high_clearance",
+          "passenger"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
       }
     ],
     "usFuelStations": [
@@ -1421,6 +1673,49 @@
         "valueText": "1.0"
       }
     ],
+    "usLandfills": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "營運中（1,236）",
+            "value": "open"
+          },
+          {
+            "label": "已關閉（1,041）",
+            "value": "closed"
+          },
+          {
+            "label": "狀態未知（10）",
+            "value": "unknown"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "open",
+          "closed",
+          "unknown"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "usLegislativeDistricts": [
       {
         "label": "議會層級",
@@ -1550,6 +1845,40 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "usNationalForests": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "國有林（105）",
+            "value": "forest"
+          },
+          {
+            "label": "國家草原（1）",
+            "value": "grassland"
+          },
+          {
+            "label": "其他林務署單位（5）",
+            "value": "other_unit"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "forest",
+          "grassland",
+          "other_unit"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
       }
     ],
     "usNavAids": [
@@ -2159,6 +2488,70 @@
         "valueText": "0.85"
       }
     ],
+    "usProtectedAreas": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "保育地役權（66,893）",
+            "value": "easement"
+          },
+          {
+            "label": "地方與民間保育地（27,147）",
+            "value": "local"
+          },
+          {
+            "label": "州立保育區與公園（17,691）",
+            "value": "state"
+          },
+          {
+            "label": "其他聯邦與特別指定區（5,503）",
+            "value": "other_fed"
+          },
+          {
+            "label": "荒野區與荒野研究區（1,780）",
+            "value": "wilderness"
+          },
+          {
+            "label": "國家野生動物保護區（1,248）",
+            "value": "refuge"
+          },
+          {
+            "label": "海洋保護區（928）",
+            "value": "marine"
+          },
+          {
+            "label": "研究自然區與環境關注區（700）",
+            "value": "research"
+          },
+          {
+            "label": "國家公園系統與國家紀念區（209）",
+            "value": "nps"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "easement",
+          "local",
+          "state",
+          "other_fed",
+          "wilderness",
+          "refuge",
+          "marine",
+          "research",
+          "nps"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
     "usRailLines": [
       {
         "label": "類別",
@@ -2315,6 +2708,40 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "usRoadlessAreas": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "2001 全國規則（2,294）",
+            "value": "r2001"
+          },
+          {
+            "label": "2012 科羅拉多州規則（369）",
+            "value": "colorado"
+          },
+          {
+            "label": "2008 愛達荷州規則（275）",
+            "value": "idaho"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "r2001",
+          "colorado",
+          "idaho"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
       }
     ],
     "usSchoolDistricts": [
@@ -2523,6 +2950,55 @@
         "valueText": "1.0"
       }
     ],
+    "usSpeciesObservations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "1,000–9,999 筆（305 郡）",
+            "value": "o1"
+          },
+          {
+            "label": "1 萬–10 萬筆（1,456 郡）",
+            "value": "o2"
+          },
+          {
+            "label": "10 萬–50 萬筆（887 郡）",
+            "value": "o3"
+          },
+          {
+            "label": "50 萬–100 萬筆（234 郡）",
+            "value": "o4"
+          },
+          {
+            "label": "100 萬筆以上（250 郡）",
+            "value": "o5"
+          },
+          {
+            "label": "無資料（12 郡）",
+            "value": "o0"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5",
+          "o0"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      }
+    ],
     "usSportsFacilities": [
       {
         "label": "類別",
@@ -2693,6 +3169,49 @@
         "step": 0.05,
         "value": 0.6,
         "valueText": "0.60"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usSuperfundSites": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "列管中（1,315）",
+            "value": "final"
+          },
+          {
+            "label": "提議列入（36）",
+            "value": "proposed"
+          },
+          {
+            "label": "已除名（454）",
+            "value": "deleted"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "final",
+          "proposed",
+          "deleted"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
       },
       {
         "label": "大小 1.0",
@@ -3006,6 +3525,54 @@
           "wwtp_major",
           "wwtp_minor",
           "cso"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usWeatherStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "志願雨量站 CoCoRaHS（21,879）",
+            "value": "cocorahs"
+          },
+          {
+            "label": "合作觀測員站 COOP（5,360）",
+            "value": "coop"
+          },
+          {
+            "label": "機場等正式氣象站（1,456）",
+            "value": "wban"
+          },
+          {
+            "label": "山區積雪站 SNOTEL（826）",
+            "value": "snotel"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "cocorahs",
+          "coop",
+          "wban",
+          "snotel"
         ]
       },
       {

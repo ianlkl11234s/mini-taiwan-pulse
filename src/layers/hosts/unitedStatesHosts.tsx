@@ -110,4 +110,16 @@ export const UsSportsFacilitiesHost = makeUsDataHost("usSportsFacilities");
 export const UsParksHost = makeUsDataHost("usParks");
 export const UsCemeteriesHost = makeUsDataHost("usCemeteries");
 export const UsBeachStationsHost = makeUsDataHost("usBeachStations");
+// 第 5 波（2026-12-24）
+export const UsLandfillsHost = makeUsDataHost("usLandfills");
+export const UsWeatherStationsHost = makeUsDataHost("usWeatherStations");
+export const UsAirQualityStationsHost = makeUsDataHost("usAirQualityStations");
+export const UsSuperfundSitesHost = makeUsDataHost("usSuperfundSites");
+export const UsNationalForestsHost = makeUsDataHost("usNationalForests");
+export const UsRoadlessAreasHost = makeUsDataHost("usRoadlessAreas");
+export const UsForestRecreationSitesHost = makeUsDataHost("usForestRecreationSites");
+export const UsForestRoadsHost = makeUsDataHost("usForestRoads");
+export const UsProtectedAreasHost = makeUsDataHost("usProtectedAreas");
+export const UsCriticalHabitatHost = makeUsDataHost("usCriticalHabitat");
+export const UsSpeciesObservationsHost = makeUsDataHost("usSpeciesObservations");
 export const UsCountyRiskHost = makeUsCountyHost("usCountyRisk");

@@ -22063,6 +22063,13 @@
   ]
  },
  {
+  "key": "usAirQualityStations",
+  "country": "US",
+  "datasets": [
+   "us_air_quality_stations"
+  ]
+ },
+ {
   "key": "usAirspace",
   "country": "US",
   "datasets": [
@@ -22154,6 +22161,13 @@
   ]
  },
  {
+  "key": "usCriticalHabitat",
+  "country": "US",
+  "datasets": [
+   "us_critical_habitat"
+  ]
+ },
+ {
   "key": "usDams",
   "country": "US",
   "datasets": [
@@ -22186,6 +22200,20 @@
   "country": "US",
   "datasets": [
    "us_fire_ems_stations"
+  ]
+ },
+ {
+  "key": "usForestRecreationSites",
+  "country": "US",
+  "datasets": [
+   "us_forest_recreation_sites"
+  ]
+ },
+ {
+  "key": "usForestRoads",
+  "country": "US",
+  "datasets": [
+   "us_forest_roads"
   ]
  },
  {
@@ -22231,6 +22259,13 @@
   ]
  },
  {
+  "key": "usLandfills",
+  "country": "US",
+  "datasets": [
+   "us_landfills"
+  ]
+ },
+ {
   "key": "usLegislativeDistricts",
   "country": "US",
   "datasets": [
@@ -22249,6 +22284,13 @@
   "country": "US",
   "datasets": [
    "us_monitoring_stations"
+  ]
+ },
+ {
+  "key": "usNationalForests",
+  "country": "US",
+  "datasets": [
+   "us_national_forests"
   ]
  },
  {
@@ -22336,6 +22378,13 @@
   ]
  },
  {
+  "key": "usProtectedAreas",
+  "country": "US",
+  "datasets": [
+   "us_protected_areas"
+  ]
+ },
+ {
   "key": "usRailLines",
   "country": "US",
   "datasets": [
@@ -22347,6 +22396,13 @@
   "country": "US",
   "datasets": [
    "us_renewables"
+  ]
+ },
+ {
+  "key": "usRoadlessAreas",
+  "country": "US",
+  "datasets": [
+   "us_roadless_areas"
   ]
  },
  {
@@ -22378,6 +22434,13 @@
   ]
  },
  {
+  "key": "usSpeciesObservations",
+  "country": "US",
+  "datasets": [
+   "us_species_observations"
+  ]
+ },
+ {
   "key": "usSportsFacilities",
   "country": "US",
   "datasets": [
@@ -22396,6 +22459,13 @@
   "country": "US",
   "datasets": [
    "us_stations"
+  ]
+ },
+ {
+  "key": "usSuperfundSites",
+  "country": "US",
+  "datasets": [
+   "us_superfund_sites"
   ]
  },
  {
@@ -22445,6 +22515,13 @@
   "country": "US",
   "datasets": [
    "us_wastewater"
+  ]
+ },
+ {
+  "key": "usWeatherStations",
+  "country": "US",
+  "datasets": [
+   "us_weather_stations"
   ]
  },
  {

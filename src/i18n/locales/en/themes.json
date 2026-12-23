@@ -667,5 +667,12 @@
   "theme.風險指數": "Risk Index",
   "theme.氣象災害": "Weather Hazards",
   "theme.監測站": "Monitoring Stations",
-  "theme.海灘": "Beaches"
+  "theme.海灘": "Beaches",
+  "theme.氣象觀測": "Weather Observation",
+  "theme.污染場址": "Contaminated Sites",
+  "theme.生態保育": "Conservation",
+  "theme.森林遊憩": "Forest Recreation",
+  "theme.掩埋場": "Landfills",
+  "theme.林道": "Forest Roads",
+  "theme.國有林": "National Forests"
 }

@@ -1683,5 +1683,16 @@
   "layer.droughtWells": "公有の渇水対策井戸",
   "layer.legislativeDistricts11": "立法委員選挙区（第 11 期）",
   "layer.eastScreenlineTraffic": "東部道路の交通量調査地点",
-  "layer.disusedRailways": "廃線・休止線"
+  "layer.disusedRailways": "廃線・休止線",
+  "layer.usLandfills": "埋立処分場",
+  "layer.usWeatherStations": "気象観測所",
+  "layer.usAirQualityStations": "大気質観測局",
+  "layer.usSuperfundSites": "スーパーファンド汚染サイト",
+  "layer.usNationalForests": "国有林の境界",
+  "layer.usRoadlessAreas": "国有林の道路のない区域",
+  "layer.usForestRecreationSites": "国有林のレクリエーション地点",
+  "layer.usForestRoads": "林道",
+  "layer.usProtectedAreas": "自然保護区",
+  "layer.usCriticalHabitat": "重要生息地",
+  "layer.usSpeciesObservations": "郡別の生物観察件数"
 }

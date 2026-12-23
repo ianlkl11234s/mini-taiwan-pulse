@@ -61,7 +61,7 @@ import {
 import { BridgeResilienceHost, BssBridgeHost } from "./hosts/bridgeHosts";
 import { BusCrowdingSimHost } from "./hosts/busCrowdingSimHost";
 import { GuAdminHost, GuPopulationHost, PrAdminHost, PrPopulationHost, UST_DATA_HOSTS } from "./hosts/ustHosts";
-import { UsBikeshareHost, UsUasFacilityMapHost, UsPrimarySecondaryRoadsHost, UsGradeCrossingsHost, UsFatalCrashesHost, UsBridgesHost, UsFaultsHost, UsTornadoTracksHost, UsWildfirePerimetersHost, UsWastewaterHost, UsMonitoringStationsHost, UsDamsHost, UsSportsFacilitiesHost, UsParksHost, UsCemeteriesHost, UsBeachStationsHost, UsCountyRiskHost, UsAdminHost, UsPopulationHost, UsNibrsCountyHost, UsPresident2024Host, UsSnapRetailersHost, UsStationsHost, UsRailLinesHost, UsHighwaysHost, UsTransportHubsHost, UsPowerPlantsHost, UsPowerGridHost, UsRenewablesHost, UsOilGasHost, UsStateWellsHost, UsFuelStationsHost, UsNavAidsHost, UsOceanStationsHost, UsFerryRoutesHost, UsAmtrakRoutesHost, UsAirspaceHost, UsSchoolsHost, UsCampusesHost, UsSchoolDistrictsHost, UsChildcareHost, UsLongTermCareHost, UsHospitalsHost, UsHealthCentersHost, UsHivCareHost, UsSheltersHost, UsPoliceHost, UsCourtsPrisonsHost, UsBorderCrossingsHost, UsPlaceNamesHost, UsUrbanAreasHost, UsTopoIndexHost, UsTribalAreasHost, UsFireStationsHost, UsCountySocioeconomicHost, UsCountyHousingHost, UsLegislativeDistrictsHost } from "./hosts/unitedStatesHosts";
+import { UsBikeshareHost, UsUasFacilityMapHost, UsPrimarySecondaryRoadsHost, UsGradeCrossingsHost, UsFatalCrashesHost, UsBridgesHost, UsFaultsHost, UsTornadoTracksHost, UsWildfirePerimetersHost, UsWastewaterHost, UsMonitoringStationsHost, UsDamsHost, UsSportsFacilitiesHost, UsParksHost, UsCemeteriesHost, UsBeachStationsHost, UsLandfillsHost, UsWeatherStationsHost, UsAirQualityStationsHost, UsSuperfundSitesHost, UsNationalForestsHost, UsRoadlessAreasHost, UsForestRecreationSitesHost, UsForestRoadsHost, UsProtectedAreasHost, UsCriticalHabitatHost, UsSpeciesObservationsHost, UsCountyRiskHost, UsAdminHost, UsPopulationHost, UsNibrsCountyHost, UsPresident2024Host, UsSnapRetailersHost, UsStationsHost, UsRailLinesHost, UsHighwaysHost, UsTransportHubsHost, UsPowerPlantsHost, UsPowerGridHost, UsRenewablesHost, UsOilGasHost, UsStateWellsHost, UsFuelStationsHost, UsNavAidsHost, UsOceanStationsHost, UsFerryRoutesHost, UsAmtrakRoutesHost, UsAirspaceHost, UsSchoolsHost, UsCampusesHost, UsSchoolDistrictsHost, UsChildcareHost, UsLongTermCareHost, UsHospitalsHost, UsHealthCentersHost, UsHivCareHost, UsSheltersHost, UsPoliceHost, UsCourtsPrisonsHost, UsBorderCrossingsHost, UsPlaceNamesHost, UsUrbanAreasHost, UsTopoIndexHost, UsTribalAreasHost, UsFireStationsHost, UsCountySocioeconomicHost, UsCountyHousingHost, UsLegislativeDistrictsHost } from "./hosts/unitedStatesHosts";
 import { TransitReachGridHost, TransitReachPlaybackHost } from "./hosts/transitReachHosts";
 import { HistoricalMapSinicaHost } from "./hosts/historicalMapHosts";
 import { CountyMigrationFlowsHost } from "./hosts/countyMigrationHosts";
@@ -327,6 +327,17 @@ export const LAYER_HOOK_REGISTRY: readonly LayerHookEntry[] = slottedList<LayerH
   { id: "useUsParksLayer", keys: ["usParks"], Host: UsParksHost },
   { id: "useUsCemeteriesLayer", keys: ["usCemeteries"], Host: UsCemeteriesHost },
   { id: "useUsBeachStationsLayer", keys: ["usBeachStations"], Host: UsBeachStationsHost },
+  { id: "useUsLandfillsLayer", keys: ["usLandfills"], Host: UsLandfillsHost },
+  { id: "useUsWeatherStationsLayer", keys: ["usWeatherStations"], Host: UsWeatherStationsHost },
+  { id: "useUsAirQualityStationsLayer", keys: ["usAirQualityStations"], Host: UsAirQualityStationsHost },
+  { id: "useUsSuperfundSitesLayer", keys: ["usSuperfundSites"], Host: UsSuperfundSitesHost },
+  { id: "useUsNationalForestsLayer", keys: ["usNationalForests"], Host: UsNationalForestsHost },
+  { id: "useUsRoadlessAreasLayer", keys: ["usRoadlessAreas"], Host: UsRoadlessAreasHost },
+  { id: "useUsForestRecreationSitesLayer", keys: ["usForestRecreationSites"], Host: UsForestRecreationSitesHost },
+  { id: "useUsForestRoadsLayer", keys: ["usForestRoads"], Host: UsForestRoadsHost },
+  { id: "useUsProtectedAreasLayer", keys: ["usProtectedAreas"], Host: UsProtectedAreasHost },
+  { id: "useUsCriticalHabitatLayer", keys: ["usCriticalHabitat"], Host: UsCriticalHabitatHost },
+  { id: "useUsSpeciesObservationsLayer", keys: ["usSpeciesObservations"], Host: UsSpeciesObservationsHost },
   { id: "useUsCountyRiskLayer", keys: ["usCountyRisk"], Host: UsCountyRiskHost },
   { id: "useUsLegislativeLayers", keys: ["usLegislativeDistricts"], Host: UsLegislativeDistrictsHost },
   countrySlot("NO", 1), // 挪威國家包（src/countries/no/）
