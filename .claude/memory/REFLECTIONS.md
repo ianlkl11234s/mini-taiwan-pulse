@@ -2772,3 +2772,16 @@ DATA_SCOPE（12 assets＋coverage＋privacy boundary）／PRINCIPLES（wrap-up v
 ### Memory output
 
 - BACKLOG 關 TERR-15、更新 DEP-1、新增 PERF-START-1；INCIDENTS 2026-12-23；LESSONS §4-10、§7-19；PROJECTS 地方輪廓列；本段。
+
+## 2026-12-22 夜～12-23：AI GIS 第一輪盲測、採用與倉庫換版
+
+- 結論：60 題 145 輪，數值大致可信，弱點在地圖說明；修正已採用，消防栓資料重做，倉庫換到 `20261223T094249Z`。完整表、站主決定與未解決項在 gis-agent-system 作業手冊 §3b。
+- 做法有效：題目與標準答案先鎖雜湊再作答；有爭議的作答混合新舊版、去掉版本後交盲審。收尾時從 repo 內的新位置實跑一題，確認下一輪真的能重跑。
+- 做法有效：倉庫先組到獨立資料夾，逐列比對後才上傳，擋下弄丟 6 個鄉鎮英文名的版本。
+- 踩坑：看到行政區界表有差異，先猜是「補上英文名」就寫進放行理由，實際方向相反。原因是 MCP 主 checkout 落後，讀到舊的 `countries.ext.json`；`pulse-secret-run` 已加檢查。
+- 踩坑：給站主的登入繞道 `?agent=1` 只在 DEV 測過，正式站無效。改在正式站與正式打包各測一次才找到 `/lab/` 這條路。
+- 踩坑：第一版標準答案把高雄消防栓「去重後 24,727」當正解，裡面含兩版重複名冊與蓄水池。標準答案也要追到單一來源。
+
+### Memory output
+
+- BACKLOG 新增 AI-BLIND-2、AI-LOGIN-1、HYDRANT-REL，更新 MC-6、US-W2-REL、WH-NEXT、CHK-1223、NIGHT-1222；PROJECTS Agent 分析列與期限表；LESSONS §5-10～12；本段。
