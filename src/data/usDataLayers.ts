@@ -1092,7 +1092,7 @@ export const US_WAVE2_SPECS: readonly UsLayerSpec[] = [
       cat("other", ["其他"], "#94a3b8", "其他（57,250）", "Other (57,250)", "その他（57,250）"),
     ],
     title: { props: ["name"], fallback: l3("食物券可用店家", "SNAP retailer", "SNAP 利用可能店") },
-    fields: [txt("store_type", "店型", "Store type", "業態", vmap([["便利商店", "便利商店", "Convenience stores", "コンビニ"], ["雜貨店", "雜貨店", "Grocery stores", "食料品店"], ["量販超市", "量販超市", "Big-box stores", "大型量販店"], ["超市", "超市", "Supermarkets", "スーパー"], ["可用 SNAP 的餐廳", "可用食物券的餐廳", "Restaurants accepting SNAP", "SNAP が使える飲食店"], ["農夫市集／農戶直售", "農夫市集、農戶直售", "Farmers' markets and farm stands", "ファーマーズマーケット・直売"], ["專門食品店", "專門食品店", "Specialty food stores", "専門食品店"], ["其他", "其他", "Other", "その他"]])), CITY, MERGED, ...COUNTY_FIELDS],
+    fields: [txt("store_type", "店型", "Store type", "業態", vmap([["便利商店", "Convenience stores", "コンビニ", "便利商店"], ["雜貨店", "Grocery stores", "食料品店", "雜貨店"], ["量販超市", "Big-box stores", "大型量販店", "量販超市"], ["超市", "Supermarkets", "スーパー", "超市"], ["可用 SNAP 的餐廳", "Restaurants accepting SNAP", "SNAP が使える飲食店", "可用食物券的餐廳"], ["農夫市集／農戶直售", "Farmers' markets and farm stands", "ファーマーズマーケット・直売", "農夫市集、農戶直售"], ["專門食品店", "Specialty food stores", "専門食品店", "專門食品店"], ["其他", "Other", "その他", "其他"]])), CITY, MERGED, ...COUNTY_FIELDS],
     legendNotes: [
       l3("可使用食物券（SNAP）消費的零售店，不是社福據點", "Retailers that accept SNAP food benefits; these are not welfare offices", "食料支援（SNAP）で買い物できる小売店。福祉窓口ではありません"),
       l3("授權未明示：來源沒有寫使用條款", "Licence not stated: the source publishes no terms of use", "ライセンス未明示：提供元に利用条件の記載なし"),
