@@ -45,7 +45,7 @@
   "key": "agriPOI",
   "country": "TW",
   "datasets": [
-   "agritourism_certified_2024"
+   "agriculture_pois"
   ]
  },
  {
@@ -102,6 +102,20 @@
   "country": "TW",
   "datasets": [
    "ftw_fields"
+  ]
+ },
+ {
+  "key": "airPollutionControlZones",
+  "country": "TW",
+  "datasets": [
+   "air_pollution_control_zones"
+  ]
+ },
+ {
+  "key": "airQualityZones",
+  "country": "TW",
+  "datasets": [
+   "air_quality_zones"
   ]
  },
  {
@@ -2344,6 +2358,13 @@
   ]
  },
  {
+  "key": "coastOilSensitivity",
+  "country": "TW",
+  "datasets": [
+   "coast_esi"
+  ]
+ },
+ {
   "key": "coastalAreaExtents",
   "country": "TW",
   "datasets": [
@@ -2411,6 +2432,13 @@
   "country": "TW",
   "datasets": [
    "convenience_store"
+  ]
+ },
+ {
+  "key": "coolingSpots",
+  "country": "TW",
+  "datasets": [
+   "cooling_spots"
   ]
  },
  {
@@ -2570,6 +2598,13 @@
   "country": "TW",
   "datasets": [
    "emergency_response.shelters"
+  ]
+ },
+ {
+  "key": "disusedRailways",
+  "country": "TW",
+  "datasets": [
+   "disused_railways"
   ]
  },
  {
@@ -2975,7 +3010,7 @@
   "key": "droneNoFlyZone",
   "country": "TW",
   "datasets": [
-   "airport_safety_zones"
+   "drone_restricted_zones"
   ]
  },
  {
@@ -2983,6 +3018,13 @@
   "country": "TW",
   "datasets": [
    "drone_restricted_zones"
+  ]
+ },
+ {
+  "key": "droughtWells",
+  "country": "TW",
+  "datasets": [
+   "drought_wells"
   ]
  },
  {
@@ -3011,6 +3053,13 @@
   "country": "WORLD",
   "datasets": [
    "usgs_earthquakes_global"
+  ]
+ },
+ {
+  "key": "eastScreenlineTraffic",
+  "country": "TW",
+  "datasets": [
+   "screenline_traffic"
   ]
  },
  {
@@ -3598,6 +3647,13 @@
   "country": "TW",
   "datasets": [
    "farm_roads"
+  ]
+ },
+ {
+  "key": "feederHostingCapacity",
+  "country": "TW",
+  "datasets": [
+   "feeder_hosting_capacity"
   ]
  },
  {
@@ -5288,6 +5344,13 @@
   ]
  },
  {
+  "key": "geologicalHeritageZones",
+  "country": "TW",
+  "datasets": [
+   "geological_heritage_zones"
+  ]
+ },
+ {
   "key": "geothermalWells",
   "country": "TW",
   "datasets": [
@@ -5357,6 +5420,13 @@
   "country": "TW",
   "datasets": [
    "groundwater_wells"
+  ]
+ },
+ {
+  "key": "groundwaterRechargeZones",
+  "country": "TW",
+  "datasets": [
+   "groundwater_recharge_zones"
   ]
  },
  {
@@ -5455,6 +5525,13 @@
   "country": "TW",
   "datasets": [
    "hakka_living_schools"
+  ]
+ },
+ {
+  "key": "hakkaSites",
+  "country": "TW",
+  "datasets": [
+   "hakka_sites"
   ]
  },
  {
@@ -6693,6 +6770,20 @@
   ]
  },
  {
+  "key": "indigenousReservedLand",
+  "country": "TW",
+  "datasets": [
+   "indigenous_reserved_land"
+  ]
+ },
+ {
+  "key": "indigenousTraditionalTerritory",
+  "country": "TW",
+  "datasets": [
+   "indigenous_traditional_territory"
+  ]
+ },
+ {
   "key": "indigenousTribes",
   "country": "TW",
   "datasets": [
@@ -6774,6 +6865,13 @@
   "country": "TW",
   "datasets": [
    "iow_structure_monitoring_stations"
+  ]
+ },
+ {
+  "key": "irrigationWaterQuality",
+  "country": "TW",
+  "datasets": [
+   "irrigation_water_quality"
   ]
  },
  {
@@ -8773,10 +8871,24 @@
   ]
  },
  {
+  "key": "legislativeDistricts11",
+  "country": "TW",
+  "datasets": [
+   "legislative_districts_11"
+  ]
+ },
+ {
   "key": "librarySeats",
   "country": "TW",
   "datasets": [
    "tpml_seat"
+  ]
+ },
+ {
+  "key": "lifeJacketStations",
+  "country": "TW",
+  "datasets": [
+   "life_jacket_stations"
   ]
  },
  {
@@ -9658,11 +9770,6 @@
   "datasets": [
    "medical"
   ]
- },
- {
-  "key": "medICUBeds",
-  "country": "TW",
-  "datasets": []
  },
  {
   "key": "medIsochrone",
@@ -10689,6 +10796,20 @@
   "country": "TW",
   "datasets": [
    "namr_edna_survey_sites"
+  ]
+ },
+ {
+  "key": "nationalParkHazardSpots",
+  "country": "TW",
+  "datasets": [
+   "national_park_hazard_spots"
+  ]
+ },
+ {
+  "key": "nationalParkZoning",
+  "country": "TW",
+  "datasets": [
+   "national_park_zoning"
   ]
  },
  {
@@ -12123,6 +12244,13 @@
   ]
  },
  {
+  "key": "pollutionPetitionHotspots",
+  "country": "TW",
+  "datasets": [
+   "pollution_petition_hotspots"
+  ]
+ },
+ {
   "key": "pollutionSite",
   "country": "TW",
   "datasets": [
@@ -12344,6 +12472,13 @@
   "country": "TW",
   "datasets": [
    "road"
+  ]
+ },
+ {
+  "key": "publicArtworks",
+  "country": "TW",
+  "datasets": [
+   "public_artworks"
   ]
  },
  {
@@ -21687,7 +21822,7 @@
   "key": "tourRestaurants",
   "country": "TW",
   "datasets": [
-   "restaurant"
+   "tourism.restaurant"
   ]
  },
  {
@@ -21772,6 +21907,13 @@
   "country": "TW",
   "datasets": [
    "taichung_a3_accident_2026"
+  ]
+ },
+ {
+  "key": "trafficSignalsMultiCity",
+  "country": "TW",
+  "datasets": [
+   "traffic_signals_multi"
   ]
  },
  {
@@ -21935,10 +22077,59 @@
   ]
  },
  {
+  "key": "usBorderCrossings",
+  "country": "US",
+  "datasets": [
+   "us_border_crossings"
+  ]
+ },
+ {
+  "key": "usCampuses",
+  "country": "US",
+  "datasets": [
+   "us_campuses"
+  ]
+ },
+ {
+  "key": "usChildcare",
+  "country": "US",
+  "datasets": [
+   "us_childcare"
+  ]
+ },
+ {
+  "key": "usCountyHousing",
+  "country": "US",
+  "datasets": [
+   "us_county_housing"
+  ]
+ },
+ {
+  "key": "usCountySocioeconomic",
+  "country": "US",
+  "datasets": [
+   "us_county_socioeconomic"
+  ]
+ },
+ {
+  "key": "usCourtsPrisons",
+  "country": "US",
+  "datasets": [
+   "us_courts_prisons"
+  ]
+ },
+ {
   "key": "usFerryRoutes",
   "country": "US",
   "datasets": [
    "us_ferry_routes"
+  ]
+ },
+ {
+  "key": "usFireStations",
+  "country": "US",
+  "datasets": [
+   "us_fire_ems_stations"
   ]
  },
  {
@@ -21949,6 +22140,13 @@
   ]
  },
  {
+  "key": "usHealthCenters",
+  "country": "US",
+  "datasets": [
+   "us_health_centers"
+  ]
+ },
+ {
   "key": "usHighways",
   "country": "US",
   "datasets": [
@@ -21956,10 +22154,45 @@
   ]
  },
  {
+  "key": "usHivCare",
+  "country": "US",
+  "datasets": [
+   "us_hiv_care"
+  ]
+ },
+ {
+  "key": "usHospitals",
+  "country": "US",
+  "datasets": [
+   "us_hospitals"
+  ]
+ },
+ {
+  "key": "usLegislativeDistricts",
+  "country": "US",
+  "datasets": [
+   "us_legislative_districts"
+  ]
+ },
+ {
+  "key": "usLongTermCare",
+  "country": "US",
+  "datasets": [
+   "us_long_term_care"
+  ]
+ },
+ {
   "key": "usNavAids",
   "country": "US",
   "datasets": [
    "us_aton"
+  ]
+ },
+ {
+  "key": "usNibrsCounty",
+  "country": "US",
+  "datasets": [
+   "us_nibrs_county"
   ]
  },
  {
@@ -21974,6 +22207,20 @@
   "country": "US",
   "datasets": [
    "us_oil_gas"
+  ]
+ },
+ {
+  "key": "usPlaceNames",
+  "country": "US",
+  "datasets": [
+   "us_place_names"
+  ]
+ },
+ {
+  "key": "usPolice",
+  "country": "US",
+  "datasets": [
+   "us_police"
   ]
  },
  {
@@ -21998,6 +22245,13 @@
   ]
  },
  {
+  "key": "usPresident2024",
+  "country": "US",
+  "datasets": [
+   "us_president_2024_county"
+  ]
+ },
+ {
   "key": "usRailLines",
   "country": "US",
   "datasets": [
@@ -22009,6 +22263,34 @@
   "country": "US",
   "datasets": [
    "us_renewables"
+  ]
+ },
+ {
+  "key": "usSchoolDistricts",
+  "country": "US",
+  "datasets": [
+   "us_school_districts"
+  ]
+ },
+ {
+  "key": "usSchools",
+  "country": "US",
+  "datasets": [
+   "us_schools"
+  ]
+ },
+ {
+  "key": "usShelters",
+  "country": "US",
+  "datasets": [
+   "us_shelters"
+  ]
+ },
+ {
+  "key": "usSnapRetailers",
+  "country": "US",
+  "datasets": [
+   "us_snap_retailers"
   ]
  },
  {
@@ -22026,10 +22308,31 @@
   ]
  },
  {
+  "key": "usTopoIndex",
+  "country": "US",
+  "datasets": [
+   "us_historical_topo_index"
+  ]
+ },
+ {
   "key": "usTransportHubs",
   "country": "US",
   "datasets": [
    "us_transport_hubs"
+  ]
+ },
+ {
+  "key": "usTribalAreas",
+  "country": "US",
+  "datasets": [
+   "us_tribal_areas"
+  ]
+ },
+ {
+  "key": "usUrbanAreas",
+  "country": "US",
+  "datasets": [
+   "us_urban_areas"
   ]
  },
  {
@@ -22417,6 +22720,13 @@
   "country": "VN",
   "datasets": [
    "vn_wdpca"
+  ]
+ },
+ {
+  "key": "volcanoHazardPotential",
+  "country": "TW",
+  "datasets": [
+   "volcano_hazard_potential"
   ]
  },
  {

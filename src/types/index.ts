@@ -198,6 +198,9 @@ export type ExpandableLayerKey =
   | "namrBuoys" | "towingYards" | "swcOutdoorClassrooms" | "swcEcoCheckZones" | "airportHeightSurfaces" | "landOfficeJurisdiction" | "npSpeciesSites" // 台灣圖層延伸 B3（2026-11-20）
   | "itaiwanHotspots" // 通訊缺口補資料（2026-12-01）
   | "smokeFreePlaces" | "designatedSmokingAreas" | "cupRecyclePoints" | "laborInsuranceOffices" | "employmentServiceSites" | "taxOffices" // 菸害空間、空杯回收、便民據點（2026-12-01）
+  | "pollutionPetitionHotspots" | "airQualityZones" | "airPollutionControlZones" | "nationalParkHazardSpots" | "publicArtworks" | "indigenousReservedLand" | "coolingSpots" | "hakkaSites" | "lifeJacketStations" | "groundwaterRechargeZones" | "geologicalHeritageZones" // 台灣圖層補洞第一批（2026-12-23）
+  | "volcanoHazardPotential" | "nationalParkZoning" | "feederHostingCapacity" | "trafficSignalsMultiCity" | "coastOilSensitivity" | "irrigationWaterQuality" | "droughtWells" | "legislativeDistricts11" | "eastScreenlineTraffic" | "disusedRailways" // 台灣圖層補洞第二批（2026-12-23）
+  | "indigenousTraditionalTerritory" // 原住民族傳統領域（2026-12-23）
   | "hakkaLivingSchools" | "sandGravelPlants" | "countyWelfarePoints" | "evMotorcycleCharging" | "countyStreetlights" // 台灣圖層延伸 B7（2026-11-21）
   | "freewaySpecialSections" | "freewayRoadsideDevices" | "freewayRoadkill" | "freewayEcoFacilities" | "freewayEcoSurveyFlora" // 國道靜態批（2026-11-24）
   | "freewayEcoSurveyFauna" // 國道靜態批（2026-11-24）：保育類位置已模糊至 1 km 方格
@@ -518,7 +521,7 @@ export type ExpandableLayerKey =
   | CaWaveKey
   // 國家包的圖層（是否可展開由 manifest 的 expandable 決定）
   | UstAreaKey | UstDataKey
-  | "usAdminBoundaries" | "usPopulation" | UsDataKey
+  | "usAdminBoundaries" | "usPopulation" | "usCountySocioeconomic" | "usCountyHousing" | "usNibrsCounty" | "usPresident2024" | "usLegislativeDistricts" | UsDataKey
   | PackLayerKey;
 
 /** 渲染模式：3D（Three.js 含高度）或 2D（Mapbox 原生平面） */
@@ -1015,6 +1018,28 @@ export interface FeatureInfo {
     | "employmentServiceSites"
     | "taxOffices"
     | "hakkaLivingSchools"
+    | "volcanoHazardPotential"
+    | "nationalParkZoning"
+    | "feederHostingCapacity"
+    | "trafficSignalsMultiCity"
+    | "coastOilSensitivity"
+    | "irrigationWaterQuality"
+    | "droughtWells"
+    | "legislativeDistricts11"
+    | "eastScreenlineTraffic"
+    | "disusedRailways"
+    | "pollutionPetitionHotspots"
+    | "airQualityZones"
+    | "airPollutionControlZones"
+    | "nationalParkHazardSpots"
+    | "publicArtworks"
+    | "indigenousReservedLand"
+    | "indigenousTraditionalTerritory"
+    | "coolingSpots"
+    | "hakkaSites"
+    | "lifeJacketStations"
+    | "groundwaterRechargeZones"
+    | "geologicalHeritageZones"
     | "sandGravelPlants"
     | "countyWelfarePoints"
     | "evMotorcycleCharging"
@@ -1135,7 +1160,7 @@ export interface FeatureInfo {
     | "analysisResult"
     // 搬進國家包的 popup 類型（各國 popupTypes.ts，codemod 產生）
     | UstAreaKey | UstDataKey
-    | "usAdminBoundaries" | "usPopulation" | UsDataKey
+    | "usAdminBoundaries" | "usPopulation" | "usCountySocioeconomic" | "usCountyHousing" | "usNibrsCounty" | "usPresident2024" | "usLegislativeDistricts" | UsDataKey
     | PackPopupType;
   properties: Record<string, unknown>;
   /** 點擊位置 (lng, lat)，給「選中光暈」用 */
@@ -1147,6 +1172,11 @@ export interface FeatureInfo {
 export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKey | NlDataKey | ChDataKey | LuDataKey | AtDataKey | FiDataKey | DkDataKey | MtDataKey | SgDataKey | KhLayerKey | TlDataKey | BnDataKey | MyDataKey | UstAreaKey | UstDataKey | KrDataKey | IeDataKey | PhDataKey | PhRasterKey | VnDataKey | VnRasterKey | ThDataKey | ThRasterKey | IdDataKey | IdRasterKey | CnDataKey | CnRasterKey | CaWaveKey | ComparisonStatisticsLayerKey | LaborStatisticsLayerKey | EnvironmentStatisticsLayerKey | DemographicsStatisticsLayerKey | AddictionStatisticsLayerKey | LandslideStatisticsLayerKey | AtlasStatisticsLayerKey | GbLayerKey | IeLayerKey | KrLayerKey | CaLayerKey | ThLayerKey | PhLayerKey | VnLayerKey | IdLayerKey | JpLayerKey | FrLayerKey, boolean> {
   usAdminBoundaries: boolean;
   usPopulation: boolean;
+  usCountySocioeconomic: boolean;
+  usCountyHousing: boolean;
+  usNibrsCounty: boolean;
+  usPresident2024: boolean;
+  usLegislativeDistricts: boolean;
   statsWasteRecyclingRate: boolean;
   statsEducationCountyInstitutionCount: boolean;
   statsEducationCountyTeacherCount: boolean;
@@ -1658,6 +1688,49 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   taxOffices: boolean;
   /** 台灣圖層延伸 B7（2026-11-21）客語生活學校：客委會 162475，715 校上圖（另 107 校未定位） */
   hakkaLivingSchools: boolean;
+  /** 台灣圖層補洞第二批（2026-12-23）：火山災害潛勢 */
+  volcanoHazardPotential: boolean;
+  /** 台灣圖層補洞第二批（2026-12-23）：國家公園使用分區 */
+  nationalParkZoning: boolean;
+  /** 台灣圖層補洞第二批（2026-12-23）：饋線可併網容量 */
+  feederHostingCapacity: boolean;
+  /** 台灣圖層補洞第二批（2026-12-23）：交通號誌（臺南、臺北、澎湖） */
+  trafficSignalsMultiCity: boolean;
+  /** 台灣圖層補洞第二批（2026-12-23）：海岸油污敏感指標 */
+  coastOilSensitivity: boolean;
+  /** 台灣圖層補洞第二批（2026-12-23）：灌溉水質監測點 */
+  irrigationWaterQuality: boolean;
+  /** 台灣圖層補洞第二批（2026-12-23）：公有抗旱井 */
+  droughtWells: boolean;
+  /** 台灣圖層補洞第二批（2026-12-23）：立委選舉區（第 11 屆） */
+  legislativeDistricts11: boolean;
+  /** 台灣圖層補洞第二批（2026-12-23）：東部公路車流量調查點 */
+  eastScreenlineTraffic: boolean;
+  /** 台灣圖層補洞第二批（2026-12-23）：廢棄與停用鐵道 */
+  disusedRailways: boolean;
+  /** 台灣圖層補洞第一批（2026-12-23）：公害陳情熱區 */
+  pollutionPetitionHotspots: boolean;
+  /** 台灣圖層補洞第一批（2026-12-23）：空氣品質區 */
+  airQualityZones: boolean;
+  /** 台灣圖層補洞第一批（2026-12-23）：空氣污染防制區等級 */
+  airPollutionControlZones: boolean;
+  /** 台灣圖層補洞第一批（2026-12-23）：國家公園危險地點 */
+  nationalParkHazardSpots: boolean;
+  /** 台灣圖層補洞第一批（2026-12-23）：公共藝術作品 */
+  publicArtworks: boolean;
+  /** 台灣圖層補洞第一批（2026-12-23）：原住民保留地範圍 */
+  indigenousReservedLand: boolean;
+  indigenousTraditionalTerritory: boolean;
+  /** 台灣圖層補洞第一批（2026-12-23）：涼適點 */
+  coolingSpots: boolean;
+  /** 台灣圖層補洞第一批（2026-12-23）：客庄景點 */
+  hakkaSites: boolean;
+  /** 台灣圖層補洞第一批（2026-12-23）：救生衣借用站 */
+  lifeJacketStations: boolean;
+  /** 台灣圖層補洞第一批（2026-12-23）：地下水補注地質敏感區 */
+  groundwaterRechargeZones: boolean;
+  /** 台灣圖層補洞第一批（2026-12-23）：地質遺跡地質敏感區 */
+  geologicalHeritageZones: boolean;
   /** 台灣圖層延伸 B7 砂石碎解洗選場：地調礦業中心 32708，243 處上圖（另 85 筆未定位） */
   sandGravelPlants: boolean;
   /** 台灣圖層延伸 B7 縣市社福據點（社區照顧關懷據點＋實物銀行）：各縣市名冊 3,691 處 */
@@ -1782,7 +1855,7 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   fireEvents: boolean;
   fireLatest: boolean;     // 最新年度火災點位（113/2024，不限歷史模式）
   fireStations: boolean;   // 消防分隊點位（全台 22 縣市，677 點）
-  fireHydrants: boolean;   // 消防栓（G36 起含台水 17 縣市，211,530 點）
+  fireHydrants: boolean;   // 消防栓（自來水事業名冊，20 縣市 196,094 支）
   disasterResourceSites: boolean;    // G36 救災資源據點 5,379 處
   fireIsochrone: boolean;  // 救援等時圈（路網 5/10/15 分鐘，POC：臺北市）
   // 🐷 畜牧 Livestock（靜態 CDN geojson 點層；飼養場 7 層共用 livestock_farms source + 主畜種 filter）
@@ -1905,7 +1978,6 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   medLTC: boolean;         // 長照機構（30764）
   medIsochrone: boolean;   // 醫療等時圈（大醫院可及性 1km grid）
   medDesert: boolean;      // 醫療沙漠（>15 min）
-  medICUBeds: boolean;     // 急重症床位壓力（即時，Phase 3）
   erHospital: boolean;     // 急診壅塞（59 家急診即時量能，circle by wait_general_cnt）
   // 停車 Parking（hybrid v1 當下快照，交通分組）
   parkingOnstreet: boolean;  // 路邊 3084 段（台北 polygon 中性容量 / 新北台中 點空位率）

@@ -18,7 +18,7 @@ import { loadGfwHourlyTrackManifest } from "../../data/gfwHourlyTracksLoader";
 import { gfwFreshness } from "../../data/gfwFreshness";
 import { useTimeStoreTime } from "../../hooks/useTimeStoreTime";
 import { MARITIME_BOUNDARY_TYPES, MARITIME_BOUNDARY_SOURCE_NOTE } from "../../data/maritimeBoundaryTypes";
-import { isobathLegendRows, ISOBATH_ATTRIBUTION } from "../../data/isobathTypes";
+import { isobathLegendRows, isobathLineLegendRows, ISOBATH_ATTRIBUTION } from "../../data/isobathTypes";
 import { MARINE_OBSERVATION_STATUS_STYLES } from "../../hooks/useMarineObservationLayer";
 import { DenseHeatmapLegendRow, FireCatRows } from "./legendShared";
 import { SourcePauseNotice } from "./SourcePauseNotice";
@@ -83,13 +83,14 @@ export function MaritimeBoundaryLegend() {
 }
 
 // 海底等深線圖例：12 級深度分帶（深→淺），隨 modeIdx 換色（SSOT isobathTypes.ts）
-export function IsobathLegend({ modeIdx = 0 }: { modeIdx?: number }) {
+export function IsobathLegend({ modeIdx = 0, showBands = true }: { modeIdx?: number; showBands?: boolean }) {
   const i18n = useLocale();
-  const rows = isobathLegendRows(modeIdx);
   return (
     <div>
       <LegendTitle zh={i18n.t("legend.maritime.isobathTitle")} en="Isobath" />
-      <FireCatRows cats={rows} square />
+      {showBands
+        ? <FireCatRows cats={isobathLegendRows(modeIdx)} square />
+        : isobathLineLegendRows(modeIdx).map((r) => <LegendRow key={r.label} swatch={<SwatchLine color={r.color} />}>{r.label}</LegendRow>)}
       <LegendNote style={{ marginTop: 4, lineHeight: 1.3 }}>
         {enumLabel("isobathAttribution", "gebco", ISOBATH_ATTRIBUTION, i18n)}
       </LegendNote>

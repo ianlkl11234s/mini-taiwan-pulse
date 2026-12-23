@@ -83,6 +83,7 @@
 7. **先量再改，估算要標「估算」**：road_congestion 類比得 81%，實測只有 57%。→ [PRINCIPLES「跨主題工作原則」](../.claude/memory/PRINCIPLES.md#跨主題工作原則2026-10-16-從-reflections-升級)
 8. **Disk IO 要看 pg_stat_io**：pg_stat_statements 看不到 autovacuum（實測約佔讀取 58%）；前端 anon RPC 全部加起來只有約 0.7 GB／天，壓力在 collector 寫入與 cron。→ gis-platform `docs/research/2026-10-12-disk-io-round2.md`（正本在 gis-platform，本 repo 只有 BACKLOG DIO-*）
 9. **前端只讀預算結果、預算表要有讀者、排程只算增量、監控不掃表**（DB 效能鐵則 R1–R4，2026-11-09 減量大掃除：每天約 140 GB 讀、400 GB temp 寫，大多是沒人讀的表在算、讀的人自己重算）；規則寫了沒人擋就會再犯，所以 gis-platform CI 擋新 migration、data-collectors 每週一體檢。→ [supabase-optimization §0](./supabase-optimization.md#0-db-效能鐵則2026-11-09-減量大掃除後設立正本)
+10. **一次加很多圖層時，Mapbox 每加一個就序列化整份樣式**，成本是平方級，開站因此連續卡約 4 秒。省的是重複計算，不是檢查：跳過檢查的版本一樣快，但一個壞圖層會讓後面全部不載入。→ [2026-12-23 前端效能實驗](./audit/2026-12-23-frontend-perf/README.md)
 
 ## 5. AI、Agent 與 MCP 分析
 
@@ -95,6 +96,9 @@
 7. **倉庫資料有已知坑，回答時要提醒**：再生能源許可一列是一筆地號不是一座電廠；A1 事故一列是一個當事人；北北基市區公車要用另一張站牌表；WRA 河道線沒有河名。→ [DATA_SCOPE](../.claude/memory/DATA_SCOPE.md)（部分）；完整清單目前在 MCP repo 題庫與個人 memory，待整理成 repo 內文件
 8. **回答分清楚五種狀態**：找資料、授權、回讀、結果、呈現；地址內插點不稱精確門牌，直線距離不稱路網距離。→ [REFLECTIONS 2026-09-20～21 Layer Discovery](../.claude/memory/REFLECTIONS.md)
 9. **入倉後用筆數對照原始資料驗，不能只看「查得到」**：代表點被 UNION 曾讓 10 份資料重複計算；派工寫明用 python3.14（DuckDB 1.5.3），系統 python 會寫出 2.0 版包。→ [REFLECTIONS 2026-11-09～10 多國跨夜](../.claude/memory/REFLECTIONS.md)
+10. **盲測要把「地圖說明」和「數值」分開算分**：第一輪 60 題數值約 97% 正確，但 145 輪有 18 輪把顏色方向說反；只看數字會以為沒問題。自動評分抽 30 輪漏 4 輪，失敗與未定都要人工看。→ gis-agent-system `roadmap/status/agent-analysis-runbook.md` §3b
+11. **組裝比對出現非預期差異，先看改了哪幾列、往哪個方向，再決定放行**：我以為是補上英文名，實際是用到舊設定檔弄丟 6 個。→ [REFLECTIONS 2026-12-23](../.claude/memory/REFLECTIONS.md)
+12. **登入這類流程要用正式打包、未登入狀態測**：DEV 一律當站主，載入順序不同，DEV 測過的繞道在正式站無效。→ [REFLECTIONS 2026-12-23](../.claude/memory/REFLECTIONS.md)
 
 ## 6. 網站哲學與產品原則
 
@@ -180,6 +184,8 @@
     → 用類比估出 81%，實測（LAG）只有約 57%；估算數字要標「估算」。（REFLECTIONS 2026-09-01）
 18. **效能 P2「關閉的圖層開站不建」**
     → 量測後發現值得做的是「換主題時跳過隱藏層」，280ms 降到 0.1ms，原構想改掉。（REFLECTIONS 2026-10-02～04 效能）
+19. **開站加速：跳過驗證 vs 保留驗證只省序列化**
+    → 兩版一樣快；拿 17 種壞規格和原版比，跳過驗證那版會中斷後面全部圖層，放棄。改動若替換框架內建檢查，要用壞輸入比對。（[實驗紀錄](./audit/2026-12-23-frontend-perf/README.md)）
 
 ## 8. 資料契約與跨 repo
 

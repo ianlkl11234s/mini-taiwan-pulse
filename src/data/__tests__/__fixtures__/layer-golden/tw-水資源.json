@@ -1,6 +1,13 @@
 {
-  "count": 37,
+  "count": 40,
   "gisLayers": {
+    "droughtWells": {
+      "layers": [
+        "drought-wells-circle",
+        "drought-wells-glow"
+      ],
+      "type": "droughtWells"
+    },
     "groundwater": {
       "layers": [
         "groundwater-circle",
@@ -13,6 +20,13 @@
         "groundwater-wells-circle"
       ],
       "type": "groundwater"
+    },
+    "groundwaterRechargeZones": {
+      "layers": [
+        "groundwater-recharge-zones-fill",
+        "groundwater-recharge-zones-outline"
+      ],
+      "type": "groundwaterRechargeZones"
     },
     "iotWraRiver": {
       "layers": [
@@ -32,6 +46,13 @@
         "iow-structure-monitoring-glow"
       ],
       "type": "iowStructureMonitoring"
+    },
+    "irrigationWaterQuality": {
+      "layers": [
+        "irrigation-water-quality-circle",
+        "irrigation-water-quality-glow"
+      ],
+      "type": "irrigationWaterQuality"
     },
     "lakesPondsOsm": {
       "layers": [
@@ -259,6 +280,296 @@
     }
   },
   "overlays": {
+    "droughtWells": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "droughtWells",
+      "layers": [
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-blur": 0.8,
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "depth_class"
+                ],
+                "未滿 50",
+                "#a5f3fc",
+                "50–99",
+                "#38bdf8",
+                "100–149",
+                "#818cf8",
+                "150 以上",
+                "#e879f9",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.75,
+                5,
+                6.3,
+                12,
+                14.4
+              ]
+            },
+            "light": {
+              "circle-blur": 0.8,
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "depth_class"
+                ],
+                "未滿 50",
+                "#a5f3fc",
+                "50–99",
+                "#38bdf8",
+                "100–149",
+                "#818cf8",
+                "150 以上",
+                "#e879f9",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.75,
+                5,
+                6.3,
+                12,
+                14.4
+              ]
+            }
+          },
+          "suffix": "glow",
+          "type": "circle"
+        },
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "depth_class"
+                ],
+                "未滿 50",
+                "#a5f3fc",
+                "50–99",
+                "#38bdf8",
+                "100–149",
+                "#818cf8",
+                "150 以上",
+                "#e879f9",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.9,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.2249999999999999,
+                5,
+                3.5,
+                12,
+                8
+              ],
+              "circle-stroke-color": "#0f172a",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.25,
+                5,
+                0.6,
+                12,
+                1.2
+              ]
+            },
+            "light": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "depth_class"
+                ],
+                "未滿 50",
+                "#a5f3fc",
+                "50–99",
+                "#38bdf8",
+                "100–149",
+                "#818cf8",
+                "150 以上",
+                "#e879f9",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.9,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.2249999999999999,
+                5,
+                3.5,
+                12,
+                8
+              ],
+              "circle-stroke-color": "#fff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.25,
+                5,
+                0.6,
+                12,
+                1.2
+              ]
+            }
+          },
+          "suffix": "circle",
+          "type": "circle"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 13,
+        "minzoom": 5,
+        "sourceLayer": "drought_wells"
+      },
+      "rebuildOnParamChange": [
+        "glow",
+        "circle"
+      ],
+      "sourceId": "drought-wells",
+      "sourceUrl": "./water_resources/drought_wells_20261223.pmtiles"
+    },
+    "groundwaterRechargeZones": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "groundwaterRechargeZones",
+      "layers": [
+        {
+          "filter": null,
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "fill-color": "#38bdf8",
+              "fill-opacity": 0.6
+            },
+            "light": {
+              "fill-color": "#38bdf8",
+              "fill-opacity": 0.6
+            }
+          },
+          "suffix": "fill",
+          "type": "fill"
+        },
+        {
+          "filter": null,
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "line-color": "#e2e8f0",
+              "line-opacity": 0.8999999999999999,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                8,
+                0.4,
+                14,
+                1.4
+              ]
+            },
+            "light": {
+              "line-color": "#38bdf8",
+              "line-opacity": 0.8999999999999999,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                8,
+                0.4,
+                14,
+                1.4
+              ]
+            }
+          },
+          "suffix": "outline",
+          "type": "line"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 13,
+        "minzoom": 5,
+        "sourceLayer": "groundwater_recharge_zones"
+      },
+      "rebuildOnParamChange": [
+        "fill",
+        "outline"
+      ],
+      "sourceId": "groundwater-recharge-zones",
+      "sourceUrl": "./geo/groundwater_recharge_zones_20261223.pmtiles"
+    },
     "iowStructureMonitoring": {
       "dynamicData": null,
       "filter": null,
@@ -518,6 +829,226 @@
       ],
       "sourceId": "iow-structure-monitoring",
       "sourceUrl": "./geo/wra_iow_structure_monitoring.geojson"
+    },
+    "irrigationWaterQuality": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "irrigationWaterQuality",
+      "layers": [
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-blur": 0.8,
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "ec_class"
+                ],
+                "未滿 250",
+                "#38bdf8",
+                "250–499",
+                "#4ade80",
+                "500–750",
+                "#facc15",
+                "超過 750",
+                "#f87171",
+                "沒有讀值",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.5,
+                5,
+                5.4,
+                12,
+                12.6
+              ]
+            },
+            "light": {
+              "circle-blur": 0.8,
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "ec_class"
+                ],
+                "未滿 250",
+                "#38bdf8",
+                "250–499",
+                "#4ade80",
+                "500–750",
+                "#facc15",
+                "超過 750",
+                "#f87171",
+                "沒有讀值",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.5,
+                5,
+                5.4,
+                12,
+                12.6
+              ]
+            }
+          },
+          "suffix": "glow",
+          "type": "circle"
+        },
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "ec_class"
+                ],
+                "未滿 250",
+                "#38bdf8",
+                "250–499",
+                "#4ade80",
+                "500–750",
+                "#facc15",
+                "超過 750",
+                "#f87171",
+                "沒有讀值",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.9,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.0499999999999998,
+                5,
+                3,
+                12,
+                7
+              ],
+              "circle-stroke-color": "#0f172a",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.25,
+                5,
+                0.6,
+                12,
+                1.2
+              ]
+            },
+            "light": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "ec_class"
+                ],
+                "未滿 250",
+                "#38bdf8",
+                "250–499",
+                "#4ade80",
+                "500–750",
+                "#facc15",
+                "超過 750",
+                "#f87171",
+                "沒有讀值",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.9,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.0499999999999998,
+                5,
+                3,
+                12,
+                7
+              ],
+              "circle-stroke-color": "#fff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.25,
+                5,
+                0.6,
+                12,
+                1.2
+              ]
+            }
+          },
+          "suffix": "circle",
+          "type": "circle"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 13,
+        "minzoom": 5,
+        "sourceLayer": "irrigation_water_quality"
+      },
+      "rebuildOnParamChange": [
+        "glow",
+        "circle"
+      ],
+      "sourceId": "irrigation-water-quality",
+      "sourceUrl": "./water_resources/irrigation_water_quality_20261223.pmtiles"
     },
     "lakesPondsOsm": {
       "dynamicData": null,
@@ -7248,6 +7779,54 @@
     }
   },
   "params": {
+    "droughtWells": [
+      {
+        "label": "井深",
+        "options": [
+          {
+            "label": "未滿 50 公尺",
+            "value": "未滿 50"
+          },
+          {
+            "label": "50–99 公尺",
+            "value": "50–99"
+          },
+          {
+            "label": "100–149 公尺",
+            "value": "100–149"
+          },
+          {
+            "label": "150 公尺以上",
+            "value": "150 以上"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "未滿 50",
+          "50–99",
+          "100–149",
+          "150 以上"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "groundwater": [
       {
         "label": "透明度 1.00",
@@ -7266,6 +7845,17 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.00"
+      }
+    ],
+    "groundwaterRechargeZones": [
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
       }
     ],
     "groundwaterWells": [
@@ -7390,6 +7980,59 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "irrigationWaterQuality": [
+      {
+        "label": "電導度 μS/cm",
+        "options": [
+          {
+            "label": "未滿 250",
+            "value": "未滿 250"
+          },
+          {
+            "label": "250–499",
+            "value": "250–499"
+          },
+          {
+            "label": "500–750",
+            "value": "500–750"
+          },
+          {
+            "label": "超過 750（高於灌溉水質基準）",
+            "value": "超過 750"
+          },
+          {
+            "label": "沒有讀值",
+            "value": "沒有讀值"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "未滿 250",
+          "250–499",
+          "500–750",
+          "超過 750",
+          "沒有讀值"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
       },
       {
         "label": "大小 1.0",

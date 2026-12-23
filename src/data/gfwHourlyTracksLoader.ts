@@ -14,7 +14,7 @@ export const GFW_HOURLY_TRACKS_LOCAL_MANIFEST_URL = "/gfw_hourly_tracks_poc/mani
 export function resolveGfwHourlyTracksManifestUrl(
   cdnBase = import.meta.env.VITE_GLOBAL_MARITIME_CDN_BASE ?? "",
   isDev = import.meta.env.DEV,
-  shadowEnabled = import.meta.env.VITE_GFW_HOURLY_V3_SHADOW_ENABLED === "true",
+  shadowEnabled = import.meta.env.VITE_GFW_HOURLY_V3_SHADOW_ENABLED !== "false",
 ): string | null {
   return resolveGfwHourlyRootManifestUrl(GFW_HOURLY_TRACKS_LOCAL_MANIFEST_URL, cdnBase, isDev, shadowEnabled);
 }

@@ -1,6 +1,6 @@
 import { countrySlot, slottedList } from "../countries/slots";
 import { US_DATA_KEYS } from "../data/usDataKeys";
-import { UsAdminBoundariesLegend, UsDataLegend, UsPopulationLegend } from "./legend/usLegends";
+import { UsAdminBoundariesLegend, UsCountyHousingLegend, UsCountySocioeconomicLegend, UsDataLegend, UsNibrsCountyLegend, UsPresident2024Legend, UsLegislativeLegend, UsPopulationLegend } from "./legend/usLegends";
 import { UST_DATA_KEYS } from "../data/ustDataKeys";
 import { UstAdminBoundariesLegend, UstDataLegend, UstPopulationLegend } from "./legend/ustLegends";
 import { COMPARISON_ENABLED_RECIPES } from "../data/comparisonStatisticsRecipes";
@@ -347,6 +347,11 @@ export const LEGEND_REGISTRY: LegendEntry[] = slottedList<LegendEntry>("legends"
   countrySlot("ID", 1), // 印尼國家包（src/countries/id/）
   { id: "usAdminBoundaries", render: () => <UsAdminBoundariesLegend /> },
   { id: "usPopulation", render: () => <UsPopulationLegend /> },
+  { id: "usCountySocioeconomic", render: () => <UsCountySocioeconomicLegend /> },
+  { id: "usCountyHousing", render: () => <UsCountyHousingLegend /> },
+  { id: "usNibrsCounty", render: () => <UsNibrsCountyLegend /> },
+  { id: "usPresident2024", render: () => <UsPresident2024Legend /> },
+  { id: "usLegislativeDistricts", render: () => <UsLegislativeLegend /> },
   ...US_DATA_KEYS.map((key) => ({ id: key, render: () => <UsDataLegend layerKey={key} /> })),
   countrySlot("NO", 1), // 挪威國家包（src/countries/no/）
   countrySlot("EE", 1), // 愛沙尼亞國家包（src/countries/ee/）
@@ -606,7 +611,7 @@ export const LEGEND_REGISTRY: LegendEntry[] = slottedList<LegendEntry>("legends"
   { id: "maritimeBoundary", render: () => <MaritimeBoundaryLegend /> },
   { id: "slopeVector", render: () => <SlopeVectorLegend /> },
   { id: "aspectVector", render: () => <AspectVectorLegend /> },
-  { id: "isobath", render: ({ overlayParams }) => <IsobathLegend modeIdx={overlayParams.isobathModeIdx ?? 0} /> },
+  { id: "isobath", render: ({ overlayParams }) => <IsobathLegend modeIdx={overlayParams.isobathModeIdx ?? 0} showBands={Boolean(overlayParams.isobathShowBands ?? 1)} /> },
   // 警察覆蓋分析 isochrone（共用 overlap_count 色階）
   {
     id: "policeIsoSubstation",

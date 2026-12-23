@@ -1,5 +1,5 @@
 import { extensibleRecord, onRecordExtended, setRecordOrder } from "../countries/slots";
-import { US_ADMIN_LEVELS, US_DATA_SPECS, US_POP_LEVELS } from "./usDataLayers";
+import { US_ADMIN_LEVELS, US_DATA_SPECS, US_HOUSING_METRICS, US_LEGIS_LEVELS, US_NIBRS_METRICS, US_POP_LEVELS, US_SOCIO_METRICS } from "./usDataLayers";
 import { UST_ADMIN_DEFAULT, UST_ADMIN_LEVELS, UST_DATA_SPECS, UST_POP_LEVELS, ustCatOptions } from "./ustDataLayers";
 import { layerIndexRow } from "./layerIndex";
 import type { PackLayerKey } from "../countries/packKeys";
@@ -50,6 +50,9 @@ import { SOIL_FERTILITY_METRIC_OPTIONS } from "./agriSoilFertilityMetrics";
 import { MOUNTAIN_RESCUE_YEARS } from "./mountainSafetyTypes";
 import { ANNUAL_DEFAULT_YEAR, ANNUAL_YEAR_OPTIONS, DOD_DEFAULT_YEAR, DOD_YEAR_OPTIONS, HIGHWAY_CATEGORY_GROUPS, HIGHWAY_YEAR_OPTIONS } from "./landslideTypes";
 import {
+  PETITION_PERIOD_OPTIONS, AIR_CONTROL_POLLUTANT_OPTIONS,
+  VOLCANO_SCENARIO_OPTIONS,
+  TERRITORY_SHOW_OPTIONS,
   FLOOD_YEAR_OPTIONS, FREEWAY_SIGN_GROUP_OPTIONS, FREEWAY_SPECIAL_KIND_OPTIONS, FREEWAY_ROADSIDE_KIND_OPTIONS, FREEWAY_ROADSIDE_DEFAULT_KINDS, FREEWAY_ROADKILL_GROUP_OPTIONS, FREEWAY_ECO_FACILITY_OPTIONS, FREEWAY_FAUNA_GROUP_OPTIONS, FREEWAY_ROADKILL_PERIOD_OPTIONS, FREEWAY_ROADKILL_PERIOD_DEFAULT, GATE_KIND_OPTIONS, MONITOR_SERIES_OPTIONS, PLACE_CATEGORY_OPTIONS, ROAD_SIGN_SERIES_OPTIONS,
   RURAL_COMMUNITY_OPTIONS, STRANDING_YEAR_OPTIONS, SWCB_PHOTO_CATEGORY_OPTIONS, COASTAL_AREA_TYPE_OPTIONS, type AtlasOption,
 } from "./atlasLayerTypes";
@@ -1236,7 +1239,40 @@ const STATIC_LAYER_PARAMS_SPEC = {
     },
     opacitySlider("usPopulationOpacity", 0.7),
   ],
-  // 美國規格驅動 9 層：類別多選（順序＝規格 cats＋「其他」＝bitmask；defaultCats 者預設部分勾選）；≥1 萬點加熱區顏色
+  usCountySocioeconomic: [
+    {
+      kind: "select", category: "data", name: "usCountySocioeconomicMetric", label: "指標", default: "rural",
+      options: US_SOCIO_METRICS.map((m) => l3Option(m.value, m.label)),
+      out: "usCountySocioeconomicMetricIdx", encode: US_SOCIO_METRICS.map((m) => m.value),
+    },
+    opacitySlider("usCountySocioeconomicOpacity", 0.7),
+  ],
+  usNibrsCounty: [
+    {
+      kind: "select", category: "data", name: "usNibrsCountyMetric", label: "指標", default: "status",
+      options: US_NIBRS_METRICS.map((m) => l3Option(m.value, m.label)),
+      out: "usNibrsCountyMetricIdx", encode: US_NIBRS_METRICS.map((m) => m.value),
+    },
+    opacitySlider("usNibrsCountyOpacity", 0.7),
+  ],
+  usPresident2024: [opacitySlider("usPresident2024Opacity", 0.75)],
+  usCountyHousing: [
+    {
+      kind: "select", category: "data", name: "usCountyHousingMetric", label: "指標", default: "rent",
+      options: US_HOUSING_METRICS.map((m) => l3Option(m.value, m.label)),
+      out: "usCountyHousingMetricIdx", encode: US_HOUSING_METRICS.map((m) => m.value),
+    },
+    opacitySlider("usCountyHousingOpacity", 0.7),
+  ],
+  usLegislativeDistricts: [
+    {
+      kind: "select", category: "data", name: "usLegislativeDistrictsLevel", label: "議會層級", default: "congress",
+      options: US_LEGIS_LEVELS.map((x) => l3Option(x.value, x.option)),
+      out: "usLegislativeDistrictsLevelIdx", encode: US_LEGIS_LEVELS.map((x) => x.value),
+    },
+    opacitySlider("usLegislativeDistrictsOpacity", 0.85),
+  ],
+  // 美國規格驅動層：類別多選（順序＝規格 cats＋「其他」＝bitmask；defaultCats 者預設部分勾選）；≥1 萬點加熱區顏色
   ...Object.fromEntries(US_DATA_SPECS.map((spec) => {
     const hasPoint = spec.parts.some((p) => p.geom === "point");
     const pointOnly = spec.parts.every((p) => p.geom === "point");
@@ -4001,7 +4037,7 @@ const STATIC_LAYER_PARAMS_SPEC = {
   fireHydrants: [
     scaleSlider("fireHydrantsScale", 1),
     heatmapPalette("fireHydrants"),
-    opacitySlider("fireHydrantsOpacity", densePointOpacity(211_530)),
+    opacitySlider("fireHydrantsOpacity", densePointOpacity(196_094)),
     zFloatSlider("fireHydrantsZ"),
   ],
   disasterResourceSites: [
@@ -4455,6 +4491,7 @@ const STATIC_LAYER_PARAMS_SPEC = {
 
   // ── 噪音／聲響 Noise：period / precision 轉成 index，供 registry filter 重建 ──
   officialNoiseMonitoring: [
+    scaleSlider("officialNoiseMonitoringScale", 1),
     opacitySlider("officialNoiseMonitoringOpacity", 0.9),
     {
       kind: "select", name: "officialNoiseMonitoringPeriod", label: "時段",
@@ -4466,8 +4503,9 @@ const STATIC_LAYER_PARAMS_SPEC = {
   noiseCaptureGrid: [opacitySlider("noiseCaptureGridOpacity", 0.75)],
   noiseControlZones: [opacitySlider("noiseControlZonesOpacity", 0.65)],
   aviationNoiseZones: [opacitySlider("aviationNoiseZonesOpacity", 0.65)],
-  noiseEnforcementEvents: [heatmapPalette("noiseEnforcementEvents"), opacitySlider("noiseEnforcementEventsOpacity", densePointOpacity(29_661))],
+  noiseEnforcementEvents: [heatmapPalette("noiseEnforcementEvents"), scaleSlider("noiseEnforcementEventsScale", 1), opacitySlider("noiseEnforcementEventsOpacity", densePointOpacity(29_661))],
   soundCameraLocations: [
+    scaleSlider("soundCameraLocationsScale", 1),
     opacitySlider("soundCameraLocationsOpacity", 0.9),
     {
       kind: "select", name: "soundCameraLocationsPrecision", label: "定位精度",
@@ -5131,6 +5169,101 @@ const STATIC_LAYER_PARAMS_SPEC = {
   itaiwanHotspots: [
     heatmapPalette("itaiwanHotspots"),
     opacitySlider("itaiwanHotspotsOpacity", densePointOpacity(14_719)), scaleSlider("itaiwanHotspotsScale", 1),
+  ],
+  // 台灣圖層補洞第一批（2026-12-23）
+  pollutionPetitionHotspots: [
+    {
+      kind: "select", category: "data", name: "pollutionPetitionHotspotsPeriod", label: "期別", default: PETITION_PERIOD_OPTIONS[0].value,
+      options: PETITION_PERIOD_OPTIONS.map((o) => ({ label: o.label, value: o.value })), out: "pollutionPetitionHotspotsPeriodIdx", encode: PETITION_PERIOD_OPTIONS.map((o) => o.value),
+    },
+    opacitySlider("pollutionPetitionHotspotsOpacity", 0.7),
+  ],
+  airQualityZones: [
+    opacitySlider("airQualityZonesOpacity", 0.55),
+  ],
+  airPollutionControlZones: [
+    {
+      kind: "select", category: "data", name: "airPollutionControlZonesPollutant", label: "污染物", default: AIR_CONTROL_POLLUTANT_OPTIONS[0].value,
+      options: AIR_CONTROL_POLLUTANT_OPTIONS.map((o) => ({ label: o.label, value: o.value })), out: "airPollutionControlZonesPollutantIdx", encode: AIR_CONTROL_POLLUTANT_OPTIONS.map((o) => o.value),
+    },
+    opacitySlider("airPollutionControlZonesOpacity", 0.6),
+  ],
+  nationalParkHazardSpots: [
+    opacitySlider("nationalParkHazardSpotsOpacity", 0.9),
+    scaleSlider("nationalParkHazardSpotsScale", 1),
+  ],
+  publicArtworks: [
+    opacitySlider("publicArtworksOpacity", 0.75),
+    scaleSlider("publicArtworksScale", 1),
+  ],
+  indigenousReservedLand: [
+    opacitySlider("indigenousReservedLandOpacity", 0.6),
+  ],
+  indigenousTraditionalTerritory: [
+    {
+      kind: "select", category: "data", name: "indigenousTraditionalTerritoryShow", label: "顯示範圍", default: TERRITORY_SHOW_OPTIONS[0].value,
+      options: TERRITORY_SHOW_OPTIONS.map((o) => ({ label: o.label, value: o.value })), out: "indigenousTraditionalTerritoryShowIdx", encode: TERRITORY_SHOW_OPTIONS.map((o) => o.value),
+    },
+    opacitySlider("indigenousTraditionalTerritoryOpacity", 0.55),
+  ],
+  coolingSpots: [
+    heatmapPalette("coolingSpots"),
+    opacitySlider("coolingSpotsOpacity", densePointOpacity(11_939)),
+    scaleSlider("coolingSpotsScale", 1),
+  ],
+  hakkaSites: [
+    opacitySlider("hakkaSitesOpacity", 0.9),
+    scaleSlider("hakkaSitesScale", 1),
+  ],
+  lifeJacketStations: [
+    opacitySlider("lifeJacketStationsOpacity", 0.9),
+    scaleSlider("lifeJacketStationsScale", 1),
+  ],
+  groundwaterRechargeZones: [
+    opacitySlider("groundwaterRechargeZonesOpacity", 0.6),
+  ],
+  geologicalHeritageZones: [
+    opacitySlider("geologicalHeritageZonesOpacity", 0.6),
+  ],
+  // 台灣圖層補洞第二批（2026-12-23）
+  volcanoHazardPotential: [
+    {
+      kind: "select", category: "data", name: "volcanoHazardPotentialScenario", label: "災害種類", default: VOLCANO_SCENARIO_OPTIONS[0].value,
+      options: VOLCANO_SCENARIO_OPTIONS.map((o) => ({ label: o.label, value: o.value })), out: "volcanoHazardPotentialScenarioIdx", encode: VOLCANO_SCENARIO_OPTIONS.map((o) => o.value),
+    },
+    opacitySlider("volcanoHazardPotentialOpacity", 0.55),
+  ],
+  nationalParkZoning: [
+    opacitySlider("nationalParkZoningOpacity", 0.6),
+  ],
+  feederHostingCapacity: [
+    opacitySlider("feederHostingCapacityOpacity", 0.65),
+  ],
+  trafficSignalsMultiCity: [
+    heatmapPalette("trafficSignalsMultiCity"),
+    opacitySlider("trafficSignalsMultiCityOpacity", densePointOpacity(24_464)),
+    scaleSlider("trafficSignalsMultiCityScale", 1),
+  ],
+  coastOilSensitivity: [
+    opacitySlider("coastOilSensitivityOpacity", 0.95),
+  ],
+  irrigationWaterQuality: [
+    opacitySlider("irrigationWaterQualityOpacity", 0.9),
+    scaleSlider("irrigationWaterQualityScale", 1),
+  ],
+  droughtWells: [
+    opacitySlider("droughtWellsOpacity", 0.9),
+    scaleSlider("droughtWellsScale", 1),
+  ],
+  legislativeDistricts11: [
+    opacitySlider("legislativeDistricts11Opacity", 0.65),
+  ],
+  eastScreenlineTraffic: [
+    opacitySlider("eastScreenlineTrafficOpacity", 0.95),
+    scaleSlider("eastScreenlineTrafficScale", 1),
+  ],
+  disusedRailways: [
+    opacitySlider("disusedRailwaysOpacity", 0.9),
   ],
   hakkaLivingSchools: [opacitySlider("hakkaLivingSchoolsOpacity", 0.9), scaleSlider("hakkaLivingSchoolsScale", 1)],
   sandGravelPlants: [opacitySlider("sandGravelPlantsOpacity", 0.9), scaleSlider("sandGravelPlantsScale", 1)],

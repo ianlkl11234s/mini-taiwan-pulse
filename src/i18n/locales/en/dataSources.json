@@ -105,5 +105,9 @@
   "dataSources.noteWithLabel": "{label}: {text}",
   "dataSources.fact.attribution": "Attribution",
   "dataSources.fact.asOf": "Data as of",
-  "dataSources.fact.restriction": "Usage restriction"
+  "dataSources.fact.restriction": "Usage restriction",
+  "dataSources.fact.commercialUse": "Commercial use",
+  "dataSources.commercialUse.allowed": "Allowed (attribution terms still apply)",
+  "dataSources.commercialUse.non_commercial": "Not allowed",
+  "dataSources.commercialUse.mixed": "Some content not allowed"
 }

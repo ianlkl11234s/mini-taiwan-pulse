@@ -16,6 +16,8 @@ import {
   ATM_INSTITUTION_OPTIONS, BRANCH_CATEGORY_OPTIONS, FINANCE_ACCESS_ORGS, SECURITIES_TYPE_OPTIONS, INSURANCE_TYPE_OPTIONS,
   DIALECT_LEGEND_OPTIONS, HAKKA_ACCENT_OPTIONS, TOUR_SERVICE_SITE_OPTIONS, VISITOR_STEPS, G35_ORGS,
   FREEWAY_SPECIAL_KIND_OPTIONS, FREEWAY_ROADSIDE_KIND_OPTIONS, FREEWAY_ROADKILL_GROUP_OPTIONS, FREEWAY_ECO_FACILITY_OPTIONS, FREEWAY_FAUNA_GROUP_OPTIONS, FREEWAY_ROADKILL_PERIOD_OPTIONS,
+  AIR_QUALITY_ZONES_OPTIONS, NATIONAL_PARK_HAZARD_SPOTS_OPTIONS, PUBLIC_ARTWORKS_OPTIONS, COOLING_SPOTS_OPTIONS, PETITION_COUNT_STEPS, PETITION_PERIOD_OPTIONS, AIR_CONTROL_CLASS_OPTIONS, AIR_CONTROL_POLLUTANT_OPTIONS,
+  VOLCANO_HAZARD_POTENTIAL_OPTIONS, NATIONAL_PARK_ZONING_OPTIONS, FEEDER_HOSTING_CAPACITY_OPTIONS, TRAFFIC_SIGNALS_MULTI_CITY_OPTIONS, COAST_OIL_SENSITIVITY_OPTIONS, IRRIGATION_WATER_QUALITY_OPTIONS, DROUGHT_WELLS_OPTIONS, EAST_SCREENLINE_TRAFFIC_OPTIONS, DISUSED_RAILWAYS_OPTIONS, INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS, TERRITORY_SHOW_OPTIONS, TERRITORY_STATUS, VOLCANO_SCENARIO_OPTIONS,
   MAILBOX_SERVICE_OPTIONS, BROADCAST_KIND_OPTIONS, WRA_CCTV_KIND_OPTIONS, TRA_CROSSING_TYPE_OPTIONS, IOCEAN_GROUP_OPTIONS, FISHING_TYPE_OPTIONS, FIREWORKS_KIND_OPTIONS, ALISHAN_RAIL_KIND_OPTIONS, MOUNTAIN_MOBILE_GROUP_OPTIONS, ECO_HOTEL_LEVEL_OPTIONS, NAMR_BUOY_KIND_OPTIONS, AIRPORT_SURFACE_OPTIONS, NP_PARK_OPTIONS, ITAIWAN_VENUE_OPTIONS, SMOKE_FREE_VENUE_OPTIONS, SMOKING_AREA_KIND_OPTIONS, EMPLOYMENT_SITE_KIND_OPTIONS, TAX_GROUP_OPTIONS, HAKKA_SCHOOL_KIND_OPTIONS, SAND_GRAVEL_REG_OPTIONS, WELFARE_POINT_KIND_OPTIONS, EV_MOTO_KIND_OPTIONS, STREETLIGHT_LED_OPTIONS, STREETLIGHT_LED_UNKNOWN_COLOR, STREETLIGHT_GRID_STEPS, VIO_KIND_OPTIONS, VIO_ZONE_PALETTE, VEG_DATASET_OPTIONS, VEG_CLASS_OPTIONS, FOREST_TYPE_OPTIONS, TEDS_VIEW_OPTIONS, TEDS_POLLUTANT_OPTIONS, TEDS_DENSITY_STEPS,
   POLLUTION_ZONE_GROUP_OPTIONS, POLLUTION_ZONE_RELEASED_COLOR, LANDSLIDE_EVENT_TYPE_OPTIONS,
   G53_ORGS,
@@ -212,6 +214,38 @@ function TaxOfficesLegend() {
 /** 台灣圖層延伸 B7：未涵蓋縣市斜線列（缺值畫法同統計圖層，F-3）。 */
 const UNCOVERED_ROW: Row = { labelKey: "legend.atlas.b7Uncovered", color: ATLAS_OTHER_COLOR, hatch: true, swatch: "square" };
 
+/** 台灣圖層補洞第一批（2026-12-23）：公害陳情熱區依件數分級，副標顯示目前期別 */
+function PollutionPetitionLegend() {
+  const { t } = useLocale();
+  const values = useLayerParams("pollutionPetitionHotspots");
+  const period = oneOfParam(paramStr(values, "pollutionPetitionHotspots", "pollutionPetitionHotspotsPeriod"), PETITION_PERIOD_OPTIONS.map((o) => o.value), PETITION_PERIOD_OPTIONS[0].value);
+  return <AtlasLegend layer="pollutionPetitionHotspots" en="Pollution Complaint Hotspots" kind="square" subtitle={t("legend.atlas.petitionPeriod", { period })} source={src("moenv", ["6392"])} domain="atlasPetitionStep" rows={PETITION_COUNT_STEPS.map((s) => ({ value: String(s.min), label: s.label, color: s.color }))} />;
+}
+
+/** 台灣圖層補洞第一批（2026-12-23）：空氣污染防制區等級，副標顯示目前污染物 */
+function AirPollutionControlLegend() {
+  const { t } = useLocale();
+  const values = useLayerParams("airPollutionControlZones");
+  const p = oneOfParam(paramStr(values, "airPollutionControlZones", "airPollutionControlZonesPollutant"), AIR_CONTROL_POLLUTANT_OPTIONS.map((o) => o.value), "pm25");
+  return <AtlasLegend layer="airPollutionControlZones" en="Air Pollution Control Zone Classes" kind="square" subtitle={t("legend.atlas.airControlPollutant", { pollutant: { pm25: "PM2.5", pm10: "PM10", o3: "O₃" }[p] })} source={src("moenv", ["6379"])} domain="atlasAirControlClass" rows={AIR_CONTROL_CLASS_OPTIONS} />;
+}
+
+/** 原住民族傳統領域：公告與早年調查一次只畫一組，圖例只列畫面上有的狀態 */
+function TerritoryLegend() {
+  const values = useLayerParams("indigenousTraditionalTerritory");
+  const survey = oneOfParam(paramStr(values, "indigenousTraditionalTerritory", "indigenousTraditionalTerritoryShow"), TERRITORY_SHOW_OPTIONS.map((o) => o.value), TERRITORY_SHOW_OPTIONS[0].value) === "survey";
+  return <AtlasLegend layer="indigenousTraditionalTerritory" en="Indigenous Traditional Territories" kind="square" source={src("cip", ["45350"])} domain="atlasTerrStatus" rows={INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS.filter((o) => (o.value === TERRITORY_STATUS.survey) === survey)} />;
+}
+
+/** 台灣圖層補洞第二批（2026-12-23）：火山災害潛勢依火山上色，副標顯示目前的災害種類 */
+function VolcanoHazardLegend() {
+  const i18n = useLocale();
+  const values = useLayerParams("volcanoHazardPotential");
+  const scenario = oneOfParam(paramStr(values, "volcanoHazardPotential", "volcanoHazardPotentialScenario"), VOLCANO_SCENARIO_OPTIONS.map((o) => o.value), VOLCANO_SCENARIO_OPTIONS[0].value);
+  const label = enumLabel("atlasVolcanoScenario", scenario, VOLCANO_SCENARIO_OPTIONS.find((o) => o.value === scenario)?.label ?? scenario, i18n);
+  return <AtlasLegend layer="volcanoHazardPotential" en="Volcanic Hazard Potential" kind="square" subtitle={i18n.t("legend.atlas.volcanoScenario", { scenario: label })} source={src("gsmb", ["162529"])} domain="atlasVolcano" rows={VOLCANO_HAZARD_POTENTIAL_OPTIONS} />;
+}
+
 /** 台灣圖層延伸 B7：客語生活學校；副標註明另有 107 筆（校）未定位。 */
 function HakkaLivingSchoolsLegend() {
   const { t } = useLocale();
@@ -346,6 +380,30 @@ export const ATLAS_LEGENDS: Record<AtlasLayerKey, () => ReactNode> = {
   employmentServiceSites: () => <EmploymentServiceSitesLegend />,
   taxOffices: () => <TaxOfficesLegend />,
   hakkaLivingSchools: () => <HakkaLivingSchoolsLegend />,
+  // 台灣圖層補洞第二批（2026-12-23）
+  volcanoHazardPotential: () => <VolcanoHazardLegend />,
+  nationalParkZoning: () => <AtlasLegend layer="nationalParkZoning" en="National Park Zoning" kind="square" source={src("nps", ["174421"])} domain="atlasNpZone" rows={NATIONAL_PARK_ZONING_OPTIONS} />,
+  feederHostingCapacity: () => <AtlasLegend layer="feederHostingCapacity" en="Feeder Hosting Capacity" kind="square" source={src("taipower", ["161874"])} domain="atlasFeederCap" rows={FEEDER_HOSTING_CAPACITY_OPTIONS} />,
+  trafficSignalsMultiCity: () => <AtlasLegend layer="trafficSignalsMultiCity" en="Traffic Signals (Tainan, Taipei, Penghu)" source={src("signalCities", ["137239", "121890", "113153"])} domain="atlasSignalCity" rows={TRAFFIC_SIGNALS_MULTI_CITY_OPTIONS} dense />,
+  coastOilSensitivity: () => <AtlasLegend layer="coastOilSensitivity" en="Coastal Oil Spill Sensitivity (ESI)" kind="line" source={src("oca")} license="popup.environmentLayer.licenseUnstated" domain="atlasEsi" rows={COAST_OIL_SENSITIVITY_OPTIONS} />,
+  irrigationWaterQuality: () => <AtlasLegend layer="irrigationWaterQuality" en="Irrigation Water Quality" source={src("moa")} license="popup.environmentLayer.licenseUnstated" domain="atlasIrrigationEc" rows={IRRIGATION_WATER_QUALITY_OPTIONS} />,
+  droughtWells: () => <AtlasLegend layer="droughtWells" en="Public Drought Wells" source={src("wra")} license="popup.environmentLayer.licenseUnstated" domain="atlasWellDepth" rows={DROUGHT_WELLS_OPTIONS} />,
+  legislativeDistricts11: () => <AtlasLegend layer="legislativeDistricts11" en="Legislative Districts (11th)" kind="square" source={src("cec", ["170247"])} rows={single("legislativeDistricts11", "legend.atlas.legislativeDistricts11")} />,
+  eastScreenlineTraffic: () => <AtlasLegend layer="eastScreenlineTraffic" en="Eastern Highway Traffic Counts" source={src("iotMotc", ["167694"])} domain="atlasScreenline" rows={EAST_SCREENLINE_TRAFFIC_OPTIONS} />,
+  disusedRailways: () => <AtlasLegend layer="disusedRailways" en="Disused & Abandoned Railways" kind="line" source={src("osm")} license="popup.environmentLayer.licenseOsm" domain="atlasRailDisused" rows={DISUSED_RAILWAYS_OPTIONS} />,
+  // 台灣圖層補洞第一批（2026-12-23）
+  pollutionPetitionHotspots: () => <PollutionPetitionLegend />,
+  airPollutionControlZones: () => <AirPollutionControlLegend />,
+  airQualityZones: () => <AtlasLegend layer="airQualityZones" en="Air Quality Zones" kind="square" source={src("moenv", ["6380"])} domain="atlasAirZone" rows={AIR_QUALITY_ZONES_OPTIONS} />,
+  nationalParkHazardSpots: () => <AtlasLegend layer="nationalParkHazardSpots" en="National Park Hazard Spots" source={src("nps", ["169663", "168070"])} domain="atlasNpHazard" rows={NATIONAL_PARK_HAZARD_SPOTS_OPTIONS} />,
+  publicArtworks: () => <AtlasLegend layer="publicArtworks" en="Public Artworks" source={src("moc", ["6219"])} domain="atlasArtVenue" rows={PUBLIC_ARTWORKS_OPTIONS} />,
+  indigenousReservedLand: () => <AtlasLegend layer="indigenousReservedLand" en="Indigenous Reserved Land" kind="square" source={src("cip", ["33685"])} rows={single("indigenousReservedLand", "legend.atlas.indigenousReservedLand")} />,
+  indigenousTraditionalTerritory: () => <TerritoryLegend />,
+  coolingSpots: () => <AtlasLegend layer="coolingSpots" en="Cooling Spots" source={src("moenv", ["177893"])} domain="atlasCoolKind" rows={COOLING_SPOTS_OPTIONS} dense />,
+  hakkaSites: () => <AtlasLegend layer="hakkaSites" en="Hakka Village Attractions" source={src("hakka", ["162963"])} rows={single("hakkaSites", "legend.atlas.hakkaSites")} />,
+  lifeJacketStations: () => <AtlasLegend layer="lifeJacketStations" en="Life Jacket Loan Stations" source={src("cga", ["157575"])} rows={single("lifeJacketStations", "legend.atlas.lifeJacketStations")} />,
+  groundwaterRechargeZones: () => <AtlasLegend layer="groundwaterRechargeZones" en="Groundwater Recharge Sensitive Zones" kind="square" source={src("gsmb", ["27744"])} rows={single("groundwaterRechargeZones", "legend.atlas.groundwaterRechargeZones")} />,
+  geologicalHeritageZones: () => <AtlasLegend layer="geologicalHeritageZones" en="Geological Heritage Zones" kind="square" source={src("gsmb", ["27744"])} rows={single("geologicalHeritageZones", "legend.atlas.geologicalHeritageZones")} />,
   sandGravelPlants: () => <SandGravelPlantsLegend />,
   countyWelfarePoints: () => <CountyWelfarePointsLegend />,
   evMotorcycleCharging: () => <EvMotorcycleChargingLegend />,

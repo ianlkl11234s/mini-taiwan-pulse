@@ -1,5 +1,5 @@
 {
-  "count": 19,
+  "count": 20,
   "gisLayers": {
     "artificialReefCenters": {
       "layers": [
@@ -21,6 +21,12 @@
         "cetacean-strandings-glow"
       ],
       "type": "cetaceanStrandings"
+    },
+    "coastOilSensitivity": {
+      "layers": [
+        "coast-esi-line"
+      ],
+      "type": "coastOilSensitivity"
     },
     "coastalAreaExtents": {
       "layers": [
@@ -996,6 +1002,109 @@
       ],
       "sourceId": "cetacean-strandings",
       "sourceUrl": "./marine/cetacean_strandings.geojson"
+    },
+    "coastOilSensitivity": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "coastOilSensitivity",
+      "layers": [
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": {
+            "line-cap": "round",
+            "line-join": "round"
+          },
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "line-color": [
+                "match",
+                [
+                  "get",
+                  "esi_group"
+                ],
+                "1–2",
+                "#38bdf8",
+                "3–4",
+                "#4ade80",
+                "5–6",
+                "#fde047",
+                "7–8",
+                "#fb923c",
+                "9–10",
+                "#f87171",
+                "#94a3b8"
+              ],
+              "line-opacity": 0.95,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                6,
+                1.2,
+                10,
+                2.5,
+                14,
+                5
+              ]
+            },
+            "light": {
+              "line-color": [
+                "match",
+                [
+                  "get",
+                  "esi_group"
+                ],
+                "1–2",
+                "#38bdf8",
+                "3–4",
+                "#4ade80",
+                "5–6",
+                "#fde047",
+                "7–8",
+                "#fb923c",
+                "9–10",
+                "#f87171",
+                "#94a3b8"
+              ],
+              "line-opacity": 0.95,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                6,
+                1.2,
+                10,
+                2.5,
+                14,
+                5
+              ]
+            }
+          },
+          "suffix": "line",
+          "type": "line"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 13,
+        "minzoom": 5,
+        "sourceLayer": "coast_esi"
+      },
+      "rebuildOnParamChange": [
+        "line"
+      ],
+      "sourceId": "coast-esi",
+      "sourceUrl": "./marine/coast_esi_20261223.pmtiles"
     },
     "coastalAreaExtents": {
       "dynamicData": null,
@@ -4330,6 +4439,50 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "coastOilSensitivity": [
+      {
+        "label": "敏感等級",
+        "options": [
+          {
+            "label": "1–2 級（最不敏感）",
+            "value": "1–2"
+          },
+          {
+            "label": "3–4 級",
+            "value": "3–4"
+          },
+          {
+            "label": "5–6 級",
+            "value": "5–6"
+          },
+          {
+            "label": "7–8 級",
+            "value": "7–8"
+          },
+          {
+            "label": "9–10 級（最敏感）",
+            "value": "9–10"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "1–2",
+          "3–4",
+          "5–6",
+          "7–8",
+          "9–10"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
       }
     ],
     "coastalAreaExtents": [

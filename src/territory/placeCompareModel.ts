@@ -3,10 +3,12 @@
  * 數字、單位、名次、年份、缺值原因一律用鄉鎮檔案的 buildRow／buildTable，不另算一套；null＝未涵蓋，不當成 0。
  */
 import { MAX_TIE } from "./townProfileHighlights";
-import { DIST_IDS, LIVESTOCK_IDS, buildRow, buildTable, indText, rowValueText, sectionIntro, type ProfileCtx, type ProfileRow, type TableId, type TownProfile } from "./townProfileModel";
+import { DIST_IDS, LIVESTOCK_IDS, buildRow, buildTable, indText, rowValueText, sectionIntro, type ProfileCtx, type ProfileRow, type TableId, type TownBrief, type TownProfile } from "./townProfileModel";
 import { SECTION_DEFS, type SectionId } from "./townProfileSections";
 
-export interface PlaceSide { code: string; name: string; town: TownProfile }
+/** 地圖、選單、地名牌只要索引就能畫；逐項對照要完整紀錄（PlaceSide） */
+export interface Place { code: string; name: string; town: TownBrief }
+export interface PlaceSide extends Place { town: TownProfile }
 export interface CompareCell { text: string | null; rank: string | null; rankTitle: string | null; missing: string | null }
 export interface CompareRow { id: string; name: string; year: string | null; hint: string | null; a: CompareCell; b: CompareCell; notes: string[] }
 export interface CompareTable { id: TableId; title: string; year: string | null; rows: CompareRow[]; notes: string[] }
@@ -61,7 +63,7 @@ function compareTable(id: TableId, a: PlaceSide, b: PlaceSide, ctx: ProfileCtx):
   if (!head) return null;
   let rows: CompareRow[];
   if (id === "dist" || id === "livestock") {
-    rows = (id === "dist" ? DIST_IDS : LIVESTOCK_IDS).flatMap((k) => compareRow(k, a, b, ctx) ?? []);
+    rows = (id === "dist" ? DIST_IDS : [...LIVESTOCK_IDS, "pig_registry"]).flatMap((k) => compareRow(k, a, b, ctx) ?? []);
   } else {
     const cell = (t: typeof ta, k: string): CompareCell => {
       const r = t?.rows.find((x) => x.id === k);

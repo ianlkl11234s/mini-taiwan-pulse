@@ -49,7 +49,7 @@ Python 需可用 pyproj；沒有套件時使用已裝好套件的環境，不以
 
 # 跨圖層、新聞與消息的通用 Tools 規劃
 
-> 理想 GIS 分析的能力缺口、里程碑、可解問題與持續監看總表，見 [gis-analysis-roadmap.md](./gis-analysis-roadmap.md)；淺白互動說明見 [gis-analysis-roadmap-guide.html](./gis-analysis-roadmap-guide.html)，工程版流程見 [gis-analysis-roadmap-interactive.html](./gis-analysis-roadmap-interactive.html)。
+> 理想 GIS 分析的能力缺口、里程碑、可解問題與持續監看總表，見 [gis-analysis-roadmap.md](./gis-analysis-roadmap.md)；淺白互動說明見 [gis-analysis-roadmap-guide.html](../../archive/agent-research-workbench-2026-09/snapshot/gis-analysis-roadmap-guide.html)，工程版流程見 [gis-analysis-roadmap-interactive.html](../../archive/agent-research-workbench-2026-09/snapshot/gis-analysis-roadmap-interactive.html)。
 
 日期：2026-09-11。2026-09-13 更新：**最小runtime foundation與三類pilot readback完成**。P1與有真實pilot可驗收的P2基本操作已完成；S3 manifest/disk cache及尚無真實adapter的進階operation維持明確待辦，未完成項不得宣稱可用。
 
@@ -111,7 +111,7 @@ S3／Supabase／Twinkle Hub／其他來源
 - 原工作目錄包含未提交變更：496個key，另增日本旅宿／保護／遺產18層與工商分析2層；未整合進research branch。
 - 接線類別（research）：GeoJSON 129、PMTiles 90、dynamic 52、custom 205。不是geometry分類或遠端可用率。
 - 消息相關loader另有28個唯一RPC名稱（29處呼叫）；它們不是28個已提供給MCP的工具。
-- 完整逐層清單：[476層](inventory/layers.md)、[原工作檔20層差異](inventory/layer-original-diff.md)。
+- 完整逐層清單：[476層](../../archive/agent-research-workbench-2026-09/snapshot/inventory/layers.md)、[原工作檔20層差異](../../archive/agent-research-workbench-2026-09/snapshot/inventory/layer-original-diff.md)。
 
 ## 1. 結論與工具邊界
 
@@ -312,7 +312,7 @@ mini-pulse-gis-mcp/src/research/
 
 程式：mini-pulse-gis-mcp/src/research/server.ts。共用 executor 已有 schools、medical hospitals、raw news events、exact-release paddy statistics 四個 pilot adapter；舊 read_layer／nearby仍僅schools。medical hospitals在本worktree缺S3管理資產，adapter存在不等於本地可讀。find_places只是具名鏡位；present_nearby是舊單圈入口，present_result可獨立呈現最多4組actual Point result；validate_result仍是synthetic-only，沒有任意結果上傳；本地資產工具不是完整disk cache。
 
-既有browser chat另有22個dataset與10個RPC白名單，見[adapter盤點](inventory/data-adapter-families.md)。這些是可重用的既有入口，不是18個research tools已取得的能力。
+既有browser chat另有22個dataset與10個RPC白名單，見[adapter盤點](../../archive/agent-research-workbench-2026-09/snapshot/inventory/data-adapter-families.md)。這些是可重用的既有入口，不是18個research tools已取得的能力。
 
 ## 11. 檢查與本輪交付界線
 

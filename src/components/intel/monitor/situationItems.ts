@@ -206,6 +206,8 @@ export function rainItem(rain: RainGaugeLatestRow[] | null, flood: FloodSensorRo
     return age >= 0 && age <= HOUR && r.precipitation_1hr != null && r.precipitation_1hr >= 0;
   });
   if (!fresh.length) return unknownItem("rain", "雨與積水", "一小時內沒有雨量資料，無法判斷");
+  const skipped = (rain ?? []).length - fresh.length;
+  const coverage = skipped > 0 ? [{ label: "涵蓋", text: `只看一小時內有資料的 ${fresh.length} 個測站；另有 ${skipped} 個測站沒有資料或超過一小時未更新，沒有計入` }] : [];
   // 氣象署大雨標準：一小時 40 毫米或 24 小時 80 毫米以上。
   const heavy = fresh
     .filter((r) => r.precipitation_1hr! >= 40 || (r.precipitation_24hr ?? 0) >= 80)
@@ -223,8 +225,8 @@ export function rainItem(rain: RainGaugeLatestRow[] | null, flood: FloodSensorRo
   if (!heavy.length && !linked)
     return {
       ...base, state: "normal", tag: "平常",
-      title: top.precipitation_1hr! > 0 ? `沒有大雨，最多的地方一小時 ${fmt(top.precipitation_1hr!)} 毫米` : "過去一小時全台測站都沒有雨",
-      rows: [...(top.precipitation_1hr! > 0 ? [{ label: "哪裡", text: site(top) }] : []), water, standard],
+      title: top.precipitation_1hr! > 0 ? `沒有大雨，最多的地方一小時 ${fmt(top.precipitation_1hr!)} 毫米` : (skipped > 0 ? `有資料的 ${fresh.length} 個測站過去一小時都沒有雨` : "過去一小時全台測站都沒有雨"),
+      rows: [...(top.precipitation_1hr! > 0 ? [{ label: "哪裡", text: site(top) }] : []), water, standard, ...coverage],
     };
   return {
     ...base, state: linked ? "affected" : "unusual", tag: linked ? "有影響" : "雨很大", mark: "大雨",
@@ -234,7 +236,7 @@ export function rainItem(rain: RainGaugeLatestRow[] | null, flood: FloodSensorRo
       label: `${site(r)} ${fmt(r.precipitation_1hr!)} 毫米`, county: r.county ?? "", town: r.town ?? "",
       ...(r.lng != null && r.lat != null ? { lon: r.lng, lat: r.lat } : {}),
     })),
-    rows: [water, standard],
+    rows: [water, standard, ...coverage],
   };
 }
 
@@ -300,12 +302,14 @@ export function airItem(stations: AqiStation[] | null, now: number): PlainItem {
     return s.aqi != null && s.aqi >= 0 && age >= 0 && age <= 3 * HOUR;
   });
   if (!fresh.length) return unknownItem("air", "空氣", "三小時內沒有空品資料，無法判斷");
+  const skipped = (stations ?? []).length - fresh.length;
+  const coverage = skipped > 0 ? [{ label: "涵蓋", text: `只看三小時內有 AQI 的 ${fresh.length} 個測站；另有 ${skipped} 個測站沒有資料或超過三小時未更新，沒有計入` }] : [];
   const sorted = [...fresh].sort((a, b) => b.aqi! - a.aqi!), top = sorted[0]!;
   const bad = sorted.filter((s) => s.aqi! > 100), severe = sorted.some((s) => s.aqi! > 150);
-  const rows = [{ label: "標準", text: "環境部分級：超過 100 對敏感族群不健康，超過 150 對所有人不健康" }];
+  const rows = [{ label: "標準", text: "環境部分級：超過 100 對敏感族群不健康，超過 150 對所有人不健康" }, ...coverage];
   const base = { id: "air", name: "空氣" };
   if (!bad.length)
-    return { ...base, state: "normal", tag: "平常", title: `全台都在 100 以下，最高是${top.county}${top.stationName}站 ${top.aqi}`, rows };
+    return { ...base, state: "normal", tag: "平常", title: `${skipped > 0 ? `有資料的 ${fresh.length} 個測站` : "全台"}都在 100 以下，最高是${top.county}${top.stationName}站 ${top.aqi}`, rows };
   return {
     ...base, state: severe ? "affected" : "unusual", tag: severe ? "有影響" : "空氣較差", mark: "空氣差",
     title: `${bad.length} 個測站空氣不好，最高 ${top.aqi}`, brief: `${bad.length} 個測站空氣不好`,

@@ -73,6 +73,21 @@ npm test -- src/components/sidebar/__tests__/layerConsistency.test.ts src/data/_
 - mini `src/data/layerParamsSpec.ts`
 - mini `docs/design-system/map-layers.md`
 
+## lineage 查資料血緣、可否商用與圖層健檢
+
+血緣正本是 pulse-data 登記簿。改資料前先查會影響哪些圖層，改完檢查本次動到的圖層；`pulse start` 的主題若是圖層 key 會直接印血緣，`verify` 與 `pulse finish` 會自動檢查。商用標記只依來源授權原文，沒寫就不標，也不影響圖層能不能上線。
+
+```sh
+npm run lineage -- <圖層 key｜資料 id｜倉庫表>
+npm run lineage -- --changed
+```
+
+全部圖層健檢、瀏覽器抽驗與修正順序依 skill。每週巡檢的 lineage 收集器會重算並列出增減。
+
+- mini `.claude/skills/layer-quality/SKILL.md`
+- mini `scripts/audit/layers/build_layer_audit.py`
+- mini `scripts/dev/lineage.mjs`
+
 ## ml 機器學習與回測
 
 先寫要預測的目標、預測當下可取得的特徵、標籤來源、簡單基準、最容易錯的情境與驗收指標。模型與規則用同一批資料比較。標籤缺漏不算負例，特徵不能帶入未來資訊。

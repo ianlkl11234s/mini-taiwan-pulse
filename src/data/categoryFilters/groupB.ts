@@ -140,6 +140,137 @@ export const CATEGORY_FILTERS_B: Record<string, CategoryFilterDef | readonly Cat
     ],
   },
   // 台灣圖層延伸 B7（2026-11-21）：值與 atlasLayerTypes 的 HAKKA／SAND／WELFARE／EV／STREETLIGHT 選項同序
+  // 台灣圖層補洞第一批（2026-12-23）
+  airQualityZones: {
+    property: "zone",
+    label: "空品區",
+    options: [
+      { value: "北部空品區", zh: "北部" },
+      { value: "竹苗空品區", zh: "竹苗" },
+      { value: "中部空品區", zh: "中部" },
+      { value: "雲嘉南空品區", zh: "雲嘉南" },
+      { value: "高屏空品區", zh: "高屏" },
+      { value: "宜蘭空品區", zh: "宜蘭" },
+      { value: "花東空品區", zh: "花東" },
+    ],
+  },
+  nationalParkHazardSpots: {
+    property: "kind",
+    label: "危險類型",
+    options: [
+      { value: "山徑崩塌", zh: "山徑崩塌" },
+      { value: "水域", zh: "水域" },
+      { value: "噴氣區", zh: "噴氣區" },
+      { value: "步道與設施", zh: "步道與設施" },
+    ],
+  },
+  publicArtworks: {
+    property: "venue",
+    label: "設置場域",
+    options: [
+      { value: "學校", zh: "學校" },
+      { value: "政府機構", zh: "政府機構" },
+      { value: "園區", zh: "園區" },
+      { value: "交通建設", zh: "交通建設" },
+      { value: "廣場", zh: "廣場" },
+      { value: "醫療院所", zh: "醫療院所" },
+      { value: "社區", zh: "社區" },
+      { value: "街道設施", zh: "街道設施" },
+      { value: "其他", zh: "其他" },
+    ],
+  },
+  coolingSpots: {
+    property: "kind",
+    label: "涼適點類型",
+    options: [
+      { value: "公有涼適點", zh: "公有涼適點" },
+      { value: "合作涼適點", zh: "合作涼適點（多為超商）" },
+      { value: "遮蔭空間", zh: "遮蔭空間" },
+    ],
+  },
+  // 台灣圖層補洞第二批（2026-12-23）
+  nationalParkZoning: {
+    property: "zone",
+    label: "使用分區",
+    options: [
+      { value: "生態保護區", zh: "生態保護區" },
+      { value: "特別景觀區", zh: "特別景觀區" },
+      { value: "史蹟保存區", zh: "史蹟保存區" },
+      { value: "遊憩區", zh: "遊憩區" },
+      { value: "一般管制區", zh: "一般管制區" },
+      { value: "其他", zh: "其他（核三廠用地）" },
+    ],
+  },
+  feederHostingCapacity: {
+    property: "capacity_class",
+    label: "可併網容量",
+    options: [
+      { value: "0", zh: "0（沒有餘裕）" },
+      { value: "1–1,999", zh: "1–1,999 kW" },
+      { value: "2,000–4,999", zh: "2,000–4,999 kW" },
+      { value: "5,000 以上", zh: "5,000 kW 以上" },
+      { value: "未列", zh: "來源未列容量" },
+    ],
+  },
+  trafficSignalsMultiCity: {
+    property: "city",
+    label: "縣市",
+    options: [
+      { value: "臺南市", zh: "臺南市（號誌桿）" },
+      { value: "臺北市", zh: "臺北市（路口）" },
+      { value: "澎湖縣", zh: "澎湖縣（路口）" },
+    ],
+  },
+  coastOilSensitivity: {
+    property: "esi_group",
+    label: "敏感等級",
+    options: [
+      { value: "1–2", zh: "1–2 級（最不敏感）" },
+      { value: "3–4", zh: "3–4 級" },
+      { value: "5–6", zh: "5–6 級" },
+      { value: "7–8", zh: "7–8 級" },
+      { value: "9–10", zh: "9–10 級（最敏感）" },
+    ],
+  },
+  irrigationWaterQuality: {
+    property: "ec_class",
+    label: "電導度 μS/cm",
+    options: [
+      { value: "未滿 250", zh: "未滿 250" },
+      { value: "250–499", zh: "250–499" },
+      { value: "500–750", zh: "500–750" },
+      { value: "超過 750", zh: "超過 750（高於灌溉水質基準）" },
+      { value: "沒有讀值", zh: "沒有讀值" },
+    ],
+  },
+  droughtWells: {
+    property: "depth_class",
+    label: "井深",
+    options: [
+      { value: "未滿 50", zh: "未滿 50 公尺" },
+      { value: "50–99", zh: "50–99 公尺" },
+      { value: "100–149", zh: "100–149 公尺" },
+      { value: "150 以上", zh: "150 公尺以上" },
+    ],
+  },
+  eastScreenlineTraffic: {
+    property: "volume_class",
+    label: "平日車流量",
+    options: [
+      { value: "未滿 3,000", zh: "未滿 3,000 輛" },
+      { value: "3,000–9,999", zh: "3,000–9,999 輛" },
+      { value: "10,000–19,999", zh: "10,000–19,999 輛" },
+      { value: "20,000 以上", zh: "20,000 輛以上" },
+    ],
+  },
+  disusedRailways: {
+    property: "status",
+    label: "狀態",
+    options: [
+      { value: "已拆除或廢棄", zh: "已拆除或廢棄" },
+      { value: "停用（軌道仍在）", zh: "停用（軌道仍在）" },
+    ],
+  },
   hakkaLivingSchools: {
     property: "school_kind",
     label: "學制",

@@ -274,5 +274,7 @@
   "popup.environmentLayer.gbNoiseRound": "模型輪次",
   "popup.environmentLayer.gbNoiseRound4": "Round 4（2022）",
   "popup.environmentLayer.gbNoiseRound3": "威爾斯 Round 3（2017）",
-  "popup.environmentLayer.gbNoiseNote": "策略噪音模型估計（離地 4 m），非實測；55 dB 以下未列入"
+  "popup.environmentLayer.gbNoiseNote": "策略噪音模型估計（離地 4 m），非實測；55 dB 以下未列入",
+  "popup.environmentLayer.licenseUnstated": "授權未明示",
+  "popup.environmentLayer.licenseOsm": "ODbL 1.0（© OpenStreetMap contributors）"
 }

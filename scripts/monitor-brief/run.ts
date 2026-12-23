@@ -14,10 +14,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { review, type Draft, type Source } from "./check";
 import { search } from "./news";
+import { spend, usage, type Usage } from "./quota";
 import { snapshot } from "./snapshot";
 
 const HOURS = 14; // 早晚各一次，間隔最長 13 小時
-const DAILY_CALLS = 8; // 異常反覆出現時的上限
 const DIR = process.env.MONITOR_BRIEF_DIR ?? join(process.cwd(), ".local", "monitor-brief");
 const force = process.argv.includes("--force"), dry = process.argv.includes("--dry");
 
@@ -64,7 +64,7 @@ function save(name: string, value: unknown) {
   writeFileSync(path + ".tmp", JSON.stringify(value, null, 1) + "\n");
   renameSync(path + ".tmp", path);
 }
-interface State { seen: string[]; day: string; calls: number }
+interface State extends Usage { seen: string[] }
 function state(): State {
   try { return JSON.parse(readFileSync(join(DIR, "state.json"), "utf8")); } catch { return { seen: [], day: "", calls: 0 }; }
 }
@@ -75,10 +75,10 @@ console.log(Object.entries(states).map(([t, s]) => `${t}｜${s}`).join("\n"));
 if (missing.length) console.log("沒讀到：" + missing.join("、"));
 
 const before = state(), day = new Date(now + 8 * 3600000).toISOString().slice(0, 10);
-const calls = before.day === day ? before.calls : 0;
+const used = usage(before, day), spent = spend(used, force);
 const fresh = items.filter((i) => !before.seen.includes(i.key));
 if (!dry && !force && !fresh.length) { console.log("沒有新的異常，不叫 Claude"); process.exit(0); }
-if (!dry && calls >= DAILY_CALLS) { console.error(`今天已叫 ${calls} 次，到上限`); process.exit(3); }
+if (!dry && !spent) { console.error(`今天已叫 ${used.calls} 次，固定重寫 ${used.forced} 次，到上限`); process.exit(3); }
 
 // 一次查一個、間隔幾秒，避免被當成大量請求；查不到就略過那項，不重試
 const news: Source[][] = [];
@@ -91,7 +91,7 @@ if (dry) { console.log(JSON.stringify({ items, news }, null, 1)); process.exit(0
 
 let draft: Draft = { notes: [] };
 if (items.length) {
-  save("state.json", { ...before, day, calls: calls + 1 }); // 先記次數，失敗也算，避免一直重試
+  save("state.json", { ...before, ...spent }); // 先記次數，失敗也算，避免一直重試
   draft = await ask({
     now: new Date(now + 8 * 3600000).toISOString().slice(0, 16).replace("T", " "),
     items: items.map((i, n) => ({ item: n, 類別: i.topic, 名稱: i.name, 結論: i.title, 細節: i.facts, news: news[n]!.map((s, k) => ({ 編號: k, 標題: s.title, 媒體: s.publisher, 時間: s.published })) })),
@@ -101,6 +101,6 @@ const { notes, rejected } = review(draft, items, news);
 if (rejected.length) console.log("沒通過檢查：" + rejected.join("；"));
 const iso = (t: number) => new Date(t).toISOString();
 save("ai-brief.json", { version: 1, generated_at: iso(now), expires_at: iso(now + HOURS * 3600000), notes });
-save("state.json", { seen: items.map((i) => i.key), day, calls: calls + (items.length ? 1 : 0) });
+save("state.json", { seen: items.map((i) => i.key), ...(items.length ? spent : used) });
 console.log(`寫好 ${notes.length} 則說明：${join(DIR, "ai-brief.json")}`);
 process.exit(0);

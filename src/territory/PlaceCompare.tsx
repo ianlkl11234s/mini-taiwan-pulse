@@ -14,12 +14,12 @@ import { usePopoverDismiss } from "../components/toolbar/CompareMenu";
 import { PlaceCompareMapView } from "../map/PlaceCompareMapView";
 import { alignScale, scaleMatchedZoom, type ScaleSyncableMap } from "../map/compareSync";
 import { CardDisclosure } from "./TerritoryCard";
-import { HexLegend, SourceBlock, leftHeight, profilePaintAttr, useProfileCtx, useTownProfiles, useViewport } from "./TownProfile";
+import { HexLegend, SourceBlock, leftHeight, profilePaintAttr, joinStatus, useProfileCtx, useTownProfiles, useTownRecord, useViewport } from "./TownProfile";
 import { NoteBody, NoteButton, useNoteToggle } from "./TownProfileNotes";
 import { LEFT_DOCK_X, barTop, dockTop } from "./townProfileLayout";
 import { cameraZoom, cellMetersOf, fitZoom, useTownProfileHexLayer, type CameraPadding } from "./townProfileHexLayer";
 import { profileOf } from "./townProfileModel";
-import { compareSections, filterPlaces, placeOptions, topDiffs, type CompareCell, type CompareRow, type CompareTable, type PlaceOption, type PlaceSide } from "./placeCompareModel";
+import { compareSections, filterPlaces, placeOptions, topDiffs, type CompareCell, type CompareRow, type CompareTable, type Place, type PlaceOption, type PlaceSide } from "./placeCompareModel";
 import { useTerritory } from "./territoryStore";
 import { useTerritoryText } from "./territoryText";
 import { useTerritoryModel } from "./useTerritoryAttributes";
@@ -53,7 +53,9 @@ interface Props { mainMap: MapboxMap; mapRef: RefObject<MapboxMap | null>; style
 export default function PlaceCompare({ mainMap, mapRef, styleId, styleUrl, pureBlack, isDark, showBasemapLabels, captureMode }: Props) {
   const leftCode = useCompareSelector((s) => s.leftPlace);
   const rightCode = useCompareSelector((s) => s.rightPlace);
-  const { state, retry } = useTownProfiles();
+  const { state, retry: retryIndex } = useTownProfiles();
+  const left = useTownRecord(leftCode), right = useTownRecord(rightCode);
+  const retry = () => { retryIndex(); left.retry(); right.retry(); };
   const data = state.status === "ready" ? state.data : null;
   const ctx = useProfileCtx(data);
   const { list } = useTerritoryModel(true);
@@ -61,12 +63,15 @@ export default function PlaceCompare({ mainMap, mapRef, styleId, styleUrl, pureB
   const [layer, setLayer] = useState<CompareLayer>("pop");
   const paintAttr = useMemo(() => profilePaintAttr(list, layer), [list, layer]);
   const colors = sideColors(isDark);
-  const side = useCallback((code: string | null): PlaceSide | null => {
+  const side = useCallback((code: string | null): Place | null => {
     const town = data && profileOf(data, code);
     return town && code && ctx ? { code, town, name: ctx.lang === "en" ? town.en : town.tw } : null;
   }, [data, ctx]);
   const a = useMemo(() => side(leftCode), [side, leftCode]);
   const b = useMemo(() => side(rightCode), [side, rightCode]);
+  const fullA = useMemo(() => a && left.town && { ...a, town: left.town }, [a, left.town]);
+  const fullB = useMemo(() => b && right.town && { ...b, town: right.town }, [b, right.town]);
+  const status = joinStatus(state.status, a ? left.status : "ready", b ? right.status : "ready");
   const mid = dividerX(vp.w);
   const fittingRef = useRef(false);
 
@@ -90,7 +95,7 @@ export default function PlaceCompare({ mainMap, mapRef, styleId, styleUrl, pureB
       )}
       {!captureMode && createPortal(
         <FeatureThemeProvider palette={isDark ? DARK_FEATURE : LIGHT_FEATURE}>
-          <Panel a={a} b={b} state={state.status} retry={retry} ctx={ctx} isDark={isDark} vw={vp.w} total={data?._schema.n_towns ?? 0} />
+          <Panel a={a} b={b} fullA={fullA} fullB={fullB} state={status} retry={retry} ctx={ctx} isDark={isDark} vw={vp.w} total={data?._schema.n_towns ?? 0} />
           {(a || b) && <MapBar layer={layer} onLayer={setLayer} paintAttr={paintAttr} isDark={isDark} vw={vp.w} />}
           {([["left", a, LEFT_DOCK_X + panelWidth(vp.w) + 12], ["right", b, mid + 12]] as const).map(([s, place, x]) => place && (
             <div key={s} className={`pc-tag${isDark ? "" : " tp-light"}`} style={{ left: x, bottom: 112, color: colors[s], borderColor: colors[s], background: isDark ? SURFACE.strong : LIGHT.surfacePanel }}>{place.name}</div>
@@ -100,7 +105,7 @@ export default function PlaceCompare({ mainMap, mapRef, styleId, styleUrl, pureB
   );
 }
 
-function HexMap({ mapRef, styleId, place, layer, isDark, paintAttr, outline }: { mapRef: RefObject<MapboxMap | null>; styleId: string; place: PlaceSide; layer: CompareLayer; isDark: boolean; paintAttr: TerritoryAttribute; outline: string }) {
+function HexMap({ mapRef, styleId, place, layer, isDark, paintAttr, outline }: { mapRef: RefObject<MapboxMap | null>; styleId: string; place: Place; layer: CompareLayer; isDark: boolean; paintAttr: TerritoryAttribute; outline: string }) {
   useTownProfileHexLayer(mapRef, styleId, { code: place.code, bbox: place.town.bbox, layer, isDark, paintAttr, padding: null, outline });
   return null;
 }
@@ -200,7 +205,7 @@ function MapBar({ layer, onLayer, paintAttr, isDark, vw }: { layer: CompareLayer
 }
 
 // ── 選鄉鎮 ─────────────────────────────────────────────────────────
-function PlacePicker({ side, place, other, options, color, isDark }: { side: Side; place: PlaceSide | null; other: PlaceSide | null; options: readonly PlaceOption[]; color: string; isDark: boolean }) {
+function PlacePicker({ side, place, other, options, color, isDark }: { side: Side; place: Place | null; other: Place | null; options: readonly PlaceOption[]; color: string; isDark: boolean }) {
   const { t } = useLocale();
   const T = useTerritoryText();
   const [open, setOpen] = useState(false);
@@ -293,7 +298,7 @@ function TableView({ table, colors }: { table: CompareTable; colors: Record<Side
   );
 }
 
-function Panel({ a, b, state, retry, ctx, isDark, vw, total }: { a: PlaceSide | null; b: PlaceSide | null; state: "loading" | "ready" | "error"; retry: () => void; ctx: ReturnType<typeof useProfileCtx>; isDark: boolean; vw: number; total: number }) {
+function Panel({ a, b, fullA, fullB, state, retry, ctx, isDark, vw, total }: { a: Place | null; b: Place | null; fullA: PlaceSide | null; fullB: PlaceSide | null; state: "loading" | "ready" | "error"; retry: () => void; ctx: ReturnType<typeof useProfileCtx>; isDark: boolean; vw: number; total: number }) {
   const { t } = useLocale();
   const T = useTerritoryText();
   const p = useFeatureTheme();
@@ -303,10 +308,10 @@ function Panel({ a, b, state, retry, ctx, isDark, vw, total }: { a: PlaceSide | 
   const headRef = useRef<HTMLHeadingElement>(null);
   const options = useMemo(() => (ctx ? placeOptions(ctx) : []), [ctx]);
   const model = useMemo(() => {
-    if (!a || !b || !ctx) return null;
-    const sections = compareSections(a, b, ctx);
-    return { sections, diffs: topDiffs(sections, a, b, ctx) };
-  }, [a, b, ctx]);
+    if (!fullA || !fullB || !ctx) return null;
+    const sections = compareSections(fullA, fullB, ctx);
+    return { sections, diffs: topDiffs(sections, fullA, fullB, ctx) };
+  }, [fullA, fullB, ctx]);
   const close = useCallback(() => compareStore.setEnabled(false), []);
   useEffect(() => {
     // 選單自己處理 Esc（preventDefault）；其餘 Esc＝結束比較

@@ -274,5 +274,7 @@
   "popup.environmentLayer.gbNoiseRound": "Mapping round",
   "popup.environmentLayer.gbNoiseRound4": "Round 4 (2022)",
   "popup.environmentLayer.gbNoiseRound3": "Wales Round 3 (2017)",
-  "popup.environmentLayer.gbNoiseNote": "Strategic noise model estimate (4 m above ground), not measured; below 55 dB not mapped"
+  "popup.environmentLayer.gbNoiseNote": "Strategic noise model estimate (4 m above ground), not measured; below 55 dB not mapped",
+  "popup.environmentLayer.licenseUnstated": "Licence not stated",
+  "popup.environmentLayer.licenseOsm": "ODbL 1.0（© OpenStreetMap contributors）"
 }

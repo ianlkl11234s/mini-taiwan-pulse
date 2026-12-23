@@ -38,7 +38,7 @@
   "legend.maritime.gridTitle": "GFW 時間別船舶グリッド",
   "legend.maritime.gridNote1": "色の階調＝0.1°グリッドごとの船舶数。不透明度は船舶数に応じて連続的に変化します",
   "legend.maritime.gridNote2": "全体のタイムラインに合わせてUTCの正時で切り替わります",
-  "legend.maritime.hourlyStopped": "2026-08-25 以降は更新停止：GFW データの利用条件を確認するまで収集を一時停止しており、既存データは引き続き閲覧できます。",
+  "legend.maritime.hourlyStopped": "データは 2026-10-29（UTC）まで。Global Fishing Watch が 2026-11-03 から船舶別の細密グリッドデータの提供を一時停止しているため更新が止まっています（再開日は未公表）。",
   "legend.maritime.dataWindow": "データ期間 {range}（UTC）",
   "legend.maritime.latestComplete": "最新の完全な日 {label}",
   "legend.maritime.gridOutOfWindow": "⚠ 現在の時刻はデータ期間外のため、レイヤーをフェードアウトしています",

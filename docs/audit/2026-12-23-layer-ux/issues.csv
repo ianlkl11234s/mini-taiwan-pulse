@@ -1,0 +1,130 @@
+﻿圖層,國家,名稱,檢查項,問題
+krBridges,KR,橋梁,靜態檔,world/kr_bridges.pmtiles
+krSpeedCameras,KR,無人交通取締攝影機,靜態檔,world/kr_speed_cameras.pmtiles
+krStreetTrees,KR,行道樹,靜態檔,world/kr_street_trees.pmtiles
+ieStateAssets,IE,國有登記土地,靜態檔,world/ie_state_assets.pmtiles
+ieRiverFloodExtents,IE,河川淹水範圍（NIFM）,靜態檔,world/ie_river_flood_extents_c_0020.pmtiles、world/ie_river_flood_extents_c_0100.pmtiles、world/ie_river_flood_extents_c_1000.pmtiles
+ieHeritageSites,IE,文化資產（考古遺址、建築遺產）,靜態檔,world/ie_heritage_sites.pmtiles
+ieSoils,IE,全國土壤圖（SIS 1:250k）,靜態檔,world/ie_soils.pmtiles
+ieZoning,IE,土地使用分區,靜態檔,world/ie_zoning.pmtiles
+iePlanningApplications,IE,規劃申請案,靜態檔,world/ie_planning_applications.pmtiles
+ieNoiseMaps,IE,策略噪音地圖,靜態檔,world/ie_noise_maps_lden.pmtiles、world/ie_noise_maps_lnight.pmtiles
+newsEvents,TW,新聞事件,血緣,news_events no_process
+urbanZoningTaipei,TW,北市土地使用分區,血緣,urban_zoning_taipei no_process
+religionOtherWorship,TW,其他宗教場所,血緣,other_worship no_process
+religionTop100,TW,宗教百景,血緣,top100 no_process
+fireHydrants,TW,消防栓,血緣,hydrants no_process
+fireEvents,TW,火災歷史,血緣,fire_incidents no_process
+fireLatest,TW,火災最新年度,血緣,fire_incidents no_process
+gfwHourlyGrid,WORLD,GFW 小時船舶網格,靜態檔,gfw_hourly_grid_poc/manifest.json
+gfwHourlyGrid,WORLD,GFW 小時船舶網格,畫面,資料只到 2026-08-20，打開是空的（VIS-FIX-1 ⑥）
+gfwHourlyTracks,WORLD,GFW 小時近似航跡,靜態檔,gfw_hourly_tracks_poc/manifest.json
+gfwHourlyTracks,WORLD,GFW 小時近似航跡,畫面,資料只到 2026-08-20，打開是空的（VIS-FIX-1 ⑥）
+jpAdminPrefecture,JP,都道府縣界,血緣,jp_admin_boundaries no_process
+jpAdminBoundaries,JP,市區町村界,血緣,jp_admin_boundaries no_process
+jpStations,JP,車站,血緣,jp_stations no_process
+jpAirports,JP,機場,血緣,jp_airports no_process
+jpRailways,JP,鐵道路線,血緣,jp_railways no_process
+bridgeRainThresholds,TW,一級監控橋梁參考雨量,血緣,rain_gauge_stations no_process
+jpSchools,JP,學校,血緣,jp_schools no_process
+jpPopulationMesh1km,JP,人口網格,血緣,jp_population_mesh_1km no_process
+ooklaMobilePerformance,WORLD,Ookla 行動網路效能格網,血緣,network_performance_grid no_process
+ooklaFixedPerformance,WORLD,Ookla 固定網路效能格網,血緣,network_performance_grid no_process
+ooklaMobileTaiwan,TW,Ookla 台灣行動細格,血緣,network_performance_grid_tw no_process
+ooklaFixedTaiwan,TW,Ookla 台灣固定網路細格,血緣,network_performance_grid_tw no_process
+tourHotSpringZones,TW,溫泉露頭區,血緣,hot_spring_zone no_process
+tourVisitorStats,TW,主要觀光據點遊客人數,血緣,visitor_stats no_process
+welfareNursingHomes,TW,護理機構,血緣,nursing_homes no_process
+welfareElderlyHomes,TW,老人住宿機構,血緣,elderly_care_homes no_process
+welfareDisability,TW,身障福利機構,血緣,disability_facilities no_process
+welfareLtcInstitutions,TW,長照立案機構,血緣,ltc_institutions no_process
+welfareChildcare,TW,托嬰中心,血緣,childcare_centers no_process
+welfareChildServices,TW,兒少服務,血緣,child_services no_process
+welfareGovOffices,TW,公部門社福據點,血緣,welfare_service_centers no_process
+welfareMentalHealth,TW,心理衛生機構,血緣,mental_health_facilities no_process
+welfareSocialWorkOrgs,TW,社福團體,血緣,social_work_orgs no_process
+jpCanopyHeight,JP,樹冠高度,血緣,canopy dangling_upstream
+courtJurisdiction,TW,法院管轄區,血緣,court_jurisdictions no_process
+indicators,TW,人口指標,血緣,county_indicators_yearly no_process
+youbikeFullness,TW,YouBike 有車率,血緣,youbike_baselines no_process
+factoryDensityGrid,TW,生產中工廠密度,靜態檔,business_registry/factory_density_1500m_202606.pmtiles、business_registry/factory_density_450m_202606.pmtiles
+manufacturingCompanyDensityGrid,TW,製造業公司登記密度,靜態檔,business_registry/manufacturing_company_density_1500m_202608.pmtiles、business_registry/manufacturing_company_density_450m_202608.pmtiles
+regulatedFacilityDensityGrid,TW,列管設施密度,靜態檔,business_registry/regulated_facility_density_1500m_20260818.pmtiles、business_registry/regulated_facility_density_450m_20260818.pmtiles
+jpBuildingHeight,JP,建物高度,血緣,building_grid dangling_upstream
+urbanZoningNewTaipei,TW,新北土地使用分區,血緣,urban_zoning_newtaipei no_process
+landslideDodAreas,TW,大規模崩塌潛勢區,血緣,landslide_dod_areas no_process
+landslideDodImpact,TW,大規模崩塌影響範圍,血緣,landslide_dod_impact no_process
+landslideAnnual,TW,年度全島崩塌地,血緣,landslide_annual_swcb no_process
+indigenousTribes,TW,原住民族部落,血緣,indigenous_tribes no_process
+indigenousIsolationRisk,TW,原鄉易成孤島地區,血緣,indigenous_isolation_risk_areas no_process
+indigenousRegions,TW,原住民族地區（55 鄉鎮）,血緣,indigenous_townships_55 no_process
+agriRuralCommunityVillages,TW,農村社區分類（村里）,血緣,rural_community_villages no_process
+provincialRoadSigns,TW,省道交通標誌,血緣,provincial_road_signs no_process
+provincialRoadMileposts,TW,省道里程牌,血緣,provincial_road_mileposts no_process
+freewayTrafficSigns,TW,國道交通標誌,血緣,freeway_traffic_signs no_process
+freewayInterchanges,TW,國道交流道,血緣,freeway_interchanges no_process
+freewayEcoSensitive,TW,國道生態敏感路段,血緣,freeway_eco_sensitive_sections no_process
+provincialRoadMonitored,TW,省道防救災監控路段,血緣,provincial_road_monitored_sections no_process
+provincialRoadEmergencyBays,TW,省道緊急避車彎,血緣,provincial_road_emergency_bays no_process
+floodDisasterPointsNcdr,TW,淹水災點（NCDR）,血緣,flood_disaster_points_ncdr no_process
+taipeiWaterloggingHistory,TW,臺北市歷年積水範圍,血緣,taipei_waterlogging_history no_process
+swcbDisasterPhotoPoints,TW,土砂災害照片點位,血緣,swcb_disaster_photo_points no_process
+cetaceanStrandings,TW,鯨豚擱淺,血緣,cetacean_strandings no_process
+beachWaterQuality,TW,海水浴場水質,血緣,beach_water_quality no_process
+marineMicroplastics,TW,海洋微塑膠調查站,血緣,marine_microplastics_survey no_process
+namrEdnaSurveySites,TW,環境 DNA 調查站位,血緣,namr_edna_survey_sites no_process
+marineEcologicalMonitoringSites,TW,全海域生態系調查點位,血緣,marine_ecological_monitoring_sites no_process
+coastalAreaExtents,TW,海岸地區範圍（111 年版）,血緣,coastal_area_extents no_process
+artificialReefCenters,TW,人工魚礁區（中心位置）,血緣,artificial_reef_areas no_process
+protectedReefCenters,TW,保護礁區（中心位置）,血緣,protected_reef_areas no_process
+exclusiveFisheryRightAreas,TW,專用漁業權範圍,血緣,fishery_rights no_process
+twcServiceOffices,TW,台水廠所,血緣,twc_service_offices no_process
+twcWaterFacilities,TW,台水淨水設施,血緣,twc_water_facilities no_process
+taisugarSugarMills,TW,台糖糖廠據點,血緣,taisugar_sugar_mills no_process
+securitiesFuturesInstitutions,TW,證券期貨據點,血緣,securities_futures_institutions no_process
+insuranceInstitutions,TW,保險公司與保險代理人,血緣,insurance_institutions no_process
+placeNames,TW,臺灣地名,血緣,place_names_moi no_process
+triangulationPoints,TW,三角點,血緣,triangulation_points_moi no_process
+wraDredgingPoints,TW,河川疏濬工程,血緣,wra_dredging_points no_process
+riversideTreesTaipei,TW,河濱喬木,血緣,riverside_trees_taipei no_origin
+waterFacilities,TW,水利設施,血緣,water_facilities_osm no_process
+waterMonitorStations,TW,監測站,血緣,rain_gauge_stations no_process
+waterReservoirs,TW,水庫,血緣,reservoir_storage_wra no_process
+rainGauge,TW,即時雨量,血緣,rain_gauge_stations no_process
+iotWraStructure,TW,IoT 水工結構,血緣,dam_weirs_wra no_process
+taipeiPumb,TW,北市抽水站,血緣,pump_stations_wra no_process
+waterProtectionZones,TW,自來水保護區與地下水管制,血緣,water_zones_wra no_process
+wasteScheduleNote,TW,表定音符,血緣,waste_collection_routes no_process
+wasteCleaningSquads,TW,清潔隊,血緣,waste_cleaning_squads no_process
+wasteStopsStatic,TW,全台清運點位（靜態）,血緣,waste_collection_stops no_process
+wdClothes,TW,衣物回收箱,畫面,正式站打開沒有任何點；已修，待發版複驗
+wfIncinerator,TW,焚化爐,血緣,waste_facilities no_process
+wfLandfill,TW,衛生掩埋場,血緣,waste_facilities no_process
+wfLandfillCoastal,TW,濱海掩埋場,血緣,waste_facilities no_process
+wfTransfer,TW,轉運站,血緣,waste_facilities no_process
+wfMedical,TW,醫療廢棄物,血緣,waste_facilities no_process
+wfMonitoring,TW,地下水監測井,血緣,waste_facilities no_process
+wfRecycling,TW,資源回收廠,血緣,waste_facilities no_process
+wfScrapYard,TW,廢車 / 廢金屬,血緣,waste_facilities no_process
+wfScrapYard,TW,廢車 / 廢金屬,畫面,正式站打開沒有任何點；已修，待發版複驗
+wfOther,TW,其他事廢設施,血緣,waste_facilities no_process
+agriPOI,TW,休農場 / 田媽媽 / 特色農旅,血緣,agritourism_certified_2024 no_process
+agriRetail,TW,農產零售商,血緣,agri_retail_companies no_process
+agriProduceWholesale,TW,蔬果批發商,血緣,produce_wholesale_companies no_process
+agriWholesaleMarket,TW,農產批發市場,血緣,agri_wholesale_market_companies no_process
+aquacultureWaterUnion,TW,魚塭·整合版（官方∪衛星）,血緣,aquaculture_water_sat_union no_process
+agriLeisureFarmZones,TW,休閒農業區,血緣,leisure_farm_zones_2025 no_process
+agriRuralRegen,TW,農村再生社區,血緣,rural_regen_communities_2025 no_process
+agriSoil,TW,全台土壤分類,血緣,soil_map_national no_process
+agriSoilFertility,TW,土壤肥力,血緣,soil_fertility_grid_250m no_process
+osmExpressway,TW,快速道路,血緣,osm_expressway no_process
+powerLinesGlow,TW,高壓輸電線 Bloom 測試,血緣,osm_power_lines no_process
+substationEhvGlow,TW,變電所 EHV Bloom 測試,血緣,osm_substations no_process
+geothermalWells,TW,地熱井,血緣,geothermal_wells no_process
+renewablePermitsNational,TW,全國太陽光電施工許可,血緣,renewable_permits_nlsc_geocoded no_process
+islandPowerGrid,,,血緣,island_power_grid no_process
+osmSolarFarms,,,血緣,osm_solar_farms no_process
+osmPowerPlantsStatic,,,血緣,osm_power_plants no_process
+medICUBeds,,,血緣,medicubeds no_license；medicubeds no_origin；medicubeds no_process
+medICUBeds,,,來源顯示,來源表沒有機關或授權，也沒有對應資料目錄
+krRenewables,KR,再生能源點,血緣,kr_renewables no_process

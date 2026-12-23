@@ -74,7 +74,7 @@ import { US_DATA_SPECS } from "./usDataLayers";
 import type { UsDataKey } from "./usDataKeys";
 import { UST_DATA_SPECS, UST_NAME, type UstCc } from "./ustDataLayers";
 import type { UstAreaKey, UstDataKey } from "./ustDataKeys";
-import { Cigarette, Wifi, Video, Radio, Network, LandPlot, TrainFront, TrainTrack, Factory, Church, Landmark, HeartHandshake, Sparkles, Camera, Cross, Briefcase, Flower, Grid3x3, Building2, CalendarDays, Theater, Library, Truck, Droplet, Flame, Timer, FlaskConical, Radiation, LayoutGrid, ShieldCheck, Trash2, PlaneTakeoff, Cable, Store, Mail, PackageCheck, Users, BookOpen, ShoppingBasket, Toilet, GraduationCap, Activity, Trees, Droplets, ThermometerSun, Mountain, Castle, PartyPopper, FerrisWheel, Tent, BedDouble, UtensilsCrossed, School, University, Accessibility, Map, Shapes, Baby, BarChart3, Shield, TreePine, Sprout, Ruler, Hammer, MapPin, Signal, Waves, Route, Footprints, PawPrint, Coins, Hospital, Stethoscope, Pill, HeartPulse, Clock, AlertCircle, ShieldAlert, AlertTriangle, Crosshair, Hexagon, Gavel, Scale, Lock, MapPinned, Search, Anchor, Bike, Tornado, Wind, Cloud, Lightbulb, CloudRain, Rewind, CloudLightning, Atom, Satellite, CloudSun, Thermometer, Moon, Sunset, MessageSquareWarning, CircleDot, Car, Biohazard, TreePalm, TreeDeciduous, Flower2, GitBranch, Dam, Gauge, Container, Brush, Recycle, Shirt, Battery, ShoppingCart, Warehouse, Fish, Layers, Plane, Ban, Bus, Ship, Receipt, Coffee, SquareParking, CircleParking, Zap, Power, Spline, TowerControl, Fuel, PlugZap, Sun, Bed, Radar, Volume2, Syringe, TestTube, ShieldPlus, Wine, MonitorSmartphone, Handshake, CigaretteOff, Package, House, CarFront, Siren, Construction, Leaf, Milestone, Shovel, Signpost, TrafficCone, Turtle, TrendingDown, BrickWall, Ticket, HousePlus, CreditCard, TrendingUp, Umbrella, Languages, Vote, Mailbox, Motorbike, ScanSearch, RadioTower, ArrowLeftRight, MountainSnow, Snowflake, CableCar } from "lucide-react";
+import { Cigarette, Wifi, Video, Radio, Network, LandPlot, TrainFront, TrainTrack, Factory, Church, Landmark, HeartHandshake, Sparkles, Camera, Cross, Briefcase, Flower, Grid3x3, Building2, CalendarDays, Theater, Library, Truck, Droplet, Flame, Timer, FlaskConical, Radiation, LayoutGrid, ShieldCheck, Trash2, PlaneTakeoff, Cable, Store, Mail, PackageCheck, Users, BookOpen, ShoppingBasket, Toilet, GraduationCap, Activity, Trees, Droplets, ThermometerSun, Mountain, Castle, PartyPopper, FerrisWheel, Tent, BedDouble, UtensilsCrossed, School, University, Accessibility, Map, Shapes, Baby, BarChart3, Shield, TreePine, Sprout, Ruler, Hammer, MapPin, Signal, Waves, Route, Footprints, PawPrint, Coins, Hospital, Stethoscope, Pill, HeartPulse, Clock, AlertCircle, ShieldAlert, AlertTriangle, Crosshair, Hexagon, Gavel, Scale, Lock, MapPinned, Search, Anchor, Bike, Tornado, Wind, Cloud, Lightbulb, CloudRain, Rewind, CloudLightning, Atom, Satellite, CloudSun, Thermometer, Moon, Sunset, MessageSquareWarning, CircleDot, Car, Biohazard, TreePalm, TreeDeciduous, Flower2, GitBranch, Dam, Gauge, Container, Brush, Recycle, Shirt, Battery, ShoppingCart, Warehouse, Fish, Layers, Plane, Ban, Bus, Ship, Receipt, Coffee, SquareParking, CircleParking, Zap, Power, Spline, TowerControl, Fuel, PlugZap, Sun, Radar, Volume2, Syringe, TestTube, ShieldPlus, Wine, MonitorSmartphone, Handshake, CigaretteOff, Package, House, CarFront, Siren, Construction, Leaf, Milestone, Shovel, Signpost, TrafficCone, Turtle, TrendingDown, BrickWall, Ticket, HousePlus, CreditCard, TrendingUp, Umbrella, Languages, Vote, Mailbox, Motorbike, ScanSearch, RadioTower, ArrowLeftRight, MountainSnow, Snowflake, CableCar, DoorOpen, FileText, Tag, Map as MapIcon, UsersRound } from "lucide-react";
 import type { LayerVisibility, FeatureInfo } from "../types";
 import type { UpstreamRef } from "./upstreamRegistry";
 import type { StatisticsLevel } from "./regionalStatisticsLoader";
@@ -679,6 +679,42 @@ const US_DATA_ENTRY_META: Record<UsDataKey, { theme: string; group: string; zh: 
     description: "美國 B／C／D 級管制空域 1,270 面與禁航、限制、軍事作業、警告、警戒、危險區 1,513 面，共 2,783 面（FAA AIS 2026-12-15 擷取；僅供檢視，不可用於飛行）", processing: "FAA Class_Airspace（取 B／C／D，不含 E 級 4,336 筆與重複的特殊用途型別）與 Special_Use_Airspace；排除屬地、加拿大、墨西哥、巴哈馬等外國空域（B／C／D 只收 CLASS 型）；座標簡化 0.0005 度（約 50 m）；PMTiles areas z3–11", note: "授權未明示（聯邦政府作品）；不含 E 級與臨時空域" },
   usFuelStations: { theme: "能源", group: "加油站", zh: "加油站", alt: "Gas Stations", icon: Fuel, dataset: "us_fuel_stations", topics: ["美國", "能源", "加油站", "Overture"],
     description: "美國加油站 170,712 處（Overture Places，非官方；放大後顯示）", processing: "Overture places gas_station／fueling_station／truck_gas_station；郡面空間判定；PMTiles stations z6–12", note: "CDLA-Permissive-2.0；非官方" },
+  usSchools: { theme: "教育", group: "學校", zh: "學校", alt: "Schools", icon: School, dataset: "us_schools", topics: ["美國", "教育", "學校"],
+    description: "美國公私立中小學與大專院校 128,248 所（2024-25／2023-24 學年）", processing: "全國教育統計中心公立、私立與大專名冊合併，同點同名併點；州郡以空間判定", note: "公有領域；屬地不含" },
+  usCampuses: { theme: "教育", group: "校地", zh: "大專校地", alt: "College Campuses", icon: GraduationCap, dataset: "us_campuses", topics: ["美國", "教育", "大專", "校地"],
+    description: "美國大專校地範圍 5,796 面（HIFLD 存檔 2025-08）", processing: "取 2025-08 存檔的大專校地面，排除屬地", note: "CC BY 4.0；僅大專，不含中小學校地" },
+  usSchoolDistricts: { theme: "教育", group: "學區", zh: "學區", alt: "School Districts", icon: MapPinned, dataset: "us_school_districts", topics: ["美國", "教育", "學區"],
+    description: "美國學區界線 13,305 面（統一 10,856、小學 1,971、中學 478；2025 年版）", processing: "人口普查局 2025 年簡化版學區界線", note: "公有領域；三類互相重疊，預設只開統一學區" },
+  usChildcare: { theme: "社福長照", group: "托育", zh: "托育中心", alt: "Child Care Centers", icon: Baby, dataset: "us_childcare", topics: ["美國", "社福", "托育", "幼兒"],
+    description: "美國托育機構 122,158 處（HIFLD 存檔 2025-08；不含家庭式托育）", processing: "排除家庭式托育與人名住所後併點", note: "CC BY 4.0；不含住址電話" },
+  usLongTermCare: { theme: "社福長照", group: "長照住宿", zh: "長照住宿機構", alt: "Nursing & Assisted Living", icon: BedDouble, dataset: "us_long_term_care", topics: ["美國", "社福", "長照", "護理之家"],
+    description: "美國護理之家與協助生活機構 42,600 處（聯邦認證名單 2026-11＋存檔 2025-08）", processing: "聯邦認證名單與存檔合併併點；8 床以下協助生活不出點位", note: "公有領域／CC BY 4.0" },
+  usHospitals: { theme: "醫療", group: "點位", zh: "醫院", alt: "Hospitals", icon: Hospital, dataset: "us_hospitals", topics: ["美國", "醫療", "醫院"],
+    description: "美國醫院 8,353 家（存檔 2025-08＋地質調查局名冊；急診與星等取自聯邦醫療保險名單）", processing: "兩來源依距離與名稱配對併點", note: "公有領域／CC BY 4.0" },
+  usHealthCenters: { theme: "醫療", group: "點位", zh: "社區健康中心", alt: "Community Health Centers", icon: Stethoscope, dataset: "us_health_centers", topics: ["美國", "醫療", "社區健康中心"],
+    description: "美國聯邦資助社區健康中心服務據點 17,585 處", processing: "衛生資源服務署據點名冊併點", note: "公有領域" },
+  usHivCare: { theme: "醫療", group: "點位", zh: "愛滋照護機構", alt: "HIV Care Providers", icon: HeartHandshake, dataset: "us_hiv_care", topics: ["美國", "醫療", "愛滋", "照護"],
+    description: "美國接受聯邦愛滋照護補助的機構 2,137 處（2023 通報年度）", processing: "衛生資源服務署組織名冊併點", note: "公有領域；組織層級名冊" },
+  usShelters: { theme: "民防避難", group: "避難設施", zh: "避難收容場所名冊", alt: "Shelter Directory", icon: Tent, dataset: "us_shelters", topics: ["美國", "防災", "避難", "收容"],
+    description: "美國避難收容場所名冊 68,098 處（存檔 2025-08；事前登錄，不代表目前開放）", processing: "國家收容系統名冊併點，不含聯絡資料", note: "CC BY 4.0；各州涵蓋不均" },
+  usPolice: { theme: "執法治安", group: "警政", zh: "警察機關", alt: "Police Agencies", icon: Shield, dataset: "us_police", topics: ["美國", "治安", "警察"],
+    description: "美國警察機關據點 25,903 處（存檔 2025-08＋地質調查局名冊）", processing: "兩來源依距離與名稱配對併點", note: "公有領域／CC BY 4.0" },
+  usCourtsPrisons: { theme: "執法治安", group: "司法矯正", zh: "監所與法院", alt: "Prisons & Courthouses", icon: Scale, dataset: "us_courts_prisons", topics: ["美國", "司法", "監獄", "法院"],
+    description: "美國監獄 1,852、法院 3,654 與監所範圍 5,933 面", processing: "監獄與法院取地質調查局、監所範圍取存檔 2025-08", note: "公有領域／CC BY 4.0" },
+  usBorderCrossings: { theme: "交通", group: "口岸", zh: "陸路邊境口岸", alt: "Land Border Crossings", icon: DoorOpen, dataset: "us_border_crossings", topics: ["美國", "交通", "邊境", "口岸"],
+    description: "美國陸路邊境口岸 110 處與近 12 個月入境量（2025-11 至 2026-10）", processing: "運輸統計局月資料彙整為近 12 個月", note: "公有領域；只有陸路入境" },
+  usPlaceNames: { theme: "底圖", group: "地名 Gazetteer", zh: "地名", alt: "Place Names", icon: Tag, dataset: "us_place_names", topics: ["美國", "地名", "聚落"],
+    description: "美國官方地名 959,247 筆（2026-12-08 版；預設只開聚落）", processing: "地質調查局地名檔分五大類", note: "公有領域；屬地不含" },
+  usUrbanAreas: { theme: "人口社經", group: "都市紋理", zh: "都市區範圍", alt: "Urban Areas", icon: Building2, dataset: "us_urban_areas", topics: ["美國", "都市", "人口"],
+    description: "美國都市化範圍 2,612 區（2020 普查定義；人口 2020–2024 估計）", processing: "普查局都市區界線接人口估計", note: "公有領域" },
+  usTopoIndex: { theme: "底圖", group: "歷史地圖", zh: "歷史地形圖索引", alt: "Historical Topo Map Index", icon: MapIcon, dataset: "us_historical_topo_index", topics: ["美國", "歷史地圖", "地形圖"],
+    description: "美國歷史地形圖圖幅索引 70,741 幅（1879–2006；附官方下載連結）", processing: "掃描清單依比例尺與圖幅範圍彙整，不下載影像", note: "公有領域" },
+  usTribalAreas: { theme: "人口社經", group: "原住民族", zh: "原住民族地區", alt: "Tribal Areas", icon: UsersRound, dataset: "us_tribal_areas", topics: ["美國", "原住民", "保留地"],
+    description: "美國原住民族相關統計地區 704 處（2025 年版；不等於法定信託土地）", processing: "普查局原住民族地區界線", note: "公有領域" },
+  usFireStations: { theme: "消防", group: "點位", zh: "消防站與 EMS 站", alt: "Fire & EMS Stations", icon: Flame, dataset: "us_fire_ems_stations", topics: ["美國", "消防", "緊急救護"],
+    description: "美國消防站與緊急醫療站 51,864 處", processing: "地質調查局公共建物名冊取消防與救護", note: "公有領域；來源不分兩類" },
+  usSnapRetailers: { theme: "基礎建設", group: "公共生活", zh: "食物券可用店家", alt: "SNAP Retailers", icon: Store, dataset: "us_snap_retailers", topics: ["美國", "食物券", "零售"],
+    description: "美國可使用食物券（SNAP）的零售店 246,140 家（不是社福據點）", processing: "農業部食物營養局店家清單併同點重複紀錄", note: "授權未明示" },
 };
 const US_DATA_MANIFEST_ENTRIES = Object.fromEntries(US_DATA_SPECS.map((spec) => {
   const m = US_DATA_ENTRY_META[spec.key];
@@ -708,6 +744,131 @@ const STATIC_LAYER_MANIFEST = {
   // ══════════════════════════════════════════════════════════════
   // 🇺🇸 美國 United States（2026-11-25 第 0–1 波：C001 行政邊界、C023 人口；其餘 9 層由 US_DATA_MANIFEST_ENTRIES 派生）
   // ══════════════════════════════════════════════════════════════
+  usCountySocioeconomic: {
+    key: "usCountySocioeconomic",
+    country: "US", section: { theme: "人口社經", group: "社經" },
+    ...layerName({ zh: "郡社經指標", alt: "County Socioeconomics" }),
+    expandable: true,
+    color: "#f59e0b",
+    icon: Users,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "us_county_socioeconomic", confidence: "HIGH" }],
+      processing: "人口普查局抽樣估計、農業部城鄉分類、疾病管制中心脆弱度依郡碼合併",
+      note: "公有領域；缺值不補 0",
+    },
+    dataClass: "D",
+    source: {
+      kind: "custom",
+      note: "useUsCountyMetricLayer 自建 mapbox-pmtiles source；source-layer=county_socioeconomic",
+      staticAssets: ["./world/us_county_socioeconomic.pmtiles"],
+    },
+    legend: "usCountySocioeconomic",
+    popup: "usCountySocioeconomic",
+    params: { count: 2, kinds: ["select", "slider"] },
+    description: "美國 3,144 郡城鄉分類、家戶所得、貧窮率、社會脆弱度（單選切換）",
+    topics: ["美國", "社經", "所得", "貧窮", "城鄉"],
+  },
+  usCountyHousing: {
+    key: "usCountyHousing",
+    country: "US", section: { theme: "人口社經", group: "住宅" },
+    ...layerName({ zh: "郡住宅指標", alt: "County Housing" }),
+    expandable: true,
+    color: "#38bdf8",
+    icon: House,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "us_county_housing", confidence: "HIGH" }],
+      processing: "人口普查局、住房部、聯邦住房金融署資料依郡碼合併",
+      note: "公有領域；缺值不補 0",
+    },
+    dataClass: "D",
+    source: {
+      kind: "custom",
+      note: "useUsCountyMetricLayer 自建 mapbox-pmtiles source；source-layer=county_housing",
+      staticAssets: ["./world/us_county_housing.pmtiles"],
+    },
+    legend: "usCountyHousing",
+    popup: "usCountyHousing",
+    params: { count: 2, kinds: ["select", "slider"] },
+    description: "美國 3,144 郡租金、房價、房價指數年增率、自有住宅總值與建照戶數（單選切換）",
+    topics: ["美國", "住宅", "租金", "房價", "建照"],
+  },
+  usNibrsCounty: {
+    key: "usNibrsCounty",
+    country: "US", section: { theme: "執法治安", group: "犯罪通報" },
+    ...layerName({ zh: "各郡犯罪通報", alt: "County Crime Reporting" }),
+    expandable: true,
+    color: "#38bdf8",
+    icon: FileText,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "us_nibrs_county", confidence: "HIGH" }],
+      processing: "聯邦調查局事件報告依警察機關所在郡加總",
+      note: "公有領域；沒通報的郡不補 0",
+    },
+    dataClass: "D",
+    source: {
+      kind: "custom",
+      note: "useUsCountyMetricLayer 自建 mapbox-pmtiles source；source-layer=counties",
+      staticAssets: ["./world/us_nibrs_county.pmtiles"],
+    },
+    legend: "usNibrsCounty",
+    popup: "usNibrsCounty",
+    params: { count: 2, kinds: ["select", "slider"] },
+    description: "美國各郡 2024 犯罪通報涵蓋狀態、件數與比率（不可當治安排名）",
+    topics: ["美國", "治安", "犯罪通報"],
+  },
+  usPresident2024: {
+    key: "usPresident2024",
+    country: "US", section: { theme: "人口社經", group: "選區" },
+    ...layerName({ zh: "2024 總統選舉（郡）", alt: "2024 Presidential Election" }),
+    expandable: true,
+    color: "#d6604d",
+    icon: Vote,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "us_president_2024_county", confidence: "HIGH" }],
+      processing: "投票所資料加總到郡，逐州和官方總數核對",
+      note: "授權未明示；228 郡留空",
+    },
+    dataClass: "D",
+    source: {
+      kind: "custom",
+      note: "useUsCountyMetricLayer 自建 mapbox-pmtiles source；source-layer=president_2024",
+      staticAssets: ["./world/us_president_2024_county.pmtiles"],
+    },
+    legend: "usPresident2024",
+    popup: "usPresident2024",
+    params: { count: 1, kinds: ["slider"] },
+    description: "美國 2024 總統選舉各郡兩黨得票率差距",
+    topics: ["美國", "選舉"],
+  },
+  usLegislativeDistricts: {
+    key: "usLegislativeDistricts",
+    country: "US", section: { theme: "人口社經", group: "選區" },
+    ...layerName({ zh: "國會與州議會選區", alt: "Legislative Districts" }),
+    expandable: true,
+    color: "#f472b6",
+    icon: Landmark,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "us_legislative_districts", confidence: "HIGH" }],
+      processing: "普查局 2026 年版選區界線裁水域並簡化",
+      note: "公有領域",
+    },
+    dataClass: "D",
+    source: {
+      kind: "custom",
+      note: "useUsLegislativeLayers 自建 mapbox-pmtiles source；source-layer=congress／state_upper／state_lower",
+      staticAssets: ["./world/us_legislative_districts.pmtiles"],
+    },
+    legend: "usLegislativeDistricts",
+    popup: "usLegislativeDistricts",
+    params: { count: 2, kinds: ["select", "slider"] },
+    description: "美國聯邦眾議院（第 120 屆界線）436、州參議院 1,942、州眾議院 4,833 選區（單選切換）",
+    topics: ["美國", "選區", "國會", "州議會"],
+  },
   usAdminBoundaries: {
     key: "usAdminBoundaries",
     country: "US", section: { theme: "底圖", group: "行政邊界" },
@@ -1955,6 +2116,212 @@ const STATIC_LAYER_MANIFEST = {
     topics: ["稅務", "國稅局", "稅捐稽徵處", "報稅", "便民據點"],
   },
   // ── 台灣圖層延伸 B7（2026-11-21）──
+  // 台灣圖層補洞第一批（2026-12-23）
+  pollutionPetitionHotspots: {
+    key: "pollutionPetitionHotspots", country: "TW", section: { theme: "環境氣候 Environment", group: "環境污染" }, ...layerName({ zh: "公害陳情熱區", alt: "Pollution Complaint Hotspots" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.pollutionPetitionHotspots, icon: MessageSquareWarning,
+    upstream: { status: "verified", datasets: [{ datasetId: "pollution_petition_hotspots", confidence: "HIGH" }], processing: "analytics pipelines/shared/tw_layer_fill/build.py pollution_petition_hotspots：data.gov.tw 6392（2026-12-23 下載）正規化後切 PMTiles" },
+    dataClass: "B", source: [
+      { kind: "pmtiles", sourceId: "pollution-petition-hotspots", url: "./environment/pollution_petition_hotspots_20261223.pmtiles", sourceLayer: "pollution_petition_hotspots", minzoom: 6, maxzoom: 13 },
+      { kind: "pmtiles", sourceId: "pollution-petition-hotspots-points", url: "./environment/pollution_petition_hotspots_20261223_points.pmtiles", sourceLayer: "pollution_petition_hotspots_points", minzoom: 4, maxzoom: 12 },
+    ],
+    legend: "pollutionPetitionHotspots", popup: "pollutionPetitionHotspots", params: { count: 4, kinds: ["select", "select", "slider", "slider"] },
+    description: "環境部公害陳情熱區：陳情比率較高的 500 公尺網格，可切換 2024 上半年到 2026 年 11 月。",
+    topics: ["公害陳情", "污染", "環境部"],
+  },
+  airQualityZones: {
+    key: "airQualityZones", country: "TW", section: { theme: "環境氣候 Environment", group: "空品" }, ...layerName({ zh: "空氣品質區", alt: "Air Quality Zones" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.airQualityZones, icon: Wind,
+    upstream: { status: "verified", datasets: [{ datasetId: "air_quality_zones", confidence: "HIGH" }], processing: "analytics pipelines/shared/tw_layer_fill/build.py air_quality_zones：data.gov.tw 6380（2026-12-23 下載）正規化後切 PMTiles" },
+    dataClass: "B", source: { kind: "pmtiles", sourceId: "air-quality-zones", url: "./environment/air_quality_zones_20261223.pmtiles", sourceLayer: "air_quality_zones", minzoom: 4, maxzoom: 11 },
+    legend: "airQualityZones", popup: "airQualityZones", params: { count: 2, kinds: ["multiSelect", "slider"] },
+    description: "環境部把台灣分成 7 個空氣品質區，空品預報與管制以此為單位。",
+    topics: ["空氣品質", "空品區", "環境部"],
+  },
+  airPollutionControlZones: {
+    key: "airPollutionControlZones", country: "TW", section: { theme: "環境氣候 Environment", group: "空品" }, ...layerName({ zh: "空氣污染防制區等級", alt: "Air Pollution Control Zone Classes" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.airPollutionControlZones, icon: Wind,
+    upstream: { status: "verified", datasets: [{ datasetId: "air_pollution_control_zones", confidence: "HIGH" }], processing: "analytics pipelines/shared/tw_layer_fill/build.py air_pollution_control_zones：data.gov.tw 6379（2026-12-23 下載）正規化後切 PMTiles" },
+    dataClass: "B", source: { kind: "pmtiles", sourceId: "air-pollution-control-zones", url: "./environment/air_pollution_control_zones_20261223.pmtiles", sourceLayer: "air_pollution_control_zones", minzoom: 4, maxzoom: 11 },
+    legend: "airPollutionControlZones", popup: "airPollutionControlZones", params: { count: 2, kinds: ["select", "slider"] },
+    description: "各縣市細懸浮微粒、懸浮微粒、臭氧的空氣污染防制區等級（二級＝符合標準、三級＝未符合）。",
+    topics: ["空氣污染", "防制區", "PM2.5", "環境部"],
+  },
+  nationalParkHazardSpots: {
+    key: "nationalParkHazardSpots", country: "TW", section: { theme: "災害 Hazard", group: "山域事故 Mountain Rescue" }, ...layerName({ zh: "國家公園危險地點", alt: "National Park Hazard Spots" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.nationalParkHazardSpots, icon: AlertTriangle,
+    upstream: { status: "verified", datasets: [{ datasetId: "national_park_hazard_spots", confidence: "HIGH" }], processing: "analytics pipelines/shared/tw_layer_fill/build.py national_park_hazard_spots：data.gov.tw 169663（2026-12-23 下載）正規化後切 PMTiles" },
+    dataClass: "B", source: { kind: "pmtiles", sourceId: "national-park-hazard-spots", url: "./hazards/national_park_hazard_spots_20261223.pmtiles", sourceLayer: "national_park_hazard_spots", minzoom: 6, maxzoom: 13 },
+    legend: "nationalParkHazardSpots", popup: "nationalParkHazardSpots", params: { count: 3, kinds: ["multiSelect", "slider", "slider"] },
+    description: "玉山與陽明山國家公園公布的危險地點 227 處，含崩塌落石路段、急流與硫氣噴孔。",
+    topics: ["國家公園", "登山安全", "玉山", "陽明山"],
+  },
+  publicArtworks: {
+    key: "publicArtworks", country: "TW", section: { theme: "文化 Culture", group: "設施 Facilities" }, ...layerName({ zh: "公共藝術作品", alt: "Public Artworks" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.publicArtworks, icon: Brush,
+    upstream: { status: "verified", datasets: [{ datasetId: "public_artworks", confidence: "HIGH" }], processing: "analytics pipelines/shared/tw_layer_fill/build.py public_artworks：data.gov.tw 6219（2026-12-23 下載）正規化後切 PMTiles" },
+    dataClass: "B", source: { kind: "pmtiles", sourceId: "public-artworks", url: "./culture/public_artworks_20261223.pmtiles", sourceLayer: "public_artworks", minzoom: 5, maxzoom: 14 },
+    legend: "publicArtworks", popup: "publicArtworks", params: { count: 3, kinds: ["multiSelect", "slider", "slider"] },
+    description: "文化部公共藝術作品 6,179 件，可依學校、機關、交通建設等場域篩選。",
+    topics: ["公共藝術", "文化部", "藝術"],
+  },
+  indigenousReservedLand: {
+    key: "indigenousReservedLand", country: "TW", section: { theme: "原民與農村 Indigenous & Rural", group: "原住民族 Indigenous Peoples" }, ...layerName({ zh: "原住民保留地範圍", alt: "Indigenous Reserved Land" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.indigenousReservedLand, icon: LandPlot,
+    upstream: { status: "verified", datasets: [{ datasetId: "indigenous_reserved_land", confidence: "HIGH" }], processing: "analytics pipelines/shared/tw_layer_fill/build.py indigenous_reserved_land：data.gov.tw 33685（2026-12-23 下載）正規化後切 PMTiles" },
+    dataClass: "B", source: { kind: "pmtiles", sourceId: "indigenous-reserved-land", url: "./indigenous_rural/indigenous_reserved_land_20261223.pmtiles", sourceLayer: "indigenous_reserved_land", minzoom: 5, maxzoom: 13 },
+    legend: "indigenousReservedLand", popup: "indigenousReservedLand", params: { count: 1, kinds: ["slider"] },
+    description: "原住民族委員會公布的原住民保留地範圍，依地段彙整 1,117 個範圍。",
+    topics: ["原住民族", "保留地", "土地", "原民會"],
+  },
+  indigenousTraditionalTerritory: {
+    key: "indigenousTraditionalTerritory", country: "TW", section: { theme: "原民與農村 Indigenous & Rural", group: "原住民族 Indigenous Peoples" }, ...layerName({ zh: "原住民族傳統領域", alt: "Indigenous Traditional Territories" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.indigenousTraditionalTerritory, icon: LandPlot,
+    upstream: { status: "verified", datasets: [{ datasetId: "indigenous_traditional_territory", confidence: "HIGH" }], processing: "analytics pipelines/shared/tw_layer_fill/build_territory.py：原民會公告附件（SHP、PDF 範圍圖對位）與 data.gov.tw 45350 調查 KML（2026-12-23 下載）切 PMTiles" },
+    dataClass: "B", source: { kind: "pmtiles", sourceId: "indigenous-traditional-territory", url: "./indigenous_rural/indigenous_traditional_territory_20261223.pmtiles", sourceLayer: "indigenous_traditional_territory", minzoom: 5, maxzoom: 13 },
+    legend: "indigenousTraditionalTerritory", popup: "indigenousTraditionalTerritory", params: { count: 2, kinds: ["select", "slider"] },
+    description: "原民會公告的 6 處傳統領域、被撤銷的邵族公告，以及 397 個早年調查範圍（未公告）。",
+    topics: ["原住民族", "傳統領域", "部落", "土地", "原民會"],
+  },
+  coolingSpots: {
+    key: "coolingSpots", country: "TW", section: { theme: "基礎建設 Infrastructure", group: "公共生活 Public Life" }, ...layerName({ zh: "涼適點", alt: "Cooling Spots" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.coolingSpots, icon: Snowflake,
+    upstream: { status: "verified", datasets: [{ datasetId: "cooling_spots", confidence: "HIGH" }], processing: "analytics pipelines/shared/tw_layer_fill/build.py cooling_spots：data.gov.tw 177893（2026-12-23 下載）正規化後切 PMTiles" },
+    dataClass: "B", source: { kind: "pmtiles", sourceId: "cooling-spots", url: "./environment/cooling_spots_20261223.pmtiles", sourceLayer: "cooling_spots", minzoom: 5, maxzoom: 14 },
+    legend: "coolingSpots", popup: "coolingSpots", params: { count: 4, kinds: ["multiSelect", "palette", "slider", "slider"] },
+    description: "環境部 Cool map 涼適點 11,939 處：公有場館、合作店家與戶外遮蔭空間。",
+    topics: ["高溫", "避暑", "涼適點", "環境部"],
+  },
+  hakkaSites: {
+    key: "hakkaSites", country: "TW", section: { theme: "原民與農村 Indigenous & Rural", group: "客家 Hakka" }, ...layerName({ zh: "客庄景點", alt: "Hakka Village Attractions" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.hakkaSites, icon: Castle,
+    upstream: { status: "verified", datasets: [{ datasetId: "hakka_sites", confidence: "HIGH" }], processing: "analytics pipelines/shared/tw_layer_fill/build.py hakka_sites：data.gov.tw 162963（2026-12-23 下載）正規化後切 PMTiles" },
+    dataClass: "B", source: { kind: "pmtiles", sourceId: "hakka-sites", url: "./indigenous_rural/hakka_sites_20261223.pmtiles", sourceLayer: "hakka_sites", minzoom: 5, maxzoom: 13 },
+    legend: "hakkaSites", popup: "hakkaSites", params: { count: 2, kinds: ["slider", "slider"] },
+    description: "客家委員會整理的客庄旅遊景點與店家 128 處（歷史資料）。",
+    topics: ["客家", "客庄", "景點", "客委會"],
+  },
+  lifeJacketStations: {
+    key: "lifeJacketStations", country: "TW", section: { theme: "運動休閒 Sports & Leisure", group: "水域遊憩 Water Recreation" }, ...layerName({ zh: "救生衣借用站", alt: "Life Jacket Loan Stations" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.lifeJacketStations, icon: Anchor,
+    upstream: { status: "verified", datasets: [{ datasetId: "life_jacket_stations", confidence: "HIGH" }], processing: "analytics pipelines/shared/tw_layer_fill/build.py life_jacket_stations：data.gov.tw 157575（2026-12-23 下載）正規化後切 PMTiles" },
+    dataClass: "B", source: { kind: "pmtiles", sourceId: "life-jacket-stations", url: "./marine/life_jacket_stations_20261223.pmtiles", sourceLayer: "life_jacket_stations", minzoom: 5, maxzoom: 13 },
+    legend: "lifeJacketStations", popup: "lifeJacketStations", params: { count: 2, kinds: ["slider", "slider"] },
+    description: "海巡署安檢所等 60 處救生衣借用站與可借件數。",
+    topics: ["救生衣", "海巡署", "水域安全", "釣魚"],
+  },
+  groundwaterRechargeZones: {
+    key: "groundwaterRechargeZones", country: "TW", section: { theme: "水資源 Water", group: "水庫與地下水 Reservoirs & Groundwater" }, ...layerName({ zh: "地下水補注地質敏感區", alt: "Groundwater Recharge Sensitive Zones" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.groundwaterRechargeZones, icon: Droplets,
+    upstream: { status: "verified", datasets: [{ datasetId: "groundwater_recharge_zones", confidence: "HIGH" }], processing: "analytics pipelines/shared/tw_layer_fill/build.py groundwater_recharge_zones：data.gov.tw 27744（2026-12-23 下載）正規化後切 PMTiles" },
+    dataClass: "B", source: { kind: "pmtiles", sourceId: "groundwater-recharge-zones", url: "./geo/groundwater_recharge_zones_20261223.pmtiles", sourceLayer: "groundwater_recharge_zones", minzoom: 5, maxzoom: 13 },
+    legend: "groundwaterRechargeZones", popup: "groundwaterRechargeZones", params: { count: 1, kinds: ["slider"] },
+    description: "地質法公告的 6 處地下水補注地質敏感區，雨水與河水由這些地方滲入地下。",
+    topics: ["地下水", "地質敏感區", "補注區", "地調所"],
+  },
+  geologicalHeritageZones: {
+    key: "geologicalHeritageZones", country: "TW", section: { theme: "自然保育 Conservation", group: "保護區 Protected Areas" }, ...layerName({ zh: "地質遺跡地質敏感區", alt: "Geological Heritage Zones" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.geologicalHeritageZones, icon: Mountain,
+    upstream: { status: "verified", datasets: [{ datasetId: "geological_heritage_zones", confidence: "HIGH" }], processing: "analytics pipelines/shared/tw_layer_fill/build.py geological_heritage_zones：data.gov.tw 27744（2026-12-23 下載）正規化後切 PMTiles" },
+    dataClass: "B", source: [
+      { kind: "pmtiles", sourceId: "geological-heritage-zones", url: "./geo/geological_heritage_zones_20261223.pmtiles", sourceLayer: "geological_heritage_zones", minzoom: 5, maxzoom: 13 },
+      { kind: "pmtiles", sourceId: "geological-heritage-zones-points", url: "./geo/geological_heritage_zones_20261223_points.pmtiles", sourceLayer: "geological_heritage_zones_points", minzoom: 4, maxzoom: 12 },
+    ],
+    legend: "geologicalHeritageZones", popup: "geologicalHeritageZones", params: { count: 3, kinds: ["select", "slider", "slider"] },
+    description: "地質法公告的 19 處地質遺跡，例如大華壺穴、桶盤嶼玄武岩、小野柳濁流岩。",
+    topics: ["地質", "地質遺跡", "玄武岩", "壺穴", "地調所"],
+  },
+  // 台灣圖層補洞第二批（2026-12-23）
+  volcanoHazardPotential: {
+    key: "volcanoHazardPotential", country: "TW", section: { theme: "災害 Hazard", group: "地震 / 斷層" }, ...layerName({ zh: "火山災害潛勢", alt: "Volcanic Hazard Potential" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.volcanoHazardPotential, icon: Mountain,
+    upstream: { status: "verified", datasets: [{ datasetId: "volcano_hazard_potential", confidence: "HIGH" }], processing: "analytics pipelines/shared/tw_layer_fill/build2.py：data.gov.tw 162529（2026-12-23 下載）正規化後切 PMTiles" },
+    dataClass: "B", source: { kind: "pmtiles", sourceId: "volcano-hazard-potential", url: "./hazards/volcano_hazard_potential_20261223.pmtiles", sourceLayer: "volcano_hazard_potential", minzoom: 6, maxzoom: 14 },
+    legend: "volcanoHazardPotential", popup: "volcanoHazardPotential", params: { count: 2, kinds: ["select", "slider"] },
+    description: "大屯火山群 7 座與龜山島，假設噴發時熔岩流、火山碎屑流、火山灰等可能到達的範圍。",
+    topics: ["火山", "大屯火山", "龜山島", "火山灰", "地調所"],
+  },
+  nationalParkZoning: {
+    key: "nationalParkZoning", country: "TW", section: { theme: "自然保育 Conservation", group: "保護區 Protected Areas" }, ...layerName({ zh: "國家公園使用分區", alt: "National Park Zoning" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.nationalParkZoning, icon: Trees,
+    upstream: { status: "verified", datasets: [{ datasetId: "national_park_zoning", confidence: "HIGH" }], processing: "analytics pipelines/shared/tw_layer_fill/build2.py：data.gov.tw 174421（2026-12-23 下載）正規化後切 PMTiles" },
+    dataClass: "B", source: { kind: "pmtiles", sourceId: "national-park-zoning", url: "./geo/national_park_zoning_20261223.pmtiles", sourceLayer: "national_park_zoning", minzoom: 5, maxzoom: 14 },
+    legend: "nationalParkZoning", popup: "nationalParkZoning", params: { count: 2, kinds: ["multiSelect", "slider"] },
+    description: "9 座國家公園與壽山國家自然公園的使用分區：生態保護區、特別景觀區、史蹟保存區、遊憩區、一般管制區。",
+    topics: ["國家公園", "使用分區", "生態保護區", "登山"],
+  },
+  feederHostingCapacity: {
+    key: "feederHostingCapacity", country: "TW", section: { theme: "能源 Energy", group: "電力 · 電網" }, ...layerName({ zh: "饋線可併網容量", alt: "Feeder Hosting Capacity" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.feederHostingCapacity, icon: PlugZap,
+    upstream: { status: "verified", datasets: [{ datasetId: "feeder_hosting_capacity", confidence: "HIGH" }], processing: "analytics pipelines/shared/tw_layer_fill/build2.py：data.gov.tw 161874（2026-12-23 下載）正規化後切 PMTiles" },
+    dataClass: "B", source: { kind: "pmtiles", sourceId: "feeder-hosting-capacity", url: "./energy/feeder_hosting_capacity_20261223.pmtiles", sourceLayer: "feeder_hosting_capacity", minzoom: 6, maxzoom: 12 },
+    legend: "feederHostingCapacity", popup: "feederHostingCapacity", params: { count: 2, kinds: ["multiSelect", "slider"] },
+    description: "台電配電線路還能接多少再生能源：每格是格內變壓器所屬饋線的可併網容量中位數。",
+    topics: ["台電", "饋線", "再生能源", "太陽光電", "併網"],
+  },
+  trafficSignalsMultiCity: {
+    key: "trafficSignalsMultiCity", country: "TW", section: { theme: "交通 Move", group: "路網結構 Network Structures" }, ...layerName({ zh: "交通號誌（臺南、臺北、澎湖）", alt: "Traffic Signals (Tainan, Taipei, Penghu)" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.trafficSignalsMultiCity, icon: TrafficCone,
+    upstream: { status: "verified", datasets: [{ datasetId: "traffic_signals_multi", confidence: "HIGH" }], processing: "analytics pipelines/shared/tw_layer_fill/build2.py：data.gov.tw 137239、121890、113153（2026-12-23 下載）正規化後切 PMTiles" },
+    dataClass: "B", source: { kind: "pmtiles", sourceId: "traffic-signals-multi", url: "./road/traffic_signals_multi_20261223.pmtiles", sourceLayer: "traffic_signals_multi", minzoom: 5, maxzoom: 14 },
+    legend: "trafficSignalsMultiCity", popup: "trafficSignalsMultiCity", params: { count: 4, kinds: ["multiSelect", "palette", "slider", "slider"] },
+    description: "臺南、臺北、澎湖公開的交通號誌位置 24,464 點。",
+    topics: ["號誌", "紅綠燈", "路口", "交通"],
+  },
+  coastOilSensitivity: {
+    key: "coastOilSensitivity", country: "TW", section: { theme: "海洋 Marine", group: "海域環境 Marine Environment" }, ...layerName({ zh: "海岸油污敏感指標", alt: "Coastal Oil Spill Sensitivity (ESI)" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.coastOilSensitivity, icon: Waves,
+    upstream: { status: "verified", datasets: [{ datasetId: "coast_esi", confidence: "HIGH" }], processing: "analytics pipelines/shared/tw_layer_fill/build2.py：海洋委員會海洋保育署（2026-12-23 下載）正規化後切 PMTiles" },
+    dataClass: "B", source: { kind: "pmtiles", sourceId: "coast-esi", url: "./marine/coast_esi_20261223.pmtiles", sourceLayer: "coast_esi", minzoom: 5, maxzoom: 13 },
+    legend: "coastOilSensitivity", popup: "coastOilSensitivity", params: { count: 2, kinds: ["multiSelect", "slider"] },
+    description: "本島海岸線的油污敏感等級 2,496 段，數字越大代表油污越難清除、生態越敏感。",
+    topics: ["海岸", "油污", "ESI", "海保署"],
+  },
+  irrigationWaterQuality: {
+    key: "irrigationWaterQuality", country: "TW", section: { theme: "水資源 Water", group: "水利設施 Water Facilities" }, ...layerName({ zh: "灌溉水質監測點", alt: "Irrigation Water Quality" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.irrigationWaterQuality, icon: Droplet,
+    upstream: { status: "verified", datasets: [{ datasetId: "irrigation_water_quality", confidence: "HIGH" }], processing: "analytics pipelines/shared/tw_layer_fill/build2.py：農業部（2026-12-23 下載）正規化後切 PMTiles" },
+    dataClass: "B", source: { kind: "pmtiles", sourceId: "irrigation-water-quality", url: "./water_resources/irrigation_water_quality_20261223.pmtiles", sourceLayer: "irrigation_water_quality", minzoom: 5, maxzoom: 13 },
+    legend: "irrigationWaterQuality", popup: "irrigationWaterQuality", params: { count: 3, kinds: ["multiSelect", "slider", "slider"] },
+    description: "農業部灌溉水質監測點 2,366 處，依最近一次電導度上色，點選看酸鹼值與水溫。",
+    topics: ["灌溉", "水質", "農業", "電導度"],
+  },
+  droughtWells: {
+    key: "droughtWells", country: "TW", section: { theme: "水資源 Water", group: "水庫與地下水 Reservoirs & Groundwater" }, ...layerName({ zh: "公有抗旱井", alt: "Public Drought Wells" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.droughtWells, icon: Droplets,
+    upstream: { status: "verified", datasets: [{ datasetId: "drought_wells", confidence: "HIGH" }], processing: "analytics pipelines/shared/tw_layer_fill/build2.py：經濟部水利署（2026-12-23 下載）正規化後切 PMTiles" },
+    dataClass: "B", source: { kind: "pmtiles", sourceId: "drought-wells", url: "./water_resources/drought_wells_20261223.pmtiles", sourceLayer: "drought_wells", minzoom: 5, maxzoom: 13 },
+    legend: "droughtWells", popup: "droughtWells", params: { count: 3, kinds: ["multiSelect", "slider", "slider"] },
+    description: "台水、水利署與縣市政府的抗旱備援水井 1,192 口，依井深上色。",
+    topics: ["抗旱", "水井", "地下水", "水利署"],
+  },
+  legislativeDistricts11: {
+    key: "legislativeDistricts11", country: "TW", section: { theme: "政治 Politics", group: "選舉" }, ...layerName({ zh: "立委選舉區（第 11 屆）", alt: "Legislative Districts (11th)" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.legislativeDistricts11, icon: Vote,
+    upstream: { status: "verified", datasets: [{ datasetId: "legislative_districts_11", confidence: "HIGH" }], processing: "analytics pipelines/shared/tw_layer_fill/build2.py：data.gov.tw 170247（2026-12-23 下載）正規化後切 PMTiles" },
+    dataClass: "B", source: { kind: "pmtiles", sourceId: "legislative-districts-11", url: "./geo/legislative_districts_11_20261223.pmtiles", sourceLayer: "legislative_districts_11", minzoom: 5, maxzoom: 13 },
+    legend: "legislativeDistricts11", popup: "legislativeDistricts11", params: { count: 1, kinds: ["slider"] },
+    description: "第 11 屆區域立法委員 73 個選舉區的範圍，點選看包含哪些鄉鎮市區。",
+    topics: ["立委", "選舉區", "選舉", "中選會"],
+  },
+  eastScreenlineTraffic: {
+    key: "eastScreenlineTraffic", country: "TW", section: { theme: "交通 Move", group: "道路設施 Road Facilities" }, ...layerName({ zh: "東部公路車流量調查點", alt: "Eastern Highway Traffic Counts" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.eastScreenlineTraffic, icon: Gauge,
+    upstream: { status: "verified", datasets: [{ datasetId: "screenline_traffic", confidence: "HIGH" }], processing: "analytics pipelines/shared/tw_layer_fill/build2.py：data.gov.tw 167694（2026-12-23 下載）正規化後切 PMTiles" },
+    dataClass: "B", source: { kind: "pmtiles", sourceId: "screenline-traffic", url: "./road/screenline_traffic_20261223.pmtiles", sourceLayer: "screenline_traffic", minzoom: 5, maxzoom: 12 },
+    legend: "eastScreenlineTraffic", popup: "eastScreenlineTraffic", params: { count: 3, kinds: ["multiSelect", "slider", "slider"] },
+    description: "宜蘭、花蓮、臺東與通往東部的公路 66 個調查點，平日與假日一天的車流量。",
+    topics: ["車流量", "公路", "蘇花", "交通調查"],
+  },
+  disusedRailways: {
+    key: "disusedRailways", country: "TW", section: { theme: "交通 Move", group: "路網" }, ...layerName({ zh: "廢棄與停用鐵道", alt: "Disused & Abandoned Railways" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.disusedRailways, icon: TrainTrack,
+    upstream: { status: "verified", datasets: [{ datasetId: "disused_railways", confidence: "HIGH" }], processing: "analytics pipelines/shared/tw_layer_fill/build2.py：OpenStreetMap 貢獻者（2026-12-23 下載）正規化後切 PMTiles" },
+    dataClass: "B", source: { kind: "pmtiles", sourceId: "disused-railways", url: "./rail/disused_railways_20261223.pmtiles", sourceLayer: "disused_railways", minzoom: 6, maxzoom: 14 },
+    legend: "disusedRailways", popup: "disusedRailways", params: { count: 2, kinds: ["multiSelect", "slider"] },
+    description: "糖鐵、林鐵與改線後的鐵道舊線，約 1,376 公里，許多已改成自行車道。",
+    topics: ["鐵道", "糖鐵", "林鐵", "舊鐵道", "自行車道"],
+  },
   hakkaLivingSchools: {
     key: "hakkaLivingSchools", country: "TW", section: { theme: "原民與農村 Indigenous & Rural", group: "客家 Hakka" }, ...layerName({ zh: "客語生活學校", alt: "Hakka Living Schools" }), expandable: true,
     color: ATLAS_LAYER_COLORS.hakkaLivingSchools, icon: School,
@@ -2024,15 +2391,15 @@ const STATIC_LAYER_MANIFEST = {
       // 舊檔已刪 → 此處跟著改名。下方 pmtiles 檔名／source-layer **刻意保留舊名**
       // （二進位烙印，上游重產才會變），同 c016f15 的處置。
       datasets: [{ datasetId: "hydrants", confidence: "MED" }],
-      // G36（2026-10-31）：併入台水 data.gov.tw 44642（17 縣市＋新北台水供水區），新檔名避免覆蓋舊資產；
-      // source-layer 沿用 fire_hydrants。台水高雄與高雄市消防局資料重疊 → 不收；台水新北剔除 15 m 內已有既有點者。
-      processing: "既有 analytics hydrants.csv 69,839 點（臺北自來水事業處 128639＋高雄市消防局 5 份）＋台水 44642 收 141,691 點（台水 165,798 列去掉完全重複 7 列、與高雄市消防局重疊的台水高雄 24,092、與既有點 15 m 內 8 點），合計 211,530；台水種類編碼 0–5 依 44642 資料資源說明轉中文型式（0–3 地上式、4–5 地下式、空碼 58 點歸其他）；mini scripts/preprocess/build-g36-safety-public.py",
+      // 2026-12-23：每個地區只取一份自來水事業名冊（高雄由市消防局多版名冊改用台水），與分析倉庫 ds_fire_hydrants 同一份。
+      // source-layer 沿用 fire_hydrants。
+      processing: "analytics hydrants_national.csv 196,094 支（臺北自來水事業處 128639 收 30,443、台灣自來水公司 44642 收 165,651；同座標與兩家供水區交界 15 m 內重複者留一，縣市鄉鎮以座標落點為準；台水種類編碼 0–3 歸地上式、4–5 歸地下式、空碼 56 支歸其他）；mini scripts/preprocess/build-g36-safety-public.py",
     },
     dataClass: "B",
     source: {
       kind: "pmtiles",
       sourceId: "fire-hydrants",
-      url: "./geo/fire_hydrants_national_v2.pmtiles",
+      url: "./geo/fire_hydrants_national_v3.pmtiles",
       sourceLayer: "fire_hydrants",
       minzoom: 0,
       maxzoom: 12,
@@ -2040,7 +2407,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "fireHydrants",
     popup: "fireHydrant",
     params: { count: 5, kinds: ["multiSelect", "slider", "palette", "slider", "slider"] },
-    description: "全台消防栓點位：臺北、高雄與新北部分區為縣市來源，其餘 17 縣市與新北台水供水區為台灣自來水公司資料；金門、連江未涵蓋（資料量大，放大時才分區載入）",
+    description: "全台消防栓點位：臺北市與新北部分區為臺北自來水事業處名冊，其餘 19 縣市為台灣自來水公司名冊；金門、連江未涵蓋（資料量大，放大時才分區載入）",
     topics: ["消防", "基礎設施"],
   },
 
@@ -4168,7 +4535,7 @@ const STATIC_LAYER_MANIFEST = {
     icon: UtensilsCrossed,
     upstream: {
       status: "verified",
-      datasets: [{ datasetId: "restaurant", confidence: "HIGH" }],
+      datasets: [{ datasetId: "tourism.restaurant", confidence: "HIGH" }],
       note: "觀光餐飲全國 ~3,688 點（docs/data-catalog/tourism/restaurant.md）",
     },
     dataClass: "A",
@@ -9291,7 +9658,7 @@ const STATIC_LAYER_MANIFEST = {
     },
     legend: "officialNoiseMonitoring",
     popup: "officialNoiseMonitoring",
-    params: { count: 2, kinds: ["slider", "select"] },
+    params: { count: 3, kinds: ["slider", "slider", "select"] },
     description: "官方站點最近可用視窗內的實際回報樣本 LAeq；非完整連續月均值，無已驗 dB 站仍保留",
     topics: ["環境", "噪音", "官方測站", "LAeq", "時間涵蓋率"],
   },
@@ -9403,7 +9770,7 @@ const STATIC_LAYER_MANIFEST = {
     },
     legend: "noiseEnforcementEvents",
     popup: "noiseEnforcementEvents",
-    params: { count: 2, kinds: ["palette", "slider"] },
+    params: { count: 3, kinds: ["palette", "slider", "slider"] },
     description: "官方噪音裁處事件與罰鍰（固定 noise subset）；不是 dB 觀測或聲音強度",
     topics: ["環境", "噪音", "裁處", "罰鍰"],
   },
@@ -9428,7 +9795,7 @@ const STATIC_LAYER_MANIFEST = {
     },
     legend: "soundCameraLocations",
     popup: "soundCameraLocations",
-    params: { count: 2, kinds: ["slider", "select"] },
+    params: { count: 3, kinds: ["slider", "slider", "select"] },
     description: "臺南／彰化官方設備或執法路段清單；定位精度混合，不代表即時啟用、違規事件位置或 dB",
     topics: ["環境", "噪音", "聲音照相", "定位精度", "設備清單"],
   },
@@ -11281,7 +11648,7 @@ const STATIC_LAYER_MANIFEST = {
     icon: Store,
     upstream: {
       status: "verified",
-      datasets: [{ datasetId: "agritourism_certified_2024", confidence: "MED" }],
+      datasets: [{ datasetId: "agriculture_pois", confidence: "HIGH" }],
     },
     dataClass: "D",
     source: {
@@ -12205,7 +12572,7 @@ const STATIC_LAYER_MANIFEST = {
     icon: Ban,
     upstream: {
       status: "verified",
-      datasets: [{ datasetId: "airport_safety_zones", confidence: "LOW" }],
+      datasets: [{ datasetId: "drone_restricted_zones", confidence: "HIGH" }],
     },
     dataClass: "D",
     source: {
@@ -15235,7 +15602,7 @@ const STATIC_LAYER_MANIFEST = {
     topics: ["能源", "覆蓋分析", "電動車"],
   },
   // ══════════════════════════════════════════════════════════════════
-  // 👻 orphan key 10 個 —— section: null（AR-22 Phase 2 批 8-6，Phase 2 收尾）
+  // 👻 orphan key 9 個 —— section: null（AR-22 Phase 2 批 8-6，Phase 2 收尾）
   // ══════════════════════════════════════════════════════════════════
   //
   // 這 10 個 key 在 `LayerVisibility` 有、在 `LAYER_COLORS` / `LAYER_ICONS` /
@@ -15256,9 +15623,8 @@ const STATIC_LAYER_MANIFEST = {
   //      App.tsx 909 行以 `||` 合成 energyDashboardActive 驅動 usePowerDashboard。
   //      ⚠️ 它們的 `UPSTREAM_REGISTRY` note 寫 "stale/unused color" 是**過時的**，
   //      manifest 照抄（搬移零失真）但在 entry 就地註明實況。
-  //   ③ 真的沒有渲染（1）：medICUBeds（wasteRoute / wasteStop 已於無 consumer 確認後移除）。
   //
-  // ⚠️ **legend 有 7 個非 null**（只有 medICUBeds 是 null），
+  // ⚠️ **legend 有 7 個非 null**，
   // 而且 3 個的家族首 key 在 THEMES 裡
   // （islandPowerGrid → offshoreWindZones、osmSolarFarms / osmPowerPlantsStatic →
   // osmWindTurbines）；反過來 `powerPlants` 自己是首 key，THEMES 裡的
@@ -15469,27 +15835,6 @@ const STATIC_LAYER_MANIFEST = {
   harmReductionAftercare: { key: "harmReductionAftercare", country: "TW", section: { theme: "醫療 Medical", group: "減害服務 Harm Reduction" }, ...layerName({ zh: "更生保護會", alt: "Offender Aftercare Offices" }), expandable: true, color: HARM_REDUCTION_COLORS.harmReductionAftercare, icon: Handshake, upstream: { status: "verified", datasets: [{ datasetId: "offender_aftercare_offices", confidence: "HIGH" }], note: "法務部 data.gov.tw 10060（2023-06-05，3 年未更新）；22 處。" }, dataClass: "A", source: { kind: "geojson", sourceId: "harm-reduction-aftercare", url: "./harm_reduction/offender_aftercare_offices.geojson" }, legend: "harmReductionAftercare", popup: "harmReductionAftercare", params: { count: 2, kinds: ["slider", "slider"] }, description: "臺灣更生保護會總會、各地分會與福建更生保護會（資料為 2023-06 版）。", topics: ["醫療", "減害", "社會復歸"] },
   harmReductionDuiCrashes: { key: "harmReductionDuiCrashes", country: "TW", section: { theme: "執法治安 Law & Order", group: "交通事故" }, ...layerName({ zh: "酒駕肇事事故", alt: "Drunk-driving Crashes" }), expandable: true, color: HARM_REDUCTION_COLORS.harmReductionDuiCrashes, icon: CarFront, upstream: { status: "verified", datasets: [{ datasetId: "dui_crash_points", confidence: "HIGH" }], note: "警政署 A1／A2 道路交通事故 107–114 年，任一當事者肇因為酒醉駕駛即收；36,814 點（3 點無座標未畫）；PMTiles z5–12。" }, dataClass: "B", source: { kind: "pmtiles", sourceId: "harm-reduction-dui-crashes", url: "./harm_reduction/dui_crash_points_lt2.pmtiles", sourceLayer: "dui_crash_points", minzoom: 5, maxzoom: 12 }, legend: "harmReductionDuiCrashes", popup: "harmReductionDuiCrashes", params: { count: 5, kinds: ["multiSelect", "multiSelect", "multiSelect", "slider", "slider"] }, description: "107–114 年 A1／A2 酒駕肇事事故點位，可依類別、年份與酒駕判定口徑篩選；可與減害服務的酒癮治療／酒駕酒癮評估機構對照。", topics: ["交通事故", "酒駕", "減害"] },
 
-  medICUBeds: {
-    key: "medICUBeds",
-    section: null,
-    color: "#ff1744",
-    icon: Bed,
-    upstream: {
-      status: "pulse_only",
-      datasets: [],
-      note: "not in active THEMES (stale/unused color)",
-    },
-    dataClass: "D",
-    source: {
-      kind: "custom",
-      note: "**尚無任何渲染實作**：全 repo 只有 types/index.ts 的 key 宣告、三張全量表的值、以及 layerConsistency 的 baseline 記載（幽靈 toggle 已於 2026-06-10 自 sidebar 移除）。不是「hook 沒接線」，是根本沒有 hook。",
-    },
-    legend: null,
-    popup: null,
-    params: null,
-    description: "急重症床位壓力（規劃中，尚未實作渲染）",
-    topics: ["醫療", "即時", "orphan", "未實作"],
-  },
 } satisfies Partial<Record<keyof LayerVisibility, LayerManifestEntry>>;
 
 /**

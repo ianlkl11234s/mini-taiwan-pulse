@@ -3,7 +3,6 @@
   "popup.japan.seeSourceUrl": "出典URLを参照",
   "popup.japan.yearAsOf": "年・時点",
   "popup.japan.unverified": "未検証",
-  "popup.japan.sourceUnlabeled": "出典に記載なし",
   "popup.japan.displayCategory": "表示区分",
   "popup.japan.addressLocation": "住所・所在地",
   "popup.japan.relatedUrl": "関連URL",
@@ -139,5 +138,12 @@
   "popup.japan.expresswayRoutes": "路線（空間的に推定）",
   "popup.japan.expresswaySaPa": "名称にSA/PAを含む（SA・PA併設）",
   "popup.japan.expresswayJunctionNote": "路線名は最寄りの路線区間から推定したもので、公式の属性ではありません。接合部種別にSA/PAはないため、SA/PAの数え上げには使えません",
-  "popup.japan.meshSourceOrg": "国土交通省 国土数値情報 1kmメッシュ別将来推計人口（令和6年推計）"
+  "popup.japan.meshSourceOrg": "国土交通省 国土数値情報 1kmメッシュ別将来推計人口（令和6年推計）",
+  "popup.japan.code.holdGeometry": "範囲未確認（保留。正確な境界ではありません）",
+  "popup.japan.code.adminCentroid": "行政区などの中心点（低精度。保護区の境界ではありません）",
+  "popup.japan.code.nameMatch": "名称照合による位置",
+  "popup.japan.code.representativePoint": "代表点（範囲の境界ではありません）",
+  "popup.japan.code.licenseUnverified": "ライセンス未検証",
+  "popup.japan.code.holdLicense": "ライセンス保留（公開利用は未確認）",
+  "popup.japan.code.nonCommercial": "非商用利用のみ"
 }

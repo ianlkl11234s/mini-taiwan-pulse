@@ -1,5 +1,5 @@
 {
-  "count": 37,
+  "count": 39,
   "gisLayers": {
     "activeFault": {
       "layers": [
@@ -156,6 +156,13 @@
       ],
       "type": "mountainRescueIncident"
     },
+    "nationalParkHazardSpots": {
+      "layers": [
+        "national-park-hazard-spots-circle",
+        "national-park-hazard-spots-glow"
+      ],
+      "type": "nationalParkHazardSpots"
+    },
     "nuclearStation": {
       "layers": [
         "hazard-nuclear-core",
@@ -200,6 +207,13 @@
         "taipei-waterlogging-history-points-circle-polygon"
       ],
       "type": "taipeiWaterloggingHistory"
+    },
+    "volcanoHazardPotential": {
+      "layers": [
+        "volcano-hazard-potential-fill",
+        "volcano-hazard-potential-outline"
+      ],
+      "type": "volcanoHazardPotential"
     },
     "waterFloodExtreme": {
       "layers": [
@@ -5400,6 +5414,218 @@
       "sourceId": "mountain-rescue-incidents",
       "sourceUrl": "./hazards/mountain_rescue_incidents.geojson"
     },
+    "nationalParkHazardSpots": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "nationalParkHazardSpots",
+      "layers": [
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-blur": 0.8,
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "kind"
+                ],
+                "山徑崩塌",
+                "#dc2626",
+                "水域",
+                "#2563eb",
+                "噴氣區",
+                "#f59e0b",
+                "步道與設施",
+                "#7c3aed",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.75,
+                5,
+                6.3,
+                12,
+                14.4
+              ]
+            },
+            "light": {
+              "circle-blur": 0.8,
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "kind"
+                ],
+                "山徑崩塌",
+                "#dc2626",
+                "水域",
+                "#2563eb",
+                "噴氣區",
+                "#f59e0b",
+                "步道與設施",
+                "#7c3aed",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.75,
+                5,
+                6.3,
+                12,
+                14.4
+              ]
+            }
+          },
+          "suffix": "glow",
+          "type": "circle"
+        },
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "kind"
+                ],
+                "山徑崩塌",
+                "#eb3934",
+                "水域",
+                "#3575fe",
+                "噴氣區",
+                "#f59e0b",
+                "步道與設施",
+                "#8f5bff",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.9,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.2249999999999999,
+                5,
+                3.5,
+                12,
+                8
+              ],
+              "circle-stroke-color": "#0f172a",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.25,
+                5,
+                0.6,
+                12,
+                1.2
+              ]
+            },
+            "light": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "kind"
+                ],
+                "山徑崩塌",
+                "#eb3934",
+                "水域",
+                "#3575fe",
+                "噴氣區",
+                "#f59e0b",
+                "步道與設施",
+                "#8f5bff",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.9,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.2249999999999999,
+                5,
+                3.5,
+                12,
+                8
+              ],
+              "circle-stroke-color": "#fff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.25,
+                5,
+                0.6,
+                12,
+                1.2
+              ]
+            }
+          },
+          "suffix": "circle",
+          "type": "circle"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 13,
+        "minzoom": 6,
+        "sourceLayer": "national_park_hazard_spots"
+      },
+      "rebuildOnParamChange": [
+        "glow",
+        "circle"
+      ],
+      "sourceId": "national-park-hazard-spots",
+      "sourceUrl": "./hazards/national_park_hazard_spots_20261223.pmtiles"
+    },
     "nuclearRadiation": {
       "dynamicData": true,
       "filter": null,
@@ -6428,6 +6654,167 @@
       "rebuildOnParamChange": null,
       "sourceId": "taipei-waterlogging-history-points",
       "sourceUrl": "./hazards/taipei_waterlogging_history.geojson"
+    },
+    "volcanoHazardPotential": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "volcanoHazardPotential",
+      "layers": [
+        {
+          "filter": [
+            "==",
+            [
+              "get",
+              "scenario"
+            ],
+            "火山碎屑流"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "fill-color": [
+                "match",
+                [
+                  "get",
+                  "volcano"
+                ],
+                "七星山",
+                "#fca5a5",
+                "大屯山",
+                "#fdba74",
+                "小油坑",
+                "#fcd34d",
+                "大油坑",
+                "#bef264",
+                "竹子山",
+                "#5eead4",
+                "大尖後山",
+                "#93c5fd",
+                "磺嘴山",
+                "#d8b4fe",
+                "龜山島",
+                "#f9a8d4",
+                "#94a3b8"
+              ],
+              "fill-opacity": 0.55
+            },
+            "light": {
+              "fill-color": [
+                "match",
+                [
+                  "get",
+                  "volcano"
+                ],
+                "七星山",
+                "#fca5a5",
+                "大屯山",
+                "#fdba74",
+                "小油坑",
+                "#fcd34d",
+                "大油坑",
+                "#bef264",
+                "竹子山",
+                "#5eead4",
+                "大尖後山",
+                "#93c5fd",
+                "磺嘴山",
+                "#d8b4fe",
+                "龜山島",
+                "#f9a8d4",
+                "#94a3b8"
+              ],
+              "fill-opacity": 0.55
+            }
+          },
+          "suffix": "fill",
+          "type": "fill"
+        },
+        {
+          "filter": [
+            "==",
+            [
+              "get",
+              "scenario"
+            ],
+            "火山碎屑流"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "line-color": "#e2e8f0",
+              "line-opacity": 0.8500000000000001,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                8,
+                0.4,
+                14,
+                1.4
+              ]
+            },
+            "light": {
+              "line-color": [
+                "match",
+                [
+                  "get",
+                  "volcano"
+                ],
+                "七星山",
+                "#fca5a5",
+                "大屯山",
+                "#fdba74",
+                "小油坑",
+                "#fcd34d",
+                "大油坑",
+                "#bef264",
+                "竹子山",
+                "#5eead4",
+                "大尖後山",
+                "#93c5fd",
+                "磺嘴山",
+                "#d8b4fe",
+                "龜山島",
+                "#f9a8d4",
+                "#94a3b8"
+              ],
+              "line-opacity": 0.8500000000000001,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                8,
+                0.4,
+                14,
+                1.4
+              ]
+            }
+          },
+          "suffix": "outline",
+          "type": "line"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 14,
+        "minzoom": 6,
+        "sourceLayer": "volcano_hazard_potential"
+      },
+      "rebuildOnParamChange": [
+        "fill",
+        "outline"
+      ],
+      "sourceId": "volcano-hazard-potential",
+      "sourceUrl": "./hazards/volcano_hazard_potential_20261223.pmtiles"
     },
     "waterFloodExtreme": {
       "dynamicData": null,
@@ -8060,6 +8447,54 @@
         "valueText": "1.00"
       }
     ],
+    "nationalParkHazardSpots": [
+      {
+        "label": "危險類型",
+        "options": [
+          {
+            "label": "山徑崩塌",
+            "value": "山徑崩塌"
+          },
+          {
+            "label": "水域",
+            "value": "水域"
+          },
+          {
+            "label": "噴氣區",
+            "value": "噴氣區"
+          },
+          {
+            "label": "步道與設施",
+            "value": "步道與設施"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "山徑崩塌",
+          "水域",
+          "噴氣區",
+          "步道與設施"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "nuclearRadiation": [
       {
         "label": "透明度 0.90",
@@ -8319,6 +8754,48 @@
         "step": 0.05,
         "value": 1,
         "valueText": "1.00"
+      }
+    ],
+    "volcanoHazardPotential": [
+      {
+        "label": "災害種類",
+        "options": [
+          {
+            "label": "火山碎屑流",
+            "value": "火山碎屑流"
+          },
+          {
+            "label": "熔岩流",
+            "value": "熔岩流"
+          },
+          {
+            "label": "火山泥流",
+            "value": "火山泥流"
+          },
+          {
+            "label": "火山灰（夏季風向）",
+            "value": "火山灰（夏季）"
+          },
+          {
+            "label": "火山灰（冬季風向）",
+            "value": "火山灰（冬季）"
+          },
+          {
+            "label": "海嘯（只有龜山島）",
+            "value": "海嘯"
+          }
+        ],
+        "type": "select",
+        "value": "火山碎屑流"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
       }
     ],
     "waterFloodExtreme": [

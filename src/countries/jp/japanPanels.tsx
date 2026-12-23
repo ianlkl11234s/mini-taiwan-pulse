@@ -5,6 +5,7 @@ import { JP_BUS_STOP_CLASSES, JP_BUS_STOP_LAYER_COLOR, JP_BUS_STOP_ATTRIBUTION, 
 import { Row, SourceFooter, Title } from "../../components/featureInfo/shared";
 import { useLocale } from "../../state/localeStore";
 import { enumLabel } from "../../i18n/dataText";
+import type { StaticMessageKey } from "../../i18n/keys";
 import {
   JP_RAILWAY_LAYER_COLOR,
   JP_RAILWAY_TYPES,
@@ -63,9 +64,30 @@ function objectList(raw: unknown): Record<string, unknown>[] {
   } catch { return []; }
 }
 
+/** 內部狀態代碼（PARTIAL_DEDUP_CONSERVATIVE、source_polygon 這類底線或全大寫字）不給使用者看。 */
+const isInternalCode = (value: string) => /^[A-Za-z0-9]+(?:_[A-Za-z0-9]+)+$/.test(value) || /^[A-Z]{4,}$/.test(value);
+/** 影響解讀的位置精度與授權狀態：翻成三語給使用者看，不能整個藏起來（名稱比對 vs 行政區中心點的差別）。 */
+const STATUS_CODE_KEYS = {
+  HOLD_GEOMETRY: "popup.japan.code.holdGeometry",
+  ADMIN_OR_OTHER_CENTROID: "popup.japan.code.adminCentroid",
+  NAME_MATCH: "popup.japan.code.nameMatch",
+  REPRESENTATIVE_POINT: "popup.japan.code.representativePoint",
+  LICENSE_UNVERIFIED: "popup.japan.code.licenseUnverified",
+  HOLD_LICENSE: "popup.japan.code.holdLicense",
+  NON_COMMERCIAL: "popup.japan.code.nonCommercial",
+  NON_COMMERCIAL_ONLY: "popup.japan.code.nonCommercial",
+} as const satisfies Record<string, StaticMessageKey>;
+export function readableJpStatus(value: unknown, t: (key: StaticMessageKey) => string): string {
+  const text = str(value);
+  const key = (STATUS_CODE_KEYS as Record<string, StaticMessageKey>)[text];
+  if (key) return t(key);
+  return isInternalCode(text) ? "" : text;
+}
+
 /** 日本旅宿／自然保護／世界遺產共用的 source-aware popup。 */
 export function JpTourismPanel({ props }: { props: Record<string, unknown> }) {
   const { t } = useLocale();
+  const readable = (value: unknown) => readableJpStatus(value, t);
   const provenance = objectList(props._provenance);
   const title = str(props.name) || str(props.site_name_ja) || str(props.park_name)
     || str(props.designation_name) || str(props.area_name) || str(props.area_name_en)
@@ -75,24 +97,23 @@ export function JpTourismPanel({ props }: { props: Record<string, unknown> }) {
     || str(props.source_dataset) || str(props.source) || t("popup.japan.seeSourceUrl");
   const sourceYear = str(props.source_as_of) || str(props.source_year) || str(props.source_fiscal_year)
     || str(props.date_inscribed) || [...new Set(provenance.map((item) => str(item.source_as_of)).filter(Boolean))].join(" / ");
-  const license = list(props.license_set) || str(props.license) || str(props.license_status)
+  const license = list(props.license_set) || str(props.license) || readable(props.license_status)
     || str(props.license_note);
   const status = [
-    props.dedup_version ? "PARTIAL_DEDUP_CONSERVATIVE" : null,
     props.usage_status, props.source_status, props.freshness_status, props.dedup_status,
     props.geom_status, props.boundary_status,
-  ].map(str).filter(Boolean).join(" / ");
-  const precision = str(props.geom_precision) || str(props.geometry_status) || str(props.geocode_quality)
-    || str(props.precision_warning) || str(props.geometry_caveat);
+  ].map(readable).filter(Boolean).join(" / ");
+  const precision = readable(props.geom_precision) || readable(props.geometry_status) || readable(props.geocode_quality)
+    || readable(props.precision_warning) || readable(props.geometry_caveat);
   return (
     <>
       <Title color="#0ea5e9">{title}</Title>
       <Row field="source" value={sources} />
       <Row label={t("popup.japan.yearAsOf")} value={sourceYear || t("popup.common.notProvided")} />
       <Row field="license" value={license || t("popup.japan.unverified")} />
-      <Row field="status" value={status || t("popup.common.notProvided")} />
-      <Row label="geometry precision" value={precision || t("popup.japan.sourceUnlabeled")} />
-      <Row label="coverage" value={str(props.coverage_scope)} />
+      <Row field="status" value={status} />
+      <Row label={t("popup.japan.positionLimit")} value={precision} />
+      <Row field="coverageScope" value={readable(props.coverage_scope)} />
       <Row label={t("popup.japan.displayCategory")} value={str(props.facility_category)} />
       <Row field="type" value={str(props.facility_type) || str(props.registered_type) || str(props.park_class_name) || str(props.legal_class_label) || str(props.protection_class) || str(props.category)} />
       <Row label={t("popup.japan.addressLocation")} value={str(props.address) || str(props.location_ja) || str(props.prefecture)} />

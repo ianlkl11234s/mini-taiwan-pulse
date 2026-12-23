@@ -1,5 +1,5 @@
 {
-  "count": 7,
+  "count": 8,
   "gisLayers": {
     "artsEvents": {
       "layers": [
@@ -37,6 +37,13 @@
         "culture-venues-circle"
       ],
       "type": "performingVenues"
+    },
+    "publicArtworks": {
+      "layers": [
+        "public-artworks-circle",
+        "public-artworks-glow"
+      ],
+      "type": "publicArtworks"
     },
     "publicLibrary": {
       "layers": [
@@ -751,6 +758,258 @@
       "sourceId": "culture-venues",
       "sourceUrl": "./culture/performing_venues_national.geojson"
     },
+    "publicArtworks": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "publicArtworks",
+      "layers": [
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-blur": 0.8,
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "venue"
+                ],
+                "學校",
+                "#f59e0b",
+                "政府機構",
+                "#3b82f6",
+                "園區",
+                "#22c55e",
+                "交通建設",
+                "#a855f7",
+                "廣場",
+                "#ec4899",
+                "醫療院所",
+                "#ef4444",
+                "社區",
+                "#14b8a6",
+                "街道設施",
+                "#eab308",
+                "其他",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.25,
+                5,
+                4.5,
+                12,
+                10.8
+              ]
+            },
+            "light": {
+              "circle-blur": 0.8,
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "venue"
+                ],
+                "學校",
+                "#f59e0b",
+                "政府機構",
+                "#3b82f6",
+                "園區",
+                "#22c55e",
+                "交通建設",
+                "#a855f7",
+                "廣場",
+                "#ec4899",
+                "醫療院所",
+                "#ef4444",
+                "社區",
+                "#14b8a6",
+                "街道設施",
+                "#eab308",
+                "其他",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.25,
+                5,
+                4.5,
+                12,
+                10.8
+              ]
+            }
+          },
+          "suffix": "glow",
+          "type": "circle"
+        },
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "venue"
+                ],
+                "學校",
+                "#f59e0b",
+                "政府機構",
+                "#468cff",
+                "園區",
+                "#22c55e",
+                "交通建設",
+                "#b46aff",
+                "廣場",
+                "#f551a0",
+                "醫療院所",
+                "#fe5350",
+                "社區",
+                "#14b8a6",
+                "街道設施",
+                "#eab308",
+                "其他",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.75,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.875,
+                5,
+                2.5,
+                12,
+                6
+              ],
+              "circle-stroke-color": "#0f172a",
+              "circle-stroke-opacity": 0.75,
+              "circle-stroke-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.25,
+                5,
+                0.6,
+                12,
+                1.2
+              ]
+            },
+            "light": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "venue"
+                ],
+                "學校",
+                "#f59e0b",
+                "政府機構",
+                "#3b82f6",
+                "園區",
+                "#22c55e",
+                "交通建設",
+                "#a855f7",
+                "廣場",
+                "#ec4899",
+                "醫療院所",
+                "#ef4444",
+                "社區",
+                "#14b8a6",
+                "街道設施",
+                "#eab308",
+                "其他",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.75,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.875,
+                5,
+                2.5,
+                12,
+                6
+              ],
+              "circle-stroke-color": "#fff",
+              "circle-stroke-opacity": 0.75,
+              "circle-stroke-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.25,
+                5,
+                0.6,
+                12,
+                1.2
+              ]
+            }
+          },
+          "suffix": "circle",
+          "type": "circle"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 14,
+        "minzoom": 5,
+        "sourceLayer": "public_artworks"
+      },
+      "rebuildOnParamChange": [
+        "glow",
+        "circle"
+      ],
+      "sourceId": "public-artworks",
+      "sourceUrl": "./culture/public_artworks_20261223.pmtiles"
+    },
     "publicLibraries": {
       "dynamicData": null,
       "filter": null,
@@ -1088,6 +1347,79 @@
         "step": 0.25,
         "value": 1,
         "valueText": "1.00"
+      }
+    ],
+    "publicArtworks": [
+      {
+        "label": "設置場域",
+        "options": [
+          {
+            "label": "學校",
+            "value": "學校"
+          },
+          {
+            "label": "政府機構",
+            "value": "政府機構"
+          },
+          {
+            "label": "園區",
+            "value": "園區"
+          },
+          {
+            "label": "交通建設",
+            "value": "交通建設"
+          },
+          {
+            "label": "廣場",
+            "value": "廣場"
+          },
+          {
+            "label": "醫療院所",
+            "value": "醫療院所"
+          },
+          {
+            "label": "社區",
+            "value": "社區"
+          },
+          {
+            "label": "街道設施",
+            "value": "街道設施"
+          },
+          {
+            "label": "其他",
+            "value": "其他"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "學校",
+          "政府機構",
+          "園區",
+          "交通建設",
+          "廣場",
+          "醫療院所",
+          "社區",
+          "街道設施",
+          "其他"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "publicLibraries": [

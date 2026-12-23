@@ -1,0 +1,228 @@
+主執行緒 (93281, 7632137) 長工作 22 合計 ms 14208
+  mark 0 bench:click:first_open_ms
+  mark 1344 bench:ready:first_open_ms
+  mark 11001 bench:click:town2_open_ms
+  mark 11506 bench:ready:town2_open_ms
+  mark 21989 bench:click:town3_open_ms
+  mark 22430 bench:ready:town3_open_ms
+  mark 34204 bench:click:reopen_ms
+  mark 34524 bench:ready:reopen_ms
+取樣 198633
+  長工作 6868 ms @ -15361 ms
+  長工作 1261 ms @ 16490 ms
+  長工作 1162 ms @ 6136 ms
+  長工作 1129 ms @ -4754 ms
+  長工作 1108 ms @ 28981 ms
+  長工作 407 ms @ -16266 ms
+  長工作 252 ms @ -15675 ms
+  長工作 224 ms @ 1109 ms
+== 最長工作 6868 ms @ -15361
+  自身:
+       1365 ms  serialize mapbox-gl-YegNSBrp.js:1:127246
+       1092 ms  nt mapbox-gl-YegNSBrp.js:1:14531
+        475 ms  send mapbox-gl-YegNSBrp.js:1:372293
+        378 ms  (匿名) intlPhSpecLayers-CllAKjB1.js:1:23008
+        327 ms  serialize mapbox-gl-YegNSBrp.js:1:129314
+        293 ms  _serializeLayers mapbox-gl-YegNSBrp.js:1:1016120
+        275 ms  tt mapbox-gl-YegNSBrp.js:1:14444
+        235 ms  Dt intlPhSpecLayers-CllAKjB1.js:1:7704
+        225 ms  (匿名) mapbox-gl-YegNSBrp.js:1:202342
+        191 ms  _serializeSources mapbox-gl-YegNSBrp.js:1:1015977
+        176 ms  serialize mapbox-gl-YegNSBrp.js:1:1046035
+        154 ms  (garbage collector) :1:1
+  含子呼叫:
+       6868 ms  (root) :1:1
+       6646 ms  r mapbox-gl-YegNSBrp.js:1:1003788
+       6646 ms  _load mapbox-gl-YegNSBrp.js:1:1003379
+       6646 ms  (匿名) mapbox-gl-YegNSBrp.js:1:1000948
+       6646 ms  (匿名) mapbox-gl-YegNSBrp.js:1:21670
+       6639 ms  fire mapbox-gl-YegNSBrp.js:1:27754
+       6630 ms  (匿名) main-BiWfwKTs.js:2:96769
+       6293 ms  Ee propertyValueAdminTypes-CLd22L3R.js:1:12587
+       6267 ms  L propertyValueAdminTypes-CLd22L3R.js:1:3809
+       4363 ms  _validate mapbox-gl-YegNSBrp.js:1:1057535
+       4292 ms  addLayer mapbox-gl-YegNSBrp.js:2886:278533
+       4278 ms  addLayer mapbox-gl-YegNSBrp.js:1:1038008
+       4138 ms  serialize mapbox-gl-YegNSBrp.js:1:1046035
+       3653 ms  _serializeLayers mapbox-gl-YegNSBrp.js:1:1016120
+       3367 ms  serialize mapbox-gl-YegNSBrp.js:1:201920
+       2411 ms  serialize mapbox-gl-YegNSBrp.js:1:127246
+       1810 ms  addSource mapbox-gl-YegNSBrp.js:2886:275319
+       1810 ms  addSource mapbox-gl-YegNSBrp.js:1:1029014
+       1092 ms  nt mapbox-gl-YegNSBrp.js:1:14531
+       1027 ms  getValue mapbox-gl-YegNSBrp.js:1:126219
+== 最長工作 1261 ms @ 16490
+  自身:
+        593 ms  (program) :1:1
+        264 ms  isTypedArray :65:22
+        248 ms  innerSerialize :221:24
+        102 ms  serialize :210:19
+         19 ms  (garbage collector) :1:1
+          7 ms  isError :57:17
+          6 ms  isArrayBuffer :72:23
+          6 ms  isDate :43:16
+          5 ms  typedArrayToBase64 :107:28
+          5 ms  isRegExp :36:18
+          5 ms  isURL :50:15
+          3 ms  btoa :1:1
+  含子呼叫:
+       1261 ms  (root) :1:1
+        649 ms  innerSerialize :221:24
+        649 ms  serialize :210:19
+        649 ms  serializeAsCallArgument :207:33
+        649 ms  jsonValue :394:12
+        649 ms  _jsonValueNoThrow :399:20
+        649 ms  evaluate :373:11
+        649 ms  (匿名) :1:2
+        593 ms  (program) :1:1
+        264 ms  isTypedArray :65:22
+         19 ms  (garbage collector) :1:1
+          8 ms  typedArrayToBase64 :107:28
+          7 ms  isError :57:17
+          6 ms  isArrayBuffer :72:23
+          6 ms  isDate :43:16
+          5 ms  isRegExp :36:18
+          5 ms  isURL :50:15
+          3 ms  btoa :1:1
+          1 ms  Fd locales-F8IriqBG.js:8:122674
+          1 ms  Df locales-F8IriqBG.js:8:133713
+== bench:click:first_open_ms → bench:ready:first_open_ms 1344 ms
+  自身:
+        794 ms  (idle) :1:1
+        191 ms  (program) :1:1
+         41 ms  nt mapbox-gl-YegNSBrp.js:1:14531
+         29 ms  serialize mapbox-gl-YegNSBrp.js:1:127246
+         21 ms  qn TownProfile-B2hvojzi.js:1:42371
+         18 ms  (匿名) TownProfile-B2hvojzi.js:1:10485
+         16 ms  (匿名) mapbox-gl-YegNSBrp.js:1:1009172
+         12 ms  ss locales-F8IriqBG.js:8:49079
+         12 ms  _render mapbox-gl-YegNSBrp.js:2886:287764
+         12 ms  render mapbox-gl-YegNSBrp.js:2886:163583
+          9 ms  send mapbox-gl-YegNSBrp.js:1:372293
+          6 ms  useId locales-F8IriqBG.js:8:62435
+  含子呼叫:
+       1346 ms  (root) :1:1
+        794 ms  (idle) :1:1
+        225 ms  Fd locales-F8IriqBG.js:8:122674
+        221 ms  Mf locales-F8IriqBG.js:8:135473
+        221 ms  Df locales-F8IriqBG.js:8:133713
+        221 ms  kf locales-F8IriqBG.js:8:134127
+        221 ms  (匿名) locales-F8IriqBG.js:8:135535
+        191 ms  (program) :1:1
+        139 ms  Id locales-F8IriqBG.js:8:123778
+        139 ms  rf locales-F8IriqBG.js:8:128912
+        139 ms  nf locales-F8IriqBG.js:8:128684
+        134 ms  ff locales-F8IriqBG.js:8:131937
+        134 ms  Uu locales-F8IriqBG.js:8:117568
+        134 ms  Hu locales-F8IriqBG.js:8:117427
+        133 ms  El locales-F8IriqBG.js:8:94470
+        131 ms  df locales-F8IriqBG.js:8:131855
+        131 ms  lf locales-F8IriqBG.js:8:130987
+         95 ms  a TownProfile-B2hvojzi.js:1:44172
+         95 ms  (匿名) TownProfile-B2hvojzi.js:1:43093
+         95 ms  i TownProfile-B2hvojzi.js:1:43145
+== bench:click:town2_open_ms → bench:ready:town2_open_ms 505 ms
+  自身:
+        216 ms  (idle) :1:1
+        140 ms  (program) :1:1
+         30 ms  nt mapbox-gl-YegNSBrp.js:1:14531
+         19 ms  qn TownProfile-B2hvojzi.js:1:42371
+         15 ms  _serializeLayers mapbox-gl-YegNSBrp.js:1:1016120
+         13 ms  (匿名) intlPhSpecLayers-CllAKjB1.js:1:23008
+         12 ms  Uu locales-F8IriqBG.js:8:117568
+         10 ms  hasTransition mapbox-gl-YegNSBrp.js:1:128578
+          6 ms  send mapbox-gl-YegNSBrp.js:1:372293
+          5 ms  Rot main-BiWfwKTs.js:219:551031
+          4 ms  wn locales-F8IriqBG.js:8:10252
+          3 ms  serialize mapbox-gl-YegNSBrp.js:1:127246
+  含子呼叫:
+        505 ms  (root) :1:1
+        216 ms  (idle) :1:1
+        140 ms  (program) :1:1
+        131 ms  Fd locales-F8IriqBG.js:8:122674
+        131 ms  Mf locales-F8IriqBG.js:8:135473
+        131 ms  Df locales-F8IriqBG.js:8:133713
+        131 ms  kf locales-F8IriqBG.js:8:134127
+        131 ms  (匿名) locales-F8IriqBG.js:8:135535
+         99 ms  rf locales-F8IriqBG.js:8:128912
+         99 ms  nf locales-F8IriqBG.js:8:128684
+         99 ms  Id locales-F8IriqBG.js:8:123778
+         98 ms  Uu locales-F8IriqBG.js:8:117568
+         98 ms  ff locales-F8IriqBG.js:8:131937
+         98 ms  df locales-F8IriqBG.js:8:131855
+         98 ms  lf locales-F8IriqBG.js:8:130987
+         98 ms  Hu locales-F8IriqBG.js:8:117427
+         86 ms  El locales-F8IriqBG.js:8:94470
+         65 ms  i TownProfile-B2hvojzi.js:1:43145
+         65 ms  a TownProfile-B2hvojzi.js:1:44172
+         65 ms  (匿名) TownProfile-B2hvojzi.js:1:43093
+== bench:click:town3_open_ms → bench:ready:town3_open_ms 441 ms
+  自身:
+        194 ms  (idle) :1:1
+         81 ms  (program) :1:1
+         18 ms  qn TownProfile-B2hvojzi.js:1:42371
+         14 ms  coveringTiles mapbox-gl-YegNSBrp.js:1:951911
+         13 ms  serialize mapbox-gl-YegNSBrp.js:1:129314
+         11 ms  (匿名) locales-F8IriqBG.js:8:44610
+         10 ms  nt mapbox-gl-YegNSBrp.js:1:14531
+          9 ms  _render mapbox-gl-YegNSBrp.js:2886:287764
+          8 ms  send mapbox-gl-YegNSBrp.js:1:372293
+          7 ms  _validate mapbox-gl-YegNSBrp.js:1:1057535
+          6 ms  _updateDataDrivenEmissiveStrength mapbox-gl-YegNSBrp.js:1:1016941
+          5 ms  createElementNS :1:1
+  含子呼叫:
+        439 ms  (root) :1:1
+        194 ms  (idle) :1:1
+        101 ms  Fd locales-F8IriqBG.js:8:122674
+        101 ms  Df locales-F8IriqBG.js:8:133713
+        101 ms  kf locales-F8IriqBG.js:8:134127
+        101 ms  (匿名) locales-F8IriqBG.js:8:135535
+        101 ms  Mf locales-F8IriqBG.js:8:135473
+         81 ms  (program) :1:1
+         71 ms  rf locales-F8IriqBG.js:8:128912
+         71 ms  nf locales-F8IriqBG.js:8:128684
+         71 ms  Id locales-F8IriqBG.js:8:123778
+         70 ms  df locales-F8IriqBG.js:8:131855
+         70 ms  ff locales-F8IriqBG.js:8:131937
+         70 ms  lf locales-F8IriqBG.js:8:130987
+         66 ms  El locales-F8IriqBG.js:8:94470
+         66 ms  Uu locales-F8IriqBG.js:8:117568
+         66 ms  Hu locales-F8IriqBG.js:8:117427
+         49 ms  i TownProfile-B2hvojzi.js:1:43145
+         49 ms  a TownProfile-B2hvojzi.js:1:44172
+         49 ms  (匿名) TownProfile-B2hvojzi.js:1:43093
+== bench:click:reopen_ms → bench:ready:reopen_ms 320 ms
+  自身:
+        105 ms  (program) :1:1
+         36 ms  (idle) :1:1
+         29 ms  cancel intlPhSpecLayers-CllAKjB1.js:1:19992
+         21 ms  nt mapbox-gl-YegNSBrp.js:1:14531
+         11 ms  (匿名) TownProfile-B2hvojzi.js:1:66775
+          8 ms  C mapbox-gl-YegNSBrp.js:1:6155
+          7 ms  readVarint main-BiWfwKTs.js:207:16357
+          6 ms  _render mapbox-gl-YegNSBrp.js:2886:287764
+          6 ms  l crosshair-D4zkMkDK.js:1:853
+          5 ms  render mapbox-gl-YegNSBrp.js:2886:163583
+          5 ms  _serializeLayers mapbox-gl-YegNSBrp.js:1:1016120
+          5 ms  serialize mapbox-gl-YegNSBrp.js:1:819540
+  含子呼叫:
+        319 ms  (root) :1:1
+        118 ms  Mf locales-F8IriqBG.js:8:135473
+        118 ms  Df locales-F8IriqBG.js:8:133713
+        118 ms  kf locales-F8IriqBG.js:8:134127
+        118 ms  (匿名) locales-F8IriqBG.js:8:135535
+        115 ms  Fd locales-F8IriqBG.js:8:122674
+        105 ms  (program) :1:1
+         76 ms  rf locales-F8IriqBG.js:8:128912
+         76 ms  nf locales-F8IriqBG.js:8:128684
+         76 ms  Id locales-F8IriqBG.js:8:123778
+         70 ms  El locales-F8IriqBG.js:8:94470
+         60 ms  Uu locales-F8IriqBG.js:8:117568
+         60 ms  Hu locales-F8IriqBG.js:8:117427
+         60 ms  ff locales-F8IriqBG.js:8:131937
+         60 ms  df locales-F8IriqBG.js:8:131855
+         58 ms  lf locales-F8IriqBG.js:8:130987
+         49 ms  Wu locales-F8IriqBG.js:8:118968
+         47 ms  i TownProfile-B2hvojzi.js:1:43145
+         47 ms  a TownProfile-B2hvojzi.js:1:44172
+         47 ms  (匿名) TownProfile-B2hvojzi.js:1:43093

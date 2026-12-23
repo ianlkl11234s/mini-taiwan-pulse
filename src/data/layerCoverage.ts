@@ -35,6 +35,10 @@ export const COVERAGE_AREAS = {
   taipeiBasin: { label: { zh: "臺北盆地", en: "Taipei Basin", ja: "台北盆地" }, bbox: [121.39, 24.94, 121.66, 25.16] },
   // 新北外框已包住臺北市
   twinCity: { label: { zh: "雙北", en: "Taipei & New Taipei", ja: "台北・新北" }, bbox: [121.28, 24.67, 122.01, 25.30] },
+  // 臺南、臺北、澎湖三地號誌的外框（2026-12-23）
+  signalCities: { label: { zh: "臺南、臺北與澎湖", en: "Tainan, Taipei & Penghu", ja: "台南・台北・澎湖" }, bbox: [119.31, 22.88, 121.67, 25.22] },
+  // 東部公路車流調查點外框（2026-12-23）
+  easternTaiwan: { label: { zh: "東部", en: "Eastern Taiwan", ja: "台湾東部" }, bbox: [120.60, 22.10, 122.00, 25.15] },
   taoyuan: { label: { zh: "桃園市", en: "Taoyuan City", ja: "桃園市" }, bbox: [120.98, 24.59, 121.48, 25.13] },
   hsinchuCity: { label: { zh: "新竹市", en: "Hsinchu City", ja: "新竹市" }, bbox: [120.88, 24.70, 121.03, 24.86] },
   changhua: { label: { zh: "彰化縣", en: "Changhua County", ja: "彰化県" }, bbox: [120.22, 23.78, 120.71, 24.21] },
@@ -121,6 +125,8 @@ export const LAYER_COVERAGE: Partial<Record<keyof LayerVisibility, CoverageAreaI
   // 其他縣市
   theftTaoyuan: "taoyuan",
   taoyuanWaterLevel: "taoyuan",
+  trafficSignalsMultiCity: "signalCities",
+  eastScreenlineTraffic: "easternTaiwan",
   statsTaoyuanAirportArrivals: "taoyuan",
   statsTaoyuanAirportDepartures: "taoyuan",
   statsTaoyuanAirportPassengerMovements: "taoyuan",

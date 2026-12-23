@@ -1,0 +1,660 @@
+diff --git a/scripts/preprocess/split-town-profiles.mjs b/scripts/preprocess/split-town-profiles.mjs
+new file mode 100644
+index 00000000..cdd0df52
+--- /dev/null
++++ b/scripts/preprocess/split-town-profiles.mjs
+@@ -0,0 +1,124 @@
++#!/usr/bin/env node
++/**
++ * 鄉鎮檔案切檔（方案 A：摘要／說明分離）。純確定性、無損：三個檔合回來與原檔 deep-equal，寫檔前必驗。
++ *   node scripts/preprocess/split-town-profiles.mjs [--check]
++ * 輸入 town_profiles_<TAG>.json（正本，資料端產出，不改）；輸出同資料夾：
++ *   town_profiles_<TAG>_summary.json  第一次開檔案就抓：所有直接看得到的值、缺值原因、名次、圖說
++ *   town_profiles_<TAG>_notes.json    點「說明」或兩地並排才抓：註記 n、只出現在說明與補充行的 x
++ *   town_profiles_<TAG>_ref.json      網站不讀：契約說明、來源文字、畫面沒用到的 x（只為無損保存，不必上線）
++ * 還原端：src/territory/townProfileSplit.ts。欄位歸屬改了兩邊要一起改（townProfileSplit.test.ts 逐鄉鎮驗）。
++ */
++import { readFileSync, writeFileSync } from "node:fs";
++import { isDeepStrictEqual } from "node:util";
++import { gzipSync } from "node:zlib";
++import { fileURLToPath } from "node:url";
++import { join } from "node:path";
++
++export const TAG = "20261222";
++const DIR = join(fileURLToPath(new URL("../..", import.meta.url)), "public/geo/h3_territory");
++
++/** 直接看得到的 x（值、圖說、表格的格子） */
++const PARTY = ["dpp", "kmt", "tpp"];
++const VISIBLE_X = {
++  crop_top: ["name", "share", "top2", "top3"], complaint_top: ["type", "top3"], soil_top: ["name", "ph"], surname: ["name"], deity_top: ["top"],
++  pyramid: ["p0_14", "p15_64"], industry: ["name", "emp"], income_spread: ["median", "trend_pct"],
++  pres24: PARTY, party24: [...PARTY, "npp"], mayor26: [...PARTY, "ind", "other", "m"],
++};
++/** 只出現在說明（點開才看）或兩地並排的 x */
++const NOTE_X = {
++  acc_casualty: ["cas"], asset_income: ["mean"], big_slide: ["ha"], biz_new3: ["open"], chicken_pp: ["heads"], complaint_rate: ["n"], complaint_top: ["total"],
++  day_night: ["alt"], debris_red: ["last", "streams"], debris_streams: ["high"], deity_top: ["n", "known", "all", "tie"],
++  dist_elem: ["n"], dist_fire: ["n"], dist_ic: ["n"], dist_police: ["n"], factory: ["top", "top_n", "top_share"], finance_branch: ["underserved"], fire: ["n"], fire_resp: ["n"],
++  flood_years: ["pts"], indigenous: ["pop", "top", "top_n", "top_pct"], kg_public: ["n", "pub"],
++  livestock_cattle: ["farms"], livestock_chicken: ["farms"], livestock_duck: ["farms"], livestock_goat: ["farms"], livestock_goose: ["farms"], pig_registry: ["farms"],
++  ped_share: ["all", "ped"], pm25: ["area", "line", "point"], pres24: ["gap"], price_yoy: ["med", "n", "prev"], rice_share: ["ha"], river_rpi: ["max", "sta", "used"], rooms_100: ["hotels", "rooms"],
++};
++/** 整張表的註記（開票當晚統計等）留在摘要：全檔只有幾種句子，查表存就好 */
++const VISIBLE_N = ["pres24", "party24", "mayor26"];
++/** 有 x 也不會寫成說明的情況（條件同 townProfileModel.ts 的 buildAspectRow）；沒列到的題只要有就會寫 */
++const NOTE_WHEN = {
++  finance_branch: (a) => a.x?.underserved === 1, big_slide: (a) => a.v > 0,
++  debris_red: (a) => typeof a.x?.streams === "number" && typeof a.x?.last === "number",
++};
++const SCHEMA_KEEP = ["n_towns", "scores_order", "aspects2_text", "aspects4_names", "aspects6_names", "aspects7_names", "industry_div"];
++const INDICATOR_KEEP = ["zh", "en", "ja", "unit", "decimals", "direction", "aux"];
++const ASPECT_KEEP = ["zh", "en", "ja", "unit", "unit_en", "unit_ja", "decimals", "kind", "year", "formula", "formula_en", "formula_ja", "ranked"];
++const TOWN_REF = ["stn", "elev", "attr", "herit"];
++
++const pick = (o, keys) => Object.fromEntries(Object.entries(o).filter(([k]) => keys.includes(k)));
++const omit = (o, keys) => Object.fromEntries(Object.entries(o).filter(([k]) => !keys.includes(k)));
++const mapObj = (o, f) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, f(v, k)]));
++const some = (o) => Object.keys(o).length > 0;
++const indexer = () => { const list = [], at = new Map(); return { list, of: (s) => { if (!at.has(s)) { at.set(s, list.length); list.push(s); } return at.get(s); } }; };
++
++/** 原檔有 9 個 -0.0（得票率差、海拔）；JSON.stringify 會寫成 0，這裡照原樣留 -0 才算無損（需要 Node 22 以上的 JSON.rawJSON） */
++export const toJson = (o) => JSON.stringify(o, (_, v) => (Object.is(v, -0) ? JSON.rawJSON("-0") : v));
++
++/** 有名次且不是 0 的題一定有「說明」鈕（名次母數那行），所以不必逐鄉鎮記有沒有註記；其餘才寫 k:1 */
++const alwaysHasNote = (ind) => !!ind && ind[0] !== 0 && ind[1] !== null;
++
++export function split(src) {
++  const { _schema: S, towns } = src;
++  const indKeys = Object.keys(S.indicators);
++  const noteKeys = Object.keys(S.aspects).filter((k) => Object.values(towns).some((t) => { const a = t.asp[k]; return alwaysHasNote(t.ind[k]) && (a?.n !== undefined || (NOTE_X[k] ?? []).some((q) => q in (a?.x ?? {}))); }));
++  const text = indexer(), n = indexer();
++  const aspKeys = Object.keys(S.aspects);
++  const sum = {}, notes = {}, ref = {};
++  for (const [code, t] of Object.entries(towns)) {
++    if (Object.keys(t.asp).length !== aspKeys.length || !aspKeys.every((k) => t.asp[k])) throw new Error(`${code} 的 asp key 和 _schema.aspects 不一致`);
++    if (Object.keys(t.ind).join() !== indKeys.join()) throw new Error(`${code} 的 ind key 和 _schema.indicators 不一致`);
++    const sa = {}, na = {}, ra = {};
++    for (const k of aspKeys) {
++      const a = t.asp[k], ind = t.ind[k];
++      const extra = Object.keys(a).filter((q) => !["v", "x", "m", "n"].includes(q));
++      if (extra.length || !("v" in a)) throw new Error(`${code}.${k} 有未知欄位 ${extra}`);
++      const vis = VISIBLE_X[k] ?? [], nx = NOTE_X[k] ?? [];
++      const x = a.x ?? {}, xv = pick(x, vis), xn = pick(x, nx), xr = omit(x, [...vis, ...nx]);
++      if (a.x && !some(a.x)) throw new Error(`${code}.${k} 的 x 是空物件，無法無損切開`);
++      const keepN = VISIBLE_N.includes(k) && a.n !== undefined;
++      const note = { ...(a.n !== undefined && !keepN && { n: n.of(a.n) }), ...(some(xn) && { x: xn }) };
++      const s = { ...(!(ind && ind[0] === a.v) && a.v !== null && { v: a.v }), ...(some(xv) && { x: xv }), ...(a.m !== undefined && { m: text.of(a.m) }), ...(keepN && { n: text.of(a.n) }), ...(some(note) && !alwaysHasNote(ind) && (a.n !== undefined || (NOTE_WHEN[k]?.(a) ?? true)) && { k: 1 }) };
++      if (some(s)) sa[k] = s;
++      if (some(note)) na[k] = note;
++      if (some(xr)) ra[k] = { x: xr };
++    }
++    sum[code] = { ...omit(t, ["ind", "asp", ...TOWN_REF]), ind: indKeys.map((k) => t.ind[k]), asp: sa };
++    notes[code] = na;
++    ref[code] = { ...pick(t, TOWN_REF), asp: ra };
++  }
++  return {
++    summary: { _schema: { ...pick(S, SCHEMA_KEEP), indicators: mapObj(S.indicators, (d) => pick(d, INDICATOR_KEEP)), aspects: mapObj(S.aspects, (d) => pick(d, ASPECT_KEEP)), texts: text.list, note_keys: noteKeys }, towns: sum },
++    notes: { note_text: n.list, towns: notes },
++    ref: { _schema: { ...omit(S, [...SCHEMA_KEEP, "indicators", "aspects"]), indicators: mapObj(S.indicators, (d) => omit(d, INDICATOR_KEEP)), aspects: mapObj(S.aspects, (d) => omit(d, ASPECT_KEEP)) }, towns: ref },
++  };
++}
++
++/** 三檔合回原檔（無損驗證用；網站用 townProfileSplit.ts，不需要 ref） */
++export function join3({ summary, notes, ref }) {
++  const { texts, note_keys: _, ...S } = summary._schema;
++  const both = (a, b) => mapObj(a, (d, k) => ({ ...d, ...b[k] }));
++  const _schema = { ...ref._schema, ...S, indicators: both(S.indicators, ref._schema.indicators), aspects: both(S.aspects, ref._schema.aspects) };
++  const indKeys = Object.keys(S.indicators);
++  const towns = mapObj(summary.towns, (packed, code) => { const t = { ...packed, ind: Object.fromEntries(indKeys.map((k, i) => [k, packed.ind[i]])) }; return {
++    ...t, ...omit(ref.towns[code], ["asp"]),
++    asp: mapObj(S.aspects, (_d, k) => {
++      const s = t.asp[k] ?? {}, q = notes.towns[code][k] ?? {}, x = { ...s.x, ...q.x, ...ref.towns[code].asp[k]?.x };
++      return { v: s.v ?? t.ind[k]?.[0] ?? null, ...(some(x) && { x }), ...(s.m !== undefined && { m: texts[s.m] }), ...(s.n !== undefined && { n: texts[s.n] }), ...(q.n !== undefined && { n: notes.note_text[q.n] }) };
++    }),
++  }; });
++  return { _schema, towns };
++}
++
++if (process.argv[1] === fileURLToPath(import.meta.url)) {
++  const src = JSON.parse(readFileSync(join(DIR, `town_profiles_${TAG}.json`), "utf8"));
++  const out = split(src);
++  const text = mapObj(out, (o) => toJson(o));
++  if (!isDeepStrictEqual(join3(mapObj(text, (s) => JSON.parse(s))), src)) throw new Error("合回後與原檔不同，不寫檔");
++  for (const [name, s] of Object.entries(text)) {
++    const path = join(DIR, `town_profiles_${TAG}_${name}.json`);
++    if (process.argv.includes("--check")) { if (readFileSync(path, "utf8") !== s) throw new Error(`${path} 與重切結果不同`); }
++    else writeFileSync(path, s);
++    console.log(name.padEnd(8), Buffer.byteLength(s), "gzip", gzipSync(s, { level: 6 }).length);
++  }
++  console.log("無損：合回後與原檔 deep-equal");
++}
+diff --git a/src/territory/PlaceCompare.tsx b/src/territory/PlaceCompare.tsx
+index 17beef1b..39c77b2c 100644
+--- a/src/territory/PlaceCompare.tsx
++++ b/src/territory/PlaceCompare.tsx
+@@ -14,7 +14,7 @@ import { usePopoverDismiss } from "../components/toolbar/CompareMenu";
+ import { PlaceCompareMapView } from "../map/PlaceCompareMapView";
+ import { alignScale, scaleMatchedZoom, type ScaleSyncableMap } from "../map/compareSync";
+ import { CardDisclosure } from "./TerritoryCard";
+-import { HexLegend, SourceBlock, leftHeight, profilePaintAttr, useProfileCtx, useTownProfiles, useViewport } from "./TownProfile";
++import { HexLegend, SourceBlock, leftHeight, profilePaintAttr, useFullTownProfiles, useProfileCtx, useViewport } from "./TownProfile";
+ import { NoteBody, NoteButton, useNoteToggle } from "./TownProfileNotes";
+ import { LEFT_DOCK_X, barTop, dockTop } from "./townProfileLayout";
+ import { cameraZoom, cellMetersOf, fitZoom, useTownProfileHexLayer, type CameraPadding } from "./townProfileHexLayer";
+@@ -53,7 +53,7 @@ interface Props { mainMap: MapboxMap; mapRef: RefObject<MapboxMap | null>; style
+ export default function PlaceCompare({ mainMap, mapRef, styleId, styleUrl, pureBlack, isDark, showBasemapLabels, captureMode }: Props) {
+   const leftCode = useCompareSelector((s) => s.leftPlace);
+   const rightCode = useCompareSelector((s) => s.rightPlace);
+-  const { state, retry } = useTownProfiles();
++  const { state, retry } = useFullTownProfiles();
+   const data = state.status === "ready" ? state.data : null;
+   const ctx = useProfileCtx(data);
+   const { list } = useTerritoryModel(true);
+diff --git a/src/territory/TownProfile.tsx b/src/territory/TownProfile.tsx
+index 726469eb..3c63f7f1 100644
+--- a/src/territory/TownProfile.tsx
++++ b/src/territory/TownProfile.tsx
+@@ -20,7 +20,7 @@ import { territoryStore, useTerritory, type ProfileLayer } from "./territoryStor
+ import { useTerritoryText, type TerritoryText } from "./territoryText";
+ import { useTerritoryModel } from "./useTerritoryAttributes";
+ import {
+-  detailSections, enMoney, getTownProfilesState, hiLoRows, profileParagraph, profileOf, retryTownProfiles, rowValueText, scoreState, shortName, similarRow, similarTowns, subscribeTownProfiles, townTitle,
++  detailSections, enMoney, getTownNotesStatus, getTownProfilesState, hiLoRows, loadTownNotes, profileParagraph, profileOf, retryTownProfiles, rowValueText, scoreState, shortName, similarRow, similarTowns, subscribeTownProfiles, townTitle,
+   type BlockModel, type TableModel, type ProfileCtx, type ProfileRow, type TownProfile, type TownProfilesFile, type TownProfilesState,
+ } from "./townProfileModel";
+ import { POP_BREAKS, cellMetersOf, hexColors, fallbackTransitAttr, useTownProfileHexLayer, type CameraPadding } from "./townProfileHexLayer";
+@@ -28,7 +28,7 @@ import { LAYOUT } from "../styles/designTokens";
+ import { LONG_TERM_BAR_RESERVE_VAR } from "../components/longTermBar/longTermBarLayout";
+ import { LEFT_DOCK_X, PROFILE_WIDTH, barTop, dockTop, bestPadding, mobilePadding, paddingCandidates, type BarSize } from "./townProfileLayout";
+ import { BlockView, VitalSpark } from "./TownProfileCharts";
+-import { NoteBody, NoteButton, useNoteToggle } from "./TownProfileNotes";
++import { NoteBody, NoteButton, PendingNotes, useNoteToggle } from "./TownProfileNotes";
+ import { PROFILE_GROUPS } from "./townProfileSections";
+ import { sectionHighlight, townHighlights } from "./townProfileHighlights";
+ import { gridAttribute, profilePins, rowLayer, SECTION_MAPS } from "./townProfileThemes";
+@@ -67,6 +67,18 @@ export function useTownProfiles(): { state: ProfilesState; retry: () => void } {
+   return { state, retry: useCallback(() => retryTownProfiles(labelRef.current), []) };
+ }
+ 
++/** 兩地並排直接顯示補充數字（各黨與全國差），要摘要＋說明都到齊才算 ready；兩份同時抓，重試只重抓失敗的 */
++export function useFullTownProfiles(): { state: ProfilesState; retry: () => void } {
++  const { state, retry } = useTownProfiles();
++  const notes = useSyncExternalStore(subscribeTownProfiles, getTownNotesStatus, getTownNotesStatus);
++  const label = useTerritoryText().profileLoadingLabel;
++  const labelRef = useRef(label);
++  labelRef.current = label;
++  useEffect(() => { loadTownNotes(labelRef.current); }, []);
++  const full: ProfilesState = state.status === "ready" && state.data.notesPending ? { status: notes === "error" ? "error" : "loading" } : state;
++  return { state: full, retry: useCallback(() => { retry(); if (getTownNotesStatus() === "error") loadTownNotes(labelRef.current); }, [retry]) };
++}
++
+ /** 句子與列用的語境：語系函式、行業名（英日文取 attributes 的 biz_div_*）、縣市名 */
+ export function useProfileCtx(data: TownProfilesFile | null): ProfileCtx | null {
+   const i18n = useLocale();
+@@ -93,6 +105,7 @@ export function Row({ row, t, defaultOpen, plain, focus, mapButton }: {
+   const note = useNoteToggle(defaultOpen);
+   const rank = plain && row.comparison ? row.comparison : row.rank;
+   const notes = row.rankTitle && row.position !== null ? [row.rankTitle, ...row.notes] : row.notes;
++  const hasNote = notes.length > 0 || row.pending;
+   const meter = row.value !== null && row.bar && row.position !== null && rank;
+   return (
+     <div className="tp-row" data-indicator={row.id} role="group" aria-label={row.name}>
+@@ -100,7 +113,7 @@ export function Row({ row, t, defaultOpen, plain, focus, mapButton }: {
+         <div className="tp-label" style={{ color: t.textStrong }} title={row.hint ?? undefined}>
+           {focus && <span className="tp-focus-mark" title={T.profileKey}><Star size={12} fill="currentColor" role="img" aria-label={T.profileKey} /></span>}
+           {row.name}
+-          {notes.length > 0 && <NoteButton open={note.open} id={note.id} onToggle={note.toggle} name={row.name} color={t.textMuted} />}
++          {hasNote && <NoteButton open={note.open} id={note.id} onToggle={note.toggle} name={row.name} color={t.textMuted} />}
+           {row.year && <small className="tp-period" style={{ color: t.textMuted }}>{row.year}</small>}
+         </div>
+         {row.value !== null && (
+@@ -123,7 +136,7 @@ export function Row({ row, t, defaultOpen, plain, focus, mapButton }: {
+         </div>
+       )}
+       {mapButton}
+-      {notes.length > 0 && <NoteBody open={note.open} id={note.id}>{notes.map((n) => <div key={n} className="tp-rownote" style={{ color: t.textDefault }}>{n}</div>)}</NoteBody>}
++      {hasNote && <NoteBody open={note.open} id={note.id}>{notes.map((n) => <div key={n} className="tp-rownote" style={{ color: t.textDefault }}>{n}</div>)}{row.pending && <PendingNotes />}</NoteBody>}
+     </div>
+   );
+ }
+@@ -144,7 +157,7 @@ export function TableBlock({ tb, palette, defaultOpen }: { tb: TableModel; palet
+ }
+ function TableRowView({ r, palette, defaultOpen }: { r: TableModel["rows"][number]; palette: ReturnType<typeof useFeatureTheme>; defaultOpen?: boolean }) {
+   const note = useNoteToggle(defaultOpen);
+-  const hasNote = !!r.aux || r.notes.length > 0;
++  const hasNote = !!r.aux || r.notes.length > 0 || r.pending;
+   return (
+     <div className="tp-tbl-row" data-tp={`trow-${r.id}`} style={{ borderColor: palette.border }}>
+       <span style={{ color: palette.textMuted, fontSize: FONT_SIZE.md }}>
+@@ -158,6 +171,7 @@ function TableRowView({ r, palette, defaultOpen }: { r: TableModel["rows"][numbe
+         <span id={note.id} className="tp-tbl-notes">
+           {r.aux && <span className="tp-tbl-aux" style={{ color: palette.textDim }}>{r.aux}</span>}
+           {r.notes.map((n) => <span key={n} className="tp-tbl-why" style={{ color: palette.textDim }}>{n}</span>)}
++          {r.pending && <PendingNotes />}
+         </span>
+       )}
+     </div>
+diff --git a/src/territory/TownProfileNotes.tsx b/src/territory/TownProfileNotes.tsx
+index 06c51940..e3513b08 100644
+--- a/src/territory/TownProfileNotes.tsx
++++ b/src/territory/TownProfileNotes.tsx
+@@ -3,9 +3,10 @@
+  * 點列旁的小按鈕才展開（站主 2026-12-15：側欄資訊太多）。缺值原因不收合（它就是那列的值）。
+  * 所有列、表、圖表區塊、段落註記共用這一個元件與一套開合規則：按鈕有 aria-expanded／aria-controls，鍵盤 Enter／Space 可開合。
+  */
+-import { useId, useState, type CSSProperties, type ReactNode } from "react";
++import { useEffect, useId, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
+ import { ChevronRight, Info } from "lucide-react";
+ import { useTerritoryText } from "./territoryText";
++import { getTownNotesStatus, loadTownNotes, subscribeTownProfiles } from "./townProfileModel";
+ 
+ /** 開合狀態與配對的 id（按鈕在名稱旁、內容在列下方，所以拆成 hook） */
+ export function useNoteToggle(defaultOpen = false) {
+@@ -37,3 +38,14 @@ export function NoteButton({ open, id, onToggle, name, color, label }: { open: b
+ export function NoteBody({ open, id, children }: { open: boolean; id: string; children: ReactNode }) {
+   return <div id={id} hidden={!open}>{open && children}</div>;
+ }
++
++/** 展開時說明檔還沒到：開始載入並寫載入中；失敗寫錯誤、可重試（只重抓說明檔）。載好後資料會更新，改畫真正的說明 */
++export function PendingNotes() {
++  const T = useTerritoryText();
++  const status = useSyncExternalStore(subscribeTownProfiles, getTownNotesStatus, getTownNotesStatus);
++  const label = T.profileLoadingLabel;
++  useEffect(() => { if (getTownNotesStatus() === "idle") loadTownNotes(label); }, [label]);
++  return status === "error"
++    ? <span role="alert" className="tp-detail-msg">{T.profileLoadFailed}<button type="button" className="territory-btn tp-layer" onClick={() => loadTownNotes(label)}>{T.profileRetry}</button></span>
++    : <span role="status" className="tp-detail-msg">{T.profileLoading}</span>;
++}
+diff --git a/src/territory/__tests__/townProfileSplit.test.ts b/src/territory/__tests__/townProfileSplit.test.ts
+new file mode 100644
+index 00000000..edc73692
+--- /dev/null
++++ b/src/territory/__tests__/townProfileSplit.test.ts
+@@ -0,0 +1,152 @@
++/**
++ * 摘要／說明分檔（TERR-15 方案 A）的載入狀態與還原。
++ * 上半用小型假資料（CI 也跑）；下半讀 gitignored 的切檔成品，逐鄉鎮比對，檔案不在就略過。
++ */
++import { existsSync, readFileSync } from "node:fs";
++import { join } from "node:path";
++import { createElement } from "react";
++import { renderToStaticMarkup } from "react-dom/server";
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { DARK_FEATURE, FeatureThemeProvider } from "../../components/featureInfo/featureTheme";
++import { loadingRegistry, type LoadingEvent } from "../../lib/loadingRegistry";
++import { Row } from "../TownProfile";
++import { getTownNotesStatus, getTownProfilesState, loadTownNotes, loadTownProfiles, resetTownProfilesForTest, retryTownProfiles, TOWN_NOTES_URL, TOWN_PROFILES_URL, type ProfileRow, type TownProfilesFile } from "../townProfileModel";
++import { mergeNotes, unpackSummary, type TownNotesFile, type TownSummaryFile } from "../townProfileSplit";
++
++const town = (name: string) => ({ co: "甲縣", tw: name, en: name, ty: null, sc: [], nat: null, soc: null, occ: null, pir_src: null, low_reg: 0, comp: null, div: [], spec: null, sim: [], stn: null, elev: null, attr: null, herit: null, hi: [], lo: [], bbox: [0, 0, 1, 1] });
++const def = { zh: "x", en: "x", ja: "x", unit: "人", decimals: 0, direction: 0, aux: false };
++const SUMMARY = {
++  _schema: { n_towns: 2, scores_order: [], industry_div: {}, indicators: { a: def, z: def }, aspects: { a: { ...def, kind: "number", ranked: true }, z: { ...def, kind: "number", ranked: true }, b: { ...def, kind: "number", ranked: false } }, texts: ["不適用"], note_keys: ["a", "z"] },
++  towns: {
++    A: { ...town("A"), ind: [[5, 1, 2, 1, null, null, 1], [0, 1, 2, 0, null, null, 1]], asp: { b: { v: 7, x: { name: "稻" }, k: 1 } } },
++    B: { ...town("B"), ind: [[3, 2, 2, 0, null, null, 1], null], asp: { z: { m: 0 }, b: { m: 0 } } },
++  },
++} as unknown as TownSummaryFile;
++const NOTES: TownNotesFile = { note_text: ["註記"], towns: { A: { a: { x: { n: 9 } }, b: { n: 0, x: { all: 3 } } }, B: { a: { n: 0 } } } };
++
++const flush = () => new Promise((r) => setTimeout(r, 0));
++const ok = (body: unknown) => ({ ok: true, json: async () => structuredClone(body) });
++const pending = () => { const s = getTownProfilesState(); return s.status === "ready" ? !!s.data.notesPending : null; };
++
++describe("摘要＋說明的還原", () => {
++  it("摘要：值、可見的 x、缺值原因都在；還沒有的註記標 more，不會被當成沒有", () => {
++    const f = unpackSummary(structuredClone(SUMMARY));
++    expect(f.notesPending).toBe(true);
++    expect(f.towns.A!.ind.a![0]).toBe(5);
++    expect(f.towns.A!.asp).toEqual({ a: { v: 5, more: true }, z: { v: 0 }, b: { v: 7, x: { name: "稻" }, more: true } });
++    expect(f.towns.B!.asp).toEqual({ a: { v: 3, more: true }, z: { v: null, m: "不適用" }, b: { v: null, m: "不適用" } });
++  });
++  it("併入說明：x 合併、註記還原、more 清掉，不改到原物件", () => {
++    const f = unpackSummary(structuredClone(SUMMARY)), g = mergeNotes(f, NOTES);
++    expect(g.notesPending).toBeUndefined();
++    expect(g.towns.A!.asp).toEqual({ a: { v: 5, x: { n: 9 } }, z: { v: 0 }, b: { v: 7, x: { name: "稻", all: 3 }, n: "註記" } });
++    expect(g.towns.A!.bbox).toBe(f.towns.A!.bbox); // 地圖鏡頭靠 bbox 的參考判斷要不要移動
++    expect(f.towns.A!.asp!.a).toEqual({ v: 5, more: true });
++  });
++  it("說明檔少了某個鄉鎮：丟出錯誤，不當成沒有註記", () => {
++    expect(() => mergeNotes(unpackSummary(structuredClone(SUMMARY)), { note_text: [], towns: { A: {} } })).toThrow();
++  });
++});
++
++describe("說明檔的載入狀態", () => {
++  afterEach(() => { resetTownProfilesForTest(); vi.unstubAllGlobals(); });
++
++  it("開檔案只抓摘要；第一次要說明才抓說明檔，重複要求只抓一次", async () => {
++    const fetchMock = vi.fn(async (url: string) => ok(url === TOWN_PROFILES_URL ? SUMMARY : NOTES));
++    vi.stubGlobal("fetch", fetchMock);
++    await loadTownProfiles("x");
++    expect(fetchMock.mock.calls.map(([u]) => u)).toEqual([TOWN_PROFILES_URL]);
++    expect(pending()).toBe(true);
++    loadTownNotes("x"); loadTownNotes("x");
++    expect(getTownNotesStatus()).toBe("loading");
++    await flush();
++    loadTownNotes("x");
++    await flush();
++    expect(getTownNotesStatus()).toBe("ready");
++    expect(pending()).toBe(false);
++    expect(fetchMock.mock.calls.map(([u]) => u)).toEqual([TOWN_PROFILES_URL, TOWN_NOTES_URL]);
++  });
++
++  it("說明檔失敗：摘要照樣可看、狀態是 error；重試只重抓說明檔，且登記為失敗的載入", async () => {
++    const events: LoadingEvent[] = [];
++    const off = loadingRegistry.subscribeEvents((e) => events.push(e));
++    let fail = true;
++    const fetchMock = vi.fn(async (url: string) => (url === TOWN_PROFILES_URL ? ok(SUMMARY) : fail ? { ok: false, status: 500 } : ok(NOTES)));
++    vi.stubGlobal("fetch", fetchMock);
++    await loadTownProfiles("x");
++    loadTownNotes("x");
++    await flush();
++    expect(getTownNotesStatus()).toBe("error");
++    expect(pending()).toBe(true);
++    expect(events.some((e) => e.type === "fail")).toBe(true);
++    fail = false;
++    loadTownNotes("x");
++    expect(getTownNotesStatus()).toBe("loading");
++    await flush();
++    expect(pending()).toBe(false);
++    expect(fetchMock.mock.calls.filter(([u]) => u === TOWN_PROFILES_URL)).toHaveLength(1);
++    expect(fetchMock.mock.calls.filter(([u]) => u === TOWN_NOTES_URL)).toHaveLength(2);
++    off();
++  });
++
++  it("說明檔比摘要早到（兩地並排同時要兩份）：等摘要到了才併，不掉資料", async () => {
++    let release!: () => void;
++    vi.stubGlobal("fetch", vi.fn((url: string) => (url === TOWN_PROFILES_URL ? new Promise((r) => { release = () => r(ok(SUMMARY)); }) : Promise.resolve(ok(NOTES)))));
++    retryTownProfiles("x");
++    loadTownNotes("x");
++    await flush();
++    expect(getTownProfilesState().status).toBe("loading");
++    expect(getTownNotesStatus()).toBe("loading");
++    release();
++    await flush();
++    expect(pending()).toBe(false);
++    expect(getTownNotesStatus()).toBe("ready");
++  });
++
++  it("摘要失敗後重試，先前到的說明檔照樣併入", async () => {
++    let fail = true;
++    const fetchMock = vi.fn(async (url: string) => (url === TOWN_NOTES_URL ? ok(NOTES) : fail ? { ok: false, status: 500 } : ok(SUMMARY)));
++    vi.stubGlobal("fetch", fetchMock);
++    retryTownProfiles("x"); loadTownNotes("x");
++    await flush();
++    expect(getTownProfilesState().status).toBe("error");
++    fail = false;
++    retryTownProfiles("x");
++    await flush();
++    expect(pending()).toBe(false);
++    expect(fetchMock.mock.calls.filter(([u]) => u === TOWN_NOTES_URL)).toHaveLength(1);
++  });
++});
++
++describe("還沒載入說明的列", () => {
++  const row: ProfileRow = { id: "b", name: "題目", value: "7", unit: "人", tight: false, position: null, rank: null, rankTitle: null, year: null, missing: null, notes: [], bar: false, hint: null, pending: true };
++  const html = (r: ProfileRow, defaultOpen: boolean) => renderToStaticMarkup(createElement(FeatureThemeProvider, { palette: DARK_FEATURE, children: createElement(Row, { row: r, t: DARK_FEATURE, defaultOpen }) }));
++  it("有「說明」鈕；展開寫載入中，不是空白", () => {
++    expect(html(row, false)).toContain('data-tp="note-toggle"');
++    expect(html(row, true)).toContain('role="status"');
++  });
++  it("沒有註記的列沒有鈕", () => {
++    expect(html({ ...row, pending: undefined }, true)).not.toContain('data-tp="note-toggle"');
++  });
++});
++
++const DIR = join(__dirname, "../../../public/geo/h3_territory/town_profiles_20261222");
++const HAS = ["", "_summary", "_notes"].every((s) => existsSync(`${DIR}${s}.json`));
++describe.skipIf(!HAS)("切檔成品（368 鄉鎮）", () => {
++  const read = (s: string) => (HAS ? JSON.parse(readFileSync(`${DIR}${s}.json`, "utf8")) : null);
++  it("還原後每個鄉鎮的值、名次、缺值原因、註記與原檔相同", () => {
++    const raw = read("") as TownProfilesFile;
++    const full = mergeNotes(unpackSummary(read("_summary")), read("_notes"));
++    expect(Object.keys(full.towns)).toEqual(Object.keys(raw.towns));
++    for (const [code, t] of Object.entries(raw.towns)) {
++      const g = full.towns[code]!;
++      expect(g.ind, code).toEqual(t.ind);
++      for (const [k, a] of Object.entries(t.asp!)) {
++        const { x, ...rest } = g.asp![k]!;
++        const { x: rx, ...rrest } = a;
++        expect(rest, `${code} ${k}`).toEqual(rrest);
++        for (const [q, v] of Object.entries(x ?? {})) expect(v, `${code} ${k}.${q}`).toEqual(rx![q]);
++      }
++    }
++  });
++});
+diff --git a/src/territory/townProfileModel.ts b/src/territory/townProfileModel.ts
+index 94ae3b86..ecde8a34 100644
+--- a/src/territory/townProfileModel.ts
++++ b/src/territory/townProfileModel.ts
+@@ -1,5 +1,6 @@
+ /**
+- * 鄉鎮檔案（town_profiles_20261222.json）：資料契約、延遲載入，以及把數字組成句子與列的純函式。
++ * 鄉鎮檔案（town_profiles_20261222）：資料契約、延遲載入，以及把數字組成句子與列的純函式。
++ * 分兩檔抓：摘要（直接看得到的值）開檔案就載；說明（註記與補充數字）點「說明」或兩地並排才載，見 townProfileSplit.ts。
+  * 檔案只有數字、代碼、旗標（null＝未涵蓋、0＝真的 0）；顯示文字全由三語 i18n 模板加數字組成，不寫死在元件。
+  * 只寫事實，不加評價。契約正本：taipei-gis-analytics …/tw_h3_grid_20261215/FRONTEND_HANDOFF.md §7.4。
+  */
+@@ -8,10 +9,12 @@ import type { LocaleSnapshot } from "../state/localeStore";
+ import type { StaticMessageKey } from "../i18n/keys";
+ import type { GradeState, TerritoryLang } from "./territoryAttributes";
+ import { SECTION_DEFS, type BlockId, type SectionId, type TableId } from "./townProfileSections";
++import { mergeNotes, unpackSummary, type TownNotesFile, type TownSummaryFile } from "./townProfileSplit";
+ import { trComplaint, trCrop, trIndustry, trMissing, trNote, type Aspects2Text } from "./townProfileGlossary";
+ 
+ /** 鄉鎮檔案與六角格各有自己的版本標籤（第 2 批只換了鄉鎮檔案；格子在 territoryAttributes 仍是 20261215） */
+-export const TOWN_PROFILES_URL = "./geo/h3_territory/town_profiles_20261222.json";
++export const TOWN_PROFILES_URL = "./geo/h3_territory/town_profiles_20261222_summary.json";
++export const TOWN_NOTES_URL = "./geo/h3_territory/town_profiles_20261222_notes.json";
+ 
+ /** ind 的值：[value, rank, rank_total, position, rank_type, type_total, tie] */
+ export type IndTuple = [number, number, number, number, number | null, number | null, number];
+@@ -25,7 +28,7 @@ type Pair3 = Record<string, { en: string; ja: string }>;
+ export interface Aspects4Names { soil?: Pair3; factory?: Pair3 }
+ export interface Aspects6Names { tribe?: Pair3; surname?: Pair3; party?: Record<string, { zh: string; en: string; ja: string }> }
+ /** 20261215 新欄位：v 主值、x 輔助物件（依題不同）、m 缺值原因、n 註記 */
+-export interface AspTuple { v: number | null; x?: Record<string, unknown>; m?: string; n?: string }
++export interface AspTuple { v: number | null; x?: Record<string, unknown>; m?: string; n?: string; /** 還有註記或補充數字在說明檔、尚未載入 */ more?: true }
+ export interface AspectDef {
+   zh: string; en: string; ja: string; unit: string; unit_en?: string; unit_ja?: string; decimals: number; kind: "number" | "category";
+   year?: string; formula?: string; formula_en?: string; formula_ja?: string; ranked: boolean;
+@@ -40,12 +43,14 @@ export interface TownProfile {
+   pir_src: "town" | "county" | null;
+   low_reg: number; comp: number | null;
+   div: [string, number][]; spec: [string, number, number] | null;
+-  sim: string[]; stn: number | null; elev: number | null; attr: number | null; herit: number | null;
++  sim: string[]; stn?: number | null; elev?: number | null; attr?: number | null; herit?: number | null;
+   hi: string[]; lo: string[]; bbox: [number, number, number, number];
+ }
+ export interface TownProfilesFile {
+   _schema: { n_towns: number; scores_order: string[]; indicators: Record<string, IndicatorDef>; aspects?: Record<string, AspectDef>; aspects2_text?: Aspects2Text; aspects4_names?: Aspects4Names; aspects6_names?: Aspects6Names; aspects7_names?: { deity?: Record<string, { zh: string; en: string; ja: string }> }; industry_div: Record<string, string> };
+   towns: Record<string, TownProfile>;
++  /** 只有摘要，說明檔還沒併入 */
++  notesPending?: true;
+ }
+ 
+ export type TownProfilesState = { status: "loading" } | { status: "ready"; data: TownProfilesFile } | { status: "error" };
+@@ -70,11 +75,11 @@ export function loadTownProfiles(label: string): Promise<TownProfilesFile> {
+     if (profilesState.status !== "loading") setProfilesState({ status: "loading" });
+     const p: Promise<TownProfilesFile> = withLoading("territory-town-profiles", label, fetch(TOWN_PROFILES_URL).then((res) => {
+       if (!res.ok) throw new Error(`HTTP ${res.status}`);
+-      return res.json() as Promise<TownProfilesFile>;
++      return res.json() as Promise<TownSummaryFile>;
+     }).then((data) => {
+       if (!data?._schema?.indicators || !data.towns) throw new Error("town_profiles 契約不符");
+-      return data;
+-    })).then((data) => { setProfilesState({ status: "ready", data }); return data; },
++      return unpackSummary(data);
++    })).then((data) => { setProfilesState({ status: "ready", data }); mergeLoadedNotes(); return data; },
+       (err) => { promise = null; setProfilesState({ status: "error" }); throw err; });
+     promise = p;
+   }
+@@ -85,8 +90,40 @@ export function retryTownProfiles(label: string): void {
+   if (profilesState.status === "ready") return;
+   loadTownProfiles(label).catch(() => { /* 狀態已進 error，由訂閱者顯示 */ });
+ }
++
++// 說明檔：有自己的狀態，失敗不影響摘要；和摘要都到齊就併成同一份資料，所有訂閱者一起更新
++export type TownNotesStatus = "idle" | "loading" | "ready" | "error";
++let notesStatus: TownNotesStatus = "idle";
++let notesFile: TownNotesFile | null = null;
++export function getTownNotesStatus(): TownNotesStatus { return notesStatus; }
++function setNotesStatus(next: TownNotesStatus) {
++  notesStatus = next;
++  for (const l of [...profilesListeners]) l();
++}
++/** 摘要或說明任一份到了就試一次；還缺一份就等另一份 */
++function mergeLoadedNotes() {
++  if (!notesFile || profilesState.status !== "ready" || !profilesState.data.notesPending) return;
++  try {
++    const data = mergeNotes(profilesState.data, notesFile);
++    notesStatus = "ready";
++    setProfilesState({ status: "ready", data });
++  } catch { notesFile = null; setNotesStatus("error"); }
++}
++
++/** 需要說明時呼叫（可重複呼叫）：載入中或已載入不再抓；失敗後再呼叫＝重試，只重抓說明檔 */
++export function loadTownNotes(label: string): void {
++  if (notesStatus === "loading" || notesStatus === "ready") return;
++  setNotesStatus("loading");
++  withLoading("territory-town-notes", label, fetch(TOWN_NOTES_URL).then((res) => {
++    if (!res.ok) throw new Error(`HTTP ${res.status}`);
++    return res.json() as Promise<TownNotesFile>;
++  }).then((notes) => {
++    if (!notes?.note_text || !notes.towns) throw new Error("town_profiles_notes 契約不符");
++    return notes;
++  })).then((notes) => { notesFile = notes; mergeLoadedNotes(); }, () => setNotesStatus("error"));
++}
+ /** 測試用：回到初始狀態 */
+-export function resetTownProfilesForTest(): void { promise = null; profilesListeners.clear(); profilesState = { status: "loading" }; }
++export function resetTownProfilesForTest(): void { promise = null; profilesListeners.clear(); profilesState = { status: "loading" }; notesStatus = "idle"; notesFile = null; }
+ 
+ // ── 區段與列 ──────────────────────────────────────────────────────
+ // 章節設定表在 townProfileSections.ts（資料驅動）；這裡只依表組出每段的列與句子
+@@ -215,6 +252,8 @@ export interface ProfileRow {
+   bar: boolean;
+   /** 滑過名稱的說明（公式） */
+   hint: string | null;
++  /** 註記還在說明檔、尚未載入：「說明」鈕照樣出現，展開時載入 */
++  pending?: true;
+   /** 這一列下方要接年序列小圖（出生率、死亡率）；圖要等圖表資料載入 */
+   spark?: "birth_rate" | "death_rate";
+   /** 年序列最後一年的值＝這一列的主值（圖表檔存兩位小數，進位會和主值差 0.1；圖上最後一點改用主值，兩處同數字） */
+@@ -330,6 +369,7 @@ function buildAspectRow(id: string, town: TownProfile, ctx: ProfileCtx, short: b
+   const none = (): ProfileRow => ({ id, name, value: null, unit: "", tight: false, position: null, rank: null, rankTitle: null, year, missing: asp?.m ? trMissing(asp.m, lang, ctx.schema.aspects2_text) : null, notes: [], bar: false, hint });
+   if (!asp) return none();
+   const notes: string[] = [];
++  const more = asp.more && n === 1 ? { pending: true as const } : {};
+   if (asp.n && n === 1) notes.push(trNote(asp.n, lang, ctx.schema.aspects2_text));
+ 
+   if (def.kind === "category") {
+@@ -349,7 +389,7 @@ function buildAspectRow(id: string, town: TownProfile, ctx: ProfileCtx, short: b
+       if (value !== null && n === 1 && typeof x.total === "number") notes.push(t("territory.profile.asp.complaintTotal", { n: fmt(x.total, { maximumFractionDigits: 0 }) }));
+     }
+     if (value === null) return none();
+-    return { id, name, value, unit: "", tight: false, position: null, rank: null, rankTitle: null, year, missing: null, notes, bar: false, hint };
++    return { id, name, value, unit: "", tight: false, position: null, rank: null, rankTitle: null, year, missing: null, notes, bar: false, hint, ...more };
+   }
+ 
+   // 數字：有排名的 key 讀 ind（同舊格式），其餘讀 asp.v
+@@ -409,9 +449,9 @@ function buildAspectRow(id: string, town: TownProfile, ctx: ProfileCtx, short: b
+   const tight = unit === "%" || unit === "‰";
+   if (ind && ind[0] !== null) {
+     const r = rankLabel(ctx, base, ind);
+-    return { id, name, value, unit, tight, position: v === 0 ? 0 : Math.max(0, Math.min(1, ind[3])), rank: r.text, rankTitle: r.title, year, missing: null, notes, bar: true, hint };
++    return { id, name, value, unit, tight, position: v === 0 ? 0 : Math.max(0, Math.min(1, ind[3])), rank: r.text, rankTitle: r.title, year, missing: null, notes, bar: true, hint, ...more };
+   }
+-  return { id, name, value, unit, tight, position: null, rank: null, rankTitle: null, year, missing: null, notes, bar: false, hint };
++  return { id, name, value, unit, tight, position: null, rank: null, rankTitle: null, year, missing: null, notes, bar: false, hint, ...more };
+ }
+ /** 數字加單位的一段字（%緊貼；其他隔一空格）；未涵蓋回 null */
+ export const rowValueText = (r: ProfileRow): string | null => (r.value === null ? null : r.unit ? (r.tight ? `${r.value}${r.unit}` : `${r.value} ${r.unit}`) : r.value);
+@@ -489,7 +529,7 @@ function extremeFact(town: TownProfile, ctx: ProfileCtx): string | null {
+ /** 圖表區塊的標題、年份與一句話（只用鄉鎮檔案本身就有的數字；圖要等圖表資料）；沒有主值的題整塊不出現 */
+ export interface BlockModel { id: BlockId; title: string; year: string | null; caption: string | null; hint: string | null; /** 圖下的註記（逐年房價：成交筆數偏少、2026 未滿年） */ footnotes?: string[] }
+ /** 小表的一列：名稱、值、一行補充（鄉鎮內幾處、和全國差、場數）、方向名次；缺值寫原因 */
+-export interface TableRow { id: string; name: string; value: string | null; aux: string | null; rank: string | null; rankTitle: string | null; missing: string | null; notes: string[]; /** 距離表的列：同一題的完整列（名次文字、位置） */ row: ProfileRow | null; /** 該列自己的年份：只在表頭沒有共同年份（各列年份不同）時才有，列內顯示 */ year?: string | null }
++export interface TableRow { id: string; name: string; value: string | null; aux: string | null; rank: string | null; rankTitle: string | null; missing: string | null; notes: string[]; /** 距離表的列：同一題的完整列（名次文字、位置） */ row: ProfileRow | null; /** 該列自己的年份：只在表頭沒有共同年份（各列年份不同）時才有，列內顯示 */ year?: string | null; /** 補充數字還在說明檔（同 ProfileRow.pending） */ pending?: true }
+ export interface TableModel { id: TableId; title: string; year: string | null; rows: TableRow[]; notes: string[] }
+ export interface SectionModel { id: SectionId; heading: string; intro: string | null; rows: ProfileRow[]; more: ProfileRow[]; blocks: BlockModel[]; moreBlocks: BlockModel[]; tables: TableModel[]; moreTables: TableModel[]; notes: string[] }
+ 
+@@ -522,7 +562,7 @@ export function buildTable(id: TableId, town: TownProfile, ctx: ProfileCtx): Tab
+       const r = buildRow(k, town, ctx);
+       const n = num((town.asp?.[k]?.x as Record<string, unknown> | undefined)?.n);
+       const aux = r.value === null || n === null ? null : n === 0 ? t("territory.profile.table.distNone") : t("territory.profile.table.distCount", { n: f0(n) });
+-      return { id: k, name: r.name, value: rowValueText(r), aux, rank: r.rank, rankTitle: r.rankTitle, missing: r.missing, notes: town.asp?.[k]?.n ? [trNote(town.asp[k]!.n!, lang, ctx.schema.aspects2_text)] : [], row: r };
++      return { id: k, name: r.name, value: rowValueText(r), aux, rank: r.rank, rankTitle: r.rankTitle, missing: r.missing, notes: town.asp?.[k]?.n ? [trNote(town.asp[k]!.n!, lang, ctx.schema.aspects2_text)] : [], row: r, ...(r.pending && { pending: true }) };
+     });
+     if (!rows.some((r) => r.value !== null)) return null; // 一個距離都沒有就整張不出現
+     // 年份：各列（有年份者）都同一年才放表頭；不同年就各列自己寫，不合併成一個誤導的年份
+@@ -541,7 +581,7 @@ export function buildTable(id: TableId, town: TownProfile, ctx: ProfileCtx): Tab
+       const farms = num((town.asp?.[k]?.x as Record<string, unknown> | undefined)?.farms);
+       const masked = r.value === null && !!town.asp?.[k]?.m && town.asp[k]!.m!.startsWith("不足");
+       if (r.value === null && !masked) { if (r.missing && k !== "pig_registry") { omitted.push(t(SPECIES_KEYS[k]!)); srcMissing = r.missing; } continue; }
+-      rows.push({ id: k, name: r.name, value: rowValueText(r), aux: farms === null || r.value === null ? null : t("territory.profile.table.farms", { n: f0(farms) }), rank: null, rankTitle: null, missing: r.missing, notes: k === "pig_registry" ? r.notes : [], row: null });
++      rows.push({ id: k, name: r.name, value: rowValueText(r), aux: farms === null || r.value === null ? null : t("territory.profile.table.farms", { n: f0(farms) }), rank: null, rankTitle: null, missing: r.missing, notes: k === "pig_registry" ? r.notes : [], row: null, ...(r.pending && { pending: true }) });
+     }
+     if (omitted.length && srcMissing) rows.splice(rows.findIndex((r) => r.id === "pig_registry") < 0 ? rows.length : rows.findIndex((r) => r.id === "pig_registry"), 0, { id: "livestock_none", name: omitted.join(t("territory.profile.table.sep")), value: null, aux: null, rank: null, rankTitle: null, missing: srcMissing, notes: [], row: null });
+     const first = aspects.livestock_chicken;
+@@ -561,7 +601,7 @@ export function buildTable(id: TableId, town: TownProfile, ctx: ProfileCtx): Tab
+     return {
+       id: p, name: partyName(ctx, p), value: v === null ? null : `${fixed(fmt, v, 1)}%`,
+       aux: g === null ? null : t("territory.profile.table.gap", { d: `${sign}${fixed(fmt, Math.abs(g), 1)}` }),
+-      rank: null, rankTitle: null, missing: v === null ? (why[p] ? trMissing(why[p]!, lang, ctx.schema.aspects2_text) : null) : null, notes: [], row: null,
++      rank: null, rankTitle: null, missing: v === null ? (why[p] ? trMissing(why[p]!, lang, ctx.schema.aspects2_text) : null) : null, notes: [], row: null, ...(asp.more && { pending: true }),
+     };
+   });
+   return { id, title: lang === "en" ? def.en : lang === "ja" ? def.ja : def.zh, year: def.year ? yearLabel(t, def.year) : null, rows, notes: asp.n ? [trNote(asp.n, lang, ctx.schema.aspects2_text)] : [] };
+diff --git a/src/territory/townProfileSplit.ts b/src/territory/townProfileSplit.ts
+new file mode 100644
+index 00000000..a690006b
+--- /dev/null
++++ b/src/territory/townProfileSplit.ts
+@@ -0,0 +1,47 @@
++/**
++ * 鄉鎮檔案的摘要檔與說明檔 → TownProfilesFile（切檔在 scripts/preprocess/split-town-profiles.mjs，欄位歸屬要一起改）。
++ * 摘要有所有直接看得到的值；說明檔只有註記與補充數字，點「說明」或兩地並排才抓。
++ */
++import type { AspTuple, IndTuple, TownProfile, TownProfilesFile } from "./townProfileModel";
++
++interface PackedAsp { v?: number; x?: Record<string, unknown>; m?: number; n?: number; k?: 1 }
++interface PackedTown extends Omit<TownProfile, "ind" | "asp"> { ind: (IndTuple | null)[]; asp: Record<string, PackedAsp> }
++export interface TownSummaryFile { _schema: TownProfilesFile["_schema"] & { texts: string[]; note_keys: string[] }; towns: Record<string, PackedTown> }
++export interface TownNotesFile { note_text: string[]; towns: Record<string, Record<string, { n?: number; x?: Record<string, unknown> }>> }
++
++export function unpackSummary({ _schema, towns }: TownSummaryFile): TownProfilesFile {
++  const indKeys = Object.keys(_schema.indicators), aspKeys = Object.keys(_schema.aspects ?? {}), noteKeys = new Set(_schema.note_keys);
++  const out: TownProfilesFile["towns"] = {};
++  for (const [code, t] of Object.entries(towns)) {
++    const ind = Object.fromEntries(indKeys.map((k, i) => [k, t.ind[i] ?? null]));
++    const asp: Record<string, AspTuple> = {};
++    for (const k of aspKeys) {
++      const a = t.asp[k], i = ind[k];
++      const e: AspTuple = { v: a?.v ?? i?.[0] ?? null };
++      if (a?.x) e.x = a.x;
++      if (a?.m !== undefined) e.m = _schema.texts[a.m];
++      if (a?.n !== undefined) e.n = _schema.texts[a.n];
++      // 有名次且不是 0 的題，摘要不逐鄉鎮記有沒有註記（那些列本來就有「說明」鈕）
++      if (a?.k || (noteKeys.has(k) && i && i[0] !== 0 && i[1] !== null)) e.more = true;
++      asp[k] = e;
++    }
++    out[code] = { ...t, ind, asp };
++  }
++  return { _schema, towns: out, notesPending: true };
++}
++
++/** 併入說明檔：回傳新物件（訂閱者會重算），原本的不改 */
++export function mergeNotes(file: TownProfilesFile, notes: TownNotesFile): TownProfilesFile {
++  const towns: TownProfilesFile["towns"] = {};
++  for (const [code, t] of Object.entries(file.towns)) {
++    const extra = notes.towns[code];
++    if (!extra) throw new Error(`town_profiles_notes 缺 ${code}`);
++    const asp: Record<string, AspTuple> = {};
++    for (const [k, { more: _more, ...a }] of Object.entries(t.asp ?? {})) {
++      const q = extra[k];
++      asp[k] = q ? { ...a, ...(q.x && { x: { ...a.x, ...q.x } }), ...(q.n !== undefined && { n: notes.note_text[q.n] }) } : a;
++    }
++    towns[code] = { ...t, asp };
++  }
++  return { _schema: file._schema, towns };
++}

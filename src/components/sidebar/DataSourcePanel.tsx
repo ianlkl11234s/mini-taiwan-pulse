@@ -26,6 +26,7 @@ import { THEMES, LAYER_COLORS, layerDisplayName, themeKey, themeName, type Theme
 import { UPSTREAM_REGISTRY, resolveUpstreamDatasets, type DerivationType, type UpstreamStatus } from "../../data/upstreamRegistry";
 import type { MessageKey } from "../../i18n/keys";
 import { getLayerNotes, getLayerSourceInfo, resolveSourceText } from "../../data/layerSourceInfo";
+import commercialUseByLayer from "../../data/layerCommercialUse.generated.json";
 import { useDataCatalogForLayer } from "../../hooks/useDataCatalog";
 import { searchLayers } from "../../lib/layerSearch";
 import { getStatisticsDataSourceDefinition, isDataSourceBrowserVisible, statisticsIndicatorLabel, statisticsSourceLevelLabel, type StatisticsDataSourceDefinition } from "../../data/statisticsDataSources";
@@ -45,6 +46,13 @@ const DERIVATION_LABEL_KEYS: Readonly<Record<DerivationType, MessageKey>> = {
   intersect: "dataSources.derivation.intersect",
   temporal_diff: "dataSources.derivation.temporal_diff",
   custom: "dataSources.derivation.custom",
+};
+
+/** 可否商用（正本：pulse-data 登記簿 source.commercial_use）；來源沒寫授權的圖層不在表內，不顯示。 */
+const COMMERCIAL_USE_KEYS: Readonly<Record<string, MessageKey>> = {
+  allowed: "dataSources.commercialUse.allowed",
+  non_commercial: "dataSources.commercialUse.non_commercial",
+  mixed: "dataSources.commercialUse.mixed",
 };
 
 function comparisonInputUrl(value: unknown): string | undefined {
@@ -442,6 +450,8 @@ export function DataSourceCard({
     };
   }, [layerKey, tableInfo, catalogComplete, entries, p, i18n]);
 
+  const commercialUseKey = COMMERCIAL_USE_KEYS[(commercialUseByLayer as Record<string, string>)[layerKey] ?? ""];
+
   const blocks: SourceBlock[] = [
     ...(statisticsBlock ? [statisticsBlock] : []),
     ...(tableBlock ? [tableBlock] : []),
@@ -470,6 +480,7 @@ export function DataSourceCard({
           {block.facts.map((f) => <FactRow key={f.k} p={p} k={f.k} mono={f.mono}>{f.v}</FactRow>)}
         </div>
       ))}
+      {commercialUseKey && <FactRow p={p} k={t("dataSources.fact.commercialUse")}>{t(commercialUseKey)}</FactRow>}
       {!hideActivate && <div style={{ display: "flex", gap: 6, marginTop: 2 }}>
         <button
           type="button"

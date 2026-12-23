@@ -297,6 +297,19 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   countrySlot("TH", 1), // 泰國國家包（src/countries/th/）
   countrySlot("ID", 1), // 印尼國家包（src/countries/id/）
   // 美國（2026-11-25 第 0–1 波）：點、線在前，面（人口、行政界）最後
+  { layers: ["us-schools-circle"], type: "usSchools" },
+  { layers: ["us-childcare-circle"], type: "usChildcare" },
+  { layers: ["us-long-term-care-circle"], type: "usLongTermCare" },
+  { layers: ["us-hospitals-circle"], type: "usHospitals" },
+  { layers: ["us-health-centers-circle"], type: "usHealthCenters" },
+  { layers: ["us-hiv-care-circle"], type: "usHivCare" },
+  { layers: ["us-shelters-circle"], type: "usShelters" },
+  { layers: ["us-police-circle"], type: "usPolice" },
+  { layers: ["us-fire-stations-circle"], type: "usFireStations" },
+  { layers: ["us-snap-retailers-circle"], type: "usSnapRetailers" },
+  { layers: ["us-prisons-circle", "us-courthouses-circle", "us-prison-areas-fill"], type: "usCourtsPrisons" },
+  { layers: ["us-border-crossings-circle"], type: "usBorderCrossings" },
+  { layers: ["us-place-names-circle"], type: "usPlaceNames" },
   { layers: ["us-stations-circle"], type: "usStations" },
   { layers: ["us-hubs-circle"], type: "usTransportHubs" },
   { layers: ["us-power-plants-circle"], type: "usPowerPlants" },
@@ -312,6 +325,16 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   { layers: ["us-rail-lines-line"], type: "usRailLines" },
   { layers: ["us-highways-line"], type: "usHighways" },
   { layers: ["us-power-substations-circle", "us-power-lines-line"], type: "usPowerGrid" },
+  { layers: ["us-campuses-fill"], type: "usCampuses" },
+  { layers: ["us-tribal-areas-fill"], type: "usTribalAreas" },
+  { layers: ["us-urban-areas-fill"], type: "usUrbanAreas" },
+  { layers: ["us-school-districts-fill"], type: "usSchoolDistricts" },
+  { layers: ["us-topo-large-fill", "us-topo-small-fill"], type: "usTopoIndex" },
+  { layers: ["us-legis-congress-fill", "us-legis-upper-fill", "us-legis-lower-fill"], type: "usLegislativeDistricts" },
+  { layers: ["us-county-socio-fill"], type: "usCountySocioeconomic" },
+  { layers: ["us-county-housing-fill"], type: "usCountyHousing" },
+  { layers: ["us-nibrs-county-fill"], type: "usNibrsCounty" },
+  { layers: ["us-president-fill"], type: "usPresident2024" },
   { layers: ["us-population-tract-fill", "us-population-county-fill", "us-population-state-fill"], type: "usPopulation" },
   { layers: ["us-admin-county-fill", "us-admin-state-fill"], type: "usAdminBoundaries" },
   countrySlot("NO", 1), // 挪威國家包（src/countries/no/）
@@ -644,6 +667,19 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   { layers: ["employment-service-sites-circle", "employment-service-sites-glow"], type: "employmentServiceSites" },
   { layers: ["tax-offices-circle", "tax-offices-glow"], type: "taxOffices" },
   // 台灣圖層延伸 B7（2026-11-21）：縣市未涵蓋斜線面不可點
+  // 台灣圖層補洞第一批（2026-12-23）
+  { layers: ["national-park-hazard-spots-circle", "national-park-hazard-spots-glow"], type: "nationalParkHazardSpots" },
+  { layers: ["public-artworks-circle", "public-artworks-glow"], type: "publicArtworks" },
+  { layers: ["cooling-spots-circle", "cooling-spots-glow"], type: "coolingSpots" },
+  { layers: ["hakka-sites-circle", "hakka-sites-glow"], type: "hakkaSites" },
+  { layers: ["life-jacket-stations-circle", "life-jacket-stations-glow"], type: "lifeJacketStations" },
+  // 台灣圖層補洞第二批（2026-12-23）
+  { layers: ["traffic-signals-multi-circle", "traffic-signals-multi-glow"], type: "trafficSignalsMultiCity" },
+  { layers: ["irrigation-water-quality-circle", "irrigation-water-quality-glow"], type: "irrigationWaterQuality" },
+  { layers: ["drought-wells-circle", "drought-wells-glow"], type: "droughtWells" },
+  { layers: ["screenline-traffic-circle", "screenline-traffic-glow"], type: "eastScreenlineTraffic" },
+  { layers: ["coast-esi-line"], type: "coastOilSensitivity" },
+  { layers: ["disused-railways-line"], type: "disusedRailways" },
   { layers: ["hakka-living-schools-circle", "hakka-living-schools-glow"], type: "hakkaLivingSchools" },
   { layers: ["sand-gravel-plants-circle", "sand-gravel-plants-glow"], type: "sandGravelPlants" },
   { layers: ["county-welfare-points-circle", "county-welfare-points-glow"], type: "countyWelfarePoints" },
@@ -804,6 +840,8 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   // 土石流潛勢溪流：中點／溪流線先、影響範圍排在集水區前（影響範圍在溪流下游、與集水區相接）
   { layers: ["debris-flow-streams-points-circle", "debris-flow-streams-line", "debris-flow-impact-zones-fill", "debris-flow-catchments-fill"], type: "debrisFlowPotential" },
   { layers: ["swc-special-zones-fill", "swc-special-zones-outline"], type: "swcSpecialZones" },
+  { layers: ["pollution-petition-hotspots-fill", "pollution-petition-hotspots-outline"], type: "pollutionPetitionHotspots" },
+  { layers: ["geological-heritage-zones-fill", "geological-heritage-zones-outline"], type: "geologicalHeritageZones" },
   { layers: ["important-wetland-zones-fill", "important-wetland-zones-outline"], type: "importantWetlandZones" },
   { layers: ["important-wetlands-fill", "important-wetlands-outline"], type: "importantWetlands" },
   { layers: ["water-1944-taipei-fill", "water-1944-taipei-outline"], type: "water1944Taipei" },
@@ -954,6 +992,17 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   // G53 批 1（2026-11-09）山坡地範圍：每縣市一個大面，排在其他點線面之後，不搶細節命中
   { layers: ["slopeland-swc-act-fill"], type: "slopelandSwcAct" },
   { layers: ["landslide-sensitive-zones-fill"], type: "landslideSensitiveZones" },
+  // 台灣圖層補洞第一批（2026-12-23）：大範圍面排後面
+  { layers: ["indigenous-reserved-land-fill", "indigenous-reserved-land-outline"], type: "indigenousReservedLand" },
+  { layers: ["indigenous-traditional-territory-fill", "indigenous-traditional-territory-outline"], type: "indigenousTraditionalTerritory" },
+  // 台灣圖層補洞第二批（2026-12-23）
+  { layers: ["volcano-hazard-potential-fill", "volcano-hazard-potential-outline"], type: "volcanoHazardPotential" },
+  { layers: ["national-park-zoning-fill", "national-park-zoning-outline"], type: "nationalParkZoning" },
+  { layers: ["feeder-hosting-capacity-fill", "feeder-hosting-capacity-outline"], type: "feederHostingCapacity" },
+  { layers: ["groundwater-recharge-zones-fill", "groundwater-recharge-zones-outline"], type: "groundwaterRechargeZones" },
+  { layers: ["legislative-districts-11-fill", "legislative-districts-11-outline"], type: "legislativeDistricts11" },
+  { layers: ["air-pollution-control-zones-fill", "air-pollution-control-zones-outline"], type: "airPollutionControlZones" },
+  { layers: ["air-quality-zones-fill", "air-quality-zones-outline"], type: "airQualityZones" },
   // 即時 119 只到行政區的案件：鄉鎮面量（只畫有案件的鄉鎮），排在點線面之後
   { layers: ["fire119-live-district-fill"], type: "fire119Live" },
   // 🌾 FTW 田區（W2）：38.6 萬面覆蓋全台平原，密度遠高於上方任何面層

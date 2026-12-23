@@ -1,5 +1,6 @@
 /**
- * 鄉鎮檔案（town_profiles_20261222.json）：資料契約、延遲載入，以及把數字組成句子與列的純函式。
+ * 鄉鎮檔案（town_profiles_20261222）：資料契約、延遲載入，以及把數字組成句子與列的純函式。
+ * 分兩種檔抓：全台索引（題目定義、各鄉鎮名稱與數值）＋目前鄉鎮所屬縣市的切片（完整紀錄）；切檔在 scripts/preprocess/split-town-profiles.mjs。
  * 檔案只有數字、代碼、旗標（null＝未涵蓋、0＝真的 0）；顯示文字全由三語 i18n 模板加數字組成，不寫死在元件。
  * 只寫事實，不加評價。契約正本：taipei-gis-analytics …/tw_h3_grid_20261215/FRONTEND_HANDOFF.md §7.4。
  */
@@ -11,7 +12,12 @@ import { SECTION_DEFS, type BlockId, type SectionId, type TableId } from "./town
 import { trComplaint, trCrop, trIndustry, trMissing, trNote, type Aspects2Text } from "./townProfileGlossary";
 
 /** 鄉鎮檔案與六角格各有自己的版本標籤（第 2 批只換了鄉鎮檔案；格子在 territoryAttributes 仍是 20261215） */
-export const TOWN_PROFILES_URL = "./geo/h3_territory/town_profiles_20261222.json";
+/** 換版只改這一行；要寫成字面網址，audit_asset_lock.py 才列舉得到、漏登記時會紅。切片的版本由它取出 */
+export const TOWN_PROFILES_URL = "./geo/h3_territory/town_profiles_20261222_index.json";
+const TOWN_PROFILES_TAG = /_(\d{8})_index\.json$/.exec(TOWN_PROFILES_URL)![1]!;
+const countyOf = (code: string) => code.slice(0, 5);
+/** 日期要放在檔名結尾：worker.js 的 CC_RULES 只認檔名裡的日期，才會給一年快取 */
+export const townSliceUrl = (code: string): string => `./geo/h3_territory/town_profiles_${countyOf(code)}_${TOWN_PROFILES_TAG}.json`;
 
 /** ind 的值：[value, rank, rank_total, position, rank_type, type_total, tie] */
 export type IndTuple = [number, number, number, number, number | null, number | null, number];
@@ -43,14 +49,28 @@ export interface TownProfile {
   sim: string[]; stn: number | null; elev: number | null; attr: number | null; herit: number | null;
   hi: string[]; lo: string[]; bbox: [number, number, number, number];
 }
+/** 索引裡的值：[數值, 有沒有名次]；要名次、位置、同類型排名一律讀完整紀錄（TownProfile 也符合這個形狀） */
+type BriefInd = readonly [value: number, rank: number | true | null, ...rest: unknown[]];
+/** 跨鄉鎮用得到的部分：選單、相似鄉鎮、中位數、一般範圍、地圖範圍 */
+export interface TownBrief extends Pick<TownProfile, "co" | "tw" | "en" | "ty" | "sim" | "bbox"> { ind: Record<string, BriefInd | null> }
 export interface TownProfilesFile {
   _schema: { n_towns: number; scores_order: string[]; indicators: Record<string, IndicatorDef>; aspects?: Record<string, AspectDef>; aspects2_text?: Aspects2Text; aspects4_names?: Aspects4Names; aspects6_names?: Aspects6Names; aspects7_names?: { deity?: Record<string, { zh: string; en: string; ja: string }> }; industry_div: Record<string, string> };
   towns: Record<string, TownProfile>;
 }
 
-export type TownProfilesState = { status: "loading" } | { status: "ready"; data: TownProfilesFile } | { status: "error" };
+/** 索引（已還原成 TownBrief） */
+export interface TownIndex { _schema: TownProfilesFile["_schema"]; towns: Record<string, TownBrief> }
+/** 索引檔：val 依 _schema.indicators 的順序；[數值]＝有值但不排名、null＝未涵蓋 */
+export interface TownIndexFile { _schema: TownProfilesFile["_schema"]; towns: Record<string, Omit<TownBrief, "ind"> & { val: (number | [number] | null)[] }> }
+export function unpackIndex({ _schema, towns }: TownIndexFile): TownIndex {
+  const keys = Object.keys(_schema.indicators);
+  const unpack = (v: number | [number] | null | undefined): BriefInd | null => (v === null || v === undefined ? null : typeof v === "number" ? [v, true] : [v[0], null]);
+  return { _schema, towns: Object.fromEntries(Object.entries(towns).map(([code, { val, ...t }]) => [code, { ...t, ind: Object.fromEntries(keys.map((k, i) => [k, unpack(val[i])])) }])) };
+}
 
-let promise: Promise<TownProfilesFile> | null = null;
+export type TownProfilesState = { status: "loading" } | { status: "ready"; data: TownIndex } | { status: "error" };
+
+let promise: Promise<TownIndex> | null = null;
 let profilesState: TownProfilesState = { status: "loading" };
 const profilesListeners = new Set<() => void>();
 function setProfilesState(next: TownProfilesState) {
@@ -65,15 +85,15 @@ export function subscribeTownProfiles(listener: () => void): () => void {
 export function getTownProfilesState(): TownProfilesState { return profilesState; }
 
 /** 第一次開鄉鎮檔案才抓；註冊 loadingRegistry，失敗可重試（下次呼叫重抓）；狀態廣播給所有訂閱者 */
-export function loadTownProfiles(label: string): Promise<TownProfilesFile> {
+export function loadTownProfiles(label: string): Promise<TownIndex> {
   if (!promise) {
     if (profilesState.status !== "loading") setProfilesState({ status: "loading" });
-    const p: Promise<TownProfilesFile> = withLoading("territory-town-profiles", label, fetch(TOWN_PROFILES_URL).then((res) => {
+    const p: Promise<TownIndex> = withLoading("territory-town-profiles", label, fetch(TOWN_PROFILES_URL).then((res) => {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return res.json() as Promise<TownProfilesFile>;
+      return res.json() as Promise<TownIndexFile>;
     }).then((data) => {
       if (!data?._schema?.indicators || !data.towns) throw new Error("town_profiles 契約不符");
-      return data;
+      return unpackIndex(data);
     })).then((data) => { setProfilesState({ status: "ready", data }); return data; },
       (err) => { promise = null; setProfilesState({ status: "error" }); throw err; });
     promise = p;
@@ -85,8 +105,38 @@ export function retryTownProfiles(label: string): void {
   if (profilesState.status === "ready") return;
   loadTownProfiles(label).catch(() => { /* 狀態已進 error，由訂閱者顯示 */ });
 }
+
+// 縣市切片：每個縣市各有自己的狀態，畫面依目前代碼取用，所以晚到的回應不會蓋到別的鄉鎮
+export type TownSliceState = { status: "loading" } | { status: "ready"; towns: Record<string, TownProfile> } | { status: "error" };
+const SLICE_LOADING: TownSliceState = { status: "loading" };
+const SLICE_ERROR: TownSliceState = { status: "error" };
+/** 切片到了卻沒有這個代碼（檔案版本混用、代碼不存在）：只算這個代碼失敗，不連累同縣市其他鄉鎮 */
+const lacks = (s: TownSliceState | undefined, code: string): boolean => s?.status === "ready" && !s.towns[code];
+const slices = new Map<string, TownSliceState>();
+function setSlice(county: string, next: TownSliceState) {
+  slices.set(county, next);
+  for (const l of [...profilesListeners]) l();
+}
+/** 還沒要過的縣市也是 loading（畫面寫載入中，不寫未涵蓋）；和索引共用 subscribeTownProfiles */
+export function getTownSlice(code: string): TownSliceState {
+  const s = slices.get(countyOf(code)) ?? SLICE_LOADING;
+  return lacks(s, code) ? SLICE_ERROR : s;
+}
+/** 可重複呼叫：載入中或已載入不再抓；失敗後再呼叫＝重試，只重抓這一片 */
+export function loadTownSlice(code: string, label: string): void {
+  const county = countyOf(code), now = slices.get(county);
+  if (now && now.status !== "error" && !lacks(now, code)) return;
+  setSlice(county, SLICE_LOADING);
+  withLoading(`territory-town-slice-${county}`, label, fetch(townSliceUrl(code)).then((res) => {
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res.json() as Promise<{ towns: Record<string, TownProfile> }>;
+  }).then((data) => {
+    if (!data?.towns) throw new Error(`鄉鎮檔案切片 ${county} 契約不符`);
+    return data.towns;
+  })).then((towns) => setSlice(county, { status: "ready", towns }), () => setSlice(county, SLICE_ERROR));
+}
 /** 測試用：回到初始狀態 */
-export function resetTownProfilesForTest(): void { promise = null; profilesListeners.clear(); profilesState = { status: "loading" }; }
+export function resetTownProfilesForTest(): void { promise = null; profilesListeners.clear(); profilesState = { status: "loading" }; slices.clear(); }
 
 // ── 區段與列 ──────────────────────────────────────────────────────
 // 章節設定表在 townProfileSections.ts（資料驅動）；這裡只依表組出每段的列與句子
@@ -103,7 +153,7 @@ export interface ProfileCtx {
   bizName: (code: string) => string;
   /** 縣市中文名 → 介面語系（英文用 placeName；中日文原樣） */
   countyName: (zh: string, code: string) => string;
-  towns: TownProfilesFile["towns"];
+  towns: Record<string, TownBrief>;
 }
 
 const fixed = (fmt: Fmt, v: number, d: number) => fmt(v, { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -423,7 +473,7 @@ export function popText(n: number, ctx: Pick<ProfileCtx, "t" | "fmt" | "lang">):
   return ctx.t("territory.profile.unit.popPlain", { n: ctx.fmt(n, { maximumFractionDigits: 0 }) });
 }
 
-const val = (town: TownProfile, id: string): number | null => {
+const val = (town: Pick<TownBrief, "ind">, id: string): number | null => {
   const v = town.ind[id]?.[0];
   return v === undefined || v === null ? null : v;
 };
@@ -718,14 +768,14 @@ export function scoreState([score, grade]: [number | null, string | null]): Grad
 
 // ── 相似鄉鎮 ──────────────────────────────────────────────────────
 export interface SimilarModel { code: string; name: string; pop: string | null; old: string | null; bed: string | null; bus: string | null; pir: string | null }
-const cellOf = (town: TownProfile, id: string, ctx: ProfileCtx): string | null => {
+const cellOf = (town: TownBrief, id: string, ctx: ProfileCtx): string | null => {
   const v = val(town, id);
   if (v === null) return null;
   const d = ctx.schema.indicators[id]?.decimals ?? 1;
   return fixed(ctx.fmt, v, d) + (ctx.schema.indicators[id]?.unit === "%" ? "%" : "");
 };
 /** 比較表的一列（本鄉鎮或相似鄉鎮）：每格 null＝未涵蓋 */
-export function similarRow(town: TownProfile, code: string, ctx: ProfileCtx): SimilarModel {
+export function similarRow(town: TownBrief, code: string, ctx: ProfileCtx): SimilarModel {
   const pop = val(town, "reg_pop");
   return { code, name: townTitle(town, code, ctx), pop: pop === null ? null : popText(pop, ctx), old: cellOf(town, "old", ctx), bed: cellOf(town, "bed", ctx), bus: cellOf(town, "bus", ctx), pir: cellOf(town, "st_pir_std", ctx) };
 }
@@ -739,13 +789,13 @@ export function similarTowns(town: TownProfile, ctx: ProfileCtx): SimilarModel[]
 }
 
 /** 標題：中文「縣市 鄉鎮」；英文「Township, County」（鄉鎮取檔案的 en）；日文沿用中文漢字名 */
-export function townTitle(town: TownProfile, code: string, ctx: Pick<ProfileCtx, "lang" | "countyName">): string {
+export function townTitle(town: Pick<TownBrief, "co" | "tw" | "en">, code: string, ctx: Pick<ProfileCtx, "lang" | "countyName">): string {
   const county = ctx.countyName(town.co, code.slice(0, 5));
   return ctx.lang === "en" ? `${town.en}, ${county}` : `${town.co} ${town.tw}`;
 }
 
 /** 由鄉鎮代碼找檔案；找不到（代碼不在 368 個內，例：金門以外的新代碼）回 null */
-export const profileOf = (file: TownProfilesFile, code: string | null | undefined): TownProfile | null => (code ? file.towns[code] ?? null : null);
+export const profileOf = <T>(file: { towns: Record<string, T> }, code: string | null | undefined): T | null => (code ? file.towns[code] ?? null : null);
 
 // 交通五題的中位數以鄉鎮為單位，不按人口加權。資料物件換版後自動失效。
 const transitMedians = new WeakMap<ProfileCtx["towns"], Map<string, number>>();

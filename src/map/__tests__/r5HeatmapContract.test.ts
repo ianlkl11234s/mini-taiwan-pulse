@@ -45,7 +45,7 @@ describe("R5 密集點熱區（P-3／P-4／G-2）", () => {
     expect(heat.maxzoom).toBeCloseTo(12.01);
     for (const l of config.layers.filter((l) => l.type === "circle")) expect(l.minzoom).toBe(12);
     const def = Number(paramDefault("fireHydrants", "fireHydrantsOpacity"));
-    expect(def).toBe(densePointOpacity(211_530)); // G36：併入台水後 211,530 點
+    expect(def).toBe(densePointOpacity(196_094)); // 自來水事業名冊 196,094 點
     expect(heat.paint(true, { fireHydrantsOpacity: def })["heatmap-opacity"]).toBeCloseTo(HEATMAP.opacity);
     expect(heat.paint(true, { fireHydrantsOpacity: def / 2 })["heatmap-opacity"]).toBeCloseTo(HEATMAP.opacity / 2);
   });
@@ -92,6 +92,10 @@ const REGISTRY_DENSE: readonly (readonly [string, number, number, string | null]
   ["placeNames", 36_431, 7, "placeNamesOpacity"],
   // G53 批 1（2026-11-09）
   ["freewayHundredMeterStakes", 10_082, 5, "freewayHundredMeterStakesOpacity"],
+  // 台灣圖層補洞第一批（2026-12-23）
+  ["coolingSpots", 11_939, 5, "coolingSpotsOpacity"],
+  // 台灣圖層補洞第二批（2026-12-23）
+  ["trafficSignalsMultiCity", 24_464, 5, "trafficSignalsMultiCityOpacity"],
   // 通訊缺口補資料（2026-12-01）
   ["itaiwanHotspots", 14_719, 4, "itaiwanHotspotsOpacity"],
   // 國道靜態批（2026-11-24）

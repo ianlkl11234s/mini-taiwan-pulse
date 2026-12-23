@@ -1,0 +1,88 @@
+主執行緒 (60861, 9119794) 長工作 19 合計 ms 4958
+取樣 55943
+  長工作 1399 ms @ 6823 ms
+  長工作 1249 ms @ 1311 ms
+  長工作 293 ms @ 5849 ms
+  長工作 289 ms @ 6157 ms
+  長工作 255 ms @ 755 ms
+  長工作 164 ms @ 8222 ms
+  長工作 149 ms @ 1118 ms
+  長工作 141 ms @ 2560 ms
+== 最長工作 1399 ms @ 6823
+  自身:
+        237 ms  (匿名) intlPhSpecLayers-DwD27q2I.js:1:23008
+        184 ms  send mapbox-gl-YegNSBrp.js:1:372293
+        131 ms  Dt intlPhSpecLayers-DwD27q2I.js:1:7704
+         70 ms  mergeLayers mapbox-gl-YegNSBrp.js:1:1009032
+         61 ms  serialize mapbox-gl-YegNSBrp.js:1:127246
+         53 ms  nt mapbox-gl-YegNSBrp.js:1:14531
+         45 ms  (匿名) mapbox-gl-YegNSBrp.js:1:1008458
+         40 ms  a mapbox-gl-YegNSBrp.js:1:1009358
+         40 ms  processLayersChanged mapbox-gl-YegNSBrp.js:1:887474
+         35 ms  fetch :1:1
+         34 ms  addLayer mapbox-gl-YegNSBrp.js:1:1038008
+         27 ms  _updateDataDrivenEmissiveStrength mapbox-gl-YegNSBrp.js:1:1016941
+         27 ms  t mapbox-gl-YegNSBrp.js:1:1007812
+         24 ms  serialize mapbox-gl-YegNSBrp.js:1:129314
+  含子呼叫:
+       1399 ms  (root) :1:1
+       1361 ms  r mapbox-gl-YegNSBrp.js:1:1003788
+       1361 ms  _load mapbox-gl-YegNSBrp.js:1:1003379
+       1361 ms  (匿名) mapbox-gl-YegNSBrp.js:1:1000948
+       1361 ms  (匿名) mapbox-gl-YegNSBrp.js:1:21670
+       1355 ms  fire mapbox-gl-YegNSBrp.js:1:27754
+       1346 ms  (匿名) main-DKh1RgEK.js:2:96769
+       1087 ms  De propertyValueAdminTypes-BuViAvLx.js:1:12590
+       1087 ms  Oe propertyValueAdminTypes-BuViAvLx.js:1:12910
+       1087 ms  (匿名) propertyValueAdminTypes-BuViAvLx.js:1:12929
+       1080 ms  I propertyValueAdminTypes-BuViAvLx.js:1:3811
+        546 ms  addSource mapbox-gl-YegNSBrp.js:2886:275319
+        545 ms  addSource mapbox-gl-YegNSBrp.js:1:1029014
+        541 ms  addLayer mapbox-gl-YegNSBrp.js:2886:278533
+        539 ms  addLayer mapbox-gl-YegNSBrp.js:1:1038008
+        274 ms  onAdd mapbox-gl-YegNSBrp.js:1:819223
+        274 ms  V intlPhSpecLayers-DwD27q2I.js:1:11747
+        274 ms  load intlPhSpecLayers-DwD27q2I.js:1:31458
+        274 ms  (匿名) intlPhSpecLayers-DwD27q2I.js:1:11768
+        273 ms  getHeader intlPhSpecLayers-DwD27q2I.js:1:28180
+        273 ms  (匿名) intlPhSpecLayers-DwD27q2I.js:1:26577
+        273 ms  getHeader intlPhSpecLayers-DwD27q2I.js:1:26545
+== 最長工作 1249 ms @ 1311
+  自身:
+        134 ms  Dt intlPhSpecLayers-DwD27q2I.js:1:7704
+        133 ms  send mapbox-gl-YegNSBrp.js:1:372293
+        126 ms  (匿名) intlPhSpecLayers-DwD27q2I.js:1:23008
+         69 ms  mergeLayers mapbox-gl-YegNSBrp.js:1:1009032
+         50 ms  (匿名) mapbox-gl-YegNSBrp.js:1:1008458
+         50 ms  a mapbox-gl-YegNSBrp.js:1:1009358
+         48 ms  nt mapbox-gl-YegNSBrp.js:1:14531
+         46 ms  fetch :1:1
+         43 ms  serialize mapbox-gl-YegNSBrp.js:1:127246
+         41 ms  addLayer mapbox-gl-YegNSBrp.js:1:1038008
+         39 ms  processLayersChanged mapbox-gl-YegNSBrp.js:1:887474
+         28 ms  t mapbox-gl-YegNSBrp.js:1:1007812
+         27 ms  (garbage collector) :1:1
+         26 ms  _updateDataDrivenEmissiveStrength mapbox-gl-YegNSBrp.js:1:1016941
+  含子呼叫:
+       1242 ms  (root) :1:1
+       1200 ms  r mapbox-gl-YegNSBrp.js:1:1003788
+       1200 ms  _load mapbox-gl-YegNSBrp.js:1:1003379
+       1200 ms  (匿名) mapbox-gl-YegNSBrp.js:1:1000948
+       1200 ms  (匿名) mapbox-gl-YegNSBrp.js:1:21670
+       1195 ms  fire mapbox-gl-YegNSBrp.js:1:27754
+       1188 ms  (匿名) main-DKh1RgEK.js:2:96769
+        971 ms  (匿名) propertyValueAdminTypes-BuViAvLx.js:1:12929
+        971 ms  De propertyValueAdminTypes-BuViAvLx.js:1:12590
+        971 ms  Oe propertyValueAdminTypes-BuViAvLx.js:1:12910
+        966 ms  I propertyValueAdminTypes-BuViAvLx.js:1:3811
+        548 ms  addLayer mapbox-gl-YegNSBrp.js:2886:278533
+        545 ms  addLayer mapbox-gl-YegNSBrp.js:1:1038008
+        384 ms  addSource mapbox-gl-YegNSBrp.js:2886:275319
+        384 ms  addSource mapbox-gl-YegNSBrp.js:1:1029014
+        240 ms  _validate mapbox-gl-YegNSBrp.js:1:1057535
+        228 ms  mergeLayers mapbox-gl-YegNSBrp.js:1:1009032
+        173 ms  V intlPhSpecLayers-DwD27q2I.js:1:11747
+        173 ms  (匿名) intlPhSpecLayers-DwD27q2I.js:1:11768
+        173 ms  load intlPhSpecLayers-DwD27q2I.js:1:31458
+        173 ms  onAdd mapbox-gl-YegNSBrp.js:1:819223
+        172 ms  getHeader intlPhSpecLayers-DwD27q2I.js:1:28180

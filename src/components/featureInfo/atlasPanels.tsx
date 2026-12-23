@@ -25,6 +25,8 @@ import {
   ALISHAN_RAIL_KIND_OPTIONS, ALISHAN_BRANCH_STATIONS, alishanRailKind, mountainMobileColor, mountainMobileGroupKey, ECO_HOTEL_LEVEL_OPTIONS,
   NAMR_BUOY_KIND_OPTIONS, AIRPORT_SURFACE_OPTIONS, NP_PARK_OPTIONS, ITAIWAN_VENUE_OPTIONS,
   SMOKE_FREE_VENUE_OPTIONS, SMOKING_AREA_KIND_OPTIONS, EMPLOYMENT_SITE_KIND_OPTIONS, TAX_GROUP_OPTIONS,
+  PUBLIC_ARTWORKS_OPTIONS, NATIONAL_PARK_HAZARD_SPOTS_OPTIONS, COOLING_SPOTS_OPTIONS, AIR_CONTROL_CLASS_OPTIONS,
+  trafficSignalDataset, NATIONAL_PARK_ZONING_OPTIONS, FEEDER_HOSTING_CAPACITY_OPTIONS, TRAFFIC_SIGNALS_MULTI_CITY_OPTIONS, COAST_OIL_SENSITIVITY_OPTIONS, DISUSED_RAILWAYS_OPTIONS, INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS, TERRITORY_STATUS,
   HAKKA_SCHOOL_KIND_OPTIONS, SAND_GRAVEL_REG_OPTIONS, WELFARE_POINT_KIND_OPTIONS, EV_MOTO_KIND_OPTIONS, STREETLIGHT_LED_OPTIONS, STREETLIGHT_LED_UNKNOWN_COLOR,
   FREEWAY_SPECIAL_KIND_OPTIONS, FREEWAY_ROADSIDE_KIND_OPTIONS, FREEWAY_ROADKILL_GROUP_OPTIONS, FREEWAY_ECO_FACILITY_OPTIONS, FREEWAY_FAUNA_GROUP_OPTIONS,
   optionColor, type AtlasLayerKey,
@@ -33,6 +35,7 @@ import { ToxicPermitsBlock } from "./pollutionPanels";
 import { LAYER_MANIFEST, type LayerName } from "../../data/layerManifest";
 import { LAND_SUBSIDENCE_PANELS, TrendChart } from "./landSubsidencePanels";
 import { ATLAS_ORGS } from "../legend/atlasLegends";
+import type { StaticMessageKey } from "../../i18n/keys";
 
 /**
  * atlas 批次 2026-10 的 26 層 popup。來源 footer 由 FeatureInfoPanel 統一掛（每筆都帶
@@ -1724,6 +1727,71 @@ function HakkaLivingSchoolPanel({ props }: Props) {
   </>;
 }
 
+// ── 台灣圖層補洞第一批（2026-12-23） ──
+type FillRow = { label: StaticMessageKey; value: (p: Record<string, unknown>, i18n: LocaleSnapshot) => string };
+const raw = (label: StaticMessageKey, field: string): FillRow => ({ label, value: (p) => str(p[field]) });
+const place: FillRow = { label: "popup.field.countyDistrict", value: (p, i18n) => (p.town ? countyTownship({ ...p, township: p.town }, i18n) : placeName(str(p.county), i18n)) };
+const area = (field: string, unit: StaticMessageKey): FillRow => ({ label: "popup.atlas.twfArea", value: (p, i18n) => fmt(p[field], 1, i18n.t(unit), i18n) });
+const airClass = (label: StaticMessageKey, field: string): FillRow => ({ label, value: (p, i18n) => enumOf("atlasAirControlClass", p[field], optionLabel(AIR_CONTROL_CLASS_OPTIONS, p[field]), i18n) });
+/** 欄位單純的圖層共用：標題＋（有分類時）類型列＋逐欄列；空值的列由 Row 自動省略 */
+function fillPanel(key: AtlasLayerKey, title: (p: Record<string, unknown>, i18n: LocaleSnapshot) => string, rows: readonly FillRow[], kind?: { field: string; domain: string; options: Parameters<typeof optionColor>[0] }): FC<Props> {
+  return function TwFillPanel({ props }: Props) {
+    const i18n = useLocale();
+    const color = kind ? optionColor(kind.options, props[kind.field]) : ATLAS_LAYER_COLORS[key];
+    return <>
+      <Title color={color}>{title(props, i18n)}</Title>
+      {kind && <Row field="type" value={enumOf(kind.domain, props[kind.field], optionLabel(kind.options, props[kind.field]), i18n)} color={color} />}
+      {rows.map((row) => <Row key={row.label} label={i18n.t(row.label)} value={row.value(props, i18n)} />)}
+    </>;
+  };
+}
+const COOL_AMENITIES: Record<string, StaticMessageKey> = { air_con: "popup.atlas.twfAm_air_con", restroom: "popup.atlas.twfAm_restroom", seats: "popup.atlas.twfAm_seats", water: "popup.atlas.twfAm_water", accessible: "popup.atlas.twfAm_accessible" };
+const amenities: FillRow = { label: "popup.atlas.twfAmenities", value: (p, i18n) => Object.entries(COOL_AMENITIES).filter(([a]) => p[a] === true).map(([, key]) => i18n.t(key)).join(i18n.t("popup.common.listSeparator")) };
+const PublicArtworkBase = fillPanel("publicArtworks", (p) => str(p.title), [raw("popup.atlas.twfArtist", "artist"), raw("popup.atlas.twfYear", "year"), raw("popup.atlas.twfPlace", "place"), raw("popup.atlas.twfMaterial", "material"),
+  { label: "popup.atlas.twfSameCoord", value: (p, i18n) => ((num(p.same_coord_count) ?? 0) >= 5 ? i18n.t("popup.atlas.twfSameCoordValue", { n: str(p.same_coord_count) }) : "") }], { field: "venue", domain: "atlasArtVenue", options: PUBLIC_ARTWORKS_OPTIONS });
+function PublicArtworkPanel({ props }: Props) {
+  const { t } = useLocale();
+  return <><PublicArtworkBase props={props} /><LinkRow label={t("popup.field.website")} url={str(props.url)} /></>;
+}
+
+/** 傳統領域三種狀態的法律意義（公告／撤銷／調查）逐張卡片寫明 */
+const territoryStatusNote: FillRow = { label: "popup.atlas.ttMeaning", value: (p, i18n) => i18n.t(p.status === TERRITORY_STATUS.announced ? "popup.atlas.ttMeaningAnnounced" : p.status === TERRITORY_STATUS.revoked ? "popup.atlas.ttMeaningRevoked" : "popup.atlas.ttMeaningSurvey") };
+const hectares = (label: StaticMessageKey, field: string): FillRow => ({ label, value: (p, i18n) => fmt(p[field], 1, i18n.t("popup.atlas.unitHectares"), i18n) });
+
+const FILL_PANELS = {
+  pollutionPetitionHotspots: fillPanel("pollutionPetitionHotspots", (p, i18n) => (p.town ? countyTownship({ ...p, township: p.town }, i18n) : placeName(str(p.county), i18n)), [{ label: "popup.atlas.twfCases", value: (p, i18n) => fmt(p.case_count, 0, "", i18n) }, raw("popup.atlas.twfPeriod", "period")]),
+  airQualityZones: fillPanel("airQualityZones", (p, i18n) => enumOf("atlasAirZone", p.zone, p.zone, i18n), [area("area_km2", "popup.atlas.twfKm2")]),
+  airPollutionControlZones: fillPanel("airPollutionControlZones", (p, i18n) => placeName(str(p.county), i18n), [airClass("popup.atlas.twfPm25", "pm25"), airClass("popup.atlas.twfPm10", "pm10"), airClass("popup.atlas.twfO3", "o3"), airClass("popup.atlas.twfSo2", "so2"), airClass("popup.atlas.twfNo2", "no2"), airClass("popup.atlas.twfCo", "co")]),
+  nationalParkHazardSpots: fillPanel("nationalParkHazardSpots", (p) => str(p.name), [raw("popup.atlas.twfHazard", "hazard"), raw("popup.atlas.twfDetail", "detail"), raw("popup.atlas.twfSlope", "slope_deg"), raw("popup.atlas.twfSurvey", "survey_year")], { field: "kind", domain: "atlasNpHazard", options: NATIONAL_PARK_HAZARD_SPOTS_OPTIONS }),
+  publicArtworks: PublicArtworkPanel,
+  indigenousReservedLand: fillPanel("indigenousReservedLand", (p) => str(p.section), [place, area("area_ha", "popup.atlas.unitHectares")]),
+  indigenousTraditionalTerritory: fillPanel("indigenousTraditionalTerritory", (p, i18n) => str(p.name) || enumOf("atlasEthnic", p.people, p.people, i18n) || enumOf("atlasTerrKind", p.kind, p.kind, i18n), [
+    place, { label: "popup.atlas.ttPeople", value: (p, i18n) => enumOf("atlasEthnic", p.people, p.people, i18n) }, { label: "popup.atlas.ttKind", value: (p, i18n) => enumOf("atlasTerrKind", p.kind, p.kind, i18n) },
+    hectares("popup.atlas.ttStatedTotal", "stated_total_ha"), hectares("popup.atlas.ttStatedPublic", "stated_public_ha"), hectares("popup.atlas.ttMapArea", "map_area_ha"),
+    raw("popup.atlas.ttAnnounced", "announced_on"), raw("popup.atlas.ttRevoked", "revoked_on"), raw("popup.atlas.ttDocNo", "doc_no"), territoryStatusNote,
+  ], { field: "status", domain: "atlasTerrStatus", options: INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS }),
+  coolingSpots: fillPanel("coolingSpots", (p) => str(p.name), [raw("popup.atlas.twfOperator", "operator"), place, raw("popup.field.address", "address"), raw("popup.field.openingHours", "hours"), amenities], { field: "kind", domain: "atlasCoolKind", options: COOLING_SPOTS_OPTIONS }),
+  hakkaSites: fillPanel("hakkaSites", (p) => str(p.name), [raw("popup.field.address", "address"), raw("popup.atlas.twfDescription", "description")]),
+  lifeJacketStations: fillPanel("lifeJacketStations", (p) => str(p.name), [{ label: "popup.atlas.twfQuantity", value: (p, i18n) => fmt(p.quantity, 0, "", i18n) }, raw("popup.field.address", "address")]),
+  groundwaterRechargeZones: fillPanel("groundwaterRechargeZones", (p) => str(p.name), [area("area_ha", "popup.atlas.unitHectares"), raw("popup.atlas.lszDate", "announced"), raw("popup.atlas.lszCode", "zone_id")]),
+  geologicalHeritageZones: fillPanel("geologicalHeritageZones", (p) => str(p.name), [area("area_ha", "popup.atlas.unitHectares"), raw("popup.atlas.lszDate", "announced"), raw("popup.atlas.lszCode", "zone_id")]),
+};
+
+// ── 台灣圖層補洞第二批（2026-12-23） ──
+const amount = (label: StaticMessageKey, field: string, unit = "", digits = 0): FillRow => ({ label, value: (p, i18n) => fmt(p[field], digits, unit, i18n) });
+const FILL2_PANELS = {
+  volcanoHazardPotential: fillPanel("volcanoHazardPotential", (p, i18n) => enumOf("atlasVolcano", p.volcano, p.volcano, i18n), [{ label: "popup.atlas.twgScenario", value: (p, i18n) => enumOf("atlasVolcanoScenario", p.scenario, p.scenario, i18n) }, raw("popup.atlas.twgLevel", "level"), area("area_km2", "popup.atlas.twfKm2")]),
+  nationalParkZoning: fillPanel("nationalParkZoning", (p) => `${str(p.park)} ${str(p.zone_label)}`, [raw("popup.atlas.twgDetail", "detail"), area("area_ha", "popup.atlas.unitHectares"), raw("popup.atlas.twgPlanYear", "plan_year")], { field: "zone", domain: "atlasNpZone", options: NATIONAL_PARK_ZONING_OPTIONS }),
+  feederHostingCapacity: fillPanel("feederHostingCapacity", (_p, i18n) => i18n.t("popup.atlas.twgCell"), [amount("popup.atlas.twgCapMedian", "capacity_kw", "kW"), amount("popup.atlas.twgCapMax", "capacity_max_kw", "kW"), amount("popup.atlas.twgFeeders", "feeders"), amount("popup.atlas.twgTransformers", "transformers"), amount("popup.atlas.twgUnlisted", "unlisted")], { field: "capacity_class", domain: "atlasFeederCap", options: FEEDER_HOSTING_CAPACITY_OPTIONS }),
+  trafficSignalsMultiCity: fillPanel("trafficSignalsMultiCity", (p, i18n) => (p.place ? str(p.place) : placeName(str(p.city), i18n)), [raw("popup.atlas.twgSignal", "kind")], { field: "city", domain: "atlasSignalCity", options: TRAFFIC_SIGNALS_MULTI_CITY_OPTIONS }),
+  coastOilSensitivity: fillPanel("coastOilSensitivity", (p) => `ESI ${str(p.esi)}`, [amount("popup.atlas.twgLength", "length_m", "m")], { field: "esi_group", domain: "atlasEsi", options: COAST_OIL_SENSITIVITY_OPTIONS }),
+  irrigationWaterQuality: fillPanel("irrigationWaterQuality", (p) => str(p.name), [place, amount("popup.atlas.twgEc", "ec", "μS/cm"), amount("popup.atlas.twgPh", "ph", "", 2), amount("popup.atlas.twgTemp", "temp_c", "°C", 1), raw("popup.atlas.twgSampled", "period"), amount("popup.atlas.twgEcMax", "ec_max", "μS/cm")]),
+  droughtWells: fillPanel("droughtWells", (p) => str(p.name), [amount("popup.atlas.twgDepth", "depth_m", "m"), raw("popup.atlas.twgZone", "zone"), raw("popup.atlas.twgBuilt", "built"), amount("popup.atlas.twgDesign", "design_cmd"), amount("popup.atlas.twgActual", "actual_cmd"), raw("popup.atlas.twgManager", "manager")]),
+  legislativeDistricts11: fillPanel("legislativeDistricts11", (p) => str(p.district), [raw("popup.atlas.twgRange", "range"), area("area_km2", "popup.atlas.twfKm2")]),
+  eastScreenlineTraffic: fillPanel("eastScreenlineTraffic", (p) => str(p.road), [raw("popup.atlas.twgArea", "area"), amount("popup.atlas.twgWeekday", "weekday_total"), amount("popup.atlas.twgHoliday", "holiday_total"), amount("popup.atlas.twgMotorcycle", "wd_motorcycle"), amount("popup.atlas.twgCar", "wd_car"), amount("popup.atlas.twgTruck", "wd_truck"), amount("popup.atlas.twgTrailer", "wd_trailer"), raw("popup.atlas.twgWeekdayDate", "weekday_date"), raw("popup.atlas.twgHolidayDate", "holiday_date"), raw("popup.atlas.twgMethod", "data_source")]),
+  disusedRailways: fillPanel("disusedRailways", (p, i18n) => str(p.name) || i18n.t("popup.atlas.twgUnnamedRail"), [raw("popup.atlas.twgOperator", "operator"), { label: "popup.atlas.twgGauge", value: (p) => (p.gauge_mm ? `${str(p.gauge_mm)} mm` : "") }, amount("popup.atlas.twgLength", "length_m", "m")], { field: "status", domain: "atlasRailDisused", options: DISUSED_RAILWAYS_OPTIONS }),
+};
+
 /** 台灣圖層延伸 B7 砂石碎解洗選場：位置依地址推定；名稱為事業單位。 */
 function SandGravelPlantPanel({ props }: Props) {
   const i18n = useLocale();
@@ -2096,7 +2164,7 @@ function WraDisasterCctvPanel({ props }: Props) {
 type G53Key = (typeof G53_SELF_FOOTER_KEYS)[number];
 /** G53 批 1 出處（與圖例同一份機關＋data.gov.tw 資料集；土石流依圖徵種類指向溪流／集水區／影響範圍資料集）。 */
 type G53Org = keyof typeof ATLAS_ORGS;
-const G53_SOURCES: Record<G53Key, { org: G53Org | ((props: Record<string, unknown>) => G53Org); dataset: (props: Record<string, unknown>) => string }> = {
+const G53_SOURCES: Record<G53Key, { org: G53Org | ((props: Record<string, unknown>) => G53Org); dataset: (props: Record<string, unknown>) => string; /** 不在 data.gov.tw 的來源頁與授權 */ url?: string; license?: StaticMessageKey }> = {
   landslideEventCatalog: { org: "swcb", dataset: (p) => (p.source_nid != null ? String(p.source_nid) : "177455") },
   pollutionControlZones: { org: "moenv", dataset: (p) => (p.medium === "groundwater" ? "35092" : "6384") },
   // TEDS 來源是 48201、170705、152688、47244 四筆（圖例全列）；footer 只有一個連結，指 152688——其說明頁寫明全量 zip 由 air.moenv.gov.tw 提供（registry-spec）
@@ -2121,6 +2189,28 @@ const G53_SOURCES: Record<G53Key, { org: G53Org | ((props: Record<string, unknow
   employmentServiceSites: { org: "wda", dataset: () => "24562" },
   taxOffices: { org: (p) => ([38110, 29219, 30106, 29248, 29006].includes(Number(p.source_nid)) ? "nta" : "countyGov"), dataset: (p) => (p.source_nid != null ? String(p.source_nid) : "38110") },
   hakkaLivingSchools: { org: "hakka", dataset: () => "162475" },
+  volcanoHazardPotential: { org: "gsmb", dataset: () => "162529" },
+  nationalParkZoning: { org: "nps", dataset: () => "174421" },
+  feederHostingCapacity: { org: "taipower", dataset: () => "161874" },
+  trafficSignalsMultiCity: { org: "signalCities", dataset: (p) => trafficSignalDataset(p.city) },
+  coastOilSensitivity: { org: "oca", dataset: () => "", url: "https://iocean.oca.gov.tw/", license: "popup.environmentLayer.licenseUnstated" },
+  irrigationWaterQuality: { org: "moa", dataset: () => "", url: "https://map.moa.gov.tw/server/rest/services/FarmlandSurvey/%E7%81%8C%E6%BA%89%E6%B0%B4%E8%B3%AA/MapServer", license: "popup.environmentLayer.licenseUnstated" },
+  droughtWells: { org: "wra", dataset: () => "", url: "https://gic.wra.gov.tw/", license: "popup.environmentLayer.licenseUnstated" },
+  legislativeDistricts11: { org: "cec", dataset: () => "170247" },
+  eastScreenlineTraffic: { org: "iotMotc", dataset: () => "167694" },
+  disusedRailways: { org: "osm", dataset: () => "", url: "https://www.openstreetmap.org/copyright", license: "popup.environmentLayer.licenseOsm" },
+  pollutionPetitionHotspots: { org: "moenv", dataset: () => "6392" },
+  airQualityZones: { org: "moenv", dataset: () => "6380" },
+  airPollutionControlZones: { org: "moenv", dataset: () => "6379" },
+  nationalParkHazardSpots: { org: "nps", dataset: (p) => (str(p.spot_id).startsWith("ym_") ? "168070" : "169663") },
+  publicArtworks: { org: "moc", dataset: () => "6219" },
+  indigenousReservedLand: { org: "cip", dataset: () => "33685" },
+  indigenousTraditionalTerritory: { org: "cip", dataset: () => "45350" },
+  coolingSpots: { org: "moenv", dataset: () => "177893" },
+  hakkaSites: { org: "hakka", dataset: () => "162963" },
+  lifeJacketStations: { org: "cga", dataset: () => "157575" },
+  groundwaterRechargeZones: { org: "gsmb", dataset: () => "27744" },
+  geologicalHeritageZones: { org: "gsmb", dataset: () => "27744" },
   sandGravelPlants: { org: "gsmb", dataset: () => "32708" },
   countyWelfarePoints: { org: "countyGov", dataset: (p) => (p.source_nid != null ? String(p.source_nid) : "") },
   evMotorcycleCharging: { org: "countyEpa", dataset: (p) => (p.source_nid != null ? String(p.source_nid) : "") },
@@ -2153,11 +2243,11 @@ const G53_SOURCES: Record<G53Key, { org: G53Org | ((props: Record<string, unknow
 function withG53Footer(key: G53Key, Panel: FC<Props>): FC<Props> {
   return function G53SourcedPanel({ props }: Props) {
     const i18n = useLocale();
-    const { org: orgOf, dataset } = G53_SOURCES[key];
+    const { org: orgOf, dataset, url, license } = G53_SOURCES[key];
     const org = typeof orgOf === "function" ? orgOf(props) : orgOf;
     return <>
       <Panel props={props} />
-      <SourceFooter props={{ source_org: enumLabel("atlasOrg", org, ATLAS_ORGS[org], i18n), source_url: `https://data.gov.tw/dataset/${dataset(props)}`, license: i18n.t("popup.environmentLayer.licenseGov") }} />
+      <SourceFooter props={{ source_org: enumLabel("atlasOrg", org, ATLAS_ORGS[org], i18n), source_url: url ?? `https://data.gov.tw/dataset/${dataset(props)}`, license: i18n.t(license ?? "popup.environmentLayer.licenseGov") }} />
     </>;
   };
 }
@@ -2188,6 +2278,28 @@ export const ATLAS_PANELS: Record<AtlasLayerKey, FC<Props>> = {
   employmentServiceSites: withG53Footer("employmentServiceSites", EmploymentServiceSitePanel),
   taxOffices: withG53Footer("taxOffices", TaxOfficePanel),
   hakkaLivingSchools: withG53Footer("hakkaLivingSchools", HakkaLivingSchoolPanel),
+  volcanoHazardPotential: withG53Footer("volcanoHazardPotential", FILL2_PANELS.volcanoHazardPotential),
+  nationalParkZoning: withG53Footer("nationalParkZoning", FILL2_PANELS.nationalParkZoning),
+  feederHostingCapacity: withG53Footer("feederHostingCapacity", FILL2_PANELS.feederHostingCapacity),
+  trafficSignalsMultiCity: withG53Footer("trafficSignalsMultiCity", FILL2_PANELS.trafficSignalsMultiCity),
+  coastOilSensitivity: withG53Footer("coastOilSensitivity", FILL2_PANELS.coastOilSensitivity),
+  irrigationWaterQuality: withG53Footer("irrigationWaterQuality", FILL2_PANELS.irrigationWaterQuality),
+  droughtWells: withG53Footer("droughtWells", FILL2_PANELS.droughtWells),
+  legislativeDistricts11: withG53Footer("legislativeDistricts11", FILL2_PANELS.legislativeDistricts11),
+  eastScreenlineTraffic: withG53Footer("eastScreenlineTraffic", FILL2_PANELS.eastScreenlineTraffic),
+  disusedRailways: withG53Footer("disusedRailways", FILL2_PANELS.disusedRailways),
+  pollutionPetitionHotspots: withG53Footer("pollutionPetitionHotspots", FILL_PANELS.pollutionPetitionHotspots),
+  airQualityZones: withG53Footer("airQualityZones", FILL_PANELS.airQualityZones),
+  airPollutionControlZones: withG53Footer("airPollutionControlZones", FILL_PANELS.airPollutionControlZones),
+  nationalParkHazardSpots: withG53Footer("nationalParkHazardSpots", FILL_PANELS.nationalParkHazardSpots),
+  publicArtworks: withG53Footer("publicArtworks", FILL_PANELS.publicArtworks),
+  indigenousReservedLand: withG53Footer("indigenousReservedLand", FILL_PANELS.indigenousReservedLand),
+  indigenousTraditionalTerritory: withG53Footer("indigenousTraditionalTerritory", FILL_PANELS.indigenousTraditionalTerritory),
+  coolingSpots: withG53Footer("coolingSpots", FILL_PANELS.coolingSpots),
+  hakkaSites: withG53Footer("hakkaSites", FILL_PANELS.hakkaSites),
+  lifeJacketStations: withG53Footer("lifeJacketStations", FILL_PANELS.lifeJacketStations),
+  groundwaterRechargeZones: withG53Footer("groundwaterRechargeZones", FILL_PANELS.groundwaterRechargeZones),
+  geologicalHeritageZones: withG53Footer("geologicalHeritageZones", FILL_PANELS.geologicalHeritageZones),
   sandGravelPlants: withG53Footer("sandGravelPlants", SandGravelPlantPanel),
   countyWelfarePoints: withG53Footer("countyWelfarePoints", CountyWelfarePointPanel),
   evMotorcycleCharging: withG53Footer("evMotorcycleCharging", EvMotorcycleChargingPanel),
@@ -2318,6 +2430,28 @@ export const ATLAS_HEADER_LABELS: Record<AtlasLayerKey, string> = {
   employmentServiceSites: manifestZh("employmentServiceSites"),
   taxOffices: manifestZh("taxOffices"),
   hakkaLivingSchools: manifestZh("hakkaLivingSchools"),
+  volcanoHazardPotential: manifestZh("volcanoHazardPotential"),
+  nationalParkZoning: manifestZh("nationalParkZoning"),
+  feederHostingCapacity: manifestZh("feederHostingCapacity"),
+  trafficSignalsMultiCity: manifestZh("trafficSignalsMultiCity"),
+  coastOilSensitivity: manifestZh("coastOilSensitivity"),
+  irrigationWaterQuality: manifestZh("irrigationWaterQuality"),
+  droughtWells: manifestZh("droughtWells"),
+  legislativeDistricts11: manifestZh("legislativeDistricts11"),
+  eastScreenlineTraffic: manifestZh("eastScreenlineTraffic"),
+  disusedRailways: manifestZh("disusedRailways"),
+  pollutionPetitionHotspots: manifestZh("pollutionPetitionHotspots"),
+  airQualityZones: manifestZh("airQualityZones"),
+  airPollutionControlZones: manifestZh("airPollutionControlZones"),
+  nationalParkHazardSpots: manifestZh("nationalParkHazardSpots"),
+  publicArtworks: manifestZh("publicArtworks"),
+  indigenousReservedLand: manifestZh("indigenousReservedLand"),
+  indigenousTraditionalTerritory: manifestZh("indigenousTraditionalTerritory"),
+  coolingSpots: manifestZh("coolingSpots"),
+  hakkaSites: manifestZh("hakkaSites"),
+  lifeJacketStations: manifestZh("lifeJacketStations"),
+  groundwaterRechargeZones: manifestZh("groundwaterRechargeZones"),
+  geologicalHeritageZones: manifestZh("geologicalHeritageZones"),
   sandGravelPlants: manifestZh("sandGravelPlants"),
   countyWelfarePoints: manifestZh("countyWelfarePoints"),
   evMotorcycleCharging: manifestZh("evMotorcycleCharging"),

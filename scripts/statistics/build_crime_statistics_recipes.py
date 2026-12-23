@@ -50,19 +50,18 @@ LEVEL_ORDER = {"township": 0, "county": 1}
 
 # 圖例的口徑斷點句（layer-plan §3；數字見 disclosure.md）。圖例只放一句，完整說明在「資料限制」。
 BREAK_NOTES: dict[tuple[str, str | None], str] = {
-    ("statsTelecomFraud", None): "斷點：2024 年第 3 季（民國 113 年）起季件數約為前一季 7 倍，原因未查明；跨 2024 年前後比較請保守。",
+    ("statsTelecomFraud", None): "斷點：2024 年第 3 季（民國 113 年）起季件數約為前一季 7 倍；同年 9 月起警政署把部分刑案由「1 案 1 件」改為「1 被害人 1 件」，可能有關（未經證實）；2024 年前後請勿直接比較。",
     ("statsCrimeMotorcycleTheft", "township"): "斷點：鄉鎮層 2015–2024 約 55% 只登記到縣市，2025 起跳升是登記口徑改變，不是案件增加（縣市層口徑一致）。",
-    ("statsCrimeResidentialBurglary", None): "全國件數 2023 年起連年倍增（1,268 → 2,340 → 5,427 件），原因未查明。",
+    ("statsCrimeResidentialBurglary", None): "全國件數 2023 年起連年倍增（1,268 → 2,340 → 5,427 件）；2024 年 9 月起警政署把部分刑案由「1 案 1 件」改為「1 被害人 1 件」，可能有關（未經證實）；2024 年前後請勿直接比較。",
 }
 
 
 def location_semantics(base: str, delivered: str) -> str:
-    """交付 36 個 recipe 共用同一句（含「毒品案多為查獲地」）。查獲地只寫在毒品層的圖例說明與資料限制，位置口徑不重複；電信詐欺依 disclosure.md 註明地點語意未說明。"""
-    if delivered != "案件發生地（鄉鎮市區精度）；毒品案多為查獲地":
-        raise SystemExit(f"unexpected location_semantics: {delivered}")
-    if base == "statsTelecomFraud":
-        return "案件發生地點（鄉鎮市區精度；來源未說明是受騙地或報案地）"
-    return "案件發生地（鄉鎮市區精度）"
+    """交付已分案類；毒品層多的「毒品案多為查獲地」只寫在圖例說明與資料限制，位置口徑不重複。"""
+    shown = "案件發生地點（鄉鎮市區精度；來源未說明是受騙地或報案地）" if base == "statsTelecomFraud" else "案件發生地（鄉鎮市區精度）"
+    if delivered != shown + ("；毒品案多為查獲地" if base == "statsCrimeDrug" else ""):
+        raise SystemExit(f"{base}: unexpected location_semantics: {delivered}")
+    return shown
 
 
 def public_disclosure(text: str, keep_seizure_note: bool) -> str:

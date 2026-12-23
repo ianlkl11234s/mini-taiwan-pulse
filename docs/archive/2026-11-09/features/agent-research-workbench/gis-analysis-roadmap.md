@@ -14,9 +14,9 @@
 >
 > 狀態：本地規劃基準；未 push、未部署
 >
-> 淺白互動說明：[gis-analysis-roadmap-guide.html](../../../../features/agent-research-workbench/gis-analysis-roadmap-guide.html)
+> 淺白互動說明：[gis-analysis-roadmap-guide.html](../../../agent-research-workbench-2026-09/snapshot/gis-analysis-roadmap-guide.html)
 >
-> 工程版流程圖：[gis-analysis-roadmap-interactive.html](../../../../features/agent-research-workbench/gis-analysis-roadmap-interactive.html)
+> 工程版流程圖：[gis-analysis-roadmap-interactive.html](../../../agent-research-workbench-2026-09/snapshot/gis-analysis-roadmap-interactive.html)
 >
 > 現行工具細節：[tool-foundation-plan.md](../../../../features/agent-research-workbench/tool-foundation-plan.md)
 >
@@ -299,7 +299,7 @@ blockedAnalyses:
 - 本文件是「能力、里程碑、問題與治理」的總入口。
 - [tool-foundation-plan.md](../../../../features/agent-research-workbench/tool-foundation-plan.md) 是工具、契約與 adapter 的實作細節。
 - [acceptance.md](../../../../features/agent-research-workbench/acceptance.md) 只保存已實際跑過的驗收證據。
-- [gis-analysis-roadmap.workflow.json](../../../../features/agent-research-workbench/gis-analysis-roadmap.workflow.json) 是互動圖的可重建來源。
+- [gis-analysis-roadmap.workflow.json](../../../agent-research-workbench-2026-09/snapshot/gis-analysis-roadmap.workflow.json) 是互動圖的可重建來源。
 - 互動 HTML 是產物；內容變更先改來源與本文件，再重新驗證產生。
 - 只有實際證據通過時才能把里程碑改成 `COMPLETE`；規劃存在不算完成。
 

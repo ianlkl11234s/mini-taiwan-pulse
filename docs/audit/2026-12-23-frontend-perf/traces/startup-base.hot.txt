@@ -1,0 +1,88 @@
+主執行緒 (61488, 9121986) 長工作 18 合計 ms 13449
+取樣 84482
+  長工作 5567 ms @ 1615 ms
+  長工作 5285 ms @ 11701 ms
+  長工作 332 ms @ 10917 ms
+  長工作 312 ms @ 10588 ms
+  長工作 302 ms @ 944 ms
+  長工作 190 ms @ 7182 ms
+  長工作 176 ms @ 16986 ms
+  長工作 169 ms @ 1404 ms
+== 最長工作 5567 ms @ 1615
+  自身:
+       1050 ms  nt mapbox-gl-YegNSBrp.js:1:14531
+        775 ms  serialize mapbox-gl-YegNSBrp.js:1:127246
+        579 ms  serialize mapbox-gl-YegNSBrp.js:1:129314
+        319 ms  send mapbox-gl-YegNSBrp.js:1:372293
+        302 ms  (匿名) intlPhSpecLayers-CllAKjB1.js:1:23008
+        237 ms  _serializeLayers mapbox-gl-YegNSBrp.js:1:1016120
+        217 ms  (匿名) mapbox-gl-YegNSBrp.js:1:202342
+        198 ms  tt mapbox-gl-YegNSBrp.js:1:14444
+        179 ms  Dt intlPhSpecLayers-CllAKjB1.js:1:7704
+        160 ms  serialize mapbox-gl-YegNSBrp.js:1:1046035
+        116 ms  mergeLayers mapbox-gl-YegNSBrp.js:1:1009032
+        112 ms  (garbage collector) :1:1
+        104 ms  _serializeSources mapbox-gl-YegNSBrp.js:1:1015977
+         87 ms  addLayer mapbox-gl-YegNSBrp.js:1:1038008
+  含子呼叫:
+       5566 ms  (root) :1:1
+       5397 ms  r mapbox-gl-YegNSBrp.js:1:1003788
+       5397 ms  _load mapbox-gl-YegNSBrp.js:1:1003379
+       5397 ms  (匿名) mapbox-gl-YegNSBrp.js:1:1000948
+       5397 ms  (匿名) mapbox-gl-YegNSBrp.js:1:21670
+       5392 ms  fire mapbox-gl-YegNSBrp.js:1:27754
+       5381 ms  (匿名) main-DLb3Vr68.js:2:96769
+       5098 ms  Ee propertyValueAdminTypes-CLd22L3R.js:1:12587
+       5081 ms  L propertyValueAdminTypes-CLd22L3R.js:1:3809
+       3674 ms  _validate mapbox-gl-YegNSBrp.js:1:1057535
+       3581 ms  addLayer mapbox-gl-YegNSBrp.js:2886:278533
+       3576 ms  addLayer mapbox-gl-YegNSBrp.js:1:1038008
+       3494 ms  serialize mapbox-gl-YegNSBrp.js:1:1046035
+       3135 ms  _serializeLayers mapbox-gl-YegNSBrp.js:1:1016120
+       2903 ms  serialize mapbox-gl-YegNSBrp.js:1:201920
+       1808 ms  serialize mapbox-gl-YegNSBrp.js:1:127246
+       1434 ms  addSource mapbox-gl-YegNSBrp.js:2886:275319
+       1434 ms  addSource mapbox-gl-YegNSBrp.js:1:1029014
+       1050 ms  nt mapbox-gl-YegNSBrp.js:1:14531
+        999 ms  getValue mapbox-gl-YegNSBrp.js:1:126219
+        652 ms  serialize mapbox-gl-YegNSBrp.js:1:129314
+        415 ms  tt mapbox-gl-YegNSBrp.js:1:14444
+== 最長工作 5285 ms @ 11701
+  自身:
+       1030 ms  serialize mapbox-gl-YegNSBrp.js:1:127246
+        919 ms  nt mapbox-gl-YegNSBrp.js:1:14531
+        280 ms  serialize mapbox-gl-YegNSBrp.js:1:129314
+        266 ms  send mapbox-gl-YegNSBrp.js:1:372293
+        222 ms  _serializeLayers mapbox-gl-YegNSBrp.js:1:1016120
+        208 ms  (匿名) intlPhSpecLayers-CllAKjB1.js:1:23008
+        206 ms  Dt intlPhSpecLayers-CllAKjB1.js:1:7704
+        191 ms  tt mapbox-gl-YegNSBrp.js:1:14444
+        178 ms  (garbage collector) :1:1
+        165 ms  (匿名) mapbox-gl-YegNSBrp.js:1:202342
+        133 ms  serialize mapbox-gl-YegNSBrp.js:1:1046035
+        120 ms  _serializeSources mapbox-gl-YegNSBrp.js:1:1015977
+        105 ms  mergeLayers mapbox-gl-YegNSBrp.js:1:1009032
+         78 ms  (匿名) mapbox-gl-YegNSBrp.js:1:1008458
+  含子呼叫:
+       5283 ms  (root) :1:1
+       5062 ms  r mapbox-gl-YegNSBrp.js:1:1003788
+       5062 ms  _load mapbox-gl-YegNSBrp.js:1:1003379
+       5062 ms  (匿名) mapbox-gl-YegNSBrp.js:1:1000948
+       5062 ms  (匿名) mapbox-gl-YegNSBrp.js:1:21670
+       5056 ms  fire mapbox-gl-YegNSBrp.js:1:27754
+       5048 ms  (匿名) main-DLb3Vr68.js:2:96769
+       4819 ms  Ee propertyValueAdminTypes-CLd22L3R.js:1:12587
+       4805 ms  L propertyValueAdminTypes-CLd22L3R.js:1:3809
+       3418 ms  _validate mapbox-gl-YegNSBrp.js:1:1057535
+       3355 ms  addLayer mapbox-gl-YegNSBrp.js:2886:278533
+       3352 ms  addLayer mapbox-gl-YegNSBrp.js:1:1038008
+       3247 ms  serialize mapbox-gl-YegNSBrp.js:1:1046035
+       2895 ms  _serializeLayers mapbox-gl-YegNSBrp.js:1:1016120
+       2676 ms  serialize mapbox-gl-YegNSBrp.js:1:201920
+       1932 ms  serialize mapbox-gl-YegNSBrp.js:1:127246
+       1261 ms  addSource mapbox-gl-YegNSBrp.js:2886:275319
+       1258 ms  addSource mapbox-gl-YegNSBrp.js:1:1029014
+        919 ms  nt mapbox-gl-YegNSBrp.js:1:14531
+        881 ms  getValue mapbox-gl-YegNSBrp.js:1:126219
+        357 ms  tt mapbox-gl-YegNSBrp.js:1:14444
+        347 ms  mergeLayers mapbox-gl-YegNSBrp.js:1:1009032
