@@ -317,7 +317,7 @@
 
 | ID | Tier | Pri | State | Item | Next action / blocker | Acceptance |
 |---|---|---|---|---|---|---|
-| NIGHT-1222 | 底線:備份 | P2 | blocked | 12-22 夜 A（AI GIS 盲測與圖例修正）、D（地理發現五篇待審稿）、F（空間分析與 VM 維運檢查）、H（Flight Arc 介面與作品）四組成果都沒採用；報告已進 gis-agent-system，程式與樣本只在站主電腦。 | 等站主逐組決定採用或放棄（owner decision）。入口：gis-agent-system `projects/2026-12-22-overnight-lab/README.md`。First action：先看 A 的三項修正（`A/README.md`），採用就對 mini-pulse-gis-mcp 開 PR。H 的真實航跡樣本再散布權利未確認，不可上傳。 | 四組各有採用的 PR 或放棄原因；決定後本機夜間資料夾才移垃圾桶。 |
+| NIGHT-1222 | 底線:備份 | P2 | blocked | 12-22 夜 A（AI GIS 盲測與圖例修正）、F（空間分析與 VM 維運檢查）、H（Flight Arc 介面與作品）三組成果都沒採用（D 組地理發現 12-23 已採用並結案，見 PROJECTS「地理發現題庫與深挖」）；報告已進 gis-agent-system，程式與樣本只在站主電腦。 | 等站主逐組決定採用或放棄（owner decision）。入口：gis-agent-system `projects/2026-12-22-overnight-lab/README.md`。First action：先看 A 的三項修正（`A/README.md`），採用就對 mini-pulse-gis-mcp 開 PR。H 的真實航跡樣本再散布權利未確認，不可上傳。 | 三組各有採用的 PR 或放棄原因；決定後本機夜間資料夾才移垃圾桶。 |
 | LQ-1 | 底線:資料正確 | P2 | ready | 圖層品質與血緣缺口收斂。總表、問題清單與抽驗結果在 [2026-12-23 健檢](../../docs/audit/2026-12-23-layer-ux/README.md)，做法見 `layer-quality` skill。 | First action：pulse-data #258 補了 91 筆產生程式（基準 94→3，待合併），接著處理剩下 3 筆；網站 PR 合併後，刪 pulse-data `medicubeds` 登記。 | 血緣基準歸零；`issues.csv` 剩下的都有寫明不修的理由。 |
 | LQ-2 | 北極星:視覺 | P3 | ready | 圖層實際畫面抽驗：兩輪共開過 105 層，其餘約 3,260 層未看過。 | First action：每次發版抽 60 層，優先本次改到的、即時的、上次未測的（`browser-check.mjs`）。 | 每國每個主題至少 1 層有截圖與結論。 |
 | G14-1 | 北極星:開發系統 | P3 | ready | G-14 維運 vs 產品提案（`.gis-agent-system/projects/2026-11-20-pulse-gap-fixes/G14-ops-vs-product-PROPOSAL.md`）。 | 站主 2026-11-23 決定：巡檢接手可自動看的 16 條；PROJECTS 分維運／產品兩區；不固定產品日；月度量化只留巡檢能自動調查的項目；不設產品比例目標。實作未開始。First action：依決定改 PROJECTS 分區並把 16 條交給 system-patrol。 | PROJECTS 分維運／產品兩區；巡檢能自動看 16 條。 |
