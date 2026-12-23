@@ -604,7 +604,7 @@ export const LAYER_INDEX = {
   "guTopoIndex": {"country":"GU","name":{"zh":"歷史地形圖索引","alt":"Historical Topo Map Index"},"section":{"theme":"底圖","group":"歷史地圖"},"color":"#38bdf8","icon":"Layers","expandable":true,"click":1883},
   "guTransitStops": {"country":"GU","name":{"zh":"大眾運輸站點","alt":"Transit Stops"},"section":{"theme":"交通","group":"場站"},"color":"#f59e0b","icon":"Bus","expandable":true,"click":1854},
   "guTransportHubs": {"country":"GU","name":{"zh":"機場與港口","alt":"Airports & Ports"},"section":{"theme":"交通","group":"樞紐節點"},"color":"#38bdf8","icon":"Plane","expandable":true,"click":1855},
-  "guTsunamiWarning": {"country":"GU","name":{"zh":"海嘯集合點與疏散區","alt":"Tsunami Assembly & Zones"},"section":{"theme":"災害","group":"海嘯"},"color":"#f97316","icon":"WavesHorizontal","expandable":true,"click":1869},
+  "guTsunamiWarning": {"country":"GU","name":{"zh":"海嘯避難集合點","alt":"Tsunami Assembly Points"},"section":{"theme":"災害","group":"海嘯"},"color":"#4ade80","icon":"WavesHorizontal","expandable":true,"click":1869},
   "guUasFacilityMap": {"country":"GU","name":{"zh":"無人機飛行高度上限","alt":"Drone Altitude Ceilings"},"section":{"theme":"交通","group":"空域"},"color":"#facc15","icon":"PlaneTakeoff","expandable":true,"click":1879},
   "guUrbanAreas": {"country":"GU","name":{"zh":"都市區範圍","alt":"Urban Areas"},"section":{"theme":"人口社經","group":"都市紋理"},"color":"#c084fc","icon":"LayoutGrid","expandable":true,"click":1882},
   "guWildfirePerimeters": {"country":"GU","name":{"zh":"野火周界","alt":"Wildfire Perimeters"},"section":{"theme":"災害","group":"野火"},"color":"#ef4444","icon":"Flame","expandable":true,"click":1877},

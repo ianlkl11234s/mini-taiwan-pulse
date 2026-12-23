@@ -630,7 +630,7 @@ const UST_DATA_ENTRY_META: Record<string, { theme: string; group: string; zh: st
     desc: { gu: "關島 911 地圖上的聯邦機關 8 處" } },
   TsunamiWarning: { theme: "災害", group: "海嘯", zh: "海嘯警報與疏散區", alt: "Tsunami Warning & Zones", icon: Waves, topics: ["災害", "海嘯", "疏散", "災害"],
     processing: "PR：UPRM 警報器與淹水區；GU：GovGuamGIS 疏散圖", note: "授權未明示；警報器不代表運作中",
-    desc: { pr: "波多黎各海嘯警報器 100 處、淹水模擬（2012 版）與疏散區", gu: "關島海嘯避難集合點 22 處與疏散區" } },
+    desc: { pr: "波多黎各海嘯警報器 100 處、淹水模擬（2012 版）與疏散區", gu: "關島海嘯避難集合點 22 處（疏散區範圍資料有誤，暫不顯示）" } },
   UasFacilityMap: { theme: "交通", group: "空域", zh: "無人機飛行高度上限", alt: "Drone Altitude Ceilings", icon: PlaneTakeoff, topics: ["交通", "無人機", "空域", "FAA"],
     processing: "FAA UAS Facility Map 格網", note: "沒有格子不代表可任意飛行",
     desc: { pr: "波多黎各機場周邊無人機高度上限格網 1,763 格", gu: "關島機場周邊無人機高度上限格網 549 格" } },
@@ -686,7 +686,7 @@ const UST_DATA_MANIFEST_ENTRIES = Object.fromEntries(UST_DATA_SPECS.map((spec) =
   return [spec.key, {
     key: spec.key,
     country: cc.toUpperCase() as "PR" | "GU", section: { theme: m.theme, group: m.group },
-    ...layerName(spec.key === "guCareFacilities" ? { zh: "公衛社福據點", alt: "Health & Social Offices" } : spec.key === "guTsunamiWarning" ? { zh: "海嘯集合點與疏散區", alt: "Tsunami Assembly & Zones" } : { zh: m.zh, alt: m.alt }),
+    ...layerName(spec.key === "guCareFacilities" ? { zh: "公衛社福據點", alt: "Health & Social Offices" } : spec.key === "guTsunamiWarning" ? { zh: "海嘯避難集合點", alt: "Tsunami Assembly Points" } : { zh: m.zh, alt: m.alt }),
     expandable: true,
     color: spec.color,
     icon: m.icon,

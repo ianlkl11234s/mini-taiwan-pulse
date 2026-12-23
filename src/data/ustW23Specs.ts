@@ -82,7 +82,7 @@ const IDS = {
     schools: "gu-schools-circle", campusF: "gu-campuses-fill", campusP: "gu-campuses-circle",
     medical: "gu-medical-circle", care: "gu-care-facilities-circle", fire: "gu-fire-ems-circle",
     police: "gu-police-circle", courts: "gu-courts-circle", agencies: "gu-federal-agencies-circle",
-    assembly: "gu-tsunami-assembly-circle", zones: "gu-tsunami-zones-fill",
+    assembly: "gu-tsunami-assembly-circle",
     uas: "gu-uas-fill", uasL: "gu-uas-line", roadMain: "gu-all-roads-main-line", roadLocal: "gu-all-roads-local-line", bridges: "gu-bridges-line",
     facilities: "gu-road-facilities-circle", quakes: "gu-earthquakes-circle", liquefaction: "gu-liquefaction-fill", landslide: "gu-landslide-fill",
     fireF: "gu-wildfire-fill", fireP: "gu-wildfire-circle",
@@ -449,26 +449,25 @@ export function w23SpecsFor(cc: UstCc, h: UstW23Helpers): UstLayerSpec[] {
     cat("evac", ["evacuation_zone"], "#f97316", "疏散區", "Evacuation zone", "避難対象区域"),
   ] : [
     cat("assembly", ["assembly_point"], "#4ade80", "海嘯避難集合點", "Tsunami assembly point", "津波の集合場所", { radius: 4.5 }),
-    cat("evac", ["evacuation_zone"], "#f97316", "疏散區", "Evacuation zone", "避難対象区域"),
   ];
   specs.push({
-    ...base("tsunami_warning", "TsunamiWarning"), color: "#f97316", count: n(100 + 3316, 23), opacity: 0.8,
+    ...base("tsunami_warning", "TsunamiWarning"), color: pr ? "#f97316" : "#4ade80", count: n(100 + 3316, 22), opacity: 0.8,
     ...(pr ? { file: file("tsunami_zones"), sourceId: src("tsunami_zones") } : {}),
     parts: pr ? [
       fill(P.zones, "zones", prop("category"), 0.45),
       point(P.sirens, "sirens", prop("category")),
     ] : [
-      fill(G.zones, "l6_evacuation_zone", constant("evacuation_zone"), 0.35),
+      // 關島疏散區面（l6_evacuation_zone）的內環在轉檔時變成另一塊面，畫出來會蓋滿全島；資料修好前不畫
       point(G.assembly, "l1_assembly_point", constant("assembly_point")),
     ],
     ...(pr ? { partFiles: { [P.sirens]: extraFile("tsunami_warning") } } : {}),
     cats: tsunamiCats,
-    title: { props: ["name"], fallback: l3("海嘯疏散與警報", "Tsunami warning / zone", "津波の警報・区域") },
+    title: { props: ["name"], fallback: pr ? l3("海嘯疏散與警報", "Tsunami warning / zone", "津波の警報・区域") : l3("海嘯避難集合點", "Tsunami assembly point", "津波の集合場所") },
     fields: [{ prop: "category", label: l3("類型", "Type", "種別"), map: catMap(tsunamiCats) }, ...A],
     legendNotes: pr ? [
       l3("淹水區是 2012 年版的情境模擬，可能不是最新版；區外不代表安全", "Inundation areas are a 2012 scenario model and may be outdated; outside does not mean safe", "浸水想定は 2012 年版のシナリオで最新でない可能性。区域外が安全とは限らない"),
       l3("警報器只表示設置位置，不代表目前可運作或聲音傳得到", "Sirens show installation sites only, not whether they work or how far they are heard", "サイレンは設置位置のみで、作動状況や可聴範囲は示さない"),
-    ] : [l3("規劃用的疏散資訊；實際避難以官方即時指示為準", "Planning information; follow official instructions in a real event", "計画用の情報。実際の避難は公式の指示に従う")],
+    ] : [l3("規劃用的疏散資訊；實際避難以官方即時指示為準。疏散區範圍資料有誤，暫不顯示；拉遠時部分集合點會省略", "Planning information; follow official instructions in a real event. Evacuation zones are hidden because the source geometry is faulty; some points are omitted when zoomed out", "計画用の情報。実際の避難は公式の指示に従う。避難区域は形状の誤りのため非表示。縮小時は一部の地点を省略")],
     popupNotes: [], sourceOrg: sirenOrg, sourceUrl: pr ? "https://redsismica.uprm.edu/english/tsunami/tsunamireadygisdata.php" : GOVGUAM_URL, license: UNSTATED,
     loading: loading("海嘯資料", "tsunami data", "津波データ"),
   });
@@ -624,7 +623,7 @@ export function w23SpecsFor(cc: UstCc, h: UstW23Helpers): UstLayerSpec[] {
       title: { props: ["zone"], fallback: l3("氣象災害事件", "Storm event", "気象災害") },
       fields: [
         { prop: "category", label: l3("事件類型", "Event type", "事象の種類"), map: catMap(stormCats) },
-        { prop: "begin", label: l3("開始時間（日-月-年）", "Began (D-M-Y)", "開始（日-月-年）"), kind: "code" },
+        { prop: "begin", label: l3("開始時間", "Began", "開始"), format: (v) => { const m = /^(\d{2})-([A-Z]{3})-(\d{2}) (\d{2}:\d{2})/.exec(v); const mm = m ? "JANFEBMARAPRMAYJUNJULAUGSEPOCTNOVDEC".indexOf(m[2]!) / 3 + 1 : 0; return m && mm >= 1 ? `20${m[3]}-${String(mm).padStart(2, "0")}-${m[1]} ${m[4]}` : v; } },
         { prop: "deaths_direct", label: l3("直接死亡", "Direct deaths", "直接死者"), kind: "num" },
         { prop: "property_damage", label: l3("財產損失估計", "Property damage estimate", "物的被害の推計"), format: (v) => { const m = /^([\d.]+)([KMB])?$/i.exec(v); if (!m) return v; const k = { K: 1e3, M: 1e6, B: 1e9 }[(m[2] ?? "").toUpperCase() as "K" | "M" | "B"] ?? 1; return `US$${(Number(m[1]) * k).toLocaleString("en-US")}`; } },
         ...A,
@@ -731,7 +730,7 @@ export function w23SpecsFor(cc: UstCc, h: UstW23Helpers): UstLayerSpec[] {
         { prop: "application_type", label: l3("申請類型", "Application type", "申請の種類"), map: APPLICATION_TYPE },
         { prop: "date_submitted", label: l3("送件日期", "Submitted", "提出日"), kind: "code" },
         { prop: "current_zone", label: l3("現行分區", "Current zone", "現行区分"), map: ZONE_CODE }, { prop: "proposed_zone", label: l3("申請分區", "Proposed zone", "申請区分"), map: ZONE_CODE },
-        { prop: "bsp_position", label: l3("統計計畫局意見", "BSP position", "統計計画局の意見"), format: recommendation },
+        { prop: "bsp_position", label: l3("統計與計畫局意見", "BSP position", "統計計画局の意見"), format: recommendation },
         { prop: "gluc_determination", label: l3("土地使用委員會決定", "Land Use Commission decision", "土地利用委員会の決定"), format: determination },
         ...A,
       ],

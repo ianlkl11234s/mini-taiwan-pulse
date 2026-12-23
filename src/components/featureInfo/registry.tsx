@@ -187,7 +187,7 @@ export interface PanelProps {
  *    W2 popup 補強已接上 panel（見 docs/features/layer-manifest/no-popup-audit.md §5）。
  */
 /** popup 元件登記簿；國家包載入後原地併入（B1 P5a，`src/countries/<cc>/panels.tsx`）。 */
-const UST_HEADER_LABELS = Object.fromEntries(UST_DATA_SPECS.map((s) => [s.key, `${s.title.fallback.zh} ${s.title.fallback.en}`])) as Record<UstDataKey, string>;
+const UST_HEADER_LABELS = Object.fromEntries(UST_DATA_SPECS.map((s) => [s.key, `${s.title.fallback.zh} ${s.title.fallback.en}`.replace(/（(未命名|名稱未提供)）| \((unnamed|name not provided)\)/g, "")])) as Record<UstDataKey, string>;
 const US_HEADER_LABELS = Object.fromEntries(US_DATA_SPECS.map((s) => [s.key, `${s.title.fallback.zh} ${s.title.fallback.en}`])) as Record<UsDataKey, string>;
 export const PANEL_REGISTRY: Partial<Record<FeatureInfo["layerType"], FC<PanelProps>>> = extensibleRecord("featurePanels", {
   usAdminBoundaries: UsAdminBoundariesPanel,

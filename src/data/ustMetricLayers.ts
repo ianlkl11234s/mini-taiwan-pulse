@@ -146,7 +146,7 @@ export const UST_METRIC_SPECS: readonly UstMetricSpec[] = [
     fields: [
       num("population", l3("人口", "Population", "人口")), num("median_age", l3("年齡中位數", "Median age", "年齢の中央値"), { digits: 1 }), num("households", l3("家戶數", "Households", "世帯数")),
       num("island_fmr_2br_usd", l3("兩房公平市場租金（全島單一值）", "FMR 2-bedroom (island-wide)", "公正市場家賃 2 寝室（全島一律）"), { unit: "USD" }),
-      { prop: "island_rural_urban_code", label: l3("城鄉分類（全島單一值）", "Urban–rural code (island-wide)", "都市・農村区分（全島一律）"), map: { "5": l3("非都會，都市人口 2 萬以上、不鄰近都會（代碼 5）", "Non-metro, urban 20k+, not adjacent (code 5)", "非都市圏・都市人口 2 万以上・非隣接（コード 5）") } },
+      { prop: "island_rural_urban_code", label: l3("城鄉分類（全島單一值）", "Urban–rural code (island-wide)", "都市・農村区分（全島一律）"), map: { "5": l3("非都會，都市人口 2 萬以上、不鄰近都會", "Non-metro, urban 20k+, not adjacent", "非都市圏・都市人口 2 万以上・非隣接") } },
       VILLAGE,
     ],
     legendNotes: [l3("2020 年普查，之後不逐年更新；村級所得、房價、租金未收。公平市場租金與城鄉分類全島只有一個值，只在點開的資訊卡列出", "2020 Census, not updated annually; village income, home value and rent not collected. FMR and urban–rural code are island-wide and shown only in the popup", "2020 年国勢調査で毎年更新はない。村の所得・住宅価値・家賃は未収録。公正市場家賃と区分は全島一律のためポップアップのみ")],
@@ -167,7 +167,7 @@ export const UST_METRIC_SPECS: readonly UstMetricSpec[] = [
     ],
     titleFallback: l3("州長選舉 2024", "Governor election 2024", "知事選 2024"),
     fields: [
-      { prop: "leading_party", label: l3("得票最多政黨", "Leading party", "最多得票の党"), kind: "code" }, num("leading_share_pct", l3("最高得票率", "Leading share", "最多得票率"), { digits: 1, unit: "%" }),
+      { prop: "leading_party", label: l3("得票最多政黨", "Leading party", "最多得票の党"), map: { PNP: l3("新進步黨（PNP）", "New Progressive Party (PNP)", "新進歩党（PNP）"), PPD: l3("人民民主黨（PPD）", "Popular Democratic Party (PPD)", "人民民主党（PPD）"), PIP: l3("獨立黨（PIP）", "Independence Party (PIP)", "独立党（PIP）") } }, num("leading_share_pct", l3("最高得票率", "Leading share", "最多得票率"), { digits: 1, unit: "%" }),
       ...PARTY.map((p) => num(`votes_${p[0]}`, l3(`${p[1]}票數`, `${p[2]} votes`, `${p[3]}の票数`))),
       num("votes_otr", l3("其他票數", "Other votes", "その他の票数")), num("total_votes", l3("總票數", "Total votes", "総票数")), num("registered", l3("登記選民", "Registered voters", "登録有権者")), MUNI,
     ],
@@ -196,7 +196,7 @@ export const UST_METRIC_SPECS: readonly UstMetricSpec[] = [
     ],
     titleFallback: l3("崩塌易感性", "Landslide susceptibility", "斜面崩壊のしやすさ"),
     fields: [
-      num("susceptible_share", l3("易崩塌地形占比（0–1）", "Susceptible share (0–1)", "崩壊しやすい割合（0–1）"), { digits: 2 }),
+      num("susceptible_share", l3("易崩塌地形占比", "Susceptible share", "崩壊しやすい割合"), { format: (v) => `${(Number(v) * 100).toFixed(1)}%` }),
       { prop: "susceptible_km2", label: l3("易崩塌面積", "Susceptible area", "崩壊しやすい面積"), kind: "area" }, { prop: "area_km2", label: l3("全市面積", "Municipio area", "市の面積"), kind: "area" },
       num("inventory_landslides", l3("清冊登錄崩塌數", "Inventory landslides", "台帳の崩壊数")), MUNI,
     ],

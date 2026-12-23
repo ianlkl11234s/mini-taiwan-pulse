@@ -211,8 +211,7 @@
     },
     "guTsunamiWarning": {
       "layers": [
-        "gu-tsunami-assembly-circle",
-        "gu-tsunami-zones-fill"
+        "gu-tsunami-assembly-circle"
       ],
       "type": "guTsunamiWarning"
     },
@@ -1397,16 +1396,11 @@
           {
             "label": "海嘯避難集合點",
             "value": "assembly"
-          },
-          {
-            "label": "疏散區",
-            "value": "evac"
           }
         ],
         "type": "multiSelect",
         "value": [
-          "assembly",
-          "evac"
+          "assembly"
         ]
       },
       {
