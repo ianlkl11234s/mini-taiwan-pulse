@@ -26,7 +26,7 @@ import {
   NAMR_BUOY_KIND_OPTIONS, AIRPORT_SURFACE_OPTIONS, NP_PARK_OPTIONS, ITAIWAN_VENUE_OPTIONS,
   SMOKE_FREE_VENUE_OPTIONS, SMOKING_AREA_KIND_OPTIONS, EMPLOYMENT_SITE_KIND_OPTIONS, TAX_GROUP_OPTIONS,
   PUBLIC_ARTWORKS_OPTIONS, NATIONAL_PARK_HAZARD_SPOTS_OPTIONS, COOLING_SPOTS_OPTIONS, AIR_CONTROL_CLASS_OPTIONS,
-  trafficSignalDataset, NATIONAL_PARK_ZONING_OPTIONS, FEEDER_HOSTING_CAPACITY_OPTIONS, TRAFFIC_SIGNALS_MULTI_CITY_OPTIONS, COAST_OIL_SENSITIVITY_OPTIONS, DISUSED_RAILWAYS_OPTIONS,
+  trafficSignalDataset, NATIONAL_PARK_ZONING_OPTIONS, FEEDER_HOSTING_CAPACITY_OPTIONS, TRAFFIC_SIGNALS_MULTI_CITY_OPTIONS, COAST_OIL_SENSITIVITY_OPTIONS, DISUSED_RAILWAYS_OPTIONS, INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS, TERRITORY_STATUS,
   HAKKA_SCHOOL_KIND_OPTIONS, SAND_GRAVEL_REG_OPTIONS, WELFARE_POINT_KIND_OPTIONS, EV_MOTO_KIND_OPTIONS, STREETLIGHT_LED_OPTIONS, STREETLIGHT_LED_UNKNOWN_COLOR,
   FREEWAY_SPECIAL_KIND_OPTIONS, FREEWAY_ROADSIDE_KIND_OPTIONS, FREEWAY_ROADKILL_GROUP_OPTIONS, FREEWAY_ECO_FACILITY_OPTIONS, FREEWAY_FAUNA_GROUP_OPTIONS,
   optionColor, type AtlasLayerKey,
@@ -1754,6 +1754,10 @@ function PublicArtworkPanel({ props }: Props) {
   return <><PublicArtworkBase props={props} /><LinkRow label={t("popup.field.website")} url={str(props.url)} /></>;
 }
 
+/** 傳統領域三種狀態的法律意義（公告／撤銷／調查）逐張卡片寫明 */
+const territoryStatusNote: FillRow = { label: "popup.atlas.ttMeaning", value: (p, i18n) => i18n.t(p.status === TERRITORY_STATUS.announced ? "popup.atlas.ttMeaningAnnounced" : p.status === TERRITORY_STATUS.revoked ? "popup.atlas.ttMeaningRevoked" : "popup.atlas.ttMeaningSurvey") };
+const hectares = (label: StaticMessageKey, field: string): FillRow => ({ label, value: (p, i18n) => fmt(p[field], 1, i18n.t("popup.atlas.unitHectares"), i18n) });
+
 const FILL_PANELS = {
   pollutionPetitionHotspots: fillPanel("pollutionPetitionHotspots", (p, i18n) => (p.town ? countyTownship({ ...p, township: p.town }, i18n) : placeName(str(p.county), i18n)), [{ label: "popup.atlas.twfCases", value: (p, i18n) => fmt(p.case_count, 0, "", i18n) }, raw("popup.atlas.twfPeriod", "period")]),
   airQualityZones: fillPanel("airQualityZones", (p, i18n) => enumOf("atlasAirZone", p.zone, p.zone, i18n), [area("area_km2", "popup.atlas.twfKm2")]),
@@ -1761,6 +1765,11 @@ const FILL_PANELS = {
   nationalParkHazardSpots: fillPanel("nationalParkHazardSpots", (p) => str(p.name), [raw("popup.atlas.twfHazard", "hazard"), raw("popup.atlas.twfDetail", "detail"), raw("popup.atlas.twfSlope", "slope_deg"), raw("popup.atlas.twfSurvey", "survey_year")], { field: "kind", domain: "atlasNpHazard", options: NATIONAL_PARK_HAZARD_SPOTS_OPTIONS }),
   publicArtworks: PublicArtworkPanel,
   indigenousReservedLand: fillPanel("indigenousReservedLand", (p) => str(p.section), [place, area("area_ha", "popup.atlas.unitHectares")]),
+  indigenousTraditionalTerritory: fillPanel("indigenousTraditionalTerritory", (p, i18n) => str(p.name) || enumOf("atlasEthnic", p.people, p.people, i18n) || enumOf("atlasTerrKind", p.kind, p.kind, i18n), [
+    place, { label: "popup.atlas.ttPeople", value: (p, i18n) => enumOf("atlasEthnic", p.people, p.people, i18n) }, { label: "popup.atlas.ttKind", value: (p, i18n) => enumOf("atlasTerrKind", p.kind, p.kind, i18n) },
+    hectares("popup.atlas.ttStatedTotal", "stated_total_ha"), hectares("popup.atlas.ttStatedPublic", "stated_public_ha"), hectares("popup.atlas.ttMapArea", "map_area_ha"),
+    raw("popup.atlas.ttAnnounced", "announced_on"), raw("popup.atlas.ttRevoked", "revoked_on"), raw("popup.atlas.ttDocNo", "doc_no"), territoryStatusNote,
+  ], { field: "status", domain: "atlasTerrStatus", options: INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS }),
   coolingSpots: fillPanel("coolingSpots", (p) => str(p.name), [raw("popup.atlas.twfOperator", "operator"), place, raw("popup.field.address", "address"), raw("popup.field.openingHours", "hours"), amenities], { field: "kind", domain: "atlasCoolKind", options: COOLING_SPOTS_OPTIONS }),
   hakkaSites: fillPanel("hakkaSites", (p) => str(p.name), [raw("popup.field.address", "address"), raw("popup.atlas.twfDescription", "description")]),
   lifeJacketStations: fillPanel("lifeJacketStations", (p) => str(p.name), [{ label: "popup.atlas.twfQuantity", value: (p, i18n) => fmt(p.quantity, 0, "", i18n) }, raw("popup.field.address", "address")]),
@@ -2196,6 +2205,7 @@ const G53_SOURCES: Record<G53Key, { org: G53Org | ((props: Record<string, unknow
   nationalParkHazardSpots: { org: "nps", dataset: (p) => (str(p.spot_id).startsWith("ym_") ? "168070" : "169663") },
   publicArtworks: { org: "moc", dataset: () => "6219" },
   indigenousReservedLand: { org: "cip", dataset: () => "33685" },
+  indigenousTraditionalTerritory: { org: "cip", dataset: () => "45350" },
   coolingSpots: { org: "moenv", dataset: () => "177893" },
   hakkaSites: { org: "hakka", dataset: () => "162963" },
   lifeJacketStations: { org: "cga", dataset: () => "157575" },
@@ -2284,6 +2294,7 @@ export const ATLAS_PANELS: Record<AtlasLayerKey, FC<Props>> = {
   nationalParkHazardSpots: withG53Footer("nationalParkHazardSpots", FILL_PANELS.nationalParkHazardSpots),
   publicArtworks: withG53Footer("publicArtworks", FILL_PANELS.publicArtworks),
   indigenousReservedLand: withG53Footer("indigenousReservedLand", FILL_PANELS.indigenousReservedLand),
+  indigenousTraditionalTerritory: withG53Footer("indigenousTraditionalTerritory", FILL_PANELS.indigenousTraditionalTerritory),
   coolingSpots: withG53Footer("coolingSpots", FILL_PANELS.coolingSpots),
   hakkaSites: withG53Footer("hakkaSites", FILL_PANELS.hakkaSites),
   lifeJacketStations: withG53Footer("lifeJacketStations", FILL_PANELS.lifeJacketStations),
@@ -2435,6 +2446,7 @@ export const ATLAS_HEADER_LABELS: Record<AtlasLayerKey, string> = {
   nationalParkHazardSpots: manifestZh("nationalParkHazardSpots"),
   publicArtworks: manifestZh("publicArtworks"),
   indigenousReservedLand: manifestZh("indigenousReservedLand"),
+  indigenousTraditionalTerritory: manifestZh("indigenousTraditionalTerritory"),
   coolingSpots: manifestZh("coolingSpots"),
   hakkaSites: manifestZh("hakkaSites"),
   lifeJacketStations: manifestZh("lifeJacketStations"),

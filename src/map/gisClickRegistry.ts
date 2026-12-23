@@ -994,6 +994,7 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   { layers: ["landslide-sensitive-zones-fill"], type: "landslideSensitiveZones" },
   // 台灣圖層補洞第一批（2026-12-23）：大範圍面排後面
   { layers: ["indigenous-reserved-land-fill", "indigenous-reserved-land-outline"], type: "indigenousReservedLand" },
+  { layers: ["indigenous-traditional-territory-fill", "indigenous-traditional-territory-outline"], type: "indigenousTraditionalTerritory" },
   // 台灣圖層補洞第二批（2026-12-23）
   { layers: ["volcano-hazard-potential-fill", "volcano-hazard-potential-outline"], type: "volcanoHazardPotential" },
   { layers: ["national-park-zoning-fill", "national-park-zoning-outline"], type: "nationalParkZoning" },

@@ -5380,6 +5380,13 @@
    "s3_key": "deploy-assets/indigenous_rural/indigenous_reserved_land_20261223.pmtiles"
   },
   {
+   "path": "public/indigenous_rural/indigenous_traditional_territory_20261223.pmtiles",
+   "bytes": 1563396,
+   "sha256": "7a9d482e8ef9b7085656e8998bdc89296652e009122d219cf09ec0de84d08d21",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/indigenous_rural/indigenous_traditional_territory_20261223.pmtiles"
+  },
+  {
    "path": "public/indigenous_rural/indigenous_tribes.geojson",
    "bytes": 638891,
    "sha256": "6e08c70a104286849c6113fdd882ecab94b15a7e995df2825e6f93b70693b0ea",
