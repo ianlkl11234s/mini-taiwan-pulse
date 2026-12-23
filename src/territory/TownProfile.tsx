@@ -20,8 +20,8 @@ import { territoryStore, useTerritory, type ProfileLayer } from "./territoryStor
 import { useTerritoryText, type TerritoryText } from "./territoryText";
 import { useTerritoryModel } from "./useTerritoryAttributes";
 import {
-  detailSections, enMoney, getTownProfilesState, hiLoRows, profileParagraph, profileOf, retryTownProfiles, rowValueText, scoreState, shortName, similarRow, similarTowns, subscribeTownProfiles, townTitle,
-  type BlockModel, type TableModel, type ProfileCtx, type ProfileRow, type TownProfile, type TownProfilesFile, type TownProfilesState,
+  detailSections, enMoney, getTownProfilesState, getTownSlice, hiLoRows, loadTownSlice, profileParagraph, profileOf, retryTownProfiles, rowValueText, scoreState, shortName, similarRow, similarTowns, subscribeTownProfiles, townTitle,
+  type BlockModel, type TableModel, type ProfileCtx, type ProfileRow, type TownIndex, type TownProfile, type TownProfilesState,
 } from "./townProfileModel";
 import { POP_BREAKS, cellMetersOf, hexColors, fallbackTransitAttr, useTownProfileHexLayer, type CameraPadding } from "./townProfileHexLayer";
 import { LAYOUT } from "../styles/designTokens";
@@ -55,7 +55,7 @@ export function useViewport(): { w: number; h: number } {
 // ── 資料 ──────────────────────────────────────────────────────────
 type ProfilesState = TownProfilesState;
 
-/** 第一次用到才抓 town_profiles（模組層快取與狀態；面板與地圖共用，重試兩邊同步） */
+/** 第一次用到才抓全台索引（模組層快取與狀態；面板與地圖共用，重試兩邊同步） */
 export function useTownProfiles(): { state: ProfilesState; retry: () => void } {
   const T = useTerritoryText();
   const state = useSyncExternalStore(subscribeTownProfiles, getTownProfilesState, getTownProfilesState);
@@ -67,8 +67,25 @@ export function useTownProfiles(): { state: ProfilesState; retry: () => void } {
   return { state, retry: useCallback(() => retryTownProfiles(labelRef.current), []) };
 }
 
+/** 某鄉鎮的完整紀錄：抓它所屬縣市的切片（和索引同時抓）；索引已確定沒有這個代碼就不抓 */
+export function useTownRecord(code: string | null): { status: ProfilesState["status"]; town: TownProfile | null; retry: () => void } {
+  const label = useTerritoryText().profileLoadingLabel;
+  const labelRef = useRef(label);
+  labelRef.current = label;
+  const read = () => (code ? getTownSlice(code) : null);
+  const slice = useSyncExternalStore(subscribeTownProfiles, read, read);
+  const load = useCallback(() => {
+    const index = getTownProfilesState();
+    if (code && (index.status !== "ready" || index.data.towns[code])) loadTownSlice(code, labelRef.current);
+  }, [code]);
+  useEffect(load, [load]);
+  return { status: slice?.status ?? "ready", town: code && slice?.status === "ready" ? slice.towns[code] ?? null : null, retry: load };
+}
+/** 幾份資料合起來的狀態：任一失敗＝失敗、任一還沒到＝載入中 */
+export const joinStatus = (...s: ProfilesState["status"][]): ProfilesState["status"] => (s.includes("error") ? "error" : s.includes("loading") ? "loading" : "ready");
+
 /** 句子與列用的語境：語系函式、行業名（英日文取 attributes 的 biz_div_*）、縣市名 */
-export function useProfileCtx(data: TownProfilesFile | null): ProfileCtx | null {
+export function useProfileCtx(data: TownIndex | null): ProfileCtx | null {
   const i18n = useLocale();
   const lang = territoryLang(i18n.active);
   const { list } = useTerritoryModel(true);
@@ -288,12 +305,14 @@ export function HexLegend({ layer, isDark, T, fmt, paintAttr, cellMeters }: { ce
 export default function TownProfileMap({ mapRef, styleId, isDark, isMobile }: { mapRef: React.RefObject<MapboxMap | null>; styleId: string; isDark: boolean; isMobile: boolean }) {
   const { profileCode, profileLayer } = useTerritory();
   const { state } = useTownProfiles();
+  const { status: sliceStatus } = useTownRecord(profileCode);
   const T = useTerritoryText();
   const i18n = useLocale();
   const { list } = useTerritoryModel(true);
   const vp = useViewport();
   const data = state.status === "ready" ? state.data : null;
-  const town = data ? profileOf(data, profileCode) : null;
+  // 切片決定要看哪一種地圖（第一個重點）：還在載就先不畫，免得先上人口色、再換色並飛第二次；失敗照畫人口
+  const town = data && sliceStatus !== "loading" ? profileOf(data, profileCode) : null;
   const paintAttr = useMemo(() => profilePaintAttr(list, profileLayer), [list, profileLayer]);
   const bbox = town?.bbox ?? null;
 
@@ -338,8 +357,13 @@ function HexEffects(props: { mapRef: React.RefObject<MapboxMap | null>; styleId:
 // ── 面板 ──────────────────────────────────────────────────────────
 export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant: "desktop" | "sheet" }) {
   const { profileCode, profileLayer } = useTerritory();
-  const { state, retry } = useTownProfiles();
+  const { state, retry: retryIndex } = useTownProfiles();
   const data = state.status === "ready" ? state.data : null;
+  /** 索引先到就有標題與類型；內文等完整紀錄（一次整段出現，不分批插入） */
+  const brief = data ? profileOf(data, profileCode) : null;
+  const { status: sliceStatus, town, retry: retrySlice } = useTownRecord(profileCode);
+  const status = data && !brief ? "ready" : joinStatus(state.status, sliceStatus);
+  const retry = () => { retryIndex(); retrySlice(); };
   const ctx = useProfileCtx(data);
   const T = useTerritoryText();
   const i18n = useLocale();
@@ -360,14 +384,12 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
   // 換鄉鎮：捲回頂端
   useEffect(() => { bodyRef.current?.scrollTo({ top: 0 }); if (variant === "sheet") headRef.current?.scrollIntoView({ block: "start" }); }, [profileCode, variant]);
 
-  const town: TownProfile | null = data ? profileOf(data, profileCode) : null;
   const [plain, setPlain] = useState(false);
   const model = useMemo(() => {
     if (!town || !ctx || !profileCode) return null;
     const sections = detailSections(town, ctx);
     const highlights = townHighlights(sections, town);
     return {
-      title: townTitle(town, profileCode, ctx),
       lead: profileParagraph(town, ctx, profileCode, highlights.map(({ row }) => row)),
       sections,
       highlights,
@@ -501,33 +523,33 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
             <button type="button" data-tp="back" className="territory-btn tp-back" aria-label={T.profileClose} title={`${T.profileClose}（Esc）`} onClick={close} style={{ color: isDark ? COLORS.accent : LIGHT.accent }}>
               <ArrowLeft size={14} aria-hidden />{T.profileClose}
             </button>
-            {desktop && profileCode && town
+            {desktop && profileCode && brief
               ? <button type="button" data-tp="compare" className="territory-btn tp-layer" onClick={() => compareStore.openPlaces(profileCode, null)}>{i18n.t("compare.placesEntry")}</button>
               : <span style={{ fontSize: FONT_SIZE.sm, letterSpacing: 1, color: palette.textDim }}>{T.profileEyebrow}</span>}
           </div>
           <h2 ref={headRef} tabIndex={-1} className="tp-title" style={{ margin: "4px 0 0", fontSize: FONT_SIZE.xl, fontWeight: FONT_WEIGHT.bold, color: isDark ? COLORS.accent : LIGHT.accent }}>
-            {model?.title ?? (state.status === "loading" ? T.profileLoading : T.profileAria)}
-            {town?.ty && <span style={{ marginLeft: 8, verticalAlign: 3, fontSize: FONT_SIZE.sm, fontWeight: FONT_WEIGHT.regular, color: palette.textMuted, border: `1px solid ${palette.border}`, borderRadius: RADIUS.md, padding: "1px 6px" }}>{T.unitType(town.ty)}</span>}
+            {brief && ctx && profileCode ? townTitle(brief, profileCode, ctx) : status === "loading" ? T.profileLoading : T.profileAria}
+            {brief?.ty && <span style={{ marginLeft: 8, verticalAlign: 3, fontSize: FONT_SIZE.sm, fontWeight: FONT_WEIGHT.regular, color: palette.textMuted, border: `1px solid ${palette.border}`, borderRadius: RADIUS.md, padding: "1px 6px" }}>{T.unitType(brief.ty)}</span>}
           </h2>
 
         </header>
 
         {model && model.sections.length > 0 && navBlock(model)}
         <div ref={bodyRef} className="layer-sidebar-scroll tp-body">
-          {!desktop && town && (
+          {!desktop && brief && status !== "loading" && (
             <div style={{ marginBottom: SPACING.lg, display: "flex", flexDirection: "column", gap: SPACING.sm }}>
               <LayerSwitch list={list} />
               {paintAttr && <HexLegend cellMeters={cellMetersOf(profileLayer)} layer={profileLayer} isDark={isDark} T={T} fmt={(n) => i18n.formatNumber(n, { maximumFractionDigits: 0 })} paintAttr={paintAttr} />}
             </div>
           )}
-          {state.status === "loading" && <div role="status" style={{ fontSize: FONT_SIZE.md, color: palette.textDim }}>{T.profileLoading}</div>}
-          {state.status === "error" && (
+          {status === "loading" && <div role="status" style={{ fontSize: FONT_SIZE.md, color: palette.textDim }}>{T.profileLoading}</div>}
+          {status === "error" && (
             <div role="alert" style={{ fontSize: FONT_SIZE.md, color: isDark ? COLORS.statusErr : LIGHT.statusErr, display: "flex", gap: SPACING.md, alignItems: "center" }}>
               {T.profileLoadFailed}
               <button type="button" className="territory-btn tp-layer" onClick={retry}>{T.profileRetry}</button>
             </div>
           )}
-          {data && !town && <div role="status" style={{ fontSize: FONT_SIZE.md, color: palette.textDim }}>{T.profileNotFound}</div>}
+          {data && !brief && <div role="status" style={{ fontSize: FONT_SIZE.md, color: palette.textDim }}>{T.profileNotFound}</div>}
           {model && axes && town && (
             <>
               <p className="tp-intro" style={{ color: palette.textStrong }}>{model.lead}</p>
