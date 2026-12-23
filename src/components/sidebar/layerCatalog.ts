@@ -1312,6 +1312,7 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("indigenousIsolationRisk"),
           fromManifest("indigenousRegions"),
           fromManifest("indigenousReservedLand"), // 台灣圖層補洞第一批（2026-12-23）
+          fromManifest("indigenousTraditionalTerritory"), // 2026-12-23
           fromManifest("indigenousLanguageDialects"),
         ],
       },

@@ -200,6 +200,7 @@ export type ExpandableLayerKey =
   | "smokeFreePlaces" | "designatedSmokingAreas" | "cupRecyclePoints" | "laborInsuranceOffices" | "employmentServiceSites" | "taxOffices" // 菸害空間、空杯回收、便民據點（2026-12-01）
   | "pollutionPetitionHotspots" | "airQualityZones" | "airPollutionControlZones" | "nationalParkHazardSpots" | "publicArtworks" | "indigenousReservedLand" | "coolingSpots" | "hakkaSites" | "lifeJacketStations" | "groundwaterRechargeZones" | "geologicalHeritageZones" // 台灣圖層補洞第一批（2026-12-23）
   | "volcanoHazardPotential" | "nationalParkZoning" | "feederHostingCapacity" | "trafficSignalsMultiCity" | "coastOilSensitivity" | "irrigationWaterQuality" | "droughtWells" | "legislativeDistricts11" | "eastScreenlineTraffic" | "disusedRailways" // 台灣圖層補洞第二批（2026-12-23）
+  | "indigenousTraditionalTerritory" // 原住民族傳統領域（2026-12-23）
   | "hakkaLivingSchools" | "sandGravelPlants" | "countyWelfarePoints" | "evMotorcycleCharging" | "countyStreetlights" // 台灣圖層延伸 B7（2026-11-21）
   | "freewaySpecialSections" | "freewayRoadsideDevices" | "freewayRoadkill" | "freewayEcoFacilities" | "freewayEcoSurveyFlora" // 國道靜態批（2026-11-24）
   | "freewayEcoSurveyFauna" // 國道靜態批（2026-11-24）：保育類位置已模糊至 1 km 方格
@@ -1033,6 +1034,7 @@ export interface FeatureInfo {
     | "nationalParkHazardSpots"
     | "publicArtworks"
     | "indigenousReservedLand"
+    | "indigenousTraditionalTerritory"
     | "coolingSpots"
     | "hakkaSites"
     | "lifeJacketStations"
@@ -1718,6 +1720,7 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   publicArtworks: boolean;
   /** 台灣圖層補洞第一批（2026-12-23）：原住民保留地範圍 */
   indigenousReservedLand: boolean;
+  indigenousTraditionalTerritory: boolean;
   /** 台灣圖層補洞第一批（2026-12-23）：涼適點 */
   coolingSpots: boolean;
   /** 台灣圖層補洞第一批（2026-12-23）：客庄景點 */

@@ -138,6 +138,7 @@ export const ATLAS_LAYER_COLORS = {
   nationalParkHazardSpots: "#dc2626",
   publicArtworks: "#db2777",
   indigenousReservedLand: "#fb923c",
+  indigenousTraditionalTerritory: "#34d399",
   coolingSpots: "#0891b2",
   hakkaSites: "#ca8a04",
   lifeJacketStations: "#f97316",

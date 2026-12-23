@@ -426,6 +426,7 @@ public/geo/groundwater_recharge_zones_20261223.pmtiles
 public/hazards/national_park_hazard_spots_20261223.pmtiles
 public/indigenous_rural/hakka_sites_20261223.pmtiles
 public/indigenous_rural/indigenous_reserved_land_20261223.pmtiles
+public/indigenous_rural/indigenous_traditional_territory_20261223.pmtiles
 public/marine/life_jacket_stations_20261223.pmtiles
 public/hazards/volcano_hazard_potential_20261223.pmtiles
 public/geo/national_park_zoning_20261223.pmtiles

@@ -6777,6 +6777,13 @@
   ]
  },
  {
+  "key": "indigenousTraditionalTerritory",
+  "country": "TW",
+  "datasets": [
+   "indigenous_traditional_territory"
+  ]
+ },
+ {
   "key": "indigenousTribes",
   "country": "TW",
   "datasets": [

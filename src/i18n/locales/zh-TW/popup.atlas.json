@@ -585,5 +585,17 @@
   "popup.atlas.twgMethod": "調查方式",
   "popup.atlas.twgUnnamedRail": "未命名路段",
   "popup.atlas.twgOperator": "營運單位",
-  "popup.atlas.twgGauge": "軌距"
+  "popup.atlas.twgGauge": "軌距",
+  "popup.atlas.ttPeople": "族別",
+  "popup.atlas.ttKind": "範圍類型",
+  "popup.atlas.ttStatedTotal": "公告總面積",
+  "popup.atlas.ttStatedPublic": "其中公有土地",
+  "popup.atlas.ttMapArea": "圖上量得面積",
+  "popup.atlas.ttAnnounced": "公告日期",
+  "popup.atlas.ttRevoked": "撤銷日期",
+  "popup.atlas.ttDocNo": "公告文號",
+  "popup.atlas.ttMeaning": "這代表什麼",
+  "popup.atlas.ttMeaningAnnounced": "原民會已正式公告的範圍，邊界內也包含私有地。",
+  "popup.atlas.ttMeaningRevoked": "地方政府與企業提起訴願後，行政院撤銷這項公告，目前沒有效力。",
+  "popup.atlas.ttMeaningSurvey": "民國 91–98 年的調查成果，沒有公告，不具法定效力。"
 }
