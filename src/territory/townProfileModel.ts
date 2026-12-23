@@ -360,7 +360,7 @@ const ASP_UNIT_KEYS: Record<string, StaticMessageKey> = {
   doctors: "territory.profile.unit.person", clinic_peds: "territory.profile.unit.store", clinic_obgyn: "territory.profile.unit.store",
   bed_acute: "territory.profile.unit.bed", bed_chronic: "territory.profile.unit.bed", bed_psych: "territory.profile.unit.bed",
   finance_branch: "territory.profile.unit.store", factory: "territory.profile.unit.store", livestock_water: "territory.profile.unit.store",
-  cram_density: "territory.profile.unit.store", pharmacy_10k: "territory.profile.unit.store",
+  cram_density: "territory.profile.unit.store", pharmacy_10k: "territory.profile.unit.store", atm_10k: "territory.profile.unit.site",
   soilgw: "territory.profile.unit.site", debris_streams: "territory.profile.unit.stream", penalty: "territory.profile.unit.case", pm25: "territory.profile.unit.tonYear",
 };
 const ASP_NAME_KEYS: Record<string, StaticMessageKey> = { kwh_hh: "territory.profile.name.kwh_hh", gfr: "territory.profile.name.gfr" };
@@ -455,7 +455,10 @@ function buildAspectRow(id: string, town: TownProfile, ctx: ProfileCtx, short: b
   const v = ind && ind[0] !== null && ind[0] !== undefined ? ind[0] : asp.v;
   if (v === null || v === undefined) {
     const r = none();
-    if ((base === "net_mobile" || base === "net_fixed") && typeof x.tests === "number") r.sub = t("territory.profile.w8.tests", { n: fmt(x.tests, { maximumFractionDigits: 0 }) });
+    if ((base === "net_mobile" || base === "net_fixed") && typeof x.tests === "number") {
+      r.sub = t("territory.profile.w8.tests", { n: fmt(x.tests, { maximumFractionDigits: 0 }) });
+      r.notes = [t("territory.profile.w8.note.net")]; // 授權標示：沒有速度的鄉鎮也用到 Ookla 的測速次數
+    }
     if (base === "gas_pct" && x.no_pipeline === true) r.keep = true;
     return r;
   }
