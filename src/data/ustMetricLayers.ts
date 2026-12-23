@@ -240,6 +240,26 @@ export const UST_METRIC_SPECS: readonly UstMetricSpec[] = [
     loading: l3("波多黎各災害紀錄載入中", "Loading Puerto Rico disaster history", "プエルトリコの災害履歴を読み込み中"),
   },
   {
+    key: "prCountyBusiness", cc: "pr", file: "pr_county_business.pmtiles", sourceId: "pr-county-business", srcMinzoom: 6, color: "#38bdf8", count: 78,
+    layers: [{ sourceLayer: "municipio", fill: "pr-county-business-fill", line: "pr-county-business-line" }],
+    metrics: [
+      { value: "establishments", prop: "all_establishments", sourceLayer: "municipio", label: l3("事業單位數", "Establishments", "事業所数"), caption: l3("家，2023 年，有員工者", "Count, 2023, with employees", "事業所数（2023、従業員あり）"), palette: "YlGnBu", breaks: [150, 250, 350, 500, 800], bandLabels: ["<150", "150–250", "250–350", "350–500", "500–800", "≥800"] },
+      { value: "employees", prop: "all_employees", sourceLayer: "municipio", label: l3("受僱人數", "Employees", "従業者数"), caption: l3("人，2023 年（加雜訊估計）", "People, 2023 (noise-infused)", "人、2023 年（ノイズ付加推計）"), palette: "YlGnBu", breaks: [1000, 2000, 4000, 8000, 20000], bandLabels: ["<1,000", "1,000–2,000", "2,000–4,000", "4,000–8,000", "8,000–20,000", "≥20,000"] },
+      { value: "payroll", prop: "all_annual_payroll_usd", sourceLayer: "municipio", label: l3("全年薪資總額", "Annual payroll", "年間給与総額"), caption: l3("美元，2023 年（加雜訊估計）", "USD, 2023 (noise-infused)", "米ドル、2023 年（ノイズ付加推計）"), palette: "BuPu", breaks: [30000000, 60000000, 120000000, 250000000, 600000000], bandLabels: [{ zh: "<3,000 萬", en: "<30M", ja: "<3,000 萬" }, { zh: "3,000 萬–6,000 萬", en: "30M–60M", ja: "3,000 萬–6,000 萬" }, { zh: "6,000 萬–1.2 億", en: "60M–120M", ja: "6,000 萬–1.2 億" }, { zh: "1.2 億–2.5 億", en: "120M–250M", ja: "1.2 億–2.5 億" }, { zh: "2.5 億–6 億", en: "250M–600M", ja: "2.5 億–6 億" }, { zh: "≥6 億", en: "≥600M", ja: "≥6 億" }] },
+      { value: "mfg_establishments", prop: "mfg_establishments", sourceLayer: "municipio", label: l3("製造業單位數", "Manufacturing establishments", "製造業の事業所数"), caption: l3("家，2023 年；無資料的市畫灰", "Count, 2023; municipios without data are grey", "事業所数（2023）。データなしは灰色"), palette: "YlOrBr", breaks: [6, 11, 16, 25, 40], bandLabels: ["<6", "6–11", "11–16", "16–25", "25–40", "≥40"] },
+      { value: "mfg_employees", prop: "mfg_employees", sourceLayer: "municipio", label: l3("製造業受僱人數", "Manufacturing employees", "製造業の従業者数"), caption: l3("人，2023 年（加雜訊估計）；無資料的市畫灰", "People, 2023 (noise-infused); grey = no data", "人、2023 年（ノイズ付加推計）。灰色はデータなし"), palette: "YlOrBr", breaks: [150, 400, 800, 1500, 2500], bandLabels: ["<150", "150–400", "400–800", "800–1,500", "1,500–2,500", "≥2,500"] },
+      { value: "mfg_payroll", prop: "mfg_annual_payroll_usd", sourceLayer: "municipio", label: l3("製造業薪資總額", "Manufacturing payroll", "製造業の給与総額"), caption: l3("美元，2023 年（加雜訊估計）；無資料的市畫灰", "USD, 2023 (noise-infused); grey = no data", "米ドル、2023 年（ノイズ付加推計）。灰色はデータなし"), palette: "YlOrBr", breaks: [5000000, 15000000, 30000000, 60000000, 120000000], bandLabels: [{ zh: "<500 萬", en: "<5M", ja: "<500 萬" }, { zh: "500 萬–1,500 萬", en: "5M–15M", ja: "500 萬–1,500 萬" }, { zh: "1,500 萬–3,000 萬", en: "15M–30M", ja: "1,500 萬–3,000 萬" }, { zh: "3,000 萬–6,000 萬", en: "30M–60M", ja: "3,000 萬–6,000 萬" }, { zh: "6,000 萬–1.2 億", en: "60M–120M", ja: "6,000 萬–1.2 億" }, { zh: "≥1.2 億", en: "≥120M", ja: "≥1.2 億" }] },
+    ],
+    titleFallback: l3("商業型態統計", "Business patterns", "事業所統計"),
+    fields: [
+      num("all_establishments", l3("事業單位數", "Establishments", "事業所数")), num("all_employees", l3("受僱人數", "Employees", "従業者数")), money("all_annual_payroll_usd", l3("全年薪資總額", "Annual payroll", "年間給与総額")),
+      num("mfg_establishments", l3("製造業單位數", "Manufacturing establishments", "製造業の事業所数")), num("mfg_employees", l3("製造業受僱人數", "Manufacturing employees", "製造業の従業者数")), money("mfg_annual_payroll_usd", l3("製造業薪資總額", "Manufacturing payroll", "製造業の給与総額")), MUNI,
+    ],
+    legendNotes: [l3("只含有員工的事業單位；就業與薪資是加雜訊的估計值；無資料留空，不是 0", "Only businesses with employees; employment and payroll are noise-infused estimates; missing is not zero", "従業員のある事業所のみ。従業者数と給与はノイズ付加推計。欠損は 0 ではない")],
+    popupNotes: [], sourceOrg: "U.S. Census Bureau County Business Patterns 2023", sourceUrl: "https://www.census.gov/programs-surveys/cbp.html", license: PD,
+    loading: l3("波多黎各商業型態統計載入中", "Loading Puerto Rico business patterns", "プエルトリコの事業所統計を読み込み中"),
+  },
+  {
     key: "guAssessedValue", cc: "gu", file: "gu_assessed_value.pmtiles", sourceId: "gu-assessed-value", srcMinzoom: 7, color: "#4ade80", count: 19,
     layers: [{ sourceLayer: "village", fill: "gu-assessed-value-fill", line: "gu-assessed-value-line" }],
     metrics: [

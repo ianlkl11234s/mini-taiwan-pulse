@@ -1,5 +1,5 @@
 {
-  "count": 40,
+  "count": 81,
   "gisLayers": {
     "prAdminBoundaries": {
       "layers": [
@@ -9,6 +9,18 @@
       ],
       "type": "prAdminBoundaries"
     },
+    "prAgriPoints": {
+      "layers": [
+        "pr-agri-points-circle"
+      ],
+      "type": "prAgriPoints"
+    },
+    "prAirQualityStations": {
+      "layers": [
+        "pr-air-quality-circle"
+      ],
+      "type": "prAirQualityStations"
+    },
     "prAllRoads": {
       "layers": [
         "pr-all-roads-main-line",
@@ -16,11 +28,36 @@
       ],
       "type": "prAllRoads"
     },
+    "prAnimalServices": {
+      "layers": [
+        "pr-animal-services-circle"
+      ],
+      "type": "prAnimalServices"
+    },
+    "prAttractions": {
+      "layers": [
+        "pr-attractions-circle"
+      ],
+      "type": "prAttractions"
+    },
+    "prBeachStations": {
+      "layers": [
+        "pr-beach-stations-circle"
+      ],
+      "type": "prBeachStations"
+    },
     "prBridges": {
       "layers": [
         "pr-bridges-circle"
       ],
       "type": "prBridges"
+    },
+    "prBroadcastAntennas": {
+      "layers": [
+        "pr-broadcast-stations-circle",
+        "pr-broadcast-towers-circle"
+      ],
+      "type": "prBroadcastAntennas"
     },
     "prBuildings": {
       "layers": [
@@ -35,17 +72,62 @@
       ],
       "type": "prCareFacilities"
     },
+    "prCemeteries": {
+      "layers": [
+        "pr-cemeteries-circle",
+        "pr-cemeteries-fill"
+      ],
+      "type": "prCemeteries"
+    },
+    "prCoastalSurveySites": {
+      "layers": [
+        "pr-coastal-survey-circle"
+      ],
+      "type": "prCoastalSurveySites"
+    },
     "prContours": {
       "layers": [
         "pr-contours-line"
       ],
       "type": "prContours"
     },
+    "prCountyBusiness": {
+      "layers": [
+        "pr-county-business-fill"
+      ],
+      "type": "prCountyBusiness"
+    },
     "prCrimeStats": {
       "layers": [
         "pr-crime-stats-fill"
       ],
       "type": "prCrimeStats"
+    },
+    "prCriticalHabitat": {
+      "layers": [
+        "pr-critical-habitat-circle",
+        "pr-critical-habitat-line",
+        "pr-critical-habitat-fill"
+      ],
+      "type": "prCriticalHabitat"
+    },
+    "prCultureVenues": {
+      "layers": [
+        "pr-culture-venues-circle"
+      ],
+      "type": "prCultureVenues"
+    },
+    "prDams": {
+      "layers": [
+        "pr-dams-circle"
+      ],
+      "type": "prDams"
+    },
+    "prDroughtMonitor": {
+      "layers": [
+        "pr-drought-fill"
+      ],
+      "type": "prDroughtMonitor"
     },
     "prEarthquakes": {
       "layers": [
@@ -65,11 +147,30 @@
       ],
       "type": "prFemaHistory"
     },
+    "prFinancialPoints": {
+      "layers": [
+        "pr-financial-points-circle"
+      ],
+      "type": "prFinancialPoints"
+    },
     "prFireEms": {
       "layers": [
         "pr-fire-ems-circle"
       ],
       "type": "prFireEms"
+    },
+    "prFoodPlaces": {
+      "layers": [
+        "pr-food-restaurants-circle",
+        "pr-food-cafes-circle"
+      ],
+      "type": "prFoodPlaces"
+    },
+    "prForestRecreationSites": {
+      "layers": [
+        "pr-forest-recreation-circle"
+      ],
+      "type": "prForestRecreationSites"
     },
     "prFuelStations": {
       "layers": [
@@ -77,17 +178,35 @@
       ],
       "type": "prFuelStations"
     },
+    "prFuneralServices": {
+      "layers": [
+        "pr-funeral-services-circle"
+      ],
+      "type": "prFuneralServices"
+    },
     "prGovernor2024": {
       "layers": [
         "pr-governor-2024-fill"
       ],
       "type": "prGovernor2024"
     },
+    "prHistoricPlaces": {
+      "layers": [
+        "pr-historic-places-circle"
+      ],
+      "type": "prHistoricPlaces"
+    },
     "prHurricaneTracks": {
       "layers": [
         "pr-hurricane-tracks-line"
       ],
       "type": "prHurricaneTracks"
+    },
+    "prLandfills": {
+      "layers": [
+        "pr-landfills-circle"
+      ],
+      "type": "prLandfills"
     },
     "prLandslideSusceptibility": {
       "layers": [
@@ -104,6 +223,12 @@
       ],
       "type": "prLegislativeDistricts"
     },
+    "prLodging": {
+      "layers": [
+        "pr-lodging-circle"
+      ],
+      "type": "prLodging"
+    },
     "prMajorRoads": {
       "layers": [
         "pr-major-roads-line"
@@ -119,11 +244,45 @@
       ],
       "type": "prMarineProtected"
     },
+    "prMarineStations": {
+      "layers": [
+        "pr-marine-stations-circle"
+      ],
+      "type": "prMarineStations"
+    },
     "prMedical": {
       "layers": [
         "pr-medical-circle"
       ],
       "type": "prMedical"
+    },
+    "prMicroplastics": {
+      "layers": [
+        "pr-microplastics-circle"
+      ],
+      "type": "prMicroplastics"
+    },
+    "prMonitoringStations": {
+      "layers": [
+        "pr-monitoring-stations-circle"
+      ],
+      "type": "prMonitoringStations"
+    },
+    "prNationalForests": {
+      "layers": [
+        "pr-national-forests-circle",
+        "pr-national-forests-line",
+        "pr-national-forests-fill"
+      ],
+      "type": "prNationalForests"
+    },
+    "prParks": {
+      "layers": [
+        "pr-parks-circle",
+        "pr-parks-line",
+        "pr-parks-fill"
+      ],
+      "type": "prParks"
     },
     "prPetroleum": {
       "layers": [
@@ -137,12 +296,33 @@
       ],
       "type": "prPlaceNames"
     },
+    "prPlacesOfWorship": {
+      "layers": [
+        "pr-places-of-worship-circle"
+      ],
+      "type": "prPlacesOfWorship"
+    },
     "prPoliceJustice": {
       "layers": [
         "pr-courts-circle",
         "pr-police-circle"
       ],
       "type": "prPoliceJustice"
+    },
+    "prPolicyZones": {
+      "layers": [
+        "pr-opportunity-zones-line",
+        "pr-opportunity-zones-fill",
+        "pr-qualified-tracts-line",
+        "pr-qualified-tracts-fill"
+      ],
+      "type": "prPolicyZones"
+    },
+    "prPollutionIncidents": {
+      "layers": [
+        "pr-pollution-incidents-circle"
+      ],
+      "type": "prPollutionIncidents"
     },
     "prPopulation": {
       "layers": [
@@ -166,6 +346,26 @@
       ],
       "type": "prPowerPlants"
     },
+    "prProtectedAreas": {
+      "layers": [
+        "pr-protected-areas-circle",
+        "pr-protected-areas-line",
+        "pr-protected-areas-fill"
+      ],
+      "type": "prProtectedAreas"
+    },
+    "prPublicServices": {
+      "layers": [
+        "pr-public-services-circle"
+      ],
+      "type": "prPublicServices"
+    },
+    "prRecyclingPoints": {
+      "layers": [
+        "pr-recycling-circle"
+      ],
+      "type": "prRecyclingPoints"
+    },
     "prRenewables": {
       "layers": [
         "pr-renewables-circle",
@@ -184,6 +384,14 @@
         "pr-road-facilities-circle"
       ],
       "type": "prRoadFacilities"
+    },
+    "prRoadlessAreas": {
+      "layers": [
+        "pr-roadless-circle",
+        "pr-roadless-line",
+        "pr-roadless-fill"
+      ],
+      "type": "prRoadlessAreas"
     },
     "prSchools": {
       "layers": [
@@ -207,11 +415,31 @@
       ],
       "type": "prSocioeconomic"
     },
+    "prSpeciesObservations": {
+      "layers": [
+        "pr-species-observations-fill"
+      ],
+      "type": "prSpeciesObservations"
+    },
+    "prSportsFacilities": {
+      "layers": [
+        "pr-sports-facilities-circle"
+      ],
+      "type": "prSportsFacilities"
+    },
     "prStormEvents": {
       "layers": [
         "pr-storm-events-circle"
       ],
       "type": "prStormEvents"
+    },
+    "prSuperfundSites": {
+      "layers": [
+        "pr-superfund-circle",
+        "pr-superfund-line",
+        "pr-superfund-fill"
+      ],
+      "type": "prSuperfundSites"
     },
     "prTopoIndex": {
       "layers": [
@@ -238,6 +466,12 @@
       ],
       "type": "prTransportHubs"
     },
+    "prTriManufacturing": {
+      "layers": [
+        "pr-tri-manufacturing-circle"
+      ],
+      "type": "prTriManufacturing"
+    },
     "prTsunamiWarning": {
       "layers": [
         "pr-tsunami-sirens-circle",
@@ -259,6 +493,39 @@
         "pr-urban-areas-fill"
       ],
       "type": "prUrbanAreas"
+    },
+    "prWastewater": {
+      "layers": [
+        "pr-wastewater-circle"
+      ],
+      "type": "prWastewater"
+    },
+    "prWaterServiceAreas": {
+      "layers": [
+        "pr-water-service-circle",
+        "pr-water-service-line",
+        "pr-water-service-fill"
+      ],
+      "type": "prWaterServiceAreas"
+    },
+    "prWatersheds": {
+      "layers": [
+        "pr-watersheds-line",
+        "pr-watersheds-fill"
+      ],
+      "type": "prWatersheds"
+    },
+    "prWeatherStations": {
+      "layers": [
+        "pr-weather-stations-circle"
+      ],
+      "type": "prWeatherStations"
+    },
+    "prWetlands": {
+      "layers": [
+        "pr-wetlands-fill"
+      ],
+      "type": "prWetlands"
     },
     "prWildfirePerimeters": {
       "layers": [
@@ -298,6 +565,77 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
+      }
+    ],
+    "prAgriPoints": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "農業資材與服務",
+            "value": "supply"
+          },
+          {
+            "label": "農夫市集",
+            "value": "market"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "supply",
+          "market"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "prAirQualityStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "現役空氣品質測站",
+            "value": "station"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "station"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "prAllRoads": [
@@ -354,6 +692,125 @@
         "valueText": "0.85"
       }
     ],
+    "prAnimalServices": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "獸醫與動物醫院",
+            "value": "vet"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "vet"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "prAttractions": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "露營地",
+            "value": "camp"
+          },
+          {
+            "label": "水上樂園",
+            "value": "water"
+          },
+          {
+            "label": "植物園",
+            "value": "garden"
+          },
+          {
+            "label": "動物園",
+            "value": "zoo"
+          },
+          {
+            "label": "水族館",
+            "value": "aquarium"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "camp",
+          "water",
+          "garden",
+          "zoo",
+          "aquarium"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "prBeachStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "海灘監測站",
+            "value": "station"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "station"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "prBridges": [
       {
         "label": "類別",
@@ -381,6 +838,54 @@
           "fair",
           "poor",
           "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "prBroadcastAntennas": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "FM 廣播",
+            "value": "fm"
+          },
+          {
+            "label": "AM 廣播",
+            "value": "am"
+          },
+          {
+            "label": "電視",
+            "value": "tv"
+          },
+          {
+            "label": "高塔天線結構",
+            "value": "tower"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "fm",
+          "am",
+          "tv",
+          "tower"
         ]
       },
       {
@@ -484,6 +989,72 @@
         "valueText": "1.0"
       }
     ],
+    "prCemeteries": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "墓園",
+            "value": "cemetery"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "cemetery"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "prCoastalSurveySites": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "珊瑚礁魚類調查站位",
+            "value": "reef"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "reef"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "prContours": [
       {
         "label": "類別",
@@ -511,6 +1082,48 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
+      }
+    ],
+    "prCountyBusiness": [
+      {
+        "label": "指標",
+        "options": [
+          {
+            "label": "事業單位數",
+            "value": "establishments"
+          },
+          {
+            "label": "受僱人數",
+            "value": "employees"
+          },
+          {
+            "label": "全年薪資總額",
+            "value": "payroll"
+          },
+          {
+            "label": "製造業單位數",
+            "value": "mfg_establishments"
+          },
+          {
+            "label": "製造業受僱人數",
+            "value": "mfg_employees"
+          },
+          {
+            "label": "製造業薪資總額",
+            "value": "mfg_payroll"
+          }
+        ],
+        "type": "select",
+        "value": "establishments"
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
       }
     ],
     "prCrimeStats": [
@@ -556,6 +1169,184 @@
         ],
         "type": "select",
         "value": "total"
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "prCriticalHabitat": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "瀕危物種",
+            "value": "endangered"
+          },
+          {
+            "label": "受威脅物種",
+            "value": "threatened"
+          },
+          {
+            "label": "提議中（尚未公告）",
+            "value": "proposed"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "endangered",
+          "threatened",
+          "proposed"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "prCultureVenues": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "圖書館",
+            "value": "library"
+          },
+          {
+            "label": "博物館",
+            "value": "museum"
+          },
+          {
+            "label": "藝廊",
+            "value": "gallery"
+          },
+          {
+            "label": "文化中心",
+            "value": "center"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "library",
+          "museum",
+          "gallery",
+          "center"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "prDams": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "發電",
+            "value": "hydro"
+          },
+          {
+            "label": "灌溉",
+            "value": "irrigation"
+          },
+          {
+            "label": "供水",
+            "value": "supply"
+          },
+          {
+            "label": "防洪",
+            "value": "flood"
+          },
+          {
+            "label": "遊憩",
+            "value": "recreation"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "hydro",
+          "irrigation",
+          "supply",
+          "flood",
+          "recreation"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "prDroughtMonitor": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "D0 異常乾燥",
+            "value": "d0"
+          },
+          {
+            "label": "D1 中度乾旱",
+            "value": "d1"
+          },
+          {
+            "label": "D2 嚴重乾旱",
+            "value": "d2"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "d0",
+          "d1",
+          "d2"
+        ]
       },
       {
         "label": "透明度 0.70",
@@ -755,6 +1546,54 @@
         "valueText": "0.70"
       }
     ],
+    "prFinancialPoints": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "銀行分行",
+            "value": "branch"
+          },
+          {
+            "label": "信用合作社",
+            "value": "credit_union"
+          },
+          {
+            "label": "ATM",
+            "value": "atm"
+          },
+          {
+            "label": "加密貨幣 ATM",
+            "value": "crypto"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "branch",
+          "credit_union",
+          "atm",
+          "crypto"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "prFireEms": [
       {
         "label": "類別",
@@ -767,6 +1606,117 @@
         "type": "multiSelect",
         "value": [
           "fire"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "prFoodPlaces": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "餐廳",
+            "value": "restaurant"
+          },
+          {
+            "label": "速食與簡餐",
+            "value": "fast_food"
+          },
+          {
+            "label": "咖啡與飲料",
+            "value": "coffee"
+          },
+          {
+            "label": "酒吧與酒廠",
+            "value": "bar"
+          },
+          {
+            "label": "烘焙甜點",
+            "value": "bakery"
+          },
+          {
+            "label": "其他餐飲",
+            "value": "other_food"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "restaurant",
+          "fast_food",
+          "coffee",
+          "bar",
+          "bakery",
+          "other_food"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "prForestRecreationSites": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "步道口",
+            "value": "trail"
+          },
+          {
+            "label": "野餐區",
+            "value": "picnic"
+          },
+          {
+            "label": "觀景與解說",
+            "value": "view"
+          },
+          {
+            "label": "資訊站／收費站",
+            "value": "info"
+          },
+          {
+            "label": "其他遊憩據點",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "trail",
+          "picnic",
+          "view",
+          "info",
+          "other_brand"
         ]
       },
       {
@@ -851,6 +1801,39 @@
         "valueText": "1.0"
       }
     ],
+    "prFuneralServices": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "殯儀服務",
+            "value": "funeral"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "funeral"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "prGovernor2024": [
       {
         "label": "指標",
@@ -893,6 +1876,54 @@
         "valueText": "0.70"
       }
     ],
+    "prHistoricPlaces": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "建築物",
+            "value": "building"
+          },
+          {
+            "label": "歷史街區",
+            "value": "district"
+          },
+          {
+            "label": "遺址地點",
+            "value": "site"
+          },
+          {
+            "label": "物件與構造物",
+            "value": "object"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "building",
+          "district",
+          "site",
+          "object"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "prHurricaneTracks": [
       {
         "label": "類別",
@@ -930,6 +1961,44 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
+      }
+    ],
+    "prLandfills": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "營運中",
+            "value": "open"
+          },
+          {
+            "label": "已關閉",
+            "value": "closed"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "open",
+          "closed"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "prLandslideSusceptibility": [
@@ -988,6 +2057,69 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
+      }
+    ],
+    "prLodging": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "飯店",
+            "value": "hotel"
+          },
+          {
+            "label": "汽車旅館",
+            "value": "motel"
+          },
+          {
+            "label": "民宿",
+            "value": "bnb"
+          },
+          {
+            "label": "度假村",
+            "value": "resort"
+          },
+          {
+            "label": "旅店",
+            "value": "inn"
+          },
+          {
+            "label": "青年旅館",
+            "value": "hostel"
+          },
+          {
+            "label": "其他住宿",
+            "value": "other_lodging"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "hotel",
+          "motel",
+          "bnb",
+          "resort",
+          "inn",
+          "hostel",
+          "other_lodging"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "prMajorRoads": [
@@ -1097,6 +2229,49 @@
         "valueText": "1.0"
       }
     ],
+    "prMarineStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "水位站",
+            "value": "tide"
+          },
+          {
+            "label": "浮標",
+            "value": "buoy"
+          },
+          {
+            "label": "固定站",
+            "value": "fixed"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "tide",
+          "buoy",
+          "fixed"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "prMedical": [
       {
         "label": "類別",
@@ -1119,6 +2294,173 @@
           "hospital",
           "health_center",
           "hiv"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "prMicroplastics": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "海水樣本",
+            "value": "water"
+          },
+          {
+            "label": "塑膠原料粒（海灘調查）",
+            "value": "nurdle"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "water",
+          "nurdle"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "prMonitoringStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "地下水井與試鑽孔",
+            "value": "well"
+          },
+          {
+            "label": "河川與渠道",
+            "value": "river"
+          },
+          {
+            "label": "湖泊水庫",
+            "value": "lake"
+          },
+          {
+            "label": "氣象（雨量等）",
+            "value": "weather"
+          },
+          {
+            "label": "湧泉",
+            "value": "spring"
+          },
+          {
+            "label": "河口、海岸、下水道等",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "well",
+          "river",
+          "lake",
+          "weather",
+          "spring",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "prNationalForests": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "國家森林",
+            "value": "forest"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "forest"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "prParks": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "州立公園",
+            "value": "state"
+          },
+          {
+            "label": "地方公園",
+            "value": "local"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "state",
+          "local"
         ]
       },
       {
@@ -1221,6 +2563,59 @@
         "valueText": "1.0"
       }
     ],
+    "prPlacesOfWorship": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "基督宗教",
+            "value": "christian"
+          },
+          {
+            "label": "清真寺",
+            "value": "muslim"
+          },
+          {
+            "label": "猶太會堂",
+            "value": "jewish"
+          },
+          {
+            "label": "印度教",
+            "value": "hindu"
+          },
+          {
+            "label": "佛教",
+            "value": "buddhist"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "christian",
+          "muslim",
+          "jewish",
+          "hindu",
+          "buddhist"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "prPoliceJustice": [
       {
         "label": "類別",
@@ -1243,6 +2638,83 @@
           "police",
           "courthouse",
           "correctional"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "prPolicyZones": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "機會區（Opportunity Zone）",
+            "value": "oz"
+          },
+          {
+            "label": "低收入住宅合格普查區（QCT）",
+            "value": "qct"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "oz",
+          "qct"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "prPollutionIncidents": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "油污",
+            "value": "oil"
+          },
+          {
+            "label": "化學品",
+            "value": "chemical"
+          },
+          {
+            "label": "其他事件",
+            "value": "other_threat"
+          },
+          {
+            "label": "未分類",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "oil",
+          "chemical",
+          "other_threat",
+          "other_brand"
         ]
       },
       {
@@ -1380,6 +2852,155 @@
           "wind",
           "hydro",
           "waste"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "prProtectedAreas": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "海洋保護區",
+            "value": "marine"
+          },
+          {
+            "label": "國家野生動物保護區",
+            "value": "refuge"
+          },
+          {
+            "label": "荒野區",
+            "value": "wilderness"
+          },
+          {
+            "label": "研究保留區",
+            "value": "research"
+          },
+          {
+            "label": "保育地役權",
+            "value": "easement"
+          },
+          {
+            "label": "地方與民間保育地",
+            "value": "conservation"
+          },
+          {
+            "label": "其他指定區（特別遊憩管理區等）",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "marine",
+          "refuge",
+          "wilderness",
+          "research",
+          "easement",
+          "conservation",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "prPublicServices": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "郵局",
+            "value": "post"
+          },
+          {
+            "label": "市政廳",
+            "value": "hall"
+          },
+          {
+            "label": "聯邦建物（含租用）",
+            "value": "federal"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "post",
+          "hall",
+          "federal"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "prRecyclingPoints": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "回收站／回收中心",
+            "value": "centre"
+          },
+          {
+            "label": "回收箱",
+            "value": "container"
+          },
+          {
+            "label": "未標類型",
+            "value": "untyped"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "centre",
+          "container",
+          "untyped"
         ]
       },
       {
@@ -1580,6 +3201,39 @@
         "valueText": "1.0"
       }
     ],
+    "prRoadlessAreas": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "盤點無道路區",
+            "value": "roadless"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "roadless"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "prSchools": [
       {
         "label": "類別",
@@ -1726,6 +3380,108 @@
         "valueText": "0.70"
       }
     ],
+    "prSpeciesObservations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "<3,000 筆",
+            "value": "c0"
+          },
+          {
+            "label": "3,000–5,999 筆",
+            "value": "c1"
+          },
+          {
+            "label": "6,000–11,999 筆",
+            "value": "c2"
+          },
+          {
+            "label": "12,000–23,999 筆",
+            "value": "c3"
+          },
+          {
+            "label": "≥24,000 筆",
+            "value": "c4"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "c0",
+          "c1",
+          "c2",
+          "c3",
+          "c4"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      }
+    ],
+    "prSportsFacilities": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "健身房",
+            "value": "gym"
+          },
+          {
+            "label": "高爾夫",
+            "value": "golf"
+          },
+          {
+            "label": "球場",
+            "value": "court"
+          },
+          {
+            "label": "游泳池",
+            "value": "pool"
+          },
+          {
+            "label": "衝浪、賽道、滑板、射擊等",
+            "value": "outdoor"
+          },
+          {
+            "label": "其他運動場所（保齡球、撞球、體操等）",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "gym",
+          "golf",
+          "court",
+          "pool",
+          "outdoor",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "prStormEvents": [
       {
         "label": "類別",
@@ -1773,6 +3529,44 @@
         "step": 0.05,
         "value": 0.8,
         "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "prSuperfundSites": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "列管中",
+            "value": "final"
+          },
+          {
+            "label": "已除名",
+            "value": "deleted"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "final",
+          "deleted"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
       },
       {
         "label": "大小 1.0",
@@ -1962,6 +3756,69 @@
         "valueText": "1.0"
       }
     ],
+    "prTriManufacturing": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "化學",
+            "value": "chem"
+          },
+          {
+            "label": "石油煤製品",
+            "value": "petro"
+          },
+          {
+            "label": "食品、飲料、菸草",
+            "value": "food"
+          },
+          {
+            "label": "金屬",
+            "value": "metal"
+          },
+          {
+            "label": "機械、電機、電子",
+            "value": "machine"
+          },
+          {
+            "label": "非金屬礦物製品",
+            "value": "mineral"
+          },
+          {
+            "label": "木、紙與其他製造",
+            "value": "other_mfg"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "chem",
+          "petro",
+          "food",
+          "metal",
+          "machine",
+          "mineral",
+          "other_mfg"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "prTsunamiWarning": [
       {
         "label": "類別",
@@ -2075,6 +3932,203 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "prWastewater": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "大型",
+            "value": "major"
+          },
+          {
+            "label": "小型",
+            "value": "minor"
+          },
+          {
+            "label": "未分級",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "major",
+          "minor",
+          "other"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "prWaterServiceAreas": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "供水系統服務範圍",
+            "value": "system"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "system"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "prWatersheds": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "集水區（HUC12）",
+            "value": "basin"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "basin"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "prWeatherStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "志願雨量站（CoCoRaHS）",
+            "value": "cocorahs"
+          },
+          {
+            "label": "合作觀測站（COOP）",
+            "value": "coop"
+          },
+          {
+            "label": "正式氣象站（機場等）",
+            "value": "wban"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "cocorahs",
+          "coop",
+          "wban"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "prWetlands": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "河道濕地",
+            "value": "riverine"
+          },
+          {
+            "label": "淡水草澤",
+            "value": "emergent"
+          },
+          {
+            "label": "淡水林澤／灌叢",
+            "value": "forested"
+          },
+          {
+            "label": "池塘與湖泊",
+            "value": "pond"
+          },
+          {
+            "label": "河口與海岸濕地",
+            "value": "estuary"
+          },
+          {
+            "label": "河口與近岸水域",
+            "value": "deepwater"
+          },
+          {
+            "label": "未分類",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "riverine",
+          "emergent",
+          "forested",
+          "pond",
+          "estuary",
+          "deepwater",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
       }
     ],
     "prWildfirePerimeters": [

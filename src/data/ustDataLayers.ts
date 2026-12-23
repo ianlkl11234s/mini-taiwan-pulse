@@ -13,6 +13,7 @@ import type { PhPart } from "./intlLayerShared";
 import { PH_CAT_OTHER_ID } from "./intlLayerShared";
 import { l3Option } from "./intlLayerShared";
 import { w23SpecsFor } from "./ustW23Specs";
+import { w48SpecsFor } from "./ustW48Specs";
 
 // 規格小工具（B1 P5b 後印尼的同名工具搬進 src/countries/id/，中央模組不能 import 國家包，所以這裡自備）
 const l3 = (zh: string, en: string, ja: string): L3 => ({ zh, en, ja });
@@ -412,7 +413,8 @@ function withLicenseNotes(spec: UstLayerSpec): UstLayerSpec {
 }
 
 const w23 = (cc: UstCc) => w23SpecsFor(cc, { fields: ADMIN_FIELDS[cc], nearest: NEAREST, name: UST_NAME[cc] });
-export const UST_DATA_SPECS: readonly UstLayerSpec[] = [...specsFor("pr"), ...specsFor("gu"), ...w23("pr"), ...w23("gu")].map(withLicenseNotes);
+const w48 = (cc: UstCc) => w48SpecsFor(cc, { fields: ADMIN_FIELDS[cc], nearest: NEAREST, name: UST_NAME[cc] });
+export const UST_DATA_SPECS: readonly UstLayerSpec[] = [...specsFor("pr"), ...specsFor("gu"), ...w23("pr"), ...w23("gu"), ...w48("pr"), ...w48("gu")].map(withLicenseNotes);
 export const UST_SPEC_BY_KEY = Object.fromEntries(UST_DATA_SPECS.map((s) => [s.key, s])) as Readonly<Record<UstDataKey, UstLayerSpec>>;
 
 // ═════════════════════════ 圖層來源表（「說明・來源」） ═════════════════════════

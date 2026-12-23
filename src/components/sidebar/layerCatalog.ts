@@ -542,6 +542,18 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     "消防",
     "民防避難",
     "執法治安",
+    "水資源",
+    "運動休閒",
+    "殯葬",
+    "環境氣候",
+    "林業",
+    "廢棄物",
+    "觀光",
+    "宗教",
+    "工商登記",
+    "農業",
+    "動物福利",
+    "基礎建設",
   ],
   GU: [
     // 關島（2026-11-25 第 0–1 波；title 沿用台灣主題中文短名，比照印尼）
@@ -555,6 +567,19 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     "社福長照",
     "消防",
     "執法治安",
+    "水資源",
+    "運動休閒",
+    "殯葬",
+    "環境氣候",
+    "林業",
+    "廢棄物",
+    "觀光",
+    "宗教",
+    "工商登記",
+    "農業",
+    "動物福利",
+    "基礎建設",
+    "海洋",
   ],
   NO: [
     // 挪威（2026-12-01 第 0、1、3–7 波；title 沿用台灣主題中文短名，比照泰國、印尼）
@@ -7344,6 +7369,7 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "社經", layers: [fromManifest("prSocioeconomic")] },
       { title: "都市紋理", layers: [fromManifest("prBuildings"), fromManifest("prUrbanAreas")] },
       { title: "選區", layers: [fromManifest("prLegislativeDistricts"), fromManifest("prGovernor2024")] },
+      { title: "政策分區", layers: [fromManifest("prPolicyZones")] },
     ],
   },
   {
@@ -7377,6 +7403,8 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "海域管理", layers: [fromManifest("prMarineProtected")] },
+      { title: "海域事件", layers: [fromManifest("prPollutionIncidents"), fromManifest("prMicroplastics")] },
+      { title: "海象與調查", layers: [fromManifest("prCoastalSurveySites"), fromManifest("prMarineStations")] },
     ],
   },
   {
@@ -7439,6 +7467,120 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "警政司法", layers: [fromManifest("prPoliceJustice"), fromManifest("prCrimeStats")] },
     ],
   },
+  {
+    title: "水資源",
+    country: "PR",
+    defaultCollapsed: true,
+    groups: [
+      { title: "污水", layers: [fromManifest("prWastewater")] },
+      { title: "監測站", layers: [fromManifest("prMonitoringStations")] },
+      { title: "水系", layers: [fromManifest("prWatersheds")] },
+      { title: "水利設施", layers: [fromManifest("prWaterServiceAreas"), fromManifest("prDams")] },
+      { title: "海灘", layers: [fromManifest("prBeachStations")] },
+    ],
+  },
+  {
+    title: "環境氣候",
+    country: "PR",
+    defaultCollapsed: true,
+    groups: [
+      { title: "氣象觀測", layers: [fromManifest("prDroughtMonitor"), fromManifest("prWeatherStations")] },
+      { title: "空氣品質", layers: [fromManifest("prAirQualityStations")] },
+      { title: "污染場址", layers: [fromManifest("prSuperfundSites")] },
+      { title: "生態保育", layers: [fromManifest("prProtectedAreas"), fromManifest("prCriticalHabitat"), fromManifest("prWetlands"), fromManifest("prSpeciesObservations")] },
+    ],
+  },
+  {
+    title: "廢棄物",
+    country: "PR",
+    defaultCollapsed: true,
+    groups: [
+      { title: "掩埋場", layers: [fromManifest("prLandfills")] },
+      { title: "回收", layers: [fromManifest("prRecyclingPoints")] },
+    ],
+  },
+  {
+    title: "運動休閒",
+    country: "PR",
+    defaultCollapsed: true,
+    groups: [
+      { title: "運動設施", layers: [fromManifest("prSportsFacilities")] },
+      { title: "公園", layers: [fromManifest("prParks")] },
+    ],
+  },
+  {
+    title: "殯葬",
+    country: "PR",
+    defaultCollapsed: true,
+    groups: [
+      { title: "墓區", layers: [fromManifest("prCemeteries")] },
+      { title: "服務", layers: [fromManifest("prFuneralServices")] },
+    ],
+  },
+  {
+    title: "林業",
+    country: "PR",
+    defaultCollapsed: true,
+    groups: [
+      { title: "國有林", layers: [fromManifest("prNationalForests"), fromManifest("prRoadlessAreas")] },
+      { title: "森林遊憩", layers: [fromManifest("prForestRecreationSites")] },
+    ],
+  },
+  {
+    title: "觀光",
+    country: "PR",
+    defaultCollapsed: true,
+    groups: [
+      { title: "文化", layers: [fromManifest("prCultureVenues")] },
+      { title: "史蹟", layers: [fromManifest("prHistoricPlaces")] },
+      { title: "景點", layers: [fromManifest("prAttractions")] },
+      { title: "住宿", layers: [fromManifest("prLodging")] },
+      { title: "餐飲", layers: [fromManifest("prFoodPlaces")] },
+    ],
+  },
+  {
+    title: "宗教",
+    country: "PR",
+    defaultCollapsed: true,
+    groups: [
+      { title: "禮拜場所", layers: [fromManifest("prPlacesOfWorship")] },
+    ],
+  },
+  {
+    title: "基礎建設",
+    country: "PR",
+    defaultCollapsed: true,
+    groups: [
+      { title: "金融", layers: [fromManifest("prFinancialPoints")] },
+      { title: "公共生活", layers: [fromManifest("prPublicServices")] },
+      { title: "通訊", layers: [fromManifest("prBroadcastAntennas")] },
+    ],
+  },
+  {
+    title: "工商登記",
+    country: "PR",
+    defaultCollapsed: true,
+    groups: [
+      { title: "製造業", layers: [fromManifest("prTriManufacturing")] },
+      { title: "企業統計", layers: [fromManifest("prCountyBusiness")] },
+    ],
+  },
+  {
+    title: "農業",
+    country: "PR",
+    defaultCollapsed: true,
+    groups: [
+      { title: "農業據點", layers: [fromManifest("prAgriPoints")] },
+    ],
+  },
+  {
+    title: "動物福利",
+    country: "PR",
+    defaultCollapsed: true,
+    groups: [
+      { title: "動物醫療", layers: [fromManifest("prAnimalServices")] },
+    ],
+  },
 
   {
     title: "底圖",
@@ -7461,7 +7603,7 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "住宅", layers: [fromManifest("guAssessedValue")] },
       { title: "都市紋理", layers: [fromManifest("guBuildings"), fromManifest("guUrbanAreas")] },
       { title: "選區", layers: [fromManifest("guLegislativeDistricts")] },
-      { title: "政策分區", layers: [fromManifest("guChamorroLandTrust"), fromManifest("guLandUseApplications")] },
+      { title: "政策分區", layers: [fromManifest("guChamorroLandTrust"), fromManifest("guLandUseApplications"), fromManifest("guPolicyZones"), fromManifest("guZoning"), fromManifest("guMilitaryAreas")] },
     ],
   },
   {
@@ -7538,6 +7680,128 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "警政司法", layers: [fromManifest("guPoliceJustice")] },
       { title: "聯邦機關", layers: [fromManifest("guFederalAgencies")] },
+    ],
+  },
+  {
+    title: "水資源",
+    country: "GU",
+    defaultCollapsed: true,
+    groups: [
+      { title: "污水", layers: [fromManifest("guWastewater")] },
+      { title: "監測站", layers: [fromManifest("guMonitoringStations"), fromManifest("guWaterQualityStations")] },
+      { title: "水系", layers: [fromManifest("guWatersheds")] },
+      { title: "水利設施", layers: [fromManifest("guWaterServiceAreas"), fromManifest("guDams")] },
+      { title: "海灘", layers: [fromManifest("guBeachStations")] },
+    ],
+  },
+  {
+    title: "海洋",
+    country: "GU",
+    defaultCollapsed: true,
+    groups: [
+      { title: "海岸", layers: [fromManifest("guShoreProtection")] },
+      { title: "海域事件", layers: [fromManifest("guPollutionIncidents")] },
+      { title: "海象與調查", layers: [fromManifest("guCoastalSurveySites"), fromManifest("guMarineStations")] },
+      { title: "海域管理", layers: [fromManifest("guMarineProtected")] },
+    ],
+  },
+  {
+    title: "環境氣候",
+    country: "GU",
+    defaultCollapsed: true,
+    groups: [
+      { title: "氣象觀測", layers: [fromManifest("guWeatherStations")] },
+      { title: "噪音", layers: [fromManifest("guAirportNoise")] },
+      { title: "污染場址", layers: [fromManifest("guSuperfundSites")] },
+      { title: "生態保育", layers: [fromManifest("guProtectedAreas"), fromManifest("guCriticalHabitat"), fromManifest("guWetlands"), fromManifest("guSpeciesObservations")] },
+    ],
+  },
+  {
+    title: "廢棄物",
+    country: "GU",
+    defaultCollapsed: true,
+    groups: [
+      { title: "掩埋場", layers: [fromManifest("guLandfills")] },
+    ],
+  },
+  {
+    title: "運動休閒",
+    country: "GU",
+    defaultCollapsed: true,
+    groups: [
+      { title: "運動設施", layers: [fromManifest("guSportsFacilities")] },
+      { title: "公園", layers: [fromManifest("guParks")] },
+    ],
+  },
+  {
+    title: "殯葬",
+    country: "GU",
+    defaultCollapsed: true,
+    groups: [
+      { title: "墓區", layers: [fromManifest("guCemeteries")] },
+      { title: "服務", layers: [fromManifest("guFuneralServices")] },
+    ],
+  },
+  {
+    title: "林業",
+    country: "GU",
+    defaultCollapsed: true,
+    groups: [
+      { title: "森林盤點", layers: [fromManifest("guForestInventoryAreas")] },
+    ],
+  },
+  {
+    title: "觀光",
+    country: "GU",
+    defaultCollapsed: true,
+    groups: [
+      { title: "文化", layers: [fromManifest("guCultureVenues")] },
+      { title: "史蹟", layers: [fromManifest("guHistoricPlaces")] },
+      { title: "景點", layers: [fromManifest("guAttractions")] },
+      { title: "住宿", layers: [fromManifest("guLodging")] },
+      { title: "餐飲", layers: [fromManifest("guFoodPlaces")] },
+    ],
+  },
+  {
+    title: "宗教",
+    country: "GU",
+    defaultCollapsed: true,
+    groups: [
+      { title: "禮拜場所", layers: [fromManifest("guPlacesOfWorship")] },
+    ],
+  },
+  {
+    title: "基礎建設",
+    country: "GU",
+    defaultCollapsed: true,
+    groups: [
+      { title: "金融", layers: [fromManifest("guFinancialPoints")] },
+      { title: "公共生活", layers: [fromManifest("guPublicServices")] },
+      { title: "通訊", layers: [fromManifest("guBroadcastAntennas")] },
+    ],
+  },
+  {
+    title: "工商登記",
+    country: "GU",
+    defaultCollapsed: true,
+    groups: [
+      { title: "製造業", layers: [fromManifest("guTriManufacturing")] },
+    ],
+  },
+  {
+    title: "農業",
+    country: "GU",
+    defaultCollapsed: true,
+    groups: [
+      { title: "土壤", layers: [fromManifest("guSoilTypes")] },
+    ],
+  },
+  {
+    title: "動物福利",
+    country: "GU",
+    defaultCollapsed: true,
+    groups: [
+      { title: "動物醫療", layers: [fromManifest("guAnimalServices")] },
     ],
   },
 
@@ -8278,6 +8542,18 @@ const THEME_MACRO_GROUPS: Readonly<Record<ThemeScope, Readonly<Record<string, La
     "消防": "safety",
     "民防避難": "safety",
     "執法治安": "safety",
+    "水資源": "environment",
+    "運動休閒": "publicLife",
+    "殯葬": "publicLife",
+    "環境氣候": "environment",
+    "林業": "environment",
+    "廢棄物": "environment",
+    "觀光": "publicLife",
+    "宗教": "publicLife",
+    "工商登記": "city",
+    "農業": "environment",
+    "動物福利": "environment",
+    "基礎建設": "publicLife",
   },
   NL: {
     // 荷蘭主題 title＝台灣主題中文短名，大分類同愛沙尼亞。
@@ -8603,6 +8879,19 @@ const THEME_MACRO_GROUPS: Readonly<Record<ThemeScope, Readonly<Record<string, La
     "社福長照": "publicLife",
     "消防": "safety",
     "執法治安": "safety",
+    "水資源": "environment",
+    "運動休閒": "publicLife",
+    "殯葬": "publicLife",
+    "環境氣候": "environment",
+    "林業": "environment",
+    "廢棄物": "environment",
+    "觀光": "publicLife",
+    "宗教": "publicLife",
+    "工商登記": "city",
+    "農業": "environment",
+    "動物福利": "environment",
+    "基礎建設": "publicLife",
+    "海洋": "environment",
   },
   CN: {
     // 中國主題 title＝台灣主題中文短名，大分類同台灣對應主題（比照菲律賓）。
@@ -8976,6 +9265,18 @@ const THEME_NAMES: Readonly<Record<ThemeScope, Readonly<Record<string, ThemeName
     "消防": { zh: "消防", sub: "Fire & Rescue" },
     "民防避難": { zh: "民防避難", sub: "Civil Defense" },
     "執法治安": { zh: "執法治安", sub: "Law & Order" },
+    "水資源": { zh: "水資源", sub: "水資源" },
+    "運動休閒": { zh: "運動休閒", sub: "スポーツ・レジャー" },
+    "殯葬": { zh: "殯葬", sub: "Cimetières" },
+    "環境氣候": { zh: "環境氣候", sub: "環境・気候" },
+    "林業": { zh: "林業", sub: "林業" },
+    "廢棄物": { zh: "廢棄物", sub: "폐기물" },
+    "觀光": { zh: "觀光", sub: "観光" },
+    "宗教": { zh: "宗教", sub: "宗教" },
+    "工商登記": { zh: "工商登記", sub: "산업" },
+    "農業": { zh: "農業", sub: "농업" },
+    "動物福利": { zh: "動物福利", sub: "동물복지" },
+    "基礎建設": { zh: "基礎建設", sub: "インフラ" },
   },
   NL: {
     // 荷蘭主題副標用英文（比照愛沙尼亞）
@@ -9300,6 +9601,19 @@ const THEME_NAMES: Readonly<Record<ThemeScope, Readonly<Record<string, ThemeName
     "社福長照": { zh: "社福長照", sub: "Welfare" },
     "消防": { zh: "消防", sub: "Fire & Rescue" },
     "執法治安": { zh: "執法治安", sub: "Law & Order" },
+    "水資源": { zh: "水資源", sub: "水資源" },
+    "運動休閒": { zh: "運動休閒", sub: "スポーツ・レジャー" },
+    "殯葬": { zh: "殯葬", sub: "Cimetières" },
+    "環境氣候": { zh: "環境氣候", sub: "環境・気候" },
+    "林業": { zh: "林業", sub: "林業" },
+    "廢棄物": { zh: "廢棄物", sub: "폐기물" },
+    "觀光": { zh: "觀光", sub: "観光" },
+    "宗教": { zh: "宗教", sub: "宗教" },
+    "工商登記": { zh: "工商登記", sub: "산업" },
+    "農業": { zh: "農業", sub: "농업" },
+    "動物福利": { zh: "動物福利", sub: "동물복지" },
+    "基礎建設": { zh: "基礎建設", sub: "インフラ" },
+    "海洋": { zh: "海洋", sub: "海洋" },
   },
   CN: {
     // 中國主題副標用英文（比照菲律賓）
