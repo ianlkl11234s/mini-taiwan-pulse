@@ -109,6 +109,7 @@ public/geo/cctv.geojson
 public/geo/disaster_resource_sites.geojson
 public/geo/emergency_hospitals.geojson
 public/geo/etc_gantry.geojson
+public/geo/fire_hydrants_national_v3.pmtiles
 public/geo/fireworks_sites_7070_v2.pmtiles
 public/geo/freeway_eco_friendly_facilities_20261124.pmtiles
 public/geo/freeway_eco_sensitive_sections.geojson
