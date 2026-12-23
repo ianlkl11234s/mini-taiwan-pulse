@@ -1,5 +1,5 @@
 {
-  "count": 10,
+  "count": 40,
   "gisLayers": {
     "prAdminBoundaries": {
       "layers": [
@@ -9,11 +9,100 @@
       ],
       "type": "prAdminBoundaries"
     },
+    "prAllRoads": {
+      "layers": [
+        "pr-all-roads-main-line",
+        "pr-all-roads-local-line"
+      ],
+      "type": "prAllRoads"
+    },
+    "prBridges": {
+      "layers": [
+        "pr-bridges-circle"
+      ],
+      "type": "prBridges"
+    },
+    "prBuildings": {
+      "layers": [
+        "pr-buildings-fill",
+        "pr-building-density-fill"
+      ],
+      "type": "prBuildings"
+    },
+    "prCareFacilities": {
+      "layers": [
+        "pr-care-facilities-circle"
+      ],
+      "type": "prCareFacilities"
+    },
+    "prContours": {
+      "layers": [
+        "pr-contours-line"
+      ],
+      "type": "prContours"
+    },
+    "prCrimeStats": {
+      "layers": [
+        "pr-crime-stats-fill"
+      ],
+      "type": "prCrimeStats"
+    },
+    "prEarthquakes": {
+      "layers": [
+        "pr-earthquakes-circle"
+      ],
+      "type": "prEarthquakes"
+    },
+    "prFatalCrashes": {
+      "layers": [
+        "pr-fatal-crashes-circle"
+      ],
+      "type": "prFatalCrashes"
+    },
+    "prFemaHistory": {
+      "layers": [
+        "pr-fema-history-fill"
+      ],
+      "type": "prFemaHistory"
+    },
+    "prFireEms": {
+      "layers": [
+        "pr-fire-ems-circle"
+      ],
+      "type": "prFireEms"
+    },
     "prFuelStations": {
       "layers": [
         "pr-fuel-stations-circle"
       ],
       "type": "prFuelStations"
+    },
+    "prGovernor2024": {
+      "layers": [
+        "pr-governor-2024-fill"
+      ],
+      "type": "prGovernor2024"
+    },
+    "prHurricaneTracks": {
+      "layers": [
+        "pr-hurricane-tracks-line"
+      ],
+      "type": "prHurricaneTracks"
+    },
+    "prLandslideSusceptibility": {
+      "layers": [
+        "pr-landslide-susceptibility-fill"
+      ],
+      "type": "prLandslideSusceptibility"
+    },
+    "prLegislativeDistricts": {
+      "layers": [
+        "pr-legislative-sldu-line",
+        "pr-legislative-sldl-line",
+        "pr-legislative-cd-line",
+        "pr-legislative-sldu-fill"
+      ],
+      "type": "prLegislativeDistricts"
     },
     "prMajorRoads": {
       "layers": [
@@ -21,11 +110,39 @@
       ],
       "type": "prMajorRoads"
     },
+    "prMarineProtected": {
+      "layers": [
+        "pr-marine-reefs-circle",
+        "pr-marine-protected-fill",
+        "pr-marine-protected-line",
+        "pr-marine-czm-line"
+      ],
+      "type": "prMarineProtected"
+    },
+    "prMedical": {
+      "layers": [
+        "pr-medical-circle"
+      ],
+      "type": "prMedical"
+    },
     "prPetroleum": {
       "layers": [
         "pr-petroleum-circle"
       ],
       "type": "prPetroleum"
+    },
+    "prPlaceNames": {
+      "layers": [
+        "pr-place-names-circle"
+      ],
+      "type": "prPlaceNames"
+    },
+    "prPoliceJustice": {
+      "layers": [
+        "pr-courts-circle",
+        "pr-police-circle"
+      ],
+      "type": "prPoliceJustice"
     },
     "prPopulation": {
       "layers": [
@@ -56,6 +173,59 @@
       ],
       "type": "prRenewables"
     },
+    "prRiskIndex": {
+      "layers": [
+        "pr-risk-index-fill"
+      ],
+      "type": "prRiskIndex"
+    },
+    "prRoadFacilities": {
+      "layers": [
+        "pr-road-facilities-circle"
+      ],
+      "type": "prRoadFacilities"
+    },
+    "prSchools": {
+      "layers": [
+        "pr-schools-circle",
+        "pr-childcare-circle",
+        "pr-campuses-circle",
+        "pr-campuses-fill"
+      ],
+      "type": "prSchools"
+    },
+    "prShelters": {
+      "layers": [
+        "pr-shelters-circle"
+      ],
+      "type": "prShelters"
+    },
+    "prSocioeconomic": {
+      "layers": [
+        "pr-socioeconomic-municipio-fill",
+        "pr-socioeconomic-tract-fill"
+      ],
+      "type": "prSocioeconomic"
+    },
+    "prStormEvents": {
+      "layers": [
+        "pr-storm-events-circle"
+      ],
+      "type": "prStormEvents"
+    },
+    "prTopoIndex": {
+      "layers": [
+        "pr-topo-index-fill",
+        "pr-topo-index-line"
+      ],
+      "type": "prTopoIndex"
+    },
+    "prTrafficVolume": {
+      "layers": [
+        "pr-traffic-volume-circle"
+      ],
+      "type": "prTrafficVolume"
+    },
     "prTransitStops": {
       "layers": [
         "pr-transit-stops-circle"
@@ -67,6 +237,35 @@
         "pr-transport-hubs-circle"
       ],
       "type": "prTransportHubs"
+    },
+    "prTsunamiWarning": {
+      "layers": [
+        "pr-tsunami-sirens-circle",
+        "pr-tsunami-zones-fill"
+      ],
+      "type": "prTsunamiWarning"
+    },
+    "prUasFacilityMap": {
+      "layers": [
+        "pr-uas-fill",
+        "pr-uas-line"
+      ],
+      "type": "prUasFacilityMap"
+    },
+    "prUrbanAreas": {
+      "layers": [
+        "pr-urban-areas-circle",
+        "pr-urban-areas-line",
+        "pr-urban-areas-fill"
+      ],
+      "type": "prUrbanAreas"
+    },
+    "prWildfirePerimeters": {
+      "layers": [
+        "pr-wildfire-circle",
+        "pr-wildfire-fill"
+      ],
+      "type": "prWildfirePerimeters"
     }
   },
   "overlays": {},
@@ -99,6 +298,494 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
+      }
+    ],
+    "prAllRoads": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "高速與一級道路",
+            "value": "primary"
+          },
+          {
+            "label": "主要道路（二級）",
+            "value": "secondary"
+          },
+          {
+            "label": "一般巷道（放大後顯示）",
+            "value": "local"
+          },
+          {
+            "label": "匝道",
+            "value": "ramp"
+          },
+          {
+            "label": "私人道路",
+            "value": "private"
+          },
+          {
+            "label": "四輪傳動小徑",
+            "value": "trail"
+          },
+          {
+            "label": "步道、停車場通道、便道等",
+            "value": "minor_other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "primary",
+          "secondary",
+          "local",
+          "ramp",
+          "private",
+          "trail",
+          "minor_other"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "prBridges": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "良好",
+            "value": "good"
+          },
+          {
+            "label": "尚可",
+            "value": "fair"
+          },
+          {
+            "label": "不良",
+            "value": "poor"
+          },
+          {
+            "label": "未評等",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "good",
+          "fair",
+          "poor",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "prBuildings": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "格內 <10 棟",
+            "value": "g0"
+          },
+          {
+            "label": "10–49 棟",
+            "value": "g1"
+          },
+          {
+            "label": "50–149 棟",
+            "value": "g2"
+          },
+          {
+            "label": "≥150 棟",
+            "value": "g3"
+          },
+          {
+            "label": "建物輪廓（放大到街區才顯示）",
+            "value": "foot"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "g0",
+          "g1",
+          "g2",
+          "g3",
+          "foot"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      }
+    ],
+    "prCareFacilities": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "照護與安置據點",
+            "value": "social"
+          },
+          {
+            "label": "護理之家、輔助生活",
+            "value": "nursing"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "social",
+          "nursing"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "prContours": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "計曲線（較粗）",
+            "value": "index"
+          },
+          {
+            "label": "首曲線",
+            "value": "minor"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "index",
+          "minor"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "prCrimeStats": [
+      {
+        "label": "指標",
+        "options": [
+          {
+            "label": "第一類犯罪合計",
+            "value": "total"
+          },
+          {
+            "label": "兇殺",
+            "value": "homicide"
+          },
+          {
+            "label": "性侵",
+            "value": "rape"
+          },
+          {
+            "label": "強盜",
+            "value": "robbery"
+          },
+          {
+            "label": "加重傷害",
+            "value": "aggravated_assault"
+          },
+          {
+            "label": "入室竊盜",
+            "value": "burglary"
+          },
+          {
+            "label": "一般竊盜",
+            "value": "larceny"
+          },
+          {
+            "label": "汽車失竊",
+            "value": "vehicle_theft"
+          },
+          {
+            "label": "人口販運",
+            "value": "human_trafficking"
+          }
+        ],
+        "type": "select",
+        "value": "total"
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "prEarthquakes": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "深度 <30 公里",
+            "value": "shallow"
+          },
+          {
+            "label": "30–70 公里",
+            "value": "mid"
+          },
+          {
+            "label": "≥70 公里",
+            "value": "deep"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "shallow",
+          "mid",
+          "deep"
+        ]
+      },
+      {
+        "defaultValue": "rocket",
+        "label": "熱區顏色",
+        "options": [
+          {
+            "label": "岩漿",
+            "value": "magma"
+          },
+          {
+            "label": "翠綠",
+            "value": "viridis"
+          },
+          {
+            "label": "黃橙褐",
+            "value": "YlOrBr"
+          },
+          {
+            "label": "紫藍綠",
+            "value": "PuBuGn"
+          },
+          {
+            "label": "酒紅",
+            "value": "Burg"
+          },
+          {
+            "label": "流速",
+            "value": "speed"
+          },
+          {
+            "label": "巴特洛",
+            "value": "batlow"
+          },
+          {
+            "label": "藍紫",
+            "value": "BuPu"
+          },
+          {
+            "label": "畢爾包",
+            "value": "bilbao"
+          },
+          {
+            "label": "黃綠藍",
+            "value": "YlGnBu"
+          },
+          {
+            "label": "阿克頓",
+            "value": "acton"
+          },
+          {
+            "label": "東京",
+            "value": "tokyo"
+          },
+          {
+            "label": "火箭",
+            "value": "rocket"
+          },
+          {
+            "label": "紫藍",
+            "value": "PuBu"
+          },
+          {
+            "label": "圖爾庫",
+            "value": "turku"
+          },
+          {
+            "label": "色盲友善",
+            "value": "cividis"
+          },
+          {
+            "label": "奧斯陸",
+            "value": "oslo"
+          }
+        ],
+        "role": "heatmap",
+        "type": "palette",
+        "value": "rocket"
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "prFatalCrashes": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "有行人涉入",
+            "value": "ped"
+          },
+          {
+            "label": "無行人涉入",
+            "value": "noped"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "ped",
+          "noped"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "prFemaHistory": [
+      {
+        "label": "指標",
+        "options": [
+          {
+            "label": "公共設施復原聯邦承諾金額",
+            "value": "amount"
+          },
+          {
+            "label": "公共設施復原工程件數",
+            "value": "projects"
+          },
+          {
+            "label": "災害宣告次數",
+            "value": "declarations"
+          }
+        ],
+        "type": "select",
+        "value": "amount"
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "prFireEms": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "消防與緊急救護站",
+            "value": "fire"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "fire"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "prFuelStations": [
@@ -164,6 +851,145 @@
         "valueText": "1.0"
       }
     ],
+    "prGovernor2024": [
+      {
+        "label": "指標",
+        "options": [
+          {
+            "label": "得票最多的政黨",
+            "value": "leading"
+          },
+          {
+            "label": "新進步黨（PNP）得票率",
+            "value": "pnp"
+          },
+          {
+            "label": "人民民主黨（PPD）得票率",
+            "value": "ppd"
+          },
+          {
+            "label": "獨立黨（PIP）得票率",
+            "value": "pip"
+          },
+          {
+            "label": "公民勝利運動（MVC）得票率",
+            "value": "mvc"
+          },
+          {
+            "label": "尊嚴計畫（PD）得票率",
+            "value": "pd"
+          }
+        ],
+        "type": "select",
+        "value": "leading"
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "prHurricaneTracks": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "強烈颶風（3 級以上）",
+            "value": "major"
+          },
+          {
+            "label": "颶風",
+            "value": "hurricane"
+          },
+          {
+            "label": "熱帶風暴",
+            "value": "storm"
+          },
+          {
+            "label": "熱帶低壓",
+            "value": "depression"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "major",
+          "hurricane",
+          "storm",
+          "depression"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "prLandslideSusceptibility": [
+      {
+        "label": "指標",
+        "options": [
+          {
+            "label": "易崩塌地形占比",
+            "value": "share"
+          },
+          {
+            "label": "清冊登錄崩塌數",
+            "value": "inventory"
+          }
+        ],
+        "type": "select",
+        "value": "share"
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "prLegislativeDistricts": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "參議院選區（8）",
+            "value": "sldu"
+          },
+          {
+            "label": "眾議院選區（40）",
+            "value": "sldl"
+          },
+          {
+            "label": "聯邦眾議院代表選區（全島單一席）",
+            "value": "cd"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "sldu"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
     "prMajorRoads": [
       {
         "label": "類別",
@@ -208,6 +1034,112 @@
         "valueText": "0.85"
       }
     ],
+    "prMarineProtected": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "禁止商業與休閒漁撈",
+            "value": "no_take"
+          },
+          {
+            "label": "禁止商業漁撈",
+            "value": "com_ban"
+          },
+          {
+            "label": "限制漁撈",
+            "value": "limited"
+          },
+          {
+            "label": "無場域漁撈限制",
+            "value": "open"
+          },
+          {
+            "label": "限制不明",
+            "value": "unknown"
+          },
+          {
+            "label": "海岸管理區範圍",
+            "value": "czm"
+          },
+          {
+            "label": "人工魚礁",
+            "value": "reef"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "no_take",
+          "com_ban",
+          "limited",
+          "open",
+          "unknown",
+          "czm",
+          "reef"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "prMedical": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "醫院",
+            "value": "hospital"
+          },
+          {
+            "label": "社區健康中心",
+            "value": "health_center"
+          },
+          {
+            "label": "愛滋照護單位",
+            "value": "hiv"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "hospital",
+          "health_center",
+          "hiv"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "prPetroleum": [
       {
         "label": "類別",
@@ -220,6 +1152,97 @@
         "type": "multiSelect",
         "value": [
           "terminal"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "prPlaceNames": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "聚落、行政與軍事地名",
+            "value": "settlement"
+          },
+          {
+            "label": "河流與水體",
+            "value": "water"
+          },
+          {
+            "label": "地形",
+            "value": "land"
+          },
+          {
+            "label": "海岸與島嶼",
+            "value": "coast"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "settlement",
+          "water",
+          "land",
+          "coast"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "prPoliceJustice": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "警察據點",
+            "value": "police"
+          },
+          {
+            "label": "法院",
+            "value": "courthouse"
+          },
+          {
+            "label": "矯正機構",
+            "value": "correctional"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "police",
+          "courthouse",
+          "correctional"
         ]
       },
       {
@@ -416,6 +1439,438 @@
         "valueText": "1.0"
       }
     ],
+    "prRiskIndex": [
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "prRoadFacilities": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "停車場",
+            "value": "parking"
+          },
+          {
+            "label": "行人穿越處",
+            "value": "crossing"
+          },
+          {
+            "label": "交通號誌",
+            "value": "signals"
+          },
+          {
+            "label": "休息區",
+            "value": "rest"
+          },
+          {
+            "label": "收費站",
+            "value": "toll"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "parking",
+          "crossing",
+          "signals",
+          "rest",
+          "toll"
+        ]
+      },
+      {
+        "defaultValue": "BuPu",
+        "label": "熱區顏色",
+        "options": [
+          {
+            "label": "岩漿",
+            "value": "magma"
+          },
+          {
+            "label": "翠綠",
+            "value": "viridis"
+          },
+          {
+            "label": "黃橙褐",
+            "value": "YlOrBr"
+          },
+          {
+            "label": "紫藍綠",
+            "value": "PuBuGn"
+          },
+          {
+            "label": "酒紅",
+            "value": "Burg"
+          },
+          {
+            "label": "流速",
+            "value": "speed"
+          },
+          {
+            "label": "巴特洛",
+            "value": "batlow"
+          },
+          {
+            "label": "藍紫",
+            "value": "BuPu"
+          },
+          {
+            "label": "畢爾包",
+            "value": "bilbao"
+          },
+          {
+            "label": "黃綠藍",
+            "value": "YlGnBu"
+          },
+          {
+            "label": "阿克頓",
+            "value": "acton"
+          },
+          {
+            "label": "東京",
+            "value": "tokyo"
+          },
+          {
+            "label": "火箭",
+            "value": "rocket"
+          },
+          {
+            "label": "紫藍",
+            "value": "PuBu"
+          },
+          {
+            "label": "圖爾庫",
+            "value": "turku"
+          },
+          {
+            "label": "色盲友善",
+            "value": "cividis"
+          },
+          {
+            "label": "奧斯陸",
+            "value": "oslo"
+          }
+        ],
+        "role": "heatmap",
+        "type": "palette",
+        "value": "BuPu"
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "prSchools": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "公立中小學",
+            "value": "public_k12"
+          },
+          {
+            "label": "大專院校",
+            "value": "college"
+          },
+          {
+            "label": "大專校地",
+            "value": "campus"
+          },
+          {
+            "label": "托育中心",
+            "value": "childcare"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "public_k12",
+          "college",
+          "campus",
+          "childcare"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "prShelters": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "撤離與災後皆可用",
+            "value": "both"
+          },
+          {
+            "label": "撤離避難用",
+            "value": "evac"
+          },
+          {
+            "label": "災後收容用",
+            "value": "post"
+          },
+          {
+            "label": "未標用途",
+            "value": "unmarked"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "both",
+          "evac",
+          "post",
+          "unmarked"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "prSocioeconomic": [
+      {
+        "label": "指標",
+        "options": [
+          {
+            "label": "家戶所得中位數（市）",
+            "value": "income"
+          },
+          {
+            "label": "家戶所得中位數（普查區）",
+            "value": "income_tract"
+          },
+          {
+            "label": "自有住宅價值中位數（市）",
+            "value": "value"
+          },
+          {
+            "label": "自有住宅價值中位數（普查區）",
+            "value": "value_tract"
+          },
+          {
+            "label": "租金中位數",
+            "value": "rent"
+          },
+          {
+            "label": "自有住宅價值總和",
+            "value": "aggregate"
+          },
+          {
+            "label": "兩房公平市場租金",
+            "value": "fmr"
+          },
+          {
+            "label": "城鄉分類",
+            "value": "rural"
+          }
+        ],
+        "type": "select",
+        "value": "income"
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "prStormEvents": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "暴洪",
+            "value": "flash"
+          },
+          {
+            "label": "淹水",
+            "value": "flood"
+          },
+          {
+            "label": "豪雨",
+            "value": "rain"
+          },
+          {
+            "label": "土石流",
+            "value": "debris"
+          },
+          {
+            "label": "雷雨強風",
+            "value": "wind"
+          },
+          {
+            "label": "冰雹、雷擊、漏斗雲、龍捲風",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "flash",
+          "flood",
+          "rain",
+          "debris",
+          "wind",
+          "other"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "prTopoIndex": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "1:10,000",
+            "value": "s10"
+          },
+          {
+            "label": "1:20,000–1:25,000",
+            "value": "s20"
+          },
+          {
+            "label": "1:30,000",
+            "value": "s30"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "s10",
+          "s20",
+          "s30"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "prTrafficVolume": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "<1,000 輛／日",
+            "value": "a0"
+          },
+          {
+            "label": "1,000–3,000",
+            "value": "a1"
+          },
+          {
+            "label": "3,000–7,000",
+            "value": "a2"
+          },
+          {
+            "label": "7,000–15,000",
+            "value": "a3"
+          },
+          {
+            "label": "≥15,000",
+            "value": "a4"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "prTransitStops": [
       {
         "label": "類別",
@@ -486,6 +1941,164 @@
           "airport",
           "heliport",
           "port"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "prTsunamiWarning": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "海嘯警報器（不代表運作中）",
+            "value": "siren"
+          },
+          {
+            "label": "淹水模擬範圍（2012 年版）",
+            "value": "inundation"
+          },
+          {
+            "label": "疏散區",
+            "value": "evac"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "siren",
+          "inundation",
+          "evac"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "prUasFacilityMap": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "上限 0 呎（需另行申請）",
+            "value": "z"
+          },
+          {
+            "label": "50–150 呎",
+            "value": "low"
+          },
+          {
+            "label": "200–300 呎",
+            "value": "mid"
+          },
+          {
+            "label": "400 呎",
+            "value": "high"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "z",
+          "low",
+          "mid",
+          "high"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "prUrbanAreas": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "2020 普查都市區",
+            "value": "urban"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "urban"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "prWildfirePerimeters": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "人為起火",
+            "value": "human"
+          },
+          {
+            "label": "起火原因未定",
+            "value": "unknown"
+          },
+          {
+            "label": "其他原因、未填",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "human",
+          "unknown",
+          "other_brand"
         ]
       },
       {

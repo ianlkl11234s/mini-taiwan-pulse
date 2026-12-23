@@ -60,7 +60,7 @@ import {
 } from "./hosts/hazardHosts";
 import { BridgeResilienceHost, BssBridgeHost } from "./hosts/bridgeHosts";
 import { BusCrowdingSimHost } from "./hosts/busCrowdingSimHost";
-import { GuAdminHost, GuPopulationHost, PrAdminHost, PrPopulationHost, UST_DATA_HOSTS } from "./hosts/ustHosts";
+import { GuAdminHost, GuPopulationHost, PrAdminHost, PrPopulationHost, UST_DATA_HOSTS, UST_METRIC_HOSTS } from "./hosts/ustHosts";
 import { UsBikeshareHost, UsUasFacilityMapHost, UsPrimarySecondaryRoadsHost, UsGradeCrossingsHost, UsFatalCrashesHost, UsBridgesHost, UsFaultsHost, UsTornadoTracksHost, UsWildfirePerimetersHost, UsWastewaterHost, UsMonitoringStationsHost, UsDamsHost, UsSportsFacilitiesHost, UsParksHost, UsCemeteriesHost, UsBeachStationsHost, UsLandfillsHost, UsWeatherStationsHost, UsAirQualityStationsHost, UsSuperfundSitesHost, UsNationalForestsHost, UsRoadlessAreasHost, UsForestRecreationSitesHost, UsForestRoadsHost, UsProtectedAreasHost, UsCriticalHabitatHost, UsSpeciesObservationsHost, UsOpportunityZonesHost, UsQualifiedTractsHost, UsHistoricPlacesHost, UsScenicBywaysHost, UsLodgingHost, UsEnergyStarHotelsHost, UsRestaurantsHost, UsCafesBarsHost, UsPublicServicesHost, UsFinancialPointsHost, UsAntennaStructuresHost, UsPlacesOfWorshipHost, UsFuneralServicesHost, UsMicroplasticsHost, UsPollutionIncidentsHost, UsCoastalSurveySitesHost, UsMarineProtectedHost, UsCoastalZoneHost, UsArtificialReefsHost, UsTriManufacturingHost, UsSlaughterhousesHost, UsAnimalServicesHost, UsCountyBusinessHost, UsCountyLivestockHost, UsCountyRiskHost, UsAdminHost, UsPopulationHost, UsNibrsCountyHost, UsPresident2024Host, UsSnapRetailersHost, UsStationsHost, UsRailLinesHost, UsHighwaysHost, UsTransportHubsHost, UsPowerPlantsHost, UsPowerGridHost, UsRenewablesHost, UsOilGasHost, UsStateWellsHost, UsFuelStationsHost, UsNavAidsHost, UsOceanStationsHost, UsFerryRoutesHost, UsAmtrakRoutesHost, UsAirspaceHost, UsSchoolsHost, UsCampusesHost, UsSchoolDistrictsHost, UsChildcareHost, UsLongTermCareHost, UsHospitalsHost, UsHealthCentersHost, UsHivCareHost, UsSheltersHost, UsPoliceHost, UsCourtsPrisonsHost, UsBorderCrossingsHost, UsPlaceNamesHost, UsUrbanAreasHost, UsTopoIndexHost, UsTribalAreasHost, UsFireStationsHost, UsCountySocioeconomicHost, UsCountyHousingHost, UsLegislativeDistrictsHost } from "./hosts/unitedStatesHosts";
 import { TransitReachGridHost, TransitReachPlaybackHost } from "./hosts/transitReachHosts";
 import { HistoricalMapSinicaHost } from "./hosts/historicalMapHosts";
@@ -385,6 +385,7 @@ export const LAYER_HOOK_REGISTRY: readonly LayerHookEntry[] = slottedList<LayerH
   { id: "useGuAdminLayers", keys: ["guAdminBoundaries"], Host: GuAdminHost },
   { id: "useGuPopulationLayers", keys: ["guPopulation"], Host: GuPopulationHost },
   ...Object.entries(UST_DATA_HOSTS).map(([key, Host]) => ({ id: `use${key[0]!.toUpperCase()}${key.slice(1)}Layer`, keys: [key as keyof typeof UST_DATA_HOSTS], Host })),
+  ...Object.entries(UST_METRIC_HOSTS).map(([key, Host]) => ({ id: `use${key[0]!.toUpperCase()}${key.slice(1)}Layer`, keys: [key as keyof typeof UST_METRIC_HOSTS], Host })),
   countrySlot("TH", 1), // 泰國國家包（src/countries/th/）
   countrySlot("VN", 1), // 越南國家包（src/countries/vn/）
   countrySlot("PH", 2), // 菲律賓國家包（src/countries/ph/）

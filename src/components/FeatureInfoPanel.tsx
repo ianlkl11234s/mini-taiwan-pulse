@@ -10,7 +10,7 @@ import { VN_DATA_KEYS } from "../countries/vn/keys";
 import { TH_DATA_KEYS } from "../countries/th/keys";
 import { ID_DATA_KEYS } from "../countries/id/keys";
 import { CN_DATA_KEYS } from "../countries/cn/keys";
-import { UST_AREA_KEYS, UST_DATA_KEYS } from "../data/ustDataKeys";
+import { UST_AREA_KEYS, UST_DATA_KEYS, UST_METRIC_KEYS } from "../data/ustDataKeys";
 import { US_DATA_KEYS } from "../data/usDataKeys";
 import { NO_DATA_KEYS } from "../countries/no/keys";
 import { EE_DATA_KEYS } from "../countries/ee/keys";
@@ -82,6 +82,7 @@ const FOOTER_SELF_MANAGED_LAYER_TYPES = new Set<string>([
   "usCountySocioeconomic", "usCountyHousing", "usNibrsCounty", "usPresident2024", "usCountyRisk", "usCountyBusiness", "usCountyLivestock", "usLegislativeDistricts", // 美國第 2 波自訂層：usPanels 自掛 SourceFooter
   ...UST_AREA_KEYS, // 美國屬地：ustPanels 自掛 SourceFooter
   ...UST_DATA_KEYS,
+  ...UST_METRIC_KEYS,
   ...CN_DATA_KEYS,
   ...CA_WAVE_KEYS, // 加拿大第 3–8 波：makePhPanel 自掛 SourceFooter
   "twMarineHeat", // 台灣圖層延伸 B6：海洋熱浪／珊瑚熱壓力 panel 依兩層各自掛 SourceFooter

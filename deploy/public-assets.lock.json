@@ -10952,11 +10952,144 @@
    "s3_key": "deploy-assets/world/gu_admin_boundaries.pmtiles"
   },
   {
+   "path": "public/world/gu_all_roads.pmtiles",
+   "bytes": 1495288,
+   "sha256": "d01556faac5166d1873d96ab88124b61e663be73b6dfd485c85f3b5b43538b7a",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/gu_all_roads.pmtiles"
+  },
+  {
+   "path": "public/world/gu_assessed_value.pmtiles",
+   "bytes": 91358,
+   "sha256": "e841c13c2b32e0d80f693191d1f78701189b280e58a04e65a87a198cb00bcefe",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/gu_assessed_value.pmtiles"
+  },
+  {
+   "path": "public/world/gu_bridges.pmtiles",
+   "bytes": 23100,
+   "sha256": "afc4be27eadefc9562cc9ea7de775a04287bd16e085e557717677582767033bd",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/gu_bridges.pmtiles"
+  },
+  {
+   "path": "public/world/gu_building_density.pmtiles",
+   "bytes": 207314,
+   "sha256": "74968b04bb98f9b07766a9d2d9e3d950a7391e96fafe5f7efd666cf01fa360bb",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/gu_building_density.pmtiles"
+  },
+  {
+   "path": "public/world/gu_buildings.pmtiles",
+   "bytes": 1224927,
+   "sha256": "61c8da2ecde5321e0db55fc7cba87a565ba006ae096df8bfd9cc1a58e67bfa8c",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/gu_buildings.pmtiles"
+  },
+  {
+   "path": "public/world/gu_campuses.pmtiles",
+   "bytes": 4927,
+   "sha256": "1255a33b01a9670b858754360998b9396e87bbc44b582c99f9c786c17b1ed56e",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/gu_campuses.pmtiles"
+  },
+  {
+   "path": "public/world/gu_care_facilities.pmtiles",
+   "bytes": 9812,
+   "sha256": "a61359848ad03abfa77d1c1f8aaeebcb450ffd910f3e26042f79594d9563bfb6",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/gu_care_facilities.pmtiles"
+  },
+  {
+   "path": "public/world/gu_chamorro_land_trust.pmtiles",
+   "bytes": 201538,
+   "sha256": "59894014e940c6b65f094b033173d5cb69a2cdbdd2ce500a293c6b36d85e2f38",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/gu_chamorro_land_trust.pmtiles"
+  },
+  {
+   "path": "public/world/gu_contours.pmtiles",
+   "bytes": 431099,
+   "sha256": "babdb31c1d8041f9a5892e1c8401b892d122119c3cb4ec35eecf07838ffcfcea",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/gu_contours.pmtiles"
+  },
+  {
+   "path": "public/world/gu_courts_corrections.pmtiles",
+   "bytes": 4737,
+   "sha256": "db6381d3bc9155849cc6dca2b6097172bd205bc01ece311422a00cb161aa6ef3",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/gu_courts_corrections.pmtiles"
+  },
+  {
+   "path": "public/world/gu_earthquakes.pmtiles",
+   "bytes": 2064965,
+   "sha256": "b3fc4cf723ab16654ec0ffbce6baa62d1929cab719d15a8f5b1b7d81bb53930a",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/gu_earthquakes.pmtiles"
+  },
+  {
+   "path": "public/world/gu_facilities.pmtiles",
+   "bytes": 11415,
+   "sha256": "f4f903bb8d6e1266dfbacd38033f4ce792af753a429d2fb9369c5d35232cf1ed",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/gu_facilities.pmtiles"
+  },
+  {
+   "path": "public/world/gu_federal_agencies.pmtiles",
+   "bytes": 5691,
+   "sha256": "b895a623a0b8dbddeb666db23c607eaca140751e448bf17ba81f21bfbbad7e52",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/gu_federal_agencies.pmtiles"
+  },
+  {
+   "path": "public/world/gu_fire_ems.pmtiles",
+   "bytes": 19644,
+   "sha256": "81e37e050d69caa7ccb53bbbe7b42752f045267e469945f75a79f1e85822735e",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/gu_fire_ems.pmtiles"
+  },
+  {
    "path": "public/world/gu_fuel_stations.pmtiles",
    "bytes": 43279,
    "sha256": "6f80c7b572f64a9d74e3b33fd9bac0897537c5d84c2ec2c822eba39bbeac27d1",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/gu_fuel_stations.pmtiles"
+  },
+  {
+   "path": "public/world/gu_historical_topo_index.pmtiles",
+   "bytes": 64847,
+   "sha256": "fedbab0b863b6fc3e3b75d0086f8368b9cb47941069c7988229f1fe48c277a8f",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/gu_historical_topo_index.pmtiles"
+  },
+  {
+   "path": "public/world/gu_land_use_applications.pmtiles",
+   "bytes": 63159,
+   "sha256": "edf23ed86cf0bc876da99ad311510da04dda4a94e3ba3b0784ec991b93d880c4",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/gu_land_use_applications.pmtiles"
+  },
+  {
+   "path": "public/world/gu_landslide.pmtiles",
+   "bytes": 226326,
+   "sha256": "6032b0733c80a22bfaa813b823572214a72f65e35e8fcfc307f78353a42a93f1",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/gu_landslide.pmtiles"
+  },
+  {
+   "path": "public/world/gu_legislative_districts.pmtiles",
+   "bytes": 60958,
+   "sha256": "dda6a7a36768bae75a1546dba7f4b6822ff07606c633eb38f2745cf7829c01e0",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/gu_legislative_districts.pmtiles"
+  },
+  {
+   "path": "public/world/gu_liquefaction.pmtiles",
+   "bytes": 26915,
+   "sha256": "ec1610cadb4031eea28b70cbd3d49791f43e61ea2a59ed17c501241935359b01",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/gu_liquefaction.pmtiles"
   },
   {
    "path": "public/world/gu_major_roads.pmtiles",
@@ -10966,11 +11099,32 @@
    "s3_key": "deploy-assets/world/gu_major_roads.pmtiles"
   },
   {
+   "path": "public/world/gu_marine_protected.pmtiles",
+   "bytes": 101004,
+   "sha256": "ef84e6a7e398f6ca404fb3736e55d39f489da1bcc4fa4d07240fb1fff4ffa4cb",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/gu_marine_protected.pmtiles"
+  },
+  {
    "path": "public/world/gu_petroleum.pmtiles",
    "bytes": 72822,
    "sha256": "8c2f63d011b958e145f8eb05d636b9935dd32c3e05241eba64175acfaa206f21",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/gu_petroleum.pmtiles"
+  },
+  {
+   "path": "public/world/gu_place_names.pmtiles",
+   "bytes": 224634,
+   "sha256": "5dfe10a03014fe84c6d9430eaee21ea79ad1edbd89c2c5b37eeed3a602c55c80",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/gu_place_names.pmtiles"
+  },
+  {
+   "path": "public/world/gu_police_stations.pmtiles",
+   "bytes": 13033,
+   "sha256": "e32ee3f53a3e0a52fb69b8766e1c007b333c8e170dfa8f9fdc94ab69ca7453c5",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/gu_police_stations.pmtiles"
   },
   {
    "path": "public/world/gu_population.pmtiles",
@@ -11001,6 +11155,34 @@
    "s3_key": "deploy-assets/world/gu_renewables.pmtiles"
   },
   {
+   "path": "public/world/gu_risk_index.pmtiles",
+   "bytes": 271047,
+   "sha256": "e8957661a3aff15e3d1db69c2841276b5df6209b0f19a8714aafe6eaa537081c",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/gu_risk_index.pmtiles"
+  },
+  {
+   "path": "public/world/gu_road_facilities.pmtiles",
+   "bytes": 55197,
+   "sha256": "552864a95e4321995e2ba7050bc0b51fef9f2af6f2a17a0e0a8bd1d156ef4b00",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/gu_road_facilities.pmtiles"
+  },
+  {
+   "path": "public/world/gu_schools.pmtiles",
+   "bytes": 36814,
+   "sha256": "b1fca940299e34fea08eaea580d03054bfb29978b793c71dcb40e19c5d27afa9",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/gu_schools.pmtiles"
+  },
+  {
+   "path": "public/world/gu_socioeconomic.pmtiles",
+   "bytes": 100967,
+   "sha256": "78762fd73ca00391119e701771fa75b4f91d3924dd4c2ebbee1d12f7935c288b",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/gu_socioeconomic.pmtiles"
+  },
+  {
    "path": "public/world/gu_transit_stops.pmtiles",
    "bytes": 74729,
    "sha256": "afa46803912bc2115af647c2afe6cfd6c81c5c5d580aead4cda34b342aaefc30",
@@ -11013,6 +11195,34 @@
    "sha256": "71bf4383cef4443df89c96844cb1a3f9d5ab02c78054e30dd67e93cb30aaea87",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/gu_transport_hubs.pmtiles"
+  },
+  {
+   "path": "public/world/gu_tsunami_warning.pmtiles",
+   "bytes": 123418,
+   "sha256": "22b0035deaa37fe598af213785374d9f6fe9637620dab37ff1518ac8b3ed59eb",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/gu_tsunami_warning.pmtiles"
+  },
+  {
+   "path": "public/world/gu_uas_facility_map.pmtiles",
+   "bytes": 75364,
+   "sha256": "f249737b4187353f1ea63d8260c2d378c7ea6e353776d4c3212502ceb2d797e8",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/gu_uas_facility_map.pmtiles"
+  },
+  {
+   "path": "public/world/gu_urban_areas.pmtiles",
+   "bytes": 65625,
+   "sha256": "048114e3c7ff0f268c82e5f7fe9f9468a9acea1f625cf823afb5353b128c06dc",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/gu_urban_areas.pmtiles"
+  },
+  {
+   "path": "public/world/gu_wildfire_perimeters.pmtiles",
+   "bytes": 77678,
+   "sha256": "6d832c98e885025897e344061bdf116ff87b4db9dff1c78776d6d4df0ffba476",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/gu_wildfire_perimeters.pmtiles"
   },
   {
    "path": "public/world/id_accommodation.pmtiles",
@@ -16258,11 +16468,151 @@
    "s3_key": "deploy-assets/world/pr_admin_boundaries.pmtiles"
   },
   {
+   "path": "public/world/pr_all_roads.pmtiles",
+   "bytes": 24139020,
+   "sha256": "8e9b952fa7e5da615f5f59647c3e911ec3b1fa44438feb4f62bc87fbafb7015b",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/pr_all_roads.pmtiles"
+  },
+  {
+   "path": "public/world/pr_bridges.pmtiles",
+   "bytes": 1247365,
+   "sha256": "be8666324a1dfaff8ea387d18fd77684bda2a124f66e3b8f9dd0d224908742bf",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/pr_bridges.pmtiles"
+  },
+  {
+   "path": "public/world/pr_building_density.pmtiles",
+   "bytes": 4725211,
+   "sha256": "a38084b977c51985841a1280f73f5f3afe0c6a1339d1552eea8443823e8d70f6",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/pr_building_density.pmtiles"
+  },
+  {
+   "path": "public/world/pr_buildings.pmtiles",
+   "bytes": 77107144,
+   "sha256": "e6b793126e1cee5141644a7c8e9f7894834388b0379b9f9515b873d2a591d5dd",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/pr_buildings.pmtiles"
+  },
+  {
+   "path": "public/world/pr_campuses.pmtiles",
+   "bytes": 110043,
+   "sha256": "37e4a05aa1a303933387cc99cc20b8f51fd5376222c446d28c3f63c62c03e9a6",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/pr_campuses.pmtiles"
+  },
+  {
+   "path": "public/world/pr_care_facilities.pmtiles",
+   "bytes": 76735,
+   "sha256": "75e0280dacfd27036ca3b07a71764e72a70462f6a2098842925e83467ff8533d",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/pr_care_facilities.pmtiles"
+  },
+  {
+   "path": "public/world/pr_childcare_centers.pmtiles",
+   "bytes": 117710,
+   "sha256": "f2d34dd868ca48ee9196f37422350825323c51f11c789f7469c16ed031154632",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/pr_childcare_centers.pmtiles"
+  },
+  {
+   "path": "public/world/pr_contours.pmtiles",
+   "bytes": 7411106,
+   "sha256": "4220e75e366e7e06960ff4fd144a95ac171dafb4af94b2b285e43d347facbd74",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/pr_contours.pmtiles"
+  },
+  {
+   "path": "public/world/pr_courts_corrections.pmtiles",
+   "bytes": 87587,
+   "sha256": "2a9da96626c1b4af7d77700da225cf11a2fe566cc473f9b0b88f8af8fdefdbdd",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/pr_courts_corrections.pmtiles"
+  },
+  {
+   "path": "public/world/pr_crime_stats.pmtiles",
+   "bytes": 1106359,
+   "sha256": "040b795b0cd12a16f344519c99e50f6daaed317f9f869e7ff76000f457049359",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/pr_crime_stats.pmtiles"
+  },
+  {
+   "path": "public/world/pr_earthquakes.pmtiles",
+   "bytes": 5225872,
+   "sha256": "e0fe9071cdb8357637dc1b014b7221859aab9c6cb52191838bc5ee86d9ffe7f2",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/pr_earthquakes.pmtiles"
+  },
+  {
+   "path": "public/world/pr_facilities.pmtiles",
+   "bytes": 206985,
+   "sha256": "6875c4435390db98d21c9fa8f738304a785e892905c726d4245f4a33c67cbd9a",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/pr_facilities.pmtiles"
+  },
+  {
+   "path": "public/world/pr_fatal_crashes.pmtiles",
+   "bytes": 207278,
+   "sha256": "f4dc71c3d28c12a41f68809fa30bd5c999a26ab9b5531a6861a64d310926e2ce",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/pr_fatal_crashes.pmtiles"
+  },
+  {
+   "path": "public/world/pr_fema_history.pmtiles",
+   "bytes": 1055846,
+   "sha256": "0ffa7c5f54e4d6a6d517718c8a7b7ea0ce55e8b7730afc658a1f259c4b9a2af0",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/pr_fema_history.pmtiles"
+  },
+  {
+   "path": "public/world/pr_fire_ems.pmtiles",
+   "bytes": 114663,
+   "sha256": "198809f6a53b270806cbcb0c866deaa7f4f6362d5e3aeea203aba1009e505e17",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/pr_fire_ems.pmtiles"
+  },
+  {
    "path": "public/world/pr_fuel_stations.pmtiles",
    "bytes": 416253,
    "sha256": "0ebafa9566eadac7036538cc30ae2c1dd7aebb688bb9e44cfc2bc505c71268ad",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/pr_fuel_stations.pmtiles"
+  },
+  {
+   "path": "public/world/pr_governor_2024.pmtiles",
+   "bytes": 1216791,
+   "sha256": "10938adb9291d9c4ed4d537a1c88949f65dec66bf25b29e94927f0b006ecc4d0",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/pr_governor_2024.pmtiles"
+  },
+  {
+   "path": "public/world/pr_historical_topo_index.pmtiles",
+   "bytes": 1584472,
+   "sha256": "823bcf573b6f9c1fec637f031ac9fe6b30c0005ae17828357e163614cd1a7f50",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/pr_historical_topo_index.pmtiles"
+  },
+  {
+   "path": "public/world/pr_hurricane_tracks.pmtiles",
+   "bytes": 2599764,
+   "sha256": "8046de379f84cc672fafbf36f5884713fa5fdc07ed3dc95f65651b0b0f891ee8",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/pr_hurricane_tracks.pmtiles"
+  },
+  {
+   "path": "public/world/pr_landslide_susceptibility.pmtiles",
+   "bytes": 1092152,
+   "sha256": "711d7e1c1a6ec55e2895b6c839c330e1382343dc4435ed07f94dcbe63cf7aa4a",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/pr_landslide_susceptibility.pmtiles"
+  },
+  {
+   "path": "public/world/pr_legislative_districts.pmtiles",
+   "bytes": 2101667,
+   "sha256": "8e3d2494820ad7aa7e1e57508830aae574be211d2bc21aa0e34951ca5c8fcf33",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/pr_legislative_districts.pmtiles"
   },
   {
    "path": "public/world/pr_major_roads.pmtiles",
@@ -16272,11 +16622,32 @@
    "s3_key": "deploy-assets/world/pr_major_roads.pmtiles"
   },
   {
+   "path": "public/world/pr_marine_protected.pmtiles",
+   "bytes": 1574925,
+   "sha256": "e9980770682e113b975af525dbe61e7ef3d4d870b186acfa9f9da666acd2cd71",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/pr_marine_protected.pmtiles"
+  },
+  {
    "path": "public/world/pr_petroleum.pmtiles",
    "bytes": 6268,
    "sha256": "a7774ae4deb6a207e3328219a630b9b8dfbdf5ad1af5b903674ffd8d267e2698",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/pr_petroleum.pmtiles"
+  },
+  {
+   "path": "public/world/pr_place_names.pmtiles",
+   "bytes": 1981745,
+   "sha256": "5f45d5a08abfb672eafd42b6584c617a65fe9fdd8d8235ce8eaa3522ad489ce2",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/pr_place_names.pmtiles"
+  },
+  {
+   "path": "public/world/pr_police_stations.pmtiles",
+   "bytes": 150438,
+   "sha256": "fa3b185c564a30fde27c1eff575b5b9c3122d3f1c2d231b784a850653bf334fc",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/pr_police_stations.pmtiles"
   },
   {
    "path": "public/world/pr_population.pmtiles",
@@ -16307,6 +16678,55 @@
    "s3_key": "deploy-assets/world/pr_renewables.pmtiles"
   },
   {
+   "path": "public/world/pr_risk_index.pmtiles",
+   "bytes": 1079415,
+   "sha256": "422de28b4dcb9ceeb8982f084e2af12cb6946c0ab65b6aebb88db1f529fa67b4",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/pr_risk_index.pmtiles"
+  },
+  {
+   "path": "public/world/pr_road_facilities.pmtiles",
+   "bytes": 891817,
+   "sha256": "d1faaf893242368a8092c09c1f375d05675b58e8568d75bdd15e395c51a44cc5",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/pr_road_facilities.pmtiles"
+  },
+  {
+   "path": "public/world/pr_schools.pmtiles",
+   "bytes": 663947,
+   "sha256": "29c3a69e18dfa95f7c9181b2f64207bdda15fa49de50c79c442244f312515346",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/pr_schools.pmtiles"
+  },
+  {
+   "path": "public/world/pr_shelters.pmtiles",
+   "bytes": 615648,
+   "sha256": "d3e57d982d2802dfb34b64fd61c42635e81182d91b55a699b38bec5b47f42a3b",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/pr_shelters.pmtiles"
+  },
+  {
+   "path": "public/world/pr_socioeconomic.pmtiles",
+   "bytes": 3217509,
+   "sha256": "66f8ad14187d0a55f0dc9e85377878befdfea5cf7ea01f89fe1377c90eb93d30",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/pr_socioeconomic.pmtiles"
+  },
+  {
+   "path": "public/world/pr_storm_events.pmtiles",
+   "bytes": 1232382,
+   "sha256": "92c3e1830143871daf9e28ef08227bdea50d1acea1f21297a038c12fc976da15",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/pr_storm_events.pmtiles"
+  },
+  {
+   "path": "public/world/pr_traffic_volume.pmtiles",
+   "bytes": 1065296,
+   "sha256": "77ee53cc57cd1ef7fe707c9299a94645577421cb3ffccb8478191703fac3e6aa",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/pr_traffic_volume.pmtiles"
+  },
+  {
    "path": "public/world/pr_transit_stops.pmtiles",
    "bytes": 1383149,
    "sha256": "8ab6fdf663862513625ef50e438902d93ea454b869ea71cad00a71e2a65e5ad1",
@@ -16319,6 +16739,41 @@
    "sha256": "088f4e32275fd98bd3500f368acf95f16a6729a7a71307f89378d3a64263e91f",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/pr_transport_hubs.pmtiles"
+  },
+  {
+   "path": "public/world/pr_tsunami_warning.pmtiles",
+   "bytes": 67838,
+   "sha256": "9bf59e7dcc170df278abf7c106c92620a88210a48bd1cdcd8ac7085b7a7ac98d",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/pr_tsunami_warning.pmtiles"
+  },
+  {
+   "path": "public/world/pr_tsunami_zones.pmtiles",
+   "bytes": 1780505,
+   "sha256": "a174c5e467065d76cf8b02fd0791a818ae7ecdb2527012a5956c4a7c7f8fc389",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/pr_tsunami_zones.pmtiles"
+  },
+  {
+   "path": "public/world/pr_uas_facility_map.pmtiles",
+   "bytes": 325060,
+   "sha256": "6b4d2201bed72c3c7e7196909000f5b591385ddafb21960cf94c8a3a8a905e02",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/pr_uas_facility_map.pmtiles"
+  },
+  {
+   "path": "public/world/pr_urban_areas.pmtiles",
+   "bytes": 1339264,
+   "sha256": "cead5017d7ba396f76290d0ab964578f81d3879c5b9dcf4c9f96850058a8fb81",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/pr_urban_areas.pmtiles"
+  },
+  {
+   "path": "public/world/pr_wildfire_perimeters.pmtiles",
+   "bytes": 53661,
+   "sha256": "95c6549fb8bf759ffc9ad52479b4c241f187cac9a58de15365944b7659d550d9",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/pr_wildfire_perimeters.pmtiles"
   },
   {
    "path": "public/world/sg_abc_waters_completed.pmtiles",

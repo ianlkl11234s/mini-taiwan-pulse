@@ -72,8 +72,9 @@ import { statisticsManifestParams } from "./statisticsParamsSpec";
 import type { LucideIcon } from "lucide-react";
 import { US_DATA_SPECS } from "./usDataLayers";
 import type { UsDataKey } from "./usDataKeys";
-import { UST_DATA_SPECS, UST_NAME, type UstCc } from "./ustDataLayers";
-import type { UstAreaKey, UstDataKey } from "./ustDataKeys";
+import { UST_DATA_SPECS, UST_NAME, ustSpecFiles, type UstCc } from "./ustDataLayers";
+import { UST_METRIC_SPECS } from "./ustMetricLayers";
+import type { UstAreaKey, UstDataKey, UstMetricKey } from "./ustDataKeys";
 import { Cigarette, Wifi, Video, Radio, Network, LandPlot, TrainFront, TrainTrack, Factory, Church, Landmark, HeartHandshake, Sparkles, Camera, Cross, Briefcase, Flower, Grid3x3, Building2, CalendarDays, Theater, Library, Truck, Droplet, Flame, Timer, FlaskConical, Radiation, LayoutGrid, ShieldCheck, Trash2, PlaneTakeoff, Cable, Store, Mail, PackageCheck, Users, BookOpen, ShoppingBasket, Toilet, GraduationCap, Activity, Trees, Droplets, ThermometerSun, Mountain, Castle, PartyPopper, FerrisWheel, Tent, BedDouble, UtensilsCrossed, School, University, Accessibility, Map, Shapes, Baby, BarChart3, Shield, TreePine, Sprout, Ruler, Hammer, MapPin, Signal, Waves, Route, Footprints, PawPrint, Coins, Hospital, Stethoscope, Pill, HeartPulse, Clock, AlertCircle, ShieldAlert, AlertTriangle, Crosshair, Hexagon, Gavel, Scale, Lock, MapPinned, Search, Anchor, Bike, Tornado, Wind, Cloud, Lightbulb, CloudRain, Rewind, CloudLightning, Atom, Satellite, CloudSun, Thermometer, Moon, Sunset, MessageSquareWarning, CircleDot, Car, Biohazard, TreePalm, TreeDeciduous, Flower2, GitBranch, Dam, Gauge, Container, Brush, Recycle, Shirt, Battery, ShoppingCart, Warehouse, Fish, Layers, Plane, Ban, Bus, Ship, Receipt, Coffee, SquareParking, CircleParking, Zap, Power, Spline, TowerControl, Fuel, PlugZap, Sun, Radar, Volume2, Syringe, TestTube, ShieldPlus, Wine, MonitorSmartphone, Handshake, CigaretteOff, Package, House, CarFront, Siren, Construction, Leaf, Milestone, Shovel, Signpost, TrafficCone, Turtle, TrendingDown, BrickWall, Ticket, HousePlus, CreditCard, TrendingUp, Umbrella, Languages, Vote, Mailbox, Motorbike, ScanSearch, RadioTower, ArrowLeftRight, MountainSnow, Snowflake, CableCar, DoorOpen, FileText, Tag, Map as MapIcon, UsersRound, Dumbbell, TriangleAlert } from "lucide-react";
 import type { LayerVisibility, FeatureInfo } from "../types";
 import type { UpstreamRef } from "./upstreamRegistry";
@@ -563,7 +564,7 @@ function twMarineHeatAssets(prefix: string, first: number, last: number): string
 // ══════════════════════════════════════════════════════════════
 // 🇵🇷🇬🇺 美國屬地（2026-11-25 波多黎各、關島第 0–1 波）：行政邊界、人口＋規格驅動 8×2 層；兩地同一份規格（data/ustDataLayers.ts）
 // ══════════════════════════════════════════════════════════════
-const UST_DATA_ENTRY_META: Record<string, { theme: string; group: string; zh: string; alt: string; icon: LucideIcon; topics: string[]; processing: string; note: string; desc: Record<UstCc, string> }> = {
+const UST_DATA_ENTRY_META: Record<string, { theme: string; group: string; zh: string; alt: string; icon: LucideIcon; topics: string[]; processing: string; note: string; desc: Partial<Record<UstCc, string>> }> = {
   TransitStops: { theme: "交通", group: "場站", zh: "大眾運輸站點", alt: "Transit Stops", icon: Bus, topics: ["交通", "公車", "捷運", "渡輪", "GTFS"],
     processing: "NTAD National Transit Map Stops（bbox）→ mode 依 GTFS stop_type；行政區判定；PMTiles stops z7–14", note: "公有領域；GTFS 彙整，非即時",
     desc: { pr: "波多黎各大眾運輸站點 5,550 處（National Transit Map；Tren Urbano 16、渡輪 6）", gu: "關島 GRTA 公車站 124 處（National Transit Map 靜態 GTFS）" } },
@@ -588,13 +589,145 @@ const UST_DATA_ENTRY_META: Record<string, { theme: string; group: string; zh: st
   Petroleum: { theme: "能源", group: "石化 · 油氣", zh: "油氣設施", alt: "Oil & Gas Facilities", icon: Droplet, topics: ["能源", "油氣", "儲運站", "儲槽", "管線"],
     processing: "HIFLD 存檔油品儲運站；GU 另加 Overture 儲槽、管線；PMTiles facilities／pipelines z6–14", note: "HIFLD 存檔 CC BY 4.0；OSM 儲槽內容物多未標",
     desc: { pr: "波多黎各油品儲運站 4 處（HIFLD 存檔；聯邦名冊未列煉油廠、LNG）", gu: "關島油品儲運站 1、儲槽 150、管線 48（HIFLD、OSM）" } },
+  Contours: { theme: "底圖", group: "地形", zh: "等高線", alt: "Contour Lines", icon: Mountain, topics: ["底圖", "地形", "等高線", "高程"],
+    processing: "USGS 3DEP 高程模型推算等高線；PMTiles contours", note: "推估等高線，非官方測繪",
+    desc: { pr: "波多黎各等高線 9,643 段（由 3DEP 高程模型推算）", gu: "關島等高線 413 段（由 3DEP 高程模型推算）" } },
+  Buildings: { theme: "人口社經", group: "都市紋理", zh: "建物", alt: "Buildings", icon: Building2, topics: ["人口社經", "建物", "建物密度", "Overture"],
+    processing: "Overture buildings → 密度格網（z12 以下）＋建物輪廓（z12 起）", note: "ODbL；部分輪廓為影像模型判讀",
+    desc: { pr: "波多黎各建物：密度格網 28,532 格、輪廓約 216 萬棟（放大到街區才顯示）", gu: "關島建物：密度格網 1,057 格、輪廓約 2.9 萬棟（放大到街區才顯示）" } },
+  PlaceNames: { theme: "底圖", group: "地名 Gazetteer", zh: "地名", alt: "Place Names", icon: MapPin, topics: ["底圖", "地名", "GNIS"],
+    processing: "USGS GNIS 官方地名；PMTiles place_names", note: "公有領域",
+    desc: { pr: "波多黎各官方地名 5,823 處", gu: "關島官方地名 928 處" } },
+  UrbanAreas: { theme: "人口社經", group: "都市紋理", zh: "都市區範圍", alt: "Urban Areas", icon: LayoutGrid, topics: ["人口社經", "都市區", "Census"],
+    processing: "TIGERweb 2020 Census Urban Area", note: "公有領域",
+    desc: { pr: "波多黎各 2020 普查都市區 26 個", gu: "關島 2020 普查都市區 2 個" } },
+  TopoIndex: { theme: "底圖", group: "歷史地圖", zh: "歷史地形圖索引", alt: "Historical Topo Map Index", icon: Layers, topics: ["底圖", "歷史地圖", "地形圖", "USGS"],
+    processing: "USGS Historical Topographic Map Collection 圖幅外框，附掃描檔連結", note: "公有領域；只有索引，不含影像",
+    desc: { pr: "波多黎各歷史地形圖幅 354 框（點開可看官方掃描檔）", gu: "關島歷史地形圖幅 9 框（點開可看官方掃描檔）" } },
+  LegislativeDistricts: { theme: "人口社經", group: "選區", zh: "議會選區", alt: "Legislative Districts", icon: Vote, topics: ["人口社經", "選區", "議會"],
+    processing: "TIGER/Line 2026 cd120／sldu／sldl", note: "公有領域",
+    desc: { pr: "波多黎各參議院 8 區、眾議院 40 區、聯邦代表 1 區", gu: "關島聯邦代表選區（全島單一席；島議會不分區）" } },
+  Schools: { theme: "教育", group: "學校", zh: "學校與校地", alt: "Schools & Campuses", icon: School, topics: ["教育", "學校", "大學", "托育"],
+    processing: "NCES 2024-25 公立校與大專；HIFLD 2025-08 校地與托育中心", note: "NCES 公有領域；HIFLD 存檔 CC BY 4.0",
+    desc: { pr: "波多黎各公立中小學、大專、大專校地與托育中心", gu: "關島公立中小學、大專與大專校地" } },
+  Medical: { theme: "醫療", group: "點位", zh: "醫療設施", alt: "Medical Facilities", icon: Hospital, topics: ["醫療", "醫療", "醫院", "健康中心"],
+    processing: "USGS National Structures＋HRSA", note: "公有領域；不含一般診所",
+    desc: { pr: "波多黎各醫院、社區健康中心、愛滋照護單位 234 處", gu: "關島醫院、社區健康中心等 8 處" } },
+  CareFacilities: { theme: "社福長照", group: "長照住宿", zh: "照護機構", alt: "Care Facilities", icon: HeartHandshake, topics: ["社福長照", "社福", "長照", "照護"],
+    processing: "HIFLD 存檔＋OSM（PR）／GovGuamGIS（GU）", note: "不是完整名冊",
+    desc: { pr: "波多黎各照護與安置據點 64 處（多數來自 OSM）", gu: "關島公衛與社福辦公據點 8 處（GovGuamGIS，授權未明示）" } },
+  FireEms: { theme: "消防", group: "點位", zh: "消防救護站", alt: "Fire & EMS Stations", icon: Flame, topics: ["消防", "消防", "緊急救護"],
+    processing: "USGS National Structures（GU 另加 GovGuamGIS 911）", note: "不代表轄區",
+    desc: { pr: "波多黎各消防救護站 98 處", gu: "關島消防救護站 23 處" } },
+  Shelters: { theme: "民防避難", group: "避難", zh: "避難收容場所名冊", alt: "Shelter Roster", icon: Tent, topics: ["災害", "避難", "收容", "災害"],
+    processing: "FEMA／紅十字會 NSS（HIFLD 2025-08 存檔）", note: "名冊，非目前開設中",
+    desc: { pr: "波多黎各備用避難收容場所 1,336 處（名冊，不是開設中）" } },
+  PoliceJustice: { theme: "執法治安", group: "警政司法", zh: "警察與法院監所", alt: "Police, Courts & Corrections", icon: Shield, topics: ["執法治安", "警政", "法院", "監所"],
+    processing: "USGS National Structures＋HIFLD（PR）／GovGuamGIS（GU）", note: "不代表轄區",
+    desc: { pr: "波多黎各警察據點 193、法院與矯正機構 73 處", gu: "關島警察據點 15、法院與矯正機構 5 處" } },
+  FederalAgencies: { theme: "執法治安", group: "聯邦機關", zh: "聯邦機關", alt: "Federal Agencies", icon: Landmark, topics: ["執法治安", "聯邦機關"],
+    processing: "GovGuamGIS 911 地標", note: "授權未明示；非完整名冊",
+    desc: { gu: "關島 911 地圖上的聯邦機關 8 處" } },
+  TsunamiWarning: { theme: "災害", group: "海嘯", zh: "海嘯警報與疏散區", alt: "Tsunami Warning & Zones", icon: Waves, topics: ["災害", "海嘯", "疏散", "災害"],
+    processing: "PR：UPRM 警報器與淹水區；GU：GovGuamGIS 疏散圖", note: "授權未明示；警報器不代表運作中",
+    desc: { pr: "波多黎各海嘯警報器 100 處、淹水模擬（2012 版）與疏散區", gu: "關島海嘯避難集合點 22 處與疏散區" } },
+  UasFacilityMap: { theme: "交通", group: "空域", zh: "無人機飛行高度上限", alt: "Drone Altitude Ceilings", icon: PlaneTakeoff, topics: ["交通", "無人機", "空域", "FAA"],
+    processing: "FAA UAS Facility Map 格網", note: "沒有格子不代表可任意飛行",
+    desc: { pr: "波多黎各機場周邊無人機高度上限格網 1,763 格", gu: "關島機場周邊無人機高度上限格網 549 格" } },
+  AllRoads: { theme: "交通", group: "路網", zh: "全部道路", alt: "All Roads", icon: Route, topics: ["交通", "道路", "路網"],
+    processing: "TIGER/Line 2026 All Roads；主要道路與一般道路分層", note: "公有領域",
+    desc: { pr: "波多黎各全部道路 164,553 段（巷道放大後顯示）", gu: "關島全部道路 10,412 段（巷道放大後顯示）" } },
+  Bridges: { theme: "交通", group: "橋梁", zh: "橋梁", alt: "Bridges", icon: Cable, topics: ["交通", "橋梁"],
+    processing: "PR：FHWA NBI；GU：Overture（OSM 衍生）", note: "PR 為定期檢查評等；GU 為群眾圖資",
+    desc: { pr: "波多黎各公路橋 2,433 座（定期檢查評等）", gu: "關島橋梁路段 120 段（群眾圖資，無評等）" } },
+  RoadFacilities: { theme: "交通", group: "路網", zh: "道路設施", alt: "Road Facilities", icon: SquareParking, topics: ["交通", "停車", "號誌", "道路設施"],
+    processing: "OSM（PR）／Overture（GU）停車場、穿越處、號誌等", note: "ODbL；群眾圖資",
+    desc: { pr: "波多黎各停車場、行人穿越處、號誌等 11,617 處", gu: "關島停車場、行人穿越處、號誌等 682 處" } },
+  TrafficVolume: { theme: "交通", group: "路網", zh: "交通量", alt: "Traffic Volume", icon: Gauge, topics: ["交通", "交通量", "AADT"],
+    processing: "DTOP 年平均日交通量", note: "年度推估，非即時",
+    desc: { pr: "波多黎各交通量調查點 3,354 處（2019–2022）" } },
+  FatalCrashes: { theme: "交通", group: "事故", zh: "死亡事故", alt: "Fatal Crashes", icon: TriangleAlert, topics: ["交通", "事故", "交通安全"],
+    processing: "NHTSA FARS 2023", note: "只含死亡事故",
+    desc: { pr: "波多黎各 2023 年死亡事故 297 件" } },
+  Earthquakes: { theme: "災害", group: "地質", zh: "地震紀錄", alt: "Earthquake History", icon: Activity, topics: ["災害", "地震", "災害"],
+    processing: "USGS 地震目錄", note: "歷史事件，非即時",
+    desc: { pr: "波多黎各周邊歷史地震 15,630 筆", gu: "關島周邊歷史地震 3,889 筆" } },
+  StormEvents: { theme: "災害", group: "氣象災害", zh: "氣象災害事件", alt: "Storm Events", icon: CloudLightning, topics: ["災害", "氣象災害", "淹水"],
+    processing: "NOAA NCEI Storm Events（有座標者）", note: "公有領域",
+    desc: { pr: "波多黎各 2006–2026 有座標的氣象災害事件 3,788 筆" } },
+  HurricaneTracks: { theme: "災害", group: "氣象災害", zh: "颶風路徑", alt: "Hurricane Tracks", icon: Tornado, topics: ["災害", "颶風", "熱帶氣旋"],
+    processing: "NOAA HURDAT2", note: "路徑為 6 小時定位點連線",
+    desc: { pr: "波多黎各周邊歷史颶風路徑 140 條" } },
+  WildfirePerimeters: { theme: "災害", group: "野火", zh: "野火周界", alt: "Wildfire Perimeters", icon: Flame, topics: ["災害", "野火"],
+    processing: "NIFC WFIGS", note: "歷史不完整",
+    desc: { pr: "波多黎各近年野火周界 43 處", gu: "關島近年野火周界 92 處" } },
+  MarineProtected: { theme: "海洋", group: "海域管理", zh: "海洋保護區與魚礁", alt: "Marine Protected Areas & Reefs", icon: Fish, topics: ["海洋", "海洋保護區", "魚礁", "漁業"],
+    processing: "NOAA MPA Inventory、人工魚礁、海岸管理區", note: "保護區重疊，不等於禁漁",
+    desc: { pr: "波多黎各海洋保護區、人工魚礁與海岸管理區" } },
+  ChamorroLandTrust: { theme: "人口社經", group: "政策分區", zh: "Chamorro 土地信託", alt: "Chamorro Land Trust", icon: LandPlot, topics: ["人口社經", "土地", "信託土地"],
+    processing: "GovGuamGIS 信託土地範圍（只取幾何與村名）", note: "授權未明示；不含權利人",
+    desc: { gu: "關島 Chamorro 土地信託土地 1,029 塊（只有範圍）" } },
+  LandUseApplications: { theme: "人口社經", group: "政策分區", zh: "土地使用申請案", alt: "Land Use Applications", icon: FileText, topics: ["人口社經", "土地使用", "開發審查"],
+    processing: "GovGuamGIS 開發審查申請案", note: "授權未明示；申請案不是建案",
+    desc: { gu: "關島土地使用申請案 131 件" } },
+  Liquefaction: { theme: "災害", group: "地質", zh: "土壤液化潛勢", alt: "Liquefaction Susceptibility", icon: ShieldAlert, topics: ["災害", "液化", "地震"],
+    processing: "GovGuamGIS 減災計畫", note: "授權未明示；規劃用模型",
+    desc: { gu: "關島土壤液化潛勢分級（減災計畫）" } },
+  Landslide: { theme: "災害", group: "地質", zh: "坡地崩塌潛勢", alt: "Landslide Susceptibility", icon: MountainSnow, topics: ["災害", "崩塌", "坡地"],
+    processing: "GovGuamGIS 減災計畫", note: "授權未明示；規劃用模型",
+    desc: { gu: "關島坡地崩塌潛勢分級（減災計畫）" } },
 };
 const UST_DATA_MANIFEST_ENTRIES = Object.fromEntries(UST_DATA_SPECS.map((spec) => {
   const cc = spec.key.slice(0, 2) as UstCc;
   const m = UST_DATA_ENTRY_META[spec.key.slice(2)]!;
   const hasPoint = spec.parts.some((x) => x.geom === "point");
   const layers = [...new Set(spec.parts.map((x) => x.sourceLayer))].join("／");
-  const kinds = ["multiSelect", "slider", ...(hasPoint ? ["slider"] : [])] as ("multiSelect" | "slider")[];
+  const kinds = ["multiSelect", ...(spec.heat ? ["palette"] : []), "slider", ...(hasPoint ? ["slider"] : [])] as ("multiSelect" | "palette" | "slider")[];
+  return [spec.key, {
+    key: spec.key,
+    country: cc.toUpperCase() as "PR" | "GU", section: { theme: m.theme, group: m.group },
+    ...layerName(spec.key === "guCareFacilities" ? { zh: "公衛社福據點", alt: "Health & Social Offices" } : spec.key === "guTsunamiWarning" ? { zh: "海嘯集合點與疏散區", alt: "Tsunami Assembly & Zones" } : { zh: m.zh, alt: m.alt }),
+    expandable: true,
+    color: spec.color,
+    icon: m.icon,
+    upstream: { status: "verified", datasets: ustSpecFiles(spec).map((f) => ({ datasetId: f.replace(/\.pmtiles$/, ""), confidence: "HIGH" as const })), processing: m.processing, note: m.note },
+    dataClass: "D",
+    source: { kind: "custom", note: `usePhDataLayer（美國屬地規格）自建 mapbox-pmtiles source；source-layer=${layers}`, staticAssets: ustSpecFiles(spec).map((f) => `./world/${f}`) },
+    legend: spec.key,
+    popup: spec.key,
+    params: { count: kinds.length, kinds },
+    description: m.desc[cc]!,
+    topics: [UST_NAME[cc].zh, ...m.topics],
+  }];
+})) as Record<UstDataKey, LayerManifestEntry>;
+const UST_METRIC_ENTRY_META: typeof UST_DATA_ENTRY_META = {
+  Socioeconomic: { theme: "人口社經", group: "社經", zh: "社經指標", alt: "Socioeconomic Indicators", icon: Coins, topics: ["人口社經", "社經", "所得", "房價", "租金"],
+    processing: "PR：ACS 2020–2024、RUCC、HUD FMR；GU：2020 Island Areas 普查", note: "抽樣或普查值；缺值不當 0",
+    desc: { pr: "波多黎各市與普查區的所得、房價、租金、城鄉分類", gu: "關島各村人口、年齡、家戶數" } },
+  Governor2024: { theme: "人口社經", group: "選區", zh: "州長選舉 2024", alt: "Governor Election 2024", icon: Vote, topics: ["人口社經", "選舉", "州長"],
+    processing: "第三方彙整的市級票數", note: "非官方；授權未明示",
+    desc: { pr: "波多黎各 2024 州長選舉各市得票（非官方彙整）" } },
+  CrimeStats: { theme: "執法治安", group: "警政司法", zh: "犯罪通報", alt: "Reported Offences", icon: Siren, topics: ["執法治安", "犯罪", "治安"],
+    processing: "警察局 2026 年 1–9 月初步件數（市級）", note: "初步件數，未除人口；授權未明示",
+    desc: { pr: "波多黎各各市第一類犯罪通報件數（2026 年 1–9 月初步）" } },
+  LandslideSusceptibility: { theme: "災害", group: "地質", zh: "易崩塌地形", alt: "Landslide-prone Terrain", icon: MountainSnow, topics: ["災害", "崩塌", "坡地"],
+    processing: "USGS 坡度起伏門檻模型（市級彙總）", note: "地形模型估計",
+    desc: { pr: "波多黎各各市易崩塌地形占比與清冊崩塌數" } },
+  RiskIndex: { theme: "災害", group: "風險指數", zh: "天災風險", alt: "Natural Hazard Risk", icon: ShieldAlert, topics: ["災害", "天災風險", "FEMA"],
+    processing: "FEMA National Risk Index 預期年損失", note: "模型估計；不顯示評級",
+    desc: { pr: "波多黎各各市天災預期年損失", gu: "關島各普查區天災預期年損失" } },
+  FemaHistory: { theme: "災害", group: "風險指數", zh: "聯邦災害紀錄", alt: "Federal Disaster History", icon: BarChart3, topics: ["災害", "災害宣告", "FEMA"],
+    processing: "OpenFEMA 宣告與公共設施復原工程（市級彙總）", note: "歷年累積承諾數",
+    desc: { pr: "波多黎各各市聯邦災害宣告與復原工程" } },
+  AssessedValue: { theme: "人口社經", group: "住宅", zh: "土地評定值", alt: "Assessed Land Value", icon: Scale, topics: ["人口社經", "土地", "評定值"],
+    processing: "GovGuamGIS 2024 地籍評定值村級加總", note: "稅務評定值，不是市價；授權未明示",
+    desc: { gu: "關島各村土地評定值加總與地塊數" } },
+};
+const UST_METRIC_MANIFEST_ENTRIES = Object.fromEntries(UST_METRIC_SPECS.map((spec) => {
+  const cc = spec.cc;
+  const m = UST_METRIC_ENTRY_META[spec.key.slice(2)]!;
+  const select = spec.metrics.length > 1;
+  const kinds = (select ? ["select", "slider"] : ["slider"]) as ("select" | "slider")[];
   return [spec.key, {
     key: spec.key,
     country: cc.toUpperCase() as "PR" | "GU", section: { theme: m.theme, group: m.group },
@@ -604,14 +737,14 @@ const UST_DATA_MANIFEST_ENTRIES = Object.fromEntries(UST_DATA_SPECS.map((spec) =
     icon: m.icon,
     upstream: { status: "verified", datasets: [{ datasetId: spec.file.replace(/\.pmtiles$/, ""), confidence: "HIGH" }], processing: m.processing, note: m.note },
     dataClass: "D",
-    source: { kind: "custom", note: `usePhDataLayer（美國屬地規格）自建 mapbox-pmtiles source；source-layer=${layers}`, staticAssets: [`./world/${spec.file}`] },
+    source: { kind: "custom", note: `useUstMetricLayer 自建 mapbox-pmtiles source；source-layer=${spec.layers.map((l) => l.sourceLayer).join("／")}`, staticAssets: [`./world/${spec.file}`] },
     legend: spec.key,
     popup: spec.key,
     params: { count: kinds.length, kinds },
-    description: m.desc[cc],
+    description: m.desc[cc]!,
     topics: [UST_NAME[cc].zh, ...m.topics],
   }];
-})) as Record<UstDataKey, LayerManifestEntry>;
+})) as Record<UstMetricKey, LayerManifestEntry>;
 const ustArea = (cc: UstCc, kind: "admin" | "population"): LayerManifestEntry => {
   const admin = kind === "admin";
   const key = `${cc}${admin ? "AdminBoundaries" : "Population"}` as UstAreaKey;
@@ -1093,6 +1226,7 @@ const STATIC_LAYER_MANIFEST = {
     topics: ["美國", "人口", "人口密度", "ACS", "Census"],
   },
   ...UST_DATA_MANIFEST_ENTRIES,
+  ...UST_METRIC_MANIFEST_ENTRIES,
   ...UST_AREA_MANIFEST_ENTRIES,
   ...COMPARISON_MANIFEST_ENTRIES,
   ...AGRI_STATISTICS_MANIFEST_ENTRIES,

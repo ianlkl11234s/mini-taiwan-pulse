@@ -12,6 +12,7 @@ import type { LayerSourceInfo } from "./layerSourceInfo";
 import type { PhPart } from "./intlLayerShared";
 import { PH_CAT_OTHER_ID } from "./intlLayerShared";
 import { l3Option } from "./intlLayerShared";
+import { w23SpecsFor } from "./ustW23Specs";
 
 // 規格小工具（B1 P5b 後印尼的同名工具搬進 src/countries/id/，中央模組不能 import 國家包，所以這裡自備）
 const l3 = (zh: string, en: string, ja: string): L3 => ({ zh, en, ja });
@@ -107,7 +108,26 @@ export const UST_POP_NOTES: Record<UstCc, readonly L3[]> = {
 export interface UstLayerSpec extends PhLayerSpec<UstDataKey> {
   defaultCats?: readonly string[];
   sourceNotes?: readonly L3[];
+  /** 同一層的部分子圖層來自另一支 PMTiles（key＝子圖層 id） */
+  partFiles?: Readonly<Record<string, UstPartFile>>;
 }
+export interface UstPartFile { file: string; sourceId: string; srcMinzoom: number; srcMaxzoom: number; sourceOrg?: L3 | string }
+
+/** 依來源檔拆成多份規格（類別與 bitmask 共用）；host 依序各畫一次，份數固定。 */
+export function ustFileGroups(spec: UstLayerSpec): UstLayerSpec[] {
+  if (!spec.partFiles) return [spec];
+  const groups = new Map<string, UstLayerSpec>();
+  for (const part of spec.parts) {
+    const f = spec.partFiles[part.id];
+    const id = f?.sourceId ?? spec.sourceId;
+    const g = groups.get(id);
+    if (g) groups.set(id, { ...g, parts: [...g.parts, part] });
+    else groups.set(id, { ...spec, ...(f ?? {}), sourceOrg: f?.sourceOrg ?? spec.sourceOrg, parts: [part], partFiles: undefined });
+  }
+  return [...groups.values()];
+}
+/** 一層用到的全部 PMTiles 檔名（manifest 資產清單用）。 */
+export const ustSpecFiles = (spec: UstLayerSpec): string[] => [...new Set(ustFileGroups(spec).map((g) => g.file))];
 
 const ADMIN_FIELDS: Record<UstCc, readonly PhField[]> = {
   pr: [{ prop: "barrio", label: l3("區（Barrio）", "Barrio", "バリオ") }, { prop: "municipio", label: l3("市（Municipio）", "Municipio", "ムニシピオ") }],
@@ -391,14 +411,15 @@ function withLicenseNotes(spec: UstLayerSpec): UstLayerSpec {
   return extra.length ? { ...spec, legendNotes: [...spec.legendNotes, ...extra] } : spec;
 }
 
-export const UST_DATA_SPECS: readonly UstLayerSpec[] = [...specsFor("pr"), ...specsFor("gu")].map(withLicenseNotes);
+const w23 = (cc: UstCc) => w23SpecsFor(cc, { fields: ADMIN_FIELDS[cc], nearest: NEAREST, name: UST_NAME[cc] });
+export const UST_DATA_SPECS: readonly UstLayerSpec[] = [...specsFor("pr"), ...specsFor("gu"), ...w23("pr"), ...w23("gu")].map(withLicenseNotes);
 export const UST_SPEC_BY_KEY = Object.fromEntries(UST_DATA_SPECS.map((s) => [s.key, s])) as Readonly<Record<UstDataKey, UstLayerSpec>>;
 
 // ═════════════════════════ 圖層來源表（「說明・來源」） ═════════════════════════
 
 const st = (t: string | L3) => (typeof t === "string" ? t : { "zh-TW": t.zh, en: t.en, ja: t.ja });
-const srcRow = (org: string | L3, license: string | L3, url: string, notes?: readonly L3[]): LayerSourceInfo => ({
-  org: st(org), license: st(license), url, asOf: UST_FETCHED_AT, ...(notes?.length ? { notes: notes.map((n) => st(n) as never) } : {}), from: "popup",
+const srcRow = (org: string | L3, license: string | L3, url: string, notes?: readonly L3[], asOf: string = UST_FETCHED_AT): LayerSourceInfo => ({
+  org: st(org), license: st(license), url, asOf, ...(notes?.length ? { notes: notes.map((n) => st(n) as never) } : {}), from: "popup",
 });
 const CB = l3("U.S. Census Bureau，Cartographic Boundary Files 2024（500k）", "U.S. Census Bureau, Cartographic Boundary Files 2024 (500k)", "U.S. Census Bureau、Cartographic Boundary Files 2024（500k）");
 const CB_URL = "https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html";
@@ -411,5 +432,5 @@ export const UST_AREA_SOURCE: Record<UstAreaKey, { org: L3; license: L3; url: st
 /** 美國屬地 20 層來源表；layerSourceInfo.data.ts 展開進總表。 */
 export const UST_SOURCE_INFO: Record<string, LayerSourceInfo> = {
   ...Object.fromEntries(Object.entries(UST_AREA_SOURCE).map(([k, v]) => [k, srcRow(v.org, v.license, v.url, v.notes)])),
-  ...Object.fromEntries(UST_DATA_SPECS.map((sp) => [sp.key, srcRow(sp.sourceOrg, sp.license, sp.sourceUrl, [...sp.legendNotes, ...(sp.sourceNotes ?? [])])])),
+  ...Object.fromEntries(UST_DATA_SPECS.map((sp) => [sp.key, srcRow(sp.sourceOrg, sp.license, sp.sourceUrl, [...sp.legendNotes, ...(sp.sourceNotes ?? [])], sp.fetchedAt)])),
 };

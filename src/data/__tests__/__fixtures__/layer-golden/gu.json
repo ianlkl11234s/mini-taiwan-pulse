@@ -1,5 +1,5 @@
 {
-  "count": 10,
+  "count": 36,
   "gisLayers": {
     "guAdminBoundaries": {
       "layers": [
@@ -8,17 +8,110 @@
       ],
       "type": "guAdminBoundaries"
     },
+    "guAllRoads": {
+      "layers": [
+        "gu-all-roads-main-line",
+        "gu-all-roads-local-line"
+      ],
+      "type": "guAllRoads"
+    },
+    "guAssessedValue": {
+      "layers": [
+        "gu-assessed-value-fill"
+      ],
+      "type": "guAssessedValue"
+    },
+    "guBridges": {
+      "layers": [
+        "gu-bridges-line"
+      ],
+      "type": "guBridges"
+    },
+    "guBuildings": {
+      "layers": [
+        "gu-buildings-fill",
+        "gu-building-density-fill"
+      ],
+      "type": "guBuildings"
+    },
+    "guCareFacilities": {
+      "layers": [
+        "gu-care-facilities-circle"
+      ],
+      "type": "guCareFacilities"
+    },
+    "guChamorroLandTrust": {
+      "layers": [
+        "gu-chamorro-land-trust-circle",
+        "gu-chamorro-land-trust-fill"
+      ],
+      "type": "guChamorroLandTrust"
+    },
+    "guContours": {
+      "layers": [
+        "gu-contours-line"
+      ],
+      "type": "guContours"
+    },
+    "guEarthquakes": {
+      "layers": [
+        "gu-earthquakes-circle"
+      ],
+      "type": "guEarthquakes"
+    },
+    "guFederalAgencies": {
+      "layers": [
+        "gu-federal-agencies-circle"
+      ],
+      "type": "guFederalAgencies"
+    },
+    "guFireEms": {
+      "layers": [
+        "gu-fire-ems-circle"
+      ],
+      "type": "guFireEms"
+    },
     "guFuelStations": {
       "layers": [
         "gu-fuel-stations-circle"
       ],
       "type": "guFuelStations"
     },
+    "guLandUseApplications": {
+      "layers": [
+        "gu-land-use-applications-circle"
+      ],
+      "type": "guLandUseApplications"
+    },
+    "guLandslide": {
+      "layers": [
+        "gu-landslide-fill"
+      ],
+      "type": "guLandslide"
+    },
+    "guLegislativeDistricts": {
+      "layers": [
+        "gu-legislative-cd-line"
+      ],
+      "type": "guLegislativeDistricts"
+    },
+    "guLiquefaction": {
+      "layers": [
+        "gu-liquefaction-fill"
+      ],
+      "type": "guLiquefaction"
+    },
     "guMajorRoads": {
       "layers": [
         "gu-major-roads-line"
       ],
       "type": "guMajorRoads"
+    },
+    "guMedical": {
+      "layers": [
+        "gu-medical-circle"
+      ],
+      "type": "guMedical"
     },
     "guPetroleum": {
       "layers": [
@@ -27,6 +120,19 @@
         "gu-petroleum-fill"
       ],
       "type": "guPetroleum"
+    },
+    "guPlaceNames": {
+      "layers": [
+        "gu-place-names-circle"
+      ],
+      "type": "guPlaceNames"
+    },
+    "guPoliceJustice": {
+      "layers": [
+        "gu-courts-circle",
+        "gu-police-circle"
+      ],
+      "type": "guPoliceJustice"
     },
     "guPopulation": {
       "layers": [
@@ -58,6 +164,39 @@
       ],
       "type": "guRenewables"
     },
+    "guRiskIndex": {
+      "layers": [
+        "gu-risk-index-fill"
+      ],
+      "type": "guRiskIndex"
+    },
+    "guRoadFacilities": {
+      "layers": [
+        "gu-road-facilities-circle"
+      ],
+      "type": "guRoadFacilities"
+    },
+    "guSchools": {
+      "layers": [
+        "gu-schools-circle",
+        "gu-campuses-circle",
+        "gu-campuses-fill"
+      ],
+      "type": "guSchools"
+    },
+    "guSocioeconomic": {
+      "layers": [
+        "gu-socioeconomic-village-fill"
+      ],
+      "type": "guSocioeconomic"
+    },
+    "guTopoIndex": {
+      "layers": [
+        "gu-topo-index-fill",
+        "gu-topo-index-line"
+      ],
+      "type": "guTopoIndex"
+    },
     "guTransitStops": {
       "layers": [
         "gu-transit-stops-circle"
@@ -69,6 +208,35 @@
         "gu-transport-hubs-circle"
       ],
       "type": "guTransportHubs"
+    },
+    "guTsunamiWarning": {
+      "layers": [
+        "gu-tsunami-assembly-circle",
+        "gu-tsunami-zones-fill"
+      ],
+      "type": "guTsunamiWarning"
+    },
+    "guUasFacilityMap": {
+      "layers": [
+        "gu-uas-fill",
+        "gu-uas-line"
+      ],
+      "type": "guUasFacilityMap"
+    },
+    "guUrbanAreas": {
+      "layers": [
+        "gu-urban-areas-circle",
+        "gu-urban-areas-line",
+        "gu-urban-areas-fill"
+      ],
+      "type": "guUrbanAreas"
+    },
+    "guWildfirePerimeters": {
+      "layers": [
+        "gu-wildfire-circle",
+        "gu-wildfire-fill"
+      ],
+      "type": "guWildfirePerimeters"
     }
   },
   "overlays": {},
@@ -97,6 +265,353 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
+      }
+    ],
+    "guAllRoads": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "主要道路（二級）",
+            "value": "secondary"
+          },
+          {
+            "label": "一般巷道（放大後顯示）",
+            "value": "local"
+          },
+          {
+            "label": "匝道",
+            "value": "ramp"
+          },
+          {
+            "label": "私人道路",
+            "value": "private"
+          },
+          {
+            "label": "四輪傳動小徑",
+            "value": "trail"
+          },
+          {
+            "label": "步道、停車場通道、便道等",
+            "value": "minor_other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "secondary",
+          "local",
+          "ramp",
+          "private",
+          "trail",
+          "minor_other"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "guAssessedValue": [
+      {
+        "label": "指標",
+        "options": [
+          {
+            "label": "土地評定值總和",
+            "value": "land"
+          },
+          {
+            "label": "地塊數",
+            "value": "parcels"
+          }
+        ],
+        "type": "select",
+        "value": "land"
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "guBridges": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "橋梁路段（群眾圖資）",
+            "value": "bridge"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "bridge"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "guBuildings": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "格內 <10 棟",
+            "value": "g0"
+          },
+          {
+            "label": "10–49 棟",
+            "value": "g1"
+          },
+          {
+            "label": "50–149 棟",
+            "value": "g2"
+          },
+          {
+            "label": "≥150 棟",
+            "value": "g3"
+          },
+          {
+            "label": "建物輪廓（放大到街區才顯示）",
+            "value": "foot"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "g0",
+          "g1",
+          "g2",
+          "g3",
+          "foot"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      }
+    ],
+    "guCareFacilities": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "公衛與社福辦公據點",
+            "value": "office"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "office"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "guChamorroLandTrust": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "Chamorro 土地信託範圍",
+            "value": "trust"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "trust"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "guContours": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "計曲線（較粗）",
+            "value": "index"
+          },
+          {
+            "label": "首曲線",
+            "value": "minor"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "index",
+          "minor"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "guEarthquakes": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "深度 <30 公里",
+            "value": "shallow"
+          },
+          {
+            "label": "30–70 公里",
+            "value": "mid"
+          },
+          {
+            "label": "≥70 公里",
+            "value": "deep"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "shallow",
+          "mid",
+          "deep"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "guFederalAgencies": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "聯邦機關",
+            "value": "agency"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "agency"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "guFireEms": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "消防與緊急救護站",
+            "value": "fire"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "fire"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "guFuelStations": [
@@ -142,6 +657,141 @@
         "valueText": "1.0"
       }
     ],
+    "guLandUseApplications": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "分區變更",
+            "value": "zone"
+          },
+          {
+            "label": "限制變通",
+            "value": "variance"
+          },
+          {
+            "label": "條件式使用",
+            "value": "conditional"
+          },
+          {
+            "label": "土地分割",
+            "value": "subdivision"
+          },
+          {
+            "label": "開發計畫、總體計畫",
+            "value": "plan"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "zone",
+          "variance",
+          "conditional",
+          "subdivision",
+          "plan"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "guLandslide": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "很高",
+            "value": "veryhigh"
+          },
+          {
+            "label": "高",
+            "value": "high"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "veryhigh",
+          "high"
+        ]
+      },
+      {
+        "label": "透明度 0.65",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.65,
+        "valueText": "0.65"
+      }
+    ],
+    "guLegislativeDistricts": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "聯邦眾議院代表選區（全島單一席）",
+            "value": "cd"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "cd"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "guLiquefaction": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "很高",
+            "value": "veryhigh"
+          },
+          {
+            "label": "高",
+            "value": "high"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "veryhigh",
+          "high"
+        ]
+      },
+      {
+        "label": "透明度 0.65",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.65,
+        "valueText": "0.65"
+      }
+    ],
     "guMajorRoads": [
       {
         "label": "類別",
@@ -166,6 +816,49 @@
         "valueText": "0.85"
       }
     ],
+    "guMedical": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "醫院",
+            "value": "hospital"
+          },
+          {
+            "label": "社區健康中心",
+            "value": "health_center"
+          },
+          {
+            "label": "愛滋照護單位",
+            "value": "hiv"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "hospital",
+          "health_center",
+          "hiv"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "guPetroleum": [
       {
         "label": "類別",
@@ -188,6 +881,97 @@
           "terminal",
           "storage_tank",
           "pipeline"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "guPlaceNames": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "聚落、行政與軍事地名",
+            "value": "settlement"
+          },
+          {
+            "label": "河流與水體",
+            "value": "water"
+          },
+          {
+            "label": "地形",
+            "value": "land"
+          },
+          {
+            "label": "海岸與島嶼",
+            "value": "coast"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "settlement",
+          "water",
+          "land",
+          "coast"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "guPoliceJustice": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "警察據點",
+            "value": "police"
+          },
+          {
+            "label": "法院",
+            "value": "courthouse"
+          },
+          {
+            "label": "矯正機構",
+            "value": "correctional"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "police",
+          "courthouse",
+          "correctional"
         ]
       },
       {
@@ -359,6 +1143,167 @@
         "valueText": "1.0"
       }
     ],
+    "guRiskIndex": [
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "guRoadFacilities": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "停車場",
+            "value": "parking"
+          },
+          {
+            "label": "行人穿越處",
+            "value": "crossing"
+          },
+          {
+            "label": "交通號誌",
+            "value": "signals"
+          },
+          {
+            "label": "休息區",
+            "value": "rest"
+          },
+          {
+            "label": "收費站",
+            "value": "toll"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "parking",
+          "crossing",
+          "signals",
+          "rest",
+          "toll"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "guSchools": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "公立中小學",
+            "value": "public_k12"
+          },
+          {
+            "label": "大專院校",
+            "value": "college"
+          },
+          {
+            "label": "大專校地",
+            "value": "campus"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "public_k12",
+          "college",
+          "campus"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "guSocioeconomic": [
+      {
+        "label": "指標",
+        "options": [
+          {
+            "label": "人口",
+            "value": "population"
+          },
+          {
+            "label": "年齡中位數",
+            "value": "age"
+          },
+          {
+            "label": "家戶數",
+            "value": "households"
+          }
+        ],
+        "type": "select",
+        "value": "population"
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "guTopoIndex": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "1:24,000",
+            "value": "s24"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "s24"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
     "guTransitStops": [
       {
         "label": "類別",
@@ -424,6 +1369,159 @@
           "port",
           "marina",
           "boat_ramp"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "guTsunamiWarning": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "海嘯避難集合點",
+            "value": "assembly"
+          },
+          {
+            "label": "疏散區",
+            "value": "evac"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "assembly",
+          "evac"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "guUasFacilityMap": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "上限 0 呎（需另行申請）",
+            "value": "z"
+          },
+          {
+            "label": "50–150 呎",
+            "value": "low"
+          },
+          {
+            "label": "200–300 呎",
+            "value": "mid"
+          },
+          {
+            "label": "400 呎",
+            "value": "high"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "z",
+          "low",
+          "mid",
+          "high"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "guUrbanAreas": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "2020 普查都市區",
+            "value": "urban"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "urban"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "guWildfirePerimeters": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "人為起火",
+            "value": "human"
+          },
+          {
+            "label": "起火原因未定",
+            "value": "unknown"
+          },
+          {
+            "label": "其他原因、未填",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "human",
+          "unknown",
+          "other_brand"
         ]
       },
       {

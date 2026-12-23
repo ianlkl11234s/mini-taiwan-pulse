@@ -684,5 +684,9 @@
   "theme.調查站位": "Survey Sites",
   "theme.海域管理": "Marine Management",
   "theme.事業單位": "Establishments",
-  "theme.動物服務": "Animal Services"
+  "theme.動物服務": "Animal Services",
+  "theme.警政司法": "Police & Justice",
+  "theme.聯邦機關": "Federal Agencies",
+  "theme.地名 Gazetteer": "Place Names",
+  "theme.海嘯": "Tsunami"
 }

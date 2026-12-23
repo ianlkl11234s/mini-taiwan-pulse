@@ -534,6 +534,14 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     "人口社經",
     "交通",
     "能源",
+    "海洋",
+    "災害",
+    "教育",
+    "醫療",
+    "社福長照",
+    "消防",
+    "民防避難",
+    "執法治安",
   ],
   GU: [
     // 關島（2026-11-25 第 0–1 波；title 沿用台灣主題中文短名，比照印尼）
@@ -541,6 +549,12 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     "人口社經",
     "交通",
     "能源",
+    "災害",
+    "教育",
+    "醫療",
+    "社福長照",
+    "消防",
+    "執法治安",
   ],
   NO: [
     // 挪威（2026-12-01 第 0、1、3–7 波；title 沿用台灣主題中文短名，比照泰國、印尼）
@@ -7308,19 +7322,29 @@ const THEME_CATALOG: ThemeDef[] = [
   },
 
   // ───────────────────────────────────────────────────────────────
-  // 🇵🇷 波多黎各（2026-11-25 第 0–1 波：行政邊界、人口、交通、能源；群組比照印尼）
+  // 🇵🇷 波多黎各、🇬🇺 關島（第 0–3 波；主題分組比照美國）
   // ───────────────────────────────────────────────────────────────
   {
     title: "底圖",
     country: "PR",
     defaultCollapsed: true,
-    groups: [{ title: "行政邊界", layers: [fromManifest("prAdminBoundaries")] }],
+    groups: [
+      { title: "行政邊界", layers: [fromManifest("prAdminBoundaries")] },
+      { title: "地名 Gazetteer", layers: [fromManifest("prPlaceNames")] },
+      { title: "地形", layers: [fromManifest("prContours")] },
+      { title: "歷史地圖", layers: [fromManifest("prTopoIndex")] },
+    ],
   },
   {
     title: "人口社經",
     country: "PR",
     defaultCollapsed: true,
-    groups: [{ title: "人口分布", layers: [fromManifest("prPopulation")] }],
+    groups: [
+      { title: "人口分布", layers: [fromManifest("prPopulation")] },
+      { title: "社經", layers: [fromManifest("prSocioeconomic")] },
+      { title: "都市紋理", layers: [fromManifest("prBuildings"), fromManifest("prUrbanAreas")] },
+      { title: "選區", layers: [fromManifest("prLegislativeDistricts"), fromManifest("prGovernor2024")] },
+    ],
   },
   {
     title: "交通",
@@ -7329,7 +7353,10 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "場站", layers: [fromManifest("prTransitStops")] },
       { title: "樞紐節點", layers: [fromManifest("prTransportHubs")] },
-      { title: "路網", layers: [fromManifest("prMajorRoads")] },
+      { title: "路網", layers: [fromManifest("prMajorRoads"), fromManifest("prAllRoads"), fromManifest("prRoadFacilities"), fromManifest("prTrafficVolume")] },
+      { title: "橋梁", layers: [fromManifest("prBridges")] },
+      { title: "事故", layers: [fromManifest("prFatalCrashes")] },
+      { title: "空域", layers: [fromManifest("prUasFacilityMap")] },
     ],
   },
   {
@@ -7344,21 +7371,98 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "石化 · 油氣", layers: [fromManifest("prPetroleum")] },
     ],
   },
+  {
+    title: "海洋",
+    country: "PR",
+    defaultCollapsed: true,
+    groups: [
+      { title: "海域管理", layers: [fromManifest("prMarineProtected")] },
+    ],
+  },
+  {
+    title: "災害",
+    country: "PR",
+    defaultCollapsed: true,
+    groups: [
+      { title: "風險指數", layers: [fromManifest("prRiskIndex"), fromManifest("prFemaHistory")] },
+      { title: "地質", layers: [fromManifest("prEarthquakes"), fromManifest("prLandslideSusceptibility")] },
+      { title: "氣象災害", layers: [fromManifest("prStormEvents"), fromManifest("prHurricaneTracks")] },
+      { title: "海嘯", layers: [fromManifest("prTsunamiWarning")] },
+      { title: "野火", layers: [fromManifest("prWildfirePerimeters")] },
+    ],
+  },
+  {
+    title: "教育",
+    country: "PR",
+    defaultCollapsed: true,
+    groups: [
+      { title: "學校", layers: [fromManifest("prSchools")] },
+    ],
+  },
+  {
+    title: "醫療",
+    country: "PR",
+    defaultCollapsed: true,
+    groups: [
+      { title: "點位", layers: [fromManifest("prMedical")] },
+    ],
+  },
+  {
+    title: "社福長照",
+    country: "PR",
+    defaultCollapsed: true,
+    groups: [
+      { title: "長照住宿", layers: [fromManifest("prCareFacilities")] },
+    ],
+  },
+  {
+    title: "消防",
+    country: "PR",
+    defaultCollapsed: true,
+    groups: [
+      { title: "點位", layers: [fromManifest("prFireEms")] },
+    ],
+  },
+  {
+    title: "民防避難",
+    country: "PR",
+    defaultCollapsed: true,
+    groups: [
+      { title: "避難", layers: [fromManifest("prShelters")] },
+    ],
+  },
+  {
+    title: "執法治安",
+    country: "PR",
+    defaultCollapsed: true,
+    groups: [
+      { title: "警政司法", layers: [fromManifest("prPoliceJustice"), fromManifest("prCrimeStats")] },
+    ],
+  },
 
-  // ───────────────────────────────────────────────────────────────
-  // 🇬🇺 關島（2026-11-25 第 0–1 波：行政邊界、人口、交通、能源；群組比照印尼）
-  // ───────────────────────────────────────────────────────────────
   {
     title: "底圖",
     country: "GU",
     defaultCollapsed: true,
-    groups: [{ title: "行政邊界", layers: [fromManifest("guAdminBoundaries")] }],
+    groups: [
+      { title: "行政邊界", layers: [fromManifest("guAdminBoundaries")] },
+      { title: "地名 Gazetteer", layers: [fromManifest("guPlaceNames")] },
+      { title: "地形", layers: [fromManifest("guContours")] },
+      { title: "歷史地圖", layers: [fromManifest("guTopoIndex")] },
+    ],
   },
   {
     title: "人口社經",
     country: "GU",
     defaultCollapsed: true,
-    groups: [{ title: "人口分布", layers: [fromManifest("guPopulation")] }],
+    groups: [
+      { title: "人口分布", layers: [fromManifest("guPopulation")] },
+      { title: "社經", layers: [fromManifest("guSocioeconomic")] },
+      { title: "住宅", layers: [fromManifest("guAssessedValue")] },
+      { title: "都市紋理", layers: [fromManifest("guBuildings"), fromManifest("guUrbanAreas")] },
+      { title: "選區", layers: [fromManifest("guLegislativeDistricts")] },
+      { title: "政策分區", layers: [fromManifest("guChamorroLandTrust"), fromManifest("guLandUseApplications")] },
+    ],
   },
   {
     title: "交通",
@@ -7367,7 +7471,9 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "場站", layers: [fromManifest("guTransitStops")] },
       { title: "樞紐節點", layers: [fromManifest("guTransportHubs")] },
-      { title: "路網", layers: [fromManifest("guMajorRoads")] },
+      { title: "路網", layers: [fromManifest("guMajorRoads"), fromManifest("guAllRoads"), fromManifest("guRoadFacilities")] },
+      { title: "橋梁", layers: [fromManifest("guBridges")] },
+      { title: "空域", layers: [fromManifest("guUasFacilityMap")] },
     ],
   },
   {
@@ -7380,6 +7486,58 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "再生能源", layers: [fromManifest("guRenewables")] },
       { title: "石化 · 加油站", layers: [fromManifest("guFuelStations")] },
       { title: "石化 · 油氣", layers: [fromManifest("guPetroleum")] },
+    ],
+  },
+  {
+    title: "災害",
+    country: "GU",
+    defaultCollapsed: true,
+    groups: [
+      { title: "風險指數", layers: [fromManifest("guRiskIndex")] },
+      { title: "地質", layers: [fromManifest("guEarthquakes"), fromManifest("guLiquefaction"), fromManifest("guLandslide")] },
+      { title: "海嘯", layers: [fromManifest("guTsunamiWarning")] },
+      { title: "野火", layers: [fromManifest("guWildfirePerimeters")] },
+    ],
+  },
+  {
+    title: "教育",
+    country: "GU",
+    defaultCollapsed: true,
+    groups: [
+      { title: "學校", layers: [fromManifest("guSchools")] },
+    ],
+  },
+  {
+    title: "醫療",
+    country: "GU",
+    defaultCollapsed: true,
+    groups: [
+      { title: "點位", layers: [fromManifest("guMedical")] },
+    ],
+  },
+  {
+    title: "社福長照",
+    country: "GU",
+    defaultCollapsed: true,
+    groups: [
+      { title: "長照住宿", layers: [fromManifest("guCareFacilities")] },
+    ],
+  },
+  {
+    title: "消防",
+    country: "GU",
+    defaultCollapsed: true,
+    groups: [
+      { title: "點位", layers: [fromManifest("guFireEms")] },
+    ],
+  },
+  {
+    title: "執法治安",
+    country: "GU",
+    defaultCollapsed: true,
+    groups: [
+      { title: "警政司法", layers: [fromManifest("guPoliceJustice")] },
+      { title: "聯邦機關", layers: [fromManifest("guFederalAgencies")] },
     ],
   },
 
@@ -8112,6 +8270,14 @@ const THEME_MACRO_GROUPS: Readonly<Record<ThemeScope, Readonly<Record<string, La
     "人口社經": "city",
     "交通": "city",
     "能源": "environment",
+    "海洋": "environment",
+    "災害": "safety",
+    "教育": "publicLife",
+    "醫療": "safety",
+    "社福長照": "publicLife",
+    "消防": "safety",
+    "民防避難": "safety",
+    "執法治安": "safety",
   },
   NL: {
     // 荷蘭主題 title＝台灣主題中文短名，大分類同愛沙尼亞。
@@ -8431,6 +8597,12 @@ const THEME_MACRO_GROUPS: Readonly<Record<ThemeScope, Readonly<Record<string, La
     "人口社經": "city",
     "交通": "city",
     "能源": "environment",
+    "災害": "safety",
+    "教育": "publicLife",
+    "醫療": "safety",
+    "社福長照": "publicLife",
+    "消防": "safety",
+    "執法治安": "safety",
   },
   CN: {
     // 中國主題 title＝台灣主題中文短名，大分類同台灣對應主題（比照菲律賓）。
@@ -8796,6 +8968,14 @@ const THEME_NAMES: Readonly<Record<ThemeScope, Readonly<Record<string, ThemeName
     "人口社經": { zh: "人口社經", sub: "People" },
     "交通": { zh: "交通", sub: "Transport" },
     "能源": { zh: "能源", sub: "Energy" },
+    "海洋": { zh: "海洋", sub: "Marine" },
+    "災害": { zh: "災害", sub: "Hazard" },
+    "教育": { zh: "教育", sub: "Education" },
+    "醫療": { zh: "醫療", sub: "Medical" },
+    "社福長照": { zh: "社福長照", sub: "Welfare" },
+    "消防": { zh: "消防", sub: "Fire & Rescue" },
+    "民防避難": { zh: "民防避難", sub: "Civil Defense" },
+    "執法治安": { zh: "執法治安", sub: "Law & Order" },
   },
   NL: {
     // 荷蘭主題副標用英文（比照愛沙尼亞）
@@ -9114,6 +9294,12 @@ const THEME_NAMES: Readonly<Record<ThemeScope, Readonly<Record<string, ThemeName
     "人口社經": { zh: "人口社經", sub: "People" },
     "交通": { zh: "交通", sub: "Transport" },
     "能源": { zh: "能源", sub: "Energy" },
+    "災害": { zh: "災害", sub: "Hazard" },
+    "教育": { zh: "教育", sub: "Education" },
+    "醫療": { zh: "醫療", sub: "Medical" },
+    "社福長照": { zh: "社福長照", sub: "Welfare" },
+    "消防": { zh: "消防", sub: "Fire & Rescue" },
+    "執法治安": { zh: "執法治安", sub: "Law & Order" },
   },
   CN: {
     // 中國主題副標用英文（比照菲律賓）

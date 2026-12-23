@@ -2,9 +2,10 @@ import { extensibleRecord } from "../../countries/slots";
 import { US_DATA_PANELS, UsAdminBoundariesPanel, UsCountyHousingPanel, UsCountyRiskPanel, UsCountyBusinessPanel, UsCountyLivestockPanel, UsCountySocioeconomicPanel, UsNibrsCountyPanel, UsPresident2024Panel, UsLegislativePanel, UsPopulationPanel } from "./usPanels";
 import { US_DATA_SPECS } from "../../data/usDataLayers";
 import type { UsDataKey } from "../../data/usDataKeys";
-import { UST_AREA_PANELS, UST_DATA_PANELS } from "./ustPanels";
+import { UST_AREA_PANELS, UST_DATA_PANELS, UST_METRIC_PANELS } from "./ustPanels";
 import { UST_DATA_SPECS } from "../../data/ustDataLayers";
-import type { UstDataKey } from "../../data/ustDataKeys";
+import { UST_METRIC_SPECS } from "../../data/ustMetricLayers";
+import type { UstDataKey, UstMetricKey } from "../../data/ustDataKeys";
 import type { PackPopupType } from "../../countries/packKeys";
 import { RegionalStatisticsPanel } from "./regionalStatisticsPanel";
 import { HistoricalFlightTrailPanel } from "./historicalFlightPanels";
@@ -202,6 +203,7 @@ export const PANEL_REGISTRY: Partial<Record<FeatureInfo["layerType"], FC<PanelPr
   ...US_DATA_PANELS,
   ...UST_AREA_PANELS,
   ...UST_DATA_PANELS,
+  ...UST_METRIC_PANELS,
   submarineCable: SubmarineCablePanel,
   landingStation: LandingStationPanel,
   internetExchangePoint: InternetExchangePointPanel,
@@ -681,6 +683,7 @@ export const HEADER_LABELS = extensibleRecord("featureHeaderLabels", {
   prPopulation: "人口密度 Population Density",
   guPopulation: "人口密度 Population Density",
   ...UST_HEADER_LABELS,
+  ...Object.fromEntries(UST_METRIC_SPECS.map((s) => [s.key, `${s.titleFallback.zh} ${s.titleFallback.en}`])) as Record<UstMetricKey, string>,
   jpWaterFloodHazard: "洪水浸水想定（最大規模）",
   soilLiquefactionPotential: "土壤液化潛勢",
   weakSoilClay0To5: "弱層黏土 0–5m",

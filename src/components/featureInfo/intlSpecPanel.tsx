@@ -61,6 +61,7 @@ function formatValue(f: PhField, props: Record<string, unknown>, locale: string)
   if (isRedactedField(f, props)) return locale === "en" ? REDACTED_TEXT.en : locale === "ja" ? REDACTED_TEXT.ja : REDACTED_TEXT.zh;
   const raw = EMPTY_TOKENS.has(caText(props[f.prop])) ? "" : props[f.prop];
   if (f.unlessSameAs && caText(raw) === caText(props[f.unlessSameAs])) return "";
+  if (f.format) return caText(raw) ? f.format(caText(raw), locale) : "";
   if (f.kind === "year") {
     // GFI 數值欄是字串（'2004.0'）：轉數字後取整，不加千分位
     const n = Number(caText(raw));

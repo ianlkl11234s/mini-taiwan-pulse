@@ -15,7 +15,7 @@ import type { BnDataKey } from "../countries/bn/keys";
 import type { MyDataKey } from "../countries/my/keys";
 import type { PackLayerKey, PackPopupType } from "../countries/packKeys";
 import type { UsDataKey } from '../data/usDataKeys';
-import type { UstAreaKey, UstDataKey } from '../data/ustDataKeys';
+import type { UstAreaKey, UstDataKey, UstMetricKey } from '../data/ustDataKeys';
 import type { JpLayerKey } from "../countries/jp/keys";
 import type { IdLayerKey } from "../countries/id/keys";
 import type { VnLayerKey } from "../countries/vn/keys";
@@ -520,7 +520,7 @@ export type ExpandableLayerKey =
   | CnDataKey | CnRasterKey
   | CaWaveKey
   // 國家包的圖層（是否可展開由 manifest 的 expandable 決定）
-  | UstAreaKey | UstDataKey
+  | UstAreaKey | UstDataKey | UstMetricKey
   | "usAdminBoundaries" | "usPopulation" | "usCountySocioeconomic" | "usCountyHousing" | "usNibrsCounty" | "usPresident2024" | "usCountyRisk" | "usCountyBusiness" | "usCountyLivestock" | "usLegislativeDistricts" | UsDataKey
   | PackLayerKey;
 
@@ -1159,7 +1159,7 @@ export interface FeatureInfo {
     // 與 Agent 協作：暫時分析結果（MainMapConnection 點擊 → 停靠面板；非 manifest 圖層）
     | "analysisResult"
     // 搬進國家包的 popup 類型（各國 popupTypes.ts，codemod 產生）
-    | UstAreaKey | UstDataKey
+    | UstAreaKey | UstDataKey | UstMetricKey
     | "usAdminBoundaries" | "usPopulation" | "usCountySocioeconomic" | "usCountyHousing" | "usNibrsCounty" | "usPresident2024" | "usCountyRisk" | "usCountyBusiness" | "usCountyLivestock" | "usLegislativeDistricts" | UsDataKey
     | PackPopupType;
   properties: Record<string, unknown>;
@@ -1169,7 +1169,7 @@ export interface FeatureInfo {
 
 // ── 圖層控制 ──
 
-export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKey | NlDataKey | ChDataKey | LuDataKey | AtDataKey | FiDataKey | DkDataKey | MtDataKey | SgDataKey | KhLayerKey | TlDataKey | BnDataKey | MyDataKey | UstAreaKey | UstDataKey | KrDataKey | IeDataKey | PhDataKey | PhRasterKey | VnDataKey | VnRasterKey | ThDataKey | ThRasterKey | IdDataKey | IdRasterKey | CnDataKey | CnRasterKey | CaWaveKey | ComparisonStatisticsLayerKey | LaborStatisticsLayerKey | EnvironmentStatisticsLayerKey | DemographicsStatisticsLayerKey | AddictionStatisticsLayerKey | LandslideStatisticsLayerKey | AtlasStatisticsLayerKey | GbLayerKey | IeLayerKey | KrLayerKey | CaLayerKey | ThLayerKey | PhLayerKey | VnLayerKey | IdLayerKey | JpLayerKey | FrLayerKey, boolean> {
+export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKey | NlDataKey | ChDataKey | LuDataKey | AtDataKey | FiDataKey | DkDataKey | MtDataKey | SgDataKey | KhLayerKey | TlDataKey | BnDataKey | MyDataKey | UstAreaKey | UstDataKey | UstMetricKey | KrDataKey | IeDataKey | PhDataKey | PhRasterKey | VnDataKey | VnRasterKey | ThDataKey | ThRasterKey | IdDataKey | IdRasterKey | CnDataKey | CnRasterKey | CaWaveKey | ComparisonStatisticsLayerKey | LaborStatisticsLayerKey | EnvironmentStatisticsLayerKey | DemographicsStatisticsLayerKey | AddictionStatisticsLayerKey | LandslideStatisticsLayerKey | AtlasStatisticsLayerKey | GbLayerKey | IeLayerKey | KrLayerKey | CaLayerKey | ThLayerKey | PhLayerKey | VnLayerKey | IdLayerKey | JpLayerKey | FrLayerKey, boolean> {
   usAdminBoundaries: boolean;
   usPopulation: boolean;
   usCountySocioeconomic: boolean;
