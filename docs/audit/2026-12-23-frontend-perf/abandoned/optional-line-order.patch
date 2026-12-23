@@ -1,0 +1,22 @@
+--- a/src/territory/useTerritoryGridLayer.ts
++++ b/src/territory/useTerritoryGridLayer.ts
+@@ -52,6 +52,9 @@
+ };
+ export const TERRITORY_FILL_LAYER = SETS.grid.fill;
+ const layersOf = (ls: LayerSet) => [ls.fill, ls.hatch, ls.line, ls.selected] as const;
++
++/** 同 townProfileHexLayer 的 L_MASK（那支是延後載入的 chunk，不從那裡 import） */
++const TOWN_PROFILE_MASK_LAYER = "townprofile-mask";
+ 
+ function safeIsStyleLoaded(map: MapboxMap): boolean {
+   try { return map.isStyleLoaded(); } catch { return false; }
+@@ -180,7 +183,8 @@
+       if (!map.getSource(ls.source)) {
+         map.addSource(ls.source, { type: PMTILES_SOURCE_TYPE, url: mode === "grid" ? TERRITORY_PMTILES_URL : TERRITORY_ADMIN_PMTILES_URL, minzoom: 4, maxzoom: 12 } as never);
+       }
+-      const before = firstSymbolLayerId(map);
++      // 鄉鎮檔案的六角格可能先掛好（它不等圖磚載完）：格子與界線插在它的遮罩底下，不蓋過六角格
++      const before = map.getLayer(TOWN_PROFILE_MASK_LAYER) ? TOWN_PROFILE_MASK_LAYER : firstSymbolLayerId(map);
+       const base = gridBase(paintRef.current.isDark);
+       const src = { source: ls.source, "source-layer": ls.sourceLayer } as const;
+       if (!map.getLayer(ls.fill)) {
