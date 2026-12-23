@@ -48,6 +48,9 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 
 | 期限 | 事項 | 誰 | BACKLOG |
 |---|---|---|---|
+| 2026-12-24（09:30 後），再看一次 2026-12-26 | VM 排程修補（gis-agent-system #177，12-23 17:51 裝上）第一天：(1) `pulse_receipt.py list` 有 07:45 巡檢、09:07 審查、每小時 :20 監看說明的收據，巡檢 08:20 後變 `succeeded`；(2) 12-26 前沒有多出來的 `duplicate trigger ignored`；(3) `pulse-status` 仍寫「8 條觸發全部一致」。不對就照 `~/spatial-ai-lab/F/run.yjrhtWvj/out/ops/VM_ROLLOUT.md` 回退，備份 `~/.local/state/pulse-patrol/backup-20261223T095134Z` | Claude | VMOPS-1 |
+| 2026-12-28（06:40 後），第二次 2027-01-04 | 「資料更新推播」影子比對：唯讀重算一次，不發通知，步驟在上述 `VM_ROLLOUT.md` 最後一節。連兩個週一一致才問站主要不要讓執行器接手 | Claude | VMOPS-1 |
+| 每週一次，下次 2026-12-30 | 每天的程式審查紀錄合進 master：從 `reports/code-review-20261118` 開整合分支再開 PR（gis-agent-system #179 是範例）。直接合會帶回 master 已清掉的衝突記號，合前先搜 `<<<<<<<` | Claude | VMOPS-1 |
 | 2026-12-23（03:00 歸檔後） | 桃園市自建水位站 taoyuan_water_level 第一天（collectors `41bf4923`，12-22 14:10 部署 pulse-host；gis-platform mig 594 已套用）：S3 `taoyuan_water_level/archives/2026-12-22.tar.gz` 存在；`GIS/_handoff/check-taoyuan-water.sh` 每 10 分鐘一輪、錯誤 0；隔天再看 03:58 清理排程 `cleanup-taoyuan-water-level` 成功 | Claude | CHK-1223 |
 | 2026-12-23（05:34 後） | 集會與活動排程第一次自動跑：HiCloud VM `/var/log/activity-sports/gatherings.log` 有 `gatherings: ok`、R2 `live/tw/public_gatherings/layer.geojson` 的 `meta.generated_at` 是當天、五個來源都 ok；健康報告 `public_gatherings` 為綠 | Claude | MON-SIGNALS |
 | 2026-12-23 | 監看模式兩條新排程的第一天：(1) 停水收集器 water_outage（collectors 45a6a89，12-22 13:36 部署 pulse-host、首筆 57 件／35,128 戶）：`public.get_water_outage_28d()` 每小時一列、沒有缺時段，S3 有當日歸檔；(2) delegate-box `monitor-brief.sh`：每小時 :20、07:10、17:40 都有紀錄，`monitor-brief.log` 有 uploaded、一天呼叫不超過 8 次，`https://monitor-brief.itsmigu.com/ai-brief.json` 回 200 | Claude | MON-FEEDS、CHK-1223 |
