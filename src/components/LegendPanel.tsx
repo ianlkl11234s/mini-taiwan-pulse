@@ -1,6 +1,6 @@
 import { countrySlot, slottedList } from "../countries/slots";
 import { US_DATA_KEYS } from "../data/usDataKeys";
-import { UsAdminBoundariesLegend, UsCountyHousingLegend, UsCountyRiskLegend, UsCountySocioeconomicLegend, UsDataLegend, UsNibrsCountyLegend, UsPresident2024Legend, UsLegislativeLegend, UsPopulationLegend } from "./legend/usLegends";
+import { UsAdminBoundariesLegend, UsCountyHousingLegend, UsCountyRiskLegend, UsCountyBusinessLegend, UsCountyLivestockLegend, UsCountySocioeconomicLegend, UsDataLegend, UsNibrsCountyLegend, UsPresident2024Legend, UsLegislativeLegend, UsPopulationLegend } from "./legend/usLegends";
 import { UST_DATA_KEYS } from "../data/ustDataKeys";
 import { UstAdminBoundariesLegend, UstDataLegend, UstPopulationLegend } from "./legend/ustLegends";
 import { COMPARISON_ENABLED_RECIPES } from "../data/comparisonStatisticsRecipes";
@@ -350,6 +350,8 @@ export const LEGEND_REGISTRY: LegendEntry[] = slottedList<LegendEntry>("legends"
   { id: "usCountySocioeconomic", render: () => <UsCountySocioeconomicLegend /> },
   { id: "usCountyHousing", render: () => <UsCountyHousingLegend /> },
   { id: "usCountyRisk", render: () => <UsCountyRiskLegend /> },
+  { id: "usCountyBusiness", render: () => <UsCountyBusinessLegend /> },
+  { id: "usCountyLivestock", render: () => <UsCountyLivestockLegend /> },
   { id: "usNibrsCounty", render: () => <UsNibrsCountyLegend /> },
   { id: "usPresident2024", render: () => <UsPresident2024Legend /> },
   { id: "usLegislativeDistricts", render: () => <UsLegislativeLegend /> },

@@ -17798,6 +17798,13 @@
    "s3_key": "deploy-assets/world/us_amtrak_routes.pmtiles"
   },
   {
+   "path": "public/world/us_animal_services.pmtiles",
+   "bytes": 39243231,
+   "sha256": "b5484f7fa41c57ba1b11aa186773af3173ea0841149203a24488cf030ae32d70",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/us_animal_services.pmtiles"
+  },
+  {
    "path": "public/world/us_antenna_structures.pmtiles",
    "bytes": 45417007,
    "sha256": "3769711d326a28c7bd38899e0d694925bc45009087540c76729e42aa86d0f001",
@@ -17868,11 +17875,32 @@
    "s3_key": "deploy-assets/world/us_childcare.pmtiles"
   },
   {
+   "path": "public/world/us_coastal_survey_sites.pmtiles",
+   "bytes": 972754,
+   "sha256": "344744db9e8f826e267af156acd579074cff3e5a139eaf0c2ca7e5271dc9340b",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/us_coastal_survey_sites.pmtiles"
+  },
+  {
+   "path": "public/world/us_county_business.pmtiles",
+   "bytes": 5757368,
+   "sha256": "64e9be8fdf7408f538485fc62f54a089d677a566a90b2f65ceda14e1b7c8c329",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/us_county_business.pmtiles"
+  },
+  {
    "path": "public/world/us_county_housing.pmtiles",
    "bytes": 9340952,
    "sha256": "e75fb580acf03ce7bd01fc366f5eadffec362c32ca6666c4e449c46a5b09fa09",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/us_county_housing.pmtiles"
+  },
+  {
+   "path": "public/world/us_county_livestock.pmtiles",
+   "bytes": 5896468,
+   "sha256": "680f1a992dcd1147bed3cb5d0df0b660bf22df4ecfff4afb3c40f207da2d5dc8",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/us_county_livestock.pmtiles"
   },
   {
    "path": "public/world/us_county_risk.pmtiles",
@@ -18057,6 +18085,20 @@
    "s3_key": "deploy-assets/world/us_long_term_care.pmtiles"
   },
   {
+   "path": "public/world/us_marine_environment.pmtiles",
+   "bytes": 6476115,
+   "sha256": "99c18f409f85c7816904913ab1dca7a8c834c87012d8107f5977298f4b6f5627",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/us_marine_environment.pmtiles"
+  },
+  {
+   "path": "public/world/us_marine_protected.pmtiles",
+   "bytes": 14130876,
+   "sha256": "ad908702c028bbd8026b9859c2e54888d54e9e07ed98bb581357f656a11b7b58",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/us_marine_protected.pmtiles"
+  },
+  {
    "path": "public/world/us_monitoring_stations.pmtiles",
    "bytes": 15109027,
    "sha256": "6053c619d18869ce8b811edfd96dde327cd45d796361136ffaa9f1533f9697e8",
@@ -18232,6 +18274,13 @@
    "s3_key": "deploy-assets/world/us_shelters.pmtiles"
   },
   {
+   "path": "public/world/us_slaughter_establishments.pmtiles",
+   "bytes": 2007994,
+   "sha256": "a1a19eac5c1b56482783a6abb1c0b2df15d6ec488baef843af908645e1a9e864",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/us_slaughter_establishments.pmtiles"
+  },
+  {
    "path": "public/world/us_snap_retailers.pmtiles",
    "bytes": 53862198,
    "sha256": "680ada8392e66220f556849ea81121ef744cde66cd35bd2a3fbc1e2e46cf7501",
@@ -18286,6 +18335,13 @@
    "sha256": "9f84a4f6cdf1e88690fb73e7b0d40ab0d993d888047edc0df5b344784aa16ab0",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/us_transport_hubs.pmtiles"
+  },
+  {
+   "path": "public/world/us_tri_manufacturing.pmtiles",
+   "bytes": 14513358,
+   "sha256": "68eddcf2c902a1b48062bbe0587b8c6cb0ff62240134a47181fa64809c74c607",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/us_tri_manufacturing.pmtiles"
   },
   {
    "path": "public/world/us_tribal_areas.pmtiles",

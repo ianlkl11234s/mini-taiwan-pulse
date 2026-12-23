@@ -1,5 +1,5 @@
 import { extensibleRecord } from "../../countries/slots";
-import { US_DATA_PANELS, UsAdminBoundariesPanel, UsCountyHousingPanel, UsCountyRiskPanel, UsCountySocioeconomicPanel, UsNibrsCountyPanel, UsPresident2024Panel, UsLegislativePanel, UsPopulationPanel } from "./usPanels";
+import { US_DATA_PANELS, UsAdminBoundariesPanel, UsCountyHousingPanel, UsCountyRiskPanel, UsCountyBusinessPanel, UsCountyLivestockPanel, UsCountySocioeconomicPanel, UsNibrsCountyPanel, UsPresident2024Panel, UsLegislativePanel, UsPopulationPanel } from "./usPanels";
 import { US_DATA_SPECS } from "../../data/usDataLayers";
 import type { UsDataKey } from "../../data/usDataKeys";
 import { UST_AREA_PANELS, UST_DATA_PANELS } from "./ustPanels";
@@ -194,6 +194,8 @@ export const PANEL_REGISTRY: Partial<Record<FeatureInfo["layerType"], FC<PanelPr
   usCountySocioeconomic: UsCountySocioeconomicPanel,
   usCountyHousing: UsCountyHousingPanel,
   usCountyRisk: UsCountyRiskPanel,
+  usCountyBusiness: UsCountyBusinessPanel,
+  usCountyLivestock: UsCountyLivestockPanel,
   usNibrsCounty: UsNibrsCountyPanel,
   usPresident2024: UsPresident2024Panel,
   usLegislativeDistricts: UsLegislativePanel,
@@ -668,6 +670,8 @@ export const HEADER_LABELS = extensibleRecord("featureHeaderLabels", {
   usCountySocioeconomic: "郡社經指標 County Socioeconomics",
   usCountyHousing: "郡住宅指標 County Housing",
   usCountyRisk: "郡災害風險與宣告 County Hazard Risk",
+  usCountyBusiness: "郡事業單位 County Businesses",
+  usCountyLivestock: "郡畜牧 County Livestock",
   usNibrsCounty: "各郡犯罪通報 County Crime Reporting",
   usPresident2024: "2024 總統選舉 2024 Presidential Election",
   usLegislativeDistricts: "國會與州議會選區 Legislative Districts",

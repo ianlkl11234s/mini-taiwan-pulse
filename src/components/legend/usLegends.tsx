@@ -5,7 +5,7 @@ import { LAYER_MANIFEST, type LayerName } from "../../data/layerManifest";
 import { localizeLayerName } from "../../i18n/layerText";
 import { useLocale } from "../../state/localeStore";
 import { BOUNDARY_GRAY, LINE_WIDTH } from "../../map/mapStyleScale";
-import { US_ADMIN_NOTES, US_DENSITY_LABELS_BY_LEVEL, US_NOT_COVERED_COLOR, US_POPULATION_NOTES, US_SPEC_BY_KEY, US_HOUSING_METRICS, US_HOUSING_NOTES, US_NIBRS_METRICS, US_NIBRS_NOTES, US_PRESIDENT_METRICS, US_PRESIDENT_NODATA, US_PRESIDENT_NOTES, US_PRESIDENT_PARTIAL, US_LEGIS_LEVELS, US_LEGIS_NOTES, US_SOCIO_METRICS, US_SOCIO_NOTES, US_RISK_METRICS, US_RISK_NOTES, pickL3, type UsCountyMetric } from "../../data/usDataLayers";
+import { US_ADMIN_NOTES, US_DENSITY_LABELS_BY_LEVEL, US_NOT_COVERED_COLOR, US_POPULATION_NOTES, US_SPEC_BY_KEY, US_HOUSING_METRICS, US_BUSINESS_METRICS, US_BUSINESS_NOTES, US_LIVESTOCK_METRICS, US_LIVESTOCK_NOTES, US_HOUSING_NOTES, US_NIBRS_METRICS, US_NIBRS_NOTES, US_PRESIDENT_METRICS, US_PRESIDENT_NODATA, US_PRESIDENT_NOTES, US_PRESIDENT_PARTIAL, US_LEGIS_LEVELS, US_LEGIS_NOTES, US_SOCIO_METRICS, US_SOCIO_NOTES, US_RISK_METRICS, US_RISK_NOTES, pickL3, type UsCountyMetric } from "../../data/usDataLayers";
 import type { UsDataKey } from "../../data/usDataKeys";
 import { usDensityColors, usMetricColors } from "../../hooks/useUsLayers";
 import { PhSpecLegend } from "./intlSpecLegend";
@@ -58,7 +58,7 @@ export function UsDataLegend({ layerKey }: { layerKey: UsDataKey }) {
   return <PhSpecLegend spec={US_SPEC_BY_KEY[layerKey]} />;
 }
 
-function CountyMetricLegend({ layerKey, metrics, notes }: { layerKey: "usCountySocioeconomic" | "usCountyHousing" | "usNibrsCounty" | "usPresident2024" | "usCountyRisk"; metrics: readonly UsCountyMetric[]; notes: typeof US_SOCIO_NOTES }) {
+function CountyMetricLegend({ layerKey, metrics, notes }: { layerKey: "usCountySocioeconomic" | "usCountyHousing" | "usNibrsCounty" | "usPresident2024" | "usCountyRisk" | "usCountyBusiness" | "usCountyLivestock"; metrics: readonly UsCountyMetric[]; notes: typeof US_SOCIO_NOTES }) {
   const { locale } = useLocale();
   const title = useLayerTitle(layerKey);
   const t = useLegendTheme();
@@ -107,4 +107,12 @@ export function UsLegislativeLegend() {
     <LegendRow swatch={<SwatchLine color={level.color} width={LINE_WIDTH.standard[1]} />}>{pickL3(level.title, locale)}</LegendRow>
     {US_LEGIS_NOTES.map((n, i) => <LegendNote key={i}>{pickL3(n, locale)}</LegendNote>)}
   </div>;
+}
+
+export function UsCountyBusinessLegend() {
+  return <CountyMetricLegend layerKey="usCountyBusiness" metrics={US_BUSINESS_METRICS} notes={US_BUSINESS_NOTES} />;
+}
+
+export function UsCountyLivestockLegend() {
+  return <CountyMetricLegend layerKey="usCountyLivestock" metrics={US_LIVESTOCK_METRICS} notes={US_LIVESTOCK_NOTES} />;
 }

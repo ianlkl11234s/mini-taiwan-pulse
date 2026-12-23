@@ -1655,6 +1655,46 @@ export const US_RISK_NOTES: readonly L3[] = [
   US_SCOPE_NOTE,
 ];
 
+// ═════════════════════════ 第 7 波郡指標（事業單位、畜牧） ═════════════════════════
+
+export const US_BUSINESS_KEY = "usCountyBusiness";
+export const US_LIVESTOCK_KEY = "usCountyLivestock";
+const BUSINESS_NODATA = l3("無資料或未公布（不是 0）", "No data or not published (not zero)", "データなし／非公表（0 ではない）");
+export const US_BUSINESS_METRICS: readonly UsCountyMetric[] = [
+  { value: "establishments", prop: "establishments", label: l3("事業單位數", "Business establishments", "事業所数"), caption: l3("2023 年有受僱員工的事業單位（處）", "Establishments with paid employees, 2023", "2023 年の雇用者のいる事業所（か所）"), palette: "YlGnBu", noData: BUSINESS_NODATA,
+    breaks: [200, 400, 800, 2_000, 10_000], bandLabels: ["<200", "200–399", "400–799", "800–1,999", "2,000–9,999", "≥10,000"] },
+  { value: "employment", prop: "employment", label: l3("受僱人數", "Employees", "従業者数"), caption: l3("人，2023 年（加雜訊的估計值）", "People, 2023 (noise-infused estimates)", "人、2023 年（ノイズ付加済みの推計）"), palette: "YlGnBu", noData: BUSINESS_NODATA,
+    breaks: [2_000, 5_000, 10_000, 30_000, 150_000], bandLabels: [l3("<2,000", "<2,000", "2,000 未満"), "2,000–4,999", "5,000–9,999", "10,000–29,999", "30,000–149,999", "≥150,000"] },
+  { value: "payroll", prop: "payroll_kusd", label: l3("全年薪資總額", "Annual payroll", "年間給与総額"), caption: l3("美元，2023 年（加雜訊的估計值）", "US dollars, 2023 (noise-infused estimates)", "米ドル、2023 年（ノイズ付加済みの推計）"), palette: "BuPu", noData: BUSINESS_NODATA,
+    breaks: [80_000, 200_000, 500_000, 1_500_000, 10_000_000], bandLabels: [l3("<8,000 萬", "<$80M", "8,000 万ドル未満"), l3("8,000 萬–2 億", "$80–200M", "8,000 万–2 億"), l3("2–5 億", "$200–500M", "2–5 億"), l3("5–15 億", "$0.5–1.5B", "5–15 億"), l3("15–100 億", "$1.5–10B", "15–100 億"), l3("≥100 億", "≥$10B", "100 億以上")] },
+  { value: "mfg", prop: "mfg_establishments", label: l3("製造業事業單位數", "Manufacturing establishments", "製造業の事業所数"), caption: l3("2023 年製造業有受僱員工的事業單位（處）", "Manufacturing establishments with paid employees, 2023", "2023 年の製造業事業所（か所）"), palette: "YlOrBr", noData: BUSINESS_NODATA,
+    breaks: [10, 20, 40, 100, 400], bandLabels: ["<10", "10–19", "20–39", "40–99", "100–399", "≥400"] },
+  { value: "mfg_employment", prop: "mfg_employment", label: l3("製造業受僱人數", "Manufacturing employees", "製造業の従業者数"), caption: l3("人，2023 年（加雜訊的估計值）", "People, 2023 (noise-infused estimates)", "人、2023 年（ノイズ付加済みの推計）"), palette: "YlOrBr", noData: BUSINESS_NODATA,
+    breaks: [200, 800, 2_000, 5_000, 15_000], bandLabels: ["<200", "200–799", "800–1,999", "2,000–4,999", "5,000–14,999", "≥15,000"] },
+];
+export const US_BUSINESS_NOTES: readonly L3[] = [
+  l3("只含有受僱員工的事業單位，不含自營無員工者、多數政府機關與農場", "Only establishments with paid employees; excludes the self-employed with no staff, most government and farms", "雇用者のいる事業所のみ。無雇用の自営業、大半の政府機関、農場は含まない"),
+  l3("來源不公布的郡留空，不是 0", "Counties the source does not publish are left blank, not zero", "情報源が公表しない郡は空欄で、0 ではない"),
+  US_SCOPE_NOTE,
+];
+const LIVESTOCK_NODATA = l3("未公布或無資料（不是 0）", "Withheld or no data (not zero)", "非公表またはデータなし（0 ではない）");
+const headBands = (b: readonly number[]) => [`<${b[0]!.toLocaleString("en-US")}`, ...b.slice(0, -1).map((v, i) => `${v.toLocaleString("en-US")}–${(b[i + 1]! - 1).toLocaleString("en-US")}`), `≥${b[b.length - 1]!.toLocaleString("en-US")}`];
+const herd = (value: string, prop: string, label: L3, caption: L3, breaks: readonly number[]): UsCountyMetric =>
+  ({ value, prop, label, caption, palette: "YlOrBr", noData: LIVESTOCK_NODATA, breaks, bandLabels: headBands(breaks) });
+const STOCK_CAPTION = l3("頭（隻），2022 年底在養數量", "Head on hand at the end of 2022", "頭・羽、2022 年末の飼養数");
+export const US_LIVESTOCK_METRICS: readonly UsCountyMetric[] = [
+  herd("cattle", "cattle", l3("牛", "Cattle", "牛"), STOCK_CAPTION, [4_000, 10_000, 20_000, 40_000, 90_000]),
+  herd("hogs", "hogs", l3("豬", "Hogs", "豚"), STOCK_CAPTION, [60, 200, 1_000, 15_000, 150_000]),
+  herd("layers", "layers", l3("蛋雞", "Laying hens", "採卵鶏"), STOCK_CAPTION, [500, 1_000, 2_500, 6_500, 250_000]),
+  herd("broilers", "broilers_sold", l3("肉雞（全年出售）", "Broilers sold", "ブロイラー（年間出荷）"), l3("隻，2022 全年出售量，不可和在養數量相比", "Birds sold during 2022; not comparable with inventories", "羽、2022 年の年間出荷数。飼養数とは比較できない"), [300, 1_000, 10_000, 1_000_000, 30_000_000]),
+  herd("sheep", "sheep", l3("羊（綿羊）", "Sheep", "羊"), STOCK_CAPTION, [200, 500, 900, 1_700, 5_000]),
+];
+export const US_LIVESTOCK_NOTES: readonly L3[] = [
+  l3("2022 年農業普查的郡合計，不是牧場位置", "County totals from the 2022 Census of Agriculture, not farm locations", "2022 年農業センサスの郡合計で、牧場の位置ではない"),
+  l3("保密值（未公布）與沒有資料一律留空，不是 0；康乃狄克整州空白", "Withheld values and missing data are left blank, not zero; all of Connecticut is blank", "秘匿値と欠損は空欄で 0 ではない。コネチカット州は全域が空欄"),
+  US_SCOPE_NOTE,
+];
+
 // ═════════════════════════ 第 5 波（環境、自然保護、林業） ═════════════════════════
 
 const STATE_OR_NONE: PhField = { ...STATE_ONLY, showMissing: true };
@@ -2086,7 +2126,150 @@ export const US_WAVE6_SPECS: readonly UsLayerSpec[] = [
   },
 ];
 
-export const US_DATA_SPECS: readonly UsLayerSpec[] = [...US_BASE_SPECS, ...US_WAVE2_SPECS, ...US_WAVE34_SPECS, ...US_WAVE5_SPECS, ...US_WAVE6_SPECS];
+// ═════════════════════════ 第 7、8 波（海域、事業、畜牧、動物服務） ═════════════════════════
+
+const PLASTIC_ROWS = [
+  ["water", "Ocean water", "#38bdf8", "2,889", "Ocean water", "海水"],
+  ["sediment", "Ocean sediment", "#a78bfa", "92", "Ocean sediment", "海底堆積物"],
+  ["beach", "Beach", "#facc15", "29", "Beach sand", "海岸の砂"],
+  ["nurdle", "Nurdle Patrol", "#f97316", "9,036", "Nurdle Patrol (citizen science)", "Nurdle Patrol（市民科学）"],
+] as const;
+const PLASTIC_CATS: readonly PhCat[] = [
+  cat("water", ["Ocean water"], "#38bdf8", "海水（2,889）", "Ocean water (2,889)", "海水（2,889）"),
+  cat("sediment", ["Ocean sediment"], "#a78bfa", "海底沉積物（92）", "Ocean sediment (92)", "海底堆積物（92）"),
+  cat("beach", ["Beach"], "#facc15", "海灘沙（29）", "Beach sand (29)", "海岸の砂（29）"),
+  cat("nurdle", ["Nurdle Patrol"], "#f97316", "公民科學撿拾塑膠粒（9,036）", "Citizen-science pellet counts (9,036)", "市民科学のペレット調査（9,036）"),
+];
+const PLASTIC_MEDIUM = vmap(PLASTIC_ROWS.map(([, v, , , , ja]) => [v, v === "Beach" ? "Beach sand" : v === "Nurdle Patrol" ? "Nurdle Patrol (citizen science)" : v, ja, v === "Ocean water" ? "海水" : v === "Ocean sediment" ? "海底沉積物" : v === "Beach" ? "海灘沙" : "公民科學撿拾"] as const));
+const PLASTIC_UNIT = vmap([["pieces/m3", "pieces per m³", "個／m³", "顆／立方公尺"], ["pieces/10 mins", "pieces per 10 minutes", "個／10 分間", "顆／撿拾 10 分鐘"], ["pieces kg-1 d.w.", "pieces per kg dry weight", "個／乾燥重量 kg", "顆／公斤乾重"]]);
+const PLASTIC_CLASS = vmap([["Very High", "Very high", "非常に高い", "非常高"], ["High", "High", "高い", "高"], ["Medium", "Medium", "中", "中"], ["Low", "Low", "低い", "低"], ["Very Low", "Very low", "非常に低い", "非常低"]]);
+const THREAT_ROWS = [
+  ["oil", "油", "#f97316", "2,793", "Oil", "油"],
+  ["chemical", "化學品", "#c084fc", "327", "Chemicals", "化学物質"],
+  ["other_threat", "其他", "#38bdf8", "298", "Other", "その他"],
+  ["unclassified", "未分類", "#94a3b8", "1,237", "Unclassified", "未分類"],
+] as const;
+const SURVEY_ROWS = [
+  ["estuary", "河口與沿岸海灣", "#2dd4bf", "799", "Estuaries and coastal bays", "河口・沿岸の湾"],
+  ["lakes", "五大湖近岸", "#38bdf8", "348", "Great Lakes nearshore", "五大湖の沿岸"],
+] as const;
+const MPA_ROWS = [
+  ["multi", "全區多元利用", "#38bdf8", "614", "Multiple use throughout", "全域で多目的利用"],
+  ["zoned", "分區多元利用", "#a78bfa", "62", "Zoned multiple use", "区分して多目的利用"],
+  ["zoned_notake", "分區含禁採區", "#facc15", "29", "Zoned with no-take areas", "一部に採捕禁止区"],
+  ["notake", "禁採", "#f97316", "144", "No take", "採捕禁止"],
+  ["noimpact", "禁止干擾", "#f472b6", "7", "No impact", "かく乱禁止"],
+  ["noaccess", "禁止進入", "#ef4444", "55", "No access", "立入禁止"],
+] as const;
+const FISHING_MAP = vmap([
+  ["Commercial and Recreational Fishing Restricted", "Commercial and recreational fishing restricted", "商業・遊漁とも制限", "商業與休閒漁撈皆受限"],
+  ["No Site Restrictions", "No site restrictions", "区域独自の制限なし", "沒有額外限制"],
+  ["Commercial and Recreational Fishing Prohibited", "Commercial and recreational fishing prohibited", "商業・遊漁とも禁止", "商業與休閒漁撈皆禁止"],
+  ["Commercial Fishing Prohibited and Recreational Fishing Restricted", "Commercial prohibited, recreational restricted", "商業は禁止、遊漁は制限", "商業禁止、休閒受限"],
+  ["Restrictions Unknown", "Unknown", "不明", "未知"],
+  ["Recreational Fishing Restricted", "Recreational fishing restricted", "遊漁を制限", "休閒漁撈受限"],
+  ["Commercial Fishing Prohibited", "Commercial fishing prohibited", "商業漁業を禁止", "商業漁撈禁止"],
+  ["Commercial Fishing Restricted", "Commercial fishing restricted", "商業漁業を制限", "商業漁撈受限"],
+  ["Recreational Fishing Prohibited", "Recreational fishing prohibited", "遊漁を禁止", "休閒漁撈禁止"],
+  ["Commercial Fishing Restricted and Recreational Fishing Prohibited", "Commercial restricted, recreational prohibited", "商業は制限、遊漁は禁止", "商業受限、休閒禁止"],
+]);
+const GOV_MAP = vmap([["聯邦", "Federal", "連邦"], ["州", "State", "州"], ["合作管理", "Partnership", "共同管理"], ["地方", "Local", "地方"]]);
+const TRI_GROUPS = [
+  ["chem", ["化學"], "#c084fc", "化學（3,401）", "Chemicals (3,401)", "化学（3,401）"],
+  ["metal", ["初級金屬", "金屬製品"], "#38bdf8", "金屬（4,267）", "Metals (4,267)", "金属（4,267）"],
+  ["mineral", ["非金屬礦物"], "#a8a29e", "非金屬礦物（2,643）", "Non-metallic minerals (2,643)", "窯業・土石（2,643）"],
+  ["food", ["食品", "飲料菸草"], "#4ade80", "食品飲料菸草（1,762）", "Food, beverage and tobacco (1,762)", "食品・飲料・たばこ（1,762）"],
+  ["machine", ["機械", "運輸設備", "電機設備", "電腦電子"], "#facc15", "機械、運輸與電子（3,349）", "Machinery, transport and electronics (3,349)", "機械・輸送・電子（3,349）"],
+  ["rubber", ["塑橡膠"], "#f472b6", "塑橡膠（1,270）", "Plastics and rubber (1,270)", "プラスチック・ゴム（1,270）"],
+  ["petro", ["石油煤製品"], "#f97316", "石油煤製品（799）", "Petroleum and coal products (799)", "石油・石炭製品（799）"],
+  ["other_mfg", ["木製品", "紙", "其他製造", "家具", "印刷", "紡織", "紡織製品", "皮革"], "#94a3b8", "其他製造（1,638）", "Other manufacturing (1,638)", "その他の製造業（1,638）"],
+] as const;
+const TRI_SECTOR_MAP = vmap([
+  ["化學", "Chemicals", "化学"], ["金屬製品", "Fabricated metals", "金属製品"], ["非金屬礦物", "Non-metallic minerals", "窯業・土石"], ["食品", "Food", "食品"], ["初級金屬", "Primary metals", "一次金属"], ["運輸設備", "Transport equipment", "輸送機器"], ["塑橡膠", "Plastics and rubber", "プラスチック・ゴム"], ["機械", "Machinery", "機械"], ["石油煤製品", "Petroleum and coal products", "石油・石炭製品"], ["木製品", "Wood products", "木製品"],
+  ["電腦電子", "Computers and electronics", "電子機器"], ["電機設備", "Electrical equipment", "電気機器"], ["紙", "Paper", "紙"], ["其他製造", "Other manufacturing", "その他の製造"], ["家具", "Furniture", "家具"], ["飲料菸草", "Beverage and tobacco", "飲料・たばこ"], ["印刷", "Printing", "印刷"], ["紡織", "Textile mills", "繊維"], ["紡織製品", "Textile products", "繊維製品"], ["皮革", "Leather", "皮革"],
+]);
+const ANIMAL_ROWS = [
+  ["vet", "獸醫與動物醫院", "#38bdf8", "47,308", "Veterinarians and animal hospitals", "獣医・動物病院"],
+  ["shelter", "動物收容與救援", "#f97316", "9,801", "Animal shelters and rescues", "保護施設・救護団体"],
+] as const;
+const LBS = l3("磅", "lb", "ポンド");
+
+export const US_WAVE78_SPECS: readonly UsLayerSpec[] = [
+  {
+    key: "usMicroplastics", file: "us_marine_environment.pmtiles", sourceId: "us-microplastics", srcMinzoom: 3, srcMaxzoom: 11, color: "#38bdf8", count: 12_046, fetchedAt: "2026-12-24",
+    parts: [point("us-microplastics-circle", "microplastics", 3, propGetter("medium"), MEDIUM_DENSE)],
+    cats: PLASTIC_CATS, title: { props: [], fallback: l3("微塑膠調查樣本", "Microplastics sample", "マイクロプラスチック調査試料") },
+    fields: [txt("medium", "採樣介質", "Sample medium", "採取対象", PLASTIC_MEDIUM), year("sample_year", "採樣年", "Sample year", "採取年"), num("value", "測值", "Measured value", "測定値", undefined, 4), txt("unit", "單位", "Unit", "単位", PLASTIC_UNIT), txt("concentration_class", "來源濃度分級", "Source concentration class", "情報源の濃度区分", PLASTIC_CLASS), { prop: "sampling_method", label: l3("採樣方法", "Sampling method", "採取方法") }, { prop: "organization", label: l3("調查單位", "Organisation", "調査機関") }, STATE_ONLY],
+    legendNotes: [l3("歷年調查的樣本點（1972 起），不代表現況；不同單位的測值不可比較", "Historical samples since 1972, not current conditions; values in different units cannot be compared", "1972 年以降の調査試料で現状ではない。単位の異なる値は比較できない"), US_SCOPE_NOTE],
+    popupNotes: [], sourceOrg: "NOAA National Centers for Environmental Information, Marine Microplastics", sourceUrl: "https://www.ncei.noaa.gov/products/microplastics", license: l3("CC0 1.0", "CC0 1.0", "CC0 1.0"), loading: loading("美國微塑膠樣本載入中", "Loading microplastics samples", "マイクロプラスチック調査を読み込み中"),
+  },
+  {
+    key: "usPollutionIncidents", file: "us_marine_environment.pmtiles", sourceId: "us-pollution-incidents", srcMinzoom: 3, srcMaxzoom: 11, color: "#f97316", count: 4_655, fetchedAt: "2026-12-24",
+    parts: [point("us-pollution-incidents-circle", "pollution_incidents", 3, propGetter("threat"), MEDIUM_DENSE)],
+    cats: rowsCats(THREAT_ROWS), title: { props: ["name"], fallback: l3("污染事件", "Pollution incident", "汚染事故") },
+    fields: [txt("threat", "威脅類別", "Threat type", "脅威の種類", rowsMap(THREAT_ROWS)), year("open_year", "事件年", "Year", "発生年"), num("max_release_gallons", "最大可能洩漏量（估計）", "Maximum potential release (estimate)", "想定最大流出量（推定）", l3("加侖", "gallons", "ガロン")), STATE_ONLY],
+    legendNotes: [l3("只含 NOAA 介入過的事件（1957 起），不是全部污染事件；含河川與內陸案件。事件名稱為來源英文原文", "Only incidents NOAA responded to (since 1957), not all pollution; river and inland cases are included. Names are as given by the source", "NOAA が対応した事故のみ（1957 年以降）で全ての汚染事故ではない。河川・内陸の案件も含む。名称は情報源の英語表記"), US_SCOPE_NOTE],
+    popupNotes: [], sourceOrg: "NOAA Office of Response and Restoration, IncidentNews", sourceUrl: "https://incidentnews.noaa.gov/", license: US_LICENSE_PD, loading: loading("美國海洋污染事件載入中", "Loading pollution incidents", "汚染事故を読み込み中"),
+  },
+  {
+    key: "usCoastalSurveySites", file: "us_coastal_survey_sites.pmtiles", sourceId: "us-coastal-survey-sites", srcMinzoom: 3, srcMaxzoom: 12, color: "#2dd4bf", count: 1_147, fetchedAt: "2026-12-24",
+    parts: [point("us-coastal-survey-sites-circle", "coastal_survey_sites", 3, propGetter("site_type"))],
+    cats: rowsCats(SURVEY_ROWS), title: { props: ["waterbody"], fallback: l3("生態調查點位", "Ecological survey site", "生態調査地点") },
+    fields: [txt("site_type", "水域類型", "Water type", "水域の種類", rowsMap(SURVEY_ROWS)), code("visit_date", "調查日期", "Visit date", "調査日"), num("station_depth_m", "站位水深", "Station depth", "地点の水深", METRE, 1), STATE_ONLY],
+    legendNotes: [l3("2020–2022 年抽樣調查的站位，不是固定監測站，也不含調查結果數值", "Sites sampled in the 2020–2022 survey, not permanent monitoring stations; no results are included", "2020～2022 年の抽出調査の地点で常設の観測所ではなく、調査結果の値は含まない"), US_SCOPE_NOTE],
+    popupNotes: [], sourceOrg: "U.S. EPA National Coastal Condition Assessment 2020", sourceUrl: "https://www.epa.gov/national-aquatic-resource-surveys/data-national-aquatic-resource-surveys", license: US_LICENSE_PD, loading: loading("美國沿海調查點位載入中", "Loading coastal survey sites", "沿岸調査地点を読み込み中"),
+  },
+  {
+    key: "usCoastalZone", file: "us_marine_protected.pmtiles", sourceId: "us-coastal-zone", srcMinzoom: 3, srcMaxzoom: 10, color: "#14b8a6", count: 291, fetchedAt: "2026-12-24", opacity: 0.8,
+    parts: [polygon("us-coastal-zone-fill", "coastal_zone", constGetter("cz"), { fillOpacity: 0.35 })],
+    cats: [cat("cz", ["cz"], "#14b8a6", "海岸管理區（291）", "Coastal zone (291)", "沿岸域管理区域（291）")], title: { props: [], fallback: l3("海岸管理區", "Coastal zone", "沿岸域管理区域") },
+    fields: [STATE_ONLY],
+    legendNotes: [l3("各州依海岸管理法界定的範圍，非官方示意界線，不可作法律依據", "Each state's coastal management area; an unofficial indicative boundary with no legal force", "各州が沿岸域管理法に基づき定めた範囲の非公式な目安で、法的根拠にはならない"), US_SCOPE_NOTE],
+    popupNotes: [], sourceOrg: "NOAA Office for Coastal Management", sourceUrl: "https://coast.noaa.gov/arcgis/rest/services/Hosted", license: US_LICENSE_PD, loading: loading("美國海岸管理區載入中", "Loading coastal zones", "沿岸域管理区域を読み込み中"),
+  },
+  {
+    key: "usMarineProtected", file: "us_marine_protected.pmtiles", sourceId: "us-marine-protected", srcMinzoom: 3, srcMaxzoom: 11, color: "#38bdf8", count: 911, fetchedAt: "2026-12-24", opacity: 0.85,
+    parts: [polygon("us-marine-protected-fill", "marine_protected_areas", propGetter("protection_level"), { fillOpacity: 0.4, lowZoomHalo: { maxzoom: 7, width: [2, 1], blur: [1.5, 0.5], opacity: 0.8 } })],
+    cats: rowsCats(MPA_ROWS), title: { props: ["name"], fallback: l3("海洋保護區", "Marine protected area", "海洋保護区") },
+    fields: [txt("protection_level", "保護程度", "Level of protection", "保護の程度", rowsMap(MPA_ROWS)), txt("fishing_restriction", "漁撈限制", "Fishing restrictions", "漁業の制限", FISHING_MAP), txt("gov_level", "管理層級", "Managed by", "管理主体", GOV_MAP), year("established_year", "設立年", "Established", "設立年"), { prop: "area_km2", label: l3("總面積", "Total area", "総面積"), kind: "area" }, { prop: "marine_area_km2", label: l3("海域面積", "Marine area", "海域面積"), kind: "area" }, STATE_ONLY],
+    legendNotes: [l3("面互相重疊，面積不可相加；保護區不等於禁漁（看漁撈限制）；與「自然保護區」部分重疊", "Areas overlap, so do not add them up; protected does not mean no fishing (check the restriction). Partly duplicates Protected Areas", "面は重なるため面積は合算できない。保護区は禁漁とは限らない（漁業の制限を確認）。「自然保護区」と一部重複"), l3("含波多黎各、關島、美屬薩摩亞等屬地", "Includes Puerto Rico, Guam, American Samoa and other territories", "プエルトリコ、グアム、米領サモアなどの属領を含む")],
+    popupNotes: [], sourceOrg: "NOAA National Marine Protected Areas Center, MPA Inventory", sourceUrl: "https://marineprotectedareas.noaa.gov/dataanalysis/mpainventory/", license: US_LICENSE_PD, loading: loading("美國海洋保護區載入中", "Loading marine protected areas", "海洋保護区を読み込み中"),
+  },
+  {
+    key: "usArtificialReefs", file: "us_marine_protected.pmtiles", sourceId: "us-artificial-reefs", srcMinzoom: 3, srcMaxzoom: 12, color: "#fb7185", count: 30_391, fetchedAt: "2026-12-24",
+    parts: [point("us-artificial-reefs-circle", "artificial_reefs", 3, constGetter("reef"), MEDIUM_DENSE)],
+    cats: [cat("reef", ["reef"], "#fb7185", "人工魚礁（30,391）", "Artificial reefs (30,391)", "人工魚礁（30,391）")], title: { props: ["name"], fallback: l3("人工魚礁", "Artificial reef", "人工魚礁") },
+    fields: [{ prop: "composition", label: l3("材質（來源原文）", "Material (source text)", "材質（原文）"), showMissing: true }, num("depth_ft", "水深", "Depth", "水深", l3("英尺", "ft", "フィート")), STATE_ONLY],
+    legendNotes: [l3("由各州資料彙整，位置不可供航行使用", "Compiled from state data; not for navigation", "各州のデータの集約。航海には使用できない"), US_SCOPE_NOTE],
+    popupNotes: [], sourceOrg: "NOAA Office for Coastal Management, artificial reefs", sourceUrl: "https://coast.noaa.gov/arcgis/rest/services/Hosted", license: US_LICENSE_PD, loading: loading("美國人工魚礁載入中", "Loading artificial reefs", "人工魚礁を読み込み中"),
+  },
+  {
+    key: "usTriManufacturing", file: "us_tri_manufacturing.pmtiles", sourceId: "us-tri-manufacturing", srcMinzoom: 3, srcMaxzoom: 12, color: "#c084fc", count: 19_129, fetchedAt: "2026-12-24",
+    parts: [point("us-tri-manufacturing-circle", "tri_manufacturing", 3, propGetter("sector"), MEDIUM_DENSE)],
+    cats: TRI_GROUPS.map(([id, values, color, zh, en, ja]) => cat(id, values, color, zh, en, ja)), title: { props: ["name"], fallback: l3("製造業列管設施", "TRI manufacturing facility", "届出対象の製造施設") },
+    fields: [txt("sector", "產業", "Industry", "業種", TRI_SECTOR_MAP), num("total_release_lbs", "申報排放量（估計）", "Reported releases (estimate)", "届出排出量（推定）", LBS), num("chemicals_reported", "申報化學物質數", "Chemicals reported", "届出物質数"), ...COUNTY_FIELDS],
+    legendNotes: [l3("2024 年毒性物質排放申報；只含達門檻的製造業設施，不是工廠名冊。排放量是業者估計值，量大不等於危害大", "2024 Toxics Release Inventory: only facilities above the reporting thresholds, not a factory register. Releases are self-estimates; more weight does not mean more harm", "2024 年の有害物質排出届出。基準を超える施設のみで工場名簿ではない。排出量は事業者の推定で、量が多いほど有害とは限らない"), US_SCOPE_NOTE],
+    popupNotes: [NEAREST], sourceOrg: "U.S. EPA Toxics Release Inventory 2024", sourceUrl: "https://www.epa.gov/toxics-release-inventory-tri-program/tri-basic-data-files-calendar-years-1987-present", license: US_LICENSE_PD, loading: loading("美國製造業列管設施載入中", "Loading TRI facilities", "排出届出施設を読み込み中"),
+  },
+  {
+    key: "usSlaughterhouses", file: "us_slaughter_establishments.pmtiles", sourceId: "us-slaughterhouses", srcMinzoom: 3, srcMaxzoom: 12, color: "#fb7185", count: 1_109, fetchedAt: "2026-12-24",
+    parts: [point("us-slaughterhouses-circle", "slaughter_establishments", 3, constGetter("sl"))],
+    cats: [cat("sl", ["sl"], "#fb7185", "聯邦檢驗屠宰場（1,109）", "Federally inspected slaughter plants (1,109)", "連邦検査のと畜場（1,109）")], title: { props: ["name"], fallback: l3("屠宰場", "Slaughter plant", "と畜場") },
+    fields: [{ prop: "activities", label: l3("作業項目（來源原文）", "Activities (source text)", "業務内容（原文）"), showMissing: true }, txt("geocode_quality", "定位比對", "Geocode match", "位置の一致", vmap([["完全相符", "Exact", "完全一致"], ["近似相符", "Approximate", "近似一致"]])), ...COUNTY_FIELDS],
+    legendNotes: [l3("只含聯邦檢驗且作業含屠宰的廠，不含州檢驗廠；名冊為 2026-08 存檔。位置由地址推算，約兩成定位失敗未上圖", "Federally inspected plants that slaughter; state-inspected plants are excluded. List archived August 2026; about one in five addresses could not be located and is not shown", "連邦検査を受けと畜を行う施設のみで州検査の施設は含まない。名簿は 2026 年 8 月の保存版。約 2 割は住所から位置を特定できず非表示"), US_SCOPE_NOTE],
+    popupNotes: [NEAREST], sourceOrg: "USDA Food Safety and Inspection Service; U.S. Census Geocoder", sourceUrl: "https://www.fsis.usda.gov/inspection/establishments/meat-poultry-and-egg-product-inspection-directory", license: US_LICENSE_PD, loading: loading("美國屠宰場載入中", "Loading slaughter plants", "と畜場を読み込み中"),
+  },
+  {
+    key: "usAnimalServices", file: "us_animal_services.pmtiles", sourceId: "us-animal-services", srcMinzoom: 3, srcMaxzoom: 12, color: "#38bdf8", count: 57_109, fetchedAt: "2026-12-24",
+    parts: [point("us-animal-services-circle", "animal_services", 3, propGetter("category"), MEDIUM_DENSE)],
+    cats: rowsCats(ANIMAL_ROWS), title: { props: ["name"], fallback: l3("動物服務據點", "Animal service", "動物関連施設") },
+    fields: [txt("category", "類型", "Type", "種別", rowsMap(ANIMAL_ROWS)), num("confidence", "來源可信度", "Source confidence", "情報の信頼度", undefined, 2), ...COUNTY_FIELDS, ...PLACE_TAIL],
+    legendNotes: [OVERTURE_NOTE, l3("收容救援類約一成仍非收容單位，很多沒有對外開放的場所（位置可能是通訊地址）；不含寵物店、美容、寄宿", "About one in ten shelter or rescue entries is not a shelter, and many have no public premises (the point may be a mailing address). Pet shops, grooming and boarding are excluded", "保護施設の区分の約 1 割は実際には保護施設ではなく、公開施設のない団体も多い（位置は連絡先住所の場合あり）。ペット店、美容、預かりは含まない"), US_SCOPE_NOTE],
+    popupNotes: [NEAREST], sourceOrg: US_W67_PLACE_SOURCE, sourceUrl: US_W67_PLACE_URL, license: OVERTURE_LICENSE, loading: loading("美國動物服務據點載入中", "Loading animal services", "動物関連施設を読み込み中"),
+  },
+];
+
+export const US_DATA_SPECS: readonly UsLayerSpec[] = [...US_BASE_SPECS, ...US_WAVE2_SPECS, ...US_WAVE34_SPECS, ...US_WAVE5_SPECS, ...US_WAVE6_SPECS, ...US_WAVE78_SPECS];
 export const US_SPEC_BY_KEY: Readonly<Record<UsDataKey, UsLayerSpec>> = Object.fromEntries(US_DATA_SPECS.map((s) => [s.key, s])) as Record<UsDataKey, UsLayerSpec>;
 
 // ═════════════════════════ 圖層來源表（「說明・來源」） ═════════════════════════
@@ -2104,6 +2287,8 @@ export const US_SOURCE_INFO: Record<string, LayerSourceInfo> = {
   [US_LEGIS_KEY]: srcRow("U.S. Census Bureau, TIGER/Line 2026 (congressional and state legislative districts)", US_LICENSE_PD, "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html", [...US_LEGIS_NOTES], US_WAVE2_FETCHED_AT),
   [US_NIBRS_KEY]: srcRow("FBI Crime Data Explorer, NIBRS 2024 state incident files", US_LICENSE_PD, "https://cde.ucr.cjis.gov/", [...US_NIBRS_NOTES], US_WAVE2_FETCHED_AT),
   [US_COUNTY_RISK_KEY]: srcRow("FEMA National Risk Index v1.20 (2025-12); OpenFEMA Disaster Declarations Summaries v2", l3("FEMA 公開資料（條款頁未能讀取）", "FEMA public data (terms page could not be read)", "FEMA 公開データ（規約ページは未確認）"), "https://hazards.fema.gov/nri/", [...US_RISK_NOTES], US_WAVE34_FETCHED_AT),
+  [US_BUSINESS_KEY]: srcRow("U.S. Census Bureau, County Business Patterns 2023", US_LICENSE_PD, "https://www.census.gov/programs-surveys/cbp.html", [...US_BUSINESS_NOTES], "2026-12-24"),
+  [US_LIVESTOCK_KEY]: srcRow("USDA National Agricultural Statistics Service, 2022 Census of Agriculture", US_LICENSE_PD, "https://www.nass.usda.gov/datasets/qs.census2022.txt.gz", [...US_LIVESTOCK_NOTES], "2026-12-24"),
   [US_PRESIDENT_KEY]: srcRow("MIT Election Data and Science Lab, 2024-elections-official; Federal Election Commission", l3("授權未明示", "Licence not stated", "ライセンス未明示"), "https://github.com/MEDSL/2024-elections-official", [...US_PRESIDENT_NOTES], US_WAVE2_FETCHED_AT),
   ...Object.fromEntries(US_DATA_SPECS.map((sp) => [sp.key, srcRow(sp.sourceOrg, sp.license, sp.sourceUrl, sp.sourceNotes, sp.fetchedAt)])),
 };

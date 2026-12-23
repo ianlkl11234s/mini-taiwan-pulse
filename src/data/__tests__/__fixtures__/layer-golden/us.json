@@ -1,5 +1,5 @@
 {
-  "count": 81,
+  "count": 92,
   "gisLayers": {
     "usAdminBoundaries": {
       "layers": [
@@ -26,11 +26,23 @@
       ],
       "type": "usAmtrakRoutes"
     },
+    "usAnimalServices": {
+      "layers": [
+        "us-animal-services-circle"
+      ],
+      "type": "usAnimalServices"
+    },
     "usAntennaStructures": {
       "layers": [
         "us-antenna-structures-circle"
       ],
       "type": "usAntennaStructures"
+    },
+    "usArtificialReefs": {
+      "layers": [
+        "us-artificial-reefs-circle"
+      ],
+      "type": "usArtificialReefs"
     },
     "usBeachStations": {
       "layers": [
@@ -82,11 +94,35 @@
       ],
       "type": "usChildcare"
     },
+    "usCoastalSurveySites": {
+      "layers": [
+        "us-coastal-survey-sites-circle"
+      ],
+      "type": "usCoastalSurveySites"
+    },
+    "usCoastalZone": {
+      "layers": [
+        "us-coastal-zone-fill"
+      ],
+      "type": "usCoastalZone"
+    },
+    "usCountyBusiness": {
+      "layers": [
+        "us-county-business-fill"
+      ],
+      "type": "usCountyBusiness"
+    },
     "usCountyHousing": {
       "layers": [
         "us-county-housing-fill"
       ],
       "type": "usCountyHousing"
+    },
+    "usCountyLivestock": {
+      "layers": [
+        "us-county-livestock-fill"
+      ],
+      "type": "usCountyLivestock"
     },
     "usCountyRisk": {
       "layers": [
@@ -242,6 +278,18 @@
       ],
       "type": "usLongTermCare"
     },
+    "usMarineProtected": {
+      "layers": [
+        "us-marine-protected-fill"
+      ],
+      "type": "usMarineProtected"
+    },
+    "usMicroplastics": {
+      "layers": [
+        "us-microplastics-circle"
+      ],
+      "type": "usMicroplastics"
+    },
     "usMonitoringStations": {
       "layers": [
         "us-monitoring-stations-circle"
@@ -313,6 +361,12 @@
         "us-police-circle"
       ],
       "type": "usPolice"
+    },
+    "usPollutionIncidents": {
+      "layers": [
+        "us-pollution-incidents-circle"
+      ],
+      "type": "usPollutionIncidents"
     },
     "usPopulation": {
       "layers": [
@@ -416,6 +470,12 @@
       ],
       "type": "usShelters"
     },
+    "usSlaughterhouses": {
+      "layers": [
+        "us-slaughterhouses-circle"
+      ],
+      "type": "usSlaughterhouses"
+    },
     "usSnapRetailers": {
       "layers": [
         "us-snap-retailers-circle"
@@ -472,6 +532,12 @@
         "us-hubs-circle"
       ],
       "type": "usTransportHubs"
+    },
+    "usTriManufacturing": {
+      "layers": [
+        "us-tri-manufacturing-circle"
+      ],
+      "type": "usTriManufacturing"
     },
     "usTribalAreas": {
       "layers": [
@@ -670,6 +736,44 @@
         "valueText": "0.85"
       }
     ],
+    "usAnimalServices": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "獸醫與動物醫院（47,308）",
+            "value": "vet"
+          },
+          {
+            "label": "動物收容與救援（9,801）",
+            "value": "shelter"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "vet",
+          "shelter"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "usAntennaStructures": [
       {
         "label": "類別",
@@ -692,6 +796,39 @@
         "step": 0.05,
         "value": 0.6,
         "valueText": "0.60"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usArtificialReefs": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "人工魚礁（30,391）",
+            "value": "reef"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "reef"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
       },
       {
         "label": "大小 1.0",
@@ -1018,6 +1155,106 @@
         "valueText": "1.0"
       }
     ],
+    "usCoastalSurveySites": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "河口與沿岸海灣（799）",
+            "value": "estuary"
+          },
+          {
+            "label": "五大湖近岸（348）",
+            "value": "lakes"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "estuary",
+          "lakes"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usCoastalZone": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "海岸管理區（291）",
+            "value": "cz"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "cz"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      }
+    ],
+    "usCountyBusiness": [
+      {
+        "label": "指標",
+        "options": [
+          {
+            "label": "事業單位數",
+            "value": "establishments"
+          },
+          {
+            "label": "受僱人數",
+            "value": "employment"
+          },
+          {
+            "label": "全年薪資總額",
+            "value": "payroll"
+          },
+          {
+            "label": "製造業事業單位數",
+            "value": "mfg"
+          },
+          {
+            "label": "製造業受僱人數",
+            "value": "mfg_employment"
+          }
+        ],
+        "type": "select",
+        "value": "establishments"
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
     "usCountyHousing": [
       {
         "label": "指標",
@@ -1049,6 +1286,44 @@
         ],
         "type": "select",
         "value": "rent"
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "usCountyLivestock": [
+      {
+        "label": "指標",
+        "options": [
+          {
+            "label": "牛",
+            "value": "cattle"
+          },
+          {
+            "label": "豬",
+            "value": "hogs"
+          },
+          {
+            "label": "蛋雞",
+            "value": "layers"
+          },
+          {
+            "label": "肉雞（全年出售）",
+            "value": "broilers"
+          },
+          {
+            "label": "羊（綿羊）",
+            "value": "sheep"
+          }
+        ],
+        "type": "select",
+        "value": "cattle"
       },
       {
         "label": "透明度 0.70",
@@ -2190,6 +2465,103 @@
         "valueText": "1.0"
       }
     ],
+    "usMarineProtected": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "全區多元利用（614）",
+            "value": "multi"
+          },
+          {
+            "label": "分區多元利用（62）",
+            "value": "zoned"
+          },
+          {
+            "label": "分區含禁採區（29）",
+            "value": "zoned_notake"
+          },
+          {
+            "label": "禁採（144）",
+            "value": "notake"
+          },
+          {
+            "label": "禁止干擾（7）",
+            "value": "noimpact"
+          },
+          {
+            "label": "禁止進入（55）",
+            "value": "noaccess"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "multi",
+          "zoned",
+          "zoned_notake",
+          "notake",
+          "noimpact",
+          "noaccess"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "usMicroplastics": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "海水（2,889）",
+            "value": "water"
+          },
+          {
+            "label": "海底沉積物（92）",
+            "value": "sediment"
+          },
+          {
+            "label": "海灘沙（29）",
+            "value": "beach"
+          },
+          {
+            "label": "公民科學撿拾塑膠粒（9,036）",
+            "value": "nurdle"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "water",
+          "sediment",
+          "beach",
+          "nurdle"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "usMonitoringStations": [
       {
         "label": "類別",
@@ -2739,6 +3111,54 @@
         "step": 0.05,
         "value": 0.75,
         "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usPollutionIncidents": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "油（2,793）",
+            "value": "oil"
+          },
+          {
+            "label": "化學品（327）",
+            "value": "chemical"
+          },
+          {
+            "label": "其他（298）",
+            "value": "other_threat"
+          },
+          {
+            "label": "未分類（1,237）",
+            "value": "unclassified"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "oil",
+          "chemical",
+          "other_threat",
+          "unclassified"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
       },
       {
         "label": "大小 1.0",
@@ -3514,6 +3934,39 @@
         "valueText": "1.0"
       }
     ],
+    "usSlaughterhouses": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "聯邦檢驗屠宰場（1,109）",
+            "value": "sl"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "sl"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "usSnapRetailers": [
       {
         "label": "類別",
@@ -3977,6 +4430,74 @@
           "commercial",
           "port",
           "public_airport"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usTriManufacturing": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "化學（3,401）",
+            "value": "chem"
+          },
+          {
+            "label": "金屬（4,267）",
+            "value": "metal"
+          },
+          {
+            "label": "非金屬礦物（2,643）",
+            "value": "mineral"
+          },
+          {
+            "label": "食品飲料菸草（1,762）",
+            "value": "food"
+          },
+          {
+            "label": "機械、運輸與電子（3,349）",
+            "value": "machine"
+          },
+          {
+            "label": "塑橡膠（1,270）",
+            "value": "rubber"
+          },
+          {
+            "label": "石油煤製品（799）",
+            "value": "petro"
+          },
+          {
+            "label": "其他製造（1,638）",
+            "value": "other_mfg"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "chem",
+          "metal",
+          "mineral",
+          "food",
+          "machine",
+          "rubber",
+          "petro",
+          "other_mfg"
         ]
       },
       {

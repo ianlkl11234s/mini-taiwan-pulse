@@ -129,6 +129,57 @@ export function UsCountyHousingPanel({ props }: P) {
   </>;
 }
 
+/** 郡合計數字：缺值寫「無資料／未公布」，0 照實寫 0。 */
+function CountyCountRows({ props, color, rows, note }: P & { color: string; rows: readonly (readonly [string, L3, (v: number) => string])[]; note: L3 }) {
+  const { locale } = useLocale();
+  const pick = (t: L3) => pickL3(t, locale);
+  return <>
+    <Title color={color}>{`${caText(props.county_name)}, ${caText(props.state_abbr)}`}</Title>
+    {rows.map(([prop, label, format]) => {
+      const s = caText(props[prop]);
+      return <Row key={prop} label={pick(label)} value={s !== "" && Number.isFinite(Number(s)) ? format(Number(s)) : pick(note)} />;
+    })}
+  </>;
+}
+
+export function UsCountyBusinessPanel({ props }: P) {
+  const { locale } = useLocale();
+  const pick = (t: L3) => pickL3(t, locale);
+  const kusd = (v: number) => usd(v * 1000);
+  return <>
+    <CountyCountRows props={props} color="#38bdf8" note={noDataText} rows={[
+      ["establishments", { zh: "事業單位（處）", en: "Establishments", ja: "事業所数" }, n0],
+      ["employment", { zh: "受僱人數（估計）", en: "Employees (estimate)", ja: "従業者数（推計）" }, n0],
+      ["payroll_kusd", { zh: "全年薪資總額", en: "Annual payroll", ja: "年間給与総額" }, kusd],
+      ["mfg_establishments", { zh: "製造業事業單位", en: "Manufacturing establishments", ja: "製造業の事業所数" }, n0],
+      ["mfg_employment", { zh: "製造業受僱人數", en: "Manufacturing employees", ja: "製造業の従業者数" }, n0],
+      ["mfg_payroll_kusd", { zh: "製造業薪資總額", en: "Manufacturing payroll", ja: "製造業の給与総額" }, kusd],
+    ]} />
+    {countyFooter("U.S. Census Bureau, County Business Patterns 2023", "https://www.census.gov/programs-surveys/cbp.html", pick(PD))}
+  </>;
+}
+
+export function UsCountyLivestockPanel({ props }: P) {
+  const { locale } = useLocale();
+  const pick = (t: L3) => pickL3(t, locale);
+  const withheld = caText(props.withheld_count);
+  return <>
+    <CountyCountRows props={props} color="#f59e0b" note={{ zh: "未公布或無資料", en: "Withheld or no data", ja: "非公表またはデータなし" }} rows={[
+      ["cattle", { zh: "牛（頭）", en: "Cattle", ja: "牛（頭）" }, n0],
+      ["cattle_farms", { zh: "養牛場數", en: "Farms with cattle", ja: "牛を飼う農場数" }, n0],
+      ["hogs", { zh: "豬（頭）", en: "Hogs", ja: "豚（頭）" }, n0],
+      ["hog_farms", { zh: "養豬場數", en: "Farms with hogs", ja: "豚を飼う農場数" }, n0],
+      ["layers", { zh: "蛋雞（隻）", en: "Laying hens", ja: "採卵鶏（羽）" }, n0],
+      ["broilers_sold", { zh: "肉雞全年出售（隻）", en: "Broilers sold in 2022", ja: "ブロイラー年間出荷（羽）" }, n0],
+      ["turkeys", { zh: "火雞（隻）", en: "Turkeys", ja: "七面鳥（羽）" }, n0],
+      ["sheep", { zh: "綿羊（頭）", en: "Sheep", ja: "羊（頭）" }, n0],
+      ["goats", { zh: "山羊（頭）", en: "Goats", ja: "山羊（頭）" }, n0],
+    ]} />
+    {Number(withheld) > 0 ? <Row label={pick({ zh: "保密未公布的項目", en: "Items withheld for confidentiality", ja: "秘匿された項目数" })} value={withheld} /> : null}
+    {countyFooter("USDA NASS, 2022 Census of Agriculture", "https://www.nass.usda.gov/datasets/qs.census2022.txt.gz", pick(PD))}
+  </>;
+}
+
 /** 郡災害風險：數字先、模型值標明；宣告欄缺值寫「無資料」，0 件照實寫 0。 */
 export function UsCountyRiskPanel({ props }: P) {
   const { locale } = useLocale();

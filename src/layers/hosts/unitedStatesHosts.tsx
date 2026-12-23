@@ -53,7 +53,7 @@ export const UsAmtrakRoutesHost = makeUsDataHost("usAmtrakRoutes");
 export const UsAirspaceHost = makeUsDataHost("usAirspace");
 
 /** 郡指標（社經、住宅）：單選指標切換的分級面。 */
-function makeUsCountyHost(key: "usCountySocioeconomic" | "usCountyHousing" | "usNibrsCounty" | "usPresident2024" | "usCountyRisk"): LayerHostComponent {
+function makeUsCountyHost(key: "usCountySocioeconomic" | "usCountyHousing" | "usNibrsCounty" | "usPresident2024" | "usCountyRisk" | "usCountyBusiness" | "usCountyLivestock"): LayerHostComponent {
   const UsCountyHost: LayerHostComponent = ({ deps }) => {
     bumpHostRender(`useUs${key.slice(2)}Layer`);
     const p = useKeyOverlayParams(key);
@@ -136,4 +136,15 @@ export const UsFinancialPointsHost = makeUsDataHost("usFinancialPoints");
 export const UsAntennaStructuresHost = makeUsDataHost("usAntennaStructures");
 export const UsPlacesOfWorshipHost = makeUsDataHost("usPlacesOfWorship");
 export const UsFuneralServicesHost = makeUsDataHost("usFuneralServices");
+export const UsMicroplasticsHost = makeUsDataHost("usMicroplastics");
+export const UsPollutionIncidentsHost = makeUsDataHost("usPollutionIncidents");
+export const UsCoastalSurveySitesHost = makeUsDataHost("usCoastalSurveySites");
+export const UsMarineProtectedHost = makeUsDataHost("usMarineProtected");
+export const UsCoastalZoneHost = makeUsDataHost("usCoastalZone");
+export const UsArtificialReefsHost = makeUsDataHost("usArtificialReefs");
+export const UsTriManufacturingHost = makeUsDataHost("usTriManufacturing");
+export const UsSlaughterhousesHost = makeUsDataHost("usSlaughterhouses");
+export const UsAnimalServicesHost = makeUsDataHost("usAnimalServices");
+export const UsCountyBusinessHost = makeUsCountyHost("usCountyBusiness");
+export const UsCountyLivestockHost = makeUsCountyHost("usCountyLivestock");
 export const UsCountyRiskHost = makeUsCountyHost("usCountyRisk");

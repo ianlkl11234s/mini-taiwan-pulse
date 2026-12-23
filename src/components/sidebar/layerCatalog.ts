@@ -855,6 +855,9 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     // 第 6～8 波
     "觀光",
     "宗教",
+    "工商登記",
+    "農業",
+    "動物福利",
   ],
    GB: [
     // 英國（2026-10-29 英國第 0b 波；title 沿用台灣主題中文短名，與日本同名不衝突）
@@ -4715,6 +4718,9 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "海象觀測站", layers: [fromManifest("usOceanStations")] },
+      { title: "海洋污染", layers: [fromManifest("usMicroplastics"), fromManifest("usPollutionIncidents")] },
+      { title: "調查站位", layers: [fromManifest("usCoastalSurveySites")] },
+      { title: "海域管理", layers: [fromManifest("usMarineProtected"), fromManifest("usCoastalZone"), fromManifest("usArtificialReefs")] },
     ],
   },
   {
@@ -4815,6 +4821,31 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "禮拜場所", layers: [fromManifest("usPlacesOfWorship")] },
+    ],
+  },
+  {
+    title: "工商登記",
+    country: "US",
+    defaultCollapsed: true,
+    groups: [
+      { title: "製造業", layers: [fromManifest("usTriManufacturing")] },
+      { title: "事業單位", layers: [fromManifest("usCountyBusiness")] },
+    ],
+  },
+  {
+    title: "農業",
+    country: "US",
+    defaultCollapsed: true,
+    groups: [
+      { title: "畜牧", layers: [fromManifest("usSlaughterhouses"), fromManifest("usCountyLivestock")] },
+    ],
+  },
+  {
+    title: "動物福利",
+    country: "US",
+    defaultCollapsed: true,
+    groups: [
+      { title: "動物服務", layers: [fromManifest("usAnimalServices")] },
     ],
   },
   {
@@ -8390,6 +8421,9 @@ const THEME_MACRO_GROUPS: Readonly<Record<ThemeScope, Readonly<Record<string, La
     "廢棄物": "environment",
     "觀光": "publicLife",
     "宗教": "publicLife",
+    "工商登記": "city",
+    "農業": "environment",
+    "動物福利": "environment",
   },
   GU: {
     // 關島：大分類同印尼
@@ -9071,6 +9105,9 @@ const THEME_NAMES: Readonly<Record<ThemeScope, Readonly<Record<string, ThemeName
     "廢棄物": { zh: "廢棄物", sub: "Waste" },
     "觀光": { zh: "觀光", sub: "Tourism" },
     "宗教": { zh: "宗教", sub: "Religion" },
+    "工商登記": { zh: "工商登記", sub: "Business" },
+    "農業": { zh: "農業", sub: "Agriculture" },
+    "動物福利": { zh: "動物福利", sub: "Animal Welfare" },
   },
   GU: {
     "底圖": { zh: "底圖", sub: "Base Map" },

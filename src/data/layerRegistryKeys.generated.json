@@ -22084,10 +22084,24 @@
   ]
  },
  {
+  "key": "usAnimalServices",
+  "country": "US",
+  "datasets": [
+   "us_animal_services"
+  ]
+ },
+ {
   "key": "usAntennaStructures",
   "country": "US",
   "datasets": [
    "us_antenna_structures"
+  ]
+ },
+ {
+  "key": "usArtificialReefs",
+  "country": "US",
+  "datasets": [
+   "us_marine_protected"
   ]
  },
  {
@@ -22147,10 +22161,38 @@
   ]
  },
  {
+  "key": "usCoastalSurveySites",
+  "country": "US",
+  "datasets": [
+   "us_coastal_survey_sites"
+  ]
+ },
+ {
+  "key": "usCoastalZone",
+  "country": "US",
+  "datasets": [
+   "us_marine_protected"
+  ]
+ },
+ {
+  "key": "usCountyBusiness",
+  "country": "US",
+  "datasets": [
+   "us_county_business"
+  ]
+ },
+ {
   "key": "usCountyHousing",
   "country": "US",
   "datasets": [
    "us_county_housing"
+  ]
+ },
+ {
+  "key": "usCountyLivestock",
+  "country": "US",
+  "datasets": [
+   "us_county_livestock"
   ]
  },
  {
@@ -22329,6 +22371,20 @@
   ]
  },
  {
+  "key": "usMarineProtected",
+  "country": "US",
+  "datasets": [
+   "us_marine_protected"
+  ]
+ },
+ {
+  "key": "usMicroplastics",
+  "country": "US",
+  "datasets": [
+   "us_marine_environment"
+  ]
+ },
+ {
   "key": "usMonitoringStations",
   "country": "US",
   "datasets": [
@@ -22403,6 +22459,13 @@
   "country": "US",
   "datasets": [
    "us_police"
+  ]
+ },
+ {
+  "key": "usPollutionIncidents",
+  "country": "US",
+  "datasets": [
+   "us_marine_environment"
   ]
  },
  {
@@ -22518,6 +22581,13 @@
   ]
  },
  {
+  "key": "usSlaughterhouses",
+  "country": "US",
+  "datasets": [
+   "us_slaughter_establishments"
+  ]
+ },
+ {
   "key": "usSnapRetailers",
   "country": "US",
   "datasets": [
@@ -22578,6 +22648,13 @@
   "country": "US",
   "datasets": [
    "us_transport_hubs"
+  ]
+ },
+ {
+  "key": "usTriManufacturing",
+  "country": "US",
+  "datasets": [
+   "us_tri_manufacturing"
   ]
  },
  {

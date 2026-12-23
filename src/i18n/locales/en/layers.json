@@ -1707,5 +1707,16 @@
   "layer.usFinancialPoints": "Banks, Credit Unions & ATMs",
   "layer.usAntennaStructures": "Antenna Structures",
   "layer.usPlacesOfWorship": "Places of Worship",
-  "layer.usFuneralServices": "Funeral & Cremation Services"
+  "layer.usFuneralServices": "Funeral & Cremation Services",
+  "layer.usMicroplastics": "Microplastics Samples",
+  "layer.usPollutionIncidents": "Pollution Incidents",
+  "layer.usCoastalSurveySites": "Coastal Survey Sites",
+  "layer.usMarineProtected": "Marine Protected Areas",
+  "layer.usCoastalZone": "Coastal Zone",
+  "layer.usArtificialReefs": "Artificial Reefs",
+  "layer.usTriManufacturing": "TRI Manufacturing Facilities",
+  "layer.usSlaughterhouses": "Slaughter Plants",
+  "layer.usAnimalServices": "Veterinary & Animal Rescue",
+  "layer.usCountyBusiness": "County Businesses & Manufacturing",
+  "layer.usCountyLivestock": "County Livestock"
 }
