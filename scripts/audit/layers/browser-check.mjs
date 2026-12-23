@@ -5,6 +5,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { judgeLayer } from "./browser-verdict.mjs";
 
 const arg = (name, fallback) => { const i = process.argv.indexOf(`--${name}`); return i < 0 ? fallback : process.argv[i + 1]; };
 const base = arg("base", "https://mini-taiwan-pulse.itsmigu.com/");
@@ -23,9 +24,12 @@ const VISIBLE = `(() => { const m = window.__map; if (!m || !m.isStyleLoaded()) 
 const STATE = baseline => `(() => { const m = window.__map; if (!m) return null; const base = new Set(${JSON.stringify(baseline)});
   const ids = m.getStyle().layers.filter(l => l.source && l.source !== "composite" && l.layout?.visibility !== "none" && !base.has(l.id)).map(l => l.id);
   let n = 0; try { n = ids.length ? m.queryRenderedFeatures({ layers: ids }).length : 0; } catch { n = -1; }
-  const raster = ids.some(i => ["raster", "heatmap", "custom"].includes(m.getLayer(i)?.type));
+  // 影像圖層只在「來源載完、目前縮放在該層範圍內」才算有證據；熱度圖與自訂圖層查不到畫了什麼，標成要人看
+  const z = m.getZoom();
+  const raster = ids.some(i => { const l = m.getLayer(i); return l?.type === "raster" && m.isSourceLoaded(l.source) && z >= (l.minzoom ?? 0) && z <= (l.maxzoom ?? 24); });
+  const manual = ids.some(i => ["heatmap", "custom"].includes(m.getLayer(i)?.type));
   const text = document.body.innerText;
-  return { ids, n, raster, idle: m.areTilesLoaded(), zoom: +m.getZoom().toFixed(1),
+  return { ids, n, raster, manual, idle: m.areTilesLoaded(), zoom: +m.getZoom().toFixed(1),
     failed: [...new Set((text.match(/載入失敗 · [^\\n]+/g) || []))],
     bad: (text.match(/undefined|\\[object Object\\]|NaN|來源資訊待補|unverified|HOLD_\\w+/g) || []).slice(0, 3) }; })()`;
 
@@ -59,7 +63,7 @@ try {
     try {
       if (!baselines.has(c)) { open({ c }); baselines.set(c, wait(VISIBLE, v => v.length > 0, 25) ?? []); }
       open({ c, layers: key });
-      const ready = v => v.n > 0 || v.raster;
+      const ready = v => v.n > 0 || v.raster || v.manual;
       let s = wait(STATE(baselines.get(c)), v => ready(v) || (v.idle && v.ids.length > 0), 8);
       // 網站提示「放大才顯示／前往某地」就照它的按鈕走；沒有提示才拉遠到全國再數一次
       if ((!s || !ready(s)) && evaluate(HINT)) s = wait(STATE(baselines.get(c)), ready, 8);
@@ -80,9 +84,8 @@ try {
       sleep(800);
       const shot = `${key}.png`;
       ab("screenshot", join(shots, shot));
-      const drawn = s && (s.n > 0 || s.raster);
-      const why = !s ? "地圖沒有就緒" : s.bad.length ? `畫面出現 ${s.bad.join("、")}` : s.failed.length && !drawn ? s.failed.join("、") : !s.ids.length ? "地圖上沒有新增可查的圖層（可能是 Three.js 圖層，或沒開成功），看截圖" : !drawn ? `圖層已建立但預設視角與放大／全國視角都沒有圖形（縮放 ${s.zoom}）` : "";
-      row = [key, !why ? "通過" : s?.bad.length ? "不通過" : "未測", new Date().toISOString().slice(0, 10), shot, why || `畫面上 ${s.raster && !s.n ? "有影像" : `${s.n} 個圖形`}，縮放 ${s.zoom}${s.failed.length ? `；另有 ${s.failed.join("、")}` : ""}`];
+      const { result, why } = judgeLayer(s);
+      row = [key, result, new Date().toISOString().slice(0, 10), shot, why];
     } catch (err) { row = [key, "未測", new Date().toISOString().slice(0, 10), "", `瀏覽器錯誤：${String(err.message).split("\n")[0].slice(0, 80)}`]; }
     rows.set(key, row); save();
     console.log(row.join("｜"));
