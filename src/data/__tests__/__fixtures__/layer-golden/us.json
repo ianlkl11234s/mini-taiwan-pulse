@@ -1198,7 +1198,7 @@
         "label": "類別",
         "options": [
           {
-            "label": "海岸管理區（291）",
+            "label": "海岸管理區（29 州）",
             "value": "cz"
           }
         ],
@@ -2470,19 +2470,19 @@
         "label": "類別",
         "options": [
           {
-            "label": "全區多元利用（614）",
+            "label": "全區多元利用（606）",
             "value": "multi"
           },
           {
-            "label": "分區多元利用（62）",
+            "label": "分區多元利用（60）",
             "value": "zoned"
           },
           {
-            "label": "分區含禁採區（29）",
+            "label": "分區含禁採區（24）",
             "value": "zoned_notake"
           },
           {
-            "label": "禁採（144）",
+            "label": "禁採（141）",
             "value": "notake"
           },
           {
@@ -2490,7 +2490,7 @@
             "value": "noimpact"
           },
           {
-            "label": "禁止進入（55）",
+            "label": "禁止進入（48）",
             "value": "noaccess"
           }
         ],

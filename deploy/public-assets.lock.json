@@ -18086,15 +18086,15 @@
   },
   {
    "path": "public/world/us_marine_environment.pmtiles",
-   "bytes": 6476115,
-   "sha256": "99c18f409f85c7816904913ab1dca7a8c834c87012d8107f5977298f4b6f5627",
+   "bytes": 6476112,
+   "sha256": "499d220e3860a9090f28a37411cd7ea4668eeded670a9d5a9106b037f7fe4666",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/us_marine_environment.pmtiles"
   },
   {
    "path": "public/world/us_marine_protected.pmtiles",
-   "bytes": 14130876,
-   "sha256": "ad908702c028bbd8026b9859c2e54888d54e9e07ed98bb581357f656a11b7b58",
+   "bytes": 13273163,
+   "sha256": "75edd8980bbf1cf81e079d78daeb20a5ac9788c5bb17fba067b29120e83e05d2",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/us_marine_protected.pmtiles"
   },

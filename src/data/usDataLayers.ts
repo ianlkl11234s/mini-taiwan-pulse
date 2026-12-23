@@ -2154,12 +2154,12 @@ const SURVEY_ROWS = [
   ["lakes", "五大湖近岸", "#38bdf8", "348", "Great Lakes nearshore", "五大湖の沿岸"],
 ] as const;
 const MPA_ROWS = [
-  ["multi", "全區多元利用", "#38bdf8", "614", "Multiple use throughout", "全域で多目的利用"],
-  ["zoned", "分區多元利用", "#a78bfa", "62", "Zoned multiple use", "区分して多目的利用"],
-  ["zoned_notake", "分區含禁採區", "#facc15", "29", "Zoned with no-take areas", "一部に採捕禁止区"],
-  ["notake", "禁採", "#f97316", "144", "No take", "採捕禁止"],
+  ["multi", "全區多元利用", "#38bdf8", "606", "Multiple use throughout", "全域で多目的利用"],
+  ["zoned", "分區多元利用", "#a78bfa", "60", "Zoned multiple use", "区分して多目的利用"],
+  ["zoned_notake", "分區含禁採區", "#facc15", "24", "Zoned with no-take areas", "一部に採捕禁止区"],
+  ["notake", "禁採", "#f97316", "141", "No take", "採捕禁止"],
   ["noimpact", "禁止干擾", "#f472b6", "7", "No impact", "かく乱禁止"],
-  ["noaccess", "禁止進入", "#ef4444", "55", "No access", "立入禁止"],
+  ["noaccess", "禁止進入", "#ef4444", "48", "No access", "立入禁止"],
 ] as const;
 const FISHING_MAP = vmap([
   ["Commercial and Recreational Fishing Restricted", "Commercial and recreational fishing restricted", "商業・遊漁とも制限", "商業與休閒漁撈皆受限"],
@@ -2220,19 +2220,19 @@ export const US_WAVE78_SPECS: readonly UsLayerSpec[] = [
     popupNotes: [], sourceOrg: "U.S. EPA National Coastal Condition Assessment 2020", sourceUrl: "https://www.epa.gov/national-aquatic-resource-surveys/data-national-aquatic-resource-surveys", license: US_LICENSE_PD, loading: loading("美國沿海調查點位載入中", "Loading coastal survey sites", "沿岸調査地点を読み込み中"),
   },
   {
-    key: "usCoastalZone", file: "us_marine_protected.pmtiles", sourceId: "us-coastal-zone", srcMinzoom: 3, srcMaxzoom: 10, color: "#14b8a6", count: 291, fetchedAt: "2026-12-24", opacity: 0.8,
+    key: "usCoastalZone", file: "us_marine_protected.pmtiles", sourceId: "us-coastal-zone", srcMinzoom: 3, srcMaxzoom: 10, color: "#14b8a6", count: 29, fetchedAt: "2026-12-24", opacity: 0.8,
     parts: [polygon("us-coastal-zone-fill", "coastal_zone", constGetter("cz"), { fillOpacity: 0.35 })],
-    cats: [cat("cz", ["cz"], "#14b8a6", "海岸管理區（291）", "Coastal zone (291)", "沿岸域管理区域（291）")], title: { props: [], fallback: l3("海岸管理區", "Coastal zone", "沿岸域管理区域") },
+    cats: [cat("cz", ["cz"], "#14b8a6", "海岸管理區（29 州）", "Coastal zone (29 states)", "沿岸域管理区域（29 州）")], title: { props: [], fallback: l3("海岸管理區", "Coastal zone", "沿岸域管理区域") },
     fields: [STATE_ONLY],
-    legendNotes: [l3("各州依海岸管理法界定的範圍，非官方示意界線，不可作法律依據", "Each state's coastal management area; an unofficial indicative boundary with no legal force", "各州が沿岸域管理法に基づき定めた範囲の非公式な目安で、法的根拠にはならない"), US_SCOPE_NOTE],
+    legendNotes: [l3("各州依海岸管理法界定的範圍（每州合併為一筆，州界外水域歸最近的州）；非官方示意界線，不可作法律依據", "Each state's coastal management area (one record per state; waters beyond state lines go to the nearest state). An unofficial indicative boundary with no legal force", "各州が沿岸域管理法に基づき定めた範囲（州ごとに 1 件、州境の外の水域は最寄りの州に含む）。非公式な目安で、法的根拠にはならない"), US_SCOPE_NOTE],
     popupNotes: [], sourceOrg: "NOAA Office for Coastal Management", sourceUrl: "https://coast.noaa.gov/arcgis/rest/services/Hosted", license: US_LICENSE_PD, loading: loading("美國海岸管理區載入中", "Loading coastal zones", "沿岸域管理区域を読み込み中"),
   },
   {
-    key: "usMarineProtected", file: "us_marine_protected.pmtiles", sourceId: "us-marine-protected", srcMinzoom: 3, srcMaxzoom: 11, color: "#38bdf8", count: 911, fetchedAt: "2026-12-24", opacity: 0.85,
+    key: "usMarineProtected", file: "us_marine_protected.pmtiles", sourceId: "us-marine-protected", srcMinzoom: 3, srcMaxzoom: 11, color: "#38bdf8", count: 886, fetchedAt: "2026-12-24", opacity: 0.85,
     parts: [polygon("us-marine-protected-fill", "marine_protected_areas", propGetter("protection_level"), { fillOpacity: 0.4, lowZoomHalo: { maxzoom: 7, width: [2, 1], blur: [1.5, 0.5], opacity: 0.8 } })],
     cats: rowsCats(MPA_ROWS), title: { props: ["name"], fallback: l3("海洋保護區", "Marine protected area", "海洋保護区") },
     fields: [txt("protection_level", "保護程度", "Level of protection", "保護の程度", rowsMap(MPA_ROWS)), txt("fishing_restriction", "漁撈限制", "Fishing restrictions", "漁業の制限", FISHING_MAP), txt("gov_level", "管理層級", "Managed by", "管理主体", GOV_MAP), year("established_year", "設立年", "Established", "設立年"), { prop: "area_km2", label: l3("總面積", "Total area", "総面積"), kind: "area" }, { prop: "marine_area_km2", label: l3("海域面積", "Marine area", "海域面積"), kind: "area" }, STATE_ONLY],
-    legendNotes: [l3("面互相重疊，面積不可相加；保護區不等於禁漁（看漁撈限制）；與「自然保護區」部分重疊", "Areas overlap, so do not add them up; protected does not mean no fishing (check the restriction). Partly duplicates Protected Areas", "面は重なるため面積は合算できない。保護区は禁漁とは限らない（漁業の制限を確認）。「自然保護区」と一部重複"), l3("含波多黎各、關島、美屬薩摩亞等屬地", "Includes Puerto Rico, Guam, American Samoa and other territories", "プエルトリコ、グアム、米領サモアなどの属領を含む")],
+    legendNotes: [l3("面互相重疊，面積不可相加；保護區不等於禁漁（看漁撈限制）；與「自然保護區」部分重疊", "Areas overlap, so do not add them up; protected does not mean no fishing (check the restriction). Partly duplicates Protected Areas", "面は重なるため面積は合算できない。保護区は禁漁とは限らない（漁業の制限を確認）。「自然保護区」と一部重複"), US_SCOPE_NOTE],
     popupNotes: [], sourceOrg: "NOAA National Marine Protected Areas Center, MPA Inventory", sourceUrl: "https://marineprotectedareas.noaa.gov/dataanalysis/mpainventory/", license: US_LICENSE_PD, loading: loading("美國海洋保護區載入中", "Loading marine protected areas", "海洋保護区を読み込み中"),
   },
   {

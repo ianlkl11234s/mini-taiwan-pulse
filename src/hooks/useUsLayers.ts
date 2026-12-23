@@ -140,9 +140,9 @@ const US_PRESIDENT_FLAG_ID = "us-president-flag";
 const COUNTY_SOURCES = {
   usCountySocioeconomic: { id: "us-county-socio", file: "us_county_socioeconomic.pmtiles", minzoom: 3, maxzoom: 9, attribution: "", loading: "美國郡社經指標載入中", sourceLayer: "county_socioeconomic" },
   usCountyHousing: { id: "us-county-housing", file: "us_county_housing.pmtiles", minzoom: 3, maxzoom: 9, attribution: "", loading: "美國郡住宅指標載入中", sourceLayer: "county_housing" },
-  usCountyRisk: { id: "us-county-risk", file: "us_county_risk.pmtiles", minzoom: 3, maxzoom: 9, attribution: "", loading: "美國郡災害風險載入中", sourceLayer: "county_risk" },
-  usCountyBusiness: { id: "us-county-business", file: "us_county_business.pmtiles", minzoom: 3, maxzoom: 9, attribution: "", loading: "美國郡事業單位載入中", sourceLayer: "county_business" },
-  usCountyLivestock: { id: "us-county-livestock", file: "us_county_livestock.pmtiles", minzoom: 3, maxzoom: 9, attribution: "", loading: "美國郡畜牧載入中", sourceLayer: "county_livestock" },
+  usCountyRisk: { id: "us-county-risk", file: "us_county_risk.pmtiles", minzoom: 3, maxzoom: 9, attribution: "FEMA National Risk Index；OpenFEMA", loading: "美國郡災害風險載入中", sourceLayer: "county_risk" },
+  usCountyBusiness: { id: "us-county-business", file: "us_county_business.pmtiles", minzoom: 3, maxzoom: 9, attribution: "U.S. Census Bureau, County Business Patterns", loading: "美國郡事業單位載入中", sourceLayer: "county_business" },
+  usCountyLivestock: { id: "us-county-livestock", file: "us_county_livestock.pmtiles", minzoom: 3, maxzoom: 9, attribution: "USDA National Agricultural Statistics Service", loading: "美國郡畜牧載入中", sourceLayer: "county_livestock" },
   usNibrsCounty: { id: "us-nibrs-county", file: "us_nibrs_county.pmtiles", minzoom: 3, maxzoom: 10, attribution: "", loading: "美國各郡犯罪通報載入中", sourceLayer: "counties" },
   usPresident2024: { id: "us-president-2024", file: "us_president_2024_county.pmtiles", minzoom: 3, maxzoom: 9, attribution: "", loading: "美國 2024 總統選舉載入中", sourceLayer: "president_2024" },
 } as const satisfies Record<string, SourceSpec & { sourceLayer: string }>;
