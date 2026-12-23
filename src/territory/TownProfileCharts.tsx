@@ -1,5 +1,5 @@
 /**
- * 鄉鎮檔案的小圖：人口金字塔、組成橫條（婚姻、教育、農工服務）、年序列折線（出生率、死亡率、所得中位數）。
+ * 鄉鎮檔案的小圖：人口金字塔、組成橫條（婚姻、教育、農工服務）、年序列折線（出生率、死亡率、所得中位數、國小與國中學生數）。
  * 圖表資料（town_details，約 690 KB）只在這一塊捲進畫面或展開時才載入（DetailSlot）；載入中有提示、失敗寫錯誤並可重試，不畫成 0。
  * 顏色：類別色取 MAP_CATEGORICAL（設計規範的類別無語意色盤，色弱安全），折線用 accent；組成只給占比、不給等級。
  */
@@ -210,8 +210,8 @@ export function PresChart({ detail, file, name, lang, theme, isDark, fmt }: { de
 const HP_PARTIAL_YEAR = 2026;
 
 // ── 區塊（標題、年份、一句話、圖）────────────────────────────────────
-export function BlockView({ block, code, theme, isDark, lang, fmt, fmtMoney, fmtPing }: {
-  block: BlockModel; code: string; theme: FeaturePalette; isDark: boolean; lang: TerritoryLang; fmt: (n: number) => string; fmtMoney: (v: number) => string; fmtPing: (v: number) => string;
+export function BlockView({ block, code, theme, isDark, lang, fmt, fmtCount, fmtMoney, fmtPing }: {
+  block: BlockModel; code: string; theme: FeaturePalette; isDark: boolean; lang: TerritoryLang; fmt: (n: number) => string; fmtCount: (n: number) => string; fmtMoney: (v: number) => string; fmtPing: (v: number) => string;
 }) {
   const T = useTerritoryText();
   const note = useNoteToggle();
@@ -223,7 +223,16 @@ export function BlockView({ block, code, theme, isDark, lang, fmt, fmtMoney, fmt
       </div>
       {block.caption && <div className="tp-rownote" style={{ color: theme.textDefault }}>{block.caption}</div>}
       <DetailSlot code={code} theme={theme} isDark={isDark}>
-        {(d, file) => block.id === "pyramid" ? <PyramidChart detail={d} name={block.title} theme={theme} isDark={isDark} fmt={fmt} />
+        {(d, file) => block.id === "students" ? (["elem", "junior"] as const).map((k) => {
+            const label = k === "elem" ? T.profileStudentsElem : T.profileStudentsJunior;
+            return (
+              <div key={k} data-students={k}>
+                <div className="tp-rownote" style={{ color: theme.textMuted }}>{label}</div>
+                <SparkChart years={d?.stu?.years} values={d?.stu?.[k]} name={label} lang={lang} theme={theme} isDark={isDark} fmtValue={fmtCount} />
+              </div>
+            );
+          })
+          : block.id === "pyramid" ? <PyramidChart detail={d} name={block.title} theme={theme} isDark={isDark} fmt={fmt} />
           : block.id === "income" ? <SparkChart years={d?.income?.years} values={d?.income?.median_wan} name={block.title} lang={lang} theme={theme} isDark={isDark} fmtValue={fmtMoney} calendarYears />
           : block.id === "hp" ? <>
             <SparkChart years={d?.hp?.years} values={d?.hp?.med} name={block.title} lang={lang} theme={theme} isDark={isDark} fmtValue={fmtPing} partial={{ year: HP_PARTIAL_YEAR, label: T.profilePartialYear }} />

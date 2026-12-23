@@ -1,5 +1,5 @@
 /**
- * 鄉鎮檔案的圖表資料（town_details_20261222.json，約 690 KB）：人口金字塔、出生與死亡率年序列、婚姻與教育與行業組成、所得趨勢。
+ * 鄉鎮檔案的圖表資料（town_details_20261224.json，約 870 KB）：人口金字塔、出生與死亡率年序列、婚姻與教育與行業組成、所得趨勢。
  * 只有展開或捲到圖表時才載入（TownProfileCharts 的 DetailSlot），不跟 town_profiles 一起抓；失敗要顯示錯誤、不能變成 0。
  * 這裡只放契約、載入與把陣列變成圖表模型的純函式；畫圖在 TownProfileCharts.tsx。
  * 契約正本：taipei-gis-analytics …/tw_h3_grid_20261216/FRONTEND_HANDOFF.md §9、§13（pres）。
@@ -8,7 +8,7 @@ import { withLoading } from "../lib/loadingRegistry";
 import type { TerritoryLang } from "./territoryAttributes";
 
 /** 鄉鎮檔案（小檔）與六角格（大檔）各有自己的版本標籤：第 2 批只換了鄉鎮檔案，格子仍用 20261215 */
-export const TOWN_DETAILS_URL = "./geo/h3_territory/town_details_20261222.json";
+export const TOWN_DETAILS_URL = "./geo/h3_territory/town_details_20261224.json";
 
 export interface TrilingualLabel { zh: string; en: string; ja: string }
 export interface PyramidData { m: number[]; f: number[] }
@@ -20,7 +20,10 @@ export interface IndustryData { emp: number; pct: Record<"agri" | "industry" | "
 export interface PresData { years: number[]; dpp: (number | null)[]; kmt: (number | null)[]; tpp: (number | null)[]; other: (number | null)[] }
 /** 逐年成交單價中位數（萬元／坪）與筆數：筆數 <30 的年份 med 為 null（畫成斷點，不是 0）；2026 只到 9 月 */
 export interface HpData { years: number[]; med: (number | null)[]; n: (number | null)[] }
+/** 國小與國中學生數逐年（學年起始的西元年；依學校所在地；null＝該年沒有資料，不是 0） */
+export interface StudentData { years: number[]; elem: (number | null)[]; junior: (number | null)[] }
 export interface TownDetail {
+  stu?: StudentData | null;
   pyramid: PyramidData | null; vital: VitalData | null;
   marital: CompositionData<"single" | "married" | "divorced" | "widowed"> | null;
   edu: CompositionData<"grad" | "univ" | "college" | "senior" | "junior" | "primary" | "none"> | null;

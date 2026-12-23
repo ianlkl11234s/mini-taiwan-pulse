@@ -4,25 +4,25 @@
  */
 import { MAX_TIE } from "./townProfileHighlights";
 import { DIST_IDS, LIVESTOCK_IDS, buildRow, buildTable, indText, rowValueText, sectionIntro, type ProfileCtx, type ProfileRow, type TableId, type TownBrief, type TownProfile } from "./townProfileModel";
-import { SECTION_DEFS, type SectionId } from "./townProfileSections";
+import { SECTION_DEFS, type SectionDef, type SectionId } from "./townProfileSections";
 
 /** 地圖、選單、地名牌只要索引就能畫；逐項對照要完整紀錄（PlaceSide） */
 export interface Place { code: string; name: string; town: TownBrief }
 export interface PlaceSide extends Place { town: TownProfile }
-export interface CompareCell { text: string | null; rank: string | null; rankTitle: string | null; missing: string | null }
+export interface CompareCell { text: string | null; rank: string | null; rankTitle: string | null; missing: string | null; list?: ProfileRow["list"]; sub?: string }
 export interface CompareRow { id: string; name: string; year: string | null; hint: string | null; a: CompareCell; b: CompareCell; notes: string[] }
 export interface CompareTable { id: TableId; title: string; year: string | null; rows: CompareRow[]; notes: string[] }
-export interface CompareSection { id: SectionId; heading: string; rows: CompareRow[]; more: CompareRow[]; tables: CompareTable[] }
+export interface CompareSection { id: SectionId; heading: string; rows: CompareRow[]; more: CompareRow[]; moreGroup?: SectionDef["moreGroup"]; tables: CompareTable[] }
 export interface CompareDiff { section: CompareSection; row: CompareRow }
 
-const EXCLUDED: ReadonlySet<SectionId> = new Set(["ethnic", "politics"]);
+const EXCLUDED: ReadonlySet<SectionId> = new Set(["ethnic", "politics", "kids", "culture"]);
 const PRICE_IDS: ReadonlySet<string> = new Set(["price", "st_pir_std"]);
 const TRANSIT_IDS: ReadonlySet<string> = new Set(["bus", "stop"]);
 export const DIFF_MAX = 5;
 /** 實際差距至少要有全台一般範圍（第 10～90 百分位）的這個比例；只有名次差大、數值幾乎一樣的不列 */
 export const DIFF_MIN_SPREAD = 0.25;
 
-const cellOf = (r: ProfileRow): CompareCell => ({ text: rowValueText(r), rank: r.rank, rankTitle: r.rankTitle, missing: r.missing });
+const cellOf = (r: ProfileRow): CompareCell => ({ text: rowValueText(r), rank: r.rank, rankTitle: r.rankTitle, missing: r.missing, ...(r.list && { list: r.list }), ...(r.sub && { sub: r.sub }) });
 
 /** 兩邊共同的說明只寫一次；只屬於其中一邊的前面標鄉鎮名 */
 function mergeNotes(a: PlaceSide, b: PlaceSide, na: string[], nb: string[]): string[] {
@@ -42,7 +42,7 @@ function caveats(id: string, town: TownProfile, ctx: ProfileCtx): string[] {
 
 function compareRow(id: string, a: PlaceSide, b: PlaceSide, ctx: ProfileCtx): CompareRow | null {
   const ra = buildRow(id, a.town, ctx), rb = buildRow(id, b.town, ctx);
-  if (ra.value === null && rb.value === null) return null;
+  if (ra.value === null && rb.value === null && !ra.keep && !rb.keep) return null;
   // 公車、站牌：顯示一位小數並換短名（同鄉鎮檔案明細）
   if (TRANSIT_IDS.has(id)) {
     for (const [r, side] of [[ra, a], [rb, b]] as const) {
@@ -78,7 +78,7 @@ function compareTable(id: TableId, a: PlaceSide, b: PlaceSide, ctx: ProfileCtx):
 export function compareSections(a: PlaceSide, b: PlaceSide, ctx: ProfileCtx): CompareSection[] {
   const rows = (ids: readonly string[]) => ids.flatMap((id) => compareRow(id, a, b, ctx) ?? []);
   return SECTION_DEFS.map((def) => ({
-    id: def.id, heading: ctx.t(def.titleKey), rows: rows(def.main), more: rows(def.more),
+    id: def.id, heading: ctx.t(def.titleKey), rows: rows(def.main), more: rows(def.more), moreGroup: def.moreGroup,
     tables: [...(def.tables?.main ?? []), ...(def.tables?.more ?? [])].flatMap((id) => compareTable(id, a, b, ctx) ?? []),
   })).filter((s) => s.rows.length + s.more.length + s.tables.length > 0);
 }

@@ -14,7 +14,7 @@ import { COMPLAINT_TYPES, CROPS, MISSING_REASONS, NOTES } from "../townProfileGl
 import { rowsOf, buildSections, hiLoRows, leadSentence, rowValueText, similarTowns, townTitle, type ProfileCtx, type TownProfilesFile } from "../townProfileModel";
 
 const root = join(__dirname, "..", "..", "..");
-const DATA = join(root, "public/geo/h3_territory/town_profiles_20261222.json");
+const DATA = join(root, "public/geo/h3_territory/town_profiles_20261224.json");
 const load = (lang: string): Record<string, string> => JSON.parse(readFileSync(join(root, "src/i18n/locales", lang, "territory.json"), "utf8"));
 const INTL = { "zh-TW": "zh-TW", en: "en-US", ja: "ja-JP" } as const;
 const CODES = { 臺北中山: "63000040", 埔里: "10008020", 烏坵: "09020060", 瑪家: "10013280", 池上: "10014060" };
@@ -145,7 +145,7 @@ describe.skipIf(!HAS_DATA)("鄉鎮檔案：十一段改版前後的顯示值", (
       expect(lan.missing).toBeTruthy();
     });
     it("沒有資料的段落整段隱藏：中山沒有農漁牧；有資料的段落依序出現", () => {
-      expect(ids("63000040")).toEqual(["population", "flow", "care", "transport", "work", "agri", "housing", "hazard", "pollution", "ethnic", "politics"]);
+      expect(ids("63000040")).toEqual(["population", "flow", "kids", "care", "transport", "work", "culture", "agri", "housing", "hazard", "pollution", "ethnic", "politics"]);
       expect(ids("10014060")).toContain("agri");
     });
     it("三語都不出現 key 字串、undefined、NaN", () => {
@@ -172,7 +172,8 @@ describe.skipIf(!HAS_DATA)("鄉鎮檔案：十一段改版前後的顯示值", (
       for (const sec of buildSections(town, ctx)) {
         out.push(sec.heading, sec.intro ?? "", ...sec.notes);
         for (const b of [...sec.blocks, ...sec.moreBlocks]) out.push(b.title, b.year ?? "", b.caption ?? "", b.hint ?? "");
-        for (const r of rowsOf(sec)) out.push(r.name, r.value ?? "", r.unit, r.year ?? "", r.missing ?? "", r.rank ?? "", r.rankTitle ?? "", r.hint ?? "", ...r.notes);
+        // 清單型的名稱是專有名詞（保留中文），只檢查名稱下的說明行
+        for (const r of rowsOf(sec)) out.push(...(r.list ?? []).map((i) => i.sub ?? ""), r.sub ?? "", r.name, r.list ? "" : r.value ?? "", r.unit, r.year ?? "", r.missing ?? "", r.rank ?? "", r.rankTitle ?? "", r.hint ?? "", ...r.notes);
       }
       return out;
     };

@@ -8,7 +8,7 @@
 import type { StaticMessageKey } from "../i18n/keys";
 
 export type SectionId =
-  | "population" | "flow" | "care" | "transport" | "work" | "agri"
+  | "population" | "flow" | "kids" | "culture" | "climate" | "care" | "transport" | "work" | "agri"
   | "housing" | "hazard" | "pollution" | "ethnic" | "politics";
 
 export interface SectionDef {
@@ -17,6 +17,8 @@ export interface SectionDef {
   main: readonly string[];
   more: readonly string[];
   introIsData?: boolean;
+  /** 展開裡的小標分組：從 ids 的第一列前面插入標題（ids 要排在 more 的最後） */
+  moreGroup?: { titleKey: StaticMessageKey; ids: readonly string[] };
   /** 圖表區塊（要等圖表資料）：main 接在主畫面列的後面，more 放在展開裡 */
   blocks?: { main?: readonly BlockId[]; more?: readonly BlockId[] };
   /** 小表（一個表算一張圖，不計入主畫面的數字上限；資料就在鄉鎮檔案，不用等圖表資料） */
@@ -27,20 +29,26 @@ export interface SectionDef {
 export type TableId = "dist" | "livestock" | "pres24" | "party24" | "mayor26";
 
 /** 圖表區塊：人口金字塔、婚姻與教育與行業組成橫條、所得中位數趨勢（出生率、死亡率的年序列接在列下，不算區塊） */
-export type BlockId = "pyramid" | "marital" | "edu" | "industry" | "income" | "pres" | "hp";
+export type BlockId = "students" | "pyramid" | "marital" | "edu" | "industry" | "income" | "pres" | "hp";
 
 /** 主畫面每段最多幾個數字 */
 export const MAIN_MAX = 6;
 
-/** 十一段，依序。輔助指標 bed_nb、stop、flood、debris 也列，但不進前三／後三 */
+/** 十四段，依序（climate 尚未接資料，沒有列就自動隱藏）。輔助指標 bed_nb、stop、flood、debris 也列，但不進前三／後三 */
+/** 生活與照顧展開裡的「網路與日常服務」 */
+const DAILY = ["net_mobile", "net_fixed", "water_pct", "gas_pct", "pharmacy_10k", "atm_10k", "ev_n"] as const;
+
 export const SECTION_DEFS: readonly SectionDef[] = [
   { id: "population", titleKey: "territory.profile.sec.population", main: ["reg_pop", "growth", "old", "solo_hh", "gfr"], more: ["birth_rate", "death_rate"], introIsData: true, blocks: { main: ["pyramid"], more: ["marital", "edu"] } },
   { id: "flow", titleKey: "territory.profile.sec.flow", main: ["night_vs_reg", "commute_out", "weekend_ratio", "day_night"], more: [] },
-  { id: "care", titleKey: "territory.profile.sec.care", main: ["bed", "bed_nb", "cvs", "smr", "doctors", "fire"], more: ["fire_resp", "clinic_peds", "clinic_obgyn", "bed_acute", "bed_chronic", "bed_psych", "finance_branch", "home_death", "uninsured", "kg_public"], tables: { main: ["dist"] } },
+  { id: "kids", titleKey: "territory.profile.sec.kids", main: ["kids_0_1", "kids_3_5", "elem_students", "elem_chg", "elem_schools", "nanny_ratio_cty"], more: ["kids_0_2", "elem_class_size", "remote_schools", "cram_density", "family_center"], blocks: { main: ["students"] } },
+  { id: "care", titleKey: "territory.profile.sec.care", main: ["bed", "bed_nb", "cvs", "smr", "doctors", "fire"], more: ["fire_resp", "clinic_peds", "clinic_obgyn", "bed_acute", "bed_chronic", "bed_psych", "finance_branch", "home_death", "uninsured", "kg_public", ...DAILY], moreGroup: { titleKey: "territory.profile.group.daily", ids: DAILY }, tables: { main: ["dist"] } },
   { id: "transport", titleKey: "territory.profile.sec.transport", main: ["bus", "stop", "accident_per_km2", "acc_casualty", "ped_share"], more: [] },
   { id: "work", titleKey: "territory.profile.sec.work", main: ["st_jobs_ratio", "st_prod_per_worker", "tour_lodging_count", "work_pop", "biz_age", "factory"], more: ["biz_new3", "rooms_100"], introIsData: true, blocks: { main: ["industry"] } },
+  { id: "culture", titleKey: "territory.profile.sec.culture", main: ["landmark", "attr_n", "herit_n", "museum"], more: ["trail_km", "camping_n"] },
   { id: "agri", titleKey: "territory.profile.sec.agri", main: ["farmland", "crop_top", "soil_top", "aqua_land", "rice_share", "chicken_pp"], more: ["crop_top#2", "crop_top#3", "soil_ph"], tables: { main: ["livestock"] } },
   { id: "housing", titleKey: "territory.profile.sec.housing", main: ["st_pir_std", "inc", "price", "unused_housing", "kwh_hh", "income_spread"], more: ["asset_income", "price_yoy", "price5y"], blocks: { more: ["hp", "income"] } },
+  { id: "climate", titleKey: "territory.profile.sec.climate", main: [], more: [] },
   { id: "hazard", titleKey: "territory.profile.sec.hazard", main: ["forest", "flood", "debris", "st_shelter_indoor_per100", "debris_red", "debris_streams"], more: ["big_slide", "flood_years", "green_m2", "eco_core"] },
   { id: "pollution", titleKey: "territory.profile.sec.pollution", main: ["complaint_top", "pm25", "soilgw", "complaint_rate", "river_rpi"], more: ["complaint_top#2", "complaint_top#3", "penalty", "livestock_water"] },
   { id: "ethnic", titleKey: "territory.profile.sec.ethnic", main: ["indigenous", "nrc", "foreign_origin", "surname", "deity_top"], more: [] },
@@ -50,6 +58,7 @@ export const SECTION_DEFS: readonly SectionDef[] = [
 /** 主列依既有順序分為前兩項與其餘項目。政治只有一列，保留原表格。 */
 export const PROFILE_GROUPS: Partial<Record<SectionId, readonly [StaticMessageKey, StaticMessageKey]>> = {
   population: ["territory.profile.detailView.population0", "territory.profile.detailView.population1"],
+  kids: ["territory.profile.group.kids0", "territory.profile.group.kids1"],
   flow: ["territory.profile.detailView.flow0", "territory.profile.detailView.flow1"],
   care: ["territory.profile.detailView.care0", "territory.profile.detailView.care1"],
   transport: ["territory.profile.detailView.transport0", "territory.profile.detailView.transport1"],

@@ -1,7 +1,7 @@
 /**
  * 鄉鎮檔案：地圖內展開的大面板（桌機停靠在左側欄、手機放進底部面板）＋六角格切換與圖例。
  * 本檔整支由 App 以 React.lazy 載入（第一次開檔案才下載程式與 town_profiles），不增加首屏。
- * 內容照站主核可的示意：標題、一句定位句、六軸雷達與前三／後三、十一段（每項數字＋位置橫條＋名次）、相似鄉鎮、收合的資料來源。
+ * 內容照站主核可的示意：標題、一句定位句、六軸雷達與前三／後三、各段（每項數字＋位置橫條＋名次）、相似鄉鎮、收合的資料來源。
  * 文字全是三語 i18n 模板加數字（townProfileModel.ts），這裡只排版。
  */
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
@@ -21,7 +21,7 @@ import { useTerritoryText, type TerritoryText } from "./territoryText";
 import { useTerritoryModel } from "./useTerritoryAttributes";
 import {
   detailSections, enMoney, getTownProfilesState, getTownSlice, hiLoRows, loadTownSlice, profileParagraph, profileOf, retryTownProfiles, rowValueText, scoreState, shortName, similarRow, similarTowns, subscribeTownProfiles, townTitle,
-  type BlockModel, type TableModel, type ProfileCtx, type ProfileRow, type TownIndex, type TownProfile, type TownProfilesState,
+  type BlockModel, type ListItem, type TableModel, type ProfileCtx, type ProfileRow, type TownIndex, type TownProfile, type TownProfilesState,
 } from "./townProfileModel";
 import { POP_BREAKS, cellMetersOf, hexColors, fallbackTransitAttr, useTownProfileHexLayer, type CameraPadding } from "./townProfileHexLayer";
 import { LAYOUT } from "../styles/designTokens";
@@ -29,7 +29,7 @@ import { LONG_TERM_BAR_RESERVE_VAR } from "../components/longTermBar/longTermBar
 import { LEFT_DOCK_X, PROFILE_WIDTH, barTop, dockTop, bestPadding, mobilePadding, paddingCandidates, type BarSize } from "./townProfileLayout";
 import { BlockView, VitalSpark } from "./TownProfileCharts";
 import { NoteBody, NoteButton, useNoteToggle } from "./TownProfileNotes";
-import { PROFILE_GROUPS } from "./townProfileSections";
+import { PROFILE_GROUPS, SECTION_DEFS } from "./townProfileSections";
 import { sectionHighlight, townHighlights } from "./townProfileHighlights";
 import { gridAttribute, profilePins, rowLayer, SECTION_MAPS } from "./townProfileThemes";
 import { TerritoryLegend } from "./TerritoryLegend";
@@ -103,6 +103,26 @@ export function useProfileCtx(data: TownIndex | null): ProfileCtx | null {
 }
 
 // ── 版面小件 ──────────────────────────────────────────────────────
+/** 清單型題目：列名稱（可帶一行說明），超過 5 個收合成「還有 N 個」 */
+export const LIST_MAX = 5;
+export function NameList({ items, palette }: { items: ListItem[]; palette: ReturnType<typeof useFeatureTheme> }) {
+  const T = useTerritoryText();
+  const [all, setAll] = useState(false);
+  const shown = all ? items : items.slice(0, LIST_MAX);
+  return (
+    <div className="tp-list">
+      <ul>
+        {shown.map((i) => <li key={i.name} style={{ color: palette.textStrong }}>{i.name}{i.sub && <small style={{ color: palette.textMuted }}>{i.sub}</small>}</li>)}
+      </ul>
+      {items.length > LIST_MAX && (
+        <button type="button" className="territory-btn tp-layer" data-tp="list-more" aria-expanded={all} onClick={() => setAll((v) => !v)}>
+          {all ? T.profileListLess : T.profileListMore(items.length - LIST_MAX)}
+        </button>
+      )}
+    </div>
+  );
+}
+
 export function Row({ row, t, defaultOpen, plain, focus, mapButton }: {
   row: ProfileRow; t: ReturnType<typeof useFeatureTheme>; defaultOpen?: boolean; plain?: boolean; focus?: boolean; mapButton?: ReactNode;
 }) {
@@ -120,7 +140,7 @@ export function Row({ row, t, defaultOpen, plain, focus, mapButton }: {
           {notes.length > 0 && <NoteButton open={note.open} id={note.id} onToggle={note.toggle} name={row.name} color={t.textMuted} />}
           {row.year && <small className="tp-period" style={{ color: t.textMuted }}>{row.year}</small>}
         </div>
-        {row.value !== null && (
+        {row.value !== null && !row.list && (
           <div className="tp-value" style={{ color: t.textStrong, fontFamily: !row.unit && /[^\d.,\-−±<%]/.test(row.value) ? FONT_CJK : FONT_DATA }}>
             {row.value}{row.unit && <small style={{ color: t.textDefault }}>{row.tight ? "" : " "}{row.unit}</small>}
           </div>
@@ -128,6 +148,8 @@ export function Row({ row, t, defaultOpen, plain, focus, mapButton }: {
       </div>
       {row.value === null ? <div className="tp-reason" style={{ color: t.textMuted }}>{row.missing ?? T.uncovered}</div>
         : rank && <div className="tp-ranking">{rank}</div>}
+      {row.list && <NameList items={row.list} palette={t} />}
+      {row.sub && <div className="tp-rownote tp-sub" style={{ color: t.textDefault }}>{row.sub}</div>}
       {meter && (
         <div className="tp-meter" title={T.profilePosTitle}>
           <span className="tp-track" aria-hidden style={{ background: t.bgStrong }}>
@@ -460,7 +482,7 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
     </Fragment>
   );
   const tableView = (tb: TableModel) => <TableBlock key={tb.id} tb={tb} palette={palette} />;
-  const blockView = (b: BlockModel) => profileCode ? <BlockView key={b.id} block={b} code={profileCode} theme={palette} isDark={isDark} lang={lang} fmt={fmt1} fmtMoney={fmtMoney} fmtPing={fmtPing} /> : null;
+  const blockView = (b: BlockModel) => profileCode ? <BlockView key={b.id} block={b} code={profileCode} theme={palette} isDark={isDark} lang={lang} fmt={fmt1} fmtCount={(n) => i18n.formatNumber(n, { maximumFractionDigits: 0 })} fmtMoney={fmtMoney} fmtPing={fmtPing} /> : null;
   const sectionBlock = (s: NonNullable<typeof model>["sections"][number]) => {
     const groups = PROFILE_GROUPS[s.id];
     const pick = town && sectionHighlight(s, town);
@@ -480,7 +502,11 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
         {SECTION_MAPS[s.id] && <div className="tp-map-choices"><span>{T.profileRelated}</span>{SECTION_MAPS[s.id]?.map(mapButton)}</div>}
         {s.tables.map(tableView)}
         {s.blocks.map(blockView)}
-        {s.more.length + s.moreBlocks.length + s.moreTables.length > 0 && <CardDisclosure label={T.profileMore(s.more.length + s.moreBlocks.length + s.moreTables.length)}>{s.more.map((r) => rowWithSpark(r))}{s.moreTables.map(tableView)}{s.moreBlocks.map(blockView)}</CardDisclosure>}
+        {s.more.length + s.moreBlocks.length + s.moreTables.length > 0 && <CardDisclosure label={T.profileMore(s.more.length + s.moreBlocks.length + s.moreTables.length)}>{s.more.map((r) => {
+          const g = SECTION_DEFS.find((d) => d.id === s.id)?.moreGroup;
+          return g && s.more.find((x) => g.ids.includes(x.id))?.id === r.id
+            ? <Fragment key={r.id}><h4 className="tp-group">{i18n.t(g.titleKey)}</h4>{rowWithSpark(r)}</Fragment> : rowWithSpark(r);
+        })}{s.moreTables.map(tableView)}{s.moreBlocks.map(blockView)}</CardDisclosure>}
         <SectionNotes notes={s.notes} name={s.heading} palette={palette} />
       </section>
     );
