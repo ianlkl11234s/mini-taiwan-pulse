@@ -12,6 +12,15 @@ const MainMapConnection = lazy(() => import("./MainMapConnection").then((module)
 
 const LOADING_ID = "research:main-map-connection";
 
+/**
+ * Agent 面板的 Google 登入（PKCE）回到主站時，網址帶一次性的 `?code=`，要由 authClient 換成登入狀態。
+ * 這裡沒打開面板就不會載入它，地圖一就緒又會改寫網址，登入碼就遺失 → 開站看到 `code` 就先載入 authClient。
+ * 主站自己的登入（頭像）走網址 `#access_token`，不會有 `code`。
+ */
+if (typeof window !== "undefined" && new URLSearchParams(window.location?.search ?? "").has("code")) {
+  void import("./authClient").catch((error) => console.error("[research] 登入回跳處理失敗", error));
+}
+
 function ChunkLoading() {
   useEffect(() => {
     loadingRegistry.start(LOADING_ID, "載入 Agent 連線");
