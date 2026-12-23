@@ -583,7 +583,7 @@
         "circle"
       ],
       "sourceId": "fire-hydrants",
-      "sourceUrl": "./geo/fire_hydrants_national_v2.pmtiles"
+      "sourceUrl": "./geo/fire_hydrants_national_v3.pmtiles"
     },
     "fireStations": {
       "dynamicData": null,
