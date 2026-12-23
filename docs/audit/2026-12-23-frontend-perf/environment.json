@@ -1,0 +1,107 @@
+{
+ "run_id": "3KbLHg8W",
+ "source_repo": "<mini>",
+ "source_ref": "refs/remotes/origin/develop (本機已存在；原 checkout develop HEAD 42673ca5d 落後 553 commit，未使用)",
+ "base_sha": "3dd4a61ec28b139e6cfc789001a9d8aa8c87f3e8",
+ "app_version": "2.74.0",
+ "machine": "Apple M3",
+ "ncpu": 8,
+ "mem_gb": 24,
+ "os": "27.3",
+ "power": "AC",
+ "node": "v26.12.1",
+ "mapbox_gl": "3.18.1",
+ "data": {
+  "town_profiles_20261222.json": "75b2c8558f3d618551ceabe2b7810c47375a339866c59447159a63799a7dfeec",
+  "town_details_20261222.json": "56ac6441828f25243e7aa9efb64981a4c63cd34dea216bc6ab3f23b5d02948de"
+ },
+ "load_at_start": "62.27 90.99 92.28",
+ "swap_at_start_mb": 9887,
+ "browser": {
+  "name": "Chromium headless (playwright chromium-1228)",
+  "version": "149.0.7827.55",
+  "viewport": "1440x900",
+  "dpr": 1,
+  "locale": "zh-TW",
+  "timezone": "Asia/Taipei",
+  "gpu": "--use-angle=metal, ANGLE Metal Renderer: Apple M3",
+  "gpu_memory": null
+ },
+ "network_profiles": {
+  "4g": {
+   "rtt_ms": 60,
+   "down_mbps": 10,
+   "up_mbps": 5
+  },
+  "slow4g": {
+   "rtt_ms": 150,
+   "down_mbps": 1.6,
+   "up_mbps": 0.75
+  },
+  "note": "CDP Network.emulateNetworkConditions；本機伺服器加節流，不是真實網路"
+ },
+ "hermetic": {
+  "mapbox_token": "假字串（非真 token），通過 mapbox-gl 的本地格式檢查；mapbox-gl 程式未改",
+  "style": "本地最小樣式，經 CDP Fetch 供應",
+  "external_network": "127.0.0.1 以外全部擋掉",
+  "supabase": "未設定；注入未登入的 auth 替身，各版本相同",
+  "missing_assets": "未上本機的大型圖資回 404，各版本相同，名單在各 run JSON 的 notFound"
+ },
+ "variants": {
+  "base": {
+   "sha": "3dd4a61ec28b139e6cfc789001a9d8aa8c87f3e8",
+   "dist": "workers/W2-bench/dist-base"
+  },
+  "A": {
+   "sha": "1b2d86ea1",
+   "dist": "src/dist/dist-a"
+  },
+  "B": {
+   "sha": "f0e4e4346",
+   "dist": "src/dist/dist-b"
+  },
+  "B2": {
+   "sha": "50c37b65",
+   "dist": "src/dist/dist-b2",
+   "note": "在提交前建置；正規化 build ID 與檔名雜湊後，676 個資產與 50c37b65 重建版相同"
+  },
+  "final": {
+   "sha": "3aac870d",
+   "dist": "src/dist/dist-final",
+   "note": "建置於提交後"
+  },
+  "final2": {
+   "sha": "225cce90",
+   "dist": "src/dist/dist-final2"
+  },
+  "gate": {
+   "sha": "6053cea3",
+   "dist": "src/dist/dist-gate"
+  },
+  "bulk": {
+   "sha": "10b88102",
+   "dist": "src/dist/dist-bulk",
+   "note": "放棄，被 light 取代"
+  },
+  "light": {
+   "sha": "70201ef3",
+   "dist": "src/dist/dist-light",
+   "note": "light-validate 修正前（用 delete 還原）；S1 三方量測用的是這版"
+  },
+  "combo2": {
+   "sha": "554c8ccd",
+   "dist": "src/dist/dist-combo2",
+   "note": "terr15-final2＋light-validate 修正前（用 delete 還原）"
+  },
+  "rerun": {
+   "sha": "3dd4a61ec＋最終 light-validate.patch（＝aa6a9a4d）",
+   "dist": "tmp/rerun-light2/dist-rerun",
+   "note": "乾淨目錄重建的最終版"
+  },
+  "combo3": {
+   "sha": "2cce651b",
+   "dist": "src/dist/dist-combo3",
+   "note": "最終合併版：terr15-final2＋light-validate（指回原方法）"
+  }
+ }
+}
