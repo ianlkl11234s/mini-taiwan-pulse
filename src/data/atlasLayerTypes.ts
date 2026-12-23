@@ -1089,11 +1089,13 @@ export const DISUSED_RAILWAYS_OPTIONS: readonly AtlasOption[] = [
   { value: "已拆除或廢棄", label: "已拆除或廢棄", color: "#fbbf24" },
   { value: "停用（軌道仍在）", label: "停用（軌道仍在）", color: "#22d3ee" },
 ];
+/** 傳統領域圖磚的 status 值 */
+export const TERRITORY_STATUS = { announced: "已公告", revoked: "公告後撤銷", survey: "早年調查（未公告）" } as const;
 /** 原住民族傳統領域的三種狀態（英日文 enum.atlasTerrStatus.*）；法律意義不同，不可合併計算 */
 export const INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS: readonly AtlasOption[] = [
-  { value: "已公告", label: "原民會已公告", color: "#34d399" },
-  { value: "公告後撤銷", label: "公告後被撤銷（邵族）", color: "#fb7185" },
-  { value: "早年調查（未公告）", label: "早年調查，沒有公告", color: "#fde047" },
+  { value: TERRITORY_STATUS.announced, label: "原民會已公告", color: "#34d399" },
+  { value: TERRITORY_STATUS.revoked, label: "公告後被撤銷（邵族）", color: "#fb7185" },
+  { value: TERRITORY_STATUS.survey, label: "早年調查，沒有公告", color: "#fde047" },
 ];
 /** 兩組範圍大量重疊，疊著畫會混出圖例沒有的顏色，所以一次只看一組 */
 export const TERRITORY_SHOW_OPTIONS = [
@@ -1101,7 +1103,7 @@ export const TERRITORY_SHOW_OPTIONS = [
   { value: "survey", label: "只看早年調查" },
 ] as const;
 export const territoryShowFilter = (idx?: number): unknown[] =>
-  [idx === 1 ? "==" : "!=", ["get", "status"], "早年調查（未公告）"];
+  [idx === 1 ? "==" : "!=", ["get", "status"], TERRITORY_STATUS.survey];
 /** 交通號誌各縣市的資料集編號（預設臺南） */
 export const trafficSignalDataset = (city: unknown): string => (city === "臺北市" ? "121890" : city === "澎湖縣" ? "113153" : "137239");
 /** 火山災害種類（上游 scenario；範圍互相重疊，一次只顯示一種） */

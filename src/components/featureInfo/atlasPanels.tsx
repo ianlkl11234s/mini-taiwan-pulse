@@ -26,7 +26,7 @@ import {
   NAMR_BUOY_KIND_OPTIONS, AIRPORT_SURFACE_OPTIONS, NP_PARK_OPTIONS, ITAIWAN_VENUE_OPTIONS,
   SMOKE_FREE_VENUE_OPTIONS, SMOKING_AREA_KIND_OPTIONS, EMPLOYMENT_SITE_KIND_OPTIONS, TAX_GROUP_OPTIONS,
   PUBLIC_ARTWORKS_OPTIONS, NATIONAL_PARK_HAZARD_SPOTS_OPTIONS, COOLING_SPOTS_OPTIONS, AIR_CONTROL_CLASS_OPTIONS,
-  trafficSignalDataset, NATIONAL_PARK_ZONING_OPTIONS, FEEDER_HOSTING_CAPACITY_OPTIONS, TRAFFIC_SIGNALS_MULTI_CITY_OPTIONS, COAST_OIL_SENSITIVITY_OPTIONS, DISUSED_RAILWAYS_OPTIONS, INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS,
+  trafficSignalDataset, NATIONAL_PARK_ZONING_OPTIONS, FEEDER_HOSTING_CAPACITY_OPTIONS, TRAFFIC_SIGNALS_MULTI_CITY_OPTIONS, COAST_OIL_SENSITIVITY_OPTIONS, DISUSED_RAILWAYS_OPTIONS, INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS, TERRITORY_STATUS,
   HAKKA_SCHOOL_KIND_OPTIONS, SAND_GRAVEL_REG_OPTIONS, WELFARE_POINT_KIND_OPTIONS, EV_MOTO_KIND_OPTIONS, STREETLIGHT_LED_OPTIONS, STREETLIGHT_LED_UNKNOWN_COLOR,
   FREEWAY_SPECIAL_KIND_OPTIONS, FREEWAY_ROADSIDE_KIND_OPTIONS, FREEWAY_ROADKILL_GROUP_OPTIONS, FREEWAY_ECO_FACILITY_OPTIONS, FREEWAY_FAUNA_GROUP_OPTIONS,
   optionColor, type AtlasLayerKey,
@@ -1755,7 +1755,7 @@ function PublicArtworkPanel({ props }: Props) {
 }
 
 /** 傳統領域三種狀態的法律意義（公告／撤銷／調查）逐張卡片寫明 */
-const territoryStatusNote: FillRow = { label: "popup.atlas.ttMeaning", value: (p, i18n) => i18n.t(p.status === "已公告" ? "popup.atlas.ttMeaningAnnounced" : p.status === "公告後撤銷" ? "popup.atlas.ttMeaningRevoked" : "popup.atlas.ttMeaningSurvey") };
+const territoryStatusNote: FillRow = { label: "popup.atlas.ttMeaning", value: (p, i18n) => i18n.t(p.status === TERRITORY_STATUS.announced ? "popup.atlas.ttMeaningAnnounced" : p.status === TERRITORY_STATUS.revoked ? "popup.atlas.ttMeaningRevoked" : "popup.atlas.ttMeaningSurvey") };
 const hectares = (label: StaticMessageKey, field: string): FillRow => ({ label, value: (p, i18n) => fmt(p[field], 1, i18n.t("popup.atlas.unitHectares"), i18n) });
 
 const FILL_PANELS = {

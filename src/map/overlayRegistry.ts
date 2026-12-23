@@ -12834,7 +12834,7 @@ const ATLAS_OVERLAYS: OverlayConfig[] = [
   {
     id: "indigenousTraditionalTerritory", sourceUrl: "./indigenous_rural/indigenous_traditional_territory_20261223.pmtiles", sourceId: "indigenous-traditional-territory",
     pmtiles: { sourceLayer: "indigenous_traditional_territory", minzoom: 5, maxzoom: 13 },
-    attribution: `原住民族委員會 傳統領域公告與調查成果（data.gov.tw 45350）· ${OGDL_ATTR}`, rebuildOnParamChange: ["fill", "outline"],
+    attribution: `原住民族委員會 傳統領域公告；調查成果（data.gov.tw 45350）· ${OGDL_ATTR}`, rebuildOnParamChange: ["fill", "outline"],
     layers: polygonLayers("indigenousTraditionalTerritory", matchColorExpr("status", INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS), 0.55, undefined, (p) => territoryShowFilter(p?.indigenousTraditionalTerritoryShowIdx)),
   },
   publicLifePointOverlay("coolingSpots", "./environment/cooling_spots_20261223.pmtiles", "cooling-spots", matchColorExpr("kind", COOLING_SPOTS_OPTIONS), { sourceLayer: "cooling_spots", minzoom: 5, maxzoom: 14 }, `環境部 涼適點（data.gov.tw 177893）· ${OGDL_ATTR}`, [2.5, 6], { dense: { pointsFromZoom: DENSE_FROM.coolingSpots, intensity: 1 } }),
