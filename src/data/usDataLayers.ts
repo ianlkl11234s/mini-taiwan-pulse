@@ -1428,7 +1428,7 @@ export const US_WAVE34_SPECS: readonly UsLayerSpec[] = [
     key: "usPrimarySecondaryRoads", file: "us_primary_secondary_roads.pmtiles", sourceId: "us-primary-secondary-roads", srcMinzoom: 3, srcMaxzoom: 11, color: "#fbbf24", count: 262_982, fetchedAt: US_WAVE34_FETCHED_AT,
     parts: [line("us-primary-secondary-roads-line", "roads", propGetter("category"), { lineWidth: { "主要道路（州際等）": [1.6, 3], "次要道路（國道、州道、郡道）": [0.8, 1.8] }, lowZoomLine: { zoom: 4, width: 0.35, opacity: 0.55 } })],
     cats: PSR_CATS,
-    title: { props: ["name"], fallback: l3("未命名道路", "Unnamed road", "名称なしの道路") },
+    title: { props: ["name"], fallback: l3("道路", "Road", "道路") },
     fields: [txt("category", "等級", "Class", "等級", PSR_CAT_MAP), txt("route_type", "路線類型", "Route type", "路線種別", ROUTE_TYPE_MAP), STATE_ONLY],
     legendNotes: [
       l3("人口普查局 TIGER/Line 2026 的主要與次要道路，不含地方道路，沒有車道數與速限", "Census TIGER/Line 2026 primary and secondary roads; no local roads, lane counts or speed limits", "国勢調査局 TIGER/Line 2026 の主要・二次道路。生活道路、車線数、制限速度は含まない"),
@@ -1604,7 +1604,7 @@ export const US_WAVE34_SPECS: readonly UsLayerSpec[] = [
     key: "usCemeteries", file: "us_cemeteries.pmtiles", sourceId: "us-cemeteries", srcMinzoom: 3, srcMaxzoom: 12, color: "#c084fc", count: 65_755, fetchedAt: US_WAVE34_FETCHED_AT, opacity: 0.85,
     parts: [polygon("us-cemeteries-fill", "cemeteries", constGetter("cemetery"), { fillOpacity: 0.6, lowZoomHalo: { maxzoom: 10, width: [2.5, 2], blur: [1.5, 0.8], opacity: 0.9 } })],
     cats: [cat("cemetery", ["cemetery"], "#c084fc", "墓區範圍（65,755 面）", "Cemetery areas (65,755)", "墓地の範囲（65,755 面）")],
-    title: { props: ["name"], fallback: l3("墓區（來源未提供名稱）", "Cemetery (no name in source)", "墓地（名称の記載なし）") },
+    title: { props: ["name"], fallback: l3("墓區", "Cemetery", "墓地") },
     fields: [num("area_ha", "面積", "Area", "面積", l3("公頃", "ha", "ha"), 3), STATE_ONLY],
     legendNotes: [l3("多數墓區沒有名稱；依人口普查局地標資料收錄，不保證完整。遠看時只顯示較大的墓區", "Most cemeteries have no name; coverage follows Census landmark records and is not complete. Wide views show larger sites only", "多くの墓地は名称がない。国勢調査局の地物データによるため網羅的ではない。広域では大きな墓地のみ表示"), US_SCOPE_NOTE],
     popupNotes: [], sourceOrg: "U.S. Census Bureau, TIGER/Line 2025 Area Landmarks (K2582)", sourceUrl: "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html", license: US_LICENSE_PD, loading: loading("美國墓區載入中", "Loading U.S. cemeteries", "米国の墓地を読み込み中"),
