@@ -8,6 +8,11 @@
 
 ---
 
+## 2026-12-23 開站連續卡約 4 秒：每加一個圖層就序列化整份樣式
+
+- **現象**：開站時主執行緒有一段 3.5～8 秒的長任務，畫面不能操作；切換底圖也會。**根因**：Mapbox 的 `addLayer`／`addSource` 每次都在 `Style._validate` 內呼叫 `serialize()`，約 590 個來源、1,226 個圖層疊成平方級成本。**對策**：#1654 在批次期間共用精簡樣式做驗證，驗證項目不減。**教訓**：圖層數會繼續增加，這類成本平常看不出來，要錄 trace 才找得到；升級 mapbox-gl 時要重測這個修正。詳見 [實驗紀錄](../../docs/audit/2026-12-23-frontend-perf/README.md)。
+- **補 2026-12-10「mapbox-gl 3.26 起 PMTiles 畫不出來」的根因**：3.26 把 `transformRequest` 與 `Actor.send` 改成 Promise，mapbox-pmtiles 1.0.56 仍用舊寫法。只補這兩處就恢復。它其實會觸發地圖的 `error` 事件，不是完全沒有錯誤。
+
 ## 2026-12-18 新收集器在主程序寫 NetCDF，整個 collector 容器 segfault 重啟
 
 - **現象**：`cwa_model_grids` 部署到 pulse-host 後，首輪寫到第 46 個海流檔時容器 exit 139，約 78 個收集器一起重啟一次（15:10）。log 沒有 Traceback，`healthy` 也很快恢復，只有 `RestartCount` 從 0 變 1 看得出來。**根因（推定，未證實）**：netCDF4／HDF5 不是 thread-safe，主程序其他執行緒（climate_bake 等）也會讀寫 NetCDF；本機多執行緒模擬出現 HDF5 讀檔錯誤，沒有重現 segfault。**對策**：collectors #298 改用 `utils.isolated_task` 在子行程跑，最壞只失敗該輪；測試擋住「主程序內直接處理」。部署後自動輪正常，但那輪沒有新檔可寫，真正寫入待 12-19 複驗（PROJECTS「有期限的事」）。**教訓**：用原生函式庫（HDF5、eccodes、GDAL）的收集器一律放子行程；部署後要比對 `RestartCount` 與 exit code，不能只看 healthy 和 Traceback 數。
