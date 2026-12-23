@@ -843,6 +843,11 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     "民防避難",
     "執法治安",
     "基礎建設",
+    // 第 3、4 波（2026-12-24）
+    "災害",
+    "水資源",
+    "運動休閒",
+    "殯葬",
   ],
    GB: [
     // 英國（2026-10-29 英國第 0b 波；title 沿用台灣主題中文短名，與日本同名不衝突）
@@ -4684,12 +4689,15 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "場站", layers: [fromManifest("usStations")] },
       { title: "機場與港口", layers: [fromManifest("usTransportHubs")] },
-      { title: "鐵路", layers: [fromManifest("usRailLines"), fromManifest("usAmtrakRoutes")] },
-      { title: "公路", layers: [fromManifest("usHighways")] },
+      { title: "鐵路", layers: [fromManifest("usRailLines"), fromManifest("usAmtrakRoutes"), fromManifest("usGradeCrossings")] },
+      { title: "公路", layers: [fromManifest("usHighways"), fromManifest("usPrimarySecondaryRoads")] },
+      { title: "橋梁", layers: [fromManifest("usBridges")] },
+      { title: "事故", layers: [fromManifest("usFatalCrashes")] },
+      { title: "共享運具", layers: [fromManifest("usBikeshare")] },
       // 2026-12-15 補洞：海事
       { title: "航標", layers: [fromManifest("usNavAids")] },
       { title: "渡輪", layers: [fromManifest("usFerryRoutes")] },
-      { title: "空域", layers: [fromManifest("usAirspace")] },
+      { title: "空域", layers: [fromManifest("usAirspace"), fromManifest("usUasFacilityMap")] },
       { title: "口岸", layers: [fromManifest("usBorderCrossings")] },
     ],
   },
@@ -4711,6 +4719,45 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "再生能源", layers: [fromManifest("usRenewables")] },
       { title: "石化 · 油氣", layers: [fromManifest("usOilGas"), fromManifest("usStateWells")] },
       { title: "加油站", layers: [fromManifest("usFuelStations")] },
+    ],
+  },
+  {
+    title: "災害",
+    country: "US",
+    defaultCollapsed: true,
+    groups: [
+      { title: "風險指數", layers: [fromManifest("usCountyRisk")] },
+      { title: "地質", layers: [fromManifest("usFaults")] },
+      { title: "氣象災害", layers: [fromManifest("usTornadoTracks")] },
+      { title: "野火", layers: [fromManifest("usWildfirePerimeters")] },
+    ],
+  },
+  {
+    title: "水資源",
+    country: "US",
+    defaultCollapsed: true,
+    groups: [
+      { title: "水利設施", layers: [fromManifest("usDams")] },
+      { title: "污水", layers: [fromManifest("usWastewater")] },
+      { title: "監測站", layers: [fromManifest("usMonitoringStations")] },
+      { title: "海灘", layers: [fromManifest("usBeachStations")] },
+    ],
+  },
+  {
+    title: "運動休閒",
+    country: "US",
+    defaultCollapsed: true,
+    groups: [
+      { title: "公園", layers: [fromManifest("usParks")] },
+      { title: "運動設施", layers: [fromManifest("usSportsFacilities")] },
+    ],
+  },
+  {
+    title: "殯葬",
+    country: "US",
+    defaultCollapsed: true,
+    groups: [
+      { title: "墓區", layers: [fromManifest("usCemeteries")] },
     ],
   },
   {
@@ -8275,6 +8322,10 @@ const THEME_MACRO_GROUPS: Readonly<Record<ThemeScope, Readonly<Record<string, La
     "民防避難": "safety",
     "執法治安": "safety",
     "基礎建設": "publicLife",
+    "災害": "safety",
+    "水資源": "environment",
+    "運動休閒": "publicLife",
+    "殯葬": "publicLife",
   },
   GU: {
     // 關島：大分類同印尼
@@ -8947,6 +8998,10 @@ const THEME_NAMES: Readonly<Record<ThemeScope, Readonly<Record<string, ThemeName
     "民防避難": { zh: "民防避難", sub: "Civil Defense" },
     "執法治安": { zh: "執法治安", sub: "Law & Order" },
     "基礎建設": { zh: "基礎建設", sub: "Infrastructure" },
+    "災害": { zh: "災害", sub: "Hazard" },
+    "水資源": { zh: "水資源", sub: "Water" },
+    "運動休閒": { zh: "運動休閒", sub: "Sports & Leisure" },
+    "殯葬": { zh: "殯葬", sub: "Funeral" },
   },
   GU: {
     "底圖": { zh: "底圖", sub: "Base Map" },

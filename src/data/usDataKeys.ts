@@ -7,5 +7,8 @@ export const US_DATA_KEYS = [
   // 第 2 波（2026-12-22）
   "usSchools", "usCampuses", "usSchoolDistricts", "usChildcare", "usLongTermCare", "usHospitals", "usHealthCenters", "usHivCare", "usShelters",
   "usPolice", "usCourtsPrisons", "usBorderCrossings", "usPlaceNames", "usUrbanAreas", "usTopoIndex", "usTribalAreas", "usFireStations", "usSnapRetailers",
+  // 第 3、4 波（2026-12-22 資料）
+  "usBikeshare", "usUasFacilityMap", "usPrimarySecondaryRoads", "usGradeCrossings", "usFatalCrashes", "usBridges", "usFaults", "usTornadoTracks", "usWildfirePerimeters",
+  "usWastewater", "usMonitoringStations", "usDams", "usSportsFacilities", "usParks", "usCemeteries", "usBeachStations",
 ] as const;
 export type UsDataKey = (typeof US_DATA_KEYS)[number];

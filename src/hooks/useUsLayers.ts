@@ -5,7 +5,7 @@ import { paletteRamp, resampleRamp } from "../map/palettes";
 import { paramDefault } from "../data/layerParamsSpec";
 import {
   US_ADMIN_COLOR, US_ADMIN_LEVELS, US_DENSITY_BREAKS_BY_LEVEL, US_NOT_COVERED_COLOR, US_POP_KEY, US_POP_LEVELS, type UsAdminLevel, type UsPopLevel,
-  US_HOUSING_METRICS, US_LEGIS_KEY, US_NIBRS_METRICS, US_PRESIDENT_METRICS, US_LEGIS_LEVELS, US_SOCIO_METRICS, type UsCountyMetric,
+  US_HOUSING_METRICS, US_LEGIS_KEY, US_NIBRS_METRICS, US_PRESIDENT_METRICS, US_LEGIS_LEVELS, US_RISK_METRICS, US_SOCIO_METRICS, type UsCountyMetric,
 } from "../data/usDataLayers";
 import { useGbPmtilesLayers, type SourceSpec } from "./intlPmtilesLayers";
 
@@ -127,16 +127,18 @@ export function useUsPopulationLayers(mapRef: MapRef, visible: boolean, opacity:
 export const US_COUNTY_LAYER_IDS = {
   usCountySocioeconomic: { fill: "us-county-socio-fill", line: "us-county-socio-line" },
   usCountyHousing: { fill: "us-county-housing-fill", line: "us-county-housing-line" },
+  usCountyRisk: { fill: "us-county-risk-fill", line: "us-county-risk-line" },
   usNibrsCounty: { fill: "us-nibrs-county-fill", line: "us-nibrs-county-line" },
   usPresident2024: { fill: "us-president-fill", line: "us-president-line" },
 } as const;
 export type UsCountyKey = keyof typeof US_COUNTY_LAYER_IDS;
-const COUNTY_METRICS: Record<UsCountyKey, readonly UsCountyMetric[]> = { usCountySocioeconomic: US_SOCIO_METRICS, usCountyHousing: US_HOUSING_METRICS, usNibrsCounty: US_NIBRS_METRICS, usPresident2024: US_PRESIDENT_METRICS };
+const COUNTY_METRICS: Record<UsCountyKey, readonly UsCountyMetric[]> = { usCountySocioeconomic: US_SOCIO_METRICS, usCountyHousing: US_HOUSING_METRICS, usNibrsCounty: US_NIBRS_METRICS, usCountyRisk: US_RISK_METRICS, usPresident2024: US_PRESIDENT_METRICS };
 /** 總統選舉：非「有資料」的郡加虛線框（無資料與部分未公開）。 */
 const US_PRESIDENT_FLAG_ID = "us-president-flag";
 const COUNTY_SOURCES = {
   usCountySocioeconomic: { id: "us-county-socio", file: "us_county_socioeconomic.pmtiles", minzoom: 3, maxzoom: 9, attribution: "", loading: "美國郡社經指標載入中", sourceLayer: "county_socioeconomic" },
   usCountyHousing: { id: "us-county-housing", file: "us_county_housing.pmtiles", minzoom: 3, maxzoom: 9, attribution: "", loading: "美國郡住宅指標載入中", sourceLayer: "county_housing" },
+  usCountyRisk: { id: "us-county-risk", file: "us_county_risk.pmtiles", minzoom: 3, maxzoom: 9, attribution: "", loading: "美國郡災害風險載入中", sourceLayer: "county_risk" },
   usNibrsCounty: { id: "us-nibrs-county", file: "us_nibrs_county.pmtiles", minzoom: 3, maxzoom: 10, attribution: "", loading: "美國各郡犯罪通報載入中", sourceLayer: "counties" },
   usPresident2024: { id: "us-president-2024", file: "us_president_2024_county.pmtiles", minzoom: 3, maxzoom: 9, attribution: "", loading: "美國 2024 總統選舉載入中", sourceLayer: "president_2024" },
 } as const satisfies Record<string, SourceSpec & { sourceLayer: string }>;

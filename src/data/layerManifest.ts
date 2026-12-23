@@ -74,7 +74,7 @@ import { US_DATA_SPECS } from "./usDataLayers";
 import type { UsDataKey } from "./usDataKeys";
 import { UST_DATA_SPECS, UST_NAME, type UstCc } from "./ustDataLayers";
 import type { UstAreaKey, UstDataKey } from "./ustDataKeys";
-import { Cigarette, Wifi, Video, Radio, Network, LandPlot, TrainFront, TrainTrack, Factory, Church, Landmark, HeartHandshake, Sparkles, Camera, Cross, Briefcase, Flower, Grid3x3, Building2, CalendarDays, Theater, Library, Truck, Droplet, Flame, Timer, FlaskConical, Radiation, LayoutGrid, ShieldCheck, Trash2, PlaneTakeoff, Cable, Store, Mail, PackageCheck, Users, BookOpen, ShoppingBasket, Toilet, GraduationCap, Activity, Trees, Droplets, ThermometerSun, Mountain, Castle, PartyPopper, FerrisWheel, Tent, BedDouble, UtensilsCrossed, School, University, Accessibility, Map, Shapes, Baby, BarChart3, Shield, TreePine, Sprout, Ruler, Hammer, MapPin, Signal, Waves, Route, Footprints, PawPrint, Coins, Hospital, Stethoscope, Pill, HeartPulse, Clock, AlertCircle, ShieldAlert, AlertTriangle, Crosshair, Hexagon, Gavel, Scale, Lock, MapPinned, Search, Anchor, Bike, Tornado, Wind, Cloud, Lightbulb, CloudRain, Rewind, CloudLightning, Atom, Satellite, CloudSun, Thermometer, Moon, Sunset, MessageSquareWarning, CircleDot, Car, Biohazard, TreePalm, TreeDeciduous, Flower2, GitBranch, Dam, Gauge, Container, Brush, Recycle, Shirt, Battery, ShoppingCart, Warehouse, Fish, Layers, Plane, Ban, Bus, Ship, Receipt, Coffee, SquareParking, CircleParking, Zap, Power, Spline, TowerControl, Fuel, PlugZap, Sun, Radar, Volume2, Syringe, TestTube, ShieldPlus, Wine, MonitorSmartphone, Handshake, CigaretteOff, Package, House, CarFront, Siren, Construction, Leaf, Milestone, Shovel, Signpost, TrafficCone, Turtle, TrendingDown, BrickWall, Ticket, HousePlus, CreditCard, TrendingUp, Umbrella, Languages, Vote, Mailbox, Motorbike, ScanSearch, RadioTower, ArrowLeftRight, MountainSnow, Snowflake, CableCar, DoorOpen, FileText, Tag, Map as MapIcon, UsersRound } from "lucide-react";
+import { Cigarette, Wifi, Video, Radio, Network, LandPlot, TrainFront, TrainTrack, Factory, Church, Landmark, HeartHandshake, Sparkles, Camera, Cross, Briefcase, Flower, Grid3x3, Building2, CalendarDays, Theater, Library, Truck, Droplet, Flame, Timer, FlaskConical, Radiation, LayoutGrid, ShieldCheck, Trash2, PlaneTakeoff, Cable, Store, Mail, PackageCheck, Users, BookOpen, ShoppingBasket, Toilet, GraduationCap, Activity, Trees, Droplets, ThermometerSun, Mountain, Castle, PartyPopper, FerrisWheel, Tent, BedDouble, UtensilsCrossed, School, University, Accessibility, Map, Shapes, Baby, BarChart3, Shield, TreePine, Sprout, Ruler, Hammer, MapPin, Signal, Waves, Route, Footprints, PawPrint, Coins, Hospital, Stethoscope, Pill, HeartPulse, Clock, AlertCircle, ShieldAlert, AlertTriangle, Crosshair, Hexagon, Gavel, Scale, Lock, MapPinned, Search, Anchor, Bike, Tornado, Wind, Cloud, Lightbulb, CloudRain, Rewind, CloudLightning, Atom, Satellite, CloudSun, Thermometer, Moon, Sunset, MessageSquareWarning, CircleDot, Car, Biohazard, TreePalm, TreeDeciduous, Flower2, GitBranch, Dam, Gauge, Container, Brush, Recycle, Shirt, Battery, ShoppingCart, Warehouse, Fish, Layers, Plane, Ban, Bus, Ship, Receipt, Coffee, SquareParking, CircleParking, Zap, Power, Spline, TowerControl, Fuel, PlugZap, Sun, Radar, Volume2, Syringe, TestTube, ShieldPlus, Wine, MonitorSmartphone, Handshake, CigaretteOff, Package, House, CarFront, Siren, Construction, Leaf, Milestone, Shovel, Signpost, TrafficCone, Turtle, TrendingDown, BrickWall, Ticket, HousePlus, CreditCard, TrendingUp, Umbrella, Languages, Vote, Mailbox, Motorbike, ScanSearch, RadioTower, ArrowLeftRight, MountainSnow, Snowflake, CableCar, DoorOpen, FileText, Tag, Map as MapIcon, UsersRound, Dumbbell, TriangleAlert } from "lucide-react";
 import type { LayerVisibility, FeatureInfo } from "../types";
 import type { UpstreamRef } from "./upstreamRegistry";
 import type { StatisticsLevel } from "./regionalStatisticsLoader";
@@ -715,6 +715,38 @@ const US_DATA_ENTRY_META: Record<UsDataKey, { theme: string; group: string; zh: 
     description: "美國消防站與緊急醫療站 51,864 處", processing: "地質調查局公共建物名冊取消防與救護", note: "公有領域；來源不分兩類" },
   usSnapRetailers: { theme: "基礎建設", group: "公共生活", zh: "食物券可用店家", alt: "SNAP Retailers", icon: Store, dataset: "us_snap_retailers", topics: ["美國", "食物券", "零售"],
     description: "美國可使用食物券（SNAP）的零售店 246,140 家（不是社福據點）", processing: "農業部食物營養局店家清單併同點重複紀錄", note: "授權未明示" },
+  usBikeshare: { theme: "交通", group: "共享運具", zh: "共享單車站", alt: "Bike Share Stations", icon: Bike, dataset: "us_bikeshare", topics: ["美國", "交通", "共享單車", "微型運具"],
+    description: "美國共享單車固定站點 9,487 處（BTS，2025 年仍營運；不含可借車數）", processing: "逐年紀錄取 2025 年未結束的站、併跨系統同座標重複；PMTiles bikeshare z3–13", note: "公有領域；不是即時車輛數" },
+  usUasFacilityMap: { theme: "交通", group: "空域", zh: "無人機飛行高度上限", alt: "UAS Facility Map Ceilings", icon: Radar, dataset: "us_uas_facility_map", topics: ["美國", "交通", "無人機", "空域", "FAA"],
+    description: "美國管制空域機場周邊的無人機自動授權高度上限 5,492 面（FAA；不可用於飛行決策）", processing: "FAA UAS Facility Maps 同高度、同機場的相鄰格合併；PMTiles uas_ceiling z3–12", note: "授權未明示；不可用於飛行決策" },
+  usPrimarySecondaryRoads: { theme: "交通", group: "公路", zh: "主次幹道", alt: "Primary & Secondary Roads", icon: Route, dataset: "us_primary_secondary_roads", topics: ["美國", "交通", "道路", "州道", "TIGER"],
+    description: "美國主要與次要道路 262,982 段（人口普查局 TIGER/Line 2026；不含地方道路，與國家公路系統口徑不同）", processing: "TIGER/Line 2026 PRISECROADS 逐州合併，簡化約 10 m；PMTiles roads z3–11", note: "公有領域；不含地方道路" },
+  usGradeCrossings: { theme: "交通", group: "鐵路", zh: "鐵路平交道與立體交叉", alt: "Rail–Road Crossings", icon: TrafficCone, dataset: "us_grade_crossings", topics: ["美國", "交通", "鐵路", "平交道", "FRA"],
+    description: "美國鐵路與道路交叉點 241,787 處（聯邦鐵路署清冊，含平面與立體交叉）", processing: "FRA Grade Crossing Inventory；明顯無效的交通量與年份改為缺值；PMTiles grade_crossings z3–12", note: "公有領域；清冊為填報值" },
+  usFatalCrashes: { theme: "交通", group: "事故", zh: "死亡事故（2023）", alt: "Fatal Crashes (2023)", icon: TriangleAlert, dataset: "us_fatal_crashes", topics: ["美國", "交通", "事故", "死亡事故", "FARS"],
+    description: "美國 2023 年死亡交通事故 37,640 件（NHTSA 定版；只含死亡事故，不含當事人資料）", processing: "FARS 2023 Final，剔除座標不明；PMTiles fatal_crashes z3–13", note: "公有領域；只含死亡事故" },
+  usBridges: { theme: "交通", group: "橋梁", zh: "公路橋梁", alt: "Highway Bridges", icon: Milestone, dataset: "us_bridges", topics: ["美國", "交通", "橋梁", "NBI"],
+    description: "美國公路橋梁與涵洞 621,327 座（國家橋梁清冊 2025-06；依橋況分色）", processing: "NBI 取少數欄位；橋況 ≥7 良好、5–6 尚可、≤4 不良；PMTiles bridges z3–11（低縮放抽稀）", note: "公有領域；非即時安全狀態" },
+  usFaults: { theme: "災害", group: "地質", zh: "第四紀斷層", alt: "Quaternary Faults", icon: Mountain, dataset: "us_faults", topics: ["美國", "災害", "斷層", "地震", "USGS"],
+    description: "美國第四紀活動斷層 112,809 段（USGS；只涵蓋 16 州，其他州未涵蓋）", processing: "USGS Qfaults 全國 GIS 檔（2020-10），簡化線形；PMTiles faults z3–11", note: "公有領域；僅 16 州" },
+  usTornadoTracks: { theme: "災害", group: "氣象災害", zh: "龍捲風路徑", alt: "Tornado Tracks", icon: Tornado, dataset: "us_tornado_tracks", topics: ["美國", "災害", "龍捲風", "NOAA"],
+    description: "美國 1950–2025 年龍捲風路徑 73,424 條（NOAA SPC；起迄點直線）", processing: "SPC SVRGIS 路徑檔，不可能的長寬值改缺值；PMTiles tornado_tracks z3–11", note: "公有領域；早年通報較少" },
+  usWildfirePerimeters: { theme: "災害", group: "野火", zh: "野火周界（2020–2025）", alt: "Wildfire Perimeters (2020–2025)", icon: Flame, dataset: "us_wildfire_perimeters", topics: ["美國", "災害", "野火", "火災", "NIFC"],
+    description: "美國 2020–2025 年野火與計畫燒除周界 34,603 面（跨機關消防中心）", processing: "NIFC WFIGS 周界，簡化約 20 m；PMTiles wildfire z3–11", note: "NIFC 責任聲明；不是完整火災史" },
+  usWastewater: { theme: "水資源", group: "污水", zh: "污水處理與溢流許可設施", alt: "Wastewater Permit Facilities", icon: Droplets, dataset: "us_wastewater", topics: ["美國", "水資源", "污水", "EPA"],
+    description: "美國污水處理廠 15,853 處與合流制溢流許可設施 684 處（EPA 許可名冊，不是水質量測）", processing: "EPA FRS／ECHO 許可清單併同一設施多張許可；PMTiles wwtp、cso z3–12", note: "公有領域；許可名冊" },
+  usMonitoringStations: { theme: "水資源", group: "監測站", zh: "水文監測站", alt: "Water Monitoring Stations", icon: Gauge, dataset: "us_monitoring_stations", topics: ["美國", "水資源", "測站", "水位", "USGS"],
+    description: "美國現役即時水文測站 16,687 站（地質調查局；只有站位，無量測值）", processing: "USGS site service 取現役且有即時連續資料的站；PMTiles monitoring_stations z3–12", note: "公有領域；只有站位" },
+  usDams: { theme: "水資源", group: "水利設施", zh: "水壩", alt: "Dams", icon: Dam, dataset: "us_dams", topics: ["美國", "水資源", "水壩", "水土保持", "NID"],
+    description: "美國水壩 92,472 座（陸軍工兵團清冊 2026-12-17；依潰壩後果分級分色，含農業部水保協建壩）", processing: "NID 全國 CSV，0 值壩高與庫容改缺值；PMTiles dams z3–12", note: "公有領域；分級不是潰壩機率" },
+  usSportsFacilities: { theme: "運動休閒", group: "運動設施", zh: "運動設施", alt: "Sports Facilities", icon: Dumbbell, dataset: "us_sports_facilities", topics: ["美國", "運動", "健身房", "球場", "Overture"],
+    description: "美國運動設施 252,314 處（Overture Places，非官方名冊，含私人健身房）", processing: "Overture places 運動類別白名單，排除停業與低可信度並併重複；PMTiles sports_facilities z3–12", note: "逐筆授權；非官方" },
+  usParks: { theme: "運動休閒", group: "公園", zh: "公園與遊憩區", alt: "Parks & Recreation Areas", icon: Trees, dataset: "us_parks", topics: ["美國", "公園", "遊憩區", "國家公園", "州立公園", "PAD-US"],
+    description: "美國公園與遊憩區 149,469 面（地質調查局保護區資料庫 4.1）", processing: "PAD-US 4.1 取公園與遊憩區類別，面積由幾何計算；PMTiles parks z3–12", note: "公有領域；地方公園收錄不均" },
+  usCemeteries: { theme: "殯葬", group: "墓區", zh: "墓區", alt: "Cemeteries", icon: Cross, dataset: "us_cemeteries", topics: ["美國", "殯葬", "墓園", "墓區"],
+    description: "美國墓區範圍 65,755 面（人口普查局地標資料；多數沒有名稱）", processing: "TIGER/Line 2025 地標 K2582 逐州合併，剔除極小無名面與誤標；PMTiles cemeteries z3–12", note: "公有領域；不保證完整" },
+  usBeachStations: { theme: "水資源", group: "海灘", zh: "海灘水質監測站", alt: "Beach Monitoring Stations", icon: Waves, dataset: "us_beach_stations", topics: ["美國", "水資源", "海灘", "水質監測", "EPA"],
+    description: "美國海灘水質監測站 6,843 站（EPA；27 州，只有站位）", processing: "EPA BEACON 站位，排除屬地與錯誤座標；PMTiles beach_stations z3–13", note: "EPA Data License；不是開放泳場清單" },
 };
 const US_DATA_MANIFEST_ENTRIES = Object.fromEntries(US_DATA_SPECS.map((spec) => {
   const m = US_DATA_ENTRY_META[spec.key];
@@ -793,6 +825,31 @@ const STATIC_LAYER_MANIFEST = {
     params: { count: 2, kinds: ["select", "slider"] },
     description: "美國 3,144 郡租金、房價、房價指數年增率、自有住宅總值與建照戶數（單選切換）",
     topics: ["美國", "住宅", "租金", "房價", "建照"],
+  },
+  usCountyRisk: {
+    key: "usCountyRisk",
+    country: "US", section: { theme: "災害", group: "風險指數" },
+    ...layerName({ zh: "郡災害風險與宣告", alt: "County Hazard Risk & Declarations" }),
+    expandable: true,
+    color: "#f97316",
+    icon: ShieldAlert,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "us_county_risk", confidence: "HIGH" }],
+      processing: "FEMA 全國風險指數郡檔與 OpenFEMA 災害宣告彙總到郡",
+      note: "風險指數為模型值；11 郡宣告欄缺資料，不補 0",
+    },
+    dataClass: "D",
+    source: {
+      kind: "custom",
+      note: "useUsCountyMetricLayer 自建 mapbox-pmtiles source；source-layer=county_risk",
+      staticAssets: ["./world/us_county_risk.pmtiles"],
+    },
+    legend: "usCountyRisk",
+    popup: "usCountyRisk",
+    params: { count: 2, kinds: ["select", "slider"] },
+    description: "美國 3,144 郡災害風險等級（FEMA 模型值）、歷年災害宣告次數與推估年均損失（單選切換）",
+    topics: ["美國", "災害", "風險", "FEMA", "災害宣告"],
   },
   usNibrsCounty: {
     key: "usNibrsCounty",

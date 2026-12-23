@@ -22077,6 +22077,20 @@
   ]
  },
  {
+  "key": "usBeachStations",
+  "country": "US",
+  "datasets": [
+   "us_beach_stations"
+  ]
+ },
+ {
+  "key": "usBikeshare",
+  "country": "US",
+  "datasets": [
+   "us_bikeshare"
+  ]
+ },
+ {
   "key": "usBorderCrossings",
   "country": "US",
   "datasets": [
@@ -22084,10 +22098,24 @@
   ]
  },
  {
+  "key": "usBridges",
+  "country": "US",
+  "datasets": [
+   "us_bridges"
+  ]
+ },
+ {
   "key": "usCampuses",
   "country": "US",
   "datasets": [
    "us_campuses"
+  ]
+ },
+ {
+  "key": "usCemeteries",
+  "country": "US",
+  "datasets": [
+   "us_cemeteries"
   ]
  },
  {
@@ -22105,6 +22133,13 @@
   ]
  },
  {
+  "key": "usCountyRisk",
+  "country": "US",
+  "datasets": [
+   "us_county_risk"
+  ]
+ },
+ {
   "key": "usCountySocioeconomic",
   "country": "US",
   "datasets": [
@@ -22116,6 +22151,27 @@
   "country": "US",
   "datasets": [
    "us_courts_prisons"
+  ]
+ },
+ {
+  "key": "usDams",
+  "country": "US",
+  "datasets": [
+   "us_dams"
+  ]
+ },
+ {
+  "key": "usFatalCrashes",
+  "country": "US",
+  "datasets": [
+   "us_fatal_crashes"
+  ]
+ },
+ {
+  "key": "usFaults",
+  "country": "US",
+  "datasets": [
+   "us_faults"
   ]
  },
  {
@@ -22137,6 +22193,13 @@
   "country": "US",
   "datasets": [
    "us_fuel_stations"
+  ]
+ },
+ {
+  "key": "usGradeCrossings",
+  "country": "US",
+  "datasets": [
+   "us_grade_crossings"
   ]
  },
  {
@@ -22182,6 +22245,13 @@
   ]
  },
  {
+  "key": "usMonitoringStations",
+  "country": "US",
+  "datasets": [
+   "us_monitoring_stations"
+  ]
+ },
+ {
   "key": "usNavAids",
   "country": "US",
   "datasets": [
@@ -22207,6 +22277,13 @@
   "country": "US",
   "datasets": [
    "us_oil_gas"
+  ]
+ },
+ {
+  "key": "usParks",
+  "country": "US",
+  "datasets": [
+   "us_parks"
   ]
  },
  {
@@ -22252,6 +22329,13 @@
   ]
  },
  {
+  "key": "usPrimarySecondaryRoads",
+  "country": "US",
+  "datasets": [
+   "us_primary_secondary_roads"
+  ]
+ },
+ {
   "key": "usRailLines",
   "country": "US",
   "datasets": [
@@ -22294,6 +22378,13 @@
   ]
  },
  {
+  "key": "usSportsFacilities",
+  "country": "US",
+  "datasets": [
+   "us_sports_facilities"
+  ]
+ },
+ {
   "key": "usStateWells",
   "country": "US",
   "datasets": [
@@ -22315,6 +22406,13 @@
   ]
  },
  {
+  "key": "usTornadoTracks",
+  "country": "US",
+  "datasets": [
+   "us_tornado_tracks"
+  ]
+ },
+ {
   "key": "usTransportHubs",
   "country": "US",
   "datasets": [
@@ -22329,10 +22427,31 @@
   ]
  },
  {
+  "key": "usUasFacilityMap",
+  "country": "US",
+  "datasets": [
+   "us_uas_facility_map"
+  ]
+ },
+ {
   "key": "usUrbanAreas",
   "country": "US",
   "datasets": [
    "us_urban_areas"
+  ]
+ },
+ {
+  "key": "usWastewater",
+  "country": "US",
+  "datasets": [
+   "us_wastewater"
+  ]
+ },
+ {
+  "key": "usWildfirePerimeters",
+  "country": "US",
+  "datasets": [
+   "us_wildfire_perimeters"
   ]
  },
  {

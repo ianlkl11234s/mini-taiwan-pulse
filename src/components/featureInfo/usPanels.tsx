@@ -5,7 +5,7 @@ import { Row, SourceFooter, Title } from "./shared";
 import { useLocale } from "../../state/localeStore";
 import { caText } from "../../data/intlLayerShared";
 import { makePhPanel } from "./intlSpecPanel";
-import { US_ADMIN_COLOR, US_ADMIN_LEVEL_LABELS, US_DATA_SPECS, US_FETCHED_AT, US_NOT_COVERED_COLOR, US_HOUSING_METRICS, US_NIBRS_METRICS, US_NIBRS_WARNING, US_PRESIDENT_METRICS, US_PRESIDENT_NODATA, US_PRESIDENT_PARTIAL, US_LEGIS_LEVELS, US_SOCIO_METRICS, US_WAVE2_FETCHED_AT, pickL3, type L3, type UsCountyMetric } from "../../data/usDataLayers";
+import { US_ADMIN_COLOR, US_ADMIN_LEVEL_LABELS, US_DATA_SPECS, US_FETCHED_AT, US_NOT_COVERED_COLOR, US_HOUSING_METRICS, US_NIBRS_METRICS, US_NIBRS_WARNING, US_PRESIDENT_METRICS, US_PRESIDENT_NODATA, US_PRESIDENT_PARTIAL, US_LEGIS_LEVELS, US_SOCIO_METRICS, US_WAVE2_FETCHED_AT, US_HAZARD_NAME_MAP, US_RISK_RATING_MAP, US_RISK_METRICS, US_WAVE34_FETCHED_AT, pickL3, type L3, type UsCountyMetric } from "../../data/usDataLayers";
 import type { UsDataKey } from "../../data/usDataKeys";
 
 type P = { props: Record<string, unknown> };
@@ -126,6 +126,30 @@ export function UsCountyHousingPanel({ props }: P) {
       ["permit_units_total", { zh: "建照戶數（2025）", en: "Permitted units (2025)", ja: "建築許可戸数（2025）" }, n0],
     ]} />
     {countyFooter("U.S. Census Bureau; HUD; FHFA", "https://www.huduser.gov/portal/datasets/fmr.html", pickL3(PD, locale))}
+  </>;
+}
+
+/** 郡災害風險：數字先、模型值標明；宣告欄缺值寫「無資料」，0 件照實寫 0。 */
+export function UsCountyRiskPanel({ props }: P) {
+  const { locale } = useLocale();
+  const pick = (t: L3) => pickL3(t, locale);
+  const show = (prop: string, f: (v: number) => string) => {
+    const s = caText(props[prop]);
+    return s !== "" && Number.isFinite(Number(s)) ? f(Number(s)) : pick(noDataText);
+  };
+  const rating = caText(props.risk_rating);
+  const color = US_RISK_METRICS[0]!.categories!.find((c) => c.value === rating)?.color ?? US_NOT_COVERED_COLOR;
+  const named = (map: Record<string, L3>, v: string) => (v ? (map[v] ? pick(map[v]!) : v) : pick(noDataText));
+  return <>
+    <Title color={color}>{`${caText(props.county_name)}, ${caText(props.state_abbr)}`}</Title>
+    <Row label={pick({ zh: "風險指數（模型值，0–100）", en: "Risk index (modelled, 0–100)", ja: "リスク指数（モデル値 0–100）" })} value={show("risk_score", (v) => v.toFixed(1))} />
+    <Row label={pick({ zh: "風險等級", en: "Risk rating", ja: "リスク区分" })} value={named(US_RISK_RATING_MAP, rating)} />
+    <Row label={pick({ zh: "推估年均損失", en: "Expected annual loss", ja: "年間期待損失" })} value={show("expected_annual_loss_usd", usd)} />
+    <Row label={pick({ zh: "損失最高災種", en: "Largest loss hazard", ja: "損失が最大の災害" })} value={named(US_HAZARD_NAME_MAP, caText(props.top_loss_hazard))} />
+    <Row label={pick({ zh: "郡級宣告（1953 起）", en: "Declarations (since 1953)", ja: "郡指定の宣言（1953～）" })} value={show("decl_total", n0)} />
+    <Row label={pick({ zh: "其中重大災害", en: "Major disasters", ja: "うち大規模災害" })} value={show("decl_major", n0)} />
+    <Row label={pick({ zh: "最近一次宣告年", en: "Latest declaration", ja: "直近の宣言年" })} value={show("decl_latest_year", String)} />
+    <SourceFooter props={{ source_org: "FEMA National Risk Index; OpenFEMA Disaster Declarations", source_url: "https://hazards.fema.gov/nri/", license: pick({ zh: "FEMA 公開資料", en: "FEMA public data", ja: "FEMA 公開データ" }), fetched_at: US_WAVE34_FETCHED_AT }} />
   </>;
 }
 
