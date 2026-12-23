@@ -337,7 +337,7 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   { layers: ["us-tornado-tracks-line"], type: "usTornadoTracks" },
   { layers: ["us-faults-line"], type: "usFaults" },
   { layers: ["us-primary-secondary-roads-line"], type: "usPrimarySecondaryRoads" },
-  { layers: ["us-cemeteries-fill"], type: "usCemeteries" },
+  { layers: ["us-cemeteries-circle", "us-cemeteries-fill"], type: "usCemeteries" },
   { layers: ["us-wildfire-fill"], type: "usWildfirePerimeters" },
   { layers: ["us-parks-fill"], type: "usParks" },
   { layers: ["us-uas-ceiling-fill"], type: "usUasFacilityMap" },

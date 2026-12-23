@@ -1391,6 +1391,9 @@ const MANAGER_MAP = vmap([
 const polygon = (id: string, sourceLayer: string, c: PhCatGetter, extra: Partial<PhPart>): PhPart => ({ id, sourceLayer, geom: "fill", minzoom: 3, cat: c, ...extra });
 const line = (id: string, sourceLayer: string, c: PhCatGetter, extra: Partial<PhPart> = {}): PhPart => ({ id, sourceLayer, geom: "line", minzoom: 3, cat: c, ...extra });
 
+/** 墓區面很小：此縮放以下畫代表點 */
+const CEMETERY_AREA_ZOOM = 11;
+
 export const US_WAVE34_SPECS: readonly UsLayerSpec[] = [
   {
     key: "usBikeshare", file: "us_bikeshare.pmtiles", sourceId: "us-bikeshare", srcMinzoom: 3, srcMaxzoom: 13, color: "#4ade80", count: 9_487, fetchedAt: US_WAVE34_FETCHED_AT,
@@ -1602,11 +1605,14 @@ export const US_WAVE34_SPECS: readonly UsLayerSpec[] = [
   },
   {
     key: "usCemeteries", file: "us_cemeteries.pmtiles", sourceId: "us-cemeteries", srcMinzoom: 3, srcMaxzoom: 12, color: "#c084fc", count: 65_755, fetchedAt: US_WAVE34_FETCHED_AT, opacity: 0.85,
-    parts: [polygon("us-cemeteries-fill", "cemeteries", constGetter("cemetery"), { fillOpacity: 0.6, lowZoomHalo: { maxzoom: 10, width: [2.5, 2], blur: [1.5, 0.8], opacity: 0.9 } })],
+    parts: [
+      point("us-cemeteries-circle", "cemetery_points", 3, constGetter("cemetery"), { maxzoom: CEMETERY_AREA_ZOOM, small: true, lowZoomPoint: { zoom: [5, 9], radius: 0.5, opacity: 0.7, stroke: 0 } }),
+      polygon("us-cemeteries-fill", "cemeteries", constGetter("cemetery"), { fillOpacity: 0.6, minzoom: CEMETERY_AREA_ZOOM }),
+    ],
     cats: [cat("cemetery", ["cemetery"], "#c084fc", "墓區範圍（65,755 面）", "Cemetery areas (65,755)", "墓地の範囲（65,755 面）")],
     title: { props: ["name"], fallback: l3("墓區", "Cemetery", "墓地") },
     fields: [num("area_ha", "面積", "Area", "面積", l3("公頃", "ha", "ha"), 3), STATE_ONLY],
-    legendNotes: [l3("多數墓區沒有名稱；依人口普查局地標資料收錄，不保證完整。遠看時只顯示較大的墓區", "Most cemeteries have no name; coverage follows Census landmark records and is not complete. Wide views show larger sites only", "多くの墓地は名称がない。国勢調査局の地物データによるため網羅的ではない。広域では大きな墓地のみ表示"), US_SCOPE_NOTE],
+    legendNotes: [l3("多數墓區沒有名稱；依人口普查局地標資料收錄，不保證完整。拉遠時以代表點顯示，拉近才顯示範圍", "Most cemeteries have no name; coverage follows Census landmark records and is not complete. Zoomed out, each site shows as a representative point; areas appear when zoomed in", "多くの墓地は名称がない。国勢調査局の地物データによるため網羅的ではない。縮小時は代表点、拡大すると範囲を表示"), US_SCOPE_NOTE],
     popupNotes: [], sourceOrg: "U.S. Census Bureau, TIGER/Line 2025 Area Landmarks (K2582)", sourceUrl: "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html", license: US_LICENSE_PD, loading: loading("美國墓區載入中", "Loading U.S. cemeteries", "米国の墓地を読み込み中"),
   },
   {

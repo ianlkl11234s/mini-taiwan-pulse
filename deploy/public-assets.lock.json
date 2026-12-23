@@ -17834,8 +17834,8 @@
   },
   {
    "path": "public/world/us_cemeteries.pmtiles",
-   "bytes": 19511472,
-   "sha256": "ac75554c74d7403f4888a55680f3332de97d2a113f0de51e16c870e41886c41c",
+   "bytes": 27029629,
+   "sha256": "7365a682dd2e7463f06b896d5abd45b016343fb9da7053dac06ecc7df6fc2136",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/us_cemeteries.pmtiles"
   },

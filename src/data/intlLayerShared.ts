@@ -153,6 +153,8 @@ export interface PhPart {
   /** fill＝面（越南安江工業群；2026-11-13 起） */
   geom: "point" | "line" | "fill";
   minzoom: number;
+  /** 到此縮放（含）以上不畫；用於「拉遠畫代表點、拉近畫面」的點面切換 */
+  maxzoom?: number;
   cat: PhCatGetter;
   /** 固定 filter（例：只畫電纜、排除卡拉延群島的點） */
   filter?: Expr;
