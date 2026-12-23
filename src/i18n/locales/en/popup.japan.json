@@ -138,5 +138,12 @@
   "popup.japan.expresswayRoutes": "Route (spatially inferred)",
   "popup.japan.expresswaySaPa": "Name contains SA/PA (attached to a service or parking area)",
   "popup.japan.expresswayJunctionNote": "The route is inferred from the nearest segment and is not an official attribute; junction types do not include SA/PA, so this cannot be used to count service areas",
-  "popup.japan.meshSourceOrg": "MLIT National Land Numerical Information: 1 km mesh future population estimates (2024 edition)"
+  "popup.japan.meshSourceOrg": "MLIT National Land Numerical Information: 1 km mesh future population estimates (2024 edition)",
+  "popup.japan.code.holdGeometry": "Extent not confirmed (on hold; not an exact boundary)",
+  "popup.japan.code.adminCentroid": "Administrative or other centroid (low precision; not the protected-area boundary)",
+  "popup.japan.code.nameMatch": "Location matched by name",
+  "popup.japan.code.representativePoint": "Representative point (not an extent boundary)",
+  "popup.japan.code.licenseUnverified": "Licence unverified",
+  "popup.japan.code.holdLicense": "Licence on hold (public use not confirmed)",
+  "popup.japan.code.nonCommercial": "Non-commercial use only"
 }

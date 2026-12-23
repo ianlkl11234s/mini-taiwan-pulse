@@ -5,6 +5,7 @@ import { JP_BUS_STOP_CLASSES, JP_BUS_STOP_LAYER_COLOR, JP_BUS_STOP_ATTRIBUTION, 
 import { Row, SourceFooter, Title } from "../../components/featureInfo/shared";
 import { useLocale } from "../../state/localeStore";
 import { enumLabel } from "../../i18n/dataText";
+import type { StaticMessageKey } from "../../i18n/keys";
 import {
   JP_RAILWAY_LAYER_COLOR,
   JP_RAILWAY_TYPES,
@@ -65,11 +66,28 @@ function objectList(raw: unknown): Record<string, unknown>[] {
 
 /** 內部狀態代碼（PARTIAL_DEDUP_CONSERVATIVE、source_polygon 這類底線或全大寫字）不給使用者看。 */
 const isInternalCode = (value: string) => /^[A-Za-z0-9]+(?:_[A-Za-z0-9]+)+$/.test(value) || /^[A-Z]{4,}$/.test(value);
-const readable = (value: unknown) => { const text = str(value); return isInternalCode(text) ? "" : text; };
+/** 影響解讀的位置精度與授權狀態：翻成三語給使用者看，不能整個藏起來（名稱比對 vs 行政區中心點的差別）。 */
+const STATUS_CODE_KEYS = {
+  HOLD_GEOMETRY: "popup.japan.code.holdGeometry",
+  ADMIN_OR_OTHER_CENTROID: "popup.japan.code.adminCentroid",
+  NAME_MATCH: "popup.japan.code.nameMatch",
+  REPRESENTATIVE_POINT: "popup.japan.code.representativePoint",
+  LICENSE_UNVERIFIED: "popup.japan.code.licenseUnverified",
+  HOLD_LICENSE: "popup.japan.code.holdLicense",
+  NON_COMMERCIAL: "popup.japan.code.nonCommercial",
+  NON_COMMERCIAL_ONLY: "popup.japan.code.nonCommercial",
+} as const satisfies Record<string, StaticMessageKey>;
+export function readableJpStatus(value: unknown, t: (key: StaticMessageKey) => string): string {
+  const text = str(value);
+  const key = (STATUS_CODE_KEYS as Record<string, StaticMessageKey>)[text];
+  if (key) return t(key);
+  return isInternalCode(text) ? "" : text;
+}
 
 /** 日本旅宿／自然保護／世界遺產共用的 source-aware popup。 */
 export function JpTourismPanel({ props }: { props: Record<string, unknown> }) {
   const { t } = useLocale();
+  const readable = (value: unknown) => readableJpStatus(value, t);
   const provenance = objectList(props._provenance);
   const title = str(props.name) || str(props.site_name_ja) || str(props.park_name)
     || str(props.designation_name) || str(props.area_name) || str(props.area_name_en)
