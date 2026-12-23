@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { compareSections, diffScore, filterPlaces, placeOptions, topDiffs, type PlaceSide } from "../placeCompareModel";
 import { dividerX, easeWithDone, pairZooms, panelWidth } from "../PlaceCompare";
 import { MAX_TIE } from "../townProfileHighlights";
-import { buildRow, rowValueText, type ProfileCtx, type TownProfile, type TownProfilesFile } from "../townProfileModel";
+import { buildRow, buildTable, rowValueText, type ProfileCtx, type TownProfile, type TownProfilesFile } from "../townProfileModel";
 
 const root = process.cwd();
 const msgs: Record<string, string> = Object.assign({}, ...["territory", "compare"].map((f) => JSON.parse(readFileSync(join(root, `src/i18n/locales/zh-TW/${f}.json`), "utf8"))));
@@ -70,6 +70,22 @@ describe("兩地並排：鏡頭", () => {
       expect(Math.abs((mid - dock) - (vw - mid))).toBeLessThanOrEqual(1);
       expect(vw - mid).toBeGreaterThan(240);
     }
+  });
+});
+
+describe("兩地並排：畜禽表", () => {
+  it("和鄉鎮檔案一樣有豬（登記規模）那列，不漏", () => {
+    const def = { zh: "x", en: "x", ja: "x", unit: "隻", decimals: 0, kind: "number" as const, ranked: false };
+    const schema = { n_towns: 2, scores_order: [], indicators: {}, industry_div: {}, aspects: { livestock_chicken: def, pig_registry: def } } as unknown as TownProfilesFile["_schema"];
+    const mk = (tw: string): TownProfile => ({ ...base, tw, asp: { livestock_chicken: { v: 1000 }, pig_registry: { v: 5000, n: "登記規模" } } });
+    const ts = { "1": mk("甲"), "2": mk("乙") };
+    const c = ctxOf(schema, ts);
+    const a: PlaceSide = { code: "1", name: "甲", town: ts["1"] }, b: PlaceSide = { code: "2", name: "乙", town: ts["2"] };
+    const own = (buildTable("livestock", a.town, c)?.rows ?? []).map((r) => r.id).filter((id) => id !== "livestock_none");
+    expect(own).toContain("pig_registry");
+    const cmp = compareSections(a, b, c).find((s) => s.id === "agri")!.tables.find((t) => t.id === "livestock")!;
+    for (const id of own) expect(cmp.rows.map((r) => r.id), id).toContain(id);
+    expect(cmp.rows.find((r) => r.id === "pig_registry")!.notes.join("")).toContain("登記規模");
   });
 });
 

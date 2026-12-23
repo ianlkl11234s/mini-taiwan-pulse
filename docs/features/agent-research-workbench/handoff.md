@@ -27,7 +27,7 @@
 
 - M2 三份 machine-readable 語意卡、validator 與證據 gate 已完成；canonical 在 analytics，Pulse／MCP 以 SHA provenance 同步。
 - 本地 Library 契約與 SQLite lifecycle 已完成；schools 真實 150 m grid 為 4,061 格／4,315 source records，固定 receipt 驗證後可從主地圖本地 Agent 面板產生 resultId 並呈現。原始 Point archive 保留。資料授權、時間與完整 coverage 尚未知，維持 HOLD／local research only。
-- 主要入口：[tool plan](./tool-foundation-plan.md)、[roadmap](./gis-analysis-roadmap.md)、[互動說明](./gis-analysis-roadmap-guide.html)。重現與 CLI 命令在 tool plan；canonical library 設計在 analytics `docs/adr/0005-research-library-local-school-grid.md`。
+- 主要入口：[tool plan](./tool-foundation-plan.md)、[roadmap](./gis-analysis-roadmap.md)、[互動說明](../../archive/agent-research-workbench-2026-09/snapshot/gis-analysis-roadmap-guide.html)。重現與 CLI 命令在 tool plan；canonical library 設計在 analytics `docs/adr/0005-research-library-local-school-grid.md`。
 - 三個工作位置均為 `/private/tmp/pulse-research-workbench/{mini-taiwan-pulse,taipei-gis-analytics,mini-pulse-gis-mcp}`，branch `codex/agent-research-workbench`；c92d checkout 未修改。DEV 主地圖為 `http://127.0.0.1:3731/`，bundle 必須存在於 analytics `schools-grid-v3` 本地目錄。
 - 下一步：補來源 licence／observed time 證據才考慮 promote；用已配對 MCP 重跑新 grid 的端到端驗收；再以合格真實來源擴充第二個 asset。Network 要先補完整 graph/profile 證據；school district／real estate 維持 HOLD。雲端持久化、跨使用者 ACL、任意 geometry grid、production 都未完成。
 - 本輪提交：analytics `eb237bdd`（semantic）、`cdc75625`（library/grid）；MCP `ff3542a`（契約同步）；Pulse `1664e179`（接線與測試）。本 handoff／roadmap／acceptance 另為文件提交。
@@ -41,13 +41,13 @@
 - **不可誤報**：直線附近查詢不是步行／駕車可達性；學校筆數不是教育品質；行政統計不是 parcel geometry；圖層已登記／頁面可見不等於可供 executor 分析。尚無通用 grid/H3、school district、real-estate、network isochrone、持久研究庫或 production 證據。
 - **下一個最小切片**：先完成 M2 Semantic Registry 的 machine-readable schema、validator 與 schools／news／paddy 三份語意卡，再建立 `ResearchAsset`／`GridDefinition`／`GridMetric` 契約及 library index（search／describe／promote／stale）。接著以真實 schools 做第一個 H3 或方格 assign＋aggregate＋materialize 驗收；沒有已驗證 walking profile 前，不以空殼 `network.isochrone` 冒充完成。
 - **驗收與邊界**：負向測試必須保留 hypothesis、missing／suppressed／zero、來源與版本；格網結果保留 CRS／resolution／時間與原始資料血緣。更新 [GIS roadmap](./gis-analysis-roadmap.md)、[tool plan](./tool-foundation-plan.md) 與本 handoff，使用原子化 commit。不得重做全圖層盤點，不 push、不 deploy。
-- **工作位置**：`/private/tmp/pulse-research-workbench/mini-taiwan-pulse`，branch `codex/agent-research-workbench`，本 checkpoint 前最新 commit `cf7e29de`。互動說明頁為 [gis-analysis-roadmap-guide.html](./gis-analysis-roadmap-guide.html)。
+- **工作位置**：`/private/tmp/pulse-research-workbench/mini-taiwan-pulse`，branch `codex/agent-research-workbench`，本 checkpoint 前最新 commit `cf7e29de`。互動說明頁為 [gis-analysis-roadmap-guide.html](../../archive/agent-research-workbench-2026-09/snapshot/gis-analysis-roadmap-guide.html)。
 
 ## 協作基準更新（2026-09-11）
 
 使用者已確認改以 **datasetId → analysis → resultId** 為中心，圖層是呈現出口；分析可直接使用有版本／血緣的資料，不需先開啟來源圖層。MCP提供受控操作，Skill提供分析流程，本地Agent負責組合與程式，工作台顯示研究與結果。Twinkle Hub為待評估外部來源。
 
-下一次接手先讀 [tool-foundation-plan.md 的已確認協作方向](./tool-foundation-plan.md)，再按需查看 [inventory](./inventory/README.md)。目前優先tools與資料底層，暫不擴充工作台UI。最小runtime foundation、共用query executor、四個pilot adapter、result session、基本分析與地圖呈現已完成；進階raster／network／cluster／spatial join及持久化研究紀錄仍是後續工作。
+下一次接手先讀 [tool-foundation-plan.md 的已確認協作方向](./tool-foundation-plan.md)，再按需查看 [inventory](../../archive/agent-research-workbench-2026-09/snapshot/inventory/README.md)。目前優先tools與資料底層，暫不擴充工作台UI。最小runtime foundation、共用query executor、四個pilot adapter、result session、基本分析與地圖呈現已完成；進階raster／network／cluster／spatial join及持久化研究紀錄仍是後續工作。
 
 本輪功能與修正已依責任拆成原子commit；完整狀態、驗收數字與明確未完成項目見 [tool-foundation-plan.md](./tool-foundation-plan.md) 與 [acceptance.md](./acceptance.md)。其下歷史段落的「未commit」描述為當時紀錄，不代表目前狀態。未push／未部署。
 

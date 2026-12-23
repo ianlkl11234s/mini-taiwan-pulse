@@ -1,7 +1,7 @@
 {
   "name": "mini-taiwan-pulse",
   "private": true,
-  "version": "2.75.0",
+  "version": "2.76.0",
   "type": "module",
   "packageManager": "npm@11.4.2",
   "scripts": {
@@ -35,7 +35,7 @@
     "delivery": "node scripts/dev/delivery.mjs",
     "eval:harness": "node scripts/dev/eval/score.mjs",
     "resume": "node scripts/dev/resume.mjs",
-    "check:harness": "node scripts/dev/guide.mjs --local && python3 scripts/audit/weekly/test_run_all.py && python3 -B scripts/audit/layers/test_build_layer_audit.py && python3 -B scripts/dev/eval/test_feedback.py && node --test scripts/dev/links.test.mjs scripts/dev/dashboard.test.mjs scripts/dev/harness.test.mjs scripts/dev/eval/score.test.mjs && node scripts/dev/eval/score.mjs",
+    "check:harness": "node scripts/dev/guide.mjs --local && python3 scripts/audit/weekly/test_run_all.py && python3 -B scripts/audit/layers/test_build_layer_audit.py && python3 -B scripts/dev/eval/test_feedback.py && node --test scripts/audit/layers/browser-verdict.test.mjs scripts/dev/links.test.mjs scripts/dev/dashboard.test.mjs scripts/dev/harness.test.mjs scripts/dev/eval/score.test.mjs && node scripts/dev/eval/score.mjs",
     "check:entry-docs": "node scripts/dev/check-entry-docs.mjs",
     "check:doc-numbers": "node scripts/dev/check-doc-numbers.mjs",
     "check:changelog": "node scripts/dev/check-changelog-frozen.mjs",

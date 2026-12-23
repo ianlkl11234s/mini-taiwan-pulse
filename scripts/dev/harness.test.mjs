@@ -263,6 +263,18 @@ test("血緣：只取本次改到或新增的圖層，未改的鄰居與刪除�
    dLayer: { zh: "丁" },`;
   assert.deepEqual(changedLayers(diff, known), ["bLayer", "cLayer"]);
 });
+test("一行一個圖層的來源表：只改後面那層，不連前一個沒動的鄰居一起算", () => {
+  const known = new Set(["aLayer", "bLayer"]);
+  const diff = `diff --git a/x b/x
+--- a/x
++++ b/x
+@@ -1,4 +1,4 @@ export const INFO = {
+   aLayer: { zh: "甲", source: "S" },
+-  bLayer: { zh: "乙", source: "old" },
++  bLayer: { zh: "乙", source: "new" },
+ };`;
+  assert.deepEqual(changedLayers(diff, known), ["bLayer"]);
+});
 test("血緣工具不存在時要講明未驗，不可當成通過", () => {
   const dir = mkdtempSync(resolve(tmpdir(), "lineage-"));
   assert.match(lineageTool(dir).reason, /還沒有/);

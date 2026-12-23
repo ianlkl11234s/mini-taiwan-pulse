@@ -17,7 +17,7 @@ export function changedLayers(diff, known) {
   for (const line of diff.split("\n")) {
     if (line.startsWith("+++") || line.startsWith("---")) continue;
     if (line.startsWith("@@") || line.startsWith("diff ")) { current = line.match(/@@.*@@\s+(\w+):\s*\{/)?.[1]; }
-    const key = line.match(/^[ +]\s+(\w+):\s*\{/)?.[1];
+    const key = line.match(/^[ +-]\s+(\w+):\s*\{/)?.[1];
     if (key && known.has(key)) current = key;
     if (/^[+-]/.test(line) && current && known.has(current)) keys.add(current);
   }

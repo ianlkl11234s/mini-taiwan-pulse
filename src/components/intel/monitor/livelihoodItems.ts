@@ -400,6 +400,21 @@ export function unknownNote(items: PlainItem[], label: (group: PlainItem[]) => s
   const waiting = unknown.filter((i) => i.tag === NO_HISTORY), missing = unknown.filter((i) => i.tag !== NO_HISTORY);
   return [missing.length ? label(missing) + "無法判斷" : "", waiting.length ? label(waiting) + NO_HISTORY : ""].filter(Boolean).join("、");
 }
+/** 總覽標題：缺資料（unknown）不當成平常，也不說「沒有影響」 */
+export function overviewHeadline(all: PlainItem[]) {
+  const items = all.filter((i) => !i.pin);
+  const count = (s: PlainState) => items.filter((i) => i.state === s).length;
+  const affected = count("affected"), unusual = count("unusual"), normal = count("normal"), unknown = count("unknown");
+  const title = affected
+    ? `現在有 ${affected} 件事影響生活`
+    : unusual
+      ? `${unknown ? "查得到的項目裡沒有影響生活的事" : "沒有影響生活的事"}，${unusual} 項和平常不同`
+      : !unknown ? "目前都在平常範圍" : normal ? "查得到的項目都在平常範圍" : "目前還無法判斷";
+  return {
+    title,
+    note: [affected && unusual ? `另有 ${unusual} 項和平常不同` : "", unknownNote(items, (g) => `${g.length} 項`)].filter(Boolean).join("、"),
+  };
+}
 export function plainHeadline(all: PlainItem[]) {
   const items = all.filter((i) => !i.pin);
   const names = (state: PlainState) => items.filter((i) => i.state === state).map((i) => i.name);
