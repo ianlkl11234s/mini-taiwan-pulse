@@ -240,6 +240,8 @@ const NO_HOOK_LEDGER = new Set<string>([
   "namrBuoys", "towingYards", "swcOutdoorClassrooms", "swcEcoCheckZones", "airportHeightSurfaces", "landOfficeJurisdiction", "npSpeciesSites", // 台灣圖層延伸 B3（2026-11-20）：atlas overlay，無 hook
   "itaiwanHotspots", // 通訊缺口補資料（2026-12-01）：atlas overlay，無 hook
   "smokeFreePlaces", "designatedSmokingAreas", "cupRecyclePoints", "laborInsuranceOffices", "employmentServiceSites", "taxOffices", // 菸害空間、空杯回收、便民據點（2026-12-01）：atlas overlay，無 hook
+  "pollutionPetitionHotspots", "airQualityZones", "airPollutionControlZones", "nationalParkHazardSpots", "publicArtworks", "indigenousReservedLand", "coolingSpots", "hakkaSites", "lifeJacketStations", "groundwaterRechargeZones", "geologicalHeritageZones", // 台灣圖層補洞第一批（2026-12-23）：atlas overlay，無 hook
+  "volcanoHazardPotential", "nationalParkZoning", "feederHostingCapacity", "trafficSignalsMultiCity", "coastOilSensitivity", "irrigationWaterQuality", "droughtWells", "legislativeDistricts11", "eastScreenlineTraffic", "disusedRailways", // 台灣圖層補洞第二批（2026-12-23）：atlas overlay，無 hook
   "hakkaLivingSchools", "sandGravelPlants", "countyWelfarePoints", "evMotorcycleCharging", "countyStreetlights", // 台灣圖層延伸 B7（2026-11-21）：atlas overlay，無 hook
   "vehicleInspectionOffices", // G53 批 2／3（2026-11-10）：atlas overlay，無 hook
   // 文化幣藝文消費點 G23：純 OVERLAY_REGISTRY 靜態 GeoJSON，無 React data hook。

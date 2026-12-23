@@ -1,5 +1,5 @@
 {
-  "count": 43,
+  "count": 44,
   "gisLayers": {
     "batterySwapStations": {
       "layers": [
@@ -33,6 +33,13 @@
         "ev-motorcycle-charging-glow"
       ],
       "type": "evMotorcycleCharging"
+    },
+    "feederHostingCapacity": {
+      "layers": [
+        "feeder-hosting-capacity-fill",
+        "feeder-hosting-capacity-outline"
+      ],
+      "type": "feederHostingCapacity"
     },
     "fossilFuelFacility": {
       "layers": [
@@ -2217,6 +2224,139 @@
       ],
       "sourceId": "energy-fac-secondary",
       "sourceUrl": "./geo/_empty.geojson"
+    },
+    "feederHostingCapacity": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "feederHostingCapacity",
+      "layers": [
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "fill-color": [
+                "match",
+                [
+                  "get",
+                  "capacity_class"
+                ],
+                "0",
+                "#fb7185",
+                "1–1,999",
+                "#fdba74",
+                "2,000–4,999",
+                "#fde047",
+                "5,000 以上",
+                "#4ade80",
+                "未列",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "fill-opacity": 0.65
+            },
+            "light": {
+              "fill-color": [
+                "match",
+                [
+                  "get",
+                  "capacity_class"
+                ],
+                "0",
+                "#fb7185",
+                "1–1,999",
+                "#fdba74",
+                "2,000–4,999",
+                "#fde047",
+                "5,000 以上",
+                "#4ade80",
+                "未列",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "fill-opacity": 0.65
+            }
+          },
+          "suffix": "fill",
+          "type": "fill"
+        },
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "minzoom": 11,
+          "paint": {
+            "dark": {
+              "line-color": "#e2e8f0",
+              "line-opacity": 0.95,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                8,
+                0.4,
+                14,
+                1.4
+              ]
+            },
+            "light": {
+              "line-color": [
+                "match",
+                [
+                  "get",
+                  "capacity_class"
+                ],
+                "0",
+                "#fb7185",
+                "1–1,999",
+                "#fdba74",
+                "2,000–4,999",
+                "#fde047",
+                "5,000 以上",
+                "#4ade80",
+                "未列",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "line-opacity": 0.95,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                8,
+                0.4,
+                14,
+                1.4
+              ]
+            }
+          },
+          "suffix": "outline",
+          "type": "line"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 12,
+        "minzoom": 6,
+        "sourceLayer": "feeder_hosting_capacity"
+      },
+      "rebuildOnParamChange": [
+        "fill",
+        "outline"
+      ],
+      "sourceId": "feeder-hosting-capacity",
+      "sourceUrl": "./energy/feeder_hosting_capacity_20261223.pmtiles"
     },
     "fossilFuelInfra": {
       "dynamicData": true,
@@ -6043,6 +6183,50 @@
         "step": 0.1,
         "value": 0.5,
         "valueText": "0.5"
+      }
+    ],
+    "feederHostingCapacity": [
+      {
+        "label": "可併網容量",
+        "options": [
+          {
+            "label": "0（沒有餘裕）",
+            "value": "0"
+          },
+          {
+            "label": "1–1,999 kW",
+            "value": "1–1,999"
+          },
+          {
+            "label": "2,000–4,999 kW",
+            "value": "2,000–4,999"
+          },
+          {
+            "label": "5,000 kW 以上",
+            "value": "5,000 以上"
+          },
+          {
+            "label": "來源未列容量",
+            "value": "未列"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "0",
+          "1–1,999",
+          "2,000–4,999",
+          "5,000 以上",
+          "未列"
+        ]
+      },
+      {
+        "label": "透明度 0.65",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.65,
+        "valueText": "0.65"
       }
     ],
     "fossilFuelInfra": [

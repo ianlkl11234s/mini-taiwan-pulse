@@ -90,6 +90,9 @@ export const REP_POINT_LAYERS: readonly RepPointLayer[] = [
   R({ key: "waterFloodExtreme", sourceId: "water-flood-extreme", file: "geo/water_flood_650mm_24hr_points.pmtiles", sourceLayer: "flood_scenario_points", count: 2356, def: "polygon", opacityParam: "waterFloodOpacity" }),
   // G53 批 1（2026-11-09）：特定水土保持區 66 區，小而零散 → 預設點
   R({ key: "swcSpecialZones", sourceId: "swc-special-zones", file: "urban/swc_special_zones_115_points.pmtiles", sourceLayer: "swc_special_zones_points", count: 66, def: "point" }),
+  // 台灣圖層補洞第一批（2026-12-23）：500 公尺網格與地質遺跡範圍都很小 → 預設點；陳情熱區檔內 14 期共 11,586 格，一次只顯示一期（最多 1,455 格），不畫熱區
+  R({ key: "pollutionPetitionHotspots", sourceId: "pollution-petition-hotspots", file: "environment/pollution_petition_hotspots_20261223_points.pmtiles", sourceLayer: "pollution_petition_hotspots_points", count: 1455, def: "point", maxzoom: 12 }),
+  R({ key: "geologicalHeritageZones", sourceId: "geological-heritage-zones", file: "geo/geological_heritage_zones_20261223_points.pmtiles", sourceLayer: "geological_heritage_zones_points", count: 21, def: "point", maxzoom: 12 }),
   // G53 批 2／3（2026-11-10）：污染管制區多為單筆地號小面 → 預設點；代表點檔 z4–12
   R({ key: "pollutionControlZones", sourceId: "pollution-control-zones", file: "environment/pollution_control_zones_202611_points.pmtiles", sourceLayer: "pollution_control_zones_points", count: 7803, def: "point", maxzoom: 12 }),
   // 大型崩塌地點（2026-12-11）：919 處，預設「面」＝縮小看代表點（依最大面積分四級大小）、z10 起換範圍多邊形

@@ -105,6 +105,20 @@
   ]
  },
  {
+  "key": "airPollutionControlZones",
+  "country": "TW",
+  "datasets": [
+   "air_pollution_control_zones"
+  ]
+ },
+ {
+  "key": "airQualityZones",
+  "country": "TW",
+  "datasets": [
+   "air_quality_zones"
+  ]
+ },
+ {
   "key": "airportHeightSurfaces",
   "country": "TW",
   "datasets": [
@@ -2344,6 +2358,13 @@
   ]
  },
  {
+  "key": "coastOilSensitivity",
+  "country": "TW",
+  "datasets": [
+   "coast_esi"
+  ]
+ },
+ {
   "key": "coastalAreaExtents",
   "country": "TW",
   "datasets": [
@@ -2411,6 +2432,13 @@
   "country": "TW",
   "datasets": [
    "convenience_store"
+  ]
+ },
+ {
+  "key": "coolingSpots",
+  "country": "TW",
+  "datasets": [
+   "cooling_spots"
   ]
  },
  {
@@ -2570,6 +2598,13 @@
   "country": "TW",
   "datasets": [
    "emergency_response.shelters"
+  ]
+ },
+ {
+  "key": "disusedRailways",
+  "country": "TW",
+  "datasets": [
+   "disused_railways"
   ]
  },
  {
@@ -2986,6 +3021,13 @@
   ]
  },
  {
+  "key": "droughtWells",
+  "country": "TW",
+  "datasets": [
+   "drought_wells"
+  ]
+ },
+ {
   "key": "dustForecast",
   "country": "WORLD",
   "datasets": [
@@ -3011,6 +3053,13 @@
   "country": "WORLD",
   "datasets": [
    "usgs_earthquakes_global"
+  ]
+ },
+ {
+  "key": "eastScreenlineTraffic",
+  "country": "TW",
+  "datasets": [
+   "screenline_traffic"
   ]
  },
  {
@@ -3598,6 +3647,13 @@
   "country": "TW",
   "datasets": [
    "farm_roads"
+  ]
+ },
+ {
+  "key": "feederHostingCapacity",
+  "country": "TW",
+  "datasets": [
+   "feeder_hosting_capacity"
   ]
  },
  {
@@ -5288,6 +5344,13 @@
   ]
  },
  {
+  "key": "geologicalHeritageZones",
+  "country": "TW",
+  "datasets": [
+   "geological_heritage_zones"
+  ]
+ },
+ {
   "key": "geothermalWells",
   "country": "TW",
   "datasets": [
@@ -5357,6 +5420,13 @@
   "country": "TW",
   "datasets": [
    "groundwater_wells"
+  ]
+ },
+ {
+  "key": "groundwaterRechargeZones",
+  "country": "TW",
+  "datasets": [
+   "groundwater_recharge_zones"
   ]
  },
  {
@@ -5455,6 +5525,13 @@
   "country": "TW",
   "datasets": [
    "hakka_living_schools"
+  ]
+ },
+ {
+  "key": "hakkaSites",
+  "country": "TW",
+  "datasets": [
+   "hakka_sites"
   ]
  },
  {
@@ -6693,6 +6770,13 @@
   ]
  },
  {
+  "key": "indigenousReservedLand",
+  "country": "TW",
+  "datasets": [
+   "indigenous_reserved_land"
+  ]
+ },
+ {
   "key": "indigenousTribes",
   "country": "TW",
   "datasets": [
@@ -6774,6 +6858,13 @@
   "country": "TW",
   "datasets": [
    "iow_structure_monitoring_stations"
+  ]
+ },
+ {
+  "key": "irrigationWaterQuality",
+  "country": "TW",
+  "datasets": [
+   "irrigation_water_quality"
   ]
  },
  {
@@ -8773,10 +8864,24 @@
   ]
  },
  {
+  "key": "legislativeDistricts11",
+  "country": "TW",
+  "datasets": [
+   "legislative_districts_11"
+  ]
+ },
+ {
   "key": "librarySeats",
   "country": "TW",
   "datasets": [
    "tpml_seat"
+  ]
+ },
+ {
+  "key": "lifeJacketStations",
+  "country": "TW",
+  "datasets": [
+   "life_jacket_stations"
   ]
  },
  {
@@ -10687,6 +10792,20 @@
   ]
  },
  {
+  "key": "nationalParkHazardSpots",
+  "country": "TW",
+  "datasets": [
+   "national_park_hazard_spots"
+  ]
+ },
+ {
+  "key": "nationalParkZoning",
+  "country": "TW",
+  "datasets": [
+   "national_park_zoning"
+  ]
+ },
+ {
   "key": "nationalParks",
   "country": "TW",
   "datasets": [
@@ -12118,6 +12237,13 @@
   ]
  },
  {
+  "key": "pollutionPetitionHotspots",
+  "country": "TW",
+  "datasets": [
+   "pollution_petition_hotspots"
+  ]
+ },
+ {
   "key": "pollutionSite",
   "country": "TW",
   "datasets": [
@@ -12339,6 +12465,13 @@
   "country": "TW",
   "datasets": [
    "road"
+  ]
+ },
+ {
+  "key": "publicArtworks",
+  "country": "TW",
+  "datasets": [
+   "public_artworks"
   ]
  },
  {
@@ -21770,6 +21903,13 @@
   ]
  },
  {
+  "key": "trafficSignalsMultiCity",
+  "country": "TW",
+  "datasets": [
+   "traffic_signals_multi"
+  ]
+ },
+ {
   "key": "transitAccessGrid",
   "country": "SIM",
   "datasets": []
@@ -22573,6 +22713,13 @@
   "country": "VN",
   "datasets": [
    "vn_wdpca"
+  ]
+ },
+ {
+  "key": "volcanoHazardPotential",
+  "country": "TW",
+  "datasets": [
+   "volcano_hazard_potential"
   ]
  },
  {

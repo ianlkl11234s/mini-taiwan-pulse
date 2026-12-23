@@ -1207,6 +1207,7 @@ const THEME_CATALOG: ThemeDef[] = [
         title: "路網",
         layers: [
           fromManifest("railRoutes"),
+          fromManifest("disusedRailways"), // 台灣圖層補洞第二批（2026-12-23）
           fromManifest("highways"),
           fromManifest("osmExpressway"),
           fromManifest("provincialRoads"),
@@ -1240,6 +1241,7 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("taipeiRoadTunnels"),
           fromManifest("tainanRoadTunnels"),
           fromManifest("changhuaTrafficSignals"),
+          fromManifest("trafficSignalsMultiCity"), // 台灣圖層補洞第二批（2026-12-23）
           fromManifest("bridgeRainThresholds"),
         ],
       },
@@ -1278,6 +1280,7 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("freewayTrafficSigns"),
           fromManifest("freewayHundredMeterStakes"),
           fromManifest("freewayInterchanges"),
+          fromManifest("eastScreenlineTraffic"), // 台灣圖層補洞第二批（2026-12-23）
           fromManifest("freewaySpecialSections"), // 國道靜態批（2026-11-24）
           fromManifest("freewayRoadsideDevices"),
           fromManifest("provincialRoadMonitored"),
@@ -1308,6 +1311,7 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("indigenousTribes"),
           fromManifest("indigenousIsolationRisk"),
           fromManifest("indigenousRegions"),
+          fromManifest("indigenousReservedLand"), // 台灣圖層補洞第一批（2026-12-23）
           fromManifest("indigenousLanguageDialects"),
         ],
       },
@@ -1315,6 +1319,7 @@ const THEME_CATALOG: ThemeDef[] = [
         title: "客家 Hakka",
         layers: [
           fromManifest("hakkaCulturalZones"),
+          fromManifest("hakkaSites"), // 台灣圖層補洞第一批（2026-12-23）
           fromManifest("hakkaLivingSchools"), // 台灣圖層延伸 B7（2026-11-21）：疊在客家文化重點發展區上
         ],
       },
@@ -1503,6 +1508,7 @@ const THEME_CATALOG: ThemeDef[] = [
         title: "公共生活 Public Life",
         layers: [
           fromManifest("publicToilets"),
+          fromManifest("coolingSpots"), // 台灣圖層補洞第一批（2026-12-23）
           fromManifest("drinkingWaterPoints"),
           fromManifest("publicWasteBaskets"),
           fromManifest("materialRecyclingPoints"),
@@ -1558,6 +1564,7 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("osmPowerLines"),
           fromManifest("osmPowerTowers"),
           fromManifest("powerPoles"),
+          fromManifest("feederHostingCapacity"), // 台灣圖層補洞第二批（2026-12-23）
         ],
       },
       // Bloom／Rim Glow 視覺實驗層：站主限定（manifest topics OWNER_ONLY）。TWL-12（2026-11-08）從本機 DEV 改回正式目錄；
@@ -1772,6 +1779,7 @@ const THEME_CATALOG: ThemeDef[] = [
         title: "水域遊憩 Water Recreation",
         layers: [
           fromManifest("waterRecreationRestrictedAreas"),
+          fromManifest("lifeJacketStations"), // 台灣圖層補洞第一批（2026-12-23）
         ],
       },
       {
@@ -1799,6 +1807,7 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("culturalFacilities"),
           fromManifest("culturalMuseums"),
           fromManifest("publicLibraries"),
+          fromManifest("publicArtworks"), // 台灣圖層補洞第一批（2026-12-23）
         ],
       },
       {
@@ -2090,6 +2099,7 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("earthquakes"),
           fromManifest("earthquakeReplay"),
           fromManifest("activeFaults"),
+          fromManifest("volcanoHazardPotential"), // 台灣圖層補洞第二批（2026-12-23）
         ],
       },
       {
@@ -2143,6 +2153,7 @@ const THEME_CATALOG: ThemeDef[] = [
         title: "山域事故 Mountain Rescue",
         layers: [
           fromManifest("mountainRescueIncidents"),
+          fromManifest("nationalParkHazardSpots"), // 台灣圖層補洞第一批（2026-12-23）
         ],
       },
       {
@@ -2276,6 +2287,8 @@ const THEME_CATALOG: ThemeDef[] = [
         layers: [
           fromManifest("aqiImagery"),
           fromManifest("aqiStations"),
+          fromManifest("airPollutionControlZones"), // 台灣圖層補洞第一批（2026-12-23）
+          fromManifest("airQualityZones"), // 台灣圖層補洞第一批（2026-12-23）
           fromManifest("aqiMicroSensors"),
           fromManifest("pm25ManualStations"),
           fromManifest("dioxinStations"),
@@ -2323,6 +2336,7 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("pollutionPenaltyMobile"),
           fromManifest("pollutionSite"),
           fromManifest("pollutionControlZones"),
+          fromManifest("pollutionPetitionHotspots"), // 台灣圖層補洞第一批（2026-12-23）
           fromManifest("incineratorEmissions"),
           fromManifest("cemsStackLive"),
           fromManifest("nuscGammaRadiation"),
@@ -2363,6 +2377,7 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("beachWaterQuality"),
           fromManifest("marineMicroplastics"),
           fromManifest("marinePollutionIncidents"),
+          fromManifest("coastOilSensitivity"), // 台灣圖層補洞第二批（2026-12-23）
           // 台灣圖層延伸 B6（2026-11-21）：月幀 raster（年份／月份下拉）
           fromManifest("twMarineHeatwaves"),
           fromManifest("twCoralBleachingHeatStress"),
@@ -2441,7 +2456,9 @@ const THEME_CATALOG: ThemeDef[] = [
         layers: [
           fromManifest("waterReservoirs"),
           fromManifest("groundwaterWells"),
+          fromManifest("droughtWells"), // 台灣圖層補洞第二批（2026-12-23）
           fromManifest("groundwater"),
+          fromManifest("groundwaterRechargeZones"), // 台灣圖層補洞第一批（2026-12-23）
           fromManifest("waterProtectionZones"),
         ],
       },
@@ -2466,6 +2483,7 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("iotWraStructure"),
           fromManifest("wraFloodgatesCentral"),
           fromManifest("wraCentralDrainage"),
+          fromManifest("irrigationWaterQuality"), // 台灣圖層補洞第二批（2026-12-23）
           fromManifest("iowStructureMonitoring"),
           fromManifest("wraDredgingPoints"),
           fromManifest("wraDisasterCctv"),
@@ -2731,9 +2749,11 @@ const THEME_CATALOG: ThemeDef[] = [
         title: "保護區 Protected Areas",
         layers: [
           fromManifest("natureReserves"),
+          fromManifest("geologicalHeritageZones"), // 台灣圖層補洞第一批（2026-12-23）
           fromManifest("wildlifeProtectedAreas"),
           fromManifest("marineWildlifeAreas"),
           fromManifest("nationalParks"),
+          fromManifest("nationalParkZoning"), // 台灣圖層補洞第二批（2026-12-23）
         ],
       },
       {
@@ -2861,6 +2881,7 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("electionEvents2026"),
           fromManifest("pollingStations2024"),
           fromManifest("councilDistricts2026"),
+          fromManifest("legislativeDistricts11"), // 台灣圖層補洞第二批（2026-12-23）
         ],
       },
     ], atlasGisThemeGroups("政治 Politics")),

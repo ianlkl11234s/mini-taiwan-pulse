@@ -1,6 +1,20 @@
 {
-  "count": 43,
+  "count": 46,
   "gisLayers": {
+    "airPollutionControlZones": {
+      "layers": [
+        "air-pollution-control-zones-fill",
+        "air-pollution-control-zones-outline"
+      ],
+      "type": "airPollutionControlZones"
+    },
+    "airQualityZones": {
+      "layers": [
+        "air-quality-zones-fill",
+        "air-quality-zones-outline"
+      ],
+      "type": "airQualityZones"
+    },
     "aqiStation": {
       "layers": [
         "aqi-stations-circle",
@@ -134,6 +148,15 @@
       ],
       "type": "pollutionPenalty"
     },
+    "pollutionPetitionHotspots": {
+      "layers": [
+        "pollution-petition-hotspots-fill",
+        "pollution-petition-hotspots-outline",
+        "pollution-petition-hotspots-points-circle-point",
+        "pollution-petition-hotspots-points-circle-polygon"
+      ],
+      "type": "pollutionPetitionHotspots"
+    },
     "pollutionSite": {
       "layers": [
         "pollution-site-circle"
@@ -252,6 +275,271 @@
     }
   },
   "overlays": {
+    "airPollutionControlZones": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "airPollutionControlZones",
+      "layers": [
+        {
+          "filter": null,
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "fill-color": [
+                "match",
+                [
+                  "to-string",
+                  [
+                    "get",
+                    "pm25"
+                  ]
+                ],
+                "2",
+                "#38bdf8",
+                "3",
+                "#fb923c",
+                "#94a3b8"
+              ],
+              "fill-opacity": 0.6
+            },
+            "light": {
+              "fill-color": [
+                "match",
+                [
+                  "to-string",
+                  [
+                    "get",
+                    "pm25"
+                  ]
+                ],
+                "2",
+                "#38bdf8",
+                "3",
+                "#fb923c",
+                "#94a3b8"
+              ],
+              "fill-opacity": 0.6
+            }
+          },
+          "suffix": "fill",
+          "type": "fill"
+        },
+        {
+          "filter": null,
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "line-color": "#e2e8f0",
+              "line-opacity": 0.8999999999999999,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                8,
+                0.4,
+                14,
+                1.4
+              ]
+            },
+            "light": {
+              "line-color": [
+                "match",
+                [
+                  "to-string",
+                  [
+                    "get",
+                    "pm25"
+                  ]
+                ],
+                "2",
+                "#38bdf8",
+                "3",
+                "#fb923c",
+                "#94a3b8"
+              ],
+              "line-opacity": 0.8999999999999999,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                8,
+                0.4,
+                14,
+                1.4
+              ]
+            }
+          },
+          "suffix": "outline",
+          "type": "line"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 11,
+        "minzoom": 4,
+        "sourceLayer": "air_pollution_control_zones"
+      },
+      "rebuildOnParamChange": [
+        "fill",
+        "outline"
+      ],
+      "sourceId": "air-pollution-control-zones",
+      "sourceUrl": "./environment/air_pollution_control_zones_20261223.pmtiles"
+    },
+    "airQualityZones": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "airQualityZones",
+      "layers": [
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "fill-color": [
+                "match",
+                [
+                  "get",
+                  "zone"
+                ],
+                "北部空品區",
+                "#93c5fd",
+                "竹苗空品區",
+                "#5eead4",
+                "中部空品區",
+                "#fcd34d",
+                "雲嘉南空品區",
+                "#fca5a5",
+                "高屏空品區",
+                "#d8b4fe",
+                "宜蘭空品區",
+                "#86efac",
+                "花東空品區",
+                "#f9a8d4",
+                "#94a3b8"
+              ],
+              "fill-opacity": 0.55
+            },
+            "light": {
+              "fill-color": [
+                "match",
+                [
+                  "get",
+                  "zone"
+                ],
+                "北部空品區",
+                "#93c5fd",
+                "竹苗空品區",
+                "#5eead4",
+                "中部空品區",
+                "#fcd34d",
+                "雲嘉南空品區",
+                "#fca5a5",
+                "高屏空品區",
+                "#d8b4fe",
+                "宜蘭空品區",
+                "#86efac",
+                "花東空品區",
+                "#f9a8d4",
+                "#94a3b8"
+              ],
+              "fill-opacity": 0.55
+            }
+          },
+          "suffix": "fill",
+          "type": "fill"
+        },
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "line-color": "#e2e8f0",
+              "line-opacity": 0.8500000000000001,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                8,
+                0.4,
+                14,
+                1.4
+              ]
+            },
+            "light": {
+              "line-color": [
+                "match",
+                [
+                  "get",
+                  "zone"
+                ],
+                "北部空品區",
+                "#93c5fd",
+                "竹苗空品區",
+                "#5eead4",
+                "中部空品區",
+                "#fcd34d",
+                "雲嘉南空品區",
+                "#fca5a5",
+                "高屏空品區",
+                "#d8b4fe",
+                "宜蘭空品區",
+                "#86efac",
+                "花東空品區",
+                "#f9a8d4",
+                "#94a3b8"
+              ],
+              "line-opacity": 0.8500000000000001,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                8,
+                0.4,
+                14,
+                1.4
+              ]
+            }
+          },
+          "suffix": "outline",
+          "type": "line"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 11,
+        "minzoom": 4,
+        "sourceLayer": "air_quality_zones"
+      },
+      "rebuildOnParamChange": [
+        "fill",
+        "outline"
+      ],
+      "sourceId": "air-quality-zones",
+      "sourceUrl": "./environment/air_quality_zones_20261223.pmtiles"
+    },
     "aviationNoiseZones": {
       "dynamicData": null,
       "filter": null,
@@ -5821,6 +6109,314 @@
       "sourceId": "pollution-penalty",
       "sourceUrl": "./geo/pollution_penalties.pmtiles"
     },
+    "pollutionPetitionHotspots": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "pollutionPetitionHotspots",
+      "layers": [
+        {
+          "filter": [
+            "==",
+            [
+              "get",
+              "period"
+            ],
+            "2026-11"
+          ],
+          "layout": {
+            "dark": {
+              "visibility": "none"
+            },
+            "light": {
+              "visibility": "none"
+            }
+          },
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "fill-color": [
+                "step",
+                [
+                  "get",
+                  "case_count"
+                ],
+                "#fde68a",
+                5,
+                "#fbbf24",
+                10,
+                "#f97316",
+                20,
+                "#dc2626",
+                50,
+                "#7f1d1d"
+              ],
+              "fill-opacity": 0.7
+            },
+            "light": {
+              "fill-color": [
+                "step",
+                [
+                  "get",
+                  "case_count"
+                ],
+                "#fde68a",
+                5,
+                "#fbbf24",
+                10,
+                "#f97316",
+                20,
+                "#dc2626",
+                50,
+                "#7f1d1d"
+              ],
+              "fill-opacity": 0.7
+            }
+          },
+          "suffix": "fill",
+          "type": "fill"
+        },
+        {
+          "filter": [
+            "==",
+            [
+              "get",
+              "period"
+            ],
+            "2026-11"
+          ],
+          "layout": {
+            "dark": {
+              "visibility": "none"
+            },
+            "light": {
+              "visibility": "none"
+            }
+          },
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "line-color": "#e2e8f0",
+              "line-opacity": 1,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                8,
+                0.4,
+                14,
+                1.4
+              ]
+            },
+            "light": {
+              "line-color": [
+                "step",
+                [
+                  "get",
+                  "case_count"
+                ],
+                "#fde68a",
+                5,
+                "#fbbf24",
+                10,
+                "#f97316",
+                20,
+                "#dc2626",
+                50,
+                "#7f1d1d"
+              ],
+              "line-opacity": 1,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                8,
+                0.4,
+                14,
+                1.4
+              ]
+            }
+          },
+          "suffix": "outline",
+          "type": "line"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 13,
+        "minzoom": 6,
+        "sourceLayer": "pollution_petition_hotspots"
+      },
+      "rebuildOnParamChange": [
+        "fill",
+        "outline"
+      ],
+      "sourceId": "pollution-petition-hotspots",
+      "sourceUrl": "./environment/pollution_petition_hotspots_20261223.pmtiles"
+    },
+    "pollutionPetitionHotspots#2": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "pollutionPetitionHotspots",
+      "layers": [
+        {
+          "filter": [
+            "==",
+            [
+              "get",
+              "period"
+            ],
+            "2026-11"
+          ],
+          "layout": {
+            "dark": {
+              "visibility": "visible"
+            },
+            "light": {
+              "visibility": "visible"
+            }
+          },
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "step",
+                [
+                  "get",
+                  "case_count"
+                ],
+                "#fde68a",
+                5,
+                "#fbbf24",
+                10,
+                "#f97316",
+                20,
+                "#f94840",
+                50,
+                "#d16961"
+              ],
+              "circle-opacity": 0.8,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#e5e7eb",
+              "circle-stroke-opacity": 0.45,
+              "circle-stroke-width": 1
+            },
+            "light": {
+              "circle-color": [
+                "step",
+                [
+                  "get",
+                  "case_count"
+                ],
+                "#fde68a",
+                5,
+                "#fbbf24",
+                10,
+                "#f97316",
+                20,
+                "#dc2626",
+                50,
+                "#7f1d1d"
+              ],
+              "circle-opacity": 0.8,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#ffffff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": 1
+            }
+          },
+          "suffix": "circle-point",
+          "type": "circle"
+        },
+        {
+          "filter": [
+            "==",
+            [
+              "get",
+              "period"
+            ],
+            "2026-11"
+          ],
+          "layout": {
+            "dark": {
+              "visibility": "none"
+            },
+            "light": {
+              "visibility": "none"
+            }
+          },
+          "maxzoom": 6,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "step",
+                [
+                  "get",
+                  "case_count"
+                ],
+                "#fde68a",
+                5,
+                "#fbbf24",
+                10,
+                "#f97316",
+                20,
+                "#f94840",
+                50,
+                "#d16961"
+              ],
+              "circle-opacity": 0.8,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#e5e7eb",
+              "circle-stroke-opacity": 0.45,
+              "circle-stroke-width": 1
+            },
+            "light": {
+              "circle-color": [
+                "step",
+                [
+                  "get",
+                  "case_count"
+                ],
+                "#fde68a",
+                5,
+                "#fbbf24",
+                10,
+                "#f97316",
+                20,
+                "#dc2626",
+                50,
+                "#7f1d1d"
+              ],
+              "circle-opacity": 0.8,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#ffffff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": 1
+            }
+          },
+          "suffix": "circle-polygon",
+          "type": "circle"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 12,
+        "minzoom": 4,
+        "sourceLayer": "pollution_petition_hotspots_points"
+      },
+      "rebuildOnParamChange": [
+        "circle-point",
+        "circle-polygon"
+      ],
+      "sourceId": "pollution-petition-hotspots-points",
+      "sourceUrl": "./environment/pollution_petition_hotspots_20261223_points.pmtiles"
+    },
     "pollutionSite": {
       "dynamicData": null,
       "filter": null,
@@ -9584,6 +10180,90 @@
     }
   },
   "params": {
+    "airPollutionControlZones": [
+      {
+        "label": "污染物",
+        "options": [
+          {
+            "label": "細懸浮微粒 PM2.5",
+            "value": "pm25"
+          },
+          {
+            "label": "懸浮微粒 PM10",
+            "value": "pm10"
+          },
+          {
+            "label": "臭氧 O₃",
+            "value": "o3"
+          }
+        ],
+        "type": "select",
+        "value": "pm25"
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      }
+    ],
+    "airQualityZones": [
+      {
+        "label": "空品區",
+        "options": [
+          {
+            "label": "北部",
+            "value": "北部空品區"
+          },
+          {
+            "label": "竹苗",
+            "value": "竹苗空品區"
+          },
+          {
+            "label": "中部",
+            "value": "中部空品區"
+          },
+          {
+            "label": "雲嘉南",
+            "value": "雲嘉南空品區"
+          },
+          {
+            "label": "高屏",
+            "value": "高屏空品區"
+          },
+          {
+            "label": "宜蘭",
+            "value": "宜蘭空品區"
+          },
+          {
+            "label": "花東",
+            "value": "花東空品區"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "北部空品區",
+          "竹苗空品區",
+          "中部空品區",
+          "雲嘉南空品區",
+          "高屏空品區",
+          "宜蘭空品區",
+          "花東空品區"
+        ]
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
     "aqiImagery": [
       {
         "label": "透明度 0.70",
@@ -11187,6 +11867,104 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.00"
+      }
+    ],
+    "pollutionPetitionHotspots": [
+      {
+        "label": "期別",
+        "options": [
+          {
+            "label": "2026 年 11 月",
+            "value": "2026-11"
+          },
+          {
+            "label": "2026 年 10 月",
+            "value": "2026-10"
+          },
+          {
+            "label": "2026 年 9 月",
+            "value": "2026-09"
+          },
+          {
+            "label": "2026 年 8 月",
+            "value": "2026-08"
+          },
+          {
+            "label": "2026 年 6 月",
+            "value": "2026-06"
+          },
+          {
+            "label": "2026 年 5 月",
+            "value": "2026-05"
+          },
+          {
+            "label": "2026 年 4 月",
+            "value": "2026-04"
+          },
+          {
+            "label": "2026 年 3 月",
+            "value": "2026-03"
+          },
+          {
+            "label": "2026 年 2 月",
+            "value": "2026-02"
+          },
+          {
+            "label": "2026 年 1 月",
+            "value": "2026-01"
+          },
+          {
+            "label": "2025 年下半年",
+            "value": "2025-H2"
+          },
+          {
+            "label": "2025 年上半年",
+            "value": "2025-H1"
+          },
+          {
+            "label": "2024 年下半年",
+            "value": "2024-H2"
+          },
+          {
+            "label": "2024 年上半年",
+            "value": "2024-H1"
+          }
+        ],
+        "type": "select",
+        "value": "2026-11"
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      },
+      {
+        "label": "樣式",
+        "options": [
+          {
+            "label": "點位",
+            "value": "point"
+          },
+          {
+            "label": "面",
+            "value": "polygon"
+          }
+        ],
+        "type": "select",
+        "value": "point"
       }
     ],
     "pollutionSite": [

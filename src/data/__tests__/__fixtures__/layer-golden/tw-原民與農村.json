@@ -1,5 +1,5 @@
 {
-  "count": 8,
+  "count": 10,
   "gisLayers": {
     "agriRuralCommunityVillages": {
       "layers": [
@@ -33,6 +33,13 @@
       ],
       "type": "hakkaLivingSchools"
     },
+    "hakkaSites": {
+      "layers": [
+        "hakka-sites-circle",
+        "hakka-sites-glow"
+      ],
+      "type": "hakkaSites"
+    },
     "indigenousIsolationRisk": {
       "layers": [
         "indigenous-isolation-risk-circle",
@@ -57,6 +64,13 @@
         "indigenous-regions-points-circle-polygon"
       ],
       "type": "indigenousRegions"
+    },
+    "indigenousReservedLand": {
+      "layers": [
+        "indigenous-reserved-land-fill",
+        "indigenous-reserved-land-outline"
+      ],
+      "type": "indigenousReservedLand"
     },
     "indigenousTribes": {
       "layers": [
@@ -798,6 +812,154 @@
       ],
       "sourceId": "hakka-living-schools",
       "sourceUrl": "./indigenous_rural/hakka_living_schools_v1.pmtiles"
+    },
+    "hakkaSites": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "hakkaSites",
+      "layers": [
+        {
+          "filter": null,
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-blur": 0.8,
+              "circle-color": "#ca8a04",
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                2,
+                5,
+                7.2,
+                12,
+                14.4
+              ]
+            },
+            "light": {
+              "circle-blur": 0.8,
+              "circle-color": "#ca8a04",
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                2,
+                5,
+                7.2,
+                12,
+                14.4
+              ]
+            }
+          },
+          "suffix": "glow",
+          "type": "circle"
+        },
+        {
+          "filter": null,
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": "#ca8a04",
+              "circle-opacity": 0.9,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.4,
+                5,
+                4,
+                12,
+                8
+              ],
+              "circle-stroke-color": "#0f172a",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.25,
+                5,
+                0.6,
+                12,
+                1.2
+              ]
+            },
+            "light": {
+              "circle-color": "#ca8a04",
+              "circle-opacity": 0.9,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.4,
+                5,
+                4,
+                12,
+                8
+              ],
+              "circle-stroke-color": "#fff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.25,
+                5,
+                0.6,
+                12,
+                1.2
+              ]
+            }
+          },
+          "suffix": "circle",
+          "type": "circle"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 13,
+        "minzoom": 5,
+        "sourceLayer": "hakka_sites"
+      },
+      "rebuildOnParamChange": [
+        "glow",
+        "circle"
+      ],
+      "sourceId": "hakka-sites",
+      "sourceUrl": "./indigenous_rural/hakka_sites_20261223.pmtiles"
     },
     "indigenousIsolationRisk": {
       "dynamicData": null,
@@ -1582,6 +1744,84 @@
       "sourceId": "indigenous-regions-points",
       "sourceUrl": "./indigenous_rural/indigenous_regions_55.geojson"
     },
+    "indigenousReservedLand": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "indigenousReservedLand",
+      "layers": [
+        {
+          "filter": null,
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "fill-color": "#fb923c",
+              "fill-opacity": 0.6
+            },
+            "light": {
+              "fill-color": "#fb923c",
+              "fill-opacity": 0.6
+            }
+          },
+          "suffix": "fill",
+          "type": "fill"
+        },
+        {
+          "filter": null,
+          "layout": null,
+          "minzoom": 10,
+          "paint": {
+            "dark": {
+              "line-color": "#e2e8f0",
+              "line-opacity": 0.8999999999999999,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                8,
+                0.4,
+                14,
+                1.4
+              ]
+            },
+            "light": {
+              "line-color": "#fb923c",
+              "line-opacity": 0.8999999999999999,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                8,
+                0.4,
+                14,
+                1.4
+              ]
+            }
+          },
+          "suffix": "outline",
+          "type": "line"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 13,
+        "minzoom": 5,
+        "sourceLayer": "indigenous_reserved_land"
+      },
+      "rebuildOnParamChange": [
+        "fill",
+        "outline"
+      ],
+      "sourceId": "indigenous-reserved-land",
+      "sourceUrl": "./indigenous_rural/indigenous_reserved_land_20261223.pmtiles"
+    },
     "indigenousTribes": {
       "dynamicData": null,
       "filter": null,
@@ -2223,6 +2463,26 @@
         "valueText": "1.0"
       }
     ],
+    "hakkaSites": [
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "indigenousIsolationRisk": [
       {
         "label": "成因",
@@ -2452,6 +2712,17 @@
         ],
         "type": "select",
         "value": "polygon"
+      }
+    ],
+    "indigenousReservedLand": [
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
       }
     ],
     "indigenousTribes": [

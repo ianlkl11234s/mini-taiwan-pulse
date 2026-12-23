@@ -50,6 +50,8 @@ import { SOIL_FERTILITY_METRIC_OPTIONS } from "./agriSoilFertilityMetrics";
 import { MOUNTAIN_RESCUE_YEARS } from "./mountainSafetyTypes";
 import { ANNUAL_DEFAULT_YEAR, ANNUAL_YEAR_OPTIONS, DOD_DEFAULT_YEAR, DOD_YEAR_OPTIONS, HIGHWAY_CATEGORY_GROUPS, HIGHWAY_YEAR_OPTIONS } from "./landslideTypes";
 import {
+  PETITION_PERIOD_OPTIONS, AIR_CONTROL_POLLUTANT_OPTIONS,
+  VOLCANO_SCENARIO_OPTIONS,
   FLOOD_YEAR_OPTIONS, FREEWAY_SIGN_GROUP_OPTIONS, FREEWAY_SPECIAL_KIND_OPTIONS, FREEWAY_ROADSIDE_KIND_OPTIONS, FREEWAY_ROADSIDE_DEFAULT_KINDS, FREEWAY_ROADKILL_GROUP_OPTIONS, FREEWAY_ECO_FACILITY_OPTIONS, FREEWAY_FAUNA_GROUP_OPTIONS, FREEWAY_ROADKILL_PERIOD_OPTIONS, FREEWAY_ROADKILL_PERIOD_DEFAULT, GATE_KIND_OPTIONS, MONITOR_SERIES_OPTIONS, PLACE_CATEGORY_OPTIONS, ROAD_SIGN_SERIES_OPTIONS,
   RURAL_COMMUNITY_OPTIONS, STRANDING_YEAR_OPTIONS, SWCB_PHOTO_CATEGORY_OPTIONS, COASTAL_AREA_TYPE_OPTIONS, type AtlasOption,
 } from "./atlasLayerTypes";
@@ -5166,6 +5168,94 @@ const STATIC_LAYER_PARAMS_SPEC = {
   itaiwanHotspots: [
     heatmapPalette("itaiwanHotspots"),
     opacitySlider("itaiwanHotspotsOpacity", densePointOpacity(14_719)), scaleSlider("itaiwanHotspotsScale", 1),
+  ],
+  // 台灣圖層補洞第一批（2026-12-23）
+  pollutionPetitionHotspots: [
+    {
+      kind: "select", category: "data", name: "pollutionPetitionHotspotsPeriod", label: "期別", default: PETITION_PERIOD_OPTIONS[0].value,
+      options: PETITION_PERIOD_OPTIONS.map((o) => ({ label: o.label, value: o.value })), out: "pollutionPetitionHotspotsPeriodIdx", encode: PETITION_PERIOD_OPTIONS.map((o) => o.value),
+    },
+    opacitySlider("pollutionPetitionHotspotsOpacity", 0.7),
+  ],
+  airQualityZones: [
+    opacitySlider("airQualityZonesOpacity", 0.55),
+  ],
+  airPollutionControlZones: [
+    {
+      kind: "select", category: "data", name: "airPollutionControlZonesPollutant", label: "污染物", default: AIR_CONTROL_POLLUTANT_OPTIONS[0].value,
+      options: AIR_CONTROL_POLLUTANT_OPTIONS.map((o) => ({ label: o.label, value: o.value })), out: "airPollutionControlZonesPollutantIdx", encode: AIR_CONTROL_POLLUTANT_OPTIONS.map((o) => o.value),
+    },
+    opacitySlider("airPollutionControlZonesOpacity", 0.6),
+  ],
+  nationalParkHazardSpots: [
+    opacitySlider("nationalParkHazardSpotsOpacity", 0.9),
+    scaleSlider("nationalParkHazardSpotsScale", 1),
+  ],
+  publicArtworks: [
+    opacitySlider("publicArtworksOpacity", 0.75),
+    scaleSlider("publicArtworksScale", 1),
+  ],
+  indigenousReservedLand: [
+    opacitySlider("indigenousReservedLandOpacity", 0.6),
+  ],
+  coolingSpots: [
+    heatmapPalette("coolingSpots"),
+    opacitySlider("coolingSpotsOpacity", densePointOpacity(11_939)),
+    scaleSlider("coolingSpotsScale", 1),
+  ],
+  hakkaSites: [
+    opacitySlider("hakkaSitesOpacity", 0.9),
+    scaleSlider("hakkaSitesScale", 1),
+  ],
+  lifeJacketStations: [
+    opacitySlider("lifeJacketStationsOpacity", 0.9),
+    scaleSlider("lifeJacketStationsScale", 1),
+  ],
+  groundwaterRechargeZones: [
+    opacitySlider("groundwaterRechargeZonesOpacity", 0.6),
+  ],
+  geologicalHeritageZones: [
+    opacitySlider("geologicalHeritageZonesOpacity", 0.6),
+  ],
+  // 台灣圖層補洞第二批（2026-12-23）
+  volcanoHazardPotential: [
+    {
+      kind: "select", category: "data", name: "volcanoHazardPotentialScenario", label: "災害種類", default: VOLCANO_SCENARIO_OPTIONS[0].value,
+      options: VOLCANO_SCENARIO_OPTIONS.map((o) => ({ label: o.label, value: o.value })), out: "volcanoHazardPotentialScenarioIdx", encode: VOLCANO_SCENARIO_OPTIONS.map((o) => o.value),
+    },
+    opacitySlider("volcanoHazardPotentialOpacity", 0.55),
+  ],
+  nationalParkZoning: [
+    opacitySlider("nationalParkZoningOpacity", 0.6),
+  ],
+  feederHostingCapacity: [
+    opacitySlider("feederHostingCapacityOpacity", 0.65),
+  ],
+  trafficSignalsMultiCity: [
+    heatmapPalette("trafficSignalsMultiCity"),
+    opacitySlider("trafficSignalsMultiCityOpacity", densePointOpacity(24_464)),
+    scaleSlider("trafficSignalsMultiCityScale", 1),
+  ],
+  coastOilSensitivity: [
+    opacitySlider("coastOilSensitivityOpacity", 0.95),
+  ],
+  irrigationWaterQuality: [
+    opacitySlider("irrigationWaterQualityOpacity", 0.9),
+    scaleSlider("irrigationWaterQualityScale", 1),
+  ],
+  droughtWells: [
+    opacitySlider("droughtWellsOpacity", 0.9),
+    scaleSlider("droughtWellsScale", 1),
+  ],
+  legislativeDistricts11: [
+    opacitySlider("legislativeDistricts11Opacity", 0.65),
+  ],
+  eastScreenlineTraffic: [
+    opacitySlider("eastScreenlineTrafficOpacity", 0.95),
+    scaleSlider("eastScreenlineTrafficScale", 1),
+  ],
+  disusedRailways: [
+    opacitySlider("disusedRailwaysOpacity", 0.9),
   ],
   hakkaLivingSchools: [opacitySlider("hakkaLivingSchoolsOpacity", 0.9), scaleSlider("hakkaLivingSchoolsScale", 1)],
   sandGravelPlants: [opacitySlider("sandGravelPlantsOpacity", 0.9), scaleSlider("sandGravelPlantsScale", 1)],

@@ -274,5 +274,7 @@
   "popup.environmentLayer.gbNoiseRound": "作成ラウンド",
   "popup.environmentLayer.gbNoiseRound4": "Round 4（2022）",
   "popup.environmentLayer.gbNoiseRound3": "ウェールズ Round 3（2017）",
-  "popup.environmentLayer.gbNoiseNote": "戦略騒音モデルの推計値（地上 4 m）で実測ではない。55 dB 未満は未掲載"
+  "popup.environmentLayer.gbNoiseNote": "戦略騒音モデルの推計値（地上 4 m）で実測ではない。55 dB 未満は未掲載",
+  "popup.environmentLayer.licenseUnstated": "ライセンス記載なし",
+  "popup.environmentLayer.licenseOsm": "ODbL 1.0（© OpenStreetMap contributors）"
 }

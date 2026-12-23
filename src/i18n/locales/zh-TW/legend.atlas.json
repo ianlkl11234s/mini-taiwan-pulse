@@ -87,5 +87,14 @@
   "legend.atlas.cpRow": "空杯回收點",
   "legend.atlas.liRow": "勞保局辦事處",
   "legend.atlas.esSubtitle": "385 處；同址多據點共用座標，點開可看同址其他據點",
-  "legend.atlas.txSubtitle": "地方稅務機關只有 7 縣市有名冊（北、新北、桃、中、南、高、新竹縣）"
+  "legend.atlas.txSubtitle": "地方稅務機關只有 7 縣市有名冊（北、新北、桃、中、南、高、新竹縣）",
+  "legend.atlas.petitionPeriod": "期別：{period}",
+  "legend.atlas.airControlPollutant": "污染物：{pollutant}",
+  "legend.atlas.indigenousReservedLand": "原住民保留地範圍",
+  "legend.atlas.hakkaSites": "客庄景點",
+  "legend.atlas.lifeJacketStations": "救生衣借用站",
+  "legend.atlas.groundwaterRechargeZones": "地下水補注地質敏感區",
+  "legend.atlas.geologicalHeritageZones": "地質遺跡地質敏感區",
+  "legend.atlas.volcanoScenario": "災害種類：{scenario}",
+  "legend.atlas.legislativeDistricts11": "立委選舉區"
 }
