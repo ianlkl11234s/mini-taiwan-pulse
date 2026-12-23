@@ -3,7 +3,7 @@ import { ChevronRight, MapPin } from "lucide-react";
 import { MONITOR_CARD_META } from "./monitorCardMeta";
 import type { MonitorWidgetId } from "./monitorLayout";
 import { stamp } from "./ObservationDesk";
-import { overviewHeadline, plainHeadline, sortItems, unknownNote, type PlainChart, type PlainItem, type PlainPlace } from "./livelihoodItems";
+import { overviewHeadline, plainHeadline, sortItems, type PlainChart, type PlainItem, type PlainPlace } from "./livelihoodItems";
 import { noteFor, type AiNote } from "./aiBrief";
 import { topicLabel, type BriefTopic, type Topic } from "./monitorTopics";
 import { findPlace, usePlainMarkers } from "./plainMap";
