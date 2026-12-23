@@ -12,7 +12,11 @@ export interface AiBrief {
   notes: AiNote[];
 }
 /** 去掉數字當身分：戶數、百分比每次更新都會變，但仍是同一件事；換了地點或主題就是另一件事。 */
-export const noteKey = (i: PlainItem) => `${i.id}|${i.state}|${(i.brief ?? i.title).replace(/[\d.,%]+/g, "").replace(/\s+/g, "")}`;
+const strip = (t: string) => t.replace(/[\d.,%]+/g, "").replace(/\s+/g, "");
+/** 同一個固定說法（例：停水有影響）發生在不同地點是不同事件：把地點（縣市＋行政區，不含戶數等會變的數字）併入身分。 */
+const where = (i: PlainItem) =>
+  [...new Set((i.places ?? []).map((p) => (p.county || p.town ? `${p.county}${p.town}` : strip(p.label))))].sort().join("+");
+export const noteKey = (i: PlainItem) => `${i.id}|${i.state}|${strip(i.brief ?? i.title)}|${where(i)}`;
 
 const text = (v: unknown, max: number) => (typeof v === "string" && v.trim() && v.length <= max ? v.trim() : null);
 /** 格式不對的部分丟掉；整份不能用就回 null（畫面維持沒有 AI 說明的樣子）。 */

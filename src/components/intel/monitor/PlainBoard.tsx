@@ -3,7 +3,7 @@ import { ChevronRight, MapPin } from "lucide-react";
 import { MONITOR_CARD_META } from "./monitorCardMeta";
 import type { MonitorWidgetId } from "./monitorLayout";
 import { stamp } from "./ObservationDesk";
-import { plainHeadline, sortItems, unknownNote, type PlainChart, type PlainItem, type PlainPlace } from "./livelihoodItems";
+import { overviewHeadline, plainHeadline, sortItems, unknownNote, type PlainChart, type PlainItem, type PlainPlace } from "./livelihoodItems";
 import { noteFor, type AiNote } from "./aiBrief";
 import { topicLabel, type BriefTopic, type Topic } from "./monitorTopics";
 import { findPlace, usePlainMarkers } from "./plainMap";
@@ -193,13 +193,7 @@ function Category({ group, locate, open }: { group: PlainGroup; locate?: Locate;
 }
 
 function overviewTitle(groups: PlainGroup[]) {
-  const items = groups.flatMap((g) => g.items).filter((i) => !i.pin);
-  const count = (s: PlainItem["state"]) => items.filter((i) => i.state === s).length;
-  const affected = count("affected"), unusual = count("unusual");
-  return {
-    title: affected ? `現在有 ${affected} 件事影響生活` : unusual ? `沒有影響生活的事，${unusual} 項和平常不同` : "目前都在平常範圍",
-    note: [affected && unusual ? `另有 ${unusual} 項和平常不同` : "", unknownNote(items, (g) => `${g.length} 項`)].filter(Boolean).join("、"),
-  };
+  return overviewHeadline(groups.flatMap((g) => g.items));
 }
 
 /** 上層：有沒有異常、哪裡、為什麼。下層原有圖表卡由 MonitorPanel 照舊渲染，有異常的卡由 onOrder 回報。 */
