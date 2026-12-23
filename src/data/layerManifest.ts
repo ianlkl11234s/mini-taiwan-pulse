@@ -4535,7 +4535,7 @@ const STATIC_LAYER_MANIFEST = {
     icon: UtensilsCrossed,
     upstream: {
       status: "verified",
-      datasets: [{ datasetId: "restaurant", confidence: "HIGH" }],
+      datasets: [{ datasetId: "tourism.restaurant", confidence: "HIGH" }],
       note: "觀光餐飲全國 ~3,688 點（docs/data-catalog/tourism/restaurant.md）",
     },
     dataClass: "A",
@@ -11648,7 +11648,7 @@ const STATIC_LAYER_MANIFEST = {
     icon: Store,
     upstream: {
       status: "verified",
-      datasets: [{ datasetId: "agritourism_certified_2024", confidence: "MED" }],
+      datasets: [{ datasetId: "agriculture_pois", confidence: "HIGH" }],
     },
     dataClass: "D",
     source: {
@@ -12572,7 +12572,7 @@ const STATIC_LAYER_MANIFEST = {
     icon: Ban,
     upstream: {
       status: "verified",
-      datasets: [{ datasetId: "airport_safety_zones", confidence: "LOW" }],
+      datasets: [{ datasetId: "drone_restricted_zones", confidence: "HIGH" }],
     },
     dataClass: "D",
     source: {
