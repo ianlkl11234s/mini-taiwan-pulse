@@ -41,7 +41,7 @@
 | [jev-routing-accelerator.md](./jev-routing-accelerator.md) | MCP shadow routing 說明 |
 | [day-prefetch-scope-2026-10-05.md](./day-prefetch-scope-2026-10-05.md) | AU-3 逐日預抓範圍契約 |
 | [checkpoint-20260917.md](./checkpoint-20260917.md)、[connection-audit-20260917.md](./connection-audit-20260917.md)、[release-handoff-20260917.md](./release-handoff-20260917.md) | 2026-09-17 接手點、連線盤點、release handoff（歷史） |
-| `inventory/`、`evidence/` | 圖層／RPC 盤點產物、驗收證據 |
+| `inventory/`、`evidence/` | 盤點腳本與外部工具評估、驗收證據；盤點產物在 [封存 snapshot](../../archive/agent-research-workbench-2026-09/snapshot/inventory/README.md) |
 
 ## 相關
 

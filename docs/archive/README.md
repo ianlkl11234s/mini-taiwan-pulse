@@ -199,4 +199,4 @@
 | `docs/features/agent-research-workbench/gis-analysis-roadmap.md` | `docs/archive/2026-11-09/features/agent-research-workbench/gis-analysis-roadmap.md` |
 | `docs/features/waste-collection/research/roadmap.md` | `docs/archive/2026-11-09/features/waste-collection/research/roadmap.md` |
 
-同資料夾的 `gis-analysis-roadmap-guide.html`、`-interactive.html`、`.workflow.json` 未搬。
+同資料夾的 `gis-analysis-roadmap-guide.html`、`-interactive.html`、`.workflow.json`，以及 `tool-foundation-interactive.*` 與 `inventory/` 盤點產物，和 `agent-research-workbench-2026-09/snapshot/` 內容相同，2026-12-24 刪除重複的一份，連結改指 snapshot。

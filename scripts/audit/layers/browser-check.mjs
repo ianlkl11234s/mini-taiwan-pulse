@@ -12,7 +12,7 @@ const base = arg("base", "https://mini-taiwan-pulse.itsmigu.com/");
 const out = arg("out"), shots = arg("shots"), layers = arg("layers", "").split(",").filter(Boolean);
 if (!out || !shots || !layers.length || !arg("facts")) throw Error("需要 --facts --out --shots --layers");
 const facts = new Map(JSON.parse(readFileSync(arg("facts"), "utf8")).map(f => [f.key, f]));
-mkdirSync(shots, { recursive: true });
+for (const dir of [out, shots]) mkdirSync(dir, { recursive: true });
 const session = `layer-audit-${process.pid}`;
 const GPU = "--use-gl=angle,--use-angle=metal,--ignore-gpu-blocklist,--enable-webgl";
 const ab = (...args) => execFileSync("agent-browser", ["--session", session, ...args], { encoding: "utf8", timeout: 60_000, stdio: ["ignore", "pipe", "pipe"] });
