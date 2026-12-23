@@ -17,7 +17,7 @@ import {
   DIALECT_LEGEND_OPTIONS, HAKKA_ACCENT_OPTIONS, TOUR_SERVICE_SITE_OPTIONS, VISITOR_STEPS, G35_ORGS,
   FREEWAY_SPECIAL_KIND_OPTIONS, FREEWAY_ROADSIDE_KIND_OPTIONS, FREEWAY_ROADKILL_GROUP_OPTIONS, FREEWAY_ECO_FACILITY_OPTIONS, FREEWAY_FAUNA_GROUP_OPTIONS, FREEWAY_ROADKILL_PERIOD_OPTIONS,
   AIR_QUALITY_ZONES_OPTIONS, NATIONAL_PARK_HAZARD_SPOTS_OPTIONS, PUBLIC_ARTWORKS_OPTIONS, COOLING_SPOTS_OPTIONS, PETITION_COUNT_STEPS, PETITION_PERIOD_OPTIONS, AIR_CONTROL_CLASS_OPTIONS, AIR_CONTROL_POLLUTANT_OPTIONS,
-  VOLCANO_HAZARD_POTENTIAL_OPTIONS, NATIONAL_PARK_ZONING_OPTIONS, FEEDER_HOSTING_CAPACITY_OPTIONS, TRAFFIC_SIGNALS_MULTI_CITY_OPTIONS, COAST_OIL_SENSITIVITY_OPTIONS, IRRIGATION_WATER_QUALITY_OPTIONS, DROUGHT_WELLS_OPTIONS, EAST_SCREENLINE_TRAFFIC_OPTIONS, DISUSED_RAILWAYS_OPTIONS, VOLCANO_SCENARIO_OPTIONS,
+  VOLCANO_HAZARD_POTENTIAL_OPTIONS, NATIONAL_PARK_ZONING_OPTIONS, FEEDER_HOSTING_CAPACITY_OPTIONS, TRAFFIC_SIGNALS_MULTI_CITY_OPTIONS, COAST_OIL_SENSITIVITY_OPTIONS, IRRIGATION_WATER_QUALITY_OPTIONS, DROUGHT_WELLS_OPTIONS, EAST_SCREENLINE_TRAFFIC_OPTIONS, DISUSED_RAILWAYS_OPTIONS, INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS, TERRITORY_SHOW_OPTIONS, VOLCANO_SCENARIO_OPTIONS,
   MAILBOX_SERVICE_OPTIONS, BROADCAST_KIND_OPTIONS, WRA_CCTV_KIND_OPTIONS, TRA_CROSSING_TYPE_OPTIONS, IOCEAN_GROUP_OPTIONS, FISHING_TYPE_OPTIONS, FIREWORKS_KIND_OPTIONS, ALISHAN_RAIL_KIND_OPTIONS, MOUNTAIN_MOBILE_GROUP_OPTIONS, ECO_HOTEL_LEVEL_OPTIONS, NAMR_BUOY_KIND_OPTIONS, AIRPORT_SURFACE_OPTIONS, NP_PARK_OPTIONS, ITAIWAN_VENUE_OPTIONS, SMOKE_FREE_VENUE_OPTIONS, SMOKING_AREA_KIND_OPTIONS, EMPLOYMENT_SITE_KIND_OPTIONS, TAX_GROUP_OPTIONS, HAKKA_SCHOOL_KIND_OPTIONS, SAND_GRAVEL_REG_OPTIONS, WELFARE_POINT_KIND_OPTIONS, EV_MOTO_KIND_OPTIONS, STREETLIGHT_LED_OPTIONS, STREETLIGHT_LED_UNKNOWN_COLOR, STREETLIGHT_GRID_STEPS, VIO_KIND_OPTIONS, VIO_ZONE_PALETTE, VEG_DATASET_OPTIONS, VEG_CLASS_OPTIONS, FOREST_TYPE_OPTIONS, TEDS_VIEW_OPTIONS, TEDS_POLLUTANT_OPTIONS, TEDS_DENSITY_STEPS,
   POLLUTION_ZONE_GROUP_OPTIONS, POLLUTION_ZONE_RELEASED_COLOR, LANDSLIDE_EVENT_TYPE_OPTIONS,
   G53_ORGS,
@@ -230,6 +230,13 @@ function AirPollutionControlLegend() {
   return <AtlasLegend layer="airPollutionControlZones" en="Air Pollution Control Zone Classes" kind="square" subtitle={t("legend.atlas.airControlPollutant", { pollutant: { pm25: "PM2.5", pm10: "PM10", o3: "O₃" }[p] })} source={src("moenv", ["6379"])} domain="atlasAirControlClass" rows={AIR_CONTROL_CLASS_OPTIONS} />;
 }
 
+/** 原住民族傳統領域：公告與早年調查一次只畫一組，圖例只列畫面上有的狀態 */
+function TerritoryLegend() {
+  const values = useLayerParams("indigenousTraditionalTerritory");
+  const survey = oneOfParam(paramStr(values, "indigenousTraditionalTerritory", "indigenousTraditionalTerritoryShow"), TERRITORY_SHOW_OPTIONS.map((o) => o.value), TERRITORY_SHOW_OPTIONS[0].value) === "survey";
+  return <AtlasLegend layer="indigenousTraditionalTerritory" en="Indigenous Traditional Territories" kind="square" source={src("cip", ["45350"])} domain="atlasTerrStatus" rows={INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS.filter((o) => (o.value === "早年調查（未公告）") === survey)} />;
+}
+
 /** 台灣圖層補洞第二批（2026-12-23）：火山災害潛勢依火山上色，副標顯示目前的災害種類 */
 function VolcanoHazardLegend() {
   const i18n = useLocale();
@@ -391,6 +398,7 @@ export const ATLAS_LEGENDS: Record<AtlasLayerKey, () => ReactNode> = {
   nationalParkHazardSpots: () => <AtlasLegend layer="nationalParkHazardSpots" en="National Park Hazard Spots" source={src("nps", ["169663", "168070"])} domain="atlasNpHazard" rows={NATIONAL_PARK_HAZARD_SPOTS_OPTIONS} />,
   publicArtworks: () => <AtlasLegend layer="publicArtworks" en="Public Artworks" source={src("moc", ["6219"])} domain="atlasArtVenue" rows={PUBLIC_ARTWORKS_OPTIONS} />,
   indigenousReservedLand: () => <AtlasLegend layer="indigenousReservedLand" en="Indigenous Reserved Land" kind="square" source={src("cip", ["33685"])} rows={single("indigenousReservedLand", "legend.atlas.indigenousReservedLand")} />,
+  indigenousTraditionalTerritory: () => <TerritoryLegend />,
   coolingSpots: () => <AtlasLegend layer="coolingSpots" en="Cooling Spots" source={src("moenv", ["177893"])} domain="atlasCoolKind" rows={COOLING_SPOTS_OPTIONS} dense />,
   hakkaSites: () => <AtlasLegend layer="hakkaSites" en="Hakka Village Attractions" source={src("hakka", ["162963"])} rows={single("hakkaSites", "legend.atlas.hakkaSites")} />,
   lifeJacketStations: () => <AtlasLegend layer="lifeJacketStations" en="Life Jacket Loan Stations" source={src("cga", ["157575"])} rows={single("lifeJacketStations", "legend.atlas.lifeJacketStations")} />,

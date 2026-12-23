@@ -585,5 +585,17 @@
   "popup.atlas.twgMethod": "Method",
   "popup.atlas.twgUnnamedRail": "Unnamed section",
   "popup.atlas.twgOperator": "Operator",
-  "popup.atlas.twgGauge": "Gauge"
+  "popup.atlas.twgGauge": "Gauge",
+  "popup.atlas.ttPeople": "People",
+  "popup.atlas.ttKind": "Area type",
+  "popup.atlas.ttStatedTotal": "Announced total area",
+  "popup.atlas.ttStatedPublic": "Of which public land",
+  "popup.atlas.ttMapArea": "Area as drawn",
+  "popup.atlas.ttAnnounced": "Announced",
+  "popup.atlas.ttRevoked": "Revoked",
+  "popup.atlas.ttDocNo": "Notice number",
+  "popup.atlas.ttMeaning": "What this means",
+  "popup.atlas.ttMeaningAnnounced": "Formally announced by the Council of Indigenous Peoples. Private land also lies inside the boundary.",
+  "popup.atlas.ttMeaningRevoked": "The Executive Yuan revoked this notice after appeals by local governments and companies. It has no effect today.",
+  "popup.atlas.ttMeaningSurvey": "Survey result from 2002–2009. Never announced and has no legal effect."
 }

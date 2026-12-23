@@ -389,7 +389,7 @@ import {
   SECURITIES_TYPE_OPTIONS, INSURANCE_TYPE_OPTIONS, securitiesFuturesFilter,
   atlasMultiSelectFilter, atlasYearFilter, ecoLevelColorExpr, ecologyColorExpr, emergencyBayColorExpr, flaggedColorExpr,
   AIR_QUALITY_ZONES_OPTIONS, NATIONAL_PARK_HAZARD_SPOTS_OPTIONS, PUBLIC_ARTWORKS_OPTIONS, COOLING_SPOTS_OPTIONS, petitionCountColorExpr, petitionPeriodFilter, airControlColorExpr,
-  VOLCANO_HAZARD_POTENTIAL_OPTIONS, NATIONAL_PARK_ZONING_OPTIONS, FEEDER_HOSTING_CAPACITY_OPTIONS, TRAFFIC_SIGNALS_MULTI_CITY_OPTIONS, COAST_OIL_SENSITIVITY_OPTIONS, IRRIGATION_WATER_QUALITY_OPTIONS, DROUGHT_WELLS_OPTIONS, EAST_SCREENLINE_TRAFFIC_OPTIONS, DISUSED_RAILWAYS_OPTIONS, volcanoScenarioFilter,
+  VOLCANO_HAZARD_POTENTIAL_OPTIONS, NATIONAL_PARK_ZONING_OPTIONS, FEEDER_HOSTING_CAPACITY_OPTIONS, TRAFFIC_SIGNALS_MULTI_CITY_OPTIONS, COAST_OIL_SENSITIVITY_OPTIONS, IRRIGATION_WATER_QUALITY_OPTIONS, DROUGHT_WELLS_OPTIONS, EAST_SCREENLINE_TRAFFIC_OPTIONS, DISUSED_RAILWAYS_OPTIONS, INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS, territoryShowFilter, volcanoScenarioFilter,
   MAILBOX_SERVICE_OPTIONS, BROADCAST_KIND_OPTIONS, WRA_CCTV_KIND_OPTIONS, TRA_CROSSING_TYPE_OPTIONS, IOCEAN_GROUP_OPTIONS, FISHING_TYPE_OPTIONS, FIREWORKS_KIND_OPTIONS, alishanRailColorExpr, mountainMobileColorExpr, ECO_HOTEL_LEVEL_OPTIONS, NAMR_BUOY_KIND_OPTIONS, NP_PARK_OPTIONS, ITAIWAN_VENUE_OPTIONS, SMOKE_FREE_VENUE_OPTIONS, SMOKING_AREA_KIND_OPTIONS, EMPLOYMENT_SITE_KIND_OPTIONS, TAX_GROUP_OPTIONS, airportSurfaceColorExpr, FREEWAY_SPECIAL_KIND_OPTIONS, FREEWAY_ROADSIDE_KIND_OPTIONS, FREEWAY_ROADKILL_GROUP_OPTIONS, FREEWAY_ECO_FACILITY_OPTIONS, FREEWAY_FAUNA_GROUP_OPTIONS, freewayRoadkillPeriodFilter, freewayRoadkillPeriodWeight, HAKKA_SCHOOL_KIND_OPTIONS, SAND_GRAVEL_REG_OPTIONS, WELFARE_POINT_KIND_OPTIONS, EV_MOTO_KIND_OPTIONS, B7_COUNTY_COVERAGE, welfareUncoveredCounties, STREETLIGHT_GRID_STEPS, streetlightLedColorExpr, ATLAS_OTHER_COLOR, type B7CoverageKey, GOV_HR_BRANCH_COLOR, GOV_HR_BRANCH_FILTER_INDEX, VIO_KIND_OPTIONS, VIO_ZONE_OPTIONS, VEG_CLASS_OPTIONS, FOREST_TYPE_OPTIONS, vegClassFilter, TEDS_VIEW_OPTIONS, TEDS_POLLUTANT_OPTIONS, TEDS_DENSITY_STEPS,
   pollutionZoneColorExpr, pollutionZoneStatusFilter, landslideEventColorExpr, landslideEventFilter,
   DEBRIS_RISK_OPTIONS,
@@ -12830,6 +12830,12 @@ const ATLAS_OVERLAYS: OverlayConfig[] = [
     attribution: `原住民族委員會 原住民保留地範圍（data.gov.tw 33685）· ${OGDL_ATTR}`, rebuildOnParamChange: ["fill", "outline"],
     // 山區小面多：縮小時外框會蓋過填色，z10 起才畫
     layers: polygonLayers("indigenousReservedLand", ATLAS_LAYER_COLORS.indigenousReservedLand, 0.6).map((l) => (l.suffix === "outline" ? { ...l, minzoom: 10 } : l)),
+  },
+  {
+    id: "indigenousTraditionalTerritory", sourceUrl: "./indigenous_rural/indigenous_traditional_territory_20261223.pmtiles", sourceId: "indigenous-traditional-territory",
+    pmtiles: { sourceLayer: "indigenous_traditional_territory", minzoom: 5, maxzoom: 13 },
+    attribution: `原住民族委員會 傳統領域公告與調查成果（data.gov.tw 45350）· ${OGDL_ATTR}`, rebuildOnParamChange: ["fill", "outline"],
+    layers: polygonLayers("indigenousTraditionalTerritory", matchColorExpr("status", INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS), 0.55, undefined, (p) => territoryShowFilter(p?.indigenousTraditionalTerritoryShowIdx)),
   },
   publicLifePointOverlay("coolingSpots", "./environment/cooling_spots_20261223.pmtiles", "cooling-spots", matchColorExpr("kind", COOLING_SPOTS_OPTIONS), { sourceLayer: "cooling_spots", minzoom: 5, maxzoom: 14 }, `環境部 涼適點（data.gov.tw 177893）· ${OGDL_ATTR}`, [2.5, 6], { dense: { pointsFromZoom: DENSE_FROM.coolingSpots, intensity: 1 } }),
   publicLifePointOverlay("hakkaSites", "./indigenous_rural/hakka_sites_20261223.pmtiles", "hakka-sites", ATLAS_LAYER_COLORS.hakkaSites, { sourceLayer: "hakka_sites", minzoom: 5, maxzoom: 13 }, `客家委員會 客庄景點（data.gov.tw 162963）· ${OGDL_ATTR}`, [4, 8]),

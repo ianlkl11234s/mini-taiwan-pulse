@@ -623,6 +623,7 @@ export const G53_SELF_FOOTER_KEYS = [
   "hakkaLivingSchools", "sandGravelPlants", "countyWelfarePoints", "evMotorcycleCharging", "countyStreetlights",
   // 台灣圖層補洞第二批（2026-12-23）
   "volcanoHazardPotential", "nationalParkZoning", "feederHostingCapacity", "trafficSignalsMultiCity", "coastOilSensitivity", "irrigationWaterQuality", "droughtWells", "legislativeDistricts11", "eastScreenlineTraffic", "disusedRailways",
+  "indigenousTraditionalTerritory",
   // 台灣圖層補洞第一批（2026-12-23）
   "pollutionPetitionHotspots", "airQualityZones", "airPollutionControlZones", "nationalParkHazardSpots", "publicArtworks", "indigenousReservedLand", "coolingSpots", "hakkaSites", "lifeJacketStations", "groundwaterRechargeZones", "geologicalHeritageZones",
   // 國道靜態批（2026-11-24）
@@ -1088,6 +1089,19 @@ export const DISUSED_RAILWAYS_OPTIONS: readonly AtlasOption[] = [
   { value: "已拆除或廢棄", label: "已拆除或廢棄", color: "#fbbf24" },
   { value: "停用（軌道仍在）", label: "停用（軌道仍在）", color: "#22d3ee" },
 ];
+/** 原住民族傳統領域的三種狀態（英日文 enum.atlasTerrStatus.*）；法律意義不同，不可合併計算 */
+export const INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS: readonly AtlasOption[] = [
+  { value: "已公告", label: "原民會已公告", color: "#34d399" },
+  { value: "公告後撤銷", label: "公告後被撤銷（邵族）", color: "#fb7185" },
+  { value: "早年調查（未公告）", label: "早年調查，沒有公告", color: "#fde047" },
+];
+/** 兩組範圍大量重疊，疊著畫會混出圖例沒有的顏色，所以一次只看一組 */
+export const TERRITORY_SHOW_OPTIONS = [
+  { value: "announced", label: "只看公告與撤銷" },
+  { value: "survey", label: "只看早年調查" },
+] as const;
+export const territoryShowFilter = (idx?: number): unknown[] =>
+  [idx === 1 ? "==" : "!=", ["get", "status"], "早年調查（未公告）"];
 /** 交通號誌各縣市的資料集編號（預設臺南） */
 export const trafficSignalDataset = (city: unknown): string => (city === "臺北市" ? "121890" : city === "澎湖縣" ? "113153" : "137239");
 /** 火山災害種類（上游 scenario；範圍互相重疊，一次只顯示一種） */
@@ -1255,6 +1269,7 @@ export const ATLAS_NOTES = {
   nationalParkHazardSpots: "玉山 169 處（2014–2016 年調查）與陽明山 58 處危險地點。只有這兩座國家公園公開座標，其他山區沒有點不代表安全。玉山的資料已多年未更新，現況可能不同，行前請看國家公園公告。",
   publicArtworks: "文化部公共藝術網收錄的 6,348 件作品，6,179 件有座標。約四分之一的作品與另外 4 件以上共用同一座標，那可能只是園區或機關的代表點，不是作品的實際位置。資料停在 2023 年 7 月，之後設置的作品不在內。",
   indigenousReservedLand: "原住民保留地範圍，依地段彙整成 1,117 個範圍，圖形面積合計約 26.6 萬公頃。不是逐筆地籍，個別土地是不是保留地以地政機關登記為準。",
+  indigenousTraditionalTerritory: "原民會公告的傳統領域有 6 處：烏來、馬遠、魯巴卡茲、尖石、復興、阿里山。邵族的公告在 2019 年被行政院撤銷，目前沒有效力。切換「顯示範圍」可以看民國 91–98 年的 397 個調查範圍，這些沒有公告，彼此會重疊，不能相加。早期公告寫明諮商同意只適用其中的公有土地，畫出的邊界也包含私有地。沒有畫出來不代表不是傳統領域。部分界線由公告圖描出，誤差約數十公尺，以原民會公告為準。",
   coolingSpots: "環境部 Cool map 的涼適點 11,939 處：合作店家 9,002、公有場館 2,201、遮蔭空間 736。合作店家以超商為主，想只看公有場館可以用類型篩選。冷氣、廁所、座位等設施是各單位自行填報。",
   hakkaSites: "客家委員會整理的客庄景點與店家 171 處，128 處有座標。來源標示為歷史資料，店家可能已搬遷或歇業。",
   lifeJacketStations: "海巡安檢所等 60 處可借用救生衣的據點。資料停在 2023 年 4 月，件數與據點可能已變，借用前請先洽詢。",

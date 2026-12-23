@@ -585,5 +585,17 @@
   "popup.atlas.twgMethod": "調査方法",
   "popup.atlas.twgUnnamedRail": "名称なし",
   "popup.atlas.twgOperator": "運営",
-  "popup.atlas.twgGauge": "軌間"
+  "popup.atlas.twgGauge": "軌間",
+  "popup.atlas.ttPeople": "民族",
+  "popup.atlas.ttKind": "範囲の種類",
+  "popup.atlas.ttStatedTotal": "公告の総面積",
+  "popup.atlas.ttStatedPublic": "うち公有地",
+  "popup.atlas.ttMapArea": "図形の面積",
+  "popup.atlas.ttAnnounced": "公告日",
+  "popup.atlas.ttRevoked": "取消日",
+  "popup.atlas.ttDocNo": "公告番号",
+  "popup.atlas.ttMeaning": "意味",
+  "popup.atlas.ttMeaningAnnounced": "原住民族委員会が正式に公告した範囲です。境界内には私有地も含まれます。",
+  "popup.atlas.ttMeaningRevoked": "地方政府と企業の不服申立てを受け、行政院が公告を取り消しました。現在は効力がありません。",
+  "popup.atlas.ttMeaningSurvey": "2002～2009 年の調査成果です。公告されておらず、法的効力はありません。"
 }

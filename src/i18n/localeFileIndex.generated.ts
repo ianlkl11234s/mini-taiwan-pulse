@@ -127,6 +127,8 @@ export const LOCALE_FILE_INDEX: Readonly<Record<string, readonly string[]>> = {
   "enum.atlasTenderKind": ["enums.atlas"],
   "enum.atlasTenderSpatial": ["enums.atlas"],
   "enum.atlasTenderTownBasis": ["enums.atlas"],
+  "enum.atlasTerrKind": ["enums.atlas"],
+  "enum.atlasTerrStatus": ["enums.atlas"],
   "enum.atlasTraCrossingType": ["enums.atlas"],
   "enum.atlasTriangulation": ["enums.atlas"],
   "enum.atlasTurtle": ["enums.atlas"],

@@ -52,6 +52,7 @@ import { ANNUAL_DEFAULT_YEAR, ANNUAL_YEAR_OPTIONS, DOD_DEFAULT_YEAR, DOD_YEAR_OP
 import {
   PETITION_PERIOD_OPTIONS, AIR_CONTROL_POLLUTANT_OPTIONS,
   VOLCANO_SCENARIO_OPTIONS,
+  TERRITORY_SHOW_OPTIONS,
   FLOOD_YEAR_OPTIONS, FREEWAY_SIGN_GROUP_OPTIONS, FREEWAY_SPECIAL_KIND_OPTIONS, FREEWAY_ROADSIDE_KIND_OPTIONS, FREEWAY_ROADSIDE_DEFAULT_KINDS, FREEWAY_ROADKILL_GROUP_OPTIONS, FREEWAY_ECO_FACILITY_OPTIONS, FREEWAY_FAUNA_GROUP_OPTIONS, FREEWAY_ROADKILL_PERIOD_OPTIONS, FREEWAY_ROADKILL_PERIOD_DEFAULT, GATE_KIND_OPTIONS, MONITOR_SERIES_OPTIONS, PLACE_CATEGORY_OPTIONS, ROAD_SIGN_SERIES_OPTIONS,
   RURAL_COMMUNITY_OPTIONS, STRANDING_YEAR_OPTIONS, SWCB_PHOTO_CATEGORY_OPTIONS, COASTAL_AREA_TYPE_OPTIONS, type AtlasOption,
 } from "./atlasLayerTypes";
@@ -5197,6 +5198,13 @@ const STATIC_LAYER_PARAMS_SPEC = {
   ],
   indigenousReservedLand: [
     opacitySlider("indigenousReservedLandOpacity", 0.6),
+  ],
+  indigenousTraditionalTerritory: [
+    {
+      kind: "select", category: "data", name: "indigenousTraditionalTerritoryShow", label: "顯示範圍", default: TERRITORY_SHOW_OPTIONS[0].value,
+      options: TERRITORY_SHOW_OPTIONS.map((o) => ({ label: o.label, value: o.value })), out: "indigenousTraditionalTerritoryShowIdx", encode: TERRITORY_SHOW_OPTIONS.map((o) => o.value),
+    },
+    opacitySlider("indigenousTraditionalTerritoryOpacity", 0.55),
   ],
   coolingSpots: [
     heatmapPalette("coolingSpots"),

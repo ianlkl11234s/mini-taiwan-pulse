@@ -2174,6 +2174,15 @@ const STATIC_LAYER_MANIFEST = {
     description: "原住民族委員會公布的原住民保留地範圍，依地段彙整 1,117 個範圍。",
     topics: ["原住民族", "保留地", "土地", "原民會"],
   },
+  indigenousTraditionalTerritory: {
+    key: "indigenousTraditionalTerritory", country: "TW", section: { theme: "原民與農村 Indigenous & Rural", group: "原住民族 Indigenous Peoples" }, ...layerName({ zh: "原住民族傳統領域", alt: "Indigenous Traditional Territories" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.indigenousTraditionalTerritory, icon: LandPlot,
+    upstream: { status: "verified", datasets: [{ datasetId: "indigenous_traditional_territory", confidence: "HIGH" }], processing: "analytics pipelines/shared/tw_layer_fill/build_territory.py：原民會公告附件（SHP、PDF 範圍圖對位）與 data.gov.tw 45350 調查 KML（2026-12-23 下載）切 PMTiles" },
+    dataClass: "B", source: { kind: "pmtiles", sourceId: "indigenous-traditional-territory", url: "./indigenous_rural/indigenous_traditional_territory_20261223.pmtiles", sourceLayer: "indigenous_traditional_territory", minzoom: 5, maxzoom: 13 },
+    legend: "indigenousTraditionalTerritory", popup: "indigenousTraditionalTerritory", params: { count: 2, kinds: ["select", "slider"] },
+    description: "原民會公告的 6 處傳統領域、被撤銷的邵族公告，以及 397 個早年調查範圍（未公告）。",
+    topics: ["原住民族", "傳統領域", "部落", "土地", "原民會"],
+  },
   coolingSpots: {
     key: "coolingSpots", country: "TW", section: { theme: "基礎建設 Infrastructure", group: "公共生活 Public Life" }, ...layerName({ zh: "涼適點", alt: "Cooling Spots" }), expandable: true,
     color: ATLAS_LAYER_COLORS.coolingSpots, icon: Snowflake,

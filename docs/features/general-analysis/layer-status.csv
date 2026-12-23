@@ -3393,6 +3393,7 @@ airPollutionControlZones,空氣污染防制區等級 Air Pollution Control Zone 
 nationalParkHazardSpots,國家公園危險地點 National Park Hazard Spots,TW,臺灣圖層,災害 Hazard,pmtiles,verified,national_park_hazard_spots,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,玉山與陽明山國家公園公布的危險地點 227 處，含崩塌落石路段、急流與硫氣噴孔。
 publicArtworks,公共藝術作品 Public Artworks,TW,臺灣圖層,文化 Culture,pmtiles,verified,public_artworks,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"文化部公共藝術作品 6,179 件，可依學校、機關、交通建設等場域篩選。"
 indigenousReservedLand,原住民保留地範圍 Indigenous Reserved Land,TW,臺灣圖層,原民與農村 Indigenous & Rural,pmtiles,verified,indigenous_reserved_land,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"原住民族委員會公布的原住民保留地範圍，依地段彙整 1,117 個範圍。"
+indigenousTraditionalTerritory,原住民族傳統領域 Indigenous Traditional Territories,TW,臺灣圖層,原民與農村 Indigenous & Rural,pmtiles,verified,indigenous_traditional_territory,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"原民會公告的 6 處傳統領域、被撤銷的邵族公告，以及 397 個早年調查範圍（未公告）。"
 coolingSpots,涼適點 Cooling Spots,TW,臺灣圖層,基礎建設 Infrastructure,pmtiles,verified,cooling_spots,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"環境部 Cool map 涼適點 11,939 處：公有場館、合作店家與戶外遮蔭空間。"
 hakkaSites,客庄景點 Hakka Village Attractions,TW,臺灣圖層,原民與農村 Indigenous & Rural,pmtiles,verified,hakka_sites,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,客家委員會整理的客庄旅遊景點與店家 128 處（歷史資料）。
 lifeJacketStations,救生衣借用站 Life Jacket Loan Stations,TW,臺灣圖層,運動休閒 Sports & Leisure,pmtiles,verified,life_jacket_stations,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,海巡署安檢所等 60 處救生衣借用站與可借件數。

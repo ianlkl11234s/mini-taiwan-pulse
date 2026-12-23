@@ -18,11 +18,11 @@
   ]
  },
  "summary": {
-  "layerKeys": 3409,
-  "overlayConfigs": 642,
-  "runtimeSublayers": 1261,
+  "layerKeys": 3410,
+  "overlayConfigs": 643,
+  "runtimeSublayers": 1263,
   "byResolution": {
-   "runtime": 529,
+   "runtime": 530,
    "static-scan": 361,
    "unresolved": 1459,
    "shared-renderer": 1060
@@ -30,8 +30,8 @@
   "byGeometry": {
    "point": 716,
    "heatmap": 261,
-   "line": 425,
-   "polygon": 1446,
+   "line": 426,
+   "polygon": 1447,
    "raster": 89,
    "label": 64,
    "3d": 30,
@@ -43,9 +43,9 @@
    "有渲染檔但無 paint 字面值": 23,
    "Three.js／WebGL CustomLayer": 11
   },
-  "legendEntries": 3160,
+  "legendEntries": 3161,
   "legendTypes": {
-   "square-swatch": 482,
+   "square-swatch": 483,
    "svg-icon": 219,
    "dot-swatch": 969,
    "gradient+dot-swatch": 94,
@@ -79,7 +79,7 @@
    "gradient+size+dot-swatch+square-swatch+line-swatch+svg-icon": 1
   },
   "legendResolution": {
-   "ssr": 3115,
+   "ssr": 3116,
    "static": 45
   },
   "legendsWithIssues": 182,
@@ -196,7 +196,7 @@
     "decorationExcluded": 210
    },
    "line-width@z10": {
-    "n": 204,
+    "n": 205,
     "min": 0.15,
     "p25": 0.733,
     "median": 1,
@@ -204,7 +204,7 @@
     "max": 3,
     "mostCommon": [
      "1×72",
-     "0.733×43",
+     "0.733×44",
      "0.5×34",
      "2×12",
      "0.35×4",
@@ -218,7 +218,7 @@
     "decorationExcluded": 31
    },
    "line-width@z14": {
-    "n": 204,
+    "n": 205,
     "min": 0.15,
     "p25": 1,
     "median": 1.2,
@@ -226,7 +226,7 @@
     "max": 5,
     "mostCommon": [
      "1×53",
-     "1.4×44",
+     "1.4×45",
      "0.5×28",
      "2×26",
      "3.5×11",
@@ -240,7 +240,7 @@
     "decorationExcluded": 31
    },
    "line-opacity": {
-    "n": 207,
+    "n": 208,
     "min": 0.04,
     "p25": 0.6,
     "median": 0.8,
@@ -248,7 +248,7 @@
     "max": 1,
     "mostCommon": [
      "0.6×59",
-     "0.85×41",
+     "0.85×42",
      "0.8×40",
      "0.9×15",
      "1×12",
@@ -262,7 +262,7 @@
     "decorationExcluded": 31
    },
    "fill-opacity": {
-    "n": 183,
+    "n": 184,
     "min": 0,
     "p25": 0.35,
     "median": 0.5,
@@ -276,7 +276,7 @@
      "0×10",
      "0.35×10",
      "0.6×9",
-     "0.45×6"
+     "0.55×7"
     ],
     "dataDrivenCounted": 23,
     "notSet": 0,
@@ -587,19 +587,19 @@
    "waterBasins/line=[2,2]"
   ],
   "lineCapJoin": {
-   "cap=(預設 butt) join=(預設 miter)": 147,
+   "cap=(預設 butt) join=(預設 miter)": 148,
    "cap=round join=round": 52,
    "cap=butt join=miter": 6,
    "cap=(預設 butt) join=round": 2
   },
   "themeDiff": {
-   "sublayersWithDiff": 938,
-   "of": 1261,
+   "sublayersWithDiff": 939,
+   "of": 1263,
    "byProperty": {
     "circle-stroke-color": 458,
     "circle-stroke-opacity": 353,
     "circle-color": 287,
-    "line-color": 178,
+    "line-color": 179,
     "fill-opacity": 96,
     "heatmap-color": 85,
     "text-color": 65,
@@ -615,8 +615,8 @@
   "colorEncoding": {
    "circle:categorical": 360,
    "circle:constant": 280,
-   "line:constant": 165,
-   "fill:categorical": 90,
+   "line:constant": 166,
+   "fill:categorical": 91,
    "heatmap:sequential": 89,
    "line:categorical": 66,
    "symbol:constant": 65,
@@ -1583,6 +1583,7 @@
   {"id":"indigenousLanguageDialects","members":["indigenousLanguageDialects"],"components":["AtlasLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"square-swatch","features":{"dot":0,"square":11,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["12x10"],"swatchColorCount":11,"paintComparable":true,"issues":["圖層主色暗／淡不同，但圖例輸出完全相同"]},
   {"id":"indigenousRegions","members":["indigenousRegions"],"components":["AtlasLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"square-swatch","features":{"dot":0,"square":1,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["12x10"],"swatchColorCount":1,"paintComparable":true,"issues":["圖層主色暗／淡不同，但圖例輸出完全相同"]},
   {"id":"indigenousReservedLand","members":["indigenousReservedLand"],"components":["AtlasLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"square-swatch","features":{"dot":0,"square":1,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["12x10"],"swatchColorCount":1,"paintComparable":true},
+  {"id":"indigenousTraditionalTerritory","members":["indigenousTraditionalTerritory"],"components":["TerritoryLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"square-swatch","features":{"dot":0,"square":2,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["12x10"],"swatchColorCount":2,"paintComparable":true},
   {"id":"indigenousTribes","members":["indigenousTribes"],"components":["AtlasLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":17,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":17,"paintComparable":true,"issues":["圖層主色暗／淡不同，但圖例輸出完全相同"]},
   {"id":"industrialParkBoundaries","members":["industrialParkBoundaries"],"components":["IndustrialParkBoundariesLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"square-swatch","features":{"dot":0,"square":1,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["12x10"],"swatchColorCount":1,"paintComparable":true},
   {"id":"industrialParkComparison","members":["industrialParkComparison"],"components":["IndustrialParkComparisonLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"square-swatch","features":{"dot":0,"square":7,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["12x10"],"swatchColorCount":7,"paintComparable":true},
@@ -4838,6 +4839,7 @@
   "indigenousLanguageDialects": {"label":"族語方言分布 Indigenous Language Dialects","theme":"原民與農村 Indigenous & Rural","dataClass":"A","color":"#7c3aed","legend":"indigenousLanguageDialects","legendType":"square-swatch","popup":"indigenousLanguageDialects","params":{"opacity":{"name":"indigenousLanguageDialectsOpacity","default":0.45,"min":0.1,"max":1},"size":{"name":"indigenousLanguageDialectsScale","default":1,"min":0.3,"max":3},"controls":4},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"fill","type":"fill","role":"main","geometry":"polygon","render":"fill","values":{"fill-opacity":0.45},"colors":{"fill-color":{"kind":"categorical","count":18}}},{"suffix":"outline","type":"line","role":"main","geometry":"line","render":"line","values":{"line-width":{"z10":0.733,"z14":1.4},"line-opacity":0.75},"colors":{"line-color":{"kind":"constant","count":1,"dark":["#e2e8f0"],"lightDiffers":true}},"themeDiff":["line-color"]},{"suffix":"circle-point","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":4.5,"z14":4.5},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":0.85,"circle-stroke-opacity":0.45},"colors":{"circle-color":{"kind":"categorical","count":18,"lightDiffers":true},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-color","circle-stroke-color","circle-stroke-opacity"]}],"geometry":["line","point","polygon"],"render":["circle","fill","line"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "indigenousRegions": {"label":"原住民族地區（55 鄉鎮） Indigenous Regions (55 Townships)","theme":"原民與農村 Indigenous & Rural","dataClass":"A","color":"#b45309","legend":"indigenousRegions","legendType":"square-swatch","popup":"indigenousRegions","params":{"opacity":{"name":"indigenousRegionsOpacity","default":0.35,"min":0.1,"max":1},"size":{"name":"indigenousRegionsScale","default":1,"min":0.3,"max":3},"controls":3},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"fill","type":"fill","role":"main","geometry":"polygon","render":"fill","values":{"fill-opacity":0.35},"colors":{"fill-color":{"kind":"constant","count":1,"dark":["#b45309"]}}},{"suffix":"outline","type":"line","role":"main","geometry":"line","render":"line","values":{"line-width":{"z10":0.733,"z14":1.4},"line-opacity":0.65},"colors":{"line-color":{"kind":"constant","count":1,"dark":["#e2e8f0"],"lightDiffers":true,"light":["#b45309"]}},"themeDiff":["line-color"]},{"suffix":"circle-point","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":4.5,"z14":4.5},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":0.85,"circle-stroke-opacity":0.45},"colors":{"circle-color":{"kind":"constant","count":1,"dark":["#ca6728"],"lightDiffers":true,"light":["#b45309"]},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-color","circle-stroke-color","circle-stroke-opacity"]}],"geometry":["line","point","polygon"],"render":["circle","fill","line"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "indigenousReservedLand": {"label":"原住民保留地範圍 Indigenous Reserved Land","theme":"原民與農村 Indigenous & Rural","dataClass":"B","color":"#fb923c","legend":"indigenousReservedLand","legendType":"square-swatch","popup":"indigenousReservedLand","params":{"opacity":{"name":"indigenousReservedLandOpacity","default":0.6,"min":0.1,"max":1},"controls":1},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"fill","type":"fill","role":"main","geometry":"polygon","render":"fill","values":{"fill-opacity":0.6},"colors":{"fill-color":{"kind":"constant","count":1,"dark":["#fb923c"]}}},{"suffix":"outline","type":"line","role":"main","geometry":"line","render":"line","minzoom":10,"values":{"line-width":{"z10":0.733,"z14":1.4},"line-opacity":0.9},"colors":{"line-color":{"kind":"constant","count":1,"dark":["#e2e8f0"],"lightDiffers":true,"light":["#fb923c"]}},"themeDiff":["line-color"]}],"geometry":["line","polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
+  "indigenousTraditionalTerritory": {"label":"原住民族傳統領域 Indigenous Traditional Territories","theme":"原民與農村 Indigenous & Rural","dataClass":"B","color":"#34d399","legend":"indigenousTraditionalTerritory","legendType":"square-swatch","popup":"indigenousTraditionalTerritory","params":{"opacity":{"name":"indigenousTraditionalTerritoryOpacity","default":0.55,"min":0.1,"max":1},"controls":2},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"fill","type":"fill","role":"main","geometry":"polygon","render":"fill","values":{"fill-opacity":0.55},"colors":{"fill-color":{"kind":"categorical","count":4}}},{"suffix":"outline","type":"line","role":"main","geometry":"line","render":"line","values":{"line-width":{"z10":0.733,"z14":1.4},"line-opacity":0.85},"colors":{"line-color":{"kind":"constant","count":1,"dark":["#e2e8f0"],"lightDiffers":true}},"themeDiff":["line-color"]}],"geometry":["line","polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "indigenousTribes": {"label":"原住民族部落 Indigenous Tribes","theme":"原民與農村 Indigenous & Rural","dataClass":"A","color":"#b45309","legend":"indigenousTribes","legendType":"dot-swatch","popup":"indigenousTribes","params":{"opacity":{"name":"indigenousTribesOpacity","default":0.85,"min":0.1,"max":1},"size":{"name":"indigenousTribesScale","default":1,"min":0.3,"max":3},"controls":3},"resolution":"runtime","evidence":[],"sublayers":[{"suffix":"glow","type":"circle","role":"decoration","geometry":"point","render":"circle","values":{"circle-radius":{"z10":9.257,"z14":10.8},"circle-opacity":0,"circle-blur":0.8},"colors":{"circle-color":{"kind":"categorical","count":18}}},{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":5.143,"z14":6},"circle-stroke-width":{"z10":1.029,"z14":1.2},"circle-opacity":0.85,"circle-stroke-opacity":0.85},"colors":{"circle-color":{"kind":"categorical","count":18,"lightDiffers":true},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#0f172a"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-color","circle-stroke-color"]},{"suffix":"label","type":"symbol","role":"main","geometry":"label","render":"text","minzoom":13,"values":{"text-size":{"z10":10,"z14":12},"text-opacity":0.85,"text-halo-width":1.25,"text-font":["DIN Pro Medium","Arial Unicode MS Regular"],"text-allow-overlap":false},"colors":{"text-color":{"kind":"constant","count":1,"dark":["#f8fafc"],"lightDiffers":true,"light":["#0f172a"]},"text-halo-color":{"kind":"constant","count":1,"dark":["#0f172a"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["text-color","text-halo-color"]}],"geometry":["label","point"],"render":["circle","text"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "industrialParkBoundaries": {"label":"產業園區邊界 Industrial Parks","theme":"工商登記 Business Registry","dataClass":"B","color":"#22c55e","legend":"industrialParkBoundaries","legendType":"square-swatch","popup":"industrialParkBoundaries","params":{"opacity":{"name":"industrialParkBoundariesOpacity","default":0.24,"min":0.1,"max":1},"size":{"name":"industrialParkBoundariesScale","default":1,"min":0.3,"max":3},"controls":3},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"fill","type":"fill","role":"main","geometry":"polygon","render":"fill","minzoom":5,"values":{"fill-opacity":0.5},"colors":{"fill-color":{"kind":"constant","count":1,"dark":["#22c55e"]}},"themeDiff":["fill-opacity"]},{"suffix":"outline","type":"line","role":"main","geometry":"line","render":"line","minzoom":5,"values":{"line-width":{"z10":1,"z14":1},"line-opacity":0.8},"colors":{"line-color":{"kind":"constant","count":1,"dark":["#86efac"],"lightDiffers":true,"light":["#15803d"]}},"themeDiff":["line-color"]},{"suffix":"circle-point","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":4.5,"z14":4.5},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":0.85,"circle-stroke-opacity":0.45},"colors":{"circle-color":{"kind":"constant","count":1,"dark":["#22c55e"]},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-stroke-color","circle-stroke-opacity"]},{"suffix":"circle-polygon","type":"circle","role":"main","geometry":"point","render":"circle","maxzoom":5,"values":{"circle-radius":{"z10":4.5,"z14":4.5},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":0.85,"circle-stroke-opacity":0.45},"colors":{"circle-color":{"kind":"constant","count":1,"dark":["#22c55e"]},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-stroke-color","circle-stroke-opacity"]}],"geometry":["line","point","polygon"],"render":["circle","fill","line"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "industrialParkComparison": {"label":"園區商工比較 Industrial Park Metrics","theme":"工商登記 Business Registry","dataClass":"B","color":"#8b5cf6","legend":"industrialParkComparison","legendType":"square-swatch","popup":"industrialParkComparison","params":{"opacity":{"name":"industrialParkComparisonOpacity","default":0.68,"min":0.1,"max":1},"size":{"name":"industrialParkComparisonScale","default":1,"min":0.3,"max":3},"controls":4},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"fill","type":"fill","role":"main","geometry":"polygon","render":"fill","minzoom":5,"values":{"fill-opacity":0.5},"colors":{"fill-color":{"kind":"categorical","count":7}},"themeDiff":["fill-opacity"]},{"suffix":"outline","type":"line","role":"main","geometry":"line","render":"line","minzoom":5,"values":{"line-width":{"z10":1,"z14":1},"line-opacity":0.8},"colors":{"line-color":{"kind":"constant","count":1,"dark":["#ddd6fe"],"lightDiffers":true,"light":["#6d28d9"]}},"themeDiff":["line-color"]},{"suffix":"circle-point","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":4.5,"z14":4.5},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":0.85,"circle-stroke-opacity":0.45},"colors":{"circle-color":{"kind":"categorical","count":7,"lightDiffers":true},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-color","circle-stroke-color","circle-stroke-opacity"]},{"suffix":"circle-polygon","type":"circle","role":"main","geometry":"point","render":"circle","maxzoom":5,"values":{"circle-radius":{"z10":4.5,"z14":4.5},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":0.85,"circle-stroke-opacity":0.45},"colors":{"circle-color":{"kind":"categorical","count":7,"lightDiffers":true},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-color","circle-stroke-color","circle-stroke-opacity"]}],"geometry":["line","point","polygon"],"render":["circle","fill","line"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
