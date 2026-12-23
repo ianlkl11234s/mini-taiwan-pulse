@@ -4037,7 +4037,7 @@ const STATIC_LAYER_PARAMS_SPEC = {
   fireHydrants: [
     scaleSlider("fireHydrantsScale", 1),
     heatmapPalette("fireHydrants"),
-    opacitySlider("fireHydrantsOpacity", densePointOpacity(211_530)),
+    opacitySlider("fireHydrantsOpacity", densePointOpacity(196_094)),
     zFloatSlider("fireHydrantsZ"),
   ],
   disasterResourceSites: [

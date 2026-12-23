@@ -25,7 +25,7 @@
   "legend.hazard.flood3": "≥15 cm 嚴重",
   "legend.hazard.flood4": "≥30 cm 極嚴重",
   "legend.hazard.fireEventNote": "有死傷＝較大的紅點＋醒目外框（其餘點只有淡色描邊）",
-  "legend.hazard.hydrantCoverage": "臺北、高雄與新北（臺北水處供水區）為縣市來源，其餘 17 縣市與新北台水供水區為台灣自來水公司 2026-05 資料；台水高雄與高雄市資料重疊不收；金門、連江未涵蓋",
+  "legend.hazard.hydrantCoverage": "臺北市與新北部分區為臺北自來水事業處名冊，其餘 19 縣市為台灣自來水公司 2026-05 名冊；金門、連江未涵蓋",
   "legend.hazard.isochroneNote": "driving 路網保守估計，未計消防車鳴笛優先路權（實際略大）",
   "legend.hazard.bssPoint1": "既有一般道路候選分類",
   "legend.hazard.bssPoint2": "既有高架／快速道路候選分類",

@@ -102,8 +102,7 @@ export const taichungA3Filter = (mask = allMultiSelectBitmask(TAICHUNG_A3_VEHICL
 // ── 消防栓全國（fireHydrants）來源 ───────────────────────────────────
 export const FIRE_HYDRANT_SOURCES = {
   taipei_water: { org: "臺北自來水事業處（data.gov.tw 128639）", url: "https://data.gov.tw/dataset/128639", fetched: "2026-05-16", license: OGDL_TW },
-  kaohsiung_fire: { org: "高雄市政府消防局（data.gov.tw 160481 等 5 份）", url: "https://data.gov.tw/dataset/160481", fetched: "2026-05-16", license: OGDL_TW },
-  twc: { org: "台灣自來水公司（data.gov.tw 44642，檔案日期 2026-05-21）", url: "https://data.gov.tw/dataset/44642", fetched: "2026-10-31", license: OGDL_TW },
+  twc: { org: "台灣自來水公司（data.gov.tw 44642，檔案日期 2026-05-21）", url: "https://data.gov.tw/dataset/44642", fetched: "2026-12-23", license: OGDL_TW },
 } as const;
 
 // ── 海嘯警報臺（tsunamiSirens）──────────────────────────────────────

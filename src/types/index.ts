@@ -1855,7 +1855,7 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   fireEvents: boolean;
   fireLatest: boolean;     // 最新年度火災點位（113/2024，不限歷史模式）
   fireStations: boolean;   // 消防分隊點位（全台 22 縣市，677 點）
-  fireHydrants: boolean;   // 消防栓（G36 起含台水 17 縣市，211,530 點）
+  fireHydrants: boolean;   // 消防栓（自來水事業名冊，20 縣市 196,094 支）
   disasterResourceSites: boolean;    // G36 救災資源據點 5,379 處
   fireIsochrone: boolean;  // 救援等時圈（路網 5/10/15 分鐘，POC：臺北市）
   // 🐷 畜牧 Livestock（靜態 CDN geojson 點層；飼養場 7 層共用 livestock_farms source + 主畜種 filter）
