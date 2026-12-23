@@ -315,8 +315,8 @@
 
 | ID | Tier | Pri | State | Item | Next action / blocker | Acceptance |
 |---|---|---|---|---|---|---|
-| LQ-1 | 底線:資料正確 | P2 | ready | 圖層品質與血緣缺口收斂。總表、問題清單與抽驗結果在 [2026-12-23 健檢](../../docs/audit/2026-12-23-layer-ux/README.md)，做法見 `layer-quality` skill。 | First action：從 pulse-data `registry/_lineage_baseline.yaml` 補 92 筆沒寫產生程式的條目；網站 PR 合併後，刪 pulse-data `medicubeds` 登記。 | 血緣基準歸零；`issues.csv` 剩下的都有寫明不修的理由。 |
-| LQ-2 | 北極星:視覺 | P3 | ready | 圖層實際畫面抽驗：12-22 只開過 64 層（每國至少 1 層），其餘 3,300 層未看過。 | First action：每次發版抽 60 層，優先本次改到的、即時的、上次未測的（`browser-check.mjs`）。 | 每國每個主題至少 1 層有截圖與結論。 |
+| LQ-1 | 底線:資料正確 | P2 | ready | 圖層品質與血緣缺口收斂。總表、問題清單與抽驗結果在 [2026-12-23 健檢](../../docs/audit/2026-12-23-layer-ux/README.md)，做法見 `layer-quality` skill。 | First action：pulse-data #258 補了 91 筆產生程式（基準 94→3，待合併），接著處理剩下 3 筆；網站 PR 合併後，刪 pulse-data `medicubeds` 登記。 | 血緣基準歸零；`issues.csv` 剩下的都有寫明不修的理由。 |
+| LQ-2 | 北極星:視覺 | P3 | ready | 圖層實際畫面抽驗：兩輪共開過 105 層，其餘約 3,260 層未看過。 | First action：每次發版抽 60 層，優先本次改到的、即時的、上次未測的（`browser-check.mjs`）。 | 每國每個主題至少 1 層有截圖與結論。 |
 | G14-1 | 北極星:開發系統 | P3 | ready | G-14 維運 vs 產品提案（`.gis-agent-system/projects/2026-11-20-pulse-gap-fixes/G14-ops-vs-product-PROPOSAL.md`）。 | 站主 2026-11-23 決定：巡檢接手可自動看的 16 條；PROJECTS 分維運／產品兩區；不固定產品日；月度量化只留巡檢能自動調查的項目；不設產品比例目標。實作未開始。First action：依決定改 PROJECTS 分區並把 16 條交給 system-patrol。 | PROJECTS 分維運／產品兩區；巡檢能自動看 16 條。 |
 | SEA5-CLEAN-1 | 北極星:開發系統 | P3 | ready | 東南亞五國落地的收尾雜項（2026-12-18 查）：① 遠端 `feat/{sg,bn,my,kh,tl}-landing` 在 analytics、pulse-data、mini 各 5 條還在，都已合併；② analytics master 誤收 `_out/` 暫存 172 檔（SG、KH 的登記草稿，正本在 pulse-data）；③ analytics `docs/topic-research/README.md` 五國仍寫「審查中・待拍板」。 | First action：②③ 開一個 analytics PR（`git rm -r _out`、加 .gitignore、README 五國改已上線 v2.68.0）；① 刪遠端分支前先問站主。 | `git ls-tree -r origin/master _out` 為空；README 五國狀態正確；15 條遠端分支已刪或站主決定保留。 |
 | DOC-AUDIT-1 | 北極星:開發系統 | P3 | ready | 8 個 feature 資料夾沒有實質 README、73 個過期資料夾要標 `historical` 或更新。來源：docs/audit/weekly/2026-W49.md（🟡11、12；報告所列「PROJECTS 4 列過期期限」已於 2026-11-30 處理，見 PROJECTS） | First action：列出 8＋73 個資料夾給站主挑，先補 8 個 README。 | 8 個 README 補齊；73 個資料夾各有標記。 |

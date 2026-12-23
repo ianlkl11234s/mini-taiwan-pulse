@@ -18,7 +18,7 @@ gfwHourlyGrid,不通過,2026-12-22,gfwHourlyGrid.png,資料只到 2026-08-20，�
 gfwHourlyTracks,不通過,2026-12-22,gfwHourlyTracks.png,資料只到 2026-08-20，打開是空的（VIS-FIX-1 ⑥）
 flights,通過,2026-12-22,flights.png,人工看截圖：航跡線有畫出來（立體圖層，程式數不到）
 busLive,未測,2026-12-22,busLive.png,截圖沒看到公車；立體圖層程式數不到，需另外確認
-earthquakes,未測,2026-12-22,earthquakes.png,當天沒有落在時間窗內的地震，或沒載入，無法判斷
+earthquakes,未測,2026-12-22,,瀏覽器逾時，沒有截圖
 taoyuanWaterLevel,通過,2026-12-22,taoyuanWaterLevel.png,畫面上 147 個圖形，縮放 7
 jpWaterRivers,未測,2026-12-22,,站主限定，公開站看不到
 krBridges,通過,2026-12-22,krBridges.png,畫面上 有影像，縮放 6.3
@@ -63,3 +63,44 @@ siteStudyMRanges,未測,2026-12-22,,站主限定，公開站看不到
 usPowerGrid,通過,2026-12-22,usPowerGrid.png,畫面上 9450 個圖形，縮放 3
 vnStations,通過,2026-12-22,vnStations.png,畫面上 932 個圖形，縮放 5；另有 載入失敗 · 圖層資料索引
 ooklaMobilePerformance,通過,2026-12-22,ooklaMobilePerformance.png,畫面上 1 個圖形，縮放 12.5；另有 載入失敗 · 圖層資料索引
+newsEvents,通過,2026-12-22,newsEvents.png,畫面上 3 個圖形，縮放 7
+jmaAmedas,通過,2026-12-22,jmaAmedas.png,畫面上 1238 個圖形，縮放 4.7；另有 載入失敗 · 圖層資料索引
+jmaQuakes,通過,2026-12-22,jmaQuakes.png,畫面上 43 個圖形，縮放 4.7；另有 載入失敗 · 圖層資料索引
+jmaWbgt,未測,2026-12-22,jmaWbgt.png,畫面空白；日本酷熱指數冬季沒有觀測，屬正常，夏季再看
+erHospital,通過,2026-12-22,erHospital.png,畫面上 60 個圖形，縮放 7；另有 載入失敗 · 圖層資料索引
+a1AccidentRealtime,通過,2026-12-22,a1AccidentRealtime.png,畫面上 15 個圖形，縮放 12.5
+lightningCwa,未測,2026-12-22,lightningCwa.png,畫面空白；當下可能沒有雷擊，無法判斷
+nuclearRadiation,通過,2026-12-22,nuclearRadiation.png,畫面上 94 個圖形，縮放 7；另有 載入失敗 · 圖層資料索引
+cemsStackLive,通過,2026-12-22,cemsStackLive.png,畫面上 1 個圖形，縮放 12.5
+cwaUvDaily,通過,2026-12-22,cwaUvDaily.png,畫面上 1 個圖形，縮放 12.5；另有 載入失敗 · 圖層資料索引
+waterReservoirs,通過,2026-12-22,waterReservoirs.png,畫面上 333 個圖形，縮放 7
+parkingOffstreet,通過,2026-12-22,parkingOffstreet.png,畫面上 59 個圖形，縮放 12.5；另有 載入失敗 · 圖層資料索引
+evChargingStations,通過,2026-12-22,evChargingStations.png,畫面上 3060 個圖形，縮放 7
+publicGatherings,通過,2026-12-22,publicGatherings.png,畫面上 239 個圖形，縮放 7
+statsComparisonBusOperatingTripCountPer10000Residents,不適用,2026-12-22,statsComparisonBusOperatingTripCountPer10000Residents.png,正式站刻意不開放的比較統計（只在開發環境），空白是正常的
+statsTaipeiUsagePermitHouseholdCountTownship,通過,2026-12-22,statsTaipeiUsagePermitHouseholdCountTownship.png,畫面上 1197 個圖形，縮放 7
+statsComparisonBroadleafForestNationalSharePct,不適用,2026-12-22,statsComparisonBroadleafForestNationalSharePct.png,正式站刻意不開放的比較統計（只在開發環境），空白是正常的
+statsComparisonAirportLandCountyNationalSharePct,不適用,2026-12-22,statsComparisonAirportLandCountyNationalSharePct.png,正式站刻意不開放的比較統計（只在開發環境），空白是正常的；本機開發版有畫出來
+statsComparisonIcuBedTotalPerKm2Township,不適用,2026-12-22,statsComparisonIcuBedTotalPerKm2Township.png,正式站刻意不開放的比較統計（只在開發環境），空白是正常的；本機開發版有畫出來
+statsComparisonOffstreetSmallCarParkingSpacesCountPer10000Residents,不適用,2026-12-22,statsComparisonOffstreetSmallCarParkingSpacesCountPer10000Residents.png,正式站刻意不開放的比較統計（只在開發環境），空白是正常的
+statsDemographicsVillageMedianAge,通過,2026-12-22,statsDemographicsVillageMedianAge.png,畫面上 15460 個圖形，縮放 7
+statsMotorArrivalRateCounty,通過,2026-12-22,statsMotorArrivalRateCounty.png,畫面上 24 個圖形，縮放 12.5；另有 載入失敗 · 圖層資料索引
+statsLaborCountyAnnualSalaryMedian,通過,2026-12-22,statsLaborCountyAnnualSalaryMedian.png,畫面上 76 個圖形，縮放 7；另有 載入失敗 · 圖層資料索引
+statsNeedleReturnBinsTownship,通過,2026-12-22,statsNeedleReturnBinsTownship.png,畫面上 806 個圖形，縮放 7
+statsLandslideCountCounty,通過,2026-12-22,statsLandslideCountCounty.png,畫面上 24 個圖形，縮放 12.5；另有 載入失敗 · 圖層資料索引
+statsAtmSitesPer10kTown,通過,2026-12-22,statsAtmSitesPer10kTown.png,畫面上 806 個圖形，縮放 7
+statsExerciseParticipationRate,通過,2026-12-22,statsExerciseParticipationRate.png,畫面上 24 個圖形，縮放 12.5；另有 載入失敗 · 圖層資料索引
+statsSocialVulnerabilityResponseCounty,通過,2026-12-22,statsSocialVulnerabilityResponseCounty.png,畫面上 24 個圖形，縮放 12.5；另有 載入失敗 · 圖層資料索引
+statsCetaceanStrandedDeadCounty,未測,2026-12-22,statsCetaceanStrandedDeadCounty.png,正式站截圖時還沒載完；本機開發版有畫出 19 縣市
+statsTelecomFraudPer100kCounty,通過,2026-12-22,statsTelecomFraudPer100kCounty.png,畫面上 24 個圖形，縮放 12.5；另有 載入失敗 · 圖層資料索引
+statsCultureStreetPerformersCounty,通過,2026-12-22,statsCultureStreetPerformersCounty.png,畫面上 24 個圖形，縮放 12.5；另有 載入失敗 · 圖層資料索引
+statsOpenDataCoordShare,通過,2026-12-22,statsOpenDataCoordShare.png,畫面上 24 個圖形，縮放 12.5；另有 載入失敗 · 圖層資料索引
+statsElectionPresidentValidVotesTownship,通過,2026-12-22,statsElectionPresidentValidVotesTownship.png,畫面上 84 個圖形，縮放 12.5
+roadCongestion,通過,2026-12-22,roadCongestion.png,畫面上 7272 個圖形，縮放 7；另有 載入失敗 · 圖層資料索引
+buildingsGba,通過,2026-12-22,buildingsGba.png,畫面上 120306 個圖形，縮放 12.5；另有 載入失敗 · 圖層資料索引
+tedsGridEmissions,通過,2026-12-22,tedsGridEmissions.png,畫面上 80 個圖形，縮放 12.5
+freewayEcoFacilities,通過,2026-12-22,freewayEcoFacilities.png,畫面上 12 個圖形，縮放 7；另有 載入失敗 · 圖層資料索引
+religionTop100,通過,2026-12-22,religionTop100.png,畫面上 20 個圖形，縮放 12.5；另有 載入失敗 · 圖層資料索引
+cemeteryZoning,通過,2026-12-22,cemeteryZoning.png,畫面上 11 個圖形，縮放 12.5；另有 載入失敗 · 圖層資料索引
+artsEvents,通過,2026-12-22,artsEvents.png,畫面上 2026 個圖形，縮放 12.5；另有 載入失敗 · 圖層資料索引
+fireStations,通過,2026-12-22,fireStations.png,畫面上 98 個圖形，縮放 12.5；另有 載入失敗 · 圖層資料索引
