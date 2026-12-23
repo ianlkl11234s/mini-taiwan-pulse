@@ -73,7 +73,6 @@ public/geo/bus_stations_city.pmtiles
 public/geo/bus_stations_intercity.geojson
 public/geo/convenience_stores.geojson
 public/geo/cycling_routes.geojson
-public/geo/fire_hydrants_national_v2.pmtiles
 public/geo/fire_stations.geojson
 public/geo/medical_clinics.pmtiles
 public/geo/medical_hospitals.geojson

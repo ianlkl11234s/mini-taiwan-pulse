@@ -2391,15 +2391,15 @@ const STATIC_LAYER_MANIFEST = {
       // 舊檔已刪 → 此處跟著改名。下方 pmtiles 檔名／source-layer **刻意保留舊名**
       // （二進位烙印，上游重產才會變），同 c016f15 的處置。
       datasets: [{ datasetId: "hydrants", confidence: "MED" }],
-      // G36（2026-10-31）：併入台水 data.gov.tw 44642（17 縣市＋新北台水供水區），新檔名避免覆蓋舊資產；
-      // source-layer 沿用 fire_hydrants。台水高雄與高雄市消防局資料重疊 → 不收；台水新北剔除 15 m 內已有既有點者。
-      processing: "既有 analytics hydrants.csv 69,839 點（臺北自來水事業處 128639＋高雄市消防局 5 份）＋台水 44642 收 141,691 點（台水 165,798 列去掉完全重複 7 列、與高雄市消防局重疊的台水高雄 24,092、與既有點 15 m 內 8 點），合計 211,530；台水種類編碼 0–5 依 44642 資料資源說明轉中文型式（0–3 地上式、4–5 地下式、空碼 58 點歸其他）；mini scripts/preprocess/build-g36-safety-public.py",
+      // 2026-12-23：每個地區只取一份自來水事業名冊（高雄由市消防局多版名冊改用台水），與分析倉庫 ds_fire_hydrants 同一份。
+      // source-layer 沿用 fire_hydrants。
+      processing: "analytics hydrants_national.csv 196,094 支（臺北自來水事業處 128639 收 30,443、台灣自來水公司 44642 收 165,651；同座標與兩家供水區交界 15 m 內重複者留一，縣市鄉鎮以座標落點為準；台水種類編碼 0–3 歸地上式、4–5 歸地下式、空碼 56 支歸其他）；mini scripts/preprocess/build-g36-safety-public.py",
     },
     dataClass: "B",
     source: {
       kind: "pmtiles",
       sourceId: "fire-hydrants",
-      url: "./geo/fire_hydrants_national_v2.pmtiles",
+      url: "./geo/fire_hydrants_national_v3.pmtiles",
       sourceLayer: "fire_hydrants",
       minzoom: 0,
       maxzoom: 12,
@@ -2407,7 +2407,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "fireHydrants",
     popup: "fireHydrant",
     params: { count: 5, kinds: ["multiSelect", "slider", "palette", "slider", "slider"] },
-    description: "全台消防栓點位：臺北、高雄與新北部分區為縣市來源，其餘 17 縣市與新北台水供水區為台灣自來水公司資料；金門、連江未涵蓋（資料量大，放大時才分區載入）",
+    description: "全台消防栓點位：臺北市與新北部分區為臺北自來水事業處名冊，其餘 19 縣市為台灣自來水公司名冊；金門、連江未涵蓋（資料量大，放大時才分區載入）",
     topics: ["消防", "基礎設施"],
   },
 

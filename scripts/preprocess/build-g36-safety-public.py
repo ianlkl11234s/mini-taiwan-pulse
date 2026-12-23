@@ -11,15 +11,14 @@
               → public/geo/traffic_accidents_pedestrian_<年>_v1.pmtiles（gitignored；tile layer 名與主檔相同，供 sourceUrlByParam 換檔）
   taichunga3  analytics transportation/taichung_a3_accident_2026/taichung_a3_by_incident_2026.geojson（臺中 115 年 1–9 月 A3）
               → public/geo/taichung_a3_accidents_2026_v1.pmtiles（gitignored；來源月檔會續發布，重做用 v2、v3…新檔名）
-  hydrants    analytics fire/hydrants/hydrants.csv（臺北自來水事業處＋高雄市消防局，既有 69,839 點）
-              ＋台水 data.gov.tw 44642 prot7.zip（19 縣市；種類編碼 0–5 依資料資源說明轉中文型式）→ public/geo/fire_hydrants_national_v2.pmtiles（gitignored）
+  hydrants    analytics fire/hydrants/hydrants_national.csv（臺北自來水事業處 128639＋台水 44642，196,094 支）
+              → public/geo/fire_hydrants_national_v3.pmtiles（gitignored；v2 混了高雄市消防局多版名冊，保留不覆寫）
   tsunami     data.gov.tw 34102 → public/hazards/tsunami_sirens.geojson
   nuclear     data.gov.tw 102114（集結點）＋102434（避難收容處所）→ public/hazards/nuclear_epz_evacuation.geojson
   resources   data.gov.tw 77862 → public/geo/disaster_resource_sites.geojson
   firing      data.gov.tw 136419（海軍）＋143315（海巡署）→ public/marine/firing_notice_areas.geojson
 
 原始檔下載位置（--raw 目錄底下的子目錄名稱 → 下載網址）：
-  rb1_44642/prot7.zip   https://www.water.gov.tw/opendata/prot7.zip
   rb1_34102/d.csv       https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/A98A502C-C685-4683-91DB-46BA3029CCEE/resource/6C7AB13F-4B0E-4744-BB56-B33D9C05636A/download
   rb1_102114/d          https://www.nusc.gov.tw/dataopen/index.php?id=104
   rb1_102434/d          https://www.nusc.gov.tw/dataopen/index.php?id=106（cp950）
@@ -28,8 +27,7 @@
   rb1_143315/f2024032600001.csv  https://www.cga.gov.tw/GipOpen/wSite/public/Attachment/f2024032600001.zip 內的 CSV
 data.gov.tw 系下載要帶瀏覽器 User-Agent。下載日 2026-10-31。
 
-TWD97 換算用 ogr2ogr（本機沒有 pyproj）：台水的澎湖用 TM2 119 度帶（EPSG:3825），其餘用 121 度帶（EPSG:3826）；
-海嘯警報臺連澎湖都是 121 度帶 —— 換算後逐點檢查是否落在台灣與離島範圍，超出就中止。
+TWD97 換算用 ogr2ogr（本機沒有 pyproj）；海嘯警報臺連澎湖都是 121 度帶（EPSG:3826）—— 換算後逐點檢查是否落在台灣與離島範圍，超出就中止。
 
 用法：
   python3 scripts/preprocess/build-g36-safety-public.py --raw <下載目錄> \
@@ -41,14 +39,12 @@ from __future__ import annotations
 import argparse
 import collections
 import csv
-import io
 import json
 import math
 import re
 import shutil
 import subprocess
 import tempfile
-import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -201,119 +197,23 @@ def build_taichung_a3(analytics: Path, _raw: Path) -> None:
     tippecanoe_points(features, ROOT / "public/geo/taichung_a3_accidents_2026_v1.pmtiles", "taichung_a3_accidents", 5, 12, 12)
 
 
-# ── 2. 消防栓全國（既有臺北水處／高雄消防局＋台水 19 縣市）────────────────
-# 規則（每個縣市只取一份來源，避免同一支消防栓畫兩次）：
-#   - 既有 hydrants.csv（128639 臺北自來水事業處供水區＝臺北市＋新北部分區；高雄市消防局 5 份）全部保留。
-#   - 台水高雄市 24,093 點與高雄市消防局資料大量重疊（16,312 點 15 m 內有既有點）→ 整份不收。
-#   - 台水新北市（台水供水區）與臺北水處供水區互補（只有 7 點 15 m 內有既有點）→ 收，但剔除這種 15 m 內的點。
-#   - 其餘 17 縣市只有台水來源，全收。
-TWC_SKIP_COUNTIES = {"高雄市"}
-# 台水「消防栓形態(種類編碼)」對照：data.gov.tw 44642 資料資源說明（台水填寫，2026-10-31 由
-# https://data.gov.tw/api/v2/rest/dataset/44642 的 distribution[0].resourceDescription 取得）。
-# 0–3 歸「地上式」、4–5 歸「地下式」，與北水處／高市消防局的兩級分類同口徑；空碼歸「其他」。
-TWC_TYPE_CODES = {
-    "0": ("地上式", "地上式單口式"), "1": ("地上式", "地上打倒安全式（單口）"),
-    "2": ("地上式", "地上式雙口式"), "3": ("地上式", "地上打倒安全式（雙口）"),
-    "4": ("地下式", "地下式單口式"), "5": ("地下式", "地下式雙口式"),
-}
-NEAR_M = 15.0
-OLD_CATS = {"地上式", "地下式"}
+# ── 2. 消防栓全國（自來水事業名冊，與分析倉庫同一份）────────────────────
+# 去重、供水區交界、縣市鄉鎮歸屬都在 analytics pipelines/fire/18_build_hydrants_national.py 做完，這裡只轉圖磚。
+HYDRANT_SRC = {"datagov:128639": "taipei_water", "datagov:44642": "twc"}
 
 
-def county_of_points(points: list[tuple[str, float, float]], boundary: Path) -> dict[str, str]:
-    """既有 hydrants.csv 的 county_id A 實際含新北市 8,568 點 → 用縣市界重新判定，供 popup 顯示。"""
-    with tempfile.TemporaryDirectory() as tmp:
-        gpkg = Path(tmp) / "j.gpkg"
-        pts = Path(tmp) / "p.csv"
-        with pts.open("w", newline="", encoding="utf-8") as fh:
-            w = csv.writer(fh)
-            w.writerow(["k", "lng", "lat"])
-            w.writerows(points)
-        subprocess.run(["ogr2ogr", "-f", "GPKG", str(gpkg), str(boundary), "-nln", "county"], check=True)
-        subprocess.run(["ogr2ogr", "-f", "GPKG", str(gpkg), str(pts), "-nln", "pts", "-update", "-a_srs", "EPSG:4326",
-                        "-oo", "X_POSSIBLE_NAMES=lng", "-oo", "Y_POSSIBLE_NAMES=lat"], check=True)
-        out = Path(tmp) / "o.csv"
-        subprocess.run(["ogr2ogr", "-f", "CSV", str(out), str(gpkg), "-dialect", "SQLite", "-sql",
-                        "SELECT p.k AS k, c.\"名稱\" AS county FROM pts p LEFT JOIN county c ON ST_Within(p.geom, c.geom)"], check=True)
-        with out.open(encoding="utf-8") as fh:
-            return {r["k"]: r["county"] for r in csv.DictReader(fh)}
-
-
-def build_hydrants(analytics: Path, raw: Path) -> None:
-    old_rows = list(csv.DictReader((analytics / "fire/hydrants/hydrants.csv").open(encoding="utf-8-sig")))
-    if len(old_rows) != 69_839:
-        raise SystemExit(f"既有 hydrants.csv 筆數 {len(old_rows)} ≠ 69,839")
-    boundary = analytics.parent / "shared/boundaries/statistics_county_reference.geojson"
-    county = county_of_points([(r["hydrant_id"], r["lng"], r["lat"]) for r in old_rows], boundary)
+def build_hydrants(analytics: Path, _raw: Path) -> None:
     features: list[dict] = []
-    grid: dict[tuple[int, int], list[tuple[float, float]]] = collections.defaultdict(list)
-    cell = 0.0002
     per = collections.Counter()
-    for r in old_rows:
-        lng, lat = float(r["lng"]), float(r["lat"])
-        t = (r["type"] or "").strip()
-        c = county.get(r["hydrant_id"]) or ""
-        per[("old", c or "（縣市界外）")] += 1
-        features.append(point(lng, lat, {"id": r["hydrant_id"], "cat": t if t in OLD_CATS else "其他", "type": t or None,
-                                         "county": c or None, "src": "taipei_water" if r["data_source"] == "datagov:128639" else "kaohsiung_fire"}))
-        grid[(int(lng / cell), int(lat / cell))].append((lng, lat))
-
-    def near_old(lng: float, lat: float) -> bool:
-        cx, cy = int(lng / cell), int(lat / cell)
-        for dx in (-1, 0, 1):
-            for dy in (-1, 0, 1):
-                for ox, oy in grid.get((cx + dx, cy + dy), []):
-                    if math.hypot((ox - lng) * 101_000, (oy - lat) * 110_800) < NEAR_M:
-                        return True
-        return False
-
-    by_zone: dict[int, list[tuple[str, float, float]]] = {3826: [], 3825: []}
-    meta: dict[str, tuple[str, str, str]] = {}
-    seen_rows: set[tuple[str, str, str, str]] = set()
-    exact_dup = 0
-    with zipfile.ZipFile(raw / "rb1_44642/prot7.zip") as zf:
-        for info in zf.infolist():
-            # 檔名編碼在 zip 裡不一致（非 UTF-8 旗標），改用表頭辨識縣市檔：第一欄是「所在縣市」
-            rd = csv.reader(io.TextIOWrapper(zf.open(info), encoding="utf-8-sig"))
-            if next(rd, [""])[0].strip() != "所在縣市":
-                continue
-            for row in rd:
-                cty, hid, x, y, code = (c.strip() for c in row[:5])
-                cty = cty.replace("台", "臺")
-                # 識別碼不唯一（80 組、249 列，多數座標不同；部分為空字串）→ 以列序當 id；完全相同的列只留一筆
-                sig = (cty, hid, x, y)
-                if sig in seen_rows:
-                    exact_dup += 1
-                    continue
-                seen_rows.add(sig)
-                key = f"TWC_{len(meta) + 1:06d}"
-                meta[key] = (cty, hid, code)
-                by_zone[3825 if cty == "澎湖縣" else 3826].append((key, float(x), float(y)))
-    coords = {**twd97_to_wgs84(by_zone[3826], 3826), **twd97_to_wgs84(by_zone[3825], 3825)}
-    skipped = collections.Counter()
-    per_code = collections.Counter()
-    for key, (cty, hid, code) in meta.items():
-        lng, lat = coords[key]
-        if not in_taiwan(lng, lat):
-            raise SystemExit(f"台水 {cty} {hid} 換算後落在台灣外 {lng},{lat}")
-        if cty in TWC_SKIP_COUNTIES:
-            skipped[f"{cty}（與高雄市消防局資料重疊，整份不收）"] += 1
-            continue
-        if near_old(lng, lat):
-            skipped[f"{cty}（{NEAR_M:.0f} m 內已有既有點）"] += 1
-            continue
-        per[("twc", cty)] += 1
-        per_code[code or "（空）"] += 1
-        cat, type_label = TWC_TYPE_CODES.get(code, ("其他", None))
-        if code and code not in TWC_TYPE_CODES:
-            raise SystemExit(f"台水 {cty} {hid} 種類編碼 {code!r} 不在對照表")
-        features.append(point(lng, lat, {"id": key, "cat": cat, "type": type_label, "type_code": code or None,
-                                         "twc_id": hid or None, "county": cty, "src": "twc"}))
-    print(f"[hydrants] 共 {len(features)}；台水完全重複列 {exact_dup}；略過 {dict(skipped)}")
-    print(f"  台水上圖各種類編碼：{dict(sorted(per_code.items()))}")
-    for k, v in sorted(per.items()):
-        print(f"  {k}: {v}")
-    tippecanoe_points(features, ROOT / "public/geo/fire_hydrants_national_v2.pmtiles", "fire_hydrants", 0, 12, 12)
+    with (analytics / "fire/hydrants/hydrants_national.csv").open(encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            props = {"id": r["hydrant_id"], "cat": r["type"] or "其他", "type": r["type_detail"] or r["type"] or None,
+                     "type_code": r["type_code"] or None, "county": r["county_name"], "district": r["town_name"],
+                     "src": HYDRANT_SRC[r["data_source"]]}
+            features.append(point(float(r["lng"]), float(r["lat"]), props))
+            per[r["county_name"]] += 1
+    print(f"[hydrants] 共 {len(features)}；{dict(per.most_common())}")
+    tippecanoe_points(features, ROOT / "public/geo/fire_hydrants_national_v3.pmtiles", "fire_hydrants", 0, 12, 12)
 
 
 # ── 3. 海嘯警報臺 ───────────────────────────────────────────────────────
