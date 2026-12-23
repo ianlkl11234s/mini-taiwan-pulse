@@ -994,6 +994,24 @@ export function setOverlayVisible(
   }
 }
 
+/**
+ * 執行 fn 期間，Mapbox 驗證新圖層時不必每次把整份樣式序列化一遍。
+ * `map.addLayer`／`addSource` 每次都先 `style.serialize()` 再驗證；開站一次加上千層就是平方級（實測主執行緒連續卡 5–8 秒）。
+ * 驗證照做、壞規格照樣只少那一層：單層驗證只讀樣式的頂層欄位與該層的 source，兩者照給，只省掉其他圖層。
+ * fn 必須同步；結束一定還原。期間 `map.getStyle().layers` 是空的：`addImage` 會同步觸發 `styledata`，監聽者不可在當下讀圖層清單。
+ * 沒有這些內部方法的引擎（MapLibre、升版後改名）直接執行。
+ */
+export function withLightStyleValidation(map: OverlayMap, fn: () => void): void {
+  const style = (map as { style?: any }).style;
+  if (typeof style?.serialize !== "function" || typeof style.getOwnSource !== "function" || !style.stylesheet) return fn();
+  const sources = new Proxy({}, { get: (_, id) => (typeof id === "string" ? style.getOwnSource(id)?.serialize() : undefined) });
+  const light = { ...style.stylesheet, sources, layers: [] };
+  const original = style.serialize;
+  style.serialize = () => light;
+  // 指回原方法，不用 delete：刪屬性會讓 V8 把整個 style 物件切到慢速模式，之後每次讀寫都變慢
+  try { fn(); } finally { style.serialize = original; }
+}
+
 /** 批量新增所有 overlays + 設定初始可見性 */
 export function addAllOverlays(
   map: OverlayMap,
@@ -1003,13 +1021,15 @@ export function addAllOverlays(
   params?: Record<string, number>,
   opts?: OverlayEngineOptions,
 ) {
-  for (const config of registry) {
-    if (opts?.deferJpHeightSources && isJpHeightManagedOverlay(config)) continue;
-    addOverlay(map, config, isDark, params, opts);
-    if (!isOverlayVisible(config, visibility, params)) {
-      setOverlayVisible(map, config, false, isDark, params);
+  withLightStyleValidation(map, () => {
+    for (const config of registry) {
+      if (opts?.deferJpHeightSources && isJpHeightManagedOverlay(config)) continue;
+      addOverlay(map, config, isDark, params, opts);
+      if (!isOverlayVisible(config, visibility, params)) {
+        setOverlayVisible(map, config, false, isDark, params);
+      }
     }
-  }
+  });
 }
 
 /**
