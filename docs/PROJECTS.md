@@ -49,6 +49,8 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 | 期限 | 事項 | 誰 | BACKLOG |
 |---|---|---|---|
 | 2026-12-24（09:30 後），再看一次 2026-12-26 | VM 排程修補（gis-agent-system #177，12-23 17:51 裝上）第一天：(1) `pulse_receipt.py list` 有 07:45 巡檢、09:07 審查、每小時 :20 監看說明的收據，巡檢 08:20 後變 `succeeded`；(2) 12-26 前沒有多出來的 `duplicate trigger ignored`；(3) `pulse-status` 仍寫「8 條觸發全部一致」。不對就照 `~/spatial-ai-lab/F/run.yjrhtWvj/out/ops/VM_ROLLOUT.md` 回退，備份 `~/.local/state/pulse-patrol/backup-20261223T095134Z` | Claude | VMOPS-1 |
+| 2026-12-24（23:54 後，或 Slack 先到） | VM 自動研究試跑「休閒農場」收結果：Slack `#pulse-新知` 有「[研究試跑]」摘要；`ssh delegate 'python3 ~/research-trial/tools/theme.py status'`；看 `runs/theme_leisure-farms/final/` 的全文、結論、總圖與反駁。整理給站主決定：收進地理發現題庫、改流程再試，或清掉 VM 的 `~/research-trial/`（清之前先問，裡面有試跑專用登入）。步驟在 `GIS/urban-intelligence-lab/HANDOFF.md` | Claude＋站主 | UILAB-1 |
+| 2026-12-26（05:30 後） | 新知雷達恢復：Nami PR #6 已於 12-24 合併，週六 05:00 應該開出新的 radar PR 並發 `#pulse-新知`，看板不再寫 `skipped: open radar PR` | Claude | UILAB-1 |
 | 2026-12-28（06:40 後），第二次 2027-01-04 | 「資料更新推播」影子比對：唯讀重算一次，不發通知，步驟在上述 `VM_ROLLOUT.md` 最後一節。連兩個週一一致才問站主要不要讓執行器接手 | Claude | VMOPS-1 |
 | 每週一次，下次 2026-12-30 | 每天的程式審查紀錄合進 master：從 `reports/code-review-20261118` 開整合分支再開 PR（gis-agent-system #179 是範例）。直接合會帶回 master 已清掉的衝突記號，合前先搜 `<<<<<<<` | Claude | VMOPS-1 |
 | 2026-12-23（03:00 歸檔後） | 桃園市自建水位站 taoyuan_water_level 第一天（collectors `41bf4923`，12-22 14:10 部署 pulse-host；gis-platform mig 594 已套用）：S3 `taoyuan_water_level/archives/2026-12-22.tar.gz` 存在；`GIS/_handoff/check-taoyuan-water.sh` 每 10 分鐘一輪、錯誤 0；隔天再看 03:58 清理排程 `cleanup-taoyuan-water-level` 成功 | Claude | CHK-1223 |
@@ -152,6 +154,7 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 | 開發系統與告警整併 | 🔵 | 北極星:開發系統 | 健檢完成（自動化清單 A1–A15）；11-09 branch protection、hook 修復；11-10：入口文件檢查（#997）、開場落後提示（#1003）、required `ci-ok`、7 repo Dependabot alerts、四個守門排程（#999）、pulse-data／MCP 補 CI、sql-lint L3（gp #238）、開場瘦身第一輪（52.9K→31.3K 字，模擬值） | `dependabot.yml` 已於 11-30 加入 5 個有 CI 的 repo；DEV-4 瘦身剩項；個人全域 CLAUDE.md（站主 11-30 決定維持現狀）；DEV-10～12（cwd 警告 hook 已於 11-30 關閉；CHANGELOG 凍結檢查 mini #1192 與 merge:develop 工具 #1195 已於 11-24 合 develop）；ASSET-1 215 檔補進 lock | BACKLOG G 群 | 2026-11-10 |
 | 任務看板試行 | 🔵 | 北極星:開發系統 | 私人 repo `pulse-board`＋GitHub Project 已建，領票指令 `~/.local/bin/ticket`；試行期 BACKLOG 仍是待辦正本，票上寫 BACKLOG ID | 試行一段時間再決定是否取代（2026-11-24 看板已有 117 張票，多為國家盤點票）；`ticket` 與看板狀態欄未同步見 BOARD-2 | BACKLOG BOARD-1／BOARD-2 | 2026-11-24 |
 | 資料來源追蹤一條龍（ADR-0018／0024） | 🟡 | 底線:資料正確 | 2026-11-19 步驟 1／2／3／5 上線：誤報修正與快照修復（pulse-data #126）、清單改比對我方基準 `_detect/baseline/`（#127；重發 11-18 清單：需要更新 0、待確認 200）、87 份補 runner（#128）、collector 執行收據（gp mig 558 已套正式 DB、collectors #210 已部署 pulse-host、pulse-data #129）；R2 舊紀錄金鑰已清。偵測維持雲端 routine＋HiCloud VM（不搬 Oracle） | 11-23 首輪確認（見有期限的事）→ 步驟 4 試點候選清單給站主挑（5–10 份可退版資料）→ 4b 靜態檔／Supabase 退版設計稿；後續 SRCT-1～4 | `../.gis-agent-system/projects/2026-11-18-source-tracking-phase2/PLAN.md`、`../.gis-agent-system/decisions/0024-source-tracking-and-change-log.md` | 2026-11-20 |
+| Urban Intelligence Lab（VM Agent 團隊重做） | ⚪ | 北極星:開發系統 | 2026-12-24 開私人 repo `urban-intelligence-lab`，放入現況盤點、構想、OpenAB 現況與自動研究原型；主 Agent 用 Nami、Slack 雙向、要比上次自動很多 | 新 session 先上網研究別人怎麼做，再給架構建議與第一版範圍 | `GIS/urban-intelligence-lab/HANDOFF.md`；BACKLOG UILAB-1 | 2026-12-24 |
 
 ### 多國圖層
 
