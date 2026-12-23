@@ -141,6 +141,8 @@ export interface PhField {
   /** 與此欄同值時不顯示（例：name_en 與 name 相同） */ unlessSameAs?: string;
   /** 去掉來源值開頭的行政代碼（例 BIG 的「.01  Cilacap」「33 Jawa Tengah」）；顯示格式化，資料本身不改 */
   stripCodePrefix?: boolean;
+  /** 值是以「、」串接的清單：英文介面改用逗號分隔 */
+  list?: boolean;
 }
 /** label：數值級距寫字串（等寬數字），文字分級寫 L3（隨語系、一般字型）。 */
 export interface PhSizeBands { prop: string; title: L3; bands: readonly { min: number; radius: number; label: string | L3 }[] }

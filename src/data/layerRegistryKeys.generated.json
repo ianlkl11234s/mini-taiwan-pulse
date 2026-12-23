@@ -22084,6 +22084,13 @@
   ]
  },
  {
+  "key": "usAntennaStructures",
+  "country": "US",
+  "datasets": [
+   "us_antenna_structures"
+  ]
+ },
+ {
   "key": "usBeachStations",
   "country": "US",
   "datasets": [
@@ -22109,6 +22116,13 @@
   "country": "US",
   "datasets": [
    "us_bridges"
+  ]
+ },
+ {
+  "key": "usCafesBars",
+  "country": "US",
+  "datasets": [
+   "us_cafes_bars"
   ]
  },
  {
@@ -22175,6 +22189,13 @@
   ]
  },
  {
+  "key": "usEnergyStarHotels",
+  "country": "US",
+  "datasets": [
+   "us_energy_star_hotels"
+  ]
+ },
+ {
   "key": "usFatalCrashes",
   "country": "US",
   "datasets": [
@@ -22193,6 +22214,13 @@
   "country": "US",
   "datasets": [
    "us_ferry_routes"
+  ]
+ },
+ {
+  "key": "usFinancialPoints",
+  "country": "US",
+  "datasets": [
+   "us_financial_points"
   ]
  },
  {
@@ -22224,6 +22252,13 @@
   ]
  },
  {
+  "key": "usFuneralServices",
+  "country": "US",
+  "datasets": [
+   "us_funeral_services"
+  ]
+ },
+ {
   "key": "usGradeCrossings",
   "country": "US",
   "datasets": [
@@ -22242,6 +22277,13 @@
   "country": "US",
   "datasets": [
    "us_highways"
+  ]
+ },
+ {
+  "key": "usHistoricPlaces",
+  "country": "US",
+  "datasets": [
+   "us_historic_places"
   ]
  },
  {
@@ -22270,6 +22312,13 @@
   "country": "US",
   "datasets": [
    "us_legislative_districts"
+  ]
+ },
+ {
+  "key": "usLodging",
+  "country": "US",
+  "datasets": [
+   "us_lodging"
   ]
  },
  {
@@ -22322,6 +22371,13 @@
   ]
  },
  {
+  "key": "usOpportunityZones",
+  "country": "US",
+  "datasets": [
+   "us_policy_zones"
+  ]
+ },
+ {
   "key": "usParks",
   "country": "US",
   "datasets": [
@@ -22333,6 +22389,13 @@
   "country": "US",
   "datasets": [
    "us_place_names"
+  ]
+ },
+ {
+  "key": "usPlacesOfWorship",
+  "country": "US",
+  "datasets": [
+   "us_places_of_worship"
   ]
  },
  {
@@ -22385,6 +22448,20 @@
   ]
  },
  {
+  "key": "usPublicServices",
+  "country": "US",
+  "datasets": [
+   "us_public_services"
+  ]
+ },
+ {
+  "key": "usQualifiedTracts",
+  "country": "US",
+  "datasets": [
+   "us_policy_zones"
+  ]
+ },
+ {
   "key": "usRailLines",
   "country": "US",
   "datasets": [
@@ -22399,10 +22476,24 @@
   ]
  },
  {
+  "key": "usRestaurants",
+  "country": "US",
+  "datasets": [
+   "us_restaurants"
+  ]
+ },
+ {
   "key": "usRoadlessAreas",
   "country": "US",
   "datasets": [
    "us_roadless_areas"
+  ]
+ },
+ {
+  "key": "usScenicByways",
+  "country": "US",
+  "datasets": [
+   "us_scenic_byways"
   ]
  },
  {

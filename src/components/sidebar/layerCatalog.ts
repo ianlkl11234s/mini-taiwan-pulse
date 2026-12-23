@@ -852,6 +852,9 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     "環境氣候",
     "林業",
     "廢棄物",
+    // 第 6～8 波
+    "觀光",
+    "宗教",
   ],
    GB: [
     // 英國（2026-10-29 英國第 0b 波；title 沿用台灣主題中文短名，與日本同名不衝突）
@@ -4684,6 +4687,7 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "都市紋理", layers: [fromManifest("usUrbanAreas")] },
       { title: "原住民族", layers: [fromManifest("usTribalAreas")] },
       { title: "選區", layers: [fromManifest("usLegislativeDistricts"), fromManifest("usPresident2024")] },
+      { title: "政策分區", layers: [fromManifest("usOpportunityZones"), fromManifest("usQualifiedTracts")] },
     ],
   },
   {
@@ -4762,6 +4766,7 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "墓區", layers: [fromManifest("usCemeteries")] },
+      { title: "殯葬服務", layers: [fromManifest("usFuneralServices")] },
     ],
   },
   {
@@ -4794,11 +4799,32 @@ const THEME_CATALOG: ThemeDef[] = [
     ],
   },
   {
+    title: "觀光",
+    country: "US",
+    defaultCollapsed: true,
+    groups: [
+      { title: "史蹟", layers: [fromManifest("usHistoricPlaces")] },
+      { title: "風景道", layers: [fromManifest("usScenicByways")] },
+      { title: "住宿", layers: [fromManifest("usLodging"), fromManifest("usEnergyStarHotels")] },
+      { title: "餐飲", layers: [fromManifest("usRestaurants"), fromManifest("usCafesBars")] },
+    ],
+  },
+  {
+    title: "宗教",
+    country: "US",
+    defaultCollapsed: true,
+    groups: [
+      { title: "禮拜場所", layers: [fromManifest("usPlacesOfWorship")] },
+    ],
+  },
+  {
     title: "基礎建設",
     country: "US",
     defaultCollapsed: true,
     groups: [
-      { title: "公共生活", layers: [fromManifest("usSnapRetailers")] },
+      { title: "公共生活", layers: [fromManifest("usSnapRetailers"), fromManifest("usPublicServices")] },
+      { title: "金融", layers: [fromManifest("usFinancialPoints")] },
+      { title: "通訊", layers: [fromManifest("usAntennaStructures")] },
     ],
   },
   {
@@ -8362,6 +8388,8 @@ const THEME_MACRO_GROUPS: Readonly<Record<ThemeScope, Readonly<Record<string, La
     "環境氣候": "environment",
     "林業": "environment",
     "廢棄物": "environment",
+    "觀光": "publicLife",
+    "宗教": "publicLife",
   },
   GU: {
     // 關島：大分類同印尼
@@ -9041,6 +9069,8 @@ const THEME_NAMES: Readonly<Record<ThemeScope, Readonly<Record<string, ThemeName
     "環境氣候": { zh: "環境氣候", sub: "Environment" },
     "林業": { zh: "林業", sub: "Forestry" },
     "廢棄物": { zh: "廢棄物", sub: "Waste" },
+    "觀光": { zh: "觀光", sub: "Tourism" },
+    "宗教": { zh: "宗教", sub: "Religion" },
   },
   GU: {
     "底圖": { zh: "底圖", sub: "Base Map" },

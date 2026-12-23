@@ -1694,5 +1694,18 @@
   "layer.usForestRoads": "林道",
   "layer.usProtectedAreas": "自然保護区",
   "layer.usCriticalHabitat": "重要生息地",
-  "layer.usSpeciesObservations": "郡別の生物観察件数"
+  "layer.usSpeciesObservations": "郡別の生物観察件数",
+  "layer.usOpportunityZones": "オポチュニティ・ゾーン",
+  "layer.usQualifiedTracts": "適格国勢調査区",
+  "layer.usHistoricPlaces": "国家歴史登録財",
+  "layer.usScenicByways": "ナショナル・シーニック・バイウェイ",
+  "layer.usLodging": "宿泊施設",
+  "layer.usEnergyStarHotels": "ENERGY STAR 認証ホテル",
+  "layer.usRestaurants": "レストラン",
+  "layer.usCafesBars": "カフェ・バー・ベーカリー",
+  "layer.usPublicServices": "公共サービス拠点",
+  "layer.usFinancialPoints": "銀行・信用組合・ATM",
+  "layer.usAntennaStructures": "アンテナ構造物",
+  "layer.usPlacesOfWorship": "礼拝施設",
+  "layer.usFuneralServices": "葬祭・火葬業者"
 }

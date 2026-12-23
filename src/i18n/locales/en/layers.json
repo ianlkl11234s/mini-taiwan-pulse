@@ -1694,5 +1694,18 @@
   "layer.usForestRoads": "Forest Roads",
   "layer.usProtectedAreas": "Protected Areas",
   "layer.usCriticalHabitat": "Critical Habitat",
-  "layer.usSpeciesObservations": "Species Records by County"
+  "layer.usSpeciesObservations": "Species Records by County",
+  "layer.usOpportunityZones": "Opportunity Zones",
+  "layer.usQualifiedTracts": "Qualified Census Tracts",
+  "layer.usHistoricPlaces": "Historic Places",
+  "layer.usScenicByways": "Scenic Byways",
+  "layer.usLodging": "Lodging",
+  "layer.usEnergyStarHotels": "ENERGY STAR Hotels",
+  "layer.usRestaurants": "Restaurants",
+  "layer.usCafesBars": "Cafes, Bars & Bakeries",
+  "layer.usPublicServices": "Public Service Sites",
+  "layer.usFinancialPoints": "Banks, Credit Unions & ATMs",
+  "layer.usAntennaStructures": "Antenna Structures",
+  "layer.usPlacesOfWorship": "Places of Worship",
+  "layer.usFuneralServices": "Funeral & Cremation Services"
 }

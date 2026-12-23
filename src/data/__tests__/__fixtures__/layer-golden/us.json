@@ -1,5 +1,5 @@
 {
-  "count": 68,
+  "count": 81,
   "gisLayers": {
     "usAdminBoundaries": {
       "layers": [
@@ -26,6 +26,12 @@
       ],
       "type": "usAmtrakRoutes"
     },
+    "usAntennaStructures": {
+      "layers": [
+        "us-antenna-structures-circle"
+      ],
+      "type": "usAntennaStructures"
+    },
     "usBeachStations": {
       "layers": [
         "us-beach-stations-circle"
@@ -49,6 +55,13 @@
         "us-bridges-circle"
       ],
       "type": "usBridges"
+    },
+    "usCafesBars": {
+      "layers": [
+        "us-bakery-others-circle",
+        "us-cafes-bars-circle"
+      ],
+      "type": "usCafesBars"
     },
     "usCampuses": {
       "layers": [
@@ -107,6 +120,12 @@
       ],
       "type": "usDams"
     },
+    "usEnergyStarHotels": {
+      "layers": [
+        "us-energy-star-hotels-circle"
+      ],
+      "type": "usEnergyStarHotels"
+    },
     "usFatalCrashes": {
       "layers": [
         "us-fatal-crashes-circle"
@@ -124,6 +143,12 @@
         "us-ferry-routes-line"
       ],
       "type": "usFerryRoutes"
+    },
+    "usFinancialPoints": {
+      "layers": [
+        "us-financial-points-circle"
+      ],
+      "type": "usFinancialPoints"
     },
     "usFireStations": {
       "layers": [
@@ -149,6 +174,12 @@
       ],
       "type": "usFuelStations"
     },
+    "usFuneralServices": {
+      "layers": [
+        "us-funeral-services-circle"
+      ],
+      "type": "usFuneralServices"
+    },
     "usGradeCrossings": {
       "layers": [
         "us-grade-crossings-circle"
@@ -166,6 +197,12 @@
         "us-highways-line"
       ],
       "type": "usHighways"
+    },
+    "usHistoricPlaces": {
+      "layers": [
+        "us-historic-places-circle"
+      ],
+      "type": "usHistoricPlaces"
     },
     "usHivCare": {
       "layers": [
@@ -192,6 +229,12 @@
         "us-legis-lower-fill"
       ],
       "type": "usLegislativeDistricts"
+    },
+    "usLodging": {
+      "layers": [
+        "us-lodging-circle"
+      ],
+      "type": "usLodging"
     },
     "usLongTermCare": {
       "layers": [
@@ -241,6 +284,12 @@
       ],
       "type": "usOilGas"
     },
+    "usOpportunityZones": {
+      "layers": [
+        "us-opportunity-zones-fill"
+      ],
+      "type": "usOpportunityZones"
+    },
     "usParks": {
       "layers": [
         "us-parks-fill"
@@ -252,6 +301,12 @@
         "us-place-names-circle"
       ],
       "type": "usPlaceNames"
+    },
+    "usPlacesOfWorship": {
+      "layers": [
+        "us-places-of-worship-circle"
+      ],
+      "type": "usPlacesOfWorship"
     },
     "usPolice": {
       "layers": [
@@ -298,6 +353,18 @@
       ],
       "type": "usProtectedAreas"
     },
+    "usPublicServices": {
+      "layers": [
+        "us-public-services-circle"
+      ],
+      "type": "usPublicServices"
+    },
+    "usQualifiedTracts": {
+      "layers": [
+        "us-qualified-tracts-fill"
+      ],
+      "type": "usQualifiedTracts"
+    },
     "usRailLines": {
       "layers": [
         "us-rail-lines-line"
@@ -312,11 +379,24 @@
       ],
       "type": "usRenewables"
     },
+    "usRestaurants": {
+      "layers": [
+        "us-fast-food-circle",
+        "us-restaurants-circle"
+      ],
+      "type": "usRestaurants"
+    },
     "usRoadlessAreas": {
       "layers": [
         "us-roadless-areas-fill"
       ],
       "type": "usRoadlessAreas"
+    },
+    "usScenicByways": {
+      "layers": [
+        "us-scenic-byways-line"
+      ],
+      "type": "usScenicByways"
     },
     "usSchoolDistricts": {
       "layers": [
@@ -590,6 +670,39 @@
         "valueText": "0.85"
       }
     ],
+    "usAntennaStructures": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "FCC 登記天線結構（141,254）",
+            "value": "antenna"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "antenna"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "usBeachStations": [
       {
         "label": "類別",
@@ -716,6 +829,54 @@
           "poor",
           "fair",
           "good"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usCafesBars": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "咖啡與飲料（85,882）",
+            "value": "coffee"
+          },
+          {
+            "label": "酒吧與酒廠（81,488）",
+            "value": "bar"
+          },
+          {
+            "label": "烘焙甜點（57,132）",
+            "value": "bakery"
+          },
+          {
+            "label": "其他餐飲（22,434）",
+            "value": "other_food"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "coffee",
+          "bar",
+          "bakery",
+          "other_food"
         ]
       },
       {
@@ -1103,6 +1264,39 @@
         "valueText": "1.0"
       }
     ],
+    "usEnergyStarHotels": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "能源認證旅館（615）",
+            "value": "es"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "es"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "usFatalCrashes": [
       {
         "label": "類別",
@@ -1222,6 +1416,54 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
+      }
+    ],
+    "usFinancialPoints": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "銀行分行（72,948）",
+            "value": "branch"
+          },
+          {
+            "label": "信用合作社（31,409）",
+            "value": "credit_union"
+          },
+          {
+            "label": "ATM（76,167）",
+            "value": "atm"
+          },
+          {
+            "label": "加密貨幣 ATM（60,282）",
+            "value": "crypto"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "branch",
+          "credit_union",
+          "atm",
+          "crypto"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "usFireStations": [
@@ -1427,6 +1669,44 @@
         "valueText": "1.0"
       }
     ],
+    "usFuneralServices": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "殯儀服務（27,974）",
+            "value": "funeral"
+          },
+          {
+            "label": "火化服務（954）",
+            "value": "cremation"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "funeral",
+          "cremation"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "usGradeCrossings": [
       {
         "label": "類別",
@@ -1550,6 +1830,59 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
+      }
+    ],
+    "usHistoricPlaces": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "建築物（63,348）",
+            "value": "building"
+          },
+          {
+            "label": "構造物（4,906）",
+            "value": "structure"
+          },
+          {
+            "label": "歷史街區（3,021）",
+            "value": "district"
+          },
+          {
+            "label": "遺址地點（1,445）",
+            "value": "site"
+          },
+          {
+            "label": "物件（462）",
+            "value": "object"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "building",
+          "structure",
+          "district",
+          "site",
+          "object"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "usHivCare": [
@@ -1744,6 +2077,69 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
+      }
+    ],
+    "usLodging": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "飯店（89,043）",
+            "value": "hotel"
+          },
+          {
+            "label": "汽車旅館（20,098）",
+            "value": "motel"
+          },
+          {
+            "label": "民宿（15,237）",
+            "value": "bnb"
+          },
+          {
+            "label": "度假村（8,138）",
+            "value": "resort"
+          },
+          {
+            "label": "旅店（2,066）",
+            "value": "inn"
+          },
+          {
+            "label": "青年旅館（875）",
+            "value": "hostel"
+          },
+          {
+            "label": "其他住宿（32,404）",
+            "value": "other_lodging"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "hotel",
+          "motel",
+          "bnb",
+          "resort",
+          "inn",
+          "hostel",
+          "other_lodging"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "usLongTermCare": [
@@ -2116,6 +2512,30 @@
         "valueText": "1.0"
       }
     ],
+    "usOpportunityZones": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "機會區（7,820）",
+            "value": "oz"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "oz"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
     "usParks": [
       {
         "label": "類別",
@@ -2188,6 +2608,69 @@
         "type": "multiSelect",
         "value": [
           "settlement"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usPlacesOfWorship": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "基督宗教（376,558）",
+            "value": "christian"
+          },
+          {
+            "label": "猶太會堂（3,433）",
+            "value": "jewish"
+          },
+          {
+            "label": "清真寺（2,479）",
+            "value": "muslim"
+          },
+          {
+            "label": "佛教（1,910）",
+            "value": "buddhist"
+          },
+          {
+            "label": "印度教（1,129）",
+            "value": "hindu"
+          },
+          {
+            "label": "錫克教（293）",
+            "value": "sikh"
+          },
+          {
+            "label": "其他或未分類（443）",
+            "value": "other_faith"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "christian",
+          "jewish",
+          "muslim",
+          "buddhist",
+          "hindu",
+          "sikh",
+          "other_faith"
         ]
       },
       {
@@ -2552,6 +3035,88 @@
         "valueText": "0.85"
       }
     ],
+    "usPublicServices": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "郵局（30,834）",
+            "value": "post"
+          },
+          {
+            "label": "市鎮政府（20,460）",
+            "value": "hall"
+          },
+          {
+            "label": "公共圖書館（16,742）",
+            "value": "library"
+          },
+          {
+            "label": "聯邦建物（租用）（5,970）",
+            "value": "fed_lease"
+          },
+          {
+            "label": "法院（3,653）",
+            "value": "court"
+          },
+          {
+            "label": "聯邦建物（自有）（1,523）",
+            "value": "fed_own"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "post",
+          "hall",
+          "library",
+          "fed_lease",
+          "court",
+          "fed_own"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usQualifiedTracts": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "加碼普查區 QCT（14,315）",
+            "value": "qct"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "qct"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
     "usRailLines": [
       {
         "label": "類別",
@@ -2710,6 +3275,44 @@
         "valueText": "1.0"
       }
     ],
+    "usRestaurants": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "餐廳（409,107）",
+            "value": "restaurant"
+          },
+          {
+            "label": "速食與簡餐（210,195）",
+            "value": "fast_food"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "restaurant",
+          "fast_food"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "usRoadlessAreas": [
       {
         "label": "類別",
@@ -2732,6 +3335,35 @@
           "r2001",
           "colorado",
           "idaho"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "usScenicByways": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "國家風景道（170）",
+            "value": "nsb"
+          },
+          {
+            "label": "全美公路（57）",
+            "value": "aar"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "nsb",
+          "aar"
         ]
       },
       {

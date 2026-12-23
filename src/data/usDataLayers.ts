@@ -1905,7 +1905,188 @@ export const US_WAVE5_SPECS: readonly UsLayerSpec[] = [
   },
 ];
 
-export const US_DATA_SPECS: readonly UsLayerSpec[] = [...US_BASE_SPECS, ...US_WAVE2_SPECS, ...US_WAVE34_SPECS, ...US_WAVE5_SPECS];
+// ═════════════════════════ 第 6 波（政策分區、觀光、餐飲、宗教、金融、通訊） ═════════════════════════
+
+const US_W67_PLACE_SOURCE = "Overture Maps Foundation, places (2026-12-16.0)";
+const US_W67_PLACE_URL = "https://docs.overturemaps.org/guides/places/";
+const OVERTURE_LICENSE = l3("逐筆授權（CDLA-Permissive-2.0、Apache-2.0、CC0-1.0）", "Per record (CDLA-Permissive-2.0, Apache-2.0, CC0-1.0)", "レコードごと（CDLA-Permissive-2.0、Apache-2.0、CC0-1.0）");
+const OVERTURE_NOTE = l3("Overture 彙整的店家與地點資料，不是官方名冊；有漏收與分類錯誤，不含即時營業狀態", "Business and place data compiled by Overture, not an official register; entries are missing or misclassified, and opening status is not live", "Overture がまとめた店舗・地点データで公的な名簿ではない。漏れや分類の誤りがあり、営業状況はリアルタイムではない");
+const PLACE_TAIL: readonly PhField[] = [{ prop: "source", label: l3("原始來源", "Original sources", "元データ"), list: true }, { prop: "license", label: l3("授權", "Licence", "ライセンス"), list: true, map: vmap([["美國聯邦政府作品", "U.S. government work", "米国政府の著作物"]]) }];
+const rowsCats = (rows: readonly (readonly [string, string, string, string, string, string])[]): readonly PhCat[] =>
+  rows.map(([id, v, color, n, en, ja]) => cat(id, [v], color, n ? `${v}（${n}）` : v, n ? `${en} (${n})` : en, n ? `${ja}（${n}）` : ja));
+const rowsMap = (rows: readonly (readonly [string, string, string, string, string, string])[]) => vmap(rows.map(([, v, , , en, ja]) => [v, en, ja] as const));
+
+const HISTORIC_ROWS = [
+  ["building", "建築物", "#f59e0b", "63,348", "Buildings", "建造物（建物）"],
+  ["structure", "構造物", "#38bdf8", "4,906", "Structures", "構造物"],
+  ["district", "歷史街區", "#c084fc", "3,021", "Historic districts", "歴史地区"],
+  ["site", "遺址地點", "#4ade80", "1,445", "Sites", "遺跡・史跡"],
+  ["object", "物件", "#f472b6", "462", "Objects", "記念物"],
+] as const;
+const CIVIC_ROWS = [
+  ["post", "郵局", "#38bdf8", "30,834", "Post offices", "郵便局"],
+  ["hall", "市鎮政府", "#f59e0b", "20,460", "City and town halls", "市町村役場"],
+  ["library", "公共圖書館", "#4ade80", "16,742", "Public libraries", "公共図書館"],
+  ["fed_lease", "聯邦建物（租用）", "#94a3b8", "5,970", "Federal buildings (leased)", "連邦施設（賃借）"],
+  ["court", "法院", "#f472b6", "3,653", "Courthouses", "裁判所"],
+  ["fed_own", "聯邦建物（自有）", "#c084fc", "1,523", "Federal buildings (owned)", "連邦施設（所有）"],
+] as const;
+const BYWAY_CATS: readonly PhCat[] = [
+  cat("nsb", ["NSB"], "#22d3ee", "國家風景道（170）", "National Scenic Byways (170)", "ナショナル・シーニック・バイウェイ（170）"),
+  cat("aar", ["AAR"], "#f59e0b", "全美公路（57）", "All-American Roads (57)", "オール・アメリカン・ロード（57）"),
+];
+const BYWAY_MAP = vmap([["NSB", "National Scenic Byway", "ナショナル・シーニック・バイウェイ", "國家風景道"], ["AAR", "All-American Road", "オール・アメリカン・ロード", "全美公路"]]);
+const LODGING_ROWS = [
+  ["hotel", "飯店", "#38bdf8", "89,043", "Hotels", "ホテル"],
+  ["motel", "汽車旅館", "#f97316", "20,098", "Motels", "モーテル"],
+  ["bnb", "民宿", "#f472b6", "15,237", "Bed and breakfasts", "B&B・民宿"],
+  ["resort", "度假村", "#facc15", "8,138", "Resorts", "リゾート"],
+  ["inn", "旅店", "#4ade80", "2,066", "Inns", "旅館（イン）"],
+  ["hostel", "青年旅館", "#c084fc", "875", "Hostels", "ホステル"],
+  ["other_lodging", "其他住宿", "#94a3b8", "32,404", "Other lodging", "その他の宿泊"],
+] as const;
+const FOOD_ROWS = [
+  ["restaurant", "餐廳", "#f97316", "409,107", "Restaurants", "レストラン"],
+  ["fast_food", "速食與簡餐", "#facc15", "210,195", "Fast food and casual", "ファストフード・軽食"],
+] as const;
+const CAFE_ROWS = [
+  ["coffee", "咖啡與飲料", "#d97706", "85,882", "Coffee and drinks", "カフェ・ドリンク"],
+  ["bar", "酒吧與酒廠", "#c084fc", "81,488", "Bars and breweries", "バー・醸造所"],
+  ["bakery", "烘焙甜點", "#f472b6", "57,132", "Bakeries and desserts", "ベーカリー・スイーツ"],
+  ["other_food", "其他餐飲", "#94a3b8", "22,434", "Other food", "その他の飲食"],
+] as const;
+const WORSHIP_ROWS = [
+  ["christian", "基督宗教", "#38bdf8", "376,558", "Christian", "キリスト教"],
+  ["jewish", "猶太會堂", "#facc15", "3,433", "Synagogues", "シナゴーグ"],
+  ["muslim", "清真寺", "#4ade80", "2,479", "Mosques", "モスク"],
+  ["buddhist", "佛教", "#f97316", "1,910", "Buddhist", "仏教"],
+  ["hindu", "印度教", "#f472b6", "1,129", "Hindu", "ヒンドゥー教"],
+  ["sikh", "錫克教", "#c084fc", "293", "Sikh", "シク教"],
+  ["other_faith", "其他或未分類", "#94a3b8", "443", "Other or unclassified", "その他・未分類"],
+] as const;
+const FUNERAL_ROWS = [
+  ["funeral", "殯儀服務", "#a78bfa", "27,974", "Funeral services", "葬祭業"],
+  ["cremation", "火化服務", "#f97316", "954", "Cremation services", "火葬業"],
+] as const;
+const MONEY_ROWS = [
+  ["branch", "銀行分行", "#38bdf8", "72,948", "Bank branches", "銀行支店"],
+  ["credit_union", "信用合作社", "#4ade80", "31,409", "Credit unions", "信用組合"],
+  ["atm", "ATM", "#facc15", "76,167", "ATMs", "ATM"],
+  ["crypto", "加密貨幣 ATM", "#f472b6", "60,282", "Crypto ATMs", "暗号資産 ATM"],
+] as const;
+const ZONE_OZ: readonly PhCat[] = [cat("oz", ["oz"], "#22d3ee", "機會區（7,820）", "Opportunity Zones (7,820)", "オポチュニティ・ゾーン（7,820）")];
+const ZONE_QCT: readonly PhCat[] = [cat("qct", ["qct"], "#f472b6", "加碼普查區 QCT（14,315）", "Qualified Census Tracts (14,315)", "適格国勢調査区 QCT（14,315）")];
+const TRACT_FIELDS: readonly PhField[] = [code("tract_geoid", "普查區代碼", "Census tract code", "国勢調査区コード"), ...COUNTY_FIELDS];
+const ZONE_OVERLAP = l3("同一普查區可同時是機會區與加碼普查區，兩層面積不可相加", "A tract can be both an Opportunity Zone and a Qualified Census Tract; do not add the two areas", "同じ調査区が両方に該当することがあり、2 層の面積は合算できない");
+
+export const US_WAVE6_SPECS: readonly UsLayerSpec[] = [
+  {
+    key: "usOpportunityZones", file: "us_policy_zones.pmtiles", sourceId: "us-opportunity-zones", srcMinzoom: 3, srcMaxzoom: 11, color: "#22d3ee", count: 7_820, fetchedAt: "2026-12-22", opacity: 0.85,
+    parts: [polygon("us-opportunity-zones-fill", "opportunity_zones", constGetter("oz"), { fillOpacity: 0.5, lowZoomHalo: { maxzoom: 7, width: [2, 1], blur: [1.5, 0.5], opacity: 0.8 } })],
+    cats: ZONE_OZ, title: { props: [], fallback: l3("機會區", "Opportunity Zone", "オポチュニティ・ゾーン") },
+    fields: [{ prop: "rural", label: l3("鄉村機會區", "Rural zone", "農村指定"), map: vmap([["Y", "Yes", "はい", "是"], ["N", "No", "いいえ", "否"]]), showMissing: true }, ...TRACT_FIELDS],
+    legendNotes: [l3("聯邦投資稅賦優惠指定區，使用 2010 年普查區界", "Federal tax-incentive investment areas, on 2010 census tract boundaries", "連邦の投資税制優遇の指定区域。2010 年の調査区境界"), ZONE_OVERLAP, US_SCOPE_NOTE],
+    popupNotes: [NEAREST], sourceOrg: "U.S. Department of Housing and Urban Development", sourceUrl: "https://hudgis-hud.opendata.arcgis.com/", license: US_LICENSE_PD, loading: loading("美國機會區載入中", "Loading U.S. Opportunity Zones", "米国のオポチュニティ・ゾーンを読み込み中"),
+  },
+  {
+    key: "usQualifiedTracts", file: "us_policy_zones.pmtiles", sourceId: "us-qualified-tracts", srcMinzoom: 3, srcMaxzoom: 11, color: "#f472b6", count: 14_315, fetchedAt: "2026-12-22", opacity: 0.85,
+    parts: [polygon("us-qualified-tracts-fill", "qualified_census_tracts", constGetter("qct"), { fillOpacity: 0.5, lowZoomHalo: { maxzoom: 7, width: [2, 1], blur: [1.5, 0.5], opacity: 0.8 } })],
+    cats: ZONE_QCT, title: { props: [], fallback: l3("低收入住宅加碼普查區", "Qualified Census Tract", "適格国勢調査区") },
+    fields: TRACT_FIELDS,
+    legendNotes: [l3("低收入住宅稅額抵減可加碼的普查區（2026 年度）", "Tracts eligible for a larger low-income housing tax credit (2026)", "低所得者向け住宅税額控除が上乗せされる調査区（2026 年度）"), ZONE_OVERLAP, US_SCOPE_NOTE],
+    popupNotes: [NEAREST], sourceOrg: "U.S. Department of Housing and Urban Development", sourceUrl: "https://hudgis-hud.opendata.arcgis.com/", license: US_LICENSE_PD, loading: loading("美國加碼普查區載入中", "Loading Qualified Census Tracts", "適格国勢調査区を読み込み中"),
+  },
+  {
+    key: "usHistoricPlaces", file: "us_historic_places.pmtiles", sourceId: "us-historic-places", srcMinzoom: 3, srcMaxzoom: 12, color: "#f59e0b", count: 73_182, fetchedAt: "2026-12-24",
+    parts: [point("us-historic-places-circle", "historic_places", 3, propGetter("category"), MEDIUM_DENSE)],
+    cats: rowsCats(HISTORIC_ROWS), title: { props: ["name"], fallback: l3("登錄史蹟", "Historic place", "登録史跡") },
+    fields: [txt("category", "類型", "Type", "種別", rowsMap(HISTORIC_ROWS)), year("listed_year", "列入年", "Year listed", "登録年"), txt("is_landmark", "國家歷史地標", "National Historic Landmark", "国定歴史建造物", YES_NO), code("ref_id", "登錄編號", "Reference number", "登録番号"), ...COUNTY_FIELDS],
+    legendNotes: [l3("國家史蹟名冊登錄點，多為示意位置，不代表範圍或入口；登錄不代表可參觀。同一案可能有多點", "National Register listings; points are mostly indicative, not boundaries or entrances. Listing does not mean public access, and one listing can have several points", "国家歴史登録財の地点。多くは目安の位置で範囲や入口ではない。登録は公開を意味せず、1 件に複数の点があることもある"), US_SCOPE_NOTE],
+    popupNotes: [NEAREST], sourceOrg: "National Park Service, National Register of Historic Places", sourceUrl: "https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer", license: US_LICENSE_PD, loading: loading("美國史蹟名冊載入中", "Loading U.S. historic places", "米国の登録史跡を読み込み中"),
+  },
+  {
+    key: "usScenicByways", file: "us_scenic_byways.pmtiles", sourceId: "us-scenic-byways", srcMinzoom: 3, srcMaxzoom: 11, color: "#22d3ee", count: 227, fetchedAt: "2026-12-22",
+    parts: [line("us-scenic-byways-line", "scenic_byways", propGetter("designation"), { lineWidth: { NSB: [1.4, 3], AAR: [1.8, 3.6] } })],
+    cats: BYWAY_CATS, title: { props: ["name"], fallback: l3("國家風景道", "Scenic byway", "風景街道") },
+    fields: [txt("designation", "指定類型", "Designation", "指定の種類", BYWAY_MAP), num("length_km", "長度", "Length", "延長", l3("公里", "km", "km"), 1), STATE_ONLY],
+    legendNotes: [l3("只含聯邦指定的風景道，不含州級；州欄是代表點所在州。部分路線含渡輪航段", "Federally designated byways only; the state shown is that of a representative point. Some routes include ferry segments", "連邦指定の路線のみ。州は代表点の所在州。フェリー区間を含む路線がある"), US_SCOPE_NOTE],
+    popupNotes: [], sourceOrg: "Federal Highway Administration", sourceUrl: "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/FHWA_ScenicByways_08042026_gdb/FeatureServer/0", license: US_LICENSE_PD, loading: loading("美國風景道載入中", "Loading U.S. scenic byways", "米国の風景街道を読み込み中"),
+  },
+  {
+    key: "usLodging", file: "us_lodging.pmtiles", sourceId: "us-lodging", srcMinzoom: 3, srcMaxzoom: 12, color: "#38bdf8", count: 167_861, fetchedAt: "2026-12-24",
+    parts: [point("us-lodging-circle", "lodging", 3, propGetter("category"), DENSE)],
+    cats: rowsCats(LODGING_ROWS), title: { props: ["name"], fallback: l3("住宿", "Lodging", "宿泊施設") },
+    fields: [txt("category", "類型", "Type", "種別", rowsMap(LODGING_ROWS)), num("confidence", "來源可信度", "Source confidence", "情報の信頼度", undefined, 2), ...COUNTY_FIELDS, ...PLACE_TAIL],
+    legendNotes: [OVERTURE_NOTE, l3("不代表合法登記旅宿；不含露營地、整棟出租民宅與滑雪場", "Not proof of a licensed business; campgrounds, whole-home rentals and ski areas are excluded", "合法な宿泊施設とは限らない。キャンプ場、一棟貸し、スキー場は含まない"), US_SCOPE_NOTE],
+    popupNotes: [NEAREST], sourceOrg: US_W67_PLACE_SOURCE, sourceUrl: US_W67_PLACE_URL, license: OVERTURE_LICENSE, loading: loading("美國住宿點位載入中", "Loading U.S. lodging", "米国の宿泊施設を読み込み中"),
+  },
+  {
+    key: "usEnergyStarHotels", file: "us_energy_star_hotels.pmtiles", sourceId: "us-energy-star-hotels", srcMinzoom: 3, srcMaxzoom: 12, color: "#4ade80", count: 615, fetchedAt: "2026-12-22",
+    parts: [point("us-energy-star-hotels-circle", "energy_star_hotels", 3, constGetter("es"))],
+    cats: [cat("es", ["es"], "#4ade80", "能源認證旅館（615）", "ENERGY STAR hotels (615)", "ENERGY STAR 認証ホテル（615）")], title: { props: ["name"], fallback: l3("能源認證旅館", "ENERGY STAR hotel", "省エネ認証ホテル") },
+    fields: [year("last_certified_year", "最近認證年", "Last certified", "直近の認証年"), num("years_certified", "認證年數", "Years certified", "認証年数"), txt("geocode_quality", "定位比對", "Geocode match", "位置の一致", vmap([["完全相符", "Exact", "完全一致"], ["近似相符", "Approximate", "近似一致"]])), ...COUNTY_FIELDS],
+    legendNotes: [l3("能源效率認證，不是環保標章；含歷年認證，未必現在仍有效。位置由地址推算", "An energy-efficiency certification, not an eco-label; past certifications are included and may have lapsed. Locations are geocoded from addresses", "省エネ性能の認証で環境ラベルではない。過去の認証を含み、現在も有効とは限らない。位置は住所から推定"), US_SCOPE_NOTE],
+    popupNotes: [NEAREST], sourceOrg: "U.S. EPA ENERGY STAR; U.S. Census Geocoder", sourceUrl: "https://www.energystar.gov/buildings/certified_buildings_and_plants", license: US_LICENSE_PD, loading: loading("美國能源認證旅館載入中", "Loading ENERGY STAR hotels", "省エネ認証ホテルを読み込み中"),
+  },
+  {
+    key: "usRestaurants", file: "us_restaurants.pmtiles", sourceId: "us-restaurants", srcMinzoom: 3, srcMaxzoom: 12, color: "#f97316", count: 619_302, fetchedAt: "2026-12-23",
+    parts: [point("us-fast-food-circle", "fast_food", 3, propGetter("category"), DENSE), point("us-restaurants-circle", "restaurants", 3, propGetter("category"), DENSE)],
+    cats: rowsCats(FOOD_ROWS), title: { props: ["name"], fallback: l3("餐飲店", "Restaurant", "飲食店") },
+    fields: [txt("category", "類型", "Type", "種別", rowsMap(FOOD_ROWS)), STATE_ONLY, ...PLACE_TAIL],
+    legendNotes: [OVERTURE_NOTE, l3("只收可信度 0.95 以上，實際店家多很多，不可拿來比較密度或完整度", "Only records with confidence 0.95 or higher; there are many more businesses, so do not use it to compare density or completeness", "信頼度 0.95 以上のみで実際の店舗はずっと多い。密度や網羅性の比較には使えない"), US_SCOPE_NOTE],
+    popupNotes: [], sourceOrg: US_W67_PLACE_SOURCE, sourceUrl: US_W67_PLACE_URL, license: OVERTURE_LICENSE, loading: loading("美國餐廳點位載入中", "Loading U.S. restaurants", "米国のレストランを読み込み中"),
+  },
+  {
+    key: "usCafesBars", file: "us_cafes_bars.pmtiles", sourceId: "us-cafes-bars", srcMinzoom: 3, srcMaxzoom: 12, color: "#d97706", count: 246_936, fetchedAt: "2026-12-23",
+    parts: [point("us-bakery-others-circle", "bakery_others", 3, propGetter("category"), DENSE), point("us-cafes-bars-circle", "cafes_bars", 3, propGetter("category"), DENSE)],
+    cats: rowsCats(CAFE_ROWS), title: { props: ["name"], fallback: l3("餐飲店", "Cafe or bar", "飲食店") },
+    fields: [txt("category", "類型", "Type", "種別", rowsMap(CAFE_ROWS)), STATE_ONLY, ...PLACE_TAIL],
+    legendNotes: [OVERTURE_NOTE, l3("只收可信度 0.95 以上，實際店家多很多，不可拿來比較密度或完整度", "Only records with confidence 0.95 or higher; there are many more businesses, so do not use it to compare density or completeness", "信頼度 0.95 以上のみで実際の店舗はずっと多い。密度や網羅性の比較には使えない"), US_SCOPE_NOTE],
+    popupNotes: [], sourceOrg: US_W67_PLACE_SOURCE, sourceUrl: US_W67_PLACE_URL, license: OVERTURE_LICENSE, loading: loading("美國咖啡酒吧點位載入中", "Loading U.S. cafes and bars", "米国のカフェ・バーを読み込み中"),
+  },
+  {
+    key: "usPublicServices", file: "us_public_services.pmtiles", sourceId: "us-public-services", srcMinzoom: 3, srcMaxzoom: 12, color: "#38bdf8", count: 79_182, fetchedAt: "2026-12-24",
+    parts: [point("us-public-services-circle", "public_services", 3, propGetter("category"), MEDIUM_DENSE)],
+    cats: rowsCats(CIVIC_ROWS), title: { props: ["name"], fallback: l3("公共服務據點", "Public service site", "公共サービス拠点") },
+    fields: [txt("category", "類型", "Type", "種別", rowsMap(CIVIC_ROWS)), txt("also_federal_building", "同時列於聯邦建物清冊", "Also a federal building", "連邦施設台帳にも掲載", YES_NO), ...COUNTY_FIELDS, { prop: "source", label: l3("原始來源", "Original source", "元データ") }],
+    legendNotes: [l3("多個來源併成，不是完整名冊；聯邦建物含租用大樓中的單位，可能與郵局、法院重複", "Combined from several sources, not a complete register; leased federal space may duplicate post offices and courthouses", "複数の情報源の統合で網羅的な名簿ではない。賃借の連邦施設は郵便局や裁判所と重複することがある"), US_SCOPE_NOTE],
+    popupNotes: [NEAREST], sourceOrg: "U.S. Geological Survey National Structures; IMLS Public Libraries Survey FY2023; U.S. General Services Administration", sourceUrl: "https://carto.nationalmap.gov/arcgis/rest/services/structures/MapServer", license: US_LICENSE_PD, loading: loading("美國公共服務據點載入中", "Loading U.S. public service sites", "米国の公共サービス拠点を読み込み中"),
+  },
+  {
+    key: "usFinancialPoints", file: "us_financial_points.pmtiles", sourceId: "us-financial-points", srcMinzoom: 3, srcMaxzoom: 12, color: "#38bdf8", count: 240_806, fetchedAt: "2026-12-24",
+    parts: [point("us-financial-points-circle", "financial_points", 3, propGetter("category"), DENSE)],
+    cats: rowsCats(MONEY_ROWS), title: { props: ["name"], fallback: l3("金融據點", "Financial service point", "金融拠点") },
+    fields: [txt("category", "類型", "Type", "種別", rowsMap(MONEY_ROWS)), ...COUNTY_FIELDS, ...PLACE_TAIL],
+    legendNotes: [l3("銀行分行取聯邦存款保險公司（FDIC）名冊；信用合作社與 ATM 取 Overture，不完整、不是官方名冊", "Bank branches come from the FDIC list; credit unions and ATMs come from Overture and are incomplete, not an official register", "銀行支店は FDIC の名簿、信用組合と ATM は Overture によるもので不完全、公的な名簿ではない"), l3("加密貨幣 ATM 依名稱分出，多為店內兌幣機，不是銀行提款機；不含券商與保險", "Crypto ATMs are identified by name; most are in-store exchange kiosks, not bank cash machines. Brokers and insurers are excluded", "暗号資産 ATM は名称で判別。多くは店内の交換機で銀行 ATM ではない。証券・保険は含まない"), US_SCOPE_NOTE],
+    popupNotes: [NEAREST], sourceOrg: "Federal Deposit Insurance Corporation; " + US_W67_PLACE_SOURCE, sourceUrl: US_W67_PLACE_URL, license: l3("逐筆授權（FDIC 為美國聯邦政府作品）", "Per record (FDIC data is a U.S. government work)", "レコードごと（FDIC は米国政府の著作物）"), loading: loading("美國金融據點載入中", "Loading U.S. financial points", "米国の金融拠点を読み込み中"),
+  },
+  {
+    key: "usAntennaStructures", file: "us_antenna_structures.pmtiles", sourceId: "us-antenna-structures", srcMinzoom: 3, srcMaxzoom: 12, color: "#c084fc", count: 141_254, fetchedAt: "2026-12-22",
+    parts: [point("us-antenna-structures-circle", "antenna_structures", 3, constGetter("antenna"), DENSE)],
+    cats: [cat("antenna", ["antenna"], "#c084fc", "FCC 登記天線結構（141,254）", "FCC-registered antenna structures (141,254)", "FCC 登録のアンテナ構造物（141,254）")], title: { props: [], fallback: l3("天線結構", "Antenna structure", "アンテナ構造物") },
+    fields: [num("height_m", "高度", "Height", "高さ", METRE, 1), year("built_year", "建造年", "Year built", "建設年"), code("structure_type", "結構類型代碼", "Structure type code", "構造種別コード"), ...COUNTY_FIELDS],
+    legendNotes: [l3("需向航空主管機關通報的高塔登記（行動通訊、廣播、微波等），不是廣播電台名單，也不含矮天線", "Towers that require aviation notification (mobile, broadcast, microwave and more); not a list of radio stations, and short antennas are excluded", "航空当局への届出が必要な鉄塔の登録（携帯、放送、マイクロ波など）。放送局の名簿ではなく、低いアンテナは含まない"), US_SCOPE_NOTE],
+    popupNotes: [NEAREST], sourceOrg: "Federal Communications Commission, Antenna Structure Registration", sourceUrl: "https://data.fcc.gov/download/pub/uls/complete/r_tower.zip", license: US_LICENSE_PD, loading: loading("美國天線結構載入中", "Loading U.S. antenna structures", "米国のアンテナ構造物を読み込み中"),
+  },
+  {
+    key: "usPlacesOfWorship", file: "us_places_of_worship.pmtiles", sourceId: "us-places-of-worship", srcMinzoom: 3, srcMaxzoom: 12, color: "#38bdf8", count: 386_245, fetchedAt: "2026-12-24",
+    parts: [point("us-places-of-worship-circle", "places_of_worship", 3, propGetter("category"), DENSE)],
+    cats: rowsCats(WORSHIP_ROWS), title: { props: ["name"], fallback: l3("禮拜場所", "Place of worship", "礼拝施設") },
+    fields: [txt("category", "宗教（來源分類）", "Religion (source category)", "宗教（情報源の分類）", rowsMap(WORSHIP_ROWS)), ...COUNTY_FIELDS, ...PLACE_TAIL],
+    legendNotes: [OVERTURE_NOTE, l3("只收可信度 0.8 以上的禮拜場所；宗派由來源分類推定，不含宗教團體辦公室與宗教學校", "Places of worship with confidence 0.8 or higher; religion is inferred from the source category, and religious offices and schools are excluded", "信頼度 0.8 以上の礼拝施設。宗教は情報源の分類からの推定で、団体事務所や宗教学校は含まない"), US_SCOPE_NOTE],
+    popupNotes: [NEAREST], sourceOrg: US_W67_PLACE_SOURCE, sourceUrl: US_W67_PLACE_URL, license: OVERTURE_LICENSE, loading: loading("美國禮拜場所載入中", "Loading U.S. places of worship", "米国の礼拝施設を読み込み中"),
+  },
+  {
+    key: "usFuneralServices", file: "us_funeral_services.pmtiles", sourceId: "us-funeral-services", srcMinzoom: 3, srcMaxzoom: 12, color: "#a78bfa", count: 28_928, fetchedAt: "2026-12-24",
+    parts: [point("us-funeral-services-circle", "funeral_services", 3, propGetter("category"), MEDIUM_DENSE)],
+    cats: rowsCats(FUNERAL_ROWS), title: { props: ["name"], fallback: l3("殯葬業者", "Funeral business", "葬祭業者") },
+    fields: [txt("category", "類型", "Type", "種別", rowsMap(FUNERAL_ROWS)), num("confidence", "來源可信度", "Source confidence", "情報の信頼度", undefined, 2), ...COUNTY_FIELDS, ...PLACE_TAIL],
+    legendNotes: [OVERTURE_NOTE, l3("墓園不在本層（見「墓區」圖層）", "Cemeteries are not in this layer (see Cemeteries)", "墓地はこのレイヤーに含まない（「墓地」レイヤーを参照）"), US_SCOPE_NOTE],
+    popupNotes: [NEAREST], sourceOrg: US_W67_PLACE_SOURCE, sourceUrl: US_W67_PLACE_URL, license: OVERTURE_LICENSE, loading: loading("美國殯葬業者載入中", "Loading U.S. funeral businesses", "米国の葬祭業者を読み込み中"),
+  },
+];
+
+export const US_DATA_SPECS: readonly UsLayerSpec[] = [...US_BASE_SPECS, ...US_WAVE2_SPECS, ...US_WAVE34_SPECS, ...US_WAVE5_SPECS, ...US_WAVE6_SPECS];
 export const US_SPEC_BY_KEY: Readonly<Record<UsDataKey, UsLayerSpec>> = Object.fromEntries(US_DATA_SPECS.map((s) => [s.key, s])) as Record<UsDataKey, UsLayerSpec>;
 
 // ═════════════════════════ 圖層來源表（「說明・來源」） ═════════════════════════
