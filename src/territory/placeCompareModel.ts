@@ -61,7 +61,7 @@ function compareTable(id: TableId, a: PlaceSide, b: PlaceSide, ctx: ProfileCtx):
   if (!head) return null;
   let rows: CompareRow[];
   if (id === "dist" || id === "livestock") {
-    rows = (id === "dist" ? DIST_IDS : LIVESTOCK_IDS).flatMap((k) => compareRow(k, a, b, ctx) ?? []);
+    rows = (id === "dist" ? DIST_IDS : [...LIVESTOCK_IDS, "pig_registry"]).flatMap((k) => compareRow(k, a, b, ctx) ?? []);
   } else {
     const cell = (t: typeof ta, k: string): CompareCell => {
       const r = t?.rows.find((x) => x.id === k);
