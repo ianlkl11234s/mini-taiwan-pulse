@@ -637,7 +637,7 @@ export const LAYER_INDEX = {
   "guTransitStops": {"country":"GU","name":{"zh":"大眾運輸站點","alt":"Transit Stops"},"section":{"theme":"交通","group":"場站"},"color":"#f59e0b","icon":"Bus","expandable":true,"click":1895},
   "guTransportHubs": {"country":"GU","name":{"zh":"機場與港口","alt":"Airports & Ports"},"section":{"theme":"交通","group":"樞紐節點"},"color":"#38bdf8","icon":"Plane","expandable":true,"click":1896},
   "guTriManufacturing": {"country":"GU","name":{"zh":"有毒物質申報設施","alt":"TRI Facilities"},"section":{"theme":"工商登記","group":"製造業"},"color":"#c084fc","icon":"Factory","expandable":true,"click":1955},
-  "guTsunamiWarning": {"country":"GU","name":{"zh":"海嘯避難集合點","alt":"Tsunami Assembly Points"},"section":{"theme":"災害","group":"海嘯"},"color":"#4ade80","icon":"WavesHorizontal","expandable":true,"click":1910},
+  "guTsunamiWarning": {"country":"GU","name":{"zh":"海嘯集合點與疏散區","alt":"Tsunami Assembly & Zones"},"section":{"theme":"災害","group":"海嘯"},"color":"#f97316","icon":"WavesHorizontal","expandable":true,"click":1910},
   "guUasFacilityMap": {"country":"GU","name":{"zh":"無人機飛行高度上限","alt":"Drone Altitude Ceilings"},"section":{"theme":"交通","group":"空域"},"color":"#facc15","icon":"PlaneTakeoff","expandable":true,"click":1920},
   "guUrbanAreas": {"country":"GU","name":{"zh":"都市區範圍","alt":"Urban Areas"},"section":{"theme":"人口社經","group":"都市紋理"},"color":"#c084fc","icon":"LayoutGrid","expandable":true,"click":1923},
   "guWastewater": {"country":"GU","name":{"zh":"污水處理廠","alt":"Wastewater Plants"},"section":{"theme":"水資源","group":"污水"},"color":"#38bdf8","icon":"Droplet","expandable":true,"click":1929},

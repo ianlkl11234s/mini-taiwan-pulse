@@ -431,7 +431,8 @@
     },
     "guTsunamiWarning": {
       "layers": [
-        "gu-tsunami-assembly-circle"
+        "gu-tsunami-assembly-circle",
+        "gu-tsunami-zones-fill"
       ],
       "type": "guTsunamiWarning"
     },
@@ -1845,6 +1846,10 @@
             "value": "open"
           },
           {
+            "label": "一類禁止、另一類限制",
+            "value": "mixed"
+          },
+          {
             "label": "限制不明",
             "value": "unknown"
           },
@@ -1859,6 +1864,7 @@
           "com_ban",
           "limited",
           "open",
+          "mixed",
           "unknown",
           "czm"
         ]
@@ -3177,11 +3183,16 @@
           {
             "label": "海嘯避難集合點",
             "value": "assembly"
+          },
+          {
+            "label": "疏散區",
+            "value": "evac"
           }
         ],
         "type": "multiSelect",
         "value": [
-          "assembly"
+          "assembly",
+          "evac"
         ]
       },
       {
