@@ -139,6 +139,7 @@ import { useLayerGates, loadLayerGates, isLayerLocked } from "./lib/layerGates";
 import { FeatureInfoPanel } from "./components/FeatureInfoPanel";
 import { TerritoryCard } from "./territory/TerritoryCard";
 import { TerritoryPanel } from "./territory/TerritoryPanel";
+import { TownProfileMap, TownProfilePanel, useTownProfilePreload } from "./territory/LazyTownProfile";
 import { railPalette, RailThemeContext } from "./components/sidebar/railTheme";
 import { territoryStore, useTerritory } from "./territory/territoryStore";
 import { useTerritoryGridLayer } from "./territory/useTerritoryGridLayer";
@@ -162,9 +163,7 @@ import { layerParamsForUrl, resolveUrlLayerParams } from "./lib/urlLayerParams";
 import { statisticsDefaultOpacity } from "./data/statisticsVisuals";
 import { regionalStatisticsStore } from "./state/regionalStatisticsStore";
 import { STATISTICS_RENDER_KEYS, isStatisticsRenderLayer } from "./data/regionalStatisticsRecipes";
-const TownProfilePanel = lazy(() => import("./territory/TownProfile").then((m) => ({ default: m.TownProfilePanel })));
 const PlaceCompare = lazy(() => import("./territory/PlaceCompare"));
-const TownProfileMap = lazy(() => import("./territory/TownProfile"));
 const LegendPanel = lazy(() => import("./components/LegendPanel").then(({ LegendPanel }) => ({ default: LegendPanel })));
 import { LoadingStatus } from "./components/LoadingStatus";
 import { CountryViewportHint } from "./components/CountryViewportHint";
@@ -1461,6 +1460,7 @@ export default function App() {
   useTerritoryGridLayer(mapRef, mapStyleId, isDarkTheme);
   // 領土卡與停靠 popup 互斥：後開的關掉前一個。同一次點擊兩邊都開（點到格子上方的點位）時保留 popup：點位是更具體的目標
   const { selected: territorySelected, open: territoryOpen, activeKey: territoryActiveKey, profileCode: territoryProfileCode } = useTerritory();
+  useTownProfilePreload();
   const exclusivePrevRef = useRef<{ fi: unknown; ts: unknown }>({ fi: null, ts: null });
   useEffect(() => {
     const prev = exclusivePrevRef.current;
@@ -3518,7 +3518,7 @@ export default function App() {
                       <div style={territoryProfileCode ? { height: 0, overflow: "hidden", visibility: "hidden" } : { display: "contents" }}>
                         <TerritoryPanel isDark={isDarkTheme} onClose={() => territoryStore.setOpen(false)} />
                       </div>
-                      {territoryProfileCode && <Suspense fallback={null}><TownProfilePanel isDark={isDarkTheme} variant="sheet" /></Suspense>}
+                      {territoryProfileCode && <TownProfilePanel isDark={isDarkTheme} variant="sheet" />}
                     </div>
                   </RailThemeContext.Provider>
                 )}
@@ -3950,13 +3950,11 @@ export default function App() {
           {!placesCompareActive && <TerritoryCard isDark={isDarkTheme} />}
           {/* 鄉鎮檔案：開著時輪廓卡讓位，大面板停靠在同一欄（手機改放底部面板） */}
           {territoryOpen && territoryProfileCode && !isMobile && !placesCompareActive && (
-            <Suspense fallback={null}><TownProfilePanel isDark={isDarkTheme} variant="desktop" /></Suspense>
+            <TownProfilePanel isDark={isDarkTheme} variant="desktop" />
           )}
         </div>
         {territoryOpen && territoryProfileCode && !placesCompareActive && (
-          <Suspense fallback={null}>
-            <TownProfileMap mapRef={mapRef} styleId={mapStyleId} isDark={isDarkTheme} isMobile={isMobile} />
-          </Suspense>
+          <TownProfileMap mapRef={mapRef} styleId={mapStyleId} isDark={isDarkTheme} isMobile={isMobile} />
         )}
         {privateUiFeatureInfo && (
           // popup 優先保留自身高度，圖例吃剩下的空間（圖例 flexShrink 較大，先縮）；
