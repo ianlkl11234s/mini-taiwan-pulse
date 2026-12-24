@@ -64,11 +64,11 @@ export function DetailView({ state, retry, code, theme, isDark, children }: { st
 }
 
 /** 圖表位置：進到畫面才載入圖表資料 */
-export function DetailSlot({ code, theme, isDark, children }: { code: string; theme: FeaturePalette; isDark: boolean; children: (d: TownDetail | null, file: TownDetailsFile) => ReactNode }) {
+export function DetailSlot({ code, theme, isDark, className, children }: { className?: string; code: string; theme: FeaturePalette; isDark: boolean; children: (d: TownDetail | null, file: TownDetailsFile) => ReactNode }) {
   const T = useTerritoryText();
   const [ref, seen] = useSeen();
   const { state, retry } = useTownDetails(seen, T.profileDetailLoadingLabel);
-  return <div ref={ref} className="tp-detail"><DetailView state={state} retry={retry} code={code} theme={theme} isDark={isDark}>{children}</DetailView></div>;
+  return <div ref={ref} className={className ? `tp-detail ${className}` : "tp-detail"}><DetailView state={state} retry={retry} code={code} theme={theme} isDark={isDark}>{children}</DetailView></div>;
 }
 
 // ── 圖 ────────────────────────────────────────────────────────────
@@ -240,7 +240,7 @@ function ClosureChart({ detail, theme, isDark }: { detail: TownDetail | null; th
 
 /** 停班天數列下的逐年小圖 */
 export function ClosureSpark({ code, theme, isDark }: { code: string; theme: FeaturePalette; isDark: boolean }) {
-  return <DetailSlot code={code} theme={theme} isDark={isDark}>{(d) => <ClosureChart detail={d} theme={theme} isDark={isDark} />}</DetailSlot>;
+  return <DetailSlot code={code} theme={theme} isDark={isDark} className="tp-slot-closure">{(d) => <ClosureChart detail={d} theme={theme} isDark={isDark} />}</DetailSlot>;
 }
 
 // ── 總統選舉三屆折線（只畫黨名與得票率；顏色是中性類別色，避開藍綠，不代表立場）──
@@ -304,7 +304,7 @@ export function BlockView({ block, code, theme, isDark, lang, fmt, fmtCount, fmt
         {block.footnotes && block.footnotes.length > 0 && <NoteButton open={note.open} id={note.id} onToggle={note.toggle} name={block.title} color={theme.textDim} />}
       </div>
       {block.caption && <div className="tp-rownote" style={{ color: theme.textDefault }}>{block.caption}</div>}
-      <DetailSlot code={code} theme={theme} isDark={isDark}>
+      <DetailSlot code={code} theme={theme} isDark={isDark} className={block.id === "climate" ? "tp-slot-climate" : undefined}>
         {(d, file) => block.id === "climate" ? <ClimateChart detail={d} name={block.title} theme={theme} isDark={isDark} fmt={fmtCount} />
           : block.id === "poptrend" ? ([["pop", T.profileTrendPop, fmtCount], ["old_pct", T.profileTrendOld, (v: number) => `${fmt(v)}%`]] as const).map(([k, label, f]) => (
               <div key={k} data-trend={k}>
