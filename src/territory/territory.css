@@ -121,8 +121,7 @@
 .tp-row .tp-info { padding: var(--space-sm); margin-left: 0; }
 .tp-year { margin-left: var(--space-sm); font-size: var(--font-xs); white-space: nowrap; }
 .tp-reason, .tp-rownote { font-size: var(--font-md); line-height: 1.5; padding: var(--space-xs) 0; }
-/* 只有日文需要：繁中套 balance 會把詞拆開（例：補／習班） */
-:lang(ja) .tp-reason, :lang(ja) .tp-label { text-wrap: balance; }
+.tp-reason, .tp-label { text-wrap: balance; }
 .tp-sub { white-space: pre-line; }
 /* 圖表載入前先留高度（依圖的長寬比），下面的按鈕才不會在點下去時跳開 */
 .tp-slot-closure { aspect-ratio: 340 / 92; }
