@@ -80,4 +80,9 @@ describe.skipIf(!HAS)("鄉鎮檔案第 8 批丙：實際資料（本機有檔才
     expect(rowOf("臺北市中山區", "fault_dist_km", "en").sub).toContain("Sanchiao Fault");
     expect(rowOf("臺北市中山區", "fault_dist_km", "ja").sub).toContain("山腳斷層");
   });
+
+  it("網站讀的索引檔帶斷層英文名", () => {
+    const index = JSON.parse(readFileSync(DATA.replace(".json", "_index.json"), "utf8")) as { _schema: { fault_names?: Record<string, unknown> } };
+    expect(index._schema.fault_names?.["山腳斷層"]).toMatchObject({ en: "Sanchiao Fault" });
+  });
 });

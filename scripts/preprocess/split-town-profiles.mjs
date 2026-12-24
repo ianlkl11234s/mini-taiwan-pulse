@@ -17,7 +17,7 @@ import { join } from "node:path";
 export const TAG = "20261224";
 const DIR = join(fileURLToPath(new URL("../..", import.meta.url)), "public/geo/h3_territory");
 
-const SCHEMA_KEEP = ["n_towns", "scores_order", "aspects2_text", "aspects4_names", "aspects6_names", "aspects7_names", "industry_div"];
+const SCHEMA_KEEP = ["n_towns", "scores_order", "aspects2_text", "aspects4_names", "aspects6_names", "aspects7_names", "fault_names", "industry_div"];
 const INDICATOR_KEEP = ["zh", "en", "ja", "unit", "decimals", "direction", "aux"];
 const ASPECT_KEEP = ["zh", "en", "ja", "unit", "unit_en", "unit_ja", "decimals", "kind", "year", "formula", "formula_en", "formula_ja", "ranked"];
 const BRIEF = ["co", "tw", "en", "ty", "sim", "bbox"];

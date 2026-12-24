@@ -177,7 +177,8 @@ describe.skipIf(!HAS_DATA)("鄉鎮檔案：十一段改版前後的顯示值", (
         for (const r of rowsOf(sec)) out.push(...(r.list ?? []).map((i) => i.sub ?? ""), r.sub ?? "", r.name, r.list ? "" : r.value ?? "", r.unit, r.year ?? "", r.missing ?? "", r.rank ?? "", r.rankTitle ?? "", r.hint ?? "", ...r.notes);
       }
       // 斷層名同清單名稱：專有名詞
-      const faults = ["seismic_sds", "fault_zone_pct"].flatMap((k) => ((town.asp?.[k]?.x as { faults?: string[] } | undefined)?.faults ?? [])).concat((town.asp?.fault_dist_km?.x as { fault?: string } | undefined)?.fault ?? []).concat((town.asp?.hot35_station_days?.x as { station?: string } | undefined)?.station ?? []).sort((a, b) => b.length - a.length);
+      // 斷層名英文走資料端對照（不剝除），日文維持中文
+      const faults = (ctx.lang === "en" ? [] as string[] : ["seismic_sds", "fault_zone_pct"].flatMap((k) => ((town.asp?.[k]?.x as { faults?: string[] } | undefined)?.faults ?? [])).concat((town.asp?.fault_dist_km?.x as { fault?: string } | undefined)?.fault ?? [])).concat((town.asp?.hot35_station_days?.x as { station?: string } | undefined)?.station ?? []).sort((a, b) => b.length - a.length);
       return out.map((s) => faults.reduce((acc, f) => acc.split(f).join("").split("、").join(""), s));
     };
 
