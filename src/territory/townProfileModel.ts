@@ -217,6 +217,19 @@ export function rankLabel(ctx: Pick<ProfileCtx, "t" | "lang" | "schema">, id: st
 }
 
 /**
+ * 育兒條件清單裡沒有橫條的題（town_details.child_pos＝[位置, 由高到低名次, 有值數]）的名次文字，用同一個 rankLabel。
+ * child_pos 沒帶並列數：同名次的鄉鎮就是並列（全縣市數字的題數縣市）。位置是資料端的並列中點百分位，和既有橫條相同。
+ */
+export function childRankText(ctx: Pick<ProfileCtx, "t" | "lang">, towns: Record<string, { child_pos?: Record<string, [number, number, number] | null> | null }>, code: string, id: string): string | null {
+  const p = towns[code]?.child_pos?.[id];
+  if (!p) return null;
+  const same = Object.keys(towns).filter((c) => towns[c]!.child_pos?.[id]?.[1] === p[1]);
+  const tie = id === "nanny_ratio_cty" ? new Set(same.map((c) => c.slice(0, 5))).size : same.length;
+  // 值本身只用來分 0／非 0；清單只對非 0 的值顯示位置
+  return rankLabel({ ...ctx, schema: { indicators: {} } as ProfileCtx["schema"] }, id, [1, p[1], p[2], p[0], null, null, tie]).text;
+}
+
+/**
  * 數字文字（列與句子共用，小數位只在這裡決定）：值剛好 0 寫「0」；不是 0 但四捨五入後顯示成 0 的寫「<最小值」
  * （人口變化的極小正負值寫「±<0.1」）。
  */

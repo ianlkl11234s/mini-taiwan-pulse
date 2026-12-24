@@ -4,7 +4,7 @@
  * 顏色：類別色取 MAP_CATEGORICAL（設計規範的類別無語意色盤，色弱安全），折線用 accent；組成只給占比、不給等級。
  */
 import { useLocale } from "../state/localeStore";
-import { ordinalEn } from "./townProfileModel";
+import { childRankText } from "./townProfileModel";
 import { NoteBody, NoteButton, useNoteToggle } from "./TownProfileNotes";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import type { FeaturePalette } from "../components/featureInfo/featureTheme";
@@ -280,16 +280,17 @@ function CompanyChart({ detail, theme, isDark, fmt }: { detail: TownDetail | nul
 /** 不排名的育兒條件題：全台位置（圖表資料的 child_pos）。值是 0 或沒有資料時不寫名次 */
 export function ChildPosition({ code, id, theme, isDark }: { code: string; id: string; theme: FeaturePalette; isDark: boolean }) {
   const T = useTerritoryText();
-  const { active } = useLocale();
+  const { active, t } = useLocale();
   return (
     <DetailSlot code={code} theme={theme} isDark={isDark} className="tp-slot-pos">
-      {(d) => {
+      {(d, file) => {
         const p = d?.child_pos?.[id];
-        if (!p) return null;
+        const rank = childRankText({ t, lang: active === "en" ? "en" : active === "ja" ? "ja" : "zh-TW" }, file.towns, code, id);
+        if (!p || !rank) return null;
         return (
           <div className="tp-meter" data-pos={id}>
             <span className="tp-track" aria-hidden style={{ background: theme.bgStrong }}><i className="tp-tick" style={{ background: theme.textMuted }} /><i className="tp-dot" style={{ left: `${p[0] * 100}%` }} /></span>
-            <div className="tp-rownote" style={{ color: theme.textMuted }}>{T.profileChildPos(id === "nanny_ratio_cty", active === "en" ? ordinalEn(p[1]) : String(p[1]), p[2])}</div>
+            <div className="tp-rownote" style={{ color: theme.textMuted }}>{T.profileChildPos(id === "nanny_ratio_cty", rank, p[2])}</div>
           </div>
         );
       }}

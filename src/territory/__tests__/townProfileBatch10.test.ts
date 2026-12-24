@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { translate } from "../../i18n/translate";
-import { buildBlock, buildRow, buildSections, rowsOf, type ProfileCtx, type TownProfilesFile } from "../townProfileModel";
+import { buildBlock, buildRow, childRankText, buildSections, rowsOf, type ProfileCtx, type TownProfilesFile } from "../townProfileModel";
 import { townHighlights } from "../townProfileHighlights";
 import { CHILD_IDS, SECTION_DEFS } from "../townProfileSections";
 
@@ -84,5 +84,14 @@ describe.skipIf(!HAS)("鄉鎮檔案第 8 批丙：實際資料（本機有檔才
   it("網站讀的索引檔帶斷層英文名", () => {
     const index = JSON.parse(readFileSync(DATA.replace(".json", "_index.json"), "utf8")) as { _schema: { fault_names?: Record<string, unknown> } };
     expect(index._schema.fault_names?.["山腳斷層"]).toMatchObject({ en: "Sanchiao Fault" });
+  });
+
+  it("育兒條件的位置文字和其他中性題同一套：高／低／並列", () => {
+    const details = JSON.parse(readFileSync(DATA.replace("town_profiles", "town_details"), "utf8")) as { towns: Parameters<typeof childRankText>[1] };
+    const codeOf = (name: string) => Object.keys(file.towns).find((c) => file.towns[c]!.co + file.towns[c]!.tw === name)!;
+    const text = (name: string, id: string, lang: "zh-TW" | "en" = "zh-TW") => childRankText(mk(lang), details.towns, codeOf(name), id);
+    expect(text("新竹縣竹北市", "kg_pubnp_pct")).toBe("第 7 低");
+    expect(text("金門縣金寧鄉", "kg_pubnp_pct")).toMatch(/^並列第 1 高$/);
+    expect(text("金門縣金寧鄉", "kg_pubnp_pct", "en")).toBe("Tied 1st highest");
   });
 });
