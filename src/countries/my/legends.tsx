@@ -1,5 +1,7 @@
 // 馬來西亞國家包：legends.tsx（2026-12-18；比照馬爾他國家包）。
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
+import { SEA_GRID_BY_KEY } from "../../data/seaGridSpecs";
+import { SeaGridSelectLegend } from "../../components/legend/seaGridLegends";
 import type { LegendEntry } from "../../components/LegendPanel";
 import { MY_DATA_KEYS } from "./keys";
 import { MyDataLegend } from "./myLegends";
@@ -8,7 +10,7 @@ import { MyDataLegend } from "./myLegends";
 export const MY_PACK_LEGEND_SLOTS: Readonly<Record<number, readonly LegendEntry[]>> = {
   1: [
   // 馬來西亞（2026-12-18 第 0–12 波規格驅動）
-  ...MY_DATA_KEYS.map((key) => ({ id: key, render: () => <MyDataLegend layerKey={key} /> })),
+  ...MY_DATA_KEYS.map((key) => ({ id: key, render: () => SEA_GRID_BY_KEY[key]?.select ? <SeaGridSelectLegend layerKey={key} /> : <MyDataLegend layerKey={key} /> })),
   ],
   // <codemod:append MY_PACK_LEGEND_SLOTS>
 };

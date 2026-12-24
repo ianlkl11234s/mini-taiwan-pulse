@@ -1,6 +1,8 @@
 // 新加坡國家包：params.ts（2026-12-18；比照奧地利國家包）。
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
-import type { SgDataKey } from "./keys";
+import type { SgLayerKey } from "./keys";
+import { SG_RASTER_SPECS } from "../../data/seaGridSpecs";
+import { seaRasterParams } from "../../data/seaGridPack";
 import type { LayerParamSpec } from "../../data/layerParamsSpec";
 import { categoryMultiSelect, heatmapPalette, opacitySlider, scaleSlider, serializeMultiSelectValues } from "../../data/layerParamsSpec";
 import { densePointOpacity } from "../../map/mapStyleScale";
@@ -18,5 +20,6 @@ export const SG_PACK_PARAMS = {
       ...(hasPoint ? [scaleSlider(`${spec.key}Scale`, 1)] : []),
     ]];
   })),
+  ...seaRasterParams(SG_RASTER_SPECS),
   // <codemod:append SG_PACK_PARAMS>
-} satisfies Partial<Record<SgDataKey, LayerParamSpec[]>>;
+} satisfies Partial<Record<SgLayerKey, LayerParamSpec[]>>;

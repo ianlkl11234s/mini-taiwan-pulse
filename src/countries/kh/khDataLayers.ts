@@ -8,6 +8,7 @@
 import { l3Option, PH_CAT_OTHER_ID } from "../../data/intlLayerShared";
 import type { L3, PhCat, PhCatGetter, PhField, PhLayerSpec, PhNote, PhPart } from "../../data/intlLayerShared";
 import type { KhDataKey } from "./keys";
+import { KH_GRID_SPECS } from "../../data/seaGridSpecs";
 import type { LayerSourceInfo } from "../../data/layerSourceInfo";
 
 export type { L3 } from "../../data/intlLayerShared";
@@ -2011,7 +2012,7 @@ const KH_SPECS_B: readonly KhLayerSpec[] = [
 
 // ═════════════════════════ 彙整 ═════════════════════════
 
-export const KH_DATA_SPECS: readonly KhLayerSpec[] = [...KH_SPECS_BASE, ...KH_SPECS_A, ...KH_SPECS_B];
+export const KH_DATA_SPECS: readonly KhLayerSpec[] = [...KH_GRID_SPECS, ...KH_SPECS_BASE, ...KH_SPECS_A, ...KH_SPECS_B];
 /** 類別多選選項（zh 標籤；layerParamsSpec 用）。 */
 export const khCatOptions = (spec: PhLayerSpec<string>): { value: string; label: string }[] =>
   [...spec.cats.map((c) => l3Option(c.id, c.label)), ...(spec.otherLabel ? [l3Option(PH_CAT_OTHER_ID, spec.otherLabel)] : [])];
@@ -2022,6 +2023,6 @@ export const KH_SPEC_BY_KEY: Readonly<Record<KhDataKey, KhLayerSpec>> = Object.f
 const st = (t: string | L3) => (typeof t === "string" ? t : { "zh-TW": t.zh, en: t.en, ja: t.ja });
 /** 馬爾他各層來源表；sourceInfo.ts 展開進國家包。 */
 export const KH_SOURCE_INFO: Record<string, LayerSourceInfo> = Object.fromEntries(KH_DATA_SPECS.map((sp) => [sp.key, {
-  org: st(sp.sourceOrg), license: st(sp.license), url: sp.sourceUrl, asOf: KH_FETCHED_AT,
+  org: st(sp.sourceOrg), license: st(sp.license), url: sp.sourceUrl, asOf: sp.fetchedAt,
   ...(sp.sourceNotes?.length ? { notes: sp.sourceNotes.map((n) => st(n) as never) } : {}), from: "popup",
 } satisfies LayerSourceInfo]));

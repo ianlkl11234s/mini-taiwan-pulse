@@ -3570,5 +3570,6 @@
   "param.eastScreenlineTraffic.10,000–19,999 輛": "10,000–19,999 台",
   "param.eastScreenlineTraffic.20,000 輛以上": "20,000 台以上",
   "param.disusedRailways.已拆除或廢棄": "撤去・廃止",
-  "param.disusedRailways.停用（軌道仍在）": "休止（線路は残存）"
+  "param.disusedRailways.停用（軌道仍在）": "休止（線路は残存）",
+  "param.業者與世代": "事業者と世代"
 }

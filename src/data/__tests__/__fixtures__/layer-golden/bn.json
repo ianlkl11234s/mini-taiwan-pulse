@@ -1,5 +1,5 @@
 {
-  "count": 54,
+  "count": 57,
   "gisLayers": {
     "bnAdminBoundaries": {
       "layers": [
@@ -164,6 +164,13 @@
         "bn-land-cover-fill"
       ],
       "type": "bnLandCover"
+    },
+    "bnLstModis2024": {
+      "layers": [
+        "bn-lst-day-fill",
+        "bn-lst-night-fill"
+      ],
+      "type": "bnLstModis2024"
     },
     "bnMarineProtected": {
       "layers": [
@@ -1406,6 +1413,32 @@
         "valueText": "0.70"
       }
     ],
+    "bnLstModis2024": [
+      {
+        "label": "時段",
+        "options": [
+          {
+            "label": "白天",
+            "value": "day"
+          },
+          {
+            "label": "夜間",
+            "value": "night"
+          }
+        ],
+        "type": "select",
+        "value": "day"
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
     "bnMarineProtected": [
       {
         "label": "類別",
@@ -2302,6 +2335,28 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "bnTerrainHillshade": [
+      {
+        "label": "透明度 0.50",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.5,
+        "valueText": "0.50"
+      }
+    ],
+    "bnTerrainRelief": [
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
       }
     ],
     "bnTourismOsm": [

@@ -1,5 +1,5 @@
 {
-  "count": 77,
+  "count": 80,
   "gisLayers": {
     "khAdminBoundaries": {
       "layers": [
@@ -154,6 +154,12 @@
       ],
       "type": "khFloodExtentWfp"
     },
+    "khFloodProne2013": {
+      "layers": [
+        "kh-flood-prone-2013-fill"
+      ],
+      "type": "khFloodProne2013"
+    },
     "khFuelOsm": {
       "layers": [
         "kh-fuel-osm-pipelines-line",
@@ -241,6 +247,12 @@
       ],
       "type": "khLivestock2011"
     },
+    "khMangrovesGmw": {
+      "layers": [
+        "kh-mangroves-gmw-fill"
+      ],
+      "type": "khMangrovesGmw"
+    },
     "khMangrovesOdc": {
       "layers": [
         "kh-mangroves-odc-fill",
@@ -267,6 +279,12 @@
         "kh-mining-concessions-line"
       ],
       "type": "khMiningConcessions"
+    },
+    "khMobileCoverage": {
+      "layers": [
+        "kh-mobile-coverage-fill"
+      ],
+      "type": "khMobileCoverage"
     },
     "khOilGasBlocksOdc": {
       "layers": [
@@ -1552,6 +1570,35 @@
         "valueText": "0.80"
       }
     ],
+    "khFloodProne2013": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "季節性淹水（暫時性水面）",
+            "value": "seasonal"
+          },
+          {
+            "label": "常年水域",
+            "value": "permanent"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "seasonal",
+          "permanent"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      }
+    ],
     "khFuelOsm": [
       {
         "label": "類別",
@@ -2128,6 +2175,30 @@
         "valueText": "0.80"
       }
     ],
+    "khMangrovesGmw": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "紅樹林（2025）",
+            "value": "all"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "all"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      }
+    ],
     "khMangrovesOdc": [
       {
         "label": "類別",
@@ -2271,6 +2342,56 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
+      }
+    ],
+    "khMobileCoverage": [
+      {
+        "label": "業者與世代",
+        "options": [
+          {
+            "label": "Cellcard 2G",
+            "value": "cellcard-2g"
+          },
+          {
+            "label": "Cellcard 3G",
+            "value": "cellcard-3g"
+          },
+          {
+            "label": "Cellcard 4G",
+            "value": "cellcard-4g"
+          },
+          {
+            "label": "Metfone 3G",
+            "value": "metfone-3g"
+          },
+          {
+            "label": "Metfone 4G",
+            "value": "metfone-4g"
+          },
+          {
+            "label": "Smart 2G",
+            "value": "smart-2g"
+          },
+          {
+            "label": "Smart 3G",
+            "value": "smart-3g"
+          },
+          {
+            "label": "Smart 4G",
+            "value": "smart-4g"
+          }
+        ],
+        "type": "select",
+        "value": "cellcard-4g"
+      },
+      {
+        "label": "透明度 0.45",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.45,
+        "valueText": "0.45"
       }
     ],
     "khOilGasBlocksOdc": [

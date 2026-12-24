@@ -7942,6 +7942,13 @@
    "s3_key": "deploy-assets/world/bn_land_cover.pmtiles"
   },
   {
+   "path": "public/world/bn_lst_modis_2024.pmtiles",
+   "bytes": 107335,
+   "sha256": "beee2b1de9136d4fd3b500d1e5903df5a6bbe4a8b116b5d07f23473ac31f7ba1",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/bn_lst_modis_2024.pmtiles"
+  },
+  {
    "path": "public/world/bn_marine_protected.pmtiles",
    "bytes": 32338,
    "sha256": "3ee16d991b1c03a65faf8d09167da5825f4d23eb577b780b2ada8ef84614a439",
@@ -8094,6 +8101,20 @@
    "sha256": "852ac9a9b1e709d6965f91965a5dc92fcc6a83ef690b31a775051df1c2ffdba7",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/bn_stay_eat_osm.pmtiles"
+  },
+  {
+   "path": "public/world/bn_terrain_hillshade.pmtiles",
+   "bytes": 6146408,
+   "sha256": "4dfba1532ef556f4155219c0156a21871f4484c6f0b12abd1c1965167fad08ad",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/bn_terrain_hillshade.pmtiles"
+  },
+  {
+   "path": "public/world/bn_terrain_relief.pmtiles",
+   "bytes": 630138,
+   "sha256": "e492ec8622cd7c9315eec587012ace7a796306f12cb39c02e834f25bd0392965",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/bn_terrain_relief.pmtiles"
   },
   {
    "path": "public/world/bn_tourism_osm.pmtiles",
@@ -13157,6 +13178,13 @@
    "s3_key": "deploy-assets/world/kh_flood_extent_wfp.pmtiles"
   },
   {
+   "path": "public/world/kh_flood_prone_2013.pmtiles",
+   "bytes": 6322085,
+   "sha256": "2df22cf9d17d40ad4b1de1f372bb0ca315ab1245df0d8115dcec92dec1d60144",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/kh_flood_prone_2013.pmtiles"
+  },
+  {
    "path": "public/world/kh_fuel_osm.pmtiles",
    "bytes": 536791,
    "sha256": "404ec27f8191b647a810ef207756b9ca74e6af58c3142fef80c6a423c4e4afee",
@@ -13248,6 +13276,13 @@
    "s3_key": "deploy-assets/world/kh_livestock_2011.pmtiles"
   },
   {
+   "path": "public/world/kh_mangroves_gmw.pmtiles",
+   "bytes": 1607191,
+   "sha256": "3d34d110ff95e95ecfe507b3f81485036c0f904309fbd14fe60d94729329430d",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/kh_mangroves_gmw.pmtiles"
+  },
+  {
    "path": "public/world/kh_mangroves_odc.pmtiles",
    "bytes": 1411695,
    "sha256": "c31c719f045a55f79be77a1ec4238f481713667de580ec7ec296694313cf2fcd",
@@ -13274,6 +13309,13 @@
    "sha256": "9d09e794c463c0c80da1b4559dfe111ab49e1ac24d331425e98c38be2d6e78a1",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/kh_mining_concessions.pmtiles"
+  },
+  {
+   "path": "public/world/kh_mobile_coverage.pmtiles",
+   "bytes": 2001194,
+   "sha256": "dd989b1fec03c52ccd197a19c821b4860267124a7d50c35fea3a723bbefe71ec",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/kh_mobile_coverage.pmtiles"
   },
   {
    "path": "public/world/kh_oil_gas_blocks_odc.pmtiles",
@@ -15304,6 +15346,13 @@
    "sha256": "581d8ece0dff048ae42fde760cf8eff0ad7013823fb81e463d84a285cd40d294",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/my_fire_osm.pmtiles"
+  },
+  {
+   "path": "public/world/my_floods_2021_eos.pmtiles",
+   "bytes": 4227174,
+   "sha256": "5a5d0e10f1a19476590495882cf8c216c7087ec70cae3c25c1a90b875e7a7504",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/my_floods_2021_eos.pmtiles"
   },
   {
    "path": "public/world/my_floods_selangor.pmtiles",
@@ -17945,6 +17994,20 @@
    "s3_key": "deploy-assets/world/sg_taxi_stops.pmtiles"
   },
   {
+   "path": "public/world/sg_terrain_hillshade.pmtiles",
+   "bytes": 781201,
+   "sha256": "9b9c10503166cc911cb45907981ef7e8f6832d324fd7bb916552379df748076c",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/sg_terrain_hillshade.pmtiles"
+  },
+  {
+   "path": "public/world/sg_terrain_relief.pmtiles",
+   "bytes": 244050,
+   "sha256": "4cdff39c502ad3f59f3853d7a5f41af0e35e84ff97eb9705bb78136df5d6078b",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/sg_terrain_relief.pmtiles"
+  },
+  {
    "path": "public/world/sg_theatres_nac.pmtiles",
    "bytes": 44956,
    "sha256": "e23b4a564bb2633ac4cc3ce2341cb289cd7029eb1952a31b766fc450793d2bc7",
@@ -18596,6 +18659,13 @@
    "s3_key": "deploy-assets/world/tl_land_cover.pmtiles"
   },
   {
+   "path": "public/world/tl_lst_modis_2024.pmtiles",
+   "bytes": 243318,
+   "sha256": "cbf9ae380dfd239a58d3e7db44fcfc04e6d3d6f41eba9a418a45783c1d49a83b",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/tl_lst_modis_2024.pmtiles"
+  },
+  {
    "path": "public/world/tl_marine_eez.pmtiles",
    "bytes": 31641,
    "sha256": "10ce4c41eea7e718050bb212f42a7591f599282f51d5d99037423a798754d660",
@@ -18734,6 +18804,20 @@
    "sha256": "792bb515950ff7522c9184e14a48f70acf940a1d7c9747e352dd0a4cca26b092",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/tl_stay_eat.pmtiles"
+  },
+  {
+   "path": "public/world/tl_terrain_hillshade.pmtiles",
+   "bytes": 14805764,
+   "sha256": "a8d7ee714cae852bb203f2c0da34a93e8f2ba9492f0427a46de100ad41406c3f",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/tl_terrain_hillshade.pmtiles"
+  },
+  {
+   "path": "public/world/tl_terrain_relief.pmtiles",
+   "bytes": 979270,
+   "sha256": "1565ab786216db12d11a31d5b3cb10e4375bbbe189e08a77b28971cce66bab85",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/tl_terrain_relief.pmtiles"
   },
   {
    "path": "public/world/tl_trails_tracks.pmtiles",

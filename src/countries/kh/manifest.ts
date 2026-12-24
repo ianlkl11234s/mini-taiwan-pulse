@@ -1,6 +1,8 @@
 // 柬埔寨國家包：manifest.ts（2026-12-18；比照馬爾他國家包）。
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
 import type { KhDataKey, KhRasterKey } from "./keys";
+import { KH_GRID_SPECS } from "../../data/seaGridSpecs";
+import { seaGridManifest } from "../../data/seaGridPack";
 import type { LayerManifestEntry } from "../../data/layerManifest";
 import { layerName } from "../../data/layerManifest";
 import { KH_DATA_SPECS, phText } from "./khDataLayers";
@@ -9,6 +11,9 @@ import { Anchor, Baby, Banknote, Beef, Bomb, Building2, Bus, Cable, Church, Clip
 
 /** 柬埔寨第 0–7 波 75 層（2026-12-18）：規格在 khDataLayers.ts，本表只放側欄分類、名稱、關鍵字；說明取規格圖例第一句。範圍：25 省（khet）、203 郡（district）。 */
 const KH_DATA_ENTRY_META: Record<KhDataKey, { theme: string; group: string; zh: string; alt: string; icon: LucideIcon; topics: string[] }> = {
+  khFloodProne2013: { theme: "災害", group: "洪水", zh: "易淹區（2013 衛星判讀）", alt: "Flood-prone areas (2013 satellite)", icon: Waves, topics: ["柬埔寨", "易淹區", "淹水", "SERVIR", "flood"] },
+  khMobileCoverage: { theme: "基礎建設", group: "通訊", zh: "行動網路涵蓋（業者宣稱）", alt: "Mobile coverage (operator claims)", icon: RadioTower, topics: ["柬埔寨", "行動網路", "涵蓋", "4G", "Smart", "Metfone", "Cellcard"] },
+  khMangrovesGmw: { theme: "自然保育", group: "濕地與紅樹林", zh: "紅樹林（GMW 2025）", alt: "Mangroves (GMW 2025)", icon: Trees, topics: ["柬埔寨", "紅樹林", "mangrove", "Global Mangrove Watch"] },
   khAdminBoundaries: { theme: "底圖", group: "行政區界", zh: "行政區界", alt: "Administrative Boundaries", icon: Map, topics: ["柬埔寨", "行政區", "邊界", "省", "郡", "鄉", "COD-AB"] },
   khPopulation: { theme: "人口社經", group: "人口分布", zh: "人口密度（省級）", alt: "Population Density (Province)", icon: Users, topics: ["柬埔寨", "人口", "人口密度", "COD-PS"] },
   khPopulationKontur: { theme: "人口社經", group: "人口分布", zh: "推估人口格網（Kontur）", alt: "Estimated Population Grid (Kontur)", icon: Users, topics: ["柬埔寨", "人口", "推估", "Kontur", "六角格"] },
@@ -141,6 +146,7 @@ const KH_RASTER_MANIFEST_ENTRIES = Object.fromEntries(KH_RASTER_SPECS.map((spec)
 export const KH_PACK_MANIFEST = {
   // 🇰🇭 柬埔寨 Cambodia（2026-12-18 第 0–7 波；全部由 KH_DATA_MANIFEST_ENTRIES、KH_RASTER_MANIFEST_ENTRIES 派生）
   ...KH_DATA_MANIFEST_ENTRIES,
+  ...seaGridManifest(KH_DATA_MANIFEST_ENTRIES, KH_GRID_SPECS),
   ...KH_RASTER_MANIFEST_ENTRIES,
   // <codemod:append KH_PACK_MANIFEST>
 } satisfies Record<KhDataKey | KhRasterKey, LayerManifestEntry>;

@@ -98,3 +98,8 @@ export const SG_DATA_KEYS = [
   "sgBikeRental",
 ] as const;
 export type SgDataKey = (typeof SG_DATA_KEYS)[number];
+
+/** 新加坡地形 raster 2 層（PNG PMTiles，無 feature 屬性與 popup）。 */
+export const SG_RASTER_KEYS = ["sgTerrainHillshade", "sgTerrainRelief"] as const;
+export type SgRasterKey = (typeof SG_RASTER_KEYS)[number];
+export type SgLayerKey = SgDataKey | SgRasterKey;

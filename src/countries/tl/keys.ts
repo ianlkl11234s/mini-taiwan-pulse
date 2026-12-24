@@ -48,5 +48,11 @@ export const TL_DATA_KEYS = [
   "tlAirportsOurairports",
   "tlWaterNetwork",
   "tlWaterFacilitiesOsm",
+  "tlLstModis2024",
 ] as const;
 export type TlDataKey = (typeof TL_DATA_KEYS)[number];
+
+/** 東帝汶地形 raster 2 層（PNG PMTiles，無 feature 屬性與 popup）。 */
+export const TL_RASTER_KEYS = ["tlTerrainHillshade", "tlTerrainRelief"] as const;
+export type TlRasterKey = (typeof TL_RASTER_KEYS)[number];
+export type TlLayerKey = TlDataKey | TlRasterKey;

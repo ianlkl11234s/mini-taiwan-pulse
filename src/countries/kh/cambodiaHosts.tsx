@@ -97,3 +97,5 @@ export const KhWaterFacilitiesOsmHost = makeKhDataHost("khWaterFacilitiesOsm");
 export const KhWeatherStationsIsdHost = makeKhDataHost("khWeatherStationsIsd");
 export const KhTerrainHillshadeHost = makeKhRasterHost("khTerrainHillshade");
 export const KhTerrainReliefHost = makeKhRasterHost("khTerrainRelief");
+export const KhFloodProne2013Host = makeKhDataHost("khFloodProne2013");
+export const KhMangrovesGmwHost = makeKhDataHost("khMangrovesGmw");

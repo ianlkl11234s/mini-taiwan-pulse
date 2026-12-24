@@ -1,6 +1,8 @@
 // 柬埔寨國家包：params.ts（2026-12-18；比照馬爾他國家包）。
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
 import type { KhLayerKey } from "./keys";
+import { KH_GRID_SPECS } from "../../data/seaGridSpecs";
+import { seaGridParams } from "../../data/seaGridPack";
 import type { LayerParamSpec } from "../../data/layerParamsSpec";
 import { categoryMultiSelect, heatmapPalette, opacitySlider, scaleSlider, serializeMultiSelectValues } from "../../data/layerParamsSpec";
 import { densePointOpacity } from "../../map/mapStyleScale";
@@ -20,5 +22,6 @@ export const KH_PACK_PARAMS = {
     ]];
   })),
   ...Object.fromEntries(KH_RASTER_SPECS.map((spec) => [spec.key, [opacitySlider(`${spec.key}Opacity`, spec.opacity)]])),
+  ...seaGridParams(KH_GRID_SPECS),
   // <codemod:append KH_PACK_PARAMS>
 } satisfies Partial<Record<KhLayerKey, LayerParamSpec[]>>;

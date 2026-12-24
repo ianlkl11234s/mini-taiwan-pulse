@@ -1,5 +1,5 @@
 {
-  "count": 48,
+  "count": 51,
   "gisLayers": {
     "tlAdminBoundaries": {
       "layers": [
@@ -135,6 +135,13 @@
         "tl-land-cover-fill"
       ],
       "type": "tlLandCover"
+    },
+    "tlLstModis2024": {
+      "layers": [
+        "tl-lst-day-fill",
+        "tl-lst-night-fill"
+      ],
+      "type": "tlLstModis2024"
     },
     "tlMarineEez": {
       "layers": [
@@ -1221,6 +1228,32 @@
         "valueText": "0.30"
       }
     ],
+    "tlLstModis2024": [
+      {
+        "label": "時段",
+        "options": [
+          {
+            "label": "白天",
+            "value": "day"
+          },
+          {
+            "label": "夜間",
+            "value": "night"
+          }
+        ],
+        "type": "select",
+        "value": "day"
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
     "tlMarineEez": [
       {
         "label": "類別",
@@ -2193,6 +2226,28 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "tlTerrainHillshade": [
+      {
+        "label": "透明度 0.50",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.5,
+        "valueText": "0.50"
+      }
+    ],
+    "tlTerrainRelief": [
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
       }
     ],
     "tlTrailsTracks": [

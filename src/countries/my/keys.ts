@@ -85,5 +85,6 @@ export const MY_DATA_KEYS = [
   "myTrailsOsm",
   "myCemeteriesOsm",
   "myFuneralOsm",
+  "myFloods2021Eos",
 ] as const;
 export type MyDataKey = (typeof MY_DATA_KEYS)[number];
