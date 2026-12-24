@@ -51,6 +51,13 @@ describe.skipIf(!HAS)("鄉鎮檔案第 8 批甲：實際資料（本機有檔才
     expect(rowOf("花蓮縣卓溪鄉", "closure_days").sub).toContain("停課另計");
   });
 
+  it("高差註記：寫多數居民住的海拔範圍", () => {
+    const r = rowOf("臺中市和平區", "temp_year");
+    expect(r.sub).toContain("多數居民住在海拔");
+    expect(r.notes.join("")).toContain("人口聚居位置");
+    expect(rowOf("臺北市士林區", "temp_year").sub).toBeUndefined();
+  });
+
   it("氣候段與折線區塊", () => {
     const [, town] = find("臺北市士林區");
     const secs = buildSections(town, mk());

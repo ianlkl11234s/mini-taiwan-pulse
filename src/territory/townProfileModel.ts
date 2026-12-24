@@ -536,7 +536,7 @@ function buildAspectRow(id: string, town: TownProfile, ctx: ProfileCtx, short: b
   if (base === "atm_10k" && xn("n") !== null) nz("territory.profile.w8.atmN", { n: f0b(xn("n")!) });
   // 第 8 批甲：氣候與災害補充
   let caption: string | undefined;
-  const heightNote = asp.n === "村里高度差超過 500 公尺";
+  const heightNote = asp.n === "人口聚居位置高度差超過 500 公尺";
   if ((base === "temp_year" || base === "rain_year") && heightNote && xn("elev_min") !== null && xn("elev_max") !== null) line = t("territory.profile.cl.elev", { a: f0b(xn("elev_min")!), b: f0b(xn("elev_max")!) });
   if (base === "lst_summer") { caption = t("territory.profile.cl.notAir"); line = asNote ?? undefined; }
   if (base === "closure_days" && xn("school") !== null) line = t("territory.profile.cl.school", { n: f0b(xn("school")!) });
