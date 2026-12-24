@@ -26,7 +26,7 @@ export interface TerritoryState {
   group: string;
   /** 目前畫面縮放對應的解析度（圖例斷點跟著換） */
   res: TerritoryRes;
-  /** 面板模式：格子／鄉鎮／村里（預設格子） */
+  /** 面板模式：格子／鄉鎮／村里（預設鄉鎮，站主 2026-12-24） */
   mode: TerritoryMode;
   /** 村里模式但縮放太遠（村里界 z6 起才有）：面板提示「放大看村里」 */
   villageTooFar: boolean;
@@ -44,7 +44,7 @@ export type GridSize = "auto" | TerritoryRes;
 
 const DEFAULT_OPACITY = 0.7;
 
-let state: TerritoryState = { open: false, activeKey: null, opacity: DEFAULT_OPACITY, selected: null, selectedLngLat: null, rankScope: "nation", industryView: "spec", group: "應變", res: 5, mode: "grid", villageTooFar: false, gridSize: "auto", profileCode: null, profileLayer: "pop", profilePins: [], profileReturnFocus: false };
+let state: TerritoryState = { open: false, activeKey: null, opacity: DEFAULT_OPACITY, selected: null, selectedLngLat: null, rankScope: "nation", industryView: "spec", group: "應變", res: 5, mode: "town", villageTooFar: false, gridSize: "auto", profileCode: null, profileLayer: "pop", profilePins: [], profileReturnFocus: false };
 const listeners = new Set<() => void>();
 
 function set(patch: Partial<TerritoryState>): void {
