@@ -1,5 +1,5 @@
 {
-  "count": 92,
+  "count": 94,
   "gisLayers": {
     "usAdminBoundaries": {
       "layers": [
@@ -43,6 +43,12 @@
         "us-artificial-reefs-circle"
       ],
       "type": "usArtificialReefs"
+    },
+    "usAttractions": {
+      "layers": [
+        "us-attractions-circle"
+      ],
+      "type": "usAttractions"
     },
     "usBeachStations": {
       "layers": [
@@ -149,6 +155,12 @@
         "us-critical-habitat-fill"
       ],
       "type": "usCriticalHabitat"
+    },
+    "usCultureVenues": {
+      "layers": [
+        "us-culture-venues-circle"
+      ],
+      "type": "usCultureVenues"
     },
     "usDams": {
       "layers": [
@@ -840,6 +852,94 @@
         "valueText": "1.0"
       }
     ],
+    "usAttractions": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "露營地（10,193）",
+            "value": "camp"
+          },
+          {
+            "label": "水上樂園（2,029）",
+            "value": "water"
+          },
+          {
+            "label": "動物園（1,898）",
+            "value": "zoo"
+          },
+          {
+            "label": "植物園（1,673）",
+            "value": "garden"
+          },
+          {
+            "label": "水族館（756）",
+            "value": "aquarium"
+          },
+          {
+            "label": "彈跳床與室內遊樂場（547）",
+            "value": "trampoline"
+          },
+          {
+            "label": "主題樂園與大型遊樂設施（533）",
+            "value": "theme"
+          },
+          {
+            "label": "遊藝場與家庭娛樂中心（410）",
+            "value": "arcade"
+          },
+          {
+            "label": "鬼屋（178）",
+            "value": "haunted"
+          },
+          {
+            "label": "雷射槍、漆彈與卡丁車（125）",
+            "value": "laser"
+          },
+          {
+            "label": "迷你高爾夫（62）",
+            "value": "minigolf"
+          },
+          {
+            "label": "密室逃脫（60）",
+            "value": "escape"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "camp",
+          "water",
+          "zoo",
+          "garden",
+          "aquarium",
+          "trampoline",
+          "theme",
+          "arcade",
+          "haunted",
+          "laser",
+          "minigolf",
+          "escape"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "usBeachStations": [
       {
         "label": "類別",
@@ -1489,6 +1589,79 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
+      }
+    ],
+    "usCultureVenues": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "博物館（31,342）",
+            "value": "museum"
+          },
+          {
+            "label": "藝廊（41,815）",
+            "value": "gallery"
+          },
+          {
+            "label": "文化中心（2,608）",
+            "value": "center"
+          },
+          {
+            "label": "劇院與劇團（8,902）",
+            "value": "theatre"
+          },
+          {
+            "label": "表演藝術中心與禮堂（2,531）",
+            "value": "hall"
+          },
+          {
+            "label": "戶外劇場（904）",
+            "value": "outdoor"
+          },
+          {
+            "label": "音樂廳與交響樂團（763）",
+            "value": "concert"
+          },
+          {
+            "label": "現場音樂與舞廳（602）",
+            "value": "live"
+          },
+          {
+            "label": "晚餐劇場（168）",
+            "value": "dinner"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "museum",
+          "gallery",
+          "center",
+          "theatre",
+          "hall",
+          "outdoor",
+          "concert",
+          "live",
+          "dinner"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "usDams": [

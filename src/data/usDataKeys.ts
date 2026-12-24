@@ -13,6 +13,6 @@ export const US_DATA_KEYS = [
   // 第 5 波（2026-12-22 資料）
   "usLandfills", "usWeatherStations", "usAirQualityStations", "usSuperfundSites", "usNationalForests", "usRoadlessAreas", "usForestRecreationSites", "usForestRoads", "usProtectedAreas", "usCriticalHabitat", "usSpeciesObservations",
   // 第 6～8 波（2026-12-22～24 資料）
-  "usOpportunityZones", "usQualifiedTracts", "usHistoricPlaces", "usScenicByways", "usLodging", "usEnergyStarHotels", "usRestaurants", "usCafesBars", "usPublicServices", "usFinancialPoints", "usAntennaStructures", "usPlacesOfWorship", "usFuneralServices", "usMicroplastics", "usPollutionIncidents", "usCoastalSurveySites", "usMarineProtected", "usCoastalZone", "usArtificialReefs", "usTriManufacturing", "usSlaughterhouses", "usAnimalServices",
+  "usOpportunityZones", "usQualifiedTracts", "usHistoricPlaces", "usScenicByways", "usCultureVenues", "usAttractions", "usLodging", "usEnergyStarHotels", "usRestaurants", "usCafesBars", "usPublicServices", "usFinancialPoints", "usAntennaStructures", "usPlacesOfWorship", "usFuneralServices", "usMicroplastics", "usPollutionIncidents", "usCoastalSurveySites", "usMarineProtected", "usCoastalZone", "usArtificialReefs", "usTriManufacturing", "usSlaughterhouses", "usAnimalServices",
 ] as const;
 export type UsDataKey = (typeof US_DATA_KEYS)[number];

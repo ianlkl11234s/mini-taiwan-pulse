@@ -138,6 +138,8 @@ export interface PhField {
   /** 缺值時顯示「無資料」而不是整列隱藏（不寫 0） */
   showMissing?: boolean;
   unit?: string | L3; digits?: number; map?: Readonly<Record<string, L3>>;
+  /** 自訂顯示格式（自由文字歸類、百分比等）；缺值時不呼叫 */
+  format?: (value: string, locale: string) => string;
   /** 與此欄同值時不顯示（例：name_en 與 name 相同） */ unlessSameAs?: string;
   /** 去掉來源值開頭的行政代碼（例 BIG 的「.01  Cilacap」「33 Jawa Tengah」）；顯示格式化，資料本身不改 */
   stripCodePrefix?: boolean;

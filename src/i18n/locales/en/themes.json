@@ -684,5 +684,17 @@
   "theme.調查站位": "Survey Sites",
   "theme.海域管理": "Marine Management",
   "theme.事業單位": "Establishments",
-  "theme.動物服務": "Animal Services"
+  "theme.動物服務": "Animal Services",
+  "theme.警政司法": "Police & Justice",
+  "theme.聯邦機關": "Federal Agencies",
+  "theme.地名 Gazetteer": "Place Names",
+  "theme.海嘯": "Tsunami",
+  "theme.企業統計": "Business Statistics",
+  "theme.動物醫療": "Animal Health",
+  "theme.噪音": "Noise",
+  "theme.服務": "Services",
+  "theme.森林盤點": "Forest Inventory",
+  "theme.海域事件": "Marine Incidents",
+  "theme.海象與調查": "Marine Stations & Surveys",
+  "theme.農業據點": "Agricultural Sites"
 }

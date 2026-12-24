@@ -1,8 +1,8 @@
 import { countrySlot, slottedList } from "../countries/slots";
 import { US_DATA_KEYS } from "../data/usDataKeys";
 import { UsAdminBoundariesLegend, UsCountyHousingLegend, UsCountyRiskLegend, UsCountyBusinessLegend, UsCountyLivestockLegend, UsCountySocioeconomicLegend, UsDataLegend, UsNibrsCountyLegend, UsPresident2024Legend, UsLegislativeLegend, UsPopulationLegend } from "./legend/usLegends";
-import { UST_DATA_KEYS } from "../data/ustDataKeys";
-import { UstAdminBoundariesLegend, UstDataLegend, UstPopulationLegend } from "./legend/ustLegends";
+import { UST_DATA_KEYS, UST_METRIC_KEYS } from "../data/ustDataKeys";
+import { UstAdminBoundariesLegend, UstDataLegend, UstMetricLegend, UstPopulationLegend } from "./legend/ustLegends";
 import { COMPARISON_ENABLED_RECIPES } from "../data/comparisonStatisticsRecipes";
 import { JP_MEDICAL_AREA_LEVELS, JP_MEDICAL_CARE_GROUPS, JP_MEDICAL_CATEGORIES } from "../data/jpMedicalTypes";
 import { StatisticsLegend } from "./sidebar/StatisticsDetails";
@@ -376,6 +376,7 @@ export const LEGEND_REGISTRY: LegendEntry[] = slottedList<LegendEntry>("legends"
   { id: "guAdminBoundaries", render: () => <UstAdminBoundariesLegend cc="gu" /> },
   { id: "guPopulation", render: () => <UstPopulationLegend cc="gu" /> },
   ...UST_DATA_KEYS.map((key) => ({ id: key, render: () => <UstDataLegend layerKey={key} /> })),
+  ...UST_METRIC_KEYS.map((key) => ({ id: key, render: () => <UstMetricLegend layerKey={key} /> })),
   countrySlot("VN", 2), // 越南國家包（src/countries/vn/）
   countrySlot("CA", 2), // 加拿大國家包（src/countries/ca/）
   countrySlot("CN", 1), // 中國國家包（src/countries/cn/）

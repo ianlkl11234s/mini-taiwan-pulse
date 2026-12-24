@@ -6,7 +6,8 @@ import { useLocale } from "../../state/localeStore";
 import { caText } from "../../data/intlLayerShared";
 import { makePhPanel } from "./intlSpecPanel";
 import { UST_ADMIN_COLOR, UST_AREA_SOURCE, UST_DATA_SPECS, UST_FETCHED_AT, UST_NOT_COVERED_COLOR, pickL3, type L3, type UstCc } from "../../data/ustDataLayers";
-import type { UstAreaKey, UstDataKey } from "../../data/ustDataKeys";
+import type { UstAreaKey, UstDataKey, UstMetricKey } from "../../data/ustDataKeys";
+import { UST_METRIC_SPECS, ustMetricPanelSpec } from "../../data/ustMetricLayers";
 
 type P = { props: Record<string, unknown> };
 
@@ -77,3 +78,4 @@ export const UST_AREA_PANELS: Record<UstAreaKey, FC<P>> = {
   prAdminBoundaries: makeAdminPanel("pr"), guAdminBoundaries: makeAdminPanel("gu"), prPopulation: PrPopulationPanel, guPopulation: GuPopulationPanel,
 };
 export const UST_DATA_PANELS = Object.fromEntries(UST_DATA_SPECS.map((s) => [s.key, makePhPanel(s)])) as Record<UstDataKey, FC<P>>;
+export const UST_METRIC_PANELS = Object.fromEntries(UST_METRIC_SPECS.map((s) => [s.key, makePhPanel(ustMetricPanelSpec(s))])) as Record<UstMetricKey, FC<P>>;
