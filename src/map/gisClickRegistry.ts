@@ -500,7 +500,7 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   { layers: ["gu-courts-circle", "gu-police-circle"], type: "guPoliceJustice" },
   { layers: ["gu-federal-agencies-circle"], type: "guFederalAgencies" },
   { layers: ["gu-place-names-circle"], type: "guPlaceNames" },
-  { layers: ["gu-tsunami-assembly-circle"], type: "guTsunamiWarning" },
+  { layers: ["gu-tsunami-assembly-circle", "gu-tsunami-zones-fill"], type: "guTsunamiWarning" },
   { layers: ["gu-land-use-applications-circle"], type: "guLandUseApplications" },
   { layers: ["gu-road-facilities-circle"], type: "guRoadFacilities" },
   { layers: ["gu-earthquakes-circle"], type: "guEarthquakes" },

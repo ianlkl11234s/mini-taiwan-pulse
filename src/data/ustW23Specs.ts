@@ -82,7 +82,7 @@ const IDS = {
     schools: "gu-schools-circle", campusF: "gu-campuses-fill", campusP: "gu-campuses-circle",
     medical: "gu-medical-circle", care: "gu-care-facilities-circle", fire: "gu-fire-ems-circle",
     police: "gu-police-circle", courts: "gu-courts-circle", agencies: "gu-federal-agencies-circle",
-    assembly: "gu-tsunami-assembly-circle",
+    assembly: "gu-tsunami-assembly-circle", zones: "gu-tsunami-zones-fill",
     uas: "gu-uas-fill", uasL: "gu-uas-line", roadMain: "gu-all-roads-main-line", roadLocal: "gu-all-roads-local-line", bridges: "gu-bridges-line",
     facilities: "gu-road-facilities-circle", quakes: "gu-earthquakes-circle", liquefaction: "gu-liquefaction-fill", landslide: "gu-landslide-fill",
     fireF: "gu-wildfire-fill", fireP: "gu-wildfire-circle",
@@ -449,25 +449,26 @@ export function w23SpecsFor(cc: UstCc, h: UstW23Helpers): UstLayerSpec[] {
     cat("evac", ["evacuation_zone"], "#f97316", "疏散區", "Evacuation zone", "避難対象区域"),
   ] : [
     cat("assembly", ["assembly_point"], "#4ade80", "海嘯避難集合點", "Tsunami assembly point", "津波の集合場所", { radius: 4.5 }),
+    cat("evac", ["evacuation_zone"], "#f97316", "疏散區", "Evacuation zone", "避難対象区域"),
   ];
   specs.push({
-    ...base("tsunami_warning", "TsunamiWarning"), color: pr ? "#f97316" : "#4ade80", count: n(100 + 3316, 22), opacity: 0.8,
+    ...base("tsunami_warning", "TsunamiWarning"), color: "#f97316", count: n(100 + 3316, 23), opacity: 0.8,
     ...(pr ? { file: file("tsunami_zones"), sourceId: src("tsunami_zones") } : {}),
     parts: pr ? [
       fill(P.zones, "zones", prop("category"), 0.45),
       point(P.sirens, "sirens", prop("category")),
     ] : [
-      // 關島疏散區面（l6_evacuation_zone）的內環在轉檔時變成另一塊面，畫出來會蓋滿全島；資料修好前不畫
+      fill(G.zones, "l6_evacuation_zone", constant("evacuation_zone"), 0.35),
       point(G.assembly, "l1_assembly_point", constant("assembly_point")),
     ],
     ...(pr ? { partFiles: { [P.sirens]: extraFile("tsunami_warning") } } : {}),
     cats: tsunamiCats,
-    title: { props: ["name"], fallback: pr ? l3("海嘯疏散與警報", "Tsunami warning / zone", "津波の警報・区域") : l3("海嘯避難集合點", "Tsunami assembly point", "津波の集合場所") },
+    title: { props: ["name"], fallback: l3("海嘯疏散與警報", "Tsunami warning / zone", "津波の警報・区域") },
     fields: [{ prop: "category", label: l3("類型", "Type", "種別"), map: catMap(tsunamiCats) }, ...A],
     legendNotes: pr ? [
       l3("淹水區是 2012 年版的情境模擬，可能不是最新版；區外不代表安全", "Inundation areas are a 2012 scenario model and may be outdated; outside does not mean safe", "浸水想定は 2012 年版のシナリオで最新でない可能性。区域外が安全とは限らない"),
       l3("警報器只表示設置位置，不代表目前可運作或聲音傳得到", "Sirens show installation sites only, not whether they work or how far they are heard", "サイレンは設置位置のみで、作動状況や可聴範囲は示さない"),
-    ] : [l3("規劃用的疏散資訊；實際避難以官方即時指示為準。疏散區範圍資料有誤，暫不顯示；拉遠時部分集合點會省略", "Planning information; follow official instructions in a real event. Evacuation zones are hidden because the source geometry is faulty; some points are omitted when zoomed out", "計画用の情報。実際の避難は公式の指示に従う。避難区域は形状の誤りのため非表示。縮小時は一部の地点を省略")],
+    ] : [l3("規劃用的疏散資訊；實際避難以官方即時指示為準", "Planning information; follow official instructions in a real event", "計画用の情報。実際の避難は公式の指示に従う")],
     popupNotes: [], sourceOrg: sirenOrg, sourceUrl: pr ? "https://redsismica.uprm.edu/english/tsunami/tsunamireadygisdata.php" : GOVGUAM_URL, license: UNSTATED,
     loading: loading("海嘯資料", "tsunami data", "津波データ"),
   });
@@ -677,7 +678,7 @@ export function w23SpecsFor(cc: UstCc, h: UstW23Helpers): UstLayerSpec[] {
       cat("reef", ["artificial_reef"], "#c084fc", "人工魚礁", "Artificial reef", "人工魚礁", { parts: [P.reefs], radius: 4.5 }),
     ];
     specs.push({
-      ...base("marine_protected", "MarineProtected"), color: "#38bdf8", count: 51,
+      ...base("marine_protected", "MarineProtected"), color: "#38bdf8", count: 55,
       parts: [
         fill(P.mpaF, "mpa", prop("fishing_restriction"), 0.3),
         line(P.mpaL, "mpa", prop("fishing_restriction")),
@@ -697,7 +698,7 @@ export function w23SpecsFor(cc: UstCc, h: UstW23Helpers): UstLayerSpec[] {
         { prop: "composition", label: l3("魚礁材料", "Reef material", "礁の材料"), map: { "Cement, sand and gravel": l3("水泥、砂、礫石", "Cement, sand and gravel", "セメント・砂・砂利") } },
         { prop: "depth_ft", label: l3("水深", "Depth", "水深"), kind: "num", unit: l3("呎", "ft", "ft") },
       ],
-      legendNotes: [l3("保護區彼此重疊，面積不可加總；不等於全面禁漁，要看漁撈限制。魚礁位置不可供航行使用", "Areas overlap and should not be summed; not all are no-take, see the fishing restriction. Reef positions are not for navigation", "区域は重複するため面積は合算不可。全面禁漁とは限らない。礁の位置は航行に使用不可")],
+      legendNotes: [l3("跨區範圍只顯示本地部分", "Areas that cross the territory boundary show only the local part", "区域をまたぐ範囲は当地の部分のみ表示"), l3("保護區彼此重疊，面積不可加總；不等於全面禁漁，要看漁撈限制。魚礁位置不可供航行使用", "Areas overlap and should not be summed; not all are no-take, see the fishing restriction. Reef positions are not for navigation", "区域は重複するため面積は合算不可。全面禁漁とは限らない。礁の位置は航行に使用不可")],
       popupNotes: [], sourceOrg: "NOAA（MPA Inventory 2023、Artificial Reefs、CZM）", sourceUrl: "https://marineprotectedareas.noaa.gov/dataanalysis/mpainventory/", license: PD,
       loading: loading("海洋保護區", "marine protected areas", "海洋保護区"),
     });

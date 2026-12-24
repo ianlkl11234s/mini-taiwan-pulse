@@ -150,6 +150,13 @@ export function w48SpecsFor(cc: UstCc, h: UstW23Helpers): UstLayerSpec[] {
     loading: l3(`${h.name.zh}${d.load[0]}載入中`, `Loading ${h.name.en} ${d.load[1]}`, `${h.name.ja}の${d.load[2]}を読み込み中`),
   });
 
+  const SITE_TYPE = dict([
+    ["Well", "水井", "Well", "井戸"], ["Multiple wells", "井群", "Multiple wells", "井戸群"], ["Test hole not completed as a well", "試鑽孔", "Test hole", "試掘孔"], ["Collector or Ranney type well", "集水井", "Collector well", "集水井"],
+    ["Stream", "河川", "Stream", "河川"], ["Canal", "渠道", "Canal", "水路"], ["Ditch", "溝渠", "Ditch", "溝"], ["Tidal stream", "感潮河段", "Tidal stream", "感潮河川"], ["Diversion", "引水道", "Diversion", "分水路"],
+    ["Lake, Reservoir, Impoundment", "湖泊水庫", "Lake or reservoir", "湖・貯水池"], ["Playa", "乾鹽湖", "Playa", "プラヤ"], ["Atmosphere", "大氣（雨量等）", "Atmosphere", "大気（雨量など）"], ["Spring", "湧泉", "Spring", "湧水"],
+    ["Estuary", "河口", "Estuary", "河口"], ["Wetland", "濕地", "Wetland", "湿地"], ["Coastal", "海岸", "Coastal", "沿岸"], ["Ocean", "海洋", "Ocean", "海洋"], ["Combined sewer", "合流下水道", "Combined sewer", "合流式下水道"], ["Storm sewer", "雨水下水道", "Storm sewer", "雨水管"],
+    ["Tunnel, shaft, or mine", "隧道、豎井或礦坑", "Tunnel, shaft or mine", "トンネル・立坑・鉱山"], ["Outcrop", "露頭", "Outcrop", "露頭"], ["Sinkhole", "落水洞", "Sinkhole", "陥没穴"], ["Laboratory or sample-preparation area", "實驗室或樣品處理區", "Laboratory", "実験室"], ["Land", "陸域", "Land", "陸地"], ["Cave", "洞穴", "Cave", "洞窟"],
+  ]);
   // ═════ 水資源 ═════
   const wwCats = [
     cat("major", ["Major"], "#38bdf8", "大型", "Major", "大規模"), cat("minor", ["Minor"], "#4ade80", "小型", "Minor", "小規模"),
@@ -178,7 +185,7 @@ export function w48SpecsFor(cc: UstCc, h: UstW23Helpers): UstLayerSpec[] {
     suffix: "MonitoringStations", data: "monitoring_locations", color: "#38bdf8", count: n(7232, 313),
     parts: [point(I.monitoring, "sites", prop("category"), pr ? dense : {})], cats: monCats, other: l3("河口、海岸、下水道等", "Estuary, coast, sewer and other", "河口・海岸・下水道など"),
     title: l3("USGS 水文站位", "USGS monitoring location", "USGS 観測地点"),
-    fields: [f("category", "站位類型", "Site type", "地点種別", { map: catMap(monCats), format: (v) => v }), f("site_no", "站號", "Site number", "地点番号", { kind: "code" })],
+    fields: [f("category", "站位類型", "Site type", "地点種別", { map: SITE_TYPE }), f("site_no", "站號", "Site number", "地点番号", { kind: "code" })],
     legend: [l3("歷年登錄的站位，不代表現在仍在觀測；不含觀測值", "Sites registered over the years, not necessarily active; no measurements", "過去に登録された地点で、現在観測中とは限らない。観測値は含まない")],
     org: "USGS Water Data", url: "https://waterdata.usgs.gov/", license: PD, load: ["水文站位", "monitoring locations", "観測地点"],
   });
@@ -194,7 +201,7 @@ export function w48SpecsFor(cc: UstCc, h: UstW23Helpers): UstLayerSpec[] {
       suffix: "WaterQualityStations", data: "water_quality_stations", color: "#2dd4bf", count: 2448,
       parts: [point(G.wq, "stations", prop("category"), dense)], cats: wqCats, other: l3("大氣、湖泊、湧泉等", "Atmosphere, lakes, springs and other", "大気・湖沼・湧水など"),
       title: l3("水質採樣站", "Water quality station", "水質調査地点"),
-      fields: [f("category", "站位類型", "Site type", "地点種別", { map: catMap(wqCats) }), f("agency", "登錄機構", "Organization", "登録機関"), f("station_id", "站號", "Station ID", "地点番号", { kind: "code" })],
+      fields: [f("category", "站位類型", "Site type", "地点種別", { map: { ...SITE_TYPE, ...catMap(wqCats), ...dict([["Subsurface: Cave", "洞穴", "Cave", "洞窟"], ["Reservoir", "水庫", "Reservoir", "貯水池"], ["Facility Municipal Sewage (POTW)", "污水處理設施", "Sewage treatment facility", "下水処理施設"], ["Seep", "滲水", "Seep", "浸出水"], ["Facility Other", "其他設施", "Other facility", "その他施設"], ["Waste Sewer", "污水下水道", "Waste sewer", "汚水管"]]) } }), f("agency", "登錄機構", "Organization", "登録機関"), f("station_id", "站號", "Station ID", "地点番号", { kind: "code" })],
       legend: [l3("歷年採樣站位，多數已不再採樣；不含檢測值；不同機構在同一點各自登錄的會重疊。部分供應者授權未明示", "Historical sampling stations, mostly inactive; no results; organizations register the same spot separately. Some providers state no license", "過去の採水地点で大半は現在未使用。測定値なし。同一地点が機関ごとに重複。一部提供元はライセンス未明示")],
       org: "Water Quality Portal（USGS、EPA、Guam EPA 等）", url: "https://www.waterqualitydata.us/", license: l3("聯邦機關資料為公有領域；其他供應者授權未明示", "Federal records are public domain; other providers state no license", "連邦機関はパブリックドメイン、その他の提供元はライセンス未明示"), load: ["水質站", "water quality stations", "水質地点"],
     });
@@ -420,7 +427,7 @@ export function w48SpecsFor(cc: UstCc, h: UstW23Helpers): UstLayerSpec[] {
       suffix: "ForestRecreationSites", data: "forest_recreation_sites", color: "#22c55e", count: 26, parts: [point(P.recsites, "sites", prop("category"))], cats: recCats,
       other: l3("其他遊憩據點", "Other recreation sites", "その他のレクリエーション地点"),
       title: l3("森林遊憩據點", "Forest recreation site", "森林レクリエーション地点"),
-      fields: [f("category", "類型", "Type", "種別", { map: catMap(recCats), format: (_v, locale) => pick(l3("其他遊憩據點", "Other", "その他"), locale) }), f("fee", "收費", "Fee", "料金", { map: dict([["Y", "收費", "Fee charged", "有料"], ["N", "不收費", "Free", "無料"]]) })],
+      fields: [f("category", "類型", "Type", "種別", { map: { ...catMap(recCats), "OTHER RECREATION CONCESSION SITE": l3("遊憩特許經營點", "Recreation concession", "レクリエーション事業地") } }), f("fee", "收費", "Fee", "料金", { map: dict([["Y", "收費", "Fee charged", "有料"], ["N", "不收費", "Free", "無料"]]) })],
       legend: [l3("只涵蓋 El Yunque 國家森林，不是全島景點", "El Yunque National Forest only, not island-wide attractions", "エル・ユンケ国有林内のみで全島の名所ではない")],
       org: "USDA Forest Service", url: "https://data.fs.usda.gov/geodata/edw/", license: CCBY, load: ["森林遊憩據點", "recreation sites", "森林レクリエーション地点"],
     });
@@ -461,7 +468,7 @@ export function w48SpecsFor(cc: UstCc, h: UstW23Helpers): UstLayerSpec[] {
     cats: protCats, other: l3("其他指定區（特別遊憩管理區等）", "Other designations (recreation areas etc.)", "その他の指定区域"),
     title: l3("保護區", "Protected area", "保護区"),
     fields: [
-      f("designation", "指定類型", "Designation", "指定区分", { map: catMap(protCats), format: (_v, locale) => pick(l3("其他指定區", "Other designation", "その他の指定区域"), locale) }),
+      f("designation", "指定類型", "Designation", "指定区分", { map: { ...catMap(protCats), SRMA: l3("特別遊憩管理區", "Special recreation management area", "特別レクリエーション管理区域"), WSR: l3("原始與風景河川", "Wild and Scenic River", "原生景観河川"), NCA: l3("國家保育區", "National conservation area", "国立保全地域") } }),
       f("manager_type", "管理者", "Manager", "管理者", { map: MANAGER }), f("public_access", "公眾進入", "Public access", "一般立入", { map: ACCESS }), acres("acres"),
     ],
     legend: [l3("只收生態保育等級較高（GAP 1–2）的保護地；面互相重疊，面積不可加總；含海洋保護區", "Only GAP status 1–2 lands; areas overlap so do not add up; includes marine protected areas", "保全度の高い GAP 1–2 のみ。区域は重複するため面積は合算不可。海洋保護区を含む")],
@@ -475,13 +482,13 @@ export function w48SpecsFor(cc: UstCc, h: UstW23Helpers): UstLayerSpec[] {
   ];
   const habGet: PhCatGetter = { expr: ["case", ["==", ["get", "category"], "提議中"], "proposed", ["to-string", ["get", "status"]]], js: (o) => (o.category === "提議中" ? "proposed" : str(o.status)) };
   add({
-    suffix: "CriticalHabitat", data: "critical_habitat", color: "#ef4444", count: n(13, 10), opacity: 0.85, parts: area([I.habF, I.habL, I.habP], "habitat", habGet, 0.4), cats: habCats,
+    suffix: "CriticalHabitat", data: "critical_habitat", color: "#ef4444", count: n(16, 22), opacity: 0.85, parts: area([I.habF, I.habL, I.habP], "habitat", habGet, 0.4), cats: habCats,
     title: l3("關鍵棲地", "Critical habitat", "重要生息地"), titleProps: ["name", "scientific_name"],
     fields: [
       f("scientific_name", "學名", "Scientific name", "学名"), f("status", "物種狀態", "Species status", "指定区分", { map: dict([["Endangered", "瀕危", "Endangered", "Endangered"], ["Threatened", "受威脅", "Threatened", "Threatened"], ["Proposed Endangered", "提議列為瀕危", "Proposed endangered", "Endangered 提案"], ["Proposed Threatened", "提議列為受威脅", "Proposed threatened", "Threatened 提案"]]) }),
       f("category", "公告階段", "Rule stage", "公告段階", { map: dict([["最終公告", "最終公告", "Final rule", "最終規則"], ["提議中", "提議中", "Proposed", "提案中"]]) }),
     ],
-    legend: [l3("只含面狀棲地；不同物種的範圍互相重疊", "Polygon habitat only; areas of different species overlap", "面的な生息地のみ。種ごとの区域は重複する")],
+    legend: [l3("只含面狀棲地；不同物種的範圍互相重疊；跨區範圍只顯示本地部分", "Polygon habitat only; areas of different species overlap; cross-boundary areas show only the local part", "面的な生息地のみ。種ごとの区域は重複し、区域をまたぐ範囲は当地の部分のみ表示")],
     org: "USFWS Critical Habitat", url: "https://ecos.fws.gov/ecp/report/table/critical-habitat.html", license: PD, load: ["關鍵棲地", "critical habitat", "重要生息地"],
   });
 
@@ -493,7 +500,7 @@ export function w48SpecsFor(cc: UstCc, h: UstW23Helpers): UstLayerSpec[] {
   add({
     suffix: "Wetlands", data: "wetlands", color: "#22c55e", count: n(16347, 1878), opacity: 0.85, parts: [fill(I.wetlands, "wetlands", prop("category"), 0.6)], cats: wetCats,
     other: l3("未分類", "Not classified", "区分なし"), title: l3("濕地", "Wetland", "湿地"), titleProps: [],
-    fields: [f("category", "類型", "Type", "種別", { map: catMap(wetCats) }), f("code", "分類代碼", "Classification code", "分類コード", { kind: "code" }), acres("acres")],
+    fields: [f("category", "類型", "Type", "種別", { map: { ...catMap(wetCats), NA: l3("未分類", "Not classified", "区分なし") } }), f("code", "分類代碼", "Classification code", "分類コード", { kind: "code" }), acres("acres")],
     legend: [l3("航照判讀結果，不是法定濕地界線；含河口與近岸水域類型", "Aerial photo interpretation, not a regulatory boundary; includes estuarine and nearshore water", "空中写真判読で法定境界ではない。河口・沿岸水域を含む")],
     org: "USFWS National Wetlands Inventory", url: "https://www.fws.gov/program/national-wetlands-inventory", license: PD, load: ["濕地", "wetlands", "湿地"],
   });
@@ -516,10 +523,10 @@ export function w48SpecsFor(cc: UstCc, h: UstW23Helpers): UstLayerSpec[] {
     ...(pr ? [cat("qct", ["qct"], "#f472b6", "低收入住宅合格普查區（QCT）", "Qualified Census Tracts (LIHTC)", "適格国勢調査区（QCT）", { parts: [P.qct, P.qctL] })] : []),
   ];
   add({
-    suffix: "PolicyZones", data: "policy_zones", color: "#22d3ee", count: n(1086, 25), opacity: 0.85,
+    suffix: "PolicyZones", data: "policy_zones", color: "#22d3ee", count: n(1087, 25), opacity: 0.85,
     parts: [fill(I.oz, "opportunity_zones", constant("oz"), 0.35), line(I.ozL, "opportunity_zones", constant("oz")), ...(pr ? [fill(P.qct, "qct", constant("qct"), 0.35), line(P.qctL, "qct", constant("qct"))] : [])],
     cats: zoneCats, title: l3("政策分區", "Policy zone", "政策区域"),
-    fields: [f("category", "分區種類", "Zone type", "区域の種類", { map: dict([["opportunity_zone", "機會區", "Opportunity Zone", "機会ゾーン"], ["qualified_census_tract", "合格普查區（QCT）", "Qualified Census Tract", "適格国勢調査区"]]) }), f("tract_geoid", "普查區代碼", "Census tract", "国勢調査区コード", { kind: "code" })],
+    fields: [f("category", "分區種類", "Zone type", "区域の種類", { map: dict([["opportunity_zone", "機會區", "Opportunity Zone", "機会ゾーン"], ["qualified_census_tract_2026", "合格普查區（QCT，2026）", "Qualified Census Tract (2026)", "適格国勢調査区（2026）"]]) }), f("tract_geoid", "普查區代碼", "Census tract", "国勢調査区コード", { kind: "code" })],
     legend: [pr ? l3("兩類是不同制度、範圍會重疊，面積不可相加；機會區用 2010 普查區界", "Two different programmes with overlapping areas; do not add them up. Opportunity Zones use 2010 tracts", "別制度で区域が重複するため面積は合算不可。機会ゾーンは 2010 年の調査区") : l3("關島沒有合格普查區（QCT）紀錄；機會區用 2010 普查區界", "Guam has no Qualified Census Tract records; Opportunity Zones use 2010 tracts", "グアムに適格調査区の記録はない。機会ゾーンは 2010 年の調査区")],
     org: "U.S. HUD", url: "https://hudgis-hud.opendata.arcgis.com/", license: PD, load: ["政策分區", "policy zones", "政策区域"],
   });
@@ -710,6 +717,7 @@ export function w48SpecsFor(cc: UstCc, h: UstW23Helpers): UstLayerSpec[] {
       cat("com_ban", ["Commercial Fishing Prohibited"], "#f97316", "禁止商業漁撈", "Commercial fishing prohibited", "商業漁業を禁止", { parts: [G.mpaF, G.mpaL] }),
       cat("limited", ["Commercial Fishing Restricted", "Commercial and Recreational Fishing Restricted"], "#facc15", "限制漁撈", "Fishing restricted", "漁業を制限", { parts: [G.mpaF, G.mpaL] }),
       cat("open", ["No Site Restrictions"], "#38bdf8", "無場域漁撈限制", "No site restrictions", "区域の制限なし", { parts: [G.mpaF, G.mpaL] }),
+      cat("mixed", ["Commercial Fishing Restricted and Recreational Fishing Prohibited", "Commercial Fishing Prohibited and Recreational Fishing Restricted"], "#c084fc", "一類禁止、另一類限制", "One fishery prohibited, the other restricted", "一方は禁止・他方は制限", { parts: [G.mpaF, G.mpaL] }),
       cat("unknown", ["Restrictions Unknown"], "#94a3b8", "限制不明", "Restrictions unknown", "制限不明", { parts: [G.mpaF, G.mpaL] }),
       cat("czm", ["coastal_zone_management"], "#14b8a6", "沿岸管理區界", "Coastal zone boundary", "沿岸域管理区域の境界", { parts: [G.czm] }),
     ];
@@ -722,7 +730,7 @@ export function w48SpecsFor(cc: UstCc, h: UstW23Helpers): UstLayerSpec[] {
         f("government_level", "管理層級", "Government level", "管理主体", { map: dict([["Territorial", "屬地政府", "Territorial", "準州政府"], ["Federal", "聯邦", "Federal", "連邦"], ["Partnership", "合作管理", "Partnership", "共同管理"]]) }),
         f("established_year", "設立年", "Established", "設立年", { kind: "year" }),
       ],
-      legend: [l3("保護區彼此重疊、面積不可加總；不等於全面禁漁（看漁撈限制）", "Areas overlap and do not add up; protection does not mean a full fishing ban", "区域は重複し面積は合算不可。全面禁漁とは限らない")],
+      legend: [l3("保護區彼此重疊、面積不可加總；不等於全面禁漁（看漁撈限制）；跨區範圍只顯示本地部分", "Areas overlap and do not add up; protection does not mean a full fishing ban; cross-boundary areas show only the local part", "区域は重複し面積は合算不可。全面禁漁とは限らない。区域をまたぐ範囲は当地の部分のみ表示")],
       org: "NOAA（MPA Inventory、CZM）", url: "https://marineprotectedareas.noaa.gov/dataanalysis/mpainventory/", license: PD, load: ["海洋保護區", "marine protected areas", "海洋保護区"],
     });
   }
