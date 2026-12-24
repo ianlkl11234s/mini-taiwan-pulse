@@ -133,6 +133,8 @@ export function territoryText(t: LocaleSnapshot["t"]) {
     profileLoading: t("territory.profile.loading"),
     profileLoadFailed: t("territory.profile.loadFailed"),
     profileRetry: t("territory.profile.retry"),
+    profileSlow: t("territory.profile.slow"),
+    profileReload: t("territory.profile.reload"),
     profileNotFound: t("territory.profile.notFound"),
     profileLoadingLabel: t("territory.profile.loadingLabel"),
     profileOpen: t("territory.profile.open"),

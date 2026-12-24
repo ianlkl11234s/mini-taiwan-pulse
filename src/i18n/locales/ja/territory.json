@@ -204,6 +204,8 @@
   "territory.profile.loading": "郷鎮プロフィールを読み込み中…",
   "territory.profile.loadFailed": "郷鎮プロフィールを読み込めませんでした",
   "territory.profile.retry": "再試行",
+  "territory.profile.slow": "接続が遅いため、まだ読み込み中です。もう少し待つか、ページを再読み込みしてください。",
+  "territory.profile.reload": "ページを再読み込み",
   "territory.profile.loadingLabel": "郷鎮プロフィール",
   "territory.profile.notFound": "この郷鎮のプロフィールが見つかりません",
   "territory.profile.story.start": "{name}の戸籍人口は{pop}{change}。",

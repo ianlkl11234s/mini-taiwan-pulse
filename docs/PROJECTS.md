@@ -1,7 +1,7 @@
 # 專案追蹤總表
 
 > **現況入口（單一入口）**：開場用 `npm run resume -- <ID 或主題>` 定位，需要細節再查 BACKLOG 對應主題群。一列一專案，只放指標，不重抄細節。
-> 最後盤點：2026-12-24（發版時更新；全面盤點為 2026-12-22，收尾計畫見「現在最該注意」）。最近發版：2026-12-24 v2.77.0。更早的紀錄在 [archive](archive/2026-12-22/projects-closed.md)。
+> 最後盤點：2026-12-24（發版時更新；全面盤點為 2026-12-22，收尾計畫見「現在最該注意」）。最近發版：2026-12-24 v2.77.1。更早的紀錄在 [archive](archive/2026-12-22/projects-closed.md)。
 > 自動檢查：`npm run check:entry-docs`（規則與標記寫法見 [memory README](../.claude/memory/README.md)「入口文件自動檢查」）；期限過了要寫〔結果 YYYY-MM-DD：…〕或刪列（過期只警告、不讓 CI 紅；開場 hook 會提醒）。
 
 與其他文件的分工（mini-taiwan-pulse 是整個 Pulse 生態系的總 PM）：
@@ -60,7 +60,7 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 | 2026-12-24（19:00 以後；原 2026-12-23） | 分析倉庫舊版清理：12-23 晚又換了新版 `20261223T094249Z`，要等切換滿 24 小時。先看 dry-run，再跑 `pulse-secret-run warehouse-archive --worktree <pulse-data worktree> --execute`。跑完 R2 只剩 `20261223T094249Z`，S3 封存留這版加 `20261222T060000Z` | Claude | WH-NEXT、CHK-1223 |
 | 2027-01-20 | Agent 金鑰 30 天到期（12-23 產生，約 2027-01-22 失效），過期後 AI 地圖工具全部連不上：站主到主地圖機器人面板「連線設定」重新產生，再到 mini-pulse-gis-mcp 跑 `pbpaste \| npm run token:save` | 站主 | AI-LOGIN-1 |
 | 2026-12-23 | 收集器隔天複查：(1) 船舶 aisstream 是否又有台灣到日本西南的船位（12-22 來源只送歐洲），`collector` log 的「沒有訊息，重新連線」次數（**〔(1) 12-24 結案：上游停止服務，不再等恢復，12-31 下架〕**）；(2) 急診刷新改交易鎖（mig 592）後，每小時排程都成功 | Claude | COL-AIS-1、SBE-5、CHK-1223 |
-| 2026-12-25 | 日本船位收集器隔天複查：S3 `pelyr_vessels/archives/` 有 12-24 歸檔並補用量到 AWS_INVENTORY、清理排程 `cleanup-pelyr-vessels-current` 成功、`collector_status` 連續錯誤 0；另量 `live.pelyr_vessels_current` 的資料庫寫入量（推算每天約 24 萬筆更新，影響未量過） | Claude | PELYR-1 |
+| 2026-12-25 | 日本船位收集器隔天複查：S3 `pelyr_vessels/archives/` 有 12-24 歸檔並補用量到 AWS_INVENTORY、清理排程 `cleanup-pelyr-vessels-current` 成功、`collector_status` 連續錯誤 0；另量 `live.pelyr_vessels_current` 的資料庫寫入量（推算每天約 24 萬筆更新，影響未量過）。歸檔有了就放進本機測試站，給站主看航跡版的真實船位（見 PELYR-1） | Claude | PELYR-1 |
 | 2026-12-31 | 下架「AISStream 船舶」圖層（站主 2026-12-24 決定）：前端移除圖層、pulse-host 停掉串流收集器、同步登記簿與來源標示；資料表是否刪除另問站主 | Claude 執行，發布與停機照授權 | COL-AIS-1 |
 | 2026-12-28 | 每週自動更新第三輪：確認有跑、有通知；analytics #662 已合併，看易成孤島地區與藝文活動兩份是否通過，再請站主放行 | Claude＋站主 | AUTOUPD-1 |
 | 2026-12-23 | 環境部 PM2.5 微型感測 colife_pm25（collectors e218acf，12-22 15:13 首輪 9,057 點）：高雄市 1,326 點與雲林縣 359 點的上游 12-22 13:48 起沒有新觀測，地圖只畫最近一小時所以看不到；確認上游恢復、點有回來，S3 `colife_pm25/archives/` 有當日歸檔 | Claude | CHK-1223 |

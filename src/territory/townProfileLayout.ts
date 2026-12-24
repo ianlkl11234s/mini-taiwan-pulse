@@ -2,15 +2,10 @@
  * 鄉鎮檔案的版面：左側檔案取代左側「地方輪廓」面板的位置（同左緣、同頂端、高度到時間軸上方），切換列與圖例在地圖上方、檔案右邊。
  * 這裡放幾何常數與鏡頭留白（純函式，測試用）。
  */
+import { LEFT_DOCK_X, PROFILE_WIDTH, RAIL_W, dockTop, leftHeight } from "./townProfileDock";
 import { fitZoom, type CameraPadding } from "./townProfileHexLayer";
 
-export const RAIL_W = 56;
-/** 左側浮動面板的左緣（與「地方輪廓」面板同位）：rail＋8 */
-export const LEFT_DOCK_X = RAIL_W + 8;
-/** 檔案面板上緣：一般視窗與「地方輪廓」面板同高（80）；視窗窄於 1000（平板）時右上工具列會換到較低的位置，面板與切換列讓到它下面 */
-export const dockTop = (vw: number): number => (vw < 1000 ? 112 : 80);
-/** 檔案面板寬度 */
-export const PROFILE_WIDTH = 440;
+export { LEFT_DOCK_X, PROFILE_WIDTH, RAIL_W, dockTop, leftHeight };
 /** 切換列的上緣 */
 export const barTop = (vw: number): number => (vw < 1000 ? 108 : 66);
 
