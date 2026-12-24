@@ -9,7 +9,7 @@ import { SEA_GRID_BY_KEY, SEA_RASTER_BY_KEY, seaGridIdxName, seaGridOption, type
 type MapRef = React.RefObject<MapboxMap | null>;
 const clamp01 = (value: number) => Math.max(0, Math.min(1, value));
 
-/** 有單選下拉的向量層（地表溫度時段、行動網路業者與世代、淹水期別）。 */
+/** 有單選下拉的向量層（地表溫度時段、淹水期別）。 */
 export function makeSeaGridSelectHost(key: string): LayerHostComponent {
   const spec = SEA_GRID_BY_KEY[key]!;
   const SeaGridHost: LayerHostComponent = ({ deps }) => {

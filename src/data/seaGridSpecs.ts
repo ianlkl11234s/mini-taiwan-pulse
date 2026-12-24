@@ -101,31 +101,6 @@ const khFlood: SeaGridSpec<"khFloodProne2013"> = {
   license: CCBYSA4, fetchedAt: FETCHED, loading: l3("柬埔寨易淹區載入中", "Loading Cambodia flood-prone areas", "カンボジアの浸水しやすい区域を読み込み中"),
 };
 
-const OPERATORS = [["Cellcard", "#e6550d", ["2G", "3G", "4G"]], ["Metfone", "#de2d26", ["3G", "4G"]], ["Smart", "#31a354", ["2G", "3G", "4G"]]] as const;
-const NETWORKS = OPERATORS.flatMap(([op, color, gens]) => gens.map((gen) => ({ op, color, gen, id: `${op}-${gen}`.toLowerCase() })));
-const khMobile: SeaGridSpec<"khMobileCoverage"> = {
-  key: "khMobileCoverage", file: "kh_mobile_coverage.pmtiles", sourceId: "kh-mobile-coverage", srcMinzoom: 4, srcMaxzoom: 11, color: "#31a354", count: 8, opacity: 0.45,
-  parts: [{ id: "kh-mobile-coverage-fill", sourceLayer: "coverage", geom: "fill", minzoom: 4, cat: { expr: ["concat", ["get", "operator"], "|", ["get", "generation"]], js: (p) => `${p.operator}|${p.generation}` } }],
-  cats: NETWORKS.map((n) => cat(n.id, [`${n.op}|${n.gen}`], n.color, l3(`${n.op} ${n.gen} 有訊號範圍`, `${n.op} ${n.gen} coverage`, `${n.op} ${n.gen} のサービスエリア`))),
-  select: {
-    name: "Network", label: "業者與世代", def: "cellcard-4g",
-    options: NETWORKS.map((n) => ({ value: n.id, label: l3(`${n.op} ${n.gen}`, `${n.op} ${n.gen}`, `${n.op} ${n.gen}`), filter: ["all", ["==", ["get", "operator"], n.op], ["==", ["get", "generation"], n.gen]], cats: [n.id] })),
-  },
-  title: { props: ["operator"], fallback: l3("行動網路涵蓋", "Mobile coverage", "携帯通信エリア") },
-  fields: [
-    { prop: "generation", label: l3("世代", "Generation", "世代") },
-    { prop: "technology", label: l3("技術", "Technology", "方式") },
-    { prop: "area_km2", label: l3("全國宣稱涵蓋面積", "Claimed coverage area (nationwide)", "全国の公称エリア面積"), kind: "num", unit: "km²" },
-  ],
-  legendNotes: [
-    l3("業者涵蓋圖的宣稱範圍，不代表實際收訊；來源未標資料年份", "Coverage as claimed in operator maps, not measured reception; the source gives no data year", "事業者の公称エリアで実際の受信状況ではない。データの年は出典に記載なし"),
-    l3("由涵蓋圖影像判讀成約 500 m 網格，「有訊號」的判定未能用官方圖例驗證；一次看一家業者的一個世代", "Digitised from map images to about 500 m cells; the signal threshold could not be checked against an official legend. One operator and generation at a time", "地図画像から約 500 m 格子に判読。受信ありの判定は公式凡例で未確認。事業者・世代を 1 つずつ表示"),
-  ],
-  popupNotes: [],
-  sourceOrg: "Open Development Cambodia（Cellcard、Metfone、Smart 網路涵蓋圖）", sourceUrl: "https://data.opendevelopmentcambodia.net/km/dataset/29ed4d72-7cdc-4339-bfbf-986729bd4eac",
-  license: CCBYSA4, fetchedAt: FETCHED, loading: l3("柬埔寨行動網路涵蓋載入中", "Loading Cambodia mobile coverage", "カンボジアの携帯通信エリアを読み込み中"),
-};
-
 const MANGROVE = "#1b7837";
 const khMangroves: SeaGridSpec<"khMangrovesGmw"> = {
   key: "khMangrovesGmw", file: "kh_mangroves_gmw.pmtiles", sourceId: "kh-mangroves-gmw", srcMinzoom: 4, srcMaxzoom: 14, color: MANGROVE, count: 8480, opacity: 0.9,
@@ -144,7 +119,7 @@ const khMangroves: SeaGridSpec<"khMangrovesGmw"> = {
   sourceOrg: "Global Mangrove Watch v4.1.12", sourceUrl: "https://zenodo.org/records/21346457",
   license: CCBY4, fetchedAt: FETCHED, loading: l3("柬埔寨紅樹林載入中", "Loading Cambodia mangroves", "カンボジアのマングローブを読み込み中"),
 };
-export const KH_GRID_SPECS = [khFlood, khMobile, khMangroves] as const;
+export const KH_GRID_SPECS = [khFlood, khMangroves] as const;
 
 // ───────── 馬來西亞 ─────────
 const FLOOD = "#1f78ff", FOOTPRINT = "#f4d58d";

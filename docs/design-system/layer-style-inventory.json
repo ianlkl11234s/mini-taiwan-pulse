@@ -18,13 +18,13 @@
   ]
  },
  "summary": {
-  "layerKeys": 3614,
+  "layerKeys": 3613,
   "overlayConfigs": 643,
   "runtimeSublayers": 1263,
   "byResolution": {
    "runtime": 530,
    "static-scan": 365,
-   "unresolved": 1659,
+   "unresolved": 1658,
    "shared-renderer": 1060
   },
   "byGeometry": {
@@ -39,13 +39,13 @@
    "point/label": 8
   },
   "unresolvedReasons": {
-   "無 hook／factory（App 掛載或尚無實作）": 1625,
+   "無 hook／factory（App 掛載或尚無實作）": 1624,
    "有渲染檔但無 paint 字面值": 23,
    "Three.js／WebGL CustomLayer": 11
   },
-  "legendEntries": 3365,
+  "legendEntries": 3364,
   "legendTypes": {
-   "square-swatch": 556,
+   "square-swatch": 555,
    "svg-icon": 231,
    "dot-swatch": 1076,
    "gradient+dot-swatch": 94,
@@ -79,7 +79,7 @@
    "gradient+size+dot-swatch+square-swatch+line-swatch+svg-icon": 1
   },
   "legendResolution": {
-   "ssr": 3320,
+   "ssr": 3319,
    "static": 45
   },
   "legendsWithIssues": 182,
@@ -1809,7 +1809,6 @@
   {"id":"khMarineFisheriesAreas","members":["khMarineFisheriesAreas"],"components":["SeaGridSelectLegend","KhDataLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"square-swatch","features":{"dot":0,"square":6,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["12x10"],"swatchColorCount":6,"paintComparable":false},
   {"id":"khMarketsOsm","members":["khMarketsOsm"],"components":["SeaGridSelectLegend","KhDataLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":4,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":4,"paintComparable":false},
   {"id":"khMiningConcessions","members":["khMiningConcessions"],"components":["SeaGridSelectLegend","KhDataLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"square-swatch","features":{"dot":0,"square":1,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["12x10"],"swatchColorCount":1,"paintComparable":false},
-  {"id":"khMobileCoverage","members":["khMobileCoverage"],"components":["SeaGridSelectLegend","KhDataLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"square-swatch","features":{"dot":0,"square":1,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["12x10"],"swatchColorCount":1,"paintComparable":false},
   {"id":"khOilGasBlocksOdc","members":["khOilGasBlocksOdc"],"components":["SeaGridSelectLegend","KhDataLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"square-swatch","features":{"dot":0,"square":2,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["12x10"],"swatchColorCount":2,"paintComparable":false},
   {"id":"khPlaceNames","members":["khPlaceNames"],"components":["SeaGridSelectLegend","KhDataLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":5,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":5,"paintComparable":false},
   {"id":"khPlacesOsm","members":["khPlacesOsm"],"components":["SeaGridSelectLegend","KhDataLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":5,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":5,"paintComparable":false},
@@ -5294,7 +5293,6 @@
   "khMarineFisheriesAreas": {"label":"海洋漁業管理區（2016） Marine Fisheries Management Areas (2016)","theme":"海洋","dataClass":"D","color":"#00daff","legend":"khMarineFisheriesAreas","legendType":"square-swatch","popup":"khMarineFisheriesAreas","params":{"opacity":{"name":"khMarineFisheriesAreasOpacity","default":0.85,"min":0.1,"max":1},"controls":2},"hooks":["useKhMarineFisheriesAreasLayer"],"siblings":[],"resolution":"unresolved","unresolvedReason":"hook 名無對應 export（Host 直接呼叫 factory），且 src/map 無引用本 key 的檔","evidence":[],"geometry":[],"render":["unknown"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "khMarketsOsm": {"label":"市場與農業設施（OSM） Markets and agricultural sites (OSM)","theme":"農業","dataClass":"D","color":"#ef4614","legend":"khMarketsOsm","legendType":"dot-swatch","popup":"khMarketsOsm","params":{"opacity":{"name":"khMarketsOsmOpacity","default":0.8,"min":0.1,"max":1},"size":{"name":"khMarketsOsmScale","default":1,"min":0.3,"max":3},"controls":3},"hooks":["useKhMarketsOsmLayer"],"siblings":[],"resolution":"unresolved","unresolvedReason":"hook 名無對應 export（Host 直接呼叫 factory），且 src/map 無引用本 key 的檔","evidence":[],"geometry":[],"render":["unknown"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "khMiningConcessions": {"label":"礦權範圍 Mining concession areas","theme":"工商登記","dataClass":"D","color":"#ffa41b","legend":"khMiningConcessions","legendType":"square-swatch","popup":"khMiningConcessions","params":{"opacity":{"name":"khMiningConcessionsOpacity","default":0.85,"min":0.1,"max":1},"controls":2},"hooks":["useKhMiningConcessionsLayer"],"siblings":[],"resolution":"unresolved","unresolvedReason":"hook 名無對應 export（Host 直接呼叫 factory），且 src/map 無引用本 key 的檔","evidence":[],"geometry":[],"render":["unknown"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
-  "khMobileCoverage": {"label":"行動網路涵蓋（業者宣稱） Mobile coverage (operator claims)","theme":"基礎建設","dataClass":"D","color":"#31a354","legend":"khMobileCoverage","legendType":"square-swatch","popup":"khMobileCoverage","params":{"opacity":{"name":"khMobileCoverageOpacity","default":0.45,"min":0.1,"max":1},"controls":2},"hooks":["useKhMobileCoverageLayer"],"siblings":[],"resolution":"unresolved","unresolvedReason":"hook 名無對應 export（Host 直接呼叫 factory），且 src/map 無引用本 key 的檔","evidence":[],"geometry":[],"render":["unknown"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "khOilGasBlocksOdc": {"label":"油氣區塊 Oil & Gas Blocks","theme":"能源","dataClass":"D","color":"#ef4614","legend":"khOilGasBlocksOdc","legendType":"square-swatch","popup":"khOilGasBlocksOdc","params":{"opacity":{"name":"khOilGasBlocksOdcOpacity","default":0.85,"min":0.1,"max":1},"controls":2},"hooks":["useKhOilGasBlocksOdcLayer"],"siblings":[],"resolution":"unresolved","unresolvedReason":"hook 名無對應 export（Host 直接呼叫 factory），且 src/map 無引用本 key 的檔","evidence":[],"geometry":[],"render":["unknown"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "khPlaceNames": {"label":"地名（GeoNames） Place Names (GeoNames)","theme":"底圖","dataClass":"D","color":"#ef4614","legend":"khPlaceNames","legendType":"dot-swatch","popup":"khPlaceNames","params":{"opacity":{"name":"khPlaceNamesOpacity","default":0.75,"min":0.1,"max":1},"size":{"name":"khPlaceNamesScale","default":1,"min":0.3,"max":3},"controls":4},"hooks":["useKhPlaceNamesLayer"],"siblings":[],"resolution":"unresolved","unresolvedReason":"hook 名無對應 export（Host 直接呼叫 factory），且 src/map 無引用本 key 的檔","evidence":[],"geometry":[],"render":["unknown"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "khPlacesOsm": {"label":"聚落地名（OSM） Settlements (OSM)","theme":"底圖","dataClass":"D","color":"#978fff","legend":"khPlacesOsm","legendType":"dot-swatch","popup":"khPlacesOsm","params":{"opacity":{"name":"khPlacesOsmOpacity","default":0.8,"min":0.1,"max":1},"size":{"name":"khPlacesOsmScale","default":1,"min":0.3,"max":3},"controls":3},"hooks":["useKhPlacesOsmLayer"],"siblings":[],"resolution":"unresolved","unresolvedReason":"hook 名無對應 export（Host 直接呼叫 factory），且 src/map 無引用本 key 的檔","evidence":[],"geometry":[],"render":["unknown"],"ironRules":{"opacity":true,"legend":true,"popup":true}},

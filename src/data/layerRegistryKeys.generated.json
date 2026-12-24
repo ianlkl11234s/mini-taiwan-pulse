@@ -8414,13 +8414,6 @@
   ]
  },
  {
-  "key": "khMobileCoverage",
-  "country": "KH",
-  "datasets": [
-   "kh_mobile_coverage"
-  ]
- },
- {
   "key": "khOilGasBlocksOdc",
   "country": "KH",
   "datasets": [

@@ -13311,13 +13311,6 @@
    "s3_key": "deploy-assets/world/kh_mining_concessions.pmtiles"
   },
   {
-   "path": "public/world/kh_mobile_coverage.pmtiles",
-   "bytes": 2001194,
-   "sha256": "dd989b1fec03c52ccd197a19c821b4860267124a7d50c35fea3a723bbefe71ec",
-   "delivery": "r2",
-   "s3_key": "deploy-assets/world/kh_mobile_coverage.pmtiles"
-  },
-  {
    "path": "public/world/kh_oil_gas_blocks_odc.pmtiles",
    "bytes": 2173964,
    "sha256": "d23ff09a93c35214b5573d638f1fd6a4de616237e83d0a6fecaa64240eae13ef",

@@ -2,13 +2,11 @@
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
 import type { LayerHookEntry } from "../../layers/layerHookRegistry";
 import { KhFloodProne2013Host, KhMangrovesGmwHost, KhAdminBoundariesHost, KhAirportsHost, KhAquaculture2011Host, KhBiodiversityCorridorsOdcHost, KhBombing19651975Host, KhBridgesOsmHost, KhCanalsOdcHost, KhCommunityForestsOdcHost, KhCroplandOdcHost, KhCultureOsmHost, KhDamsLeveesOdcHost, KhEconomicLandConcessionsHost, KhElection2023Host, KhElectricityLicensesOdcHost, KhEmissionSourcesClimateTraceHost, KhErwBaselineHost, KhErwCasualtiesKhetHost, KhEvChargingOdcHost, KhFactoriesOsmHost, KhFisheriesAreasOdcHost, KhFloodDisastersKhetHost, KhFloodExtentWfpHost, KhFuelOsmHost, KhHealthOdcHost, KhHealthOsmHost, KhHeritageOsmHost, KhHubsOsmHost, KhHydroOsmHost, KhIndigenousKhetHost, KhIndustrialZonesOsmHost, KhIrrawaddyDolphinGbifHost, KhLandPricesPpHost, KhLandRegistrationProgressHost, KhLanduseOsmHost, KhLivestock2011Host, KhMangrovesOdcHost, KhMarineFisheriesAreasHost, KhMarketsOsmHost, KhMiningConcessionsHost, KhOilGasBlocksOdcHost, KhPlaceNamesHost, KhPlacesOsmHost, KhPollingStationsPpHost, KhPopulationHost, KhPopulationKonturHost, KhPostBanksOsmHost, KhPostOfficesHost, KhPovertyOdcHost, KhPowerOsmHost, KhPowerPlantsOdcHost, KhPreschoolsOdcHost, KhProtectedAreasOdcHost, KhRailwaysOdcHost, KhRailwaysOsmHost, KhRainfallStationsOdcHost, KhReligiousOsmHost, KhRiversOdcHost, KhRoadFacilitiesOsmHost, KhRoadsOsmHost, KhSchoolsOsmHost, KhSchoolsRoapHost, KhSocialLandConcessionsHost, KhSoilsOdcHost, KhSpecialEconomicZonesHost, KhStationsOsmHost, KhStayEatOsmHost, KhSubstationsOdcHost, KhTelecomTowersOsmHost, KhTerrainHillshadeHost, KhTerrainReliefHost, KhTourismOsmHost, KhTracksOsmHost, KhTransmissionLinesOdcHost, KhWaterFacilitiesOsmHost, KhWeatherStationsIsdHost, KhWetlandsOdcHost, KhWetlandsOsmHost } from "./cambodiaHosts";
-import { makeSeaGridSelectHost } from "../../hooks/seaGridHosts";
 
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("KH", n)。 */
 export const KH_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry[]>> = {
   1: [
   { id: "useKhFloodProne2013Layer", keys: ["khFloodProne2013"], Host: KhFloodProne2013Host },
-  { id: "useKhMobileCoverageLayer", keys: ["khMobileCoverage"], Host: makeSeaGridSelectHost("khMobileCoverage") },
   { id: "useKhMangrovesGmwLayer", keys: ["khMangrovesGmw"], Host: KhMangrovesGmwHost },
   // 柬埔寨（2026-12-18 第 0–7 波，規格驅動；末 2 筆為 raster）
   { id: "useKhAdminBoundariesLayer", keys: ["khAdminBoundaries"], Host: KhAdminBoundariesHost },

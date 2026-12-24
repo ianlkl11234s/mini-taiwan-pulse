@@ -12,7 +12,6 @@ import { Anchor, Baby, Banknote, Beef, Bomb, Building2, Bus, Cable, Church, Clip
 /** 柬埔寨第 0–7 波 75 層（2026-12-18）：規格在 khDataLayers.ts，本表只放側欄分類、名稱、關鍵字；說明取規格圖例第一句。範圍：25 省（khet）、203 郡（district）。 */
 const KH_DATA_ENTRY_META: Record<KhDataKey, { theme: string; group: string; zh: string; alt: string; icon: LucideIcon; topics: string[] }> = {
   khFloodProne2013: { theme: "災害", group: "洪水", zh: "易淹區（2013 衛星判讀）", alt: "Flood-prone areas (2013 satellite)", icon: Waves, topics: ["柬埔寨", "易淹區", "淹水", "SERVIR", "flood"] },
-  khMobileCoverage: { theme: "基礎建設", group: "通訊", zh: "行動網路涵蓋（業者宣稱）", alt: "Mobile coverage (operator claims)", icon: RadioTower, topics: ["柬埔寨", "行動網路", "涵蓋", "4G", "Smart", "Metfone", "Cellcard"] },
   khMangrovesGmw: { theme: "自然保育", group: "濕地與紅樹林", zh: "紅樹林（GMW 2025）", alt: "Mangroves (GMW 2025)", icon: Trees, topics: ["柬埔寨", "紅樹林", "mangrove", "Global Mangrove Watch"] },
   khAdminBoundaries: { theme: "底圖", group: "行政區界", zh: "行政區界", alt: "Administrative Boundaries", icon: Map, topics: ["柬埔寨", "行政區", "邊界", "省", "郡", "鄉", "COD-AB"] },
   khPopulation: { theme: "人口社經", group: "人口分布", zh: "人口密度（省級）", alt: "Population Density (Province)", icon: Users, topics: ["柬埔寨", "人口", "人口密度", "COD-PS"] },

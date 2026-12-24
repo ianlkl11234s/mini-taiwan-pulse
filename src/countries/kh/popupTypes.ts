@@ -1,7 +1,6 @@
 // ⚠️ 自動產生（比照 move-country-pack.ts，依索引的 popup 欄位）：這國國家包的 popup 類型，HEADER_LABELS 的完整性型別用。
 export type KhPopupType =
   | "khFloodProne2013"
-  | "khMobileCoverage"
   | "khMangrovesGmw"
   | "khAdminBoundaries"
   | "khAirports"

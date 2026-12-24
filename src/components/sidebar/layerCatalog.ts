@@ -6076,7 +6076,7 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "公共服務", layers: [fromManifest("khPostOffices")] },
-      { title: "通訊", layers: [fromManifest("khTelecomTowersOsm"), fromManifest("khMobileCoverage")] },
+      { title: "通訊", layers: [fromManifest("khTelecomTowersOsm")] },
     ],
   },
   {

@@ -1,5 +1,5 @@
 {
-  "count": 80,
+  "count": 79,
   "gisLayers": {
     "khAdminBoundaries": {
       "layers": [
@@ -279,12 +279,6 @@
         "kh-mining-concessions-line"
       ],
       "type": "khMiningConcessions"
-    },
-    "khMobileCoverage": {
-      "layers": [
-        "kh-mobile-coverage-fill"
-      ],
-      "type": "khMobileCoverage"
     },
     "khOilGasBlocksOdc": {
       "layers": [
@@ -2342,56 +2336,6 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
-      }
-    ],
-    "khMobileCoverage": [
-      {
-        "label": "業者與世代",
-        "options": [
-          {
-            "label": "Cellcard 2G",
-            "value": "cellcard-2g"
-          },
-          {
-            "label": "Cellcard 3G",
-            "value": "cellcard-3g"
-          },
-          {
-            "label": "Cellcard 4G",
-            "value": "cellcard-4g"
-          },
-          {
-            "label": "Metfone 3G",
-            "value": "metfone-3g"
-          },
-          {
-            "label": "Metfone 4G",
-            "value": "metfone-4g"
-          },
-          {
-            "label": "Smart 2G",
-            "value": "smart-2g"
-          },
-          {
-            "label": "Smart 3G",
-            "value": "smart-3g"
-          },
-          {
-            "label": "Smart 4G",
-            "value": "smart-4g"
-          }
-        ],
-        "type": "select",
-        "value": "cellcard-4g"
-      },
-      {
-        "label": "透明度 0.45",
-        "max": 1,
-        "min": 0.1,
-        "name": "透明度",
-        "step": 0.05,
-        "value": 0.45,
-        "valueText": "0.45"
       }
     ],
     "khOilGasBlocksOdc": [
