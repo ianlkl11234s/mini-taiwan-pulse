@@ -2432,22 +2432,22 @@
     ],
     "pelyrVessels": [
       {
-        "label": "透明度 0.90",
+        "label": "航跡 0.15",
         "max": 1,
-        "min": 0.1,
-        "name": "透明度",
+        "min": 0.05,
+        "name": "航跡",
         "step": 0.05,
-        "value": 0.9,
-        "valueText": "0.90"
+        "value": 0.15,
+        "valueText": "0.15"
       },
       {
-        "label": "大小 1.0",
-        "max": 3,
-        "min": 0.3,
-        "name": "大小",
-        "step": 0.1,
-        "value": 1,
-        "valueText": "1.0"
+        "label": "光點 0.3",
+        "max": 0.00002,
+        "min": 0.000001,
+        "name": "光點",
+        "step": 0.000001,
+        "value": 0.000003,
+        "valueText": "0.3"
       }
     ],
     "ripeAtlasProbes": [

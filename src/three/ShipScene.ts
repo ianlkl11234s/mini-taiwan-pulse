@@ -8,6 +8,7 @@ import {
   shipTypeBucket, SHIP_TYPE_COLORS_DARK, SHIP_TYPE_COLORS_LIGHT, SHIP_FISHING_GLOW_LEGEND,
   type ShipTypeBucket,
 } from "../data/shipTrails";
+import type { ShipCatchUp } from "../state/pelyrTrails";
 import { nightLightIntensity, solarElevationDeg, solarFrame } from "../utils/solarElevation";
 
 const SHIP_COLOR_DARK = new THREE.Color(0.1, 0.85, 0.9); // fallback 青藍
@@ -103,7 +104,13 @@ function createGlowMesh(maxInstances: number, power: number, opacity: number): T
 }
 
 const TRAIL_DURATION = 1800; // 0.5 小時 = 1800 秒
+const TRAIL_STEP = 10; // 拖尾取樣間距（秒）
 const MAX_TRAIL_VERTICES = 200000; // LineSegments 頂點上限
+
+export interface ShipSceneOptions {
+  /** 拖尾取樣間距（秒），預設 10；同畫面船多、船位稀疏時放大才不會超過頂點上限 */
+  trailStepSec?: number;
+}
 
 /**
  * 船舶場景 — InstancedMesh 光球 + LineSegments 拖尾線
@@ -121,6 +128,8 @@ export class ShipScene {
   private lastMatrix: THREE.Matrix4 | null = null;
   private shipPositions = new Map<number, { ship: Ship; lat: number; lng: number; timestamp: number }>();
   private lastUpdateTime = Number.NaN;
+  private catchUp: ShipCatchUp | null = null;
+  private lastCatchUpProgress = 1;
   private lastShipsRef: Ship[] | null = null;
   private lastBoundsKey = "";
   private lastOrbScale = Number.NaN;
@@ -147,7 +156,10 @@ export class ShipScene {
   private globe: GlobeProjector | null = null;
   private lastGlobeKey: number[] | null = null;
 
-  constructor() {
+  private readonly trailStep: number;
+
+  constructor(opts: ShipSceneOptions = {}) {
+    this.trailStep = opts.trailStepSec ?? TRAIL_STEP;
     this.scene = new THREE.Scene();
     this.camera = new THREE.Camera();
   }
@@ -273,6 +285,11 @@ export class ShipScene {
     mat.opacity = opacity;
   }
 
+  /** 新資料到達時，讓船從原本停住的時間點沿實際航跡走到目前時間，不直接跳過去；null＝沒有接續 */
+  setCatchUp(catchUp: ShipCatchUp | null) {
+    this.catchUp = catchUp;
+  }
+
   private boundsKey(bounds: { minLng: number; maxLng: number; minLat: number; maxLat: number } | null) {
     if (!bounds) return "none";
     // 避免滑鼠微動/浮點雜訊造成每幀重建；約 10m 級精度已足夠做視口剔除。
@@ -319,7 +336,8 @@ export class ShipScene {
       this.lastUpdateTime === currentTime &&
       this.lastBoundsKey === boundsKey &&
       this.lastOrbScale === this.orbScale &&
-      this.lastThemeDark === this.isDarkTheme
+      this.lastThemeDark === this.isDarkTheme &&
+      this.lastCatchUpProgress === (this.catchUp?.progress ?? 1)
     ) {
       return;
     }
@@ -330,6 +348,7 @@ export class ShipScene {
     this.lastBoundsKey = boundsKey;
     this.lastOrbScale = this.orbScale;
     this.lastThemeDark = this.isDarkTheme;
+    this.lastCatchUpProgress = this.catchUp?.progress ?? 1;
 
     // B: 時間/資料未變時不再為了呼吸動畫重建全部 buffer；只有需要 rebuild 時才更新相位。
     this.breathPhase += 0.02;
@@ -367,10 +386,14 @@ export class ShipScene {
       if (path.length === 0) continue;
       // trail 已含 ±1h 跨日緩衝，直接用首末點判斷
       const firstTime = path[0]![3];
-      const lastTime = path[path.length - 1]![3];
-      if (currentTime < firstTime || currentTime > lastTime) continue;
+      const lastTime = ship.holdUntil ?? path[path.length - 1]![3];
+      const from = this.catchUp?.from.get(ship.mmsi);
+      const shipTime = from !== undefined && currentTime > from
+        ? from + (currentTime - from) * this.catchUp!.progress
+        : currentTime;
+      if (shipTime < firstTime || shipTime > lastTime) continue;
 
-      const pos = interpolatePosition(path, currentTime);
+      const pos = interpolatePosition(path, shipTime);
       if (!pos) continue;
 
       const [lat, lng] = pos;
@@ -394,7 +417,7 @@ export class ShipScene {
       const shipColor = shipTypeColor(ship.vessel_type, this.isDarkTheme);
       this.instancedMesh.setMatrixAt(headCount, dummy);
       this.instancedMesh.setColorAt(headCount, shipColor);
-      this.shipPositions.set(headCount, { ship, lat, lng, timestamp: currentTime });
+      this.shipPositions.set(headCount, { ship, lat, lng, timestamp: shipTime });
       headCount++;
 
       // 漁火光暈（漁船仍留在主 mesh，pickShip 的 index 不變）
@@ -414,7 +437,7 @@ export class ShipScene {
       }
 
       // 拖尾線段
-      const trail = getTrailUpToTime(ship.path, currentTime, TRAIL_DURATION);
+      const trail = getTrailUpToTime(ship.path, shipTime, TRAIL_DURATION, this.trailStep);
       if (trail.length >= 2 && vi < MAX_TRAIL_VERTICES - trail.length * 2) {
         for (let i = 0; i < trail.length - 1; i++) {
           const ptA = trail[i]!;

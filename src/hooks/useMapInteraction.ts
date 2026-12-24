@@ -10,6 +10,7 @@ import { pickTransitAccessCell } from "../data/transitAccessStore";
 import { historicalFlightTrailsModule, realEstatePointsModule } from "../map/lazyThreeLayers";
 import type { FlightScene } from "../three/FlightScene";
 import type { ShipScene } from "../three/ShipScene";
+import { pelyrTrails } from "../state/pelyrTrails";
 import type { RailScene } from "../three/RailScene";
 import type { BusScene } from "../three/BusScene";
 import type { ReservoirScene } from "../three/ReservoirScene";
@@ -305,6 +306,21 @@ export function useMapInteraction(
             setWasteScheduleTooltipInfo(null);
             return;
           }
+        }
+      }
+
+      // 日本周邊船舶（航跡版）；航跡未部署時 active=false，改由 gisClickRegistry 的點圖層接手
+      if (vis?.pelyrVessels && pelyrTrails.active) {
+        const hit = pelyrTrails.scene?.pickShip(e.point.x, e.point.y, w, h);
+        const info = hit && pelyrTrails.getInfo?.(hit.ship.mmsi, hit.timestamp);
+        if (hit && info) {
+          trackMapEvent("feature_click", "pelyrVessels");
+          setFeatureInfo({ layerType: "pelyrVessel", properties: info, coords: [hit.lng, hit.lat] });
+          setTooltipInfo(null);
+          setTrainTooltipInfo(null);
+          setBusTooltipInfo(null);
+          setWasteScheduleTooltipInfo(null);
+          return;
         }
       }
 

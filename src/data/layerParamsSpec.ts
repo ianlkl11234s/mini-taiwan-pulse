@@ -2309,8 +2309,15 @@ const STATIC_LAYER_PARAMS_SPEC = {
     { kind: "slider", name: "aisstreamVesselsOpacity", labelPrefix: "透明度", digits: 2, default: 0.9, min: 0, max: 1, step: 0.05 },
   ],
   pelyrVessels: [
-    opacitySlider("pelyrVesselsOpacity", 0.9),
-    scaleSlider("pelyrVesselsScale", 1),
+    // 與台灣船舶（ships）同一組控制項與預設值
+    {
+      kind: "slider", name: "pelyrOrbScale", labelPrefix: "光點", digits: 1, displayScale: 100000,
+      default: 0.000003, min: 0.000001, max: 0.00002, step: 0.000001, out: null,
+    },
+    {
+      kind: "slider", name: "pelyrTrailOpacity", labelPrefix: "航跡", digits: 2,
+      default: 0.15, min: 0.05, max: 1, step: 0.05, out: null,
+    },
   ],
   gfwVesselPresence: [
     { kind: "slider", name: "gfwVesselPresenceOpacity", labelPrefix: "透明度", digits: 2, default: 0.75, min: 0, max: 1, step: 0.05 },

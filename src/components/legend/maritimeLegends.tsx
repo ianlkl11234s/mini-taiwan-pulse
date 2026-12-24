@@ -293,15 +293,24 @@ export function PelyrVesselsLegend() {
   const { t, formatDateTime } = i18n;
   const snap = useSyncExternalStore(pelyrSnapshotStore.subscribe, pelyrSnapshotStore.getSnapshot, pelyrSnapshotStore.getSnapshot);
   const latest = snap?.latestObservedAt ? new Date(snap.latestObservedAt) : null;
+  const dayLabel = (key: string) => key.slice(5).replace("-", "/");
+  const firstDay = snap?.availableDates[0];
+  const lastDay = snap?.availableDates[snap.availableDates.length - 1];
   return (
     <div>
       <LegendTitle zh={t("legend.maritime.pelyrTitle")} />
       <FireCatRows
         cats={SHIP_TYPE_LEGEND.map((s) => ({ color: SHIP_TYPE_COLORS_DARK[s.bucket], label: enumLabel("shipTypeBucket", s.bucket, s.label, i18n) }))}
       />
-      {snap && <LegendNote>{t("legend.maritime.pelyrCount", { total: snap.total })}</LegendNote>}
-      {latest && <LegendNote>{t("legend.maritime.pelyrLatest", { time: formatDateTime(latest, { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }) })}</LegendNote>}
+      {snap?.mode === "history" && snap.date
+        ? snap.total > 0
+          ? <LegendNote>{t("legend.maritime.pelyrDayCount", { date: dayLabel(snap.date), total: snap.total })}</LegendNote>
+          : <LegendNote>{t("legend.maritime.pelyrDayEmpty", { date: dayLabel(snap.date) })}</LegendNote>
+        : snap && <LegendNote>{t("legend.maritime.pelyrCount", { total: snap.total })}</LegendNote>}
+      {snap?.total === 0 && firstDay && lastDay && <LegendNote>{t("legend.maritime.pelyrDayRange", { from: dayLabel(firstDay), to: dayLabel(lastDay) })}</LegendNote>}
+      {latest && snap?.mode !== "history" && <LegendNote>{t("legend.maritime.pelyrLatest", { time: formatDateTime(latest, { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }) })}</LegendNote>}
       {snap?.truncated && <LegendNote>{t("legend.liveIncidents.truncated")}</LegendNote>}
+      {snap && <LegendNote>{t(snap.mode === "points" ? "legend.maritime.pelyrPointsOnly" : "legend.maritime.pelyrTrailNote")}</LegendNote>}
       <LegendNote>{t("legend.maritime.pelyrNote")}</LegendNote>
       <LegendNote>{PELYR_ATTRIBUTION}; {PUBLIC_AIS_ATTRIBUTION}</LegendNote>
     </div>
