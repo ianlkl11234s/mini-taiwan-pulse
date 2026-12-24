@@ -93,6 +93,7 @@ const FOOTER_SELF_MANAGED_LAYER_TYPES = new Set<string>([
   "councilDistricts2026",
   // 即時 119 案件／警廣即時路況（站主限定）：RPC feature 無來源欄，panel 自掛 SourceFooter
   "fire119Live", "pbsRoadEventsLive",
+  "pelyrVessel", // 日本周邊即時船舶（站主限定）：依 source_id 署名，panel 自掛 SourceFooter
   // 台灣圖層延伸 B8：R2 即時快照三層，panel 自掛 SourceFooter（來源機關＋data.gov.tw／CWA 開放資料頁）
   "dengueCluster", "navNotice", "tideSwellAlert",
   // 道路挖掘施工：多機關來源，panel 依 src 自掛 SourceFooter

@@ -89,6 +89,7 @@
   "popupHeader.climateField": "気候場の値",
   "popupHeader.rasterProbe": "レイヤー値",
   "popupHeader.aisstreamVessel": "AISStream 船舶",
+  "popupHeader.pelyrVessel": "日本周辺のリアルタイム船舶",
   "popupHeader.gfwHourlyTrack": "GFW サンプリング推定航跡",
   "popupHeader.gfwDarkVessel": "GFW SAR（AIS未照合）検出",
   "popupHeader.isobathLine": "海底等深線",

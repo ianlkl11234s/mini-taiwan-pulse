@@ -43,6 +43,8 @@ const PINNED = [
   "vnWdpca",
   // 即時 119 案件／警廣即時路況（站主 2026-11-16 決策 4 全部站主限定；gis-platform mig 555）
   "fire119Live", "pbsRoadEventsLive",
+  // 日本周邊即時船舶（Pelyr 授權不得對外提供船位；gis-platform mig 597）
+  "pelyrVessels",
   // 英國列車重播測試圖層（站主 2026-11-23「先做成一個測試 layer」；只有 2026-11-21 一天，owner-data 私人檔；gis-platform gated_layers migration 待套用）
   "gbRailReplay",
   // 日韓 Skimap.org 雪場點（Skimap.org 條款不允許散布；站主 2026-12-01 同意站主限定；owner-data 私人檔；gis-platform gated_layers migration 待補）

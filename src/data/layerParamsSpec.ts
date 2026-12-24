@@ -2298,6 +2298,10 @@ const STATIC_LAYER_PARAMS_SPEC = {
   aisstreamVessels: [
     { kind: "slider", name: "aisstreamVesselsOpacity", labelPrefix: "透明度", digits: 2, default: 0.9, min: 0, max: 1, step: 0.05 },
   ],
+  pelyrVessels: [
+    opacitySlider("pelyrVesselsOpacity", 0.9),
+    scaleSlider("pelyrVesselsScale", 1),
+  ],
   gfwVesselPresence: [
     { kind: "slider", name: "gfwVesselPresenceOpacity", labelPrefix: "透明度", digits: 2, default: 0.75, min: 0, max: 1, step: 0.05 },
   ],
