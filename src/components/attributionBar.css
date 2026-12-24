@@ -80,7 +80,19 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
-  height: 20px;
+  flex-wrap: wrap;
+  min-height: 20px;
+}
+
+/* 授權要求常駐的署名：窄螢幕折行，不可被切掉或蓋住 */
+.pulse-map .mapboxgl-ctrl-bottom-right .mapboxgl-ctrl.pulse-attrib-host:has(.pulse-attrib-pinned) {
+  height: auto;
+  max-width: calc(100vw - 150px); /* 讓開左下 Mapbox 標誌 */
+  box-sizing: border-box;
+}
+
+.pulse-attrib-pinned {
+  white-space: normal;
 }
 
 .pulse-attrib-toggle {

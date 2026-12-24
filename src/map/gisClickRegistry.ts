@@ -245,6 +245,7 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   // 「同一故事」圈畫在點下面：點蓋在圈上時先開點的 popup（queryRenderedFeatures 依繪製順序）。
   { layers: ["global-events-current-circle", "global-events-story-circle", "global-events-relations-line"], type: "globalEvent" },
   { layers: ["global-maritime-aisstream-circle"], type: "aisstreamVessel" },
+  { layers: ["pelyr-vessels-live-point"], type: "pelyrVessel" },
   { layers: ["global-maritime-gfw-circle"], type: "gfwVesselPresence" },
   // grid hook 會把 alpha dominant 的 H 或 H+1 複製到專用 hit source；此處只查它，
   // 因此透明的另一小時絕不會搶 popup。

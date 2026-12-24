@@ -12,8 +12,7 @@ import {
   OTHER_LICENSE,
   parseAttributionPart,
   parseAttributions,
-  splitAttribution,
-} from "../attributionParse";
+  splitAttribution, pinnedAttributions } from "../attributionParse";
 import { loadAllPacks } from "../../../countries/packs";
 
 // 全部圖層（含延後載入的國家包，B1 P5）一起驗
@@ -214,5 +213,13 @@ describe("review R2 修正", () => {
       ["来源A", "https://example.go.jp/a"],
       ["利用條件", "https://example.go.jp/terms"],
     ]);
+  });
+});
+
+describe("pinnedAttributions（授權要求常駐顯示的署名）", () => {
+  it("只挑出 Pelyr 的整句，其他來源維持收合", () => {
+    const pelyr = "AIS data from Pelyr (pelyr.com), Pelyr Data Licence 2.0; AIS data from Public AIS (publicais.org)";
+    expect(pinnedAttributions(["© 交通部", pelyr])).toEqual([pelyr]);
+    expect(pinnedAttributions(["© 交通部"])).toEqual([]);
   });
 });
