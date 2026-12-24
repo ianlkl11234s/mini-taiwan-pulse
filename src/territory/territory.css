@@ -122,6 +122,7 @@
 .tp-year { margin-left: var(--space-sm); font-size: var(--font-xs); white-space: nowrap; }
 .tp-reason, .tp-rownote { font-size: var(--font-md); line-height: 1.5; padding: var(--space-xs) 0; }
 .tp-reason, .tp-label { text-wrap: balance; }
+.tp-sub { white-space: pre-line; }
 .tp-track { position: relative; height: 4px; margin: var(--space-md) var(--space-xs); border-radius: var(--radius-pill); display: block; }
 .tp-axis { display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-xs); text-align: center; font-size: var(--font-base); }
 .tp-tick { position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; }

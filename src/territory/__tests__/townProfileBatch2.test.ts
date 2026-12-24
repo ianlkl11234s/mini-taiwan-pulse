@@ -157,7 +157,7 @@ describe.skipIf(!HAS)("鄉鎮檔案第 2 批：實際資料（本機有檔才跑
   it("各段放對位置：人口（金字塔、婚姻、教育）、生活與照顧（在家過世）、產業（行業）、居住與所得（所得）", () => {
     const secs = buildSections(profiles.towns[ZHONGSHAN]!, mk());
     const by = (id: string) => secs.find((s) => s.id === id)!;
-    expect(by("population").blocks.map((b) => b.id)).toEqual(["pyramid"]);
+    expect(by("population").blocks.map((b) => b.id)).toEqual(["pyramid", "poptrend"]);
     expect(by("population").moreBlocks.map((b) => b.id)).toEqual(["marital", "edu"]);
     expect(by("population").rows.map((r) => r.id)).toEqual(["reg_pop", "growth", "old", "solo_hh", "gfr"]);
     expect(by("population").more.map((r) => r.id)).toEqual(["birth_rate", "death_rate"]);

@@ -161,6 +161,88 @@ export function SparkChart({ years, values, name, lang, theme, isDark, fmtValue,
   );
 }
 
+// ── 逐月氣溫（折線、左軸）與雨量（長條、右軸）─────────────────────
+export function ClimateChart({ detail, name, theme, isDark, fmt }: { detail: TownDetail | null; name: string; theme: FeaturePalette; isDark: boolean; fmt: (n: number) => string }) {
+  const T = useTerritoryText();
+  const temps = detail?.climate?.t ?? [], rains = detail?.climate?.p ?? [];
+  const tv = temps.filter((v): v is number => v !== null), pv = rains.filter((v): v is number => v !== null);
+  if (!tv.length && !pv.length) return NONE(theme, T.profileDetailNone);
+  const W = 340, H = 132, left = 26, right = 34, top = 14, base = H - 14;
+  const tLo = Math.min(0, Math.floor(Math.min(...tv) / 10) * 10), tHi = Math.max(10, Math.ceil(Math.max(...tv) / 10) * 10);
+  const pHi = Math.max(100, Math.ceil(Math.max(...pv) / 100) * 100);
+  const slot = (W - left - right) / 12;
+  const cx = (i: number) => left + slot * (i + 0.5);
+  const yT = (v: number) => base - ((v - tLo) / (tHi - tLo)) * (base - top);
+  const yP = (v: number) => base - (v / pHi) * (base - top);
+  const rainColor = categoricalColor(0, isDark), tempColor = categoricalColor(1, isDark);
+  const text = { fontSize: FONT_SIZE.xs, fill: theme.textDim, fontFamily: FONT_DATA };
+  return (
+    <figure className="tp-chart">
+      <div className="tp-legend-inline" style={{ color: theme.textMuted }}>
+        <span><i style={{ background: tempColor }} />{T.profileTempAxis}</span><span><i style={{ background: rainColor }} />{T.profileRainAxis}</span>
+      </div>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${name}：${temps.map((v, i) => `${i + 1}: ${v ?? "—"} ℃ / ${rains[i] ?? "—"} mm`).join("；")}`} className="tp-svg">
+        {[0, 0.5, 1].map((k) => {
+          const y = base - k * (base - top);
+          return (
+            <g key={k}>
+              <line x1={left} x2={W - right} y1={y} y2={y} stroke={theme.border} strokeWidth={1} />
+              <text {...text} x={left - 3} y={y + 3} textAnchor="end">{fmt(tLo + k * (tHi - tLo))}</text>
+              <text {...text} x={W - right + 3} y={y + 3}>{fmt(pHi * k)}</text>
+            </g>
+          );
+        })}
+        <text {...text} x={left - 3} y={8} textAnchor="end">℃</text>
+        <text {...text} x={W - right + 3} y={8}>mm</text>
+        {rains.map((v, i) => v === null ? null : <rect key={i} x={cx(i) - slot * 0.3} y={yP(v)} width={slot * 0.6} height={base - yP(v)} fill={rainColor}><title>{`${i + 1}: ${fmt(v)} mm`}</title></rect>)}
+        {tv.length === 12 && <polyline points={temps.map((v, i) => `${cx(i)},${yT(v!)}`).join(" ")} fill="none" stroke={tempColor} strokeWidth={2} />}
+        {temps.map((v, i) => v === null ? null : <circle key={i} cx={cx(i)} cy={yT(v)} r={2.5} fill={tempColor}><title>{`${i + 1}: ${fmt(v)} ℃`}</title></circle>)}
+        {temps.map((_, i) => <text {...text} key={i} x={cx(i)} y={H - 3} textAnchor="middle">{i + 1}</text>)}
+      </svg>
+      <figcaption style={{ color: theme.textDim }}>{T.profileClimateNote}</figcaption>
+    </figure>
+  );
+}
+
+// ── 逐年停班（長條）與停課（數字另列）─────────────────────────────
+function ClosureChart({ detail, theme, isDark }: { detail: TownDetail | null; theme: FeaturePalette; isDark: boolean }) {
+  const T = useTerritoryText();
+  const c = detail?.closure;
+  if (!c || !c.years.length) return NONE(theme, T.profileDetailNone);
+  const W = 340, H = 92, left = 34, top = 12, base = 62;
+  const max = Math.max(1, ...c.work.map((v) => v ?? 0));
+  const slot = (W - left) / c.years.length;
+  const cx = (i: number) => left + slot * (i + 0.5);
+  const bar = isDark ? COLORS.accent : LIGHT.accent;
+  const text = { fontSize: FONT_SIZE.xs, fill: theme.textDim, fontFamily: FONT_DATA, textAnchor: "middle" as const };
+  const num = (v: number | null | undefined) => v ?? "—";
+  return (
+    <figure className="tp-chart">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={c.years.map((y, i) => `${y} ${T.profileWorkOff} ${num(c.work[i])} ${T.profileSchoolOff} ${num(c.school[i])}`).join("；")} className="tp-svg">
+        <line x1={left} x2={W} y1={base} y2={base} stroke={theme.border} strokeWidth={1} />
+        <text {...text} textAnchor="start" x={0} y={base - 6}>{T.profileWorkOff}</text>
+        <text {...text} textAnchor="start" x={0} y={H - 2}>{T.profileSchoolOff}</text>
+        {c.years.map((year, i) => {
+          const v = c.work[i] ?? null, h = v === null ? 0 : (v / max) * (base - top);
+          return (
+            <g key={year}>
+              <rect x={cx(i) - slot * 0.3} y={base - h} width={slot * 0.6} height={h} fill={bar} />
+              <text {...text} x={cx(i)} y={base - h - 3} fill={theme.textStrong}>{num(v)}</text>
+              <text {...text} x={cx(i)} y={base + 12}>{year}</text>
+              <text {...text} x={cx(i)} y={H - 2} fill={theme.textDefault}>{num(c.school[i])}</text>
+            </g>
+          );
+        })}
+      </svg>
+    </figure>
+  );
+}
+
+/** 停班天數列下的逐年小圖 */
+export function ClosureSpark({ code, theme, isDark }: { code: string; theme: FeaturePalette; isDark: boolean }) {
+  return <DetailSlot code={code} theme={theme} isDark={isDark}>{(d) => <ClosureChart detail={d} theme={theme} isDark={isDark} />}</DetailSlot>;
+}
+
 // ── 總統選舉三屆折線（只畫黨名與得票率；顏色是中性類別色，避開藍綠，不代表立場）──
 const PRES_PARTIES = ["dpp", "kmt", "tpp"] as const;
 const PRES_COLOR_IDX: Record<(typeof PRES_PARTIES)[number], number> = { dpp: 3, kmt: 4, tpp: 7 };
@@ -223,7 +305,15 @@ export function BlockView({ block, code, theme, isDark, lang, fmt, fmtCount, fmt
       </div>
       {block.caption && <div className="tp-rownote" style={{ color: theme.textDefault }}>{block.caption}</div>}
       <DetailSlot code={code} theme={theme} isDark={isDark}>
-        {(d, file) => block.id === "students" ? (["elem", "junior"] as const).map((k) => {
+        {(d, file) => block.id === "climate" ? <ClimateChart detail={d} name={block.title} theme={theme} isDark={isDark} fmt={fmtCount} />
+          : block.id === "poptrend" ? ([["pop", T.profileTrendPop, fmtCount], ["old_pct", T.profileTrendOld, (v: number) => `${fmt(v)}%`]] as const).map(([k, label, f]) => (
+              <div key={k} data-trend={k}>
+                <div className="tp-rownote" style={{ color: theme.textMuted }}>{label}</div>
+                <SparkChart years={d?.trend?.pop_years} values={d?.trend?.[k]} name={label} lang={lang} theme={theme} isDark={isDark} fmtValue={f} />
+              </div>
+            ))
+          : block.id === "kwhtrend" ? <SparkChart years={d?.trend?.kwh_years} values={d?.trend?.kwh} name={block.title} lang={lang} theme={theme} isDark={isDark} fmtValue={fmt} />
+          : block.id === "students" ? (["elem", "junior"] as const).map((k) => {
             const label = k === "elem" ? T.profileStudentsElem : T.profileStudentsJunior;
             return (
               <div key={k} data-students={k}>

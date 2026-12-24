@@ -22,7 +22,15 @@ export interface PresData { years: number[]; dpp: (number | null)[]; kmt: (numbe
 export interface HpData { years: number[]; med: (number | null)[]; n: (number | null)[] }
 /** 國小與國中學生數逐年（學年起始的西元年；依學校所在地；null＝該年沒有資料，不是 0） */
 export interface StudentData { years: number[]; elem: (number | null)[]; junior: (number | null)[] }
+/** 逐月推估氣溫（℃）與雨量（mm），1–12 月 */
+export interface ClimateData { t: (number | null)[]; p: (number | null)[] }
+/** 逐年停班、停課天數 */
+export interface ClosureData { years: number[]; work: (number | null)[]; school: (number | null)[] }
+export interface TrendData { pop_years: number[]; pop: (number | null)[]; old_pct: (number | null)[]; kwh_years: number[]; kwh: (number | null)[] }
 export interface TownDetail {
+  climate?: ClimateData | null;
+  closure?: ClosureData | null;
+  trend?: TrendData | null;
   stu?: StudentData | null;
   pyramid: PyramidData | null; vital: VitalData | null;
   marital: CompositionData<"single" | "married" | "divorced" | "widowed"> | null;

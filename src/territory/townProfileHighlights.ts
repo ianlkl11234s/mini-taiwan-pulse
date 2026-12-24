@@ -4,9 +4,10 @@
  * 候選必須有正式 ind 的全台與同類型排名。這避免把沒有可比較母數的敘述性數字，
  * 或未涵蓋、零值，誤當成地方特徵。
  */
+import { NO_PICK_IDS } from "./townProfileSections";
 import type { ProfileRow, SectionModel, TownProfile } from "./townProfileModel";
 
-const EXCLUDED_SECTIONS = new Set(["ethnic", "politics", "kids", "culture"]);
+const EXCLUDED_SECTIONS = new Set(["ethnic", "politics", "kids", "culture", "climate"]);
 const PRICE_IDS = new Set(["price", "st_pir_std"]);
 // 人口與流動、環境與污染各共用一個首頁位置，避免單一面向佔去多個重點。
 const topic = (id: SectionModel["id"]) => id === "flow" ? "population" : id === "pollution" ? "hazard" : id;
@@ -18,7 +19,7 @@ type Candidate = { row: ProfileRow; score: number };
 const finite = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value);
 
 function candidate(row: ProfileRow, town: TownProfile): Candidate | null {
-  if (row.value === null || !row.bar || (PRICE_IDS.has(row.id) && town.pir_src !== "town")) return null;
+  if (NO_PICK_IDS.has(row.id) || row.value === null || !row.bar || (PRICE_IDS.has(row.id) && town.pir_src !== "town")) return null;
   if (town.low_reg && (row.id === "bus" || row.id === "stop")) return null;
 
   const ind = town.ind[row.id];

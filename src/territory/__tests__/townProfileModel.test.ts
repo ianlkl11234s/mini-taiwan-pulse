@@ -207,7 +207,7 @@ describe("鄉鎮檔案：列、名次、並列", () => {
     for (const s of SECTION_DEFS) {
       expect(MAIN_MAX).toBe(6);
       expect(s.main.length, s.id).toBeLessThanOrEqual(6);
-      const ASPECTS = ["price5y", "commute_out", "unused_housing", "gfr", "solo_hh", "kwh_hh", "crop_top", "debris_red", "night_vs_reg", "weekend_ratio", "smr", "complaint_top", "turnout26", "birth_rate", "death_rate", "home_death", "income_spread", "work_pop", "biz_age", "doctors", "clinic_peds", "clinic_obgyn", "bed_acute", "bed_chronic", "bed_psych", "finance_branch", "farmland", "soil_top", "soil_ph", "aqua_land", "factory", "debris_streams", "pm25", "soilgw", "penalty", "livestock_water", "indigenous", "nrc", "foreign_origin", "surname", "day_night", "fire", "fire_resp", "asset_income", "rice_share", "uninsured", "ped_share", "kg_public", "acc_casualty", "biz_new3", "rooms_100", "chicken_pp", "big_slide", "flood_years", "green_m2", "eco_core", "complaint_rate", "deity_top", "price_yoy", "river_rpi", "kids_0_1", "kids_0_2", "kids_3_5", "elem_students", "elem_chg", "elem_schools", "nanny_ratio_cty", "elem_class_size", "remote_schools", "cram_density", "family_center", "landmark", "attr_n", "herit_n", "museum", "trail_km", "camping_n", "net_mobile", "net_fixed", "water_pct", "gas_pct", "pharmacy_10k", "atm_10k", "ev_n"];
+      const ASPECTS = ["price5y", "commute_out", "unused_housing", "gfr", "solo_hh", "kwh_hh", "crop_top", "debris_red", "night_vs_reg", "weekend_ratio", "smr", "complaint_top", "turnout26", "birth_rate", "death_rate", "home_death", "income_spread", "work_pop", "biz_age", "doctors", "clinic_peds", "clinic_obgyn", "bed_acute", "bed_chronic", "bed_psych", "finance_branch", "farmland", "soil_top", "soil_ph", "aqua_land", "factory", "debris_streams", "pm25", "soilgw", "penalty", "livestock_water", "indigenous", "nrc", "foreign_origin", "surname", "day_night", "fire", "fire_resp", "asset_income", "rice_share", "uninsured", "ped_share", "kg_public", "acc_casualty", "biz_new3", "rooms_100", "chicken_pp", "big_slide", "flood_years", "green_m2", "eco_core", "complaint_rate", "deity_top", "price_yoy", "river_rpi", "kids_0_1", "kids_0_2", "kids_3_5", "elem_students", "elem_chg", "elem_schools", "nanny_ratio_cty", "elem_class_size", "remote_schools", "cram_density", "family_center", "landmark", "attr_n", "herit_n", "museum", "trail_km", "camping_n", "net_mobile", "net_fixed", "water_pct", "gas_pct", "pharmacy_10k", "atm_10k", "ev_n", "temp_year", "rain_year", "lst_summer", "closure_days", "seismic_sds", "lsls_zone", "lssz_pct", "fault_zone_pct", "isolated", "hydrant_km2"];
       for (const id of [...s.main, ...s.more]) {
         const base = id.split("#")[0]!; // key#n＝該題第 n 名項目
         expect(!!SCHEMA.indicators[base] || ASPECTS.includes(base), id).toBe(true);
@@ -424,13 +424,14 @@ describe.skipIf(!existsSync(REAL))("鄉鎮檔案：資料契約（本機有檔�
   it("368 鄉鎮 × 全指標：名次方向用原始值獨立重算（高／低、並列），0 值不出現名次、非 0 不顯示成 0", () => {
     const ctx = realCtx("zh-TW");
     const all: Record<string, number[]> = {};
-    for (const id of Object.keys(data._schema.indicators)) all[id] = Object.values(data.towns).map((t) => t.ind[id]?.[0]).filter((v): v is number => typeof v === "number" && !(["debris_red", "aqua_land", "factory", "farmland", "big_slide", "flood_years", "eco_core", "rooms_100"].includes(id) && v === 0)); // 這幾題 0 不排名，名次只在值 > 0 之間
+    for (const id of Object.keys(data._schema.indicators)) all[id] = Object.values(data.towns).map((t) => (t.ind[id]?.[1] === null && t.ind[id]?.[0] !== 0 ? null : t.ind[id]?.[0])).filter((v): v is number => typeof v === "number" && !(["debris_red", "aqua_land", "factory", "farmland", "big_slide", "flood_years", "eco_core", "rooms_100", "lsls_zone", "lssz_pct"].includes(id) && v === 0)); // 這幾題 0 不排名，名次只在值 > 0 之間
     let checked = 0;
     for (const [code, t] of Object.entries(data.towns)) {
       for (const [id, def] of Object.entries(data._schema.indicators)) {
         const i = t.ind[id];
         if (!i || i[0] === null) { expect(buildRow(id, t, ctx).rank, `${code} ${id}`).toBeNull(); continue; }
         const row = buildRow(id, t, ctx);
+        if (i[1] === null && i[0] !== 0) { expect(row.rank, `${code} ${id} 不排名`).toBeNull(); continue; }
         const vals = all[id]!;
         const v = i[0];
         const high = 1 + vals.filter((x) => x > v).length;

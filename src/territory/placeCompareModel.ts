@@ -4,7 +4,7 @@
  */
 import { MAX_TIE } from "./townProfileHighlights";
 import { DIST_IDS, LIVESTOCK_IDS, buildRow, buildTable, indText, rowValueText, sectionIntro, type ProfileCtx, type ProfileRow, type TableId, type TownBrief, type TownProfile } from "./townProfileModel";
-import { SECTION_DEFS, type SectionDef, type SectionId } from "./townProfileSections";
+import { NO_PICK_IDS, SECTION_DEFS, type SectionDef, type SectionId } from "./townProfileSections";
 
 /** 地圖、選單、地名牌只要索引就能畫；逐項對照要完整紀錄（PlaceSide） */
 export interface Place { code: string; name: string; town: TownBrief }
@@ -15,7 +15,7 @@ export interface CompareTable { id: TableId; title: string; year: string | null;
 export interface CompareSection { id: SectionId; heading: string; rows: CompareRow[]; more: CompareRow[]; moreGroup?: SectionDef["moreGroup"]; tables: CompareTable[] }
 export interface CompareDiff { section: CompareSection; row: CompareRow }
 
-const EXCLUDED: ReadonlySet<SectionId> = new Set(["ethnic", "politics", "kids", "culture"]);
+const EXCLUDED: ReadonlySet<SectionId> = new Set(["ethnic", "politics", "kids", "culture", "climate"]);
 const PRICE_IDS: ReadonlySet<string> = new Set(["price", "st_pir_std"]);
 const TRANSIT_IDS: ReadonlySet<string> = new Set(["bus", "stop"]);
 export const DIFF_MAX = 5;
@@ -53,7 +53,7 @@ function compareRow(id: string, a: PlaceSide, b: PlaceSide, ctx: ProfileCtx): Co
   // 有增有減的題目並排時寫出 +，才不會一邊有負號、一邊看不出方向
   if (id === "growth") for (const [r, side] of [[ra, a], [rb, b]] as const) { if (r.value !== null && !/^[±<]/.test(r.value) && (side.town.ind.growth?.[0] ?? 0) > 0) r.value = `+${r.value}`; }
   const short = TRANSIT_IDS.has(id) ? ctx.t(id === "bus" ? "territory.profile.detailView.bus" : "territory.profile.detailView.stop") : null;
-  const notesOf = (r: ProfileRow, side: PlaceSide) => [...(short ? [r.name] : []), ...(r.value === null ? [] : r.notes), ...caveats(id, side.town, ctx)];
+  const notesOf = (r: ProfileRow, side: PlaceSide) => [...(short ? [r.name] : []), ...(r.value === null ? [] : [...(r.caption ? [r.caption] : []), ...r.notes]), ...caveats(id, side.town, ctx)];
   return { id, name: short ?? ra.name, year: ra.year ?? rb.year, hint: ra.hint, a: cellOf(ra), b: cellOf(rb), notes: mergeNotes(a, b, notesOf(ra, a), notesOf(rb, b)) };
 }
 
@@ -113,7 +113,7 @@ export function diffScore(id: string, a: TownProfile, b: TownProfile, towns: Pro
 /** 差最多的項目：每一類最多一項、最多 5 項；族群與政治不挑 */
 export function topDiffs(sections: CompareSection[], a: PlaceSide, b: PlaceSide, ctx: ProfileCtx): CompareDiff[] {
   return sections.filter((s) => !EXCLUDED.has(s.id)).flatMap((section) => {
-    const best = section.rows.flatMap((row) => { const score = diffScore(row.id, a.town, b.town, ctx.towns); return score === null ? [] : [{ row, score }]; })
+    const best = section.rows.flatMap((row) => { const score = NO_PICK_IDS.has(row.id) ? null : diffScore(row.id, a.town, b.town, ctx.towns); return score === null ? [] : [{ row, score }]; })
       .sort((p, q) => q.score - p.score || p.row.id.localeCompare(q.row.id))[0];
     return best ? [{ section, ...best }] : [];
   }).sort((p, q) => q.score - p.score || p.row.id.localeCompare(q.row.id)).slice(0, DIFF_MAX).map(({ section, row }) => ({ section, row }));

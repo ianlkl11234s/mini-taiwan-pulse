@@ -124,7 +124,7 @@ describe.skipIf(!HAS_DATA)("鄉鎮檔案：十一段改版前後的顯示值", (
       expect(rowValueText(rz)).toBe("0 次");
       expect(rz.rank).toBeNull();
       const sec = buildSections(file.towns["63000040"]!, mk()).find((s) => s.id === "hazard")!;
-      expect(sec.rows.find((r) => r.id === "debris_red")!.missing).toBe("不適用");
+      expect(sec.more.find((r) => r.id === "debris_red")!.missing).toBe("不適用");
       expect(row("10015120", "debris_red")!.rank).toMatch(/第 \d+ 高/);
     });
     it("政治只放投票率、附開票當晚統計註記、不排名；族群與政治不進前三後三與相似鄉鎮欄", () => {
@@ -145,7 +145,7 @@ describe.skipIf(!HAS_DATA)("鄉鎮檔案：十一段改版前後的顯示值", (
       expect(lan.missing).toBeTruthy();
     });
     it("沒有資料的段落整段隱藏：中山沒有農漁牧；有資料的段落依序出現", () => {
-      expect(ids("63000040")).toEqual(["population", "flow", "kids", "care", "transport", "work", "culture", "agri", "housing", "hazard", "pollution", "ethnic", "politics"]);
+      expect(ids("63000040")).toEqual(["population", "flow", "kids", "care", "transport", "work", "culture", "agri", "housing", "climate", "hazard", "pollution", "ethnic", "politics"]);
       expect(ids("10014060")).toContain("agri");
     });
     it("三語都不出現 key 字串、undefined、NaN", () => {
@@ -175,7 +175,9 @@ describe.skipIf(!HAS_DATA)("鄉鎮檔案：十一段改版前後的顯示值", (
         // 清單型的名稱是專有名詞（保留中文），只檢查名稱下的說明行
         for (const r of rowsOf(sec)) out.push(...(r.list ?? []).map((i) => i.sub ?? ""), r.sub ?? "", r.name, r.list ? "" : r.value ?? "", r.unit, r.year ?? "", r.missing ?? "", r.rank ?? "", r.rankTitle ?? "", r.hint ?? "", ...r.notes);
       }
-      return out;
+      // 斷層名同清單名稱：專有名詞
+      const faults = ["seismic_sds", "fault_zone_pct"].flatMap((k) => ((town.asp?.[k]?.x as { faults?: string[] } | undefined)?.faults ?? [])).sort((a, b) => b.length - a.length);
+      return out.map((s) => faults.reduce((acc, f) => acc.split(f).join("").split("、").join(""), s));
     };
 
     it("20261215 實際出現的每個缺值原因、註記、作物、陳情類型都有翻譯表", () => {

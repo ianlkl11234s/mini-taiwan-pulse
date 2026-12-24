@@ -27,7 +27,7 @@ import { POP_BREAKS, cellMetersOf, hexColors, fallbackTransitAttr, useTownProfil
 import { LAYOUT } from "../styles/designTokens";
 import { LONG_TERM_BAR_RESERVE_VAR } from "../components/longTermBar/longTermBarLayout";
 import { LEFT_DOCK_X, PROFILE_WIDTH, barTop, dockTop, bestPadding, mobilePadding, paddingCandidates, type BarSize } from "./townProfileLayout";
-import { BlockView, VitalSpark } from "./TownProfileCharts";
+import { BlockView, ClosureSpark, VitalSpark } from "./TownProfileCharts";
 import { NoteBody, NoteButton, useNoteToggle } from "./TownProfileNotes";
 import { PROFILE_GROUPS, SECTION_DEFS } from "./townProfileSections";
 import { sectionHighlight, townHighlights } from "./townProfileHighlights";
@@ -150,6 +150,7 @@ export function Row({ row, t, defaultOpen, plain, focus, mapButton }: {
         : rank && <div className="tp-ranking">{rank}</div>}
       {row.list && <NameList items={row.list} palette={t} />}
       {row.sub && <div className="tp-rownote tp-sub" style={{ color: t.textDefault }}>{row.sub}</div>}
+      {row.caption && <div className="tp-rownote tp-sub" style={{ color: t.textDefault }}>{row.caption}</div>}
       {meter && (
         <div className="tp-meter" title={T.profilePosTitle}>
           <span className="tp-track" aria-hidden style={{ background: t.bgStrong }}>
@@ -478,7 +479,8 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
   const rowWithSpark = (r: ProfileRow, focus = false) => (
     <Fragment key={r.id}>
       <Row row={r} t={palette} plain={plain} focus={focus} mapButton={mapButton(rowLayer(r.id))} />
-      {r.spark && profileCode && <VitalSpark kind={r.spark} last={r.sparkLast} name={r.name} code={profileCode} theme={palette} isDark={isDark} lang={lang} fmtValue={(v) => `${fmt1(v)}‰`} />}
+      {r.spark === "closure_days" && profileCode && <ClosureSpark code={profileCode} theme={palette} isDark={isDark} />}
+      {r.spark && r.spark !== "closure_days" && profileCode && <VitalSpark kind={r.spark} last={r.sparkLast} name={r.name} code={profileCode} theme={palette} isDark={isDark} lang={lang} fmtValue={(v) => `${fmt1(v)}‰`} />}
     </Fragment>
   );
   const tableView = (tb: TableModel) => <TableBlock key={tb.id} tb={tb} palette={palette} />;

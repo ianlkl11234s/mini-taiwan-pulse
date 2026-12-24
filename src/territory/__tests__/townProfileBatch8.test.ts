@@ -55,11 +55,11 @@ describe.skipIf(!HAS)("鄉鎮檔案第 8 批：實際資料（本機有檔才跑
   const secs = (code: string, lang: "zh-TW" | "en" | "ja" = "zh-TW") => buildSections(profiles.towns[code]!, mk(lang));
   const rowOf = (code: string, id: string, lang: "zh-TW" | "en" | "ja" = "zh-TW") => secs(code, lang).flatMap((s) => rowsOf(s)).find((r) => r.id === id)!;
 
-  it("有資料的段落出現、沒有資料的氣候段不出現", () => {
+  it("有資料的段落出現", () => {
     const ids = secs(PULI).map((s) => s.id);
     expect(ids).toContain("kids");
     expect(ids).toContain("culture");
-    expect(ids).not.toContain("climate");
+    expect(ids).toContain("climate");
   });
 
   it("清單型：列名稱不顯示筆數、不排名；代表景點附人次或國定分級", () => {
