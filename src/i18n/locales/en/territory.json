@@ -530,5 +530,9 @@
   "territory.profile.w8.note.net": "Voluntary user speed tests, not a survey; no speed is shown under 100 tests. Source: Ookla Open Data, CC BY-NC-SA 4.0 (non-commercial).",
   "territory.profile.w8.note.water_pct": "Taiwan Water Corporation only, excluding simple water systems and private wells; a low figure does not mean there is no water.",
   "territory.profile.w8.note.pharmacy_10k": "NHI-contracted pharmacies only; zero does not mean there is no pharmacy at all.",
-  "territory.profile.w8.note.atm_10k": "Higher where there are shopping districts or stations."
+  "territory.profile.w8.note.atm_10k": "Higher where there are shopping districts or stations.",
+  "territory.profile.w8.name.kids_0_1": "Children under 2",
+  "territory.profile.w8.note.kids_0_1": "Registered residents aged 0 and 1, not necessarily the people actually living there.",
+  "territory.profile.w8.note.elem_schools": "Counted by school location; zero means there is no elementary school in the township.",
+  "territory.profile.w8.note.gas_pct": "Share of households that are natural gas utility customers; no figure is shown where there is no pipeline."
 }

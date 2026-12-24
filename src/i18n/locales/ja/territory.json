@@ -530,5 +530,9 @@
   "territory.profile.w8.note.net": "利用者の任意測定で全数調査ではありません。100回未満は速度を表示しません。出典：Ookla Open Data、CC BY-NC-SA 4.0（非営利）。",
   "territory.profile.w8.note.water_pct": "台湾自来水公司のみで、簡易水道や自家井戸は含みません。低い値でも水が使えないわけではありません。",
   "territory.profile.w8.note.pharmacy_10k": "健保指定薬局のみで、0でも薬局が全くないとは限りません。",
-  "territory.profile.w8.note.atm_10k": "商業地区や駅のある地域は高くなります。"
+  "territory.profile.w8.note.atm_10k": "商業地区や駅のある地域は高くなります。",
+  "territory.profile.w8.name.kids_0_1": "2歳未満の人数",
+  "territory.profile.w8.note.kids_0_1": "0・1歳の戸籍人口であり、実際の居住者とは限りません。",
+  "territory.profile.w8.note.elem_schools": "学校の所在地で集計し、0校は郷鎮内に小学校がないことを示します。",
+  "territory.profile.w8.note.gas_pct": "都市ガス事業の利用世帯の割合で、導管がない郷鎮は数値を表示しません。"
 }

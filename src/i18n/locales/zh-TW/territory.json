@@ -530,5 +530,9 @@
   "territory.profile.w8.note.net": "使用者自願測速，不是普查；不足 100 次不顯示速度。來源 Ookla Open Data，授權 CC BY-NC-SA 4.0（非商業使用）。",
   "territory.profile.w8.note.water_pct": "只算台灣自來水公司，不含簡易自來水與自用井；數字低不代表沒有水可用。",
   "territory.profile.w8.note.pharmacy_10k": "只含健保特約藥局；0 不代表沒有任何藥局。",
-  "territory.profile.w8.note.atm_10k": "商圈、車站所在地會偏高。"
+  "territory.profile.w8.note.atm_10k": "商圈、車站所在地會偏高。",
+  "territory.profile.w8.name.kids_0_1": "未滿 2 歲人數",
+  "territory.profile.w8.note.kids_0_1": "0、1 歲的戶籍人口，不一定等於實際住在當地的人。",
+  "territory.profile.w8.note.elem_schools": "依學校所在地統計；0 所表示鄉鎮內沒有國小。",
+  "territory.profile.w8.note.gas_pct": "天然氣事業的用戶占比；沒有管線的鄉鎮不顯示數字。"
 }

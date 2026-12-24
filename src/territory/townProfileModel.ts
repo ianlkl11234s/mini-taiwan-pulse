@@ -345,8 +345,8 @@ const ASP_NOTE_KEYS: Record<string, StaticMessageKey> = {
   birth_rate: "territory.profile.asp.note.birth_rate", death_rate: "territory.profile.asp.note.death_rate", home_death: "territory.profile.asp.note.home_death",
   income_spread: "territory.profile.asp.note.income_spread", work_pop: "territory.profile.asp.note.work_pop",
   pm25: "territory.profile.asp.note.pm25",
-  kids_0_1: "territory.profile.w8.note.registered", kids_0_2: "territory.profile.w8.note.registered", kids_3_5: "territory.profile.w8.note.registered",
-  elem_students: "territory.profile.w8.note.elem_students", elem_chg: "territory.profile.w8.note.elem_chg", nanny_ratio_cty: "territory.profile.w8.note.nanny_ratio_cty",
+  kids_0_1: "territory.profile.w8.note.kids_0_1", kids_0_2: "territory.profile.w8.note.registered", kids_3_5: "territory.profile.w8.note.registered",
+  elem_students: "territory.profile.w8.note.elem_students", elem_schools: "territory.profile.w8.note.elem_schools", gas_pct: "territory.profile.w8.note.gas_pct", elem_chg: "territory.profile.w8.note.elem_chg", nanny_ratio_cty: "territory.profile.w8.note.nanny_ratio_cty",
   elem_class_size: "territory.profile.w8.note.elem_class_size", remote_schools: "territory.profile.w8.note.remote_schools", cram_density: "territory.profile.w8.note.cram_density",
   family_center: "territory.profile.w8.note.family_center", museum: "territory.profile.w8.note.museum", landmark: "territory.profile.w8.note.landmark",
   attr_n: "territory.profile.w8.note.register", herit_n: "territory.profile.w8.note.register", trail_km: "territory.profile.w8.note.trail_km", camping_n: "territory.profile.w8.note.camping_n",
@@ -363,7 +363,7 @@ const ASP_UNIT_KEYS: Record<string, StaticMessageKey> = {
   cram_density: "territory.profile.unit.store", pharmacy_10k: "territory.profile.unit.store", atm_10k: "territory.profile.unit.site",
   soilgw: "territory.profile.unit.site", debris_streams: "territory.profile.unit.stream", penalty: "territory.profile.unit.case", pm25: "territory.profile.unit.tonYear",
 };
-const ASP_NAME_KEYS: Record<string, StaticMessageKey> = { kwh_hh: "territory.profile.name.kwh_hh", gfr: "territory.profile.name.gfr" };
+const ASP_NAME_KEYS: Record<string, StaticMessageKey> = { kwh_hh: "territory.profile.name.kwh_hh", gfr: "territory.profile.name.gfr", kids_0_1: "territory.profile.w8.name.kids_0_1" };
 /** 排名名次（第 2、3 名）的作物與陳情類型：id 寫成 base#n */
 const NTH_NAME_KEYS: Record<string, StaticMessageKey> = { crop_top: "territory.profile.name.cropN", complaint_top: "territory.profile.name.complaintN" };
 
@@ -416,7 +416,7 @@ function buildAspectRow(id: string, town: TownProfile, ctx: ProfileCtx, short: b
   // 長單位（每千名女性、度／戶／月）改寫進名稱或縮短，免得擠在 72 px 的數字欄
   const unitRaw = base === "gfr" ? "" : base === "kwh_hh" ? t("territory.profile.unit.kwh") : base === "birth_rate" || base === "death_rate" ? "‰" : ASP_UNIT_KEYS[base] ? t(ASP_UNIT_KEYS[base]!) : (pick("unit") ?? "");
   const x = (asp?.x ?? {}) as Record<string, unknown>;
-  const none = (): ProfileRow => ({ id, name, value: null, unit: "", tight: false, position: null, rank: null, rankTitle: null, year, missing: asp?.m ? trMissing(asp.m, lang, ctx.schema.aspects2_text) : null, notes: [], bar: false, hint });
+  const none = (): ProfileRow => ({ id, name, value: null, unit: "", tight: false, position: null, rank: null, rankTitle: null, year, missing: asp?.m ? trMissing(asp.m, lang, ctx.schema.aspects2_text) : null, notes: ASP_NOTE_KEYS[base]?.startsWith("territory.profile.w8.") ? [t(ASP_NOTE_KEYS[base]!)] : [], bar: false, hint });
   if (!asp) return none();
   const notes: string[] = [];
   // 全縣市數字的註記固定顯示，不收進說明
@@ -457,7 +457,6 @@ function buildAspectRow(id: string, town: TownProfile, ctx: ProfileCtx, short: b
     const r = none();
     if ((base === "net_mobile" || base === "net_fixed") && typeof x.tests === "number") {
       r.sub = t("territory.profile.w8.tests", { n: fmt(x.tests, { maximumFractionDigits: 0 }) });
-      r.notes = [t("territory.profile.w8.note.net")]; // 授權標示：沒有速度的鄉鎮也用到 Ookla 的測速次數
     }
     if (base === "gas_pct" && x.no_pipeline === true) r.keep = true;
     return r;

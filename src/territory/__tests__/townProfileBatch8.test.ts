@@ -72,6 +72,15 @@ describe.skipIf(!HAS)("鄉鎮檔案第 8 批：實際資料（本機有檔才跑
     expect(rowOf(PULI, "family_center").list).toEqual([{ name: "埔里區親子館", sub: null }]);
   });
 
+  it("未滿 2 歲的年齡定義收在說明；沒有數字的列也有說明", () => {
+    const kids = rowOf(SHILIN, "kids_0_1");
+    expect(kids.name).toBe("未滿 2 歲人數");
+    expect(kids.notes.join("")).toContain("0、1 歲");
+    for (const [code, id] of [[MAILIAO, "gas_pct"], [MAILIAO, "museum"], [NANGAN, "camping_n"], [NANGAN, "ev_n"], [PULI, "elem_schools"]] as const) {
+      expect(rowOf(code, id).notes.length, `${code} ${id}`).toBeGreaterThan(0);
+    }
+  });
+
   it("固定顯示的一行：小校、合法露營場、測速次數、全縣市", () => {
     expect(rowValueText(rowOf(PULI, "elem_schools"))).toBe("15 所");
     expect(rowOf(PULI, "elem_schools").sub).toBe("其中 4 所不到 50 人");
