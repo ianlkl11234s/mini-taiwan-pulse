@@ -1,5 +1,6 @@
 /**
- * 鄉鎮檔案的外殼：程式檔下載完之前先畫同位置、同大小的面板（載入中／連線慢／失敗可重試），不留空白。
+ * 鄉鎮檔案的外殼：程式檔下載完之前先畫同位置、同大小的面板（載入中／連線慢／失敗），不留空白。
+ * 失敗時只給「重新整理頁面」：Chromium 會記住失敗的動態 import，同一頁再 import 不會重新下載（2026-12-24 實測）。
  * 本檔在首屏，只能引用輕量模組，不可引用 TownProfile 的值。
  */
 import { useEffect, useSyncExternalStore, type ComponentProps } from "react";
@@ -16,7 +17,7 @@ import "./territory.css";
 
 const useChunk = () => useSyncExternalStore(townProfileChunk.subscribe, townProfileChunk.getState, townProfileChunk.getState);
 
-/** 地方輪廓打開就先下載鄉鎮檔案的程式檔（不擋畫面；失敗時按「看完整介紹」會再試） */
+/** 地方輪廓打開就先下載鄉鎮檔案的程式檔（不擋畫面） */
 export function useTownProfilePreload(): void {
   const { open, profileCode } = useTerritory();
   const label = useTerritoryText().profileLoadingLabel;
@@ -71,7 +72,6 @@ function PanelPending({ isDark, variant, status }: ComponentProps<typeof TownPro
         {status === "error" ? (
           <div role="alert" style={{ fontSize: FONT_SIZE.md, color: isDark ? COLORS.statusErr : LIGHT.statusErr, display: "flex", flexWrap: "wrap", gap: SPACING.md, alignItems: "center" }}>
             {T.profileLoadFailed}
-            <button type="button" data-tp="chunk-retry" className="territory-btn tp-layer" onClick={() => townProfileChunk.load(T.profileLoadingLabel)}>{T.profileRetry}</button>
             {reload}
           </div>
         ) : (

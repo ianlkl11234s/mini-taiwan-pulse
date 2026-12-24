@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createChunkLoader } from "../townProfileChunk";
 
-// 2026-12-24 站主在正式站等了幾十秒：程式檔下載完之前整塊空白、也不能重試
+// 2026-12-24 站主在正式站等了幾十秒：程式檔下載完之前整塊空白
 describe("鄉鎮檔案程式檔的載入狀態", () => {
   afterEach(() => vi.useRealTimers());
 
@@ -15,7 +15,7 @@ describe("鄉鎮檔案程式檔的載入狀態", () => {
     expect(importer).toHaveBeenCalledTimes(1);
   });
 
-  it("失敗後可以重試並成功", async () => {
+  it("失敗會進 error，再呼叫會重新 import", async () => {
     const importer = vi.fn<() => Promise<{ ok: number }>>().mockRejectedValueOnce(new Error("net")).mockResolvedValueOnce({ ok: 1 });
     const c = createChunkLoader(importer, "t2");
     c.load("x");
