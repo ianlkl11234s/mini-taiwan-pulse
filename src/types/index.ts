@@ -543,6 +543,8 @@ export interface Ship {
   mmsi: string;
   vessel_type: number;
   path: TrailPoint[]; // 復用 [lat, lng, 0, unix_ts]
+  /** 最後一點之後仍停在原地顯示到這個時間（unix 秒）；沒給＝過了最後一點就消失 */
+  holdUntil?: number;
 }
 
 export interface ShipData {
@@ -1442,7 +1444,7 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   firingNoticeAreas: boolean;  // G36 射擊公告區 187 則
   /** AISStream 最近回報船位（migration 371 RPC；獨立於全量 ships 與 GFW） */
   aisstreamVessels: boolean;
-  /** 日本周邊即時船舶（Pelyr；owner-only RPC get_pelyr_vessels_live；mig 597） */
+  /** 日本周邊即時船舶（Pelyr；owner-only RPC：航跡 mig 598，未部署時退回最新船位 mig 597） */
   pelyrVessels: boolean;
   /** Global Fishing Watch 每日/延遲 vessel presence（獨立於 AISStream） */
   gfwVesselPresence: boolean;

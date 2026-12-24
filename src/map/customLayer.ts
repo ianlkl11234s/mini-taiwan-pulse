@@ -1,7 +1,8 @@
 import type { CustomLayerInterface, Map as MapboxMap } from "mapbox-gl";
 import type { Flight, Ship, RailTrain, RenderMode } from "../types";
 import { FlightScene } from "../three/FlightScene";
-import { ShipScene } from "../three/ShipScene";
+import { ShipScene, type ShipSceneOptions } from "../three/ShipScene";
+import type { ShipCatchUp } from "../state/pelyrTrails";
 import { RailScene } from "../three/RailScene";
 import { setAltExaggeration, getAltExaggeration, setAltOffset, getAltOffset } from "../utils/coordinates";
 import { loadingRegistry } from "../lib/loadingRegistry";
@@ -174,10 +175,18 @@ export interface ShipLayerOptions {
   getMapBounds: () => { minLng: number; maxLng: number; minLat: number; maxLat: number } | null;
   getIsVisible: () => boolean;
   onSceneReady?: (scene: ShipScene) => void;
+  // ── 以下為第二個船舶圖層（日本周邊）用；台灣船舶不給，行為不變 ──
+  /** Mapbox layer id，預設 "ship-3d" */
+  id?: string;
+  loadingLabel?: string;
+  sceneOptions?: ShipSceneOptions;
+  getOrbOpacity?: () => number;
+  getCatchUp?: () => ShipCatchUp | null;
 }
 
 export function createShipLayer(opts: ShipLayerOptions): CustomLayerInterface {
-  const shipScene = new ShipScene();
+  const shipScene = new ShipScene(opts.sceneOptions);
+  const layerId = opts.id ?? "ship-3d";
   let map: MapboxMap | null = null;
   let lastDarkTheme = true;
   let gate: RenderGateState = "off";
@@ -186,7 +195,7 @@ export function createShipLayer(opts: ShipLayerOptions): CustomLayerInterface {
   let unsubTime: (() => void) | null = null;
 
   return {
-    id: "ship-3d",
+    id: layerId,
     type: "custom" as const,
     renderingMode: "3d" as const,
 
@@ -213,8 +222,8 @@ export function createShipLayer(opts: ShipLayerOptions): CustomLayerInterface {
       if (gate === "off") {
         gate = "spinning";
         armFrames = 0;
-        loadId = `ship-3d:${Date.now()}`;
-        loadingRegistry.start(loadId, "船舶軌跡 渲染中");
+        loadId = `${layerId}:${Date.now()}`;
+        loadingRegistry.start(loadId, opts.loadingLabel ?? "船舶軌跡 渲染中");
         map?.triggerRepaint();
         return;
       }
@@ -234,6 +243,9 @@ export function createShipLayer(opts: ShipLayerOptions): CustomLayerInterface {
       shipScene.setOrbScale(opts.getOrbScale());
       shipScene.setTrailOpacity(opts.getTrailOpacity());
       shipScene.setFishingLights(opts.getFishingLights());
+      if (opts.getOrbOpacity) shipScene.setOrbOpacity(opts.getOrbOpacity());
+      const catchUp = opts.getCatchUp?.() ?? null;
+      shipScene.setCatchUp(catchUp);
       shipScene.setViewBounds(opts.getMapBounds());
       // 地球儀投影（zoom < 6）：船點／拖尾／漁火要跟著 globe 轉換，否則離畫面中心越遠偏越多
       if (projection?.name === "globe" && (projectionToMercatorTransition ?? 1) < 1 && map) {
@@ -244,6 +256,7 @@ export function createShipLayer(opts: ShipLayerOptions): CustomLayerInterface {
       }
       shipScene.update(opts.getShips(), opts.getCurrentTime());
       shipScene.render(matrix);
+      if (catchUp) map?.triggerRepaint(); // 接續動畫走完前逐幀畫；走完 getCatchUp 回 null 就停
 
       // 首幀建構完成 → 收掉 loading 圈圈
       if (gate === "spinning") {

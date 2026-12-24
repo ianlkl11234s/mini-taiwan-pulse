@@ -31,6 +31,7 @@ import { layerParamsStore } from "../state/layerParamsStore";
 import { layerVisibilityStore } from "../state/layerVisibilityStore";
 import { drawnVisibility } from "../state/compareStore";
 import { subscribeThreeRepaint } from "../state/threeRepaintSignal";
+import { PELYR_3D_LAYER_ID, PELYR_TRAIL_SEC, PELYR_TRAIL_STEP_SEC, currentPelyrCatchUp, pelyrTrails } from "../state/pelyrTrails";
 import { createFlatMovingController } from "../map/flatMovingController";
 
 // ── C1：three.js 相關 chunk 按需載入 ──
@@ -122,7 +123,7 @@ export const railThreeVisible = (railOn: boolean, t: Pick<ThreeStereoToggles, "r
 
 /** 任一 3D custom layer 會畫東西（對應各 layer 的 getIsVisible）。 */
 export function anyThreeLayerVisible(vis: LayerVisibility, t: ThreeStereoToggles): boolean {
-  return vis.flights || vis.ships || railThreeVisible(vis.rail, t)
+  return vis.flights || vis.ships || vis.pelyrVessels || railThreeVisible(vis.rail, t)
     || vis.busLive || vis.busIntercityLive || vis.touristShuttleLive
     || (vis.wasteTruck && t.wasteTruck3D) || vis.wasteSchedule || vis.wasteScheduleNote
     || (vis.wfIncinerator && t.wfIncinerator3D) || (vis.wfLandfill && t.wfLandfill3D)
@@ -272,6 +273,32 @@ export function useThreeJsLayers({
       onSceneReady: (scene) => { shipSceneRef.current = scene; },
     });
     map.addLayer(layer, beforeId);
+  };
+
+  /** 日本周邊船舶（站主限定）：與台灣船舶同一個 ShipScene。只在開著時才加，一般使用者不會多佔一份緩衝區。 */
+  const addPelyrLayer = (map: MapboxMap, beforeId?: string) => {
+    const bundle = threeBundle;
+    if (!bundle || map.getLayer(PELYR_3D_LAYER_ID) || !layerVisibilityStore.getAll().pelyrVessels) return;
+    map.addLayer(bundle.createShipLayer({
+      id: PELYR_3D_LAYER_ID,
+      loadingLabel: "日本周邊船舶航跡 渲染中",
+      sceneOptions: { trailDurationSec: PELYR_TRAIL_SEC, trailStepSec: PELYR_TRAIL_STEP_SEC },
+      getCurrentTime: () => timeRef.current,
+      getShips: () => pelyrTrails.ships,
+      getIsDarkTheme: () => isDarkThemeRef.current,
+      // 固定螢幕大小（同點圖層）：px → mercator；1.15 是 ShipScene 內建的放大倍率
+      getOrbScale: () => pelyrTrails.radiusPx / (512 * 2 ** map.getZoom() * 1.15),
+      getOrbOpacity: () => pelyrTrails.opacity,
+      getTrailOpacity: () => pelyrTrails.opacity * 0.6,
+      getFishingLights: () => false,
+      getCatchUp: () => currentPelyrCatchUp(performance.now()),
+      getIsVisible: () => pelyrTrails.active && layerVisibilityRef.current.pelyrVessels,
+      getMapBounds: () => {
+        const b = map.getBounds();
+        return b && { minLng: b.getWest(), maxLng: b.getEast(), minLat: b.getSouth(), maxLat: b.getNorth() };
+      },
+      onSceneReady: (scene) => { pelyrTrails.scene = scene; },
+    }), beforeId);
   };
 
   const addRailLayer = (map: MapboxMap, beforeId?: string) => {
@@ -561,13 +588,15 @@ export function useThreeJsLayers({
     addStationPillarLayer(map, before);
     addTemperatureWaveLayer(map, before);
     addFireStationLayer(map, before);
+    addPelyrLayer(map, before);
   };
 
   const threeEnsurePendingRef = useRef(false);
   /** 有 3D 圖層可見、錨點在、但 3D 圖層還沒加 → 載入 bundle（掛 loading UI）後加入。 */
   const ensureThreeLayersIfNeeded = () => {
     const map = mapInstanceRef.current;
-    if (!map || !map.getLayer(THREE_LAYERS_ANCHOR_ID) || map.getLayer("flight-3d")) return;
+    if (!map || !map.getLayer(THREE_LAYERS_ANCHOR_ID)) return;
+    if (map.getLayer("flight-3d")) { addPelyrLayer(map, THREE_LAYERS_ANCHOR_ID); return; }
     if (!anyThreeLayerVisible(layerVisibilityStore.getAll(), stereoTogglesFromRefs())) return;
     if (threeEnsurePendingRef.current) return; // 載入中：參數／可見性連續變動不重複掛 loading
     threeEnsurePendingRef.current = true;

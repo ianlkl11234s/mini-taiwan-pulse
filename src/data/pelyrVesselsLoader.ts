@@ -5,7 +5,8 @@ import { shipTypeBucket } from "./shipTrails";
 /**
  * 日本周邊即時船舶（pelyrVessels，站主限定）。
  * 授權 Pelyr Data Licence 2.0：畫面要署名；不得以檔案或公開介面提供船位，所以只走 owner-only RPC
- * get_pelyr_vessels_live（gis-platform mig 597），不進 MCP／分析倉庫／embed。
+ * 讀取：航跡 get_pelyr_vessel_trails／get_pelyr_vessel_dates（mig 598）、最新船位 get_pelyr_vessels_live
+ * （mig 597，航跡函式還沒部署時的退路）。不進 MCP／分析倉庫／embed。
  */
 export const PELYR_ATTRIBUTION = "AIS data from Pelyr (pelyr.com), Pelyr Data Licence 2.0";
 /** 同一份回應裡的第二個來源（source_id 10116），Pelyr 條款要求逐來源署名 */
@@ -22,13 +23,36 @@ export interface PelyrVessels {
   latestObservedAt: string | null;
 }
 
+function rpcError(fn: string, error: { message: string; code?: string }, status: number): Error {
+  return Object.assign(new Error(`${fn}: ${error.message}`), { code: String(error.code ?? ""), status });
+}
+
+/** 單日航跡（台灣時區）；since＝只取這一輪之後的新資料 */
+export async function fetchPelyrTrails(date: string, since: string | null): Promise<unknown> {
+  const { data, error, status } = await withLoading(
+    `pelyr:trails:${date}`,
+    `日本周邊船舶航跡 ${date}`,
+    supabase.rpc("get_pelyr_vessel_trails", { p_date: date, p_since: since }),
+  );
+  if (error) throw rpcError("get_pelyr_vessel_trails", error, status);
+  return data;
+}
+
+/** 有航跡的日期（YYYY-MM-DD，由舊到新） */
+export async function fetchPelyrDates(): Promise<string[]> {
+  const { data, error, status } = await withLoading("pelyr:dates", "日本周邊船舶日期", supabase.rpc("get_pelyr_vessel_dates"));
+  if (error) throw rpcError("get_pelyr_vessel_dates", error, status);
+  return (Array.isArray(data) ? (data as { date?: unknown }[]) : [])
+    .flatMap((d) => (typeof d.date === "string" ? [d.date] : [])).sort();
+}
+
 export async function fetchPelyrVessels(): Promise<unknown> {
   const { data, error, status } = await withLoading(
     "pelyr:live",
     "日本周邊即時船舶",
     supabase.rpc("get_pelyr_vessels_live", { p_since_minutes: SINCE_MINUTES }),
   );
-  if (error) throw Object.assign(new Error(`get_pelyr_vessels_live: ${error.message}`), { code: String(error.code ?? ""), status });
+  if (error) throw rpcError("get_pelyr_vessels_live", error, status);
   return data;
 }
 
@@ -47,7 +71,17 @@ export function normalizePelyr(raw: unknown): PelyrVessels {
   };
 }
 
-export interface PelyrSnapshot { total: number; truncated: boolean; latestObservedAt: string | null }
+export interface PelyrSnapshot {
+  /** points＝只有最新船位（航跡未部署）；today／history＝時間軸選的那一天 */
+  mode: "points" | "today" | "history";
+  date: string | null;
+  /** history＝當天有航跡的船數；其餘＝最近 60 分鐘有回報的船數 */
+  total: number;
+  truncated: boolean;
+  latestObservedAt: string | null;
+  /** 有航跡的日期，由舊到新 */
+  availableDates: readonly string[];
+}
 let snapshot: PelyrSnapshot | null = null;
 const listeners = new Set<() => void>();
 export function setPelyrSnapshot(next: PelyrSnapshot | null): void {
